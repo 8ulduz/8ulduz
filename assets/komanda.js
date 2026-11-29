@@ -1,4 +1,4 @@
-// Komanda səhifəsi (#/komanda/<liga>/<ad>), yalnız açılanda. Məlumat: data/futbol/ (updater.py, milli.cjs).
+// Komanda səhifəsi (#/komanda/<liga>/<ad>), yalnız açılanda. Məlumat: data/futbol (updater.py, milli.cjs).
 const DIR = "data/futbol/";
 const FILE_TTL = 10 * 60e3;
 const FAIL_WAIT = 30e3;
@@ -258,7 +258,7 @@ export function mountTeam(d) {
     if (!index.doc) return index.failed ? message("Komanda məlumatı açılmadı", "İnternet bağlantınızı yoxlayın. Səhifə özü yenidən cəhd edəcək.", home) : `<div class="tm-wait"><div class="skel" style="height:96px"></div><div class="skel" style="height:220px"></div></div>`;
     if (r.liga === MILLI) {
       const nat = (index.doc.leagues || []).filter(l => l.nat);
-      if (!r.team || !NAT[r.team] && !nat.some(l => l.teams?.includes(r.team))) {
+      if (!r.team || !NAT[r.team]?.[0] &&!nat.some(l => l.teams?.includes(r.team))) {
         document.title = "Milli komandalar — 8ulduz";
         return `<div class="page-h"><div><h1>Milli komandalar</h1><p>Yarışı seçin: cədvəllər, oyunlar və xəbərlər; cədvəldə ölkəyə basın.</p></div></div>
           <section class="tm-sec"><ul class="tm-clubs">${nat.map(l => `<li><a href="${leagueHref(l.id)}"><span>${esc(l.name)}</span></a></li>`).join("")}</ul></section>`;
@@ -287,7 +287,7 @@ export function mountTeam(d) {
     // Mənbə (lisenziya tələbi).
     const source = (list = [doc]) => `<p class="tm-src muted">Mənbə: ${[...[...new Map(list.map(x => [x.source, x])).values()].map(named), ...list.filter(x => x.source_url && x.url).slice(0, 1).map(x => link(x.url, "Vikipediya"))].join(", ")}${when ? ` · ${esc(when)}` : ""}${checked ? ` · yoxlanıb ${esc(ago(checked))}` : ""}</p>`;
     const slug = r.team;
-    if (!slug || !doc.teams?.[slug]) {
+    if (!slug || !Object.hasOwn(doc.teams || {}, slug)) {
       // Komandasız ünvan: liqanın cədvəli.
       document.title = `${doc.name} — 8ulduz`;
       return `<div class="page-h"><div><h1>${esc(doc.name)}</h1><p>${esc(doc.season)}${slug ? " · bu mövsüm komanda bu yarışda deyil" : ""}</p></div></div>${picker(index.doc, league, doc, slug && league.teams.includes(slug) ? slug : "", "cedvel", key)}<section class="tm-sec">${doc.groups?.length ? tablesHtml(doc, "", seasonKey) : clubList(doc)}</section>${seasonKey ? "" : (O ? O.block(doc) : "") + `<section class="tm-sec"><div class="sec-h"><h2>${esc(doc.name)}: xəbərlər</h2></div>${newsBlock({ name: doc.name }, 0, "", doc, leagueNews(doc))}</section>`}${source()}`;
@@ -352,5 +352,5 @@ export function mountTeam(d) {
   }
   document.addEventListener("click", e => { if (e.target.closest?.("[data-tm-sheet]")) openSheet(); });
   document.addEventListener("change", e => { if (e.target.matches?.("[data-tm-go]")) location.hash = e.target.value; });
-  return { view, openSheet, topicFor, newsOf };
+  return { view, topicFor, newsOf };
 }

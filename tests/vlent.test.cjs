@@ -267,3 +267,18 @@ test('Video lenti (owner 2026-11-26, A): YouTube cards never start by themselves
   // ▶ işarəsi oynamayan kartda görünür.
   assert.ok(v.includes('.vl-c.on .vl-p{display:none}'));
 });
+
+// Audit 2026-11-29: ana səhifənin DOM-u atılıb yenidən qurulanda (app.js restoreHome: dil, sıra, video siyahısı dəyişib) köhnə zolağın
+// dinləyiciləri (message, popstate, keydown, visibilitychange), 5 dəqiqəlik sayğacı və kart ağacı əbədi qalırdı.
+test('video zolağı audit 2026-11-29: a new strip tears the previous one down (listeners, timers, observer), a swap ends itself once', () => {
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'assets', 'vlent.js'), 'utf8');
+  assert.ok(src.includes('let drop = null;') && src.includes('if (!given) { drop?.(); drop = null; }'), 'yeni zolaq qurulanda əvvəlkisi sökülür');
+  assert.ok(src.includes('const end = () => { stop(); io.disconnect(); clearTimeout(hold); clearInterval(tick); clearInterval(wait); ac.abort(); if (drop === end) drop = null; };'), 'sökülmə: oynadıcı, müşahidəçi, sayğaclar, dinləyicilər');
+  assert.ok(src.includes('    end();\n    mount(sec, S, still, list);'), 'siyahı dəyişəndə eyni sökülmə');
+  assert.ok(/  drop = end;\n\}\s*$/.test(src.slice(0, src.indexOf('\n}', src.indexOf('  drop = end;')) + 2)), 'qurulan zolaq yadda qalır');
+  const body = src.slice(src.indexOf('export async function mount('));
+  const globals = [...body.matchAll(/^\s*(?:document\.)?addEventListener\("(\w+)"[\s\S]*?\n?.*?\}, (\w+)\);|^\s*(?:document\.)?addEventListener\("(\w+)".*$/gm)].map(m => m[0]);
+  assert.ok(globals.length >= 5, 'pəncərə və sənəd dinləyiciləri tapıldı');
+  for (const g of globals) assert.ok(/, on\);/.test(g), 'pəncərə/sənəd dinləyicisi ac.signal ilə: ' + g.trim().slice(0, 70));
+  assert.ok(!src.includes('sec._vl.fresh'), 'işlənməyən _vl.fresh çıxarılıb');
+});

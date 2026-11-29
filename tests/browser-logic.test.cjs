@@ -2411,6 +2411,19 @@ test('world league with games: credits every source, marks a late result and ope
   const sabah = await teamHtml(both, { liga: 'premyer-liqa', team: 'sabah' });
   assert.ok(sabah.includes('pfl.az') && sabah.includes('ODbL 1.0'), 'iki yarışın oyunu varsa iki mənbə göstərilir');
 });
+// Audit 2026-11-29: «#/komanda/milli-komandalar/constructor» NAT-ın prototipindən keçirdi (NAT.constructor[0] yoxdur → TypeError, səhifə
+// əvvəlki məzmunla «undefined millisi» başlığı altında qalırdı); «#/komanda/premyer-liqa/constructor» «Object» adlı komanda çəkirdi.
+test('audit 2026-11-29: a team address that is a prototype key (constructor, toString) is a missing team, not a crash or a team called Object', async () => {
+  const ctx = teamPage({ 'data/futbol/index.json': TEAM_INDEX, 'data/futbol/premyer-liqa.json': PREMYER });
+  const table = await teamHtml(ctx, { liga: 'premyer-liqa', team: 'bele-komanda-yoxdur' });
+  assert.ok(table.includes('bu mövsüm komanda bu yarışda deyil') && table.includes('tm-table'));
+  for (const key of ['constructor', 'toString', 'hasOwnProperty', '__proto__']) {
+    assert.equal(await teamHtml(ctx, { liga: 'premyer-liqa', team: key }), table, key + ': naməlum komanda kimi liqanın cədvəli');
+    const nat = await teamHtml(ctx, { liga: 'milli-komandalar', team: key });
+    assert.ok(nat.includes('Milli komandalar') && !nat.includes('undefined'), key + ': milli komandaların siyahısı');
+  }
+});
+
 test('speed red line: the home page loads no team page code or data', () => {
   const src = fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8');
   assert.ok(!src.includes('data/futbol'), 'məlumat yalnız komanda.js-dən istənir');
