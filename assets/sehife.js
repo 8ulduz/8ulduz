@@ -5,9 +5,15 @@ export function sourcesView(d) {
   const rows = (S.sources?.sources || [...new Set((S.data?.articles || []).map(shownSource))].map(name => ({name}))).filter(s => !removedSource(s));
   if (!rows) return `<div class="page-h"><div><h1>Mənbə vəziyyəti</h1><p>Lentlərin son yoxlanması</p></div></div><p class="empty">Yüklənir…</p>`;
   const label = { ok: "İşləyir", warn: "Zəif", bad: "Xəta" };
+  // Axtarış süzgəci yenidən çəkilişdə qalır (audit 2026-11-29): süzgəc yalnız sətirlərin hidden atributunda idi (app.js input işləyicisi),
+  // dəqiqəlik yeniləmə siyahını təzədən qurur, xanadakı söz isə qalırdı — siyahı sözə uyğun gəlmirdi. Söz xananın özündən oxunur.
+  const term = (globalThis.document?.querySelector?.("[data-source-search]")?.value || "").toLocaleLowerCase("az");
   const body = rows.map(s => {
     const lv = s.count === undefined ? "unknown" : sourceLevel(s);
-    return `<li class="src-row ${lv}"><span class="src-dot" aria-hidden="true"></span><div><b>${sourceName(s.name)}</b><div class="muted">${esc(s.url || "")}</div>${s.error ? `<div class="src-err">${esc(s.error)}</div>` : ""}</div><div class="src-meta"><span>${label[lv] || "Yoxlama məlumatı yoxdur"}</span><span>${s.count === undefined ? "—" : s.count + " xəbər"}</span><time>${s.okAt ? ago(s.okAt) : "uğur yoxdur"}</time></div></li>`;
+    const inner = `<span class="src-dot" aria-hidden="true"></span><div><b>${sourceName(s.name)}</b><div class="muted">${esc(s.url || "")}</div>${s.error ? `<div class="src-err">${esc(s.error)}</div>` : ""}</div><div class="src-meta"><span>${label[lv] || "Yoxlama məlumatı yoxdur"}</span><span>${s.count === undefined ? "—" : s.count + " xəbər"}</span><time>${s.okAt ? ago(s.okAt) : "uğur yoxdur"}</time></div>`;
+    // app.js-in işləyicisi ilə eyni qayda: sətrin görünən mətni sözü daşımırsa gizlidir.
+    const off = term && !inner.replace(/<[^>]*>/g, " ").toLocaleLowerCase("az").includes(term);
+    return `<li class="src-row ${lv}"${off ? " hidden" : ""}>${inner}</li>`;
   }).join("");
   return `<div class="page-h"><div><h1>Mənbə vəziyyəti</h1><p>Yaşıl — son saatlarda xəbər gəlib. Sarı — boş və ya köhnəlmiş uğur. Qırmızı — xəta.</p></div><span class="cnt">${rows.length}</span></div><label class="source-search">Mənbə axtar <input type="search" data-source-search placeholder="Mənbənin adı…"></label><ul class="src-list">${body}</ul>`;
 }

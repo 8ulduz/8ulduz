@@ -102,3 +102,33 @@ test('gözqırpımı: opening «Yol və hava» does not open the football panel 
   assert.ok(app.includes('if (e.target.matches?.("[data-fb]")) { wantSports(); if (e.target.open) renderView(); } }, true);'), 'idman faylı və çəkiliş yalnız futbol paneli üçün');
   assert.ok(!/classList\?\.contains\("service-panel"\)|matches\?\.\("\.service-panel"\)/.test(app), 'köhnə ümumi yoxlama qalmayıb');
 });
+
+// Audit 2026-11-29: «Mənbə vəziyyəti» səhifəsində axtarış süzgəci yalnız sətirlərin hidden atributunda idi; dəqiqəlik yeniləmə siyahını
+// təzədən quranda xanadakı söz qalır, siyahı isə tam görünürdü.
+test('audit 2026-11-29: the source search filter survives a re-render — rows are drawn hidden by the word still in the box', async () => {
+  const { sourcesView } = await import(require('node:url').pathToFileURL(path.join(root, 'assets/sehife.js')).href);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const d = { S: { sources: { sources: [{ name: 'APA', url: 'https://apa.az/rss', count: 12, okAt: '2026-11-29T10:00:00Z' }, { name: 'Report', url: 'https://report.az/rss', count: 0, error: 'vaxt bitdi' }, { name: 'İdman.biz', url: 'https://idman.biz/rss', count: 5 }] } },
+    esc, sourceName: esc, shownSource: a => a.source, removedSource: () => false, sourceLevel: s => s.error ? 'bad' : 'ok', ago: () => '5 dəq əvvəl', trackedSources: () => [], sectionPref: () => ({}), CATS: [], ASSISTANT_ON: false, DRIVER_ON: false, config: {} };
+  const rows = html => [...html.matchAll(/<li class="src-row [a-z]+"( hidden)?>.*?<b>([^<]*)<\/b>/g)].map(m => m[2] + (m[1] ? ' (gizli)' : ''));
+  const was = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  const box = value => Object.defineProperty(globalThis, 'document', { configurable: true, writable: true, value: value == null ? { querySelector: () => null } : { querySelector: s => s === '[data-source-search]' ? { value } : null } });
+  try {
+    box(null);
+    assert.deepEqual(rows(sourcesView(d)), ['APA', 'Report', 'İdman.biz'], 'ilk çəkiliş: xana yoxdur, hamısı görünür');
+    box('report');
+    assert.deepEqual(rows(sourcesView(d)), ['APA (gizli)', 'Report', 'İdman.biz (gizli)'], 'yenidən çəkiliş: xanadakı söz tətbiq olunur');
+    box('İDMAN');
+    assert.deepEqual(rows(sourcesView(d)), ['APA (gizli)', 'Report (gizli)', 'İdman.biz'], 'böyük-kiçik hərf (az) fərq etmir');
+    box('vaxt bitdi');
+    assert.deepEqual(rows(sourcesView(d)), ['APA (gizli)', 'Report', 'İdman.biz (gizli)'], 'sətrin bütün görünən mətni: xəta yazısı da');
+    box('span');
+    assert.deepEqual(rows(sourcesView(d)), ['APA (gizli)', 'Report (gizli)', 'İdman.biz (gizli)'], 'etiket adları mətn sayılmır');
+    box('');
+    assert.deepEqual(rows(sourcesView(d)), ['APA', 'Report', 'İdman.biz'], 'boş xana: hamısı');
+    assert.ok(!sourcesView(d).includes('value='), 'xananın dəyəri HTML-ə yazılmır: yenidən çəkiliş xananı əvəz etmir (yazarkən fokus itmir)');
+  } finally { if (was) Object.defineProperty(globalThis, 'document', was); else delete globalThis.document; }
+  delete globalThis.document;
+  assert.deepEqual(rows(sourcesView(d)), ['APA', 'Report', 'İdman.biz'], 'sənədsiz mühitdə (test, prerender) sınmır');
+  if (was) Object.defineProperty(globalThis, 'document', was);
+});
