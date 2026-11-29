@@ -52,6 +52,22 @@ class NamesTest(unittest.TestCase):
         self.assertEqual(updater._live_side("Kapaz", "Kəpəz"), 1)
         self.assertEqual(updater._live_side("Chelsea", "Rubin Kazan"), 0)
 
+    def test_a_maybe_row_never_beats_the_games_own_row(self):
+        """Kod auditi 2026-11-29: seçimdə vəziyyət adın gücündən əvvəl gəlirdi. Eyni saatda başlayan «Leicester City – Man United»
+        sətri («City» və «United» ortaq sözləri: iki «bəlkə») bitəndə, hələ gedən «Man City – Newcastle United» oyununa onun hesabı
+        yazılırdı; öz oyunu gecikəndə isə başqa oyunun canlı hesabı. Güclü uyğunluq varsa zəif sətir sayılmır."""
+        doc = {"sport": "football", "teams": {"manchester-city": {"name": "Man City"}, "newcastle-united": {"name": "Newcastle United"}}}
+        g = {"date": "2026-11-28T15:00:00+00:00", "home": "manchester-city", "away": "newcastle-united", "played": False}
+        at = datetime.datetime(2026, 11, 28, 15, 0, tzinfo=UTC)
+        own = {"sport": "football", "t": at, "s": "live", "h": "Manchester City", "a": "Newcastle United", "hs": 1, "as": 0, "min": 88}
+        other = {"sport": "football", "t": at, "s": "ft", "h": "Leicester City", "a": "Manchester United", "hs": 0, "as": 3}
+        for rows in ([own, other], [other, own]):
+            self.assertEqual(updater.match_live(g, doc, rows), {"s": "live", "hs": 1, "as": 0, "min": 88})
+        late = {"sport": "football", "t": at, "s": "ns", "h": "Manchester City", "a": "Newcastle United"}
+        self.assertIsNone(updater.match_live(g, doc, [late, dict(other, s="live")]), "öz oyunu gecikir: başqa oyunun canlı hesabı yazılmır")
+        done = {"sport": "football", "t": at, "s": "ft", "h": "Man City", "a": "Newcastle", "hs": 2, "as": 0}
+        self.assertEqual(updater.match_live(g, doc, [own, done]), {"s": "ft", "hs": 2, "as": 0}, "eyni oyun iki mənbədə: vəziyyəti irəlidə olan (qayda qalır)")
+
     def test_arsenal_tula_does_not_take_the_score_of_arsenals_game(self):
         doc = {"sport": "football", "teams": {"arsenal": {"name": "Arsenal"}, "chelsea": {"name": "Chelsea"}}}
         g = {"date": "2026-11-28T17:30:00+00:00", "home": "arsenal", "away": "chelsea", "played": False}

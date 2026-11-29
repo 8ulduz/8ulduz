@@ -2759,6 +2759,23 @@ class LiveScoresTest(unittest.TestCase):
         self.assertEqual(updater.merge_live_fallback(old, [], day.isoformat()), old, "ehtiyat boşdursa heç nə silinmir")
         self.assertEqual(updater.merge_live_fallback([], fresh, day.isoformat()), fresh, "günün ilk sorğusu: yalnız ehtiyat sətirlər")
 
+    def test_the_fallback_does_not_show_a_postponed_game_as_live_all_day(self):
+        """Kod auditi 2026-11-29: OpenLigaDB ehtiyatında başlama vaxtı keçmiş, «bitdi» işarəsi olmayan oyun bütün gün «canlı» qalırdı."""
+        now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+        today = now.astimezone(updater.BAKU).date().isoformat()
+        def m(hours_ago, home, away, finished=False):
+            return {"matchDateTimeUTC": (now - datetime.timedelta(hours=hours_ago)).strftime("%Y-%m-%dT%H:%M:%SZ"), "matchIsFinished": finished,
+                    "team1": {"teamId": -1, "teamName": home}, "team2": {"teamId": -2, "teamName": away}, "goals": []}
+        games = [m(1, "Bayern", "Dortmund"), m(5, "Leipzig", "Mainz"), m(5, "Freiburg", "Augsburg", finished=True)]
+        with patch.object(updater, "_openliga_json", side_effect=lambda path: games if path.endswith("/bl1") else []):
+            rows = [r for r in updater.openliga_live(today, now) if r["t"][:10] >= (now - datetime.timedelta(hours=6)).date().isoformat()]
+        state = {r["h"]: r["s"] for r in rows}
+        self.assertNotIn("Leipzig", state, "5 saat əvvəl başlamalı idi, bitməyib: təxirə salınıb və ya mənbə gecikir — göstərilmir")
+        for name, want in (("Bayern", "live"), ("Freiburg", "ft")):
+            if name in state:   # gecəyarısına yaxın sınaqda oyun dünənə düşə bilər
+                self.assertEqual(state[name], want)
+        self.assertTrue(state, "bu günün oyunları oxunur")
+
     def test_no_key_no_request_no_file(self):
         with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {"FOOTBALL_DATA_KEY": "", "API_FOOTBALL_KEY": ""}), \
              patch.object(updater, "LIVE_FILE", pathlib.Path(d) / "canli.json"), patch.object(updater, "fetch") as f:
