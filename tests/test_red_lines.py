@@ -244,6 +244,24 @@ class FastCycleTest(unittest.TestCase):
         watchdog = (ROOT / ".github" / "workflows" / "watchdog.yml").read_text(encoding="utf-8")
         self.assertIn('elif [ "$channel_ok" -ge 10 ]; then', watchdog, "nəzarətçi checkedAt-a baxır")
 
+    def test_stories_with_one_timestamp_do_not_swap_in_and_out_every_minute(self):
+        """Kod auditi 2026-11-29: bütün elementlərinə eyni vaxt yazan lentdə (Hürriyet) mənbə həddindən (10) artıq xəbər olanda
+        seçim hər dəqiqə dəyişirdi: həddən kənarda qalan növbəti dövrədə «yeni» kimi qayıdıb lentdəkinin yerini tuturdu. Canlı lentdə
+        5 dəqiqədə 221 sətirdən 41-i belə çıxıb-qayıdırdı. Eyni vaxtlı xəbərlərdə lentdə olan yerində qalır."""
+        self.assertIn("Hürriyet", updater.WORLD_SOURCES)
+        cap = updater.source_cap("Hürriyet")
+        pub = email.utils.format_datetime((datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=1)).replace(minute=0, second=0, microsecond=0))
+        rows = [{"title": f"İstanbul'da hava durumu raporu açıklandı {i}", "link": f"https://www.hurriyet.com.tr/gundem/haber-{4000 + i}",
+                 "description": "", "pubDate": pub, "author": "", "image": None} for i in range(cap + 6)]
+        feeds = [("Hürriyet", "https://www.hurriyet.com.tr/rss/anasayfa", "tr", None)]
+        fetcher = lambda feed, old=None: {"items": rows, "url": feed[1], "at": time.time(), "err": None}
+        seen = []
+        for _ in range(4):
+            self.cycle(fetcher, feeds=feeds)
+            seen.append(sorted(a["sourceUrl"] for a in self.news("news.json") if a["source"] == "Hürriyet"))
+        self.assertEqual(len(seen[0]), cap, "mənbə həddi qədər xəbər")
+        self.assertEqual(seen[1:], [seen[0]] * 3, "seçim dövrədən dövrəyə dəyişmir")
+
     def test_image_added_to_the_feed_later_reaches_the_story(self):
         link = "https://apa.az/haqqinda-1"
         def feed(image):
