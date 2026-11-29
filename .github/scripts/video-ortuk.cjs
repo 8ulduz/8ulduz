@@ -211,10 +211,11 @@ function zum(sil, m, W, Hh, blokUst, max = ZUM_MAX) {
 // (zum — yalnız zolaq, sonra delogo + bulanıq yamaq). Qaytarır: xəritə { sx, sy, ox, oy, z, cixan } (cixan — kadrdan çıxan qutuların sayı).
 const KENAR = 0.2, PAY = 10, CIXAR_MAX = 1.2, YUMSAQ = 18;   // YUMSAQ: yamağın kənarında tədricən şəffaflaşma (px)   // loqo üçün yüngül böyütmə (zolaq üçün zum — ZUM_MAX)
 function cixar(sil, m, W, Hh, blokUst, max = CIXAR_MAX) {
-  const qs = (sil || []).map(b => ({ b, q: cixisQutu(b, m, W, Hh) })).filter(x => x.q);
+  // Böyük qutu (kadrın > 10%-i, məsələn ortadakı geniş altyazı) kadrdan çıxarılmır: pəncərə səhnədən uzaqlaşardı (Misir klipi, 2026-11-29).
+  const qs = (sil || []).map(b => ({ b, q: cixisQutu(b, m, W, Hh) })).filter(x => x.q && (sahe(x.b) <= 0.1 || (x.q.y1 > blokUst - 10 && x.q.y0 >= Hh * 0.6 && genis(x.q, W))));
   if (!qs.length) return null;
   const kenar = ({ q }) => q.x0 < W * KENAR || q.x1 > W * (1 - KENAR) || q.y0 < Hh * KENAR || q.y1 > Hh * (1 - KENAR);
-  const zona = ({ q }) => q.y1 > blokUst - 10 && genis(q, W);
+  const zona = ({ q }) => q.y1 > blokUst - 10 && q.y0 >= Hh * 0.6 && genis(q, W);   // kadrın aşağısındakı zolaq
   const destler = [qs, qs.filter(x => kenar(x) || zona(x))].filter((d, i, a) => d.length && (i === 0 || d.length < a[0].length));
   for (const dest of destler) {
     for (let z = 1; z <= max + 1e-9; z = Math.round((z + 0.01) * 100) / 100) {
