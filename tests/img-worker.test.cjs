@@ -190,7 +190,8 @@ test("img-worker 6: only a 200 raster picture under the size cap is stored; wsrv
     [() => new Response(null, { status: 302, headers: { Location: "https://wsrv.nl/x" } }), 502],
   ];
   for (const [answer, status] of cases) {
-    world({ "*": answer });
+    world({ "*": answer, [SRC]: new TypeError("orijinal də alınmır") }); // orijinalın ehtiyatı ayrıca: img-worker 11–14
+
     const c = memoryCache(), b = memoryR2();
     const r = await call(w, img(), b.env);
     assert.equal(r.status, status, String(answer));
@@ -232,9 +233,9 @@ test("img-worker 7: a wsrv.nl timeout is 504 and a network error 502, nothing is
   r = await call(w, img(), b.env);
   assert.equal(r.status, 504);
   assert.deepEqual([...c.log, ...b.log].filter(x => x.startsWith("put")), []);
-  // Uğursuzluqdan sonra növbəti sorğu yenidən wsrv.nl-ə gedir (mənfi keş yoxdur).
+  // 5xx-dən sonra növbəti sorğu yenidən wsrv.nl-ə gedir (keşə yalnız hər iki mənbənin 404/410-u yazılır: img-worker 13).
   let n = 0;
-  world({ "*": () => (++n === 1 ? new Response("x", { status: 503, headers: { "Content-Type": "text/plain" } }) : pic()) });
+  world({ "*": () => (++n === 1 ? new Response("x", { status: 503, headers: { "Content-Type": "text/plain" } }) : pic()), [SRC]: new TypeError("orijinal alınmır") });
   c = memoryCache(); b = memoryR2();
   assert.equal((await call(w, img(), b.env)).status, 502);
   assert.equal((await call(w, img(), b.env)).status, 200);
@@ -296,4 +297,143 @@ test("img-worker 10: the config deploys to the 8ulduz.az zone only (custom domai
   assert.ok(!/Response\.redirect|status:\s*3\d\d|Location/.test(code), "Worker heç vaxt 3xx vermir");
   const doc = read("docs/img-worker.md");
   for (const k of ["8ulduz-sekil", "SEKIL", "img.8ulduz.az", "/saglam", "30", "lifecycle add 8ulduz-sekil", "--expire-days 30", "wrangler login --browser=false", "IMG_HOST", "1027", "X-Sekil"]) assert.ok(doc.includes(k), "docs/img-worker.md: " + k);
+});
+
+// Ehtiyat (2026-11-29, sahib: «şəkillər gözqırpımında»): wsrv.nl gecikəndə və ya xəta verəndə orijinal da soruşulur.
+const JPEG = new Uint8Array([255, 216, 255, 224, 0, 16, 74, 70, 73, 70, 0, 1]);
+// Gecikən cavab: ms sonra gəlir, vaxt həddi (signal) ondan tez bitsə TimeoutError ilə kəsilir.
+const slow = (ms, answer) => (u, opts) => new Promise((res, rej) => {
+  const t = setTimeout(() => res(answer()), ms);
+  opts.signal.addEventListener("abort", () => { clearTimeout(t); rej(opts.signal.reason || new DOMException("timeout", "TimeoutError")); });
+});
+async function withTimes(times, fn) {
+  const w = await load(), saved = { ...w.T };
+  Object.assign(w.T, times);
+  try { await fn(w); } finally { Object.assign(w.T, saved); }
+}
+
+test("img-worker 11: wsrv.nl slower than T.hedge — the original is fetched in parallel and served first (orig, short cache); the small copy still lands in R2 and the edge", async () => {
+  await withTimes({ hedge: 20, front: 2000, back: 2000, orig: 1000 }, async w => {
+    const seen = world({ [`https://wsrv.nl/?${siteQuery()}`]: slow(500, () => pic()), [SRC]: () => pic("image/jpg", JPEG) });
+    const c = memoryCache(), b = memoryR2();
+    const waited = [], t0 = Date.now();
+    const r = await w.default.fetch(new Request(img()), b.env, { waitUntil: p => waited.push(p) });
+    assert.ok(Date.now() - t0 < 400, "oxucu wsrv.nl-i gözləmir");
+    assert.equal(r.status, 200);
+    assert.equal(r.headers.get("X-Sekil"), "orig");
+    assert.equal(r.headers.get("Content-Type"), "image/jpeg", "image/jpg düzgün ada çevrilir");
+    assert.equal(r.headers.get("Cache-Control"), w.SHORT, "orijinal immutable deyil");
+    assert.equal(r.headers.get("X-Content-Type-Options"), "nosniff");
+    assert.deepEqual(new Uint8Array(await r.arrayBuffer()), JPEG);
+    assert.deepEqual(seen, [`https://wsrv.nl/?${siteQuery()}`, SRC]);
+    await Promise.all(waited);
+    const name = await w.r2Key(siteQuery());
+    assert.deepEqual(b.store.get(name)?.body, WEBP, "kiçik nüsxə arxa planda R2-yə");
+    const next = await call(w, img(), b.env);
+    assert.equal(next.headers.get("X-Sekil"), "edge");
+    assert.equal(next.headers.get("Cache-Control"), w.KEEP);
+    assert.deepEqual(new Uint8Array(await next.arrayBuffer()), WEBP, "növbəti oxucu kiçik nüsxəni alır");
+    assert.equal(c.store.size, 1);
+  });
+  // wsrv.nl T.hedge-dən tez cavab verəndə orijinal heç soruşulmur.
+  await withTimes({ hedge: 300 }, async w => {
+    const seen = world({ [`https://wsrv.nl/?${siteQuery()}`]: slow(20, () => pic()), [SRC]: () => pic("image/jpeg", JPEG) });
+    memoryCache();
+    const r = await call(w, img(), memoryR2().env);
+    assert.equal(r.headers.get("X-Sekil"), "wsrv");
+    assert.deepEqual(seen, [`https://wsrv.nl/?${siteQuery()}`]);
+  });
+});
+
+test("img-worker 12: wsrv.nl fails fast (404 — e.g. it cannot reach sports.ru) — the original goes at once, without waiting for T.hedge, and stays an hour at the edge, not in R2", async () => {
+  await withTimes({ hedge: 1000 }, async w => {
+    const seen = world({ [`https://wsrv.nl/?${siteQuery()}`]: () => new Response('{"status":"error"}', { status: 404, headers: { "Content-Type": "application/json" } }), [SRC]: () => pic("image/jpeg", JPEG) });
+    const c = memoryCache(), b = memoryR2();
+    const t0 = Date.now();
+    const r = await call(w, img(), b.env);
+    assert.ok(Date.now() - t0 < 500, "xəta gələn kimi orijinal");
+    assert.equal(r.status, 200);
+    assert.equal(r.headers.get("X-Sekil"), "orig");
+    assert.deepEqual(new Uint8Array(await r.arrayBuffer()), JPEG);
+    assert.equal(b.store.size, 0, "orijinal R2-yə yazılmır");
+    assert.equal(c.store.get(img()).headers.get("Cache-Control"), w.SHORT, "düyündə bir saat");
+    const next = await call(w, img(), b.env);
+    assert.equal(next.headers.get("X-Sekil"), "edge");
+    assert.deepEqual(new Uint8Array(await next.arrayBuffer()), JPEG);
+    assert.equal(seen.length, 2, "növbəti oxucu nə wsrv.nl-i, nə orijinalı gözləyir");
+  });
+});
+
+test("img-worker 13: both say 404/410 — a 404 (no-store to the browser) and a 10-minute «yoxdur» entry at the edge; 5xx, timeouts and a mixed answer are not remembered", async () => {
+  const w = await load();
+  const nf = () => new Response("nf", { status: 404, headers: { "Content-Type": "text/html" } });
+  for (const [wsrvAnswer, origAnswer] of [[nf, nf], [nf, () => new Response("gone", { status: 410 })]]) {
+    const seen = world({ "*": wsrvAnswer, [SRC]: origAnswer });
+    const c = memoryCache(), b = memoryR2();
+    let r = await call(w, img(), b.env);
+    assert.equal(r.status, 404);
+    assert.equal(r.headers.get("Cache-Control"), "no-store");
+    assert.equal(r.headers.get("X-Sekil"), "yox");
+    const entry = c.store.get(img());
+    assert.equal(entry.status, 404);
+    assert.equal(entry.headers.get("Cache-Control"), `public, max-age=${w.MISSING_S}`);
+    assert.equal(w.MISSING_S, 600);
+    r = await call(w, img(), b.env);
+    assert.equal(r.status, 404);
+    assert.equal(r.headers.get("Cache-Control"), "no-store", "keşdəki 404 də brauzerdə qalmır");
+    assert.equal(seen.length, 2, "ikinci oxucu üçün heç bir sorğu");
+    assert.equal(b.store.size, 0);
+  }
+  for (const origAnswer of [() => new Response("x", { status: 500 }), new TypeError("fetch failed"), () => pic("text/html", "<html>")]) {
+    world({ "*": nf, [SRC]: origAnswer });
+    const c = memoryCache();
+    const r = await call(w, img(), memoryR2().env);
+    assert.equal(r.status, 404, "wsrv.nl-in statusu");
+    assert.equal(c.store.size, 0, "yalnız hər ikisi «yoxdur» deyəndə yadda qalır");
+  }
+});
+
+test("img-worker 14: the original is held to the same rules — raster only, under MAX_BYTES, public hosts only (no IP, localhost or internal names)", async () => {
+  const w = await load();
+  for (const h of ["apa.az", "news.day.az", "eu2.contabostorage.com", "i.ytimg.com", "xn--80ak6aa92e.xn--p1ai"]) assert.ok(w.publicHost(h), h);
+  for (const h of ["127.0.0.1", "10.0.0.5", "169.254.169.254", "[::1]", "[fd00::1]", "localhost", "a.localhost", "printer.local", "db.internal", "nas.lan", "x.corp", "intranet", "1.2.3.4"]) assert.ok(!w.publicHost(h), h);
+  const failWsrv = () => new Response("x", { status: 502, headers: { "Content-Type": "text/plain" } });
+  const big = new Uint8Array(w.MAX_BYTES + 1);
+  for (const answer of [() => pic("image/svg+xml", "<svg onload=alert(1)>"), () => pic("text/html", "<script>"), () => pic("application/octet-stream", JPEG),
+    () => pic("image/jpeg", JPEG, { "Content-Length": String(w.MAX_BYTES + 1) }), () => pic("image/jpeg", big), () => pic("image/jpeg", new Uint8Array(0)),
+    () => new Response(JPEG, { status: 206, headers: { "Content-Type": "image/jpeg" } })]) {
+    world({ "*": failWsrv, [SRC]: answer });
+    const c = memoryCache();
+    const r = await call(w, img(), memoryR2().env);
+    assert.equal(r.status, 502, String(answer));
+    assert.match(r.headers.get("Content-Type"), /^text\/plain/);
+    assert.equal(c.store.size, 0);
+  }
+  for (const src of ["http://127.0.0.1/a.jpg", "http://169.254.169.254/latest/meta-data", "http://localhost:8080/a.png", "http://[::1]/a.png", "https://cms.internal/a.jpg"]) {
+    const seen = world({ "*": failWsrv });
+    memoryCache();
+    const r = await call(w, img(siteQuery(src, 360)), memoryR2().env);
+    assert.equal(r.status, 502, src);
+    assert.deepEqual(seen, [`https://wsrv.nl/?${siteQuery(src, 360)}`], "orijinal soruşulmur: " + src);
+  }
+});
+
+test("img-worker 15: nothing by T.front — 504 (no-store) to the reader; wsrv.nl keeps going in waitUntil up to T.back and fills R2 for the next one", async () => {
+  await withTimes({ hedge: 10, front: 80, back: 1000, orig: 50 }, async w => {
+    world({ [`https://wsrv.nl/?${siteQuery()}`]: slow(700, () => pic()), [SRC]: slow(5000, () => pic("image/jpeg", JPEG)) });
+    const c = memoryCache(), b = memoryR2();
+    const waited = [], t0 = Date.now();
+    const r = await w.default.fetch(new Request(img()), b.env, { waitUntil: p => waited.push(p) });
+    const took = Date.now() - t0;
+    assert.ok(took >= 70 && took < 500, "oxucu T.front-dan çox gözləmir: " + took);
+    assert.equal(r.status, 504);
+    assert.equal(r.headers.get("Cache-Control"), "no-store");
+    assert.equal(b.store.size, 0);
+    await Promise.all(waited);
+    assert.deepEqual(b.store.get(await w.r2Key(siteQuery()))?.body, WEBP, "arxa planda R2 doldu");
+    assert.equal(c.store.get(img())?.headers.get("Cache-Control"), w.KEEP);
+  });
+  const w = await load();
+  assert.ok(w.T.hedge >= 800 && w.T.hedge <= 1500, "wsrv.nl median 0,53 s, p75 ~0,7 s: ehtiyat yalnız gecikəndə");
+  assert.ok(w.T.front === w.WSRV_MS && w.T.back > w.T.front && w.T.back <= 25000, "waitUntil pulsuz planda cavabdan sonra 30 s");
 });

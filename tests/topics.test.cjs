@@ -127,3 +127,18 @@ test("topics: a region page links to its prayer-time and weather pages only when
   assert.ok(read(dir, "sitemap-movzu.xml").includes("rayon/quba/"), "sitemap-də qalır");
   assert.ok(!fs.readdirSync(path.join(dir, "idman")).some(s => read(dir, `idman/${s}/index.html`).includes("Xidmətlər")), "idman səhifələrinə aid deyil");
 });
+
+// Qırmızı xətt 2 (2026-11-29 auditi): səhifədə saxlanan köhnə xəbər də hər dəfə qaydadan keçir — sonradan bağlanan mənbə və ya
+// siyahıda olmayan mənbə 30 gün qalmasın; belə xəbər çıxanda səhifə bir saatı gözləmədən yazılır.
+test("topics: stories kept on a page are re-checked against the site policy and dropped at once", () => {
+  const dir = site([art("q1", "Qubada qar yağıb", "bolgeler", 1), art("q2", "Quba rayonunda yeni məktəb açıldı", "gundem", 2), art("q3", "Qubanın dağ kəndlərinə qaz verildi", "cemiyyet", 3)]);
+  T.run(dir, { now: NOW });
+  const f = path.join(dir, "rayon/quba/index.html");
+  const bad = { i: "", t: "Quba haqqında yazı", u: "https://www.meydan.tv/az/article/quba-1/", s: "Meydan TV", d: iso(1), c: "bolgeler" };
+  fs.writeFileSync(f, read(dir, "rayon/quba/index.html").replace(/("items":\[)/, `$1${JSON.stringify(bad).replace(/</g, "\u003c")},`));
+  assert.ok(read(dir, "rayon/quba/index.html").includes("meydan.tv"));
+  T.run(dir, { now: NOW + 5 * 60e3 });
+  const quba = read(dir, "rayon/quba/index.html");
+  assert.ok(!quba.includes("meydan.tv"), "qaydanı pozan köhnə xəbər dərhal çıxır");
+  assert.equal(items(quba), 3, "qalan xəbərlər yerində");
+});

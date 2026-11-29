@@ -23,7 +23,8 @@ def finish(run_id, api, published):
     if not published:
         raise ValueError("first live publish is required")
     current = api(f"actions/runs/{int(run_id)}")
-    runs = api("actions/workflows/update.yml/runs?status=in_progress&branch=main&per_page=30")
+    # Süzgəcsiz: GitHub-ın serverdəki status süzgəci təzə işi dəqiqələrlə göstərməyə bilir (pipeline.sh update_runs); seçim previous_runs-dadır.
+    runs = api("actions/workflows/update.yml/runs?per_page=30")
     cancelled = []
     for ident in previous_runs(current, runs.get("workflow_runs", [])):
         try:
