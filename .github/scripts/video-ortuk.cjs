@@ -379,6 +379,7 @@ function tutusdur(j, bizim, vaxtlar) {
   if (gozlenen && !say.bizim) return { yox: "OCR bizim yazılarımızı da oxumadı" };
   return { ok: true, say };
 }
+
 const OCR_PROMPT = `Sən video redaktorusan. {kontekst}
 Hər kadrda OXUNAN BÜTÜN yazıları ver — videonun üstünə sonradan qoyulmuş hər yazını: başlıq, altyazı, loqonun adı, su nişanı, @hesab,
 kanal və ya sayt adı, xəbər zolağı, reklam, sonluq yazıları. Bir yazı başqasının arxasında, altında və ya üst-üstədirsə — hər birini
@@ -461,7 +462,12 @@ async function main() {
     for (const dir of a1 ? [a1] : ["ortuk-aktyor", "ortuk-proyektor"].map(d => path.join(kok, d))) {
       const n = JSON.parse(fs.readFileSync(path.join(dir, "numune.json"), "utf8")), kecir = n.gozle === "kecir";
       const jpg = n.vaxtlar.map((_, i) => fs.readFileSync(path.join(dir, `kadr-${i + 1}.jpg`)));
-      const r = await yoxla("numune.mp4", { vaxtlar: n.vaxtlar, bizim: assYazilar(fs.readFileSync(path.join(dir, "video.ass"), "utf8")), deps: { kadrlar: () => jpg } });
+      // Gemini kvotası (koordinator, 2026-11-30): PR-da nümunə qeydə alınmış real cavabla (ocr-1.json) yoxlanır — canlı açarın günlük
+      // həddindən yemir. Real Gemini yalnız əl ilə: NUMUNE_CANLI=1 (sosial-video.yml workflow_dispatch «numune» işarəsi).
+      const canli = process.env.NUMUNE_CANLI === "1", qeyd = path.join(dir, "ocr-1.json");
+      const deps = { kadrlar: () => jpg, ...(canli ? {} : { kadrSor: async () => ({ j: JSON.parse(fs.readFileSync(qeyd, "utf8")) }) }) };
+      const r = await yoxla("numune.mp4", { env: canli ? process.env : { GEMINI_API_KEY: "qeyd" }, vaxtlar: n.vaxtlar, bizim: assYazilar(fs.readFileSync(path.join(dir, "video.ass"), "utf8")), deps });
+      if (!canli) console.log(`yad örtük nümunəsi (${n.ad}) — qeydə alınmış Gemini cavabı ilə (canlı: NUMUNE_CANLI=1)`);
       if (r.gecmir && /yoxlanmadı/.test(r.gecmir)) { console.log(`::warning::yad örtük nümunəsi (${n.ad}) — ${r.gecmir}`); continue; }
       if (kecir && r.ok) { console.log(`yad örtük nümunəsi (${n.ad}) — keçdi (${r.say ? `${r.say.bizim} bizim, ${r.say.sehne} səhnə yazısı` : "yad örtük yoxdur"})`); continue; }
       if (kecir) { console.log(`::error::yad örtük nümunəsi (${n.ad}) — qapı saxladı: ${r.gecmir}; gözlənən: ${n.gozlenen}`); process.exitCode = 1; continue; }
