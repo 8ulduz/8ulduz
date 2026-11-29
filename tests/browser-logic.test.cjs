@@ -2278,6 +2278,38 @@ test('speed red line: no web font is downloaded; header has no backdrop blur', (
   assert.ok(!/backdrop-filter/.test(css), 'backdrop-filter telefonda sürüşməni ağırlaşdırır');
   assert.ok(index.includes('<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />'), 'canlı kanalın hostu əvvəlcədən açılmalıdır');
 });
+// 2026-11-29 (sahib: «paylaşımdan açılma … ümumiyyətlə gecikmə olmasın»). Təzə xəbərin (son dəqiqələr) sətri paylaşma siyahısında (Pages,
+// 10 dəqiqəlik yazılış + yayım) və saat arxivində hələ yoxdur: belə keçid tam lenti (~240 KB) gözləyirdi — canlıda başlıq 2,3–2,9 s-də.
+// Açılışın dəqiqəlik lenti (~1 s) həmin xəbəri daşıyır.
+test('owner 2026-11-29: a just-published shared story is drawn from the opening minute feed — it does not wait for the full feed; the source rule still applies', async () => {
+  const fresh = { id: '0c0c0c0c0c0c0c0c', title: 'Təzə xəbər', source: 'APA', sourceUrl: 'https://apa.az/teze', publishedAt: new Date().toISOString(), category: 'gundem', lang: 'az' };
+  const banned = { ...fresh, id: '0d0d0d0d0d0d0d0d', title: 'Qadağan mənbə', source: 'Azadlıq', sourceUrl: 'https://www.azadliq.org/a/1.html' };
+  const start = hash => { const ctx = app({ location: { hash } }); vm.runInContext('renderView = () => { globalThis.rendered = (globalThis.rendered || 0) + 1; };', ctx); return ctx; };
+  let ctx = start('#/xeber/0c0c0c0c0c0c0c0c'), run = code => vm.runInContext(code, ctx);
+  ctx.got = { d: { articles: [{ ...fresh, id: '0e0e0e0e0e0e0e0e', title: 'Başqa' }, fresh, banned] } };
+  run('sharedFrom(got)');
+  assert.equal(ctx.api.S.sharedStory?.row.title, 'Təzə xəbər', 'sətir dəqiqəlik lentdən');
+  assert.equal(ctx.rendered, 1, 'tam lent olmadan çəkilir');
+  assert.equal(ctx.api.S.data, null);
+  assert.ok(ctx.api.articleView('0c0c0c0c0c0c0c0c').includes('Təzə xəbər'));
+  ctx.got = { d: { articles: [{ ...fresh, title: 'Dəyişmiş' }] } }; run('sharedFrom(got)');
+  assert.equal(ctx.api.S.sharedStory.row.title, 'Təzə xəbər', 'artıq tapılmış sətir əvəz olunmur');
+  assert.equal(ctx.rendered, 1);
+  // qadağan mənbənin sətri keçmir (qırmızı xətt 2); lentdə olmayan xəbər və başqa səhifə toxunulmur
+  ctx = start('#/xeber/0d0d0d0d0d0d0d0d'); run = code => vm.runInContext(code, ctx); ctx.got = { d: { articles: [fresh, banned] } };
+  run('sharedFrom(got)');
+  assert.equal(ctx.api.S.sharedStory, undefined, 'qadağan mənbə');
+  ctx = start('#/xeber/0f0f0f0f0f0f0f0f'); run = code => vm.runInContext(code, ctx); ctx.got = { d: { articles: [fresh] } };
+  run('sharedFrom(got); sharedFrom({ d: null }); sharedFrom({})');
+  assert.equal(ctx.api.S.sharedStory, undefined, 'lentdə yoxdur');
+  ctx = start('#/'); run = code => vm.runInContext(code, ctx); ctx.got = { d: { articles: [fresh] } };
+  run('sharedFrom(got)');
+  assert.ok(!ctx.api.S.sharedStory && !ctx.rendered, 'ana səhifədə heç nə');
+  const src = fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8');
+  assert.ok(src.includes('S.latestPre = latestJSON().then(got => (loadLatest(), sharedFrom(got), got)).catch(() => null);'), 'açılışın dəqiqəlik lenti gələn kimi');
+  assert.ok(src.includes('const rowOk = r => r && !removedSource(r) && !policyViolation(r) ? r : null;') && src.includes('return rowOk(row);') && src.includes('return rowOk(d?.articles?.find(a => a.id === k));'), 'üç mənbənin sətri eyni qaydadan keçir');
+});
+
 test('speed red line: a shared link renders the story from the share index before the full feed', async () => {
   const ctx = app({ location: { hash: '#/xeber/0a0a0a0a0a0a0a0a' } });
   const { S, loadShared, articleView } = ctx.api;

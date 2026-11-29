@@ -170,7 +170,7 @@ test("keçid: touching a link preloads what that page will need (archive, sports
   run(ctx, "calls.length = 0; S.partial = true; preload('#/bolme/gundem')");
   assert.deepEqual(Array.from(run(ctx, "calls")), [], "ilk ekran hələ dolmayıbsa arxiv istənmir (tam lentlə yarışmasın)");
   assert.ok(APP.includes(String.raw`const hashOf = a => a?.getAttribute("href")?.replace(/^\/(bolme\/(?!(?:namaz|hava|mezenne)\/)[^/?#]+).*/, "#/$1");`), 'əsl keçid (/bolme/<ad>/) daxili ünvana çevrilir: toxunuş və kursor eyni köməkçini işlədir');
-  assert.ok(APP.includes(String.raw`document.addEventListener("pointerdown", e => { const h = hashOf(e.target.closest?.("a[href]")); if (h?.[0] == "#") preload(h); }, { passive: true, capture: true });`), 'telefonda barmaq toxunan anda');
+  assert.ok(APP.includes(String.raw`document.addEventListener("pointerdown", e => { const h = hashOf(e.target.closest?.("a[href]")); if (h?.[0] == "#") preload(h); else preClub(e.target.closest?.("[data-club]")); }, { passive: true, capture: true });`), 'telefonda barmaq toxunan anda (keçid: preload, alt bölmə düyməsi: preClub)');
   assert.ok(APP.includes('const h = hashOf(item);') && APP.includes('preT = setTimeout(() => preload(h), 120);'), "kompüterdə kursor menyuda dayananda (keçid /bolme/<ad>/ olsa da)");
   assert.ok(APP.includes('if (["sources", "about", "sections"].includes(route().name)) renderView();'), "modul gələndə yalnız həmin səhifədəsə çəkilir");
 });
@@ -306,7 +306,7 @@ test("keçid: new «Son xəbərlər» cards are drawn only after their pictures 
   assert.ok(run(ctx, 'S.data.articles.some(a => a.id === "f")'), "lentə yenə düşür");
   // 4) Açılış: dəqiqəlik lent gələn kimi tətbiq olunur; tam lentdən sonra ikinci sorğu yoxdur.
   const news = APP.slice(APP.indexOf("async function loadNews("), APP.indexOf("async function loadNews(") + 4000);
-  assert.ok(news.includes("if (!force && (!S.data || S.partial)) S.latestPre = latestJSON().then(got => (loadLatest(), got)).catch(() => null);"), "gələn kimi (tam lenti gözləmir)");
+  assert.ok(news.includes("if (!force && (!S.data || S.partial)) S.latestPre = latestJSON().then(got => (loadLatest(), sharedFrom(got), got)).catch(() => null);"), "gələn kimi (tam lenti gözləmir); təzə paylaşılan xəbər də ondan");
   assert.ok(APP.includes("\nconst newsReady = loadNews().then(() => S.latestAt || loadLatest());"), "tam lentdən sonra yalnız hələ gəlməyibsə");
   assert.ok(/const warm = warmLatest\(\{ articles: fresh \}\);[\s\S]{0,700}?await warm;\s*requestRender\(\);/.test(APP.slice(APP.indexOf("async function loadLatest("))), "çəkiliş şəkillərdən sonra");
 });
@@ -338,5 +338,5 @@ test("keçid: touching a sub-section button warms the pictures of its first card
   ctx.t = btn("Gəncə", "gundem", true); run(ctx, "preClub(t)");
   ctx.t = btn("", "idman", true); run(ctx, "preClub(t); preClub(null); preClub(undefined)");
   assert.equal(made.length, 0);
-  assert.ok(APP.includes('document.addEventListener("pointerdown", e => preClub(e.target.closest?.("[data-club]")), { passive: true, capture: true });'), "barmaq düyməyə toxunan anda");
+  assert.ok(APP.includes('else preClub(e.target.closest?.("[data-club]")); }, { passive: true, capture: true });'), "barmaq düyməyə toxunan anda (keçidlərlə eyni dinləyici)");
 });

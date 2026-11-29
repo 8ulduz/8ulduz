@@ -916,7 +916,7 @@ async function loadNews(force = false) {
     // yeni 8 kartın şəkli yalnız kartlar çəkiləndə yüklənməyə başlayırdı (canlı sayt, telefon: kartlar 5,3 s-də dəyişir, şəkillər boş). 2026-11-26.
     // Gələn kimi tətbiq olunur (loadLatest, şəkillər gələndən sonra çəkir), tam lenti (~250 KB) gözləmir: telefonda «Son xəbərlər» tam lent
     // gələnə qədər (7–8 s) köhnə siyahıda qalırdı, sonra 8 kartın hamısı birdən dəyişirdi (2026-11-26 ölçüsü). Sorğu yenə birdir.
-    if (!force && (!S.data || S.partial)) S.latestPre = latestJSON().then(got => (loadLatest(), got)).catch(() => null);
+    if (!force && (!S.data || S.partial)) S.latestPre = latestJSON().then(got => (loadLatest(), sharedFrom(got), got)).catch(() => null);
     const {r, d, tag} = await newsJSON(force, controller.signal);
     if(token !== S.newsToken)return;
     if (!Array.isArray(d.articles)) throw new Error("Xəbər məlumatının quruluşu yanlışdır");
@@ -2248,6 +2248,7 @@ function homeView() {
 // Paylaşma siyahısı (updater.update_share_index): hissə = id-nin ilk iki hex rəqəmi, 256 fayl, biri ~8 KB gzip (2026-11-09-a qədər 32 fayl,
 // `>> 3`, biri ~54 KB gzip — bir sətir üçün). Keçid dövrü: fayl yoxdursa və ya "parts" 256 deyilsə (updater hələ köhnə bölgü ilə yazır)
 // sətir köhnə hissədə axtarılır; yeni bölgülü fayl sətri tapmayanda ikinci sorğu yoxdur (arxiv budağına keçir).
+const rowOk = r => r && !removedSource(r) && !policyViolation(r) ? r : null; // paylaşılan sətir də mənbə qaydasından keçir (qırmızı xətt 2)
 async function shareRow(id) {
   const part = n => requestJSON(freshUrl(`data/paylas/${n}.json`), {}, 8000).then(x => x.d);
   for (let k = id, hop = 0; hop < 3 && /^[0-9a-f]{16}$/.test(k); hop++) {
@@ -2256,7 +2257,7 @@ async function shareRow(id) {
     if (d?.parts !== 256 && n >> 3 !== n) d = await part(n >> 3);
     const row = d?.articles?.find(a => a.id === k);
     if (row?.of) { k = row.of; continue; }
-    return row && !removedSource(row) && !policyViolation(row) ? row : null;
+    return rowOk(row);
   }
   return null;
 }
@@ -2268,8 +2269,7 @@ async function arxRow(id) {
   if (!h) { const { d } = await requestJSON(`${R}idx/${id.slice(0, 2)}.json`, {}, 8000), v = String(d?.[id] || ""); h = v.slice(0, 8); k = v.slice(8) || id; }
   if (!/^\d{8}$/.test(h)) return null;
   const { d } = await requestJSON(`${R}saat/${h}.json`, {}, 8000);
-  const r = d?.articles?.find(a => a.id === k);
-  return r && !removedSource(r) && !policyViolation(r) ? r : null;
+  return rowOk(d?.articles?.find(a => a.id === k));
 }
 // Paylaşılan keçid.
 function backHome() { try { if (history.length <= 1 && route().name === "article") { const h = location.href; history.replaceState(null, "", "#/"); history.pushState(null, "", h); } } catch {} }
@@ -2278,11 +2278,16 @@ function backY() {
   if (S.backY) return; S.backY = 1;
   try { const y = +sessionStorage.getItem("8y:" + here()); if (y > 0 && performance.getEntriesByType("navigation")[0]?.type === "back_forward" && scrollY < 50) requestAnimationFrame(() => scrollTo(0, y)); } catch {}
 }
+const setShared = (id, row) => { if (row) { S.sharedStory = { id, row }; if (route().name === "article") renderView(); } };
+// Təzə paylaşılan xəbər (2026-11-29): paylaşma siyahısı (data/paylas, Pages — 10 dəqiqəlik yazılış + yayım) və saat arxivi son dəqiqələrin
+// xəbərini hələ daşımır; belə keçid tam lentin (~240 KB) gəlib emal olunmasını gözləyirdi (canlı ölçü, telefon 4×, 4G: başlıq 2,3–2,9 s).
+// Açılışın dəqiqəlik lenti (latest, ~1 s-də gəlir) həmin xəbəri daşıyır: sətir ondan götürülür.
+// Xəbər səhifəsi deyilsə ünvanda nömrə yoxdur — heç bir sətir uyğun gəlmir.
+const sharedFrom = (got, id = route().id) => S.data || S.sharedStory || setShared(id, rowOk(got.d?.articles?.find(a => a.id === id)));
 async function loadShared(id) {
   if (S.data || S.sharedStory?.id === id || !/^[0-9a-f]{16}$/.test(id)) return;
   try {
-    const row = await shareRow(id) || await arxRow(id);
-    if (row) { S.sharedStory = { id, row }; if (route().name === "article") renderView(); } // lent arada gəlsə də
+    setShared(id, await shareRow(id) || await arxRow(id)); // lent arada gəlsə də
   } catch {}
 }
 async function scanArchives(id) {
@@ -2817,9 +2822,8 @@ function preClub(t) {
   if (!c || !S.data || S.partial || !SUB_TABS[slug]) return;
   warmList(slug, c);
 }
-document.addEventListener("pointerdown", e => preClub(e.target.closest?.("[data-club]")), { passive: true, capture: true });
 const hashOf = a => a?.getAttribute("href")?.replace(/^\/(bolme\/(?!(?:namaz|hava|mezenne)\/)[^/?#]+).*/, "#/$1"); // namaz, hava, mezenne ayrıca səhifədir, bölmə deyil: arxivi əvvəlcədən istənmir
-document.addEventListener("pointerdown", e => { const h = hashOf(e.target.closest?.("a[href]")); if (h?.[0] == "#") preload(h); }, { passive: true, capture: true });
+document.addEventListener("pointerdown", e => { const h = hashOf(e.target.closest?.("a[href]")); if (h?.[0] == "#") preload(h); else preClub(e.target.closest?.("[data-club]")); }, { passive: true, capture: true });
 // Sahib 2026-11-14: «namazı açandan sonra bir də üstünə basmayınca bağlanmır». Kənara «click» telefonda çox vaxt gəlmir (iPhone adi mətnə
 // və boş yerə toxunuşda click göndərmir; karta və ya düyməyə basanda isə click o düymənin işidir). İndi pəncərədən kənara istənilən
 // toxunuş (sürüşdürmə də) Namaz və hava pəncərəsini bağlayır.
