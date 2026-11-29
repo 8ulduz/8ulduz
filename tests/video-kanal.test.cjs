@@ -319,13 +319,16 @@ test("kanal: Instagram — Business Discovery with our key; only reels with a fi
 });
 
 test("kanal: its own pace per platform, counted in the daily 30 and the common gap; TELEGRAM_VIDEO=0 / INSTAGRAM_VIDEO=0 switch it off; VIDEO_TUR=kanal runs it now", async () => {
-  assert.deepEqual(K.options({}), { telegram: { on: true, perDay: 6, gapMin: 90, maxAgeH: 12 }, instagram: { on: true, perDay: 6, gapMin: 120, maxAgeH: 48 } });
-  const o = K.options({}), sec = NOW / 1000;
+  assert.deepEqual(K.options({}), { telegram: { on: true, perDay: 10, gapMin: 45, maxAgeH: 12 }, instagram: { on: true, perDay: 10, gapMin: 60, maxAgeH: 48 } });
+  // Mexanika köhnə rəqəmlərlə (VIDEO_TEZLIK=kohne — 2026-11-29-dək standart).
+  const KOHNE = { VIDEO_TEZLIK: "kohne" };
+  assert.deepEqual(K.options(KOHNE), { telegram: { on: true, perDay: 6, gapMin: 90, maxAgeH: 12 }, instagram: { on: true, perDay: 6, gapMin: 120, maxAgeH: 48 } });
+  const o = K.options(KOHNE), sec = NOW / 1000;
   assert.deepEqual(K.sira({ tv: {}, iv: {} }, NOW, o), ["telegram", "instagram"]);
   assert.deepEqual(K.sira({ tv: {}, iv: { a: sec - 200 * 60 }, }, NOW, o), ["telegram", "instagram"]);
   assert.deepEqual(K.sira({ tv: { a: sec - 100 * 60 }, iv: { b: sec - 200 * 60 } }, NOW, o), ["instagram", "telegram"], "ən çoxdan videosu olmayan əvvəl");
   assert.match(K.due({ tv: { a: sec - 60 * 60 }, iv: { b: sec - 60 * 60 } }, NOW, o), /son Telegram videosu 60 dəq əvvəl \(ara 90 dəq\); son Instagram videosu 60 dəq əvvəl \(ara 120 dəq\)/);
-  assert.match(K.due({ tv: Object.fromEntries(Array.from({ length: 6 }, (_, i) => [`v${i}`, sec - (i + 2) * 3600])) }, NOW, K.options({ INSTAGRAM_VIDEO: "0" })), /24 saatda 6 Telegram videosu/);
+  assert.match(K.due({ tv: Object.fromEntries(Array.from({ length: 6 }, (_, i) => [`v${i}`, sec - (i + 2) * 3600])) }, NOW, K.options({ ...KOHNE, INSTAGRAM_VIDEO: "0" })), /24 saatda 6 Telegram videosu/);
   assert.match(K.due({}, NOW, K.options({ TELEGRAM_VIDEO: "0", INSTAGRAM_VIDEO: "0" })), /TELEGRAM_VIDEO=0.*INSTAGRAM_VIDEO=0/);
   assert.equal(K.due({ tv: { a: sec - 60 } }, NOW, K.options({ INSTAGRAM_VIDEO: "0" }), true), "", "VIDEO_TUR=kanal: ara gözlənmir");
 

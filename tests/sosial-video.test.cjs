@@ -213,12 +213,51 @@ test("video: a story that breaks the site's source rule (red line 2) never becom
   await assert.rejects(V.render({ ...fixture, text: "pis izah" }, path.join(os.tmpdir(), "x.mp4"), { policy: a => (a.summary === "pis izah" ? "x" : ""), cats, log: () => {} }), /izah/);
 });
 
-test("sosial-video: owner 2026-11-24 — ten times more own videos: every 30-minute window, at most 30 a day (Facebook limit)", () => {
-  assert.deepEqual(SV.options({}), { minSources: 4, maxAgeH: 3, gapMin: 30, perDay: 30, from: 8, to: 23 });
+test("sosial-video: owner 2026-11-29 — 3–4 videos an hour: every 15-minute window, at most 64 a day; VIDEO_TEZLIK=kohne restores 30 minutes / 30 a day (owner 2026-11-24)", () => {
+  assert.deepEqual(SV.options({}), { minSources: 4, maxAgeH: 3, gapMin: 15, perDay: 64, from: 8, to: 23 });
   const st = SV.readState("/yoxdur", NOW), opt = SV.options({});
-  assert.equal(SV.due({ ...st, _last: NOW / 1000 - 25 * 60 }, NOW, opt), "", "hər 30 dəqiqəlik pəncərədə video (dözüm 7 dəq)");
+  assert.equal(SV.due({ ...st, _last: NOW / 1000 - 12 * 60 }, NOW, opt), "", "hər 15 dəqiqəlik pəncərədə video (dözüm 3 dəq)");
+  assert.match(SV.due({ ...st, _last: NOW / 1000 - 10 * 60 }, NOW, opt), /10 dəq əvvəl, növbəti 2 dəq/);
+  const v = n => Object.fromEntries(Array.from({ length: n }, (_, i) => [`v${i}`, NOW / 1000 - i * 900]));
+  assert.equal(SV.due({ ...st, v: v(40) }, NOW, opt), "");
+  assert.match(SV.due({ ...st, v: v(64) }, NOW, opt), /24 saatda 64 video/);
+  const k = SV.options({ VIDEO_TEZLIK: "kohne" });
+  assert.deepEqual([k.gapMin, k.perDay], [30, 30]);
+  assert.match(SV.due({ ...st, v: v(30) }, NOW, k), /24 saatda 30 video/);
+  assert.equal(SV.due({ ...st, _last: NOW / 1000 - 25 * 60 }, NOW, k), "", "köhnə: 30 dəqiqəlik pəncərə (dözüm 7 dəq)");
+});
+
+test("sosial-video: frequency safety — a platform limit answer (2207051, spam, too many, #4/#368) drops the pace to 30 minutes / 30 a day for GERI_SAAT hours and is kept in state", async () => {
+  for (const m of ['{"error":{"code":9,"error_subcode":2207051}}', "(#368) The action attempted has been deemed abusive", "Application request limit reached (#4)", "spam"]) assert.ok(SV.GERI_KOD.test(m), m);
+  for (const m of ["ProcessingFailedError retriable: false", "HTTP 500", "emal: {\"status\":\"ERROR\"}"]) assert.ok(!SV.GERI_KOD.test(m), m);
+  const st = SV.readState("/yoxdur", NOW), opt = SV.options({}), geri = { t: NOW / 1000 - 3600, net: "instagram", sebeb: "2207051" };
+  assert.match(SV.due({ ...st, geri, _last: NOW / 1000 - 15 * 60 }, NOW, opt), /növbəti 8 dəq sonra \(sığorta: instagram məhdudiyyəti/);
   const v = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`v${i}`, NOW / 1000 - i * 1800]));
-  assert.match(SV.due({ ...st, v }, NOW, opt), /24 saatda 30 video/);
+  assert.match(SV.due({ ...st, geri, v }, NOW, opt), /24 saatda 30 video \(hədd 30\) \(sığorta/);
+  assert.equal(SV.due({ ...st, geri: { ...geri, t: NOW / 1000 - 25 * 3600 }, _last: NOW / 1000 - 15 * 60 }, NOW, opt), "", "24 saatdan sonra özü qalxır");
+  // Paylaşımda məhdudiyyət cavabı: state.geri yazılır; vəziyyət faylından oxunur.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "geri-"));
+  fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "g".repeat(16), title: "Sınaq", text: "Mətn.", link: "https://8ulduz.az/", tur: "kanal" }));
+  fs.writeFileSync(path.join(dir, "video.mp4"), "v");
+  const state = SV.readState("/yoxdur", NOW), logs = [];
+  const fetch = async u => ({ ok: false, status: 400, json: async () => ({ error: { message: "spam", code: 368 } }), text: async () => "" });
+  await SV.paylas({ dir, env: { FB_PAGE_TOKEN: "tok", FB_PAGE_ID: "1", INSTAGRAM: "0" }, now: NOW, state, fetch, log: s => logs.push(s) });
+  assert.equal(state.geri?.net, "facebook", logs.join("\n"));
+  const f = path.join(dir, "state.json");
+  fs.writeFileSync(f, JSON.stringify(state));
+  assert.equal(SV.readState(f, NOW).geri.net, "facebook");
+});
+
+test("sosial-video: Facebook queue — at most 30 Reels in 24 h (official API limit), strong videos (hot, news, channel, weather) 25 minutes after the last Reels, the rest 40", () => {
+  const sec = NOW / 1000, st = { facebook: { a: sec - 30 * 60 } };
+  assert.equal(SV.fbNovbe(st, NOW, { tur: "kanal" }, {}), "");
+  assert.match(SV.fbNovbe(st, NOW, { tur: "x" }, {}), /son Reels 30 dəq əvvəl, zəif növ — ara 40 dəq/);
+  assert.equal(SV.fbNovbe(st, NOW, { tur: "x", qaynar: { say: 6 } }, {}), "", "qaynar hadisə güclüdür");
+  assert.match(SV.fbNovbe({ facebook: { a: sec - 10 * 60 } }, NOW, {}, {}), /ara 25 dəq/);
+  const dolu = { facebook: Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`f${i}`, sec - 3600 - i * 1800])) };
+  assert.match(SV.fbNovbe(dolu, NOW, { tur: "kanal" }, {}), /24 saatda 30 Reels \(hədd 30\)/);
+  assert.equal(SV.fbNovbe(dolu, NOW, { tur: "kanal" }, { VIDEO_TEZLIK: "kohne" }), "", "köhnə qayda: növbə yoxdur");
+  assert.equal(SV.fbNovbe(dolu, NOW, { tur: "kanal" }, { FB_GUNDE: "40" }), "");
 });
 
 test("sosial-video: when a video goes — Baku day hours, 2 hours apart, at most 8 a day (all owner-tunable)", () => {
@@ -410,6 +449,11 @@ test("sosial-video: Instagram Reels — resumable upload, waits for FINISHED, ca
   const m3 = meta({ quota: 100 }), logs = [];
   assert.deepEqual(await SV.paylas({ dir, env: { ...ENV, VIDEO_FACEBOOK: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: m3.f, log: s => logs.push(s) }), { posted: [], failed: [] });
   assert.ok(logs.some(s => /hədd dolub/.test(s)) && !m3.calls.some(c => /\/media$/.test(c.url)));
+  // Son 10 yer şəkilli postlarındır (2026-11-29): 90/100-də video getmir, 89-da gedir.
+  const logs3b = [];
+  assert.deepEqual((await SV.paylas({ dir, env: { ...ENV, VIDEO_FACEBOOK: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: meta({ quota: 90 }).f, log: s => logs3b.push(s) })).posted, []);
+  assert.ok(logs3b.some(s => /hədd dolub: 90\/100 \(son 10 yer şəkilli postlarındır\)/.test(s)), logs3b.join("\n"));
+  assert.deepEqual((await SV.paylas({ dir, env: { ...ENV, VIDEO_FACEBOOK: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: meta({ quota: 89 }).f, log: () => {} })).posted, ["instagram"]);
   // rupload «ProcessingFailedError» (retriable: false; 2026-11-26: serverin ~30 s vaxt həddi, fayldan asılı deyil) — hər təkrar yeni
   // konteynerlə, ən çox VIDEO_IG_CEHD (4) cəhd; təkrardan əvvəl köhnə konteyner FINISHED-dirsə yenidən yüklənmir.
   const igRun = (m, logs = [], extra = {}) => SV.paylas({ dir, env: { ...ENV, VIDEO_FACEBOOK: "0", VIDEO_IG_RETRY_MS: "0", ...extra }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: m.f, log: s => logs.push(s) });

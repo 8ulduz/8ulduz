@@ -63,8 +63,8 @@ test("qaynar: works at night too (owner, 2026-11-29: «gecədə olsa olsun»; QA
   st._last = NOW / 1000 - 5 * 60;
   assert.match(SV.due(st, NOW, opt), /son video 5 dəq əvvəl/, "adi video fasilə gözləyir");
   assert.equal(SV.qaynarDue(st, NOW, opt, SV.qaynarOptions({})), "", "qaynar hadisə gözləmir");
-  for (let i = 0; i < 30; i++) st.v[`x${i}`] = NOW / 1000 - 60 * i;
-  assert.match(SV.qaynarDue(st, NOW, opt, SV.qaynarOptions({})), /24 saatda 30 video/);
+  for (let i = 0; i < 64; i++) st.v[`x${i}`] = NOW / 1000 - 60 * i;
+  assert.match(SV.qaynarDue(st, NOW, opt, SV.qaynarOptions({})), /24 saatda 64 video/);
   // «Vaxtdır?»: fasilədə adi halda «yox», qaynar hadisə varsa «var» (ffmpeg qurulur).
   const s2 = SV.readState("/yoxdur", NOW); s2._last = NOW / 1000 - 5 * 60;
   assert.equal(SV.vaxtLazim(s2, NOW, {}, () => {}, []), false);
@@ -237,4 +237,33 @@ test("qaynar: the daily report puts our hot-event video next to each rival's fir
   const f = path.join(tmp(), "s.json");
   fs.writeFileSync(f, JSON.stringify({ qv: { a: { t: NOW / 1000 - 3600, ilk: iso(NOW) }, b: { t: NOW / 1000 - 4 * 86400 } } }));
   assert.deepEqual(Object.keys(SV.readState(f, NOW).qv), ["a"]);
+});
+
+test("daily report: hour-by-hour posts per network (Instagram target 3–4, Facebook ~2) and why an hour fell short (empty windows); the safety switch is shown", () => {
+  const QH = require("../.github/scripts/qaynar-hesabat.cjs");
+  const t = (h, m) => Date.parse(`2026-11-27T${String(h - 4).padStart(2, "0")}:${String(m).padStart(2, "0")}:00Z`) / 1000;   // Bakı saatı
+  const now = Date.parse("2026-11-28T04:41:00Z");
+  const state = {
+    instagram: { a: t(9, 2), b: t(9, 17), c: t(9, 32), d: t(9, 47), e: t(10, 17) },
+    facebook: { a: t(9, 2), c: t(9, 32), e: t(10, 17) },
+    pn: { [t(10, 2)]: { n: [], s: "namizəd yoxdur — dunya: son dünya videosu 30 dəq əvvəl (ara 45 dəq)" }, [t(10, 32)]: { n: [], tur: "kanal", s: "seçildi, son qapıda saxlandı — Sınaq" },
+      [t(10, 47)]: { n: [], s: "namizəd yoxdur — dunya: son dünya videosu 30 dəq əvvəl (ara 45 dəq)" }, [t(9, 2)]: { n: ["facebook", "instagram"], tur: "xeber" } },
+    geri: { t: t(11, 0), net: "instagram", sebeb: "2207051" },
+  };
+  const L = QH.saatbasaat(state, now).join("\n");
+  assert.ok(L.includes("| 09:00 | 4 | 2 |  |"), L);
+  assert.ok(L.includes("| 10:00 | 1 ⚠ | 1 | namizəd yoxdur — dunya: son dünya videosu 30 dəq əvvəl (ara 45 dəq) ×2; seçildi, son qapıda saxlandı — Sınaq |"), L);
+  assert.ok(L.includes("| 11:00 | 0 ⚠ | 0 | pəncərə işləmədi və ya ara/hədd |"), L);
+  assert.match(L, /Cəmi: Instagram 5, Facebook 3/);
+  assert.match(L, /Instagram hədəfinə çatmayan saat: 15 \/ 16/);
+  assert.match(L, /Sığorta işləyib.*instagram — 2207051/);
+});
+
+test("window log and safety state survive in the state file: readState keeps the window log 3 days and the safety record", () => {
+  const f = path.join(tmp(), "s.json");
+  fs.writeFileSync(f, JSON.stringify({ pn: { [NOW / 1000 - 3600]: { n: [], s: "namizəd yoxdur" }, [NOW / 1000 - 4 * 86400]: { n: ["instagram"] } }, geri: { t: NOW / 1000, net: "facebook", sebeb: "spam" } }));
+  const r = SV.readState(f, NOW);
+  assert.deepEqual(Object.keys(r.pn), [String(NOW / 1000 - 3600)]);
+  assert.equal(r.geri.net, "facebook");
+  assert.equal(SV.readState("/yoxdur", NOW).geri, undefined);
 });

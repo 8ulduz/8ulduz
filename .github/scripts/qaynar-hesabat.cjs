@@ -117,6 +117,28 @@ async function sahibeYaz(env, text, f = globalThis.fetch) {
   } catch { return false; }
 }
 
+// Saatbasaat paylaşım (sahib, 2026-11-29: «saatda instaqram azı 3 çoxu 4 video. facebook 2»): son 24 saatın Bakı saatları (08–23) üzrə
+// Instagram və Facebook videoları (sosial-video keşi: state.instagram, state.facebook) və hədəfə çatmayan saatın səbəbi — o saatın boş
+// pəncərələri (state.pn: «namizəd yoxdur», hansı qapı saxladı, son qapıda saxlanan video). Sığorta (state.geri) varsa yazılır.
+function saatbasaat(state, now, { igHedef = 3, fbHedef = 2, from = 8, to = 23 } = {}) {
+  const sec = now / 1000, saat = t => new Date(Number(t) * 1000 + 4 * 3600e3).getUTCHours();
+  const gun = o => Object.values(o || {}).map(Number).filter(t => sec - t < 86400);
+  const ig = gun(state.instagram), fb = gun(state.facebook), bos = Object.entries(state.pn || {}).filter(([k, o]) => sec - Number(k) < 86400 && !(o?.n || []).length);
+  const L = ["### Saatbasaat paylaşım (son 24 saat, Bakı)", "", `Hədəf: Instagram saatda ${igHedef}–4, Facebook saatda ~${fbHedef} (24 saatda 30 Reels). Cəmi: Instagram ${ig.length}, Facebook ${fb.length}.`, "",
+    "| Saat | Instagram | Facebook | Hədəfə çatmayanda səbəb (boş pəncərələr) |", "|---|---|---|---|"];
+  let az = 0;
+  for (let h = from; h <= to; h++) {
+    const i = ig.filter(t => saat(t) === h).length, f = fb.filter(t => saat(t) === h).length;
+    const sebeb = i < igHedef ? Object.entries(bos.filter(([k]) => saat(k) === h).reduce((o, [, p]) => ((o[p.s] = (o[p.s] || 0) + 1), o), {}))
+      .sort((a, b) => b[1] - a[1]).slice(0, 2).map(([s, n]) => `${String(s).replace(/\|/g, "/").slice(0, 90)}${n > 1 ? ` ×${n}` : ""}`).join("; ") || "pəncərə işləmədi və ya ara/hədd" : "";
+    if (i < igHedef) az++;
+    L.push(`| ${String(h).padStart(2, "0")}:00 | ${i}${i < igHedef ? " ⚠" : ""} | ${f} | ${sebeb} |`);
+  }
+  L.push("", `Instagram hədəfinə çatmayan saat: ${az} / ${to - from + 1}.`);
+  if (state.geri && sec - Number(state.geri.t) < 86400) L.push(`**Sığorta işləyib** (${baku(Number(state.geri.t) * 1000)}): ${state.geri.net} — ${state.geri.sebeb}. Tezlik 24 saat əvvəlki səviyyədədir (ara 30 dəq, gündə 30).`);
+  return L;
+}
+
 async function main() {
   const env = process.env;
   let state = {};
@@ -147,11 +169,12 @@ async function main() {
     await sahibeYaz(env, `8ulduz.az — YouTube: hesab videoları avtomatik DAYANDIRILDI.\nSəbəb: ${dur.sebeb}\nVideo: https://youtu.be/${dur.v}\nYenidən açmaq: Variables HESAB_YOUTUBE_ACIQ=${dur.t}`);
     process.exitCode = 1;   // iş qırmızı: GitHub sahibə bildiriş göndərir (dayanma qalanadək hər gün)
   }
+  L.push("", ...saatbasaat(state, Date.now()));
   const t2 = L.join("\n") + "\n";
   console.log(t2);
   if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, t2);
   fs.writeFileSync("qaynar-hesabat.json", JSON.stringify({ at: new Date().toISOString(), rows, hesab: hs }, null, 1));
 }
 
-module.exports = { HESABLAR, eyni, muqayise, cedvel, siqnalHokmu, sahibeYaz };
+module.exports = { HESABLAR, eyni, muqayise, cedvel, siqnalHokmu, sahibeYaz, saatbasaat };
 if (require.main === module) main().catch(e => { console.error(`qaynar-hesabat: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });

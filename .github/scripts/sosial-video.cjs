@@ -1,6 +1,6 @@
 // Video xəbərlər Facebook səhifəsində və Instagram-da (Reels) — sahib, 2026-11-22: «Facebook-da video xəbərlər verilsin…
 // İnstagramda videolar verilsin. Videolarda başda 8ulduz.az yazılsın.» Araşdırma və seçimlər: docs/sosial-video.md.
-// .github/workflows/sosial-video.yml 30 dəqiqədən bir işə salır:
+// .github/workflows/sosial-video.yml 15 dəqiqədən bir işə salır (2026-11-29-dək 30; tezlik: options, fbNovbe, geriAktiv):
 //   node sosial-video.cjs sec <news.json> <qovluq>        vaxtıdırsa xəbər seçir: <qovluq>/xeber.json, GITHUB_OUTPUT «hazir=1»
 //   node sosial-video.cjs numune <xəbər.json> <qovluq>    PR yoxlaması: verilən nümunə xəbər (paylaşılmır)
 //   (arada video-xeber.cjs <qovluq>/xeber.json <qovluq>/video.mp4 videonu hazırlayır)
@@ -54,18 +54,42 @@ const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== 
 const KEEP_S = 3 * 86400;
 const UA = "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)";
 
+// Tezlik (sahib, 2026-11-29: «1 saatda 3-4 video getsin… saatda instaqram azı 3 çoxu 4 video. facebook 2»): yoxlama pəncərəsi 15 dəqiqə
+// (pipeline.sh video_loop, cron «2,17,32,47»), video 15 dəqiqədən bir, gündə ən çox 64 (16 saat × 4). Instagram hər videonu alır
+// (kvota: 24 saatda 100 post, şəkillərlə birlikdə — IG_KVOTA_MAX), Facebook-a 24 saatda 30 Reels (rəsmi API həddi) — fbNovbe güclü
+// videonu öndə saxlayır. Bir dəyişənlə əvvəlki qaydaya: VIDEO_TEZLIK=kohne (30 dəqiqə, gündə 30, mənbələrin köhnə hədləri).
+const kohne = (env = process.env) => env.VIDEO_TEZLIK === "kohne";
 function options(env = process.env) {
   const [from, to] = String(env.VIDEO_SAAT || "8-23").split("-").map(Number);
   return {
     // Mənbə həddinin ilkin dəyəri profildədir (lent.min_menbe; az: 4) — dəyişən (Variables) onu yenə üstələyir.
     minSources: num(env.VIDEO_MIN_SOURCES, num(env.SOCIAL_MIN_SOURCES, dil().lent.min_menbe)),
     maxAgeH: num(env.VIDEO_MAX_AGE_H, 3),
-    // Sahib, 2026-11-24: «öz video sayımızı 10 dəfə artırmaq lazımdır». 10 qat (80) Facebook-un API həddini (24 saatda 30 Reels) keçir;
-    // hər platforma öz həddinə qədər: 30 dəqiqədən bir (hər yoxlama pəncərəsi), gündə 30 (əvvəl 120 dəqiqə, 8).
-    gapMin: num(env.VIDEO_MIN_GAP_MIN, 30),
-    perDay: num(env.VIDEO_GUNDE, 30),
+    // Sahib, 2026-11-24: «öz video sayımızı 10 dəfə artırmaq lazımdır» (30 dəqiqə, gündə 30); 2026-11-29: saatda 3–4 (15 dəqiqə, gündə 64).
+    gapMin: num(env.VIDEO_MIN_GAP_MIN, kohne(env) ? 30 : 15),
+    perDay: num(env.VIDEO_GUNDE, kohne(env) ? 30 : 64),
     from: Number.isInteger(from) ? from : 8, to: Number.isInteger(to) ? to : 23,
   };
+}
+// Sığorta (koordinator, 2026-11-29): Instagram/Facebook məhdudiyyət cavabı verəndə (2207051 — 2026-11-13-də Instagram bizə qoymuşdu, spam,
+// «too many», kod 4/32/368/613) tezlik GERI_SAAT (24) saat əvvəlki səviyyəyə enir: ara 30 dəqiqə, gündə 30. state.geri-yə yazılır,
+// gündəlik hesabatda görünür; vaxtı bitəndə özü qalxır.
+const GERI_KOD = /2207051|spam|too many|rate limit|limit(?:i)? (?:reached|exceeded)|\(#(?:4|32|368|613)\)|"code":\s*(?:4|32|368|613)\b/i;
+const geriAktiv = (state, now, env = process.env) => {
+  const g = state?.geri;
+  return g && now / 1000 - Number(g.t) < num(env.GERI_SAAT, 24) * 3600 ? g : null;
+};
+// Facebook növbəsi: 24 saatda FB_GUNDE (30, rəsmi Reels API həddi) — saatda ~2. Güclü video (qaynar, xəbər, kanal, hava) son FB
+// videosundan FB_ARA_MIN (25) dəqiqə sonra gedir, qalanı (dünya, X, hesab) FB_ZEIF_ARA_MIN (40) sonra: pay əvvəl güclüyə çatır, ilk 30
+// təsadüfi olmur. Boş sətir — gedir; yoxsa səbəb.
+const fbGuclu = x => Boolean(x?.qaynar) || ["", "xeber", "kanal", "hava"].includes(String(x?.tur || ""));
+function fbNovbe(state, now, x, env = process.env) {
+  if (kohne(env)) return "";
+  const sec = now / 1000, ts = Object.values(state?.facebook || {}).map(Number).filter(t => sec - t < 86400);
+  const hedd = num(env.FB_GUNDE, 30);
+  if (ts.length >= hedd) return `Facebook: 24 saatda ${ts.length} Reels (hədd ${hedd})`;
+  const ara = fbGuclu(x) ? num(env.FB_ARA_MIN, 25) : num(env.FB_ZEIF_ARA_MIN, 40), son = ts.length ? Math.round((sec - Math.max(...ts)) / 60) : Infinity;
+  return son < ara ? `Facebook: son Reels ${son} dəq əvvəl, ${fbGuclu(x) ? "" : "zəif növ — "}ara ${ara} dəq (24 saatda 30 Reels həddi, saatda ~2)` : "";
 }
 
 function readState(file, now) {
@@ -75,6 +99,8 @@ function readState(file, now) {
   return { v: keep(s.v), skip: keep(s.skip), t: keep(s.t), facebook: keep(s.facebook), instagram: keep(s.instagram), klip: keep(s.klip), hava: keep(s.hava), m: keep(s.m), dv: keep(s.dv), dm: keep(s.dm), xv: keep(s.xv), xm: keep(s.xm), tv: keep(s.tv), iv: keep(s.iv), km: keep(s.km), q: keep(s.q), qy: keep(s.qy), hv: keep(s.hv),
     sx: Object.fromEntries(Object.entries(s.sx && typeof s.sx === "object" ? s.sx : {}).filter(([, o]) => o && sec - Number(o.t) < 21 * 86400)),
     qv: Object.fromEntries(Object.entries(s.qv && typeof s.qv === "object" ? s.qv : {}).filter(([, o]) => o && sec - Number(o.t) < KEEP_S)),
+    // pn: pəncərə jurnalı (açar — vaxt), geri: tezliyin sığortası (geriAktiv).
+    pn: Object.fromEntries(Object.entries(s.pn && typeof s.pn === "object" ? s.pn : {}).filter(([k, o]) => o && sec - Number(k) < KEEP_S)), ...(s.geri ? { geri: s.geri } : {}),
     topics: (Array.isArray(s.topics) ? s.topics : []).filter(x => x && sec - (x.posted || 0) < S.TOPIC_H * 3600), _last: s._last || 0 };
 }
 const writeState = (file, state) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(state)); };
@@ -89,10 +115,12 @@ const gapTol = gapMin => Math.min(GAP_TOL_MIN, Math.floor(gapMin / 4));
 function due(state, now, opt) {
   const sec = Math.floor(now / 1000), h = new Date(now + 4 * 3600e3).getUTCHours();   // Bakı vaxtı (UTC+4)
   if (h < opt.from || h > opt.to) return `Bakı vaxtı ${h}:00 — video ${opt.from}:00–${opt.to}:59 arası gedir`;
-  const ago = Math.round((sec - (state._last || 0)) / 60), gap = opt.gapMin - gapTol(opt.gapMin);
-  if (ago < gap) return `son video ${ago} dəq əvvəl, növbəti ${gap - ago} dəq sonra`;
+  const geri = geriAktiv(state, now), gapMin = geri ? Math.max(opt.gapMin, 30) : opt.gapMin, perDay = geri ? Math.min(opt.perDay, 30) : opt.perDay;
+  const neden = geri ? ` (sığorta: ${geri.net} məhdudiyyəti — tezlik əvvəlki səviyyədə)` : "";
+  const ago = Math.round((sec - (state._last || 0)) / 60), gap = gapMin - gapTol(gapMin);
+  if (ago < gap) return `son video ${ago} dəq əvvəl, növbəti ${gap - ago} dəq sonra${neden}`;
   const day = Object.values(state.v || {}).filter(t => sec - t < 86400).length;
-  if (day >= opt.perDay) return `24 saatda ${day} video (hədd ${opt.perDay})`;
+  if (day >= perDay) return `24 saatda ${day} video (hədd ${perDay})${neden}`;
   return "";
 }
 
@@ -622,7 +650,8 @@ ${maraqliTag(x)} #video`
   : `${S.cut(x.title, 300)}\n\n${S.cut(x.text, 1200)}\n\n${etrafli(P().profil_kecid)}\n\n${igAbune(x)}${credit(x)}\n\n${tag(x)} #video`);
 
 const wait = ms => new Promise(ok => setTimeout(ok, ms));
-const SECIM_MAX = 4, KLIP_MIN = 2;
+// SECIM_MAX: 2026-11-29 ölçüsündə «namizəd yoxdur» pəncərələrinin 9/9-u cəhd həddində dayanmışdı — 6.
+const SECIM_MAX = 6, KLIP_MIN = 2;
 // Hadisə videosunda yalnız hadisənin real videosu (sahib, 2026-11-29: «Videolarımızda yalnız hadisənin real videosu olsun!!!!»):
 // mənbənin öz video faylı yoxdursa xəbər videosu hazırlanmır — xəbərin şəkillərindən slayd, başlıq kartı və bank klipi hadisə videosu
 // sayılmır (#372-nin ehtiyat pillələri yalnız VIDEO_REAL=0 ilə). X, dünya və kanal videoları onsuz da real kadrdır; xidmət videolarına
@@ -686,7 +715,9 @@ function networks(env = process.env) {
     async post(x, video, f, log) {
       const q = `access_token=${encodeURIComponent(this.token)}`, get = u => f(u, { signal: AbortSignal.timeout(15000) }).then(json).catch(() => ({}));
       const lim = (await get(`${root}${encodeURIComponent(this.ig)}/content_publishing_limit?fields=quota_usage,config&${q}`))?.data?.[0];
-      if (lim?.quota_usage != null && Number(lim.quota_usage) >= (Number(lim?.config?.quota_total) || 100)) return { skip: `24 saatlıq hədd dolub: ${lim.quota_usage}` };
+      // Kvotanın son IG_KVOTA_PAY (10) yeri şəkilli postlara (social.cjs, 2 saatdan bir) qalır: video onları sıxışdırmasın.
+      const kvota = Number(lim?.config?.quota_total) || 100, pay = kohne(env) ? 0 : num(env.IG_KVOTA_PAY, 10);
+      if (lim?.quota_usage != null && Number(lim.quota_usage) >= kvota - pay) return { skip: `24 saatlıq hədd dolub: ${lim.quota_usage}/${kvota}${pay ? ` (son ${pay} yer şəkilli postlarındır)` : ""}` };
       // rupload «ProcessingFailedError» (retriable: false) — 2026-11-26 ölçüsü, 25–26 noyabrın 39 cəhdi: fayldan asılı deyil. Hər rədd
       // faylın ölçüsündən asılı olmayaraq (4,7–46 MB) yükləmə sorğusundan ~30 s sonra gəlir (serverin öz vaxt həddi); eyni fayl yeni
       // konteynerlə 60 s sonra 22 dəfədən 13-ündə keçdi, iki cəhdlə 9 video (23%) getmədi. Ona görə VIDEO_IG_CEHD (4) cəhd, hər dəfə yeni
@@ -989,6 +1020,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   for (const net of nets) {
     try {
       if (x.tur === "hesab" && VHS.sebekeSondu(net.name, env)) { log(`${net.name}: hesab videosu bu şəbəkədə söndürülüb (HESAB_${net.name.toUpperCase()}=0)`); continue; }
+      if (net.name === "facebook") { const n = fbNovbe(state, now, x, env); if (n) { log(`facebook: video ötürülür (${n})`); res.novbe = n; continue; } }
       if (!(await net.prepare(f, log))) continue;
       const r = await net.post({ ...x, ...gorunen, cover_s: meta.cover_s }, video, f, log);
       if (r?.skip) { log(`${net.name}: video ötürülür (${r.skip})`); continue; }
@@ -1000,6 +1032,10 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
     } catch (e) {
       res.failed.push(net.name);
       log(`${net.name}: video alınmadı — ${hide(e)}`);
+      if (GERI_KOD.test(hide(e))) {
+        state.geri = { t, net: net.name, sebeb: hide(e).slice(0, 200) };
+        log(`::warning::${net.name}: məhdudiyyət cavabı — tezlik ${num(env.GERI_SAAT, 24)} saat əvvəlki səviyyəyə enir (ara 30 dəq, gündə 30)`);
+      }
     }
   }
   // Hava videosu ayrıca qaydadır: xəbər videosunun siyahısına (fasilə, gündəlik hədd, mövzu) düşmür.
@@ -1007,6 +1043,8 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   // Qaynar hadisənin videosu (sosial-video.cjs qaynarlar): rəqiblərlə gündəlik müqayisə üçün (qaynar-hesabat.cjs) — ilk xəbər, siqnal,
   // paylaşım anı və şəbəkələr.
   // Oxunuş sınağı (video_qrup.py; sinaq-hesabat.cjs): qrup, qol, səs ölçüsü və şəbəkə nömrələri 21 gün saxlanır (iki həftəlik sınaq + ara).
+  // Pəncərə jurnalı (saatbasaat hesabat, qaynar-hesabat.cjs): paylaşım anı, şəbəkələr, növ.
+  (state.pn ||= {})[t] = { n: res.posted, tur: x.tur || "xeber", ...(res.failed.length ? { x: res.failed } : {}) };
   const sq = meta.ses_qrup || x.ses_qrup;
   if (sq && res.posted.length) (state.sx ||= {})[x.id] = { t, grup: sq.grup, qol: sq.qol, dil: sq.dil || "", tur: x.tur || "xeber", title: x.title, ids,
     dur: Number(meta.duration) || 0, orijinal: Boolean(meta.orijinal_ses), ...(meta.qisaKlip ? { qisa: true } : {}) };
@@ -1099,7 +1137,10 @@ async function main() {
     const { app, articles } = await lent(a1);
     // xarici: dünya və X videolarının mənbəsi lentin siyahısında deyil — xarici mənbə qaydası (topics.cjs xariciPozur).
     const args = { articles, state, now, policy: a => app.policyViolation(a), xarici: a => app.xariciPozur(a), cats: app.CATS, dir: a2, app, arxiv: VA.kitabxana(process.env, console.log) };
-    await ortukluSec(args, { log: console.log });
+    // Pəncərə jurnalı: video seçilmədisə səbəbi (son «video:» sətri) — saatbasaat hesabatda «hədəfə niyə çatmadı».
+    const son = [];
+    const x = await ortukluSec(args, { log: l => { console.log(l); if (/^video: /.test(String(l))) son.push(String(l)); } });
+    if (!x) (state.pn ||= {})[Math.floor(now / 1000)] = { n: [], s: String(son.at(-1) || "namizəd yoxdur").replace(/^video: /, "").slice(0, 160) };
     writeState(stateFile, state);
     return;
   }
@@ -1108,6 +1149,7 @@ async function main() {
     // yenə o seçilir, yenə saxlanır və növbəni tutur (2026-11-29: eyni dünya videosu 14:48, 15:08 və 15:17 işlərində dalbadal seçildi,
     // hər dəfə «Yad örtük»də saxlandı — 13:47-dən sonra heç bir video getmədi). Hava videosu günə bağlıdır, nömrəsi yoxdur — yazılmır.
     const x = saxlananNamized(a1, state, now);
+    if (x) (state.pn ||= {})[Math.floor(now / 1000)] = { n: [], tur: x.tur || "xeber", s: `seçildi, son qapıda saxlandı — ${S.clean(x.title).slice(0, 80)}` };
     if (x) { writeState(stateFile, state); console.log(`video: saxlanan namizəd ötürülənlərə yazıldı (bir də seçilməyəcək) — ${S.clean(x.title)}`); }
     else console.log("video: saxlanan namizəd yoxdur (xeber.json oxunmadı və ya hava videosudur)");
     return;
@@ -1124,6 +1166,6 @@ async function main() {
   process.exitCode = 2;
 }
 
-module.exports = { saxlananNamized, options, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
+module.exports = { saxlananNamized, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });

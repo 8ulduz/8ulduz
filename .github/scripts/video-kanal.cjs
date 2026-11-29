@@ -41,6 +41,7 @@ const HED = { min: VS.SERH_MIN.simvol, max: 650, sentMin: VS.SERH_MIN.cumle, sen
 const BASLIQ_MIN = 25, BASLIQ_MAX = 110;
 const clean = S.clean;
 const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== "" ? Number(v) : d);
+const kohne = env => env.VIDEO_TEZLIK === "kohne";   // tezlik: sosial-video.cjs options (2026-11-29: saatda 3–4; köhnə — bir dəyişənlə)
 const idOf = s => crypto.createHash("sha1").update(String(s)).digest("hex").slice(0, 16);
 const ENT = { quot: '"', amp: "&", apos: "'", lt: "<", gt: ">", nbsp: " ", laquo: "«", raquo: "»", ndash: "–", mdash: "—", hellip: "…", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“" };
 const unent = s => String(s ?? "").replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
@@ -208,8 +209,8 @@ const basliq0 = metn => S.cut(String(metn || "").split("\n")[0], 160);
 // Hər platformanın öz həddi və arası (state.tv, state.iv: video → vaxt); ümumi fasiləyə və gündəlik 30-a (VIDEO_GUNDE) sayılır.
 function options(env = process.env) {
   return {
-    telegram: { on: env.TELEGRAM_VIDEO !== "0", perDay: num(env.TELEGRAM_GUNDE, 6), gapMin: num(env.TELEGRAM_ARA_MIN, 90), maxAgeH: num(env.TELEGRAM_MAX_SAAT, 12) },
-    instagram: { on: env.INSTAGRAM_VIDEO !== "0", perDay: num(env.INSTAGRAM_GUNDE, 6), gapMin: num(env.INSTAGRAM_ARA_MIN, 120), maxAgeH: num(env.INSTAGRAM_MAX_SAAT, 48) },
+    telegram: { on: env.TELEGRAM_VIDEO !== "0", perDay: num(env.TELEGRAM_GUNDE, kohne(env) ? 6 : 10), gapMin: num(env.TELEGRAM_ARA_MIN, kohne(env) ? 90 : 45), maxAgeH: num(env.TELEGRAM_MAX_SAAT, 12) },
+    instagram: { on: env.INSTAGRAM_VIDEO !== "0", perDay: num(env.INSTAGRAM_GUNDE, kohne(env) ? 6 : 10), gapMin: num(env.INSTAGRAM_ARA_MIN, kohne(env) ? 120 : 60), maxAgeH: num(env.INSTAGRAM_MAX_SAAT, 48) },
   };
 }
 const SOND = { telegram: "TELEGRAM_VIDEO=0", instagram: "INSTAGRAM_VIDEO=0" };

@@ -251,10 +251,11 @@ test("dünya videosu: one Gemini call picks by direction and translates; the sit
   assert.ok(st2.skip[x.id]);
 });
 
-test("dünya videosu: its own pace (8 a day, 90 minutes apart), before the news pick, never in the topic list; only in a language that has it", async () => {
-  assert.deepEqual(VD.options({}), { on: true, perDay: 8, gapMin: 90 });
+test("dünya videosu: its own pace (16 a day, 45 minutes apart since 2026-11-29; VIDEO_TEZLIK=kohne — 8 a day, 90 minutes), before the news pick, never in the topic list; only in a language that has it", async () => {
+  assert.deepEqual(VD.options({}), { on: true, perDay: 16, gapMin: 45 });
+  assert.deepEqual(VD.options({ VIDEO_TEZLIK: "kohne" }), { on: true, perDay: 8, gapMin: 90 });
   assert.deepEqual(VD.options({ DUNYA_VIDEO: "0", DUNYA_GUNDE: "3", DUNYA_ARA_MIN: "30" }), { on: false, perDay: 3, gapMin: 30 });
-  const sec = NOW / 1000, o = VD.options({});
+  const sec = NOW / 1000, o = VD.options({ VIDEO_TEZLIK: "kohne" });
   assert.equal(VD.due({ dv: {} }, NOW, o), "");
   assert.match(VD.due({ dv: { a: sec - 60 * 60 } }, NOW, o), /60 dəq əvvəl \(ara 90 dəq\)/);
   assert.equal(VD.due({ dv: { a: sec - 91 * 60 } }, NOW, o), "");
@@ -355,13 +356,15 @@ test("X: the most-watched recent videos, weighted by the Instagram directions, l
   // İşlənmiş video bir də getmir.
   assert.deepEqual(VD.xNamizedler(items, { state: { xv: { [VD.xId("100001")]: NOW / 1000 } }, now: NOW, policy }).map(c => c.x.id), ["100003", "100002"]);
   // Təzəlik (koordinator, 2026-11-29): son 12 saat, sıra baxış sürətinə görə (baxış/saat); əvvəlki qayda X_SIRA=baxis, X_MAX_SAAT=36.
-  assert.deepEqual(VD.xOptions({}), { on: true, perDay: 6, gapMin: 120, minV: 100000, maxAgeH: 12, sira: "suret" });
+  assert.deepEqual(VD.xOptions({}), { on: true, perDay: 12, gapMin: 60, minV: 100000, maxAgeH: 12, sira: "suret" });
+  assert.deepEqual([VD.xOptions({ VIDEO_TEZLIK: "kohne" }).perDay, VD.xOptions({ VIDEO_TEZLIK: "kohne" }).gapMin], [6, 120]);
   assert.deepEqual(VD.xOptions({ X_SIRA: "baxis", X_MAX_SAAT: "36" }).sira, "baxis");
   const teze = xi(100021, { v: 400000, t: new Date(NOW - 2 * 3600e3).toISOString() }), kohne = xi(100022, { v: 1500000, t: new Date(NOW - 11 * 3600e3).toISOString() });
   assert.deepEqual(VD.xNamizedler([kohne, teze], { state: {}, now: NOW, policy }).map(c => c.x.id), ["100021", "100022"], "2 saatda 400 min (200 min/saat) > 11 saatda 1,5 mln (136 min/saat)");
   assert.deepEqual(VD.xNamizedler([kohne, teze], { state: {}, now: NOW, policy, o: VD.xOptions({ X_SIRA: "baxis" }) }).map(c => c.x.id), ["100022", "100021"]);
   assert.deepEqual(VD.xNamizedler([xi(100023, { t: new Date(NOW - 13 * 3600e3).toISOString() })], { state: {}, now: NOW, policy }), [], "12 saatdan köhnə");
-  assert.match(VD.xDue({ xv: { a: NOW / 1000 - 3600 } }, NOW, VD.xOptions({})), /60 dəq əvvəl \(ara 120 dəq\)/);
+  assert.match(VD.xDue({ xv: { a: NOW / 1000 - 3600 } }, NOW, VD.xOptions({ VIDEO_TEZLIK: "kohne" })), /60 dəq əvvəl \(ara 120 dəq\)/);
+  assert.match(VD.xDue({ xv: { a: NOW / 1000 - 1800 } }, NOW, VD.xOptions({})), /30 dəq əvvəl \(ara 60 dəq\)/);
   assert.equal(VD.xDue({ xv: {} }, NOW, VD.xOptions({})), "");
   assert.match(VD.xDue({ xv: {} }, NOW, VD.xOptions({ X_VIDEO: "0" })), /söndürülüb/);
 });
@@ -479,7 +482,7 @@ test("X: a post with too little to say is skipped for good and the next candidat
     assert.equal(await VD.xHazirla({ now: NOW, state: s3, ...o, policy: () => false, dir, log: () => {}, file, deps: { indir: async u => (g3.push(u), "") } }), null);
     assert.deepEqual([Object.keys(s3.skip), g3], [[], []]);
   }
-  assert.equal(VD.X_CEHD, 5, "bir dövrədə ən çox 5 namizəd");
+  assert.equal(VD.X_CEHD, 8, "bir dövrədə ən çox 8 namizəd (2026-11-29: 5-də boş X yoxlamalarının hamısı həddə dayanırdı)");
   // Şərh həddi: silinən videonun mətni keçmir; dünya videosunun mətni keçir.
   assert.match(VS.serhAzdir("Bears-Lions matçı zamanı efirə ABŞ-ın təcili xəbərdarlıq sistemi daxil olub. Stadionda idmançılar yaşıl sahə üzərində dayanaraq oyununu davam etdirirlər."),
     /şərh azdır: 2 cümlə, 153 simvol \(ən az 3 cümlə, 180 simvol\)/);
