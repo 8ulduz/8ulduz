@@ -141,9 +141,16 @@ test("video: «8ulduz.az» is burned in at the top from the first to the last fr
   const esas = gul.filter(r => r.esas), ara = gul.filter(r => !r.esas);
   assert.deepEqual(esas.map(r => r.bucaq).sort((x, y) => x - y), [0, 90, 180, 270], "4 əsas istiqamət");
   assert.deepEqual(ara.map(r => r.bucaq).sort((x, y) => x - y), [45, 135, 225, 315], "4 ara istiqamət");
-  assert.ok(esas.every(r => r.uzun === V.KOMPAS.uzun) && ara.every(r => r.uzun === V.KOMPAS.qisa) && V.KOMPAS.qisa < V.KOMPAS.uzun * 0.7, "əsas şüalar uzun, ara şüalar qısa");
+  assert.ok(esas.every(r => r.uzun === V.KOMPAS.uzun) && ara.every(r => r.uzun === V.KOMPAS.qisa), "əsas şüalar uzun, ara şüalar qısa");
+  // Ara şüalar görünməlidir (koordinator, ilk kadr: «4 guşəli ulduz kimi oxunacaq»): əsasın 60–70%-i, açıq rəngdə (parlaqlıq ≥ 0,85),
+  // telefon miqyasında (≈ 0,6) da ≥ 20 px uzun, ≥ 5 px enli; arxada nazik halqa.
+  const parlaq = h => (0.2126 * parseInt(h.slice(0, 2), 16) + 0.7152 * parseInt(h.slice(2, 4), 16) + 0.0722 * parseInt(h.slice(4, 6), 16)) / 255;
+  assert.ok(V.KOMPAS.qisa >= V.KOMPAS.uzun * 0.6 && V.KOMPAS.qisa <= V.KOMPAS.uzun * 0.7, `ara şüa ${V.KOMPAS.qisa}/${V.KOMPAS.uzun}`);
+  assert.ok(parlaq(V.KOMPAS.reng.ara[0]) >= 0.85 && parlaq(V.KOMPAS.reng.ara[1]) >= 0.6, "ara şüalar açıq rəngdədir");
+  assert.ok(V.KOMPAS.qisa * 0.6 >= 20 && V.KOMPAS.enQisa * 0.6 >= 5, "telefon miqyasında görünür");
+  assert.ok(ev.some(l => span(l)[0] === span(hint)[0] && l.includes(`\\bord2.5\\shad0\\3c&H${V.KOMPAS.reng.halqa.match(/../g).reverse().join("")}&\\1a&HFF&\\p1}`)), "nazik halqa");
   for (const r of gul) for (const y of r.yarilar) assert.ok(ucbucaq.includes(y), `şüa ${r.bucaq}° kadrdadır`);
-  // Şimal ucu narıncı (həm açıq, həm kölgəli yarı), qalan əsas şüalar ağ, ara şüalar boz-mavi.
+  // Şimal ucu narıncı (həm açıq, həm kölgəli yarı), qalan əsas şüalar ağ, ara şüalar açıq (ağdan bir ton sönük).
   const sim = gul.find(r => r.bucaq === 0);
   assert.ok(komp.some(l => /\\1c&H0AA3F5&/.test(l) && l.includes(sim.yarilar[0])), "şimal ucu narıncı");
   assert.ok(sim.tip[1] < 730 - 50 && Math.abs(sim.tip[0] - cx) < 1, "şimal yuxarıdadır");
