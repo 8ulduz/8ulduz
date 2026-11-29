@@ -174,10 +174,13 @@ async function items(url, opt) {
   } catch {}
   return null;
 }
+// Canlı kanal cavab vermirsə (raw.githubusercontent.com ilişib) LIVE_WAIT_MS-dən sonra saytın öz faylına keçilir: əvvəl vaxt həddi yox idi,
+// lent brauzerin öz həddinə qədər (dəqiqələr) fırlanan dairədə qalırdı (audit 2026-11-29).
+const LIVE_WAIT_MS = 2500;
 async function fetchReels() {
   const slot = Math.floor((Date.now() / 1000 - 45) / 60);
   for (const m of [slot, slot - 1]) {
-    const d = await items(`${LIVE}${m}/reels.json`, { cache: "no-store", mode: "cors", credentials: "omit" });
+    const d = await items(`${LIVE}${m}/reels.json`, { cache: "no-store", mode: "cors", credentials: "omit", signal: globalThis.AbortSignal?.timeout?.(LIVE_WAIT_MS) });
     if (d) return d;
   }
   return (await items(`${FILE}?t=${Math.floor(Date.now() / 6e4)}`)) || [];
@@ -187,8 +190,11 @@ async function fetchReels() {
 // MEMO_MS < FRESH_MS: açıq lentin dəqiqəlik yoxlaması həmişə təzə fayl alır. Boş cavab saxlanmır.
 // Lentin açılışı OPEN_MS-ə qədər köhnə siyahını da götürür (ikinci açılış da şəbəkəsiz) və təzəsini dərhal arxada soruşur (open: late).
 const MEMO_MS = 45e3, OPEN_MS = 15 * 60e3;
-let memo = null;
+let memo = null, linked = 0;
 export function load(now = Date.now(), keep = MEMO_MS) {
+  // Videoların hostuna bağlantı siyahı ilə birgə açılır (barmaq düyməyə toxunan an — app.js INTENT, və ya zolaq yaxınlaşanda): ilk video
+  // DNS + TLS-i gözləmir (canlı ölçü 2026-11-29, Bakı: toxunuşdan ilk kadra 1,8–4,1 s, video ünvanı veriləndən sonra 1,3–2,9 s).
+  if (!linked++ && globalThis.document?.head) { const l = document.createElement("link"); l.rel = "preconnect"; l.href = "https://video.twimg.com"; document.head.append(l); }
   if (memo && now - memo.at < keep) return memo.p;
   const p = fetchReels(), m = memo = { at: now, p };
   p.then(d => { if (!d.length && memo === m) memo = null; });
@@ -248,16 +254,19 @@ export async function open(S, k = "") {
   const ready = new Promise(res => f.addEventListener("load", res, { once: true }));
   document.body.append(f);
   const t = Date.now();
-  let late = !!memo && t - memo.at >= MEMO_MS, items = list(S, await load(t, OPEN_MS));
-  // Paylaşılan video köhnə siyahıda yoxdursa (təzə paylaşılıb) təzə siyahı gözlənir: paylaşılan video həmişə birincidir.
-  if (k && late && !items.some(v => v.k === k)) { late = false; items = list(S, await load()); }
-  await ready;
-  build(f, first(items, k), () => history.back(), async keep => list(S, await load(undefined, keep)), late);
+  // Açılış alınmasa (siyahı və ya qurma xətası) lent bağlanır: əvvəl qara ekran bağlama düyməsiz qalırdı (audit 2026-11-29).
+  try {
+    let late = !!memo && t - memo.at >= MEMO_MS, items = list(S, await load(t, OPEN_MS));
+    // Paylaşılan video köhnə siyahıda yoxdursa (təzə paylaşılıb) təzə siyahı gözlənir: paylaşılan video həmişə birincidir.
+    if (k && late && !items.some(v => v.k === k)) { late = false; items = list(S, await load()); }
+    await ready;
+    build(f, first(items, k), () => history.back(), async keep => list(S, await load(undefined, keep)), late);
+  } catch (e) { if (live) history.back(); throw e; } // ✕ düyməsinin yolu: popstate → close (tarixçədə artıq addım qalmır)
 }
 
 // Hesabın adının yanında X-dəki baxış sayı (yuxarıdakı baxis): hər iki görünüşdə, sayı bilinən hər videoda.
 const count = v => { const t = baxis(views(v)); return t ? `<i> · ${t}</i>` : ""; };
-const slide = v => `<section data-k="${esc(v.k || "")}"${v.w > v.h * 1.15 ? ' class="w"' : ""}><video playsinline loop preload="none" data-src="${esc(v.u)}" data-poster="${esc(px(v.i, 720))}"></video><div class="bar"></div><div class="cap"><b>${esc(v.n)}${count(v)}</b>${v.title || v.c ? `<span>${esc(v.title || v.c)}</span>` : ""}<a href="${esc(v.link)}" target="${v.title ? "_top" : "_blank"}" rel="noopener">${v.title ? "Xəbəri oxu" : "X-də bax ↗"}</a></div>${v.w > v.h * 1.15 ? '<button class="fit" type="button" aria-label="Tam kadr" aria-pressed="false">⤢</button>' : ""}<button class="sh" type="button" aria-label="Paylaş" data-link="${esc(shareLink(v))}" data-title="${esc(v.title || v.c || v.n)}">Paylaş</button></section>`;
+const slide = v => `<section data-k="${esc(v.k || "")}"${v.w > v.h * 1.15 ? ' class="w"' : ""}><video playsinline loop preload="none" data-src="${esc(v.u)}" data-poster="${esc(px(v.i, 720))}"></video><div class="bar"></div><div class="cap"><b>${esc(v.n)}${count(v)}</b>${v.title || v.c ? `<span>${esc(v.title || v.c)}</span>` : ""}<a href="${esc(/^https?:\/\//i.test(v.link) ? v.link : "#")}" target="${v.title ? "_top" : "_blank"}" rel="noopener">${v.title ? "Xəbəri oxu" : "X-də bax ↗"}</a></div>${v.w > v.h * 1.15 ? '<button class="fit" type="button" aria-label="Tam kadr" aria-pressed="false">⤢</button>' : ""}<button class="sh" type="button" aria-label="Paylaş" data-link="${esc(shareLink(v))}" data-title="${esc(v.title || v.c || v.n)}">Paylaş</button></section>`;
 
 // Slaydlar hissə-hissə qurulur (sahib 2026-11-25: «videolent bir neçə saniyəyə açılır … ən vacib qırmızı cizgi-gözqırpımı sürətidir»).
 // Ölçü (canlı sayt, 980 video): hamısı birdən qurulanda brauzer ~1,5 s (telefonda daha çox) yalnız slaydları düzürdü və ilk video
@@ -277,8 +286,11 @@ function build(f, items, back, more, late) {
   const near = i => {
     for (const s of slides.slice(Math.max(0, i - 1), i + 3)) { const v = vid(s); if (!v.poster && v.dataset.poster) setPoster(v); }
     // növbəti video əvvəlcədən yüklənir: sürüşdürəndə dərhal başlayır (TikTok kimi); yalnız biri — internet paketi qorunur
-    const n = slides[i + 1] && vid(slides[i + 1]);
-    if (n && !n.src) { n.preload = "auto"; n.src = n.dataset.src; }
+    // İndiki video oynamağa hazır olandan sonra: əvvəl lent açılanda ikinci videonun yüklənməsi birincidən ƏVVƏL başlayırdı və ilk kadrla
+    // eyni xətti bölüşürdü (audit 2026-11-29; sahib: «videoların ani açılması»).
+    const n = slides[i + 1] && vid(slides[i + 1]), c = slides[i] && vid(slides[i]);
+    const next = () => { if (n && !n.src && n.isConnected) { n.preload = "auto"; n.src = n.dataset.src; } };
+    if (!c || c.readyState > 2) next(); else c.addEventListener("canplay", next, { once: true });
   };
   const play = s => {
     markSeen(vid(s).dataset.src);

@@ -129,8 +129,13 @@ const card = (v, n) => {
 // siyahısı (data/video.json) xəbərlərdən gec gələndə TV videoları heç düşmürdü. İndi FRESH-dən bir (vərəq və zolaq görünəndə) siyahı
 // yoxlanır; dəyişibsə zolaq yenidən qurulur — oynayan və görünən videonu kəsmədən (swap).
 const FRESH = 5 * 60e3, EARLY = 15e3;
+// Əvvəlki zolağın sökülməsi (audit 2026-11-29): ana səhifənin DOM-u atılıb yenidən qurulanda (app.js restoreHome: dil, sıra, video siyahısı
+// dəyişib) köhnə zolağın dinləyiciləri (message, popstate, keydown, visibilitychange), 5 dəqiqəlik sayğacı və kart ağacı əbədi qalırdı —
+// saatlarla açıq qalan telefonda hər qayıdışda bir nüsxə. İndi yeni zolaq qurulanda əvvəlkisi sökülür.
+let drop = null;
 export async function mount(sec, S, still = () => false, given = null) {
   if (sec._vl && !given) return;
+  if (!given) { drop?.(); drop = null; }
   sec._vl = {};
   if (!document.getElementById("vl-css")) { const st = document.createElement("style"); st.id = "vl-css"; st.textContent = CSS; document.head.append(st); }
   if (!L.list || !L.load) { const m = await freshLent(); if (!m) { sec.remove(); return; } L = m; }
@@ -441,7 +446,7 @@ export async function mount(sec, S, still = () => false, given = null) {
     if (hover && row.matches(":hover") && !force) return false;   // kompüter: kursor zolaqdadırsa kartlar altında dəyişmir
     const list = pending;
     pending = null;
-    stop(); io.disconnect(); clearTimeout(hold); clearInterval(tick); clearInterval(wait); ac.abort();
+    end();
     mount(sec, S, still, list);
     return true;
   }
@@ -456,5 +461,6 @@ export async function mount(sec, S, still = () => false, given = null) {
   const tick = setInterval(() => { due = true; fresh(); swap(); }, FRESH);
   // Video siyahısı (S.video) zolaqdan gec gəlibsə: gələn kimi yoxlanır (ən çoxu 30 s gözlənir).
   const wait = setInterval(() => { if (S?.video || ++waits > 30) { clearInterval(wait); if (S?.video) { due = true; fresh(); } } }, 1000);
-  sec._vl.fresh = () => { due = true; fresh(); };
+  const end = () => { stop(); io.disconnect(); clearTimeout(hold); clearInterval(tick); clearInterval(wait); ac.abort(); if (drop === end) drop = null; };
+  drop = end;
 }
