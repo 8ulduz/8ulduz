@@ -83,6 +83,20 @@ class MuqayiseTest(unittest.TestCase):
         # qısa söz («və», «bu») yoxlanmır
         self.assertEqual(O.muqayise(O.sozler("O və bu gəlib"), O.sozler("gəlib"))["iten"], [])
 
+    def test_sentences_are_listened_in_packets_and_a_lost_word_goes_to_its_sentence(self):
+        sr = 16000
+        cum = [("Polis hadisə ilə bağlı araşdırma aparır.", 0, 5 * sr), ("Yanğın söndürülüb.", 6 * sr, 9 * sr), ("Nazirlik məlumat yayıb.", 26 * sr, 30 * sr)]
+        self.assertEqual(O.paketle(cum, sr), [[0, 1], [2]])
+        self.assertEqual(O.paketle(cum, sr, 1e9), [[0, 1, 2]])
+
+        class Sax:
+            def esit(self, pcm, sr):
+                return "polis hadisə ilə araşdırma aparır yanğın söndürülüb" if len(pcm) > 2 * 5 * 16000 else "nazirlik məlumat yayıb"
+
+        r = O.paket_yoxla(Sax(), b"\x00\x00" * (30 * sr), sr, cum)
+        self.assertEqual([[x["soz"] for x in c["iten"]] for c in r], [["bağlı"], [], []])
+        self.assertEqual([c["soz"] for c in r], [6, 2, 3])
+
     def test_numbers_and_abbreviations_are_compared_as_spoken(self):
         self.assertEqual(O.sozler("FHN 34 nəfəri xilas edib"), ["fe", "he", "en", "otuz", "dörd", "nəfəri", "xilas", "edib"])
         self.assertEqual(O.muqayise(O.sozler("COP31 başa çatıb"), O.sozler("kop otuz bir başa çatıb"))["iten"], [])

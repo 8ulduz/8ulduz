@@ -43,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: ${{ fromJSON(inputs.modeller || '["large-v3-turbo","large-v3-turbo@1","medium","small","gemini-flash-lite-latest"]') }}
+        model: ${{ fromJSON(inputs.modeller || '["large-v3-turbo","large-v3-turbo+paket"]') }}
     name: ölçü (${{ matrix.model }})
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

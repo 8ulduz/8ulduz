@@ -180,8 +180,45 @@ def muqayise(gozlenen, esidilen):
             continue
         pay = tapilan[i] / len(w)
         if pay < ITEN_PAY:
-            iten.append({"soz": gozlenen[i], "pay": round(pay, 2), "esidilen": " ".join(esidilen[j] for j in sorted(qarsi[i])[:3])})
+            iten.append({"soz": gozlenen[i], "pay": round(pay, 2), "esidilen": " ".join(esidilen[j] for j in sorted(qarsi[i])[:3]), "i": i})
     return {"soz": len(ref), "iten": iten, "oxsarliq": round(sm.ratio(), 3) if a or b else 1.0}
+
+
+# Whisper hər çağırışda 30 saniyəlik pəncərəni emal edir: cümlələri ayrı-ayrı dinləmək hər cümləyə bir pəncərə deməkdir. Ardıcıl
+# cümlələr (aralarındakı fasilə ilə) PAKET_S-dən uzun olmayan paketlərə yığılır — 40 saniyəlik video 7 çağırış yox, 2 çağırışdır.
+PAKET_S = 28.0
+
+
+def paketle(cumleler, sr, paket_s=PAKET_S):
+    """cumleler: [(mətn, başlanğıc, son)] (nümunə ilə) → [[indeks, …], …]: hər paket ≤ paket_s; tək uzun cümlə öz paketidir."""
+    out, cur = [], []
+    for i, (_, a, b) in enumerate(cumleler):
+        if cur and (b - cumleler[cur[0]][1]) / sr > paket_s:
+            out.append(cur)
+            cur = []
+        cur.append(i)
+    if cur:
+        out.append(cur)
+    return out
+
+
+def paket_yoxla(d, pcm, sr, cumleler, paket_s=PAKET_S):
+    """Paketlərlə dinləmə: hər cümlə üçün {"metn", "esidilen" (paketin), "soz", "iten"}. İtən söz öz cümləsinə yazılır."""
+    out = [None] * len(cumleler)
+    for idx in paketle(cumleler, sr, paket_s):
+        a, b = cumleler[idx[0]][1], cumleler[idx[-1]][2]
+        heard = d.esit(pcm[2 * a:2 * b], sr)
+        soz = [sozler(cumleler[i][0]) for i in idx]
+        m = muqayise([w for x in soz for w in x], sozler(az_text.lower_az(heard)))
+        sinir, n = [], 0
+        for x in soz:
+            n += len(x)
+            sinir.append(n)
+        for k, i in enumerate(idx):
+            lo = sinir[k - 1] if k else 0
+            out[i] = {"metn": cumleler[i][0], "esidilen": heard, "soz": len(soz[k]),
+                      "iten": [x for x in m["iten"] if lo <= x["i"] < sinir[k]], "oxsarliq": m["oxsarliq"]}
+    return out
 
 
 class Dinleyici:
@@ -310,8 +347,11 @@ def dinle(is_path, wav_path, hesabat):
             sr, pcm = w.getframerate(), w.readframes(w.getnframes())
         d = Dinleyici()
         out.update(model=d.ad, yukleme_s=d.yukleme_s)
-        for metn, a, b in job["cumleler"]:
-            r = d.yoxla(pcm[2 * a:2 * b], sr, metn)
+        if os.environ.get("VIDEO_DINLE_PAKET") == "0":
+            netice = [d.yoxla(pcm[2 * a:2 * b], sr, metn) for metn, a, b in job["cumleler"]]
+        else:
+            netice = paket_yoxla(d, pcm, sr, [tuple(x) for x in job["cumleler"]])
+        for r in netice:
             out["cumleler"].append(r)
             out["soz"] += r["soz"]
         out.update(dinleme_s=round(d.dinleme_s, 1), ses_s=round(d.ses_s, 1))
@@ -404,8 +444,9 @@ def olc(korpus_path, out):
     for ad in [m.strip() for m in (os.environ.get("DINLE_MODELLER") or DINLE_MODEL).split(",") if m.strip()]:
         t0 = time.time()
         gemini = ad.startswith("gemini")
+        paket = ad.endswith("+paket")
         try:
-            d = GeminiDinleyici(ad) if gemini else Dinleyici(ad)
+            d = GeminiDinleyici(ad) if gemini else Dinleyici(ad[:-6] if paket else ad)
         except Exception as e:  # noqa: BLE001
             netice.append({"model": ad, "xeta": str(e)[:200]})
             continue
@@ -413,6 +454,33 @@ def olc(korpus_path, out):
         # Gemini: limitə görə hər növdən yalnız ilk DINLE_GEMINI_SAY cümlə
         n_gem = int(os.environ.get("DINLE_GEMINI_SAY") or 15)
         secim = [s for nov in ("duz", "sehv") for s in [x for x in sesler if x[0] == nov][:n_gem]] if gemini else sesler
+        if paket:
+            # Videodakı kimi: cümlələr 0,65 s fasilə ilə dalbadal, ≤ PAKET_S paketlərlə. Səhv cümlə iki düzgün cümlənin arasında dinlənir.
+            ara = b"\x00\x00" * int(sr * 0.65)
+            duzler = [(x, p) for nov, x, p in sesler if nov == "duz"]
+
+            def yig(parcalar):
+                buf, cum, pos = b"", [], 0
+                for metn, p in parcalar:
+                    cum.append((metn, pos, pos + len(p) // 2))
+                    buf += p + ara
+                    pos += (len(p) + len(ara)) // 2
+                return buf, cum
+
+            buf, cum = yig(duzler)
+            for r in paket_yoxla(d, buf, sr, cum):
+                soz += r["soz"]
+                yalan_s += len(r["iten"])
+                yalan_c += bool(r["iten"])
+                setirler.append({"nov": "duz", **r})
+            for k, (nov, x, p) in enumerate([q for q in sesler if q[0] == "sehv"]):
+                qonsu = [duzler[(2 * k) % len(duzler)], (x["metn"], p), duzler[(2 * k + 1) % len(duzler)]]
+                buf, cum = yig(qonsu)
+                r = paket_yoxla(d, buf, sr, cum, paket_s=1e9)
+                tutulan += bool(r[1]["iten"])
+                yalan_qonsu = sum(bool(r[j]["iten"]) for j in (0, 2))
+                setirler.append({"nov": "sehv", **r[1], "qonsuda_yalan": yalan_qonsu})
+            secim = []
         for nov, x, pcm in secim:
             metn = x if nov == "duz" else x["metn"]
             try:
