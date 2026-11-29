@@ -139,6 +139,7 @@ jobs:
             tests/fixtures/video-xeber.json
             tests/fixtures/video-hava.json
             tests/fixtures/video-maraqli.json
+            tests/fixtures/ortuk-aktyor/
           sparse-checkout-cone-mode: false
       # Öz video arxivi (video-arxiv.cjs): kitabxana tarixçəsiz «video-arxiv» budağındadır (video-arxiv.yml yazır, main-ə yox).
       # Oxunmasa montaj repodakı başlanğıc nüsxəyə (data/video-arxiv.json) düşür; video bu addımdan asılı deyil.
