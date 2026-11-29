@@ -226,16 +226,31 @@ public enum NewsPipeline {
     }
 }
 
-/// Mənbələrin şəkilləri 1-2 MB olur. wsrv.nl kiçildir (orta 15 KB), alınmasa əsl ünvan sınanır (app.js `sized`).
+/// Mənbələrin şəkilləri 1-2 MB olur. Saytdakı kimi (app.js `sized`, docs/img-worker.md): əvvəl öz şəkil keşimiz
+/// img.8ulduz.az (Cloudflare düyünü və R2, ilk ekranın şəkilləri əvvəlcədən isidilir), alınmasa eyni sorğu wsrv.nl-dən, sonra əsl ünvan.
 public enum ImageProxy {
     private static let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-_.~!*'()"))
     private static let unsuitable = Rx("\\.(?:svg|gif)(?:[?#]|$)", caseInsensitive: true)
 
-    public static func sized(_ url: URL, width: Int) -> URL? {
+    public static let ownHost = "img.8ulduz.az"
+    public static let fallbackHost = "wsrv.nl"
+    /// img.8ulduz.az yalnız saytın enlərini qəbul edir (.github/img-worker/worker.js `WIDTHS`), qalanına 400 verir.
+    /// Isidilən enlər: 640, 480, 360, 168 (sekil-isit.cjs) — tətbiq də eyni enləri istəyəndə şəkil R2-dən gəlir.
+    public static let widths = [36, 40, 48, 96, 112, 168, 360, 480, 640, 720, 960]
+
+    /// Lazım olan pikselə ən yaxın böyük en (ən çox 960).
+    public static func width(for pixels: Int) -> Int { widths.first { $0 >= pixels } ?? widths[widths.count - 1] }
+
+    /// Kiçildilmiş nüsxənin ünvanları, sıra ilə: öz keşimiz, sonra wsrv.nl (eyni sorğu, eyni en).
+    public static func candidates(_ url: URL, pixels: Int, ownHostUsable: Bool = true) -> [URL] {
         let raw = url.absoluteString
-        guard !unsuitable.test(raw), let encoded = raw.addingPercentEncoding(withAllowedCharacters: allowed) else { return nil }
-        return URL(string: "https://wsrv.nl/?url=\(encoded)&w=\(width)&we&output=webp&q=70")
+        guard !unsuitable.test(raw), let encoded = raw.addingPercentEncoding(withAllowedCharacters: allowed) else { return [] }
+        let query = "?url=\(encoded)&w=\(width(for: pixels))&we&output=webp&q=70"
+        let hosts = ownHostUsable ? [ownHost, fallbackHost] : [fallbackHost]
+        return hosts.compactMap { URL(string: "https://\($0)/\(query)") }
     }
+
+    public static func sized(_ url: URL, width: Int) -> URL? { candidates(url, pixels: width).first }
 }
 
 private let gluedImage = Rx("^https?://[^/]*?(https?://)", caseInsensitive: true)

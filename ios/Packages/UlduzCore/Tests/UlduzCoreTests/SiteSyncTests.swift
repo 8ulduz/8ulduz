@@ -82,10 +82,10 @@ final class SiteSyncTests: XCTestCase {
 
     func testSharePageLink() throws {
         let feed = try decode(NewsFeed.self, #"{"sharePages":true,"articles":[{"id":"0123456789abcdef","title":"t","category":"gundem","sourceUrl":"https://a.az/1"},{"id":"nohex","title":"t","category":"gundem","sourceUrl":"https://a.az/2"}]}"#)
-        XCTAssertEqual(feed.articles[0].shareURL?.absoluteString, "https://8ulduz.az/x/0123456789abcdef")
+        XCTAssertEqual(feed.articles[0].shareURL?.absoluteString, "https://www.8ulduz.az/0123456789abcdef")
         XCTAssertEqual(feed.articles[1].shareURL?.absoluteString, "https://8ulduz.az/#/xeber/nohex?b=gundem")
         let live = try decode(NewsFeed.self, #"{"articles":[{"id":"0123456789abcdef","title":"t","category":"gundem","sourceUrl":"https://a.az/1"}]}"#)
-        XCTAssertEqual(live.articles[0].shareURL?.absoluteString, "https://8ulduz.az/#/xeber/0123456789abcdef?b=gundem", "dəqiqəlik xəbərin hələ səhifəsi yoxdur")
+        XCTAssertEqual(live.articles[0].shareURL?.absoluteString, "https://www.8ulduz.az/0123456789abcdef", "dəqiqəlik xəbər də Worker-dən og kartı alır")
     }
 
     // MARK: - Reklam

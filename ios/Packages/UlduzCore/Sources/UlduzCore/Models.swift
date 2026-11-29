@@ -125,16 +125,25 @@ public struct Article: Codable, Identifiable, Hashable, Sendable {
     /// Tam lentdən gəlib və saytda `x/<id>` önizləmə səhifəsi var (lentin `sharePages`). Dəqiqəlik gələn xəbərdə hələ yoxdur.
     public var hasSharePage = false
 
-    /// Paylaşılan keçid saytımıza aparır, mənbəyə keçid xəbər səhifəsindədir (app.js `shareUrl`).
-    /// Önizləməli səhifə varsa `x/<id>`, yoxdursa `#/xeber/<id>?b=` (b: xəbər lentdən çıxanda hansı arxivə baxılacağı).
+    /// Paylaşılan keçid saytımıza aparır, mənbəyə keçid xəbər səhifəsindədir — saytın `shareUrl`-u ilə eyni (assets/app.js, docs/x-worker.md).
+    /// 16 rəqəmli xəbər: `https://www.8ulduz.az/<id>?h=<saat>` — Worker robotlara həmin dəqiqə og kartı verir (təzə xəbərdə də),
+    /// oxucunu dərhal sayta keçirir; `h` (il-ay-gün-saat, arxiv.cjs `hourOf`) köhnə xəbəri arxivdən açmaq üçündür.
+    /// Əvvəl tətbiq `8ulduz.az/x/<id>` (yalnız tam lentdə, 10 dəqiqə gecikmə ilə yaranır) və ya önizləməsiz `#/xeber/` verirdi.
     public var shareURL: URL? {
-        if hasSharePage, id.range(of: "^[0-9a-f]{16}$", options: .regularExpression) != nil {
-            return URL(string: "https://8ulduz.az/x/\(id)")
+        let hour = Self.shareHour(publishedAt)
+        if id.range(of: "^[0-9a-f]{16}$", options: .regularExpression) != nil {
+            return URL(string: "https://www.8ulduz.az/\(id)\(hour.isEmpty ? "" : "?h=" + hour)")
         }
         let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-_.~"))
         let safeID = id.addingPercentEncoding(withAllowedCharacters: allowed) ?? id
         let back = category.addingPercentEncoding(withAllowedCharacters: allowed) ?? ""
-        return URL(string: "https://8ulduz.az/#/xeber/\(safeID)?b=\(back)")
+        return URL(string: "https://8ulduz.az/#/xeber/\(safeID)?b=\(back)\(hour.isEmpty ? "" : "&h=" + hour)")
+    }
+
+    /// app.js `hourOf`: «2026-11-29T08:15…» → «26112908».
+    static func shareHour(_ published: String) -> String {
+        guard let m = published.range(of: #"^20\d\d-\d\d-\d\dT\d\d"#, options: .regularExpression) else { return "" }
+        return String(String(published[m]).filter(\.isNumber).dropFirst(2))
     }
 
     /// sesqazeti.az keçidləri Sia.az lentindən gəlir, oxucuya öz adı ilə göstərilir.
