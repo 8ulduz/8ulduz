@@ -318,7 +318,7 @@ Sahib: «Videolarımızda yalnız hadisənin real videosu olsun!!!!» Xəbər (h
 - Montajda fayl oxunmasa video hazırlanmır. Qaydanı `video-xeber.cjs` `yalnizReal` saxlayır.
 - Jurnalda: «hadisənin real videosu yoxdur».
 - X, dünya və kanal videoları onsuz da real kadrdır, dəyişməyib.
-- Hava videosu (xidmət) bu qaydaya aid deyil. Xidmət videoları barədə sahibin qərarı gözlənilir.
+- Xidmət videoları qaydaya aid deyil (sahib, 2026-11-29: real kadrı olmayan hava, tıxac, valyuta videoları «Qalsın»). Bunlar hava videosu (`video-hava.cjs`) və başlığı hava proqnozu/xəbərdarlığı, tıxac və ya məzənnə olan xəbərlərdir (profil `lent.xidmet`, `sosial-video.cjs` `xidmetXeberi`). Belə xəbər əvvəlki kimi şəkil və ya kartla da gedir. Hadisənin özü (məsələn, «güclü külək evləri dağıdıb») xidmət sayılmır. Yoxlama: 7 günün arxivindəki 19 824 başlıqdan 275-i xidmət sayılır; bir neçə iqtisadi «valyuta» xəbəri də bura düşür.
 - Əl ilə seçilən xəbər (`VIDEO_XEBER`) də aid deyil.
 - Ölçü (22.11–29.11, 142 video): 26.11-dən sonra 92 hadisə videosunun 55-i real kadr idi, 33-ü bank klipi, 4-ü şəkil. Qaydadan sonra gündə ~20 real kadrlı video qalır (27–28.11 səviyyəsi).
 - Instagram baxış medianı (≥ 24 saatlıq): bank klipi 70, real kadr 131, mənbənin öz videosu 574.

@@ -31,6 +31,8 @@ function oxu(kod, dir) {
     zeif: d.lent?.ceki?.zeif ? new RegExp(d.lent.ceki.zeif, "iu") : null,
     // Yayım kadrı (film, serial, klip, treyler): mənbə videosu götürülmür (lent.yayim, video-menbe.cjs). Liqaların oyun kadrı götürülür (2026-11-26).
     yayim: d.lent?.yayim ? new RegExp(d.lent.yayim, "iu") : null,
+    // Xidmət xəbəri (lent.xidmet; sahib, 2026-11-29, «Qalsın»): hava proqnozu/xəbərdarlığı, tıxac, valyuta — real kadr qaydası aid deyil.
+    xidmet: d.lent?.xidmet ? new RegExp(d.lent.xidmet, "iu") : null,
     // Güclü istiqamətlər (lent.ceki.guclu; sahib, 2026-11-26, «hamısına bəli»): Instagram təhlilinin 15 yerli istiqaməti — ad, söz, əmsal;
     // x — X və dünya videosunda əmsal (xarici futbol, avto yarış, qəzalar, ekstremal hadisələr orada önə keçir). istiqamet() işlədir.
     guclu: (d.lent?.ceki?.guclu || []).map(g => ({ ad: String(g.ad), re: new RegExp(g.soz, "iu"), emsal: Number(g.emsal) || 1, x: Number(g.x) || 0 })),

@@ -253,6 +253,18 @@ test("seçim: only the event's real footage (owner, 2026-11-29) — a story with
     assert.ok(!x.sekiller && !x.klipler, "yalnız mənbənin videosu");
     assert.ok(state.skip[a.id], "faylsız xəbər ötürüldü");
   });
+  // Xidmət xəbəri (sahib, 2026-11-29: hava, tıxac, valyuta videoları «Qalsın»): faylsız da əvvəlki kimi gedir; hadisə xəbəri yox.
+  for (const t of ["Sabah Azərbaycanda 20 dərəcə isti olacaq", "Bakı və rayonlarda sabah külək güclənəcək - Xəbərdarlıq", "Bakıda bu yollarda sıxlıq var - SİYAHI", "Mərkəzi Bankın rəsmi məzənnəsi ( 26.11.2026)", "Küləkli hava şəraiti ilə bağlı sarı xəbərdarlıq verildi"])
+    assert.equal(SV.xidmetXeberi({ title: t }), true, t);
+  for (const t of ["Türkiyədə güclü külək evləri dağıdıb", "Gəncədə iki avtomobil toqquşub", "“Sabah” “Barselona”ya qarşı - Start heyətlər", "Bu futbolçu \"Qarabağ\"dan ayrılacaq?", "Tramp ailəsinin kriptovalyuta layihəsi kəskin dəyər itirdi", "Ələtdə hava limanının tikintisi gələn il yekunlaşacaq"])
+    assert.equal(SV.xidmetXeberi({ title: t }), false, t);
+  await withOutput(async dir => {
+    const h = art("e4", { title: "Bakıda bu yollarda sıxlıq var - SİYAHI", alts: alts("Report", "Oxu.az", "Trend", "Qafqazinfo") });
+    const { f } = net([h]), state = SV.readState("/yoxdur", now);
+    const x = await SV.sec({ articles: [h], env: E, now, state, fetch: f, cats: [], dir, log: () => {} });
+    assert.equal(x?.id, h.id, "tıxac xəbəri faylsız da video olur");
+    assert.ok(!x.yalnizReal);
+  });
   // Geri açmaq (VIDEO_REAL=0): faylsız xəbər əvvəlki kimi (şəkil və ya kart) video olur.
   await withOutput(async dir => {
     const { f } = net([a]), state = SV.readState("/yoxdur", now);

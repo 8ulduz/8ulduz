@@ -51,7 +51,8 @@
         { "ad": "ekstremal", "emsal": 1.5, "x": 1.7, "soz": "(?<![\\p{L}\\p{N}])(?:xilas|canını qurtar|ölümdən qurtar|son anda|ölümdən dönən|möcüzə|təhlükəli an|dəhşət|həyəcanlı an|qorxunc|şok(?:edici| olub| oldu)?(?![\\p{L}])|rekord|Ginnes|Guinness|ekstremal|uçurum|təbii fəlakət|vulkan|tsunami|qasırğa|tornado|zəlzələ|daşqın|hücum etdi|hücum edib|hücumuna məruz|hücum çəkdi|sahibsiz it)" }
       ]
     },
-    "yayim": "(?<![\\p{L}\\p{N}])(klip|klipi|treyler|treyleri|trailer|fraqment|serial|serialın|трейлер|клип)(?![\\p{L}\\p{N}])"
+    "yayim": "(?<![\\p{L}\\p{N}])(klip|klipi|treyler|treyleri|trailer|fraqment|serial|serialın|трейлер|клип)(?![\\p{L}\\p{N}])",
+    "xidmet": "tıxac|(?<!\\p{L})sıxlıq|(?<!\\p{L})(?:məzənnə|valyuta)|(?<!\\p{L})hava(?:nın)? (?:proqnoz|necə|şərait|əsasən|yağmursuz|temperatur)|faktiki hava|sabahın havası|(?<!\\p{L})(?:külək|yağış|yağmur|leysan|qar yağ|şaxta|duman|\\d+(?:-\\d+)? dərəcə|isti hava|soyuq hava)[^.!?]*(?:acaq|əcək|gözlənilir|xəbərdarlıq|proqnoz)|(?:xəbərdarlıq|proqnoz)[^.!?]*(?<!\\p{L})(?:külək|yağış|yağmur|leysan|qar(?!\\p{L})|şaxta|duman)"
   },
   "video": {
     "xeber": "Xəbər",
