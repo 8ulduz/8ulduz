@@ -532,6 +532,12 @@ jobs:
           VIDEO_FB_SERH: ${{ vars.VIDEO_FB_SERH }}
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}   # seçimdəki kimi (yoxsa paylaşma v27.0-da qalır)
         run: node .github/scripts/sosial-video.cjs paylas video-out
+      # Son qapıda saxlanan video (dil və oxunuş qapısı, texniki yoxlama, yad örtük): namizəd ötürülənlərə yazılır — növbəti dövrədə yenidən
+      # seçilib növbəni tutmasın (2026-11-29: eyni dünya videosu üç iş dalbadal seçildi və hər dəfə saxlandı). Yalnız əsl paylaşım dövrəsində;
+      # «Paylaş» alınmayanda yazılmır (o, öz vəziyyətini özü saxlayır). Siyahı növbəti addımda keşə yazılır.
+      - name: Saxlanan namizəd (bir də seçilməsin)
+        if: failure() && steps.sec.outputs.hazir == '1' && (steps.yoxla.outcome == 'failure' || steps.ortuk.outcome == 'failure') && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas)
+        run: node .github/scripts/sosial-video.cjs saxla video-out
       - name: Siyahını saxla
         # Önizləmə siyahını dəyişmir: onun köhnə nüsxəsi paralel paylaşmanın yazdığını üstələməsin (eyni xəbər iki dəfə getməsin).
         if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas)

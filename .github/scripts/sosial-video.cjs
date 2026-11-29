@@ -1018,6 +1018,14 @@ function vaxtLazim(state, now, env = process.env, log = () => {}, articles = [])
   log(`video: ${why} — ffmpeg qurulmur`);
   return false;
 }
+// Son qapıda saxlanan videonun namizədi: state.skip-ə yazılır (hər növ onu oxuyur: xəbər, dünya, X, kanal, hesab). → xeber.json və ya null.
+function saxlananNamized(dir, state, now) {
+  let x = null;
+  try { x = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8")); } catch { return null; }
+  if (!x?.id || x.tur === "hava") return null;
+  (state.skip ||= {})[x.id] = Math.floor(now / 1000);
+  return x;
+}
 async function main() {
   const [cmd, a1, a2] = process.argv.slice(2);
   const stateFile = process.env.VIDEO_STATE || ".sosial-video/state.json";
@@ -1075,6 +1083,15 @@ async function main() {
     writeState(stateFile, state);
     return;
   }
+  if (cmd === "saxla") {
+    // Son qapıda saxlanan video (dil və oxunuş qapısı, yad örtük, texniki yoxlama): namizəd ötürülənlərə yazılır. Yoxsa növbəti dövrədə
+    // yenə o seçilir, yenə saxlanır və növbəni tutur (2026-11-29: eyni dünya videosu 14:48, 15:08 və 15:17 işlərində dalbadal seçildi,
+    // hər dəfə «Yad örtük»də saxlandı — 13:47-dən sonra heç bir video getmədi). Hava videosu günə bağlıdır, nömrəsi yoxdur — yazılmır.
+    const x = saxlananNamized(a1, state, now);
+    if (x) { writeState(stateFile, state); console.log(`video: saxlanan namizəd ötürülənlərə yazıldı (bir də seçilməyəcək) — ${S.clean(x.title)}`); }
+    else console.log("video: saxlanan namizəd yoxdur (xeber.json oxunmadı və ya hava videosudur)");
+    return;
+  }
   if (cmd === "paylas") {
     const res = await paylas({ dir: a1, state, now });
     writeState(stateFile, state);
@@ -1083,10 +1100,10 @@ async function main() {
   }
   // Kadr yoxlaması (X, kanal, dünya videosu və mənbə videolu xəbər) 2026-11-27-dən seçimin içindədir (sec): əvvəlki ayrıca addımlar
   // («X: kadrları yoxla», «Kanal: kadrları yoxla») videonu rədd edəndə iş qırmızı olurdu və pəncərə boş qalırdı (iş 45960946624).
-  console.error("İşlədilmə: sosial-video.cjs sec <news.json> <qovluq> | numune <xəbər.json> <qovluq> | numune-hava <open-meteo.json> <qovluq> | numune-maraqli <video.json> <qovluq> | paylas <qovluq>");
+  console.error("İşlədilmə: sosial-video.cjs sec <news.json> <qovluq> | numune <xəbər.json> <qovluq> | numune-hava <open-meteo.json> <qovluq> | numune-maraqli <video.json> <qovluq> | paylas <qovluq> | saxla <qovluq>");
   process.exitCode = 2;
 }
 
-module.exports = { options, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
+module.exports = { saxlananNamized, options, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });

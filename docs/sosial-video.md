@@ -931,7 +931,7 @@ Deterministikdir: model, şəbəkə və açar yoxdur (179 video 3 saniyəyə yox
    | Alət | Düzgün cümlədə yalan həyəcan | Səhv oxunuşun tutulması | Dinləmə vaxtı (631 s səs) |
    |---|---:|---:|---:|
    | Whisper large-v3-turbo, cümlə-cümlə (3 ölçü) | **0/71** (0/936 söz) hər üçündə | 14–16/24 (58–67%) | 478–656 s |
-   | Whisper large-v3-turbo, paketlə (seçilən) | **0/71** | 12–13/24 (50–54%) | 392 s |
+   | Whisper large-v3-turbo, paketlə (seçilən; 2 ölçü) | **0/71** hər ikisində | 13–15/24 (54–62%) | 392–449 s |
    | Whisper medium (2 ölçü) | 3/71 (4,2%) | 15/24 (62%) | 841–844 s |
    | Whisper small (2 ölçü) | 3–5/71 (4–7%) | 14/24 (58%) | 185–296 s |
    | Gemini (səsdən mətnə, flash-lite; 2 ölçü) | 1/15 | 5/15 (33%) | 34–50 s |
@@ -941,6 +941,15 @@ Deterministikdir: model, şəbəkə və açar yoxdur (179 video 3 saniyəyə yox
    Seçilən: **large-v3-turbo**. Gemini eşitdiyini «düzəldir» («cop otuz bir» səsini «COP31», «fe be ı»-nı «DTX» yazdı) və hər cümlə pulsuz limitdən bir sorğudur — yoxlama üçün yaramır. Hədd (yarıdan az hərf) yalan həyəcanı sıfırda saxlayan ən sərt həddir: 0,6-da 1/71, 0,67-də 5/71 olur.
 
    Tutulanlar: itən söz, təhrif olunmuş və ya türkcə oxunmuş cümlə, oxunmayan qısaltma. Tutulmayanlar: bir səs fərqi («kop» ~ «cop», «dərə» ~ «dere», «daşqın» ~ «taşkın») — bunları yazı qapısı və hazırlıq qatı tutur, dinləmə yox.
+
+### Saxlanan video növbəni tutmur
+
+Son qapıda saxlanan videonun namizədi ötürülənlərə yazılır (`sosial-video.cjs saxla`, iş axınının «Saxlanan namizəd» addımı): növbəti dövrədə başqa namizəd seçilir. Bu, hər son qapıya aiddir — dil, oxunuş, texniki yoxlama və «Yad örtük». Səbəb (2026-11-29, canlı): eyni dünya videosu 14:48, 15:08 və 15:17 işlərində dalbadal seçildi və hər dəfə «Yad örtük»də saxlandı (seçimdəki yoxlama «yoxdur», son yoxlama «ərəbcə altyazı qalıb» dedi) — 13:47-dən sonra heç bir video getmədi.
+
+### Canlı yoxlama (2026-11-29, birləşmədən sonra)
+
+- İş 46277527771 (15:17 UTC, dünya videosu, New York Post): «video: dil qapısı — şübhəli: «şoses» — lüğətdə yoxdur» → «video: dil düzəlişi 1 — keçdi» → «video: dil qapısı — keçdi (düzəlişlə), 60 söz»; son qapıda «dil qapısı: keçdi — 60 söz». Video diktorsuz idi (səs qrupu 3, orijinal səs) — dinləmə tətbiq olunmadı.
+- İş 46276682588 (15:08 UTC, önizləmə): «video: dil qapısı — keçdi, 62 söz», son qapıda «dil qapısı: keçdi — 62 söz».
 
 ### Sürət
 
