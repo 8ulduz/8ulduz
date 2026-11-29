@@ -115,7 +115,7 @@ test("ortuk: in the pick a clip that cannot be cleaned is dropped and the next c
     const tapFn = async file => (fs.existsSync(file) && verilen.length ? { redd: "loqo kadrın mərkəzindədir (8%)", qutular: [] } : { sil: [AVTOBUS[0]], qutular: [AVTOBUS[0]], yol: "gemini+statik", ms: 1200 });
     const logs = [];
     const args = { articles: [], env: { VIDEO_ACAR: "1", VIDEO_TUR: "hesab" }, now, state, dir, log: s => logs.push(s), hesab, dunya: async () => null, maraqli: async () => null };
-    const got = await SV.ortukluSec(args, { log: s => logs.push(s), tapFn });
+    const got = await SV.ortukluSec(args, { log: s => logs.push(s), tapFn, olcuFn: () => ({ w: 720, h: 1280, dur: 20 }) });
     assert.equal(got?.id, x("b2").id, logs.join("\n"));
     assert.ok(state.skip[x("a1").id], "rədd olunan klip ötürülənlərdədir");
     assert.ok(!state.hv[x("a1").id] && state.hv[x("b2").id], "birinci seçimin izi geri qaytarılıb");
