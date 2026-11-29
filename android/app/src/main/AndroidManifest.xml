@@ -40,10 +40,11 @@
             </intent-filter>
         </activity>
 
+        <!-- Açılış: kitabxananın LauncherActivity-si + paylaşım keçidinin yönləndirməsiz açılışı (az.ulduz8.app.LauncherActivity). -->
         <activity
-            android:name="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:name=".LauncherActivity"
             android:alwaysRetainTaskState="true"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/launcherName">
 
             <meta-data
@@ -86,6 +87,16 @@
             <meta-data
                 android:name="android.support.customtabs.trusted.SCREEN_ORIENTATION"
                 android:value="default" />
+        </activity>
+
+        <!-- Komponentin adı 1.0.0-dakı kimi qalır: ana ekrandakı ikon, qısa yollar (shortcuts.xml) və təsdiqlənmiş keçidlər onu göstərir. -->
+        <activity-alias
+            android:name="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:exported="true"
+            android:label="@string/launcherName"
+            android:targetActivity=".LauncherActivity">
+
+            <!-- Qısa yollar launcher aktivliyində olmalıdır. -->
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
@@ -104,7 +115,18 @@
                     android:host="@string/hostName"
                     android:scheme="https" />
             </intent-filter>
-        </activity>
+
+            <!-- Saytın paylaşım keçidi www.8ulduz.az/<id> (assets/app.js shareUrl): tətbiqdə yönləndirməsiz açılır (ShareLink).
+                 Yoxlama https://www.8ulduz.az/.well-known/assetlinks.json-u istəyir (Worker verir; android.yml yoxlayır). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="@string/shareHostName"
+                    android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
 
         <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" />
 
