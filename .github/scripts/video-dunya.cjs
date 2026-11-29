@@ -314,6 +314,8 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
 // (x.qadagan), film və klip kadrı (lent.yayim), qan, meyit, ölüm anı (x.kenar; 2026-11-27-dək müharibənin özü də — sahib: «müharibə videolarını tamamən qadağan etmək olmaz», «şiddət … ümumi sözdür. onu dəyiş qan qalsın»), saytın qaydasından keçməyən izah.
 const REELS = path.join(__dirname, "..", "..", "data", "reels.json");
 // X_CEHD: 2026-11-29 ölçüsündə boş X yoxlamalarının 18/18-i 5-ci rəddə dayanmışdı (namizəd qalırdı) — 8.
+// X_ESLI_DOLU: bundan qısa paylaşım mətni (təmizlənmiş) danışıqsız videoda Gemini-yə getmir. X_GEMINI_CEHD: dövrədə Gemini-yə gedən namizəd.
+const X_ESLI_DOLU = 100, X_GEMINI_CEHD = 3;
 const X_YAZI_CEHD = 3;   // bir dövrədə danışığı yazılan namizəd (fayl + Whisper ~1 dəq): iş 25 dəqiqə ilə məhduddur
 const X_KLIP_BOYU = 30, X_CEHD = 8, X_IZAH_MIN = 40, X_IZAH_MAX = 420, X_BASLIQ_MAX = 100;
 function xOptions(env = process.env, D = dil()) {
@@ -500,30 +502,45 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
   if (!pool.length) { log(`X videosu: son ${o.maxAgeH} saatda ${o.minV}+ baxışlı, istiqamətə uyğun yeni video yoxdur`); return null; }
   fs.mkdirSync(dir, { recursive: true });
   const t = Math.floor(now / 1000);
-  let yazilan = 0;
+  let yazilan = 0, sorulan = 0;
   for (const c of pool.slice(0, X_CEHD)) {
     const { x } = c, sehife = `https://x.com/${x.a}/status/${x.id}`;
     const yer = path.join(dir, M.FAYL), indir = () => (deps.indir || M.indir)(x.u, yer, f, "https://x.com/").catch(e => String(e?.message || e).slice(0, 120));
-    let m = await (deps.xMetn || xMetn)(c, { env, fetch: f, policy, log, D }), endirildi = false;
-    // Paylaşımın mətni yetmir (qısadır, fakt yoxdur, alınmadı): danışığın yazısı ilə bir də — mətn videonun özündən.
-    const yaziLazim = !m.text && !/GEMINI|Gemini/.test(m.gec || "") && env.VIDEO_YAZI !== "0";
-    // Bu dövrənin yazı həddi dolub: namizəd «yanmır» — növbəti dövrədə danışığı yoxlanacaq.
-    if (yaziLazim && yazilan >= X_YAZI_CEHD) { log(`X videosu: paylaşımın mətni yetmir (${m.yox || m.gec}), danışığın yazısı növbəti dövrədə — @${x.a}: ${xBasliq(c.c)}`); continue; }
-    if (yaziLazim) {
-      yazilan++;
-      const err = await indir();
-      if (err) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: fayl alınmadı (${err}) — @${x.a}`); continue; }
-      endirildi = true;
-      const y = (deps.yaz || VY.yaz)(yer, { env, log }), evvel = m.yox || m.gec || "mətn yoxdur";
-      if (VY.danisiq(y)) {
-        const yazi = VY.metn(y);
-        if (/söyüş/.test(VQ.yoxla(yazi, D))) m = { yox: `${evvel}; danışıqda söyüş var` };
-        else {
-          const m2 = await (deps.xMetn || xMetn)(c, { env, fetch: f, policy, log, D, yazi, yaziDil: y.dil || "", esli: m.esli || "" });
-          log(`X videosu: paylaşımın mətni yetmir (${evvel}) — danışığın yazısı ilə (${y.dil || "?"}, ${y.soz || 0} söz): ${m2.text ? "mətn alındı" : m2.yox || m2.gec}`);
-          m = m2.text ? { ...m2, danisiq: y.dil || "?" } : m2.gec ? m2 : { yox: `${evvel}; danışıqdan da alınmadı (${m2.yox})` };
+    let m, endirildi = false;
+    if (env.VIDEO_YAZI === "0" || !env.GEMINI_API_KEY) {
+      // Əvvəlki yol (danışığın yazısı söndürülüb və ya açar yoxdur): yalnız paylaşımın mətni.
+      m = await (deps.xMetn || xMetn)(c, { env, fetch: f, policy, log, D });
+    } else {
+      // Kvota (koordinator, 2026-11-29): X rədlərinin ~90%-i «şərhə yetən fakt yoxdur» idi və hər biri bir Gemini sorğusu yeyirdi (dövrədə
+      // 8-ə qədər). İndi əvvəl pulsuz yoxlamalar — paylaşımın mətni (FxTwitter) və danışığın yazısı (Whisper) — sonra namizədə BİR sorğu,
+      // ən yaxşı mənbə ilə (mətn + yazı). Mətni qısa (< X_ESLI_DOLU simvol), danışığı olmayan video Gemini-siz ötürülür: ondan iki əlavə
+      // cümləlik fakt çıxmır. Dövrədə ən çox X_GEMINI_CEHD namizəd Gemini-yə gedir; qalanı «yanmır», növbəti dövrəyə qalır.
+      if (sorulan >= X_GEMINI_CEHD) { log(`X videosu: bu dövrənin Gemini payı (${X_GEMINI_CEHD} namizəd) bitdi — qalanlar növbəti dövrədə`); break; }
+      const esli = await (deps.xEsli || xEsli)(x, f, num(env.X_ESLI_GOZLE_MS, 1500)), qisa = esli.length < X_ESLI_DOLU;
+      let yazi = "", y = null;
+      if (yazilan < X_YAZI_CEHD) {
+        yazilan++;
+        const err = await indir();
+        if (err) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: fayl alınmadı (${err}) — @${x.a}`); continue; }
+        endirildi = true;
+        y = (deps.yaz || VY.yaz)(yer, { env, log });
+        if (VY.danisiq(y)) {
+          yazi = VY.metn(y);
+          if (/söyüş/.test(VQ.yoxla(yazi, D))) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: ötürülür (danışıqda söyüş var) — @${x.a}: ${xBasliq(c.c)}`); continue; }
         }
-      } else if (m.yox) m = { yox: `${m.yox}; danışıq yoxdur${y ? ` (${y.nitq_s || 0} s nitq, ${y.soz || 0} söz)` : " (yazı alınmadı)"}` };
+      } else if (qisa) { log(`X videosu: paylaşımın mətni qısadır (${esli.length} simvol), danışığın yazısı növbəti dövrədə — @${x.a}: ${xBasliq(c.c)}`); continue; }
+      if (!yazi && qisa) {
+        fs.rmSync(yer, { force: true });
+        // Yazı alınmayıbsa (Whisper qurulmadı) namizəd «yanmır»: növbəti dövrədə yenidən.
+        if (!y) { log(`X videosu: indi yoxlanmır (danışığın yazısı alınmadı, paylaşımın mətni qısadır: ${esli.length} simvol) — @${x.a}: ${xBasliq(c.c)}`); continue; }
+        (state.skip ||= {})[c.id] = t;
+        log(`X videosu: ötürülür (paylaşımın mətni qısadır (${esli.length} simvol), danışıq yoxdur (${y.nitq_s || 0} s nitq, ${y.soz || 0} söz) — Gemini soruşulmadı) — @${x.a}: ${xBasliq(c.c)}`);
+        continue;
+      }
+      sorulan++;
+      m = await (deps.xMetn || xMetn)(c, { env, fetch: f, policy, log, D, yazi, yaziDil: y?.dil || "", esli });
+      if (m.text && yazi) { m = { ...m, danisiq: y.dil || "?" }; log(`X videosu: mətn paylaşım və danışıqdan (${y.dil || "?"}, ${y.soz || 0} söz)`); }
+      else if (m.yox && !yazi && endirildi) m = { yox: `${m.yox}; danışıq yoxdur${y ? ` (${y.nitq_s || 0} s nitq, ${y.soz || 0} söz)` : " (yazı alınmadı)"}` };
     }
     if (m.gec) { fs.rmSync(yer, { force: true }); log(`X videosu: indi yoxlanmır (${m.gec}) — @${x.a}: ${xBasliq(c.c)}`); if (/GEMINI|Gemini/.test(m.gec)) break; continue; }
     if (m.yox) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: ötürülür (${m.yox}) — @${x.a}: ${xBasliq(c.c)}`); continue; }
@@ -545,4 +562,4 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
 }
 
 module.exports = { FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf,
-  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS };
+  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS };

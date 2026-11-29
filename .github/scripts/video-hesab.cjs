@@ -51,6 +51,9 @@ const YUK_HEDD = 60, YUK_DEQ = 20;
 // Bir çağırışın vaxt büdcəsi (saniyə): hər namizəd fayl + danışığın yazısı + Gemini deməkdir (~1 dəq); iş 25 dəqiqə ilə məhduddur və
 // yad örtük rədd edəndə seçim iki dəfə də təkrarlanır (sosial-video.cjs ortukluSec). Büdcə bitəndə qalan namizədlər növbəti dövrəyə qalır.
 const VAXT_S = 210;
+// Bir çağırışda Gemini-yə gedən namizəd (koordinator, 2026-11-29: kvota). Rədd olunan hər namizəd 1 sorğudur; yad örtük rədd edəndə seçim
+// iki dəfə də təkrarlanır (ortukluSec) — yəni dövrədə ən çox 3 × GEMINI_CEHD sorğu.
+const GEMINI_CEHD = 2;
 // Klipi dalbadal rədd olunan hesab (koordinator, 2026-11-29; önizləmə 46295070697: stellan.lab-ın üç animasiyası dalbadal seçildi və üçü də
 // yad örtükdən rədd olundu — rus yazısı kadrın özündədir, pəncərə boş qaldı). Seçimdən sonrakı rədd (yad örtük, son qapı) hesab üzrə sayılır
 // (state.ho: hesab → { n, t }); rədd alan hesab sırada arxaya keçir, ORTUK_DAYAN rəddən sonra 24 saat oxunmur. Videosu paylaşılanda sıfırlanır.
@@ -270,13 +273,33 @@ Qaydalar:
   rəhbərliyi haqqındadırsa, qumar və ya mərc reklamıdırsa, videoda ölüm anı, qan, meyit, ağır yaralı, çılpaqlıq varsa, film, serial və
   ya musiqi klipinin kadrıdırsa.
 
-Yalnız JSON qaytar: {"uygun": true, "movzu": "...", "basliq": "...", "qisa": "...", "text": "...", "etiket": ["...", "...", "..."]}
+{kadr_qayda}
+Yalnız JSON qaytar: {"uygun": true, "movzu": "...", "basliq": "...", "qisa": "...", "text": "...", "etiket": ["...", "...", "..."]{kadr_json}}
 {yazi}
 Paylaşımın mətni ({platforma}): {metn}`;
 const YAZI_QAYDA = `- Danışığın yazısı avtomatikdir: səhv eşidilmiş, qırıq söz ola bilər. Yalnız aydın anlaşılan fikri götür; mənası bilinməyən sözü
   mətnə gətirmə. Yazıdan nə deyildiyi anlaşılmırsa "uygun": false.
 - Mətn danışanın dediklərinin çatdırılmasıdır (kim nə göstərir, nə izah edir, nəticə nədir), sözbəsöz tərcümə deyil.
 `;
+// Kadr yoxlaması mətnlə BİR sorğuda (koordinator, 2026-11-29: Gemini-nin pulsuz günlük limiti bitdi — bir videoya düşən sorğu azalsın).
+// Əvvəl hər namizədə iki sorğu gedirdi: mətn, sonra qan/çılpaqlıq/azyaşlı yoxlaması (video-menbe.cjs kadrYoxla). İndi kadrlar mətn
+// sorğusuna qoşulur və cavabda eyni sahələr gəlir (VQ.KADR_SETIRLER, VQ.kadrHokmu — qayda dəyişmir). Bağlı qapı qalır: cavabda kadr
+// sahələri yoxdursa və ya kadrlar çıxarıla bilməyibsə, əvvəlki ayrıca yoxlama işləyir; o da alınmasa video getmir.
+const KADR_QAYDA = `- Aşağıda videonun {n} kadrı da var (əvvəlindən sonuna). Kadrları media qaydası ilə yoxla və cavabda bu sahələri mütləq ver:
+${VQ.KADR_SETIRLER}
+- "uygunsuz": true — yalnız kadrlar yazdığın başlığın dediyini göstərmirsə (başqa hadisə, başqa əşya). Əmin olmayanda false.
+- "sebeb": true olan sahə üçün bir qısa cümlə, {dil}.
+`;
+const KADR_JSON = `, ${VQ.KADR_JSON}, "uygunsuz": false, "sebeb": ""`;
+const kadrParts = (prompt, jpg) => [{ text: prompt }, ...jpg.flatMap((b, i) => [{ text: `Kadr ${i + 1}:` }, { inline_data: { mime_type: "image/jpeg", data: Buffer.from(b).toString("base64") } }])];
+// Birləşmiş cavabdan kadr hökmü: { ok } | { dayan } | { kecdi } (sahələr yoxdur — ayrıca yoxlama lazımdır).
+function kadrCavabi(j) {
+  if (!["qan", "cilpaq", "usaq"].every(k => typeof j?.[k] === "boolean")) return { kecdi: "cavabda kadr sahələri yoxdur" };
+  const sebeb = clean(j.sebeb) ? ` (${clean(j.sebeb).slice(0, 160)})` : "", hokm = VQ.kadrHokmu(j);
+  if (hokm) return { dayan: `${hokm}${sebeb}` };
+  if (j.uygunsuz === true) return { dayan: `klip başlığın dediyini göstərmir${sebeb}`, uygunsuz: true };
+  return { ok: true };
+}
 const platformaAdi = m => (m?.platforma === "telegram" ? "Telegram" : "Instagram");
 // c.yazi: danışığın yazısı (video-yazi.cjs; boşdursa mənbə yalnız paylaşımın mətnidir), c.yaziDil: Whisper-in tanıdığı dil.
 function promptOf(c, D = dil()) {
@@ -286,6 +309,8 @@ function promptOf(c, D = dil()) {
     .replace("{menbe_izah}", yazi ? "videodakı danışığın yazısı (müəllifin dilində) və paylaşımın öz mətni var" : "paylaşımın öz mətni var (müəllifin dilində)")
     .replace("{menbe_ad}", yazi ? "danışığın yazısındakı və paylaşımın mətnindəki" : "paylaşımın mətnindəki").replace("{yazi_qayda}", yazi ? YAZI_QAYDA : "")
     .replace("{etiket_dili}", s.etiket_dili).replace("{yazi}", () => (yazi ? `\nVideodakı danışığın yazısı${c.yaziDil ? ` (dil: ${c.yaziDil})` : ""}: ${yazi.slice(0, VY.YAZI_MAX)}\n` : ""))
+    .replace("{kadr_qayda}", () => (c.kadrlar?.length ? KADR_QAYDA.replace("{n}", String(c.kadrlar.length)).replace("{dil}", s.dil) : ""))
+    .replace("{kadr_json}", () => (c.kadrlar?.length ? KADR_JSON : ""))
     .replace("{metn}", () => c.metn.slice(0, 1500) || "(yoxdur)");
 }
 // Azərbaycanca mətndə yad əlifba (kiril) qalıb: rədd yox, bir dəfə düzəliş (koordinator, 2026-11-29: «mənbənin rusca olması rədd səbəbi
@@ -307,12 +332,16 @@ async function yadDuzelt(title, text, { env = process.env, fetch: f = globalThis
 }
 async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, policy, log = console.log, D = dil() } = {}) {
   if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
-  const raw = await VS.gemini(promptOf(c, D), env.GEMINI_API_KEY, f, log, env);
+  // c.kadrlar (JPEG-lər) verilibsə kadr yoxlaması bu sorğunun içindədir (kadrCavabi) — ayrıca sorğu getmir.
+  const jpg = Array.isArray(c.kadrlar) ? c.kadrlar : [];
+  const raw = await VS.gemini(jpg.length ? kadrParts(promptOf(c, D), jpg) : promptOf(c, D), env.GEMINI_API_KEY, f, log, env);
   if (raw == null) return { gec: "Gemini cavab vermir" };
   let j = null;
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
   if (!j || typeof j !== "object") return { yox: "cavab JSON deyil" };
   if (j.uygun === false) return { yox: "Gemini: bu paylaşımdan video olmur" };
+  const kadr = jpg.length ? kadrCavabi(j) : null;
+  if (kadr?.dayan) return { yox: `kadr: ${kadr.dayan}` };
   const movzu = MOVZU.includes(String(j.movzu || "")) ? String(j.movzu) : MOVZU_YOX.includes(String(j.movzu || "")) ? String(j.movzu) : "diger";
   if (MOVZU_YOX.includes(movzu)) return { yox: `qadağan mövzu (${movzu})` };
   // Mənbə: danışığın yazısı + paylaşımın mətni — rəqəm yoxlaması (checkText) və dil qapısı buna baxır.
@@ -334,7 +363,7 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
   const { title, text, why } = d, a = aOf(title, text);
   if (why) return { yox: `mətn yoxlamadan keçmədi: ${why}` };
   const etiket = VS.hashtags(j.etiket), qisa = VS.qisaDilli(j.qisa, menbe, env);
-  return { title, text, movzu, ...(etiket.length ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}) };
+  return { title, text, movzu, ...(etiket.length ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}), ...(kadr ? { kadr } : {}) };
 }
 // Faylın müddəti (ffprobe); oxunmasa null — müddət yoxlanmır, montajın öz həddi (sosial-video.cjs ortukluSec) qalır.
 function olc(file) {
@@ -365,6 +394,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   fs.mkdirSync(dir, { recursive: true });
   const at = (c, sebeb) => { fs.rmSync(yer, { force: true }); redd(state, c.id, t); log(`hesab videosu: ötürülür (${sebeb}) — ${c.link}`); };
   const bitis = Date.now() + num(env.HESAB_VAXT_S, VAXT_S) * 1000;
+  let sorulan = 0;
   for (const c of pool.slice(0, CEHD)) {
     if (state.skip?.[c.id] || state.hx?.[c.id]) continue;
     if (Date.now() > bitis) { log("hesab videosu: bu dövrənin vaxt büdcəsi bitdi — qalan namizədlər növbəti dövrədə"); break; }
@@ -385,7 +415,13 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
       if (!y && env.VIDEO_YAZI !== "0") { fs.rmSync(yer, { force: true }); log(`hesab videosu: indi ötürülür (danışığın yazısı alınmadı, ${niye}) — ${c.link}`); continue; }
       at(c, `danışıq yoxdur${y ? ` (${y.nitq_s || 0} s nitq, ${y.soz || 0} söz)` : ""}, ${niye}`); continue;
     }
-    const s = await (deps.metnYaz || metnYaz)({ ...c, yazi, yaziDil: y?.dil || "" }, { env, fetch: f, policy, log });
+    // Gemini payı: bir çağırışda ən çox GEMINI_CEHD namizəd Gemini-yə gedir (pulsuz yoxlamalardan keçənlər); qalanı növbəti dövrəyə.
+    if (sorulan >= GEMINI_CEHD) { fs.rmSync(yer, { force: true }); log(`hesab videosu: bu dövrənin Gemini payı (${GEMINI_CEHD} namizəd) bitdi — qalanlar növbəti dövrədə`); break; }
+    sorulan++;
+    // Kadrlar mətn sorğusuna qoşulur (bir sorğu); çıxarıla bilməsə mətn ayrıca, kadr yoxlaması əvvəlki kimi (aşağıda) gedir.
+    let jpg = [];
+    if (env.HESAB_KADR_BIR !== "0") { try { jpg = ((deps.kadrlar || M.kadrlar)(yer) || []).slice(0, M.KADR_SAY); } catch { jpg = []; } }
+    const s = await (deps.metnYaz || metnYaz)({ ...c, yazi, yaziDil: y?.dil || "", kadrlar: jpg }, { env, fetch: f, policy, log });
     if (s.gec) { fs.rmSync(yer, { force: true }); log(`hesab videosu: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
     if (s.yox) { at(c, s.yox); continue; }
     // Kredit: kadrda və mətndə yoxdur (sahib, 2026-11-29: «heç harda saxlama», VIDEO_MENBE=1 qaytarır); video.json və jurnal üçün qalır.
@@ -397,7 +433,9 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
       ...(s.movzu ? { movzu: s.movzu } : {}), ...(ist ? { istiqamet: ist.ad } : {}), ...(s.etiket ? { hashtags: s.etiket } : {}), ...(s.qisa ? { qisa: s.qisa } : {}), muellif: `@${c.m.hesab}`, klip_boyu: KLIP_BOYU,
       menbeVideo: { file: M.FAYL, url: c.video, sehife: c.link, kredit } };
     // Qan qadağası (sahib, 2026-11-27): başqa müəllifin videosunda yoxlama bağlı qapıdır — yoxlanmasa (açar, Gemini, ffmpeg) video getmir.
-    const k = await (deps.kadrYoxla || M.kadrYoxla)(x, { dir, env, fetch: f, log });
+    // Mətn sorğusu kadrları da yoxlayıbsa (s.kadr.ok) ayrıca sorğu getmir; cavabda kadr sahələri yoxdursa ayrıca yoxlama işləyir.
+    const k = s.kadr?.ok ? { ok: true } : await (deps.kadrYoxla || M.kadrYoxla)(x, { dir, env, fetch: f, log });
+    if (s.kadr?.ok) log("hesab videosu: kadrlar mətnlə bir sorğuda yoxlandı (qan, çılpaqlıq, azyaşlı)");
     if (!k.ok) {
       if (!k.dayan) { fs.rmSync(yer, { force: true }); log(`hesab videosu: kadrlar yoxlanmadı (${k.kecdi}) — bu dövrədə hesab videosu yoxdur`); return null; }
       at(c, `kadr: ${k.dayan}`); continue;
@@ -410,5 +448,5 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   return null;
 }
 
-module.exports = { FAYL, SEBEKE, QUMAR, MOVZU, MOVZU_YOX, options, sebekeSondu, saatdaSay, due, hesablar, namized, tgNamized, platformaAdi, suz, bal, sirala, igSehife, yukOf, YUK_HEDD, ortukReddi, ortukSifirla, ORTUK_DAYAN, namizedler, promptOf, metnYaz, yadDuzelt, hazirla,
+module.exports = { FAYL, SEBEKE, QUMAR, MOVZU, MOVZU_YOX, options, sebekeSondu, saatdaSay, due, hesablar, namized, tgNamized, platformaAdi, suz, bal, sirala, igSehife, yukOf, YUK_HEDD, ortukReddi, ortukSifirla, ORTUK_DAYAN, kadrCavabi, GEMINI_CEHD, namizedler, promptOf, metnYaz, yadDuzelt, hazirla,
   METN_MIN, KLIP_BOYU, MIN_S, MAX_S };

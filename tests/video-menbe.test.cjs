@@ -515,8 +515,30 @@ test("X: speech — when the post's text is not enough the clip's own speech (tr
   assert.deepEqual([x.metn, x.metn_menbe, x.yazi_dil], ["paylasim", "danisiq", "en"], "kadr yoxlaması (xKadrYoxla) dəyişmir");
   assert.deepEqual(got, [bears.u], "fayl bir dəfə endirilir (yazı üçün endirilən fayl montaja gedir)");
   assert.ok(prompts.some(p => /Videodakı danışığın yazısı \(dil: en\)[\s\S]*emergency alert system/.test(p)), "tapşırıqda danışığın yazısı var");
-  assert.ok(logs.some(s => /paylaşımın mətni yetmir \(paylaşımda şərhə yetən aydın fakt yoxdur\) — danışığın yazısı ilə \(en, 29 söz\): mətn alındı/.test(s)), logs.join(" | "));
+  assert.ok(logs.some(s => /X videosu: mətn paylaşım və danışıqdan \(en, 29 söz\)/.test(s)), logs.join(" | "));
   assert.equal(Object.keys(st.skip).length, 0);
+  // Kvota (2026-11-29): namizədə BİR mətn sorğusu — paylaşımın mətni və danışığın yazısı birlikdə (əvvəl iki sorğu gedirdi).
+  assert.equal(prompts.filter(p => /Paylaşım \(@Breaking911\)/.test(p)).length, 1, "bir X mətn sorğusu");
+  // Mətni qısa (< 100 simvol), danışığı olmayan video Gemini-siz ötürülür: pulsuz yoxlama əvvəl.
+  const qisaPost = "SCARY moment at the game tonight 😱 #NFL", gq = [], lq = [], sq = { skip: {} };
+  const sessiz = { audio: true, dil: "en", dil_p: 0.33, nitq_s: 0, soz: 0, metn: "" };
+  assert.equal(await VD.xHazirla({ now: NOW, state: sq, env: ENV, fetch: xNet(p => { gq.push(p); return ELAVE; }, qisaPost), policy: () => false, dir, log: s => lq.push(s), file,
+    deps: { indir: async (u, f) => { fs.writeFileSync(f, mp4()); return ""; }, yaz: () => sessiz } }), null);
+  assert.deepEqual([gq.length, Object.keys(sq.skip).length], [0, 1], "Gemini soruşulmur, namizəd bir də sınanmır");
+  assert.ok(lq.some(s => /ötürülür \(paylaşımın mətni qısadır \(\d+ simvol\), danışıq yoxdur \(0 s nitq, 0 söz\) — Gemini soruşulmadı\)/.test(s)), lq.join(" | "));
+  // Yazı alınmadı (Whisper qurulmadı): qısa mətnli namizəd «yanmır».
+  const sy = { skip: {} };
+  assert.equal(await VD.xHazirla({ now: NOW, state: sy, env: ENV, fetch: xNet(ELAVE, qisaPost), policy: () => false, dir, log: () => {}, file,
+    deps: { indir: async (u, f) => { fs.writeFileSync(f, mp4()); return ""; }, yaz: () => null } }), null);
+  assert.equal(Object.keys(sy.skip).length, 0);
+  // Dövrənin payı: ən çox 3 namizəd Gemini-yə gedir (əvvəl 8-ə qədər); qalanı «yanmır» və növbəti dövrəyə qalır.
+  const file5 = path.join(dir, "reels5.json");
+  fs.writeFileSync(file5, JSON.stringify({ items: [1, 2, 3, 4, 5].map(i => xi(300000 + i, { v: 900000 - i })) }));
+  const g5 = [], s5 = { skip: {} }, l5 = [];
+  assert.equal(await VD.xHazirla({ now: NOW, state: s5, env: ENV, fetch: xNet(p => { if (/Paylaşım \(@/.test(p)) g5.push(p); return ""; }), policy: () => false, dir, log: s => l5.push(s), file: file5,
+    deps: { indir: async (u, f) => { fs.writeFileSync(f, mp4()); return ""; }, yaz: () => sessiz } }), null);
+  assert.deepEqual([g5.length, Object.keys(s5.skip).length, VD.X_GEMINI_CEHD, VD.X_ESLI_DOLU], [3, 3, 3, 100]);
+  assert.ok(l5.some(s => /bu dövrənin Gemini payı \(3 namizəd\) bitdi — qalanlar növbəti dövrədə/.test(s)), l5.join(" | "));
   // Danışıq yoxdur (musiqi, küy): video əvvəlki kimi götürülmür, səbəbdə hər ikisi yazılır; kadr təsviri şərh sayılmır (27.11).
   const st2 = { skip: {} }, l2 = [];
   assert.equal(await VD.xHazirla({ now: NOW, state: st2, env: ENV, fetch: xNet(""), policy: () => false, dir, log: s => l2.push(s), file,

@@ -272,6 +272,68 @@ test("hesab: selection from speech — short caption + speech → video; no spee
   }
 });
 
+// Koordinator, 2026-11-29: Gemini-nin pulsuz günlük limiti bitdi (500 sorğu) — bir videoya düşən sorğu azalsın, ucuz yoxlamalar əvvəl.
+test("hesab: quota — the frame check rides in the text request (one Gemini call per candidate; the blood gate stays closed), at most 2 candidates reach Gemini per call", async () => {
+  const c = { ...H.namized(reel("31", { caption: "Как вам такое ребят ?🤓" }), { hesab: "misteralexandross" }), yazi: YAZI, yaziDil: "ru", kadrlar: [Buffer.from("k1"), Buffer.from("k2")] };
+  const bodies = [];
+  const net = cavab => async (url, o = {}) => {
+    if (/models\?pageSize/.test(url)) return { ok: true, json: async () => ({ models: [] }) };
+    bodies.push(JSON.parse(o.body));
+    return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(cavab) }] } }] }) };
+  };
+  const temiz = { qan: false, cilpaq: false, usaq: false, uygunsuz: false, sebeb: "" };
+  let r = await H.metnYaz(c, { env: GEM_ENV, fetch: net({ ...QADCET, ...temiz }), policy: xarici, log: () => {} });
+  assert.deepEqual([r.title, r.kadr], [QADCET.basliq, { ok: true }]);
+  const p = bodies[0].contents[0].parts;
+  assert.equal(p.length, 5, "tapşırıq + 2 × (etiket, şəkil)");
+  assert.deepEqual([p[1].text, p[2].inline_data.mime_type, p[2].inline_data.data], ["Kadr 1:", "image/jpeg", Buffer.from("k1").toString("base64")]);
+  assert.match(p[0].text, /videonun 2 kadrı da var[\s\S]*"qan": true — yalnız kadrda ölüm anı[\s\S]*"etiket": \["\.\.\.", "\.\.\.", "\.\.\."\], "qan": false, "cilpaq": false, "usaq": false, "uygunsuz": false, "sebeb": ""\}/);
+  // Mətn və kadr yoxlaması bir sorğudadır; ayrıca kadr sorğusu yoxdur (sonrakı sorğu varsa — dil qapısının mətn düzəlişidir, şəkilsiz).
+  assert.equal(bodies.filter(b => b.contents[0].parts.length > 1).length, 1, "kadrlı bir sorğu");
+  assert.ok(bodies.slice(1).every(b => /Azərbaycan dili redaktorusan/.test(b.contents[0].parts[0].text)), "qalanı yalnız dil düzəlişidir");
+  // Qayda dəyişmir (VQ.kadrHokmu): qan, çılpaqlıq, azyaşlı, başlığa uyğun olmayan klip — video olmur.
+  r = await H.metnYaz(c, { env: GEM_ENV, fetch: net({ ...QADCET, ...temiz, qan: true, sebeb: "Yerdə qan görünür" }), policy: xarici, log: () => {} });
+  assert.equal(r.yox, "kadr: kadrda ölüm anı, qan və ya meyit görünür (Yerdə qan görünür)");
+  r = await H.metnYaz(c, { env: GEM_ENV, fetch: net({ ...QADCET, ...temiz, cilpaq: true }), policy: xarici, log: () => {} });
+  assert.match(r.yox, /^kadr: kadrda çılpaqlıq/);
+  r = await H.metnYaz(c, { env: GEM_ENV, fetch: net({ ...QADCET, ...temiz, uygunsuz: true }), policy: xarici, log: () => {} });
+  assert.match(r.yox, /^kadr: klip başlığın dediyini göstərmir/);
+  // Cavabda kadr sahələri yoxdur: «yoxlanmadı» — ayrıca yoxlama lazımdır (bağlı qapı).
+  r = await H.metnYaz(c, { env: GEM_ENV, fetch: net(QADCET), policy: xarici, log: () => {} });
+  assert.deepEqual([r.title, r.kadr], [QADCET.basliq, { kecdi: "cavabda kadr sahələri yoxdur" }]);
+  assert.deepEqual([H.kadrCavabi({ qan: false, cilpaq: false }), H.kadrCavabi(temiz)], [{ kecdi: "cavabda kadr sahələri yoxdur" }, { ok: true }]);
+  // Kadrsız (çıxarıla bilmədi): tapşırıqda kadr bölməsi yoxdur, hökm də yoxdur.
+  bodies.length = 0;
+  r = await H.metnYaz({ ...c, kadrlar: [] }, { env: GEM_ENV, fetch: net(QADCET), policy: xarici, log: () => {} });
+  assert.deepEqual([r.kadr, bodies[0].contents[0].parts.length, /kadrı da var/.test(bodies[0].contents[0].parts[0].text)], [undefined, 1, false]);
+
+  // Seçim: mətn sorğusu kadrları yoxlayıbsa ayrıca kadr sorğusu getmir; yoxlamayıbsa ayrıca yoxlama işləyir və o da alınmasa video getmir.
+  const f = path.join(tmp(), "h.json");
+  fs.writeFileSync(f, JSON.stringify({ hesablar: [{ hesab: "aaa.auto" }] }));
+  const media = [reel("b1", { view_count: 900000 }), reel("b2", { view_count: 800000 }), reel("b3", { view_count: 700000 })];
+  const qur = (metn, kadrYoxla) => { const say = { metn: 0, kadr: 0, kadrlar: [] };
+    return { say, deps: { oxu: async () => "", igHesab: async () => "17841", igMedia: async () => ({ media, after: "" }), indir: async (u, file) => { fs.writeFileSync(file, "x"); return ""; },
+      yaz: () => null, olc: () => ({ dur: 30 }), kadrlar: () => [Buffer.from("k1"), Buffer.from("k2")],
+      metnYaz: async cc => { say.metn++; say.kadrlar.push(cc.kadrlar.length); return metn(cc); }, kadrYoxla: async () => { say.kadr++; return kadrYoxla(); } } }; };
+  const cagir = async q => { const logs = [], state = SV.readState("/yoxdur", NOW);
+    const x = await H.hazirla({ now: NOW, state, env: { FB_PAGE_TOKEN: "t" }, policy: xarici, dir: tmp(), log: s => logs.push(s), file: f, deps: q.deps });
+    return { x, logs, state }; };
+  const yazildi = { title: QADCET.basliq, text: QADCET.text, movzu: "qadcet" };
+  let q = qur(() => ({ ...yazildi, kadr: { ok: true } }), () => ({ ok: true })), o = await cagir(q);
+  assert.equal(o.x.menbeVideo.url, "https://cdn.ig.example/b1.mp4");
+  assert.deepEqual([q.say.metn, q.say.kadr, q.say.kadrlar], [1, 0, [2]], "bir Gemini sorğusu: ayrıca kadr yoxlaması çağırılmır");
+  assert.ok(o.logs.some(s => /kadrlar mətnlə bir sorğuda yoxlandı/.test(s)));
+  q = qur(() => ({ ...yazildi, kadr: { kecdi: "cavabda kadr sahələri yoxdur" } }), () => ({ ok: true })); o = await cagir(q);
+  assert.deepEqual([Boolean(o.x), q.say.metn, q.say.kadr], [true, 1, 1], "kadr sahələri yoxdur — ayrıca yoxlama");
+  q = qur(() => ({ ...yazildi, kadr: { kecdi: "cavabda kadr sahələri yoxdur" } }), () => ({ kecdi: "Gemini cavab vermir" })); o = await cagir(q);
+  assert.equal(o.x, null, "kadrlar yoxlanmadı — video getmir (bağlı qapı)");
+  assert.ok(o.logs.some(s => /kadrlar yoxlanmadı .* hesab videosu yoxdur/.test(s)));
+  // Gemini payı: üç namizədin üçü də mətn yoxlamasından keçmir — yalnız ikisi soruşulur, üçüncü «yanmır» (növbəti dövrəyə qalır).
+  q = qur(() => ({ yox: "Gemini: bu paylaşımdan video olmur" }), () => ({ ok: true })); o = await cagir(q);
+  assert.deepEqual([o.x, q.say.metn, Object.keys(o.state.hx).length, H.GEMINI_CEHD], [null, 2, 2, 2]);
+  assert.ok(o.logs.some(s => /bu dövrənin Gemini payı \(2 namizəd\) bitdi — qalanlar növbəti dövrədə/.test(s)), o.logs.join(" | "));
+});
+
 test("hesab: archive and pacing — 25 media per request, one page deeper when the fresh page is used up (cursor kept), accounts take turns, the Graph API budget is guarded (publishing uses the same token)", async () => {
   const m = { hesab: "aaa.auto" }, o = H.options({}), sec = Math.floor(NOW / 1000);
   const tezeler = [reel("t1"), reel("t2")], kohne1 = [reel("k1", { timestamp: iso(NOW - 90 * 86400e3), view_count: 700000 })], kohne2 = [reel("k2", { timestamp: iso(NOW - 300 * 86400e3) })];
