@@ -57,12 +57,14 @@ function fakeEnv(hasFile) {
   const fetchFn = async url => {
     fetched.push(url.split("?")[0]);
     if (url.includes("index.json")) return { ok: true, json: async () => ({ ids: hasFile ? ["aaaaaaaaaaaaaaaa", "cccccccccccccccc"] : [] }) };
+    if (url.includes("/ses?")) { if (!env.ses) throw Error("şəbəkə yoxdur"); return { ok: env.ses === 200, status: env.ses }; }   // «dinle» serverinin cavabı: 503 = səs hazırlanır (standart)
     return { ok: true, arrayBuffer: async () => new ArrayBuffer(8) };
   };
   class AudioCtor { constructor() { this.src = ""; els.push(this); } get currentSrc() { return this.src; } play() { played.push(this.src); return Promise.resolve(); } pause() {} }
   const synth = { getVoices: () => [{ name: "Google Türkçe", lang: "tr-TR", localService: true }], speak: u => spoken.push(u), cancel() {}, pause() {}, resume() {} };
   class Utterance { constructor(t) { this.text = t; } }
-  return { doc, fetchFn, AudioCtor, synth, Utterance, fetched, played, spoken, els, nav: {}, store: { getItem: () => null, setItem() {} } };
+  const env = { doc, fetchFn, AudioCtor, synth, Utterance, fetched, played, spoken, els, nav: {}, store: { getItem: () => null, setItem() {} }, ses: 503 };
+  return env;
 }
 const flush = async (n = 10) => { for (let k = 0; k < n; k++) await new Promise(r => setImmediate(r)); };
 const list = [{ id: "aaaaaaaaaaaaaaaa", title: "Xəbər bir", lang: "az" }, { id: "bbbbbbbbbbbbbbbb", title: "Xəbər iki", lang: "az" }, { id: "cccccccccccccccc", title: "Xəbər üç", lang: "az" }];
@@ -266,4 +268,51 @@ test("dinlə: a title with an apostrophe still stops at the end and still falls 
   env.els[0].onended(); await flush();
   assert.equal(states.at(-1).playing, false, "xəbər bitəndə düymə dayanır");
   p.stop();
+});
+
+// Audit 2026-11-29: səs elementi xətanın səbəbini demir, ona görə hər xəta (internet yoxdur, server çatmır, 404) «Səs hazırlanır…» yazısı ilə
+// 4 dəqiqəlik təkrar dövrəsinə girirdi; hazır fayl və ya cihazın səsi dərhal işləyə bilərdi. İndi ilk xətada server bir dəfə soruşulur.
+test("dinlə audit 2026-11-29: only a 503 waits for the voice — an unreachable server or another status falls back at once, a 200 retries at once", async t => {
+  const { createPlayer } = await load();
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const story = { ...list[0], title: "Klub prezidenti", source: "Sportinfo", sourceUrl: "https://www.sportinfo.az/1.html" };
+  const run = async ses => {
+    const env = fakeEnv(false), states = [];
+    env.ses = ses;
+    const p = createPlayer({ list: () => list, ...env, server: "https://dinle.example/ses", onState: s => states.push({ ...s }) });
+    await p.play(story);
+    env.els[0].onerror(); await flush(30);
+    return { env, states, server: env.played.filter(s => s.startsWith("https://dinle.example/")).length };
+  };
+  for (const ses of [0, 404, 500]) {
+    const { env, states, server } = await run(ses);
+    assert.ok(!states.some(s => s.msg === "Səs hazırlanır…"), `${ses}: gözləmə yazısı çıxmır`);
+    assert.equal(server, 1, `${ses}: server yenidən soruşulmur`);
+    assert.ok(env.spoken.length >= 1, `${ses}: cihazın səsi dərhal oxuyur`);
+    t.mock.timers.tick(3e4); await flush();
+    assert.equal(env.played.filter(s => s.startsWith("https://dinle.example/")).length, 1, `${ses}: 10 saniyəlik təkrar yoxdur`);
+  }
+  const busy = await run(503);
+  assert.equal(busy.states.at(-1).msg, "Səs hazırlanır…", "503: səs hazırlanır, gözlənilir (əvvəlki kimi)");
+  assert.equal(busy.env.spoken.length, 0);
+  assert.equal(busy.env.fetched.filter(u => u === "https://dinle.example/ses").length, 1, "server bir dəfə soruşulur");
+  busy.env.ses = 0; t.mock.timers.tick(1e4); await flush(30);
+  busy.env.els[0].onerror(); await flush(30);
+  assert.equal(busy.env.fetched.filter(u => u === "https://dinle.example/ses").length, 1, "sonrakı cəhdlərdə soruşulmur: gözləmə 503-dəndir");
+  assert.equal(busy.states.at(-1).msg, "Səs hazırlanır…");
+  const ready = await run(200);
+  assert.equal(ready.server, 2, "200: səs artıq hazırdır — dərhal yenidən");
+  assert.equal(ready.env.spoken.length, 0);
+});
+
+test("dinlə audit 2026-11-29: «next» after a story has ended continues from that story, not from the top of the list", async () => {
+  const { createPlayer } = await load();
+  const env = fakeEnv(true), p = createPlayer({ list: () => list, ...env });
+  const same = list.filter(x => (x.lang || "az") === (list[1].lang || "az"));
+  assert.ok(same.length >= 3, "sınaq siyahısında eyni dildə ən azı üç xəbər");
+  await p.play(same[1]);
+  p.stop();
+  assert.equal(p.id, undefined);
+  p.next(); await flush(30);
+  assert.ok(p.id && p.id !== same[0].id && p.id !== same[1].id, "son oxunandan sonrakı xəbər: " + p.id);
 });
