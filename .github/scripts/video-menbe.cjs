@@ -177,10 +177,15 @@ async function menbeVideo(a, page, { env = process.env, fetch: f = globalThis.fe
 }
 
 // --- Kadr yoxlaması (seçimin içində) -----------------------------------------------------------------------------------------------
-// Videonun 4 kadrı (jpg buferləri) video arxivinin yolu ilə (ffprobe + ffmpeg; video-arxiv.cjs kadrlar). X və kanal videosu da bunu işlədir.
+// Videonun KADR_SAY kadrı (jpg buferləri) video arxivinin yolu ilə (ffprobe + ffmpeg; video-arxiv.cjs kadrlar). X və kanal videosu da
+// bunu işlədir. Montaj mənbə videosunu 0-cı saniyədən götürür (video-xeber.cjs shotPlan; video ≤ 59 s), ona görə kadrlar yalnız oxucunun
+// görəcəyi hissədən (kadrPencere) alınır. Əvvəl bütün faylın 10–74%-i yoxlanırdı: 300 s-lik mənbədə görünən ilk 30 s heç yoxlanmırdı,
+// qan/meyit qaydası işlənən hissəyə baxmırdı (2026-11-29 auditi).
+const KADR_PENCERE_S = 60;
+const kadrPencere = dur => Math.min(Number(dur) > 0 ? Number(dur) : KADR_PENCERE_S, KADR_PENCERE_S);
 function kadrlar(file) {
   const VA = require("./video-arxiv.cjs"), p = VA.probe(file);
-  return VA.kadrlar(file, p.dur, p.w, p.h).jpg;
+  return VA.kadrlar(file, kadrPencere(p.dur), p.w, p.h, { say: KADR_SAY, bas: 0.02 }).jpg;
 }
 // Kadrlar Gemini-yə (göstəriş + «Kadr N:» + şəkil): { j } (cavabın JSON-u) və ya { yox: səbəb } (Gemini cavab vermədi, cavab JSON deyil).
 async function kadrSor(prompt, jpg, { env = process.env, fetch: f = globalThis.fetch, log = console.log } = {}) {
@@ -194,7 +199,7 @@ async function kadrSor(prompt, jpg, { env = process.env, fetch: f = globalThis.f
 }
 // Mənbənin öz videosu (xəbər videosunun menbeVideo-su, dünya videosu): media qaydasının kadr sahələri (video-qayda.cjs KADR_SETIRLER).
 // Göstəriş sərtdir: əmin olmayanda false. Bank klipi (Pixabay, Pexels) yoxlanmır — onlar xəbərin kadrı deyil.
-const KADR_SAY = 4;
+const KADR_SAY = 6;   // ~9 s-dən bir kadr: 59 s-lik videonun hamısı (kadrPencere)
 const KADR_PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Qısa şaquli videonun (Reels, Shorts) görüntüsü xəbər mənbəyinin
 öz videosundandır ({menbe}); üstünə öz başlığımızı, altyazımızı və səsimizi qoyuruq. Aşağıda başlıq, diktorun mətni və videonun {n}
 kadrı var (əvvəlindən sonuna). Videonu media qaydası ilə yoxla:
@@ -222,4 +227,4 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
   return why ? { dayan: `${why}${clean(r.j.sebeb) ? ` (${clean(r.j.sebeb).slice(0, 160)})` : ""}` } : { ok: true };
 }
 
-module.exports = { kadrlar, kadrSor, kadrYoxla, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };
+module.exports = { kadrlar, kadrPencere, KADR_SAY, kadrSor, kadrYoxla, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };

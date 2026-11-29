@@ -21,7 +21,7 @@ const read = f => fs.readFileSync(path.join(root, f), "utf8").replace(/\r\n/g, "
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "qayda-"));
 const NOW = Date.parse("2026-11-27T10:00:00Z");
 const ENV = { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" };
-const JPG = [Buffer.from("k1"), Buffer.from("k2"), Buffer.from("k3"), Buffer.from("k4"), Buffer.from("k5")];
+const JPG = [1, 2, 3, 4, 5, 6, 7].map(i => Buffer.from(`k${i}`));   // kadrlar() çox versə də sorğuya KADR_SAY (6) gedir
 const ok = s => assert.equal(VQ.yoxla(s), "", s);
 const red = (s, re) => assert.match(VQ.yoxla(s), re, s);
 async function withOutput(fn) {
@@ -152,7 +152,7 @@ test("mənbə videosu kadrı: the generic check for world videos and site news w
   const opt = (j, o = {}) => ({ dir: tmp(), env: ENV, fetch: gem(j, seen), log: () => {}, deps: { kadrlar: f => (files.push(f), JPG) }, ...o });
   assert.deepEqual(await M.kadrYoxla(x, opt({ qan: false, cilpaq: false, usaq: false })), { ok: true });
   assert.ok(files[0].endsWith("klip-menbe.mp4"));
-  assert.equal(seen.parts.filter(p => p.inline_data).length, 4, "4 kadr");
+  assert.equal(seen.parts.filter(p => p.inline_data).length, 6, "6 kadr (KADR_SAY)");
   for (const w of ["Başlıq: Bakıda yanğın olub", `Mətn: ${x.text}`, "öz videosundandır (APA)", "Azərbaycan ədəbi dilində", VQ.KADR_SETIRLER]) assert.ok(seen.parts[0].text.includes(w), w);
   assert.deepEqual(await M.kadrYoxla(x, opt({ qan: true })), { dayan: "kadrda ölüm anı, qan və ya meyit görünür" });
   assert.match((await M.kadrYoxla(x, opt({ cilpaq: true, sebeb: "Çimərlikdə çılpaq adam" }))).dayan, /çılpaqlıq .*\(Çimərlikdə çılpaq adam\)/);

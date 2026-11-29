@@ -60,3 +60,20 @@ test('gözqırpımı: ölçü aləti giriş qapılarını və toxunuşları öl�
   for (const k of ['inp', 'klik.gorunme', 'klik.sebeke', 'giris.sehife', 'yeni.sert2']) assert.ok(k in B.speed, k);
   assert.ok(!/SPEED_PROF|SPEED_BLOCK|SPEED_DIAG/.test(s), 'müvəqqəti diaqnostika qalmayıb');
 });
+
+// Sahib 2026-11-29: «bölmələrin və altbölmələrin ani açılması … ümumiyyətlə gecikmə olmasın». Toxunuşla açılan futbol bloku («İdman
+// nəticələri və cədvəllər», liqa səhifəsi) və komanda səhifəsi modul gələndən sonra requestRender-in «oxucu məşğuldur» fasiləsinə düşürdü:
+// son toxunuşdan 8,5 s, səhifə 400 px-dən aşağıdırsa yuxarı qayıdana qədər boş qalırdı.
+test('gözqırpımı: oxucunun açdığı blok çəkilişi gözləmir (skelet və «Yüklənir…» ekrandadırsa təxirə salınmır)', () => {
+  const app = read('assets/app.js');
+  assert.ok(app.includes('if (readerBusy() && !$("#view .skel,#view [data-w]")) { S.renderPending = true;'), 'gözləmə yer tutucusu ekrandadırsa çəkiliş təxirə düşmür');
+  assert.ok(app.includes(`: '<p class="empty" data-w>Yüklənir…</p>';`), 'futbol blokunun yer tutucusu nişanlıdır');
+  assert.ok(app.includes('S.fbView = m.view; renderView(); })'), 'futbol modulu gələn kimi çəkilir');
+  assert.ok(app.includes('if (e.target.open) renderView(); }'), 'panel açılan kimi məzmunu çəkilir');
+  assert.ok(/mountTeam\(\{[^\n]*requestRender: teamRender \}\);\s*teamRender\(\);/.test(app), 'komanda səhifəsi qurulan kimi çəkilir');
+  assert.ok(app.includes('teamModule().catch(() => { S.teamMod = S.teamPre = null; });'), 'alınmayan öncədən yükləmə növbəti toxunuşu 30 s bağlamır');
+  // skelet yalnız gözləmə üçündür: daimi bloklarda işlənsə requestRender heç vaxt gözləməz
+  const css = read('assets/app.css');
+  assert.ok(!/class=["'][^"']*\bskel\b/.test(app.replace(/function skeleton\(kind\) \{[\s\S]*?\n\}/, '')), 'skel sinfi yalnız skeleton()-dadır');
+  assert.ok(css.includes('.skel{'));
+});
