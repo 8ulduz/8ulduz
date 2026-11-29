@@ -8230,7 +8230,11 @@ def main(fast=False):
     # Tarixə görə birgə sıralama. Əvvəl «yeni» (bu dövrədə ilk dəfə görülən) xəbərlər köhnələrdən qabaq gəlirdi;
     # limitdən kənarda qalan köhnə xəbərlər növbəti dövrədə yenidən «yeni» sayılıb siyahını hər dəfə dəyişirdi
     # (813-dən yalnız ~50 xəbər dövrədən dövrəyə qalırdı; og keşi və qruplar daim sıfırlanırdı).
-    for a in sorted(new_items + old, key=lambda x: x.get("publishedAt") or "", reverse=True):
+    # Eyni vaxtlı xəbərlərdə lentdə olan qabaqdadır (old + new_items; sıralama sabitdir). Kod auditi 2026-11-29: «yeni» qabaqda idi və
+    # bütün elementlərinə eyni vaxt yazan lentdə (Hürriyet, NTV Spor: hamısı «04:00») həddən kənarda qalan xəbər növbəti dövrədə
+    # «yeni» kimi qayıdıb lentdəkinin yerini tuturdu, o da sonrakı dövrədə geri qayıdırdı: canlı latest.json-da 5 dəqiqədə 221
+    # sətirdən 41-i (39-u türkcə) hər dəqiqə lentdən çıxıb-qayıdırdı.
+    for a in sorted(old + new_items, key=lambda x: x.get("publishedAt") or "", reverse=True):
         if a["sourceUrl"] in dseen:
             continue
         # Zuğulba xronikası mənbə limitinə düşmür: öz limiti var (60 gün, 120 xəbər, aşağıda). Əvvəl APA/Report-un köhnə
