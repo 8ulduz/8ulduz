@@ -71,6 +71,41 @@ async function medialar(env, f) {
   return out;
 }
 
+// --- Hesab videoları: platformanın xəbərdarlığı və silinmə (video-hesab.cjs; koordinator, 2026-11-29) ------------------------------
+// API-dən oxunan siqnallar (iş 46248506485): Instagram media copyright_check_information {status, matches_found}; Facebook video status
+// {video_status, publishing_phase}. Facebook-un müəllif hüququ API-si (copyright_monitoring_status) səhifəyə açıq deyil; TikTok qaralamadır.
+// ig, fb: Graph cavabı (və ya null — nömrə yoxdur) → xəbərdarlıqlar.
+function siqnalHokmu(ig, fb) {
+  const out = [];
+  const yox = r => r?.error && (Number(r.error.code) === 100 || /does not exist|nonexisting|Unsupported get request/i.test(String(r.error.message || "")));
+  if (ig) {
+    if (yox(ig)) out.push("Instagram: video tapılmadı (silinib?)");
+    else if (ig.error) out.push(`Instagram: oxunmadı (${String(ig.error.message || "").slice(0, 80)})`);
+    else if (ig.copyright_check_information?.status?.matches_found === true) out.push("Instagram: müəllif hüququ uyğunluğu tapılıb");
+  }
+  if (fb) {
+    if (yox(fb)) out.push("Facebook: video tapılmadı (silinib?)");
+    else if (fb.error) out.push(`Facebook: oxunmadı (${String(fb.error.message || "").slice(0, 80)})`);
+    else if (fb.status?.video_status && fb.status.video_status !== "ready") out.push(`Facebook: video_status «${fb.status.video_status}»`);
+  }
+  return out;
+}
+async function hesabSiqnal(sx, env, f = globalThis.fetch) {
+  const G = `https://graph.facebook.com/${env.FB_GRAPH_VERSION || "v27.0"}/`;
+  const get = async (p, q, tok) => { const u = new URL(G + p); for (const [k, v] of Object.entries(q)) u.searchParams.set(k, v); u.searchParams.set("access_token", tok);
+    try { return await (await f(u, { signal: AbortSignal.timeout(20000) })).json(); } catch (e) { return { error: { message: e?.name || "şəbəkə" } }; } };
+  const pg = await get(encodeURIComponent(env.FB_PAGE_ID), { fields: "access_token" }, env.FB_PAGE_TOKEN);
+  const PT = pg?.access_token || env.FB_PAGE_TOKEN;
+  if (pg?.access_token && env.GITHUB_ACTIONS) console.log(`::add-mask::${pg.access_token}`);
+  const rows = [];
+  for (const [id, s] of Object.entries(sx || {}).filter(([, s]) => s?.tur === "hesab")) {
+    const ig = s.ids?.instagram ? await get(encodeURIComponent(s.ids.instagram), { fields: "copyright_check_information" }, PT) : null;
+    const fb = s.ids?.facebook ? await get(encodeURIComponent(s.ids.facebook), { fields: "status" }, PT) : null;
+    rows.push({ id, title: s.title, t: s.t, xeber: siqnalHokmu(ig, fb) });
+  }
+  return rows;
+}
+
 async function main() {
   const env = process.env;
   let state = {};
@@ -81,8 +116,20 @@ async function main() {
   console.log(text);
   for (const r of rows) console.log(`qaynar-hesabat: ${r.title} — ilk ${baku(r.ilk)}, biz +${r.bizDeq} dəq, yerimiz ${r.yer}/${r.cemi}`);
   if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, text);
-  fs.writeFileSync("qaynar-hesabat.json", JSON.stringify({ at: new Date().toISOString(), rows }, null, 1));
+  // Hesab videoları (son 3 gün): platformanın xəbərdarlığı — jurnalda ::warning::, xülasədə cədvəl.
+  const sx = Object.fromEntries(Object.entries(state.sx || {}).filter(([, s]) => s?.tur === "hesab" && Date.now() / 1000 - Number(s.t) < 3 * 86400));
+  const hs = Object.keys(sx).length && env.FB_PAGE_TOKEN ? await hesabSiqnal(sx, env) : [];
+  const L = ["", "### Hesab videoları (son 3 gün): platformanın xəbərdarlığı", "", "| Video | Paylaşılıb (Bakı) | Xəbərdarlıq |", "|---|---|---|"];
+  for (const r of hs) {
+    L.push(`| ${String(r.title || r.id).replace(/\|/g, "/").slice(0, 70)} | ${baku(Number(r.t) * 1000)} | ${r.xeber.join("; ") || "yoxdur"} |`);
+    for (const w of r.xeber) console.log(`::warning::hesab videosu: ${w} — ${r.title}`);
+  }
+  if (!hs.length) L.push("| son 3 gündə hesab videosu yoxdur | | |");
+  const t2 = L.join("\n") + "\n";
+  console.log(t2);
+  if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, t2);
+  fs.writeFileSync("qaynar-hesabat.json", JSON.stringify({ at: new Date().toISOString(), rows, hesab: hs }, null, 1));
 }
 
-module.exports = { HESABLAR, eyni, muqayise, cedvel };
+module.exports = { HESABLAR, eyni, muqayise, cedvel, siqnalHokmu };
 if (require.main === module) main().catch(e => { console.error(`qaynar-hesabat: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });

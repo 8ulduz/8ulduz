@@ -361,7 +361,13 @@ Sahib: «istənilən hesabdan götürək». Risklərlə tanış olub qərar veri
 - `HESAB_TIKTOK=0` (tiktok.yml).
 - YouTube standartda **getmir** (`YOUTUBE_ATLA`-da `hesab`, dünya və X kimi). Açmaq sahibin qərarıdır.
 
-**Platformanın xəbərdarlığı və silinmə** — hansı siqnal API-dən oxunur, ayrıca yoxlanır (qərar gözləyənlərə bax).
+**Platformanın xəbərdarlığı və silinmə** (`qaynar-hesabat.yml`, hər gün). Son 3 günün hesab videoları yoxlanır:
+- Instagram `copyright_check_information`: müəllif hüququ uyğunluğu, media silinibmi;
+- Facebook video `status`.
+
+Xəbərdarlıq jurnalda `::warning::` kimi, xülasədə cədvəldə görünür. Oxunmayan siqnallar (2026-11-29, iş 46248506485):
+- Facebook-un müəllif hüququ API-si (`copyright_monitoring_status` — «səhifə Video Copyright API-yə qoşulmayıb»);
+- TikTok (qaralama).
 
 ## Seçimlərimiz
 
