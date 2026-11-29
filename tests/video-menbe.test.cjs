@@ -144,7 +144,7 @@ test("mənbə videosu: the post text credits the footage the montage really used
     publishedAt: new Date(NOW).toISOString(), klipler: ["klip-1.mp4"], goruntu: [{ p: "Pixabay", id: 1 }], goruntuMenbe: "Pixabay", menbeVideo: { file: "klip-menbe.mp4", kredit: "Bizim.Media" } };
   // Paylaşma: mətnə gedən giriş montajın nəticəsi (video.json menbeVideo, goruntu) ilə birləşdirilir.
   const sv = read(".github/scripts/sosial-video.cjs");
-  assert.ok(/const gorunen = meta\.menbeVideo \? \{ goruntu: \[\{ p: "Mənbə" \}\], goruntuMenbe: meta\.goruntu \} : \{\};/.test(sv) && /net\.post\(\{ \.\.\.x, \.\.\.gorunen,/.test(sv));
+  assert.ok(/const gorunen = meta\.menbeVideo \|\| meta\.sekil \? \{ goruntu: \[\{ p: "Mənbə" \}\], goruntuMenbe: meta\.goruntu \} : \{\};/.test(sv) && /net\.post\(\{ \.\.\.x, \.\.\.gorunen,/.test(sv));
   assert.match(SV.fbText({ ...x, goruntu: [{ p: "Mənbə" }], goruntuMenbe: "Bizim.Media" }), /Görüntü: Bizim\.Media/);
   assert.match(SV.igText({ ...x, goruntu: [{ p: "Mənbə" }], goruntuMenbe: "Bizim.Media" }), /Görüntü: Bizim\.Media/);
   assert.match(SV.igText(x), /Görüntü: Pixabay/, "mənbə videosu montajda işlənməyibsə bank krediti");

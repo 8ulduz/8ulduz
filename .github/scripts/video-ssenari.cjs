@@ -409,8 +409,10 @@ const NAMIZED_MAX = 3, SERIYA = 60;
 // məlumdursa əvvəl arxiv, sonra adi axtarış. Yer qaydası (yadYer) arxivə də şamildir. arxiv: kitabxananın klipləri (VA.yukle()),
 // hava: arxiv klipinin icazəli havaları (video-hava.cjs arxivSecim) — hava videosunda yalnız sabahkı havada çəkilmiş Bakı klipi.
 async function goruntu(axtar, dir, { env = process.env, fetch: f = globalThis.fetch, log = console.log, say = KLIP_SAY, category = "", istifade = new Set(), yer = [], xeber = null, arxiv = [], hava = null } = {}) {
-  const menbeler = MENBELER.filter(m => env[m.env]);
-  if (!menbeler.length && !(arxiv || []).some(e => e?.menbe === "Sahib")) { log("video: görüntü açarı yoxdur (PEXELS_API_KEY, PIXABAY_API_KEY) — görüntüsüz (köhnə fon)"); return []; }
+  // Bank klipləri (Pixabay, Pexels; arxivdəki bank klipləri də) standartda söndürülüb (bankAcik): yalnız saytın öz görüntüsü (Sahib).
+  const bank = bankAcik(env), menbeler = bank ? MENBELER.filter(m => env[m.env]) : [];
+  if (!bank) arxiv = (arxiv || []).filter(e => e?.menbe === "Sahib");
+  if (!menbeler.length && !(arxiv || []).some(e => e?.menbe === "Sahib")) { log(bank ? "video: görüntü açarı yoxdur (PEXELS_API_KEY, PIXABAY_API_KEY) — görüntüsüz (köhnə fon)" : "video: bank klipləri söndürülüb (VIDEO_BANK=1 açır), saytın öz görüntüsü yoxdur"); return []; }
   // Əvvəl xəbərin yerləri (əsl yer görüntüsü başlıq kadrına), sonra Gemini-nin montaj ifadələri.
   const Y = yerPlan(yer), own = [...new Set([...Y.axtar, ...queries(axtar)])], spare = ehtiyat({ category }).filter(q => !own.includes(q));
   if (Y.axtar.length) log(`video: yer — ${Y.axtar.join("; ")}`);
@@ -566,9 +568,16 @@ async function redaktor(cand, x, n, { env = process.env, fetch: f = globalThis.f
   return idx.map(k => cand[k - 1]);
 }
 
+// Bank klipləri (sahibin tövsiyəsi, 2026-11-29: «stok video əvəzinə qısa, diqqətçəkən başlıqlı xəbər kartları və real görüntülər»):
+// standartda söndürülüb — görüntü mənbə videosu, saytın öz görüntüsü, xəbərin şəkilləri (video-sekil.cjs), yoxdursa xəbər kartı.
+// Geri açmaq: Variables VIDEO_BANK=1.
+const bankAcik = (env = process.env) => env.VIDEO_BANK === "1";
+// Görüntü axtarmağa dəyərmi: açıq bank (açarı ilə) və ya arxivdə saytın öz görüntüsü.
+const goruntuVar = (env = process.env, arxiv = []) => (bankAcik(env) && MENBELER.some(m => env[m.env])) || (arxiv || []).some(e => e?.menbe === "Sahib");
+
 // Videoda və post mətnində «Görüntü: …»: əvvəl saytın öz görüntüsünün krediti (sahib), sonra bank (Pixabay, Pexels).
 const BANK = ["Pixabay", "Pexels"];
 const kredit = klip => [...new Set((klip || []).map(k => clean(k.kredit || k.p)).filter(Boolean))]
   .sort((a, b) => BANK.includes(a) - BANK.includes(b)).join(", ");
 
-module.exports = { ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };
+module.exports = { bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };

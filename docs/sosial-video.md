@@ -9,7 +9,7 @@ Sahibin göstərişi (2026-11-22): «Facebook-da video xəbərlər verilsin. Bun
 - Ən vacib xəbərdən (social.cjs-in seçimi: son 3 saatda 4+ mənbə və ya Prezident bölməsi) **öz hazırladığımız** şaquli video düzəlir: brend fonu, yuxarıda başdan sona loqo və «8ulduz.az», böyük başlıq, izah altyazı kimi, istəyə görə Azərbaycan səsi (SARA), görüntü bütün kadrda, yazı aşağıdakı blokda (Baku WS formatı, öz rənglərimizlə), sonda abunə çağırışı (vəd və şəbəkənin öz düyməsini göstərən ipucu) və «Ətraflı: 8ulduz.az».
 - Video Facebook səhifəsinə Reels, Instagram-a Reels kimi gedir. Facebook mətnində saytdakı həmin xəbərin keçidi var, Instagram-da «Ətraflı: 8ulduz.az (keçid profildədir)». Hər mətndə keçid sətrindən sonra abunə çağırışı var ([«Abunə çağırışı»](#abunə-çağırışı)).
 - 30 dəqiqədən bir (hər yoxlama pəncərəsi), Bakı vaxtı ilə 08:00–23:59 arası, gündə ən çox 30 video (sahib, 2026-11-24: «öz video sayımızı 10 dəfə artırmaq lazımdır»; 10 qat — 80 — Facebook-un API həddini, 24 saatda 30 Reels, keçir, ona görə hər platforma öz həddinə qədər; əvvəl 2 saatdan bir, gündə 8). Hamısı GitHub Actions-da işləyir, kompüterdən asılı deyil.
-- Görüntü (sahibin qərarı, 2026-11-26): xəbərin mənbə saytındakı öz videosu, mənbə göstərilməklə; yoxdursa video bankının klipləri. Dünya saytlarının videoları Azərbaycan dilində tərcümə ilə verilir. X-in ən çox baxılan videoları «Çox baxılan» rubrikası ilə gedir. Xəbərin fotosu və musiqi videoya düşmür (aşağıda «Görüntünün mənbəyi»).
+- Görüntü (sahibin qərarı, 2026-11-26; tövsiyəsi, 2026-11-29): xəbərin mənbə saytındakı öz videosu, mənbə göstərilməklə; yoxdursa xəbərin real şəkilləri yavaş yaxınlaşma/sürüşmə ilə; onlar da yoxdursa böyük, vurğulu başlıqlı xəbər kartı. Pixabay/Pexels bank klipləri standartda söndürülüb. Dünya saytlarının videoları Azərbaycan dilində tərcümə ilə verilir. X-in ən çox baxılan videoları «Çox baxılan» rubrikası ilə gedir. Musiqi videoya düşmür (aşağıda «Görüntünün mənbəyi»).
 - Mövzu (sahibin qərarı, 2026-11-26): heyvan, təbiət, kosmos yoxdur — «Maraqlı» rubrikası söndürülüb. Xəbər, X və dünya videosunun seçimi böyük Azərbaycan Instagram hesablarının 15 istiqaməti ilə gedir (aşağıda «Video mövzuları»).
 
 ## Araşdırma: Azərbaycan mediası necə edir (2026-11-22)
@@ -304,14 +304,32 @@ Sonra: «dünya saytlarından lazım olan tipli videoları götürüb tərcümə
 - xəbərin başlığı və izahı (mənbə göstərilir), saytın dizaynı və loqosu, öz səsimiz;
 - **xəbərin mənbə saytındakı öz videosu** (`video-menbe.cjs`), videoda və post mətnində «Görüntü: <mənbə>» ilə;
 - **dünya saytlarının videoları**, Azərbaycan dilində başlıq, səs və altyazı ilə (`video-dunya.cjs`), «Mənbə: <sayt>» və «Görüntü: <sayt>» ilə;
-- yoxdursa Pixabay və Pexels klipləri və «Video arxivi».
+- yoxdursa saytın öz görüntüsü («Video arxivi»nin «Sahib» klipləri);
+- yoxdursa **xəbərin real şəkilləri** (2026-11-29, aşağıda);
+- onlar da yoxdursa **xəbər kartı**: tünd göy fonda böyük başlıq.
+
+### Stok video əvəzinə şəkil və xəbər kartı (sahibin tövsiyəsi, 2026-11-29)
+
+Tövsiyə: «Instagram və TikTok videolarında stok video (Pixabay/Pexels bank klipləri) əvəzinə qısa, diqqətçəkən başlıqlı xəbər kartları və real görüntülər işlənsin».
+
+**Əvvəl (ölçü, 2026-11-27 – 28, sosial-video.yml-in 117 işi).** Canlı qurulan 55 videonun (PR nümunələri sayılmır) 40-ı (73%) real görüntü ilə idi: mənbə saytının videosu, saytların Telegram/Instagram videosu, X və dünya videoları. 15-i (27%) Pixabay klipləri ilə idi: polis, qəza, köçürülmə, vəfat xəbərləri. Pexels və görüntüsüz video olmayıb.
+
+**İndi** (`sosial-video.cjs` xeberSec, `video-sekil.cjs`, `video-xeber.cjs` sekilKlipleri):
+1. Mənbə saytının öz videosu (dəyişməyib).
+2. Saytın öz görüntüsü (arxivin «Sahib» klipləri).
+3. Xəbərin şəkilləri, ən çox 4: lentin şəkli (`imageUrl`), mənbə səhifəsinin `og:image`-i və xəbərin içindəki şəkillər (qalereya; səhifənin aşağısındakı başqa xəbərlər yox, `meqale`). Götürülür: saytın öz şəkli və lentin şəkli. Götürülmür: başqa saytın, sosial şəbəkənin və reklamın şəkli, loqo, ikon, qısa tərəfi 400 px-dən kiçik şəkil və eyni şəklin təkrarı. Mənbə şəkli vermirsə saytın şəkil keşindən alınır (`img.8ulduz.az`, 960 px). Şəkil bütün kadrı doldurur. Üfüqi şəkil yavaş yana sürüşür (~60 px/s), şaquli şəkil yavaş yaxınlaşır və ya uzaqlaşır. Kadr 3–6 s-dən bir dəyişir; bir-iki şəkil varsa eyni şəkil başqa hərəkətlə təkrarlanır. Videoda və post mətnində «Görüntü: <mənbə>» yazılır.
+4. Heç biri yoxdursa xəbər kartı: tünd göy fon, yuxarıda brend zolağı, böyük başlıq (96 px-ə qədər). Başlıq ilk 0,35 s-də yerinə oturur və bir az böyükdən normal ölçüyə enir. Dırnaqdakı ifadə və rəqəm narıncı yazılır, sözbəsöz altyazı qutuda gedir.
+
+**Qan qadağası.** Şəkillər videoya düşməzdən əvvəl Gemini-yə göstərilir, media qaydası ilə yoxlanır (`video-qayda.cjs` KADR_SETIRLER). Qan, meyit, ölüm anı, çılpaqlıq, azyaşlı zərərçəkənin üzü olan və ya xəbərə aid olmayan şəkil atılır. Gemini cavab verməsə şəkillər gedir: mənbə videosunun yoxlaması da belə işləyir.
+
+**Söndürmə (Variables).** Bank kliplərini geri açmaq: `VIDEO_BANK=1`. Xəbərin şəkillərini söndürmək: `VIDEO_SEKIL=0`. Onda mənbə videosu yoxdursa birbaşa xəbər kartı gedir. İdman oyununun qaydası dəyişməyib: oyunun öz kadrı yoxdursa video olmur.
 
 Dəyişməyənlər:
 - **X videoları.** Sahib 2026-11-26-da X-i də qoşdu («X qoş… həm sayt həm də sos şəbəkələrdə "çox baxılan" videolar verilməsini təmin et»; YouTube və TikTok üçün: «Bəli, hamısına»). X-in ən çox baxılan videolarından hazırlanan «Çox baxılan» montajı bütün şəbəkələrə gedir (aşağıda). X-in xam videosu (montajsız fayl) yükləyicilərdə əvvəlki kimi qəbul edilmir. YouTube-da üç xəbərdarlıq kanalı bağlayır və TikTok tətbiqi yoxlamadadır — risk sahibə deyilib; yalnız X-i söndürmək: `X_VIDEO=0`.
 - **Liqaların oyun kadrı götürülür** (sahib 2026-11-26: «liqaların oyun kadrını niyə götürmürük?» → «3 et. Xəbərdarlıq gəlsə sənə deyərəm»). Bu, bütün şəbəkələrə və bütün yollara aiddir: X-in «idman» qrupu (NBA, UEFA, Premyer Liqa, TRT Spor, klublar), mənbə saytın videosu və dünya videoları (qol, icmal). Risk sahibə deyilib: bu kadrları liqalar YouTube Content ID, Meta Rights Manager və TikTok-un tanıma sisteminə qeyd etdirir, video bloklana və ya hesaba xəbərdarlıq gələ bilər. Xəbərdarlıq gələrsə sahib xəbər verir. Yalnız X-in idmanını söndürmək: profil `x.movzular`-dan `idman`-ı çıxarmaq.
 - **Oyun treylerləri** (X-in «oyun» qrupu) və böyük media şirkətlərinin hesabları (Fox News, BBC, CNN, NatGeo, Disney, Netflix, HBO, Marvel, Red Bull, IGN və s.; profil `x.qadagan`) sosial videoya götürülmür.
 - **Film, serial, musiqi klipi və treyler kadrı** götürülmür: başlıqdan tanınır (profil `lent.yayim`). Açmaq: Variables `MENBE_YAYIM=1`.
-- **YouTube, Instagram, TikTok pəncərəsi** olan səhifədən video götürülmür: orada fayl yoxdur, platformanın qorumasını aşmırıq. Belə xəbər bank klipləri ilə gedir.
+- **YouTube, Instagram, TikTok pəncərəsi** olan səhifədən video götürülmür: orada fayl yoxdur, platformanın qorumasını aşmırıq. Belə xəbər şəkilləri ilə və ya xəbər kartı ilə gedir (2026-11-29-dək bank klipləri ilə gedirdi).
 - **Telegram pəncərəsi** 2026-11-27-dən götürülür (sahib: «A B ni də.. B tək oxuaz la məhdud qalmasın»): postun ictimai pəncərəsində birbaşa fayl var, qoruma aşılmır. Müxalifət kanalı və mənbəsi istisnadır (aşağıda, «Kanal videoları»).
 - Su nişanı silinmir, mənbənin səsi götürülmür (səs bizim diktor mətnidir), musiqi əlavə olunmur.
 
@@ -342,7 +360,7 @@ Qalan risk sahibə məlumdur: böyük yayımçıların görüntüsünü platform
   - Publika.az-ın hər xəbər səhifəsinin aşağısında köhnə xəbərlər var, öz `<h1>`-i və videosu ilə; TRT faylı onların arasındadır.
   - Yoxlanan 25 səhifənin hamısında eyni fayl var idi. Publika-nın xəbər hissəsində isə öz faylı yox idi.
 - Atılan: reklam və banner, saytın hər səhifəsində olan fayl (baş səhifədə də varsa), 150 MB-dan böyük və ya 150 KB-dan kiçik fayl, video olmayan cavab.
-- Fayl montajda yoxlanır (`video-xeber.cjs` `menbeKlip`): ən az 4 s, ən az 240 p. Keçməsə video bank klipləri ilə hazırlanır.
+- Fayl montajda yoxlanır (`video-xeber.cjs` `menbeKlip`): ən az 4 s, ən az 240 p. Keçməsə video xəbərin şəkilləri və ya xəbər kartı ilə hazırlanır.
 - Mənbə videosu olanda bank klipi çatmasa da video gedir. Videolu xəbər seçimdə 1,3 qat önə keçir (`lent.ceki.video_emsal`). Faylı tapılan xəbər 1,6 qat (`lent.ceki.menbe_emsal`, 2026-11-27); ona 2 mənbə bəs edir və X/dünya videosundan əvvəl gedir (yuxarıda «Seçim: bir hadisə, öz görüntü, gecə»).
 - 2026-11-26 yoxlaması: Bizim.Media, İnterPress, Konkret.az (bax.tv), İki Sahil (newstube.az) faylı açıq verir. Publika.az da bu siyahıda idi, amma səhv idi: tapılan fayl sonrakı köhnə xəbərin TRT faylı idi. Saytların çoxu (Lent.az, Modern.az, Qol.az, Xəzər Xəbər, Teleqraf və s.) YouTube pəncərəsi qoyur — onlardan götürülmür.
 
@@ -893,7 +911,9 @@ Açar `FB_PAGE_TOKEN` artıq var (social.yml ilə eyni sirr). Açar yoxdursa iş
 | `VIDEO_SAAT` | 8-23 | Bakı vaxtı ilə hansı saatlarda (daxil) |
 | `VIDEO_GUNDE` | 30 | 24 saatda ən çox video (Facebook həddi 30; 2026-11-24-dək 8). Instagram-a video kvota qalanda gedir (kod hər videodan əvvəl yoxlayır), TikTok öz həddi qədər (qaralama 24 saatda 5) |
 | `VIDEO_MIN_SOURCES` | `SOCIAL_MIN_SOURCES` və ya 4 | neçə mənbə yazanda |
-| `MENBE_VIDEO` | (açıq) | `0` — xəbərin mənbə saytındakı video götürülmür (yalnız bank klipləri); öz görüntülü xəbərin növbəsi (2 mənbə, X/dünyadan əvvəl) də bağlanır |
+| `VIDEO_BANK` | (bağlı) | `1` — Pixabay/Pexels bank klipləri yenə axtarılır (2026-11-29-dan söndürülüb: görüntü mənbə videosu, xəbərin şəkilləri, yoxdursa xəbər kartı) |
+| `VIDEO_SEKIL` | (açıq) | `0` — xəbərin şəkilləri videoya düşmür: mənbə videosu yoxdursa xəbər kartı |
+| `MENBE_VIDEO` | (açıq) | `0` — xəbərin mənbə saytındakı video götürülmür (xəbərin şəkilləri və ya xəbər kartı); öz görüntülü xəbərin növbəsi (2 mənbə, X/dünyadan əvvəl) də bağlanır |
 | `MENBE_YAYIM` | (bağlı) | `1` — oyun, film, klip kadrı da götürülür (platformaların avtomatik hüquq yoxlaması riski) |
 | `DUNYA_VIDEO` | (açıq) | `0` — dünya videoları hazırlanmır |
 | `DUNYA_GUNDE`, `DUNYA_ARA_MIN` | 8, 90 | dünya videosu: 24 saatda ən çox və iki video arası dəqiqə |

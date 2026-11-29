@@ -201,7 +201,7 @@ async function ssenari(m, source, { env = process.env, fetch: f = globalThis.fet
 // goruntu: testdə yerinə qoyulur. Nəticə xeber.json-un sahələri (+ movzu, klip) və ya null (uyğun mövzu tapılmadı).
 async function hazirla({ now = Date.now(), env = process.env, fetch: f = globalThis.fetch, policy = () => false, dir, log = console.log,
   istifade = new Set(), klip: isledilen = new Set(), goruntu = VS.goruntu, cehd = CEHD } = {}) {
-  const footage = VS.MENBELER.some(m => env[m.env]);
+  const footage = VS.goruntuVar(env);
   if (!footage) { log("maraqlı video: görüntü açarı yoxdur (PIXABAY_API_KEY, PEXELS_API_KEY) — hazırlanmır"); return null; }
   for (const m of novbe(now, istifade).slice(0, cehd)) {
     const source = await fakt(m.wiki, f);
