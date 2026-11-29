@@ -24,12 +24,21 @@ import sys
 NITQ_MIN_S = 2.5      # bundan az danışıq — «danışıq yoxdur» (bir-iki söz, qışqırıq)
 SOZ_MIN = 4
 SESSIZ_DB = -50.0     # orta səviyyə bundan aşağıdırsa səs yoxdur sayılır
+DIL_P_MIN = 0.7       # dil bu əminlikdən azdırsa danışıq yoxdur (musiqi): 2026-11-29 sınağında rəqs videosu «pt 0.52», 3 s uydurma mətn
 TR_HEDD = 0.85        # azərbaycan saytının videosunda «tr» bundan az əminliklə — azərbaycanca sayılır (Whisper az↔tr qarışdırır)
 YERLI = ("xeber", "kanal", "")   # mənbəsi azərbaycan saytı olan növlər
 
 
 def paritet(xid):
     return int(hashlib.sha1(str(xid).encode("utf-8")).hexdigest(), 16) % 2
+
+
+def _eminlik(olcu):
+    """Dilin əminliyi; az və tr Whisper-də bir-birinə qarışır, ona görə bu cütlükdə ehtimallar toplanır."""
+    p = olcu.get("dil_p") or 0
+    if olcu.get("dil") in ("az", "tr"):
+        p = max(p, (olcu.get("az_p") or 0) + (olcu.get("tr_p") or 0))
+    return p
 
 
 def qrup(x, olcu, env=None):
@@ -48,7 +57,7 @@ def qrup(x, olcu, env=None):
     out = {k: olcu.get(k) for k in ("audio", "db", "dil", "dil_p", "nitq_s", "soz", "az_p", "tr_p")}
     if not olcu.get("audio") or (olcu.get("db") is not None and olcu["db"] < SESSIZ_DB):
         grup, sebeb = 3, "səs yoxdur"
-    elif (olcu.get("nitq_s") or 0) >= NITQ_MIN_S and (olcu.get("soz") or 0) >= SOZ_MIN:
+    elif (olcu.get("nitq_s") or 0) >= NITQ_MIN_S and (olcu.get("soz") or 0) >= SOZ_MIN and _eminlik(olcu) >= DIL_P_MIN:
         dil = olcu.get("dil") or ""
         if dil == "az" or (dil == "tr" and tur in YERLI and (olcu.get("dil_p") or 0) < TR_HEDD):
             grup, sebeb = 1, f"azərbaycanca danışıq ({dil} {olcu.get('dil_p', 0):.2f})"

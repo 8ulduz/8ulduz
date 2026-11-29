@@ -310,7 +310,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
 const REELS = path.join(__dirname, "..", "..", "data", "reels.json");
 const X_KLIP_BOYU = 30, X_CEHD = 5, X_IZAH_MIN = 40, X_IZAH_MAX = 420, X_BASLIQ_MAX = 100;
 function xOptions(env = process.env, D = dil()) {
-  return { on: env.X_VIDEO !== "0", perDay: num(env.X_GUNDE, 6), gapMin: num(env.X_ARA_MIN, 120), minV: num(env.X_MIN_BAXIS, Number(D.x?.min_baxis) || 0), maxAgeH: num(env.X_MAX_SAAT, 36) };
+  return { on: env.X_VIDEO !== "0", perDay: num(env.X_GUNDE, 6), gapMin: num(env.X_ARA_MIN, 120), minV: num(env.X_MIN_BAXIS, Number(D.x?.min_baxis) || 0), maxAgeH: num(env.X_MAX_SAAT, 12), sira: env.X_SIRA === "baxis" ? "baxis" : "suret" };
 }
 function xDue(state, now, o) {
   if (!o.on) return "X videosu söndürülüb (X_VIDEO=0)";
@@ -322,7 +322,9 @@ function xDue(state, now, o) {
   return "";
 }
 const xId = id => idOf(`x:${id}`);
-// Namizədlər, ən çox baxılan (əmsalla) əvvəl. policy məcburidir (izah saytın qaydasından keçməlidir).
+// Namizədlər: baxış sürəti (baxış/saat, əmsalla) əvvəl — təzə post üstündür (koordinator, 2026-11-29: «hadisə videosu üçün təzə post üstün
+// olsun»; ölçü: 16 X videomuzun heç biri 6 saatdan təzə deyildi, median 25 saat). Əvvəlki sıra (ən çox baxılan): X_SIRA=baxis.
+// policy məcburidir (izah saytın qaydasından keçməlidir).
 function xNamizedler(items, { state = {}, now = Date.now(), policy, o = xOptions(), D = dil() } = {}) {
   const cfg = D.x || {}, w = cfg.movzular || {}, deny = cfg.qadagan ? new RegExp(cfg.qadagan, "i") : null, kenar = cfg.kenar ? new RegExp(cfg.kenar, "iu") : null;
   const out = [];
@@ -335,7 +337,8 @@ function xNamizedler(items, { state = {}, now = Date.now(), policy, o = xOptions
     const ist = istiqamet(c, D, { x: true });
     if (!ist && D.re.cixar?.test(c)) continue;   // heyvan, təbiət, kosmos — insan hadisəsi olmadan yox
     if (policy({ id, kind: "x", title: c, summary: c, category: "dunya", lang: D.lent.dil, source: clean(x.n) || x.a, sourceUrl: `https://x.com/${x.a}/status/${x.id}` })) continue;
-    out.push({ x, id, c, at, ist: ist?.ad || "", bal: Number(x.v) * k * (ist?.emsal || 1) });
+    const bal = Number(x.v) * k * (ist?.emsal || 1);
+    out.push({ x, id, c, at, ist: ist?.ad || "", bal: o.sira === "baxis" ? bal : bal / Math.max(1, (now - at) / 3600e3) });
   }
   out.sort((a, b) => b.bal - a.bal || b.at - a.at);
   // Ən son X videosunun mövzusu (state.xm) başqa mövzu olduqca sona keçir: eyni mövzu dalbadal getmir.

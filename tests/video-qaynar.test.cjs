@@ -34,11 +34,11 @@ test("qaynar: the Beşiktaş fight (2026-11-26) is a hot event — 15 sites, the
 
 test("qaynar: 6 sites in 20 minutes with a video source and one of the 15 directions — yes; slow, video-less, protocol, old or already-made events — no", () => {
   const qo = SV.qaynarOptions({}), st = () => SV.readState("/yoxdur", NOW);
-  assert.deepEqual({ n: qo.n, deq: qo.deq, gece: qo.gece, on: qo.on }, { n: 6, deq: 20, gece: true, on: true });
+  assert.deepEqual({ n: qo.n, deq: qo.deq, gece: qo.gece, on: qo.on }, { n: 5, deq: 20, gece: true, on: true });
   const isti = hadise("a1");                                       // 6 sayt 15 dəqiqədə, «VİDEO», partlayış (ekstremal/qəza)
   assert.equal(SV.qaynarlar([isti], NOW, st(), opt, qo).length, 1);
   assert.equal(SV.qaynarlar([hadise("a2", { dk: 10 })], NOW, st(), opt, qo).length, 0, "6 sayt 50 dəqiqədə — qaynar deyil");
-  assert.equal(SV.qaynarlar([hadise("a3", { n: 5 })], NOW, st(), opt, qo).length, 0, "5 sayt");
+  assert.equal(SV.qaynarlar([hadise("a3", { n: 4 })], NOW, st(), opt, qo).length, 0, "4 sayt");
   assert.equal(SV.qaynarlar([hadise("a4", { title: "Bakıda yaşayış binasında güclü partlayış oldu" })], NOW, st(), opt, qo).length, 0, "videolu mənbə yoxdur");
   assert.equal(SV.qaynarlar([hadise("a5", { title: "Prezident İlham Əliyev Estoniyanın xarici işlər nazirini qəbul edib - VİDEO" })], NOW, st(), opt, qo).length, 0, "protokol");
   assert.equal(SV.qaynarlar([hadise("a6", { title: "Bakıda yeni park salınıb - VİDEO" })], NOW, st(), opt, qo).length, 0, "15 istiqamətdən heç biri");
@@ -106,7 +106,7 @@ test("qaynar: in sec a hot event with the source's own file goes 5 minutes after
     assert.ok(x.menbeVideo && x.yalnizReal, "yalnız real kadr");
     assert.equal(x.qaynar.ilk, a.publishedAt.replace("+00:00", ".000Z").replace(/\.000\.000Z$/, ".000Z"));
     assert.ok(Date.parse(x.qaynar.siqnal) > Date.parse(x.qaynar.ilk));
-    assert.ok(logs.some(s => /QAYNAR hadisə — 6 mənbə, 6-si 20 dəqiqədə/.test(s)) && logs.some(s => /seçildi — .*QAYNAR hadisə: ilk xəbər/.test(s)), logs.join("\n"));
+    assert.ok(logs.some(s => /QAYNAR hadisə — 6 mənbə, 5 sayt 20 dəqiqə ərzində/.test(s)) && logs.some(s => /seçildi — .*QAYNAR hadisə: ilk xəbər/.test(s)), logs.join("\n"));
     assert.equal(st._last, NOW / 1000, "video sayılır");
   });
   await withOutput(async dir => {
