@@ -328,9 +328,10 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     list.push({ id, m, buf, at, h, t, name });
   }
   list.sort((x, y) => (y.m.sinaq ? 1 : 0) - (x.m.sinaq ? 1 : 0) || y.at - x.at);
-  // Emalda olanlar əvvəl, sonra dərc gözləyən ən təzə qaralamalar; dövrədə ən çox 3 status sorğusu.
+  // Emalda olanlar əvvəl, sonra dərc gözləyən ən təzə qaralamalar; dövrədə ən çox 5 status sorğusu (24 saatın bütün qaralamaları —
+  // dərc olunan qaralama sayğacdan çıxsın; əvvəl 3 idi).
   const waiting = Object.entries(posted).filter(([k, v]) => !/^[th]:/.test(k) && (PENDING.has(v.s) || v.s === INBOX_WAIT) && v.p && sec - v.t < 86400)
-    .sort(([, x], [, y]) => (PENDING.has(y.s) - PENDING.has(x.s)) || y.t - x.t).slice(0, 3);
+    .sort(([, x], [, y]) => (PENDING.has(y.s) - PENDING.has(x.s)) || y.t - x.t).slice(0, 5);
   if (!list.length && !waiting.length) { ctx.log(`tiktok: paylaşılacaq yeni video yoxdur${videos.length ? ` (${videos.length} fayl baxıldı)` : ""}`); return res; }
 
   let auth;
@@ -356,10 +357,18 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   const fallback = opt.mode === "auto" && canUpload;
   let mode = opt.mode === "auto" ? (canPublish ? "direct" : "inbox") : opt.mode;
   const toInbox = why => { mode = "inbox"; ctx.log(`tiktok: ${why} — video qaralama kimi gedir, TikTok tətbiqində görünməni özünüz seçib dərc edirsiniz`); };
+  // Həddə yalnız dərc GÖZLƏYƏN qaralamalar sayılır (TikTok: «at most 5 pending shares within any 24-hour period»). Sahibin tətbiqdə dərc
+  // etdiyi qaralama (status PUBLISH_COMPLETE) yer tutmur (koordinator, 2026-11-29: 26–27 noyabrda sahib 7 qaralama dərc etdi, sayğac
+  // onları da saydığı üçün 20 dövrə həddə dayandı). TikTok-un öz həddi dərcdən sonra boşalırmı — sınaqdır: belə göndərişdə jurnala
+  // «sınaq» sətri yazılır, TikTok rədd etsə (spam_risk_too_many_pending_share) stop() bunu sayları ilə yazır.
+  const inboxSay = () => { const q = live(state, sec).filter(([, e]) => e.v === "inbox"); return { cemi: q.length, gozleyen: q.filter(([, e]) => e.s !== "PUBLISH_COMPLETE").length }; };
   const inboxFull = () => {
-    const n = live(state, sec).filter(([, e]) => e.v === "inbox").length;
-    if (n < opt.maxInbox) return false;
-    ctx.log(`tiktok: 24 saatda ${n} qaralama göndərilib (TikTok-un həddi ${opt.maxInbox}) — tətbiqdə dərc edin, növbəti sonra`);
+    const { cemi, gozleyen } = inboxSay();
+    if (gozleyen < opt.maxInbox) {
+      if (cemi >= opt.maxInbox) ctx.log(`tiktok: sınaq — 24 saatda ${cemi} qaralama göndərilib, ${cemi - gozleyen} dərc olunub, ${gozleyen} gözləyir: TikTok-un həddinin dərcdən sonra boşaldığı bu göndərişlə ölçülür`);
+      return false;
+    }
+    ctx.log(`tiktok: 24 saatda ${gozleyen} qaralama dərc gözləyir (TikTok-un həddi ${opt.maxInbox}; cəmi göndərilən ${cemi}) — tətbiqdə dərc edin, növbəti sonra`);
     return true;
   };
 
@@ -367,7 +376,11 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   const stop = r => {
     const why = `${r.code}${r.message ? `: ${r.message}` : ""}`;
     if (r.code === "spam_risk_too_many_posts") { state.pause = sec + PAUSE_H * 3600; ctx.log(`tiktok: hesabın gündəlik API həddi dolub — ${PAUSE_H} saat fasilə`); }
-    else if (r.code === "spam_risk_too_many_pending_share") { state.pause = sec + PAUSE_H * 3600; ctx.log(`tiktok: TikTok-da dərc gözləyən qaralama həddi (24 saatda 5) dolub — tətbiqdə dərc edin, ${PAUSE_H} saat fasilə`); }
+    else if (r.code === "spam_risk_too_many_pending_share") {
+      state.pause = sec + PAUSE_H * 3600;
+      const { cemi, gozleyen } = inboxSay();
+      ctx.log(`tiktok: TikTok-da dərc gözləyən qaralama həddi (24 saatda 5) dolub — tətbiqdə dərc edin, ${PAUSE_H} saat fasilə${cemi > gozleyen ? ` (sınaq nəticəsi: 24 saatda ${cemi} göndərilib, ${cemi - gozleyen} dərc olunub, bizdə ${gozleyen} gözləyir — TikTok dərc olunanları da sayır)` : ""}`);
+    }
     else if (r.code === "reached_active_user_cap") { state.pause = sec + 24 * 3600; ctx.log("tiktok: tətbiqin gündəlik istifadəçi həddi dolub — 24 saat fasilə"); }
     else if (r.code === "unaudited_client_can_only_post_to_private_accounts") { state.pause = sec + 12 * 3600; ctx.log("tiktok: tətbiq hələ auditdən keçməyib — birbaşa paylaşımı TikTok yalnız GİZLİ hesaba və yalnız SELF_ONLY qəbul edir. B yolu: video.upload icazəsi ilə qoşulun (docs/tiktok.md). 12 saat fasilə"); }
     else if (r.code === "spam_risk_user_banned_from_posting") { state.pause = sec + 24 * 3600; ctx.log("tiktok: TikTok bu hesaba API ilə paylaşmağı bağlayıb — 24 saat fasilə, hesabı tətbiqdə yoxlayın"); }

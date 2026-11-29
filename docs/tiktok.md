@@ -170,7 +170,7 @@ https://www.tiktok.com/v2/auth/authorize/?client_key=<CLIENT_KEY>&scope=user.inf
 
 ### Addım 6. Gündəlik iş (hər video ~20 saniyə)
 
-Video modulu 2 saatdan bir video hazırlayır. TikTok-a 24 saatda ən çox 5 qaralama gedir, aralarında ən az 60 dəqiqə.
+Video modulu 15–30 dəqiqədən bir video hazırlayır. TikTok-a aralarında ən az 60 dəqiqə olmaqla qaralama gedir: 24 saatda ən çox 5 **dərc gözləyən** qaralama (TikTok: «at most 5 pending shares within any 24-hour period»).
 
 1. Telefonda TikTok-dan bildiriş gəlir → **Inbox** → 8ulduz videosu → redaktor açılır.
 2. Mətni yapışdırın: GitHub → Actions → həmin «Video xəbər» işi → xülasədə «TikTok-da yapışdırılacaq mətn» bloku.
@@ -178,7 +178,11 @@ Video modulu 2 saatdan bir video hazırlayır. TikTok-a 24 saatda ən çox 5 qar
 4. Videoda süni səs (SARA) varsa, **AI-generated content** etiketini açın.
 5. **Post**.
 
-Qaralama dərc olunandan sonra növbəti dövrə jurnala «paylaşıldı … (tətbiqdə dərc olundu)» yazır. 5 qaralama dərc olunmadan gözləyirsə, yenisi göndərilmir.
+Qaralama dərc olunandan sonra növbəti dövrə jurnala «paylaşıldı … (tətbiqdə dərc olundu)» yazır və o qaralama həddə sayılmır: yer açılır. 5 qaralama dərc olunmadan gözləyirsə, yenisi göndərilmir.
+
+**Fakt (2026-11-29 ölçüsü, 23–29 noyabr):** gündə 4–5 qaralama getdi, heç bir 24 saatda 5-dən çox yox. Səbəb bizim sayğac idi: 2026-11-29-dək dərc olunmuş qaralamaları da sayırdı. 26–27 noyabrda 7 qaralama dərc olundu, yenə 20 dövrə həddə dayandı. TikTok-un `spam_risk_too_many_pending_share` rəddi 7 gündə bir dəfə də olmayıb. Kod TikTok-a çatmadan dayanırdı, ona görə TikTok-un öz həddinin dərcdən sonra boşalıb-boşalmadığı sınanmamışdı.
+
+**Sınaq (dərcdən sonra yer açılırmı).** Sahib tətbiqdə bir qaralama dərc edir, 24 saatda 5 qaralama göndərilmiş olur. Növbəti dövrədə jurnalda «sınaq — 24 saatda 5 qaralama göndərilib, 1 dərc olunub, 4 gözləyir» sətri çıxır və altıncı qaralama göndərilir. TikTok qəbul etsə, jurnalda «qaralama göndərildi» yazılır: TikTok yalnız gözləyənləri sayır. Rədd etsə, sətir «sınaq nəticəsi: … TikTok dərc olunanları da sayır» olur və 6 saat fasilə verilir: onda gündə 5 TikTok-un öz həddidir.
 
 ### İstəyə bağlı: A yolu (Direct Post auditi)
 
@@ -261,8 +265,8 @@ Necə hazırlanır (`tiktok-demo.yml`):
 - **AI etiketi (`is_aigc`).** Modul `aigc: true` yazıbsa, ya da videoda süni səs (`voice`) varsa qoyulur. Modul `aigc: false` yazıbsa qoyulmur.
 - **Qaralama.**
   - Mətn TikTok-a getmir: Upload API-də sahə yoxdur. Ona görə iş xülasəsində «TikTok-da yapışdırılacaq mətn» bloku olur.
-  - 24 saatda ən çox 5 qaralama.
-  - Dərc olunub-olunmadığı 24 saat yoxlanır, dəyişməyən qaralama jurnalda təkrar yazılmır.
+  - 24 saatda ən çox 5 dərc gözləyən qaralama (dərc olunan sayılmır).
+  - Dərc olunub-olunmadığı 24 saat yoxlanır, dövrədə 5 status sorğusu; dəyişməyən qaralama jurnalda təkrar yazılmır.
   - TikTok `spam_risk_too_many_pending_share` desə, 6 saat fasilə verilir.
 - **Ardıcıllıq:**
   1. `creator_info` (birbaşa);
