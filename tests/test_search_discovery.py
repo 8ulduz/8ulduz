@@ -211,6 +211,32 @@ class DigestTest(unittest.TestCase):
                 self.assertIn(f'<link rel="canonical" href="{updater.SITE}icmal/" />', archive)
                 self.assertIn('icmal/2026-11-06-seher/', archive)
 
+    def test_a_story_the_owner_removed_does_not_stay_in_a_written_edition(self):
+        """QIRMIZI XƏTT 2 (kod auditi 2026-11-29): buraxılış bir dəfə yazılır və 90 gün qalır; sahibin sonradan çıxardığı xəbər
+        icmalın səhifəsində və index.json-da qalırdı. Belə buraxılış silinir; vaxtı keçməyibsə həmin xəbərsiz yenidən yazılır."""
+        import datetime
+        nine = datetime.datetime(2026, 11, 6, 9, 5, tzinfo=updater.BAKU).timestamp()
+        arts = [self.art(f'{i:016x}', 5, 1 + i * 0.5) for i in range(14)]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(updater, 'DIGEST_DIR', pathlib.Path(tmp) / 'icmal'):
+            first = updater.write_digest(arts, {}, now=nine)[0]
+            page = pathlib.Path(tmp) / 'icmal' / first['slug'] / 'index.html'
+            victim = first['ids'][0]
+            title = next(a['title'] for a in arts if a['id'] == victim)
+            self.assertIn(title, page.read_text(encoding='utf-8'))
+            left = [a for a in arts if a['id'] != victim]   # çıxarılan xəbər lentdə də yoxdur (content_policy.enforce)
+            with patch.object(updater, 'removed_ids', return_value={victim}):
+                again = updater.write_digest(left, {}, now=nine + 1800)
+                self.assertEqual([e['slug'] for e in again], [first['slug']], 'vaxtı keçməyib: buraxılış yenidən yazılır')
+                self.assertNotIn(victim, again[0]['ids'])
+                self.assertNotIn(title, page.read_text(encoding='utf-8'))
+                self.assertNotIn(title, (pathlib.Path(tmp) / 'icmal' / 'index.json').read_text(encoding='utf-8'))
+                other = again[0]['ids'][0]
+            with patch.object(updater, 'removed_ids', return_value={other}):
+                late = updater.write_digest(left, {}, now=nine + (updater.DIGEST_LATE_H + 1) * 3600)
+            self.assertEqual(late, [], 'vaxtı keçib: buraxılış bütöv silinir')
+            self.assertFalse(page.exists())
+            self.assertEqual(updater.json.loads((pathlib.Path(tmp) / 'icmal' / 'index.json').read_text(encoding='utf-8')), [])
+
     def test_evening_edition_does_not_repeat_the_morning(self):
         import datetime
         nine = datetime.datetime(2026, 11, 6, 9, 5, tzinfo=updater.BAKU).timestamp()
