@@ -5,7 +5,7 @@ on:
     inputs:
       rejim:
         type: choice
-        options: [kesf, oz, metrik]
+        options: [kesf, oz, metrik, whisper]
         default: kesf
 permissions:
   contents: read
@@ -19,10 +19,10 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - name: ffmpeg
-        if: inputs.rejim != 'oz'
+        if: inputs.rejim == 'kesf'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - name: Kəşf
-        if: inputs.rejim != 'oz'
+        if: inputs.rejim == 'kesf'
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
@@ -44,6 +44,16 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: node .github/scripts/oz-baxis.cjs
+      - name: Whisper (rus nitqi, 10 nümunə)
+        if: inputs.rejim == 'whisper'
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q faster-whisper
+          python3 .github/scripts/whisper_ru.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Metriklər
         if: inputs.rejim == 'metrik'
         env:
@@ -52,7 +62,7 @@ jobs:
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
         run: node .github/scripts/metrik.cjs
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
-        if: always() && inputs.rejim != 'metrik'
+        if: always() && inputs.rejim != 'metrik' && inputs.rejim != 'whisper'
         with:
           name: kesf-${{ inputs.rejim }}
           path: kesf/
