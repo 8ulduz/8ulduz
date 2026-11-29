@@ -20,6 +20,11 @@ const { renderHome, firstScreen } = require("./prerender.cjs");
 const KEEP = { slides: 6, prez: 8, latest: 8 };
 const SCREENS = [390, 1280];                  // telefon və kompüter eni (app.js heroPicWidth: 900-dən kiçikdə qalan slaydlar 480)
 const PARALLEL = 3, ASK_MS = 10000, TOTAL_MS = 35000, MAX_PER_RUN = 48, MEMORY_H = 48;
+// Daimi xəta (4xx: wsrv.nl mənbəni bloklayıb, şəkil yoxdur, ünvan yararsızdır) MISS_H saat yadda qalır (2026-11-29: nocomment.az-ın şəkli
+// «Domain or TLD blocked by policy» ilə 400 alırdı və isitmə onu hər dəqiqə — saatda 60 Worker sorğusu — yenidən soruşurdu). 429 (Cloudflare
+// 1027, hədd), 5xx, vaxt həddi və şəbəkə xətası müvəqqətidir: növbəti dövrədə yenə soruşulur.
+const MISS_H = 1;
+const permanent = st => typeof st === "number" && st >= 400 && st < 500 && st !== 408 && st !== 429;
 // Zolaqda telefonda 1,5, kompüterdə ~5 kart görünür; şəkillər loading="lazy"-dir, sürüşdükcə növbətilər gəlir. Zolaq ən çoxu 24 kartdır.
 const POSTERS = 12;
 const UA = "Mozilla/5.0 (compatible; 8ulduz-isit/1.0; +https://8ulduz.az/)";
@@ -115,14 +120,14 @@ async function main(argv = [], env = process.env, opts = {}) {
   const all = [...new Set([...targets(root, first, host), ...await posters(root, path.dirname(firstFile), host, first)])], mem = readMemory(memFile, now);
   const todo = all.filter(u => !mem[u]).slice(0, MAX_PER_RUN);
   const done = await warm(todo, opts);
-  for (const r of done) if (r.ok) mem[r.u] = now;
+  for (const r of done) if (r.ok) mem[r.u] = now; else if (permanent(r.status)) mem[r.u] = now - (MEMORY_H - MISS_H) * 3600e3;   // MISS_H saatdan sonra unudulur
   writeMemory(memFile, mem);
   const by = {};
   for (const r of done) { const k = r.ok ? r.from || "ok" : String(r.status); by[k] = (by[k] || 0) + 1; }
   return { all: all.length, asked: done.length, ok: done.filter(r => r.ok).length, by };
 }
 
-module.exports = { toHost, targets, posters, warm, main, KEEP, SCREENS, PARALLEL, ASK_MS, TOTAL_MS, MAX_PER_RUN, POSTERS };
+module.exports = { toHost, targets, posters, warm, main, KEEP, SCREENS, PARALLEL, ASK_MS, TOTAL_MS, MAX_PER_RUN, POSTERS, MISS_H };
 
 if (require.main === module) {
   main(process.argv.slice(2)).then(r => {
