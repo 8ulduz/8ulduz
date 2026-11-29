@@ -16,6 +16,8 @@ Bütün paylaşma keçidləri bir ünvana gedir: `https://x.8ulduz.az/<nömrə>?
 
 Tapılan səhifə Cloudflare keşində 10 dəqiqə qalır (bot bir keçidi bir neçə dəfə soruşur). Qırmızı xətt 2: Worker yalnız lentdə olan sətirləri verir (onlar `content_policy.enforce`-dan keçib), redaksiyanın çıxardığı xəbər (`removed`) verilmir, heç nə uydurulmur. Sirr, açar, parol yoxdur: Worker yalnız açıq faylları oxuyur. Testlər: `tests/x-worker.test.cjs`.
 
+**Tətbiq keçidləri (2026-11-29).** Android App Links və iOS Universal Links `www.8ulduz.az/<nömrə>` keçidini tətbiqdə açmaq üçün bu hostun faylını soruşur: `/.well-known/assetlinks.json` və `/.well-known/apple-app-site-association`. Bu yoxlama yönləndirmə izləmir. Əvvəl bu yollar da `302 → 8ulduz.az/` alırdı, ona görə paylaşım keçidi Android-də tətbiqdə açılmırdı. İndi Worker saytdakı eyni faylı (`https://8ulduz.az/.well-known/…`, repoda `.well-known/`) yönləndirməsiz verir: `200`, `Content-Type: application/json`, kənar keşdə 10 dəqiqə. Faylın məzmunu Worker-də yazılmır, yeganə nüsxə repodadır. Sayt cavab verməyəndə (5xx, vaxt aşımı, qırıq JSON) son yaxşı nüsxə verilir (`X-Nusxe: son-yaxsi`), heç vaxt olmayıbsa `503`. Saytda fayl yoxdursa `404` qayıdır. `apple-app-site-association` hələ saytda yoxdur: repoya `.well-known/apple-app-site-association` əlavə olunan kimi Worker onu özü verir.
+
 Saytın tərəfi (ayrı PR, Worker canlı olandan sonra birləşir): `assets/app.js`-də `shareUrl` hər 16 rəqəmli xəbərə `https://x.8ulduz.az/<nömrə>?h=…` verir — dəqiqəlik kanaldan gələn təzə xəbərə də, telefonun sistem pəncərəsinə də. `updater.py`-ın `/x/` səhifələri qalır: Worker-in birinci mənbəyidir.
 
 ## Vəziyyət (2026-11-08): qurulub
