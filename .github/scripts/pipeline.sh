@@ -26,6 +26,8 @@ LINKS_EVERY="${LINKS_EVERY:-30}"
 OG_LIMIT="${OG_LIMIT:-25}"   # təzə xəbərin şəkli (--og): link yoxlamasından sonra, eyni 30 saniyəlik döngüdə
 SOCIAL_LIMIT="${SOCIAL_LIMIT:-50}"
 SOCIAL_EVERY="${SOCIAL_EVERY:-60}"
+ISIT_EVERY="${ISIT_EVERY:-20}"     # şəkil isitməsi: first.json dəyişəndən ən geci bu qədər sonra (isit_loop)
+ISIT_RETRY="${ISIT_RETRY:-240}"    # first.json dəyişməsə də alınmayan şəkil bu qədərdən bir yenə soruşulur
 MAIN_EVERY="${MAIN_EVERY:-600}"
 HANDOFF_AFTER="${HANDOFF_AFTER:-2820}"   # 47 dəq: növbəti işi başlat
 MAX_RUN="${MAX_RUN:-3600}"               # 60 dəq: növbəti iş görünməsə də çıx (timeout-minutes-dən əvvəl)
@@ -74,6 +76,7 @@ TIXAC_PID=""
 XYAZICI_PID=""
 VIDEO_PID=""
 ARXIV_PID=""
+ISIT_PID=""
 YIELD_PID=""
 RUNS=""                  # update_runs-ın son çıxışı (newer_runs oxuyur)
 
@@ -89,6 +92,7 @@ cleanup() {
   [ -n "$XYAZICI_PID" ] && kill "$XYAZICI_PID" 2>/dev/null
   [ -n "$VIDEO_PID" ] && kill "$VIDEO_PID" 2>/dev/null
   [ -n "$ARXIV_PID" ] && kill "$ARXIV_PID" 2>/dev/null
+  [ -n "$ISIT_PID" ] && kill "$ISIT_PID" 2>/dev/null
   [ -n "$PUBLISH_PID" ] && wait "$PUBLISH_PID" 2>/dev/null
   return 0
 }
@@ -397,6 +401,8 @@ milli_step() {
 # Şəkil keşi (sahib 2026-11-27: «Bəli, qur»; docs/img-worker.md): ilk ekranın təzə şəkilləri img Worker-dən bir dəfə soruşulur ki,
 # R2-yə düşsün və ilk oxucu soyuq wsrv.nl-i gözləməsin. Yalnız IMG_HOST (repo dəyişəni) qoyulanda; yavaş dövrədədir, xəbər dövrəsi
 # gözləmir. Ən çox 45 s (skriptin öz həddi 35 s, 3 paralel sorğu); alınmasa növbəti dövrə yenə soruşur.
+# 2026-11-29 (sürət): öz döngüsündədir (isit_loop). Yavaş dövrədə 4–8 dəqiqədən bir işləyirdi: təzə xəbərin şəklini oxucu isitmədən
+# qabaq soyuq wsrv.nl-dən alırdı (jurnal: isitmə çatanda yeni şəkillər artıq «r2» idi — oxucu soruşmuşdu).
 sekil_isit() {
   [ -n "${IMG_HOST:-}" ] && command -v node >/dev/null 2>&1 || return 0
   env -u GH_TOKEN -u GITHUB_TOKEN timeout -k 5 45 node "$REPO_DIR/.github/scripts/sekil-isit.cjs" "$REPO_DIR" "$WORK/data/first.json" "$STATE/sekil-isit.json" || echo "şəkil isitməsi xəta verdi"
@@ -408,9 +414,24 @@ slow_loop() {
     local began=$SECONDS left
     run_py --slow "$SLOW_LIMIT" || echo "yavaş dövrə xəta verdi"
     milli_step
-    sekil_isit
     left=$((SLOW_EVERY - (SECONDS - began)))
     [ "$left" -gt 0 ] && sleep "$left"
+  done
+}
+
+# Şəkil isitməsi: first.json dəyişəndən (sürətli dövrə yeni xəbər yazdı, --og şəkil tapdı) ən geci ISIT_EVERY saniyə sonra, dəyişməsə
+# ISIT_RETRY-dən bir (alınmayan şəkil yenə soruşulur). Ayrı prosesdir: nə sürətli, nə yavaş dövrə onu gözləmir (qırmızı xətt 1).
+# Yoxlama yalnız faylın ölçü+vaxtıdır (stat), şəbəkə yox; isidilmiş şəkli yaddaş faylı təkrar soruşmağa qoymur.
+isit_loop() {
+  local seen="" now last=-100000
+  while :; do
+    now=$(stat -c '%s %Y' "$WORK/data/first.json" 2>/dev/null || true)
+    if [ -n "$now" ] && { [ "$now" != "$seen" ] || [ $((SECONDS - last)) -ge "$ISIT_RETRY" ]; }; then
+      seen=$now
+      last=$SECONDS
+      sekil_isit
+    fi
+    sleep "$ISIT_EVERY"
   done
 }
 
@@ -630,6 +651,8 @@ video_loop &
 VIDEO_PID=$!
 arxiv_loop &
 ARXIV_PID=$!
+isit_loop &
+ISIT_PID=$!
 # Etibarlı köməkçi yalnız sabit GitHub API ünvanından qayda faylını oxuyur. Mənbə/lent prosesləri açarı görmür.
 UPDATER_ROOT="$WORK" "$PY" "$REPO_DIR/.github/scripts/editorial_sync.py" --watch &
 EDITORIAL_PID=$!

@@ -94,15 +94,27 @@ test("sekil-isit 5: a warmed picture is not asked again; a failed one is retried
   assert.equal(seen.length, r1.all);
 });
 
-test("sekil-isit 6: the slow cycle runs it only with IMG_HOST, under a hard timeout, after the slow work; the fast loop does not call it; the workflow passes the repo variable", () => {
+test("sekil-isit 6: its own loop runs it only with IMG_HOST, under a hard timeout, soon after first.json changes; neither the fast nor the slow cycle waits for it; the workflow passes the repo variable", () => {
   const sh = fs.readFileSync(path.join(root, ".github/scripts/pipeline.sh"), "utf8");
   const fn = sh.match(/\nsekil_isit\(\) \{\n([\s\S]*?)\n\}\n/);
   assert.ok(fn, "sekil_isit funksiyası");
   assert.match(fn[1], /\[ -n "\$\{IMG_HOST:-\}" \]/);
   assert.match(fn[1], /timeout -k 5 45 node "\$REPO_DIR\/\.github\/scripts\/sekil-isit\.cjs" "\$REPO_DIR" "\$WORK\/data\/first\.json" "\$STATE\/sekil-isit\.json"/);
   assert.match(fn[1], /return 0$/, "xəta yavaş dövrəni də dayandırmır");
+  // 2026-11-29: yavaş dövrədə 4–8 dəqiqədən bir idi, təzə xəbərin şəklini oxucu isitmədən qabaq alırdı. İndi öz döngüsündə.
   const slow = sh.match(/\nslow_loop\(\) \{\n([\s\S]*?)\n\}\n/)[1];
-  assert.match(slow, /run_py --slow[^\n]*\n\s*milli_step\n\s*sekil_isit\n/, "yavaş dövrədə, yavaş işdən sonra");
+  assert.ok(!slow.includes("sekil_isit"), "yavaş dövrə isitməni gözləmir");
+  const loop = sh.match(/\nisit_loop\(\) \{\n([\s\S]*?)\n\}\n/);
+  assert.ok(loop, "isit_loop funksiyası");
+  assert.match(loop[1], /stat -c '%s %Y' "\$WORK\/data\/first\.json"/, "dəyişikliyi faylın ölçü+vaxtından tanıyır (şəbəkə yox)");
+  assert.match(loop[1], /\bsekil_isit\n/);
+  assert.match(loop[1], /sleep "\$ISIT_EVERY"/);
+  assert.ok(!/run_py|py_t|git |gh_t|curl/.test(loop[1]), "döngüdə başqa iş yoxdur");
+  const every = +sh.match(/ISIT_EVERY="\$\{ISIT_EVERY:-(\d+)\}"/)[1], retry = +sh.match(/ISIT_RETRY="\$\{ISIT_RETRY:-(\d+)\}"/)[1];
+  assert.ok(every >= 10 && every <= 30, "first.json dəyişəndən ən geci 30 s sonra");
+  assert.ok(retry >= 120, "dəyişiklik yoxdursa tez-tez soruşmur");
+  assert.match(sh, /\nisit_loop &\nISIT_PID=\$!\n/, "ayrı prosesdir");
+  assert.match(sh.match(/\ncleanup\(\) \{\n([\s\S]*?)\n\}\n/)[1], /kill "\$ISIT_PID"/, "iş bitəndə dayanır");
   const fast = sh.slice(sh.indexOf("\nwhile :; do\n  began=$SECONDS"));
   assert.ok(fast.length > 100 && !fast.includes("sekil_isit") && !fast.includes("sekil-isit"), "sürətli dövrəyə şəbəkə işi əlavə olunmur");
   const wf = fs.readFileSync(path.join(root, ".github/workflows/update.yml"), "utf8");
