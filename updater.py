@@ -1824,7 +1824,10 @@ def _chronicle_page(a):
         return None if e.code >= 500 or e.code in (403, 429) else 0   # 404/410: xəbər silinib, sübut olmayacaq
     except Exception:
         return None
-    return chronicle_verdict(page_lead(page, url, a.get("title") or ""))
+    try:
+        return chronicle_verdict(page_lead(page, url, a.get("title") or ""))
+    except Exception:   # gözlənilməz səhifə bütün addımı (və növbədəki səhifələri) dayandırmasın: oxunmadı sayılır
+        return None
 
 
 def chronicle_group_proof(alts):

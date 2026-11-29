@@ -280,6 +280,16 @@ class SlowCycleTest(unittest.TestCase):
         with patch.object(updater.urllib.request, "urlopen", side_effect=OSError("şəbəkə")):
             self.assertIsNone(updater._chronicle_page(row("https://qafqazinfo.az/1", "Prezident qəbul keçirdi")))
 
+        class Reply:
+            headers = {"Content-Type": "text/html; charset=utf-8"}
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self, n): return page("Prezident qəbul keçirdi", [OURS]).encode("utf-8")
+        with patch.object(updater.urllib.request, "urlopen", return_value=Reply()):
+            self.assertEqual(updater._chronicle_page(row("https://qafqazinfo.az/1", "Prezident qəbul keçirdi")), 1)
+            with patch.object(updater, "page_lead", side_effect=RecursionError("gözlənilməz səhifə")):
+                self.assertIsNone(updater._chronicle_page(row("https://qafqazinfo.az/1", "Prezident qəbul keçirdi")), "bir səhifə bütün addımı dayandırmır")
+
 
 class StoryPageTest(unittest.TestCase):
     """Artıq yazılmış xeber/<id>/ səhifəsi «Zuğulba Xronikası» başlığı altında qalmır: bölmə dəyişəndə səhifə də yenidən yazılır."""
