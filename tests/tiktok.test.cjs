@@ -410,20 +410,32 @@ test("tiktok: public account, unaudited app — Direct Post is refused, the same
   assert.ok(s2.pause > NOW / 1000);
 });
 
-test("tiktok: drafts — TikTok's 5 pending per 24 h, the pending-share error pauses, a published draft is reported once", async () => {
-  const sec = NOW / 1000, state = { posted: {} };
-  for (let i = 0; i < 5; i++) state.posted[`old${i}`] = { t: sec - 3 * 3600 - i * 60, s: "SEND_TO_USER_INBOX", p: `v_inbox~${i}`, n: `köhnə ${i}`, v: "inbox", a: 1 };
-  state.last = sec - 3 * 3600;
+test("tiktok: drafts — only drafts still waiting to be published count toward TikTok's 5 pending per 24 h; a published draft frees a slot (the send is logged as the test of TikTok's own limit); the pending-share error pauses", async () => {
+  const sec = NOW / 1000, eski = () => {
+    const state = { posted: {}, last: sec - 3 * 3600 };
+    for (let i = 0; i < 5; i++) state.posted[`old${i}`] = { t: sec - 3 * 3600 - i * 60, s: "SEND_TO_USER_INBOX", p: `v_inbox~${i}`, n: `köhnə ${i}`, v: "inbox", a: 1 };
+    return state;
+  };
+  // Beşi də gözləyir: altıncı getmir; 24 saatın bütün qaralamalarının statusu soruşulur.
+  let state = eski();
   const dir = tmp(); video(dir, "m1");
-  let polls = 0;
-  const tk = tiktok({ scope: "user.info.basic,video.upload", status: () => tk.json({ data: { status: ++polls === 1 ? "PUBLISH_COMPLETE" : "SEND_TO_USER_INBOX" }, error: { code: "ok" } }) });
-  const { res, logs } = await go(dir, tk, { state, env: { TIKTOK_REFRESH_TOKEN: SEED } });
+  const tk = tiktok({ scope: "user.info.basic,video.upload", status: () => tk.json({ data: { status: "SEND_TO_USER_INBOX" }, error: { code: "ok" } }) });
+  let { res, logs } = await go(dir, tk, { state, env: { TIKTOK_REFRESH_TOKEN: SEED } });
   assert.ok(!tk.calls.some(c => c.url.endsWith("/video/init/")), "5 qaralama gözləyir: altıncı getmir");
-  assert.match(logs.join("\n"), /24 saatda 5 qaralama göndərilib \(TikTok-un həddi 5\)/);
-  assert.equal(tk.calls.filter(c => c.url.endsWith("/status/fetch/")).length, 3, "dövrədə ən çox 3 status sorğusu");
-  assert.equal(logs.filter(l => /tətbiqdə dərc olundu/.test(l)).length, 1, "dərc olunan qaralama bir dəfə yazılır");
+  assert.match(logs.join("\n"), /24 saatda 5 qaralama dərc gözləyir \(TikTok-un həddi 5; cəmi göndərilən 5\)/);
+  assert.equal(tk.calls.filter(c => c.url.endsWith("/status/fetch/")).length, 5, "dövrədə 5 status sorğusu");
   assert.ok(!logs.some(l => /qaralama göndərildi/.test(l)), "dəyişməyən qaralama hər dövrədə təkrar yazılmır");
   assert.deepEqual(res.posted, []);
+  // Sahib birini dərc edib: yer açılır, altıncı gedir; jurnalda sınaq sətri (TikTok-un həddi dərcdən sonra boşalırmı).
+  state = eski();
+  const dir1 = tmp(); video(dir1, "m1b");
+  let polls = 0;
+  const tk1 = tiktok({ scope: "user.info.basic,video.upload", status: () => tk1.json({ data: { status: ++polls === 1 ? "PUBLISH_COMPLETE" : "SEND_TO_USER_INBOX" }, error: { code: "ok" } }) });
+  ({ res, logs } = await go(dir1, tk1, { state, env: { TIKTOK_REFRESH_TOKEN: SEED } }));
+  assert.equal(logs.filter(l => /tətbiqdə dərc olundu/.test(l)).length, 1, "dərc olunan qaralama bir dəfə yazılır");
+  assert.match(logs.join("\n"), /sınaq — 24 saatda 5 qaralama göndərilib, 1 dərc olunub, 4 gözləyir/);
+  assert.deepEqual(tk1.calls.filter(c => c.url.endsWith("/video/init/")).map(c => c.url), ["https://open.tiktokapis.com/v2/post/publish/inbox/video/init/"]);
+  assert.deepEqual(res.posted.map(x => x[0]), ["inbox"]);
 
   const dir2 = tmp(); video(dir2, "m2");
   const full = tiktok({ scope: "user.info.basic,video.upload", init: () => full.json({ data: {}, error: { code: "spam_risk_too_many_pending_share", message: "" } }, 403) });
