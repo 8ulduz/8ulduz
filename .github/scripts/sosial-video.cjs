@@ -961,6 +961,16 @@ async function main() {
     return { app, articles: list.filter(a => !app.policyViolation(a)) };
   };
   if (cmd === "vaxt") { const { articles } = a1 ? await lent(a1) : { articles: [] }; output("lazim", vaxtLazim(state, now, process.env, console.log, articles) ? "var" : "yox"); return; }
+  if (cmd === "qaynar-siyahi") {
+    // social.yml (paylaşım işi): Telegram üçün qaynar hadisələr — nümayəndə xəbər (canlı lentdən də) ilə. Video siyahısı burada yoxdur.
+    const { articles } = await lent(a1), opt = options(), byId = new Map(articles.map(a => [a.id, a]));
+    const hot = qaynarlar(articles, now, readState("/yoxdur", now), opt, qaynarOptions()).map(h => ({ ids: h.ids, say: h.say, title: h.title,
+      ilk: bakuHHMM(h.ilk), siqnal: bakuHHMM(h.siqnal), a: h.ids.map(id => byId.get(id)).find(Boolean) })).filter(h => h.a);
+    fs.mkdirSync(path.dirname(path.resolve(a2)), { recursive: true });
+    fs.writeFileSync(a2, JSON.stringify(hot));
+    console.log(`qaynar: ${hot.length} hadisə${hot.length ? ` — ${hot.map(h => `${h.title} (${h.say} mənbə, siqnal ${h.siqnal})`).join("; ")}` : ""}`);
+    return;
+  }
   if (cmd === "qaynar") { const { articles } = await lent(a1); const r = await qaynarTetik({ articles, state, now }); output("var", r.hot.length ? "1" : "0"); output("dispatch", r.dispatched ? "1" : "0"); return; }
   if (cmd === "numune") {
     const x = JSON.parse(fs.readFileSync(a1, "utf8"));

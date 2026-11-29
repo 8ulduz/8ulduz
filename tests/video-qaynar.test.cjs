@@ -171,3 +171,39 @@ test("qaynar: workflow contract — social.yml has a separate job with only acti
   // Sürətli xəbər dövrəsi (qırmızı xətt 1): pipeline.sh və updater.py qaynar hadisəni bilmir.
   for (const f of [".github/scripts/pipeline.sh", "updater.py"]) assert.ok(!/qaynar/i.test(fs.readFileSync(path.join(__dirname, "..", f), "utf8")), f);
 });
+
+test("qaynar: Telegram posts a hot event without waiting for the gap, the 8-source bar or the hours; at night (23–08) silently; it does not count toward the daily 10", async () => {
+  const a = hadise("f1"), sent = [];
+  const f = async (url, o = {}) => {
+    if (o.method === "HEAD") return { status: /f1|f2/.test(url) ? 200 : 404 };
+    if (/api\.telegram\.org\/bot.*\/sendMessage/.test(url)) { sent.push(JSON.parse(o.body)); return { ok: true, status: 200, json: async () => ({ ok: true }) }; }
+    return { ok: false, status: 404, text: async () => "" };
+  };
+  const env = { TELEGRAM_BOT_TOKEN: "123:abc", TELEGRAM_CHAT: "@kanal" }, log = [];
+  const hot = x => [{ ids: [x.id], a: x, ilk: "13:30", siqnal: "13:45", say: 6, title: x.title }];
+  const today = new Date(NOW + 4 * 3600e3).toISOString().slice(0, 10);
+  // Gündüz: son post 10 dəq əvvəl (ara 80), bu gün 10/10 — adi post getmir, qaynar gedir, səslə.
+  let st = S.readState("/yoxdur", NOW); st._last = { telegram: NOW / 1000 - 600 }; st._daily = { telegram: { d: today, n: 10 } };
+  await S.run({ articles: [a], now: NOW, state: st, env, fetch: f, log: s => log.push(s), qaynar: hot(a) });
+  assert.equal(sent.length, 1, log.join("\n"));
+  assert.equal(sent[0].disable_notification, undefined, "gündüz bildirişli");
+  assert.deepEqual(st._daily.telegram, { d: today, n: 10 }, "gündəlik 10-a sayılmır");
+  assert.deepEqual(st._daily.telegram_qaynar, { d: today, n: 1 });
+  assert.ok(st.telegram[a.id]);
+  assert.ok(log.some(s => /telegram: QAYNAR hadisə paylaşıldı — .*qaynar bu gün 1\/5/.test(s)), log.join("\n"));
+  // Təkrar dövrə: eyni hadisə bir də getmir.
+  await S.run({ articles: [a], now: NOW + 60e3, state: st, env, fetch: f, log: () => {}, qaynar: hot(a) });
+  assert.equal(sent.length, 1);
+  // Gecə (Bakı 02:30): səssiz.
+  const gece = Date.parse("2026-11-26T22:30:00Z"), b = hadise("f2", { bas: gece - 30 * 60e3 });
+  st = S.readState("/yoxdur", gece);
+  await S.run({ articles: [b], now: gece, state: st, env, fetch: f, log: () => {}, qaynar: hot(b) });
+  assert.equal(sent.length, 2);
+  assert.equal(sent[1].disable_notification, true, "gecə səssiz");
+  // Saytın qaydası (qırmızı xətt 2), saytda səhifəsi olmayan xəbər və söndürmə.
+  const c = hadise("f3");
+  await S.run({ articles: [c], now: NOW, state: S.readState("/yoxdur", NOW), env, fetch: f, log: () => {}, qaynar: hot(hadise("f1")), policy: () => true });
+  await S.run({ articles: [c], now: NOW, state: S.readState("/yoxdur", NOW), env, fetch: f, log: () => {}, qaynar: hot(c) });
+  await S.run({ articles: [a], now: NOW, state: S.readState("/yoxdur", NOW), env: { ...env, TELEGRAM_QAYNAR: "0", TELEGRAM_HOURS: "0-0" }, fetch: f, log: () => {}, qaynar: hot(a) });
+  assert.equal(sent.length, 2, "qayda, səhifə və TELEGRAM_QAYNAR=0");
+});
