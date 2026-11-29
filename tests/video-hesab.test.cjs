@@ -41,13 +41,16 @@ test("hesab: filters — closed file, used, short caption (no facts), film/clip,
   assert.match(H.suz(H.namized(reel("5", { caption: `${UZUN} Президент Азербайджана Ильхам Алиев посмотрел.` }), m), arg).yox, /xarici mənbə qaydası/);
   const c = H.namized(reel("6"), m); st.hv = { [c.id]: NOW / 1000 };
   assert.equal(H.suz(c, arg).bos, "işlənib", "eyni video bir dəfə");
-  // Tezlik: gündə 6, ara 120 dəq; söndürmə.
+  // Tezlik: gündə 8, ara 90 dəq (2026-11-29: saatda 3–4); köhnə (VIDEO_TEZLIK=kohne) — gündə 6, ara 120; söndürmə.
+  assert.deepEqual([H.options({}).perDay, H.options({}).gapMin], [8, 90]);
+  const KOHNE = { VIDEO_TEZLIK: "kohne" };
   const s2 = SV.readState("/yoxdur", NOW);
-  assert.equal(H.due(s2, NOW, H.options({})), "");
+  assert.equal(H.due(s2, NOW, H.options(KOHNE)), "");
   s2.hv = { a: NOW / 1000 - 3600 };
-  assert.match(H.due(s2, NOW, H.options({})), /ara 120 dəq/);
+  assert.match(H.due(s2, NOW, H.options(KOHNE)), /ara 120 dəq/);
+  assert.match(H.due(s2, NOW, H.options({})), /ara 90 dəq/);
   s2.hv = Object.fromEntries(Array.from({ length: 6 }, (_, i) => [`h${i}`, NOW / 1000 - 3 * 3600 * (i + 1)]));
-  assert.match(H.due(s2, NOW, H.options({})), /hədd 6/);
+  assert.match(H.due(s2, NOW, H.options(KOHNE)), /hədd 6/);
   assert.match(H.due(SV.readState("/yoxdur", NOW), NOW, H.options({ HESAB_VIDEO: "0" })), /HESAB_VIDEO=0/);
   assert.equal(H.sebekeSondu("youtube", { HESAB_YOUTUBE: "0" }), true);
   assert.equal(H.sebekeSondu("facebook", {}), false);

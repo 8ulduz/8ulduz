@@ -11,11 +11,12 @@ name: Video xəbər (Facebook, Instagram)
 # yazmır; video fayl yalnız şəbəkələrə və 3 günlük artefakta gedir.
 
 on:
-  # Hər 30 dəqiqə yoxlanır; video VIDEO_MIN_GAP_MIN (30) dəqiqədən bir, gündə VIDEO_GUNDE (30), Bakı vaxtı VIDEO_SAAT (8-23) saatlarında gedir.
+  # Hər 15 dəqiqə yoxlanır (sahib, 2026-11-29: «saatda instaqram azı 3 çoxu 4 video. facebook 2»); video VIDEO_MIN_GAP_MIN (15) dəqiqədən bir,
+  # gündə VIDEO_GUNDE (64), Bakı vaxtı VIDEO_SAAT (8-23) saatlarında; Facebook-a 24 saatda 30 (FB_GUNDE). Köhnə qayda: VIDEO_TEZLIK=kohne.
   # Əsas tətik: xəbər axını (pipeline.sh video_loop) hər 30 dəqiqədə dispatch edir — bu cron 2026-11-22-də heç işləmədi; ehtiyatdır.
   # Vaxtı deyilsə iş ~35 saniyədə bitir (ffmpeg seçimdən əvvəl quraşdırılır — kadr yoxlaması seçimin içindədir; səs modeli quraşdırılmır).
   schedule:
-    - cron: "17,47 * * * *"
+    - cron: "2,17,32,47 * * * *"
   workflow_dispatch:
     inputs:
       paylas:
@@ -202,6 +203,8 @@ jobs:
           VIDEO_MIN_GAP_MIN: ${{ vars.VIDEO_MIN_GAP_MIN }}
           VIDEO_SAAT: ${{ vars.VIDEO_SAAT }}
           VIDEO_GUNDE: ${{ vars.VIDEO_GUNDE }}
+          VIDEO_TEZLIK: ${{ vars.VIDEO_TEZLIK }}
+          GERI_SAAT: ${{ vars.GERI_SAAT }}
           VIDEO_MIN_SOURCES: ${{ vars.VIDEO_MIN_SOURCES }}
           SOCIAL_MIN_SOURCES: ${{ vars.SOCIAL_MIN_SOURCES }}
           # Qaynar hadisə (sosial-video.cjs qaynarlar; social.yml «qaynar» işi başladır): fasilə gözlənmir. Gecə: QAYNAR_GECE=1.
@@ -280,6 +283,8 @@ jobs:
           VIDEO_MIN_GAP_MIN: ${{ vars.VIDEO_MIN_GAP_MIN }}
           VIDEO_SAAT: ${{ vars.VIDEO_SAAT }}
           VIDEO_GUNDE: ${{ vars.VIDEO_GUNDE }}
+          VIDEO_TEZLIK: ${{ vars.VIDEO_TEZLIK }}
+          GERI_SAAT: ${{ vars.GERI_SAAT }}
           VIDEO_MIN_SOURCES: ${{ vars.VIDEO_MIN_SOURCES }}
           SOCIAL_MIN_SOURCES: ${{ vars.SOCIAL_MIN_SOURCES }}
           # Maraqlı video 2026-11-26-dan söndürülüb: yalnız MARAQLI_VIDEO=1 açır (boş — söndürülüb).
@@ -534,6 +539,14 @@ jobs:
           # Hesab videosu şəbəkə üzrə söndürülür: HESAB_FACEBOOK=0, HESAB_INSTAGRAM=0 (TikTok — tiktok.yml HESAB_TIKTOK, YouTube — YOUTUBE_ATLA).
           HESAB_FACEBOOK: ${{ vars.HESAB_FACEBOOK }}
           HESAB_INSTAGRAM: ${{ vars.HESAB_INSTAGRAM }}
+          # Tezlik (2026-11-29): Facebook 24 saatda FB_GUNDE (30), güclü video FB_ARA_MIN (25), zəif FB_ZEIF_ARA_MIN (40) dəqiqə sonra;
+          # Instagram kvotasının son IG_KVOTA_PAY (10) yeri şəkilli postlara; məhdudiyyət cavabında GERI_SAAT (24) saat köhnə tezlik.
+          VIDEO_TEZLIK: ${{ vars.VIDEO_TEZLIK }}
+          FB_GUNDE: ${{ vars.FB_GUNDE }}
+          FB_ARA_MIN: ${{ vars.FB_ARA_MIN }}
+          FB_ZEIF_ARA_MIN: ${{ vars.FB_ZEIF_ARA_MIN }}
+          IG_KVOTA_PAY: ${{ vars.IG_KVOTA_PAY }}
+          GERI_SAAT: ${{ vars.GERI_SAAT }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}

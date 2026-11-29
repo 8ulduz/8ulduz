@@ -41,6 +41,7 @@ const NOVLER = ["rss", "mrss", "atom", "sitemap", "html", "json"];
 const MENBE_SAY = 6, MENBE_NAMIZED = 4, NAMIZED_MAX = 10, SEHIFE_SAY = 12, MAX_AGE_H = 96, SOURCE_MAX = 3500;
 const clean = S.clean;
 const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== "" ? Number(v) : d);
+const kohne = env => env.VIDEO_TEZLIK === "kohne";   // tezlik: sosial-video.cjs options (2026-11-29: saatda 3–4; köhnə — bir dəyişənlə)
 
 // --- Mənbə siyahısı --------------------------------------------------------------------------------------------------------------
 // { ad, dil, lent, nov, sec? (HTML siyahıda və sayt xəritəsində video səhifəsinin ünvan nümunəsi), json? (JSON-un sahələri),
@@ -254,7 +255,7 @@ async function sec(list, { env = process.env, fetch: f = globalThis.fetch, polic
 // --- Tezlik ---------------------------------------------------------------------------------------------------------------------
 // DUNYA_VIDEO=0 — söndürülüb; gündə ən çox DUNYA_GUNDE (8), arası DUNYA_ARA_MIN (90 dəq). state.dv: video → vaxt (state.dm: mənbə → son oxunma).
 function options(env = process.env) {
-  return { on: env.DUNYA_VIDEO !== "0", perDay: num(env.DUNYA_GUNDE, 8), gapMin: num(env.DUNYA_ARA_MIN, 90) };
+  return { on: env.DUNYA_VIDEO !== "0", perDay: num(env.DUNYA_GUNDE, kohne(env) ? 8 : 16), gapMin: num(env.DUNYA_ARA_MIN, kohne(env) ? 90 : 45) };
 }
 function due(state, now, o) {
   if (!o.on) return "dünya videosu söndürülüb (DUNYA_VIDEO=0)";
@@ -311,9 +312,10 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
 // idman olsa da hər ikinci video başqa mövzudandır. Götürülmür: oyun qrupu (oyun treylerləri), böyük yayımçıların hesabları
 // (x.qadagan), film və klip kadrı (lent.yayim), qan, meyit, ölüm anı (x.kenar; 2026-11-27-dək müharibənin özü də — sahib: «müharibə videolarını tamamən qadağan etmək olmaz», «şiddət … ümumi sözdür. onu dəyiş qan qalsın»), saytın qaydasından keçməyən izah.
 const REELS = path.join(__dirname, "..", "..", "data", "reels.json");
-const X_KLIP_BOYU = 30, X_CEHD = 5, X_IZAH_MIN = 40, X_IZAH_MAX = 420, X_BASLIQ_MAX = 100;
+// X_CEHD: 2026-11-29 ölçüsündə boş X yoxlamalarının 18/18-i 5-ci rəddə dayanmışdı (namizəd qalırdı) — 8.
+const X_KLIP_BOYU = 30, X_CEHD = 8, X_IZAH_MIN = 40, X_IZAH_MAX = 420, X_BASLIQ_MAX = 100;
 function xOptions(env = process.env, D = dil()) {
-  return { on: env.X_VIDEO !== "0", perDay: num(env.X_GUNDE, 6), gapMin: num(env.X_ARA_MIN, 120), minV: num(env.X_MIN_BAXIS, Number(D.x?.min_baxis) || 0), maxAgeH: num(env.X_MAX_SAAT, 12), sira: env.X_SIRA === "baxis" ? "baxis" : "suret" };
+  return { on: env.X_VIDEO !== "0", perDay: num(env.X_GUNDE, kohne(env) ? 6 : 12), gapMin: num(env.X_ARA_MIN, kohne(env) ? 120 : 60), minV: num(env.X_MIN_BAXIS, Number(D.x?.min_baxis) || 0), maxAgeH: num(env.X_MAX_SAAT, 12), sira: env.X_SIRA === "baxis" ? "baxis" : "suret" };
 }
 function xDue(state, now, o) {
   if (!o.on) return "X videosu söndürülüb (X_VIDEO=0)";

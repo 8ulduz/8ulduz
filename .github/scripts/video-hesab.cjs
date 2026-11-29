@@ -27,13 +27,14 @@ const { dil, istiqamet, cixarilir } = require("./video-dil.cjs");
 const FAYL = path.join(__dirname, "..", "video-hesablar.json");
 const clean = S.clean;
 const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== "" ? Number(v) : d);
+const kohne = env => env.VIDEO_TEZLIK === "kohne";   // tezlik: sosial-video.cjs options (2026-11-29: saatda 3–4; köhnə — bir dəyişənlə)
 const idOf = s => crypto.createHash("sha1").update(String(s)).digest("hex").slice(0, 16);
 const OXU_SAY = 3, CEHD = 3, METN_MIN = 60, KLIP_BOYU = 60, MIN_S = 5, MAX_S = 180;
 const HED = { min: VS.SERH_MIN.simvol, max: 650, sentMin: VS.SERH_MIN.cumle, sentMax: 6 };
 const SEBEKE = ["facebook", "instagram", "tiktok", "youtube"];
 
 function options(env = process.env) {
-  return { on: env.HESAB_VIDEO !== "0", perDay: num(env.HESAB_GUNDE, 6), gapMin: num(env.HESAB_ARA_MIN, 120), maxAgeH: num(env.HESAB_MAX_SAAT, 24 * 21) };
+  return { on: env.HESAB_VIDEO !== "0", perDay: num(env.HESAB_GUNDE, kohne(env) ? 6 : 8), gapMin: num(env.HESAB_ARA_MIN, kohne(env) ? 120 : 90), maxAgeH: num(env.HESAB_MAX_SAAT, 24 * 21) };
 }
 // Şəbəkə bu növ üçün söndürülübmü (paylas, youtube.cjs, tiktok.cjs).
 const sebekeSondu = (net, env = process.env) => env[`HESAB_${String(net).toUpperCase()}`] === "0";

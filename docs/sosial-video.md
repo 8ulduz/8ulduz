@@ -350,7 +350,7 @@ Sahib: «istənilən hesabdan götürək». Risklərlə tanış olub qərar veri
 **Səs:** `video_qrup.py` (xarici dil → oxunuş ↔ altyazı sınağı).
 
 **Tezlik:**
-- gündə ən çox 6 (`HESAB_GUNDE`), ara 120 dəq (`HESAB_ARA_MIN`), ümumi gündəlik həddə sayılır;
+- gündə ən çox 8 (`HESAB_GUNDE`), ara 90 dəq (`HESAB_ARA_MIN`; 2026-11-29-dək 6 və 120), ümumi gündəlik həddə sayılır;
 - öz xəbər videolarımızdan **sonra** gəlir: yalnız pəncərədə uyğun xəbər yoxdursa;
 - hesab başına bir Business Discovery sorğusu, dövrədə 3 hesab;
 - Gemini sərfi: videoya 1 şərh + 1 kadr yoxlaması.
@@ -388,6 +388,28 @@ Xəbərdarlıq jurnalda `::warning::` kimi, xülasədə cədvəldə görünür. 
 - Kredit kadrda və mətndə yoxdur (sahibin qərarı). `video.json` mənbəni `t.me/<kanal> (Telegram)` kimi yazır, `esli`-də platforma və kanal var.
 - FB açarı olmasa da Telegram oxunur. Instagram hesabları üçün açar lazımdır.
 - Ölçü (2026-11-29): kanal səhifəsindəki 6 videodan 2-si birbaşa mp4 verdi (4,7 MB endirildi).
+
+## Tezlik: saatda 3–4 video (sahib, 2026-11-29)
+
+Sahib: «1 saatda 3-4 video getsin» → «saatda instaqram azı 3 çoxu 4 video. facebook 2».
+
+**Ölçü (2026-11-29, fərz yox).**
+- Hədlər canlı: Instagram `content_publishing_limit` — 35/100 işlənib (24 saat; 21 Reels + 12 şəkil). Facebook — son 24 saatda 21 Reels; rəsmi Reels API həddi 24 saatda 30 (developers.facebook.com, Reels Publishing «Rate Limit»). Adi `/videos` yükləməsi üçün rəsmi səhifədə hədd yazılmayıb; həmin uç bizim səhifə üçün oxunmur (Video Copyright API xətası), sınanmayıb. TikTok qaralama yolu: 24 saatda ən çox 5 gözləyən paylaşım. YouTube: `videos.insert` gündə 100 çağırış.
+- Paylaşılan: 27 (11-27) və 29 (11-28) video — saatda 1,7–1,8. 30 dəqiqəlik pəncərə saatda ən çox 2 deməkdir.
+- Təklif (3 gün, 154 iş): keçən namizəd saatda ~2,3 (mərkəzi qiymət; aşağı 1,7, yuxarı ~4,4). «Namizəd yoxdur» pəncərələrinin hamısı cəhd həddində (4–5 rədd) dayanıb — təklifin bir hissəsi ölçülmürdü. Tam cədvəllər: qeydlər qovluğu `tezlik/teklif-olcu.md`.
+- 2207051 (2026-11-13): Instagram-a ~6,5 saatda 36 post (saatda ~5,5), eyni hadisənin şəkilləri. Yeni hədəfdə Instagram-a gündə ~60–75 post (saatda 3,6–4,6) gedir.
+
+**Qayda.**
+- Yoxlama 15 dəqiqədən bir (cron «2,17,32,47»; əsas tətik `pipeline.sh video_loop`). Video 15 dəqiqədən bir, gündə ən çox 64.
+- Instagram hər videonu alır, kvotanın son 10 yeri şəkilli postlarındır (`IG_KVOTA_PAY`).
+- Facebook növbəsi (`fbNovbe`): 24 saatda 30. Güclü video (qaynar, xəbər, kanal, hava) son Reels-dən 25 dəqiqə sonra gedir, zəif növ (dünya, X, hesab) 40 dəqiqə sonra. Saatda ~2 olur, pay əvvəl güclü videolara çatır. Facebook-a getməyən video yalnız Instagram-a (TikTok və YouTube öz qaydası ilə) gedir.
+- Mənbə hədləri: X 12/gün, ara 60; dünya 16, ara 45; kanal Telegram 10, ara 45; Instagram 10, ara 60; hesab 8, ara 90. Bir dövrədə xəbər 6 (`SECIM_MAX`), X 8 namizəd (`X_CEHD`).
+- Keyfiyyət qapıları yumşaldılmayıb: yalnız real kadr, yad örtük, dil, qan, qırmızı xətt 2, eyni hadisə bir dəfə.
+- **Sığorta.** Instagram/Facebook məhdudiyyət cavabı (2207051, spam, «too many», #4/#32/#368/#613) gələndə `state.geri` yazılır və 24 saat (`GERI_SAAT`) ara 30 dəqiqə, gündə 30 olur, sonra özü qalxır. Gündəlik hesabatda görünür. Baxışın kəskin düşməsi avtomatik ölçülmür.
+- **Geri qaytarma:** `VIDEO_TEZLIK=kohne` — hamısı əvvəlki kimi.
+- **Hesabat** (`qaynar-hesabat.cjs` `saatbasaat`, hər gün 08:41 Bakı): son 24 saatın hər saatında Instagram və Facebook sayı. Hədəfə (Instagram ≥ 3) çatmayan saatda həmin saatın boş pəncərələrinin səbəbi (`state.pn`: namizəd yoxdur və son rədd, son qapıda saxlanan video).
+
+**Dürüst gözlənti.** Material saatda ~2,3-dür. 15 dəqiqəlik pəncərə, açılan mənbə hədləri və daha çox yoxlanan namizəd onu artırır, amma Instagram-da saatda 3 hər saat üçün təmin deyil. Saatbasaat hesabat hansı saatın niyə çatmadığını göstərir. Facebook saatda 2 gündə 30-a qədərdir (16 saatda ~1,9).
 
 ## Yad örtük: mənbənin loqosu, su nişanı, altyazısı (sahib, 2026-11-29)
 
@@ -1394,9 +1416,13 @@ Açar `FB_PAGE_TOKEN` artıq var (social.yml ilə eyni sirr). Açar yoxdursa iş
 
 | Dəyişən | Standart | Nə |
 |---|---|---|
-| `VIDEO_MIN_GAP_MIN` | 30 | iki video arasında dəqiqə (2026-11-24-dək 120). Yoxlama 30 dəqiqədən birdir və işin başlaması bir-iki dəqiqə oynayır, ona görə dözüm var — 10 dəqiqə, amma fasilənin ¼-indən çox deyil: 30 dəqiqəlik fasilədə 7 dəqiqə, 23 dəqiqə keçibsə video gedir. Dözümsüz 2026-11-23-də dördüncü pəncərə «119 dəq əvvəl» ilə ötürülürdü, ara 2,5 saat olurdu |
+| `VIDEO_MIN_GAP_MIN` | 15 | iki video arasında dəqiqə (2026-11-29-dək 30, 2026-11-24-dək 120). Yoxlama 15 dəqiqədən birdir, işin başlaması bir-iki dəqiqə oynayır: dözüm fasilənin ¼-i (15-də 3 dəq, 12 dəqiqə keçibsə gedir; 10 dəqiqədən çox deyil) |
 | `VIDEO_SAAT` | 8-23 | Bakı vaxtı ilə hansı saatlarda (daxil) |
-| `VIDEO_GUNDE` | 30 | 24 saatda ən çox video (Facebook həddi 30; 2026-11-24-dək 8). Instagram-a video kvota qalanda gedir (kod hər videodan əvvəl yoxlayır), TikTok öz həddi qədər (qaralama 24 saatda 5) |
+| `VIDEO_GUNDE` | 64 | 24 saatda ən çox video (16 saat × 4; 2026-11-29-dək 30 — Facebook həddi). Facebook-a ayrıca növbə (`FB_GUNDE`), Instagram-a kvota qalanda (`IG_KVOTA_PAY`), TikTok öz həddi qədər (qaralama 24 saatda 5) |
+| `VIDEO_TEZLIK` | (yeni) | `kohne` — 2026-11-29-dan əvvəlki tezlik bir dəyişənlə: 30 dəqiqə, gündə 30, mənbələrin köhnə hədləri, Facebook növbəsi və Instagram payı yox |
+| `FB_GUNDE`, `FB_ARA_MIN`, `FB_ZEIF_ARA_MIN` | 30, 25, 40 | Facebook Reels: 24 saatda ən çox (rəsmi API həddi 30), güclü video (qaynar, xəbər, kanal, hava) və zəif növ (dünya, X, hesab) son Reels-dən neçə dəqiqə sonra |
+| `IG_KVOTA_PAY` | 10 | Instagram `content_publishing_limit` kvotasının (100) son neçə yeri şəkilli postlara qalır — video 90-da dayanır |
+| `GERI_SAAT` | 24 | sığorta: Instagram/Facebook məhdudiyyət cavabından (2207051, spam, «too many», #4/#32/#368/#613) sonra neçə saat ara 30 dəq, gündə 30 |
 | `VIDEO_MIN_SOURCES` | `SOCIAL_MIN_SOURCES` və ya 4 | neçə mənbə yazanda |
 | `VIDEO_BANK` | (bağlı) | `1` — Pixabay/Pexels bank klipləri yenə axtarılır (2026-11-29-dan söndürülüb: görüntü mənbə videosu, xəbərin şəkilləri, yoxdursa xəbər kartı) |
 | `VIDEO_SEKIL` | (açıq) | `0` — xəbərin şəkilləri videoya düşmür: mənbə videosu yoxdursa xəbər kartı |
@@ -1406,10 +1432,10 @@ Açar `FB_PAGE_TOKEN` artıq var (social.yml ilə eyni sirr). Açar yoxdursa iş
 | `MENBE_VIDEO` | (açıq) | `0` — xəbərin mənbə saytındakı video götürülmür (xəbərin şəkilləri və ya xəbər kartı); öz görüntülü xəbərin növbəsi (2 mənbə, X/dünyadan əvvəl) də bağlanır |
 | `MENBE_YAYIM` | (bağlı) | `1` — oyun, film, klip kadrı da götürülür (platformaların avtomatik hüquq yoxlaması riski) |
 | `DUNYA_VIDEO` | (açıq) | `0` — dünya videoları hazırlanmır |
-| `DUNYA_GUNDE`, `DUNYA_ARA_MIN` | 8, 90 | dünya videosu: 24 saatda ən çox və iki video arası dəqiqə |
-| `X_VIDEO`, `X_GUNDE`, `X_ARA_MIN`, `X_MIN_BAXIS` | (açıq), 6, 120, 100000 | X-in ən çox baxılan videoları: söndürmə, 24 saatda ən çox, arası (dəq), ən az baxış |
-| `TELEGRAM_VIDEO`, `TELEGRAM_GUNDE`, `TELEGRAM_ARA_MIN` | (açıq), 6, 90 | kanal videoları — saytların Telegram kanalı: söndürmə (`0`), 24 saatda ən çox, arası (dəq) |
-| `INSTAGRAM_VIDEO`, `INSTAGRAM_GUNDE`, `INSTAGRAM_ARA_MIN` | (açıq), 6, 120 | kanal videoları — saytların Instagram hesabı (Business Discovery): söndürmə (`0`), 24 saatda ən çox, arası (dəq). `VIDEO_INSTAGRAM` başqadır: bizim videonun Instagram-a getməsi |
+| `DUNYA_GUNDE`, `DUNYA_ARA_MIN` | 16, 45 | dünya videosu: 24 saatda ən çox və iki video arası dəqiqə (2026-11-29-dək 8, 90) |
+| `X_VIDEO`, `X_GUNDE`, `X_ARA_MIN`, `X_MIN_BAXIS` | (açıq), 12, 60, 100000 | X-in ən çox baxılan videoları: söndürmə, 24 saatda ən çox, arası (dəq; 2026-11-29-dək 6, 120), ən az baxış. Bir dövrədə 8 namizəd (X_CEHD; əvvəl 5) |
+| `TELEGRAM_VIDEO`, `TELEGRAM_GUNDE`, `TELEGRAM_ARA_MIN` | (açıq), 10, 45 | kanal videoları — saytların Telegram kanalı: söndürmə (`0`), 24 saatda ən çox, arası (dəq; 2026-11-29-dək 6, 90) |
+| `INSTAGRAM_VIDEO`, `INSTAGRAM_GUNDE`, `INSTAGRAM_ARA_MIN` | (açıq), 10, 60 | kanal videoları — saytların Instagram hesabı (Business Discovery): söndürmə (`0`), 24 saatda ən çox, arası (dəq). `VIDEO_INSTAGRAM` başqadır: bizim videonun Instagram-a getməsi  (2026-11-29-dək 6, 120) |
 | `MARAQLI_VIDEO`, `MARAQLI_GUNDE`, `MARAQLI_ARA_MIN` | (bağlı), 10, 60 | «Maraqlı» rubrikası 2026-11-26-dan söndürülüb (sahibin qərarı): yalnız `1` açır. İstiqamətlərin söz və əmsalları Variables-da yox, profildədir (`lent.ceki.guclu`) |
 | `IG_MIN_GAP_MIN` | 120 | Instagram şəkilli postları arası, dəqiqə (social.yml; 2026-11-26-dək 18). Bölmə əmsalları və zəif mövzu sözləri Variables-da yox, profildədir: `.github/video-dil/az.json` `lent.ceki` |
 | `VIDEO_SES` | (açıq) | `0` — səssiz video (model quraşdırılmır) |

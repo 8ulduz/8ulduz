@@ -128,16 +128,16 @@ test("seçim: own footage lowers the bar to 2 sources; without a file 4 are stil
   r = await run([art("d3", { title: "Gəncədə avtobus aşıb", alts: alts("Report", "Oxu.az") })], a => mvOf(a));
   assert.equal(r.x, null);
   assert.deepEqual(r.probed, []);
-  // Xərc: yalnız sıranın ilk SECIM_MAX (4) hadisəsindən videolu olanlar. Dörd böyük xəbər öndədirsə 2 mənbəli videolu xəbərə baxılmır;
-  // seçilən adi xəbərin səhifəsinə isə əvvəlki kimi bir dəfə baxılır (montajdan əvvəl).
-  const big = ["Sumqayıt", "Şəki", "Lənkəran", "Quba"].map((c, i) => art(`9${i}`, { title: `${c} rayonunda yeni məktəb tikilib`, alts: alts("Report", "Oxu.az", "Trend", "Qafqazinfo", "Milli.az", "Metbuat", "Axar.az") }));
+  // Xərc: yalnız sıranın ilk SECIM_MAX (6; 2026-11-29-dək 4) hadisəsindən videolu olanlar. Altı böyük xəbər öndədirsə 2 mənbəli videolu
+  // xəbərə baxılmır; seçilən adi xəbərin səhifəsinə isə əvvəlki kimi bir dəfə baxılır (montajdan əvvəl).
+  const big = ["Sumqayıt", "Şəki", "Lənkəran", "Quba", "Qusar", "Xaçmaz"].map((c, i) => art(`9${i}`, { title: `${c} rayonunda yeni məktəb tikilib`, alts: alts("Report", "Oxu.az", "Trend", "Qafqazinfo", "Milli.az", "Metbuat", "Axar.az") }));
   r = await run([...big, v("c3", 2)], a => (a.id === v("c3", 2).id ? mvOf(a) : null));
   assert.equal(r.x?.id, big[0].id, "adi xəbər gedir");
   assert.deepEqual(r.probed, [big[0].id]);
   assert.equal(r.x.menbeVideo, undefined);
-  // Altı videolu xəbər: dövrədə ən çox 4 səhifə yoxlanır.
-  r = await run(["Bərdə", "Tərtər", "Ağdam", "Füzuli", "Zaqatala", "Qəbələ"].map((c, i) => v(`7${i}`, 2, { title: `${c}da avtobus aşıb - Video` })), () => null);
-  assert.equal(r.probed.length, 4);
+  // Səkkiz videolu xəbər: dövrədə ən çox 6 səhifə yoxlanır.
+  r = await run(["Bərdə", "Tərtər", "Ağdam", "Füzuli", "Zaqatala", "Qəbələ", "Şamaxı", "İsmayıllı"].map((c, i) => v(`7${i}`, 2, { title: `${c}da avtobus aşıb - Video` })), () => null);
+  assert.equal(r.probed.length, 6);
   assert.equal(r.x, null);
 });
 
