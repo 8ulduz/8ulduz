@@ -21,7 +21,9 @@ models = {k: WhisperModel(k, device="cpu", compute_type="int8") for k in ("base"
 for i, (u, m) in enumerate(nums):
     f = f"/tmp/w{i}.mp4"; w = f"/tmp/w{i}.wav"
     urllib.request.urlretrieve(m["media_url"], f)
-    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-t", "60", "-i", f, "-vn", "-ac", "1", "-ar", "16000", w], check=True)
+    import numpy as np
+    pcm = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-t", "60", "-i", f, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    w = np.frombuffer(pcm, dtype=np.float32)
     print(f"\n### {i+1}. @{u} — {m.get('permalink')} — {m.get('view_count')} baxış")
     print("Başlıq:", (m.get("caption") or "").replace("\n", " ")[:200])
     for k, md in models.items():
@@ -30,4 +32,4 @@ for i, (u, m) in enumerate(nums):
         segs = list(segs)
         txt = " ".join(s.text.strip() for s in segs)
         print(f"[{k}] dil {info.language} {info.language_probability:.2f}, nitq {sum(s.end-s.start for s in segs):.1f} s, {time.time()-t:.1f} s: {txt[:500]}")
-    os.remove(f); os.remove(w)
+    os.remove(f)
