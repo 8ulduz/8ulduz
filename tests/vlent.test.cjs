@@ -282,3 +282,25 @@ test('video zolağı audit 2026-11-29: a new strip tears the previous one down (
   for (const g of globals) assert.ok(/, on\);/.test(g), 'pəncərə/sənəd dinləyicisi ac.signal ilə: ' + g.trim().slice(0, 70));
   assert.ok(!src.includes('sec._vl.fresh'), 'işlənməyən _vl.fresh çıxarılıb');
 });
+
+// Audit 2026-11-29: tam ekran sorğusu (requestFullscreen) gec cavab verir. Kart ondan əvvəl bağlananda closeFs tam ekran elementi görmür,
+// sorğu sonra uğurla bitir — kart ✕ düyməsiz və .fs sinifsiz brauzerin tam ekranında qalırdı.
+test('video zolağı audit 2026-11-29: a card closed before the fullscreen request resolves does not stay in native fullscreen', () => {
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'assets', 'vlent.js'), 'utf8');
+  const cb = src.match(/c\.requestFullscreen\(\)\.then\((\(\) => \{[^\n]*?\})\)\.catch\(\(\) => \{\}\);/);
+  assert.ok(cb, 'tam ekran sorğusunun cavab işləyicisi');
+  const run = new Function('fs', 'n', 'c', 'document', `let native = false; (${cb[1]})(); return native;`);
+  const card = {}, other = {};
+  const doc = el => { const d = { fullscreenElement: el, exits: 0, exitFullscreen() { this.exits++; return Promise.resolve(); } }; return d; };
+  let d = doc(card);
+  assert.equal(run(3, 3, card, d), true, 'kart hələ açıqdır: brauzerin tam ekranı sayılır');
+  assert.equal(d.exits, 0);
+  d = doc(card);
+  assert.equal(run(-1, 3, card, d), false, 'kart artıq bağlanıb');
+  assert.equal(d.exits, 1, 'brauzerin tam ekranından çıxılır');
+  d = doc(other);
+  assert.equal(run(5, 3, card, d), false, 'başqa kart açılıb');
+  assert.equal(d.exits, 0, 'tam ekranda başqa kartdırsa ona toxunulmur');
+  d = doc(null);
+  assert.equal(run(-1, 3, card, d), false); assert.equal(d.exits, 0, 'tam ekran yoxdursa çıxış çağırılmır');
+});

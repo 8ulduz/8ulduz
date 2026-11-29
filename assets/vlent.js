@@ -330,7 +330,9 @@ export async function mount(sec, S, still = () => false, given = null) {
     c.insertAdjacentHTML("beforeend", `<button type="button" class="vl-fx x" aria-label="Bağla">✕</button><button type="button" class="vl-fx snd" aria-label="Səsi aç və ya bağla">${sound ? "🔊" : "🔇"}</button>`);
     history.pushState({ vlfs: 1 }, "");
     native = false;
-    if (document.fullscreenEnabled && c.requestFullscreen) c.requestFullscreen().then(() => { native = fs === n; }).catch(() => {});
+    // Tam ekran sorğusu gec cavab verir: o vaxta qədər kart bağlanıbsa (✕, geri) brauzerin tam ekranından da çıxılır. Əvvəl closeFs o an
+    // tam ekran elementi görmürdü və kart ✕ düyməsiz, .fs sinifsiz brauzerin tam ekranında qalırdı (audit 2026-11-29).
+    if (document.fullscreenEnabled && c.requestFullscreen) c.requestFullscreen().then(() => { if (fs === n) native = true; else if (document.fullscreenElement === c) document.exitFullscreen().catch(() => {}); }).catch(() => {});
     c.querySelector(".vl-fx.x").focus({ preventScroll: true });
   }
   function closeFs() {
