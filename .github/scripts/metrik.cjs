@@ -15,6 +15,10 @@ const get = async (p, q = {}, tok) => { const u = new URL(root + p); for (const 
     const v = r?.data?.[0]?.values?.[0]?.value ?? r?.data?.[0]?.total_value?.value;
     console.log(`IG ${k}: ${r.error ? "XƏTA " + String(r.error.message).slice(0, 120) : JSON.stringify(v)}`);
   }
+  for (const fld of ["copyright_check_information", "status", "is_comment_enabled", "media_product_type", "boost_eligibility_info"]) {
+    const r = await get(reel.id, { fields: fld }, PT);
+    console.log(`IG sahə ${fld}: ${r.error ? "XƏTA " + String(r.error.message).slice(0, 140) : JSON.stringify(r[fld]).slice(0, 200)}`);
+  }
   const fr = await get(`${env.FB_PAGE_ID}/video_reels`, { fields: "id,created_time", limit: "5" }, PT);
   const fv = fr.data?.[3];
   console.log("FB reel", fv?.created_time);
@@ -22,5 +26,9 @@ const get = async (p, q = {}, tok) => { const u = new URL(root + p); for (const 
     const r = await get(`${fv.id}/video_insights`, { metric: k }, PT);
     const v = r?.data?.[0]?.values?.[0]?.value;
     console.log(`FB ${k}: ${r.error ? "XƏTA " + String(r.error.message).slice(0, 120) : JSON.stringify(v)?.slice(0, 120)}`);
+  }
+  for (const fld of ["status", "copyright_monitoring_status", "copyright_check_status", "is_crossposting_eligible", "permalink_url"]) {
+    const r = await get(fv.id, { fields: fld }, PT);
+    console.log(`FB sahə ${fld}: ${r.error ? "XƏTA " + String(r.error.message).slice(0, 140) : JSON.stringify(r[fld]).slice(0, 200)}`);
   }
 })();
