@@ -22,6 +22,9 @@ test("futbol: a result with a score is recognised (4:2 → 6 goals); kick-off ti
   assert.equal(F.futbolNetice({ ...QARABAG, category: "siyaset" }, ""), null);
   assert.equal(F.futbolNetice({ ...QARABAG, title: "Basketbol: «Sabah» 89:76 qalib gəldi", summary: "" }, ""), null);
   assert.deepEqual(F.futbolNetice({ ...QARABAG, title: "«Sabah» «Kəpəz»lə heç-heçə oynadı", summary: "Premyer Liqa matçı 0:0 bitib." }, ""), { ev: 0, qonaq: 0, n: 0, yazi: "0:0" });
+  assert.deepEqual(F.futbolNetice({ ...QARABAG, title: "“Şamaxı” öz meydanında qələbə qazandı", summary: "Premyer Liqanın XV turunda «Şamaxı» «Qəbələ»ni 2:0 hesabı ilə məğlub edib." }, ""), { ev: 2, qonaq: 0, n: 2, yazi: "2:0" });
+  // İş 46052110688: başlıq nəticə deyil (mübahisə), mətndə hesab olsa da — adi qayda.
+  assert.equal(F.futbolNetice({ ...QARABAG, title: "Rəşad Sadıqovla Vernidub bir-birinə barmaq silkələdi", summary: "«Qarabağ» – «Zirə» matçı 1:0 hesabı ilə başa çatıb, oyundan sonra məşqçilər mübahisə edib." }, ""), null);
 });
 
 test("futbol: goals are merged by the score after each goal, one each; another match of the same team is refused; one clip with exactly n goals (unreadable scoreboard) is the whole match", () => {

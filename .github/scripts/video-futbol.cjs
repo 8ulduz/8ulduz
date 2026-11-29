@@ -31,10 +31,14 @@ function hesabOf(...metnler) {
   }
   return null;
 }
+// Nəticə xəbəri = başlıq nəticədən danışır (hesab və ya nəticə sözü). Ölçü (2026-11-29, iş 46052110688): «Rəşad Sadıqovla Vernidub
+// bir-birinə barmaq silkələdi» — mətndə 1:0 var, amma xəbər mübahisədir, qollar deyil; ona adi qayda (klip başlığın dediyini göstərməli).
+const NETICE_BASLIQ = /qələbə|qalib|məğlub|uduz|heç-heçə|bərabər(?:lik)?\b|xal\b|xalı|xalla|darmadağın|üstün gəl|hesab|bitdi|başa vurdu|əzdi|yendi|yenildi|rövanş/iu;
 function futbolNetice(a, metn = "") {
   if (a?.category !== "idman") return null;
   const t = `${clean(a.title)} ${clean(a.summary)} ${clean(metn)}`;
   if (!FUTBOL.test(t) || BASQA_IDMAN.test(clean(a.title))) return null;
+  if (!NETICE_BASLIQ.test(clean(a.title)) && !hesabOf(a.title)) return null;
   return hesabOf(a.title, a.summary, metn);
 }
 
