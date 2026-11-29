@@ -130,6 +130,9 @@ test("social: state keeps posted ids for 3 days and survives a broken file", () 
   fs.writeFileSync(f, JSON.stringify({ telegram: { a: NOW / 1000 - 3600, b: NOW / 1000 - 4 * 86400 }, _telegram: { chat: -1002, title: "8ULDUZ" } }));
   assert.deepEqual(Object.keys(S.readState(f, NOW).telegram), ["a"]);
   assert.deepEqual(S.readState(f, NOW)._telegram, { chat: -1002, title: "8ULDUZ" }, "tapılmış kanal köhnəlmir");
+  // _igAsked rəqəmdir: itsə Instagram siyahısı saatda bir əvəzinə hər dövrədə soruşulur (2026-11-29).
+  fs.writeFileSync(f, JSON.stringify({ _igAsked: NOW / 1000 - 600, _x: null }));
+  assert.deepEqual(S.readState(f, NOW), { _igAsked: NOW / 1000 - 600 });
   fs.writeFileSync(f, "{bad");
   assert.deepEqual(S.readState(f, NOW), {});
 });

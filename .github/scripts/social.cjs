@@ -394,8 +394,10 @@ function readState(file, now) {
   try { s = JSON.parse(fs.readFileSync(file, "utf8")) || {}; } catch {}
   const out = {};
   for (const [net, ids] of Object.entries(s)) {
+    // Şəbəkənin parametrləri (məs. tapılmış Telegram kanalı, _igAsked saniyəsi) rəqəm də ola bilər. Əvvəl rəqəm atılırdı və
+    // Instagram siyahısı «saatda bir» əvəzinə hər dövrədə soruşulurdu (2026-11-29 auditi).
+    if (net.startsWith("_")) { if (ids != null) out[net] = ids; continue; }
     if (!ids || typeof ids !== "object") continue;
-    if (net.startsWith("_")) { out[net] = ids; continue; } // şəbəkənin parametrləri (məs. tapılmış Telegram kanalı)
     out[net] = Object.fromEntries(Object.entries(ids).filter(([, t]) => now / 1000 - t < KEEP_S));
   }
   return out;

@@ -76,6 +76,8 @@ jobs:
           # Instagram şəkilli postları arası, dəqiqə (boş — 120; docs/sosial-video.md «Rəqib təhlili»). Facebook-un arası ayrıdır (18).
           IG_MIN_GAP_MIN: ${{ vars.IG_MIN_GAP_MIN }}
           SOCIAL_PER_RUN: ${{ vars.SOCIAL_PER_RUN }}
+          # Instagram-ı söndürmək: Variables INSTAGRAM=0 (docs/sosial-paylasma.md «Instagram»). 2026-11-29-a qədər bu sətir yox idi, açar işləmirdi.
+          INSTAGRAM: ${{ vars.INSTAGRAM }}
           # Telegram seyrək (2026-11-29, docs/sosial-paylasma.md): boş — gündə 10 xəbər, 8 mənbə, 80 dəq ara, Bakı 8-23. İcmal sayılmır.
           TELEGRAM_DAILY_MAX: ${{ vars.TELEGRAM_DAILY_MAX }}
           TELEGRAM_MIN_SOURCES: ${{ vars.TELEGRAM_MIN_SOURCES }}
