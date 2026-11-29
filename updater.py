@@ -1542,6 +1542,14 @@ SLOW_ONLY_FEEDS = {f[0] for f in AZ_FEEDS if ".gov.az/" in f[1]} | {"Mia.az", "N
 
 LATE_FEEDS = set()  # bu dövrədə cavab verməyən, köhnə nəticəsi işlədilən lentlər: statusda uğurlu sayılmır
 
+def live_sources(rows):
+    """Bu sürətli dövrədə həqiqətən oxunmuş lentlərin sayı (kod auditi 2026-11-29). Yalnız yavaş dövrədə oxunan lentlər
+    (SLOW_ONLY_FEEDS) sürətli dövrədə həmişə yaddaşdakı nəticə ilə «xətasız, count>0» gəlir, rəsmi səhifələr də oxunmayanda yaddaşdan
+    götürülür: runner-in şəbəkəsi tam kəsiləndə də dövrə «uğurlu» yazılırdı — status.json-da checkedAt hər dəqiqə təzələnir, sayt təzə
+    vaxt göstərir, nəzarətçinin «uğurlu yoxlama yoxdur» xəbərdarlığı (watchdog.yml) heç vaxt işləmirdi. Mənbə sayı (successfulSources)
+    dəyişmir; dəyişən yalnız dövrənin «ok» işarəsidir."""
+    return sum(1 for row in rows if not row.get("error") and row.get("count", 0) > 0 and row.get("name") not in SLOW_ONLY_FEEDS)
+
 def collect_fast():
     """(results, official items, official errors). Heç bir lent dövrəni FAST_BUDGET_S-dən çox saxlamır."""
     cache = _read_json(FEED_CACHE, {})
@@ -8164,6 +8172,7 @@ def main(fast=False):
             except Exception as e:
                 errors.append(f"{source} (element): {type(e).__name__}")
     errors.extend(off_errors)
+    live = live_sources(source_rows) if fast else None   # rəsmi səhifələrin sətirləri əlavə olunmazdan əvvəl: yalnız lentlər
     source_rows.extend(official_source_rows(off_items, off_errors))
     for source, dlang, hint, force, it in off_items:
         try:
@@ -8265,7 +8274,8 @@ def main(fast=False):
     stats["articles"], stats["policyDropped"] = len(articles), dropped
     save_sources(source_rows)
     successful = sum(1 for row in source_rows if not row.get("error") and row.get("count", 0) > 0)
-    result = {"ok": successful > 0 and bool(articles), "successful": successful, "total": len(source_rows), "stats": stats}
+    # Sürətli dövrədə «uğur» bu dövrədə həqiqətən oxunmuş lentdir (live_sources): yalnız yaddaşdakı nəticələrlə dövrə uğurlu sayılmır.
+    result = {"ok": (successful if live is None else live) > 0 and bool(articles), "successful": successful, "total": len(source_rows), "stats": stats}
     if not successful:
         print("Heç bir xəbər mənbəyi işləmədi — əvvəlki xəbər lenti saxlanıldı")
         return result
