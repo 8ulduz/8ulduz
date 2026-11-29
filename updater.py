@@ -917,15 +917,30 @@ _WORD_GUARD = {"dava": r"(?!m)", "kəşf": r"(?!iyyat)", "dəri": r"(?!n)", "kil
                # xəbəri İdmana düşmüşdü (sahib 2026-11-27: «idman bölməsi pis vəziyyətə düşüb»)
                "yığma": r"(?![qğ])"}
 
+class _Word:
+    """Bir açar sözün axtarışı: söz başlanğıcı + sözün özü (hərfi) + sonluq qaydası.
+    Sürət (qırmızı xətt 1 və 3; kod auditi 2026-11-29): ifadə «(?<!\\w)» ilə başladığı üçün Python onu mətnin hər mövqeyində
+    sınayır, bölmə təsnifatı isə hər xəbər üçün yüzlərlə sözü belə axtarırdı — sürətli dövrənin ən bahalı addımı (items 4,5–6,5 s;
+    1560 sətirin təsnifatı və süzgəci yerli ölçüdə 30,7 s). İfadə yalnız sözün özü mətndə alt-sətir kimi varsa uyğun gələ bilər
+    (bayraq yoxdur, söz ifadədə hərfi yazılıb), ona görə əvvəl o yoxlanır (C sürətində axtarış): eyni ölçü 3,95 s, nəticə eynidir."""
+    __slots__ = ("lit", "rx")
+
+    def __init__(self, lit, tail=""):
+        self.lit, self.rx = lit, re.compile(r"(?<!\w)" + re.escape(lit) + tail)
+
+    def search(self, blob):
+        return self.rx.search(blob) if self.lit in blob else None
+
+
 def _rx(w):
     """Söz başlanğıcına bağlı axtarış (sonu sərbəst: şəkilçilər üçün)."""
     r = _RX.get(w)
     if r is None and w in PLACE_WORDS:
-        r = _RX[w] = re.compile(r"(?<!\w)" + re.escape(norm_az(w)) + _PLACE_SUF)
+        r = _RX[w] = _Word(norm_az(w), _PLACE_SUF)
     if r is None:
         # ABŞ sözünü Abşeron kimi yer adları ilə qarışdırma.
         suffix = r"(?=$|[^\w]|[-’'])" if w in ("abş", "abd") else r"(?!et|ет)" if w in ("bank", "банк") else _WORD_GUARD.get(w, "")
-        r = _RX[w] = re.compile(r"(?<!\w)" + re.escape(norm_az(w)) + suffix)
+        r = _RX[w] = _Word(norm_az(w), suffix)
     return r
 
 def has_any(blob, words):
