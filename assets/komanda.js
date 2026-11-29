@@ -77,7 +77,7 @@ export const kickPassed = (g, now = Date.now()) => !!g.date && new Date(g.date).
 export function splitGames(games, now = Date.now()) {
   const sorted = [...games].sort(byKick);
   const played = sorted.filter(g => g.played);
-  const next = sorted.filter(g => !g.played && g.state !== "off" && !kickPassed(g, now));
+  const next = sorted.filter(g => !g.played && g.state !== "off" && !kickPassed(g, g.day ? now : now - 108e5)); // gedən oyun 3 saat qalır
   return { played, next };
 }
 export function rowOf(doc, slug) {
@@ -109,13 +109,13 @@ export function nameRx(names) {
 // Fayllar S.tmFiles-dadır: prefetch və səhifə eyni nüsxəni görür.
 function fileOf(S, path) {
   const files = S.tmFiles ||= new Map(), dp = S.tmDeps;
-  let f = files.get(path);
+  let f = files.get(path) || S.oyun?.peek?.(path);
   if (!f || Date.now() - f.at > FILE_TTL) {
     f = { at: Date.now(), doc: f?.doc || null, failed: false };
     files.set(path, f);
     const mine = f;
     dp.requestJSON(dp.freshUrl(path), {}, 12000).then(({ d: doc }) => { mine.doc = doc; })
-      .catch(() => { mine.failed = true; mine.at = Date.now() - FILE_TTL + FAIL_WAIT; })
+      .catch(() => { mine.failed = true; mine.at = Date.now() - FILE_TTL + FAIL_WAIT; setTimeout(dp.requestRender, FAIL_WAIT + 99)?.unref?.(); })
       .finally(() => dp.requestRender(false));
   }
   return f;
@@ -142,12 +142,12 @@ export function mountTeam(d) {
   const clubList = doc => `<ul class="tm-clubs">${Object.keys(doc.teams || {}).sort((a, b) => doc.teams[a].name.localeCompare(doc.teams[b].name, "az")).map(slug => `<li><a href="${href(doc.id, slug)}">${logo(doc.teams[slug].logo, 24, doc.teams[slug].name)}<span>${esc(doc.teams[slug].name)}</span></a></li>`).join("")}</ul>`;
 
   function gameCard(g, doc, slug) {
-    const side = (who, score) => { const t = doc.teams[who] || {}; return `<span class="tm-side${who === slug ? " me" : ""}">${logo(t.logo, 20, t.short || t.name)}<span class="nm">${esc(t.short || t.name || who)}</span>${g.played ? `<b>${esc(score)}</b>` : ""}</span>`; };
+    const side = (who, score) => { const t = doc.teams[who] || {}; return `<span class="tm-side${who === slug ? " me" : ""}">${logo(t.logo, 20, t.short || t.name)}<span class="nm">${esc(t.short || t.name || who)}</span>${score != null ? `<b>${esc(score)}</b>` : ""}</span>`; };
     const res = resultOf(g, slug), other = g.home === slug ? g.away : g.home;
-    const state = g.played ? (g.pen ? `Pen. ${esc(g.pen)}` : "Bitib") : g.state === "live" ? "Oyun gedir" : g.state === "off" ? "Təxirə salınıb" : kickPassed(g) ? "Nəticə gözlənilir" : "";
+    const state = g.played ? (g.pen ? `Pen. ${esc(g.pen)}` : "Bitib") : g.state === "live" || /live|ht/.test(g.live?.s) ? "Oyun gedir" : g.state === "off" ? "Təxirə salınıb" : kickPassed(g) ? "Nəticə gözlənilir" : "";
     return `<a class="tm-game" href="${href(doc.id, other)}" title="${esc(g.stadium || "")}">
       <span class="tm-comp">${esc(doc.name)}${g.round ? ` · ${esc(/^\d+$/.test(g.round) ? `${ordinal(g.round)} tur` : g.round)}` : ""}</span>
-      ${side(g.home, g.hs)}${side(g.away, g.as)}
+      ${side(g.home, g.played ? g.hs : g.live?.hs)}${side(g.away, g.played ? g.as : g.live?.as)}
       <span class="tm-when"><time datetime="${esc(g.date || "")}">${g.date ? esc(g.day ? shortDT(g.date).split(",")[0] : shortDT(g.date)) : "Vaxtı elan olunmayıb"}</time>${state ? `<em>${state}</em>` : ""}${res ? `<i class="tm-r ${res}">${res === "w" ? "Q" : res === "d" ? "H" : "M"}</i>` : ""}</span></a>`;
   }
   function fullList(rows, slug) {
@@ -255,7 +255,8 @@ export function mountTeam(d) {
 
   function view(r) {
     const index = file(`${DIR}index.json`);
-    if (!index.doc) return index.failed ? message("Komanda məlumatı açılmadı", "İnternet bağlantınızı yoxlayın. Səhifə özü yenidən cəhd edəcək.", home) : `<div class="tm-wait"><div class="skel" style="height:96px"></div><div class="skel" style="height:220px"></div></div>`;
+    const wait = f => f.failed ? message("Komanda məlumatı açılmadı", "İnternet bağlantınızı yoxlayın. Səhifə özü yenidən cəhd edəcək.", home) : `<div class="tm-wait"><div class="skel" style="height:96px"></div><div class="skel" style="height:220px"></div></div>`;
+    if (!index.doc) return wait(index);
     if (r.liga === MILLI) {
       const nat = (index.doc.leagues || []).filter(l => l.nat);
       if (!r.team || !NAT[r.team]?.[0] &&!nat.some(l => l.teams?.includes(r.team))) {
@@ -278,7 +279,7 @@ export function mountTeam(d) {
     const current = league.ready[0].key;
     const key = league.ready.some(s => s.key === r.season) ? r.season : current;
     const main = file(leaguePath(league, key));
-    if (!main.doc) return main.failed ? message("Komanda məlumatı açılmadı", "İnternet bağlantınızı yoxlayın. Səhifə özü yenidən cəhd edəcək.", home) : `<div class="tm-wait"><div class="skel" style="height:96px"></div><div class="skel" style="height:220px"></div></div>`;
+    if (!main.doc) return wait(main);
     const O = oyun(), doc = O ? O.use(main.doc, requestRender) : main.doc, seasonKey = key === current ? "" : key;
     const checked = index.doc.checked?.[league.id];
     const when = doc.asof ? asof(doc.asof) : "";

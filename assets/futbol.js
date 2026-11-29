@@ -7,6 +7,23 @@
 // varsa dəqiqədə bir yenidən oxunur. Açar yoxdursa fayl yoxdur, blok çıxmır.
 const LIVE_URL = "https://raw.githubusercontent.com/8ulduz/8ulduz/live/m/";
 let live = null, liveAt = 0, liveBusy = false, pickWired = false;
+// «Bu gün» bloku yerində yenilənir (audit 2026-11-29). Əvvəl canlı fayl yalnız blok ÇƏKİLƏNDƏ soruşulurdu (liveTick) və gələn hesab bütöv
+// səhifə çəkilişinə (requestRender) düşürdü; oxucu bloka baxarkən (panel ana səhifənin sonundadır) çəkiliş təxirdədir — hesab donurdu.
+// İndi blok sənəddə ikən sayğac faylı özü soruşur (canlı oyun varsa dəqiqədə, yoxsa 5 dəqiqədə bir) və yalnız bloku əvəz edir.
+let poll = null, draw = null, tr = null, timer = 0;
+const BUGUN = "#view [data-bugun]";
+function apply() {
+  const el = globalThis.document?.querySelector?.(BUGUN);
+  if (!el || !draw) return false;
+  const t = document.createElement("template");
+  t.innerHTML = draw() || "<div data-bugun></div>"; tr?.(t.content);
+  el.replaceWith(t.content);
+  return true;
+}
+function watch() {
+  if (timer || !globalThis.document?.querySelector) return;
+  timer = setInterval(() => { if (document.querySelector(BUGUN)) poll?.(); else { clearInterval(timer); timer = 0; } }, 30e3);
+}
 async function liveGet(url, opt) {
   try { const r = await fetch(url, opt); if (r.ok) { const d = await r.json(); if (Array.isArray(d?.matches)) return d; } } catch {}
   return null;
@@ -19,7 +36,7 @@ async function liveLoad(rerender) {
   for (const m of [slot, slot - 1]) if (!d) d = await liveGet(`${LIVE_URL}${m}/canli.json`, { cache: "no-store", mode: "cors", credentials: "omit" });
   d ||= await liveGet(`${new URL("../data/canli.json", import.meta.url).href}?t=${Math.floor(Date.now() / 6e4)}`);
   liveBusy = false;
-  if (d && JSON.stringify(d.matches) !== JSON.stringify(live?.matches)) { live = d; rerender?.(false); }
+  if (d && JSON.stringify(d.matches) !== JSON.stringify(live?.matches)) { live = d; if (!apply()) rerender?.(false); } // blok ekrandadırsa yerində, yoxdursa adi çəkiliş
 }
 export function view(h, list) {
   const { S, MONTHS, esc, sized, decode, lc, byDate, teamHref, safeHref, clubAz, ordTur, shortDT, OUT, txt, fbLeagues, FL, LIQA, teamSlug } = h;   // bayraqlar və liqa adları app.js-dədir (menyu modulsuz da eyni görünür)
@@ -108,8 +125,9 @@ export function view(h, list) {
   function liveBlock() {
     const on = liveTick(), today = bakuDay(Date.now());
     const rows = (live?.matches || []).filter(m => bakuDay(m.t) === today).slice(0, 14);
+    poll = liveTick; draw = liveBlock; tr = S.tr; watch();
     if (!rows.length) return "";
-    return `<section class="foot"><div class="sec-h"><h2>Bu gün</h2><span class="cnt">${on ? "canlı hesab" : "oyunlar və nəticələr"}</span><a class="more" href="https://www.football-data.org/" target="_blank" rel="noopener noreferrer" title="football-data.org, OpenLigaDB, API-Football">Mənbə ↗</a></div><ul style="list-style:none;margin:0;padding:0;font-size:14px">${rows.map(li).join("")}</ul></section>`;
+    return `<section class="foot" data-bugun><div class="sec-h"><h2>Bu gün</h2><span class="cnt">${on ? "canlı hesab" : "oyunlar və nəticələr"}</span><a class="more" href="https://www.football-data.org/" target="_blank" rel="noopener noreferrer" title="football-data.org, OpenLigaDB, API-Football">Mənbə ↗</a></div><ul style="list-style:none;margin:0;padding:0;font-size:14px">${rows.map(li).join("")}</ul></section>`;
   }
   // Liqa seçimi (sahib 2026-11-19: «liqaların adları səliqəli … ölkənin adı qalın, liqa adı nazik, ölkə bayrağı»; 2026-11-20:
   // «liqaların adları olan yeri nizamlamaq»): 27 liqa telefonda bir uzun sürüşən sətirdə idi, 1,5-i görünürdü. İndi seçilmiş liqa bir
@@ -134,5 +152,7 @@ export function view(h, list) {
       .map(g => `<div class="fbp-row"><b>${FL[g.fl] || ""}${esc(g.country)}</b><span>${g.items.join("")}</span></div>`).join("");
     return `<style>.fbp{margin:0 0 10px}.fbp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;border:1px solid var(--border);border-radius:12px;font-size:15px}.fbp>summary::-webkit-details-marker{display:none}.fbp>summary small{color:var(--muted);white-space:nowrap}.fbp[open]>summary small i{display:inline-block;transform:rotate(180deg)}.fbp-list{margin-top:6px;border:1px solid var(--border);border-radius:12px;padding:2px 12px}.fbp-row{display:grid;grid-template-columns:minmax(118px,max-content) 1fr;gap:6px 10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)}.fbp-row:last-child{border:0}.fbp-row>b{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px}.fbp-row>span{display:flex;flex-wrap:wrap;gap:6px}.fbp-row .pill{font-weight:400;font-size:13px;padding:4px 11px}@media(max-width:420px){.fbp-row{grid-template-columns:104px 1fr}.fbp-row>b{font-size:13px;line-height:1.2}}</style><details class="fbp"${S.fbPick ? " open" : ""}><summary>${leagueLabel(fb)}<small>${all.length} liqa <i>▾</i></small></summary><div class="fbp-list">${rows}</div></details>`;
   }
-  return liveBlock() + footballBlock(list);
+  // Bu gün oyun yoxdursa (və ya fayl hələ gəlməyib) boş yer tutucu: fayl gələndə blok onun yerinə qoyulur. Cədvəl də yoxdursa blok bütöv gizlidir.
+  const lv = liveBlock(), fb = footballBlock(list);
+  return (lv || (fb ? "<div data-bugun></div>" : "")) + fb;
 }
