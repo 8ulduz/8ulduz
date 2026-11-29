@@ -63,7 +63,7 @@ const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQ
 // kilid ekranında fasilə/növbəti (Media Session).
 export function createPlayer({ list, decode = s => s, onState = () => {}, synth = globalThis.speechSynthesis, Utterance = globalThis.SpeechSynthesisUtterance,
   nav = globalThis.navigator, fetchFn = globalThis.fetch, AudioCtor = globalThis.Audio, worker = globalThis.SITE_CONFIG?.sesWorker, server = globalThis.SITE_CONFIG?.sesServer }) {
-  let cur = null, parts = [], i = 0, gen = 0, choice = null, playing = false, mode = "", aud = null;
+  let cur = null, last = null, parts = [], i = 0, gen = 0, choice = null, playing = false, mode = "", aud = null;
   const files = new Map();  // id -> Promise<blob url | "">
   const emit = msg => onState({ id: cur?.id, playing, msg });
   const voices = () => new Promise(res => {
@@ -145,9 +145,14 @@ export function createPlayer({ list, decode = s => s, onState = () => {}, synth 
       aud.onended = () => { if (mine()) stop(); };   // xəbər bitdi: dayanır, növbətiyə keçmir
       aud.onerror = () => {
         if (!mine()) return;
-        voices().then(vs => {
+        // Səs elementi xətanın səbəbini demir. İlk xətada server bir dəfə soruşulur: 503 = səs hazırlanır (gözlənilir), 200 = artıq hazırdır
+        // (dərhal yenidən), qalan hər şey (internet yoxdur, server çatmır, 4xx/5xx) = gözləmədən hazır fayl və ya cihazın səsi. Əvvəl hər
+        // xəta 4 dəqiqəlik «Səs hazırlanır…» dövrəsinə girirdi (audit 2026-11-29). Sonrakı cəhdlərdə soruşulmur: gözləmə artıq 503-dəndir.
+        const state = tries > 0 || !fetchFn ? Promise.resolve(503) : fetchFn(src, { signal: AbortSignal.timeout(4000) }).then(r => { r.body?.cancel?.().catch?.(() => {}); return r.status; }, () => 0);
+        Promise.all([voices(), state]).then(([vs, st]) => {
           if (id !== gen) return;
-          if (pickVoice(vs)?.az || tries >= 24) play(a, -1);
+          if (st === 200) play(a, tries + 1);
+          else if (st !== 503 || pickVoice(vs)?.az || tries >= 24) play(a, -1);
           else { emit(WAIT); setTimeout(() => { if (id === gen) play(a, tries + 1); }, 1e4); }
         });
       };
@@ -183,11 +188,11 @@ export function createPlayer({ list, decode = s => s, onState = () => {}, synth 
     emit();
   }
   function next() {
-    const b = after(cur);
+    const b = after(cur || last);   // xəbər bitəndən sonra (cur boşdur) «növbəti» siyahının başına qayıtmır: son oxunandan davam
     if (b) play(b); else stop();
   }
   function stop() {
-    halt(); aud?.pause?.(); playing = false; emit(); cur = null;
+    halt(); aud?.pause?.(); playing = false; emit(); last = cur || last; cur = null;
     for (const p of files.values()) p.then(u => u && URL.revokeObjectURL(u));
     files.clear();
   }
