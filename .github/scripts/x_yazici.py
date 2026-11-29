@@ -511,6 +511,7 @@ def pick_reels(cands, n):
     if ids is None:
         told = f" (cavab oxunmadı: {len(text)} simvol, sonu {' '.join(text[-80:].split())!r})" if text else ""
         print(f"Qısa video: Gemini seçmədi{told} — Gemini-siz: ən çox baxılanlar, izahsız", flush=True)
+        cands = [c for c in cands if not xm.ai_hesab(c["handle"])]   # süni intellekt kuratorları yalnız Gemini ilə (oz_x.AI_HESABLAR)
         for c in cands:
             REEL_META[c["id"]] = {"sinif": guess(c)}
         return [c["id"] for c in cands][:n]

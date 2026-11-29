@@ -596,6 +596,17 @@ USTA_PAY = 0.4
 USTA_HESABLAR = {"TamirveTadilat", "HowThingsWork_", "ThisOldHouse", "Brand_Anuj", "pratikdunya", "muhendisIiktr"}
 _USTA = {h.lower() for h in USTA_HESABLAR}
 
+# Süni intellekt kuratorları (koordinator, 2026-11-29; sahibin «yalnız real video» qaydası): siyahıda qalır, amma videosu yalnız Gemini
+# seçib izah yazanda götürülür (x_yazici.SAXTA təlimatı süni klipi seçmir). Gemini-siz yolda (ən çox baxılanlar, izahsız) ötürülür —
+# yoxlamada (2026-11-29) bu tip hesabların son 11 video postu qaydalı süzgəcdən keçirdi, aralarında reklam və süni qısa film var idi.
+AI_HESABLAR = {"minchoi", "ai_for_success", "MattVidPro", "dr_cintas"}
+_AI = {h.lower() for h in AI_HESABLAR}
+
+
+def ai_hesab(handle):
+    """Hesab süni intellekt kuratorudurmu (AI_HESABLAR): videosu yalnız Gemini-nin seçimi və izahı ilə."""
+    return str(handle or "").lower() in _AI
+
 
 def sinif(row):
     """Videonun sinfi: «u» (usta işi) və ya «h» (hadisə). Sətirdəki «sinif», yoxdursa hesabın əsas sinfi."""
@@ -840,6 +851,8 @@ def reel_check(row):
     m = _POST.fullmatch(str(row.get("post") or ""))
     if not m or m.group(1).lower() != handle.lower() or m.group(2) != ident:
         return "post ünvanı https://x.com/<hesab>/status/<id> olmalıdır"
+    if handle.lower() in _AI and not row.get("c"):
+        return "süni intellekt hesabı: Gemini yoxlaması və izahı yoxdur (Gemini-siz yol)"
     if not _url_ok(row.get("video"), "video.twimg.com", ".mp4"):
         return "video ünvanı video.twimg.com-da mp4 olmalıdır"
     if not _url_ok(row.get("poster"), "pbs.twimg.com"):
