@@ -666,6 +666,22 @@ const SECIM_MAX = 6, KLIP_MIN = 2;
 // (hava) aid deyil. Əl ilə seçilən xəbər (VIDEO_XEBER) operatorun seçimidir — ona da aid deyil.
 const REAL_YOX = "hadisənin real videosu yoxdur — şəkil, kart və bank klipindən video hazırlanmır";
 const realKadr = (env = process.env, only = "") => !only && env.VIDEO_REAL !== "0";
+// Son bağlı qapı — real kadr (koordinator, 2026-11-30; iş 46302890178): hazır videonun özü yoxlanır, hansı yoldan gəlməsindən asılı
+// olmayaraq (xəbər, kanal, X, dünya, hesab, qaynar; əl ilə seçilən də). Videoda hadisənin real klipi olmalıdır: video.json-da montajın
+// faktiki nəticəsi — mənbənin videosu oxunub montaja girib (menbeVideo), şəkil slaydı və ya xəbər kartı deyil. Kanal videosunun Telegram
+// faylı 204×360 idi (montajın həddi 240 px): montaj klipi atdı, video xəbər kartı ilə hazırlandı və Instagram-a getdi. Yalnız xidmət
+// videoları (hava, tıxac, valyuta — xidmetXeberi), söndürülmüş «Maraqlı» rubrikası və PR nümunəsi real kadrsız ola bilər; VIDEO_REAL=0 köhnə
+// pillələri qaytarır. Keçməsə video heç bir şəbəkəyə getmir, namizəd ötürülənlərə yazılır (Saxlanan namizəd).
+function realQapi(x, meta, env = process.env) {
+  if (env.VIDEO_REAL === "0") return { ok: true, sebeb: "VIDEO_REAL=0 — köhnə pillələr açıqdır" };
+  if (x?.numune) return { ok: true, sebeb: "PR nümunəsi" };
+  if (x?.tur === "hava") return { ok: true, sebeb: "xidmət videosu (hava)" };
+  if (x?.xidmet) return { ok: true, sebeb: "xidmət videosu" };
+  if (x?.tur === "maraqli" || x?.kind === "maraqli") return { ok: true, sebeb: "«Maraqlı» rubrikası (hadisə videosu deyil)" };
+  if (meta?.menbeVideo === true && Number(meta.klip) >= 1 && !meta.sekil) return { ok: true, sebeb: `real klip — ${meta.goruntu || x?.source || "mənbə"}${meta.klipDur ? `, ${meta.klipDur} s` : ""}` };
+  const rejim = !meta ? "video.json oxunmadı" : meta.sekil ? `xəbərin ${meta.sekil} şəkli` : Number(meta.klip) >= 1 ? `${meta.klip} klip, mənbənin videosu deyil (${meta.goruntu || "?"})` : "xəbər kartı (görüntüsüz)";
+  return { ok: false, sebeb: `videoda hadisənin real kadrı yoxdur — ${rejim}` };
+}
 // Xidmət xəbəri (sahib, 2026-11-29: real kadrı olmayan hava, tıxac, valyuta videoları «Qalsın»): hava proqnozu/xəbərdarlığı, tıxac, valyuta
 // məzənnəsi əvvəlki kimi şəkil və ya kartla da gedir (profil lent.xidmet). Hadisənin özü (fırtına evləri dağıdıb) xidmət deyil.
 const xidmetXeberi = (a, D = dil()) => !!(D.re.xidmet && D.re.xidmet.test(S.clean(a?.title)));
@@ -778,7 +794,7 @@ function networks(env = process.env) {
 // 6,1 s); (2) təmizləmə planı ilə çəkilmiş 3 kadrda yad örtük qalıbsa (VO.onYoxla) — son qapı videonu sonra saxlayırdı (yük maşını, iş
 // 46274809532). Hər ikisində seçim növbəti namizədə keçir. Yoxlama alınmasa davam edir: son qapı sığortadır. Söndürmək: VIDEO_ON_YOXLA=0.
 const ORTUK_CEHD = 2, KLIP_MIN_S = VX.MIN_S + 0.3;
-async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX.menbeKlip, onFn = VO.onYoxla } = {}) {
+async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX.menbeKlip, onFn = VO.onYoxla, xetaFn = VX.menbeKlipXeta } = {}) {
   const env = args.env || process.env;
   for (let i = 0; i <= ORTUK_CEHD; i++) {
     const snap = JSON.parse(JSON.stringify(args.state));
@@ -787,6 +803,9 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     if (!x || !file || !fs.existsSync(file)) return x;
     const olcu = olcuFn(file);
     let redd = olcu && olcu.dur < KLIP_MIN_S ? `klip ${Math.round(olcu.dur * 10) / 10} s — videonun ən azı ${VX.MIN_S} s-i olmalıdır, klip təkrarlanmır` : "";
+    // Montaj bu klipi işləməyəcək (oxunmur, 240 px-dən kiçik, 4 s-dən qısa — menbeKlip): video real kadrsız qalardı (iş 46302890178,
+    // Telegram faylı 204×360 — xəbər kartı ilə Instagram-a getdi). Montajdan əvvəl rədd, eyni dövrədə növbəti namizəd. Xidmət videosu deyil.
+    if (!redd && !olcu && !x.xidmet && x.tur !== "hava" && env.VIDEO_REAL !== "0") redd = `mənbə videosu montajda işlənmir — ${xetaFn(file) || "oxunmadı"}; real kadrsız video hazırlanmır`;
     if (!redd && env.VIDEO_ORTUK !== "0") {
       const r = await tapFn(file, { env, log });
       const gem = r.gemXeta ? ` — Gemini tapmadı (${r.gemXeta}), yalnız statik tapma; montajdan əvvəlki yoxlama və son qapı yoxlayacaq` : "";
@@ -1162,7 +1181,7 @@ async function main() {
   if (cmd === "numune") {
     const x = JSON.parse(fs.readFileSync(a1, "utf8"));
     fs.mkdirSync(a2, { recursive: true });
-    fs.writeFileSync(path.join(a2, "xeber.json"), JSON.stringify({ ...x, text: x.text || x.summary, link: S.shareUrl(x) }, null, 1));
+    fs.writeFileSync(path.join(a2, "xeber.json"), JSON.stringify({ ...x, text: x.text || x.summary, link: S.shareUrl(x), numune: true }, null, 1));
     output("hazir", "1");
     return;
   }
@@ -1196,6 +1215,17 @@ async function main() {
     writeState(stateFile, state);
     return;
   }
+  if (cmd === "real") {
+    let x = null, m = null;
+    try { x = JSON.parse(fs.readFileSync(path.join(a1, "xeber.json"), "utf8")); } catch {}
+    try { m = JSON.parse(fs.readFileSync(path.join(a1, "video.json"), "utf8")); } catch {}
+    const r = realQapi(x, m);
+    output("ok", r.ok ? "1" : "0");
+    if (r.ok) { console.log(`video: real kadr — keçdi (${r.sebeb})`); return; }
+    console.log(`::error::video: real kadr — ${r.sebeb}; video heç bir şəbəkəyə getmir — ${S.clean(x?.title || "")}`);
+    process.exitCode = 1;
+    return;
+  }
   if (cmd === "saxla") {
     // Son qapıda saxlanan video (dil və oxunuş qapısı, yad örtük, texniki yoxlama): namizəd ötürülənlərə yazılır. Yoxsa növbəti dövrədə
     // yenə o seçilir, yenə saxlanır və növbəni tutur (2026-11-29: eyni dünya videosu 14:48, 15:08 və 15:17 işlərində dalbadal seçildi,
@@ -1219,5 +1249,5 @@ async function main() {
 }
 
 module.exports = { saxlananNamized, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
-  maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec };
+  maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });

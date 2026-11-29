@@ -718,7 +718,11 @@ Sahib: «Videolarımızda yalnız hadisənin real videosu olsun!!!!» Xəbər (h
 - Jurnalda: «hadisənin real videosu yoxdur».
 - X, dünya və kanal videoları onsuz da real kadrdır, dəyişməyib.
 - Xidmət videoları qaydaya aid deyil (sahib, 2026-11-29: real kadrı olmayan hava, tıxac, valyuta videoları «Qalsın»). Bunlar hava videosu (`video-hava.cjs`) və başlığı hava proqnozu/xəbərdarlığı, tıxac və ya məzənnə olan xəbərlərdir (profil `lent.xidmet`, `sosial-video.cjs` `xidmetXeberi`). Belə xəbər əvvəlki kimi şəkil və ya kartla da gedir. Hadisənin özü (məsələn, «güclü külək evləri dağıdıb») xidmət sayılmır. Yoxlama: 7 günün arxivindəki 19 824 başlıqdan 275-i xidmət sayılır; bir neçə iqtisadi «valyuta» xəbəri də bura düşür.
-- Əl ilə seçilən xəbər (`VIDEO_XEBER`) də aid deyil.
+- Əl ilə seçilən xəbər (`VIDEO_XEBER`) seçimdə aid deyil, amma son qapıdan (aşağıda) o da keçir.
+- **Son bağlı qapı — real kadr** (koordinator, 2026-11-30). 19:47 UTC-də kanal videosu xəbər kartı ilə Instagram-a getdi (iş 46302890178). Səbəb: Telegram faylı 204×360 idi, montajın həddi 240 px-dir. Montaj klipi atdı və köhnə ehtiyat pilləsinə (şəkil/kart) düşdü, `yalnizReal` isə yalnız xəbər yolunda qoyulurdu. İndi qayda üç yerdədir:
+  1. **Seçim** (`ortukluSec`). Montajın işləməyəcəyi klip (oxunmur, 240 px-dən kiçik, 4 s-dən qısa — `VX.menbeKlipXeta` səbəbi yazır) montajdan əvvəl rədd olunur. Eyni dövrədə növbəti namizəd seçilir.
+  2. **Montaj** (`video-xeber.cjs` `render`). Mənbə videosu gəlibsə və ya video real kadr növüdürsə (kanal, X, dünya, hesab), klip işlənməyəndə şəkil/kart pilləsi yoxdur: video hazırlanmır.
+  3. **Son qapı** (`sosial-video.yml` «Real kadr (bağlı qapı)», `sosial-video.cjs realQapi`). Hansı yoldan gəlməsindən asılı olmayaraq hazır videonun `video.json`-u yoxlanır: mənbənin klipi montaja girməlidir (`menbeVideo`, ≥ 1 klip, şəkil slaydı deyil). Keçməsə video heç bir şəbəkəyə getmir (FB, IG, TikTok, YouTube, veb), namizəd ötürülənlərə yazılır. Yalnız hava, xidmət xəbəri, «Maraqlı» rubrikası və PR nümunəsi real kadrsız gedir. Jurnal: «video: real kadr — keçdi (real klip — …)» və ya «video: real kadr — videoda hadisənin real kadrı yoxdur — …».
 - Ölçü (22.11–29.11, 142 video): 26.11-dən sonra 92 hadisə videosunun 55-i real kadr idi, 33-ü bank klipi, 4-ü şəkil. Qaydadan sonra gündə ~20 real kadrlı video qalır (27–28.11 səviyyəsi).
 - Instagram baxış medianı (≥ 24 saatlıq): bank klipi 70, real kadr 131, mənbənin öz videosu 574.
 - Geri açmaq (köhnə ehtiyat pillələri, aşağıdakı 2–4): Variables `VIDEO_REAL=0`.
