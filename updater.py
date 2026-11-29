@@ -2856,6 +2856,21 @@ def write_digest(articles, stories=None, now=None):
     index = read_digest_index()
     have = {e.get("slug") for e in index}
     changed = False
+    # QIRMIZI XƏTT 2 (kod auditi 2026-11-29): buraxılış bir dəfə yazılır və 90 gün qalır. Sahibin sonradan çıxardığı xəbər
+    # (content_policy REMOVED) lentdən, arxivdən və xəbər səhifələrindən silinir, icmalın səhifəsində və index.json-da isə qalırdı.
+    # Səhifə xəbərlərin sətirləri olmadan yenidən qurula bilmir, ona görə belə buraxılış bütöv silinir (nadir hal: çıxarılan xəbər
+    # həm də günün ən çox yazılan 10 xəbərindən olmalıdır). Buraxılışın vaxtı hələ keçməyibsə (DIGEST_LATE_H) aşağıda həmin xəbərsiz
+    # yenidən yazılır: çıxarılan xəbər artıq lentdə yoxdur.
+    gone = removed_ids()
+    for e in [e for e in index if gone & set(e.get("ids") or [])]:
+        for p in (DIGEST_DIR / e["slug"] / "index.html", DIGEST_DIR / e["slug"]):
+            try:
+                p.unlink() if p.is_file() else p.rmdir()
+            except OSError:
+                pass
+        index.remove(e)
+        have.discard(e.get("slug"))
+        changed = True
     for key, hour, label, hours in DIGEST_EDITIONS:
         at = local.replace(hour=hour, minute=0, second=0, microsecond=0)
         slug = f"{at:%Y-%m-%d}-{key}"
