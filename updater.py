@@ -4757,6 +4757,10 @@ def openliga_live(today, now_dt):
             names = [_OPENLIGA_CLUBS.get((m.get(k) or {}).get("teamId"), (str((m.get(k) or {}).get("teamName") or "").strip(),))[0] for k in ("team1", "team2")]
             if not all(_LIVE_NAME.fullmatch(n) for n in names):
                 continue
+            # Başlamasından 3 saat keçmiş, «bitdi» işarəsi olmayan oyun (təxirə salınıb və ya mənbə gecikir) göstərilmir (kod auditi
+            # 2026-11-29): əvvəl belə oyun bütün gün «canlı 0:0» qalırdı.
+            if not m.get("matchIsFinished") and now_dt - when > datetime.timedelta(hours=3):
+                continue
             status = "ft" if m.get("matchIsFinished") else "live" if when <= now_dt else "ns"
             row = {"c": code, "t": when.isoformat(timespec="seconds"), "s": status, "h": names[0], "a": names[1]}
             goals = m.get("goals") or []
@@ -5669,7 +5673,10 @@ def match_live(g, doc, rows):
             h, a = side(g["home"], r["a" if swap else "h"]), side(g["away"], r["h" if swap else "a"])
             if not (h and a and (h + a >= 3 or abs(r["t"] - kick) <= datetime.timedelta(minutes=15))):
                 continue
-            key = (_LIVE_RANK[r["s"]], h + a, not swap)
+            # Əvvəl adın gücü, sonra vəziyyət (kod auditi 2026-11-29). Əvvəl vəziyyət birinci idi: eyni saatda başlayan başqa oyunun
+            # «bəlkə» sətri («Man City – Newcastle United» üçün «Leicester City – Man United»: ortaq «City» və «United») öz sətrindən
+            # irəlidədirsə (bitib, bizimki gedir; gedir, bizimki gecikir) onun hesabı yazılırdı. Güclü uyğunluq varsa zəif sayılmır.
+            key = (h + a >= 3, _LIVE_RANK[r["s"]], h + a, not swap)
             if best is None or key > best[0]:
                 best = (key, r, swap)
     if best is None or best[1]["s"] == "ns":
