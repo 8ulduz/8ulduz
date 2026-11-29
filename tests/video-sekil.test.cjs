@@ -15,7 +15,7 @@ const PAGE = `<html><head><meta property="og:title" content="Bakıda yanğın s�
 <h1>Bakıda yanğın söndürüldü</h1>
 <img data-src="/storage/2026/11/29/qalereya-1.jpg"><img src="https://cdn.publika.az/foto/2.jpg" srcset="https://cdn.publika.az/foto/2-480.jpg 480w, https://cdn.publika.az/foto/2-1200.jpg 1200w">
 <img src="https://scontent.cdninstagram.com/x.jpg"><img src="https://başqa-sayt.az/foto.jpg"><img src="/icons/share.png" width="24" height="24">
-<img src="/banner/reklam-300.jpg"><img src="/storage/emoji.svg">
+<img src="/banner/reklam-300.jpg"><img src="/photo/120x120/2026/11/28/yan.jpg"><img src="/wp/foto-150x150.jpg"><img src="/theme/frontend/new/style/default/img/hediyye.jpg"><img src="/cphoto/670x420/2026/11/29/boyuk.jpg"><img src="/storage/emoji.svg">
 <h1>Köhnə xəbər: başqa hadisə</h1><img src="/storage/kohne.jpg"></body></html>`;
 
 test("şəkil: namizədlər — lentin şəkli, og:image, xəbərin öz qalereyası; loqo, ikon, reklam, sosial şəbəkə və başqa saytın şəkli yox", () => {
@@ -25,6 +25,7 @@ test("şəkil: namizədlər — lentin şəkli, og:image, xəbərin öz qalereya
     "https://publika.az/storage/2026/11/29/og.jpg",
     "https://publika.az/storage/2026/11/29/qalereya-1.jpg",
     "https://cdn.publika.az/foto/2-1200.jpg",                 // srcset-in ən böyüyü
+    "https://publika.az/cphoto/670x420/2026/11/29/boyuk.jpg",  // 670×420 miniatür deyil; 120x120, 150x150 və şablon şəkli yox
   ]);
   assert.equal(VSK.ogSekil('<meta name="twitter:image" content="/t.jpg">', "https://report.az/a"), "https://report.az/t.jpg");
   assert.deepEqual(VSK.linkler({ sourceUrl: "https://report.az/a" }, ""), [], "səhifə və şəkil yoxdur");

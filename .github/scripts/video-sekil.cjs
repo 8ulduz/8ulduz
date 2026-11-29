@@ -27,6 +27,11 @@ const SAY = 4, NAMIZED = 10, MIN_QISA = 400, MIN_UZUN = 600, MAX_BYTES = 12e6, M
 const FAYL = i => `sekil-${i + 1}.jpg`;   // «sekil-*.jpg» montajdan sonra silinir (sosial-video.yml)
 const BEZEK = /(logo|icon|ikon|favicon|avatar|sprite|banner|placeholder|no[-_]?image|default|blank|pixel|spacer|emoji|flag|button|qr[-_]?code|watermark|\.svg|\.gif)(?=[^/]*$)/i;
 
+// Ünvanda kiçik ölçü nişanı (moderator.az «/photo/120x120/», WordPress «-150x150.jpg»): yan sütunun miniatürüdür, xəbərin şəkli deyil
+// (2026-11-29 nümunə işi). Saytın şablon qovluğu (theme, static) bəzək və reklamdır.
+const MINIATUR = /(?:^|[/_-])(\d{2,3})x(\d{2,3})(?=[/._-])/;
+const kicikNisan = u => { const m = u.split("?")[0].match(MINIATUR); return Boolean(m) && Math.max(+m[1], +m[2]) < 400; };
+const SABLON = /\/(?:themes?|static|template|layout|frontend\/[^?]*\/img)\//i;
 const clean = s => String(s ?? "").replace(/\s+/g, " ").trim();
 const abs = (u, base) => { try { return new URL(String(u).replace(/&amp;/g, "&").trim(), base).href; } catch { return ""; } };
 const acik = env => env.VIDEO_SEKIL !== "0";
@@ -58,7 +63,7 @@ function meqaleSekilleri(html, base) {
 // Namizəd ünvanlar sırası ilə: lentin şəkli, og:image, xəbərin içindəkilər. Yalnız https, saytın özünün (və ya lentin verdiyi) şəkli.
 function linkler(a, page) {
   const base = a?.sourceUrl || "https://8ulduz.az/", lent = clean(a?.imageUrl || a?.image || "");
-  const yaxsi = u => /^https:\/\//.test(u) && !MV.YAD.test(u) && !MV.REKLAM.test(u) && !BEZEK.test(u.split("?")[0]);
+  const yaxsi = u => /^https:\/\//.test(u) && !MV.YAD.test(u) && !MV.REKLAM.test(u) && !BEZEK.test(u.split("?")[0]) && !kicikNisan(u) && !SABLON.test(u.split("?")[0]);
   const lentAbs = lent ? abs(lent, base) : "";
   const list = [lentAbs, ogSekil(page, base), ...meqaleSekilleri(page, base)].filter(Boolean).map(u => abs(u, base)).filter(yaxsi)
     .filter(u => u === lentAbs || MV.ozunku(u, base));
