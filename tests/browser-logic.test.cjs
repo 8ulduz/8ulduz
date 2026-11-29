@@ -2033,6 +2033,37 @@ function dilModule(file) {
   vm.runInContext(src, ctx);
   return ctx;
 }
+// Audit 2026-11-29: «Prezident: yeni sərəncam» ingilis rejimində «President: yeni sərəncam» olurdu — birləşmiş yazı qaydası (« · », «: », «, »)
+// bir hissə tanınan kimi işləyirdi, DOM gəzişi isə başlıq elementlərini ötürmürdü.
+test('audit 2026-11-29: a headline is never half-translated — a composite text needs every part known or a bare name, and headline elements are skipped', () => {
+  const mod = dilModule('assets/dil.js');
+  for (const code of ['en', 'ru', 'tr']) {
+    const tr = mod.makeTr(dilModule(`assets/dil-${code}.js`).__d);
+    for (const s of ['Prezident: yeni sərəncam imzalandı', 'Bakı, Gəncə və Sumqayıtda yağış yağacaq', 'Türkiyə: zəlzələ nəticəsində 3 nəfər xəsarət alıb', 'İdman — Qarabağ səfərdə qalib gəldi', 'Bakı · yollarda vəziyyət gərgindir'])
+      assert.equal(tr(s), s, `${code}: «${s}» toxunulmur`);
+  }
+  const ru = mod.makeTr(dilModule('assets/dil-ru.js').__d), en = mod.makeTr(dilModule('assets/dil-en.js').__d);
+  assert.equal(ru('Namaz · Bakı'), 'Намаз · Баку', 'hər hissə tanınır');
+  assert.ok(/^Baku, Sum/.test(en('Bakı, Sumqayıt')), 'şəhər siyahısı');
+  assert.ok(/: AMB$/.test(en('Mənbə: AMB')) && !en('Mənbə: AMB').startsWith('Mənbə') && en('Yeniləndi: 12:05') !== 'Yeniləndi: 12:05', 'tərcüməsiz hissə addırsa (böyük hərf, rəqəm) qalan hissə tərcümə olunur');
+  assert.equal(en('Misli Premier League: xəbərlər'), 'Misli Premier League: ' + en('xəbərlər'), 'çoxsözlü ad + sayt sözü');
+  assert.notEqual(en('xəbərlər'), 'xəbərlər');
+  // DOM: başlıq yerlərindəki mətn düyünü tərcüməyə getmir; içindəki sayt yazısı (.tag) və adi düyün gedir
+  const src = fs.readFileSync(path.join(root, 'assets/dil.js'), 'utf8');
+  const sel = src.match(/const NEWS = "([^"]+)";/)[1];
+  for (const part of ['.card-hit', '.hero-main h2', '.pcard .t', '#ticker a', '.phrow span', '.article-detail h1', '[lang]:not(html)']) assert.ok(sel.split(',').includes(part), part);
+  const text = (value, parent) => ({ nodeType: 3, nodeValue: value, parentNode: parent });
+  const el = (inNews, tag = false) => ({ tagName: 'SPAN', closest: s => { assert.equal(s, sel); return inNews ? {} : null; }, matches: s => { assert.equal(s, '.tag'); return tag; } });
+  const nodes = [text('Baş səhifə', el(true)), text('Birinci xanım', el(true, true)), text('Baş səhifə', el(false))];
+  const walker = { i: 0, nextNode() { return nodes[this.i++] || null; } };
+  mod.translateTree({ nodeType: 11, createTreeWalker: () => walker, querySelectorAll: () => [] }, ru);
+  assert.equal(nodes[0].nodeValue, 'Baş səhifə', 'başlıq yerindəki mətn toxunulmur (lüğətdə olsa da)');
+  assert.notEqual(nodes[1].nodeValue, 'Birinci xanım', 'başlığın içindəki sayt yazısı tərcümə olunur');
+  assert.equal(nodes[2].nodeValue, 'Главная', 'adi yazı tərcümə olunur');
+  const single = text('Baş səhifə', el(true)); mod.translateTree(single, ru);
+  assert.equal(single.nodeValue, 'Baş səhifə', 'tək mətn düyünü (MutationObserver) də ötürülür');
+});
+
 test('site language: interface words and dates change, a news headline does not', () => {
   const mod = dilModule('assets/dil.js');
   const ru = dilModule('assets/dil-ru.js').__d;
