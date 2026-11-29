@@ -894,7 +894,7 @@ Deterministikdir: model, şəbəkə və açar yoxdur (179 video 3 saniyəyə yox
 
 ### Bir dəfə tutulan səhv təkrarlanmasın
 
-- Sahibin göstərdiyi və ölçüdə tapılan hər səhv sabit nümunədir: `tests/fixtures/dil-qapi.json` (28 səhvli mətn — hamısı saxlanmalıdır; 49 düzgün mətn — hamısı keçməlidir), `tests/fixtures/dil-oxunus.json`, `tests/fixtures/dil-dinle-korpus.json`. Testlər: `tests/dil-yoxla.test.cjs`, `tests/test_dil_oxu.py`.
+- Sahibin göstərdiyi və ölçüdə tapılan hər səhv sabit nümunədir: `tests/fixtures/dil-qapi.json` (27 səhvli mətn — hamısı saxlanmalıdır; 49 düzgün mətn — hamısı keçməlidir), `tests/fixtures/dil-oxunus.json`, `tests/fixtures/dil-dinle-korpus.json`. Testlər: `tests/dil-yoxla.test.cjs`, `tests/test_dil_oxu.py`.
 - Lüğətlər fayldır, kod dəyişmir — yeni söz = bir sətir (`.github/dil/az/`):
 
   | Fayl | Nə yazılır |
