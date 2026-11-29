@@ -198,7 +198,7 @@ test("dünya videosu: the owner's numbered directions (no animals, nature, space
 const METN = "Yük maşını dar dağ yolunda dönməyə çalışır. Hadisə Peru dağlarında, uçurumun kənarındakı dar yolda baş verib. Sürücü maşını bir neçə cəhddən sonra döndərə bilib və yola davam edib.";
 const X = { id: VD.xId("300001"), tur: "x", kind: "x", title: "Yük maşını dar dağ yolunda dönməyə çalışır", text: METN, izah: "Yük maşını dar dağ yolunda dönməyə çalışır.",
   metn: "paylasim", source: "Figen (X)", sourceUrl: "https://x.com/TheFigen_/status/300001", baxis: 4200000 };
-const JPG = [Buffer.from("k1"), Buffer.from("k2"), Buffer.from("k3"), Buffer.from("k4"), Buffer.from("k5")];
+const JPG = [1, 2, 3, 4, 5, 6, 7].map(i => Buffer.from(`k${i}`));   // kadrlar() çox versə də sorğuya KADR_SAY (6) gedir
 function gemini(answer) {
   const seen = { parts: null, asked: 0 };
   const f = async (url, o = {}) => {
@@ -212,8 +212,8 @@ test("X kadrlar: Gemini compares the video's own frames with the voice text — 
   const { f, seen } = gemini({ gorunur: true, qan: false, sebeb: "" });
   const opt = { dir: tmp(), env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: f, log: () => {}, deps: { kadrlar: () => JPG } };
   assert.deepEqual(await VD.xKadrYoxla(X, opt), { ok: true });
-  // Sorğu: göstəriş + 4 kadr (şəkil); diktorun bütün mətni.
-  assert.equal(seen.parts.filter(p => p.inline_data).length, 4);
+  // Sorğu: göstəriş + 6 kadr (şəkil, video-menbe.cjs KADR_SAY); diktorun bütün mətni.
+  assert.equal(seen.parts.filter(p => p.inline_data).length, 6);
   assert.ok(seen.parts.every(p => !p.inline_data || p.inline_data.mime_type === "image/jpeg"));
   const prompt = seen.parts[0].text;
   for (const w of ["\"gorunur\": false", "yalnız ekran yazısı", "teleyayımın xəbərdarlıq zolağı", "Əmin deyilsənsə true yaz", "\"qan\": true", `Mətn: ${METN}`, "Azərbaycan ədəbi dilində"]) assert.ok(prompt.includes(w), w);

@@ -154,7 +154,7 @@ jobs:
         continue-on-error: true
         with:
           path: .sosial-video
-          key: sosial-video-${{ github.run_id }}
+          key: sosial-video-${{ github.run_id }}-${{ github.run_attempt }}   # «Re-run»: yeni açar, yoxsa saxlama sakitcə alınmır (tiktok.yml kimi)
           restore-keys: sosial-video-
       # ffmpeg seçimdən əvvəldir (2026-11-27, iş 45960946624-dən sonra): kadr yoxlaması (X, kanal, dünya videosu, mənbə videolu xəbər;
       # qan, meyit, çılpaqlıq, azyaşlının üzü, kanalda başqa saytın başlıq bloku) seçimin içindədir — rədd olunan video bir də sınanmır,
@@ -372,6 +372,7 @@ jobs:
           VIDEO_FACEBOOK: ${{ vars.VIDEO_FACEBOOK }}
           VIDEO_INSTAGRAM: ${{ vars.VIDEO_INSTAGRAM }}
           VIDEO_FB_SERH: ${{ vars.VIDEO_FB_SERH }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}   # seçimdəki kimi (yoxsa paylaşma v27.0-da qalır)
         run: node .github/scripts/sosial-video.cjs paylas video-out
       - name: Siyahını saxla
         # Önizləmə siyahını dəyişmir: onun köhnə nüsxəsi paralel paylaşmanın yazdığını üstələməsin (eyni xəbər iki dəfə getməsin).
@@ -380,7 +381,7 @@ jobs:
         continue-on-error: true
         with:
           path: .sosial-video
-          key: sosial-video-${{ github.run_id }}
+          key: sosial-video-${{ github.run_id }}-${{ github.run_attempt }}   # «Re-run»: yeni açar, yoxsa saxlama sakitcə alınmır (tiktok.yml kimi)
       - name: Video (artefakt, 3 gün)
         if: steps.sec.outputs.hazir == '1' && !cancelled()
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5

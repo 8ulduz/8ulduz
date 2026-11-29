@@ -532,3 +532,30 @@ test("dünya videosu: per-source rules found in the live check — JSON-LD file,
   assert.ok(act.length >= 20, `aktiv mənbə: ${act.length}`);
   assert.deepEqual([...new Set(act.map(m => m.dil))].sort(), ["en", "ru", "tr"]);
 });
+
+// Qan/meyit qaydası işlənən hissəyə baxmalıdır (2026-11-29 auditi): montaj mənbə videosunu 0-cı saniyədən götürür (video ≤ 59 s),
+// əvvəl isə kadrlar bütün faylın 10–74%-indən alınırdı — 300 s-lik mənbədə görünən ilk 30 s heç yoxlanmırdı.
+test("mənbə videosu: frames are checked only in the part the montage uses (first 60 s), across all of it", () => {
+  assert.equal(M.kadrPencere(300), 60);
+  assert.equal(M.kadrPencere(25), 25);
+  assert.equal(M.kadrPencere(0), 60, "müddət bilinmirsə — ən çox 60 s");
+  assert.ok(M.KADR_SAY >= 6, "59 s-lik videoda ~9 s-dən bir kadr");
+  const src = read(".github/scripts/video-menbe.cjs");
+  assert.match(src, /VA\.kadrlar\(file, kadrPencere\(p\.dur\)/);
+});
+
+const { spawnSync } = require("child_process");
+const hasFfmpeg = spawnSync("ffmpeg", ["-version"]).status === 0 && spawnSync("ffprobe", ["-version"]).status === 0;
+test("mənbə videosu: with real ffmpeg, a 150 s source (red 0–60 s, blue after) gives only red frames", { skip: !hasFfmpeg && "ffmpeg yoxdur" }, () => {
+  const d = tmp(), f = path.join(d, "v.mp4");
+  const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "color=c=red:s=320x568:r=5:d=60", "-f", "lavfi", "-i", "color=c=blue:s=320x568:r=5:d=90",
+    "-filter_complex", "[0:v][1:v]concat=n=2:v=1[v]", "-map", "[v]", "-c:v", "libx264", "-pix_fmt", "yuv420p", f]);
+  assert.equal(r.status, 0, String(r.stderr));
+  const jpg = M.kadrlar(f);
+  assert.equal(jpg.length, M.KADR_SAY);
+  for (const [i, b] of jpg.entries()) {
+    const j = path.join(d, `k${i}.jpg`); fs.writeFileSync(j, b);
+    const px = spawnSync("ffmpeg", ["-v", "error", "-i", j, "-vf", "scale=1:1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]).stdout;
+    assert.ok(px[0] > 150 && px[2] < 100, `kadr ${i + 1} qırmızı deyil (${[...px]}) — pəncərədən kənardan götürülüb`);
+  }
+});
