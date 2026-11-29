@@ -92,7 +92,7 @@ Ayrıca iş axınıdır (`youtube.yml`, `youtube.cjs`): öz video xəbərlərimi
 GitHub → Actions → «Profillərdə paylaş» → son iş. Jurnalda hər şəbəkə üçün «paylaşıldı» və ya «alınmadı — səbəb» yazılır. Açar heç vaxt jurnala düşmür.
 
 ## Telegram: qaynar hadisə (sahib, 2026-11-29)
-Qaynar hadisə: 20 dəqiqədə 6 sayt yazıb, videolu mənbə var (`sosial-video.cjs` `qaynarlar`). Telegram-da belə hadisə:
+Qaynar hadisə: 20 dəqiqədə 5 sayt yazıb, videolu mənbə var (`sosial-video.cjs` `qaynarlar`). Telegram-da belə hadisə:
 - fasiləni, 8 mənbə həddini və 8–23 pəncərəsini gözləmir;
 - gecə (23:00–08:00) səssiz gedir;
 - gündəlik 10-a sayılmır (ayrıca sayğac, gündə ən çox `TELEGRAM_QAYNAR_MAX` = 5).

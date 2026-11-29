@@ -224,7 +224,7 @@ Sahib: «Ən son maraqlı hadisəni müəyyən edib ən tez həmin videonu yerl�
 - Bizim ilk videomuz 27.11-də 10:52-də gəldi, bank klipi ilə.
 
 **Siqnal** (`sosial-video.cjs` `qaynarlar`). Hamısı birlikdə tələb olunur:
-- sürüşən pəncərədə `QAYNAR_DEQ` (20) dəqiqə ərzində `QAYNAR_N` (6) fərqli sayt eyni hadisəni yazıb (`hadiseler`; saytın ilk yazı vaxtı, alts daxil);
+- sürüşən pəncərədə `QAYNAR_DEQ` (20) dəqiqə ərzində `QAYNAR_N` (5; koordinator, 2026-11-29 — «istənilən vaxt birincilər arasında») fərqli sayt eyni hadisəni yazıb (`hadiseler`; saytın ilk yazı vaxtı, alts daxil);
 - mənbələrdən biri videoludur (`videoIpucu`);
 - hadisə 15 istiqamətdən birinə düşür (`istiqamet`);
 - protokol və zəif mövzu deyil;
@@ -241,7 +241,7 @@ Faylı tapılmayan hadisə 30 dəqiqə (`QAYNAR_TEKRAR_DEQ`) yenidən sınanmır
 - **Fira Cəlilovanın evinə basqın** (siqnal 08:24) və həmin hadisənin ikinci parçası. Canlıda ikincini mövzu qaydası (`state.topics`) kəsir;
 - Rəşad Sadıqov – Vernidub.
 
-Rəsmi görüş və qəbul xəbəri tutulmayıb. Beşiktaş fiksturasında (`tests/fixtures/video-besiktas.json`, alts ilə): siqnal 22:28, 15 mənbə.
+Bu 6 sayt həddi ilədir. **5 sayt (standart)** ilə 17 hadisə tutulur (gündə ~2,3): yuxarıdakılar və palçıq vulkanı, 7 yaşlı uşağın xilası, gürcü polisinin «Beşiktaş» azarkeşlərinə davranışı (2), DİN əməliyyatı, Xaçmazda qəza, «Turan Tovuz»un son dəqiqə qələbəsi, «Neftçi»nin qələbəsi. Rəsmi görüş və qəbul xəbəri heç birində tutulmayıb. Bir həftə sonra gündəlik hesabatdan yanlış tutulanlar sayılır; çox olsa 6-ya qaytarılır. Beşiktaş fiksturasında (`tests/fixtures/video-besiktas.json`, alts ilə): siqnal 22:28, 15 mənbə.
 
 **Siqnal olanda** (`sec`, `pick`):
 - bu hadisə üçün videolar arası fasilə (30 dəq), mənbə həddi (4) və gecə pəncərəsi (00:00–08:00) ötürülür;

@@ -97,14 +97,15 @@ function due(state, now, opt) {
 // --- Qaynar hadisə (sahib, 2026-11-29: «Ən son maraqlı hadisəni müəyyən edib ən tez həmin videonu yerləşdirmək lazımdır (məsələn:
 // Beşiktaş maçı qalmaqalı kimi)») ---------------------------------------------------------------------------------------------
 // Siqnal: qısa müddətdə çox fərqli mənbə (QAYNAR_DEQ dəqiqədə QAYNAR_N sayt) + hadisənin videosu olan mənbə (videoIpucu) + 15 istiqamətdən
-// biri (protokol, zəif mövzu yox). Kalibrləmə (22.11–29.11 arxivi, 19 824 başlıq): 20 dəqiqədə 6 mənbə + videolu — 7,3 gündə 11 hadisə
-// (gündə ~1,5), Beşiktaş–Hapoel davası (+13 dəq) və Fira Cəlilovanın evinə basqın (+19 dəq) tutulur. Siqnal olanda bu hadisə üçün
+// biri (protokol, zəif mövzu yox). Kalibrləmə (22.11–29.11 arxivi, 19 824 başlıq; qaynarlar-ın özü): 20 dəqiqədə 5 sayt + videolu —
+// 7,3 gündə 17 hadisə (gündə ~2,3), hamısı xəbər, rəsmi görüş yox; Beşiktaş davası və Fira Cəlilovanın evinə basqın tutulur. Koordinator,
+// 2026-11-29: 5 (6-da 9 hadisə idi); bir həftə sonra yanlış tutulanlar sayılır. Siqnal olanda bu hadisə üçün
 // videolar arası fasilə (gapMin), mənbə həddi (min_menbe) və gecə pəncərəsi (VIDEO_SAAT) ötürülür — sahib, 2026-11-29: «gecədə olsa
 // olsun — İstənilən vaxt 1-cilər arasında olmalıyıq»; QAYNAR_GECE=0 gecəni bağlayır. Gündəlik hədd qalır. Yalnız real kadr, kadr yoxlaması (qan qadağası), qayda (qırmızı xətt 2), bir hadisə —
 // bir video dəyişmir: seçim xeberSec/pick-in öz yoludur. Sürətli xəbər dövrəsinə heç nə əlavə olunmur: siqnalı social.yml («Qaynar
 // hadisə», ~11 dəqiqədə bir) hesablayır və video işini dispatch edir (qaynarTetik).
 function qaynarOptions(env = process.env) {
-  return { on: env.QAYNAR !== "0", n: Math.max(2, num(env.QAYNAR_N, 6)), deq: num(env.QAYNAR_DEQ, 20), yas: num(env.QAYNAR_YAS_DEQ, 90),
+  return { on: env.QAYNAR !== "0", n: Math.max(2, num(env.QAYNAR_N, 5)), deq: num(env.QAYNAR_DEQ, 20), yas: num(env.QAYNAR_YAS_DEQ, 90),
     gece: env.QAYNAR_GECE !== "0", tekrar: num(env.QAYNAR_TEKRAR_DEQ, 30) };
 }
 // Hadisənin mənbələrinin gəliş vaxtları (sayt başına ən erkən) və sürüşən pəncərədə n-ci mənbənin gəldiyi an.
@@ -169,7 +170,7 @@ async function qaynarTetik({ articles, state, env = process.env, now = Date.now(
   const opt = options(env), qo = qaynarOptions(env), hot = qaynarlar(articles, now, state, opt, qo);
   if (!hot.length) { log("qaynar: siqnal yoxdur"); return { hot, why: "siqnal yoxdur", dispatched: false }; }
   const h = hot[0];
-  log(`qaynar: ${h.say} mənbə, ${qo.n}-si ${qo.deq} dəqiqədə (ilk ${bakuHHMM(h.ilk)}, siqnal ${bakuHHMM(h.siqnal)} Bakı) — ${h.title}`);
+  log(`qaynar: ${h.say} mənbə, ${qo.n} sayt ${qo.deq} dəqiqə ərzində (ilk ${bakuHHMM(h.ilk)}, siqnal ${bakuHHMM(h.siqnal)} Bakı) — ${h.title}`);
   const why = qaynarDue(state, now, opt, qo);
   if (why) { log(`qaynar: ${why}`); return { hot, why, dispatched: false }; }
   const repo = env.GITHUB_REPOSITORY, tok = env.GH_TOKEN || env.GITHUB_TOKEN;
@@ -749,7 +750,7 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
     if (hot.length && why) log(`video: qaynar hadisə var, amma ${why} — ${hot[0].title}`);
     if (hot.length && !why) {
       const h = hot[0];
-      log(`video: QAYNAR hadisə — ${h.say} mənbə, ${qo.n}-si ${qo.deq} dəqiqədə (ilk xəbər ${bakuHHMM(h.ilk)}, siqnal ${bakuHHMM(h.siqnal)} Bakı) — fasilə və mənbə həddi ötürülür: ${h.title}`);
+      log(`video: QAYNAR hadisə — ${h.say} mənbə, ${qo.n} sayt ${qo.deq} dəqiqə ərzində (ilk xəbər ${bakuHHMM(h.ilk)}, siqnal ${bakuHHMM(h.siqnal)} Bakı) — fasilə və mənbə həddi ötürülür: ${h.title}`);
       const info = new Map(hot.flatMap(x => x.ids.map(id => [id, { ilk: new Date(x.ilk).toISOString(), siqnal: new Date(x.siqnal).toISOString(), say: x.say }])));
       const r = await xeberSec({ articles, env, now, state, f, policy, cats, dir, log, arxiv, only, opt, post, menbe, kadr, sekil, memo: new Map(), qaynar: info }, true);
       if (r.x) return r.x;
