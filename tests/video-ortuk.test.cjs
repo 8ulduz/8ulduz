@@ -184,7 +184,7 @@ test("ortuk: our lines come from the montage ASS — text, time and place; drawi
   assert.match(b[5].metn, /^Aktyor Şahin Nəsirov küçə həyatı yaşayır və yoxsulluq içindədir\.$/, "sözbəsöz rəng teqləri silinir");
   assert.ok(!b.some(x => /\bm \d|\bl \d/.test(x.metn)), "kompas və xətt çəkilişi yazı deyil");
   assert.equal(VO.qatla("İLHAM Əliyev, «Şuşa»!"), "ilham eliyev susa");
-  assert.ok(VO.yaxin("nesirov", "nasirov") && VO.yaxin("8ulduz", "ulduz") && !VO.yaxin("kuce", "kucelerde") && !VO.yaxin("az", "ab"));
+  assert.ok(VO.yaxin("nesirov", "nasirov") && VO.yaxin("ulduz", "8ulduz") && VO.yaxin("rafli", "etrafli") && !VO.yaxin("kucelerde", "kuce") && !VO.yaxin("az", "ab"), "kadrdakı söz → bizim söz: səhv və kəsik bağışlanır, uzun yad söz yox");
 });
 
 test("ortuk: the final gate — every overlay text that is not one of our lines at that time and place is foreign, whatever its colour (aktyor clip, run 46280397051)", async () => {
@@ -198,9 +198,13 @@ test("ortuk: the final gate — every overlay text that is not one of our lines 
   const t = VO.tutusdur({ kadrlar: [kadr(1, [...ilk, { metn: "XRAN", box: [370, 380, 410, 520], sehne: true }], [{ ad: "ulduz nişanı", box: [640, 95, 672, 130] }]),
     kadr(2, OCR_BIZIM), kadr(3, OCR_BIZIM), kadr(4, OCR_SONLUQ)] }, bizim, vaxtlar);
   assert.deepEqual(t, { ok: true, say: { bizim: 14, sehne: 1 } });
-  // Bizim başlığın mətni, amma kadrın yuxarısında — mənbənin öz başlığıdır (çox vaxt eyni olur).
+  // Bizim başlığın ikinci nüsxəsi kadrın yuxarısında — mənbənin öz başlığıdır (çox vaxt eyni olur): bizim sətir bir dəfə sayılır.
   const u = VO.tutusdur({ kadrlar: [kadr(1, [...ilk, { metn: "aktyor Şahin Nəsirov küçə həyatı yaşayır", box: [60, 90, 150, 800] }])] }, bizim, vaxtlar);
-  assert.match(u.gecmir, /«aktyor Şahin Nəsirov küçə həyatı yaşayır» \(bizim mətnə oxşayır, amma yeri başqadır\); yer: yuxarıda; kadr 1 4\.4 s/);
+  assert.match(u.gecmir, /«aktyor Şahin Nəsirov küçə həyatı yaşayır» \(bizim sətrin ikinci nüsxəsi — mənbənin öz yazısı\); yer: yuxarıda; kadr 1 4\.4 s/);
+  // Gemini-nin qutusu sürüşsə də (bizim altyazı 0,8 əvəzinə 0,6-da) bizim sətir bizimdir — yer hökm deyil, yalnız sıradır.
+  assert.deepEqual(VO.tutusdur({ kadrlar: [kadr(2, [...OCR_BIZIM.slice(0, 3), { ...OCR_BIZIM[3], box: [599, 89, 638, 705] }])] }, bizim, vaxtlar), { ok: true, say: { bizim: 4, sehne: 0 } });
+  // Kəsilmiş söz («Ətraflı» → «raflı», iş 46266684272).
+  assert.deepEqual(VO.tutusdur({ kadrlar: [kadr(4, [...OCR_SONLUQ, { metn: "raflı: 8ulduz.az", box: [550, 406, 567, 628] }])] }, bizim, vaxtlar), { ok: true, say: { bizim: 3, sehne: 0 } });
   // Vaxt da sayılır: ikinci altyazı birinci kadrda (4,4 s) hələ yoxdur.
   assert.match(VO.tutusdur({ kadrlar: [kadr(1, [...OCR_BIZIM.slice(0, 3), OCR_BIZIM[3]])] }, bizim, vaxtlar).gecmir, /«Bu barədə aktrisa/);
   // Yazısız yad nişan (sağ yuxarıda kanal loqosu) yaddır.
@@ -209,6 +213,23 @@ test("ortuk: the final gate — every overlay text that is not one of our lines 
   // Gemini yalnız oxuyur: yad.metn-də hökm yox, kadrdakı yazının özü.
   assert.match(VO.YOXLA_OCR, /Hansı yazının kimin\s+olduğunu qərar vermə — hamısını ver/);
   assert.ok(!/rəngli|fon qutusu/.test(VO.YOXLA_OCR), "rəng/fon əlamətinə söykənmir");
+});
+
+test("ortuk: the permanent aktyor sample — Gemini's real OCR answers (run 46282904142, two attempts, final gate and pre-montage) are held; the foreign subtitle is named", async () => {
+  const bizim = aktyorBizim(), n = JSON.parse(fs.readFileSync(path.join(AKTYOR, "numune.json"), "utf8"));
+  const oxu = f => JSON.parse(fs.readFileSync(path.join(AKTYOR, f), "utf8"));
+  for (const f of ["ocr-1.json", "ocr-2.json"]) {
+    const r = VO.tutusdur(oxu(f), bizim, n.vaxtlar);
+    assert.ok(r.gecmir, f);
+    const yad = r.yad.map(y => y.metn).join(" | ");
+    assert.match(yad, /Tanınmış azərbaycanlı aktyor/, f);
+    assert.match(yad, /küçələrdə yaşayır/, f);
+    assert.ok(!/Bu barədə|Şahin Nəsirov|8ULDUZ|Abunə/.test(yad), `${f}: bizim sətir yad sayılmır — ${yad}`);
+    // Eyni cavab yoxla-dan keçəndə də (kadrlar fixture-dən): video getmir.
+    const g = await VO.yoxla("numune.mp4", { env: { GEMINI_API_KEY: "g" }, vaxtlar: n.vaxtlar, bizim, deps: { kadrlar: () => n.vaxtlar.map((_, i) => fs.readFileSync(path.join(AKTYOR, `kadr-${i + 1}.jpg`))), kadrSor: async () => ({ j: oxu(f) }) } });
+    assert.match(g.gecmir, /^yad örtük qalıb: bizim olmayan yazı «/);
+  }
+  assert.match(VO.tutusdur(oxu("on-ocr-1.json"), [], []).gecmir, /«Tanınmış azərbaycanlı aktyor küçələrdə yaşayır»/, "montajdan əvvəl də saxlanır");
 });
 
 test("ortuk: the OCR gate — an empty or broken answer is asked once more and then the video does not go (empty is not «nothing foreign»); the pre-montage check treats any overlay text as foreign", async () => {

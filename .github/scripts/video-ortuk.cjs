@@ -292,8 +292,9 @@ function lev(a, b) {
   }
   return p[b.length];
 }
-// OCR-un kiçik səhvi (bir-iki hərf) eyni söz sayılır; qısa sözlər yalnız tam eyni.
-const yaxin = (a, b) => a === b || (Math.min(a.length, b.length) >= 4 && lev(a, b) <= (Math.max(a.length, b.length) >= 8 ? 2 : 1));
+// OCR-un kiçik səhvi (bir-iki hərf) və kəsilmiş söz («Ətraflı» → «raflı», kadrın kənarı, keçid) eyni söz sayılır; qısa sözlər yalnız tam eyni.
+// a — kadrda oxunan, b — bizim söz.
+const yaxin = (a, b) => a === b || (Math.min(a.length, b.length) >= 4 && (lev(a, b) <= (Math.max(a.length, b.length) >= 8 ? 2 : 1) || b.includes(a)));
 const assVaxt = s => { const [h, m, x] = String(s).trim().split(":"); return (+h) * 3600 + (+m) * 60 + (+x); };
 // ASS → [{ metn, t0, t1, y0, y1, stil }] (y kadrın hündürlüyünə nisbətən 0–1). Çəkilişlər (\p1: kompas, xətt, fon) yazı deyil.
 // «.az» (Brand) loqo şəklinin yanındadır: loqo ilə birlikdə «8ULDUZ.az» oxunur.
@@ -326,7 +327,12 @@ const yerAdi = b => {
   return `${cx < 0.33 ? "sol " : cx > 0.67 ? "sağ " : ""}${cy < 0.33 ? "yuxarıda" : cy > 0.67 ? "aşağıda" : "ortada"}`;
 };
 const BIZIM_NISAN = /8ulduz|ulduz|kompas/;
+const ORTUK_UST = 0.75;   // kadrdakı yazının sözlərinin ən azı bu qədəri bizim sətirlərdə olmalıdır
 // OCR cavabı + bizim yazılar → { ok, say } | { gecmir } | { yox } (cavab işə yaramır: təkrar soruşulur).
+// Hər kadrda o an (±0,4 s) görünən bizim sətirlərin sözləri bir «ehtiyat»dır: kadrdakı hər yazı öz sözlərini oradan götürür (hər söz bir
+// dəfə). Sözlərinin ≥ 75%-i tapılmayan yazı yaddır. Bizim mətnin ikinci nüsxəsi (mənbənin öz başlığı çox vaxt bizim başlığın eynisidir)
+// ehtiyatda söz tapmır — yaddır. Qutu yalnız sıra üçündür: bizim sətrin yerinə ən yaxın yazı onu birinci götürür (Gemini-nin qutusu
+// bəzən 20% sürüşür — iş 46282904142, aktyor, 2-ci cəhd — ona görə yer özü hökm deyil).
 function tutusdur(j, bizim, vaxtlar) {
   if (!Array.isArray(j?.kadrlar)) return { yox: "cavabda kadrlar yoxdur" };
   const yad = [], say = { bizim: 0, sehne: 0 };
@@ -336,15 +342,23 @@ function tutusdur(j, bizim, vaxtlar) {
     const indi = bizim.filter(b => t == null || (b.t0 - 0.4 <= t && t <= b.t1 + 0.4));
     if (indi.some(b => sozler(b.metn).length)) gozlenen++;
     const yaninda = (box, pay) => { const y = qutuY(box); return y ? indi.filter(b => b.y0 - pay <= y[1] && y[0] <= b.y1 + pay) : indi; };
-    for (const x of Array.isArray(k?.yazilar) ? k.yazilar : []) {
-      const s = sozler(x?.metn);
-      if (!s.length) continue;
-      if (x.sehne === true) { say.sehne++; continue; }
-      const pool = yaninda(x.box, 0.05).flatMap(b => sozler(b.metn));
-      if (s.filter(w => pool.some(p => yaxin(w, p))).length / s.length >= 0.75) { say.bizim++; continue; }
-      const basqaYer = indi.flatMap(b => sozler(b.metn));
-      const oxsar = s.filter(w => basqaYer.some(p => yaxin(w, p))).length / s.length >= 0.75;
-      yad.push({ metn: String(x.metn).replace(/\s+/g, " ").trim(), yer: yerAdi(x.box), kadr: n, t, oxsar });
+    const ehtiyat = indi.flatMap(b => sozler(b.metn).map(w => ({ w, y: (b.y0 + b.y1) / 2, alindi: false })));
+    const tutar = s => s.filter(w => ehtiyat.some(e => yaxin(w, e.w))).length / s.length >= ORTUK_UST;
+    const mesafe = (box, s) => {
+      const y = qutuY(box), uy = ehtiyat.filter(e => s.some(w => yaxin(w, e.w)));
+      return y && uy.length ? Math.min(...uy.map(e => Math.abs(e.y - (y[0] + y[1]) / 2))) : 0;
+    };
+    const yazilar = (Array.isArray(k?.yazilar) ? k.yazilar : []).map(x => ({ x, s: sozler(x?.metn) })).filter(o => o.s.length);
+    for (const o of yazilar.filter(o => o.x.sehne === true)) say.sehne++;
+    const ust = yazilar.filter(o => o.x.sehne !== true).map(o => ({ ...o, d: mesafe(o.x.box, o.s) })).sort((a, b) => a.d - b.d);
+    for (const { x, s } of ust) {
+      const al = [];
+      for (const w of s) {
+        const e = ehtiyat.filter(e => !e.alindi && !al.includes(e) && yaxin(w, e.w)).sort((a, b) => Math.abs(a.y - (qutuY(x.box)?.[0] ?? a.y)) - Math.abs(b.y - (qutuY(x.box)?.[0] ?? b.y)))[0];
+        if (e) al.push(e);
+      }
+      if (al.length / s.length >= ORTUK_UST) { al.forEach(e => { e.alindi = true; }); say.bizim++; continue; }
+      yad.push({ metn: String(x.metn).replace(/\s+/g, " ").trim(), yer: yerAdi(x.box), kadr: n, t, oxsar: tutar(s) });
     }
     for (const q of Array.isArray(k?.nisanlar) ? k.nisanlar : []) {
       if (BIZIM_NISAN.test(qatla(q?.ad))) continue;
@@ -354,7 +368,7 @@ function tutusdur(j, bizim, vaxtlar) {
   });
   if (yad.length) {
     const y = yad[0], vaxt = y.t != null ? ` ${y.t} s` : "";
-    const izah = [`bizim olmayan yazı «${y.metn.slice(0, 80)}»${y.oxsar ? " (bizim mətnə oxşayır, amma yeri başqadır)" : ""}`, y.yer && `yer: ${y.yer}`,
+    const izah = [`bizim olmayan yazı «${y.metn.slice(0, 80)}»${y.oxsar ? " (bizim sətrin ikinci nüsxəsi — mənbənin öz yazısı)" : ""}`, y.yer && `yer: ${y.yer}`,
       `kadr ${y.kadr}${vaxt}`, yad.length > 1 && `cəmi ${yad.length} yad yazı`].filter(Boolean).join("; ");
     return { gecmir: `yad örtük qalıb: ${izah}`, yad };
   }
