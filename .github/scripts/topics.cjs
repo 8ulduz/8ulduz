@@ -170,14 +170,17 @@ function run(root, { now = Date.now(), app = loadApp(root) } = {}) {
     const pool = t.kind === "rayon" ? rows.filter(a => a.category !== "idman") : rows.filter(a => a.category === "idman");
     const fresh = pool.filter(a => app.clubMatches(a, t.name)).map(a => ({ i: a.id || "", t: unent(a.title).replace(/<[^>]+>/g, "").trim(), u: a.sourceUrl, s: unent(a.source || ""), d: a.publishedAt || "", c: a.category || "" }));
     const file = path.join(root, t.kind, t.slug, "index.html"), old = oldItems(file);
+    // Qırmızı xətt 2: səhifədə saxlanan köhnə xəbərlər də hər dəfə qaydadan keçir (2026-11-29 auditi). Əvvəl yalnız lentin təzə
+    // xəbəri yoxlanırdı: sonradan bağlanan mənbə və ya silinən xəbər səhifədə 30 gün qalırdı. Belə xəbər çıxanda səhifə dərhal yazılır.
+    const oldOk = old.items.filter(i => !app.policyViolation({ title: i?.t, summary: "", source: i?.s, sourceUrl: i?.u, category: i?.c }));
     const byUrl = new Map();
-    for (const i of [...fresh, ...old.items]) if (i?.u && i.t && !byUrl.has(i.u) && (Date.parse(i.d) || now) >= cutoff) byUrl.set(i.u, i);
+    for (const i of [...fresh, ...oldOk]) if (i?.u && i.t && !byUrl.has(i.u) && (Date.parse(i.d) || now) >= cutoff) byUrl.set(i.u, i);
     const items = [...byUrl.values()].sort((a, b) => String(b.d).localeCompare(String(a.d))).slice(0, KEEP);
     const same = JSON.stringify(items) === JSON.stringify(old.items);
     const exists = fs.existsSync(file), svc = services(root, t);
     // Xidmət keçidi yarananda (və ya itəndə) və şablon dəyişəndə səhifə bir dəfə gözləmədən yazılır: yoxsa xəbəri dəyişməyən rayon
     // keçidsiz (və ya köhnə düzülüşdə) qalardı.
-    const write = !exists || svc !== old.svc || old.v !== TPL || (!same && now - old.at >= REWRITE_MS);
+    const write = !exists || svc !== old.svc || old.v !== TPL || oldOk.length !== old.items.length || (!same && now - old.at >= REWRITE_MS);
     if (write) {
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.writeFileSync(file, page(t, items, all, stories, now, bot, svc));
