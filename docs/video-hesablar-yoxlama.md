@@ -7,7 +7,7 @@ Koordinatorun tapşırığı (2026-11-29; sahib: «təkcə mən 10-larla mənbə
 - Namizədlər veb axtarışla toplandı (reytinq siyahıları, kataloqlar): ≈ 290 Instagram, 67 Telegram.
 - Instagram: Business Discovery ilə son 12 media (iş 46292290083). **İşlək:** hesab açılır, son 12 mediada ≥ 6 video, onların ≥ 60%-nin faylı açıqdır, son 30 gündə ≥ 2 açıq video, izləyici ≥ 5 000, yığıcı səhifə deyil.
 - Telegram: `t.me/s/<kanal>` açıq səhifəsi. **İşlək:** kanalın adı eynidir, səhifədə ≥ 2 birbaşa mp4 (5–180 s, yönləndirilməmiş), son post 14 gündən təzə.
-- Graph API büdcəsi: paylaşım da eyni açarla gedir, ona görə ölçü istifadə 45%-ə çatanda gözləyir — 66 dəqiqədə 39 Instagram hesabı yoxlandı. **Qalan ≈ 250 Instagram namizədi (türk və ingilis dilli, rusdillilərin qalanı) hələ yoxlanmayıb.**
+- Graph API büdcəsi: paylaşım da eyni açarla gedir, ona görə ölçü gündüz istifadə 45%-ə çatanda gözləyir — birinci işdə 66 dəqiqədə 39 Instagram hesabı yoxlandı. Qalan 265 hesab gecə (Bakı 00:00–07:00, video pəncərəsi bağlı olanda) ölçüldü — iş 46299708229, aşağıda «İkinci partiya».
 
 ## Əlavə olunanlar (2026-11-29)
 
@@ -138,6 +138,105 @@ Sahib istənilən hesabı siyahıda `"aktiv": false` ilə söndürə bilər.
 | telegram | cifgram | birbaşa fayl 1/5 video |
 | telegram | stop_fraud_stop | birbaşa fayl 1/6 video |
 | telegram | mosh_zvonit | birbaşa fayl 0/0 video |
+
+## İkinci partiya (2026-11-30, iş 46299708229)
+
+265 Instagram hesabı yoxlandı (rus 44, türk 54, ingilis 167): 256-sı açıldı, 9-u Business Discovery-də açılmadı; **65-i işləkdir** (rus 14, türk 13, ingilis 38). Meyar eynidir.
+
+### Əlavə olunanlar — 36
+
+Mövzuya ən yaxın olanlar: sahibin seçdiyi hesabların istiqamətləri (avto servis, yolsuzluq, qadcet, texnika izahı, tikinti, ustalıq, yumor).
+
+| Hesab | Ad | Dil | Mövzu | Faylı açıq (son 12) | İzləyici |
+|---|---|---|---|---|---|
+| mama.clubnika | Татьяна Муратова | AI Animation | rus | ustalıq, yumor | 12/12 | 855915 |
+| apasnayaryka | Апасный Канал | rus | ustalıq, yumor | 12/12 | 2998080 |
+| romancev768 | Сергей Романцев | rus | qadcet, alət | 11/11 | 498845 |
+| domometria | Интерьерный DIY комбинатор. | rus | texnika izahı, tikinti | 5/8 | 539782 |
+| chemistry_easy | Химия  Просто | rus | texnika izahı, tikinti | 12/12 | 113611 |
+| electmont | Умный дом, Электрика, Сантехника - Москв | rus | texnika izahı, tikinti | 12/12 | 61785 |
+| masterskie_abramova | Сергей Абрамов | rus | ustalıq, yumor | 9/9 | 120217 |
+| toples_show | ТОПЛЕС | rus | texnika izahı, tikinti | 11/12 | 50754 |
+| forumhouse | FORUMHOUSE | rus | texnika izahı, tikinti | 7/7 | 62011 |
+| tomofilya | Yukarı Tokyo Garaj | türk | avto servis, təmir | 10/12 | 198352 |
+| efsanegarageturkiye | Efsane Garaj Türkiye | türk | avto servis, təmir | 9/9 | 619248 |
+| sekizsilindircom | Sekizsilindir - ETEM SAYIN -  100 Yıl | türk | avto servis, təmir | 10/10 | 399337 |
+| orkunolgarmoto | Orkun Olgar  MOTOSİKLET | türk | yolsuzluq, ağır texnika | 7/10 | 224849 |
+| hizlidizeller | Hızlı Dizeller | türk | avto servis, təmir | 12/12 | 208638 |
+| autopedya | Autopedya | Tayfun Özbakır | türk | avto servis, təmir | 9/10 | 541886 |
+| hakki_alkan | Hakkı Alkan | türk | qadcet, alət | 12/12 | 688447 |
+| shiftdeletenet | ShiftDelete.Net | türk | qadcet, alət | 7/9 | 633582 |
+| avcilar_oto_tuning | 𝐒𝐎𝐍𝐄𝐑 𝐀𝐕𝐂𝐈𝐋𝐀𝐑 𝐎𝐅𝐅𝐑𝐎𝐀𝐃 | türk | yolsuzluq, ağır texnika | 10/11 | 531099 |
+| caddearena54 | CADDEARENA54 | türk | avto servis, təmir | 9/10 | 200444 |
+| ceyrek.muhendis | Ceyrek Muhendis | türk | texnika izahı, tikinti | 7/7 | 131671 |
+| markrober | Mark Rober | ingilis | texnika izahı, tikinti | 10/11 | 3086283 |
+| realcolinfurze | colin furze | ingilis | texnika izahı, tikinti | 8/11 | 1485524 |
+| simonegiertz | Simone Giertz | ingilis | texnika izahı, tikinti | 11/11 | 719216 |
+| unboxtherapy | Lewis Hilsenteger | ingilis | qadcet, alət | 11/12 | 2801416 |
+| beebomco | Beebom | ingilis | qadcet, alət | 12/12 | 3114040 |
+| setupspawn | Matty McTech | ingilis | qadcet, alət | 11/11 | 3593762 |
+| mattsoffroadrecovery | Matthew Wetzel | ingilis | yolsuzluq, ağır texnika | 7/7 | 287756 |
+| aaronwitt | Aaron Witt | ingilis | yolsuzluq, ağır texnika | 5/7 | 1078118 |
+| stanley_dirtmonkey_genadek | Stanley DirtMonkey Genadek | ingilis | yolsuzluq, ağır texnika | 11/12 | 1327266 |
+| humblemechanic | Charles S | ingilis | avto servis, təmir | 10/10 | 167306 |
+| enright_automotive | Chris Enright | ingilis | avto servis, təmir | 11/11 | 220573 |
+| msredswrenching | Kirsten Vaughn | ingilis | avto servis, təmir | 12/12 | 646931 |
+| thedetailgeek1 | The Detail Geek | ingilis | avto servis, təmir | 12/12 | 184798 |
+| trailrecon | TrailRecon | ingilis | yolsuzluq, ağır texnika | 6/8 | 172883 |
+| placitech_ | PLACITECH | ingilis | texnika izahı, tikinti | 9/9 | 319163 |
+| carl_bugeja | Carl Bugeja | ingilis | texnika izahı, tikinti | 9/9 | 94283 |
+
+### Ehtiyat: ölçüdən keçib, hələ əlavə olunmayıb — 21
+
+İşləkdirlər; siyahını genişləndirmək lazım olsa buradan götürülür (əsasən ingilisdilli tikinti, təmir, avtomobil baxımı). Əlavə etmək — `.github/video-hesablar.json`-a bir sətir.
+
+| Hesab | Ad | Dil | Mövzu | Faylı açıq | İzləyici | Median baxış |
+|---|---|---|---|---|---|---|
+| bas.renovations | BAS Renovations | ingilis | texnika izahı, tikinti | 12/12 | 1322387 | 7652804 |
+| tilefixx | Cholan Yevhenii | ingilis | texnika izahı, tikinti | 12/12 | 399762 | 421140 |
+| eastcoastfloridadiy | Cori Hepsworth Bosco | ingilis | qadcet, alət | 12/12 | 961944 | 324143 |
+| dutchbricklayers | DB CONSTRUCTION CONTENT | ingilis | texnika izahı, tikinti | 10/11 | 370737 | 175850 |
+| rrbuildings | RR Buildings | ingilis | texnika izahı, tikinti | 8/12 | 773156 | 142404 |
+| gobuildstuff | M Sam Irwin | ingilis | texnika izahı, tikinti | 10/12 | 946894 | 78828 |
+| truckingdept | Juanito Cardenas | ingilis | yolsuzluq, ağır texnika | 12/12 | 251309 | 74001 |
+| conor_the_digger_driver | Conor Kelly | ingilis | yolsuzluq, ağır texnika | 9/10 | 113586 | 73342 |
+| iamlarrycothran | Larry Cothran / Comedian | ingilis | ustalıq, yumor | 9/11 | 516514 | 61250 |
+| vermijlcardetail | Vermijl Car Detail | ingilis | avto servis, təmir | 10/11 | 192654 | 55770 |
+| autocarehq | Auto Care HQ | ingilis | avto servis, təmir | 12/12 | 152685 | 47064 |
+| pete_details | Peter Tan | ingilis | avto servis, təmir | 7/11 | 81679 | 30903 |
+| tools_at_work | Austin | ingilis | qadcet, alət | 8/11 | 97617 | 27957 |
+| technoteacher__ | Siddharth Garewal / Tech & Info / Ch | ingilis | məsləhət, fırıldaqdan qorunma | 11/12 | 284141 | 26462 |
+| the_ladyplumber | Mary-Anne Bowcott | ingilis | texnika izahı, tikinti | 12/12 | 333233 | 25640 |
+| thesidingguy | thesidingguy | ingilis | texnika izahı, tikinti | 12/12 | 300731 | 25415 |
+| geeky_detail_reviews | Steven McMahon | ingilis | avto servis, təmir | 10/10 | 262974 | 24862 |
+| sixspeedofficial | Aamir D | ingilis | avto servis, təmir | 10/11 | 245221 | 19203 |
+| bluecollarkyle | Kyle Neely | ingilis | ustalıq, yumor | 6/8 | 108828 | 18146 |
+| bleepinjeep | BleepinJeep | ingilis | yolsuzluq, ağır texnika | 5/7 | 109041 | 13372 |
+| knucklebuster_nikita | Nikita / Mechanic | ingilis | avto servis, təmir | 8/10 | 88376 | 8300 |
+
+### Ölçüdən keçib, əlavə olunmayanlar — 8
+
+| Hesab | Səbəb |
+|---|---|
+| biggeekru | mağaza səhifəsi — reklam |
+| instrument_dagestan | alət mağazası — reklam |
+| belstroyka.pro | tikinti şirkəti — reklam |
+| stroyizhivi | tikinti şirkəti — reklam |
+| sk_leo_group | tikinti şirkəti — reklam |
+| soner.avcilar | avcilar_oto_tuning ilə eyni adamdır |
+| kahraman_marangoz | mebel sexi, baxış azdır (median 356) |
+| gadgetflow | kraudfandinq reklamları, baxış azdır (median 1 565) |
+
+### Ölçüdən keçməyənlər — 200
+
+| Səbəb | Say | Hesablar |
+|---|---|---|
+| faylı açıq olan 60%-dən azdır | 121 | hyperpc, pobedinskiy, kreosan, milash_ka_home, plitochnik_filipp, dp_module, remont_devochki, tamirevi_recepusta, teknikkariyer, pilot_garage, torktv, dogankabak, sfworkz, formenmotors, kazaliarabalar, amerikali.cilingir, oto__modifiyegarage, suzukioffroadturkiye, oksijenoffroad, boloff_offroad, nivagarageoffroad, motoparktv, technopatnet, appledrmersin, yunusaydintech, mr.digitalhero, teknolojikampusu, uretenmuhendis, makinecim, worldofmechatronics, elektrik_muhendisinden_notlar, bilimcizgisi, robotmeraklisi, anlatanadamlar, chrisfixit, ericthecarguy, giuseppesgarage, pistonsandpixiedust, mrsubaru1387, jamiesgarageofficial, sterworks, autotechmike, damageundone, robthemechanicofficial, mechanicshopfemme, albertamechanic, f1mech, lucky13paintshop, gearheadbryan, overtime.garage, dealerplateguy, garage54eng, unickdetailing, albi_the_painter, detailing_girl, offroadnchill, old_6_quart, squarebodyoffroad, off_road_greece, superior4x4, mr_landcruiser_, bandita.drive, real_trucker_liam, thebigrigbarbie, bigrigvideos, rockstructures, diggerbry, bearded_excavation_uk, carterpcs_, superscientific, andru, jvtechtea, gadgetglimpse, toolsbydesign, builtwithtools, toolpig, mehdi_sadaghdar, emily.the.engineer, engineeringexplained, engineezy_, integza, mr_circuits007, jay.bowles.plasma, cleoabram, airplanefactswithmax, engineeringmindset, gaugehow, krugerconstruction, charlie.gee__, winni.designs, tschulique, crcarpentryremodeling, builder_brigade, homerenovisiondiy, awesomeframers, drywallshorty, risingerbuild, fixthisbuildthat, popeofwelding, welder_boy_sani288, ss_custom_welding, the_steelhouse, tig_junkie, kipweldau, blacktailstudio, thomas.customwoodworks, the._.dow, twomoosedesign, john_malecki, jimmydiresta, ashleyharwoodturning, stevethewoodturner, thegingermason, timdcva, gilberttaping, justaconstructionguy, n.x.panton, diysquid, home.and.chaos, therenegadehome, thedailydiyer |
+| son 12 mediada 6-dan az video | 29 | the_dise_, dom_24h, home_vsv, arksis.group, life.xaker, 8k_auto, basaran_amortisor, webtekno, techolaynet, insaatdoktoru, adaletheykeli, vicegripgarage, davidfreiburger, ladymechanic_, flyingwrenchesauto, yellerlife, offroadxtreme, 4wheeloffroad, top.offroadromania, offroadadventureriders, emiliehoffmeyer, icweld, mrwhosetheboss, smartereveryday, explaining.tech, arcweldingangel, dylaniwakuni, legend__content, richontech |
+| son 30 gündə 2-dən az açıq video | 21 | rozetked, droiderband, yan_lapotkov, stroi_dom.sam, trmodifiyemod, otomobilmimari, mr.fast19, mersin_ata_oto_tamir, ankara_off_road, teknorun, benrobotx, doctoramg, detail_dane, cheeks.the.jeep, saras.offroad.adventures, sarges_toys, the_happydigger, zacksjerryrig, someguywithtools, wilker_dos, zacbuilds |
+| yığıcı səhifə (başqalarının videosu, su nişanı riski) | 13 | lamba_show, avtoumor_sib, expertmechanic7, mechanic.forever, off_road_passion_, offroad_fails, engineering.concepts, engineering.village, engineering.viral, engineering.highlights, engineeringiga, thishowthingswork, how.everything.works |
+| Business Discovery açmır (biznes/müəllif hesabı deyil və ya ad yoxdur) | 9 | gbsale, _technix_, aatamanov, zems.pro, master_sem_stolyar, free_lifehack, wagstaffautodetailing, vulpixdetailing, 4x4 |
+| izləyici 5 000-dən azdır | 7 | naxodki_wbb, wb_naxodki, gruswood, sm47_vdnh, vasamandibur, 100500lifehack, marangoz.bey |
 
 ## Sahibin hesabları
 
