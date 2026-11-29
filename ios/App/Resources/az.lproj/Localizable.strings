@@ -21,7 +21,6 @@
 "1/8 finala çıxış" = "1/8 finala çıxış";
 "8ULDUZ-u izlə" = "8ULDUZ-u izlə";
 "8ulduz Azərbaycan və dünya xəbərlərini bir yerə toplayan avtomatik xəbər lentidir. Heç bir xəbər burada yazılmır: başlıq, qısa xülasə və şəkil mənbənin açıq RSS lentindən və ya rəsmi səhifəsindən götürülür, tam mətn mənbənin öz saytında açılır. Lent hər dəqiqə yenilənir." = "8ulduz Azərbaycan və dünya xəbərlərini bir yerə toplayan avtomatik xəbər lentidir. Heç bir xəbər burada yazılmır: başlıq, qısa xülasə və şəkil mənbənin açıq RSS lentindən və ya rəsmi səhifəsindən götürülür, tam mətn mənbənin öz saytında açılır. Lent hər dəqiqə yenilənir.";
-"info@8ulduz.az" = "info@8ulduz.az";
 "Abşeron" = "Abşeron";
 "Abşeron-Xızı" = "Abşeron-Xızı";
 "Ana səhifədəki bölmələrin sırasını dəyişin, lazım olmayanları söndürün." = "Ana səhifədəki bölmələrin sırasını dəyişin, lazım olmayanları söndürün.";
@@ -151,7 +150,7 @@
 "Hamısı" = "Hamısı";
 "Haqqımızda" = "Haqqımızda";
 "Hava" = "Hava";
-"Hava (Open-Meteo), namaz vaxtı (aladhan.com), şəkillərin kiçildilməsi (wsrv.nl, yalnız şəklin ünvanı gedir), tıxac xəritəsi (Waze) və video (YouTube) telefonunuzdan birbaşa həmin xidmətlərə sorğu göndərir; onların öz məxfilik qaydaları tətbiq olunur. Xəritə və video yalnız düyməyə basanda yüklənir." = "Hava (Open-Meteo), namaz vaxtı (aladhan.com), şəkillərin kiçildilməsi (wsrv.nl, yalnız şəklin ünvanı gedir), tıxac xəritəsi (Waze) və video (YouTube) telefonunuzdan birbaşa həmin xidmətlərə sorğu göndərir; onların öz məxfilik qaydaları tətbiq olunur. Xəritə və video yalnız düyməyə basanda yüklənir.";
+"Hava (Open-Meteo), namaz vaxtı (aladhan.com), şəkillərin kiçildilməsi (img.8ulduz.az, alınmasa wsrv.nl; yalnız şəklin ünvanı gedir), tıxac xəritəsi (Waze) və video (YouTube) telefonunuzdan birbaşa həmin xidmətlərə sorğu göndərir; onların öz məxfilik qaydaları tətbiq olunur. Xəritə və video yalnız düyməyə basanda yüklənir." = "Hava (Open-Meteo), namaz vaxtı (aladhan.com), şəkillərin kiçildilməsi (img.8ulduz.az, alınmasa wsrv.nl; yalnız şəklin ünvanı gedir), tıxac xəritəsi (Waze) və video (YouTube) telefonunuzdan birbaşa həmin xidmətlərə sorğu göndərir; onların öz məxfilik qaydaları tətbiq olunur. Xəritə və video yalnız düyməyə basanda yüklənir.";
 "Hava limanı yolu" = "Hava limanı yolu";
 "Hazırda %lld mənbə izlənilir: %@." = "Hazırda %lld mənbə izlənilir: %@.";
 "Hazırda yalnız məlumatı alınan liqaların komanda səhifələri açılır." = "Hazırda yalnız məlumatı alınan liqaların komanda səhifələri açılır.";
@@ -413,6 +412,7 @@
 "Zərdab" = "Zərdab";
 "id yoxdur" = "id yoxdur";
 "in English" = "in English";
+"info@8ulduz.az" = "info@8ulduz.az";
 "köhnə məlumat" = "köhnə məlumat";
 "məzənnə" = "məzənnə";
 "qiymət" = "qiymət";

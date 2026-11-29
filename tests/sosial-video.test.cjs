@@ -551,6 +551,13 @@ test("sosial-video: weather post text — the weather page link, Open-Meteo CC B
   assert.ok(state.facebook["hava-2026-11-25"] && state.instagram["hava-2026-11-25"]);
   assert.deepEqual([state.v, state.t, state.topics], [{}, {}, []], "xəbər videosunun siyahısına (fasilə, hədd, mövzu) düşmür");
   assert.equal(state.hava["2026-11-24"], Date.parse(HAVA.now) / 1000);
+  // Seçim 23:47-də, paylaşma 00:00-dan sonra (2026-11-29 auditi): seçim günü yazılır, növbəti günün hava videosu ötürülmür.
+  const hx = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
+  assert.equal(hx.gun, "2026-11-24", "seçim günü xeber.json-da");
+  fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ ...hx, gun: "2026-11-24" }));
+  const late = SV.readState("/yoxdur", NOW), m2 = meta();
+  await SV.paylas({ dir, env: ENV, now: Date.parse("2026-11-24T20:05:00Z"), state: late, fetch: m2.f, log: () => {} });
+  assert.deepEqual(Object.keys(late.hava), ["2026-11-24"], "Bakı 00:05 — yenə seçim günü");
 });
 
 test("sosial-video.yml: the weather video — PR renders both samples; same check, artifact and TikTok/YouTube jobs; previews never write the list", () => {

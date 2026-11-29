@@ -84,6 +84,8 @@ Ayrıca iş axınıdır (`youtube.yml`, `youtube.cjs`): öz video xəbərlərimi
 
 - `SOCIAL_MIN_SOURCES`: neçə mənbə yazanda paylaşılsın (standart 4). Az yazsanız, post çoxalır. Telegram-ın öz həddi var (`TELEGRAM_MIN_SOURCES`, yuxarıda).
 - `SOCIAL_PER_RUN`: hər 20 dəqiqədə şəbəkəyə neçə post (standart 1).
+- `SOCIAL_COLD`: paylaşılanların siyahısı (Actions keşi) itəndə iş həmin dövrədə heç nə paylaşmır və lentdəki xəbərləri paylaşılmış sayır — köhnə xəbərlər təkrar getmir (2026-11-29). Siyahını məqsədli sıfırlayıb dərhal paylaşmaq üçün `1`.
+- `TELEGRAM_CHAT`: yazılmayıbsa kanal keşdə saxlanır; keş itsə bot kanalı yenidən axtarır, «izlə» botu eyni açarla işlədiyi üçün bu alınmaya bilər. Kanalın nömrəsini (`-100…`, jurnalda «kanal tapıldı») bura yazmaq daha etibarlıdır.
 
 ## Yoxlama
 

@@ -135,9 +135,28 @@ final class PipelineTests: XCTestCase {
 
     func testImageProxy() {
         let url = URL(string: "https://apa.az/şəkil 1.jpg?x=1".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)!)!
-        XCTAssertTrue(ImageProxy.sized(url, width: 420)?.absoluteString.hasPrefix("https://wsrv.nl/?url=https%3A%2F%2Fapa.az%2F") ?? false)
-        XCTAssertTrue(ImageProxy.sized(url, width: 420)?.absoluteString.hasSuffix("&w=420&we&output=webp&q=70") ?? false)
-        XCTAssertNil(ImageProxy.sized(URL(string: "https://x.az/a.svg")!, width: 420))
+        // Saytın sırası (app.js `sized`): öz şəkil keşimiz, sonra eyni sorğu wsrv.nl-dən.
+        let both = ImageProxy.candidates(url, pixels: 420).map(\.absoluteString)
+        XCTAssertEqual(both.count, 2)
+        XCTAssertTrue(both[0].hasPrefix("https://img.8ulduz.az/?url=https%3A%2F%2Fapa.az%2F"))
+        XCTAssertTrue(both[1].hasPrefix("https://wsrv.nl/?url=https%3A%2F%2Fapa.az%2F"))
+        // 420 px img.8ulduz.az-da yoxdur (400 verir): ən yaxın böyük en 480.
+        XCTAssertTrue(both.allSatisfy { $0.hasSuffix("&w=480&we&output=webp&q=70") })
+        XCTAssertEqual(ImageProxy.candidates(url, pixels: 420, ownHostUsable: false).map { $0.host }, ["wsrv.nl"])
+        XCTAssertEqual(ImageProxy.sized(url, width: 640)?.host, "img.8ulduz.az")
+        XCTAssertTrue(ImageProxy.candidates(URL(string: "https://x.az/a.svg")!, pixels: 420).isEmpty)
+    }
+
+    /// Enlər .github/img-worker/worker.js `WIDTHS` ilə eynidir: başqa en Worker-dən 400 alır.
+    func testImageWidthsMatchTheImageWorker() throws {
+        let worker = try String(contentsOf: RepoFiles.root.appendingPathComponent(".github/img-worker/worker.js"), encoding: .utf8)
+        let line = try XCTUnwrap(worker.components(separatedBy: "\n").first { $0.contains("export const WIDTHS") })
+        let numbers = line.components(separatedBy: CharacterSet.decimalDigits.inverted).compactMap(Int.init)
+        XCTAssertEqual(numbers, ImageProxy.widths)
+        XCTAssertEqual(ImageProxy.width(for: 900), 960)
+        XCTAssertEqual(ImageProxy.width(for: 1400), 960)
+        XCTAssertEqual(ImageProxy.width(for: 520), 640)
+        XCTAssertEqual(ImageProxy.width(for: 60), 96)
     }
 
     // MARK: - Mətn
@@ -244,7 +263,11 @@ final class PipelineTests: XCTestCase {
     }
 
     func testShareLinkLeadsToTheSite() {
-        XCTAssertEqual(item("abc", "Başlıq", category: "idman").shareURL?.absoluteString, "https://8ulduz.az/#/xeber/abc?b=idman")
+        // Saytın shareUrl-u ilə eyni (assets/app.js): b bölmə, h il-ay-gün-saat (item 10 dəqiqə əvvəl, 2026-10-31 11:50 UTC).
+        XCTAssertEqual(item("abc", "Başlıq", category: "idman").shareURL?.absoluteString, "https://8ulduz.az/#/xeber/abc?b=idman&h=26103111")
+        XCTAssertEqual(item("0123456789abcdef", "Başlıq").shareURL?.absoluteString, "https://www.8ulduz.az/0123456789abcdef?h=26103111")
+        XCTAssertEqual(Article.shareHour("2026-11-29T08:15:00+00:00"), "26112908")
+        XCTAssertEqual(Article.shareHour(""), "")
     }
 
     func testRoadItems() {

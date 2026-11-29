@@ -1174,13 +1174,15 @@ function syncNewPill() {
 // Qaytarır: şəkillər gəlib açılanda (decode) həll olan söz, ən çox WARM_WAIT_MS (sahib 2026-11-26: «son xəbər şəkilləri anında yüklənmir»).
 // loadLatest yeni kartları bundan sonra çəkir: kart ekrana boş şəkil qutusu ilə düşmür. wsrv.nl təzə şəkli ilk dəfə 0,4–1,7 s-də verir.
 const WARM_WAIT_MS = 1500;
+// Kartın şəkli (sized(…, 360)) əvvəlcədən: ağır orijinal (proksisiz sayt) istənmir; əvvəl siyasət, sonra ünvan (kartdakı sorğu ilə eyni olsun).
+const warmPic = a => { const u = imgUrl(a) && sized(imgUrl(a), 360); return u && !heavyImage(u) && globalThis.Image && Object.assign(new Image(), { referrerPolicy: "no-referrer", src: u }); };
 function warmLatest(d) {
   const { name, slug } = route(), cat = name == "section" ? slug : name == "home" ? "" : null; // bölmədə yalnız onun xəbərləri
   if (cat == null || !Array.isArray(d?.articles) || !globalThis.Image) return;
   const known = new Set(S.data?.articles?.map(a => a.id)), got = [];
   for (const a of picFirst(byDate(filtered(d.articles).filter(a => a.category !== "prezident" && (!cat || a.category == cat) && !known.has(a.id)))).slice(0, 8)) {
-    const u = imgUrl(a) && sized(imgUrl(a), 360);
-    if (u && !heavyImage(u)) got.push(Object.assign(new Image(), { referrerPolicy: "no-referrer", src: u }).decode?.().catch(() => {})); // əvvəl siyasət, sonra ünvan
+    const i = warmPic(a);
+    if (i) got.push(i.decode?.().catch(() => {}));
   }
   return got.length && Promise.race([Promise.all(got), new Promise(r => setTimeout(r, WARM_WAIT_MS))]);
 }
@@ -2362,10 +2364,11 @@ function articleView(id) {
 // Saytın dili bota ön şəkilçi ilə gedir (en-, ru-, tr-): bot o dildə yazır və o dildəki xəbərləri göndərir. Azərbaycan dilində şəkilçi yoxdur.
 const tgPre = () => uiLang(S.lang) ? S.lang + "-" : "";
 const tgIzle = (k, who) => { const bot = window.SITE_CONFIG?.tgBot; return bot ? `<a class="pill tg-izle" href="https://t.me/${bot}?start=${tgPre()}${k}" ${OUT}>📩 ${who ? esc(who) + ": " : ""}Telegram-da izlə</a>` : ""; };
+const lost = (what, why) => `<div class="empty"><h1 style="color:var(--fg)">${what} tapılmadı</h1><p>${why}</p><a href="#/" style="color:var(--primary);font-weight:700">← Baş səhifəyə qayıt</a></div>`;
 function listPage(title, desc, list, extra = "") {
   const shown = list.slice(0, S.shown);
   return `<div class="page-h"><div><h1>${esc(title)}</h1><p class="sec-desc">${esc(desc)}</p></div><span class="cnt">${list.length} xəbər</span></div>${extra}` +
-    (list.length ? `<div class="grid">${late(shown.map(a => cardAt(a, "h2")), LATE_LIST, 206)}</div>${list.length > shown.length ? `<button class="loadmore" data-act="more">Daha çox (${list.length - shown.length})</button>` : ""}`
+    (list.length ? `<div class="grid">${late(shown.map((a, i) => cardAt(a, "h2", "", i < LATE_LIST)), LATE_LIST, 206)}</div>${list.length > shown.length ? `<button class="loadmore" data-act="more">Daha çox (${list.length - shown.length})</button>` : ""}`
       : `<p class="empty">${S.q ? "Axtarışınıza uyğun xəbər tapılmadı. Başqa sözlərlə yoxlayın və ya dil süzgəcini dəyişin." : S.club ? "Bu mövzuda son 5 gündə xəbər tapılmadı." : "Bu bölmədə hələ xəbər yoxdur — növbəti yenilənmədə əlavə olunacaq."}</p>`);
 }
 
@@ -2429,7 +2432,7 @@ function catPool(slug, list) {
 }
 function sectionView(slug) {
   const c = CATS.find(x => x.slug === slug);
-  if (!c) return `<div class="empty"><h1 style="color:var(--fg)">Bölmə tapılmadı</h1><p>Axtardığınız bölmə mövcud deyil.</p><a href="#/" style="color:var(--primary);font-weight:700">← Baş səhifəyə qayıt</a></div>`;
+  if (!c) return lost("Bölmə", "Axtardığınız bölmə mövcud deyil.");
   const d = S.data.articles;
   let list = slug === "video" ? d.filter(a => a.video) : slug === "sondeqiqe" ? d.filter(withinHour) : d.filter(a => a.category === slug);
   loadArchive(slug);
@@ -2756,7 +2759,7 @@ function renderView() {
     const home = r.name === "home" && !S.q;
     if (S.viewHome && !home) keepHome(v); // ana səhifənin DOM-u kənara çıxanda saxlanır (restoreHome)
     if (!home || !restoreHome(v)) {
-      const body = r.name === "rates" ? ratesView() : r.name === "league" ? leagueView() : r.name === "article" ? articleView(r.id) : r.name === "sources" ? sourcesView() : r.name === "about" ? aboutView() : r.name === "notfound" ? `<div class="empty"><h1 style="color:var(--fg)">Səhifə tapılmadı</h1><p>Belə ünvan yoxdur.</p><a href="#/" style="color:var(--primary);font-weight:700">← Baş səhifəyə qayıt</a></div>` : r.name === "saved" ? savedView() : r.name === "sections" ? sectionsView() : r.name === "videos" ? videosView() : r.name === "traffic" ? trafficView() : r.name === "team" ? teamView(r) : S.q ? searchView() : r.name === "section" ? sectionView(r.slug) : homeView();
+      const body = r.name === "rates" ? ratesView() : r.name === "league" ? leagueView() : r.name === "article" ? articleView(r.id) : r.name === "sources" ? sourcesView() : r.name === "about" ? aboutView() : r.name === "notfound" ? lost("Səhifə", "Belə ünvan yoxdur.") : r.name === "saved" ? savedView() : r.name === "sections" ? sectionsView() : r.name === "videos" ? videosView() : r.name === "traffic" ? trafficView() : r.name === "team" ? teamView(r) : S.q ? searchView() : r.name === "section" ? sectionView(r.slug) : homeView();
       // Məzmun dəyişməyibsə DOM toxunulmur.
       const page = err + body;
       if (page !== S.viewPage) { S.viewPage = page; patchView(v, page); }
@@ -2790,10 +2793,12 @@ function pageView(name) {
 }
 // Niyyətlə əvvəlcədən yükləmə (2026-11-09): barmaq keçidə toxunan andan (pointerdown) klikə ~100 ms var — bölmənin arxivi, cədvəlin idman
 // faylı, nadir səhifələrin modulu, komanda modulu o anda istənir; kompüterdə kursor menyuda 120 ms dayananda (bindNavPop). Açılışa iş düşmür.
+// Bölməyə toxunan an (2026-11-29; sahib: «bölmələrin … ani açılması, oradakı şəkillərin ani yüklənməsi»): hovuzu (catPool) qurulur — klikdəki
+// çəkiliş onu hazır tapır — və ilk kartların şəkilləri istənir (S.warm onları saxlayır: açılmış şəkil çəkilişə qədər yaddaşdan düşmür).
 function preload(h) {
-  const [, p, s] = (h || "").match(/^#\/(bolmeler|bolme|komanda|haqqinda|menbeler)(?:\/([^/?#]+))?/) || [];
+  let [, p, s] =(h || "").match(/^#\/(bolmeler|bolme|komanda|haqqinda|menbeler)(?:\/([^/?#]+))?/) || [];
   if (p === "komanda") preTeam();
-  else if (p === "bolme") { if (s === "cedvel") wantSports(); else if (s && !SERVICE_ROUTES[s] && S.data && !S.partial) loadArchive(SECTION_ALIAS[s] || s); }
+  else if (p === "bolme") { if (s === "cedvel") wantSports(); else if (s && !SERVICE_ROUTES[s] && S.data && !S.partial) { loadArchive(s = SECTION_ALIAS[s] || s); S.warm = (s === "idman" ? x => x : filtered)(catPool(s, S.data.articles.filter(a => a.category === s))).slice(0, LATE_LIST).map(warmPic); } }
   else if (p) loadPages();
 }
 const hashOf = a => a?.getAttribute("href")?.replace(/^\/(bolme\/(?!(?:namaz|hava|mezenne)\/)[^/?#]+).*/, "#/$1"); // namaz, hava, mezenne ayrıca səhifədir, bölmə deyil: arxivi əvvəlcədən istənmir

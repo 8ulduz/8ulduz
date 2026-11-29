@@ -546,6 +546,21 @@ async function igMedia(net, f) {
   return Array.isArray(r?.data) ? r.data : [];
 }
 
+// Soyuq başlanğıc (2026-11-29 auditi): siyahı tamamilə boşdursa (keş itib və ya bərpa alınmayıb), əvvəl son 3 saatın bütün namizədləri
+// hər şəbəkəyə yenidən gedirdi. İndi bu dövrə heç nə paylaşılmır: lentdəki xəbərlər (nömrə və başlıq) və icmallar paylaşılmış sayılır,
+// növbəti dövrə yalnız təzə xəbəri götürür. Siyahını məqsədli sıfırlayıb dərhal paylaşmaq: Variables SOCIAL_COLD=1.
+function seedCold(state, { articles = [], digestIndex = [], env = process.env, now = Date.now(), log = console.log } = {}) {
+  if (Object.keys(state).length || env.SOCIAL_COLD === "1") return false;
+  const nets = networks(env);
+  if (!nets.length) return false;
+  const sec = Math.floor(now / 1000);
+  const ids = [...articles.flatMap(a => [a.id, titleKey(a)]), ...digests(digestIndex, now, articles).map(d => d.id)].filter(Boolean);
+  for (const n of nets) state[n.name] = Object.fromEntries(ids.map(id => [id, sec]));
+  log(`siyahı tapılmadı (keş itib?): bu dövrə heç nə paylaşılmır, lentdəki ${articles.length} xəbər paylaşılmış sayılır (${nets.map(n => n.name).join(", ")})`
+    + (env.TELEGRAM_BOT_TOKEN && !env.TELEGRAM_CHAT ? "; Telegram kanalı yenidən axtarılacaq — Variables TELEGRAM_CHAT yazmaq daha etibarlıdır" : ""));
+  return true;
+}
+
 async function main() {
   const feed = process.argv[2] || "data/news.json";
   const stateFile = process.env.SOCIAL_STATE || ".social/posted.json";
@@ -558,6 +573,7 @@ async function main() {
   const state = readState(stateFile, now);
   let digestIndex = [];
   try { digestIndex = JSON.parse(fs.readFileSync("icmal/index.json", "utf8")); } catch {}
+  if (seedCold(state, { articles, digestIndex, now })) { fs.mkdirSync(path.dirname(stateFile), { recursive: true }); fs.writeFileSync(stateFile, JSON.stringify(state)); return; }
   const res = await run({ articles, digestIndex, now, state, policy: a => app.policyViolation(a) });
   // /ig/ səhifəsinin siyahısı (social.yml «ig» işi budağa yazır). Instagram qoşulu deyilsə və ya siyahı boşdursa fayl yazılmır.
   // Instagram-dan siyahı saatda bir dəfə və ya bu dövrədə post çıxanda soruşulur (Meta sorğu həddi; iş ~10 dəqiqədən bir işləyir).
@@ -575,6 +591,6 @@ async function main() {
   if (res.failed.length && !res.posted.length) process.exitCode = 1;
 }
 
-module.exports = { digests, candidates, networks, oauthHeader, readState, run, options, cut, sentences, describe, pageDescriptions, pageParagraphs, topicOf, sameTopic, igGrid, igRemember, igMedia, noLinks,
+module.exports = { digests, seedCold, candidates, networks, oauthHeader, readState, run, options, cut, sentences, describe, pageDescriptions, pageParagraphs, topicOf, sameTopic, igGrid, igRemember, igMedia, noLinks,
   titleKey, shareUrl, clean, TOPIC_H };   // sosial-video.cjs eyni seçim və mövzu qaydasını işlədir
 if (require.main === module) main().catch(e => { console.error(String(e?.message || e)); process.exitCode = 1; });
