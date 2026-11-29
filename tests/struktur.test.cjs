@@ -101,7 +101,8 @@ test("struktur 6: every Node script that sends or publishes stories applies the 
   // Gemini yalnız kadrdakı qolları sayır) — mətn yazmır, paylaşmır; xəbər və mətn qaydadan sosial-video.cjs və video-xeber.cjs-də keçir.
   // video-yazi.cjs: mənbə videosunun danışığını yazır (video_yazi.py, faster-whisper) — şəbəkə işi yoxdur, heç nə yazmır və paylaşmır; yazını
   // işlədən video-hesab.cjs və video-dunya.cjs yuxarıdakı siyahıdadır: yazının özü və ondan qurulan mətn xarici mənbə qaydasından orada keçir.
-  const known = new Set([...writers, "indexnow.cjs", "milli.cjs", "serve.cjs", "speed.cjs", "tixac.cjs", "meta-yoxla.cjs", "tiktok-demo.cjs", "video-arxiv.cjs", "ses-lugat.cjs", "veb-video.cjs", "video-dil.cjs", "video-menbe.cjs", "video-qayda.cjs", "video-sekil.cjs", "sekil-isit.cjs", "video-ortuk.cjs", "qaynar-hesabat.cjs", "sinaq-hesabat.cjs", "dil-yoxla.cjs", "dil-lugat.cjs", "video-futbol.cjs", "video-yazi.cjs"]);
+  // gemini-say.cjs: Gemini kvota dəftəri — yalnız sorğuları sayır (model, məqsəd), xəbər mətni görmür, heç nə yazmır və paylaşmır.
+  const known = new Set([...writers, "indexnow.cjs", "milli.cjs", "serve.cjs", "speed.cjs", "tixac.cjs", "meta-yoxla.cjs", "tiktok-demo.cjs", "video-arxiv.cjs", "ses-lugat.cjs", "veb-video.cjs", "video-dil.cjs", "video-menbe.cjs", "video-qayda.cjs", "video-sekil.cjs", "sekil-isit.cjs", "video-ortuk.cjs", "qaynar-hesabat.cjs", "sinaq-hesabat.cjs", "dil-yoxla.cjs", "dil-lugat.cjs", "video-futbol.cjs", "video-yazi.cjs", "gemini-say.cjs"]);
   const all = fs.readdirSync(path.join(root, ".github/scripts")).filter(f => f.endsWith(".cjs"));
   assert.deepEqual(all.filter(f => !known.has(f)), [], "yeni Node skripti: xəbər yazırsa policyViolation işlətsin və bu siyahıya əlavə olunsun");
 });

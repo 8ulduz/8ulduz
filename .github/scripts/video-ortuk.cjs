@@ -102,15 +102,6 @@ function qutularXam(raw) {
   }
   return qutularOf({ ortukler: out });
 }
-// Gemini sorğusu (koordinator, 2026-11-30: pulsuz günlük hədd bitdi — modulun sərfi sayılsın). Hər real sorğu jurnalda bir sətirdir:
-// «video: gemini sorğusu — yad örtük, <mərhələ>» (video-material-ın sayğacı «video: ssenari modeli» kimi bunu da sayır). Testlərin əvəzi sayılmır.
-const merhele = p => (p === PROMPT ? "tapma" : p === ON_PROMPT ? "montajdan əvvəl" : p === YOXLA_OCR ? "son qapı" : p === YOXLA_PROMPT ? "son qapı (köhnə)" : "yoxlama");
-async function sor(deps, prompt, jpg, o) {
-  if (deps?.kadrSor) return deps.kadrSor(prompt, jpg, o);
-  const r = await require("./video-menbe.cjs").kadrSor(prompt, jpg, o);
-  console.log(`video: gemini sorğusu — yad örtük, ${merhele(prompt)}${r.yox ? ` (alınmadı: ${String(r.yox).slice(0, 80)})` : ""}`);
-  return r;
-}
 async function gemini(file, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {} } = {}) {
   if (!env.GEMINI_API_KEY) return { xeta: "GEMINI_API_KEY yoxdur" };
   const M = require("./video-menbe.cjs");
@@ -119,8 +110,8 @@ async function gemini(file, { env = process.env, fetch: f = globalThis.fetch, lo
   if (!jpg.length) return { xeta: "kadr yoxdur" };
   // Cavab JSON deyilsə bir dəfə də soruşulur (2026-11-29, iş 46276682588: «cavab JSON deyil» → tapma yalnız statik qaldı, ərəbcə yazılar
   // son qapıda tutuldu). Yenə alınmasa xəta — tap statik nəticə ilə davam edir, montajdan əvvəlki yoxlama və son qapı qalır.
-  let r = await sor(deps, PROMPT, jpg, { env, fetch: f, log });
-  if (r.yox && r.yox !== "Gemini cavab vermir") r = await sor(deps, PROMPT, jpg, { env, fetch: f, log });
+  let r = await (deps.kadrSor || M.kadrSor)(PROMPT, jpg, { env, fetch: f, log });
+  if (r.yox && r.yox !== "Gemini cavab vermir") r = await (deps.kadrSor || M.kadrSor)(PROMPT, jpg, { env, fetch: f, log });
   // Yenə JSON deyilsə (2026-11-29, Misir klipi: yandırılmış yazı çox idi, iki cəhd də pozuldu) qutular xam cavabdan bir-bir oxunur.
   if (r.yox && r.raw) { const q = qutularXam(r.raw); if (q.length) return { qutular: q, xamdan: true }; }
   if (r.yox) return { xeta: r.yox };
@@ -417,7 +408,7 @@ async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch
   if (ocr) {
     let son = "";
     for (let c = 0; c < 2; c++) {   // JSON deyil və ya cavab işə yaramır — bir də
-      const r = await sor(deps, prompt, jpg, { env, fetch: f, log });
+      const r = await (deps.kadrSor || M.kadrSor)(prompt, jpg, { env, fetch: f, log });
       if (r.yox) { son = r.yox; if (r.yox === "Gemini cavab vermir") break; continue; }
       const q = tutusdur(r.j, bizim, vaxtlar);
       if (!q.yox) return q;
@@ -425,8 +416,8 @@ async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch
     }
     return { gecmir: `${son} — yoxlanmadı` };
   }
-  let r = await sor(deps, prompt, jpg, { env, fetch: f, log });
-  if (r.yox && r.yox !== "Gemini cavab vermir") r = await sor(deps, prompt, jpg, { env, fetch: f, log });   // JSON deyil — bir də
+  let r = await (deps.kadrSor || M.kadrSor)(prompt, jpg, { env, fetch: f, log });
+  if (r.yox && r.yox !== "Gemini cavab vermir") r = await (deps.kadrSor || M.kadrSor)(prompt, jpg, { env, fetch: f, log });   // JSON deyil — bir də
   if (r.yox) return { gecmir: `${r.yox} — yoxlanmadı` };
   if (r.j?.yad === false) return { ok: true };
   // Səbəb (koordinator, 2026-11-29: «səbəb yazılmayıb olmaz»): nə qalıb, harada, hansı kadrda (vaxtı ilə).
@@ -472,7 +463,7 @@ async function main() {
       const n = JSON.parse(fs.readFileSync(path.join(dir, "numune.json"), "utf8")), kecir = n.gozle === "kecir";
       const jpg = n.vaxtlar.map((_, i) => fs.readFileSync(path.join(dir, `kadr-${i + 1}.jpg`)));
       // Gemini kvotası (koordinator, 2026-11-30): PR-da nümunə qeydə alınmış real cavabla (ocr-1.json) yoxlanır — canlı açarın günlük
-      // həddindən yemir. Real Gemini yalnız əl ilə: NUMUNE_CANLI=1 (sosial-video.yml workflow_dispatch «numune»).
+      // həddindən yemir. Real Gemini yalnız əl ilə: NUMUNE_CANLI=1 (sosial-video.yml workflow_dispatch «numune» işarəsi).
       const canli = process.env.NUMUNE_CANLI === "1", qeyd = path.join(dir, "ocr-1.json");
       const deps = { kadrlar: () => jpg, ...(canli ? {} : { kadrSor: async () => ({ j: JSON.parse(fs.readFileSync(qeyd, "utf8")) }) }) };
       const r = await yoxla("numune.mp4", { env: canli ? process.env : { GEMINI_API_KEY: "qeyd" }, vaxtlar: n.vaxtlar, bizim: assYazilar(fs.readFileSync(path.join(dir, "video.ass"), "utf8")), deps });

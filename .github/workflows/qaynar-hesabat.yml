@@ -55,6 +55,8 @@ jobs:
       - name: Müqayisə
         if: github.event_name != 'pull_request'
         env:
+          # Gemini kvota dəftəri (gemini-say.cjs): canlı video işinin yazdığı fayl — yalnız oxunur, hesabata cədvəl düşür.
+          GEMINI_SAY_FAYL: .sosial-video/gemini.json
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}

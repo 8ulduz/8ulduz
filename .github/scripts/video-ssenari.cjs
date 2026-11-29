@@ -21,6 +21,8 @@ const VQ = require("./video-qayda.cjs");
 const DY = require("./dil-yoxla.cjs");
 
 const GEMINI = "https://generativelanguage.googleapis.com/v1beta/models";
+let GS = null;
+try { GS = require("./gemini-say.cjs"); } catch { /* seyrək checkout-da fayl yoxdur: sayğacsız işləyir */ }
 const FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-flash-lite-latest"];   // siyahı alınmasa
 const TEXT_MIN = 350, TEXT_MAX = 750, SOURCE_MAX = 5000, SENT_MIN = 4, SENT_MAX = 8;
 const KLIP_SAY = 8, SPARE_MIN = 3, KLIP_MAX_BYTES = 60e6;   // 8 klip: ~45 s-lik videoda kadr 3–6 s-dən bir dəyişir (video-xeber.cjs shotPlan)
@@ -53,13 +55,21 @@ async function quota(r) {
 // Mətn və ya null (heç bir model cavab vermədi: açar, limit, şəbəkə). Boş sətir — model cavab verdi, amma mətn yoxdur.
 // prompt: mətn və ya hazır hissələr ([{ text }, { inline_data }] — redaktorun şəkilləri).
 // info: cavab verən modelin adı (info.model) — video arxivinin yoxlama sübutu üçün (video-arxiv.cjs).
+// Kvota dəftəri (gemini-say.cjs; koordinator, 2026-11-29): GEMINI_SAY_FAYL verilibsə hər uğurlu sorğu məqsədi (çağıranın faylı və funksiyası)
+// və modeli ilə sayılır, günlük limiti bitən model bir saat soruşulmur, qeyri-vacib iş (GEMINI_QEYRI_VACIB=1) pay dolanda çağırmır.
 async function gemini(prompt, key, f, log, env = process.env, info = {}) {
+  const say = Boolean(GS && env.GEMINI_SAY_FAYL), kim = say ? GS.cagiran() : "";   // çağıran: ilk gözləmədən əvvəl (yığın sonra itir)
   const listed = await models(key, f);
   const order = [...new Set([env.GEMINI_MODEL, ...(listed.length ? listed : FALLBACK_MODELS)].filter(Boolean))].slice(0, 6);
+  if (say && env.GEMINI_QEYRI_VACIB === "1") {
+    const dolu = GS.doludur(order, { env });
+    if (dolu) { log(`video: Gemini çağırılmır (qeyri-vacib iş) — ${dolu}`); return null; }
+  }
   const body = JSON.stringify({ contents: [{ role: "user", parts: Array.isArray(prompt) ? prompt : [{ text: prompt }] }],
     generationConfig: { temperature: 0.3, maxOutputTokens: 8000, responseMimeType: "application/json" } });
   const tried = [];
   for (const model of order) {
+    if (say && GS.bitib(model, { env })) { tried.push(`${model}: günlük limit bitib (dəftər)`); continue; }
     for (let attempt = 0; attempt < 3; attempt++) {
       let r;
       try {
@@ -69,6 +79,7 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
       if (r.status === 429) {
         const q = await quota(r);
         tried.push(`${model}: 429${q.daily ? ` günlük limit${q.limit ? ` ${q.limit}` : ""}` : ""}`);
+        if (q.daily && say) GS.bitdi(model, q.limit, { env });
         if (q.daily) break;
         await wait(Number(env.VIDEO_GEMINI_WAIT_MS ?? 10000) * (attempt + 1)); continue;
       }
@@ -78,9 +89,11 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
       const parts = j?.candidates?.[0]?.content?.parts || [];
       log(`video: ssenari modeli ${model}`);
       info.model = model;
+      if (say) info.meqsed = GS.qeyd(model, { env, kim });
       return parts.filter(p => !p.thought).map(p => p.text || "").join("");
     }
   }
+  if (say) GS.alinmadi({ env });
   log(`video: Gemini cavab vermədi (${tried.join(", ") || "model yoxdur"})`);
   return null;
 }

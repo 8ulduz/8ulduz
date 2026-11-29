@@ -521,13 +521,13 @@ Düzəlişlər:
 - **Ölçü** (iş 46282904142, real Gemini, hər videoda 2 cəhd): aktyor 4/4 saxlanır (son qapı və montajdan əvvəl); Misir 4/4; yük maşını, Şamaxı, Şanlıurfa keçir (6/6); bu gün köhnə qapıdan keçib paylaşılmış iki videoda yad agentlik nişanı tapıldı — DHA (Çatalca, iş 46253691169) və İHA (Türkiyə, iş 46256236463). Hər ikisinin klipi yeni təmizləmə ilə montajdan əvvəlki yoxlamadan keçir.
 - **Boş cavab «yad yoxdur» deyil.** Bizim yazılar görünən kadrlarda OCR onları da oxumayıbsa, bir dəfə də soruşulur, sonra «yoxlanmadı» — video getmir.
 - **Montajdan əvvəlki yoxlama da eyni yolla** (`VO.onYoxla`, bizim siyahı boş): təmizlənmiş mənbə kadrında səhnədən başqa oxunan hər yazı yaddır.
-- **Daimi nümunə:** `tests/fixtures/ortuk-aktyor` (həmin videonun qapı kadrları və ASS-i). PR-da `sosial-video.yml` «Yad örtük nümunələri» addımı onu yoxlayır (`video-ortuk.cjs numune`): qapı buraxsa iş qırmızıdır. 2026-11-30-dan PR-da qeydə alınmış real Gemini cavabı (`ocr-1.json`) işlənir, canlı açarın kvotası yeyilmir. Real Gemini ilə yoxlamaq üçün Variables `NUMUNE_CANLI=1` qoyulur, sonra silinir. `tests/video-ortuk.test.cjs` eyni klipin yazılmış OCR cavabı ilə şəbəkəsiz yoxlayır.
+- **Daimi nümunə:** `tests/fixtures/ortuk-aktyor` (həmin videonun qapı kadrları və ASS-i). PR-da `sosial-video.yml` «Yad örtük nümunələri» addımı onu yoxlayır (`video-ortuk.cjs numune`): qapı buraxsa iş qırmızıdır. 2026-11-30-dan PR-da qeydə alınmış real Gemini cavabı (`ocr-1.json`) işlənir, canlı açarın kvotası yeyilmir. Real Gemini ilə yoxlama əl ilə olur: workflow_dispatch, «numune» işarəsi ilə. `tests/video-ortuk.test.cjs` eyni klipin yazılmış OCR cavabı ilə şəbəkəsiz yoxlayır.
 - **Səhnə yazısı — çəkilən əşyanın üzərindəki yazı** (video-material, 2026-11-29; önizləmə işi 46297134004). Hesab videosunda proyektorun gövdəsindəki «DLP TEXAS INSTRUMENTS» son qapıda yad sayıldı, halbuki mənbənin örtüyü yox idi. Sahibin hesabları (qadcet, avto servis, tikinti) məhz əşya göstərir. Təlimat dəqiqləşdi, qayda dəyişmədi:
   - `sehne: true` bunlara aiddir: çəkilən əşyanın, cihazın, qablaşdırmanın üzərindəki marka və yazı; cihazın ekranında və ya divara salınan görüntüdə görünən menyu.
   - Montajda üstə qoyulan yazı (düz, kadrın kənarına bərkidilmiş) səhnə deyil. Əşyanın loqosu «nişan» sayılmır.
   - Ölçü (iş 46298093087, real Gemini, 3 cəhd): yeni təlimatla proyektor 3/3 keçir, aktyor 3/3 saxlanır. Köhnə təlimatla da proyektor 3/3 keçdi: önizləmədəki rədd təsadüfi idi (həmin kadrlar, 4 sorğudan 1-i).
   - İkinci daimi nümunə: `tests/fixtures/ortuk-proyektor` (`numune.json` `"gozle": "kecir"`). PR-da qapı onu saxlasa iş qırmızıdır. Qapı hər iki tərəfə yoxlanır: yad örtüyü buraxmır, səhnəni yad saymır.
-- **Gemini sərfi** (koordinator, 2026-11-30: pulsuz günlük hədd 18:17 UTC-də bitdi). Hər real sorğu jurnalda bir sətirdir: «video: gemini sorğusu — yad örtük, <mərhələ>» (tapma, montajdan əvvəl, son qapı).
+- **Gemini sərfi** (koordinator, 2026-11-30: pulsuz günlük hədd 18:17 UTC-də bitdi). Sorğuları kvota dəftəri (`gemini-say.cjs`) mərhələ ilə sayır: «yad örtük: tapma / montajdan əvvəl / son qapı».
   - Bir video adətən 3 sorğu xərcləyir: tapma 1, montajdan əvvəl 1, son qapı 1. Cavab JSON deyilsə və ya boşdursa, hər mərhələ bir dəfə təkrarlanır, ən çox 6 olur. Seçimdə rədd olunan hər namizəd üçün +2 (tapma və montajdan əvvəl).
   - PR-dakı nümunə addımı artıq sorğu xərcləmir (yuxarıda).
   - **Yerli OCR (tesseract) Gemini-ni əvəz edə bilmir.** Ölçü (2026-11-30, işlər 46305955006 və 46306322683; `aze+rus+eng+tur`, psm 11/3/6, 2× böyütmə ilə və onsuz):
@@ -1471,6 +1471,28 @@ Kredit belə yazılır: öz çəkilişdə «Görüntü: 8ulduz.az», icazəli g�
 - **Kiçik fayl.** 720p-dən kiçik fayl qəbul edilmir.
 
 Rədd edilən fayl təkrar yoxlanmır. Faylı dəyişsəniz (yeni yükləmə), yenidən yoxlanır.
+
+## Gemini kvotası (koordinator, 2026-11-29; sahib: «pullu heç nə olmasın»)
+
+**Nə oldu.** 29 noyabrda pulsuz günlük limit 18:17 UTC-də bitdi: `gemini-3.5-flash-lite` 500 sorğu, üç `flash` modeli hərəsi 20. Yalnız `gemini-3.1-flash-lite` qaldı və o da bir neçə dəfə 120 s vaxt aşımı verdi. Jurnalda cəmi ~226 sorğu görünürdü (canlı video 149, önizləmələr 26, X yazıçısı 51); qalan ~350-ni kimin etdiyi bilinmirdi — yad örtük modulu və kadr yoxlamaları jurnalı susdurur, PR-lar isə hər push-da real Gemini çağırırdı. Mətn, kadr yoxlaması və yad örtük qapısı hamısı Gemini-dir: limit bitəndə heç bir mənbədən video çıxmır. Saatda ≥ 3 hədəfinin tavanı material yox, bu limitdir.
+
+**Dəftər** (`.github/scripts/gemini-say.cjs`; bütün Node çağırışları `video-ssenari.cjs` `gemini`-dən keçir):
+- hər uğurlu sorğu modeli və **məqsədi** ilə sayılır. Məqsəd çağıranın faylı və funksiyasıdır (`MEQSED` xəritəsi: mətn — xəbər/kanal/dünya/X/hesab, dil düzəlişi, kadr yoxlaması, yad örtük — tapma/montajdan əvvəl/son qapı, futbol, arxiv); xəritədə olmayan çağırış «fayl:funksiya» kimi yazılır, gizli qalmır;
+- dəftər `.sosial-video/gemini.json`-dadır (`GEMINI_SAY_FAYL`): canlı iş onu keşə yazır, önizləmə yazmır. Kvota günü üzrə — bu gün və son 7 gün;
+- hər addımın sonunda jurnala və iş xülasəsinə bir sətir: `gemini: bu addımda N sorğu (…); kvota günü … cəmi M — …`;
+- gündəlik hesabat (`qaynar-hesabat.yml`) cədvəl verir: kvota günü, sorğu sayı, nə üçün, limiti bitən model;
+- günlük limiti bitən model (429 `PerDay`) bir saat soruşulmur — əvvəl hər çağırış 4–5 boş sorğu göndərib gözləyirdi; bir saatdan sonra bir də sınanır;
+- limitin özü (`quotaValue`) dəftərdə qalır.
+
+**Kvota günü** Sakit okean vaxtı ilədir (`America/Los_Angeles`): qışda 08:00 UTC = Bakı 12:00, yayda 07:00 UTC. Yəni Bakı səhərinin (08:00–12:00) videoları dünənki payın qalığı ilə çıxır.
+
+**Pay sırası:**
+1. canlı video xətti;
+2. X yazıçısı (`x-yazici.yml`, 20 dəqiqədən bir; ölçü 29.11: 49 işdə 51 sorğu);
+3. PR yoxlamaları canlı açarı **almır**: `sosial-video.yml`-də hər `GEMINI_API_KEY` sətri `pull_request`-də boşdur. Nümunələr qeydə alınmış cavabla testlərdə yoxlanır; real Gemini yalnız əl ilə — `workflow_dispatch`, `numune` işarəli;
+4. qeyri-vacib iş (`GEMINI_QEYRI_VACIB=1`) kvotanın 80%-i dolanda Gemini-ni çağırmır. Tutum: «lite» modellərin limitlərinin cəmi.
+
+**Görünməyən:** X yazıçısı (Python) və başqa iş fayllarının sorğuları bu dəftərə düşmür — öz jurnallarında «Model: …» sətri var; önizləmə öz xülasəsinə yazır, dəftəri dəyişmir.
 
 ## Sahibin əlavə etməli olduğu icazələr
 
