@@ -117,7 +117,8 @@ məsələn ["Ganja City Stadium", "Ganja", "Azerbaijan"], ["Qardabani", "Georgia
 Yer yoxdursa []. Video əvvəlcə bu yerlərin əsl görüntüsü ilə axtarılır, başqa ölkənin və şəhərin tanınan görüntüsü götürülmür.
 "etiket": postun 3 mövzu etiketi (hashtag), {etiket_dili} və ya xəbərdəki xüsusi adla, boşluqsuz, məsələn "futbol", "PremyerLiqa",
 "Qarabağ", "neft", "hava". Partiya, siyasi şüar və təhqir yoxdur.
-Yalnız JSON qaytar, başqa heç nə: {"uygun": true, "text": "<diktor mətni>", "axtar": ["...", "..."], "yer": ["...", "..."], "etiket": ["...", "...", "..."]}
+"qisa": ekranda iri hərflə yazılan qısa başlıq (sahib, 2026-11-29: başlıq 2 dəfə böyük) — {dil}, 20–40 simvol, xəbərin əsası, tam sözlərlə, «…» və sonda nöqtə yoxdur.
+Yalnız JSON qaytar, başqa heç nə: {"uygun": true, "text": "<diktor mətni>", "qisa": "<qısa başlıq>", "axtar": ["...", "..."], "yer": ["...", "..."], "etiket": ["...", "...", "..."]}
 
 Başlıq: {title}
 Bölmə: {bolme}
@@ -125,6 +126,11 @@ Mənbə mətni:
 {source}`;
 // Profilin dili ilə göstəriş ({title}, {bolme}, {source} ssenari()-də doldurulur). PROMPT — az profilininki (testlər oxuyur).
 const yadQeyd = s => (s.yad_herf ? `, ${s.yad_herf_adi}` : "");
+// Qısa başlıq (montaj iri başlığa sığmayanda işlədir; video-xeber.cjs prepare): 12–44 simvol, «…» yoxdur, sonda nöqtə yoxdur.
+function qisaBasliq(s) {
+  const t = dilLatin(clean(s)).replace(/[.!?;:,–—-]+$/u, "").trim();
+  return t.length >= 12 && t.length <= 44 && !/…|\.\.\./.test(t) ? t : "";
+}
 const promptOf = (D = dil()) => fmt(PROMPT_SABLON, { dil: D.ssenari.dil, yad: yadQeyd(D.ssenari), nisbi: D.ssenari.nisbi_gun_misal, etiket_dili: D.ssenari.etiket_dili });
 const PROMPT = promptOf(dil("az"));
 
@@ -243,8 +249,9 @@ async function ssenari(a, page, { env = process.env, fetch: f = globalThis.fetch
   const text = dilLatin(clean(j?.text));
   const why = text ? checkText(text, `${source}\n${clean(a.title)}`, a, policy) : "cavab boşdur və ya JSON deyil";
   if (why) { log(`video: Gemini mətni qəbul olunmadı (${why}) — başqa xəbər`); return { uygun: false, sebeb: why }; }
-  const etiket = hashtags(j?.etiket);
-  return { text, axtar: queries(j?.axtar), yer: places(j?.yer), uygun: true, ...(etiket.length && !policy({ ...a, summary: etiket.join(" ") }) ? { etiket } : {}) };
+  const etiket = hashtags(j?.etiket), qisa = qisaBasliq(j?.qisa);
+  return { text, axtar: queries(j?.axtar), yer: places(j?.yer), uygun: true, ...(etiket.length && !policy({ ...a, summary: etiket.join(" ") }) ? { etiket } : {}),
+    ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}) };
 }
 
 // --- Görüntü: Pexels və Pixabay ------------------------------------------------------------------------------------------------------------------
@@ -580,4 +587,4 @@ const BANK = ["Pixabay", "Pexels"];
 const kredit = klip => [...new Set((klip || []).map(k => clean(k.kredit || k.p)).filter(Boolean))]
   .sort((a, b) => BANK.includes(a) - BANK.includes(b)).join(", ");
 
-module.exports = { bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };
+module.exports = { qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };

@@ -416,6 +416,26 @@ Hamısı `.github/scripts/video-ortuk.cjs`-dadır. Bütün növlərə şamil olu
 
 **Söndürmə:** `VIDEO_ORTUK=0` — tapma və təmizləmə. Qapı söndürülmür.
 
+## Montaj: təkrarsız klip, iri başlıq, kompaslı sonluq (sahib, 2026-11-29)
+
+**1. Klip təkrarlanmır.** Sahib: «Videoların orijinalını təkrarlayıb uzatmayaq oxunuşa görə».
+- Real klipli videonun uzunluğu klipin öz uzunluğudur (`video-xeber.cjs` `p.max_s`, 0,25 s ehtiyatla). Klip dövrə vurmur, şəkil və donmuş kadrla uzadılmır.
+- Oxunuş sığmırsa sondakı cümlələr düşür, səsi də kəsilir (`timeline`, `voiceCut`). Kəsim cümlənin ortasından olmur.
+- Klipə 3 tam cümlə sığmırsa (27.11 qaydası) video oxunuşsuz gedir: orijinal səs, ekranda başlıq, şərh paylaşım mətnində.
+- Bu hal `video.json`-da `qisaKlip`, video siyahısında `sx.qisa` kimi yazılır. Oxunuş sınağının hesabatında «qisa-klip» ayrıca sətirdir, A/B-yə qatılmır.
+
+**2. Başlıq 2 dəfə böyük.** Sahib: «digər hesablardakı kimi əsas qısa yazının şrifti indikindən 2 dəfə böyük olsun».
+- Ölçü 56/52/48 → 112/104/96, 3 sətrə qədər.
+- Tam başlıq sığmırsa ssenarinin qısa başlığı (`qisa`, 12–44 simvol) işlənir. Bu sahə xəbər, kanal və hesab ssenarilərindədir və saytın qaydasından keçir.
+- Qısa başlıq da yoxdursa ölçü 88-dən 48-ə qədər enir. Söz ortasından kəsilmir, «…» yalnız heç nə sığmayanda qoyulur.
+- Blok yuxarı qalxır, tündləşən hissə kadrın ~41%-idir (əvvəl ~33%). #452-nin «mənbənin zolağı blokun altında» qaydası blokun yeni yerinə özü uyğunlaşır (`blok(p).fadeTop`).
+
+**3. Sonluq.** Sahib: «"Dünyanın 8 tərəfindən xəbərlər" və 8 rəqəmindən sonra yaxşı görünən kompas şəkli olsun».
+- Xəbər növünün vədi (`az.json` `abune.xeber`): «Dünyanın 8 tərəfindən xəbərlər». Səslənən: «Abunə olun. Dünyanın səkkiz tərəfindən xəbərlər.»
+- Facebook, Instagram, TikTok və YouTube mətnlərindəki abunə çağırışı da bu vədi işlədir.
+- «8»-dən sonra öz çəkdiyimiz vektor kompas: ağ halqa, ağ dördbucaqlı ulduz, narıncı şimal ucu (`KOMPAS`, `kompasli`). Kənar şəkil yoxdur.
+- Hava və başqa növlərin vədi dəyişməyib.
+
 ## Seçimlərimiz
 
 | Nə | Nə etdik | Niyə |

@@ -15,7 +15,8 @@ const QRUP = { 1: "azərbaycanca danışıq", 2: "xarici dil", 3: "danışıq yo
 // rows: [{ grup, qol, dur, ig: { views, avg_ms, shares, saved, reach }, fb: { plays } }] → cədvəl sətirləri (qrup + qol üzrə).
 function cedvelSatirlari(rows) {
   const g = new Map();
-  for (const r of rows) { const k = `${r.grup}|${r.qol}`; if (!g.has(k)) g.set(k, []); g.get(k).push(r); }
+  // Qısa klip (2026-11-29): oxunuşun 3 cümləsi klipə sığmadı, video məcburən oxunuşsuz getdi — A/B-yə qatılmır, ayrıca sətir.
+  for (const r of rows) { const k = `${r.grup}|${r.qisa ? "qisa-klip" : r.qol}`; if (!g.has(k)) g.set(k, []); g.get(k).push(r); }
   return [...g.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([k, list]) => {
     const [grup, qol] = k.split("|");
     const ig = list.map(r => r.ig).filter(Boolean);
@@ -46,7 +47,7 @@ async function olc(sx, env, f = globalThis.fetch) {
   const val = (r, k) => { const m = (r?.data || []).find(x => x?.name === k); const v = m?.values?.[0]?.value ?? m?.total_value?.value; return Number.isFinite(Number(v)) ? Number(v) : null; };
   const rows = [];
   for (const [id, s] of Object.entries(sx || {})) {
-    const r = { id, grup: s.grup, qol: s.qol, dur: Number(s.dur) || 0, title: s.title, t: s.t };
+    const r = { id, grup: s.grup, qol: s.qol, dur: Number(s.dur) || 0, title: s.title, t: s.t, qisa: Boolean(s.qisa) };
     if (s.ids?.instagram) {
       const j = await get(`${encodeURIComponent(s.ids.instagram)}/insights`, { metric: "views,reach,shares,saved,ig_reels_avg_watch_time" }, PT);
       if (!j?.error) r.ig = { views: val(j, "views"), reach: val(j, "reach"), shares: val(j, "shares"), saved: val(j, "saved"), avg_ms: val(j, "ig_reels_avg_watch_time") };
