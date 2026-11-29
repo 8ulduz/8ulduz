@@ -161,7 +161,7 @@ test("ortuk: Gemini — a non-JSON answer is asked once more (finding and gate);
   const t = await VO.yoxla("v.mp4", { env, vaxtlar, deps: { kadrlar, kadrSor: async () => (m++ === 0 ? { yox: "cavab JSON deyil" } : { j: { yad: false } }) } });
   assert.deepEqual(t, { ok: true }, "JSON deyilsə bir də soruşulur");
   assert.match(VO.YOXLA_PROMPT, /MÜTLƏQ yaz: sebeb/);
-  assert.match(VO.YOXLA_PROMPT, /rəngli fon qutusu YOXDUR[sS]*YAD örtükdür/, "blokun içindəki rəngli fonlu yad altyazı bizimki sayılmır (2026-11-29, iş 46280397051)");
+  assert.match(VO.YOXLA_PROMPT, /rəngli fon qutusu YOXDUR[\s\S]*YAD örtükdür/, "blokun içindəki rəngli fonlu yad altyazı bizimki sayılmır (2026-11-29, iş 46280397051)");
   assert.match(VO.ON_PROMPT, /silinib \(bulanıq yamaq\)/);
 });
 
