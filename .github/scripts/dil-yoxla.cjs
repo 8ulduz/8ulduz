@@ -140,6 +140,9 @@ function lugat(kod = "az", { kok = KOK, ses = SES } = {}) {
   const korpusSay = new Map();
   for (const x of [...setirler(path.join(d, "korpus.txt")), ...varsa(path.join(d, "korpus-elave.txt"))]) { const [w, n] = x.split(/\s+/); korpusSay.set(lowerAz(w), Number(n) || 1); }
   const korpus = new Set(korpusSay.keys());
+  // tezlik.txt: kök lüğətindən düzələn formaların arxivdəki sayı — yalnız «oxşar söz» təklifi üçün (söz tanımağa təsir etmir).
+  const tezlik = new Map();
+  for (const x of varsa(path.join(d, "tezlik.txt"))) { const [w, n] = x.split(/\s+/); tezlik.set(lowerAz(w), Number(n) || 0); }
   // turk.txt: «taşkın → daşqın» (əl ilə, qarşılıqla); tr.txt: türk xəbərlərində işlənən, Azərbaycan lüğətində olmayan sözlər.
   const turk = new Map();
   for (const s of setirler(path.join(d, "turk.txt"))) { const [a, b = ""] = s.split(/\s*(?:→|->)\s*/); turk.set(lowerAz(a), b.trim()); }
@@ -147,7 +150,7 @@ function lugat(kod = "az", { kok = KOK, ses = SES } = {}) {
   // kalka.txt: «xəstəxanaya qaldırıl → xəstəxanaya çatdırıl» (hərfi tərcümə; ifadənin başlanğıcı)
   const kalka = new Map();
   for (const x of varsa(path.join(d, "kalka.txt"))) { const [a, b = ""] = x.split(/\s*(?:→|->)\s*/); if (a && b) kalka.set(lowerAz(a).replace(/\s+/g, " "), b.trim()); }
-  for (const w of varsa(path.join(d, "cixar.txt")).map(lowerAz)) { ad.delete(w); fel.delete(w); korpus.delete(w); korpusSay.delete(w); }
+  for (const w of varsa(path.join(d, "cixar.txt")).map(lowerAz)) { ad.delete(w); fel.delete(w); korpus.delete(w); korpusSay.delete(w); tezlik.delete(w); }
   // Oxunuş lüğəti: sozler (söz → oxunuş) və yoxlanib (qayda düz oxuyur). Baza + həftəlik əlavə (ses-lugat budağı).
   const qisaltma = new Set(), oxunus = new Map();
   let oxundu = 0;
@@ -158,7 +161,7 @@ function lugat(kod = "az", { kok = KOK, ses = SES } = {}) {
     for (const k of j.yoxlanib || []) qisaltma.add(k);
   }
   if (!oxundu) throw new Error("oxunuş lüğəti (ses-lugat.json) oxunmadı");
-  const L = { kod, ad, fel, korpus, korpusSay, turk, tr, kalka, qisaltma, oxunus, yad: { ad: new Map(), fel: new Map() } };
+  const L = { kod, ad, fel, korpus, korpusSay, tezlik, turk, tr, kalka, qisaltma, oxunus, yad: { ad: new Map(), fel: new Map() } };
   KES.set(acar, L);
   return L;
 }
@@ -241,13 +244,17 @@ function turkdur(L, w, tanindi, addir = false) {
   return L.tr.has(w) ? [w, ""] : null;
 }
 
-// Bir hərf dəyişəndə lüğətdəki söz alınırmı («stadondan» → «stadiondan»). Yalnız uzun sözdə (qısa sözdə təsadüfi oxşarlıq çoxdur) və
-// yalnız tez-tez işlənən sözə görə: kök lüğətindən düzələn və ya arxivdə ən azı OXSAR_SAY dəfə keçən. Nadir ad («Salahov») yazı
-// səhvinin «düzgün» forması sayılmır: «Malahov» ad kimi qalır.
+// Bir hərf dəyişəndə tanış söz alınırmı («stadondan» → «stadiondan»). Yalnız uzun sözdə (qısa sözdə təsadüfi oxşarlıq çoxdur) və
+// yalnız arxivdə ən azı OXSAR_SAY dəfə keçən formaya görə (korpus.txt və ya tezlik.txt). Nadir ad («Salahov») yazı səhvinin «düzgün»
+// forması sayılmır: «Malahov» ad kimi qalır.
+// Lüğətdən düzələn, amma arxivdə işlənməyən forma təklif olunmur (2026-11-29, iş 46296001211: düzgün «proyektoru» sözünə baza lüğətin
+// köhnə «projektor» kökündən «projektoru» təklif olundu və Gemini başlığı pozdu). Ölçü (arxiv, 112 min xəbər): lüğətdə olmayan və
+// bir hərf fərqli «lüğət sözü» tapılan 866 sözdən təklifi arxivdə ≥30 dəfə keçən 17-sinin hamısı düzgün təklifdir («açıkladı» →
+// «açıqladı», «program» → «proqram»); təklifi arxivdə heç keçməyən 600-dən çoxu təsadüfi oxşarlıqdır («skandal» → «sandal»).
 const ELIFBA = "abcçdeəfgğhxıijkqlmnoöprsştuüvyz";
 function oxsar(L, w) {
   if (w.length < 7) return "";
-  const tez = n => (L.korpusSay.get(n) || 0) >= OXSAR_SAY || /\((?:ad|fel)\)$/.test((yol(L, n) || [""])[0]);
+  const tez = n => (L.korpusSay.get(n) || L.tezlik.get(n) || 0) >= OXSAR_SAY;
   for (let i = 0; i <= w.length; i++) {
     const a = w.slice(0, i), b = w.slice(i);
     const namized = [];

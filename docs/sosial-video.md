@@ -951,7 +951,7 @@ Deterministikdir: model, şəbəkə və açar yoxdur (179 video 3 saniyəyə yox
 | `dil` | mətndə «ə» hərfinin payı 2%-dən azdır (Azərbaycan mətnində ~9%; türkcə və nöqtəsiz videolarda 0,6–1,7% idi) | saxlayır |
 | `qisaltma` | diktor mətnində oxunuşu oxunuş lüğətində olmayan böyük hərfli qısaltma; böyük hərflə yazılmış qısa adi söz («ADI») | saxlayır |
 | `yazilis` | oxunuşu bilinməyən hərf-rəqəm yazılışı | saxlayır |
-| `yazi` | bir hərf dəyişəndə tez-tez işlənən söz alınır («stadondan» → «stadiondan») | ən çox 2 söz qala bilər (`namelum` ilə birlikdə) |
+| `yazi` | bir hərf dəyişəndə arxivdə ən azı 30 dəfə keçən söz forması alınır («prezidneti» → «prezidenti», «program» → «proqram») | ən çox 2 söz qala bilər (`namelum` ilə birlikdə) |
 | `namelum` | lüğətdə yoxdur, yuxarıdakıların heç biri deyil | ən çox 2 söz (kökə görə sayılır: «qutab», «qutabı», «qutabın» — bir söz) |
 | `ad` | cümlə ortasında böyük hərflə yazılmış, lüğətdə və mənbə mətnində olmayan ad | saxlamır, qeyd olunur |
 | `xarici` | xarici yazılışlı ad («Beach Boys») | saxlamır, Gemini-yə qayıdır |
@@ -1065,6 +1065,7 @@ Son qapıda saxlanan videonun namizədi ötürülənlərə yazılır (`sosial-vi
   | `.github/ses-server/ses-lugat.json` | qısaltmanın oxunuşu (`sozler`), qayda düz oxuyursa `yoxlanib` |
   | `az.dic` | orfoqrafiya lüğəti: 42 937 kök, Mozilla Azərbaycan, **MPL-2.0** (`LISENZIYA.md`); dəyişdirilmir |
   | `korpus.txt`, `tr.txt` | xəbər arxivindən (112 568 Azərbaycan və 37 454 türk xəbəri): 3 saytda keçən Azərbaycan sözləri və türk sözləri; `dil-lugat.cjs qur` |
+  | `tezlik.txt` | kök lüğətindən düzələn söz formalarının arxivdəki sayı (≥30 dəfə, 5 430 forma) — yalnız «yazı səhvi ola bilər (X)» təklifi üçün; `dil-lugat.cjs qur` |
 
 - **Həftəlik hesabat** (`dil-hesabat.yml`, bazar ertəsi 07:23 Bakı, əl ilə də): son 7 günün video işlərinin jurnalından — neçə mətn və video yoxlandı, neçəsi Gemini ilə düzəldi, neçəsi saxlandı, səsi dinlənən və söz itən videolar, dinləmənin vaxtı, ən çox rast gələn şübhəli sözlər (lüğətə namizəd). Hesabat işin xülasəsində və tarixçəsiz `dil-lugat` budağındakı `hesabat.md`-dədir. Eyni iş xəbər arxivindən yeni sözləri həmin budağa yazır (`korpus-elave.txt`, `tr-elave.txt`); video işi onları baza ilə birləşdirir. Main-ə heç nə yazılmır.
 - Sözün niyə tanındığını görmək: `node .github/scripts/dil-yoxla.cjs izah evlərimizdədir taşkın`.
@@ -1075,6 +1076,7 @@ Son qapıda saxlanan videonun namizədi ötürülənlərə yazılır (`sosial-vi
 
 - **Qrammatika** (uzlaşma, hal, cümlə quruluşu) — 7 gündə 16 qeyd, heç biri tutulmur.
 - **Kalka**: yalnız `kalka.txt`-dəki ifadələr (34 qeyddən 14-ü). Mənası türkcədən gələn düzgün söz («çəkici» — evakuator) tutulmur.
+- **Baza lüğətin köhnə yazılışı** (video-material sessiyası, 2026-11-29, önizləmə 46296001211). Düzgün «proyektoru» sözü lüğətdə yox idi, baza lüğətdə isə köhnə «projektor» var idi: qapı «yazı səhvi ola bilər (projektoru)» dedi və Gemini başlığı pozdu («…portativ projektoru imkanları»). Düzəliş: «proyektor» `elave.txt`-də, «projektor» `cixar.txt`-də; «bir hərf fərqli söz» təklifi indi yalnız arxivdə ən azı 30 dəfə keçən formaya görə verilir (lüğətdən düzələn, amma işlənməyən forma təklif olunmur). Ölçü: arxivdə lüğətdə olmayan və bir hərf fərqli «lüğət sözü» tapılan 866 sözdən təklifi arxivdə ≥30 dəfə keçən 17-sinin hamısı düzgün təklifdir; qalanlarının çoxu təsadüfi oxşarlıq idi («skandal» → «sandal», «hepardlar» → «gepardlar»). 7 günün 179 videosunda təklif 15-dən 4-ə düşdü (çıxanlar: «razılaşlar» → «razılalar», «Çatalcada» → «çatalmada», «payışılıb» → «ayışılıb» kimi səhv təkliflər); saxlanan video sayı dəyişmədi (22), təklifsiz söz yenə şübhəli sayılır və Gemini-yə qayıdır. Baza lüğətdə başqa köhnə yazılış qala bilər — görülən söz `cixar.txt`-yə bir sətirdir.
 - **Lüğətdə olan, amma ədəbi dildə az işlənən söz** («evcilləşdirmə»): orfoqrafiya lüğətində varsa keçir. `cixar.txt` ilə çıxarmaq olar.
 - **Tək naməlum söz**: lüğətdə olmayan, türk siyahısında da olmayan bir-iki söz videonu saxlamır (yeni alınma söz də belə görünür) — Gemini-yə bir dəfə qayıdır və hesabata düşür.
 - **Ad**: mənbədə və arxivdə olmayan adın yazılışı yoxlanmır; xarici yazılışlı ad («Truth Social») yalnız əlamət varsa (w, sh, ch, th, oo, ee…) tanınır və videonu saxlamır.

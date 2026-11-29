@@ -1,0 +1,3 @@
+# Kök lüğətindən (az.dic) və arxiv lüğətindən çıxarılan sözlər: köhnəlmiş və ya orfoqrafiya lüğətinə uyğun olmayan yazılış. Hər sətirdə bir söz.
+# projektor: orfoqrafiya lüğətində «proyektor»dur (2026-11-29, iş 46296001211 — düzgün söz köhnə yazılışa «düzəldilmişdi»).
+projektor
