@@ -192,7 +192,7 @@ test("goruntu: negative stories get people-free fallback scenes; the prompt forb
 
 test("video: footage mode — clips fill 9:16 with the top clear; the lower block (Baku WS format, our colours: fade, logo and section chip, highlighted headline, captions, corner line that is also the progress bar, date and credit) inside the feed's 4:5 crop", () => {
   const p = V.prepare(fixture, { cats, footage: true }), t = V.timeline(p, null), b = V.blok(p);
-  assert.ok(p.footage && p.head.size <= 68 && p.head.lines.length * p.head.size <= V.LF.headMaxH, "başlıq bloka sığır");
+  assert.ok(p.footage && p.head.size >= 72 && p.head.size <= 112 && p.head.lines.length * p.head.size <= V.LF.headMaxH, "başlıq bloka sığır (2026-11-29: 2 dəfə böyük)");
   assert.ok(p.head.lines.every(l => V.textWidth(l, p.head.size, "black") <= V.FOOT_W), "başlıq blokun enindədir (sağda Reels düymələri)");
   assert.match(p.source, / · Görüntü: Pexels$/);
   const ev = V.ass(p, t).split("\n").filter(l => l.startsWith("Dialogue:"));
@@ -217,7 +217,8 @@ test("video: footage mode — clips fill 9:16 with the top clear; the lower bloc
   assert.ok([b.headTop, b.capTop, V.LF.lineY, srcBottom].every(y => over(y) === V.LF.fadeLayers), "başlıq, altyazı və mənbə ən tünd yerdədir");
   assert.ok(over(b.logoY) >= V.LF.fadeLayers - 4 && over(b.fadeTop - 1) === 0, "loqonun arxası tünd, blokun üstü açıq");
   assert.ok(Math.max(...span.map(s => s[1])) <= V.LF.fadeEnd && over(V.LF.fadeEnd + 1) === 0 && V.LF.fadeEnd <= 1750, "mənbə sətrindən aşağı video açıqdır (ən azı aşağı 170 px)");
-  assert.ok((V.LF.fadeEnd - b.fadeTop) / 1920 < 0.36, `tündləşən hissə ${Math.round((V.LF.fadeEnd - b.fadeTop) / 19.2)}% (əvvəl 55%)`);
+  // 2026-11-29: başlıq 2 dəfə böyüyəndə blok yuxarı qalxır — tündləşən hissə ~41%; yenə yarıdan azdır («ekranın yarısı» şikayəti, 2026-11-26).
+  assert.ok((V.LF.fadeEnd - b.fadeTop) / 1920 < 0.45, `tündləşən hissə ${Math.round((V.LF.fadeEnd - b.fadeTop) / 19.2)}% (əvvəl 55%, 2026-11-26-dan 33%)`);
   // Altyazı blokda ən çox 2 sətirdir (CAPF): 3-cü sətir künc xəttinin üstünə düşməsin (sınaq videosunda düşmüşdü).
   const long = V.prepare({ ...fixture, text: "Dələduzluq etməkdə təqsirləndirilən hüquqşünas Namizəd Səfərovun cinayət işi üzrə məhkəmə prosesi yekunlaşıb. Bakı Ağır Cinayətlər Məhkəməsində keçirilən prosesdə hökm oxunub." }, { cats, footage: true });
   assert.ok(long.chunks.length >= 3 && long.chunks.every(c => V.wrap(c, V.CAPF.size, "medium", V.CAPF.w).length <= V.CAPF.lines), "altyazı 2 sətrə bölünür");
@@ -225,11 +226,17 @@ test("video: footage mode — clips fill 9:16 with the top clear; the lower bloc
   // Blokun sırası yuxarıdan: loqo (ffmpeg) → başlıq → altyazı → künc xəttinin üfüqi hissəsi → tarix və mənbə; hamısı y 1635-ə qədər.
   // Blok Instagram-ın yazısının (y ≈ 1650) düz üstündə bitir, lentin 4:5 kəsiyinə (y 1635) sığır (sahib, 2026-11-26: Baku WS kimi aşağıda).
   assert.ok(b.logoY + V.LF.logoH < b.headTop && b.headBottom < b.capTop && b.capTop + 2 * V.CAPF.size * 1.17 <= V.LF.lineY && V.LF.lineY + V.LF.srcGap + 36 <= 1635 && V.LF.lineY + V.LF.srcGap + 36 >= 1580);
-  // Ölçülər (sahib, 2026-11-26): başlıq ≤ 56, altyazı 42, loqo 44; mətn və xətt düymə sütununa (x ≈ 950-dən) dəymir; blok kadrın ≤ 21%-i.
-  assert.ok(p.head.size <= 56 && V.CAPF.size === 42 && V.LF.logoH === 44 && V.LF.right <= 900 && V.CAPF.w === V.FOOT_W && V.LF.textX + V.FOOT_W === V.LF.right);
-  assert.ok((V.LF.lineY + V.LF.srcGap + 36 - b.logoY) / 1920 <= 0.21, `blok ${Math.round((V.LF.lineY + V.LF.srcGap + 36 - b.logoY) / 19.2)}% (əvvəl 23%)`);
+  // Ölçülər (sahib, 2026-11-26: başlıq ≤ 56; 2026-11-29: «əsas qısa yazının şrifti indikindən 2 dəfə böyük olsun» — 112/104/96, ehtiyat 88–72),
+  // altyazı 42, loqo 44; mətn və xətt düymə sütununa (x ≈ 950-dən) dəymir; blok kadrın ≤ 33%-i (3 sətir 96-lıq başlıqla).
+  assert.deepEqual(V.LF.sizes, [112, 104, 96]);
+  assert.ok(p.head.size <= 112 && V.CAPF.size === 42 && V.LF.logoH === 44 && V.LF.right <= 900 && V.CAPF.w === V.FOOT_W && V.LF.textX + V.FOOT_W === V.LF.right);
+  assert.ok((V.LF.lineY + V.LF.srcGap + 36 - b.logoY) / 1920 <= 0.33, `blok ${Math.round((V.LF.lineY + V.LF.srcGap + 36 - b.logoY) / 19.2)}% (2026-11-26: 21%, başlıq 2 dəfə böyüyəndən sonra ≤ 33%)`);
   const longHead = V.prepare({ ...fixture, title: "Bakıda sosial şəbəkələrdə avtomobillərin sərfəli şərtlərlə satışı adı ilə vətəndaşları aldadan şəxs polis tərəfindən saxlanılıb" }, { cats, footage: true });
   assert.ok(longHead.head.lines.length <= 3 && longHead.head.lines.every(l => V.textWidth(l, longHead.head.size, "black") <= V.FOOT_W) && !longHead.head.lines.at(-1).endsWith("…"), "uzun başlıq 3 sətrə qədər kiçilir, kəsilmir");
+  // Qısa başlıq (ssenarinin «qisa»-sı, 2026-11-29): tam başlıq iri ölçüyə sığmırsa ekranda o, iri ölçüdə; söz ortasından kəsilmir.
+  const qisa = V.prepare({ ...fixture, title: longHead.title, qisa: "Avtomobil satışı adı ilə dələduzluq" }, { cats, footage: true });
+  assert.ok(qisa.head.size >= 96 && qisa.head.lines.join(" ") === "Avtomobil satışı adı ilə dələduzluq", JSON.stringify(qisa.head));
+  assert.ok(V.prepare({ ...fixture, title: "Gəncədə avtobus aşıb", qisa: "Başqa" }, { cats, footage: true }).head.lines.join(" ") === "Gəncədə avtobus aşıb", "tam başlıq sığırsa o qalır");
   const head = ev.find(l => style(l) === "Head");
   assert.ok(head.includes(`\\move(100,${b.headTop + 20},100,${b.headTop}`) && /\\shad2/.test(head), "başlıq blokda, kölgəli");
   assert.ok(ev.filter(l => /^Dialogue: 4,/.test(l)).every(l => l.includes(`\\pos(100,${b.capTop})`)), "altyazılar başlığın altında");

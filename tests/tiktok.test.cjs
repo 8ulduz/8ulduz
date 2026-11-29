@@ -93,7 +93,7 @@ test("tiktok: Direct Post — refresh, creator info, FILE_UPLOAD, status; unaudi
   assert.match(logs.join("\n"), /görünmə seçilməyib \(Variables TIKTOK_PRIVACY\) — SELF_ONLY ilə göndərilir/, "standart görünmə yoxdur");
   assert.equal(init.post_info.brand_content_toggle, false);
   assert.equal(init.post_info.is_aigc, false);
-  assert.match(init.post_info.title, /^Bakıda yeni metro stansiyası b1\n\nStansiya sabah açılır\.\n\nƏtraflı: 8ulduz\.az \(keçid profildədir\)\n\nƏn vacib xəbərlər hər gün — abunə olun: @8ulduz\.az\n\n#Metro #Bakı #8ulduz #xəbərlər #Azərbaycan$/);
+  assert.match(init.post_info.title, /^Bakıda yeni metro stansiyası b1\n\nStansiya sabah açılır\.\n\nƏtraflı: 8ulduz\.az \(keçid profildədir\)\n\nDünyanın 8 tərəfindən xəbərlər — abunə olun: @8ulduz\.az\n\n#Metro #Bakı #8ulduz #xəbərlər #Azərbaycan$/);
   const size = fs.statSync(path.join(dir, "b1.mp4")).size;
   assert.deepEqual(init.source_info, { source: "FILE_UPLOAD", video_size: size, chunk_size: size, total_chunk_count: 1 });
   const put = tk.calls.find(c => c.method === "PUT");
@@ -491,7 +491,7 @@ test("tiktok: connecting — the code from the redirect address becomes an encry
 test("tiktok: caption fits TikTok (≤2200), ends with the site and hashtags", () => {
   const c = T.caption({ title: "Ş".repeat(500), summary: "Uzun ".repeat(800), hashtags: ["a b", "#c", "", "#"] });
   assert.ok(c.length <= 2200);
-  assert.match(T.caption({ title: "Başlıq", summary: "Başlıq" }), /^Başlıq\n\nƏtraflı: 8ulduz\.az \(keçid profildədir\)\n\nƏn vacib xəbərlər hər gün — abunə olun: @8ulduz\.az\n\n#8ulduz #xəbərlər #Azərbaycan$/);
+  assert.match(T.caption({ title: "Başlıq", summary: "Başlıq" }), /^Başlıq\n\nƏtraflı: 8ulduz\.az \(keçid profildədir\)\n\nDünyanın 8 tərəfindən xəbərlər — abunə olun: @8ulduz\.az\n\n#8ulduz #xəbərlər #Azərbaycan$/);
   // Abunə çağırışı (sahib, 2026-11-25): vəd video növünə görədir və videodakı ilə eynidir (bu fayl iş axınında təkdir — mətn iki yerdədir).
   const VX = require("../.github/scripts/video-xeber.cjs");
   assert.deepEqual(T.VED, Object.fromEntries(Object.entries(VX.ABUNE).map(([k, v]) => [k, v.ved])));
@@ -525,7 +525,8 @@ test("tiktok: hooked to the video module — main only, real posting runs only, 
   assert.deepEqual([...job.matchAll(/(TIKTOK_\w+): \$\{\{ secrets\.(TIKTOK_\w+) \}\}/g)].map(m => m[1] === m[2] && m[1]), ["TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN"]);
   // paylas: PR və paylas=false önizləməsində 0; yoxlandi: «Videonu yoxla» addımı keçəndə 1. Söndürülmüş maraqlı video (2026-11-26) da 0.
   assert.match(wf, /paylas: \$\{\{ steps\.sec\.outputs\.hazir == '1' && github\.event_name != 'pull_request' && \(github\.event_name != 'workflow_dispatch' \|\| inputs\.paylas\) && \(steps\.sec\.outputs\.tur != 'maraqli' \|\| vars\.MARAQLI_VIDEO == '1'\) && '1' \|\| '0' \}\}/);
-  assert.match(wf, /yoxlandi: \$\{\{ steps\.yoxla\.outcome == 'success' && '1' \|\| '0' \}\}/);
+  // Yad örtük (2026-11-29, video-ortuk.cjs): hazır videoda başqa kanalın loqosu/su nişanı/altyazısı qalıbsa da yoxlandi = 0.
+  assert.match(wf, /yoxlandi: \$\{\{ steps\.yoxla\.outcome == 'success' && steps\.ortuk\.outputs\.ok == '1' && '1' \|\| '0' \}\}/);
   assert.match(wf, /- name: Videonu yoxla\n\s+id: yoxla\n/);
   // Seçim TikTok açarı ilə də işləyir (YouTube açarı ilə də: youtube.yml); FB/IG addımı açarı əvvəlki kimi alır.
   assert.match(wf, /VIDEO_ACAR: \$\{\{ \(secrets\.FB_PAGE_TOKEN != '' \|\| \(secrets\.TIKTOK_CLIENT_KEY != '' && secrets\.TIKTOK_CLIENT_SECRET != ''\) \|\| \(secrets\.YOUTUBE_CLIENT_ID != '' && secrets\.YOUTUBE_CLIENT_SECRET != '' && secrets\.YOUTUBE_REFRESH_TOKEN != ''\)\) && '1' \|\| '0' \}\}/);

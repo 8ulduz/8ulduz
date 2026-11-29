@@ -25,7 +25,7 @@ test("video: the plan — big headline that fits, full sentences only, captions 
   assert.ok(p.quietHead && !p.say.includes(fixture.title) && !p.say.some(x => x.includes(fixture.title)), "başlıq oxunmur");
   assert.deepEqual(p.say.slice(0, -1), p.chunks, "səs izahın birinci altyazısı ilə başlayır");
   // Sahib 2026-11-25: «baxış var, lakin baxanlar hesaba abunə olmurlar» — sonluq sayta yox, abunəyə çağırır; hər növün öz vədi.
-  assert.equal(p.say.at(-1), "Abunə olun. Ən vacib xəbərlər hər gün burada.", "sonda abunə çağırışı səslənir: «Abunə olun.» ayrıca cümlədir (fasilə ilə)");
+  assert.equal(p.say.at(-1), "Abunə olun. Dünyanın səkkiz tərəfindən xəbərlər.", "sonda abunə çağırışı səslənir: «Abunə olun.» ayrıca cümlədir (fasilə ilə)");
   assert.equal(p.say.at(-1), V.abune("xeber").say);
   const fact = V.prepare({ ...fixture, tur: "maraqli", bolme: "Maraqlı" }, { cats });
   assert.equal(fact.say.at(-1), "Abunə olun. Hər gün yeni maraqlı faktlar burada.");
@@ -124,7 +124,20 @@ test("video: «8ulduz.az» is burned in at the top from the first to the last fr
   const sec = s => { const [h, m, x] = s.split(":"); return +h * 3600 + +m * 60 + +x; };
   assert.ok(hint && Math.abs(sec(span(hint)[0]) - t.outro[0]) < 0.011 && end(hint) === D && /\\pos\(540,900\).*\\1c&H0AA3F5&/.test(hint), "ipucu sonluqda, ortada, narıncı");
   assert.equal(hint.split("}").pop().replace(/\\N/g, " "), "Abunə olmaq üçün adımızın yanındakı düyməni basın");
-  assert.ok(ev.some(l => l.endsWith("}Ən vacib xəbərlər hər gün") && span(l)[0] === span(hint)[0]), "ipucunun üstündə növün vədi");
+  // Vəd (sahib, 2026-11-29): «Dünyanın 8 tərəfindən xəbərlər», 8-dən sonra boşluq və öz çəkdiyimiz kompas (halqa, ulduz, narıncı şimal).
+  // Mətn iki parçadır: «Dünyanın 8» sağ kənarı kompasdan solda, «tərəfindən xəbərlər» sol kənarı kompasdan sağda (halqa «8»-ə dəymir).
+  const ved = ev.find(l => l.endsWith("}Dünyanın 8")), ved2 = ev.find(l => l.endsWith("}tərəfindən xəbərlər"));
+  assert.ok(ved && ved2 && span(ved)[0] === span(hint)[0] && span(ved2)[0] === span(hint)[0], "ipucunun üstündə növün vədi");
+  const vx = l => { const m = l.match(/\\an([46])\\pos\((\d+),(\d+)\)/); return m && { an: +m[1], x: +m[2], y: +m[3] }; };
+  const [v1, v2] = [vx(ved), vx(ved2)];
+  assert.ok(v1.an === 6 && v2.an === 4 && v1.y === 730 && v2.y === 730, "«…8» sağa, qalanı sola yapışıq, eyni sətirdə");
+  const komp = ev.filter(l => /\\an7\\pos\(\d+,\d+\)\\fad\(300,0\)\\bord\d\\shad0.*\\p1\}m /.test(l) && span(l)[0] === span(hint)[0]);
+  assert.equal(komp.length, 3, "kompas: halqa, ulduz, şimal ucu");
+  assert.ok(komp.some(l => /\\1c&H0AA3F5&/.test(l)), "şimal ucu narıncı");
+  const kx = +komp[1].match(/\\pos\((\d+),/)[1] + 20, halqa = +komp[0].match(/\\pos\((\d+),/)[1];
+  assert.ok(kx > 540 - 400 && kx < 540, `kompas «8»-dən sonra, ortadan solda: ${kx}`);
+  // Halqa (r 26, kənar 3) ilə mətn arasında hər tərəfdən ≥ 15 piksel boşluq.
+  assert.ok(halqa - 3 - v1.x >= 15 && v2.x - (halqa + 52 + 3) >= 15, `boşluq: ${halqa - 3 - v1.x} / ${v2.x - halqa - 55}`);
   assert.ok(!/OutroBig/.test(a), "köhnə sonluq üslubu qalmayıb");
   // ffmpeg: loqo şəkli bütün video boyu (enable/zaman şərti yoxdur), zolağın içində.
   const args = V.ffmpegArgs({ tl: t, assFile: "video.ass", logo: "assets/logo.png", voiceFile: null, out: "o.mp4" });
@@ -346,7 +359,7 @@ test("sosial-video: Facebook Reels — uploaded straight to Meta (no public file
   assert.equal(fin.body.video_state, "PUBLISHED");
   assert.ok(fin.body.description.startsWith("Bakıda yeni metro stansiyası açılıb\n\nStansiya Xətai rayonundadır."));
   assert.ok(fin.body.description.includes(`Ətraflı: ${S.shareUrl(x)}`), "Facebook mətnində saytdakı xəbərin keçidi");
-  assert.ok(fin.body.description.includes("Ən vacib xəbərlər hər gün — səhifəmizi izləyin."), "Facebook mətnində abunə çağırışı (sahib, 2026-11-25)");
+  assert.ok(fin.body.description.includes("Dünyanın 8 tərəfindən xəbərlər — səhifəmizi izləyin."), "Facebook mətnində abunə çağırışı (sahib, 2026-11-25)");
   assert.equal(com.body.message, `Ətraflı: ${S.shareUrl(x)}`);
   assert.ok(state.facebook[x.id] && state.v[x.id] && state.t[S.titleKey(x)] && state.topics.length === 1);
   // Şərh icazəsi yoxdursa (pages_manage_engagement) post yenə uğurludur, jurnalda səbəb yazılır.
@@ -362,7 +375,7 @@ test("sosial-video: Instagram Reels — resumable upload, waits for FINISHED, ca
   assert.deepEqual(r, { posted: ["instagram"], failed: [] });
   const init = calls.find(c => /\/1784\/media$/.test(c.url)), up = calls.find(c => c.url.includes("/ig-api-upload/")), pub = calls.find(c => /media_publish$/.test(c.url));
   assert.equal(init.body.media_type, "REELS"); assert.equal(init.body.upload_type, "resumable"); assert.equal(init.body.thumb_offset, "1500");
-  assert.ok(init.body.caption.includes("Ən vacib xəbərlər hər gün — abunə olun: @8ulduz.az"), "Instagram mətnində abunə çağırışı: @ad basılır");
+  assert.ok(init.body.caption.includes("Dünyanın 8 tərəfindən xəbərlər — abunə olun: @8ulduz.az"), "Instagram mətnində abunə çağırışı: @ad basılır");
   assert.ok(init.body.caption.includes("Ətraflı: 8ulduz.az (keçid profildədir)") && !/https?:\/\//.test(init.body.caption), "Instagram-da keçid basılmır");
   assert.ok(init.body.caption.startsWith(x.title));
   assert.deepEqual([up.headers.authorization, up.headers.offset, up.headers.file_size], ["OAuth PAGEtoken123456", "0", "4321"]);

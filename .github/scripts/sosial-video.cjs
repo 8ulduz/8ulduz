@@ -47,6 +47,7 @@ const MV = require("./video-menbe.cjs");
 const VD = require("./video-dunya.cjs");
 const VK = require("./video-kanal.cjs");
 const VHS = require("./video-hesab.cjs");
+const VO = require("./video-ortuk.cjs");
 const VSK = require("./video-sekil.cjs");
 
 const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== "" ? Number(v) : d);
@@ -728,6 +729,37 @@ function networks(env = process.env) {
   return list;
 }
 
+// Yad örtük (sahib, 2026-11-29: «Su işarə və logoları altyazıları ya ört ya sil»; video-ortuk.cjs): seçilən videonun mənbə klipində loqo,
+// su nişanı, altyazı, başlıq zolağı axtarılır (statik + Gemini). Təmizlənə bilirsə qutular xeber.json-a (ortuk) yazılır, montaj təmizləyir;
+// təmizlənə bilmirsə (mərkəzdə böyük loqo, ortada hündür zolaq) bu klip götürülmür: seçimin dəyişiklikləri geri qaytarılır, klip
+// ötürülənlərə yazılır və eyni dövrədə növbəti namizəd seçilir (ən çox ORTUK_CEHD, 2). Söndürmək: VIDEO_ORTUK=0.
+const ORTUK_CEHD = 2;
+async function ortukluSec(args, { log = console.log, tapFn = VO.tap } = {}) {
+  const env = args.env || process.env;
+  for (let i = 0; i <= ORTUK_CEHD; i++) {
+    const snap = JSON.parse(JSON.stringify(args.state));
+    const x = await sec(args);
+    const file = x?.menbeVideo?.file ? path.join(args.dir, x.menbeVideo.file) : "";
+    if (!x || !file || env.VIDEO_ORTUK === "0" || !fs.existsSync(file)) return x;
+    const r = await tapFn(file, { env, log });
+    if (!r.redd) {
+      const xf = path.join(args.dir, "xeber.json"), j = JSON.parse(fs.readFileSync(xf, "utf8"));
+      j.ortuk = { sil: r.sil, yol: r.yol, say: r.qutular.length, ...(r.gemXeta ? { gemXeta: r.gemXeta } : {}) };
+      fs.writeFileSync(xf, JSON.stringify(j, null, 1));
+      log(`video: yad örtük — ${r.qutular.length ? `${r.qutular.length} örtük (${r.qutular.map(b => b.tip).join(", ")}), montajda təmizlənir` : "yoxdur"} (${r.yol}, ${Math.round(r.ms / 100) / 10} s)${r.gemXeta ? ` — Gemini: ${r.gemXeta}` : ""}`);
+      return x;
+    }
+    log(`video: yad örtük — klip götürülmür (${r.redd}) — ${x.title}; növbəti namizəd`);
+    const skip = { ...(args.state.skip || {}) };   // bu cəhddə ötürülən namizədlər yadda qalsın (bir də yoxlanmasın)
+    for (const k of Object.keys(args.state)) delete args.state[k];
+    Object.assign(args.state, snap, { skip: { ...(snap.skip || {}), ...skip, [x.id]: Math.floor(args.now / 1000) } });
+    for (const f of ["xeber.json", x.menbeVideo.file]) fs.rmSync(path.join(args.dir, f), { force: true });
+    output("hazir", "0");
+  }
+  log("video: yad örtük — namizədlərin kliplərini təmizləmək olmadı, bu dövrədə video yoxdur");
+  return null;
+}
+
 function output(key, value) {
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `${key}=${value}\n`);
 }
@@ -803,14 +835,14 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
   }
   // Dünya videosu (video-dunya.cjs; sahib, 2026-11-26): vaxtıdırsa əvvəl o (alınmasa maraqlı və ya xəbər); VIDEO_TUR=dunya — dərhal.
   // Mətnləri azərbaycancadır (Gemini tərcüməsi): yalnız profildə dunya: true olan dildə.
-  if (!only && tur !== "xeber" && tur !== "maraqli" && tur !== "x" && tur !== "kanal" && dil().dunya) {
+  if (!only && tur !== "xeber" && tur !== "maraqli" && tur !== "x" && tur !== "kanal" && tur !== "hesab" && dil().dunya) {
     const dq = VD.options(env), why = tur === "dunya" ? (dq.on ? "" : "dünya videosu söndürülüb (DUNYA_VIDEO=0)") : VD.due(state, now, dq);
     if (!why) { const x = await dunyaSec({ now, state, env, fetch: f, policy: xarici, cats, dir, log, post, hazirla: dunya }); if (x || tur === "dunya") return x; }
     else { log(`video: ${why}`); if (tur === "dunya") return null; }
   } else if (tur === "dunya") { log("video: dünya videosu bu dildə yoxdur"); return null; }
   // Maraqlı video: vaxtıdırsa əvvəl o (alınmasa xəbər); VIDEO_TUR=maraqli — dərhal (önizləmə və əl ilə).
   const mo = maraqliOptions(env), mArgs = { now, state, env, fetch: f, policy, dir, log, post, hazirla: maraqli };
-  if (!only && tur !== "xeber" && tur !== "x" && tur !== "dunya" && tur !== "kanal") {
+  if (!only && tur !== "xeber" && tur !== "x" && tur !== "dunya" && tur !== "kanal" && tur !== "hesab") {
     // Söndürülmüş rubrika (2026-11-26): əl ilə yalnız önizləmə (paylas=false) — sınaq yolu qalır, paylaşım yolu bağlıdır.
     const why = tur === "maraqli" ? (mo.on || !post ? "" : `${MARAQLI_SONDU} — yalnız önizləmə (paylas=false)`) : maraqliDue(state, now, mo);
     if (!why) { const x = await maraqliSec(mArgs); if (x || tur === "maraqli") return x; }
@@ -903,7 +935,7 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
     sk = await sekil(got.a, got.page, { env, fetch: f, log, dir, text: sc?.text || got.text }).catch(e => { log(`şəkil: alınmadı — ${String(e?.message || e).slice(0, 160)}`); return { list: [], kredit: "" }; });
     log(sk.list.length ? `video: görüntü — xəbərin ${sk.list.length} şəkli (${sk.kredit})` : "video: görüntü — xəbər kartı (mənbə videosu və şəkli yoxdur)");
   }
-  const x = { ...entry(got.a, sc?.text || got.text, cats), ...(sc?.text ? { ssenari: "gemini" } : {}), ...(sc?.etiket?.length ? { hashtags: sc.etiket } : {}),
+  const x = { ...entry(got.a, sc?.text || got.text, cats), ...(sc?.text ? { ssenari: "gemini" } : {}), ...(sc?.qisa ? { qisa: sc.qisa } : {}), ...(sc?.etiket?.length ? { hashtags: sc.etiket } : {}),
     ...(klip.length ? { klipler: klip.map(k => k.file), goruntu: klip.map(goruntuSetir), goruntuMenbe: VS.kredit(klip) } : {}),
     ...(mv ? { menbeVideo: mv } : {}), ...(real && !xidmetXeberi(got.a) ? { yalnizReal: true } : {}), ...(xidmetXeberi(got.a) ? { xidmet: true } : {}),
     ...(qaynar ? { qaynar: (got.qrup || [got.a.id]).map(id => qaynar.get(id)).find(Boolean) || null } : {}),
@@ -956,7 +988,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   // Oxunuş sınağı (video_qrup.py; sinaq-hesabat.cjs): qrup, qol, səs ölçüsü və şəbəkə nömrələri 21 gün saxlanır (iki həftəlik sınaq + ara).
   const sq = meta.ses_qrup || x.ses_qrup;
   if (sq && res.posted.length) (state.sx ||= {})[x.id] = { t, grup: sq.grup, qol: sq.qol, dil: sq.dil || "", tur: x.tur || "xeber", title: x.title, ids,
-    dur: Number(meta.duration) || 0, orijinal: Boolean(meta.orijinal_ses) };
+    dur: Number(meta.duration) || 0, orijinal: Boolean(meta.orijinal_ses), ...(meta.qisaKlip ? { qisa: true } : {}) };
   if (x.qaynar && res.posted.length) (state.qv ||= {})[x.id] = { t, ilk: x.qaynar.ilk, siqnal: x.qaynar.siqnal, say: x.qaynar.say, title: x.title, nets: res.posted };
   if (x.tur === "hava") { const d = /^\d{4}-\d{2}-\d{2}$/.test(String(x.gun || "")) ? x.gun : bakuClock(now).day; (state.hava ||= {})[d] = state.hava[d] || t; return res; }
   // Maraqlı video: gündəlik həddə və fasiləyə sayılır (seçimdə yazılıb), xəbər mövzularının siyahısına düşmür.
@@ -1037,7 +1069,8 @@ async function main() {
     // Qırmızı xətt 2, ikinci qapı: lent saytın öz qaydasından keçir; qayda faylı oxunmasa xəta ilə dayanır (heç nə seçilmir).
     const { app, articles } = await lent(a1);
     // xarici: dünya və X videolarının mənbəsi lentin siyahısında deyil — xarici mənbə qaydası (topics.cjs xariciPozur).
-    await sec({ articles, state, now, policy: a => app.policyViolation(a), xarici: a => app.xariciPozur(a), cats: app.CATS, dir: a2, app, arxiv: VA.kitabxana(process.env, console.log) });
+    const args = { articles, state, now, policy: a => app.policyViolation(a), xarici: a => app.xariciPozur(a), cats: app.CATS, dir: a2, app, arxiv: VA.kitabxana(process.env, console.log) };
+    await ortukluSec(args, { log: console.log });
     writeState(stateFile, state);
     return;
   }
@@ -1054,5 +1087,5 @@ async function main() {
 }
 
 module.exports = { options, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
-  maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz };
+  maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });

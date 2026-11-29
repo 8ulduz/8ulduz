@@ -110,11 +110,12 @@ Qaydalar:
 - Rəqəmi mənbədəki kimi yaz. Reklam, endirim, promokod, müəllifin xidmətləri, abunə çağırışı mətnə düşməsin.
 ${VQ.GOSTERIS}
 - basliq: 30–100 simvol, sadə cümlə; sonda nöqtə olmasın, «video» sözü olmasın.
+- qisa: ekranda iri hərflə yazılan qısa başlıq, 20–40 simvol, tam sözlərlə, «…» və sonda nöqtə yoxdur.
 - etiket: 3 mövzu etiketi ({etiket_dili}, «#»-siz, boşluqsuz).
 - "uygun": false — paylaşım reklamdırsa, mətndə üç cümləyə yetən aydın fakt yoxdursa, siyasətdirsə, Azərbaycan və ya onun rəhbərliyi
   haqqındadırsa, videoda ölüm anı, qan, meyit, ağır yaralı, çılpaqlıq varsa, film, serial və ya musiqi klipinin kadrıdırsa.
 
-Yalnız JSON qaytar: {"uygun": true, "basliq": "...", "text": "...", "etiket": ["...", "...", "..."]}
+Yalnız JSON qaytar: {"uygun": true, "basliq": "...", "qisa": "...", "text": "...", "etiket": ["...", "...", "..."]}
 
 Paylaşım (@{hesab}, Instagram): {metn}`;
 function promptOf(c, D = dil()) {
@@ -139,8 +140,8 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
     : !istiqamet(`${title} ${text}`, D) ? "15 istiqamətdən heç biri deyil"
     : VS.checkText(text, c.metn, a, policy, HED) || VS.serhAzdir(text);
   if (why) return { yox: `mətn yoxlamadan keçmədi: ${why}` };
-  const etiket = VS.hashtags(j.etiket);
-  return { title, text, ...(etiket.length ? { etiket } : {}) };
+  const etiket = VS.hashtags(j.etiket), qisa = VS.qisaBasliq(j.qisa);
+  return { title, text, ...(etiket.length ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}) };
 }
 
 // Seçim + şərh + fayl + kadr yoxlaması → xeber.json-un girişi və ya null.
@@ -166,7 +167,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     const kredit = `@${c.m.hesab} (Instagram)`, ist = istiqamet(`${s.title} ${s.text}`);
     const x = { id: c.id, tur: "hesab", kind: "hesab", title: s.title, summary: "", text: s.text, category: "", source: kredit, sourceUrl: c.link,
       publishedAt: new Date(c.at).toISOString(), alts: [], esli: { metn: c.metn.slice(0, 600), hesab: c.m.hesab }, ssenari: "gemini", baxis: c.baxis,
-      ...(ist ? { istiqamet: ist.ad } : {}), ...(s.etiket ? { hashtags: s.etiket } : {}), muellif: `@${c.m.hesab}`, klip_boyu: KLIP_BOYU,
+      ...(ist ? { istiqamet: ist.ad } : {}), ...(s.etiket ? { hashtags: s.etiket } : {}), ...(s.qisa ? { qisa: s.qisa } : {}), muellif: `@${c.m.hesab}`, klip_boyu: KLIP_BOYU,
       menbeVideo: { file: M.FAYL, url: c.video, sehife: c.link, kredit } };
     // Qan qadağası (sahib, 2026-11-27): başqa müəllifin videosunda yoxlama bağlı qapıdır — yoxlanmasa (açar, Gemini, ffmpeg) video getmir.
     const k = await (deps.kadrYoxla || M.kadrYoxla)(x, { dir, env, fetch: f, log });

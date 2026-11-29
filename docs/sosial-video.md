@@ -380,6 +380,62 @@ Xəbərdarlıq jurnalda `::warning::` kimi, xülasədə cədvəldə görünür. 
 - Facebook-un müəllif hüququ API-si (`copyright_monitoring_status` — «səhifə Video Copyright API-yə qoşulmayıb»);
 - TikTok (qaralama).
 
+## Yad örtük: mənbənin loqosu, su nişanı, altyazısı (sahib, 2026-11-29)
+
+Sahib: «Maraqlı TV-də BUS videosu — onun öz alt yazısı və loqoları görünməməlidir. Heç bir videoda belə olmasın! Su işarə və logoları altyazıları ya ört ya sil.»
+
+Nümunə: iş 46251609104, «Bakı ilə Sumqayıt arasında avtobus zolağı salınacaq», Maraqli.tv Instagram klipi. Görünənlər:
+- iki dairəvi «MARAQLI TV» loqosu;
+- «MaraqliTV» su nişanı;
+- mənbənin qırmızı zolağı və iri yazısı — bizim blokun altında qalıb, yazılar üst-üstə düşüb.
+
+Hamısı `.github/scripts/video-ortuk.cjs`-dadır. Bütün növlərə şamil olunur: mənbə videosu, Telegram/Instagram/X klipləri, dünya, hesab, qaynar hadisə.
+
+**1. Tapma** (seçimin sonunda, `sosial-video.cjs` `ortukluSec`). İki yol birlikdə işləyir; biri alınmasa o biri qalır:
+- *statik* (pulsuz, deterministik): 12 kadrda yerini dəyişməyən kəskin kənarlar. Səhnə hərəkətsizdirsə (tripod) bu yol işləmir. Kənara yaxın kiçik qutular götürülür.
+- *Gemini*: kadr yoxlamasının kadrları ilə loqo, su nişanı, altyazı, başlıq/xəbər zolağı, kanal adı, hər birinin qutusu.
+
+**2. Qərar və təmizləmə** (`qerar`; montaj `video-xeber.cjs` `ffmpegArgs` → `clipFilter`):
+- geniş klipin kəsmə pəncərəsi örtükdən yayınır (`kesmeYeri`);
+- bizim blokun zonasına düşən zolaq və yazı qeyri-şəffaf fonla örtülür, zolağın üstündən kadrın sonuna qədər;
+- kadrın içində qalan kiçik loqo və su nişanı `delogo` ilə silinir;
+- kadrın 12%-dən çoxunu tutan, mərkəzdə 3%-dən böyük olan, ortada hündür olan örtük → klip götürülmür. Seçimin izi geri qaytarılır, eyni dövrədə növbəti namizəd seçilir (ən çox 2 dəfə).
+
+**3. Bağlı qapı** (sosial-video.yml «Yad örtük (bağlı qapı)»):
+- hazır videonun 4 kadrı Gemini-yə gedir;
+- bizim «8ULDUZ.az», blok və «Mənbə: … · Görüntü: …» sətrindən başqa loqo, su nişanı, altyazı qalıbsa, ya da yoxlama alınmasa → video heç bir şəbəkəyə getmir (Facebook, Instagram, YouTube, TikTok, veb);
+- mənbə videosu olmayan video (hava, kart) yoxlanmır.
+
+**Qalır:** bizim «8ULDUZ.az» nişanımız və kredit sətri (müəllif göstərilir).
+
+**Ölçü** (iş 46259581015). Son 3 günün 24 videosu: artefaktlar 3 gün saxlanır, 7 günlük video yoxdur. Mənbə klipləri yenidən yükləndi.
+- Köhnə hazır videolarda yad örtük qalmışdı: **13/24**. Məsələn, MARAQLI TV, İHA, DHA, TGRT HABER, Daily Mail, «Київ INFO» loqoları, A Haber zolağı, su nişanları. 10-u təmiz idi, 1-i yoxlanmadı.
+- Mənbə klipləri: 14-ündə örtük tapıldı, 13-ü təmizlənir, 1-i rədd olunur (Gəncə Xəbər loqosu kadrın mərkəzində). 3 klipdə örtük yoxdur, 7 klip yüklənmədi (X ünvanlarının müddəti bitib).
+- Tapma median 4,2 s çəkir (statik + 1 Gemini sorğusu). Qapı 1 Gemini sorğusudur.
+- Avtobus klipi: təmizlənmiş montajda qapı «təmiz» dedi, kadrlar həmin işin `ortuk-olc` artefaktındadır.
+
+**Söndürmə:** `VIDEO_ORTUK=0` — tapma və təmizləmə. Qapı söndürülmür.
+
+## Montaj: təkrarsız klip, iri başlıq, kompaslı sonluq (sahib, 2026-11-29)
+
+**1. Klip təkrarlanmır.** Sahib: «Videoların orijinalını təkrarlayıb uzatmayaq oxunuşa görə».
+- Real klipli videonun uzunluğu klipin öz uzunluğudur (`video-xeber.cjs` `p.max_s`, 0,25 s ehtiyatla). Klip dövrə vurmur, şəkil və donmuş kadrla uzadılmır.
+- Oxunuş sığmırsa sondakı cümlələr düşür, səsi də kəsilir (`timeline`, `voiceCut`). Kəsim cümlənin ortasından olmur.
+- Klipə 3 tam cümlə sığmırsa (27.11 qaydası) video oxunuşsuz gedir: orijinal səs, ekranda başlıq, şərh paylaşım mətnində.
+- Bu hal `video.json`-da `qisaKlip`, video siyahısında `sx.qisa` kimi yazılır. Oxunuş sınağının hesabatında «qisa-klip» ayrıca sətirdir, A/B-yə qatılmır.
+
+**2. Başlıq 2 dəfə böyük.** Sahib: «digər hesablardakı kimi əsas qısa yazının şrifti indikindən 2 dəfə böyük olsun».
+- Ölçü 56/52/48 → 112/104/96, 3 sətrə qədər.
+- Tam başlıq sığmırsa ssenarinin qısa başlığı (`qisa`, 12–44 simvol) işlənir. Bu sahə xəbər, kanal və hesab ssenarilərindədir və saytın qaydasından keçir.
+- Qısa başlıq da yoxdursa ölçü 88-dən 48-ə qədər enir. Söz ortasından kəsilmir, «…» yalnız heç nə sığmayanda qoyulur.
+- Blok yuxarı qalxır, tündləşən hissə kadrın ~41%-idir (əvvəl ~33%). #452-nin «mənbənin zolağı blokun altında» qaydası blokun yeni yerinə özü uyğunlaşır (`blok(p).fadeTop`).
+
+**3. Sonluq.** Sahib: «"Dünyanın 8 tərəfindən xəbərlər" və 8 rəqəmindən sonra yaxşı görünən kompas şəkli olsun».
+- Xəbər növünün vədi (`az.json` `abune.xeber`): «Dünyanın 8 tərəfindən xəbərlər». Səslənən: «Abunə olun. Dünyanın səkkiz tərəfindən xəbərlər.»
+- Facebook, Instagram, TikTok və YouTube mətnlərindəki abunə çağırışı da bu vədi işlədir.
+- «8»-dən sonra öz çəkdiyimiz vektor kompas: ağ halqa, ağ dördbucaqlı ulduz, narıncı şimal ucu (`KOMPAS`, `kompasli`). Kənar şəkil yoxdur.
+- Hava və başqa növlərin vədi dəyişməyib.
+
 ## Seçimlərimiz
 
 | Nə | Nə etdik | Niyə |
