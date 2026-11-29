@@ -1,0 +1,394 @@
+#!/usr/bin/env python3
+"""Oxunuş qapısı: diktor mətni səsə düzgün hazırlanırmı və səs deyiləni deyirmi (sahib, 2026-11-29: «Başqa videoda COP 31 cop
+oxuyur və digər çoxlu səhvlər var. … Düzgün yazan və oxuyan birdəfəlik həll tap.»).
+
+Üç qat (yazı qapısı — dil-yoxla.cjs — bundan əvvəldir):
+  1. hazirla(mətn)   səsə hazırlamadan (az_text.for_voice) ƏVVƏL yazılışın düzəldilməsi — az_text-in bilmədiyi siniflər:
+                     kiçik hərfli qısaltma + rəqəm («Cop31» → «COP31»: «kop otuz bir»), tək hərf + rəqəm («G20» → «ci 20», «F-16» →
+                     «ef 16», «5G» → «5 ci»; hərf adları ses-lugat.json «tek_herf»), sürət vahidi («120 km/saat» → «saatda 120 kilometr»,
+                     «15 m/s» → «saniyədə 15 metr»), kəsr («1/8 final» → «səkkizdə bir final»), «OPEC+» → «opek plyus», rum rəqəmi
+                     («I Qarabağ müharibəsi»). Yalnız videonun səsi üçündür: saytın «Dinlə» səsi (az_text.py, ses-worker) dəyişmir.
+  2. oxunmayan(mətn) hazırlanmış mətndə səsin oxuya bilmədiyi qalıq: rəqəm, «/», «=», «@» … Olmamalıdır; varsa video getmir.
+  3. Dinleyici       geri dinləmə: səs hazır olandan sonra Whisper onu yazır, yazılan gözlənən oxunuşla hərf səviyyəsində
+                     tutuşdurulur (muqayise). İtən və ya başqa söz kimi eşidilən söz varsa cümlə başqa yazılışla bir dəfə də
+                     səsləndirilir (video_ses.py); yenə alınmırsa hesabatda qalır və son qapı (yoxla) videonu saxlayır.
+
+İşlədilmə:
+  python3 dil_oxu.py yoxla <video.json> [dinleme.json]   — son qapı: oxunmayan qalıq və dinləmə hesabatı; çıxış kodu 1 — getmir
+  python3 dil_oxu.py olc <korpus.json> <çıxış qovluğu>   — ölçü: hər Whisper modeli üçün yalan həyəcan, tutma payı, vaxt (CI)
+  VIDEO_DINLE_MODEL  Whisper modeli (faster-whisper adı; standart DINLE_MODEL)
+  DINLE_MODELLER     ölçüdə sınanan modellər, vergüllə
+"""
+import difflib
+import json
+import os
+import re
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SES = os.path.join(os.path.dirname(HERE), "ses-server")
+sys.path.insert(0, SES)
+import az_text  # noqa: E402
+
+UP, LO = az_text.UP, az_text.LO
+DINLE_MODEL = "large-v3-turbo"
+# Söz «itib» sayılır: hərflərinin bu paydan azı eşidilənlə üst-üstə düşür (ölçü: dil-olcu işi, docs/sosial-video.md «Dil qapısı»).
+ITEN_PAY = 0.5
+# Bundan qısa söz yoxlanmır: «və», «bu», «ki» Whisper-də tez-tez udulur, səsdə isə var.
+ITEN_MIN_HERF = 4
+ROMAN_AD = "Qarabağ|Vətən|Avropa|İslam|Bakı|Türk|Çeçenistan|Körfəz|Balkan"
+
+
+def tek_herf():
+    """Tək hərfin adı (G20 → «ci», F-16 → «ef»): ses-lugat.json «tek_herf», yoxdursa Azərbaycan hərf adı."""
+    try:
+        with open(os.path.join(SES, "ses-lugat.json"), encoding="utf-8") as f:
+            t = json.load(f).get("tek_herf") or {}
+    except (OSError, ValueError):
+        t = {}
+    return {k: v for k, v in t.items() if isinstance(v, str) and v and set(v) <= az_text.ALLOWED}
+
+
+TEK = tek_herf()
+
+
+def _herf(h):
+    return TEK.get(h) or az_text.LETTERS.get(az_text.lower_az(h), az_text.lower_az(h))
+
+
+def _qisaltma(m):
+    """«Cop31», «cop31», «Covid-19» → «COP31», «COVID-19»: az_text qısaltmanı yalnız böyük hərflə tanıyır."""
+    w = m.group(1)
+    for cand in (az_text.upper_az(w), w.upper()):
+        if cand != w and (cand in az_text.LEXICON or az_text.lower_az(cand) in az_text.ACRONYMS):
+            return cand + m.group(2)
+    return m.group(0)
+
+
+def _kod(m):
+    """Tək hərflər və rəqəmlərdən ibarət yazılış («G20», «F-16», «5G», «H5N1») → hərf adları və rəqəmlər ayrı-ayrı. Hərf adı böyük
+    hərflə başlayır («Ci 20»): az_text «20 ci»ni sıra sayı («iyirminci») saymasın. İki hərf yanaşıdırsa (COP31) toxunulmur."""
+    w = m.group(0)
+    if not re.search(r"\d", w) or not re.search(rf"[{UP}]", w) or re.search(rf"[{UP}]{{2}}", w):
+        return w
+    parts = re.findall(rf"\d+|[{UP}]", w)
+    return " ".join(p if p.isdigit() else _herf(p).capitalize() for p in parts)
+
+
+def _kesr(m):
+    """«1/8 final» → «səkkizdə bir final»."""
+    return f"{az_text.attach(az_text.number_words(int(m.group(1))), 'də', True)} bir {m.group(2)}"
+
+
+def hazirla(text):
+    """Səsə hazırlamadan əvvəl yazılışın düzəldilməsi (yuxarıdakı siniflər). Nəticə az_text.for_voice-a gedir."""
+    if not az_text.LEXICON:
+        az_text.load_lexicon()
+    t = str(text)
+    # Sürət: «120 km/saat», «90-110 km/s» → «saatda 120 kilometr»; «15 m/s», «15-20 m/san» → «saniyədə 15 metr»
+    reqem = r"(\d+(?:[.,]\d+)?(?:\s?[-–]\s?\d+(?:[.,]\d+)?)?)"
+    t = re.sub(reqem + r"\s?km\s?/\s?(?:saat|s|h)\b\.?", r"saatda \1 kilometr", t)
+    t = re.sub(reqem + r"\s?m\s?/\s?(?:san|s)\b\.?", r"saniyədə \1 metr", t)
+    t = re.sub(r"\bkm\s?/\s?(?:saat|s|h)\b", "kilometr saat", t)
+    # Kəsr mərhələ adı: «1/8 final»
+    t = re.sub(r"\b1/(\d{1,2})\s+(final\w*)", _kesr, t)
+    # Rum rəqəmi adın önündə: «I Qarabağ müharibəsi», «II Avropa Oyunları»
+    t = re.sub(rf"\b([IVX]{{1,4}})\s+(?=(?:{ROMAN_AD})\b)",
+               lambda m: az_text.ordinal_words(az_text.roman_value(m.group(1))) + " " if az_text.roman_value(m.group(1)) else m.group(0), t)
+    # Kiçik hərflə yazılmış qısaltma + rəqəm
+    t = re.sub(rf"(?<![{UP}{LO}\d])([{UP}{LO}]{{2,6}})(-?\d)", _qisaltma, t)
+    # Tək hərf + rəqəm: G20, F-16, U-21, A320, R-255, H5N1; rəqəm + tək hərf: 5G, 3D, 4K
+    t = re.sub(rf"(?<![{UP}{LO}\d-])[{UP}\d]+(?:-[{UP}\d]+)*(?![{UP}{LO}\d])", _kod, t)
+    # «X» sosial şəbəkəsi (rum rəqəmi deyil: az_text «X əsr»i özü oxuyur)
+    t = re.sub(r"(?<![\w-])X(?=\s+(?:sosial|hesab|platforma|şəbəkə|səhifə|paylaşım|istifadəçi)|\s*\()", "İks", t)
+    # «OPEC+» → «OPEC plyus»; etiket işarəsi oxunmur
+    t = re.sub(rf"(?<=[{UP}{LO}])\+(?=[\s.,;:!?)]|$)", " plyus", t)
+    t = re.sub(rf"#(?=[{UP}{LO}])", "", t)
+    # Qalan «/»: sözlər və rəqəmlər arasında boşluq (24/7 → 24 7, və/və ya)
+    t = re.sub(r"(?<=\w)\s?/\s?(?=\w)", " ", t)
+    return t
+
+
+def seslendir(text, hyphens=False):
+    """Videonun səsinə gedən mətn: hazirla + az_text.for_voice."""
+    return az_text.for_voice(hazirla(text), hyphens=hyphens)
+
+
+def oxunmayan(text):
+    """Səsə hazırlanmış mətndə oxunmayan qalıq: rəqəm və durğudan başqa işarələr. Boş siyahı — hər şey sözdür."""
+    v = seslendir(text)
+    return sorted(set(re.findall(r"\d+|[^\w\s.,;:!?…«»\"“”„'’()\-–—]", v)))
+
+
+# --- Geri dinləmə -------------------------------------------------------------------------------------------------------------
+def sozler(text):
+    """Müqayisə üçün sözlər: səsə gedən mətn (rəqəm, qısaltma sözlə), kiçik hərf, durğusuz."""
+    out = []
+    for part in az_text.SENT_END.split(seslendir(text).strip()):
+        said = re.sub(r"\s+", " ", az_text.fold(az_text.lower_az(part))).strip(" -")
+        out += said.replace("-", " ").split()
+    return out
+
+
+_SADE = str.maketrans({"ə": "e", "ı": "i", "ö": "o", "ü": "u", "ş": "s", "ç": "c", "ğ": "g", "q": "g", "k": "g", "x": "h", "y": "i"})
+
+
+def sade(w):
+    """Whisper-in Azərbaycan yazısındakı xırda fərqlərini udan forma: ə/e, ı/i, q/k/g, x/h, qoşa hərf."""
+    return re.sub(r"(.)\1+", r"\1", w.translate(_SADE))
+
+
+def muqayise(gozlenen, esidilen):
+    """Gözlənən və eşidilən sözlər hərf axını kimi tutuşdurulur (söz sərhədi fərqi — «bir neçə» / «birneçə» — səhv sayılmasın).
+    Qaytarır: {"soz": say, "iten": [{"soz", "pay", "esidilen"}], "oxsarliq": 0..1}. «İtən» — hərflərinin ITEN_PAY-dan azı tapılan,
+    ITEN_MIN_HERF-dən qısa olmayan söz."""
+    ref = [sade(w) for w in gozlenen]
+    a = "".join(ref)
+    hyp = [sade(w) for w in esidilen]
+    b = "".join(hyp)
+    sahib, hsahib = [], []
+    for i, w in enumerate(ref):
+        sahib += [i] * len(w)
+    for i, w in enumerate(hyp):
+        hsahib += [i] * len(w)
+    tapilan, qarsi = [0] * len(ref), [set() for _ in ref]
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    blocks = sm.get_matching_blocks()
+    for blk in blocks:
+        for k in range(blk.size):
+            tapilan[sahib[blk.a + k]] += 1
+    # itən sözün yerində eşidilən: iki uyğun blokun arasındakı eşidilən hissə
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag in ("replace", "delete"):
+            for k in range(i1, i2):
+                for j in range(j1, j2):
+                    qarsi[sahib[k]].add(hsahib[j])
+    iten = []
+    for i, w in enumerate(ref):
+        if len(w) < ITEN_MIN_HERF:
+            continue
+        pay = tapilan[i] / len(w)
+        if pay < ITEN_PAY:
+            iten.append({"soz": gozlenen[i], "pay": round(pay, 2), "esidilen": " ".join(esidilen[j] for j in sorted(qarsi[i])[:3])})
+    return {"soz": len(ref), "iten": iten, "oxsarliq": round(sm.ratio(), 3) if a or b else 1.0}
+
+
+class Dinleyici:
+    """Whisper (faster-whisper, CPU). esit(PCM 16 bit, sr) → eşidilən mətn. Model yüklənməsə __init__ xəta atır."""
+
+    def __init__(self, model=None):
+        from faster_whisper import WhisperModel
+
+        self.ad = model or os.environ.get("VIDEO_DINLE_MODEL") or DINLE_MODEL
+        t0 = time.time()
+        self.asr = WhisperModel(self.ad, device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 2)
+        self.yukleme_s, self.dinleme_s, self.ses_s = round(time.time() - t0, 1), 0.0, 0.0
+
+    def esit(self, pcm, sr):
+        import numpy as np
+
+        a = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
+        if sr != 16000:
+            a = np.interp(np.arange(0, len(a), sr / 16000), np.arange(len(a)), a).astype(np.float32)
+        t0 = time.time()
+        segs, _ = self.asr.transcribe(a, language="az", beam_size=5, temperature=0.0, condition_on_previous_text=False,
+                                      vad_filter=False, without_timestamps=True)
+        heard = " ".join(s.text.strip() for s in segs).strip()
+        self.dinleme_s += time.time() - t0
+        self.ses_s += len(a) / 16000
+        return heard
+
+    def yoxla(self, pcm, sr, text):
+        """Bir cümlənin səsi → {"metn", "esidilen", "iten": […], "oxsarliq"}."""
+        heard = self.esit(pcm, sr)
+        r = muqayise(sozler(text), sozler(az_text.lower_az(heard)))
+        return {"metn": text, "esidilen": heard, **r}
+
+
+class GeminiDinleyici:
+    """Gemini-nin səsdən mətnə yolu — yalnız ölçü üçün (olc): Whisper ilə müqayisə. İstehsalda işlədilmir: hər cümlə bir sorğudur,
+    pulsuz gündəlik limit isə ssenari və kadr yoxlamasına lazımdır; model eşitdiyini «düzəldə» də bilər."""
+
+    def __init__(self, model=None):
+        self.key = os.environ.get("GEMINI_API_KEY") or ""
+        if not self.key:
+            raise RuntimeError("GEMINI_API_KEY yoxdur")
+        self.ad = model or os.environ.get("GEMINI_DINLE_MODEL") or "gemini-flash-lite-latest"
+        self.yukleme_s, self.dinleme_s, self.ses_s = 0.0, 0.0, 0.0
+
+    def esit(self, pcm, sr):
+        import base64
+        import io
+        import urllib.request
+        import wave
+
+        buf = io.BytesIO()
+        with wave.open(buf, "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(sr)
+            w.writeframes(pcm)
+        body = json.dumps({"contents": [{"role": "user", "parts": [
+            {"text": "Bu səs yazısında Azərbaycan dilində deyilənləri eşitdiyin kimi, hərfi-hərfinə yaz. Düzəltmə, izah yazma, yalnız mətn."},
+            {"inline_data": {"mime_type": "audio/wav", "data": base64.b64encode(buf.getvalue()).decode()}}]}],
+            "generationConfig": {"temperature": 0, "maxOutputTokens": 1000}}).encode()
+        t0 = time.time()
+        heard = ""
+        for attempt in range(4):
+            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{self.ad}:generateContent", data=body,
+                                         headers={"x-goog-api-key": self.key, "content-type": "application/json"})
+            try:
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    j = json.load(r)
+                heard = "".join(p.get("text", "") for p in (j.get("candidates") or [{}])[0].get("content", {}).get("parts", []) if not p.get("thought"))
+                break
+            except Exception as e:  # noqa: BLE001 — 429/5xx: gözlə, təkrar
+                if attempt == 3:
+                    raise RuntimeError(f"Gemini: {str(e)[:120]}") from e
+                time.sleep(15 * (attempt + 1))
+        self.dinleme_s += time.time() - t0
+        self.ses_s += len(pcm) / 2 / sr
+        time.sleep(float(os.environ.get("GEMINI_DINLE_ARA_S") or 4.5))   # pulsuz səviyyənin dəqiqəlik həddi
+        return heard.strip()
+
+    yoxla = Dinleyici.yoxla
+
+
+# --- Son qapı -----------------------------------------------------------------------------------------------------------------
+def yoxla(meta_path, dinleme_path=None):
+    """Video getməzdən əvvəl: oxunmayan qalıq və dinləmə hesabatı. Qaytarır: (səbəblər, qeydlər)."""
+    with open(meta_path, encoding="utf-8") as f:
+        meta = json.load(f)
+    sebeb, qeyd = [], []
+    if str(meta.get("lang") or "az") != "az":
+        return sebeb, ["dil qapısı yalnız azərbaycancadır"]
+    for part in meta.get("oxunan") or []:
+        q = oxunmayan(part)
+        if q:
+            sebeb.append(f"oxunmayan işarə {' '.join(q)} — «{str(part)[:80]}»")
+    if not dinleme_path or not os.path.exists(dinleme_path):
+        qeyd.append("dinləmə hesabatı yoxdur (səs dinlənməyib)")
+        return sebeb, qeyd
+    with open(dinleme_path, encoding="utf-8") as f:
+        d = json.load(f)
+    if d.get("xeta"):
+        qeyd.append(f"səs dinlənmədi: {d['xeta']}")
+        if os.environ.get("VIDEO_DINLE_SERT") == "1":
+            sebeb.append("geri dinləmə alınmadı (VIDEO_DINLE_SERT=1)")
+        return sebeb, qeyd
+    iten = [(c, x) for c in d.get("cumleler") or [] for x in c.get("iten") or []]
+    qeyd.append(f"dinləmə: {d.get('model')}, {len(d.get('cumleler') or [])} cümlə, {d.get('soz', 0)} söz, itən {len(iten)}, "
+                f"yenidən səsləndirilən {d.get('tekrar', 0)}, {d.get('dinleme_s', 0)} s")
+    for c, x in iten:
+        sebeb.append(f"səsdə «{x['soz']}» eşidilmir (eşidilən: «{x.get('esidilen') or '—'}») — «{str(c.get('metn'))[:80]}»")
+    return sebeb, qeyd
+
+
+# --- Ölçü (CI) ----------------------------------------------------------------------------------------------------------------
+def _babek(text, sr=16000, tries=3):
+    import asyncio
+    import subprocess
+    import tempfile
+
+    import edge_tts
+    with tempfile.TemporaryDirectory() as d:
+        mp3 = os.path.join(d, "s.mp3")
+        for attempt in range(tries):
+            try:
+                asyncio.run(edge_tts.Communicate(text, "az-AZ-BabekNeural", rate="-10%").save(mp3))
+                break
+            except Exception:  # noqa: BLE001
+                if attempt == tries - 1:
+                    raise
+                time.sleep(5 * (attempt + 1))
+        return subprocess.run(["ffmpeg", "-loglevel", "error", "-i", mp3, "-f", "s16le", "-ac", "1", "-ar", str(sr), "pipe:1"],
+                              capture_output=True, check=True).stdout
+
+
+def olc(korpus_path, out):
+    """Korpus: {"duz": [mətn …], "sehv": [{"metn": düzgün mətn, "ses": səhv oxunan mətn, "soz": [tutulmalı sözlər]} …]}.
+    Hər model üçün: düzgün cümlələrdə yalan həyəcan (cümlə və söz payı), səhv cümlələrdə tutma, vaxt."""
+    with open(korpus_path, encoding="utf-8") as f:
+        korpus = json.load(f)
+    os.makedirs(out, exist_ok=True)
+    sr = 16000
+    sesler = [("duz", m, _babek(seslendir(m), sr)) for m in korpus["duz"]]
+    sesler += [("sehv", x, _babek(x["ses"], sr)) for x in korpus["sehv"]]
+    cemi_s = sum(len(p) for _, _, p in sesler) / 2 / sr
+    netice = []
+    for ad in [m.strip() for m in (os.environ.get("DINLE_MODELLER") or DINLE_MODEL).split(",") if m.strip()]:
+        t0 = time.time()
+        gemini = ad.startswith("gemini")
+        try:
+            d = GeminiDinleyici(ad) if gemini else Dinleyici(ad)
+        except Exception as e:  # noqa: BLE001
+            netice.append({"model": ad, "xeta": str(e)[:200]})
+            continue
+        setirler, yalan_c, yalan_s, soz, tutulan = [], 0, 0, 0, 0
+        # Gemini: limitə görə hər növdən yalnız ilk DINLE_GEMINI_SAY cümlə
+        n_gem = int(os.environ.get("DINLE_GEMINI_SAY") or 15)
+        secim = [s for nov in ("duz", "sehv") for s in [x for x in sesler if x[0] == nov][:n_gem]] if gemini else sesler
+        for nov, x, pcm in secim:
+            metn = x if nov == "duz" else x["metn"]
+            try:
+                r = d.yoxla(pcm, sr, metn)
+            except Exception as e:  # noqa: BLE001
+                netice.append({"model": ad, "xeta": str(e)[:200]})
+                break
+            if nov == "duz":
+                soz += r["soz"]
+                yalan_s += len(r["iten"])
+                yalan_c += bool(r["iten"])
+            else:
+                tutulan += bool(r["iten"])
+            setirler.append({"nov": nov, **r})
+        if netice and netice[-1].get("model") == ad:
+            continue
+        nd, ns = sum(1 for s in setirler if s["nov"] == "duz"), sum(1 for s in setirler if s["nov"] == "sehv")
+        netice.append({"model": ad, "yukleme_s": d.yukleme_s, "dinleme_s": round(d.dinleme_s, 1), "ses_s": round(cemi_s, 1),
+                       "cemi_s": round(time.time() - t0, 1), "duz": nd, "yalan_cumle": yalan_c, "yalan_soz": yalan_s, "soz": soz,
+                       "sehv": ns, "tutulan": tutulan, "setirler": setirler})
+        with open(os.path.join(out, f"dinle-{ad.replace('/', '_')}.json"), "w", encoding="utf-8") as f:
+            json.dump(netice[-1], f, ensure_ascii=False, indent=1)
+    lines = ["### Geri dinləmə ölçüsü (Babək → Whisper)", "",
+             "| Model | Yüklənmə, s | Dinləmə, s (səs, s) | Yalan həyəcan: cümlə | Yalan həyəcan: söz | Səhv oxunuşun tutulması |", "|---|---|---|---|---|---|"]
+    for r in netice:
+        if r.get("xeta"):
+            lines.append(f"| {r['model']} | — | — | xəta: {r['xeta']} | | |")
+            continue
+        lines.append(f"| {r['model']} | {r['yukleme_s']} | {r['dinleme_s']} ({r['ses_s']}) | {r['yalan_cumle']}/{r['duz']} "
+                     f"({100 * r['yalan_cumle'] / max(1, r['duz']):.1f}%) | {r['yalan_soz']}/{r['soz']} ({100 * r['yalan_soz'] / max(1, r['soz']):.2f}%) | "
+                     f"{r['tutulan']}/{r['sehv']} ({100 * r['tutulan'] / max(1, r['sehv']):.0f}%) |")
+    for r in netice:
+        if r.get("xeta"):
+            continue
+        lines += ["", f"#### {r['model']}: yalan həyəcanlar və tutulmayan səhvlər", ""]
+        for s in r["setirler"]:
+            if s["nov"] == "duz" and s["iten"]:
+                lines.append(f"- yalan həyəcan: {', '.join(x['soz'] + ' → ' + (x['esidilen'] or '∅') for x in s['iten'])} — «{s['metn']}» / eşidilən: «{s['esidilen']}»")
+            if s["nov"] == "sehv" and not s["iten"]:
+                lines.append(f"- tutulmadı: «{s['metn']}» / eşidilən: «{s['esidilen']}»")
+    md = "\n".join(lines) + "\n"
+    with open(os.path.join(out, "dinle-olcu.md"), "w", encoding="utf-8") as f:
+        f.write(md)
+    print(md)
+
+
+def main(argv):
+    if len(argv) in (2, 3) and argv[0] == "yoxla":
+        sebeb, qeyd = yoxla(*argv[1:])
+        for q in qeyd:
+            print(f"dil: {q}")
+        for s in sebeb:
+            print(f"::error::Oxunuş qapısı: {s}")
+        return 1 if sebeb else 0
+    if len(argv) == 3 and argv[0] == "olc":
+        olc(argv[1], argv[2])
+        return 0
+    print("İşlədilmə: dil_oxu.py yoxla <video.json> [dinleme.json] | olc <korpus.json> <çıxış>", file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

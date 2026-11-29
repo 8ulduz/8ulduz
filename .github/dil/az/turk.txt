@@ -1,0 +1,108 @@
+# Türkcə sızma: tərcümədə qalan türk sözü → Azərbaycan qarşılığı. Qarşılıq Gemini-yə düzəliş üçün ötürülür.
+# Bu siyahı lüğətdən üstündür: söz Azərbaycan kökündən təsadüfən düzəlsə də («için» = «iç» + «in») keçmir.
+# Şəkilçili forma da tutulur («taşkından»), əgər o forma Azərbaycan lüğətində yoxdursa.
+# Qarşılıqsız türk sözləri (xəbər arxivindən, avtomatik) tr.txt-dədir. Yeni söz = bir sətir.
+
+# Sahib, 2026-11-29: «Türk videoda daşqın yerinə taşkın yazır və oxuyur» (Mynet, Çatalca videosu)
+taşkın → daşqın
+dere → dərə
+
+# 2026-11-29: son 7 günün video ssenarilərində tapılanlar
+için → üçün
+ile → ilə
+ise → isə
+ve → və
+ilçe → rayon
+ilçə → rayon
+ticari → kommersiya
+çamur → palçıq
+takla → aşma
+refüj → ayırıcı zolaq
+refüc → ayırıcı zolaq
+mağlup → məğlub
+motokurye → motokuryer
+kaldırım → səki
+kaza → qəza
+otomobil → avtomobil
+araç → avtomobil, nəqliyyat vasitəsi
+havalimanı → hava limanı
+hastane → xəstəxana
+orantısız → qeyri-mütənasib
+açıkladı → açıqladı
+başkan → sədr, prezident
+maç → oyun, matç
+yetişkin → yetkin
+filistin → Fələstin
+gürcistan → Gürcüstan
+
+# Tərcümədə tez-tez qalan ümumi sözlər
+olarak → olaraq
+tarafından → tərəfindən
+gibi → kimi
+kadar → qədər
+önce → əvvəl
+şimdi → indi
+çok → çox
+büyük → böyük
+küçük → kiçik
+güzel → gözəl
+yağmur → yağış
+sağanak → leysan
+deprem → zəlzələ
+yangın → yanğın
+cumhurbaşkanı → prezident
+bakan → nazir
+bakanlık → nazirlik
+bakanlığı → nazirliyi
+belediye → bələdiyyə
+hükümet → hökumət
+devlet → dövlət
+savcılık → prokurorluq
+mahkeme → məhkəmə
+gözaltı → nəzarət, saxlanma
+gözaltına → nəzarətə
+tutuklandı → həbs olundu
+hayatını → həyatını
+kaybetti → itirdi
+şüpheli → şübhəli
+olay → hadisə
+ekip → qrup, briqada
+ekipler → qruplar
+itfaiye → yanğınsöndürənlər
+vatandaş → vətəndaş
+öğrenci → şagird, tələbə
+öğretmen → müəllim
+çocuk → uşaq
+kadın → qadın
+erkek → kişi
+genç → gənc
+şehir → şəhər
+köy → kənd
+mahalle → məhəllə
+cadde → küçə, prospekt
+sokak → küçə
+köprü → körpü
+uçak → təyyarə
+gemi → gəmi
+tren → qatar
+otobüs → avtobus
+kamyon → yük maşını
+görüntüler → görüntülər
+güvenlik → təhlükəsizlik
+dakika → dəqiqə
+saniye → saniyə
+hafta → həftə
+yıl → il
+dün → dünən
+yarın → sabah
+akşam → axşam
+gece → gecə
+sosyal → sosial
+medya → media
+izlenme → baxış
+şampiyon → çempion
+takım → komanda
+hakem → hakim
+gol → qol
+lig → liqa
+kulüp → klub
