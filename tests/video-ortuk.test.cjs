@@ -77,7 +77,7 @@ test("ortuk: the montage filter for the bus clip — delogo on both logos, an op
   assert.ok(!/drawbox/.test(fc), "panel yoxdur");
   // Bulanıq yamaq (koordinator, 2026-11-29: delogo zolaqlı iz qoyurdu, yük maşını videosu): hər delogo-nun yeri kəsilib bulandırılır və
   // üstünə qoyulur; boxblur radiusu ölçüyə sığır (luma ≤ yarı, xroma ≤ dörddə bir).
-  const yam = [...fc.matchAll(/\[(y0_\d)b\]crop=(\d+):(\d+):(\d+):(\d+),boxblur=lr=(\d+):lp=2:cr=(\d+):cp=2\[\1p\];\[\1a\]\[\1p\]overlay=(\d+):(\d+)/g)];
+  const yam = [...fc.matchAll(/\[(y0_\d)b\]crop=(\d+):(\d+):(\d+):(\d+),boxblur=lr=(\d+):lp=2:cr=(\d+):cp=2,format=yuva420p,geq=[^[]*\[\1p\];\[\1a\]\[\1p\]overlay=(\d+):(\d+)/g)];
   assert.equal(yam.length, 3);
   for (const [, , w, h, x, y, r, rc, ox, oy] of yam) {
     assert.ok(+r <= Math.min(+w, +h) / 2 && +rc <= Math.min(+w, +h) / 4 && ox === x && oy === y, `${w}×${h} r ${r}/${rc}`);
@@ -194,4 +194,19 @@ test("ortuk: early refusal in the pick — a clip shorter than the shortest vide
     assert.equal(r.got?.id, x("g1").id);
     assert.ok(r.logs.some(s => /montajdan əvvəl yoxlanmadı \(Gemini cavab vermir — yoxlanmadı\); son qapı yoxlayacaq/.test(s)));
   } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
+});
+
+test("ortuk: the blurred patch has soft edges (alpha ramps up over YUMSAQ px) and covers the delogo area fully; a broken Gemini JSON still yields its boxes", async () => {
+  const p = V.prepare(JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "video-xeber.json"), "utf8")), { cats: [], footage: true });
+  const o = V.ortukKlip({ file: "k.mp4", w: 576, h: 1024, cx: 0.5, d: 5 }, { sil: [{ x0: 0.3, y0: 0.44, x1: 0.68, y1: 0.5, tip: "loqo" }] }, p);
+  const fc = V.clipFilter(o, 0), dl = o.ortuk.match(/delogo=x=(\d+):y=(\d+):w=(\d+):h=(\d+)/).slice(1).map(Number), q = o.yamaq[0];
+  assert.ok(q.x <= dl[0] - VO.YUMSAQ && q.y <= dl[1] - VO.YUMSAQ && q.x + q.w >= dl[0] + dl[2] + VO.YUMSAQ && q.y + q.h >= dl[1] + dl[3] + VO.YUMSAQ, "yamağın tam bulanıq içi delogo-nu örtür");
+  assert.ok(fc.includes(`format=yuva420p,geq=lum='lum(X\\,Y)':cb='cb(X\\,Y)':cr='cr(X\\,Y)':a='255*clip(min(min(X\\,W-1-X)\\,min(Y\\,H-1-Y))/${VO.YUMSAQ}\\,0\\,1)'`), fc);
+  // Pozulmuş JSON (dırnaqlı yazı): qutular bir-bir oxunur.
+  const raw = '{"ortukler": [{"tip": "altyazi", "x0": 0.1, "y0": 0.8, "x1": 0.9, "y1": 0.9, "yazi": "he said "no" "}, {"tip":"loqo","x0":0.02,"y0":0.02,"x1":0.1,"y1":0.07}]}';
+  assert.deepEqual(VO.qutularXam(raw).map(b => [b.tip, b.y0]), [["altyazi", 0.8], ["loqo", 0.02]]);
+  const g = await VO.gemini("x.mp4", { env: { GEMINI_API_KEY: "g" }, deps: { kadrlar: () => [Buffer.from("j")], kadrSor: async () => ({ yox: "cavab JSON deyil", raw }) } });
+  assert.equal(g.qutular.length, 2);
+  assert.equal(g.xamdan, true);
+  assert.match(VO.PROMPT, /ən çox 30 simvolu, dırnaq işarəsi olmadan; ən çox 8 örtük/);
 });

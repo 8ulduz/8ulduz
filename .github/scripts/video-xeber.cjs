@@ -638,7 +638,10 @@ function clipFilter(c, i) {
   let out = `${body}[y${i}_0]`;
   c.yamaq.forEach((q, k) => {
     const a = `y${i}_${k}`;
-    out += `;[${a}]split=2[${a}a][${a}b];[${a}b]crop=${q.w}:${q.h}:${q.x}:${q.y},boxblur=lr=${q.r}:lp=2:cr=${q.rc}:cp=2[${a}p];[${a}a][${a}p]overlay=${q.x}:${q.y}[y${i}_${k + 1}]`;
+    // Kənar yumşaq (alfa kənardan YUMSAQ piksel içəri 0 → 255): düzbucaqlının sərt kənarı görünmür.
+    // Filtr qrafında ifadənin içindəki vergül «\,» ilə qaçırılır.
+    const F = require("./video-ortuk.cjs").YUMSAQ, alfa = `255*clip(min(min(X\\,W-1-X)\\,min(Y\\,H-1-Y))/${F}\\,0\\,1)`;
+    out += `;[${a}]split=2[${a}a][${a}b];[${a}b]crop=${q.w}:${q.h}:${q.x}:${q.y},boxblur=lr=${q.r}:lp=2:cr=${q.rc}:cp=2,format=yuva420p,geq=lum='lum(X\\,Y)':cb='cb(X\\,Y)':cr='cr(X\\,Y)':a='${alfa}'[${a}p];[${a}a][${a}p]overlay=${q.x}:${q.y}[y${i}_${k + 1}]`;
   });
   return `${out};[y${i}_${c.yamaq.length}]setsar=1[c${i}]`;
 }

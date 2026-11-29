@@ -78,7 +78,8 @@ const PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Kadrlar ba
 örtükləri tap: kanal və ya saytın loqosu, su nişanı (yarımşəffaf yazı), yandırılmış altyazı, başlıq və ya xəbər zolağı (ticker), @hesab, kanal
 adı, ekrandakı reklam. Hadisənin özünə aid olan yazılar (küçə lövhəsi, maşın nömrəsi, köynəkdəki yazı, mağaza adı) örtük DEYİL.
 Hər örtük üçün qutu ver — kadrın enində və hündürlüyündə 0–1 kəsrlə (x0, y0 sol yuxarı, x1, y1 sağ aşağı), bütün kadrlarda tutduğu sahə.
-Yeri kadrdan kadra dəyişirsə hereketli: true.
+Yeri kadrdan kadra dəyişirsə hereketli: true. "yazi" — örtükdəki yazının ən çox 30 simvolu, dırnaq işarəsi olmadan; ən çox 8 örtük
+(eyni yerdəki yazıları bir qutuya birləşdir).
 Yalnız JSON qaytar: {"ortukler": [{"tip": "loqo|su_nisani|altyazi|zolaq|kanal_adi", "x0": 0.05, "y0": 0.03, "x1": 0.2, "y1": 0.11, "hereketli": false, "yazi": "..."}]}
 Örtük yoxdursa: {"ortukler": []}.`;
 const kesr = v => (Number.isFinite(Number(v)) ? Math.max(0, Math.min(1, Number(v))) : NaN);
@@ -91,6 +92,16 @@ function qutularOf(j) {
   }
   return out;
 }
+// Pozulmuş JSON-dan qutular: hər {…"tip"…} parçası ayrıca; rəqəmlər açarına görə.
+function qutularXam(raw) {
+  const out = [];
+  for (const m of String(raw || "").matchAll(/\{[^{}]*"tip"[^{}]*\}/g)) {
+    const v = k => { const r = m[0].match(new RegExp(`"${k}"\\s*:\\s*(-?[\\d.]+)`)); return r ? Number(r[1]) : NaN; };
+    const tip = (m[0].match(/"tip"\s*:\s*"(\w+)"/) || [])[1];
+    out.push({ tip, x0: v("x0"), y0: v("y0"), x1: v("x1"), y1: v("y1"), hereketli: /"hereketli"\s*:\s*true/.test(m[0]) });
+  }
+  return qutularOf({ ortukler: out });
+}
 async function gemini(file, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {} } = {}) {
   if (!env.GEMINI_API_KEY) return { xeta: "GEMINI_API_KEY yoxdur" };
   const M = require("./video-menbe.cjs");
@@ -101,6 +112,8 @@ async function gemini(file, { env = process.env, fetch: f = globalThis.fetch, lo
   // son qapıda tutuldu). Yenə alınmasa xəta — tap statik nəticə ilə davam edir, montajdan əvvəlki yoxlama və son qapı qalır.
   let r = await (deps.kadrSor || M.kadrSor)(PROMPT, jpg, { env, fetch: f, log });
   if (r.yox && r.yox !== "Gemini cavab vermir") r = await (deps.kadrSor || M.kadrSor)(PROMPT, jpg, { env, fetch: f, log });
+  // Yenə JSON deyilsə (2026-11-29, Misir klipi: yandırılmış yazı çox idi, iki cəhd də pozuldu) qutular xam cavabdan bir-bir oxunur.
+  if (r.yox && r.raw) { const q = qutularXam(r.raw); if (q.length) return { qutular: q, xamdan: true }; }
   if (r.yox) return { xeta: r.yox };
   return { qutular: qutularOf(r.j) };
 }
@@ -196,7 +209,7 @@ function zum(sil, m, W, Hh, blokUst, max = ZUM_MAX) {
 // (≤ ZUM_MAX) və pəncərənin sürüşdürülməsi ilə örtükləri kadrdan çıxarmaq. Əvvəl hamısını, sonra kənardakıları (kadrın kənarından
 // KENAR qədər) və blokun zonasındakı geniş zolağı sınayır; ən kiçik böyütmə seçilir, pəncərə əvvəlki yerinə ən yaxın. Alınmasa null
 // (zum — yalnız zolaq, sonra delogo + bulanıq yamaq). Qaytarır: xəritə { sx, sy, ox, oy, z, cixan } (cixan — kadrdan çıxan qutuların sayı).
-const KENAR = 0.2, PAY = 10, CIXAR_MAX = 1.2;   // loqo üçün yüngül böyütmə (zolaq üçün zum — ZUM_MAX)
+const KENAR = 0.2, PAY = 10, CIXAR_MAX = 1.2, YUMSAQ = 18;   // YUMSAQ: yamağın kənarında tədricən şəffaflaşma (px)   // loqo üçün yüngül böyütmə (zolaq üçün zum — ZUM_MAX)
 function cixar(sil, m, W, Hh, blokUst, max = CIXAR_MAX) {
   const qs = (sil || []).map(b => ({ b, q: cixisQutu(b, m, W, Hh) })).filter(x => x.q);
   if (!qs.length) return null;
@@ -228,7 +241,7 @@ function yamaqlar(sil, m, W, Hh, blokUst) {
   for (const b of sil || []) {
     const q = cixisQutu(b, m, W, Hh);
     if (!q || (q.y1 > blokUst - 10 && genis(q, W))) continue;   // kadrdan kənar və ya panelin altında
-    const x = Math.max(0, q.x0 - 12), y = Math.max(0, q.y0 - 12), w = Math.min(W, q.x1 + 12) - x, h = Math.min(Hh, q.y1 + 12) - y;
+    const e = 6 + YUMSAQ, x = Math.max(0, q.x0 - e), y = Math.max(0, q.y0 - e), w = Math.min(W, q.x1 + e) - x, h = Math.min(Hh, q.y1 + e) - y;   // içi delogo-nu tam örtür, kənarı yumşaq
     const ew = w - (w % 2), eh = h - (h % 2), kic = Math.min(ew, eh);   // boxblur: luma radiusu ≤ ölçünün yarısı, xroma (yuv420) ≤ dörddə biri
     if (kic > 8) out.push({ x, y, w: ew, h: eh, r: Math.max(1, Math.min(40, Math.floor(kic / 2) - 1)), rc: Math.max(1, Math.min(20, Math.floor(kic / 4) - 1)) });
   }
@@ -316,5 +329,5 @@ async function main() {
   process.exitCode = 1;
 }
 
-module.exports = { H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT };
+module.exports = { H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT };
 if (require.main === module) main().catch(e => { console.error(`video-ortuk: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });
