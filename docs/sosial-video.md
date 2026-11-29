@@ -391,6 +391,20 @@ Sahib: «Material çatmır — bu sözə gülməyim tutur. təkcə mən 10-larla
 
 **X** (`video-dunya.cjs`). Ölçü: hovuza saatda ~20 video gəlir, statik süzgəcdən ~3,8/saat keçir, rədlərin 101/111-i «şərhə yetən fakt yoxdur / mətn qısadır»; 30 namizədin 11-ində danışıq var. Paylaşımın mətni yetməyəndə fayl endirilir, danışıq yazılır və Gemini əlavə cümlələri mətn + yazıdan qurur; hədlər eynidir. Danışıq da yoxdursa video götürülmür. FxTwitter cavab verməsə bir də soruşulur, sonra `api.vxtwitter.com`. Pəncərə boş qalırsa və saat hədəfdən geridədirsə, X arasını (60 dəq) gözləmədən bir də yoxlanır; gündəlik hədd (12) qalır.
 
+**Gemini sorğusunun azaldılması** (koordinator, 2026-11-29: pulsuz günlük limit bitdi — aşağıda «Gemini kvotası»). Qaydalar və qapılar dəyişmir, yalnız sorğuların sayı və sırası:
+
+| | Əvvəl | İndi |
+|---|---|---|
+| Hesab: paylaşılan videoya | mətn 1 + kadr yoxlaması 1 | **1** — kadrlar mətn sorğusuna qoşulur (qan, çılpaqlıq, azyaşlı, klipin başlığa uyğunluğu; `VQ.kadrHokmu` eynidir) |
+| Hesab: dövrədə Gemini-yə gedən namizəd | 4-ə qədər (seçim təkrarlananda 12) | **2** (təkrarla 6); qalanı «yanmır», növbəti dövrəyə qalır |
+| X: namizədə | mətn 1, yetməsə danışıqla 1 də | **1** — paylaşımın mətni və danışığın yazısı birlikdə |
+| X: mətni qısa (< 100 simvol), danışığı olmayan video | 1 sorğu, sonra rədd | **0** — Gemini-siz ötürülür |
+| X: dövrədə Gemini-yə gedən namizəd | 8 + 3 | **3** |
+
+- Bağlı qapı qalır: mətn sorğusunun cavabında kadr sahələri yoxdursa və ya kadrlar çıxarıla bilməyibsə, əvvəlki ayrıca kadr yoxlaması işləyir; o da alınmasa hesab videosu getmir. Söndürmək: `HESAB_KADR_BIR=0`.
+- Pulsuz yoxlamalar əvvəldir: fayl, müddət, danışığın yazısı (Whisper), söyüş, qumar, qırmızı xətt 2 — bunlardan keçməyən namizədə Gemini xərclənmir.
+- X-də yazı alınmayıbsa (Whisper qurulmadı) qısa mətnli namizəd «yanmır», növbəti dövrədə yenidən sınanır.
+
 **Söndürmə:** `VIDEO_YAZI=0` — mətn yalnız paylaşımdan (əvvəlki kimi); `VIDEO_SAAT_HEDEF=0` — boş pəncərəni doldurma yoxdur; `VIDEO_TEZLIK=kohne` — hamısı əvvəlki tezlikdə.
 
 **Dəyişməyənlər:** yalnız real kadr; yad loqo/altyazı təmizliyi və son qapı; klip təkrarlanmır; mənbə sətri yoxdur; dil qapısı; qan qapısı (bağlı); qırmızı xətt 2; film/klip, heyvan/təbiət/kosmos; YouTube siqnalı (#451); platforma sığortası (#466).
