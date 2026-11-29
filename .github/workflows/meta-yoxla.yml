@@ -2,6 +2,11 @@ name: Meta açarı və görünmə
 # BUDAQ claude/ig-kesf-2: birdəfəlik rəqib təhlili (yalnız oxuyur, heç nə paylaşmır). main-ə birləşmir.
 on:
   workflow_dispatch:
+    inputs:
+      rejim:
+        type: choice
+        options: [kesf, oz]
+        default: kesf
 permissions:
   contents: read
 jobs:
@@ -14,8 +19,10 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - name: ffmpeg
+        if: inputs.rejim != 'oz'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - name: Kəşf
+        if: inputs.rejim != 'oz'
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
@@ -27,9 +34,19 @@ jobs:
           KESF_NUMUNE: "5"
           KESF_SEHIFE: "3"
         run: node .github/scripts/ig-kesf.cjs
+      - name: Öz baxışlarımız
+        if: inputs.rejim == 'oz'
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: node .github/scripts/oz-baxis.cjs
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         if: always()
         with:
-          name: kesf
+          name: kesf-${{ inputs.rejim }}
           path: kesf/
           retention-days: 7
