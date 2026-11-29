@@ -284,14 +284,17 @@ const SUB_TEXT = dil("az").video.abune_ipucu;
 const subText = () => dil().video.abune_ipucu;
 // Sonluq: üstdə növün vədi (ağ), ortada ipucu (narıncı, ən çox 2 sətir), altda sayt sətri (alt — hazır ASS mətni).
 // Kompas (sahib, 2026-11-29: «"Dünyanın 8 tərəfindən xəbərlər" və 8 rəqəmindən sonra yaxşı görünən kompas şəkli olsun»): öz çəkdiyimiz
-// vektor — ağ halqa, ağ dördbucaqlı ulduz, narıncı şimal ucu; kənar şəkil yoxdur. Vəddə «8» varsa ondan sonra boşluq və kompas.
-const KOMPAS = { r: 26, s: 40, bosluq: 5 };
+// vektor — ağ halqa, ağ dördbucaqlı ulduz, narıncı şimal ucu; kənar şəkil yoxdur. Vəddə «8» varsa ondan sonra kompas.
+// Mətn iki parçadır: «…8» sağ kənarı (\an6) kompasdan solda, qalanı sol kənarı (\an4) kompasdan sağda — boşluq piksel ilə dəqiqdir,
+// hərf eninin təxmini yalnız sətrin ortalanmasına təsir edir (PR #453 ilk kadrında bir sətir + \h ilə halqa «8»-ə dəyirdi).
+const KOMPAS = { r: 26, s: 40, bosluq: 100 };
 function kompasli(ved, size = 60, weight = "medium") {
   const m = /(?<![\p{L}\p{N}])8(?= )/u.exec(ved);
   if (!m) return null;
-  const pre = ved.slice(0, m.index + 1), post = ved.slice(m.index + 1).trim(), sp = textWidth(" ", size, weight);
-  const gap = sp * (KOMPAS.bosluq + 1), wPre = textWidth(pre, size, weight), total = wPre + gap + textWidth(post, size, weight);
-  return { text: `${assText(pre)}${"\\h".repeat(KOMPAS.bosluq)} ${assText(post)}`, cx: Math.round(540 - total / 2 + wPre + gap / 2) };
+  const pre = ved.slice(0, m.index + 1), post = ved.slice(m.index + 1).trim(), gap = KOMPAS.bosluq;
+  const wPre = textWidth(pre, size, weight), total = wPre + gap + textWidth(post, size, weight);
+  const cx = Math.round(540 - total / 2 + wPre + gap / 2);
+  return { pre: assText(pre), post: assText(post), cx, sol: cx - gap / 2, sag: cx + gap / 2 };
 }
 function kompas(dlg, out, D, cx, cy) {
   const { r, s } = KOMPAS, h = s / 2, k = s * 0.0875;   // k: ulduzun belinin yarısı
@@ -303,8 +306,12 @@ function kompas(dlg, out, D, cx, cy) {
 }
 function subOutro(dlg, out, D, y, tur, alt) {
   const kv = kompasli(abune(tur).ved);
-  dlg(3, out, D, "Outro", `{\\pos(540,${y - 170})\\fad(300,0)\\1c${assColor(COLOR.white)}}${kv ? kv.text : assText(abune(tur).ved)}`);
-  if (kv) kompas(dlg, out, D, kv.cx, y - 170);
+  if (!kv) dlg(3, out, D, "Outro", `{\\pos(540,${y - 170})\\fad(300,0)\\1c${assColor(COLOR.white)}}${assText(abune(tur).ved)}`);
+  else {
+    dlg(3, out, D, "Outro", `{\\an6\\pos(${kv.sol},${y - 170})\\fad(300,0)\\1c${assColor(COLOR.white)}}${kv.pre}`);
+    kompas(dlg, out, D, kv.cx, y - 170);
+    dlg(3, out, D, "Outro", `{\\an4\\pos(${kv.sag},${y - 170})\\fad(300,0)\\1c${assColor(COLOR.white)}}${kv.post}`);
+  }
   dlg(3, out, D, "Outro", `{\\pos(540,${y})\\fad(300,0)\\fs50\\1c${assColor(COLOR.orange)}}${wrap(subText(), 50, "medium", TEXT_W).map(assText).join("\\N")}`);
   dlg(3, out, D, "Outro", `{\\pos(540,${y + 170})\\fad(300,0)\\fs48}${alt}`);
 }

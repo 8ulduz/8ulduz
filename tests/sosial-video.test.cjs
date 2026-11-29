@@ -125,13 +125,19 @@ test("video: «8ulduz.az» is burned in at the top from the first to the last fr
   assert.ok(hint && Math.abs(sec(span(hint)[0]) - t.outro[0]) < 0.011 && end(hint) === D && /\\pos\(540,900\).*\\1c&H0AA3F5&/.test(hint), "ipucu sonluqda, ortada, narıncı");
   assert.equal(hint.split("}").pop().replace(/\\N/g, " "), "Abunə olmaq üçün adımızın yanındakı düyməni basın");
   // Vəd (sahib, 2026-11-29): «Dünyanın 8 tərəfindən xəbərlər», 8-dən sonra boşluq və öz çəkdiyimiz kompas (halqa, ulduz, narıncı şimal).
-  const ved = ev.find(l => l.endsWith("}Dünyanın 8\\h\\h\\h\\h\\h tərəfindən xəbərlər"));
-  assert.ok(ved && span(ved)[0] === span(hint)[0] && /\\pos\(540,730\)/.test(ved), "ipucunun üstündə növün vədi");
+  // Mətn iki parçadır: «Dünyanın 8» sağ kənarı kompasdan solda, «tərəfindən xəbərlər» sol kənarı kompasdan sağda (halqa «8»-ə dəymir).
+  const ved = ev.find(l => l.endsWith("}Dünyanın 8")), ved2 = ev.find(l => l.endsWith("}tərəfindən xəbərlər"));
+  assert.ok(ved && ved2 && span(ved)[0] === span(hint)[0] && span(ved2)[0] === span(hint)[0], "ipucunun üstündə növün vədi");
+  const vx = l => { const m = l.match(/\\an([46])\\pos\((\d+),(\d+)\)/); return m && { an: +m[1], x: +m[2], y: +m[3] }; };
+  const [v1, v2] = [vx(ved), vx(ved2)];
+  assert.ok(v1.an === 6 && v2.an === 4 && v1.y === 730 && v2.y === 730, "«…8» sağa, qalanı sola yapışıq, eyni sətirdə");
   const komp = ev.filter(l => /\\an7\\pos\(\d+,\d+\)\\fad\(300,0\)\\bord\d\\shad0.*\\p1\}m /.test(l) && span(l)[0] === span(hint)[0]);
   assert.equal(komp.length, 3, "kompas: halqa, ulduz, şimal ucu");
   assert.ok(komp.some(l => /\\1c&H0AA3F5&/.test(l)), "şimal ucu narıncı");
-  const kx = +komp[1].match(/\\pos\((\d+),/)[1] + 20;
+  const kx = +komp[1].match(/\\pos\((\d+),/)[1] + 20, halqa = +komp[0].match(/\\pos\((\d+),/)[1];
   assert.ok(kx > 540 - 400 && kx < 540, `kompas «8»-dən sonra, ortadan solda: ${kx}`);
+  // Halqa (r 26, kənar 3) ilə mətn arasında hər tərəfdən ≥ 15 piksel boşluq.
+  assert.ok(halqa - 3 - v1.x >= 15 && v2.x - (halqa + 52 + 3) >= 15, `boşluq: ${halqa - 3 - v1.x} / ${v2.x - halqa - 55}`);
   assert.ok(!/OutroBig/.test(a), "köhnə sonluq üslubu qalmayıb");
   // ffmpeg: loqo şəkli bütün video boyu (enable/zaman şərti yoxdur), zolağın içində.
   const args = V.ffmpegArgs({ tl: t, assFile: "video.ass", logo: "assets/logo.png", voiceFile: null, out: "o.mp4" });
