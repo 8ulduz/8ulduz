@@ -241,6 +241,19 @@ test("dil qapısı: the workflow gate is closed — refused video is not shared,
     if (/sparse-checkout:/.test(y) && /\.github\/scripts\/video-ssenari\.cjs\n/.test(y)) assert.match(y, /\.github\/scripts\/dil-yoxla\.cjs\n/, `${f}: dil-yoxla.cjs yüklənmir`);
   }
   for (const p of [".github/dil/\n", ".github/scripts/dil_oxu.py\n", ".github/ses-server/ses-lugat.json\n"]) assert.ok(wf.includes("            " + p), `sosial-video.yml: ${p.trim()} yüklənmir`);
+  // Son qapıda saxlanan videonun namizədi ötürülənlərə yazılır: növbəti dövrədə yenidən seçilib növbəni tutmasın.
+  const saxla = addim("Saxlanan namizəd (bir də seçilməsin)");
+  assert.match(saxla, /if: failure\(\) && steps\.sec\.outputs\.hazir == '1' && \(steps\.yoxla\.outcome == 'failure' \|\| steps\.ortuk\.outcome == 'failure'\) && github\.event_name != 'pull_request'/);
+  assert.match(saxla, /node \.github\/scripts\/sosial-video\.cjs saxla video-out/);
+  assert.ok(wf.indexOf("- name: Saxlanan namizəd") < wf.indexOf("- name: Siyahını saxla") && wf.indexOf("- name: Saxlanan namizəd") > wf.indexOf("- name: Paylaş"));
+  const SV = require("../.github/scripts/sosial-video.cjs");
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "saxla-")), st = { skip: { kohne: 1 } };
+  assert.equal(SV.saxlananNamized(d, st, 5000), null, "xeber.json yoxdur");
+  fs.writeFileSync(path.join(d, "xeber.json"), JSON.stringify({ id: "ddf8ff4924f62121", tur: "dunya", title: "Misirdə qəza" }));
+  assert.equal(SV.saxlananNamized(d, st, 5000).id, "ddf8ff4924f62121");
+  assert.deepEqual(st.skip, { kohne: 1, ddf8ff4924f62121: 5 });
+  fs.writeFileSync(path.join(d, "xeber.json"), JSON.stringify({ id: "hava-2026-11-30", tur: "hava", title: "Hava" }));
+  assert.equal(SV.saxlananNamized(d, st, 9000), null, "hava videosu günə bağlıdır");
   // Sürətli xəbər dövrəsinə (qırmızı xətt 1) heç nə əlavə olunmayıb.
   for (const f of ["updater.py", ".github/scripts/pipeline.sh"]) assert.ok(!/dil-yoxla|dil_oxu|dil-lugat/.test(read(f)), `${f}: dil qapısı xəbər dövrəsinə qoşulmamalıdır`);
 });
