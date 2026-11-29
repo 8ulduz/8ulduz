@@ -465,7 +465,12 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
   const sebeb = clean(j.sebeb) ? ` (${clean(j.sebeb).slice(0, 160)})` : "";
   const hokm = VQ.kadrHokmu(j);
   if (hokm) return { dayan: `${hokm}${sebeb}` };
-  if (j.yazi === true) return { dayan: `başqa saytın başlıq bloku və ya yazı örtüyü var${sebeb}` };
+  // Yazı örtüyü (koordinator, 2026-11-29): əvvəl klip burada atılırdı; indi təmizləməyə gedir (video-ortuk.cjs: tapma, kadrdan çıxarma,
+  // delogo + bulanıq yamaq, montajdan əvvəlki yoxlama). Təmizlənməyən klipi oradakı qaydalar atır. VIDEO_ORTUK=0 — köhnə qayda (atılır).
+  if (j.yazi === true) {
+    if (env.VIDEO_ORTUK === "0") return { dayan: `başqa saytın başlıq bloku və ya yazı örtüyü var${sebeb}` };
+    log(`kanal videosu: kadrda yazı örtüyü var${sebeb} — təmizləməyə gedir (yad örtük)`);
+  }
   return { ok: true };
 }
 

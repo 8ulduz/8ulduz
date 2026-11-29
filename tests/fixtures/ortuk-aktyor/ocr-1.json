@@ -1,0 +1,379 @@
+{
+ "kadrlar": [
+  {
+   "kadr": 1,
+   "yazilar": [
+    {
+     "metn": "8ULDUZ.az",
+     "box": [
+      647,
+      95,
+      667,
+      307
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "XƏBƏR",
+     "box": [
+      648,
+      327,
+      669,
+      407
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "aktyor Şahin Nəsirov",
+     "box": [
+      689,
+      93,
+      725,
+      779
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "küçə həyatı yaşayır",
+     "box": [
+      743,
+      93,
+      781,
+      727
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "Tanınmış azərbaycanlı aktyor",
+     "box": [
+      776,
+      122,
+      803,
+      885
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "Aktyor Şahin Nəsirov küçə həyatı yaşayır və\nyoxsulluq içindədir.",
+     "box": [
+      804,
+      93,
+      842,
+      730
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "küçələrdə yaşayır",
+     "box": [
+      814,
+      344,
+      841,
+      730
+     ],
+     "sehne": false
+    }
+   ],
+   "nisanlar": []
+  },
+  {
+   "kadr": 2,
+   "yazilar": [
+    {
+     "metn": "8ULDUZ.az",
+     "box": [
+      626,
+      95,
+      646,
+      307
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "XƏBƏR",
+     "box": [
+      627,
+      327,
+      646,
+      407
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "aktyor Şahin Nəsirov",
+     "box": [
+      668,
+      93,
+      703,
+      779
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "küçə həyatı yaşayır",
+     "box": [
+      722,
+      93,
+      760,
+      727
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "Tanınmış azərbaycanlı aktyor",
+     "box": [
+      755,
+      122,
+      782,
+      885
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "Bu barədə aktrisa Rada Nəsibova sosial media\nhesabında məlumat paylaşıb.",
+     "box": [
+      783,
+      93,
+      820,
+      702
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "küçələrdə yaşayır",
+     "box": [
+      793,
+      344,
+      821,
+      730
+     ],
+     "sehne": false
+    }
+   ],
+   "nisanlar": []
+  },
+  {
+   "kadr": 3,
+   "yazilar": [
+    {
+     "metn": "FOR ME!\nkişi salonu",
+     "box": [
+      243,
+      417,
+      325,
+      560
+     ],
+     "sehne": true
+    },
+    {
+     "metn": "8ULDUZ.az",
+     "box": [
+      647,
+      95,
+      667,
+      307
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "XƏBƏR",
+     "box": [
+      648,
+      327,
+      669,
+      407
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "aktyor Şahin Nəsirov",
+     "box": [
+      689,
+      93,
+      725,
+      779
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "küçə həyatı yaşayır",
+     "box": [
+      743,
+      93,
+      781,
+      727
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "Tanınmış azərbaycanlı aktyor",
+     "box": [
+      776,
+      122,
+      803,
+      885
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "Bu barədə aktrisa Rada Nəsibova sosial media\nhesabında məlumat paylaşıb.",
+     "box": [
+      804,
+      93,
+      842,
+      702
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "küçələrdə yaşayır",
+     "box": [
+      814,
+      344,
+      841,
+      730
+     ],
+     "sehne": false
+    }
+   ],
+   "nisanlar": []
+  },
+  {
+   "kadr": 4,
+   "yazilar": [
+    {
+     "metn": "8ULDUZ.az",
+     "box": [
+      253,
+      323,
+      292,
+      740
+     ],
+     "label": "loqo",
+     "sehne": false
+    },
+    {
+     "metn": "Dünyanın 8",
+     "box": [
+      369,
+      81,
+      396,
+      330
+     ],
+     "label": "başlıq",
+     "sehne": false
+    },
+    {
+     "metn": "tərəfindən xəbərlər",
+     "box": [
+      369,
+      483,
+      396,
+      910
+     ],
+     "label": "başlıq",
+     "sehne": false
+    },
+    {
+     "metn": "Abunə olmaq üçün adımın yanındakı düyməni basın",
+     "box": [
+      463,
+      83,
+      481,
+      915
+     ],
+     "label": "altyazı",
+     "sehne": false
+    },
+    {
+     "metn": "Ətraflı: 8ulduz.az",
+     "box": [
+      552,
+      372,
+      567,
+      628
+     ],
+     "label": "sayt",
+     "sehne": false
+    },
+    {
+     "metn": "8ULDUZ.az",
+     "box": [
+      647,
+      95,
+      667,
+      307
+     ],
+     "label": "loqo",
+     "sehne": false
+    },
+    {
+     "metn": "XƏBƏR",
+     "box": [
+      648,
+      327,
+      669,
+      407
+     ],
+     "label": "xəbər zolağı",
+     "sehne": false
+    },
+    {
+     "metn": "aktyor Şahin Nəsirov",
+     "box": [
+      689,
+      93,
+      725,
+      779
+     ],
+     "label": "başlıq",
+     "sehne": false
+    },
+    {
+     "metn": "küçə həyatı yaşayır",
+     "box": [
+      743,
+      93,
+      781,
+      727
+     ],
+     "label": "başlıq",
+     "sehne": false
+    },
+    {
+     "metn": "Tanınmış azərbaycanlı aktyor",
+     "box": [
+      776,
+      122,
+      803,
+      885
+     ],
+     "label": "altyazı",
+     "sehne": false
+    },
+    {
+     "metn": "küçələrdə yaşayır",
+     "box": [
+      814,
+      268,
+      841,
+      730
+     ],
+     "label": "altyazı",
+     "sehne": false
+    }
+   ],
+   "nisanlar": [
+    {
+     "ad": "kompas",
+     "box": [
+      343,
+      355,
+      421,
+      467
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "kadrlar": [
+  {
+   "kadr": 1,
+   "yazilar": [
+    {
+     "metn": "Tanınmış azərbaycanlı aktyor\nküçələrdə yaşayır",
+     "box": [
+      773,
+      114,
+      842,
+      885
+     ],
+     "sehne": false
+    }
+   ],
+   "nisanlar": []
+  },
+  {
+   "kadr": 2,
+   "yazilar": [
+    {
+     "metn": "Tanınmış azərbaycanlı aktyor\nküçələrdə yaşayır",
+     "box": [
+      773,
+      114,
+      842,
+      885
+     ],
+     "sehne": false
+    }
+   ],
+   "nisanlar": []
+  },
+  {
+   "kadr": 3,
+   "yazilar": [
+    {
+     "metn": "Tanınmış azərbaycanlı aktyor\nküçələrdə yaşayır",
+     "box": [
+      773,
+      114,
+      842,
+      885
+     ],
+     "sehne": false
+    }
+   ],
+   "nisanlar": []
+  }
+ ]
+}

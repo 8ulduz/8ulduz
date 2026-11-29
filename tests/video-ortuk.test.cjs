@@ -73,8 +73,16 @@ test("ortuk: the montage filter for the bus clip — delogo on both logos, an op
   const fc = args[args.indexOf("-filter_complex") + 1];
   // Zolaq aşağıdadır (1450-dən): klip 1,34 dəfə böyüdülüb yuxarıdan tutulur (video-ortuk.cjs zum) — panel yoxdur, loqolar və nişan
   // yeni xəritədə silinir. Zolaq çıxmasa (VIDEO_ZUM=0) panel: tests/video-duzum.test.cjs.
-  assert.match(fc, /scale=1442:2564:flags=bicubic,crop=1080:1920:181:0,delogo=x=1:y=82:w=110:h=223,delogo=x=956:y=897:w=122:h=229,delogo=x=322:y=1545:w=436:h=62,setsar=1\[c0\]/);
+  assert.match(fc, /scale=1442:2564:flags=bicubic,crop=1080:1920:181:0,delogo=x=1:y=82:w=110:h=223,delogo=x=956:y=897:w=122:h=229,delogo=x=322:y=1545:w=436:h=62\[y0_0\]/);
   assert.ok(!/drawbox/.test(fc), "panel yoxdur");
+  // Bulanıq yamaq (koordinator, 2026-11-29: delogo zolaqlı iz qoyurdu, yük maşını videosu): hər delogo-nun yeri kəsilib bulandırılır və
+  // üstünə qoyulur; boxblur radiusu ölçüyə sığır (luma ≤ yarı, xroma ≤ dörddə bir).
+  const yam = [...fc.matchAll(/\[(y0_\d)b\]crop=(\d+):(\d+):(\d+):(\d+),boxblur=lr=(\d+):lp=2:cr=(\d+):cp=2,format=yuva420p,geq=[^[]*\[\1p\];\[\1a\]\[\1p\]overlay=(\d+):(\d+)/g)];
+  assert.equal(yam.length, 3);
+  for (const [, , w, h, x, y, r, rc, ox, oy] of yam) {
+    assert.ok(+r <= Math.min(+w, +h) / 2 && +rc <= Math.min(+w, +h) / 4 && ox === x && oy === y, `${w}×${h} r ${r}/${rc}`);
+  }
+  assert.match(fc, /\[y0_3\]setsar=1\[c0\]/);
   const temiz = V.ffmpegArgs({ tl, assFile: "a.ass", logo: "l.png", out: "o.mp4", clips: [{ file: "/k/klip-menbe.mp4", dur: 40, w: 1080, h: 1920 }], p });
   assert.ok(!/delogo|drawbox/.test(temiz[temiz.indexOf("-filter_complex") + 1]), "örtük yoxdursa filtr dəyişmir");
 });
@@ -116,4 +124,173 @@ test("ortuk: in the pick a clip that cannot be cleaned is dropped and the next c
     assert.ok(logs.some(s => /klip götürülmür \(loqo kadrın mərkəzindədir/.test(s)) && logs.some(s => /1 örtük \(loqo\), montajda təmizlənir/.test(s)), logs.join("\n"));
     assert.equal(fs.readFileSync(path.join(dir, "out.txt"), "utf8").trim().split("\n").filter(l => l.startsWith("hazir=")).pop(), "hazir=1");
   } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
+});
+
+test("ortuk: cleaning quality — a small corner logo is cropped out by a light zoom (≤ 1.2), a centre logo gets delogo plus a blurred patch, the bus band still zooms out", () => {
+  const p = V.prepare(JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "video-xeber.json"), "utf8")), { cats: [], footage: true });
+  const klip = { file: "k.mp4", w: 720, h: 1280, cx: 0.5, d: 5 };
+  // Küncdəki kiçik loqo: kadrdan çıxır — delogo və yamaq yoxdur.
+  const kunc = V.ortukKlip(klip, { sil: [{ x0: 0.8, y0: 0.03, x1: 0.96, y1: 0.1, tip: "loqo" }] }, p);
+  assert.ok(kunc.kesim && kunc.kesim.z > 1 && kunc.kesim.z <= 1.2 && kunc.ortuk === "" && !kunc.yamaq, JSON.stringify(kunc));
+  // Mərkəzdəki loqo (yük maşını videosu, iş 46274809532): çıxmır — delogo + bulanıq yamaq.
+  const orta = V.ortukKlip(klip, { sil: [{ x0: 0.42, y0: 0.42, x1: 0.67, y1: 0.5, tip: "loqo" }] }, p);
+  assert.ok(!orta.kesim && /^delogo=/.test(orta.ortuk) && orta.yamaq.length === 1, JSON.stringify(orta));
+  assert.match(V.clipFilter(orta, 0), /delogo=x=\d+:y=\d+:w=\d+:h=\d+\[y0_0\];\[y0_0\]split=2\[y0_0a\]\[y0_0b\];\[y0_0b\]crop=\d+:\d+:\d+:\d+,boxblur=lr=\d+:lp=2:cr=\d+:cp=2/);
+  // Avtobus: loqolar kadrda qalır (ikisini çıxarmaq 1,2-dən çox böyütmə istəyir), zolaq 1,34 ilə çıxır.
+  const avt = V.ortukKlip(klip, { sil: VO.qerar(AVTOBUS).sil.map(b => ({ ...b, x0: b.x0, x1: b.x1 })) }, p);
+  assert.ok(avt.kesim && avt.kesim.z <= VO.ZUM_MAX && !/drawbox/.test(avt.ortuk) && avt.yamaq.length >= 2, JSON.stringify(avt.kesim));
+  // VIDEO_ZUM=0: böyütmə yoxdur.
+  const o = process.env.VIDEO_ZUM; process.env.VIDEO_ZUM = "0";
+  try { assert.equal(V.ortukKlip(klip, { sil: [{ x0: 0.8, y0: 0.03, x1: 0.96, y1: 0.1, tip: "loqo" }] }, p).kesim, undefined); }
+  finally { if (o === undefined) delete process.env.VIDEO_ZUM; else process.env.VIDEO_ZUM = o; }
+});
+
+test("ortuk: Gemini — a non-JSON answer is asked once more (finding and gate); the gate always says what is left, where and in which frame", async () => {
+  let n = 0;
+  const kadrSor = async () => (n++ === 0 ? { yox: "cavab JSON deyil" } : { j: { ortukler: [{ tip: "loqo", x0: 0.1, y0: 0.1, x1: 0.2, y1: 0.15 }] } });
+  const g = await VO.gemini("x.mp4", { env: { GEMINI_API_KEY: "g" }, deps: { kadrlar: () => [Buffer.from("j")], kadrSor } });
+  assert.equal(n, 2, "ikinci cəhd");
+  assert.equal(g.qutular.length, 1);
+  const kadrlar = () => [Buffer.from("a"), Buffer.from("b"), Buffer.from("c")], env = { GEMINI_API_KEY: "g" }, vaxtlar = [3, 7.5, 12];
+  const r = await VO.yoxla("v.mp4", { env, vaxtlar, deps: { kadrlar, kadrSor: async () => ({ j: { yad: true, sebeb: "ərəbcə xəbər zolağı", yer: "aşağıda", kadr: 2 } }) } });
+  assert.equal(r.gecmir, "yad örtük qalıb: ərəbcə xəbər zolağı; yer: aşağıda; kadr 2 7.5 s");
+  const s = await VO.yoxla("v.mp4", { env, vaxtlar, deps: { kadrlar, kadrSor: async () => ({ j: { yad: true } }) } });
+  assert.match(s.gecmir, /Gemini nəyin qaldığını yazmadı \(kadrlar: 3, 7\.5, 12 s\)/);
+  assert.equal(s.sebebsiz, true);
+  let m = 0;
+  const t = await VO.yoxla("v.mp4", { env, vaxtlar, deps: { kadrlar, kadrSor: async () => (m++ === 0 ? { yox: "cavab JSON deyil" } : { j: { yad: false } }) } });
+  assert.deepEqual(t, { ok: true }, "JSON deyilsə bir də soruşulur");
+  assert.match(VO.YOXLA_PROMPT, /MÜTLƏQ yaz: sebeb/);
+  assert.match(VO.YOXLA_PROMPT, /rəngli fon qutusu YOXDUR[\s\S]*YAD örtükdür/, "blokun içindəki rəngli fonlu yad altyazı bizimki sayılmır (2026-11-29, iş 46280397051)");
+  assert.match(VO.ON_PROMPT, /silinib \(bulanıq yamaq\)/);
+});
+
+// Son qapı məlum məlumata söykənir (koordinator, 2026-11-29): bizim sətirlər montajın ASS-indən, Gemini-dən yalnız kadrdakı bütün yazılar.
+const AKTYOR = path.join(__dirname, "fixtures", "ortuk-aktyor");
+const aktyorBizim = () => VO.assYazilar(fs.readFileSync(path.join(AKTYOR, "video.ass"), "utf8"));
+const OCR_BIZIM = [{ metn: "8ULDUZ.az", box: [640, 95, 672, 310] }, { metn: "XƏBƏR", box: [645, 328, 668, 405] },
+  { metn: "aktyor Şahin Nəsirov küçə həyatı yaşayır", box: [688, 95, 790, 780] },
+  { metn: "Bu barədə aktrisa Rada Nəsibova sosial media hesabında məlumat paylaşıb.", box: [800, 92, 842, 700] }];
+const OCR_SONLUQ = [{ metn: "Dünyanın 8 tərəfindən xəbərlər", box: [355, 80, 405, 900] }, { metn: "Abunə olmaq üçün adımızın yanındakı düyməni basın", box: [450, 60, 490, 940] }];
+const kadr = (kadr, yazilar, nisanlar = []) => ({ kadr, yazilar, nisanlar });
+
+test("ortuk: our lines come from the montage ASS — text, time and place; drawings (compass, line, fade) are not text; the logo row reads 8ULDUZ.az", () => {
+  const b = aktyorBizim();
+  assert.deepEqual(b.map(x => x.stil), ["Brand", "Brand", "Chip", "Head", "Head", "Cap", "Cap", "Outro", "Outro", "Outro", "Outro"]);
+  const bas = b.find(x => x.stil === "Head");
+  assert.deepEqual([bas.metn, bas.t0, bas.t1], ["aktyor Şahin Nəsirov", 0, 14.26]);
+  assert.ok(bas.y0 > 0.67 && bas.y0 < 0.7 && bas.y1 > bas.y0, "başlıq kadrın aşağısında (y 1297/1920)");
+  assert.equal(b[1].metn, "8ULDUZ.az");
+  assert.match(b[5].metn, /^Aktyor Şahin Nəsirov küçə həyatı yaşayır və yoxsulluq içindədir\.$/, "sözbəsöz rəng teqləri silinir");
+  assert.ok(!b.some(x => /\bm \d|\bl \d/.test(x.metn)), "kompas və xətt çəkilişi yazı deyil");
+  assert.equal(VO.qatla("İLHAM Əliyev, «Şuşa»!"), "ilham eliyev susa");
+  assert.ok(VO.yaxin("nesirov", "nasirov") && VO.yaxin("ulduz", "8ulduz") && VO.yaxin("rafli", "etrafli") && !VO.yaxin("kucelerde", "kuce") && !VO.yaxin("az", "ab"), "kadrdakı söz → bizim söz: səhv və kəsik bağışlanır, uzun yad söz yox");
+});
+
+test("ortuk: the final gate — every overlay text that is not one of our lines at that time and place is foreign, whatever its colour (aktyor clip, run 46280397051)", async () => {
+  const bizim = aktyorBizim(), vaxtlar = JSON.parse(fs.readFileSync(path.join(AKTYOR, "numune.json"), "utf8")).vaxtlar;
+  const yad = { metn: "Tanınmış azərbaycanlı aktyor küçələrdə yaşayır", box: [775, 115, 840, 885], sehne: false };
+  const ilk = [...OCR_BIZIM.slice(0, 3), { metn: "Aktyor Şahin Nasirov küçə həyatı yaşayır və yoxsulluq içindədir.", box: [800, 92, 842, 700] }];
+  // Mənbənin altyazısı bizim blokun altında: bizim sətirlərlə sözləri qismən üst-üstə düşür (aktyor, yaşayır), amma bizimki deyil.
+  const r = VO.tutusdur({ kadrlar: [kadr(1, ilk), kadr(2, [...OCR_BIZIM, yad]), kadr(3, OCR_BIZIM), kadr(4, OCR_SONLUQ)] }, bizim, vaxtlar);
+  assert.equal(r.gecmir, "yad örtük qalıb: bizim olmayan yazı «Tanınmış azərbaycanlı aktyor küçələrdə yaşayır»; yer: aşağıda; kadr 2 7.9 s");
+  // Onsuz keçir: OCR-un bir hərf səhvi (Nasirov), loqo sətri, sonluq; səhnənin yazısı (köynək) və bizim loqo sətrindəki nişan sayılmır.
+  const t = VO.tutusdur({ kadrlar: [kadr(1, [...ilk, { metn: "XRAN", box: [370, 380, 410, 520], sehne: true }], [{ ad: "ulduz nişanı", box: [640, 95, 672, 130] }]),
+    kadr(2, OCR_BIZIM), kadr(3, OCR_BIZIM), kadr(4, OCR_SONLUQ)] }, bizim, vaxtlar);
+  assert.deepEqual(t, { ok: true, say: { bizim: 14, sehne: 1 } });
+  // Bizim başlığın ikinci nüsxəsi kadrın yuxarısında — mənbənin öz başlığıdır (çox vaxt eyni olur): bizim sətir bir dəfə sayılır.
+  const u = VO.tutusdur({ kadrlar: [kadr(1, [...ilk, { metn: "aktyor Şahin Nəsirov küçə həyatı yaşayır", box: [60, 90, 150, 800] }])] }, bizim, vaxtlar);
+  assert.match(u.gecmir, /«aktyor Şahin Nəsirov küçə həyatı yaşayır» \(bizim sətrin ikinci nüsxəsi — mənbənin öz yazısı\); yer: yuxarıda; kadr 1 4\.4 s/);
+  // Gemini-nin qutusu sürüşsə də (bizim altyazı 0,8 əvəzinə 0,6-da) bizim sətir bizimdir — yer hökm deyil, yalnız sıradır.
+  assert.deepEqual(VO.tutusdur({ kadrlar: [kadr(2, [...OCR_BIZIM.slice(0, 3), { ...OCR_BIZIM[3], box: [599, 89, 638, 705] }])] }, bizim, vaxtlar), { ok: true, say: { bizim: 4, sehne: 0 } });
+  // Kəsilmiş söz («Ətraflı» → «raflı», iş 46266684272).
+  assert.deepEqual(VO.tutusdur({ kadrlar: [kadr(4, [...OCR_SONLUQ, { metn: "raflı: 8ulduz.az", box: [550, 406, 567, 628] }])] }, bizim, vaxtlar), { ok: true, say: { bizim: 3, sehne: 0 } });
+  // Vaxt da sayılır: ikinci altyazı birinci kadrda (4,4 s) hələ yoxdur.
+  assert.match(VO.tutusdur({ kadrlar: [kadr(1, [...OCR_BIZIM.slice(0, 3), OCR_BIZIM[3]])] }, bizim, vaxtlar).gecmir, /«Bu barədə aktrisa/);
+  // Yazısız yad nişan (sağ yuxarıda kanal loqosu) yaddır.
+  assert.match(VO.tutusdur({ kadrlar: [kadr(1, ilk, [{ ad: "MARAQLI TV loqosu", box: [30, 800, 90, 960] }])] }, bizim, vaxtlar).gecmir,
+    /bizim olmayan yazı «nişan: MARAQLI TV loqosu»; yer: sağ yuxarıda; kadr 1 4\.4 s/);
+  // Gemini yalnız oxuyur: yad.metn-də hökm yox, kadrdakı yazının özü.
+  assert.match(VO.YOXLA_OCR, /Hansı yazının kimin\s+olduğunu qərar vermə — hamısını ver/);
+  assert.ok(!/rəngli|fon qutusu/.test(VO.YOXLA_OCR), "rəng/fon əlamətinə söykənmir");
+});
+
+test("ortuk: the permanent aktyor sample — Gemini's real OCR answers (run 46282904142, two attempts, final gate and pre-montage) are held; the foreign subtitle is named", async () => {
+  const bizim = aktyorBizim(), n = JSON.parse(fs.readFileSync(path.join(AKTYOR, "numune.json"), "utf8"));
+  const oxu = f => JSON.parse(fs.readFileSync(path.join(AKTYOR, f), "utf8"));
+  for (const f of ["ocr-1.json", "ocr-2.json"]) {
+    const r = VO.tutusdur(oxu(f), bizim, n.vaxtlar);
+    assert.ok(r.gecmir, f);
+    const yad = r.yad.map(y => y.metn).join(" | ");
+    assert.match(yad, /Tanınmış azərbaycanlı aktyor/, f);
+    assert.match(yad, /küçələrdə yaşayır/, f);
+    assert.ok(!/Bu barədə|Şahin Nəsirov|8ULDUZ|Abunə/.test(yad), `${f}: bizim sətir yad sayılmır — ${yad}`);
+    // Eyni cavab yoxla-dan keçəndə də (kadrlar fixture-dən): video getmir.
+    const g = await VO.yoxla("numune.mp4", { env: { GEMINI_API_KEY: "g" }, vaxtlar: n.vaxtlar, bizim, deps: { kadrlar: () => n.vaxtlar.map((_, i) => fs.readFileSync(path.join(AKTYOR, `kadr-${i + 1}.jpg`))), kadrSor: async () => ({ j: oxu(f) }) } });
+    assert.match(g.gecmir, /^yad örtük qalıb: bizim olmayan yazı «/);
+  }
+  assert.match(VO.tutusdur(oxu("on-ocr-1.json"), [], []).gecmir, /«Tanınmış azərbaycanlı aktyor küçələrdə yaşayır»/, "montajdan əvvəl də saxlanır");
+});
+
+test("ortuk: the OCR gate — an empty or broken answer is asked once more and then the video does not go (empty is not «nothing foreign»); the pre-montage check treats any overlay text as foreign", async () => {
+  const bizim = aktyorBizim(), vaxtlar = [4.4, 7.9], env = { GEMINI_API_KEY: "g" }, kadrlar = () => [Buffer.from("a"), Buffer.from("b")];
+  let n = 0;
+  const bos = await VO.yoxla("v.mp4", { env, vaxtlar, bizim, deps: { kadrlar, kadrSor: async () => (n++, { j: { kadrlar: [kadr(1, []), kadr(2, [])] } }) } });
+  assert.equal(n, 2);
+  assert.equal(bos.gecmir, "OCR bizim yazılarımızı da oxumadı — yoxlanmadı");
+  n = 0;
+  const ikinci = await VO.yoxla("v.mp4", { env, vaxtlar, bizim, deps: { kadrlar, kadrSor: async () => (n++ === 0 ? { yox: "cavab JSON deyil" } : { j: { kadrlar: [kadr(1, OCR_BIZIM.slice(0, 3))] } }) } });
+  assert.deepEqual(ikinci, { ok: true, say: { bizim: 3, sehne: 0 } });
+  // Montajdan əvvəl: bizim yazı hələ yoxdur — səhnədən başqa oxunan hər yazı yaddır, boş kadr keçir.
+  const plan = { file: "k.mp4", w: 720, h: 1280, cx: 0.5, d: 1, ortuk: "", yamaq: [] }, sor = j => ({ kadrlar: () => [Buffer.from("a")], kadrSor: async () => ({ j }) });
+  assert.match((await VO.onYoxla("k.mp4", plan, 17.8, { env, deps: sor({ kadrlar: [kadr(1, [{ metn: "Tanınmış azərbaycanlı aktyor", box: [700, 100, 760, 900] }])] }) })).gecmir,
+    /yad örtük qalıb: bizim olmayan yazı «Tanınmış azərbaycanlı aktyor»; yer: aşağıda; kadr 1 3\.6 s/);
+  assert.deepEqual(await VO.onYoxla("k.mp4", plan, 17.8, { env, deps: sor({ kadrlar: [kadr(1, [{ metn: "STOP", box: [300, 300, 340, 400], sehne: true }])] }) }), { ok: true, say: { bizim: 0, sehne: 1 } });
+});
+
+test("ortuk: early refusal in the pick — a clip shorter than the shortest video, or one whose cleaned frames still show an overlay, goes to the next candidate before the montage; an unchecked pre-check goes on (the final gate stays)", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ortuk-")), old = process.env.GITHUB_OUTPUT;
+  process.env.GITHUB_OUTPUT = path.join(dir, "out.txt");
+  try {
+    const now = Date.parse("2026-11-29T10:00:00Z");
+    const x = id => ({ id: id.padEnd(16, "0"), tur: "hesab", kind: "hesab", title: `Klip ${id}`, text: "Mətn.", menbeVideo: { file: "klip-menbe.mp4", kredit: "@a (Instagram)" } });
+    const run = async (verilen, { olcu, on }) => {
+      const state = SV.readState("/yoxdur", now), logs = [], onCalls = [];
+      const hesab = async ({ dir: d }) => { const v = verilen.shift(); if (!v) return null; fs.writeFileSync(path.join(d, "klip-menbe.mp4"), "x"); return v; };
+      const tapFn = async () => ({ sil: [AVTOBUS[0]], qutular: [AVTOBUS[0]], yol: "gemini+statik", ms: 900 });
+      const args = { articles: [], env: { VIDEO_ACAR: "1", VIDEO_TUR: "hesab", GEMINI_API_KEY: "g" }, now, state, dir, log: s => logs.push(s), hesab, dunya: async () => null, maraqli: async () => null };
+      let k = 0;
+      const got = await SV.ortukluSec(args, { log: s => logs.push(s), tapFn, olcuFn: () => olcu(k++), onFn: async (f, plan, dur) => { onCalls.push([plan, dur]); return on(onCalls.length); } });
+      return { got, state, logs, onCalls };
+    };
+    // Qısa klip (6,1 s — Rizespor, iş 46272031068): montaja getmir, növbəti.
+    let r = await run([x("q1"), x("q2")], { olcu: k => ({ w: 720, h: 1280, dur: k === 0 ? 6.4 : 20 }), on: () => ({ ok: true }) });
+    assert.equal(r.got?.id, x("q2").id, r.logs.join("\n"));
+    assert.ok(r.state.skip[x("q1").id] && r.logs.some(s => /klip götürülmür \(klip 6\.4 s — videonun ən azı 8 s-i olmalıdır, klip təkrarlanmır\)/.test(s)), r.logs.join("\n"));
+    // Təmizlənmiş kadrda örtük qalıb: montajdan əvvəl rədd, növbəti; yoxlamaya montajın planı gedir (delogo/yamaq və ya kəsim).
+    r = await run([x("t1"), x("t2")], { olcu: () => ({ w: 720, h: 1280, dur: 20 }), on: n => (n === 1 ? { gecmir: "yad örtük qalıb: TV loqosu; yer: ortada; kadr 1 4 s" } : { ok: true }) });
+    assert.equal(r.got?.id, x("t2").id);
+    assert.ok(r.logs.some(s => /klip götürülmür \(montajdan əvvəl: təmizlənmiş kadrda yad örtük qalıb: TV loqosu; yer: ortada; kadr 1 4 s\)/.test(s)), r.logs.join("\n"));
+    assert.ok(r.logs.some(s => /montajdan əvvəl yoxlandı: təmizlənmiş kadrlarda yad örtük yoxdur/.test(s)));
+    assert.ok(r.onCalls.every(([plan, dur]) => dur === 20 && (plan.kesim || plan.ortuk)), "montajın təmizləmə planı");
+    // Yoxlanmadı (Gemini) — davam edir, son qapı yoxlayacaq.
+    r = await run([x("g1")], { olcu: () => ({ w: 720, h: 1280, dur: 20 }), on: () => ({ gecmir: "Gemini cavab vermir — yoxlanmadı" }) });
+    assert.equal(r.got?.id, x("g1").id);
+    assert.ok(r.logs.some(s => /montajdan əvvəl yoxlanmadı \(Gemini cavab vermir — yoxlanmadı\); son qapı yoxlayacaq/.test(s)));
+  } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
+});
+
+test("ortuk: the blurred patch has soft edges (alpha ramps up over YUMSAQ px) and covers the delogo area fully; a broken Gemini JSON still yields its boxes", async () => {
+  const p = V.prepare(JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "video-xeber.json"), "utf8")), { cats: [], footage: true });
+  const o = V.ortukKlip({ file: "k.mp4", w: 576, h: 1024, cx: 0.5, d: 5 }, { sil: [{ x0: 0.3, y0: 0.44, x1: 0.68, y1: 0.5, tip: "loqo" }] }, p);
+  const fc = V.clipFilter(o, 0), dl = o.ortuk.match(/delogo=x=(\d+):y=(\d+):w=(\d+):h=(\d+)/).slice(1).map(Number), q = o.yamaq[0];
+  assert.ok(q.x <= dl[0] - VO.YUMSAQ && q.y <= dl[1] - VO.YUMSAQ && q.x + q.w >= dl[0] + dl[2] + VO.YUMSAQ && q.y + q.h >= dl[1] + dl[3] + VO.YUMSAQ, "yamağın tam bulanıq içi delogo-nu örtür");
+  assert.ok(fc.includes(`format=yuva420p,geq=lum='lum(X\\,Y)':cb='cb(X\\,Y)':cr='cr(X\\,Y)':a='255*clip(min(min(X\\,W-1-X)\\,min(Y\\,H-1-Y))/${VO.YUMSAQ}\\,0\\,1)'`), fc);
+  // Pozulmuş JSON (dırnaqlı yazı): qutular bir-bir oxunur.
+  const raw = '{"ortukler": [{"tip": "altyazi", "x0": 0.1, "y0": 0.8, "x1": 0.9, "y1": 0.9, "yazi": "he said "no" "}, {"tip":"loqo","x0":0.02,"y0":0.02,"x1":0.1,"y1":0.07}]}';
+  assert.deepEqual(VO.qutularXam(raw).map(b => [b.tip, b.y0]), [["altyazi", 0.8], ["loqo", 0.02]]);
+  const g = await VO.gemini("x.mp4", { env: { GEMINI_API_KEY: "g" }, deps: { kadrlar: () => [Buffer.from("j")], kadrSor: async () => ({ yox: "cavab JSON deyil", raw }) } });
+  assert.equal(g.qutular.length, 2);
+  assert.equal(g.xamdan, true);
+  assert.match(VO.PROMPT, /ən çox 30 simvolu, dırnaq işarəsi olmadan; ən çox 8 örtük/);
 });

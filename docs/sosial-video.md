@@ -425,6 +425,29 @@ Hamısı `.github/scripts/video-ortuk.cjs`-dadır. Bütün növlərə şamil olu
 
 **Söndürmə:** `VIDEO_ORTUK=0` — tapma və təmizləmə. Qapı söndürülmür.
 
+**Silmə keyfiyyəti və erkən rədd** (koordinator, 2026-11-29). #452-dən (12:15 UTC) 15:48-ə qədər 7 işdə 5 video hazırlanıb, 2-si paylaşılıb. Saxlananlar:
+- yük maşını (14:48): son qapı, səbəb yazılmamışdı; loqonun yerində delogo-nun zolaqlı izi qalmışdı;
+- Misir (15:08): son qapı — ərəbcə yazılar; seçimdə Gemini «cavab JSON deyil» qaytarmışdı, tapma yalnız statik qalmışdı;
+- Rizespor (14:17): 6,1 s-lik video «Videonu yoxla»-da (müddət ≥ 8 s) düşdü — klip təkrarlanmır (#453).
+
+Düzəlişlər:
+- **Kadrdan çıxarma** (`video-ortuk.cjs` `cixar`). Örtüklər kiçik böyütmə (≤ 1,2) və pəncərənin sürüşdürülməsi ilə kadrdan çıxarılır. Əvvəl hamısı sınanır, sonra kənardakılar (kadrın kənarından 20%-ə qədər) və blokun zonasındakı geniş zolaq. Alınmasa, zolaq üçün əvvəlki `zum` (≤ 1,35) işləyir.
+- **Bulanıq yamaq.** Kadrda qalan örtüyün yeri delogo-dan sonra kəsilir, bulandırılır və üstünə qoyulur (`yamaqlar`, `clipFilter`). Mərkəzdəki böyük loqo üçün rədd qaydası olduğu kimi qalır.
+- **Montajdan əvvəlki yoxlama** (`sosial-video.cjs` `ortukluSec`, `VO.onYoxla`). Klip videonun ən qısa müddətindən (8 s) qısadırsa, növbəti namizəd seçilir. Təmizlənəcək örtük varsa (və ya Gemini tapa bilmədisə), klipin 3 kadrı montajın planı ilə çəkilir (`VX.ortukKlip`) və Gemini-yə verilir; örtük qalıbsa, növbəti namizəd. Yoxlanmasa davam edir, son qapı sığortadır. Söndürmək: `VIDEO_ON_YOXLA=0`.
+- **Gemini cavabı JSON olmasa,** tapmada da, son qapıda da bir dəfə təkrar soruşulur. Tapma yenə alınmasa, jurnal bunu açıq yazır: «Gemini tapmadı …, yalnız statik tapma; montajdan əvvəlki yoxlama və son qapı yoxlayacaq».
+- **Qapının səbəbi.** Gemini nəyin qaldığını, harada olduğunu və hansı kadrda olduğunu (vaxtı ilə) yazmalıdır. Yazmasa, jurnalda «Gemini nəyin qaldığını yazmadı (kadrlar: …)» görünür.
+- **Kanal videosu.** «Başqa saytın başlıq bloku və ya yazı örtüyü var» səbəbi klipi artıq atmır: klip təmizləməyə gedir. `VIDEO_ORTUK=0` olanda köhnə qayda qüvvədədir.
+
+**Qapı məlum məlumata söykənir** (koordinator, 2026-11-29; iş 46280397051). Aktyor videosunda mənbənin çəhrayı fonlu altyazısı («Tanınmış azərbaycanlı aktyor küçələrdə yaşayır») bizim blokun altında oxunurdu, amma video paylaşıldı. Gemini-nin hökmü («yad örtük varmı?») tapmada, montajdan əvvəl və son qapıda — rəng qaydalı promptla da — onu buraxırdı. İndi:
+- **Bizim yazılar montajın ASS faylından** (`VO.assYazilar`; `sosial-video.yml` `VIDEO_ASS=1` ilə `video.ass` videonun yanındadır): hər sətrin mətni, vaxtı və yeri (y). Çəkilişlər (kompas, xətt, keçid) yazı deyil; «.az» loqo ilə birlikdə «8ULDUZ.az»-dır.
+- **Gemini-dən hökm yox, yalnız oxu** (`VO.YOXLA_OCR`): hər kadrda oxunan bütün üst yazılar (bir-birinin arxasındakılar ayrıca), qutusu ilə; hadisənin öz yazıları (lövhə, nömrə, köynək) `sehne: true`; yazısız loqolar ayrıca.
+- **Hökmü kod verir** (`VO.tutusdur`). Hər kadrda o anda (±0,4 s) görünən bizim sətirlərin sözləri bir ehtiyatdır; kadrdakı hər yazı sözlərini oradan götürür, hər söz bir dəfə. Sözlərinin ≥ 75%-i tapılmayan yazı yaddır və video getmir (OCR-un 1–2 hərf səhvi və kəsik söz bağışlanır). Səbəb yazının özüdür: «bizim olmayan yazı «…»; yer; kadr, vaxt». Bizim mətnin ikinci nüsxəsi (mənbənin öz başlığı çox vaxt bizim başlığın eynisidir) söz tapmır — yaddır. Qutu yalnız sıra üçündür (bizim sətrin yerinə ən yaxın yazı onu birinci götürür): ölçüdə Gemini bir dəfə bizim altyazının qutusunu 20% yuxarıda vermişdi. Rəng, fon, şrift əlamətinə baxılmır.
+- **Ölçü** (iş 46282904142, real Gemini, hər videoda 2 cəhd): aktyor 4/4 saxlanır (son qapı və montajdan əvvəl); Misir 4/4; yük maşını, Şamaxı, Şanlıurfa keçir (6/6); bu gün köhnə qapıdan keçib paylaşılmış iki videoda yad agentlik nişanı tapıldı — DHA (Çatalca, iş 46253691169) və İHA (Türkiyə, iş 46256236463). Hər ikisinin klipi yeni təmizləmə ilə montajdan əvvəlki yoxlamadan keçir.
+- **Boş cavab «yad yoxdur» deyil.** Bizim yazılar görünən kadrlarda OCR onları da oxumayıbsa, bir dəfə də soruşulur, sonra «yoxlanmadı» — video getmir.
+- **Montajdan əvvəlki yoxlama da eyni yolla** (`VO.onYoxla`, bizim siyahı boş): təmizlənmiş mənbə kadrında səhnədən başqa oxunan hər yazı yaddır.
+- **Daimi nümunə:** `tests/fixtures/ortuk-aktyor` (həmin videonun qapı kadrları və ASS-i). PR-da `sosial-video.yml` «Yad örtük nümunəsi» addımı onu real Gemini ilə yoxlayır (`video-ortuk.cjs numune`): qapı buraxsa iş qırmızıdır. `tests/video-ortuk.test.cjs` eyni klipin yazılmış OCR cavabı ilə şəbəkəsiz yoxlayır.
+- `video.ass` yoxdursa (köhnə artefakt) qapı əvvəlki Gemini hökmü ilə işləyir və jurnal bunu yazır.
+
 ## Montaj: təkrarsız klip, iri başlıq, kompaslı sonluq (sahib, 2026-11-29)
 
 **1. Klip təkrarlanmır.** Sahib: «Videoların orijinalını təkrarlayıb uzatmayaq oxunuşa görə».
@@ -1377,6 +1400,7 @@ Açar `FB_PAGE_TOKEN` artıq var (social.yml ilə eyni sirr). Açar yoxdursa iş
 | `VIDEO_SEKIL` | (açıq) | `0` — xəbərin şəkilləri videoya düşmür: mənbə videosu yoxdursa xəbər kartı |
 | `VIDEO_MENBE` | (bağlı) | `1` — mənbə/kredit sətri kadrda və paylaşım mətnində qayıdır (sahib, 2026-11-29: «heç harda saxlama»; «Düzüm» bölməsi) |
 | `VIDEO_ZUM` | (açıq) | `0` — yad örtük zolağı həmişə tünd panellə örtülür (böyüdüb kəsmə yox) |
+| `VIDEO_ON_YOXLA` | (açıq) | `0` — montajdan əvvəlki yad örtük yoxlaması söndürülür (yalnız son qapı) |
 | `MENBE_VIDEO` | (açıq) | `0` — xəbərin mənbə saytındakı video götürülmür (xəbərin şəkilləri və ya xəbər kartı); öz görüntülü xəbərin növbəsi (2 mənbə, X/dünyadan əvvəl) də bağlanır |
 | `MENBE_YAYIM` | (bağlı) | `1` — oyun, film, klip kadrı da götürülür (platformaların avtomatik hüquq yoxlaması riski) |
 | `DUNYA_VIDEO` | (açıq) | `0` — dünya videoları hazırlanmır |
