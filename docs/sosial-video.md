@@ -977,9 +977,11 @@ Son qapıda saxlanan videonun namizədi ötürülənlərə yazılır (`sosial-vi
 | 46280397051 (15:47, əsl dövrə; Facebook, Instagram, TikTok, YouTube-a getdi) | kanal videosu, Baku.es | «video: dil qapısı — keçdi, 35 söz»; son qapıda «dil qapısı: keçdi — 35 söz». Diktorsuz (orijinal səs) — dinləmə tətbiq olunmur |
 | 46281322384 (15:58, önizləmə, paylaşılmayıb) | hava videosu, Babək | «oxunuş qapısı: dinləmə: large-v3-turbo, 10 cümlə, 76 söz, itən 0; model 10.8 s, dinləmə 39.2 s (43.9 s səs)», «oxunuş qapısı: keçdi», «dil qapısı: keçdi — 122 söz»; montajdan sonra gözləmə 0 s («Video hazırla» 85 s) |
 | 46276682588 (15:08, önizləmə) | dünya videosu | «video: dil qapısı — keçdi, 62 söz»; son qapıda keçdi |
+| 46283197337 (16:17, əsl dövrə, qaynar hadisə; 4 şəbəkəyə getdi) | xəbər videosu, «Qarabağ»ın qələbəsi | «video: dil qapısı — şübhəli: «qarşılaşlaşıb» — lüğətdə yoxdur» → «video: dil düzəlişi 1 — keçdi» → «video: dil qapısı — keçdi (düzəlişlə), 59 söz»; son qapıda keçdi. Diktorsuz (azərbaycanca orijinal səs). İş 4 dəq 12 s |
+| 46286001570 (16:47, əsl dövrə; 4 şəbəkəyə getdi) | gündəlik hava videosu, Babək | «oxunuş qapısı: dinləmə: large-v3-turbo, 10 cümlə, 79 söz, itən 0; model 3.8 s, dinləmə 40.3 s (44.5 s səs)», «oxunuş qapısı: keçdi», «dil qapısı: keçdi — 122 söz»; model keşdən, montajdan sonra gözləmə 0 s |
 
 - Canlıda görülən və düzəldilən: 15:47-nin videosunun başlığı kiçik hərflə başlayırdı («aktyor Şahin Nəsirov küçə həyatı yaşayır»). İndi bizim yazdığımız başlıq deterministik olaraq böyük hərflə başlayır (`boyukBasla`; «iPhone» kimi adlar olduğu kimi qalır).
-- Hələ canlıda görülməyən: paylaşılan diktorlu videoda dinləmə (15:58-in hava videosu önizləmə idi; oxunuş sınağına görə videoların bir hissəsi diktorsuzdur), dinləmənin videonu saxlaması və səsin başqa yazılışla yenidən hazırlanması, həftəlik hesabatın ilk buraxılışı (bazar ertəsi).
+- Hələ canlıda görülməyən: dinləmənin videonu saxlaması və səsin başqa yazılışla yenidən hazırlanması (canlıda söz itməyib), dil qapısının son mərhələdə videonu saxlaması və «Saxlanan namizəd» addımının işə düşməsi, həftəlik hesabatın ilk buraxılışı (bazar ertəsi 07:23 Bakı).
 
 ### Sürət
 
