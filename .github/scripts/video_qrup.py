@@ -33,6 +33,14 @@ def paritet(xid):
     return int(hashlib.sha1(str(xid).encode("utf-8")).hexdigest(), 16) % 2
 
 
+def _eminlik(olcu):
+    """Dilin əminliyi; az və tr Whisper-də bir-birinə qarışır, ona görə bu cütlükdə ehtimallar toplanır."""
+    p = olcu.get("dil_p") or 0
+    if olcu.get("dil") in ("az", "tr"):
+        p = max(p, (olcu.get("az_p") or 0) + (olcu.get("tr_p") or 0))
+    return p
+
+
 def qrup(x, olcu, env=None):
     """Təmiz qərar: x — xeber.json, olcu — {audio, db, dil, dil_p, nitq_s, soz} və ya None (ölçülmədi). Qaytarır ses_qrup lüğəti."""
     env = os.environ if env is None else env
@@ -49,7 +57,7 @@ def qrup(x, olcu, env=None):
     out = {k: olcu.get(k) for k in ("audio", "db", "dil", "dil_p", "nitq_s", "soz", "az_p", "tr_p")}
     if not olcu.get("audio") or (olcu.get("db") is not None and olcu["db"] < SESSIZ_DB):
         grup, sebeb = 3, "səs yoxdur"
-    elif (olcu.get("nitq_s") or 0) >= NITQ_MIN_S and (olcu.get("soz") or 0) >= SOZ_MIN and (olcu.get("dil_p") or 0) >= DIL_P_MIN:
+    elif (olcu.get("nitq_s") or 0) >= NITQ_MIN_S and (olcu.get("soz") or 0) >= SOZ_MIN and _eminlik(olcu) >= DIL_P_MIN:
         dil = olcu.get("dil") or ""
         if dil == "az" or (dil == "tr" and tur in YERLI and (olcu.get("dil_p") or 0) < TR_HEDD):
             grup, sebeb = 1, f"azərbaycanca danışıq ({dil} {olcu.get('dil_p', 0):.2f})"
