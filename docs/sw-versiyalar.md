@@ -96,6 +96,14 @@ Yeni versiya artıranda qeydi bu faylın **başına** yazın; `sw.js`-də yalnı
 - v95: «Telegram-da izlə» düyməsi (@sekkizulduz_xeber_bot)
 - v67: #/bolme/bolgeler?m=Quba keçidi mövzunu açır (rayon/idman səhifələri); v66: GA4 yüngül göndərici (assets/ga.js, sayt açılandan sonra); v65: ilk açılış telefonun rejimi ilə (seçim yoxdursa); v64: 3 rəng (göy, qızılı, qırmızı), açıq rejim ağımtıl, telefonda valyutada faiz yerinə ox; v63: telefonda məzənnə zolağının əvvəlki dörd kartlı formatı qaytarıldı (rənglər qalır); v62: telefonda bir sətir bölmə (Son dəqiqə, Gündəm, İdman, Zuğulba) və ☰ — bütün bölmələr aşağıdan siyahı ilə; v61: telefonda məzənnə zolağında 3 kart (qiymət tam) və › düyməsi, qızıl/gümüş/neft öz rəngində; v60 və əvvəlkilər: git tarixçəsində
 
+## Xəbər səhifələri (kod keşində son 40; 2026-11-29, versiya artmır)
+
+Açılan hər naviqasiya səhifəsi kod keşinə (`8ulduz-static-vNNN`) yazılır ki, təkrar açılış şəbəkəni gözləməsin. Keş yalnız `VERSION` dəyişəndə silinir; kod izləri (v184) ilə versiya nadir artır (əvvəl ayda ~180 dəfə idi), ona görə Google-dan və paylaşımdan açılan hər `xeber/<id>/` səhifəsi (~9 KB) əbədi qalırdı: gündə 20 xəbər açan oxucuda ayda ~5 MB. Brauzer yer azalanda saytın bütün yaddaşını (lent keşi, seçilmişlər) birlikdə silir.
+
+İndi `cachedShell` xəbər səhifəsini saxlayandan sonra (`trimPages`) keşdə yalnız son 40 xəbər səhifəsini qoyur, ən köhnələri silir (`cache.keys()` yazılma sırası ilədir; yenidən açılan səhifə sona keçir). Qabıq (`./`), kod faylları, bölmə və xidmət səhifələri toxunulmur. İş arxa plandadır (`event.waitUntil`), cavabı gözlətmir. `VERSION` qəsdən artmır: artsa hər oxucu qabığı bir dəfə yenidən endirərdi; köhnə səhifələr ilk xəbər açılışında özü azalır.
+
+Yoxlama: `tests/browser-logic.test.cjs` («the code cache keeps only the newest 40 story pages»).
+
 ## Kod izləri (`assets/kod.json`, v184)
 
 **Problem.** GitHub Pages hər yayımda bütün faylların ETag-ını yayım id-sindən qurur (`"6b09839d-2978b"`), baytlar eyni qalsa da. Botlar main-ə 7–13 dəqiqədən bir yazır, yəni demək olar hər təkrar açılış yayımdan sonradır. İşçinin arxa yoxlaması (`cachedShell`) kod faylını `cache: "no-cache"` ilə soruşurdu və 304 əvəzinə tam 200 alırdı: app.min.js 62 KB, app.css 23 KB, content-policy.js 4 KB, config.js 1 KB, sonra açılan tənbəl modullar (vlent.js, lent.js, assistant.js …) — ölçüdə açılış başına ~130 KB gzip, telefonda first.json, lent və şəkillərlə yarışırdı.

@@ -1608,6 +1608,31 @@ test('a navigation with a query string reads and stores the shell under the path
   assert.deepEqual(seen.put, ['https://example.com/8ulduz/'], 'təzə nüsxə eyni açarın üstünə yazılır');
   assert.equal(seen.fetched, 'https://example.com/8ulduz/');
 });
+// Audit 2026-11-29: açılan hər xəbər səhifəsi (xeber/<id>/, ~9 KB) kod keşinə yazılır, keş isə yalnız VERSION dəyişəndə silinir; kod izləri
+// (v184) ilə versiya nadir artır — Google-dan və paylaşımdan gündə 20 xəbər açan oxucuda keş ayda ~5 MB böyüyürdü. İndi son 40 səhifə qalır.
+test('audit 2026-11-29: the code cache keeps only the newest 40 story pages; shell files and other pages are never trimmed', async () => {
+  const {context} = worker();
+  const base = 'https://example.com/8ulduz/', page = i => `${base}xeber/${String(i).padStart(16, '0')}/`;
+  const store = new Map([[base, 1], [base + 'assets/app.min.js', 1], [base + 'bolme/idman/', 1], [base + 'haqqinda/', 1]]);
+  for (let i = 0; i < 45; i++) store.set(page(i), 1);
+  context.fetch = async () => new Response('<p>fresh</p>');
+  context.caches.open = async () => ({ match: async () => undefined, put: async key => { store.delete(String(key)); store.set(String(key), 1); },
+    keys: async () => [...store.keys()].map(url => ({ url })), delete: async r => store.delete(r.url) });
+  context.navReq = { url: page(99) + '?utm_source=google', mode: 'navigate', method: 'GET' };
+  const res = await vm.runInContext('cachedShell(navReq)', context);
+  assert.equal(await res.text(), '<p>fresh</p>');
+  for (let i = 0; i < 30 && store.has(page(5)); i++) await new Promise(r => setImmediate(r));
+  const pages = [...store.keys()].filter(k => k.includes('/xeber/'));
+  assert.equal(pages.length, 40, 'son 40 xəbər səhifəsi');
+  assert.ok(!store.has(page(0)) && !store.has(page(5)) && store.has(page(6)) && store.has(page(99)), 'ən köhnə 6-sı silinib, təzə açılan qalıb');
+  assert.ok(store.has(base) && store.has(base + 'assets/app.min.js') && store.has(base + 'bolme/idman/') && store.has(base + 'haqqinda/'), 'qabıq, kod və başqa səhifələr toxunulmur');
+  // köhnə səhifəni yenidən açmaq onu təzələyir (ən sona keçir), keş maketi keys/delete vermirsə işçi sınmır
+  context.navReq = { url: page(6), mode: 'navigate', method: 'GET' };
+  await vm.runInContext('cachedShell(navReq)', context); for (let i = 0; i < 10; i++) await new Promise(r => setImmediate(r));
+  assert.equal([...store.keys()].pop(), page(6));
+  context.caches.open = async () => ({ match: async () => undefined, put: async () => {} });
+  assert.equal(await (await vm.runInContext('cachedShell(navReq)', context)).text(), '<p>fresh</p>');
+});
 // Kod faylı da: bir dəfə app.js?c=… istənəndə (yoxlama sorğusu) ayrı nüsxə yaranırdı və ignoreSearch həmişə onu qaytarırdı —
 // arxa yoxlama sorğusuz açarı təzələsə də oxucu köhnə kodda qalırdı (sw v39, 4 noyabr).
 test('a code file asked with a query string is read and stored under the path only', async () => {
