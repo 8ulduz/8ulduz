@@ -317,11 +317,11 @@ _UNSAFE = set(" \"'<>\\`")
 
 def reels(now):
     """Qısa videolar (sahib, 2026-11-19): oz_x növbə faylının yazısız videoları, yoxlamadan keçənlər (oz_x.reels).
-    updater.update_reels bunu çağırır: öz modullar yeniləyicidən yalnız bu fayl ilə çağırılır. Fayl yoxdursa boş siyahı."""
-    try:
-        import oz_x
-    except Exception:
-        return []
+    updater.update_own_news bunu çağırır: öz modullar yeniləyicidən yalnız bu fayl ilə çağırılır. Növbə faylı yoxdursa boş siyahı.
+    Modul yüklənməsə xəta olduğu kimi qalxır (kod auditi 2026-11-29): əvvəl burada boş siyahı qayıdırdı, updater.write_reels onu
+    yazırdı və data/reels.json (1000 video) boşalırdı — «Qısa videolar» lenti növbəti uğurlu dövrəyə və main yazısına qədər boş
+    qalırdı (derc.json-da «oz_x: ModuleNotFoundError», 2026-11-18). Çağıran xətanı tutur və faylı olduğu kimi saxlayır."""
+    import oz_x
     return oz_x.reels(now)
 
 
