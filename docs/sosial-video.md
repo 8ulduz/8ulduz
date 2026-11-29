@@ -380,6 +380,15 @@ Xəbərdarlıq jurnalda `::warning::` kimi, xülasədə cədvəldə görünür. 
 - Facebook-un müəllif hüququ API-si (`copyright_monitoring_status` — «səhifə Video Copyright API-yə qoşulmayıb»);
 - TikTok (qaralama).
 
+**Telegram — ikinci yol** (koordinator, 2026-11-29; sahib: «istənilən hesabdan götürək»): Instagram-da faylı bağlı olan `extremestars_pro` (0/150) üçün onun ictimai kanalı `t.me/extremestars` (`.github/video-hesablar.json`: `platforma: "telegram"`, `kanal`). Instagram qeydi `aktiv: false` qalır.
+- Mənbə: `t.me/s/<kanal>` ictimai səhifəsi (`video-kanal.cjs` `oxu`, `tgKanal`; açarsız). Yalnız birbaşa mp4 verən post (`VK.TG_FAYL`: telesco.pe və s.). «Media is too big» postunda fayl yoxdur və ötürülür; qoruma aşılmır.
+- Başqa kanaldan yönləndirilmiş post götürülmür (müəllifin özü deyil). Kanalın istifadəçi adı siyahıdakı ilə eyni olmalıdır: ad dəyişsə, kanal götürülmür.
+- Video 5–180 s olmalıdır (postda müddət yazılır).
+- Qalan hər şey Instagram yolu ilə eynidir: mətn ≥ 60 simvol, film/klip yox, 15 istiqamət, qırmızı xətt 2, müxalifət, Gemini şərhi və dil qapısı (`VS.dilDovresi`), qan qapısı (`kadrYoxla`), yad loqo/altyazı təmizliyi (#452), gündə 6, eyni video bir dəfə.
+- Kredit kadrda və mətndə yoxdur (sahibin qərarı). `video.json` mənbəni `t.me/<kanal> (Telegram)` kimi yazır, `esli`-də platforma və kanal var.
+- FB açarı olmasa da Telegram oxunur. Instagram hesabları üçün açar lazımdır.
+- Ölçü (2026-11-29): kanal səhifəsindəki 6 videodan 2-si birbaşa mp4 verdi (4,7 MB endirildi).
+
 ## Yad örtük: mənbənin loqosu, su nişanı, altyazısı (sahib, 2026-11-29)
 
 Sahib: «Maraqlı TV-də BUS videosu — onun öz alt yazısı və loqoları görünməməlidir. Heç bir videoda belə olmasın! Su işarə və logoları altyazıları ya ört ya sil.»
