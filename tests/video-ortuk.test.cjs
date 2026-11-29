@@ -207,6 +207,12 @@ test("ortuk: the final gate — every overlay text that is not one of our lines 
   assert.deepEqual(VO.tutusdur({ kadrlar: [kadr(4, [...OCR_SONLUQ, { metn: "raflı: 8ulduz.az", box: [550, 406, 567, 628] }])] }, bizim, vaxtlar), { ok: true, say: { bizim: 3, sehne: 0 } });
   // Vaxt da sayılır: ikinci altyazı birinci kadrda (4,4 s) hələ yoxdur.
   assert.match(VO.tutusdur({ kadrlar: [kadr(1, [...OCR_BIZIM.slice(0, 3), OCR_BIZIM[3]])] }, bizim, vaxtlar).gecmir, /«Bu barədə aktrisa/);
+  // Qapının kadrları sonluqdan əvvəldir: sonluğun başlanğıcı ASS-dən (13,96 s; video.json-da outroAt yoxdur) — əvvəl 4-cü kadr 14,1 s idi.
+  assert.deepEqual(VO.qapiVaxtlari({ duration: 17.566667 }, bizim), [4.4, 7.9, 11.4, 13.5]);
+  assert.deepEqual(VO.qapiVaxtlari({ duration: 17.566667 }, undefined), [4.4, 7.9, 11.4, 14.1], "ASS yoxdursa əvvəlki kimi");
+  // Sonluq kadrında (14,1 s) qutusuz «logo_nisan» bizim böyük loqodur (iş 46288789629); sonluqdan əvvəl qutusuz nişan yaddır.
+  assert.deepEqual(VO.tutusdur({ kadrlar: [kadr(4, OCR_SONLUQ, [{ ad: "logo_nisan" }])] }, bizim, vaxtlar), { ok: true, say: { bizim: 2, sehne: 0 } });
+  assert.match(VO.tutusdur({ kadrlar: [kadr(1, ilk, [{ ad: "logo_nisan" }])] }, bizim, vaxtlar).gecmir, /«nişan: logo_nisan»; kadr 1 4\.4 s/);
   // Yazısız yad nişan (sağ yuxarıda kanal loqosu) yaddır.
   assert.match(VO.tutusdur({ kadrlar: [kadr(1, ilk, [{ ad: "MARAQLI TV loqosu", box: [30, 800, 90, 960] }])] }, bizim, vaxtlar).gecmir,
     /bizim olmayan yazı «nişan: MARAQLI TV loqosu»; yer: sağ yuxarıda; kadr 1 4\.4 s/);
