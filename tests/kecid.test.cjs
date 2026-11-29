@@ -122,7 +122,7 @@ test("keçid: on a phone late() keeps the deferred cards in LATE_HTML and leaves
   const box = { removed: 0, remove() { this.removed++; } }, tpl = { nextElementSibling: { className: "late-pad", remove: () => box.remove() }, with: null, replaceWith(c) { this.with = c; } };
   ctx.tpl = tpl; run(ctx, 'lateSwap(tpl, "C")');
   assert.deepEqual([box.removed, tpl.with], [1, "C"], "doldurma boşluğu silir");
-  assert.ok(APP.includes("late(shown.map(a => cardAt(a, \"h2\")), LATE_LIST, 206)") && APP.includes('addEventListener("scroll", lateFill, { once: true, passive: true })'));
+  assert.ok(APP.includes("late(shown.map((a, i) => cardAt(a, \"h2\", \"\", i < LATE_LIST)), LATE_LIST, 206)") && APP.includes('addEventListener("scroll", lateFill, { once: true, passive: true })'));
 });
 
 test("keçid: the home DOM is kept when leaving and put back on return; a changed feed refreshes it in idle time, a changed language or 10 minutes discard it", () => {
@@ -173,6 +173,36 @@ test("keçid: touching a link preloads what that page will need (archive, sports
   assert.ok(APP.includes(String.raw`document.addEventListener("pointerdown", e => { const h = hashOf(e.target.closest?.("a[href]")); if (h?.[0] == "#") preload(h); }, { passive: true, capture: true });`), 'telefonda barmaq toxunan anda');
   assert.ok(APP.includes('const h = hashOf(item);') && APP.includes('preT = setTimeout(() => preload(h), 120);'), "kompüterdə kursor menyuda dayananda (keçid /bolme/<ad>/ olsa da)");
   assert.ok(APP.includes('if (["sources", "about", "sections"].includes(route().name)) renderView();'), "modul gələndə yalnız həmin səhifədəsə çəkilir");
+});
+
+// Sahib 2026-11-29: «bölmələrin və altbölmələrin ani açılması, oradakı şəkillərin ani yüklənməsi». Barmaq bölmə keçidinə toxunan andan klikə
+// ~100 ms var: o anda bölmənin ilk kartlarının şəkilləri istənir və hovuzu qurulur; bölmə səhifəsinin ilk kartları tənbəl deyil.
+test("keçid: touching a section link warms the pictures of its first cards and builds its pool; the first cards of a section page are not lazy (owner 2026-11-29)", () => {
+  const made = [];
+  class Img { constructor() { made.push(this); } set src(u) { this.u = u; this.policyAtSrc = this.referrerPolicy; } decode() { return Promise.resolve(); } }
+  const ctx = app({ phone: true, extra: { Image: Img } });
+  const row = (i, category, extra = {}) => ({ id: category + i, title: "Başlıq " + category + " " + i, summary: "", category, source: "Report", sourceUrl: "https://report.az/" + category + "/" + i, publishedAt: new Date(Date.now() - i * 6e4).toISOString(), imageUrl: "https://report.az/img/" + category + i + ".jpg", lang: "az", ...extra });
+  ctx.rows = [...Array.from({ length: 9 }, (_, i) => row(i, "gundem")), ...Array.from({ length: 3 }, (_, i) => row(i, "dunya")), row(20, "gundem", { imageUrl: "" }), row(1, "idman", { lang: "en" }), row(2, "idman")];
+  run(ctx, 'loadArchive = () => {}; S.lang = "az"; S.rawNews = rows; S.partial = false; publishNews();');
+  run(ctx, 'preload("#/bolme/gundem")');
+  const want = Array.from(run(ctx, 'catPool("gundem", S.data.articles.filter(a => a.category === "gundem")).slice(0, LATE_LIST).map(a => sized(imgUrl(a), 360))'));
+  assert.equal(want.length, 6, "ilk LATE_LIST kart");
+  assert.deepEqual(made.map(i => i.u), want, "kartdakı ünvanla eyni (sized(…, 360)): brauzer ikinci dəfə istəmir");
+  assert.ok(made.every(i => i.policyAtSrc === "no-referrer"), "əvvəl siyasət, sonra ünvan: kartdakı sorğu ilə eyni");
+  assert.equal(run(ctx, "S.warm.length"), 6, "isidilən şəkillər çəkilişə qədər saxlanır");
+  assert.ok(run(ctx, 'POOLS.get("gundem").d === S.data'), "hovuz toxunuşda qurulub: klikdəki çəkiliş onu hazır tapır");
+  made.length = 0; run(ctx, 'preload("#/bolme/idman")');
+  assert.equal(made.length, 2, "idman bütün dillərdədir (səhifədəki kimi): ingiliscə kart da");
+  made.length = 0; run(ctx, 'S.partial = true; preload("#/bolme/dunya")');
+  assert.equal(made.length, 0, "ilk ekran hələ dolmayıbsa heç nə istənmir");
+  made.length = 0; run(ctx, 'S.partial = false; preload("#/bolme/valyuta"); preload("#/bolme/cedvel"); preload("#/haqqinda")');
+  assert.equal(made.length, 0, "xidmət səhifələrində şəkil yoxdur");
+  // bölmə səhifəsi: ilk LATE_LIST kart tənbəl deyil (şəkil HTML təhlilində istənir, yerləşdirməni gözləmir), qalanı tənbəl
+  const html = run(ctx, 'location.hash = "#/bolme/gundem"; sectionView("gundem")') + Array.from(run(ctx, "[...LATE_HTML.values()]")).join("");
+  const imgs = [...html.matchAll(/<img [^>]*>/g)].map(m => m[0]);
+  assert.equal(imgs.length, 9);
+  assert.ok(imgs.slice(0, 6).every(i => !i.includes('loading="lazy"') && i.includes('fetchpriority="low"')), "ilk 6 kart");
+  assert.ok(imgs.slice(6).every(i => i.includes('loading="lazy"')), "sonrakılar tənbəl");
 });
 
 test("keçid: without native scroll anchoring (iPhone Safari) a block above the screen that changes height scrolls the page by the same amount; blocks on or below the screen and detached ones do not; images start 2.5 screens ahead (owner 2026-11-26: «sıçramalar», «şəkillərin gec yüklənməsi»)", () => {
