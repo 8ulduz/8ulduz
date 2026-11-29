@@ -791,3 +791,22 @@ test("social: Telegram is sparse — 8+ sources, 80 min apart, 10 a Baku day, 08
   assert.ok(tgSent()[3].includes("/e7"));
   assert.deepEqual(state._daily.telegram, { d: "2026-11-06", n: 1 });
 });
+
+// Soyuq başlanğıc (2026-11-29 auditi): keş itəndə son 3 saatın xəbərləri hər şəbəkəyə təkrar getməsin.
+test("social: an empty state (cache lost) posts nothing this run and marks the feed as already posted", async () => {
+  const env = { ...TG_OLD, TELEGRAM_BOT_TOKEN: "123:SECRET", TELEGRAM_CHAT: "-1002" };
+  const sent = [], logs = [];
+  const fetch = async (url, init) => { if (init?.method === "HEAD") return { status: 200 }; sent.push(url); return { ok: true, status: 200, text: async () => "" }; };
+  const articles = [art("d1", { alts: Array(9).fill({}) }), art("d2", { alts: Array(9).fill({}) })];
+  const state = {};
+  assert.equal(S.seedCold(state, { articles, env, now: NOW, log: s => logs.push(s) }), true);
+  assert.ok(state.telegram["d100000000000000"] && state.telegram[S.titleKey(articles[1])], "nömrə və başlıq");
+  assert.match(logs[0], /siyahı tapılmadı/);
+  await S.run({ articles, env, now: NOW + 60e3, fetch, state, log: () => {} });
+  assert.equal(sent.length, 0, "köhnə xəbərlər təkrar getmir");
+  assert.equal(S.seedCold(state, { articles, env, now: NOW }), false, "siyahı varsa toxunulmur");
+  assert.equal(S.seedCold({}, { articles, env: { ...env, SOCIAL_COLD: "1" }, now: NOW }), false, "SOCIAL_COLD=1 — məqsədli sıfırlama");
+  assert.equal(S.seedCold({}, { articles, env: {}, now: NOW }), false, "şəbəkə yoxdursa heç nə");
+  const src = fs.readFileSync(path.join(__dirname, "..", ".github/scripts/social.cjs"), "utf8");
+  assert.match(src, /if \(seedCold\(state, \{ articles, digestIndex, now \}\)\) \{[^\n]*writeFileSync\(stateFile/);
+});
