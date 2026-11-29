@@ -78,6 +78,11 @@ jobs:
             COMPILER_INDEX_STORE_ENABLE=NO \
             | xcbeautify --renderer github-actions
 
+      # test0_openSpeed: açılış vaxtları (ilk açılış, keşli soyuq, qayıdış, bildiriş keçidi) işin xülasəsinə.
+      - name: Açılış sürəti
+        if: always()
+        run: cat screenshots/acilis.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "::warning::screenshots/acilis.md yoxdur"
+
       - name: Cihaz üçün yığım (imzasız)
         run: |
           set -o pipefail

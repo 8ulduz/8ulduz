@@ -590,3 +590,11 @@ test("tiktok: the real site policy (main's policyOf) lets world and X videos thr
   assert.match(T.policyReason({ kind: "kanal", title: "Batumidə azarkeşlər", source: "Oxu.az (Telegram)", sourceUrl: "https://t.me/oxuaze/201981" }, P), /mənbə qaydası/);
   assert.match(fs.readFileSync(path.join(__dirname, "..", ".github/scripts/tiktok.cjs"), "utf8"), /policy: policyOf\(app\)/);
 });
+
+// Yenilənmiş refresh token dərhal diskə yazılır (2026-11-29 auditi): iş vaxt həddində öldürülsə finally işləmir, köhnə zəncir qalırdı.
+test("tiktok: a refreshed token chain is saved at once, before the upload", async () => {
+  const src = fs.readFileSync(path.join(__dirname, "..", ".github/scripts/tiktok.cjs"), "utf8");
+  assert.match(src, /state\.auth = seal\(next, secret\);[\s\S]{0,300}?ctx\.save\?\.\(\);\s*return next;/);
+  assert.match(src, /policy: policyOf\(app\), save \}\)/);
+  assert.match(src, /ctx\.mask\(init\.data\.upload_url\)/);
+});

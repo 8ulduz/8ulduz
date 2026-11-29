@@ -168,6 +168,9 @@ async function access(f, env, state, now, ctx, force = false) {
       const next = authFrom(j, now, { ...(rt === auth?.refresh ? auth : {}), refresh: rt, seed: seedOf(seed) || (rt === auth?.refresh ? auth.seed : "") });
       ctx.mask(next.access); ctx.mask(next.refresh);
       state.auth = seal(next, secret);
+      // Yenilənmiş zəncir dərhal diskə (keş «Siyahını saxla» addımı onu götürür): iş vaxt həddində öldürülsə köhnə refresh token
+      // işləməyə bilər və sahib yenidən qoşulmalı olardı (2026-11-29 auditi).
+      ctx.save?.();
       return next;
     } catch (e) { err = e; transient ||= !e.code || TRANSIENT.test(e.code); }
   }
@@ -271,7 +274,10 @@ const live = (state, sec) => Object.entries(state.posted || {}).filter(([k, v]) 
 async function checkStatus(f, token, key, entry, opt, ctx, wait) {
   let st = "", d = {}, raw = "";
   const old = entry.s;
+  // Ümumi hədd (3 dəq): 20 sorğu × (6 s + 30 s API həddi) işin 10 dəqiqəlik həddini aşa bilərdi (2026-11-29 auditi).
+  const until = Date.now() + (opt.pollMaxMs ?? 180000);
   for (let i = 0; i < (wait ? opt.polls : 1); i++) {
+    if (i && Date.now() > until) break;
     if (i) await sleep(opt.pollMs);
     const r = await api(f, token, "post/publish/status/fetch/", { publish_id: entry.p });
     if (r.code !== "ok") { ctx.log(`tiktok: status alınmadı (${r.code}${r.message ? `: ${r.message}` : ""}) — ${entry.n}`); return entry.s; }
@@ -293,11 +299,11 @@ async function checkStatus(f, token, key, entry, opt, ctx, wait) {
 }
 
 // Bir dövrə: əvvəl gözləyənlərin statusu, sonra ən təzə, hələ getməmiş bir video.
-async function run({ videos = [], env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, reels = new Set(), mask = () => {} }) {
+async function run({ videos = [], env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, reels = new Set(), mask = () => {}, save = () => {} }) {
   const opt = options(env), sec = Math.floor(now / 1000), res = { posted: [], failed: [], skipped: [] };
   const secrets = new Set([env.TIKTOK_CLIENT_SECRET, env.TIKTOK_CLIENT_KEY, env.TIKTOK_REFRESH_TOKEN].filter(x => x && x.length > 6));
   const hide = s => [...secrets].reduce((m, k) => m.split(k).join("***"), String(s?.message || s));
-  const ctx = { log: s => log(hide(s)), mask: t => { if (t && t.length > 6) { secrets.add(t); mask(t); } } };
+  const ctx = { log: s => log(hide(s)), mask: t => { if (t && t.length > 6) { secrets.add(t); mask(t); } }, save: () => { try { save(state); } catch {} } };
   if (env.TIKTOK === "0") { ctx.log("tiktok: söndürülüb (Variables TIKTOK=0)"); return res; }
   if (!env.TIKTOK_CLIENT_KEY || !env.TIKTOK_CLIENT_SECRET) { ctx.log("tiktok: açar yoxdur (TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET) — ötürülür. Qurulum: docs/tiktok.md"); return res; }
   prune(state, now);
@@ -435,6 +441,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     init = await api(f, auth.access, endpoint(mode), body(mode));
   }
   if (init.code !== "ok" || !init.data.publish_id || !init.data.upload_url) { stop(init.code === "ok" ? { ...init, code: "cavab_natamam" } : init); return res; }
+  ctx.mask(init.data.upload_url);   // yükləmə ünvanı açar kimidir (youtube.cjs sessiya ünvanı kimi)
   const entry = posted[v.id] = { t: sec, s: "init", p: String(init.data.publish_id), n: v.name, v: mode === "inbox" ? "inbox" : privacy, a: (posted[v.id]?.a || 0) + 1 };
   posted[v.h] = posted[v.t] = { t: sec };
   state.last = sec;
@@ -560,7 +567,7 @@ async function main() {
   try { const r = JSON.parse(fs.readFileSync("data/reels.json", "utf8")); reels = new Set((r.items || []).flatMap(x => [String(x.id), String(x.u || "")]).filter(Boolean)); } catch {}
   let res;
   // Gözlənilməz xətada da state (yenilənmiş token zənciri) saxlanır: köhnə refresh token artıq işləməyə bilər.
-  try { res = await run({ videos: readVideos(arg || "tiktok-in"), now, state, log, mask, reels, policy: policyOf(app) }); }
+  try { res = await run({ videos: readVideos(arg || "tiktok-in"), now, state, log, mask, reels, policy: policyOf(app), save }); }
   finally { save(state); summary(res); }
   // Heç nə alınmayıbsa iş qırmızı olsun (sahib görsün); ötürmə və fasilə yaşıl.
   if (res.failed.length && !res.posted.length) process.exitCode = 1;
