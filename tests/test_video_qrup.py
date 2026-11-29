@@ -51,6 +51,11 @@ class Qrup(unittest.TestCase):
         self.assertNotIn("ses", y)
         self.assertNotIn("orijinal_ses", y)
 
+    def test_music_with_a_hallucinated_low_confidence_language_is_no_speech(self):
+        # 2026-11-29, 10 rus nümunəsi: musiqili rəqs videosu — Whisper «pt 0.52», 3 s, 6 söz uydurma mətn.
+        self.assertEqual(Q.qrup(x(), {"audio": True, "db": -18.0, "dil": "pt", "dil_p": 0.52, "nitq_s": 3.0, "soz": 6}, env={})["grup"], 3)
+        self.assertEqual(Q.qrup(x(), danisiq("ru", p=0.96), env={})["grup"], 2)
+
     def test_switches(self):
         self.assertEqual(Q.qrup(x(), danisiq("az"), env={"VIDEO_SES_QRUP": "0"})["qol"], "oxunus")
         for i in range(10):
