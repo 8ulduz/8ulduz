@@ -788,13 +788,15 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
         j.ortuk = { sil: r.sil, yol: r.yol, say: r.qutular.length, ...(r.gemXeta ? { gemXeta: r.gemXeta } : {}) };
         fs.writeFileSync(xf, JSON.stringify(j, null, 1));
         log(`video: yad örtük — ${r.qutular.length ? `${r.qutular.length} örtük (${r.qutular.map(b => b.tip).join(", ")}), montajda təmizlənir` : "yoxdur"} (${r.yol}, ${Math.round(r.ms / 100) / 10} s)${gem}`);
-        // Montajdan əvvəlki yoxlama: təmizlənəcək bir şey varsa və ya Gemini tapa bilmədisə (yarımçıq tapma).
-        if ((r.sil.length || r.gemXeta) && olcu && env.VIDEO_ON_YOXLA !== "0") {
+        // Montajdan əvvəlki yoxlama hər klipdə, tapma «yoxdur» desə də: tapma ərəb altyazısını görməmişdi, son qapı OCR ilə tapdı və
+        // pəncərə boş keçdi, namizəd yandı (Misir, iş 46277527771; dil-keyfiyyeti qeydi, 2026-11-29). Qiyməti 3 kadrlıq bir OCR sorğusudur.
+        if (olcu && env.VIDEO_ON_YOXLA !== "0") {
           let plan = null;
           try { plan = VX.ortukKlip({ file, w: olcu.w, h: olcu.h, cx: 0.5, d: 1 }, { sil: r.sil }, VX.prepare(j, { footage: true })); } catch {}
           const g = plan ? await onFn(file, plan, olcu.dur, { env, log }) : { gecmir: "plan qurulmadı — yoxlanmadı" };
-          if (g.ok) log("video: yad örtük — montajdan əvvəl yoxlandı: təmizlənmiş kadrlarda yad örtük yoxdur");
-          else if (/^yad örtük qalıb/.test(g.gecmir || "")) redd = `montajdan əvvəl: təmizlənmiş kadrda ${g.gecmir}`;
+          const ne = r.sil.length ? "təmizlənmiş kadr" : "kadr";
+          if (g.ok) log(`video: yad örtük — montajdan əvvəl yoxlandı: ${ne}larda yad örtük yoxdur`);
+          else if (/^yad örtük qalıb/.test(g.gecmir || "")) redd = `montajdan əvvəl: ${ne}da ${g.gecmir}`;
           else log(`video: yad örtük — montajdan əvvəl yoxlanmadı (${g.gecmir}); son qapı yoxlayacaq`);
         }
         if (!redd) return x;

@@ -279,6 +279,18 @@ test("ortuk: early refusal in the pick — a clip shorter than the shortest vide
     assert.ok(r.logs.some(s => /klip götürülmür \(montajdan əvvəl: təmizlənmiş kadrda yad örtük qalıb: TV loqosu; yer: ortada; kadr 1 4 s\)/.test(s)), r.logs.join("\n"));
     assert.ok(r.logs.some(s => /montajdan əvvəl yoxlandı: təmizlənmiş kadrlarda yad örtük yoxdur/.test(s)));
     assert.ok(r.onCalls.every(([plan, dur]) => dur === 20 && (plan.kesim || plan.ortuk)), "montajın təmizləmə planı");
+    // Tapma «yoxdur» desə də yoxlanır (Misir, iş 46277527771: ərəb altyazısını tapma görməmişdi, son qapı saxladı, pəncərə boş keçdi).
+    {
+      const state = SV.readState("/yoxdur", now), logs = [], onCalls = [], verilen = [x("m1"), x("m2")];
+      const hesab = async ({ dir: d }) => { const v = verilen.shift(); if (!v) return null; fs.writeFileSync(path.join(d, "klip-menbe.mp4"), "x"); return v; };
+      const args = { articles: [], env: { VIDEO_ACAR: "1", VIDEO_TUR: "hesab", GEMINI_API_KEY: "g" }, now, state, dir, log: s => logs.push(s), hesab, dunya: async () => null, maraqli: async () => null };
+      const got = await SV.ortukluSec(args, { log: s => logs.push(s), tapFn: async () => ({ sil: [], qutular: [], yol: "gemini+statik", ms: 4000 }), olcuFn: () => ({ w: 960, h: 540, dur: 20 }),
+        onFn: async () => (onCalls.push(1), onCalls.length === 1 ? { gecmir: "yad örtük qalıb: «ərəbcə altyazı»; kadr 2 10 s" } : { ok: true }) });
+      assert.equal(got?.id, x("m2").id, logs.join("\n"));
+      assert.equal(onCalls.length, 2);
+      assert.ok(state.skip[x("m1").id] && logs.some(s => /klip götürülmür \(montajdan əvvəl: kadrda yad örtük qalıb: «ərəbcə altyazı»/.test(s)), logs.join("\n"));
+      assert.ok(logs.some(s => /montajdan əvvəl yoxlandı: kadrlarda yad örtük yoxdur/.test(s)), logs.join("\n"));
+    }
     // Yoxlanmadı (Gemini) — davam edir, son qapı yoxlayacaq.
     r = await run([x("g1")], { olcu: () => ({ w: 720, h: 1280, dur: 20 }), on: () => ({ gecmir: "Gemini cavab vermir — yoxlanmadı" }) });
     assert.equal(r.got?.id, x("g1").id);
