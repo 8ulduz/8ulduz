@@ -122,7 +122,7 @@ class SonQapiTest(unittest.TestCase):
             os.remove(self.hesabat)
 
     def test_clean_voice_passes_and_lost_word_stops_the_video(self):
-        meta = {"lang": "az", "oxunan": ["Polis hadisə ilə bağlı araşdırma aparır.", "COP31 başa çatıb."]}
+        meta = {"lang": "az", "voice": True, "ses": "babek", "oxunan": ["Polis hadisə ilə bağlı araşdırma aparır.", "COP31 başa çatıb."]}
         temiz = {"model": "large-v3-turbo", "soz": 9, "yukleme_s": 12.0, "dinleme_s": 30.0, "ses_s": 31.0,
                  "cumleler": [{"metn": meta["oxunan"][0], "esidilen": "polis hadisə ilə bağlı araşdırma aparır", "iten": [], "soz": 6}]}
         self.yaz(meta, temiz)
@@ -139,23 +139,79 @@ class SonQapiTest(unittest.TestCase):
         # kod 4: iş axını səsi başqa yazılışla bir dəfə də hazırlayır; ikinci dəfə («son») yenə 4 — video getmir
         self.assertEqual(O.main(["yoxla", self.meta, self.hesabat, "0"]), 4)
         self.assertEqual(O.main(["yoxla", self.meta, self.hesabat, "0", "son"]), 4)
+        self.assertFalse(os.path.exists(os.path.join(self.d, "dinleme-alet-xetasi")), "məzmun səhvində alət nişanı yazılmır")
 
-    def test_unreadable_symbol_stops_the_video_and_a_failed_tool_is_reported(self):
-        self.yaz({"lang": "az", "oxunan": ["Nəticə 3 = 3 oldu."]})
-        self.assertEqual(O.main(["yoxla", self.meta, self.hesabat, "0", "son"]), 1)
-        # səs dinlənməyib (alət işləmədi): qeyd — video gedir; VIDEO_DINLE_SERT=1 ilə getmir
-        self.yaz({"lang": "az", "oxunan": ["Polis araşdırma aparır."]}, {"xeta": "ModuleNotFoundError: faster_whisper"})
+    def test_no_narration_means_the_gate_does_not_apply(self):
+        """Koordinator, 2026-11-29: diktorsuz videoda (orijinal səs, yalnız yazı) dinləniləcək oxunuş yoxdur — qapı tətbiq olunmur.
+        Oxunuşun olub-olmaması montajın yazdığı video.json «voice» sahəsindəndir, təxmindən yox."""
+        diktorsuz = {"lang": "az", "voice": False, "orijinal_ses": True, "ses_qrup": {"grup": 3, "qol": "orijinal"}, "text": "Mətn 3 = 3."}
+        self.yaz(diktorsuz)
         sebeb, qeyd = O.yoxla(self.meta, self.hesabat)
-        self.assertEqual(sebeb, [])
-        self.assertTrue(any("səs dinlənmədi" in q for q in qeyd))
-        os.environ["VIDEO_DINLE_SERT"] = "1"
-        try:
-            self.assertEqual(len(O.yoxla(self.meta, self.hesabat)[0]), 1)
-        finally:
-            del os.environ["VIDEO_DINLE_SERT"]
+        self.assertEqual((sebeb, qeyd), ([], ["tətbiq olunmur — oxunuş yoxdur (diktorsuz video)"]))
+        self.assertEqual(O.main(["yoxla", self.meta, self.hesabat, "240", "son"]), 0)
+        # səs hazırlanıb, sonra atılıb (qısa klip): köhnə hesabat və ya gedən dinləmə diktorsuz videoya təsir etmir, gözlənilmir
+        with open(os.path.join(self.d, "dinleme-is.json"), "w", encoding="utf-8") as f:
+            f.write("{}")
+        import time
+        t0 = time.time()
+        self.assertEqual(O.main(["yoxla", self.meta, self.hesabat, "240", "son"]), 0)
+        self.assertLess(time.time() - t0, 2)
+        self.yaz(diktorsuz, {"xeta": "RuntimeError: model yoxdur"})
+        self.assertEqual(O.yoxla(self.meta, self.hesabat)[0], [])
+        os.remove(os.path.join(self.d, "dinleme-is.json"))
+
+    def test_narrated_video_without_a_report_is_held_and_the_candidate_is_not_burned(self):
+        """Oxunuşlu video + hesabat yoxdur və ya alət işləməyib: video getmir (bağlı qapı), kod 5, «dinleme-alet-xetasi» nişanı —
+        namizəd ötürülənlərə yazılmır. Açmaq yalnız dəyişənlə: VIDEO_DINLE_SERT=0; VIDEO_DINLE=0 — dinləmə söndürülüb."""
+        oxunuslu = {"lang": "az", "voice": True, "ses": "babek", "oxunan": ["Polis araşdırma aparır."]}
+        nisan = os.path.join(self.d, "dinleme-alet-xetasi")
+        self.yaz(oxunuslu)
+        sebeb, _ = O.yoxla(self.meta, self.hesabat)
+        self.assertEqual(sebeb, ["alət: oxunuş var, dinləmə hesabatı yoxdur (səs dinlənməyib)"])
+        self.assertEqual(O.main(["yoxla", self.meta, self.hesabat, "0"]), 5)
+        self.assertFalse(os.path.exists(nisan), "ilk yoxlamada (montajdan sonra) nişan yazılmır")
+        self.assertEqual(O.main(["yoxla", self.meta, self.hesabat, "0", "son"]), 5)
+        self.assertTrue(os.path.exists(nisan))
+        os.remove(nisan)
+        self.yaz(oxunuslu, {"xeta": "ModuleNotFoundError: faster_whisper"})
+        self.assertEqual(O.yoxla(self.meta, self.hesabat)[0], ["alət: səs dinlənmədi: ModuleNotFoundError: faster_whisper"])
+        self.assertEqual(O.main(["yoxla", self.meta, self.hesabat, "0", "son"]), 5)
+        os.remove(nisan)
+        for ad, deyer in (("VIDEO_DINLE_SERT", "0"), ("VIDEO_DINLE", "0")):
+            os.environ[ad] = deyer
+            try:
+                sebeb, qeyd = O.yoxla(self.meta, self.hesabat)
+                self.assertEqual(sebeb, [], ad)
+                self.assertTrue(any(ad in q for q in qeyd), ad)
+            finally:
+                del os.environ[ad]
+        # oxunmayan işarə məzmun səhvidir (kod 1): alət nişanı yazılmır, namizəd ötürülənlərə düşür
+        self.yaz({"lang": "az", "voice": True, "oxunan": ["Nəticə 3 = 3 oldu."]}, {"model": "x", "cumleler": [], "soz": 0})
+        self.assertEqual(O.main(["yoxla", self.meta, self.hesabat, "0", "son"]), 1)
+        self.assertFalse(os.path.exists(nisan))
         # başqa dilin videosu: qapı azərbaycancadır
-        self.yaz({"lang": "xx", "oxunan": ["3 = 3"]})
+        self.yaz({"lang": "xx", "voice": True, "oxunan": ["3 = 3"]})
         self.assertEqual(O.yoxla(self.meta, None)[0], [])
+
+    def test_fixed_closing_lines_of_every_video_kind_are_readable(self):
+        """Hər növün sonluq cümləsi (dil profilinin «abune» bölməsi: «Abunə olun. Dünyanın səkkiz tərəfindən xəbərlər.») səsə tam hazırlanır."""
+        with open(ROOT / ".github" / "video-dil" / "az.json", encoding="utf-8") as f:
+            abune = json.load(f)["abune"]
+
+        def metnler(x):
+            if isinstance(x, str):
+                yield x
+            elif isinstance(x, dict):
+                for v in x.values():
+                    yield from metnler(v)
+            elif isinstance(x, list):
+                for v in x:
+                    yield from metnler(v)
+
+        hamisi = [m for m in metnler(abune) if any(c.isalpha() for c in m)]
+        self.assertGreater(len(hamisi), 3)
+        for m in hamisi:
+            self.assertEqual(O.oxunmayan(m), [], m)
 
     def test_background_listening_writes_a_report_only_for_the_latest_job(self):
         class Sax:

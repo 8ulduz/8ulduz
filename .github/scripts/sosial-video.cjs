@@ -1081,6 +1081,9 @@ function saxlananNamized(dir, state, now) {
   let x = null;
   try { x = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8")); } catch { return null; }
   if (!x?.id || x.tur === "hava") return null;
+  // Oxunuş qapısını alət saxlayıbsa (dinləmə modeli yüklənmədi — dil_oxu.py «dinleme-alet-xetasi» nişanı) namizədin günahı yoxdur:
+  // ötürülənlərə yazılmır, növbəti dövrədə yenidən sınanır.
+  if (fs.existsSync(path.join(dir, "dinleme-alet-xetasi"))) return null;
   (state.skip ||= {})[x.id] = Math.floor(now / 1000);
   return x;
 }
@@ -1151,7 +1154,7 @@ async function main() {
     const x = saxlananNamized(a1, state, now);
     if (x) (state.pn ||= {})[Math.floor(now / 1000)] = { n: [], tur: x.tur || "xeber", s: `seçildi, son qapıda saxlandı — ${S.clean(x.title).slice(0, 80)}` };
     if (x) { writeState(stateFile, state); console.log(`video: saxlanan namizəd ötürülənlərə yazıldı (bir də seçilməyəcək) — ${S.clean(x.title)}`); }
-    else console.log("video: saxlanan namizəd yoxdur (xeber.json oxunmadı və ya hava videosudur)");
+    else console.log("video: saxlanan namizəd ötürülənlərə yazılmır (xeber.json oxunmadı, hava videosudur və ya yoxlama aləti işləməyib)");
     return;
   }
   if (cmd === "paylas") {

@@ -923,6 +923,7 @@ Son 7 günün paylaşılmış bütün videolarının başlığı və mətni iş 
 - Müstəqil oxunun 21 ağır videosundan qapının saxlamadığı 4-ü: «Eskişehir» (Azərbaycan saytları da belə yazır), «evcilləşdirilməsi» və «xaric» (orfoqrafiya lüğətində var), «çəkici» («evakuator» mənasında — söz düzgündür, məna türkcədəndir).
 - Yalan həyəcan: saxlanan 21 videonun heç birində düzgün mətn səhv sayılmayıb. Sabit nümunələrdə (`tests/fixtures/dil-qapi.json`) həmin həftənin 45 düzgün videosu və 4 çətin, amma düzgün yazılış keçir.
 - Yalan həyəcanın ikinci ölçüsü — Azərbaycan saytlarının öz mətnləri (arxivin son 24 saatı, 899 xəbər xülasəsi, 30 739 söz; lüğət eyni arxivdən qurulduğu üçün tam müstəqil deyil): dil sinifləri (türkcə söz, nöqtəsiz yazı) 3 mətni saxlayır (0,3%) — «olay», «Yenıcag» (saytın öz yazı səhvləri), «ini»; açılışı lüğətdə olmayan qısaltma 61 mətndə var (6,8%: WB, EIA, KASKO, SUV, USAID…) — belə mətn Gemini-yə «açılışı ilə yaz» tapşırığı ilə qayıdır, həftəlik hesabat isə qısaltmanı oxunuş lüğətinə namizəd göstərir.
+- Qapı birləşməzdən 2,5 saat əvvəl (29.11, 12:17 UTC, iş 46261520131, TGRT) daha bir nöqtəsiz video Facebook və Instagram-a getmişdi: «Sanliurfada borc yalniz davasi pala qovgasi ile bitdi», altyazıda «sexsler», «xestexanaya catdirilib». Sabit nümunələrə əlavə olunub; qapı onu seçimdə də, son mərhələdə də saxlayır.
 - «COP 31» videosu bu 7 günün jurnalında tapılmadı. Səbəbi tapıldı: səs qatı qısaltmanı yalnız böyük hərflə tanıyırdı — «COP31» «kop otuz bir», «Cop31» və «cop31» isə «cop otuz bir» oxunurdu. İndi hər yazılış «kop otuz bir»dir.
 
 ### Yazı qapısı: `.github/scripts/dil-yoxla.cjs`
@@ -944,7 +945,8 @@ Deterministikdir: model, şəbəkə və açar yoxdur (179 video 3 saniyəyə yox
 
 - **Azərbaycanca mənbənin sözü.** Mənbə Azərbaycan dilindədirsə (Azərbaycan saytının xəbəri, kanalın paylaşımı; «ə» payı ilə tanınır) orada olan söz naməlum sayılmır. Türkcə mənbədə bu güzəşt yoxdur.
 - **Xüsusi ad.** Mənbə mətnində olan ad şübhəli sayılmır (yazılış fərqi ilə: «Çatalca'da» ~ «Çatalcada», kiril ~ latın, «Kvarchelidze» ~ «Kvarçelidze»). Arxivdə 3 saytda keçən ad da tanınır («Tramp», «İstanbul»).
-- **Başlıq** ekranda yazılır, oxunmur: yazısı yoxlanır, qısaltmanın oxunuşu yox («AZADLIĞA BURAXILDI» keçir).
+- **Başlıq** ekranda yazılır, oxunmur: yazısı yoxlanır, qısaltmanın oxunuşu yox («AZADLIĞA BURAXILDI» keçir). Bizim yazdığımız başlıq böyük hərflə başlayır.
+- **Qısa başlıq** (`qisa` — ekranda iri yazılan 20–40 simvol; `video-ssenari.cjs` `qisaDilli`) da qapıdan keçir: türkcə söz, nöqtəsiz yazı və ya naməlum söz varsa atılır və montaj tam başlığı yazır. Son qapı onu `xeber.json`-dan oxuyub bir də yoxlayır.
 - **Harada işləyir.** Mətn yazan hər yolda (`video-ssenari.cjs` `checkText` — xəbər, dünya, X, kanal, hesab, maraqlı videosu) və hazır videoda («Videonu yoxla» addımı: `dil-yoxla.cjs video` — başlıq, mətn, oxunan hissələr). Hava videosu şablondur, onu yalnız son qapı yoxlayır.
 - **Gemini-yə qaytarma** (`dilDovresi`). Şübhəli söz varsa mətn Gemini-yə konkret sözlərlə və qarşılıqla qayıdır («dere»: türkcə söz, ola bilsin «dere → dərə»), ən çox 2 dəfə. Düzəlişdən sonra bütün yoxlamalar yenidən işləyir (rəqəm mənbədə olmalıdır, media qaydası, saytın qaydası). Yenə keçmirsə o namizəddən video olmur, növbəti götürülür. Yalnız qeydi olan mətn (yazı səhvinə oxşayan söz, xarici yazılışlı ad, kalka) bir dəfə qaytarılır; alınmasa əvvəlki mətn qalır.
 - **Göstəriş** (prompt) də gücləndirilib: hər mətn göstərişində dil qaydası var (`.github/dil/az/gosteris.txt`: tərcümə et, köçürmə; türk sözlərinin qarşılığı; kalka nümunələri; xarici ad Azərbaycan hərfləri ilə). Qapı göstərişə güvənmir.
@@ -970,6 +972,17 @@ Deterministikdir: model, şəbəkə və açar yoxdur (179 video 3 saniyəyə yox
 2. **Oxunmayan qalıq.** Hazırlanmış mətndə rəqəm və ya «=», «@», «+» kimi işarə qalıbsa video saxlanır.
 
 3. **Geri dinləmə.** Səs yazılan kimi Whisper onu dinləyir və eşidilən gözlənən oxunuşla hərf səviyyəsində tutuşdurulur (söz sərhədi, ə/e, q/k, x/h fərqi səhv sayılmır; hərf-hərf oxunan qısaltma bir sözdür). Ən azı 4 hərfli sözün hərflərinin yarıdan azı eşidilibsə söz «itib» sayılır. Cümlələr ardıcıl, 28 saniyədən uzun olmayan paketlərlə dinlənir (Whisper hər çağırışda 30 saniyəlik pəncərə emal edir: 40 saniyəlik video 7 yox, 2 çağırışdır). İtən söz varsa səs başqa yazılışla bir dəfə də hazırlanır (`VIDEO_SES_ALT=1`: qısaltmanın hərfləri tire ilə), yenə itirsə video saxlanır.
+
+   **Oxunuşlu və diktorsuz video** (koordinator, 2026-11-29). Oxunuşun olub-olmaması montajın faktiki nəticəsindən götürülür: `video.json`-un `voice` sahəsi (`video-xeber.cjs`, `video-hava.cjs` yazır), təxmindən yox.
+
+   | Video | Hesabat | Qapı |
+   |---|---|---|
+   | diktorsuz (`voice: false` — səs qrupu 1, sınağın «orijinal» və «altyazı» qolu, qısa klip) | — | «tətbiq olunmur — oxunuş yoxdur (diktorsuz video)», keçir; hesabat gözlənilmir |
+   | oxunuşlu | var, söz itməyib | keçir |
+   | oxunuşlu | var, söz itib | səs başqa yazılışla bir dəfə də hazırlanır; yenə itirsə video getmir, namizəd ötürülənlərə yazılır |
+   | oxunuşlu | yoxdur və ya alət işləməyib (model yüklənmədi) | video getmir (bağlı qapı), amma namizəd ötürülənlərə yazılmır (`dinleme-alet-xetasi` nişanı) — növbəti dövrədə yenidən sınanır |
+
+   PR-da nümunə videonun öz faylları ilə üç hal göstərilir («Oxunuş qapısının halları (PR)» addımı). Canlı (#454-dən sonra, bu qayda yazılmazdan əvvəl də): diktorsuz videolar 15:47 və 16:17-də keçib paylaşılıb; 15:08-in «getməyən» işi paylaşmayan önizləmə idi və onu «Yad örtük» qapısı saxlamışdı, oxunuş qapısı yox.
 
    Hansı alət etibarlıdır — ölçü (`dil-hesabat.yml` «ölçü» işi, 2026-11-29; `tests/fixtures/dil-dinle-korpus.json`: həmin həftənin 71 düzgün cümləsi, 631 s səs + 24 qəsdən səhv oxunuş):
 
@@ -1023,7 +1036,7 @@ Son qapıda saxlanan videonun namizədi ötürülənlərə yazılır (`sosial-vi
 
 ### Bir dəfə tutulan səhv təkrarlanmasın
 
-- Sahibin göstərdiyi və ölçüdə tapılan hər səhv sabit nümunədir: `tests/fixtures/dil-qapi.json` (27 səhvli mətn — hamısı saxlanmalıdır; 49 düzgün mətn — hamısı keçməlidir), `tests/fixtures/dil-oxunus.json`, `tests/fixtures/dil-dinle-korpus.json`. Testlər: `tests/dil-yoxla.test.cjs`, `tests/test_dil_oxu.py`.
+- Sahibin göstərdiyi və ölçüdə tapılan hər səhv sabit nümunədir: `tests/fixtures/dil-qapi.json` (28 səhvli mətn — hamısı saxlanmalıdır; 49 düzgün mətn — hamısı keçməlidir), `tests/fixtures/dil-oxunus.json`, `tests/fixtures/dil-dinle-korpus.json`. Testlər: `tests/dil-yoxla.test.cjs`, `tests/test_dil_oxu.py`.
 - Lüğətlər fayldır, kod dəyişmir — yeni söz = bir sətir (`.github/dil/az/`):
 
   | Fayl | Nə yazılır |
@@ -1048,15 +1061,15 @@ Son qapıda saxlanan videonun namizədi ötürülənlərə yazılır (`sosial-vi
 - **Lüğətdə olan, amma ədəbi dildə az işlənən söz** («evcilləşdirmə»): orfoqrafiya lüğətində varsa keçir. `cixar.txt` ilə çıxarmaq olar.
 - **Tək naməlum söz**: lüğətdə olmayan, türk siyahısında da olmayan bir-iki söz videonu saxlamır (yeni alınma söz də belə görünür) — Gemini-yə bir dəfə qayıdır və hesabata düşür.
 - **Ad**: mənbədə və arxivdə olmayan adın yazılışı yoxlanmır; xarici yazılışlı ad («Truth Social») yalnız əlamət varsa (w, sh, ch, th, oo, ee…) tanınır və videonu saxlamır.
-- **Oxunuşda bir səs fərqi** dinləmə ilə tutulmur (yuxarıdakı cədvəl: səhv oxunuşların 54%-i tutulur). Dinləmə aləti işləməsə (model yüklənmədi) video gedir və hesabatda «dinlənmədi» sayılır; `VIDEO_DINLE_SERT=1` bunu da bağlayır.
-- **Diktorsuz video** (orijinal səs, yalnız yazı): oxunuş qapısı tətbiq olunmur, yazı qapısı tətbiq olunur.
+- **Oxunuşda bir səs fərqi** dinləmə ilə tutulmur (yuxarıdakı cədvəl: səhv oxunuşların 50–62%-i tutulur).
+- **Diktorsuz video** (orijinal səs, yalnız yazı): oxunuş qapısı tətbiq olunmur, yazı qapısı (başlıq, qısa başlıq, ekrandakı yazı, paylaşım mətni) tətbiq olunur.
 - **Başqa dil**: qapı yalnız azərbaycancadır (`.github/dil/az/`). Yeni dil öz lüğəti ilə açılır.
 - **Saytın öz mətnləri** (X yazıçısı `x_yazici.py`, «Çox baxılan» izahları, dünya tərcüməsi) bu işdə dəyişməyib. Ölçüdə tapıldı: X videolarının başlığı `data/reels.json`-dakı izahdan gəlir və orada türkcə qalan cümlələr var («Beşiktaş Başkanı Serdal Adalı, UEFA maçı sonrası Gürcistan polisinin orantısız güç kullandığını…»). Modul videodan asılı deyil (`dil-yoxla.cjs` `metnYoxla({ basliq, metn, menbe })`), sayta eyni çağırışla qoşula bilər. Saytın «Dinlə» səsi (`az_text.py`, `ses-worker`) yalnız oxunuş lüğətinin yeni sözlərini alıb, `hazirla` qaydalarını yox.
 
 ### Söndürmə (Variables)
 
 - `VIDEO_DIL_QAPI=0` — yazı qapısı (seçimdə və son qapıda). Yalnız sahibin qərarı ilə.
-- `VIDEO_DINLE=0` — geri dinləmə. `VIDEO_DINLE_MODEL` — başqa Whisper modeli. `VIDEO_DINLE_SERT=1` — səs dinlənə bilmədisə də video getmir.
+- `VIDEO_DINLE=0` — geri dinləmə (oxunuşlu video hesabatsız keçir). `VIDEO_DINLE_MODEL` — başqa Whisper modeli. `VIDEO_DINLE_SERT=0` — oxunuşlu videonun səsi dinlənə bilmədisə də (hesabat yoxdur, model yüklənmədi) video gedir; standart: getmir.
 
 ## Dil profili (2026-11-26)
 

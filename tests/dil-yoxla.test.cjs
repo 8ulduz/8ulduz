@@ -15,14 +15,20 @@ const sinifler = r => [...new Set(r.subheli.map(x => x.nov))];
 
 test("dil qapısı: every recorded mistake is refused — the owner's «taşkın», «dere», Turkish sentences, text without ə ı ö ü ş ç ğ, unknown abbreviations", () => {
   assert.ok(F.sehv.length >= 25, "sabit səhv nümunələri azalıb");
+  let sonda = 0;
   for (const x of F.sehv) {
     const r = DY.metnYoxla({ basliq: x.basliq, metn: x.metn });
     assert.equal(r.kecir, false, `keçdi: ${x.basliq}`);
+    if (!DY.videoYoxla({ title: x.basliq, text: x.metn }).kecir) sonda++;
     for (const s of x.sinif) assert.ok(sinifler(r).includes(s), `${x.basliq}: «${s}» sinfi tapılmadı (${sinifler(r)})`);
     const tapilan = new Set(r.subheli.map(q => q.soz));
     for (const w of x.soz) assert.ok(tapilan.has(w), `${x.basliq}: «${w}» tapılmadı`);
     assert.match(r.sebeb, /«/);
   }
+  // Son qapı (mənbəsiz; cümlə başındakı böyük hərfli sözü ad sayır) da demək olar hamısını saxlayır — seçimdən yan keçən yol üçün.
+  assert.ok(sonda >= F.sehv.length - 2, `son qapı ${F.sehv.length} nümunədən yalnız ${sonda}-ni saxlayır`);
+  const tgrt = F.sehv.find(x => x.basliq.startsWith("Sanliurfada"));
+  assert.ok(tgrt && !DY.videoYoxla({ title: tgrt.basliq, text: tgrt.metn }).kecir, "12:17 videosu (nöqtəsiz mətn) son qapıda saxlanmalıdır");
   // Sahibin iki sözü: qarşılığı ilə (Gemini-yə düzəliş üçün gedir).
   const r = DY.yaziYoxla("Güclü yağışdan sonra dere daşıb. Taşkın nəticəsində avtomobillər suya qərq olub.");
   assert.deepEqual(r.subheli.map(x => [x.soz, x.nov, x.teklif]), [["dere", "turk", "dere → dərə"], ["Taşkın", "turk", "taşkın → daşqın"]]);
@@ -120,6 +126,11 @@ test("dil qapısı: closed — an unreadable dictionary means «not checked» is
   const pis = calis({ lang: "az", title: "Çatalcada dərə daşıb", text: "Taşkın nəticəsində avtomobillər suya qərq olub." });
   assert.equal(pis.status, 1);
   assert.match(pis.stdout, /::error::Dil qapısı: video getmir — «Taşkın» — türkcə söz \(taşkın → daşqın\)/);
+  // Qısa başlıq (xeber.json) son qapıda da yoxlanır.
+  const xf = path.join(d, "xeber.json");
+  fs.writeFileSync(xf, JSON.stringify({ qisa: "Bagcilarda qeza: iki nefer olub" }));
+  fs.writeFileSync(f, JSON.stringify({ lang: "az", title: "Bakıda yağış yağıb", text: "Paytaxtda axşam saatlarında güclü yağış yağıb." }));
+  assert.equal(spawnSync(process.execPath, [cjs, "video", f, xf], { encoding: "utf8" }).status, 1);
   // Son qapıda mənbə yoxdur: böyük hərfli naməlum söz ad sayılır (seçimdə mənbə ilə yoxlanıb), kiçik hərfli türk sözü yenə saxlayır.
   assert.equal(calis({ lang: "az", title: "Piterboroda hadisə", text: "Piterboro şəhərində hadisə baş verib. Sempls bu barədə məlumat verib." }).status, 0);
 });
@@ -184,6 +195,23 @@ test("dil qapısı: every text path asks it, and a refused text goes back to Gem
   assert.equal(DY.boyukBasla("iPhone 17 satışa çıxıb"), "iPhone 17 satışa çıxıb");
   assert.equal(DY.boyukBasla("5 nəfər xilas edilib"), "5 nəfər xilas edilib");
   assert.equal(DY.boyukBasla("Bakıda yağış"), "Bakıda yağış");
+  // 6b) Qısa başlıq (ekranda iri yazılır) dil qapısından keçir: böyük hərflə başlayır; türkcə söz, nöqtəsiz yazı və ya naməlum söz
+  // varsa atılır (montaj tam başlığı yazır). Uzunluq qaydası (qisaBasliq) dəyişmir.
+  assert.equal(VS.qisaDilli("çatalcada dərə daşıb.", S), "Çatalcada dərə daşıb");
+  assert.equal(VS.qisaDilli("Çatalcada dere daşıb", S), "", "türkcə söz");
+  assert.equal(VS.qisaDilli("Sanliurfada borc davasi pala ile bitdi", ""), "", "nöqtəsiz yazı");
+  assert.equal(VS.qisaDilli("Bakıda zumbalaq satışı başlayıb", ""), "", "naməlum söz iri başlıqda olmur");
+  assert.equal(VS.qisaDilli("Qısa", S), "", "uzunluq qaydası qalır");
+  assert.equal(VS.qisaDilli("Çatalcada dere daşıb", S, { VIDEO_DIL_QAPI: "0" }), "Çatalcada dere daşıb");
+  for (const ad of ["video-ssenari.cjs", "video-kanal.cjs", "video-hesab.cjs"]) {
+    const src = read(".github/scripts/" + ad);
+    assert.ok(/qisa = (?:VS\.)?qisaDilli\(/.test(src) && !/qisa = (?:VS\.)?qisaBasliq\(/.test(src), ad + ": qısa başlıq dil qapısından keçmir");
+  }
+  // 6c) Canlıda tutulan yazı səhvləri (2026-11-29, işlər 46277527771 və 46283197337): tək naməlum söz saxlamır, amma Gemini-yə qayıdır.
+  for (const w of ["şoses", "qarşılaşlaşıb"]) {
+    const q = DY.yaziYoxla(`Hadisə şəhərin mərkəzində baş verib. Avtomobil ${w} və polis araşdırma aparır.`);
+    assert.deepEqual([q.kecir, q.duzelt, q.subheli.map(x => x.soz)], [true, true, [w]]);
+  }
   // 7) Söndürmə yalnız dəyişənlə: VIDEO_DIL_QAPI=0.
   assert.equal(VS.dilQapi(a.title, pis, S, { VIDEO_DIL_QAPI: "0" }), null);
   assert.equal(VS.dilQapi(a.title, pis, S, {}).kecir, false);
@@ -231,7 +259,7 @@ test("dil qapısı: the workflow gate is closed — refused video is not shared,
   const addim = ad => { const i = wf.indexOf("- name: " + ad), j = wf.indexOf("\n      - name: ", i + 10); return wf.slice(i, j < 0 ? wf.length : j); };
   const yoxla = addim("Videonu yoxla");
   assert.match(yoxla, /id: yoxla/);
-  assert.match(yoxla, /node \.github\/scripts\/dil-yoxla\.cjs video video-out\/video\.json\n/);
+  assert.match(yoxla, /node \.github\/scripts\/dil-yoxla\.cjs video video-out\/video\.json video-out\/xeber\.json\n/);
   assert.match(yoxla, /python3 \.github\/scripts\/dil_oxu\.py yoxla video-out\/video\.json video-out\/dinleme\.json 240 son\n/);
   assert.ok(!/continue-on-error/.test(yoxla), "qapı addımı xətanı udmamalıdır");
   assert.ok(yoxla.indexOf("dil-yoxla.cjs video") < yoxla.indexOf("node -e '"), "dil qapısı addımın əvvəlindədir");
@@ -264,6 +292,16 @@ test("dil qapısı: the workflow gate is closed — refused video is not shared,
   assert.deepEqual(st.skip, { kohne: 1, ddf8ff4924f62121: 5 });
   fs.writeFileSync(path.join(d, "xeber.json"), JSON.stringify({ id: "hava-2026-11-30", tur: "hava", title: "Hava" }));
   assert.equal(SV.saxlananNamized(d, st, 9000), null, "hava videosu günə bağlıdır");
+  // Oxunuş qapısını alət saxlayıbsa (dinləmə modeli yüklənmədi) namizədin günahı yoxdur: ötürülənlərə yazılmır.
+  fs.writeFileSync(path.join(d, "xeber.json"), JSON.stringify({ id: "aaaabbbbccccdddd", tur: "xeber", title: "Xəbər" }));
+  fs.writeFileSync(path.join(d, "dinleme-alet-xetasi"), "alət: səs dinlənmədi\n");
+  assert.equal(SV.saxlananNamized(d, st, 9000), null);
+  assert.ok(!("aaaabbbbccccdddd" in st.skip));
+  // Oxunuş qapısı: diktorsuz video keçir, oxunuşlu + hesabatsız saxlanır — PR-da nümunə videonun öz faylları ilə göstərilir.
+  const hallar = addim("Oxunuş qapısının halları (PR)");
+  assert.match(hallar, /tətbiq olunmur — oxunuş yoxdur/);
+  assert.match(hallar, /\[ "\$kod" = 5 \]/);
+  assert.match(yoxla, /VIDEO_DINLE: \$\{\{ vars\.VIDEO_DINLE \}\}/);
   // Sürətli xəbər dövrəsinə (qırmızı xətt 1) heç nə əlavə olunmayıb.
   for (const f of ["updater.py", ".github/scripts/pipeline.sh"]) assert.ok(!/dil-yoxla|dil_oxu|dil-lugat/.test(read(f)), `${f}: dil qapısı xəbər dövrəsinə qoşulmamalıdır`);
 });

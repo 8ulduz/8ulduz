@@ -15,7 +15,8 @@ oxuyur və digər çoxlu səhvlər var. … Düzgün yazan və oxuyan birdəfəl
 
 İşlədilmə:
   python3 dil_oxu.py yoxla <video.json> [dinleme.json] [gözləmə s] [son]
-                                                         — son qapı: oxunmayan qalıq (kod 1) və dinləmə hesabatı (kod 4: səsdə itən söz)
+                                                         — son qapı: oxunmayan qalıq (kod 1), dinləmə hesabatı (kod 4: səsdə itən söz;
+                                                           kod 5: oxunuş var, amma dinləmə aləti işləməyib). Diktorsuz video: tətbiq olunmur
   python3 dil_oxu.py olc <korpus.json> <çıxış qovluğu>   — ölçü: hər Whisper modeli üçün yalan həyəcan, tutma payı, vaxt (CI)
   VIDEO_DINLE_MODEL  Whisper modeli (faster-whisper adı; standart DINLE_MODEL)
   DINLE_MODELLER     ölçüdə sınanan modellər, vergüllə
@@ -381,26 +382,48 @@ def gozle(hesabat, saniye):
 
 
 # --- Son qapı -----------------------------------------------------------------------------------------------------------------
+ALET = "alət: "   # səbəbin bu cür başlaması: yoxlama aləti işləmədi (məzmun səhvi deyil) — namizəd ötürülənlərə yazılmır
+
+
 def yoxla(meta_path, dinleme_path=None):
-    """Video getməzdən əvvəl: oxunmayan qalıq və dinləmə hesabatı. Qaytarır: (səbəblər, qeydlər)."""
+    """Video getməzdən əvvəl: oxunmayan qalıq və dinləmə hesabatı. Qaytarır: (səbəblər, qeydlər).
+    Oxunuşun olub-olmaması montajın faktiki nəticəsindən götürülür: video.json «voice» (video-xeber.cjs, video-hava.cjs yazır).
+      - diktorsuz video (orijinal səs, yalnız yazı; səs qrupu 1, sınağın «orijinal»/«altyazı» qolu, qısa klip): qapı tətbiq olunmur;
+      - oxunuşlu video: oxunmayan işarə qalmamalıdır və dinləmə hesabatı olmalıdır. Hesabat yoxdursa və ya alət işləməyibsə
+        video getmir (bağlı qapı) — «alət: …» səbəbi; yalnız VIDEO_DINLE_SERT=0 bunu açır. VIDEO_DINLE=0 — dinləmə söndürülüb."""
     with open(meta_path, encoding="utf-8") as f:
         meta = json.load(f)
     sebeb, qeyd = [], []
     if str(meta.get("lang") or "az") != "az":
-        return sebeb, ["dil qapısı yalnız azərbaycancadır"]
+        return sebeb, ["tətbiq olunmur — qapı yalnız azərbaycancadır"]
+    if not meta.get("voice"):
+        return sebeb, ["tətbiq olunmur — oxunuş yoxdur (diktorsuz video)"]
     for part in meta.get("oxunan") or []:
         q = oxunmayan(part)
         if q:
             sebeb.append(f"oxunmayan işarə {' '.join(q)} — «{str(part)[:80]}»")
-    if not dinleme_path or not os.path.exists(dinleme_path):
-        qeyd.append("dinləmə hesabatı yoxdur (səs dinlənməyib)")
+    if os.environ.get("VIDEO_DINLE") == "0":
+        qeyd.append("geri dinləmə söndürülüb (VIDEO_DINLE=0)")
         return sebeb, qeyd
-    with open(dinleme_path, encoding="utf-8") as f:
-        d = json.load(f)
+    yumsaq = os.environ.get("VIDEO_DINLE_SERT") == "0"
+
+    def alet(metn):
+        if yumsaq:
+            qeyd.append(f"{metn} — VIDEO_DINLE_SERT=0: video gedir")
+        else:
+            sebeb.append(ALET + metn)
+
+    if not dinleme_path or not os.path.exists(dinleme_path):
+        alet("oxunuş var, dinləmə hesabatı yoxdur (səs dinlənməyib)")
+        return sebeb, qeyd
+    try:
+        with open(dinleme_path, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError) as e:
+        alet(f"dinləmə hesabatı oxunmadı ({type(e).__name__})")
+        return sebeb, qeyd
     if d.get("xeta"):
-        qeyd.append(f"səs dinlənmədi: {d['xeta']}")
-        if os.environ.get("VIDEO_DINLE_SERT") == "1":
-            sebeb.append("geri dinləmə alınmadı (VIDEO_DINLE_SERT=1)")
+        alet(f"səs dinlənmədi: {d['xeta']}")
         return sebeb, qeyd
     iten = [(c, x) for c in d.get("cumleler") or [] for x in c.get("iten") or []]
     qeyd.append(f"dinləmə: {d.get('model')}, {len(d.get('cumleler') or [])} cümlə, {d.get('soz', 0)} söz, itən {len(iten)}; "
@@ -532,8 +555,16 @@ def main(argv):
     if len(argv) >= 2 and argv[0] == "yoxla":
         # yoxla <video.json> [dinleme.json] [gözləmə, s] [son] — «son» verilməyibsə itən söz xəbərdarlıqdır (kod 4: iş axını səsi başqa
         # yazılışla bir dəfə də hazırlayır), verilibsə xətadır. Kod 1: oxunmayan işarə — yenidən səsləndirmə kömək etmir.
+        # Kod 5: yalnız alət işləməyib (hesabat yoxdur, model yüklənmədi) — video getmir, amma namizədin günahı yoxdur:
+        # «son» rejimində video.json-un yanına «dinleme-alet-xetasi» nişanı yazılır, «Saxlanan namizəd» addımı onu ötürülənlərə yazmır.
         meta, hesabat = argv[1], argv[2] if len(argv) > 2 else None
-        gozledi = gozle(hesabat, float(argv[3])) if hesabat and len(argv) > 3 else 0
+        # Hesabat yalnız oxunuşlu videoda gözlənilir: diktorsuz videoda (səs hazırlanıb, sonra atılıb — qısa klip) gözləmək vaxt itkisidir.
+        try:
+            with open(meta, encoding="utf-8") as fm:
+                oxunuslu = bool(json.load(fm).get("voice")) and os.environ.get("VIDEO_DINLE") != "0"
+        except (OSError, ValueError):
+            oxunuslu = True
+        gozledi = gozle(hesabat, float(argv[3])) if hesabat and len(argv) > 3 and oxunuslu else 0
         son = len(argv) > 4 and argv[4] == "son"
         sebeb, qeyd = yoxla(meta, hesabat)
         if gozledi:
@@ -541,11 +572,18 @@ def main(argv):
         for q in qeyd:
             print(f"oxunuş qapısı: {q}")
         sesde = [x for x in sebeb if x.startswith("səsdə ")]
+        aletler = [x for x in sebeb if x.startswith(ALET)]
         for x in sebeb:
-            print(f"{'::warning::' if x in sesde and not son else '::error::'}Oxunuş qapısı: {x}")
+            print(f"{'::warning::' if (x in sesde or x in aletler) and not son else '::error::'}Oxunuş qapısı: {x}")
         if not sebeb:
-            print("oxunuş qapısı: keçdi")
-        return 0 if not sebeb else 4 if len(sesde) == len(sebeb) else 1
+            print("oxunuş qapısı: keçdi" if not any(q.startswith("tətbiq olunmur") for q in qeyd) else "oxunuş qapısı: keçdi (tətbiq olunmur)")
+            return 0
+        if len(aletler) == len(sebeb):
+            if son:
+                with open(os.path.join(os.path.dirname(os.path.abspath(meta)), "dinleme-alet-xetasi"), "w", encoding="utf-8") as f:
+                    f.write("; ".join(aletler) + "\n")
+            return 5
+        return 4 if len(sesde) == len(sebeb) else 1
     if len(argv) == 4 and argv[0] == "dinle":
         dinle(*argv[1:])
         return 0
