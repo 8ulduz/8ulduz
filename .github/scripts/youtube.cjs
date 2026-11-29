@@ -62,7 +62,8 @@ const KINDS = new Set(["xeber", "icmal", "hava", "valyuta", "bazar", "sinaq", "m
 // videosu kanala hələ getməyib — ümumi fakt/icmal növüdür, yerli hadisə deyil, standartda bağlıdır. Geri açmaq: Variables
 // YOUTUBE_ATLA (vergüllə siyahı; «-» — heç biri). Adi xəbərdə növ bölmədir: dünya bölməsinin xəbəri də «dunya» sayılır.
 // Yalnız YouTube-a aiddir: TikTok, Instagram və saytın seçiminə toxunmur.
-const ATLA = "maraqli,valyuta,bazar,icmal,dunya,x";
+// hesab (video-hesab.cjs, başqa müəllifin videosu): YouTube-da reused content qaydası və strike riski — standartda getmir (dünya və X kimi).
+const ATLA = "maraqli,valyuta,bazar,icmal,dunya,x,hesab";
 // Bir dövrədə bir neçə fayl olanda yerli hadisə, hava və idman öndədir (tıxac xəbəri gündəm/cəmiyyət bölməsindədir).
 const YERLI = new Set(["hava", "idman", "bolgeler", "cemiyyet", "gundem"]);
 const RETRY_HTTP = new Set([500, 502, 503, 504]);
@@ -167,7 +168,7 @@ function foreignReason(meta, buf, reels = new Set()) {
   // X videosu — «Çox baxılan» (kind: "x"; sahib, 2026-11-26: «X qoş… həm sayt həm də sos şəbəkələrdə "çox baxılan" videolar», YouTube və
   // TikTok üçün: «Bəli, hamısına»): montaj, səs və mətn bizimdir (own və fayldakı «8ulduz.az» nişanı aşağıda yoxlanır), görüntünün
   // mənbəyi X-dir. X-in xam videosu (data/reels.json-dakı nömrə və ya ünvan) əvvəlki kimi qəbul edilmir.
-  if (meta.kind !== "x" && [meta.sourceUrl, ...(Array.isArray(meta.items) ? meta.items : []).map(x => x?.sourceUrl)].some(u => FOREIGN_VIDEO.test(hostOf(u)))) return "xəbər video/sosial şəbəkədəndir";
+  if (meta.kind !== "x" && meta.kind !== "hesab" && [meta.sourceUrl, ...(Array.isArray(meta.items) ? meta.items : []).map(x => x?.sourceUrl)].some(u => FOREIGN_VIDEO.test(hostOf(u)))) return "xəbər video/sosial şəbəkədəndir";
   if (reels.has(String(meta.id)) || urls.some(u => reels.has(u))) return "X videosudur (data/reels.json)";
   if (!Buffer.isBuffer(buf) || buf.length < 12 || buf.subarray(4, 8).toString("latin1") !== "ftyp") return "mp4 deyil";
   const head = buf.subarray(0, 2e6), tail = buf.subarray(Math.max(0, buf.length - 2e6));
@@ -177,7 +178,7 @@ function foreignReason(meta, buf, reels = new Set()) {
 // Qırmızı xətt 2: videonun aid olduğu hər xəbər saytın qaydasından keçir. Xəbəri olmayan öz video (hava, valyuta, sınaq) qaydaya düşmür.
 // Saytın qaydası: dünya və X videosu (kind) xarici mənbə qaydası ilə (topics.cjs xariciPozur), qalanı lentin qaydası ilə. Kanal videosu
 // (sourceUrl Telegram/Instagram postudur) lentin qaydası ilə ötürülür (video-xeber.cjs storyFields).
-const policyOf = app => a => (a?.kind === "dunya" || a?.kind === "x" ? app.xariciPozur(a) : app.policyViolation(a));
+const policyOf = app => a => (a?.kind === "dunya" || a?.kind === "x" || a?.kind === "hesab" ? app.xariciPozur(a) : app.policyViolation(a));
 function policyReason(meta, policy) {
   const stories = [...(meta.source || meta.sourceUrl ? [meta] : []), ...(Array.isArray(meta.items) ? meta.items : [])];
   for (const s of stories) {

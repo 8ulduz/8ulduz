@@ -29,7 +29,7 @@ on:
       tur:
         description: 'Video: avtomatik (cədvəl üzrə), hava (gündəlik hava proqnozu, dərhal), xeber (yalnız xəbər), maraqli (söndürülüb: yalnız önizləmə, «Paylaş»-ı götürün), dunya (dünya videosu tərcümə ilə, dərhal), x (X-in ən çox baxılan videosu, dərhal) və ya kanal (xəbər saytının Telegram/Instagram videosu, dərhal)'
         type: choice
-        options: [avtomatik, hava, xeber, maraqli, dunya, x, kanal]
+        options: [avtomatik, hava, xeber, maraqli, dunya, x, kanal, hesab]
         default: avtomatik
   # PR-da nümunə xəbərdən video hazırlanır və yoxlanır (paylaşılmır): kadrlar artefaktdadır.
   pull_request:
@@ -48,6 +48,8 @@ on:
       - .github/video-dunya.json
       - .github/scripts/video-kanal.cjs
       - .github/video-kanal.json
+      - .github/video-hesablar.json
+      - .github/scripts/video-hesab.cjs
       - .github/scripts/video_ses.py
       - .github/scripts/video_qrup.py
       - .github/scripts/sosial-video.cjs
@@ -110,6 +112,8 @@ jobs:
             .github/video-dunya.json
             .github/scripts/video-kanal.cjs
             .github/video-kanal.json
+            .github/video-hesablar.json
+            .github/scripts/video-hesab.cjs
             .github/scripts/veb-video.cjs
             .github/scripts/video_ses.py
             .github/scripts/video_qrup.py
@@ -241,6 +245,10 @@ jobs:
           QAYNAR_N: ${{ vars.QAYNAR_N }}
           QAYNAR_DEQ: ${{ vars.QAYNAR_DEQ }}
           QAYNAR_GECE: ${{ vars.QAYNAR_GECE }}
+          # Hesab videosu (video-hesab.cjs; sahib, 2026-11-29: «istənilən hesabdan götürək»): .github/video-hesablar.json, gündə 6, ara 120 dəq.
+          HESAB_VIDEO: ${{ vars.HESAB_VIDEO }}
+          HESAB_GUNDE: ${{ vars.HESAB_GUNDE }}
+          HESAB_ARA_MIN: ${{ vars.HESAB_ARA_MIN }}
           VIDEO_BANK: ${{ vars.VIDEO_BANK }}
           VIDEO_SEKIL: ${{ vars.VIDEO_SEKIL }}
           IMG_HOST: ${{ vars.IMG_HOST }}
@@ -443,6 +451,9 @@ jobs:
         if: steps.sec.outputs.hazir == '1' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (steps.sec.outputs.tur != 'maraqli' || vars.MARAQLI_VIDEO == '1')
         env:
           MARAQLI_VIDEO: ${{ vars.MARAQLI_VIDEO }}   # paylas maraqlı videonu yalnız 1 olanda göndərir (2026-11-26)
+          # Hesab videosu şəbəkə üzrə söndürülür: HESAB_FACEBOOK=0, HESAB_INSTAGRAM=0 (TikTok — tiktok.yml HESAB_TIKTOK, YouTube — YOUTUBE_ATLA).
+          HESAB_FACEBOOK: ${{ vars.HESAB_FACEBOOK }}
+          HESAB_INSTAGRAM: ${{ vars.HESAB_INSTAGRAM }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
