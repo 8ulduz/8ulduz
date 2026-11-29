@@ -322,7 +322,9 @@ const xNet = (elave = X_ELAVE, post = X_POST, seen = { asked: [], prompt: "" }) 
   }
   return { ok: false, status: 404 };
 };
-const X_ENV = { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" };
+// VIDEO_YAZI=0: bu testlər paylaşımın mətni ilə işləyən yolu yoxlayır (danışığın yazısı — ayrıca testdə, saxta yazı ilə); testdə Python
+// və Whisper işə düşmür. X_ESLI_GOZLE_MS=0: FxTwitter təkrar cəhdinin fasiləsi.
+const X_ENV = { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0", VIDEO_YAZI: "0", X_ESLI_GOZLE_MS: "0" };
 
 test("X: the most-watched recent videos, weighted by the Instagram directions, league footage included (owner 2026-11-26); big media companies, trailers, blood/death footage and anything the site rule refuses are left out (war itself is not, owner 2026-11-27); no topic twice in a row", () => {
   const items = [xi(100001), xi(100002, { m: "xeber", a: "bpthaber", v: 600000, c: "İstanbulda yanğınsöndürənlər balkonda qalan uşağı xilas ediblər, görüntülər yayılıb." }),
@@ -397,7 +399,8 @@ test("X: the picked video becomes a «Çox baxılan» entry — the clip leads (
   const old = process.env.GITHUB_OUTPUT; process.env.GITHUB_OUTPUT = path.join(dir, "out.txt");
   try {
     const s2 = SV.readState("/yoxdur", NOW); let asked = 0, dunya = 0;
-    const args = now => ({ articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0" }, now, state: s2, fetch: async () => ({ ok: false }), cats: [], dir, log: () => {},
+    // VIDEO_SAAT_HEDEF=0: X-in öz arası yoxlanır (boş pəncərədə arasız ikinci yoxlama — «X: speech» testində).
+    const args = now => ({ articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0", VIDEO_SAAT_HEDEF: "0", HESAB_VIDEO: "0" }, now, state: s2, fetch: async () => ({ ok: false }), cats: [], dir, log: () => {},
       xvideo: async a => { asked++; assert.equal(typeof a.policy, "function"); return x; }, dunya: async () => { dunya++; return null; } });
     const r = await SV.sec(args(NOW));
     assert.equal(r.link, "https://8ulduz.az/#/videolent");
@@ -489,6 +492,76 @@ test("X: a post with too little to say is skipped for good and the next candidat
   assert.equal(VS.serhAzdir("İstanbulun Fatih rayonunda tramvay ilə İETT avtobusu toqquşub. Qəza nəticəsində on beş nəfər xəsarət alıb. Hadisə yerindən gələn məlumata görə yaralananlar müxtəlif xəstəxanalara aparılıb."), "");
   assert.match(VS.serhAzdir(""), /0 cümlə, 0 simvol/);
   assert.deepEqual(VS.SERH_MIN, { cumle: 3, simvol: 180 });
+});
+
+// Koordinator, 2026-11-29 (sahib: «Material çatmır — … Qəbul etmirəm»): ölçüdə X rədlərinin 101/111-i «şərhə yetən fakt yoxdur / mətn
+// qısadır» idi, 30 namizədin 11-ində isə danışıq var. Paylaşımın mətni yetməyəndə mətn videonun danışığından qurulur; hədlər eynidir.
+test("X: speech — when the post's text is not enough the clip's own speech (transcript) feeds the commentary, same gates; no speech → still skipped; FxTwitter retried; an empty window reopens X without its gap", async () => {
+  const dir = tmp(), file = path.join(dir, "reels.json");
+  const bears = xi(200001, { a: "Breaking911", n: "Breaking911", m: "xeber", v: 3838656, c: "Bears-Lions matçı zamanı efirə ABŞ-ın təcili xəbərdarlıq sistemi daxil olub." });
+  fs.writeFileSync(file, JSON.stringify({ items: [bears] }));
+  const ENV = { ...X_ENV, VIDEO_YAZI: "1" };
+  const YAZI = "This is a test of the emergency alert system. The broadcast was interrupted during the game for about one minute and then the match coverage resumed in Chicago.";
+  const danisiq = { audio: true, dil: "en", dil_p: 0.98, nitq_s: 14, soz: 29, metn: YAZI };
+  const ELAVE = "Yayım oyun zamanı təxminən bir dəqiqə kəsilib. Bu, təcili xəbərdarlıq sisteminin sınağı olub. Sonra Çikaqodakı matçın yayımı davam edib.";
+  // Paylaşımın mətni ilə Gemini boş qaytarır; danışığın yazısı tapşırıqda olanda mətn alınır.
+  const seen = { asked: [], prompt: "" }, got = [], logs = [];
+  const prompts = [], elave = p => { prompts.push(p); return /Videodakı danışığın yazısı/.test(p) ? ELAVE : ""; };
+  const st = { skip: {} };
+  const x = await VD.xHazirla({ now: NOW, state: st, env: ENV, fetch: xNet(elave, X_POST, seen), policy: () => false, dir, log: s => logs.push(s), file,
+    deps: { indir: async (u, f) => { got.push(u); fs.writeFileSync(f, mp4()); return ""; }, yaz: () => danisiq } });
+  assert.equal(x.sourceUrl, "https://x.com/Breaking911/status/200001");
+  assert.equal(x.text, `${bears.c} ${ELAVE}`, "izah + danışığın faktları");
+  assert.deepEqual([x.metn, x.metn_menbe, x.yazi_dil], ["paylasim", "danisiq", "en"], "kadr yoxlaması (xKadrYoxla) dəyişmir");
+  assert.deepEqual(got, [bears.u], "fayl bir dəfə endirilir (yazı üçün endirilən fayl montaja gedir)");
+  assert.ok(prompts.some(p => /Videodakı danışığın yazısı \(dil: en\)[\s\S]*emergency alert system/.test(p)), "tapşırıqda danışığın yazısı var");
+  assert.ok(logs.some(s => /paylaşımın mətni yetmir \(paylaşımda şərhə yetən aydın fakt yoxdur\) — danışığın yazısı ilə \(en, 29 söz\): mətn alındı/.test(s)), logs.join(" | "));
+  assert.equal(Object.keys(st.skip).length, 0);
+  // Danışıq yoxdur (musiqi, küy): video əvvəlki kimi götürülmür, səbəbdə hər ikisi yazılır; kadr təsviri şərh sayılmır (27.11).
+  const st2 = { skip: {} }, l2 = [];
+  assert.equal(await VD.xHazirla({ now: NOW, state: st2, env: ENV, fetch: xNet(""), policy: () => false, dir, log: s => l2.push(s), file,
+    deps: { indir: async (u, f) => { fs.writeFileSync(f, mp4()); return ""; }, yaz: () => ({ audio: true, dil: "en", dil_p: 0.33, nitq_s: 0, soz: 0, metn: "" }) } }), null);
+  assert.ok(st2.skip[VD.xId("200001")]);
+  assert.ok(l2.some(s => /ötürülür \(paylaşımda şərhə yetən aydın fakt yoxdur; danışıq yoxdur \(0 s nitq, 0 söz\)\)/.test(s)), l2.join(" | "));
+  // Danışıqdan yazılan mətn də eyni hədlərdən keçir: iki cümləlik əlavə (şərh azdır) → götürülmür.
+  const st3 = { skip: {} };
+  assert.equal(await VD.xHazirla({ now: NOW, state: st3, env: ENV, fetch: xNet(p => (/Videodakı danışığın yazısı/.test(p) ? "Yayım kəsilib." : "")), policy: () => false, dir, log: () => {}, file,
+    deps: { indir: async (u, f) => { fs.writeFileSync(f, mp4()); return ""; }, yaz: () => danisiq } }), null);
+  assert.ok(st3.skip[VD.xId("200001")]);
+  // Danışıqda söyüş: orijinal səs gedə bilər — video götürülmür.
+  const st4 = { skip: {} }, l4 = [];
+  assert.equal(await VD.xHazirla({ now: NOW, state: st4, env: ENV, fetch: xNet(""), policy: () => false, dir, log: s => l4.push(s), file,
+    deps: { indir: async (u, f) => { fs.writeFileSync(f, mp4()); return ""; }, yaz: () => ({ ...danisiq, metn: `${YAZI} What the fuck is going on here` }) } }), null);
+  assert.ok(l4.some(s => /danışıqda söyüş var/.test(s)), l4.join(" | "));
+  // FxTwitter: birinci cavab 404, ikinci cəhd alınır; ikisi də alınmasa ikinci ünvan (api.vxtwitter.com).
+  let n = 0;
+  const f1 = async url => (url.startsWith("https://api.fxtwitter.com/") ? (n++ ? { ok: true, status: 200, json: async () => ({ tweet: { text: "Salam dünya https://t.co/x" } }) } : { ok: false, status: 404 }) : { ok: false, status: 404 });
+  assert.equal(await VD.xEsli(bears, f1, 0), "Salam dünya");
+  assert.equal(n, 2);
+  const f2 = async url => (url === VD.VX_STATUS("Breaking911", "200001") ? { ok: true, status: 200, json: async () => ({ tweetID: "200001", text: "İkinci ünvandan #mətn" }) } : { ok: false, status: 403 });
+  assert.equal(await VD.xEsli(bears, f2, 0), "İkinci ünvandan mətn");
+  assert.equal(await VD.xEsli(bears, async () => ({ ok: false, status: 403 }), 0), "");
+  // Seçim: X arasına görə ötürülüb, pəncərə boş qalır və bu saatda hədəfdən az video gedib → X arasını gözləmədən bir də yoxlanır;
+  // gündəlik hədd dolubsa yoxlanmır; hədəf dolubsa (3 video gedib) yoxlanmır.
+  const old = process.env.GITHUB_OUTPUT; process.env.GITHUB_OUTPUT = path.join(dir, "out.txt");
+  try {
+    const sec = Math.floor(NOW / 1000);
+    const cagir = async (state, env = {}) => { let asked = 0; const l = [];
+      await SV.sec({ articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0", HESAB_VIDEO: "0", ...env }, now: NOW, state, fetch: async () => ({ ok: false }), cats: [], dir, log: s => l.push(s),
+        xvideo: async () => { asked++; return null; }, dunya: async () => null, kanal: async () => null });
+      return [asked, l]; };
+    const s1 = SV.readState("/yoxdur", NOW); s1.xv = { a: sec - 600 };
+    const [a1, l1] = await cagir(s1);
+    assert.equal(a1, 1, l1.join(" | "));
+    assert.ok(l1.some(s => /pəncərə boşdur, bu saatda hədəfdən \(3\) az video gedib — X videosu arasını gözləmədən/.test(s)));
+    const s5 = SV.readState("/yoxdur", NOW); s5.xv = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`x${i}`, sec - 600 - i * 3600]));
+    assert.equal((await cagir(s5))[0], 0, "gündəlik hədd (12) dolub — arasız yoxlama yoxdur");
+    const s6 = SV.readState("/yoxdur", NOW); s6.xv = { a: sec - 600 };
+    const bas = Math.floor(NOW / 3600e3) * 3600;
+    s6.pn = { [bas + 60]: { n: ["instagram"] }, [bas + 120]: { n: ["facebook", "instagram"] }, [bas + 180]: { n: ["instagram"] } };
+    assert.equal((await cagir(s6))[0], 0, "bu saatda 3 video gedib — hədəf dolub");
+    assert.equal((await cagir(Object.assign(SV.readState("/yoxdur", NOW), { xv: { a: sec - 600 } }), { VIDEO_TEZLIK: "kohne" }))[0], 0, "köhnə tezlikdə hədəf yoxdur");
+  } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
 });
 
 test("qırmızı xətt 2: sources outside the feed list (world video, X) pass the foreign-source rule — nothing about Azerbaijan or its leadership, no blocked host", () => {

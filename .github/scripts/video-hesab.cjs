@@ -11,10 +11,23 @@
 //   - 15 istiqamətdən biri (video-dil.cjs istiqamet, azərbaycanca şərhə görə); film, serial, klip kadrı yox (lent.yayim); heyvan/təbiət/
 //     kosmos yox (x.cixar); xarici mənbə qaydası (topics.cjs xariciPozur — qırmızı xətt 2: Azərbaycan və rəhbərliyi mövzusu yox) və
 //     müxalifət adı yox; qan, meyit, ölüm anı yoxlaması (video-menbe.cjs kadrYoxla) — yoxlanmasa video GETMİR (bağlı qapı);
-//   - eyni video bir dəfə (state.hv, state.v); gündə ən çox HESAB_GUNDE (6), ara HESAB_ARA_MIN (120) — öz xəbər videolarımızdan sonra;
+//   - eyni video bir dəfə (state.hv — 400 gün saxlanır, state.v); öz xəbər videolarımızdan sonra;
 //   - söndürmə: HESAB_VIDEO=0 (hamısı), hər şəbəkə ayrıca: HESAB_FACEBOOK=0, HESAB_INSTAGRAM=0, HESAB_TIKTOK=0, HESAB_YOUTUBE=0.
-// Şərh: Gemini paylaşımın öz mətnindən (rusca və s.) azərbaycanca 3–5 cümlə yazır (27.11 qaydası, VS.serhAzdir); mətndə fakt azdırsa
-// video olmur. Səs: video_qrup.py (xarici dil → oxunuş ↔ altyazı sınağı).
+//
+// Mətn videonun özündən (koordinator, 2026-11-29; sahib: «Material çatmır — … Qəbul etmirəm», ilkin istək: «səsini kəsib tərcüməsini Az
+// dilində verə bilərikmi (yazı ilə də olarmı təkcə — oxunuşsuz)»). Ölçü: 14 canlı işdə bu yol bir dəfə işləmiş, altı hesabdan heç nə
+// çıxmamışdı — «mətn qısadır», «15 istiqamətdən heç biri deyil», «kiril hərfi». Hesabların dəyəri danışıqdadır, izah bir-iki sözdür:
+//   - danışığın yazısı (video-yazi.cjs → video_yazi.py, faster-whisper) mətnin əsas mənbəyidir; paylaşımın izahı köməkçidir. «Mətn ≥ 60
+//     simvol» həddi yazıya tətbiq olunur. Danışıq yoxdursa əvvəlki qayda: izah ≥ 60 simvol (kadr təsviri şərh sayılmır — 27.11);
+//   - mövzu: hesabı sahib özü seçib (avto, qadcet, texnika izahı, tikinti, yumor, qeyri-adi real kadr) — 15 istiqamət şərti bu növə
+//     aid deyil. Qadağalar qalır: qan/meyit, film/serial/klip, heyvan/təbiət/kosmos, siyasət, Azərbaycan və rəhbərliyi (qırmızı xətt 2),
+//     müxalifət, qumar/mərc (QUMAR), reklam;
+//   - azərbaycanca mətndə kiril qalırsa mətn bir dəfə düzəlişə qayıdır (yadDuzelt); mənbənin rusca olması rədd səbəbi deyil;
+//   - arxiv: hesabın son 50 mediası, təzəsi qalmayıbsa bir səhifə dərinə (state.hc: kursor); sıra baxışa görə, hesablar növbə ilə
+//     (eyni hesab dalbadal getmir — state.hs); rədd olunan 60 gün bir də yoxlanmır (state.hx);
+//   - tezlik: gündə HESAB_GUNDE (32), ara HESAB_ARA_MIN (30); Instagram-da bu saat hədəfdən (VIDEO_SAAT_HEDEF, 3) az video gedibsə ara
+//     gözlənmir — boş pəncərəni doldurur. Qaynar hadisə və öz xəbər videosu yenə öndədir (sosial-video.cjs sec: hesab axırıncıdır).
+// Səs: video_qrup.py (xarici dil → oxunuş ↔ altyazı sınağı).
 "use strict";
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const S = require("./social.cjs");
@@ -22,6 +35,7 @@ const VS = require("./video-ssenari.cjs");
 const M = require("./video-menbe.cjs");
 const VK = require("./video-kanal.cjs");
 const VQ = require("./video-qayda.cjs");
+const VY = require("./video-yazi.cjs");
 const { dil, istiqamet, cixarilir } = require("./video-dil.cjs");
 
 const FAYL = path.join(__dirname, "..", "video-hesablar.json");
@@ -29,23 +43,39 @@ const clean = S.clean;
 const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== "" ? Number(v) : d);
 const kohne = env => env.VIDEO_TEZLIK === "kohne";   // tezlik: sosial-video.cjs options (2026-11-29: saatda 3–4; köhnə — bir dəyişənlə)
 const idOf = s => crypto.createHash("sha1").update(String(s)).digest("hex").slice(0, 16);
-const OXU_SAY = 3, CEHD = 3, METN_MIN = 60, KLIP_BOYU = 60, MIN_S = 5, MAX_S = 180;
+const OXU_SAY = 3, IG_OXU_SAY = 2, CEHD = 4, METN_MIN = 60, KLIP_BOYU = 60, MIN_S = 8, MAX_S = 180, SEHIFE = 25;
+// Graph API-nin saatlıq büdcəsi (x-app-usage; ölçü 2026-11-29: 50 medialıq bir Business Discovery sorğusu vaxt büdcəsinin ~1,6%-i, 40
+// sorğu → 66%). Paylaşım da bu açarla gedir: 100%-də (#4) paylaşım dayanar və tezliyin sığortası (sosial-video.cjs GERI_KOD) işə düşər.
+// Ona görə dövrədə IG_OXU_SAY hesab, səhifədə SEHIFE media; istifadə YUK_HEDD-ə çatıbsa hesablar YUK_DEQ dəqiqə oxunmur (state.hu).
+const YUK_HEDD = 60, YUK_DEQ = 20;
+// Qumar və mərc reklamı (koordinator, 2026-11-29): paylaşımın mətnində, danışığın yazısında və ya bizim mətndə — video olmur.
+const QUMAR = /(?<![\p{L}])(?:qumar|mərc oyun|mərc şirkət|bukmeker|kazino|casino|1xbet|melbet|mostbet|pin-?up|букмекер|казино|ставки на спорт|ставок на спорт|bahis sit|iddaa|sportsbook|betting)/iu;
+// Bu növün mövzu profili: Gemini mətnlə birlikdə mövzunu da yazır; qadağan mövzu — video olmur (söz süzgəcləri ayrıca işləyir).
+const MOVZU = ["avto", "texnika", "qadcet", "tikinti", "izah", "yumor", "qeyri_adi", "diger"], MOVZU_YOX = ["heyvan", "tebiet", "kosmos", "siyaset", "qumar", "film", "reklam"];
 const HED = { min: VS.SERH_MIN.simvol, max: 650, sentMin: VS.SERH_MIN.cumle, sentMax: 6 };
 const SEBEKE = ["facebook", "instagram", "tiktok", "youtube"];
 
 function options(env = process.env) {
-  return { on: env.HESAB_VIDEO !== "0", perDay: num(env.HESAB_GUNDE, kohne(env) ? 6 : 8), gapMin: num(env.HESAB_ARA_MIN, kohne(env) ? 120 : 90), maxAgeH: num(env.HESAB_MAX_SAAT, 24 * 21) };
+  // maxAgeH: 0 — yaş həddi yoxdur (arxiv); hedef: Instagram-da saatda ən azı bu qədər video (az gedibsə hesab videosu ara gözləmir).
+  return { on: env.HESAB_VIDEO !== "0", perDay: num(env.HESAB_GUNDE, kohne(env) ? 6 : 32), gapMin: num(env.HESAB_ARA_MIN, kohne(env) ? 120 : 30),
+    maxAgeH: num(env.HESAB_MAX_SAAT, kohne(env) ? 24 * 21 : 0), hedef: num(env.VIDEO_SAAT_HEDEF, kohne(env) ? 0 : 3) };
+}
+// Bu saatda (Bakı və UTC saat sərhədi eynidir) Instagram-a gedən video sayı — pəncərə jurnalından (state.pn; sosial-video.cjs paylas).
+function saatdaSay(state, now) {
+  const bas = Math.floor(now / 3600e3) * 3600;
+  return Object.entries(state?.pn || {}).filter(([t, o]) => Number(t) >= bas && Array.isArray(o?.n) && o.n.includes("instagram")).length;
 }
 // Şəbəkə bu növ üçün söndürülübmü (paylas, youtube.cjs, tiktok.cjs).
 const sebekeSondu = (net, env = process.env) => env[`HESAB_${String(net).toUpperCase()}`] === "0";
 
-function due(state, now, o = options()) {
+// say: bu saatda gedən video (saatdaSay) — hədəfdən azdırsa ara gözlənmir (gündəlik hədd qalır).
+function due(state, now, o = options(), say = null) {
   if (!o.on) return "hesab videosu söndürülüb (HESAB_VIDEO=0)";
   const sec = now / 1000, times = Object.values(state?.hv || {});
   const day = times.filter(t => sec - t < 86400).length;
   if (day >= o.perDay) return `24 saatda ${day} hesab videosu (hədd ${o.perDay})`;
   const ago = Math.floor((sec - Math.max(0, ...times)) / 60);
-  if (ago < o.gapMin) return `son hesab videosu ${ago} dəq əvvəl (ara ${o.gapMin} dəq)`;
+  if (ago < o.gapMin && !(o.hedef > 0 && say != null && say < o.hedef)) return `son hesab videosu ${ago} dəq əvvəl (ara ${o.gapMin} dəq)`;
   return "";
 }
 
@@ -81,11 +111,12 @@ function namized(x, m) {
 // → {} uyğundur | { bos } (sakit) | { yox } (bir də yoxlanmır).
 function suz(c, { now, o, state, policy, D = dil() }) {
   if (!c.video) return { bos: "fayl bağlıdır" };
-  if (state?.hv?.[c.id] || state?.v?.[c.id] || state?.skip?.[c.id]) return { bos: "işlənib" };
+  if (state?.hv?.[c.id] || state?.v?.[c.id] || state?.skip?.[c.id] || state?.hx?.[c.id]) return { bos: "işlənib" };
   if (c.fwd) return { bos: "başqa kanaldan yönləndirilib (müəllifin özünün deyil)" };
   if (c.dur && (c.dur < MIN_S || c.dur > MAX_S)) return { yox: `video ${c.dur} s (${MIN_S}–${MAX_S} s olmalıdır)` };
-  if (!c.at || now - c.at > o.maxAgeH * 3600e3) return { bos: "köhnədir" };
-  if (c.metn.length < METN_MIN) return { yox: `mətn qısadır (${c.metn.length} simvol) — şərhə fakt yoxdur` };
+  if (!c.at || (o.maxAgeH > 0 && now - c.at > o.maxAgeH * 3600e3)) return { bos: "köhnədir" };
+  // Mətnin uzunluğu burada yoxlanmır: mətn danışığın yazısından gələ bilər (hazirla — danışıq yoxdursa izah ≥ METN_MIN olmalıdır).
+  if (QUMAR.test(c.esli)) return { yox: "qumar və ya mərc reklamı" };
   if (M.yayim({ title: c.metn }, D)) return { yox: "film, serial, klip kadrı ola bilər" };
   if (cixarilir(c.metn, D)) return { yox: "heyvan, təbiət, kosmos" };
   const mx = VK.muxalifetMetn(c.esli);
@@ -93,17 +124,52 @@ function suz(c, { now, o, state, policy, D = dil() }) {
   if (policy({ id: c.id, title: c.metn.slice(0, 160), summary: c.metn, source: `@${c.m.hesab}`, sourceUrl: c.link, category: "", kind: "hesab" })) return { yox: "xarici mənbə qaydasından keçmir" };
   return {};
 }
-const bal = (c, now) => c.baxis / Math.max(1, (now - c.at) / 3600e3) ** 0.5;   // köhnə, çox baxılan video da yarışır (yaradıcı hesablar seyrək yazır)
+// Sıra baxışa görədir (arxiv də yarışır); son 7 günün videosu 1,5 qat.
+const bal = (c, now) => c.baxis * (now - c.at < 7 * 86400e3 ? 1.5 : 1);
+// Hesablar növbə ilə: hər hesabın ən yaxşısı, sonra ikincilər…; ən son video gedən hesab (state.hs) axıra — eyni hesab dalbadal getmir.
+function sirala(pool, state) {
+  const son = Object.entries(state?.hs || {}).sort((a, b) => b[1] - a[1])[0]?.[0] || "";
+  const qrup = new Map();
+  for (const c of [...pool].sort((a, b) => b.bal - a.bal)) { const k = c.m.hesab; if (!qrup.has(k)) qrup.set(k, []); qrup.get(k).push(c); }
+  const sira = [...qrup.entries()].sort((a, b) => (a[0] === son) - (b[0] === son) || b[1][0].bal - a[1][0].bal).map(x => x[1]);
+  const out = [];
+  for (let i = 0; sira.some(q => q[i]); i++) for (const q of sira) if (q[i]) out.push(q[i]);
+  return out;
+}
+// Rədd: bu dövrədə (state.skip — sosial-video.cjs ortukluSec onu saxlayır) və 60 gün (state.hx) bir də yoxlanmır.
+function redd(state, id, t) { (state.skip ||= {})[id] = t; (state.hx ||= {})[id] = t; }
+// Business Discovery: hesabın 50 mediası (after — növbəti səhifənin kursoru). → { media, after } və ya { error, limit }.
+// Açar yalnız sorğunun ünvanındadır; ünvan jurnala yazılmır, xəta mətnindən açar silinir (VK.gizle).
+const IG_SAHE = "id,caption,media_product_type,media_type,media_url,permalink,timestamp,like_count,comments_count,view_count";
+// x-app-usage başlığı ({"call_count":…,"total_cputime":…,"total_time":…}, faizlə) → ən böyüyü; oxunmasa 0.
+function yukOf(h) {
+  try { const j = JSON.parse(String(h || "")); return Math.max(0, ...["call_count", "total_cputime", "total_time"].map(k => Number(j?.[k]) || 0)); } catch { return 0; }
+}
+async function igSehife(hesab, { ig, env, fetch: f, after = "" }) {
+  const m = /^[A-Za-z0-9_=-]{4,400}$/.test(after) ? `media.after(${after}).limit(${SEHIFE})` : `media.limit(${SEHIFE})`;
+  const url = `https://graph.facebook.com/${env.FB_GRAPH_VERSION || "v27.0"}/${encodeURIComponent(ig)}?${new URLSearchParams({ fields: `business_discovery.username(${hesab}){username,followers_count,${m}{${IG_SAHE}}}`, access_token: env.FB_PAGE_TOKEN })}`;
+  const r = await f(url, { signal: AbortSignal.timeout(20000) }).catch(() => null);
+  const j = r?.json ? await r.json().catch(() => ({})) : {}, yuk = yukOf(r?.headers?.get?.("x-app-usage"));
+  if (j?.error || !j?.business_discovery) {
+    const code = Number(j?.error?.code);
+    return { error: VK.gizle(`${j?.error?.message || "cavab yoxdur"}${code ? ` (#${code})` : ""}`, env).slice(0, 200), limit: [4, 17, 32, 613].includes(code), yuk };
+  }
+  const md = j.business_discovery.media;
+  return { media: Array.isArray(md?.data) ? md.data : [], after: String(md?.paging?.cursors?.after || ""), yuk };
+}
 
+// Namizədlər: dövrədə OXU_SAY Telegram və OXU_SAY Instagram hesabı (ən çoxdan oxunmayan əvvəl). Hər hesabın təzə səhifəsi; orada
+// namizəd qalmayıbsa bir səhifə arxivə (state.hc: kursor; boş çıxan səhifədən sonra irəliləyir, arxiv bitəndə "-").
 async function namizedler({ list, state, now, o, env, fetch: f, policy, log, deps = {} }) {
-  const sec = Math.floor(now / 1000), out = [];
+  const sec = Math.floor(now / 1000), out = [], hc = (state.hc ||= {});
   const al = c => {
     const s = suz(c, { now, o, state, policy });
-    if (s.bos) return;
-    if (s.yox) { (state.skip ||= {})[c.id] = sec; return; }
+    if (s.bos) return 0;
+    if (s.yox) { redd(state, c.id, sec); return 0; }
     out.push({ ...c, bal: bal(c, now) });
+    return 1;
   };
-  // Telegram hesabları (açarsız, ictimai səhifə).
+  // Telegram hesabları (açarsız, ictimai səhifə; arxiv: ?before=<post nömrəsi>).
   for (const m of VK.novbe(list.filter(x => x.platforma === "telegram"), state, "hs").slice(0, OXU_SAY)) {
     const html = await (deps.oxu || VK.oxu)(`https://t.me/s/${m.kanal}`, f);
     (state.km ||= {})[`hs:${m.hesab}`] = sec;
@@ -112,52 +178,109 @@ async function namizedler({ list, state, now, o, env, fetch: f, policy, log, dep
     if (String(info.kanal || "").toLowerCase() !== m.kanal.toLowerCase()) { log(`hesab videosu: t.me/${m.kanal} — kanalın adı fərqlidir («${info.kanal || "?"}»), götürülmür`); continue; }
     const vid = info.postlar.filter(p => p.video || p.dur);
     log(`hesab videosu: t.me/${m.kanal} (Telegram) — ${vid.length} video, ${vid.filter(p => VK.TG_FAYL.test(p.video || "")).length}-i faylla`);
-    for (const p of vid) al(tgNamized(p, m));
+    let n = 0;
+    for (const p of vid) n += al(tgNamized(p, m));
+    const k = `tg:${m.kanal}`, nomreler = info.postlar.map(p => Number(p.id)).filter(x => x > 0), evvel = Number(hc[k]) || (nomreler.length ? Math.min(...nomreler) : 0);
+    if (n || hc[k] === "-" || !(evvel > 1)) continue;
+    const h2 = await (deps.oxu || VK.oxu)(`https://t.me/s/${m.kanal}?before=${evvel}`, f);
+    if (!h2) continue;
+    const p2 = VK.tgKanal(h2).postlar.filter(p => Number(p.id) > 0 && Number(p.id) < evvel);
+    let n2 = 0;
+    for (const p of p2.filter(p => p.video || p.dur)) n2 += al(tgNamized(p, m));
+    hc[k] = n2 ? evvel : p2.length ? Math.min(...p2.map(p => Number(p.id))) : "-";
+    log(`hesab videosu: t.me/${m.kanal} arxivi (${evvel}-dən əvvəl) — ${p2.length} post, ${n2} namizəd${hc[k] === "-" ? " (arxiv bitdi)" : ""}`);
   }
   const igList = list.filter(x => x.platforma !== "telegram");
-  if (!igList.length) return out.sort((a, b) => b.bal - a.bal);
-  if (!env.FB_PAGE_TOKEN) { log("hesab videosu: FB_PAGE_TOKEN yoxdur, Instagram ötürülür"); return out.sort((a, b) => b.bal - a.bal); }
+  if (!igList.length) return sirala(out, state);
+  if (!env.FB_PAGE_TOKEN) { log("hesab videosu: FB_PAGE_TOKEN yoxdur, Instagram ötürülür"); return sirala(out, state); }
   const ig = await (deps.igHesab || VK.igHesab)(env, f);
-  if (!ig) { log("hesab videosu: bizim Instagram hesabının nömrəsi tapılmadı"); return out.sort((a, b) => b.bal - a.bal); }
-  for (const m of VK.novbe(igList, state, "hs").slice(0, OXU_SAY)) {
-    const r = await (deps.igMedia || VK.igMedia)(m.hesab, { ig, env, fetch: f });
+  if (!ig) { log("hesab videosu: bizim Instagram hesabının nömrəsi tapılmadı"); return sirala(out, state); }
+  const reelsOf = r => (r.media || []).filter(x => x?.media_product_type === "REELS" || x?.media_type === "VIDEO");
+  const hu = state.hu;
+  if (hu && Number(hu.p) >= YUK_HEDD && sec - Number(hu.t) < YUK_DEQ * 60) { log(`hesab videosu: Graph API istifadəsi ${hu.p}% (hədd ${YUK_HEDD}%) — Instagram hesabları ${YUK_DEQ} dəqiqə oxunmur, paylaşım qorunur`); return sirala(out, state); }
+  let dolu = false;
+  const oxu = async (h, a) => { const r = await (deps.igMedia || igSehife)(h, a); if (r.yuk > 0) { state.hu = { t: sec, p: r.yuk }; dolu = r.yuk >= YUK_HEDD; } return r; };
+  for (const m of VK.novbe(igList, state, "hs").slice(0, IG_OXU_SAY)) {
+    if (dolu) { log(`hesab videosu: Graph API istifadəsi ${state.hu.p}% — bu dövrədə daha oxunmur`); break; }
+    const r = await oxu(m.hesab, { ig, env, fetch: f });
     (state.km ||= {})[`hs:${m.hesab}`] = sec;
     if (r.error) { log(`hesab videosu: @${m.hesab} oxunmadı — ${r.error}`); if (r.limit) break; continue; }
-    const reels = r.media.filter(x => x?.media_product_type === "REELS" || x?.media_type === "VIDEO");
-    log(`hesab videosu: @${m.hesab} — ${reels.length} video, ${reels.filter(x => x.media_url).length}-i faylla`);
-    for (const x of reels) {
-      const c = namized(x, m), s = suz(c, { now, o, state, policy });
-      if (s.bos) continue;
-      if (s.yox) { (state.skip ||= {})[c.id] = sec; continue; }
-      out.push({ ...c, bal: bal(c, now) });
-    }
+    const reels = reelsOf(r);
+    let n = 0;
+    for (const x of reels) n += al(namized(x, m));
+    log(`hesab videosu: @${m.hesab} — ${reels.length} video, ${reels.filter(x => x.media_url).length}-i faylla, ${n} yeni namizəd`);
+    const kursor = hc[m.hesab] && hc[m.hesab] !== "-" ? hc[m.hesab] : r.after;
+    if (n || hc[m.hesab] === "-" || !kursor || dolu) continue;
+    const r2 = await oxu(m.hesab, { ig, env, fetch: f, after: kursor });
+    if (r2.error) { delete hc[m.hesab]; log(`hesab videosu: @${m.hesab} arxivi oxunmadı — ${r2.error}`); if (r2.limit) break; continue; }
+    const v2 = reelsOf(r2);
+    let n2 = 0;
+    for (const x of v2) n2 += al(namized(x, m));
+    hc[m.hesab] = n2 ? kursor : r2.after || "-";
+    log(`hesab videosu: @${m.hesab} arxivi — ${v2.length} video, ${v2.filter(x => x.media_url).length}-i faylla, ${n2} namizəd${hc[m.hesab] === "-" ? " (arxiv bitdi)" : ""}`);
   }
-  return out.sort((a, b) => b.bal - a.bal);
+  return sirala(out, state);
 }
 
+// Tapşırıq: mənbə — videodakı danışığın yazısı (varsa) və paylaşımın öz mətni. Yazı avtomatikdir (Whisper): səhv eşidilən söz ola bilər,
+// ona görə Gemini yalnız aydın anlaşılan faktı götürür; rəqəm yalnız mənbədə rəqəmlə yazılıbsa rəqəmlə yazılır (VS.checkText hər rəqəmi
+// mənbədə axtarır — sözlə deyilən rəqəm sözlə qalır).
 const PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Qısa şaquli video (Reels) {platforma}-da @{hesab} müəllifinin paylaşımıdır. Aşağıda
-paylaşımın öz mətni var (müəllifin dilində). Video üçün azərbaycanca başlıq və diktor mətni yaz.
+{menbe_izah}. Video üçün azərbaycanca başlıq və mətn yaz: tamaşaçı rus və ya ingilis dilini bilmir, mətn videoda deyilənləri və göstəriləni
+ona Azərbaycan dilində çatdırır.
 
 Qaydalar:
 - {dil} yaz. {yad}nida və sual işarəsi, keçid, emoji, heşteq, @hesab olmasın. {nisbi} yazma.
-- 3–5 cümlə, 200–600 simvol. Birinci cümlə videoda nə olduğudur. Yalnız paylaşımın mətnindəki faktlar: heç nə əlavə etmə, təxmin etmə.
-- Rəqəmi mənbədəki kimi yaz. Reklam, endirim, promokod, müəllifin xidmətləri, abunə çağırışı mətnə düşməsin.
-${VQ.GOSTERIS}
+- 3–5 cümlə, 200–600 simvol. Birinci cümlə videoda nə olduğudur. Yalnız {menbe_ad} faktlar: heç nə əlavə etmə, təxmin etmə.
+- Rəqəmi yalnız mənbədə rəqəmlə yazılıbsa rəqəmlə yaz; sözlə deyilibsə sözlə yaz. Mənbədə olmayan rəqəm yazma.
+- Xarici adı və markanı latın əlifbası ilə, Azərbaycan dilində oxunduğu kimi yaz; mətndə kiril hərfi qalmasın.
+- Reklam, endirim, promokod, müəllifin xidmətləri, abunə çağırışı mətnə düşməsin. Söyüş və təhqir mətnə düşməsin.
+{yazi_qayda}${VQ.GOSTERIS}
 {dilqayda}
 - basliq: 30–100 simvol, sadə cümlə; sonda nöqtə olmasın, «video» sözü olmasın.
 - qisa: ekranda iri hərflə yazılan qısa başlıq, 20–40 simvol, tam sözlərlə, «…» və sonda nöqtə yoxdur.
 - etiket: 3 mövzu etiketi ({etiket_dili}, «#»-siz, boşluqsuz).
-- "uygun": false — paylaşım reklamdırsa, mətndə üç cümləyə yetən aydın fakt yoxdursa, siyasətdirsə, Azərbaycan və ya onun rəhbərliyi
-  haqqındadırsa, videoda ölüm anı, qan, meyit, ağır yaralı, çılpaqlıq varsa, film, serial və ya musiqi klipinin kadrıdırsa.
+- movzu: biri — avto, texnika, qadcet, tikinti, izah, yumor, qeyri_adi, diger; video əsasən heyvan, təbiət və ya kosmos haqqındadırsa
+  heyvan, tebiet, kosmos; siyasətdirsə siyaset; qumar və ya mərc reklamıdırsa qumar; film, serial, musiqi klipi kadrıdırsa film;
+  bütövlüklə reklamdırsa reklam.
+- "uygun": false — mənbədə üç cümləyə yetən aydın fakt yoxdursa, paylaşım bütövlüklə reklamdırsa, siyasətdirsə, Azərbaycan və ya onun
+  rəhbərliyi haqqındadırsa, qumar və ya mərc reklamıdırsa, videoda ölüm anı, qan, meyit, ağır yaralı, çılpaqlıq varsa, film, serial və
+  ya musiqi klipinin kadrıdırsa.
 
-Yalnız JSON qaytar: {"uygun": true, "basliq": "...", "qisa": "...", "text": "...", "etiket": ["...", "...", "..."]}
-
-Paylaşım (@{hesab}, {platforma}): {metn}`;
+Yalnız JSON qaytar: {"uygun": true, "movzu": "...", "basliq": "...", "qisa": "...", "text": "...", "etiket": ["...", "...", "..."]}
+{yazi}
+Paylaşımın mətni (@{hesab}, {platforma}): {metn}`;
+const YAZI_QAYDA = `- Danışığın yazısı avtomatikdir: səhv eşidilmiş, qırıq söz ola bilər. Yalnız aydın anlaşılan fikri götür; mənası bilinməyən sözü
+  mətnə gətirmə. Yazıdan nə deyildiyi anlaşılmırsa "uygun": false.
+- Mətn danışanın dediklərinin çatdırılmasıdır (kim nə göstərir, nə izah edir, nəticə nədir), sözbəsöz tərcümə deyil.
+`;
 const platformaAdi = m => (m?.platforma === "telegram" ? "Telegram" : "Instagram");
+// c.yazi: danışığın yazısı (video-yazi.cjs; boşdursa mənbə yalnız paylaşımın mətnidir), c.yaziDil: Whisper-in tanıdığı dil.
 function promptOf(c, D = dil()) {
   const s = D.ssenari, yad = s.yad_herf_adi ? `${s.yad_herf_adi[0].toLocaleUpperCase(D.locale)}${s.yad_herf_adi.slice(1)}, ` : "";
+  const yazi = String(c.yazi || "").trim();
   return PROMPT.replace("{dilqayda}", () => VS.dilGosteris(D)).replace(/\{hesab\}/g, () => c.m.hesab).replace(/\{platforma\}/g, () => platformaAdi(c.m)).replace("{dil}", s.dil).replace("{yad}", yad).replace("{nisbi}", s.nisbi_gun_misal)
-    .replace("{etiket_dili}", s.etiket_dili).replace("{metn}", () => c.metn.slice(0, 1500));
+    .replace("{menbe_izah}", yazi ? "videodakı danışığın yazısı (müəllifin dilində) və paylaşımın öz mətni var" : "paylaşımın öz mətni var (müəllifin dilində)")
+    .replace("{menbe_ad}", yazi ? "danışığın yazısındakı və paylaşımın mətnindəki" : "paylaşımın mətnindəki").replace("{yazi_qayda}", yazi ? YAZI_QAYDA : "")
+    .replace("{etiket_dili}", s.etiket_dili).replace("{yazi}", () => (yazi ? `\nVideodakı danışığın yazısı${c.yaziDil ? ` (dil: ${c.yaziDil})` : ""}: ${yazi.slice(0, VY.YAZI_MAX)}\n` : ""))
+    .replace("{metn}", () => c.metn.slice(0, 1500) || "(yoxdur)");
+}
+// Azərbaycanca mətndə yad əlifba (kiril) qalıb: rədd yox, bir dəfə düzəliş (koordinator, 2026-11-29: «mənbənin rusca olması rədd səbəbi
+// deyil»). → { title, text } və ya null.
+const YAD_PROMPT = `Aşağıdakı başlıq və mətn {dil} yazılmalıdır, amma içində {yad_ad} qalıb. Həmin sözləri latın əlifbası ilə yaz: xüsusi adı və
+markanı Azərbaycan dilində oxunduğu kimi, adi sözü Azərbaycan dilindəki qarşılığı ilə. Başqa heç nəyi dəyişmə, heç nə əlavə etmə.
+
+Yalnız JSON qaytar: {"title": "...", "text": "..."}
+
+Başlıq: {title}
+Mətn: {text}`;
+async function yadDuzelt(title, text, { env = process.env, fetch: f = globalThis.fetch, log = console.log, D = dil() } = {}) {
+  const p = YAD_PROMPT.replace("{dil}", D.ssenari.dil).replace("{yad_ad}", D.ssenari.yad_herf_adi || "yad hərf").replace("{title}", () => title).replace("{text}", () => text);
+  const raw = await VS.gemini(p, env.GEMINI_API_KEY, f, log, env);
+  let j = null;
+  try { j = JSON.parse(String(raw ?? "").replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
+  const t = VS.dilLatin(clean(j?.text)), b = VS.dilLatin(clean(j?.title)).replace(/[.!?…]+$/, "");
+  return t && b ? { title: b, text: t } : null;
 }
 async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, policy, log = console.log, D = dil() } = {}) {
   if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
@@ -167,59 +290,91 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
   if (!j || typeof j !== "object") return { yox: "cavab JSON deyil" };
   if (j.uygun === false) return { yox: "Gemini: bu paylaşımdan video olmur" };
+  const movzu = MOVZU.includes(String(j.movzu || "")) ? String(j.movzu) : MOVZU_YOX.includes(String(j.movzu || "")) ? String(j.movzu) : "diger";
+  if (MOVZU_YOX.includes(movzu)) return { yox: `qadağan mövzu (${movzu})` };
+  // Mənbə: danışığın yazısı + paylaşımın mətni — rəqəm yoxlaması (checkText) və dil qapısı buna baxır.
+  const menbe = [c.yazi, c.metn].filter(Boolean).join("\n");
   const aOf = (title, text) => ({ id: c.id, kind: "hesab", title, summary: text, source: `@${c.m.hesab}`, sourceUrl: c.link, category: "", lang: D.lent.dil });
   const kenar = D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null;
   const yoxla = (title, text) => (!text ? "mətn boşdur" : title.length < 25 || title.length > 110 ? `başlıq ${title.length} simvol` : D.re.yadHerf?.test(title) ? "başlıqda yad hərf"
     : /@|#|https?:/.test(`${title} ${text}`) ? "@hesab, heşteq və ya keçid" : policy(aOf(title, text)) ? "xarici mənbə qaydasından keçmir" : VK.muxalifetMetn(`${title} ${text}`) ? "müxalifət"
-    : kenar?.test(text) ? "qan və ya meyit sözü" : cixarilir(`${title}. ${text}`, D) ? "heyvan, təbiət və ya kosmos"
-    : !istiqamet(`${title} ${text}`, D) ? "15 istiqamətdən heç biri deyil"
-    : VS.checkText(text, c.metn, aOf(title, text), policy, HED) || VS.serhAzdir(text));
+    : kenar?.test(text) ? "qan və ya meyit sözü" : cixarilir(`${title}. ${text}`, D) ? "heyvan, təbiət və ya kosmos" : QUMAR.test(`${title} ${text}`) ? "qumar və ya mərc reklamı"
+    : VS.checkText(text, menbe, aOf(title, text), policy, HED) || VS.serhAzdir(text));
+  const yadmi = why => Boolean(why) && (/yad hərf/.test(why) || why === D.ssenari.yad_herf_adi);
   // Dil qapısı (sahib, 2026-11-29): şübhəli söz varsa mətn Gemini-yə həmin sözlərlə qayıdır (VS.dilDovresi).
-  const d = await VS.dilDovresi(VS.dilLatin(clean(j.basliq)).replace(/[.!?…]+$/, ""), VS.dilLatin(clean(j.text)), c.metn, yoxla, { env, fetch: f, log });
+  let d = await VS.dilDovresi(VS.dilLatin(clean(j.basliq)).replace(/[.!?…]+$/, ""), VS.dilLatin(clean(j.text)), menbe, yoxla, { env, fetch: f, log });
+  if (yadmi(d.why)) {
+    const g = await yadDuzelt(d.title, d.text, { env, fetch: f, log, D });
+    log(`hesab videosu: mətndə ${D.ssenari.yad_herf_adi || "yad hərf"} — ${g ? "düzəlişə qaytarıldı" : "düzəliş alınmadı"}`);
+    if (g) d = await VS.dilDovresi(g.title, g.text, menbe, yoxla, { env, fetch: f, log });
+  }
   const { title, text, why } = d, a = aOf(title, text);
   if (why) return { yox: `mətn yoxlamadan keçmədi: ${why}` };
-  const etiket = VS.hashtags(j.etiket), qisa = VS.qisaDilli(j.qisa, c.metn, env);
-  return { title, text, ...(etiket.length ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}) };
+  const etiket = VS.hashtags(j.etiket), qisa = VS.qisaDilli(j.qisa, menbe, env);
+  return { title, text, movzu, ...(etiket.length ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}) };
+}
+// Faylın müddəti (ffprobe); oxunmasa null — müddət yoxlanmır, montajın öz həddi (sosial-video.cjs ortukluSec) qalır.
+function olc(file) {
+  try { const p = require("./video-arxiv.cjs").probe(file); return p.dur > 0 ? p : null; } catch { return null; }
 }
 
-// Seçim + şərh + fayl + kadr yoxlaması → xeber.json-un girişi və ya null.
+// Seçim + fayl + danışığın yazısı + mətn + kadr yoxlaması → xeber.json-un girişi və ya null.
 async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = globalThis.fetch, policy, dir, log = console.log, zorla = false, file = FAYL, deps = {} }) {
   // Qırmızı xətt 2: siyahıda olmayan mənbə — lentin qaydası (policyViolation) onu bütünlüklə rədd edir, ona görə xarici mənbə qaydası
   // (topics.cjs xariciPozur, assets/content-policy.js) verilir; verilməyibsə heç nə seçilmir.
   if (typeof policy !== "function") throw new Error("hesab videosu: xarici mənbə qaydası (xariciPozur) verilməyib");
-  const o = options(env), why = zorla ? (o.on ? "" : "hesab videosu söndürülüb (HESAB_VIDEO=0)") : due(state, now, o);
+  const o = options(env), say = saatdaSay(state, now), why = zorla ? (o.on ? "" : "hesab videosu söndürülüb (HESAB_VIDEO=0)") : due(state, now, o, say);
   if (why) { log(`video: ${why}`); return null; }
+  if (!zorla && o.hedef > 0 && say < o.hedef) log(`hesab videosu: bu saatda Instagram-a ${say} video gedib (hədəf ${o.hedef}) — boş pəncərə doldurulur`);
   const { list, atilan } = hesablar(file);
   for (const x of atilan) log(`hesab videosu: siyahıdan atıldı — ${x}`);
   const pool = await namizedler({ list, state, now, o, env, fetch: f, policy, log, deps });
-  if (!pool.length) { log("hesab videosu: faylı açıq, mətni yetən yeni video yoxdur"); return null; }
-  const t = Math.floor(now / 1000);
+  if (!pool.length) { log("hesab videosu: faylı açıq yeni video yoxdur"); return null; }
+  const t = Math.floor(now / 1000), yer = path.join(dir, M.FAYL);
   fs.mkdirSync(dir, { recursive: true });
+  const at = (c, sebeb) => { fs.rmSync(yer, { force: true }); redd(state, c.id, t); log(`hesab videosu: ötürülür (${sebeb}) — ${c.link}`); };
   for (const c of pool.slice(0, CEHD)) {
-    if (state.skip?.[c.id]) continue;
-    const s = await (deps.metnYaz || metnYaz)(c, { env, fetch: f, policy, log });
-    if (s.gec) { log(`hesab videosu: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
-    if (s.yox) { (state.skip ||= {})[c.id] = t; log(`hesab videosu: ötürülür (${s.yox}) — ${c.link}`); continue; }
+    if (state.skip?.[c.id] || state.hx?.[c.id]) continue;
     const tg = c.m.platforma === "telegram";
-    const err = await (deps.indir || M.indir)(c.video, path.join(dir, M.FAYL), f, tg ? "https://t.me/" : "https://www.instagram.com/").catch(e => String(e?.message || e).slice(0, 120));
-    if (err) { (state.skip ||= {})[c.id] = t; log(`hesab videosu: fayl alınmadı (${err}) — ${c.link}`); continue; }
+    const err = await (deps.indir || M.indir)(c.video, yer, f, tg ? "https://t.me/" : "https://www.instagram.com/").catch(e => String(e?.message || e).slice(0, 120));
+    if (err) { fs.rmSync(yer, { force: true }); redd(state, c.id, t); log(`hesab videosu: fayl alınmadı (${err}) — ${c.link}`); continue; }
+    const p = (deps.olc || olc)(yer);
+    if (p && (p.dur < MIN_S || p.dur > MAX_S)) { at(c, `video ${Math.round(p.dur)} s (${MIN_S}–${MAX_S} s olmalıdır)`); continue; }
+    // Mətn videonun özündən: danışığın yazısı (video-yazi.cjs). Danışıq yoxdursa mənbə paylaşımın izahıdır və o, şərhə yetməlidir.
+    const y = env.VIDEO_YAZI === "0" ? null : (deps.yaz || VY.yaz)(yer, { env, log }), yazi = VY.danisiq(y) ? VY.metn(y) : "";
+    if (yazi && /söyüş/.test(VQ.yoxla(yazi))) { at(c, "danışıqda söyüş var (orijinal səs gedə bilər)"); continue; }
+    if (yazi && (QUMAR.test(yazi) || VK.muxalifetMetn(yazi) || policy({ id: c.id, title: yazi.slice(0, 160), summary: yazi, source: `@${c.m.hesab}`, sourceUrl: c.link, category: "", kind: "hesab" }))) {
+      at(c, QUMAR.test(yazi) ? "danışıqda qumar və ya mərc reklamı" : "danışıq xarici mənbə qaydasından keçmir"); continue;
+    }
+    if (!yazi && c.metn.length < METN_MIN) {
+      const niye = `mətn qısadır (${c.metn.length} simvol) — şərhə fakt yoxdur`;
+      // Yazı alınmadısa (Whisper qurulmadı) namizəd itmir: bu dövrədə ötürülür, növbəti dövrədə yenidən.
+      if (!y && env.VIDEO_YAZI !== "0") { fs.rmSync(yer, { force: true }); log(`hesab videosu: indi ötürülür (danışığın yazısı alınmadı, ${niye}) — ${c.link}`); continue; }
+      at(c, `danışıq yoxdur${y ? ` (${y.nitq_s || 0} s nitq, ${y.soz || 0} söz)` : ""}, ${niye}`); continue;
+    }
+    const s = await (deps.metnYaz || metnYaz)({ ...c, yazi, yaziDil: y?.dil || "" }, { env, fetch: f, policy, log });
+    if (s.gec) { fs.rmSync(yer, { force: true }); log(`hesab videosu: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
+    if (s.yox) { at(c, s.yox); continue; }
     // Kredit: kadrda və mətndə yoxdur (sahib, 2026-11-29: «heç harda saxlama», VIDEO_MENBE=1 qaytarır); video.json və jurnal üçün qalır.
     const kredit = tg ? `t.me/${c.m.kanal} (Telegram)` : `@${c.m.hesab} (Instagram)`, ist = istiqamet(`${s.title} ${s.text}`);
     const x = { id: c.id, tur: "hesab", kind: "hesab", title: s.title, summary: "", text: s.text, category: "", source: kredit, sourceUrl: c.link,
-      publishedAt: new Date(c.at).toISOString(), alts: [], esli: { metn: c.metn.slice(0, 600), hesab: c.m.hesab, ...(tg ? { platforma: "telegram", kanal: c.m.kanal } : {}) }, ssenari: "gemini", baxis: c.baxis,
-      ...(ist ? { istiqamet: ist.ad } : {}), ...(s.etiket ? { hashtags: s.etiket } : {}), ...(s.qisa ? { qisa: s.qisa } : {}), muellif: `@${c.m.hesab}`, klip_boyu: KLIP_BOYU,
+      publishedAt: new Date(c.at).toISOString(), alts: [],
+      esli: { metn: c.metn.slice(0, 600), hesab: c.m.hesab, ...(tg ? { platforma: "telegram", kanal: c.m.kanal } : {}), ...(yazi ? { yazi: yazi.slice(0, 900), yazi_dil: y?.dil || "" } : {}) },
+      ssenari: "gemini", metn_menbe: yazi ? "danisiq" : "paylasim", baxis: c.baxis,
+      ...(s.movzu ? { movzu: s.movzu } : {}), ...(ist ? { istiqamet: ist.ad } : {}), ...(s.etiket ? { hashtags: s.etiket } : {}), ...(s.qisa ? { qisa: s.qisa } : {}), muellif: `@${c.m.hesab}`, klip_boyu: KLIP_BOYU,
       menbeVideo: { file: M.FAYL, url: c.video, sehife: c.link, kredit } };
     // Qan qadağası (sahib, 2026-11-27): başqa müəllifin videosunda yoxlama bağlı qapıdır — yoxlanmasa (açar, Gemini, ffmpeg) video getmir.
     const k = await (deps.kadrYoxla || M.kadrYoxla)(x, { dir, env, fetch: f, log });
     if (!k.ok) {
-      fs.rmSync(path.join(dir, M.FAYL), { force: true });
-      if (!k.dayan) { log(`hesab videosu: kadrlar yoxlanmadı (${k.kecdi}) — bu dövrədə hesab videosu yoxdur`); return null; }
-      (state.skip ||= {})[c.id] = t; log(`hesab videosu: ötürülür (kadr: ${k.dayan}) — ${c.link}`); continue;
+      if (!k.dayan) { fs.rmSync(yer, { force: true }); log(`hesab videosu: kadrlar yoxlanmadı (${k.kecdi}) — bu dövrədə hesab videosu yoxdur`); return null; }
+      at(c, `kadr: ${k.dayan}`); continue;
     }
-    log(`hesab videosu: @${c.m.hesab}${tg ? ` (Telegram t.me/${c.m.kanal})` : ""} — ${c.baxis} baxış${ist ? `, istiqamət ${ist.ad}` : ""} → ${s.title}`);
+    (state.hs ||= {})[c.m.hesab] = t;
+    log(`hesab videosu: @${c.m.hesab}${tg ? ` (Telegram t.me/${c.m.kanal})` : ""} — ${c.baxis} baxış, mətn ${yazi ? `danışıqdan (${y?.dil || "?"}, ${y?.soz || 0} söz)` : "paylaşımdan"}${s.movzu ? `, mövzu ${s.movzu}` : ""} → ${s.title}`);
     return x;
   }
   return null;
 }
 
-module.exports = { FAYL, SEBEKE, options, sebekeSondu, due, hesablar, namized, tgNamized, platformaAdi, suz, bal, namizedler, promptOf, metnYaz, hazirla, METN_MIN, KLIP_BOYU };
+module.exports = { FAYL, SEBEKE, QUMAR, MOVZU, MOVZU_YOX, options, sebekeSondu, saatdaSay, due, hesablar, namized, tgNamized, platformaAdi, suz, bal, sirala, igSehife, yukOf, YUK_HEDD, namizedler, promptOf, metnYaz, yadDuzelt, hazirla,
+  METN_MIN, KLIP_BOYU, MIN_S, MAX_S };

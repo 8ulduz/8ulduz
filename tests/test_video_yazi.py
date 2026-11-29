@@ -1,0 +1,36 @@
+"""Videodakı danışığın yazısı (.github/scripts/video_yazi.py; koordinator, 2026-11-29). Whisper və ffmpeg burada işləmir: uydurma yazıdan
+qoruyan süzgəc (temiz) təmiz funksiyadır."""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".github", "scripts"))
+import video_yazi as Y  # noqa: E402
+
+
+def h(m, b=0.0, s=2.0, sessiz=0.05, logp=-0.3, sixilma=1.4):
+    return {"b": b, "s": s, "m": m, "sessiz": sessiz, "logp": logp, "sixilma": sixilma}
+
+
+class Temiz(unittest.TestCase):
+    def test_reliable_segments_are_kept_in_order_with_rounded_times(self):
+        out = Y.temiz([h(" Ребята, вот такой смартфон. ", 0.04, 2.36), h("Выпустила компания Huawei.", 2.36, 5.0)])
+        self.assertEqual(out, [{"b": 0.0, "s": 2.4, "m": "Ребята, вот такой смартфон."}, {"b": 2.4, "s": 5.0, "m": "Выпустила компания Huawei."}])
+
+    def test_hallucination_guards_drop_silence_low_confidence_and_repetition(self):
+        # Whisper musiqidə və səs-küydə cümlə uydurur: nitq olmama ehtimalı, aşağı əminlik, təkrarlanan söz (sıxılma nisbəti).
+        self.assertEqual(Y.temiz([h("Субтитры сделал DimaTorzok", sessiz=0.8)]), [])
+        self.assertEqual(Y.temiz([h("Продолжение следует", logp=-1.4)]), [])
+        self.assertEqual(Y.temiz([h("да да да да да да да да да да", sixilma=3.1)]), [])
+        self.assertEqual(Y.temiz([h("   ")]), [])
+
+    def test_the_same_sentence_twice_in_a_row_counts_once(self):
+        out = Y.temiz([h("Спасибо за просмотр."), h("Спасибо за просмотр."), h("До встречи.")])
+        self.assertEqual([x["m"] for x in out], ["Спасибо за просмотр.", "До встречи."])
+
+    def test_missing_fields_do_not_break(self):
+        self.assertEqual(Y.temiz([{"m": "Salam"}]), [{"b": 0.0, "s": 0.0, "m": "Salam"}])
+
+
+if __name__ == "__main__":
+    unittest.main()

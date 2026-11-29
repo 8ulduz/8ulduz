@@ -335,25 +335,58 @@ Sahib: «istənilən hesabdan götürək». Risklərlə tanış olub qərar veri
 
 **Fayl** yalnız rəsmi yolla alınır: Instagram Business Discovery-nin `media_url`-u. Faylı bağlı olan hesab video vermir; məsələn, extremestars_pro-da 0/150, ona görə `aktiv: false`. Pəncərədən fayl çıxarılmır, qoruma aşılmır.
 
-**Süzgəclər:**
-- paylaşımın mətni ən az 60 simvol olmalıdır (şərhə fakt lazımdır);
+**Süzgəclər** (2026-11-29 axşamından — aşağıda «Mətn videonun özündən»):
+- mətnin mənbəyi videodakı danışığın yazısıdır; danışıq yoxdursa paylaşımın mətni ən az 60 simvol olmalıdır (şərhə fakt lazımdır);
 - film, serial, klip kadrı yox (`lent.yayim`);
 - heyvan, təbiət, kosmos yox;
 - müxalifət adı yox;
-- xarici mənbə qaydası (`xariciPozur`, qırmızı xətt 2): Azərbaycan və rəhbərliyi mövzusu yox;
-- Gemini-nin azərbaycanca şərhi (3–5 cümlə, 27.11 qaydası) 15 istiqamətdən birinə düşməlidir — rus mətni söz qaydası ilə yoxlana bilmir;
+- xarici mənbə qaydası (`xariciPozur`, qırmızı xətt 2): Azərbaycan və rəhbərliyi mövzusu yox — izahda, danışığın yazısında və bizim mətndə;
+- qumar və mərc reklamı yox (`QUMAR`); danışığında söyüş olan video götürülmür (orijinal səs gedə bilər);
+- mövzu: 15 istiqamət şərti bu növə aid deyil (hesabı sahib seçib). Gemini mövzunu yazır: avto, texnika, qadcet, tikinti, izah, yumor, qeyri_adi, diger; heyvan, tebiet, kosmos, siyaset, qumar, film, reklam — video olmur;
 - qan, meyit, ölüm anı yoxlaması (`kadrYoxla`) **bağlı qapıdır**: yoxlanmasa video getmir;
-- eyni video bir dəfə (`state.hv`).
+- eyni video bir dəfə (`state.hv`, 400 gün); rədd olunan 60 gün bir də yoxlanmır (`state.hx`).
 
-**Kredit:** ekranda və paylaşım mətnində «Görüntü: @hesab (Instagram)».
+**Kredit:** kadrda və mətndə yoxdur (sahib, 2026-11-29); `video.json` və jurnalda qalır.
 
 **Səs:** `video_qrup.py` (xarici dil → oxunuş ↔ altyazı sınağı).
 
 **Tezlik:**
-- gündə ən çox 8 (`HESAB_GUNDE`), ara 90 dəq (`HESAB_ARA_MIN`; 2026-11-29-dək 6 və 120), ümumi gündəlik həddə sayılır;
-- öz xəbər videolarımızdan **sonra** gəlir: yalnız pəncərədə uyğun xəbər yoxdursa;
-- hesab başına bir Business Discovery sorğusu, dövrədə 3 hesab;
-- Gemini sərfi: videoya 1 şərh + 1 kadr yoxlaması.
+- gündə ən çox 32 (`HESAB_GUNDE`), ara 30 dəq (`HESAB_ARA_MIN`); ümumi gündəlik həddə sayılır. 2026-11-29-dək 6 və 120, sonra 8 və 90;
+- Instagram-da bu saat hədəfdən (`VIDEO_SAAT_HEDEF`, 3) az video gedibsə ara gözlənmir: boş pəncərəni doldurur (say pəncərə jurnalından, `state.pn`);
+- öz xəbər videolarımızdan **sonra** gəlir: yalnız pəncərədə başqa heç nə seçilməyibsə (qaynar hadisə, xəbər, X, kanal, dünya öndədir);
+- dövrədə 2 Instagram hesabı (hesab başına 25 media, lazım olsa bir arxiv səhifəsi) və 3 Telegram kanalı;
+- Gemini sərfi: namizədə 1 mətn (+ kiril qalıbsa 1 düzəliş) + 1 kadr yoxlaması.
+
+### Mətn videonun özündən (koordinator, 2026-11-29)
+
+Sahib: «Material çatmır — bu sözə gülməyim tutur. təkcə mən 10-larla mənbə vermişəm … Qəbul etmirəm.» İlkin istək: «səsini kəsib tərcüməsini Az dilində verə bilərikmi (yazı ilə də olarmı təkcə — oxunuşsuz)».
+
+**Ölçü** (işlər 46290359468, 46292290083; ətraflı — ölçü qeydi `video-material.md`):
+
+| | |
+|---|---|
+| Altı hesabın son 300 mediasında faylı açıq video | **962** (son 30 gündə 92) |
+| Onlardan izahı ≥ 60 simvol olan | 274 (28%) — qalanı «mətn qısadır» ilə baxılmadan atılırdı |
+| Əvvəl oxunan | hesab başına son 12 media, 21 gündən təzə |
+| Nümunə: 26 videoda danışıq (Whisper «small», ≥ 12 söz) | **22 (85%)**, hamısı rusca |
+| Nümunədə yandırılmış rus altyazısı | 12 / 26; mövcud təmizləmə ilə rədd — 4 / 26 |
+| 14 canlı işdə hesab yolu | 1 dəfə işləyib, 0 video |
+
+**Nə dəyişdi:**
+- **Danışığın yazısı** (`video-yazi.cjs` → `video_yazi.py`, faster-whisper «small», ilk 60 s, pulsuz). Seçimin içində işləyir; Python paketi yalnız lazım olanda qurulur (~20 s). Uydurma yazıdan qorunma: VAD, nitq olmama ehtimalı > 0,6, orta log-ehtimal < −1,0 və ya təkrar (sıxılma > 2,4) olan hissə atılır. Danışıq sayılır: ≥ 12 söz, ≥ 4 s, dilin əminliyi ≥ 0,5, mətn ≥ 60 simvol.
+- **Gemini** mətni danışığın yazısı + paylaşımın izahından yazır (3–5 cümlə, 27.11 qaydası). Yazı avtomatikdir: yalnız aydın anlaşılan fikir götürülür. Rəqəm yalnız mənbədə rəqəmlə yazılıbsa rəqəmlə yazılır — `checkText` hər rəqəmi mənbədə axtarır (dəyişməyib).
+- **Kiril:** azərbaycanca mətndə kiril qalıbsa mətn bir dəfə düzəlişə qayıdır (`yadDuzelt`); düzəlişdən sonra da qalırsa video olmur. Mənbənin rusca olması rədd səbəbi deyil.
+- **Arxiv:** hesabın son 25 mediası; orada namizəd qalmayıbsa bir səhifə dərinə (`state.hc` — kursor; boş çıxan səhifədən sonra irəliləyir). Telegram: `t.me/s/<kanal>?before=<nömrə>`. Yaş həddi yoxdur. Sıra baxışa görədir (son 7 gün 1,5 qat), hesablar növbə ilə; son videosu gedən hesab axıra keçir (`state.hs`).
+- **Müddət:** 8–180 s (ffprobe; 8 saniyədən qısa klip təkrarlanmır — montaj qaydası).
+- **Danışıq yoxdur və izah qısadır** → video əvvəlki kimi götürülmür («kadr təsviri şərh sayılmır», 27.11). Yazı alınmayıbsa (Whisper qurulmadı) namizəd itmir, növbəti dövrəyə qalır.
+
+**Graph API büdcəsi.** Paylaşım və Business Discovery eyni açarla gedir. Ölçü: 50 medialıq bir sorğu saatlıq vaxt büdcəsinin (`x-app-usage` `total_time`) ~1,6%-ni yeyir; 40 sorğu → 66%. 100%-də (#4) paylaşım dayanar və tezliyin sığortası (`GERI_KOD`) işə düşər. Ona görə: dövrədə 2 hesab, səhifədə 25 media; istifadə 60%-ə çatanda həmin dövrədə daha oxunmur və 20 dəqiqə Instagram hesabları oxunmur (`state.hu`; jurnalda «Graph API istifadəsi … — paylaşım qorunur»).
+
+**X** (`video-dunya.cjs`). Ölçü: hovuza saatda ~20 video gəlir, statik süzgəcdən ~3,8/saat keçir, rədlərin 101/111-i «şərhə yetən fakt yoxdur / mətn qısadır»; 30 namizədin 11-ində danışıq var. Paylaşımın mətni yetməyəndə fayl endirilir, danışıq yazılır və Gemini əlavə cümlələri mətn + yazıdan qurur; hədlər eynidir. Danışıq da yoxdursa video götürülmür. FxTwitter cavab verməsə bir də soruşulur, sonra `api.vxtwitter.com`. Pəncərə boş qalırsa və saat hədəfdən geridədirsə, X arasını (60 dəq) gözləmədən bir də yoxlanır; gündəlik hədd (12) qalır.
+
+**Söndürmə:** `VIDEO_YAZI=0` — mətn yalnız paylaşımdan (əvvəlki kimi); `VIDEO_SAAT_HEDEF=0` — boş pəncərəni doldurma yoxdur; `VIDEO_TEZLIK=kohne` — hamısı əvvəlki tezlikdə.
+
+**Dəyişməyənlər:** yalnız real kadr; yad loqo/altyazı təmizliyi və son qapı; klip təkrarlanmır; mənbə sətri yoxdur; dil qapısı; qan qapısı (bağlı); qırmızı xətt 2; film/klip, heyvan/təbiət/kosmos; YouTube siqnalı (#451); platforma sığortası (#466).
 
 **Söndürmə (Variables):**
 - `HESAB_VIDEO=0` — hamısı.
@@ -384,7 +417,7 @@ Xəbərdarlıq jurnalda `::warning::` kimi, xülasədə cədvəldə görünür. 
 - Mənbə: `t.me/s/<kanal>` ictimai səhifəsi (`video-kanal.cjs` `oxu`, `tgKanal`; açarsız). Yalnız birbaşa mp4 verən post (`VK.TG_FAYL`: telesco.pe və s.). «Media is too big» postunda fayl yoxdur və ötürülür; qoruma aşılmır.
 - Başqa kanaldan yönləndirilmiş post götürülmür (müəllifin özü deyil). Kanalın istifadəçi adı siyahıdakı ilə eyni olmalıdır: ad dəyişsə, kanal götürülmür.
 - Video 5–180 s olmalıdır (postda müddət yazılır).
-- Qalan hər şey Instagram yolu ilə eynidir: mətn ≥ 60 simvol, film/klip yox, 15 istiqamət, qırmızı xətt 2, müxalifət, Gemini şərhi və dil qapısı (`VS.dilDovresi`), qan qapısı (`kadrYoxla`), yad loqo/altyazı təmizliyi (#452), gündə 6, eyni video bir dəfə.
+- Qalan hər şey Instagram yolu ilə eynidir: mətn danışığın yazısından (danışıq yoxdursa izah ≥ 60 simvol), film/klip yox, qadağan mövzular, qırmızı xətt 2, müxalifət, Gemini şərhi və dil qapısı (`VS.dilDovresi`), qan qapısı (`kadrYoxla`), yad loqo/altyazı təmizliyi (#452), gündə 6, eyni video bir dəfə.
 - Kredit kadrda və mətndə yoxdur (sahibin qərarı). `video.json` mənbəni `t.me/<kanal> (Telegram)` kimi yazır, `esli`-də platforma və kanal var.
 - FB açarı olmasa da Telegram oxunur. Instagram hesabları üçün açar lazımdır.
 - Ölçü (2026-11-29): kanal səhifəsindəki 6 videodan 2-si birbaşa mp4 verdi (4,7 MB endirildi).
