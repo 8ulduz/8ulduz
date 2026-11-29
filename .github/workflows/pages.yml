@@ -40,7 +40,7 @@ jobs:
     timeout-minutes: 9   # Pages yerləşdirməsi 10 dəqiqədə vaxtı bitir: ondan əvvəl dayanırıq, sayt əvvəlki yayımda qalır
     environment:
       name: github-pages
-      url: ${{ steps.yayimla.outputs.page_url }}
+      url: ${{ steps.yayimla.outputs.page_url || steps.tekrar.outputs.page_url }}
     steps:
       - name: Pages rejimi
         id: rejim
@@ -77,7 +77,29 @@ jobs:
         with:
           path: .
           include-hidden-files: true   # .well-known/ (Android tətbiq keçidləri, security.txt): susmaya görə nöqtəli qovluqlar atılır
+      # deploy-pages arxivi yükləmədən dərhal sonra siyahıda axtarır, GitHub-ın siyahısı isə bəzən bir an gecikir (2026-11-29 08:01 UTC:
+      # yükləmədən 0,4 s sonra «Found 0 artifact(s)», yayım düşdü, sayt əvvəlki yayımda qaldı). Arxiv siyahıda görünənədək
+      # gözləyirik (ən çoxu 10 s; cavab oxunmasa gözləmirik), yayım yenə də düşsə 8 saniyədən sonra bir dəfə də cəhd olunur.
+      - name: Arxiv siyahıdadır
+        if: steps.rejim.outputs.qur
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            say="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq .total_count 2>/dev/null)" || break
+            [ "${say:-0}" -ge 1 ] && break
+            sleep 1
+          done
+          echo "Arxiv siyahıda: ${say:-oxunmadı} (cəhd $i)"
       - name: Yayımla
         id: yayimla
         if: steps.rejim.outputs.yayimla
+        continue-on-error: true   # düşsə aşağıda bir dəfə də cəhd olunur; o da düşsə iş qırmızıdır
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Təkrar cəhddən əvvəl gözlə
+        if: steps.rejim.outputs.yayimla && steps.yayimla.outcome == 'failure'
+        run: sleep 8
+      - name: Yayımla (təkrar)
+        id: tekrar
+        if: steps.rejim.outputs.yayimla && steps.yayimla.outcome == 'failure'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

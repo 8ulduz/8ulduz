@@ -79,7 +79,7 @@ class ArtifactTest(unittest.TestCase):
 class WorkflowTest(unittest.TestCase):
     def test_actions_are_pinned_and_the_token_is_minimal(self):
         uses = re.findall(r"uses: (\S+)", WF)
-        self.assertEqual(sorted(u.split("@")[0] for u in uses), ["actions/checkout", "actions/deploy-pages", "actions/upload-pages-artifact"])
+        self.assertEqual(sorted(u.split("@")[0] for u in uses), ["actions/checkout", "actions/deploy-pages", "actions/deploy-pages", "actions/upload-pages-artifact"])
         for u in uses:
             self.assertRegex(u, r"@[0-9a-f]{40}$", u)
         self.assertRegex(WF, r"(?m)^permissions:\n  contents: read\n  pages: write\n  id-token: write\n\n")
@@ -112,6 +112,44 @@ class WorkflowTest(unittest.TestCase):
         doc = (ROOT / "docs" / "qirmizi-xetler.md").read_text(encoding="utf-8")
         self.assertIn("build_type=legacy", doc, "geri qaytarma əmri sənəddədir")
         self.assertIn("pages.yml", doc)
+
+    def test_a_deploy_that_fails_is_tried_once_more(self):
+        """2026-11-29 08:01 UTC, keçiddən sonrakı üçüncü yayım: deploy-pages arxivi yükləmədən 0,4 s sonra siyahıda tapmadı
+        («Found 0 artifact(s)»), yayım düşdü və sayt 10 dəqiqə əvvəlki yayımda qaldı. Arxiv siyahıda görünənədək gözlənilir,
+        yayım yenə də düşsə bir dəfə də cəhd olunur; ikinci cəhd də düşsə iş qırmızıdır."""
+        deploys = re.findall(r"(?m)^      - name: (Yayımla[^\n]*)\n((?:(?!      - ).*\n)*)", WF)
+        self.assertEqual([name for name, _ in deploys], ["Yayımla", "Yayımla (təkrar)"])
+        first, again = deploys[0][1], deploys[1][1]
+        self.assertIn("continue-on-error: true", first)
+        self.assertNotIn("continue-on-error", again, "ikinci cəhd də düşsə iş qırmızıdır")
+        cond = "if: steps.rejim.outputs.yayimla && steps.yayimla.outcome == 'failure'"
+        self.assertIn(cond, again)
+        self.assertEqual(WF.count(cond), 2, "gözləmə və təkrar cəhd; köhnə rejimdə heç biri işləmir")
+        self.assertEqual(len(set(re.findall(r"actions/deploy-pages@(\S+)", WF))), 1, "hər iki cəhd eyni bərkidilmiş action-dır")
+        self.assertIn("steps.yayimla.outputs.page_url || steps.tekrar.outputs.page_url", WF)
+        wait = step("Arxiv siyahıdadır")
+        self.assertIn("actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages", wait)
+        self.assertIn("|| break", wait, "siyahı oxunmasa gözləmirik: yayım gecikmir")
+        self.assertLess(WF.index("upload-pages-artifact@"), WF.index("- name: Arxiv siyahıdadır"))
+        self.assertLess(WF.index("- name: Arxiv siyahıdadır"), WF.index("- name: Yayımla\n"))
+
+    @unittest.skipUnless(shutil.which("bash"), "bash lazımdır")
+    def test_the_wait_for_the_archive_never_fails_and_stops_as_soon_as_it_is_listed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = pathlib.Path(tmp) / "gh"
+            fake.write_text('#!/bin/sh\nn=$(cat "$SAY" 2>/dev/null || echo 0); n=$((n + 1)); echo "$n" > "$SAY"\n'
+                            'case "$NECE" in xeta) exit 1 ;; gec) [ "$n" -ge 3 ] && echo 1 || echo 0 ;; *) echo 1 ;; esac\n', encoding="utf-8")
+            fake.chmod(0o755)
+            sleep = pathlib.Path(tmp) / "sleep"
+            sleep.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+            sleep.chmod(0o755)
+            for how, calls in (("derhal", 1), ("gec", 3), ("xeta", 1)):
+                count = pathlib.Path(tmp) / ("say-" + how)
+                env = {**os.environ, "PATH": tmp + os.pathsep + os.environ["PATH"], "NECE": how, "SAY": str(count),
+                       "GITHUB_REPOSITORY": "8ulduz/8ulduz", "GITHUB_RUN_ID": "1"}
+                run = subprocess.run(["bash", "-e", "-c", step("Arxiv siyahıdadır")], env=env, capture_output=True, text=True, timeout=60)
+                self.assertEqual(run.returncode, 0, how + ": " + run.stderr)
+                self.assertEqual(int(count.read_text()), calls, how)
 
     def test_the_watchdog_asks_the_right_side_for_a_new_deploy(self):
         self.assertIn('gh workflow run pages.yml --ref main', WATCHDOG)
