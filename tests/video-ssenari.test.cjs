@@ -212,42 +212,58 @@ test("video: footage mode — clips fill 9:16 with the top clear; the lower bloc
   // üst-üstədir (~81%), LF.fadeEnd-dən aşağı heç biri yoxdur — video açıqdır; tündləşən hissə kadrın üçdə birindən azdır.
   const fades = ev.filter(l => /\\blur24\\1c&H26140B&\\1a&HD4&/.test(l));
   const span = fades.map(l => { const y = +l.match(/\\pos\(0,(\d+)\)/)[1], h = +l.match(/l 1080 0 1080 (\d+)/)[1]; return [y, y + h]; });
-  const over = y => span.filter(([a, e]) => a <= y && y <= e).length, srcBottom = V.LF.lineY + V.LF.srcGap + 36;
+  const over = y => span.filter(([a, e]) => a <= y && y <= e).length;
   assert.ok(fades.length === V.LF.fadeLayers && fades[0].includes(`\\pos(0,${b.fadeTop})`), "keçid blokun üstündən başlayır");
-  assert.ok([b.headTop, b.capTop, V.LF.lineY, srcBottom].every(y => over(y) === V.LF.fadeLayers), "başlıq, altyazı və mənbə ən tünd yerdədir");
+  assert.ok([b.headTop, b.capTop, b.capBottom, b.lineY].every(y => over(y) === V.LF.fadeLayers), "başlıq, altyazı və xətt ən tünd yerdədir");
   assert.ok(over(b.logoY) >= V.LF.fadeLayers - 4 && over(b.fadeTop - 1) === 0, "loqonun arxası tünd, blokun üstü açıq");
-  assert.ok(Math.max(...span.map(s => s[1])) <= V.LF.fadeEnd && over(V.LF.fadeEnd + 1) === 0 && V.LF.fadeEnd <= 1750, "mənbə sətrindən aşağı video açıqdır (ən azı aşağı 170 px)");
+  // Xətdən aşağı keçid ən çox 170 px davam edir (Instagram-ın öz yazısı onun üstündədir, sonra video açıqdır).
+  assert.ok(Math.max(...span.map(s => s[1])) <= V.LF.fadeEnd && over(V.LF.fadeEnd + 1) === 0 && V.LF.fadeEnd <= b.lineY + 170, "xətdən 170 px aşağıdan video açıqdır");
   // 2026-11-29: başlıq 2 dəfə böyüyəndə blok yuxarı qalxır — tündləşən hissə ~41%; yenə yarıdan azdır («ekranın yarısı» şikayəti, 2026-11-26).
   assert.ok((V.LF.fadeEnd - b.fadeTop) / 1920 < 0.45, `tündləşən hissə ${Math.round((V.LF.fadeEnd - b.fadeTop) / 19.2)}% (əvvəl 55%, 2026-11-26-dan 33%)`);
   // Altyazı blokda ən çox 2 sətirdir (CAPF): 3-cü sətir künc xəttinin üstünə düşməsin (sınaq videosunda düşmüşdü).
   const long = V.prepare({ ...fixture, text: "Dələduzluq etməkdə təqsirləndirilən hüquqşünas Namizəd Səfərovun cinayət işi üzrə məhkəmə prosesi yekunlaşıb. Bakı Ağır Cinayətlər Məhkəməsində keçirilən prosesdə hökm oxunub." }, { cats, footage: true });
   assert.ok(long.chunks.length >= 3 && long.chunks.every(c => V.wrap(c, V.CAPF.size, "medium", V.CAPF.w).length <= V.CAPF.lines), "altyazı 2 sətrə bölünür");
   assert.ok(V.ass(long, V.timeline(long, null)).split("\n").filter(l => /^Dialogue: 4,/.test(l)).every(l => (l.match(/\\N/g) || []).length <= 1));
-  // Blokun sırası yuxarıdan: loqo (ffmpeg) → başlıq → altyazı → künc xəttinin üfüqi hissəsi → tarix və mənbə; hamısı y 1635-ə qədər.
-  // Blok Instagram-ın yazısının (y ≈ 1650) düz üstündə bitir, lentin 4:5 kəsiyinə (y 1635) sığır (sahib, 2026-11-26: Baku WS kimi aşağıda).
-  assert.ok(b.logoY + V.LF.logoH < b.headTop && b.headBottom < b.capTop && b.capTop + 2 * V.CAPF.size * 1.17 <= V.LF.lineY && V.LF.lineY + V.LF.srcGap + 36 <= 1635 && V.LF.lineY + V.LF.srcGap + 36 >= 1580);
+  // Blokun sırası yuxarıdan: loqo (ffmpeg) → başlıq → altyazı → künc xəttinin üfüqi hissəsi. Sahib, 2026-11-29 (Instagram ekran şəkli):
+  // «işarələdiyim hissələrdən istifadə edib aşağı çəkə bilərikmi yazıları?» — xətt 1560 → 1645, Instagram-ın yazısına (1697) ≥ 40 px qalır;
+  // mətn lentin 4:5 kəsiyində (≤ 1635). Platforma maskaları ilə tam yoxlama: tests/video-duzum.test.cjs.
+  assert.ok(b.logoY + V.LF.logoH < b.headTop && b.headBottom < b.capTop && b.capBottom <= b.lineY - V.LF.capGap + 1);
+  assert.ok(b.lineY >= 1640 && b.lineY + V.LF.thick <= V.PLATFORMA.instagram.alt - 40 && b.capBottom <= V.PLATFORMA.lent45.alt, JSON.stringify(b));
   // Ölçülər (sahib, 2026-11-26: başlıq ≤ 56; 2026-11-29: «əsas qısa yazının şrifti indikindən 2 dəfə böyük olsun» — 112/104/96, ehtiyat 88–72),
   // altyazı 42, loqo 44; mətn və xətt düymə sütununa (x ≈ 950-dən) dəymir; blok kadrın ≤ 33%-i (3 sətir 96-lıq başlıqla).
   assert.deepEqual(V.LF.sizes, [112, 104, 96]);
   assert.ok(p.head.size <= 112 && V.CAPF.size === 42 && V.LF.logoH === 44 && V.LF.right <= 900 && V.CAPF.w === V.FOOT_W && V.LF.textX + V.FOOT_W === V.LF.right);
-  assert.ok((V.LF.lineY + V.LF.srcGap + 36 - b.logoY) / 1920 <= 0.33, `blok ${Math.round((V.LF.lineY + V.LF.srcGap + 36 - b.logoY) / 19.2)}% (2026-11-26: 21%, başlıq 2 dəfə böyüyəndən sonra ≤ 33%)`);
+  assert.ok((b.lineY + V.LF.thick - b.logoY) / 1920 <= 0.33, `blok ${Math.round((b.lineY + V.LF.thick - b.logoY) / 19.2)}% (2026-11-26: 21%, başlıq 2 dəfə böyüyəndən sonra ≤ 33%)`);
   const longHead = V.prepare({ ...fixture, title: "Bakıda sosial şəbəkələrdə avtomobillərin sərfəli şərtlərlə satışı adı ilə vətəndaşları aldadan şəxs polis tərəfindən saxlanılıb" }, { cats, footage: true });
   assert.ok(longHead.head.lines.length <= 3 && longHead.head.lines.every(l => V.textWidth(l, longHead.head.size, "black") <= V.FOOT_W) && !longHead.head.lines.at(-1).endsWith("…"), "uzun başlıq 3 sətrə qədər kiçilir, kəsilmir");
   // Qısa başlıq (ssenarinin «qisa»-sı, 2026-11-29): tam başlıq iri ölçüyə sığmırsa ekranda o, iri ölçüdə; söz ortasından kəsilmir.
   const qisa = V.prepare({ ...fixture, title: longHead.title, qisa: "Avtomobil satışı adı ilə dələduzluq" }, { cats, footage: true });
   assert.ok(qisa.head.size >= 96 && qisa.head.lines.join(" ") === "Avtomobil satışı adı ilə dələduzluq", JSON.stringify(qisa.head));
   assert.ok(V.prepare({ ...fixture, title: "Gəncədə avtobus aşıb", qisa: "Başqa" }, { cats, footage: true }).head.lines.join(" ") === "Gəncədə avtobus aşıb", "tam başlıq sığırsa o qalır");
-  const head = ev.find(l => style(l) === "Head");
-  assert.ok(head.includes(`\\move(100,${b.headTop + 20},100,${b.headTop}`) && /\\shad2/.test(head), "başlıq blokda, kölgəli");
+  // Başlıq sətirləri ayrıca, sıx addımla (HEAD_LH; libass-ın 1,17-si iri ölçüdə sətirlər arasında boşluq qoyurdu — sahibin işarələdiyi yer).
+  const heads = ev.filter(l => style(l) === "Head"), step = Math.round(p.head.size * V.HEAD_LH);
+  assert.equal(heads.length, p.head.lines.length);
+  heads.forEach((h, i) => assert.ok(h.includes(`\\move(100,${b.headTop + i * step + 20},100,${b.headTop + i * step}`) && /\\shad2/.test(h) && !h.includes("\\N"), `başlıq sətri ${i}`));
+  assert.ok(V.HEAD_LH < 1.1);
   assert.ok(ev.filter(l => /^Dialogue: 4,/.test(l)).every(l => l.includes(`\\pos(100,${b.capTop})`)), "altyazılar başlığın altında");
   assert.ok(!/BorderStyle|,3,16,0,7/.test(V.ass(p, t).split("\n").find(l => l.startsWith("Style: Cap,"))), "altyazı qutusuz");
   const chip = ev.find(l => style(l) === "Chip"), az = ev.find(l => /\}\.az$/.test(l) && sec(start(l)) < t.outro[0] - 0.01);
   assert.ok(/\\an4\\pos\(\d+,\d+\)/.test(chip) && +chip.match(/\\pos\((\d+),(\d+)/)[2] === b.logoY + V.LF.logoH / 2, "bölmə nişanı loqonun yanında");
   assert.ok(az && +az.match(/\\pos\(\d+,(\d+)/)[1] === b.logoY + V.LF.logoH + 3, "«.az» loqonun yanında");
-  const src = ev.find(l => style(l) === "Small");
-  assert.ok(src.includes(`\\pos(100,${V.LF.lineY + V.LF.srcGap})`) && src.includes("22 noyabr") && /Görüntü: Pexels$/.test(src), "tarix və mənbə xəttin altında");
+  // Mənbə sətri (sahib, 2026-11-29: «mənbə sətri lazımdırmı? bizdən başqa heç bir hesabda olmur» … «heç harda saxlama»): kadrda yoxdur,
+  // amma p.source video.json üçün qalır. VIDEO_MENBE=1 (və ya menbe: true) qaytarır: xətt yuxarı qalxır, sətir 4:5 kəsiyində.
+  assert.ok(!ev.some(l => style(l) === "Small") && !ev.some(l => /Mənbə:|Görüntü:/.test(l)), "kadrda mənbə və tarix sətri yoxdur");
+  const pm = V.prepare(fixture, { cats, footage: true, menbe: true }), bm = V.blok(pm);
+  const src = V.ass(pm, V.timeline(pm, null)).split("\n").find(l => l.startsWith("Dialogue:") && style(l) === "Small");
+  // Sətir düymə sütununa girməsin (sahibin ekran şəkli: «Görüntü: Bizim.Media» ekrandan çıxırdı): sığmırsa əvvəl tarix düşür, sonra mənbə
+  // adları birə enir; görüntünün müəllifi qalır.
+  const srcText = src.split("}").pop();
+  assert.ok(src.includes(`\\pos(100,${bm.lineY + V.LF.srcGap})`) && /^Mənbə: Day\.Az, Azpolitika\.info və daha 11 sayt · Görüntü: Pexels$/.test(srcText) && V.textWidth(srcText, 30, "medium") <= V.FOOT_W, srcText);
+  assert.ok(pm.menbeSetir[0].startsWith("22 noyabr"), "tarix sığanda qalır");
+  assert.ok(bm.lineY < b.lineY && bm.lineY + V.LF.srcGap + 36 <= V.PLATFORMA.lent45.alt);
+  assert.equal(V.prepare(fixture, { cats, footage: true }).menbe, false, "standart: söndürülüb");
   // Künc xətti: zəif iz + dolan gediş (şaquli hissə başdan dolu, üfüqi hissə sonluğa qədər sağa dolur).
-  const lines = ev.filter(l => l.includes(`m ${V.LF.lineX} ${b.lineTop} l ${V.LF.lineX} ${V.LF.lineY - V.LF.corner} b `));
+  const lines = ev.filter(l => l.includes(`m ${V.LF.lineX} ${b.lineTop} l ${V.LF.lineX} ${b.lineY - V.LF.corner} b `));
   assert.equal(lines.length, 2);
   assert.ok(/\\1a&HA0&/.test(lines[0]) && /\\clip\(0,0,106,1920\)\\t\(0,\d+,\\clip\(0,0,880,1920\)\)/.test(lines[1]), "gediş xətti dolur (mətnin sağ kənarına qədər)");
   // Rəqəm və dırnaq narıncı (Baku WS-in vurğusu, bizim rəngimizlə).
@@ -566,9 +582,15 @@ test("sosial-video: the chosen story gets the Gemini script and Pexels clips in 
   assert.deepEqual(x.klipler, ["klip-1.mp4"]);
   assert.ok(fs.existsSync(path.join(dir, "klip-1.mp4")));
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8")).klipler, ["klip-1.mp4"]);
-  assert.match(SV.fbText(x), /Görüntü: Pexels/);
-  assert.match(SV.igText(x), /Görüntü: Pexels/);
-  assert.doesNotMatch(SV.fbText({ ...x, goruntu: [] }), /Pexels/);
+  // Sahib, 2026-11-29 («heç harda saxlama»): standartda kredit yoxdur; VIDEO_MENBE=1 olanda Pexels krediti qayıdır.
+  assert.doesNotMatch(SV.fbText(x), /Görüntü|Pexels/);
+  assert.doesNotMatch(SV.igText(x), /Görüntü|Pexels/);
+  const menbeIle = fn => { const o = process.env.VIDEO_MENBE; process.env.VIDEO_MENBE = "1"; try { return fn(); } finally { if (o === undefined) delete process.env.VIDEO_MENBE; else process.env.VIDEO_MENBE = o; } };
+  menbeIle(() => {
+    assert.match(SV.fbText(x), /Görüntü: Pexels/);
+    assert.match(SV.igText(x), /Görüntü: Pexels/);
+    assert.doesNotMatch(SV.fbText({ ...x, goruntu: [] }), /Pexels/);
+  });
   fs.rmSync(dir, { recursive: true, force: true });
 });
 

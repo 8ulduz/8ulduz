@@ -168,6 +168,24 @@ function kesmeYeri(c, sil, W, Hh) {
   }
   return (best + W / 2) / sw;
 }
+// Böyüdüb kəsmə (koordinator, 2026-11-29, avtobus klipi: zolaq üçün tünd panel blokun altında ~270 px boş sahə qoyurdu): blokun zonasına
+// düşən zolaq kadrın aşağısındadırsa klip ən çox ZUM_MAX dəfə böyüdülür və yuxarıdan tutulur ki, zolağın üst kənarı kadrın altından
+// çıxsın — panel lazım olmur, görüntü bütün kadrı tutur (bizim adi görünüş). Daha çox lazımdırsa (zolaq ortadadır, kəsim kadrın yarısını
+// aparardı) panel qalır. Qaytarır: yeni xəritə { sx, sy, ox, oy, z } (xerite kimi) və ya null.
+const ZUM_MAX = 1.35;
+function zum(sil, m, W, Hh, blokUst, max = ZUM_MAX) {
+  let top = Infinity;
+  for (const b of sil || []) {
+    const q = cixisQutu(b, m, W, Hh);
+    if (q && q.y1 > blokUst - 10) top = Math.min(top, b.y0 * m.sy - 12);   // zolağın üstü (böyüdülmüş klipdə, kəsimdən əvvəl), 12 px ehtiyat
+  }
+  if (!Number.isFinite(top) || top <= 0) return null;
+  const z = Hh / top;
+  if (z <= 1 || z > max) return null;
+  const sx = Math.round(m.sx * z / 2) * 2, sy = Math.round(m.sy * z / 2) * 2;
+  const ox = Math.max(0, Math.min(sx - W, Math.round((m.ox + W / 2) * z - W / 2)));
+  return { sx, sy, ox, oy: 0, z: Math.round(z * 100) / 100 };
+}
 // Filtr hissəsi (crop-dan sonra): blokun zonasına (blokUst-dən aşağı) düşən zolaq üçün qeyri-şəffaf fon blokUst-dən kadrın sonuna qədər;
 // qalan kiçik qutular delogo ilə (kadrın kənarından 1 px içəri). rengHex: blokun fon rəngi.
 function filtr(sil, m, W, Hh, blokUst, rengHex) {
@@ -222,5 +240,5 @@ async function main() {
   process.exitCode = 1;
 }
 
-module.exports = { H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, filtr, yoxla, PROMPT, YOXLA_PROMPT };
+module.exports = { H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, filtr, yoxla, PROMPT, YOXLA_PROMPT };
 if (require.main === module) main().catch(e => { console.error(`video-ortuk: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });

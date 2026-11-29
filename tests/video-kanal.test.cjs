@@ -388,8 +388,11 @@ test("kanal: the montage takes the entry under the site's own address; YouTube a
     assert.match(U.policyReason(meta, yuk), /mənbə qaydası \(Modern\.az\)/);
     assert.match(U.foreignReason({ ...meta, sourceUrl: "https://www.instagram.com/reel/R1801/", source: "Baku.ws" }, nisanli), /sosial şəbəkədəndir/);
   }
-  // Post mətnində «Görüntü: …» montajın krediti ilə.
-  assert.match(SV.fbText({ ...x, link: "https://8ulduz.az/", goruntu: [{ p: "Mənbə" }], goruntuMenbe: "Baku.ws (Instagram), @foto_by_gunew" }), /Görüntü: Baku\.ws \(Instagram\), @foto_by_gunew/);
+  // Post mətnində mənbə sətri yoxdur (sahib, 2026-11-29: «heç harda saxlama»); VIDEO_MENBE=1 olanda «Görüntü: …» montajın krediti ilə.
+  const kx = { ...x, link: "https://8ulduz.az/", goruntu: [{ p: "Mənbə" }], goruntuMenbe: "Baku.ws (Instagram), @foto_by_gunew" };
+  assert.doesNotMatch(SV.fbText(kx), /Görüntü|foto_by_gunew/);
+  const menbeIle = fn => { const o = process.env.VIDEO_MENBE; process.env.VIDEO_MENBE = "1"; try { return fn(); } finally { if (o === undefined) delete process.env.VIDEO_MENBE; else process.env.VIDEO_MENBE = o; } };
+  assert.match(menbeIle(() => SV.fbText(kx)), /Görüntü: Baku\.ws \(Instagram\), @foto_by_gunew/);
 });
 
 test("kanal: the frame check stops a video with another outlet's big title block or overlay, or blood; a small corner logo passes; unchecked means not posted", async () => {

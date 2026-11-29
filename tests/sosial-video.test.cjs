@@ -124,20 +124,35 @@ test("video: «8ulduz.az» is burned in at the top from the first to the last fr
   const sec = s => { const [h, m, x] = s.split(":"); return +h * 3600 + +m * 60 + +x; };
   assert.ok(hint && Math.abs(sec(span(hint)[0]) - t.outro[0]) < 0.011 && end(hint) === D && /\\pos\(540,900\).*\\1c&H0AA3F5&/.test(hint), "ipucu sonluqda, ortada, narıncı");
   assert.equal(hint.split("}").pop().replace(/\\N/g, " "), "Abunə olmaq üçün adımızın yanındakı düyməni basın");
-  // Vəd (sahib, 2026-11-29): «Dünyanın 8 tərəfindən xəbərlər», 8-dən sonra boşluq və öz çəkdiyimiz kompas (halqa, ulduz, narıncı şimal).
-  // Mətn iki parçadır: «Dünyanın 8» sağ kənarı kompasdan solda, «tərəfindən xəbərlər» sol kənarı kompasdan sağda (halqa «8»-ə dəymir).
+  // Vəd (sahib, 2026-11-29): «Dünyanın 8 tərəfindən xəbərlər», 8-dən sonra öz çəkdiyimiz kompas gülü — «kompas işarəsində 4 əsas
+  // 4 əlavə 8 istiqamət olmalıdır»; nişan mətnin ~1,6–2 qatı, vəd sətri bir pillə böyük (72). Mətn iki parçadır: «Dünyanın 8» sağ kənarı
+  // kompasdan solda, «tərəfindən xəbərlər» sol kənarı kompasdan sağda.
   const ved = ev.find(l => l.endsWith("}Dünyanın 8")), ved2 = ev.find(l => l.endsWith("}tərəfindən xəbərlər"));
   assert.ok(ved && ved2 && span(ved)[0] === span(hint)[0] && span(ved2)[0] === span(hint)[0], "ipucunun üstündə növün vədi");
   const vx = l => { const m = l.match(/\\an([46])\\pos\((\d+),(\d+)\)/); return m && { an: +m[1], x: +m[2], y: +m[3] }; };
   const [v1, v2] = [vx(ved), vx(ved2)];
   assert.ok(v1.an === 6 && v2.an === 4 && v1.y === 730 && v2.y === 730, "«…8» sağa, qalanı sola yapışıq, eyni sətirdə");
-  const komp = ev.filter(l => /\\an7\\pos\(\d+,\d+\)\\fad\(300,0\)\\bord\d\\shad0.*\\p1\}m /.test(l) && span(l)[0] === span(hint)[0]);
-  assert.equal(komp.length, 3, "kompas: halqa, ulduz, şimal ucu");
-  assert.ok(komp.some(l => /\\1c&H0AA3F5&/.test(l)), "şimal ucu narıncı");
-  const kx = +komp[1].match(/\\pos\((\d+),/)[1] + 20, halqa = +komp[0].match(/\\pos\((\d+),/)[1];
-  assert.ok(kx > 540 - 400 && kx < 540, `kompas «8»-dən sonra, ortadan solda: ${kx}`);
-  // Halqa (r 26, kənar 3) ilə mətn arasında hər tərəfdən ≥ 15 piksel boşluq.
-  assert.ok(halqa - 3 - v1.x >= 15 && v2.x - (halqa + 52 + 3) >= 15, `boşluq: ${halqa - 3 - v1.x} / ${v2.x - halqa - 55}`);
+  assert.ok([ved, ved2].every(l => l.includes("\\fs72")) && V.KOMPAS.olcu === 72, "vəd sətri 72 (əvvəl 60)");
+  // Kompas gülü: 8 şüa — 4 əsas (0°, 90°, 180°, 270°, uzun) və 4 ara (45°, 135°, 225°, 315°, qısa); hər şüa iki üçbucaq.
+  const komp = ev.filter(l => /\\an7\\pos\(0,0\)\\fad\(300,0\)\\bord0\\shad0\\1c&H[0-9A-F]{6}&\\p1\}m /.test(l) && span(l)[0] === span(hint)[0]);
+  const ucbucaq = komp.flatMap(l => l.split("}")[1].split("{")[0].match(/m [\d.]+ [\d.]+ l [\d.]+ [\d.]+ [\d.]+ [\d.]+/g) || []);
+  assert.equal(ucbucaq.length, 16, "8 şüa × 2 yarı");
+  const cx = (v1.x + v2.x) / 2, gul = V.kompasGulu(cx, 730);
+  const esas = gul.filter(r => r.esas), ara = gul.filter(r => !r.esas);
+  assert.deepEqual(esas.map(r => r.bucaq).sort((x, y) => x - y), [0, 90, 180, 270], "4 əsas istiqamət");
+  assert.deepEqual(ara.map(r => r.bucaq).sort((x, y) => x - y), [45, 135, 225, 315], "4 ara istiqamət");
+  assert.ok(esas.every(r => r.uzun === V.KOMPAS.uzun) && ara.every(r => r.uzun === V.KOMPAS.qisa) && V.KOMPAS.qisa < V.KOMPAS.uzun * 0.7, "əsas şüalar uzun, ara şüalar qısa");
+  for (const r of gul) for (const y of r.yarilar) assert.ok(ucbucaq.includes(y), `şüa ${r.bucaq}° kadrdadır`);
+  // Şimal ucu narıncı (həm açıq, həm kölgəli yarı), qalan əsas şüalar ağ, ara şüalar boz-mavi.
+  const sim = gul.find(r => r.bucaq === 0);
+  assert.ok(komp.some(l => /\\1c&H0AA3F5&/.test(l) && l.includes(sim.yarilar[0])), "şimal ucu narıncı");
+  assert.ok(sim.tip[1] < 730 - 50 && Math.abs(sim.tip[0] - cx) < 1, "şimal yuxarıdadır");
+  // Ölçü: diametr 2 × 60 = 120 px — vəd şriftinin (72) ~1,7 qatı; hər tərəfdən mətnə ≥ 15 px boşluq; «8»-dən sonra, ortadan solda.
+  assert.ok(2 * V.KOMPAS.uzun >= 1.6 * V.KOMPAS.olcu && 2 * V.KOMPAS.uzun <= 2 * V.KOMPAS.olcu);
+  assert.ok(cx - V.KOMPAS.uzun - v1.x >= 15 && v2.x - (cx + V.KOMPAS.uzun) >= 15, `boşluq: ${cx - V.KOMPAS.uzun - v1.x} / ${v2.x - cx - V.KOMPAS.uzun}`);
+  assert.ok(cx > 540 - 400 && cx < 540, `kompas «8»-dən sonra, ortadan solda: ${cx}`);
+  // Sətir kadrın yan kəsilməsindən (hündür telefonda ~44 px) içəridədir.
+  assert.ok(v1.x - V.textWidth("Dünyanın 8", 72, "medium") >= 44 + 20 && v2.x + V.textWidth("tərəfindən xəbərlər", 72, "medium") <= 1080 - 44 - 20);
   assert.ok(!/OutroBig/.test(a), "köhnə sonluq üslubu qalmayıb");
   // ffmpeg: loqo şəkli bütün video boyu (enable/zaman şərti yoxdur), zolağın içində.
   const args = V.ffmpegArgs({ tl: t, assFile: "video.ass", logo: "assets/logo.png", voiceFile: null, out: "o.mp4" });

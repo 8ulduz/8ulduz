@@ -183,11 +183,11 @@ function bodyText(a) {
 }
 
 const sourceNames = a => [...new Set([a.source, ...(Array.isArray(a.alts) ? a.alts.map(x => x?.source) : [])].map(clean).filter(Boolean))];
-function sourceLine(a) {
+function sourceLine(a, max = 2) {
   const names = sourceNames(a), v = dil().video;
   if (!names.length) return "";
-  if (names.length <= 2) return fmt(v.menbe, { adlar: names.join(", ") });
-  return fmt(v.menbe_cox, { adlar: names.slice(0, 2).join(", "), n: names.length - 2 });
+  if (names.length <= max) return fmt(v.menbe, { adlar: names.join(", ") });
+  return fmt(v.menbe_cox, { adlar: names.slice(0, max).join(", "), n: names.length - max });
 }
 // Bakı vaxtı (UTC+4, yay vaxtı yoxdur).
 function bakuTime(iso) {
@@ -209,12 +209,16 @@ function prepare(a, opt = {}) {
   // Bölmənin adı: profildə video.bolmeler doludursa ondan (saytın bölmə adları azərbaycancadır), boşdursa (az) saytın öz adı.
   const D = dil(), own = Object.keys(D.video.bolmeler).length ? D.video.bolmeler[a.category] : a.bolme || opt.cats?.find(c => c.slug === a.category)?.label;
   const label = tur === "maraqli" ? D.video.maraqli : clean(own || D.video.xeber).toLocaleUpperCase(D.locale);
-  const source = [sourceLine(a), footage ? fmt(D.video.goruntu, { menbe: clean(a.goruntuMenbe) || "Pexels" }) : ""].filter(Boolean).join(" · ");
+  const gor = footage ? fmt(D.video.goruntu, { menbe: clean(a.goruntuMenbe) || "Pexels" }) : "", source = [sourceLine(a), gor].filter(Boolean).join(" · ");
+  // VIDEO_MENBE=1 olanda kadrdakı sətrin variantları (uzundan qısaya): sətir düymə sütununa girməsin deyə ilk sığan götürülür —
+  // əvvəl tarix düşür, sonra mənbə adları birə enir («və daha N sayt»); görüntünün müəllifi həmişə qalır.
+  const menbeSetir = [[bakuTime(a.publishedAt), sourceLine(a), gor], [sourceLine(a), gor], [sourceLine(a, 1), gor], [gor || sourceLine(a, 1)]]
+    .map(v => v.filter(Boolean).join(" · ")).filter(Boolean);
   // davam[i]: say[i] əvvəlki hissənin cümləsinin davamıdır — video_ses.py onları bir mətn kimi səsləndirir (sahib, 2026-11-25:
   // «sətirdən sətrə keçəndə mənasız pauza verir»). Cümləni altyazı özü bölür, ona görə burada dəqiq bilinir; mətndən təxmin
   // («Xudat | Məmmədovun», «azalaraq | 3 565,2 dollar» böyük hərflə, rəqəmlə başlayır) dörddə birini buraxırdı.
   // say: səsə gedən hissələr — altyazılar və sonluq (abunə çağırışı); başlıq yoxdur (quietHead).
-  return { id: a.id, title, head, chunks, label, when: bakuTime(a.publishedAt), source, footage, quietHead: true, tur,
+  return { id: a.id, title, head, chunks, label, when: bakuTime(a.publishedAt), source, menbeSetir, menbe: opt.menbe ?? menbeAcik(), footage, quietHead: true, tur,
     say: [...chunks, abune(tur).say], davam: [...sentences.flatMap(s => s.map((_, j) => j > 0)), false] };
 }
 
@@ -287,8 +291,23 @@ const subText = () => dil().video.abune_ipucu;
 // vektor — ağ halqa, ağ dördbucaqlı ulduz, narıncı şimal ucu; kənar şəkil yoxdur. Vəddə «8» varsa ondan sonra kompas.
 // Mətn iki parçadır: «…8» sağ kənarı (\an6) kompasdan solda, qalanı sol kənarı (\an4) kompasdan sağda — boşluq piksel ilə dəqiqdir,
 // hərf eninin təxmini yalnız sətrin ortalanmasına təsir edir (PR #453 ilk kadrında bir sətir + \h ilə halqa «8»-ə dəyirdi).
-const KOMPAS = { r: 26, s: 40, bosluq: 100 };
-function kompasli(ved, size = 60, weight = "medium") {
+// Kompas gülü (sahib, 2026-11-29: «kompas işarəsində 4 əsas 4 əlavə 8 istiqamət olmalıdır»; nişan mətnin ~1,6–2 qatı, dolu rəngli):
+// 4 əsas uzun şüa (ağ, şimal narıncı) və 4 ara qısa şüa (boz-mavi). Hər şüa iki üçbucaqdır (açıq və kölgəli yarı), ortada tünd nöqtə.
+// Diametr 120 px — vəd sətrinin (72) ~1,7 qatı; vəd sətri də bir pillə böyükdür (60 → 72).
+const KOMPAS = { uzun: 60, qisa: 36, enUzun: 13, enQisa: 9, kenar: 22, olcu: 72,
+  reng: { esas: ["FFFFFF", "B9C3D0"], simal: [COLOR.orange, "B86F00"], ara: ["AEB9C8", "6F7C8F"] } };
+KOMPAS.bosluq = 2 * (KOMPAS.uzun + KOMPAS.kenar);
+// Şüalar: əvvəl ara (altda), sonra əsas; hər şüanın ucu, eni və iki yarısı (ASS çəkiliş əmri, mütləq koordinatla).
+function kompasGulu(cx, cy) {
+  const f = v => Math.round(v * 10) / 10;
+  return [45, 135, 225, 315, 0, 90, 180, 270].map(bucaq => {
+    const esas = bucaq % 90 === 0, L = esas ? KOMPAS.uzun : KOMPAS.qisa, w = esas ? KOMPAS.enUzun : KOMPAS.enQisa, t = bucaq * Math.PI / 180;
+    const tip = [f(cx + L * Math.sin(t)), f(cy - L * Math.cos(t))];
+    const p = [f(cx + w * Math.cos(t)), f(cy + w * Math.sin(t))], q = [f(cx - w * Math.cos(t)), f(cy - w * Math.sin(t))];
+    return { bucaq, esas, uzun: L, tip, yarilar: [`m ${cx} ${cy} l ${tip.join(" ")} ${p.join(" ")}`, `m ${cx} ${cy} l ${tip.join(" ")} ${q.join(" ")}`] };
+  });
+}
+function kompasli(ved, size = KOMPAS.olcu, weight = "medium") {
   const m = /(?<![\p{L}\p{N}])8(?= )/u.exec(ved);
   if (!m) return null;
   const pre = ved.slice(0, m.index + 1), post = ved.slice(m.index + 1).trim(), gap = KOMPAS.bosluq;
@@ -297,20 +316,19 @@ function kompasli(ved, size = 60, weight = "medium") {
   return { pre: assText(pre), post: assText(post), cx, sol: cx - gap / 2, sag: cx + gap / 2 };
 }
 function kompas(dlg, out, D, cx, cy) {
-  const { r, s } = KOMPAS, h = s / 2, k = s * 0.0875;   // k: ulduzun belinin yarısı
-  const star = `m ${h} 0 l ${h + k} ${h - k} ${s} ${h} ${h + k} ${h + k} ${h} ${s} ${h - k} ${h + k} 0 ${h} ${h - k} ${h - k}`;
-  const north = `m ${h} 0 l ${h + k} ${h - k} ${h} ${h} ${h - k} ${h - k}`;
-  dlg(3, out, D, "Outro", `{\\an7\\pos(${cx - r},${cy - r})\\fad(300,0)\\bord3\\shad0\\3c${assColor(COLOR.white)}\\1a&HFF&\\p1}${circle(r)}{\\p0}`);
-  dlg(3, out, D, "Outro", `{\\an7\\pos(${cx - h},${cy - h})\\fad(300,0)\\bord0\\shad0\\1c${assColor(COLOR.white)}\\p1}${star}{\\p0}`);
-  dlg(3, out, D, "Outro", `{\\an7\\pos(${cx - h},${cy - h})\\fad(300,0)\\bord0\\shad0\\1c${assColor(COLOR.orange)}\\p1}${north}{\\p0}`);
+  const g = kompasGulu(cx, cy), R = KOMPAS.reng;
+  const qrup = [[g.filter(r => !r.esas), R.ara], [g.filter(r => r.esas && r.bucaq !== 0), R.esas], [g.filter(r => r.bucaq === 0), R.simal]];
+  for (const [rays, cols] of qrup) cols.forEach((c, i) => dlg(3, out, D, "Outro",
+    `{\\an7\\pos(0,0)\\fad(300,0)\\bord0\\shad0\\1c${assColor(c)}\\p1}${rays.map(r => r.yarilar[i]).join(" ")}{\\p0}`));
+  dlg(3, out, D, "Outro", `{\\an7\\pos(${cx - 5},${cy - 5})\\fad(300,0)\\bord0\\shad0\\1c${assColor(COLOR.bg)}\\p1}${circle(5)}{\\p0}`);
 }
 function subOutro(dlg, out, D, y, tur, alt) {
-  const kv = kompasli(abune(tur).ved);
-  if (!kv) dlg(3, out, D, "Outro", `{\\pos(540,${y - 170})\\fad(300,0)\\1c${assColor(COLOR.white)}}${assText(abune(tur).ved)}`);
+  const kv = kompasli(abune(tur).ved), fs = `\\fs${KOMPAS.olcu}`;
+  if (!kv) dlg(3, out, D, "Outro", `{\\pos(540,${y - 170})\\fad(300,0)${fs}\\1c${assColor(COLOR.white)}}${assText(abune(tur).ved)}`);
   else {
-    dlg(3, out, D, "Outro", `{\\an6\\pos(${kv.sol},${y - 170})\\fad(300,0)\\1c${assColor(COLOR.white)}}${kv.pre}`);
+    dlg(3, out, D, "Outro", `{\\an6\\pos(${kv.sol},${y - 170})\\fad(300,0)${fs}\\1c${assColor(COLOR.white)}}${kv.pre}`);
     kompas(dlg, out, D, kv.cx, y - 170);
-    dlg(3, out, D, "Outro", `{\\an4\\pos(${kv.sag},${y - 170})\\fad(300,0)\\1c${assColor(COLOR.white)}}${kv.post}`);
+    dlg(3, out, D, "Outro", `{\\an4\\pos(${kv.sag},${y - 170})\\fad(300,0)${fs}\\1c${assColor(COLOR.white)}}${kv.post}`);
   }
   dlg(3, out, D, "Outro", `{\\pos(540,${y})\\fad(300,0)\\fs50\\1c${assColor(COLOR.orange)}}${wrap(subText(), 50, "medium", TEXT_W).map(assText).join("\\N")}`);
   dlg(3, out, D, "Outro", `{\\pos(540,${y + 170})\\fad(300,0)\\fs48}${alt}`);
@@ -332,20 +350,39 @@ function subOutro(dlg, out, D, y, tur, alt) {
 // sətir 48-lə), altyazı 46 → 42, aralar kiçik, mətn x ≤ 880 (düymələrə dəymir); keçid yalnız blokun arxasındadır (fadeEnd-ə qədər).
 // Başlıq 2 dəfə böyük (sahib, 2026-11-29: «digər hesablardakı kimi əsas qısa yazının şrifti indikindən 2 dəfə böyük olsun»): 56/52/48 → 112/104/96,
 // 3 sətrə qədər; sığmırsa qısa başlıq (ssenarinin «qisa»-sı), o da yoxdursa ölçü 88-dən 48-ə qədər enir — «…» olmasın.
-const LF = { lineY: 1560, lineX: 60, textX: 100, right: 880, thick: 6, corner: 40, logoH: 44, logoGap: 16, headGap: 14, capGap: 14, srcGap: 18,
-  sizes: [112, 104, 96], ehtiyatSizes: [88, 80, 72, 64, 56, 48], headMaxH: 3 * 96, fade: 120, fadeLayers: 9, fadeEnd: 1730, fadeOut: 14, fadeAlpha: "&HD4&",
+// Blok aşağı (sahib, 2026-11-29, Instagram-da «Şamaxı» videosunun ekran şəkli ilə: «işarələdiyim hissələrdən istifadə edib aşağı çəkə
+// bilərikmi yazıları?») və mənbə sətri yoxdur («heç harda saxlama»; VIDEO_MENBE=1 qaytarır). Ölçü (həmin şəkil, 610×1356, miqyas 0,615):
+// Instagram-ın hesab sətri kadrda y ≈ 1697-dən, düymə sütunu x ≈ 925-dən (y ≈ 1155-dən aşağı), hündür telefonda yanlardan ~44 px kəsilir.
+// Lentin 4:5 kəsiyi y 1635-də bitir: altyazı ondan yuxarıda qalır (PLATFORMA.lent45), xətt 1645-də (Instagram-a ~50 px). Xətt 1560 → 1645,
+// aralar sıxdır (başlıq sətirləri HEAD_LH ilə, ayrı-ayrı yazılır). Ölçülər və maskalar: PLATFORMA (testdə kadrın hər mətni yoxlanır).
+const LF = { lineY: 1645, lineX: 60, textX: 100, right: 880, thick: 6, corner: 40, logoH: 44, logoGap: 12, headGap: 10, capGap: 10, srcGap: 18,
+  sizes: [112, 104, 96], ehtiyatSizes: [88, 80, 72, 64, 56, 48], headMaxH: 3 * 96, fade: 120, fadeLayers: 9, fadeEnd: 1815, fadeOut: 14, fadeAlpha: "&HD4&",
   // Sonluqda loqo ortada, böyük (blokdakı loqo onunla birlikdə söner): «8ULDUZ.az», altında qısa narıncı xətt.
   outroLogoY: 470, outroLogoH: 100, outroAz: 88 };
 const FOOT_W = LF.right - LF.textX;   // blokda mətnin eni (780 = CAPF.w)
 const LH = 1.17;                       // Roboto: sətrin hündürlüyü ≈ 1,17 × ölçü (libass)
 // Blokun yerləri (başlığın sətir sayına görə): altyazıya həmişə 2 sətirlik yer var — başlıq və loqo videonun ortasında yerindən oynamır.
+// Başlığın sətir addımı: iri ölçüdə libass-ın 1,17-si sətirlər arasında boşluq qoyurdu (sahibin işarələdiyi yer) — sətirlər ayrıca yazılır.
+const HEAD_LH = 1.04;
+const headStep = p => Math.round(p.head.size * HEAD_LH);
+// Platformaların örtük zonaları (kadr pikseli, 1080×1920). Instagram — sahibin ekran şəklindən ölçü (2026-11-29); qalanları rəsmi deyil:
+// dörd platformanın rəsmi rəqəmi yalnız reklam üçündür (Meta Reels: üst 14%, alt 35%, yanlar 6%; TikTok və Shorts oxşar) — adi post üçün
+// yoxdur. YouTube/TikTok işləri 2026-11-27-dən bu videonu almır (iş «skipped»); açılanda onların zonası ölçülməlidir.
+const PLATFORMA = {
+  instagram: { alt: 1697, sag: { x: 925, y: 1155 }, yan: 44, olcu: "sahibin ekran şəkli, 2026-11-29" },
+  lent45: { alt: 1635, olcu: "Instagram lentində Reels 4:5 kəsiklə (y 285–1635)" },
+  reklam: { ust: 269, alt: 1248, yan: 65, olcu: "Meta Reels reklam təlimatı (14/35/6%) — adi post üçün deyil, müqayisə üçün" },
+};
+// Mənbə sətri (sahib, 2026-11-29: «heç harda saxlama»): standartda yoxdur; VIDEO_MENBE=1 kadrda və paylaşım mətnində qaytarır.
+const menbeAcik = (env = process.env) => env.VIDEO_MENBE === "1";
 function blok(p) {
+  const lineY = LF.lineY - (p.menbe ? LF.srcGap + 46 : 0);   // mənbə sətri qayıdanda xətt qalxır: sətir 4:5 kəsiyində (≤ 1635) qalsın
   const capH = Math.round(CAPF.lines * CAPF.size * LH);
-  const capTop = LF.lineY - LF.capGap - capH;
+  const capTop = lineY - LF.capGap - capH;
   const headBottom = capTop - LF.headGap;
-  const headTop = headBottom - Math.round(p.head.lines.length * p.head.size * LH);
+  const headTop = headBottom - ((p.head.lines.length - 1) * headStep(p) + Math.round(p.head.size * LH));
   const logoY = headTop - LF.logoGap - LF.logoH;
-  return { capTop, headTop, headBottom, logoY, lineTop: logoY - 8, fadeTop: logoY - LF.fade };
+  return { lineY, capTop, capBottom: capTop + capH, headTop, headBottom, logoY, lineTop: logoY - 8, fadeTop: logoY - LF.fade };
 }
 // Sonluğun loqosu: «8ULDUZ» şəkli (ffmpeg) + «.az» (ass) birlikdə ekranın ortasında.
 function outroLogo() {
@@ -403,10 +440,15 @@ function assFootage(p, tl, dlg) {
   dlg(3, 0, out + 0.3, "Brand", `{\\an1\\pos(${x + lw - 3},${b.logoY + LF.logoH + 3})\\fs${az}${fade}}.az`);
   dlg(3, 0, out + 0.3, "Chip", `{\\an4\\pos(${Math.round(x + lw + textWidth(".az", az, "black") + 24)},${b.logoY + LF.logoH / 2})\\fs28\\bord8${fade}}${assText(p.label)}`);
   // Başlıq: blokun içində, vurğulu; kölgə ilə (açıq görüntüdə də oxunsun).
-  dlg(3, 0, out + 0.3, "Head", `{\\an7\\move(${x},${b.headTop + 20},${x},${b.headTop},0,300)\\fad(120,300)\\shad2\\4c${assColor(COLOR.bar)}\\4a&H60&}${vurgu(p.head.lines).join("\\N")}`);
-  // Tarix və mənbə: xəttin altında, kiçik.
-  const alt = [p.when, p.source].filter(Boolean).map(assText).join(" · ");
-  if (alt) dlg(3, 0, out + 0.3, "Small", `{\\an7\\pos(${x},${LF.lineY + LF.srcGap})\\fs30${fade}}${alt}`);
+  // Sətirlər ayrıca (HEAD_LH): libass-ın sətir arası iri ölçüdə boşluq qoyurdu.
+  vurgu(p.head.lines).forEach((ln, i) => {
+    const y = b.headTop + i * headStep(p);
+    dlg(3, 0, out + 0.3, "Head", `{\\an7\\move(${x},${y + 20},${x},${y},0,300)\\fad(120,300)\\shad2\\4c${assColor(COLOR.bar)}\\4a&H60&}${ln}`);
+  });
+  // Tarix və mənbə: yalnız VIDEO_MENBE=1 olanda (sahib, 2026-11-29: «heç harda saxlama»), xəttin altında, kiçik.
+  const sig = (p.menbeSetir || []).find(t => textWidth(t, 30, "medium") <= FOOT_W) || (p.menbeSetir || []).at(-1) || "";
+  const alt = p.menbe ? assText(sig) : "";
+  if (alt) dlg(3, 0, out + 0.3, "Small", `{\\an7\\pos(${x},${b.lineY + LF.srcGap})\\fs30${fade}}${alt}`);
   // Altyazılar: başlığın altında, qutusuz; deyilən söz narıncı yanır (sözbəsöz).
   tl.chunks.forEach((c, i) => {
     const until = i + 1 < tl.chunks.length ? tl.chunks[i + 1].at[0] : out;
@@ -440,7 +482,8 @@ function assTund(p, tl, dlg) {
   // Xəbər kartının başlığı (sahibin tövsiyəsi, 2026-11-29: «qısa, diqqətçəkən başlıqlı xəbər kartları»): ilk 0,35 s-də yerinə oturur
   // və bir az böyükdən normala enir; dırnaqdakı ifadə və rəqəm narıncı (vurgu) — görüntülü videonun başlığı kimi.
   dlg(3, 0, out + 0.3, "Head", `{\\an7\\move(${X0},${L.headY + 24},${X0},${L.headY},0,300)\\fad(120,300)\\fscx108\\fscy108\\t(0,350,\\fscx100\\fscy100)}${vurgu(p.head.lines).join("\\N")}`);
-  if (p.source) dlg(3, 0, out + 0.3, "Small", `{\\an7\\pos(${X0},${L.srcY})${fade}}${assText(p.source)}`);
+  // Mənbə sətri yalnız VIDEO_MENBE=1 olanda (sahib, 2026-11-29: «heç harda saxlama»).
+  if (p.menbe && p.source) dlg(3, 0, out + 0.3, "Small", `{\\an7\\pos(${X0},${L.srcY})${fade}}${assText(p.source)}`);
   // Altyazılar: başlığın altında (başlığın hündürlüyünə görə), səslə eyni anda.
   const capY = Math.min(L.capMaxY, Math.max(L.capMinY, L.headY + p.head.lines.length * p.head.size + 64));
   // Hər altyazı növbətisi başlayanda (sonuncu — sonluq başlayanda) çəkilir: səsli videoda hissələr bitişikdir, üst-üstə düşməsinlər.
@@ -576,6 +619,8 @@ function focusOf(c, opt = {}) {
 function clipFilter(c, i) {
   const head = `[${i}:v]fps=${FPS},trim=duration=${c.d.toFixed(2)},setpts=PTS-STARTPTS`;
   const ort = c.ortuk ? `,${c.ortuk}` : "";
+  // Yad örtük zolağı üçün böyüdüb kəsmə (video-ortuk.cjs zum): hazır xəritə ilə.
+  if (c.kesim) return `${head},scale=${c.kesim.sx}:${c.kesim.sy}:flags=bicubic,crop=${W}:${H}:${c.kesim.ox}:${c.kesim.oy}${ort},setsar=1[c${i}]`;
   if (!fitsWide(c)) return `${head},scale=${W}:${H}:force_original_aspect_ratio=increase:flags=bicubic,crop=${W}:${H}${ort},setsar=1[c${i}]`;
   // Üfüqi (və kvadrat) klip: hündürlüyü kadrın hündürlüyünə, 9:16 pəncərə ağıllı kəsimin yerində (cx).
   const sw = Math.round(H * c.w / c.h / 2) * 2, cx = c.cx >= 0 && c.cx <= 1 ? c.cx : 0.5;
@@ -592,7 +637,8 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
   const plan = shotPlan(clips, tl).map(c => (focus && fitsWide(c) ? { ...c, cx: focus(c) } : c)).map(c => {
     if (!VO || c.file !== ortuk.file || !(c.w > 0 && c.h > 0)) return c;
     const wide = fitsWide(c), cx = wide ? VO.kesmeYeri(c, ortuk.sil, W, H) : c.cx, d = { ...c, cx };
-    return { ...d, ortuk: VO.filtr(ortuk.sil, VO.xerite(d, W, H, wide), W, H, blokUst, COLOR.bg) };
+    const m = VO.xerite(d, W, H, wide), k = process.env.VIDEO_ZUM !== "0" ? VO.zum(ortuk.sil, m, W, H, blokUst) : null;   // VIDEO_ZUM=0: həmişə panel
+    return { ...d, ...(k ? { kesim: k } : {}), ortuk: VO.filtr(ortuk.sil, k || m, W, H, blokUst, COLOR.bg) };
   });
   const args = ["-hide_banner", "-loglevel", "error", "-y"];
   let bg;
@@ -844,7 +890,7 @@ async function render(a, out, opt = {}) {
   }
 }
 
-module.exports = { menbeKlip, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,
