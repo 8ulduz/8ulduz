@@ -377,6 +377,10 @@ publish_main() {
     git -C "$REPO_DIR" commit -q -m "Xəbərlər yeniləndi"
     if timeout 90 git -C "$REPO_DIR" push -q origin "HEAD:$BRANCH"; then
       touch "$STATE/code-sync"
+      # Saytın yayımı (pages.yml; sahib 2026-11-29): Pages öz işimizlə yayımlanır, bu push isə GITHUB_TOKEN ilədir və «on: push»
+      # işlərini işə salmır — yayımı biz çağırırıq. Arxa planda, üç cəhd; alınmasa növbəti main yazısı (10 dəqiqə) yenə çağırır,
+      # nəzarətçi də sayt köhnələndə çağırır. Köhnə («legacy») rejimdə iş heç nə yayımlamır. Xəbər dövrəsi gözləmir.
+      ( for _ in 1 2 3; do gh_t workflow run pages.yml --ref "$BRANCH" >/dev/null 2>&1 && break; sleep 5; done ) &
       # «Profillərdə paylaş» işi: GitHub cron-u saatlarla gecikir, Pages yayımı isə workflow_run başlatmır.
       # Pages yeni /x/ səhifələrini yayımlasın deyə 90 s sonra, arxa planda; xəta nəzərə alınmır, dövrə gözləmir.
       ( sleep 90; gh_t workflow run social.yml --ref "$BRANCH" >/dev/null 2>&1 ) &
