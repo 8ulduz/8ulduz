@@ -35,7 +35,8 @@ test("arxiv: nothing is added to main or the site; the job runs apart from the n
   assert.ok(!fs.readFileSync(path.join(root, ".github/scripts/pipeline.sh"), "utf8").includes("arxiv.cjs"), "60 saniyəlik axına toxunmur");
   const js = fs.readFileSync(path.join(root, "assets/app.js"), "utf8");
   assert.ok(js.includes("https://raw.githubusercontent.com/8ulduz/8ulduz/arxiv/") && js.includes("${R}saat/${h}.json") && js.includes("${R}idx/${id.slice(0, 2)}.json") && js.includes("await shareRow(id) || await arxRow(id)"), "sayt yalnız köhnə keçiddə oxuyur");
-  assert.ok(/return r && !removedSource\(r\) && !policyViolation\(r\) \? r : null;\n\}\n\/\/ Paylaşılan keçid/.test(js.replace(/\r\n/g, "\n")), "arxivdən gələn sətir də qaydadan keçir");
+  // 2026-11-29: yoxlama ortaq köməkçidədir (rowOk: paylaşma siyahısı, saat arxivi və açılışın dəqiqəlik lenti eyni qaydadan keçir).
+  assert.ok(js.includes("const rowOk = r => r && !removedSource(r) && !policyViolation(r) ? r : null;") && /return rowOk\(d\?\.articles\?\.find\(a => a\.id === k\)\);\n\}\n\/\/ Paylaşılan keçid/.test(js.replace(/\r\n/g, "\n")), "arxivdən gələn sətir də qaydadan keçir");
 });
 
 test("arxiv: an hour whose file is not in the partial clone does not stop the job (bug 2026-11-07: 18 runs failed on «26032507.json is unavailable»)", () => {
