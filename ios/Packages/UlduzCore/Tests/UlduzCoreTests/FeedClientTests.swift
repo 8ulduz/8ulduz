@@ -129,5 +129,25 @@ final class FeedClientTests: XCTestCase {
         XCTAssertNil(none)
         let cached = await broken.cachedPolicy()
         XCTAssertNotNil(cached)
+        XCTAssertNotNil(broken.readCachedPolicy(), "açılış qaydanı aktorsuz da oxuyur")
+    }
+
+    /// Açılış keşi aktoru gözləmədən, eyni anda oxunur; hansı faylın sonra yazıldığı da bilinir (bildiriş xəbəri `latest.json`-dadır).
+    func testCacheIsReadableWithoutTheActorAndKnowsWhenItWasWritten() async throws {
+        let disk = store()
+        XCTAssertNil(client(store: disk, log: Log()) { _ in (200, nil, [:]) }.cachedAt("news.json"))
+        let c = client(store: disk, log: Log()) { url in
+            url.contains("latest.json") ? (200, #"{"articles":[{"id":"b","title":"t","sourceUrl":"https://apa.az/2"}]}"#, [:])
+                : (200, #"{"articles":[{"id":"a","title":"t","sourceUrl":"https://apa.az/1"}]}"#, [:])
+        }
+        _ = try await c.load("news.json", as: NewsFeed.self)
+        try await Task.sleep(nanoseconds: 20_000_000)
+        _ = try await c.load("latest.json", as: NewsFeed.self)
+        let offline = client(store: disk, log: Log()) { _ in (200, nil, [:]) }
+        let news: NewsFeed? = offline.readCached("news.json")
+        XCTAssertEqual(news?.articles.map(\.id), ["a"])
+        let newsAt = try XCTUnwrap(offline.cachedAt("news.json"))
+        let latestAt = try XCTUnwrap(offline.cachedAt("latest.json"))
+        XCTAssertGreaterThan(latestAt, newsAt)
     }
 }
