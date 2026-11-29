@@ -2574,6 +2574,15 @@ def story_page(a, sizes=None, related=(), image=None, xron=None):
 def read_story_index():
     return _read_json(STORY_DIR / "index.json", {})
 
+STORY_RECHECK = 1500  # bir dövrədə bugünkü qayda ilə yenidən yoxlanan yazılmış səhifə
+
+def _story_gate(a):
+    """Yazılmış səhifənin sətri bugünkü qaydadan keçirsə təmizlənmiş sətir (alt mənbələri də süzülür), keçmirsə None."""
+    if removed_source(a) or is_negative_about_leadership(a.get("title", ""), a.get("summary", ""), a.get("source")):
+        return None
+    clean, _ = content_policy.enforce([a])
+    return clean[0] if clean else None
+
 def write_story_pages(articles, now=None):
     """Əsas xəbərlərin səhifələrini yazır (yalnız yeni və mənbə sayı dəyişən), 30 gündən köhnəni və silinəni götürür.
     Siyahını {id: [vaxt, mənbə sayı, bölmə]} qaytarır."""
@@ -2627,12 +2636,37 @@ def write_story_pages(articles, now=None):
                 a, image = story_row_from_page(sid, index[sid], (STORY_DIR / sid / "index.html").read_text(encoding="utf-8"))
             except OSError:
                 continue
-            if (not a or a.get("source") == OWN_SOURCE or removed_source(a) or not content_policy.enforce([a])[0]
-                    or is_negative_about_leadership(a.get("title", ""), a.get("summary", ""), a.get("source"))):
+            if not a or a.get("source") == OWN_SOURCE:
                 continue
-            _write_atomic(STORY_DIR / sid / "index.html", story_page(a, None, rows, image), encoding="utf-8")
-            index[sid] = [index[sid][0], index[sid][1], index[sid][2] if len(index[sid]) > 2 else a.get("category") or "gundem", STORY_VER]
+            clean = _story_gate(a)
+            if clean is None:   # bugünkü qaydadan keçmir: səhifə köhnə şablonda qalmır, aşağıda silinir
+                gone = gone | {sid}
+                continue
+            _write_atomic(STORY_DIR / sid / "index.html", story_page(clean, None, rows, image), encoding="utf-8")
+            index[sid] = [index[sid][0], 1 + len(clean.get("alts") or []), index[sid][2] if len(index[sid]) > 2 else clean.get("category") or "gundem", STORY_VER]
             redo -= 1
+            changed = True
+    # QIRMIZI XƏTT 2 (kod auditi 2026-11-29): səhifə yazılanda qapıdan keçir, amma 30 gün saytda qalır. Qayda sonradan dəyişəndə
+    # (mənbə siyahıdan çıxır, sayt qadağan olunur, termin əlavə olunur) lentdən çıxmış xəbərin səhifəsi yenidən yoxlanmırdı: yalnız
+    # sahibin tək-tək çıxardığı id-lər silinirdi. İndi hər dövrə siyahının bir hissəsi səhifənin öz sətrindən yenidən qapıdan keçir
+    # (22 536 səhifə üçün yerli ölçü 10 s; hissə-hissə bir saata tam dövrə). Keçməyən səhifə silinir, alt mənbəsi düşən yenidən
+    # yazılır. Şəbəkə sorğusu yoxdur; oxunmayan səhifəyə toxunulmur.
+    ids = sorted(index)
+    for sid in ids[int(now // 240) % (len(ids) // STORY_RECHECK + 1) * STORY_RECHECK:][:STORY_RECHECK] if ids else []:
+        if sid in gone:
+            continue
+        try:
+            a, image = story_row_from_page(sid, index[sid], (STORY_DIR / sid / "index.html").read_text(encoding="utf-8"))
+        except OSError:
+            continue
+        if not a or a.get("source") == OWN_SOURCE:
+            continue
+        clean = _story_gate(a)
+        if clean is None:
+            gone = gone | {sid}
+        elif len(clean.get("alts") or []) != len(a.get("alts") or []):
+            _write_atomic(STORY_DIR / sid / "index.html", story_page(clean, None, rows, image), encoding="utf-8")
+            index[sid] = [index[sid][0], 1 + len(clean.get("alts") or []), *index[sid][2:]]
             changed = True
     for sid in list(index):
         if now - index[sid][0] > STORY_KEEP_S or sid in gone:
