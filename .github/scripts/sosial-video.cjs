@@ -510,6 +510,15 @@ ${maraqliTag(x)} #video`
 
 const wait = ms => new Promise(ok => setTimeout(ok, ms));
 const SECIM_MAX = 4, KLIP_MIN = 2;
+// Hadisə videosunda yalnız hadisənin real videosu (sahib, 2026-11-29: «Videolarımızda yalnız hadisənin real videosu olsun!!!!»):
+// mənbənin öz video faylı yoxdursa xəbər videosu hazırlanmır — xəbərin şəkillərindən slayd, başlıq kartı və bank klipi hadisə videosu
+// sayılmır (#372-nin ehtiyat pillələri yalnız VIDEO_REAL=0 ilə). X, dünya və kanal videoları onsuz da real kadrdır; xidmət videolarına
+// (hava) aid deyil. Əl ilə seçilən xəbər (VIDEO_XEBER) operatorun seçimidir — ona da aid deyil.
+const REAL_YOX = "hadisənin real videosu yoxdur — şəkil, kart və bank klipindən video hazırlanmır";
+const realKadr = (env = process.env, only = "") => !only && env.VIDEO_REAL !== "0";
+// Xidmət xəbəri (sahib, 2026-11-29: real kadrı olmayan hava, tıxac, valyuta videoları «Qalsın»): hava proqnozu/xəbərdarlığı, tıxac, valyuta
+// məzənnəsi əvvəlki kimi şəkil və ya kartla da gedir (profil lent.xidmet). Hadisənin özü (fırtına evləri dağıdıb) xidmət deyil.
+const xidmetXeberi = (a, D = dil()) => !!(D.re.xidmet && D.re.xidmet.test(S.clean(a?.title)));
 const json = r => (r?.json ? r.json().catch(() => ({})) : {});
 
 // Hər şəbəkə: { name, prepare(f, log), post(x, video, f, log) → { ok, id } | { skip } }. Açar yoxdursa siyahı boşdur.
@@ -696,12 +705,21 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
 // Mənbənin öz videosunun kadrları seçimin içində yoxlanır (kadrYoxla; media qaydası, sahib, 2026-11-27): qan, meyit, çılpaqlıq, azyaşlı
 // zərərçəkənin üzü varsa xəbər ötürülür (növbəti namizəd); əl ilə seçilən xəbərdə (VIDEO_XEBER) isə yalnız mənbə videosu atılır.
 async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, arxiv, only, opt, post, menbe, memo, kadr: kadrYoxla = MV.kadrYoxla, sekil = VSK.sekiller }, kadr) {
-  const footage = VS.goruntuVar(env, arxiv);
+  const footage = VS.goruntuVar(env, arxiv), real = realKadr(env, only);
   let got = null, sc = null, klip = [], mv = null;
   const sil = m => { if (m?.file) fs.rmSync(path.join(dir, m.file), { force: true }); };
   for (let i = 0; i < SECIM_MAX; i++) {
     got = await pick({ articles, state, now, opt, fetch: f, policy, log, only, kadr, menbe, env, dir, memo });
     if (!got) break;
+    // Yalnız real kadr (sahib, 2026-11-29): mənbə videosu Gemini-dən əvvəl yoxlanır — yoxdursa xəbər ötürülür, ssenari yazılmır.
+    const realBu = real && !xidmetXeberi(got.a);
+    if (realBu && got.mv === undefined) got.mv = await menbe(got.a, got.page, { env, fetch: f, log, dir }).catch(e => { log(`mənbə videosu: alınmadı — ${String(e?.message || e).slice(0, 160)}`); return null; });
+    if (realBu && !got.mv) {
+      log(`video: ötürülür (${REAL_YOX}) — ${S.clean(got.a.title)}`);
+      state.skip[got.a.id] = Math.floor(now / 1000);
+      got = null;
+      continue;
+    }
     const bolme = cats.find(c => c.slug === got.a.category)?.label || "";
     sc = await VS.ssenari({ ...got.a, bolme }, got.page, { env, fetch: f, policy, log, fallback: got.text });
     // Gemini işləmir (gündəlik limit və s.): mənbənin cümlələri və ümumi kadrla video olmur — növbəti dövrədə yenidən.
@@ -719,7 +737,9 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
       // İdman oyunu (sahib, 2026-11-27: «Beşiktaşın oyunundan … videoda arxada stadion top və s göstərilir — bunun yerinə həmin oyundan
       // kadrlar göstərilməlidir»): oyunun öz kadrı (mənbə videosu, Telegram pəncərəsi də) yoxdursa bank klipi ilə video olmur. Belə
       // hadisənin əsl görüntüsü çox vaxt saytların Telegram kanalında və Instagram-ında olur — onu kanal videosu götürür (video-kanal.cjs).
-      if (!only && k.dayan) {
+      if (realBu && !mv) {
+        sc = { uygun: false, sebeb: k.dayan ? `mənbə videosunun kadrı: ${k.dayan}` : REAL_YOX };
+      } else if (!only && k.dayan) {
         sc = { uygun: false, sebeb: `mənbə videosunun kadrı: ${k.dayan}` };
       } else if (!only && !mv && oyunXeberi(got.a)) {
         sc = { uygun: false, sebeb: "idman oyunu: oyunun öz kadrı tapılmadı — bank klipi (stadion, top) göstərilmir" };
@@ -749,7 +769,7 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
   }
   const x = { ...entry(got.a, sc?.text || got.text, cats), ...(sc?.text ? { ssenari: "gemini" } : {}), ...(sc?.etiket?.length ? { hashtags: sc.etiket } : {}),
     ...(klip.length ? { klipler: klip.map(k => k.file), goruntu: klip.map(goruntuSetir), goruntuMenbe: VS.kredit(klip) } : {}),
-    ...(mv ? { menbeVideo: mv } : {}),
+    ...(mv ? { menbeVideo: mv } : {}), ...(real && !xidmetXeberi(got.a) ? { yalnizReal: true } : {}),
     ...(sk.list.length ? { sekiller: sk.list, goruntu: [{ p: "Mənbə" }], goruntuMenbe: sk.kredit } : {}) };
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(x, null, 1));
   if (post) {
@@ -868,5 +888,5 @@ async function main() {
 }
 
 module.exports = { options, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
-  maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz };
+  maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, xidmetXeberi, REAL_YOX, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });

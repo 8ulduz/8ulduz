@@ -710,6 +710,8 @@ async function render(a, out, opt = {}) {
   const mv = mvFile && fs.existsSync(mvFile) ? (opt.menbeKlip || menbeKlip)(mvFile) : null;
   if (mv) { clips = [mv]; menbe = clean(a.menbeVideo.kredit) || clean(a.source) || menbe; a = { ...a, goruntuMenbe: menbe }; }
   else if (mvFile) log(`video: mənbənin videosu oxunmadı və ya qısadır — ${clips.length ? "saytın öz görüntüsü ilə" : "xəbərin şəkli və ya xəbər kartı ilə"}`);
+  // Yalnız real kadr (sahib, 2026-11-29; sosial-video.cjs realKadr): hadisə videosu şəkil, kart və ya bank klipi ilə hazırlanmır.
+  if (a.yalnizReal && !mv) throw new Error("hadisənin real videosu montajda oxunmadı və ya qısadır — şəkil, kart və bank klipi ilə video hazırlanmır (VIDEO_REAL=0 açır)");
   // Xəbərin real şəkilləri (video-sekil.cjs): mənbə videosu və klip yoxdursa görüntü onlardır (yavaş yaxınlaşma/sürüşmə, sekilKlipleri);
   // onlar da yoxdursa xəbər kartı (assTund). «Görüntü: <mənbə>» — şəkli verən sayt.
   const sekiller = mv || clips.length ? [] : (Array.isArray(a.sekiller) ? a.sekiller : [])
