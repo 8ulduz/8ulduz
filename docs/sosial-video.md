@@ -215,6 +215,55 @@ Sahib rəqibin Reels-ini göstərdi: Baku.ws, «"Beşiktaş"ın 10-dan çox azar
 - Qruplaşma başlığa baxır və səhv edə bilər. Məsələn, «Kim Çen In Putinə hərbi yardımı dayandırıb» Trampın Putinə çağırışı ilə bir qrupa düşdü (1 mənbə əlavə etdi). Səhv birləşmə yalnız sıranı və mənbə sayını bir az dəyişir.
 - 26 noyabrda son maneə gündəlik hədd (30) idi; onu dəyişmək sahibin qərarıdır.
 
+## Qaynar hadisə (sahib, 2026-11-29)
+
+Sahib: «Ən son maraqlı hadisəni müəyyən edib ən tez həmin videonu yerləşdirmək lazımdır (məsələn: Beşiktaş maçı qalmaqalı kimi)». Gecə barədə: «gecədə olsa olsun — İstənilən vaxt 1-cilər arasında olmalıyıq».
+
+**Əvvəl (ölçü, 22.11–29.11).** Hadisənin ilk xəbərindən videomuza qədər median 190 dəqiqə keçirdi; mənbə videolu xəbərdə 253, X videosunda 1 527 dəqiqə.
+- Beşiktaş davası 26.11-də 21:30-da (Bakı) lentə düşdü. oxuaz Reels-i 23:34-də çıxdı.
+- Bizim ilk videomuz 27.11-də 10:52-də gəldi, bank klipi ilə.
+
+**Siqnal** (`sosial-video.cjs` `qaynarlar`). Hamısı birlikdə tələb olunur:
+- sürüşən pəncərədə `QAYNAR_DEQ` (20) dəqiqə ərzində `QAYNAR_N` (6) fərqli sayt eyni hadisəni yazıb (`hadiseler`; saytın ilk yazı vaxtı, alts daxil);
+- mənbələrdən biri videoludur (`videoIpucu`);
+- hadisə 15 istiqamətdən birinə düşür (`istiqamet`);
+- protokol və zəif mövzu deyil;
+- siqnal 90 dəqiqədən köhnə deyil;
+- hadisə video olmayıb.
+
+Faylı tapılmayan hadisə 30 dəqiqə (`QAYNAR_TEKRAR_DEQ`) yenidən sınanmır (`state.qy`).
+
+**Kalibrləmə.** 22.11–29.11 arxivində 19 824 başlıq, 10 dəqiqəlik addımlarla.
+- 20 dəqiqədə 6 sayt + videolu mənbə: 7,3 gündə 11 hadisə (gündə ~1,5).
+- Beşiktaş (+13 dəq) və Fira Cəlilova (+19 dəq) tutulur.
+- Rəsmi qəbul və görüş xəbərlərini protokol süzgəci atır, istiqamətsiz xəbəri istiqamət süzgəci.
+- Beşiktaş fiksturasında (`tests/fixtures/video-besiktas.json`): ilk xəbər 21:30, siqnal 22:28 (Bakı), 15 mənbə.
+
+**Siqnal olanda** (`sec`, `pick`):
+- bu hadisə üçün videolar arası fasilə (30 dəq), mənbə həddi (4) və gecə pəncərəsi (00:00–08:00) ötürülür;
+- gündəlik hədd (30) qalır.
+
+**Dəyişməyənlər:** yalnız real kadr, kadr yoxlaması (qan qadağası), saytın qaydası (qırmızı xətt 2), bir hadisə — bir video. `xeber.json`-da `qaynar: { ilk, siqnal }` yazılır. Jurnalda: «QAYNAR hadisə: ilk xəbər …, seçim ilk xəbərdən N dəq sonra».
+
+**Tetik** (`social.yml` `qaynar` işi, ~11 dəqiqədə bir):
+- `node sosial-video.cjs qaynar data/news.json` siqnal varsa `sosial-video.yml`-i dispatch edir. Növbədə iş varsa etmir.
+- İşin icazəsi yalnız `actions: write`-dır, sosial açar ona verilmir. Video siyahısı (keş) yalnız oxunur.
+- Sürətli xəbər dövrəsinə (`pipeline.sh`, `updater.py`, qırmızı xətt 1) heç nə əlavə olunmur.
+
+**Lent.** `data/news.json` main-də 10–16 dəqiqə gecikir. Ona görə canlı lent də oxunur: `live` budağının son tam dəqiqəsinin `m/<dəqiqə>/latest.az.json` faylı. Söndürmək: `QAYNAR_CANLI=0`.
+
+**Hədəf:** videolu ilk mənbədən 10–20 dəqiqə (tetik ≤ 11 + montaj ~6,5).
+
+**Söndürmə (Variables):**
+- `QAYNAR=0` — hamısı.
+- `QAYNAR_GECE=0` — gecə.
+- `QAYNAR_N`, `QAYNAR_DEQ` — hədd.
+
+**X təzəliyi (təklif, dəyişdirilməyib).**
+- Son 7 gündə X videolarımızın heç biri 6 saatdan təzə olmayıb: 16-dan 3-ü ≤ 12 saat, 7-si ≤ 24 saat. Instagram baxışı yaşdan asılı deyil (~133).
+- Növbədə namizəd: ≤ 6 saat — 17, ≤ 12 saat — 89, ≤ 36 saat — 312.
+- Təklif: hadisə tipli X videosu üçün `X_MAX_SAAT=12` və baxış/saat ilə sıralama.
+
 ## Seçimlərimiz
 
 | Nə | Nə etdik | Niyə |

@@ -70,7 +70,7 @@ function readState(file, now) {
   let s = {};
   try { s = JSON.parse(fs.readFileSync(file, "utf8")) || {}; } catch {}
   const sec = now / 1000, keep = o => Object.fromEntries(Object.entries(o && typeof o === "object" ? o : {}).filter(([, t]) => sec - t < KEEP_S));
-  return { v: keep(s.v), skip: keep(s.skip), t: keep(s.t), facebook: keep(s.facebook), instagram: keep(s.instagram), klip: keep(s.klip), hava: keep(s.hava), m: keep(s.m), dv: keep(s.dv), dm: keep(s.dm), xv: keep(s.xv), xm: keep(s.xm), tv: keep(s.tv), iv: keep(s.iv), km: keep(s.km), q: keep(s.q),
+  return { v: keep(s.v), skip: keep(s.skip), t: keep(s.t), facebook: keep(s.facebook), instagram: keep(s.instagram), klip: keep(s.klip), hava: keep(s.hava), m: keep(s.m), dv: keep(s.dv), dm: keep(s.dm), xv: keep(s.xv), xm: keep(s.xm), tv: keep(s.tv), iv: keep(s.iv), km: keep(s.km), q: keep(s.q), qy: keep(s.qy),
     topics: (Array.isArray(s.topics) ? s.topics : []).filter(x => x && sec - (x.posted || 0) < S.TOPIC_H * 3600), _last: s._last || 0 };
 }
 const writeState = (file, state) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(state)); };
@@ -90,6 +90,97 @@ function due(state, now, opt) {
   const day = Object.values(state.v || {}).filter(t => sec - t < 86400).length;
   if (day >= opt.perDay) return `24 saatda ${day} video (hədd ${opt.perDay})`;
   return "";
+}
+
+// --- Qaynar hadisə (sahib, 2026-11-29: «Ən son maraqlı hadisəni müəyyən edib ən tez həmin videonu yerləşdirmək lazımdır (məsələn:
+// Beşiktaş maçı qalmaqalı kimi)») ---------------------------------------------------------------------------------------------
+// Siqnal: qısa müddətdə çox fərqli mənbə (QAYNAR_DEQ dəqiqədə QAYNAR_N sayt) + hadisənin videosu olan mənbə (videoIpucu) + 15 istiqamətdən
+// biri (protokol, zəif mövzu yox). Kalibrləmə (22.11–29.11 arxivi, 19 824 başlıq): 20 dəqiqədə 6 mənbə + videolu — 7,3 gündə 11 hadisə
+// (gündə ~1,5), Beşiktaş–Hapoel davası (+13 dəq) və Fira Cəlilovanın evinə basqın (+19 dəq) tutulur. Siqnal olanda bu hadisə üçün
+// videolar arası fasilə (gapMin), mənbə həddi (min_menbe) və gecə pəncərəsi (VIDEO_SAAT) ötürülür — sahib, 2026-11-29: «gecədə olsa
+// olsun — İstənilən vaxt 1-cilər arasında olmalıyıq»; QAYNAR_GECE=0 gecəni bağlayır. Gündəlik hədd qalır. Yalnız real kadr, kadr yoxlaması (qan qadağası), qayda (qırmızı xətt 2), bir hadisə —
+// bir video dəyişmir: seçim xeberSec/pick-in öz yoludur. Sürətli xəbər dövrəsinə heç nə əlavə olunmur: siqnalı social.yml («Qaynar
+// hadisə», ~11 dəqiqədə bir) hesablayır və video işini dispatch edir (qaynarTetik).
+function qaynarOptions(env = process.env) {
+  return { on: env.QAYNAR !== "0", n: Math.max(2, num(env.QAYNAR_N, 6)), deq: num(env.QAYNAR_DEQ, 20), yas: num(env.QAYNAR_YAS_DEQ, 90),
+    gece: env.QAYNAR_GECE !== "0", tekrar: num(env.QAYNAR_TEKRAR_DEQ, 30) };
+}
+// Hadisənin mənbələrinin gəliş vaxtları (sayt başına ən erkən) və sürüşən pəncərədə n-ci mənbənin gəldiyi an.
+function qaynarAni(uzv, qo) {
+  const gel = new Map();
+  const al = (src, at) => { const k = adi(src); if (!k || k === "8ulduz" || !Number.isFinite(at)) return; if (!gel.has(k) || at < gel.get(k)) gel.set(k, at); };
+  for (const x of uzv) { al(x.a.source, x.at); for (const z of x.a.alts || []) al(z?.source, Date.parse(z?.publishedAt || "") || x.at); }
+  const t = [...gel.values()].sort((a, b) => a - b);
+  for (let i = 0; i + qo.n - 1 < t.length; i++) if (t[i + qo.n - 1] - t[i] <= qo.deq * 60e3) return { ilk: t[0], siqnal: t[i + qo.n - 1], say: t.length };
+  return null;
+}
+// Qaynar hadisələr (ən təzə siqnal birinci): [{ ids, ilk, siqnal, say, title }]. Video olmuş, eyni mövzulu və ya yaxında sınanmış
+// (state.qy: faylı tapılmadı) hadisə yoxdur.
+function qaynarlar(articles, now, state, opt, qo = qaynarOptions(), D = dil()) {
+  if (!qo.on) return [];
+  const sec = now / 1000, out = [];
+  for (const g of hadiseler(articles, now, { ...opt, maxAgeH: Math.max(opt.maxAgeH, 3) }, D)) {
+    if (g.uzv.some(x => state.v[x.a.id] || state.q?.[x.a.id] || state.t[x.key] || (state.qy?.[x.a.id] && sec - state.qy[x.a.id] < qo.tekrar * 60))) continue;
+    if (!g.uzv.some(x => videoIpucu(x.a))) continue;
+    const an = qaynarAni(g.uzv, qo);
+    if (!an || now - an.siqnal > qo.yas * 60e3) continue;
+    if (g.uzv.some(x => state.topics.some(t => S.sameTopic(t, x.t)))) continue;
+    const a = birlesik(g.uzv[0], g.uzv), title = S.clean(a.title);
+    if (VS.protokol(a) || (D.re.zeif && D.re.zeif.test(title)) || !istiqamet(`${title} ${S.clean(a.summary)}`, D)) continue;
+    out.push({ ids: g.uzv.map(x => x.a.id), ...an, title });
+  }
+  return out.sort((x, y) => y.siqnal - x.siqnal);
+}
+// Qaynar hadisənin vaxt qaydası: fasilə və gecə gözlənmir (QAYNAR_GECE=0 gecəni bağlayır); gündəlik hədd qalır.
+function qaynarDue(state, now, opt, qo) {
+  const h = new Date(now + 4 * 3600e3).getUTCHours();
+  if (!qo.gece && (h < opt.from || h > opt.to)) return `Bakı vaxtı ${h}:00 — gecə pəncərəsi bağlıdır (QAYNAR_GECE=0)`;
+  const day = Object.values(state.v || {}).filter(t => now / 1000 - t < 86400).length;
+  return day >= opt.perDay ? `24 saatda ${day} video (hədd ${opt.perDay})` : "";
+}
+const bakuHHMM = t => new Date(t + 4 * 3600e3).toISOString().slice(11, 16);
+// Canlı lent (live budağı, dəqiqəlik; main-in data/news.json-u 10–16 dəqiqə gecikir): son tam dəqiqənin latest.az.json-u, alınmasa
+// ümumi data/latest.az.json. raw.githubusercontent budaq yolunu 5 dəqiqə keşləyir — dəqiqə yolu (m/<dəqiqə>/) yenidir. Eyni nömrəli
+// xəbər canlı nüsxə ilə əvəzlənir (alts təzədir). Qayda (policyViolation) birləşdirmədən sonra çağıranda tətbiq olunur.
+async function canliLent(articles, { env = process.env, fetch: f = globalThis.fetch, now = Date.now(), log = () => {} } = {}) {
+  if (env.QAYNAR_CANLI === "0" || !f) return articles;
+  const base = env.QAYNAR_CANLI || "https://raw.githubusercontent.com/8ulduz/8ulduz/live/";
+  const lang = dil().lent.dil || "az", m = Math.floor(now / 60e3) - 1;
+  for (const u of [`${base}m/${m}/latest.${lang}.json`, `${base}data/latest.${lang}.json`]) {
+    try {
+      const r = await f(u, { signal: AbortSignal.timeout(8000) });
+      if (!r?.ok) continue;
+      const list = (await r.json())?.articles;
+      if (!Array.isArray(list) || !list.length) continue;
+      const by = new Map((articles || []).map(a => [a.id, a]));
+      for (const a of list) if (a?.id) by.set(a.id, a);
+      log(`video: canlı lent — ${list.length} xəbər (${u.includes("/m/") ? "dəqiqə" : "ümumi"} faylı)`);
+      return [...by.values()];
+    } catch {}
+  }
+  log("video: canlı lent oxunmadı — yalnız data/news.json");
+  return articles;
+}
+// social.yml «Qaynar hadisə»: siqnal varsa və vaxtıdırsa video işini dispatch edir (növbədə gözləyən iş varsa yox). GITHUB_TOKEN
+// workflow_dispatch başlada bilir (actions: write). Qaytarır: { hot, why, dispatched }.
+async function qaynarTetik({ articles, state, env = process.env, now = Date.now(), fetch: f = globalThis.fetch, log = console.log }) {
+  const opt = options(env), qo = qaynarOptions(env), hot = qaynarlar(articles, now, state, opt, qo);
+  if (!hot.length) { log("qaynar: siqnal yoxdur"); return { hot, why: "siqnal yoxdur", dispatched: false }; }
+  const h = hot[0];
+  log(`qaynar: ${h.say} mənbə, ${qo.n}-si ${qo.deq} dəqiqədə (ilk ${bakuHHMM(h.ilk)}, siqnal ${bakuHHMM(h.siqnal)} Bakı) — ${h.title}`);
+  const why = qaynarDue(state, now, opt, qo);
+  if (why) { log(`qaynar: ${why}`); return { hot, why, dispatched: false }; }
+  const repo = env.GITHUB_REPOSITORY, tok = env.GH_TOKEN || env.GITHUB_TOKEN;
+  if (!repo || !tok) { log("qaynar: GH_TOKEN yoxdur — dispatch edilmir"); return { hot, why: "açar yoxdur", dispatched: false }; }
+  const api = `https://api.github.com/repos/${repo}/actions/workflows/sosial-video.yml`, hdr = { authorization: `Bearer ${tok}`, accept: "application/vnd.github+json" };
+  try {
+    const q = await f(`${api}/runs?branch=main&status=queued&per_page=1`, { headers: hdr, signal: AbortSignal.timeout(10000) }).then(r => r.json());
+    if (q?.total_count > 0) { log("qaynar: video işi artıq növbədədir"); return { hot, why: "növbədə", dispatched: false }; }
+    const r = await f(`${api}/dispatches`, { method: "POST", headers: { ...hdr, "content-type": "application/json" }, body: JSON.stringify({ ref: "main" }), signal: AbortSignal.timeout(10000) });
+    if (r.status !== 204) { log(`qaynar: dispatch alınmadı (${r.status})`); return { hot, why: `dispatch ${r.status}`, dispatched: false }; }
+  } catch (e) { log(`qaynar: dispatch alınmadı (${e?.name || "xəta"})`); return { hot, why: "şəbəkə", dispatched: false }; }
+  log("qaynar: video işi başladıldı (sosial-video.yml)");
+  return { hot, why: "", dispatched: true };
 }
 
 // --- Hava videosu: vaxt qaydası ---------------------------------------------------------------------------------------------
@@ -320,7 +411,7 @@ function birlesik(x, uzv) {
 // videolu olanlara (videoIpucu) baxılır — sırada videolu xəbər «faylı var» kimi (×menbe_emsal) çəkilir, video yoxdursa düşür.
 // Hər yoxlama yox: dövrədə ən çox SECIM_MAX dəfə; yoxlanan xəbər yaddaşdadır (memo), adi seçimdə onun səhifəsi bir də yoxlanmır.
 // Qaytarır: { a, text, topic, page, qrup, mv? } — mv: tapılmış fayl (kadr), null — yoxlanıb, yoxdur; sahə yoxdursa — yoxlanmayıb.
-async function pick({ articles, state, now, opt, fetch: f, policy, log, only = "", kadr = false, menbe = MV.menbeVideo, env = process.env, dir = "", memo = new Map() }) {
+async function pick({ articles, state, now, opt, fetch: f, policy, log, only = "", kadr = false, menbe = MV.menbeVideo, env = process.env, dir = "", memo = new Map(), qaynar = null }) {
   const sec = Math.floor(now / 1000), D = dil();
   if (only) {   // əl ilə (VIDEO_XEBER): verilən xəbər, qrupsuz və yoxlamasız
     for (const a of (articles || []).filter(a => a.id === only)) {
@@ -345,7 +436,9 @@ async function pick({ articles, state, now, opt, fetch: f, policy, log, only = "
     }
     // Prezident bölməsi mənbə sayından asılı deyil (social.cjs candidates qaydası).
     const say = g.prez ? Math.max(g.say, opt.minSources) : g.say, a = birlesik(uzv[0], g.uzv), ip = videoIpucu(a);
-    if (kadr ? !(say >= opt.minSources || (ip && say >= kadrMin)) : say < opt.minSources) continue;
+    // Qaynar hadisə: yalnız siqnalı olan hadisə, mənbə həddi ötürülür (siqnalın özü ən az QAYNAR_N mənbədir).
+    if (qaynar) { if (!g.uzv.some(x => qaynar.has(x.a.id))) continue; }
+    else if (kadr ? !(say >= opt.minSources || (ip && say >= kadrMin)) : say < opt.minSources) continue;
     rows.push({ g, uzv, say, ip, score: say * cekisi(a, D, { kadr: kadr && ip }), at: uzv[0].at });
   }
   rows.sort((x, y) => y.score - x.score || y.at - x.at);
@@ -646,6 +739,23 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
       if (tur === "hava") return null;
     }
   }
+  // Qaynar hadisə: fasilə və mənbə həddi gözlənmir (qaynarlar, qaynarDue). Mənbənin öz faylı yoxdursa (yalnız real kadr) hadisə
+  // QAYNAR_TEKRAR_DEQ dəqiqə yenidən sınanmır (state.qy), adi seçim davam edir.
+  const qo = qaynarOptions(env);
+  if (!only && post && qo.on && ["", "avtomatik", "xeber"].includes(tur) && env.MENBE_VIDEO !== "0") {
+    const hot = qaynarlar(articles, now, state, opt, qo), why = hot.length ? qaynarDue(state, now, opt, qo) : "";
+    if (hot.length && why) log(`video: qaynar hadisə var, amma ${why} — ${hot[0].title}`);
+    if (hot.length && !why) {
+      const h = hot[0];
+      log(`video: QAYNAR hadisə — ${h.say} mənbə, ${qo.n}-si ${qo.deq} dəqiqədə (ilk xəbər ${bakuHHMM(h.ilk)}, siqnal ${bakuHHMM(h.siqnal)} Bakı) — fasilə və mənbə həddi ötürülür: ${h.title}`);
+      const info = new Map(hot.flatMap(x => x.ids.map(id => [id, { ilk: new Date(x.ilk).toISOString(), siqnal: new Date(x.siqnal).toISOString(), say: x.say }])));
+      const r = await xeberSec({ articles, env, now, state, f, policy, cats, dir, log, arxiv, only, opt, post, menbe, kadr, sekil, memo: new Map(), qaynar: info }, true);
+      if (r.x) return r.x;
+      const t = Math.floor(now / 1000);
+      for (const x of hot) for (const id of x.ids) (state.qy ||= {})[id] = t;
+      log("video: qaynar hadisədən video alınmadı (mənbənin öz faylı, kadr yoxlaması və ya mətn) — adi seçim");
+    }
+  }
   if (!only && post) {   // yalnız hazırlama (önizləmə) fasilə gözləmir
     const why = due(state, now, opt);
     if (why) { log(`video: ${why}`); return null; }
@@ -704,12 +814,12 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
 // kadr: yalnız öz görüntülü xəbər (pick kadr). Qaytarır: { x } — seçildi; { dur: true } — bu dövrədə video yoxdur (Gemini); {} — xəbər yoxdur.
 // Mənbənin öz videosunun kadrları seçimin içində yoxlanır (kadrYoxla; media qaydası, sahib, 2026-11-27): qan, meyit, çılpaqlıq, azyaşlı
 // zərərçəkənin üzü varsa xəbər ötürülür (növbəti namizəd); əl ilə seçilən xəbərdə (VIDEO_XEBER) isə yalnız mənbə videosu atılır.
-async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, arxiv, only, opt, post, menbe, memo, kadr: kadrYoxla = MV.kadrYoxla, sekil = VSK.sekiller }, kadr) {
+async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, arxiv, only, opt, post, menbe, memo, kadr: kadrYoxla = MV.kadrYoxla, sekil = VSK.sekiller, qaynar = null }, kadr) {
   const footage = VS.goruntuVar(env, arxiv), real = realKadr(env, only);
   let got = null, sc = null, klip = [], mv = null;
   const sil = m => { if (m?.file) fs.rmSync(path.join(dir, m.file), { force: true }); };
   for (let i = 0; i < SECIM_MAX; i++) {
-    got = await pick({ articles, state, now, opt, fetch: f, policy, log, only, kadr, menbe, env, dir, memo });
+    got = await pick({ articles, state, now, opt, fetch: f, policy, log, only, kadr, menbe, env, dir, memo, qaynar });
     if (!got) break;
     // Yalnız real kadr (sahib, 2026-11-29): mənbə videosu Gemini-dən əvvəl yoxlanır — yoxdursa xəbər ötürülür, ssenari yazılmır.
     const realBu = real && !xidmetXeberi(got.a);
@@ -770,6 +880,7 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
   const x = { ...entry(got.a, sc?.text || got.text, cats), ...(sc?.text ? { ssenari: "gemini" } : {}), ...(sc?.etiket?.length ? { hashtags: sc.etiket } : {}),
     ...(klip.length ? { klipler: klip.map(k => k.file), goruntu: klip.map(goruntuSetir), goruntuMenbe: VS.kredit(klip) } : {}),
     ...(mv ? { menbeVideo: mv } : {}), ...(real && !xidmetXeberi(got.a) ? { yalnizReal: true } : {}),
+    ...(qaynar ? { qaynar: (got.qrup || [got.a.id]).map(id => qaynar.get(id)).find(Boolean) || null } : {}),
     ...(sk.list.length ? { sekiller: sk.list, goruntu: [{ p: "Mənbə" }], goruntuMenbe: sk.kredit } : {}) };
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(x, null, 1));
   if (post) {
@@ -779,7 +890,7 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
     for (const id of got.qrup || []) if (id !== x.id) (state.q ||= {})[id] = t;
     for (const k of klip) (state.klip ||= {})[`${k.p}:${k.id}`] = t;
   }
-  log(`video: seçildi — ${x.title} (${x.link})${kadr ? " — öz görüntüsü ilə, X və dünya videosundan əvvəl" : ""}`);
+  log(`video: seçildi — ${x.title} (${x.link})${x.qaynar ? ` — QAYNAR hadisə: ilk xəbər ${bakuHHMM(Date.parse(x.qaynar.ilk))}, siqnal ${bakuHHMM(Date.parse(x.qaynar.siqnal))} (Bakı), seçim ilk xəbərdən ${Math.round((now - Date.parse(x.qaynar.ilk)) / 60e3)} dəq sonra` : kadr ? " — öz görüntüsü ilə, X və dünya videosundan əvvəl" : ""}`);
   output("hazir", "1");
   return { x };
 }
@@ -828,11 +939,13 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
 // Seçimdən əvvəl ucuz yoxlama (sosial-video.yml «Vaxtdır?», 2026-11-29 auditi): hava videosunun da, xəbər videosunun da vaxtı deyilsə
 // (gecə, fasilə, gündəlik hədd) sec heç nə hazırlamır — ffmpeg-in qurulması (~35 s) ötürülür. Əl ilə seçim, növ və önizləmə həmişə «lazım».
 // Qayda sec-dəkinin eynisidir: havaDue və due (X, dünya, kanal videoları due-dan sonradır).
-function vaxtLazim(state, now, env = process.env, log = () => {}) {
+function vaxtLazim(state, now, env = process.env, log = () => {}, articles = []) {
   const tur = String(env.VIDEO_TUR || "").trim();
   if (env.VIDEO_PAYLAS === "0" || String(env.VIDEO_XEBER || "").trim() || !["", "avtomatik"].includes(tur)) return true;
   const hava = havaDue(state, now, havaOptions(env)), why = due(state, now, options(env));
   if (!hava || !why) return true;
+  const qo = qaynarOptions(env), opt = options(env);
+  if (articles.length && qaynarlar(articles, now, state, opt, qo).length && !qaynarDue(state, now, opt, qo)) { log("video: qaynar hadisə var — fasilə gözlənmir"); return true; }
   log(`video: ${why} — ffmpeg qurulmur`);
   return false;
 }
@@ -840,7 +953,15 @@ async function main() {
   const [cmd, a1, a2] = process.argv.slice(2);
   const stateFile = process.env.VIDEO_STATE || ".sosial-video/state.json";
   const now = Date.now(), state = readState(stateFile, now);
-  if (cmd === "vaxt") { output("lazim", vaxtLazim(state, now, process.env, console.log) ? "var" : "yox"); return; }
+  // Lent: data/news.json + canlı lent (qaynar hadisə üçün; QAYNAR_CANLI=0 söndürür), sonra saytın qaydası (qırmızı xətt 2).
+  const lent = async file => {
+    const app = require("./topics.cjs").loadApp(path.resolve("."));
+    let list = file && fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")).articles || [] : [];
+    if (qaynarOptions().on) list = await canliLent(list, { now, log: console.log });
+    return { app, articles: list.filter(a => !app.policyViolation(a)) };
+  };
+  if (cmd === "vaxt") { const { articles } = a1 ? await lent(a1) : { articles: [] }; output("lazim", vaxtLazim(state, now, process.env, console.log, articles) ? "var" : "yox"); return; }
+  if (cmd === "qaynar") { const { articles } = await lent(a1); const r = await qaynarTetik({ articles, state, now }); output("var", r.hot.length ? "1" : "0"); output("dispatch", r.dispatched ? "1" : "0"); return; }
   if (cmd === "numune") {
     const x = JSON.parse(fs.readFileSync(a1, "utf8"));
     fs.mkdirSync(a2, { recursive: true });
@@ -868,8 +989,7 @@ async function main() {
     // düşə bilərdi (qan qadağası). Qayda eynidir (vaxtLazim), bu yalnız ehtiyatdır.
     if (process.env.VIDEO_LAZIM === "yox") { console.log("video: vaxt deyil («Vaxtdır?» addımı) — seçim işləmir"); return; }
     // Qırmızı xətt 2, ikinci qapı: lent saytın öz qaydasından keçir; qayda faylı oxunmasa xəta ilə dayanır (heç nə seçilmir).
-    const app = require("./topics.cjs").loadApp(path.resolve("."));
-    const articles = (JSON.parse(fs.readFileSync(a1, "utf8")).articles || []).filter(a => !app.policyViolation(a));
+    const { app, articles } = await lent(a1);
     // xarici: dünya və X videolarının mənbəsi lentin siyahısında deyil — xarici mənbə qaydası (topics.cjs xariciPozur).
     await sec({ articles, state, now, policy: a => app.policyViolation(a), xarici: a => app.xariciPozur(a), cats: app.CATS, dir: a2, app, arxiv: VA.kitabxana(process.env, console.log) });
     writeState(stateFile, state);
@@ -888,5 +1008,5 @@ async function main() {
 }
 
 module.exports = { options, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
-  maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, xidmetXeberi, REAL_YOX, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz };
+  maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });
