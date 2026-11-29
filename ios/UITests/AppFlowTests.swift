@@ -10,6 +10,8 @@ final class AppFlowTests: XCTestCase {
         app = XCUIApplication()
         app.launchArguments += ["-8ulduz-theme", "dark"]
         dismissSystemAlert()
+        // Sürət ölçüsü açılışları özü edir: sistem pəncərəsinin 2 saniyəlik gözləməsi ölçüyə düşməsin.
+        if name.contains("test0") { return }
         app.launch()
         dismissSystemAlert()
     }
@@ -47,6 +49,93 @@ final class AppFlowTests: XCTestCase {
     /// Əsas karuselin ulduzu lent ekrana düşəndə görünür.
     private func waitForFeed() {
         XCTAssertTrue(app.buttons["Yadda saxla"].firstMatch.waitForExistence(timeout: 60), "Lent 60 saniyədə gəlmədi")
+    }
+
+    // MARK: - Açılış sürəti (sahib 2026-11-29: «gözqırpımı»)
+
+    private func seconds(_ start: Date) -> Double { Date().timeIntervalSince(start) }
+    private func fmt(_ v: Double?) -> String { v.map { String(format: "%.2f s", $0) } ?? "—" }
+    private func median(_ v: [Double]) -> Double? { v.isEmpty ? nil : v.sorted()[v.count / 2] }
+
+    /// Saytın dəqiqəlik faylındakı ən yeni xəbər: bildiriş və vidcet məhz bu fayldan xəbər götürür.
+    private func newestLiveArticle() async -> (id: String, url: String, inFullFeed: Bool)? {
+        struct Row: Decodable { let id: String; let sourceUrl: String? }
+        struct Feed: Decodable { let articles: [Row] }
+        let minute = Int(Date().timeIntervalSince1970 / 60)
+        guard let latestURL = URL(string: "https://8ulduz.az/data/latest.json?t=\(minute)"),
+              let newsURL = URL(string: "https://8ulduz.az/data/news.json?t=\(minute)"),
+              let (data, _) = try? await URLSession.shared.data(from: latestURL),
+              let first = (try? JSONDecoder().decode(Feed.self, from: data))?.articles.first else { return nil }
+        var inFull = false
+        if let (news, _) = try? await URLSession.shared.data(from: newsURL), let feed = try? JSONDecoder().decode(Feed.self, from: news) {
+            inFull = feed.articles.contains { $0.id == first.id }
+        }
+        return (first.id, first.sourceUrl ?? "", inFull)
+    }
+
+    /// Simulyatorda real lentlə: ilk quraşdırmadan sonrakı açılış (keş boş), keşli soyuq açılış, arxa plandan qayıdış,
+    /// bildiriş/vidcet keçidi ilə soyuq açılış. Vaxt: açılış əmrindən ilk xəbər kartı (və ya xəbərin önizləməsi) görünənə qədər.
+    /// Nəticə `SCREENSHOT_DIR/acilis.md`-yə yazılır, CI onu işin xülasəsinə qoyur. Ölçüdür: test yalnız lent heç gəlməsə düşür.
+    @MainActor
+    func test0_openSpeed() async throws {
+        let feed = app.buttons["Yadda saxla"].firstMatch
+        var rows: [(String, String)] = []
+
+        var start = Date()
+        app.launch()
+        XCTAssertTrue(feed.waitForExistence(timeout: 60), "Lent 60 saniyədə gəlmədi")
+        rows.append(("İlk açılış, keş boş", fmt(seconds(start))))
+        sleep(4) // şəbəkə dövrəsi bitsin, keş yazılsın
+        dismissSystemAlert()
+
+        var cold: [Double] = []
+        for _ in 0..<3 {
+            app.terminate()
+            start = Date()
+            app.launch()
+            if feed.waitForExistence(timeout: 30) { cold.append(seconds(start)) }
+            sleep(3)
+        }
+        rows.append(("Soyuq açılış, keşli (median; hamısı)", "\(fmt(median(cold))) (\(cold.map { String(format: "%.2f", $0) }.joined(separator: ", ")))"))
+
+        var warm: [Double] = []
+        for _ in 0..<3 {
+            XCUIDevice.shared.press(.home)
+            sleep(2)
+            start = Date()
+            app.activate()
+            if feed.waitForExistence(timeout: 30) { warm.append(seconds(start)) }
+            sleep(1)
+        }
+        rows.append(("Arxa plandan qayıdış (median)", fmt(median(warm))))
+
+        if let item = await newestLiveArticle() {
+            var parts = URLComponents()
+            parts.scheme = "ulduz8"
+            parts.host = "xeber"
+            parts.path = "/" + item.id
+            parts.queryItems = [URLQueryItem(name: "u", value: item.url)]
+            if let link = parts.url {
+                app.terminate()
+                start = Date()
+                app.open(link)
+                let opened = app.buttons["Xəbərin tam mətnini mənbədə oxu"].waitForExistence(timeout: 20)
+                let note = item.inFullFeed ? "xəbər tam lentdə var" : "xəbər yalnız dəqiqəlik faylda"
+                rows.append(("Bildiriş/vidcet keçidi, soyuq (\(note))", opened ? fmt(seconds(start)) : "önizləmə açılmadı (mənbə saytı açıldı və ya xəbər tapılmadı)"))
+            }
+        }
+
+        let report = "### iOS açılış sürəti (simulyator, real lent)\n\n| Hal | Vaxt |\n|---|---|\n" + rows.map { "| \($0.0) | \($0.1) |" }.joined(separator: "\n") + "\n"
+        print(report)
+        let attachment = XCTAttachment(string: report)
+        attachment.name = "acilis"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        if let dir = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"], !dir.isEmpty {
+            try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+            try? report.write(toFile: URL(fileURLWithPath: dir).appendingPathComponent("acilis.md").path, atomically: true, encoding: .utf8)
+        }
+        app.terminate()
     }
 
     func test1_screens() throws {
