@@ -331,27 +331,8 @@ export function mountTeam(d) {
     return `${head}${tg}${tabs}${body}${source(docs)}`;
   }
 
-  function openSheet() {
-    const sheet = S.teamSheet;
-    if (!sheet) return;
-    const dlg = document.createElement("dialog");
-    dlg.className = "tm-sheet";
-    dlg.innerHTML = `<div class="tm-sheet-h"><h2>${esc(sheet.title)}</h2><button type="button" data-tm-close aria-label="Bağla">×</button></div><div class="tm-sheet-b">${sheet.html}</div>`;
-    document.body.append(dlg);
-    history.pushState({ tmSheet: 1 }, "", location.href);
-    const close = () => dlg.close();
-    window.addEventListener("popstate", close);
-    window.addEventListener("hashchange", close);
-    dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-tm-close]")) close(); });
-    dlg.addEventListener("close", () => {
-      window.removeEventListener("popstate", close);
-      window.removeEventListener("hashchange", close);
-      dlg.remove();
-      if (history.state?.tmSheet) history.back();
-    });
-    dlg.showModal();
-  }
-  document.addEventListener("click", e => { if (e.target.closest?.("[data-tm-sheet]")) openSheet(); });
+  // «Bütün oyunlar» pəncərəsi oyunlar.js-dədir (bu faylın 30 KB həddi).
+  document.addEventListener("click", e => { if (e.target.closest?.("[data-tm-sheet]")) { const O = oyun(); O ? O.sheet(S.teamSheet, esc) : S.oyunP?.then(() => S.oyun?.sheet(S.teamSheet, esc)); } });
   document.addEventListener("change", e => { if (e.target.matches?.("[data-tm-go]")) location.hash = e.target.value; });
   return { view, topicFor, newsOf };
 }
