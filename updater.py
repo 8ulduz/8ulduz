@@ -2937,7 +2937,9 @@ def update_archive(now=None):
         ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
         _write_atomic(path, json.dumps({"at": now, "grouped": 2, "articles": kept}, ensure_ascii=False, separators=(",", ":")))
         for old in aliases:  # köhnə fayl boşalır: növbəti dəfə eyni xəbər yenidən köçürülməsin
-            if old.exists():
+            # Artıq boş olan fayl yenidən yazılmır (kod auditi 2026-11-29): arxiv/sehiyye.json və texnologiya.json hər saat yalnız
+            # yeni «at» ilə yazılırdı — main-ə hər saat iki boş dəyişiklik.
+            if old.exists() and (_read_json(old, {}).get("articles") if isinstance(_read_json(old, {}), dict) else True):
                 _write_atomic(old, json.dumps({"at": now, "articles": []}, separators=(",", ":")))
     _save_cache(ARCHIVE_OG_FILE, images)
 
@@ -7777,6 +7779,7 @@ def fill_og_images(articles, limit=120):
     except Exception:
         cache = {}
     previous_meta = cache.pop("_meta", {})
+    read_keys = set(cache)   # oxunan andakı açarlar: yazmazdan əvvəl --og prosesinin arada əlavə etdikləri bununla tapılır
     retry_after = previous_meta.get("retryAfter", {}) if isinstance(previous_meta, dict) else {}
     now_ts = datetime.datetime.now(datetime.timezone.utc).timestamp()
     for k in [k for k, v in cache.items() if v and _is_generic_img(v)]:
@@ -7838,6 +7841,22 @@ def fill_og_images(articles, limit=120):
     # şəkilsiz qayıdır, hər yavaş dövrədə eyni 50 səhifə yenidən sorğulanırdı (2026-10-31).
     keep |= set([k for k in cache if k not in keep][-OG_KEEP_OUTSIDE:])
     trimmed = {k: v for k, v in cache.items() if k in keep}
+    # Təzə şəkil prosesi (--og, 30 saniyədən bir) bu faylı arada yazır (kod auditi 2026-11-29): burada fayl əvvəldə oxunur, 120-dək səhifə
+    # soruşulur (dəqiqəyədək), sonra bütöv yazılırdı — arada tapılan şəkillər və onların «yenidən soruşma» vaxtları silinir, təzə
+    # xəbər bir dövrə də şəkilsiz qalır və səhifəsi yenidən soruşulurdu. Yazmazdan əvvəl fayl bir də oxunur: bizdə olmayan açar və
+    # bizdə boş olan şəkil ondan götürülür (fill_fresh_og da belə birləşdirir).
+    latest = _read_json(OG_FILE, {})
+    latest = latest if isinstance(latest, dict) else {}
+    for k, v in latest.items():
+        if k != "_meta" and isinstance(v, str) and (k not in read_keys or (v and k in trimmed and not trimmed[k])):
+            trimmed[k] = v
+            if v:
+                retry_after.pop(k, None)
+    late_retry = (latest.get("_meta") or {}).get("retryAfter") if isinstance(latest.get("_meta"), dict) else None
+    for k, t in (late_retry if isinstance(late_retry, dict) else {}).items():
+        if k not in read_keys and not trimmed.get(k):
+            retry_after[k] = t
+    keep |= set(trimmed)
     # Diaqnostika (loglara girişsiz): neçə xəbər şəkilsizdir, bu dövrədə neçəsi sorğulandı və tapıldı
     trimmed["_meta"] = {"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                         "todo": len(todo), "batch": len(batch), "found": sum(1 for i in found if i), "error": err,

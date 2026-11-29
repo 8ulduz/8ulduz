@@ -82,7 +82,7 @@ test('gözqırpımı: oxucunun açdığı blok çəkilişi gözləmir (skelet v�
 // həmişə təxirə düşür (readerBusy), ona görə səhifə açıq qaldıqca «HH:MM ölçüsü» və hadisələr köhnəlirdi.
 test('audit 2026-11-29: the open Tıxac page refreshes its measurement by itself (every minute tick, loadTixac throttles to 5 minutes)', () => {
   const app = read('assets/app.js');
-  const tick = app.slice(app.indexOf('let rushWas = bakuRush();'), app.indexOf('if (ASSISTANT_ON) afterNews'));
+  const tick = app.slice(app.indexOf('let rushWas = bakuRush();'), app.indexOf("// Köməkçi və sürücü rejimi (config.js"));
   assert.ok(/const rush = bakuRush\(\), n = route\(\)\.name;[\s\S]*?if \(n === "traffic"\) loadTixac\(\);\s*if \(rush === rushWas\) return;/.test(tick), 'dəqiqəlik sayğac pik saat dəyişməsə də ölçünü soruşur');
   assert.ok(tick.includes('}, 60e3);'));
   const load = app.slice(app.indexOf('function loadTixac() {'), app.indexOf('// Yalnız dəyişən blok yenilənir.'));
