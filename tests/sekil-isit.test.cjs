@@ -162,3 +162,19 @@ test("sekil-isit 7: the video strip's first posters are warmed too — exactly t
   assert.equal(r2.ok, r2.all);
   for (const u of screen) assert.ok(seen.includes(u), "ilk ekran posterlərsiz də isidilir");
 });
+
+// 2026-11-29 (Workers pulsuz həddi): daimi 4xx hər dəqiqə yox, MISS_H saatdan bir soruşulur; 429/5xx/vaxt həddi növbəti dövrədə.
+test("sekil-isit 8: a permanent 4xx (source blocked by wsrv.nl, missing picture) is not asked again every minute; quota (429), 5xx and timeouts are retried next cycle", async () => {
+  const mem = path.join(tmp(), "isit.json"), urls = I.targets(root, first, HOST), seen = [];
+  const answer = { [urls[0]]: 400, [urls[1]]: 404, [urls[2]]: 429, [urls[3]]: 503 };
+  const run = (now = Date.now()) => I.main([root, path.join(root, "data/first.json"), mem], { IMG_HOST: HOST }, { now, fetchImpl: async u => { seen.push(u); return answer[u] ? new Response("x", { status: answer[u], headers: { "Content-Type": "text/plain" } }) : webp(); } });
+  await run();
+  seen.length = 0;
+  await run();
+  assert.deepEqual(seen.sort(), [urls[2], urls[3]].sort(), "yalnız müvəqqəti xətalar (429, 503) yenidən");
+  seen.length = 0;
+  await run(Date.now() + (I.MISS_H + 0.1) * 3600e3);
+  for (const u of [urls[0], urls[1]]) assert.ok(seen.includes(u), "daimi xəta MISS_H saatdan sonra yenə soruşulur");
+  assert.ok(!seen.includes(urls[5]), "alınmış şəkil yenə soruşulmur");
+  assert.ok(I.MISS_H >= 1 && I.MISS_H <= 6);
+});

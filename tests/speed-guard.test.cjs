@@ -357,3 +357,26 @@ test('speed 2026-11-24: the footer source list uses one collator, keeps the old 
   assert.equal(JSON.stringify(run(ctx, 'trackedSources()')), run(ctx, OLD), 'mənbə reyestri gələndə (qadağan mənbə düşür)');
   assert.ok(!/localeCompare\([^)]*"az"\)/.test(APP), 'localeCompare(…, "az") qalmayıb: hər çağırış yeni kollator qurur');
 });
+
+// 2026-11-29: Cloudflare Workers pulsuz həddi (100 000 sorğu/gün, img + x ortaq) bir günün 6,7 saatında 36% getdi. Hər soyuq ölçü
+// brauzer keşini silir: PR ölçüsü (~35 soyuq açılış) img.8ulduz.az-dan ~500 şəkil istəyirdi, gündə ~40 ölçü. İndi hər ünvan bir
+// ölçüdə Worker-dən bir dəfə alınır, qalanı yaddaşdan — sayğaclar və A/B əvvəlki kimidir.
+test('speed 2026-11-29: the tool asks the image Worker once per picture per run (free Workers quota), keeps request/byte/hero counters honest, and can be switched back with SPEED_IMG_LIVE', () => {
+  const tool = fs.readFileSync(path.join(root, '.github/scripts/speed.cjs'), 'utf8').replace(/\r\n/g, '\n');
+  assert.ok(tool.includes('const IMG_FETCH = IMG_LIVE ? [] : [{ urlPattern: "https://img.8ulduz.az/*", requestStage: "Request" }];'), 'yalnız şəkil keşi tutulur');
+  assert.ok(tool.includes('if (IMG_FETCH.length) await send("Fetch.enable", { patterns: IMG_FETCH });'), 'ölçünün əvvəlindən');
+  assert.ok(tool.includes('if (!imgMem.has(u)) imgMem.set(u, imgGet(u));'), 'eyni ünvan bir dəfə (eyni anda iki sorğu da bir Promise-dir)');
+  assert.ok(/fetch\(u, \{[^\n]*signal: AbortSignal\.timeout\(IMG_MS\)/.test(tool), 'Worker sorğusunun vaxt həddi var');
+  assert.ok(tool.includes('if (!r || r.status >= 500) { imgMem.delete(u); imgStat.failed++; return await send("Fetch.continueRequest"'), 'alınmasa brauzer özü soruşur (ölçü dayanmır)');
+  assert.ok(tool.includes('r.bytes = m.params.encodedDataLength || imgLocal.get(m.params.requestId) || 0; if (!r.bytes) r.cached = true;'), 'yaddaşdan verilən şəkil «keşdən» sayılmır: bayt və heroLoads əvvəlki kimi');
+  assert.ok(tool.includes('[...ZOLAQ_FETCH, ...IMG_FETCH]') && tool.includes('send("Fetch.enable", { patterns: IMG_FETCH }) : send("Fetch.disable")'), 'zolaq sətrindən sonra şəkil tutması qalır');
+  assert.ok(tool.includes('Şəkil keşi (img.8ulduz.az): brauzer'), 'hər ölçü Worker-ə neçə sorğu getdiyini yazır');
+  const wf = fs.readFileSync(path.join(root, '.github/workflows/speed.yml'), 'utf8');
+  assert.ok(!wf.includes('SPEED_IMG_LIVE'), 'CI şəkil keşini hər açılışda canlı soruşmur');
+  // Ölçülər arasında: yaddaş main/gecə ölçüsündə yazılır, PR oxuyur; yalnız 200, ünvan yoxlanır; köhnəsi silinir.
+  assert.ok(tool.includes('if (meta.u === u) { imgStat.disk++;') && tool.includes('if (IMG_DIR && r.status === 200)'), 'yaddaşdan yalnız eyni ünvanın 200 cavabı');
+  assert.ok((wf.match(/SPEED_IMG_DIR: \$\{\{ runner\.temp \}\}\/speed-img/g) || []).length === 2, 'PR/main və gecə ölçüsü yaddaşı işlədir');
+  assert.ok(wf.includes('actions/cache/restore@') && wf.includes('restore-keys: speed-img-') && wf.includes('actions/cache/save@'), 'actions/cache');
+  assert.match(wf, /name: Şəkil yaddaşını saxla\n\s+if: always\(\) && github\.event_name != 'pull_request'/, 'PR yaddaş yazmır (repo keşi dolmasın)');
+  assert.ok(wf.includes('-mtime +2 -delete'), 'köhnə şəkil silinir');
+});
