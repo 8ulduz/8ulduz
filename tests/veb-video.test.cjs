@@ -131,7 +131,7 @@ test("veb-video: one address everywhere — the job writes it, updater.py copies
 test("veb-video: workflow — the web copy is made in the video job, uploaded only after YouTube, only on main, only R2 secrets", () => {
   const wf = read(".github/workflows/sosial-video.yml");
   const step = wf.slice(wf.indexOf("- name: Veb nüsxə"), wf.indexOf("- name: Paylaş"));
-  assert.match(step, /if: steps\.sec\.outputs\.hazir == '1' && steps\.yoxla\.outcome == 'success'\n\s+continue-on-error: true\n/, "alınmasa paylaşma dayanmır");
+  assert.match(step, /if: steps\.sec\.outputs\.hazir == '1' && steps\.yoxla\.outcome == 'success' && steps\.ortuk\.outputs\.ok == '1'\n\s+continue-on-error: true\n/, "alınmasa paylaşma dayanmır; yad örtük qalıbsa veb nüsxə də yoxdur");
   assert.ok(step.includes("node .github/scripts/veb-video.cjs hazirla video-out/video.mp4 video-out/veb.mp4"));
   assert.ok(wf.indexOf("- name: Veb nüsxə") < wf.indexOf("- name: Video (artefakt, 3 gün)"), "veb.mp4 artefaktdadır");
   const job = wf.slice(wf.indexOf("\n  veb-video:"));
