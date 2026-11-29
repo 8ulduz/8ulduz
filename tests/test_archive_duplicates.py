@@ -67,5 +67,29 @@ class ArchiveDuplicatesTest(unittest.TestCase):
                     updater.update_archive(now + updater.ARCHIVE_EVERY_S + 2)
 
 
+class RetiredSectionFileTest(unittest.TestCase):
+    def test_an_already_empty_alias_file_is_not_rewritten_every_hour(self):
+        """Kod auditi 2026-11-29: köhnə bölmə faylı (arxiv/texnologiya.json → tehsil) boşaldıqdan sonra da hər saat yalnız yeni «at»
+        ilə yazılırdı: main-ə hər saat boş dəyişiklik. Dolu fayl əvvəlki kimi bir dəfə köçürülüb boşaldılır."""
+        self.assertEqual(updater.SECTION_ALIASES.get("texnologiya"), "tehsil")
+        now = datetime.datetime(2026, 11, 7, 8, tzinfo=datetime.timezone.utc).timestamp()
+        row = {"id": "a" * 16, "title": "Yeni telefon təqdim olunub", "source": "APA", "sourceUrl": "https://apa.az/texno/1", "category": "tehsil",
+               "publishedAt": "2026-11-07T07:00:00+00:00", "lang": "az"}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            alias = root / "texnologiya.json"
+            with patch.object(updater, "ARCHIVE_DIR", root), patch.object(updater, "ARCHIVE_OG_FILE", root / "og.json"), \
+                 patch.object(updater, "SECTIONS", [("tehsil", "Təhsil", "")]), \
+                 patch.object(updater, "read_feed", return_value=[dict(row, id="b" * 16, sourceUrl="https://apa.az/gundem/2", category="gundem")]), \
+                 patch.object(updater, "feed_backlog", return_value=[]), patch.object(updater, "bulk_dated_sources", return_value=set()), \
+                 patch.object(updater, "dead_links", return_value=set()), patch.object(updater, "update_share_index"):
+                alias.write_text(json.dumps({"at": now - 7200, "articles": [row]}), encoding="utf-8")
+                updater.update_archive(now)
+                self.assertEqual(json.loads(alias.read_text(encoding="utf-8")), {"at": now, "articles": []}, "dolu köhnə fayl köçürülüb boşalır")
+                self.assertEqual([a["sourceUrl"] for a in json.loads((root / "tehsil.json").read_text(encoding="utf-8"))["articles"]], [row["sourceUrl"]])
+                updater.update_archive(now + updater.ARCHIVE_EVERY_S + 1)
+                self.assertEqual(json.loads(alias.read_text(encoding="utf-8"))["at"], now, "artıq boş olan fayl yenidən yazılmır")
+
+
 if __name__ == "__main__":
     unittest.main()

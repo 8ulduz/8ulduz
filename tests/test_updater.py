@@ -1942,6 +1942,30 @@ class SectionPagesTest(unittest.TestCase):
         with patch.object(updater.urllib.request, "urlopen", side_effect=TimeoutError()):
             self.assertIsNone(updater._fetch_og("https://report.az/1"))
 
+    def test_the_slow_pass_does_not_wipe_what_the_fresh_image_pass_wrote_meanwhile(self):
+        """Kod auditi 2026-11-29: yavaş dövrə og.json-u əvvəldə oxuyur, 120-dək səhifə soruşur, sonra bütöv yazırdı. Arada təzə şəkil
+        prosesinin (--og, 30 saniyədən bir) yazdığı şəkil və «yenidən soruşma» vaxtı silinirdi."""
+        with tempfile.TemporaryDirectory() as tmp, patch.object(updater, "OUT_DIR", pathlib.Path(tmp)), patch.object(updater, "OG_FILE", pathlib.Path(tmp) / "og.json"), \
+                patch.object(updater, "IMG_CHECK_FILE", pathlib.Path(tmp) / "img.json"):
+            og = pathlib.Path(tmp) / "og.json"
+            og.write_text(json.dumps({"https://x.az/kohne": "https://x.az/k.jpg", "https://x.az/bos": "", "_meta": {"retryAfter": {}}}), encoding="utf-8")
+            def page(url, skip=()):
+                # səhifə soruşularkən --og prosesi faylı yazır: yeni xəbərin şəkli, əvvəl boş olanın şəkli, bir «yenidən soruş» vaxtı
+                doc = json.loads(og.read_text(encoding="utf-8"))
+                doc.update({"https://x.az/teze": "https://x.az/t.jpg", "https://x.az/bos": "https://x.az/b.jpg", "https://x.az/gozle": ""})
+                doc["_meta"] = {"retryAfter": {"https://x.az/gozle": 9999999999}}
+                og.write_text(json.dumps(doc), encoding="utf-8")
+                return "https://x.az/y.jpg"
+            rows = [{"sourceUrl": "https://x.az/yavas"}, {"sourceUrl": "https://x.az/kohne"}, {"sourceUrl": "https://x.az/bos", "imageUrl": "https://x.az/lent.jpg"}]
+            with patch.object(updater, "_fetch_og", side_effect=page):
+                updater.fill_og_images(rows)
+            doc = json.loads(og.read_text(encoding="utf-8"))
+        self.assertEqual(doc["https://x.az/yavas"], "https://x.az/y.jpg", "yavaş dövrənin öz tapdığı")
+        self.assertEqual(doc["https://x.az/teze"], "https://x.az/t.jpg", "arada yazılan yeni şəkil qalır")
+        self.assertEqual(doc["https://x.az/bos"], "https://x.az/b.jpg", "arada tapılan şəkil boş cavabın üstünə yazılır")
+        self.assertEqual(doc["https://x.az/kohne"], "https://x.az/k.jpg")
+        self.assertEqual(doc["_meta"]["retryAfter"].get("https://x.az/gozle"), 9999999999, "«yenidən soruşma» vaxtı itmir")
+
     def test_found_image_survives_while_the_story_is_out_of_the_list(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(updater, "OUT_DIR", pathlib.Path(tmp)), patch.object(updater, "OG_FILE", pathlib.Path(tmp) / "og.json"), patch.object(updater, "IMG_CHECK_FILE", pathlib.Path(tmp) / "c.json"):
             with patch.object(updater, "_fetch_og", return_value="https://x.az/a.jpg") as fetch:
