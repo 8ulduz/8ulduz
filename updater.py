@@ -279,7 +279,7 @@ PRESIDENT_WEAK_RX = re.compile(r"(?<!\w)(?:prezident(?!i(?!\w)|in[iəd]|l)|dövl
 PRESIDENT_WEAK_EXTRA = ["sərəncam", "fərman", "təltif"]
 # Ölkəsiz söz sübut deyil (sahib, 2026-11-29: «bu problem bir daha olmasın! Zuğulbaya yad xəbər düşməsin!»). Bakupost-un «Nazir bu
 # xəbəri prezidentə ağlayaraq çatdırdı» başlığı (Türkiyə Prezidenti, xülasəsi boş) Zuğulbada idi; son 7 günün arxivində başlığında ad
-# olmayan 88 azərbaycanca qeyddən 11-i yad idi (Monteneqro, ABŞ, Gürcüstan, Ermənistan, NVIDIA və klub prezidentləri). Başlıqda yalnız
+# olmayan 86 azərbaycanca qeyddən 11-i yad idi (Monteneqro, ABŞ, Gürcüstan, Ermənistan, NVIDIA və klub prezidentləri). Başlıqda yalnız
 # «prezident», «dövlət başçısı», «vitse-prezident», «Ali Baş Komandan», «Prezident Aparatı» varsa xəbər Zuğulbaya yalnız müsbət sübutla
 # düşür: xülasədə, eyni hadisənin qrupunda və ya (yavaş dövrədə oxunan) mətnin girişində ad. Sübut yoxdursa öz adi bölməsində qalır.
 PRESIDENT_UNNAMED = {"ali baş komandan", "prezident aparatı"}
