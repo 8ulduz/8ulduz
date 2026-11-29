@@ -43,10 +43,22 @@ jobs:
           MAPBOX_TOKEN: ${{ secrets.MAPBOX_TOKEN }}
         run: |
           # Əvvəlki ölçü budağın özündən (raw.githubusercontent ~5 dəq köhnə nüsxə verir: 6 dəqiqəlik ölçüdə son nöqtə itərdi).
-          if git fetch -q --depth=1 origin tixac; then src() { git show "FETCH_HEAD:$1"; }
-          else src() { curl -fsS --max-time 10 "https://raw.githubusercontent.com/${{ github.repository }}/tixac/$1?t=$(date +%s)"; }; fi
-          for f in tixac tarix hafta; do src "$f.json" > "/tmp/$f.json" 2>/dev/null || echo '{}' > "/tmp/$f.json"; done
-          node .github/scripts/tixac.cjs out /tmp/tixac.json /tmp/tarix.json /tmp/hafta.json
+          # Budaq oxunmasa ölçü ötürülür (kod auditi 2026-11-29). Əvvəl oxunmayan fayl «{}» sayılırdı: tixac.cjs boşdan başlayırdı və
+          # növbəti addım budağı məcburi göndərirdi — tarix.json (30 saat) və hafta.json (8 gün) silinərdi (dünənlə müqayisə və
+          # həftəlik xəbər bunlardandır). Boş başlanğıc yalnız budaq doğrudan yoxdursa (ls-remote çıxış kodu 2), arxiv.yml-dakı kimi.
+          tmp="${RUNNER_TEMP:-/tmp}"
+          if git fetch -q --depth=1 origin tixac; then
+            for f in tixac tarix hafta; do git show "FETCH_HEAD:$f.json" > "$tmp/$f.json" 2>/dev/null || echo '{}' > "$tmp/$f.json"; done
+          else
+            code=0
+            git ls-remote --exit-code --heads origin tixac >/dev/null 2>&1 || code=$?
+            if [ "$code" != 2 ]; then
+              echo "::error::tixac budağı oxunmadı (ls-remote: $code): bu ölçü ötürülür, budağa toxunulmur"
+              exit 1
+            fi
+            for f in tixac tarix hafta; do echo '{}' > "$tmp/$f.json"; done
+          fi
+          node .github/scripts/tixac.cjs out "$tmp/tixac.json" "$tmp/tarix.json" "$tmp/hafta.json"
       - name: «tixac» budağına yaz
         if: github.event_name != 'push' && github.ref == 'refs/heads/main'
         env:
