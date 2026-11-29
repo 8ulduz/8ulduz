@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Videonun səs qrupu və oxunuş sınağının qolu (sahib, 2026-11-29; docs/sosial-video.md «Oxunuş qaydası və sınaq»).
+
+Qrup mənbə videosunun öz səsinə görədir:
+  1  azərbaycanca danışıq var      -> diktor yoxdur: orijinal səs + altda başlıq (şərh paylaşım mətnində)
+  2  xarici dildə danışıq          -> sınaq: «oxunus» (azərbaycanca diktor) ↔ «altyazi» (orijinal səs + azərbaycanca yazı)
+  3  danışıq yoxdur (qəza, kamera) -> sınaq: «oxunus» ↔ «orijinal» (hadisənin öz səsi + yazı)
+  4  hava, tıxac, valyuta; görüntüsüz video -> oxunuş qalır
+
+Sınaq qolu xəbərin nömrəsinin cütlüyü ilə seçilir (sha1 % 2): növbə ilə, keş itsə də eyni xəbər eyni qolu alır.
+Ölçü: ffprobe (səs axını), ffmpeg volumedetect (orta səviyyə), faster-whisper «base» (ilk 30 s: dil, ehtimal, nitqin uzunluğu; VAD).
+Pulsuzdur, GitHub Actions-da işləyir. Alınmasa xeber.json dəyişmir — video əvvəlki kimi oxunuşla gedir.
+
+İşlədilmə: python3 video_qrup.py <qovluq>/xeber.json
+Söndürmək: VIDEO_SES_QRUP=0 (hamısı oxunuşla), VIDEO_SINAQ=0 (2 və 3 oxunuşla, 1 orijinal səslə).
+"""
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+
+NITQ_MIN_S = 2.5      # bundan az danışıq — «danışıq yoxdur» (bir-iki söz, qışqırıq)
+SOZ_MIN = 4
+SESSIZ_DB = -50.0     # orta səviyyə bundan aşağıdırsa səs yoxdur sayılır
+TR_HEDD = 0.85        # azərbaycan saytının videosunda «tr» bundan az əminliklə — azərbaycanca sayılır (Whisper az↔tr qarışdırır)
+YERLI = ("xeber", "kanal", "")   # mənbəsi azərbaycan saytı olan növlər
+
+
+def paritet(xid):
+    return int(hashlib.sha1(str(xid).encode("utf-8")).hexdigest(), 16) % 2
+
+
+def qrup(x, olcu, env=None):
+    """Təmiz qərar: x — xeber.json, olcu — {audio, db, dil, dil_p, nitq_s, soz} və ya None (ölçülmədi). Qaytarır ses_qrup lüğəti."""
+    env = os.environ if env is None else env
+    tur = str(x.get("tur") or "")
+    xid = x.get("id") or ""
+    if env.get("VIDEO_SES_QRUP") == "0":
+        return {"grup": 4, "qol": "oxunus", "sebeb": "VIDEO_SES_QRUP=0"}
+    if tur == "hava" or x.get("xidmet"):
+        return {"grup": 4, "qol": "oxunus", "sebeb": "xidmət videosu (hava, tıxac, valyuta)"}
+    if not (x.get("menbeVideo") or {}).get("file"):
+        return {"grup": 4, "qol": "oxunus", "sebeb": "görüntü mənbənin videosu deyil"}
+    if olcu is None:
+        return {"grup": 4, "qol": "oxunus", "sebeb": "səs ölçülmədi"}
+    out = {k: olcu.get(k) for k in ("audio", "db", "dil", "dil_p", "nitq_s", "soz", "az_p", "tr_p")}
+    if not olcu.get("audio") or (olcu.get("db") is not None and olcu["db"] < SESSIZ_DB):
+        grup, sebeb = 3, "səs yoxdur"
+    elif (olcu.get("nitq_s") or 0) >= NITQ_MIN_S and (olcu.get("soz") or 0) >= SOZ_MIN:
+        dil = olcu.get("dil") or ""
+        if dil == "az" or (dil == "tr" and tur in YERLI and (olcu.get("dil_p") or 0) < TR_HEDD):
+            grup, sebeb = 1, f"azərbaycanca danışıq ({dil} {olcu.get('dil_p', 0):.2f})"
+        else:
+            grup, sebeb = 2, f"xarici dildə danışıq ({dil} {olcu.get('dil_p', 0):.2f})"
+    else:
+        grup, sebeb = 3, f"danışıq yoxdur ({olcu.get('nitq_s') or 0:.1f} s nitq)"
+    sinaq = env.get("VIDEO_SINAQ") != "0"
+    par = paritet(xid)
+    if grup == 1:
+        qol = "orijinal"
+    elif grup == 2:
+        qol = ("oxunus", "altyazi")[par] if sinaq else "oxunus"
+    else:
+        qol = ("oxunus", "orijinal")[par] if sinaq else "oxunus"
+    return {"grup": grup, "qol": qol, "sebeb": sebeb, **{k: v for k, v in out.items() if v is not None}}
+
+
+def tetbiq(x, q):
+    """ses_qrup-u xeber.json-a yazır: oxunuşsuz qolda diktor yoxdur (ses: false), montaj orijinal səsi götürür (orijinal_ses)."""
+    x = dict(x)
+    x["ses_qrup"] = q
+    if q["qol"] != "oxunus":
+        x["ses"] = False
+        x["orijinal_ses"] = True
+        if q["grup"] == 1:
+            x["yalniz_basliq"] = True   # danışıq özü danışır: ekranda yalnız başlıq zolağı, şərh paylaşım mətnindədir
+    return x
+
+
+def olc(fayl, model_adi="base"):
+    def run(args):
+        return subprocess.run(args, capture_output=True, text=True, timeout=180)
+    pr = run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "json", fayl])
+    st = json.loads(pr.stdout or "{}").get("streams", [])
+    olcu = {"audio": any(s.get("codec_type") == "audio" for s in st)}
+    if not olcu["audio"]:
+        return olcu
+    vd = run(["ffmpeg", "-hide_banner", "-nostats", "-t", "30", "-i", fayl, "-vn", "-af", "volumedetect", "-f", "null", "-"])
+    m = re.search(r"mean_volume:\s*(-?[\d.]+)", vd.stderr or "")
+    olcu["db"] = float(m.group(1)) if m else None
+    # Səs ffmpeg ilə birbaşa massivə (16 kHz, mono, float32): faster-whisper faylı PyAV ilə açanda yeni PyAV versiyası
+    # «metadata_errors» arqumentini qəbul etmir (2026-11-29, iş 46246011595) — massivlə PyAV işə düşmür.
+    pcm = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-t", "30", "-i", fayl, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         capture_output=True, timeout=180).stdout
+    wav = None
+    try:
+        import numpy as np
+        from faster_whisper import WhisperModel
+        audio = np.frombuffer(pcm, dtype=np.float32)
+        if not audio.size:
+            return olcu
+        model = WhisperModel(model_adi, device="cpu", compute_type="int8")
+        segs, info = model.transcribe(audio, language=None, beam_size=1, vad_filter=True, condition_on_previous_text=False)
+        segs = list(segs)
+        probs = dict(info.all_language_probs or [])
+        olcu.update({"dil": info.language, "dil_p": round(float(info.language_probability or 0), 3),
+                     "az_p": round(float(probs.get("az", 0)), 3), "tr_p": round(float(probs.get("tr", 0)), 3),
+                     "nitq_s": round(sum(max(0.0, s.end - s.start) for s in segs), 1),
+                     "soz": sum(len(s.text.split()) for s in segs)})
+    finally:
+        pass
+    return olcu
+
+
+def main():
+    yol = sys.argv[1]
+    qovluq = os.path.dirname(os.path.abspath(yol))
+    with open(yol, encoding="utf-8") as fh:
+        x = json.load(fh)
+    olcu = None
+    fayl = (x.get("menbeVideo") or {}).get("file")
+    if fayl and os.environ.get("VIDEO_SES_QRUP") != "0" and x.get("tur") != "hava" and not x.get("xidmet"):
+        yer = os.path.join(qovluq, fayl)
+        if os.path.exists(yer):
+            try:
+                olcu = olc(yer, os.environ.get("QRUP_MODEL", "base"))
+            except Exception as e:  # noqa: BLE001 — ölçü alınmasa video oxunuşla gedir
+                print(f"video: səs qrupu ölçülmədi — {str(e)[:160]}")
+    q = qrup(x, olcu)
+    with open(yol, "w", encoding="utf-8") as fh:
+        json.dump(tetbiq(x, q), fh, ensure_ascii=False, indent=1)
+    print(f"video: səs qrupu {q['grup']}, qol «{q['qol']}» — {q['sebeb']}"
+          + (f" (dil {q.get('dil')}, az {q.get('az_p')}, tr {q.get('tr_p')}, nitq {q.get('nitq_s')} s, {q.get('soz')} söz, {q.get('db')} dB)" if "dil" in q else "")
+          + f" — {x.get('title', '')}")
+
+
+if __name__ == "__main__":
+    main()

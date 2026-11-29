@@ -531,7 +531,7 @@ function clipFilter(c, i) {
 }
 
 // p (görüntülü video): loqo şəkli aşağı blokdadır (blok().logoY, LF.logoH); p yoxdursa yuxarı zolaqdadır.
-function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = null, p = null }) {
+function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = null, p = null, origAudio = "" }) {
   const D = tl.duration.toFixed(2);
   const plan = shotPlan(clips, tl).map(c => (focus && fitsWide(c) ? { ...c, cx: focus(c) } : c));
   const args = ["-hide_banner", "-loglevel", "error", "-y"];
@@ -558,6 +558,11 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
       ? `[${ai}:a]asplit=2[m][o];[m]atrim=0:${(c.keepUntil - lead).toFixed(3)},asetpts=PTS-STARTPTS[m1];[o]atrim=${(c.outroFrom - lead).toFixed(3)},asetpts=PTS-STARTPTS,adelay=${ms(c.outroAt - c.keepUntil)}:all=1[o1];[m1][o1]concat=n=2:v=0:a=1,adelay=${ms(lead)}:all=1,`
       : `[${ai}:a]adelay=${ms(lead)}:all=1,`;
     audio += `apad,atrim=0:${D},aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]`;
+  } else if (origAudio) {
+    // Orijinal səs (oxunuş sınağı, video_qrup.py): mənbə videosunun öz səsi başdan, görüntü ilə eyni (shotPlan klipi ardıcıl kəsir);
+    // klip bitəndən sonra (və sonluqda) sükut.
+    args.push("-i", origAudio);
+    audio = `[${ai}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11,apad,atrim=0:${D},aresample=48000[a]`;
   } else {
     args.push("-f", "lavfi", "-t", D, "-i", "anullsrc=channel_layout=stereo:sample_rate=48000");
     audio = `[${ai}:a]aformat=sample_fmts=fltp:channel_layouts=stereo[a]`;
@@ -722,15 +727,24 @@ async function render(a, out, opt = {}) {
   const p = prepare(a, { cats, footage: clips.length > 0 || sekiller.length > 0 });
   // klip_boyu (X videosu): video ən azı klipin uzunluğu qədər (həddə qədər) davam edir — baxılan şey görüntünün özüdür.
   if (mv && Number(a.klip_boyu) > 0) p.min_s = Math.min(mv.dur, Number(a.klip_boyu));
+  // Oxunuş sınağı (sahib, 2026-11-29; video_qrup.py): diktorsuz qolda mənbənin öz səsi gedir, video klip boyudur. Azərbaycanca danışıqda
+  // (qrup 1) ekranda yalnız başlıq zolağı qalır — danışıq özü danışır, şərh paylaşım mətnindədir; başqa qollarda şərh yazı ilə gedir.
+  const orijinal = Boolean(a.orijinal_ses && mv);
+  let origAudio = "";
+  if (orijinal) {
+    p.min_s = Math.min(mv.dur, MAX_S);
+    if (a.yalniz_basliq) p.chunks = [];
+    try { if (probe(mv.file).acodec) origAudio = mv.file; } catch {}
+  }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "video-xeber-"));
   try {
-    const wantVoice = opt.voice ?? (a.ses !== false && process.env.VIDEO_SES !== "0");
+    const wantVoice = !orijinal && (opt.voice ?? (a.ses !== false && process.env.VIDEO_SES !== "0"));
     const v = wantVoice ? voice(p, dir, log) : null;
     const tl = timeline(p, v);
     if (sekiller.length) clips = (opt.sekilKlipleri || sekilKlipleri)(sekiller, tl.duration, dir);
     fs.writeFileSync(path.join(dir, "video.ass"), ass(p, tl));
     fs.mkdirSync(path.dirname(out), { recursive: true });
-    run("ffmpeg", ffmpegArgs({ tl, assFile: "video.ass", logo: path.join(ROOT, LOGO.file), voiceFile: v?.file, out, clips, p, focus: c => focusOf(c, { cwd: dir }) }), { cwd: dir, timeout: 900000 });
+    run("ffmpeg", ffmpegArgs({ tl, assFile: "video.ass", logo: path.join(ROOT, LOGO.file), voiceFile: v?.file, out, clips, p, focus: c => focusOf(c, { cwd: dir }), origAudio }), { cwd: dir, timeout: 900000 });
     // Örtük: başlıq yerinə oturub (hərəkəti 0,3 s), birinci altyazı hələ yoxdur — səs və altyazı tl.head[1]-də (LEAD_S) başlayır.
     const cover_s = Math.round(Math.min(1.5, Math.max(0.3, tl.head[1] - 0.05)) * 100) / 100;
     const jpg = out.replace(/\.mp4$/i, "") + ".jpg";
@@ -745,11 +759,12 @@ async function render(a, out, opt = {}) {
       : [cover_s, ...tl.chunks.slice(0, 2).map(c => mid(c.at)), mid([tl.outro[0], tl.duration])];
     const meta = { ...storyFields(a), ...probe(out), cover_s, kadrlar, voice: Boolean(v), ...(v?.motor ? { ses: v.motor } : {}), ...(v ? { oxunan: p.say } : {}), ...(v?.nefes ? { nefes: v.nefes } : {}), parts: 2 + tl.chunks.length, title: p.title,
       ...(mv ? { menbeVideo: true } : {}),
+      ...(a.ses_qrup ? { ses_qrup: a.ses_qrup } : {}), ...(orijinal ? { orijinal_ses: Boolean(origAudio) } : {}),
       ...(sekiller.length ? { sekil: sekiller.length } : {}),
       ...(clips.length ? (shots => ({ goruntu: menbe, klip: new Set(shots.map(s => s.file)).size, kadr: shots.length, kesilen: shots.filter(fitsWide).length }))(shotPlan(clips, tl)) : {}) };
     fs.writeFileSync(out.replace(/\.mp4$/i, "") + ".json", JSON.stringify(meta, null, 1));
     if (opt.keepAss) fs.copyFileSync(path.join(dir, "video.ass"), out.replace(/\.mp4$/i, "") + ".ass");
-    log(`video: ${meta.width}×${meta.height}, ${meta.duration.toFixed(1)} s, ${(meta.bytes / 1e6).toFixed(1)} MB, ${tl.chunks.length} altyazı, ${v ? `səsli (${sesAdi(v.motor)})` : "səssiz"}, ${sekiller.length ? `${meta.kadr} kadr, xəbərin ${sekiller.length} şəkli (${menbe}; yaxınlaşma/sürüşmə)` : clips.length ? `${meta.kadr} kadr, ${meta.klip} klip (${menbe}; ${meta.kesilen} kadr üfüqi, ağıllı kəsildi)` : "xəbər kartı (görüntüsüz)"} — ${p.title}`);
+    log(`video: ${meta.width}×${meta.height}, ${meta.duration.toFixed(1)} s, ${(meta.bytes / 1e6).toFixed(1)} MB, ${tl.chunks.length} altyazı, ${v ? `səsli (${sesAdi(v.motor)})` : orijinal ? (origAudio ? "orijinal səs, diktorsuz" : "diktorsuz, mənbədə səs yoxdur") : "səssiz"}${a.ses_qrup ? `, səs qrupu ${a.ses_qrup.grup}/${a.ses_qrup.qol}` : ""}, ${sekiller.length ? `${meta.kadr} kadr, xəbərin ${sekiller.length} şəkli (${menbe}; yaxınlaşma/sürüşmə)` : clips.length ? `${meta.kadr} kadr, ${meta.klip} klip (${menbe}; ${meta.kesilen} kadr üfüqi, ağıllı kəsildi)` : "xəbər kartı (görüntüsüz)"} — ${p.title}`);
     return meta;
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });

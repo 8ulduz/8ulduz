@@ -281,6 +281,44 @@ Rəsmi görüş və qəbul xəbəri tutulmayıb. Beşiktaş fiksturasında (`tes
 - Növbədə namizəd: ≤ 6 saat — 17, ≤ 12 saat — 89, ≤ 36 saat — 312.
 - Təklif: hadisə tipli X videosu üçün `X_MAX_SAAT=12` və baxış/saat ilə sıralama.
 
+## Oxunuş qaydası və sınaq (sahib, 2026-11-29)
+
+Rəqiblərin çox baxılan 17 azərbaycanca Reels-ində diktor yoxdur. Onlarda orijinal nitq, musiqi və nitq, ya da hadisənin öz səsi gedir (rəqib təhlili, 29.11). Bizim 142 videomuzun hamısı oxunuşlu idi.
+
+**Qayda.** Qrupu videonun öz səsi təyin edir (`.github/scripts/video_qrup.py`, sosial-video.yml «Səs qrupu» addımı):
+
+| Qrup | Mənbə videosunun səsi | Video |
+|---|---|---|
+| 1 | azərbaycanca danışıq | diktor yoxdur: orijinal səs, ekranda yalnız başlıq zolağı; şərh paylaşım mətnində |
+| 2 | xarici dildə danışıq | sınaq: «oxunus» (azərbaycanca diktor) ↔ «altyazi» (orijinal səs + azərbaycanca yazı) |
+| 3 | danışıq yoxdur (qəza, kamera, küçə) | sınaq: «oxunus» ↔ «orijinal» (hadisənin öz səsi + yazı) |
+| 4 | hava, tıxac, valyuta; görüntüsüz video | oxunuş qalır |
+
+**Ölçü** (pulsuz, Actions-da):
+- ffprobe səs axınını, ffmpeg volumedetect orta səviyyəni yoxlayır (−50 dB-dən aşağı səssiz sayılır).
+- faster-whisper «base» ilk 30 saniyəyə baxır: dil, ehtimal (az/tr ayrıca), VAD ilə nitqin uzunluğu və söz sayı.
+- Danışıq: ən az 2,5 s və 4 söz.
+- Whisper azərbaycanca ilə türkcəni qarışdırır. Ona görə Azərbaycan saytının videosunda «tr» 0,85-dən az əminliklə gəlirsə, azərbaycanca sayılır.
+- Hər videonun qrupu, qolu və ölçüsü jurnala («video: səs qrupu …»), video.json-a və video siyahısına (`state.sx`, 21 gün; FB/IG media nömrələri ilə) yazılır.
+- Yanlış təyinat bu jurnal sətirlərindən ölçülür (dil, az/tr ehtimalı, nitq saniyəsi).
+
+**Sınaq qolu** xəbərin nömrəsinin cütlüyü ilə (sha1 % 2) təyin olunur: hadisələr növbə ilə bölünür, keş itsə də eyni xəbər eyni qolu alır.
+
+**Şərh qaydası** (27.11, ≥ 3 cümlə) qalır:
+- oxunuşlu videoda diktor mətnidir;
+- oxunuşsuz videoda yazı (qrup 2–3) və ya yalnız paylaşım mətni (qrup 1) olur. Paylaşım mətni həmişə şərhin özüdür.
+
+**Montaj** (`video-xeber.cjs`):
+- Diktorsuz qolda mənbə videosunun öz səsi başdan gedir, görüntü ilə eyni (klip ardıcıl kəsilir), video klip boyudur (≤ 60 s).
+- Mənbədə səs yoxdursa sükut olur.
+- Alınmasa (Whisper, şəbəkə) video əvvəlki kimi oxunuşla gedir.
+
+**Söndürmə (Variables):**
+- `VIDEO_SES_QRUP=0` — hamısı oxunuşla.
+- `VIDEO_SINAQ=0` — qrup 2–3 oxunuşla, qrup 1 orijinal səslə.
+
+**Nəticə.** Bir həftədən sonra ara hesabat, iki həftədən sonra qol üzrə cədvəl: baxış, izləmə müddəti, paylaşım (hansı platforma verirsə).
+
 ## Seçimlərimiz
 
 | Nə | Nə etdik | Niyə |
