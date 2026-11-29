@@ -251,6 +251,21 @@ class QuakePlanTest(unittest.TestCase):
         self.assertEqual((auto["key"], auto["worth"], auto["pending"]), ("zelzele-yox-us0000c4", False, True))
         self.assertIn("yoxlamayıb", auto["why"])
 
+    def test_a_quake_just_before_midnight_is_published_after_midnight(self):
+        """Kod auditi 2026-11-29: 23:20-də baş verən, USGS-in gecəyarısından sonra yoxladığı zəlzələ heç vaxt dərc olunmurdu
+        (dünən «hələ yoxlanmayıb», bu gün «bu günün deyil»). Təzə zəlzələ (6 saat) günün dəyişməsinə görə itmir."""
+        late = feat("us0000m1", utc(2026, 11, 9, 19, 20), 6.8, *TURKEY)                      # 9 noyabr 23:20 Bakı
+        earlier = feat("us0000m2", utc(2026, 11, 9, 19, 5), 4.9, *IRAN)                       # 9 noyabr 23:05 Bakı: ayrı xəbərə həddən çox deyil
+        before = om.quake_plan(quakes(feat("us0000m1", utc(2026, 11, 9, 19, 20), 6.8, *TURKEY, status="automatic")), at(2026, 11, 9, 23, 55))[0]
+        self.assertEqual((before["worth"], before["pending"]), (False, True), "gecəyarısından əvvəl: hələ yoxlanmayıb")
+        plan = om.quake_plan(quakes(late, earlier), at(2026, 11, 10, 0, 10))
+        first = next(i for i in plan if i["key"] == "zelzele-region-us0000m1")
+        self.assertTrue(first["worth"])
+        self.assertIn("9 noyabrda Bakı vaxtı ilə saat 23:20-də", first["lead"], "tarix açıq yazılır")
+        self.assertFalse([p for p in first["body"] if p.startswith("Bu gün regionda")], "dünənki təkan «Bu gün» cümləsinə düşmür")
+        stale = om.quake_plan(quakes(feat("us0000m3", utc(2026, 11, 9, 13, 0), 6.0, *TURKEY)), at(2026, 11, 10, 0, 10))
+        self.assertEqual(stale, [], "7 saat əvvəlki dünənki zəlzələ: təzə deyil")
+
     def three(self):
         return quakes(feat("us0000q1", utc(2026, 11, 9, 11, 0), 5.6, *IRAN), feat("us0000q2", utc(2026, 11, 9, 11, 20), 5.0, *TURKEY),
                       feat("us0000q3", utc(2026, 11, 9, 11, 40), 4.8, *TAJIK))
