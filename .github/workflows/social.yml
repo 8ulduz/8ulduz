@@ -6,7 +6,7 @@ name: Profillərdə paylaş
 on:
   # Əsas tətik: xəbər pipeline-ı main-ə yazandan 90 s sonra bu işi dispatch edir (pipeline.sh publish_main, ~10 dəqiqədə bir).
   # GitHub cron-u saatlarla gecikir/atılır (2026-11-05: :47 və :07 gəlmədi), Pages yayımı workflow_run başlatmır; cron ehtiyatdır.
-  # Postlar arası fasilə social.cjs-dədir (SOCIAL_MIN_GAP_MIN, 18 dəq; Instagram IG_MIN_GAP_MIN, 120 dəq): saatda ən çox 3 post.
+  # Postlar arası fasilə social.cjs-dədir (SOCIAL_MIN_GAP_MIN, 18 dəq; Instagram IG_MIN_GAP_MIN, 120 dəq; Telegram 80 dəq, gündə ≤10): saatda ən çox 3 post.
   schedule:
     - cron: "7,27,47 * * * *"
   workflow_dispatch:
@@ -76,6 +76,11 @@ jobs:
           # Instagram şəkilli postları arası, dəqiqə (boş — 120; docs/sosial-video.md «Rəqib təhlili»). Facebook-un arası ayrıdır (18).
           IG_MIN_GAP_MIN: ${{ vars.IG_MIN_GAP_MIN }}
           SOCIAL_PER_RUN: ${{ vars.SOCIAL_PER_RUN }}
+          # Telegram seyrək (2026-11-29, docs/sosial-paylasma.md): boş — gündə 10 xəbər, 8 mənbə, 80 dəq ara, Bakı 8-23. İcmal sayılmır.
+          TELEGRAM_DAILY_MAX: ${{ vars.TELEGRAM_DAILY_MAX }}
+          TELEGRAM_MIN_SOURCES: ${{ vars.TELEGRAM_MIN_SOURCES }}
+          TELEGRAM_MIN_GAP_MIN: ${{ vars.TELEGRAM_MIN_GAP_MIN }}
+          TELEGRAM_HOURS: ${{ vars.TELEGRAM_HOURS }}
           FB_RESCRAPE: ${{ inputs.fb_yenile && '1' || '' }}
         run: node .github/scripts/social.cjs data/news.json
       # Yeni xeber/<id>/ səhifələri Bing və Yandex-ə (IndexNow). Düşsə də paylaşmaya və siyahının saxlanmasına təsir etmir.

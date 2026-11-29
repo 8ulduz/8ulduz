@@ -3,6 +3,7 @@
 //
 // Nə paylaşılır: son SOCIAL_MAX_AGE_H saatda (3) ən azı SOCIAL_MIN_SOURCES (4) mənbənin yazdığı azərbaycanca xəbər, ya da Prezident
 // bölməsinin xəbəri; ən çox mənbəli birinci. Hər şəbəkəyə bir dövrədə SOCIAL_PER_RUN (1) post: saatda ən çox 3, spam olmasın.
+// Telegram seyrəkdir (sahibin tövsiyəsi, 2026-11-29): 8+ mənbə, 80 dəqiqə ara, Bakı 08–23, gündə ≤10 xəbər; icmal sayılmır (networks).
 // Keçid paylaşma səhifəsidir (https://www.8ulduz.az/<id>?h=<yymmddhh>, Cloudflare Worker .github/x-worker): og etiketləri önizləmədə
 // başlıq və şəkli göstərir, oxucu saytda açılır. Worker naməlum xəbərə 302 verir: HEAD 200 = xəbər yayımdadır.
 // Lent artıq redaksiya süzgəcindən keçib (qırmızı xətt 2: content_policy, müxalifət və dövlət qaydası), burada yalnız seçim var.
@@ -203,10 +204,29 @@ function oauthHeader(method, url, k, nonce = crypto.randomBytes(16).toString("he
   return { base, header: "OAuth " + Object.keys(p).sort().map(x => `${pct(x)}="${pct(p[x])}"`).join(", ") };
 }
 
+// Şəbəkənin xəbər pəncərəsi «8-23» (Bakı saatı, sonu daxil deyil); səhv yazılıbsa standart.
+function hoursOf(v, d) {
+  const m = String(v ?? "").trim().match(/^(\d{1,2})\s*-\s*(\d{1,2})$/);
+  return m && +m[1] <= 24 && +m[2] <= 24 ? [+m[1], +m[2]] : d;
+}
+// Bakı vaxtı (UTC+4, yay vaxtı yoxdur): gün və saat.
+const BAKU_MS = 4 * 3600e3;
+const bakuDay = now => new Date(now + BAKU_MS).toISOString().slice(0, 10);
+const bakuHour = now => new Date(now + BAKU_MS).getUTCHours();
+const inHours = ([from, to], h) => (from <= to ? h >= from && h < to : h >= from || h < to);
+
 // Hər şəbəkə: açar varsa { name, request(a) } — request fetch-ə veriləcək [url, init] qaytarır.
 function networks(env = process.env) {
   const list = [];
+  // Telegram seyrək (sahibin tövsiyəsi, 2026-11-29): kanal oxucusu hər bildirişi görür — gündə ~50 post (28 noyabr: 52, gecə 02–03-də
+  // də) əvəzinə günə yayılmış 8–10 ən vacib xəbər + səhər və axşam icmalı. Facebook və digərlərinin qaydası dəyişmir.
+  //   TELEGRAM_DAILY_MAX (10)    Bakı günü ərzində xəbər postu (icmal sayılmır)
+  //   TELEGRAM_MIN_SOURCES (8)   mənbə həddi (ümumi 4); Prezident bölməsi qaydası eynidir — həddə bərabər sayılır
+  //   TELEGRAM_MIN_GAP_MIN (80)  postlar arası dəqiqə (ümumi 18)
+  //   TELEGRAM_HOURS (8-23)      Bakı saatı ilə xəbər postunun pəncərəsi [8, 23); icmal pəncərəni gözləmir
   if (env.TELEGRAM_BOT_TOKEN) list.push({ name: "telegram", chat: env.TELEGRAM_CHAT || "",
+    dailyMax: num(env.TELEGRAM_DAILY_MAX, 10), minSources: num(env.TELEGRAM_MIN_SOURCES, 8), gapMin: num(env.TELEGRAM_MIN_GAP_MIN, 80),
+    hours: hoursOf(env.TELEGRAM_HOURS, [8, 23]),
     // Kanal verilməyibsə: bot kanala admin ediləndə Telegram bunu botun yeniləmələrinə yazır (24 saat saxlanır); tapılan kanal state-də qalır.
     async prepare(f, state, log) {
       if (this.chat) return true;
@@ -418,9 +438,19 @@ async function run({ articles, digestIndex = [], env = process.env, now = Date.n
     }
     const ago = Math.round((now / 1000 - (last[net.name] || 0)) / 60);
     // İcmal saatında getməlidir: fasiləni gözləmir (xəbər postları gözləyir).
-    const gap = net.gapMin ?? opt.minGapMin, mine = (early => (early ? eds : list).filter(a => !net.wants || net.wants(a)));
-    const early = ago < gap;
-    if (early && !mine(true).some(a => !done[a.id])) { log(`${net.name}: son post ${ago} dəq əvvəl, növbəti ${gap - ago} dəq sonra`); continue; }
+    // Şəbəkənin öz mənbə həddi (Telegram): namizədlər bu hədlə yenidən seçilir; icmal həmişə birinci.
+    const own = net.minSources != null && net.minSources !== opt.minSources ? [...eds, ...candidates(articles, now, { ...opt, minSources: net.minSources })] : list;
+    const gap = net.gapMin ?? opt.minGapMin, mine = (early => (early ? eds : own).filter(a => !net.wants || net.wants(a)));
+    // Gündəlik hədd (Bakı günü, icmal sayılmır) və saat pəncərəsi: dolubsa və ya pəncərədən kənardırsa yalnız icmal gedə bilər.
+    const today = bakuDay(now), daily = (state._daily ||= {})[net.name]?.d === today ? state._daily[net.name].n : 0;
+    const full = net.dailyMax != null && daily >= net.dailyMax, night = net.hours && !inHours(net.hours, bakuHour(now));
+    const early = ago < gap || full || night;
+    if (early && !mine(true).some(a => !done[a.id])) {
+      log(`${net.name}: ${full ? `bugünkü hədd dolub (${daily}/${net.dailyMax}), yalnız icmal` : night ? `pəncərədən kənar (Bakı ${net.hours.join("–")}), yalnız icmal`
+        : `son post ${ago} dəq əvvəl, növbəti ${gap - ago} dəq sonra`}${net.dailyMax != null && !full ? ` (bu gün ${daily}/${net.dailyMax})` : ""}`);
+      continue;
+    }
+    const count = a => { if (!a.digest && net.dailyMax != null) { const c = state._daily[net.name]; state._daily[net.name] = { d: today, n: (c?.d === today ? c.n : 0) + 1 }; } };
     let n = 0;
     // Bu şəbəkədə son TOPIC_H saatda paylaşılmış xəbərlərin mövzuları (lentdə olanlar; vaxt — paylaşıldığı an).
     const sec = Math.floor(now / 1000), byId = new Map((articles || []).map(a => [a.id, a]));
@@ -445,6 +475,7 @@ async function run({ articles, digestIndex = [], env = process.env, now = Date.n
         if (!r.ok && r.maybePosted) {
           maybe = true;   // xəta cavabı, amma post çıxmış ola bilər: fasilə, mövzu və /ig/ siyahısı yenə yazılır
           done[a.id] = last[net.name] = sec;
+          count(a);
           if (!a.digest) { done[titleKey(a)] = sec; recent.push(topic); }
           if (net.name === "instagram") igRemember(state, a, sec);
         }
@@ -453,7 +484,8 @@ async function run({ articles, digestIndex = [], env = process.env, now = Date.n
         if (!a.digest) { done[titleKey(a)] = done[a.id]; recent.push(topic); }
         result.posted.push([net.name, a.id]);
         if (net.name === "instagram") igRemember(state, a, done[a.id]);
-        log(`${net.name}: paylaşıldı — ${clean(a.title)}`);
+        count(a);
+        log(`${net.name}: paylaşıldı — ${clean(a.title)}${!a.digest && net.dailyMax != null ? ` (bu gün ${state._daily[net.name].n}/${net.dailyMax}, ${sources(a)} mənbə)` : ""}`);
       } catch (e) {
         const msg = hide(e);
         if (net.name === "telegram" && /chat not found|kicked|not a member|not enough rights|need administrator/i.test(msg)) delete state._telegram; // növbəti dövrə kanalı yenidən axtarır
