@@ -2135,11 +2135,16 @@ def refresh_slow_feeds(limit_s=150):
 def resolve_undated():
     """Tarixsiz lent elementləri: səhifə tarixi yavaş prosesdə tapılır, sürətli dövrə dates.json-dan oxuyur."""
     dates, lookups = load_dates(), DATE_LOOKUPS
+    fails = _read_json(DATE_FAILS_FILE, {})
+    fails = fails if isinstance(fails, dict) else {}
+    seen = set()
     for it in _read_json(UNDATED_FILE, []):
         if lookups <= 0:
             break
-        _, lookups = undated_date(it, dates, lookups)
+        seen.add(it.get("link"))
+        _, lookups = undated_date(it, dates, lookups, fails=fails)
     save_dates(dates)
+    _save_cache(DATE_FAILS_FILE, {k: v for k, v in fails.items() if k in seen and k not in dates})
 
 
 # Bölmə arxivi: lent gündüz 2-3 saat əhatə edir, bölmə səhifəsi isə günlərlə xəbər göstərməlidir.
@@ -7712,7 +7717,7 @@ def _fetch_page_date(url):
                 return ""
             return parse_page_date(r.read(150000))
     except Exception:
-        return ""
+        return None   # şəbəkə xətası: «səhifədə tarix yoxdur» ("") ilə eyni deyil (undated_date)
 
 def load_dates():
     try:
@@ -7733,9 +7738,14 @@ def save_dates(cache, now=None, keep_days=10, limit=1500):
     except Exception as e:
         print("  ! tarix keşi:", type(e).__name__)
 
-def undated_date(it, cache, budget, now=None, max_age_days=5):
+DATE_FAILS_FILE = CACHE_DIR / "date_fails.json"   # {keçid: səhifəsi şəbəkə xətası ilə oxunmayan cəhdlərin sayı}; yalnız runner-də
+DATE_FETCH_TRIES = 3
+
+def undated_date(it, cache, budget, now=None, max_age_days=5, fails=None):
     """Lentdə tarixi olmayan element üçün (ISO, qalan büdcə). Boş ISO — element bu dövrədə buraxılır.
-    Sıra: ünvan tarixi köhnədirsə atılır; keş; səhifə sorğusu (büdcə daxilində); ünvan tarixi; ilk görülmə vaxtı."""
+    Sıra: ünvan tarixi köhnədirsə atılır; keş; səhifə sorğusu (büdcə daxilində); ünvan tarixi; ilk görülmə vaxtı.
+    fails (kod auditi 2026-11-29): səhifə şəbəkə xətası ilə oxunmayanda «ilk görülmə vaxtı» dərhal yazılmır — əvvəl bir vaxt aşımı
+    köhnə yazıya həmişəlik «indi» tarixi verirdi və o, lentin başına təzə xəbər kimi düşürdü. DATE_FETCH_TRIES cəhdədək gözlənilir."""
     now = now or datetime.datetime.now(datetime.timezone.utc)
     link = it.get("link") or ""
     hint = url_date_hint(link, it.get("image") or "")
@@ -7746,6 +7756,10 @@ def undated_date(it, cache, budget, now=None, max_age_days=5):
     if budget <= 0:
         return "", budget  # büdcə bitdi: növbəti dövrədə
     iso = _fetch_page_date(link)
+    if iso is None and fails is not None and not hint:
+        fails[link] = fails.get(link, 0) + 1
+        if fails[link] < DATE_FETCH_TRIES:
+            return "", budget - 1   # səhifə oxunmadı: növbəti dövrədə yenə (büdcə sayılır: susan sayt növbəni tutmasın)
     if not iso and hint:
         hinted = datetime.datetime(hint.year, hint.month, hint.day, 12, 0, tzinfo=BAKU)
         iso = _norm_iso(min(hinted, now))
