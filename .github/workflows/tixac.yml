@@ -22,7 +22,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Sınaq budağı: yalnız yoxlama. Ayrı işdir ki, repoya yazı icazəsi olmasın (kod auditi 2026-11-29): əvvəl bir iş idi və budaqdakı
+  # skript «contents: write» açarı ilə işləyirdi (checkout onu git ayarında saxlayır), halbuki bu budaqda heç nə yazılmır.
+  yoxla:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: .github/scripts/tixac.cjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Yoxlama (sınaq budağı)
+        env:
+          MAPBOX_TOKEN: ${{ secrets.MAPBOX_TOKEN }}
+        run: node .github/scripts/tixac.cjs --yoxla
+
   olc:
+    if: github.event_name != 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 6
     permissions:
@@ -32,11 +50,6 @@ jobs:
         with:
           sparse-checkout: .github/scripts/tixac.cjs
           sparse-checkout-cone-mode: false
-      - name: Yoxlama (sınaq budağı)
-        if: github.event_name == 'push'
-        env:
-          MAPBOX_TOKEN: ${{ secrets.MAPBOX_TOKEN }}
-        run: node .github/scripts/tixac.cjs --yoxla
       - name: Ölç
         if: github.event_name != 'push' && github.ref == 'refs/heads/main'
         env:
