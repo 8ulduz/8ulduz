@@ -453,14 +453,21 @@ async function main() {
   // Daimi nümunə (koordinator, 2026-11-29: «bu klip daimi test nümunəsi olsun»): tests/fixtures/ortuk-aktyor — iş 46280397051-in
   // paylaşılmış videosunun son qapı kadrları və ASS-i; mənbənin çəhrayı fonlu altyazısı bizim blokun altındadır. Qapı onu
   // buraxsa iş qırmızıdır (sosial-video.yml PR addımı); Gemini cavab verməsə yalnız xəbərdarlıq.
+  // İkinci nümunə (video-material, 2026-11-29): tests/fixtures/ortuk-proyektor — önizləmə işi 46297134004, proyektorun gövdəsindəki
+  // «DLP TEXAS INSTRUMENTS», «4K ULTRA HD» və divara salınan menyu səhnə yazısıdır; mənbənin örtüyü yoxdur. Qapı onu saxlasa iş qırmızıdır
+  // (numune.json «gozle»: "kecir"). Qapı hər iki tərəfə yoxlanır: yad örtüyü buraxmır, səhnəni yad saymır.
   if (cmd === "numune") {
-    const dir = a1 || path.join(__dirname, "..", "..", "tests", "fixtures", "ortuk-aktyor");
-    const n = JSON.parse(fs.readFileSync(path.join(dir, "numune.json"), "utf8"));
-    const jpg = n.vaxtlar.map((_, i) => fs.readFileSync(path.join(dir, `kadr-${i + 1}.jpg`)));
-    const r = await yoxla("numune.mp4", { vaxtlar: n.vaxtlar, bizim: assYazilar(fs.readFileSync(path.join(dir, "video.ass"), "utf8")), deps: { kadrlar: () => jpg } });
-    if (r.gecmir && /yoxlanmadı/.test(r.gecmir)) { console.log(`::warning::yad örtük nümunəsi (${n.ad}) — ${r.gecmir}`); return; }
-    if (r.ok) { console.log(`::error::yad örtük nümunəsi (${n.ad}) — qapı buraxdı: ${n.gozlenen}`); process.exitCode = 1; return; }
-    console.log(`yad örtük nümunəsi (${n.ad}) — qapı saxladı: ${r.gecmir}`);
+    const kok = path.join(__dirname, "..", "..", "tests", "fixtures");
+    for (const dir of a1 ? [a1] : ["ortuk-aktyor", "ortuk-proyektor"].map(d => path.join(kok, d))) {
+      const n = JSON.parse(fs.readFileSync(path.join(dir, "numune.json"), "utf8")), kecir = n.gozle === "kecir";
+      const jpg = n.vaxtlar.map((_, i) => fs.readFileSync(path.join(dir, `kadr-${i + 1}.jpg`)));
+      const r = await yoxla("numune.mp4", { vaxtlar: n.vaxtlar, bizim: assYazilar(fs.readFileSync(path.join(dir, "video.ass"), "utf8")), deps: { kadrlar: () => jpg } });
+      if (r.gecmir && /yoxlanmadı/.test(r.gecmir)) { console.log(`::warning::yad örtük nümunəsi (${n.ad}) — ${r.gecmir}`); continue; }
+      if (kecir && r.ok) { console.log(`yad örtük nümunəsi (${n.ad}) — keçdi (${r.say ? `${r.say.bizim} bizim, ${r.say.sehne} səhnə yazısı` : "yad örtük yoxdur"})`); continue; }
+      if (kecir) { console.log(`::error::yad örtük nümunəsi (${n.ad}) — qapı saxladı: ${r.gecmir}; gözlənən: ${n.gozlenen}`); process.exitCode = 1; continue; }
+      if (r.ok) { console.log(`::error::yad örtük nümunəsi (${n.ad}) — qapı buraxdı: ${n.gozlenen}`); process.exitCode = 1; continue; }
+      console.log(`yad örtük nümunəsi (${n.ad}) — qapı saxladı: ${r.gecmir}`);
+    }
     return;
   }
   if (cmd !== "yoxla") { console.error("İşlədilmə: video-ortuk.cjs yoxla <video.mp4> <video.json>"); process.exitCode = 2; return; }

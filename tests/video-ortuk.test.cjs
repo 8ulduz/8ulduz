@@ -330,3 +330,21 @@ test("ortuk: the final gate stopped by the tool (Gemini can't check) leaves the 
   assert.equal(r2.status, 0);
   assert.ok(!fs.existsSync(path.join(d2, "dinleme-alet-xetasi")));
 });
+
+test("ortuk: the second permanent sample — the projector clip (preview run 46297134004): text on the filmed device («DLP», «4K ULTRA HD») and the menu projected on the wall are scene text; Gemini's real OCR answer passes, the same text marked as an overlay is stopped", () => {
+  const D = path.join(__dirname, "fixtures", "ortuk-proyektor"), n = JSON.parse(fs.readFileSync(path.join(D, "numune.json"), "utf8"));
+  assert.equal(n.gozle, "kecir");
+  const bizim = VO.assYazilar(fs.readFileSync(path.join(D, "video.ass"), "utf8")), ocr = JSON.parse(fs.readFileSync(path.join(D, "ocr-1.json"), "utf8"));
+  const t = VO.tutusdur(ocr, bizim, n.vaxtlar);
+  assert.equal(t.ok, true, JSON.stringify(t));
+  assert.ok(t.say.sehne >= 10 && t.say.bizim >= 4, JSON.stringify(t.say));
+  // Kod yumşalmayıb: eyni yazı «sehne: false» olsa yaddır.
+  const yad = JSON.parse(JSON.stringify(ocr));
+  for (const y of yad.kadrlar[0].yazilar) if (/DLP/.test(y.metn)) y.sehne = false;
+  assert.match(VO.tutusdur(yad, bizim, n.vaxtlar).yox || VO.tutusdur(yad, bizim, n.vaxtlar).gecmir || "", /DLP/);
+  // Təlimat: əşyanın, cihazın üzərindəki yazı və proyeksiya menyusu səhnədir; montaj yazısı və əşyanın loqosu nişan deyil.
+  assert.match(VO.YOXLA_OCR, /cihazın və qablaşdırmanın üzərindəki marka və yazı/);
+  assert.match(VO.YOXLA_OCR, /divara\s+salınan görüntüdə görünən menyu/);
+  assert.match(VO.YOXLA_OCR, /montajda\s+qoyulan yazı .* səhnə deyil/s);
+  assert.match(VO.YOXLA_OCR, /çəkilən əşyanın üzərindəki loqo nişan deyil/);
+});

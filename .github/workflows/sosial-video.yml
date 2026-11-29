@@ -59,6 +59,7 @@ on:
       - .github/scripts/video-ortuk.cjs
       - .github/scripts/video-futbol.cjs
       - tests/fixtures/ortuk-aktyor/**
+      - tests/fixtures/ortuk-proyektor/**
       - .github/scripts/sosial-video.cjs
       - .github/workflows/sosial-video.yml
       - .github/ses-server/az_text.py
@@ -143,6 +144,7 @@ jobs:
             tests/fixtures/video-hava.json
             tests/fixtures/video-maraqli.json
             tests/fixtures/ortuk-aktyor/
+            tests/fixtures/ortuk-proyektor/
           sparse-checkout-cone-mode: false
       # Öz video arxivi (video-arxiv.cjs): kitabxana tarixçəsiz «video-arxiv» budağındadır (video-arxiv.yml yazır, main-ə yox).
       # Oxunmasa montaj repodakı başlanğıc nüsxəyə (data/video-arxiv.json) düşür; video bu addımdan asılı deyil.
@@ -502,7 +504,7 @@ jobs:
         run: node .github/scripts/video-ortuk.cjs yoxla video-out/video.mp4 video-out/video.json
       # Daimi nümunə (koordinator, 2026-11-29): aktyor klipi (iş 46280397051) — mənbənin çəhrayı fonlu altyazısı bizim blokun altında idi və
       # paylaşıldı. Son qapı (OCR + bizim ASS sətirləri) onu buraxsa PR qırmızıdır; Gemini cavab verməsə yalnız xəbərdarlıq.
-      - name: Yad örtük nümunəsi (aktyor, PR)
+      - name: Yad örtük nümunələri (aktyor saxlanmalı, proyektor keçməli; PR)
         if: github.event_name == 'pull_request' && matrix.tur == 'xeber'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
