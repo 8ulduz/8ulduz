@@ -842,6 +842,9 @@ async function main() {
     return;
   }
   if (cmd === "sec") {
+    // «Vaxtdır?» «yox» dedisə ffmpeg qurulmayıb: seçim heç işləmir. Yoxsa kadr yoxlaması ffmpeg-siz «yoxlanmadı — video gedir» yoluna
+    // düşə bilərdi (qan qadağası). Qayda eynidir (vaxtLazim), bu yalnız ehtiyatdır.
+    if (process.env.VIDEO_LAZIM === "yox") { console.log("video: vaxt deyil («Vaxtdır?» addımı) — seçim işləmir"); return; }
     // Qırmızı xətt 2, ikinci qapı: lent saytın öz qaydasından keçir; qayda faylı oxunmasa xəta ilə dayanır (heç nə seçilmir).
     const app = require("./topics.cjs").loadApp(path.resolve("."));
     const articles = (JSON.parse(fs.readFileSync(a1, "utf8")).articles || []).filter(a => !app.policyViolation(a));

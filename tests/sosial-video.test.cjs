@@ -610,4 +610,7 @@ test("sosial-video: the cheap «is it time?» check skips ffmpeg only when neith
   const wf = fs.readFileSync(path.join(__dirname, "..", ".github/workflows/sosial-video.yml"), "utf8");
   assert.match(wf, /- name: ffmpeg və şrift\n\s+if: steps\.vaxt\.outputs\.lazim != 'yox'/);
   assert.match(wf, /- name: Vaxtdır\?\n\s+id: vaxt\n\s+if: github\.event_name != 'pull_request'/);
+  // ffmpeg qurulmayıbsa seçim heç işləmir: kadr yoxlaması ffmpeg-siz «yoxlanmadı — video gedir» yoluna düşməsin (qan qadağası).
+  assert.match(wf, /VIDEO_LAZIM: \$\{\{ steps\.vaxt\.outputs\.lazim \}\}/);
+  assert.match(fs.readFileSync(path.join(__dirname, "..", ".github/scripts/sosial-video.cjs"), "utf8"), /if \(cmd === "sec"\) \{[\s\S]{0,400}process\.env\.VIDEO_LAZIM === "yox"\) \{[^\n]*return; \}/);
 });

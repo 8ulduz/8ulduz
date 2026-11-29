@@ -207,6 +207,7 @@ jobs:
         id: sec
         env:
           EVENT: ${{ github.event_name }}
+          VIDEO_LAZIM: ${{ steps.vaxt.outputs.lazim }}   # «yox» — ffmpeg qurulmayıb, seçim işləmir (sosial-video.cjs sec)
           # Seçim paylaşmır; VIDEO_ACAR — açarın olub-olmadığı (yoxdursa heç nə hazırlanmır; açarın özü yalnız Instagram kanal videoları
           # üçündür, aşağıda FB_PAGE_TOKEN). Facebook, TikTok (tiktok.yml) və ya
           # YouTube (youtube.yml) açarı olanda video hazırlanır; FB açarı olmayanda «Paylaş» addımı şəbəkəsiz qalır, heç nə göndərmir.
