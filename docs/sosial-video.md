@@ -438,6 +438,15 @@ Düzəlişlər:
 - **Qapının səbəbi.** Gemini nəyin qaldığını, harada olduğunu və hansı kadrda olduğunu (vaxtı ilə) yazmalıdır. Yazmasa, jurnalda «Gemini nəyin qaldığını yazmadı (kadrlar: …)» görünür.
 - **Kanal videosu.** «Başqa saytın başlıq bloku və ya yazı örtüyü var» səbəbi klipi artıq atmır: klip təmizləməyə gedir. `VIDEO_ORTUK=0` olanda köhnə qayda qüvvədədir.
 
+**Qapı məlum məlumata söykənir** (koordinator, 2026-11-29; iş 46280397051). Aktyor videosunda mənbənin çəhrayı fonlu altyazısı («Tanınmış azərbaycanlı aktyor küçələrdə yaşayır») bizim blokun altında oxunurdu, amma video paylaşıldı. Gemini-nin hökmü («yad örtük varmı?») tapmada, montajdan əvvəl və son qapıda — rəng qaydalı promptla da — onu buraxırdı. İndi:
+- **Bizim yazılar montajın ASS faylından** (`VO.assYazilar`; `sosial-video.yml` `VIDEO_ASS=1` ilə `video.ass` videonun yanındadır): hər sətrin mətni, vaxtı və yeri (y). Çəkilişlər (kompas, xətt, keçid) yazı deyil; «.az» loqo ilə birlikdə «8ULDUZ.az»-dır.
+- **Gemini-dən hökm yox, yalnız oxu** (`VO.YOXLA_OCR`): hər kadrda oxunan bütün üst yazılar (bir-birinin arxasındakılar ayrıca), qutusu ilə; hadisənin öz yazıları (lövhə, nömrə, köynək) `sehne: true`; yazısız loqolar ayrıca.
+- **Hökmü kod verir** (`VO.tutusdur`). Kadrdakı yazının sözlərinin ≥ 75%-i o anda (±0,4 s) və o yerdə (±5% hündürlük) olan bizim sətirlərdə yoxdursa (OCR-un 1–2 hərf səhvi bağışlanır), yazı yaddır və video getmir. Səbəb yazının özüdür: «bizim olmayan yazı «…»; yer; kadr, vaxt». Bizim mətnin eynisi başqa yerdədirsə (mənbənin öz başlığı) — yenə yad. Rəng, fon, şrift əlamətinə baxılmır.
+- **Boş cavab «yad yoxdur» deyil.** Bizim yazılar görünən kadrlarda OCR onları da oxumayıbsa, bir dəfə də soruşulur, sonra «yoxlanmadı» — video getmir.
+- **Montajdan əvvəlki yoxlama da eyni yolla** (`VO.onYoxla`, bizim siyahı boş): təmizlənmiş mənbə kadrında səhnədən başqa oxunan hər yazı yaddır.
+- **Daimi nümunə:** `tests/fixtures/ortuk-aktyor` (həmin videonun qapı kadrları və ASS-i). PR-da `sosial-video.yml` «Yad örtük nümunəsi» addımı onu real Gemini ilə yoxlayır (`video-ortuk.cjs numune`): qapı buraxsa iş qırmızıdır. `tests/video-ortuk.test.cjs` eyni klipin yazılmış OCR cavabı ilə şəbəkəsiz yoxlayır.
+- `video.ass` yoxdursa (köhnə artefakt) qapı əvvəlki Gemini hökmü ilə işləyir və jurnal bunu yazır.
+
 ## Montaj: təkrarsız klip, iri başlıq, kompaslı sonluq (sahib, 2026-11-29)
 
 **1. Klip təkrarlanmır.** Sahib: «Videoların orijinalını təkrarlayıb uzatmayaq oxunuşa görə».

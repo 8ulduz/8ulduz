@@ -165,6 +165,68 @@ test("ortuk: Gemini — a non-JSON answer is asked once more (finding and gate);
   assert.match(VO.ON_PROMPT, /silinib \(bulanıq yamaq\)/);
 });
 
+// Son qapı məlum məlumata söykənir (koordinator, 2026-11-29): bizim sətirlər montajın ASS-indən, Gemini-dən yalnız kadrdakı bütün yazılar.
+const AKTYOR = path.join(__dirname, "fixtures", "ortuk-aktyor");
+const aktyorBizim = () => VO.assYazilar(fs.readFileSync(path.join(AKTYOR, "video.ass"), "utf8"));
+const OCR_BIZIM = [{ metn: "8ULDUZ.az", box: [640, 95, 672, 310] }, { metn: "XƏBƏR", box: [645, 328, 668, 405] },
+  { metn: "aktyor Şahin Nəsirov küçə həyatı yaşayır", box: [688, 95, 790, 780] },
+  { metn: "Bu barədə aktrisa Rada Nəsibova sosial media hesabında məlumat paylaşıb.", box: [800, 92, 842, 700] }];
+const OCR_SONLUQ = [{ metn: "Dünyanın 8 tərəfindən xəbərlər", box: [355, 80, 405, 900] }, { metn: "Abunə olmaq üçün adımızın yanındakı düyməni basın", box: [450, 60, 490, 940] }];
+const kadr = (kadr, yazilar, nisanlar = []) => ({ kadr, yazilar, nisanlar });
+
+test("ortuk: our lines come from the montage ASS — text, time and place; drawings (compass, line, fade) are not text; the logo row reads 8ULDUZ.az", () => {
+  const b = aktyorBizim();
+  assert.deepEqual(b.map(x => x.stil), ["Brand", "Brand", "Chip", "Head", "Head", "Cap", "Cap", "Outro", "Outro", "Outro", "Outro"]);
+  const bas = b.find(x => x.stil === "Head");
+  assert.deepEqual([bas.metn, bas.t0, bas.t1], ["aktyor Şahin Nəsirov", 0, 14.26]);
+  assert.ok(bas.y0 > 0.67 && bas.y0 < 0.7 && bas.y1 > bas.y0, "başlıq kadrın aşağısında (y 1297/1920)");
+  assert.equal(b[1].metn, "8ULDUZ.az");
+  assert.match(b[5].metn, /^Aktyor Şahin Nəsirov küçə həyatı yaşayır və yoxsulluq içindədir\.$/, "sözbəsöz rəng teqləri silinir");
+  assert.ok(!b.some(x => /\bm \d|\bl \d/.test(x.metn)), "kompas və xətt çəkilişi yazı deyil");
+  assert.equal(VO.qatla("İLHAM Əliyev, «Şuşa»!"), "ilham eliyev susa");
+  assert.ok(VO.yaxin("nesirov", "nasirov") && VO.yaxin("8ulduz", "ulduz") && !VO.yaxin("kuce", "kucelerde") && !VO.yaxin("az", "ab"));
+});
+
+test("ortuk: the final gate — every overlay text that is not one of our lines at that time and place is foreign, whatever its colour (aktyor clip, run 46280397051)", async () => {
+  const bizim = aktyorBizim(), vaxtlar = JSON.parse(fs.readFileSync(path.join(AKTYOR, "numune.json"), "utf8")).vaxtlar;
+  const yad = { metn: "Tanınmış azərbaycanlı aktyor küçələrdə yaşayır", box: [775, 115, 840, 885], sehne: false };
+  const ilk = [...OCR_BIZIM.slice(0, 3), { metn: "Aktyor Şahin Nasirov küçə həyatı yaşayır və yoxsulluq içindədir.", box: [800, 92, 842, 700] }];
+  // Mənbənin altyazısı bizim blokun altında: bizim sətirlərlə sözləri qismən üst-üstə düşür (aktyor, yaşayır), amma bizimki deyil.
+  const r = VO.tutusdur({ kadrlar: [kadr(1, ilk), kadr(2, [...OCR_BIZIM, yad]), kadr(3, OCR_BIZIM), kadr(4, OCR_SONLUQ)] }, bizim, vaxtlar);
+  assert.equal(r.gecmir, "yad örtük qalıb: bizim olmayan yazı «Tanınmış azərbaycanlı aktyor küçələrdə yaşayır»; yer: aşağıda; kadr 2 7.9 s");
+  // Onsuz keçir: OCR-un bir hərf səhvi (Nasirov), loqo sətri, sonluq; səhnənin yazısı (köynək) və bizim loqo sətrindəki nişan sayılmır.
+  const t = VO.tutusdur({ kadrlar: [kadr(1, [...ilk, { metn: "XRAN", box: [370, 380, 410, 520], sehne: true }], [{ ad: "ulduz nişanı", box: [640, 95, 672, 130] }]),
+    kadr(2, OCR_BIZIM), kadr(3, OCR_BIZIM), kadr(4, OCR_SONLUQ)] }, bizim, vaxtlar);
+  assert.deepEqual(t, { ok: true, say: { bizim: 14, sehne: 1 } });
+  // Bizim başlığın mətni, amma kadrın yuxarısında — mənbənin öz başlığıdır (çox vaxt eyni olur).
+  const u = VO.tutusdur({ kadrlar: [kadr(1, [...ilk, { metn: "aktyor Şahin Nəsirov küçə həyatı yaşayır", box: [60, 90, 150, 800] }])] }, bizim, vaxtlar);
+  assert.match(u.gecmir, /«aktyor Şahin Nəsirov küçə həyatı yaşayır» \(bizim mətnə oxşayır, amma yeri başqadır\); yer: yuxarıda; kadr 1 4\.4 s/);
+  // Vaxt da sayılır: ikinci altyazı birinci kadrda (4,4 s) hələ yoxdur.
+  assert.match(VO.tutusdur({ kadrlar: [kadr(1, [...OCR_BIZIM.slice(0, 3), OCR_BIZIM[3]])] }, bizim, vaxtlar).gecmir, /«Bu barədə aktrisa/);
+  // Yazısız yad nişan (sağ yuxarıda kanal loqosu) yaddır.
+  assert.match(VO.tutusdur({ kadrlar: [kadr(1, ilk, [{ ad: "MARAQLI TV loqosu", box: [30, 800, 90, 960] }])] }, bizim, vaxtlar).gecmir,
+    /bizim olmayan yazı «nişan: MARAQLI TV loqosu»; yer: sağ yuxarıda; kadr 1 4\.4 s/);
+  // Gemini yalnız oxuyur: yad.metn-də hökm yox, kadrdakı yazının özü.
+  assert.match(VO.YOXLA_OCR, /Hansı yazının kimin\s+olduğunu qərar vermə — hamısını ver/);
+  assert.ok(!/rəngli|fon qutusu/.test(VO.YOXLA_OCR), "rəng/fon əlamətinə söykənmir");
+});
+
+test("ortuk: the OCR gate — an empty or broken answer is asked once more and then the video does not go (empty is not «nothing foreign»); the pre-montage check treats any overlay text as foreign", async () => {
+  const bizim = aktyorBizim(), vaxtlar = [4.4, 7.9], env = { GEMINI_API_KEY: "g" }, kadrlar = () => [Buffer.from("a"), Buffer.from("b")];
+  let n = 0;
+  const bos = await VO.yoxla("v.mp4", { env, vaxtlar, bizim, deps: { kadrlar, kadrSor: async () => (n++, { j: { kadrlar: [kadr(1, []), kadr(2, [])] } }) } });
+  assert.equal(n, 2);
+  assert.equal(bos.gecmir, "OCR bizim yazılarımızı da oxumadı — yoxlanmadı");
+  n = 0;
+  const ikinci = await VO.yoxla("v.mp4", { env, vaxtlar, bizim, deps: { kadrlar, kadrSor: async () => (n++ === 0 ? { yox: "cavab JSON deyil" } : { j: { kadrlar: [kadr(1, OCR_BIZIM.slice(0, 3))] } }) } });
+  assert.deepEqual(ikinci, { ok: true, say: { bizim: 3, sehne: 0 } });
+  // Montajdan əvvəl: bizim yazı hələ yoxdur — səhnədən başqa oxunan hər yazı yaddır, boş kadr keçir.
+  const plan = { file: "k.mp4", w: 720, h: 1280, cx: 0.5, d: 1, ortuk: "", yamaq: [] }, sor = j => ({ kadrlar: () => [Buffer.from("a")], kadrSor: async () => ({ j }) });
+  assert.match((await VO.onYoxla("k.mp4", plan, 17.8, { env, deps: sor({ kadrlar: [kadr(1, [{ metn: "Tanınmış azərbaycanlı aktyor", box: [700, 100, 760, 900] }])] }) })).gecmir,
+    /yad örtük qalıb: bizim olmayan yazı «Tanınmış azərbaycanlı aktyor»; yer: aşağıda; kadr 1 3\.6 s/);
+  assert.deepEqual(await VO.onYoxla("k.mp4", plan, 17.8, { env, deps: sor({ kadrlar: [kadr(1, [{ metn: "STOP", box: [300, 300, 340, 400], sehne: true }])] }) }), { ok: true, say: { bizim: 0, sehne: 1 } });
+});
+
 test("ortuk: early refusal in the pick — a clip shorter than the shortest video, or one whose cleaned frames still show an overlay, goes to the next candidate before the montage; an unchecked pre-check goes on (the final gate stays)", async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ortuk-")), old = process.env.GITHUB_OUTPUT;
   process.env.GITHUB_OUTPUT = path.join(dir, "out.txt");

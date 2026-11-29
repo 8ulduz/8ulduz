@@ -56,6 +56,7 @@ on:
       - .github/dil/**
       - .github/scripts/video_qrup.py
       - .github/scripts/video-ortuk.cjs
+      - tests/fixtures/ortuk-aktyor/**
       - .github/scripts/sosial-video.cjs
       - .github/workflows/sosial-video.yml
       - .github/ses-server/az_text.py
@@ -479,8 +480,9 @@ jobs:
       # artefaktda). Whisper özü də səhv edir — iş dayanmır. Model (~3 GB) keşə yazılmır: keşdəki paylaşım siyahıları sıxışdırılmasın.
       # PR: səs qrupunun ölçüsü öz videomuzda (Babəkin azərbaycanca oxunuşu) — Whisper dili və nitqi necə tanıyır (yanlış təyinatın ölçüsü).
       # Yad örtük — bağlı qapı (sahib, 2026-11-29: «Su işarə və logoları altyazıları ya ört ya sil»; .github/scripts/video-ortuk.cjs):
-      # hazır videonun 4 kadrı Gemini-yə — bizim loqo, blok və kredit sətrindən başqa loqo, su nişanı, altyazı, zolaq qalıbsa və ya
-      # yoxlama alınmasa (Gemini) video heç bir şəbəkəyə getmir. Mənbə videosu olmayan video (hava, kart) yoxlanmır. PR-da yalnız jurnal.
+      # hazır videonun 4 kadrında Gemini bütün yazıları oxuyur (OCR), kod onları bizim ASS sətirləri (video.ass: mətn, vaxt, yer) ilə
+      # tutuşdurur — bizim olmayan üst yazı, yad nişan qalıbsa və ya yoxlama alınmasa video heç bir şəbəkəyə getmir. Mənbə videosu olmayan
+      # video (hava, kart) yoxlanmır. PR-da yalnız jurnal.
       - name: Yad örtük (bağlı qapı)
         id: ortuk
         if: steps.sec.outputs.hazir == '1' && steps.yoxla.outcome == 'success'
@@ -488,6 +490,13 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node .github/scripts/video-ortuk.cjs yoxla video-out/video.mp4 video-out/video.json
+      # Daimi nümunə (koordinator, 2026-11-29): aktyor klipi (iş 46280397051) — mənbənin çəhrayı fonlu altyazısı bizim blokun altında idi və
+      # paylaşıldı. Son qapı (OCR + bizim ASS sətirləri) onu buraxsa PR qırmızıdır; Gemini cavab verməsə yalnız xəbərdarlıq.
+      - name: Yad örtük nümunəsi (aktyor, PR)
+        if: github.event_name == 'pull_request' && matrix.tur == 'xeber'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node .github/scripts/video-ortuk.cjs numune
       - name: Səs qrupu sınağı (Whisper, PR)
         if: github.event_name == 'pull_request' && matrix.tur == 'xeber' && steps.yoxla.outcome == 'success'
         continue-on-error: true
