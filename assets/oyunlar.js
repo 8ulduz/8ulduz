@@ -67,7 +67,7 @@ function keep(id, rerender) {
   if (timer || !globalThis.document?.querySelector) return;
   const run = () => {
     timer = null;
-    if (!watch || !globalThis.document?.querySelector(`[data-oy="${watch.id}"]`)) return;
+    if (!watch || !globalThis.document?.querySelector(`[data-oy="${watch.id}"],.tm-games`)) return; // .tm-games: komanda səhifəsinin oyun kartları
     pull(watch.id, watch.rerender);
     timer = setTimeout(run, MIN);
     timer?.unref?.(); // Node (testlər): proses taymeri gözləməsin
@@ -77,6 +77,8 @@ function keep(id, rerender) {
 }
 // Liqanın faylı (isti ikən canlı nüsxə ilə). İsti deyilsə fayl olduğu kimi.
 export function use(doc, rerender) {
+  // Komanda səhifəsinin gətirdiyi fayl futbol blokuna da yarayır (ikinci dəfə yüklənmir).
+  if (doc?.id && Array.isArray(doc.games) && !FILES.get(doc.id)?.doc) FILES.set(doc.id, { t: Date.now(), doc, busy: false });
   if (!doc?.id || !hot(doc)) return doc;
   pull(doc.id, rerender);
   keep(doc.id, rerender);
@@ -85,6 +87,12 @@ export function use(doc, rerender) {
 // Futbol bloku üçün liqanın faylı (komanda.js öz faylını özü gətirir), 10 dəqiqə yaddaşda. Fayl və ya canlı nüsxə gələndə blok
 // yerində yenilənir (draw): bütöv səhifə çəkilişi oxucu səhifə ilə işləyərkən təxirə düşür (requestRender), blok isə gözləməsin.
 const FILES = new Map();
+// Əks istiqamət: futbol blokunun gətirdiyi fayl komanda səhifəsinə (komanda.js fileOf; yol data/futbol/<liqa>.json). Əvvəl iki modul eyni
+// 40–86 KB-lıq faylı ayrı-ayrı saxlayır, cədvəldən liqa və ya komanda səhifəsinə keçəndə yenidən yükləyirdi (audit 2026-11-29).
+export function peek(path) {
+  const f = FILES.get((/futbol\/([a-z0-9-]+)\.json$/.exec(path) || [])[1]);
+  return f?.doc ? { at: f.t, doc: f.doc, failed: false } : null;
+}
 export function league(id) {
   if (!/^[a-z0-9-]+$/.test(id || "")) return null;
   let f = FILES.get(id);

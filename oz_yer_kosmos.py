@@ -8,7 +8,7 @@ Sayta qoşulmayıb: updater.py və pipeline bu modulu çağırmır (NotOnTheSite
    - Azərbaycan ərazisindəki zəlzələ yazılmır (yer adında «Azerbaijan» və ya sərhəd çoxbucaqlısının içi): onu seismology.az
      xəbəri (oz_xeber.seys_item) verir. Sərhədə 100 km-dən yaxın zəlzələ seismology.az siyahısında ±2 dəqiqə ilə varsa, o da.
    - Türkiyədə il, rayon və məhəllə AFAD-dandır: eyni zəlzələ ±2 dəqiqə və 50 km ilə tapılır.
-   - Yalnız Bakı vaxtı ilə bu günün zəlzələsi (done yalnız bu günün açarlarıdır) və 6 saatdan təzə olanı.
+   - Yalnız 6 saatdan təzə zəlzələ. Gecəyarısından əvvəl baş verən, sonra yoxlanan zəlzələ də (təzədirsə) dərc olunur.
    - Gündə ən çox 2 xəbər. Çox olsa ən güclüsü yazılır, qalanları onun bir cümləsində sadalanır. Eyni bölgədə (100 km,
      24 saat) eyni və ya daha güclü zəlzələnin ardınca gələn təkan ayrıca xəbər deyil: bir hadisə, bir xəbər.
 2. «Asteroid Yerin yaxınlığından keçir» (NASA JPL, CAD API): bazar ertəsi növbəti 7 günün 0,05 AB-dən yaxın keçidləri;
@@ -623,7 +623,11 @@ def quake_plan(quakes, now, done=(), afad=None, seys=None):
             pool.append(q)
     for q in pool:
         q["prim"] = _secondary(q, pool)
-    cands = [q for q in pool if q["utc"].astimezone(BAKU).date() == now.date() and q["utc"] <= now and not _done(q, done)]
+    # Bu günün zəlzələsi və ya 6 saatdan təzə olanı (kod auditi 2026-11-29). Əvvəl yalnız bu günün zəlzələsi idi: 23:20-də baş verən
+    # və USGS-in gecəyarısından sonra yoxladığı zəlzələ (6,8 maqnitudalı da) heç vaxt dərc olunmurdu — dünən «hələ yoxlanmayıb», bu
+    # gün «bu günün deyil». Təzəlik həddi (FRESH) aşağıda onsuz da yoxlanır; xəbərin mətni tarixi açıq yazır.
+    today = lambda q: q["utc"].astimezone(BAKU).date() == now.date()
+    cands = [q for q in pool if (today(q) or now - q["utc"] <= FRESH) and q["utc"] <= now and not _done(q, done)]
     # Hədd bu günün dərc olunmuş zəlzələlərinə görədir. oz_derc «done»u 8 gün saxlayır və açarda tarix yoxdur: əvvəl bütün
     # «zelzele-region-» açarları sayılırdı, iki xəbərdən sonra 8 gün heç bir zəlzələ (7,1 maqnitudalı da) dərc olunmurdu.
     # Sorğu son 24 saatı əhatə edir: bu günün dərc olunmuşları hovuzdadır.
@@ -658,7 +662,7 @@ def quake_plan(quakes, now, done=(), afad=None, seys=None):
         chosen.append(q)
     picked = {id(q) for q in chosen}
     rest = [q for q in cands if id(q) not in picked and q["status"] == "reviewed" and not q["why"].startswith("seismology")
-            and not _done(_root(q), done)]
+            and not _done(_root(q), done) and today(q)]   # «Bu gün regionda daha N zəlzələ»: dünənki təkan bu cümləyə düşmür
     out = []
     for n, q in enumerate(chosen):
         a = None

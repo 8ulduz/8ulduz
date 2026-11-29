@@ -3400,7 +3400,12 @@ def get_commodities():
     for mid in ("XAU", "XAG"):
         try:
             p = fetch_json(f"https://api.gold-api.com/price/{mid}")["price"]
-            res[mid] = {"value": p, "prev": (res.get(mid) or {}).get("prev"), "src": "gold-api.com"}
+            # Dəyişmə eyni alətin dəyişməsi olmalıdır (kod auditi 2026-11-29). Əvvəl qiymət spot, «əvvəlki bağlanış» isə Yahoo-nun
+            # fyuçersi idi: fərq iki alətin arasındakı fərqi də sayırdı (2026-11-29: qızıl +2,40% göstərilirdi, fyuçersin öz
+            # dəyişməsi +2,91%; gümüş 6,64% / 7,80%). İndi spot qiymətin əvvəlki günü fyuçersin günlük dəyişmə faizi ilə hesablanır;
+            # fyuçers alınmayıbsa dəyişmə yazılmır.
+            fut = res.get(mid) or {}
+            res[mid] = {"value": p, "prev": p * fut["prev"] / fut["value"] if fut.get("prev") and fut.get("value") else None, "src": "gold-api.com"}
         except Exception:
             pass
     if "BTC" not in res:

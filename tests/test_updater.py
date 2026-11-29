@@ -2740,6 +2740,38 @@ class FirstScreenAltsTest(unittest.TestCase):
         self.assertEqual(self.write([row])["articles"], [row])
 
 
+class MetalsChangeTest(unittest.TestCase):
+    """Kod auditi 2026-11-29: qızıl və gümüşdə qiymət spot (gold-api), «əvvəlki bağlanış» isə fyuçers (Yahoo GC=F, SI=F) idi —
+    dəyişmə iki alətin arasındakı fərqi də sayırdı. Həmin günün real rəqəmləri: qızıl +2,40% göstərilirdi, fyuçers +2,91%."""
+    SPARK = {"spark": {"result": [{"symbol": "GC=F", "response": [{"meta": {"regularMarketPrice": 3668.5, "previousClose": 3564.6}}]},
+                                  {"symbol": "SI=F", "response": [{"meta": {"regularMarketPrice": 43.702, "previousClose": 40.538}}]}]}}
+
+    def fetch(self, yahoo=True):
+        def fake(url, *args, **kw):
+            if "finance.yahoo.com" in url and yahoo:
+                return self.SPARK
+            if url.endswith("/price/XAU"):
+                return {"price": 3650.0}
+            if url.endswith("/price/XAG"):
+                return {"price": 43.23}
+            raise OSError("şəbəkə yoxdur")
+        return fake
+
+    def test_the_change_is_the_change_of_one_instrument(self):
+        with patch.object(updater, "fetch_json", self.fetch()), contextlib.redirect_stdout(io.StringIO()):
+            res = updater.get_commodities()
+        pct = lambda r: (r["value"] - r["prev"]) / r["prev"] * 100
+        self.assertEqual((res["XAU"]["value"], res["XAG"]["value"], res["XAU"]["src"]), (3650.0, 43.23, "gold-api.com"), "göstərilən qiymət spot qalır")
+        self.assertAlmostEqual(pct(res["XAU"]), (3668.5 - 3564.6) / 3564.6 * 100, places=6)
+        self.assertAlmostEqual(pct(res["XAG"]), (43.702 - 40.538) / 40.538 * 100, places=6)
+        self.assertAlmostEqual(round(pct(res["XAU"]), 2), 2.91)
+
+    def test_without_the_futures_quote_no_change_is_shown(self):
+        with patch.object(updater, "fetch_json", self.fetch(yahoo=False)), contextlib.redirect_stdout(io.StringIO()):
+            res = updater.get_commodities()
+        self.assertEqual((res["XAU"]["value"], res["XAU"]["prev"]), (3650.0, None), "uydurma dəyişmə yazılmır")
+
+
 class LiveScoresTest(unittest.TestCase):
     """Bu günün oyunları (sahib 2026-11-20: «pulsuz həll»): football-data.org pulsuz planı, açar yoxdursa heç nə."""
     DOC = {"matches": [
