@@ -15,7 +15,7 @@ Bu qovluq 8ulduz.az-ın Google Play tətbiqidir. Tətbiq **Trusted Web Activity 
 | Paket adı | `az.ulduz8.app` (Play-də yüklədikdən sonra **dəyişmək olmur**) |
 | Minimum Android | 7.0 (API 24) |
 | Hədəf API | 36 (Android 16) |
-| Kitabxana | `com.google.androidbrowserhelper` 2.7.4 |
+| Kitabxana | `com.google.androidbrowserhelper` 2.8.0 |
 
 ## Necə yığılır
 
