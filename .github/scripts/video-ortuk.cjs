@@ -383,8 +383,11 @@ const OCR_PROMPT = `Sən video redaktorusan. {kontekst}
 Hər kadrda OXUNAN BÜTÜN yazıları ver — videonun üstünə sonradan qoyulmuş hər yazını: başlıq, altyazı, loqonun adı, su nişanı, @hesab,
 kanal və ya sayt adı, xəbər zolağı, reklam, sonluq yazıları. Bir yazı başqasının arxasında, altında və ya üst-üstədirsə — hər birini
 ayrıca ver. Yazını kadrda gördüyün kimi yaz (düzəltmədən, tərcüməsiz); bir neçə sətirlik altyazı bir yazıdır. Hansı yazının kimin
-olduğunu qərar vermə — hamısını ver. Hadisənin içindəki yazılar (küçə lövhəsi, maşın nömrəsi, köynək, səhnədəki ekran) üçün
-"sehne": true. Bulanıq sahədə oxunmayan izi yazma, oxunursa yaz. Yazısız loqo və ya su nişanı varsa "nisanlar"-a yaz{nisan}.
+olduğunu qərar vermə — hamısını ver. Hadisənin içindəki, kamera ilə çəkilmiş yazılar üçün "sehne": true — küçə lövhəsi, maşın
+nömrəsi, köynək, səhnədəki ekran, çəkilən əşyanın, cihazın və qablaşdırmanın üzərindəki marka və yazı, cihazın ekranında və ya divara
+salınan görüntüdə görünən menyu (səhnə yazısı kadrla birlikdə perspektivdə görünür, əşya ilə hərəkət edir). Videonun üstünə montajda
+qoyulan yazı (düz, kadrın kənarına bərkidilmiş) səhnə deyil. Bulanıq sahədə oxunmayan izi yazma, oxunursa yaz. Videonun üstünə qoyulmuş
+yazısız loqo və ya su nişanı varsa "nisanlar"-a yaz (çəkilən əşyanın üzərindəki loqo nişan deyil){nisan}.
 box: [ymin, xmin, ymax, xmax], 0–1000.
 Yalnız JSON qaytar: {"kadrlar": [{"kadr": 1, "yazilar": [{"metn": "...", "box": [820, 60, 880, 940], "sehne": false}], "nisanlar": [{"ad": "...", "box": [40, 820, 90, 960]}]}]}`;
 const YOXLA_OCR = OCR_PROMPT.replace("{kontekst}", "Kadrlar hazır xəbər videomuzdandır: üstündə bizim yazılarımız və mənbədən qalan yazılar ola bilər.")
