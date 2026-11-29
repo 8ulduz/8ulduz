@@ -528,10 +528,13 @@ jobs:
         run: node .github/scripts/video-ortuk.cjs yoxla video-out/video.mp4 video-out/video.json
       # Daimi nümunə (koordinator, 2026-11-29): aktyor klipi (iş 46280397051) — mənbənin çəhrayı fonlu altyazısı bizim blokun altında idi və
       # paylaşıldı. Son qapı (OCR + bizim ASS sətirləri) onu buraxsa PR qırmızıdır; Gemini cavab verməsə yalnız xəbərdarlıq.
+      # Gemini kvotası (koordinator, 2026-11-30): PR-da qeydə alınmış real cavabla (ocr-1.json) — canlı açarın günlük həddindən yemir.
+      # Real Gemini yalnız əl ilə: Variables NUMUNE_CANLI=1 (sonra silin). İş axınını əl ilə işə salmaq paylaşardı — ona görə dəyişən.
       - name: Yad örtük nümunələri (aktyor saxlanmalı, proyektor keçməli; PR)
         if: github.event_name == 'pull_request' && matrix.tur == 'xeber'
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ vars.NUMUNE_CANLI == '1' && secrets.GEMINI_API_KEY || '' }}
+          NUMUNE_CANLI: ${{ vars.NUMUNE_CANLI }}
         run: node .github/scripts/video-ortuk.cjs numune
       # PR: oxunuş qapısının üç halı nümunə videonun öz faylları ilə (2026-11-29, koordinator: diktorsuz video keçməli, oxunuşlu + hesabatsız
       # saxlanmalı, oxunuşlu + hesabatlı hesabata görə). Diktorsuz hal üçün video.json-un nüsxəsində «voice» söndürülür.
