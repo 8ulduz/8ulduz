@@ -279,6 +279,64 @@ test("seçim: only real footage also holds in the montage — an event video who
   const x = { id: "e3".padEnd(16, "0"), title: "Gəncədə iki avtomobil toqquşub", text: "Qəza şəhərin mərkəzində baş verib.", category: "gundem", publishedAt: new Date(Date.parse(FX.now)).toISOString(),
     menbeVideo: { file: "yoxdur.mp4", kredit: "APA" }, sekiller: [{ file: "sekil-1.jpg", w: 1600, h: 900 }], yalnizReal: true };
   const opt = { policy: () => "", cats: [], log: () => {}, base: dir };
-  await assert.rejects(VX.render(x, path.join(dir, "video.mp4"), opt), /real videosu montajda oxunmadı/);
+  await assert.rejects(VX.render(x, path.join(dir, "video.mp4"), opt), /real videosu montajda işlənmir/);
   assert.ok(!fs.existsSync(path.join(dir, "video.mp4")));
+});
+
+// Real kadr (koordinator, 2026-11-30; iş 46302890178): kanal videosunun Telegram faylı 204×360 idi — montaj onu atdı, video xəbər kartı ilə
+// hazırlandı və Instagram-a getdi (yalnizReal yalnız xəbər yolunda qoyulurdu). İndi üç yerdə saxlanır: seçim, montaj, son qapı.
+test("real kadr: a channel video whose clip the montage cannot use is not made from a card; the final gate refuses any video without a real clip, service videos go", async () => {
+  const VX = require("../.github/scripts/video-xeber.cjs"), dir = tmp();
+  fs.writeFileSync(path.join(dir, "klip-menbe.mp4"), "x");
+  const kanal = { id: "k1".padEnd(16, "0"), tur: "kanal", kind: "kanal", title: "Xocalının Qızıloba kəndində tələlər aşkarlanıb", text: "Kəşfiyyat zamanı tələlər tapılıb.", category: "gundem",
+    publishedAt: new Date(Date.parse(FX.now)).toISOString(), menbeVideo: { file: "klip-menbe.mp4", kredit: "Media.az (Telegram)" } };
+  const opt = { policy: () => "", cats: [], log: () => {}, base: dir, menbeKlip: () => null };
+  // 1) Montaj: klip işlənmir → kart yox, xəta (yalnizReal olmadan da — kanal real kadr növüdür).
+  await assert.rejects(VX.render(kanal, path.join(dir, "video.mp4"), opt), /real videosu montajda işlənmir/);
+  await assert.rejects(VX.render({ ...kanal, tur: "", kind: "" }, path.join(dir, "video.mp4"), opt), /real videosu montajda işlənmir/, "mənbə videosu gəlibsə — hər yol");
+  assert.ok(!fs.existsSync(path.join(dir, "video.mp4")));
+  // 2) Son qapı (realQapi): iş 46302890178-in video.json-u — xəbər kartı.
+  const kart = { width: 1080, height: 1920, duration: 29.3, voice: false, ses_qrup: { grup: 1, qol: "orijinal" } };
+  assert.deepEqual(SV.realQapi(kanal, kart, {}), { ok: false, sebeb: "videoda hadisənin real kadrı yoxdur — xəbər kartı (görüntüsüz)" });
+  assert.equal(SV.realQapi({ id: "a" }, { sekil: 3, klip: 3, kadr: 3 }, {}).sebeb, "videoda hadisənin real kadrı yoxdur — xəbərin 3 şəkli");
+  assert.match(SV.realQapi({ id: "a" }, { klip: 2, goruntu: "Pexels" }, {}).sebeb, /2 klip, mənbənin videosu deyil \(Pexels\)/);
+  assert.equal(SV.realQapi({ id: "a" }, null, {}).ok, false, "video.json yoxdur — getmir");
+  assert.deepEqual(SV.realQapi(kanal, { menbeVideo: true, klip: 1, kadr: 4, goruntu: "Media.az (Telegram)", klipDur: 51.8 }, {}), { ok: true, sebeb: "real klip — Media.az (Telegram), 51.8 s" });
+  // Xidmət videoları, «Maraqlı», PR nümunəsi, VIDEO_REAL=0 — real kadrsız gedir.
+  for (const [x, env] of [[{ tur: "hava" }, {}], [{ xidmet: true, title: "Bakıda tıxac" }, {}], [{ tur: "maraqli", kind: "maraqli" }, {}], [{ numune: true }, {}], [kanal, { VIDEO_REAL: "0" }]])
+    assert.equal(SV.realQapi(x, kart, env).ok, true, JSON.stringify(x));
+  // 3) CLI (iş axını addımı): keçməyən video — çıxış 1, ok=0; xidmət — 0.
+  const { spawnSync } = require("child_process");
+  fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(kanal)); fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify(kart));
+  const out = path.join(dir, "out.txt"), envR = { ...process.env, GITHUB_OUTPUT: out, VIDEO_REAL: "" };
+  let r = spawnSync(process.execPath, [path.resolve(__dirname, "../.github/scripts/sosial-video.cjs"), "real", dir], { env: envR, encoding: "utf8" });
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stdout, /::error::video: real kadr — videoda hadisənin real kadrı yoxdur — xəbər kartı \(görüntüsüz\); video heç bir şəbəkəyə getmir/);
+  assert.match(fs.readFileSync(out, "utf8"), /ok=0/);
+  fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "h", tur: "hava", title: "Hava" }));
+  r = spawnSync(process.execPath, [path.resolve(__dirname, "../.github/scripts/sosial-video.cjs"), "real", dir], { env: envR, encoding: "utf8" });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /video: real kadr — keçdi \(xidmət videosu \(hava\)\)/);
+});
+
+test("real kadr: in the pick a source clip the montage cannot use (204×360 Telegram file) is refused before the montage and the next candidate goes in the same cycle; a service story keeps going", async () => {
+  const now = Date.parse("2026-11-29T19:45:00Z");
+  const x = (id, extra = {}) => ({ id: id.padEnd(16, "0"), tur: "kanal", kind: "kanal", title: `Klip ${id}`, text: "Mətn.", menbeVideo: { file: "klip-menbe.mp4", kredit: "Media.az (Telegram)" }, ...extra });
+  const run = async (verilen, olcu) => {
+    const dir = tmp(), old = process.env.GITHUB_OUTPUT; process.env.GITHUB_OUTPUT = path.join(dir, "out.txt");
+    try {
+      const state = SV.readState("/yoxdur", now), logs = [];
+      const hesab = async ({ dir: d }) => { const v = verilen.shift(); if (!v) return null; fs.writeFileSync(path.join(d, "klip-menbe.mp4"), "x"); return v; };
+      const args = { articles: [], env: { VIDEO_ACAR: "1", VIDEO_TUR: "hesab", VIDEO_ORTUK: "0" }, now, state, dir, log: s => logs.push(s), hesab, dunya: async () => null, maraqli: async () => null };
+      let k = 0;
+      const got = await SV.ortukluSec(args, { log: s => logs.push(s), olcuFn: () => olcu(k++), xetaFn: () => "klip 204×360 — ən azı 240 px olmalıdır" });
+      return { got, state, logs };
+    } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
+  };
+  let r = await run([x("t1"), x("t2")], k => (k === 0 ? null : { w: 720, h: 1280, dur: 20 }));
+  assert.equal(r.got?.id, x("t2").id, r.logs.join("\n"));
+  assert.ok(r.state.skip[x("t1").id]);
+  assert.ok(r.logs.some(s => /klip götürülmür \(mənbə videosu montajda işlənmir — klip 204×360 — ən azı 240 px olmalıdır; real kadrsız video hazırlanmır\)/.test(s)), r.logs.join("\n"));
+  r = await run([x("s1", { xidmet: true })], () => null);
+  assert.equal(r.got?.id, x("s1").id, "xidmət xəbəri real kadr tələbinə düşmür");
 });

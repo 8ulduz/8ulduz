@@ -778,6 +778,19 @@ function menbeKlip(file) {
     return w >= MENBE_MIN_PX && h >= MENBE_MIN_PX && dur >= MENBE_MIN_S ? { file, w, h, dur } : null;
   } catch { return null; }
 }
+// menbeKlip niyə null qaytardı — jurnal və seçimdəki erkən rədd üçün (iş 46302890178: Telegram faylı 204×360).
+function menbeKlipXeta(file) {
+  try {
+    const j = JSON.parse(run("ffprobe", ["-v", "error", "-show_entries", "format=duration:stream=codec_type,width,height:stream_tags=rotate:stream_side_data=rotation", "-of", "json", file]));
+    const v = (j.streams || []).find(x => x.codec_type === "video");
+    if (!v) return "faylda video axını yoxdur";
+    const rot = Math.abs(Number(v.side_data_list?.find(d => d.rotation != null)?.rotation ?? v.tags?.rotate ?? 0)) % 180 === 90;
+    const w = rot ? v.height : v.width, h = rot ? v.width : v.height, dur = Number(j.format?.duration) || 0;
+    if (w < MENBE_MIN_PX || h < MENBE_MIN_PX) return `klip ${w}×${h} — ən azı ${MENBE_MIN_PX} px olmalıdır`;
+    if (dur < MENBE_MIN_S) return `klip ${dur.toFixed(1)} s — ən azı ${MENBE_MIN_S} s olmalıdır`;
+    return "";
+  } catch (e) { return `fayl oxunmadı (${String(e?.message || e).slice(0, 80)})`; }
+}
 
 // Xəbərin şəkli (video-sekil.cjs) → hərəkətli kadr: şəkil bütün kadrı doldurur (sahib, 2026-11-24: «video tam kart boyu olmalıdır»),
 // üstündə yavaş yaxınlaşma (yaxin), uzaqlaşma (uzaq) və ya yana sürüşmə (sag, sol). Üfüqi şəklin hündürlüyü kadrın hündürlüyünə
@@ -846,9 +859,16 @@ async function render(a, out, opt = {}) {
   const mvFile = a.menbeVideo?.file ? path.resolve(base, String(a.menbeVideo.file)) : "";
   const mv = mvFile && fs.existsSync(mvFile) ? (opt.menbeKlip || menbeKlip)(mvFile) : null;
   if (mv) { clips = [mv]; menbe = clean(a.menbeVideo.kredit) || clean(a.source) || menbe; a = { ...a, goruntuMenbe: menbe }; }
-  else if (mvFile) log(`video: mənbənin videosu oxunmadı və ya qısadır — ${clips.length ? "saytın öz görüntüsü ilə" : "xəbərin şəkli və ya xəbər kartı ilə"}`);
   // Yalnız real kadr (sahib, 2026-11-29; sosial-video.cjs realKadr): hadisə videosu şəkil, kart və ya bank klipi ilə hazırlanmır.
-  if (a.yalnizReal && !mv) throw new Error("hadisənin real videosu montajda oxunmadı və ya qısadır — şəkil, kart və bank klipi ilə video hazırlanmır (VIDEO_REAL=0 açır)");
+  // Ehtiyat pilləsi mənbədə bağlıdır (koordinator, 2026-11-30; iş 46302890178 — kanal videosunun Telegram faylı 204×360 idi, montaj onu
+  // atıb xəbər kartı ilə hazırladı): mənbə videosu gəlibsə və ya video real kadr növüdürsə (kanal, X, dünya, hesab), klip oxunmayanda,
+  // kiçik və ya qısa olanda şəkil/kart pilləsinə düşmür. Yalnız xidmət xəbəri (xidmet) və VIDEO_REAL=0.
+  const realNov = ["kanal", "x", "dunya", "hesab"].includes(a.kind) || ["kanal", "x", "dunya", "hesab"].includes(a.tur);
+  if (!mv && (a.yalnizReal || ((mvFile || realNov) && !a.xidmet && process.env.VIDEO_REAL !== "0"))) {
+    const sebeb = mvFile ? (fs.existsSync(mvFile) ? menbeKlipXeta(mvFile) : "fayl yoxdur") : "mənbə videosu yoxdur";
+    throw new Error(`hadisənin real videosu montajda işlənmir (${sebeb}) — şəkil, kart və bank klipi ilə video hazırlanmır (VIDEO_REAL=0 açır)`);
+  }
+  if (!mv && mvFile) log(`video: mənbənin videosu oxunmadı və ya qısadır — ${clips.length ? "saytın öz görüntüsü ilə" : "xəbərin şəkli və ya xəbər kartı ilə"} (VIDEO_REAL=0 və ya xidmət xəbəri)`);
   // Xəbərin real şəkilləri (video-sekil.cjs): mənbə videosu və klip yoxdursa görüntü onlardır (yavaş yaxınlaşma/sürüşmə, sekilKlipleri);
   // onlar da yoxdursa xəbər kartı (assTund). «Görüntü: <mənbə>» — şəkli verən sayt.
   const sekiller = mv || clips.length ? [] : (Array.isArray(a.sekiller) ? a.sekiller : [])
@@ -915,7 +935,7 @@ async function render(a, out, opt = {}) {
   }
 }
 
-module.exports = { ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,

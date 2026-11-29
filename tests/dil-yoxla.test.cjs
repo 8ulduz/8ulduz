@@ -306,7 +306,7 @@ test("dil qapısı: the workflow gate is closed — refused video is not shared,
   for (const p of [".github/dil/\n", ".github/scripts/dil_oxu.py\n", ".github/ses-server/ses-lugat.json\n"]) assert.ok(wf.includes("            " + p), `sosial-video.yml: ${p.trim()} yüklənmir`);
   // Son qapıda saxlanan videonun namizədi ötürülənlərə yazılır: növbəti dövrədə yenidən seçilib növbəni tutmasın.
   const saxla = addim("Saxlanan namizəd (bir də seçilməsin)");
-  assert.match(saxla, /if: failure\(\) && steps\.sec\.outputs\.hazir == '1' && \(steps\.yoxla\.outcome == 'failure' \|\| steps\.ortuk\.outcome == 'failure'\) && github\.event_name != 'pull_request'/);
+  assert.match(saxla, /if: failure\(\) && steps\.sec\.outputs\.hazir == '1' && \(steps\.montaj\.outcome == 'failure' \|\| steps\.yoxla\.outcome == 'failure' \|\| steps\.real\.outcome == 'failure' \|\| steps\.ortuk\.outcome == 'failure'\) && github\.event_name != 'pull_request'/);
   assert.match(saxla, /node \.github\/scripts\/sosial-video\.cjs saxla video-out/);
   assert.ok(wf.indexOf("- name: Saxlanan namizəd") < wf.indexOf("- name: Siyahını saxla") && wf.indexOf("- name: Saxlanan namizəd") > wf.indexOf("- name: Paylaş"));
   const SV = require("../.github/scripts/sosial-video.cjs");
