@@ -453,14 +453,23 @@ test("sosial-video: one network failing does not stop the other; tokens never re
   assert.deepEqual(SV.networks({ FB_PAGE_ID: "1", FB_PAGE_TOKEN: "t", INSTAGRAM: "0" }).map(n => n.name), ["facebook"], "INSTAGRAM=0 videonu da söndürür");
 });
 
-test("sosial-video: the news job starts the video workflow every 30 minutes (its cron never fired, 2026-11-22), never twice at once, dispatch only", () => {
+test("sosial-video: the news job starts the video workflow every 15 minutes (owner 2026-11-29; its cron never fired, 2026-11-22), never twice at once, dispatch only", () => {
   const sh = read(".github/scripts/pipeline.sh");
   const at = sh.indexOf("video_loop() {"), loop = sh.slice(at, sh.indexOf("\n}\n", at));
-  assert.ok(at > 0 && loop.includes("- 1020) / 1800 ))"), "30 dəqiqəlik pəncərə, :17 və :47");
+  assert.ok(at > 0 && loop.includes("slot=$(( ($(date +%s) - 1020) / 900 ))"), "15 dəqiqəlik pəncərə");
+  // Pəncərənin başlanğıcı skriptdəki rəqəmlərdən hesablanır: saatda dörd pəncərə — :02, :17, :32, :47 (cron da həmin dəqiqələrdədir).
+  const [, off, len] = loop.match(/slot=\$\(\( \(\$\(date \+%s\) - (\d+)\) \/ (\d+) \)\)/).map(Number);
+  const t0 = Date.UTC(2026, 10, 29, 18, 0, 0) / 1000, starts = new Set();
+  for (let t = t0; t < t0 + 3600; t += 60) starts.add(new Date((Math.floor((t - off) / len) * len + off) * 1000).toISOString().slice(11, 16));
+  assert.deepEqual([...starts], ["17:47", "18:02", "18:17", "18:32", "18:47"], "bir saatın dəqiqələri: əvvəlki saatın :47-si, sonra :02, :17, :32, :47");
+  assert.ok(!loop.includes("1800"), "30 dəqiqəlik pəncərədən rəqəm qalmayıb");
+  // Dəqiqədə bir yalnız yerli hesab: sorğu (siyahı, dispatch) yalnız pəncərə dəyişəndə, döngüdə başqa sorğu yoxdur.
+  assert.equal(loop.match(/gh_t /g).length, 2, "pəncərədə ən çox iki sorğu: siyahı və dispatch");
+  assert.ok(loop.indexOf('if [ "$slot" != "$last" ]; then') < loop.indexOf("gh_t run list") && loop.includes("sleep 60"), "sorğu yalnız yeni pəncərədə");
   assert.ok(loop.includes("gh_t workflow run sosial-video.yml --ref main") && loop.includes('select(.status != "completed"') && loop.includes("--branch main"),
     "yalnız dispatch, main-də gedən iş varsa yox");
   // Dövrə hər saat yenidən başlayır (yaddaşı sıfır): pəncərədə artıq başlamış iş də sayılır (2026-11-23: 04:17 və 04:36).
-  assert.ok(loop.includes("start=$(( slot * 1800 + 1020 ))") && loop.includes("(.createdAt | fromdateiso8601) >= '\"$start\"'"),
+  assert.ok(loop.includes("start=$(( slot * 900 + 1020 ))") && loop.includes("(.createdAt | fromdateiso8601) >= '\"$start\"'"),
     "eyni pəncərədə ikinci iş yoxdur");
   assert.ok(!/GEMINI|PIXABAY|FB_PAGE|curl |node |python/.test(loop), "açar və şəbəkə işi bu döngüdə yoxdur");
   assert.ok(sh.includes("video_loop &\nVIDEO_PID=$!") && sh.includes('kill "$VIDEO_PID"'));

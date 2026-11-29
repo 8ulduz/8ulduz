@@ -1153,7 +1153,7 @@ Bir söz səhv oxunursa, `ses-lugat.json`-a `"Söz": "oxunuş"` sətri əlavə e
 
 ## Paylaşım: `.github/workflows/sosial-video.yml` + `.github/scripts/sosial-video.cjs`
 
-1. Hər 30 dəqiqədən bir (:17, :47) iş başlayır. Vaxtı deyilsə (gecə, fasilə, gündəlik hədd) ~35 saniyədə bitir: səs modeli quraşdırılmır. ffmpeg 2026-11-27-dən seçimdən əvvəl quraşdırılır (~15 s), çünki kadr yoxlaması seçimin içindədir («Media qaydası»).
+1. Hər 15 dəqiqədən bir (:02, :17, :32, :47; 2026-11-29-dək 30 dəqiqədən bir, :17 və :47) iş başlayır. Vaxtı deyilsə (gecə, fasilə, gündəlik hədd) ~35 saniyədə bitir: səs modeli quraşdırılmır. ffmpeg 2026-11-27-dən seçimdən əvvəl quraşdırılır (~15 s), çünki kadr yoxlaması seçimin içindədir («Media qaydası»).
    İşi xəbər axını başladır (`pipeline.sh` `video_loop`, yalnız dispatch; main-də video işi gedirsə və ya bu pəncərədə artıq başlayıbsa yox): iş axınının cron-u 2026-11-22-də
    bir dəfə də işləmədi (X yazıcısında da belə olmuşdu). Cron ehtiyat qalır. Xəbər axını hər saat yenidən başlayır: pəncərə yoxlanmasa, 04:17 pəncərəsində 04:36-da ikinci iş gedirdi (2026-11-23).
 2. **Seçim** (`sosial-video.cjs sec`): lent saytın qaydasından keçir; social.cjs-in namizədləri; əvvəl video olmuş xəbər, başlıq və mövzu (24 saat) ötürülür; mənbə səhifəsindən izah tapılmayan xəbər video olmur. Mətn media qaydasından, mənbənin, X-in və kanalın öz videosu kadr yoxlamasından keçir; keçməyən namizəd ötürülür, növbəti götürülür.
@@ -1236,11 +1236,11 @@ Hədlər testlə `oz_hava.py`-yə bağlıdır (`tests/video-hava.test.cjs`). Bak
 - TV-nin, X-in və saytların videosu yoxdur, su nişanı silinmir.
 
 **Cədvəl: hər gün 20:47 (Bakı), ayrıca qayda.**
-- Hava videosu `HAVA_VAXT` (20:45) saatından sonrakı ilk 30 dəqiqəlik pəncərədə gedir: `pipeline.sh` `video_loop`, :17 və :47.
+- Hava videosu `HAVA_VAXT` (20:45) saatından sonrakı ilk pəncərədə gedir: `pipeline.sh` `video_loop`, :02, :17, :32 və :47 (2026-11-29-dək :17 və :47).
 - Gündə bir dəfə (`state.hava`). Seçim günü sayır, video alınmasa da eyni gün təkrar hazırlanmır.
 - Open-Meteo cavab verməsə gün sayılmır. Həmin pəncərədə xəbər videosu gedir, hava növbəti pəncərədə (23:59-a qədər) yenidən sınanır.
 - Xəbər videosunun fasiləsinə, gündəlik həddinə (`VIDEO_GUNDE`) və mövzu siyahısına sayılmır. YouTube-un gündəlik həddinə (`YOUTUBE_MAX_DAY`) də sayılmır: 2026-11-23-də hava videosu bu həddi doldurdu və 21:48-in xəbəri YouTube-a getmədi.
-- Bir pəncərədə bir iş qaydası (PR 303) dəyişmir. Hava pəncərəsində xəbər videosu növbəti pəncərəyə (30 dəqiqə sonra) qalır. İki video eyni anda getmir.
+- Bir pəncərədə bir iş qaydası (PR 303) dəyişmir. Hava pəncərəsində xəbər videosu növbəti pəncərəyə (15 dəqiqə sonra; 2026-11-29-dək 30) qalır. İki video eyni anda getmir.
 
 Niyə 20:47 (araşdırma, 2026-11-23):
 - **Təzə model.** Open-Meteo-nun yenilənmə cədvəlinə görə ICON-un günorta buraxılışı (12 UTC) ~16:20–16:30 UTC-də (Bakı ~20:25) gəlir, 06 UTC buraxılışı səhər ~10:20 UTC-də. Daha erkən saatda dünənki səhər modeli işlənərdi ([model yenilənmələri](https://open-meteo.com/en/docs/model-updates)).
