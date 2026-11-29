@@ -399,6 +399,42 @@ class ReelsTest(unittest.TestCase):
         doc = json.loads((out_dir / "data" / "reels.json").read_text(encoding="utf-8"))
         self.assertEqual([r["id"] for r in doc["items"]], ["2123096874748186946"])
 
+    def test_a_module_that_fails_to_load_leaves_the_published_reels_alone(self):
+        """Kod auditi 2026-11-29: oz_derc.reels yüklənmə xətasını udub boş siyahı qaytarırdı, updater.write_reels onu yazırdı və
+        data/reels.json (1000 video) boşalırdı. İndi xəta qalxır, update_own_news onu tutur və fayl olduğu kimi qalır."""
+        import builtins
+        import contextlib
+        import io
+        import os
+        import sys
+        import oz_derc
+        import updater
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = pathlib.Path(tmp.name)
+        (root / "data").mkdir()
+        before =json.dumps({"updatedAt": "2026-11-29T00:00:00+00:00", "items": [{"id": "2123096874748186946"}]})
+        (root / "data" / "reels.json").write_text(before, encoding="utf-8")
+        real = builtins.__import__
+
+        def broken(name, *args, **kw):
+            if name == "oz_x":
+                raise ModuleNotFoundError("No module named 'oz_x'")
+            return real(name, *args, **kw)
+
+        saved = sys.modules.pop("oz_x")
+        try:
+            with unittest.mock.patch.object(builtins, "__import__", broken):
+                with self.assertRaises(ModuleNotFoundError):
+                    oz_derc.reels(self.NOW)
+                with unittest.mock.patch.object(updater, "ROOT", root), unittest.mock.patch.dict(os.environ, {updater.OWN_FLAG: "1"}), \
+                        unittest.mock.patch.object(oz_derc, "cycle", return_value={}), contextlib.redirect_stdout(io.StringIO()) as out:
+                    updater.update_own_news()
+        finally:
+            sys.modules["oz_x"] = saved
+        self.assertIn("qısa video: ModuleNotFoundError", out.getvalue(), "xəta jurnalda görünür")
+        self.assertEqual((root / "data" / "reels.json").read_text(encoding="utf-8"), before, "fayl boşalmır")
+
     def test_repo_reels_are_valid(self):
         for row in xm.load_reels():
             self.assertIsNone(xm.reel_check(row), row.get("id"))
