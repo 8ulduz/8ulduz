@@ -57,8 +57,11 @@ test("ortuk: the montage filter for the bus clip — delogo on both logos, an op
   const f = VO.filtr(VO.qerar(AVTOBUS).sil, m, 1080, 1920, 1100, "0B1426");
   assert.match(f, /delogo=x=51:y=61:w=168:h=168/);
   assert.match(f, /delogo=x=851:y=671:w=173:h=173/);
-  assert.match(f, /drawbox=x=0:y=1148:w=1080:h=772:color=0x0B1426@1:t=fill/, "su nişanı (1160–1200) blokun zonasına toxunur: örtük onun üstündən başlayır");
-  assert.equal((f.match(/delogo/g) || []).length, 2);
+  // 2026-11-29 (düzüm PR-ı): kiçik su nişanı (1160–1200, eni 30%) blokun zonasında da delogo ilə silinir; panel yalnız geniş zolaqdan
+  // (1450–1700, bütün en) başlayır — əvvəl nişan bütün klipi 1148-dən panelə salırdı.
+  assert.match(f, /delogo=x=376:y=1156:w=328:h=48/, "su nişanı silinir");
+  assert.match(f, /drawbox=x=0:y=1438:w=1080:h=482:color=0x0B1426@1:t=fill/, "panel zolağın üstündən başlayır");
+  assert.equal((f.match(/delogo/g) || []).length, 3);
   // Geniş klip: sağ yuxarı küncdəki loqo kəsmə pəncərəsindən çıxarılır.
   const w = { w: 1920, h: 1080, cx: 0.85 }, logo = [{ x0: 0.88, y0: 0.03, x1: 0.98, y1: 0.12, tip: "loqo" }];
   const cx = VO.kesmeYeri(w, logo, 1080, 1920);
@@ -68,8 +71,10 @@ test("ortuk: the montage filter for the bus clip — delogo on both logos, an op
   const p = V.prepare(JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "video-xeber.json"), "utf8")), { cats: [], footage: true }), tl = V.timeline(p, null);
   const args = V.ffmpegArgs({ tl, assFile: "a.ass", logo: "l.png", out: "o.mp4", clips: [{ file: "/k/klip-menbe.mp4", dur: 40, w: 1080, h: 1920 }], p, ortuk: { file: "/k/klip-menbe.mp4", sil: VO.qerar(AVTOBUS).sil } });
   const fc = args[args.indexOf("-filter_complex") + 1];
-  assert.match(fc, /crop=1080:1920,delogo=x=51:y=61:w=168:h=168,delogo=x=851/);
-  assert.match(fc, /drawbox=x=0:y=\d+:w=1080:h=\d+:color=0x0B1426@1:t=fill,setsar=1\[c0\]/);
+  // Zolaq aşağıdadır (1450-dən): klip 1,34 dəfə böyüdülüb yuxarıdan tutulur (video-ortuk.cjs zum) — panel yoxdur, loqolar və nişan
+  // yeni xəritədə silinir. Zolaq çıxmasa (VIDEO_ZUM=0) panel: tests/video-duzum.test.cjs.
+  assert.match(fc, /scale=1442:2564:flags=bicubic,crop=1080:1920:181:0,delogo=x=1:y=82:w=110:h=223,delogo=x=956:y=897:w=122:h=229,delogo=x=322:y=1545:w=436:h=62,setsar=1\[c0\]/);
+  assert.ok(!/drawbox/.test(fc), "panel yoxdur");
   const temiz = V.ffmpegArgs({ tl, assFile: "a.ass", logo: "l.png", out: "o.mp4", clips: [{ file: "/k/klip-menbe.mp4", dur: 40, w: 1080, h: 1920 }], p });
   assert.ok(!/delogo|drawbox/.test(temiz[temiz.indexOf("-filter_complex") + 1]), "örtük yoxdursa filtr dəyişmir");
 });

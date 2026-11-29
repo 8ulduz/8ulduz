@@ -173,11 +173,14 @@ function kesmeYeri(c, sil, W, Hh) {
 // çıxsın — panel lazım olmur, görüntü bütün kadrı tutur (bizim adi görünüş). Daha çox lazımdırsa (zolaq ortadadır, kəsim kadrın yarısını
 // aparardı) panel qalır. Qaytarır: yeni xəritə { sx, sy, ox, oy, z } (xerite kimi) və ya null.
 const ZUM_MAX = 1.35;
+// Panel və böyütmə yalnız geniş zolaq üçündür (kadr eninin ≥ yarısı: altyazı, xəbər zolağı); kiçik loqo/su nişanı blokun zonasında da
+// delogo ilə silinir (avtobus klipində y 0,60-dakı kiçik «MaraqliTV» nişanı bütün klipi panelə salırdı).
+const genis = (q, W) => q.x1 - q.x0 >= W * 0.5;
 function zum(sil, m, W, Hh, blokUst, max = ZUM_MAX) {
   let top = Infinity;
   for (const b of sil || []) {
     const q = cixisQutu(b, m, W, Hh);
-    if (q && q.y1 > blokUst - 10) top = Math.min(top, b.y0 * m.sy - 12);   // zolağın üstü (böyüdülmüş klipdə, kəsimdən əvvəl), 12 px ehtiyat
+    if (q && q.y1 > blokUst - 10 && genis(q, W)) top = Math.min(top, b.y0 * m.sy - 12);   // zolağın üstü (böyüdülmüş klipdə, kəsimdən əvvəl), 12 px ehtiyat
   }
   if (!Number.isFinite(top) || top <= 0) return null;
   const z = Hh / top;
@@ -186,7 +189,7 @@ function zum(sil, m, W, Hh, blokUst, max = ZUM_MAX) {
   const ox = Math.max(0, Math.min(sx - W, Math.round((m.ox + W / 2) * z - W / 2)));
   return { sx, sy, ox, oy: 0, z: Math.round(z * 100) / 100 };
 }
-// Filtr hissəsi (crop-dan sonra): blokun zonasına (blokUst-dən aşağı) düşən zolaq üçün qeyri-şəffaf fon blokUst-dən kadrın sonuna qədər;
+// Filtr hissəsi (crop-dan sonra): blokun zonasına (blokUst-dən aşağı) düşən geniş zolaq üçün qeyri-şəffaf fon blokUst-dən kadrın sonuna qədər;
 // qalan kiçik qutular delogo ilə (kadrın kənarından 1 px içəri). rengHex: blokun fon rəngi.
 function filtr(sil, m, W, Hh, blokUst, rengHex) {
   const parts = [];
@@ -194,7 +197,7 @@ function filtr(sil, m, W, Hh, blokUst, rengHex) {
   for (const b of sil || []) {
     const q = cixisQutu(b, m, W, Hh);
     if (!q) continue;   // kəsmə pəncərəsindən kənardadır
-    if (q.y1 > blokUst - 10) { ort = Math.min(ort, q.y0 - 12); continue; }   // blokun zonasına toxunur: zolağın üstündən kadrın sonuna qədər qeyri-şəffaf
+    if (q.y1 > blokUst - 10 && genis(q, W)) { ort = Math.min(ort, q.y0 - 12); continue; }   // geniş zolaq blokun zonasında: üstündən kadrın sonuna qədər qeyri-şəffaf
     const x = Math.max(1, q.x0 - 4), y = Math.max(1, q.y0 - 4), w = Math.min(W - 2, q.x1 + 4) - x, h = Math.min(Hh - 2, q.y1 + 4) - y;
     if (w > 2 && h > 2) parts.push(`delogo=x=${x}:y=${y}:w=${w}:h=${h}`);
   }

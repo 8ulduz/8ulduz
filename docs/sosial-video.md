@@ -488,6 +488,7 @@ Diametr 120 px-dir, vəd şriftinin ~1,7 qatı. Vəd sətri 60-dan 72-yə böyü
 **Yad örtük zolağı: böyüdüb kəsmə.** Koordinator: avtobus klipində zolaq üçün tünd panel blokun altında ~270 px boş sahə qoyurdu. İndi blokun zonasına düşən zolaq kadrın aşağısındadırsa, klip ən çox 1,35 dəfə böyüdülür və yuxarıdan tutulur. Zolağın üst kənarı kadrın altından çıxır, panel lazım olmur, görüntü bütün kadrı tutur.
 - Avtobus klipi: zolaq 0,755-dən başlayır, böyütmə 1,335 dəfə.
 - Zolaq ortadadırsa, daha çox böyütmək kadrın yarısını aparardı; o halda panel qalır.
+- Panel və böyütmə yalnız geniş zolaq üçündür (kadr eninin ≥ 50%-i). Kiçik loqo və su nişanı blokun zonasında da delogo ilə silinir: avtobus klipində y 0,60-dakı kiçik «MaraqliTV» nişanı əvvəl bütün klipi panelə salırdı.
 - Söndürmək: `VIDEO_ZUM=0` (həmişə panel).
 
 Bu yol seçildi, çünki görüntü bizim adi görünüşdə qalır: tam kadr, blok keçidin üstündə. Panel isə yalnız örtüyü gizlədir.
