@@ -259,6 +259,19 @@ Faylı tapılmayan hadisə 30 dəqiqə (`QAYNAR_TEKRAR_DEQ`) yenidən sınanmır
 - `QAYNAR_GECE=0` — gecə.
 - `QAYNAR_N`, `QAYNAR_DEQ` — hədd.
 
+**Telegram** (`social.cjs` `run`; siyahını `social.yml`-in «Qaynar hadisə (siyahı)» addımı hazırlayır):
+- qaynar hadisə fasiləni (80 dəq), mənbə həddini (8) və saat pəncərəsini gözləmir;
+- gecə (23:00–08:00) səssiz gedir (`disable_notification`);
+- gündəlik 10-a sayılmır: ayrıca sayğac `_daily.telegram_qaynar`, hədd `TELEGRAM_QAYNAR_MAX` (5);
+- söndürmək: `TELEGRAM_QAYNAR=0`;
+- jurnalda: «telegram: QAYNAR hadisə paylaşıldı (gecə, səssiz) … qaynar bu gün n/5».
+
+**Rəqiblərlə gündəlik müqayisə** (`qaynar-hesabat.yml`, hər gün 08:41 Bakı, əl ilə də):
+- Bizim tərəf: video siyahısının `qv`-si. Paylaşılan qaynar videonun ilk xəbəri, siqnalı, paylaşım anı və şəbəkələri burada 3 gün saxlanır.
+- Rəqiblər: oxuaz, 247press.media, baku.ws_official, qafqazinfo_az, protokolaz — hər birinin son 50 mediası, gündə 5 Business Discovery sorğusu.
+- Eyni hadisə: ən az 3 ortaq söz kökü və 1 ortaq ad, ilk xəbərdən 2 saat əvvəl – 24 saat sonra.
+- İşin xülasəsində cədvəl: hər hesabın ilk Reels-i ilk xəbərdən neçə dəqiqə sonra çıxıb və yerimiz.
+
 **X təzəliyi (təklif, dəyişdirilməyib).**
 - Son 7 gündə X videolarımızın heç biri 6 saatdan təzə olmayıb: 16-dan 3-ü ≤ 12 saat, 7-si ≤ 24 saat. Instagram baxışı yaşdan asılı deyil (~133).
 - Növbədə namizəd: ≤ 6 saat — 17, ≤ 12 saat — 89, ≤ 36 saat — 312.

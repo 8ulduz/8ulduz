@@ -207,3 +207,34 @@ test("qaynar: Telegram posts a hot event without waiting for the gap, the 8-sour
   await S.run({ articles: [a], now: NOW, state: S.readState("/yoxdur", NOW), env: { ...env, TELEGRAM_QAYNAR: "0", TELEGRAM_HOURS: "0-0" }, fetch: f, log: () => {}, qaynar: hot(a) });
   assert.equal(sent.length, 2, "qayda, səhifə və TELEGRAM_QAYNAR=0");
 });
+
+test("qaynar: the daily report puts our hot-event video next to each rival's first Reels of the same event (minutes from the first news) and ranks us", () => {
+  const QH = require("../.github/scripts/qaynar-hesabat.cjs");
+  assert.deepEqual(QH.HESABLAR, ["oxuaz", "247press.media", "baku.ws_official", "qafqazinfo_az", "protokolaz"]);
+  const ilk = Date.parse("2026-11-26T17:30:00Z");
+  const qv = { e1: { t: (ilk + 70 * 60e3) / 1000, ilk: iso(ilk), siqnal: iso(ilk + 58 * 60e3), title: "“Beşiktaş” – “Hapoel” matçında insident yaşandı, matç dayandırıldı" } };
+  const reel = (min, caption) => ({ media_product_type: "REELS", timestamp: iso(ilk + min * 60e3).replace(".000Z", "+0000"), caption, permalink: `https://www.instagram.com/reel/${min}/` });
+  const m = {
+    oxuaz: [reel(124, "UEFA Avropa Liqası çərçivəsində Batumi şəhərində keçirilən “Beşiktaş” – “Hapoel” matçında insident yaşanıb, matç dayandırılıb"), reel(30, "Bakıda hava")],
+    "247press.media": [reel(207, "“Beşiktaş” azarkeşləri ilə “Hapoel” arasında matçda insident, oyun dayandırılıb")],
+    "baku.ws_official": [reel(887, "“Beşiktaş” klubunun prezidenti “Hapoel” ilə matçda yaşanan insident barədə danışdı, matç dayandırılmışdı")],
+    qafqazinfo_az: [],
+    protokolaz: { xeta: "Invalid user id (#110)" },
+  };
+  const [r] = QH.muqayise(qv, m);
+  assert.equal(r.bizDeq, 70);
+  assert.deepEqual([r.reqib.oxuaz.deq, r.reqib["247press.media"].deq, r.reqib["baku.ws_official"].deq], [124, 207, 887]);
+  assert.equal(r.reqib.qafqazinfo_az, null);
+  assert.equal(r.reqib.protokolaz.xeta, "Invalid user id (#110)");
+  assert.deepEqual([r.yer, r.cemi], [1, 4], "birinciyik");
+  const t = QH.cedvel([r]);
+  assert.match(t, /\| 70 \| 124 \| 207 \| 887 \| yoxdur \| oxunmadı \| 1\/4 \|/);
+  assert.match(t, /Birinci: 1\/1/);
+  assert.equal(QH.eyni(qv.e1, reel(10, "Bakıda yaşayış binasında yanğın")), false);
+  // Video siyahısı: paylaşılan qaynar videonun vaxtı saxlanır (3 gün).
+  const st = SV.readState("/yoxdur", NOW);
+  assert.deepEqual(st.qv, {});
+  const f = path.join(tmp(), "s.json");
+  fs.writeFileSync(f, JSON.stringify({ qv: { a: { t: NOW / 1000 - 3600, ilk: iso(NOW) }, b: { t: NOW / 1000 - 4 * 86400 } } }));
+  assert.deepEqual(Object.keys(SV.readState(f, NOW).qv), ["a"]);
+});
