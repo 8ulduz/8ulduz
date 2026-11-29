@@ -90,12 +90,19 @@ def olc(fayl, model_adi="base"):
     vd = run(["ffmpeg", "-hide_banner", "-nostats", "-t", "30", "-i", fayl, "-vn", "-af", "volumedetect", "-f", "null", "-"])
     m = re.search(r"mean_volume:\s*(-?[\d.]+)", vd.stderr or "")
     olcu["db"] = float(m.group(1)) if m else None
-    wav = fayl + ".16k.wav"
-    run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-t", "30", "-i", fayl, "-vn", "-ac", "1", "-ar", "16000", wav])
+    # Səs ffmpeg ilə birbaşa massivə (16 kHz, mono, float32): faster-whisper faylı PyAV ilə açanda yeni PyAV versiyası
+    # «metadata_errors» arqumentini qəbul etmir (2026-11-29, iş 46246011595) — massivlə PyAV işə düşmür.
+    pcm = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-t", "30", "-i", fayl, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         capture_output=True, timeout=180).stdout
+    wav = None
     try:
+        import numpy as np
         from faster_whisper import WhisperModel
+        audio = np.frombuffer(pcm, dtype=np.float32)
+        if not audio.size:
+            return olcu
         model = WhisperModel(model_adi, device="cpu", compute_type="int8")
-        segs, info = model.transcribe(wav, language=None, beam_size=1, vad_filter=True, condition_on_previous_text=False)
+        segs, info = model.transcribe(audio, language=None, beam_size=1, vad_filter=True, condition_on_previous_text=False)
         segs = list(segs)
         probs = dict(info.all_language_probs or [])
         olcu.update({"dil": info.language, "dil_p": round(float(info.language_probability or 0), 3),
@@ -103,10 +110,7 @@ def olc(fayl, model_adi="base"):
                      "nitq_s": round(sum(max(0.0, s.end - s.start) for s in segs), 1),
                      "soz": sum(len(s.text.split()) for s in segs)})
     finally:
-        try:
-            os.remove(wav)
-        except OSError:
-            pass
+        pass
     return olcu
 
 
