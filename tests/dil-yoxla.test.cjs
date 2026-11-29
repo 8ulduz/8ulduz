@@ -212,6 +212,15 @@ test("dil qapısı: every text path asks it, and a refused text goes back to Gem
     const q = DY.yaziYoxla(`Hadisə şəhərin mərkəzində baş verib. Avtomobil ${w} və polis araşdırma aparır.`);
     assert.deepEqual([q.kecir, q.duzelt, q.subheli.map(x => x.soz)], [true, true, [w]]);
   }
+  // 6d) X videosu: öz izahımız «mənbə» deyil (2026-11-29, iş 46288789629: başlıqdakı «Melburnaqı» seçimdə tutulmamışdı). hed.dilMenbe —
+  // dil qapısının mənbəsi; rəqəm yoxlamasının mənbəsi dəyişmir.
+  const xIzah = "Melburnaqı konsertdə şəkil çəkdirmək istəyən azarkeş eyvandan yıxılıb və xəstəxanaya yerləşdirilib. Hadisə axşam saatlarında baş verib, konsert bir müddət dayandırılıb. Təşkilatçılar hadisə ilə bağlı araşdırma aparıldığını bildiriblər.";
+  const xA = { title: "Melburnaqı konsertdə azarkeş eyvandan yıxılıb", category: "dunya" };
+  const xEsli = "A fan fell from a balcony at a concert in Melbourne while trying to take a photo. The show was paused and organizers said they are investigating the incident together with the venue and the local police.";
+  assert.equal(DY.metnYoxla({ basliq: xA.title, metn: xIzah, menbe: xEsli + " " + xIzah }).subheli.length, 0, "izah mənbə sayılanda səhv görünmür");
+  const xq = VS.dilQapi(xA.title, xIzah, xEsli);
+  assert.deepEqual([xq.kecir, xq.duzelt, xq.subheli.map(x => x.soz)], [true, true, ["Melburnaqı"]]);
+  assert.match(read(".github/scripts/video-dunya.cjs"), /VS\.dilDovresi\(a\.title, `\$\{izah\} \$\{elave\}`, esli,/);
   // 7) Söndürmə yalnız dəyişənlə: VIDEO_DIL_QAPI=0.
   assert.equal(VS.dilQapi(a.title, pis, S, { VIDEO_DIL_QAPI: "0" }), null);
   assert.equal(VS.dilQapi(a.title, pis, S, {}).kecir, false);
