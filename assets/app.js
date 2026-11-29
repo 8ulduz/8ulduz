@@ -3871,10 +3871,12 @@ setInterval(() => { if (S.data) renderTopbar(); }, 30e3);
 let rushWas = bakuRush();
 setInterval(() => {
   syncTixDot();
-  const rush = bakuRush();
+  const rush = bakuRush(), n = route().name;
+  // Tıxac səhifəsi açıq ikən ölçü özü təzələnir (loadTixac 5 dəqiqədən bir soruşur, gələndə səhifəni çəkir). Əvvəl yalnız çəkilişdə
+  // soruşulurdu, xəritə açıq ikən isə çəkiliş həmişə təxirə düşür (readerBusy: #view iframe) — «HH:MM ölçüsü» köhnə qalırdı (audit 2026-11-29).
+  if (n === "traffic") loadTixac();
   if (rush === rushWas) return;
   rushWas = rush;
-  const n = route().name;
   if ((n === "home" || n === "traffic") && S.data) renderView();
 }, 60e3);
 
