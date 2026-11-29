@@ -46,6 +46,32 @@ test("futbol: goals are merged by the score after each goal, one each; another m
   assert.deepEqual(F.birlesdir([{ j: { bu_mac: true, qollar: [{ t: 1, hesab: "5:0" }, { t: 2, hesab: "0:0" }, { t: -1, hesab: "1:0" }] } }], mac), { eksik: [1, 2, 3, 4, 5, 6], var: 0 });
 });
 
+test("futbol: the same match's pages in the feed (outside the event group) are searched too — both team names, video or goals in the title, within 36 h; another match of the same team is not", async () => {
+  const a = { ...QARABAG, id: "a38af8b9e3bda445", publishedAt: "2026-11-29T15:36:20Z", sourceUrl: "https://konkret.az/qarabag-5-oyun-sonra-qelebe-qazandi/",
+    summary: "Azərbaycan Premyer Liqasının XV turunda «Qarabağ» «Sumqayıt»ı 4:2 hesabı ilə məğlub edib.",
+    alts: [{ source: "Bizim.Media", sourceUrl: "https://bizim.media/az/idman/650308/qarabag-5-oyundan-sonra-qelebe-qazandi-video/", title: "“Qarabağ” 5 oyundan sonra qələbə qazandı - Video" }] };
+  assert.deepEqual(F.komandalar(a), ["qarabağ", "sumqayıt"]);
+  // Lentin real sətirləri (data/arxiv/idman.json, 2026-11-29).
+  const lent = [
+    { id: "1e64171dde7e7af3", category: "idman", publishedAt: "2026-11-29T15:23:32Z", title: "“Qarabağ” - “Sumqayıt” matçında vurulan 6 qol - Video", source: "Qol.az", sourceUrl: "https://qol.az/news/233726-qarabag-sumqayit-matcinda-vurulan-6-qol-video" },
+    { id: "138537f1e2732e1e", category: "idman", publishedAt: "2026-11-29T13:48:00Z", title: "\"Qarabağ\" - \"Sumqayıt\" matçında 6-cı qol - Yenilənir", source: "Qol.az", sourceUrl: "https://qol.az/news/233701-qarabag-sumqayit-matcinda-6-ci-qol-yenilenir" },
+    { id: "1219c4a085eb5d7c", category: "idman", publishedAt: "2026-11-29T10:53:00Z", title: "\"Qarabağ\" - \"Sumqayıt\": Heyətlər", source: "Qol.az", sourceUrl: "https://qol.az/news/233716-qarabag-sumqayit-heyetler" },
+    { id: "x1", category: "idman", publishedAt: "2026-11-22T15:00:00Z", title: "“Qarabağ” - “Sumqayıt” matçında vurulan qollar - Video", source: "Qol.az", sourceUrl: "https://qol.az/news/kohne" },
+    { id: "x2", category: "idman", publishedAt: "2026-11-29T15:00:00Z", title: "“Qarabağ” - “Neftçi” matçının qolları - Video", source: "Qol.az", sourceUrl: "https://qol.az/news/neftci" },
+    { id: "6ab1338b43d5aac2", category: "idman", publishedAt: "2026-11-29T15:07:05Z", title: "«Qarabağ» «Sumqayıt»ı 4:2 hesabı ilə məğlub edib", source: "8ULDUZ", sourceUrl: "https://8ulduz.az/xeber/6ab1338b43d5aac2/" },
+    { id: a.id, category: "idman", title: a.title, source: "Konkret.az", sourceUrl: a.sourceUrl }];
+  assert.deepEqual(F.macSehifeleri(a, lent).map(z => z.sourceUrl), [lent[0].sourceUrl, lent[1].sourceUrl]);
+  // qollar: əlavə səhifələr menbeVideo-ya alts-ın önündə gedir.
+  const dir = tmp(), logs = [];
+  let alts = null;
+  await F.qollar({ a, mac: { ...F.futbolNetice(a, ""), basliq: a.title }, page: "", mv: klip(dir, 0, "Bizim.Media"), dir, env: { GEMINI_API_KEY: "g" }, log: s => logs.push(s), articles: lent,
+    menbe: async x => { alts = x.alts.map(z => z.source); return []; }, deps: { qolSor: async () => ({ j: { bu_mac: true, qollar: [{ t: 4, hesab: "0:1" }] } }), montaj: () => assert.fail() } });
+  assert.deepEqual(alts, ["Qol.az", "Qol.az", "Bizim.Media"]);
+  assert.ok(logs.some(s => /futbol: lentdə eyni matçın 2 səhifəsi də — Qol\.az, Qol\.az/.test(s)), logs.join("\n"));
+  // Komanda adları tapılmırsa (dırnaq yoxdur) — əlavə səhifə yoxdur.
+  assert.deepEqual(F.macSehifeleri({ ...a, title: "Qarabağ qalib gəldi", summary: "" }, lent), []);
+});
+
 test("futbol: each goal's moment fits 59 s — 5 s before, 2 after; shortened (never dropped) when the goals don't fit", () => {
   const plan = Array.from({ length: 6 }, (_, i) => ({ klip: 0, t: 10 + i * 20 }));
   const p = F.parcalar(plan, () => 200);

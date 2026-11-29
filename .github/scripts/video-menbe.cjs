@@ -130,7 +130,8 @@ const yayim = (a, D = dil()) => Boolean(D.re.yayim && D.re.yayim.test(String(a?.
 
 // Xəbərin mənbə videosu: { file, url, sehife, kredit, bytes } və ya null. page: əsas mənbənin artıq oxunmuş səhifəsi.
 // hamisi > 0 (video-futbol.cjs, 2026-11-29: «bütün qollar»): ilk tapılanla dayanmır — hər səhifədən bir fayl, ən çox «hamisi» klip
-// (klip-menbe-N.mp4), siyahı qaytarır. Səhifələr yalnız xəbərin özü və onun hadisə qrupu (alts) — eyni hadisə.
+// (klip-menbe-N.mp4), siyahı qaytarır. Səhifələr yalnız xəbərin özü və onun hadisə qrupu (alts) — eyni hadisə; futbolda alts-a
+// lentdəki eyni matçın video səhifələri də əlavə olunur (video-futbol.cjs macSehifeleri), klip Gemini-də matça görə yoxlanır.
 async function menbeVideo(a, page, { env = process.env, fetch: f = globalThis.fetch, log = console.log, dir, D = dil(), hamisi = 0 } = {}) {
   if (env.MENBE_VIDEO === "0" || !a?.sourceUrl) return hamisi ? [] : null;
   const yig = [], adi = () => (hamisi ? `klip-menbe-${yig.length + 1}.mp4` : FAYL);

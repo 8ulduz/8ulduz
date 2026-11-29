@@ -115,9 +115,35 @@ function montaj(parca, files, out) {
 }
 
 // a, page: seçilən xəbər; mv: seçimin tapdığı ilk klip (video-menbe.cjs). → { mv: yeni menbeVideo } | { redd: səbəb, n, var }.
-async function qollar({ a, mac, page, mv, dir, env = process.env, fetch: f = globalThis.fetch, log = console.log, menbe, deps = {} }) {
+// Eyni matçın lentdəki başqa səhifələri (hadisə qrupuna düşməyənlər də). Ölçü (2026-11-29): Qarabağ 4:2 xəbərinin qrupunda yalnız
+// Bizim.Media-nın tək qollu klipi idi, lentdə isə Qol.az-ın «“Qarabağ” - “Sumqayıt” matçında vurulan 6 qol - Video» xəbəri ayrıca dururdu.
+// Şərt: başlıqda matçın iki komandasının adı (dırnaqdakı adlar, başlıq + xülasə), 36 saat içində, başlıq video və ya qoldan danışır.
+// Klip yenə Gemini-də «bu matçdırmı» yoxlamasından keçir — başqa matçın qolu sayılmır.
+const VIDEO_QOL = /video|görüntü|qol(?:u|lar|ları)?\b|icmal/iu;
+const komandalar = a => [...new Set([...`${clean(a?.title)} ${clean(a?.summary)}`.matchAll(/[«“"„]([^»”"“]{2,30})[»”"“]/gu)].map(m => clean(m[1]).toLocaleLowerCase("az")))].filter(s => !/\d/.test(s));
+function macSehifeleri(a, articles = [], hedd = 8) {
+  const ad = komandalar(a);
+  if (ad.length < 2) return [];
+  const t0 = Date.parse(a?.publishedAt || "") || 0;
+  const urls = new Set([a?.sourceUrl, ...(a?.alts || []).map(z => z?.sourceUrl)].filter(Boolean));
+  const out = [];
+  for (const b of Array.isArray(articles) ? articles : []) {
+    if (!b?.sourceUrl || b.id === a.id || b.source === "8ULDUZ" || b.category !== "idman") continue;
+    const tb = clean(b.title).toLocaleLowerCase("az");
+    if (ad.filter(x => tb.includes(x)).length < 2 || !VIDEO_QOL.test(tb)) continue;
+    const t = Date.parse(b.publishedAt || "") || 0;
+    if (t0 && t && Math.abs(t - t0) > 36 * 3600e3) continue;
+    for (const z of [b, ...(b.alts || [])]) if (z?.sourceUrl && !urls.has(z.sourceUrl)) { urls.add(z.sourceUrl); out.push({ source: z.source, sourceUrl: z.sourceUrl, title: z.title || b.title, publishedAt: z.publishedAt || b.publishedAt }); }
+  }
+  // Başlığında «video» olan səhifə öndə.
+  return [...out.filter(z => /video|görüntü|icmal/iu.test(z.title)), ...out.filter(z => !/video|görüntü|icmal/iu.test(z.title))].slice(0, hedd);
+}
+
+async function qollar({ a, mac, page, mv, dir, env = process.env, fetch: f = globalThis.fetch, log = console.log, menbe, articles = [], deps = {} }) {
   const MV = require("./video-menbe.cjs");
   const sor = deps.qolSor || qolSor;
+  const elave = macSehifeleri(a, articles);
+  if (elave.length) { log(`futbol: lentdə eyni matçın ${elave.length} səhifəsi də — ${elave.map(z => z.source).join(", ")}`); a = { ...a, alts: [...elave, ...(a.alts || [])] }; }
   const diger = await (menbe || MV.menbeVideo)(a, page, { env, fetch: f, log, dir, hamisi: KLIP_MAX }).catch(e => { log(`futbol: kliplər yığılmadı — ${String(e?.message || e).slice(0, 120)}`); return []; });
   const kl = [mv, ...(Array.isArray(diger) ? diger : [])].filter(Boolean).filter((k, i, all) => all.findIndex(z => z.url === k.url) === i).slice(0, KLIP_MAX);
   const cavab = [];
@@ -141,4 +167,4 @@ async function qollar({ a, mac, page, mv, dir, env = process.env, fetch: f = glo
   return { mv: { file: FAYL, url: kl[istifade[0]].url, sehife: kl[istifade[0]].sehife, kredit, futbol: { hesab: mac.yazi, qol: mac.n, klip: istifade.length } } };
 }
 
-module.exports = { hesabOf, futbolNetice, QOL_PROMPT, qolSor, birlesdir, parcalar, montaj, qollar, FAYL, KLIP_MAX, MAX_S };
+module.exports = { hesabOf, futbolNetice, macSehifeleri, komandalar, QOL_PROMPT, qolSor, birlesdir, parcalar, montaj, qollar, FAYL, KLIP_MAX, MAX_S };

@@ -958,7 +958,7 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
       const mac = mv && !only && env.FUTBOL_QOLLAR !== "0" ? VF.futbolNetice(got.a, sc?.text || got.text) : null;
       let futbolRedd = null;
       if (mac?.n > 0) {
-        const q = await VF.qollar({ a: got.a, mac, page: got.page, mv, dir, env, fetch: f, log, menbe });
+        const q = await VF.qollar({ a: got.a, mac, page: got.page, mv, dir, env, fetch: f, log, menbe, articles });
         if (q.mv) mv = q.mv;
         else { sil(mv); mv = null; futbolRedd = q; (state.fq ||= {})[got.a.id] = { t: Math.floor(now / 1000), title: S.clean(got.a.title).slice(0, 120), hesab: mac.yazi, n: q.n, var: q.var, klip: q.klip }; }
       }
