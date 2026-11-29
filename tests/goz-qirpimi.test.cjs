@@ -77,3 +77,15 @@ test('gözqırpımı: oxucunun açdığı blok çəkilişi gözləmir (skelet v�
   assert.ok(!/class=["'][^"']*\bskel\b/.test(app.replace(/function skeleton\(kind\) \{[\s\S]*?\n\}/, '')), 'skel sinfi yalnız skeleton()-dadır');
   assert.ok(css.includes('.skel{'));
 });
+
+// Audit 2026-11-29: Tıxac səhifəsində avtomatik ölçü (tixac.json) yalnız səhifə çəkiləndə soruşulurdu; xəritə (iframe) açıq ikən çəkiliş
+// həmişə təxirə düşür (readerBusy), ona görə səhifə açıq qaldıqca «HH:MM ölçüsü» və hadisələr köhnəlirdi.
+test('audit 2026-11-29: the open Tıxac page refreshes its measurement by itself (every minute tick, loadTixac throttles to 5 minutes)', () => {
+  const app = read('assets/app.js');
+  const tick = app.slice(app.indexOf('let rushWas = bakuRush();'), app.indexOf('if (ASSISTANT_ON) afterNews'));
+  assert.ok(/const rush = bakuRush\(\), n = route\(\)\.name;[\s\S]*?if \(n === "traffic"\) loadTixac\(\);\s*if \(rush === rushWas\) return;/.test(tick), 'dəqiqəlik sayğac pik saat dəyişməsə də ölçünü soruşur');
+  assert.ok(tick.includes('}, 60e3);'));
+  const load = app.slice(app.indexOf('function loadTixac() {'), app.indexOf('// Yalnız dəyişən blok yenilənir.'));
+  assert.ok(load.includes('if (S.tixLoading || Date.now() - (S.tixAt || 0) < 5 * 60e3) return;'), '5 dəqiqədən tez sorğu getmir');
+  assert.ok(load.includes('if (route().name === "traffic") { if (ok) renderView(); }'), 'gələn ölçü səhifəni özü çəkir (təxirə düşmür)');
+});
