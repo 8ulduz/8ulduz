@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
+const { qabiq } = require('./qabiq.cjs'); // index.html-in sabit qabığı: botun yazdığı hazır ilk ekran, yuxarı zolaq və valyuta zolağı çıxarılır
 
 // Kiçildilmiş kodda yuxarı adlar qısadır (kicilt.cjs, 2026-11-13): eyni funksiyalar ad cədvəli ilə çağırılır. Mənbə üçün heç nə dəyişmir.
 const MIN = 'assets/app.min.js';
@@ -2196,7 +2197,8 @@ test('Videolent button replaces the Telegram top-10 header line and the video ta
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const btn = '<a class="nav-tg" href="/bolme/video/" data-act="reels"><span>Videolentə bax</span></a>';
   const tab = '<a href="/bolme/video/" data-tab="video" data-act="reels">';
-  for (const [name, text] of [['app.js', src], ['index.html (hazır qabıq)', html]]) {
+  // index.html-in sabit qabığı: hazır ilk ekranın xəbər mətni yoxlamaya qarışmır (düymələr qabıqdadır; ilk ekranı app.js yazır, o da yoxlanır).
+  for (const [name, text] of [['app.js', src], ['index.html (hazır qabıq)', qabiq(html)]]) {
     assert.ok(text.includes(btn), name + ': başlıqda Videolent düyməsi');
     assert.ok(text.includes(tab) && text.includes('<span>Videolent</span></a>'), name + ': aşağı menyuda Videolent');
     assert.ok(!text.includes('Günün 10 əsas xəbəri — Telegram-da'), name + ': köhnə Telegram sətri yoxdur');
@@ -2273,7 +2275,10 @@ test('speed red line: index.html carries the same shell app.js builds, with nav 
 });
 test('speed red line: no web font is downloaded; header has no backdrop blur', () => {
   const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8'), css = fs.readFileSync(path.join(root, 'assets/app.css'), 'utf8'), sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), updater = fs.readFileSync(path.join(root, 'updater.py'), 'utf8');
-  for (const [name, text] of [['index.html', index], ['sw.js', sw], ['updater.py', updater], ['app.css', css]]) assert.ok(!/fonts\.css|as="font"|woff2|@font-face/.test(text), name + ' şrift yükləyir');
+  // index.html: sözlər sabit qabıqda axtarılır (hazır ilk ekranın xəbər mətni və şəkil ünvanı «woff2» kimi söz daşıya bilər); bütün
+  // faylda isə şrifti yükləyən teqin özü (mətn daxilində dırnaq və «<» qaçırılır, yəni xəbər onu yarada bilməz).
+  for (const [name, text] of [['index.html', qabiq(index)], ['sw.js', sw], ['updater.py', updater], ['app.css', css]]) assert.ok(!/fonts\.css|as="font"|woff2|@font-face/.test(text), name + ' şrift yükləyir');
+  assert.ok(!/as="font"|<link\b[^>]*(?:fonts\.css|woff2)|@font-face\s*\{/.test(index), 'index.html (hazır ilk ekran daxil) şrift yükləyir');
   assert.ok(!fs.existsSync(path.join(root, 'assets/fonts')), 'assets/fonts qovluğu qalıb');
   assert.ok(!/backdrop-filter/.test(css), 'backdrop-filter telefonda sürüşməni ağırlaşdırır');
   assert.ok(index.includes('<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />'), 'canlı kanalın hostu əvvəlcədən açılmalıdır');
@@ -3405,7 +3410,8 @@ test('owner 2026-11-14: a new story does not move the ticker line being read; a 
 test('owner 2026-11-14: the currency strip keeps its scroll on refresh and is prerendered like prayer and weather', () => {
   const src = fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8'), pre = require(path.join(root, '.github/scripts/prerender.cjs'));
   assert.ok(src.includes('if (S.mkHtml !== html) { S.mkHtml = html; const x = S.mkMoved ? grid.scrollLeft : 0; grid.innerHTML = html; if (x) grid.scrollLeft = x; }'), 'eyni qiymət yenidən yazılmır, sürüşdürülən yer saxlanır');
-  const first = JSON.parse(fs.readFileSync(path.join(root, 'data/first.json'), 'utf8'));
+  // Sabit nümunə (2026-11-29): valyuta zolağının yoxlaması canlı data/first.json-un o dəqiqəki xəbərlərindən asılı olmasın.
+  const first = firstFixture(Date.parse('2026-11-14T12:00:00Z'));
   const items = [{ id: 'USD', label: 'Dollar', value: 1.7, unit: 'AZN', src: 'AMB', change: 0, changePct: 0 }, { id: 'EUR', label: 'Avro', value: 1.88, unit: 'AZN', src: 'AMB', change: -0.01, changePct: -0.5 }];
   const home = pre.renderHome(root, first, { now: Date.parse(first.updatedAt) || Date.now(), markets: items });
   assert.equal((home.markets.match(/class="mk"/g) || []).length, 2); assert.ok(home.markets.includes('1.88'));

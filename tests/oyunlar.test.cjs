@@ -14,6 +14,7 @@ const read = f => fs.readFileSync(path.join(root, f), "utf8");
 const fix = f => JSON.parse(read("tests/fixtures/canli_liqa/" + f));
 const mod = () => import(pathToFileURL(path.join(root, "assets/oyunlar.js")).href);
 const T = s => Date.parse(s);
+const { istinad } = require("./qabiq.cjs");
 
 test("oyunlar: «isti» liqa qaydası updater.py ilə eynidir (30 dəq əvvəl — 4 saat sonra; saatsız oyun o gecə)", async () => {
   const { windowOf, hot } = await mod();
@@ -75,19 +76,24 @@ test("oyunlar: 22:12 — oyunlar bitəndə «Canlı» yoxdur, hesab «Bitdi» il
 test("oyunlar: qayda bütün turnirlərdə eynidir — saytdakı hər liqanın faylı eyni blokla çəkilir", async () => {
   const { block } = await mod();
   const index = JSON.parse(read("data/futbol/index.json"));
-  let shown = 0;
+  let checked = 0;
   for (const l of index.leagues) {
     const file = path.join(root, "data/futbol", l.id + ".json");
     if (!fs.existsSync(file)) continue;
     const doc = JSON.parse(fs.readFileSync(file, "utf8"));
     const html = block(doc, { now: T("2026-11-25T21:40:00Z") });
-    if ((doc.games || []).some(g => g.date && g.home && g.away)) {
-      assert.ok(html.includes(`data-oy="${l.id}"`), `${l.id}: oyunları var, blok çıxmalıdır`);
-      shown++;
-    } else assert.equal(html, "", `${l.id}: oyun yoxdur — blok yoxdur`);
+    if ((doc.games || []).some(g => g.date && g.home && g.away)) assert.ok(html.includes(`data-oy="${l.id}"`), `${l.id}: oyunları var, blok çıxmalıdır`);
+    else assert.equal(html, "", `${l.id}: oyun yoxdur — blok yoxdur`);
     assert.ok(!/<script|javascript:/i.test(html), l.id);
+    checked++;
   }
-  assert.ok(shown >= 40, `blok ${shown} turnirdə`);
+  // Say canlı məlumatın mövsümündən asılı olmamalıdır: əvvəl «oyunu olan ≥ 40 turnir» sayılırdı (2026-11-29: 49 fayldan 43-ü; mövsüm
+  // bitib 4 liqanın təqvimi boşalsa, test kodla bağlı olmayan səbəbdən düşərdi). İndi sayılan yoxlanan fayldır — saytın liqa siyahısı;
+  // «oyunu var → blok çıxır» qolunun boş keçmədiyini sabit nümunə təmin edir (yuxarıdakı testlərin ÇL faylı).
+  assert.ok(checked >= 40, `qayda ${checked} turnirin faylında yoxlandı`);
+  const cl = fix("cl.json");
+  assert.ok(cl.games.some(g => g.date && g.home && g.away) && block(cl, { now: T("2026-11-25T21:40:00Z") }).includes('data-oy="cl"'), "sabit nümunə: oyunu olan liqada blok çıxır");
+  assert.equal(block({ ...cl, games: [] }, { now: T("2026-11-25T21:40:00Z") }), "", "sabit nümunə: oyunsuz liqada blok yoxdur");
 });
 
 test("oyunlar: isti liqa dəqiqəlik canlı kanaldan oxunur, soyuq liqaya sorğu getmir", async () => {
@@ -118,7 +124,10 @@ test("oyunlar: isti liqa dəqiqəlik canlı kanaldan oxunur, soyuq liqaya sorğu
 test("oyunlar: sürət — tənbəl moduldur, ilk açılışa düşmür, yerləşdirmə oxumur, büdcəyə sığır", () => {
   const src = read("assets/oyunlar.js"), app = read("assets/app.js"), sw = read("sw.js"), budce = JSON.parse(read("tests/budce.json"));
   assert.ok(Buffer.byteLength(src) < budce.kod["tenbel.js"], "tənbəl modul büdcəsi");
-  assert.ok(!app.includes("oyunlar.js") && !read("index.html").includes("oyunlar") && !sw.includes("oyunlar"), "app.js, index.html, service worker onu bilmir");
+  // index.html-in hazır ilk ekranını bot hər 10 dəqiqədə xəbər başlıqları ilə yazır: «oyunlar» adi sözdür (2026-11-29: ilk ekranda
+  // «…oyunları…» başlığı olanda bu test bütün PR-ları qırmızı etdi). Modulun faylı bütün səhifədə, söz yalnız sabit qabıqda axtarılır.
+  const index = read("index.html");
+  assert.ok(!app.includes("oyunlar.js") && !istinad(index, "oyunlar") && !sw.includes("oyunlar"), "app.js, index.html, service worker onu bilmir");
   for (const f of ["assets/komanda.js", "assets/futbol.js"]) assert.equal(read(f).split('import("./oyunlar.js")').length - 1, 1, f + " modulu bir yerdən yükləyir");
   assert.ok(!/getBoundingClientRect|offset(?:Top|Left|Width|Height)|client(?:Width|Height)|inner(?:Width|Height)|scroll[XY]|getComputedStyle/.test(src), "çəkilişdə yerləşdirmə oxuması yoxdur");
   assert.ok(!/setInterval/.test(src), "dövri iş yalnız blok səhifədə olanda (setTimeout + querySelector)");
