@@ -17,7 +17,7 @@
 const fs = require("fs"), path = require("path");
 const D = require("./dil-yoxla.cjs");
 
-const KORPUS_MIN = 3, KORPUS_SAYT = 3, TR_MIN = 3, TR_SAYT = 2;
+const KORPUS_MIN = 3, KORPUS_SAYT = 3, TR_MIN = 3, TR_SAYT = 2, TEZLIK_MIN = 30;
 const AZ_SOZ = /^[abcçdeəfgğhxıijkqlmnoöprsştuüvyz]+(?:[-'][abcçdeəfgğhxıijkqlmnoöprsştuüvyz]+)*$/;
 const TR_SOZ = /^[abcçdefgğhıijklmnoöprsştuüvyzâîû]+$/;
 
@@ -67,6 +67,13 @@ function qur(sayi, L) {
     if (t && t.n >= TR_MIN && !addir(e) && mln(t, tr) > 2 * mln(e, az)) continue;      // türkcə sitat
     korpus.push([w, e.n]);
   }
+  // tezlik: kök lüğətindən düzələn formaların arxivdəki sayı («stadiondan»). «Bir hərf fərqli söz» təklifi (dil-yoxla oxsar) yalnız
+  // arxivdə tez-tez keçən formaya görə verilir: lüğətdən düzələn, amma heç işlənməyən forma («sandal», «projektoru») təklif olunmur.
+  const tezlik = [];
+  for (const [w, e] of az.soz) {
+    if (e.n < TEZLIK_MIN || e.s.size < KORPUS_SAYT || w.length < 6 || !AZ_SOZ.test(w) || L.turk.has(w) || !D.duzelir(L, w, "ad")) continue;
+    tezlik.push([w, e.n]);
+  }
   const bilinen = new Set(korpus.map(x => x[0]));
   const trList = [];
   for (const [w, e] of tr.soz) {
@@ -76,7 +83,7 @@ function qur(sayi, L) {
     if (a && mln(a, az) * 10 > mln(e, tr)) continue;                                   // Azərbaycan lentində də işlənir
     trList.push(w);
   }
-  return { korpus: korpus.sort((a, b) => a[0].localeCompare(b[0])), tr: trList.sort(), olcu: { az: { xeber: az.xeber, soz: az.cemi, ferqli: az.soz.size }, tr: { xeber: tr.xeber, soz: tr.cemi, ferqli: tr.soz.size } } };
+  return { korpus: korpus.sort((a, b) => a[0].localeCompare(b[0])), tezlik: tezlik.sort((a, b) => a[0].localeCompare(b[0])), tr: trList.sort(), olcu: { az: { xeber: az.xeber, soz: az.cemi, ferqli: az.soz.size }, tr: { xeber: tr.xeber, soz: tr.cemi, ferqli: tr.soz.size } } };
 }
 
 // Yalnız kök lüğəti: korpus və tr boş (siyahılar ondan asılı olmasın).
@@ -87,6 +94,7 @@ function kokLugati(kod = "az") {
 
 const BASLIQ = {
   korpus: "# Azərbaycan saytlarının xəbər arxivində işlənən, kök lüğətində (az.dic) olmayan sözlər: adlar, yeni alınma sözlər.\n# dil-lugat.cjs qurur (ən azı 3 dəfə, 3 fərqli saytda): söz<TAB>arxivdə neçə dəfə keçib. Səhv söz görsəniz cixar.txt-yə yazın.\n",
+  tezlik: "# Kök lüğətindən (az.dic) düzələn söz formalarının xəbər arxivindəki sayı (dil-lugat.cjs qurur; ən azı 30 dəfə, 3 fərqli saytda).\n# Qapı «yazı səhvi ola bilər (X)» təklifini yalnız buradakı və ya korpus.txt-dəki tez-tez keçən X üçün verir: söz<TAB>say.\n",
   tr: "# Türk saytlarının xəbərlərində işlənən, Azərbaycan lüğətində olmayan sözlər (dil-lugat.cjs). Mətndə qalsa «türkcə söz» sayılır.\n# Azərbaycan sözü buraya düşübsə silin və elave.txt-yə yazın. Qarşılığı olan sözlər turk.txt-dədir.\n",
 };
 
@@ -169,7 +177,8 @@ function main(argv = process.argv.slice(2)) {
   if (mode === "qur") {
     fs.writeFileSync(path.join(out, "korpus.txt"), BASLIQ.korpus + r.korpus.map(x => x.join("\t")).join("\n") + "\n");
     fs.writeFileSync(path.join(out, "tr.txt"), BASLIQ.tr + r.tr.join("\n") + "\n");
-    console.log(`dil-lüğət: korpus.txt ${r.korpus.length} söz, tr.txt ${r.tr.length} söz`);
+    fs.writeFileSync(path.join(out, "tezlik.txt"), BASLIQ.tezlik + r.tezlik.map(x => x.join("\t")).join("\n") + "\n");
+    console.log(`dil-lüğət: korpus.txt ${r.korpus.length} söz, tr.txt ${r.tr.length} söz, tezlik.txt ${r.tezlik.length} forma`);
     return 0;
   }
   const L = D.lugat("az");
@@ -182,4 +191,4 @@ function main(argv = process.argv.slice(2)) {
 
 if (require.main === module) process.exitCode = main();
 
-module.exports = { say, qur, kokLugati, jurnalOxu, bosHesabat, hesabatMetni, main, KORPUS_MIN, KORPUS_SAYT };
+module.exports = { say, qur, kokLugati, jurnalOxu, bosHesabat, hesabatMetni, main, KORPUS_MIN, KORPUS_SAYT, TEZLIK_MIN };

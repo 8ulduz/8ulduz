@@ -59,9 +59,24 @@ test("dil qapısı: a word is known only if it is built from a dictionary root w
   assert.equal(DY.noqteli(L, "muddetde"), "müddətdə");
   assert.equal(DY.noqteli(L, "ıstanbul"), "istanbul");
   assert.equal(DY.noqteli(L, "furşet"), "");
-  // Yazı səhvi: bir hərf fərqi, yalnız uzun sözdə və tez-tez işlənən sözə görə.
-  assert.equal(DY.oxsar(L, "stadondan"), "stadiondan");
+  // Yazı səhvi: bir hərf fərqi, yalnız uzun sözdə və arxivdə tez-tez keçən formaya görə (korpus.txt, tezlik.txt).
+  assert.equal(DY.oxsar(L, "prezidneti"), "prezidenti");
+  assert.equal(DY.oxsar(L, "istiandla"), "istinadla");
+  assert.equal(DY.oxsar(L, "program"), "proqram");
   assert.equal(DY.oxsar(L, "malahov"), "", "nadir soyad yazı səhvinin düzgün forması sayılmır");
+  // Lüğətdən düzələn, amma arxivdə işlənməyən forma təklif olunmur: təsadüfi oxşarlıq düzgün sözü pozur («hepardlar» → «gepardlar»).
+  assert.equal(DY.oxsar(L, "hepardlar"), "");
+  assert.equal(DY.oxsar(L, "stadondan"), "", "nadir forma təklif olunmur — söz yenə şübhəlidir, Gemini təklifsiz düzəldir");
+  assert.ok(L.tezlik.size > 3000, "tezlik.txt oxunmayıb");
+  // 2026-11-29, iş 46296001211: düzgün «proyektoru» baza lüğətin köhnə «projektor» kökünə görə «yazı səhvi ola bilər (projektoru)»
+  // sayıldı və Gemini başlığı pozdu («…portativ projektoru imkanları»). «proyektor» elave.txt-də, «projektor» cixar.txt-dədir.
+  const pr = DY.metnYoxla({ basliq: "Çin istehsalı olan kiçik ölçülü portativ proyektorun imkanları",
+    metn: "Çin istehsalı olan kiçik ölçülü portativ proyektoru sınaqdan keçiriblər. Proyektorun parlaqlığı kifayət qədər yüksəkdir və qiyməti münasibdir. Cihaz divara böyük təsvir verir və batareya ilə işləyir." });
+  assert.deepEqual([pr.subheli.length, pr.kecir, pr.duzelt], [0, true, false]);
+  assert.equal(DY.taniyir(L, "projektoru"), false, "köhnə yazılış lüğətdən çıxarılıb");
+  const kohne = DY.yaziYoxla("Hadisə şəhərin mərkəzində baş verib. Köhnə projektoru satışa çıxarıblar və polis araşdırma aparır.");
+  assert.deepEqual(kohne.subheli.map(x => [x.soz, x.nov]), [["projektoru", "namelum"]]);
+  assert.ok(DY.taniyir(L, "skandalı") && !DY.turkdur(L, "skandalı", true), "«skandal» Azərbaycan sözüdür");
 });
 
 test("dil qapısı: classes — hard ones stop one word, soft ones allow two, names only note; the title is not read aloud", () => {
