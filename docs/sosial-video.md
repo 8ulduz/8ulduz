@@ -233,11 +233,15 @@ Sahib: «Ən son maraqlı hadisəni müəyyən edib ən tez həmin videonu yerl�
 
 Faylı tapılmayan hadisə 30 dəqiqə (`QAYNAR_TEKRAR_DEQ`) yenidən sınanmır (`state.qy`).
 
-**Kalibrləmə.** 22.11–29.11 arxivində 19 824 başlıq, 10 dəqiqəlik addımlarla.
-- 20 dəqiqədə 6 sayt + videolu mənbə: 7,3 gündə 11 hadisə (gündə ~1,5).
-- Beşiktaş (+13 dəq) və Fira Cəlilova (+19 dəq) tutulur.
-- Rəsmi qəbul və görüş xəbərlərini protokol süzgəci atır, istiqamətsiz xəbəri istiqamət süzgəci.
-- Beşiktaş fiksturasında (`tests/fixtures/video-besiktas.json`): ilk xəbər 21:30, siqnal 22:28 (Bakı), 15 mənbə.
+**Kalibrləmə** (`qaynarlar`-ın özü). 22.11–29.11 arxivi, 19 824 başlıq, 10 dəqiqəlik addımlarla, hər hadisə bir dəfə. Tutulan 9 hadisə (gündə ~1,2):
+- «Sabah» – «Barselona»: matçdan əvvəl, oyun və nəticə;
+- Zaqatalada itkin düşən 80 yaşlı kişi;
+- Elmira Şabanovanın dəfni;
+- **Beşiktaş davası** (ilk xəbər 21:30, siqnal 22:29 Bakı);
+- **Fira Cəlilovanın evinə basqın** (siqnal 08:24) və həmin hadisənin ikinci parçası. Canlıda ikincini mövzu qaydası (`state.topics`) kəsir;
+- Rəşad Sadıqov – Vernidub.
+
+Rəsmi görüş və qəbul xəbəri tutulmayıb. Beşiktaş fiksturasında (`tests/fixtures/video-besiktas.json`, alts ilə): siqnal 22:28, 15 mənbə.
 
 **Siqnal olanda** (`sec`, `pick`):
 - bu hadisə üçün videolar arası fasilə (30 dəq), mənbə həddi (4) və gecə pəncərəsi (00:00–08:00) ötürülür;
@@ -258,6 +262,19 @@ Faylı tapılmayan hadisə 30 dəqiqə (`QAYNAR_TEKRAR_DEQ`) yenidən sınanmır
 - `QAYNAR=0` — hamısı.
 - `QAYNAR_GECE=0` — gecə.
 - `QAYNAR_N`, `QAYNAR_DEQ` — hədd.
+
+**Telegram** (`social.cjs` `run`; siyahını `social.yml`-in «Qaynar hadisə (siyahı)» addımı hazırlayır):
+- qaynar hadisə fasiləni (80 dəq), mənbə həddini (8) və saat pəncərəsini gözləmir;
+- gecə (23:00–08:00) səssiz gedir (`disable_notification`);
+- gündəlik 10-a sayılmır: ayrıca sayğac `_daily.telegram_qaynar`, hədd `TELEGRAM_QAYNAR_MAX` (5);
+- söndürmək: `TELEGRAM_QAYNAR=0`;
+- jurnalda: «telegram: QAYNAR hadisə paylaşıldı (gecə, səssiz) … qaynar bu gün n/5».
+
+**Rəqiblərlə gündəlik müqayisə** (`qaynar-hesabat.yml`, hər gün 08:41 Bakı, əl ilə də):
+- Bizim tərəf: video siyahısının `qv`-si. Paylaşılan qaynar videonun ilk xəbəri, siqnalı, paylaşım anı və şəbəkələri burada 3 gün saxlanır.
+- Rəqiblər: oxuaz, 247press.media, baku.ws_official, qafqazinfo_az, protokolaz — hər birinin son 50 mediası, gündə 5 Business Discovery sorğusu.
+- Eyni hadisə: ən az 3 ortaq söz kökü və 1 ortaq ad, ilk xəbərdən 2 saat əvvəl – 24 saat sonra.
+- İşin xülasəsində cədvəl: hər hesabın ilk Reels-i ilk xəbərdən neçə dəqiqə sonra çıxıb və yerimiz.
 
 **X təzəliyi (təklif, dəyişdirilməyib).**
 - Son 7 gündə X videolarımızın heç biri 6 saatdan təzə olmayıb: 16-dan 3-ü ≤ 12 saat, 7-si ≤ 24 saat. Instagram baxışı yaşdan asılı deyil (~133).

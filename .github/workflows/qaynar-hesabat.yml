@@ -1,0 +1,62 @@
+name: Qaynar hadisə — rəqiblərlə müqayisə
+# Sahib (2026-11-29): «İstənilən vaxt 1-cilər arasında olmalıyıq». Son 3 günün qaynar hadisə videolarımızın vaxtı rəqiblərin
+# (oxuaz, 247press.media, baku.ws_official, qafqazinfo_az, protokolaz) ilk Reels-i ilə müqayisə olunur: işin xülasəsində cədvəl.
+# YALNIZ OXUYUR: heç nə paylaşmır, main-ə yazmır; video siyahısı (sosial-video keşi) yalnız oxunur. Kvota: gündə 5 Business Discovery
+# sorğusu. Qaydalar: .github/scripts/qaynar-hesabat.cjs, sənəd: docs/sosial-video.md «Qaynar hadisə».
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Hər gün 08:41 (Bakı): ötən günün gecə və axşam hadisələri də daxil.
+    - cron: "41 4 * * *"
+  pull_request:
+    paths:
+      - .github/scripts/qaynar-hesabat.cjs
+      - .github/workflows/qaynar-hesabat.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qaynar-hesabat-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hesabat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts/
+            .github/video-dil/
+            tests/video-qaynar.test.cjs
+            tests/fixtures/video-besiktas.json
+          sparse-checkout-cone-mode: false
+      - name: Videoların siyahısı (yalnız oxu)
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .sosial-video
+          key: sosial-video-hesabat-${{ github.run_id }}
+          restore-keys: sosial-video-
+      - name: Müqayisə
+        if: github.event_name != 'pull_request'
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
+        run: node .github/scripts/qaynar-hesabat.cjs
+      - name: Nəticə (artefakt, 30 gün)
+        if: github.event_name != 'pull_request' && !cancelled()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: qaynar-hesabat
+          path: qaynar-hesabat.json
+          retention-days: 30
+          if-no-files-found: ignore

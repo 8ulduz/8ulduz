@@ -171,3 +171,70 @@ test("qaynar: workflow contract — social.yml has a separate job with only acti
   // Sürətli xəbər dövrəsi (qırmızı xətt 1): pipeline.sh və updater.py qaynar hadisəni bilmir.
   for (const f of [".github/scripts/pipeline.sh", "updater.py"]) assert.ok(!/qaynar/i.test(fs.readFileSync(path.join(__dirname, "..", f), "utf8")), f);
 });
+
+test("qaynar: Telegram posts a hot event without waiting for the gap, the 8-source bar or the hours; at night (23–08) silently; it does not count toward the daily 10", async () => {
+  const a = hadise("f1"), sent = [];
+  const f = async (url, o = {}) => {
+    if (o.method === "HEAD") return { status: /f1|f2/.test(url) ? 200 : 404 };
+    if (/api\.telegram\.org\/bot.*\/sendMessage/.test(url)) { sent.push(JSON.parse(o.body)); return { ok: true, status: 200, json: async () => ({ ok: true }) }; }
+    return { ok: false, status: 404, text: async () => "" };
+  };
+  const env = { TELEGRAM_BOT_TOKEN: "123:abc", TELEGRAM_CHAT: "@kanal" }, log = [];
+  const hot = x => [{ ids: [x.id], a: x, ilk: "13:30", siqnal: "13:45", say: 6, title: x.title }];
+  const today = new Date(NOW + 4 * 3600e3).toISOString().slice(0, 10);
+  // Gündüz: son post 10 dəq əvvəl (ara 80), bu gün 10/10 — adi post getmir, qaynar gedir, səslə.
+  let st = S.readState("/yoxdur", NOW); st._last = { telegram: NOW / 1000 - 600 }; st._daily = { telegram: { d: today, n: 10 } };
+  await S.run({ articles: [a], now: NOW, state: st, env, fetch: f, log: s => log.push(s), qaynar: hot(a) });
+  assert.equal(sent.length, 1, log.join("\n"));
+  assert.equal(sent[0].disable_notification, undefined, "gündüz bildirişli");
+  assert.deepEqual(st._daily.telegram, { d: today, n: 10 }, "gündəlik 10-a sayılmır");
+  assert.deepEqual(st._daily.telegram_qaynar, { d: today, n: 1 });
+  assert.ok(st.telegram[a.id]);
+  assert.ok(log.some(s => /telegram: QAYNAR hadisə paylaşıldı — .*qaynar bu gün 1\/5/.test(s)), log.join("\n"));
+  // Təkrar dövrə: eyni hadisə bir də getmir.
+  await S.run({ articles: [a], now: NOW + 60e3, state: st, env, fetch: f, log: () => {}, qaynar: hot(a) });
+  assert.equal(sent.length, 1);
+  // Gecə (Bakı 02:30): səssiz.
+  const gece = Date.parse("2026-11-26T22:30:00Z"), b = hadise("f2", { bas: gece - 30 * 60e3 });
+  st = S.readState("/yoxdur", gece);
+  await S.run({ articles: [b], now: gece, state: st, env, fetch: f, log: () => {}, qaynar: hot(b) });
+  assert.equal(sent.length, 2);
+  assert.equal(sent[1].disable_notification, true, "gecə səssiz");
+  // Saytın qaydası (qırmızı xətt 2), saytda səhifəsi olmayan xəbər və söndürmə.
+  const c = hadise("f3");
+  await S.run({ articles: [c], now: NOW, state: S.readState("/yoxdur", NOW), env, fetch: f, log: () => {}, qaynar: hot(hadise("f1")), policy: () => true });
+  await S.run({ articles: [c], now: NOW, state: S.readState("/yoxdur", NOW), env, fetch: f, log: () => {}, qaynar: hot(c) });
+  await S.run({ articles: [a], now: NOW, state: S.readState("/yoxdur", NOW), env: { ...env, TELEGRAM_QAYNAR: "0", TELEGRAM_HOURS: "0-0" }, fetch: f, log: () => {}, qaynar: hot(a) });
+  assert.equal(sent.length, 2, "qayda, səhifə və TELEGRAM_QAYNAR=0");
+});
+
+test("qaynar: the daily report puts our hot-event video next to each rival's first Reels of the same event (minutes from the first news) and ranks us", () => {
+  const QH = require("../.github/scripts/qaynar-hesabat.cjs");
+  assert.deepEqual(QH.HESABLAR, ["oxuaz", "247press.media", "baku.ws_official", "qafqazinfo_az", "protokolaz"]);
+  const ilk = Date.parse("2026-11-26T17:30:00Z");
+  const qv = { e1: { t: (ilk + 70 * 60e3) / 1000, ilk: iso(ilk), siqnal: iso(ilk + 58 * 60e3), title: "“Beşiktaş” – “Hapoel” matçında insident yaşandı, matç dayandırıldı" } };
+  const reel = (min, caption) => ({ media_product_type: "REELS", timestamp: iso(ilk + min * 60e3).replace(".000Z", "+0000"), caption, permalink: `https://www.instagram.com/reel/${min}/` });
+  const m = {
+    oxuaz: [reel(124, "UEFA Avropa Liqası çərçivəsində Batumi şəhərində keçirilən “Beşiktaş” – “Hapoel” matçında insident yaşanıb, matç dayandırılıb"), reel(30, "Bakıda hava")],
+    "247press.media": [reel(207, "“Beşiktaş” azarkeşləri ilə “Hapoel” arasında matçda insident, oyun dayandırılıb")],
+    "baku.ws_official": [reel(887, "“Beşiktaş” klubunun prezidenti “Hapoel” ilə matçda yaşanan insident barədə danışdı, matç dayandırılmışdı")],
+    qafqazinfo_az: [],
+    protokolaz: { xeta: "Invalid user id (#110)" },
+  };
+  const [r] = QH.muqayise(qv, m);
+  assert.equal(r.bizDeq, 70);
+  assert.deepEqual([r.reqib.oxuaz.deq, r.reqib["247press.media"].deq, r.reqib["baku.ws_official"].deq], [124, 207, 887]);
+  assert.equal(r.reqib.qafqazinfo_az, null);
+  assert.equal(r.reqib.protokolaz.xeta, "Invalid user id (#110)");
+  assert.deepEqual([r.yer, r.cemi], [1, 4], "birinciyik");
+  const t = QH.cedvel([r]);
+  assert.match(t, /\| 70 \| 124 \| 207 \| 887 \| yoxdur \| oxunmadı \| 1\/4 \|/);
+  assert.match(t, /Birinci: 1\/1/);
+  assert.equal(QH.eyni(qv.e1, reel(10, "Bakıda yaşayış binasında yanğın")), false);
+  // Video siyahısı: paylaşılan qaynar videonun vaxtı saxlanır (3 gün).
+  const st = SV.readState("/yoxdur", NOW);
+  assert.deepEqual(st.qv, {});
+  const f = path.join(tmp(), "s.json");
+  fs.writeFileSync(f, JSON.stringify({ qv: { a: { t: NOW / 1000 - 3600, ilk: iso(NOW) }, b: { t: NOW / 1000 - 4 * 86400 } } }));
+  assert.deepEqual(Object.keys(SV.readState(f, NOW).qv), ["a"]);
+});

@@ -71,6 +71,7 @@ function readState(file, now) {
   try { s = JSON.parse(fs.readFileSync(file, "utf8")) || {}; } catch {}
   const sec = now / 1000, keep = o => Object.fromEntries(Object.entries(o && typeof o === "object" ? o : {}).filter(([, t]) => sec - t < KEEP_S));
   return { v: keep(s.v), skip: keep(s.skip), t: keep(s.t), facebook: keep(s.facebook), instagram: keep(s.instagram), klip: keep(s.klip), hava: keep(s.hava), m: keep(s.m), dv: keep(s.dv), dm: keep(s.dm), xv: keep(s.xv), xm: keep(s.xm), tv: keep(s.tv), iv: keep(s.iv), km: keep(s.km), q: keep(s.q), qy: keep(s.qy),
+    qv: Object.fromEntries(Object.entries(s.qv && typeof s.qv === "object" ? s.qv : {}).filter(([, o]) => o && sec - Number(o.t) < KEEP_S)),
     topics: (Array.isArray(s.topics) ? s.topics : []).filter(x => x && sec - (x.posted || 0) < S.TOPIC_H * 3600), _last: s._last || 0 };
 }
 const writeState = (file, state) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(state)); };
@@ -923,6 +924,9 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   }
   // Hava videosu ayrıca qaydadır: xəbər videosunun siyahısına (fasilə, gündəlik hədd, mövzu) düşmür.
   // Seçim günü (x.gun): 23:47-də seçilən video 00:00-dan sonra paylaşılanda növbəti günün hava videosu ötürülürdü (2026-11-29 auditi).
+  // Qaynar hadisənin videosu (sosial-video.cjs qaynarlar): rəqiblərlə gündəlik müqayisə üçün (qaynar-hesabat.cjs) — ilk xəbər, siqnal,
+  // paylaşım anı və şəbəkələr.
+  if (x.qaynar && res.posted.length) (state.qv ||= {})[x.id] = { t, ilk: x.qaynar.ilk, siqnal: x.qaynar.siqnal, say: x.qaynar.say, title: x.title, nets: res.posted };
   if (x.tur === "hava") { const d = /^\d{4}-\d{2}-\d{2}$/.test(String(x.gun || "")) ? x.gun : bakuClock(now).day; (state.hava ||= {})[d] = state.hava[d] || t; return res; }
   // Maraqlı video: gündəlik həddə və fasiləyə sayılır (seçimdə yazılıb), xəbər mövzularının siyahısına düşmür.
   if (x.tur === "x") { state.v[x.id] = state.v[x.id] || t; (state.xv ||= {})[x.id] = state.xv[x.id] || t; if (x.movzu) (state.xm ||= {})[x.movzu] = state.xm[x.movzu] || t; return res; }
@@ -961,6 +965,16 @@ async function main() {
     return { app, articles: list.filter(a => !app.policyViolation(a)) };
   };
   if (cmd === "vaxt") { const { articles } = a1 ? await lent(a1) : { articles: [] }; output("lazim", vaxtLazim(state, now, process.env, console.log, articles) ? "var" : "yox"); return; }
+  if (cmd === "qaynar-siyahi") {
+    // social.yml (paylaşım işi): Telegram üçün qaynar hadisələr — nümayəndə xəbər (canlı lentdən də) ilə. Video siyahısı burada yoxdur.
+    const { articles } = await lent(a1), opt = options(), byId = new Map(articles.map(a => [a.id, a]));
+    const hot = qaynarlar(articles, now, readState("/yoxdur", now), opt, qaynarOptions()).map(h => ({ ids: h.ids, say: h.say, title: h.title,
+      ilk: bakuHHMM(h.ilk), siqnal: bakuHHMM(h.siqnal), a: h.ids.map(id => byId.get(id)).find(Boolean) })).filter(h => h.a);
+    fs.mkdirSync(path.dirname(path.resolve(a2)), { recursive: true });
+    fs.writeFileSync(a2, JSON.stringify(hot));
+    console.log(`qaynar: ${hot.length} hadisə${hot.length ? ` — ${hot.map(h => `${h.title} (${h.say} mənbə, siqnal ${h.siqnal})`).join("; ")}` : ""}`);
+    return;
+  }
   if (cmd === "qaynar") { const { articles } = await lent(a1); const r = await qaynarTetik({ articles, state, now }); output("var", r.hot.length ? "1" : "0"); output("dispatch", r.dispatched ? "1" : "0"); return; }
   if (cmd === "numune") {
     const x = JSON.parse(fs.readFileSync(a1, "utf8"));
