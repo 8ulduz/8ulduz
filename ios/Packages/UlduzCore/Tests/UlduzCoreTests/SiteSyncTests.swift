@@ -111,6 +111,25 @@ final class SiteSyncTests: XCTestCase {
         }
     }
 
+    /// Saytın «8ULDUZ-u izlə» siyahısı (assets/config.js `telegram`, `follow`) ilə eynidir: sayt hesabı gizlədəndə
+    /// (məs. X, 2026-11-29, PR #370) və ya yenisini əlavə edəndə tətbiq də dəyişməlidir.
+    func testFollowLinksMatchTheSite() throws {
+        let config = try String(contentsOf: RepoFiles.root.appendingPathComponent("assets/config.js"), encoding: .utf8)
+        func urls(_ text: String) -> [String] {
+            let re = try! NSRegularExpression(pattern: #"\b(\w+): "(https://[^"]*)""#)
+            return re.matches(in: text, range: NSRange(text.startIndex..., in: text)).compactMap { m in
+                Range(m.range(at: 2), in: text).map { String(text[$0]) }
+            }
+        }
+        let follow = try XCTUnwrap(config.range(of: #"follow: \{[^}]*\}"#, options: .regularExpression).map { String(config[$0]) })
+        var site = Set(urls(follow))
+        if let telegram = config.range(of: #"telegram: "https://[^"]*""#, options: .regularExpression) {
+            site.formUnion(urls(String(config[telegram])))
+        }
+        XCTAssertFalse(site.isEmpty)
+        XCTAssertEqual(Set(Catalog.followLinks.map(\.url)), site)
+    }
+
     // MARK: - Zuğulba
 
     /// 44 öz dilindən dolmayanda başqa dilin xəbəri sona qoyulur, daha yeni olsa da önə keçmir.
