@@ -3,8 +3,10 @@
 // izah cümlə-cümlə altyazı kimi, istəyə görə Azərbaycan səsi (SARA, «Dinlə» serverinin modeli), sonda «Ətraflı: 8ulduz.az».
 // Videoda: xəbərin başlığı və izahı (mətn), brend dizaynı, səs və görüntü. Görüntü (sahib, 2026-11-22: «videogörüntü olsun o xəbərə
 // uyğun»; 2026-11-26: «bir çox xəbər saytı hesabı eyni görüntünü verir… biz də verək»): xəbərin mənbə saytındakı öz videosu
-// (video-menbe.cjs; mənbə videoda yazılır), yoxdursa Pixabay/Pexels video bankının klipləri (video-ssenari.cjs).
-// X-in videoları, xəbərin fotosu və musiqi yoxdur (docs/sosial-video.md «Görüntünün mənbəyi»).
+// (video-menbe.cjs; mənbə videoda yazılır), yoxdursa saytın öz görüntüsü (arxivdə «Sahib»), yoxdursa xəbərin real şəkilləri yavaş
+// yaxınlaşma/sürüşmə ilə (video-sekil.cjs, sekilKlipleri; sahibin tövsiyəsi 2026-11-29), onlar da yoxdursa xəbər kartı (tünd fonda böyük,
+// vurğulu başlıq). Pixabay/Pexels bank klipləri standartda söndürülüb (VIDEO_BANK=1 açır). Musiqi yoxdur (docs/sosial-video.md
+// «Görüntünün mənbəyi»).
 //
 // İşlədilmə:  node .github/scripts/video-xeber.cjs <giriş.json> <çıxış.mp4>
 //   giriş  — data/news.json sətri (id, title, summary, category, source, alts, publishedAt) + istəyə bağlı:
@@ -14,6 +16,7 @@
 //                     fon; şaquli klip ekranı doldurur, üfüqi tam enində ortada (arxada bulanıq nüsxəsi)
 //            goruntuMenbe  videoda «Görüntü: …» (Pixabay və ya Pexels)
 //            menbeVideo  { file, kredit } — mənbə saytının öz videosu (video-menbe.cjs): oxunursa fon odur, «Görüntü: <kredit>»
+//            sekiller  [{ file, w, h }] — xəbərin şəkilləri (video-sekil.cjs): video və klip yoxdursa fon onlardır, «Görüntü: <goruntuMenbe>»
 //            ses   false → səssiz (boş səs izi)
 //   çıxış  — <çıxış>.mp4: MP4 (moov əvvəldə), H.264 High 4.1, yuv420p, 1080×1920 (9:16), 30 kadr/s, GOP 2 s, CRF 21 (≤8 Mbit/s),
 //            AAC-LC 48 kHz stereo 128 kbit/s; MIN_S…MAX_S saniyə. Facebook Reels (3–90 s), Instagram Reels və TikTok qəbul edir.
@@ -382,7 +385,9 @@ function assTund(p, tl, dlg) {
   const fade = `\\fad(250,300)`;
   dlg(3, 0, out + 0.3, "Chip", `{\\an4\\pos(${X0 + 12},${L.chipY + 30})${fade}}${assText(p.label)}`);
   if (p.when) dlg(3, 0, out + 0.3, "When", `{\\an4\\pos(${Math.round(X0 + textWidth(p.label, 40, "black") + 64)},${L.chipY + 30})${fade}}${assText(p.when)}`);
-  dlg(3, 0, out + 0.3, "Head", `{\\an7\\move(${X0},${L.headY + 24},${X0},${L.headY},0,300)\\fad(120,300)}${p.head.lines.map(assText).join("\\N")}`);
+  // Xəbər kartının başlığı (sahibin tövsiyəsi, 2026-11-29: «qısa, diqqətçəkən başlıqlı xəbər kartları»): ilk 0,35 s-də yerinə oturur
+  // və bir az böyükdən normala enir; dırnaqdakı ifadə və rəqəm narıncı (vurgu) — görüntülü videonun başlığı kimi.
+  dlg(3, 0, out + 0.3, "Head", `{\\an7\\move(${X0},${L.headY + 24},${X0},${L.headY},0,300)\\fad(120,300)\\fscx108\\fscy108\\t(0,350,\\fscx100\\fscy100)}${vurgu(p.head.lines).join("\\N")}`);
   if (p.source) dlg(3, 0, out + 0.3, "Small", `{\\an7\\pos(${X0},${L.srcY})${fade}}${assText(p.source)}`);
   // Altyazılar: başlığın altında (başlığın hündürlüyünə görə), səslə eyni anda.
   const capY = Math.min(L.capMaxY, Math.max(L.capMinY, L.headY + p.head.lines.length * p.head.size + 64));
@@ -638,6 +643,42 @@ function menbeKlip(file) {
   } catch { return null; }
 }
 
+// Xəbərin şəkli (video-sekil.cjs) → hərəkətli kadr: şəkil bütün kadrı doldurur (sahib, 2026-11-24: «video tam kart boyu olmalıdır»),
+// üstündə yavaş yaxınlaşma (yaxin), uzaqlaşma (uzaq) və ya yana sürüşmə (sag, sol). Üfüqi şəklin hündürlüyü kadrın hündürlüyünə
+// çatdırılır və pəncərə onun ortasında yavaş sürüşür (SEKIL_PX_S — ~2 px/kadr, titrəmir); şaquli şəkil kadrı doldurur və yaxınlaşır
+// (zoompan 2× ölçüdə — tam piksel addımında titrəməsin). Hər şəkil əvvəlcə ayrıca qısa mp4-ə çevrilir, sonra adi klip kimi montaja
+// gedir (shotPlan: kadrlar şəkillər arasında növbə ilə, hər dəfə hərəkətin qaldığı yerdən). Şəkil azdırsa (1–2) eyni şəkil başqa
+// hərəkətlə təkrarlanır — kadr yenə 3–6 s-dən bir dəyişir.
+const SEKIL_MIN_KLIP = 3, SEKIL_ZOOM = 0.12, SEKIL_PX_S = 60;
+const HEREKET = { genis: ["sag", "yaxin", "sol", "uzaq"], dar: ["yaxin", "uzaq"] };
+function sekilFilter(s, d, motion) {
+  const N = Math.max(1, Math.round(d * FPS)), q = `on/${N}`;
+  if (motion === "sag" || motion === "sol") {
+    const sw = Math.max(W, Math.round(H * s.w / s.h / 2) * 2), span = Math.min(sw - W, Math.round(SEKIL_PX_S * d)), x0 = Math.round((sw - W - span) / 2);
+    const x = motion === "sag" ? `${x0}+${span}*t/${d.toFixed(2)}` : `${x0 + span}-${span}*t/${d.toFixed(2)}`;
+    return `scale=${sw}:${H}:flags=lanczos,crop=${W}:${H}:'min(${sw - W},max(0,${x}))':0,setsar=1`;
+  }
+  const z = motion === "uzaq" ? `${1 + SEKIL_ZOOM}-${SEKIL_ZOOM}*${q}` : `1+${SEKIL_ZOOM}*${q}`;
+  return `scale=${2 * W}:${2 * H}:force_original_aspect_ratio=increase:flags=lanczos,crop=${2 * W}:${2 * H},`
+    + `zoompan=z='${z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=${FPS},setsar=1`;
+}
+// sekiller: [{ file, w, h }] (mütləq yol). Qaytarır: montajın klipləri [{ file, w: W, h: H, dur, sekil }].
+function sekilKlipleri(sekiller, D, dir, opt = {}) {
+  const list = [];
+  for (let k = 0; list.length < Math.max(SEKIL_MIN_KLIP, sekiller.length) && k < 12; k++) {
+    const s = sekiller[k % sekiller.length], genis = s.w / s.h > KLIP_SAQULI, m = HEREKET[genis ? "genis" : "dar"];
+    list.push({ s, motion: m[(k % sekiller.length + Math.floor(k / sekiller.length)) % m.length] });
+  }
+  const d = Math.round((D / list.length + 1.5) * 100) / 100;
+  return list.map(({ s, motion }, i) => {
+    const file = path.join(dir, `sekil-klip-${i + 1}.mp4`);
+    (opt.run || run)("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-loop", "1", "-framerate", String(FPS), "-t", d.toFixed(2), "-i", s.file,
+      "-vf", `${sekilFilter(s, d, motion)},format=yuv420p`, "-t", d.toFixed(2), "-r", String(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-an", file],
+    { cwd: dir, timeout: 300000 });
+    return { file, w: W, h: H, dur: d, sekil: motion };
+  });
+}
+
 function probe(file) {
   const j = JSON.parse(run("ffprobe", ["-v", "error", "-show_entries", "format=duration,size:stream=codec_type,codec_name,width,height,pix_fmt,r_frame_rate,sample_rate,channels", "-of", "json", file]));
   const v = j.streams.find(s => s.codec_type === "video") || {}, a = j.streams.find(s => s.codec_type === "audio") || {};
@@ -668,8 +709,15 @@ async function render(a, out, opt = {}) {
   const mvFile = a.menbeVideo?.file ? path.resolve(base, String(a.menbeVideo.file)) : "";
   const mv = mvFile && fs.existsSync(mvFile) ? (opt.menbeKlip || menbeKlip)(mvFile) : null;
   if (mv) { clips = [mv]; menbe = clean(a.menbeVideo.kredit) || clean(a.source) || menbe; a = { ...a, goruntuMenbe: menbe }; }
-  else if (mvFile) log(`video: mənbənin videosu oxunmadı və ya qısadır — ${clips.length ? "bank klipləri ilə" : "görüntüsüz"}`);
-  const p = prepare(a, { cats, footage: clips.length > 0 });
+  else if (mvFile) log(`video: mənbənin videosu oxunmadı və ya qısadır — ${clips.length ? "saytın öz görüntüsü ilə" : "xəbərin şəkli və ya xəbər kartı ilə"}`);
+  // Xəbərin real şəkilləri (video-sekil.cjs): mənbə videosu və klip yoxdursa görüntü onlardır (yavaş yaxınlaşma/sürüşmə, sekilKlipleri);
+  // onlar da yoxdursa xəbər kartı (assTund). «Görüntü: <mənbə>» — şəkli verən sayt.
+  const sekiller = mv || clips.length ? [] : (Array.isArray(a.sekiller) ? a.sekiller : [])
+    .map(x => ({ ...x, file: path.resolve(base, String(x?.file || "")) })).filter(x => x.file && fs.existsSync(x.file))
+    .map(x => { if (x.w > 0 && x.h > 0) return x; try { const m = probe(x.file); return { ...x, w: m.width, h: m.height }; } catch { return null; } })
+    .filter(x => x && x.w > 0 && x.h > 0);
+  if (sekiller.length) { menbe = clean(a.goruntuMenbe) || clean(a.source) || "Mənbə"; a = { ...a, goruntuMenbe: menbe }; }
+  const p = prepare(a, { cats, footage: clips.length > 0 || sekiller.length > 0 });
   // klip_boyu (X videosu): video ən azı klipin uzunluğu qədər (həddə qədər) davam edir — baxılan şey görüntünün özüdür.
   if (mv && Number(a.klip_boyu) > 0) p.min_s = Math.min(mv.dur, Number(a.klip_boyu));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "video-xeber-"));
@@ -677,6 +725,7 @@ async function render(a, out, opt = {}) {
     const wantVoice = opt.voice ?? (a.ses !== false && process.env.VIDEO_SES !== "0");
     const v = wantVoice ? voice(p, dir, log) : null;
     const tl = timeline(p, v);
+    if (sekiller.length) clips = (opt.sekilKlipleri || sekilKlipleri)(sekiller, tl.duration, dir);
     fs.writeFileSync(path.join(dir, "video.ass"), ass(p, tl));
     fs.mkdirSync(path.dirname(out), { recursive: true });
     run("ffmpeg", ffmpegArgs({ tl, assFile: "video.ass", logo: path.join(ROOT, LOGO.file), voiceFile: v?.file, out, clips, p, focus: c => focusOf(c, { cwd: dir }) }), { cwd: dir, timeout: 900000 });
@@ -694,17 +743,18 @@ async function render(a, out, opt = {}) {
       : [cover_s, ...tl.chunks.slice(0, 2).map(c => mid(c.at)), mid([tl.outro[0], tl.duration])];
     const meta = { ...storyFields(a), ...probe(out), cover_s, kadrlar, voice: Boolean(v), ...(v?.motor ? { ses: v.motor } : {}), ...(v ? { oxunan: p.say } : {}), ...(v?.nefes ? { nefes: v.nefes } : {}), parts: 2 + tl.chunks.length, title: p.title,
       ...(mv ? { menbeVideo: true } : {}),
+      ...(sekiller.length ? { sekil: sekiller.length } : {}),
       ...(clips.length ? (shots => ({ goruntu: menbe, klip: new Set(shots.map(s => s.file)).size, kadr: shots.length, kesilen: shots.filter(fitsWide).length }))(shotPlan(clips, tl)) : {}) };
     fs.writeFileSync(out.replace(/\.mp4$/i, "") + ".json", JSON.stringify(meta, null, 1));
     if (opt.keepAss) fs.copyFileSync(path.join(dir, "video.ass"), out.replace(/\.mp4$/i, "") + ".ass");
-    log(`video: ${meta.width}×${meta.height}, ${meta.duration.toFixed(1)} s, ${(meta.bytes / 1e6).toFixed(1)} MB, ${tl.chunks.length} altyazı, ${v ? `səsli (${sesAdi(v.motor)})` : "səssiz"}, ${clips.length ? `${meta.kadr} kadr, ${meta.klip} klip (${menbe}; ${meta.kesilen} kadr üfüqi, ağıllı kəsildi)` : "görüntüsüz"} — ${p.title}`);
+    log(`video: ${meta.width}×${meta.height}, ${meta.duration.toFixed(1)} s, ${(meta.bytes / 1e6).toFixed(1)} MB, ${tl.chunks.length} altyazı, ${v ? `səsli (${sesAdi(v.motor)})` : "səssiz"}, ${sekiller.length ? `${meta.kadr} kadr, xəbərin ${sekiller.length} şəkli (${menbe}; yaxınlaşma/sürüşmə)` : clips.length ? `${meta.kadr} kadr, ${meta.klip} klip (${menbe}; ${meta.kesilen} kadr üfüqi, ağıllı kəsildi)` : "xəbər kartı (görüntüsüz)"} — ${p.title}`);
     return meta;
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 }
 
-module.exports = { menbeKlip, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { menbeKlip, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,

@@ -135,7 +135,7 @@ test("goruntu: archive first — owner's footage from the site's own release, ba
     }
     return { ok: true, arrayBuffer: async () => new Uint8Array(20000).buffer };
   };
-  const opt = { env: { PIXABAY_API_KEY: "pxb-acar" }, fetch: f, log: s => logs.push(s), say: 4, category: "idman", yer: ["Ganja City Stadium", "Ganja", "Azerbaijan"], arxiv: LIB };
+  const opt = { env: { VIDEO_BANK: "1", PIXABAY_API_KEY: "pxb-acar" }, fetch: f, log: s => logs.push(s), say: 4, category: "idman", yer: ["Ganja City Stadium", "Ganja", "Azerbaijan"], arxiv: LIB };
   const got = await VS.goruntu(["football stadium"], dir, opt);
   assert.deepEqual(got.map(g => g.arxiv || `${g.p}:${g.id}`), ["sahib-gence-stadion", "pixabay-101", "pixabay-104", "Pixabay:301"],
     "əvvəl sahibin Gəncə stadionu (başlıq), sonra arxivin Gəncəsi, sonra adi axtarış; Batumi və Bakı yox");

@@ -40,7 +40,7 @@ function fakeFetch({ answer = GOOD, extract = SOURCE, wiki = [] } = {}) {
     throw new Error(`gözlənilməz sorğu: ${u}`);
   };
 }
-const ENV = { GEMINI_API_KEY: "k", PIXABAY_API_KEY: "p", VIDEO_GEMINI_WAIT_MS: "0" };
+const ENV = { GEMINI_API_KEY: "k", VIDEO_BANK: "1", PIXABAY_API_KEY: "p", VIDEO_GEMINI_WAIT_MS: "0" };
 const fakeGoruntu = (n = 3, calls = []) => async (axtar, dir, o) => {
   calls.push({ axtar, o });
   return Array.from({ length: n }, (_, i) => { fs.writeFileSync(path.join(dir, `klip-${i + 1}.mp4`), "x"); return { file: `klip-${i + 1}.mp4`, p: "Pixabay", id: 100 + i, user: "müəllif", q: axtar[0] }; });

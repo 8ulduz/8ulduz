@@ -127,7 +127,7 @@ test("goruntu: Pexels clips matching the story — portrait first, landscape if 
     }
     return { ok: true, arrayBuffer: async () => new Uint8Array(20000).buffer };
   };
-  const got = await VS.goruntu(["baku city skyline", "school building"], dir, { env: { PEXELS_API_KEY: "pex-acar" }, fetch: f, log: quiet, say: 3, category: "cemiyyet" });
+  const got = await VS.goruntu(["baku city skyline", "school building"], dir, { env: { VIDEO_BANK: "1", PEXELS_API_KEY: "pex-acar" }, fetch: f, log: quiet, say: 3, category: "cemiyyet" });
   assert.deepEqual(got.map(g => g.file), ["klip-1.mp4", "klip-2.mp4", "klip-3.mp4"]);
   assert.deepEqual(got.slice(0, 2).map(g => [g.id, g.w, g.h, g.q]), [[1, 1080, 1920, "baku city skyline"], [2, 1920, 1080, "school building"]],
     "şaquli 1080×1920; şaqulisi yoxdursa üfüqi 1080p (4K yox)");
@@ -152,7 +152,7 @@ test("goruntu: Pixabay (Pexels stopped issuing keys, 2026-11-22) — relevant cl
       hit(1, 1920, 1080), hit(2, 1080, 1920), hit(3, 1280, 720, { videos: { medium: { url: "https://cdn.pixabay.com/3_medium.mp4", width: 1280, height: 720, size: 2e6 } } })] }) };
     return { ok: true, arrayBuffer: async () => new Uint8Array(15000).buffer };
   };
-  const got = await VS.goruntu(["school building"], dir, { env: { PIXABAY_API_KEY: "pxb-acar" }, fetch: f, log: s => logs.push(s), say: 2, category: "cemiyyet" });
+  const got = await VS.goruntu(["school building"], dir, { env: { VIDEO_BANK: "1", PIXABAY_API_KEY: "pxb-acar" }, fetch: f, log: s => logs.push(s), say: 2, category: "cemiyyet" });
   assert.deepEqual(got.map(g => [g.p, g.id, g.w, g.h]), [["Pixabay", 2, 1080, 1920], ["Pixabay", 1, 1920, 1080]],
     "uyğunsuz şaquli klip (dələ) atılır; uyğunlar arasında şaquli əvvəl; 1920×1080 medium (90 MB-lıq 4K yox); 720p götürülmür");
   const api = new URL(urls.find(u => u.startsWith("https://pixabay.com/api/videos/")));
@@ -317,14 +317,14 @@ test("goruntu: clips keep the edit order; a query with no clip is never filled w
     return { ok: true, arrayBuffer: async () => new Uint8Array(15000).buffer };
   };
   const got = await VS.goruntu(["oil pump jack", "gas price board", "tanker ship sea"], dir,
-    { env: { PIXABAY_API_KEY: "k" }, fetch: f, log: quiet, say: 3, category: "iqtisadiyyat", istifade: new Set(["Pixabay:1"]) });
+    { env: { VIDEO_BANK: "1", PIXABAY_API_KEY: "k" }, fetch: f, log: quiet, say: 3, category: "iqtisadiyyat", istifade: new Set(["Pixabay:1"]) });
   assert.deepEqual(got.map(g => [g.q, g.id]), [["oil pump jack", 2], ["tanker ship sea", 3], ["business district skyline", 9]],
     "işlənmiş klip (1) atılır; ifadələrin klipləri sıra ilə; cəmi 2 uyğun klip olduğuna görə sonda bir ümumi səhnə");
   assert.equal(asked.filter(q => q === "oil pump jack").length, 1, "ifadə bir dəfə soruşulur");
   // 3 uyğun klip varsa ümumi səhnə işlənmir (2026-11-23: Gürcüstan xəbərinin başlığına Bakı düşmüşdü), boş yer doldurulmur.
   db["oil pump jack"].push(hit(4, "oil, pump, jack, sunset"));
   const enough = await VS.goruntu(["oil pump jack", "gas price board", "tanker ship sea"], dir,
-    { env: { PIXABAY_API_KEY: "k" }, fetch: f, log: quiet, say: 8, category: "iqtisadiyyat", istifade: new Set(["Pixabay:1"]) });
+    { env: { VIDEO_BANK: "1", PIXABAY_API_KEY: "k" }, fetch: f, log: quiet, say: 8, category: "iqtisadiyyat", istifade: new Set(["Pixabay:1"]) });
   assert.deepEqual(enough.map(g => g.id), [2, 3, 4], "əsas səhnənin ikinci klipi əlavə olunur, ümumi səhnə yox");
   fs.rmSync(dir, { recursive: true, force: true });
 });
@@ -356,7 +356,7 @@ test("goruntu: the story's real place comes first (city always with its country)
     return { ok: true, arrayBuffer: async () => new Uint8Array(15000).buffer };
   };
   const logs = [];
-  const got = await VS.goruntu(["football stadium lights"], dir, { env: { PIXABAY_API_KEY: "k" }, fetch: f, log: s => logs.push(s), say: 2, category: "idman",
+  const got = await VS.goruntu(["football stadium lights"], dir, { env: { VIDEO_BANK: "1", PIXABAY_API_KEY: "k" }, fetch: f, log: s => logs.push(s), say: 2, category: "idman",
     yer: ["Ganja City Stadium", "Ganja", "Azerbaijan"] });
   assert.deepEqual(got.map(g => g.id), [5, 8], "əvvəl Gəncənin özü, sonra ümumi klip; Batumi atılır");
   assert.equal(asked[0], "ganja city stadium azerbaijan", "əvvəl ən dəqiq yer");
@@ -381,7 +381,7 @@ test("goruntu: the picture editor (Gemini) reads the story and every candidate's
   };
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "klip-redaktor-"));
   const xeber = { title: "Qurbanov: Gəncədə özümüzü Avropa stadionunda hiss edirdik", text: "Gəncə stadionunda azarkeşlər çox idi.", yer: ["Ganja", "Azerbaijan"] };
-  const opt = { env: { PIXABAY_API_KEY: "k", GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: f, log: quiet, say: 8, category: "idman", xeber };
+  const opt = { env: { VIDEO_BANK: "1", PIXABAY_API_KEY: "k", GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: f, log: quiet, say: 8, category: "idman", xeber };
   // Namizədlər: 1, 2 (birinci ifadə), 4, 3 (ikinci ifadə, uyğunluğa görə: «stadium seats» divandan yuxarı) → 3-cü namizəd = klip 4.
   answer = JSON.stringify({ klip: [3, 2, 99, 3] });
   const got = await VS.goruntu(["football fans stadium", "empty stadium seats"], dir, opt);
@@ -428,7 +428,7 @@ test("goruntu: the editor also sees one frame of every candidate and names each 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "klip-goz-"));
   const xeber = { title: "Bakıda bu yollarda sıxlıq var", text: "Bakıda sıxlıq olan küçə və prospektlər açıqlanıb.", yer: ["Baku", "Azerbaijan"] };
   const logs = [];
-  const opt = { env: { PIXABAY_API_KEY: "k", GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: f, log: s => logs.push(s), say: 8, category: "cemiyyet", xeber, yer: xeber.yer };
+  const opt = { env: { VIDEO_BANK: "1", PIXABAY_API_KEY: "k", GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: f, log: s => logs.push(s), say: 8, category: "cemiyyet", xeber, yer: xeber.yer };
   // yadYer «london»-u namizədlərdən əvvəlcədən atır: namizədlər 1 (Bakı), 2 (Kettering), 3, 4, 6.
   answer = JSON.stringify({ yerler: [{ klip: 1, yer: "baku", xeberin_yeri: true }, { klip: 2, yer: "kettering", xeberin_yeri: false },
     { klip: 3, yer: "brazil", xeberin_yeri: false }, { klip: 5, yer: "caspian sea boulevard", xeberin_yeri: true }],
@@ -482,7 +482,7 @@ test("sosial-video: a story with fewer than 2 fitting clips is skipped for the n
     return { ok: true, arrayBuffer: async () => new Uint8Array(15000).buffer };
   };
   const logs = [], state = SV.readState(path.join(dir, "yox.json"), NOW);
-  const x = await SV.sec({ articles: [az, cox], env: { VIDEO_ACAR: "1", VIDEO_PAYLAS: "0", GEMINI_API_KEY: "g", PIXABAY_API_KEY: "p", VIDEO_GEMINI_WAIT_MS: "0" },
+  const x = await SV.sec({ articles: [az, cox], env: { VIDEO_ACAR: "1", VIDEO_PAYLAS: "0", GEMINI_API_KEY: "g", VIDEO_BANK: "1", PIXABAY_API_KEY: "p", VIDEO_GEMINI_WAIT_MS: "0" },
     now: NOW, state, fetch: f, cats, dir, log: s => logs.push(s) });
   assert.equal(x.id, cox.id, "1 klipli xəbər ötürülür, növbəti xəbər");
   assert.equal(x.klipler.length, 2);
@@ -552,7 +552,7 @@ test("sosial-video: the chosen story gets the Gemini script and Pexels clips in 
     return { ok: true, arrayBuffer: async () => new Uint8Array(30000).buffer };
   };
   const state = SV.readState(path.join(dir, "yox.json"), NOW);
-  const env = { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", PEXELS_API_KEY: "p", VIDEO_XEBER: a.id };
+  const env = { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", VIDEO_BANK: "1", PEXELS_API_KEY: "p", VIDEO_XEBER: a.id };
   const x = await SV.sec({ articles: [a], env, now: NOW, state, fetch: f, cats, dir, log: quiet });
   assert.equal(x.text, GOOD);
   assert.equal(x.ssenari, "gemini");

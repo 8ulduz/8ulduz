@@ -43,6 +43,7 @@ on:
       - .github/video-dil/**
       - .github/scripts/video-arxiv.cjs
       - .github/scripts/video-menbe.cjs
+      - .github/scripts/video-sekil.cjs
       - .github/scripts/video-dunya.cjs
       - .github/video-dunya.json
       - .github/scripts/video-kanal.cjs
@@ -103,6 +104,7 @@ jobs:
             .github/scripts/video-maraqli.cjs
             .github/scripts/video-arxiv.cjs
             .github/scripts/video-menbe.cjs
+            .github/scripts/video-sekil.cjs
             .github/scripts/video-dunya.cjs
             .github/video-dunya.json
             .github/scripts/video-kanal.cjs
@@ -187,6 +189,11 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          # Bank klipləri (Pixabay, Pexels) 2026-11-29-dan söndürülüb: görüntü mənbə videosu, xəbərin şəkilləri, yoxdursa xəbər kartı.
+          # Geri açmaq: VIDEO_BANK=1. Xəbərin şəkillərini söndürmək: VIDEO_SEKIL=0. Şəkil mənbədən alınmasa keşdən (IMG_HOST).
+          VIDEO_BANK: ${{ vars.VIDEO_BANK }}
+          VIDEO_SEKIL: ${{ vars.VIDEO_SEKIL }}
+          IMG_HOST: ${{ vars.IMG_HOST }}
           VIDEO_MIN_GAP_MIN: ${{ vars.VIDEO_MIN_GAP_MIN }}
           VIDEO_SAAT: ${{ vars.VIDEO_SAAT }}
           VIDEO_GUNDE: ${{ vars.VIDEO_GUNDE }}
@@ -265,8 +272,14 @@ jobs:
           EVENT: ${{ github.event_name }}
           TUR: ${{ steps.sec.outputs.tur }}
         run: |
-          # PR: görüntülü rejim süni kliplərlə yoxlanır (şaquli və üfüqi — ortadan kəsilir); açar və Pexels yoxdur.
-          if [ "$EVENT" = pull_request ]; then
+          # PR: xəbər videosunun standart görüntüsü — xəbərin şəkilləri (video-sekil.cjs; bank klipləri 2026-11-29-dan söndürülüb) — süni
+          # şəkillərlə yoxlanır: üfüqi (sürüşmə) və şaquli (yaxınlaşma). Açar və şəbəkə yoxdur.
+          if [ "$EVENT" = pull_request ] && [ "$TUR" != hava ]; then
+            ffmpeg -hide_banner -loglevel error -y -f lavfi -i mandelbrot=s=1600x900 -frames:v 1 -q:v 2 video-out/sekil-1.jpg
+            ffmpeg -hide_banner -loglevel error -y -f lavfi -i testsrc2=s=900x1200 -frames:v 1 -q:v 2 video-out/sekil-2.jpg
+            node -e 'const fs=require("fs"),f="video-out/xeber.json",x=JSON.parse(fs.readFileSync(f,"utf8"));x.sekiller=[{file:"sekil-1.jpg",w:1600,h:900},{file:"sekil-2.jpg",w:900,h:1200}];x.goruntu=[{p:"Mənbə"}];x.goruntuMenbe=x.source||"Mənbə";fs.writeFileSync(f,JSON.stringify(x,null,1))'
+          elif [ "$EVENT" = pull_request ]; then
+            # Hava videosu: görüntülü rejim süni kliplərlə (şaquli və üfüqi — ortadan kəsilir).
             ffmpeg -hide_banner -loglevel error -y -f lavfi -i testsrc2=s=720x1280:r=25:d=5 -pix_fmt yuv420p video-out/klip-1.mp4
             ffmpeg -hide_banner -loglevel error -y -f lavfi -i mandelbrot=s=1920x1080:r=30 -t 7 -pix_fmt yuv420p video-out/klip-2.mp4
             ffmpeg -hide_banner -loglevel error -y -f lavfi -i testsrc=s=1080x1920:r=30:d=4 -pix_fmt yuv420p video-out/klip-3.mp4
@@ -278,8 +291,8 @@ jobs:
           else
             node .github/scripts/video-xeber.cjs video-out/xeber.json video-out/video.mp4
           fi
-          # Kliplər artefakta getmir (ölçü; TikTok/YouTube yalnız video.mp4 + video.json götürür).
-          rm -f video-out/klip-*.mp4
+          # Kliplər və şəkillər artefakta getmir (ölçü; TikTok/YouTube yalnız video.mp4 + video.json götürür).
+          rm -f video-out/klip-*.mp4 video-out/sekil-*.jpg
       # Şəbəkələrin tələbi: 9:16, H.264 yuv420p, AAC 48 kHz, 3–90 s, moov əvvəldə (Instagram yükləməni oxuyarkən emal edir).
       - name: Videonu yoxla
         id: yoxla

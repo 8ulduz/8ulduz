@@ -144,7 +144,8 @@ test("video: text cannot break the ASS script, and only our own material goes in
   const ev = V.ass(p, V.timeline(p, null)).split("\n").filter(l => l.startsWith("Dialogue:"));
   const texts = ev.map(l => l.replace(/\{[^}]*\}/g, ""));
   assert.ok(!texts.some(x => /\\an8|\\fs200|\\pos\(0,0\)/.test(x)), "mətndəki { } \\ etiket kimi işləmir");
-  assert.ok(ev.some(l => l.replace(/\\N/g, " ").includes("Başlıq (/an8/pos(0,0))")), "mötərizə və «/» ilə əvəz olunur");
+  // Kartın başlığında rəqəm narıncıdır (vurgu, 2026-11-29): rəng etiketləri arasından mətn yoxlanır.
+  assert.ok(texts.some(x => x.replace(/\\N/g, " ").includes("Başlıq (/an8/pos(0,0))")), "mötərizə və «/» ilə əvəz olunur");
   // Girişlər (görüntüsüz video): rəngli fon, saytın loqosu, səs və ya sükut — xəbərin şəkli, X videosu, musiqi yoxdur.
   const t = V.timeline(p, null);
   const inputs = a => a.filter((x, i) => a[i - 1] === "-i");
