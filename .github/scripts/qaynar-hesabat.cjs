@@ -139,6 +139,14 @@ function saatbasaat(state, now, { igHedef = 3, fbHedef = 2, from = 8, to = 23 } 
   return L;
 }
 
+// Futbol nəticəsi (sahib, 2026-11-29: «bütün qollar verilsin»): bütün qolları yığılmadığı üçün videosuz qalan matçlar (state.fq).
+function futbolSay(state, now) {
+  const sec = now / 1000, q = Object.values(state.fq || {}).filter(o => o && sec - Number(o.t) < 86400);
+  const L = ["### Futbol nəticələri: bütün qollar yığılmadı (son 24 saat)", "", `Videosuz qalan matç: ${q.length}.`];
+  for (const o of q) L.push(`- ${baku(Number(o.t) * 1000)} — ${String(o.title).replace(/\|/g, "/")} (${o.hesab}): ${o.var}/${o.n} qol, ${o.klip} klip`);
+  return L;
+}
+
 async function main() {
   const env = process.env;
   let state = {};
@@ -169,12 +177,12 @@ async function main() {
     await sahibeYaz(env, `8ulduz.az — YouTube: hesab videoları avtomatik DAYANDIRILDI.\nSəbəb: ${dur.sebeb}\nVideo: https://youtu.be/${dur.v}\nYenidən açmaq: Variables HESAB_YOUTUBE_ACIQ=${dur.t}`);
     process.exitCode = 1;   // iş qırmızı: GitHub sahibə bildiriş göndərir (dayanma qalanadək hər gün)
   }
-  L.push("", ...saatbasaat(state, Date.now()));
+  L.push("", ...saatbasaat(state, Date.now()), "", ...futbolSay(state, Date.now()));
   const t2 = L.join("\n") + "\n";
   console.log(t2);
   if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, t2);
   fs.writeFileSync("qaynar-hesabat.json", JSON.stringify({ at: new Date().toISOString(), rows, hesab: hs }, null, 1));
 }
 
-module.exports = { HESABLAR, eyni, muqayise, cedvel, siqnalHokmu, sahibeYaz, saatbasaat };
+module.exports = { HESABLAR, eyni, muqayise, cedvel, siqnalHokmu, sahibeYaz, saatbasaat, futbolSay };
 if (require.main === module) main().catch(e => { console.error(`qaynar-hesabat: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });

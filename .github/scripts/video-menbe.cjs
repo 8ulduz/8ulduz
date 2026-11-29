@@ -129,14 +129,17 @@ async function indir(url, file, f, referer) {
 const yayim = (a, D = dil()) => Boolean(D.re.yayim && D.re.yayim.test(String(a?.title || "")));
 
 // Xəbərin mənbə videosu: { file, url, sehife, kredit, bytes } və ya null. page: əsas mənbənin artıq oxunmuş səhifəsi.
-async function menbeVideo(a, page, { env = process.env, fetch: f = globalThis.fetch, log = console.log, dir, D = dil() } = {}) {
-  if (env.MENBE_VIDEO === "0" || !a?.sourceUrl) return null;
-  if (env.MENBE_YAYIM !== "1" && yayim(a, D)) { log(`mənbə videosu: yayım kadrı ola bilər (film, serial, klip) — götürülmür: ${a.title}`); return null; }
+// hamisi > 0 (video-futbol.cjs, 2026-11-29: «bütün qollar»): ilk tapılanla dayanmır — hər səhifədən bir fayl, ən çox «hamisi» klip
+// (klip-menbe-N.mp4), siyahı qaytarır. Səhifələr yalnız xəbərin özü və onun hadisə qrupu (alts) — eyni hadisə.
+async function menbeVideo(a, page, { env = process.env, fetch: f = globalThis.fetch, log = console.log, dir, D = dil(), hamisi = 0 } = {}) {
+  if (env.MENBE_VIDEO === "0" || !a?.sourceUrl) return hamisi ? [] : null;
+  const yig = [], adi = () => (hamisi ? `klip-menbe-${yig.length + 1}.mp4` : FAYL);
+  if (env.MENBE_YAYIM !== "1" && yayim(a, D)) { log(`mənbə videosu: yayım kadrı ola bilər (film, serial, klip) — götürülmür: ${a.title}`); return hamisi ? [] : null; }
   const alts = (Array.isArray(a.alts) ? a.alts : []).filter(x => x?.sourceUrl && x.source);
   const videolu = x => /video/i.test(String(x.title || ""));
   const sehifeler = [{ source: a.source, url: a.sourceUrl, html: page || "" }, ...alts.filter(videolu), ...alts.filter(x => !videolu(x))]
     .map(x => ({ source: x.source, url: x.url || x.sourceUrl, html: x.html || "" }))
-    .filter((x, i, all) => x.source !== "8ULDUZ" && /^https:\/\//.test(x.url) && all.findIndex(y => y.url === x.url) === i).slice(0, SEHIFE_MAX);
+    .filter((x, i, all) => x.source !== "8ULDUZ" && /^https:\/\//.test(x.url) && all.findIndex(y => y.url === x.url) === i).slice(0, hamisi ? Math.max(SEHIFE_MAX, hamisi * 2) : SEHIFE_MAX);
   for (const s of sehifeler) {
     const html = s.html || await oxu(s.url, f);
     if (!html) continue;
@@ -160,18 +163,25 @@ async function menbeVideo(a, page, { env = process.env, fetch: f = globalThis.fe
       // Saytın öz faylı yoxdur: xəbərin içindəki Telegram postunun videosu (video-kanal.cjs tgEmbed — müxalifət yoxlaması, kredit).
       for (const post of telegramlar(parca)) {
         const tg = await require("./video-kanal.cjs").tgEmbed(post, { fetch: f, log, dir, sehife: s.url }).catch(e => { log(`mənbə videosu: Telegram ${post} — ${String(e?.message || e).slice(0, 120)}`); return null; });
-        if (tg) return tg;
+        if (tg && !hamisi) return tg;
+        if (tg) { const ad = adi(); fs.renameSync(path.join(dir, tg.file), path.join(dir, ad)); yig.push({ ...tg, file: ad }); break; }
       }
+      if (hamisi && yig.length >= hamisi) break;
       continue;
     }
     for (const url of fayl.slice(0, 2)) {
-      const err = await indir(url, path.join(dir, FAYL), f, s.url).catch(e => String(e?.message || e).slice(0, 120));
+      const ad = adi();
+      const err = await indir(url, path.join(dir, ad), f, s.url).catch(e => String(e?.message || e).slice(0, 120));
       if (err) { log(`mənbə videosu: ${s.source} — ${err} (${url})`); continue; }
-      const bytes = fs.statSync(path.join(dir, FAYL)).size;
+      const bytes = fs.statSync(path.join(dir, ad)).size;
       log(`mənbə videosu: ${s.source} — ${(bytes / 1e6).toFixed(1)} MB (${url})`);
-      return { file: FAYL, url, sehife: s.url, kredit: s.source, bytes };
+      if (!hamisi) return { file: FAYL, url, sehife: s.url, kredit: s.source, bytes };
+      yig.push({ file: ad, url, sehife: s.url, kredit: s.source, bytes });
+      break;
     }
+    if (hamisi && yig.length >= hamisi) break;
   }
+  if (hamisi) return yig;
   log("mənbə videosu: mənbə səhifələrində götürülə bilən video faylı yoxdur (YouTube/Instagram pəncərəsi və ya video yoxdur)");
   return null;
 }
@@ -204,9 +214,11 @@ const KADR_PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Qısa
 öz videosundandır ({menbe}); üstünə öz başlığımızı, altyazımızı və səsimizi qoyuruq. Aşağıda başlıq, diktorun mətni və videonun {n}
 kadrı var (əvvəlindən sonuna). Videonu media qaydası ilə yoxla:
 ${VQ.KADR_SETIRLER}
+- "uygunsuz": true — yalnız kadrlar başlığın dediyi hadisəni göstərmirsə: başqa hadisə, başqa oyun və ya başlığın əksi (məs. başlıq bir
+  komandanın qələbəsidir, kadrda yalnız rəqibin qolu və sevinci). Hadisənin ümumi görüntüsü uyğundur. Əmin olmayanda false.
 - "sebeb": true olan sahə üçün bir qısa cümlə, {dil}.
 
-Yalnız JSON qaytar: {${VQ.KADR_JSON}, "sebeb": ""}
+Yalnız JSON qaytar: {${VQ.KADR_JSON}, "uygunsuz": false, "sebeb": ""}
 
 Başlıq: {basliq}
 Mətn: {metn}`;
@@ -224,7 +236,11 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
   const r = await kadrSor(kadrPromptOf(x, jpg.length, D), jpg, { env, fetch: f, log });
   if (r.yox) return { kecdi: r.yox };
   const why = VQ.kadrHokmu(r.j);
-  return why ? { dayan: `${why}${clean(r.j.sebeb) ? ` (${clean(r.j.sebeb).slice(0, 160)})` : ""}` } : { ok: true };
+  if (why) return { dayan: `${why}${clean(r.j.sebeb) ? ` (${clean(r.j.sebeb).slice(0, 160)})` : ""}` };
+  // Klip başlığın dediyini göstərmir (sahib, 2026-11-29): başlıq klipə uyğunlaşdırılmır — xəbər seçimi eyni hadisənin başqa klipinə
+  // baxır (sosial-video.cjs xeberSec), tapılmasa video yoxdur. Futbol montajı (x.futbol: bütün qollar, rəqibinki də) bu sualdan keçmir.
+  if (r.j?.uygunsuz === true && !x?.futbol) return { dayan: `klip başlığın dediyini göstərmir${clean(r.j.sebeb) ? ` (${clean(r.j.sebeb).slice(0, 160)})` : ""}`, uygunsuz: true };
+  return { ok: true };
 }
 
 module.exports = { kadrlar, kadrPencere, KADR_SAY, kadrSor, kadrYoxla, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };
