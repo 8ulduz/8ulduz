@@ -233,11 +233,15 @@ Sahib: «Ən son maraqlı hadisəni müəyyən edib ən tez həmin videonu yerl�
 
 Faylı tapılmayan hadisə 30 dəqiqə (`QAYNAR_TEKRAR_DEQ`) yenidən sınanmır (`state.qy`).
 
-**Kalibrləmə.** 22.11–29.11 arxivində 19 824 başlıq, 10 dəqiqəlik addımlarla.
-- 20 dəqiqədə 6 sayt + videolu mənbə: 7,3 gündə 11 hadisə (gündə ~1,5).
-- Beşiktaş (+13 dəq) və Fira Cəlilova (+19 dəq) tutulur.
-- Rəsmi qəbul və görüş xəbərlərini protokol süzgəci atır, istiqamətsiz xəbəri istiqamət süzgəci.
-- Beşiktaş fiksturasında (`tests/fixtures/video-besiktas.json`): ilk xəbər 21:30, siqnal 22:28 (Bakı), 15 mənbə.
+**Kalibrləmə** (`qaynarlar`-ın özü). 22.11–29.11 arxivi, 19 824 başlıq, 10 dəqiqəlik addımlarla, hər hadisə bir dəfə. Tutulan 9 hadisə (gündə ~1,2):
+- «Sabah» – «Barselona»: matçdan əvvəl, oyun və nəticə;
+- Zaqatalada itkin düşən 80 yaşlı kişi;
+- Elmira Şabanovanın dəfni;
+- **Beşiktaş davası** (ilk xəbər 21:30, siqnal 22:29 Bakı);
+- **Fira Cəlilovanın evinə basqın** (siqnal 08:24) və həmin hadisənin ikinci parçası. Canlıda ikincini mövzu qaydası (`state.topics`) kəsir;
+- Rəşad Sadıqov – Vernidub.
+
+Rəsmi görüş və qəbul xəbəri tutulmayıb. Beşiktaş fiksturasında (`tests/fixtures/video-besiktas.json`, alts ilə): siqnal 22:28, 15 mənbə.
 
 **Siqnal olanda** (`sec`, `pick`):
 - bu hadisə üçün videolar arası fasilə (30 dəq), mənbə həddi (4) və gecə pəncərəsi (00:00–08:00) ötürülür;
