@@ -389,6 +389,20 @@ Xəbərdarlıq jurnalda `::warning::` kimi, xülasədə cədvəldə görünür. 
 - FB açarı olmasa da Telegram oxunur. Instagram hesabları üçün açar lazımdır.
 - Ölçü (2026-11-29): kanal səhifəsindəki 6 videodan 2-si birbaşa mp4 verdi (4,7 MB endirildi).
 
+## Klip başlığın dediyini göstərməlidir; futbolda bütün qollar (sahib, 2026-11-29)
+
+Sahib: «qarabağ 5 oyun sonra qələbə qazandı videosunda sumqayıtın qolu göstərilir. Məntiqsizdir axı». Sonra: «tapılmasa, başlıq klipin göstərdiyinə uyğunlaşdırılır … — bunu etmək olmaz! futbolda nəticə haqqında videolarda bütün qollar verilsin». Və: «OLMAZ — tapşırmışam axı yalnız real görüntülər olsun». Hal: iş 46283197337 — 4:2, klip Bizim.Media-nın tək faylı (11,6 s), kadrda «Sumqayıt»ın qolu.
+
+- **Başlıq heç vaxt klipə uyğunlaşdırılmır.**
+- **Ümumi qayda** (`video-menbe.cjs` kadr yoxlaması, `uygunsuz`). Gemini soruşulur: kadrlar başlığın dediyi hadisəni göstərirmi? Cavab «başqa hadisə, başqa oyun, başlığın əksi» olsa, xəbər seçimi (`xeberSec`) eyni hadisənin başqa mənbə səhifələrindəki kliplərə baxır (`menbeVideo({ hamisi })`; yalnız xəbərin özü və hadisə qrupu `alts`). Uyğunu yoxdursa, bu xəbərdən video hazırlanmır. Oxşar, arxiv, bank və başqa matçın görüntüsü heç vaxt əvəz kimi götürülmür.
+- **Futbol nəticəsi** (`video-futbol.cjs`; idman bölməsi, futbol sözləri, mətndə hesab — 4:2 → 6 qol). Hadisənin mənbə səhifələrindən ən çox 5 real klip yığılır. Hər klipi Gemini kiçildilmiş videonun özü kimi görür və iki şeyi deyir:
+  - bu matçdırmı (tablo, titr, formalar; eyni komandanın başqa matçı sayılmır);
+  - hansı qollar görünür (qoldan sonrakı hesab və klipdə saniyə).
+- **Qolların birləşdirilməsi.** Qollar hesabla birləşdirilir: hər qol bir dəfə, təkrar (replay) sayılmır. Tablo oxunmursa, bir klipdə düz n qol olarsa (icmal) klipin öz sırası götürülür.
+- **Montaj.** Bütün qollar varsa xronoloji montaj qurulur: hər qoldan 5 s əvvəl, 2 s sonra. 59 s-ə sığmırsa parçalar 3+1, sonra 2+0,5 s-ə qısalır; qol atılmır. Klip təkrarlanmır, şəkillə uzadılmır; montaj adi yad örtük təmizliyindən və qapılardan keçir.
+- **Bütün qollar yığılmasa video hazırlanmır.** Jurnalda «bütün qollar yığılmadı — 1/6 qol (çatmayan: …)» yazılır. Gündəlik hesabatda «Futbol nəticələri: bütün qollar yığılmadı» bölməsi var (`state.fq`).
+- 0:0 qol tələb etmir: adi qayda. Söndürmək: `FUTBOL_QOLLAR=0`.
+
 ## Tezlik: saatda 3–4 video (sahib, 2026-11-29)
 
 Sahib: «1 saatda 3-4 video getsin» → «saatda instaqram azı 3 çoxu 4 video. facebook 2».
