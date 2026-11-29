@@ -199,7 +199,9 @@ function checkText(text, source, a, policy = () => false, hed = {}) {
   if (mq) return `media qaydası: ${mq}`;
   if (policy({ ...a, summary: text })) return "saytın qaydasından keçmir";
   // Dil qapısı (sahib, 2026-11-29; dil-yoxla.cjs): ən sonda — düzəlişə yalnız qalan hər yoxlamadan keçən mətn qayıdır (dilDovresi).
-  const dq = dilQapi(clean(a?.title), text, source);
+  // hed.dilMenbe: dil qapısının mənbəsi rəqəm yoxlamasının mənbəsindən fərqlidirsə (X videosu: rəqəm öz izahımızda da ola bilər, amma
+  // izah yoxlanan mətnin özüdür — onun sözü «mənbədə var» sayılmamalıdır).
+  const dq = dilQapi(clean(a?.title), text, hed.dilMenbe ?? source);
   if (dq && !dq.kecir) return `dil: ${dq.sebeb}`;
   return "";
 }

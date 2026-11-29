@@ -412,8 +412,10 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   const kenar = D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null;
   const a = { id: c.id, kind: "x", title: xBasliq(c.c), category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` };
   // Dil qapısı (sahib, 2026-11-29): izah X yazıçısındandır — türkcə qalıbsa başlıq da, mətn də Gemini-yə qayıdır (VS.dilDovresi).
-  const d = await VS.dilDovresi(a.title, `${izah} ${elave}`, `${esli} ${izah}`,
-    (b, t) => (kenar?.test(t) ? "qan və ya meyit sözü" : VS.checkText(t, `${esli} ${izah}`, { ...a, title: b }, policy, X_HED) || VS.serhAzdir(t)), { env, fetch: f, log });
+  // Dil qapısının mənbəsi yalnız paylaşımın öz mətnidir (esli): izah bizim yazımızdır (X yazıçısı) — 2026-11-29, iş 46288789629: başlıqdakı
+  // «Melburnaqı» seçimdə tutulmadı, çünki izah «azərbaycanca mənbə» sayılırdı. Rəqəm yoxlamasının mənbəsi əvvəlki kimidir (esli + izah).
+  const d = await VS.dilDovresi(a.title, `${izah} ${elave}`, esli,
+    (b, t) => (kenar?.test(t) ? "qan və ya meyit sözü" : VS.checkText(t, `${esli} ${izah}`, { ...a, title: b }, policy, { ...X_HED, dilMenbe: esli }) || VS.serhAzdir(t)), { env, fetch: f, log });
   if (d.why) return { yox: `əlavə mətn yoxlamadan keçmədi: ${d.why}` };
   return { text: d.text, ...(d.title !== a.title ? { title: d.title } : {}) };
 }
