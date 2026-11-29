@@ -935,7 +935,7 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
     sk = await sekil(got.a, got.page, { env, fetch: f, log, dir, text: sc?.text || got.text }).catch(e => { log(`şəkil: alınmadı — ${String(e?.message || e).slice(0, 160)}`); return { list: [], kredit: "" }; });
     log(sk.list.length ? `video: görüntü — xəbərin ${sk.list.length} şəkli (${sk.kredit})` : "video: görüntü — xəbər kartı (mənbə videosu və şəkli yoxdur)");
   }
-  const x = { ...entry(got.a, sc?.text || got.text, cats), ...(sc?.text ? { ssenari: "gemini" } : {}), ...(sc?.etiket?.length ? { hashtags: sc.etiket } : {}),
+  const x = { ...entry(got.a, sc?.text || got.text, cats), ...(sc?.text ? { ssenari: "gemini" } : {}), ...(sc?.qisa ? { qisa: sc.qisa } : {}), ...(sc?.etiket?.length ? { hashtags: sc.etiket } : {}),
     ...(klip.length ? { klipler: klip.map(k => k.file), goruntu: klip.map(goruntuSetir), goruntuMenbe: VS.kredit(klip) } : {}),
     ...(mv ? { menbeVideo: mv } : {}), ...(real && !xidmetXeberi(got.a) ? { yalnizReal: true } : {}), ...(xidmetXeberi(got.a) ? { xidmet: true } : {}),
     ...(qaynar ? { qaynar: (got.qrup || [got.a.id]).map(id => qaynar.get(id)).find(Boolean) || null } : {}),
@@ -988,7 +988,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   // Oxunuş sınağı (video_qrup.py; sinaq-hesabat.cjs): qrup, qol, səs ölçüsü və şəbəkə nömrələri 21 gün saxlanır (iki həftəlik sınaq + ara).
   const sq = meta.ses_qrup || x.ses_qrup;
   if (sq && res.posted.length) (state.sx ||= {})[x.id] = { t, grup: sq.grup, qol: sq.qol, dil: sq.dil || "", tur: x.tur || "xeber", title: x.title, ids,
-    dur: Number(meta.duration) || 0, orijinal: Boolean(meta.orijinal_ses) };
+    dur: Number(meta.duration) || 0, orijinal: Boolean(meta.orijinal_ses), ...(meta.qisaKlip ? { qisa: true } : {}) };
   if (x.qaynar && res.posted.length) (state.qv ||= {})[x.id] = { t, ilk: x.qaynar.ilk, siqnal: x.qaynar.siqnal, say: x.qaynar.say, title: x.title, nets: res.posted };
   if (x.tur === "hava") { const d = /^\d{4}-\d{2}-\d{2}$/.test(String(x.gun || "")) ? x.gun : bakuClock(now).day; (state.hava ||= {})[d] = state.hava[d] || t; return res; }
   // Maraqlı video: gündəlik həddə və fasiləyə sayılır (seçimdə yazılıb), xəbər mövzularının siyahısına düşmür.

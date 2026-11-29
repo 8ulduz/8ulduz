@@ -370,7 +370,7 @@ test("youtube: title, description and tags always fit YouTube's limits and carry
     "«8 ulduz», «səkkiz ulduz», «səkkizulduz» axtarışı da tapsın");
   assert.ok(r.snippet.description.includes("8ulduz.az — 8 Ulduz (Səkkiz Ulduz) xəbər saytı: "), "təsvirdə bütün yazılışlar");
   // Abunə çağırışı (sahib, 2026-11-25): keçid sətrindən sonra, növün vədi ilə; kanal keçidi abunə pəncərəsi ilə açılır.
-  assert.ok(r.snippet.description.includes("\n\nƏn vacib xəbərlər hər gün — abunə olun: https://www.youtube.com/@8ULDUZ?sub_confirmation=1\n\n"), r.snippet.description);
+  assert.ok(r.snippet.description.includes("\n\nDünyanın 8 tərəfindən xəbərlər — abunə olun: https://www.youtube.com/@8ULDUZ?sub_confirmation=1\n\n"), r.snippet.description);
   assert.ok(Y.descriptionOf({ id: "hava-2026-11-25", kind: "hava", title: "Hava" }).includes("Hava proqnozu hər gün — abunə olun: "));
   assert.deepEqual(Y.VED, Object.fromEntries(Object.entries(require("../.github/scripts/video-xeber.cjs").ABUNE).map(([k, v]) => [k, v.ved])), "vəd videodakı ilə eynidir");
   // Keçid yalnız saytın özünə: video modulunun verdiyi başqa sayt ünvanı işlədilmir.

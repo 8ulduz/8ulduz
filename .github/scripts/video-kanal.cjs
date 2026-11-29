@@ -323,12 +323,13 @@ Qaydalar:
 - Rəqəmi mənbədəki kimi yaz; mənbədə olmayan rəqəm yazma. Adları inisialsız yaz.
 ${VQ.GOSTERIS}
 - basliq: 30–100 simvol, hadisəni deyən sadə cümlə; sonda nöqtə olmasın, «video» sözü olmasın.
+- qisa: ekranda iri hərflə yazılan qısa başlıq, 20–40 simvol, tam sözlərlə, «…» və sonda nöqtə yoxdur.
 - etiket: 3 mövzu etiketi ({etiket_dili}, «#»-siz, boşluqsuz).
 - "uygun": false — paylaşım reklam, müsabiqə, abunə çağırışı, rəsmi görüş, qəbul, təbrik, başsağlığı, siyasi bəyanatdırsa; mətndə üç
   cümləyə yetən aydın fakt yoxdursa; videoda ölüm anı, qan, meyit, ağır yaralı və ya işgəncə varsa (müharibə xəbəri özü qadağan deyil); videoda
   çılpaqlıq və ya cinsi səhnə varsa; mətn yalnız oyunun hesabıdırsa.
 
-Yalnız JSON qaytar: {"uygun": true, "basliq": "...", "text": "...", "etiket": ["...", "...", "..."]}
+Yalnız JSON qaytar: {"uygun": true, "basliq": "...", "qisa": "...", "text": "...", "etiket": ["...", "...", "..."]}
 
 Paylaşım ({menbe}, {platforma}): {metn}`;
 function promptOf(c, D = dil()) {
@@ -353,8 +354,8 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
     : kenar?.test(text) ? "qan və ya meyit sözü" : cixarilir(`${title}. ${text}`, D) ? "heyvan, təbiət və ya kosmos mövzusu"
     : VS.checkText(text, `${c.metn}\n${c.esli}`, a, policy, HED) || VS.serhAzdir(text);
   if (why) return { yox: `mətn yoxlamadan keçmədi: ${why}` };
-  const etiket = VS.hashtags(j.etiket);
-  return { title, text, ...(etiket.length && !policy({ ...a, summary: etiket.join(" ") }) ? { etiket } : {}) };
+  const etiket = VS.hashtags(j.etiket), qisa = VS.qisaBasliq(j.qisa);
+  return { title, text, ...(etiket.length && !policy({ ...a, summary: etiket.join(" ") }) ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}) };
 }
 
 // Saytdakı xəbər: eyni saytın son 24 saatdakı xəbəri, başlığı paylaşımın birinci sətri ilə eynidir (və ya onun başlanğıcıdır) — keçid
@@ -387,7 +388,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
       const ist = istiqamet(`${s.title} ${s.text}`), xb = xeberTap(articles, c, now);
       const x = { id: c.id, tur: "kanal", kind: "kanal", platforma: p, title: s.title, summary: "", text: s.text, category: "", source: c.m.ad, sourceUrl: c.link,
         sayt: c.m.sayt, publishedAt: new Date(c.at).toISOString(), alts: [], esli: { metn: c.metn.slice(0, 600), hesab: c.m.kanal || c.m.hesab }, ssenari: "gemini",
-        baxis: c.baxis, ...(ist ? { istiqamet: ist.ad } : {}), ...(s.etiket ? { hashtags: s.etiket } : {}), ...(c.muellif ? { muellif: c.muellif } : {}),
+        baxis: c.baxis, ...(ist ? { istiqamet: ist.ad } : {}), ...(s.etiket ? { hashtags: s.etiket } : {}), ...(s.qisa ? { qisa: s.qisa } : {}), ...(c.muellif ? { muellif: c.muellif } : {}),
         ...(xb ? { link: S.shareUrl(xb), xeber: xb.id } : {}), klip_boyu: KLIP_BOYU,
         menbeVideo: { file: M.FAYL, url: c.video, sehife: c.link, kredit: kredit(c.m.ad, p, c.muellif) } };
       // Kadr yoxlaması seçimin içində (2026-11-27, iş 45960946624: ayrıca addım Baku.es-in Reels-ini rədd etdi, iş qırmızı oldu, 30 dəqiqəlik
