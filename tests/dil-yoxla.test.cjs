@@ -70,7 +70,7 @@ test("dil qapısı: classes — hard ones stop one word, soft ones allow two, na
   const ad = DY.yaziYoxla(T + "Hadisəni Kvarçelidze və Mtskhetiani açıqlayıb.");
   assert.equal(ad.kecir, true);
   assert.deepEqual(sinifler(ad), ["ad"]);
-  assert.equal(DY.yaziYoxla(T + "Hadisəni Kvarçelidze açıqlayıb.", { menbe: "Kvarchelidze said" }).subheli.length, 0);
+  assert.equal(DY.yaziYoxla(T + "Hadisəni Kvarçelidze açıqlayıb.", { menbe: "Police chief Kvarchelidze said" }).subheli.length, 0);
   // Xarici yazılışlı ad: saxlamır, amma mətn Gemini-yə bir dəfə qaytarılır (duzelt).
   const x = DY.yaziYoxla(T + "Mahnını Whitehouse ifa edib.");
   assert.equal(x.kecir, true);
@@ -84,6 +84,17 @@ test("dil qapısı: classes — hard ones stop one word, soft ones allow two, na
   // «ə» payı: türkcə və nöqtəsiz mətn bütöv saxlanır.
   const tr = DY.yaziYoxla("Üsküdar sahilinde lodosun etkisiyle denizde yükselen dalgaları gören üç genç, hatıra fotoğrafı çekilmek için kıyıda poz verdi. Bu sırada metrelerce yükselen bir dalga aniden kıyıya vurdu ve gençler sular altında kaldı.");
   assert.ok(sinifler(tr).includes("dil") && sinifler(tr).includes("turk"));
+  // Ad türk xəbərlərinin söz siyahısına görə türkcə sayılmır («Muhtar», «Özel»), qısa söz uzun adı tutmur («abd» — «Abdullazadə»),
+  // ingilis sözü nöqtəsiz yazılış deyil («Investment»). turk.txt-yə dəqiq uyğunluq adda da saxlayır («Gürcistan»).
+  assert.equal(DY.yaziYoxla(T + "Bunu Özgür Özel, Muhtar Abdullazadənin vəkili və Pasha Investment şirkəti bildirib.").kecir, true);
+  assert.deepEqual(sinifler(DY.yaziYoxla(T + "Oyun Gürcistan paytaxtında keçirilib.")), ["turk"]);
+  // Yumşaq sinif kökə görə sayılır; azərbaycanca mənbənin öz sözü naməlum deyil, türkcə mənbənin sözü isə güzəşt almır.
+  const dord = T + "Zumbalaq, zumbalağı, zumbalaqdan və zumbalaqlar barədə danışılıb.";
+  assert.equal(DY.yaziYoxla(dord).kecir, true, "bir kökün dörd forması bir naməlum sözdür");
+  const azMenbe = "Bakının mərkəzindəki restoranda kəpşəndir, bırtıldaq və zumbalaq bişirilir. Restoranın sahibi deyir ki, xəmiri hər səhər əl ilə yoğururlar, içliyi isə təzə göyərtidən hazırlayırlar. Görüntülər sosial şəbəkələrdə geniş yayılıb və maraqla qarşılanıb.";
+  assert.equal(DY.yaziYoxla(T + "Orada zumbalaq, bırtıldaq və kəpşəndir satılır.", { menbe: azMenbe }).subheli.length, 0);
+  const trMenbe = "Kazada iki kişi yaralandı. Olay yerine sağlık ve polis ekipleri sevk edildi. Kazada hafif yaralanan iki sürücü hastaneye kaldırıldı. Polis ekipleri kazayla ilgili inceleme başlattı.";
+  assert.deepEqual(sinifler(DY.yaziYoxla(T + "Kazada iki nəfər yaralanıb.", { menbe: trMenbe })), ["turk"], "türk mənbəsinin cümlə başındakı sözü ad deyil");
   // Hərfi tərcümə (kalka.txt): saxlamır, düzəlişə gedir.
   const k = DY.yaziYoxla(T + "Yaralı xəstəxanaya qaldırılıb.");
   assert.equal(k.kecir, true);
@@ -114,7 +125,7 @@ test("dil qapısı: closed — an unreadable dictionary means «not checked» is
 });
 
 test("dil qapısı: every text path asks it, and a refused text goes back to Gemini with the words — fixed → passes, not fixed → no video", async () => {
-  const S = "Çatalcada dere taştı. Araçlar su altında kaldı. 11 kişi kurtarıldı. Çatalca, İstanbul.";
+  const S = "İstanbul'un Çatalca ilçesinde dere taştı. Araçlar su altında kaldı. 11 kişi kurtarıldı. Olay Çatalca ilçesinde yaşandı.";
   const pis = "İstanbulun Çatalca rayonunda güclü yağış səbəbindən dere daşıb və küçələr su altında qalıb. Taşkın nəticəsində park edilmiş avtomobillər suya qərq olub. "
     + "Əraziyə xilasetmə qrupları cəlb edilib və sakinlərə kömək göstərilir. Hadisə yerinə gələn qurumlar təhlükəsizlik tədbirləri görüblər. Sel sularının vurduğu ziyanın aradan qaldırılması üçün işlər aparılır.";
   const yaxsi = pis.replace("dere", "dərə").replace("Taşkın", "Daşqın");
@@ -136,7 +147,7 @@ test("dil qapısı: every text path asks it, and a refused text goes back to Gem
   assert.deepEqual([r.why, r.text, r.duzeldi], ["", yaxsi, true]);
   assert.match(g.sorgular[0], /«dere»: türkcə söz \(ola bilsin: dere → dərə\)/, "Gemini-yə konkret sözlər gedir");
   assert.match(g.sorgular[0], /«Taşkın»: türkcə söz \(ola bilsin: taşkın → daşqın\)/);
-  assert.ok(jurnal.some(x => /^video: dil qapısı — şübhəli: «dere»/.test(x)) && jurnal.includes("video: dil düzəlişi 1 — keçdi") && jurnal.some(x => /^video: dil qapısı — keçdi \(düzəlişlə\), \d+ söz/.test(x)));
+  assert.ok(jurnal.some(x => /^video: dil qapısı — şübhəli: .*«dere» — türkcə söz/.test(x)) && jurnal.includes("video: dil düzəlişi 1 — keçdi") && jurnal.some(x => /^video: dil qapısı — keçdi \(düzəlişlə\), \d+ söz/.test(x)));
   // 2) Gemini düzəltmir: DIL_CEHD cəhd, sonra video yoxdur.
   g = gemini([{ title: a.title, text: pis.replace("dere", "dərə") }, { title: a.title, text: pis.replace("dere", "dərə") + " " }]); jurnal = [];
   r = await VS.dilDovresi(a.title, pis, S, yoxla, { env, fetch: g.f, log: x => jurnal.push(x) });

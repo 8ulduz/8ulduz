@@ -203,7 +203,11 @@ const yol = (L, w) => adYol(L, w);
 // Nöqtəsiz və ya türk yazılışı: e i o u s c g (və böyük I-dan gələn ı) yerinə ə ı ö ü ş ç ğ (i) qoyanda lüğətdəki söz alınırmı.
 // Yalnız bu istiqamətdə: «furşet» «fürsət» sayılmır (ş → s yoxdur). Qaytarır: düzgün yazılış və ya "".
 const NOQTE = { e: "ə", i: "ı", o: "ö", u: "ü", s: "ş", c: "ç", g: "ğ", ı: "i" };
-function noqteli(L, w, yalnizArxiv = false) {
+const OXSAR_SAY = 30, NOQTE_AD_SAY = 200;
+function noqteli(L, w, addir = false) {
+  // Namizəd: kök lüğətindən düzələn söz və ya arxivdə tez-tez keçən söz. Adda (qısa söz) yalnız arxivdə çox keçən ad («istanbul»):
+  // «Karcı» soyadı «karçı» sözü, «Investment» «investment» adının səhvi deyil.
+  const uygun = n => (addir ? (L.korpusSay.get(n) || 0) >= NOQTE_AD_SAY : (L.korpusSay.get(n) || 0) >= OXSAR_SAY || /\((?:ad|fel)\)$/.test((yol(L, n) || [""])[0]));
   const yer = [];
   for (let i = 0; i < w.length; i++) if (NOQTE[w[i]]) yer.push(i);
   if (!yer.length || yer.length > 12) return "";
@@ -211,7 +215,7 @@ function noqteli(L, w, yalnizArxiv = false) {
   for (let m = 1; m < 1 << yer.length; m++) {
     for (let b = 0; b < yer.length; b++) h[yer[b]] = m >> b & 1 ? NOQTE[w[yer[b]]] : w[yer[b]];
     const n = h.join("");
-    if (L.korpus.has(n) || (!yalnizArxiv && duzelir(L, n, "ad"))) return n;
+    if (uygun(n)) return n;
   }
   return "";
 }
@@ -227,10 +231,13 @@ function taniyir(L, w) {
 }
 
 // Türkcə söz: turk.txt (sözün özü və ya şəkilçili forması) — [türk sözü, qarşılıq]; tr.txt — [söz, ""].
-function turkdur(L, w, tanindi) {
+// Şəkilçili forma yalnız ən azı 4 hərfli sözdən və ən çox 7 hərfli şəkilçi ilə tutulur («abd» sözü «Abdullazadə»ni tutmasın).
+// addir — cümlə ortasında böyük hərflə yazılmış söz (ad): yalnız turk.txt-yə dəqiq uyğunluq sayılır («Gürcistan»); «Muhtar», «Özel»,
+// «Köprübaşı» kimi adlar türk xəbərlərinin söz siyahısına (tr.txt) görə türkcə sayılmır.
+function turkdur(L, w, tanindi, addir = false) {
   if (L.turk.has(w)) return [w, L.turk.get(w)];
-  if (tanindi) return null;
-  for (let n = w.length - 1; n >= 3; n--) { const k = w.slice(0, n); if (L.turk.has(k) && L.turk.get(k)) return [k, L.turk.get(k)]; }
+  if (tanindi || addir) return null;
+  for (let n = w.length - 1; n >= Math.max(4, w.length - 7); n--) { const k = w.slice(0, n); if (L.turk.has(k) && L.turk.get(k)) return [k, L.turk.get(k)]; }
   return L.tr.has(w) ? [w, ""] : null;
 }
 
@@ -238,7 +245,6 @@ function turkdur(L, w, tanindi) {
 // yalnız tez-tez işlənən sözə görə: kök lüğətindən düzələn və ya arxivdə ən azı OXSAR_SAY dəfə keçən. Nadir ad («Salahov») yazı
 // səhvinin «düzgün» forması sayılmır: «Malahov» ad kimi qalır.
 const ELIFBA = "abcçdeəfgğhxıijkqlmnoöprsştuüvyz";
-const OXSAR_SAY = 30;
 function oxsar(L, w) {
   if (w.length < 7) return "";
   const tez = n => (L.korpusSay.get(n) || 0) >= OXSAR_SAY || /\((?:ad|fel)\)$/.test((yol(L, n) || [""])[0]);
@@ -262,9 +268,30 @@ const KIRIL = { а: "a", б: "b", в: "v", г: "q", д: "d", е: "e", ё: "yo", 
   р: "r", с: "s", т: "t", у: "u", ф: "f", х: "x", ц: "ts", ч: "ç", ш: "ş", щ: "ş", ъ: "", ы: "ı", ь: "", э: "e", ю: "yu", я: "ya", і: "i", ї: "i", є: "e", ґ: "q" };
 const skelet = s => sade(lowerAz(s).replace(/[а-яёіїєґ]/g, c => KIRIL[c] ?? c).replace(/ch/g, "ç").replace(/sh/g, "ş").replace(/kh/g, "x").replace(/zh/g, "j")).replace(/[qg]/g, "k").replace(/x/g, "h").replace(/w/g, "v")
   .replace(/y/g, "i").replace(/c/g, "k").replace(/ph/g, "f").replace(/(.)\1/g, "$1").replace(/[^a-z]/g, "");
+// Mənbədəki adlar: cümlə ORTASINDA böyük hərflə yazılmış sözlər. Cümlə başındakı böyük hərf ad demək deyil (türk mənbəsində
+// «Kazada iki kişi…» — «kazada» adi sözdür); mənbədə kiçik hərflə də keçən söz ad sayılmır.
 function menbeAdlari(menbe) {
+  const boyuk = new Set(), kicik = new Set();
+  for (const cumle of String(menbe || "").split(/(?<=[.!?…:;])\s+|\n+/)) {
+    let i = 0;
+    for (const m of cumle.matchAll(/[\p{L}][\p{L}'’-]*/gu)) {
+      const sk = skelet(m[0]), ilk = i++ === 0;
+      if (sk.length < 3) continue;
+      if (!/^\p{Lu}/u.test(m[0])) kicik.add(sk);
+      else if (!ilk) boyuk.add(sk);
+    }
+  }
+  for (const sk of kicik) boyuk.delete(sk);
+  return boyuk;
+}
+// Mənbə Azərbaycan dilindədirsə onun sözləri (kiçik hərflə; «~» + ilk 5 hərf — şəkilçi fərqi üçün), deyilsə null.
+function azMenbe(menbe) {
+  const t = lowerAz(String(menbe || ""));
+  let herf = 0, schwa = 0;
+  for (const c of t) { if (/\p{L}/u.test(c)) { herf++; if (c === "ə") schwa++; } }
+  if (herf < 200 || schwa / herf < 0.04) return null;
   const set = new Set();
-  for (const m of String(menbe || "").matchAll(/[\p{L}][\p{L}'’-]*/gu)) { const s = skelet(m[0]); if (s.length >= 3) set.add(s); }
+  for (const m of t.matchAll(/[\p{L}][\p{L}'’-]*/gu)) { set.add(m[0]); if (m[0].length >= 5) set.add("~" + m[0].slice(0, 5)); }
   return set;
 }
 function menbedeVar(adlar, soz) {
@@ -285,6 +312,10 @@ function menbedeVar(adlar, soz) {
 function sozleriYoxla(text, opt = {}) {
   const L = opt.lugat || lugat(opt.dil || "az", opt);
   const adlar = menbeAdlari(opt.menbe);
+  // Mənbə Azərbaycan dilindədirsə (Azərbaycan saytının xəbəri, kanalın paylaşımı — «ə» payı ilə tanınır) orada olan söz naməlum
+  // sayılmır: «qutab», yerli termin, yeni söz. Mənbə türkcə və ya başqa dildədirsə bu güzəşt yoxdur.
+  const menbeSoz = azMenbe(opt.menbe);
+  const menbedeSoz = lw => menbeSoz && (menbeSoz.has(lw) || (lw.length >= 5 && menbeSoz.has("~" + lw.slice(0, 5))));
   const subheli = [], gorulen = new Set(), say = { soz: 0, herf: 0, schwa: 0 };
   const elave = (soz, nov, teklif, cumle) => {
     const k = `${nov}|${lowerAz(soz)}`;
@@ -333,16 +364,18 @@ function sozleriYoxla(text, opt = {}) {
       if (lw.length < 2) continue;
       if (L.oxunus.has(w) || L.qisaltma.has(w)) continue;                                // oxunuş lüğətindəki xarici ad (Google, Reuters)
       const tanindi = taniyir(L, lw);
-      const tr = turkdur(L, lw, tanindi);
+      const boyukdur = /^\p{Lu}/u.test(w), menbede = boyukdur && menbedeVar(adlar, w);
+      const addir = boyukdur && (!ilk || opt.son || menbede);                            // cümlə ortasında böyük hərf və ya mənbədəki ad
+      const tr = turkdur(L, lw, tanindi, addir);
       if (tr) { elave(w, "turk", tr[1] ? `${tr[0]} → ${tr[1]}` : "", cumle); continue; }
       if (tanindi) continue;
-      const boyukdur = /^\p{Lu}/u.test(w), addir = boyukdur && (!ilk || opt.son);        // cümlə ortasında böyük hərf — ad
-      if (boyukdur && menbedeVar(adlar, w)) { if (XARICI.test(w)) elave(w, "xarici", "", cumle); continue; }   // mənbədəki ad
+      if (menbede) { if (XARICI.test(w)) elave(w, "xarici", "", cumle); continue; }      // mənbədəki ad
       // Nöqtəsiz yazılış. Qısa adda yalnız arxivdəki məlum ada görə («Istanbul» → «İstanbul»): «Karcı» soyadı «karçı» sözü deyil.
       // Uzun söz lüğətdən də düzələ bilər («Prokurorlugunun» → «Prokurorluğunun»).
       const nq = noqteli(L, lw, addir && lw.length < 9);
       if (nq) { elave(w, "herf", boyukdur ? nq[0].replace("i", "İ").toUpperCase() + nq.slice(1) : nq, cumle); continue; }
       if (addir) { elave(w, XARICI.test(w) ? "xarici" : "ad", "", cumle); continue; }
+      if (menbedeSoz(lw)) continue;                                                      // azərbaycanca mənbənin öz sözü
       const ox = oxsar(L, lw);
       if (ox) { elave(w, "yazi", ox, cumle); continue; }
       elave(w, "namelum", "", cumle);
@@ -352,12 +385,16 @@ function sozleriYoxla(text, opt = {}) {
 }
 
 // Hökm: sərt sinifdən söz varsa və ya yumşaq sinifdən (yazi, namelum) YUMSAQ_MAX-dan çoxdursa keçmir. «ad» və «xarici» yalnız qeyddir.
-// «ə» Azərbaycan mətnində hərflərin ~9%-idir (xəbər arxivi); türkcədə və nöqtəsiz yazıda yoxdur — pay 3%-dən azdırsa «dil».
+// «ə» Azərbaycan mətnində hərflərin ~9%-idir (xəbər arxivi); türkcədə və nöqtəsiz yazıda yoxdur — pay SCHWA_MIN-dən azdırsa «dil».
+// Ölçü: 7 günün türkcə və nöqtəsiz videoları 0,6–1,7%; Azərbaycan saytlarının ad və rəqəmlə dolu xəbərləri 2,1%-dən aşağı düşmür.
+const SCHWA_MIN = 0.02;
 function hokm(subheli, say, opt = {}) {
   const hamisi = [...subheli];
-  if (say.herf >= 120 && say.schwa / say.herf < 0.03) hamisi.unshift({ soz: `ə ${(100 * say.schwa / say.herf).toFixed(1)}%`, nov: "dil", cumle: "" });
+  if (say.herf >= 120 && say.schwa / say.herf < SCHWA_MIN) hamisi.unshift({ soz: `ə ${(100 * say.schwa / say.herf).toFixed(1)}%`, nov: "dil", cumle: "" });
   const sert = hamisi.filter(x => SERT.has(x.nov)), yumsaq = hamisi.filter(x => YUMSAQ.has(x.nov));
-  const kecir = !sert.length && yumsaq.length <= (opt.yumsaqMax ?? YUMSAQ_MAX);
+  // Yumşaq siniflər kökə görə sayılır (ilk 4 hərf): «qutab», «qutabı», «qutabın» bir naməlum sözdür.
+  const kokSay = new Set(yumsaq.map(x => lowerAz(x.soz).slice(0, 4))).size;
+  const kecir = !sert.length && kokSay <= (opt.yumsaqMax ?? YUMSAQ_MAX);
   return { subheli: hamisi, soz: say.soz, kecir, sebeb: kecir ? "" : izah({ subheli: sert.length ? sert : yumsaq }),
     // Gemini-yə bir dəfə qaytarmağa dəyərmi: keçsə də yazı səhvinə oxşayan, naməlum və ya xarici yazılışlı söz var.
     duzelt: !kecir || yumsaq.length > 0 || hamisi.some(x => x.nov === "xarici" || x.nov === "kalka") };

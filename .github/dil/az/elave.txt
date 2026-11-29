@@ -30,3 +30,23 @@ open
 meteo
 pixabay
 pexels
+
+# Şablon və paylaşım mətnlərindən
+altyazı
+avtoyarış
+şok
+ildönümü
+
+# Azərbaycan saytlarının öz xəbərlərində yalan həyəcan verənlər
+husi
+
+# Milli mətbəx və məişət sözləri (lüğətdə yoxdursa)
+qutab
+düşbərə
+ləvəngi
+dovğa
+piti
+şəkərbura
+paxlava
+qoğal
+səməni

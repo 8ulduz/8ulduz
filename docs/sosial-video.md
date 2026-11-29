@@ -811,6 +811,7 @@ Son 7 günün paylaşılmış bütün videolarının başlığı və mətni iş 
 - Qapı həmin 179 videodan **21-ni saxlayır**: 19-da türkcə söz, nöqtəsiz yazı və ya hərf səhvi var (17-si müstəqil oxunun 21 videosundandır, ikisini — «ticari», «bin» — müstəqil oxu görməmişdi), ikisində açılışı bilinməyən qısaltma («CGT», «FO», «ADÉLA»).
 - Müstəqil oxunun 21 ağır videosundan qapının saxlamadığı 4-ü: «Eskişehir» (Azərbaycan saytları da belə yazır), «evcilləşdirilməsi» və «xaric» (orfoqrafiya lüğətində var), «çəkici» («evakuator» mənasında — söz düzgündür, məna türkcədəndir).
 - Yalan həyəcan: saxlanan 21 videonun heç birində düzgün mətn səhv sayılmayıb. Sabit nümunələrdə (`tests/fixtures/dil-qapi.json`) həmin həftənin 45 düzgün videosu və 4 çətin, amma düzgün yazılış keçir.
+- Yalan həyəcanın ikinci ölçüsü — Azərbaycan saytlarının öz mətnləri (arxivin son 24 saatı, 899 xəbər xülasəsi, 30 739 söz; lüğət eyni arxivdən qurulduğu üçün tam müstəqil deyil): dil sinifləri (türkcə söz, nöqtəsiz yazı) 3 mətni saxlayır (0,3%) — «olay», «Yenıcag» (saytın öz yazı səhvləri), «ini»; açılışı lüğətdə olmayan qısaltma 61 mətndə var (6,8%: WB, EIA, KASKO, SUV, USAID…) — belə mətn Gemini-yə «açılışı ilə yaz» tapşırığı ilə qayıdır, həftəlik hesabat isə qısaltmanı oxunuş lüğətinə namizəd göstərir.
 - «COP 31» videosu bu 7 günün jurnalında tapılmadı. Səbəbi tapıldı: səs qatı qısaltmanı yalnız böyük hərflə tanıyırdı — «COP31» «kop otuz bir», «Cop31» və «cop31» isə «cop otuz bir» oxunurdu. İndi hər yazılış «kop otuz bir»dir.
 
 ### Yazı qapısı: `.github/scripts/dil-yoxla.cjs`
@@ -821,15 +822,16 @@ Deterministikdir: model, şəbəkə və açar yoxdur (179 video 3 saniyəyə yox
 |---|---|---|
 | `turk` | `turk.txt`-dəki söz («taşkın → daşqın») və ya türk xəbərlərində işlənən, Azərbaycan lüğətində olmayan söz (`tr.txt`). Lüğət onu təsadüfən tanısa da («için» = «iç» + «in») keçmir | bir söz də olsa saxlayır |
 | `herf` | e i o u s c g yerinə ə ı ö ü ş ç ğ qoyanda lüğətdəki söz alınır («muddetde» → «müddətdə», «Istanbul» → «İstanbul») | saxlayır |
-| `dil` | mətndə «ə» hərfinin payı 3%-dən azdır (Azərbaycan mətnində ~9%) | saxlayır |
+| `dil` | mətndə «ə» hərfinin payı 2%-dən azdır (Azərbaycan mətnində ~9%; türkcə və nöqtəsiz videolarda 0,6–1,7% idi) | saxlayır |
 | `qisaltma` | diktor mətnində oxunuşu oxunuş lüğətində olmayan böyük hərfli qısaltma; böyük hərflə yazılmış qısa adi söz («ADI») | saxlayır |
 | `yazilis` | oxunuşu bilinməyən hərf-rəqəm yazılışı | saxlayır |
 | `yazi` | bir hərf dəyişəndə tez-tez işlənən söz alınır («stadondan» → «stadiondan») | ən çox 2 söz qala bilər (`namelum` ilə birlikdə) |
-| `namelum` | lüğətdə yoxdur, yuxarıdakıların heç biri deyil | ən çox 2 söz |
+| `namelum` | lüğətdə yoxdur, yuxarıdakıların heç biri deyil | ən çox 2 söz (kökə görə sayılır: «qutab», «qutabı», «qutabın» — bir söz) |
 | `ad` | cümlə ortasında böyük hərflə yazılmış, lüğətdə və mənbə mətnində olmayan ad | saxlamır, qeyd olunur |
 | `xarici` | xarici yazılışlı ad («Beach Boys») | saxlamır, Gemini-yə qayıdır |
 | `kalka` | `kalka.txt`-dəki hərfi tərcümə ifadəsi | saxlamır, Gemini-yə qayıdır |
 
+- **Azərbaycanca mənbənin sözü.** Mənbə Azərbaycan dilindədirsə (Azərbaycan saytının xəbəri, kanalın paylaşımı; «ə» payı ilə tanınır) orada olan söz naməlum sayılmır. Türkcə mənbədə bu güzəşt yoxdur.
 - **Xüsusi ad.** Mənbə mətnində olan ad şübhəli sayılmır (yazılış fərqi ilə: «Çatalca'da» ~ «Çatalcada», kiril ~ latın, «Kvarchelidze» ~ «Kvarçelidze»). Arxivdə 3 saytda keçən ad da tanınır («Tramp», «İstanbul»).
 - **Başlıq** ekranda yazılır, oxunmur: yazısı yoxlanır, qısaltmanın oxunuşu yox («AZADLIĞA BURAXILDI» keçir).
 - **Harada işləyir.** Mətn yazan hər yolda (`video-ssenari.cjs` `checkText` — xəbər, dünya, X, kanal, hesab, maraqlı videosu) və hazır videoda («Videonu yoxla» addımı: `dil-yoxla.cjs video` — başlıq, mətn, oxunan hissələr). Hava videosu şablondur, onu yalnız son qapı yoxlayır.
