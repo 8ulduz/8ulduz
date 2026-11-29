@@ -247,6 +247,7 @@ final class AppModel {
         started = true
         let feed = client, lang = language
         let cache = await Task.detached(priority: .userInitiated) { await StartCache.read(feed, language: lang) }.value
+        LaunchMetrics.shared.mark("kes")
         if let cachedRules = cache.policy { policy = cachedRules }
         purgeRemoved()
         if let cachedOg = cache.og { og = cachedOg.images }
@@ -390,7 +391,10 @@ final class AppModel {
             newsStamp = stamp
             newsCheckedAt = Date()
             await loadOgIfDue()
-            if loaded.stamp == feedUpdatedAt && !isPartial && !rawNews.isEmpty && !articles.isEmpty { return }
+            if loaded.stamp == feedUpdatedAt && !isPartial && !rawNews.isEmpty && !articles.isEmpty {
+                if loaded.origin != .cache { LaunchMetrics.shared.mark("teze") }
+                return
+            }
             let inFull = NewsPipeline.knownLinks(loaded.feed)
             let now = Date()
             overlay = overlay.filter { !inFull.contains($0.article.sourceUrl) && now.timeIntervalSince($0.at) < Self.overlayKeep }
@@ -398,6 +402,7 @@ final class AppModel {
             isPartial = false
             feedUpdatedAt = loaded.stamp
             await publish()
+            if loaded.origin != .cache { LaunchMetrics.shared.mark("teze") }
         } catch {
             if Task.isCancelled { return }
             loadFailed = true
@@ -547,6 +552,7 @@ final class AppModel {
 
     private func show(_ list: [Article], _ content: HomeContent) {
         articles = list
+        if !list.isEmpty { LaunchMetrics.shared.mark("ilk") }
         home = content
         pendingArticles = nil
         pendingHome = nil
@@ -583,8 +589,11 @@ final class AppModel {
 
     // MARK: - Süzgəc və axtarış
 
-    func article(id: String) -> Article? {
+    /// `url`: vidcet və bildirişin mənbə keçidi. Ən yeni xəbər çox vaxt başqa mənbələrin eyni xəbəri ilə bir karta birləşir —
+    /// kartın id-si başqa xəbərindir, bu keçid isə kartın mənbələr siyahısındadır. Əvvəl tapılmırdı və mənbə saytı açılırdı.
+    func article(id: String, url: String = "") -> Article? {
         if let hit = articles.first(where: { $0.id == id }) ?? saved.first(where: { $0.id == id }) { return hit }
+        if !url.isEmpty, let hit = articles.first(where: { $0.sourceUrl == url || $0.alts.contains { $0.sourceUrl == url } }) { return hit }
         for rows in archives.values {
             if let hit = rows.first(where: { $0.id == id }) { return hit }
         }
