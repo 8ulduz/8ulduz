@@ -28,9 +28,18 @@ export default {
   },
 };
 
+// Vaxt hədləri (2026-11-29, sahib: «gözqırpımı»): əvvəl heç biri yox idi — cavab verməyən mənbə, GitHub və ya Azure səsi və
+// sayt düyməsini asılı saxlayırdı. SRC_MS gövdəyə də aiddir (HTML 1,5 MB-dək); READY_MS və AZURE_MS yalnız başlıqlara: səs axınla
+// gəlir, uzun xəbərin axını kəsilməsin. Saytın mətn sorğusu 7 s gözləyir (assets/dinle.js).
+export const SRC_MS = 6000, READY_MS = 4000, AZURE_MS = 6000;
+export function headersWithin(url, opts, ms, fetchFn = fetch) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(new DOMException("vaxt həddi", "TimeoutError")), ms);
+  return fetchFn(url, { ...opts, signal: c.signal }).finally(() => clearTimeout(t));
+}
+
 async function sourceText(src, lang = "az") {
   try {
-    const r = await fetch(src.href, { headers: { "User-Agent": UA, "Accept": "text/html" }, redirect: "follow" });
+    const r = await fetch(src.href, { headers: { "User-Agent": UA, "Accept": "text/html" }, redirect: "follow", signal: AbortSignal.timeout(SRC_MS) });
     if (r.ok && /html/.test(r.headers.get("content-type") || "")) return cut(extract(decode(await r.arrayBuffer(), r.headers.get("content-type") || "").slice(0, 1_500_000), lang));
   } catch {}
   return "";
@@ -71,7 +80,20 @@ async function textJson(ctx, src, cors, lang = "az", title = "") {
 }
 const dropTitle = (text, title) => { const t = title.replace(/[.!?…\s]+$/, ""); return t && text.startsWith(t) ? text.slice(t.length).replace(/^[\s.!?…:]+/, "") : text; };
 
-const shortIds = () => fetch(`${READY}index.json?m=${Math.floor(Date.now() / 6e4)}`, { cf: { cacheTtl: 60 } }).then(r => r.ok ? r.json() : {}).then(j => new Set(j.q || [])).catch(() => new Set());
+// Hazır səslərin siyahısı (8ulduz/ses index.json, ses.py yazır: «ids» — faylı olan xəbərlər, «q» — mətnsiz yazılmışlar). Dəqiqədə bir
+// dəfə gətirilir və bir dəfə açılır (isolate yaddaşı): ~70 KB JSON-u hər sorğuda açmaq pulsuz planın 10 ms CPU həddini yeyirdi.
+// Alınmasa null (yadda qalmır, növbəti sorğu yenidən soruşur): onda hazır fayl əvvəlki kimi birbaşa yoxlanır.
+let idxMemo = { m: -1, f: null, p: null };
+export function readyIndex(now = Date.now()) {
+  const m = Math.floor(now / 6e4), f = globalThis.fetch;
+  if (idxMemo.m !== m || idxMemo.f !== f) {
+    const memo = idxMemo = { m, f, p: null };
+    memo.p = headersWithin(`${READY}index.json?m=${m}`, { cf: { cacheTtl: 60 } }, READY_MS, f).then(r => (r.ok ? r.json() : null))
+      .then(j => (j && Array.isArray(j.ids) ? { ids: new Set(j.ids), q: new Set(j.q || []) } : null)).catch(() => null)
+      .then(x => { if (!x && idxMemo === memo) idxMemo = { m: -1, f: null, p: null }; return x; });
+  }
+  return idxMemo.p;
+}
 
 // Keş açarı: səsi müəyyən edən hər şey (ünvan, id, başlıq, mənbə adı). Əvvəl açar yalnız ünvan idi: saxta Referer ilə bir sorğu
 // istənilən başlığı (və ya başqa xəbərin hazır səsini) həmin ünvanın bütün sonrakı dinləyicilərinə 24 saatlıq keşləyə bilirdi.
@@ -91,16 +113,24 @@ async function audio(req, env, ctx, src, q, cors) {
   // Hazır səs (8ulduz/ses) keşdə 1 saat qalır, 24 yox: səs işi xəbəri yenidən səsləndirəndə (oxunuş düzəlişi) yenisi tez çatsın.
   const keep = (res, okP = true, ttl = 86400) => { const [a, b] = res.body.tee(); ctx.waitUntil(Promise.all([new Response(b).arrayBuffer(), okP]).then(([buf, ok]) => ok && buf.byteLength > 3000 && cache.put(new Request(key.url), new Response(buf, { headers: { ...AUDIO_HEADERS, "Cache-Control": `public, max-age=${ttl}` } }))).catch(() => {})); return new Response(a, { headers: { ...AUDIO_HEADERS, ...cors } }); };
   if (/^[0-9a-f]{16}$/.test(id)) {
+    // Hazır səs faylı siyahı ilə PARALEL soruşulur (2026-11-29): əvvəl əvvəlcə siyahı, sonra fayl gəlirdi, ilk dinləyici ikisini
+    // ardıcıl gözləyirdi (canlı ölçü: ilk səs 0,43–2,0 s, keşdən 30–80 ms).
+    // Dəqiqə nişanı və 404-ün keşlənməməsi: səs hazır olan kimi verilir (əvvəlki «hələ yoxdur» cavabı 5 dəqiqə yadda qalmır).
+    const readyP = headersWithin(`${READY}${id}.mp3?m=${Math.floor(Date.now() / 6e4)}`, { cf: { cacheTtlByStatus: { "200-299": 300, "400-599": -1 } } }, READY_MS).catch(() => null);
+    const drop = () => { readyP.then(r => r?.body?.cancel()).catch(() => {}); };
+    const idx = env.AZURE_KEY ? await readyIndex() : null;
     // Hazır səsi yalnız başlıq və xülasədən ibarət xəbər (index.json «q»: səs işi mənbə səhifəsini ala bilməyib — Report, Oxu.az
     // GitHub-a cavab vermir): dinləyən basanda əvvəl mənbədən tam mətn sınanır. Alınmasa və ya Azure cavab verməsə hazır səs verilir.
-    if (env.AZURE_KEY && (await shortIds()).has(id)) {
+    if (idx?.q.has(id)) {
       const body = await sourceText(src);
       const r = body ? await tts(env, script(t, s, body)) : null;
-      if (r?.ok) return keep(r);
+      if (r?.ok) { drop(); return keep(r); }
     }
-    // Dəqiqə nişanı və 404-ün keşlənməməsi: səs hazır olan kimi verilir (əvvəlki «hələ yoxdur» cavabı 5 dəqiqə yadda qalmır).
-    const r = await fetch(`${READY}${id}.mp3?m=${Math.floor(Date.now() / 6e4)}`, { cf: { cacheTtlByStatus: { "200-299": 300, "400-599": -1 } } }).catch(() => null);
-    if (r?.ok) return keep(r, true, 3600);
+    // Siyahıda yoxdursa səs hələ hazır deyil: faylın 404-ünü gözləmədən dərhal canlı səsə. Siyahı alınmayıbsa fayl yoxlanır.
+    if (!idx || idx.ids.has(id)) {
+      const r = await readyP;
+      if (r?.ok) return keep(r, true, 3600);
+    } else drop();
   }
   if (!env.AZURE_KEY) return new Response("hazır deyil", { status: 503, headers: cors });
   // Basılan anda (sahib: «anında»): «<mənbə> xəbər verir.» dərhal səslənir (ilk səs ~0,5 s); mənbədən tam mətn paralel gəlir
@@ -144,11 +174,11 @@ export function lexicon(fetchFn = fetch, wait = 400) {
 // Babəkə gedən mətn Saranın oxunuş qaydalarından keçir (sahib, 2026-11-23: «saytda da düzgün oxunsun»): rəqəm şəkilçisi ilə,
 // qısaltma (ABŞ, NATO), sayt və mənbə adı, inisial, dərəcə, xarici ad. Hazır səsdə də eynisi (.github/scripts/ses.py).
 const tts = async (env, text) => { await lexicon(); return azure(env, forVoice(text)); };
-const azure = (env, text) => fetch(`https://${env.AZURE_REGION || "westeurope"}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+const azure = (env, text) => headersWithin(`https://${env.AZURE_REGION || "westeurope"}.tts.speech.microsoft.com/cognitiveservices/v1`, {
   method: "POST",
   headers: { "Ocp-Apim-Subscription-Key": env.AZURE_KEY, "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3", "User-Agent": "8ulduz-dinle" },
   body: `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="az-AZ"><voice name="${VOICE}">${xml(text)}</voice></speak>`,
-}).catch(() => null);
+}, AZURE_MS).catch(() => null);
 
 const AUDIO_HEADERS = { "Content-Type": "audio/mpeg", "Cache-Control": "public, max-age=86400", "Accept-Ranges": "bytes" };
 const withHeaders = (res, cors) => { const h = new Headers(res.headers); for (const [k, v] of Object.entries(cors)) h.set(k, v); return new Response(res.body, { status: res.status, headers: h }); };

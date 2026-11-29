@@ -345,3 +345,87 @@ test("ses-worker /: the device-voice text also comes in the spoken form for Azer
     assert.equal(en.say, undefined, "başqa dildə «say» yoxdur");
   } finally { env.restore(); setLexicon(); }
 });
+
+// Sürət (2026-11-29, sahib: «gözqırpımı»): hazır səs faylı siyahı ilə paralel, siyahıda olmayan xəbər faylın 404-ünü gözləmir,
+// hər xarici sorğunun vaxt həddi var. Canlı ölçü əvvəl: ilk səs 0,43–2,0 s (keşdən 30–80 ms).
+const later = (ms, fn) => () => new Promise(r => setTimeout(() => r(fn()), ms));
+test("ses-worker /ses: the prepared voice file and the ready list are fetched in parallel — the first listener waits for one round trip, not two", async () => {
+  const { default: w } = await load();
+  const id = "cccccccccccccccc";
+  const env = cfEnv([[/main\/index\.json/, later(150, () => new Response(JSON.stringify({ ids: [id], q: [] })))],
+    [/main\/cccccccccccccccc\.mp3/, later(150, () => new Response(new Uint8Array(5000), { status: 200 }))]]);
+  try {
+    const t0 = Date.now();
+    const r = await w.fetch(ses("u=" + encodeURIComponent("https://apa.az/p") + "&id=" + id + "&s=APA"), { AZURE_KEY: "k" }, env.ctx);
+    assert.equal(r.status, 200);
+    assert.equal((await r.arrayBuffer()).byteLength, 5000);
+    const took = Date.now() - t0;
+    assert.ok(took < 280, "siyahı və fayl eyni anda: " + took + " ms");
+    assert.ok(!env.calls.some(c => /tts\.speech/.test(c.u)), "hazır səs: Azure yox");
+  } finally { env.restore(); }
+});
+
+test("ses-worker /ses: a story not yet in the ready list goes straight to the live voice — no waiting for the file's 404", async () => {
+  const { default: w } = await load();
+  const id = "dddddddddddddddd";
+  const env = cfEnv([[/main\/index\.json/, () => new Response(JSON.stringify({ ids: ["eeeeeeeeeeeeeeee"], q: [] }))],
+    [/main\/dddddddddddddddd\.mp3/, later(1500, () => new Response("", { status: 404 }))],
+    [/apa\.az/, () => new Response(page, { headers: { "content-type": "text/html" } })],
+    [/tts\.speech\.microsoft\.com/, () => new Response(new Uint8Array(8000), { status: 200, headers: { "content-type": "audio/mpeg" } })]]);
+  try {
+    const t0 = Date.now();
+    const r = await w.fetch(ses("u=" + encodeURIComponent("https://apa.az/yeni") + "&id=" + id + "&s=APA"), { AZURE_KEY: "k" }, env.ctx);
+    assert.equal(r.status, 200);
+    assert.ok(Date.now() - t0 < 700, "faylın gec 404-ü gözlənilmir");
+    assert.equal((await r.arrayBuffer()).byteLength, 16000, "mənbə + mətn");
+  } finally { env.restore(); }
+  // Siyahı alınmasa (GitHub cavab vermir) fayl əvvəlki kimi birbaşa yoxlanır.
+  const env2 = cfEnv([[/main\/index\.json/, () => new Response("", { status: 503 })], [/main\/dddddddddddddddd\.mp3/, () => new Response(new Uint8Array(5000), { status: 200 })]]);
+  try {
+    const r = await w.fetch(ses("u=" + encodeURIComponent("https://apa.az/yeni2") + "&id=" + id), { AZURE_KEY: "k" }, env2.ctx);
+    assert.equal((await r.arrayBuffer()).byteLength, 5000);
+    assert.ok(!env2.calls.some(c => /tts\.speech/.test(c.u)));
+  } finally { env2.restore(); }
+});
+
+test("ses-worker: the ready list is fetched and parsed once a minute per isolate (70 KB JSON is not parsed on every click); a failure is retried", async () => {
+  const { readyIndex } = await load();
+  let n = 0;
+  const env = cfEnv([[/main\/index\.json/, () => { n++; return new Response(JSON.stringify({ ids: ["a"], q: ["a"] })); }]]);
+  try {
+    const t = Date.UTC(2026, 10, 29, 3, 0, 10);
+    const a = await readyIndex(t), b = await readyIndex(t + 30000);
+    assert.equal(n, 1, "eyni dəqiqədə bir dəfə");
+    assert.ok(a === b && a.ids.has("a") && a.q.has("a"));
+    await readyIndex(t + 60000);
+    assert.equal(n, 2, "növbəti dəqiqə yenidən");
+    assert.ok(env.calls.every(c => c.o.signal instanceof AbortSignal), "vaxt həddi var");
+  } finally { env.restore(); }
+  let fail = true;
+  const env2 = cfEnv([[/main\/index\.json/, () => (fail ? new Response("", { status: 500 }) : new Response(JSON.stringify({ ids: ["b"] })))]]);
+  try {
+    const t = Date.UTC(2026, 10, 29, 3, 5, 0);
+    assert.equal(await readyIndex(t), null);
+    fail = false;
+    assert.ok((await readyIndex(t + 1000)).ids.has("b"), "uğursuzluq yadda qalmır");
+  } finally { env2.restore(); }
+});
+
+test("ses-worker: every outside request has a time limit — the source page (body included), the prepared file, the list and Azure (headers only, the voice streams)", async () => {
+  const mod = await load(), code = fs.readFileSync(path.join(__dirname, "..", ".github/ses-worker/worker.js"), "utf8");
+  assert.ok(mod.SRC_MS <= 7000 && mod.READY_MS <= 5000 && mod.AZURE_MS <= 8000, "saytın mətn sorğusu 7 s gözləyir");
+  assert.ok(code.includes('redirect: "follow", signal: AbortSignal.timeout(SRC_MS)'), "mənbə səhifəsi");
+  assert.ok(code.includes("const azure = (env, text) => headersWithin(") && code.includes("}, AZURE_MS).catch(() => null);"), "Azure");
+  assert.ok(code.includes("}, READY_MS).catch(() => null);"), "hazır fayl");
+  assert.ok(!/(?<![\w.])fetch\(`\$\{READY\}/.test(code), "hazır fayl vaxt həddisiz soruşulmur");
+  // headersWithin: başlıq gəlməsə kəsir; gəldikdən sonra gövdə (uzun səs axını) kəsilmir.
+  const hang = (u, o) => new Promise((res, rej) => o.signal.addEventListener("abort", () => rej(o.signal.reason)));
+  const t0 = Date.now();
+  await assert.rejects(mod.headersWithin("https://x/", {}, 40, hang), e => e.name === "TimeoutError");
+  assert.ok(Date.now() - t0 < 400);
+  let sig;
+  const streaming = (u, o) => { sig = o.signal; return Promise.resolve(new Response(new ReadableStream({ start(c) { setTimeout(() => { c.enqueue(new Uint8Array(10)); c.close(); }, 120); } }))); };
+  const r = await mod.headersWithin("https://x/", {}, 40, streaming);
+  assert.equal((await r.arrayBuffer()).byteLength, 10, "başlıqdan sonra axın sona qədər gəlir");
+  assert.equal(sig.aborted, false);
+});
