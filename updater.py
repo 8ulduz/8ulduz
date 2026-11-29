@@ -277,6 +277,19 @@ PRESIDENT_STRONG = [
 # «Prezidentlər», «prezidentlə», «prezidentlik» də kimin olduğunu demir. «Prezidentin tapşırığı» isə qalır.
 PRESIDENT_WEAK_RX = re.compile(r"(?<!\w)(?:prezident(?!i(?!\w)|in[iəd]|l)|dövlət başçısı|ölkə başçısı)")
 PRESIDENT_WEAK_EXTRA = ["sərəncam", "fərman", "təltif"]
+# Ölkəsiz söz sübut deyil (sahib, 2026-11-29: «bu problem bir daha olmasın! Zuğulbaya yad xəbər düşməsin!»). Bakupost-un «Nazir bu
+# xəbəri prezidentə ağlayaraq çatdırdı» başlığı (Türkiyə Prezidenti, xülasəsi boş) Zuğulbada idi; son 7 günün arxivində başlığında ad
+# olmayan 88 azərbaycanca qeyddən 11-i yad idi (Monteneqro, ABŞ, Gürcüstan, Ermənistan, NVIDIA və klub prezidentləri). Başlıqda yalnız
+# «prezident», «dövlət başçısı», «vitse-prezident», «Ali Baş Komandan», «Prezident Aparatı» varsa xəbər Zuğulbaya yalnız müsbət sübutla
+# düşür: xülasədə, eyni hadisənin qrupunda və ya (yavaş dövrədə oxunan) mətnin girişində ad. Sübut yoxdursa öz adi bölməsində qalır.
+PRESIDENT_UNNAMED = {"ali baş komandan", "prezident aparatı"}
+_CHRONICLE_NAME = (r"(?:prezident\s+(?:cənab\s+)?|(?:müzəffər\s+)?ali\s+baş\s+komandan\s+|dövlət\s+başçısı\s+|ölkə\s+(?:prezidenti|başçısı)\s+)?ilham\s+əliyev"
+                   r"|(?:birinci\s+vitse-prezident\s+|birinci\s+xanım\s+|fondunun\s+prezidenti\s+)?m[eə]hriban\s+əliyeva"
+                   r"|prezident\s+ilham|azərbaycan(?:\s+respublikası(?:nın)?)?\s+prezident|azərbaycan\s+lideri")
+_CHRONICLE_PROOF = re.compile(r"(?<!\w)(?:" + _CHRONICLE_NAME + ")")
+# Mətndə bizim rəhbərdən əvvəl başqa rəhbər keçirsə başlıqdakı «prezident» odur: «Monteneqro Prezidenti … İlham Əliyevin dəvəti ilə».
+_CHRONICLE_OTHER = re.compile(r"prezident|dövlət başçı|ölkə başçı|baş komandan|birinci xanım|(?<!\w)(?:tramp|trump|putin|ərdoğan|makron|zelenski|"
+                              r"paşinyan|tokayev|mirziyoyev|lukaşenko|pezeşkiyan|si szinpin|bayden)")
 # Xarici kontekst: "Braziliyada prezident seçkiləri" kimi xəbərlər Prezident bölməsinə düşməsin
 SOCIAL_FOREIGN = ["dünyada", "в мире", "росси", "москв", "сша", "европ", "турци", "украин", "грузи", "армени", "казахстан", "герман", "франц", "китай"]
 FOREIGN_MARKERS = [
@@ -956,10 +969,9 @@ _ROLE_FOREIGN = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, FOREIGN_MARKE
 _ROLE_POSSESSED = re.compile(r"birinci xan[ıi]m(?:[ıi]|[ıi]n|[ıi]n[ıi]n|[ıi]na|[ıi]n[ıi]|[ıi]nda|[ıi]ndan)(?!\w)")
 _AZ_CONTEXT = re.compile(r"əliyev|aliyev|алиев|azərbaycan|azerbaycan|azerbaijan|азербайдж")
 
-def president_score(blob, lang):
-    """Rəhbərlik balı: şəxs (ad) > vəzifə > ümumi söz. Vəzifə adı («birinci xanım», «birinci vitse-prezident») yalnız
-    Azərbaycanla əlaqə aydın olanda sayılır: yanında və ya mətndə başqa ölkənin adı, yiyəlik şəkilçisi ilə kiminsə xanımı
-    və Azərbaycan/ad yoxdursa — başqa ölkənin rəhbəridir. Ad varsa («Birinci xanım Mehriban Əliyeva Türkiyədə») həmişə bizimdir."""
+def _president_hits(blob, lang):
+    """Güclü göstəricilər. Vəzifə adı («birinci xanım», «birinci vitse-prezident») yalnız Azərbaycanla əlaqə aydın olanda sayılır:
+    yanında və ya mətndə başqa ölkənin adı, yiyəlik şəkilçisi ilə kiminsə xanımı və Azərbaycan/ad yoxdursa — başqa ölkənin rəhbəridir."""
     hits = [w for w in PRESIDENT_STRONG if _rx(w).search(blob)]
     if hits and all(w in PRESIDENT_ROLES for w in hits):
         if lang == "az":
@@ -968,6 +980,32 @@ def president_score(blob, lang):
             foreign = not _AZ_CONTEXT.search(blob)
         if foreign:
             hits = []
+    return hits
+
+def chronicle_named(blob, lang="az"):
+    """Başlıq özü sübutdur: ad, «Azərbaycan Prezidenti», Azərbaycanla bağlı vəzifə adı. Ölkəsiz «Ali Baş Komandan», «Prezident Aparatı»
+    (PRESIDENT_UNNAMED) və ümumi «prezident» sözü sübut deyil."""
+    return any(w not in PRESIDENT_UNNAMED for w in _president_hits(blob, lang))
+
+def chronicle_verdict(text):
+    """Mətn (xülasə, səhifənin girişi) başlıqdakı ölkəsiz «prezident»in kim olduğunu deyirmi.
+    1: bizim Prezidentdir — ad və ya «Azərbaycan Prezidenti» keçir və ondan əvvəl başqa rəhbər (vəzifə sözü, xarici liderin adı) yoxdur;
+    -1: mətndə rəhbərdən söz var, amma birinci bizimki deyil və ya adı yoxdur (kəsilmiş «Prezident İlha…» da) — şübhə;
+    0: rəhbərdən söz yoxdur."""
+    blob = re.sub(r"\s+", " ", norm_az(text or ""))
+    found, other = _CHRONICLE_PROOF.search(blob), _CHRONICLE_OTHER.search(blob)
+    if found and (other is None or other.start() >= found.start()):
+        return 1
+    return -1 if found or other else 0
+
+def chronicle_proof(text):
+    return chronicle_verdict(text) == 1
+
+def president_score(blob, lang):
+    """Rəhbərlik balı: şəxs (ad) > vəzifə > ümumi söz. Vəzifə adı («birinci xanım», «birinci vitse-prezident») yalnız
+    Azərbaycanla əlaqə aydın olanda sayılır (_president_hits). Ad varsa («Birinci xanım Mehriban Əliyeva Türkiyədə») həmişə bizimdir.
+    Bal Zuğulbaya düşmək üçün tək kifayət deyil: ölkəsiz söz üçün categorize əlavə sübut tələb edir (chronicle_named, chronicle_proof)."""
+    hits = _president_hits(blob, lang)
     if hits:
         return 4 + 2 * len(hits)
     if lang != "az" or has_any(blob, FOREIGN_MARKERS):
@@ -986,11 +1024,19 @@ _NOT_SPORT_TRANSFER = re.compile(r"(?<!\w)((?:ses|səs|veri|data|bilgi|dosya|fay
 def _sport_free(text):
     return _NOT_SPORT_TRANSFER.sub(r"\1trans-fer", text)
 
-def categorize(title, desc, lang="az", hint=None, world=False):
+def categorize(title, desc, lang="az", hint=None, world=False, proof=False):
+    """proof: yavaş dövrə bu xəbərin bizim Prezident haqqında olduğunu artıq sübut edib (qrup və ya mətnin girişi, update_chronicle_proofs)."""
     title, desc = _sport_free(norm_az(title)), _sport_free(norm_az(desc))
     # A clear title topic takes precedence over incidental location words.
     title_text = norm_az(title)
-    if president_score(title_text, lang) < 6:
+    # Zuğulba yalnız müsbət sübutla: başlıqda ad yoxdursa («Prezident sərəncam imzaladı», «Ali Baş Komandan…») xülasə və ya yavaş
+    # dövrə kimin prezidenti olduğunu deməlidir. Şübhə varsa xəbər öz adi bölməsində qalır (sahib, 2026-11-29). Xülasənin yalnız lentdə
+    # saxlanan hissəsi (SUMMARY_MAX) oxunur: təzə xəbərin bölməsi ilə sonrakı yenidən təsnifat eyni cavabı verir, uzun mətnin sonundakı
+    # ötəri ad sübut sayılmır.
+    leader = president_score(title_text, lang)
+    if leader and not chronicle_named(title_text, lang) and not (proof or chronicle_proof(_short(desc))):
+        leader = 0
+    if leader < 6:
         if re.search(r"(?<!\w)(?:bürc|qoroskop|гороскоп|burç)", title_text):
             return "Həyat"
         if re.search(r"\b(?:teatr\w*|tamaşa(?:sı(?:nın|na|nı|nda|ndan)?|lar(?:ı|ın|a|da|dan)?)?|premyera\w*|romanı|muzey\w*|mədəniyyətlərarası dialoq)\b", title_text):
@@ -1003,7 +1049,7 @@ def categorize(title, desc, lang="az", hint=None, world=False):
         if cat == "Prezident":
             # Xronikada xəbər özü rəhbərlik haqqında olmalıdır; xülasədəki
             # tarixi arayış və əlaqəli xəbərlərin mətni bunun üçün kifayət deyil.
-            hits = president_score(norm_az(title), lang)
+            hits = leader
             # Başlıqda yalnız ümumi «prezident» sözü var, ölkəni xülasə deyir: «Husilər prezident sarayına...» — «Yəməndə...».
             if 0 < hits < 6 and has_any(blob, FOREIGN_MARKERS) and not _AZ_CONTEXT.search(blob):
                 hits = 0
@@ -1130,8 +1176,8 @@ def is_video(it):
     l = norm_az(it["link"])
     return "/video/" in l or "video" in norm_az(it["title"])
 
-def label_for(title, summary, lang, hint=None, world=False):
-    label = categorize(title, summary, lang, hint, world)
+def label_for(title, summary, lang, hint=None, world=False, proof=False):
+    label = categorize(title, summary, lang, hint, world, proof)
     if label == "Prezident" and lang in ("tr", "en") and not has_any(norm_az(title + " " + summary), PRESIDENT_STRONG):
         label = "Siyasət"
     return label
@@ -1675,6 +1721,200 @@ def load_official_leads(rows):
         entry = cache.get(a.get("sourceUrl"))
         if a.get("source") == "Prezident.az" and isinstance(entry, dict) and entry.get("lead") and entry.get("title") == a.get("title"):
             _OFFICIAL_LEAD[a["sourceUrl"]] = entry["lead"]
+
+
+# ---------------------------------------------------------------- Zuğulba: sübut (yavaş dövrə) ---
+# Başlığında yalnız ölkəsiz rəhbər sözü olan xəbər («Prezident qəbul keçirdi») Zuğulbaya sübutla düşür (categorize). Xülasə sübut deyilsə
+# yavaş dövrə xəbərin səhifəsini oxuyur: girişdə birinci rəhbər bizim Prezidentdirsə xəbər Zuğulbaya keçir, başqasıdırsa heç vaxt.
+# Sürətli dövrə səhifə soruşmur (qırmızı xətt 1): yalnız bu faylı oxuyur. Fayl data/-dadır ki, növbəti işə qalsın (.cache işlə birgə itir).
+CHRONICLE_FILE = OUT_DIR / "zugulba.json"   # {keçid: {"h": başlığın izi, "ok": 0/1, "by": səbəb, "p": səhifənin cavabı, "at": oxunmayan səhifənin vaxtı}}
+CHRONICLE_BATCH, CHRONICLE_THREADS, CHRONICLE_TIMEOUT = 24, 8, 6   # bir yavaş dövrədə ən çox 24 səhifə, 8 paralel, hərəsi 6 saniyə
+CHRONICLE_RETRY, CHRONICLE_UNREAD_TRIES = datetime.timedelta(minutes=30), 2   # oxunmayan səhifə yarım saatdan sonra; iki dəfə oxunmasa sübut yoxdur
+CHRONICLE_PAGE_BYTES, CHRONICLE_LEAD_PARAS, CHRONICLE_LEAD_REACH, CHRONICLE_LEAD_GAP = 400000, 2, 20000, 2500
+_PAGE_META = re.compile(r"<meta\b[^>]*>", re.I)
+_PAGE_META_KEY = re.compile(r"""(?:property|name)\s*=\s*["']([^"']+)["']""", re.I)
+_PAGE_META_VALUE = re.compile(r"""content\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I | re.S)
+_PAGE_CANONICAL = re.compile(r"""<link\b[^>]*rel\s*=\s*["']canonical["'][^>]*>""", re.I)
+_PAGE_HREF = re.compile(r"""href\s*=\s*["']([^"']+)["']""", re.I)
+_PAGE_H1 = re.compile(r"<h1\b[^>]*>(.*?)</h1>", re.I | re.S)
+_PAGE_P = re.compile(r"<p\b[^>]*>(.*?)</p>", re.I | re.S)
+_PAGE_ONLY_LINK = re.compile(r"\s*<a\b[^>]*>.*</a>\s*", re.I | re.S)
+
+
+def _page_key(url):
+    """Ünvanın müqayisə forması: sxem, www, sorğu və son kəsr nəzərə alınmır."""
+    parts = urllib.parse.urlsplit((url or "").strip())
+    return (_host(url), urllib.parse.unquote(parts.path).rstrip("/").lower())
+
+
+def _same_headline_words(title, other):
+    """Başlığın məzmun sözlərinin çoxu (ən azı ikisi, qısa başlıqda hamısı) o biri başlıqda da var."""
+    toks = [t for t in _norm_title(title).split() if len(t) > 3]
+    words = _norm_title(other).split()
+    found = sum(1 for t in toks if any(o[:5] == t[:5] for o in words))
+    return bool(toks) and found >= min(2, len(toks)) and found * 5 >= len(toks) * 3
+
+
+def page_lead(page, url, title):
+    """Xəbər səhifəsinin girişi: başlığın (<h1>) altındakı ilk iki abzas; abzas tapılmasa səhifənin təsviri (og:description).
+    Əmin deyiliksə boş sətir: səhifə bu xəbərin deyil (2026-11-26: bizim.media «Sarvan Cəfərov…» keçidində indi futbol xəbəri açılır),
+    abzas başqa xəbərdəndir (Publika.az səhifənin altına daha üç xəbər düzür, hərəsi öz <h1>-i ilə) və ya yan sütunun başlığıdır."""
+    meta = {}
+    for tag in _PAGE_META.findall(page or ""):
+        key, value = _PAGE_META_KEY.search(tag), _PAGE_META_VALUE.search(tag)
+        if key and value:
+            meta.setdefault(key.group(1).lower(), _clean_text(value.group(1) or value.group(2) or ""))
+    canonical = _PAGE_CANONICAL.search(page or "")
+    canonical = _PAGE_HREF.search(canonical.group(0)) if canonical else None
+    address = meta.get("og:url") or (canonical.group(1) if canonical else "")
+    mine = bool(address) and _page_key(urllib.parse.urljoin(url, html.unescape(address))) == _page_key(url)
+    heads = [(m.end(), _clean_text(m.group(1))) for m in _PAGE_H1.finditer(page or "")]
+    names = [title, *([meta["og:title"]] if mine and meta.get("og:title") else [])]   # sayt başlığı sonradan dəyişə bilər: ünvan eynidirsə xəbər eynidir
+    start = next((end for end, text in heads if any(_same_headline_words(n, text) for n in names)), None)
+    if not mine and start is None and not _same_headline_words(title, meta.get("og:title") or ""):
+        return ""
+    paras = []
+    if start is not None:
+        stop = next((m.start() for m in _PAGE_H1.finditer(page, start)), len(page))
+        last = None
+        for m in _PAGE_P.finditer(page, start, min(stop, start + CHRONICLE_LEAD_REACH + CHRONICLE_LEAD_PARAS * CHRONICLE_LEAD_GAP)):
+            text = _clean_text(m.group(1))
+            if len(text) < 40 or _PAGE_ONLY_LINK.fullmatch(m.group(1)):
+                continue
+            if (last is None and m.start() - start > CHRONICLE_LEAD_REACH) or (last is not None and m.start() - last > CHRONICLE_LEAD_GAP):
+                break
+            paras.append(text)
+            last = m.end()
+            if len(paras) >= CHRONICLE_LEAD_PARAS:
+                break
+    # Təsvir abzaslardan sonra gəlir (Bakupost mətnin yalnız ilk cümləsini <p>-yə qoyur, davamı təsvirdədir); abzasların təkrarıdırsa
+    # əlavə olunmur. Saytın ümumi təsviri («…operativ xəbərləri fasiləsiz çatdırır») sonda olduğu üçün xəbərin öz mətnini örtmür.
+    lead = " ".join(paras)
+    about = meta.get("og:description") or meta.get("description") or ""
+    if about and _norm_title(about) != _norm_title(title) and _norm_title(about)[:60] not in _norm_title(lead):
+        lead = (lead + " " + about).strip()
+    return lead[:1200]
+
+
+def _chronicle_mark(title):
+    return hashlib.sha1((title or "").encode("utf-8")).hexdigest()[:10]
+
+
+def chronicle_candidate(a):
+    """Başlığında yalnız ölkəsiz rəhbər sözü olan yerli azərbaycanca xəbər: Zuğulbaya düşməsi sübutdan asılıdır."""
+    if (a.get("lang") or "az") != "az" or a.get("source") in OFFICIAL_SOURCES or a.get("source") in WORLD_SOURCES or a.get("source") == OWN_SOURCE:
+        return False
+    title = norm_az(a.get("title") or "")
+    return president_score(title, "az") > 0 and not chronicle_named(title, "az")
+
+
+def _chronicle_page(a):
+    """Səhifənin cavabı: 1 / 0 / -1 (chronicle_verdict) və ya None (oxunmadı)."""
+    url = a.get("sourceUrl") or ""
+    if not content_policy.safe_url(url):
+        return 0
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml"})
+        with urllib.request.urlopen(req, timeout=CHRONICLE_TIMEOUT) as r:
+            ctype = (r.headers.get("Content-Type") or "").lower()
+            if ctype and "html" not in ctype and "xml" not in ctype:
+                return 0
+            page = r.read(CHRONICLE_PAGE_BYTES).decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return None if e.code >= 500 or e.code in (403, 429) else 0   # 404/410: xəbər silinib, sübut olmayacaq
+    except Exception:
+        return None
+    return chronicle_verdict(page_lead(page, url, a.get("title") or ""))
+
+
+def chronicle_group_proof(alts):
+    """Eyni hadisənin kartında başlığı özü sübut olan mənbə var («İlham Əliyev Estoniyanın xarici işlər nazirini qəbul edib»)."""
+    for alt in alts or []:
+        title = norm_az(alt.get("title") or "") if isinstance(alt, dict) else ""
+        if title and chronicle_named(title, alt.get("lang") or "az") and chronicle_verdict(title) == 1:
+            return True
+    return False
+
+
+def chronicle_summary_verdict(a):
+    """Xülasənin cavabı (chronicle_verdict). Başlığı təkrarlayan xülasə (Bakupost, Reyting.az) heç nə demir: nə sübutdur, nə şübhə."""
+    same = _norm_title(a.get("summary")) == _norm_title(a.get("title"))
+    return chronicle_verdict("" if same else a.get("summary"))
+
+
+CHRONICLE_PROVEN = ("xülasə", "mətn", "qrup")
+
+def chronicle_decide(summary, page, alts):
+    """Namizədin qərarı: «xülasə» / «mətn» / «qrup» — sübut var; «başqa» (mətndə birinci rəhbər bizimki deyil), «yox» (rəhbərdən söz
+    yoxdur), «oxunmadı» — sübut yoxdur. Sıra: xülasə → səhifənin girişi → qrup; şübhə (-1) varsa qrup kömək etmir."""
+    if summary == 1:
+        return "xülasə"
+    if page == 1:
+        return "mətn"
+    if summary == 0 and page in (0, None) and chronicle_group_proof(alts):
+        return "qrup"
+    return "oxunmadı" if page is None else "başqa" if -1 in (summary, page) else "yox"
+
+
+def load_chronicle_proofs():
+    """{keçid: (başlığın izi, sübut varmı)} — sürətli dövrə üçün; yalnız fayl oxunur. Səhifəsi bir dəfə oxunmayan xəbər hələ qərarsızdır
+    (şəbəkə xətası xəbəri bölmədən-bölməyə atmasın); ikinci dəfə də oxunmasa sübut yoxdur."""
+    doc = _read_json(CHRONICLE_FILE, {})
+    return {u: (e.get("h"), bool(e.get("ok"))) for u, e in (doc if isinstance(doc, dict) else {}).items()
+            if isinstance(e, dict) and not (e.get("by") == "oxunmadı" and (e.get("n") or 0) < CHRONICLE_UNREAD_TRIES)}
+
+
+def update_chronicle_proofs(now=None, read=None):
+    """Zuğulba namizədlərinin sübutu (yavaş proses). Sıra: xülasə → səhifənin girişi → eyni hadisənin qrupu. Səhifədə birinci rəhbər
+    başqasıdırsa qrup da kömək etmir. Bir dövrədə ən çox CHRONICLE_BATCH səhifə: əvvəl hazırda Zuğulbada olanlar (yad xəbər tez çıxsın)."""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    read = read or _chronicle_page
+    articles = read_feed()
+    if not articles:
+        return 0
+    cache = _read_json(CHRONICLE_FILE, {})
+    cache = {u: e for u, e in (cache if isinstance(cache, dict) else {}).items() if isinstance(e, dict)}
+    groups = _read_json(GROUPS_FILE, {})
+    groups = groups if isinstance(groups, dict) else {}
+    rows, todo = [], []
+    for a in articles:
+        url = a.get("sourceUrl")
+        if not url or not chronicle_candidate(a):
+            continue
+        mark, old = _chronicle_mark(a.get("title")), cache.get(url) or {}
+        old = old if old.get("h") == mark else {}
+        row = {"a": a, "mark": mark, "summary": chronicle_summary_verdict(a), "page": old.get("p"), "at": old.get("at"), "n": old.get("n") or 0}
+        rows.append(row)
+        if row["summary"] == 1 or row["page"] in (-1, 0, 1):
+            continue
+        at = _parse_dt(row["at"])
+        if at is None or now - at >= CHRONICLE_RETRY:
+            todo.append(row)
+    todo.sort(key=lambda r: r["a"].get("publishedAt") or "", reverse=True)
+    todo.sort(key=lambda r: r["a"].get("category") != "prezident")
+    todo = todo[:CHRONICLE_BATCH]
+    if todo:
+        with ThreadPoolExecutor(max_workers=CHRONICLE_THREADS) as ex:
+            for row, page in zip(todo, ex.map(read, [r["a"] for r in todo])):
+                row["page"], row["at"] = page, None if page is not None else now.isoformat(timespec="seconds")
+                row["n"] = 0 if page is not None else row["n"] + 1
+    kept = {}
+    for row in rows:
+        a, summary, page = row["a"], row["summary"], row["page"]
+        alts = groups.get(a["sourceUrl"]) if isinstance(groups.get(a["sourceUrl"]), list) else a.get("alts")
+        if summary != 1 and page is None and not row["at"]:
+            continue   # səhifə hələ növbədədir: qərar yoxdur (qrup da səhifədən sonra sayılır), xəbər olduğu bölmədə qalır
+        by = chronicle_decide(summary, page, alts)
+        entry = {"h": row["mark"], "ok": int(by in CHRONICLE_PROVEN), "by": by}
+        if page is not None:
+            entry["p"] = page
+        elif row["at"]:
+            entry["at"], entry["n"] = row["at"], row["n"]
+        kept[a["sourceUrl"]] = entry
+    if kept != cache:
+        OUT_DIR.mkdir(parents=True, exist_ok=True)
+        _write_atomic(CHRONICLE_FILE, json.dumps(kept, ensure_ascii=False, separators=(",", ":"), sort_keys=True))
+    return len(todo)
 
 
 _GROUP_ROW_FIELDS = ("source", "sourceUrl", "publishedAt", "title", "summary", "category", "lang", "imageUrl")
@@ -2610,6 +2850,17 @@ def _story_gate(a):
     clean, _ = content_policy.enforce([a])
     return clean[0] if clean else None
 
+def _unproven_chronicle_section(a):
+    """Zuğulba səhifəsinin sətri sübutsuzdursa (başlıqda ad yoxdur, xülasə və alt mənbələr də bizim Prezidenti göstərmir) onun adi
+    bölməsi; sübut varsa və ya səhifə Zuğulbada deyilsə None. Şəbəkə sorğusu yoxdur."""
+    if a.get("category") != "prezident" or not chronicle_candidate(a):
+        return None
+    if chronicle_decide(chronicle_summary_verdict(a), 0, a.get("alts")) in CHRONICLE_PROVEN:
+        return None
+    hint = next((f[3] for f in FEEDS if f[0] == a.get("source")), None)
+    slug = SLUGS.get(label_for(a.get("title", ""), a.get("summary", ""), a.get("lang") or "az", hint, False), "gundem")
+    return None if slug == "prezident" else slug
+
 def write_story_pages(articles, now=None):
     """Əsas xəbərlərin səhifələrini yazır (yalnız yeni və mənbə sayı dəyişən), 30 gündən köhnəni və silinəni götürür.
     Siyahını {id: [vaxt, mənbə sayı, bölmə]} qaytarır."""
@@ -2617,7 +2868,10 @@ def write_story_pages(articles, now=None):
     index = {k: v for k, v in read_story_index().items() if isinstance(v, list) and len(v) >= 2}
     gone = removed_ids()
     # Öz xəbərin (mənbə «8ULDUZ») xeber/<id>/ səhifəsini dərc dövrəsi yazıb: ümumi şablon onun üstünə yazmır, siyahıya da salmır.
-    rows = [a for a in articles if story_worthy(a) and a.get("source") != OWN_SOURCE and not removed_source(a)
+    # Bölməsi dəyişən xəbərin (2026-11-29: sübutsuz qeyd Zuğulbadan öz bölməsinə qayıdır) artıq yazılmış səhifəsi də yenidən yazılır,
+    # «3+ mənbə» şərtini ödəməsə belə: səhifə «Zuğulba Xronikası» başlığı altında qalmır.
+    moved = lambda a: len(index.get(a.get("id")) or []) > 2 and index[a["id"]][2] != (a.get("category") or "gundem") and (a.get("lang") or "az") == "az"
+    rows = [a for a in articles if (story_worthy(a) or moved(a)) and a.get("source") != OWN_SOURCE and not removed_source(a)
             and not is_negative_about_leadership(a.get("title", ""), a.get("summary", ""), a.get("source"))]
     rows, _ = content_policy.enforce(rows)
     try:  # şəkil ölçüsü alınmasa səhifələr əsas şəkillə yazılır
@@ -2635,7 +2889,7 @@ def write_story_pages(articles, now=None):
         n = 1 + len(a.get("alts") or [])
         old = index.get(a["id"])
         xs = xron_checked(a, xc) if xron_on(a) else 0
-        if old and old[1] == n and (STORY_DIR / a["id"] / "index.html").exists():
+        if old and old[1] == n and not moved(a) and (STORY_DIR / a["id"] / "index.html").exists():
             current = (old[3] if len(old) > 3 else 1) >= STORY_VER
             if current and (old[4] if len(old) > 4 else 0) >= xs:
                 continue   # B səhifəsi yeni təsdiq gələndə də yenidən yazılır (xronologiya tamamlanır)
@@ -2678,7 +2932,7 @@ def write_story_pages(articles, now=None):
     # sahibin tək-tək çıxardığı id-lər silinirdi. İndi hər dövrə siyahının bir hissəsi səhifənin öz sətrindən yenidən qapıdan keçir
     # (22 536 səhifə üçün yerli ölçü 10 s; hissə-hissə bir saata tam dövrə). Keçməyən səhifə silinir, alt mənbəsi düşən yenidən
     # yazılır. Şəbəkə sorğusu yoxdur; oxunmayan səhifəyə toxunulmur.
-    ids = sorted(index)
+    ids, in_feed = sorted(index), {a.get("id") for a in articles}
     for sid in ids[int(now // 240) % (len(ids) // STORY_RECHECK + 1) * STORY_RECHECK:][:STORY_RECHECK] if ids else []:
         if sid in gone:
             continue
@@ -2691,9 +2945,15 @@ def write_story_pages(articles, now=None):
         clean = _story_gate(a)
         if clean is None:
             gone = gone | {sid}
-        elif len(clean.get("alts") or []) != len(a.get("alts") or []):
+            continue
+        # Lentdən çıxmış Zuğulba səhifəsi (sahib, 2026-11-29): başlığında ad olmayan və sübutu olmayan qeyd öz adi bölməsinə keçir.
+        # Lentdəki sətrin qərarı yavaş dövrədədir (yuxarıda yazılır); burada yalnız səhifənin öz sətri var: xülasə və alt mənbələr.
+        section = _unproven_chronicle_section(clean) if sid not in in_feed else None
+        if section or len(clean.get("alts") or []) != len(a.get("alts") or []):
+            if section:
+                clean = dict(clean, category=section)
             _write_atomic(STORY_DIR / sid / "index.html", story_page(clean, None, rows, image), encoding="utf-8")
-            index[sid] = [index[sid][0], 1 + len(clean.get("alts") or []), *index[sid][2:]]
+            index[sid] = [index[sid][0], 1 + len(clean.get("alts") or []), section or (index[sid][2] if len(index[sid]) > 2 else "gundem"), *index[sid][3:]]
             changed = True
     for sid in list(index):
         if now - index[sid][0] > STORY_KEEP_S or sid in gone:
@@ -3304,7 +3564,7 @@ def slow_cycle():
     # SOCIAL_LOOP: rəsmi hesabların yazıları pipeline.sh-in social_loop-unda hər dəqiqə yığılır (--social), burada yox.
     social = [] if os.environ.get("SOCIAL_LOOP") else [update_social]
     # update_own_news: yalnız OZ_DERC=1 ilə işləyir (yuxarıda); məzənnədən sonra, çünki təzə data/markets.json-u oxuyur.
-    steps = [update_official_leads, compute_groups, update_markets, update_own_news, resolve_undated, record_time_origins, verify_source_times, *social, update_video, update_football, update_live_scores, update_sports,
+    steps = [update_official_leads, compute_groups, update_chronicle_proofs, update_markets, update_own_news, resolve_undated, record_time_origins, verify_source_times, *social, update_video, update_football, update_live_scores, update_sports,
              lambda: fill_og_images(drop_dead_images(articles)), retire_reader, refresh_slow_feeds, update_city_data, write_public, update_archive, update_team_pages]
     for step in steps:
         try:
@@ -3797,8 +4057,9 @@ _SOC_SHARE_RX = re.compile(r"paylaş", re.I)
 _SOC_LEADER = ("prezident", "Prezident İlham Əliyev")
 _SOC_LADY = ("birinci-xanim", "Mehriban Əliyeva")
 
-def social_author(title):
-    """Paylaşımın müəllifi. Dövlət başçısının adına başqasının sözü yazılmasın: «ABŞ prezidenti», «Azercell prezidenti» sayılmır."""
+def social_author(title, proven=True):
+    """Paylaşımın müəllifi. Dövlət başçısının adına başqasının sözü yazılmasın: «ABŞ prezidenti», «Azercell prezidenti» sayılmır.
+    proven: xəbər Zuğulbadadır (bizim Prezident olduğu sübut olunub). Sübutsuz «Prezident paylaşım etdi» başlığı kiminsə adına yazılmır."""
     t = norm_az(title)
     if re.search(r"ilham əliyev|azərbaycan prezident", t):
         return _SOC_LEADER
@@ -3806,7 +4067,7 @@ def social_author(title):
         return _SOC_LADY
     if re.search(r"birinci xanım|birinci vitse-prezident", t) and not _ROLE_FOREIGN.search(t):
         return _SOC_LADY
-    if PRESIDENT_WEAK_RX.search(t) and not has_any(t, FOREIGN_MARKERS):
+    if proven and PRESIDENT_WEAK_RX.search(t) and not has_any(t, FOREIGN_MARKERS):
         return _SOC_LEADER
     return None
 
@@ -3821,7 +4082,7 @@ def social_from_news(articles, now=None, window_h=3.0):
         title = a.get("title") or ""
         if not _SOC_SHARE_RX.search(title) or _SOC_SKIP_RX.search(title):
             continue
-        who = social_author(title)
+        who = social_author(title, a.get("category") == "prezident")
         if not who:
             continue
         net = next((n for n, rx in _SOC_NET if rx.search(title)), "X")
@@ -8062,19 +8323,35 @@ def main(fast=False):
     if fast:
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
         RELABEL_MARK.touch()
+    # Zuğulba sübutları (yavaş dövrə yazır, update_chronicle_proofs): yalnız fayl oxunur, şəbəkə sorğusu yoxdur.
+    proofs = load_chronicle_proofs()
+    def relabeled(a, proof):
+        lbl = label_for(a.get("title", ""), a.get("summary", ""), a.get("lang") or "az",
+                        "Bölgələr" if a.get("sourceUrl") in region_links else hints.get(a.get("source")),
+                        a.get("source") in WORLD_SOURCES, proof)
+        if a.get("source") in ("Prezident.az", "Mehriban Əliyeva"):
+            lbl = "Prezident"
+        return SLUGS.get(lbl, "gundem")
+    def proven(a):
+        """Yavaş dövrənin qərarı (True/False); qərar yoxdursa None."""
+        mark, ok = proofs.get(a.get("sourceUrl")) or (None, None)
+        return ok if mark is not None and mark == _chronicle_mark(a.get("title")) else None
     for a in old if relabel else []:
         if a.get("source") == "AZƏRTAC Regionlar":  # köhnə saxta mənbə adı (lent ümumi lentin eynisi idi)
             a["source"] = "AZƏRTAC"
         # köhnə xəbərlərin dili yoxdursa — avtomatik təyin et (süzgəcin düzgün işləməsi üçün)
         if not a.get("lang") or a.get("lang") == "az":
             a["lang"] = detect_lang(a.get("title", ""), a.get("summary", ""), a.get("lang") or "")
-        # köhnə xəbərləri də yenilənmiş qaydalarla yenidən kateqoriyalaşdır
-        lbl = label_for(a.get("title", ""), a.get("summary", ""), a["lang"],
-                        "Bölgələr" if a.get("sourceUrl") in region_links else hints.get(a.get("source")),
-                        a.get("source") in WORLD_SOURCES)
-        if a.get("source") in ("Prezident.az", "Mehriban Əliyeva"):
-            lbl = "Prezident"
-        a["category"] = SLUGS.get(lbl, "gundem")
+        # köhnə xəbərləri də yenilənmiş qaydalarla yenidən kateqoriyalaşdır. Zuğulba namizədinin (başlıqda ad yoxdur) qərarı yavaş
+        # dövrədədir: qərar hələ yoxdursa xəbər olduğu bölmədə qalır (yaddaş itsə Zuğulba boşalmasın), qərar çıxan kimi aşağıda keçir.
+        ok = proven(a)
+        a["category"] = relabeled(a, a.get("category") == "prezident" if ok is None else ok)
+    # Yavaş dövrənin yeni qərarı hər dövrə tətbiq olunur (yalnız qərarı olan sətirlər: bir neçə lüğət axtarışı): sübutu tapılan xəbər
+    # Zuğulbaya keçir, sübutu olmayan (səhifədə başqa ölkənin rəhbəri) oradan öz bölməsinə qayıdır. Xəbər itmir.
+    for a in old if proofs else []:
+        ok = proven(a)
+        if ok is not None and ok != (a.get("category") == "prezident"):
+            a["category"] = relabeled(a, ok)
     old = [a for a in old if not foreign_about_azerbaijan(a.get("source"), a.get("category"), a.get("title", ""), a.get("summary", ""))]
     for a in old:
         a["sourceUrl"] = fix_source_link(a.get("sourceUrl"))

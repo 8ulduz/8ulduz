@@ -149,6 +149,24 @@ jobs:
             gh issue close "$open" --comment "Bərpa olundu: canlı kanalda son yoxlama ${channel_try} dəqiqə əvvəl." || true
           fi
 
+      # Zuğulba gözətçisi (zugulba-yoxla.yml; sahib 2026-11-29: «Zuğulbaya yad xəbər düşməsin!») 6 saatda bir: bu reponun cədvəli
+      # etibarsızdır (yuxarıda), ona görə gözətçini bu zəncir başladır. Bu pəncərədə artıq iş varsa və ya siyahı oxunmasa heç nə etmir.
+      # Gözətçinin ilk işini əl ilə başlatmaq lazımdır (və ya cədvəl başladır): heç işləməyibsə zəncir onu özü başlatmır — yeni qayda
+      # canlı lenti təmizləməmiş işləsəydi, köhnə qeydlərə görə sahibə yersiz xəbərdarlıq gedərdi.
+      - name: Zuğulba gözətçisini başlat (6 saatda bir)
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ZUGULBA_EVERY: 21600
+        run: |
+          set -uo pipefail
+          last="$(gh run list --workflow zugulba-yoxla.yml --limit 1 --json createdAt --jq '.[0].createdAt // "yox"' 2>/dev/null)" || exit 0
+          [ "$last" = yox ] && exit 0
+          was="$(date -u -d "$last" +%s 2>/dev/null)" || exit 0
+          [ $(( was / ZUGULBA_EVERY )) -ge $(( $(date -u +%s) / ZUGULBA_EVERY )) ] && exit 0
+          gh workflow run zugulba-yoxla.yml --ref main || echo "::warning::Zuğulba gözətçisi başladılmadı (növbəti yoxlamada yenə cəhd olunur)."
+
       # Zəncir: yuxarıdakı yoxlamalar düşsə də növbəti yoxlama başladılır (yalnız əl ilə ləğv olunan iş zənciri davam etdirmir).
       # Eyni anda bir nəzarətçi işləyir (concurrency), ona görə zəncir təkdir; növbədə artıq nəzarətçi varsa (cədvəl, xəbər işi)
       # ikincisi başladılmır.
