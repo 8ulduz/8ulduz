@@ -104,29 +104,30 @@ final class AppFlowTests: XCTestCase {
         app.launchArguments += ["-8ulduz-olcu", "1"]
         let feed = app.buttons["Yadda saxla"].firstMatch
         // Hal; XCUITest-in gördüyü vaxt (açılış əmrindən kartın tapılmasına, testin öz gözləmələri ilə); tətbiqin içində ilk xəbər; təzə lent.
-        var rows: [(String, String, String, String)] = []
+        var rows: [(String, String, String, String, String)] = []
 
         var start = Date()
         app.launch()
         XCTAssertTrue(feed.waitForExistence(timeout: 60), "Lent 60 saniyədə gəlmədi")
         let outside = seconds(start)
         var m = inApp(waitFor: "teze")
-        rows.append(("İlk açılış, keş boş", fmt(outside), fmt(m["ilk"]), fmt(m["teze"])))
+        rows.append(("İlk açılış, keş boş", fmt(outside), fmt(m["kes"]), fmt(m["ilk"]), fmt(m["teze"])))
         sleep(3) // keş yazılsın
         dismissSystemAlert()
 
-        var cold: [Double] = [], coldIlk: [Double] = [], coldTeze: [Double] = []
+        var cold: [Double] = [], coldKes: [Double] = [], coldIlk: [Double] = [], coldTeze: [Double] = []
         for _ in 0..<3 {
             app.terminate()
             start = Date()
             app.launch()
             if feed.waitForExistence(timeout: 30) { cold.append(seconds(start)) }
             m = inApp(waitFor: "teze")
+            if let v = m["kes"] { coldKes.append(v) }
             if let v = m["ilk"] { coldIlk.append(v) }
             if let v = m["teze"] { coldTeze.append(v) }
             sleep(2)
         }
-        rows.append(("Soyuq açılış, keşli (median; hamısı)", stats(cold), stats(coldIlk), stats(coldTeze)))
+        rows.append(("Soyuq açılış, keşli (median; hamısı)", stats(cold), stats(coldKes), stats(coldIlk), stats(coldTeze)))
 
         var warm: [Double] = []
         for _ in 0..<3 {
@@ -137,7 +138,7 @@ final class AppFlowTests: XCTestCase {
             if feed.waitForExistence(timeout: 30) { warm.append(seconds(start)) }
             sleep(1)
         }
-        rows.append(("Arxa plandan qayıdış (median)", fmt(median(warm)), "ekranda qalır", "—"))
+        rows.append(("Arxa plandan qayıdış (median)", fmt(median(warm)), "—", "ekranda qalır", "—"))
 
         if let item = await newestLiveArticle() {
             var parts = URLComponents()
@@ -154,14 +155,14 @@ final class AppFlowTests: XCTestCase {
                 m = inApp(timeout: 1)
                 let note = item.inFullFeed ? "xəbər tam lentdə var" : "xəbər yalnız dəqiqəlik faylda"
                 let inside = m["xeber"].map { "önizləmə " + fmt($0) } ?? m["menbe"].map { "mənbə saytı " + fmt($0) } ?? "—"
-                rows.append(("Bildiriş/vidcet keçidi, soyuq (\(note))", opened ? fmt(outsideLink) : "önizləmə açılmadı", inside, fmt(m["teze"])))
+                rows.append(("Bildiriş/vidcet keçidi, soyuq (\(note))", opened ? fmt(outsideLink) : "önizləmə açılmadı", fmt(m["kes"]), inside, fmt(m["teze"])))
             }
         }
 
-        let report = "### iOS açılış sürəti (simulyator, Debug, real lent)\n\n"
+        let report = "### iOS açılış sürəti (simulyator, Release, real lent)\n\n"
             + "XCUITest: açılış əmrindən kartın tapılmasına (testin öz gözləmələri ilə). Tətbiqdə: prosesin başlanğıcından (LaunchMetrics).\n\n"
-            + "| Hal | XCUITest | Tətbiqdə: ilk xəbər | Tətbiqdə: təzə lent |\n|---|---|---|---|\n"
-            + rows.map { "| \($0.0) | \($0.1) | \($0.2) | \($0.3) |" }.joined(separator: "\n") + "\n"
+            + "| Hal | XCUITest | Tətbiqdə: keş oxundu | Tətbiqdə: ilk xəbər | Tətbiqdə: təzə lent |\n|---|---|---|---|---|\n"
+            + rows.map { "| \($0.0) | \($0.1) | \($0.2) | \($0.3) | \($0.4) |" }.joined(separator: "\n") + "\n"
         print(report)
         let attachment = XCTAttachment(string: report)
         attachment.name = "acilis"

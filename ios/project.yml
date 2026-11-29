@@ -71,7 +71,8 @@ schemes:
         Ulduz8: all
         Ulduz8Widget: all
     test:
-      config: Debug
+      # Release: sürət ölçüsü (test0_openSpeed) istifadəçinin aldığı optimallaşdırılmış kodla getsin.
+      config: Release
       targets:
         - Ulduz8UITests
     run:
