@@ -319,6 +319,42 @@ Rəqiblərin çox baxılan 17 azərbaycanca Reels-ində diktor yoxdur. Onlarda o
 
 **Nəticə.** Bir həftədən sonra ara hesabat, iki həftədən sonra qol üzrə cədvəl: baxış, izləmə müddəti, paylaşım (hansı platforma verirsə).
 
+## İstənilən hesabdan video (sahib, 2026-11-29)
+
+Sahib: «istənilən hesabdan götürək». Risklərlə tanış olub qərar verib: Instagram «aggregator», Facebook «unoriginal content», YouTube «reused content» və strike, TikTok For You-dan çıxma.
+
+**Modul:** `.github/scripts/video-hesab.cjs`, siyahı `.github/video-hesablar.json` (başlanğıc — sahibin göndərdiyi hesablar). Növ `hesab`-dır.
+
+**Fayl** yalnız rəsmi yolla alınır: Instagram Business Discovery-nin `media_url`-u. Faylı bağlı olan hesab video vermir; məsələn, extremestars_pro-da 0/150, ona görə `aktiv: false`. Pəncərədən fayl çıxarılmır, qoruma aşılmır.
+
+**Süzgəclər:**
+- paylaşımın mətni ən az 60 simvol olmalıdır (şərhə fakt lazımdır);
+- film, serial, klip kadrı yox (`lent.yayim`);
+- heyvan, təbiət, kosmos yox;
+- müxalifət adı yox;
+- xarici mənbə qaydası (`xariciPozur`, qırmızı xətt 2): Azərbaycan və rəhbərliyi mövzusu yox;
+- Gemini-nin azərbaycanca şərhi (3–5 cümlə, 27.11 qaydası) 15 istiqamətdən birinə düşməlidir — rus mətni söz qaydası ilə yoxlana bilmir;
+- qan, meyit, ölüm anı yoxlaması (`kadrYoxla`) **bağlı qapıdır**: yoxlanmasa video getmir;
+- eyni video bir dəfə (`state.hv`).
+
+**Kredit:** ekranda və paylaşım mətnində «Görüntü: @hesab (Instagram)».
+
+**Səs:** `video_qrup.py` (xarici dil → oxunuş ↔ altyazı sınağı).
+
+**Tezlik:**
+- gündə ən çox 6 (`HESAB_GUNDE`), ara 120 dəq (`HESAB_ARA_MIN`), ümumi gündəlik həddə sayılır;
+- öz xəbər videolarımızdan **sonra** gəlir: yalnız pəncərədə uyğun xəbər yoxdursa;
+- hesab başına bir Business Discovery sorğusu, dövrədə 3 hesab;
+- Gemini sərfi: videoya 1 şərh + 1 kadr yoxlaması.
+
+**Söndürmə (Variables):**
+- `HESAB_VIDEO=0` — hamısı.
+- `HESAB_FACEBOOK=0`, `HESAB_INSTAGRAM=0`.
+- `HESAB_TIKTOK=0` (tiktok.yml).
+- YouTube standartda **getmir** (`YOUTUBE_ATLA`-da `hesab`, dünya və X kimi). Açmaq sahibin qərarıdır.
+
+**Platformanın xəbərdarlığı və silinmə** — hansı siqnal API-dən oxunur, ayrıca yoxlanır (qərar gözləyənlərə bax).
+
 ## Seçimlərimiz
 
 | Nə | Nə etdik | Niyə |

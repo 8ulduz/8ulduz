@@ -458,7 +458,7 @@ test("kanal: the workflow ships the module and the list, passes the switches and
   assert.ok(secStep.includes("GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}"), "kadrları seçim addımı yoxlayır");
   assert.ok(wf.indexOf("- name: ffmpeg və şrift") > 0 && wf.indexOf("- name: ffmpeg və şrift") < sa, "ffmpeg seçimdən əvvəl");
   assert.ok(!wf.includes("Kanal: kadrları yoxla") && !wf.includes("kanal-kadr"), "ayrıca addım yoxdur (iş 45960946624)");
-  assert.match(wf, /options: \[avtomatik, hava, xeber, maraqli, dunya, x, kanal\]/);
+  assert.match(wf, /options: \[avtomatik, hava, xeber, maraqli, dunya, x, kanal, hesab\]/);
   // Sənəd: sahibin sözləri, köhnəlmiş Telegram sətri yoxdur.
   const doc = read("docs/sosial-video.md");
   assert.ok(doc.includes("«qutab bölməsi ilə razı deyiləm. Baku VS də sosil şəbəkələrdən götürüb öz komentini verib. Biz bunu da etməliyik»") && doc.includes("«A B ni də.. B tək oxuaz la məhdud qalmasın»"));
