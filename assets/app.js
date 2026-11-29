@@ -2240,7 +2240,7 @@ function homeView() {
     const all = (c.slug === "idman" ? S.data.articles : remaining).filter(a => a.category === c.slug), own = all.filter(fresh);
     return lazySection(catSection(c, byDate(own.length >= 4 ? own : all.length ? all : homeArchive(c.slug))));
   }).join("");
-  return top + secs + optional(() => unifiedVideo(byDate(m.filter(a => a.video)))) + optional(() => photoStrip(m.filter(fresh))) + `<details class="service-panel"${S.svcOpen ? " open" : ""}><summary>İdman nəticələri və cədvəllər ▾</summary>${S.svcOpen || S.fbView ? optional(() => footballBlock(S.data.articles)) : ""}</details>` + `<details class="service-panel"><summary>Yol və hava ▾</summary>${optional(alertStrip)}</details>`;
+  return top + secs + optional(() => unifiedVideo(byDate(m.filter(a => a.video)))) + optional(() => photoStrip(m.filter(fresh))) + `<details class="service-panel" data-fb${S.svcOpen ? " open" : ""}><summary>İdman nəticələri və cədvəllər ▾</summary>${S.svcOpen || S.fbView ? optional(() => footballBlock(S.data.articles)) : ""}</details>` + `<details class="service-panel"><summary>Yol və hava ▾</summary>${optional(alertStrip)}</details>`;
 }
 // Paylaşma siyahısı (updater.update_share_index): hissə = id-nin ilk iki hex rəqəmi, 256 fayl, biri ~8 KB gzip (2026-11-09-a qədər 32 fayl,
 // `>> 3`, biri ~54 KB gzip — bir sətir üçün). Keçid dövrü: fayl yoxdursa və ya "parts" 256 deyilsə (updater hələ köhnə bölgü ilə yazır)
@@ -3770,7 +3770,7 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("toggle", (e) => {
   const d = e.target;
-  if (d.classList?.contains("service-panel")) S.svcOpen = d.open; // nəticə/cədvəl düyməsi paneli bağlamasın
+  if (d.matches?.("[data-fb]")) S.svcOpen = d.open; // nəticə/cədvəl düyməsi paneli bağlamasın; yalnız futbol paneli («Yol və hava» onu açmasın)
   if (!d.classList?.contains("altpop") || !d.open) return;
   const t = d.querySelector("template"); if (t) t.replaceWith(t.content);
   document.querySelectorAll("details.altpop[open]").forEach(x => { if (x !== d) x.open = false; });
@@ -3829,7 +3829,7 @@ const socNow = /[?&]s=[0-9a-f]{16}/.test(location.hash) && loadSocial();
 afterNews(() => { socNow || loadSocial(); loadSources(); loadVideo(); loadFootball(); loadAds(); loadLocal(); });
 afterNews(() => setTimeout(wantSports, SPORTS_DELAY_MS));
 afterNews(() => idle(() => loadOg(), 1500, 8000)); // og xəritəsi lentdən sonra, boş anda (H1, 2026-11-09)
-document.addEventListener("toggle", e => { if (e.target.matches?.(".service-panel")) { wantSports(); if (e.target.open) renderView(); } }, true); // oxucu özü açıb: məzmun dərhal
+document.addEventListener("toggle", e => { if (e.target.matches?.("[data-fb]")) { wantSports(); if (e.target.open) renderView(); } }, true); // oxucu özü açıb: məzmun dərhal
 loadMarkets(); loadStatus();
 setInterval(() => pollNews(), POLL_MS);
 addEventListener("scroll", () => {

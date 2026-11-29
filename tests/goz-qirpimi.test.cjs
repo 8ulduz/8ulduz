@@ -89,3 +89,16 @@ test('audit 2026-11-29: the open Tıxac page refreshes its measurement by itself
   assert.ok(load.includes('if (S.tixLoading || Date.now() - (S.tixAt || 0) < 5 * 60e3) return;'), '5 dəqiqədən tez sorğu getmir');
   assert.ok(load.includes('if (route().name === "traffic") { if (ok) renderView(); }'), 'gələn ölçü səhifəni özü çəkir (təxirə düşmür)');
 });
+
+// 2026-11-29: S.svcOpen istənilən «service-panel» açılanda qoyulurdu — «Yol və hava»nı açan oxucuda üstündəki «İdman nəticələri və
+// cədvəllər» paneli də açılır, futbol modulu yüklənirdi (əvvəl növbəti çəkilişdə, panel dərhal çəkiləndən bəri həmin an: tapılan panel
+// aşağı itələnirdi). Bayraq yalnız futbol panelinindir.
+test('gözqırpımı: opening «Yol və hava» does not open the football panel — S.svcOpen belongs to the football panel only', () => {
+  const app = read('assets/app.js');
+  assert.ok(app.includes('`<details class="service-panel" data-fb${S.svcOpen ? " open" : ""}><summary>İdman nəticələri və cədvəllər ▾</summary>'), 'futbol paneli nişanlıdır');
+  assert.ok(app.includes('`<details class="service-panel"><summary>Yol və hava ▾</summary>'), '«Yol və hava» nişansızdır');
+  assert.equal((app.match(/data-fb(?![a-z])/g) || []).length, 3, 'şablon + iki işləyici (data-fbtab ayrıdır)');
+  assert.ok(app.includes('if (d.matches?.("[data-fb]")) S.svcOpen = d.open;'), 'bayrağı yalnız futbol paneli dəyişir');
+  assert.ok(app.includes('if (e.target.matches?.("[data-fb]")) { wantSports(); if (e.target.open) renderView(); } }, true);'), 'idman faylı və çəkiliş yalnız futbol paneli üçün');
+  assert.ok(!/classList\?\.contains\("service-panel"\)|matches\?\.\("\.service-panel"\)/.test(app), 'köhnə ümumi yoxlama qalmayıb');
+});
