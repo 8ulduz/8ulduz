@@ -19,7 +19,7 @@ Ona görə mətnlər burada hazırdır, kopyalayıb hər tətbiqdə yapışdırm
 | Instagram | https://www.instagram.com/8ulduz.az/ |
 | TikTok | https://www.tiktok.com/@8ulduz.az |
 | YouTube | https://www.youtube.com/@8ULDUZ |
-| X | https://x.com/8ulduz |
+| X | (müvəqqəti gizli; aşağıdakı qeydə bax) |
 | LinkedIn | https://www.linkedin.com/in/s%C9%99kkiz-ulduz-605537449/ |
 | E-poçt | info@8ulduz.az |
 
@@ -94,3 +94,7 @@ Ona görə mətnlər burada hazırdır, kopyalayıb hər tətbiqdə yapışdırm
 ## Saytda
 
 İzlə panelində bütün hesablar öz loqosu və rəngi ilə var, YouTube da daxil (`assets/config.js` → `follow`). Hesab ünvanı dəyişsə, əvvəl `config.js`, sonra bu səhifə və hər şəbəkənin profili yenilənir.
+
+## X izləmə keçidi (müvəqqəti gizli)
+
+2026-11-29: X paylaşımı olmadığına görə («X_API_KEY» və s. sirlər boşdur) saytın «izləyin» siyahısından öz X keçidi gizlədildi: `assets/config.js` `follow.x` boşdur, iOS `Catalog.followLinks`-dən çıxarıldı. X açarları qoşulanda geri qaytarın: `follow.x: "https://x.com/8ulduz"` və iOS-da `FollowLink(label: "X", url: "https://x.com/8ulduz", symbol: "at")`.
