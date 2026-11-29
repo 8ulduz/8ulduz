@@ -381,6 +381,20 @@ class GateTest(Base):
                          [(ids[0], "g1", "idman"), (ids[1], "g2", "iqtisadiyyat")])
         self.assertEqual(list(self.tmp.rglob("*.tmp")), [])
 
+    def test_text_refused_by_the_content_gate_is_not_kept_in_the_public_state_file(self):
+        """Kod auditi 2026-11-29: vəziyyət faylı (data/oz/derc.json) main-dədir və saytdan açıq oxunur. Qaydanın rədd etdiyi xəbərin
+        başlığı «blocked» siyahısında qalırdı. Sahibin təsdiqini gözləyən xəbərin başlığı isə qalır (sahib onu görməlidir)."""
+        item = xeber("g1")
+        with patch.dict(content_policy.AZ_SOURCES):
+            del content_policy.AZ_SOURCES[ox.SOURCE]
+            res = self.run_cycle(at(10), [("f2", Mod([item]), HAMISI)])
+        self.assertEqual([(b["why"], b["title"]) for b in res["blocked"]], [("icazəli siyahıda deyil", "")])
+        self.assertNotIn(item["title"], json.dumps(self.state(), ensure_ascii=False), "rədd edilən mətn faylın heç yerində qalmır")
+        title = "Prezident İlham Əliyev yeni sərəncam imzalayıb"
+        with d.registered():
+            res = self.run_cycle(at(11), [("f2", Mod([xeber("r1", title=title)]), HAMISI)])
+        self.assertEqual([(b["key"], b["title"]) for b in res["blocked"]], [("r1", title)])
+
     def test_leadership_text_and_unsafe_link_are_blocked(self):
         mod = Mod([xeber("r1", title="Prezident İlham Əliyev yeni sərəncam imzalayıb"),
                    xeber("r2", "iqtisadiyyat", link="javascript:alert(1)"),

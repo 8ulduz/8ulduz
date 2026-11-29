@@ -250,8 +250,10 @@ def _err(st, res, now, msg):
         st["errors"] = (st["errors"] + [{"ts": _iso(now), "msg": msg}])[-20:]
 
 
-def _block(st, res, now, q, why):
-    row = {"key": q.get("key") or "", "title": str((q.get("item") or {}).get("title") or "")[:140], "why": str(why)[:160],
+def _block(st, res, now, q, why, title=True):
+    """Rədd qeydi. title=False: məzmun qapısının (qayda, redaksiya süzgəci) rədd etdiyi mətnin başlığı saxlanmır — vəziyyət faylı
+    (data/oz/derc.json) main-dədir, saytdan açıq oxunur; qapıdan keçməyən mətn orada da olmamalıdır (kod auditi 2026-11-29)."""
+    row = {"key": q.get("key") or "", "title": str((q.get("item") or {}).get("title") or "")[:140] if title else "", "why": str(why)[:160],
            "ts": _iso(now)}
     res["blocked"].append(row)
     st["blocked"] = (st["blocked"] + [row])[-50:]
@@ -709,9 +711,12 @@ def _publish(root, st, now, res):
             res["held"].append({"key": q["key"], "title": str(item.get("title") or ""), "why": why})
             continue
         st["queue"].remove(q)
+        refused = False
         try:
             r = row(item, now)
             block = gate(item, r)
+            # sahibin təsdiqini gözləyən xəbərin («rəhbərliyin adı keçir») başlığı qalır: sahib onu görməlidir
+            refused = bool(block) and (block.startswith("redaksiya süzgəci") or block == content_policy.violation(r))
             path = _path(root, ("xeber", r["id"], "index.html"))
             if not block and path.exists():
                 block = "bu açarın səhifəsi artıq var"   # vəziyyət faylı itsə belə xəbər ikinci dəfə dərc olunmur
@@ -720,7 +725,7 @@ def _publish(root, st, now, res):
         except Exception as e:
             block = f"xəta: {type(e).__name__}: {e}"
         if block:
-            _block(st, res, now, q, block)
+            _block(st, res, now, q, block, title=not refused)
             continue
         last = {"id": r["id"], "key": q["key"], "ts": r["publishedAt"], "topic": topic, "title": r["title"]}
         st["out"].append(last)
