@@ -99,7 +99,8 @@ async function s3(cfg, method, name, { body, type, cache, f = globalThis.fetch, 
   const url = `${cfg.endpoint}/${enc(cfg.bucket)}/${name.split("/").map(enc).join("/")}`;
   const headers = sign({ method, url, headers: { ...(type ? { "content-type": type } : {}), ...(cache ? { "cache-control": cache } : {}) },
     hash: sha256(body || ""), key: cfg.key, secret: cfg.secret, now });
-  const r = await f(url, { method, headers, body, redirect: "manual" });
+  // Hədd: 3 MB-lıq PUT da R2-yə bir neçə saniyədir; asılı qalan sorğu işin 5 dəqiqəsini yemir (2026-11-29 auditi).
+  const r = await f(url, { method, headers, body, redirect: "manual", signal: AbortSignal.timeout(60000) });
   const text = method === "GET" || !r.ok ? await r.text() : "";
   const code = (/<Code>([^<]+)<\/Code>/.exec(text) || [])[1] || "";
   return { status: r.status, ok: r.ok, text, code };
@@ -107,7 +108,7 @@ async function s3(cfg, method, name, { body, type, cache, f = globalThis.fetch, 
 // Oxucunun görəcəyi ünvan: Range ilə 206, video/mp4, yönləndirmə yoxdur (3xx bfcache-i söndürür, AGENTS.md sürət siyahısı 2).
 async function publicCheck(url, f = globalThis.fetch) {
   let r;
-  try { r = await f(url, { headers: { range: "bytes=0-1023" }, redirect: "manual" }); } catch (e) { return `açıq ünvan soruşulmadı (${e.message})`; }
+  try { r = await f(url, { headers: { range: "bytes=0-1023" }, redirect: "manual", signal: AbortSignal.timeout(20000) }); } catch (e) { return `açıq ünvan soruşulmadı (${e.message})`; }
   const type = String(r.headers.get("content-type") || "");
   if (r.status >= 300 && r.status < 400) return `açıq ünvan yönləndirir (${r.status} → ${r.headers.get("location")})`;
   if (r.status !== 206) return `açıq ünvan ${r.status} verdi (Range üçün 206 gözlənilir; öz domen R2-yə qoşulubmu?)`;
@@ -126,11 +127,17 @@ async function yukle({ file, id, env = process.env, fetch: f = globalThis.fetch,
   const put = await s3(cfg, "PUT", name, { body: buf, type: "video/mp4", cache: "public, max-age=31536000, immutable", f, now });
   if (!put.ok) { log(`veb-video: R2-yə yazılmadı (${put.status} ${put.code})`); return { failed: `put ${put.status} ${put.code}` }; }
   const why = await publicCheck(url, f);
-  if (why) { log(`veb-video: ${why} — siyahıya yazılmadı, zolaq YouTube oynadıcısı ilə qalır`); return { failed: why }; }
+  if (why) {
+    // Siyahıya düşməyən fayl R2-də qalmasın: köhnə faylları yalnız siyahıdan silirik, bu fayl heç vaxt silinməzdi (2026-11-29 auditi).
+    await s3(cfg, "DELETE", name, { f, now }).catch(() => {});
+    log(`veb-video: ${why} — siyahıya yazılmadı, zolaq YouTube oynadıcısı ilə qalır`); return { failed: why };
+  }
   // Siyahı S3 API ilə oxunur (keşsiz). 404 — ilk dəfə; başqa xəta: yazılmır (köhnə siyahı yarımçıq siyahı ilə əvəzlənməsin).
   const got = await s3(cfg, "GET", "index.json", { f, now });
   let old = [];
-  if (got.status === 200) { try { old = JSON.parse(got.text).items || []; } catch { log("veb-video: index.json oxunmadı — yenidən qurulur"); } }
+  // Pozulmuş siyahı yalnız təzə videodan ibarət siyahı ilə əvəzlənmir: əvvəl əvəzlənirdi, saytdakı bütün öz videolar YouTube-a qayıdırdı
+  // və faylları R2-də sahibsiz qalırdı (2026-11-29 auditi). Düzəltmək: bucket-dəki index.json-u silin (növbəti video yenisini qurur).
+  if (got.status === 200) { try { old = JSON.parse(got.text).items || []; } catch { log("veb-video: index.json pozulub (JSON deyil) — siyahı yazılmadı; bucket-dəki index.json-u silin, docs/veb-video.md"); return { failed: "index json" }; } }
   else if (got.status !== 404) { log(`veb-video: index.json oxunmadı (${got.status} ${got.code}) — siyahı yazılmadı`); return { failed: `index ${got.status}` }; }
   const t = new Date(now).toISOString().slice(0, 19) + "Z";
   const all = [{ v: id, t, b: buf.length }, ...old.filter(x => x && ID.test(String(x.v || "")) && x.v !== id)];

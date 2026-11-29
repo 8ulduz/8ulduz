@@ -338,6 +338,9 @@ async function startUpload(f, access, resource, size, opt) {
   }
   return { reason: "network" };
 }
+// Bir PUT-un həddi: fayl ≤ ~25 MB, 120 s-də ~1,7 Mbit/s kifayətdir. Əvvəl 300 s idi: 4 cəhd × (300 + 30) s işin 15 dəqiqəlik həddini
+// aşırdı, iş öldürülürdü və state yazılmırdı (2026-11-29 auditi). İndi ən pis hal ~10 dəqiqədir.
+const PUT_MS = 120000;
 async function sendFile(f, session, buf, opt) {
   const size = buf.length;
   let from = 0, last = "";
@@ -345,7 +348,7 @@ async function sendFile(f, session, buf, opt) {
     if (i) await sleep(opt.retryMs * 2 ** (i - 1));
     const headers = { "content-type": "video/mp4" };
     if (from) headers["content-range"] = `bytes ${from}-${size - 1}/${size}`;
-    const r = await f(session, { method: "PUT", headers, body: buf.subarray(from), redirect: "manual", signal: AbortSignal.timeout(300000) }).catch(e => ({ err: e }));
+    const r = await f(session, { method: "PUT", headers, body: buf.subarray(from), redirect: "manual", signal: AbortSignal.timeout(PUT_MS) }).catch(e => ({ err: e }));
     if (!r.err && (r.status === 200 || r.status === 201)) return { ok: true, video: await r.json().catch(() => ({})) };
     if (!r.err && r.status !== 308 && !RETRY_HTTP.has(r.status)) {
       const j = await r.json().catch(() => ({}));
