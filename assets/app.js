@@ -1141,7 +1141,9 @@ const RENDER_GAP_MS = 400, FIRST_RENDER_HOLD_MS = 2500;
 function armBusy(ms, n = 0) { clearTimeout(S.busyT); S.busyT = setTimeout(() => { if (!S.renderPending) return; if (!readerBusy()) requestRender(S.renderWhole); else if (n < 300) armBusy(2000, n + 1); }, ms); S.busyT?.unref?.(); }
 function requestRender(whole = true) {
   S.renderWhole ||= whole;
-  if (readerBusy()) { S.renderPending = true; syncNewPill(); armBusy(8500); return; }
+  // Ekranda gözləmə yer tutucusu (skelet, «Yüklənir…») varsa oxucu məhz bu məzmunu gözləyir: çəkiliş təxirə düşmür. Əvvəl toxunuşla açılan
+  // futbol bloku, liqa və komanda səhifəsi modul/məlumat gələndən sonra da 8,5 s (səhifə aşağıdadırsa yuxarı qayıdana qədər) boş qalırdı (2026-11-29).
+  if (readerBusy() && !$("#view .skel,#view [data-w]")) { S.renderPending = true; syncNewPill(); armBusy(8500); return; }
   S.renderPending = false; S.pendingNew = 0; syncNewPill();
   if (!S.data) return; // xəbərlər gələndə birinci çəkiliş hamısını götürür
   if (S.renderQueued) return;
@@ -2110,12 +2112,12 @@ function fbLeagues() {
 }
 // Cədvəl hansı günün oyunlarına qədərdir.
 // Futbol bloku tənbəl modulda (futbol.js): yalnız blok çəkiləndə — panel açıq ikən və ya liqa səhifəsində — yüklənir, əsas kod ~5,6 KB yüngülləşir
-const loadFb = () => S.fbMod ||= import("./futbol.js").then(m => { S.fbView = m.view; requestRender(false); }).catch(() => { S.fbMod = null; });
+const loadFb = () => S.fbMod ||= import("./futbol.js").then(m => { S.fbView = m.view; renderView(); }).catch(() => { S.fbMod = null; });
 const fbHelpers = () => ({ S, MONTHS, esc, sized, decode, lc, byDate, teamHref, teamSlug, safeHref, clubAz, ordTur, shortDT, OUT, txt, fbLeagues, requestRender, FL, LIQA });
 function footballBlock(list) {
   wantSports();
   loadFb();
-  return S.fbView ? S.fbView(fbHelpers(), list) : '<p class="empty">Yüklənir…</p>';
+  return S.fbView ? S.fbView(fbHelpers(), list) : '<p class="empty" data-w>Yüklənir…</p>';
 }
 function ordTur(n) {
   const v = Number(n); if (!Number.isFinite(v)) return String(n || "");
@@ -2550,7 +2552,7 @@ function preTeam() {
   if (S.teamPre) return;
   S.teamPre = true;
   for (const [f, rel] of [["komanda.js", "modulepreload"], ["komanda.css", "preload"]]) { const l = newEl("link"); l.rel = rel; if (rel === "preload") l.as = "style"; l.href = `${ASSET}${f}`; document.head?.append?.(l); }
-  teamModule().catch(() => {});
+  teamModule().catch(() => { S.teamMod = S.teamPre = null; }); // alınmayan öncədən yükləmə yadda qalmır: növbəti toxunuş yenidən cəhd edir
 }
 function teamView(r) {
   if (S.teamPage) return S.teamPage.view(r);
@@ -2559,8 +2561,8 @@ function teamView(r) {
     const css = new Promise(done => { const link = newEl("link"); link.rel = "stylesheet"; link.href = `${ASSET}komanda.css`; link.onload = link.onerror = done; document.head.append(link); });
     Promise.all([teamModule(r), css]).then(([{ mountTeam }]) => {
       S.teamPage = mountTeam({ S, esc, card, byDate, sized, shortDT, ordinal: ordTur, ago, decode, clubMatches, topics: SPORT_TEAMS.flatMap(g => g.items).filter(t => t.name !== "Milli komanda"), withArchive, loadArchive, months: MONTHS, requestJSON, freshUrl, requestRender: teamRender });
-      requestRender(false);
-    }).catch(() => { S.teamLoading = false; S.teamMod = null; S.teamFailedAt = Date.now(); requestRender(false); });
+      teamRender();
+    }).catch(() => { S.teamLoading = false; S.teamMod = null; S.teamFailedAt = Date.now(); teamRender(); });
   }
   return S.teamFailedAt ? netErr("Komanda səhifəsi açılmadı") : skeleton();
 }
@@ -3822,7 +3824,7 @@ const socNow = /[?&]s=[0-9a-f]{16}/.test(location.hash) && loadSocial();
 afterNews(() => { socNow || loadSocial(); loadSources(); loadVideo(); loadFootball(); loadAds(); loadLocal(); });
 afterNews(() => setTimeout(wantSports, SPORTS_DELAY_MS));
 afterNews(() => idle(() => loadOg(), 1500, 8000)); // og xəritəsi lentdən sonra, boş anda (H1, 2026-11-09)
-document.addEventListener("toggle", e => { if (e.target.matches?.(".service-panel")) { wantSports(); if (e.target.open) requestRender(false); } }, true);
+document.addEventListener("toggle", e => { if (e.target.matches?.(".service-panel")) { wantSports(); if (e.target.open) renderView(); } }, true); // oxucu özü açıb: məzmun dərhal
 loadMarkets(); loadStatus();
 setInterval(() => pollNews(), POLL_MS);
 addEventListener("scroll", () => {
