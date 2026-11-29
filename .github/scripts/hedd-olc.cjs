@@ -5,11 +5,13 @@ const env = process.env, V = env.FB_GRAPH_VERSION || "v23.0", root = `https://gr
 const tok = env.FB_PAGE_TOKEN, page = env.FB_PAGE_ID;
 const get = async u => { try { const r = await fetch(u, { signal: AbortSignal.timeout(20000) }); return { s: r.status, j: await r.json(), h: Object.fromEntries([...r.headers].filter(([k]) => /usage|business-use|app-usage/i.test(k))) }; } catch (e) { return { s: 0, j: { xeta: String(e) } }; } };
 const q = `access_token=${encodeURIComponent(tok)}`;
-const gizle = o => JSON.parse(JSON.stringify(o).replace(new RegExp(tok.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"), "***"));
+const gizle = o => JSON.parse(JSON.stringify(o).replace(/EAA[A-Za-z0-9]+/g, "***").replace(new RegExp(tok.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"), "***"));
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const rep = [], now = Date.now(), gun = t => now - Date.parse(t) < 86400e3;
-  const p = await get(`${root}${page}?fields=name,instagram_business_account&${q}`);
+  const p = await get(`${root}${page}?fields=name,access_token,instagram_business_account&${q}`);
+  const pq = p.j?.access_token ? `access_token=${encodeURIComponent(p.j.access_token)}` : q;
+  if (p.j?.access_token) delete p.j.access_token;
   const ig = env.IG_USER_ID || p.j?.instagram_business_account?.id;
   rep.push(`səhifə: ${p.j?.name || JSON.stringify(gizle(p.j)).slice(0, 200)}; ig: ${ig ? "var" : "yoxdur"}`);
   const lim = await get(`${root}${ig}/content_publishing_limit?fields=quota_usage,config&${q}`);
