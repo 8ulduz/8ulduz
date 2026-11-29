@@ -3880,13 +3880,6 @@ setInterval(() => {
   if ((n === "home" || n === "traffic") && S.data) renderView();
 }, 60e3);
 
-if (ASSISTANT_ON) afterNews(() => import("./assistant.js").then(({ mountAssistant }) => mountAssistant({
-  getSnapshot: () => ({ articles: S.data?.articles || [], newsAt: S.data?.updatedAt, categories: CATS, cities: CITIES, road: localRoadItems(S.data?.articles || []), sportsAt: S.sports?.updatedAt, leagues: fbLeagues().map(l => ({...l, updatedAt: l.world ? S.sports?.updatedAt : S.football?.updatedAt})) }),
-  wxCode,
-})).catch(() => {}));
+// Köməkçi və sürücü rejimi (config.js: assistant, driver — hələlik false): qoşulması tənbəl moduldadır (rejim.js), yalnız açıq olanda yüklənir.
+if (ASSISTANT_ON || DRIVER_ON) afterNews(() => import("./rejim.js").then(m => m.start({ S, CATS, CITIES, localRoadItems, fbLeagues, wxCode, savedList, storage, renderLangs, assistant: ASSISTANT_ON, driver: DRIVER_ON })).catch(() => {}));
 afterNews(() => import('./source-stats.js').then(({mountSourceStats}) => mountSourceStats({code:window.SITE_CONFIG?.goatcounter, getArticles:()=>[...(S.data?.articles || []),...savedList()]})).catch(()=>{}));
-if (DRIVER_ON) afterNews(() => import('./reader.js').then(({mountReader}) => mountReader({
-  getArticles:()=>[...(S.data?.articles || []),...savedList()],
-  driverEnabled:()=>storage.getItem('8ulduz-driver')==='on',
-  setDriver:on=>{storage.setItem('8ulduz-driver',on?'on':'off');renderLangs();},
-})).catch(()=>{}));
