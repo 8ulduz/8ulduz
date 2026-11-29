@@ -417,6 +417,18 @@ const NOV_AD = { turk: "türkcə söz", herf: "hərf səhvi və ya nöqtəsiz ya
 const izah = r => r.subheli.slice(0, 12).map(x => `«${x.soz}» — ${NOV_AD[x.nov]}${x.teklif ? ` (${x.teklif})` : ""}`).join("; ")
   + (r.subheli.length > 12 ? `; və daha ${r.subheli.length - 12}` : "");
 
+// Başlıq və cümlə böyük hərflə başlayır («aktyor Şahin Nəsirov…» → «Aktyor Şahin Nəsirov…»; i → İ). Oxunuş lüğətindəki xarici ad
+// («iPhone», «eBay») olduğu kimi qalır. Deterministik düzəlişdir: Gemini-yə getmir.
+function boyukBasla(s, opt = {}) {
+  const t = String(s ?? ""), m = t.match(/^([«"“(\s]*)(\p{L}[\p{L}\p{N}'-]*)/u);
+  if (!m || !/^\p{Ll}/u.test(m[2])) return t;
+  let L = null;
+  try { L = opt.lugat || lugat(opt.dil || "az", opt); } catch { return t; }
+  if (/^\p{Ll}+\p{Lu}/u.test(m[2]) || L.oxunus.has(m[2]) || L.qisaltma.has(m[2])) return t;       // iPhone, eBay, iOS
+  const h = m[2][0], B = h === "i" ? "İ" : h === "ı" ? "I" : h.toUpperCase();
+  return m[1] + B + t.slice(m[1].length + 1);
+}
+
 // Bu dilin lüğəti varmı (.github/dil/<kod>/). Yoxdursa qapı o dildə işləmir (çoxdilli videolar: hər dilin öz lüğəti lazımdır).
 // MECBURI dillərdə lüğət olmalıdır: fayl yoxdursa (iş axını onu yükləməyib) bu «yoxlanmır» yox, «yoxlama alınmadı»dır — qapı bağlıdır.
 const MECBURI = new Set(["az"]);
@@ -455,5 +467,5 @@ function main(argv = process.argv.slice(2)) {
 
 if (require.main === module) process.exitCode = main();
 
-module.exports = { lugat, varmi, MECBURI, duzelir, yol, taniyir, turkdur, oxsar, noqteli, yaziYoxla, metnYoxla, videoYoxla, izah, skelet, sade, menbedeVar, menbeAdlari,
+module.exports = { lugat, varmi, MECBURI, boyukBasla, duzelir, yol, taniyir, turkdur, oxsar, noqteli, yaziYoxla, metnYoxla, videoYoxla, izah, skelet, sade, menbedeVar, menbeAdlari,
   lowerAz, NOV_AD, SERT, YUMSAQ, YUMSAQ_MAX, KOK };

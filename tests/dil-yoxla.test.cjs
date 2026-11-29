@@ -174,6 +174,16 @@ test("dil qapısı: every text path asks it, and a refused text goes back to Gem
   g = gemini([{ title: "Başqa başlıq", text: yaxsi }]);
   r = await VS.dilDovresi(a.title, pis, S, yoxla, { env, fetch: g.f, log: () => {}, basliq: false });
   assert.deepEqual([r.why, r.title], ["", a.title]);
+  // 6a) Bizim yazdığımız başlıq böyük hərflə başlayır (deterministik; Gemini çağırılmır); xarici ad («iPhone») olduğu kimi qalır.
+  g = gemini([{ title: "x", text: yaxsi }]);
+  r = await VS.dilDovresi("çatalcada güclü yağış dərəni daşdırdı", yaxsi, S, yoxla, { env, fetch: g.f, log: () => {} });
+  assert.deepEqual([r.why, r.title, g.sorgular.length], ["", "Çatalcada güclü yağış dərəni daşdırdı", 0]);
+  assert.equal(DY.boyukBasla("aktyor Şahin Nəsirov küçə həyatı yaşayır"), "Aktyor Şahin Nəsirov küçə həyatı yaşayır");
+  assert.equal(DY.boyukBasla("istanbulda qar yağıb"), "İstanbulda qar yağıb");
+  assert.equal(DY.boyukBasla("«ığdırda» yeni yol"), "«Iğdırda» yeni yol");
+  assert.equal(DY.boyukBasla("iPhone 17 satışa çıxıb"), "iPhone 17 satışa çıxıb");
+  assert.equal(DY.boyukBasla("5 nəfər xilas edilib"), "5 nəfər xilas edilib");
+  assert.equal(DY.boyukBasla("Bakıda yağış"), "Bakıda yağış");
   // 7) Söndürmə yalnız dəyişənlə: VIDEO_DIL_QAPI=0.
   assert.equal(VS.dilQapi(a.title, pis, S, { VIDEO_DIL_QAPI: "0" }), null);
   assert.equal(VS.dilQapi(a.title, pis, S, {}).kecir, false);
