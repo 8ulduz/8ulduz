@@ -539,3 +539,25 @@ test('Videolent audit 2026-11-29: the first video is not raced by the next one, 
   try { assert.equal((await load(Date.now() + 1e9)).length, 1); } finally { globalThis.fetch = was; }
   assert.ok(/\/live\/m\/\d+\/reels\.json$/.test(seen[0][0]) && seen[0][1] instanceof AbortSignal, 'canlı sorğu vaxt həddi ilə gedir');
 });
+
+// Audit 2026-11-29: «8u-reels-at» yalnız lent bağlananda silinirdi. Lentdən «Xəbəri oxu» ilə (bütün vərəq mənbəyə keçir) çıxan oxucu sonra
+// sayta təzədən gəlib ana səhifəni yeniləyəndə (30 dəqiqə ərzində) lent yenidən açılırdı. Sayta təzə gəliş lent sessiyasını bitirir.
+test('Videolent audit 2026-11-29: a fresh visit ends the feed session — a later reload does not reopen the feed; reload, Back and a discarded tab still return to the video', () => {
+  const vm = require('node:vm');
+  const index = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8').replace(/\r\n/g, '\n');
+  const block = index.match(/try \{\s*var ra = JSON\.parse\(sessionStorage\.getItem\("8u-reels-at"\)[\s\S]*?\} catch \(e\) \{\}/);
+  assert.ok(block, 'açılış skriptində lent qayıdışı bloku');
+  const boot = (type, { key = { k: '2125245555639042179', t: Date.now() - 60e3 }, discarded = false, hash = '' } = {}) => {
+    const store = new Map(key ? [['8u-reels-at', JSON.stringify(key)]] : []), moves = [];
+    vm.runInNewContext(block[0], { JSON, Date, sessionStorage: { getItem: k => store.get(k) ?? null, removeItem: k => store.delete(k) }, performance: { getEntriesByType: () => [{ type }] },
+      document: { wasDiscarded: discarded }, location: { hash }, history: { replaceState: (a, b, url) => moves.push(url) } });
+    return { kept: store.has('8u-reels-at'), moves };
+  };
+  assert.deepEqual(boot('navigate'), { kept: false, moves: [] }, 'təzə gəliş: açar silinir, lent açılmır');
+  assert.deepEqual(boot('reload', { key: null }), { kept: false, moves: [] }, 'sonrakı yeniləmə: lent açılmır');
+  assert.deepEqual(boot('reload'), { kept: true, moves: ['#/videolent?r=2125245555639042179'] }, 'lent açıq ikən yeniləmə: həmin video');
+  assert.deepEqual(boot('back_forward'), { kept: true, moves: ['#/videolent?r=2125245555639042179'] }, 'mənbədən geri: həmin video');
+  assert.deepEqual(boot('navigate', { discarded: true }), { kept: true, moves: ['#/videolent?r=2125245555639042179'] }, 'telefon vərəqi boşaldıb (WhatsApp-a paylaşım): həmin video');
+  assert.deepEqual(boot('reload', { key: { k: '2125245555639042179', t: Date.now() - 31 * 60e3 } }), { kept: true, moves: [] }, '30 dəqiqədən köhnə: açılmır');
+  assert.deepEqual(boot('reload', { hash: '#/videolent?r=1' }), { kept: true, moves: [] }, 'ünvan artıq lentdir');
+});
