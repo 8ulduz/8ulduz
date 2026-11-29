@@ -638,6 +638,36 @@ class FastCycleReliefTest(unittest.TestCase):
         self.assertTrue(entry["late"])
         self.assertEqual(entry["err"], "TimeoutError")
 
+    def test_a_silent_feed_is_asked_once_per_cycle(self):
+        """Kod auditi 2026-11-29: şəbəkə xətası vermiş ünvan eyni dövrədə bir də soruşulurdu (8 s + 10 s): bir susan lent dövrəni
+        5–8 saniyədən 20 saniyəyə çıxarırdı. İndi ikinci oxu həmin ünvanı ötürür, ehtiyatı olan mənbədə birbaşa ehtiyata keçir."""
+        asked = []
+        def direct(url, items=()):
+            asked.append(url)
+            return list(items)
+        old = {"items": [{"link": "https://femida.az/1"}], "at": 1}
+        with patch.object(updater, "_fetch_conditional", side_effect=TimeoutError("timed out")), patch.object(updater, "_load_direct", direct):
+            entry = updater.fetch_feed_fast(self.feed, old)
+        self.assertEqual(asked, [], "ehtiyatı olmayan mənbə: eyni ünvan təkrar soruşulmur")
+        self.assertEqual((entry["items"], entry["fails"]), (old["items"], 1), "son nəticə qalır, xəta sayılır")
+        self.assertIn("TimeoutError", entry["err"])
+        self.assertIsNone(updater._JUST_FAILED.url, "iz növbəti lentə keçmir")
+        report = next(f for f in updater.FEEDS if f[0] == "Report")
+        alt = updater.DIRECT_ALT["Report"][0]
+        fresh = [{"link": "https://report.az/2"}]
+        with patch.object(updater, "_fetch_conditional", side_effect=updater.urllib.error.URLError("timed out")), \
+                patch.object(updater, "_load_direct", lambda url: direct(url, fresh if url == alt else ())):
+            entry = updater.fetch_feed_fast(report, None)
+        self.assertEqual(asked, [alt], "ehtiyatı olan mənbə: susan ünvan ötürülür, ehtiyat ünvan soruşulur")
+        self.assertEqual((entry["items"], entry["err"], entry["url"]), (fresh, None, alt))
+        # Pozuq XML və HTTP xətası şəbəkə xətası deyil: ünvan əvvəlki kimi yenidən oxunur (yumşaq oxuyucu, bloklanma yoxlaması)
+        for error in (updater.ET.ParseError("pozuq"), updater.urllib.error.HTTPError(self.feed[1], 403, "Forbidden", None, None)):
+            del asked[:]
+            with patch.object(updater, "_fetch_conditional", side_effect=error), patch.object(updater, "_load_direct", lambda url: direct(url, fresh)):
+                entry = updater.fetch_feed_fast(self.feed, None)
+            self.assertEqual(asked, [self.feed[1]], type(error).__name__)
+            self.assertEqual(entry["items"], fresh)
+
     def test_a_paused_feed_is_tried_again(self):
         old = {"items": [{"link": "https://femida.az/1"}], "pausedAt": updater.time.time() - updater.FEED_RETRY_S - 1, "fails": 3}
         with patch.object(updater, "_fetch_conditional", return_value=[{"link": "https://femida.az/2"}]):

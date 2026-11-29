@@ -1376,11 +1376,16 @@ def telegram_items(channel, host, pages=3, limit=20):
         url = "https://t.me" + more.group(1)
     return out
 
+_JUST_FAILED = threading.local()  # .url: bu axında indicə şəbəkə xətası vermiş lent ünvanı, .err: xətası (fetch_feed_fast qoyur)
+
 def fetch_feed(feed):
     """(mənbə, elementlər, xəta, istifadə olunan url). Xəta qalırsa mənbə uğursuz sayılır."""
     source, url = feed[0], feed[1]
     errors = []
     for candidate in [url] + DIRECT_ALT.get(source, []):
+        if candidate == getattr(_JUST_FAILED, "url", None):  # sürətli dövrə bu ünvanı indicə soruşub: şəbəkə xətası (fetch_feed_fast)
+            errors.append(_JUST_FAILED.err)
+            continue
         try:
             items = _load_direct(candidate)
         except Exception as e:
@@ -1508,9 +1513,18 @@ def fetch_feed_fast(feed, old=None):
                 return {**old, "at": started, "err": None, "fails": 0, "pausedAt": 0}
             if items:
                 return {**entry, "items": items[:FEED_KEEP], "url": used, "at": started, "err": None}
-        except Exception:
-            pass
-    _, items, err, final = fetch_feed(feed)
+        except Exception as e:
+            # Şəbəkə xətası (vaxt aşımı, bağlantı) vermiş ünvan eyni dövrədə bir də soruşulmur (kod auditi 2026-11-29). fetch_feed
+            # əvvəl həmin ünvanı təkrar soruşurdu (10 s), sonra ehtiyata keçirdi: 8 + 10 = 18 s. Ehtiyatı olmayan mənbədə (lentlərin
+            # çoxu) bu, eyni sorğunun təkrarı idi və bir susan lent dövrəni 5–8 saniyədən 20 saniyəyə çıxarırdı (üç dövrə ardıcıl, sonra
+            # 5 dəqiqədən bir). İndi fetch_feed bu ünvanı ötürüb birbaşa ehtiyatlara (DIRECT_ALT, Telegram, Google News) keçir; pozuq XML
+            # və HTTP xətasında əvvəlki kimi yenidən oxuyur (yumşaq oxuyucu, bloklanma yoxlaması). Lent növbəti dövrədə yenə soruşulur.
+            if isinstance(e, OSError) and not isinstance(e, urllib.error.HTTPError):
+                _JUST_FAILED.url, _JUST_FAILED.err = used, _err(e)
+    try:
+        _, items, err, final = fetch_feed(feed)
+    finally:
+        _JUST_FAILED.url = None
     fails = old.get("fails", 0) + 1 if err else 0
     paused = started if fails >= FEED_FAILS_BEFORE_PAUSE else 0
     if err and old.get("items"):
