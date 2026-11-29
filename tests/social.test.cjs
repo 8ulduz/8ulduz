@@ -8,6 +8,8 @@ const NOW = Date.parse("2026-11-05T15:00:00Z");
 const ago = m => new Date(NOW - m * 60e3).toISOString();
 const art = (id, o = {}) => ({ id: id.padEnd(16, "0"), title: `Xəbər ${id}`, summary: "Qısa xülasə", category: "gundem", lang: "az", publishedAt: ago(10), alts: [{}, {}, {}], ...o });
 const opt = S.options({});
+// Ümumi qaydanı (fasilə, təkrar, mövzu) yoxlayan testlər Telegram-ı adi şəbəkə kimi işlədir: onun seyrək qaydası (2026-11-29) ayrıca testdədir.
+const TG_OLD = { TELEGRAM_MIN_SOURCES: "4", TELEGRAM_MIN_GAP_MIN: "18", TELEGRAM_DAILY_MAX: "99", TELEGRAM_HOURS: "0-24" };
 
 test("social: only Azerbaijani stories covered by 4+ sources (or the President section) within 3 hours, biggest first", () => {
   const list = S.candidates([
@@ -26,7 +28,7 @@ test("social: only Azerbaijani stories covered by 4+ sources (or the President s
 
 test("social: a network is used only when its secret exists; no secrets means nothing is sent", async () => {
   assert.deepEqual(S.networks({}).map(n => n.name), []);
-  assert.deepEqual(S.networks({ TELEGRAM_BOT_TOKEN: "t", FB_PAGE_ID: "1", X_API_KEY: "k", LINKEDIN_TOKEN: "l" }).map(n => n.name), ["telegram"], "yarımçıq açar dəsti işləmir");
+  assert.deepEqual(S.networks({ ...TG_OLD, TELEGRAM_BOT_TOKEN: "t", FB_PAGE_ID: "1", X_API_KEY: "k", LINKEDIN_TOKEN: "l" }).map(n => n.name), ["telegram"], "yarımçıq açar dəsti işləmir");
   let calls = 0;
   const res = await S.run({ articles: [art("b1")], env: {}, now: NOW, fetch: () => { calls++; }, log: () => {} });
   assert.equal(calls, 0);
@@ -34,7 +36,7 @@ test("social: a network is used only when its secret exists; no secrets means no
 });
 
 test("social: Telegram post links to the site share page, one per run, never twice, token never logged", async () => {
-  const env = { TELEGRAM_BOT_TOKEN: "123:SECRET" };
+  const env = { ...TG_OLD, TELEGRAM_BOT_TOKEN: "123:SECRET" };
   const sent = [], logs = [];
   const fetch = async (url, init) => {
     if (url.includes("/getUpdates")) return { json: async () => ({ ok: true, result: [
@@ -75,15 +77,15 @@ test("social: Telegram without a channel posts nothing and says so; an explicit 
     sent.push(JSON.parse(init.body));
     return { ok: true, status: 200, text: async () => "" };
   };
-  const res = await S.run({ articles: [art("ab")], env: { TELEGRAM_BOT_TOKEN: "1:S" }, now: NOW, fetch, state: {}, log: s => logs.push(s) });
+  const res = await S.run({ articles: [art("ab")], env: { ...TG_OLD, TELEGRAM_BOT_TOKEN: "1:S" }, now: NOW, fetch, state: {}, log: s => logs.push(s) });
   assert.deepEqual(res, { posted: [], failed: [] });
   assert.ok(logs.some(s => s.includes("bot @ulduz_bot heç bir kanalda admin deyil")), "sahib hansı botu əlavə edəcəyini görür");
-  await S.run({ articles: [art("ab")], env: { TELEGRAM_BOT_TOKEN: "1:S", TELEGRAM_CHAT: "@kanal" }, now: NOW, fetch, state: {}, log: () => {} });
+  await S.run({ articles: [art("ab")], env: { ...TG_OLD, TELEGRAM_BOT_TOKEN: "1:S", TELEGRAM_CHAT: "@kanal" }, now: NOW, fetch, state: {}, log: () => {} });
   assert.equal(sent[0].chat_id, "@kanal");
 });
 
 test("social: a failing network is reported without its token and the story stays unposted", async () => {
-  const env = { TELEGRAM_BOT_TOKEN: "123:SECRET", TELEGRAM_CHAT: "-1002" };
+  const env = { ...TG_OLD, TELEGRAM_BOT_TOKEN: "123:SECRET", TELEGRAM_CHAT: "-1002" };
   const logs = [], state = { _telegram: { chat: -1002, title: "8ULDUZ" } };
   const fetch = async (url, init) => {
     if (init.method === "HEAD") return { status: 200 };
@@ -179,7 +181,7 @@ test("social: the same headline under a new story number is not posted to a netw
     sent.push(JSON.parse(init.body).text);
     return { ok: true, status: 200, text: async () => "" };
   };
-  const env = { TELEGRAM_BOT_TOKEN: "123:SECRET", TELEGRAM_CHAT: "-1002" }, state = {};
+  const env = { ...TG_OLD, TELEGRAM_BOT_TOKEN: "123:SECRET", TELEGRAM_CHAT: "-1002" }, state = {};
   const title = "Bu şəxslər 3600 manat maaş alacaq";
   await S.run({ articles: [art("d1", { title })], env, now: NOW, fetch, state, log: () => {} });
   await S.run({ articles: [art("d2", { title: ` ${title.toUpperCase()}! ` }), art("d3")], env, now: NOW + 20 * 60e3, fetch, state, log: () => {} });
@@ -209,7 +211,7 @@ test("social: the daily digest goes out at its hour even inside the 18-minute ga
     sent.push(JSON.parse(init.body).text);
     return { ok: true, status: 200, text: async () => "" };
   };
-  const env = { TELEGRAM_BOT_TOKEN: "123:SECRET", TELEGRAM_CHAT: "-1002" };
+  const env = { ...TG_OLD, TELEGRAM_BOT_TOKEN: "123:SECRET", TELEGRAM_CHAT: "-1002" };
   const at = NOW / 1000 - 300;
   const ed = { slug: "2026-11-05-seher", title: "Səhər icmalı · 5 noyabr 2026", url: "https://8ulduz.az/icmal/2026-11-05-seher/", at,
     items: [{ t: "Birinci xəbər", n: 12 }, { t: "İkinci & son xəbər", n: 9 }] };
@@ -242,7 +244,7 @@ test("social: every story in the digest links to its page on the site — Telegr
     sent.push(JSON.parse(init.body).text);
     return { ok: true, status: 200, text: async () => "" };
   };
-  await S.run({ articles: feed, digestIndex: [ed], env: { TELEGRAM_BOT_TOKEN: "123:SECRET", TELEGRAM_CHAT: "-1002" }, now: NOW, fetch,
+  await S.run({ articles: feed, digestIndex: [ed], env: { ...TG_OLD, TELEGRAM_BOT_TOKEN: "123:SECRET", TELEGRAM_CHAT: "-1002" }, now: NOW, fetch,
     state: { _last: { telegram: NOW / 1000 - 5 * 60 } }, log: () => {} });
   assert.equal(sent.length, 1);
   assert.ok(sent[0].includes(`\n\n1. <a href="https://www.8ulduz.az/${ids[0]}?h=26110514">Birinci &amp; son xəbər Modern.${ZW}az</a>\n`
@@ -360,7 +362,7 @@ test("social: the same event under different headlines is posted once per networ
   const sent = [];
   const f = async (url, init = {}) => { if (init.method === "HEAD") return { status: 200 }; if (/sendMessage/.test(url)) sent.push(JSON.parse(init.body).text); return { ok: true, status: 200, json: async () => ({ ok: true }) }; };
   const state = { _last: { telegram: 0 } }, logs = [];
-  for (let i = 0; i < 5; i++) await S.run({ articles: [...visit, other], env: { TELEGRAM_BOT_TOKEN: "t", TELEGRAM_CHAT: "@k" }, now: NOW + i * 20 * 60e3, fetch: f, state, log: s => logs.push(s) });
+  for (let i = 0; i < 5; i++) await S.run({ articles: [...visit, other], env: { ...TG_OLD, TELEGRAM_BOT_TOKEN: "t", TELEGRAM_CHAT: "@k" }, now: NOW + i * 20 * 60e3, fetch: f, state, log: s => logs.push(s) });
   assert.equal(sent.filter(t => /Türkiy/.test(t)).length, 1, "səfər bir dəfə");
   assert.equal(sent.filter(t => /Polşa/.test(t)).length, 1, "başqa Prezident xəbəri gedir");
   assert.ok(logs.some(s => /eyni mövzu artıq paylaşılıb/.test(s)));
@@ -566,7 +568,7 @@ test("social: site names in the Telegram text do not become links above ours (20
     ["Sadə cümlə. Başqa cümlə, A.Əliyev və ABŞ-nin 1.2 milyardı.", "Sadə cümlə. Başqa cümlə, A.Əliyev və ABŞ-nin 1.2 milyardı."],
   ];
   for (const [input, want] of cases) assert.equal(S.noLinks(input), want);
-  const net = S.networks({ TELEGRAM_BOT_TOKEN: "123:SECRET", TELEGRAM_CHAT: "-1002" }).find(n => n.name === "telegram");
+  const net = S.networks({ ...TG_OLD, TELEGRAM_BOT_TOKEN: "123:SECRET", TELEGRAM_CHAT: "-1002" }).find(n => n.name === "telegram");
   const [, init] = net.request(art("t1", { title: "Oxu.az: yeni qərar", summary: "Vəzifədən azad edilib.Metbuat.az xəbər verir ki, qərar imzalanıb." }));
   const text = JSON.parse(init.body).text;
   assert.ok(text.startsWith(`<b>Oxu.${Z}az: yeni qərar</b>`) && text.includes(`edilib. Metbuat.${Z}az xəbər`));
@@ -728,4 +730,61 @@ test("social: the same person's name and surname in two titles within hours is t
   assert.ok(!S.sameTopic(T("İlham Əliyev Türkiyəyə səfərə gedib", -1), T("İlham Əliyev Polşa Prezidentinə başsağlığı verib")));
   const kohne = { ...T("Fira Cəlilovanın bağ evində oğurluq", -1) }; delete kohne.cut;
   assert.equal(S.sameTopic(kohne, T("Novxanıda aparıcı Fira Cəlilovanın bağ evinə basqın edilib")), false, "köhnə siyahıda cut yoxdur — xəta yox");
+});
+
+test("social: Telegram is sparse — 8+ sources, 80 min apart, 10 a Baku day, 08–23 only; digests always go and do not count; Facebook keeps its rule (owner, 2026-11-29)", async () => {
+  const tg = S.networks({ TELEGRAM_BOT_TOKEN: "t" })[0];
+  assert.deepEqual([tg.dailyMax, tg.minSources, tg.gapMin, tg.hours], [10, 8, 80, [8, 23]], "28 noyabr: Telegram-a 52 post getmişdi");
+  const tg2 = S.networks({ TELEGRAM_BOT_TOKEN: "t", TELEGRAM_DAILY_MAX: "6", TELEGRAM_MIN_SOURCES: "10", TELEGRAM_MIN_GAP_MIN: "120", TELEGRAM_HOURS: "9-22" })[0];
+  assert.deepEqual([tg2.dailyMax, tg2.minSources, tg2.gapMin, tg2.hours], [6, 10, 120, [9, 22]], "Variables ilə dəyişir");
+  assert.deepEqual(S.networks({ TELEGRAM_BOT_TOKEN: "t", TELEGRAM_HOURS: "səhv" })[0].hours, [8, 23]);
+  const fbNet = S.networks({ FB_PAGE_ID: "1", FB_PAGE_TOKEN: "EAAuserTOKEN123456", INSTAGRAM: "0" })[0];
+  assert.deepEqual([fbNet.name, fbNet.dailyMax, fbNet.minSources, fbNet.gapMin], ["facebook", undefined, undefined, undefined], "Facebook: ümumi 4 mənbə, 18 dəq, hədd yoxdur");
+
+  const sent = [], logs = [];
+  const fetch = async (url, init = {}) => {
+    if (init.method === "HEAD") return { status: 200 };
+    if (url.includes("api.telegram.org")) { sent.push(["tg", JSON.parse(init.body).text]); return { ok: true, status: 200, text: async () => "" }; }
+    if (url.endsWith("/feed")) { sent.push(["fb", new URLSearchParams(init.body).get("link")]); return { ok: true, status: 200, text: async () => "" }; }
+    return { json: async () => ({}) };   // Facebook: səhifə açarı, keçidin oxudulması
+  };
+  const env = { TELEGRAM_BOT_TOKEN: "123:SECRET", TELEGRAM_CHAT: "-1002", FB_PAGE_ID: "1", FB_PAGE_TOKEN: "EAAuserTOKEN123456", INSTAGRAM: "0", FB_SCRAPE_WAIT_MS: "0" };
+  const img = { imageUrl: "https://x.az/a.jpg" };
+  const feed = [art("f1", img), art("f2", { ...img, alts: Array(8).fill({}) }), art("f3", { ...img, category: "prezident", alts: [], title: "Prezident fərman imzalayıb" })];
+  const state = {}, tgSent = () => sent.filter(x => x[0] === "tg").map(x => x[1]), fbSent = () => sent.filter(x => x[0] === "fb");
+  const at = (min, articles = feed, digestIndex = []) => S.run({ articles: articles.map(a => ({ ...a, publishedAt: new Date(NOW + (min - 10) * 60e3).toISOString() })),
+    digestIndex, env, now: NOW + min * 60e3, fetch, state, log: s => logs.push(s) });
+  await at(0);   // 15:00 UTC = 19:00 Bakı
+  assert.equal(tgSent().length, 1);
+  assert.ok(tgSent()[0].includes("/f2"), "9 mənbəli xəbər");
+  assert.deepEqual(state._daily.telegram, { d: "2026-11-05", n: 1 });
+  assert.ok(logs.some(s => s.includes("telegram: paylaşıldı — Xəbər f2 (bu gün 1/10, 9 mənbə)")));
+  await at(20);
+  assert.equal(tgSent().length, 1, "80 dəqiqə ara");
+  assert.ok(logs.some(s => s.includes("telegram: son post 20 dəq əvvəl, növbəti 60 dəq sonra (bu gün 1/10)")));
+  assert.equal(fbSent().length, 2, "Facebook isə 18 dəqiqədən bir, 4 mənbəli xəbəri də alır");
+  await at(80);
+  assert.ok(tgSent()[1].includes("/f3"), "Prezident bölməsi: mənbə sayından asılı olmayaraq");
+  await at(160); await at(240);
+  assert.equal(tgSent().length, 2, "4 mənbəli xəbər Telegram-a getmir");
+  assert.equal(fbSent().length, 3);
+
+  // Hədd dolub: xəbər yox, icmal gedir və sayılmır. Növbəti Bakı günü sayğac sıfırdan.
+  state._daily.telegram = { d: "2026-11-05", n: 10 };
+  const fresh = [art("e7", { alts: Array(11).fill({}) })];
+  await at(250, fresh);
+  assert.equal(tgSent().length, 2);
+  assert.ok(logs.some(s => s.includes("telegram: bugünkü hədd dolub (10/10), yalnız icmal")));
+  const ed = { slug: "2026-11-05-axsam", title: "Axşam icmalı · 5 noyabr 2026", url: "https://8ulduz.az/icmal/2026-11-05-axsam/", at: (NOW + 250 * 60e3) / 1000, items: [{ t: "Bir", n: 9 }] };
+  await at(255, fresh, [ed]);
+  assert.ok(tgSent()[2].startsWith("<b>Axşam icmalı"), "icmal həddi gözləmir");
+  assert.equal(state._daily.telegram.n, 10, "icmal sayılmır");
+
+  // 00:00–08:00 Bakı: xəbər yox (gecə bildiriş getmir), icmal gedər.
+  await at(300, fresh);   // 20:00 UTC = 00:00 Bakı, yeni gün
+  assert.equal(tgSent().length, 3);
+  assert.ok(logs.some(s => s.includes("telegram: pəncərədən kənar (Bakı 8–23), yalnız icmal (bu gün 0/10)")));
+  await at(13 * 60, fresh);   // 04:00 UTC = 08:00 Bakı
+  assert.ok(tgSent()[3].includes("/e7"));
+  assert.deepEqual(state._daily.telegram, { d: "2026-11-06", n: 1 });
 });

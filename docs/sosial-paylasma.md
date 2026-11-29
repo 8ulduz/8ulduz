@@ -19,6 +19,16 @@ Açarlar burada yazılır: GitHub → 8ulduz/8ulduz → Settings → Secrets and
 2. Kanalda: İdarəçilər → İdarəçi əlavə et → yeni bot. «Mesaj göndərmək» icazəsi kifayətdir. (t.me/sekkizulduz kanal deyil, şəxsi hesabdır: bot ora yaza bilmir.)
 3. Secrets: `TELEGRAM_BOT_TOKEN` = BotFather-in verdiyi token.
 
+### Telegram seyrəkdir (2026-11-29)
+
+Sahibin tövsiyəsi: kanal oxucusu hər postu bildiriş kimi alır, ona görə Telegram-a gündə ~50 post (28 noyabrda 52, gecə 02:00–03:00-da da) əvəzinə yalnız ən vacib 8–10 xəbər və səhər/axşam icmalı gedir. Facebook və digər şəbəkələrin qaydası dəyişməyib.
+
+- Yalnız ən azı **8 mənbənin** yazdığı xəbər (və ya Prezident bölməsinin xəbəri, əvvəlki kimi). Ən çox mənbəli birinci.
+- Postlar arası ən az **80 dəqiqə**, Bakı vaxtı ilə yalnız **08:00–23:00** arası.
+- Bakı günü ərzində ən çox **10 xəbər**. Səhər (09:00) və axşam (19:00) icmalı bu sayğaca girmir, saat pəncərəsini və aranı gözləmir.
+- Jurnalda: «paylaşıldı — … (bu gün 3/10, 12 mənbə)», «bugünkü hədd dolub (10/10), yalnız icmal», «pəncərədən kənar (Bakı 8–23), yalnız icmal».
+- Dəyişmək (Variables): `TELEGRAM_DAILY_MAX` (10), `TELEGRAM_MIN_SOURCES` (8), `TELEGRAM_MIN_GAP_MIN` (80), `TELEGRAM_HOURS` (`8-23`).
+
 Kanal ünvanı yazmaq lazım deyil: iş axını botun admin edildiyi kanalı botun öz yeniləmələrindən tapır və yadda saxlayır (jurnalda «kanal tapıldı — ad (nömrə)»). Bot 24 saatdan əvvəl əlavə edilibsə, onu kanaldan çıxarıb yenidən admin edin. Başqa kanal seçmək üçün Variables: `TELEGRAM_CHAT` = `@kanal_adi` və ya `-100…` nömrəsi.
 
 ## Facebook
@@ -72,7 +82,7 @@ Ayrıca iş axınıdır (`youtube.yml`, `youtube.cjs`): öz video xəbərlərimi
 
 ## Tənzimləmə (Variables, istəyə bağlı)
 
-- `SOCIAL_MIN_SOURCES`: neçə mənbə yazanda paylaşılsın (standart 4). Az yazsanız, post çoxalır.
+- `SOCIAL_MIN_SOURCES`: neçə mənbə yazanda paylaşılsın (standart 4). Az yazsanız, post çoxalır. Telegram-ın öz həddi var (`TELEGRAM_MIN_SOURCES`, yuxarıda).
 - `SOCIAL_PER_RUN`: hər 20 dəqiqədə şəbəkəyə neçə post (standart 1).
 
 ## Yoxlama
