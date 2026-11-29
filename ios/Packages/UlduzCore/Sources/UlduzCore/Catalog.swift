@@ -126,6 +126,8 @@ public enum Catalog {
         FollowLink(label: "Facebook", url: "https://www.facebook.com/profile.php?id=61596264031461", symbol: "person.2.fill"),
         FollowLink(label: "Instagram", url: "https://www.instagram.com/8ulduz.az/", symbol: "camera.fill"),
         FollowLink(label: "LinkedIn", url: "https://www.linkedin.com/in/s%C9%99kkiz-ulduz-605537449/", symbol: "briefcase.fill"),
+        FollowLink(label: "TikTok", url: "https://www.tiktok.com/@8ulduz.az", symbol: "music.note"),
+        FollowLink(label: "YouTube", url: "https://www.youtube.com/@8ULDUZ", symbol: "play.rectangle.fill"),
     ]
 
     public static let trafficAreas: [TrafficArea] = [

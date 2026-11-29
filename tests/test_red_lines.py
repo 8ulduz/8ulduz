@@ -283,6 +283,32 @@ class FastCycleTest(unittest.TestCase):
         for name in ("news.json", "latest.json", "first.json"):
             self.assertEqual([a["sourceUrl"] for a in self.news(name)], ["https://apa.az/hava-528100"], name)
 
+    def test_the_leadership_filter_reads_the_text_that_gets_published(self):
+        """Kod auditi 2026-11-29: süzgəc lentdən gələn xam mətni oxuyurdu, dərc olunan isə təmizlənmiş mətndir. HTML işarəsi, etiket
+        və kəsilməz boşluq açar sözü qırırdı: sətir süzgəcdən keçib təmiz mətnlə dərc olunur, yalnız növbəti dövrədə düşürdü."""
+        plain = "Milli Məclisdə korrupsiya qalmaqalı"
+        self.assertTrue(updater.is_negative_about_leadership(plain, ""))
+        for raw in ("Milli M&#601;clisd&#601; korrupsiya qalmaqal&#305;", "Milli&nbsp;Məclisdə korrupsiya qalmaqalı", "Milli&amp;nbsp;Məclisdə korrupsiya qalmaqalı",
+                    "Milli <b>Məclisdə</b>  korrupsiya\nqalmaqalı"):
+            self.assertEqual(updater._plain(raw), plain, raw)
+            self.assertTrue(updater.is_negative_about_leadership(raw, ""), raw)
+            self.assertTrue(updater.is_negative_about_leadership("Başlıq", raw), "təsvirdə: " + raw)
+        self.assertFalse(updater.is_negative_about_leadership("Bakıda hava şəraiti dəyişəcək", "Sabah yağış yağacaq &amp; külək əsəcək"))
+
+    def test_a_feed_description_is_never_cut_inside_an_html_entity(self):
+        """Kod auditi 2026-11-29: ikiqat kodlanmış lentdə 400 işarəlik kəsim işarənin ortasına düşürdü — kartda «…dövlət və h&oum»."""
+        text = "Bu barədə h&amp;ouml;kumətin qərarında deyilir. " * 20
+        xml = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><item><title>Yeni qərar verilib</title>'
+               f'<link>https://marja.az/1</link><description>{text}</description></item></channel></rss>').encode()
+        for items in (updater.parse_feed(xml), updater.parse_feed_lenient(xml)):
+            desc = items[0]["description"]
+            self.assertNotIn("&", desc, "işarələr kəsimdən əvvəl açılıb")
+            self.assertTrue(desc.startswith("Bu barədə hökumətin qərarında deyilir."), desc[:60])
+            self.assertLessEqual(len(desc), 400)
+            self.assertNotIn("&", updater.make_article({**items[0], "pubDate": ""}, "Marja.az", "az")["summary"])
+        self.assertEqual(updater._feed_desc("&lt;p&gt;Mətn&lt;/p&gt; <b>qalın</b> &amp;amp; son"), "Mətn qalın & son")
+        self.assertEqual(updater._feed_desc(None), "")
+
     def test_two_stories_with_the_same_date_code_keep_their_own_titles(self):
         """Slugun sonundakı gün kodu (Al Jazeera «…-111126») xəbər nömrəsi deyil: eyni günün iki xəbəri bir-birinin başlığını almır."""
         code = datetime.datetime.now(updater.BAKU).strftime("%d%m%y")

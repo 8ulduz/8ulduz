@@ -170,7 +170,8 @@ async function havaHazirla({ raw, app, now, state, env = process.env, fetch: f =
     log(`hava videosu: uyğun görüntü ${klip.length} klip (ən az ${KLIP_MIN}) — brend fonu ilə`);
     klip = [];
   }
-  const x = { ...p, ...(klip.length ? { klipler: klip.map(k => k.file), goruntu: klip.map(goruntuSetir), goruntuMenbe: VS.kredit(klip) } : {}) };
+  // gun: seçim günü (Bakı) — paylaşma gecə yarısından sonra bitsə də hava videosu bu günə yazılır (paylas).
+  const x = { ...p, gun: today, ...(klip.length ? { klipler: klip.map(k => k.file), goruntu: klip.map(goruntuSetir), goruntuMenbe: VS.kredit(klip) } : {}) };
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(x, null, 1));
   if (post) {
     const t = Math.floor(now / 1000);
@@ -790,7 +791,8 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
     }
   }
   // Hava videosu ayrıca qaydadır: xəbər videosunun siyahısına (fasilə, gündəlik hədd, mövzu) düşmür.
-  if (x.tur === "hava") { const d = bakuClock(now).day; (state.hava ||= {})[d] = state.hava[d] || t; return res; }
+  // Seçim günü (x.gun): 23:47-də seçilən video 00:00-dan sonra paylaşılanda növbəti günün hava videosu ötürülürdü (2026-11-29 auditi).
+  if (x.tur === "hava") { const d = /^\d{4}-\d{2}-\d{2}$/.test(String(x.gun || "")) ? x.gun : bakuClock(now).day; (state.hava ||= {})[d] = state.hava[d] || t; return res; }
   // Maraqlı video: gündəlik həddə və fasiləyə sayılır (seçimdə yazılıb), xəbər mövzularının siyahısına düşmür.
   if (x.tur === "x") { state.v[x.id] = state.v[x.id] || t; (state.xv ||= {})[x.id] = state.xv[x.id] || t; if (x.movzu) (state.xm ||= {})[x.movzu] = state.xm[x.movzu] || t; return res; }
   if (x.tur === "dunya") { state.v[x.id] = state.v[x.id] || t; (state.dv ||= {})[x.id] = state.dv[x.id] || t; return res; }
@@ -803,10 +805,22 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   return res;
 }
 
+// Seçimdən əvvəl ucuz yoxlama (sosial-video.yml «Vaxtdır?», 2026-11-29 auditi): hava videosunun da, xəbər videosunun da vaxtı deyilsə
+// (gecə, fasilə, gündəlik hədd) sec heç nə hazırlamır — ffmpeg-in qurulması (~35 s) ötürülür. Əl ilə seçim, növ və önizləmə həmişə «lazım».
+// Qayda sec-dəkinin eynisidir: havaDue və due (X, dünya, kanal videoları due-dan sonradır).
+function vaxtLazim(state, now, env = process.env, log = () => {}) {
+  const tur = String(env.VIDEO_TUR || "").trim();
+  if (env.VIDEO_PAYLAS === "0" || String(env.VIDEO_XEBER || "").trim() || !["", "avtomatik"].includes(tur)) return true;
+  const hava = havaDue(state, now, havaOptions(env)), why = due(state, now, options(env));
+  if (!hava || !why) return true;
+  log(`video: ${why} — ffmpeg qurulmur`);
+  return false;
+}
 async function main() {
   const [cmd, a1, a2] = process.argv.slice(2);
   const stateFile = process.env.VIDEO_STATE || ".sosial-video/state.json";
   const now = Date.now(), state = readState(stateFile, now);
+  if (cmd === "vaxt") { output("lazim", vaxtLazim(state, now, process.env, console.log) ? "var" : "yox"); return; }
   if (cmd === "numune") {
     const x = JSON.parse(fs.readFileSync(a1, "utf8"));
     fs.mkdirSync(a2, { recursive: true });
@@ -830,6 +844,9 @@ async function main() {
     return;
   }
   if (cmd === "sec") {
+    // «Vaxtdır?» «yox» dedisə ffmpeg qurulmayıb: seçim heç işləmir. Yoxsa kadr yoxlaması ffmpeg-siz «yoxlanmadı — video gedir» yoluna
+    // düşə bilərdi (qan qadağası). Qayda eynidir (vaxtLazim), bu yalnız ehtiyatdır.
+    if (process.env.VIDEO_LAZIM === "yox") { console.log("video: vaxt deyil («Vaxtdır?» addımı) — seçim işləmir"); return; }
     // Qırmızı xətt 2, ikinci qapı: lent saytın öz qaydasından keçir; qayda faylı oxunmasa xəta ilə dayanır (heç nə seçilmir).
     const app = require("./topics.cjs").loadApp(path.resolve("."));
     const articles = (JSON.parse(fs.readFileSync(a1, "utf8")).articles || []).filter(a => !app.policyViolation(a));
@@ -850,6 +867,6 @@ async function main() {
   process.exitCode = 2;
 }
 
-module.exports = { options, readState, due, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
+module.exports = { options, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });

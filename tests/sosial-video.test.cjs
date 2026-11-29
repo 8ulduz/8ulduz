@@ -551,6 +551,13 @@ test("sosial-video: weather post text — the weather page link, Open-Meteo CC B
   assert.ok(state.facebook["hava-2026-11-25"] && state.instagram["hava-2026-11-25"]);
   assert.deepEqual([state.v, state.t, state.topics], [{}, {}, []], "xəbər videosunun siyahısına (fasilə, hədd, mövzu) düşmür");
   assert.equal(state.hava["2026-11-24"], Date.parse(HAVA.now) / 1000);
+  // Seçim 23:47-də, paylaşma 00:00-dan sonra (2026-11-29 auditi): seçim günü yazılır, növbəti günün hava videosu ötürülmür.
+  const hx = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
+  assert.equal(hx.gun, "2026-11-24", "seçim günü xeber.json-da");
+  fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ ...hx, gun: "2026-11-24" }));
+  const late = SV.readState("/yoxdur", NOW), m2 = meta();
+  await SV.paylas({ dir, env: ENV, now: Date.parse("2026-11-24T20:05:00Z"), state: late, fetch: m2.f, log: () => {} });
+  assert.deepEqual(Object.keys(late.hava), ["2026-11-24"], "Bakı 00:05 — yenə seçim günü");
 });
 
 test("sosial-video.yml: the weather video — PR renders both samples; same check, artifact and TikTok/YouTube jobs; previews never write the list", () => {
@@ -594,4 +601,23 @@ test("video: the headline is shown, never voiced; the weather video's spoken int
   assert.deepEqual(th.chunks[0].at, [3.35, 5.35]);
   const src = read(".github/scripts/video-ssenari.cjs");
   assert.ok(src.includes("başlıq ekranda yazılır, oxunmur") && !src.includes("ayrıca oxunur"), "diktor mətni başlığın oxunduğunu güman etmir");
+});
+
+// Gecə və fasilədə ffmpeg qurulmur (2026-11-29 auditi): «Vaxtdır?» seçimin özünün qaydası ilə (havaDue + due) qərar verir.
+test("sosial-video: the cheap «is it time?» check skips ffmpeg only when neither the weather nor the news video is due", () => {
+  const at = (d, hm) => Date.parse(`${d}T${hm}:00+04:00`);
+  const empty = SV.readState("/yoxdur", NOW);
+  assert.equal(SV.vaxtLazim(empty, at("2026-11-29", "03:00"), {}), false, "gecə: heç nə");
+  assert.equal(SV.vaxtLazim(empty, at("2026-11-29", "10:00"), {}), true, "gündüz, fasilə keçib");
+  const recent = { ...empty, _last: Math.floor(at("2026-11-29", "10:00") / 1000) };
+  assert.equal(SV.vaxtLazim(recent, at("2026-11-29", "10:05"), {}), false, "5 dəq əvvəl video getdi: fasilə");
+  assert.equal(SV.vaxtLazim(recent, at("2026-11-29", "21:00"), {}), true, "hava videosunun vaxtı");
+  assert.equal(SV.vaxtLazim({ ...recent, hava: { "2026-11-29": 1 } }, at("2026-11-29", "10:05"), {}), false);
+  for (const env of [{ VIDEO_TUR: "hava" }, { VIDEO_XEBER: "abc" }, { VIDEO_PAYLAS: "0" }]) assert.equal(SV.vaxtLazim(empty, at("2026-11-29", "03:00"), env), true, JSON.stringify(env));
+  const wf = fs.readFileSync(path.join(__dirname, "..", ".github/workflows/sosial-video.yml"), "utf8");
+  assert.match(wf, /- name: ffmpeg və şrift\n\s+if: steps\.vaxt\.outputs\.lazim != 'yox'/);
+  assert.match(wf, /- name: Vaxtdır\?\n\s+id: vaxt\n\s+if: github\.event_name != 'pull_request'/);
+  // ffmpeg qurulmayıbsa seçim heç işləmir: kadr yoxlaması ffmpeg-siz «yoxlanmadı — video gedir» yoluna düşməsin (qan qadağası).
+  assert.match(wf, /VIDEO_LAZIM: \$\{\{ steps\.vaxt\.outputs\.lazim \}\}/);
+  assert.match(fs.readFileSync(path.join(__dirname, "..", ".github/scripts/sosial-video.cjs"), "utf8"), /if \(cmd === "sec"\) \{[\s\S]{0,400}process\.env\.VIDEO_LAZIM === "yox"\) \{[^\n]*return; \}/);
 });

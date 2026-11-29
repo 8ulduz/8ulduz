@@ -68,6 +68,37 @@ class ZugulbaSelectTest(unittest.TestCase):
 
 
 class CategoriesTest(unittest.TestCase):
+    def test_the_substring_shortcut_never_changes_a_keyword_match(self):
+        """Sürət (kod auditi 2026-11-29): açar söz əvvəl mətndə alt-sətir kimi axtarılır, ifadə yalnız varsa işlədilir (updater._Word).
+        Nəticə dəyişməməlidir: hər sözün ifadəsi sözün özünü hərfi daşıyır, bayraqsızdır; real lentdə və sərhəd nümunələrində
+        qısa yol ilə tam ifadə eyni cavabı verir."""
+        import re
+        lists = [w for words in updater.CATEGORIES.values() for w in words]
+        lists += [*updater.LEADERSHIP, *updater.NEGATIVE, *updater.OPPOSITION, *updater.PRESIDENT_STRONG, *updater.PRESIDENT_WEAK_EXTRA,
+                  *updater.FOREIGN_MARKERS, *updater.SOCIAL_FOREIGN, *updater.PLACE_WORDS, *updater.IDMAN_WORDS, "abş", "abd", "bank", "банк", *updater._WORD_GUARD]
+        words = sorted(set(lists))
+        self.assertGreater(len(words), 500)
+        import pathlib
+        rows = updater.read_feed(pathlib.Path(__file__).resolve().parent.parent / "data" / "news.json")[:400]
+        blobs = [updater.norm_az((a.get("title") or "") + " " + (a.get("summary") or "")) for a in rows]
+        blobs += ["", "abş-nin birinci xanımı", "abşeron", "bankda", "banket", "davam edir", "dava", "kilometr", "selin qarşısı", "dolu yağdı", "doludur",
+                  "qazaxıstan", "qazaxda", "şəkili", "şəkidə", "yığma komanda", "pul yığmaqla"]
+        self.assertGreater(len(blobs), 100, "real lent oxunur")
+        hits = 0
+        for w in words:
+            word = updater._rx(w)
+            self.assertIs(type(word), updater._Word)
+            self.assertEqual(word.lit, updater.norm_az(w))
+            self.assertTrue(word.rx.pattern.startswith(r"(?<!\w)" + re.escape(word.lit)), w)
+            self.assertFalse(word.rx.flags & re.IGNORECASE, "bayraqla hərfi söz zəruri şərt olmazdı")
+            for blob in blobs:
+                full = word.rx.search(blob) is not None
+                hits += full
+                self.assertEqual(word.search(blob) is not None, full, (w, blob[:80]))
+        self.assertGreater(hits, 300, "müqayisə boş deyil: real lentdə yüzlərlə uyğunluq var")
+        self.assertIsNone(updater._rx("dava").search("davam edir"))
+        self.assertIsNotNone(updater._rx("dava").search("məhkəmədə dava"))
+
     def test_spectator_word_does_not_force_culture(self):
         self.assertEqual(updater.categorize('Qarabağ matçına 30 min tamaşaçı gəlib', 'futbol oyunu', 'az'), 'İdman')
         self.assertEqual(updater.categorize('Futbol tamaşaçıları oyunu izləyib', '', 'az'), 'İdman')
@@ -2464,6 +2495,36 @@ class SharePagesTest(unittest.TestCase):
         self.assertIn(f"{updater.SITE}assets/og-default.png", plain)
         self.assertIn("Report · 2026-11-04", plain)
 
+    def test_a_page_follows_the_picture_and_the_title_that_arrive_later(self):
+        """Kod auditi 2026-11-29: səhifə bir dəfə yazılırdı. Xəbər lentə şəkilsiz düşür, şəkli 30 saniyə sonra tapılır — paylaşma
+        səhifəsi isə ümumi şəkillə qalırdı (lentdəki 1776 xəbərdən 317-si), Facebook/WhatsApp önizləməsi şəkilsiz çıxırdı."""
+        sid, rows = self.rows()
+        ident = sid("https://report.az/2")
+        with tempfile.TemporaryDirectory() as tmp, patch.object(updater, "SHARE_PAGES_DIR", pathlib.Path(tmp) / "x"), patch.dict(updater.os.environ, {"SHARE_PAGES": "1"}):
+            page = pathlib.Path(tmp) / "x" / f"{ident}.html"
+            sig_file = pathlib.Path(tmp) / ".cache" / "share_sig.json"
+            self.assertEqual(updater.write_share_pages(rows), 2)
+            self.assertIn("og-default.png\" />", page.read_text(encoding="utf-8"))
+            rows[1]["imageUrl"] = "https://report.az/foto.jpg"   # şəkil sonradan tapıldı (fill_fresh_og → apply_og_cache)
+            self.assertEqual(updater.write_share_pages(rows), 1, "yalnız dəyişən səhifə")
+            self.assertIn("report.az%2Ffoto.jpg", page.read_text(encoding="utf-8"))
+            rows[1]["title"] = "Şəkilli xəbər: yeni başlıq"
+            self.assertEqual(updater.write_share_pages(rows), 1)
+            self.assertIn('og:title" content="Şəkilli xəbər: yeni başlıq"', page.read_text(encoding="utf-8"))
+            before = page.stat().st_mtime_ns
+            rows[1]["alts"] = [{"id": "c" * 16, "title": "Başqa mənbə", "source": "APA", "sourceUrl": "https://apa.az/9"}]
+            self.assertEqual(updater.write_share_pages(rows), 0, "əlavə mənbə önizləməni dəyişmir: main-ə boş yazı olmur")
+            self.assertEqual(page.stat().st_mtime_ns, before)
+            # Yeni iş: imza faylı yoxdur (pipeline.sh hər işdə yeni qovluqda başlayır). Mövcud səhifə bir dəfə tutuşdurulur.
+            sig_file.unlink()
+            self.assertEqual(updater.write_share_pages(rows), 0, "önizləməsi eyni olan səhifə yenidən yazılmır")
+            self.assertEqual(set(json.loads(sig_file.read_text(encoding="utf-8"))), {sid("https://apa.az/1"), ident})
+            sig_file.unlink()
+            rows[1]["imageUrl"] = "https://report.az/yeni.jpg"   # köhnə işdən qalmış, önizləməsi köhnəlmiş səhifə
+            self.assertEqual(updater.write_share_pages(rows), 1)
+            self.assertIn("report.az%2Fyeni.jpg", page.read_text(encoding="utf-8"))
+            self.assertEqual(updater.write_share_pages(rows), 0)
+
     def test_old_pages_are_pruned_with_the_share_index(self):
         sid, rows = self.rows()
         with tempfile.TemporaryDirectory() as tmp, patch.object(updater, "SHARE_PAGES_DIR", pathlib.Path(tmp) / "x"), patch.dict(updater.os.environ, {"SHARE_PAGES": "1"}):
@@ -2670,6 +2731,33 @@ class LiveScoresTest(unittest.TestCase):
         self.assertEqual([(r["c"], r["s"]) for r in rows], [("PL", "live"), ("PD", "ns")])
         self.assertEqual((rows[0]["hs"], rows[0]["as"]), (1, 0))
         self.assertNotIn("hs", rows[1], "başlamayan oyunun hesabı yoxdur")
+
+    def test_a_failed_main_source_keeps_the_other_competitions_and_days(self):
+        """Kod auditi 2026-11-29: football-data.org bir dəfə cavab verməyəndə ehtiyat (OpenLigaDB: Bundesliqa və ÇL, bu gün) bütün
+        siyahını əvəz edirdi — Premyer Liqa, La Liqa və dünənki/sabahkı oyunlar canli.json-dan silinirdi."""
+        day = datetime.datetime.now(datetime.timezone.utc).astimezone(updater.BAKU).date()
+        at = lambda d, h: datetime.datetime(d.year, d.month, d.day, h, 0, tzinfo=updater.BAKU).astimezone(datetime.timezone.utc).isoformat(timespec="seconds")
+        yesterday, tomorrow = day - datetime.timedelta(days=1), day + datetime.timedelta(days=1)
+        old = [{"c": "PL", "t": at(day, 19), "s": "live", "h": "Arsenal", "a": "Chelsea", "hs": 1, "as": 0},
+               {"c": "BL1", "t": at(day, 18), "s": "ns", "h": "Bayern", "a": "Dortmund"},
+               {"c": "BL1", "t": at(yesterday, 18), "s": "ft", "h": "Leipzig", "a": "Köln", "hs": 2, "as": 1},
+               {"c": "CL", "t": at(tomorrow, 23), "s": "ns", "h": "Real Madrid", "a": "Inter"},
+               {"c": "PD", "t": at(tomorrow, 21), "s": "ns", "h": "Barça", "a": "Sevilla"}]
+        fresh = [{"c": "BL1", "t": at(day, 18), "s": "live", "h": "Bayern", "a": "Dortmund", "hs": 1, "as": 1}]
+        with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {"FOOTBALL_DATA_KEY": "k", "API_FOOTBALL_KEY": ""}), \
+             patch.object(updater, "LIVE_FILE", pathlib.Path(d) / "canli.json"), patch.object(updater, "OUT_DIR", pathlib.Path(d)), \
+             patch.object(updater, "fetch", side_effect=urllib.error.HTTPError("u", 429, "çox sorğu", None, None)), \
+             patch.object(updater, "openliga_live", return_value=fresh), patch.object(updater, "_live_due", return_value=True), \
+             contextlib.redirect_stdout(io.StringIO()):
+            updater.LIVE_FILE.write_text(json.dumps({"day": day.isoformat(), "checkedAt": at(day, 1), "matches": old}), encoding="utf-8")
+            updater.update_live_scores()
+            rows = json.loads(updater.LIVE_FILE.read_text(encoding="utf-8"))["matches"]
+        key = lambda r: (r["c"], r["h"], r["s"])
+        self.assertEqual(sorted(map(key, rows)), sorted([("PL", "Arsenal", "live"), ("BL1", "Bayern", "live"), ("BL1", "Leipzig", "ft"),
+                                                         ("CL", "Real Madrid", "ns"), ("PD", "Barça", "ns")]))
+        self.assertEqual(next(r for r in rows if r["h"] == "Bayern")["hs"], 1, "ehtiyat mənbənin verdiyi oyun yenilənir")
+        self.assertEqual(updater.merge_live_fallback(old, [], day.isoformat()), old, "ehtiyat boşdursa heç nə silinmir")
+        self.assertEqual(updater.merge_live_fallback([], fresh, day.isoformat()), fresh, "günün ilk sorğusu: yalnız ehtiyat sətirlər")
 
     def test_no_key_no_request_no_file(self):
         with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {"FOOTBALL_DATA_KEY": "", "API_FOOTBALL_KEY": ""}), \

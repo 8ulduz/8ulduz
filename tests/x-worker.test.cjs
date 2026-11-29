@@ -2,7 +2,7 @@
 // «Facebook-da paylaşanda başlıq çıxmır, xəbərə qayıtmır; tam düzəlt, WhatsApp kimi»).
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const path = require("node:path"), { pathToFileURL } = require("node:url");
+const fs = require("node:fs"), path = require("node:path"), { pathToFileURL } = require("node:url");
 const load = () => import(pathToFileURL(path.join(__dirname, "..", ".github/x-worker/worker.js")).href);
 
 const ID = "0123456789abcdef", NOW = Date.UTC(2026, 10, 8, 12, 34, 50); // 2026-11-08T12:34:50Z
@@ -290,4 +290,66 @@ test("x-worker image: the card picture comes from this server — wsrv.nl first,
     assert.equal(r.status, 302, "çox böyük və ya şəkil olmayan cavab verilmir");
   } finally { Date.now = realNow; }
   assert.equal(w.ownImage('<meta property="og:image" content="https://8ulduz.az/assets/og-default.png" />', ID), `<meta property="og:image" content="https://www.8ulduz.az/i/${ID}.jpg" />`, "şəkilsiz nüsxədən qurulmuş səhifə də /i/-yə baxır: şəkil sonra gəlibsə kartda görünür (sahib, 2026-11-10)");
+});
+
+// Tətbiq keçidləri (2026-11-29): Android App Links / iOS Universal Links www.8ulduz.az/.well-known/ faylını yönləndirməsiz istəyir.
+const WK = ["assetlinks.json", "apple-app-site-association"];
+const LINKS = JSON.stringify([{ relation: ["delegate_permission/common.handle_all_urls"], target: { namespace: "android_app", package_name: "az.ulduz.app", sha256_cert_fingerprints: ["AA:BB"] } }]);
+test("x-worker .well-known: assetlinks.json and apple-app-site-association come from the site's own file — 200, application/json, no redirect, edge-cached; the repo file is the only copy", async () => {
+  const w = await load();
+  for (const name of WK) {
+    const src = `https://8ulduz.az/.well-known/${name}`;
+    // Pages uzantısız faylı octet-stream verir: Worker application/json yazır.
+    const seen = world({ [src]: () => new Response(LINKS, { status: 200, headers: { "Content-Type": name.endsWith(".json") ? "application/json; charset=utf-8" : "application/octet-stream" } }) });
+    const c = memoryCache();
+    const waited = [];
+    for (const ua of ["Dalvik/2.1.0 (Linux; Android 14)", "AASA-Bot/1.0.0", "Mozilla/5.0 Chrome/130"]) {
+      const r = await w.default.fetch(new Request(`https://www.8ulduz.az/.well-known/${name}`, { headers: { "user-agent": ua, "sec-fetch-dest": "document", "sec-fetch-mode": "navigate" } }), {}, { waitUntil: p => waited.push(p) });
+      await Promise.all(waited);
+      assert.equal(r.status, 200, name + " " + ua);
+      assert.equal(r.headers.get("Location"), null, "yönləndirmə yoxdur");
+      assert.equal(r.headers.get("Content-Type"), "application/json");
+      assert.equal(r.headers.get("Cache-Control"), "public, max-age=600");
+      assert.equal(await r.text(), LINKS, "saytdakı faylın eynisi");
+    }
+    assert.deepEqual(seen, [src], "sayt bir dəfə soruşulur, sonra kənar keşdən");
+    assert.ok(c.puts.includes(`https://www.8ulduz.az/.well-known/${name}`));
+    // Köhnə x.8ulduz.az hostu da eyni cavabı alır.
+    assert.equal((await call(w, `https://x.8ulduz.az/.well-known/${name}`)).status, 200);
+  }
+  const code = fs.readFileSync(path.join(__dirname, "..", ".github/x-worker/worker.js"), "utf8");
+  assert.ok(!/sha256_cert_fingerprints|teamID|appIDs/.test(code), "məzmun Worker-də sərt yazılmır");
+  assert.ok(fs.existsSync(path.join(__dirname, "..", ".well-known/assetlinks.json")), "mənbə repodadır");
+});
+
+test("x-worker .well-known: when the site fails (5xx, timeout, broken JSON) the last good copy is served; a 404 on the site is a 404 here — never a redirect, never a stale file", async () => {
+  const w = await load();
+  const src = "https://8ulduz.az/.well-known/assetlinks.json", u = "https://www.8ulduz.az/.well-known/assetlinks.json";
+  world({ [src]: () => json(200, LINKS) });
+  const c = memoryCache();
+  assert.equal((await call(w, u)).status, 200);
+  c.store.delete(u); // təzə giriş vaxtı bitdi
+  for (const bad of [() => html(502, "bad gateway"), new DOMException("timeout", "TimeoutError"), () => json(200, "{yarımçıq"), () => json(200, "")]) {
+    world({ [src]: bad });
+    const r = await call(w, u);
+    assert.equal(r.status, 200, String(bad));
+    assert.equal(await r.text(), LINKS);
+    assert.equal(r.headers.get("X-Nusxe"), "son-yaxsi");
+    assert.equal(r.headers.get("Content-Type"), "application/json");
+    assert.ok(!c.store.has(u), "köhnə nüsxə təzə kimi yazılmır");
+  }
+  world({ [src]: () => json(404, "404: Not Found") });
+  let r = await call(w, u);
+  assert.equal(r.status, 404, "faylı saytdan siləndə burada da yoxdur");
+  assert.equal(r.headers.get("Location"), null);
+  // Heç vaxt yaxşı nüsxə olmayıbsa: 503 (yönləndirmə yox).
+  world({ [src]: () => html(500, "x") });
+  memoryCache();
+  r = await call(w, u);
+  assert.equal(r.status, 503);
+  assert.equal(r.headers.get("Cache-Control"), "no-store");
+  assert.equal(r.headers.get("Location"), null);
+  // Başqa /.well-known/ yolları əvvəlki kimidir (yalnız iki fayl).
+  world({});
+  assert.equal((await call(w, "https://www.8ulduz.az/.well-known/security.txt")).status, 302);
 });

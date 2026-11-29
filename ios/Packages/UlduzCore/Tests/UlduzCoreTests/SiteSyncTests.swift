@@ -82,10 +82,10 @@ final class SiteSyncTests: XCTestCase {
 
     func testSharePageLink() throws {
         let feed = try decode(NewsFeed.self, #"{"sharePages":true,"articles":[{"id":"0123456789abcdef","title":"t","category":"gundem","sourceUrl":"https://a.az/1"},{"id":"nohex","title":"t","category":"gundem","sourceUrl":"https://a.az/2"}]}"#)
-        XCTAssertEqual(feed.articles[0].shareURL?.absoluteString, "https://8ulduz.az/x/0123456789abcdef")
+        XCTAssertEqual(feed.articles[0].shareURL?.absoluteString, "https://www.8ulduz.az/0123456789abcdef")
         XCTAssertEqual(feed.articles[1].shareURL?.absoluteString, "https://8ulduz.az/#/xeber/nohex?b=gundem")
         let live = try decode(NewsFeed.self, #"{"articles":[{"id":"0123456789abcdef","title":"t","category":"gundem","sourceUrl":"https://a.az/1"}]}"#)
-        XCTAssertEqual(live.articles[0].shareURL?.absoluteString, "https://8ulduz.az/#/xeber/0123456789abcdef?b=gundem", "dəqiqəlik xəbərin hələ səhifəsi yoxdur")
+        XCTAssertEqual(live.articles[0].shareURL?.absoluteString, "https://www.8ulduz.az/0123456789abcdef", "dəqiqəlik xəbər də Worker-dən og kartı alır")
     }
 
     // MARK: - Reklam
@@ -109,6 +109,25 @@ final class SiteSyncTests: XCTestCase {
         for item in Catalog.followLinks {
             XCTAssertEqual(item.link?.scheme, "https", item.label)
         }
+    }
+
+    /// Saytın «8ULDUZ-u izlə» siyahısı (assets/config.js `telegram`, `follow`) ilə eynidir: sayt hesabı gizlədəndə
+    /// (məs. X, 2026-11-29, PR #370) və ya yenisini əlavə edəndə tətbiq də dəyişməlidir.
+    func testFollowLinksMatchTheSite() throws {
+        let config = try String(contentsOf: RepoFiles.root.appendingPathComponent("assets/config.js"), encoding: .utf8)
+        func urls(_ text: String) -> [String] {
+            let re = try! NSRegularExpression(pattern: #"\b(\w+): "(https://[^"]*)""#)
+            return re.matches(in: text, range: NSRange(text.startIndex..., in: text)).compactMap { m in
+                Range(m.range(at: 2), in: text).map { String(text[$0]) }
+            }
+        }
+        let follow = try XCTUnwrap(config.range(of: #"follow: \{[^}]*\}"#, options: .regularExpression).map { String(config[$0]) })
+        var site = Set(urls(follow))
+        if let telegram = config.range(of: #"telegram: "https://[^"]*""#, options: .regularExpression) {
+            site.formUnion(urls(String(config[telegram])))
+        }
+        XCTAssertFalse(site.isEmpty)
+        XCTAssertEqual(Set(Catalog.followLinks.map(\.url)), site)
     }
 
     // MARK: - Zuğulba

@@ -55,6 +55,47 @@ enum ThemeChoice: String, CaseIterable, Identifiable {
     }
 }
 
+/// Açılışın keşi: fayllar əsas axından kənarda, eyni anda oxunur.
+private struct StartCache: Sendable {
+    var policy: ContentPolicy?
+    var og: OgImages?
+    var status: FeedStatus?
+    var latest: NewsFeed?
+    var news: NewsFeed?
+    /// `latest.json` tam lentdən sonra yazılıb (bildiriş, vidcet və ya son dəqiqəlik yoxlama): onun yeni xəbərləri də ekrana düşür.
+    var latestAt: Date?
+    var latestIsNewer = false
+    var markets: MarketsFeed?
+    var football: FootballFeed?
+    var sports: SportsFeed?
+
+    static func read(_ feed: FeedClient, language: String) async -> StartCache {
+        async let policy = feed.readCachedPolicy()
+        async let og: OgImages? = feed.readCached("og.json")
+        async let latest: NewsFeed? = feed.readCached("latest.json")
+        async let markets: MarketsFeed? = feed.readCached("markets.json")
+        async let football: FootballFeed? = feed.readCached("football.json")
+        async let sports: SportsFeed? = feed.readCached("sports.json")
+        let status: FeedStatus? = feed.readCached("status.json")
+        let own = status?.newsFiles(language: language).first ?? "news.json"
+        var newsFile = own
+        var news: NewsFeed? = feed.readCached(own)
+        if news == nil, own != "news.json" {
+            newsFile = "news.json"
+            news = feed.readCached("news.json")
+        }
+        let latestAt = feed.cachedAt("latest.json")
+        let newsAt = feed.cachedAt(newsFile)
+        var out = StartCache(policy: await policy, og: await og, status: status, latest: await latest, news: news)
+        out.latestAt = latestAt
+        if let latestAt, let newsAt { out.latestIsNewer = latestAt > newsAt } else { out.latestIsNewer = latestAt != nil }
+        out.markets = await markets
+        out.football = await football
+        out.sports = await sports
+        return out
+    }
+}
+
 private enum Key {
     static let language = "8ulduz-lang"
     static let theme = "8ulduz-theme"
@@ -89,6 +130,8 @@ final class AppModel {
     private(set) var articles: [Article] = []
     private(set) var home = HomeContent()
     private(set) var isFirstLoadDone = false
+    /// Bitmiş şəbəkə yoxlamalarının sayı: vidcet/bildiriş xəbəri keşdə yoxdursa, mənbəyə keçməzdən əvvəl bir yoxlama gözlənilir.
+    private(set) var syncRound = 0
     private(set) var loadFailed = false
     private(set) var isOffline = false
     private(set) var lastSync: Date?
@@ -184,6 +227,7 @@ final class AppModel {
         }
         Format.language = interfaceLanguage
         shareLanguage()
+        LaunchMetrics.shared.mark("init")
     }
 
     /// Sayt seçilən dildə açılır (assets/dil.js). Xəbər mətni tərcümə olunmur; «Bütün dillər» azərbaycanca qalır.
@@ -202,31 +246,46 @@ final class AppModel {
     func start() async {
         guard !started else { return }
         started = true
-        if let cachedRules = await client.cachedPolicy() { policy = cachedRules }
+        let feed = client, lang = language
+        let cache = await Task.detached(priority: .userInitiated) { await StartCache.read(feed, language: lang) }.value
+        LaunchMetrics.shared.mark("kes")
+        if let cachedRules = cache.policy { policy = cachedRules }
         purgeRemoved()
-        if let cachedOg: OgImages = await client.cached("og.json") { og = cachedOg.images }
-        if let cachedStatus: FeedStatus = await client.cached("status.json") { status = cachedStatus }
-        if let cached: NewsFeed = await client.cached("latest.json") {
-            deadLinks = Set(cached.dead)
-            _ = addLiveRemovals(cached.removed)
+        if let cachedOg = cache.og { og = cachedOg.images }
+        if let cachedStatus = cache.status { status = cachedStatus }
+        if let latest = cache.latest {
+            deadLinks = Set(latest.dead)
+            _ = addLiveRemovals(latest.removed)
         }
-        var cachedNews: NewsFeed? = await client.cached(newsFiles(for: language)[0])
-        if cachedNews == nil { cachedNews = await client.cached("news.json") }
-        if let cachedNews {
+        if let cachedNews = cache.news {
             rawNews = cachedNews.articles
+            // Bildiriş və vidcet xəbəri dəqiqəlik fayldan götürür: o xəbər açılışda lentdə olsun, önizləmə dərhal açılsın.
+            if let latest = cache.latest, cache.latestIsNewer {
+                let fresh = NewsPipeline.novel(latest.articles, against: rawNews)
+                if !fresh.isEmpty {
+                    let at = cache.latestAt ?? Date()
+                    overlay = fresh.map { (article: $0, at: at) }
+                    rawNews = fresh + rawNews
+                }
+                _ = NewsPipeline.fillImages(from: latest.articles, into: &rawNews)
+            }
             await publish()
         }
-        if let cached: MarketsFeed = await client.cached("markets.json") { markets = cached.items }
-        if let cached: FootballFeed = await client.cached("football.json") { football = cached.leagues }
-        if let cached: SportsFeed = await client.cached("sports.json") { sports = cached.leagues }
+        if let cached = cache.markets { markets = cached.items }
+        if let cached = cache.football { football = cached.leagues }
+        if let cached = cache.sports { sports = cached.leagues }
         leagues = football + sports
     }
 
     /// Tətbiq önəndə işləyir. Arxa planda məlumat xərclənmir, qayıdanda dərhal yoxlanır.
     func foregroundLoop() async {
+        LaunchMetrics.shared.mark("task")
         await start()
-        await refreshPolicyIfDue()
+        // Qayda faylı lenti gözlətmir: keşdəki (və ya tətbiqdəki) qayda ilə göstərilir, təzəsi gələndə lent yenidən süzülür.
+        // Saytın lenti onsuz da yazılmazdan əvvəl `content_policy.enforce`-dan keçib (qırmızı xətt 2).
+        async let rules: Void = refreshPolicyIfDue()
         await poll(force: true)
+        await rules
         await loadSecondaryIfDue()
         while !Task.isCancelled {
             try? await Task.sleep(for: Self.pollInterval)
@@ -246,21 +305,25 @@ final class AppModel {
     private func poll(force: Bool = false) async {
         guard !polling else { return }
         polling = true
-        defer { polling = false }
+        defer {
+            polling = false
+            syncRound += 1
+        }
+        // İlk açılışda keş boşdur: ekran 100 xəbərlik yüngül fayldan dolur və o, status.json-u gözləmir (lent boş ikən heç nə etmir).
+        async let first: Void = loadFirst()
         if let loaded = try? await client.load("status.json", as: FeedStatus.self, force: force) {
             status = loaded.value
         }
         let stamp = status?.checkedAt
         let fullDue = Date().timeIntervalSince(newsCheckedAt) >= Self.fullFeedEvery
         if force || articles.isEmpty || loadFailed || stamp == nil || fullDue {
-            // İlk açılışda keş boşdur: ekran 100 xəbərlik yüngül fayldan dolur, tam lent arxada gəlir.
-            async let first: Void = loadFirst()
             await loadNews(force: force)
             await first
             await loadLatest(force: force)
         } else if stamp != newsStamp || Date().timeIntervalSince(latestAt) >= Self.latestEvery {
             await loadLatest(force: false)
         }
+        await first
     }
 
     private func loadFirst() async {
@@ -330,7 +393,10 @@ final class AppModel {
             newsStamp = stamp
             newsCheckedAt = Date()
             await loadOgIfDue()
-            if loaded.stamp == feedUpdatedAt && !isPartial && !rawNews.isEmpty && !articles.isEmpty { return }
+            if loaded.stamp == feedUpdatedAt && !isPartial && !rawNews.isEmpty && !articles.isEmpty {
+                if loaded.origin != .cache { LaunchMetrics.shared.mark("teze") }
+                return
+            }
             let inFull = NewsPipeline.knownLinks(loaded.feed)
             let now = Date()
             overlay = overlay.filter { !inFull.contains($0.article.sourceUrl) && now.timeIntervalSince($0.at) < Self.overlayKeep }
@@ -338,6 +404,7 @@ final class AppModel {
             isPartial = false
             feedUpdatedAt = loaded.stamp
             await publish()
+            if loaded.origin != .cache { LaunchMetrics.shared.mark("teze") }
         } catch {
             if Task.isCancelled { return }
             loadFailed = true
@@ -487,6 +554,7 @@ final class AppModel {
 
     private func show(_ list: [Article], _ content: HomeContent) {
         articles = list
+        if !list.isEmpty { LaunchMetrics.shared.mark("ilk") }
         home = content
         pendingArticles = nil
         pendingHome = nil
@@ -523,8 +591,11 @@ final class AppModel {
 
     // MARK: - Süzgəc və axtarış
 
-    func article(id: String) -> Article? {
+    /// `url`: vidcet və bildirişin mənbə keçidi. Ən yeni xəbər çox vaxt başqa mənbələrin eyni xəbəri ilə bir karta birləşir —
+    /// kartın id-si başqa xəbərindir, bu keçid isə kartın mənbələr siyahısındadır. Əvvəl tapılmırdı və mənbə saytı açılırdı.
+    func article(id: String, url: String = "") -> Article? {
         if let hit = articles.first(where: { $0.id == id }) ?? saved.first(where: { $0.id == id }) { return hit }
+        if !url.isEmpty, let hit = articles.first(where: { $0.sourceUrl == url || $0.alts.contains { $0.sourceUrl == url } }) { return hit }
         for rows in archives.values {
             if let hit = rows.first(where: { $0.id == id }) { return hit }
         }

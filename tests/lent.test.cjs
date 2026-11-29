@@ -517,3 +517,25 @@ test('Videolent: the poster comes from the image cache (img.8ulduz.az); a <video
   const src = fs.readFileSync(file, 'utf8');
   assert.ok(src.includes('`${IMG}?url=${encodeURIComponent(u)}&w=${w}&we&output=webp&q=70`') && src.includes('if (!v.poster && v.dataset.poster) setPoster(v);'), 'yaxın slaydların posteri setPoster ilə');
 });
+
+// Audit 2026-11-29 (sahib: «videoların ani açılması … ümumiyyətlə gecikmə olmasın»). Canlı ölçü (Bakı, telefon 4×): Videolent düyməsinə
+// toxunuşdan ilk kadra 1,8–4,1 s. Kodda: ikinci videonun yüklənməsi birincidən əvvəl başlayırdı, videoların hostuna bağlantı yalnız ilk
+// video istənəndə açılırdı, canlı siyahı sorğusunun vaxt həddi yox idi, açılış xətasında qara ekran bağlama düyməsiz qalırdı.
+test('Videolent audit 2026-11-29: the first video is not raced by the next one, the video host is preconnected with the list, a stalled live list falls back, a failed opening closes the feed', async () => {
+  const src = fs.readFileSync(file, 'utf8');
+  const near = src.slice(src.indexOf('const near = i => {'), src.indexOf('const play = s => {'));
+  assert.ok(near.includes('if (!c || c.readyState > 2) next(); else c.addEventListener("canplay", next, { once: true });'), 'növbəti video indiki oynamağa hazır olanda yüklənir');
+  assert.ok(near.includes('if (n && !n.src && n.isConnected) { n.preload = "auto"; n.src = n.dataset.src; }'), 'yalnız növbəti video, bir dəfə');
+  assert.ok(src.indexOf('  near(0);') > 0 && src.indexOf('  near(0);') < src.indexOf('  warm();'), 'ilk video dərhal (warm), növbətisi onun ardınca');
+  assert.ok(src.includes('l.rel = "preconnect"; l.href = "https://video.twimg.com";'), 'videoların hostuna bağlantı siyahı ilə birgə');
+  assert.match(src, /const LIVE_WAIT_MS = 2500;/);
+  assert.ok(src.includes('signal: globalThis.AbortSignal?.timeout?.(LIVE_WAIT_MS)'), 'canlı kanal ilişəndə saytın öz faylı');
+  assert.ok(src.includes('} catch (e) { if (live) history.back(); throw e; }'), 'açılış alınmasa lent ✕ yolu ilə bağlanır');
+  assert.ok(src.includes(String.raw`<a href="${"$"}{esc(/^https?:\/\//i.test(v.link) ? v.link : "#")}"`), 'keçid yalnız http(s)');
+  // davranış: brauzersiz mühitdə load() sənədə toxunmur; vaxt həddi sorğuya ötürülür
+  const { load } = await import(pathToFileURL(file).href + '?audit=1');
+  const seen = [], was = globalThis.fetch;
+  globalThis.fetch = async (url, opt = {}) => { seen.push([String(url), opt.signal]); return { ok: true, json: async () => ({ items: [{ u: 'https://video.twimg.com/a.mp4' }] }) }; };
+  try { assert.equal((await load(Date.now() + 1e9)).length, 1); } finally { globalThis.fetch = was; }
+  assert.ok(/\/live\/m\/\d+\/reels\.json$/.test(seen[0][0]) && seen[0][1] instanceof AbortSignal, 'canlı sorğu vaxt həddi ilə gedir');
+});

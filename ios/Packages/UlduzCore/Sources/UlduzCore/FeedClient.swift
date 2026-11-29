@@ -22,6 +22,9 @@ public struct DiskStore: Sendable {
     }()
 
     public func read(_ name: String) -> Data? { try? Data(contentsOf: directory.appendingPathComponent(name)) }
+    public func modified(_ name: String) -> Date? {
+        (try? directory.appendingPathComponent(name).resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
+    }
     public func write(_ data: Data, to name: String) { try? data.write(to: directory.appendingPathComponent(name), options: .atomic) }
     public func remove(_ name: String) { try? FileManager.default.removeItem(at: directory.appendingPathComponent(name)) }
 }
@@ -177,15 +180,26 @@ public actor FeedClient {
 
     /// Şəbəkəyə çıxmadan keşdən (açılışda ekran dərhal dolsun).
     public func cached<Value: Decodable & Sendable>(_ file: String, as type: Value.Type = Value.self) -> Value? {
+        readCached(file, as: type)
+    }
+
+    /// `cached`-in aktorsuz forması: açılışda bir neçə fayl eyni anda, ayrı nüvələrdə oxunsun (aktor onları bir-bir oxuyurdu).
+    /// Diskdən oxuyur və JSON açır: əsas axından çağırılmamalıdır.
+    public nonisolated func readCached<Value: Decodable & Sendable>(_ file: String, as type: Value.Type = Value.self) -> Value? {
         guard let data = store.read(Self.cacheName(file)) else { return nil }
         return try? JSONDecoder().decode(Value.self, from: data)
     }
+
+    /// Faylın keşə son yazıldığı an (bildiriş və vidcet `latest.json`-u tətbiqdən sonra da yaza bilər).
+    public nonisolated func cachedAt(_ file: String) -> Date? { store.modified(Self.cacheName(file)) }
 
     // MARK: - Qayda faylı
 
     private static let policyFile = "content-policy.js"
 
-    public func cachedPolicy() -> ContentPolicy? {
+    public func cachedPolicy() -> ContentPolicy? { readCachedPolicy() }
+
+    public nonisolated func readCachedPolicy() -> ContentPolicy? {
         guard let data = store.read(Self.policyFile), let text = String(data: data, encoding: .utf8) else { return nil }
         return try? ContentPolicy(javascript: text)
     }

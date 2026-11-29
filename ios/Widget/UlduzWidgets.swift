@@ -48,7 +48,10 @@ private enum WidgetData {
     /// Vidcet şəkli şəbəkədən özü yükləyə bilmir: kiçildilmiş nüsxə qrafikə qoyulur.
     static func image(for article: Article?) async -> UIImage? {
         guard let article else { return nil }
-        for url in article.imageCandidates().prefix(3) {
+        // Əvvəl kiçildilmiş nüsxə (img.8ulduz.az, sonra wsrv.nl; ~10–40 KB): əsl şəkil 1–2 MB olur, vidcetin vaxtı və yaddaşı azdır.
+        let originals = Array(article.imageCandidates().prefix(3))
+        let small = originals.first.map { ImageProxy.candidates($0, pixels: 520) } ?? []
+        for url in small + originals {
             var request = URLRequest(url: url)
             request.timeoutInterval = 6
             guard let (data, response) = try? await URLSession.shared.data(for: request),
