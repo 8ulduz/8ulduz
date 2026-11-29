@@ -175,11 +175,16 @@ function foreignReason(meta, buf, reels = new Set()) {
   return "";
 }
 // Qırmızı xətt 2: videonun aid olduğu hər xəbər saytın qaydasından keçir. Xəbəri olmayan öz video (hava, valyuta, sınaq) qaydaya düşmür.
+// Saytın qaydası: dünya və X videosu (kind) xarici mənbə qaydası ilə (topics.cjs xariciPozur), qalanı lentin qaydası ilə. Kanal videosu
+// (sourceUrl Telegram/Instagram postudur) lentin qaydası ilə ötürülür (video-xeber.cjs storyFields).
+const policyOf = app => a => (a?.kind === "dunya" || a?.kind === "x" ? app.xariciPozur(a) : app.policyViolation(a));
 function policyReason(meta, policy) {
   const stories = [...(meta.source || meta.sourceUrl ? [meta] : []), ...(Array.isArray(meta.items) ? meta.items : [])];
   for (const s of stories) {
+    // kind: dünya və X videosunun mənbəsi lentin siyahısında deyil — policyOf xarici mənbə qaydasını (xariciPozur) seçsin. Əvvəl kind
+    // ötürülmürdü: hər dünya/X videosu «mənbə qaydası» ilə rədd olunurdu (2026-11-29 auditi; tiktok.cjs eyni).
     const a = { title: s?.title ?? meta.title, summary: s?.summary ?? (s === meta ? meta.summary : ""), source: s?.source, sourceUrl: s?.sourceUrl,
-      category: s?.category ?? meta.category, lang: s?.lang ?? meta.lang };
+      category: s?.category ?? meta.category, lang: s?.lang ?? meta.lang, kind: meta.kind };
     if (policy(a)) return `mənbə qaydası (${clean(a.source) || hostOf(a.sourceUrl) || "?"})`;
   }
   return "";
@@ -575,7 +580,7 @@ async function main() {
   try { const r = JSON.parse(fs.readFileSync("data/reels.json", "utf8")); reels = new Set((r.items || []).flatMap(x => [String(x.id), String(x.u || "")]).filter(Boolean)); } catch {}
   const state = readState(stateFile);
   let res;
-  try { res = await run({ videos: readVideos(arg || "youtube-in"), now, state, log, mask, reels, policy: a => (a?.kind === "dunya" || a?.kind === "x" ? app.xariciPozur(a) : app.policyViolation(a)) }); }
+  try { res = await run({ videos: readVideos(arg || "youtube-in"), now, state, log, mask, reels, policy: policyOf(app) }); }
   finally { fs.mkdirSync(path.dirname(stateFile), { recursive: true }); fs.writeFileSync(stateFile, JSON.stringify(state)); summary(); }
   // Yüklənən videonun nömrəsi: sosial-video.yml «veb-video» işi saytın veb nüsxəsini bu adla yazır (veb-video.cjs).
   const vid = videoIdOf(res);
@@ -584,6 +589,6 @@ async function main() {
   if (res.failed.length && !res.posted.length) process.exitCode = 1;
 }
 
-module.exports = { VED, CHANNEL, ATLA, options, novOf, atlaReason, commentOf, comment, guessKind, statsTable, report, mp4Info, shortsReason, foreignReason, policyReason, kindOf, linkOf, titleOf, descriptionOf, tagsOf, resourceOf, readVideos,
+module.exports = { VED, policyOf, CHANNEL, ATLA, options, novOf, atlaReason, commentOf, comment, guessKind, statsTable, report, mp4Info, shortsReason, foreignReason, policyReason, kindOf, linkOf, titleOf, descriptionOf, tagsOf, resourceOf, readVideos,
   quotaReset, token, channel, startUpload, sendFile, run, check, makeTestVideo, videoIdOf, TITLE_MAX, DESC_MAX, TAGS_MAX };
 if (require.main === module) main().catch(e => { console.error(String(e?.message || e).slice(0, 300)); process.exitCode = 1; });

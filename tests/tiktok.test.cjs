@@ -575,3 +575,18 @@ test("tiktok: a real ffmpeg test video passes the own-video check and is uploade
   assert.equal(init.post_info.privacy_level, "SELF_ONLY", "sınaq həmişə yalnız sahibə görünür");
   assert.ok(tk.calls.find(c => c.method === "PUT").body.equals(buf));
 });
+
+// Qırmızı xətt 2 + sahib 2026-11-26 («Bəli, hamısına»): dünya və X videosu xarici mənbə qaydası ilə yoxlanır. Əvvəl policyReason kind-i
+// ötürmürdü və main()-in qaydası hər dünya/X videosunu «mənbə qaydası» ilə rədd edirdi (jurnal 27–28.11: TGRT Haber, Sabah, MLS (X)…).
+test("tiktok: the real site policy (main's policyOf) lets world and X videos through, refuses Azerbaijan from a foreign source and kanal videos", () => {
+  const { loadApp } = require("../.github/scripts/topics.cjs");
+  const P = T.policyOf(loadApp(path.resolve(__dirname, "..")));
+  const d = { kind: "dunya", title: "Gaziantepdə iki avtomobil toqquşub", summary: "Qəza anı kameraya düşüb", source: "TGRT Haber", sourceUrl: "https://www.tgrthaber.com/gundem/x-123", category: "dunya", lang: "az" };
+  const x = { kind: "x", title: "Heinz ketçup şüşəsinin etiketini dəyişib", source: "Massimo (Rainmaker1973) (X)", sourceUrl: "https://x.com/Rainmaker1973/status/1", category: "dunya" };
+  assert.equal(T.policyReason(d, P), "");
+  assert.equal(T.policyReason(x, P), "");
+  assert.match(T.policyReason({ ...d, title: "Azərbaycan prezidenti İlham Əliyev Ankarada" }, P), /mənbə qaydası/);
+  assert.match(T.policyReason({ ...d, kind: undefined }, P), /mənbə qaydası/, "növsüz xəbər lentin qaydası ilə");
+  assert.match(T.policyReason({ kind: "kanal", title: "Batumidə azarkeşlər", source: "Oxu.az (Telegram)", sourceUrl: "https://t.me/oxuaze/201981" }, P), /mənbə qaydası/);
+  assert.match(fs.readFileSync(path.join(__dirname, "..", ".github/scripts/tiktok.cjs"), "utf8"), /policy: policyOf\(app\)/);
+});
