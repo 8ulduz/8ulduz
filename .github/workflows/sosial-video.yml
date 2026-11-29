@@ -160,7 +160,25 @@ jobs:
       # qan, meyit, çılpaqlıq, azyaşlının üzü, kanalda başqa saytın başlıq bloku) seçimin içindədir — rədd olunan video bir də sınanmır,
       # növbəti namizəd götürülür, iş qırmızı olmur. Əvvəl ayrıca addımlar videonu seçimdən sonra rədd edirdi: iş qırmızı olurdu, 30
       # dəqiqəlik pəncərə boş qalırdı. Hər işə ~15 s əlavə olunur. PR nümunəsi də ffmpeg işlədir (montaj).
+      # Gecə və fasilədə (vaxt deyil) seçim heç nə hazırlamır: ffmpeg qurulmur (hər işdə ~35 s; 2026-11-29 auditi). Qayda seçimin özününkü
+      # (sosial-video.cjs vaxtLazim), dəyişənlər «Xəbər seç»-dəki kimidir. PR-da addım ötürülür — ffmpeg həmişə qurulur.
+      - name: Vaxtdır?
+        id: vaxt
+        if: github.event_name != 'pull_request'
+        env:
+          VIDEO_PAYLAS: ${{ (github.event_name == 'workflow_dispatch' && !inputs.paylas) && '0' || '1' }}
+          VIDEO_XEBER: ${{ inputs.xeber }}
+          VIDEO_TUR: ${{ inputs.tur }}
+          HAVA_VAXT: ${{ vars.HAVA_VAXT }}
+          HAVA_VIDEO: ${{ vars.HAVA_VIDEO }}
+          VIDEO_MIN_GAP_MIN: ${{ vars.VIDEO_MIN_GAP_MIN }}
+          VIDEO_SAAT: ${{ vars.VIDEO_SAAT }}
+          VIDEO_GUNDE: ${{ vars.VIDEO_GUNDE }}
+          VIDEO_MIN_SOURCES: ${{ vars.VIDEO_MIN_SOURCES }}
+          SOCIAL_MIN_SOURCES: ${{ vars.SOCIAL_MIN_SOURCES }}
+        run: node .github/scripts/sosial-video.cjs vaxt
       - name: ffmpeg və şrift
+        if: steps.vaxt.outputs.lazim != '0'
         run: |
           command -v ffmpeg >/dev/null && fc-list | grep -q Roboto-Black || {
             sudo apt-get update -qq
