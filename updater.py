@@ -2277,8 +2277,11 @@ def share_jump(a, app):
     body = json.dumps(row, ensure_ascii=False, separators=(",", ":"))
     return f'<script>try{{sessionStorage.setItem({_js("x:" + a["id"])},{_js(body)})}}catch(e){{}}location.replace({_js(app)})</script>\n'
 
+_SHARE_OG = re.compile(r'<meta property="og:(title|description|image)" content="([^"]*)"')
+
 def write_share_pages(articles):
-    """Lentdəki hər xəbər üçün (16 rəqəmli id) hələ olmayan paylaşma səhifəsini yazır; sayını qaytarır. Bayraqsız heç nə etmir."""
+    """Lentdəki hər xəbər üçün (16 rəqəmli id) hələ olmayan və ya önizləməsi (başlıq, xülasə, şəkil) dəyişmiş paylaşma səhifəsini
+    yazır; sayını qaytarır. Bayraqsız heç nə etmir."""
     if not os.environ.get("SHARE_PAGES"):
         return 0
     SHARE_PAGES_DIR.mkdir(parents=True, exist_ok=True)
@@ -2289,11 +2292,37 @@ def write_share_pages(articles):
     rows = [a for a in articles if share_part(a.get("id")) is not None and not removed_source(a)
             and not is_negative_about_leadership(a.get("title", ""), a.get("summary", ""), a.get("source"))]
     rows, _ = content_policy.enforce(rows)
-    n = 0
+    # Önizləməsi dəyişən səhifə yenidən yazılır (kod auditi 2026-11-29). Əvvəl səhifə bir dəfə yazılırdı: xəbər lentə şəkilsiz düşür,
+    # şəkli 30 saniyə sonra tapılır (fill_fresh_og), paylaşma səhifəsi isə ümumi şəkillə qalırdı — lentdəki 1776 xəbərdən 451-nin
+    # səhifəsi ümumi şəkillə idi, 317-nin şəkli artıq vardı; 40 səhifədə başlıq köhnə idi. İmza yalnız önizləmədə görünən sahələrdəndir
+    # (başlıq, xülasə, şəkil): əlavə mənbə gələndə səhifə yazılmır (main-ə boş yazı olmasın). İmzalar .cache-dədir; yeni işdə (fayl
+    # yoxdur) mövcud səhifənin og etiketləri bir dəfə oxunub tutuşdurulur, eynidirsə yazılmır. Şəbəkə sorğusu yoxdur.
+    sig_file = SHARE_PAGES_DIR.parent / ".cache" / "share_sig.json"
+    sigs = _read_json(sig_file, {})
+    sigs = sigs if isinstance(sigs, dict) else {}
+    seen, n, dirty = {}, 0, False
     for a in rows:
-        if f'{a["id"]}.html' not in have:
-            _write_atomic(SHARE_PAGES_DIR / f'{a["id"]}.html', share_page(a), encoding="utf-8")
-            n += 1
+        name = f'{a["id"]}.html'
+        sig = hashlib.sha1("\x00".join(str(a.get(k) or "") for k in ("title", "summary", "imageUrl")).encode()).hexdigest()[:12]
+        seen[a["id"]] = sig
+        if name in have and sigs.get(a["id"]) == sig:
+            continue
+        dirty = True
+        page = share_page(a)
+        if name in have and a["id"] not in sigs:
+            try:
+                if _SHARE_OG.findall((SHARE_PAGES_DIR / name).read_text(encoding="utf-8")) == _SHARE_OG.findall(page):
+                    continue
+            except OSError:
+                pass
+        _write_atomic(SHARE_PAGES_DIR / name, page, encoding="utf-8")
+        n += 1
+    if dirty or len(seen) != len(sigs):
+        try:  # imza faylı alınmasa səhifələr yazılıb: növbəti dövrə bir dəfə də tutuşdurur
+            sig_file.parent.mkdir(parents=True, exist_ok=True)
+            _write_atomic(sig_file, json.dumps(seen, separators=(",", ":")))
+        except OSError:
+            pass
     return n
 
 def prune_share_pages(keep):

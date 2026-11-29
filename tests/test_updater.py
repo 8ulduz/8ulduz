@@ -2495,6 +2495,36 @@ class SharePagesTest(unittest.TestCase):
         self.assertIn(f"{updater.SITE}assets/og-default.png", plain)
         self.assertIn("Report · 2026-11-04", plain)
 
+    def test_a_page_follows_the_picture_and_the_title_that_arrive_later(self):
+        """Kod auditi 2026-11-29: səhifə bir dəfə yazılırdı. Xəbər lentə şəkilsiz düşür, şəkli 30 saniyə sonra tapılır — paylaşma
+        səhifəsi isə ümumi şəkillə qalırdı (lentdəki 1776 xəbərdən 317-si), Facebook/WhatsApp önizləməsi şəkilsiz çıxırdı."""
+        sid, rows = self.rows()
+        ident = sid("https://report.az/2")
+        with tempfile.TemporaryDirectory() as tmp, patch.object(updater, "SHARE_PAGES_DIR", pathlib.Path(tmp) / "x"), patch.dict(updater.os.environ, {"SHARE_PAGES": "1"}):
+            page = pathlib.Path(tmp) / "x" / f"{ident}.html"
+            sig_file = pathlib.Path(tmp) / ".cache" / "share_sig.json"
+            self.assertEqual(updater.write_share_pages(rows), 2)
+            self.assertIn("og-default.png\" />", page.read_text(encoding="utf-8"))
+            rows[1]["imageUrl"] = "https://report.az/foto.jpg"   # şəkil sonradan tapıldı (fill_fresh_og → apply_og_cache)
+            self.assertEqual(updater.write_share_pages(rows), 1, "yalnız dəyişən səhifə")
+            self.assertIn("report.az%2Ffoto.jpg", page.read_text(encoding="utf-8"))
+            rows[1]["title"] = "Şəkilli xəbər: yeni başlıq"
+            self.assertEqual(updater.write_share_pages(rows), 1)
+            self.assertIn('og:title" content="Şəkilli xəbər: yeni başlıq"', page.read_text(encoding="utf-8"))
+            before = page.stat().st_mtime_ns
+            rows[1]["alts"] = [{"id": "c" * 16, "title": "Başqa mənbə", "source": "APA", "sourceUrl": "https://apa.az/9"}]
+            self.assertEqual(updater.write_share_pages(rows), 0, "əlavə mənbə önizləməni dəyişmir: main-ə boş yazı olmur")
+            self.assertEqual(page.stat().st_mtime_ns, before)
+            # Yeni iş: imza faylı yoxdur (pipeline.sh hər işdə yeni qovluqda başlayır). Mövcud səhifə bir dəfə tutuşdurulur.
+            sig_file.unlink()
+            self.assertEqual(updater.write_share_pages(rows), 0, "önizləməsi eyni olan səhifə yenidən yazılmır")
+            self.assertEqual(set(json.loads(sig_file.read_text(encoding="utf-8"))), {sid("https://apa.az/1"), ident})
+            sig_file.unlink()
+            rows[1]["imageUrl"] = "https://report.az/yeni.jpg"   # köhnə işdən qalmış, önizləməsi köhnəlmiş səhifə
+            self.assertEqual(updater.write_share_pages(rows), 1)
+            self.assertIn("report.az%2Fyeni.jpg", page.read_text(encoding="utf-8"))
+            self.assertEqual(updater.write_share_pages(rows), 0)
+
     def test_old_pages_are_pruned_with_the_share_index(self):
         sid, rows = self.rows()
         with tempfile.TemporaryDirectory() as tmp, patch.object(updater, "SHARE_PAGES_DIR", pathlib.Path(tmp) / "x"), patch.dict(updater.os.environ, {"SHARE_PAGES": "1"}):
