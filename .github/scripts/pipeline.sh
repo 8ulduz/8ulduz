@@ -31,6 +31,11 @@ HANDOFF_AFTER="${HANDOFF_AFTER:-2820}"   # 47 dəq: növbəti işi başlat
 MAX_RUN="${MAX_RUN:-3600}"               # 60 dəq: növbəti iş görünməsə də çıx (timeout-minutes-dən əvvəl)
 STUCK_AFTER="${STUCK_AFTER:-240}"        # dövrə bu qədər irəliləməsə iş özünü dayandırır, növbətisi başlayır
 PUSH_FAILS_MAX="${PUSH_FAILS_MAX:-15}"   # GitHub qısa kəsilsə iş gözləyir; bu qədər dövrə ardıcıl alınmasa yeni iş
+HANDOFF_SETTLE="${HANDOFF_SETTLE:-75}"   # növbə dəyişəndə: yeni işin dövrə addımı bu qədər gedirsə ilk yazısını edib, köhnə iş çıxır
+PENDING_WAIT="${PENDING_WAIT:-300}"      # başladılmış iş bu qədər gözlənilir, sonra yenisi başladılır
+YIELD_EVERY="${YIELD_EVERY:-180}"        # paralel qalmış iş bu qədərdən bir yoxlanır (arxa planda)
+YIELD_AFTER="${YIELD_AFTER:-240}"        # yeni işin dövrəsi bu qədər gedirsə köhnə iş yerini verir
+FEED_STEP="${FEED_STEP:-Hər 60 saniyədən bir yenilə}"   # update.yml-da bu skripti işlədən addımın adı
 BRANCH="${BRANCH:-main}"
 LIVE_BRANCH="${LIVE_BRANCH:-live}"
 # X növbə faylı (kod siyahısındakı *_x.json) main-də deyil, bu budaqdadır (sahib 2026-11-27; docs/x-yazici.md «Növbə budağı»). Yazıcı yalnız oraya yazır.
@@ -69,9 +74,12 @@ TIXAC_PID=""
 XYAZICI_PID=""
 VIDEO_PID=""
 ARXIV_PID=""
+YIELD_PID=""
+RUNS=""                  # update_runs-ın son çıxışı (newer_runs oxuyur)
 
 cleanup() {
   [ -n "$WATCH_PID" ] && kill "$WATCH_PID" 2>/dev/null
+  [ -n "$YIELD_PID" ] && kill "$YIELD_PID" 2>/dev/null
   [ -n "$SLOW_PID" ] && kill "$SLOW_PID" 2>/dev/null
   [ -n "$LINKS_PID" ] && kill "$LINKS_PID" 2>/dev/null
   [ -n "$SOCIAL_PID" ] && kill "$SOCIAL_PID" 2>/dev/null
@@ -108,23 +116,74 @@ same_code() { # $1, $2: eyni koddur?
   done
 }
 
-# Daha gənc iş artıq işləyirsə (bu cron və ya dispatch-dir) və növbə dəyişmə vaxtı deyilsə, çıxırıq.
-another_run_in_charge() {
-  local now youngest
-  now="$(date +%s)"
-  youngest="$(gh_t run list --workflow update.yml --branch "$BRANCH" --status in_progress --limit 20 --json databaseId,createdAt \
-    --jq "[.[] | select(.databaseId != ${RUN_ID}) | .createdAt | fromdateiso8601] | max // 0" 2>/dev/null || echo 0)"
-  [ -n "$youngest" ] && [ "$youngest" != "0" ] && [ $((now - youngest)) -lt $((HANDOFF_AFTER - 180)) ]
+# Yeniləmə işləri, hər sətir: «id status yaranma» (yaranma: epoch). Süzgəc (budaq, status) serverdə yox, buradadır: serverdən
+# «status=in_progress» süzgəci ilə istənən siyahı təzə başlamış işi dəqiqələrlə göstərmədi (səbəbi GitHub tərəfdədir, sübutu
+# jurnaldır; dispatch sorğuları həmin dəqiqələrdə işləyirdi). 2026-11-29 00:03 (UTC): köhnə iş 00:03:24-də
+# başlatdığı və 00:04:17-də artıq lenti yazan işi 00:04, 00:05 və 00:06 dövrələrində «görmədi», 00:06:37-də ikincisini başlatdı;
+# ikinci iş də birincini görmədi və hər ikisi 45 dəqiqə paralel işlədi (eyni lentlərə iki qat sorğu, live budağına iki yazan,
+# main-ə iki qat yazı). 2026-11-15 – 11-29: 420 növbə dəyişməsində 10 dəfə, cəmi 8 saat. Siyahı alınmasa heç nə çap olunmur.
+update_runs() {
+  gh_t run list --workflow update.yml --limit 20 --json databaseId,status,createdAt,headBranch \
+    --jq '.[] | select(.headBranch == "'"$BRANCH"'") | "\(.databaseId) \(.status) \(.createdAt | fromdateiso8601)"' 2>/dev/null
 }
 
+# Daha gənc iş artıq işləyirsə (bu cron və ya dispatch-dir) və növbə dəyişmə vaxtı deyilsə, çıxırıq.
+another_run_in_charge() {
+  local now id status created
+  now="$(date +%s)"
+  while read -r id status created; do
+    [ -n "$id" ] && [ "$id" != "$RUN_ID" ] && [ "$status" = in_progress ] && [ $((now - created)) -lt $((HANDOFF_AFTER - 180)) ] && return 0
+  done < <(update_runs)
+  return 1
+}
+
+# Bu işdən sonra yaranmış işlər ($RUNS: update_runs-ın çıxışı), hər sətir: «id status yaranma». Öz sətrimiz siyahıda yoxdursa
+# (siyahı alınmayıb) heç nə: öz vaxtımızı bilmiriksə «yeni iş var» deyə bilmərik, işləməyə davam.
+newer_runs() {
+  local me id status created
+  me="$(awk -v id="$RUN_ID" '$1 == id { print $3 }' <<<"$RUNS")"
+  [ -n "$me" ] || return 0
+  while read -r id status created; do
+    [ -n "$id" ] && [ "$id" != "$RUN_ID" ] || continue
+    if [ "$created" -gt "$me" ] || { [ "$created" -eq "$me" ] && [ "$id" -gt "$RUN_ID" ]; }; then echo "$id $status $created"; fi
+  done <<<"$RUNS"
+}
+
+# Yeni iş lenti yazır: onun dövrə addımı ən azı $1 saniyədir gedir. «İşləyir» statusu bəs deyil — iş hələ kodu endirə, başqa
+# işi görüb çıxmaq üzrə ola bilər; köhnə iş o vaxt çıxsa lent yeni işin ilk yazısına qədər dayanar. Addımın adı update.yml-dadır.
 newer_run_started() {
-  local me count
-  me="$(gh_t run view "$RUN_ID" --json createdAt --jq '.createdAt | fromdateiso8601' 2>/dev/null || echo 0)"
-  # Öz vaxtımızı bilmiriksə «yeni iş var» deyə bilmərik: işləməyə davam.
-  [ -n "$me" ] && [ "$me" != "0" ] || return 1
-  count="$(gh_t run list --workflow update.yml --branch "$BRANCH" --status in_progress --limit 20 --json databaseId,createdAt \
-    --jq "[.[] | select(.databaseId != ${RUN_ID} and (.createdAt | fromdateiso8601) > ${me:-0})] | length" 2>/dev/null || echo 0)"
-  [ "${count:-0}" != "0" ]
+  local id status created began now
+  now="$(date +%s)"
+  while read -r id status created; do
+    [ "$status" = in_progress ] || continue
+    began="$(gh_t run view "$id" --json jobs \
+      --jq '[.jobs[].steps[] | select(.name == "'"$FEED_STEP"'" and .status == "in_progress") | .startedAt | fromdateiso8601][0] // empty' 2>/dev/null || true)"
+    [ -n "$began" ] && [ $((now - began)) -ge "$1" ] && return 0
+  done < <(newer_runs)
+  return 1
+}
+
+# Təzə başladılmış iş (növbədə və ya açılır): onu gözləyirik, ikincisini başlatmırıq.
+newer_run_pending() {
+  local id status created now
+  now="$(date +%s)"
+  while read -r id status created; do
+    [ "$status" != completed ] && [ $((now - created)) -lt "$PENDING_WAIT" ] && return 0
+  done < <(newer_runs)
+  return 1
+}
+
+# İki iş paralel qalıbsa (başlanğıc yoxlaması siyahını ala bilməyib, yeni kod üçün başladılan iş köhnəni dayandıra bilməyib)
+# köhnəsi yerini verir: yeni işin dövrəsi YIELD_AFTER saniyədir gedirsə əsas döngü növbəti dövrədə çıxır. Arxa plandadır:
+# xəbər dövrəsi sorğunu gözləmir. Yeni iş özü heç vaxt bu yolla çıxmır, ona görə ikisi birdən çıxa bilməz.
+yield_watch() {
+  while sleep "$YIELD_EVERY"; do
+    RUNS="$(update_runs)"
+    if newer_run_started "$YIELD_AFTER"; then
+      touch "$STATE/yerini-ver"
+      return 0
+    fi
+  done
 }
 
 # Cari kod işləməsə son işlək kodla davam edir. Cari kod updater və yoxlayıcı işləyəndən sonra yeni «işlək» olur (promote_code).
@@ -577,6 +636,8 @@ EDITORIAL_PID=$!
 touch "$STATE/heartbeat"
 self_watch $$ "$SLOW_PID" "$LINKS_PID" "$SOCIAL_PID" &
 WATCH_PID=$!
+yield_watch &
+YIELD_PID=$!
 
 START=$SECONDS
 last_main=$SECONDS
@@ -618,14 +679,20 @@ while :; do
     PUBLISH_PID=$!
   fi
   ran=$((SECONDS - START))
+  if [ -e "$STATE/yerini-ver" ]; then
+    [ -n "$PUBLISH_PID" ] && wait "$PUBLISH_PID" 2>/dev/null
+    echo "::notice::Daha yeni iş lenti yeniləyir: iki iş paralel yazmasın deyə bu iş bitir (${ran}s)."
+    exit 0
+  fi
   if [ "$ran" -ge "$HANDOFF_AFTER" ]; then
-    if newer_run_started; then
-      # Yeni iş işləyir: main-i sonuncu dəfə yazıb çıxırıq.
+    RUNS="$(update_runs)"
+    if newer_run_started "$HANDOFF_SETTLE"; then
+      # Yeni iş lenti yazır: main-i sonuncu dəfə yazıb çıxırıq.
       [ -n "$PUBLISH_PID" ] && wait "$PUBLISH_PID" 2>/dev/null
       echo "Növbəti iş işləyir, bu iş bitir (${ran}s)."
       exit 0
     fi
-    if [ $((SECONDS - last_handoff)) -ge 120 ]; then
+    if [ $((SECONDS - last_handoff)) -ge 120 ] && ! newer_run_pending; then
       last_handoff=$SECONDS
       gh_t workflow run update.yml --ref "$BRANCH" || echo "Dispatch alınmadı"
     fi

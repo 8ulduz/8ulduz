@@ -13,7 +13,9 @@ const SITE = "https://8ulduz.az/";
 const MAX_TOPICS = 30, SEEN_KEEP = 10000, FEED_EVERY_MS = 60e3, FULL_EVERY_MS = 10 * 60e3, SAVE_EVERY_MS = 5 * 60e3;
 const NO_SECTION = new Set(["sondeqiqe"]);
 const NAMED = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " ", laquo: "«", raquo: "»", ndash: "–", mdash: "—", hellip: "…" };
-const unent = s => String(s ?? "").replace(/&(#\d+|[a-z]+);/gi, (m, e) => e[0] === "#" ? String.fromCodePoint(+e.slice(1) || 32) : NAMED[e.toLowerCase()] ?? m);
+// Kod nöqtəsi yoxlanır (topics.cjs kimi): «&#99999999;» String.fromCodePoint-i atırdı, bot yaddaşı saxlamadan düşürdü və növbəti
+// işdə eyni xəbərdə yenə düşürdü (2026-11-29 auditi).
+const unent = s => String(s ?? "").replace(/&(#\d+|[a-z]+);/gi, (m, e) => e[0] === "#" ? (n => n > 0 && n < 0x110000 ? String.fromCodePoint(n) : n === 0 ? " " : m)(+e.slice(1)) : NAMED[e.toLowerCase()] ?? m);
 const html = s => unent(s).replace(/<[^>]+>/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").trim();
 
 // Sərbəst mövzu (sahib 2026-11-07: «təhsil, Gəncə, hava, Rusiya–Ukrayna, İran–Amerika, İlham Əliyev, pensiya»):

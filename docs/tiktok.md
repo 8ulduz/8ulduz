@@ -235,7 +235,7 @@ Necə hazırlanır (`tiktok-demo.yml`):
 
 - **Tətik.** Video modulu videonu hazırlayıb bu iş axınını çağırır (`workflow_call`, bölmə «Video modulu ilə qoşulma»). Əl ilə də olar: **Run workflow** (`kod`, `sinaq`). PR-da ayrıca `sinaq-video` işi ffmpeg ilə əsl video hazırlayır və yükləyicini açarsız, saxta TikTok ilə yoxlayır.
 - **Seçim.** Ən təzə video, dövrədə bir dənə. Video 12 saatdan köhnə olmamalıdır. Əvvəl getmiş video getmir: ad, fayl heşi və başlıq yoxlanır.
-- **Mənbə qaydası (qırmızı xətt 2).** Videonun xəbəri (`source`, `sourceUrl`, `items`) saytın öz qaydasından (`policyViolation`) keçir. Xarici mənbədən Azərbaycan mövzusu və müxalifət mənbəyi düşür.
+- **Mənbə qaydası (qırmızı xətt 2).** Videonun xəbəri (`source`, `sourceUrl`, `items`) saytın öz qaydasından (`policyViolation`) keçir. Xarici mənbədən Azərbaycan mövzusu və müxalifət mənbəyi düşür. Dünya və X videosunun (`kind`) mənbəsi lentin siyahısında deyil: onlar xarici mənbə qaydası ilə yoxlanır (`xariciPozur`, seçimdəki kimi). 2026-11-29-a qadər `kind` qaydaya ötürülmürdü və bütün dünya/X videoları «mənbə qaydası» ilə ötürülürdü. Kanal videosu (Telegram/Instagram postu) əvvəlki kimi getmir.
 - **Yalnız öz videolarımız.** Yükləyici yalnız bu şərtlərin hamısı ödənəndə göndərir:
   - JSON-da `"own": true` var;
   - faylın metadatasında «8ulduz.az» nişanı var;

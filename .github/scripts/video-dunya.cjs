@@ -417,7 +417,7 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
 // Yoxlama seçimin içindədir (xHazirla; 2026-11-27, iş 45960946624-dən sonra): rədd olunan video bir də sınanmır, növbəti namizəd götürülür,
 // iş qırmızı olmur. Kadr təsviri mətnə yazılmır (2026-11-26-da paylaşımın faktı yoxdursa yazılırdı — «Stadionda idmançılar … dayanaraq»
 // kimi boş şərh verdi). Yoxlamaq mümkün olmasa (açar, ffmpeg, Gemini) video gedir: mətni seçimdə yoxlanıb.
-const X_KADR_SAY = 4;
+const X_KADR_SAY = M.KADR_SAY;   // video-menbe.cjs kadrlar: işlənən pəncərənin hamısı
 const X_KADR_PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Qısa şaquli video (Reels, Shorts) X-dəki videodandır. Aşağıda
 diktorun mətni və videonun {n} kadrı var (əvvəlindən sonuna). Videonu yoxla:
 - "gorunur": true — mətndə deyilən hadisə kadrlarda açıq görünür, tamaşaçı mətni dinləyib görüntüyə baxanda nə baş verdiyini anlayır.

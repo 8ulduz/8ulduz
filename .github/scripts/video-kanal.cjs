@@ -36,7 +36,7 @@ const ACAR = { telegram: "tv", instagram: "iv" };
 const REFERER = { telegram: "https://t.me/", instagram: "https://www.instagram.com/" };
 // TG_SAY: bir dövrədə oxunan Telegram kanalı (önizləmə ~100 KB, açarsız). Instagram: faylı yoxlanmış hesablar (fayl: true) hər dəfə,
 // yoxlanmayanlardan IG_SINAQ — sorğu həddi saatda 200-dür, bir dövrədə ən çox 4 sorğu (+1 hesab nömrəsi).
-const TG_SAY = 8, IG_SINAQ = 1, CEHD = 3, METN_MIN = VS.SERH_MIN.simvol, METN_MAX = 1500, MIN_S = 4, MAX_S = 900, KLIP_BOYU = 30, KADR_SAY = 4;
+const TG_SAY = 8, IG_SINAQ = 1, CEHD = 3, METN_MIN = VS.SERH_MIN.simvol, METN_MAX = 1500, MIN_S = 4, MAX_S = 900, KLIP_BOYU = 30, KADR_SAY = M.KADR_SAY;
 const HED = { min: VS.SERH_MIN.simvol, max: 650, sentMin: VS.SERH_MIN.cumle, sentMax: 6 };
 const BASLIQ_MIN = 25, BASLIQ_MAX = 110;
 const clean = S.clean;

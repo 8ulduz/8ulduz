@@ -10,9 +10,13 @@ Həll: öz domenimizdə kiçik server (Cloudflare Worker, kod: [`.github/img-wor
 
 1. **Düyünün keşi** (`caches.default`) — oxucunun Cloudflare düyünü, ~20–40 ms.
 2. **R2** (Cloudflare-in fayl anbarı, bucket `8ulduz-sekil`, kodda `SEKIL` bağlaması) — bütün düyünlər üçün bir nüsxə, ~60–150 ms. Obyektlər 30 gündən sonra özü silinir (lifecycle qaydası).
-3. Heç birində yoxdursa **wsrv.nl**, saytın eyni sorğusu ilə (6 s vaxt həddi). Şəkil gələn kimi oxucuya gedir, R2-yə və keşə arxa planda yazılır.
+3. Heç birində yoxdursa **wsrv.nl**, saytın eyni sorğusu ilə. Şəkil gələn kimi oxucuya gedir, R2-yə və keşə arxa planda yazılır.
+4. **Ehtiyat: orijinal** (2026-11-29). wsrv.nl 1,2 s-də cavab verməsə və ya xəta versə, Worker şəklin orijinalını da soruşur və hansı əvvəl gəlsə onu verir. Oxucu ən çox 6 s gözləyir. wsrv.nl arxa planda 20 s-dək gözlənilir: gələndə kiçik nüsxə R2-yə və keşə yazılır, növbəti oxucu onu alır. Orijinal R2-yə yazılmır. Cavabında `Cache-Control: public, max-age=3600` var, `immutable` yoxdur. wsrv.nl heç alınmasa orijinal düyünün keşində 1 saat qalır.
+5. **«Yoxdur» yaddaşı.** Hər iki mənbə `404`/`410` versə (məsələn, YouTube-un olmayan `oar2` posteri), bu cavab düyünün keşində 10 dəqiqə qalır. Növbəti oxucu gözləmir, dərhal `404` alır və sayt ehtiyat şəklə keçir. Brauzerə bu `404` `no-store` ilə gedir. Vaxt aşımı və `5xx` yadda saxlanmır.
 
-Cavabda `Cache-Control: public, max-age=31536000, immutable` var (şəkli ünvan müəyyən edir, dəyişmir) və `X-Sekil` başlığı şəklin haradan gəldiyini göstərir: `edge`, `r2` və ya `wsrv`.
+Niyə (canlı ölçü, 2026-11-29, Bakı, 32 soyuq şəkil): wsrv.nl-in median cavabı 0,53 s, p90-ı 2,2 s idi. Ən pis halda 6,3 s-dən sonra `504` gəlirdi: sports.ru şəkillərini wsrv.nl ala bilmir. Eyni şəkillərin orijinalı median 0,39 s-də gəlir. Əvvəl oxucu 6 s gözləyib `504` alırdı, sonra sayt eyni wsrv.nl ünvanını, sonra orijinalı soruşurdu. İndi şəkil ən geci ~1,2 s + orijinalın vaxtı ərzində gəlir. Keşdə olan şəkil isə açıq bağlantıda 15–30 ms-də gəlir.
+
+Cavabda `Cache-Control: public, max-age=31536000, immutable` var (şəkli ünvan müəyyən edir, dəyişmir). `X-Sekil` başlığı şəklin haradan gəldiyini göstərir: `edge`, `r2`, `wsrv`, `orig` (orijinal, ehtiyat) və ya `yox` (şəkil yoxdur).
 
 ## Sorğu və qaydalar
 
@@ -20,7 +24,8 @@ Cavabda `Cache-Control: public, max-age=31536000, immutable` var (şəkli ünvan
 
 - Parametrlərin sırası fərq etmir: eyni şəkil bir dəfə saxlanır, wsrv.nl-ə həmişə saytın öz sırası ilə gedir.
 - Sui-istifadəyə qarşı yalnız saytın sorğusu qəbul olunur: bu beş parametr, saytın işlətdiyi enlər (36, 40, 48, 96, 112, 168, 360, 480, 640, 720, 960), yalnız `output=webp` və `q=70`, şəklin ünvanı yalnız `http(s)`. Qalanı `400`. Cavab yalnız raster şəkildirsə (webp, jpeg, png, gif, avif; svg yox) və 2 MB-dan kiçikdirsə saxlanır.
-- wsrv.nl xəta versə və ya 6 s-də cavab verməsə, şəkil yox, xəta statusu gedir (`404`/`429` olduğu kimi, qalanı `502`, vaxt bitəndə `504`; keşlənmir). Sayt onda eyni şəkli birbaşa wsrv.nl-dən, alınmasa mənbənin özündən götürür.
+- Orijinal də eyni qaydalardan keçir: yalnız raster şəkil, 2 MB-dan kiçik, yalnız adi ictimai host. IP ünvanı, `localhost` və `.local`/`.internal` kimi daxili adlar soruşulmur. Orijinal brauzer kimi və `Referer`-siz soruşulur, sayt da onu belə istəyir.
+- Heç bir şəkil alınmasa xəta statusu gedir: wsrv.nl-in `404`/`429`-u olduğu kimi, qalanı `502`, vaxt bitəndə `504`. Bu statuslar keşlənmir; istisna hər iki mənbənin `404`/`410`-udur (yuxarıda 5-ci bənd). Sayt onda eyni şəkli birbaşa wsrv.nl-dən, alınmasa mənbənin özündən götürür.
 - Sirr, açar, parol yoxdur. Worker-ə yalnız R2 bağlaması lazımdır.
 - Testlər: `tests/img-worker.test.cjs`, `tests/sekil-isit.test.cjs`.
 

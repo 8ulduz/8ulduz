@@ -205,3 +205,12 @@ test("izlə: a long written topic still gets its stories — the stop button fit
   I.handle(s, msg(9, "Pensiya"), c);
   assert.ok(I.handle(s, msg(9, "/list"), c).flatMap(o => o.reply_markup?.inline_keyboard || []).flat().some(b => /^stop:q_/.test(b.callback_data || "")), "qısa açar əvvəlki kimi göndərilir");
 });
+
+// «&#99999999;» String.fromCodePoint-i atırdı: bot yaddaşı saxlamadan düşür, növbəti işdə eyni xəbərdə yenə düşürdü (2026-11-29 auditi).
+test("izlə: a broken numeric entity in a title does not crash the delivery", () => {
+  const s = I.newState();
+  s.subs = { 1: ["i_fenerbahce"] };
+  const out = I.deliveries(s, [row("b1b2c3d4e5f60718", "idman", "Fənərbağça &#99999999; qalib gəldi &#0; &#1240;")], cat, app);
+  assert.equal(out.length, 1);
+  assert.match(out[0].caption || out[0].text, /Fənərbağça &amp;#99999999; qalib gəldi\s+Ә/);
+});
