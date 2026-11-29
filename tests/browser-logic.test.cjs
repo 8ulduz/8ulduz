@@ -1206,6 +1206,59 @@ test('football block offers every league and keeps the cup without a table', asy
   assert.ok(ctx.api.footballBlock([]).includes('Şəki'));
 });
 
+// Audit 2026-11-29: «Bu gün» canlı hesabları yalnız blok çəkiləndə soruşulurdu və gələn hesab bütöv səhifə çəkilişinə düşürdü — oxucu bloka
+// baxarkən (panel ana səhifənin sonundadır, çəkiliş təxirdədir) hesab donurdu. İndi blok sənəddə ikən sayğac faylı özü soruşur və yerində əvəz edir.
+test('audit 2026-11-29: «Bu gün» live scores refresh in place while the block is on screen — no page render needed, the timer stops when the block is gone', async () => {
+  const saved = { document: globalThis.document, fetch: globalThis.fetch, setInterval: globalThis.setInterval, clearInterval: globalThis.clearInterval, now: Date.now };
+  const timers = [], cleared = [], swaps = [], asked = [];
+  let onPage = true, score = 1, clock = saved.now();
+  const el = { replaceWith: c => swaps.push(c.html) };
+  globalThis.document = { visibilityState: 'visible', addEventListener() {}, querySelector: s => { assert.equal(s, '#view [data-bugun]'); return onPage ? el : null; },
+    createElement: tag => { assert.equal(tag, 'template'); const c = { html: '' }; return { set innerHTML(v) { c.html = v; }, content: c }; } };
+  globalThis.setInterval = (fn, ms) => { timers.push([fn, ms]); return timers.length; };
+  globalThis.clearInterval = id => cleared.push(id);
+  globalThis.fetch = async url => { asked.push(String(url)); return { ok: true, json: async () => ({ matches: [{ c: 'PL', h: 'Arsenal', a: 'Chelsea', hs: score, as: 0, s: 'live', min: '34', t: new Date(clock).toISOString() }] }) }; };
+  Date.now = () => clock;
+  try {
+    const ctx = app();
+    await withFb(ctx.api.S);
+    let renders = 0;
+    ctx.api.S.football = { table: [{ pos: 1, team: 'Qarabağ', pts: 30, p: 10, w: 9, d: 3, l: 0, gf: 20, ga: 5, gd: 15 }], results: [] };
+    const mod = await import(require('url').pathToFileURL(path.join(root, 'assets/futbol.js')).href);
+    const view = list => mod.view({ ...vm.runInContext('fbHelpers()', ctx), requestRender: () => { renders++; } }, list);
+    clock += 10 * 60e3; // modul başqa testlərdə də işlənib: fayl köhnəlmiş sayılsın
+    const first = view([]);
+    assert.ok(first.includes('data-bugun'), 'blokun yeri nişanlıdır (oyun olmasa da boş yer tutucu)');
+    for (let i = 0; i < 20 && !swaps.length; i++) await new Promise(r => setImmediate(r));
+    assert.equal(swaps.length, 1, 'fayl gələn kimi blok yerində əvəz olunur');
+    assert.ok(swaps[0].includes('<section class="foot" data-bugun>') && swaps[0].includes('Bu gün') && swaps[0].includes('1 : 0') && swaps[0].includes('Arsenal'), swaps[0].slice(0, 120));
+    assert.equal(renders, 0, 'bütöv səhifə çəkilişi istənmir');
+    assert.equal(timers.length, 1, 'bir sayğac');
+    assert.equal(timers[0][1], 30e3);
+    score = 2; clock += 61e3; timers[0][0]();
+    for (let i = 0; i < 20 && swaps.length < 2; i++) await new Promise(r => setImmediate(r));
+    assert.equal(swaps.length, 2, 'canlı oyun varkən dəqiqədə bir: çəkiliş olmadan');
+    assert.ok(swaps[1].includes('2 : 0'));
+    const n = asked.length; clock += 20e3; timers[0][0]();
+    await new Promise(r => setImmediate(r));
+    assert.equal(asked.length, n, 'dəqiqə dolmayıbsa sorğu yoxdur');
+    onPage = false; clock += 61e3; timers[0][0]();
+    await new Promise(r => setImmediate(r));
+    assert.deepEqual(cleared, [1], 'blok səhifədə yoxdursa sayğac dayanır');
+    assert.equal(asked.length, n, 'və sorğu getmir');
+    // blok səhifədə deyilkən gələn dəyişiklik adi çəkilişə düşür
+    score = 3; clock += 10 * 60e3; view([]);
+    for (let i = 0; i < 20 && !renders; i++) await new Promise(r => setImmediate(r));
+    assert.equal(renders, 1, 'blok yoxdursa (başqa səhifə) əvvəlki yol');
+    assert.equal(swaps.length, 2);
+    // modul bütün testlər üçün birdir: canlı siyahı boşaldılır ki, sonrakı testlərin bloku əvvəlki kimi qalsın
+    globalThis.fetch = async () => ({ ok: true, json: async () => ({ matches: [] }) });
+    clock += 10 * 60e3; view([]);
+    for (let i = 0; i < 20 && renders < 2; i++) await new Promise(r => setImmediate(r));
+    assert.ok(!view([]).includes('Bu gün'), 'bu gün oyun yoxdursa blok çıxmır');
+  } finally { globalThis.document = saved.document; globalThis.fetch = saved.fetch; globalThis.setInterval = saved.setInterval; globalThis.clearInterval = saved.clearInterval; Date.now = saved.now; }
+});
+
 test('football block is hidden while the league table is unavailable', async () => {
   const ctx = app();
   await withFb(ctx.api.S);
