@@ -63,19 +63,6 @@ jobs:
           if [ "$SIGNED" = 1 ]; then TASKS="bundleRelease assembleRelease"; else TASKS="assembleDebug bundleRelease"; fi
           ./gradlew --no-daemon --stacktrace lintRelease testDebugUnitTest $TASKS -PversionCode=$CODE
 
-      # Təsdiqlənmiş keçidlər (autoVerify): manifestdəki hər host assetlinks.json-u yönləndirməsiz, 200 ilə verməlidir.
-      # Biri alınmasa Android 7–11-də heç bir host təsdiqlənmir və 8ulduz.az keçidləri də tətbiqdə birbaşa açılmır.
-      - name: assetlinks.json hər hostda
-        run: |
-          for host in 8ulduz.az www.8ulduz.az; do
-            grep -q ">$host<" app/src/main/res/values/strings.xml || continue
-            out=$(curl -sS -o /tmp/al.json -w "%{http_code} %{redirect_url}" --max-time 20 "https://$host/.well-known/assetlinks.json" || true)
-            echo "$host: $out"
-            if [ "${out%% *}" != 200 ] || ! grep -q '"az.ulduz8.app"' /tmp/al.json; then
-              echo "::error::https://$host/.well-known/assetlinks.json 200 ilə və az.ulduz8.app ilə gəlmir ($out). Təsdiq alınmasa keçidlər tətbiqdə açılmır (android/README.md)."
-              exit 1
-            fi
-          done
 
       - name: İmza barmaq izi assetlinks.json-da varmı
         if: env.SIGNED == '1'
@@ -140,6 +127,21 @@ jobs:
           path: acilis/
           retention-days: 14
           if-no-files-found: ignore
+
+      # Təsdiqlənmiş keçidlər (autoVerify): manifestdəki hər host assetlinks.json-u yönləndirməsiz, 200 ilə verməlidir.
+      # Biri alınmasa Android 7–11-də heç bir host təsdiqlənmir və 8ulduz.az keçidləri də tətbiqdə birbaşa açılmır.
+      - name: assetlinks.json hər hostda
+        if: always()
+        run: |
+          for host in 8ulduz.az www.8ulduz.az; do
+            grep -q ">$host<" app/src/main/res/values/strings.xml || continue
+            out=$(curl -sS -o /tmp/al.json -w "%{http_code} %{redirect_url}" --max-time 20 "https://$host/.well-known/assetlinks.json" || true)
+            echo "$host: $out"
+            if [ "${out%% *}" != 200 ] || ! grep -q '"az.ulduz8.app"' /tmp/al.json; then
+              echo "::error::https://$host/.well-known/assetlinks.json 200 ilə və az.ulduz8.app ilə gəlmir ($out). Təsdiq alınmasa keçidlər tətbiqdə açılmır (android/README.md)."
+              exit 1
+            fi
+          done
 
       - name: Google Play-ə göndər
         if: github.event_name == 'workflow_dispatch' && inputs.play_track != 'yox'
