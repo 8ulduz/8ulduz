@@ -89,16 +89,55 @@ test("hesab: the Azerbaijani commentary must hit one of the 15 directions and pa
   assert.match(r.gec, /GEMINI_API_KEY/);
 });
 
-test("hesab: wiring — after our own news (only when no story fits), per-network switches, YouTube off by default, foreign rule in montage/TikTok/YouTube", () => {
+test("hesab: wiring — after our own news (only when no story fits), per-network switches, YouTube on (owner, 2026-11-29) with HESAB_YOUTUBE=0, foreign rule in montage/TikTok/YouTube", () => {
   const sv = read(".github/scripts/sosial-video.cjs");
   const i = sv.indexOf("const r = await xeberSec(xArgs, false);"), j = sv.indexOf("const x = await hesabSec(");
   assert.ok(i > 0 && j > i, "hesab videosu öz xəbər videomuzdan sonra");
   assert.match(sv, /if \(x\.tur === "hesab" && VHS\.sebekeSondu\(net\.name, env\)\)/);
   assert.match(sv, /hv: keep\(s\.hv\)/);
-  assert.match(read(".github/scripts/youtube.cjs"), /const ATLA = "maraqli,valyuta,bazar,icmal,dunya,x,hesab";/);
+  assert.match(read(".github/scripts/youtube.cjs"), /const ATLA = "maraqli,valyuta,bazar,icmal,dunya,x";/, "hesab YouTube-a gedir; dünya və X dəyişmir");
+  assert.ok(read(".github/workflows/youtube.yml").includes("HESAB_YOUTUBE: ${{ vars.HESAB_YOUTUBE }}"));
+  assert.ok(read(".github/workflows/youtube.yml").includes("HESAB_YOUTUBE_ACIQ: ${{ vars.HESAB_YOUTUBE_ACIQ }}"));
   assert.match(read(".github/scripts/tiktok.cjs"), /m\.kind === "hesab" && process\.env\.HESAB_TIKTOK === "0"/);
   const wf = read(".github/workflows/sosial-video.yml");
   assert.match(wf, /options: \[avtomatik, hava, xeber, maraqli, dunya, x, kanal, hesab\]/);
   for (const k of ["HESAB_VIDEO", "HESAB_GUNDE", "HESAB_FACEBOOK", "HESAB_INSTAGRAM"]) assert.ok(wf.includes(`${k}: \${{ vars.${k} }}`), k);
   assert.ok(wf.includes(".github/video-hesablar.json") && wf.includes(".github/scripts/video-hesab.cjs"), "checkout");
+});
+
+test("hesab: YouTube stops by itself on a platform signal (rejected, removed, blocked) and only the owner reopens it; strikes and claims are not visible", async () => {
+  const Y = require("../.github/scripts/youtube.cjs");
+  assert.equal(Y.hesabSiqnali({ status: { uploadStatus: "processed", privacyStatus: "public" } }), "");
+  assert.match(Y.hesabSiqnali(undefined), /tapılmadı \(silinib\)/);
+  assert.match(Y.hesabSiqnali({ status: { uploadStatus: "rejected", rejectionReason: "copyright" } }), /rejected.*copyright/);
+  assert.match(Y.hesabSiqnali({ status: { uploadStatus: "processed" }, contentDetails: { regionRestriction: { blocked: ["DE", "US"] } } }), /2 ölkədə bloklanıb/);
+  const now = Date.parse("2026-11-29T12:00:00Z"), sec = now / 1000;
+  const state = { posted: { a: { t: sec - 3600, v: "AbCdEfGhIjK", k: "hesab" }, b: { t: sec - 3600, v: "ZzZzZzZzZzZ", k: "xeber" }, c: { t: sec - 60, v: "TeZeTeZeTeZ", k: "hesab" } } };
+  const asked = [], logs = [];
+  const f = async url => { asked.push(String(url)); return { status: 200, json: async () => ({ items: [{ id: "AbCdEfGhIjK", status: { uploadStatus: "rejected", rejectionReason: "copyright" } }] }) }; };
+  const dur = await Y.hesabDurum({ state, access: "t", f, now, log: s => logs.push(s), env: {} });
+  assert.equal(dur.v, "AbCdEfGhIjK");
+  assert.match(asked[0], /videos\?part=status%2CcontentDetails&id=AbCdEfGhIjK$/, "yalnız hesab videoları, 10 dəqiqədən köhnə");
+  assert.ok(logs.some(s => /::error::youtube: hesab videoları DAYANDIRILDI/.test(s)));
+  const m = { kind: "hesab", id: "h1", title: "T" };
+  assert.match(Y.hesabReason(m, {}, state.hesabDur), /dayandırılıb.*HESAB_YOUTUBE_ACIQ=/);
+  assert.equal(Y.hesabReason({ kind: "xeber" }, {}, state.hesabDur), "", "öz videolarımız dayanmır");
+  assert.match(Y.hesabReason(m, { HESAB_YOUTUBE: "0" }, null), /HESAB_YOUTUBE=0/);
+  // Yenidən: bir də sorğu yoxdur; açılış yalnız dayanmanın öz nömrəsi ilə.
+  assert.equal(await Y.hesabDurum({ state, access: "t", f: async () => { throw new Error("sorğu olmamalıdır"); }, now, env: {} }), state.hesabDur);
+  assert.ok(Y.hesabAc(state, { HESAB_YOUTUBE_ACIQ: "1" }, now), "yanlış nömrə açmır");
+  assert.equal(Y.hesabAc(state, { HESAB_YOUTUBE_ACIQ: String(sec) }, now), null);
+  assert.ok(state.hesabYoxlandi.AbCdEfGhIjK, "həmin video bir də dayandırmır");
+  assert.equal(Y.kindOf({ kind: "hesab" }), "hesab");
+});
+
+test("hesab: the owner's Telegram alert goes only to SAHIB_TELEGRAM (never the news channel); without it nothing is sent", async () => {
+  const QH = require("../.github/scripts/qaynar-hesabat.cjs"), sent = [];
+  const f = async (url, o) => { sent.push([String(url), JSON.parse(o.body)]); return { ok: true }; };
+  assert.equal(await QH.sahibeYaz({ TELEGRAM_BOT_TOKEN: "1:a", TELEGRAM_CHAT: "@kanal" }, "x", f), false);
+  assert.equal(sent.length, 0, "xəbər kanalına yazılmır");
+  assert.equal(await QH.sahibeYaz({ TELEGRAM_BOT_TOKEN: "1:a", SAHIB_TELEGRAM: "12345" }, "dayandı", f), true);
+  assert.equal(sent[0][1].chat_id, "12345");
+  const wf = read(".github/workflows/qaynar-hesabat.yml");
+  assert.ok(wf.includes("restore-keys: youtube-state-") && !/actions\/cache\/save@/.test(wf), "YouTube siyahısı yalnız oxunur");
 });

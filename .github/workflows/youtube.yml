@@ -137,6 +137,9 @@ jobs:
           YOUTUBE_NOTIFY: ${{ vars.YOUTUBE_NOTIFY }}
           # YouTube-a getməyən növlər (standart: maraqli,valyuta,bazar,icmal,dunya,x; «-» — hamısı gedir) və şərh (0 — yazılmır).
           YOUTUBE_ATLA: ${{ vars.YOUTUBE_ATLA }}
+          # Hesab videosu (video-hesab.cjs): söndürmə HESAB_YOUTUBE=0; YouTube siqnal verəndə özü dayanır, açmaq — HESAB_YOUTUBE_ACIQ=<dayanmanın nömrəsi>.
+          HESAB_YOUTUBE: ${{ vars.HESAB_YOUTUBE }}
+          HESAB_YOUTUBE_ACIQ: ${{ vars.HESAB_YOUTUBE_ACIQ }}
           YOUTUBE_SERH: ${{ vars.YOUTUBE_SERH }}
         run: node .github/scripts/youtube.cjs post youtube-in
       - name: Saxla

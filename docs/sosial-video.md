@@ -359,7 +359,18 @@ Sahib: «istənilən hesabdan götürək». Risklərlə tanış olub qərar veri
 - `HESAB_VIDEO=0` — hamısı.
 - `HESAB_FACEBOOK=0`, `HESAB_INSTAGRAM=0`.
 - `HESAB_TIKTOK=0` (tiktok.yml).
-- YouTube standartda **getmir** (`YOUTUBE_ATLA`-da `hesab`, dünya və X kimi). Açmaq sahibin qərarıdır.
+- **YouTube** (sahib, 2026-11-29: «getsin xəbərdarlıq gəlsə dayandırarıq»): hesab videosu gedir, söndürmə `HESAB_YOUTUBE=0`. Dünya və X standartda yenə getmir.
+
+**YouTube-da avtomatik dayanma** (`youtube.cjs` `hesabDurum`). Hər yükləmədən əvvəl əvvəlki hesab videolarının statusu oxunur (`videos.list status,contentDetails`, 1 kvota vahidi; `youtube.readonly` bəs edir — sınaq, iş 46256207823). Siqnallar:
+- `uploadStatus` rejected, failed və ya deleted (səbəbi `rejectionReason`, `failureReason`);
+- `regionRestriction.blocked` (ölkələrdə bloklanıb);
+- video cavabda yoxdur (silinib).
+
+Siqnal gələn kimi hesab videoları YouTube-a getmir (`state.hesabDur`). Jurnalda `::error::` yazılır. Gündəlik `qaynar-hesabat` işi cədvələ yazır və qırmızı olur (GitHub sahibə bildiriş göndərir). `SAHIB_TELEGRAM` verilibsə sahibin şəxsi Telegram söhbətinə də yazır; xəbər kanalına yazmır.
+
+Yenidən açmaq yalnız sahibin qərarıdır: Variables `HESAB_YOUTUBE_ACIQ` = dayanmanın nömrəsi (hesabatda yazılır).
+
+**Görünməyənlər:** strike (kanalın müəllif hüququ xəbərdarlığı) və Content ID iddiası (claim). Data API bunları vermir, yalnız YouTube Studio göstərir. Video iddia üzündən bloklananda `regionRestriction` və ya silinmə ilə görünür, iddianın özü isə görünmür.
 
 **Platformanın xəbərdarlığı və silinmə** (`qaynar-hesabat.yml`, hər gün). Son 3 günün hesab videoları yoxlanır:
 - Instagram `copyright_check_information`: müəllif hüququ uyğunluğu, media silinibmi;
