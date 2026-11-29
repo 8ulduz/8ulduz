@@ -145,6 +145,20 @@ class GateTest(unittest.TestCase):
         for src in (None, [], "Acquired from 56 km away", ["qısa"], ["x" * 501], [5], ["Acquired from 56 km away, 780 and 151."] * 13):
             self.bad("src:", src=src)
 
+    def test_a_foreign_source_never_brings_news_about_azerbaijan(self):
+        """Qırmızı xətt 2 (kod auditi 2026-11-29): sətir lentə «8ULDUZ» adı ilə düşür, son qapı onu yerli mənbə sayır və mövzuya
+        baxmır — who.int mənbəli «ÜST Azərbaycanda…» sətri dərc olunurdu. Mövzu burada, mətndə və mənbə çıxarışında yoxlanır."""
+        import content_policy
+        import updater
+        why = "xarici mənbə, Azərbaycan mövzusu"
+        self.assertEqual(dn.check(row(title="Zond Azərbaycan üzərindən asteroidi 56 kilometrdən çəkib")), why)
+        self.assertEqual(dn.check(row(body=["Asteroidin diametri 780 metrdir, onun peyki isə 151 metrlikdir. Şəkil Bakıda da göstərilib."])), why)
+        self.assertEqual(dn.check(row(src=["Acquired from 56 km away over Azerbaijan, this image shows the 780-m-diameter asteroid and its 151-m-diameter moonlet."])), why,
+                         "mətn mövzunu gizlətsə də mənbə çıxarışı göstərir")
+        self.assertIsNone(dn.check(row()), "mövzu yoxdursa sətir keçir")
+        self.assertFalse(content_policy.foreign_about_azerbaijan(updater.OWN_SOURCE, "dunya", "ÜST Azərbaycanda vərəmlə mübarizəni qiymətləndirib"),
+                         "son qapı öz sətirdə mövzuya baxmır: yeganə süzgəc modulun özündədir")
+
     def test_leadership_is_never_published_from_the_queue(self):
         why = dn.check(row(body=["Prezident İlham Əliyev 780 metrlik asteroidin və onun 151 metrlik peykinin şəklinə baxıb."]))
         self.assertEqual(why, "rəhbərliyin adı keçir: bu növbə ilə verilmir")
