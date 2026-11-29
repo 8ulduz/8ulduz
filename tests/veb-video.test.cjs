@@ -151,3 +151,17 @@ test("veb-video: workflow — the web copy is made in the video job, uploaded on
   fs.writeFileSync(path.join(d, "video.mp4"), mp4()); fs.writeFileSync(path.join(d, "video.json"), "{}"); fs.writeFileSync(path.join(d, "veb.mp4"), mp4());
   assert.deepEqual(Y.readVideos(d).map(v => path.basename(v.file)), ["video.mp4"]);
 });
+
+// 2026-11-29 auditi: pozulmuş index.json yalnız təzə videodan ibarət siyahı ilə əvəzlənmir; açıq ünvan yoxlamasından keçməyən fayl silinir.
+test("veb-video: a broken index.json is not replaced, and a file that fails the public check is removed", async () => {
+  const fake = r2({ index: { items: [] } });
+  fake.store.set("index.json", "{pozuq");
+  const res = await V.yukle({ file: tmpFile(mp4()), id: "NEWVIDEO001", env: ENV, fetch: fake.fetch, now: NOW, log: () => {} });
+  assert.equal(res.failed, "index json");
+  assert.equal(fake.store.get("index.json"), "{pozuq", "siyahı toxunulmur");
+  const src = fs.readFileSync(path.join(__dirname, "..", ".github/scripts/veb-video.cjs"), "utf8");
+  const bad = r2({ publicRes: { status: 404, type: "text/html" } });
+  assert.ok((await V.yukle({ file: tmpFile(mp4()), id: "NEWVIDEO001", env: ENV, fetch: bad.fetch, now: NOW, log: () => {} })).failed);
+  assert.ok(!bad.store.has("NEWVIDEO001.mp4"), "siyahıya düşməyən fayl R2-də qalmır");
+  assert.equal((src.match(/AbortSignal\.timeout/g) || []).length, 2, "R2 və açıq ünvan sorğusunun həddi var");
+});
