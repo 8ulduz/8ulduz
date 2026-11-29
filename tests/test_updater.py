@@ -68,6 +68,37 @@ class ZugulbaSelectTest(unittest.TestCase):
 
 
 class CategoriesTest(unittest.TestCase):
+    def test_the_substring_shortcut_never_changes_a_keyword_match(self):
+        """Sürət (kod auditi 2026-11-29): açar söz əvvəl mətndə alt-sətir kimi axtarılır, ifadə yalnız varsa işlədilir (updater._Word).
+        Nəticə dəyişməməlidir: hər sözün ifadəsi sözün özünü hərfi daşıyır, bayraqsızdır; real lentdə və sərhəd nümunələrində
+        qısa yol ilə tam ifadə eyni cavabı verir."""
+        import re
+        lists = [w for words in updater.CATEGORIES.values() for w in words]
+        lists += [*updater.LEADERSHIP, *updater.NEGATIVE, *updater.OPPOSITION, *updater.PRESIDENT_STRONG, *updater.PRESIDENT_WEAK_EXTRA,
+                  *updater.FOREIGN_MARKERS, *updater.SOCIAL_FOREIGN, *updater.PLACE_WORDS, *updater.IDMAN_WORDS, "abş", "abd", "bank", "банк", *updater._WORD_GUARD]
+        words = sorted(set(lists))
+        self.assertGreater(len(words), 500)
+        import pathlib
+        rows = updater.read_feed(pathlib.Path(__file__).resolve().parent.parent / "data" / "news.json")[:400]
+        blobs = [updater.norm_az((a.get("title") or "") + " " + (a.get("summary") or "")) for a in rows]
+        blobs += ["", "abş-nin birinci xanımı", "abşeron", "bankda", "banket", "davam edir", "dava", "kilometr", "selin qarşısı", "dolu yağdı", "doludur",
+                  "qazaxıstan", "qazaxda", "şəkili", "şəkidə", "yığma komanda", "pul yığmaqla"]
+        self.assertGreater(len(blobs), 100, "real lent oxunur")
+        hits = 0
+        for w in words:
+            word = updater._rx(w)
+            self.assertIs(type(word), updater._Word)
+            self.assertEqual(word.lit, updater.norm_az(w))
+            self.assertTrue(word.rx.pattern.startswith(r"(?<!\w)" + re.escape(word.lit)), w)
+            self.assertFalse(word.rx.flags & re.IGNORECASE, "bayraqla hərfi söz zəruri şərt olmazdı")
+            for blob in blobs:
+                full = word.rx.search(blob) is not None
+                hits += full
+                self.assertEqual(word.search(blob) is not None, full, (w, blob[:80]))
+        self.assertGreater(hits, 300, "müqayisə boş deyil: real lentdə yüzlərlə uyğunluq var")
+        self.assertIsNone(updater._rx("dava").search("davam edir"))
+        self.assertIsNotNone(updater._rx("dava").search("məhkəmədə dava"))
+
     def test_spectator_word_does_not_force_culture(self):
         self.assertEqual(updater.categorize('Qarabağ matçına 30 min tamaşaçı gəlib', 'futbol oyunu', 'az'), 'İdman')
         self.assertEqual(updater.categorize('Futbol tamaşaçıları oyunu izləyib', '', 'az'), 'İdman')
