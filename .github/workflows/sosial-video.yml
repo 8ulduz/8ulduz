@@ -176,7 +176,12 @@ jobs:
           VIDEO_GUNDE: ${{ vars.VIDEO_GUNDE }}
           VIDEO_MIN_SOURCES: ${{ vars.VIDEO_MIN_SOURCES }}
           SOCIAL_MIN_SOURCES: ${{ vars.SOCIAL_MIN_SOURCES }}
-        run: node .github/scripts/sosial-video.cjs vaxt
+          # Qaynar hadisə (sosial-video.cjs qaynarlar; social.yml «qaynar» işi başladır): fasilə gözlənmir. Gecə: QAYNAR_GECE=1.
+          QAYNAR: ${{ vars.QAYNAR }}
+          QAYNAR_N: ${{ vars.QAYNAR_N }}
+          QAYNAR_DEQ: ${{ vars.QAYNAR_DEQ }}
+          QAYNAR_GECE: ${{ vars.QAYNAR_GECE }}
+        run: node .github/scripts/sosial-video.cjs vaxt data/news.json
       - name: ffmpeg və şrift
         if: steps.vaxt.outputs.lazim != 'yox'   # rəqəm yox: Actions '' ilə '0'-ı bərabər sayır (ötürülən addımın çıxışı boşdur)
         run: |
@@ -229,6 +234,11 @@ jobs:
           # Geri açmaq: VIDEO_BANK=1. Xəbərin şəkillərini söndürmək: VIDEO_SEKIL=0. Şəkil mənbədən alınmasa keşdən (IMG_HOST).
           # Yalnız hadisənin real videosu (sahib, 2026-11-29): mənbənin faylı yoxdursa xəbər videosu yoxdur. Köhnə pillələr: VIDEO_REAL=0.
           VIDEO_REAL: ${{ vars.VIDEO_REAL }}
+          # Qaynar hadisə (sosial-video.cjs qaynarlar; social.yml «qaynar» işi başladır): fasilə gözlənmir. Gecə: QAYNAR_GECE=1.
+          QAYNAR: ${{ vars.QAYNAR }}
+          QAYNAR_N: ${{ vars.QAYNAR_N }}
+          QAYNAR_DEQ: ${{ vars.QAYNAR_DEQ }}
+          QAYNAR_GECE: ${{ vars.QAYNAR_GECE }}
           VIDEO_BANK: ${{ vars.VIDEO_BANK }}
           VIDEO_SEKIL: ${{ vars.VIDEO_SEKIL }}
           IMG_HOST: ${{ vars.IMG_HOST }}
