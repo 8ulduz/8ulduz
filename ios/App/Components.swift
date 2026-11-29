@@ -34,21 +34,27 @@ final class ImageLoader: @unchecked Sendable {
         return nil
     }
 
-    // Xidmət ümumiyyətlə işləmirsə (8 uğursuz cəhd) bu açılışda şəkil birbaşa mənbədən yüklənir (assets/app.js `PROXY_MAX_FAILS`).
+    // Saytın qaydası (assets/app.js `sized`, `imgBad`, `PROXY_MAX_FAILS`): img.8ulduz.az iki dəfə alınmasa (limit, server dayanıb)
+    // bu açılışın qalanında şəkil birbaşa wsrv.nl-dən; wsrv.nl də 8 dəfə alınmasa birbaşa mənbədən.
+    private static let ownMaxFails = 2
     private static let proxyMaxFails = 8
     private let proxyLock = NSLock()
+    private var ownFails = 0
     private var proxyFails = 0
 
-    private func proxyUsable() -> Bool {
+    private func proxyAttempts(_ url: URL, maxPixel: CGFloat) -> [URL] {
         proxyLock.lock()
-        defer { proxyLock.unlock() }
-        return proxyFails < Self.proxyMaxFails
+        let own = ownFails < Self.ownMaxFails, proxy = proxyFails < Self.proxyMaxFails
+        proxyLock.unlock()
+        guard proxy else { return [] }
+        return ImageProxy.candidates(url, pixels: Int(maxPixel), ownHostUsable: own)
     }
 
-    private func noteProxyFail() {
+    private func noteFail(_ host: String?) {
         proxyLock.lock()
         defer { proxyLock.unlock() }
-        proxyFails += 1
+        if host == ImageProxy.ownHost { ownFails += 1 }
+        if host == ImageProxy.fallbackHost { proxyFails += 1 }
     }
 
     /// Yalnız birinci namizəd kiçildilir, alınmasa əsl ünvan, sonra digər mənbələrin şəkilləri sınanır.
@@ -57,14 +63,13 @@ final class ImageLoader: @unchecked Sendable {
             if Task.isCancelled { return nil }
             let cacheKey = key(url, maxPixel)
             if let hit = memory.object(forKey: cacheKey) { return hit }
-            var attempts = [url]
-            if index == 0, proxyUsable(), let small = ImageProxy.sized(url, width: Int(maxPixel)) { attempts.insert(small, at: 0) }
+            let attempts = (index == 0 ? proxyAttempts(url, maxPixel: maxPixel) : []) + [url]
             for attempt in attempts {
                 let answer = try? await session.data(from: attempt)
                 if Task.isCancelled { return nil }
                 guard let answer, let http = answer.1 as? HTTPURLResponse, (200...299).contains(http.statusCode),
                       let image = Self.downsample(answer.0, maxPixel: maxPixel) else {
-                    if attempt.host == "wsrv.nl" { noteProxyFail() }
+                    noteFail(attempt.host)
                     continue
                 }
                 let cost = (image.cgImage?.bytesPerRow ?? 0) * (image.cgImage?.height ?? 0)
