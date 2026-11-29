@@ -223,10 +223,14 @@ function foreignReason(meta, buf, reels = new Set()) {
   return "";
 }
 // Qırmızı xətt 2: videonun aid olduğu hər xəbər saytın qaydasından keçir. Xəbəri olmayan (öz) video, məs. sınaq, qaydaya düşmür.
+// Saytın qaydası: dünya və X videosu (kind) xarici mənbə qaydası ilə (topics.cjs xariciPozur), qalanı lentin qaydası ilə. Kanal videosu
+// (sourceUrl Telegram/Instagram postudur) lentin qaydası ilə ötürülür (video-xeber.cjs storyFields).
+const policyOf = app => a => (a?.kind === "dunya" || a?.kind === "x" ? app.xariciPozur(a) : app.policyViolation(a));
 function policyReason(meta, policy) {
   const stories = [...(meta.source || meta.sourceUrl ? [meta] : []), ...(Array.isArray(meta.items) ? meta.items : [])];
   for (const s of stories) {
-    const a = { title: s.title ?? meta.title, summary: s.summary ?? (s === meta ? [meta.summary, meta.text].filter(Boolean).join(" ") : ""), source: s.source, sourceUrl: s.sourceUrl, category: s.category ?? meta.category, lang: s.lang ?? meta.lang };
+    // kind: dünya və X videosu xarici mənbə qaydası ilə (policyOf). Əvvəl ötürülmürdü: hamısı «mənbə qaydası» ilə rədd olunurdu (2026-11-29).
+    const a = { title: s.title ?? meta.title, summary: s.summary ?? (s === meta ? [meta.summary, meta.text].filter(Boolean).join(" ") : ""), source: s.source, sourceUrl: s.sourceUrl, category: s.category ?? meta.category, lang: s.lang ?? meta.lang, kind: meta.kind };
     if (policy(a)) return `mənbə qaydası (${clean(a.source) || hostOf(a.sourceUrl) || "?"})`;
   }
   return "";
@@ -556,11 +560,11 @@ async function main() {
   try { const r = JSON.parse(fs.readFileSync("data/reels.json", "utf8")); reels = new Set((r.items || []).flatMap(x => [String(x.id), String(x.u || "")]).filter(Boolean)); } catch {}
   let res;
   // Gözlənilməz xətada da state (yenilənmiş token zənciri) saxlanır: köhnə refresh token artıq işləməyə bilər.
-  try { res = await run({ videos: readVideos(arg || "tiktok-in"), now, state, log, mask, reels, policy: a => (a?.kind === "dunya" || a?.kind === "x" ? app.xariciPozur(a) : app.policyViolation(a)) }); }
+  try { res = await run({ videos: readVideos(arg || "tiktok-in"), now, state, log, mask, reels, policy: policyOf(app) }); }
   finally { save(state); summary(res); }
   // Heç nə alınmayıbsa iş qırmızı olsun (sahib görsün); ötürmə və fasilə yaşıl.
   if (res.failed.length && !res.posted.length) process.exitCode = 1;
 }
 
-module.exports = { VED, options, authUrl, codeFrom, chunks, seal, unseal, access, caption, foreignReason, policyReason, readVideos, mp4Duration, run, connect, makeTestVideo, SCOPES, REDIRECT, PRIVACY };
+module.exports = { VED, policyOf, options, authUrl, codeFrom, chunks, seal, unseal, access, caption, foreignReason, policyReason, readVideos, mp4Duration, run, connect, makeTestVideo, SCOPES, REDIRECT, PRIVACY };
 if (require.main === module) main().catch(e => { console.error(String(e?.message || e).slice(0, 300)); process.exitCode = 1; });

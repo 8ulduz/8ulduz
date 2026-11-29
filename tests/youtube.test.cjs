@@ -562,3 +562,18 @@ test("youtube: hesabat — views by kind from the channel's videos", async () =>
   assert.match(logs.join("\n"), /\| \*\*hamısı\*\* \| 4 \| 104 \| 55 \|/);
   noSecrets(logs.join("\n"));
 });
+
+// Qırmızı xətt 2 + sahib 2026-11-26 («Bəli, hamısına»): dünya və X videosu xarici mənbə qaydası ilə yoxlanır. Əvvəl policyReason kind-i
+// ötürmürdü və main()-in qaydası hər dünya/X videosunu «mənbə qaydası» ilə rədd edirdi (jurnal 27–28.11: TGRT Haber, Sabah, MLS (X)…).
+test("youtube: the real site policy (main's policyOf) lets world and X videos through, refuses Azerbaijan from a foreign source and kanal videos", () => {
+  const { loadApp } = require("../.github/scripts/topics.cjs");
+  const P = Y.policyOf(loadApp(path.resolve(__dirname, "..")));
+  const d = { kind: "dunya", title: "Gaziantepdə iki avtomobil toqquşub", summary: "Qəza anı kameraya düşüb", source: "TGRT Haber", sourceUrl: "https://www.tgrthaber.com/gundem/x-123", category: "dunya", lang: "az" };
+  const x = { kind: "x", title: "Heinz ketçup şüşəsinin etiketini dəyişib", source: "Massimo (Rainmaker1973) (X)", sourceUrl: "https://x.com/Rainmaker1973/status/1", category: "dunya" };
+  assert.equal(Y.policyReason(d, P), "");
+  assert.equal(Y.policyReason(x, P), "");
+  assert.match(Y.policyReason({ ...d, title: "Azərbaycan prezidenti İlham Əliyev Ankarada" }, P), /mənbə qaydası/);
+  assert.match(Y.policyReason({ ...d, kind: undefined }, P), /mənbə qaydası/, "növsüz xəbər lentin qaydası ilə");
+  assert.match(Y.policyReason({ kind: "kanal", title: "Batumidə azarkeşlər", source: "Oxu.az (Telegram)", sourceUrl: "https://t.me/oxuaze/201981" }, P), /mənbə qaydası/);
+  assert.match(fs.readFileSync(path.join(__dirname, "..", ".github/scripts/youtube.cjs"), "utf8"), /policy: policyOf\(app\)/);
+});
