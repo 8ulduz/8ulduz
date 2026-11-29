@@ -212,6 +212,38 @@ class FastCycleTest(unittest.TestCase):
     def news(self, name="news.json"):
         return json.loads((self.root / "data" / name).read_text(encoding="utf-8"))["articles"]
 
+    def test_a_cycle_that_read_nothing_new_is_not_reported_as_fresh(self):
+        """Kod auditi 2026-11-29: yalnız yavaş dövrədə oxunan lent (Mia.az) sürətli dövrədə həmişə yaddaşdakı nəticə ilə «xətasız»
+        gəlir. Runner-in şəbəkəsi kəsiləndə də dövrə uğurlu yazılırdı: checkedAt hər dəqiqə təzələnir, nəzarətçi (watchdog.yml:
+        «uğurlu yoxlama yoxdur») heç vaxt xəbər vermirdi. Uğur — bu dövrədə həqiqətən oxunmuş lentdir; lent və mənbə sayı dəyişmir."""
+        self.assertIn("Mia.az", updater.SLOW_ONLY_FEEDS)
+        feeds = [("APA", "https://apa.az/rss", "az", None), ("Mia.az", "https://mia.az/feed", "az", None)]
+        apa, mia = [self.item("https://apa.az/x-1", "Bakıda yeni yol açıldı")], [self.item("https://mia.az/x-2", "Gəncədə sərgi keçirildi")]
+        def fetcher(down):
+            def run(feed, old=None):
+                if feed[0] == "APA":
+                    return {"items": apa, "url": feed[1], "at": time.time(), "err": "TimeoutError" if down else None}
+                return {"items": mia, "url": feed[1], "at": time.time() - 200, "err": None}   # yavaş dövrənin yaddaşdakı nəticəsi
+            return run
+        status = lambda: json.loads((self.root / "data" / "status.json").read_text(encoding="utf-8"))
+        self.assertEqual(self.cycle(fetcher(False), feeds=feeds), 0)
+        first = status()
+        self.assertTrue(first["ok"])
+        time.sleep(1.1)
+        self.assertEqual(self.cycle(fetcher(True), feeds=feeds), 1, "heç bir canlı lent oxunmayıb: dövrə uğurlu deyil")
+        second = status()
+        self.assertFalse(second["ok"])
+        self.assertEqual(second["checkedAt"], first["checkedAt"], "son uğurlu yoxlama köhnə qalır: sayt və nəzarətçi fasiləni görür")
+        self.assertGreater(second["attemptedAt"], first["attemptedAt"])
+        self.assertEqual(second["successfulSources"], 1, "mənbə sayı əvvəlki kimi sayılır")
+        self.assertEqual(len(self.news()), 2, "lent yerindədir")
+        self.assertEqual(self.cycle(fetcher(False), feeds=feeds), 0, "lent qayıdan kimi dövrə yenə uğurludur")
+        self.assertGreater(status()["checkedAt"], first["checkedAt"])
+        self.assertEqual(updater.live_sources([{"name": "APA", "count": 3, "error": None}, {"name": "Mia.az", "count": 5, "error": None},
+                                               {"name": "Report", "count": 4, "error": "cavab gecikir"}, {"name": "BBC News", "count": 0, "error": None}]), 1)
+        watchdog = (ROOT / ".github" / "workflows" / "watchdog.yml").read_text(encoding="utf-8")
+        self.assertIn('elif [ "$channel_ok" -ge 10 ]; then', watchdog, "nəzarətçi checkedAt-a baxır")
+
     def test_image_added_to_the_feed_later_reaches_the_story(self):
         link = "https://apa.az/haqqinda-1"
         def feed(image):
