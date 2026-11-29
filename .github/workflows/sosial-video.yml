@@ -49,6 +49,7 @@ on:
       - .github/scripts/video-kanal.cjs
       - .github/video-kanal.json
       - .github/scripts/video_ses.py
+      - .github/scripts/video_qrup.py
       - .github/scripts/sosial-video.cjs
       - .github/workflows/sosial-video.yml
       - .github/ses-server/az_text.py
@@ -111,6 +112,7 @@ jobs:
             .github/video-kanal.json
             .github/scripts/veb-video.cjs
             .github/scripts/video_ses.py
+            .github/scripts/video_qrup.py
             .github/scripts/video_dinle.py
             .github/ses-server/az_text.py
             .github/ses-server/ses-lugat.json
@@ -311,6 +313,19 @@ jobs:
           pip install -q "edge-tts>=7,<8"
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q transformers numpy
+      # Oxunuş qaydası və sınaq (sahib, 2026-11-29; .github/scripts/video_qrup.py): mənbə videosunun öz səsinə görə qrup — azərbaycanca
+      # danışıq: diktorsuz, orijinal səs; xarici dil: oxunuş ↔ altyazı; danışıq yoxdur: oxunuş ↔ orijinal səs; hava/tıxac/valyuta: oxunuş.
+      # faster-whisper «base» (pulsuz, ilk 30 s). Alınmasa video əvvəlki kimi oxunuşla gedir. Söndürmək: VIDEO_SES_QRUP=0, VIDEO_SINAQ=0.
+      - name: Səs qrupu (oxunuş sınağı)
+        if: steps.sec.outputs.hazir == '1' && steps.sec.outputs.tur != 'hava' && (vars.VIDEO_SES || '1') != '0'
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          VIDEO_SES_QRUP: ${{ vars.VIDEO_SES_QRUP }}
+          VIDEO_SINAQ: ${{ vars.VIDEO_SINAQ }}
+        run: |
+          pip install -q faster-whisper
+          python3 .github/scripts/video_qrup.py video-out/xeber.json
       - name: Video hazırla
         if: steps.sec.outputs.hazir == '1'
         env:
@@ -395,6 +410,21 @@ jobs:
       # PR: nümunə videonun səsi Whisper ilə «dinlənir» (sahib, 2026-11-25: «iyirmibeş sözünü dinlə. azərtacdan sonra nə deyir
       # dinlə … sən tapmadın?»): oxunmalı mətnlə eşidilən müqayisə olunur, səhv eşidilən və itən sözlər xülasədədir (dinleme.md
       # artefaktda). Whisper özü də səhv edir — iş dayanmır. Model (~3 GB) keşə yazılmır: keşdəki paylaşım siyahıları sıxışdırılmasın.
+      # PR: səs qrupunun ölçüsü öz videomuzda (Babəkin azərbaycanca oxunuşu) — Whisper dili və nitqi necə tanıyır (yanlış təyinatın ölçüsü).
+      - name: Səs qrupu sınağı (Whisper, PR)
+        if: github.event_name == 'pull_request' && matrix.tur == 'xeber' && steps.yoxla.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          pip install -q faster-whisper
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, sys
+          sys.path.insert(0, ".github/scripts")
+          import video_qrup as Q
+          o = Q.olc("video-out/video.mp4")
+          q = Q.qrup({"id": "pr", "tur": "xeber", "menbeVideo": {"file": "video.mp4"}}, o, env={})
+          print("Səs qrupu sınağı (öz videomuz, azərbaycanca oxunuş):", json.dumps(o, ensure_ascii=False), "→ qrup", q["grup"], q["qol"])
+          PY
       - name: Səsi dinlə (Whisper)
         if: github.event_name == 'pull_request' && steps.yoxla.outcome == 'success'
         continue-on-error: true
