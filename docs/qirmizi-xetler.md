@@ -18,6 +18,7 @@ Sayt sahibinin qərarı (2026-10-30). Bu iki qayda dəyişməzdir. Hər kod dəy
 | Zədəli fayl | Son sağlam nüsxə ilə əvəz olunur. | `guard_outputs`, `check_outputs.py` |
 | Asılan dövrə | İşin özü dövrənin 4 dəqiqə irəliləmədiyini görsə çıxır, son addım yeni iş başladır. Yazının alınmaması ayrıdır: GitHub qısa kəsiləndə işlək iş öldürülmür, 15 dövrədən sonra dəyişir. | `self_watch`, `pipeline.sh` |
 | İlişmiş iş | Nəzarətçi 6 dəqiqə yazmayan və 6 dəqiqədən köhnə işi dayandırıb yenisini başladır, 10 dəqiqədə issue açır. Təzə başlayan işə toxunmur. | `watchdog.yml` |
+| Nəzarətçinin özü | Nəzarətçi cədvəldən asılı deyil (2026-11-29): hər yoxlamadan sonra 270 saniyə gözləyib növbətisini özü başladır; zəncir qırılsa xəbər işi onu 5 dəqiqəyə yenidən başladır, xəbər işi dayansa nəzarətçi onu başladır. Səbəb: GitHub bu reponun cədvəlini gündə ~3 dəfə işə salır, `workflow_run` botun başlatdığı işlər üçün yaranmır — 22–29 noyabrda nəzarətçi 43 dəfə işləmişdi (orta ara 229, ən uzunu 610 dəqiqə). Cədvəl ehtiyat qalır: ikisi də eyni anda dayansa (GitHub Actions kəsilsə) onları yalnız o başladır. | `watchdog.yml` «Növbəti yoxlamanı başlat», `pipeline.sh` `watchdog_watch`, `tests/test_nezaretci_zencir.py` |
 | Sayt | 30 saniyədən bir yoxlayır. Ardıcıllıq: canlı kanal, sayt, ehtiyat kanal, keş. | `sw.js`, `app.js` |
 | iPhone tətbiqi | Açıq olanda saytla eyni: 30 saniyə, eyni ardıcıllıq, eyni rəqəmlər. Bağlı olanda iOS icazə vermir, vidcet və bildirişin vaxtına iOS qərar verir. | `ios/Packages/UlduzCore/.../FeedClient.swift`, `ios/App/AppModel.swift` |
 
