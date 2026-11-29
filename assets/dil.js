@@ -63,10 +63,13 @@ export function makeTr(lang, code) {
       if (r) return r;
     }
     // Birləşmiş yazı: «Namaz · Bakı», «Yeniləndi: indicə», «Bakı, Sumqayıt».
+    // Tərcümə olunmayan hissə yalnız ad ola bilər — hər sözü böyük hərflə və ya rəqəmlə başlayır («AMB», «12:05», «Misli Premier League»):
+    // kiçik hərfli sözü olan tərcüməsiz hissə xəbər mətnidir. Əvvəl bir hissə tanınan kimi qalanı olduğu kimi birləşdirilirdi:
+    // «Prezident: yeni sərəncam» → «President: yeni sərəncam», «Bakı, Gəncə və Sumqayıtda…» → «Baku, Gəncə…» (audit 2026-11-29).
     for (const sep of [" — ", " · ", ": ", ", "]) {
       if (!s.includes(sep)) continue;
       const parts = s.split(sep), done = parts.map(tr);
-      if (done.some((p, i) => p !== parts[i])) return done.join(sep);
+      if (done.some((p, i) => p !== parts[i]) && done.every((p, i) => p !== parts[i] || !/(?:^|\s)\p{Ll}/u.test(p))) return done.join(sep);
     }
     return null;
   };
@@ -84,12 +87,16 @@ export function makeTr(lang, code) {
   return tr;
 }
 
+// Xəbər başlığının yerləri (app.js: kart, slayd, Zuğulba kartı, son dəqiqə zolağı, foto zolağı, xəbər səhifəsi): mətn tərcümə olunmur.
+// Başlığın içindəki sayt yazısı (.tag: «Birinci xanım») istisnadır. html-in öz lang atributu sayılmır.
+const NEWS = ".card-hit,.hero-main h2,.pcard .t,#ticker a,.phrow span,.article-detail h1,[lang]:not(html)";
+const news = n => { const p = n.parentNode; return !!p?.closest?.(NEWS) && !p.matches(".tag"); };
 export function translateTree(root, tr) {
   const doc = root.ownerDocument || root;
-  if (root.nodeType === 3) return textNode(root, tr);
+  if (root.nodeType === 3) return news(root) ? undefined : textNode(root, tr);
   if (root.nodeType === 1 && SKIP.has(root.tagName)) return;
   const walker = doc.createTreeWalker(root, 4);
-  for (let n = walker.nextNode(); n; n = walker.nextNode()) if (!SKIP.has(n.parentNode?.tagName)) textNode(n, tr);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) if (!SKIP.has(n.parentNode?.tagName) && !news(n)) textNode(n, tr);
   if (root.nodeType === 1) attrs(root, tr);
   root.querySelectorAll?.("[title],[aria-label],[placeholder]").forEach(el => attrs(el, tr));
   root.querySelectorAll?.("template").forEach(el => translateTree(el.content, tr));
