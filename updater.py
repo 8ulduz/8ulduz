@@ -4885,18 +4885,18 @@ def _live_due(old, now_dt):
     return False
 
 
-def merge_live_fallback(rows, fresh, today):
-    """Ehtiyat mənbənin (OpenLigaDB: yalnız Bundesliqa və ÇL, yalnız bu gün) sətirləri əvvəlki sətirlərin üstünə. Kod auditi
+def merge_live_fallback(rows, fresh):
+    """Ehtiyat mənbənin (OpenLigaDB: yalnız Bundesliqa və ÇL, bu gün və gecəyarısını keçən oyun) sətirləri əvvəlki sətirlərin üstünə. Kod auditi
     2026-11-29: əvvəl ehtiyat cavab bütün siyahını əvəz edirdi — football-data.org bir dəfə cavab verməyəndə (429, vaxt aşımı)
     qalan 11 turnirin və başqa günlərin oyunları data/canli.json-dan silinirdi və növbəti uğurlu sorğuya qədər (15 dəqiqəyədək)
-    qayıtmırdı. İndi yalnız ehtiyat mənbənin bu gün sətir verdiyi turnirin bugünkü sətirləri əvəzlənir, qalanı yerində qalır."""
+    qayıtmırdı. İndi yalnız ehtiyat mənbənin sətir verdiyi turnirin həmin günkü (Bakı vaxtı) sətirləri əvəzlənir, qalanı yerində qalır."""
     def day(row):
         try:
             return datetime.datetime.fromisoformat(str(row.get("t") or "")).astimezone(BAKU).date().isoformat()
         except ValueError:
             return ""
-    covered = {r.get("c") for r in fresh}
-    return [r for r in rows if not (r.get("c") in covered and day(r) == today)] + list(fresh)
+    covered = {(r.get("c"), day(r)) for r in fresh}
+    return [r for r in rows if (r.get("c"), day(r)) not in covered] + list(fresh)
 
 
 def update_live_scores():
@@ -4926,7 +4926,7 @@ def update_live_scores():
         except Exception as e:  # açar ünvana və loga düşmür: yalnız xətanın növü
             print("  ! canlı hesab:", getattr(e, "code", "") or type(e).__name__)
             try:
-                main_rows, touched = merge_live_fallback(main_rows, openliga_live(today.isoformat(), now_dt), today.isoformat()), True
+                main_rows, touched = merge_live_fallback(main_rows, openliga_live(today.isoformat(), now_dt)), True
             except Exception as e2:
                 print("  ! canlı hesab (OpenLigaDB):", type(e2).__name__)
     af = old.get("af") if (old.get("af") or {}).get("day") == today.isoformat() else {"day": today.isoformat(), "used": 0}
@@ -5034,16 +5034,25 @@ def _af_due(af, rows, now_dt):
     return "live" if last is None or now_dt - last >= gap else None
 
 
+OPENLIGA_LATE = datetime.timedelta(hours=4)   # dünən (Bakı vaxtı) başlamış oyun bu qədər «gecəyarısını keçən oyun» sayılır
+
+
 def openliga_live(today, now_dt):
-    """football-data.org alınmayanda Bundesliqa və ÇL-in bu günkü oyunları OpenLigaDB-dən (açarsız, ODbL)."""
-    rows = []
+    """football-data.org alınmayanda Bundesliqa və ÇL-in bu günkü oyunları OpenLigaDB-dən (açarsız, ODbL). Gün Bakı vaxtı ilədir,
+    Avropanın axşam oyunu isə gecəyarısını keçir (Bundesliqa 20:30 CET = Bakı 23:30). 2026-11-30: belə oyun 00:00-dan sonra
+    «dünənki» sayılıb oxunmurdu — hesabı donurdu, günün ilk sorğusunda isə fayla düşmürdü (LiveScores testi də Bakı vaxtı
+    00:00–01:00 arasında düşürdü). İndi turnirin dünənki oyunlarından biri son OPENLIGA_LATE ərzində başlayıbsa, həmin turnirin
+    dünənki oyunları da qaytarılır (merge_live_fallback turnirin gününü bütöv əvəz edir, ona görə günün hamısı)."""
+    yesterday = (datetime.date.fromisoformat(today) - datetime.timedelta(days=1)).isoformat()
+    rows, late = [], set()
     for code, league in (("BL1", "bl1"), ("CL", "ucl")):
         for m in _openliga_json(f"getmatchdata/{league}"):
             try:
                 when = datetime.datetime.fromisoformat(str(m.get("matchDateTimeUTC") or "").replace("Z", "+00:00"))
             except ValueError:
                 continue
-            if when.astimezone(BAKU).date().isoformat() != today:
+            day = when.astimezone(BAKU).date().isoformat()
+            if day not in (today, yesterday):
                 continue
             names = [_OPENLIGA_CLUBS.get((m.get(k) or {}).get("teamId"), (str((m.get(k) or {}).get("teamName") or "").strip(),))[0] for k in ("team1", "team2")]
             if not all(_LIVE_NAME.fullmatch(n) for n in names):
@@ -5052,6 +5061,8 @@ def openliga_live(today, now_dt):
             # 2026-11-29): əvvəl belə oyun bütün gün «canlı 0:0» qalırdı.
             if not m.get("matchIsFinished") and now_dt - when > datetime.timedelta(hours=3):
                 continue
+            if day == yesterday and now_dt - when <= OPENLIGA_LATE:
+                late.add(code)
             status = "ft" if m.get("matchIsFinished") else "live" if when <= now_dt else "ns"
             row = {"c": code, "t": when.isoformat(timespec="seconds"), "s": status, "h": names[0], "a": names[1]}
             goals = m.get("goals") or []
@@ -5062,8 +5073,8 @@ def openliga_live(today, now_dt):
                 last = goals[-1] if goals else {"scoreTeam1": 0, "scoreTeam2": 0}
                 if isinstance(last.get("scoreTeam1"), int) and isinstance(last.get("scoreTeam2"), int):
                     row.update(hs=last["scoreTeam1"], **{"as": last["scoreTeam2"]})
-            rows.append(row)
-    return rows
+            rows.append((day, row))
+    return [row for day, row in rows if day == today or row["c"] in late]
 
 
 # Komanda səhifələri (#/komanda/<liga>/<ad>). Məlumat ayrı fayllardadır (data/futbol/), yalnız o səhifə açılanda yüklənir və
