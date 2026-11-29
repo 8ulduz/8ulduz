@@ -2359,6 +2359,33 @@ class ResponseLimitTest(unittest.TestCase):
             with self.assertRaises(urllib.error.URLError):
                 updater._read_capped(io.BytesIO(b"a" * 11))
 
+    def test_a_page_that_could_not_be_read_does_not_get_todays_date_at_once(self):
+        """Kod auditi 2026-11-29: tarixsiz elementin səhifəsi şəbəkə xətası ilə oxunmayanda «ilk görülmə vaxtı» (indi) dərhal və
+        həmişəlik yazılırdı: bir vaxt aşımı günlərlə köhnə yazını lentin başına təzə xəbər kimi çıxarırdı. İndi üç cəhd gözlənilir;
+        səhifə oxunub tarix tapılmayanda («») əvvəlki kimi dərhal ilk görülmə vaxtı yazılır."""
+        now = datetime.datetime(2026, 10, 28, 9, 0, tzinfo=datetime.timezone.utc)
+        item, cache, fails = {"link": "https://x.az/xeber"}, {}, {}
+        with patch.object(updater.urllib.request, "urlopen", side_effect=TimeoutError("timed out")):
+            self.assertIsNone(updater._fetch_page_date(item["link"]), "şəbəkə xətası «tarix yoxdur» deyil")
+            for attempt in (1, 2):
+                self.assertEqual(updater.undated_date(item, cache, 5, now=now, fails=fails), ("", 4), f"cəhd {attempt}: tarix yazılmır")
+                self.assertEqual((cache, fails), ({}, {item["link"]: attempt}))
+            iso, _ = updater.undated_date(item, cache, 5, now=now, fails=fails)
+            self.assertEqual((iso, cache), ("2026-10-28T09:00:00+00:00", {item["link"]: "2026-10-28T09:00:00+00:00"}), "üçüncü cəhddən sonra əvvəlki qayda")
+            hinted = {"link": "https://x.az/d", "image": "https://x.az/i/2026/10/27/p.jpg"}
+            self.assertTrue(updater.undated_date(hinted, cache, 5, now=now, fails=fails)[0].startswith("2026-10-27"), "ünvanda tarix varsa gözlənilmir")
+        with patch.object(updater, "_fetch_page_date", return_value=""):
+            self.assertEqual(updater.undated_date({"link": "https://x.az/tarixsiz"}, {}, 5, now=now, fails={})[0], "2026-10-28T09:00:00+00:00")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            with patch.object(updater, "UNDATED_FILE", root / "undated.json"), patch.object(updater, "DATE_FAILS_FILE", root / "fails.json"), \
+                    patch.object(updater, "DATES_FILE", root / "dates.json"), patch.object(updater, "OUT_DIR", root), patch.object(updater, "CACHE_DIR", root), \
+                    patch.object(updater, "_fetch_page_date", return_value=None):
+                (root / "undated.json").write_text(json.dumps([item]), encoding="utf-8")
+                updater.resolve_undated()
+                self.assertEqual(json.loads((root / "fails.json").read_text(encoding="utf-8")), {item["link"]: 1}, "say yavaş dövrələr arasında saxlanır")
+                self.assertEqual(json.loads((root / "dates.json").read_text(encoding="utf-8")), {})
+
     def test_no_request_goes_to_an_internal_address(self):
         with patch.object(updater.urllib.request, "urlopen", side_effect=AssertionError("sorğu getdi")):
             self.assertEqual(updater._fetch_og("http://169.254.169.254/latest"), "")
