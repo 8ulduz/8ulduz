@@ -14,7 +14,7 @@
 // video.json və reels.json first.json-un qovluğundan oxunur; yoxdursa və ya pozuqdursa posterlər ötürülür, ilk ekran yenə isidilir.
 "use strict";
 const fs = require("node:fs"), path = require("node:path"), { pathToFileURL } = require("node:url");
-const { renderHome, firstScreen } = require("./prerender.cjs");
+const { renderHome, firstScreen, decodeEntities } = require("./prerender.cjs");
 
 // İlk ekran və bir sürüşmə: 6 slayd, 8 Zuğulba kartı, 8 «Son xəbərlər» kartı (hazır ilk ekrandan çox: app.js tam siyahını çəkir).
 const KEEP = { slides: 6, prez: 8, latest: 8 };
@@ -50,6 +50,15 @@ function targets(root, first, host) {
   return [...out];
 }
 
+// lent.js list() X videolu xəbərin (a.xv) başlığını plain() ilə açır: document.createElement("textarea") — Node-da document yoxdur və pick
+// atırdı (2026-11-29: ilk ekranda X videolu xəbər olanda posterlər səssizcə isidilmirdi). pick-in vaxtı üçün prerender.cjs-dəki kimi işarələri
+// açan textarea verilir; oxucuya gedən koda toxunulmur. Poster ünvanı başlıqdan asılı deyil, pick yalnız başlığın boş olmamasına baxır.
+function withTextarea(fn) {
+  if (globalThis.document) return fn();
+  globalThis.document = { createElement: () => ({ _v: "", set innerHTML(v) { this._v = String(v); }, get value() { return decodeEntities(this._v); } }) };
+  try { return fn(); } finally { delete globalThis.document; }
+}
+
 // «Video xəbərlər» zolağının ilk n posteri, saytın qurduğu sıra və ünvanla (vlent.js pick/poster). Heç vaxt atmır: alınmasa [].
 async function posters(root, dir, host, first, n = POSTERS) {
   try {
@@ -58,7 +67,7 @@ async function posters(root, dir, host, first, n = POSTERS) {
     try { video = read("video.json"); } catch {}
     try { const r = read("reels.json"); reels = Array.isArray(r) ? r : Array.isArray(r?.items) ? r.items : []; } catch {}
     const m = await import(pathToFileURL(path.join(root, "assets/vlent.js")).href);
-    const items = m.pick({ video, data: { articles: Array.isArray(first?.articles) ? first.articles : [] } }, reels);
+    const items = withTextarea(() => m.pick({ video, data: { articles: Array.isArray(first?.articles) ? first.articles : [] } }, reels));
     const out = [];
     for (const v of items) {
       const u = toHost(m.poster(v)[0], host);
@@ -127,7 +136,7 @@ async function main(argv = [], env = process.env, opts = {}) {
   return { all: all.length, asked: done.length, ok: done.filter(r => r.ok).length, by };
 }
 
-module.exports = { toHost, targets, posters, warm, main, KEEP, SCREENS, PARALLEL, ASK_MS, TOTAL_MS, MAX_PER_RUN, POSTERS, MISS_H };
+module.exports = { toHost, targets, posters, withTextarea, warm, main, KEEP, SCREENS, PARALLEL, ASK_MS, TOTAL_MS, MAX_PER_RUN, POSTERS, MISS_H };
 
 if (require.main === module) {
   main(process.argv.slice(2)).then(r => {
