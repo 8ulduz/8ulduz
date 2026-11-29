@@ -4,19 +4,24 @@
 // wsrv.nl-dən (230–3 400 ms) yox, R2-dən (~60–150 ms) alır.
 // Ünvanlar app.js-in öz homeView()-undan çıxır (prerender.cjs renderHome, data/first.json; mənbə qaydası da orada işləyir): telefon
 // (ilk slayd 640, qalan slaydlar 480, «Son xəbərlər» 360, Zuğulba 168) və kompüter (slaydlar 640) — sayt hansı ünvanı istəyirsə, eynisi.
+// «Video xəbərlər» zolağının ilk POSTERS kartının şəkli də (2026-11-29; canlı ölçü: zolağın ilk üç posteri soyuq wsrv.nl, 349–1274 ms):
+// ünvanlar vlent.js-in öz pick() və poster()-indən çıxır (data/video.json, data/reels.json, first.json-un xəbərləri), en 360.
 // Yalnız IMG_HOST (repo dəyişəni, məs. img.8ulduz.az) qoyulanda işləyir: Worker canlı olana qədər heç nə etmir.
-// QIRMIZI XƏTT 1: pipeline.sh-ın yavaş dövrəsində (slow_loop, sekil_isit) işləyir, xəbər dövrəsi onu gözləmir. Az paralel (PARALLEL),
+// QIRMIZI XƏTT 1: pipeline.sh-ın öz döngüsündə (isit_loop → sekil_isit) işləyir, nə xəbər dövrəsi, nə yavaş dövrə onu gözləmir. Az paralel (PARALLEL),
 // hər sorğuya və bütün işə sərt vaxt həddi (ASK_MS, TOTAL_MS). Heç nə yazmır və paylaşmır: yalnız şəkil soruşur. Alınan ünvanlar
 // yaddaş faylına düşür (MEMORY_H saat) ki, növbəti dövrə onları təkrar soruşmasın; alınmayan növbəti dövrədə yenə soruşulur.
 // İşlətmə: node .github/scripts/sekil-isit.cjs <kod kökü (assets/app.js)> [<first.json>] [<yaddaş faylı>]
+// video.json və reels.json first.json-un qovluğundan oxunur; yoxdursa və ya pozuqdursa posterlər ötürülür, ilk ekran yenə isidilir.
 "use strict";
-const fs = require("node:fs"), path = require("node:path");
+const fs = require("node:fs"), path = require("node:path"), { pathToFileURL } = require("node:url");
 const { renderHome, firstScreen } = require("./prerender.cjs");
 
 // İlk ekran və bir sürüşmə: 6 slayd, 8 Zuğulba kartı, 8 «Son xəbərlər» kartı (hazır ilk ekrandan çox: app.js tam siyahını çəkir).
 const KEEP = { slides: 6, prez: 8, latest: 8 };
 const SCREENS = [390, 1280];                  // telefon və kompüter eni (app.js heroPicWidth: 900-dən kiçikdə qalan slaydlar 480)
-const PARALLEL = 3, ASK_MS = 10000, TOTAL_MS = 35000, MAX_PER_RUN = 40, MEMORY_H = 48;
+const PARALLEL = 3, ASK_MS = 10000, TOTAL_MS = 35000, MAX_PER_RUN = 48, MEMORY_H = 48;
+// Zolaqda telefonda 1,5, kompüterdə ~5 kart görünür; şəkillər loading="lazy"-dir, sürüşdükcə növbətilər gəlir. Zolaq ən çoxu 24 kartdır.
+const POSTERS = 12;
 const UA = "Mozilla/5.0 (compatible; 8ulduz-isit/1.0; +https://8ulduz.az/)";
 
 const unesc = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
@@ -38,6 +43,25 @@ function targets(root, first, host) {
     for (const m of html.matchAll(/<img\b[^>]*?\s(?:data-)?src="([^"]+)"/g)) { const u = toHost(unesc(m[1]), host); if (u) out.add(u); }
   }
   return [...out];
+}
+
+// «Video xəbərlər» zolağının ilk n posteri, saytın qurduğu sıra və ünvanla (vlent.js pick/poster). Heç vaxt atmır: alınmasa [].
+async function posters(root, dir, host, first, n = POSTERS) {
+  try {
+    const read = f => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+    let video = {}, reels = [];
+    try { video = read("video.json"); } catch {}
+    try { const r = read("reels.json"); reels = Array.isArray(r) ? r : Array.isArray(r?.items) ? r.items : []; } catch {}
+    const m = await import(pathToFileURL(path.join(root, "assets/vlent.js")).href);
+    const items = m.pick({ video, data: { articles: Array.isArray(first?.articles) ? first.articles : [] } }, reels);
+    const out = [];
+    for (const v of items) {
+      const u = toHost(m.poster(v)[0], host);
+      if (u && !out.includes(u)) out.push(u);
+      if (out.length >= n) break;
+    }
+    return out;
+  } catch { return []; }
 }
 
 // Vaxt həddi adi taymerlədir: AbortSignal.timeout-un taymeri prosesi açıq saxlamır (unref) — asılan sorğu qalanda Node hədd
@@ -88,7 +112,7 @@ async function main(argv = [], env = process.env, opts = {}) {
   const [root = process.cwd(), firstFile = path.join(root, "data/first.json"), memFile = ""] = argv;
   const now = opts.now || Date.now();
   const first = JSON.parse(fs.readFileSync(firstFile, "utf8"));
-  const all = targets(root, first, host), mem = readMemory(memFile, now);
+  const all = [...new Set([...targets(root, first, host), ...await posters(root, path.dirname(firstFile), host, first)])], mem = readMemory(memFile, now);
   const todo = all.filter(u => !mem[u]).slice(0, MAX_PER_RUN);
   const done = await warm(todo, opts);
   for (const r of done) if (r.ok) mem[r.u] = now;
@@ -98,7 +122,7 @@ async function main(argv = [], env = process.env, opts = {}) {
   return { all: all.length, asked: done.length, ok: done.filter(r => r.ok).length, by };
 }
 
-module.exports = { toHost, targets, warm, main, KEEP, SCREENS, PARALLEL, ASK_MS, TOTAL_MS, MAX_PER_RUN };
+module.exports = { toHost, targets, posters, warm, main, KEEP, SCREENS, PARALLEL, ASK_MS, TOTAL_MS, MAX_PER_RUN, POSTERS };
 
 if (require.main === module) {
   main(process.argv.slice(2)).then(r => {

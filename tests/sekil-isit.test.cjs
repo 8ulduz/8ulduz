@@ -120,3 +120,45 @@ test("sekil-isit 6: its own loop runs it only with IMG_HOST, under a hard timeou
   const wf = fs.readFileSync(path.join(root, ".github/workflows/update.yml"), "utf8");
   assert.ok(wf.includes("IMG_HOST: ${{ vars.IMG_HOST }}"), "update.yml repo dəyişənini ötürür");
 });
+
+// «Video xəbərlər» zolağının posterləri (2026-11-29): canlıda zolağın ilk üç posteri soyuq wsrv.nl idi (349–1274 ms).
+test("sekil-isit 7: the video strip's first posters are warmed too — exactly the cards vlent.js builds, in its order, width 360; missing or broken video files never stop the first-screen warm-up", async () => {
+  const { pathToFileURL } = require("node:url");
+  const V = await import(pathToFileURL(path.join(root, "assets/vlent.js")).href);
+  const dir = tmp();
+  const own = { videoId: "AbCdEf12345", title: "Öz video", channel: V.OWN, publishedAt: "2026-11-29T04:00:00Z" };
+  const tv = { videoId: "ZyXwVu98765", title: "TV video", channel: "AzTV", publishedAt: "2026-11-29T03:00:00Z", url: "https://www.youtube.com/watch?v=ZyXwVu98765" };
+  const reel = { u: "https://video.twimg.com/amplify_video/2126738130766315520/vid/720x1280/a.mp4", i: "https://pbs.twimg.com/amplify_video_thumb/2126738130766315520/img/a.jpg", m: "xeber", n: "APA", a: "apa", id: "2126738130766315520", t: "2026-11-29T03:30:00Z", c: "X video", q: "h" };
+  fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ items: [tv, own] }));
+  fs.writeFileSync(path.join(dir, "reels.json"), JSON.stringify({ items: [reel] }));
+  fs.writeFileSync(path.join(dir, "first.json"), JSON.stringify(first));
+  const got = await I.posters(root, dir, HOST, first);
+  const want = V.pick({ video: { items: [tv, own] }, data: { articles: first.articles } }, [reel]).map(v => V.poster(v)[0]).filter(Boolean).slice(0, I.POSTERS);
+  assert.deepEqual(got, want.map(u => I.toHost(u, HOST)), "saytın öz sırası və ünvanı");
+  assert.equal(got[0], `https://${HOST}/?url=${encodeURIComponent("https://i.ytimg.com/vi/AbCdEf12345/oar2.jpg")}&w=360&we&output=webp&q=70`, "ən yeni (öz video, şaquli oar2) birinci");
+  assert.ok(got.some(u => u.includes(encodeURIComponent(reel.i))), "X videosunun posteri");
+  assert.ok(got.some(u => u.includes("hq720.jpg")), "üfüqi TV videosu hq720");
+  for (const u of got) assert.match(u, /^https:\/\/img\.8ulduz\.az\/\?url=[^&]+&w=360&we&output=webp&q=70$/);
+  assert.ok(I.POSTERS >= 4 && I.POSTERS <= 24, "zolağın ilk kartları, hamısı yox");
+  // main: posterlər ilk ekrandan sonra, bir dəfə; yaddaş onları da təkrar soruşmur.
+  const seen = [], mem = path.join(dir, "isit.json");
+  const run = () => I.main([root, path.join(dir, "first.json"), mem], { IMG_HOST: HOST }, { fetchImpl: async u => { seen.push(u); return webp(); } });
+  const r = await run();
+  const screen = I.targets(root, first, HOST);
+  assert.deepEqual(seen.slice(0, screen.length).sort(), [...screen].sort(), "əvvəl ilk ekran");
+  for (const u of got) assert.ok(seen.includes(u), "poster soruşulur: " + u);
+  assert.equal(new Set(seen).size, seen.length, "təkrarsız");
+  assert.ok(r.all <= I.MAX_PER_RUN);
+  seen.length = 0;
+  await run();
+  assert.deepEqual(seen, [], "isidilmiş poster yenidən soruşulmur");
+  // Fayl yoxdur, pozuqdur, ya da vlent.js yoxdur: posterlər ötürülür, ilk ekran yenə isidilir, heç nə atmır.
+  for (const bad of [() => fs.rmSync(path.join(dir, "video.json")), () => fs.writeFileSync(path.join(dir, "reels.json"), "{yarımçıq")]) bad();
+  assert.ok(Array.isArray(await I.posters(root, dir, HOST, first)));
+  assert.deepEqual(await I.posters(path.join(dir, "kod-yoxdur"), dir, HOST, first), []);
+  fs.rmSync(path.join(dir, "reels.json"));
+  seen.length = 0;
+  const r2 = await I.main([root, path.join(dir, "first.json"), path.join(dir, "yeni.json")], { IMG_HOST: HOST }, { fetchImpl: async u => { seen.push(u); return webp(); } });
+  assert.equal(r2.ok, r2.all);
+  for (const u of screen) assert.ok(seen.includes(u), "ilk ekran posterlərsiz də isidilir");
+});

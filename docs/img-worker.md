@@ -35,7 +35,7 @@ Cavabda `Cache-Control: public, max-age=31536000, immutable` var (şəkli ünvan
 
 ## İsitmə (IMG_HOST)
 
-Öz döngüsü (`pipeline.sh` → `isit_loop` → `sekil_isit`; 2026-11-29-dək yavaş dövrədə idi, hər 4–8 dəqiqə) `first.json` dəyişəndən ən geci 20 saniyə sonra (dəyişməsə 4 dəqiqədən bir) ilk ekranın təzə şəkillərini (slayd 640 və 480, «Son xəbərlər» 360, Zuğulba 168) Worker-dən bir dəfə soruşur: R2 dolur, Bakıdakı ilk oxucu şəkli wsrv.nl-dən yox, R2-dən alır. Skript: [`.github/scripts/sekil-isit.cjs`](../.github/scripts/sekil-isit.cjs). Ünvanlar app.js-in öz kodundan çıxır (saytın istədiyinin eynisi), 3 paralel sorğu, hər sorğuya 10 s, bütün işə 35 s; xəbər dövrəsi onu gözləmir (qırmızı xətt 1).
+Öz döngüsü (`pipeline.sh` → `isit_loop` → `sekil_isit`; 2026-11-29-dək yavaş dövrədə idi, hər 4–8 dəqiqə) `first.json` dəyişəndən ən geci 20 saniyə sonra (dəyişməsə 4 dəqiqədən bir) ilk ekranın təzə şəkillərini (slayd 640 və 480, «Son xəbərlər» 360, Zuğulba 168) və «Video xəbərlər» zolağının ilk 12 posterini (360; vlent.js pick/poster, data/video.json və reels.json; 2026-11-29) Worker-dən bir dəfə soruşur: R2 dolur, Bakıdakı ilk oxucu şəkli wsrv.nl-dən yox, R2-dən alır. Skript: [`.github/scripts/sekil-isit.cjs`](../.github/scripts/sekil-isit.cjs). Ünvanlar app.js-in öz kodundan çıxır (saytın istədiyinin eynisi), 3 paralel sorğu, hər sorğuya 10 s, bütün işə 35 s; xəbər dövrəsi onu gözləmir (qırmızı xətt 1).
 
 Repo dəyişəni `IMG_HOST` boşdursa isitmə heç nə etmir. Worker yoxlanandan sonra qoyulur: GitHub → repo **Settings** → **Secrets and variables** → **Actions** → **Variables** tabı → **New repository variable** → Name `IMG_HOST`, Value `img.8ulduz.az` → **Add variable**. Növbəti iş (≤ 1 saat) onu götürür. Söndürmək üçün dəyişən silinir.
 
