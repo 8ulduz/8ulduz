@@ -69,8 +69,8 @@ def main():
         print("işlədilmə: video_yazi.py <fayl> …", file=sys.stderr)
         return 2
     from faster_whisper import WhisperModel
-    model = WhisperModel(os.environ.get("YAZI_MODEL", "small"), device="cpu", compute_type="int8")
-    saniye = int(os.environ.get("YAZI_SANIYE", "60"))
+    model = WhisperModel(os.environ.get("YAZI_MODEL") or "small", device="cpu", compute_type="int8")   # boş dəyişən (Actions vars) — «small»
+    saniye = int(os.environ.get("YAZI_SANIYE") or "60")
     for f in fayllar:
         try:
             o = olc(f, model, saniye)

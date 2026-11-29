@@ -314,6 +314,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
 // (x.qadagan), film və klip kadrı (lent.yayim), qan, meyit, ölüm anı (x.kenar; 2026-11-27-dək müharibənin özü də — sahib: «müharibə videolarını tamamən qadağan etmək olmaz», «şiddət … ümumi sözdür. onu dəyiş qan qalsın»), saytın qaydasından keçməyən izah.
 const REELS = path.join(__dirname, "..", "..", "data", "reels.json");
 // X_CEHD: 2026-11-29 ölçüsündə boş X yoxlamalarının 18/18-i 5-ci rəddə dayanmışdı (namizəd qalırdı) — 8.
+const X_YAZI_CEHD = 3;   // bir dövrədə danışığı yazılan namizəd (fayl + Whisper ~1 dəq): iş 25 dəqiqə ilə məhduddur
 const X_KLIP_BOYU = 30, X_CEHD = 8, X_IZAH_MIN = 40, X_IZAH_MAX = 420, X_BASLIQ_MAX = 100;
 function xOptions(env = process.env, D = dil()) {
   return { on: env.X_VIDEO !== "0", perDay: num(env.X_GUNDE, kohne(env) ? 6 : 12), gapMin: num(env.X_ARA_MIN, kohne(env) ? 120 : 60), minV: num(env.X_MIN_BAXIS, Number(D.x?.min_baxis) || 0), maxAgeH: num(env.X_MAX_SAAT, 12), sira: env.X_SIRA === "baxis" ? "baxis" : "suret" };
@@ -499,12 +500,17 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
   if (!pool.length) { log(`X videosu: son ${o.maxAgeH} saatda ${o.minV}+ baxışlı, istiqamətə uyğun yeni video yoxdur`); return null; }
   fs.mkdirSync(dir, { recursive: true });
   const t = Math.floor(now / 1000);
+  let yazilan = 0;
   for (const c of pool.slice(0, X_CEHD)) {
     const { x } = c, sehife = `https://x.com/${x.a}/status/${x.id}`;
     const yer = path.join(dir, M.FAYL), indir = () => (deps.indir || M.indir)(x.u, yer, f, "https://x.com/").catch(e => String(e?.message || e).slice(0, 120));
     let m = await (deps.xMetn || xMetn)(c, { env, fetch: f, policy, log, D }), endirildi = false;
     // Paylaşımın mətni yetmir (qısadır, fakt yoxdur, alınmadı): danışığın yazısı ilə bir də — mətn videonun özündən.
-    if (!m.text && !/GEMINI|Gemini/.test(m.gec || "") && env.VIDEO_YAZI !== "0") {
+    const yaziLazim = !m.text && !/GEMINI|Gemini/.test(m.gec || "") && env.VIDEO_YAZI !== "0";
+    // Bu dövrənin yazı həddi dolub: namizəd «yanmır» — növbəti dövrədə danışığı yoxlanacaq.
+    if (yaziLazim && yazilan >= X_YAZI_CEHD) { log(`X videosu: paylaşımın mətni yetmir (${m.yox || m.gec}), danışığın yazısı növbəti dövrədə — @${x.a}: ${xBasliq(c.c)}`); continue; }
+    if (yaziLazim) {
+      yazilan++;
       const err = await indir();
       if (err) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: fayl alınmadı (${err}) — @${x.a}`); continue; }
       endirildi = true;

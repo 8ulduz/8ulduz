@@ -295,6 +295,37 @@ test("hesab: archive and pacing — 25 media per request, one page deeper when t
   assert.deepEqual(H.sirala(pool, { hs: { a: 100, b: 50 } }).map(x => x.id), ["c7", "b5", "a9", "a8"]);
   assert.ok(H.bal({ baxis: 100, at: NOW - 86400e3 }, NOW) > H.bal({ baxis: 100, at: NOW - 30 * 86400e3 }, NOW), "son 7 günün videosu öndədir");
   assert.ok(H.bal({ baxis: 1000, at: NOW - 300 * 86400e3 }, NOW) > H.bal({ baxis: 100, at: NOW - 86400e3 }, NOW), "çox baxılan köhnə video da yarışır");
+  // Klipi dalbadal rədd olunan hesab (önizləmə 46295070697: stellan.lab — rus yazısı kadrın özündədir): sırada arxaya keçir, 3 rəddən sonra
+  // 24 saat oxunmur; videosu paylaşılanda sıfırlanır. Rədd olunan video 60 gün yadda qalır.
+  const so = {};
+  H.ortukReddi(so, { id: "v1", esli: { hesab: "a" } }, NOW);
+  assert.deepEqual([so.ho.a.n, Object.keys(so.hx)], [1, ["v1"]]);
+  assert.deepEqual(H.sirala(pool, so).map(x => x.id), ["c7", "b5", "a9", "a8"], "rədd alan hesab arxaya");
+  H.ortukReddi(so, { id: "v2", esli: { hesab: "a" } }, NOW); H.ortukReddi(so, { id: "v3", esli: { hesab: "a" } }, NOW);
+  const dl = [], dasked = [];
+  const dargs = now => ({ list: [{ hesab: "a" }, { hesab: "bbb.tech" }], state: so, now, o, env: { FB_PAGE_TOKEN: "t" }, fetch: async () => ({ ok: false }), policy: xarici, log: s => dl.push(s),
+    deps: { igHesab: async () => "17841", igMedia: async h => { dasked.push(h); return { media: [], after: "" }; } } });
+  await H.namizedler(dargs(NOW + 3600e3));
+  assert.deepEqual(dasked, ["bbb.tech"], "3 rəddən sonra hesab oxunmur");
+  assert.ok(dl.some(s => /klipləri dalbadal rədd olunub, 24 saat oxunmur — @a/.test(s)));
+  await H.namizedler(dargs(NOW + 25 * 3600e3));
+  assert.ok(dasked.includes("a"), "24 saatdan sonra bir də sınanır");
+  H.ortukSifirla(so, { esli: { hesab: "a" } });
+  assert.equal(so.ho.a, undefined);
+  // Yad örtük rədd edəndə seçim eyni dövrədə təkrarlanır: hesablar bir də oxunmur (Graph API), hovuz yaddaşdandır, növbə o biri hesabdadır.
+  const hf = path.join(tmp(), "h.json");
+  fs.writeFileSync(hf, JSON.stringify({ hesablar: [{ hesab: "aaa.auto" }, { hesab: "bbb.tech" }] }));
+  const sh = SV.readState("/yoxdur", NOW), hasked = [], hl = [];
+  const hdeps = { oxu: async () => "", igHesab: async () => "17841", igMedia: async h => { hasked.push(h); return { media: [reel(`${h}-1`, { view_count: h === "aaa.auto" ? 900000 : 1000 }), reel(`${h}-2`, { view_count: h === "aaa.auto" ? 800000 : 900 })], after: "" }; },
+    indir: async (u, file) => { fs.writeFileSync(file, "x"); return ""; }, yaz: () => null, olc: () => null, metnYaz: async () => ({ title: "Bloger mexaniki kameralı yeni smartfonu sınaqdan keçirir", text: "t ".repeat(5) }), kadrYoxla: async () => ({ ok: true }) };
+  const hcagir = () => H.hazirla({ now: NOW, state: sh, env: { FB_PAGE_TOKEN: "t" }, policy: xarici, dir: tmp(), log: s => hl.push(s), file: hf, deps: hdeps });
+  const x1 = await hcagir();
+  assert.equal(x1.esli.hesab, "aaa.auto");
+  sh.skip[x1.id] = Math.floor(NOW / 1000); H.ortukReddi(sh, x1, NOW);   // ortukluSec-in etdiyi
+  const x2 = await hcagir();
+  assert.equal(x2.esli.hesab, "bbb.tech", "rədd alan hesabdan sonra növbə o biri hesabdadır");
+  assert.deepEqual(hasked, ["aaa.auto", "bbb.tech"], "ikinci çağırışda Business Discovery soruşulmur");
+  assert.ok(hl.some(s => /namizədlər bu dövrənin yaddaşından — 3/.test(s)), hl.join(" | "));
   // Graph API büdcəsi: istifadə 60%-ə çatanda bu dövrədə daha oxunmur, 20 dəqiqə hesablar oxunmur; sonra yenidən.
   assert.equal(H.yukOf('{"call_count":17,"total_cputime":0,"total_time":66}'), 66);
   assert.equal(H.yukOf(""), 0);
@@ -330,9 +361,13 @@ test("hesab: wiring — after our own news (only when no story fits), per-networ
   assert.ok(i > 0 && j > i, "hesab videosu öz xəbər videomuzdan sonra");
   assert.match(sv, /if \(x\.tur === "hesab" && VHS\.sebekeSondu\(net\.name, env\)\)/);
   // Arxiv (2026-11-29): gedən video 400 gün, rədd olunan 60 gün yadda qalır — eyni video bir dəfə; kursor və son hesab saxlanır.
-  assert.match(sv, /hv: uzun\(s\.hv, 400\), hx: uzun\(s\.hx, 60\), hs: keep\(s\.hs\), hc: /);
+  assert.match(sv, /hv: uzun\(s\.hv, 400\), hx: uzun\(s\.hx, 60\), hs: keep\(s\.hs\), ho: /);
+  // Seçimdən sonrakı rədd (yad örtük, son qapı) hesab üzrə sayılır, paylaşılanda sıfırlanır.
+  assert.match(sv, /if \(x\.tur === "hesab"\) VHS\.ortukReddi\(args\.state, x, args\.now\);/);
+  assert.match(sv, /if \(x\.tur === "hesab"\) VHS\.ortukReddi\(state, x, now\);/);
+  assert.match(sv, /VHS\.ortukSifirla\(state, x\); return res; \}/);
   const st = SV.readState("/yoxdur", NOW);
-  assert.deepEqual([st.hv, st.hx, st.hs, st.hc], [{}, {}, {}, {}]);
+  assert.deepEqual([st.hv, st.hx, st.hs, st.hc, st.ho], [{}, {}, {}, {}, {}]);
   const fst = path.join(tmp(), "s.json");
   fs.writeFileSync(fst, JSON.stringify({ hv: { a: NOW / 1000 - 300 * 86400, b: NOW / 1000 - 500 * 86400 }, hx: { c: NOW / 1000 - 30 * 86400, d: NOW / 1000 - 90 * 86400 }, hc: { lebedkoss: "QVFIUabc" }, hu: { t: 1, p: 66 } }));
   const s3 = SV.readState(fst, NOW);
