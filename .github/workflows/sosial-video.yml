@@ -52,6 +52,7 @@ on:
       - .github/scripts/video-hesab.cjs
       - .github/scripts/video_ses.py
       - .github/scripts/video_qrup.py
+      - .github/scripts/video-ortuk.cjs
       - .github/scripts/sosial-video.cjs
       - .github/workflows/sosial-video.yml
       - .github/ses-server/az_text.py
@@ -89,7 +90,8 @@ jobs:
       hazir: ${{ steps.sec.outputs.hazir }}
       # Maraqlı video (söndürülüb, 2026-11-26) TikTok və YouTube-a da getmir: yalnız MARAQLI_VIDEO=1 açır.
       paylas: ${{ steps.sec.outputs.hazir == '1' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (steps.sec.outputs.tur != 'maraqli' || vars.MARAQLI_VIDEO == '1') && '1' || '0' }}
-      yoxlandi: ${{ steps.yoxla.outcome == 'success' && '1' || '0' }}
+      # Yad örtük (video-ortuk.cjs): hazır videoda başqa kanalın loqosu, su nişanı, altyazısı qalıbsa və ya yoxlanmadısa TikTok/YouTube/veb də getmir.
+      yoxlandi: ${{ steps.yoxla.outcome == 'success' && steps.ortuk.outputs.ok == '1' && '1' || '0' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -117,6 +119,7 @@ jobs:
             .github/scripts/veb-video.cjs
             .github/scripts/video_ses.py
             .github/scripts/video_qrup.py
+            .github/scripts/video-ortuk.cjs
             .github/scripts/video_dinle.py
             .github/ses-server/az_text.py
             .github/ses-server/ses-lugat.json
@@ -249,6 +252,8 @@ jobs:
           HESAB_VIDEO: ${{ vars.HESAB_VIDEO }}
           HESAB_GUNDE: ${{ vars.HESAB_GUNDE }}
           HESAB_ARA_MIN: ${{ vars.HESAB_ARA_MIN }}
+          # Yad örtük (video-ortuk.cjs): seçilən klipdə loqo/su nişanı/altyazı axtarılır; təmizlənməyən klip götürülmür. Söndürmək: VIDEO_ORTUK=0.
+          VIDEO_ORTUK: ${{ vars.VIDEO_ORTUK }}
           VIDEO_BANK: ${{ vars.VIDEO_BANK }}
           VIDEO_SEKIL: ${{ vars.VIDEO_SEKIL }}
           IMG_HOST: ${{ vars.IMG_HOST }}
@@ -419,6 +424,16 @@ jobs:
       # dinlə … sən tapmadın?»): oxunmalı mətnlə eşidilən müqayisə olunur, səhv eşidilən və itən sözlər xülasədədir (dinleme.md
       # artefaktda). Whisper özü də səhv edir — iş dayanmır. Model (~3 GB) keşə yazılmır: keşdəki paylaşım siyahıları sıxışdırılmasın.
       # PR: səs qrupunun ölçüsü öz videomuzda (Babəkin azərbaycanca oxunuşu) — Whisper dili və nitqi necə tanıyır (yanlış təyinatın ölçüsü).
+      # Yad örtük — bağlı qapı (sahib, 2026-11-29: «Su işarə və logoları altyazıları ya ört ya sil»; .github/scripts/video-ortuk.cjs):
+      # hazır videonun 4 kadrı Gemini-yə — bizim loqo, blok və kredit sətrindən başqa loqo, su nişanı, altyazı, zolaq qalıbsa və ya
+      # yoxlama alınmasa (Gemini) video heç bir şəbəkəyə getmir. Mənbə videosu olmayan video (hava, kart) yoxlanmır. PR-da yalnız jurnal.
+      - name: Yad örtük (bağlı qapı)
+        id: ortuk
+        if: steps.sec.outputs.hazir == '1' && steps.yoxla.outcome == 'success'
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node .github/scripts/video-ortuk.cjs yoxla video-out/video.mp4 video-out/video.json
       - name: Səs qrupu sınağı (Whisper, PR)
         if: github.event_name == 'pull_request' && matrix.tur == 'xeber' && steps.yoxla.outcome == 'success'
         continue-on-error: true
@@ -444,11 +459,11 @@ jobs:
       # Artefaktda veb.mp4 kimi qalır (cütü veb.json yoxdur: TikTok/YouTube yükləyicisi onu götürmür). «veb-video» işi onu YouTube
       # nömrəsi ilə R2-yə yazır. Alınmasa paylaşma dayanmır: zolaq bu videonu YouTube oynadıcısı ilə göstərir.
       - name: Veb nüsxə
-        if: steps.sec.outputs.hazir == '1' && steps.yoxla.outcome == 'success'
+        if: steps.sec.outputs.hazir == '1' && steps.yoxla.outcome == 'success' && steps.ortuk.outputs.ok == '1'
         continue-on-error: true
         run: node .github/scripts/veb-video.cjs hazirla video-out/video.mp4 video-out/veb.mp4
       - name: Paylaş
-        if: steps.sec.outputs.hazir == '1' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (steps.sec.outputs.tur != 'maraqli' || vars.MARAQLI_VIDEO == '1')
+        if: steps.sec.outputs.hazir == '1' && steps.ortuk.outputs.ok == '1' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (steps.sec.outputs.tur != 'maraqli' || vars.MARAQLI_VIDEO == '1')
         env:
           MARAQLI_VIDEO: ${{ vars.MARAQLI_VIDEO }}   # paylas maraqlı videonu yalnız 1 olanda göndərir (2026-11-26)
           # Hesab videosu şəbəkə üzrə söndürülür: HESAB_FACEBOOK=0, HESAB_INSTAGRAM=0 (TikTok — tiktok.yml HESAB_TIKTOK, YouTube — YOUTUBE_ATLA).
