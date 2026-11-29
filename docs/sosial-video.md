@@ -380,6 +380,42 @@ Xəbərdarlıq jurnalda `::warning::` kimi, xülasədə cədvəldə görünür. 
 - Facebook-un müəllif hüququ API-si (`copyright_monitoring_status` — «səhifə Video Copyright API-yə qoşulmayıb»);
 - TikTok (qaralama).
 
+## Yad örtük: mənbənin loqosu, su nişanı, altyazısı (sahib, 2026-11-29)
+
+Sahib: «Maraqlı TV-də BUS videosu — onun öz alt yazısı və loqoları görünməməlidir. Heç bir videoda belə olmasın! Su işarə və logoları altyazıları ya ört ya sil.»
+
+Nümunə: iş 46251609104, «Bakı ilə Sumqayıt arasında avtobus zolağı salınacaq», Maraqli.tv Instagram klipi. Görünənlər:
+- iki dairəvi «MARAQLI TV» loqosu;
+- «MaraqliTV» su nişanı;
+- mənbənin qırmızı zolağı və iri yazısı — bizim blokun altında qalıb, yazılar üst-üstə düşüb.
+
+Hamısı `.github/scripts/video-ortuk.cjs`-dadır. Bütün növlərə şamil olunur: mənbə videosu, Telegram/Instagram/X klipləri, dünya, hesab, qaynar hadisə.
+
+**1. Tapma** (seçimin sonunda, `sosial-video.cjs` `ortukluSec`). İki yol birlikdə işləyir; biri alınmasa o biri qalır:
+- *statik* (pulsuz, deterministik): 12 kadrda yerini dəyişməyən kəskin kənarlar. Səhnə hərəkətsizdirsə (tripod) bu yol işləmir. Kənara yaxın kiçik qutular götürülür.
+- *Gemini*: kadr yoxlamasının kadrları ilə loqo, su nişanı, altyazı, başlıq/xəbər zolağı, kanal adı, hər birinin qutusu.
+
+**2. Qərar və təmizləmə** (`qerar`; montaj `video-xeber.cjs` `ffmpegArgs` → `clipFilter`):
+- geniş klipin kəsmə pəncərəsi örtükdən yayınır (`kesmeYeri`);
+- bizim blokun zonasına düşən zolaq və yazı qeyri-şəffaf fonla örtülür, zolağın üstündən kadrın sonuna qədər;
+- kadrın içində qalan kiçik loqo və su nişanı `delogo` ilə silinir;
+- kadrın 12%-dən çoxunu tutan, mərkəzdə 3%-dən böyük olan, ortada hündür olan örtük → klip götürülmür. Seçimin izi geri qaytarılır, eyni dövrədə növbəti namizəd seçilir (ən çox 2 dəfə).
+
+**3. Bağlı qapı** (sosial-video.yml «Yad örtük (bağlı qapı)»):
+- hazır videonun 4 kadrı Gemini-yə gedir;
+- bizim «8ULDUZ.az», blok və «Mənbə: … · Görüntü: …» sətrindən başqa loqo, su nişanı, altyazı qalıbsa, ya da yoxlama alınmasa → video heç bir şəbəkəyə getmir (Facebook, Instagram, YouTube, TikTok, veb);
+- mənbə videosu olmayan video (hava, kart) yoxlanmır.
+
+**Qalır:** bizim «8ULDUZ.az» nişanımız və kredit sətri (müəllif göstərilir).
+
+**Ölçü** (iş 46259581015). Son 3 günün 24 videosu: artefaktlar 3 gün saxlanır, 7 günlük video yoxdur. Mənbə klipləri yenidən yükləndi.
+- Köhnə hazır videolarda yad örtük qalmışdı: **13/24**. Məsələn, MARAQLI TV, İHA, DHA, TGRT HABER, Daily Mail, «Київ INFO» loqoları, A Haber zolağı, su nişanları. 10-u təmiz idi, 1-i yoxlanmadı.
+- Mənbə klipləri: 14-ündə örtük tapıldı, 13-ü təmizlənir, 1-i rədd olunur (Gəncə Xəbər loqosu kadrın mərkəzində). 3 klipdə örtük yoxdur, 7 klip yüklənmədi (X ünvanlarının müddəti bitib).
+- Tapma median 4,2 s çəkir (statik + 1 Gemini sorğusu). Qapı 1 Gemini sorğusudur.
+- Avtobus klipi: təmizlənmiş montajda qapı «təmiz» dedi, kadrlar həmin işin `ortuk-olc` artefaktındadır.
+
+**Söndürmə:** `VIDEO_ORTUK=0` — tapma və təmizləmə. Qapı söndürülmür.
+
 ## Seçimlərimiz
 
 | Nə | Nə etdik | Niyə |

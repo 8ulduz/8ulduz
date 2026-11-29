@@ -525,7 +525,8 @@ test("tiktok: hooked to the video module — main only, real posting runs only, 
   assert.deepEqual([...job.matchAll(/(TIKTOK_\w+): \$\{\{ secrets\.(TIKTOK_\w+) \}\}/g)].map(m => m[1] === m[2] && m[1]), ["TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN"]);
   // paylas: PR və paylas=false önizləməsində 0; yoxlandi: «Videonu yoxla» addımı keçəndə 1. Söndürülmüş maraqlı video (2026-11-26) da 0.
   assert.match(wf, /paylas: \$\{\{ steps\.sec\.outputs\.hazir == '1' && github\.event_name != 'pull_request' && \(github\.event_name != 'workflow_dispatch' \|\| inputs\.paylas\) && \(steps\.sec\.outputs\.tur != 'maraqli' \|\| vars\.MARAQLI_VIDEO == '1'\) && '1' \|\| '0' \}\}/);
-  assert.match(wf, /yoxlandi: \$\{\{ steps\.yoxla\.outcome == 'success' && '1' \|\| '0' \}\}/);
+  // Yad örtük (2026-11-29, video-ortuk.cjs): hazır videoda başqa kanalın loqosu/su nişanı/altyazısı qalıbsa da yoxlandi = 0.
+  assert.match(wf, /yoxlandi: \$\{\{ steps\.yoxla\.outcome == 'success' && steps\.ortuk\.outputs\.ok == '1' && '1' \|\| '0' \}\}/);
   assert.match(wf, /- name: Videonu yoxla\n\s+id: yoxla\n/);
   // Seçim TikTok açarı ilə də işləyir (YouTube açarı ilə də: youtube.yml); FB/IG addımı açarı əvvəlki kimi alır.
   assert.match(wf, /VIDEO_ACAR: \$\{\{ \(secrets\.FB_PAGE_TOKEN != '' \|\| \(secrets\.TIKTOK_CLIENT_KEY != '' && secrets\.TIKTOK_CLIENT_SECRET != ''\) \|\| \(secrets\.YOUTUBE_CLIENT_ID != '' && secrets\.YOUTUBE_CLIENT_SECRET != '' && secrets\.YOUTUBE_REFRESH_TOKEN != ''\)\) && '1' \|\| '0' \}\}/);
