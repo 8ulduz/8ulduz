@@ -20,7 +20,10 @@ const reel = (id, o = {}) => ({ id, media_product_type: "REELS", media_url: `htt
 
 test("hesab: the list file — the owner's accounts, closed-file and inactive accounts out, bad names and opposition names dropped", () => {
   const { list, atilan } = H.hesablar();
-  assert.deepEqual(list.map(m => m.hesab), ["misteralexandross", "lebedkoss", "ars_service_sakh", "stellan.lab", "sherlock.znaet", "ai_grnero"]);
+  assert.deepEqual(list.map(m => m.hesab), ["misteralexandross", "lebedkoss", "ars_service_sakh", "stellan.lab", "sherlock.znaet", "ai_grnero", "extremestars"]);
+  // Telegram (koordinator, 2026-11-29): Instagram-da faylı bağlı olan extremestars_pro (aktiv: false qalır) — onun ictimai kanalı.
+  assert.deepEqual(list.at(-1), { hesab: "extremestars", ad: "Extreme Stars", dil: "ru", platforma: "telegram", kanal: "extremestars" });
+  assert.ok(list.filter(m => m.platforma !== "telegram").every(m => !("kanal" in m)), "Instagram qeydləri dəyişmir");
   assert.deepEqual(atilan, []);
   const f = path.join(tmp(), "h.json");
   fs.writeFileSync(f, JSON.stringify({ hesablar: [{ hesab: "@ok.acc" }, { hesab: "pis ad!" }, { hesab: "xx", aktiv: false }] }));
@@ -53,7 +56,8 @@ test("hesab: filters — closed file, used, short caption (no facts), film/clip,
 test("hesab: selection — official file only, author credited on screen, blood check is a closed gate (no check → no video), the next candidate after a rejection", async () => {
   const dir = tmp(), logs = [], st = SV.readState("/yoxdur", NOW);
   const media = [reel("11", { view_count: 900000 }), reel("12", { view_count: 50000 })];
-  const deps = (kadr) => ({ igHesab: async () => "17841", igMedia: async h => ({ media: h === "misteralexandross" ? media : [] }), indir: async (u, file) => { fs.writeFileSync(file, "x"); return ""; },
+  // oxu: Telegram səhifəsi (siyahıdakı extremestars) — testdə şəbəkə yoxdur, boş cavab.
+  const deps = (kadr) => ({ oxu: async () => "", igHesab: async () => "17841", igMedia: async h => ({ media: h === "misteralexandross" ? media : [] }), indir: async (u, file) => { fs.writeFileSync(file, "x"); return ""; },
     metnYaz: async c => ({ title: "Bloger mexaniki kameralı yeni smartfonu sınaqdan keçirir", text: "t ".repeat(5) }), kadrYoxla: kadr });
   let x = await H.hazirla({ now: NOW, state: st, env: { FB_PAGE_TOKEN: "t" }, policy: xarici, dir, log: s => logs.push(s), deps: deps(async () => ({ ok: true })) });
   assert.equal(x.tur, "hesab");
@@ -73,6 +77,59 @@ test("hesab: selection — official file only, author credited on screen, blood 
   assert.equal(Object.keys(st3.skip).length, 1);
   assert.equal(await H.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: { FB_PAGE_TOKEN: "t", HESAB_VIDEO: "0" }, policy: xarici, dir, log: () => {}, deps: deps(async () => ({ ok: true })) }), null);
   await assert.rejects(H.hazirla({ now: NOW, state: st, env: {}, dir, log: () => {} }), /xariciPozur/);
+});
+
+// Telegram kanalının ictimai səhifəsi (t.me/s/<kanal>, video-kanal.cjs tgKanal-ın oxuduğu quruluş).
+function tgPost(id, o = {}) {
+  const fwd = o.fwd ? '<div class="tgme_widget_message_forwarded_from accent_color">Forwarded from <a href="https://t.me/othercars">Other Cars</a></div>' : "";
+  const video = o.video === false ? "" : `<video src="https://cdn4.telesco.pe/file/v${id}.mp4" class="tgme_widget_message_video"></video>`;
+  return `<div class="tgme_widget_message_wrap"><div class="tgme_widget_message js-widget_message" data-post="extremestars/${id}">
+<a class="tgme_widget_message_owner_name" href="https://t.me/extremestars"><span>Extreme Stars</span></a>${fwd}
+${video}<time class="message_video_duration js-message_video_duration">${o.dur || "0:45"}</time>
+<div class="tgme_widget_message_text js-message_text">${o.text || UZUN}</div>
+<span class="tgme_widget_message_views">${o.views || "12.5K"}</span><time datetime="${iso(NOW - (o.saat || 5) * 3600e3)}" class="time">07:00</time></div></div>`;
+}
+const tgSehife = (kanal = "extremestars") => `<div class="tgme_channel_info_header_title"><span>Extreme Stars</span></div>
+<div class="tgme_channel_info_header_username"><a href="https://t.me/${kanal}">@${kanal}</a></div>
+` + [tgPost(101), tgPost(102, { video: false, dur: "5:12" }), tgPost(103, { fwd: true }), tgPost(104, { text: "Жесть 😱" }), tgPost(105, { dur: "4:30" })].join("\n");
+
+test("hesab: Telegram second path (extremestars) — only posts with a direct mp4 from the channel's public page, no forwards, same filters and gates; no credit on screen", async () => {
+  const f = path.join(tmp(), "h.json");
+  fs.writeFileSync(f, JSON.stringify({ hesablar: [{ hesab: "extremestars_pro", aktiv: false }, { hesab: "extremestars", platforma: "telegram", kanal: "extremestars", dil: "ru" },
+    { hesab: "pis", platforma: "telegram", kanal: "x!" }] }));
+  const hl = H.hesablar(f);
+  assert.deepEqual(hl.list.map(m => [m.hesab, m.platforma, m.kanal]), [["extremestars", "telegram", "extremestars"]]);
+  assert.match(hl.atilan[0], /Telegram kanalının adı düzgün deyil/);
+  const VK = require("../.github/scripts/video-kanal.cjs");
+  const m = hl.list[0], o = H.options({}), st = SV.readState("/yoxdur", NOW), arg = { now: NOW, o, state: st, policy: xarici };
+  const posts = VK.tgKanal(tgSehife()).postlar, c = id => H.tgNamized(posts.find(x => x.id === String(id)), m);
+  assert.deepEqual(H.suz(c(101), arg), {}, "birbaşa mp4, mətn yetir");
+  assert.equal(H.suz(c(102), arg).bos, "fayl bağlıdır", "«Media is too big» — fayl yoxdur, qoruma aşılmır");
+  assert.match(H.suz(c(103), arg).bos, /yönləndirilib/, "başqa kanaldan yönləndirilmiş post müəllifin deyil");
+  assert.match(H.suz(c(104), arg).yox, /mətn qısadır/);
+  assert.match(H.suz(c(105), arg).yox, /video 270 s/, "3 dəqiqədən uzun video yox");
+  // Seçim: FB açarı olmadan da Telegram oxunur; kredit kadrda və mətndə yoxdur, video.json-da mənbə qalır; fayl t.me referer ilə.
+  const dir = tmp(), logs = [], ref = [];
+  const deps = (html, kadr = async () => ({ ok: true })) => ({ oxu: async u => (u === "https://t.me/s/extremestars" ? html : ""),
+    indir: async (u, file, _f, r) => { ref.push([u, r]); fs.writeFileSync(file, "x"); return ""; },
+    metnYaz: async () => ({ title: "Yolsuzluqda yük maşını palçıqdan çıxarılır", text: "t ".repeat(5) }), kadrYoxla: kadr });
+  const x = await H.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: {}, policy: xarici, dir, log: s => logs.push(s), file: f, deps: deps(tgSehife()) });
+  assert.equal(x.kind, "hesab");
+  assert.equal(x.menbeVideo.url, "https://cdn4.telesco.pe/file/v101.mp4");
+  assert.equal(x.menbeVideo.kredit, "t.me/extremestars (Telegram)");
+  assert.equal(x.sourceUrl, "https://t.me/extremestars/101");
+  assert.deepEqual(x.esli, { metn: VK.metnTemiz(UZUN).slice(0, 600), hesab: "extremestars", platforma: "telegram", kanal: "extremestars" });
+  assert.deepEqual(ref, [["https://cdn4.telesco.pe/file/v101.mp4", "https://t.me/"]]);
+  assert.ok(logs.some(l => /t\.me\/extremestars \(Telegram\) — 5 video, 4-i faylla/.test(l)), logs.join("\n"));
+  assert.ok(!logs.some(l => /FB_PAGE_TOKEN/.test(l)), "siyahıda Instagram yoxdursa açar soruşulmur");
+  // Kanalın adı dəyişibsə (satılıb, başqasınındır) — götürülmür; kadr yoxlaması bağlı qapıdır.
+  const l2 = [];
+  assert.equal(await H.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: {}, policy: xarici, dir, log: s => l2.push(s), file: f, deps: deps(tgSehife("baskakanal")) }), null);
+  assert.ok(l2.some(l => /kanalın adı fərqlidir/.test(l)));
+  assert.equal(await H.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: {}, policy: xarici, dir, log: () => {}, file: f, deps: deps(tgSehife(), async () => ({ kecdi: "Gemini cavab vermir" })) }), null);
+  // Gemini-yə gedən tapşırıq platformanı düz deyir.
+  assert.match(H.promptOf({ m, metn: UZUN }), /Telegram-da @extremestars müəllifinin paylaşımıdır[\s\S]*Paylaşım \(@extremestars, Telegram\)/);
+  assert.match(H.promptOf({ m: { hesab: "lebedkoss" }, metn: UZUN }), /Instagram-da @lebedkoss[\s\S]*\(@lebedkoss, Instagram\)/);
 });
 
 test("hesab: the Azerbaijani commentary must hit one of the 15 directions and pass the foreign-source rule; Gemini down → try again next cycle", async () => {
