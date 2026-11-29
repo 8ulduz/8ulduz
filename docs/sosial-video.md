@@ -425,6 +425,19 @@ Hamısı `.github/scripts/video-ortuk.cjs`-dadır. Bütün növlərə şamil olu
 
 **Söndürmə:** `VIDEO_ORTUK=0` — tapma və təmizləmə. Qapı söndürülmür.
 
+**Silmə keyfiyyəti və erkən rədd** (koordinator, 2026-11-29). #452-dən (12:15 UTC) 15:48-ə qədər 7 işdə 5 video hazırlanıb, 2-si paylaşılıb. Saxlananlar:
+- yük maşını (14:48): son qapı, səbəb yazılmamışdı; loqonun yerində delogo-nun zolaqlı izi qalmışdı;
+- Misir (15:08): son qapı — ərəbcə yazılar; seçimdə Gemini «cavab JSON deyil» qaytarmışdı, tapma yalnız statik qalmışdı;
+- Rizespor (14:17): 6,1 s-lik video «Videonu yoxla»-da (müddət ≥ 8 s) düşdü — klip təkrarlanmır (#453).
+
+Düzəlişlər:
+- **Kadrdan çıxarma** (`video-ortuk.cjs` `cixar`). Örtüklər kiçik böyütmə (≤ 1,2) və pəncərənin sürüşdürülməsi ilə kadrdan çıxarılır. Əvvəl hamısı sınanır, sonra kənardakılar (kadrın kənarından 20%-ə qədər) və blokun zonasındakı geniş zolaq. Alınmasa, zolaq üçün əvvəlki `zum` (≤ 1,35) işləyir.
+- **Bulanıq yamaq.** Kadrda qalan örtüyün yeri delogo-dan sonra kəsilir, bulandırılır və üstünə qoyulur (`yamaqlar`, `clipFilter`). Mərkəzdəki böyük loqo üçün rədd qaydası olduğu kimi qalır.
+- **Montajdan əvvəlki yoxlama** (`sosial-video.cjs` `ortukluSec`, `VO.onYoxla`). Klip videonun ən qısa müddətindən (8 s) qısadırsa, növbəti namizəd seçilir. Təmizlənəcək örtük varsa (və ya Gemini tapa bilmədisə), klipin 3 kadrı montajın planı ilə çəkilir (`VX.ortukKlip`) və Gemini-yə verilir; örtük qalıbsa, növbəti namizəd. Yoxlanmasa davam edir, son qapı sığortadır. Söndürmək: `VIDEO_ON_YOXLA=0`.
+- **Gemini cavabı JSON olmasa,** tapmada da, son qapıda da bir dəfə təkrar soruşulur. Tapma yenə alınmasa, jurnal bunu açıq yazır: «Gemini tapmadı …, yalnız statik tapma; montajdan əvvəlki yoxlama və son qapı yoxlayacaq».
+- **Qapının səbəbi.** Gemini nəyin qaldığını, harada olduğunu və hansı kadrda olduğunu (vaxtı ilə) yazmalıdır. Yazmasa, jurnalda «Gemini nəyin qaldığını yazmadı (kadrlar: …)» görünür.
+- **Kanal videosu.** «Başqa saytın başlıq bloku və ya yazı örtüyü var» səbəbi klipi artıq atmır: klip təmizləməyə gedir. `VIDEO_ORTUK=0` olanda köhnə qayda qüvvədədir.
+
 ## Montaj: təkrarsız klip, iri başlıq, kompaslı sonluq (sahib, 2026-11-29)
 
 **1. Klip təkrarlanmır.** Sahib: «Videoların orijinalını təkrarlayıb uzatmayaq oxunuşa görə».
@@ -1361,6 +1374,7 @@ Açar `FB_PAGE_TOKEN` artıq var (social.yml ilə eyni sirr). Açar yoxdursa iş
 | `VIDEO_SEKIL` | (açıq) | `0` — xəbərin şəkilləri videoya düşmür: mənbə videosu yoxdursa xəbər kartı |
 | `VIDEO_MENBE` | (bağlı) | `1` — mənbə/kredit sətri kadrda və paylaşım mətnində qayıdır (sahib, 2026-11-29: «heç harda saxlama»; «Düzüm» bölməsi) |
 | `VIDEO_ZUM` | (açıq) | `0` — yad örtük zolağı həmişə tünd panellə örtülür (böyüdüb kəsmə yox) |
+| `VIDEO_ON_YOXLA` | (açıq) | `0` — montajdan əvvəlki yad örtük yoxlaması söndürülür (yalnız son qapı) |
 | `MENBE_VIDEO` | (açıq) | `0` — xəbərin mənbə saytındakı video götürülmür (xəbərin şəkilləri və ya xəbər kartı); öz görüntülü xəbərin növbəsi (2 mənbə, X/dünyadan əvvəl) də bağlanır |
 | `MENBE_YAYIM` | (bağlı) | `1` — oyun, film, klip kadrı da götürülür (platformaların avtomatik hüquq yoxlaması riski) |
 | `DUNYA_VIDEO` | (açıq) | `0` — dünya videoları hazırlanmır |

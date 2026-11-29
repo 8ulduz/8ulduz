@@ -623,13 +623,35 @@ function focusOf(c, opt = {}) {
 function clipFilter(c, i) {
   const head = `[${i}:v]fps=${FPS},trim=duration=${c.d.toFixed(2)},setpts=PTS-STARTPTS`;
   const ort = c.ortuk ? `,${c.ortuk}` : "";
-  // Yad örtük zolağı üçün böyüdüb kəsmə (video-ortuk.cjs zum): hazır xəritə ilə.
-  if (c.kesim) return `${head},scale=${c.kesim.sx}:${c.kesim.sy}:flags=bicubic,crop=${W}:${H}:${c.kesim.ox}:${c.kesim.oy}${ort},setsar=1[c${i}]`;
-  if (!fitsWide(c)) return `${head},scale=${W}:${H}:force_original_aspect_ratio=increase:flags=bicubic,crop=${W}:${H}${ort},setsar=1[c${i}]`;
-  // Üfüqi (və kvadrat) klip: hündürlüyü kadrın hündürlüyünə, 9:16 pəncərə ağıllı kəsimin yerində (cx).
-  const sw = Math.round(H * c.w / c.h / 2) * 2, cx = c.cx >= 0 && c.cx <= 1 ? c.cx : 0.5;
-  const x = Math.max(0, Math.min(sw - W, Math.round(cx * sw - W / 2)));
-  return `${head},scale=${sw}:${H}:flags=bicubic,crop=${W}:${H}:${x}:0${ort},setsar=1[c${i}]`;
+  let body;
+  // Yad örtük üçün böyüdüb kəsmə (video-ortuk.cjs cixar, zum): hazır xəritə ilə.
+  if (c.kesim) body = `${head},scale=${c.kesim.sx}:${c.kesim.sy}:flags=bicubic,crop=${W}:${H}:${c.kesim.ox}:${c.kesim.oy}${ort}`;
+  else if (!fitsWide(c)) body = `${head},scale=${W}:${H}:force_original_aspect_ratio=increase:flags=bicubic,crop=${W}:${H}${ort}`;
+  else {
+    // Üfüqi (və kvadrat) klip: hündürlüyü kadrın hündürlüyünə, 9:16 pəncərə ağıllı kəsimin yerində (cx).
+    const sw = Math.round(H * c.w / c.h / 2) * 2, cx = c.cx >= 0 && c.cx <= 1 ? c.cx : 0.5;
+    const x = Math.max(0, Math.min(sw - W, Math.round(cx * sw - W / 2)));
+    body = `${head},scale=${sw}:${H}:flags=bicubic,crop=${W}:${H}:${x}:0${ort}`;
+  }
+  if (!c.yamaq?.length) return `${body},setsar=1[c${i}]`;
+  // Bulanıq yamaq (koordinator, 2026-11-29: delogo zolaqlı iz qoyurdu): delogo-nun yerini kəsib bulandırır və üstünə qoyur.
+  let out = `${body}[y${i}_0]`;
+  c.yamaq.forEach((q, k) => {
+    const a = `y${i}_${k}`;
+    out += `;[${a}]split=2[${a}a][${a}b];[${a}b]crop=${q.w}:${q.h}:${q.x}:${q.y},boxblur=lr=${q.r}:lp=2:cr=${q.rc}:cp=2[${a}p];[${a}a][${a}p]overlay=${q.x}:${q.y}[y${i}_${k + 1}]`;
+  });
+  return `${out};[y${i}_${c.yamaq.length}]setsar=1[c${i}]`;
+}
+
+// Yad örtük planı bir klip üçün (video-ortuk.cjs): kəsmə yeri, kadrdan çıxarma (cixar — bütün/kənar örtüklər; zum — yalnız blokun
+// zonasındakı zolaq), qalanına delogo + bulanıq yamaq, zolaq çıxmasa panel. ffmpegArgs və montajdan əvvəlki yoxlama eyni planı işlədir.
+function ortukKlip(c, ortuk, p) {
+  const VO = require("./video-ortuk.cjs"), blokUst = p ? blok(p).fadeTop : H;
+  const wide = fitsWide(c), cx = wide ? VO.kesmeYeri(c, ortuk.sil, W, H) : c.cx, d = { ...c, cx };
+  const m = VO.xerite(d, W, H, wide);
+  const k = process.env.VIDEO_ZUM !== "0" ? (VO.cixar(ortuk.sil, m, W, H, blokUst) || VO.zum(ortuk.sil, m, W, H, blokUst)) : null;   // VIDEO_ZUM=0: həmişə panel
+  const mm = k || m, yamaq = VO.yamaqlar(ortuk.sil, mm, W, H, blokUst);
+  return { ...d, ...(k ? { kesim: k } : {}), ortuk: VO.filtr(ortuk.sil, mm, W, H, blokUst, COLOR.bg), ...(yamaq.length ? { yamaq } : {}) };
 }
 
 // p (görüntülü video): loqo şəkli aşağı blokdadır (blok().logoY, LF.logoH); p yoxdursa yuxarı zolaqdadır.
@@ -637,13 +659,9 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
   const D = tl.duration.toFixed(2);
   // Yad örtük (video-ortuk.cjs, sahib 2026-11-29): mənbə klipində kəsmə yeri örtükdən yayınır, qalan loqo/su nişanı delogo ilə silinir,
   // bizim blokun altına düşən zolaq qeyri-şəffaf fonla örtülür.
-  const VO = ortuk?.sil?.length ? require("./video-ortuk.cjs") : null, blokUst = p ? blok(p).fadeTop : H;
-  const plan = shotPlan(clips, tl).map(c => (focus && fitsWide(c) ? { ...c, cx: focus(c) } : c)).map(c => {
-    if (!VO || c.file !== ortuk.file || !(c.w > 0 && c.h > 0)) return c;
-    const wide = fitsWide(c), cx = wide ? VO.kesmeYeri(c, ortuk.sil, W, H) : c.cx, d = { ...c, cx };
-    const m = VO.xerite(d, W, H, wide), k = process.env.VIDEO_ZUM !== "0" ? VO.zum(ortuk.sil, m, W, H, blokUst) : null;   // VIDEO_ZUM=0: həmişə panel
-    return { ...d, ...(k ? { kesim: k } : {}), ortuk: VO.filtr(ortuk.sil, k || m, W, H, blokUst, COLOR.bg) };
-  });
+  const temiz = ortuk?.sil?.length;
+  const plan = shotPlan(clips, tl).map(c => (focus && fitsWide(c) ? { ...c, cx: focus(c) } : c))
+    .map(c => (!temiz || c.file !== ortuk.file || !(c.w > 0 && c.h > 0) ? c : ortukKlip(c, ortuk, p)));
   const args = ["-hide_banner", "-loglevel", "error", "-y"];
   let bg;
   if (plan.length) {
@@ -894,7 +912,7 @@ async function render(a, out, opt = {}) {
   }
 }
 
-module.exports = { menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,

@@ -734,30 +734,50 @@ function networks(env = process.env) {
 // su nişanı, altyazı, başlıq zolağı axtarılır (statik + Gemini). Təmizlənə bilirsə qutular xeber.json-a (ortuk) yazılır, montaj təmizləyir;
 // təmizlənə bilmirsə (mərkəzdə böyük loqo, ortada hündür zolaq) bu klip götürülmür: seçimin dəyişiklikləri geri qaytarılır, klip
 // ötürülənlərə yazılır və eyni dövrədə növbəti namizəd seçilir (ən çox ORTUK_CEHD, 2). Söndürmək: VIDEO_ORTUK=0.
-const ORTUK_CEHD = 2;
-async function ortukluSec(args, { log = console.log, tapFn = VO.tap } = {}) {
+// Rədd erkən (koordinator, 2026-11-29: «klip təmizlənə bilməyəcəksə bu, montajdan ƏVVƏL bilinsin»): (1) klip videonun ən qısa
+// müddətindən (VX.MIN_S) qısadırsa — klip təkrarlanmır (sahib, 2026-11-29), video «Videonu yoxla»-da düşürdü (Rizespor, iş 46272031068,
+// 6,1 s); (2) təmizləmə planı ilə çəkilmiş 3 kadrda yad örtük qalıbsa (VO.onYoxla) — son qapı videonu sonra saxlayırdı (yük maşını, iş
+// 46274809532). Hər ikisində seçim növbəti namizədə keçir. Yoxlama alınmasa davam edir: son qapı sığortadır. Söndürmək: VIDEO_ON_YOXLA=0.
+const ORTUK_CEHD = 2, KLIP_MIN_S = VX.MIN_S + 0.3;
+async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX.menbeKlip, onFn = VO.onYoxla } = {}) {
   const env = args.env || process.env;
   for (let i = 0; i <= ORTUK_CEHD; i++) {
     const snap = JSON.parse(JSON.stringify(args.state));
     const x = await sec(args);
     const file = x?.menbeVideo?.file ? path.join(args.dir, x.menbeVideo.file) : "";
-    if (!x || !file || env.VIDEO_ORTUK === "0" || !fs.existsSync(file)) return x;
-    const r = await tapFn(file, { env, log });
-    if (!r.redd) {
-      const xf = path.join(args.dir, "xeber.json"), j = JSON.parse(fs.readFileSync(xf, "utf8"));
-      j.ortuk = { sil: r.sil, yol: r.yol, say: r.qutular.length, ...(r.gemXeta ? { gemXeta: r.gemXeta } : {}) };
-      fs.writeFileSync(xf, JSON.stringify(j, null, 1));
-      log(`video: yad örtük — ${r.qutular.length ? `${r.qutular.length} örtük (${r.qutular.map(b => b.tip).join(", ")}), montajda təmizlənir` : "yoxdur"} (${r.yol}, ${Math.round(r.ms / 100) / 10} s)${r.gemXeta ? ` — Gemini: ${r.gemXeta}` : ""}`);
-      return x;
+    if (!x || !file || !fs.existsSync(file)) return x;
+    const olcu = olcuFn(file);
+    let redd = olcu && olcu.dur < KLIP_MIN_S ? `klip ${Math.round(olcu.dur * 10) / 10} s — videonun ən azı ${VX.MIN_S} s-i olmalıdır, klip təkrarlanmır` : "";
+    if (!redd && env.VIDEO_ORTUK !== "0") {
+      const r = await tapFn(file, { env, log });
+      const gem = r.gemXeta ? ` — Gemini tapmadı (${r.gemXeta}), yalnız statik tapma; montajdan əvvəlki yoxlama və son qapı yoxlayacaq` : "";
+      if (r.redd) redd = r.redd;
+      else {
+        const xf = path.join(args.dir, "xeber.json"), j = JSON.parse(fs.readFileSync(xf, "utf8"));
+        j.ortuk = { sil: r.sil, yol: r.yol, say: r.qutular.length, ...(r.gemXeta ? { gemXeta: r.gemXeta } : {}) };
+        fs.writeFileSync(xf, JSON.stringify(j, null, 1));
+        log(`video: yad örtük — ${r.qutular.length ? `${r.qutular.length} örtük (${r.qutular.map(b => b.tip).join(", ")}), montajda təmizlənir` : "yoxdur"} (${r.yol}, ${Math.round(r.ms / 100) / 10} s)${gem}`);
+        // Montajdan əvvəlki yoxlama: təmizlənəcək bir şey varsa və ya Gemini tapa bilmədisə (yarımçıq tapma).
+        if ((r.sil.length || r.gemXeta) && olcu && env.VIDEO_ON_YOXLA !== "0") {
+          let plan = null;
+          try { plan = VX.ortukKlip({ file, w: olcu.w, h: olcu.h, cx: 0.5, d: 1 }, { sil: r.sil }, VX.prepare(j, { footage: true })); } catch {}
+          const g = plan ? await onFn(file, plan, olcu.dur, { env, log }) : { gecmir: "plan qurulmadı — yoxlanmadı" };
+          if (g.ok) log("video: yad örtük — montajdan əvvəl yoxlandı: təmizlənmiş kadrlarda yad örtük yoxdur");
+          else if (/^yad örtük qalıb/.test(g.gecmir || "")) redd = `montajdan əvvəl: təmizlənmiş kadrda ${g.gecmir}`;
+          else log(`video: yad örtük — montajdan əvvəl yoxlanmadı (${g.gecmir}); son qapı yoxlayacaq`);
+        }
+        if (!redd) return x;
+      }
     }
-    log(`video: yad örtük — klip götürülmür (${r.redd}) — ${x.title}; növbəti namizəd`);
+    if (!redd) return x;
+    log(`video: klip götürülmür (${redd}) — ${x.title}; növbəti namizəd`);
     const skip = { ...(args.state.skip || {}) };   // bu cəhddə ötürülən namizədlər yadda qalsın (bir də yoxlanmasın)
     for (const k of Object.keys(args.state)) delete args.state[k];
     Object.assign(args.state, snap, { skip: { ...(snap.skip || {}), ...skip, [x.id]: Math.floor(args.now / 1000) } });
     for (const f of ["xeber.json", x.menbeVideo.file]) fs.rmSync(path.join(args.dir, f), { force: true });
     output("hazir", "0");
   }
-  log("video: yad örtük — namizədlərin kliplərini təmizləmək olmadı, bu dövrədə video yoxdur");
+  log("video: namizədlərin kliplərindən video olmadı (qısa və ya təmizlənmir), bu dövrədə video yoxdur");
   return null;
 }
 

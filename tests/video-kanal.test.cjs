@@ -402,7 +402,12 @@ test("kanal: the frame check stops a video with another outlet's big title block
   const deps = { kadrlar: () => [Buffer.from("jpg1"), Buffer.from("jpg2")] };
   const y = (j, o = {}) => K.kadrYoxla(x, { dir: tmp(), env: ENV, fetch: cavab(j), log: () => {}, deps, ...o });
   assert.deepEqual(await y({ yazi: false, qan: false }), { ok: true }, "küncdə kiçik loqo");
-  assert.match((await y({ yazi: true, qan: false, sebeb: "Yuxarıda Baku.ws-in başlıq bloku var" })).dayan, /başqa saytın başlıq bloku və ya yazı örtüyü var \(Yuxarıda Baku\.ws/);
+  // Yazı örtüyü (koordinator, 2026-11-29): klip atılmır, təmizləməyə gedir (video-ortuk.cjs); təmizlənməyəni oradakı qaydalar atır.
+  // VIDEO_ORTUK=0 (təmizləmə söndürülüb) — köhnə qayda: atılır.
+  const yl = [];
+  assert.deepEqual(await y({ yazi: true, qan: false, sebeb: "Yuxarıda Baku.ws-in başlıq bloku var" }, { log: s => yl.push(s) }), { ok: true });
+  assert.ok(yl.some(s => /yazı örtüyü var \(Yuxarıda Baku\.ws-in başlıq bloku var\) — təmizləməyə gedir/.test(s)), yl.join(" | "));
+  assert.match((await y({ yazi: true, qan: false, sebeb: "Yuxarıda Baku.ws-in başlıq bloku var" }, { env: { ...ENV, VIDEO_ORTUK: "0" } })).dayan, /başqa saytın başlıq bloku və ya yazı örtüyü var \(Yuxarıda Baku\.ws/);
   assert.match((await y({ yazi: false, qan: true })).dayan, /qan/);
   // Media qaydası (sahib, 2026-11-27): çılpaqlıq və azyaşlı zərərçəkənin üzü.
   assert.match((await y({ yazi: false, cilpaq: true })).dayan, /çılpaqlıq və ya cinsi səhnə .*14\.1\.13/);
@@ -431,14 +436,15 @@ test("kanal: the frame check runs inside the pick — a refused reel is skipped 
   const kadrSoruldu = [];
   const yaz = cavab => p => (/kadrı var/.test(p) ? (kadrSoruldu.push(p), cavab(kadrSoruldu.length)) : QUTAB);
   const state = SV.readState("/yoxdur", NOW), got = [], logs = [], dir = tmp();
-  const x = await K.hazirla({ now: NOW, state, env, fetch: net({ ig, yaz: yaz(n => (n === 1 ? { yazi: true, qan: false, sebeb: "Yuxarıda böyük başlıq bloku var" } : { yazi: false, qan: false })) }),
+  const x = await K.hazirla({ now: NOW, state, env, fetch: net({ ig, yaz: yaz(n => (n === 1 ? { yazi: false, qan: true, sebeb: "Kadrda qan görünür" } : { yazi: false, qan: false })) }),
     policy, dir, log: s => logs.push(s), file, deps: { indir: indir(got), kadrlar } });
   assert.equal(x.sourceUrl, "https://www.instagram.com/reel/R1806/", "növbəti namizəd");
   assert.ok(state.skip[K.igNamized(reel("1801"), { hesab: "baku.ws_official" }).id], "rədd olunan bir də sınanmır");
   assert.equal(state.skip[x.id], undefined);
   assert.deepEqual(got.map(g => g[0]), ["https://scontent.cdninstagram.com/v/1801.mp4?efg=x", "https://scontent.cdninstagram.com/v/1806.mp4?efg=x"]);
   assert.equal(kadrSoruldu.length, 2);
-  assert.ok(logs.some(s => /ötürülür \(kadr: başqa saytın başlıq bloku və ya yazı örtüyü var \(Yuxarıda böyük başlıq bloku var\)\) — https:\/\/www\.instagram\.com\/reel\/R1801\//.test(s)), logs.join(" | "));
+  // 2026-11-29-dan yazı örtüyü klipi atmır (təmizləməyə gedir) — rədd səbəbi burada qandır.
+  assert.ok(logs.some(s => /ötürülür \(kadr: [^)]*qan[^)]*\(Kadrda qan görünür\)\) — https:\/\/www\.instagram\.com\/reel\/R1801\//.test(s)), logs.join(" | "));
   assert.ok(fs.existsSync(path.join(dir, M.FAYL)), "seçilənin faylı qalır");
   // Kadrlarda qan (media qaydası da) — hər ikisi rədd olunur, video yoxdur, ikisi də siyahıda.
   const s2 = SV.readState("/yoxdur", NOW);

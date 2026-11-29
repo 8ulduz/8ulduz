@@ -271,6 +271,7 @@ jobs:
           HESAB_ARA_MIN: ${{ vars.HESAB_ARA_MIN }}
           # Yad örtük (video-ortuk.cjs): seçilən klipdə loqo/su nişanı/altyazı axtarılır; təmizlənməyən klip götürülmür. Söndürmək: VIDEO_ORTUK=0.
           VIDEO_ORTUK: ${{ vars.VIDEO_ORTUK }}
+          VIDEO_ON_YOXLA: ${{ vars.VIDEO_ON_YOXLA }}   # 0 — montajdan əvvəlki örtük yoxlaması söndürülür (yalnız son qapı)
           VIDEO_BANK: ${{ vars.VIDEO_BANK }}
           VIDEO_SEKIL: ${{ vars.VIDEO_SEKIL }}
           IMG_HOST: ${{ vars.IMG_HOST }}

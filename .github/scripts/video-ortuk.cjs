@@ -97,7 +97,10 @@ async function gemini(file, { env = process.env, fetch: f = globalThis.fetch, lo
   let jpg = [];
   try { jpg = (deps.kadrlar || M.kadrlar)(file) || []; } catch (e) { return { xeta: `kadrlar: ${String(e?.message || e).slice(0, 80)}` }; }
   if (!jpg.length) return { xeta: "kadr yoxdur" };
-  const r = await (deps.kadrSor || M.kadrSor)(PROMPT, jpg, { env, fetch: f, log });
+  // Cavab JSON deyilsə bir dəfə də soruşulur (2026-11-29, iş 46276682588: «cavab JSON deyil» → tapma yalnız statik qaldı, ərəbcə yazılar
+  // son qapıda tutuldu). Yenə alınmasa xəta — tap statik nəticə ilə davam edir, montajdan əvvəlki yoxlama və son qapı qalır.
+  let r = await (deps.kadrSor || M.kadrSor)(PROMPT, jpg, { env, fetch: f, log });
+  if (r.yox && r.yox !== "Gemini cavab vermir") r = await (deps.kadrSor || M.kadrSor)(PROMPT, jpg, { env, fetch: f, log });
   if (r.yox) return { xeta: r.yox };
   return { qutular: qutularOf(r.j) };
 }
@@ -189,6 +192,48 @@ function zum(sil, m, W, Hh, blokUst, max = ZUM_MAX) {
   const ox = Math.max(0, Math.min(sx - W, Math.round((m.ox + W / 2) * z - W / 2)));
   return { sx, sy, ox, oy: 0, z: Math.round(z * 100) / 100 };
 }
+// Kadrdan çıxarma (koordinator, 2026-11-29: delogo görünən zolaqlı iz qoyurdu — yük maşını videosu, iş 46274809532): kiçik böyütmə
+// (≤ ZUM_MAX) və pəncərənin sürüşdürülməsi ilə örtükləri kadrdan çıxarmaq. Əvvəl hamısını, sonra kənardakıları (kadrın kənarından
+// KENAR qədər) və blokun zonasındakı geniş zolağı sınayır; ən kiçik böyütmə seçilir, pəncərə əvvəlki yerinə ən yaxın. Alınmasa null
+// (zum — yalnız zolaq, sonra delogo + bulanıq yamaq). Qaytarır: xəritə { sx, sy, ox, oy, z, cixan } (cixan — kadrdan çıxan qutuların sayı).
+const KENAR = 0.2, PAY = 10, CIXAR_MAX = 1.2;   // loqo üçün yüngül böyütmə (zolaq üçün zum — ZUM_MAX)
+function cixar(sil, m, W, Hh, blokUst, max = CIXAR_MAX) {
+  const qs = (sil || []).map(b => ({ b, q: cixisQutu(b, m, W, Hh) })).filter(x => x.q);
+  if (!qs.length) return null;
+  const kenar = ({ q }) => q.x0 < W * KENAR || q.x1 > W * (1 - KENAR) || q.y0 < Hh * KENAR || q.y1 > Hh * (1 - KENAR);
+  const zona = ({ q }) => q.y1 > blokUst - 10 && genis(q, W);
+  const destler = [qs, qs.filter(x => kenar(x) || zona(x))].filter((d, i, a) => d.length && (i === 0 || d.length < a[0].length));
+  for (const dest of destler) {
+    for (let z = 1; z <= max + 1e-9; z = Math.round((z + 0.01) * 100) / 100) {
+      const sx = Math.round(m.sx * z / 2) * 2, sy = Math.round(m.sy * z / 2) * 2;
+      if (sx < W || sy < Hh) continue;
+      const qutu = dest.map(({ b }) => ({ x0: b.x0 * sx - PAY, x1: b.x1 * sx + PAY, y0: b.y0 * sy - PAY, y1: b.y1 * sy + PAY }));
+      const bx = Math.max(0, Math.min(sx - W, Math.round((m.ox + W / 2) * z - W / 2))), by = Math.max(0, Math.min(sy - Hh, Math.round((m.oy + Hh / 2) * z - Hh / 2)));
+      const xs = [bx, ...qutu.flatMap(q => [Math.ceil(q.x1), Math.floor(q.x0 - W)])].map(x => Math.max(0, Math.min(sx - W, x)));
+      const ys = [by, ...qutu.flatMap(q => [Math.ceil(q.y1), Math.floor(q.y0 - Hh)])].map(y => Math.max(0, Math.min(sy - Hh, y)));
+      let best = null;
+      for (const ox of xs) for (const oy of ys) {
+        if (qutu.some(q => q.x1 > ox && q.x0 < ox + W && q.y1 > oy && q.y0 < oy + Hh)) continue;
+        const d = Math.abs(ox - bx) + Math.abs(oy - by);
+        if (!best || d < best.d) best = { ox, oy, d };
+      }
+      if (best) return { sx, sy, ox: best.ox, oy: best.oy, z: Math.round(z * 100) / 100, cixan: dest.length };
+    }
+  }
+  return null;
+}
+// Bulanıq yamaq: delogo-dan sonra qalan zolaqlı izin üstünə (kadrda qalan kiçik qutular). Qaytarır: [{ x, y, w, h, r }] (çıxış pikseli).
+function yamaqlar(sil, m, W, Hh, blokUst) {
+  const out = [];
+  for (const b of sil || []) {
+    const q = cixisQutu(b, m, W, Hh);
+    if (!q || (q.y1 > blokUst - 10 && genis(q, W))) continue;   // kadrdan kənar və ya panelin altında
+    const x = Math.max(0, q.x0 - 12), y = Math.max(0, q.y0 - 12), w = Math.min(W, q.x1 + 12) - x, h = Math.min(Hh, q.y1 + 12) - y;
+    const ew = w - (w % 2), eh = h - (h % 2), kic = Math.min(ew, eh);   // boxblur: luma radiusu ≤ ölçünün yarısı, xroma (yuv420) ≤ dörddə biri
+    if (kic > 8) out.push({ x, y, w: ew, h: eh, r: Math.max(1, Math.min(40, Math.floor(kic / 2) - 1)), rc: Math.max(1, Math.min(20, Math.floor(kic / 4) - 1)) });
+  }
+  return out;
+}
 // Filtr hissəsi (crop-dan sonra): blokun zonasına (blokUst-dən aşağı) düşən geniş zolaq üçün qeyri-şəffaf fon blokUst-dən kadrın sonuna qədər;
 // qalan kiçik qutular delogo ilə (kadrın kənarından 1 px içəri). rengHex: blokun fon rəngi.
 function filtr(sil, m, W, Hh, blokUst, rengHex) {
@@ -209,9 +254,12 @@ function filtr(sil, m, W, Hh, blokUst, rengHex) {
 const YOXLA_PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Kadrlar bizim hazır videomuzdandır. BİZİM olanlar: «8ULDUZ.az» loqosu,
 aşağıdakı blokda ağ/narıncı başlıq və altyazı, «Mənbə: …» və «Görüntü: …» sətri, sonluqdakı abunə yazısı. Bunlardan BAŞQA görünən örtük
 varmı: başqa kanalın və ya saytın loqosu, su nişanı, yandırılmış altyazı, başlıq və ya xəbər zolağı, @hesab, kanal adı, reklam?
-Hadisənin öz yazıları (lövhə, nömrə, köynək) sayılmır. Əmin olmayanda yad: true.
-Yalnız JSON qaytar: {"yad": false, "sebeb": ""} və ya {"yad": true, "sebeb": "sol yuxarıda MARAQLI TV loqosu"}`;
-async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {}, vaxtlar = [] } = {}) {
+Hadisənin öz yazıları (lövhə, nömrə, köynək) sayılmır. Silinmiş loqonun yerindəki bulanıq və ya yaxılmış sahə də örtük sayılmır, əgər
+orada oxunan yazı və ya tanınan nişan qalmayıbsa. Əmin olmayanda yad: true.
+yad: true olanda MÜTLƏQ yaz: sebeb — nə qalıb (yazının özü, loqonun adı), yer — kadrın harasında (sol yuxarı, ortada, aşağıda və s.),
+kadr — hansı kadrda (1-dən başlayan nömrə).
+Yalnız JSON qaytar: {"yad": false, "sebeb": ""} və ya {"yad": true, "sebeb": "MARAQLI TV loqosu", "yer": "sol yuxarı", "kadr": 2}`;
+async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {}, vaxtlar = [], prompt = YOXLA_PROMPT } = {}) {
   if (!env.GEMINI_API_KEY) return { gecmir: "GEMINI_API_KEY yoxdur — yoxlanmadı" };
   const M = require("./video-menbe.cjs");
   let jpg = [];
@@ -220,10 +268,35 @@ async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch
       "-vf", "scale=540:-2", "-q:v", "4", "-f", "image2", "-c:v", "mjpeg", "pipe:1"], { maxBuffer: 16 << 20, timeout: 30000 }).stdout).filter(b => b?.length);
   } catch {}
   if (!jpg.length) return { gecmir: "kadr alınmadı — yoxlanmadı" };
-  const r = await (deps.kadrSor || M.kadrSor)(YOXLA_PROMPT, jpg, { env, fetch: f, log });
+  let r = await (deps.kadrSor || M.kadrSor)(prompt, jpg, { env, fetch: f, log });
+  if (r.yox && r.yox !== "Gemini cavab vermir") r = await (deps.kadrSor || M.kadrSor)(prompt, jpg, { env, fetch: f, log });   // JSON deyil — bir də
   if (r.yox) return { gecmir: `${r.yox} — yoxlanmadı` };
-  if (r.j?.yad !== false) return { gecmir: `yad örtük qalıb: ${String(r.j?.sebeb || "səbəb yazılmayıb").slice(0, 160)}` };
-  return { ok: true };
+  if (r.j?.yad === false) return { ok: true };
+  // Səbəb (koordinator, 2026-11-29: «səbəb yazılmayıb olmaz»): nə qalıb, harada, hansı kadrda (vaxtı ilə).
+  const k = Number(r.j?.kadr), vaxt = Number.isInteger(k) && k >= 1 && k <= vaxtlar.length ? ` ${vaxtlar[k - 1]} s` : "";
+  const yer = String(r.j?.yer || "").trim().slice(0, 40), sebeb = String(r.j?.sebeb || "").trim().slice(0, 160);
+  const izah = [sebeb || `Gemini nəyin qaldığını yazmadı (kadrlar: ${vaxtlar.join(", ")} s)`, yer && `yer: ${yer}`, Number.isInteger(k) && `kadr ${k}${vaxt}`].filter(Boolean).join("; ");
+  return { gecmir: `yad örtük qalıb: ${izah}`, ...(sebeb ? {} : { sebebsiz: true }) };
+}
+
+// --- Montajdan əvvəl (koordinator, 2026-11-29: «rədd erkən olsun, gec yox»): mənbə klipinin 3 kadrı montajın təmizləmə planı ilə
+// (video-xeber.cjs ortukKlip + clipFilter: kəsmə, böyütmə, delogo, bulanıq yamaq, panel) çəkilir və Gemini-yə verilir. Yad örtük qalıbsa
+// klip götürülmür, seçim növbəti namizədə keçir — əvvəl video tam hazırlanır, sonra son qapı saxlayırdı və pəncərə boş keçirdi.
+// Yoxlanmasa (açar, Gemini, ffmpeg) davam edir: son qapı (yoxla) sığorta kimi qalır.
+const ON_PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Kadrlar başqa müəllifin videosundandır; videoya sonradan əlavə olunmuş
+loqo, su nişanı və yazılar silinib (bulanıq yamaq) və ya kadrdan kəsilib. Hələ də görünən örtük qalıbmı: başqa kanalın və ya saytın
+loqosu, su nişanı, yandırılmış altyazı, başlıq və ya xəbər zolağı, @hesab, kanal adı, reklam? Hadisənin öz yazıları (lövhə, nömrə,
+köynək) sayılmır. Silinmiş yerin bulanıq sahəsi sayılmır, əgər orada oxunan yazı və ya tanınan nişan qalmayıbsa. Kadrın aşağısındakı
+düz tünd zolaq (panel) bizimdir. Əmin olmayanda yad: true.
+yad: true olanda MÜTLƏQ yaz: sebeb — nə qalıb, yer — kadrın harasında, kadr — hansı kadrda (1-dən başlayan nömrə).
+Yalnız JSON qaytar: {"yad": false, "sebeb": ""} və ya {"yad": true, "sebeb": "...", "yer": "...", "kadr": 1}`;
+async function onYoxla(file, plan, dur, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {} } = {}) {
+  const VX = require("./video-xeber.cjs");
+  const vaxtlar = [0.2, 0.5, 0.8].map(k => Math.round(Math.min(dur, 59) * k * 10) / 10);
+  const kadrlar = deps.kadrlar || (() => vaxtlar.map(t => spawnSync("ffmpeg", ["-v", "error", "-ss", String(t), "-i", file,
+    "-filter_complex", `${VX.clipFilter({ ...plan, d: 0.5 }, 0)};[c0]scale=540:-2[o]`, "-map", "[o]", "-frames:v", "1", "-q:v", "4", "-f", "image2", "-c:v", "mjpeg", "pipe:1"],
+  { maxBuffer: 16 << 20, timeout: 60000 }).stdout).filter(b => b?.length));
+  return yoxla(file, { env, fetch: f, log, vaxtlar, prompt: ON_PROMPT, deps: { ...deps, kadrlar } });
 }
 
 async function main() {
@@ -243,5 +316,5 @@ async function main() {
   process.exitCode = 1;
 }
 
-module.exports = { H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, filtr, yoxla, PROMPT, YOXLA_PROMPT };
+module.exports = { H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT };
 if (require.main === module) main().catch(e => { console.error(`video-ortuk: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });
