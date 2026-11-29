@@ -153,8 +153,11 @@ test("hesab: Telegram second path (extremestars) — only posts with a direct mp
   assert.ok(l2.some(l => /kanalın adı fərqlidir/.test(l)));
   assert.equal(await H.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: {}, policy: xarici, dir, log: () => {}, file: f, deps: deps(tgSehife(), async () => ({ kecdi: "Gemini cavab vermir" })) }), null);
   // Gemini-yə gedən tapşırıq platformanı düz deyir.
-  assert.match(H.promptOf({ m, metn: UZUN }), /Telegram-da @extremestars müəllifinin paylaşımıdır[\s\S]*Paylaşımın mətni \(@extremestars, Telegram\)/);
-  assert.match(H.promptOf({ m: { hesab: "lebedkoss" }, metn: UZUN }), /Instagram-da @lebedkoss[\s\S]*\(@lebedkoss, Instagram\)/);
+  assert.match(H.promptOf({ m, metn: UZUN }), /Telegram-da bir müəllifin paylaşımıdır[\s\S]*Paylaşımın mətni \(Telegram\)/);
+  assert.match(H.promptOf({ m: { hesab: "lebedkoss" }, metn: UZUN }), /Instagram-da bir müəllifin[\s\S]*Paylaşımın mətni \(Instagram\)/);
+  // Hesabın adı tapşırığa düşmür: Gemini onu mətnə yazmasın (müəllif adı nə kadrda, nə mətndə — sahib, 2026-11-29; önizləmə 46296001211).
+  assert.doesNotMatch(H.promptOf({ m: { hesab: "lebedkoss" }, metn: UZUN }), /lebedkoss/);
+  assert.match(H.promptOf({ m, metn: UZUN }), /Müəllifin adını, ləqəbini, hesabının və kanalının adını başlıqda və mətndə yazma/);
 });
 
 // Koordinator, 2026-11-29 (sahib: «Material çatmır — … Qəbul etmirəm»; ilkin istək: «səsini kəsib tərcüməsini Az dilində verə bilərikmi»).

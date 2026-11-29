@@ -245,7 +245,9 @@ async function namizedler({ list, state, now, o, env, fetch: f, policy, log, dep
 // Tapşırıq: mənbə — videodakı danışığın yazısı (varsa) və paylaşımın öz mətni. Yazı avtomatikdir (Whisper): səhv eşidilən söz ola bilər,
 // ona görə Gemini yalnız aydın anlaşılan faktı götürür; rəqəm yalnız mənbədə rəqəmlə yazılıbsa rəqəmlə yazılır (VS.checkText hər rəqəmi
 // mənbədə axtarır — sözlə deyilən rəqəm sözlə qalır).
-const PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Qısa şaquli video (Reels) {platforma}-da @{hesab} müəllifinin paylaşımıdır. Aşağıda
+// Hesabın adı tapşırığa düşmür (önizləmə 46296001211: mətn «Mister Aleksandros adlı istifadəçi…» ilə başladı — Gemini adı tapşırıqdakı
+// @hesabdan götürmüşdü və oxunuş qapısı videonu saxladı; müəllif adı nə kadrda, nə mətndə yazılır — sahib, 2026-11-29).
+const PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Qısa şaquli video (Reels) {platforma}-da bir müəllifin paylaşımıdır. Aşağıda
 {menbe_izah}. Video üçün azərbaycanca başlıq və mətn yaz: tamaşaçı rus və ya ingilis dilini bilmir, mətn videoda deyilənləri və göstəriləni
 ona Azərbaycan dilində çatdırır.
 
@@ -255,6 +257,7 @@ Qaydalar:
 - Rəqəmi yalnız mənbədə rəqəmlə yazılıbsa rəqəmlə yaz; sözlə deyilibsə sözlə yaz. Mənbədə olmayan rəqəm yazma.
 - Xarici adı və markanı latın əlifbası ilə, Azərbaycan dilində oxunduğu kimi yaz; mətndə kiril hərfi qalmasın.
 - Reklam, endirim, promokod, müəllifin xidmətləri, abunə çağırışı mətnə düşməsin. Söyüş və təhqir mətnə düşməsin.
+- Müəllifin adını, ləqəbini, hesabının və kanalının adını başlıqda və mətndə yazma: «usta», «bloger», «müəllif» de.
 {yazi_qayda}${VQ.GOSTERIS}
 {dilqayda}
 - basliq: 30–100 simvol, sadə cümlə; sonda nöqtə olmasın, «video» sözü olmasın.
@@ -269,7 +272,7 @@ Qaydalar:
 
 Yalnız JSON qaytar: {"uygun": true, "movzu": "...", "basliq": "...", "qisa": "...", "text": "...", "etiket": ["...", "...", "..."]}
 {yazi}
-Paylaşımın mətni (@{hesab}, {platforma}): {metn}`;
+Paylaşımın mətni ({platforma}): {metn}`;
 const YAZI_QAYDA = `- Danışığın yazısı avtomatikdir: səhv eşidilmiş, qırıq söz ola bilər. Yalnız aydın anlaşılan fikri götür; mənası bilinməyən sözü
   mətnə gətirmə. Yazıdan nə deyildiyi anlaşılmırsa "uygun": false.
 - Mətn danışanın dediklərinin çatdırılmasıdır (kim nə göstərir, nə izah edir, nəticə nədir), sözbəsöz tərcümə deyil.
@@ -279,7 +282,7 @@ const platformaAdi = m => (m?.platforma === "telegram" ? "Telegram" : "Instagram
 function promptOf(c, D = dil()) {
   const s = D.ssenari, yad = s.yad_herf_adi ? `${s.yad_herf_adi[0].toLocaleUpperCase(D.locale)}${s.yad_herf_adi.slice(1)}, ` : "";
   const yazi = String(c.yazi || "").trim();
-  return PROMPT.replace("{dilqayda}", () => VS.dilGosteris(D)).replace(/\{hesab\}/g, () => c.m.hesab).replace(/\{platforma\}/g, () => platformaAdi(c.m)).replace("{dil}", s.dil).replace("{yad}", yad).replace("{nisbi}", s.nisbi_gun_misal)
+  return PROMPT.replace("{dilqayda}", () => VS.dilGosteris(D)).replace(/\{platforma\}/g, () => platformaAdi(c.m)).replace("{dil}", s.dil).replace("{yad}", yad).replace("{nisbi}", s.nisbi_gun_misal)
     .replace("{menbe_izah}", yazi ? "videodakı danışığın yazısı (müəllifin dilində) və paylaşımın öz mətni var" : "paylaşımın öz mətni var (müəllifin dilində)")
     .replace("{menbe_ad}", yazi ? "danışığın yazısındakı və paylaşımın mətnindəki" : "paylaşımın mətnindəki").replace("{yazi_qayda}", yazi ? YAZI_QAYDA : "")
     .replace("{etiket_dili}", s.etiket_dili).replace("{yazi}", () => (yazi ? `\nVideodakı danışığın yazısı${c.yaziDil ? ` (dil: ${c.yaziDil})` : ""}: ${yazi.slice(0, VY.YAZI_MAX)}\n` : ""))
