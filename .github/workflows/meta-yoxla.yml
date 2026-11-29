@@ -5,7 +5,7 @@ on:
     inputs:
       rejim:
         type: choice
-        options: [kesf, oz]
+        options: [kesf, oz, metrik]
         default: kesf
 permissions:
   contents: read
@@ -44,8 +44,15 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: node .github/scripts/oz-baxis.cjs
+      - name: Metriklər
+        if: inputs.rejim == 'metrik'
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
+        run: node .github/scripts/metrik.cjs
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
-        if: always()
+        if: always() && inputs.rejim != 'metrik'
         with:
           name: kesf-${{ inputs.rejim }}
           path: kesf/
