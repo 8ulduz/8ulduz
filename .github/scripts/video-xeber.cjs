@@ -698,7 +698,7 @@ async function render(a, out, opt = {}) {
     const app = require("./topics.cjs").loadApp(ROOT);    // qayda faylı oxunmasa xəta: video olmur
     // Dünya və X videoları (kind): mənbə lentin siyahısında deyil — xarici mənbə qaydası (topics.cjs xariciPozur). Kanal videosu
     // (video-kanal.cjs): mənbə siyahıdakı saytdır, ünvanı isə Telegram/Instagram postudur — qayda saytın öz ünvanı (sayt) ilə yoxlanır.
-    policy ||= x => (x?.kind === "kanal" ? app.policyViolation({ ...x, sourceUrl: x.sayt || "" }) : x?.kind === "dunya" || x?.kind === "x" ? app.xariciPozur(x) : app.policyViolation(x));
+    policy ||= x => (x?.kind === "kanal" ? app.policyViolation({ ...x, sourceUrl: x.sayt || "" }) : x?.kind === "dunya" || x?.kind === "x" || x?.kind === "hesab" ? app.xariciPozur(x) : app.policyViolation(x));
     cats ||= app.CATS;
   }
   if (policy(a)) throw new Error(`xəbər saytın qaydasından keçmir: ${clean(a.title)}`);
