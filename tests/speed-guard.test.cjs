@@ -79,7 +79,7 @@ test('speed: search and Regions merge the feed with 14 archives once, until some
   vm.runInContext('S.data = { articles: [] }', ctx);
   assert.equal(vm.runInContext('allNews()', ctx).length, 1, 'lent dəyişəndə yenidən');
   assert.ok(APP.includes('S.archive[slug].rows = d.articles.filter(a => !removedSource(a) && !policyViolation(a)).map(a => ({...a, alts: (a.alts || []).filter(alt => !altForbidden(a, alt))})); S.arxV = (S.arxV || 0) + 1;'));
-  assert.ok(APP.includes('for (const a of allNews()) {') && APP.includes('list = byDate(allNews().filter('), 'axtarış və Bölgələr eyni birləşməni işlədir');
+  assert.ok(APP.includes('for (const a of allNews()) {') && APP.includes('slug === "bolgeler" ? byDate(allNews().filter(') && APP.includes('list = clubList(slug, S.club);'), 'axtarış və Bölgələr eyni birləşməni işlədir');
 });
 
 test('speed: a sport word in search checks clubs only on sport stories', () => {

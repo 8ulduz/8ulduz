@@ -1924,7 +1924,10 @@ function topicRx(t) {
   if (t.stems?.length) parts.push(`(?:${t.stems.map(topicKey).join("|")})`);
   return t.rx = new RegExp(` (?:${parts.join("|")})`, "u");
 }
-const TOPIC_TEXT = new WeakMap(), CLUB_HIT = {}; // CLUB_HIT: sectionView-in idman süzgəci
+const TOPIC_TEXT = new WeakMap(), CLUB_HIT = {}; // CLUB_HIT: alt bölmə süzgəcinin yaddaşı (sectionView, preClub)
+const hit = (a, c) => CLUB_HIT[a.id + a.title + c] ??= clubMatches(a, c);
+// Alt bölmənin siyahısı: Bölgələrdə yer bütün lent və arxivlərdə axtarılır («Qəbələ», «Sabah» həm də klubdur — idman çıxılır), idmanda bölmənin öz siyahısında.
+const clubList = (slug, c, list) => slug === "bolgeler" ? byDate(allNews().filter(a => a.category !== "idman" && hit(a, c))) : list.filter(a => hit(a, c));
 function clubMatches(a, club) {
   const topic = sportTopic(club);
   if (!topic || topic.skip?.includes(a.source)) return false;
@@ -2446,14 +2449,13 @@ function sectionView(slug) {
     // Nəticə xəbər (nömrə + başlıq) və düymə üzrə yadda qalır (sahib 2026-11-27: «yenə pis işləyir-tutula-tutula»): «Futbol»da dəqiqəlik
     // hər yeniləmə ~900 sətir üçün 14 000 clubMatches çağırırdı (klub qrupları), telefonda (4×) 256–500 ms; hovuz təzələnəndə sətirlər
     // yeni nüsxədir (collapseExact), ona görə obyekt üzrə yaddaş (TOPIC_TEXT) kömək etmirdi — çəkiliş 430–820 ms uzun iş idi.
-    if (S.club) list = list.filter(a => CLUB_HIT[a.id + a.title + S.club] ??= clubMatches(a, S.club));
+    if (S.club) list = clubList(slug, S.club, list);
   }
   if (slug === "bolgeler") {
     if (S.club) {
       // Yer seçiləndə bütün lent və arxivlər axtarılır.
       CATS.forEach(x => loadArchive(x.slug));
-      // «Qəbələ», «Sabah» həm də klubdur.
-      list = byDate(allNews().filter(a => a.category !== "idman" && clubMatches(a, S.club)));
+      list = clubList(slug, S.club);
     }
   }
   if (slug === "prezident") {
@@ -2798,9 +2800,24 @@ function pageView(name) {
 function preload(h) {
   let [, p, s] =(h || "").match(/^#\/(bolmeler|bolme|komanda|haqqinda|menbeler)(?:\/([^/?#]+))?/) || [];
   if (p === "komanda") preTeam();
-  else if (p === "bolme") { if (s === "cedvel") wantSports(); else if (s && !SERVICE_ROUTES[s] && S.data && !S.partial) { loadArchive(s = SECTION_ALIAS[s] || s); S.warm = (s === "idman" ? x => x : filtered)(catPool(s, S.data.articles.filter(a => a.category === s))).slice(0, LATE_LIST).map(warmPic); } }
+  else if (p === "bolme") { if (s === "cedvel") wantSports(); else if (s && !SERVICE_ROUTES[s] && S.data && !S.partial) { loadArchive(s = SECTION_ALIAS[s] || s); warmList(s); } }
   else if (p) loadPages();
 }
+// Alt bölmə düyməsinə toxunan an (İdman → klub və ya idman növü, Bölgələr → region və rayon; 2026-11-29, sahib: «altbölmələrin ani açılması,
+// oradakı şəkillərin ani yüklənməsi»): siyahısı sectionView-dakı kimi qurulur (süzgəcin nəticəsi CLUB_HIT-də qalır — klikdəki çəkiliş onu
+// hazır tapır) və ilk kartların şəkilləri istənir. Düymə keçid deyil, ona görə preload onu görmürdü.
+// Bölmənin (c varsa alt bölmənin) ilk kartlarının şəkilləri: siyahı sectionView-dakı kimidir, hovuz və süzgəc yaddaşda qalır.
+function warmList(slug, c) {
+  let l = catPool(slug, S.data.articles.filter(a => a.category === slug));
+  if (c) l = clubList(slug, c, l);
+  S.warm = (slug === "idman" ? l : filtered(l)).slice(0, LATE_LIST).map(warmPic);
+}
+function preClub(t) {
+  const c = t?.dataset.club, slug = t && (t.closest(".nav-pop")?.dataset.slug || route().slug);
+  if (!c || !S.data || S.partial || !SUB_TABS[slug]) return;
+  warmList(slug, c);
+}
+document.addEventListener("pointerdown", e => preClub(e.target.closest?.("[data-club]")), { passive: true, capture: true });
 const hashOf = a => a?.getAttribute("href")?.replace(/^\/(bolme\/(?!(?:namaz|hava|mezenne)\/)[^/?#]+).*/, "#/$1"); // namaz, hava, mezenne ayrıca səhifədir, bölmə deyil: arxivi əvvəlcədən istənmir
 document.addEventListener("pointerdown", e => { const h = hashOf(e.target.closest?.("a[href]")); if (h?.[0] == "#") preload(h); }, { passive: true, capture: true });
 // Sahib 2026-11-14: «namazı açandan sonra bir də üstünə basmayınca bağlanmır». Kənara «click» telefonda çox vaxt gəlmir (iPhone adi mətnə

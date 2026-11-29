@@ -310,3 +310,33 @@ test("keçid: new «Son xəbərlər» cards are drawn only after their pictures 
   assert.ok(APP.includes("\nconst newsReady = loadNews().then(() => S.latestAt || loadLatest());"), "tam lentdən sonra yalnız hələ gəlməyibsə");
   assert.ok(/const warm = warmLatest\(\{ articles: fresh \}\);[\s\S]{0,700}?await warm;\s*requestRender\(\);/.test(APP.slice(APP.indexOf("async function loadLatest("))), "çəkiliş şəkillərdən sonra");
 });
+
+// Sahib 2026-11-29: «bölmələrin və altbölmələrin ani açılması, oradakı şəkillərin ani yüklənməsi». Alt bölmə düyməsi (İdman → klub və ya
+// idman növü, Bölgələr → region, rayon) keçid deyil, düymədir: toxunan an siyahısı qurulmur, şəkilləri klikdən sonra istənirdi.
+test("keçid: touching a sub-section button warms the pictures of its first cards with the list the page will show (owner 2026-11-29)", () => {
+  const made = [];
+  class Img { constructor() { made.push(this); } set src(u) { this.u = u; } decode() { return Promise.resolve(); } }
+  const ctx = app({ phone: true, extra: { Image: Img } });
+  const row = (i, category, title, extra = {}) => ({ id: category + i, title, summary: "", category, source: "Report", sourceUrl: "https://report.az/" + category + "/" + i, publishedAt: new Date(Date.now() - i * 6e4).toISOString(), imageUrl: "https://report.az/img/" + category + i + ".jpg", lang: "az", ...extra });
+  ctx.rows = [...Array.from({ length: 8 }, (_, i) => row(i, "idman", i % 2 ? "Qarabağ səfərdə qalib gəldi " + i : "Neftçi məşqçisi danışdı " + i)), row(20, "cemiyyet", "Gəncədə yeni məktəb açıldı"), row(21, "gundem", "Gəncədə yol təmir olunur"), row(22, "idman", "Gəncədə futbol turniri"), row(23, "gundem", "Bakıda sərgi")];
+  run(ctx, 'loadArchive = () => {}; S.lang = "az"; S.rawNews = rows; S.partial = false; publishNews();');
+  const btn = (club, slug, pop) => ({ dataset: { club }, closest: s => s === ".nav-pop" && pop ? { dataset: { slug } } : null });
+  // İdman səhifəsində klub düyməsi
+  run(ctx, 'location.hash = "#/bolme/idman"'); ctx.t = btn("Qarabağ", "idman"); run(ctx, "preClub(t)");
+  const shown = code => Array.from(run(ctx, code));
+  const want = shown('S.club = "Qarabağ"; S.shown = 48; [...(sectionView("idman") + [...LATE_HTML.values()].join("")).matchAll(/<img [^>]*src="([^"]+)"/g)].map(m => m[1].split("&amp;").join("&"))');
+  run(ctx, "S.club = null");
+  assert.ok(want.length >= 3 && made.length === want.length, "klubun bütün kartları: " + made.length + " / " + want.length);
+  assert.deepEqual(made.map(i => i.u), want, "səhifədəki kartlarla eyni şəkillər, eyni sıra");
+  assert.ok(run(ctx, 'Object.keys(CLUB_HIT).length') >= 8, "süzgəcin nəticəsi yaddaşdadır: klikdəki çəkiliş onu hazır tapır");
+  // Bölgələr: menyu pəncərəsindən (başqa səhifədə ikən) region düyməsi — idman xəbəri çıxılır
+  made.length = 0; run(ctx, 'location.hash = "#/"'); ctx.t = btn("Gəncə", "bolgeler", true); run(ctx, "preClub(t)");
+  assert.equal(made.length, 2, "Gəncə: cəmiyyət və gündəm xəbəri, idman yox");
+  assert.ok(made.every(i => /cemiyyet20|gundem21/.test(i.u)), made.map(i => i.u).join(" "));
+  // heç nə istənmir: ilk ekran dolmayıb, alt bölməsi olmayan səhifə, boş düymə
+  made.length = 0; run(ctx, "S.partial = true; preClub(t); S.partial = false");
+  ctx.t = btn("Gəncə", "gundem", true); run(ctx, "preClub(t)");
+  ctx.t = btn("", "idman", true); run(ctx, "preClub(t); preClub(null); preClub(undefined)");
+  assert.equal(made.length, 0);
+  assert.ok(APP.includes('document.addEventListener("pointerdown", e => preClub(e.target.closest?.("[data-club]")), { passive: true, capture: true });'), "barmaq düyməyə toxunan anda");
+});
