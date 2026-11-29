@@ -429,6 +429,36 @@ class WorkflowTest(unittest.TestCase):
         self.assertNotIn("?key=", src, "açar ünvana (loqa) düşmür")
 
 
+class AiHesablarTest(unittest.TestCase):
+    """Koordinator, 2026-11-29 (sahibin «yalnız real video» qaydası): süni intellekt kuratorları siyahıda qalır, amma videosu yalnız
+    Gemini seçib izah yazanda götürülür; Gemini-siz yolda ötürülür. Yoxlama: bu tip hesabların son 11 video postu qaydalı süzgəcdən
+    keçirdi (reklam, süni qısa film)."""
+
+    @staticmethod
+    def row(handle, ident="2124216277753287001", **kw):
+        return {"id": ident, "handle": handle, "post": f"https://x.com/{handle}/status/{ident}",
+                "video": f"https://video.twimg.com/amplify_video/{ident}/vid/avc1/720x1280/a.mp4", "poster": "https://pbs.twimg.com/a.jpg",
+                "w": 720, "h": 1280, "at": "2026-11-29T10:00:00+00:00", "src": ["Wait for it. It's hilarious 😂"], **kw}
+
+    def test_ai_curators_need_gemini_ordinary_accounts_do_not(self):
+        self.assertEqual(xy.xm.AI_HESABLAR, {"minchoi", "ai_for_success", "MattVidPro", "dr_cintas"})
+        for h in xy.xm.AI_HESABLAR:
+            self.assertIn(h, xy.xm.VIDEOLENT_HESABLAR, "siyahıda qalır")
+            self.assertTrue(xy.xm.ai_hesab(h) and xy.xm.ai_hesab(h.upper()))
+            self.assertRegex(xy.xm.reel_check(self.row(h)) or "", "süni intellekt", f"{h}: Gemini-siz (izahsız) keçmir")
+            self.assertIsNone(xy.xm.reel_check(self.row(h, c="Robot evdə qab yuyur")), f"{h}: Gemini seçib izah yazanda keçir")
+        self.assertIsNone(xy.xm.reel_check(self.row("FormulaDrift")), "adi hesab izahsız da keçir")
+        for h in ("pika_labs", "LumaLabsAI"):
+            self.assertNotIn(h, xy.xm.ADLAR, "video generatorunun vitrini (reklam, süni film) çıxarılıb")
+
+    def test_without_gemini_the_ai_curators_are_not_picked(self):
+        from unittest import mock
+        cands = [{"id": "1", "handle": "dr_cintas", "src": ["AI demo"], "_views": 900000},
+                 {"id": "2", "handle": "FormulaDrift", "src": ["Drift battle"], "_views": 5000}]
+        with mock.patch.dict(xy.os.environ, {"GEMINI_API_KEY": ""}):
+            self.assertEqual(xy.pick_reels(cands, 5), ["2"], "Gemini-siz: süni intellekt kuratoru seçilmir, adi hesab seçilir")
+
+
 if __name__ == "__main__":
     unittest.main()
 
