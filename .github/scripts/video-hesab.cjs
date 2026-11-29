@@ -3,6 +3,10 @@
 //
 // Çərçivə (koordinator, 2026-11-29):
 //   - fayl yalnız rəsmi yolla: Instagram Business Discovery media_url; faylı bağlı olan götürülmür, pəncərədən fayl çıxarılmır;
+//   - Telegram (koordinator, 2026-11-29: Instagram-da faylı bağlı olan extremestars_pro üçün ikinci yol): hesabın ictimai kanalının
+//     t.me/s/<kanal> səhifəsi (video-kanal.cjs tgKanal, açarsız); yalnız birbaşa mp4 verən post (telesco.pe və s., VK.TG_FAYL) — «Media is
+//     too big» postu fayl vermir və ötürülür, qoruma aşılmır; başqa kanaldan yönləndirilmiş post götürülmür (müəllifin özü deyil);
+//     kanalın istifadəçi adı siyahıdakı ilə eyni olmalıdır. Bütün süzgəclər, Gemini şərhi, dil qapısı və qan qapısı eynidir;
 //   - müəllifin adı ekranda («Görüntü: @hesab (Instagram)») və paylaşım mətnindədir;
 //   - 15 istiqamətdən biri (video-dil.cjs istiqamet, azərbaycanca şərhə görə); film, serial, klip kadrı yox (lent.yayim); heyvan/təbiət/
 //     kosmos yox (x.cixar); xarici mənbə qaydası (topics.cjs xariciPozur — qırmızı xətt 2: Azərbaycan və rəhbərliyi mövzusu yox) və
@@ -44,7 +48,8 @@ function due(state, now, o = options()) {
   return "";
 }
 
-// Siyahı: { hesablar: [{ hesab, ad?, dil?, aktiv? }] } — aktiv: false olan və adı müxalifət siyahısında olan götürülmür.
+// Siyahı: { hesablar: [{ hesab, ad?, dil?, aktiv?, platforma?, kanal? }] } — aktiv: false olan və adı müxalifət siyahısında olan götürülmür.
+// platforma: "instagram" (standart, Business Discovery) və ya "telegram" (kanal: t.me/<kanal>).
 function hesablar(file = FAYL) {
   const j = JSON.parse(fs.readFileSync(file, "utf8"));
   const out = [], atilan = [];
@@ -52,13 +57,20 @@ function hesablar(file = FAYL) {
     const h = String(m?.hesab || "").replace(/^@/, "").trim();
     if (!/^[a-z0-9._]{2,30}$/i.test(h)) { atilan.push(`${h || "?"}: ad düzgün deyil`); continue; }
     if (m.aktiv === false) continue;
-    const mx = VK.muxalifet([h, m.ad || ""]);
+    const platforma = m.platforma === "telegram" ? "telegram" : "instagram", kanal = String(m.kanal || "").replace(/^@/, "").trim();
+    if (platforma === "telegram" && !/^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(kanal)) { atilan.push(`${h}: Telegram kanalının adı düzgün deyil`); continue; }
+    const mx = VK.muxalifet([h, m.ad || "", kanal]);
     if (mx) { atilan.push(`${h}: müxalifət (${mx})`); continue; }
-    out.push({ hesab: h, ad: clean(m.ad) || `@${h}`, dil: m.dil || "" });
+    out.push({ hesab: h, ad: clean(m.ad) || `@${h}`, dil: m.dil || "", ...(platforma === "telegram" ? { platforma, kanal } : {}) });
   }
   return { list: out, atilan };
 }
 
+// Telegram postu (VK.tgPostlar) → namizəd (Instagram-ınkı ilə eyni sahələr). Video yalnız birbaşa fayl (VK.TG_FAYL) olanda.
+function tgNamized(p, m) {
+  return { id: idOf(`hs:tg:${String(p.post).toLowerCase()}`), m, link: p.link, video: VK.TG_FAYL.test(p.video || "") ? p.video : "", at: p.at || 0,
+    baxis: Number(p.baxis) || 0, dur: Number(p.dur) || 0, fwd: p.fwd || null, esli: String(p.text || ""), metn: VK.metnTemiz(p.text) };
+}
 function namized(x, m) {
   const text = String(x?.caption || "");
   return { id: idOf(`hs:${x?.id}`), m, link: /^https:\/\/(www\.)?instagram\.com\//.test(x?.permalink || "") ? x.permalink : `https://www.instagram.com/${m.hesab}/`,
@@ -69,6 +81,8 @@ function namized(x, m) {
 function suz(c, { now, o, state, policy, D = dil() }) {
   if (!c.video) return { bos: "fayl bağlıdır" };
   if (state?.hv?.[c.id] || state?.v?.[c.id] || state?.skip?.[c.id]) return { bos: "işlənib" };
+  if (c.fwd) return { bos: "başqa kanaldan yönləndirilib (müəllifin özünün deyil)" };
+  if (c.dur && (c.dur < MIN_S || c.dur > MAX_S)) return { yox: `video ${c.dur} s (${MIN_S}–${MAX_S} s olmalıdır)` };
   if (!c.at || now - c.at > o.maxAgeH * 3600e3) return { bos: "köhnədir" };
   if (c.metn.length < METN_MIN) return { yox: `mətn qısadır (${c.metn.length} simvol) — şərhə fakt yoxdur` };
   if (M.yayim({ title: c.metn }, D)) return { yox: "film, serial, klip kadrı ola bilər" };
@@ -81,11 +95,30 @@ function suz(c, { now, o, state, policy, D = dil() }) {
 const bal = (c, now) => c.baxis / Math.max(1, (now - c.at) / 3600e3) ** 0.5;   // köhnə, çox baxılan video da yarışır (yaradıcı hesablar seyrək yazır)
 
 async function namizedler({ list, state, now, o, env, fetch: f, policy, log, deps = {} }) {
-  if (!env.FB_PAGE_TOKEN) { log("hesab videosu: FB_PAGE_TOKEN yoxdur, ötürülür"); return []; }
-  const ig = await (deps.igHesab || VK.igHesab)(env, f);
-  if (!ig) { log("hesab videosu: bizim Instagram hesabının nömrəsi tapılmadı"); return []; }
   const sec = Math.floor(now / 1000), out = [];
-  for (const m of VK.novbe(list, state, "hs").slice(0, OXU_SAY)) {
+  const al = c => {
+    const s = suz(c, { now, o, state, policy });
+    if (s.bos) return;
+    if (s.yox) { (state.skip ||= {})[c.id] = sec; return; }
+    out.push({ ...c, bal: bal(c, now) });
+  };
+  // Telegram hesabları (açarsız, ictimai səhifə).
+  for (const m of VK.novbe(list.filter(x => x.platforma === "telegram"), state, "hs").slice(0, OXU_SAY)) {
+    const html = await (deps.oxu || VK.oxu)(`https://t.me/s/${m.kanal}`, f);
+    (state.km ||= {})[`hs:${m.hesab}`] = sec;
+    if (!html) { log(`hesab videosu: t.me/s/${m.kanal} oxunmadı`); continue; }
+    const info = VK.tgKanal(html);
+    if (String(info.kanal || "").toLowerCase() !== m.kanal.toLowerCase()) { log(`hesab videosu: t.me/${m.kanal} — kanalın adı fərqlidir («${info.kanal || "?"}»), götürülmür`); continue; }
+    const vid = info.postlar.filter(p => p.video || p.dur);
+    log(`hesab videosu: t.me/${m.kanal} (Telegram) — ${vid.length} video, ${vid.filter(p => VK.TG_FAYL.test(p.video || "")).length}-i faylla`);
+    for (const p of vid) al(tgNamized(p, m));
+  }
+  const igList = list.filter(x => x.platforma !== "telegram");
+  if (!igList.length) return out.sort((a, b) => b.bal - a.bal);
+  if (!env.FB_PAGE_TOKEN) { log("hesab videosu: FB_PAGE_TOKEN yoxdur, Instagram ötürülür"); return out.sort((a, b) => b.bal - a.bal); }
+  const ig = await (deps.igHesab || VK.igHesab)(env, f);
+  if (!ig) { log("hesab videosu: bizim Instagram hesabının nömrəsi tapılmadı"); return out.sort((a, b) => b.bal - a.bal); }
+  for (const m of VK.novbe(igList, state, "hs").slice(0, OXU_SAY)) {
     const r = await (deps.igMedia || VK.igMedia)(m.hesab, { ig, env, fetch: f });
     (state.km ||= {})[`hs:${m.hesab}`] = sec;
     if (r.error) { log(`hesab videosu: @${m.hesab} oxunmadı — ${r.error}`); if (r.limit) break; continue; }
@@ -101,7 +134,7 @@ async function namizedler({ list, state, now, o, env, fetch: f, policy, log, dep
   return out.sort((a, b) => b.bal - a.bal);
 }
 
-const PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Qısa şaquli video (Reels) Instagram-da @{hesab} müəllifinin paylaşımıdır. Aşağıda
+const PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Qısa şaquli video (Reels) {platforma}-da @{hesab} müəllifinin paylaşımıdır. Aşağıda
 paylaşımın öz mətni var (müəllifin dilində). Video üçün azərbaycanca başlıq və diktor mətni yaz.
 
 Qaydalar:
@@ -118,10 +151,11 @@ ${VQ.GOSTERIS}
 
 Yalnız JSON qaytar: {"uygun": true, "basliq": "...", "qisa": "...", "text": "...", "etiket": ["...", "...", "..."]}
 
-Paylaşım (@{hesab}, Instagram): {metn}`;
+Paylaşım (@{hesab}, {platforma}): {metn}`;
+const platformaAdi = m => (m?.platforma === "telegram" ? "Telegram" : "Instagram");
 function promptOf(c, D = dil()) {
   const s = D.ssenari, yad = s.yad_herf_adi ? `${s.yad_herf_adi[0].toLocaleUpperCase(D.locale)}${s.yad_herf_adi.slice(1)}, ` : "";
-  return PROMPT.replace("{dilqayda}", () => VS.dilGosteris(D)).replace(/\{hesab\}/g, () => c.m.hesab).replace("{dil}", s.dil).replace("{yad}", yad).replace("{nisbi}", s.nisbi_gun_misal)
+  return PROMPT.replace("{dilqayda}", () => VS.dilGosteris(D)).replace(/\{hesab\}/g, () => c.m.hesab).replace(/\{platforma\}/g, () => platformaAdi(c.m)).replace("{dil}", s.dil).replace("{yad}", yad).replace("{nisbi}", s.nisbi_gun_misal)
     .replace("{etiket_dili}", s.etiket_dili).replace("{metn}", () => c.metn.slice(0, 1500));
 }
 async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, policy, log = console.log, D = dil() } = {}) {
@@ -165,11 +199,13 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     const s = await (deps.metnYaz || metnYaz)(c, { env, fetch: f, policy, log });
     if (s.gec) { log(`hesab videosu: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
     if (s.yox) { (state.skip ||= {})[c.id] = t; log(`hesab videosu: ötürülür (${s.yox}) — ${c.link}`); continue; }
-    const err = await (deps.indir || M.indir)(c.video, path.join(dir, M.FAYL), f, "https://www.instagram.com/").catch(e => String(e?.message || e).slice(0, 120));
+    const tg = c.m.platforma === "telegram";
+    const err = await (deps.indir || M.indir)(c.video, path.join(dir, M.FAYL), f, tg ? "https://t.me/" : "https://www.instagram.com/").catch(e => String(e?.message || e).slice(0, 120));
     if (err) { (state.skip ||= {})[c.id] = t; log(`hesab videosu: fayl alınmadı (${err}) — ${c.link}`); continue; }
-    const kredit = `@${c.m.hesab} (Instagram)`, ist = istiqamet(`${s.title} ${s.text}`);
+    // Kredit: kadrda və mətndə yoxdur (sahib, 2026-11-29: «heç harda saxlama», VIDEO_MENBE=1 qaytarır); video.json və jurnal üçün qalır.
+    const kredit = tg ? `t.me/${c.m.kanal} (Telegram)` : `@${c.m.hesab} (Instagram)`, ist = istiqamet(`${s.title} ${s.text}`);
     const x = { id: c.id, tur: "hesab", kind: "hesab", title: s.title, summary: "", text: s.text, category: "", source: kredit, sourceUrl: c.link,
-      publishedAt: new Date(c.at).toISOString(), alts: [], esli: { metn: c.metn.slice(0, 600), hesab: c.m.hesab }, ssenari: "gemini", baxis: c.baxis,
+      publishedAt: new Date(c.at).toISOString(), alts: [], esli: { metn: c.metn.slice(0, 600), hesab: c.m.hesab, ...(tg ? { platforma: "telegram", kanal: c.m.kanal } : {}) }, ssenari: "gemini", baxis: c.baxis,
       ...(ist ? { istiqamet: ist.ad } : {}), ...(s.etiket ? { hashtags: s.etiket } : {}), ...(s.qisa ? { qisa: s.qisa } : {}), muellif: `@${c.m.hesab}`, klip_boyu: KLIP_BOYU,
       menbeVideo: { file: M.FAYL, url: c.video, sehife: c.link, kredit } };
     // Qan qadağası (sahib, 2026-11-27): başqa müəllifin videosunda yoxlama bağlı qapıdır — yoxlanmasa (açar, Gemini, ffmpeg) video getmir.
@@ -179,10 +215,10 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
       if (!k.dayan) { log(`hesab videosu: kadrlar yoxlanmadı (${k.kecdi}) — bu dövrədə hesab videosu yoxdur`); return null; }
       (state.skip ||= {})[c.id] = t; log(`hesab videosu: ötürülür (kadr: ${k.dayan}) — ${c.link}`); continue;
     }
-    log(`hesab videosu: @${c.m.hesab} — ${c.baxis} baxış${ist ? `, istiqamət ${ist.ad}` : ""} → ${s.title}`);
+    log(`hesab videosu: @${c.m.hesab}${tg ? ` (Telegram t.me/${c.m.kanal})` : ""} — ${c.baxis} baxış${ist ? `, istiqamət ${ist.ad}` : ""} → ${s.title}`);
     return x;
   }
   return null;
 }
 
-module.exports = { FAYL, SEBEKE, options, sebekeSondu, due, hesablar, namized, suz, bal, namizedler, promptOf, metnYaz, hazirla, METN_MIN, KLIP_BOYU };
+module.exports = { FAYL, SEBEKE, options, sebekeSondu, due, hesablar, namized, tgNamized, platformaAdi, suz, bal, namizedler, promptOf, metnYaz, hazirla, METN_MIN, KLIP_BOYU };

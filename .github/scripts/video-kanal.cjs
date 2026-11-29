@@ -469,6 +469,6 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
   return { ok: true };
 }
 
-module.exports = { FAYL, AD, ACAR, TG_SAY, IG_SINAQ, CEHD, METN_MIN, HED, qayda, norm, kokler, muxalifet, muxalifetMetn, kecerli, menbeler, TG_FAYL, sayi, muddet,
+module.exports = { oxu, FAYL, AD, ACAR, TG_SAY, IG_SINAQ, CEHD, METN_MIN, HED, qayda, norm, kokler, muxalifet, muxalifetMetn, kecerli, menbeler, TG_FAYL, sayi, muddet,
   tgMetn, tgPostlar, tgKanal, bizimdir, igHesab, igMedia, gizle, metnTemiz, muellifOf, kredit, options, dueBir, sira, due, novbe, suz, bal, tgNamized, igNamized,
   namizedler, PROMPT, promptOf, metnYaz, xeberTap, hazirla, tgEmbed, KADR_PROMPT, kadrPromptOf, kadrYoxla };
