@@ -181,3 +181,49 @@ test("oyunlar audit 2026-11-29: the league file is shared both ways — what the
   assert.ok(src.includes('`[data-oy="${watch.id}"],.tm-games`'), "komanda səhifəsində (data-oy yoxdur) canlı sayğac dayanmır");
   assert.ok(read("assets/komanda.js").includes("let f = files.get(path) || S.oyun?.peek?.(path);"), "komanda.js paylaşılan faylı soruşur");
 });
+
+// Audit 2026-11-29: «Bütün oyunlar» pəncərəsində oyuna basanda keçid pəncərənin tarixçə addımının ÜSTÜNƏ yazılırdı — sonra «geri» bir dəfə
+// boşa gedirdi (eyni ünvan, pəncərəsiz). İndi əvvəl pəncərənin addımı geri alınır, sonra keçid edilir.
+test("oyunlar audit 2026-11-29: a game picked inside the «all games» sheet leaves no dead Back step; ✕ and the Back button close it as before", async () => {
+  const m = await import(pathToFileURL(path.join(root, "assets/oyunlar.js")).href + "?sheet=1");
+  const saved = {}; for (const k of ["document", "history", "location", "addEventListener"]) saved[k] = Object.getOwnPropertyDescriptor(globalThis, k);
+  const open = () => {
+    const win = [], stack = [{ url: "#/komanda/premyer-liqa/qarabag", state: null }]; let at = 0, dlg;
+    const fire = type => win.filter(l => l.type === type && !l.off).slice().forEach(l => { if (l.once) l.off = true; l.fn(); });
+    const location = { get href() { return stack[at].url; }, get hash() { return stack[at].url; }, set hash(v) { stack.length = at + 1; stack.push({ url: v, state: null }); at++; fire("hashchange"); } };
+    const history = { get state() { return stack[at].state; }, pushState(state, _, url) { stack.length = at + 1; stack.push({ url, state }); at++; }, back() { if (at > 0) { const was = stack[at].url; at--; fire("popstate"); if (stack[at].url !== was) fire("hashchange"); } } };
+    const document = { body: { append() {} }, createElement: tag => { assert.equal(tag, "dialog"); const on = {}; return dlg = { on, open: false, addEventListener: (t, f) => { on[t] = f; }, showModal() { this.open = true; }, close() { if (this.open) { this.open = false; on.close(); } }, remove() { this.removed = true; } }; } };
+    const addEventListener = (type, fn, o = {}) => { const l = { type, fn, once: !!o.once }; win.push(l); o.signal?.addEventListener("abort", () => { l.off = true; }); };
+    for (const [k, v] of Object.entries({ document, history, location, addEventListener })) Object.defineProperty(globalThis, k, { value: v, configurable: true, writable: true });
+    m.sheet({ title: "Qarabağ: bütün oyunlar", html: "<a class=\"tm-game\" href=\"#/komanda/premyer-liqa/sabah\">oyun</a>" }, s => String(s));
+    return { stack, get at() { return at; }, get dlg() { return dlg; }, history, live: () => win.filter(l => !l.off).length };
+  };
+  const urls = h => h.stack.map(e => e.url + (e.state ? "*" : ""));
+  try {
+    let h = open();
+    assert.ok(h.dlg.open && h.dlg.innerHTML.includes("Qarabağ: bütün oyunlar") && h.dlg.className === "tm-sheet");
+    assert.deepEqual(urls(h), ["#/komanda/premyer-liqa/qarabag", "#/komanda/premyer-liqa/qarabag*"], "pəncərə tarixçəyə bir addım qoyur");
+    // pəncərədəki oyuna basılır
+    let stopped = false;
+    h.dlg.on.click({ target: { closest: s => s === "a[href^='#']" ? { getAttribute: () => "#/komanda/premyer-liqa/sabah" } : null }, preventDefault() { stopped = true; } });
+    assert.ok(stopped && !h.dlg.open && h.dlg.removed);
+    assert.deepEqual(urls(h), ["#/komanda/premyer-liqa/qarabag", "#/komanda/premyer-liqa/sabah"], "pəncərənin addımı qalmır: komanda → digər komanda");
+    assert.equal(h.at, 1);
+    h.history.back();
+    assert.equal(h.stack[h.at].url, "#/komanda/premyer-liqa/qarabag", "bir «geri» əvvəlki komandaya qaytarır (boşa getmir)");
+    assert.equal(h.live(), 0, "dinləyicilər sökülüb");
+    // ✕ düyməsi
+    h = open();
+    h.dlg.on.click({ target: { closest: s => s === "[data-tm-close]" ? {} : null }, preventDefault() {} });
+    assert.ok(!h.dlg.open); assert.equal(h.at, 0, "✕: pəncərənin addımı geri alınır, ünvan dəyişmir"); assert.equal(h.live(), 0);
+    // telefonun «geri» düyməsi
+    h = open();
+    h.history.back();
+    assert.ok(!h.dlg.open && h.dlg.removed); assert.equal(h.at, 0, "«geri»: pəncərə bağlanır, ikinci addım atılmır"); assert.equal(h.live(), 0);
+    // boş pəncərə açılmır
+    assert.equal(m.sheet(null, String), undefined);
+  } finally { for (const [k, d] of Object.entries(saved)) { if (d) Object.defineProperty(globalThis, k, d); else delete globalThis[k]; } }
+  const km = read("assets/komanda.js");
+  assert.ok(km.includes('if (e.target.closest?.("[data-tm-sheet]")) { const O = oyun(); O ? O.sheet(S.teamSheet, esc) : S.oyunP?.then(() => S.oyun?.sheet(S.teamSheet, esc)); }'), "komanda.js pəncərəni oyunlar.js-dən açır (modul hələ gəlməyibsə gələndə)");
+  assert.ok(!km.includes("function openSheet"), "köhnə nüsxə qalmayıb");
+});
