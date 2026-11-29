@@ -380,6 +380,11 @@ Sahib: «Material çatmır — bu sözə gülməyim tutur. təkcə mən 10-larla
 - **Müddət:** 8–180 s (ffprobe; 8 saniyədən qısa klip təkrarlanmır — montaj qaydası).
 - **Danışıq yoxdur və izah qısadır** → video əvvəlki kimi götürülmür («kadr təsviri şərh sayılmır», 27.11). Yazı alınmayıbsa (Whisper qurulmadı) namizəd itmir, növbəti dövrəyə qalır.
 
+**Klipi dalbadal rədd olunan hesab** (önizləmə, iş 46295070697). stellan.lab-ın üç animasiyası dalbadal seçildi və üçü də yad örtükdən rədd olundu: rus yazısı altyazı deyil, kadrın özündədir («1 СЕКУНДА 0,8 с», «мотор отдельно от колёс»), təmizlənmir. Pəncərə boş qaldı. İndi:
+- seçimdən sonrakı rədd (yad örtük, son qapı) hesab üzrə sayılır (`state.ho`); rədd alan hesab sırada arxaya keçir, 3 rəddən sonra 24 saat oxunmur; videosu paylaşılanda say sıfırlanır;
+- eyni dövrədə seçim təkrarlananda hesablar bir də oxunmur — hovuz yaddaşdandır (Graph API büdcəsi), növbə o biri hesabdadır;
+- bir çağırışın vaxt büdcəsi 210 s (`HESAB_VAXT_S`): hər namizəd fayl + yazı + Gemini deməkdir, iş 25 dəqiqə ilə məhduddur. X-də bir dövrədə ən çox 3 namizədin danışığı yazılır; qalanı «yanmır», növbəti dövrəyə qalır.
+
 **Graph API büdcəsi.** Paylaşım və Business Discovery eyni açarla gedir. Ölçü: 50 medialıq bir sorğu saatlıq vaxt büdcəsinin (`x-app-usage` `total_time`) ~1,6%-ni yeyir; 40 sorğu → 66%. 100%-də (#4) paylaşım dayanar və tezliyin sığortası (`GERI_KOD`) işə düşər. Ona görə: dövrədə 2 hesab, səhifədə 25 media; istifadə 60%-ə çatanda həmin dövrədə daha oxunmur və 20 dəqiqə Instagram hesabları oxunmur (`state.hu`; jurnalda «Graph API istifadəsi … — paylaşım qorunur»).
 
 **X** (`video-dunya.cjs`). Ölçü: hovuza saatda ~20 video gəlir, statik süzgəcdən ~3,8/saat keçir, rədlərin 101/111-i «şərhə yetən fakt yoxdur / mətn qısadır»; 30 namizədin 11-ində danışıq var. Paylaşımın mətni yetməyəndə fayl endirilir, danışıq yazılır və Gemini əlavə cümlələri mətn + yazıdan qurur; hədlər eynidir. Danışıq da yoxdursa video götürülmür. FxTwitter cavab verməsə bir də soruşulur, sonra `api.vxtwitter.com`. Pəncərə boş qalırsa və saat hədəfdən geridədirsə, X arasını (60 dəq) gözləmədən bir də yoxlanır; gündəlik hədd (12) qalır.
