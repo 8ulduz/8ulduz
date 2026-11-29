@@ -1,45 +1,35 @@
 name: Meta açarı və görünmə
-# Facebook/Instagram açarının sağlamlığı (etibarlılıq, müddət, icazələr, səhifədə hüquq) və paylaşımların görünməsi
-# (son Reels-in baxışı). Yalnız oxuyur, heç nə paylaşmır, main-ə və sayta yazmır. Qaydalar: .github/scripts/meta-yoxla.cjs,
-# qurulum: docs/sosial-video.md «Meta açarı: yoxlama və yeniləmə». Problem olsa iş qırmızı olur, səbəb işin xülasəsindədir.
-
+# BUDAQ claude/ig-kesf-2: birdəfəlik rəqib təhlili (yalnız oxuyur, heç nə paylaşmır). main-ə birləşmir.
 on:
   workflow_dispatch:
-  schedule:
-    # Hər bazar ertəsi 09:23 (Bakı): açarın müddəti və ya icazəsi gözlənilmədən bitməsin.
-    - cron: "23 5 * * 1"
-  pull_request:
-    paths:
-      - .github/scripts/meta-yoxla.cjs
-      - .github/workflows/meta-yoxla.yml
-      - tests/meta-yoxla.test.cjs
-
 permissions:
   contents: read
-
-concurrency:
-  group: meta-yoxla-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  yoxla:
+  kesf:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 1
-          sparse-checkout: |
-            .github/scripts/meta-yoxla.cjs
-            tests/meta-yoxla.test.cjs
-          sparse-checkout-cone-mode: false
-      - name: Test
-        run: node --test tests/meta-yoxla.test.cjs
-      - name: Açar və görünmə
+          persist-credentials: false
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Kəşf
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
-          META_ROLE_MAX: ${{ vars.META_ROLE_MAX }}
-        run: node .github/scripts/meta-yoxla.cjs
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          KESF_HESAB: baku.ws_official,baku.ws,qafqazinfo_az,qafqazinfo,oxuaz,crossmedia_azerbaijan,protokolaz,247press.media,ars_service_sakh,extremestars_pro,the_gelik,misteralexandross,lebedkoss,stellan.lab,sherlock.znaet,ai_grnero
+          KESF_TOP: "20"
+          KESF_NUMUNE: "5"
+          KESF_SEHIFE: "3"
+        run: node .github/scripts/ig-kesf.cjs
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        if: always()
+        with:
+          name: kesf
+          path: kesf/
+          retention-days: 7
