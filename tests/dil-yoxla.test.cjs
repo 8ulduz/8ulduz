@@ -220,7 +220,8 @@ test("dil qapısı: every text path asks it, and a refused text goes back to Gem
   assert.equal(DY.metnYoxla({ basliq: xA.title, metn: xIzah, menbe: xEsli + " " + xIzah }).subheli.length, 0, "izah mənbə sayılanda səhv görünmür");
   const xq = VS.dilQapi(xA.title, xIzah, xEsli);
   assert.deepEqual([xq.kecir, xq.duzelt, xq.subheli.map(x => x.soz)], [true, true, ["Melburnaqı"]]);
-  assert.match(read(".github/scripts/video-dunya.cjs"), /VS\.dilDovresi\(a\.title, `\$\{izah\} \$\{elave\}`, esli,/);
+  // dilMenbe: paylaşımın öz mətni (esli) + videodakı danışığın yazısı (2026-11-29, video-yazi.cjs) — izah (bizim yazımız) mənbə sayılmır.
+  assert.match(read(".github/scripts/video-dunya.cjs"), /const dilMenbe = \[esli, yazi\]\.filter\(Boolean\)\.join\(" "\);\s+const d = await VS\.dilDovresi\(a\.title, `\$\{izah\} \$\{elave\}`, dilMenbe,/);
   // 7) Söndürmə yalnız dəyişənlə: VIDEO_DIL_QAPI=0.
   assert.equal(VS.dilQapi(a.title, pis, S, { VIDEO_DIL_QAPI: "0" }), null);
   assert.equal(VS.dilQapi(a.title, pis, S, {}).kecir, false);

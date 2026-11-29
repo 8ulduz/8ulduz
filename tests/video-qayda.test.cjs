@@ -121,7 +121,8 @@ test("media qaydası: VS.checkText runs it on the title plus the voice text (sit
   assert.match(vs, /const src = `\$\{source\}\\n\$\{clean\(a\.title\)\}`;/);
   assert.match(vs, /dilDovresi\(clean\(a\.title\), text, src, \(b, t\) => checkText\(t, src, a, policy\)/);
   const vd = read(".github/scripts/video-dunya.cjs"), vk = read(".github/scripts/video-kanal.cjs");
-  assert.ok(/VS\.checkText\(text, c\.source, azOf\(title, text\), policy\)/.test(vd) && /VS\.checkText\(t, `\$\{esli\} \$\{izah\}`, \{ \.\.\.a, title: b \}, policy, \{ \.\.\.X_HED, dilMenbe: esli \}\)/.test(vd));
+  // menbe: paylaşımın mətni + izah + danışığın yazısı; dilMenbe: paylaşımın mətni + danışığın yazısı (2026-11-29).
+  assert.ok(/VS\.checkText\(text, c\.source, azOf\(title, text\), policy\)/.test(vd) && /VS\.checkText\(t, menbe, \{ \.\.\.a, title: b \}, policy, \{ \.\.\.X_HED, dilMenbe \}\)/.test(vd));
   assert.match(vk, /VS\.checkText\(text, `\$\{c\.metn\}\\n\$\{c\.esli\}`, aOf\(title, text\), policy, HED\)/);
   for (const [ad, src] of [["video-dunya.cjs", vd], ["video-kanal.cjs", vk], ["video-hesab.cjs", read(".github/scripts/video-hesab.cjs")]])
     assert.ok((src.match(/await VS\.dilDovresi\(/g) || []).length >= 1, ad + ": mətn dil dövrəsindən keçmir");

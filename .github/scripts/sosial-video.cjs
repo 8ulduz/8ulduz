@@ -97,7 +97,12 @@ function readState(file, now) {
   let s = {};
   try { s = JSON.parse(fs.readFileSync(file, "utf8")) || {}; } catch {}
   const sec = now / 1000, keep = o => Object.fromEntries(Object.entries(o && typeof o === "object" ? o : {}).filter(([, t]) => sec - t < KEEP_S));
-  return { v: keep(s.v), skip: keep(s.skip), t: keep(s.t), facebook: keep(s.facebook), instagram: keep(s.instagram), klip: keep(s.klip), hava: keep(s.hava), m: keep(s.m), dv: keep(s.dv), dm: keep(s.dm), xv: keep(s.xv), xm: keep(s.xm), tv: keep(s.tv), iv: keep(s.iv), km: keep(s.km), q: keep(s.q), qy: keep(s.qy), hv: keep(s.hv),
+  const uzun = (o, gun) => Object.fromEntries(Object.entries(o && typeof o === "object" ? o : {}).filter(([, t]) => sec - t < gun * 86400));
+  return { v: keep(s.v), skip: keep(s.skip), t: keep(s.t), facebook: keep(s.facebook), instagram: keep(s.instagram), klip: keep(s.klip), hava: keep(s.hava), m: keep(s.m), dv: keep(s.dv), dm: keep(s.dm), xv: keep(s.xv), xm: keep(s.xm), tv: keep(s.tv), iv: keep(s.iv), km: keep(s.km), q: keep(s.q), qy: keep(s.qy),
+    // Hesab videosu (video-hesab.cjs): arxivdən də götürür — gedən video 400 gün (hv), rədd olunan 60 gün (hx) yadda qalır; hc: hesabın
+    // arxiv kursoru, hs: hesab → son videosunun vaxtı (eyni hesab dalbadal getmir), hu: Graph API istifadəsinin son ölçüsü,
+    // ho: hesab → { n, t } — klipi dalbadal yad örtükdən rədd olunan hesab (VHS.ortukReddi; paylaşılanda sıfırlanır).
+    hv: uzun(s.hv, 400), hx: uzun(s.hx, 60), hs: keep(s.hs), ho: s.ho && typeof s.ho === "object" && !Array.isArray(s.ho) ? Object.fromEntries(Object.entries(s.ho).filter(([, o]) => o && sec - Number(o.t) < KEEP_S)) : {}, hc: s.hc && typeof s.hc === "object" && !Array.isArray(s.hc) ? s.hc : {}, ...(s.hu && typeof s.hu === "object" ? { hu: s.hu } : {}),
     sx: Object.fromEntries(Object.entries(s.sx && typeof s.sx === "object" ? s.sx : {}).filter(([, o]) => o && sec - Number(o.t) < 21 * 86400)),
     qv: Object.fromEntries(Object.entries(s.qv && typeof s.qv === "object" ? s.qv : {}).filter(([, o]) => o && sec - Number(o.t) < KEEP_S)),
     // fq: bütün qolları yığılmayan futbol nəticələri (videosuz qalan matçlar, gündəlik hesabat).
@@ -808,8 +813,10 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     if (!redd) return x;
     log(`video: klip götürülmür (${redd}) — ${x.title}; növbəti namizəd`);
     const skip = { ...(args.state.skip || {}) };   // bu cəhddə ötürülən namizədlər yadda qalsın (bir də yoxlanmasın)
+    const hx = { ...(args.state.hx || {}) };       // hesab videosunun rədləri (video-hesab.cjs, 60 gün): geri qaytarmada itməsin
     for (const k of Object.keys(args.state)) delete args.state[k];
-    Object.assign(args.state, snap, { skip: { ...(snap.skip || {}), ...skip, [x.id]: Math.floor(args.now / 1000) } });
+    Object.assign(args.state, snap, { skip: { ...(snap.skip || {}), ...skip, [x.id]: Math.floor(args.now / 1000) }, hx: { ...(snap.hx || {}), ...hx } });
+    if (x.tur === "hesab") VHS.ortukReddi(args.state, x, args.now);
     for (const f of ["xeber.json", x.menbeVideo.file]) fs.rmSync(path.join(args.dir, f), { force: true });
     output("hazir", "0");
   }
@@ -910,10 +917,21 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
     if (r.x || r.dur) return r.x || null;
   }
   // Hesab videosu (video-hesab.cjs; sahib, 2026-11-29: «istənilən hesabdan götürək»): öz xəbər videolarımızdan sonra — pəncərədə uyğun
-  // xəbər yoxdursa; gündə HESAB_GUNDE (6), ara HESAB_ARA_MIN (120). VIDEO_TUR=hesab — dərhal. Söndürmək: HESAB_VIDEO=0.
+  // xəbər yoxdursa; gündə HESAB_GUNDE (32), ara HESAB_ARA_MIN (30) — Instagram-da bu saat hədəfdən (3) az video gedibsə ara gözlənmir:
+  // boş pəncərəni doldurur (video-hesab.cjs due, saatdaSay). VIDEO_TUR=hesab — dərhal. Söndürmək: HESAB_VIDEO=0.
   if (!only && ["", "avtomatik", "hesab"].includes(tur)) {
     const x = await hesabSec({ now, state, env, fetch: f, policy: xarici, tur, dir, log, post, hazirla: hesab });
     if (x || tur === "hesab") return x;
+  }
+  // Pəncərə yenə boşdur və saat hədəfdən geridədir (koordinator, 2026-11-29: «X arasını hədəfə uyğun açın»): X videosu yuxarıda yalnız
+  // arasına görə ötürülmüşdüsə (gündəlik hədd dolmayıb), indi arasını gözləmədən bir də yoxlanır.
+  if (!only && ["", "avtomatik"].includes(tur) && xVar) {
+    const xo = VD.xOptions(env), ho = VHS.options(env);
+    if (ho.hedef > 0 && VHS.saatdaSay(state, now) < ho.hedef && VD.xDue(state, now, xo) && !VD.xDue(state, now, { ...xo, gapMin: 0 })) {
+      log(`video: pəncərə boşdur, bu saatda hədəfdən (${ho.hedef}) az video gedib — X videosu arasını gözləmədən yoxlanır`);
+      const x = await xSec({ now, state, env, fetch: f, policy: xarici, dir, log, post, hazirla: xvideo });
+      if (x) return x;
+    }
   }
   log(only ? `video: ${only} lentdə yoxdur və ya izahı tapılmadı` : "video: uyğun xəbər yoxdur");
   // Uyğun xəbər yoxdur: pəncərə boş qalmasın — maraqlı video (öz fasiləsi gözlənmir, gündəlik həddə qədər).
@@ -1082,7 +1100,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   if (x.tur === "hava") { const d = /^\d{4}-\d{2}-\d{2}$/.test(String(x.gun || "")) ? x.gun : bakuClock(now).day; (state.hava ||= {})[d] = state.hava[d] || t; return res; }
   // Maraqlı video: gündəlik həddə və fasiləyə sayılır (seçimdə yazılıb), xəbər mövzularının siyahısına düşmür.
   if (x.tur === "x") { state.v[x.id] = state.v[x.id] || t; (state.xv ||= {})[x.id] = state.xv[x.id] || t; if (x.movzu) (state.xm ||= {})[x.movzu] = state.xm[x.movzu] || t; return res; }
-  if (x.tur === "hesab") { state.v[x.id] = state.v[x.id] || t; (state.hv ||= {})[x.id] = state.hv[x.id] || t; return res; }
+  if (x.tur === "hesab") { state.v[x.id] = state.v[x.id] || t; (state.hv ||= {})[x.id] = state.hv[x.id] || t; VHS.ortukSifirla(state, x); return res; }
   if (x.tur === "dunya") { state.v[x.id] = state.v[x.id] || t; (state.dv ||= {})[x.id] = state.dv[x.id] || t; return res; }
   // Kanal videosu yerli hadisədir: mövzu siyahısına da düşür — eyni hadisənin xəbər videosu (və başqa kanalın eyni videosu) getmir.
   if (x.tur === "kanal") { const k = VK.ACAR[x.platforma] || "tv"; state.v[x.id] = state.v[x.id] || t; (state[k] ||= {})[x.id] = state[k][x.id] || t; }
@@ -1115,6 +1133,7 @@ function saxlananNamized(dir, state, now) {
   // ötürülənlərə yazılmır, növbəti dövrədə yenidən sınanır.
   if (fs.existsSync(path.join(dir, "dinleme-alet-xetasi"))) return null;
   (state.skip ||= {})[x.id] = Math.floor(now / 1000);
+  if (x.tur === "hesab") VHS.ortukReddi(state, x, now);   // son qapıda saxlanan hesab videosu: hesabın rədd sayı (video-hesab.cjs)
   return x;
 }
 async function main() {
