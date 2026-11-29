@@ -56,7 +56,9 @@ function youtube(o = {}) {
     calls.push({ url, method: init.method || "GET", headers: init.headers || {}, body: typeof body === "string" ? body : body ? Buffer.from(body) : undefined });
     if (url === TOKEN_URL) return o.token ? o.token(new URLSearchParams(body)) : res(200, { access_token: ACCESS, expires_in: 3599, scope: o.scope ?? SCOPES, token_type: "Bearer" });
     if (url.startsWith(API + "channels?")) return o.channels ? o.channels() : res(200, { items: [{ id: "UC8ulduz", snippet: { title: "8ulduz.az" }, contentDetails: { relatedPlaylists: { uploads: "UU8ulduz" } }, statistics: { videoCount: "3" } }] });
-    if (url.startsWith(API + "playlistItems?")) return o.items ? o.items() : res(200, { items: [] });
+    if (url.startsWith(API + "playlistItems?")) return o.items ? o.items(url) : res(200, { items: [] });
+    if (url.startsWith(API + "commentThreads?") && init.method === "POST") return o.comment ? o.comment(JSON.parse(body)) : res(200, { id: "cmt1" });
+    if (url.startsWith(API + "videos?")) return o.videos ? o.videos(url) : res(200, { items: [] });
     if (url.startsWith(UPLOAD + "?") && init.method === "POST") return o.init ? o.init(JSON.parse(body), init) : res(200, {}, { location: SESSION });
     if (url === SESSION) {
       if (o.put) return o.put(init, calls);
@@ -185,7 +187,8 @@ test("youtube: red line 2 — the site's own source rule (policyViolation) is ap
   ];
   for (const [i, meta] of ok.entries()) {
     const dir = tmp(); video(dir, `q${i}`, meta);
-    const { res } = await go(dir, youtube(), { policy });
+    // Dünya bölməsi standartda YouTube-a getmir (2026-11-29): qayda yoxlaması ondan asılı olmasın deyə hamısı açılır.
+    const { res } = await go(dir, youtube(), { policy, env: { YOUTUBE_ATLA: "-" } });
     assert.equal(res.posted.length, 1, `q${i} getməlidir`);
   }
   assert.throws(() => Y.policyReason({ source: "APA", sourceUrl: "https://apa.az/1", title: "x" }, () => { throw new Error("qayda yoxdur"); }), /qayda yoxdur/,
@@ -302,7 +305,7 @@ test("youtube: owner 2026-11-24 — ten times more own videos: 30 a day, 20 minu
 
 test("youtube: daily limit and spacing — but the digest and the test video skip the gap", async () => {
   // Mexanika 8/30 rəqəmləri ilə yoxlanır (2026-11-24-dək standart idi); indiki standart aşağıdakı testdədir.
-  const go8 = (d, yt, o = {}) => go(d, yt, { ...o, env: { YOUTUBE_MAX_DAY: "8", YOUTUBE_MIN_GAP_MIN: "30", ...o.env } });
+  const go8 = (d, yt, o = {}) => go(d, yt, { ...o, env: { YOUTUBE_MAX_DAY: "8", YOUTUBE_MIN_GAP_MIN: "30", YOUTUBE_ATLA: "-", ...o.env } });
   const sec = NOW / 1000;
   const busy = () => ({ last: sec - 10 * 60, posted: Object.fromEntries(Array.from({ length: 3 }, (_, i) => [`old${i}`, { t: sec - 3600 * (i + 1), v: `v${i}` }])) });
   const dir = tmp(); video(dir, "g1");
@@ -312,10 +315,10 @@ test("youtube: daily limit and spacing — but the digest and the test video ski
   const dir2 = tmp(); video(dir2, "icmal-2026-11-22-seher", { kind: "icmal", title: "Səhər icmalı · 22 noyabr 2026", source: undefined, sourceUrl: undefined,
     items: [{ title: "Birinci xəbər", source: "APA", sourceUrl: "https://apa.az/1" }, { title: "İkinci xəbər", source: "Report", sourceUrl: "https://report.az/2" }] });
   const yt2 = youtube();
-  const r2 = await go8(dir2, yt2, { state: busy() });
+  const r2 = await go8(dir2, yt2, { state: busy() });   // icmal standartda YouTube-a getmir (2026-11-29): go8 hamısını açır
   assert.equal(r2.res.posted.length, 1, "icmal ara gözləmir");
   const d = initBody(yt2).snippet.description;
-  assert.ok(d.startsWith("Stansiya sabah sərnişin qəbul edəcək.\n\n1. Birinci xəbər\n2. İkinci xəbər\n\nƏtraflı: https://8ulduz.az/icmal/2026-11-22-seher/"), d);
+  assert.ok(d.startsWith("Ətraflı: https://8ulduz.az/icmal/2026-11-22-seher/\n\nStansiya sabah sərnişin qəbul edəcək.\n\n1. Birinci xəbər\n2. İkinci xəbər\n\n"), d);
   assert.ok(!/Mənbə:/.test(d), "icmalda mənbə siyahısı yoxdur");
   assert.ok(initBody(yt2).snippet.tags.includes("günün icmalı"));
   const full = { posted: Object.fromEntries(Array.from({ length: 8 }, (_, i) => [`old${i}`, { t: sec - 600 * (i + 1), v: `v${i}` }])) };
@@ -443,7 +446,7 @@ test("youtube: the video module's artifact (video.mp4 + video.json, next to xebe
   const res = await Y.run({ videos, env: KEYS, now: NOW, fetch: yt.fetch, state: {}, log: s => logs.push(s), policy: a => loadApp(root).policyViolation(a) });
   assert.deepEqual(res.posted, [[id, "vid123"]], logs.join("\n"));
   const d = initBody(yt).snippet.description;
-  assert.ok(d.startsWith("Parkda 500 ağac əkilib. Giriş pulsuzdur.\n\nƏtraflı: https://www.8ulduz.az/9fa597ae98cb32a9?h=26112210"), d);
+  assert.ok(d.startsWith("Ətraflı: https://www.8ulduz.az/9fa597ae98cb32a9?h=26112210\n\nParkda 500 ağac əkilib. Giriş pulsuzdur."), d);
 });
 
 // youtube.yml «sinaq-video» işi: ffmpeg ilə hazırlanmış əsl 9:16 video oxunur və saxta YouTube-a tam göndərilir.
@@ -460,4 +463,102 @@ test("youtube: a real ffmpeg video passes the Shorts checks and is sent whole", 
   assert.equal(res.posted.length, 1, logs.join("\n"));
   assert.equal(yt.calls.find(c => c.url === SESSION).body.length, buf.length);
   assert.equal(initBody(yt).status.privacyStatus, "private");
+});
+
+// YouTube əsas video mühərriki (sahib, 2026-11-29): zəif ümumi fakt növləri YouTube-a getmir, yerli hadisə/hava/idman öndədir.
+test("youtube: weak kinds (maraqli, valyuta, bazar, icmal, dunya, x, world-section news) are skipped, YOUTUBE_ATLA reopens them", async () => {
+  const weak = [{ kind: "maraqli", id: "maraqli-a" }, { kind: "valyuta" }, { kind: "bazar" }, { kind: "icmal" }, { kind: "dunya", url: "https://8ulduz.az/bolme/dunya/" },
+    { kind: "x", url: "https://8ulduz.az/#/videolent", source: "X", sourceUrl: "https://x.com/a/status/1" }, { category: "dunya" }];
+  for (const [i, meta] of weak.entries()) {
+    const dir = tmp(); video(dir, `w${i}`, { source: undefined, sourceUrl: undefined, ...meta });
+    const yt = youtube();
+    const { res, logs } = await go(dir, yt);
+    assert.equal(yt.calls.length, 0, `w${i} (${meta.kind || meta.category}): heç bir sorğu getmir`);
+    assert.deepEqual(res.failed, [], "ötürmə xəta deyil — iş yaşıl qalır");
+    assert.match(logs.join("\n"), /növü YouTube-a getmir .*YOUTUBE_ATLA/);
+    const open = await go(dir, youtube(), { env: { YOUTUBE_ATLA: "-" } });
+    assert.equal(open.res.posted.length, 1, `w${i}: YOUTUBE_ATLA=- ilə gedir — ${open.logs.join(" | ")}`);
+  }
+  // Öz siyahı: yalnız göstərilən növ bağlanır.
+  const dir = tmp(); video(dir, "h1", { kind: "hava", source: undefined, sourceUrl: undefined });
+  assert.equal((await go(dir, youtube(), { env: { YOUTUBE_ATLA: "hava" } })).res.posted.length, 0);
+  assert.equal((await go(dir, youtube(), { env: { YOUTUBE_ATLA: "maraqli" } })).res.posted.length, 1);
+  for (const [meta, ok] of [[{ kind: "hava" }, 1], [{ category: "idman" }, 1], [{ category: "bolgeler" }, 1], [{ category: "cemiyyet" }, 1], [{ category: "gundem" }, 1],
+    [{ kind: "sinaq", sinaq: true }, 1], [{ kind: "maraqli" }, 0], [{ category: "dunya" }, 0]])
+    assert.equal(Y.atlaReason(meta, Y.options({})) === "", ok === 1, JSON.stringify(meta));
+});
+
+test("youtube: local stories go first when a cycle has several files", async () => {
+  const dir = tmp();
+  video(dir, "s1", { category: "siyaset", createdAt: new Date(NOW - 5 * 60e3).toISOString() });
+  video(dir, "l1", { category: "bolgeler", createdAt: new Date(NOW - 50 * 60e3).toISOString() });
+  const { res } = await go(dir, youtube());
+  assert.deepEqual(res.posted.map(p => p[0]), ["l1"], "daha köhnə olsa da yerli hadisə öndədir");
+});
+
+test("youtube: the description's first line is the site link", () => {
+  for (const m of [{ id: NEWS, title: "Bakıda tıxac", summary: "Uzun xülasə.", publishedAt: "2026-11-22T11:20:00Z", source: "APA" },
+    { id: "hava-2026-11-29", kind: "hava", title: "Hava proqnozu", summary: "Buludlu." }, { id: "x1", kind: "x", title: "Video", url: "https://8ulduz.az/#/videolent" }]) {
+    const first = Y.descriptionOf(m).split("\n")[0];
+    assert.match(first, /^Ətraflı: https:\/\/(www\.)?8ulduz\.az\//, first);
+  }
+});
+
+test("youtube: after upload a short Azerbaijani comment with the 8ulduz.az link is posted when the token allows it", async () => {
+  const FORCE = `${SCOPES} https://www.googleapis.com/auth/youtube.force-ssl`;
+  const dir = tmp(); video(dir, NEWS, { publishedAt: "2026-11-22T11:20:00Z" });
+  const yt = youtube({ scope: FORCE }), state = {};
+  const { res, logs } = await go(dir, yt, { state });
+  assert.deepEqual(res.posted, [[NEWS, "vid123"]]);
+  const c = yt.calls.find(x => x.url.startsWith(API + "commentThreads?"));
+  assert.ok(c, "şərh sorğusu getdi");
+  assert.equal(c.headers.authorization, `Bearer ${ACCESS}`);
+  const body = JSON.parse(c.body);
+  assert.equal(body.snippet.videoId, "vid123");
+  const text = body.snippet.topLevelComment.snippet.textOriginal;
+  assert.ok(text.includes(`https://www.8ulduz.az/${NEWS}?h=26112211`) && text.includes("8ulduz.az"), text);
+  assert.ok(!/[<>]/.test(text));
+  assert.match(logs.join("\n"), /şərh yazıldı \(cmt1\).*pin YouTube Studio-da/);
+  assert.equal(state.posted[NEWS].c, 1);
+  noSecrets(logs.join("\n") + JSON.stringify(state));
+
+  // İcazə yoxdursa (indiki token: upload + readonly) şərh sorğusu getmir, səbəb jurnaldadır, video yüklənmiş qalır.
+  const dir2 = tmp(); video(dir2, "n2");
+  const yt2 = youtube();
+  const r2 = await go(dir2, yt2);
+  assert.equal(r2.res.posted.length, 1);
+  assert.ok(!yt2.calls.some(x => x.url.includes("commentThreads")));
+  assert.match(r2.logs.join("\n"), /şərh yazılmadı — tokendə youtube\.force-ssl icazəsi yoxdur/);
+  assert.deepEqual(r2.res.failed, []);
+
+  // YouTube rədd edərsə (403) iş yaşıl qalır, səbəb yazılır.
+  const dir3 = tmp(); video(dir3, "n3");
+  const yt3 = youtube({ scope: FORCE, comment: () => new Response(JSON.stringify({ error: { errors: [{ reason: "insufficientPermissions" }], message: "no" } }), { status: 403 }) });
+  const r3 = await go(dir3, yt3);
+  assert.equal(r3.res.posted.length, 1);
+  assert.deepEqual(r3.res.failed, []);
+  assert.match(r3.logs.join("\n"), /şərh yazılmadı \(insufficientPermissions: no\) — tokendə youtube\.force-ssl/);
+
+  // YOUTUBE_SERH=0 — şərh yoxdur; sınaq videosuna şərh yazılmır.
+  const dir4 = tmp(); video(dir4, "n4");
+  const yt4 = youtube({ scope: FORCE });
+  await go(dir4, yt4, { env: { YOUTUBE_SERH: "0" } });
+  assert.ok(!yt4.calls.some(x => x.url.includes("commentThreads")));
+});
+
+test("youtube: hesabat — views by kind from the channel's videos", async () => {
+  const items = [
+    { id: "a", snippet: { title: "Hava proqnozu, 29 noyabr", tags: ["8ulduz", "hava proqnozu", "Bakı hava"] }, statistics: { viewCount: "300" } },
+    { id: "b", snippet: { title: "Qəza", tags: ["bölgə xəbərləri"] }, statistics: { viewCount: "100" } },
+    { id: "c", snippet: { title: "Delfin", tags: ["maraqlı faktlar", "bilirdinizmi"] }, statistics: { viewCount: "10" } },
+    { id: "d", snippet: { title: "Kiyev", tags: ["dünya xəbərləri"] }, statistics: { viewCount: "4" } },
+  ];
+  const yt = youtube({ items: () => new Response(JSON.stringify({ items: items.map(x => ({ contentDetails: { videoId: x.id } })) }), { status: 200 }),
+    videos: () => new Response(JSON.stringify({ items }), { status: 200 }) });
+  const logs = [];
+  const out = await Y.report({ env: KEYS, fetch: yt.fetch, log: s => logs.push(s), n: 100 });
+  assert.deepEqual(out.map(v => v.kind), ["hava", "xeber:bolgeler", "maraqli", "xeber:dunya"]);
+  assert.match(logs.join("\n"), /\| hava \| 1 \| 300 \| 300 \|/);
+  assert.match(logs.join("\n"), /\| \*\*hamısı\*\* \| 4 \| 104 \| 55 \|/);
+  noSecrets(logs.join("\n"));
 });

@@ -6,6 +6,7 @@
 //   node .github/scripts/youtube.cjs post <qovluq>    qovluqdakı <ad>.mp4 + <ad>.json cütlərindən birini yükləyir (Data API v3 videos.insert)
 //   node .github/scripts/youtube.cjs yoxla           açarları yoxlayır: token alınır, kanalın adı jurnala yazılır (heç nə yüklənmir)
 //   node .github/scripts/youtube.cjs sinaq <qovluq>   ffmpeg ilə 9:16 sınaq videosu (yuxarıda «8ulduz.az»): qurulumu yoxlamaq üçün
+//   node .github/scripts/youtube.cjs hesabat [N]      kanalın son N (100) videosunun baxışı növ üzrə (cədvəl, youtube-hesabat.json)
 //
 // Video faylını bu skript hazırlamır: onu video modulu (.github/scripts/video-xeber.cjs, sosial-video.yml) qurur, yuxarıya
 // «8ulduz.az» yazısını o yandırır. Müqavilə TikTok yükləyicisi ilə eynidir (docs/youtube.md «Video modulu ilə qoşulma»):
@@ -53,9 +54,21 @@ const CHANNEL = dil("az").youtube.kanal;
 // Başqasının videosu: bu ünvanlardan gələn fayl və ya keçid YouTube-a getmir.
 const FOREIGN_VIDEO = /(^|\.)(twimg\.com|twitter\.com|x\.com|youtube\.com|youtu\.be|tiktok\.com|tiktokcdn\.com|instagram\.com|cdninstagram\.com|facebook\.com|fbcdn\.net|fb\.watch|vk\.com|ok\.ru|rutube\.ru|dailymotion\.com|vimeo\.com)$/i;
 const SITE_URL = /^https:\/\/(www\.)?8ulduz\.az(\/[^\s<>"]*)?$/;
-const KINDS = new Set(["xeber", "icmal", "hava", "valyuta", "bazar", "sinaq", "maraqli"]);
+// x (X-in çox baxılan videosundan montaj), dunya (dünya saytının videosu), kanal (Telegram/IG) — video-xeber.cjs storyFields.
+const KINDS = new Set(["xeber", "icmal", "hava", "valyuta", "bazar", "sinaq", "maraqli", "x", "dunya", "kanal"]);
+// YouTube-a getməyən növlər (sahib, 2026-11-29: «YouTube-u əsas video mühərriki et … zəif qalan ümumi fakt videolarını YouTube-da
+// dayandır, yerli hadisə, hava, tıxac və idman mövzularına fokuslan»). Ölçü (kanalın 48 videosu, 22–28 noyabr, docs/youtube.md
+// «Növ üzrə baxış»): ümumi median 94,5; dünya bölməsi (dunya, x və dünya xəbəri) 5, maraqlı fakt 19. Valyuta, bazar və icmal
+// videosu kanala hələ getməyib — ümumi fakt/icmal növüdür, yerli hadisə deyil, standartda bağlıdır. Geri açmaq: Variables
+// YOUTUBE_ATLA (vergüllə siyahı; «-» — heç biri). Adi xəbərdə növ bölmədir: dünya bölməsinin xəbəri də «dunya» sayılır.
+// Yalnız YouTube-a aiddir: TikTok, Instagram və saytın seçiminə toxunmur.
+const ATLA = "maraqli,valyuta,bazar,icmal,dunya,x";
+// Bir dövrədə bir neçə fayl olanda yerli hadisə, hava və idman öndədir (tıxac xəbəri gündəm/cəmiyyət bölməsindədir).
+const YERLI = new Set(["hava", "idman", "bolgeler", "cemiyyet", "gundem"]);
 const RETRY_HTTP = new Set([500, 502, 503, 504]);
 const READ_SCOPE = /(^|\s)https:\/\/www\.googleapis\.com\/auth\/youtube(\.readonly|\.force-ssl)?(\s|$)/;
+// Şərh (commentThreads.insert) youtube.force-ssl icazəsi istəyir (developers.google.com/youtube/v3/docs/commentThreads/insert).
+const COMMENT_SCOPE = /(^|\s)https:\/\/www\.googleapis\.com\/auth\/(youtube\.force-ssl|youtube)(\s|$)/;
 const UPLOAD_SCOPE = /(^|\s)https:\/\/www\.googleapis\.com\/auth\/(youtube|youtube\.upload|youtube\.force-ssl|youtubepartner)(\s|$)/;
 
 
@@ -90,6 +103,8 @@ function options(env = process.env) {
     maxS: Math.max(1, Math.min(num(env.YOUTUBE_MAX_S, 60), 60)),
     category: /^\d{1,3}$/.test(env.YOUTUBE_CATEGORY || "") ? env.YOUTUBE_CATEGORY : "25",   // 25 = News & Politics
     notify: env.YOUTUBE_NOTIFY !== "0",
+    atla: new Set(String(env.YOUTUBE_ATLA ?? "").trim() === "" ? ATLA.split(",") : String(env.YOUTUBE_ATLA).split(/[\s,]+/).filter(x => x && x !== "-")),
+    serh: env.YOUTUBE_SERH !== "0",
     retryMs: num(env.YOUTUBE_RETRY_MS, 3000),
   };
 }
@@ -171,6 +186,9 @@ function policyReason(meta, policy) {
 }
 
 const kindOf = m => (KINDS.has(m?.kind) ? m.kind : m?.sinaq ? "sinaq" : /^icmal-/.test(String(m?.id || "")) ? "icmal" : "xeber");
+// Seçim üçün növ: adi xəbərdə bölmə (dünya bölməsi → «dunya»), qalanında kindOf.
+const novOf = m => { const k = kindOf(m); return k === "xeber" ? (m.category === "dunya" ? "dunya" : clean(m.category) || "xeber") : k; };
+const atlaReason = (m, opt) => (m?.sinaq || !opt.atla.has(novOf(m)) ? "" : `«${novOf(m)}» növü YouTube-a getmir (zəif baxış; Variables YOUTUBE_ATLA ilə açılır)`);
 // Təsvirdəki keçid: saytın səhifəsi. Xəbər → paylaşma səhifəsi (https://www.8ulduz.az/<nömrə>?h=<saat>, social.cjs ilə eyni),
 // icmal → icmal səhifəsi, qalanı → video modulunun verdiyi url və ya ana səhifə. Başqa saytın keçidi təsvirə düşmür.
 function linkOf(m) {
@@ -194,10 +212,12 @@ function descriptionOf(m, link = linkOf(m)) {
   const items = (Array.isArray(m.items) ? m.items : []).filter(x => clean(x?.title)).slice(0, 10);
   const list = k === "icmal" && items.length ? items.map((x, i) => `${i + 1}. ${cut(x.title, 140)}`).join("\n") : "";
   const src = k === "icmal" ? [] : [...new Set([m.source, ...items.map(x => x.source)].map(clean).filter(Boolean))].slice(0, 5);
-  const tail = [fmt(Yt.etrafli, { link }), abuneLine(m), src.length ? fmt(Yt.menbe, { adlar: src.join(", ") }) : "", Yt.tagline, hashtagsOf(m)].filter(Boolean).join("\n\n");
+  // Keçid ilk sətirdədir (sahib, 2026-11-29): YouTube təsvirin yalnız başını göstərir, qalanı «daha çox» altındadır.
+  const head = fmt(Yt.etrafli, { link });
+  const tail = [abuneLine(m), src.length ? fmt(Yt.menbe, { adlar: src.join(", ") }) : "", Yt.tagline, hashtagsOf(m)].filter(Boolean).join("\n\n");
   const body = [sum, list].filter(Boolean).join("\n\n");
-  const room = DESC_MAX - Buffer.byteLength(noAngle(tail)) - 2;
-  return noAngle([body ? cutBytes(body, room) : "", tail].filter(Boolean).join("\n\n"));
+  const room = DESC_MAX - Buffer.byteLength(noAngle(`${head}\n\n${tail}`)) - 4;
+  return noAngle([head, body ? cutBytes(body, room) : "", tail].filter(Boolean).join("\n\n"));
 }
 // Teqlər: YouTube-un sayma qaydası ilə cəmi ≤ 500 (vergül 1, boşluqlu teq +2 dırnaq).
 function tagsOf(m) {
@@ -287,6 +307,16 @@ async function channel(f, access, items = true) {
   return out;
 }
 
+// Şərh: «8ulduz.az» keçidi ilə qısa mətn (sahib, 2026-11-29). API şərhi pin edə bilmir — pin YouTube Studio-da əl ilə olur.
+const commentOf = m => noAngle(fmt(videonunDili(m).youtube.serh || dil("az").youtube.serh, { link: linkOf(m) }));
+async function comment(f, access, videoId, text) {
+  const r = await f(`${API}commentThreads?part=snippet`, { method: "POST", headers: { authorization: `Bearer ${access}`, "content-type": "application/json; charset=UTF-8" },
+    body: JSON.stringify({ snippet: { videoId, topLevelComment: { snippet: { textOriginal: text } } } }), signal: AbortSignal.timeout(20000) }).catch(e => ({ err: e }));
+  if (r.err) return { ok: false, reason: "network" };
+  const j = await r.json().catch(() => ({}));
+  return r.status === 200 ? { ok: true, id: clean(j?.id) } : { ok: false, reason: reasonOf(j, r.status), message: clean(j?.error?.message).slice(0, 200) };
+}
+
 // Resumable upload (developers.google.com/youtube/v3/guides/using_resumable_upload_protocol): sessiya → fayl → kəsilsə qalan hissə.
 async function startUpload(f, access, resource, size, opt) {
   const q = new URLSearchParams({ uploadType: "resumable", part: "snippet,status", notifySubscribers: opt.notify ? "true" : "false" });
@@ -349,14 +379,14 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     if (!m.sinaq && now - at > opt.maxAgeH * 3600e3) { res.skipped.push([id, "köhnədir"]); ctx.log(`youtube: ötürülür (${opt.maxAgeH} saatdan köhnədir) — ${name}`); continue; }
     let buf;
     try { buf = fs.readFileSync(v.file); } catch { res.skipped.push([id, "fayl oxunmadı"]); continue; }
-    const why = foreignReason(m, buf, reels) || policyReason(m, policy) || shortsReason(mp4Info(buf), opt);
+    const why = foreignReason(m, buf, reels) || policyReason(m, policy) || atlaReason(m, opt) || shortsReason(mp4Info(buf), opt);
     if (why) { res.skipped.push([id, why]); ctx.log(`youtube: ötürülür (${why}) — ${name}`); continue; }
     const h = "h:" + sha(buf), t = titleKey(m.title);
     if (posted[h] || (!m.sinaq && posted[t])) { ctx.log(`youtube: bu video (və ya bu başlıq) artıq yüklənib — ${name}`); continue; }
-    list.push({ id, m, buf, at, h, t, name, prio: m.sinaq ? 2 : kindOf(m) === "icmal" ? 1 : 0 });
+    list.push({ id, m, buf, at, h, t, name, prio: m.sinaq ? 2 : kindOf(m) === "icmal" ? 1 : 0, yer: YERLI.has(novOf(m)) ? 1 : 0 });
   }
   if (!list.length) { ctx.log(`youtube: yüklənəcək yeni video yoxdur${videos.length ? ` (${videos.length} fayl baxıldı)` : ""}`); return res; }
-  list.sort((x, y) => y.prio - x.prio || y.at - x.at);
+  list.sort((x, y) => y.prio - x.prio || y.yer - x.yer || y.at - x.at);
   const v = list[0];
   if ((state.pause || 0) > sec) { ctx.log(`youtube: fasilə (${state.why || "YouTube həddi"}), ${Math.ceil((state.pause - sec) / 60)} dəq qalıb`); return res; }
   const day = uploadsSince(state, sec), lastAgo = Math.round((sec - (state.last || 0)) / 60);
@@ -404,6 +434,16 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   if (priv !== resource.status.privacyStatus) ctx.log(`youtube: DİQQƏT — ${resource.status.privacyStatus} istənmişdi, YouTube ${priv} qoydu (kanalın standart ayarı və ya yoxlama). YouTube Studio-da baxın`);
   if (sent.video?.status?.uploadStatus === "rejected") ctx.log(`youtube: DİQQƏT — YouTube videonu rədd etdi (${sent.video.status.rejectionReason || "?"})`);
   res.posted.push([v.id, vid]);
+  // Şərh yükləmənin hissəsi deyil: alınmasa video qalır, iş qırmızı olmur, səbəb jurnala yazılır.
+  if (vid && !v.m.sinaq && opt.serh) {
+    const noScope = " — tokendə youtube.force-ssl icazəsi yoxdur (docs/youtube.md «Şərh»)";
+    if (tok.scope && !COMMENT_SCOPE.test(tok.scope)) ctx.log(`youtube: şərh yazılmadı${noScope}`);
+    else {
+      const c = await comment(f, tok.access, vid, commentOf(v.m));
+      if (c.ok) { posted[v.id].c = 1; res.comments = [[vid, c.id]]; ctx.log(`youtube: şərh yazıldı (${c.id || "?"}) — pin YouTube Studio-da əl ilə edilir`); }
+      else ctx.log(`youtube: şərh yazılmadı (${c.reason}${c.message ? `: ${c.message}` : ""})${/^(insufficientPermissions|ACCESS_TOKEN_SCOPE_INSUFFICIENT|forbidden)$/.test(c.reason) ? noScope : ""}`);
+    }
+  }
   return res;
 }
 
@@ -419,12 +459,61 @@ async function check({ env = process.env, fetch: f = globalThis.fetch, log = con
   const scopes = tok.scope.split(/\s+/).filter(Boolean).map(s => s.replace("https://www.googleapis.com/auth/", "")).join(", ");
   log(hide(`youtube: token alındı; icazələr: ${scopes || "?"}`));
   if (tok.scope && !UPLOAD_SCOPE.test(tok.scope)) throw new Error("tokendə youtube.upload icazəsi yoxdur — tokeni yenidən alın (docs/youtube.md «Token»)");
+  if (!COMMENT_SCOPE.test(tok.scope)) log("youtube: tokendə youtube.force-ssl yoxdur — videonun altına keçidli şərh yazılmır (docs/youtube.md «Şərh»)");
   if (!READ_SCOPE.test(tok.scope)) { log("youtube: kanal adını görmək və təkrarı kanalda yoxlamaq üçün youtube.readonly icazəsi də verin (istəyə bağlı)"); return {}; }
   const ch = await channel(f, tok.access, false);
   if (ch.error === "youtubeSignupRequired") throw new Error("bu Google hesabının YouTube kanalı yoxdur — docs/youtube.md «Kanal»");
   if (ch.error) throw new Error(`kanal oxunmadı (${ch.error})`);
   log(hide(`youtube: kanal — ${ch.title} (https://www.youtube.com/channel/${ch.id}), ${ch.videos} video. Videolar bu kanala yüklənəcək`));
   return ch;
+}
+
+// «hesabat»: kanalın son N videosunun baxışı növ üzrə (sahib, 2026-11-29: «YouTube-u əsas video mühərriki et» — zəif növləri rəqəmlə
+// tapmaq üçün). Növ videonun teqlərindən tanınır (tagsOf: nov_etiketleri, bolme_etiketleri), çünki YouTube-da video.json yoxdur.
+// Kvota: playlistItems + videos.list, hər 50 video üçün 2 vahid (yükləmə kvotasına dəymir). youtube.readonly icazəsi lazımdır.
+function guessKind(v) {
+  const Yt = dil("az").youtube, tags = new Set((v.tags || []).map(t => String(t).toLocaleLowerCase("az")));
+  const has = t => tags.has(String(t).toLocaleLowerCase("az"));
+  if (/sınaq/i.test(v.title)) return "sinaq";
+  for (const k of ["maraqli", "icmal", "bazar", "valyuta", "hava"]) if ((Yt.nov_etiketleri[k] || []).slice(-1).some(has)) return k;
+  const cat = Object.entries(Yt.bolme_etiketleri).find(([, t]) => has(t));
+  return cat ? `xeber:${cat[0]}` : "xeber:?";
+}
+const median = a => { const s = [...a].sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : 0; };
+function statsTable(videos) {
+  const g = {};
+  for (const v of videos) (g[v.kind] = g[v.kind] || []).push(v.views);
+  const all = videos.map(v => v.views), med = median(all) || 1;
+  const rows = Object.entries(g).map(([k, a]) => ({ k, n: a.length, avg: Math.round(a.reduce((s, x) => s + x, 0) / a.length), med: median(a) }))
+    .sort((x, y) => y.med - x.med || y.avg - x.avg);
+  return ["| Növ | Video | Orta baxış | Median | Median / ümumi median |", "|---|---:|---:|---:|---:|",
+    ...rows.map(r => `| ${r.k} | ${r.n} | ${r.avg} | ${r.med} | ${(r.med / med).toFixed(2)} |`),
+    `| **hamısı** | ${all.length} | ${all.length ? Math.round(all.reduce((s, x) => s + x, 0) / all.length) : 0} | ${median(all)} | 1.00 |`].join("\n");
+}
+async function report({ env = process.env, fetch: f = globalThis.fetch, log = console.log, mask = () => {}, n = 100 }) {
+  const tok = await token(f, env); mask(tok.access);
+  const ch = await channel(f, tok.access, false);
+  if (ch.error) throw new Error(`kanal oxunmadı (${ch.error}) — youtube.readonly icazəsi lazımdır`);
+  const ids = [];
+  let page = "";
+  while (ids.length < n) {
+    const p = await get(f, tok.access, "playlistItems", { part: "contentDetails", playlistId: ch.uploads, maxResults: "50", ...(page ? { pageToken: page } : {}) });
+    if (!p.ok) throw new Error(`siyahı oxunmadı (${p.reason})`);
+    ids.push(...(p.data.items || []).map(x => x.contentDetails?.videoId).filter(Boolean));
+    page = p.data.nextPageToken || "";
+    if (!page) break;
+  }
+  const out = [];
+  for (let i = 0; i < Math.min(ids.length, n); i += 50) {
+    const r = await get(f, tok.access, "videos", { part: "snippet,statistics", id: ids.slice(i, Math.min(i + 50, n)).join(",") });
+    if (!r.ok) throw new Error(`videolar oxunmadı (${r.reason})`);
+    for (const x of r.data.items || []) out.push({ id: x.id, title: clean(x.snippet?.title), at: x.snippet?.publishedAt, tags: x.snippet?.tags || [],
+      views: num(x.statistics?.viewCount, 0), likes: num(x.statistics?.likeCount, 0), comments: num(x.statistics?.commentCount, 0) });
+  }
+  for (const v of out) v.kind = guessKind(v);
+  log(`youtube: ${ch.title} — son ${out.length} video, icazələr: ${tok.scope.replace(/https:\/\/www\.googleapis\.com\/auth\//g, "")}`);
+  log(statsTable(out));
+  return out;
 }
 
 // Sınaq videosu (video modulu qoşulana qədər): 1080×1920, 30 kadr/s, H.264 + AAC, 6 s, yuxarıda «8ulduz.az». Xəbər deyil.
@@ -470,6 +559,14 @@ async function main() {
     summary();
     return;
   }
+  if (cmd === "hesabat") {
+    try {
+      const out = await report({ log: s => console.log(s), mask, n: Math.max(1, Math.min(num(arg, 100), 500)) });
+      fs.writeFileSync("youtube-hesabat.json", JSON.stringify(out, null, 1));
+      if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### YouTube baxışları\n\n${statsTable(out)}\n`);
+    } catch (e) { console.log(`youtube: hesabat alınmadı — ${e.message}`); process.exitCode = 1; }
+    return;
+  }
   if (cmd !== "post") { console.error("istifadə: youtube.cjs post <qovluq> | yoxla | sinaq <qovluq>"); process.exitCode = 2; return; }
   // Qırmızı xətt 2: qayda faylı oxunmasa heç nə yüklənmir (xəta ilə dayanır).
   const { loadApp } = require("./topics.cjs");
@@ -487,6 +584,6 @@ async function main() {
   if (res.failed.length && !res.posted.length) process.exitCode = 1;
 }
 
-module.exports = { VED, CHANNEL, options, mp4Info, shortsReason, foreignReason, policyReason, kindOf, linkOf, titleOf, descriptionOf, tagsOf, resourceOf, readVideos,
+module.exports = { VED, CHANNEL, ATLA, options, novOf, atlaReason, commentOf, comment, guessKind, statsTable, report, mp4Info, shortsReason, foreignReason, policyReason, kindOf, linkOf, titleOf, descriptionOf, tagsOf, resourceOf, readVideos,
   quotaReset, token, channel, startUpload, sendFile, run, check, makeTestVideo, videoIdOf, TITLE_MAX, DESC_MAX, TAGS_MAX };
 if (require.main === module) main().catch(e => { console.error(String(e?.message || e).slice(0, 300)); process.exitCode = 1; });

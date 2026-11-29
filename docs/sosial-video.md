@@ -136,6 +136,8 @@ Bəyənmənin mövzu üzrə medianı ümumi medianın 0,8–0,9 qatıdır: dövl
 
 ## Video mövzuları (sahibin qərarı, 2026-11-26)
 
+> YouTube-da əlavə süzgəc var (2026-11-29, [youtube.md](youtube.md) «9a»). Ora maraqlı fakt, valyuta, bazar, icmal, dünya və X videosu getmir. Seçim videonun özünə toxunmur: TikTok, Instagram və saytın seçimi aşağıdakı kimidir.
+
 Sahib: «nə heyvan nə təbiət nə kosmos ... eyni məsələni neçə dəfə demək olar?» Səbəb «Maraqlı» rubrikası idi: gündə 10-a qədər heyvan, təbiət, kosmos faktı, xəbər videosundan əvvəl. Sonra sahib böyük Azərbaycan Instagram hesablarının təhlilinə görə təklifə «hamısına bəli» dedi (həmçinin: «xarici futbola avto yarışlara da maraq var», «avto və ya digər qəzalara da, ekstremal hadisələrə də», «yarış qəzaları da»).
 
 **Instagram təhlili (2026-11-26, qısa).** Sahibin girişi ilə, yalnız baxış. 1 mln+ izləyicili hesablar: baku.es (1,8 mln), maraqli.tv (1,6 mln), baku.ws_official (1,4 mln); müqayisə üçün oxuaz (297 min) və crossmedia_azerbaijan (106 min). Hər hesabın son ~80 Reels-i: median baxış maraqli.tv 118 min, baku.es 94 min, oxuaz 17,6 min, crossmedia 1,6 min.

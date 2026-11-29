@@ -99,10 +99,11 @@ Google Cloud → **Google Auth Platform** (köhnə adı «OAuth consent screen»
    - 4-cü addımdakı Client ID və Client secret-i yazın;
    - «Access type» **Offline** qalsın.
 3. Solda **Step 1** → aşağıdakı xanaya bunu yazın və **Authorize APIs** basın:
-   `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly`
+   `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl`
+   (`youtube.force-ssl` videonun altına keçidli şərh üçündür, 9a).
 4. Google hesabını seçin:
    - kanal Brand Account-dadırsa, növbəti ekranda **8ulduz.az kanalını** seçin;
-   - «Google hasn't verified this app» → **Advanced** → **Go to 8ulduz (unsafe)** → hər iki icazəni işarələyin → **Continue**.
+   - «Google hasn't verified this app» → **Advanced** → **Go to 8ulduz (unsafe)** → bütün icazələri işarələyin → **Continue**.
 5. **Step 2** → **Exchange authorization code for tokens**. Sağda **Refresh token** görünür, `1//` ilə başlayır. Onu kopyalayın.
 6. Playground pəncərəsini bağlayın. İstəyə bağlı: 4-cü addımdakı redirect URI-ni sonra silə bilərsiniz, token işləməyə davam edir.
 
@@ -185,6 +186,61 @@ GitHub → Settings → Secrets and variables → Actions → **Variables**:
 | `YOUTUBE_MAX_AGE_H` | `12` | bundan köhnə video yüklənmir |
 | `YOUTUBE_MAX_S` | `60` | ən uzun video, saniyə (60-dan yuxarı qalxmır) |
 | `YOUTUBE_NOTIFY` | — | `0` — abunəçilərə bildiriş göndərilmir |
+| `YOUTUBE_ATLA` | `maraqli,valyuta,bazar,icmal,dunya,x` | YouTube-a getməyən növlər (vergüllə). `-` — hamısı gedir. Yalnız YouTube-a aiddir |
+| `YOUTUBE_SERH` | — | `0` — videonun altına keçidli şərh yazılmır |
+
+## 9a. Növ seçimi və şərh (2026-11-29)
+
+Sahibin tövsiyəsi: «YouTube-u əsas video mühərriki et». YouTube-a yerli hadisə, hava, tıxac və idman gedir. Zəif ümumi fakt növləri getmir.
+
+### Növ üzrə baxış
+
+Ölçü 29 noyabrda aparılıb: kanalın bütün 48 videosu (22–28 noyabr), Data API `videos.list` ilə. Əmr: `youtube.yml` → Run workflow → `hesabat`. Növ videonun teqlərindən tanınır. Son günün videoları hələ az baxış yığıb.
+
+| Növ | Video | Orta baxış | Median |
+|---|---:|---:|---:|
+| xəbər: gündəm (tıxac siyahısı) | 1 | 591 | 591 |
+| xəbər: həyat | 2 | 272 | 272 |
+| xəbər: bölgələr | 9 | 237 | 255 |
+| hava | 4 | 343 | 201 |
+| xəbər: siyasət | 5 | 265 | 185 |
+| xəbər: cəmiyyət | 15 | 243 | 117 |
+| xəbər: idman | 4 | 193 | 36 |
+| xəbər: bölməsiz | 2 | 29 | 29 |
+| maraqlı fakt | 3 | 59 | 19 |
+| dünya (dünya videosu, X, dünya xəbəri) | 3 | 130 | 5 |
+| **hamısı** | 48 | 229 | 95 |
+
+### YouTube-a getməyənlər
+
+Standart siyahı (`YOUTUBE_ATLA`): `maraqli`, `valyuta`, `bazar`, `icmal`, `dunya`, `x`. Dünya bölməsinin adi xəbəri də `dunya` sayılır.
+
+- Maraqlı fakt və dünya rəqəmlə zəifdir: median 19 və 5, ümumi median isə 95.
+- Valyuta, bazar və icmal videosu kanala heç getməyib. Bunlar ümumi fakt və icmal növləridir. Bağlı qalırlar.
+- Ötürülən video xəta sayılmır, iş yaşıl qalır.
+- TikTok, Instagram və saytın seçimi dəyişmir.
+- Bir dövrədə bir neçə fayl olsa, öndə bunlar gedir: hava, idman, bölgələr, cəmiyyət, gündəm.
+- İdmanın medianı aşağıdır (4 video), amma bu, sahibin fokus mövzusudur, ona görə qalır.
+
+Tıxac videosu üçün ayrıca növ yoxdur. `tixac.cjs` saytın Tıxac səhifəsini qurur, videonu qurmur. Tıxac xəbərləri adi xəbər kimi gəlir. Ən çox baxılan video da belə xəbərdir: «Bakıda bu yollarda sıxlıq var». Təklif: pik saatlarda `tixac.json`-dan gündə 1–2 tıxac videosu hazırlamaq (`video-hava.cjs` nümunəsi ilə). Bu, video modulunun işidir, sahibin qərarı lazımdır.
+
+### Şərh və təsvir
+
+- Təsvirin ilk sətri `Ətraflı: <saytdakı keçid>` olur. YouTube təsvirin yalnız başını göstərir.
+- Yükləmədən sonra videonun altına qısa şərh yazılır (`commentThreads.insert`). Mətn: `.github/video-dil/az.json` → `youtube.serh`, içində saytdakı keçid var.
+- Şərh üçün tokendə `youtube.force-ssl` icazəsi lazımdır. İndiki tokendə bu icazə yoxdur, yalnız `youtube.upload` və `youtube.readonly` var. İcazə olmayanda şərh yazılmır, jurnalda səbəb görünür: «şərh yazılmadı — tokendə youtube.force-ssl icazəsi yoxdur». Video yüklənmiş qalır.
+- API şərhi **pin edə bilmir**. Pin yalnız YouTube Studio-da əl ilə edilir.
+
+### Şərh
+
+Sahibin addımları:
+
+1. 5-ci addımı təkrarlayın, Step 1-də üç icazə yazın:
+   `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl`
+2. Google Auth Platform → **Data Access** bölməsində `youtube.force-ssl` əlavə olunmayıbsa, əlavə edin.
+3. Yeni refresh tokeni `YOUTUBE_REFRESH_TOKEN`-ə yazın: `gh secret set YOUTUBE_REFRESH_TOKEN --repo 8ulduz/8ulduz`.
+4. Yoxlayın: Actions → YouTube Shorts → Run workflow → `yoxla`. İcazələrin içində `youtube.force-ssl` görünməlidir.
+5. Pin istəyirsinizsə: YouTube Studio → **Comments** → şərhin ⋮ menyusu → **Pin**. Bunu hər video üçün əl ilə edirsiniz.
 
 ## 10. Token köhnələndə
 
@@ -196,14 +252,14 @@ Jurnalda «token alınmadı (invalid_grant)» yazılırsa:
 
 ## Necə işləyir
 
-- Video modulu videonu artifact kimi verir, `youtube.yml` onu alır. Bir dövrədə bir video yüklənir: əvvəl sınaq videosu, sonra icmal, sonra ən təzə xəbər.
+- Video modulu videonu artifact kimi verir, `youtube.yml` onu alır. Bir dövrədə bir video yüklənir: əvvəl sınaq videosu, sonra icmal, sonra yerli növ (9a), sonra ən təzə xəbər. Zəif növlər getmir (9a).
 - Yükləmədən əvvəl yoxlanır:
   - öz videomuzdurmu;
   - mənbə qaydasından keçirmi;
   - MP4 qutularına görə ölçüsü və müddəti necədir (ffprobe lazım deyil);
   - 24 saatlıq hədd, ara və fasilə.
 - Başlıq xəbərin başlığıdır, ən çox 100 simvol.
-- Təsvirdə xülasə (icmalda xəbərlərin siyahısı), «Ətraflı:» keçidi, mənbə, saytın bir sətirlik təqdimatı və `#8ulduz #xəbərlər #Shorts` var, ən çox 5000 bayt.
+- Təsvirdə ilk sətir «Ətraflı:» keçididir, sonra xülasə (icmalda xəbərlərin siyahısı), mənbə, saytın bir sətirlik təqdimatı və `#8ulduz #xəbərlər #Shorts` var, ən çox 5000 bayt.
 - Teqlər: 8ulduz, xəbərlər, bölmə adı və s., cəmi ≤ 500 simvol. Kateqoriya «News & Politics» (25), dil `az`, «uşaqlar üçün deyil».
 - Eyni video iki dəfə getmir:
   - yüklənənlərin nömrəsi, fayl izi və başlıq izi `.youtube/state.json`-da 30 gün saxlanır (actions/cache, içində açar yoxdur);
