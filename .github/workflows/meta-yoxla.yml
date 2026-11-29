@@ -30,10 +30,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           OLC_IDS: "46280397051 46274809532 46276682588 46281322384 46269337866 46266684272 46264129722 46261520131 46258994166 46256236463 46255159860 46253691169"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node .github/scripts/ortuk3-olc.cjs
+        run: node .github/scripts/aktyor-menbe.cjs
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         if: always()
         with:
-          name: ortuk3-olc
-          path: /tmp/ortuk3/
+          name: aktyor-menbe
+          path: /tmp/aktyor/
           retention-days: 7
