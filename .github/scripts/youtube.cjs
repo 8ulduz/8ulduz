@@ -55,15 +55,16 @@ const CHANNEL = dil("az").youtube.kanal;
 const FOREIGN_VIDEO = /(^|\.)(twimg\.com|twitter\.com|x\.com|youtube\.com|youtu\.be|tiktok\.com|tiktokcdn\.com|instagram\.com|cdninstagram\.com|facebook\.com|fbcdn\.net|fb\.watch|vk\.com|ok\.ru|rutube\.ru|dailymotion\.com|vimeo\.com)$/i;
 const SITE_URL = /^https:\/\/(www\.)?8ulduz\.az(\/[^\s<>"]*)?$/;
 // x (X-in çox baxılan videosundan montaj), dunya (dünya saytının videosu), kanal (Telegram/IG) — video-xeber.cjs storyFields.
-const KINDS = new Set(["xeber", "icmal", "hava", "valyuta", "bazar", "sinaq", "maraqli", "x", "dunya", "kanal"]);
+const KINDS = new Set(["xeber", "icmal", "hava", "valyuta", "bazar", "sinaq", "maraqli", "x", "dunya", "kanal", "hesab"]);
 // YouTube-a getməyən növlər (sahib, 2026-11-29: «YouTube-u əsas video mühərriki et … zəif qalan ümumi fakt videolarını YouTube-da
 // dayandır, yerli hadisə, hava, tıxac və idman mövzularına fokuslan»). Ölçü (kanalın 48 videosu, 22–28 noyabr, docs/youtube.md
 // «Növ üzrə baxış»): ümumi median 94,5; dünya bölməsi (dunya, x və dünya xəbəri) 5, maraqlı fakt 19. Valyuta, bazar və icmal
 // videosu kanala hələ getməyib — ümumi fakt/icmal növüdür, yerli hadisə deyil, standartda bağlıdır. Geri açmaq: Variables
 // YOUTUBE_ATLA (vergüllə siyahı; «-» — heç biri). Adi xəbərdə növ bölmədir: dünya bölməsinin xəbəri də «dunya» sayılır.
 // Yalnız YouTube-a aiddir: TikTok, Instagram və saytın seçiminə toxunmur.
-// hesab (video-hesab.cjs, başqa müəllifin videosu): YouTube-da reused content qaydası və strike riski — standartda getmir (dünya və X kimi).
-const ATLA = "maraqli,valyuta,bazar,icmal,dunya,x,hesab";
+// hesab (video-hesab.cjs, başqa müəllifin videosu) 2026-11-29-dan gedir (sahib: «getsin xəbərdarlıq gəlsə dayandırarıq»): söndürmə
+// HESAB_YOUTUBE=0; YouTube-dan siqnal gələndə özü dayanır (hesabDurum). Dünya və X üçün qərar verilməyib — standartda getmir.
+const ATLA = "maraqli,valyuta,bazar,icmal,dunya,x";
 // Bir dövrədə bir neçə fayl olanda yerli hadisə, hava və idman öndədir (tıxac xəbəri gündəm/cəmiyyət bölməsindədir).
 const YERLI = new Set(["hava", "idman", "bolgeler", "cemiyyet", "gundem"]);
 const RETRY_HTTP = new Set([500, 502, 503, 504]);
@@ -194,6 +195,50 @@ function policyReason(meta, policy) {
 const kindOf = m => (KINDS.has(m?.kind) ? m.kind : m?.sinaq ? "sinaq" : /^icmal-/.test(String(m?.id || "")) ? "icmal" : "xeber");
 // Seçim üçün növ: adi xəbərdə bölmə (dünya bölməsi → «dunya»), qalanında kindOf.
 const novOf = m => { const k = kindOf(m); return k === "xeber" ? (m.category === "dunya" ? "dunya" : clean(m.category) || "xeber") : k; };
+// --- Hesab videoları: YouTube-un siqnalı gələndə avtomatik dayanma (sahib, 2026-11-29) -------------------------------------------
+// Data API-dən oxunan siqnallar (youtube.readonly bəs edir; iş 46256207823): videos.list status.uploadStatus (rejected, failed, deleted),
+// status.rejectionReason / failureReason, contentDetails.regionRestriction (ölkələrdə bloklanıb), video cavabda yoxdur (silinib).
+// Görünməyənlər: strike (kanalın müəllif hüququ xəbərdarlığı) və Content ID iddiası (claim) — Data API vermir, yalnız YouTube Studio.
+// Dayanma state.hesabDur-dadır; yenidən açmaq yalnız sahibin qərarı ilə: Variables HESAB_YOUTUBE_ACIQ = dayanmanın nömrəsi (t).
+const HESAB_YOXLA_MIN = 10;   // yükləmədən bu qədər sonra (emal bitsin) yoxlanır
+function hesabSiqnali(v) {
+  if (!v) return "video YouTube-da tapılmadı (silinib)";
+  const st = v.status || {}, up = String(st.uploadStatus || "");
+  if (/^(rejected|failed|deleted)$/.test(up)) return `yükləmə «${up}»${st.rejectionReason ? ` — səbəb ${st.rejectionReason}` : st.failureReason ? ` — səbəb ${st.failureReason}` : ""}`;
+  const blok = v.contentDetails?.regionRestriction?.blocked;
+  if (Array.isArray(blok) && blok.length) return `${blok.length} ölkədə bloklanıb (${blok.slice(0, 5).join(", ")}${blok.length > 5 ? "…" : ""})`;
+  return "";
+}
+function hesabAc(state, env = process.env, now = Date.now(), log = () => {}) {
+  if (state.hesabDur && String(env.HESAB_YOUTUBE_ACIQ || "") === String(state.hesabDur.t)) {
+    log(`youtube: hesab videoları yenidən açıldı (sahib, HESAB_YOUTUBE_ACIQ=${state.hesabDur.t}; əvvəlki səbəb: ${state.hesabDur.sebeb})`);
+    (state.hesabYoxlandi ||= {})[state.hesabDur.v] = Math.floor(now / 1000);   // həmin video bir də dayandırmasın
+    delete state.hesabDur;
+  }
+  return state.hesabDur || null;
+}
+async function hesabDurum({ state, access, f, now = Date.now(), log = () => {}, env = process.env }) {
+  const sec = Math.floor(now / 1000);
+  if (hesabAc(state, env, now, log)) return state.hesabDur;
+  const ids = Object.values(state.posted || {}).filter(x => x?.k === "hesab" && /^[\w-]{11}$/.test(String(x.v || "")) && sec - (x.t || 0) >= HESAB_YOXLA_MIN * 60 && !state.hesabYoxlandi?.[x.v]).map(x => x.v);
+  for (let i = 0; i < ids.length; i += 50) {
+    const part = ids.slice(i, i + 50);
+    const r = await get(f, access, "videos", { part: "status,contentDetails", id: part.join(",") });
+    if (!r.ok) { log(`youtube: hesab videolarının statusu oxunmadı (${r.reason})`); return null; }
+    const by = new Map((r.data.items || []).map(v => [v.id, v]));
+    for (const id of part) {
+      const why = hesabSiqnali(by.get(id));
+      if (why) {
+        state.hesabDur = { t: sec, v: id, sebeb: why };
+        log(`::error::youtube: hesab videoları DAYANDIRILDI — https://youtu.be/${id}: ${why}. Yenidən açmaq sahibin qərarıdır: Variables HESAB_YOUTUBE_ACIQ=${sec}`);
+        return state.hesabDur;
+      }
+    }
+  }
+  return null;
+}
+const hesabReason = (m, env, dur) => (kindOf(m) !== "hesab" ? "" : env.HESAB_YOUTUBE === "0" ? "hesab videosu YouTube-da söndürülüb (HESAB_YOUTUBE=0)"
+  : dur ? `hesab videoları YouTube-da dayandırılıb (${dur.sebeb}; açmaq: HESAB_YOUTUBE_ACIQ=${dur.t})` : "");
 const atlaReason = (m, opt) => (m?.sinaq || !opt.atla.has(novOf(m)) ? "" : `«${novOf(m)}» növü YouTube-a getmir (zəif baxış; Variables YOUTUBE_ATLA ilə açılır)`);
 // Təsvirdəki keçid: saytın səhifəsi. Xəbər → paylaşma səhifəsi (https://www.8ulduz.az/<nömrə>?h=<saat>, social.cjs ilə eyni),
 // icmal → icmal səhifəsi, qalanı → video modulunun verdiyi url və ya ana səhifə. Başqa saytın keçidi təsvirə düşmür.
@@ -377,6 +422,8 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   if (missing.length) { ctx.log(`youtube: açar yoxdur (${missing.join(", ")}) — ötürülür. Qurulum: docs/youtube.md`); return res; }
   prune(state, now);
   const posted = state.posted;
+  hesabAc(state, env, now, ctx.log);
+  if (state.hesabDur) ctx.log(`::warning::youtube: hesab videoları dayandırılıb — ${state.hesabDur.sebeb} (https://youtu.be/${state.hesabDur.v}); açmaq: Variables HESAB_YOUTUBE_ACIQ=${state.hesabDur.t}`);
 
   // Namizədlər (şəbəkəsiz yoxlama).
   const list = [];
@@ -388,7 +435,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     if (!m.sinaq && now - at > opt.maxAgeH * 3600e3) { res.skipped.push([id, "köhnədir"]); ctx.log(`youtube: ötürülür (${opt.maxAgeH} saatdan köhnədir) — ${name}`); continue; }
     let buf;
     try { buf = fs.readFileSync(v.file); } catch { res.skipped.push([id, "fayl oxunmadı"]); continue; }
-    const why = foreignReason(m, buf, reels) || policyReason(m, policy) || atlaReason(m, opt) || shortsReason(mp4Info(buf), opt);
+    const why = foreignReason(m, buf, reels) || policyReason(m, policy) || atlaReason(m, opt) || hesabReason(m, env, state.hesabDur) || shortsReason(mp4Info(buf), opt);
     if (why) { res.skipped.push([id, why]); ctx.log(`youtube: ötürülür (${why}) — ${name}`); continue; }
     const h = "h:" + sha(buf), t = titleKey(m.title);
     if (posted[h] || (!m.sinaq && posted[t])) { ctx.log(`youtube: bu video (və ya bu başlıq) artıq yüklənib — ${name}`); continue; }
@@ -406,6 +453,11 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   try { tok = await token(f, env); ctx.mask(tok.access); }
   catch (e) { ctx.log(`youtube: ${e.message}`); res.failed.push(["token", e.code || "?"]); return res; }
   if (tok.scope && !UPLOAD_SCOPE.test(tok.scope)) { ctx.log("youtube: tokendə youtube.upload icazəsi yoxdur — tokeni yenidən alın (docs/youtube.md «Token»)"); res.failed.push([v.id, "scope"]); return res; }
+  // Hesab videoları: əvvəl yüklənənlərin YouTube statusu (rədd, silinmə, blok) — siqnal varsa hesab videosu bir də getmir.
+  if (READ_SCOPE.test(tok.scope) && Object.values(posted).some(x => x?.k === "hesab")) {
+    const dur = await hesabDurum({ state, access: tok.access, f, now, log: ctx.log, env });
+    if (dur && kindOf(v.m) === "hesab") { res.skipped.push([v.id, hesabReason(v.m, env, dur)]); return res; }
+  }
   const remember = (vid, dup = false) => { posted[v.id] = { t: sec, v: vid || "?", n: v.name, k: kindOf(v.m), ...(dup ? { d: 1 } : {}) }; posted[v.h] = { t: sec }; if (!v.m.sinaq) posted[v.t] = { t: sec }; };
 
   // Keş itsə də təkrar olmasın: kanalın son 50 videosunda eyni başlıq və ya eyni keçid varsa yüklənmir.
@@ -594,5 +646,5 @@ async function main() {
 }
 
 module.exports = { VED, policyOf, CHANNEL, ATLA, options, novOf, atlaReason, commentOf, comment, guessKind, statsTable, report, mp4Info, shortsReason, foreignReason, policyReason, kindOf, linkOf, titleOf, descriptionOf, tagsOf, resourceOf, readVideos,
-  quotaReset, token, channel, startUpload, sendFile, run, check, makeTestVideo, videoIdOf, TITLE_MAX, DESC_MAX, TAGS_MAX };
+  quotaReset, token, channel, hesabSiqnali, hesabAc, hesabDurum, hesabReason, startUpload, sendFile, run, check, makeTestVideo, videoIdOf, TITLE_MAX, DESC_MAX, TAGS_MAX };
 if (require.main === module) main().catch(e => { console.error(String(e?.message || e).slice(0, 300)); process.exitCode = 1; });

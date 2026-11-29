@@ -106,6 +106,17 @@ async function hesabSiqnal(sx, env, f = globalThis.fetch) {
   return rows;
 }
 
+// Sahibə Telegram xəbərdarlığı: SAHIB_TELEGRAM (sahibin bota yazdığı şəxsi söhbətin nömrəsi) və TELEGRAM_BOT_TOKEN verilibsə.
+// Xəbər kanalına (TELEGRAM_CHAT) daxili xəbərdarlıq yazılmır.
+async function sahibeYaz(env, text, f = globalThis.fetch) {
+  if (!env.SAHIB_TELEGRAM || !env.TELEGRAM_BOT_TOKEN) { console.log("qaynar-hesabat: SAHIB_TELEGRAM verilməyib — Telegram xəbərdarlığı yoxdur (iş qırmızıdır)"); return false; }
+  try {
+    const r = await f(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ chat_id: env.SAHIB_TELEGRAM, text, disable_web_page_preview: true }), signal: AbortSignal.timeout(15000) });
+    return r.ok;
+  } catch { return false; }
+}
+
 async function main() {
   const env = process.env;
   let state = {};
@@ -125,11 +136,22 @@ async function main() {
     for (const w of r.xeber) console.log(`::warning::hesab videosu: ${w} — ${r.title}`);
   }
   if (!hs.length) L.push("| son 3 gündə hesab videosu yoxdur | | |");
+  // YouTube: hesab videolarının avtomatik dayanması (youtube.cjs hesabDurum; youtube-state keşi yalnız oxunur).
+  let yt = {};
+  try { yt = JSON.parse(fs.readFileSync(env.YOUTUBE_STATE || ".youtube/state.json", "utf8")) || {}; } catch {}
+  const dur = yt.hesabDur;
+  L.push("", dur ? `**YouTube: hesab videoları DAYANDIRILIB** (${baku(Number(dur.t) * 1000)}): ${dur.sebeb} — https://youtu.be/${dur.v}. Yenidən açmaq sahibin qərarıdır: Variables \`HESAB_YOUTUBE_ACIQ=${dur.t}\`.`
+    : `YouTube: hesab videoları gedir (${Object.values(yt.posted || {}).filter(x => x?.k === "hesab").length} video yüklənib, siqnal yoxdur). Strike və Content ID iddiası API-də görünmür — YouTube Studio.`);
+  if (dur) {
+    console.log(`::error::YouTube: hesab videoları dayandırılıb — ${dur.sebeb} (https://youtu.be/${dur.v}); açmaq: HESAB_YOUTUBE_ACIQ=${dur.t}`);
+    await sahibeYaz(env, `8ulduz.az — YouTube: hesab videoları avtomatik DAYANDIRILDI.\nSəbəb: ${dur.sebeb}\nVideo: https://youtu.be/${dur.v}\nYenidən açmaq: Variables HESAB_YOUTUBE_ACIQ=${dur.t}`);
+    process.exitCode = 1;   // iş qırmızı: GitHub sahibə bildiriş göndərir (dayanma qalanadək hər gün)
+  }
   const t2 = L.join("\n") + "\n";
   console.log(t2);
   if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, t2);
   fs.writeFileSync("qaynar-hesabat.json", JSON.stringify({ at: new Date().toISOString(), rows, hesab: hs }, null, 1));
 }
 
-module.exports = { HESABLAR, eyni, muqayise, cedvel, siqnalHokmu };
+module.exports = { HESABLAR, eyni, muqayise, cedvel, siqnalHokmu, sahibeYaz };
 if (require.main === module) main().catch(e => { console.error(`qaynar-hesabat: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });
