@@ -85,6 +85,39 @@ class StoryPagesTest(unittest.TestCase):
                 updater.write_story_pages([], now=updater.time.time() + 31 * 86400)
                 self.assertFalse((pathlib.Path(tmp) / 'xeber' / ('1' * 16)).exists(), '30 gündən sonra silinir')
 
+    def test_a_written_page_is_checked_again_when_the_rule_changes(self):
+        """QIRMIZI XƏTT 2 (kod auditi 2026-11-29): səhifə yazılanda qapıdan keçir və 30 gün saytda qalır. Qayda sonradan dəyişəndə
+        (mənbə siyahıdan çıxır) lentdən çıxmış xəbərin səhifəsi yenidən yoxlanmırdı. İndi səhifənin öz sətri hər dövrə (hissə-hissə)
+        bugünkü qaydadan keçir: alt mənbəsi düşən səhifə yenidən yazılır, özü keçməyən səhifə silinir."""
+        cp, sid, other = updater.content_policy, '7' * 16, '8' * 16
+        allowed = cp.source_allowed
+        with tempfile.TemporaryDirectory() as tmp, patch.object(updater, 'STORY_DIR', pathlib.Path(tmp) / 'xeber'):
+            page = pathlib.Path(tmp) / 'xeber' / sid / 'index.html'
+            updater.write_story_pages([self.story(sid), self.story(other)])
+            self.assertEqual(updater.write_story_pages([])[sid][1], 4, 'xəbər lentdən çıxıb, səhifəsi qalır: 4 mənbə')
+            self.assertIn('axar.az/x/', page.read_text(encoding='utf-8'))
+            # 1. Axar.az siyahıdan çıxır: səhifə yenidən yazılır, mənbə səhifədə və sayda qalmır
+            with patch.object(cp, 'source_allowed', lambda s, u: 'axar.az' not in (u or '') and allowed(s, u)):
+                index = updater.write_story_pages([])
+            text = page.read_text(encoding='utf-8')
+            self.assertNotIn('axar.az', text)
+            self.assertIn('3 mənbə', text)
+            self.assertEqual((index[sid][1], index[sid][3]), (3, updater.STORY_VER))
+            self.assertIn('report.az/x/', text, 'qalan mənbələr yerindədir')
+            # 2. Əsas mənbə (APA) siyahıdan çıxır: hər iki səhifə və siyahıdakı sətirlər silinir
+            with patch.object(cp, 'source_allowed', lambda s, u: 'apa.az' not in (u or '') and allowed(s, u)):
+                index = updater.write_story_pages([])
+            self.assertEqual(index, {})
+            self.assertFalse(page.exists())
+            self.assertFalse((pathlib.Path(tmp) / 'xeber' / other).exists())
+            self.assertEqual(updater.json.loads((pathlib.Path(tmp) / 'xeber' / 'index.json').read_text(encoding='utf-8')), {})
+
+    def test_the_recheck_walks_the_whole_list_in_slices(self):
+        self.assertGreaterEqual(updater.STORY_RECHECK, 1000, '22 min səhifə bir saata yaxın müddətdə tam dövr edir')
+        src = __import__('inspect').getsource(updater.write_story_pages)
+        self.assertIn('int(now // 240) % (len(ids) // STORY_RECHECK + 1) * STORY_RECHECK', src, 'hər dövrə siyahının növbəti hissəsi')
+        self.assertNotIn('fetch(', src, 'şəbəkə sorğusu yoxdur')
+
     def test_story_pages_are_in_the_sitemap_and_linked_from_their_section(self):
         sid = '4' * 16
         with tempfile.TemporaryDirectory() as tmp:
