@@ -1,45 +1,39 @@
 name: Meta açarı və görünmə
-# Facebook/Instagram açarının sağlamlığı (etibarlılıq, müddət, icazələr, səhifədə hüquq) və paylaşımların görünməsi
-# (son Reels-in baxışı). Yalnız oxuyur, heç nə paylaşmır, main-ə və sayta yazmır. Qaydalar: .github/scripts/meta-yoxla.cjs,
-# qurulum: docs/sosial-video.md «Meta açarı: yoxlama və yeniləmə». Problem olsa iş qırmızı olur, səbəb işin xülasəsindədir.
-
+# BUDAQ claude/ortuk3-olc: birdəfəlik ölçü — yeni son qapı (OCR + ASS).
+# Yalnız oxuyur, heç nə paylaşmır. main-ə birləşmir.
 on:
   workflow_dispatch:
-  schedule:
-    # Hər bazar ertəsi 09:23 (Bakı): açarın müddəti və ya icazəsi gözlənilmədən bitməsin.
-    - cron: "23 5 * * 1"
-  pull_request:
-    paths:
-      - .github/scripts/meta-yoxla.cjs
-      - .github/workflows/meta-yoxla.yml
-      - tests/meta-yoxla.test.cjs
-
 permissions:
   contents: read
-
-concurrency:
-  group: meta-yoxla-${{ github.ref }}
-  cancel-in-progress: true
-
+  actions: read
 jobs:
-  yoxla:
+  olc:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 1
-          sparse-checkout: |
-            .github/scripts/meta-yoxla.cjs
-            tests/meta-yoxla.test.cjs
-          sparse-checkout-cone-mode: false
-      - name: Test
-        run: node --test tests/meta-yoxla.test.cjs
-      - name: Açar və görünmə
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          path: old
+          fetch-depth: 1
+          persist-credentials: false
+      - name: ffmpeg və şrift
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg fonts-roboto-unhinted unzip >/dev/null
+      - name: Örtük ölçüsü
         env:
-          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
-          IG_USER_ID: ${{ vars.IG_USER_ID }}
-          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
-          META_ROLE_MAX: ${{ vars.META_ROLE_MAX }}
-        run: node .github/scripts/meta-yoxla.cjs
+          GH_TOKEN: ${{ github.token }}
+          OLC_IDS: "46280397051 46274809532 46276682588 46281322384 46269337866 46266684272 46264129722 46261520131 46258994166 46256236463 46255159860 46253691169"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node .github/scripts/ortuk3-olc.cjs
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        if: always()
+        with:
+          name: ortuk3-olc
+          path: /tmp/ortuk3/
+          retention-days: 7
