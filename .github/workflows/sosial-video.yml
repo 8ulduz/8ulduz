@@ -32,7 +32,11 @@ on:
         type: choice
         options: [avtomatik, hava, xeber, maraqli, dunya, x, kanal, hesab]
         default: avtomatik
-  # PR-da nümunə xəbərdən video hazırlanır və yoxlanır (paylaşılmır): kadrlar artefaktdadır.
+      numune:
+        description: 'Yad örtük nümunələrini real Gemini ilə yoxla (kvota işlədir; adətən lazım deyil)'
+        type: boolean
+        default: false
+  # PR-da nümunə xəbərdən video hazırlanır və yoxlanır (paylaşılmır): kadrlar artefaktdadır. PR-a canlı Gemini açarı verilmir.
   pull_request:
     paths:
       - .github/scripts/video-xeber.cjs
@@ -53,6 +57,7 @@ on:
       - .github/scripts/video-hesab.cjs
       - .github/scripts/video-yazi.cjs
       - .github/scripts/video_yazi.py
+      - .github/scripts/gemini-say.cjs
       - .github/scripts/video_ses.py
       - .github/scripts/dil-yoxla.cjs
       - .github/scripts/dil_oxu.py
@@ -86,6 +91,11 @@ jobs:
     if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.paylas)
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    # Gemini kvota dəftəri (gemini-say.cjs; koordinator, 2026-11-29: pulsuz günlük limit 18:17 UTC-də bitdi, ~350 sorğunun kimin etdiyi
+    # bilinmirdi). Hər sorğu məqsədi ilə sayılır; dəftər keşlənən qovluqdadır (canlı iş yazır, önizləmə yazmır), hər addımın sonunda
+    # xülasəyə bir sətir düşür, gündəlik hesabat (qaynar-hesabat.yml) cədvəl verir.
+    env:
+      GEMINI_SAY_FAYL: .sosial-video/gemini.json
     # PR-da iki nümunə: xəbər (tests/fixtures/video-xeber.json) və hava (tests/fixtures/video-hava.json). Qalan hallarda bir iş (avto):
     # seçim özü qərar verir — hava vaxtıdırsa hava, yoxsa xəbər (bir pəncərədə bir video, pipeline.sh video_loop).
     strategy:
@@ -127,6 +137,7 @@ jobs:
             .github/scripts/video-hesab.cjs
             .github/scripts/video-yazi.cjs
             .github/scripts/video_yazi.py
+            .github/scripts/gemini-say.cjs
             .github/scripts/veb-video.cjs
             .github/scripts/video_ses.py
             .github/scripts/video_qrup.py
@@ -266,7 +277,7 @@ jobs:
           OPEN_METEO_API_KEY: ${{ secrets.OPEN_METEO_API_KEY }}
           # Sahib 2026-11-22: «Xəbər uzun olsun biraz və videogörüntü olsun o xəbərə uyğun» (video-ssenari.cjs). Biri yoxdursa
           # həmin hissə ötürülür: mətn mənbənin öz cümlələrindən, fon tünd göy. Gemini kadrları da seçimin içində yoxlayır (media qaydası).
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}   # PR canlı açarın kvotasından yemir
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           # Bank klipləri (Pixabay, Pexels) 2026-11-29-dan söndürülüb: görüntü mənbə videosu, xəbərin şəkilləri, yoxdursa xəbər kartı.
@@ -524,14 +535,16 @@ jobs:
         if: steps.sec.outputs.hazir == '1' && steps.yoxla.outcome == 'success'
         continue-on-error: ${{ github.event_name == 'pull_request' }}
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}   # PR canlı açarın kvotasından yemir
         run: node .github/scripts/video-ortuk.cjs yoxla video-out/video.mp4 video-out/video.json
       # Daimi nümunə (koordinator, 2026-11-29): aktyor klipi (iş 46280397051) — mənbənin çəhrayı fonlu altyazısı bizim blokun altında idi və
       # paylaşıldı. Son qapı (OCR + bizim ASS sətirləri) onu buraxsa PR qırmızıdır; Gemini cavab verməsə yalnız xəbərdarlıq.
       - name: Yad örtük nümunələri (aktyor saxlanmalı, proyektor keçməli; PR)
-        if: github.event_name == 'pull_request' && matrix.tur == 'xeber'
+        # Kvota (koordinator, 2026-11-29): PR-da açar verilmir — nümunələr qeydə alınmış cavabla tests/video-ortuk.test.cjs-də yoxlanır, burada
+        # yalnız xəbərdarlıq olur. Real Gemini ilə yoxlama əl ilə: workflow_dispatch, «numune» işarəli (paylaşmadan).
+        if: (github.event_name == 'pull_request' && matrix.tur == 'xeber') || (github.event_name == 'workflow_dispatch' && inputs.numune)
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}   # PR canlı açarın kvotasından yemir
         run: node .github/scripts/video-ortuk.cjs numune
       # PR: oxunuş qapısının üç halı nümunə videonun öz faylları ilə (2026-11-29, koordinator: diktorsuz video keçməli, oxunuşlu + hesabatsız
       # saxlanmalı, oxunuşlu + hesabatlı hesabata görə). Diktorsuz hal üçün video.json-un nüsxəsində «voice» söndürülür.

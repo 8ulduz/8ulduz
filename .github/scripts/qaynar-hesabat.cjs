@@ -178,6 +178,8 @@ async function main() {
     process.exitCode = 1;   // iş qırmızı: GitHub sahibə bildiriş göndərir (dayanma qalanadək hər gün)
   }
   L.push("", ...saatbasaat(state, Date.now()), "", ...futbolSay(state, Date.now()));
+  // Gemini kvotası (gemini-say.cjs): canlı video xəttinin sorğuları məqsədi ilə — bu gün və son 7 kvota günü.
+  try { L.push("", ...require("./gemini-say.cjs").hesabat(process.env, Date.now())); } catch (e) { L.push("", `Gemini kvota dəftəri oxunmadı: ${String(e?.message || e).slice(0, 120)}`); }
   const t2 = L.join("\n") + "\n";
   console.log(t2);
   if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, t2);

@@ -467,7 +467,8 @@ test("kanal: the workflow ships the module and the list, passes the switches and
   for (const v of ["TELEGRAM_VIDEO", "TELEGRAM_GUNDE", "TELEGRAM_ARA_MIN", "INSTAGRAM_VIDEO", "INSTAGRAM_GUNDE", "INSTAGRAM_ARA_MIN", "IG_USER_ID", "FB_GRAPH_VERSION"]) assert.ok(wf.includes(`${v}: \${{ vars.${v} }}`), v);
   const sa = wf.indexOf("- name: Xəbər seç"), secStep = wf.slice(sa, wf.indexOf("\n      - ", sa + 10));
   assert.ok(secStep.includes("FB_PAGE_TOKEN: ${{ github.event_name != 'pull_request' && secrets.FB_PAGE_TOKEN || '' }}") && /Business Discovery/.test(secStep) && /jurnala düşmür/.test(secStep));
-  assert.ok(secStep.includes("GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}"), "kadrları seçim addımı yoxlayır");
+  // PR-a canlı açar verilmir (kvota, 2026-11-29: tests/gemini-say.test.cjs); canlı işdə və əl ilə önizləmədə açar seçim addımındadır.
+  assert.ok(secStep.includes("GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}"), "kadrları seçim addımı yoxlayır");
   assert.ok(wf.indexOf("- name: ffmpeg və şrift") > 0 && wf.indexOf("- name: ffmpeg və şrift") < sa, "ffmpeg seçimdən əvvəl");
   assert.ok(!wf.includes("Kanal: kadrları yoxla") && !wf.includes("kanal-kadr"), "ayrıca addım yoxdur (iş 45960946624)");
   assert.match(wf, /options: \[avtomatik, hava, xeber, maraqli, dunya, x, kanal, hesab\]/);
