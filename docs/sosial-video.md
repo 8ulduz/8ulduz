@@ -436,6 +436,63 @@ Hamısı `.github/scripts/video-ortuk.cjs`-dadır. Bütün növlərə şamil olu
 - «8»-dən sonra öz çəkdiyimiz vektor kompas: ağ halqa, ağ dördbucaqlı ulduz, narıncı şimal ucu (`KOMPAS`, `kompasli`). Kənar şəkil yoxdur.
 - Hava və başqa növlərin vədi dəyişməyib.
 
+## Düzüm: blok aşağıda, mənbə sətri yoxdur, kompas gülü (sahib, 2026-11-29)
+
+**Mənbə sətri.** Sahibin sözləri: «mənbə sətri lazımdırmı? bizdən başqa heç bir hesabda olmur». Risk soruşulanda (loqosu silinmiş videoda müəllif adı da olmasa, şikayətdə müdafiə zəifdir) cavabı: «şikayət olsa baxarıq. hələ lazım deyil» → «heç harda saxlama». Bu qərar 2026-11-26-nın «mənbə göstərilməklə» qeydini videolar üçün əvəz edir.
+
+- **Kadr.** Xəbər, X, dünya, hesab və qaynar hadisə videolarında «tarix · Mənbə: … · Görüntü: …» sətri yoxdur. Görüntüsüz kartda da mənbə sətri yoxdur.
+- **Paylaşım mətni.** Facebook və Instagram mətnində «Görüntü: …», YouTube təsvirində «Mənbə: …» yoxdur. TikTok mətnində əvvəldən də yox idi. «Ətraflı» və abunə çağırışı qalır.
+- **Geri qaytarma:** `VIDEO_MENBE=1` (Variables). Sətir kadrda da, mətndə də qayıdır.
+  - Kadrda xətt 64 px yuxarı qalxır ki, sətir lentin 4:5 kəsiyində qalsın.
+  - Sətir düymə sütununa girmir: sığmırsa əvvəl tarix düşür, sonra mənbə adları birə enir («və daha N sayt»). Görüntünün müəllifi həmişə qalır.
+- **Dəyişməyənlər.**
+  - `video.json`, jurnal və gündəlik hesabat mənbəni əvvəlki kimi yazır (`source`, `menbeVideo.kredit`, `muellif`).
+  - YouTube/TikTok-un mənbə qaydası süzgəcləri və hesab videosunun avtomatik dayanması (#451) olduğu kimi qalır.
+  - Hava (Open-Meteo, CC BY 4.0) və maraqlı (Vikipediya) atribusiyası lisenziya tələbidir, o da qalır.
+- Saytdakı xəbərlərin mənbə keçidləri və `content_policy` bu qərara aid deyil.
+
+**Blok aşağıda.** Sahib Instagram-da «Şamaxı» videosunun ekran şəklini göndərdi: «işarələdiyim hissələrdən istifadə edib aşağı çəkə bilərikmi yazıları?». Ekran şəklindən ölçü (610×1356, video hündürlüyə görə doldurur, miqyas 0,615):
+
+| Nə | Kadrda (1080×1920) |
+|---|---|
+| Instagram-ın hesab sətri | y ≈ 1697-dən aşağı |
+| Düymə sütunu (bəyən, şərh, paylaş, saxla) | x ≈ 925-dən sağda, y ≈ 1155-dən aşağı |
+| Hündür telefonda yan kəsilmə | hər tərəfdən ≈ 44 px |
+| Lentin 4:5 kəsiyi | y 285–1635 |
+
+- **Xətt** 1560-dan 1645-ə endi; Instagram-ın yazısına 46 px qalır.
+- **Altyazı** 4:5 kəsiyinin sərhədində bitir (≤ 1635).
+- **Başlıq sətirləri** ayrıca yazılır, addım 1,04 × ölçü. libass-ın 1,17-si iri ölçüdə sətirlər arasında boşluq qoyurdu — sahibin işarələdiyi yer bu idi.
+- **Aralar** daralıb: loqo 16 → 12, başlıq–altyazı 14 → 10, altyazı–xətt 14 → 10.
+- **Nəticə:** 3 sətirlik 96 başlıqda blokun yuxarısı 1037-dən 1159-a düşdü (122 px aşağı). Qazanılan yer görüntüyə qalır.
+
+**Platformaların zonası.** Dörd platformanın rəsmi rəqəmi yalnız reklam üçündür:
+- Meta Reels: üst 14%, alt 35% (672 px), yanlar 6%;
+- TikTok və YouTube Shorts: alt ~660–672 px.
+
+Adi post üçün rəsmi rəqəm yoxdur; qeyri-rəsmi mənbələr alt üçün ~300–320 px deyir. Reklam həddi tətbiq olunsaydı, blok aşağı yox, yuxarı qalxmalı olardı. Ona görə ölçü sahibin ekran şəklidir. YouTube və TikTok işləri 2026-11-27-dən bu videonu almır («skipped»): video hazırda yalnız Facebook və Instagram-a gedir. Onlar açılanda öz ekran şəkilləri ilə ölçülməlidir; lazım olsa ayrıca render (yalnız o işlərdə, FB/IG-ni ləngitmədən) təklif olunacaq.
+
+**Yoxlama.** `tests/video-duzum.test.cjs` kadrın hər mətninin qutusunu ASS-dən hesablayır (mövqe, hizalama, şrift ölçüsü, en) və aşağıdakılara qarşı yoxlayır (`PLATFORMA`, `video-xeber.cjs`):
+- Instagram maskası: alt zona, düymə sütunu, yan kəsilmə;
+- 4:5 kəsiyi.
+
+Yoxlama dörd başlıq uzunluğunda, mənbə sətri ilə və onsuz aparılır.
+
+**Kompas gülü.** Sahibin tələbi: «kompas işarəsində 4 əsas 4 əlavə 8 istiqamət olmalıdır». Bu, öz vektorumuzdur, şəkil faylı yoxdur:
+- 4 əsas uzun şüa (60 px): ağ, şimal narıncı;
+- 4 ara qısa şüa (36 px): boz-mavi;
+- hər şüa iki üçbucaqdır (açıq və kölgəli yarı).
+
+Diametr 120 px-dir, vəd şriftinin ~1,7 qatı. Vəd sətri 60-dan 72-yə böyüdü. Test şüa sayını (4 + 4) və bucaqları yoxlayır.
+
+**Yad örtük zolağı: böyüdüb kəsmə.** Koordinator: avtobus klipində zolaq üçün tünd panel blokun altında ~270 px boş sahə qoyurdu. İndi blokun zonasına düşən zolaq kadrın aşağısındadırsa, klip ən çox 1,35 dəfə böyüdülür və yuxarıdan tutulur. Zolağın üst kənarı kadrın altından çıxır, panel lazım olmur, görüntü bütün kadrı tutur.
+- Avtobus klipi: zolaq 0,755-dən başlayır, böyütmə 1,335 dəfə.
+- Zolaq ortadadırsa, daha çox böyütmək kadrın yarısını aparardı; o halda panel qalır.
+- Panel və böyütmə yalnız geniş zolaq üçündür (kadr eninin ≥ 50%-i). Kiçik loqo və su nişanı blokun zonasında da delogo ilə silinir: avtobus klipində y 0,60-dakı kiçik «MaraqliTV» nişanı əvvəl bütün klipi panelə salırdı.
+- Söndürmək: `VIDEO_ZUM=0` (həmişə panel).
+
+Bu yol seçildi, çünki görüntü bizim adi görünüşdə qalır: tam kadr, blok keçidin üstündə. Panel isə yalnız örtüyü gizlədir.
+
 ## Seçimlərimiz
 
 | Nə | Nə etdik | Niyə |
@@ -1151,6 +1208,8 @@ Açar `FB_PAGE_TOKEN` artıq var (social.yml ilə eyni sirr). Açar yoxdursa iş
 | `VIDEO_MIN_SOURCES` | `SOCIAL_MIN_SOURCES` və ya 4 | neçə mənbə yazanda |
 | `VIDEO_BANK` | (bağlı) | `1` — Pixabay/Pexels bank klipləri yenə axtarılır (2026-11-29-dan söndürülüb: görüntü mənbə videosu, xəbərin şəkilləri, yoxdursa xəbər kartı) |
 | `VIDEO_SEKIL` | (açıq) | `0` — xəbərin şəkilləri videoya düşmür: mənbə videosu yoxdursa xəbər kartı |
+| `VIDEO_MENBE` | (bağlı) | `1` — mənbə/kredit sətri kadrda və paylaşım mətnində qayıdır (sahib, 2026-11-29: «heç harda saxlama»; «Düzüm» bölməsi) |
+| `VIDEO_ZUM` | (açıq) | `0` — yad örtük zolağı həmişə tünd panellə örtülür (böyüdüb kəsmə yox) |
 | `MENBE_VIDEO` | (açıq) | `0` — xəbərin mənbə saytındakı video götürülmür (xəbərin şəkilləri və ya xəbər kartı); öz görüntülü xəbərin növbəsi (2 mənbə, X/dünyadan əvvəl) də bağlanır |
 | `MENBE_YAYIM` | (bağlı) | `1` — oyun, film, klip kadrı da götürülür (platformaların avtomatik hüquq yoxlaması riski) |
 | `DUNYA_VIDEO` | (açıq) | `0` — dünya videoları hazırlanmır |

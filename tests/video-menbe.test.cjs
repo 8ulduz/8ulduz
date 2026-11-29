@@ -145,9 +145,15 @@ test("mənbə videosu: the post text credits the footage the montage really used
   // Paylaşma: mətnə gedən giriş montajın nəticəsi (video.json menbeVideo, goruntu) ilə birləşdirilir.
   const sv = read(".github/scripts/sosial-video.cjs");
   assert.ok(/const gorunen = meta\.menbeVideo \|\| meta\.sekil \? \{ goruntu: \[\{ p: "Mənbə" \}\], goruntuMenbe: meta\.goruntu \} : \{\};/.test(sv) && /net\.post\(\{ \.\.\.x, \.\.\.gorunen,/.test(sv));
-  assert.match(SV.fbText({ ...x, goruntu: [{ p: "Mənbə" }], goruntuMenbe: "Bizim.Media" }), /Görüntü: Bizim\.Media/);
-  assert.match(SV.igText({ ...x, goruntu: [{ p: "Mənbə" }], goruntuMenbe: "Bizim.Media" }), /Görüntü: Bizim\.Media/);
-  assert.match(SV.igText(x), /Görüntü: Pixabay/, "mənbə videosu montajda işlənməyibsə bank krediti");
+  // Sahib, 2026-11-29 («heç harda saxlama»): standartda mətndə mənbə yoxdur; VIDEO_MENBE=1 olanda montajın krediti qayıdır.
+  const mx = { ...x, goruntu: [{ p: "Mənbə" }], goruntuMenbe: "Bizim.Media" };
+  for (const t of [SV.fbText(mx), SV.igText(mx), SV.igText(x)]) assert.doesNotMatch(t, /Görüntü|Bizim\.Media|Pixabay/);
+  const menbeIle = fn => { const o = process.env.VIDEO_MENBE; process.env.VIDEO_MENBE = "1"; try { return fn(); } finally { if (o === undefined) delete process.env.VIDEO_MENBE; else process.env.VIDEO_MENBE = o; } };
+  menbeIle(() => {
+    assert.match(SV.fbText(mx), /Görüntü: Bizim\.Media/);
+    assert.match(SV.igText(mx), /Görüntü: Bizim\.Media/);
+    assert.match(SV.igText(x), /Görüntü: Pixabay/, "mənbə videosu montajda işlənməyibsə bank krediti");
+  });
   // Montaj: mənbə videosu oxunursa yeganə klipdir və video.json-da nişanlanır (koda baxış — ffmpeg burada işləmir).
   const vx = read(".github/scripts/video-xeber.cjs");
   assert.ok(/if \(mv\) \{ clips = \[mv\];/.test(vx) && /menbeVideo: true/.test(vx) && typeof V.menbeKlip === "function");

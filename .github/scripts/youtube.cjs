@@ -265,7 +265,8 @@ function descriptionOf(m, link = linkOf(m)) {
   const src = k === "icmal" ? [] : [...new Set([m.source, ...items.map(x => x.source)].map(clean).filter(Boolean))].slice(0, 5);
   // Keçid ilk sətirdədir (sahib, 2026-11-29): YouTube təsvirin yalnız başını göstərir, qalanı «daha çox» altındadır.
   const head = fmt(Yt.etrafli, { link });
-  const tail = [abuneLine(m), src.length ? fmt(Yt.menbe, { adlar: src.join(", ") }) : "", Yt.tagline, hashtagsOf(m)].filter(Boolean).join("\n\n");
+  // «Mənbə: …» sətri yalnız VIDEO_MENBE=1 olanda (sahib, 2026-11-29: «heç harda saxlama»); mənbə qaydası süzgəci (policyReason) dəyişmir.
+  const tail = [abuneLine(m), src.length && process.env.VIDEO_MENBE === "1" ? fmt(Yt.menbe, { adlar: src.join(", ") }) : "", Yt.tagline, hashtagsOf(m)].filter(Boolean).join("\n\n");
   const body = [sum, list].filter(Boolean).join("\n\n");
   const room = DESC_MAX - Buffer.byteLength(noAngle(`${head}\n\n${tail}`)) - 4;
   return noAngle([head, body ? cutBytes(body, room) : "", tail].filter(Boolean).join("\n\n"));

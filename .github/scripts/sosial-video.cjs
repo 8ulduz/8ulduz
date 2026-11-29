@@ -573,8 +573,9 @@ const P = () => dil().paylasim;
 // Mövzu etiketləri (Gemini, video-ssenari.cjs hashtags) əvvəl, sonra ümumilər.
 const tag = x => [...(x.hashtags || []).map(t => `#${t}`), ...P().etiketler].join(" ");
 // Facebook: keçid basılır — postun mətnində saytdakı xəbər (paylaşma səhifəsi: önizləmə + saytda açılır).
-// Pexels və Pixabay xahişi: görüntünün haradan olduğunu göstərin.
-const credit = x => (x.goruntu?.length ? `\n\n${fmt(P().goruntu, { menbe: x.goruntuMenbe || "Pexels" })}` : "");
+// «Görüntü: …» (Pexels və Pixabay xahişi idi) — sahib, 2026-11-29: mənbə sətri «heç harda saxlama»; VIDEO_MENBE=1 qaytarır. Hava
+// (Open-Meteo, CC BY 4.0) və maraqlı (Vikipediya) atribusiyası lisenziya tələbidir, qalır. video.json və jurnal mənbəni yazmağa davam edir.
+const credit = x => (VX.menbeAcik() && x.goruntu?.length ? `\n\n${fmt(P().goruntu, { menbe: x.goruntuMenbe || "Pexels" })}` : "");
 // Hava videosu: Open-Meteo-nun CC BY 4.0 atribusiyası (kredit və lisenziya), «model proqnozu, rəsmi xəbərdarlıq deyil» (saytın hava səhifəsi
 // kimi), görüntü bankı. Etiketlər hava etiketləridir (#xəbərlər yox).
 const havaKredit = x => `Hava məlumatı: Open-Meteo.com, model proqnozu (CC BY 4.0). Rəsmi proqnozu Milli Hidrometeorologiya Xidməti verir.${x.goruntu?.length ? `\nGörüntü: ${x.goruntuMenbe || "Pixabay"}` : ""}`;

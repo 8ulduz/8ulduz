@@ -118,7 +118,11 @@ test("youtube: an own vertical video goes up once as a public Short with the sit
   assert.equal(meta.snippet.defaultLanguage, "az");
   assert.match(meta.snippet.title, /^Bakıda yeni metro stansiyası açılır/);
   assert.ok(meta.snippet.description.includes(`Ətraflı: https://www.8ulduz.az/${NEWS}?h=26112211`), meta.snippet.description);
-  assert.match(meta.snippet.description, /Mənbə: APA/);
+  // Sahib, 2026-11-29 («heç harda saxlama»): təsvirdə «Mənbə: …» yoxdur; VIDEO_MENBE=1 olanda qayıdır. Mənbə qaydası süzgəci dəyişmir.
+  assert.doesNotMatch(meta.snippet.description, /Mənbə:|APA/);
+  process.env.VIDEO_MENBE = "1";
+  try { assert.match(Y.descriptionOf({ ...meta.snippet, source: "APA", kind: "xeber", text: "Mətn." }, "https://www.8ulduz.az/"), /Mənbə: APA/); }
+  finally { delete process.env.VIDEO_MENBE; }
   assert.match(meta.snippet.description, /#metro #Bakı #8ulduz #xəbərlər #Shorts$/);
   assert.ok(meta.snippet.tags.includes("8ulduz") && meta.snippet.tags.includes("gündəm") && meta.snippet.tags.includes("metro"));
   assert.match(logs.join("\n"), /yükləndi — https:\/\/www\.youtube\.com\/shorts\/vid123 \(public\)/);
