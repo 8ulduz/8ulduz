@@ -6,8 +6,10 @@ Bakupost-un «Nazir bu xəbəri prezidentə ağlayaraq çatdırdı» xəbəri (T
 Qayda: başlıqda ad yoxdursa xəbər Zuğulbaya yalnız sübutla düşür — xülasədə, (yavaş dövrədə oxunan) səhifənin girişində və ya eyni
 hadisənin kartında. Mətndə birinci rəhbər başqasıdırsa heç vaxt. Sürətli dövrə səhifə soruşmur: yalnız data/zugulba.json-u oxuyur
 (tests/test_red_lines.py FastCycleTest). Buradakı səhifələr real saytların quruluşundandır (Publika.az, Bakupost, bizim.media, Ordu.az)."""
+import contextlib
 import datetime
 import importlib.util
+import io
 import json
 import os
 import pathlib
@@ -384,11 +386,14 @@ class WatcherTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = pathlib.Path(tmp)
             (tmp / "news.json").write_text(json.dumps({"articles": [row("https://a/1", "İlham Əliyev qonağı qəbul edib", category="prezident")]}), encoding="utf-8")
-            with patch.dict(os.environ, {"GITHUB_OUTPUT": str(tmp / "out"), "GITHUB_STEP_SUMMARY": str(tmp / "sum")}):
+            # Çıxış tutulur: skriptin «::error::» sətri sınaq jurnalına düşəndə Actions onu hər PR-da xəta qeydi kimi göstərirdi.
+            said = io.StringIO()
+            with patch.dict(os.environ, {"GITHUB_OUTPUT": str(tmp / "out"), "GITHUB_STEP_SUMMARY": str(tmp / "sum")}), contextlib.redirect_stdout(said):
                 self.assertEqual(yoxla.main([str(tmp / "news.json"), "--out", str(tmp / "hesabat.md")]), 0)
                 self.assertEqual((tmp / "out").read_text(encoding="utf-8"), "say=0\n")
                 self.assertIn("təmizdir", (tmp / "hesabat.md").read_text(encoding="utf-8"))
                 self.assertEqual(yoxla.main([str(tmp / "yoxdur.json")]), 2, "lent oxunmasa iş qırmızıdır, «təmizdir» deyilmir")
+            self.assertIn("::error::Zuğulba yoxlanmadı", said.getvalue(), "oxunmayan lent işin jurnalında xəta kimi görünür")
 
     def test_the_workflow_only_reads_and_opens_an_issue(self):
         self.assertEqual(re.findall(r"(?m)^\s+(?:- )?uses: (\S+)", WORKFLOW), ["actions/checkout@11d5960a326750d5838078e36cf38b85af677262"], "SHA ilə bərkidilib")

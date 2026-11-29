@@ -2852,25 +2852,58 @@ class LiveScoresTest(unittest.TestCase):
         self.assertEqual(sorted(map(key, rows)), sorted([("PL", "Arsenal", "live"), ("BL1", "Bayern", "live"), ("BL1", "Leipzig", "ft"),
                                                          ("CL", "Real Madrid", "ns"), ("PD", "Barça", "ns")]))
         self.assertEqual(next(r for r in rows if r["h"] == "Bayern")["hs"], 1, "ehtiyat mənbənin verdiyi oyun yenilənir")
-        self.assertEqual(updater.merge_live_fallback(old, [], day.isoformat()), old, "ehtiyat boşdursa heç nə silinmir")
-        self.assertEqual(updater.merge_live_fallback([], fresh, day.isoformat()), fresh, "günün ilk sorğusu: yalnız ehtiyat sətirlər")
+        self.assertEqual(updater.merge_live_fallback(old, []), old, "ehtiyat boşdursa heç nə silinmir")
+        self.assertEqual(updater.merge_live_fallback([], fresh), fresh, "günün ilk sorğusu: yalnız ehtiyat sətirlər")
 
     def test_the_fallback_does_not_show_a_postponed_game_as_live_all_day(self):
         """Kod auditi 2026-11-29: OpenLigaDB ehtiyatında başlama vaxtı keçmiş, «bitdi» işarəsi olmayan oyun bütün gün «canlı» qalırdı."""
-        now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
-        today = now.astimezone(updater.BAKU).date().isoformat()
-        def m(hours_ago, home, away, finished=False):
+        # Saat sabitdir (şənbə, Bakı 22:00): əvvəl sınaq əsl saatla işləyirdi və Bakı vaxtı 00:00–01:00 arasında düşürdü (2026-11-30).
+        state = self.fallback(datetime.datetime(2026, 11, 28, 18, 0, tzinfo=datetime.timezone.utc))
+        self.assertEqual(state, {"Bayern": "live", "Freiburg": "ft"},
+                         "Leipzig 5 saat əvvəl başlamalı idi, bitməyib: təxirə salınıb və ya mənbə gecikir — göstərilmir")
+
+    @staticmethod
+    def fallback(now, ucl=()):
+        """OpenLigaDB ehtiyatının cavabı `now` anında: Bundesliqada 1 saat əvvəl başlamış, 5 saat əvvəl başlayıb bitməmiş və 5 saat
+        əvvəl başlayıb bitmiş oyun; `ucl` — ÇL oyunları (neçə saat əvvəl, ev sahibi, bitibmi). Nəticə: {ev sahibi: vəziyyət}."""
+        def m(hours_ago, home, finished=False):
             return {"matchDateTimeUTC": (now - datetime.timedelta(hours=hours_ago)).strftime("%Y-%m-%dT%H:%M:%SZ"), "matchIsFinished": finished,
-                    "team1": {"teamId": -1, "teamName": home}, "team2": {"teamId": -2, "teamName": away}, "goals": []}
-        games = [m(1, "Bayern", "Dortmund"), m(5, "Leipzig", "Mainz"), m(5, "Freiburg", "Augsburg", finished=True)]
-        with patch.object(updater, "_openliga_json", side_effect=lambda path: games if path.endswith("/bl1") else []):
-            rows = [r for r in updater.openliga_live(today, now) if r["t"][:10] >= (now - datetime.timedelta(hours=6)).date().isoformat()]
-        state = {r["h"]: r["s"] for r in rows}
-        self.assertNotIn("Leipzig", state, "5 saat əvvəl başlamalı idi, bitməyib: təxirə salınıb və ya mənbə gecikir — göstərilmir")
-        for name, want in (("Bayern", "live"), ("Freiburg", "ft")):
-            if name in state:   # gecəyarısına yaxın sınaqda oyun dünənə düşə bilər
-                self.assertEqual(state[name], want)
-        self.assertTrue(state, "bu günün oyunları oxunur")
+                    "team1": {"teamId": -1, "teamName": home}, "team2": {"teamId": -2, "teamName": "Qonaq"},
+                    "goals": [{"scoreTeam1": 1, "scoreTeam2": 0}], "matchResults": [{"resultTypeKind": "After90Minutes", "pointsTeam1": 1, "pointsTeam2": 0}]}
+        games = {"/bl1": [m(1, "Bayern"), m(5, "Leipzig"), m(5, "Freiburg", True)], "/ucl": [m(*g) for g in ucl]}
+        with patch.object(updater, "_openliga_json", side_effect=lambda path: games[path[path.rindex("/"):]]):
+            return {r["h"]: r["s"] for r in updater.openliga_live(now.astimezone(updater.BAKU).date().isoformat(), now)}
+
+    def test_the_fallback_reads_a_game_that_runs_past_baku_midnight(self):
+        """2026-11-30: gün Bakı vaxtı ilədir, Avropanın axşam oyunu isə gecəyarısını keçir (Bundesliqa 20:30 CET = Bakı 23:30). Belə
+        oyun 00:00-dan sonra «dünənki» sayılıb ehtiyat mənbədən oxunmurdu: hesabı donurdu, günün ilk sorğusunda fayla düşmürdü."""
+        utc = lambda h, mi: datetime.datetime(2026, 11, 28, h, mi, tzinfo=datetime.timezone.utc)
+        both = {"Bayern": "live", "Freiburg": "ft"}
+        # Bakı 00:00, 00:30, 00:59 (ilin son gecəsi də): 1 saat əvvəl başlamış oyun dünənə düşür və gedir — turnirin dünənki günü oxunur.
+        for now in (utc(20, 0), utc(20, 30), utc(20, 59), datetime.datetime(2026, 12, 31, 20, 30, tzinfo=datetime.timezone.utc)):
+            with self.subTest(baki=now.astimezone(updater.BAKU).strftime("%d.%m %H:%M")):
+                self.assertEqual(self.fallback(now), both)
+        # Bakı 23:59 və 12:00: hər üç oyun bu gündədir — cavab eynidir.
+        for now in (utc(19, 59), utc(8, 0)):
+            with self.subTest(baki=now.astimezone(updater.BAKU).strftime("%H:%M")):
+                self.assertEqual(self.fallback(now), both)
+        # Bakı 01:00 və 03:59: gedən oyun artıq bu gün başlayıb, dünən başlamış davam edən oyun yoxdur — dünənki gün oxunmur.
+        for now in (utc(21, 0), utc(23, 59)):
+            with self.subTest(baki=now.astimezone(updater.BAKU).strftime("%H:%M")):
+                self.assertEqual(self.fallback(now), {"Bayern": "live"})
+        # Dünənki gün yalnız oyunu hələ davam edən (son 4 saatda başlamış) turnir üçün oxunur: ÇL-in dünən günorta bitmiş oyunu qayıtmır,
+        # 2 saat əvvəl başlamışı isə qayıdır.
+        self.assertNotIn("Inter", self.fallback(utc(20, 30), ucl=[(8, "Inter", True)]))
+        self.assertEqual(self.fallback(utc(20, 30), ucl=[(8, "Inter", True), (2, "Real Madrid")]).get("Real Madrid"), "live")
+        self.assertEqual(self.fallback(utc(20, 30), ucl=[(8, "Inter", True), (2, "Real Madrid")]).get("Inter"), "ft", "turnirin günü bütöv qaytarılır")
+        # Yazı yolu: gecəyarısından sonrakı ilk sorğuda əsas mənbə cavab vermir — gedən oyun fayla düşür, dünənki günün qalan sətirləri
+        # (başqa turnir) silinmir, eyni oyun iki dəfə yazılmır.
+        now = utc(20, 30)
+        iso = lambda hours_ago: (now - datetime.timedelta(hours=hours_ago)).isoformat(timespec="seconds")
+        old = [{"c": "BL1", "t": iso(1), "s": "live", "h": "FC Bayern", "a": "Qonaq", "hs": 0, "as": 0},
+               {"c": "PL", "t": iso(3), "s": "ft", "h": "Arsenal", "a": "Chelsea", "hs": 2, "as": 0}]
+        fresh = [{"c": "BL1", "t": iso(1), "s": "live", "h": "Bayern", "a": "Qonaq", "hs": 1, "as": 0}]
+        self.assertEqual([(r["c"], r["h"], r.get("hs")) for r in updater.merge_live_fallback(old, fresh)], [("PL", "Arsenal", 2), ("BL1", "Bayern", 1)])
 
     def test_no_key_no_request_no_file(self):
         with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {"FOOTBALL_DATA_KEY": "", "API_FOOTBALL_KEY": ""}), \
