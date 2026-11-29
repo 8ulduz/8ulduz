@@ -22,6 +22,8 @@ Qapılar (qırmızı xətt 4, «Məlumat dəqiq olmalıdır»): check() sətri r
 - mətndə mənbə çıxarışında olmayan rəqəm var (ölçü vahidi çevrilmir, yuvarlaqlaşdırılmır);
 - mətndə nisbi gün sözü var («bu gün», «dünən», «sabah»): xəbər ertəsi gün də dərc oluna bilər, tarix açıq yazılır;
 - kiril hərfi, nida işarəsi, keçid var və ya başlıq nöqtə/sual ilə bitir;
+- mətndə və ya mənbə çıxarışında Azərbaycan mövzusu var (content_policy.AZ_TERMS, LEADER_TERMS): xarici mənbədən Azərbaycan
+  haqqında xəbər düşmür (qırmızı xətt 2);
 - rəhbərliyin adı keçir (ox.needs_owner): belə xəbər bu növbə ilə verilmir.
 Rədd edilən sətir worth=False ilə qayıdır (açarı done-a yazılır, sınaqda səbəbi görünür). Dərc hissəsinin öz qapısı
 (oz_derc.gate: məzmun siyasəti, rəhbərlik süzgəci) bundan sonra yenə işləyir.
@@ -38,6 +40,7 @@ import re
 import sys
 import urllib.parse
 
+import content_policy
 import oz_xeber as ox
 
 BAKU = ox.BAKU
@@ -194,6 +197,13 @@ def check(row):
             return "rəhbərliyin adı keçir: bu növbə ilə verilmir"
     except Exception as e:  # süzgəc işləmirsə xəbər getmir
         return f"rəhbərlik süzgəci xətası: {type(e).__name__}"
+    # QIRMIZI XƏTT 2: mənbə xaricidir, sətir isə lentə «8ULDUZ» adı ilə düşür — son qapı (content_policy.enforce) onu yerli mənbə
+    # sayır və mövzuya baxmır. Ona görə mövzu burada yoxlanır, mətndə və mənbə çıxarışında (oz_x.check-dəki kimi).
+    try:
+        if any(rx.search(part) for rx in (content_policy.AZ_TERMS, content_policy.LEADER_TERMS) for part in (text, corpus)):
+            return "xarici mənbə, Azərbaycan mövzusu"
+    except Exception as e:  # süzgəc işləmirsə xəbər getmir
+        return f"mövzu süzgəci xətası: {type(e).__name__}"
     return None
 
 

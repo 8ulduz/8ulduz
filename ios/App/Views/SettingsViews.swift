@@ -135,7 +135,7 @@ struct AboutView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         bullet("Hesab yoxdur, tətbiq heç bir şəxsi məlumat və statistika toplamır.")
                         bullet("Seçilmişlər, bölmə sırası, dil, tema və şəhər seçimi yalnız telefonunuzda saxlanır.")
-                        bullet("Hava (Open-Meteo), namaz vaxtı (aladhan.com), şəkillərin kiçildilməsi (wsrv.nl, yalnız şəklin ünvanı gedir), tıxac xəritəsi (Waze) və video (YouTube) telefonunuzdan birbaşa həmin xidmətlərə sorğu göndərir; onların öz məxfilik qaydaları tətbiq olunur. Xəritə və video yalnız düyməyə basanda yüklənir.")
+                        bullet("Hava (Open-Meteo), namaz vaxtı (aladhan.com), şəkillərin kiçildilməsi (img.8ulduz.az, alınmasa wsrv.nl; yalnız şəklin ünvanı gedir), tıxac xəritəsi (Waze) və video (YouTube) telefonunuzdan birbaşa həmin xidmətlərə sorğu göndərir; onların öz məxfilik qaydaları tətbiq olunur. Xəritə və video yalnız düyməyə basanda yüklənir.")
                         Button("Məxfilik siyasəti") { Browser.open(AppLinks.privacy) }
                             .foregroundStyle(Theme.gold)
                     }
