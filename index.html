@@ -7,7 +7,7 @@
          olmasın (sahib 2026-11-26: «8ulduzu açanda ilk ağ boş ekran açılır sonra sayt»). app.css gələndən sonra :root{color-scheme:light}: görünüş dəyişmir. -->
     <meta name="color-scheme" content="dark" />
     <!-- Daxili skript yalnız aşağıdakının hash-i ilə işləyir: onu dəyişəndə hash də dəyişir (test tutur). connect-src qəsdən yoxdur: canlı kanala sorğu heç vaxt burada bloklanmasın. GoatCounter skripti gc.zgo.at-dandır; sayğac 8ulduz.goatcounter.com-a gedir və connect-src olmadığı üçün keçir. -->
-    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-aCG0F9a6uUWFBSzYNz2QTuq4geEoEb6nme9evI1ylAw=' https://gc.zgo.at https://8ulduz.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://www.youtube-nocookie.com https://embed.waze.com https://yandex.com" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-9Xkq9rB5I4rLByoI/MeWgqOT+wQbQlMQy5sMsFeAqdw=' https://gc.zgo.at https://8ulduz.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://www.youtube-nocookie.com https://embed.waze.com https://yandex.com" />
     <!-- Kod xəbər faylından əvvəl soruşulur: telefonda 220 KB-lıq lent onunla eyni xətti bölüşür -->
     <link rel="modulepreload" href="./assets/app.min.js" />
     <script>
@@ -38,7 +38,10 @@
         // geri, yeniləmə) — həmin videoya qayıt (lent.js izlənən videonu 8u-reels-at-a yazır, bağlananda silir).
         try {
           var ra = JSON.parse(sessionStorage.getItem("8u-reels-at") || "null"), nav = (performance.getEntriesByType("navigation")[0] || {}).type;
-          if (ra && /^[0-9A-Za-z_-]{1,40}$/.test(ra.k) && Date.now() - ra.t < 1800000 && (document.wasDiscarded || nav === "reload" || nav === "back_forward") && !/^#\/videolent/.test(location.hash)) history.replaceState(null, "", "#/videolent?r=" + ra.k);
+          // Sayta təzə gəliş (ünvan, əlfəcin, keçid): lent sessiyası bitib — açar silinir. Yoxsa lentdən «Xəbəri oxu» ilə çıxan oxucu
+          // sonra ana səhifəni yeniləyəndə (30 dəqiqə ərzində) lent yenidən açılırdı (audit 2026-11-29).
+          if (ra && nav === "navigate" && !document.wasDiscarded) sessionStorage.removeItem("8u-reels-at");
+          else if (ra && /^[0-9A-Za-z_-]{1,40}$/.test(ra.k) && Date.now() - ra.t < 1800000 && (document.wasDiscarded || nav === "reload" || nav === "back_forward") && !/^#\/videolent/.test(location.hash)) history.replaceState(null, "", "#/videolent?r=" + ra.k);
         } catch (e) {}
         var home = (location.hash === "" || location.hash === "#/") && (lang === null || lang === "az");
         // Yalnız paylaşılan videonun keçidi (#/videolent?r=<video>): #/videolent özü «Video xəbərlər» səhifəsidir.
