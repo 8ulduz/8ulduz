@@ -224,9 +224,13 @@ VIDEOLENT_QRUPLAR = {
     },
     "texnika": {   # Texnika, avtomobil, aviasiya (164)
         # 2026-11-29 (FxTwitter, 30 gün; ölü hesabların yerinə, sahib: «1000 olsun»): webtekno 2 video/84 min baxış, ShiftDeleteNet 7/3,5 min,
-        # Donanimhaber 5/4 min, MattVidPro 10, gadgetsboy 9, dr_cintas 22, ai_for_success 23, pika_labs 11, LumaLabsAI 16; mərc, siyasət, qan, film izi yoxdur.
+        # Donanimhaber 5/4 min, MattVidPro 10, gadgetsboy 9, dr_cintas 22, ai_for_success 23; mərc, siyasət, qan, film izi yoxdur.
+        # pika_labs və LumaLabsAI həmin gün çıxarıldı: video generatorlarının vitrinidir — son postları reklam («Black Friday … 60% off»)
+        # və süni qısa filmdir, qaydalı süzgəcdən (reel_check) keçir, Gemini-siz yolda real video kimi düşə bilərdi. Yerinə ekstremal
+        # avto (sahibin Instagram zövqü — yolsuzluq, ekstremal): MonsterJam 46 video/30 gün, FormulaDrift 17 (drift).
         "webtekno": "Webtekno", "ShiftDeleteNet": "ShiftDelete.Net", "Donanimhaber": "DonanımHaber", "MattVidPro": "MattVidPro",
-        "gadgetsboy": "gadgetsboy", "dr_cintas": "Alvaro Cintas", "ai_for_success": "AI for Success", "pika_labs": "Pika", "LumaLabsAI": "Luma AI",
+        "gadgetsboy": "gadgetsboy", "dr_cintas": "Alvaro Cintas", "ai_for_success": "AI for Success",
+        "MonsterJam": "Monster Jam", "FormulaDrift": "Formula DRIFT",
         "minchoi": "Min Choi",   # 2026-11-29: süni intellekt yenilikləri, 30 gündə videolu, fayl var
         "1x_tech": "1x_tech", "Adobe": "Adobe", "agilityrobotics": "agilityrobotics",
         "Airbus": "Airbus", "AirCanada": "AirCanada", "AirFranceKLM": "AirFranceKLM",
