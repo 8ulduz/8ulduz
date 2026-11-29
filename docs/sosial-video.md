@@ -333,6 +333,8 @@ Sahib: «istənilən hesabdan götürək». Risklərlə tanış olub qərar veri
 
 **Modul:** `.github/scripts/video-hesab.cjs`, siyahı `.github/video-hesablar.json` (başlanğıc — sahibin göndərdiyi hesablar). Növ `hesab`-dır.
 
+**Siyahı** (2026-11-29 axşamı): 43 işlək hesab — 28 Instagram, 15 Telegram. Sahibin hesablarına 22 Instagram və 14 Telegram hesabı əlavə olunub (rusdilli avto servis, təmir, yolsuzluq, yük maşını, qadcet, tikinti); ölçü, əlavə olunanlar və rədd olunanlar səbəbi ilə: [video-hesablar-yoxlama.md](video-hesablar-yoxlama.md). Türk və ingilis dilli ≈ 250 namizəd hələ yoxlanmayıb (Graph API büdcəsi).
+
 **Fayl** yalnız rəsmi yolla alınır: Instagram Business Discovery-nin `media_url`-u. Faylı bağlı olan hesab video vermir; məsələn, extremestars_pro-da 0/150, ona görə `aktiv: false`. Pəncərədən fayl çıxarılmır, qoruma aşılmır.
 
 **Süzgəclər** (2026-11-29 axşamından — aşağıda «Mətn videonun özündən»):

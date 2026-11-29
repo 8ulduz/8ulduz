@@ -20,9 +20,19 @@ const reel = (id, o = {}) => ({ id, media_product_type: "REELS", media_url: `htt
 
 test("hesab: the list file — the owner's accounts, closed-file and inactive accounts out, bad names and opposition names dropped", () => {
   const { list, atilan } = H.hesablar();
-  assert.deepEqual(list.map(m => m.hesab), ["misteralexandross", "lebedkoss", "ars_service_sakh", "stellan.lab", "sherlock.znaet", "ai_grnero", "extremestars"]);
+  // Sahibin hesabları siyahının başındadır (heç oxunmamış hesablar arasında növbə siyahı sırası ilədir).
+  assert.deepEqual(list.slice(0, 7).map(m => m.hesab), ["misteralexandross", "lebedkoss", "ars_service_sakh", "stellan.lab", "sherlock.znaet", "ai_grnero", "extremestars"]);
   // Telegram (koordinator, 2026-11-29): Instagram-da faylı bağlı olan extremestars_pro (aktiv: false qalır) — onun ictimai kanalı.
-  assert.deepEqual(list.at(-1), { hesab: "extremestars", ad: "Extreme Stars", dil: "ru", platforma: "telegram", kanal: "extremestars" });
+  assert.deepEqual(list[6], { hesab: "extremestars", ad: "Extreme Stars", dil: "ru", platforma: "telegram", kanal: "extremestars" });
+  // Koordinator, 2026-11-29 (sahib: «təkcə mən 10-larla mənbə vermişəm… Nə lazımdır et»): oxşar hesablar ölçüdən keçib əlavə olunub
+  // (docs/video-hesablar-yoxlama.md) — ən azı 30 işlək hesab; adlar təkrarlanmır; Telegram qeydinin kanalı var; hər yeni qeydin əlavə günü yazılıb.
+  assert.ok(list.length >= 30, `işlək hesab ${list.length}`);
+  assert.equal(new Set(list.map(m => m.hesab.toLowerCase())).size, list.length, "hesab adları təkrarlanmır (state açarlarıdır)");
+  assert.ok(list.filter(m => m.platforma === "telegram").every(m => /^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(m.kanal)));
+  const xam = JSON.parse(read(".github/video-hesablar.json")).hesablar;
+  assert.ok(xam.slice(8).every(m => /^\d{4}-\d{2}-\d{2}$/.test(m.elave || "") && m.movzu && m.dil), "yeni qeyd: əlavə günü, mövzu, dil");
+  assert.ok(xam.find(m => m.hesab === "extremestars_pro").aktiv === false && !list.some(m => m.hesab === "extremestars_pro"));
+  assert.ok(fs.existsSync(path.join(root, "docs/video-hesablar-yoxlama.md")), "rədd olunan namizədlər səbəbi ilə yazılıb");
   assert.ok(list.filter(m => m.platforma !== "telegram").every(m => !("kanal" in m)), "Instagram qeydləri dəyişmir");
   assert.deepEqual(atilan, []);
   const f = path.join(tmp(), "h.json");
