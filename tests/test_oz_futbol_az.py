@@ -452,6 +452,28 @@ class CupNationalEuropeBranchesTest(unittest.TestCase):
         self.assertEqual(item["title"], "Azərbaycan Kubokunun finalı: «Sabah» «Zirə»ni 2:1 hesabı ilə məğlub edib")
         self.assertEqual(item["lead"], "Azərbaycan Kubokunun finalı 13 mayda keçirilib. «Sabah» Azərbaycan Kubokunu qazanıb.")
 
+    def test_a_play_off_game_is_not_a_group_game(self):
+        """Kod auditi 2026-11-29: qrup olmayan mərhələdə də «… oyunda 3 xal toplayıb və qrupda birinci yerdədir» və uydurma cədvəl
+        yazılırdı. Pley-off oyununda cədvəl cümləsi və cədvəl sətirləri yoxdur; nəticənin özü əvvəlki kimi yazılır."""
+        teams = {"azerbaycan": "Azərbaycan", "litva": "Litva", "malta": "Malta", "andorra": "Andorra"}
+        menu = {"comps": [{"id": "ml-d", "name": "Millətlər Liqası D", "teams": list(teams.values())}]}
+        games = [game("Qrup 2", "2026-09-24T16:00:00+00:00", "azerbaycan", "litva", (1, 0), ""),
+                 game("Pley-off", "2027-03-25T16:00:00+00:00", "azerbaycan", "malta", (2, 0), "Neftchi Arena"),
+                 game("Pley-off", "2027-03-28T16:00:00+00:00", "malta", "azerbaycan", None, "National Stadium")]
+        docs = {"ml-d": {"id": "ml-d", "name": "Millətlər Liqası D", "source": "Vikipediya", "url": "https://en.wikipedia.org/wiki/ML_D",
+                         "key": "2026", "teams": {k: {"name": v} for k, v in teams.items()},
+                         "groups": [{"name": "Qrup 2", "rows": []}], "games": games}}
+        items = self.items_at(docs, "2027-03-25T23:00+04:00", menu)
+        result = [v for k, v in items.items() if "pley-off" in k and k.endswith("-netice")]
+        self.assertEqual(len(result), 1, sorted(items))
+        self.assertIn("Malta millisini 2:0 hesabı ilə məğlub edib.", result[0]["lead"])
+        self.assertNotIn("qrupda", result[0]["lead"].lower())
+        self.assertNotIn("xal", result[0]["lead"])
+        self.assertEqual(result[0]["body"], [], "pley-offda cədvəl yoxdur")
+        before = [v for k, v in self.items_at(docs, "2027-03-27T12:00+04:00", menu).items() if "pley-off" in k and k.endswith("-oncesi")]
+        for item in before:
+            self.assertNotIn("Qrupda", item["lead"], "cavab görüşündən əvvəl də cədvəl cümləsi yoxdur")
+
     def test_national_team_loss_and_draws(self):
         teams = {"azerbaycan": "Azərbaycan", "litva": "Litva", "malta": "Malta", "andorra": "Andorra"}
         menu = {"comps": [{"id": "ml-d", "name": "Millətlər Liqası D", "teams": list(teams.values())}]}
