@@ -177,7 +177,7 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
   const d = await VS.dilDovresi(VS.dilLatin(clean(j.basliq)).replace(/[.!?…]+$/, ""), VS.dilLatin(clean(j.text)), c.metn, yoxla, { env, fetch: f, log });
   const { title, text, why } = d, a = aOf(title, text);
   if (why) return { yox: `mətn yoxlamadan keçmədi: ${why}` };
-  const etiket = VS.hashtags(j.etiket), qisa = VS.qisaBasliq(j.qisa);
+  const etiket = VS.hashtags(j.etiket), qisa = VS.qisaDilli(j.qisa, c.metn, env);
   return { title, text, ...(etiket.length ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}) };
 }
 

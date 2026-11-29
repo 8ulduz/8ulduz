@@ -26,7 +26,7 @@
 //
 // Modul yalnız mətnlə işləyir, videodan xəbərsizdir: saytın öz mətnlərinə (X yazıçısı, dünya tərcüməsi) eyni çağırışla qoşula bilər.
 //   node dil-yoxla.cjs yoxla <fayl.txt|-> [mənbə.txt]     — şübhəli sözlər (JSON); çıxış kodu 1 — keçmir, 3 — yoxlama alınmadı
-//   node dil-yoxla.cjs video <video.json>                  — videonun başlığı, mətni, oxunan hissələri (iş axınının son qapısı)
+//   node dil-yoxla.cjs video <video.json> [xeber.json]     — videonun başlığı, qısa başlığı, mətni, oxunan hissələri (son qapı)
 "use strict";
 const fs = require("fs"), path = require("path");
 
@@ -437,7 +437,8 @@ const varmi = (kod, { kok = KOK } = {}) => MECBURI.has(String(kod)) || (/^[a-z]{
 // Videonun bütün yazıları (son qapı, iş axını): başlıq (yalnız yazı), mətn və oxunan hissələr. Mənbə əldə yoxdur: opt.son.
 function videoYoxla(m, opt = {}) {
   const metn = [...new Set([m.text, ...(m.oxunan || []), ...(m.yazilar || [])].filter(Boolean).map(String))].join("\n");
-  return metnYoxla({ basliq: m.title || "", metn, menbe: opt.menbe || "" }, { son: true, ...opt });
+  // Qısa başlıq (ekranda iri yazılır; xeber.json «qisa») başlıq kimi yoxlanır.
+  return metnYoxla({ basliq: [m.title, m.qisa].filter(Boolean).join("\n"), metn, menbe: opt.menbe || "" }, { son: true, ...opt });
 }
 
 function main(argv = process.argv.slice(2)) {
@@ -448,6 +449,7 @@ function main(argv = process.argv.slice(2)) {
     if (mode === "yoxla" && a) r = yaziYoxla(oxu(a), { menbe: b ? oxu(b) : "" });
     else if (mode === "video" && a) {
       const m = JSON.parse(oxu(a)), kod = String(m.lang || "az");
+      if (b) { try { const q = JSON.parse(oxu(b)).qisa; if (q && !m.qisa) m.qisa = String(q); } catch {} }   // xeber.json: qısa başlıq
       if (process.env.VIDEO_DIL_QAPI === "0") { console.log("dil qapısı: söndürülüb (VIDEO_DIL_QAPI=0)"); return 0; }
       if (!varmi(kod)) { console.log(`dil qapısı: «${kod}» dilinin lüğəti yoxdur — yoxlanmır`); return 0; }
       r = videoYoxla(m, { dil: kod });

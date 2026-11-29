@@ -136,6 +136,16 @@ function qisaBasliq(s) {
   const t = dilLatin(clean(s)).replace(/[.!?;:,–—-]+$/u, "").trim();
   return t.length >= 12 && t.length <= 44 && !/…|\.\.\./.test(t) ? t : "";
 }
+// Qısa başlıq ekranda iri yazılır — dil qapısından keçməlidir (sahib, 2026-11-29: «Düzgün yazan … həll tap»). Böyük hərflə başlayır;
+// sərt sinifdən söz, yazı səhvinə oxşayan və ya naməlum söz varsa qısa başlıq atılır: montaj tam başlığı (o, qapıdan keçib) yazır.
+function qisaDilli(s, menbe = "", env = process.env) {
+  const q = qisaBasliq(s), kod = dil().kod;
+  if (!q || env.VIDEO_DIL_QAPI === "0" || !DY.varmi(kod)) return q;
+  try {
+    const b = DY.boyukBasla(q, { dil: kod }), r = DY.yaziYoxla(b, { dil: kod, menbe, oxunus: false });
+    return r.kecir && !r.subheli.some(x => DY.YUMSAQ.has(x.nov)) ? b : "";
+  } catch { return ""; }
+}
 const promptOf = (D = dil()) => fmt(PROMPT_SABLON, { dilqayda: dilGosteris(D), dil: D.ssenari.dil, yad: yadQeyd(D.ssenari), nisbi: D.ssenari.nisbi_gun_misal, etiket_dili: D.ssenari.etiket_dili });
 const PROMPT = promptOf(dil("az"));
 
@@ -337,7 +347,7 @@ async function ssenari(a, page, { env = process.env, fetch: f = globalThis.fetch
   const why = d.why;
   if (why) { log(`video: Gemini mətni qəbul olunmadı (${why}) — başqa xəbər`); return { uygun: false, sebeb: why }; }
   text = d.text;
-  const etiket = hashtags(j?.etiket), qisa = qisaBasliq(j?.qisa);
+  const etiket = hashtags(j?.etiket), qisa = qisaDilli(j?.qisa, src, env);
   return { text, axtar: queries(j?.axtar), yer: places(j?.yer), uygun: true, ...(etiket.length && !policy({ ...a, summary: etiket.join(" ") }) ? { etiket } : {}),
     ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}) };
 }
@@ -675,4 +685,4 @@ const BANK = ["Pixabay", "Pexels"];
 const kredit = klip => [...new Set((klip || []).map(k => clean(k.kredit || k.p)).filter(Boolean))]
   .sort((a, b) => BANK.includes(a) - BANK.includes(b)).join(", ");
 
-module.exports = { dilGosteris, dilQapi, dilDovresi, dilDuzelt, dilPromptOf, DIL_PROMPT, DIL_CEHD, qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };
+module.exports = { qisaDilli, dilGosteris, dilQapi, dilDovresi, dilDuzelt, dilPromptOf, DIL_PROMPT, DIL_CEHD, qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };

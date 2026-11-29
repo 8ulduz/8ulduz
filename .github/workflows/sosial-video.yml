@@ -425,13 +425,15 @@ jobs:
           TUR: ${{ steps.sec.outputs.tur }}
           EVENT: ${{ github.event_name }}
           VIDEO_DIL_QAPI: ${{ vars.VIDEO_DIL_QAPI }}       # 0 — dil qapısı söndürülür (yalnız sahibin qərarı ilə)
-          VIDEO_DINLE_SERT: ${{ vars.VIDEO_DINLE_SERT }}   # 1 — səs dinlənə bilmədisə də video getmir
+          VIDEO_DINLE: ${{ vars.VIDEO_DINLE }}             # 0 — geri dinləmə söndürülüb (oxunuşlu video hesabatsız keçir)
+          VIDEO_DINLE_SERT: ${{ vars.VIDEO_DINLE_SERT }}   # 0 — oxunuşlu videonun səsi dinlənə bilmədisə də video gedir (standart: getmir)
         run: |
           # Dil qapısı (sahib, 2026-11-29: «Düzgün yazan və oxuyan birdəfəlik həll tap»; docs/sosial-video.md «Dil qapısı»). Bağlı qapıdır:
           # keçməyən video paylaşılmır, TikTok və YouTube-a getmir (bu addımın nəticəsi — yoxlandi). Yoxlama alınmasa da getmir.
           #   yazı   dil-yoxla.cjs: başlıq, mətn və oxunan hissələr — lüğət, türkcə söz, nöqtəsiz yazı, oxunuşu bilinməyən qısaltma;
           #   oxunuş dil_oxu.py: səsə hazırlanmış mətndə oxunmayan işarə qalmayıb; Whisper səsdə hər sözü eşidib (dinləmə hesabatı).
-          node .github/scripts/dil-yoxla.cjs video video-out/video.json
+          #          Diktorsuz videoda (video.json «voice»: false — orijinal səs) tətbiq olunmur; oxunuşlu videoda hesabat yoxdursa video getmir.
+          node .github/scripts/dil-yoxla.cjs video video-out/video.json video-out/xeber.json
           python3 .github/scripts/dil_oxu.py yoxla video-out/video.json video-out/dinleme.json 240 son
           node -e '
             const fs = require("fs"), m = JSON.parse(fs.readFileSync("video-out/video.json", "utf8"));
@@ -498,6 +500,22 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node .github/scripts/video-ortuk.cjs numune
+      # PR: oxunuş qapısının üç halı nümunə videonun öz faylları ilə (2026-11-29, koordinator: diktorsuz video keçməli, oxunuşlu + hesabatsız
+      # saxlanmalı, oxunuşlu + hesabatlı hesabata görə). Diktorsuz hal üçün video.json-un nüsxəsində «voice» söndürülür.
+      - name: Oxunuş qapısının halları (PR)
+        if: github.event_name == 'pull_request' && steps.yoxla.outcome == 'success'
+        run: |
+          mkdir -p qapi-sinaq
+          node -e 'const fs=require("fs"),m=JSON.parse(fs.readFileSync("video-out/video.json","utf8"));if(!m.voice)throw new Error("nümunə video oxunuşlu olmalıdır");fs.writeFileSync("qapi-sinaq/oxunuslu.json",JSON.stringify(m));fs.writeFileSync("qapi-sinaq/diktorsuz.json",JSON.stringify({...m,voice:false,ses:undefined,oxunan:undefined,orijinal_ses:true}));'
+          echo "1) diktorsuz video, hesabat yoxdur — keçməlidir"
+          python3 .github/scripts/dil_oxu.py yoxla qapi-sinaq/diktorsuz.json qapi-sinaq/yoxdur.json 0 son | tee qapi-sinaq/1.txt
+          grep -q "tətbiq olunmur — oxunuş yoxdur" qapi-sinaq/1.txt
+          echo "2) oxunuşlu video, hesabat yoxdur — saxlanmalıdır (kod 5)"
+          kod=0; python3 .github/scripts/dil_oxu.py yoxla qapi-sinaq/oxunuslu.json qapi-sinaq/yoxdur.json 0 son || kod=$?
+          [ "$kod" = 5 ] || { echo "::error::oxunuşlu + hesabatsız video saxlanmadı (kod $kod)"; exit 1; }
+          [ -f qapi-sinaq/dinleme-alet-xetasi ] || { echo "::error::alət nişanı yazılmadı"; exit 1; }
+          echo "3) oxunuşlu video, öz hesabatı ilə — hesabata görə"
+          python3 .github/scripts/dil_oxu.py yoxla qapi-sinaq/oxunuslu.json video-out/dinleme.json 0 son
       - name: Səs qrupu sınağı (Whisper, PR)
         if: github.event_name == 'pull_request' && matrix.tur == 'xeber' && steps.yoxla.outcome == 'success'
         continue-on-error: true
