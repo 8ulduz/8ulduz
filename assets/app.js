@@ -2008,7 +2008,9 @@ function socialBlock(side = false, sel = "") {
 }
 // DOM 1600 → 800), boş vaxtda açılır (lateFill). Kartların HTML-i yaddaşdadır (LATE_HTML, açar keyOf: eyni məzmun eyni açar), səhifə sətrində yalnız
 // açarlı boş şablon: patchView 42 kartı təhlil etmir, rememberSrc onları seriallaşdırmır (2026-11-09).
-const LATE_HERO = 3, LATE_LIST = 6, lateKey = () => here() + "|" + (S.club || ""), LATE_HTML = new Map();
+// FIRST_PICS: bölmə səhifəsində şəkli tənbəl olmayan və toxunuşda isidilən ilk kartlar. Telefonda və planşetdə ilk ekrana 6 kart sığır;
+// kompüterdə ilk iki cərgə 8 kartdır (4 sütun) — 7-ci və 8-ci kartın şəkli tənbəl qalır və ~40 ms gec gəlirdi (canlı ölçü, 2026-11-29).
+const LATE_HERO = 3, LATE_LIST = 6, FIRST_PICS = TOUCH_UI ? LATE_LIST : 8, lateKey = () => here() + "|" + (S.club || ""), LATE_HTML = new Map();
 const recent = (m, k, v, max) => { m.delete(k); m.set(k, v); while (m.size > max) m.delete(m.keys().next().value); }; // son N giriş qalır
 // px: şaquli siyahıda (bölmə səhifəsi) sonraya saxlanan kartların yeri boş saxlanır — kart başına telefonun yığcam kartı (206 px). Əvvəl
 // yer yox idi: tez sürüşdürəndə 6 kartdan sonra altbilgi görünür, 42 kart gələndə onu ekrandan itələyirdi (CLS 1,0, idman, 2026-11-26).
@@ -2376,7 +2378,7 @@ const lost = (what, why) => `<div class="empty"><h1 style="color:var(--fg)">${wh
 function listPage(title, desc, list, extra = "") {
   const shown = list.slice(0, S.shown);
   return `<div class="page-h"><div><h1>${esc(title)}</h1><p class="sec-desc">${esc(desc)}</p></div><span class="cnt">${list.length} xəbər</span></div>${extra}` +
-    (list.length ? `<div class="grid">${late(shown.map((a, i) => cardAt(a, "h2", "", i < LATE_LIST)), LATE_LIST, 206)}</div>${list.length > shown.length ? `<button class="loadmore" data-act="more">Daha çox (${list.length - shown.length})</button>` : ""}`
+    (list.length ? `<div class="grid">${late(shown.map((a, i) => cardAt(a, "h2", "", i < FIRST_PICS)), LATE_LIST, 206)}</div>${list.length > shown.length ? `<button class="loadmore" data-act="more">Daha çox (${list.length - shown.length})</button>` : ""}`
       : `<p class="empty">${S.q ? "Axtarışınıza uyğun xəbər tapılmadı. Başqa sözlərlə yoxlayın və ya dil süzgəcini dəyişin." : S.club ? "Bu mövzuda son 5 gündə xəbər tapılmadı." : "Bu bölmədə hələ xəbər yoxdur — növbəti yenilənmədə əlavə olunacaq."}</p>`);
 }
 
@@ -2815,7 +2817,7 @@ function preload(h) {
 function warmList(slug, c) {
   let l = catPool(slug, S.data.articles.filter(a => a.category === slug));
   if (c) l = clubList(slug, c, l);
-  S.warm = (slug === "idman" ? l : filtered(l)).slice(0, LATE_LIST).map(warmPic);
+  S.warm = (slug === "idman" ? l : filtered(l)).slice(0, FIRST_PICS).map(warmPic);
 }
 function preClub(t) {
   const c = t?.dataset.club, slug = t && (t.closest(".nav-pop")?.dataset.slug || route().slug);

@@ -122,7 +122,7 @@ test("keçid: on a phone late() keeps the deferred cards in LATE_HTML and leaves
   const box = { removed: 0, remove() { this.removed++; } }, tpl = { nextElementSibling: { className: "late-pad", remove: () => box.remove() }, with: null, replaceWith(c) { this.with = c; } };
   ctx.tpl = tpl; run(ctx, 'lateSwap(tpl, "C")');
   assert.deepEqual([box.removed, tpl.with], [1, "C"], "doldurma boşluğu silir");
-  assert.ok(APP.includes("late(shown.map((a, i) => cardAt(a, \"h2\", \"\", i < LATE_LIST)), LATE_LIST, 206)") && APP.includes('addEventListener("scroll", lateFill, { once: true, passive: true })'));
+  assert.ok(APP.includes("late(shown.map((a, i) => cardAt(a, \"h2\", \"\", i < FIRST_PICS)), LATE_LIST, 206)") && APP.includes('addEventListener("scroll", lateFill, { once: true, passive: true })'));
 });
 
 test("keçid: the home DOM is kept when leaving and put back on return; a changed feed refreshes it in idle time, a changed language or 10 minutes discard it", () => {
@@ -339,4 +339,23 @@ test("keçid: touching a sub-section button warms the pictures of its first card
   ctx.t = btn("", "idman", true); run(ctx, "preClub(t); preClub(null); preClub(undefined)");
   assert.equal(made.length, 0);
   assert.ok(APP.includes('else preClub(e.target.closest?.("[data-club]")); }, { passive: true, capture: true });'), "barmaq düyməyə toxunan anda (keçidlərlə eyni dinləyici)");
+});
+
+// 2026-11-29, kompüter ölçüsü (koordinator: «planşet və kompüter ölçüsündə də ölç, fərq varsa düzəlt»). Canlı ölçü (1280 px): bölmə
+// səhifəsinin ilk iki cərgəsi 8 kartdır (4 sütun), isidilən və tənbəl olmayan isə 6 idi — 7-ci və 8-ci şəkil ~40 ms gec gəlirdi.
+test("keçid: on a computer the first 8 cards of a section (two rows of four) are warmed and not lazy; on a phone 6 (owner 2026-11-29)", () => {
+  const made = [];
+  class Img { constructor() { made.push(this); } set src(u) { this.u = u; } decode() { return Promise.resolve(); } }
+  const row = (i, category) => ({ id: category + i, title: "Başlıq " + category + " " + i, summary: "", category, source: "Report", sourceUrl: "https://report.az/" + category + "/" + i, publishedAt: new Date(Date.now() - i * 6e4).toISOString(), imageUrl: "https://report.az/img/" + category + i + ".jpg", lang: "az" });
+  const open = phone => {
+    made.length = 0;
+    const ctx = app({ phone, extra: { Image: Img } });
+    ctx.rows = Array.from({ length: 12 }, (_, i) => row(i, "gundem"));
+    run(ctx, 'loadArchive = () => {}; S.lang = "az"; S.rawNews = rows; S.partial = false; publishNews(); preload("#/bolme/gundem")');
+    const html = run(ctx, 'location.hash = "#/bolme/gundem"; sectionView("gundem")') + Array.from(run(ctx, "[...LATE_HTML.values()]")).join("");
+    const imgs = [...html.matchAll(/<img [^>]*>/g)].map(m => m[0]);
+    return { warmed: made.length, eager: imgs.filter(i => !i.includes('loading="lazy"')).length, lazy: imgs.filter(i => i.includes('loading="lazy"')).length, first: run(ctx, "FIRST_PICS") };
+  };
+  assert.deepEqual(open(false), { warmed: 8, eager: 8, lazy: 4, first: 8 }, "kompüter: ilk iki cərgə");
+  assert.deepEqual(open(true), { warmed: 6, eager: 6, lazy: 6, first: 6 }, "telefon və planşet (toxunuş): əvvəlki kimi 6");
 });
