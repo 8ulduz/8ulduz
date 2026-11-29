@@ -389,39 +389,6 @@ function tutusdur(j, bizim, vaxtlar) {
   return { ok: true, say };
 }
 
-// --- Yerli OCR (koordinator, 2026-11-30: Gemini-nin pulsuz günlük həddi 18:17 UTC-də bitdi, yad örtük modulu əsas istehlakçılardandır):
-// tesseract Actions-da pulsuz və limitsizdir. Kadrdakı yazılar sətir-sətir oxunur (TSV: söz, etibar, qutu) və Gemini-nin cavabı ilə eyni
-// quruluşa salınır ({ kadrlar: [{ kadr, yazilar: [{ metn, box, sehne: false }], nisanlar: [] }] }) — tutuşdurma (tutusdur) dəyişmir.
-// Tesseract səhnə yazısını montaj yazısından, yazısız loqonu fondan ayıra bilmir: o yalnız «şübhə yoxdur» deyə bilər, hökmü şübhədə
-// Gemini verir (yoxlaYerli).
-const YERLI_DIL = "aze+rus+eng+tur", YERLI_ETIBAR = 60;
-function tsvSetirler(tsv, { etibar = YERLI_ETIBAR } = {}) {
-  const rows = String(tsv || "").split("\n").slice(1).map(l => l.split("\t")).filter(c => c.length >= 12);
-  const page = rows.find(c => c[0] === "1"), W = Number(page?.[8]) || 1, H = Number(page?.[9]) || 1;
-  const set = new Map();
-  for (const c of rows) {
-    if (c[0] !== "5") continue;
-    const t = String(c[11] || "").trim(), conf = Number(c[10]);
-    if (!t || !(conf >= etibar) || !/[\p{L}\p{N}]/u.test(t)) continue;
-    const [x, y, w, h] = [6, 7, 8, 9].map(i => Number(c[i]) || 0), k = `${c[2]}.${c[3]}.${c[4]}`;
-    const s = set.get(k) || { sozler: [], x0: x, y0: y, x1: x + w, y1: y + h };
-    s.sozler.push(t); s.x0 = Math.min(s.x0, x); s.y0 = Math.min(s.y0, y); s.x1 = Math.max(s.x1, x + w); s.y1 = Math.max(s.y1, y + h);
-    set.set(k, s);
-  }
-  const q = (v, n) => Math.round(1000 * v / n);
-  // Bir hərflik «sətir» (fondakı ləkə, tək işarə) yazı sayılmır; ən azı 2 hərf/rəqəm.
-  return [...set.values()].map(s => ({ metn: s.sozler.join(" "), box: [q(s.y0, H), q(s.x0, W), q(s.y1, H), q(s.x1, W)], sehne: false, yerli: true }))
-    .filter(y => (y.metn.match(/[\p{L}\p{N}]/gu) || []).length >= 2);
-}
-function yerliOcr(jpgs, { dil = YERLI_DIL, psm = "11", run = spawnSync } = {}) {
-  const kadrlar = [];
-  for (let i = 0; i < jpgs.length; i++) {
-    const r = run("tesseract", ["stdin", "stdout", "-l", dil, "--psm", String(psm), "tsv"], { input: jpgs[i], maxBuffer: 16 << 20, timeout: 60000 });
-    if (r?.status !== 0) return { yox: `tesseract işləmədi${r?.stderr ? `: ${String(r.stderr).trim().slice(0, 120)}` : ""}` };
-    kadrlar.push({ kadr: i + 1, yazilar: tsvSetirler(r.stdout), nisanlar: [] });
-  }
-  return { j: { kadrlar } };
-}
 const OCR_PROMPT = `Sən video redaktorusan. {kontekst}
 Hər kadrda OXUNAN BÜTÜN yazıları ver — videonun üstünə sonradan qoyulmuş hər yazını: başlıq, altyazı, loqonun adı, su nişanı, @hesab,
 kanal və ya sayt adı, xəbər zolağı, reklam, sonluq yazıları. Bir yazı başqasının arxasında, altında və ya üst-üstədirsə — hər birini
@@ -545,5 +512,5 @@ async function main() {
 }
 
 module.exports = { H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
-  OCR_PROMPT, YOXLA_OCR, assYazilar, tutusdur, qapiVaxtlari, qatla, sozler, yaxin, tsvSetirler, yerliOcr, YERLI_DIL };
+  OCR_PROMPT, YOXLA_OCR, assYazilar, tutusdur, qapiVaxtlari, qatla, sozler, yaxin };
 if (require.main === module) main().catch(e => { console.error(`video-ortuk: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });
