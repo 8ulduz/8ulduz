@@ -263,7 +263,7 @@ test("sosial-video: picks the biggest story with an explanation, never twice, ne
     let st = SV.readState("/yoxdur", NOW);
     assert.equal(await SV.sec({ articles: [a], env: {}, now: NOW, state: st, fetch: f, cats, dir, log: s => logs.push(s) }), null);
     assert.ok(logs.some(s => /açar yoxdur/.test(s)) && !fs.existsSync(path.join(dir, "xeber.json")), "açar yoxdursa video hazırlanmır");
-    const env = { VIDEO_ACAR: "1", GEMINI_API_KEY: "g" };
+    const env = { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", VIDEO_REAL: "0" };
     const x = await SV.sec({ articles: [b, c, a], env, now: NOW, state: st, fetch: f, cats, dir, log: s => logs.push(s) });
     assert.equal(x.id, a.id, "ən çox mənbəli");
     const saved = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
@@ -286,7 +286,7 @@ test("sosial-video: picks the biggest story with an explanation, never twice, ne
     assert.ok(logs.some(s => /eyni mövzuda video var/.test(s)));
     // Əl ilə önizləmə (paylaşmadan): fasilə gözləmir, siyahıya yazmır.
     const st3 = { ...SV.readState("/yoxdur", NOW), _last: NOW / 1000 - 60 };
-    const z = await SV.sec({ articles: [a], env: { VIDEO_PAYLAS: "0", GEMINI_API_KEY: "g" }, now: NOW, state: st3, fetch: f, cats, dir, log: () => {} });
+    const z = await SV.sec({ articles: [a], env: { VIDEO_PAYLAS: "0", GEMINI_API_KEY: "g", VIDEO_REAL: "0" }, now: NOW, state: st3, fetch: f, cats, dir, log: () => {} });
     assert.equal(z.id, a.id);
     assert.equal(st3.v[a.id], undefined);
   } finally {

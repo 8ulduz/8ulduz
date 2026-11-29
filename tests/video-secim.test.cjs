@@ -92,7 +92,7 @@ test("seçim: the Beşiktaş fight (2026-11-26) — 7 small clusters are one eve
 const art = (id, o = {}) => ({ id: id.padEnd(16, "0"), title: `Xəbər ${id}`, summary: "", category: "gundem", lang: "az", source: "APA", sourceUrl: `https://apa.az/${id}`,
   publishedAt: new Date(Date.parse(FX.now) - 20 * 60e3).toISOString(), alts: [], ...o });
 const alts = (...names) => names.map((source, i) => ({ source, sourceUrl: `https://${source.toLowerCase().replace(/[^a-z]/g, "")}.az/${i}`, title: "" }));
-const ENV = { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", MARAQLI_VIDEO: "0", X_VIDEO: "0", DUNYA_VIDEO: "0" };
+const ENV = { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", MARAQLI_VIDEO: "0", X_VIDEO: "0", DUNYA_VIDEO: "0", VIDEO_REAL: "0" };   // seçim qaydaları (mənbə həddi, hadisə) faylsız xəbərdə də yoxlanır; «yalnız real kadr» ayrıca testdədir
 const mvOf = a => ({ file: MV.FAYL, url: "https://cdn.apa.az/v/1.mp4", sehife: a.sourceUrl, kredit: a.source, bytes: 1 });
 
 test("seçim: own footage lowers the bar to 2 sources; without a file 4 are still needed; pages are read only for the top-ranked video stories", async () => {
@@ -226,4 +226,47 @@ test("seçim: a sports match story without the game's own footage is not made wi
   assert.equal(SV.nisansiz("Bakıda QƏZA - VİDEO - FOTO"), "Bakıda QƏZA");
   assert.equal(SV.nisansiz("Final - Yenilənir"), "Final");
   assert.equal(SV.nisansiz("Prezident - Ali Baş Komandan"), "Prezident - Ali Baş Komandan");
+});
+
+test("seçim: only the event's real footage (owner, 2026-11-29) — a story without the source's own video file is not made from photos, a title card or stock clips, and Gemini is not asked", async () => {
+  const now = Date.parse(FX.now), E = { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", MARAQLI_VIDEO: "0", X_VIDEO: "0", DUNYA_VIDEO: "0" };
+  assert.equal(SV.realKadr({}), true, "standart: yalnız real kadr");
+  assert.equal(SV.realKadr({ VIDEO_REAL: "0" }), false, "VIDEO_REAL=0 köhnə ehtiyat pillələrini (şəkil, kart, bank) qaytarır");
+  assert.equal(SV.realKadr({}, "abc"), false, "əl ilə seçilən xəbər (VIDEO_XEBER) operatorun seçimidir");
+  const a = art("e1", { title: "Bakıda yaşayış binasında yanğın oldu", alts: alts("Report", "Oxu.az", "Trend", "Qafqazinfo") });
+  const b = art("e2", { title: "Gəncədə iki avtomobil toqquşub", alts: alts("Milli.az", "Axar.az", "Teleqraf") });
+  await withOutput(async dir => {
+    const { f, calls } = net([a]), state = SV.readState("/yoxdur", now), logs = [];
+    const x = await SV.sec({ articles: [a], env: E, now, state, fetch: f, cats: [], dir, log: s => logs.push(s) });
+    assert.equal(x, null, logs.join("\n"));
+    assert.ok(logs.some(s => s.includes(SV.REAL_YOX)), `səbəb jurnalda — ${logs.join(" | ")}`);
+    assert.ok(!calls.some(u => /generativelanguage/.test(u)), "faylsız xəbər üçün Gemini (ssenari) soruşulmur");
+    assert.ok(state.skip[a.id], "xəbər yadda qalır: hər dövrədə yenidən yoxlanmır");
+    assert.ok(!fs.existsSync(path.join(dir, "xeber.json")) && out(dir) === "", "video hazırlanmır");
+  });
+  // Eyni lentdə mənbəsinin öz faylı olan xəbər (başlığında «Video» yoxdur — adi seçimdə səhifədən tapılır): o gedir, şəkil/kart yoxdur.
+  await withOutput(async dir => {
+    const { f } = net([a, b], { fayl: { [b.sourceUrl]: "https://cdn.apa.az/v/r2.mp4" } }), state = SV.readState("/yoxdur", now), logs = [];
+    const x = await SV.sec({ articles: [a, b], env: E, now, state, fetch: f, cats: [], dir, log: s => logs.push(s) });
+    assert.equal(x?.id, b.id, logs.join("\n"));
+    assert.equal(x.menbeVideo.url, "https://cdn.apa.az/v/r2.mp4");
+    assert.ok(!x.sekiller && !x.klipler, "yalnız mənbənin videosu");
+    assert.ok(state.skip[a.id], "faylsız xəbər ötürüldü");
+  });
+  // Geri açmaq (VIDEO_REAL=0): faylsız xəbər əvvəlki kimi (şəkil və ya kart) video olur.
+  await withOutput(async dir => {
+    const { f } = net([a]), state = SV.readState("/yoxdur", now);
+    const x = await SV.sec({ articles: [a], env: { ...E, VIDEO_REAL: "0" }, now, state, fetch: f, cats: [], dir, log: () => {} });
+    assert.equal(x?.id, a.id);
+    assert.ok(!x.menbeVideo);
+  });
+});
+
+test("seçim: only real footage also holds in the montage — an event video whose source file cannot be read is not made from photos or a card", async () => {
+  const VX = require("../.github/scripts/video-xeber.cjs"), dir = tmp();
+  const x = { id: "e3".padEnd(16, "0"), title: "Gəncədə iki avtomobil toqquşub", text: "Qəza şəhərin mərkəzində baş verib.", category: "gundem", publishedAt: new Date(Date.parse(FX.now)).toISOString(),
+    menbeVideo: { file: "yoxdur.mp4", kredit: "APA" }, sekiller: [{ file: "sekil-1.jpg", w: 1600, h: 900 }], yalnizReal: true };
+  const opt = { policy: () => "", cats: [], log: () => {}, base: dir };
+  await assert.rejects(VX.render(x, path.join(dir, "video.mp4"), opt), /real videosu montajda oxunmadı/);
+  assert.ok(!fs.existsSync(path.join(dir, "video.mp4")));
 });

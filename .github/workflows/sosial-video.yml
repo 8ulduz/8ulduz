@@ -227,6 +227,8 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           # Bank klipləri (Pixabay, Pexels) 2026-11-29-dan söndürülüb: görüntü mənbə videosu, xəbərin şəkilləri, yoxdursa xəbər kartı.
           # Geri açmaq: VIDEO_BANK=1. Xəbərin şəkillərini söndürmək: VIDEO_SEKIL=0. Şəkil mənbədən alınmasa keşdən (IMG_HOST).
+          # Yalnız hadisənin real videosu (sahib, 2026-11-29): mənbənin faylı yoxdursa xəbər videosu yoxdur. Köhnə pillələr: VIDEO_REAL=0.
+          VIDEO_REAL: ${{ vars.VIDEO_REAL }}
           VIDEO_BANK: ${{ vars.VIDEO_BANK }}
           VIDEO_SEKIL: ${{ vars.VIDEO_SEKIL }}
           IMG_HOST: ${{ vars.IMG_HOST }}

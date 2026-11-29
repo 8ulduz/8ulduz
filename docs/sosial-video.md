@@ -310,6 +310,20 @@ Sonra: «dünya saytlarından lazım olan tipli videoları götürüb tərcümə
 - yoxdursa **xəbərin real şəkilləri** (2026-11-29, aşağıda);
 - onlar da yoxdursa **xəbər kartı**: tünd göy fonda böyük başlıq.
 
+### Yalnız hadisənin real videosu (sahibin göstərişi, 2026-11-29)
+
+Sahib: «Videolarımızda yalnız hadisənin real videosu olsun!!!!» Xəbər (hadisə) videosu yalnız mənbənin öz video faylı ilə hazırlanır.
+- Fayl yoxdursa həmin xəbər ötürülür, növbəti namizəd yoxlanır. Şəkil slaydı, başlıq kartı və bank klipi hadisə videosu sayılmır.
+- Fayl Gemini-dən (ssenari) əvvəl yoxlanır: faylsız xəbər üçün sorğu getmir.
+- Montajda fayl oxunmasa video hazırlanmır. Qaydanı `video-xeber.cjs` `yalnizReal` saxlayır.
+- Jurnalda: «hadisənin real videosu yoxdur».
+- X, dünya və kanal videoları onsuz da real kadrdır, dəyişməyib.
+- Hava videosu (xidmət) bu qaydaya aid deyil. Xidmət videoları barədə sahibin qərarı gözlənilir.
+- Əl ilə seçilən xəbər (`VIDEO_XEBER`) də aid deyil.
+- Ölçü (22.11–29.11, 142 video): 26.11-dən sonra 92 hadisə videosunun 55-i real kadr idi, 33-ü bank klipi, 4-ü şəkil. Qaydadan sonra gündə ~20 real kadrlı video qalır (27–28.11 səviyyəsi).
+- Instagram baxış medianı (≥ 24 saatlıq): bank klipi 70, real kadr 131, mənbənin öz videosu 574.
+- Geri açmaq (köhnə ehtiyat pillələri, aşağıdakı 2–4): Variables `VIDEO_REAL=0`.
+
 ### Stok video əvəzinə şəkil və xəbər kartı (sahibin tövsiyəsi, 2026-11-29)
 
 Tövsiyə: «Instagram və TikTok videolarında stok video (Pixabay/Pexels bank klipləri) əvəzinə qısa, diqqətçəkən başlıqlı xəbər kartları və real görüntülər işlənsin».
@@ -325,7 +339,7 @@ Tövsiyə: «Instagram və TikTok videolarında stok video (Pixabay/Pexels bank 
 
 **Qan qadağası.** Şəkillər videoya düşməzdən əvvəl Gemini-yə göstərilir, media qaydası ilə yoxlanır (`video-qayda.cjs` KADR_SETIRLER). Qan, meyit, ölüm anı, çılpaqlıq, azyaşlı zərərçəkənin üzü olan və ya xəbərə aid olmayan şəkil atılır. Gemini cavab verməsə şəkillər gedir: mənbə videosunun yoxlaması da belə işləyir.
 
-**Söndürmə (Variables).** Bank kliplərini geri açmaq: `VIDEO_BANK=1`. Xəbərin şəkillərini söndürmək: `VIDEO_SEKIL=0`. Onda mənbə videosu yoxdursa birbaşa xəbər kartı gedir. İdman oyununun qaydası dəyişməyib: oyunun öz kadrı yoxdursa video olmur.
+**Söndürmə (Variables).** 2026-11-29-dan hadisə videosunda 2–4-cü pillələr yalnız `VIDEO_REAL=0` ilə işləyir (yuxarıda «Yalnız hadisənin real videosu»). Bank kliplərini geri açmaq: `VIDEO_BANK=1`. Xəbərin şəkillərini söndürmək: `VIDEO_SEKIL=0`. Onda mənbə videosu yoxdursa birbaşa xəbər kartı gedir. İdman oyununun qaydası dəyişməyib: oyunun öz kadrı yoxdursa video olmur.
 
 Dəyişməyənlər:
 - **X videoları.** Sahib 2026-11-26-da X-i də qoşdu («X qoş… həm sayt həm də sos şəbəkələrdə "çox baxılan" videolar verilməsini təmin et»; YouTube və TikTok üçün: «Bəli, hamısına»). X-in ən çox baxılan videolarından hazırlanan «Çox baxılan» montajı bütün şəbəkələrə gedir (aşağıda). X-in xam videosu (montajsız fayl) yükləyicilərdə əvvəlki kimi qəbul edilmir. YouTube-da üç xəbərdarlıq kanalı bağlayır və TikTok tətbiqi yoxlamadadır — risk sahibə deyilib; yalnız X-i söndürmək: `X_VIDEO=0`.

@@ -482,7 +482,7 @@ test("sosial-video: a story with fewer than 2 fitting clips is skipped for the n
     return { ok: true, arrayBuffer: async () => new Uint8Array(15000).buffer };
   };
   const logs = [], state = SV.readState(path.join(dir, "yox.json"), NOW);
-  const x = await SV.sec({ articles: [az, cox], env: { VIDEO_ACAR: "1", VIDEO_PAYLAS: "0", GEMINI_API_KEY: "g", VIDEO_BANK: "1", PIXABAY_API_KEY: "p", VIDEO_GEMINI_WAIT_MS: "0" },
+  const x = await SV.sec({ articles: [az, cox], env: { VIDEO_ACAR: "1", VIDEO_PAYLAS: "0", GEMINI_API_KEY: "g", VIDEO_REAL: "0", VIDEO_BANK: "1", PIXABAY_API_KEY: "p", VIDEO_GEMINI_WAIT_MS: "0" },
     now: NOW, state, fetch: f, cats, dir, log: s => logs.push(s) });
   assert.equal(x.id, cox.id, "1 klipli xəbər ötürülür, növbəti xəbər");
   assert.equal(x.klipler.length, 2);
@@ -585,7 +585,7 @@ test("sosial-video: protocol news is skipped, and when Gemini says stock footage
     return { ok: false, status: 404 };
   };
   const state = SV.readState(path.join(dir, "yox.json"), NOW);
-  const x = await SV.sec({ articles: [qebul, bayanat, mekteb], env: { VIDEO_ACAR: "1", VIDEO_PAYLAS: "0", GEMINI_API_KEY: "g" }, now: NOW, state, fetch: f, cats, dir, log: quiet });
+  const x = await SV.sec({ articles: [qebul, bayanat, mekteb], env: { VIDEO_ACAR: "1", VIDEO_PAYLAS: "0", GEMINI_API_KEY: "g", VIDEO_REAL: "0" }, now: NOW, state, fetch: f, cats, dir, log: quiet });
   assert.equal(x.id, mekteb.id);
   assert.equal(x.text, GOOD);
   assert.deepEqual(asked, ["b", "c"], "qəbul xəbəri Gemini-yə getmir; Gemini rədd etdiyi xəbərdən sonra növbətisi");
@@ -595,7 +595,7 @@ test("sosial-video: protocol news is skipped, and when Gemini says stock footage
   const state2 = SV.readState(path.join(dir2, "yox.json"), NOW);
   const limit = async (u) => (/^https:\/\/apa\.az\//.test(u) ? { ok: true, text: async () => page }
     : /models\?pageSize/.test(u) ? { ok: true, json: async () => ({ models: [] }) } : { ok: false, status: 429, json: async () => ({}) });
-  const none = await SV.sec({ articles: [mekteb], env: { VIDEO_ACAR: "1", VIDEO_PAYLAS: "0", GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" },
+  const none = await SV.sec({ articles: [mekteb], env: { VIDEO_ACAR: "1", VIDEO_PAYLAS: "0", GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0", VIDEO_REAL: "0" },
     now: NOW, state: state2, fetch: limit, cats, dir: dir2, log: quiet });
   assert.equal(none, null);
   assert.ok(!fs.existsSync(path.join(dir2, "xeber.json")));
