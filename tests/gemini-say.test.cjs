@@ -54,6 +54,29 @@ test("gemini-say: every successful request is counted by purpose (caller) and mo
   assert.equal(JSON.parse(fs.readFileSync(f, "utf8")).n["gemini-3.8-flash"], 3, "dəftərsiz çağırış dəftərə düşmür");
 });
 
+// Yad örtüyün montajdan əvvəlki yoxlaması (onYoxla) son qapının funksiyasını (yoxla) çağırır: məqsəd bütün zəncirə görə tapılır, yoxsa
+// ikisi də «son qapı» sayılardı və ən böyük gizli istehlakçının (videoya ~3 sorğu) bölgüsü görünməzdi.
+test("gemini-say: the purpose comes from the whole call chain — the pre-montage overlay check is not counted as the final gate; a language fix is not counted as text writing", async () => {
+  GS._sifirla();
+  const f = tmp(), env = ENV(f), VO = require("../.github/scripts/video-ortuk.cjs");
+  const bos = { status: 200, body: { candidates: [{ content: { parts: [{ text: JSON.stringify({ kadrlar: [] }) }] } }] } };
+  const deps = { kadrlar: () => [Buffer.from("jpg")] };
+  await VO.onYoxla("x.mp4", { w: 720, h: 1280 }, 30, { env, fetch: net(() => bos), deps });
+  await VO.yoxla("x.mp4", { env, fetch: net(() => bos), deps, vaxtlar: [1], bizim: [] });
+  const d = JSON.parse(fs.readFileSync(f, "utf8"));
+  assert.ok(d.m["yad örtük: montajdan əvvəl"] >= 1, JSON.stringify(d.m));
+  assert.ok(d.m["yad örtük: son qapı"] >= 1, JSON.stringify(d.m));
+  // Təmiz funksiya: sıra üstündür, yaxın halqa yox.
+  assert.equal(GS.meqsedOf(["video-ortuk.cjs:yoxla", "video-ortuk.cjs:onYoxla", "sosial-video.cjs:ortukluSec"]), "yad örtük: montajdan əvvəl");
+  assert.equal(GS.meqsedOf(["video-ortuk.cjs:yoxla", "video-ortuk.cjs:main"]), "yad örtük: son qapı");
+  assert.equal(GS.meqsedOf(["video-ortuk.cjs:gemini", "video-ortuk.cjs:tap", "sosial-video.cjs:ortukluSec"]), "yad örtük: tapma");
+  assert.equal(GS.meqsedOf(["video-ssenari.cjs:dilDuzelt", "video-ssenari.cjs:dilDovresi", "video-hesab.cjs:metnYaz"]), "dil düzəlişi");
+  assert.equal(GS.meqsedOf(["video-hesab.cjs:metnYaz", "video-hesab.cjs:hazirla", "sosial-video.cjs:hesabSec"]), "mətn: hesab");
+  assert.equal(GS.meqsedOf(["video-menbe.cjs:kadrYoxla", "video-hesab.cjs:hazirla"]), "kadr yoxlaması: mənbə/hesab");
+  assert.equal(GS.meqsedOf("video-hesab.cjs:metnYaz"), "mətn: hesab", "tək ad da qəbul olunur");
+  assert.equal(GS.meqsedOf(["yeni-modul.cjs:nese"]), "yeni-modul.cjs:nese", "xəritədə olmayan çağırış gizli qalmır");
+});
+
 test("gemini-say: a model whose daily limit is spent is not asked again for an hour (no 4–5 empty requests per call), then probed once more; the limit is remembered", async () => {
   GS._sifirla();
   const f = tmp(), env = ENV(f), asked = [], logs = [];
