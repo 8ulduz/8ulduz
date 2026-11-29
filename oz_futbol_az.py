@@ -1119,7 +1119,9 @@ def _milli_preview(D, az, g, fetch=None):
     where = _nat_loc(g["stadium"])
     lead = (f"Azərbaycan millisi {full} {grp + ' ' if grp else ''}növbəti oyununu {ox.day_loc(w)}{' ' + where if where else ''} "
             f"{opp} millisinə qarşı keçirəcək. Görüş Bakı vaxtı ilə {ox.time_loc(w)} başlayacaq.")
-    table, order, pos, shared = _standing(D, g["round"], w)
+    # Cədvəl yalnız qrup oyununda (kod auditi 2026-11-29): pley-off və final «qrup» deyil — iki oyunluq pley-offun cavab görüşündən
+    # əvvəl «Qrupda … xal toplayıb» yazılardı.
+    table, order, pos, shared = _standing(D, g["round"], w) if grp else ({}, [], {}, set())
     if any(table[k]["p"] for k in order):
         lead += f" {_standing_text(D, table, order, pos, shared)}."
     if grp and not any(az in (x["home"], x["away"]) and x["round"] == g["round"] and x["when"] > w for x in D["games"]):
@@ -1150,7 +1152,9 @@ def _milli_result(D, az, g, fetch=None):
         title = f"Azərbaycan millisi {away}{act}"
     where = _nat_loc(g["stadium"])
     lead = f"Azərbaycan millisi {full}{' ' + grp + ' oyununda' if grp else ''}{' ' + where if where else ''} {res}."
-    table, order, pos, shared = _standing(D, g["round"], g["when"])
+    # Cədvəl yalnız qrup oyununda (kod auditi 2026-11-29): əvvəl pley-off oyunundan sonra da «1 oyunda 3 xal toplayıb və qrupda
+    # birinci yerdədir» və uydurma cədvəl («1-ci yer: Azərbaycan – 1 oyun, 3 xal») yazılırdı.
+    table, order, pos, shared = _standing(D, g["round"], g["when"]) if grp else ({}, [], {}, set())
     me = table.get(az)
     if me:
         got = f"{me['pts']} xal toplayıb" if me["pts"] else "xal qazanmayıb"
