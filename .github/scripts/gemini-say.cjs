@@ -28,17 +28,28 @@ const MEQSED = [
   [/video-sekil\.cjs:/, "kadr yoxlaması: şəkil"], [/video-futbol\.cjs:/, "futbol: qol sayı"], [/video-arxiv\.cjs:/, "arxiv yoxlaması"], [/ses-lugat\.cjs:/, "səs lüğəti"],
 ];
 // Yığından çağıran: video-ssenari.cjs gemini() və video-menbe.cjs kadrSor() özləri sayılmır (onlar boru xəttidir).
-function cagiran(stack = new Error().stack) {
-  for (const l of String(stack || "").split("\n").slice(1)) {
+// Bütün zəncir lazımdır (yaxından uzağa): yad örtüyün montajdan əvvəlki yoxlaması (onYoxla) son qapının funksiyasını (yoxla) çağırır — yalnız
+// ən yaxın çağırana baxılsa ikisi də «son qapı» sayılardı. Eyni səbəbdən dil düzəlişi onu çağıran mətn funksiyasından ayrı sayılır.
+function zencir(stack) {
+  let yigin = stack;
+  if (yigin == null) { const evvel = Error.stackTraceLimit; Error.stackTraceLimit = 30; yigin = new Error().stack; Error.stackTraceLimit = evvel; }
+  const out = [];
+  for (const l of String(yigin || "").split("\n").slice(1)) {
     const m = l.match(/at (?:async )?(?:Object\.|Module\.)?([\w$.<>]+)?\s*\(?(?:.*[\\/])?([\w.-]+\.cjs):\d+/);
     if (!m) continue;
     const fn = (m[1] || "").replace(/^.*\./, ""), f = m[2];
     if (f === "gemini-say.cjs" || (f === "video-ssenari.cjs" && fn === "gemini") || (f === "video-menbe.cjs" && fn === "kadrSor")) continue;
-    return `${f}:${fn || "?"}`;
+    out.push(`${f}:${fn || "?"}`);
   }
-  return "?";
+  return out;
 }
-const meqsedOf = kim => (MEQSED.find(([re]) => re.test(kim)) || [null, kim])[1];
+const cagiran = stack => { const z = zencir(stack); return z.length ? z : ["?"]; };
+// kim: zəncir (massiv) və ya tək «fayl:funksiya». Xəritə sıra ilə yoxlanır; hər sətir zəncirin istənilən halqasına baxır (yaxın halqa üstün
+// deyil — sıra üstündür: montajdan əvvəlki yoxlama son qapıdan, dil düzəlişi mətn funksiyasından əvvəl yazılıb).
+function meqsedOf(kim) {
+  const z = Array.isArray(kim) ? kim : [String(kim || "?")];
+  return (MEQSED.find(([re]) => z.some(x => re.test(x))) || [null, z[0] || "?"])[1];
+}
 
 const bos = gun => ({ gun, n: {}, m: {}, bitib: {}, alinmadi: 0 });
 let yaddas = null, addim = { n: 0, m: {} }, yazildi = false;
