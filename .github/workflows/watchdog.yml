@@ -82,6 +82,15 @@ jobs:
         run: |
           set -uo pipefail
           TITLE="Sayt yenilənmir"
+          # Yenidən yayım: Pages öz işimizlə yayımlanırsa (pages.yml; sahib 2026-11-29) o iş çağırılır, köhnə rejimdə GitHub-dan
+          # yığım istənir.
+          rebuild() {
+            if [ "$(gh api "repos/$GH_REPO/pages" --jq .build_type 2>/dev/null || echo "")" = workflow ]; then
+              gh workflow run pages.yml --ref main || true
+            else
+              gh api -X POST "repos/$GH_REPO/pages/builds" || true
+            fi
+          }
           # İlişmiş Pages yayımı: «davam edir» vəziyyətində 10 dəqiqədən çox qalan yayım sonrakıların hamısını
           # «əvvəlcə onu ləğv edin» xətası ilə rədd etdirir; yeni yığım istəmək kömək etmir (2026-11-05: sayt 40 dəq köhnə qaldı).
           for sha in $(gh api "repos/$GH_REPO/deployments?environment=github-pages&per_page=6" \
@@ -91,7 +100,7 @@ jobs:
               *queued*|*progress*|syncing_files|finished_file_sync|updating_pages)
                 echo "::warning::İlişmiş Pages yayımı $sha ($st) ləğv edilir"
                 gh api -X POST "repos/$GH_REPO/pages/deployments/$sha/cancel" || true
-                gh api -X POST "repos/$GH_REPO/pages/builds" || true ;;
+                rebuild ;;
             esac
           done
           site="https://$(gh api "repos/$GH_REPO/pages" --jq .cname 2>/dev/null || echo 8ulduz.az)"
@@ -114,7 +123,7 @@ jobs:
           elif [ "$live_try" -ge 30 ] && [ "$repo_try" -lt 30 ]; then
             problem="Repo təzədir (${repo_try} dəq), amma canlı sayt ${live_try} dəqiqədir dəyişmir — GitHub Pages yayımı ilişib."
             echo "::warning::$problem Yenidən yığım istənir."
-            gh api -X POST "repos/$GH_REPO/pages/builds" || true
+            rebuild
           elif [ "$repo_try" -ge 30 ]; then
             problem="main ${repo_try} dəqiqədir yazılmır (tam lent və SEO səhifələri köhnəlir)."
           fi
