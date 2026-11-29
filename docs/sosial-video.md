@@ -276,10 +276,18 @@ Bu 6 sayt həddi ilədir. **5 sayt (standart)** ilə 17 hadisə tutulur (gündə
 - Eyni hadisə: ən az 3 ortaq söz kökü və 1 ortaq ad, ilk xəbərdən 2 saat əvvəl – 24 saat sonra.
 - İşin xülasəsində cədvəl: hər hesabın ilk Reels-i ilk xəbərdən neçə dəqiqə sonra çıxıb və yerimiz.
 
-**X təzəliyi (təklif, dəyişdirilməyib).**
-- Son 7 gündə X videolarımızın heç biri 6 saatdan təzə olmayıb: 16-dan 3-ü ≤ 12 saat, 7-si ≤ 24 saat. Instagram baxışı yaşdan asılı deyil (~133).
-- Növbədə namizəd: ≤ 6 saat — 17, ≤ 12 saat — 89, ≤ 36 saat — 312.
-- Təklif: hadisə tipli X videosu üçün `X_MAX_SAAT=12` və baxış/saat ilə sıralama.
+**X təzəliyi** (koordinator, 2026-11-29: «hadisə videosu üçün təzə post üstün olsun»; `video-dunya.cjs` `xNamizedler`, `xOptions`).
+- **Əvvəl:** son 7 gündə 16 X videomuzun heç biri 6 saatdan təzə deyildi (median 25 saat). Seçim ən çox baxılanı götürürdü, baxış isə köhnə postda yığılır.
+- **İndi:** son 12 saat (`X_MAX_SAAT`, əvvəl 36), sıra baxış sürətinə görədir (baxış/saat × qrup × istiqamət əmsalı).
+- **Ölçü** (29.11 növbəsi, 317 namizəd):
+
+  | Qayda | Namizəd | İlk 10-un yaş medianı | Baxış medianı |
+  |---|---:|---:|---:|
+  | Əvvəlki (≤ 36 saat, ən çox baxılan) | 317 | 15,0 saat (birinci 26,8 saat) | 1,57 mln |
+  | İndi (≤ 12 saat, baxış/saat) | 81 | 9,4 saat | 1,15 mln |
+  | ≤ 6 saat | 8 | — | — (çox az) |
+
+- **Geri qaytarmaq:** `X_SIRA=baxis`, `X_MAX_SAAT=36`.
 
 ## Oxunuş qaydası və sınaq (sahib, 2026-11-29)
 
