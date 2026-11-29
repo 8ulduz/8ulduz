@@ -479,6 +479,9 @@ async function main() {
     out("ok", "1"); return;
   }
   console.log(`::error::video: yad örtük yoxlaması — ${r.gecmir}; video heç bir şəbəkəyə getmir`);
+  // Alət yoxlaya bilmədi (Gemini cavab vermədi, kadr alınmadı): namizədin günahı yoxdur — «Saxlanan namizəd» addımı (sosial-video.cjs
+  // saxlananNamized) bu nişanı görəndə namizədi ötürülənlərə yazmır (dil-keyfiyyeti, 2026-11-29; nişanın adı dil_oxu.py ilə ortaqdır).
+  if (/yoxlanmadı/.test(r.gecmir || "")) try { fs.writeFileSync(path.join(path.dirname(path.resolve(a2)), "dinleme-alet-xetasi"), `yad örtük: ${r.gecmir}\n`); } catch {}
   out("ok", "0");
   process.exitCode = 1;
 }

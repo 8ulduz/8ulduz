@@ -300,3 +300,21 @@ test("ortuk: the blurred patch has soft edges (alpha ramps up over YUMSAQ px) an
   assert.equal(g.xamdan, true);
   assert.match(VO.PROMPT, /ən çox 30 simvolu, dırnaq işarəsi olmadan; ən çox 8 örtük/);
 });
+
+test("ortuk: the final gate stopped by the tool (Gemini can't check) leaves the «dinleme-alet-xetasi» mark, so the kept candidate is not burned; a clean pass leaves none", () => {
+  const { spawnSync } = require("child_process");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ortuk-alet-"));
+  fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ title: "x", duration: 20, menbeVideo: { kredit: "Baku.es" } }));
+  const env = { ...process.env, GEMINI_API_KEY: "", GITHUB_OUTPUT: "" };
+  const r = spawnSync(process.execPath, [path.resolve(".github/scripts/video-ortuk.cjs"), "yoxla", path.join(dir, "video.mp4"), path.join(dir, "video.json")], { env, encoding: "utf8" });
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stdout, /yoxlanmadı; video heç bir şəbəkəyə getmir/);
+  assert.match(fs.readFileSync(path.join(dir, "dinleme-alet-xetasi"), "utf8"), /yad örtük: GEMINI_API_KEY yoxdur/);
+  assert.equal(SV.saxlananNamized(dir, { skip: {} }, Date.now()), null, "alət xətasında namizəd yandırılmır");
+  // Mənbə videosu yoxdur — keçir, nişan yoxdur.
+  const d2 = fs.mkdtempSync(path.join(os.tmpdir(), "ortuk-alet-"));
+  fs.writeFileSync(path.join(d2, "video.json"), JSON.stringify({ title: "x" }));
+  const r2 = spawnSync(process.execPath, [path.resolve(".github/scripts/video-ortuk.cjs"), "yoxla", path.join(d2, "video.mp4"), path.join(d2, "video.json")], { env, encoding: "utf8" });
+  assert.equal(r2.status, 0);
+  assert.ok(!fs.existsSync(path.join(d2, "dinleme-alet-xetasi")));
+});
