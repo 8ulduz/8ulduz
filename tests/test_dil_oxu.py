@@ -157,8 +157,8 @@ class SonQapiTest(unittest.TestCase):
         class Sax:
             ad, yukleme_s, dinleme_s, ses_s = "sınaq", 0.0, 0.0, 0.0
 
-            def yoxla(self, pcm, sr, text):
-                return {"metn": text, "esidilen": text.lower(), "soz": len(text.split()), "iten": [], "oxsarliq": 1.0}
+            def esit(self, pcm, sr):   # iki cümlə bir paketdədir (≤ 28 s)
+                return "polis araşdırma aparır yanğın söndürülüb"
 
         import wave
         wav, isf = os.path.join(self.d, "s.wav"), os.path.join(self.d, "dinleme-is.json")
