@@ -16,7 +16,7 @@ jobs:
       - name: tesseract
         run: |
           sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends tesseract-ocr tesseract-ocr-aze tesseract-ocr-rus tesseract-ocr-tur tesseract-ocr-eng >/dev/null
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends tesseract-ocr tesseract-ocr-aze tesseract-ocr-rus tesseract-ocr-tur tesseract-ocr-eng imagemagick >/dev/null
           tesseract --version | head -1; tesseract --list-langs | tr '\n' ' '
       - name: OCR ölçüsü
         run: node .github/scripts/ocr-olc.cjs
