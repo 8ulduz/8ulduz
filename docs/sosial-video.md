@@ -948,8 +948,15 @@ Son qapıda saxlanan videonun namizədi ötürülənlərə yazılır (`sosial-vi
 
 ### Canlı yoxlama (2026-11-29, birləşmədən sonra)
 
-- İş 46277527771 (15:17 UTC, dünya videosu, New York Post): «video: dil qapısı — şübhəli: «şoses» — lüğətdə yoxdur» → «video: dil düzəlişi 1 — keçdi» → «video: dil qapısı — keçdi (düzəlişlə), 60 söz»; son qapıda «dil qapısı: keçdi — 60 söz». Video diktorsuz idi (səs qrupu 3, orijinal səs) — dinləmə tətbiq olunmadı.
-- İş 46276682588 (15:08 UTC, önizləmə): «video: dil qapısı — keçdi, 62 söz», son qapıda «dil qapısı: keçdi — 62 söz».
+| İş (UTC) | Video | Jurnalda |
+|---|---|---|
+| 46277527771 (15:17, əsl dövrə) | dünya videosu, New York Post | «video: dil qapısı — şübhəli: «şoses» — lüğətdə yoxdur» → «video: dil düzəlişi 1 — keçdi» → «video: dil qapısı — keçdi (düzəlişlə), 60 söz»; son qapıda «dil qapısı: keçdi — 60 söz». Videonu sonra «Yad örtük» qapısı saxladı (kadrda ərəbcə altyazı) |
+| 46280397051 (15:47, əsl dövrə; Facebook, Instagram, TikTok, YouTube-a getdi) | kanal videosu, Baku.es | «video: dil qapısı — keçdi, 35 söz»; son qapıda «dil qapısı: keçdi — 35 söz». Diktorsuz (orijinal səs) — dinləmə tətbiq olunmur |
+| 46281322384 (15:58, önizləmə, paylaşılmayıb) | hava videosu, Babək | «oxunuş qapısı: dinləmə: large-v3-turbo, 10 cümlə, 76 söz, itən 0; model 10.8 s, dinləmə 39.2 s (43.9 s səs)», «oxunuş qapısı: keçdi», «dil qapısı: keçdi — 122 söz»; montajdan sonra gözləmə 0 s («Video hazırla» 85 s) |
+| 46276682588 (15:08, önizləmə) | dünya videosu | «video: dil qapısı — keçdi, 62 söz»; son qapıda keçdi |
+
+- Canlıda görülən və düzəldilən: 15:47-nin videosunun başlığı kiçik hərflə başlayırdı («aktyor Şahin Nəsirov küçə həyatı yaşayır»). İndi bizim yazdığımız başlıq deterministik olaraq böyük hərflə başlayır (`boyukBasla`; «iPhone» kimi adlar olduğu kimi qalır).
+- Hələ canlıda görülməyən: paylaşılan diktorlu videoda dinləmə (15:58-in hava videosu önizləmə idi; oxunuş sınağına görə videoların bir hissəsi diktorsuzdur), dinləmənin videonu saxlaması və səsin başqa yazılışla yenidən hazırlanması, həftəlik hesabatın ilk buraxılışı (bazar ertəsi).
 
 ### Sürət
 

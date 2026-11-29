@@ -240,6 +240,8 @@ async function dilDuzelt(title, text, r, { env = process.env, fetch: f = globalT
 // yoxla(title, text) → səbəb və ya "" (çağıranın bütün yoxlamaları, checkText daxil). basliq: false — başlıq mənbənindir, dəyişmir.
 // → { title, text, why, duzeldi }. Jurnal sətirləri həftəlik hesabatın (dil-lugat.cjs hesabat) mənbəyidir: «video: dil qapısı — …».
 async function dilDovresi(title, text, source, yoxla, { env = process.env, fetch: f = globalThis.fetch, log = console.log, basliq = true } = {}) {
+  // Başlıq böyük hərflə başlayır (2026-11-29, canlı: «aktyor Şahin Nəsirov küçə həyatı yaşayır» paylaşıldı) — deterministik düzəliş.
+  if (basliq && env.VIDEO_DIL_QAPI !== "0" && DY.varmi(dil().kod)) title = DY.boyukBasla(title, { dil: dil().kod });
   let why = yoxla(title, text), n = 0, duzeldi = false;
   if (why && !/^dil: /.test(why)) return { title, text, why, duzeldi };
   let r = dilQapi(title, text, source, env);
