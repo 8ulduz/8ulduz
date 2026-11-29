@@ -44,6 +44,7 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname === "/saglam") return new Response("ok", { headers: { "Cache-Control": "no-store" } });
+    if (WELL_KNOWN[url.pathname]) return wellKnown(url.pathname, ctx);
     const im = url.pathname.match(IMG);
     if (im) return cardImage(im[1], ctx).catch(() => Response.redirect(`${SITE}assets/og-default.png`, 302));
     const m = url.pathname.match(ID);
@@ -57,6 +58,38 @@ export default {
     return Response.redirect(`${SITE}#/xeber/${id}${h ? "?h=" + h : ""}`, 302); // sayt arxivdən açır (app.js loadShared / scanArchives)
   },
 };
+
+// TƏTBİQ KEÇİDLƏRİ (2026-11-29): Android App Links və iOS Universal Links www.8ulduz.az/<id> keçidini tətbiqdə açmaq üçün bu hostun
+// /.well-known/ faylını soruşur və yönləndirmə izləmir. Əvvəl bu yollar da 302 → 8ulduz.az/ alırdı, ona görə paylaşım keçidi Android-də
+// tətbiqdə açılmırdı. İndi saytdakı eyni fayl 200 ilə, yönləndirməsiz verilir. Məzmun burada yazılmır (iki nüsxə ayrılmasın), mənbə
+// saytın öz faylıdır (repo: .well-known/). Kənar keşdə WK_CACHE_S qalır. Son yaxşı nüsxə ayrıca açarda WK_STALE_S saxlanır: sayt
+// cavab verməyəndə (5xx, vaxt aşımı) o verilir. Saytda fayl yoxdursa (404) 404 qayıdır: yönləndirmə yox, köhnə nüsxə də yox.
+// apple-app-site-association-un uzantısı yoxdur, Pages onu application/octet-stream verir; Apple application/json gözləyir.
+const WELL_KNOWN = { "/.well-known/assetlinks.json": "application/json", "/.well-known/apple-app-site-association": "application/json" };
+const WK_MS = 4000, WK_CACHE_S = 600, WK_STALE_S = 30 * 86400, WK_MAX = 65536;
+export async function wellKnown(path, ctx) {
+  const cache = globalThis.caches?.default, type = WELL_KNOWN[path];
+  const fresh = new Request(HOST + path.slice(1)), last = new Request(`${HOST}${path.slice(1)}?son-yaxsi`);
+  const later = p => (ctx?.waitUntil ? ctx.waitUntil(p) : p);
+  const out = (body, cc, extra = {}) => new Response(body, { headers: { "Content-Type": type, "Cache-Control": cc, "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff", ...extra } });
+  try { const hit = cache && await cache.match(fresh); if (hit) return hit; } catch {}
+  let r = null;
+  try { r = await get(SITE + path.slice(1), WK_MS); } catch {}
+  if (r && r.status === 404) return new Response("yoxdur", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=60" } });
+  let body = "";
+  if (r && r.status === 200) {
+    try { body = await r.text(); } catch { body = ""; }
+    try { if (body.length > WK_MAX || !body.trim()) body = ""; else JSON.parse(body); } catch { body = ""; }
+  }
+  if (body) {
+    const res = out(body, `public, max-age=${WK_CACHE_S}`);
+    if (cache) later(Promise.all([cache.put(fresh, res.clone()), cache.put(last, out(body, `public, max-age=${WK_STALE_S}`))]).catch(() => {}));
+    return res;
+  }
+  // Sayt cavab vermədi və ya yararsız cavab verdi: son yaxşı nüsxə (keşə «təzə» kimi yazılmır, növbəti sorğu saytı yenidən soruşur).
+  try { const old = cache && await cache.match(last); if (old) return out(await old.text(), "public, max-age=60", { "X-Nusxe": "son-yaxsi" }); } catch {}
+  return new Response("müvəqqəti əlçatmaz", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "Retry-After": "60" } });
+}
 
 // updater.share_page raw_app: #/xeber/<id>?b=<bölmə>&h=<arxiv budağının saatı>
 export const appUrl = (id, category = "", h = "") => `${SITE}#/xeber/${id}?b=${category || ""}${h ? "&h=" + h : ""}`;
