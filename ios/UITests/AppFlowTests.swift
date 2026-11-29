@@ -57,15 +57,23 @@ final class AppFlowTests: XCTestCase {
     private func fmt(_ v: Double?) -> String { v.map { String(format: "%.2f s", $0) } ?? "—" }
     private func median(_ v: [Double]) -> Double? { v.isEmpty ? nil : v.sorted()[v.count / 2] }
 
-    /// Saytın dəqiqəlik faylındakı ən yeni xəbər: bildiriş və vidcet məhz bu fayldan xəbər götürür.
+    /// Dəqiqəlik faylın ən yeni xəbəri — bildiriş və vidcet kimi canlı kanaldan (FeedClient: live/m/<dəqiqə>/), alınmasa saytdan.
     private func newestLiveArticle() async -> (id: String, url: String, inFullFeed: Bool)? {
         struct Row: Decodable { let id: String; let sourceUrl: String? }
         struct Feed: Decodable { let articles: [Row] }
         let minute = Int(Date().timeIntervalSince1970 / 60)
-        guard let latestURL = URL(string: "https://8ulduz.az/data/latest.json?t=\(minute)"),
-              let newsURL = URL(string: "https://8ulduz.az/data/news.json?t=\(minute)"),
-              let (data, _) = try? await URLSession.shared.data(from: latestURL),
-              let first = (try? JSONDecoder().decode(Feed.self, from: data))?.articles.first else { return nil }
+        let slot = Int(floor((Date().timeIntervalSince1970 - 45) / 60))
+        var sources = [slot, slot - 1, slot - 2].map { "https://raw.githubusercontent.com/8ulduz/8ulduz/live/m/\($0)/latest.json" }
+        sources.append("https://8ulduz.az/data/latest.json?t=\(minute)")
+        var found: Row?
+        for source in sources {
+            guard let url = URL(string: source), let (data, response) = try? await URLSession.shared.data(from: url),
+                  (response as? HTTPURLResponse)?.statusCode == 200,
+                  let row = (try? JSONDecoder().decode(Feed.self, from: data))?.articles.first else { continue }
+            found = row
+            break
+        }
+        guard let first = found, let newsURL = URL(string: "https://8ulduz.az/data/news.json?t=\(minute)") else { return nil }
         var inFull = false
         if let (news, _) = try? await URLSession.shared.data(from: newsURL), let feed = try? JSONDecoder().decode(Feed.self, from: news) {
             inFull = feed.articles.contains { $0.id == first.id }
@@ -95,6 +103,10 @@ final class AppFlowTests: XCTestCase {
         return values
     }
 
+    private func phases(_ m: [String: Double]) -> String {
+        "\(fmt(m["kes"])) (init \(fmt(m["init"])), task \(fmt(m["task"])))"
+    }
+
     private func stats(_ v: [Double]) -> String {
         v.isEmpty ? "—" : "\(fmt(median(v))) (\(v.map { String(format: "%.2f", $0) }.joined(separator: ", ")))"
     }
@@ -111,23 +123,25 @@ final class AppFlowTests: XCTestCase {
         XCTAssertTrue(feed.waitForExistence(timeout: 60), "Lent 60 saniyədə gəlmədi")
         let outside = seconds(start)
         var m = inApp(waitFor: "teze")
-        rows.append(("İlk açılış, keş boş", fmt(outside), fmt(m["kes"]), fmt(m["ilk"]), fmt(m["teze"])))
+        rows.append(("İlk açılış, keş boş", fmt(outside), phases(m), fmt(m["ilk"]), fmt(m["teze"])))
         sleep(3) // keş yazılsın
         dismissSystemAlert()
 
-        var cold: [Double] = [], coldKes: [Double] = [], coldIlk: [Double] = [], coldTeze: [Double] = []
+        var cold: [Double] = [], coldInit: [Double] = [], coldTask: [Double] = [], coldKes: [Double] = [], coldIlk: [Double] = [], coldTeze: [Double] = []
         for _ in 0..<3 {
             app.terminate()
             start = Date()
             app.launch()
             if feed.waitForExistence(timeout: 30) { cold.append(seconds(start)) }
             m = inApp(waitFor: "teze")
+            if let v = m["init"] { coldInit.append(v) }
+            if let v = m["task"] { coldTask.append(v) }
             if let v = m["kes"] { coldKes.append(v) }
             if let v = m["ilk"] { coldIlk.append(v) }
             if let v = m["teze"] { coldTeze.append(v) }
             sleep(2)
         }
-        rows.append(("Soyuq açılış, keşli (median; hamısı)", stats(cold), stats(coldKes), stats(coldIlk), stats(coldTeze)))
+        rows.append(("Soyuq açılış, keşli (median; hamısı)", stats(cold), "\(stats(coldKes)); init \(fmt(median(coldInit))), task \(fmt(median(coldTask)))", stats(coldIlk), stats(coldTeze)))
 
         var warm: [Double] = []
         for _ in 0..<3 {
@@ -155,13 +169,13 @@ final class AppFlowTests: XCTestCase {
                 m = inApp(timeout: 1)
                 let note = item.inFullFeed ? "xəbər tam lentdə var" : "xəbər yalnız dəqiqəlik faylda"
                 let inside = m["xeber"].map { "önizləmə " + fmt($0) } ?? m["menbe"].map { "mənbə saytı " + fmt($0) } ?? "—"
-                rows.append(("Bildiriş/vidcet keçidi, soyuq (\(note))", opened ? fmt(outsideLink) : "önizləmə açılmadı", fmt(m["kes"]), inside, fmt(m["teze"])))
+                rows.append(("Bildiriş/vidcet keçidi, soyuq (\(note))", opened ? fmt(outsideLink) : "önizləmə açılmadı", phases(m), inside, fmt(m["teze"])))
             }
         }
 
         let report = "### iOS açılış sürəti (simulyator, Release, real lent)\n\n"
             + "XCUITest: açılış əmrindən kartın tapılmasına (testin öz gözləmələri ilə). Tətbiqdə: prosesin başlanğıcından (LaunchMetrics).\n\n"
-            + "| Hal | XCUITest | Tətbiqdə: keş oxundu | Tətbiqdə: ilk xəbər | Tətbiqdə: təzə lent |\n|---|---|---|---|---|\n"
+            + "| Hal | XCUITest | Tətbiqdə: keş oxundu (init, task) | Tətbiqdə: ilk xəbər | Tətbiqdə: təzə lent |\n|---|---|---|---|---|\n"
             + rows.map { "| \($0.0) | \($0.1) | \($0.2) | \($0.3) | \($0.4) |" }.joined(separator: "\n") + "\n"
         print(report)
         let attachment = XCTAttachment(string: report)

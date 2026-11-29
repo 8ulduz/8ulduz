@@ -227,6 +227,7 @@ final class AppModel {
         }
         Format.language = interfaceLanguage
         shareLanguage()
+        LaunchMetrics.shared.mark("init")
     }
 
     /// Sayt seçilən dildə açılır (assets/dil.js). Xəbər mətni tərcümə olunmur; «Bütün dillər» azərbaycanca qalır.
@@ -278,6 +279,7 @@ final class AppModel {
 
     /// Tətbiq önəndə işləyir. Arxa planda məlumat xərclənmir, qayıdanda dərhal yoxlanır.
     func foregroundLoop() async {
+        LaunchMetrics.shared.mark("task")
         await start()
         // Qayda faylı lenti gözlətmir: keşdəki (və ya tətbiqdəki) qayda ilə göstərilir, təzəsi gələndə lent yenidən süzülür.
         // Saytın lenti onsuz da yazılmazdan əvvəl `content_policy.enforce`-dan keçib (qırmızı xətt 2).

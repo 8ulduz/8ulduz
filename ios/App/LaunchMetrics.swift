@@ -14,7 +14,7 @@ final class LaunchMetrics {
     @ObservationIgnored private var marks: [(name: String, at: Double)] = []
     @ObservationIgnored private let start = LaunchMetrics.processStart() ?? Date()
 
-    /// kes: keş oxundu; ilk: ekranda ilk xəbər; teze: şəbəkədən təzə lent ekranda; xeber / menbe: keçiddən gələn xəbər açıldı.
+    /// init: AppModel quruldu; task: ilk çəkilişdən sonra dövrə başladı; kes: keş oxundu; ilk: ekranda ilk xəbər; teze: şəbəkədən təzə lent ekranda; xeber / menbe: keçiddən gələn xəbər açıldı.
     func mark(_ name: String) {
         guard Self.enabled, !marks.contains(where: { $0.name == name }) else { return }
         marks.append((name, Date().timeIntervalSince(start)))
