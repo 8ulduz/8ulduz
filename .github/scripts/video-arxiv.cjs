@@ -374,13 +374,15 @@ function probe(file) {
 }
 // Platformadan endirilmiş faylın izi (TikTok, Instagram, X…): belə fayl sahibin görüntüsü sayılmır.
 const PLATFORMA = /(tiktok|douyin|bytedance|instagram|twitter|x\.com|facebook|youtube|snapchat|vk\.com|telegram|whatsapp|kwai|likee)/i;
-// 4 rəngli kadr (Gemini üçün, 512 px) və 12 boz kadr (statikQat, 160 px enində). dur: klipin müddəti.
-function kadrlar(file, dur, w, h) {
+// 4 rəngli kadr (Gemini üçün, 512 px) və 12 boz kadr (statikQat, 160 px enində). dur: klipin (və ya yoxlanan pəncərənin) müddəti.
+// say/bas: rəngli kadrın sayı və başlanğıcı (müddətin payı). Mənbə videosu (video-menbe.cjs kadrlar) 0-cı saniyədən işlənir: orada
+// kadrlar əvvəldən götürülür.
+function kadrlar(file, dur, w, h, { say = 4, bas = 0.1 } = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "arxiv-kadr-"));
   try {
     // Rəngli kadrlar klipin 10%-dən başlayır (əvvəldəki qaralma və yazı düşməsin): ~10, 31, 52, 74%.
-    const d = Math.max(1, Number(dur) || 10), ss = (d * 0.1).toFixed(2);
-    run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-ss", ss, "-i", file, "-vf", `fps=4/${(d * 0.85).toFixed(2)},scale=512:-2`, "-frames:v", "4", "-q:v", "5", path.join(tmp, "k-%d.jpg")]);
+    const d = Math.max(1, Number(dur) || 10), ss = (d * bas).toFixed(2);
+    run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-ss", ss, "-i", file, "-vf", `fps=${say}/${(d * (0.95 - bas)).toFixed(2)},scale=512:-2`, "-frames:v", String(say), "-q:v", "5", path.join(tmp, "k-%d.jpg")]);
     const jpg = fs.readdirSync(tmp).filter(x => /^k-\d+\.jpg$/.test(x)).sort().map(x => fs.readFileSync(path.join(tmp, x)));
     const gw = (w || 16) >= (h || 9) ? 160 : 90, gh = (w || 16) >= (h || 9) ? 90 : 160;
     const raw = run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-i", file, "-vf", `fps=12/${d},scale=${gw}:${gh},format=gray`, "-frames:v", "12", "-f", "rawvideo", "-"]);
