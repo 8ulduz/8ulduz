@@ -633,6 +633,18 @@ def text_of(el, names):
             return node.text.strip()
     return ""
 
+def _feed_desc(desc):
+    """Lent təsvirinin ilk 400 işarəsi, etiketsiz. HTML işarələri kəsimdən ƏVVƏL açılır (kod auditi 2026-11-29): bəzi lentlər
+    mətni ikiqat kodlayır («h&ouml;kumət»), kəsim işarənin ortasına düşürdü və xülasə kartda «…dövlət və h&oum» ilə bitirdi; qayda
+    süzgəcləri də həmin açılmamış mətni oxuyurdu («t&#601;nqid» sözü tutulmur). Açılan «&lt;p&gt;» də etiket kimi çıxır."""
+    cur = desc or ""
+    for _ in range(3):
+        nxt = html.unescape(cur)
+        if nxt == cur:
+            break
+        cur = nxt
+    return re.sub(r"<[^>]+>", "", cur)[:400]
+
 MEDIA = "{http://search.yahoo.com/mrss/}"
 IMG_RE = re.compile(r"""<img[^>]+src\s*=\s*["']([^"']+)["']""", re.I)
 IMG_EXT = re.compile(r"\.(jpe?g|png|webp|gif|avif)(\?|$)", re.I)
@@ -758,7 +770,7 @@ def parse_feed(xml_bytes):
         author = text_of(item, ["{http://purl.org/dc/elements/1.1/}creator", "author"])
         if title and link:
             items.append({"title": title, "link": link,
-                          "description": re.sub(r"<[^>]+>", "", desc)[:400], "pubDate": pub,
+                          "description": _feed_desc(desc), "pubDate": pub,
                           "author": author, "image": image_of(item, link, desc)})
     ns = {"a": "http://www.w3.org/2005/Atom"}
     for entry in root.findall(".//a:entry", ns):
@@ -774,7 +786,7 @@ def parse_feed(xml_bytes):
         pub = text_of(entry, [A + "published", A + "updated"])
         if title and link:
             items.append({"title": title, "link": link,
-                          "description": re.sub(r"<[^>]+>", "", desc)[:400], "pubDate": pub,
+                          "description": _feed_desc(desc), "pubDate": pub,
                           "image": image_of(entry, link, content or desc)})
     return items
 
@@ -795,7 +807,7 @@ def parse_feed_lenient(xml_bytes):
         if title and link:
             m = IMG_RE.search(desc) or re.search(r"""<(?:enclosure|media:content|media:thumbnail)[^>]+url=["']([^"']+)""", block)
             items.append({"title": title, "link": link,
-                          "description": re.sub(r"<[^>]+>", "", desc)[:400], "pubDate": tag(block, "pubDate"),
+                          "description": _feed_desc(desc), "pubDate": tag(block, "pubDate"),
                           "author": tag(block, "dc:creator"), "image": _abs_img(m.group(1), link) if m else None})
     return items
 
@@ -1087,7 +1099,10 @@ def is_negative_about_leadership(title, desc, source=None):
         return False
     # İki oxunuş: «I» ingiliscə «i», azərbaycanca «ı»dır. Birincisi «ILHAM ALIYEV»i, ikincisi «PARTİYASI», «ZORAKILIQ»ı tutur
     # (əvvəl böyük hərflə yazılmış başlıq süzgəcdən keçirdi). Hər hansı oxunuşda uyğunluq kifayətdir: yalnız sərtləşir.
-    text = title + " " + desc
+    # Süzgəc dərc olunan mətni oxuyur (_plain; kod auditi 2026-11-29): lentdən gələn xam mətndə HTML işarəsi («t&#601;nqid»),
+    # etiket və qoşa boşluq açar sözü və çoxsözlü ifadəni qırırdı — sətir süzgəcdən keçir, təmizlənib dərc olunur, yalnız növbəti
+    # dövrədə (təmiz mətnlə) düşürdü və keçid «görülmüş» sayılmadığı üçün yenə qayıdırdı. Təmiz mətndə _plain heç nə dəyişmir.
+    text = _plain(title) + " " + _plain(desc)
     blobs = (norm_az(text), norm_az(text.replace("I", "ı")))
     hit = lambda words: any(_rx(w).search(b) for b in blobs for w in words)
     if hit(OPPOSITION):
