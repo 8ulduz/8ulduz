@@ -360,7 +360,10 @@ function tutusdur(j, bizim, vaxtlar) {
       if (al.length / s.length >= ORTUK_UST) { al.forEach(e => { e.alindi = true; }); say.bizim++; continue; }
       yad.push({ metn: String(x.metn).replace(/\s+/g, " ").trim(), yer: yerAdi(x.box), kadr: n, t, oxsar: tutar(s) });
     }
-    for (const q of Array.isArray(k?.nisanlar) ? k.nisanlar : []) {
+    // Sonluq kadrı: ekran bizim tünd fonumuzdur, ortada bizim böyük loqo və kompas — yazısız nişan bizimdir (iş 46288789629: «logo_nisan»,
+    // qutusuz). Yazılar yenə yoxlanır.
+    const sonluqda = indi.some(b => b.stil === "Outro");
+    for (const q of Array.isArray(k?.nisanlar) && !sonluqda ? k.nisanlar : []) {
       if (BIZIM_NISAN.test(qatla(q?.ad))) continue;
       if (qutuY(q?.box) && yaninda(q.box, 0.03).some(b => b.stil === "Brand" || b.stil === "Outro")) continue;   // loqo sətri, sonluğun kompası
       yad.push({ metn: `nişan: ${String(q?.ad || "adsız").trim()}`, yer: yerAdi(q?.box), kadr: n, t });
@@ -436,6 +439,12 @@ async function onYoxla(file, plan, dur, { env = process.env, fetch: f = globalTh
   return yoxla(file, { env, fetch: f, log, vaxtlar, prompt: ON_PROMPT, bizim: [], deps: { ...deps, kadrlar } });
 }
 
+function qapiVaxtlari(meta, bizim) {
+  const sonluq = (bizim || []).filter(b => b.stil === "Outro").map(b => b.t0);
+  const d = Number(meta?.duration) || 30, son = Number(meta?.outroAt) || (sonluq.length ? Math.min(...sonluq) : d - 3);
+  return [0.25, 0.45, 0.65, 0.85].map(k => Math.round(Math.min(son - 0.5, d * k) * 10) / 10).filter(t => t > 0);
+}
+
 async function main() {
   const [cmd, a1, a2] = process.argv.slice(2);
   // Daimi nümunə (koordinator, 2026-11-29: «bu klip daimi test nümunəsi olsun»): tests/fixtures/ortuk-aktyor — iş 46280397051-in
@@ -457,12 +466,13 @@ async function main() {
   const out = (k, v) => process.env.GITHUB_OUTPUT && fs.appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
   // Yad görüntü yoxdursa (hava, xəbər kartı, şəkil) yoxlanacaq bir şey yoxdur.
   if (!meta.menbeVideo) { console.log("video: yad örtük yoxlaması — mənbə videosu yoxdur, lazım deyil"); out("ok", "1"); return; }
-  const d = Number(meta.duration) || 30, son = Number(meta.outroAt) || d - 3;
-  const vaxtlar = [0.25, 0.45, 0.65, 0.85].map(k => Math.round(Math.min(son - 0.5, d * k) * 10) / 10).filter(t => t > 0);
   // Bizim yazılar montajın ASS faylından (sosial-video.yml VIDEO_ASS=1: video.ass videonun yanındadır). Fayl yoxdursa köhnə yol (Gemini hökmü).
   let bizim;
   try { bizim = assYazilar(fs.readFileSync(String(a1).replace(/\.mp4$/i, "") + ".ass", "utf8")); } catch {}
   if (!bizim?.length) { bizim = undefined; console.log("video: yad örtük yoxlaması — video.ass yoxdur, bizim yazılar bilinmir: Gemini hökmü ilə"); }
+  // Kadrlar sonluqdan əvvəl (mənbənin görüntüsü): video.json-da outroAt yoxdur, sonluğun başlanğıcı ASS-dəndir. Əvvəl son kadr (d − 3)
+  // çox vaxt sonluğa düşürdü: orada mənbə görünmür, Gemini bizim böyük loqonu «nişan» saydı (iş 46288789629, 2026-11-29).
+  const vaxtlar = qapiVaxtlari(meta, bizim);
   const r = await yoxla(a1, { vaxtlar, bizim });
   if (r.ok) {
     console.log(`video: yad örtük yoxlaması — keçdi (${r.say ? `kadrlarda oxunan yazıların hamısı bizimdir: ${r.say.bizim} bizim, ${r.say.sehne} səhnə yazısı; ASS-də ${bizim.length} sətir` : "yad loqo, su nişanı, altyazı yoxdur"})`);
@@ -474,5 +484,5 @@ async function main() {
 }
 
 module.exports = { H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
-  OCR_PROMPT, YOXLA_OCR, assYazilar, tutusdur, qatla, sozler, yaxin };
+  OCR_PROMPT, YOXLA_OCR, assYazilar, tutusdur, qapiVaxtlari, qatla, sozler, yaxin };
 if (require.main === module) main().catch(e => { console.error(`video-ortuk: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });
