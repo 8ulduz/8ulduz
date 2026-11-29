@@ -98,7 +98,11 @@ class MuqayiseTest(unittest.TestCase):
         self.assertEqual([c["soz"] for c in r], [6, 2, 3])
 
     def test_numbers_and_abbreviations_are_compared_as_spoken(self):
-        self.assertEqual(O.sozler("FHN 34 nəfəri xilas edib"), ["fe", "he", "en", "otuz", "dörd", "nəfəri", "xilas", "edib"])
+        # hərf-hərf oxunan qısaltma bir sözdür: bütöv itəndə görünsün («yüz qırx PUA ilə» → «yüz qırx ilə»)
+        self.assertEqual(O.sozler("FHN 34 nəfəri xilas edib"), ["feheen", "otuz", "dörd", "nəfəri", "xilas", "edib"])
+        m = O.muqayise(O.sozler("Rusiya Ukraynaya 140 PUA ilə hücum edib"), O.sozler("rusiya ukraynaya yüz qırx ilə hücum edib"))
+        self.assertEqual([x["soz"] for x in m["iten"]], ["peua"])
+        self.assertEqual(O.muqayise(O.sozler("ABŞ və BMT bəyanat yayıb"), O.sozler("abş və bmt bəyanat yayıb"))["iten"], [], "Whisper qısaltmanı hərflə yazır")
         self.assertEqual(O.muqayise(O.sozler("COP31 başa çatıb"), O.sozler("kop otuz bir başa çatıb"))["iten"], [])
 
 

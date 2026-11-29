@@ -51,6 +51,9 @@ on:
       - .github/video-hesablar.json
       - .github/scripts/video-hesab.cjs
       - .github/scripts/video_ses.py
+      - .github/scripts/dil-yoxla.cjs
+      - .github/scripts/dil_oxu.py
+      - .github/dil/**
       - .github/scripts/video_qrup.py
       - .github/scripts/video-ortuk.cjs
       - .github/scripts/sosial-video.cjs

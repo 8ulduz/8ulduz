@@ -133,11 +133,12 @@ def oxunmayan(text):
 
 # --- Geri dinləmə -------------------------------------------------------------------------------------------------------------
 def sozler(text):
-    """Müqayisə üçün sözlər: səsə gedən mətn (rəqəm, qısaltma sözlə), kiçik hərf, durğusuz."""
+    """Müqayisə üçün sözlər: səsə gedən mətn (rəqəm, qısaltma sözlə), kiçik hərf, durğusuz. Hərf-hərf oxunan qısaltma bir sözdür
+    («PUA» → «peua»): ayrı-ayrı hərf adları («pe», «u», «a») yoxlamaq üçün çox qısadır, qısaltma bütöv itəndə isə görünməlidir."""
     out = []
-    for part in az_text.SENT_END.split(seslendir(text).strip()):
+    for part in az_text.SENT_END.split(seslendir(text, hyphens=True).strip()):
         said = re.sub(r"\s+", " ", az_text.fold(az_text.lower_az(part))).strip(" -")
-        out += said.replace("-", " ").split()
+        out += said.replace("-", "").split()
     return out
 
 

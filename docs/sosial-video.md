@@ -856,16 +856,19 @@ Deterministikdir: model, şəbəkə və açar yoxdur (179 video 3 saniyəyə yox
 
 2. **Oxunmayan qalıq.** Hazırlanmış mətndə rəqəm və ya «=», «@», «+» kimi işarə qalıbsa video saxlanır.
 
-3. **Geri dinləmə.** Səs yazılan kimi Whisper onu dinləyir və eşidilən gözlənən oxunuşla hərf səviyyəsində tutuşdurulur (söz sərhədi, ə/e, q/k, x/h fərqi səhv sayılmır). 4 hərfdən uzun sözün hərflərinin yarıdan azı eşidilibsə söz «itib» sayılır. İtən söz varsa səs başqa yazılışla bir dəfə də hazırlanır (`VIDEO_SES_ALT=1`: qısaltmanın hərfləri tire ilə), yenə itirsə video saxlanır.
+3. **Geri dinləmə.** Səs yazılan kimi Whisper onu dinləyir və eşidilən gözlənən oxunuşla hərf səviyyəsində tutuşdurulur (söz sərhədi, ə/e, q/k, x/h fərqi səhv sayılmır; hərf-hərf oxunan qısaltma bir sözdür). Ən azı 4 hərfli sözün hərflərinin yarıdan azı eşidilibsə söz «itib» sayılır. Cümlələr ardıcıl, 28 saniyədən uzun olmayan paketlərlə dinlənir (Whisper hər çağırışda 30 saniyəlik pəncərə emal edir: 40 saniyəlik video 7 yox, 2 çağırışdır). İtən söz varsa səs başqa yazılışla bir dəfə də hazırlanır (`VIDEO_SES_ALT=1`: qısaltmanın hərfləri tire ilə), yenə itirsə video saxlanır.
 
-   Hansı alət etibarlıdır — ölçü (`dil-hesabat.yml` «ölçü» işi, 2026-11-29; `tests/fixtures/dil-dinle-korpus.json`: həmin həftənin 71 düzgün cümləsi, 956 söz, 631 s səs + 24 qəsdən səhv oxunuş):
+   Hansı alət etibarlıdır — ölçü (`dil-hesabat.yml` «ölçü» işi, 2026-11-29; `tests/fixtures/dil-dinle-korpus.json`: həmin həftənin 71 düzgün cümləsi, 631 s səs + 24 qəsdən səhv oxunuş):
 
    | Alət | Düzgün cümlədə yalan həyəcan | Səhv oxunuşun tutulması | Dinləmə vaxtı (631 s səs) |
    |---|---:|---:|---:|
-   | Whisper large-v3-turbo | **0/71** (0/956 söz) | 13/24 (54%) | 650 s |
-   | Whisper medium | 1/71 | 13/24 (54%) | 841 s |
-   | Whisper small | 4/71 (5,6%) | 12/24 (50%) | 185 s |
-   | Gemini (səsdən mətnə, flash-lite) | 0/15 | 4/15 (27%) | 34 s |
+   | Whisper large-v3-turbo, cümlə-cümlə (3 ölçü) | **0/71** (0/936 söz) hər üçündə | 14–16/24 (58–67%) | 478–656 s |
+   | Whisper large-v3-turbo, paketlə (seçilən) | **0/71** | 12–13/24 (50–54%) | 392 s |
+   | Whisper medium (2 ölçü) | 3/71 (4,2%) | 15/24 (62%) | 841–844 s |
+   | Whisper small (2 ölçü) | 3–5/71 (4–7%) | 14/24 (58%) | 185–296 s |
+   | Gemini (səsdən mətnə, flash-lite; 2 ölçü) | 1/15 | 5/15 (33%) | 34–50 s |
+
+   Şüa (beam) ölçüsünü 5-dən 1-ə endirmək sürət vermədi (vaxtı kodlayıcı aparır), ona görə 5 qalır.
 
    Seçilən: **large-v3-turbo**. Gemini eşitdiyini «düzəldir» («cop otuz bir» səsini «COP31», «fe be ı»-nı «DTX» yazdı) və hər cümlə pulsuz limitdən bir sorğudur — yoxlama üçün yaramır. Hədd (yarıdan az hərf) yalan həyəcanı sıfırda saxlayan ən sərt həddir: 0,6-da 1/71, 0,67-də 5/71 olur.
 
@@ -874,7 +877,16 @@ Deterministikdir: model, şəbəkə və açar yoxdur (179 video 3 saniyəyə yox
 ### Sürət
 
 - Yazı qapısı: lüğətin yüklənməsi ~0,1 s, bir mətnin yoxlanması ~0,02 s. Gemini-yə qaytarma yalnız şübhəli söz olanda: hər cəhd bir sorğu (~3–8 s).
-- Geri dinləmə montajı gözlətmir: `video_ses.py` səsi yazan kimi dinləməni ayrıca proses kimi başladır, montaj (ffmpeg) davam edir, hesabatı «Video hazırla» addımının sonu gözləyir. Model ~13 s-ə yüklənir, dinləmə səsin uzunluğu qədər çəkir (1,03×); montaj özü ~90 s-dir.
+- Geri dinləmə montajı gözlətmir: `video_ses.py` səsi yazan kimi dinləməni ayrıca proses kimi başladır, montaj (ffmpeg) davam edir, hesabatı «Video hazırla» addımının sonu gözləyir. Model ~13 s-ə yüklənir; dinləmə tək işləyəndə səsin 0,6–1 misli çəkir, montajla eyni vaxtda (prosessor bölünür) ~2 misli; montaj özü ~90–100 s-dir.
+- Ölçü (PR #454-ün nümunə videoları, model + dinləmə → montajdan sonra gözləmə):
+
+  | Video | Səs | Cümlə-cümlə, model keşsiz | Paketlə, model keşdən (indiki) |
+  |---|---:|---|---|
+  | xəbər | 19 s | 15 + 49 s → 0 s | 8 + 24 s → 0 s |
+  | maraqlı | 35 s | 19 + 68 s → 0 s | 8 + 46 s → 0 s |
+  | hava | 55 s | 15 + 117 s → 34 s | 5 + 68 s → 0 s |
+
+  Yəni qaynar hadisə yolunda gözlənilən əlavə gecikmə 0 saniyədir: dinləmə montaj bitənə qədər bitir. Əlavə olunan sabit vaxt: `faster-whisper` quraşdırması əvvəl də vardı (səs qrupu), model keşinin oxunması ~5–10 s.
 - Model öz keşindədir (`dil-asr-large-v3-turbo-v1`, ~1,6 GB): Hugging Face cavab verməsə də dinləmə işləyir.
 - Canlı ölçü həftəlik hesabatdadır («Montajdan sonra hesabatı gözləmə, orta»).
 
