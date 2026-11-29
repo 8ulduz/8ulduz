@@ -427,6 +427,54 @@ async function check({ env = process.env, fetch: f = globalThis.fetch, log = con
   return ch;
 }
 
+// «hesabat»: kanalın son N videosunun baxışı növ üzrə (sahib, 2026-11-29: «YouTube-u əsas video mühərriki et» — zəif növləri rəqəmlə
+// tapmaq üçün). Növ videonun teqlərindən tanınır (tagsOf: nov_etiketleri, bolme_etiketleri), çünki YouTube-da video.json yoxdur.
+// Kvota: playlistItems + videos.list, hər 50 video üçün 2 vahid (yükləmə kvotasına dəymir). youtube.readonly icazəsi lazımdır.
+function guessKind(v) {
+  const Yt = dil("az").youtube, tags = new Set((v.tags || []).map(t => String(t).toLocaleLowerCase("az")));
+  const has = t => tags.has(String(t).toLocaleLowerCase("az"));
+  if (/sınaq/i.test(v.title)) return "sinaq";
+  for (const k of ["maraqli", "icmal", "bazar", "valyuta", "hava"]) if ((Yt.nov_etiketleri[k] || []).slice(-1).some(has)) return k;
+  const cat = Object.entries(Yt.bolme_etiketleri).find(([, t]) => has(t));
+  return cat ? `xeber:${cat[0]}` : "xeber:?";
+}
+const median = a => { const s = [...a].sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : 0; };
+function statsTable(videos) {
+  const g = {};
+  for (const v of videos) (g[v.kind] = g[v.kind] || []).push(v.views);
+  const all = videos.map(v => v.views), med = median(all) || 1;
+  const rows = Object.entries(g).map(([k, a]) => ({ k, n: a.length, avg: Math.round(a.reduce((s, x) => s + x, 0) / a.length), med: median(a) }))
+    .sort((x, y) => y.med - x.med || y.avg - x.avg);
+  return ["| Növ | Video | Orta baxış | Median | Median / ümumi median |", "|---|---:|---:|---:|---:|",
+    ...rows.map(r => `| ${r.k} | ${r.n} | ${r.avg} | ${r.med} | ${(r.med / med).toFixed(2)} |`),
+    `| **hamısı** | ${all.length} | ${all.length ? Math.round(all.reduce((s, x) => s + x, 0) / all.length) : 0} | ${median(all)} | 1.00 |`].join("\n");
+}
+async function report({ env = process.env, fetch: f = globalThis.fetch, log = console.log, mask = () => {}, n = 100 }) {
+  const tok = await token(f, env); mask(tok.access);
+  const ch = await channel(f, tok.access, false);
+  if (ch.error) throw new Error(`kanal oxunmadı (${ch.error}) — youtube.readonly icazəsi lazımdır`);
+  const ids = [];
+  let page = "";
+  while (ids.length < n) {
+    const p = await get(f, tok.access, "playlistItems", { part: "contentDetails", playlistId: ch.uploads, maxResults: "50", ...(page ? { pageToken: page } : {}) });
+    if (!p.ok) throw new Error(`siyahı oxunmadı (${p.reason})`);
+    ids.push(...(p.data.items || []).map(x => x.contentDetails?.videoId).filter(Boolean));
+    page = p.data.nextPageToken || "";
+    if (!page) break;
+  }
+  const out = [];
+  for (let i = 0; i < Math.min(ids.length, n); i += 50) {
+    const r = await get(f, tok.access, "videos", { part: "snippet,statistics", id: ids.slice(i, Math.min(i + 50, n)).join(",") });
+    if (!r.ok) throw new Error(`videolar oxunmadı (${r.reason})`);
+    for (const x of r.data.items || []) out.push({ id: x.id, title: clean(x.snippet?.title), at: x.snippet?.publishedAt, tags: x.snippet?.tags || [],
+      views: num(x.statistics?.viewCount, 0), likes: num(x.statistics?.likeCount, 0), comments: num(x.statistics?.commentCount, 0) });
+  }
+  for (const v of out) v.kind = guessKind(v);
+  log(`youtube: ${ch.title} — son ${out.length} video, icazələr: ${tok.scope.replace(/https:\/\/www\.googleapis\.com\/auth\//g, "")}`);
+  log(statsTable(out));
+  return out;
+}
+
 // Sınaq videosu (video modulu qoşulana qədər): 1080×1920, 30 kadr/s, H.264 + AAC, 6 s, yuxarıda «8ulduz.az». Xəbər deyil.
 function makeTestVideo(dir, now = Date.now(), spawn = require("child_process").spawnSync) {
   fs.mkdirSync(dir, { recursive: true });
@@ -468,6 +516,14 @@ async function main() {
   if (cmd === "yoxla") {
     try { await check({ log, mask }); } catch (e) { log(`youtube: yoxlama alınmadı — ${e.message}`); process.exitCode = 1; }
     summary();
+    return;
+  }
+  if (cmd === "hesabat") {
+    try {
+      const out = await report({ log: s => console.log(s), mask, n: Math.max(1, Math.min(num(arg, 100), 500)) });
+      fs.writeFileSync("youtube-hesabat.json", JSON.stringify(out, null, 1));
+      if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### YouTube baxışları\n\n${statsTable(out)}\n`);
+    } catch (e) { console.log(`youtube: hesabat alınmadı — ${e.message}`); process.exitCode = 1; }
     return;
   }
   if (cmd !== "post") { console.error("istifadə: youtube.cjs post <qovluq> | yoxla | sinaq <qovluq>"); process.exitCode = 2; return; }
