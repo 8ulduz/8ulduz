@@ -395,13 +395,13 @@ Sahib: «Material çatmır — bu sözə gülməyim tutur. təkcə mən 10-larla
 
 | | Əvvəl | İndi |
 |---|---|---|
-| Hesab: paylaşılan videoya | mətn 1 + kadr yoxlaması 1 | **1** — kadrlar mətn sorğusuna qoşulur (qan, çılpaqlıq, azyaşlı, klipin başlığa uyğunluğu; `VQ.kadrHokmu` eynidir) |
+| Hesab: paylaşılan videoya | mətn 1 + kadr yoxlaması 1 | hələ **2**; `HESAB_KADR_BIR=1` ilə 1 (kadrlar mətn sorğusuna qoşulur) — **susmaya görə söndürülüb** |
 | Hesab: dövrədə Gemini-yə gedən namizəd | 4-ə qədər (seçim təkrarlananda 12) | **2** (təkrarla 6); qalanı «yanmır», növbəti dövrəyə qalır |
 | X: namizədə | mətn 1, yetməsə danışıqla 1 də | **1** — paylaşımın mətni və danışığın yazısı birlikdə |
 | X: mətni qısa (< 100 simvol), danışığı olmayan video | 1 sorğu, sonra rədd | **0** — Gemini-siz ötürülür |
 | X: dövrədə Gemini-yə gedən namizəd | 8 + 3 | **3** |
 
-- Bağlı qapı qalır: mətn sorğusunun cavabında kadr sahələri yoxdursa və ya kadrlar çıxarıla bilməyibsə, əvvəlki ayrıca kadr yoxlaması işləyir; o da alınmasa hesab videosu getmir. Söndürmək: `HESAB_KADR_BIR=0`.
+- Kadr yoxlamasının mətn sorğusuna qoşulması (`HESAB_KADR_BIR=1`) qan qapısına toxunur, ona görə susmaya görə söndürülüb: real Gemini ilə ayrıca yoxlama ilə müqayisə olunmayıb (29 noyabr gecəsi kvota bitmişdi). Açılanda da bağlı qapı qalır: cavabda kadr sahələri yoxdursa və ya kadrlar çıxarıla bilməyibsə əvvəlki ayrıca yoxlama işləyir; o da alınmasa hesab videosu getmir.
 - Pulsuz yoxlamalar əvvəldir: fayl, müddət, danışığın yazısı (Whisper), söyüş, qumar, qırmızı xətt 2 — bunlardan keçməyən namizədə Gemini xərclənmir.
 - X-də yazı alınmayıbsa (Whisper qurulmadı) qısa mətnli namizəd «yanmır», növbəti dövrədə yenidən sınanır.
 

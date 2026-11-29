@@ -281,7 +281,8 @@ const YAZI_QAYDA = `- Danışığın yazısı avtomatikdir: səhv eşidilmiş, q
   mətnə gətirmə. Yazıdan nə deyildiyi anlaşılmırsa "uygun": false.
 - Mətn danışanın dediklərinin çatdırılmasıdır (kim nə göstərir, nə izah edir, nəticə nədir), sözbəsöz tərcümə deyil.
 `;
-// Kadr yoxlaması mətnlə BİR sorğuda (koordinator, 2026-11-29: Gemini-nin pulsuz günlük limiti bitdi — bir videoya düşən sorğu azalsın).
+// Kadr yoxlaması mətnlə BİR sorğuda — HESAB_KADR_BIR=1 ilə (koordinator, 2026-11-29: Gemini-nin pulsuz günlük limiti bitdi — bir videoya
+// düşən sorğu azalsın). Susmaya görə söndürülüb: ayrıca yoxlama ilə real müqayisədən sonra açılır.
 // Əvvəl hər namizədə iki sorğu gedirdi: mətn, sonra qan/çılpaqlıq/azyaşlı yoxlaması (video-menbe.cjs kadrYoxla). İndi kadrlar mətn
 // sorğusuna qoşulur və cavabda eyni sahələr gəlir (VQ.KADR_SETIRLER, VQ.kadrHokmu — qayda dəyişmir). Bağlı qapı qalır: cavabda kadr
 // sahələri yoxdursa və ya kadrlar çıxarıla bilməyibsə, əvvəlki ayrıca yoxlama işləyir; o da alınmasa video getmir.
@@ -418,9 +419,10 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     // Gemini payı: bir çağırışda ən çox GEMINI_CEHD namizəd Gemini-yə gedir (pulsuz yoxlamalardan keçənlər); qalanı növbəti dövrəyə.
     if (sorulan >= GEMINI_CEHD) { fs.rmSync(yer, { force: true }); log(`hesab videosu: bu dövrənin Gemini payı (${GEMINI_CEHD} namizəd) bitdi — qalanlar növbəti dövrədə`); break; }
     sorulan++;
-    // Kadrlar mətn sorğusuna qoşulur (bir sorğu); çıxarıla bilməsə mətn ayrıca, kadr yoxlaması əvvəlki kimi (aşağıda) gedir.
+    // HESAB_KADR_BIR=1: kadrlar mətn sorğusuna qoşulur (bir sorğu). Susmaya görə SÖNDÜRÜLÜB: qan qapısına toxunur və real Gemini ilə
+    // ayrıca yoxlama ilə müqayisə olunmayıb (29 noyabr gecəsi kvota bitmişdi) — ölçüdən sonra açılacaq. Sönülü halda əvvəlki iki sorğu.
     let jpg = [];
-    if (env.HESAB_KADR_BIR !== "0") { try { jpg = ((deps.kadrlar || M.kadrlar)(yer) || []).slice(0, M.KADR_SAY); } catch { jpg = []; } }
+    if (env.HESAB_KADR_BIR === "1") { try { jpg = ((deps.kadrlar || M.kadrlar)(yer) || []).slice(0, M.KADR_SAY); } catch { jpg = []; } }
     const s = await (deps.metnYaz || metnYaz)({ ...c, yazi, yaziDil: y?.dil || "", kadrlar: jpg }, { env, fetch: f, policy, log });
     if (s.gec) { fs.rmSync(yer, { force: true }); log(`hesab videosu: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
     if (s.yox) { at(c, s.yox); continue; }

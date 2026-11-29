@@ -316,7 +316,7 @@ test("hesab: quota — the frame check rides in the text request (one Gemini cal
       yaz: () => null, olc: () => ({ dur: 30 }), kadrlar: () => [Buffer.from("k1"), Buffer.from("k2")],
       metnYaz: async cc => { say.metn++; say.kadrlar.push(cc.kadrlar.length); return metn(cc); }, kadrYoxla: async () => { say.kadr++; return kadrYoxla(); } } }; };
   const cagir = async q => { const logs = [], state = SV.readState("/yoxdur", NOW);
-    const x = await H.hazirla({ now: NOW, state, env: { FB_PAGE_TOKEN: "t" }, policy: xarici, dir: tmp(), log: s => logs.push(s), file: f, deps: q.deps });
+    const x = await H.hazirla({ now: NOW, state, env: { FB_PAGE_TOKEN: "t", HESAB_KADR_BIR: "1", ...q.env }, policy: xarici, dir: tmp(), log: s => logs.push(s), file: f, deps: q.deps });
     return { x, logs, state }; };
   const yazildi = { title: QADCET.basliq, text: QADCET.text, movzu: "qadcet" };
   let q = qur(() => ({ ...yazildi, kadr: { ok: true } }), () => ({ ok: true })), o = await cagir(q);
@@ -328,6 +328,9 @@ test("hesab: quota — the frame check rides in the text request (one Gemini cal
   q = qur(() => ({ ...yazildi, kadr: { kecdi: "cavabda kadr sahələri yoxdur" } }), () => ({ kecdi: "Gemini cavab vermir" })); o = await cagir(q);
   assert.equal(o.x, null, "kadrlar yoxlanmadı — video getmir (bağlı qapı)");
   assert.ok(o.logs.some(s => /kadrlar yoxlanmadı .* hesab videosu yoxdur/.test(s)));
+  // Susmaya görə söndürülüb (HESAB_KADR_BIR verilməyib): mətn sorğusuna kadr getmir, qan yoxlaması əvvəlki kimi ayrıca sorğudur.
+  q = qur(() => yazildi, () => ({ ok: true })); q.env = { HESAB_KADR_BIR: "" }; o = await cagir(q);
+  assert.deepEqual([Boolean(o.x), q.say.metn, q.say.kadr, q.say.kadrlar], [true, 1, 1, [0]], "ölçüdən əvvəl: iki sorğu, qapı dəyişməyib");
   // Gemini payı: üç namizədin üçü də mətn yoxlamasından keçmir — yalnız ikisi soruşulur, üçüncü «yanmır» (növbəti dövrəyə qalır).
   q = qur(() => ({ yox: "Gemini: bu paylaşımdan video olmur" }), () => ({ ok: true })); o = await cagir(q);
   assert.deepEqual([o.x, q.say.metn, Object.keys(o.state.hx).length, H.GEMINI_CEHD], [null, 2, 2, 2]);
