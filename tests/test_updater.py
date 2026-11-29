@@ -452,8 +452,11 @@ class SocialFromNewsTest(unittest.TestCase):
 
     def test_leadership_posts_are_taken_from_news_and_deduplicated(self):
         arts = [
-            {"id": "1", "title": "Prezidentin sosial şəbəkə hesablarında forumun açılışına dair video paylaşılıb",
+            # başlıqda ad yoxdur: yalnız Zuğulbada olan (bizim Prezident olduğu sübut olunmuş) xəbər onun adına yazılır
+            {"id": "1", "title": "Prezidentin sosial şəbəkə hesablarında forumun açılışına dair video paylaşılıb", "category": "prezident",
              "source": "Modern.az", "sourceUrl": "https://m/1", "publishedAt": "2026-10-27T11:57:00+00:00", "alts": []},
+            {"id": "6", "title": "Prezident sosial şəbəkədə yanğınla bağlı paylaşım edib", "category": "dunya",
+             "source": "Publika.az", "sourceUrl": "https://p/6", "publishedAt": "2026-10-27T19:57:00+00:00", "alts": []},
             {"id": "2", "title": "Mehriban Əliyeva bugünkü sərgidən paylaşım etdi - Video",
              "source": "Azpolitika.info", "sourceUrl": "https://a/2", "publishedAt": "2026-10-27T15:35:00+00:00", "alts": []},
             {"id": "3", "title": "Mehriban Əliyevanın Instagram hesabında sərgidən videoçarx paylaşıldı",
@@ -2060,7 +2063,7 @@ class SectionPagesTest(unittest.TestCase):
 
     def test_actual_chronicle_in_multiple_languages(self):
         for title, lang in (("İlham Əliyev qonağı qəbul edib", "az"),
-                            ("Prezidentin sosial şəbəkə hesablarında paylaşım", "az"),
+                            ("Prezident İlham Əliyevin sosial şəbəkə hesablarında paylaşım", "az"),
                             ("Mehriban Əliyeva rəssamı təbrik edib", "az"),
                             ("Ильхам Алиев принял делегацию", "ru"),
                             ("President Ilham Aliyev meets delegation", "en")):
@@ -2081,11 +2084,21 @@ class SectionPagesTest(unittest.TestCase):
                 self.assertNotEqual(updater.label_for(title, summary, "az"), "Prezident")
 
     def test_our_president_without_a_name_stays_in_chronicle(self):
-        for title, summary in (("Prezident: Beynəlxalq təmaslarımız göstərir ki, Azərbaycan etibar qazanan tərəfdir", ""),
-                               ("Prezidentin tapşırığı icra edilir", ""),
-                               ("Prezidentdən dünyaya qəti və birmənalı mesaj", ""),
-                               ("Prezident Mürvət Həsənlini medalla təltif etdi", ""),
-                               ("Azərbaycan lideri Çex Respublikasının Prezidentini təbrik edib", ""),
+        """Sahib, 2026-11-29 («Zuğulbaya yad xəbər düşməsin!»): başlıqda ad yoxdursa sübut lazımdır — xülasədə ad və ya yavaş dövrənin
+        qərarı (proof). Əvvəl bu başlıqlar boş xülasə ilə də Zuğulbaya düşürdü; eyni yolla «Nazir bu xəbəri prezidentə ağlayaraq
+        çatdırdı» (Türkiyə) də düşmüşdü. Sübutsuz başlıq öz adi bölməsində qalır, sübut tapılanda keçir."""
+        unnamed = ("Prezident: Beynəlxalq təmaslarımız göstərir ki, Azərbaycan etibar qazanan tərəfdir",
+                   "Prezidentin tapşırığı icra edilir",
+                   "Prezidentdən dünyaya qəti və birmənalı mesaj",
+                   "Prezident Mürvət Həsənlini medalla təltif etdi",
+                   "Prezidentin sosial şəbəkə hesablarında paylaşım")
+        for title in unnamed:
+            with self.subTest(title=title):
+                self.assertNotEqual(updater.label_for(title, "", "az"), "Prezident", "sübut yoxdur")
+                self.assertNotEqual(updater.label_for(title, title, "az"), "Prezident", "xülasə başlığın təkrarıdır")
+                self.assertEqual(updater.label_for(title, "", "az", proof=True), "Prezident", "yavaş dövrə sübut tapıb")
+                self.assertEqual(updater.label_for(title, "Bununla bağlı Prezident İlham Əliyev sərəncam imzalayıb.", "az"), "Prezident", "xülasədə ad")
+        for title, summary in (("Azərbaycan lideri Çex Respublikasının Prezidentini təbrik edib", ""),
                                ("Prezident tədbir iştirakçılarına müraciət ünvaladı", "İlham Əliyev Fransa nümayəndələrini salamlayıb")):
             with self.subTest(title=title):
                 self.assertEqual(updater.label_for(title, summary, "az"), "Prezident")

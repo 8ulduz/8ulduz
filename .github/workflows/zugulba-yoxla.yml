@@ -1,0 +1,60 @@
+name: Zuğulba gözətçisi
+# Zuğulba Xronikasında güclü sübutu olmayan qeyd varmı (sahib, 2026-11-29: «bu problem bir daha olmasın! Zuğulbaya yad xəbər düşməsin!»).
+# Canlı saytın lentini və başlığında ad olmayan hər qeydin səhifəsini yenidən oxuyur (.github/scripts/zugulba_yoxla.py); şübhəli qeyd
+# varsa siyahısı ilə issue açır (sahibinə e-poçt gedir), təmizlənəndə bağlayır. Yalnız oxuyur: sayta, lentə, main-ə yazmır.
+# Başladan: nəzarətçi zənciri (watchdog.yml, 6 saatda bir; ilk iş əl ilə) — bu reponun cədvəlini GitHub gündə ~3 dəfə işə salır; cədvəl
+# ehtiyatdır.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 3,9,15,21 * * *"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: zugulba-yoxla
+  cancel-in-progress: false
+
+jobs:
+  yoxla:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            updater.py
+            content_policy.py
+            reader_content.py
+            assets/content-policy.js
+            .github/scripts/zugulba_yoxla.py
+          sparse-checkout-cone-mode: false
+      - name: Zuğulbanı yoxla
+        id: yoxla
+        run: python3 .github/scripts/zugulba_yoxla.py --out "$RUNNER_TEMP/zugulba.md"
+      - name: Xəbərdarlıq
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SAY: ${{ steps.yoxla.outputs.say }}
+          TITLE: Zuğulbada sübutsuz qeyd var
+        run: |
+          set -uo pipefail
+          open="$(gh issue list --state open --search "in:title \"$TITLE\"" --json number,title \
+            --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty" || echo "")"
+          if [ "${SAY:-0}" != "0" ]; then
+            if [ -z "$open" ]; then
+              gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/zugulba.md" || true
+            else
+              gh issue edit "$open" --body-file "$RUNNER_TEMP/zugulba.md" || true
+            fi
+            echo "::error::Zuğulbada sübutsuz qeyd: $SAY"
+            exit 1
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "Təmizdir: Zuğulbadakı bütün qeydlərin sübutu var." || true
+          fi
