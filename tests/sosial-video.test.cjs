@@ -608,6 +608,6 @@ test("sosial-video: the cheap «is it time?» check skips ffmpeg only when neith
   assert.equal(SV.vaxtLazim({ ...recent, hava: { "2026-11-29": 1 } }, at("2026-11-29", "10:05"), {}), false);
   for (const env of [{ VIDEO_TUR: "hava" }, { VIDEO_XEBER: "abc" }, { VIDEO_PAYLAS: "0" }]) assert.equal(SV.vaxtLazim(empty, at("2026-11-29", "03:00"), env), true, JSON.stringify(env));
   const wf = fs.readFileSync(path.join(__dirname, "..", ".github/workflows/sosial-video.yml"), "utf8");
-  assert.match(wf, /- name: ffmpeg və şrift\n\s+if: steps\.vaxt\.outputs\.lazim != '0'/);
+  assert.match(wf, /- name: ffmpeg və şrift\n\s+if: steps\.vaxt\.outputs\.lazim != 'yox'/);
   assert.match(wf, /- name: Vaxtdır\?\n\s+id: vaxt\n\s+if: github\.event_name != 'pull_request'/);
 });

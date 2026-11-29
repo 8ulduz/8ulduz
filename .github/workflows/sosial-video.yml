@@ -178,7 +178,7 @@ jobs:
           SOCIAL_MIN_SOURCES: ${{ vars.SOCIAL_MIN_SOURCES }}
         run: node .github/scripts/sosial-video.cjs vaxt
       - name: ffmpeg və şrift
-        if: steps.vaxt.outputs.lazim != '0'
+        if: steps.vaxt.outputs.lazim != 'yox'   # rəqəm yox: Actions '' ilə '0'-ı bərabər sayır (ötürülən addımın çıxışı boşdur)
         run: |
           command -v ffmpeg >/dev/null && fc-list | grep -q Roboto-Black || {
             sudo apt-get update -qq

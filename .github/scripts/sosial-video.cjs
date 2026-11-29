@@ -818,7 +818,7 @@ async function main() {
   const [cmd, a1, a2] = process.argv.slice(2);
   const stateFile = process.env.VIDEO_STATE || ".sosial-video/state.json";
   const now = Date.now(), state = readState(stateFile, now);
-  if (cmd === "vaxt") { output("lazim", vaxtLazim(state, now, process.env, console.log) ? "1" : "0"); return; }
+  if (cmd === "vaxt") { output("lazim", vaxtLazim(state, now, process.env, console.log) ? "var" : "yox"); return; }
   if (cmd === "numune") {
     const x = JSON.parse(fs.readFileSync(a1, "utf8"));
     fs.mkdirSync(a2, { recursive: true });

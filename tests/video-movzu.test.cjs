@@ -284,7 +284,7 @@ test("X kadrlar: the frame check runs inside the pick — a refused video (also 
   assert.ok(i.ffmpeg > 0 && i.ffmpeg < i.sec && i.sec < i.render, JSON.stringify(i));
   const step = wf.slice(i.ffmpeg, wf.indexOf("\n      - ", i.ffmpeg + 10));
   // Yeganə şərt: seçimin özü «vaxt deyil» deyəndə (sosial-video.cjs vaxtLazim; gecə, fasilə — sec heç nə hazırlamır, 2026-11-29).
-  assert.ok(step.replace("\n        if: steps.vaxt.outputs.lazim != '0'", "").match(/\n        if:/) === null && step.includes("fonts-roboto-unhinted"), step);
+  assert.ok(step.replace(/\n        if: steps\.vaxt\.outputs\.lazim != 'yox'[^\n]*/, "").match(/\n        if:/) === null && step.includes("fonts-roboto-unhinted"), step);
   assert.ok(!wf.includes("X: kadrları yoxla") && !wf.includes("x-kadr"), "ayrıca addım yoxdur");
   assert.doesNotMatch(read(".github/scripts/sosial-video.cjs"), /cmd === "x-kadr"/);
 });
