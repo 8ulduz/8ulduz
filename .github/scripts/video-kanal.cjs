@@ -322,6 +322,7 @@ Qaydalar:
   təxmin etmə, şərh vermə. Tamaşaçı mövzunu bilmir: mətn nə baş verdiyini, harada və niyə xəbər olduğunu aydın deməlidir.
 - Rəqəmi mənbədəki kimi yaz; mənbədə olmayan rəqəm yazma. Adları inisialsız yaz.
 ${VQ.GOSTERIS}
+{dilqayda}
 - basliq: 30–100 simvol, hadisəni deyən sadə cümlə; sonda nöqtə olmasın, «video» sözü olmasın.
 - qisa: ekranda iri hərflə yazılan qısa başlıq, 20–40 simvol, tam sözlərlə, «…» və sonda nöqtə yoxdur.
 - etiket: 3 mövzu etiketi ({etiket_dili}, «#»-siz, boşluqsuz).
@@ -334,7 +335,7 @@ Yalnız JSON qaytar: {"uygun": true, "basliq": "...", "qisa": "...", "text": "..
 Paylaşım ({menbe}, {platforma}): {metn}`;
 function promptOf(c, D = dil()) {
   const s = D.ssenari, yad = s.yad_herf_adi ? `${s.yad_herf_adi[0].toLocaleUpperCase(D.locale)}${s.yad_herf_adi.slice(1)}, ` : "";
-  return PROMPT.replace(/\{menbe\}/g, () => clean(c.m.ad)).replace(/\{platforma\}/g, AD[c.platforma]).replace(/\{dil\}/g, s.dil).replace("{yad}", yad)
+  return PROMPT.replace("{dilqayda}", () => VS.dilGosteris(D)).replace(/\{menbe\}/g, () => clean(c.m.ad)).replace(/\{platforma\}/g, AD[c.platforma]).replace(/\{dil\}/g, s.dil).replace("{yad}", yad)
     .replace("{nisbi}", s.nisbi_gun_misal).replace("{etiket_dili}", s.etiket_dili).replace("{metn}", () => c.metn);
 }
 // → { title, text, etiket } | { yox: səbəb } (bu videodan şərh olmur — bir də sınanmır) | { gec: səbəb } (indi olmur: açar, Gemini).
@@ -346,13 +347,15 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
   if (!j || typeof j !== "object") return { yox: "cavab JSON deyil" };
   if (j.uygun === false) return { yox: "Gemini: paylaşımdan şərh olmur (reklam, protokol, fakt azdır)" };
-  const title = VS.dilLatin(clean(j.basliq)).replace(/[.!?…]+$/, ""), text = VS.dilLatin(clean(j.text));
-  const a = { id: c.id, kind: "kanal", title, summary: text, source: c.m.ad, sourceUrl: c.m.sayt, category: "", lang: D.lent.dil };
+  const aOf = (title, text) => ({ id: c.id, kind: "kanal", title, summary: text, source: c.m.ad, sourceUrl: c.m.sayt, category: "", lang: D.lent.dil });
   const kenar = D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null;
-  const why = !text ? "mətn boşdur" : title.length < BASLIQ_MIN || title.length > BASLIQ_MAX ? `başlıq ${title.length} simvol` : D.re.yadHerf?.test(title) ? "başlıqda yad hərf"
-    : /@|#|https?:/.test(`${title} ${text}`) ? "@hesab, heşteq və ya keçid" : policy(a) ? "saytın qaydasından keçmir" : muxalifetMetn(`${title} ${text}`) ? "müxalifət mənbəsi"
+  const yoxla = (title, text) => (!text ? "mətn boşdur" : title.length < BASLIQ_MIN || title.length > BASLIQ_MAX ? `başlıq ${title.length} simvol` : D.re.yadHerf?.test(title) ? "başlıqda yad hərf"
+    : /@|#|https?:/.test(`${title} ${text}`) ? "@hesab, heşteq və ya keçid" : policy(aOf(title, text)) ? "saytın qaydasından keçmir" : muxalifetMetn(`${title} ${text}`) ? "müxalifət mənbəsi"
     : kenar?.test(text) ? "qan və ya meyit sözü" : cixarilir(`${title}. ${text}`, D) ? "heyvan, təbiət və ya kosmos mövzusu"
-    : VS.checkText(text, `${c.metn}\n${c.esli}`, a, policy, HED) || VS.serhAzdir(text);
+    : VS.checkText(text, `${c.metn}\n${c.esli}`, aOf(title, text), policy, HED) || VS.serhAzdir(text));
+  // Dil qapısı (sahib, 2026-11-29): şübhəli söz varsa mətn Gemini-yə həmin sözlərlə qayıdır (VS.dilDovresi).
+  const d = await VS.dilDovresi(VS.dilLatin(clean(j.basliq)).replace(/[.!?…]+$/, ""), VS.dilLatin(clean(j.text)), `${c.metn}\n${c.esli}`, yoxla, { env, fetch: f, log });
+  const { title, text, why } = d, a = aOf(title, text);
   if (why) return { yox: `mətn yoxlamadan keçmədi: ${why}` };
   const etiket = VS.hashtags(j.etiket), qisa = VS.qisaBasliq(j.qisa);
   return { title, text, ...(etiket.length && !policy({ ...a, summary: etiket.join(" ") }) ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}) };

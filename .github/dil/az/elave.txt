@@ -1,0 +1,52 @@
+# Əl ilə əlavələr: kök lüğətində (az.dic) və arxiv siyahısında (korpus.txt) olmayan düzgün Azərbaycan sözləri.
+# Bir sətir = bir söz (kiçik hərflə, şəkilçisiz kök). Fel kökü: «söz/V». Şəkilçili formaları qapı özü tanıyır.
+# Həftəlik hesabatdakı «naməlum» sözlərdən düzgün olanlar buraya yazılır — kod dəyişmir.
+
+# 2026-11-29: son 7 günün 179 video ssenarisində düzgün olduğu halda tanınmayanlar
+başvermə
+yarımnöv
+yenidoğulmuş
+populyasiya
+promokod
+superulduz
+toster
+furşet
+vebinar
+hürgüc
+xidmətkeçmə
+ayaqüstə
+köpəkbalığı
+panda
+vəqf
+koyot
+pauerlifter
+pankration
+qrepplinq
+motokuryer
+aş/V
+
+# Video kreditlərindəki mənbə adları
+open
+meteo
+pixabay
+pexels
+
+# Şablon və paylaşım mətnlərindən
+altyazı
+avtoyarış
+şok
+ildönümü
+
+# Azərbaycan saytlarının öz xəbərlərində yalan həyəcan verənlər
+husi
+
+# Milli mətbəx və məişət sözləri (lüğətdə yoxdursa)
+qutab
+düşbərə
+ləvəngi
+dovğa
+piti
+şəkərbura
+paxlava
+qoğal
+səməni

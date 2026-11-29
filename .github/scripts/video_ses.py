@@ -59,6 +59,8 @@ import wave
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "ses-server"))
 from az_text import CLAUSE, PAUSE_CLAUSE, PAUSE_SENTENCE, fold, for_voice, lower_az, tune, verbalize  # noqa: E402
+sys.path.insert(0, HERE)
+import dil_oxu  # noqa: E402
 
 # Babək. Temp: Edge-in öz sürəti cümlənin içində 154 söz/dəq (2026-11-25, 5 mətn, 79 söz) — SARA-nın düzəldilməmiş tempi kimi
 # tez (sahib: «oxunuş sürətlidir»); −10% → 138, cümlə fasilələri ilə ~125–130 söz/dəq (SARA-nın indiki tempi ilə eyni).
@@ -531,7 +533,12 @@ def main(src, wav_out, json_out):
         data = json.load(f)
     parts, davam = data["parts"], data.get("davam")
     ses = profil(data.get("dil"))["ses"]
-    EDGE_TEXT = for_voice if ses.get("metn") == "az_text" else plain
+    # Oxunuş hazırlığı (sahib, 2026-11-29: «COP 31 cop oxuyur»; dil_oxu.py): az_text-dən əvvəl «Cop31», «G20», «F-16», «km/saat» kimi
+    # yazılışlar düzəlir. VIDEO_SES_ALT=1 — iş axını səsi ikinci dəfə, başqa yazılışla hazırlayır (qısaltmanın hərfləri tire ilə).
+    alt = os.environ.get("VIDEO_SES_ALT") == "1"
+    if ses.get("metn") == "az_text":
+        parts = [dil_oxu.hazirla(p) for p in parts]          # SARA (ehtiyat) da eyni hazırlanmış mətni oxuyur
+    EDGE_TEXT = (lambda t: for_voice(t, hyphens=alt)) if ses.get("metn") == "az_text" else plain
     edge, sara_ok = ses.get("motor") or "babek", ses.get("ehtiyat") == "sara"
     motor, voice, nefes = os.environ.get("VIDEO_SES_MOTOR", edge).strip().lower() or edge, None, []
     if motor == "babek":
@@ -568,6 +575,15 @@ def main(src, wav_out, json_out):
                    "nefes": {"yer": [[round(t / sr, 3), round(g / sr, 3), db] for t, g, db in qoyulan], "buraxilan": len(nefes) - len(qoyulan)},
                    "qisaldilan_herf": getattr(voice, "capped", 0)}, f)
     g = groups(parts, davam)
+    # Geri dinləmə (dil_oxu.py): səs yazılan kimi arxa planda Whisper onu dinləyir, montaj gözləmir; hesabatı son qapı oxuyur.
+    hesabat = os.environ.get("VIDEO_DINLE_FAYL")
+    if hesabat and os.environ.get("VIDEO_DINLE") != "0" and ses.get("metn") == "az_text":
+        try:
+            cumleler = [(" ".join(parts[i].strip() for i in idx), spans[idx[0]][0], spans[idx[-1]][1]) for idx in g if spans[idx[0]] and babek_words(" ".join(parts[i] for i in idx))]
+            dil_oxu.baslat(pcm, sr, cumleler, hesabat, motor)
+            print(f"video_ses: geri dinləmə başladı ({len(cumleler)} cümlə) — {hesabat}", file=sys.stderr)
+        except Exception as e:  # noqa: BLE001 — dinləmə başlamasa səs və video dayanmır; son qapı «dinlənmədi» yazır
+            print(f"::warning::video_ses: geri dinləmə başlamadı ({str(e)[:200]})", file=sys.stderr)
     if motor == edge:
         print(f"video_ses: {voice_name(ses)} ({getattr(voice, 'voice', BABEK_VOICE)}, {voice.rate}) — {len(parts)} hissə, {len(g)} qrup, "
               f"{voice.calls} səsləndirmə", file=sys.stderr)
