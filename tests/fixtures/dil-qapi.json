@@ -1,0 +1,656 @@
+{
+ "izah": "Dil qapısının sabit nümunələri (dil-yoxla.cjs; tests/dil-yoxla.test.cjs). «sehv» — 22–29.11.2026-da paylaşılmış videolardan qapının saxladıqları (başlıq və mətn olduğu kimi) və sahibin göstərdiyi səhvlərin sinifləri: hər biri saxlanmalı, «soz»dəki sözlər tapılmalıdır. «duz» — həmin günlərin düzgün videoları və çətin, amma düzgün yazılışlar: hamısı keçməlidir (yalan həyəcan olmasın). Yeni səhv tapılanda buraya əlavə olunur — bir də təkrarlanmasın.",
+ "sehv": [
+  {
+   "izah": "sahib, 2026-11-29: «Türk videoda daşqın yerinə taşkın yazır və oxuyur» — tək söz",
+   "basliq": "Çatalcada dərə daşıb",
+   "metn": "Güclü yağışdan sonra taşkın baş verib və bir neçə küçəni su basıb.",
+   "sinif": [
+    "turk"
+   ],
+   "soz": [
+    "taşkın"
+   ]
+  },
+  {
+   "izah": "türk sözü Azərbaycan kökündən təsadüfən düzəlsə də keçmir",
+   "basliq": "Nazir açıqlama verib",
+   "metn": "Nazir bildirib ki, bu qərar vətəndaşlar için verilib və dəyişdirilməyəcək.",
+   "sinif": [
+    "turk"
+   ],
+   "soz": [
+    "için"
+   ]
+  },
+  {
+   "izah": "türk şəkilçisi",
+   "basliq": "Qəza baş verib",
+   "metn": "Sürücülər yolda gözləyirler və polis hadisə yerinə geliyor.",
+   "sinif": [
+    "turk"
+   ],
+   "soz": [
+    "gözləyirler",
+    "geliyor"
+   ]
+  },
+  {
+   "izah": "türkcə qısaltma: ABD → ABŞ",
+   "basliq": "Prezident bəyanat verib",
+   "metn": "ABD prezidenti yeni sanksiyalar barədə bəyanat verib və danışıqların davam edəcəyini bildirib.",
+   "sinif": [
+    "turk"
+   ],
+   "soz": [
+    "ABD"
+   ]
+  },
+  {
+   "izah": "açılışı bilinməyən qısaltma təsadüfi oxunuşa buraxılmır",
+   "basliq": "Parisdə tətil",
+   "metn": "CGT və FO həmkarlar ittifaqları ölkə üzrə tətil elan edib.",
+   "sinif": [
+    "qisaltma"
+   ],
+   "soz": [
+    "CGT",
+    "FO"
+   ]
+  },
+  {
+   "izah": "diktor mətnində böyük hərflə yazılmış qısa söz hərf-hərf oxunar",
+   "basliq": "Yeni qərar",
+   "metn": "Şirkətin ADI dəyişdirilib və yeni rəhbər təyin olunub.",
+   "sinif": [
+    "qisaltma"
+   ],
+   "soz": [
+    "ADI"
+   ]
+  },
+  {
+   "izah": "nöqtəsiz yazılış: bir söz də olsa",
+   "basliq": "Yanğın söndürülüb",
+   "metn": "Yanğın qisa müddətdə söndürülüb, xəsarət alan yoxdur.",
+   "sinif": [
+    "herf"
+   ],
+   "soz": [
+    "qisa"
+   ]
+  },
+  {
+   "izah": "böyük İ nöqtəsiz",
+   "basliq": "Istanbulda qar yağıb",
+   "metn": "Şəhərdə nəqliyyatın hərəkəti çətinləşib və bəzi yollar bağlanıb.",
+   "sinif": [
+    "herf"
+   ],
+   "soz": [
+    "Istanbulda"
+   ]
+  },
+  {
+   "tarix": "2026-11-25",
+   "nov": "maraqli",
+   "menbe": "Vikipediya",
+   "basliq": "Qara və ağ zolaqlı dərisi ilə hər zebr digərlərindən fərqlənir",
+   "metn": "Zebr atlar və uzunqulaqlar ilə qohumdur və Afrika qitəsində yaşayır. Onların əsas yeməyi otlardır və əsasən şirlər tərəfindən ovlanırlar. Dağ zebrleri təxminən bir milyon altı yüz min il əvvəl digər növlərdən ayrılıb. Qədim dövrlərdə yunanlar və romalılar zebrleri at pələngi adlandırırdılar. İtalyan səyyah Filippo Pigafetta bu sözü min beş yüz doxsanıncı ildə qeyd edib. Zebrlərin xarakterik zolaqları dişləyən milçəklərdən qorunmağa kömək edir.",
+   "sinif": [
+    "herf"
+   ],
+   "soz": [
+    "zebrleri"
+   ]
+  },
+  {
+   "tarix": "2026-11-25",
+   "nov": "xeber",
+   "menbe": "Günün Səsi",
+   "basliq": "Ermənistana Azərbaycandan 100 min tondan çox yük daşınıb",
+   "metn": "Azərbaycanla Ermənistan arasında münasibətlərin normallaşması fonunda iqtisadi və ticari əlaqələr qurulub. Bu barədə Azərbaycan Respublikasının Prezidenti İlham Əliyev noyabrın 25-də bildirib. Dövlət başçısı Litva Respublikasının xarici işlər naziri Kestutis Budrisi qəbul edərkən iqtisadi münasibətlərə toxunub. Prezident İlham Əliyev üçüncü ölkələrdən Ermənistana və Ermənistandan üçüncü ölkələrə yüklərin Azərbaycan ərazisindən tranzitlə daşınması üçün imkanların yaradıldığını qeyd edib. Dövlət başçısı son bir il ərzində Azərbaycan ərazisindən Ermənistana 100 min tondan artıq yükün daşındığını diqqətə çatdırıb.",
+   "sinif": [
+    "turk"
+   ],
+   "soz": [
+    "ticari"
+   ]
+  },
+  {
+   "tarix": "2026-11-26",
+   "nov": "xeber",
+   "menbe": "Olke.az",
+   "basliq": "Türkiyədə məşhurlara qarşı narkotik əməliyyatı: Özcan Deniz və digərlərinin ifadələri alındı",
+   "metn": "Istanbul Prokurorlugunun Qaçaqmalçılıq, Narkotik və İqtisadi Cinayətlər üzrə İstintaq Bürosu tərəfindən araşdırma aparılıb. İstintaq çərçivəsində Deniz Sözen, Mehmet Can Karcı, Murat Ceylan, Özcan Deniz və Burcu Özberk daxil olmaqla şübhəlilər saxlanılıblar. Polisdəki prosedurları başa çatan 24 şübhəli tibbi müayinədən keçirildikdən sonra məhkəməyə aparılıb. Burcu Özberk, Özcan Deniz, Murat Ceylan və digərlərinin prokurorluqda ifadələri alınıb. Saxlanılan 14 şübhəlinin əlavə ifadələrinin alınması üçün yenidən polis idarəsinə aparılmasına qərar verilib. Prokurorluqda ifadələri tamamlanan şübhələr barəsində məhkəməyə göndərilmə tələbi irəli sürülüb.",
+   "sinif": [
+    "herf"
+   ],
+   "soz": [
+    "Istanbul"
+   ]
+  },
+  {
+   "tarix": "2026-11-26",
+   "nov": "maraqli",
+   "menbe": "Vikipediya",
+   "basliq": "Delfin qisa muddetde saatda 29 kilometr surete cata bilir",
+   "metn": "Delfinler 40 ferqli novden ibaret sudur emecisidir ve onlarin olcusu 1.7 metrden baslayir. En boyuk nov olan orca ise 9.5 metr uzunluga ve 10 ton cekiye malikdir. Bu heyvanlar sudan 9 metr hündürlükde tullanmaq qabiliyyetine malikdir. Onlarin esitmə qabiliyyeti o qeder inkişaf edib ki kor olsalar bele yaşaya bilirler. Erkek delfinler her il bir nese dişi ile cütlesir amma dişiler iki uc ilden bir balalayir. Asirlikde saxlanilan orcalarin sayi təxminən 60 qederdir.",
+   "sinif": [
+    "dil",
+    "herf",
+    "turk"
+   ],
+   "soz": [
+    "Delfinler",
+    "ferqli",
+    "novden",
+    "ibaret",
+    "ve",
+    "onlarin",
+    "olcusu",
+    "metrden"
+   ]
+  },
+  {
+   "tarix": "2026-11-26",
+   "nov": "maraqli",
+   "menbe": "Vikipediya",
+   "basliq": "At 45 ilə 55 milyon il ərzində kiçik məxluqdan böyük heyvana çevrilib",
+   "metn": "Atlar həm ayaqüstə həm də uzanaraq yata bilirlər. Dişi atlar balalarını təxminən 11 ay bətnində daşıyırlar. Yenidoğulmuş balalar doğulduqdan qısa müddət sonra ayağa durub qaça bilir. Əksər ev atları iki ilə dörd yaş arasında ehtiyac duyulan təlimlərə başlayır. Onlar beş yaşnda tam yetişkinliyə çatır və orta ömür uzunluğu 25 ilə 30 il arasında dəyişir. Dünyada üç yüzdən çox at cinsi mövcuddur",
+   "sinif": [
+    "turk"
+   ],
+   "soz": [
+    "yetişkinliyə"
+   ]
+  },
+  {
+   "tarix": "2026-11-26",
+   "nov": "maraqli",
+   "menbe": "Vikipediya",
+   "basliq": "Meduza yer üzündə beş yüz milyon ildən artıqdır mövcuddur",
+   "metn": "Meduza çətir formasında əsas bədəndən və ucunda sancıcı hüceyrələr olan toxunaqlardan ibarətdir. Bəzi növlər şirin suda yaşayır və sürətlə böyüyərək bir neçə aya yetişkinliyə çatır. Minlərlə üzgüçü hər il meduza sancmasından zərər çəkir. Adı min yeddi yüz doxsanıncı ildən bəri istifadə olunur. Bəzi Asiya ölkələrində meduzalar delikates hesab edilir",
+   "sinif": [
+    "turk"
+   ],
+   "soz": [
+    "yetişkinliyə"
+   ]
+  },
+  {
+   "tarix": "2026-11-26",
+   "nov": "dunya",
+   "menbe": "Sabah",
+   "basliq": "Istanbulun Bagcilar rayonunda avtomobil kaldirimda yurutuk yayalara cirpildi",
+   "metn": "Istanbulun Bagcilar rayonunda surucusunun idareetmeni itirdiyi avtomobil kaldirimda yureyen yayalara cirpildi. Dehsetli qeza bir is yerinin tehlukesizlik kamerasina ani olaraq yansidi. Hadise neticesinde Vedat Toprak ve Sevgi Oksuzoglu heyatini itirdi, bir nefer ise yüngül yaralandı. Avtomobilin surucusu Muhemmed Tacettin Cetin ise polis terefinden nezarete goturuldu. Arasdirmalar davam edir.",
+   "sinif": [
+    "dil",
+    "herf",
+    "turk"
+   ],
+   "soz": [
+    "Istanbulun",
+    "surucusunun",
+    "idareetmeni",
+    "cirpildi",
+    "qeza",
+    "tehlukesizlik",
+    "kamerasina",
+    "neticesinde"
+   ]
+  },
+  {
+   "tarix": "2026-11-26",
+   "nov": "dunya",
+   "menbe": "Türkiye Gazetesi",
+   "basliq": "Üsküdar sahilində nəhəng dalğalara yaxalanan gənclər danışdı",
+   "metn": "Üsküdar sahilində lodosun etkisi ilə yükselen dalgaların arasında fotoğraf çektirmek isterken sulara kapılan üç genç, sosyal medyada 46 milyon izlenmeye ulaşan görüntülerin ardından yaşananları anlattı. Dün akşam saatlerinde Üsküdar sahilinde lodosun etkisiyle denizde yükselen dalgaları gören üç genç, hatıra fotoğrafı çekilmek için kıyıda poz verdi. Bu sırada metrelerce yükselen bir dalga aniden kıyıya vurdu və gençler sular altında kaldı. O anlar içerik üreticisi Yusuf Albayrak tarafından cep telefonu kamerasıyla kaydedildi.",
+   "sinif": [
+    "dil",
+    "herf",
+    "turk"
+   ],
+   "soz": [
+    "lodosun",
+    "etkisi",
+    "yükselen",
+    "dalgaların",
+    "fotoğraf",
+    "çektirmek",
+    "isterken",
+    "kapılan"
+   ]
+  },
+  {
+   "tarix": "2026-11-27",
+   "nov": "dunya",
+   "menbe": "TGRT Haber",
+   "basliq": "Alkollü sürücü idarəetməni itirərək polis maşınına çırpıldı",
+   "metn": "İstanbulun Pendik rayonunda sərxoş sürücü polis əməkdaşlarının xidməti avtomobilinə çırpılıb. Gecə saatlarında baş verən qəza nəticəsində bir polis və sürücünün hamilə həyat yoldaşı xəsarət alıb. Qəza törədən sürücüyə yüz doxsan min lirə cərimə tətbiq olunub. Həmin şəxsin avtomobili nəqliyyat vasitələrinin hərəkətindən kənarlaşdırılıb. Hadisə anı təhlükəsizlik kameraları tərəfindən qeydə alınıb.",
+   "sinif": [
+    "turk"
+   ],
+   "soz": [
+    "Alkollü"
+   ]
+  },
+  {
+   "tarix": "2026-11-27",
+   "nov": "kanal",
+   "menbe": "Milli.az",
+   "basliq": "Aparici Fira Calirovanin Novxanidaki bag evinə basqin edilib",
+   "metn": "Noyabrın 26-da saat 22 radələrində aparıcı Fira Cəlilovanın Novxanıda yerləşən bağ evinə on beş nəfərə yaxın şəxs basqın edib. Beş avtomobillə gələn şəxslər evdən mobil telefonlar, ümumi dəyəri təxminən otuz min manat olan zinət əşyaları, müşahidə kameraları və digər elektron avadanlıqları oğurlayıblar. Aparıcı hadisənin araşdırılmasını və təqsirkarların məsuliyyətə cəlb olunmasını tələb edib.",
+   "sinif": [
+    "herf"
+   ],
+   "soz": [
+    "Novxanidaki",
+    "bag",
+    "basqin"
+   ]
+  },
+  {
+   "tarix": "2026-11-27",
+   "nov": "x",
+   "menbe": "ESPNArgentina (X)",
+   "basliq": "Leandro Paredes Boca Juniors forması ilə möhtəşəm qol vuraraq hesabı açıb",
+   "metn": "Leandro Paredes Boca Juniors forması ilə möhtəşəm qol vuraraq hesabı açıb. Komandanın kapitanı İndependiente Rivadavia komandasına qarşı oyunda topu qapının yuxarı küncünə vuraraq hesabı 1-0 edib. Paredes vurduğu bu qolu Topo Xixo jesti ilə qeyd edib.",
+   "sinif": [
+    "dil"
+   ],
+   "soz": []
+  },
+  {
+   "tarix": "2026-11-27",
+   "nov": "x",
+   "menbe": "TRT Haber (X)",
+   "basliq": "TRT spikeri Beşiktaş'ın İsrail takımını mağlup ettiği maçı \"Selam sana Gazze\" sözləri ilə duyurdu",
+   "metn": "TRT spikeri Beşiktaş'ın İsrail takımını mağlup ettiği maçı \"Selam sana Gazze\" sözləri ilə duyurdu. TRT spikeri qarşılaşmanın nəticəsini elan edərkən efirdə Filistinə dəstək ifadələri işlədib. Nümayəndəmiz Beşiktaş rəqibini məğlub edərək vacib qələbə qazanıb.",
+   "sinif": [
+    "turk"
+   ],
+   "soz": [
+    "takımını",
+    "mağlup",
+    "ettiği",
+    "Selam",
+    "Filistinə"
+   ]
+  },
+  {
+   "tarix": "2026-11-28",
+   "nov": "dunya",
+   "menbe": "Türkiye Gazetesi",
+   "basliq": "Kayseride oteldə qadını bıçaqlayıb beşinci mərtəbədən atan şəxs saxlanılıb",
+   "metn": "Kayseri şəhərinin Talas rayonundakı on dörd mərtəbəli oteldə kişi ilə qadın arasında mübahisə düşüb. Mübahisənin qovğaya çevrilməsi nəticəsində şübhəli qadını bıçaqlayıb və beşinci mərtəbədən aşağı atıb. Həmin şəxs daha sonra asma kata çakılan qadının üzərinə otaqdakı əşyaları da fırladıb. Hadisə yerinə gələn tibb işçiləri qadının həyatını itirdiyini müəyyən ediblər. Şübhəli polis əməkdaşları tərəfindən yaxalanaraq nəzarətə götürülüb.",
+   "sinif": [
+    "turk"
+   ],
+   "soz": [
+    "kata",
+    "çakılan"
+   ]
+  },
+  {
+   "tarix": "2026-11-28",
+   "nov": "x",
+   "menbe": "TRT Spor (X)",
+   "basliq": "Beşiktaş Başkanı Serdal Adalı, UEFA maçı sonrası Gürcistan polisinin orantısız güç kullandığını…",
+   "metn": "Beşiktaş Başkanı Serdal Adalı, UEFA maçı sonrası Gürcistan polisinin orantısız güç kullandığını açıkladı. Avropa Liqası görkəmli qarşılaşmanın ardınca TRT Sporuna xüsusi açıqlamalar verib. Serdal Adalı prezidentə məlumat verdiklərini vurğulayıb.",
+   "sinif": [
+    "dil",
+    "herf",
+    "turk"
+   ],
+   "soz": [
+    "Başkanı",
+    "Serdal",
+    "Gürcistan",
+    "orantısız",
+    "güç",
+    "kullandığını",
+    "açıkladı"
+   ]
+  },
+  {
+   "tarix": "2026-11-28",
+   "nov": "dunya",
+   "menbe": "Sabah",
+   "basliq": "Nevsehirde hafif ticari arac ile otomobilin carpistigi kaza ani kamerada",
+   "metn": "Nevsehirin Acıgol ilcesinde hafif ticari arac ile otomobilin carpistigi trafik kazasinda iki surucu yaralandi. Kaza, Acıgol ilcesi Havalimanı yolu uzerindeki Tatlarin Kavsaginda meydana geldi. Hafif ticari arac ile otomobil henuz bilinmeyen bir nedenle kavsakta carpisti. Kazayi goren vatandaslarin ihbarı uzerine olay yerine saglık ve polis ekipleri sevk edildi. Kazada hafif yaralanan iki surucu, olay yerinde yapılan ilk mudahalelerinin ardından Acıgol Devlet Hastanesine kaldırılarak tedavi altına alındı. Polis ekipleri kazayla ilgili inceleme baslattı.",
+   "sinif": [
+    "dil",
+    "herf",
+    "turk"
+   ],
+   "soz": [
+    "hafif",
+    "ticari",
+    "ile",
+    "otomobilin",
+    "trafik",
+    "kazasinda",
+    "surucu",
+    "yaralandi"
+   ]
+  },
+  {
+   "tarix": "2026-11-28",
+   "nov": "dunya",
+   "menbe": "TGRT Haber",
+   "basliq": "Gaziantepde iki avtomobilin toqquşma anı kameraya düşdü",
+   "metn": "Qaziantepin Nizip ilçəsində eyni istiqamətdə irəliləyən iki avtomobil toqquşub. Toqquşan avtomobillər taklalar atıb metrələrlə savrularaq refücdə dayana bilib. Qəzada yaralanan iki sürücü, xəbərdarlıq üzərinə hadisə yerinə gələn tibb işçiləri tərəfindən edilən ilk müdaxilənin ardından xəstəxanaya aparılıb. Dəhşətli qəza isə saniyə-saniyə kameralara əks olunub. Qəza nəticəsində nəqliyyatın hərəkətində qısamüddətli sıxlıq yaşanıb. Araşdırmalar davam etdirilir.",
+   "sinif": [
+    "turk"
+   ],
+   "soz": [
+    "ilçəsində",
+    "taklalar",
+    "refücdə"
+   ]
+  },
+  {
+   "tarix": "2026-11-28",
+   "nov": "kanal",
+   "menbe": "Qafqazinfo",
+   "basliq": "Mərakeşdə məscidlərdə yağış duaları qılınıb",
+   "metn": "Yağıntıların azalmasından sonra Mərakeşdə məscidlər və namaz zallarında yağış duaları qılınıb. Vəqflər və Dini İşlər Nazirliyinin məlumatına görə, çağırışı cümə günü Kral VI Məhəmməd edib. Paytaxt Rabatda keçirilən mərasimdən əvvəl sakinlər tarixi Həsən məscidinə doğru yürüş ediblər. Yürüşdə və yağış duasında vəliəhd şahzadə Həsən bin Məhəmməd də iştirak edib.",
+   "sinif": [
+    "turk"
+   ],
+   "soz": [
+    "bin"
+   ]
+  },
+  {
+   "tarix": "2026-11-29",
+   "nov": "x",
+   "menbe": "BPT (X)",
+   "basliq": "Boluda çamura bataraq köməksiz qalan mikroavtobusun sürücüsü uşaqları qoruduğunu deyərək kövrəldi",
+   "metn": "Boluda çamura bataraq köməksiz qalan mikroavtobusun sürücüsü uşaqları qoruduğunu deyərək kövrəldi. Sürücü uşaqları öz qızından ayırmadığını və onları isidərək üşüməyə qoymadığını bildirib. O, bir saat tez Düzcəyə çatmaq fikri ilə yola çıxdığını da sözlərinə əlavə edib.",
+   "sinif": [
+    "turk"
+   ],
+   "soz": [
+    "çamura"
+   ]
+  },
+  {
+   "tarix": "2026-11-29",
+   "nov": "dunya",
+   "menbe": "A Haber",
+   "basliq": "Antalyada motokurye sifarişçisi qadına hücum edərək xəstəxanalıq etdi",
+   "metn": "Antalyada marketdən verdiyi sifarişi təslim almaq üçün aşağı enən qadın ünvan tərifi səbəbindən mübahisə etdiyi motokuryenin yumruqlu hücumuna məruz qalıb. Qandakı vəziyyətdə yerə yıxılaraq huşunu itirən qadının burnu və dişi qırılıb. Dəhşət anları təhlükəsizlik kamerasına saniyə-saniyə əks olunub. Hücum edən motokuryenin saxlanılması üçün işlər başladılıb.",
+   "sinif": [
+    "turk"
+   ],
+   "soz": [
+    "motokuryenin",
+    "motokurye"
+   ]
+  },
+  {
+   "tarix": "2026-11-29",
+   "nov": "dunya",
+   "menbe": "Mynet",
+   "basliq": "Çatalcada güclü yağış dərəni daşdırdı",
+   "metn": "İstanbulun Çatalca rayonunda təsirli olan güclü yağış səbəbindən dere daşıb və küçələr su altında qalıb. Taşkın nəticəsində park edilmiş avtomobillər suya qərq olub və əraziyə xilasetmə qrupları cəlb edilib. Tarlaya işləməyə gedən doqquz nəfər və avtomobillə keçməyə çalışan iki nəfər olmaqla ümumilikdə on bir nəfərin xilas edilməsi əməliyyatı davam edir. Hadisə yerinə gələn aidiyyəti qurumlar təhlükəsizlik tədbirləri görüblər. Sel sularının vurduğu ziyanın aradan qaldırılması üçün işlər aparılır.",
+   "sinif": [
+    "turk"
+   ],
+   "soz": [
+    "dere",
+    "Taşkın"
+   ]
+  }
+ ],
+ "duz": [
+  {
+   "izah": "qısaltma, rəqəm, vahid — oxunuş lüğətində və ya qayda ilə tanınır",
+   "basliq": "COP31 Antalyada başa çatıb",
+   "metn": "COP31 konfransı başa çatıb. G20 sammitində ABŞ-nin, BMT-nin və NATO-nun nümayəndələri iştirak edib. F-16 qırıcıları və 5G şəbəkəsi müzakirə olunub. DÇ-2026-nın seçmə mərhələsinin XII turunda oyun 3:1 hesabı ilə bitib. ÜDM 3,5 faiz artıb, külək saniyədə 15-20 m/s əsəcək."
+  },
+  {
+   "izah": "başlıqda böyük hərflə vurğu oxunmur",
+   "basliq": "DTX-nin həbs etdiyi icra başçısı AZADLIĞA BURAXILDI",
+   "metn": "Məhkəmə təqsirləndirilən şəxsin barəsində seçilmiş qətimkan tədbirini dəyişdirib. O, ev dustaqlığına buraxılıb və istintaq davam edir."
+  },
+  {
+   "izah": "mürəkkəb və şəkilçili sözlər",
+   "basliq": "Qadınlararası turnir başlayıb",
+   "metn": "Uşaq babasıgilə gedib. Yük 100 tonadək artırılıb. Evdəkilər hadisəni gördüklərini bildiriblər. Təşkilatlandırılmış qrupun üzvləri zərərsizləşdirilib."
+  },
+  {
+   "izah": "mənbədə olan ad şübhəli sayılmır",
+   "basliq": "Hantinqdonda hücum",
+   "metn": "Piterboro və Hantinqdon şəhərləri arasında qatarda hadisə baş verib. Prokuror Sempls bu barədə məlumat verib.",
+   "menbe": "Peterborough and Huntingdon train attack. Prosecutor Ben Semples said. Piterboro, Sempls"
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Müdafiə Nazirliyindən həftəlik icmal - Video",
+   "metn": "Azərbaycan Müdafiə Nazirliyi ötən həftəki məlumatlar əsasında hazırlanmış icmal videoçarxını yayıb."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "İlham Əliyev ABŞ-nin daxili təhlükəsizlik nazirini qəbul edib",
+   "metn": "Noyabrın 22-də ABŞ-nin daxili təhlükəsizlik naziri Markveyn Mullin ilə görüşən Prezident İlham Əliyev 2026-cı ilin ikitərəfli əlaqələr üçün tarixi əhəmiyyət kəsb etdiyini bildirib. Dövlət başçısı Vitse-prezident Cey. Di. Vensin səfəri zamanı Strateji Tərəfdaşlıq Xartiyasının imzalanmasının münasibətlərin genişlənməsinə töhfə verdiyini deyib. 2025-ci ilin avqustunda keçirilən Vaşinqton Sammitini xatırladan Prezident regionda artıq bir ildən çoxdur sülh şəraitinin olduğunu diqqətə çatdırıb. ABŞ naziri Azərbaycanla Ermənistan arasında sülh gündəliyi üzrə əldə olunmuş nailiyyətlər münasibətilə təbriklərini bildirib. Markveyn Mullin TRIPP layihəsinin tam işə düşməsinin iqtisadi-ticari əlaqələrin inkişafına töhfə verəcəyini vurğulayıb."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Tramp: Açıq sərhədlər dövlətləri məhv edir",
+   "metn": "Ölkə.az xəbər verir ki, Tramp bu barədə “Truth Social” sosial şəbəkəsində paylaşım edib. “Açıq sərhədlər dövlətləri məhv edir! Mən hakimiyyətə gələnə qədər ABŞ da belə ölkələrdən birinə çevrilməyə çox yaxın idi”, – deyə Amerika lideri bildirib. Tramp bundan əvvəl də bir sıra ölkələri, o cümlədən ABŞ-nin Avropadakı müttəfiqlərini yumşaq miqrasiya siyasətinə görə tənqid edib. Qeyd edək ki, ABŞ Prezidenti vəzifəsinin icrasına başladıqdan sonra Meksika ilə sərhəddə fövqəladə vəziyyət rejiminin tətbiqi barədə fərman imzalayıb. O, həmçinin ölkə tarixində ən genişmiqyaslı qanunsuz miqrant deportasiyasını həyata keçirmək niyyətində olduğunu açıqlayıb. Trampın siyasi rəqibləri isə onun administrasiyasını miqrasiya ilə mübarizədə həddindən artıq sərt tədbirlər görməkdə və səlahiyyətlərini aşmaqda ittiham edirlər."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Premyer Liqa: “Kəpəz” Gəncədə “Qarabağ”dan xal alıb",
+   "metn": "Futbol üzrə Azərbaycan Premyer Liqasında XII tura yekun vurulub. Turun son matçında Gəncə Stadionunda Kəpəz və Qarabağ komandaları üz-üzə gəlib. Qolsuz heç-heçə ilə başa çatan görüşdən sonra Ağdam klubu 20 xalla dördüncü, ev sahibləri isə 18 xalla altıncı pillədə qərarlaşıb. Günün digər oyununda Neftçi Şamaxı şəhər stadionunda Araz-Naxçıvan komandasını 3:1 hesabı ilə məğlub edib. Qalib komandanın heyətində Qustavo Klisman dubl edib, Draqolyub Saviç isə bir qol vurub. Naxçıvan təmsilçisinin futbolçusu Rüfət Abbasov isə avtoqol müəllifi olub. Bu nəticədən sonra paytaxt klubu 27 xalla turnir cədvəlinin birinci pilləsində yer alıb."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Azərbaycanlı iş adamının avtomobili atəşə tutuldu",
+   "metn": "Gürcüstanın Qardabani rayonunun Qaracalar kəndində silahlı insident qeydə alınıb. Azərbaycanlı iş adamı Duriç Hacıyevin avtomobili azyaşlı övladları ilə birlikdə evə qayıdarkən atəşə tutulub. Hadisə nəticəsində xəsarət alan olmayıb və silahlı hücumun maliyyə mübahisəsi zəminində baş verdiyi ehtimal edilir. Gürcüstan Daxili İşlər Nazirliyindən verilən məlumata görə, hadisə ilə əlaqədar bir nəfər saxlanılıb. Həmin şəxs ağırlaşdırıcı hallarda qəsdən adam öldürməyə cəhddə iştirak etməkdə ittiham olunur və digər şübhəlinin tutulması üçün əməliyyat tədbirləri davam etdirilir."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Qurban Qurbanov: \"Gəncədə özümüzü Avropa stadionunda hiss edirdik\"",
+   "metn": "\"Qarabağ\"ın baş məşqçisi Qurban Qurbanov Misli Premyer Liqasının XII turunda \"Kəpəz\"lə keçirilən matçdan sonra fikirlərini bildirib. Mütəxəssis Gəncədəki futbol atmosferini yüksək qiymətləndirərək ev sahibi komandaya təşəkkür edib. Qurban Qurbanov azarkeşlərin çox mədəni göründüyünü və meydanda heç bir təhqir eşitmədiklərini vurğulayıb. O, komandaların \"Qarabağ\"a qarşı hər zaman ciddi hazırlaşdığını və bunun komandanın gücündən xəbər verdiyini deyib. Baş məşqçi bu işdə daha yaxşı və məsuliyyətli olmalı olduqlarını diqqətə çatdırıb. Qeyd edək ki, \"Kəpəz\" – \"Qarabağ\" görüşü qolsuz heç-heçə ilə başa çatıb."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "ABŞ-da hər il bir milyona yaxın kibertəhlükəsizlik insidenti qeydə alınır",
+   "metn": "ABŞ-da hər il təxminən bir milyon kibertəhlükəsizlik insidenti barədə müraciət qeydə alınır. ABŞ Milli Kəşfiyyatının direktoru Cey Kleyton amerikalıların kibertəhdidlərin real olduğunu başa düşməli olduğunu bildirib. Onun sözlərinə görə, 2020-ci ildə Federal Təhqiqatlar Bürosuna təxminən 800 min kibertəhlükəsizlik insidenti barədə məlumat daxil olmuşdu. Son məlumatlara əsasən isə bu rəqəm bir milyona çatıb. Buna baxmayaraq, ABŞ kibertəhlükəsizlik sahəsində lider mövqeyini qoruyub saxlayır."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Bakıda bu yollarda sıxlıq var - SİYAHI",
+   "metn": "Daxili İşlər Nazirliyinin Nəqliyyatı İntellektual İdarəetmə Mərkəzi Bakıda sıxlıq olan küçə və prospektləri açıqlayıb. 1-ci Göl kənarı yolunda Ziya Bünyadov prospekti istiqamətində və Aeroport şosesində Koroğlu stansiyası yönündə sıxlıq var. Heydər Əliyev prospektinin köməkçi yolunda və Yusif Səfərov küçəsində mərkəzə doğru hərəkət ləngiyir. Ziya Bünyadov prospektində Əhməd Rəcəbli küçəsindən Atatürk prospektinə qədər sıxlıq müşahidə edilir. Tbilisi prospektində və Bakı-Sumqayıt şosesində 20 Yanvar stansiyası istiqamətində nəqliyyat zəifləyib. Qələbə dairəsində Mətbuat prospekti istiqamətində də avtomobil sıxlığı qeydə alınıb."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "FHN ötən həftə 34 nəfəri xilas edib, 4 nəfər xəsarət alıb",
+   "metn": "Ötən həftə Azərbaycanda 172 yanğın, 29 köməksiz vəziyyətdə qalma və 3 avtoqəza qeydə alınıb. Fövqəladə Hallar Nazirliyinin qüvvələri tərəfindən həyata keçirilən təcili tədbirlər nəticəsində yanğınlar operativ söndürülüb. Həftə ərzində nazirliyin əməkdaşları 9 azyaşlı olmaqla ümumilikdə 34 nəfəri xilas ediblər. Hadisələr nəticəsində 4 nəfər xəsarət alıb və yanğın zamanı 4 nəfər təxliyə olunub. Müxtəlif hadisələr və avtoqəzalar səbəbindən 8 nəfərin meyiti aidiyyəti üzrə təhvil verilib."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Bakıda üç döyüş növü üzrə dünya çempionatı keçiriləcək",
+   "metn": "Yarışlar 23–29 noyabr tarixlərində Dünya Güləş Birliyinin himayəsi altında baş tutacaq. Yeddi gün davam edəcək turnirdə 35 ölkədən 900-dən çox idmançının iştirakı gözlənilir. Proqrama əsasən, qrepplinq, pankration və həvəskar MMA növləri üzrə mübarizə aparılacaq. Builki çempionatın yeniliklərindən biri qaliblərə ilk dəfə çempionluq kəmərlərinin təqdim olunmasıdır. Çempionatın baş tərəfdaşı KVAN Group şirkətidir."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Sabah Azərbaycanda 20 dərəcə isti olacaq",
+   "metn": "Bakıda və Abşeron yarımadasında hava şəraitinin dəyişkən buludlu olacağı, arabir tutulacağı və əsasən yağmursuz keçəcəyi gözlənilir. Arabir güclənən cənub-qərb küləyi axşam mülayim şimal-qərb küləyi ilə əvəz olunacaq. Havanın temperaturu gecə 9-13, gündüz isə 15-20 dərəcə isti olacaq. Azərbaycanın rayonlarında da havanın əsasən yağmursuz keçəcəyi, lakin gecə və səhər bəzi yerlərdə arabir duman olacağı proqnozlaşdırılır. Rayonlarda havanın temperaturu gecə 4-8, gündüz 15-20 dərəcə isti, dağlarda isə gecə 0-5 dərəcə şaxta, gündüz 8-13 dərəcə isti təşkil edəcək."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Elmi dərəcəli hərbçilər üçün leytenant rütbəsində olma müddəti azaldılıb",
+   "metn": "Magistratura, rezidentura və doktorantura təhsilini bitirərək elmi dərəcə alan hərbçilər üçün yeni qərar qəbul olunub. Elmi dərəcəli hərbçilərin leytenant rütbəsində olma müddəti azaldılıb. Prezident İlham Əliyev bununla bağlı müvafiq qanunları imzalayıb. Dəyişikliklər Hərbi xidmətkeçmə haqqında Əsasnamənin təsdiq edilməsi barədə və Hərbi vəzifə və hərbi xidmət haqqında qanunları əhatə edir."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Bakı və rayonlarda sabah külək güclənəcək - Xəbərdarlıq",
+   "metn": "Milli Hidrometeorologiya Xidməti noyabrın 24-də gözlənilən küləkli hava şəraiti ilə bağlı sarı və narıncı xəbərdarlıq verib. Xəbərdarlıq Bakı şəhəri, Abşeron yarımadası və bəzi regionları əhatə edir. Bakıda, Abşeron yarımadasında, Qobustan və Xızıda narıncı xəbərdarlıq elan olunub. Bu ərazilərdə cənub-qərb küləyinin sürəti 20.8-28.4 m/san-dək güclənəcək. Neftçala, Şirvan, Naftalan, Goranboy, Daşkəsən, Kəlbəcər, Laçın və Zəngilanda sarı xəbərdarlıq verilib. Şəki, Quba, Qusar, Xaçmaz, Şabran, Siyəzən və Mingəçevirdə də küləyin sürəti 13.9-20.7 m/san təşkil edəcək."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Prodüser Elmir Məhərrəmovun meyiti tapıldı",
+   "metn": "Rusiyada azərbaycanlı musiqi prodüseri Elmir Məhərrəmov 36 yaşında dünyasını dəyişib. Prodüserin meyiti Moskvanın qərbində, Vasili Lanovoy küçəsində tapılıb. Ölümün səbəbi hələlik məlum deyil. İlkin ehtimala görə, o, intihar edib və ya bədbəxt hadisə nəticəsində həyatını itirib. Məhərrəmov 10 ildən artıq şou-biznes sahəsində çalışıb. O, Self Made Music, Archer Music və Out of Records səsyazma şirkətlərinə rəhbərlik edib."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Şəhid xanımını piyada keçidində maşın vurdu",
+   "metn": "Əməkdar müəllim Gülnarə Abdullayeva piyada keçidində baş verən avtomobil qəzası nəticəsində vəfat edib. Hadisə barədə məlumat ETİHİ Nəsimi Rayon Komitəsi tərəfindən təqdim olunub. Bildirilir ki, 65 yaşlı əməkdar müəllimi piyada keçidində maşın vurub. Qəzada həyatını itirən Gülnarə Abdullayeva şəhid xanımı kimi tanınırdı. Mərhum müəllimin həyat yoldaşı Akif Abdullayev 1993-cü ildə Füzulinin Horadiz kəndində şəhid olub. Bu barədə kütləvi informasiya vasitələri məlumat yayıb."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Fifa iki mundialın ev sahiblərini müəyyənləşdirdi",
+   "metn": "FİFA qadınlar arasında 2031 və 2035-ci illərdə keçiriləcək dünya çempionatlarının təşkil olunacağı ölkələri açıqlayıb. Qərar qurumun onlayn formatda keçirilən növbədənkənar Konqresində qəbul edilib. Bildirilir ki, 2031-ci il mundialı ABŞ, Meksika, Kosta-Rika və Yamaykada, 2035-ci il turniri isə İngiltərə, Şotlandiya, Uels və Şimali İrlandiyada təşkil olunacaq. Hər iki turnirdə ilk dəfə 48 milli komanda iştirak edəcək. Növbəti qadınlararası dünya çempionatı isə 2027-ci ildə Braziliyada keçiriləcək və 32 komandanı bir araya gətirəcək."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Azərbaycanda əsgər xəstəlikdən öldü",
+   "metn": "Dövlət Sərhəd Xidmətinin hərbi qulluqçusu Rəhman Kərimov uzun sürən ağır xəstəlikdən vəfat edib. Hərbi qulluqçu uzun sürən ağır xəstəlik səbəbindən Mərkəzi Klinik Xəstəxanada müalicə alırdı. Həkimlərin göstərdiyi bütün səylərə baxmayaraq əsgər xəstəxanada dünyasını dəyişib. Hadisə barədə məlumatı Dövlət Sərhəd Xidmətinin mətbuat mərkəzi yayıb. Dövlət Sərhəd Xidmətinin rəhbərliyi hərbi qulluqçunun vəfatı ilə əlaqədar onun ailəsinə başsağlığı verib. Qurum rəhbərliyi vəfat edən əsgərin yaxınlarına da dərin hüznlə başsağlığı ünvanlayıb."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Azərbaycan “Mülki və ya ticarət işləri üzrə xaricdə sübutların toplanması haqqında Konvensiya”ya qoşulur",
+   "metn": "Milli Məclis Mülki və ya ticarət işləri üzrə xaricdə sübutların toplanması haqqında Konvensiyaya qoşulmaq barədə qanun layihəsini təsdiqləyib. Qanun layihəsi parlamentin noyabrın 24-də keçirilən iclasının gündəliyinə daxil edilib. Mülki və ticarət işləri üzrə xaricdə sübutların toplanması haqqında Konvensiya 1970-ci il martın 18-də Haaqa şəhərində imzalanıb. Sözügedən beynəlxalq sənəd 42 maddədən ibarətdir. Sənəd müvafiq münasibətlərlə bağlı sorğu məktublarının göndərilməsi və icrasının asanlaşdırılmasına xidmət edir. Konvensiya həmçinin mülki və ya ticarət işləri üzrə razılığa gələn tərəflər arasında əməkdaşlığın tənzimlənməsində mühüm rol oynayır."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Sabah Bakı metrosunun iş vaxtı 1 saat uzadılacaq",
+   "metn": "UEFA Çempionlar Liqasının əsas mərhələsi çərçivəsində Bakı Olimpiya Stadionunda keçiriləcək oyunla əlaqədar Bakı metropoliteninin Qırmızı xəttində dəyişdirilmiş iş rejimi tətbiq olunacaq. Bakı Metropoliteni Qapalı Səhmdar Cəmiyyətinin yaydığı məlumata görə, noyabrın 25-də baş tutacaq matç zamanı sərnişinlərin daşınması xüsusi qrafiklə tənzimlənəcək. Qırmızı xəttin bütün stansiyaları saat 01:00-dək sərnişinlərin girişinə açıq olacaq. Bu qərar matçı izləyəcək azarkeşlərin şəhər istiqamətinə rahat və təhlükəsiz daşınmasını təmin etmək məqsədi ilə qəbul edilib."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Gənclərin çağırışaqədərki hazırlığı ilə bağlı yeni qaydalar təsdiqlənib - DETALLAR",
+   "metn": "Azərbaycanda gənclərin çağırışaqədərki hazırlığının təşkili və keçirilməsi qaydaları yenilənib. Baş nazir Əli Əsədov bununla bağlı müvafiq qərar imzalayıb. Yeni əsasnaməyə əsasən, bu fənn ümumi təhsil, peşə və orta ixtisas təhsili müəssisələrində dövlət əhəmiyyətli fənn kimi tədris olunacaq. Dərslər nəzəri və praktiki hissələrdən ibarət olmaqla oğlanlarla qızlar üçün birlikdə təşkil ediləcək. Gənclər hərbi biliklərlə yanaşı pilotsuz uçuş aparatları, müasir silahlar və kibertəhlükəsizlik sahəsində də məlumatlandırılacaqlar. Həmçinin onlara mülki müdafiə, ilkin tibbi yardım və psixoloji dayanıqlılığın gücləndirilməsi qaydaları öyrədiləcək."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Sabahdan Bakıya yağış, bəzi rayonlara qar yağacaq - XƏBƏRDARLIQ",
+   "metn": "Bakıda və Abşeron yarımadasında noyabrın 25-i gündüzdən bəzi yerlərdə arabir yağış yağacağı gözlənilir. Yarımadanın ayrı-ayrı yerlərində yağışın qısamüddətli intensivləşəcəyi ehtimalı var. Milli Hidrometeorologiya Xidmətindən verilən məlumata görə, Azərbaycanın rayonlarında noyabrın 25-də fasilələrlə yağıntılı olacağı, dağlıq ərazilərdə qar yağacağı gözlənilir. Ayrı-ayrı yerlərdə yağıntının qısamüddətli intensiv olacağı, şimşək çaxacağı ehtimal olunur. Yağıntılarla əlaqədar çaylarda sululuğun artacağı, bəzi dağ çaylarından qısamüddətli sel keçəcəyi istisna olunmur. Ölkə ərazisində qeyri-sabit hava şəraiti ilə əlaqədar havanın temperaturu 3-5 dərəcə enəcək."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Baş həkim işdən azad olundu",
+   "metn": "Gəncə Şəhər Birləşmiş Xəstəxanasının nəzdində fəaliyyət göstərən Abbas Səhhət adına xəstəxananın baş həkimi İlqar Alıyev tutduğu vəzifədən azad edilib. Baş həkimin işdən azad olunması barədə müvafiq əmr imzalanıb. Məlumata görə sözügedən tibb müəssisəsinin rəhbərliyi ilə bağlı müvafiq qərar qəbul edilib. İşdən azad olunan İlqar Alıyev 2025-ci ildən etibarən bu vəzifədə fəaliyyət göstərirdi. Abbas Səhhət adına xəstəxana Gəncə Şəhər Birləşmiş Xəstəxanasının tərkibində fəaliyyət göstərən tibb müəssisəsidir."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Kəlbəcərə köçürülmüş sakinlərdən 267 şəxs məşğulluq tədbirlərinə cəlb edilib",
+   "metn": "Kəlbəcər rayonuna qayıdan sakinlərin işlə təminatı istiqamətində addımlar atılır. Hazırda köçürülən sakinlərdən 267 nəfər məşğulluq tədbirlərinə cəlb olunub. Onların əksəriyyətinin, yəni 255 nəfərin birbaşa rayon ərazisində məşğulluğu təmin edilib. Eyni zamanda 26 sakin üçün özünüməşğulluq proqramı çərçivəsində kiçik təsərrüfatlar yaradılıb. Qalan 12 nəfər isə əmək bazarının tələblərinə uyğun peşə hazırlığı kurslarına cəlb olunub."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Azərbaycan-Gürcüstan-Türkiyə görüşünün yeri bəlli oldu",
+   "metn": "Gələn il Azərbaycan, Gürcüstan və Türkiyə xarici işlər nazirlərinin üçtərəfli görüşü Gürcüstanda keçiriləcək. Bu barədə Gürcüstanın xarici işlər naziri Maka Boçorişvili Azərbaycanın xarici işlər naziri Ceyhun Bayramovla mətbuat konfransında bildirib. O qeyd edib ki, bu formatda keçirilən görüşlər regional əməkdaşlığın inkişafı baxımından mühüm əhəmiyyət daşıyır. Üç ölkə onilliklər ərzində strateji tərəfdaşlıq əlaqələrini inkişaf etdirir. Nazir xatırladıb ki, bu il üçtərəfli formatda görüş İstanbulda keçirilib. Gələn il isə Gürcüstan tərəfi həmkarlarını qəbul edərək aktual məsələləri müzakirə etməyi planlaşdırır."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Türkiyənin sabiq xarici işlər naziri Hikmət Çətin vəfat etdi",
+   "metn": "Türkiyənin Cümhuriyyət Xalq Partiyasının və Türkiyə Böyük Millət Məclisinin keçmiş sədri Hikmət Çətin 89 yaşında dünyasını dəyişib. Keçmiş xarici işlər naziri olan siyasətçi müalicə aldığı xəstəxanada vəfat edib. Hikmət Çətin ötən ilin oktyabrında soyuqdəymə və pnevmoniya diaqnozu ilə xəstəxanaya yerləşdirilmişdi. Bir müddət reanimasiya şöbəsində müalicə alan siyasətçi 2025-ci ilin oktyabr ayının sonunda evə buraxılmışdı. 2026-cı ildə yenidən xəstəxanaya yerləşdirilən siyasətçinin müalicəsi İstanbulda davam etdirilirdi."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "2026-cı ilin ilk Super Ayı görünür",
+   "metn": "Hazırda Ay Yerə ən yaxın mövqedədir və ilin ilk Super Ayı görünür. Nəsrəddin Tusi adına Şamaxı Astrofizika Rəsədxanasından verilən məlumata görə, Ay tam Ay fazasına çatıb. Ay diskinin işıqlanması 100% təşkil edir və hava şəraiti uyğun olarsa onu bütün gecə boyunca izləmək mümkün olacaq. İlin ikinci və sonuncu Super Ayı isə 24 dekabr tarixində olacaq. Ayın orbiti elliptik olduğundan Yerlə Ay arasındakı məsafə dəyişir. Super ay zamanı Ay 30% parlaq və 14% böyük görünür."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Balakəndə qardaş qardaşı bıçaqlayıb",
+   "metn": "Balakən rayonunun Mahamalar kəndində noyabrın 24-də axşam saatlarında bıçaqlanma hadisəsi qeydə alınıb. Rayonun Mahamalar kəndində baş verən hadisə zamanı 1960-cı il təvəllüdlü Sədrəddin Malahov sinəsindən bıçaq xəsarəti alıb. Sədrəddin Malahova xəsarət yetirməkdə onun qardaşı 1957-ci il təvəllüdlü Məhəmməd Malahov şübhəli bilinir. Şübhəli bilinən Məhəmməd Malahov polis əməkdaşları tərəfindən saxlanılıb. Hadisə haqqında məlumatı Ölkə.az portalı Report informasiya agentliyinə istinadla xəbər verir."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Türkiyədə hərbi helikopter qəzaya uğrayıb",
+   "metn": "Türkiyənin Eskişehir vilayətində təlim uçuşu keçirən Hərbi Hava Qüvvələrinə məxsus helikopter qəzaya uğrayıb. Türkiyə Milli Müdafiə Nazirliyinin məlumatına görə, hadisə nəticəsində 5 hərbçi şəhid olub. Qəzaya uğrayan texnikanın Hərbi Hava Qüvvələrinə məxsus AS-532 tipli helikopter olduğu bildirilir. Məlumatda helikopterin təlim məqsədilə Eskişehir vilayətindən havaya qalxdığı qeyd olunub. Hadisə yerində helikopterin qalıqları aşkarlanıb. Ərazidə axtarış-xilasetmə işlərinin davam etdirildiyi bildirilir."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Yardımlıda faciə: Azyaşlının meyiti tapıldı",
+   "metn": "Yardımlı rayonunun Gendərə kəndində faciəli hadisə baş verib. İkinci sinif şagirdi Əli Neymət oğlu Qurbanov məktəbdən çıxdıqdan sonra evə qayıtmayıb. Anası uşağın babasıgilə getdiyini düşünüb, lakin axtarışlar zamanı azyaşlının meyiti kənd ərazisindəki körpünün altında tapılıb. İlkin ehtimala görə, uşaq körpüdən yıxılaraq həyatını itirib. Hüquq-mühafizə orqanlarının əməkdaşları hadisənin dəqiq səbəblərini araşdırırlar."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Ronaldo 987-ci qolunu vurdu - Video",
+   "metn": "Səudiyyə Ərəbistanının Əl Nəsr klubunda çıxış edən Kriştiano Ronaldo karyerasının 987 ci qolunu vurub. Hücumçu Asiya Çempionlar Liqasının beşinci turunda Qətərin Əl Sədd komandası ilə keçirilən oyunun 13 cü dəqiqəsində penaltini dəqiq yerinə yetirib. O, Portuqaliya millisində 146, klub səviyyəsində isə 841 qol vurub. Qeyd edək ki, idmançı 2022 ci ilin dekabrından Əl Nəsr klubunda çıxış edir."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "AZAL “Sərfəli Cümə” kampaniyası elan edib",
+   "metn": "Azərbaycan Hava Yolları beynəlxalq reyslər üçün xüsusi endirimli kampaniyaya start verir. Kampaniya çərçivəsində 25-30 noyabr 2026-cı il tarixlərində seçilmiş beynəlxalq istiqamətlər üzrə aviabiletləri 25 faizədək endirimlə almaq mümkündür. AZAL Miles proqramının üzvləri isə mobil tətbiq üzərindən millərlə bilet əldə edərkən xüsusi promokod vasitəsilə 35 faizədək endirim qazanacaqlar. Təklif olunan endirim faizi uçuş istiqamətindən və seçilmiş tarifdən asılı olaraq dəyişir. Endirimli aviabiletlərin sayı məhduddur və kampaniya ölkədaxili reyslərə şamil olunmur. Biletləri rəsmi saytdan, mobil tətbiqdən, eləcə də kassalardan əldə etmək olar."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Türkiyədə narkotik istintaqı çərçivəsində Özcan Deniz də saxlanılıb",
+   "metn": "Türkiyədə məşhurlara qarşı aparılan narkotik istintaqı çərçivəsində yeni əməliyyat keçirilib. Saxlanılması barədə qərar verilən 35 şübhəlidən 23-ü tutulub. Saxlanılanlar arasında müğənni Özcan Deniz, aktrisalar Deniz Çakır və Burcu Özberk də yer alıb. İstintaq narkotik maddələrin qanunsuz dövriyyəsi və istifadəsi ilə bağlı cinayət əməlləri üzrə davam etdirilir. Şübhəlilər tibbi müayinədən sonra prokurorluğa aparılıb."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Vasif Talıbovun imzaladığı 47 fərman ləğv edildi",
+   "metn": "Naxçıvan Muxtar Respublikasının Baş naziri Cabbar Musayev Ali Məclis sədrinin bəzi fərmanlarında dəyişiklik edilməsi və bir sırasının ləğv olunması barədə qərar imzalayıb. Qərara əsasən, Vasif Talıbovun Ali Məclisin sədri olduğu dövrdə qəbul edilmiş 47 fərman qüvvədən düşüb. Ləğv edilən sənədlər sırasına fəxri adlar və onların əsasnaməsi, eləcə də Nazirlər Kabinetinin strukturu ilə bağlı aktlar daxildir. Qərar həmçinin Vergilər, Rabitə, habelə Əmək və Əhalinin Sosial Müdafiəsi nazirliklərinin əsasnamələrinə şamil olunur. Bununla yanaşı müxtəlif dövlət agentlikləri, komitələr və Naxçıvan Beynəlxalq Hava Limanı ilə bağlı fərmanlar da ləğv edilib."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Direktorların işə qəbulu üzrə elektron qeydiyyat başlayır",
+   "metn": "Dövlət ümumi təhsil müəssisələrində vakant olan direktor vəzifələrinə işə qəbul prosesi üzrə elektron sənəd qəbulu mərhələsinə başlanılır. Sənəd qəbulu prosesi noyabrın 27-də saat 15:00-dan etibarən aktivləşdirilib. Bu barədə rəsmi məlumatı Məktəbəqədər və Ümumi Təhsil üzrə Dövlət Agentliyi yayıb. Bildirilib ki, namizədlər rəsmi internet səhifəsinə daxil olaraq elektron qeydiyyatdan keçə bilərlər. Müraciət üçün miq edu az direktor internet keçidi istifadəyə verilib. Namizədlərin elektron qeydiyyatı 4 dekabr 2026-cı il saat 17:00-dək qəbul ediləcək."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "\"Birbank\"dan yeni rəqəmsal imkan: Bank çıxarışınızı özünüz hazırlayın",
+   "metn": "Birbank müştəriləri artıq bank çıxarışlarını banka müraciət etmədən birbaşa mobil tətbiqdə əldə etmək imkanına malikdirlər. Tətbiq vasitəsilə hazırlanan sənədlər istifadəçilərə möhürlü və imzalı şəkildə təqdim olunur. Bank çıxarışları mobil tətbiq daxilində PDF formatında generasiya edilir. Sənəd əldə etmək üçün Birbank tətbiqində yerləşən AI assistent bölməsinə daxil olmaq lazımdır. Yenilik müştərilərin bank çıxarışlarını fiziki olaraq banka getmədən özlərinin hazırlamasına imkan verir."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Bağça müəllimlərinin işə qəbulu başlayır",
+   "metn": "Bakı Şəhəri üzrə Təhsil İdarəsinin tabeliyindəki məktəbəqədər təhsil müəssisələrində mövcud vakant yerlərə tərbiyəçi-müəllimlərin işə qəbuluna başlanılır. Qurumdan verilən məlumata görə, proses 2025-ci ildə keçirilmiş müsabiqənin test imtahanında uğur qazanmış namizədləri əhatə edir. İmtahanda 40 bal və daha yüksək nəticə göstərən namizədlər vakant yerlər üzrə müraciət edə bilərlər. Müraciətlər 25 noyabr - 1 dekabr 2026-cı il tarixlərində qəbul olunacaq. Namizədlər həmin tarixlərdə Təhsil İdarəsinə müraciət etməlidirlər. Qeyd olunan proses zamanı şəxsiyyəti təsdiqləyən və təhsil haqqında sənədlərin surəti təqdim edilməlidir."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Azərbaycanda \"Beynəlxalq Meşə Təlim və Tingçilik Mərkəzi\" yaradılır",
+   "metn": "Azərbaycanda Beynəlxalq Meşə Təlim və Tingçilik Mərkəzi adlı yeni büdcə təşkilatı fəaliyyətə başlayır. Qurum meşəçilik sahəsində mühüm təlimlərin təşkili və meşə bitkilərinin toxum gen bankının yaradılması ilə məşğul olacaq. Həmçinin mərkəz toxum nümunələrinin qorunub saxlanılması və keyfiyyətli tinglərin yetişdirilməsini həyata keçirəcək. Nazirlər Kabineti iki ay ərzində işçilərin say həddi və maaşların təsdiq olunmasını təmin etməlidir. Maliyyələşmə dövlət büdcəsinin vəsaiti hesabına həyata keçiriləcək."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Sükan arxasında yuxulayan sürücü potensial təhlükədir – DYP",
+   "metn": "Yorğun və yuxusuz halda sükan arxasına əyləşən sürücülər yol hərəkəti təhlükəsizliyinə ciddi təhdid yaratmaqdadır. Baş Dövlət Yol Polisi İdarəsinin məlumatına görə, iş və istirahət rejiminə əməl olunmaması ağır və bərpası mümkün olmayan itkilərə səbəb olur. Belə neqativ hallar xüsusilə sərnişin və yük daşıma fəaliyyəti ilə məşğul olan şəxslər arasında daha çox müşahidə edilir. Sürücülərə əhval-ruhiyyəsi və səhhəti imkan vermədiyi hallarda səfərlərdən çəkinmək tövsiyə olunur. Uzaq məsafələr qət edərkən avtomobili təhlükəsiz yerdə saxlamaq və qısa müddətli də olsa istirahət etmək vacibdir. Yol polisi sükan arxasında yuxulamağın böyük risk daşıdığını və faciələrə yol açdığını bir daha xatırladır."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "İslam Rzayevin üç milyonluq əmlaklarına həbs qoyuldu - Siyahı",
+   "metn": "Balakənin korrupsiya cinayətlərində ittiham olunan sabiq icra başçısı İslam Rzayevin 3 milyon manata yaxın əmlakı üzərinə həbs qoyulub. Dövlət Təhlükəsizliyi Xidmətinin vəsatəti əsasında dondurulan mülklərə Bakıda mənzillər, obyektlər, 3 bahalı avtomobil və Göyçayda bağ evi daxildir. DTX iş üzrə istintaqı bitirib və eks-icra başçısına mənimsəmə ilə təkrar külli miqdarda rüşvət alma daxil olmaqla yekun ittiham verib. Bu maddələrin sanksiyasında 10 ildən çox həbs cəzası nəzərdə tutulur. Ötən il xüsusi əməliyyatla həbs olunan İslam Rzayevin cinayət işi Şəki Ağır Cinayətlər Məhkəməsində hakim Xaliq Məmmədovun sədrliyi ilə araşdırılacaq."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Küləkli hava şəraiti ilə bağlı sarı xəbərdarlıq verildi",
+   "metn": "Azərbaycanın bir sıra bölgələrində küləkli hava şəraiti ilə əlaqədar sarı xəbərdarlıq elan olunub. Milli Hidrometeorologiya Xidmətindən verilən məlumata görə, Gəncə, Tərtər, Bərdə, Daşkəsən, Goranboy və Mingəçevirdə qərb küləyi əsəcək. Həmçinin Naftalan, Yevlax, Şəki, Göyçay, Kürdəmir, Oğuz, Qəbələ və İsmayıllı rayonlarında da hava şəraitinin dəyişəcəyi gözlənilir. Xəbərdarlığa əsasən, həmin ərazilərdə küləyin sürəti saniyədə 13.9 ilə 20.7 metr arasında dəyişəcək."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Təhşətli qəza baş verdi - Traktor iki hissəyə parçalanıb",
+   "metn": "İsmayıllı rayonunun Topçu kəndi ərazisində ağır yol-nəqliyyat hadisəsi baş verib. Hərəkətdə olan BYD markalı minik avtomobili yol kənarında dayanmış traktora çırpılıb. Güclü zərbənin təsirindən traktor iki yerə bölünüb. Hadisə nəticəsində 4 nəfər xəsarət alaraq İsmayıllı Rayon Mərkəzi Xəstəxanasına çatdırılıb. İlkin məlumata görə, xəsarət alan şəxslərə ambulator tibbi yardım göstərilib və onlar evə buraxılıblar."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Qazaxda evdə partlayış: 2 nəfər xəsarət aldı - Foto-Video",
+   "metn": "Qazax rayonunun Yuxarı Salahlı kəndində fərdi yaşayış evində partlayış baş verib. Məlumat daxil olduqdan dərhal sonra əraziyə Fövqəladə Hallar Nazirliyinin Dövlət Yanğından Mühafizə Xidmətinin qüvvələri cəlb olunub. Hadisə yerində aparılan araşdırma zamanı evin həyətyanı sahəsindəki köməkçi tikilidə yanğınla nəticələnməyən partlayışın qeydə alındığı müəyyən edilib. Hadisə nəticəsində tikiliyə ziyan dəyib və 2 nəfər xəsarət alıb. Nazirlik ərazidə zəruri təhlükəsizlik tədbirləri görüb, faktla bağlı araşdırma aparılır."
+  },
+  {
+   "nov": "xeber",
+   "basliq": "Qazaxda baş verən partlayışın detalları – Yananlardan biri Bakıya gətirilir",
+   "metn": "Qazax rayonunun Yuxarı Salahlı kəndində fərdi yaşayış evinin həyətyanı sahəsində partlayış baş verib. Ev sakini qaz təchizatının dayandırılmasından xəbərsiz olaraq sobanı açıq qoyub yatıb. İşdən evə qayıdan oğlu qazı yandırmağa cəhd edərkən yığılan qazın alışması nəticəsində partlayış qeydə alınıb. Hadisə zamanı ana üz nahiyəsindən, oğlu isə əl və ayaqlarından yanıq xəsarətləri alıb. Qadının vəziyyətinin qənaətbəxş olduğu bildirilir, oğlu isə müalicəni davam etdirmək üçün Bakıya gətirilir."
+  },
+  {
+   "nov": "x",
+   "basliq": "Yenidoğulmuş əkizlərin bir-birinə sarılaraq yatdığı anlar",
+   "metn": "Yenidoğulmuş əkizlərin bir-birinə sarılaraq yatdığı anlar."
+  },
+  {
+   "nov": "x",
+   "basliq": "Valensiyada keçirilən mövsümün son motosiklet yarış həftəsonundan görüntülər",
+   "metn": "Valensiyada keçirilən mövsümün son motosiklet yarış həftəsonundan görüntülər. Bu video 2 milyondan çox dəfə izlənib."
+  }
+ ]
+}

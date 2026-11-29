@@ -787,6 +787,134 @@ Düzəliş (`video_ses.py` `sentences`, `breath_cuts`, `splice`):
 
 Saytın «Dinlə» səsi dəyişmir (`az_text.py` toxunulmayıb).
 
+## Dil qapısı (sahib, 2026-11-29)
+
+Sahib: «Türk videoda daşqın yerinə taşkın yazır və oxuyur. Başqa videoda COP 31 cop oxuyur və digər çoxlu səhvlər var. … Düzgün yazan və oxuyan birdəfəlik həll tap.»
+
+Səhv tək-tək sözlə yox, sinfi ilə tutulur. İki qapı var: **yazı** (ekrandakı başlıq, altyazı, paylaşım mətni) və **oxunuş** (diktorun dediyi). İkisi də bağlı qapıdır: keçməyən video heç bir şəbəkəyə getmir, yoxlama alınmasa da getmir. Hamısı pulsuzdur və GitHub Actions-da işləyir: lüğət faylları repodadır, model açıqdır, açar tələb olunmur.
+
+### Əvvəl: ölçü (22–29.11.2026, 179 video)
+
+Son 7 günün paylaşılmış bütün videolarının başlığı və mətni iş jurnallarından yığıldı və iki yolla yoxlandı: müstəqil oxu (redaktor gözü ilə, qapıdan xəbərsiz) və qapının özü.
+
+| Sinif | Müstəqil oxu: qeyd (video) | Nümunə | Qapı |
+|---|---:|---|---|
+| Türkcə söz, türkcə cümlə | 25 (18) | «dere daşıb», «Taşkın nəticəsində», «kata çakılan», «çamura bataraq», «ilçəsində … taklalar … refücdə», bütöv türkcə mətn («Üsküdar sahilində lodosun etkisi ilə yükselen dalgaların…») | 19 söz tutulur; video saxlanır |
+| Nöqtəsiz yazı (ə ı ö ü ş ç ğ yoxdur) | 4 (4) | «Delfinler 40 ferqli novden ibaret…», «Istanbulun Bagcilar rayonunda surucusunun…», «bag evinə basqin» | 4-ü də tutulur; video saxlanır |
+| Yazı səhvi | 34 (27) | «stadondan», «Azərnbaycanın», «payışılıb», «987 ci», «16cı» | 20-si tapılır və Gemini-yə qayıdır; video saxlanmır |
+| Hərfi tərcümə (kalka) | 34 (23) | «xəstəxanaya qaldırılıb», «nəzarətə götürülüb», «təsirli olan yağış», «xəstəxanalıq etdi» | siyahıdakı 14-ü tapılır və Gemini-yə qayıdır; qalanı tutulmur |
+| Xarici yazılışlı ad | 25 (20) | «Boca Juniors», «Olympus Mons», «Truth Social» | 17-si qeyd olunur və Gemini-yə qayıdır; saxlanmır |
+| Qısaltma, rəqəm, vahid oxunuşu | 61 (51) | «XII turunda», «18:00-dək», «N.Əlizadə», «20.8 m/san», «AS-532», «CGT» | oxunuş qatı həll edir (aşağıda); açılışı bilinməyən qısaltma videonu saxlayır |
+| Qrammatika | 16 (13) | «heç-heçə başa çatan», «Xəzər dəniz akvatoriyasında» | tutulmur |
+
+- Müstəqil oxu 179 videodan 109-da ən azı bir qeyd tapdı (199 qeyd). Ağır səhv — türkcə söz və ya nöqtəsiz yazı — **21 videoda** idi; beşi bütöv türkcə və ya «ə»-siz idi və Babək onları olduğu kimi oxumuşdu.
+- Qapı həmin 179 videodan **21-ni saxlayır**: 19-da türkcə söz, nöqtəsiz yazı və ya hərf səhvi var (17-si müstəqil oxunun 21 videosundandır, ikisini — «ticari», «bin» — müstəqil oxu görməmişdi), ikisində açılışı bilinməyən qısaltma («CGT», «FO», «ADÉLA»).
+- Müstəqil oxunun 21 ağır videosundan qapının saxlamadığı 4-ü: «Eskişehir» (Azərbaycan saytları da belə yazır), «evcilləşdirilməsi» və «xaric» (orfoqrafiya lüğətində var), «çəkici» («evakuator» mənasında — söz düzgündür, məna türkcədəndir).
+- Yalan həyəcan: saxlanan 21 videonun heç birində düzgün mətn səhv sayılmayıb. Sabit nümunələrdə (`tests/fixtures/dil-qapi.json`) həmin həftənin 45 düzgün videosu və 4 çətin, amma düzgün yazılış keçir.
+- «COP 31» videosu bu 7 günün jurnalında tapılmadı. Səbəbi tapıldı: səs qatı qısaltmanı yalnız böyük hərflə tanıyırdı — «COP31» «kop otuz bir», «Cop31» və «cop31» isə «cop otuz bir» oxunurdu. İndi hər yazılış «kop otuz bir»dir.
+
+### Yazı qapısı: `.github/scripts/dil-yoxla.cjs`
+
+Deterministikdir: model, şəbəkə və açar yoxdur (179 video 3 saniyəyə yoxlanır). Hər söz ya lüğətdəki kökdən Azərbaycan şəkilçiləri ilə Azərbaycan dilinin sırası ilə düzəlir (kök → düzəltmə → cəm → mənsubiyyət → hal → xəbərlik → şəxs; ahəng qanunu; «ev+lər+imiz+də+dir»), ya xəbər arxivində işlənib, ya da əl ilə əlavə olunub. Türk şəkilçiləri (-yor, -ler, -ecek, -mek) siyahıda yoxdur. Qalan hər söz şübhəlidir və bir sinfə düşür:
+
+| Sinif | Nədir | Hökm |
+|---|---|---|
+| `turk` | `turk.txt`-dəki söz («taşkın → daşqın») və ya türk xəbərlərində işlənən, Azərbaycan lüğətində olmayan söz (`tr.txt`). Lüğət onu təsadüfən tanısa da («için» = «iç» + «in») keçmir | bir söz də olsa saxlayır |
+| `herf` | e i o u s c g yerinə ə ı ö ü ş ç ğ qoyanda lüğətdəki söz alınır («muddetde» → «müddətdə», «Istanbul» → «İstanbul») | saxlayır |
+| `dil` | mətndə «ə» hərfinin payı 3%-dən azdır (Azərbaycan mətnində ~9%) | saxlayır |
+| `qisaltma` | diktor mətnində oxunuşu oxunuş lüğətində olmayan böyük hərfli qısaltma; böyük hərflə yazılmış qısa adi söz («ADI») | saxlayır |
+| `yazilis` | oxunuşu bilinməyən hərf-rəqəm yazılışı | saxlayır |
+| `yazi` | bir hərf dəyişəndə tez-tez işlənən söz alınır («stadondan» → «stadiondan») | ən çox 2 söz qala bilər (`namelum` ilə birlikdə) |
+| `namelum` | lüğətdə yoxdur, yuxarıdakıların heç biri deyil | ən çox 2 söz |
+| `ad` | cümlə ortasında böyük hərflə yazılmış, lüğətdə və mənbə mətnində olmayan ad | saxlamır, qeyd olunur |
+| `xarici` | xarici yazılışlı ad («Beach Boys») | saxlamır, Gemini-yə qayıdır |
+| `kalka` | `kalka.txt`-dəki hərfi tərcümə ifadəsi | saxlamır, Gemini-yə qayıdır |
+
+- **Xüsusi ad.** Mənbə mətnində olan ad şübhəli sayılmır (yazılış fərqi ilə: «Çatalca'da» ~ «Çatalcada», kiril ~ latın, «Kvarchelidze» ~ «Kvarçelidze»). Arxivdə 3 saytda keçən ad da tanınır («Tramp», «İstanbul»).
+- **Başlıq** ekranda yazılır, oxunmur: yazısı yoxlanır, qısaltmanın oxunuşu yox («AZADLIĞA BURAXILDI» keçir).
+- **Harada işləyir.** Mətn yazan hər yolda (`video-ssenari.cjs` `checkText` — xəbər, dünya, X, kanal, hesab, maraqlı videosu) və hazır videoda («Videonu yoxla» addımı: `dil-yoxla.cjs video` — başlıq, mətn, oxunan hissələr). Hava videosu şablondur, onu yalnız son qapı yoxlayır.
+- **Gemini-yə qaytarma** (`dilDovresi`). Şübhəli söz varsa mətn Gemini-yə konkret sözlərlə və qarşılıqla qayıdır («dere»: türkcə söz, ola bilsin «dere → dərə»), ən çox 2 dəfə. Düzəlişdən sonra bütün yoxlamalar yenidən işləyir (rəqəm mənbədə olmalıdır, media qaydası, saytın qaydası). Yenə keçmirsə o namizəddən video olmur, növbəti götürülür. Yalnız qeydi olan mətn (yazı səhvinə oxşayan söz, xarici yazılışlı ad, kalka) bir dəfə qaytarılır; alınmasa əvvəlki mətn qalır.
+- **Göstəriş** (prompt) də gücləndirilib: hər mətn göstərişində dil qaydası var (`.github/dil/az/gosteris.txt`: tərcümə et, köçürmə; türk sözlərinin qarşılığı; kalka nümunələri; xarici ad Azərbaycan hərfləri ilə). Qapı göstərişə güvənmir.
+- **Lüğət oxunmasa** (fayl yoxdur, pozulub) qapı bağlıdır: «yoxlanmadı» «keçdi» demək deyil.
+
+### Oxunuş qapısı: `.github/scripts/dil_oxu.py`
+
+1. **Səsə hazırlıq** (`hazirla`, `az_text.for_voice`-dan əvvəl; yalnız videonun səsi — saytın «Dinlə» səsi dəyişməyib):
+
+   | Yazılış | Əvvəl | İndi |
+   |---|---|---|
+   | COP31, COP 31 | kop otuz bir | kop otuz bir |
+   | Cop31, cop31 | cop otuz bir | kop otuz bir |
+   | G20 sammiti | G iyirmi | ci iyirmi |
+   | F-16, 5G, 3D, U-21 | F-on altı, beşG, üçD, U-iyirmi bir | ef on altı, beş ci, üç de, u iyirmi bir |
+   | 120 km/saat, 15 m/s | yüz iyirmi kilometr/saat, on beş m/s | saatda yüz iyirmi kilometr, saniyədə on beş metr |
+   | 1/8 final | bir/səkkiz final | səkkizdə bir final |
+   | AI, FBI, NBA, BP | a ı, fe be ı, en be a, be pe | ey ay, ef bi ay, en bi ey, bi pi |
+   | OPEC+, I Qarabağ müharibəsi | opek+, I Qarabağ | opek plyus, birinci Qarabağ |
+
+   Qısaltmaların oxunuşu `.github/ses-server/ses-lugat.json`-dadır: `sozler` (söz → oxunuş; 2026-11-29-da 120 qısaltma əl ilə baxılıb əlavə olunub), `yoxlanib` (qayda düz oxuyur — hərf-hərf: DTX, HHM, QHT), `tek_herf` (G20, F-16 kimi yazılışda tək hərfin adı). Azərbaycan hərfi olan qısaltma (ÜDM, ƏDV, DQİ) qayda ilə hərf-hərf oxunur. Qalan — lüğətdə olmayan — qısaltma «naməlum»dur: təsadüfi oxunuşa buraxılmır, mətn onu açılışı ilə yazmalıdır, yazmırsa video saxlanır. Sabit nümunələr: `tests/fixtures/dil-oxunus.json` (98 yazılış → diktorun dediyi).
+
+2. **Oxunmayan qalıq.** Hazırlanmış mətndə rəqəm və ya «=», «@», «+» kimi işarə qalıbsa video saxlanır.
+
+3. **Geri dinləmə.** Səs yazılan kimi Whisper onu dinləyir və eşidilən gözlənən oxunuşla hərf səviyyəsində tutuşdurulur (söz sərhədi, ə/e, q/k, x/h fərqi səhv sayılmır). 4 hərfdən uzun sözün hərflərinin yarıdan azı eşidilibsə söz «itib» sayılır. İtən söz varsa səs başqa yazılışla bir dəfə də hazırlanır (`VIDEO_SES_ALT=1`: qısaltmanın hərfləri tire ilə), yenə itirsə video saxlanır.
+
+   Hansı alət etibarlıdır — ölçü (`dil-hesabat.yml` «ölçü» işi, 2026-11-29; `tests/fixtures/dil-dinle-korpus.json`: həmin həftənin 71 düzgün cümləsi, 956 söz, 631 s səs + 24 qəsdən səhv oxunuş):
+
+   | Alət | Düzgün cümlədə yalan həyəcan | Səhv oxunuşun tutulması | Dinləmə vaxtı (631 s səs) |
+   |---|---:|---:|---:|
+   | Whisper large-v3-turbo | **0/71** (0/956 söz) | 13/24 (54%) | 650 s |
+   | Whisper medium | 1/71 | 13/24 (54%) | 841 s |
+   | Whisper small | 4/71 (5,6%) | 12/24 (50%) | 185 s |
+   | Gemini (səsdən mətnə, flash-lite) | 0/15 | 4/15 (27%) | 34 s |
+
+   Seçilən: **large-v3-turbo**. Gemini eşitdiyini «düzəldir» («cop otuz bir» səsini «COP31», «fe be ı»-nı «DTX» yazdı) və hər cümlə pulsuz limitdən bir sorğudur — yoxlama üçün yaramır. Hədd (yarıdan az hərf) yalan həyəcanı sıfırda saxlayan ən sərt həddir: 0,6-da 1/71, 0,67-də 5/71 olur.
+
+   Tutulanlar: itən söz, təhrif olunmuş və ya türkcə oxunmuş cümlə, oxunmayan qısaltma. Tutulmayanlar: bir səs fərqi («kop» ~ «cop», «dərə» ~ «dere», «daşqın» ~ «taşkın») — bunları yazı qapısı və hazırlıq qatı tutur, dinləmə yox.
+
+### Sürət
+
+- Yazı qapısı: lüğətin yüklənməsi ~0,1 s, bir mətnin yoxlanması ~0,02 s. Gemini-yə qaytarma yalnız şübhəli söz olanda: hər cəhd bir sorğu (~3–8 s).
+- Geri dinləmə montajı gözlətmir: `video_ses.py` səsi yazan kimi dinləməni ayrıca proses kimi başladır, montaj (ffmpeg) davam edir, hesabatı «Video hazırla» addımının sonu gözləyir. Model ~13 s-ə yüklənir, dinləmə səsin uzunluğu qədər çəkir (1,03×); montaj özü ~90 s-dir.
+- Model öz keşindədir (`dil-asr-large-v3-turbo-v1`, ~1,6 GB): Hugging Face cavab verməsə də dinləmə işləyir.
+- Canlı ölçü həftəlik hesabatdadır («Montajdan sonra hesabatı gözləmə, orta»).
+
+### Bir dəfə tutulan səhv təkrarlanmasın
+
+- Sahibin göstərdiyi və ölçüdə tapılan hər səhv sabit nümunədir: `tests/fixtures/dil-qapi.json` (28 səhvli mətn — hamısı saxlanmalıdır; 49 düzgün mətn — hamısı keçməlidir), `tests/fixtures/dil-oxunus.json`, `tests/fixtures/dil-dinle-korpus.json`. Testlər: `tests/dil-yoxla.test.cjs`, `tests/test_dil_oxu.py`.
+- Lüğətlər fayldır, kod dəyişmir — yeni söz = bir sətir (`.github/dil/az/`):
+
+  | Fayl | Nə yazılır |
+  |---|---|
+  | `elave.txt` | düzgün Azərbaycan sözü, lüğətdə yoxdursa (`toster`, fel kökü: `aş/V`) |
+  | `turk.txt` | türk sözü → qarşılığı (`taşkın → daşqın`) |
+  | `kalka.txt` | hərfi tərcümə → düzgün ifadə |
+  | `cixar.txt` | lüğətdən çıxarılan söz (səhv və ya köhnəlmiş) |
+  | `.github/ses-server/ses-lugat.json` | qısaltmanın oxunuşu (`sozler`), qayda düz oxuyursa `yoxlanib` |
+  | `az.dic` | orfoqrafiya lüğəti: 42 937 kök, Mozilla Azərbaycan, **MPL-2.0** (`LISENZIYA.md`); dəyişdirilmir |
+  | `korpus.txt`, `tr.txt` | xəbər arxivindən (112 568 Azərbaycan və 37 454 türk xəbəri): 3 saytda keçən Azərbaycan sözləri və türk sözləri; `dil-lugat.cjs qur` |
+
+- **Həftəlik hesabat** (`dil-hesabat.yml`, bazar ertəsi 07:23 Bakı, əl ilə də): son 7 günün video işlərinin jurnalından — neçə mətn və video yoxlandı, neçəsi Gemini ilə düzəldi, neçəsi saxlandı, səsi dinlənən və söz itən videolar, dinləmənin vaxtı, ən çox rast gələn şübhəli sözlər (lüğətə namizəd). Hesabat işin xülasəsində və tarixçəsiz `dil-lugat` budağındakı `hesabat.md`-dədir. Eyni iş xəbər arxivindən yeni sözləri həmin budağa yazır (`korpus-elave.txt`, `tr-elave.txt`); video işi onları baza ilə birləşdirir. Main-ə heç nə yazılmır.
+- Sözün niyə tanındığını görmək: `node .github/scripts/dil-yoxla.cjs izah evlərimizdədir taşkın`.
+
+### Nə tutulmur (dürüst sərhəd)
+
+«100% səhvsiz» vədi yoxdur. Ölçülmüş və bilinən boşluqlar:
+
+- **Qrammatika** (uzlaşma, hal, cümlə quruluşu) — 7 gündə 16 qeyd, heç biri tutulmur.
+- **Kalka**: yalnız `kalka.txt`-dəki ifadələr (34 qeyddən 14-ü). Mənası türkcədən gələn düzgün söz («çəkici» — evakuator) tutulmur.
+- **Lüğətdə olan, amma ədəbi dildə az işlənən söz** («evcilləşdirmə»): orfoqrafiya lüğətində varsa keçir. `cixar.txt` ilə çıxarmaq olar.
+- **Tək naməlum söz**: lüğətdə olmayan, türk siyahısında da olmayan bir-iki söz videonu saxlamır (yeni alınma söz də belə görünür) — Gemini-yə bir dəfə qayıdır və hesabata düşür.
+- **Ad**: mənbədə və arxivdə olmayan adın yazılışı yoxlanmır; xarici yazılışlı ad («Truth Social») yalnız əlamət varsa (w, sh, ch, th, oo, ee…) tanınır və videonu saxlamır.
+- **Oxunuşda bir səs fərqi** dinləmə ilə tutulmur (yuxarıdakı cədvəl: səhv oxunuşların 54%-i tutulur). Dinləmə aləti işləməsə (model yüklənmədi) video gedir və hesabatda «dinlənmədi» sayılır; `VIDEO_DINLE_SERT=1` bunu da bağlayır.
+- **Diktorsuz video** (orijinal səs, yalnız yazı): oxunuş qapısı tətbiq olunmur, yazı qapısı tətbiq olunur.
+- **Başqa dil**: qapı yalnız azərbaycancadır (`.github/dil/az/`). Yeni dil öz lüğəti ilə açılır.
+- **Saytın öz mətnləri** (X yazıçısı `x_yazici.py`, «Çox baxılan» izahları, dünya tərcüməsi) bu işdə dəyişməyib. Ölçüdə tapıldı: X videolarının başlığı `data/reels.json`-dakı izahdan gəlir və orada türkcə qalan cümlələr var («Beşiktaş Başkanı Serdal Adalı, UEFA maçı sonrası Gürcistan polisinin orantısız güç kullandığını…»). Modul videodan asılı deyil (`dil-yoxla.cjs` `metnYoxla({ basliq, metn, menbe })`), sayta eyni çağırışla qoşula bilər. Saytın «Dinlə» səsi (`az_text.py`, `ses-worker`) yalnız oxunuş lüğətinin yeni sözlərini alıb, `hazirla` qaydalarını yox.
+
+### Söndürmə (Variables)
+
+- `VIDEO_DIL_QAPI=0` — yazı qapısı (seçimdə və son qapıda). Yalnız sahibin qərarı ilə.
+- `VIDEO_DINLE=0` — geri dinləmə. `VIDEO_DINLE_MODEL` — başqa Whisper modeli. `VIDEO_DINLE_SERT=1` — səs dinlənə bilmədisə də video getmir.
+
 ## Dil profili (2026-11-26)
 
 Yol xəritəsinin 2-ci addımı (sahib, 2026-11-26: «Bəli, başla»): video sistemi dildən asılı deyil. Dilə bağlı hər şey bir fayldadır: `.github/video-dil/<kod>.json`. Faylı `.github/scripts/video-dil.cjs` oxuyur, Python tərəfi (`video_ses.py`, `video_dinle.py`) eyni faylı oxuyur. İşin dili `VIDEO_DIL`-dir, boşdursa `az`. Bu gün yalnız `az.json` var və videolar əvvəlki kimidir: azərbaycanca çıxışlar dəyişiklikdən əvvəlki nüsxə ilə tutuşdurulub, 56 çıxışdan 55-i hərfi-hərfinə eynidir. Tək fərq «maraqlı» videonun Gemini göstərişində bir sətir sonunun yeridir.

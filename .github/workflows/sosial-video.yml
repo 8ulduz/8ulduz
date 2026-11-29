@@ -121,6 +121,9 @@ jobs:
             .github/scripts/video_qrup.py
             .github/scripts/video-ortuk.cjs
             .github/scripts/video_dinle.py
+            .github/scripts/dil-yoxla.cjs
+            .github/scripts/dil_oxu.py
+            .github/dil/
             .github/ses-server/az_text.py
             .github/ses-server/ses-lugat.json
             assets/app.js
@@ -156,6 +159,17 @@ jobs:
           else
             rm -f .github/ses-server/ses-lugat-elave.json
             echo "lüğət: yalnız repodakı ses-lugat.json"
+          fi
+      # Dil qapısının lüğətinə həftəlik əlavələr (dil-hesabat.yml, tarixçəsiz «dil-lugat» budağı): xəbər arxivindən yeni sözlər.
+      # Budaq oxunmasa qapı yalnız repodakı baza lüğətlə işləyir (.github/dil/az/).
+      - name: Dil lüğəti (dil-lugat budağı)
+        continue-on-error: true
+        run: |
+          if git fetch -q --depth 1 origin refs/heads/dil-lugat 2>/dev/null; then
+            for f in korpus-elave.txt tr-elave.txt; do git show "FETCH_HEAD:$f" > ".github/dil/az/$f" 2>/dev/null || rm -f ".github/dil/az/$f"; done
+            echo "dil lüğəti: dil-lugat budağından əlavə ($(cat .github/dil/az/korpus-elave.txt .github/dil/az/tr-elave.txt 2>/dev/null | grep -vc '^#') söz)"
+          else
+            echo "dil lüğəti: yalnız repodakı baza"
           fi
       - name: Videoların siyahısı
         if: github.event_name != 'pull_request'
@@ -317,13 +331,22 @@ jobs:
             ~/.cache/pip
             ~/.cache/huggingface
           key: video-ses-sara-v1
+      # Geri dinləmənin modeli (dil_oxu.py; Whisper large-v3-turbo, ~1,6 GB): öz keşində — Hugging Face cavab verməsə də dinləmə işləsin.
+      - name: Dinləmə modelinin keşi
+        if: steps.sec.outputs.hazir == '1' && (vars.VIDEO_SES || '1') != '0' && (vars.VIDEO_DINLE || '1') != '0'
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: ~/.cache/dil-asr
+          key: dil-asr-large-v3-turbo-v1
       # Səs alınmasa (quraşdırma, model) video səssiz hazırlanır: bu addım işi dayandırmır.
       # Səs Babəkdir (edge-tts, açarsız; sahib, 2026-11-25), Edge cavab verməsə SARA (torch + transformers) — ikisi də quraşdırılır.
+      # faster-whisper: səs qrupu (video_qrup.py) və geri dinləmə (dil_oxu.py) üçün.
       - name: Səs modeli
         if: steps.sec.outputs.hazir == '1' && (vars.VIDEO_SES || '1') != '0'
         continue-on-error: true
         run: |
-          pip install -q "edge-tts>=7,<8"
+          pip install -q "edge-tts>=7,<8" faster-whisper
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q transformers numpy
       # Oxunuş qaydası və sınaq (sahib, 2026-11-29; .github/scripts/video_qrup.py): mənbə videosunun öz səsinə görə qrup — azərbaycanca
@@ -347,6 +370,12 @@ jobs:
           VIDEO_ASS: '1'
           EVENT: ${{ github.event_name }}
           TUR: ${{ steps.sec.outputs.tur }}
+          # Geri dinləmə (sahib, 2026-11-29; dil_oxu.py): səs yazılan kimi Whisper onu arxa planda dinləyir, montaj gözləmir.
+          # Söndürmək: VIDEO_DINLE=0. Hesabat video-out/dinleme.json-dadır (artefaktda qalır).
+          VIDEO_DINLE: ${{ vars.VIDEO_DINLE }}
+          VIDEO_DINLE_MODEL: ${{ vars.VIDEO_DINLE_MODEL }}
+          VIDEO_DINLE_FAYL: ${{ github.workspace }}/video-out/dinleme.json
+          VIDEO_DINLE_QOVLUQ: /home/runner/.cache/dil-asr
         run: |
           # PR: xəbər videosunun standart görüntüsü — xəbərin şəkilləri (video-sekil.cjs; bank klipləri 2026-11-29-dan söndürülüb) — süni
           # şəkillərlə yoxlanır: üfüqi (sürüşmə) və şaquli (yaxınlaşma). Açar və şəbəkə yoxdur.
@@ -362,10 +391,20 @@ jobs:
             node -e 'const fs=require("fs"),f="video-out/xeber.json",x=JSON.parse(fs.readFileSync(f,"utf8"));x.klipler=["klip-1.mp4","klip-2.mp4","klip-3.mp4"];x.goruntu=[{id:0,user:"sınaq"}];x.goruntuMenbe="Pixabay";fs.writeFileSync(f,JSON.stringify(x,null,1))'
           fi
           # Hava planı (tur: hava) — video-hava.cjs, xəbər — video-xeber.cjs. Çıxış müqaviləsi eynidir (video.mp4 + video.json).
-          if [ "$TUR" = hava ]; then
-            node .github/scripts/video-hava.cjs video-out/xeber.json video-out/video.mp4
-          else
-            node .github/scripts/video-xeber.cjs video-out/xeber.json video-out/video.mp4
+          montaj() {
+            if [ "$TUR" = hava ]; then
+              node .github/scripts/video-hava.cjs video-out/xeber.json video-out/video.mp4
+            else
+              node .github/scripts/video-xeber.cjs video-out/xeber.json video-out/video.mp4
+            fi
+          }
+          montaj
+          # Oxunuş qapısı (dil_oxu.py): dinləmə hesabatı gözlənilir (montajla eyni vaxtda işləyib). Səsdə söz itibsə (kod 4) səs başqa
+          # yazılışla bir dəfə də hazırlanır (VIDEO_SES_ALT=1: qısaltmanın hərfləri tire ilə) — kliplər hələ buradadır. Hökm «Videonu yoxla»dadır.
+          kod=0; python3 .github/scripts/dil_oxu.py yoxla video-out/video.json "$VIDEO_DINLE_FAYL" 240 || kod=$?
+          if [ "$kod" = 4 ]; then
+            echo "oxunuş qapısı: səs başqa yazılışla yenidən hazırlanır"
+            VIDEO_SES_ALT=1 montaj
           fi
           # Kliplər və şəkillər artefakta getmir (ölçü; TikTok/YouTube yalnız video.mp4 + video.json götürür).
           rm -f video-out/klip-*.mp4 video-out/sekil-*.jpg
@@ -376,7 +415,15 @@ jobs:
         env:
           TUR: ${{ steps.sec.outputs.tur }}
           EVENT: ${{ github.event_name }}
+          VIDEO_DIL_QAPI: ${{ vars.VIDEO_DIL_QAPI }}       # 0 — dil qapısı söndürülür (yalnız sahibin qərarı ilə)
+          VIDEO_DINLE_SERT: ${{ vars.VIDEO_DINLE_SERT }}   # 1 — səs dinlənə bilmədisə də video getmir
         run: |
+          # Dil qapısı (sahib, 2026-11-29: «Düzgün yazan və oxuyan birdəfəlik həll tap»; docs/sosial-video.md «Dil qapısı»). Bağlı qapıdır:
+          # keçməyən video paylaşılmır, TikTok və YouTube-a getmir (bu addımın nəticəsi — yoxlandi). Yoxlama alınmasa da getmir.
+          #   yazı   dil-yoxla.cjs: başlıq, mətn və oxunan hissələr — lüğət, türkcə söz, nöqtəsiz yazı, oxunuşu bilinməyən qısaltma;
+          #   oxunuş dil_oxu.py: səsə hazırlanmış mətndə oxunmayan işarə qalmayıb; Whisper səsdə hər sözü eşidib (dinləmə hesabatı).
+          node .github/scripts/dil-yoxla.cjs video video-out/video.json
+          python3 .github/scripts/dil_oxu.py yoxla video-out/video.json video-out/dinleme.json 240 son
           node -e '
             const fs = require("fs"), m = JSON.parse(fs.readFileSync("video-out/video.json", "utf8"));
             const head = fs.readFileSync("video-out/video.mp4").subarray(0, 1 << 20).toString("latin1");

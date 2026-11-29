@@ -1,0 +1,397 @@
+{
+"izah": "Videonun səsinə gedən mətn (dil_oxu.seslendir = hazirla + az_text.for_voice, repodakı oxunuş lüğəti ilə): yazılış → diktorun dediyi. tests/test_dil_oxu.py. Sahib, 2026-11-29: «COP 31 cop oxuyur». Yeni səhv tapılanda bir sətir əlavə olunur.",
+"hallar": [
+[
+"COP31 Antalyada başa çatıb",
+"kop otuz bir Antalyada başa çatıb"
+],
+[
+"COP 31 zirvəsi",
+"kop otuz bir zirvəsi"
+],
+[
+"Cop31 konfransı",
+"kop otuz bir konfransı"
+],
+[
+"cop31-də",
+"kop otuz birdə"
+],
+[
+"COP31-in nəticələri",
+"kop otuz birin nəticələri"
+],
+[
+"Covid-19 pandemiyası",
+"kovid on doqquz pandemiyası"
+],
+[
+"G20 sammiti",
+"Ci iyirmi sammiti"
+],
+[
+"G20-nin iclası",
+"Ci iyirminin iclası"
+],
+[
+"G7 ölkələri",
+"Ci yeddi ölkələri"
+],
+[
+"F-16 qırıcısı",
+"Ef on altı qırıcısı"
+],
+[
+"F-16-lar",
+"Ef on altılar"
+],
+[
+"F-35",
+"Ef otuz beş"
+],
+[
+"5G şəbəkəsi",
+"beş Ci şəbəkəsi"
+],
+[
+"3D printer",
+"üç De printer"
+],
+[
+"4K görüntü",
+"dörd Ka görüntü"
+],
+[
+"U-21 millisi",
+"U iyirmi bir millisi"
+],
+[
+"A320 təyyarəsi",
+"A üç yüz iyirmi təyyarəsi"
+],
+[
+"B-52 bombardmançısı",
+"Be əlli iki bombardmançısı"
+],
+[
+"T-90 tankı",
+"Te doxsan tankı"
+],
+[
+"S-400 kompleksi",
+"Es dörd yüz kompleksi"
+],
+[
+"M4 şossesi",
+"Em dörd şossesi"
+],
+[
+"R-255 yolu",
+"Er iki yüz əlli beş yolu"
+],
+[
+"C-130 təyyarəsi",
+"Si yüz otuz təyyarəsi"
+],
+[
+"H5N1 virusu",
+"Eyç beş En bir virusu"
+],
+[
+"Su-57",
+"Su əlli yeddi"
+],
+[
+"Mi-8 helikopteri",
+"Mi səkkiz helikopteri"
+],
+[
+"Tu-160",
+"Tu yüz altmış"
+],
+[
+"AS-532 tipli helikopter",
+"as beş yüz otuz iki tipli helikopter"
+],
+[
+"VAZ-21011",
+"vaz iyirmi bir min on bir"
+],
+[
+"DÇ-2026",
+"de çe iki min iyirmi altı"
+],
+[
+"AÇ-2028",
+"a çe iki min iyirmi səkkiz"
+],
+[
+"NATO, BMT, PUA və HHM",
+"nato, be em te, pe u a və he he em"
+],
+[
+"UEFA Çempionlar Liqası",
+"uefa Çempionlar Liqası"
+],
+[
+"ABŞ-nin",
+"a be şenin"
+],
+[
+"DTX əməkdaşları",
+"de te xe əməkdaşları"
+],
+[
+"FHN məlumat yayıb",
+"fe he en məlumat yayıb"
+],
+[
+"QHT-lər",
+"qe he telər"
+],
+[
+"ÜDM 3,5% artıb",
+"ü de em üç tam onda beş faiz artıb"
+],
+[
+"ƏDV",
+"ə de ve"
+],
+[
+"AI modeli",
+"ey ay modeli"
+],
+[
+"FBI əməkdaşları",
+"ef bi ay əməkdaşları"
+],
+[
+"NBA-da",
+"en bi eydə"
+],
+[
+"UFC döyüşçüsü",
+"yu ef si döyüşçüsü"
+],
+[
+"BP şirkəti",
+"bi pi şirkəti"
+],
+[
+"TRT kanalı",
+"te re te kanalı"
+],
+[
+"PDF formatında",
+"pe de ef formatında"
+],
+[
+"BYD avtomobili",
+"bi vay di avtomobili"
+],
+[
+"MMA üzrə",
+"em em a üzrə"
+],
+[
+"BBC və CNN",
+"bi bi si və si en en"
+],
+[
+"SOCAR və AZAL",
+"sokar və azal"
+],
+[
+"OPEC+ ölkələri",
+"opek plyus ölkələri"
+],
+[
+"İETT avtobusu",
+"i e te te avtobusu"
+],
+[
+"TV və FM",
+"te ve və ef em"
+],
+[
+"USB yaddaş",
+"yu es bi yaddaş"
+],
+[
+"QR kod",
+"kyu ar kod"
+],
+[
+"CEO təyin olunub",
+"si i o təyin olunub"
+],
+[
+"IMF proqnozu",
+"ay em ef proqnozu"
+],
+[
+"120 km/saat sürətlə",
+"saatda yüz iyirmi kilometr sürətlə"
+],
+[
+"90 km/s sürət",
+"saatda doxsan kilometr sürət"
+],
+[
+"külək 15-20 m/s",
+"külək saniyədə on beş iyirmi metr"
+],
+[
+"20.8-28.4 m/san-dək",
+"saniyədə iyirmi tam onda səkkiz iyirmi səkkiz tam onda dörd metrədək"
+],
+[
+"13.9 ilə 20.7 metr",
+"on üç tam onda doqquz ilə iyirmi tam onda yeddi metr"
+],
+[
+"605 kq",
+"altı yüz beş kiloqram"
+],
+[
+"4 kiloqram 200 qram",
+"dörd kiloqram iki yüz qram"
+],
+[
+"1/8 final mərhələsi",
+"səkkizdə bir final mərhələsi"
+],
+[
+"1/4 finalda",
+"dörddə bir finalda"
+],
+[
+"24/7 işləyir",
+"iyirmi dörd yeddi işləyir"
+],
+[
+"saat 18:00-dək",
+"saat on səkkizədək"
+],
+[
+"saat 13:10-da",
+"saat on üç onda"
+],
+[
+"15:00-dan 17:00-dək",
+"on beşdən on yeddiyədək"
+],
+[
+"01:00-dək",
+"birədək"
+],
+[
+"3:1 hesabı ilə",
+"üç bir hesabı ilə"
+],
+[
+"1:0 hesablı",
+"bir sıfır hesablı"
+],
+[
+"2,5 mln manat",
+"iki tam onda beş milyon manat"
+],
+[
+"1 200 kilometrdən",
+"min iki yüz kilometrdən"
+],
+[
+"+12°…+17°",
+"on iki on yeddi dərəcə"
+],
+[
+"5.0 bal",
+"beş tam onda sıfır bal"
+],
+[
+"100 USD",
+"yüz dollar"
+],
+[
+"50 AZN-ə",
+"əlli manata"
+],
+[
+"XII turunda",
+"on ikinci turunda"
+],
+[
+"V turunda",
+"beşinci turunda"
+],
+[
+"I Qarabağ müharibəsi",
+"birinci Qarabağ müharibəsi"
+],
+[
+"II Avropa Oyunları",
+"ikinci Avropa Oyunları"
+],
+[
+"Kral VI Məhəmməd",
+"Kral altıncı Məhəmməd"
+],
+[
+"XXI əsr",
+"iyirmi birinci əsr"
+],
+[
+"2022-ci ildə",
+"iki min iyirmi ikinci ildə"
+],
+[
+"13-cü turda",
+"on üçüncü turda"
+],
+[
+"noyabrın 25-də",
+"noyabrın iyirmi beşində"
+],
+[
+"25 noyabr 2026",
+"iyirmi beş noyabr iki min iyirmi altıncı il"
+],
+[
+"N.Əlizadə bildirib",
+"en Əlizadə bildirib"
+],
+[
+"M. Xəlilzadə deyib",
+"em Xəlilzadə deyib"
+],
+[
+"Modern.az xəbər verir",
+"Modern nöqtə az xəbər verir"
+],
+[
+"X sosial şəbəkəsində",
+"İks sosial şəbəkəsində"
+],
+[
+"X (Twitter) hesabında",
+"İks, tvitter, hesabında"
+],
+[
+"iPhone 17",
+"ayfon on yeddi"
+],
+[
+"№5 məktəb",
+"nömrə beş məktəb"
+],
+[
+"#xəbər",
+"xəbər"
+],
+[
+"və/və ya",
+"və və ya"
+]
+]
+}

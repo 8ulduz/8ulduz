@@ -14,7 +14,8 @@ oxuyur və digər çoxlu səhvlər var. … Düzgün yazan və oxuyan birdəfəl
                      səsləndirilir (video_ses.py); yenə alınmırsa hesabatda qalır və son qapı (yoxla) videonu saxlayır.
 
 İşlədilmə:
-  python3 dil_oxu.py yoxla <video.json> [dinleme.json]   — son qapı: oxunmayan qalıq və dinləmə hesabatı; çıxış kodu 1 — getmir
+  python3 dil_oxu.py yoxla <video.json> [dinleme.json] [gözləmə s] [son]
+                                                         — son qapı: oxunmayan qalıq (kod 1) və dinləmə hesabatı (kod 4: səsdə itən söz)
   python3 dil_oxu.py olc <korpus.json> <çıxış qovluğu>   — ölçü: hər Whisper modeli üçün yalan həyəcan, tutma payı, vaxt (CI)
   VIDEO_DINLE_MODEL  Whisper modeli (faster-whisper adı; standart DINLE_MODEL)
   DINLE_MODELLER     ölçüdə sınanan modellər, vergüllə
@@ -33,6 +34,7 @@ import az_text  # noqa: E402
 
 UP, LO = az_text.UP, az_text.LO
 DINLE_MODEL = "large-v3-turbo"
+DINLE_SUA = 5
 # Söz «itib» sayılır: hərflərinin bu paydan azı eşidilənlə üst-üstə düşür (ölçü: dil-olcu işi, docs/sosial-video.md «Dil qapısı»).
 ITEN_PAY = 0.5
 # Bundan qısa söz yoxlanmır: «və», «bu», «ki» Whisper-də tez-tez udulur, səsdə isə var.
@@ -76,6 +78,13 @@ def _kod(m):
     return " ".join(p if p.isdigit() else _herf(p).capitalize() for p in parts)
 
 
+def _vahid(ad, sek):
+    """Vahid şəkilçisi ilə: «metr» + «dək» → «metrədək», «kilometr» + «ə» → «kilometrə»."""
+    if not sek:
+        return ad
+    return ad + "ədək" if sek in ("dək", "ədək") else az_text.attach(ad, sek, True)
+
+
 def _kesr(m):
     """«1/8 final» → «səkkizdə bir final»."""
     return f"{az_text.attach(az_text.number_words(int(m.group(1))), 'də', True)} bir {m.group(2)}"
@@ -88,8 +97,9 @@ def hazirla(text):
     t = str(text)
     # Sürət: «120 km/saat», «90-110 km/s» → «saatda 120 kilometr»; «15 m/s», «15-20 m/san» → «saniyədə 15 metr»
     reqem = r"(\d+(?:[.,]\d+)?(?:\s?[-–]\s?\d+(?:[.,]\d+)?)?)"
-    t = re.sub(reqem + r"\s?km\s?/\s?(?:saat|s|h)\b\.?", r"saatda \1 kilometr", t)
-    t = re.sub(reqem + r"\s?m\s?/\s?(?:san|s)\b\.?", r"saniyədə \1 metr", t)
+    sek = rf"(?:\.?-([{LO}]+)\b|\.(?=\s|$))?"          # «m/san-dək», «km/saat-a»: şəkilçi vahidə yapışır
+    t = re.sub(reqem + r"\s?km\s?/\s?(?:saat|s|h)\b" + sek, lambda m: f"saatda {m.group(1)} {_vahid('kilometr', m.group(2))}", t)
+    t = re.sub(reqem + r"\s?m\s?/\s?(?:san|s)\b" + sek, lambda m: f"saniyədə {m.group(1)} {_vahid('metr', m.group(2))}", t)
     t = re.sub(r"\bkm\s?/\s?(?:saat|s|h)\b", "kilometr saat", t)
     # Kəsr mərhələ adı: «1/8 final»
     t = re.sub(r"\b1/(\d{1,2})\s+(final\w*)", _kesr, t)
@@ -181,8 +191,12 @@ class Dinleyici:
         from faster_whisper import WhisperModel
 
         self.ad = model or os.environ.get("VIDEO_DINLE_MODEL") or DINLE_MODEL
+        ad, _, sua = self.ad.partition("@")          # «large-v3-turbo@1» — şüa (beam) ölçüsü 1
+        self.sua = int(sua or os.environ.get("VIDEO_DINLE_SUA") or DINLE_SUA)
         t0 = time.time()
-        self.asr = WhisperModel(self.ad, device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 2)
+        # Model VIDEO_DINLE_QOVLUQ-a yüklənir (iş axını bu qovluğu keşləyir); boşdursa Hugging Face-in öz keşi.
+        self.asr = WhisperModel(ad, device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 2,
+                                download_root=os.environ.get("VIDEO_DINLE_QOVLUQ") or None)
         self.yukleme_s, self.dinleme_s, self.ses_s = round(time.time() - t0, 1), 0.0, 0.0
 
     def esit(self, pcm, sr):
@@ -192,7 +206,7 @@ class Dinleyici:
         if sr != 16000:
             a = np.interp(np.arange(0, len(a), sr / 16000), np.arange(len(a)), a).astype(np.float32)
         t0 = time.time()
-        segs, _ = self.asr.transcribe(a, language="az", beam_size=5, temperature=0.0, condition_on_previous_text=False,
+        segs, _ = self.asr.transcribe(a, language="az", beam_size=self.sua, temperature=0.0, condition_on_previous_text=False,
                                       vad_filter=False, without_timestamps=True)
         heard = " ".join(s.text.strip() for s in segs).strip()
         self.dinleme_s += time.time() - t0
@@ -255,6 +269,76 @@ class GeminiDinleyici:
     yoxla = Dinleyici.yoxla
 
 
+# --- Arxa planda dinləmə ------------------------------------------------------------------------------------------------------
+# Sürət (sahib: «gözqırpımı», «ən tez»): dinləmə montajı gözlətmir. video_ses.py səsi yazan kimi bu faylı ayrıca proses kimi
+# başladır (baslat), montaj (ffmpeg) davam edir; hesabatı iş axınının son qapısı gözləyir (yoxla --gozle).
+def baslat(pcm, sr, cumleler, hesabat, motor=""):
+    """cumleler: [(mətn, başlanğıc nümunə, son nümunə)]. Səs və tapşırıq hesabatın yanına yazılır, dinləyən proses ayrılır.
+    Qaytarır: tapşırığın nömrəsi (hesabat yalnız sonuncu tapşırığınkıdırsa yazılır — səs iki dəfə hazırlansa köhnəsi üstələməsin)."""
+    import subprocess
+    import wave
+
+    d = os.path.dirname(os.path.abspath(hesabat))
+    os.makedirs(d, exist_ok=True)
+    no = f"{int(time.time() * 1000)}-{os.getpid()}"
+    wav, isf = os.path.join(d, "dinleme-ses.wav"), os.path.join(d, "dinleme-is.json")
+    with wave.open(wav, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(pcm)
+    with open(isf, "w", encoding="utf-8") as f:
+        json.dump({"no": no, "sr": sr, "motor": motor, "cumleler": [[t, int(a), int(b)] for t, a, b in cumleler]}, f, ensure_ascii=False)
+    if os.path.exists(hesabat):
+        os.remove(hesabat)
+    log = open(os.path.join(d, "dinleme.log"), "ab")
+    subprocess.Popen([sys.executable, os.path.abspath(__file__), "dinle", isf, wav, hesabat], stdout=log, stderr=log,
+                     stdin=subprocess.DEVNULL, start_new_session=True, close_fds=True)
+    return no
+
+
+def dinle(is_path, wav_path, hesabat):
+    """Arxa plan prosesi: hər cümlənin səsi dinlənir, hesabat yazılır. Xəta olsa hesabatda «xeta» (qapı onu görür)."""
+    import wave
+
+    with open(is_path, encoding="utf-8") as f:
+        job = json.load(f)
+    out = {"no": job["no"], "motor": job.get("motor") or "", "cumleler": [], "soz": 0, "tekrar": 0}
+    t0 = time.time()
+    try:
+        with wave.open(wav_path, "rb") as w:
+            sr, pcm = w.getframerate(), w.readframes(w.getnframes())
+        d = Dinleyici()
+        out.update(model=d.ad, yukleme_s=d.yukleme_s)
+        for metn, a, b in job["cumleler"]:
+            r = d.yoxla(pcm[2 * a:2 * b], sr, metn)
+            out["cumleler"].append(r)
+            out["soz"] += r["soz"]
+        out.update(dinleme_s=round(d.dinleme_s, 1), ses_s=round(d.ses_s, 1))
+    except Exception as e:  # noqa: BLE001 — model yüklənmədi, kitabxana yoxdur: qapı «dinlənmədi» kimi görür
+        out["xeta"] = f"{type(e).__name__}: {str(e)[:200]}"
+    out["cemi_s"] = round(time.time() - t0, 1)
+    try:   # yalnız sonuncu tapşırığın hesabatı yazılır
+        with open(is_path, encoding="utf-8") as f:
+            if json.load(f).get("no") != job["no"]:
+                return
+    except (OSError, ValueError):
+        return
+    tmp = hesabat + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, hesabat)
+
+
+def gozle(hesabat, saniye):
+    """Hesabat yazılana qədər gözləyir (ən çox «saniye»). Tapşırıq başlamayıbsa (dinleme-is.json yoxdur) gözləmir."""
+    isf = os.path.join(os.path.dirname(os.path.abspath(hesabat)), "dinleme-is.json")
+    t0 = time.time()
+    while not os.path.exists(hesabat) and os.path.exists(isf) and time.time() - t0 < saniye:
+        time.sleep(1)
+    return round(time.time() - t0, 1)
+
+
 # --- Son qapı -----------------------------------------------------------------------------------------------------------------
 def yoxla(meta_path, dinleme_path=None):
     """Video getməzdən əvvəl: oxunmayan qalıq və dinləmə hesabatı. Qaytarır: (səbəblər, qeydlər)."""
@@ -278,8 +362,8 @@ def yoxla(meta_path, dinleme_path=None):
             sebeb.append("geri dinləmə alınmadı (VIDEO_DINLE_SERT=1)")
         return sebeb, qeyd
     iten = [(c, x) for c in d.get("cumleler") or [] for x in c.get("iten") or []]
-    qeyd.append(f"dinləmə: {d.get('model')}, {len(d.get('cumleler') or [])} cümlə, {d.get('soz', 0)} söz, itən {len(iten)}, "
-                f"yenidən səsləndirilən {d.get('tekrar', 0)}, {d.get('dinleme_s', 0)} s")
+    qeyd.append(f"dinləmə: {d.get('model')}, {len(d.get('cumleler') or [])} cümlə, {d.get('soz', 0)} söz, itən {len(iten)}; "
+                f"model {d.get('yukleme_s', 0)} s, dinləmə {d.get('dinleme_s', 0)} s ({d.get('ses_s', 0)} s səs)")
     for c, x in iten:
         sebeb.append(f"səsdə «{x['soz']}» eşidilmir (eşidilən: «{x.get('esidilen') or '—'}») — «{str(c.get('metn'))[:80]}»")
     return sebeb, qeyd
@@ -376,17 +460,30 @@ def olc(korpus_path, out):
 
 
 def main(argv):
-    if len(argv) in (2, 3) and argv[0] == "yoxla":
-        sebeb, qeyd = yoxla(*argv[1:])
+    if len(argv) >= 2 and argv[0] == "yoxla":
+        # yoxla <video.json> [dinleme.json] [gözləmə, s] [son] — «son» verilməyibsə itən söz xəbərdarlıqdır (kod 4: iş axını səsi başqa
+        # yazılışla bir dəfə də hazırlayır), verilibsə xətadır. Kod 1: oxunmayan işarə — yenidən səsləndirmə kömək etmir.
+        meta, hesabat = argv[1], argv[2] if len(argv) > 2 else None
+        gozledi = gozle(hesabat, float(argv[3])) if hesabat and len(argv) > 3 else 0
+        son = len(argv) > 4 and argv[4] == "son"
+        sebeb, qeyd = yoxla(meta, hesabat)
+        if gozledi:
+            qeyd.append(f"dinləmə hesabatı {gozledi} s gözlənildi")
         for q in qeyd:
-            print(f"dil: {q}")
-        for s in sebeb:
-            print(f"::error::Oxunuş qapısı: {s}")
-        return 1 if sebeb else 0
+            print(f"oxunuş qapısı: {q}")
+        sesde = [x for x in sebeb if x.startswith("səsdə ")]
+        for x in sebeb:
+            print(f"{'::warning::' if x in sesde and not son else '::error::'}Oxunuş qapısı: {x}")
+        if not sebeb:
+            print("oxunuş qapısı: keçdi")
+        return 0 if not sebeb else 4 if len(sesde) == len(sebeb) else 1
+    if len(argv) == 4 and argv[0] == "dinle":
+        dinle(*argv[1:])
+        return 0
     if len(argv) == 3 and argv[0] == "olc":
         olc(argv[1], argv[2])
         return 0
-    print("İşlədilmə: dil_oxu.py yoxla <video.json> [dinleme.json] | olc <korpus.json> <çıxış>", file=sys.stderr)
+    print("İşlədilmə: dil_oxu.py yoxla <video.json> [dinleme.json] [gözləmə s] [son] | olc <korpus.json> <çıxış>", file=sys.stderr)
     return 2
 
 

@@ -210,6 +210,7 @@ Mətn qaydaları:
 - Rəqəmi mənbədəki kimi yaz: mənbədə rəqəmlə yazılıbsa rəqəmlə, sözlə yazılıbsa sözlə. Mənbədə olmayan rəqəm yazma.
 - Xarici adları Azərbaycan dilində oxunduğu kimi yaz, inisial yazma.
 ${VQ.GOSTERIS}
+{dilqayda}
 - basliq: 40–90 simvol, hadisəni deyən sadə cümlə; sonda nöqtə olmasın, «video» sözü olmasın.
 - etiket: 3 mövzu etiketi ({etiket_dili}, «#»-siz, boşluqsuz).
 
@@ -221,7 +222,7 @@ function promptOf(list, D = dil()) {
   const s = D.ssenari;
   const yad = s.yad_herf_adi ? `${s.yad_herf_adi[0].toLocaleUpperCase(D.locale)}${s.yad_herf_adi.slice(1)}, ` : "";
   const ist = DUNYA_ISTIQAMET.map(n => `${n}) ${ISTIQAMET[n]};`).join("\n");
-  return PROMPT.replace("{istiqametler}", () => ist).replace("{n}", String(list.length)).replace(/\{dil\}/g, s.dil).replace("{yad}", yad)
+  return PROMPT.replace("{dilqayda}", () => VS.dilGosteris(D)).replace("{istiqametler}", () => ist).replace("{n}", String(list.length)).replace(/\{dil\}/g, s.dil).replace("{yad}", yad)
     .replace("{nisbi}", s.nisbi_gun_misal).replace("{etiket_dili}", s.etiket_dili)
     .replace("{videolar}", list.map((c, i) => `[${i + 1}] Mənbə: ${c.a.source} (${c.m.dil})\n${c.source}`).join("\n\n"));
 }
@@ -236,13 +237,15 @@ async function sec(list, { env = process.env, fetch: f = globalThis.fetch, polic
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
   const i = Number(j?.sec), c = Number.isInteger(i) && i >= 1 ? list[i - 1] : null;
   if (!c) return { yox: i === 0 ? "istiqamətə uyğun video yoxdur" : "cavab JSON deyil" };
-  const title = VS.dilLatin(clean(j.basliq)).replace(/[.!?…]+$/, ""), text = VS.dilLatin(clean(j.text));
-  const az = { ...c.a, title, summary: text, lang: dil().lent.dil };
+  const azOf = (title, text) => ({ ...c.a, title, summary: text, lang: dil().lent.dil });
   // Heyvan, təbiət, kosmos (sahib, 2026-11-26): Gemini seçsə də kodla yoxlanır — tərcümədə heyvan və ya kosmos sözü var, insan hadisəsi
   // (güclü istiqamət, x.cixar) yoxdursa video götürülmür.
-  const why = title.length < BASLIQ_MIN || title.length > BASLIQ_MAX ? `başlıq ${title.length} simvol` : dil().re.yadHerf?.test(title) ? "başlıqda yad hərf"
-    : policy(az) ? "tərcümə saytın qaydasından keçmir" : cixarilir(`${title}. ${text}`) ? "heyvan, təbiət və ya kosmos mövzusu (insan hadisəsi yoxdur)"
-    : VS.checkText(text, c.source, az, policy);
+  const yoxla = (title, text) => (title.length < BASLIQ_MIN || title.length > BASLIQ_MAX ? `başlıq ${title.length} simvol` : dil().re.yadHerf?.test(title) ? "başlıqda yad hərf"
+    : policy(azOf(title, text)) ? "tərcümə saytın qaydasından keçmir" : cixarilir(`${title}. ${text}`) ? "heyvan, təbiət və ya kosmos mövzusu (insan hadisəsi yoxdur)"
+    : VS.checkText(text, c.source, azOf(title, text), policy));
+  // Dil qapısı (sahib, 2026-11-29): tərcümədə türk sözü, nöqtəsiz yazı qalırsa mətn Gemini-yə həmin sözlərlə qayıdır (VS.dilDovresi).
+  const d = await VS.dilDovresi(VS.dilLatin(clean(j.basliq)).replace(/[.!?…]+$/, ""), VS.dilLatin(clean(j.text)), c.source, yoxla, { env, fetch: f, log });
+  const { title, text, why } = d, az = azOf(title, text);
   if (why) return { yox: why, c };
   const etiket = VS.hashtags(j.etiket), ist = Number(j.istiqamet);
   return { c, title, text, istiqamet: DUNYA_ISTIQAMET.includes(ist) ? ist : 0, ...(etiket.length && !policy({ ...az, summary: etiket.join(" ") }) ? { etiket } : {}) };
@@ -369,6 +372,7 @@ Qaydalar:
 - Rəqəmi mənbədəki kimi yaz; mənbədə olmayan rəqəm yazma. Xarici adları Azərbaycan dilində oxunduğu kimi yaz, inisial yazma.
 - Hər cümlə 40–140 simvol.
 ${VQ.GOSTERIS}
+{dilqayda}
 - Tamaşaçı Azərbaycandadır və mövzunu bilmir: izah və sənin cümlələrin birlikdə nə baş verdiyini, harada və niyə xəbər olduğunu aydın
   deməlidir.
 - Paylaşımda izahdan artıq ən az iki cümləyə yetən fakt yoxdursa, mətn reklam, çağırış, sual və ya mənası bilinməyən sözlərdirsə, hadisə
@@ -382,7 +386,7 @@ Paylaşım (@{hesab}): {esli}`;
 function xPromptOf(izah, esli, hesab, D = dil()) {
   const s = D.ssenari;
   const yad = s.yad_herf_adi ? `${s.yad_herf_adi[0].toLocaleUpperCase(D.locale)}${s.yad_herf_adi.slice(1)}, ` : "";
-  return X_PROMPT.replace(/\{dil\}/g, s.dil).replace("{yad}", yad).replace("{nisbi}", s.nisbi_gun_misal)
+  return X_PROMPT.replace("{dilqayda}", () => VS.dilGosteris(D)).replace(/\{dil\}/g, s.dil).replace("{yad}", yad).replace("{nisbi}", s.nisbi_gun_misal)
     .replace("{izah}", () => izah).replace("{hesab}", () => hesab).replace("{esli}", () => esli);
 }
 // Paylaşımın öz mətni: keçidlər atılır, heşteq və @ işarəsi sözdən ayrılır. Alınmasa "".
@@ -405,10 +409,11 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   if (!elave) return { yox: "paylaşımda şərhə yetən aydın fakt yoxdur" };
   const kenar = D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null;
   const a = { id: c.id, kind: "x", title: xBasliq(c.c), category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` };
-  const text = `${izah} ${elave}`;
-  const why = kenar?.test(elave) ? "qan və ya meyit sözü" : VS.checkText(text, `${esli} ${izah}`, a, policy, X_HED) || VS.serhAzdir(text);
-  if (why) return { yox: `əlavə mətn yoxlamadan keçmədi: ${why}` };
-  return { text };
+  // Dil qapısı (sahib, 2026-11-29): izah X yazıçısındandır — türkcə qalıbsa başlıq da, mətn də Gemini-yə qayıdır (VS.dilDovresi).
+  const d = await VS.dilDovresi(a.title, `${izah} ${elave}`, `${esli} ${izah}`,
+    (b, t) => (kenar?.test(t) ? "qan və ya meyit sözü" : VS.checkText(t, `${esli} ${izah}`, { ...a, title: b }, policy, X_HED) || VS.serhAzdir(t)), { env, fetch: f, log });
+  if (d.why) return { yox: `əlavə mətn yoxlamadan keçmədi: ${d.why}` };
+  return { text: d.text, ...(d.title !== a.title ? { title: d.title } : {}) };
 }
 
 // Kadr yoxlaması (sahib, 2026-11-26 və 2026-11-27: «başa düşülməyən olmasın»). Kadrları montaj redaktoru və video arxivi kimi Gemini
@@ -473,7 +478,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
     if (err) { (state.skip ||= {})[c.id] = t; log(`X videosu: fayl alınmadı (${err}) — @${x.a}`); continue; }
     const ad = clean(x.n) || x.a;
     // izah, metn: kadr yoxlaması (xKadrYoxla) bunlara baxır.
-    const out = { id: c.id, tur: "x", kind: "x", title: xBasliq(c.c), summary: "", text: m.text, izah: xIzah(c.c), metn: "paylasim", category: "dunya",
+    const out = { id: c.id, tur: "x", kind: "x", title: m.title || xBasliq(c.c), summary: "", text: m.text, izah: xIzah(c.c), metn: "paylasim", category: "dunya",
       bolme: clean(D.x.bolme), source: `${ad} (X)`, sourceUrl: sehife, publishedAt: new Date(c.at).toISOString(), alts: [], baxis: Number(x.v), movzu: x.m,
       ...(c.ist ? { istiqamet: c.ist } : {}), klip_boyu: X_KLIP_BOYU, menbeVideo: { file: M.FAYL, url: x.u, sehife, kredit: `@${x.a} (X)` } };
     const k = await (deps.kadrYoxla || xKadrYoxla)(out, { dir, env, fetch: f, log, D, deps });

@@ -14,10 +14,13 @@
 //   qisaltma  böyük hərfli qısaltmanın oxunuşu oxunuş lüğətində yoxdur (.github/ses-server/ses-lugat.json «sozler», «yoxlanib»).
 //   yazilis   hərf-rəqəm birləşməsinin oxunuşu bilinmir (5G, F-16) və ya qısaltma kiçik hərflə yazılıb («Cop31» — «cop» oxunur).
 //   yazi      yazı səhvinə oxşayır: bir hərf dəyişəndə lüğətdəki söz alınır («stadondan» → «stadiondan»).
-//   ad        cümlə ortasında böyük hərflə yazılmış, lüğətdə və mənbə mətnində olmayan ad.
 //   namelum   lüğətdə yoxdur, yuxarıdakıların heç biri deyil.
-// Sərt siniflər (turk, herf, dil, qisaltma, yazilis) bir söz də olsa keçmir. Yumşaq siniflərdə (yazi, ad, namelum) ən çox YUMSAQ_MAX
-// söz qala bilər: yeni alınma söz və nadir ad lüğətdə olmaya bilər, onlar həftəlik hesabata düşür (dil-lugat.cjs).
+//   ad        cümlə ortasında böyük hərflə yazılmış, lüğətdə və mənbə mətnində olmayan ad.
+//   xarici    xarici yazılışlı ad («Beach Boys»): diktor onu Azərbaycan hərflərinin səsi ilə oxuyar.
+//   kalka     hərfi tərcümə: kalka.txt-dəki ifadə («xəstəxanaya qaldırılıb» → «xəstəxanaya çatdırılıb»).
+// Sərt siniflər (turk, herf, dil, qisaltma, yazilis) bir söz də olsa keçmir. Yumşaq siniflərdə (yazi, namelum) ən çox YUMSAQ_MAX
+// söz qala bilər: yeni alınma söz lüğətdə olmaya bilər. «ad», «xarici» və «kalka» saxlamır, amma mətn Gemini-yə bir dəfə qaytarılır.
+// Hamısı həftəlik hesabata düşür (dil-lugat.cjs hesabat) — lüğəti böyütmək üçün.
 // Şübhəli söz varsa mətn Gemini-yə həmin sözlərlə geri qayıdır (video-ssenari.cjs dilDuzelt); yenə keçmirsə video getmir.
 // Lüğət faylı oxunmasa qapı bağlıdır: yoxlama alınmadı = keçmədi.
 //
@@ -31,7 +34,7 @@ const KOK = path.resolve(__dirname, "..", "dil");
 const SES = path.resolve(__dirname, "..", "ses-server");
 const lowerAz = s => String(s).replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase();
 const SAIT = "aıoueəiöü", QALIN = "aıou";
-const SERT = new Set(["turk", "herf", "dil", "qisaltma", "yazilis"]);
+const SERT = new Set(["turk", "herf", "dil", "qisaltma", "yazilis"]), YUMSAQ = new Set(["yazi", "namelum"]);
 const YUMSAQ_MAX = 2;
 const sonSait = w => { for (let i = w.length - 1; i >= 0; i--) if (SAIT.includes(w[i])) return w[i]; return ""; };
 const ilkSait = s => { for (const c of s) if (SAIT.includes(c)) return c; return ""; };
@@ -133,12 +136,18 @@ function lugat(kod = "az", { kok = KOK, ses = SES } = {}) {
   if (ad.size + fel.size < 30000) throw new Error(`${kod}/az.dic natamamdır (${ad.size + fel.size} kök)`);
   // elave.txt: «söz» (ad) və ya «söz/V» (fel kökü); cixar.txt: lüğətdən çıxarılan söz (köhnəlmiş, səhv).
   for (const s of setirler(path.join(d, "elave.txt"))) { const [w, n = ""] = s.split("/"); (n.includes("V") ? fel : ad).add(lowerAz(w)); }
-  const korpus = new Set([...setirler(path.join(d, "korpus.txt")), ...varsa(path.join(d, "korpus-elave.txt"))].map(lowerAz));
+  // korpus.txt: «söz<TAB>say» (say — arxivdə neçə dəfə keçib; yoxdursa 1)
+  const korpusSay = new Map();
+  for (const x of [...setirler(path.join(d, "korpus.txt")), ...varsa(path.join(d, "korpus-elave.txt"))]) { const [w, n] = x.split(/\s+/); korpusSay.set(lowerAz(w), Number(n) || 1); }
+  const korpus = new Set(korpusSay.keys());
   // turk.txt: «taşkın → daşqın» (əl ilə, qarşılıqla); tr.txt: türk xəbərlərində işlənən, Azərbaycan lüğətində olmayan sözlər.
   const turk = new Map();
   for (const s of setirler(path.join(d, "turk.txt"))) { const [a, b = ""] = s.split(/\s*(?:→|->)\s*/); turk.set(lowerAz(a), b.trim()); }
   const tr = new Set([...setirler(path.join(d, "tr.txt")), ...varsa(path.join(d, "tr-elave.txt"))].map(lowerAz));
-  for (const w of varsa(path.join(d, "cixar.txt")).map(lowerAz)) { ad.delete(w); fel.delete(w); korpus.delete(w); }
+  // kalka.txt: «xəstəxanaya qaldırıl → xəstəxanaya çatdırıl» (hərfi tərcümə; ifadənin başlanğıcı)
+  const kalka = new Map();
+  for (const x of varsa(path.join(d, "kalka.txt"))) { const [a, b = ""] = x.split(/\s*(?:→|->)\s*/); if (a && b) kalka.set(lowerAz(a).replace(/\s+/g, " "), b.trim()); }
+  for (const w of varsa(path.join(d, "cixar.txt")).map(lowerAz)) { ad.delete(w); fel.delete(w); korpus.delete(w); korpusSay.delete(w); }
   // Oxunuş lüğəti: sozler (söz → oxunuş) və yoxlanib (qayda düz oxuyur). Baza + həftəlik əlavə (ses-lugat budağı).
   const qisaltma = new Set(), oxunus = new Map();
   let oxundu = 0;
@@ -149,7 +158,7 @@ function lugat(kod = "az", { kok = KOK, ses = SES } = {}) {
     for (const k of j.yoxlanib || []) qisaltma.add(k);
   }
   if (!oxundu) throw new Error("oxunuş lüğəti (ses-lugat.json) oxunmadı");
-  const L = { kod, ad, fel, korpus, turk, tr, qisaltma, oxunus, yad: { ad: new Map(), fel: new Map() } };
+  const L = { kod, ad, fel, korpus, korpusSay, turk, tr, kalka, qisaltma, oxunus, yad: { ad: new Map(), fel: new Map() } };
   KES.set(acar, L);
   return L;
 }
@@ -194,7 +203,7 @@ const yol = (L, w) => adYol(L, w);
 // Nöqtəsiz və ya türk yazılışı: e i o u s c g (və böyük I-dan gələn ı) yerinə ə ı ö ü ş ç ğ (i) qoyanda lüğətdəki söz alınırmı.
 // Yalnız bu istiqamətdə: «furşet» «fürsət» sayılmır (ş → s yoxdur). Qaytarır: düzgün yazılış və ya "".
 const NOQTE = { e: "ə", i: "ı", o: "ö", u: "ü", s: "ş", c: "ç", g: "ğ", ı: "i" };
-function noqteli(L, w) {
+function noqteli(L, w, yalnizArxiv = false) {
   const yer = [];
   for (let i = 0; i < w.length; i++) if (NOQTE[w[i]]) yer.push(i);
   if (!yer.length || yer.length > 12) return "";
@@ -202,7 +211,7 @@ function noqteli(L, w) {
   for (let m = 1; m < 1 << yer.length; m++) {
     for (let b = 0; b < yer.length; b++) h[yer[b]] = m >> b & 1 ? NOQTE[w[yer[b]]] : w[yer[b]];
     const n = h.join("");
-    if (L.korpus.has(n) || duzelir(L, n, "ad")) return n;
+    if (L.korpus.has(n) || (!yalnizArxiv && duzelir(L, n, "ad"))) return n;
   }
   return "";
 }
@@ -225,27 +234,33 @@ function turkdur(L, w, tanindi) {
   return L.tr.has(w) ? [w, ""] : null;
 }
 
-// Bir hərf dəyişəndə lüğətdəki söz alınırmı («stadondan» → «stadiondan»). Yalnız uzun sözdə: qısa sözdə təsadüfi oxşarlıq çoxdur.
+// Bir hərf dəyişəndə lüğətdəki söz alınırmı («stadondan» → «stadiondan»). Yalnız uzun sözdə (qısa sözdə təsadüfi oxşarlıq çoxdur) və
+// yalnız tez-tez işlənən sözə görə: kök lüğətindən düzələn və ya arxivdə ən azı OXSAR_SAY dəfə keçən. Nadir ad («Salahov») yazı
+// səhvinin «düzgün» forması sayılmır: «Malahov» ad kimi qalır.
 const ELIFBA = "abcçdeəfgğhxıijkqlmnoöprsştuüvyz";
+const OXSAR_SAY = 30;
 function oxsar(L, w) {
   if (w.length < 7) return "";
+  const tez = n => (L.korpusSay.get(n) || 0) >= OXSAR_SAY || /\((?:ad|fel)\)$/.test((yol(L, n) || [""])[0]);
   for (let i = 0; i <= w.length; i++) {
     const a = w.slice(0, i), b = w.slice(i);
     const namized = [];
     if (b) namized.push(a + b.slice(1));                                              // artıq hərf
     if (b.length > 1) namized.push(a + b[1] + b[0] + b.slice(2));                     // yer dəyişmə
     for (const c of ELIFBA) { namized.push(a + c + b); if (b && c !== b[0]) namized.push(a + c + b.slice(1)); }
-    for (const n of namized) if (n !== w && (L.korpus.has(n) || duzelir(L, n, "ad"))) return n;
+    for (const n of namized) if (n !== w && tez(n)) return n;
   }
   return "";
 }
 
 // --- Mətnin yoxlanması --------------------------------------------------------------------------------------------------------
 const ROMAN = /^(?=[IVXL]+$)L?X{0,3}(IX|IV|V?I{0,3})$/;
-// Adın skeleti: yazılış fərqini udan müqayisə (Çatalca'da ~ Çatalcada, İstanbul ~ Istanbul, Киев ~ Kiyev).
+// İngilis və Avropa yazılışının əlamətləri (Azərbaycan sözündə olmur; ses-lugat.cjs FOREIGN_SIGN ilə eyni).
+const XARICI = /w|sh|ch|th|ph|ck|gh|oo|ee|ou|ea|ae|tion$|^mc/i;
+// Adın skeleti: yazılış fərqini udan müqayisə (Çatalca'da ~ Çatalcada, İstanbul ~ Istanbul, Киев ~ Kiyev, Kvarchelidze ~ Kvarçelidze).
 const KIRIL = { а: "a", б: "b", в: "v", г: "q", д: "d", е: "e", ё: "yo", ж: "j", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p",
   р: "r", с: "s", т: "t", у: "u", ф: "f", х: "x", ц: "ts", ч: "ç", ш: "ş", щ: "ş", ъ: "", ы: "ı", ь: "", э: "e", ю: "yu", я: "ya", і: "i", ї: "i", є: "e", ґ: "q" };
-const skelet = s => sade(lowerAz(s).replace(/[а-яёіїєґ]/g, c => KIRIL[c] ?? c)).replace(/[qg]/g, "k").replace(/x/g, "h").replace(/w/g, "v")
+const skelet = s => sade(lowerAz(s).replace(/[а-яёіїєґ]/g, c => KIRIL[c] ?? c).replace(/ch/g, "ç").replace(/sh/g, "ş").replace(/kh/g, "x").replace(/zh/g, "j")).replace(/[qg]/g, "k").replace(/x/g, "h").replace(/w/g, "v")
   .replace(/y/g, "i").replace(/c/g, "k").replace(/ph/g, "f").replace(/(.)\1/g, "$1").replace(/[^a-z]/g, "");
 function menbeAdlari(menbe) {
   const set = new Set();
@@ -263,13 +278,14 @@ function menbedeVar(adlar, soz) {
   return false;
 }
 
-// Mətnin şübhəli sözləri. Qaytarır: { subheli: [{ soz, nov, teklif, cumle }], soz: söz sayı, kecir: bool, sebeb: "" | izah }.
-// opt.menbe — mənbə mətni (adlar üçün); opt.oxunus === false — yalnız yazı yoxlanır (qısaltmanın oxunuşu yox).
-function yaziYoxla(text, opt = {}) {
+// Mətnin şübhəli sözləri: [{ soz, nov, teklif, cumle }] və sayğac { soz, herf, schwa }.
+//   opt.menbe   mənbə mətni: oradakı ad şübhəli sayılmır.
+//   opt.oxunus  false — yalnız yazı yoxlanır (başlıq oxunmur: qısaltmanın oxunuşu yoxlanmır).
+//   opt.son     true — son qapı (mənbə əldə yoxdur): böyük hərflə başlayan naməlum söz ad sayılır, seçimdə mənbə ilə yoxlanıb.
+function sozleriYoxla(text, opt = {}) {
   const L = opt.lugat || lugat(opt.dil || "az", opt);
   const adlar = menbeAdlari(opt.menbe);
-  const subheli = [], gorulen = new Set();
-  let say = 0, herf = 0, schwa = 0;
+  const subheli = [], gorulen = new Set(), say = { soz: 0, herf: 0, schwa: 0 };
   const elave = (soz, nov, teklif, cumle) => {
     const k = `${nov}|${lowerAz(soz)}`;
     if (gorulen.has(k)) return;
@@ -277,72 +293,102 @@ function yaziYoxla(text, opt = {}) {
     subheli.push({ soz, nov, ...(teklif ? { teklif } : {}), cumle: cumle.length > 140 ? cumle.slice(0, 140) + "…" : cumle });
   };
   const t = String(text ?? "").replace(/[’ʼ`]/g, "'").replace(/https?:\/\/\S+/g, " ");
+  // Hərfi tərcümə (kalka.txt): ifadə söz başlanğıcında axtarılır.
+  const kicik = ` ${lowerAz(t).replace(/[^\p{L}\p{N}-]+/gu, " ")} `;
+  for (const [k, v] of L.kalka) if (kicik.includes(` ${k}`)) elave(k, "kalka", `${k}… → ${v}…`, "");
   for (const cumle of t.split(/(?<=[.!?…:;])\s+|\n+/)) {
     for (const m of cumle.matchAll(/[\p{L}\p{N}][\p{L}\p{N}'-]*/gu)) {
       const w = m[0].replace(/[-']+$/g, "");
       if (!w || /^[\d'-]+$/.test(w)) continue;
-      say++;
+      say.soz++;
       const ilk = !/\p{L}/u.test(cumle.slice(0, m.index).replace(/[«"“(]/g, ""));
       // Böyük hərfli qısaltma (şəkilçisi və rəqəmi ilə: ABŞ-nin, COP31, DÇ-2026)
       const boyuk = w.match(/^(\p{Lu}{2,8})(?:-?\d+)?(?:-(\p{Ll}+))?$/u);
       if (boyuk) {
         const q = boyuk[1], kicik = lowerAz(q);
+        if (L.turk.has(kicik)) { elave(q, "turk", L.turk.get(kicik) ? `${q} → ${L.turk.get(kicik)}` : "", cumle); continue; }   // ABD → ABŞ
         if (ROMAN.test(q) || L.qisaltma.has(q)) continue;
-        if (!L.turk.has(kicik) && (q.length > 3 ? taniyir(L, kicik) : L.ad.has(kicik) && !/\d/.test(w) && !boyuk[2])) continue;   // «VİDEO», «BU» — söz
-        if (opt.oxunus !== false) elave(q, "qisaltma", "", cumle);
+        if (/[ƏÖÜÇŞĞİ]/.test(q)) continue;                                               // Azərbaycan qısaltması: qayda hərf-hərf oxuyur (ÜDM, ƏDV, DQİ)
+        if (opt.oxunus === false) continue;                                              // başlıqda böyük hərflə vurğu («AZADLIĞA BURAXILDI») oxunmur
+        // Diktor mətnində böyük hərfli adi söz: az_text qısa sözü hərf-hərf oxuyar («ADI» → «a-de-ı») — kiçik hərflə yazılmalıdır.
+        if (q.length > 3 && taniyir(L, kicik)) continue;                                 // uzun söz söz kimi oxunur («VİDEO»)
+        elave(q, "qisaltma", taniyir(L, kicik) && !/\d/.test(w) ? kicik : "", cumle);
         continue;
       }
       if (/\d/.test(w)) {
         if (opt.oxunus === false) continue;
-        // Tək hərf + rəqəm: 5G, 3D, F-16, U-21, G20, A320. Oxunuş lüğətində «G20», «5G» kimi yazılır.
-        const tek = w.match(/^(?:\p{Lu}-?\d+|\d+\p{Lu})(?:-\p{Ll}+)?$/u);
-        if (tek) { const q = w.replace(/-\p{Ll}+$/u, ""); if (!L.qisaltma.has(q) && !L.qisaltma.has(q.replace(/\d+/, "0"))) elave(q, "yazilis", "", cumle); continue; }
+        // Tək hərflər + rəqəm (G20, F-16, 5G, H5N1): dil_oxu.py hərfin adı ilə oxuyur — tanınır.
+        if (/^(?:\p{Lu}(?!\p{Lu})|\d|-(?=[\p{Lu}\d]))+(?:-\p{Ll}+)?$/u.test(w)) continue;
         const qarisiq = w.match(/^(\p{L}{2,})-?\d+(?:-\p{Ll}+)?$/u);                     // Cop31, cop31, Su-57, Covid-19
         if (qarisiq) {
           const q = qarisiq[1], B = q.replace(/i/g, "İ").replace(/ı/g, "I").toUpperCase(), B2 = q.toUpperCase();
           if (L.qisaltma.has(q)) continue;
-          const boy = [B, B2].find(x => x !== q && L.qisaltma.has(x));
-          if (boy) { elave(w, "yazilis", w.replace(q, boy), cumle); continue; }           // «Cop31» → «COP31»
+          if ([B, B2].some(x => x !== q && L.qisaltma.has(x))) continue;                  // «Cop31»: dil_oxu.py qısaltma kimi oxuyur («kop otuz bir»)
           if (!taniyir(L, lowerAz(q))) elave(w, "yazilis", "", cumle);
         }
         continue;                                                                         // 21-də, 3-cü, 2026-cı, 15%-lik
       }
       const lw = lowerAz(w);
-      for (const c of lw) { herf++; if (c === "ə") schwa++; }
+      for (const c of lw) { say.herf++; if (c === "ə") say.schwa++; }
       if (lw.length < 2) continue;
       if (L.oxunus.has(w) || L.qisaltma.has(w)) continue;                                // oxunuş lüğətindəki xarici ad (Google, Reuters)
       const tanindi = taniyir(L, lw);
       const tr = turkdur(L, lw, tanindi);
       if (tr) { elave(w, "turk", tr[1] ? `${tr[0]} → ${tr[1]}` : "", cumle); continue; }
       if (tanindi) continue;
-      const boyukdur = /^\p{Lu}/u.test(w);
-      if (boyukdur && menbedeVar(adlar, w)) continue;                                    // mənbədəki ad
-      const nq = noqteli(L, lw);
-      if (nq) { elave(w, "herf", nq, cumle); continue; }
+      const boyukdur = /^\p{Lu}/u.test(w), addir = boyukdur && (!ilk || opt.son);        // cümlə ortasında böyük hərf — ad
+      if (boyukdur && menbedeVar(adlar, w)) { if (XARICI.test(w)) elave(w, "xarici", "", cumle); continue; }   // mənbədəki ad
+      // Nöqtəsiz yazılış. Qısa adda yalnız arxivdəki məlum ada görə («Istanbul» → «İstanbul»): «Karcı» soyadı «karçı» sözü deyil.
+      // Uzun söz lüğətdən də düzələ bilər («Prokurorlugunun» → «Prokurorluğunun»).
+      const nq = noqteli(L, lw, addir && lw.length < 9);
+      if (nq) { elave(w, "herf", boyukdur ? nq[0].replace("i", "İ").toUpperCase() + nq.slice(1) : nq, cumle); continue; }
+      if (addir) { elave(w, XARICI.test(w) ? "xarici" : "ad", "", cumle); continue; }
       const ox = oxsar(L, lw);
       if (ox) { elave(w, "yazi", ox, cumle); continue; }
-      elave(w, boyukdur && !ilk ? "ad" : "namelum", "", cumle);
+      elave(w, "namelum", "", cumle);
     }
   }
-  // «ə» Azərbaycan mətnində hərflərin ~9%-idir (arxiv ölçüsü); türkcədə və nöqtəsiz yazıda yoxdur.
-  if (herf >= 120 && schwa / herf < 0.03) subheli.unshift({ soz: `ə ${(100 * schwa / herf).toFixed(1)}%`, nov: "dil", cumle: "" });
-  const sert = subheli.filter(x => SERT.has(x.nov)), yumsaq = subheli.length - sert.length;
-  const max = opt.yumsaqMax ?? YUMSAQ_MAX;
-  const kecir = !sert.length && yumsaq <= max;
-  return { subheli, soz: say, kecir, sebeb: kecir ? "" : izah({ subheli: sert.length ? sert : subheli }) };
+  return { subheli, say };
+}
+
+// Hökm: sərt sinifdən söz varsa və ya yumşaq sinifdən (yazi, namelum) YUMSAQ_MAX-dan çoxdursa keçmir. «ad» və «xarici» yalnız qeyddir.
+// «ə» Azərbaycan mətnində hərflərin ~9%-idir (xəbər arxivi); türkcədə və nöqtəsiz yazıda yoxdur — pay 3%-dən azdırsa «dil».
+function hokm(subheli, say, opt = {}) {
+  const hamisi = [...subheli];
+  if (say.herf >= 120 && say.schwa / say.herf < 0.03) hamisi.unshift({ soz: `ə ${(100 * say.schwa / say.herf).toFixed(1)}%`, nov: "dil", cumle: "" });
+  const sert = hamisi.filter(x => SERT.has(x.nov)), yumsaq = hamisi.filter(x => YUMSAQ.has(x.nov));
+  const kecir = !sert.length && yumsaq.length <= (opt.yumsaqMax ?? YUMSAQ_MAX);
+  return { subheli: hamisi, soz: say.soz, kecir, sebeb: kecir ? "" : izah({ subheli: sert.length ? sert : yumsaq }),
+    // Gemini-yə bir dəfə qaytarmağa dəyərmi: keçsə də yazı səhvinə oxşayan, naməlum və ya xarici yazılışlı söz var.
+    duzelt: !kecir || yumsaq.length > 0 || hamisi.some(x => x.nov === "xarici" || x.nov === "kalka") };
+}
+function yaziYoxla(text, opt = {}) {
+  const r = sozleriYoxla(text, opt);
+  return hokm(r.subheli, r.say, opt);
+}
+// Başlıq və mətn birlikdə (videonun yazısı): başlıq ekranda yazılır, oxunmur — oxunuşu yoxlanmır; mətn həm yazılır, həm oxunur.
+function metnYoxla({ basliq = "", metn = "", menbe = "" }, opt = {}) {
+  const b = sozleriYoxla(basliq, { ...opt, menbe, oxunus: false }), m = sozleriYoxla(metn, { ...opt, menbe });
+  const gor = new Set(m.subheli.map(x => `${x.nov}|${lowerAz(x.soz)}`));
+  const subheli = [...m.subheli, ...b.subheli.filter(x => !gor.has(`${x.nov}|${lowerAz(x.soz)}`)).map(x => ({ ...x, yer: "basliq" }))];
+  return hokm(subheli, { soz: b.say.soz + m.say.soz, herf: b.say.herf + m.say.herf, schwa: b.say.schwa + m.say.schwa }, opt);
 }
 
 // Şübhəli sözlərin bir sətirlik izahı (jurnal və Gemini-yə göstəriş üçün).
 const NOV_AD = { turk: "türkcə söz", herf: "hərf səhvi və ya nöqtəsiz yazılış", dil: "mətn Azərbaycan dilində deyil", qisaltma: "oxunuşu bilinməyən qısaltma",
-  yazilis: "oxunuşu bilinməyən yazılış", yazi: "yazı səhvi ola bilər", ad: "mənbədə olmayan ad", namelum: "lüğətdə yoxdur" };
+  yazilis: "oxunuşu bilinməyən yazılış", yazi: "yazı səhvi ola bilər", ad: "lüğətdə və mənbədə olmayan ad", xarici: "xarici yazılışlı ad", namelum: "lüğətdə yoxdur", kalka: "hərfi tərcümə (kalka)" };
 const izah = r => r.subheli.slice(0, 12).map(x => `«${x.soz}» — ${NOV_AD[x.nov]}${x.teklif ? ` (${x.teklif})` : ""}`).join("; ")
   + (r.subheli.length > 12 ? `; və daha ${r.subheli.length - 12}` : "");
 
-// Videonun bütün yazıları: başlıq, mətn (diktor / paylaşım mətni), oxunan hissələr, ekran yazıları. Qaytarır: yaziYoxla kimi.
+// Bu dilin lüğəti varmı (.github/dil/<kod>/). Yoxdursa qapı o dildə işləmir (çoxdilli videolar: hər dilin öz lüğəti lazımdır).
+// MECBURI dillərdə lüğət olmalıdır: fayl yoxdursa (iş axını onu yükləməyib) bu «yoxlanmır» yox, «yoxlama alınmadı»dır — qapı bağlıdır.
+const MECBURI = new Set(["az"]);
+const varmi = (kod, { kok = KOK } = {}) => MECBURI.has(String(kod)) || (/^[a-z]{2,3}$/.test(String(kod)) && fs.existsSync(path.join(kok, String(kod), "az.dic")));
+
+// Videonun bütün yazıları (son qapı, iş axını): başlıq (yalnız yazı), mətn və oxunan hissələr. Mənbə əldə yoxdur: opt.son.
 function videoYoxla(m, opt = {}) {
-  const menbe = [opt.menbe, m.menbeMetn, m.title].filter(Boolean).join("\n");
-  const hisseler = [m.title, m.text, ...(m.oxunan || []), ...(m.yazilar || [])].filter(Boolean).map(String);
-  return yaziYoxla([...new Set(hisseler)].join("\n"), { ...opt, menbe });
+  const metn = [...new Set([m.text, ...(m.oxunan || []), ...(m.yazilar || [])].filter(Boolean).map(String))].join("\n");
+  return metnYoxla({ basliq: m.title || "", metn, menbe: opt.menbe || "" }, { son: true, ...opt });
 }
 
 function main(argv = process.argv.slice(2)) {
@@ -351,13 +397,26 @@ function main(argv = process.argv.slice(2)) {
   let r;
   try {
     if (mode === "yoxla" && a) r = yaziYoxla(oxu(a), { menbe: b ? oxu(b) : "" });
-    else if (mode === "video" && a) r = videoYoxla(JSON.parse(oxu(a)));
-    else { console.error("İşlədilmə: dil-yoxla.cjs yoxla <fayl|-> [mənbə] | video <video.json>"); return 2; }
-  } catch (e) { console.error(`dil: yoxlama alınmadı (${e.message}) — qapı bağlıdır`); return 3; }
+    else if (mode === "video" && a) {
+      const m = JSON.parse(oxu(a)), kod = String(m.lang || "az");
+      if (process.env.VIDEO_DIL_QAPI === "0") { console.log("dil qapısı: söndürülüb (VIDEO_DIL_QAPI=0)"); return 0; }
+      if (!varmi(kod)) { console.log(`dil qapısı: «${kod}» dilinin lüğəti yoxdur — yoxlanmır`); return 0; }
+      r = videoYoxla(m, { dil: kod });
+      const qeyd = r.subheli.filter(x => !SERT.has(x.nov));
+      if (r.kecir) console.log(`dil qapısı: keçdi — ${r.soz} söz${qeyd.length ? `; qeyd: ${izah({ subheli: qeyd })}` : ""}`);
+      else console.log(`::error::Dil qapısı: video getmir — ${r.sebeb}`);
+      return r.kecir ? 0 : 1;
+    } else if (mode === "izah" && a) {
+      const L = lugat("az");
+      for (const w of argv.slice(1).map(lowerAz)) console.log(`${w}: ${(yol(L, w) || ["lüğətdə yoxdur"]).join(" ")}${L.turk.has(w) || L.tr.has(w) ? " — türk siyahısındadır" : ""}`);
+      return 0;
+    } else { console.error("İşlədilmə: dil-yoxla.cjs yoxla <fayl|-> [mənbə] | video <video.json> | izah <söz …>"); return 2; }
+  } catch (e) { console.log(`::error::Dil qapısı: yoxlama alınmadı (${e.message}) — video getmir`); return 3; }
   console.log(JSON.stringify(r, null, 1));
   return r.kecir ? 0 : 1;
 }
 
 if (require.main === module) process.exitCode = main();
 
-module.exports = { lugat, duzelir, yol, taniyir, turkdur, oxsar, noqteli, yaziYoxla, videoYoxla, izah, skelet, sade, menbedeVar, menbeAdlari, lowerAz, NOV_AD, SERT, YUMSAQ_MAX, KOK };
+module.exports = { lugat, varmi, MECBURI, duzelir, yol, taniyir, turkdur, oxsar, noqteli, yaziYoxla, metnYoxla, videoYoxla, izah, skelet, sade, menbedeVar, menbeAdlari,
+  lowerAz, NOV_AD, SERT, YUMSAQ, YUMSAQ_MAX, KOK };
