@@ -7,8 +7,29 @@ const root = path.join(__dirname, "..");
 const I = require("../.github/scripts/sekil-isit.cjs");
 const P = require("../.github/scripts/prerender.cjs");
 const HOST = "img.8ulduz.az";
-const first = JSON.parse(fs.readFileSync(path.join(root, "data/first.json"), "utf8"));
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "isit-"));
+// Sabit nümunə (2026-11-29): testlər canlı data/first.json-dan asılı deyil — ilk ekranda X videolu xəbər olanda «sekil-isit 7» düşürdü,
+// canlı lentin tərkibi testin nəticəsini dəyişirdi. Vaxtlar indiyə görədir ki, slayder və yaş qaydaları nümunəni köhnəltməsin.
+// İçində: 16 adi xəbər (slaydlar, «Son xəbərlər»), 10 Zuğulba xəbəri, başlığında &amp; olan X videolu xəbər (a.xv: lent.js plain()).
+const NOW = Date.now(), iso = m => new Date(NOW - m * 6e4).toISOString();
+const XV = { id: "x000000000000001", title: "Qol &amp; qələbə: X videosu", summary: "Video.", category: "idman", source: "8ULDUZ", sourceUrl: "https://x.com/apa/status/2126885473071079424",
+  publishedAt: iso(1), imageUrl: "https://pbs.twimg.com/amplify_video_thumb/2126885473071079424/img/a.jpg", lang: "az",
+  xv: { u: "https://video.twimg.com/amplify_video/2126885473071079424/vid/avc1/540x540/a.mp4?tag=29", w: 1080, h: 1080 } };
+const first = (() => {
+  const src = [["Report", "report.az"], ["APA", "apa.az"], ["Oxu.az", "oxu.az"], ["Trend", "trend.az"], ["Azernews", "azernews.az"]];
+  const cats = ["idman", "dunya", "iqtisadiyyat", "medeniyyet", "cemiyyet"], articles = [];
+  for (let i = 0; i < 16; i++) {
+    const [source, h] = src[i % 5];
+    articles.push({ id: "n" + String(i).padStart(15, "0"), title: `Nümunə xəbər ${i}`, summary: "Qısa məzmun.", category: cats[i % 5], source, sourceUrl: `https://${h}/x/${i}`,
+      publishedAt: iso(i * 7 + 2), imageUrl: `https://${h}/img/${i}.jpg`, lang: "az" });
+  }
+  for (let i = 0; i < 10; i++) articles.push({ id: "p" + String(i).padStart(15, "0"), title: `Prezident xəbəri ${i}`, summary: "Qısa.", category: "prezident", source: "Prezident.az",
+    sourceUrl: `https://president.az/az/articles/view/${i}`, publishedAt: iso(i * 9 + 3), imageUrl: `https://president.az/storage/${i}.jpg`, lang: "az" });
+  articles.splice(1, 0, XV);
+  return { updatedAt: iso(0), count: articles.length, articles, og: {}, sharePages: true };
+})();
+// main() üçün: nümunə first.json öz qovluğunda (video.json/reels.json yoxdur — posterlər yalnız xəbərlərdən, canlı data/ oxunmur).
+const firstFile = (() => { const d = tmp(), p = path.join(d, "first.json"); fs.writeFileSync(p, JSON.stringify(first)); return p; })();
 const webp = () => new Response(new Uint8Array([1, 2, 3]), { status: 200, headers: { "Content-Type": "image/webp", "X-Sekil": "wsrv" } });
 
 test("sekil-isit 1: dormant until IMG_HOST is set — no rendering, no request", async () => {
@@ -74,7 +95,7 @@ test("sekil-isit 4: few requests at a time, each with a timeout; a hanging host 
 
 test("sekil-isit 5: a warmed picture is not asked again; a failed one is retried in the next slow cycle", async () => {
   const mem = path.join(tmp(), "isit.json"), seen = [];
-  const run = fetchImpl => I.main([root, path.join(root, "data/first.json"), mem], { IMG_HOST: HOST }, { fetchImpl: async (u, o) => { seen.push(u); return fetchImpl(u, o); } });
+  const run = fetchImpl => I.main([root, firstFile, mem], { IMG_HOST: HOST }, { fetchImpl: async (u, o) => { seen.push(u); return fetchImpl(u, o); } });
   let fail = "";
   const r1 = await run(async u => { if (!fail) { fail = u; return new Response("1027", { status: 429, headers: { "Content-Type": "text/html" } }); } return webp(); });
   assert.ok(r1.all <= I.MAX_PER_RUN, "bir dövrədə hamısı");
@@ -90,7 +111,7 @@ test("sekil-isit 5: a warmed picture is not asked again; a failed one is retried
   assert.deepEqual(seen, [], "hamısı isidilib");
   // Yaddaş MEMORY_H saatdan sonra unudulur (fayl böyümür).
   seen.length = 0;
-  await I.main([root, path.join(root, "data/first.json"), mem], { IMG_HOST: HOST }, { now: Date.now() + 49 * 3600e3, fetchImpl: async u => { seen.push(u); return webp(); } });
+  await I.main([root, firstFile, mem], { IMG_HOST: HOST }, { now: Date.now() + 49 * 3600e3, fetchImpl: async u => { seen.push(u); return webp(); } });
   assert.equal(seen.length, r1.all);
 });
 
@@ -126,15 +147,22 @@ test("sekil-isit 7: the video strip's first posters are warmed too — exactly t
   const { pathToFileURL } = require("node:url");
   const V = await import(pathToFileURL(path.join(root, "assets/vlent.js")).href);
   const dir = tmp();
-  const own = { videoId: "AbCdEf12345", title: "Öz video", channel: V.OWN, publishedAt: "2026-11-29T04:00:00Z" };
-  const tv = { videoId: "ZyXwVu98765", title: "TV video", channel: "AzTV", publishedAt: "2026-11-29T03:00:00Z", url: "https://www.youtube.com/watch?v=ZyXwVu98765" };
-  const reel = { u: "https://video.twimg.com/amplify_video/2126738130766315520/vid/720x1280/a.mp4", i: "https://pbs.twimg.com/amplify_video_thumb/2126738130766315520/img/a.jpg", m: "xeber", n: "APA", a: "apa", id: "2126738130766315520", t: "2026-11-29T03:30:00Z", c: "X video", q: "h" };
+  const own = { videoId: "AbCdEf12345", title: "Öz video", channel: V.OWN, publishedAt: iso(0) };
+  const tv = { videoId: "ZyXwVu98765", title: "TV video", channel: "AzTV", publishedAt: iso(30), url: "https://www.youtube.com/watch?v=ZyXwVu98765" };
+  const reel = { u: "https://video.twimg.com/amplify_video/2126738130766315520/vid/720x1280/a.mp4", i: "https://pbs.twimg.com/amplify_video_thumb/2126738130766315520/img/a.jpg", m: "xeber", n: "APA", a: "apa", id: "2126738130766315520", t: iso(20), c: "X video", q: "h" };
   fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ items: [tv, own] }));
   fs.writeFileSync(path.join(dir, "reels.json"), JSON.stringify({ items: [reel] }));
   fs.writeFileSync(path.join(dir, "first.json"), JSON.stringify(first));
   const got = await I.posters(root, dir, HOST, first);
-  const want = V.pick({ video: { items: [tv, own] }, data: { articles: first.articles } }, [reel]).map(v => V.poster(v)[0]).filter(Boolean).slice(0, I.POSTERS);
+  const cards = I.withTextarea(() => V.pick({ video: { items: [tv, own] }, data: { articles: first.articles } }, [reel]));
+  const want = cards.map(v => V.poster(v)[0]).filter(Boolean).slice(0, I.POSTERS);
   assert.deepEqual(got, want.map(u => I.toHost(u, HOST)), "saytın öz sırası və ünvanı");
+  // X videolu öz xəbərimiz (a.xv, başlıqda &amp;): kart qurulur, başlıq açılır, posteri isidilir; sonra document yenə yoxdur.
+  const xv = cards.find(v => v.kind === "x" && v.u === XV.xv.u);
+  assert.ok(xv, "X videolu xəbərin kartı");
+  assert.equal(xv.title, "Qol & qələbə: X videosu");
+  assert.equal(got[1], `https://${HOST}/?url=${encodeURIComponent(XV.imageUrl)}&w=360&we&output=webp&q=70`, "X videolu xəbərin posteri (bir dəqiqəlik, ikinci)");
+  assert.equal(typeof globalThis.document, "undefined", "textarea yalnız pick-in vaxtı üçündür");
   assert.equal(got[0], `https://${HOST}/?url=${encodeURIComponent("https://i.ytimg.com/vi/AbCdEf12345/oar2.jpg")}&w=360&we&output=webp&q=70`, "ən yeni (öz video, şaquli oar2) birinci");
   assert.ok(got.some(u => u.includes(encodeURIComponent(reel.i))), "X videosunun posteri");
   assert.ok(got.some(u => u.includes("hq720.jpg")), "üfüqi TV videosu hq720");
@@ -167,7 +195,7 @@ test("sekil-isit 7: the video strip's first posters are warmed too — exactly t
 test("sekil-isit 8: a permanent 4xx (source blocked by wsrv.nl, missing picture) is not asked again every minute; quota (429), 5xx and timeouts are retried next cycle", async () => {
   const mem = path.join(tmp(), "isit.json"), urls = I.targets(root, first, HOST), seen = [];
   const answer = { [urls[0]]: 400, [urls[1]]: 404, [urls[2]]: 429, [urls[3]]: 503 };
-  const run = (now = Date.now()) => I.main([root, path.join(root, "data/first.json"), mem], { IMG_HOST: HOST }, { now, fetchImpl: async u => { seen.push(u); return answer[u] ? new Response("x", { status: answer[u], headers: { "Content-Type": "text/plain" } }) : webp(); } });
+  const run = (now = Date.now()) => I.main([root, firstFile, mem], { IMG_HOST: HOST }, { now, fetchImpl: async u => { seen.push(u); return answer[u] ? new Response("x", { status: answer[u], headers: { "Content-Type": "text/plain" } }) : webp(); } });
   await run();
   seen.length = 0;
   await run();
