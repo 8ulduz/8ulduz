@@ -28,9 +28,9 @@ on:
   workflow_dispatch:
     inputs:
       emr:
-        description: 'yoxla — açarlar və kanal (heç nə yüklənmir); sinaq — 6 saniyəlik sınaq videosu gizli (private) yüklənir'
+        description: 'yoxla — açarlar və kanal (heç nə yüklənmir); sinaq — 6 saniyəlik sınaq videosu gizli (private) yüklənir; hesabat — son 100 videonun baxışı növ üzrə'
         type: choice
-        options: [yoxla, sinaq]
+        options: [yoxla, sinaq, hesabat]
         default: yoxla
   # PR yoxlaması: ffmpeg ilə əsl 9:16 video hazırlanır, yükləyici onu testdəki saxta YouTube-a göndərir. Açar və şəbəkə yoxdur.
   pull_request:
@@ -101,6 +101,13 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: node .github/scripts/youtube.cjs yoxla
+      - name: Baxış hesabatı (növ üzrə)
+        if: inputs.emr == 'hesabat'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: node .github/scripts/youtube.cjs hesabat 100
       - name: Sınaq videosu
         if: inputs.emr == 'sinaq'
         run: |
@@ -128,6 +135,9 @@ jobs:
           YOUTUBE_MAX_AGE_H: ${{ vars.YOUTUBE_MAX_AGE_H }}
           YOUTUBE_MAX_S: ${{ vars.YOUTUBE_MAX_S }}
           YOUTUBE_NOTIFY: ${{ vars.YOUTUBE_NOTIFY }}
+          # YouTube-a getməyən növlər (standart: maraqli,valyuta,bazar,icmal,dunya,x; «-» — hamısı gedir) və şərh (0 — yazılmır).
+          YOUTUBE_ATLA: ${{ vars.YOUTUBE_ATLA }}
+          YOUTUBE_SERH: ${{ vars.YOUTUBE_SERH }}
         run: node .github/scripts/youtube.cjs post youtube-in
       - name: Saxla
         if: always()
