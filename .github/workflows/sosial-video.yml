@@ -57,6 +57,7 @@ on:
       - .github/dil/**
       - .github/scripts/video_qrup.py
       - .github/scripts/video-ortuk.cjs
+      - .github/scripts/video-futbol.cjs
       - tests/fixtures/ortuk-aktyor/**
       - .github/scripts/sosial-video.cjs
       - .github/workflows/sosial-video.yml
@@ -125,6 +126,7 @@ jobs:
             .github/scripts/video_ses.py
             .github/scripts/video_qrup.py
             .github/scripts/video-ortuk.cjs
+            .github/scripts/video-futbol.cjs
             .github/scripts/video_dinle.py
             .github/scripts/dil-yoxla.cjs
             .github/scripts/dil_oxu.py

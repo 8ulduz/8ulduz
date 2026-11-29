@@ -46,6 +46,7 @@ const VX = require("./video-xeber.cjs");
 const MV = require("./video-menbe.cjs");
 const VD = require("./video-dunya.cjs");
 const VK = require("./video-kanal.cjs");
+const VF = require("./video-futbol.cjs");
 const VHS = require("./video-hesab.cjs");
 const VO = require("./video-ortuk.cjs");
 const VSK = require("./video-sekil.cjs");
@@ -99,6 +100,8 @@ function readState(file, now) {
   return { v: keep(s.v), skip: keep(s.skip), t: keep(s.t), facebook: keep(s.facebook), instagram: keep(s.instagram), klip: keep(s.klip), hava: keep(s.hava), m: keep(s.m), dv: keep(s.dv), dm: keep(s.dm), xv: keep(s.xv), xm: keep(s.xm), tv: keep(s.tv), iv: keep(s.iv), km: keep(s.km), q: keep(s.q), qy: keep(s.qy), hv: keep(s.hv),
     sx: Object.fromEntries(Object.entries(s.sx && typeof s.sx === "object" ? s.sx : {}).filter(([, o]) => o && sec - Number(o.t) < 21 * 86400)),
     qv: Object.fromEntries(Object.entries(s.qv && typeof s.qv === "object" ? s.qv : {}).filter(([, o]) => o && sec - Number(o.t) < KEEP_S)),
+    // fq: bütün qolları yığılmayan futbol nəticələri (videosuz qalan matçlar, gündəlik hesabat).
+    fq: Object.fromEntries(Object.entries(s.fq && typeof s.fq === "object" ? s.fq : {}).filter(([, o]) => o && sec - Number(o.t) < KEEP_S)),
     // pn: pəncərə jurnalı (açar — vaxt), geri: tezliyin sığortası (geriAktiv).
     pn: Object.fromEntries(Object.entries(s.pn && typeof s.pn === "object" ? s.pn : {}).filter(([k, o]) => o && sec - Number(k) < KEEP_S)), ...(s.geri ? { geri: s.geri } : {}),
     topics: (Array.isArray(s.topics) ? s.topics : []).filter(x => x && sec - (x.posted || 0) < S.TOPIC_H * 3600), _last: s._last || 0 };
@@ -952,14 +955,39 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
       // Mənbənin öz videosu (video-menbe.cjs): varsa videonun görüntüsü odur. Bank klipləri ehtiyatdır — fayl montajda oxunmasa onlarla.
       // Seçimdə yoxlanıbsa (got.mv: fayl və ya null) səhifələr bir də oxunmur.
       mv = got.mv !== undefined ? got.mv : await menbe(got.a, got.page, { env, fetch: f, log, dir }).catch(e => { log(`mənbə videosu: alınmadı — ${String(e?.message || e).slice(0, 160)}`); return null; });
-      const k = mv ? await kadrYoxla({ title: got.a.title, text: sc?.text || got.text, source: got.a.source, menbeVideo: mv }, { dir, env, fetch: f, log })
-        .catch(e => ({ kecdi: String(e?.message || e).slice(0, 160) })) : {};
+      // Futbol nəticəsi (sahib, 2026-11-29: «futbolda nəticə haqqında videolarda bütün qollar verilsin»): hadisənin bütün mənbələrindəki
+      // real kliplərdən matçın bütün qolları (video-futbol.cjs); yığılmasa video hazırlanmır, başlıq klipə uyğunlaşdırılmır.
+      const mac = mv && !only && env.FUTBOL_QOLLAR !== "0" ? VF.futbolNetice(got.a, sc?.text || got.text) : null;
+      let futbolRedd = null;
+      if (mac?.n > 0) {
+        const q = await VF.qollar({ a: got.a, mac, page: got.page, mv, dir, env, fetch: f, log, menbe, articles });
+        if (q.mv) mv = q.mv;
+        else { sil(mv); mv = null; futbolRedd = q; (state.fq ||= {})[got.a.id] = { t: Math.floor(now / 1000), title: S.clean(got.a.title).slice(0, 120), hesab: mac.yazi, n: q.n, var: q.var, klip: q.klip }; }
+      }
+      const yoxla = m => kadrYoxla({ title: got.a.title, text: sc?.text || got.text, source: got.a.source, menbeVideo: m, futbol: Boolean(m?.futbol) }, { dir, env, fetch: f, log })
+        .catch(e => ({ kecdi: String(e?.message || e).slice(0, 160) }));
+      let k = mv ? await yoxla(mv) : {};
+      // Klip başlığın dediyini göstərmir: eyni hadisənin başqa mənbəsinin klipi (hadisə qrupu — alts); tapılmasa video yoxdur.
+      if (k.uygunsuz && !only) {
+        log(`mənbə videosu: ${mv.kredit} — ${k.dayan}; eyni hadisənin başqa mənbələrinə baxılır`);
+        const diger = await menbe(got.a, got.page, { env, fetch: f, log, dir, hamisi: 4 }).catch(() => []);
+        for (const m of (Array.isArray(diger) ? diger : []).filter(m => m?.url !== mv.url)) {
+          const k2 = await yoxla(m);
+          if (k2.dayan) { log(`mənbə videosu: ${m.kredit} — ${k2.dayan}`); fs.rmSync(path.join(dir, m.file), { force: true }); continue; }
+          sil(mv); mv = m; k = k2;
+          log(`mənbə videosu: başlığa uyğun klip — ${m.kredit}`);
+          break;
+        }
+        for (const m of Array.isArray(diger) ? diger : []) if (m !== mv) fs.rmSync(path.join(dir, m.file), { force: true });
+      }
       if (k.kecdi) log(`mənbə videosu: kadrlar yoxlanmadı (${k.kecdi}) — video gedir`);
       if (k.dayan) { sil(mv); log(`mənbə videosu: götürülmür — ${k.dayan}`); mv = null; }
       // İdman oyunu (sahib, 2026-11-27: «Beşiktaşın oyunundan … videoda arxada stadion top və s göstərilir — bunun yerinə həmin oyundan
       // kadrlar göstərilməlidir»): oyunun öz kadrı (mənbə videosu, Telegram pəncərəsi də) yoxdursa bank klipi ilə video olmur. Belə
       // hadisənin əsl görüntüsü çox vaxt saytların Telegram kanalında və Instagram-ında olur — onu kanal videosu götürür (video-kanal.cjs).
-      if (realBu && !mv) {
+      if (futbolRedd) {
+        sc = { uygun: false, sebeb: futbolRedd.redd };
+      } else if (realBu && !mv) {
         sc = { uygun: false, sebeb: k.dayan ? `mənbə videosunun kadrı: ${k.dayan}` : REAL_YOX };
       } else if (!only && k.dayan) {
         sc = { uygun: false, sebeb: `mənbə videosunun kadrı: ${k.dayan}` };

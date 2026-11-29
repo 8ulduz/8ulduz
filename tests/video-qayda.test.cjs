@@ -163,6 +163,10 @@ test("mənbə videosu kadrı: the generic check for world videos and site news w
   assert.match((await M.kadrYoxla(x, opt({ cilpaq: true, sebeb: "Çimərlikdə çılpaq adam" }))).dayan, /çılpaqlıq .*\(Çimərlikdə çılpaq adam\)/);
   assert.match((await M.kadrYoxla(x, opt({ usaq: true }))).dayan, /azyaşlı/);
   assert.deepEqual(await M.kadrYoxla(x, opt({}, { env: {} })), { kecdi: "GEMINI_API_KEY yoxdur" });
+  // Klip başlığın dediyini göstərmir (sahib, 2026-11-29; «Qarabağ» qələbəsi — kadrda «Sumqayıt»ın qolu): rədd, seçim başqa klipə baxır.
+  assert.deepEqual(await M.kadrYoxla(x, opt({ uygunsuz: true, sebeb: "kadrda rəqibin qolu" })), { dayan: "klip başlığın dediyini göstərmir (kadrda rəqibin qolu)", uygunsuz: true });
+  assert.deepEqual(await M.kadrYoxla({ ...x, futbol: true }, opt({ uygunsuz: true })), { ok: true }, "futbol montajı bütün qollardır — rəqibinki də");
+  assert.ok(M.KADR_PROMPT.includes('"uygunsuz": true') && M.KADR_PROMPT.includes("Əmin olmayanda false"));
   assert.match((await M.kadrYoxla(x, opt({}, { deps: { kadrlar: () => { throw new Error("ffmpeg yoxdur"); } } }))).kecdi, /kadrlar alınmadı: ffmpeg yoxdur/);
   assert.deepEqual(await M.kadrYoxla(x, opt({}, { deps: { kadrlar: () => [] } })), { kecdi: "kadr yoxdur" });
   assert.deepEqual(await M.kadrYoxla(x, opt(null)), { kecdi: "Gemini cavab vermir" });

@@ -389,6 +389,20 @@ Xəbərdarlıq jurnalda `::warning::` kimi, xülasədə cədvəldə görünür. 
 - FB açarı olmasa da Telegram oxunur. Instagram hesabları üçün açar lazımdır.
 - Ölçü (2026-11-29): kanal səhifəsindəki 6 videodan 2-si birbaşa mp4 verdi (4,7 MB endirildi).
 
+## Klip başlığın dediyini göstərməlidir; futbolda bütün qollar (sahib, 2026-11-29)
+
+Sahib: «qarabağ 5 oyun sonra qələbə qazandı videosunda sumqayıtın qolu göstərilir. Məntiqsizdir axı». Sonra: «tapılmasa, başlıq klipin göstərdiyinə uyğunlaşdırılır … — bunu etmək olmaz! futbolda nəticə haqqında videolarda bütün qollar verilsin». Və: «OLMAZ — tapşırmışam axı yalnız real görüntülər olsun». Hal: iş 46283197337 — 4:2, klip Bizim.Media-nın tək faylı (11,6 s), kadrda «Sumqayıt»ın qolu.
+
+- **Başlıq heç vaxt klipə uyğunlaşdırılmır.**
+- **Ümumi qayda** (`video-menbe.cjs` kadr yoxlaması, `uygunsuz`). Gemini soruşulur: kadrlar başlığın dediyi hadisəni göstərirmi? Cavab «başqa hadisə, başqa oyun, başlığın əksi» olsa, xəbər seçimi (`xeberSec`) eyni hadisənin başqa mənbə səhifələrindəki kliplərə baxır (`menbeVideo({ hamisi })`; yalnız xəbərin özü və hadisə qrupu `alts`). Uyğunu yoxdursa, bu xəbərdən video hazırlanmır. Oxşar, arxiv, bank və başqa matçın görüntüsü heç vaxt əvəz kimi götürülmür.
+- **Futbol nəticəsi** (`video-futbol.cjs`; idman bölməsi, futbol sözləri, mətndə hesab — 4:2 → 6 qol). Hadisənin mənbə səhifələrindən ən çox 5 real klip yığılır. Hər klipi Gemini kiçildilmiş videonun özü kimi görür və iki şeyi deyir:
+  - bu matçdırmı (tablo, titr, formalar; eyni komandanın başqa matçı sayılmır);
+  - hansı qollar görünür (qoldan sonrakı hesab və klipdə saniyə).
+- **Qolların birləşdirilməsi.** Qollar hesabla birləşdirilir: hər qol bir dəfə, təkrar (replay) sayılmır. Tablo oxunmursa, bir klipdə düz n qol olarsa (icmal) klipin öz sırası götürülür.
+- **Montaj.** Bütün qollar varsa xronoloji montaj qurulur: hər qoldan 5 s əvvəl, 2 s sonra. 59 s-ə sığmırsa parçalar 3+1, sonra 2+0,5 s-ə qısalır; qol atılmır. Klip təkrarlanmır, şəkillə uzadılmır; montaj adi yad örtük təmizliyindən və qapılardan keçir.
+- **Bütün qollar yığılmasa video hazırlanmır.** Jurnalda «bütün qollar yığılmadı — 1/6 qol (çatmayan: …)» yazılır. Gündəlik hesabatda «Futbol nəticələri: bütün qollar yığılmadı» bölməsi var (`state.fq`).
+- 0:0 qol tələb etmir: adi qayda. Söndürmək: `FUTBOL_QOLLAR=0`.
+
 ## Tezlik: saatda 3–4 video (sahib, 2026-11-29)
 
 Sahib: «1 saatda 3-4 video getsin» → «saatda instaqram azı 3 çoxu 4 video. facebook 2».
@@ -1014,9 +1028,12 @@ Son qapıda saxlanan videonun namizədi ötürülənlərə yazılır (`sosial-vi
 | 46276682588 (15:08, önizləmə) | dünya videosu | «video: dil qapısı — keçdi, 62 söz»; son qapıda keçdi |
 | 46283197337 (16:17, əsl dövrə, qaynar hadisə; 4 şəbəkəyə getdi) | xəbər videosu, «Qarabağ»ın qələbəsi | «video: dil qapısı — şübhəli: «qarşılaşlaşıb» — lüğətdə yoxdur» → «video: dil düzəlişi 1 — keçdi» → «video: dil qapısı — keçdi (düzəlişlə), 59 söz»; son qapıda keçdi. Diktorsuz (azərbaycanca orijinal səs). İş 4 dəq 12 s |
 | 46286001570 (16:47, əsl dövrə; 4 şəbəkəyə getdi) | gündəlik hava videosu, Babək | «oxunuş qapısı: dinləmə: large-v3-turbo, 10 cümlə, 79 söz, itən 0; model 3.8 s, dinləmə 40.3 s (44.5 s səs)», «oxunuş qapısı: keçdi», «dil qapısı: keçdi — 122 söz»; model keşdən, montajdan sonra gözləmə 0 s |
+| 46288789629 (17:17, əsl dövrə; getmədi) | X videosu | dil və oxunuş qapıları keçdi; videonu «Yad örtük» qapısı saxladı → «video: saxlanan namizəd ötürülənlərə yazıldı (bir də seçilməyəcək)» (#462-nin addımı canlıda işlədi). Başlıqdakı «Melburnaqı» seçimdə tutulmamışdı — #472 ilə düzəldi |
+| 46291129893 (17:42, əsl dövrə, #468-dən sonra; 4 şəbəkəyə getdi) | kanal videosu, Telegram (baku_es), **diktorsuz** | «video: dil qapısı — keçdi, 41 söz», «oxunuş qapısı: tətbiq olunmur — oxunuş yoxdur (diktorsuz video)», «oxunuş qapısı: keçdi (tətbiq olunmur)», «dil qapısı: keçdi — 44 söz»; «facebook: video paylaşıldı — Paytaxtda yol qəzası səbəbindən hərəkətdə sıxlıq yaranıb», «instagram: video paylaşıldı — …» |
+| 46292972105 (18:02, əsl dövrə, #468-dən sonra; Instagram, TikTok, YouTube-a getdi, Facebook öz arasına görə ötürdü) | kanal videosu, Metbuat (Instagram), **oxunuşlu** (Babək; səs qrupu 3, qol «oxunus») | «video: dil qapısı — keçdi, 38 söz», «oxunuş qapısı: dinləmə: large-v3-turbo, 4 cümlə, 38 söz, itən 0; model 4.1 s, dinləmə 20.7 s (21.1 s səs)», «oxunuş qapısı: keçdi», «dil qapısı: keçdi — 80 söz»; «instagram: video paylaşıldı — Toy sahibi ofisiantlarla birlikdə rəqs edib». İş 5 dəq 58 s |
 
 - Canlıda görülən və düzəldilən: 15:47-nin videosunun başlığı kiçik hərflə başlayırdı («aktyor Şahin Nəsirov küçə həyatı yaşayır»). İndi bizim yazdığımız başlıq deterministik olaraq böyük hərflə başlayır (`boyukBasla`; «iPhone» kimi adlar olduğu kimi qalır).
-- Hələ canlıda görülməyən: dinləmənin videonu saxlaması və səsin başqa yazılışla yenidən hazırlanması (canlıda söz itməyib), dil qapısının son mərhələdə videonu saxlaması və «Saxlanan namizəd» addımının işə düşməsi, həftəlik hesabatın ilk buraxılışı (bazar ertəsi 07:23 Bakı).
+- Hələ canlıda görülməyən: dinləmənin videonu saxlaması və səsin başqa yazılışla yenidən hazırlanması (canlıda söz itməyib), dil qapısının son mərhələdə videonu saxlaması (seçimdə düzəliş üç dəfə görülüb), oxunuşlu videonun hesabatsız qalıb saxlanması (yalnız PR nümunəsində göstərilib), həftəlik hesabatın ilk buraxılışı (bazar ertəsi 07:23 Bakı).
 
 ### Sürət
 
