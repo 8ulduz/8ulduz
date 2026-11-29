@@ -1464,6 +1464,28 @@ Kredit belə yazılır: öz çəkilişdə «Görüntü: 8ulduz.az», icazəli g�
 
 Rədd edilən fayl təkrar yoxlanmır. Faylı dəyişsəniz (yeni yükləmə), yenidən yoxlanır.
 
+## Gemini kvotası (koordinator, 2026-11-29; sahib: «pullu heç nə olmasın»)
+
+**Nə oldu.** 29 noyabrda pulsuz günlük limit 18:17 UTC-də bitdi: `gemini-3.5-flash-lite` 500 sorğu, üç `flash` modeli hərəsi 20. Yalnız `gemini-3.1-flash-lite` qaldı və o da bir neçə dəfə 120 s vaxt aşımı verdi. Jurnalda cəmi ~226 sorğu görünürdü (canlı video 149, önizləmələr 26, X yazıçısı 51); qalan ~350-ni kimin etdiyi bilinmirdi — yad örtük modulu və kadr yoxlamaları jurnalı susdurur, PR-lar isə hər push-da real Gemini çağırırdı. Mətn, kadr yoxlaması və yad örtük qapısı hamısı Gemini-dir: limit bitəndə heç bir mənbədən video çıxmır. Saatda ≥ 3 hədəfinin tavanı material yox, bu limitdir.
+
+**Dəftər** (`.github/scripts/gemini-say.cjs`; bütün Node çağırışları `video-ssenari.cjs` `gemini`-dən keçir):
+- hər uğurlu sorğu modeli və **məqsədi** ilə sayılır. Məqsəd çağıranın faylı və funksiyasıdır (`MEQSED` xəritəsi: mətn — xəbər/kanal/dünya/X/hesab, dil düzəlişi, kadr yoxlaması, yad örtük — tapma/montajdan əvvəl/son qapı, futbol, arxiv); xəritədə olmayan çağırış «fayl:funksiya» kimi yazılır, gizli qalmır;
+- dəftər `.sosial-video/gemini.json`-dadır (`GEMINI_SAY_FAYL`): canlı iş onu keşə yazır, önizləmə yazmır. Kvota günü üzrə — bu gün və son 7 gün;
+- hər addımın sonunda jurnala və iş xülasəsinə bir sətir: `gemini: bu addımda N sorğu (…); kvota günü … cəmi M — …`;
+- gündəlik hesabat (`qaynar-hesabat.yml`) cədvəl verir: kvota günü, sorğu sayı, nə üçün, limiti bitən model;
+- günlük limiti bitən model (429 `PerDay`) bir saat soruşulmur — əvvəl hər çağırış 4–5 boş sorğu göndərib gözləyirdi; bir saatdan sonra bir də sınanır;
+- limitin özü (`quotaValue`) dəftərdə qalır.
+
+**Kvota günü** Sakit okean vaxtı ilədir (`America/Los_Angeles`): qışda 08:00 UTC = Bakı 12:00, yayda 07:00 UTC. Yəni Bakı səhərinin (08:00–12:00) videoları dünənki payın qalığı ilə çıxır.
+
+**Pay sırası:**
+1. canlı video xətti;
+2. X yazıçısı (`x-yazici.yml`, 20 dəqiqədən bir; ölçü 29.11: 49 işdə 51 sorğu);
+3. PR yoxlamaları canlı açarı **almır**: `sosial-video.yml`-də hər `GEMINI_API_KEY` sətri `pull_request`-də boşdur. Nümunələr qeydə alınmış cavabla testlərdə yoxlanır; real Gemini yalnız əl ilə — `workflow_dispatch`, `numune` işarəli;
+4. qeyri-vacib iş (`GEMINI_QEYRI_VACIB=1`) kvotanın 80%-i dolanda Gemini-ni çağırmır. Tutum: «lite» modellərin limitlərinin cəmi.
+
+**Görünməyən:** X yazıçısı (Python) və başqa iş fayllarının sorğuları bu dəftərə düşmür — öz jurnallarında «Model: …» sətri var; önizləmə öz xülasəsinə yazır, dəftəri dəyişmir.
+
 ## Sahibin əlavə etməli olduğu icazələr
 
 Açar `FB_PAGE_TOKEN` artıq var (social.yml ilə eyni sirr). Açar yoxdursa iş heç nə hazırlamadan ötürülür.
