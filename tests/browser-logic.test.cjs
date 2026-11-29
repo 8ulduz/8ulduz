@@ -2533,6 +2533,49 @@ test('audit 2026-11-29: a team address that is a prototype key (constructor, toS
   }
 });
 
+// Audit 2026-11-29 (sahib 2026-11-26: «oyunlar və canlı skorlar olsun … bütün turnirlərdə»): gedən oyun komanda icmalından itirdi (nə
+// «Növbəti oyunlar», nə «Son oyunlar»), kart canlı hesabı göstərmirdi; futbol blokunun artıq gətirdiyi liqa faylı komanda səhifəsində
+// yenidən yüklənirdi; «Səhifə özü yenidən cəhd edəcək» yazılır, təkrar cəhd isə yox idi.
+test('audit 2026-11-29: a match in progress stays on the team overview with its live score; the league file the football block already has is not downloaded again; a failed file is retried', async () => {
+  const live = { ...PREMYER, games: [...PREMYER.games, { home: 'qarabag', away: 'sabah', date: new Date(Date.now() - 30 * 60e3).toISOString(), played: false, round: '5', live: { s: 'live', hs: 3, as: 1 } }] };
+  let ctx = teamPage({ 'data/futbol/index.json': TEAM_INDEX, 'data/futbol/premyer-liqa.json': live });
+  let html = await teamHtml(ctx, { liga: 'premyer-liqa', team: 'qarabag' });
+  const next = html.slice(html.indexOf('Növbəti oyunlar'), html.indexOf('Son oyunlar'));
+  assert.ok(next.includes('Oyun gedir'), 'gedən oyun «Növbəti oyunlar»dadır');
+  assert.ok(next.indexOf('Oyun gedir') < next.indexOf('2099') || !next.includes('2099'), 'ən əvvəl');
+  const card = next.slice(next.lastIndexOf('<a class="tm-game"', next.indexOf('Oyun gedir')), next.indexOf('Oyun gedir'));
+  assert.ok(card.includes('<b>3</b>') && card.includes('<b>1</b>'), 'kartda canlı hesab: ' + card.slice(-200));
+  assert.ok(!html.slice(html.indexOf('Son oyunlar')).includes('Oyun gedir'), '«Son oyunlar»a düşmür');
+  // qarşıdakı oyunun kartında hesab yoxdur, oynanmış oyunda var (əvvəlki kimi)
+  const base = teamPage({ 'data/futbol/index.json': TEAM_INDEX, 'data/futbol/premyer-liqa.json': PREMYER });
+  const plain = await teamHtml(base, { liga: 'premyer-liqa', team: 'qarabag' });
+  const up = plain.slice(plain.indexOf('Növbəti oyunlar'), plain.indexOf('Son oyunlar'));
+  assert.ok(up.includes('tm-game') && !up.includes('<b>') && !up.includes('Oyun gedir'), 'qarşıdakı oyun: hesabsız');
+  assert.ok(plain.slice(plain.indexOf('Son oyunlar')).includes('<b>2</b>'), 'oynanmış oyunun hesabı');
+
+  // futbol bloku (oyunlar.js) liqa faylını artıq gətiribsə komanda səhifəsi onu yenidən istəmir
+  ctx = teamPage({ 'data/futbol/index.json': TEAM_INDEX });
+  ctx.shared = PREMYER;
+  vm.runInContext('S.oyun = { peek: p => p === "data/futbol/premyer-liqa.json" ? { at: Date.now(), doc: shared, failed: false } : null, use: d => d };', ctx);
+  html = await teamHtml(ctx, { liga: 'premyer-liqa', team: 'qarabag' });
+  assert.ok(html.includes('Qarabağ') && html.includes('tm-game'), 'səhifə paylaşılan fayldan çəkilir');
+  assert.ok(!Array.from(ctx.asked).includes('data/futbol/premyer-liqa.json'), 'liqa faylı ikinci dəfə yüklənmir: ' + Array.from(ctx.asked).join(', '));
+
+  // alınmayan fayl: FAIL_WAIT-dən sonra səhifə özü yenidən çəkilir (yazıdakı vəd)
+  const km = fs.readFileSync(path.join(root, 'assets/komanda.js'), 'utf8');
+  assert.ok(km.includes('mine.failed = true; mine.at = Date.now() - FILE_TTL + FAIL_WAIT; setTimeout(dp.requestRender, FAIL_WAIT + 99)?.unref?.();'), 'təkrar cəhd qurulur');
+  const timers = [];
+  ctx = teamPage({});
+  ctx.timers = timers;
+  vm.runInContext('globalThis.setTimeout = (fn, ms) => { timers.push([fn, ms]); return 0; };', ctx);
+  html = await teamHtml(ctx, { liga: 'premyer-liqa', team: 'qarabag' });
+  assert.ok(html.includes('Səhifə özü yenidən cəhd edəcək'));
+  const retry = timers.find(t => t[1] === 30099);
+  assert.ok(retry, 'təkrar cəhd 30 s sonra');
+  const before = ctx.renders; retry[0]();
+  assert.equal(ctx.renders, before + 1, 'səhifə yenidən çəkilir');
+});
+
 test('speed red line: the home page loads no team page code or data', () => {
   const src = fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8');
   assert.ok(!src.includes('data/futbol'), 'məlumat yalnız komanda.js-dən istənir');
@@ -2568,7 +2611,11 @@ test('team page helpers: form, next games, standing line and zones', () => {
   ctx.dayGames = [{ home: 'a', away: 'b', date: '2026-12-05T12:00:00+00:00', day: true }, { home: 'a', away: 'c', date: '2026-12-05T12:00:00+00:00' }];
   const nextAt = iso => Array.from(run(`splitGames(dayGames, Date.parse("${iso}")).next`)).map(g => g.away);
   assert.deepEqual(nextAt('2026-12-05T11:59:00Z'), ['b', 'c']);
-  assert.deepEqual(nextAt('2026-12-05T12:01:00Z'), ['b'], 'saatı məlum oyun başlayıb, saatsız oyun hələ qarşıdadır');
+  // Audit 2026-11-29: başlamış, nəticəsi hələ gəlməmiş oyun nə «növbəti», nə «oynanılıb» idi — gedən oyun komanda icmalından itirdi.
+  // İndi saatı məlum oyun başlanğıcdan 3 saat «növbəti»də qalır (kartda «Oyun gedir» və canlı hesab), sonra çıxır.
+  assert.deepEqual(nextAt('2026-12-05T12:01:00Z'), ['b', 'c'], 'saatı məlum oyun başlayıb: gedir, siyahıda qalır');
+  assert.deepEqual(nextAt('2026-12-05T14:59:00Z'), ['b', 'c'], 'əlavə vaxt və penaltilər də daxil');
+  assert.deepEqual(nextAt('2026-12-05T15:01:00Z'), ['b'], '3 saatdan sonra çıxır; saatsız oyun hələ qarşıdadır');
   assert.deepEqual(nextAt('2026-12-06T12:01:00Z'), [], 'ertəsi gün o da keçmiş sayılır');
   ctx.rows = TURKIYE.groups[0].rows;
   assert.deepEqual(JSON.parse(run('JSON.stringify(zonesOf(rows))')), [{ note: 'Çempionlar Liqası', color: '#81D6AC' }, { note: 'Aşağı liqaya düşmə', color: 'red;background:url(x)' }]);

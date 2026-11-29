@@ -160,3 +160,24 @@ test("oyunlar: futbol blokunda fayl gələndə yalnız blok yerində dəyişir �
     assert.equal(league("../x"), null);
   } finally { globalThis.fetch = real.fetch; if (real.document === undefined) delete globalThis.document; else globalThis.document = real.document; }
 });
+
+// Audit 2026-11-29: futbol bloku (oyunlar.js FILES) və komanda səhifəsi (komanda.js S.tmFiles) eyni 40–86 KB-lıq liqa faylını ayrı-ayrı
+// saxlayır, cədvəldən liqa və ya komanda səhifəsinə (və əksinə) keçəndə yenidən yükləyirdi.
+test("oyunlar audit 2026-11-29: the league file is shared both ways — what the team page loaded serves the football block, what the block loaded serves the team page", async () => {
+  const m = await import(pathToFileURL(path.join(root, "assets/oyunlar.js")).href + "?paylas=1");
+  const doc = { id: "sinaq-liqa", name: "Sınaq", games: [{ home: "a", away: "b", date: "2020-01-01T10:00:00Z", played: true, hs: 1, as: 0 }], groups: [] };
+  assert.equal(m.peek("data/futbol/sinaq-liqa.json"), null, "hələ heç kim gətirməyib");
+  const was = globalThis.fetch; let asked = 0;
+  globalThis.fetch = async () => { asked++; throw Error("şəbəkə yoxdur"); };
+  try {
+    assert.equal(m.use(doc), doc, "isti olmayan fayl olduğu kimi qayıdır");
+    const got = m.peek("data/futbol/sinaq-liqa.json");
+    assert.ok(got && got.doc === doc && got.failed === false && Date.now() - got.at < 1000, "komanda səhifəsi üçün: { at, doc, failed }");
+    assert.ok(m.league("sinaq-liqa"), "futbol bloku faylı hazır tapır");
+    assert.equal(asked, 0, "şəbəkəyə sorğu getmir");
+  } finally { globalThis.fetch = was; }
+  for (const p of ["data/futbol/yoxdur.json", "data/futbol/../x.json", "sinaq-liqa", "data/futbol/SINAQ.json", ""]) assert.equal(m.peek(p), null, p);
+  const src = read("assets/oyunlar.js");
+  assert.ok(src.includes('`[data-oy="${watch.id}"],.tm-games`'), "komanda səhifəsində (data-oy yoxdur) canlı sayğac dayanmır");
+  assert.ok(read("assets/komanda.js").includes("let f = files.get(path) || S.oyun?.peek?.(path);"), "komanda.js paylaşılan faylı soruşur");
+});
