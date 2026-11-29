@@ -28,9 +28,11 @@ class Qrup(unittest.TestCase):
         self.assertTrue(y["orijinal_ses"] and y["yalniz_basliq"])
 
     def test_whisper_az_tr_mixup_on_a_local_site_counts_as_azerbaijani_but_confident_turkish_is_foreign(self):
-        self.assertEqual(Q.qrup(x(tur="kanal"), danisiq("tr", p=0.6), env={})["grup"], 1)
+        az_tr = {**danisiq("tr", p=0.6), "az_p": 0.3, "tr_p": 0.6}   # Whisper ehtimalı az ilə tr arasında bölür
+        self.assertEqual(Q.qrup(x(tur="kanal"), az_tr, env={})["grup"], 1)
+        self.assertEqual(Q.qrup(x(tur="kanal"), danisiq("tr", p=0.6), env={})["grup"], 3, "az/tr ehtimalı yoxdursa 0,6 — danışıq sayılmır")
         self.assertEqual(Q.qrup(x(tur="kanal"), danisiq("tr", p=0.95), env={})["grup"], 2)
-        self.assertEqual(Q.qrup(x(tur="dunya"), danisiq("tr", p=0.6), env={})["grup"], 2, "dünya saytının türkcə videosu xaricidir")
+        self.assertEqual(Q.qrup(x(tur="dunya"), az_tr, env={})["grup"], 2, "dünya saytının türkcə videosu xaricidir")
 
     def test_foreign_speech_and_no_speech_alternate_between_two_arms_by_story_id(self):
         arms2 = {Q.qrup(x(f"id{i}"), danisiq("ru"), env={})["qol"] for i in range(20)}
@@ -50,6 +52,11 @@ class Qrup(unittest.TestCase):
         y = Q.tetbiq(x(), Q.qrup(x(tur="hava"), None, env={}))
         self.assertNotIn("ses", y)
         self.assertNotIn("orijinal_ses", y)
+
+    def test_music_with_a_hallucinated_low_confidence_language_is_no_speech(self):
+        # 2026-11-29, 10 rus nümunəsi: musiqili rəqs videosu — Whisper «pt 0.52», 3 s, 6 söz uydurma mətn.
+        self.assertEqual(Q.qrup(x(), {"audio": True, "db": -18.0, "dil": "pt", "dil_p": 0.52, "nitq_s": 3.0, "soz": 6}, env={})["grup"], 3)
+        self.assertEqual(Q.qrup(x(), danisiq("ru", p=0.96), env={})["grup"], 2)
 
     def test_switches(self):
         self.assertEqual(Q.qrup(x(), danisiq("az"), env={"VIDEO_SES_QRUP": "0"})["qol"], "oxunus")

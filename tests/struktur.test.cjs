@@ -89,8 +89,10 @@ test("struktur 6: every Node script that sends or publishes stories applies the 
   // sosial-video.cjs və video-xeber.cjs-də keçir (video-menbe.cjs kimi).
   // qaynar-hesabat.cjs: qaynar hadisə videomuzun vaxtını rəqiblərin Instagram Reels vaxtı ilə müqayisə edir — yalnız oxuyur (Business
   // Discovery), işin xülasəsinə cədvəl yazır, heç nə paylaşmır və lentə yazmır.
+  // sinaq-hesabat.cjs: oxunuş sınağının hesabatı — öz videolarımızın Instagram/Facebook statistikasını yalnız oxuyur, işin xülasəsinə
+  // cədvəl yazır, heç nə paylaşmır və lentə yazmır.
   // sekil-isit.cjs: img Worker-dən yalnız şəkil soruşur (R2-ni isidir), heç nə yazmır və paylaşmır; ünvanlar prerender.cjs-in homeView-undandır.
-  const known = new Set([...writers, "indexnow.cjs", "milli.cjs", "serve.cjs", "speed.cjs", "tixac.cjs", "meta-yoxla.cjs", "tiktok-demo.cjs", "video-arxiv.cjs", "ses-lugat.cjs", "veb-video.cjs", "video-dil.cjs", "video-menbe.cjs", "video-qayda.cjs", "video-sekil.cjs", "sekil-isit.cjs", "qaynar-hesabat.cjs"]);
+  const known = new Set([...writers, "indexnow.cjs", "milli.cjs", "serve.cjs", "speed.cjs", "tixac.cjs", "meta-yoxla.cjs", "tiktok-demo.cjs", "video-arxiv.cjs", "ses-lugat.cjs", "veb-video.cjs", "video-dil.cjs", "video-menbe.cjs", "video-qayda.cjs", "video-sekil.cjs", "sekil-isit.cjs", "qaynar-hesabat.cjs", "sinaq-hesabat.cjs"]);
   const all = fs.readdirSync(path.join(root, ".github/scripts")).filter(f => f.endsWith(".cjs"));
   assert.deepEqual(all.filter(f => !known.has(f)), [], "yeni Node skripti: xəbər yazırsa policyViolation işlətsin və bu siyahıya əlavə olunsun");
 });
