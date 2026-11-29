@@ -37,6 +37,7 @@ HANDOFF_SETTLE="${HANDOFF_SETTLE:-75}"   # növbə dəyişəndə: yeni işin dö
 PENDING_WAIT="${PENDING_WAIT:-300}"      # başladılmış iş bu qədər gözlənilir, sonra yenisi başladılır
 YIELD_EVERY="${YIELD_EVERY:-180}"        # paralel qalmış iş bu qədərdən bir yoxlanır (arxa planda)
 YIELD_AFTER="${YIELD_AFTER:-240}"        # yeni işin dövrəsi bu qədər gedirsə köhnə iş yerini verir
+WATCHDOG_EVERY="${WATCHDOG_EVERY:-300}"  # nəzarətçi zəncirinin (watchdog.yml) sağ olduğu bu qədərdən bir yoxlanır (arxa planda)
 FEED_STEP="${FEED_STEP:-Hər 60 saniyədən bir yenilə}"   # update.yml-da bu skripti işlədən addımın adı
 BRANCH="${BRANCH:-main}"
 LIVE_BRANCH="${LIVE_BRANCH:-live}"
@@ -78,11 +79,13 @@ VIDEO_PID=""
 ARXIV_PID=""
 ISIT_PID=""
 YIELD_PID=""
+NEZARET_PID=""
 RUNS=""                  # update_runs-ın son çıxışı (newer_runs oxuyur)
 
 cleanup() {
   [ -n "$WATCH_PID" ] && kill "$WATCH_PID" 2>/dev/null
   [ -n "$YIELD_PID" ] && kill "$YIELD_PID" 2>/dev/null
+  [ -n "$NEZARET_PID" ] && kill "$NEZARET_PID" 2>/dev/null
   [ -n "$SLOW_PID" ] && kill "$SLOW_PID" 2>/dev/null
   [ -n "$LINKS_PID" ] && kill "$LINKS_PID" 2>/dev/null
   [ -n "$SOCIAL_PID" ] && kill "$SOCIAL_PID" 2>/dev/null
@@ -187,6 +190,20 @@ yield_watch() {
       touch "$STATE/yerini-ver"
       return 0
     fi
+  done
+}
+
+# Nəzarətçi zənciri (watchdog.yml). GitHub bu reponun cədvəlini gündə ~3 dəfə işə salır (5 dəqiqədən bir əvəzinə), «workflow_run»
+# isə botun başlatdığı işlər üçün yaranmır: 2026-11-22 – 11-29 arası nəzarətçi 43 dəfə işləyib, orta ara 229, ən uzunu 610 dəqiqə.
+# Ona görə nəzarətçi hər yoxlamadan sonra növbətisini özü başladır, bu iş isə onun sağ olduğunu yoxlayır: növbədə və ya işləyən
+# nəzarətçi yoxdursa (zəncir qırılıb) yenisini başladır. Xəbər işi dayansa onu nəzarətçi başladır — ikisi bir-birini yoxlayır.
+# Arxa plandadır: xəbər dövrəsi sorğunu gözləmir. Siyahı alınmasa heç nə başladılmır (növbəti yoxlamada); süzgəc serverdə deyil.
+watchdog_watch() {
+  local n
+  while sleep "$WATCHDOG_EVERY"; do
+    n="$(gh_t run list --workflow watchdog.yml --limit 10 --json status --jq '[.[] | select(.status != "completed")] | length' 2>/dev/null)" || continue
+    [ "$n" = 0 ] || continue
+    if gh_t workflow run watchdog.yml --ref "$BRANCH" >/dev/null 2>&1; then echo "Nəzarətçi zənciri dayanmışdı — yenidən başladıldı."; fi
   done
 }
 
@@ -665,6 +682,8 @@ self_watch $$ "$SLOW_PID" "$LINKS_PID" "$SOCIAL_PID" &
 WATCH_PID=$!
 yield_watch &
 YIELD_PID=$!
+watchdog_watch &
+NEZARET_PID=$!
 
 START=$SECONDS
 last_main=$SECONDS
