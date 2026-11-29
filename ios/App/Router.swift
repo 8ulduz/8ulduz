@@ -29,12 +29,13 @@ final class Router {
     var searchFocusRequest = 0
 
     /// Vidcet və bildirişdən gələn xəbər: model lenti yükləyəndən sonra açılır.
-    var pendingArticle: (id: String, url: String)?
+    /// `afterRound`: xəbər lentdə tapılmayanda qeyd olunan yoxlama nömrəsi; ondan sonrakı yoxlamada da yoxdursa mənbə açılır.
+    var pendingArticle: (id: String, url: String, afterRound: Int?)?
 
     private init() {}
 
     func openArticle(id: String, url: String) {
-        pendingArticle = (id, url)
+        pendingArticle = (id, url, nil)
     }
 
     func show(_ route: Route, in tab: AppTab) {

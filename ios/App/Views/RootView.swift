@@ -35,6 +35,7 @@ struct RootView: View {
         .onChange(of: router.pendingArticle?.id) { _, _ in openPending() }
         .onChange(of: model.articles.isEmpty) { _, _ in openPending() }
         .onChange(of: model.isFirstLoadDone) { _, _ in openPending() }
+        .onChange(of: model.syncRound) { _, _ in openPending() }
     }
 
     /// Vidcet və bildiriş: xəbər lentdədirsə önizləmə, artıq yoxdursa icazəli mənbə keçidi açılır.
@@ -48,6 +49,13 @@ struct RootView: View {
                 router.show(.article(article), in: .home)
             }
         } else if model.isFirstLoadDone {
+            // Xəbər keşdəki lentdə yoxdur (arxa planda gəlib): mənbəyə keçməzdən əvvəl növbəti şəbəkə yoxlaması gözlənilir.
+            // Əvvəl dərhal mənbə saytı açılırdı — tətbiqin önizləməsi əvəzinə yavaş xarici səhifə.
+            guard let round = pending.afterRound else {
+                router.pendingArticle?.afterRound = model.syncRound
+                return
+            }
+            guard model.syncRound > round else { return }
             router.pendingArticle = nil
             if model.allowsExternalLink(pending.url) {
                 Browser.open(pending.url, reader: model.opensInReaderMode)
