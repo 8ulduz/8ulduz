@@ -4538,6 +4538,20 @@ def _live_due(old, now_dt):
     return False
 
 
+def merge_live_fallback(rows, fresh, today):
+    """Ehtiyat mənbənin (OpenLigaDB: yalnız Bundesliqa və ÇL, yalnız bu gün) sətirləri əvvəlki sətirlərin üstünə. Kod auditi
+    2026-11-29: əvvəl ehtiyat cavab bütün siyahını əvəz edirdi — football-data.org bir dəfə cavab verməyəndə (429, vaxt aşımı)
+    qalan 11 turnirin və başqa günlərin oyunları data/canli.json-dan silinirdi və növbəti uğurlu sorğuya qədər (15 dəqiqəyədək)
+    qayıtmırdı. İndi yalnız ehtiyat mənbənin bu gün sətir verdiyi turnirin bugünkü sətirləri əvəzlənir, qalanı yerində qalır."""
+    def day(row):
+        try:
+            return datetime.datetime.fromisoformat(str(row.get("t") or "")).astimezone(BAKU).date().isoformat()
+        except ValueError:
+            return ""
+    covered = {r.get("c") for r in fresh}
+    return [r for r in rows if not (r.get("c") in covered and day(r) == today)] + list(fresh)
+
+
 def update_live_scores():
     """Üç pulsuz mənbə, bir fayl (data/canli.json). football-data.org — 13 turnir (FOOTBALL_DATA_KEY); o alınmayanda
     Bundesliqa və ÇL OpenLigaDB-dən (açarsız); Türkiyə, Rusiya, Azərbaycan API-Football-dan dəqiqə ilə (API_FOOTBALL_KEY,
@@ -4565,7 +4579,7 @@ def update_live_scores():
         except Exception as e:  # açar ünvana və loga düşmür: yalnız xətanın növü
             print("  ! canlı hesab:", getattr(e, "code", "") or type(e).__name__)
             try:
-                main_rows, touched = openliga_live(today.isoformat(), now_dt), True
+                main_rows, touched = merge_live_fallback(main_rows, openliga_live(today.isoformat(), now_dt), today.isoformat()), True
             except Exception as e2:
                 print("  ! canlı hesab (OpenLigaDB):", type(e2).__name__)
     af = old.get("af") if (old.get("af") or {}).get("day") == today.isoformat() else {"day": today.isoformat(), "used": 0}

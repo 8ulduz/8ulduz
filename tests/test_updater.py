@@ -2732,6 +2732,33 @@ class LiveScoresTest(unittest.TestCase):
         self.assertEqual((rows[0]["hs"], rows[0]["as"]), (1, 0))
         self.assertNotIn("hs", rows[1], "başlamayan oyunun hesabı yoxdur")
 
+    def test_a_failed_main_source_keeps_the_other_competitions_and_days(self):
+        """Kod auditi 2026-11-29: football-data.org bir dəfə cavab verməyəndə ehtiyat (OpenLigaDB: Bundesliqa və ÇL, bu gün) bütün
+        siyahını əvəz edirdi — Premyer Liqa, La Liqa və dünənki/sabahkı oyunlar canli.json-dan silinirdi."""
+        day = datetime.datetime.now(datetime.timezone.utc).astimezone(updater.BAKU).date()
+        at = lambda d, h: datetime.datetime(d.year, d.month, d.day, h, 0, tzinfo=updater.BAKU).astimezone(datetime.timezone.utc).isoformat(timespec="seconds")
+        yesterday, tomorrow = day - datetime.timedelta(days=1), day + datetime.timedelta(days=1)
+        old = [{"c": "PL", "t": at(day, 19), "s": "live", "h": "Arsenal", "a": "Chelsea", "hs": 1, "as": 0},
+               {"c": "BL1", "t": at(day, 18), "s": "ns", "h": "Bayern", "a": "Dortmund"},
+               {"c": "BL1", "t": at(yesterday, 18), "s": "ft", "h": "Leipzig", "a": "Köln", "hs": 2, "as": 1},
+               {"c": "CL", "t": at(tomorrow, 23), "s": "ns", "h": "Real Madrid", "a": "Inter"},
+               {"c": "PD", "t": at(tomorrow, 21), "s": "ns", "h": "Barça", "a": "Sevilla"}]
+        fresh = [{"c": "BL1", "t": at(day, 18), "s": "live", "h": "Bayern", "a": "Dortmund", "hs": 1, "as": 1}]
+        with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {"FOOTBALL_DATA_KEY": "k", "API_FOOTBALL_KEY": ""}), \
+             patch.object(updater, "LIVE_FILE", pathlib.Path(d) / "canli.json"), patch.object(updater, "OUT_DIR", pathlib.Path(d)), \
+             patch.object(updater, "fetch", side_effect=urllib.error.HTTPError("u", 429, "çox sorğu", None, None)), \
+             patch.object(updater, "openliga_live", return_value=fresh), patch.object(updater, "_live_due", return_value=True), \
+             contextlib.redirect_stdout(io.StringIO()):
+            updater.LIVE_FILE.write_text(json.dumps({"day": day.isoformat(), "checkedAt": at(day, 1), "matches": old}), encoding="utf-8")
+            updater.update_live_scores()
+            rows = json.loads(updater.LIVE_FILE.read_text(encoding="utf-8"))["matches"]
+        key = lambda r: (r["c"], r["h"], r["s"])
+        self.assertEqual(sorted(map(key, rows)), sorted([("PL", "Arsenal", "live"), ("BL1", "Bayern", "live"), ("BL1", "Leipzig", "ft"),
+                                                         ("CL", "Real Madrid", "ns"), ("PD", "Barça", "ns")]))
+        self.assertEqual(next(r for r in rows if r["h"] == "Bayern")["hs"], 1, "ehtiyat mənbənin verdiyi oyun yenilənir")
+        self.assertEqual(updater.merge_live_fallback(old, [], day.isoformat()), old, "ehtiyat boşdursa heç nə silinmir")
+        self.assertEqual(updater.merge_live_fallback([], fresh, day.isoformat()), fresh, "günün ilk sorğusu: yalnız ehtiyat sətirlər")
+
     def test_no_key_no_request_no_file(self):
         with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {"FOOTBALL_DATA_KEY": "", "API_FOOTBALL_KEY": ""}), \
              patch.object(updater, "LIVE_FILE", pathlib.Path(d) / "canli.json"), patch.object(updater, "fetch") as f:
