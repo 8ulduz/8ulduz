@@ -1587,7 +1587,10 @@ def club_item(comp, lg, g, now):
     lead = f"{stage} «{B}» {day} {_res(O, gm, go, where)}."
     prev = sorted((x for x in lg["games"] if x["t"] is not None and x["t"] < g["t"] and _played(x, now)
                    and b in (x["home"], x["away"])), key=lambda x: (x["t"], x["i"]))
-    if gm > go:
+    # Natamam faylda (lg["partial"]: rəsmi cədvəlin saydığı oyunların hamısı faylda yoxdur) seriya yazılmır (kod auditi 2026-11-29):
+    # əvvəlki qələbə faylda olmaya bilər — «turnirdəki ilk qələbəsidir» və «ardıcıl N-ci qələbəsidir» yalan çıxırdı. Cədvəl faktları
+    # belə faylda onsuz da yazılmır.
+    if gm > go and not lg.get("partial"):
         wins = [_side(x, b)[1] > _side(x, b)[2] for x in prev]
         if prev and not any(wins):
             lead += f" Bu, {gen(B)} {scope[0]} ilk qələbəsidir."
