@@ -292,10 +292,12 @@ const subText = () => dil().video.abune_ipucu;
 // Mətn iki parçadır: «…8» sağ kənarı (\an6) kompasdan solda, qalanı sol kənarı (\an4) kompasdan sağda — boşluq piksel ilə dəqiqdir,
 // hərf eninin təxmini yalnız sətrin ortalanmasına təsir edir (PR #453 ilk kadrında bir sətir + \h ilə halqa «8»-ə dəyirdi).
 // Kompas gülü (sahib, 2026-11-29: «kompas işarəsində 4 əsas 4 əlavə 8 istiqamət olmalıdır»; nişan mətnin ~1,6–2 qatı, dolu rəngli):
-// 4 əsas uzun şüa (ağ, şimal narıncı) və 4 ara qısa şüa (boz-mavi). Hər şüa iki üçbucaqdır (açıq və kölgəli yarı), ortada tünd nöqtə.
+// 4 əsas uzun şüa (ağ, şimal narıncı) və 4 ara qısa şüa (açıq, ağdan bir ton sönük). Hər şüa iki üçbucaqdır (açıq və kölgəli yarı), ortada tünd nöqtə.
 // Diametr 120 px — vəd sətrinin (72) ~1,7 qatı; vəd sətri də bir pillə böyükdür (60 → 72).
-const KOMPAS = { uzun: 60, qisa: 36, enUzun: 13, enQisa: 9, kenar: 22, olcu: 72,
-  reng: { esas: ["FFFFFF", "B9C3D0"], simal: [COLOR.orange, "B86F00"], ara: ["AEB9C8", "6F7C8F"] } };
+// Koordinator (2026-11-29, ilk kadr): ara şüalar qısa və boz-mavi idi, tünd fonda seçilmirdi — kompas 4 guşəli ulduz kimi oxunurdu.
+// İndi ara şüa əsasın 63%-i (38 px), açıq rəngdə (ağdan bir ton sönük), arxada nazik halqa (r 40) — səkkizi də telefon miqyasında görünür.
+const KOMPAS = { uzun: 60, qisa: 38, enUzun: 13, enQisa: 10, kenar: 22, olcu: 72, halqa: 40,
+  reng: { esas: ["FFFFFF", "B9C3D0"], simal: [COLOR.orange, "B86F00"], ara: ["E4E9F0", "A3AFBF"], halqa: "D8DEE7" } };
 KOMPAS.bosluq = 2 * (KOMPAS.uzun + KOMPAS.kenar);
 // Şüalar: əvvəl ara (altda), sonra əsas; hər şüanın ucu, eni və iki yarısı (ASS çəkiliş əmri, mütləq koordinatla).
 function kompasGulu(cx, cy) {
@@ -316,7 +318,9 @@ function kompasli(ved, size = KOMPAS.olcu, weight = "medium") {
   return { pre: assText(pre), post: assText(post), cx, sol: cx - gap / 2, sag: cx + gap / 2 };
 }
 function kompas(dlg, out, D, cx, cy) {
-  const g = kompasGulu(cx, cy), R = KOMPAS.reng;
+  const g = kompasGulu(cx, cy), R = KOMPAS.reng, r0 = KOMPAS.halqa;
+  // Nazik halqa şüaların altında (yalnız kontur): kompas kimi oxunsun.
+  dlg(3, out, D, "Outro", `{\\an7\\pos(${cx - r0},${cy - r0})\\fad(300,0)\\bord2.5\\shad0\\3c${assColor(R.halqa)}\\1a&HFF&\\p1}${circle(r0)}{\\p0}`);
   const qrup = [[g.filter(r => !r.esas), R.ara], [g.filter(r => r.esas && r.bucaq !== 0), R.esas], [g.filter(r => r.bucaq === 0), R.simal]];
   for (const [rays, cols] of qrup) cols.forEach((c, i) => dlg(3, out, D, "Outro",
     `{\\an7\\pos(0,0)\\fad(300,0)\\bord0\\shad0\\1c${assColor(c)}\\p1}${rays.map(r => r.yarilar[i]).join(" ")}{\\p0}`));
