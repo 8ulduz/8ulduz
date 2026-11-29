@@ -153,7 +153,7 @@ jobs:
 
   # Qaynar hadisə (sahib, 2026-11-29: «Ən son maraqlı hadisəni müəyyən edib ən tez həmin videonu yerləşdirmək lazımdır»): lentdə qısa
   # müddətdə çox mənbənin yazdığı, videolu hadisə (sosial-video.cjs qaynarlar; 20 dəq-də 5 sayt) varsa video işini dərhal başladır —
-  # 30 dəqiqəlik növbəni (pipeline.sh video_loop) gözləmir. Bu iş ~11 dəqiqədə bir gəlir (publish_main), sürətli xəbər dövrəsinə heç nə
+  # 15 dəqiqəlik növbəni (pipeline.sh video_loop) gözləmir. Bu iş ~11 dəqiqədə bir gəlir (publish_main), sürətli xəbər dövrəsinə heç nə
   # əlavə etmir. Ayrıca iş: dispatch icazəsi (actions: write) yalnız buradadır, sosial şəbəkə açarları bu işə verilmir. Video siyahısı
   # (sosial-video keşi) yalnız oxunur: video olmuş hadisə bir də başladılmır. Söndürmək: Variables QAYNAR=0. docs/sosial-video.md «Qaynar hadisə».
   qaynar:
