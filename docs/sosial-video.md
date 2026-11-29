@@ -519,7 +519,12 @@ Düzəlişlər:
 - **Ölçü** (iş 46282904142, real Gemini, hər videoda 2 cəhd): aktyor 4/4 saxlanır (son qapı və montajdan əvvəl); Misir 4/4; yük maşını, Şamaxı, Şanlıurfa keçir (6/6); bu gün köhnə qapıdan keçib paylaşılmış iki videoda yad agentlik nişanı tapıldı — DHA (Çatalca, iş 46253691169) və İHA (Türkiyə, iş 46256236463). Hər ikisinin klipi yeni təmizləmə ilə montajdan əvvəlki yoxlamadan keçir.
 - **Boş cavab «yad yoxdur» deyil.** Bizim yazılar görünən kadrlarda OCR onları da oxumayıbsa, bir dəfə də soruşulur, sonra «yoxlanmadı» — video getmir.
 - **Montajdan əvvəlki yoxlama da eyni yolla** (`VO.onYoxla`, bizim siyahı boş): təmizlənmiş mənbə kadrında səhnədən başqa oxunan hər yazı yaddır.
-- **Daimi nümunə:** `tests/fixtures/ortuk-aktyor` (həmin videonun qapı kadrları və ASS-i). PR-da `sosial-video.yml` «Yad örtük nümunəsi» addımı onu real Gemini ilə yoxlayır (`video-ortuk.cjs numune`): qapı buraxsa iş qırmızıdır. `tests/video-ortuk.test.cjs` eyni klipin yazılmış OCR cavabı ilə şəbəkəsiz yoxlayır.
+- **Daimi nümunə:** `tests/fixtures/ortuk-aktyor` (həmin videonun qapı kadrları və ASS-i). PR-da `sosial-video.yml` «Yad örtük nümunələri» addımı onu real Gemini ilə yoxlayır (`video-ortuk.cjs numune`): qapı buraxsa iş qırmızıdır. `tests/video-ortuk.test.cjs` eyni klipin yazılmış OCR cavabı ilə şəbəkəsiz yoxlayır.
+- **Səhnə yazısı — çəkilən əşyanın üzərindəki yazı** (video-material, 2026-11-29; önizləmə işi 46297134004). Hesab videosunda proyektorun gövdəsindəki «DLP TEXAS INSTRUMENTS» son qapıda yad sayıldı, halbuki mənbənin örtüyü yox idi. Sahibin hesabları (qadcet, avto servis, tikinti) məhz əşya göstərir. Təlimat dəqiqləşdi, qayda dəyişmədi:
+  - `sehne: true` bunlara aiddir: çəkilən əşyanın, cihazın, qablaşdırmanın üzərindəki marka və yazı; cihazın ekranında və ya divara salınan görüntüdə görünən menyu.
+  - Montajda üstə qoyulan yazı (düz, kadrın kənarına bərkidilmiş) səhnə deyil. Əşyanın loqosu «nişan» sayılmır.
+  - Ölçü (iş 46298093087, real Gemini, 3 cəhd): yeni təlimatla proyektor 3/3 keçir, aktyor 3/3 saxlanır. Köhnə təlimatla da proyektor 3/3 keçdi: önizləmədəki rədd təsadüfi idi (həmin kadrlar, 4 sorğudan 1-i).
+  - İkinci daimi nümunə: `tests/fixtures/ortuk-proyektor` (`numune.json` `"gozle": "kecir"`). PR-da qapı onu saxlasa iş qırmızıdır. Qapı hər iki tərəfə yoxlanır: yad örtüyü buraxmır, səhnəni yad saymır.
 - `video.ass` yoxdursa (köhnə artefakt) qapı əvvəlki Gemini hökmü ilə işləyir və jurnal bunu yazır.
 
 ## Montaj: təkrarsız klip, iri başlıq, kompaslı sonluq (sahib, 2026-11-29)

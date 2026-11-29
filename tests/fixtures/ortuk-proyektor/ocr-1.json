@@ -1,0 +1,348 @@
+{
+ "kadrlar": [
+  {
+   "kadr": 1,
+   "yazilar": [
+    {
+     "metn": "DLP",
+     "box": [
+      235,
+      452,
+      285,
+      574
+     ],
+     "sehne": true
+    },
+    {
+     "metn": "OS8",
+     "box": [
+      435,
+      467,
+      515,
+      515
+     ],
+     "sehne": true
+    },
+    {
+     "metn": "8ULDUZ.az XƏBƏR",
+     "box": [
+      603,
+      94,
+      626,
+      408
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "Çin istehsalı olan kiçik ölçülü portativ projektorun imkanları",
+     "box": [
+      643,
+      94,
+      785,
+      775
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "Projektor geniş ekran görüntüsü təqdim edir",
+     "box": [
+      805,
+      94,
+      822,
+      675
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "4K Ultra HD",
+     "box": [
+      875,
+      582,
+      922,
+      688
+     ],
+     "sehne": true
+    }
+   ],
+   "nisanlar": []
+  },
+  {
+   "kadr": 2,
+   "yazilar": [
+    {
+     "metn": "En",
+     "box": [
+      235,
+      105,
+      275,
+      195
+     ],
+     "sehne": true
+    },
+    {
+     "metn": "Настройки языка\nязыковые параметры",
+     "box": [
+      292,
+      65,
+      332,
+      255
+     ],
+     "sehne": true
+    },
+    {
+     "metn": "Селектор ввода\nРусский - Корейский\nязыковой параметр",
+     "box": [
+      292,
+      362,
+      332,
+      552
+     ],
+     "sehne": true
+    },
+    {
+     "metn": "8ULDUZ.az XƏBƏR",
+     "box": [
+      603,
+      94,
+      626,
+      408
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "Çin istehsalı olan kiçik ölçülü portativ projektorun imkanları",
+     "box": [
+      643,
+      94,
+      785,
+      775
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "İdarəetmə menyusu və səs parametrləri istifadəçi üçün rahat şəkildə tənzimlənir.",
+     "box": [
+      805,
+      94,
+      842,
+      755
+     ],
+     "sehne": false
+    }
+   ],
+   "nisanlar": []
+  },
+  {
+   "kadr": 3,
+   "yazilar": [
+    {
+     "metn": "Браузер",
+     "box": [
+      155,
+      370,
+      172,
+      458
+     ],
+     "sehne": true
+    },
+    {
+     "metn": "Документ",
+     "box": [
+      155,
+      505,
+      172,
+      595
+     ],
+     "sehne": true
+    },
+    {
+     "metn": "01:21:35",
+     "box": [
+      145,
+      652,
+      165,
+      795
+     ],
+     "sehne": true
+    },
+    {
+     "metn": "Play Марк",
+     "box": [
+      240,
+      260,
+      258,
+      365
+     ],
+     "sehne": true
+    },
+    {
+     "metn": "Настройка",
+     "box": [
+      240,
+      380,
+      258,
+      495
+     ],
+     "sehne": true
+    },
+    {
+     "metn": "Экран",
+     "box": [
+      240,
+      505,
+      258,
+      620
+     ],
+     "sehne": true
+    },
+    {
+     "metn": "Miracast",
+     "box": [
+      240,
+      640,
+      258,
+      745
+     ],
+     "sehne": true
+    },
+    {
+     "metn": "HDMI IN",
+     "box": [
+      240,
+      755,
+      258,
+      855
+     ],
+     "sehne": true
+    },
+    {
+     "metn": "8ULDUZ.az XƏBƏR",
+     "box": [
+      603,
+      94,
+      626,
+      408
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "Çin istehsalı olan kiçik ölçülü portativ projektorun imkanları",
+     "box": [
+      643,
+      94,
+      785,
+      775
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "İdarəetmə menyusu və səs parametrləri istifadəçi üçün rahat şəkildə tənzimlənir.",
+     "box": [
+      805,
+      94,
+      842,
+      755
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "OK",
+     "box": [
+      935,
+      335,
+      955,
+      385
+     ],
+     "sehne": true
+    }
+   ],
+   "nisanlar": []
+  },
+  {
+   "kadr": 4,
+   "yazilar": [
+    {
+     "metn": "Настройки сети",
+     "box": [
+      348,
+      250,
+      365,
+      395
+     ],
+     "sehne": true
+    },
+    {
+     "metn": "Настройки даты\nи времени",
+     "box": [
+      355,
+      775,
+      382,
+      935
+     ],
+     "sehne": true
+    },
+    {
+     "metn": "Настройки звука",
+     "box": [
+      425,
+      412,
+      442,
+      585
+     ],
+     "sehne": true
+    },
+    {
+     "metn": "Другие\nнастройки",
+     "box": [
+      425,
+      615,
+      442,
+      715
+     ],
+     "sehne": true
+    },
+    {
+     "metn": "8ULDUZ.az XƏBƏR",
+     "box": [
+      603,
+      94,
+      626,
+      408
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "Çin istehsalı olan kiçik ölçülü portativ projektorun imkanları",
+     "box": [
+      643,
+      94,
+      785,
+      775
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "İdarəetmə menyusu və səs parametrləri istifadəçi üçün rahat şəkildə tənzimlənir.",
+     "box": [
+      805,
+      94,
+      842,
+      755
+     ],
+     "sehne": false
+    },
+    {
+     "metn": "DLP",
+     "box": [
+      875,
+      305,
+      900,
+      415
+     ],
+     "sehne": true
+    }
+   ],
+   "nisanlar": []
+  }
+ ]
+}

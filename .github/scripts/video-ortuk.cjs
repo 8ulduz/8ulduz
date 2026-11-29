@@ -383,8 +383,11 @@ const OCR_PROMPT = `Sən video redaktorusan. {kontekst}
 Hər kadrda OXUNAN BÜTÜN yazıları ver — videonun üstünə sonradan qoyulmuş hər yazını: başlıq, altyazı, loqonun adı, su nişanı, @hesab,
 kanal və ya sayt adı, xəbər zolağı, reklam, sonluq yazıları. Bir yazı başqasının arxasında, altında və ya üst-üstədirsə — hər birini
 ayrıca ver. Yazını kadrda gördüyün kimi yaz (düzəltmədən, tərcüməsiz); bir neçə sətirlik altyazı bir yazıdır. Hansı yazının kimin
-olduğunu qərar vermə — hamısını ver. Hadisənin içindəki yazılar (küçə lövhəsi, maşın nömrəsi, köynək, səhnədəki ekran) üçün
-"sehne": true. Bulanıq sahədə oxunmayan izi yazma, oxunursa yaz. Yazısız loqo və ya su nişanı varsa "nisanlar"-a yaz{nisan}.
+olduğunu qərar vermə — hamısını ver. Hadisənin içindəki, kamera ilə çəkilmiş yazılar üçün "sehne": true — küçə lövhəsi, maşın
+nömrəsi, köynək, səhnədəki ekran, çəkilən əşyanın, cihazın və qablaşdırmanın üzərindəki marka və yazı, cihazın ekranında və ya divara
+salınan görüntüdə görünən menyu (səhnə yazısı kadrla birlikdə perspektivdə görünür, əşya ilə hərəkət edir). Videonun üstünə montajda
+qoyulan yazı (düz, kadrın kənarına bərkidilmiş) səhnə deyil. Bulanıq sahədə oxunmayan izi yazma, oxunursa yaz. Videonun üstünə qoyulmuş
+yazısız loqo və ya su nişanı varsa "nisanlar"-a yaz (çəkilən əşyanın üzərindəki loqo nişan deyil){nisan}.
 box: [ymin, xmin, ymax, xmax], 0–1000.
 Yalnız JSON qaytar: {"kadrlar": [{"kadr": 1, "yazilar": [{"metn": "...", "box": [820, 60, 880, 940], "sehne": false}], "nisanlar": [{"ad": "...", "box": [40, 820, 90, 960]}]}]}`;
 const YOXLA_OCR = OCR_PROMPT.replace("{kontekst}", "Kadrlar hazır xəbər videomuzdandır: üstündə bizim yazılarımız və mənbədən qalan yazılar ola bilər.")
@@ -450,14 +453,21 @@ async function main() {
   // Daimi nümunə (koordinator, 2026-11-29: «bu klip daimi test nümunəsi olsun»): tests/fixtures/ortuk-aktyor — iş 46280397051-in
   // paylaşılmış videosunun son qapı kadrları və ASS-i; mənbənin çəhrayı fonlu altyazısı bizim blokun altındadır. Qapı onu
   // buraxsa iş qırmızıdır (sosial-video.yml PR addımı); Gemini cavab verməsə yalnız xəbərdarlıq.
+  // İkinci nümunə (video-material, 2026-11-29): tests/fixtures/ortuk-proyektor — önizləmə işi 46297134004, proyektorun gövdəsindəki
+  // «DLP TEXAS INSTRUMENTS», «4K ULTRA HD» və divara salınan menyu səhnə yazısıdır; mənbənin örtüyü yoxdur. Qapı onu saxlasa iş qırmızıdır
+  // (numune.json «gozle»: "kecir"). Qapı hər iki tərəfə yoxlanır: yad örtüyü buraxmır, səhnəni yad saymır.
   if (cmd === "numune") {
-    const dir = a1 || path.join(__dirname, "..", "..", "tests", "fixtures", "ortuk-aktyor");
-    const n = JSON.parse(fs.readFileSync(path.join(dir, "numune.json"), "utf8"));
-    const jpg = n.vaxtlar.map((_, i) => fs.readFileSync(path.join(dir, `kadr-${i + 1}.jpg`)));
-    const r = await yoxla("numune.mp4", { vaxtlar: n.vaxtlar, bizim: assYazilar(fs.readFileSync(path.join(dir, "video.ass"), "utf8")), deps: { kadrlar: () => jpg } });
-    if (r.gecmir && /yoxlanmadı/.test(r.gecmir)) { console.log(`::warning::yad örtük nümunəsi (${n.ad}) — ${r.gecmir}`); return; }
-    if (r.ok) { console.log(`::error::yad örtük nümunəsi (${n.ad}) — qapı buraxdı: ${n.gozlenen}`); process.exitCode = 1; return; }
-    console.log(`yad örtük nümunəsi (${n.ad}) — qapı saxladı: ${r.gecmir}`);
+    const kok = path.join(__dirname, "..", "..", "tests", "fixtures");
+    for (const dir of a1 ? [a1] : ["ortuk-aktyor", "ortuk-proyektor"].map(d => path.join(kok, d))) {
+      const n = JSON.parse(fs.readFileSync(path.join(dir, "numune.json"), "utf8")), kecir = n.gozle === "kecir";
+      const jpg = n.vaxtlar.map((_, i) => fs.readFileSync(path.join(dir, `kadr-${i + 1}.jpg`)));
+      const r = await yoxla("numune.mp4", { vaxtlar: n.vaxtlar, bizim: assYazilar(fs.readFileSync(path.join(dir, "video.ass"), "utf8")), deps: { kadrlar: () => jpg } });
+      if (r.gecmir && /yoxlanmadı/.test(r.gecmir)) { console.log(`::warning::yad örtük nümunəsi (${n.ad}) — ${r.gecmir}`); continue; }
+      if (kecir && r.ok) { console.log(`yad örtük nümunəsi (${n.ad}) — keçdi (${r.say ? `${r.say.bizim} bizim, ${r.say.sehne} səhnə yazısı` : "yad örtük yoxdur"})`); continue; }
+      if (kecir) { console.log(`::error::yad örtük nümunəsi (${n.ad}) — qapı saxladı: ${r.gecmir}; gözlənən: ${n.gozlenen}`); process.exitCode = 1; continue; }
+      if (r.ok) { console.log(`::error::yad örtük nümunəsi (${n.ad}) — qapı buraxdı: ${n.gozlenen}`); process.exitCode = 1; continue; }
+      console.log(`yad örtük nümunəsi (${n.ad}) — qapı saxladı: ${r.gecmir}`);
+    }
     return;
   }
   if (cmd !== "yoxla") { console.error("İşlədilmə: video-ortuk.cjs yoxla <video.mp4> <video.json>"); process.exitCode = 2; return; }
