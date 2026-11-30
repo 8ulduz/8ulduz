@@ -420,11 +420,11 @@ test("sosial-video: Facebook Reels — uploaded straight to Meta (no public file
   assert.equal(fin.body.video_state, "PUBLISHED");
   assert.ok(fin.body.description.startsWith("Bakıda yeni metro stansiyası açılıb\n\nStansiya Xətai rayonundadır."));
   assert.ok(fin.body.description.includes(`Ətraflı: ${S.shareUrl(x)}`), "Facebook mətnində saytdakı xəbərin keçidi");
-  assert.ok(fin.body.description.includes("Dünyanın 8 tərəfindən xəbərlər — səhifəmizi izləyin: https://www.facebook.com/61596264031461"), "Facebook mətnində abunə çağırışı (sahib, 2026-11-25)");
+  assert.ok(fin.body.description.includes("Dünyanın 8 tərəfindən xəbərlər — səhifəmizi izləyin: https://www.facebook.com/8ulduz.az"), "Facebook mətnində abunə çağırışı (sahib, 2026-11-25)");
   // 2026-11-30: ilk şərhdə keçid + səhifənin birbaşa keçidi ilə abunə çağırışı (hekayədən açılan Reels-dən səhifəyə bir toxunuş).
   assert.equal(com.body.message, `Ətraflı: ${S.shareUrl(x)}
 
-8ULDUZ-u izləyin, vacib xəbəri qaçırmayın: https://www.facebook.com/61596264031461`);
+8ULDUZ-u izləyin, vacib xəbəri qaçırmayın: https://www.facebook.com/8ulduz.az`);
   assert.ok(state.facebook[x.id] && state.v[x.id] && state.t[S.titleKey(x)] && state.topics.length === 1);
   // Şərh icazəsi yoxdursa (pages_manage_engagement) post yenə uğurludur, jurnalda səbəb yazılır.
   const m2 = meta({ fail: { comment: true } }), logs2 = [];
@@ -635,7 +635,7 @@ test("sosial-video: weather post text — the weather page link, Open-Meteo CC B
   fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ cover_s: 1.5 }));
   const fb = SV.fbText(x), ig = SV.igText(x);
   // Abunə çağırışı (sahib, 2026-11-25): keçid sətrindən sonra, növün vədi ilə; Instagram-da @ad, Facebook-da «səhifəmizi izləyin».
-  assert.ok(fb.includes("Hava proqnozu hər gün — səhifəmizi izləyin: https://www.facebook.com/61596264031461") && ig.includes("Hava proqnozu hər gün — abunə olun: @8ulduz.az"));
+  assert.ok(fb.includes("Hava proqnozu hər gün — səhifəmizi izləyin: https://www.facebook.com/8ulduz.az") && ig.includes("Hava proqnozu hər gün — abunə olun: @8ulduz.az"));
   assert.ok(fb.startsWith(`${x.title}\n\nSabah, 25 noyabr, çərşənbə, hava belə olacaq.`));
   assert.ok(fb.includes("\n\nƏtraflı: https://8ulduz.az/bolme/hava/\n\n"), "Facebook: keçid mətndədir");
   for (const t of [fb, ig]) {

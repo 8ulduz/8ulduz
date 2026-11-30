@@ -123,7 +123,7 @@ public enum Catalog {
     /// assets/config.js `telegram` və `follow`: yalnız 8ULDUZ-un öz rəsmi hesabları (follow.js «8ULDUZ-u izlə»).
     public static let followLinks: [FollowLink] = [
         FollowLink(label: "Telegram", url: "https://t.me/sekkizulduz_az", symbol: "paperplane.fill"),
-        FollowLink(label: "Facebook", url: "https://www.facebook.com/profile.php?id=61596264031461", symbol: "person.2.fill"),
+        FollowLink(label: "Facebook", url: "https://www.facebook.com/8ulduz.az", symbol: "person.2.fill"),
         FollowLink(label: "Instagram", url: "https://www.instagram.com/8ulduz.az/", symbol: "camera.fill"),
         FollowLink(label: "LinkedIn", url: "https://www.linkedin.com/in/s%C9%99kkiz-ulduz-605537449/", symbol: "briefcase.fill"),
         FollowLink(label: "TikTok", url: "https://www.tiktok.com/@8ulduz.az", symbol: "music.note"),

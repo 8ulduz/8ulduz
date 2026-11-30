@@ -673,7 +673,7 @@ const maraqliTag = x => [...new Set([...(x.hashtags || []).map(t => `#${t}`), ..
 // Abunə çağırışı (sahib, 2026-11-25: «baxanlar abunə olsunlar»): keçid sətrindən sonra — birinci sətir başlıq olaraq qalır (videonun
 // altında o görünür). Vəd videodakı ilə eynidir (video-xeber.cjs ABUNE). Instagram-da @ad basılır; Facebook-da səhifə postun üstündədir.
 // 2026-11-30 (sahib: «abunə olmağı tam asanlaşdırmaq lazımdır»; hekayədə paylaşılan Reels-dən səhifə açılmırdı): Facebook mətnində və
-// ilk şərhdə səhifənin birbaşa keçidi — Reels-i hekayədən açan oxucu bir toxunuşla səhifəyə keçir. Səhifənin @adı yoxdur (people/8ulduz/…).
+// ilk şərhdə səhifənin birbaşa keçidi — Reels-i hekayədən açan oxucu bir toxunuşla səhifəyə keçir. Keçid səhifənin istifadəçi adı ilədir: facebook.com/8ulduz.az (sahib verdi, 2026-11-30).
 const fbAbune = x => fmt(P().fb_abune, { ved: VX.abune(x.tur).ved, sehife: P().fb_sehife });
 const fbSerh = x => fmt(P().fb_serh, { link: x.link, sehife: P().fb_sehife });
 const igAbune = x => fmt(P().ig_abune, { ved: VX.abune(x.tur).ved });
