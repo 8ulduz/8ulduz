@@ -10,7 +10,7 @@
 //   yerlesdir() montajda (video-xeber.cjs clipFilter): kəsmə pəncərəsi örtükdən yayınır; bizim blokun altına düşən zolaq qeyri-şəffaf
 //             fonla tam örtülür; kadrın içində qalan kiçik loqo/su nişanı delogo ilə silinir.
 //   yoxla()   bağlı qapı: hazır videonun kadrları — yad örtük qalıbsa və ya yoxlanmadısa (Gemini) video getmir.
-// Bizim «8ULDUZ.az» nişanımız və «Mənbə: … · Görüntü: …» kredit sətri qalır (müəllif göstərilir).
+// Bizim «8ulduz.az» loqomuz və «Mənbə: … · Görüntü: …» kredit sətri qalır (müəllif göstərilir).
 "use strict";
 const fs = require("fs"), path = require("path"), { spawnSync } = require("child_process");
 
@@ -375,7 +375,7 @@ function filtr(sil, m, W, Hh, blokUst, rengHex) {
 }
 
 // --- Bağlı qapı: hazır videonun kadrları --------------------------------------------------------------------------------------
-const YOXLA_PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Kadrlar bizim hazır videomuzdandır. BİZİM olanlar: «8ULDUZ.az» loqosu,
+const YOXLA_PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Kadrlar bizim hazır videomuzdandır. BİZİM olanlar: «8ulduz.az» loqosu (ağ «8», sarı «ulduz», ağ «.az»),
 aşağıdakı blokda ağ/narıncı başlıq və altyazı, «Mənbə: …» və «Görüntü: …» sətri, sonluqdakı abunə yazısı. Bunlardan BAŞQA görünən örtük
 varmı: başqa kanalın və ya saytın loqosu, su nişanı, yandırılmış altyazı, başlıq və ya xəbər zolağı, @hesab, kanal adı, reklam?
 Hadisənin öz yazıları (lövhə, nömrə, köynək) sayılmır. Silinmiş loqonun yerindəki bulanıq və ya yaxılmış sahə də örtük sayılmır, əgər
@@ -407,7 +407,8 @@ function lev(a, b) {
 const yaxin = (a, b) => a === b || (Math.min(a.length, b.length) >= 4 && (lev(a, b) <= (Math.max(a.length, b.length) >= 8 ? 2 : 1) || b.includes(a)));
 const assVaxt = s => { const [h, m, x] = String(s).trim().split(":"); return (+h) * 3600 + (+m) * 60 + (+x); };
 // ASS → [{ metn, t0, t1, y0, y1, stil }] (y kadrın hündürlüyünə nisbətən 0–1). Çəkilişlər (\p1: kompas, xətt, fon) yazı deyil.
-// «.az» (Brand) loqo şəklinin yanındadır: loqo ilə birlikdə «8ULDUZ.az» oxunur.
+// Brand: loqo sətri. 2026-11-30-dan loqo bütöv şəkildir, ASS-də onun yerində görünməz «8ulduz.az»; köhnə montajlarda yalnız «.az» idi
+// (loqo şəkli «8ULDUZ» ilə birlikdə oxunurdu).
 function assYazilar(ass) {
   const st = {}, out = [];
   let resY = 1920;
@@ -425,7 +426,7 @@ function assYazilar(ass) {
       let y0 = 0, y1 = resY;
       if (p) { const y = +p[1]; y0 = an >= 7 ? y : an >= 4 ? y - h / 2 : y - h; y1 = y0 + h; }
       const r = x => Math.round(x / resY * 1000) / 1000;
-      out.push({ metn: stil === "Brand" ? `8ULDUZ${metn}` : metn.replace(/\n/g, " "), t0: assVaxt(f[1]), t1: assVaxt(f[2]), y0: r(y0), y1: r(y1), stil });
+      out.push({ metn: stil === "Brand" && metn.startsWith(".") ? `8ULDUZ${metn}` : metn.replace(/\n/g, " "), t0: assVaxt(f[1]), t1: assVaxt(f[2]), y0: r(y0), y1: r(y1), stil });
     }
   }
   return out;

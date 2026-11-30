@@ -159,7 +159,7 @@ test("hava: the screen — brand from first to last frame, every text inside y 3
   assert.ok(tl.duration >= 20 && tl.duration <= V.MAX_S, String(tl.duration));
   assert.equal(pr.say.at(-1), "Abunə olun. Hava proqnozu hər gün burada.", "sonda abunə çağırışı səslənir (sahib, 2026-11-25)");
   const ev = events(VH.ass(p, tl, { footage: true }));
-  const brand = ev.find(e => e.style === "Brand" && e.text === ".az");
+  const brand = ev.find(e => e.style === "Brand" && /8ulduz\.az$/.test(e.text));
   assert.ok(brand && brand.start === 0 && Math.abs(brand.end - tl.duration) < 0.02, "«8ulduz.az» başdan sona");
   // Altyazılar: hər hissə bir dəfə, sözləri səsin mətni ilə eynidir (sözbəsöz), hər söz öz vaxtında narıncı.
   const caps = ev.filter(e => e.style === "Cap");

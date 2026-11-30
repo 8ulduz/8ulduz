@@ -112,8 +112,17 @@ test("video: «8ulduz.az» is burned in at the top from the first to the last fr
   const span = l => l.split(",").slice(1, 3);
   const end = l => span(l)[1];
   const D = `0:00:${String(Math.floor(t.duration)).padStart(2, "0")}.${String(Math.round(t.duration * 100) % 100).padStart(2, "0")}`;
-  const az = ev.find(l => /\}\.az$/.test(l));
-  assert.ok(az && span(az)[0] === "0:00:00.00" && end(az) === D, "«.az» yazısı 0-dan sona qədər (loqo şəkli ilə «8ULDUZ.az»)");
+  // Loqo şəkildir (assets/logo-kicik.png, «8ulduz.az» kiçik hərflə; sahib, 2026-11-30); ASS-də onun yerində görünməz nişan sətri (son qapı üçün).
+  const az = ev.find(l => l.endsWith(V.BRAND_ASS));
+  assert.ok(az && span(az)[0] === "0:00:00.00" && end(az) === D, "loqo sətri 0-dan sona qədər");
+  assert.ok(/\\alpha&HFF&\}8ulduz\.az$/.test(az), "ASS-dəki loqo sətri görünməzdir (loqo şəkildir)");
+  assert.ok(!ev.some(l => /\}\.az$/.test(l) && !/Ətraflı/.test(l)), "loqonun yanında ayrıca «.az» yazısı yoxdur");
+  assert.equal(V.LOGO.file, "assets/logo-kicik.png");
+  const png = fs.readFileSync(path.join(__dirname, "..", V.LOGO.file));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [V.LOGO.w, V.LOGO.h], "LOGO ölçüsü faylın ölçüsüdür");
+  assert.ok(fs.existsSync(path.join(__dirname, "..", "assets/logo.png")), "köhnə loqo silinmir (sayt və başqa yerlər)");
+  const brand = require("../.github/scripts/video-ortuk.cjs").assYazilar(a).find(x => x.stil === "Brand");
+  assert.equal(brand?.metn, "8ulduz.az", "son qapı kadrdakı loqonu montajın ASS-indən «8ulduz.az» kimi bizim sayır");
   const bar = ev.find(l => /\\pos\(0,300\)/.test(l));
   assert.ok(bar && span(bar)[0] === "0:00:00.00" && end(bar) === D, "brend zolağı başdan sona");
   assert.ok(ev.some(l => /Ətraflı: \{\\1c&H0AA3F5&\}8ulduz\{\\1c&HFFFFFF&\}\.az$/.test(l)), "sonluqda sayt adı qalır: «Ətraflı: 8ulduz.az»");

@@ -393,8 +393,8 @@ function subOutro(dlg, out, D, y, tur, alt) {
 // aralar sıxdır (başlıq sətirləri HEAD_LH ilə, ayrı-ayrı yazılır). Ölçülər və maskalar: PLATFORMA (testdə kadrın hər mətni yoxlanır).
 const LF = { lineY: 1645, lineX: 60, textX: 100, right: 880, thick: 6, corner: 40, logoH: 44, logoGap: 12, headGap: 10, capGap: 10, srcGap: 18,
   sizes: [112, 104, 96], ehtiyatSizes: [88, 80, 72, 64, 56, 48], headMaxH: 3 * 96, fade: 120, fadeLayers: 9, fadeEnd: 1815, fadeOut: 14, fadeAlpha: "&HD4&",
-  // Sonluqda loqo ortada, böyük (blokdakı loqo onunla birlikdə söner): «8ULDUZ.az», altında qısa narıncı xətt.
-  outroLogoY: 470, outroLogoH: 100, outroAz: 88 };
+  // Sonluqda loqo ortada, böyük (blokdakı loqo onunla birlikdə söner): «8ulduz.az» (şəkil), altında qısa narıncı xətt.
+  outroLogoY: 470, outroLogoH: 100 };
 const FOOT_W = LF.right - LF.textX;   // blokda mətnin eni (780 = CAPF.w)
 const LH = 1.17;                       // Roboto: sətrin hündürlüyü ≈ 1,17 × ölçü (libass)
 // Blokun yerləri (başlığın sətir sayına görə): altyazıya həmişə 2 sətirlik yer var — başlıq və loqo videonun ortasında yerindən oynamır.
@@ -420,10 +420,10 @@ function blok(p) {
   const logoY = headTop - LF.logoGap - LF.logoH;
   return { lineY, capTop, capBottom: capTop + capH, headTop, headBottom, logoY, lineTop: logoY - 8, fadeTop: logoY - LF.fade };
 }
-// Sonluğun loqosu: «8ULDUZ» şəkli (ffmpeg) + «.az» (ass) birlikdə ekranın ortasında.
+// Sonluğun loqosu: «8ulduz.az» şəkli (ffmpeg) ekranın ortasında.
 function outroLogo() {
-  const h = LF.outroLogoH, lw = Math.round(LOGO.w * h / LOGO.h), azW = textWidth(".az", LF.outroAz, "black");
-  const x = Math.round((W - (lw - 5 + azW)) / 2);
+  const h = LF.outroLogoH, lw = Math.round(LOGO.w * h / LOGO.h);
+  const x = Math.round((W - lw) / 2);
   return { x, y: LF.outroLogoY, h, lw };
 }
 // Dairəvi küncü olan «L» xətt (ASS forması, qalınlıq t, künc radiusu r): (x, y1)-dən aşağı (x, y2)-yə, oradan sağa (x2, y2)-yə.
@@ -461,20 +461,21 @@ function assFootage(p, tl, dlg) {
     const y = Math.round(b.fadeTop + i * rise), end = LF.fadeEnd - i * LF.fadeOut;
     dlg(0, 0, D, "Shape", `{\\an7\\pos(0,${y})\\p1\\bord0\\shad0\\blur24\\1c${assColor(COLOR.bg)}\\1a${LF.fadeAlpha}}${rect(W, end - y)}`);
   }
-  // Sonluq: bütün ekran tündləşir; ortada böyük loqo (şəkli ffmpeg-dədir, outroLogo) və «.az», altında qısa narıncı xətt
+  // Sonluq: bütün ekran tündləşir; ortada böyük loqo (şəkli ffmpeg-dədir, outroLogo), altında qısa narıncı xətt
   // (blokun künc xəttinin davamı); sonra vəd, ipucu, sayt.
   dlg(1, out, D, "Shape", `{\\an7\\pos(0,0)\\p1\\bord0\\shad0\\1c${assColor(COLOR.bg)}\\1a&H18&\\fad(300,0)}${rect(W, H)}`);
   const ol = outroLogo();
-  dlg(3, out, D, "Brand", `{\\an1\\pos(${ol.x + ol.lw - 5},${ol.y + ol.h + 5})\\fs${LF.outroAz}\\fad(300,0)}.az`);
+  dlg(3, out, D, "Brand", `{\\an1\\pos(${ol.x},${ol.y + ol.h})\\fs${ol.h}}${BRAND_ASS}`);
   dlg(3, out, D, "Shape", `{\\an7\\pos(${(W - 120) / 2},${ol.y + ol.h + 44})\\p1\\bord0\\shad0\\1c${lit}\\fad(300,0)}${rect(120, LF.thick)}`);
   // Künc xətti: zəif iz başdan sona, üstündə dolan (gediş) — şaquli hissə və künc başdan doludur, üfüqi hissə video boyu sağa dolur.
   const L2 = kuncXett(LF.lineX, b.lineTop, LF.lineY, LF.right), full = LF.lineX + LF.corner + LF.thick;
   dlg(2, 0, out + 0.3, "Shape", `{\\an7\\pos(0,0)\\p1\\bord0\\shad0\\1c${lit}\\1a&HA0&${fade}}${L2}`);
   dlg(2, 0, out + 0.3, "Shape", `{\\an7\\pos(0,0)\\p1\\bord0\\shad0\\1c${lit}\\clip(0,0,${full},${H})\\t(0,${ms(out)},\\clip(0,0,${LF.right},${H}))${fade}}${L2}`);
-  // Loqo şəkli ffmpeg-də (logoAt) b.logoY-dədir; yanında «.az», sonra bölmə nişanı (ölçülər loqoya görə: 44 px loqo — «.az» 40, nişan 28).
-  const lw = Math.round(LOGO.w * LF.logoH / LOGO.h), az = 40;
-  dlg(3, 0, out + 0.3, "Brand", `{\\an1\\pos(${x + lw - 3},${b.logoY + LF.logoH + 3})\\fs${az}${fade}}.az`);
-  dlg(3, 0, out + 0.3, "Chip", `{\\an4\\pos(${Math.round(x + lw + textWidth(".az", az, "black") + 24)},${b.logoY + LF.logoH / 2})\\fs28\\bord8${fade}}${assText(p.label)}`);
+  // Loqo şəkli («8ulduz.az») ffmpeg-də (logoAt) b.logoY-dədir; sonra bölmə nişanı (44 px loqo — nişan 28; qutusu loqodan LOGO_ARA aralı,
+  // qutunun kənarı \bord8 — yazıdan 8 px).
+  const lw = Math.round(LOGO.w * LF.logoH / LOGO.h);
+  dlg(3, 0, out + 0.3, "Brand", `{\\an1\\pos(${x},${b.logoY + LF.logoH})\\fs${LF.logoH}}${BRAND_ASS}`);
+  dlg(3, 0, out + 0.3, "Chip", `{\\an4\\pos(${x + lw + LOGO_ARA + 8},${b.logoY + LF.logoH / 2})\\fs28\\bord8${fade}}${assText(p.label)}`);
   // Başlıq: blokun içində, vurğulu; kölgə ilə (açıq görüntüdə də oxunsun).
   // Sətirlər ayrıca (HEAD_LH): libass-ın sətir arası iri ölçüdə boşluq qoyurdu.
   vurgu(p.head.lines).forEach((ln, i) => {
@@ -505,9 +506,9 @@ function assTund(p, tl, dlg) {
   // Fon: tünd göy üstündə yavaş hərəkət edən iki yumşaq işıq (videonun canlı görünməsi üçün; şəkil deyil, forma).
   dlg(0, 0, D, "Shape", `{\\an5\\move(180,640,280,760)\\p1\\bord0\\shad0\\1c${assColor(COLOR.blue)}\\1a&HA8&\\blur90}${circle(520)}`);
   dlg(0, 0, D, "Shape", `{\\an5\\move(960,1560,880,1460)\\p1\\bord0\\shad0\\1c${assColor(COLOR.blue2)}\\1a&HDC&\\blur90}${circle(440)}`);
-  // Yuxarı zolaq: başdan sona. Loqo şəkli ffmpeg-də bu zolağın üstünə qoyulur, yanında «.az» — birlikdə «8ULDUZ.az».
+  // Yuxarı zolaq: başdan sona. Loqo şəkli («8ulduz.az») ffmpeg-də bu zolağın üstünə qoyulur.
   dlg(1, 0, D, "Shape", `{\\an7\\pos(0,${L.barY})\\p1\\bord0\\shad0\\1c${assColor(COLOR.bar)}}${rect(W, L.barH)}`);
-  dlg(2, 0, D, "Brand", `{\\an1\\pos(${logoX() + logoW() - 4},${logoY() + L.logoH + 4})\\fs72}.az`);
+  dlg(2, 0, D, "Brand", `{\\an1\\pos(${logoX()},${logoY() + L.logoH})\\fs${L.logoH}}${BRAND_ASS}`);
   // Gediş xətti: videonun nə qədəri qalıb (xəbər Reels-lərində adət).
   const py = L.barY + L.barH;
   dlg(2, 0, D, "Shape", `{\\an7\\pos(0,${py})\\p1\\bord0\\shad0\\1c${assColor(COLOR.orange)}\\clip(0,${py},1,${py + 8})\\t(0,${Math.round(D * 1000)},\\clip(0,${py},${W},${py + 8}))}${rect(W, 8)}`);
@@ -567,8 +568,13 @@ function ass(p, tl) {
     "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
     ...styles, "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text", ...ev, ""].join("\n");
 }
-// Loqo (assets/logo.png, 933×212: «8» nişanı + «ULDUZ»), zolağın solunda.
-const LOGO = { file: "assets/logo.png", w: 933, h: 212 };
+// Loqo (sahib, 2026-11-30: «kiçik yaxşıdır»): assets/logo-kicik.png, 1028×212 — «8» emblemi + «ulduz» sarı + «.az» ağ, Roboto Black,
+// kiçik hərflə (qurulur: .github/scripts/loqo_kicik.py). Əvvəl assets/logo.png («8ULDUZ») + ASS-də kiçik «.az» idi — qarışıq «8ULDUZ.az».
+const LOGO = { file: "assets/logo-kicik.png", w: 1028, h: 212 };
+const LOGO_ARA = 20;   // loqo ilə bölmə nişanının qutusu arası (px)
+// Son qapı (video-ortuk.cjs tutusdur) bizim yazıları montajın ASS-indən götürür. Loqo şəkildir, ona görə ASS-də onun yerində və
+// vaxtında görünməz (\alpha&HFF&) «8ulduz.az» sətri qalır: kadrda oxunan loqo bizim sayılır, ekranda heç nə çəkilmir.
+const BRAND_ASS = "{\\alpha&HFF&}8ulduz.az";
 const logoX = () => X0;
 const logoY = () => L.barY + Math.round((L.barH - L.logoH) / 2);
 const logoW = () => Math.round(LOGO.w * L.logoH / LOGO.h);
@@ -993,7 +999,7 @@ async function render(a, out, opt = {}) {
 module.exports = { ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
-  clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,
+  clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,
   // Abunə çağırışı: üç video növündə eyni sonluq (vəd, ipucu), hər növün öz vədi.
   ABUNE, abune, SUB_TEXT, subOutro };
 

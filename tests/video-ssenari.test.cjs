@@ -247,9 +247,12 @@ test("video: footage mode — clips fill 9:16 with the top clear; the lower bloc
   assert.ok(V.HEAD_LH < 1.1);
   assert.ok(ev.filter(l => /^Dialogue: 4,/.test(l)).every(l => l.includes(`\\pos(100,${b.capTop})`)), "altyazılar başlığın altında");
   assert.ok(!/BorderStyle|,3,16,0,7/.test(V.ass(p, t).split("\n").find(l => l.startsWith("Style: Cap,"))), "altyazı qutusuz");
-  const chip = ev.find(l => style(l) === "Chip"), az = ev.find(l => /\}\.az$/.test(l) && sec(start(l)) < t.outro[0] - 0.01);
+  const chip = ev.find(l => style(l) === "Chip"), az = ev.find(l => l.endsWith(V.BRAND_ASS) && sec(start(l)) < t.outro[0] - 0.01);
   assert.ok(/\\an4\\pos\(\d+,\d+\)/.test(chip) && +chip.match(/\\pos\((\d+),(\d+)/)[2] === b.logoY + V.LF.logoH / 2, "bölmə nişanı loqonun yanında");
-  assert.ok(az && +az.match(/\\pos\(\d+,(\d+)/)[1] === b.logoY + V.LF.logoH + 3, "«.az» loqonun yanında");
+  assert.ok(az && +az.match(/\\pos\(\d+,(\d+)/)[1] === b.logoY + V.LF.logoH, "loqonun (görünməz) ASS sətri loqo şəklinin yerində — son qapı onu bizim sayır");
+  // Loqo kiçik hərflə bütöv şəkildir (sahib, 2026-11-30: «kiçik yaxşıdır»): bölmə nişanının qutusu (\bord8) loqonun sağından ən azı 16 px aralı.
+  const lw = Math.round(V.LOGO.w * V.LF.logoH / V.LOGO.h), chipX = +chip.match(/\\pos\((\d+)/)[1];
+  assert.ok(chipX - 8 >= 100 + lw + 16 && chipX - 8 <= 100 + lw + 32, `bölmə nişanı loqodan aralı: loqo ${100 + lw}, nişan ${chipX}`);
   // Mənbə sətri (sahib, 2026-11-29: «mənbə sətri lazımdırmı? bizdən başqa heç bir hesabda olmur» … «heç harda saxlama»): kadrda yoxdur,
   // amma p.source video.json üçün qalır. VIDEO_MENBE=1 (və ya menbe: true) qaytarır: xətt yuxarı qalxır, sətir 4:5 kəsiyində.
   assert.ok(!ev.some(l => style(l) === "Small") && !ev.some(l => /Mənbə:|Görüntü:/.test(l)), "kadrda mənbə və tarix sətri yoxdur");
@@ -276,14 +279,15 @@ test("video: footage mode — clips fill 9:16 with the top clear; the lower bloc
     if (!m || /\\p1/.test(l)) continue;
     assert.ok(+m[2] >= 300 && +m[2] <= 1600, `y=${m[2]} lentin 4:5 kəsiyində (yazının üstü ≤ 1600, altı ≤ 1635): ${l.slice(0, 80)}`);
   }
-  // ffmpeg: loqo blokda (p verilir), sonluqda söner; sonluqda ortada böyük loqo yavaşca görünür, yanında «.az», altında narıncı xətt.
+  // ffmpeg: loqo blokda (p verilir), sonluqda söner; sonluqda ortada böyük loqo yavaşca görünür, altında narıncı xətt.
   const withP = V.ffmpegArgs({ tl: t, p, assFile: "v.ass", logo: "L.png", voiceFile: null, out: "o.mp4", clips: ["a.mp4"] });
   const o = t.outro[0].toFixed(2), fcP = withP[withP.indexOf("-filter_complex") + 1];
   assert.deepEqual(withP.slice(withP.indexOf("L.png") - 7, withP.indexOf("L.png") + 1), ["-loop", "1", "-framerate", "30", "-t", t.duration.toFixed(2), "-i", "L.png"]);
   assert.ok(fcP.includes(`:v]split=2[l1][l2];[l1]scale=-1:${V.LF.logoH}:flags=lanczos,format=rgba,fade=t=out:st=${o}:d=0.3:alpha=1[lg];[t][lg]overlay=100:${b.logoY}:format=rgb:enable='lt(t,${(t.outro[0] + 0.3).toFixed(2)})'[t2]`), "blokdakı loqo sonluqda söner");
-  const outroAz = ev.find(l => /\}\.az$/.test(l) && sec(start(l)) >= t.outro[0] - 0.01), ox = +fcP.match(/\[t2\]\[lo\]overlay=(\d+):470:/)[1];
+  const outroAz = ev.find(l => l.endsWith(V.BRAND_ASS) && sec(start(l)) >= t.outro[0] - 0.01), ox = +fcP.match(/\[t2\]\[lo\]overlay=(\d+):470:/)[1];
   assert.ok(fcP.includes(`[l2]scale=-1:100:flags=lanczos,format=rgba,fade=t=in:st=${o}:d=0.3:alpha=1[lo];[t2][lo]overlay=${ox}:470:format=rgb:enable='gte(t,${o})'`), "sonluqda ortada loqo");
-  assert.ok(outroAz && outroAz.includes(`\\pos(${ox + Math.round(933 * 100 / 212) - 5},575)\\fs88`), "sonluğun «.az»-ı loqonun yanında");
+  assert.ok(outroAz && outroAz.includes(`\\pos(${ox},570)\\fs100`), "sonluğun loqo sətri (görünməz) loqo şəklinin yerində");
+  assert.equal(ox, Math.round((V.W - Math.round(V.LOGO.w * 100 / V.LOGO.h)) / 2), "sonluq loqosu ortadadır");
   assert.ok(ev.some(l => sec(start(l)) >= t.outro[0] - 0.01 && /\\pos\(480,614\)\\p1/.test(l)), "sonluqda loqonun altında narıncı xətt");
   const plainFc = V.ffmpegArgs({ tl: t, assFile: "v.ass", logo: "L.png", voiceFile: null, out: "o.mp4", clips: ["a.mp4"] });
   assert.ok(!plainFc.includes("-loop") && !plainFc[plainFc.indexOf("-filter_complex") + 1].includes("split=2"), "p verilməyəndə (hava) loqo əvvəlki kimi");
