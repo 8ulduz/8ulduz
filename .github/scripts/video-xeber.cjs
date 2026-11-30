@@ -171,7 +171,10 @@ function bodyText(a) {
   const src = clean(a.text || "") || clean(a.summary || "");
   if (!src) return "";
   const full = /(…|\.\.\.)$/.test(src) ? src.replace(/\s*(…|\.\.\.)$/, "") : src;
-  const sentences = full.split(SENT_SPLIT).filter(Boolean);
+  // Başlığın təkrarı olan cümlə altyazıya getmir (koordinator, 2026-11-30; iş 46403333756 — X mətninin birinci cümləsi başlığın özü idi,
+  // qrup 2-nin yeganə altyazısı o oldu, xəbərin qalan faktları görünmədi). Başlıq ekranda onsuz da var.
+  const eyni = s => clean(s).replace(/[.!?…]+$/, "").toLocaleLowerCase("az") === clean(a.title).replace(/[.!?…]+$/, "").toLocaleLowerCase("az");
+  const sentences = full.split(SENT_SPLIT).filter(Boolean).filter(s => !eyni(s));
   const complete = /(…|\.\.\.)$/.test(src) ? sentences.filter(s => /[.!?]["»”)]?$/.test(s)) : sentences;
   let out = "";
   for (const s of complete) {
@@ -228,6 +231,14 @@ function prepare(a, opt = {}) {
 // görünür, sonluq ondan sonra klipin son kadrının donmuş, bulanıq fonunda gəlir (ffmpegArgs: tpad + boxblur). Klip təkrarlanmır: yazı və
 // oxunuş klipə sığmalıdır (sığmayan sondakı cümlələr düşür). Göstərilən hissə klipin SONUDUR (nəticə — ötmə, qol, toqquşma — adətən
 // sondadır, harada olduğu bilinmir): klip həddən (klip_boyu, MAX_S) uzundursa başı düşür, sonu yox. klipBas — klipin başından ötürülən saniyə.
+// Jurnal: klipin hansı hissəsi göstərildi və niyə (koordinator, 2026-11-30: nəticənin daxil olduğu necə bilinir).
+function klipSetri(dur, tl) {
+  const a = tl.klipBas, b = r2(tl.klipBas + tl.klipSon), f = x => x.toFixed(1);
+  const kesik = dur - 0.25 > KLIP_PENCERE_S + 0.01 ? `; klipin ${f(KLIP_PENCERE_S)} s-dən sonrası kadr yoxlamasının pəncərəsindən kənardadır, göstərilmir` : "";
+  return `video: klip ${f(dur)} s — göstərilən ${f(a)}–${f(b)} s (${a > 0 ? `başından ${f(a)} s düşdü, sonu saxlandı` : "başdan"}${kesik}); `
+    + `sonluq klipdən sonra, donmuş son kadrda (${f(tl.duration - tl.klipSon)} s)`;
+}
+
 function klipPlani(p, { spans, n, head, lead, chunks, parts, used, outroD, h }) {
   const son = Number(p.klip_s), cap = Math.min(son, MAX_S - outroD - 0.3), tam = chunks.length;
   while (chunks.length && parts[parts.length - 1][1] + GAP_S > cap) { chunks.pop(); parts.pop(); }
@@ -797,7 +808,7 @@ function storyFields(a) {
 
 // Mənbənin öz videosu (video-menbe.cjs, sahib 2026-11-26): fayl oxunursa, videodursa və kifayət qədər uzun və iridirsə fon odur.
 // Telefon çəkilişinin fırlanma nişanı nəzərə alınır (ffmpeg kadrı özü çevirir: ölçü də çevrilmiş olmalıdır).
-const MENBE_MIN_S = 4, MENBE_MIN_PX = 240;
+const MENBE_MIN_S = 4, MENBE_MIN_PX = 240, KLIP_PENCERE_S = 59;
 function menbeKlip(file) {
   try {
     const j = JSON.parse(run("ffprobe", ["-v", "error", "-show_entries", "format=duration:stream=codec_type,width,height:stream_tags=rotate:stream_side_data=rotation", "-of", "json", file]));
@@ -913,6 +924,10 @@ async function render(a, out, opt = {}) {
   // (qrup 1) ekranda yalnız başlıq zolağı qalır — danışıq özü danışır, şərh paylaşım mətnindədir; başqa qollarda şərh yazı ilə gedir.
   // Real klip (mənbə videosu): video onun öz uzunluğundadır — klip dövrə vurmur (0,25 s ehtiyat: son kadr təkrarlanmasın).
   if (mv && mv.dur > 0) p.max_s = Math.max(1, mv.dur - 0.25);
+  // Hadisə klipi (mənbə, X, kanal, dünya, hesab, qaynar; timeline klipPlani): klip axıradək açıq görünür, sonluq ondan sonra donmuş son
+  // kadrdadır; klip həddən uzundursa sonu saxlanır. Sonun yuxarı həddi kadr yoxlamasının pəncərəsidir (video-menbe.cjs KADR_PENCERE_S,
+  // yad örtük tapması — ilk 59 s): yoxlanmamış hissə göstərilmir. Xidmət videoları (hava, tıxac, valyuta) əvvəlki qaydadadır.
+  if (mv && mv.dur > 0 && !a.xidmet && a.tur !== "hava") p.klip_s = Math.max(1, Math.min(mv.dur - 0.25, KLIP_PENCERE_S));
   let orijinal = Boolean(a.orijinal_ses && mv);
   let origAudio = "", qisaKlip = false;
   if (orijinal) {
@@ -935,7 +950,7 @@ async function render(a, out, opt = {}) {
       orijinal = true; qisaKlip = true; v = null;
       try { if (probe(mv.file).acodec) origAudio = mv.file; } catch {}
       if (!xarici) { p.chunks = []; p.say = [p.say.at(-1)]; p.davam = [false]; }
-      p.min_s = p.max_s;
+      p.min_s = p.klip_s || p.max_s;
       tl = timeline(p, null);
     }
     if (xarici && !v && !tl.chunks.length && process.env.VIDEO_SES_QRUP !== "0")
@@ -958,12 +973,13 @@ async function render(a, out, opt = {}) {
       ? [cover_s, ...shotMids.slice(1, 8).filter(x => x < tl.outro[0]), mid([tl.outro[0], tl.duration])]
       : [cover_s, ...tl.chunks.slice(0, 2).map(c => mid(c.at)), mid([tl.outro[0], tl.duration])];
     const meta = { ...storyFields(a), ...probe(out), cover_s, kadrlar, voice: Boolean(v), ...(v?.motor ? { ses: v.motor } : {}), ...(v ? { oxunan: p.say } : {}), ...(v?.nefes ? { nefes: v.nefes } : {}), parts: 2 + tl.chunks.length, title: p.title,
-      ...(mv ? { menbeVideo: true } : {}),
+      ...(mv ? { menbeVideo: true } : {}), ...(tl.klipSon > 0 ? { klipSon: tl.klipSon, klipBas: tl.klipBas } : {}),
       ...(a.ses_qrup ? { ses_qrup: a.ses_qrup } : {}), ...(qisaKlip ? { qisaKlip: true } : {}), ...(mv ? { klipDur: Math.round(mv.dur * 10) / 10 } : {}), ...(mv && a.ortuk ? { ortuk: { say: a.ortuk.say, silindi: a.ortuk.sil?.length || 0, yol: a.ortuk.yol } } : {}), ...(orijinal ? { orijinal_ses: Boolean(origAudio) } : {}),
       ...(sekiller.length ? { sekil: sekiller.length } : {}),
       ...(clips.length ? (shots => ({ goruntu: menbe, klip: new Set(shots.map(s => s.file)).size, kadr: shots.length, kesilen: shots.filter(fitsWide).length }))(shotPlan(clips, tl)) : {}) };
     fs.writeFileSync(out.replace(/\.mp4$/i, "") + ".json", JSON.stringify(meta, null, 1));
     if (opt.keepAss) fs.copyFileSync(path.join(dir, "video.ass"), out.replace(/\.mp4$/i, "") + ".ass");
+    if (tl.klipSon > 0) log(klipSetri(mv.dur, tl));
     log(`video: ${meta.width}×${meta.height}, ${meta.duration.toFixed(1)} s, ${(meta.bytes / 1e6).toFixed(1)} MB, ${tl.chunks.length} altyazı, ${v ? `səsli (${sesAdi(v.motor)})` : orijinal ? (origAudio ? "orijinal səs, diktorsuz" : "diktorsuz, mənbədə səs yoxdur") : "səssiz"}${a.ses_qrup ? `, səs qrupu ${a.ses_qrup.grup}/${a.ses_qrup.qol}` : ""}, ${sekiller.length ? `${meta.kadr} kadr, xəbərin ${sekiller.length} şəkli (${menbe}; yaxınlaşma/sürüşmə)` : clips.length ? `${meta.kadr} kadr, ${meta.klip} klip (${menbe}; ${meta.kesilen} kadr üfüqi, ağıllı kəsildi)` : "xəbər kartı (görüntüsüz)"} — ${p.title}`);
     return meta;
   } finally {
