@@ -27,6 +27,12 @@ SESSIZ_DB = -50.0     # orta səviyyə bundan aşağıdırsa səs yoxdur sayıl�
 DIL_P_MIN = 0.7       # dil bu əminlikdən azdırsa danışıq yoxdur (musiqi): 2026-11-29 sınağında rəqs videosu «pt 0.52», 3 s uydurma mətn
 TR_HEDD = 0.85        # azərbaycan saytının videosunda «tr» bundan az əminliklə — azərbaycanca sayılır (Whisper az↔tr qarışdırır)
 YERLI = ("xeber", "kanal", "")   # mənbəsi azərbaycan saytı olan növlər
+# Güclü danışıq (koordinator, 2026-11-30; iş 46350760548): Mareskanın ingiliscə mətbuat konfransı — 9,1 s klipdə 7,8 s nitq, 25 söz, amma
+# Whisper «en 0.37» dedi və video «danışıq yoxdur» sayılıb tərcüməsiz getdi. Nitq uzun və sözlü olanda (klipin ən azı GUCLU_PAY-ı) dilin
+# əminliyi aşağı olsa da bu danışıqdır; dil az/tr deyilsə — xarici (qrup 2). Musiqi süzgəci (3 s, 6 söz uydurma mətn) bu həddə çatmır.
+GUCLU_NITQ_S = 4.0
+GUCLU_SOZ = 12
+GUCLU_PAY = 0.4
 
 
 def paritet(xid):
@@ -39,6 +45,15 @@ def _eminlik(olcu):
     if olcu.get("dil") in ("az", "tr"):
         p = max(p, (olcu.get("az_p") or 0) + (olcu.get("tr_p") or 0))
     return p
+
+
+def _guclu_xarici(olcu):
+    """Əminlik həddindən aşağı, amma uzun və sözlü nitq, dil az/tr deyil (az/tr qarışığı əvvəlki qaydada qalır)."""
+    nitq, soz, dil = olcu.get("nitq_s") or 0, olcu.get("soz") or 0, olcu.get("dil") or ""
+    if dil in ("az", "tr", "") or _eminlik(olcu) >= DIL_P_MIN or nitq < GUCLU_NITQ_S or soz < GUCLU_SOZ:
+        return False
+    dur = olcu.get("dur")
+    return not dur or nitq / min(float(dur), 30.0) >= GUCLU_PAY
 
 
 def qrup(x, olcu, env=None):
@@ -54,9 +69,11 @@ def qrup(x, olcu, env=None):
         return {"grup": 4, "qol": "oxunus", "sebeb": "görüntü mənbənin videosu deyil"}
     if olcu is None:
         return {"grup": 4, "qol": "oxunus", "sebeb": "səs ölçülmədi"}
-    out = {k: olcu.get(k) for k in ("audio", "db", "dil", "dil_p", "nitq_s", "soz", "az_p", "tr_p")}
+    out = {k: olcu.get(k) for k in ("audio", "db", "dil", "dil_p", "nitq_s", "soz", "az_p", "tr_p", "dur")}
     if not olcu.get("audio") or (olcu.get("db") is not None and olcu["db"] < SESSIZ_DB):
         grup, sebeb = 3, "səs yoxdur"
+    elif _guclu_xarici(olcu):
+        grup, sebeb = 2, f"xarici dildə danışıq ({olcu.get('dil')} {olcu.get('dil_p') or 0:.2f}; {olcu.get('nitq_s') or 0:.1f} s nitq, {olcu.get('soz') or 0} söz — dil əminliyi aşağı, nitq güclü)"
     elif (olcu.get("nitq_s") or 0) >= NITQ_MIN_S and (olcu.get("soz") or 0) >= SOZ_MIN and _eminlik(olcu) >= DIL_P_MIN:
         dil = olcu.get("dil") or ""
         if dil == "az" or (dil == "tr" and tur in YERLI and (olcu.get("dil_p") or 0) < TR_HEDD):
@@ -91,9 +108,14 @@ def tetbiq(x, q):
 def olc(fayl, model_adi="base"):
     def run(args):
         return subprocess.run(args, capture_output=True, text=True, timeout=180)
-    pr = run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "json", fayl])
-    st = json.loads(pr.stdout or "{}").get("streams", [])
+    pr = run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type:format=duration", "-of", "json", fayl])
+    pj = json.loads(pr.stdout or "{}")
+    st = pj.get("streams", [])
     olcu = {"audio": any(s.get("codec_type") == "audio" for s in st)}
+    try:
+        olcu["dur"] = round(float((pj.get("format") or {}).get("duration")), 1)
+    except (TypeError, ValueError):
+        pass
     if not olcu["audio"]:
         return olcu
     vd = run(["ffmpeg", "-hide_banner", "-nostats", "-t", "30", "-i", fayl, "-vn", "-af", "volumedetect", "-f", "null", "-"])

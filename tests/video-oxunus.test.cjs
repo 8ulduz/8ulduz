@@ -54,3 +54,20 @@ test("oxunuş: workflow — the group step runs before the montage, never for th
   assert.match(step, /VIDEO_SINAQ: \$\{\{ vars\.VIDEO_SINAQ \}\}/);
   assert.ok(wf.includes(".github/scripts/video_qrup.py"), "skript checkout-dadır");
 });
+
+// Xarici danışıq tərcüməsiz getmir (koordinator, 2026-11-30; iş 46350760548): Mareskanın ingiliscə mətbuat konfransı, 9,1 s klip — oxunuş
+// sığmadı, video 0 altyazı, orijinal ingilis səsi ilə getdi. İndi qrup 2-də oxunuş sığmırsa azərbaycanca yazı qalır; o da sığmırsa video yoxdur.
+test("oxunuş: foreign speech never goes untranslated — a short clip with no room for narration or Azerbaijani captions is not made; a longer one keeps the captions", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "xarici-"));
+  fs.writeFileSync(path.join(dir, "klip-menbe.mp4"), "x");
+  const qrup2 = { grup: 2, qol: "altyazi", sebeb: "xarici dildə danışıq (en 0.37; 7.8 s nitq, 25 söz — dil əminliyi aşağı, nitq güclü)", dil: "en" };
+  const x = { ...fixture, id: "enso".padEnd(16, "0"), kind: "x", tur: "x", menbeVideo: { file: "klip-menbe.mp4", kredit: "@FabrizioRomano (X)" }, ses_qrup: qrup2, ses: false, orijinal_ses: true };
+  const opt = d => ({ policy: () => "", cats, log: () => {}, base: dir, voice: false, menbeKlip: f => ({ file: f, w: 480, h: 852, dur: d }) });
+  await assert.rejects(V.render(x, path.join(dir, "video.mp4"), opt(9.1)), /xarici dildə danışıq .* klipə nə oxunuş, nə azərbaycanca yazı sığır: tərcüməsiz video hazırlanmır/);
+  // 15 s klip: yazı sığır — bu qayda saxlamır (montaj ffmpeg-ə çatır; burada ffmpeg yoxdursa başqa xəta ilə düşür).
+  await assert.rejects(V.render(x, path.join(dir, "video.mp4"), opt(15)), e => !/tərcüməsiz video hazırlanmır/.test(String(e?.message)));
+  // Qrup 3 (danışıq yoxdur) qısa klipdə əvvəlki kimi gedə bilər.
+  await assert.rejects(V.render({ ...x, ses_qrup: { ...qrup2, grup: 3 } }, path.join(dir, "video.mp4"), opt(9.1)), e => !/tərcüməsiz/.test(String(e?.message)));
+  // Kodda: qısa klip yolunda xarici danışıqda yazı silinmir.
+  assert.match(read(".github/scripts/video-xeber.cjs"), /if \(!xarici\) \{ p\.chunks = \[\]; p\.say = \[p\.say\.at\(-1\)\]; p\.davam = \[false\]; \}/);
+});

@@ -80,8 +80,10 @@ adı, ekrandakı reklam. Hadisənin özünə aid olan yazılar (küçə lövhəs
 Hər örtük üçün qutu ver — kadrın enində və hündürlüyündə 0–1 kəsrlə (x0, y0 sol yuxarı, x1, y1 sağ aşağı), bütün kadrlarda tutduğu sahə.
 Yeri kadrdan kadra dəyişirsə hereketli: true. "yazi" — örtükdəki yazının ən çox 30 simvolu, dırnaq işarəsi olmadan; ən çox 8 örtük
 (eyni yerdəki yazıları bir qutuya birləşdir).
-Yalnız JSON qaytar: {"ortukler": [{"tip": "loqo|su_nisani|altyazi|zolaq|kanal_adi", "x0": 0.05, "y0": 0.03, "x1": 0.2, "y1": 0.11, "hereketli": false, "yazi": "..."}]}
-Örtük yoxdursa: {"ortukler": []}.`;
+Ayrıca "uzler": kadrlarda görünən insan üzlərinin (danışanın, hadisənin iştirakçısının) qutuları, eyni 0–1 kəsrlə, bütün kadrlarda tutduğu
+sahə; ən çox 4. Üz yoxdursa "uzler": [].
+Yalnız JSON qaytar: {"ortukler": [{"tip": "loqo|su_nisani|altyazi|zolaq|kanal_adi", "x0": 0.05, "y0": 0.03, "x1": 0.2, "y1": 0.11, "hereketli": false, "yazi": "..."}], "uzler": [{"x0": 0.3, "y0": 0.1, "x1": 0.7, "y1": 0.5}]}
+Örtük yoxdursa: {"ortukler": [], "uzler": [...]}.`;
 const kesr = v => (Number.isFinite(Number(v)) ? Math.max(0, Math.min(1, Number(v))) : NaN);
 function qutularOf(j) {
   const out = [];
@@ -115,7 +117,13 @@ async function gemini(file, { env = process.env, fetch: f = globalThis.fetch, lo
   // Yenə JSON deyilsə (2026-11-29, Misir klipi: yandırılmış yazı çox idi, iki cəhd də pozuldu) qutular xam cavabdan bir-bir oxunur.
   if (r.yox && r.raw) { const q = qutularXam(r.raw); if (q.length) return { qutular: q, xamdan: true }; }
   if (r.yox) return { xeta: r.yox };
-  return { qutular: qutularOf(r.j) };
+  return { qutular: qutularOf(r.j), uzler: uzlerOf(r.j) };
+}
+// Üzlərin qutuları (tapma sorğusunun «uzler» sahəsi) — təmizləmə yamasının əsas obyektə düşüb-düşmədiyi üçün.
+function uzlerOf(j) {
+  if (!Array.isArray(j?.uzler)) return null;   // sahə yoxdur — üzlər bilinmir (ehtiyat həndəsə)
+  return j.uzler.map(o => ({ x0: kesr(o?.x0), y0: kesr(o?.y0), x1: kesr(o?.x1), y1: kesr(o?.y1) }))
+    .filter(b => ![b.x0, b.y0, b.x1, b.y1].some(Number.isNaN) && b.x1 > b.x0 && b.y1 > b.y0).slice(0, 4);
 }
 
 // --- Tapma + qərar ------------------------------------------------------------------------------------------------------------
@@ -128,9 +136,26 @@ function birlesdir(gem = [], st = []) {
 }
 // Qutular → { sil } (montaj təmizləyir) və ya { redd: səbəb }. Zolaq/altyazı: kadrın eninə uzanan; aşağıdadırsa bizim blok örtür
 // (yerlesdir), ortadadırsa və hündürdürsə görüntünü korlayır — rədd. Mərkəzdəki böyük loqo və kadrın çoxunu tutan örtük — rədd.
-function qerar(qutular) {
+// Üz (koordinator, 2026-11-30; iş 46350760548): «BEANYMAN SPORTS» nişanı mənbədə danışanın sağ gözünün üstündə idi (x 0,55–0,85,
+// y 0,16–0,26), bulanıq yamaq üzün yarısını örtdü və video getdi. Örtük əsas obyektin üstündədirsə «təmizləndi» sayılmır: yamaq üzü
+// korlayır, kəsim isə üzü kəsər — klip götürülmür. Hədd: qutunun ≥ UZ_PAY-ı üzün üstündədir.
+const UZ_PAY = 0.2;
+const kesisme = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+function uzUstunde(b, uzler = []) {
+  const a = sahe(b);
+  return a > 0 && uzler.some(u => kesisme(b, u) / a >= UZ_PAY);
+}
+// uzler === null: üzlər bilinmir (Gemini cavab vermədi, cavab pozuldu) — ehtiyat həndəsə: kadrın orta-yuxarı hissəsinə (üz adətən oradadır)
+// düşən, kadrın ≥ 1%-ni tutan yama riskdir, klip götürülmür.
+const ORTA = { x0: 0.25, x1: 0.75, y0: 0.08, y1: 0.6 }, ORTA_SAHE = 0.01;
+function qerar(qutular, uzler = []) {
   const sil = [];
   for (const b of qutular || []) {
+    if (uzler === null && !(b.tip === "altyazi" || b.tip === "zolaq" || b.x1 - b.x0 >= 0.6) && sahe(b) >= ORTA_SAHE) {
+      const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
+      if (cx > ORTA.x0 && cx < ORTA.x1 && cy > ORTA.y0 && cy < ORTA.y1) return { redd: `${b.tip} kadrın orta hissəsindədir, üzlər bilinmir (Gemini cavab vermədi) — təmizləmə əsas obyekti korlaya bilər` };
+    }
+    if (uzUstunde(b, uzler || [])) return { redd: `${b.tip}${b.yazi ? ` «${b.yazi.slice(0, 30)}»` : ""} üzün üstündədir — təmizləmə əsas obyekti (üzü) korlayır` };
     const a = sahe(b), cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2, en = b.x1 - b.x0, hund = b.y1 - b.y0;
     const zolaq = b.tip === "altyazi" || b.tip === "zolaq" || en >= 0.6;
     if (zolaq) {
@@ -151,7 +176,8 @@ async function tap(file, { env = process.env, fetch: f = globalThis.fetch, log =
   const gm = await (deps.gemini || gemini)(file, { env, fetch: f, log, deps });
   const qutular = birlesdir(gm.qutular || [], st.qutular || []);
   const yol = gm.qutular ? (st.xeta ? "gemini" : "gemini+statik") : st.xeta ? "heç biri" : "statik";
-  return { ...qerar(qutular), qutular, yol, ...(gm.xeta ? { gemXeta: gm.xeta } : {}), ms: Date.now() - t0 };
+  const uzler = gm.uzler || null;
+  return { ...qerar(qutular, uzler), qutular, uzler, yol, ...(gm.xeta ? { gemXeta: gm.xeta } : {}), ms: Date.now() - t0 };
 }
 
 // --- Montaj: mənbə qutusu → çıxış kadrının pikselləri və filtr ---------------------------------------------------------------
@@ -483,6 +509,16 @@ async function main() {
   const out = (k, v) => process.env.GITHUB_OUTPUT && fs.appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
   // Yad görüntü yoxdursa (hava, xəbər kartı, şəkil) yoxlanacaq bir şey yoxdur.
   if (!meta.menbeVideo) { console.log("video: yad örtük yoxlaması — mənbə videosu yoxdur, lazım deyil"); out("ok", "1"); return; }
+  // Əsas obyekt (koordinator, 2026-11-30; iş 46350760548): təmizləmə yaması üzün üstündədirsə video getmir — Gemini sorğusu yoxdur,
+  // seçimin yazdığı qutular (xeber.json ortuk.sil, ortuk.uzler) ilə həndəsə. Seçim bunu artıq rədd edir; bu, başqa yoldan gələnə sığortadır.
+  try {
+    const o = JSON.parse(fs.readFileSync(path.join(path.dirname(path.resolve(a2)), "xeber.json"), "utf8")).ortuk;
+    const b = (o?.sil || []).find(q => uzUstunde(q, o?.uzler || []));
+    if (b) {
+      console.log(`::error::video: yad örtük yoxlaması — təmizləmə yaması üzün üstündədir (${b.tip}${b.yazi ? ` «${String(b.yazi).slice(0, 30)}»` : ""}); video heç bir şəbəkəyə getmir`);
+      out("ok", "0"); process.exitCode = 1; return;
+    }
+  } catch {}
   // Bizim yazılar montajın ASS faylından (sosial-video.yml VIDEO_ASS=1: video.ass videonun yanındadır). Fayl yoxdursa köhnə yol (Gemini hökmü).
   let bizim;
   try { bizim = assYazilar(fs.readFileSync(String(a1).replace(/\.mp4$/i, "") + ".ass", "utf8")); } catch {}
@@ -503,6 +539,6 @@ async function main() {
   process.exitCode = 1;
 }
 
-module.exports = { H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
+module.exports = { UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
   OCR_PROMPT, YOXLA_OCR, assYazilar, tutusdur, qapiVaxtlari, qatla, sozler, yaxin };
 if (require.main === module) main().catch(e => { console.error(`video-ortuk: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });

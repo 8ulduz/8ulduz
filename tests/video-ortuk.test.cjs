@@ -348,3 +348,36 @@ test("ortuk: the second permanent sample — the projector clip (preview run 462
   assert.match(VO.YOXLA_OCR, /montajda\s+qoyulan yazı .* səhnə deyil/s);
   assert.match(VO.YOXLA_OCR, /çəkilən əşyanın üzərindəki loqo nişan deyil/);
 });
+
+// Üz (koordinator, 2026-11-30; iş 46350760548): Mareskanın mətbuat konfransı, mənbə 480×852. «BEANYMAN SPORTS» nişanı danışanın sağ gözünün
+// üstündə idi — bulanıq yamaq üzün yarısını örtdü və video getdi. Qutular həmin işin xeber.json-undandır; üz mənbə kadrından ölçülüb.
+const ENSO_SIL = [{ x0: 0.55, y0: 0.16, x1: 0.85, y1: 0.26, tip: "kanal_adi", hereketli: false, yazi: "BEANYMAN SPORTS" },
+  { x0: 0.25, y0: 0.68, x1: 0.75, y1: 0.78, tip: "altyazi", hereketli: true, yazi: "Can I say..." },
+  { x0: 0.05, y0: 0.83, x1: 0.65, y1: 0.92, tip: "zolaq", hereketli: false, yazi: "FULL PRESS CONFERENCE ON" },
+  { x0: 0.794, y0: 0.039, x1: 1, y1: 0.085, tip: "statik" }];
+const ENSO_UZ = [{ x0: 0.1, y0: 0.05, x1: 0.72, y1: 0.55 }];
+test("ortuk: an overlay sitting on a face is not «cleaned» — the clip is refused in the pick (same Gemini request returns the faces); faces unknown → a patch in the middle-top of the frame is refused; the final gate re-checks the geometry without Gemini", async () => {
+  assert.match(VO.qerar(ENSO_SIL, ENSO_UZ).redd, /kanal_adi «BEANYMAN SPORTS» üzün üstündədir — təmizləmə əsas obyekti \(üzü\) korlayır/);
+  // Üz başqa yerdədir — adi təmizləmə.
+  assert.equal(VO.qerar(ENSO_SIL, [{ x0: 0.05, y0: 0.3, x1: 0.4, y1: 0.6 }]).sil.length, 4);
+  // Üzlər bilinmir (Gemini cavab vermədi): orta-yuxarıdakı yama rədd, kənardakı və aşağıdakı zolaq təmizlənir.
+  assert.match(VO.qerar(ENSO_SIL, null).redd, /üzlər bilinmir/);
+  assert.equal(VO.qerar(ENSO_SIL.slice(1), null).sil.length, 3);
+  // Gemini cavabı: «uzler» sahəsi yoxdursa — bilinmir (null), boş siyahı — üz yoxdur.
+  assert.equal(VO.uzlerOf({ ortukler: [] }), null);
+  assert.deepEqual(VO.uzlerOf({ uzler: [] }), []);
+  assert.deepEqual(VO.uzlerOf({ uzler: [{ x0: 0.1, y0: 0.05, x1: 0.72, y1: 0.55 }, { x0: 2, y0: 0, x1: 1, y1: 1 }] }), ENSO_UZ);
+  assert.match(VO.PROMPT, /"uzler"/);
+  // tap: eyni Gemini sorğusu üzləri qaytarır → rədd.
+  const r = await VO.tap("x.mp4", { env: {}, deps: { statik: () => ({ qutular: [] }), gemini: async () => ({ qutular: ENSO_SIL, uzler: ENSO_UZ }) } });
+  assert.match(r.redd || "", /üzün üstündədir/);
+  assert.deepEqual(r.uzler, ENSO_UZ);
+  // Son qapı: xeber.json-dakı qutular ilə (Gemini yoxdur) — çıxış 1.
+  const { spawnSync } = require("child_process");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ortuk-uz-"));
+  fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ title: "x", duration: 9, menbeVideo: true }));
+  fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "e", ortuk: { sil: ENSO_SIL, uzler: ENSO_UZ, yol: "gemini+statik", say: 4 } }));
+  const g = spawnSync(process.execPath, [path.resolve(".github/scripts/video-ortuk.cjs"), "yoxla", path.join(dir, "video.mp4"), path.join(dir, "video.json")], { env: { ...process.env, GEMINI_API_KEY: "", GITHUB_OUTPUT: "" }, encoding: "utf8" });
+  assert.equal(g.status, 1, g.stdout + g.stderr);
+  assert.match(g.stdout, /təmizləmə yaması üzün üstündədir \(kanal_adi «BEANYMAN SPORTS»\); video heç bir şəbəkəyə getmir/);
+});

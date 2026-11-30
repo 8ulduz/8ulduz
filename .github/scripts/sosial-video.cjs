@@ -812,7 +812,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
       if (r.redd) redd = r.redd;
       else {
         const xf = path.join(args.dir, "xeber.json"), j = JSON.parse(fs.readFileSync(xf, "utf8"));
-        j.ortuk = { sil: r.sil, yol: r.yol, say: r.qutular.length, ...(r.gemXeta ? { gemXeta: r.gemXeta } : {}) };
+        j.ortuk = { sil: r.sil, yol: r.yol, say: r.qutular.length, ...(Array.isArray(r.uzler) ? { uzler: r.uzler } : {}), ...(r.gemXeta ? { gemXeta: r.gemXeta } : {}) };
         fs.writeFileSync(xf, JSON.stringify(j, null, 1));
         log(`video: yad örtük — ${r.qutular.length ? `${r.qutular.length} örtük (${r.qutular.map(b => b.tip).join(", ")}), montajda təmizlənir` : "yoxdur"} (${r.yol}, ${Math.round(r.ms / 100) / 10} s)${gem}`);
         // Montajdan əvvəlki yoxlama hər klipdə, tapma «yoxdur» desə də: tapma ərəb altyazısını görməmişdi, son qapı OCR ilə tapdı və
