@@ -329,7 +329,15 @@ test("video: footage mode — clips fill 9:16 with the top clear; the lower bloc
   assert.match(fc, /\[5:a\]/, "səs loqodan sonrakı girişdir");
   // Kliplər olmadan əvvəlki kimi: rəngli fon, loqo [1], səs [2].
   const plain = V.ffmpegArgs({ tl: t, assFile: "v.ass", logo: "L.png", voiceFile: null, out: "o.mp4" });
-  assert.match(plain[plain.indexOf("-filter_complex") + 1], /^\[0:v\]format=rgb24,ass=v\.ass\[t\];\[1:v\]scale[\s\S]*\[2:a\]aformat/);
+  assert.match(plain[plain.indexOf("-filter_complex") + 1], /^\[0:v\]format=rgb24,ass=v\.ass:shaping=simple\[t\];\[1:v\]scale[\s\S]*\[2:a\]aformat/);
+  // Liqatura yoxdur (iş 46482747508: «filmi» ekranda «fılmi» idi — Roboto-nun «fi» liqaturası i-nin nöqtəsini udur): yazı həm
+  // görüntülü, həm görüntüsüz videoda (hava videosu da bu funksiyanı işlədir) libass-in sadə formalaşdırması ilə çəkilir.
+  const fcFoot = V.ffmpegArgs({ tl: t, p, assFile: "v.ass", logo: "L.png", voiceFile: null, out: "o.mp4", clips: ["a.mp4"] });
+  for (const a of [plain, fcFoot]) {
+    const fc = a[a.indexOf("-filter_complex") + 1];
+    assert.equal((fc.match(/ass=v\.ass/g) || []).length, 1);
+    assert.match(fc, /ass=v\.ass:shaping=simple\[t\]/, "ASS liqaturasız (shaping=simple)");
+  }
 });
 
 test("goruntu: clips keep the edit order; a query with no clip is never filled with a generic scene unless fewer than 3 clips; recent clips are skipped", async () => {

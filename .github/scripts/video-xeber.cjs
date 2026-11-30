@@ -697,7 +697,11 @@ function ortukKlip(c, ortuk, p) {
   const mm = k || m, yamaq = VO.yamaqlar(ortuk.sil, mm, W, H, blokUst);
   return { ...d, ...(k ? { kesim: k } : {}), ortuk: VO.filtr(ortuk.sil, mm, W, H, blokUst, COLOR.bg), ...(yamaq.length ? { yamaq } : {}) };
 }
-
+// Liqatura yoxdur (koordinator, 2026-11-30; iş 46482747508, «Bəlalı sevgi filmi»): Roboto-nun «fi» liqaturası i-nin nöqtəsini udur və
+// başlıq «fılmi», «fıkir», «fıziki» kimi oxunurdu (ASS-də mətn düzgün idi). libass-in sadə formalaşdırması (HarfBuzz-suz, FriBidi) liqatura
+// qurmur; mətn dəyişmir (son qapının OCR tutuşdurması eyni qalır). Ölçü: «fi», «ffi» düzəlir, sətrin eni eynidir. Azərbaycan latın və kiril
+// yazısı mürəkkəb formalaşdırma istəmir.
+const ASS_SHAPING = ":shaping=simple";
 // Hadisə klipi bitəndən sonra (sonluq): klipin son kadrı donur (tpad clone) və bulanır — sonluq klipin üstünə düşmür, klip təkrarlanmır.
 const SON_BULANIQ = 24;
 function sonKadr(tl) {
@@ -754,11 +758,11 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
   if (foot) {
     // Görüntülü video: loqo blokda sonluğa qədər (blokla birlikdə 0,3 s-də söner), sonluqda ortada böyük loqo (outroLogo).
     const o = tl.outro[0].toFixed(2), off = (tl.outro[0] + 0.3).toFixed(2), ol = outroLogo();
-    video = `${bg},ass=${assFile}[t];[${li}:v]split=2[l1][l2];`
+    video = `${bg},ass=${assFile}${ASS_SHAPING}[t];[${li}:v]split=2[l1][l2];`
       + `[l1]scale=-1:${LF.logoH}:flags=lanczos,format=rgba,fade=t=out:st=${o}:d=0.3:alpha=1[lg];[t][lg]overlay=${LF.textX}:${blok(p).logoY}:format=rgb:enable='lt(t,${off})'[t2];`
       + `[l2]scale=-1:${ol.h}:flags=lanczos,format=rgba,fade=t=in:st=${o}:d=0.3:alpha=1[lo];[t2][lo]overlay=${ol.x}:${ol.y}:format=rgb:enable='gte(t,${o})',format=yuv420p[v]`;
   } else {
-    video = `${bg},ass=${assFile}[t];[${li}:v]scale=-1:${L.logoH}:flags=lanczos,format=rgba[lg];[t][lg]overlay=${logoX()}:${logoY()}:format=rgb,format=yuv420p[v]`;
+    video = `${bg},ass=${assFile}${ASS_SHAPING}[t];[${li}:v]scale=-1:${L.logoH}:flags=lanczos,format=rgba[lg];[t][lg]overlay=${logoX()}:${logoY()}:format=rgb,format=yuv420p[v]`;
   }
   args.push("-filter_complex", `${video};${audio}`, "-map", "[v]", "-map", "[a]", "-t", D,
     "-c:v", "libx264", "-preset", "medium", "-profile:v", "high", "-level:v", "4.1", "-crf", "21", "-maxrate", "8M", "-bufsize", "16M",
