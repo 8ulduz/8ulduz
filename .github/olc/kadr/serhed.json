@@ -1,0 +1,1164 @@
+{
+ "say": {
+  "is": 204,
+  "video": 86,
+  "oxunus": 49,
+  "sessiz": 1,
+  "olculdu": 37,
+  "kesik": 20,
+  "duzelir": 20,
+  "redd": 0,
+  "tebii": 16,
+  "alinmadi": 0
+ },
+ "rows": [
+  {
+   "is": 46477283513,
+   "vaxt": "11-30T17:47",
+   "tur": "x",
+   "basliq": "Kriştiano Ronaldo Junior atası ilə birlikdə ilk məşqə gəlib",
+   "qrup": "3/orijinal",
+   "pencere": [
+    0,
+    15.59
+   ],
+   "soz": 3,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–15.6 s → 0.0–15.6 s: son səs davam edir, 7.8 s-də fasilə yoxdur (söz təsdiqlənmir) — yumşaq sönmə; başdan; sönmə 1 s (3 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    4.49,
+    4.57,
+    1
+   ],
+   "ilkSoz": [
+    3.25,
+    3.85,
+    1
+   ]
+  },
+  {
+   "is": 46471714080,
+   "vaxt": "11-30T17:17",
+   "tur": "kanal",
+   "basliq": "Flora Kərimovanın ifasında səslənən Bağışla mahnısı ilk dəfə",
+   "qrup": "3/orijinal",
+   "pencere": [
+    0,
+    25.35
+   ],
+   "soz": 16,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–25.4 s → 0.0–23.7 s: son səs ortasında idi → 23.7 s (sakit an); başdan; sönmə 0.56 s (16 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    12.87,
+    13.39
+   ],
+   "ilkSoz": [
+    0.27,
+    0.81
+   ]
+  },
+  {
+   "is": 46468820825,
+   "vaxt": "11-30T17:02",
+   "basliq": "Yevlaxda qəzada xəsarət alan 17 nəfərin adı - YENİLƏNDİ",
+   "qrup": "3/oxunus",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46460253451,
+   "vaxt": "11-30T16:17",
+   "tur": "kanal",
+   "basliq": "Oğuz rayonunda ağac kəsən şəxs saxlanılıb",
+   "qrup": "3/orijinal",
+   "pencere": [
+    0,
+    29.82
+   ],
+   "soz": 0,
+   "kesikBas": false,
+   "kesikSon": false,
+   "setir": "göstərilən 0.0–29.8 s → 0.0–29.8 s: son təbii; başdan (Whisper söz eşitmədi, enerji ilə)",
+   "hokm": "təbii"
+  },
+  {
+   "is": 46457304058,
+   "vaxt": "11-30T16:02",
+   "basliq": "Polis Oğuzda 100-dən çox ağac kəsən şəxsi saxlayıb",
+   "qrup": "3/orijinal",
+   "pencere": [
+    0,
+    29.71
+   ],
+   "soz": 0,
+   "kesikBas": false,
+   "kesikSon": false,
+   "setir": "göstərilən 0.0–29.7 s → 0.0–29.7 s: son təbii; başdan (Whisper söz eşitmədi, enerji ilə)",
+   "hokm": "təbii"
+  },
+  {
+   "is": 46454436500,
+   "vaxt": "11-30T15:47",
+   "tur": "dunya",
+   "basliq": "İzmirdə autizmli uşaqlara qarşı zorakılıq kameralara düşdü",
+   "qrup": "3/oxunus",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46445591400,
+   "vaxt": "11-30T15:02",
+   "tur": "kanal",
+   "basliq": "Metronun Cəfər Cabbarlı Xətai mənzilinin birinci yolu və yen",
+   "qrup": "1/orijinal",
+   "pencere": [
+    0,
+    27.38
+   ],
+   "soz": 60,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–27.4 s → 0.0–23.4 s: son söz ortasında idi → 23.4 s (sakit an); başdan; sönmə 0.5 s (60 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    26.86,
+    27.56,
+    1
+   ],
+   "ilkSoz": [
+    0,
+    0.26
+   ]
+  },
+  {
+   "is": 46437390910,
+   "vaxt": "11-30T14:17",
+   "tur": "x",
+   "basliq": "De'Entoni Meltonun üçlük xalı Stef Karini və azarkeşləri aya",
+   "qrup": "2/oxunus",
+   "pencere": [
+    0,
+    20.07
+   ],
+   "soz": 46,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–20.1 s → 0.0–19.5 s: son səs ortasında idi → 19.5 s (cümlə sonu); başdan; sönmə 0.5 s (46 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    19.58,
+    19.78,
+    1
+   ],
+   "ilkSoz": [
+    1.42,
+    2.02
+   ]
+  },
+  {
+   "is": 46428112666,
+   "vaxt": "11-30T13:24",
+   "tur": "kanal",
+   "basliq": "Qaraheybət poliqonunda hərbi helikopterin qəzaya uğramasında",
+   "qrup": "1/orijinal",
+   "pencere": [
+    0,
+    23.68
+   ],
+   "soz": 15,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–23.7 s → 0.0–21.6 s: son səs ortasında idi → 21.6 s (sakit an); başdan; sönmə 0.8 s (15 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    8.96,
+    9.4
+   ],
+   "ilkSoz": [
+    0,
+    0.54
+   ]
+  },
+  {
+   "is": 46426960539,
+   "vaxt": "11-30T13:17",
+   "tur": "kanal",
+   "basliq": "Bakıda avtobusdakı sərnişinin səhhəti qəfil pisləşib",
+   "qrup": "3/orijinal",
+   "pencere": [
+    3.6,
+    59
+   ],
+   "soz": 0,
+   "kesikBas": false,
+   "kesikSon": false,
+   "setir": "göstərilən 3.6–59.0 s → 3.6–59.0 s: son təbii; baş təbii; giriş 0.15 s; sönmə 0.5 s (Whisper söz eşitmədi, enerji ilə)",
+   "hokm": "təbii"
+  },
+  {
+   "is": 46423214417,
+   "vaxt": "11-30T12:55",
+   "tur": "kanal",
+   "basliq": "Qaraheybət poliqonunda hərbi helikopterin qəzaya uğramasında",
+   "qrup": "1/orijinal",
+   "pencere": [
+    0,
+    23.7
+   ],
+   "soz": 15,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–23.7 s → 0.0–21.6 s: son səs ortasında idi → 21.6 s (sakit an); başdan; sönmə 0.8 s (15 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    8.96,
+    9.4
+   ],
+   "ilkSoz": [
+    0,
+    0.54
+   ]
+  },
+  {
+   "is": 46422078220,
+   "vaxt": "11-30T12:47",
+   "tur": "kanal",
+   "basliq": "Albaniyada etiraz aksiyası zamanı müxalifət deputatı vurulub",
+   "qrup": "2/altyazi",
+   "pencere": [
+    0,
+    46.1
+   ],
+   "soz": 34,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–46.1 s → 0.0–45.7 s: son səs ortasında idi → 45.7 s (cümlə sonu); başdan; sönmə 0.5 s (34 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    46.02,
+    46.12,
+    1
+   ],
+   "ilkSoz": [
+    0,
+    1.22
+   ]
+  },
+  {
+   "is": 46419262421,
+   "vaxt": "11-30T12:30",
+   "tur": "x",
+   "basliq": "Qıy Santosun son saniyə qolu və komanda yoldaşlarının reaksi",
+   "qrup": "2/oxunus",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46417249041,
+   "vaxt": "11-30T12:17",
+   "basliq": "Metro istifadəçilərinə ŞAD XƏBƏR",
+   "qrup": "3/oxunus",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46414753035,
+   "vaxt": "11-30T12:02",
+   "tur": "hesab",
+   "basliq": "BMW mühərrikləri üçün təmizləyici qatqı nümayiş etdirilib",
+   "qrup": "2/altyazi",
+   "pencere": [
+    0,
+    59
+   ],
+   "soz": 155,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–59.0 s → 0.0–57.0 s: son söz ortasında idi → 57.0 s (cümlə sonu); başdan; sönmə 0.8 s (155 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    58.72,
+    58.98,
+    1
+   ],
+   "ilkSoz": [
+    0,
+    0.42
+   ]
+  },
+  {
+   "is": 46411594815,
+   "vaxt": "11-30T11:41",
+   "basliq": "Sumqayıtda avtobusun yanma səbəbi məlum oldu – DETALLAR",
+   "qrup": "3/oxunus",
+   "pencere": [
+    0,
+    16.97
+   ],
+   "soz": 0,
+   "kesikBas": false,
+   "kesikSon": false,
+   "setir": "göstərilən 0.0–17.0 s → 0.0–17.0 s: son təbii; başdan; sönmə 0.5 s (Whisper söz eşitmədi, enerji ilə)",
+   "hokm": "təbii"
+  },
+  {
+   "is": 46405980549,
+   "vaxt": "11-30T11:05",
+   "tur": "kanal",
+   "basliq": "Aktyor Şahin Nəsirovun evsiz olması ilə bağlı iddialar yayıl",
+   "qrup": "3/oxunus",
+   "pencere": [
+    0,
+    21.9
+   ],
+   "soz": 0,
+   "kesikBas": false,
+   "kesikSon": false,
+   "setir": "göstərilən 0.0–21.9 s → 0.0–21.9 s: son təbii; başdan; sönmə 0.5 s (Whisper söz eşitmədi, enerji ilə)",
+   "hokm": "təbii"
+  },
+  {
+   "is": 46403333756,
+   "vaxt": "11-30T10:47",
+   "tur": "x",
+   "basliq": "Formula 1 Katar Qran Prisində Lyuis Hemilton və Şarl Lekler ",
+   "qrup": "2/oxunus",
+   "pencere": [
+    0,
+    14.67
+   ],
+   "soz": 48,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–14.7 s → 0.0–11.5 s: son səs ortasında idi → 11.5 s (sakit an); başdan; sönmə 0.8 s (48 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    13.88,
+    14.4,
+    1
+   ],
+   "ilkSoz": [
+    0,
+    0.14
+   ]
+  },
+  {
+   "is": 46401015253,
+   "vaxt": "11-30T10:32",
+   "tur": "kanal",
+   "basliq": "Qaraheybət aviasiya poliqonunda hərbi helikopterin qəzaya uğ",
+   "qrup": "2/oxunus",
+   "pencere": [
+    0,
+    23.68
+   ],
+   "soz": 15,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–23.7 s → 0.0–21.6 s: son səs ortasında idi → 21.6 s (sakit an); başdan; sönmə 0.8 s (15 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    8.96,
+    9.4
+   ],
+   "ilkSoz": [
+    0,
+    0.54
+   ]
+  },
+  {
+   "is": 46398661246,
+   "vaxt": "11-30T10:17",
+   "basliq": "Yevlaxda qəzada xəsarət alan şəxslərdən 13-ü evə buraxılıb -",
+   "qrup": "3/oxunus",
+   "pencere": [
+    0,
+    13.73
+   ],
+   "soz": 0,
+   "kesikBas": false,
+   "kesikSon": false,
+   "setir": "göstərilən 0.0–13.7 s → 0.0–13.7 s: son təbii; başdan; sönmə 0.5 s (Whisper söz eşitmədi, enerji ilə)",
+   "hokm": "təbii"
+  },
+  {
+   "is": 46396260368,
+   "vaxt": "11-30T10:02",
+   "basliq": "Kürdəmirdə qaz partlayışı evi külə döndərdi",
+   "qrup": "2/altyazi",
+   "pencere": [
+    0,
+    13.73
+   ],
+   "soz": 11,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–13.7 s → 0.0–13.7 s: son səs davam edir, 6.9 s-də fasilə yoxdur (söz təsdiqlənmir) — yumşaq sönmə; başdan; sönmə 1 s (11 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    2.8,
+    3,
+    1
+   ],
+   "ilkSoz": [
+    0.78,
+    1.02
+   ]
+  },
+  {
+   "is": 46393915339,
+   "vaxt": "11-30T09:47",
+   "tur": "x",
+   "basliq": "Salvador qüvvələri Haitidəki əməliyyat zamanı robot it texno",
+   "qrup": "3/oxunus",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46386909809,
+   "vaxt": "11-30T09:02",
+   "tur": "x",
+   "basliq": "Mason Qrinvud Kadıköydə gözəl qolu ilə azarkeşləri sevindiri",
+   "qrup": "3/oxunus",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46384785972,
+   "vaxt": "11-30T08:47",
+   "tur": "dunya",
+   "basliq": "Rusiyanın Puşkino şəhərində yaşayış binasında güclü yanğın b",
+   "qrup": "3/oxunus",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46382644074,
+   "vaxt": "11-30T08:32",
+   "tur": "kanal",
+   "basliq": "Yevlaxda sərnişin avtobusu ilə yük maşını toqquşub",
+   "qrup": "3/oxunus",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46378397012,
+   "vaxt": "11-30T08:02",
+   "tur": "kanal",
+   "basliq": "Abşeron rayonunda yol kənarında saxlanılan avtomobil tamamil",
+   "qrup": "3/orijinal",
+   "pencere": [
+    0,
+    9.37
+   ],
+   "soz": 0,
+   "kesikBas": false,
+   "kesikSon": false,
+   "setir": "göstərilən 0.0–9.4 s → 0.0–9.4 s: son təbii; başdan; sönmə 0.5 s (Whisper söz eşitmədi, enerji ilə)",
+   "hokm": "təbii"
+  },
+  {
+   "is": 46376485853,
+   "vaxt": "11-30T07:47",
+   "tur": "kanal",
+   "basliq": "İspaniyanın Baş naziri Pedro Sançes parlament seçkisində məğ",
+   "qrup": "2/oxunus",
+   "pencere": [
+    0,
+    18.3
+   ],
+   "soz": 29,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–18.3 s → 0.0–17.3 s: son səs ortasında idi → 17.3 s (sakit an); başdan; sönmə 0.66 s (29 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    17.86,
+    18.18,
+    1
+   ],
+   "ilkSoz": [
+    2.52,
+    3.08
+   ]
+  },
+  {
+   "is": 46374550000,
+   "vaxt": "11-30T07:32",
+   "tur": "hesab",
+   "basliq": "Tayqaya balıq ovuna gedən turistlərin səyahət macərası",
+   "qrup": "2/oxunus",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46372643010,
+   "vaxt": "11-30T07:17",
+   "tur": "x",
+   "basliq": "İştirakçı, Ömər Halisdəmir sualına əmin olmadığı üçün hörmət",
+   "qrup": "2/oxunus",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46370774419,
+   "vaxt": "11-30T07:02",
+   "tur": "dunya",
+   "basliq": "İstanbulda gəmi təmiri zavodunda yanğın baş verib",
+   "qrup": "3/orijinal",
+   "pencere": [
+    0,
+    59
+   ],
+   "soz": 0,
+   "kesikBas": false,
+   "kesikSon": false,
+   "setir": "göstərilən 0.0–59.0 s → 0.0–59.0 s: son təbii; başdan (Whisper söz eşitmədi, enerji ilə)",
+   "hokm": "təbii"
+  },
+  {
+   "is": 46368344131,
+   "vaxt": "11-30T06:43",
+   "tur": "kanal",
+   "basliq": "Bakıda avtobus sürücüsü yağışlı havada yolda qalan moped sür",
+   "qrup": "3/oxunus",
+   "pencere": [
+    0,
+    14.2
+   ],
+   "soz": 0,
+   "kesikBas": false,
+   "kesikSon": false,
+   "setir": "göstərilən 0.0–14.2 s → 0.0–14.2 s: son təbii; başdan; sönmə 0.5 s (Whisper söz eşitmədi, enerji ilə)",
+   "hokm": "təbii"
+  },
+  {
+   "is": 46363608653,
+   "vaxt": "11-30T06:02",
+   "tur": "hesab",
+   "basliq": "Avtomobil mühərrikində yaranan çöküntülərin təmizlənməsi pro",
+   "qrup": "2/altyazi",
+   "pencere": [
+    0,
+    59
+   ],
+   "soz": 112,
+   "kesikBas": false,
+   "kesikSon": false,
+   "setir": "göstərilən 0.0–59.0 s → 0.0–59.0 s: son təbii; başdan (112 söz)",
+   "hokm": "təbii"
+  },
+  {
+   "is": 46361961973,
+   "vaxt": "11-30T05:47",
+   "tur": "dunya",
+   "basliq": "İstanbulda yağlı yolda 10 avtomobilin iştirakı ilə zəncirvar",
+   "qrup": "3/oxunus",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46360313299,
+   "vaxt": "11-30T05:32",
+   "tur": "kanal",
+   "basliq": "Türkiyədəki yarışmada iştirak edən gənc qızın ağır həyat hek",
+   "qrup": "2/oxunus",
+   "pencere": [
+    0,
+    26.27
+   ],
+   "soz": 39,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–26.3 s → 0.0–25.8 s: son səs ortasında idi → 25.8 s (cümlə sonu); başdan; sönmə 0.5 s (39 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    26.2,
+    26.46,
+    1
+   ],
+   "ilkSoz": [
+    0.08,
+    0.46
+   ]
+  },
+  {
+   "is": 46358626843,
+   "vaxt": "11-30T05:17",
+   "tur": "x",
+   "basliq": "22 yaşlı Zeynep Mestan Turgutluspor-un baş məşqçisi kimi ilk",
+   "qrup": "3/oxunus",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46355502721,
+   "vaxt": "11-30T04:47",
+   "tur": "dunya",
+   "basliq": "İstanbulda sürücülər arasında siqnal davası kameraya düşdü",
+   "qrup": "3/orijinal",
+   "pencere": [
+    0,
+    45.73
+   ],
+   "soz": 20,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–45.7 s → 0.0–45.7 s: son səs davam edir, 8.0 s-də fasilə yoxdur (söz təsdiqlənmir) — yumşaq sönmə; başdan; sönmə 1 s (20 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    27.72,
+    27.98,
+    1
+   ],
+   "ilkSoz": [
+    11.02,
+    11.52,
+    1
+   ]
+  },
+  {
+   "is": 46353933449,
+   "vaxt": "11-30T04:32",
+   "tur": "kanal",
+   "basliq": "Neymar Braziliya çempionatında karyerasının 500-cü və 501-ci",
+   "qrup": "2/oxunus",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46352336005,
+   "vaxt": "11-30T04:17",
+   "tur": "kanal",
+   "basliq": "Xızı rayonunda Dövlət Sərhəd Xidmətinin hərbi helikopterinin",
+   "qrup": "2/altyazi",
+   "pencere": [
+    0,
+    36.13
+   ],
+   "soz": 8,
+   "kesikBas": false,
+   "kesikSon": false,
+   "setir": "göstərilən 0.0–36.1 s → 0.0–36.1 s: son təbii; başdan (8 söz)",
+   "hokm": "təbii"
+  },
+  {
+   "is": 46350760548,
+   "vaxt": "11-30T04:02",
+   "tur": "x",
+   "basliq": "Enso Mareska Mançester Yunayted oyunu sonrası üzr gözlədiklə",
+   "qrup": "3/oxunus",
+   "pencere": [
+    0,
+    8.88
+   ],
+   "soz": 25,
+   "kesikBas": false,
+   "kesikSon": false,
+   "setir": "göstərilən 0.0–8.9 s → 0.0–8.9 s: son təbii; başdan (25 söz)",
+   "hokm": "təbii"
+  },
+  {
+   "is": 46302890178,
+   "vaxt": "11-29T19:47",
+   "tur": "kanal",
+   "basliq": "Xocalının Qızıloba kəndində Azərbaycan ordusunun helikopterl",
+   "qrup": "1/orijinal",
+   "pencere": [
+    0,
+    29.33
+   ],
+   "soz": 78,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–29.3 s → 0.0–28.3 s: son söz ortasında idi → 28.3 s (söz arası); başdan; sönmə 0.8 s (78 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    28.94,
+    29.78
+   ],
+   "ilkSoz": [
+    0.14,
+    1.08
+   ]
+  },
+  {
+   "is": 46301505178,
+   "vaxt": "11-29T19:32",
+   "tur": "kanal",
+   "basliq": "Türkiyəli müğənni Soner Sarıkabadayı Bakıda media qarşısına ",
+   "qrup": "3/orijinal",
+   "pencere": [
+    0,
+    59
+   ],
+   "soz": 145,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–59.0 s → 0.0–57.4 s: son söz ortasında idi → 57.4 s (cümlə sonu); başdan; sönmə 0.5 s (145 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    58.66,
+    59.28
+   ],
+   "ilkSoz": [
+    0,
+    0.44
+   ]
+  },
+  {
+   "is": 46300086667,
+   "vaxt": "11-29T19:17",
+   "tur": "x",
+   "basliq": "Melburndakı konsertdə şəkil çəkdirmək istəyən azarkeş ikinci",
+   "qrup": "3/orijinal",
+   "pencere": [
+    0,
+    18.03
+   ],
+   "soz": 0,
+   "kesikBas": false,
+   "kesikSon": false,
+   "setir": "göstərilən 0.0–18.0 s → 0.0–18.0 s: son təbii; başdan; sönmə 0.5 s (Whisper söz eşitmədi, enerji ilə)",
+   "hokm": "təbii"
+  },
+  {
+   "is": 46298629239,
+   "vaxt": "11-29T19:02",
+   "tur": "dunya",
+   "basliq": "İstanbulun Çatalca rayonunda baş verən sel fəlakəti nəticəsi",
+   "qrup": "3/oxunus",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46297242736,
+   "vaxt": "11-29T18:47",
+   "tur": "kanal",
+   "basliq": "Paytaxtda yerüstü piyada keçidi təhlükəli vəziyyətdədir",
+   "qrup": "3/oxunus",
+   "pencere": [
+    0,
+    21.03
+   ],
+   "soz": 33,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–21.0 s → 0.0–19.8 s: son səs ortasında idi → 19.8 s (cümlə sonu); başdan; sönmə 0.5 s (33 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    20.3,
+    20.7,
+    1
+   ],
+   "ilkSoz": [
+    0.65,
+    1.09
+   ]
+  },
+  {
+   "is": 46294422147,
+   "vaxt": "11-29T18:17",
+   "tur": "x",
+   "basliq": "Formula 1 pilotu Corc Rassell Qətər Qran-prisində yarışına m",
+   "qrup": "2/altyazi",
+   "pencere": [
+    0,
+    16.57
+   ],
+   "soz": 23,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–16.6 s → 0.0–14.9 s: son söz ortasında idi → 14.9 s (sakit an); başdan; sönmə 0.52 s (23 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    16.39,
+    16.67,
+    1
+   ],
+   "ilkSoz": [
+    0,
+    0.36,
+    1
+   ]
+  },
+  {
+   "is": 46292972105,
+   "vaxt": "11-29T18:02",
+   "tur": "kanal",
+   "basliq": "Toy sahibi ofisiantlarla birlikdə rəqs edib",
+   "qrup": "3/oxunus",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46291129893,
+   "vaxt": "11-29T17:42",
+   "tur": "kanal",
+   "basliq": "Paytaxtda yol qəzası səbəbindən hərəkətdə sıxlıq yaranıb",
+   "qrup": "3/oxunus",
+   "pencere": [
+    0,
+    21.8
+   ],
+   "soz": 5,
+   "kesikBas": false,
+   "kesikSon": false,
+   "setir": "göstərilən 0.0–21.8 s → 0.0–21.8 s: son təbii; başdan (5 söz)",
+   "hokm": "təbii"
+  },
+  {
+   "is": 46283197337,
+   "vaxt": "11-29T16:17",
+   "basliq": "“Qarabağ” 5 oyun sonra qələbə qazandı",
+   "qrup": "1/orijinal",
+   "pencere": [
+    0,
+    11.37
+   ],
+   "soz": 13,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–11.4 s → 0.0–10.3 s: son söz ortasında idi → 10.3 s (sakit an); başdan; sönmə 0.8 s (13 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    10.64,
+    11.58,
+    1
+   ],
+   "ilkSoz": [
+    0,
+    0.38
+   ]
+  },
+  {
+   "is": 46280397051,
+   "vaxt": "11-29T15:47",
+   "tur": "kanal",
+   "basliq": "aktyor Şahin Nəsirov küçə həyatı yaşayır",
+   "qrup": "3/orijinal",
+   "pencere": [
+    0,
+    17.57
+   ],
+   "soz": 4,
+   "kesikBas": false,
+   "kesikSon": false,
+   "setir": "göstərilən 0.0–17.6 s → 0.0–17.6 s: son təbii; başdan (4 söz)",
+   "hokm": "təbii"
+  },
+  {
+   "is": 46266684272,
+   "vaxt": "11-29T13:17",
+   "basliq": "“Şamaxı” öz meydanında qələbə qazandı",
+   "qrup": "3/orijinal",
+   "pencere": [
+    0,
+    14.93
+   ],
+   "soz": 29,
+   "kesikBas": false,
+   "kesikSon": true,
+   "setir": "göstərilən 0.0–14.9 s → 0.0–12.0 s: son səs ortasında idi → 12.0 s (cümlə sonu); başdan; sönmə 0.8 s (29 söz)",
+   "hokm": "düzəlir",
+   "sonSoz": [
+    14.4,
+    14.84,
+    1
+   ],
+   "ilkSoz": [
+    0,
+    0.36
+   ]
+  },
+  {
+   "is": 46261520131,
+   "vaxt": "11-29T12:17",
+   "tur": "dunya",
+   "basliq": "Sanliurfada borc yalniz davasi pala qovgasi ile bitdi",
+   "qrup": "3/orijinal",
+   "pencere": [
+    0,
+    59
+   ],
+   "soz": 0,
+   "kesikBas": false,
+   "kesikSon": false,
+   "setir": "klipdə səs yoxdur, yoxlanmadı",
+   "hokm": "səs yoxdur"
+  },
+  {
+   "is": 46256236463,
+   "vaxt": "11-29T11:14",
+   "tur": "kanal",
+   "basliq": "Türkiyədə naməlum pilotsuz uçuş aparatının partlaması evlərə",
+   "qrup": "3/oxunus",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46253691169,
+   "vaxt": "11-29T10:43",
+   "tur": "dunya",
+   "basliq": "Çatalcada güclü yağış dərəni daşdırdı",
+   "qrup": "2/oxunus",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46251609104,
+   "vaxt": "11-29T10:17",
+   "tur": "kanal",
+   "basliq": "Bakı ilə Sumqayıt arasında avtobus zolağı salınacaq",
+   "qrup": "3/orijinal",
+   "pencere": [
+    0,
+    36.6
+   ],
+   "soz": 0,
+   "kesikBas": false,
+   "kesikSon": false,
+   "setir": "göstərilən 0.0–36.6 s → 0.0–36.6 s: son təbii; başdan (Whisper söz eşitmədi, enerji ilə)",
+   "hokm": "təbii"
+  },
+  {
+   "is": 46249147495,
+   "vaxt": "11-29T09:47",
+   "tur": "x",
+   "basliq": "Los-Ancelesdə 5.0 bal gücündə zəlzələ zamanı hava hərəkəti d",
+   "qrup": "2/oxunus",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46246696759,
+   "vaxt": "11-29T09:17",
+   "tur": "kanal",
+   "basliq": "Ukrayna dronları Rusiyanın bir neçə bölgəsindəki hərbi poliq",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46244290962,
+   "vaxt": "11-29T08:47",
+   "basliq": "Cəlilabadda fərdi yaşayış evi yanaraq külə döndü - Anbaan vi",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46241919005,
+   "vaxt": "11-29T08:17",
+   "basliq": "Rusiya Ukraynaya 140 PUA ilə hücum edib, HHM qüvvələri 101 P",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46239631541,
+   "vaxt": "11-29T07:47",
+   "tur": "x",
+   "basliq": "Məşhur və sürətli superulduz Bronson Reed-in xatirəsinə təsi",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46230683223,
+   "vaxt": "11-29T05:47",
+   "tur": "dunya",
+   "basliq": "Antalyada motokurye sifarişçisi qadına hücum edərək xəstəxan",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46228520823,
+   "vaxt": "11-29T05:17",
+   "tur": "kanal",
+   "basliq": "Mançester Yunayted İngiltərə Premyer Liqasında antirekorda i",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46226350666,
+   "vaxt": "11-29T04:47",
+   "tur": "x",
+   "basliq": "Boluda çamura bataraq köməksiz qalan mikroavtobusun sürücüsü",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46182963415,
+   "vaxt": "11-28T19:47",
+   "basliq": "Rusiya Kiyevə dronlarla hücum edib",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46175081354,
+   "vaxt": "11-28T18:17",
+   "tur": "dunya",
+   "basliq": "Pəruda maskalı dəstə zirehli avtomobili atəşə tutaraq soyub",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46169713532,
+   "vaxt": "11-28T17:17",
+   "tur": "kanal",
+   "basliq": "Gəncədə yağışdan sonra Mehrablı küçəsi keçilməz vəziyyətə dü",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46164399695,
+   "vaxt": "11-28T16:17",
+   "tur": "x",
+   "basliq": "Heinz şirkəti saxtakarlığın qarşısını almaq üçün məşhur ketç",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46161682080,
+   "vaxt": "11-28T15:47",
+   "tur": "dunya",
+   "basliq": "Liverpulda Range Rover markalı avtomobil qonşunun evinə çırp",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46159045910,
+   "vaxt": "11-28T15:17",
+   "tur": "kanal",
+   "basliq": "Gəncə Dövlət Filarmoniyasının binasında çökmələr qeydə alını",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46156496683,
+   "vaxt": "11-28T14:47",
+   "tur": "kanal",
+   "basliq": "Mərakeşdə məscidlərdə yağış duaları qılınıb",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46153580660,
+   "vaxt": "11-28T14:13",
+   "tur": "x",
+   "basliq": "Santyaqo Rodriges 92-ci dəqiqədə qol vuraraq komandasına qəl",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46151327407,
+   "vaxt": "11-28T13:47",
+   "tur": "dunya",
+   "basliq": "Gaziantepde iki avtomobilin toqquşma anı kameraya düşdü",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46148917799,
+   "vaxt": "11-28T13:18",
+   "tur": "kanal",
+   "basliq": "Batumidə futbol azarkeşləri arasında qarşıdurma yaşanıb",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46139216805,
+   "vaxt": "11-28T11:18",
+   "tur": "dunya",
+   "basliq": "Nevsehirde hafif ticari arac ile otomobilin carpistigi kaza ",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46136832861,
+   "vaxt": "11-28T10:47",
+   "tur": "kanal",
+   "basliq": "Xaçmazda avtomobilin ağaca çırpılması nəticəsində sürücü xil",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46132146383,
+   "vaxt": "11-28T09:47",
+   "tur": "x",
+   "basliq": "Hatayda canlı yayımda polisə təhqir yağdıran şəxs saxlanıldı",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46125078022,
+   "vaxt": "11-28T08:17",
+   "tur": "dunya",
+   "basliq": "ABŞ ordusu Ayovada 5 tonluq partlayıcı ehtiyatını nəzarətli ",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46122782307,
+   "vaxt": "11-28T07:47",
+   "tur": "kanal",
+   "basliq": "Ukrayna qüvvələri Rusiyanın iki neft obyektinə zərbə endirib",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46118208852,
+   "vaxt": "11-28T06:47",
+   "tur": "kanal",
+   "basliq": "Baku Electronicsin endirim kampaniyasında qiymət dəyişikliyi",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46115888768,
+   "vaxt": "11-28T06:17",
+   "tur": "x",
+   "basliq": "Beşiktaş Başkanı Serdal Adalı, UEFA maçı sonrası Gürcistan p",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46111396221,
+   "vaxt": "11-28T05:17",
+   "tur": "dunya",
+   "basliq": "Kayseride oteldə qadını bıçaqlayıb beşinci mərtəbədən atan ş",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46109134962,
+   "vaxt": "11-28T04:47",
+   "tur": "kanal",
+   "basliq": "Sumqayıtda metal zavodunda partlayışdan sonra yanğın başlayı",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46106815290,
+   "vaxt": "11-28T04:17",
+   "tur": "x",
+   "basliq": "Ohayo ştatında yük maşınının idarəetməni itirərək aşmaqdan s",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46059103635,
+   "vaxt": "11-27T19:47",
+   "tur": "x",
+   "basliq": "Müğənni Tayla Bostondakı şousunda ADÉLA-nın mahnısını canlı ",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46055699462,
+   "vaxt": "11-27T19:17",
+   "tur": "kanal",
+   "basliq": "Abşeronda keçirilən əməliyyat zamanı 8 nəfər saxlanılıb",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46052110688,
+   "vaxt": "11-27T18:47",
+   "basliq": "Rəşad Sadıqovla Vernidub bir-birinə barmaq silkələdi",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  },
+  {
+   "is": 46048395536,
+   "vaxt": "11-27T18:17",
+   "basliq": "Azərbaycanda zavodda güclü partlayış oldu - Hadisə yerindən ",
+   "qrup": "",
+   "hokm": "oxunuşlu — mənbənin səsi eşidilmir"
+  }
+ ]
+}
