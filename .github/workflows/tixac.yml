@@ -51,6 +51,12 @@ jobs:
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: node .github/scripts/tixac-paylas.cjs sinaq "" tixac-kart --hesab
+      - name: CHROME-OLCU (müvəqqəti)
+        run: |
+          google-chrome --version; fc-list | wc -l; ls ~/.cache/fontconfig 2>/dev/null | wc -l
+          for v in "" "" "--no-zygote" "--disable-features=DbusSecretPortal" ; do TIXAC_CHROME_ARGS="$v" node .github/scripts/tixac-paylas.cjs sinaq "" /tmp/k | cut -c1-120; echo "  ^ [$v]"; done
+          DBUS_SESSION_BUS_ADDRESS=disabled: node .github/scripts/tixac-paylas.cjs sinaq "" /tmp/k | cut -c1-120; echo "  ^ dbus disabled"
+          strace -V >/dev/null 2>&1 && echo strace var
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         with:
           name: tixac-kart
