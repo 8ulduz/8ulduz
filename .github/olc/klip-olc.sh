@@ -10,7 +10,7 @@ for id in 46403333756 46350760548; do
   mvurl=$(jq -r '.menbeVideo.url' $d/xeber.json); file=$(jq -r '.menbeVideo.file' $d/xeber.json)
   curl -sfL -A "Mozilla/5.0" "$mvurl" -o $d/$file || { echo "$id: klip yüklənmədi"; continue; }
   ffprobe -v error -show_entries format=duration -of csv=p=0 $d/$file
-  VIDEO_SES=0 node .github/scripts/video-xeber.cjs $d/xeber.json /tmp/out/$id-sonra.mp4 2>&1 | grep "video:" | cut -c1-400
+  VIDEO_SES=0 node .github/scripts/video-xeber.cjs $d/xeber.json $d/sonra.mp4 2>&1 | grep "video:" | cut -c1-400; mv $d/sonra.mp4 /tmp/out/$id-sonra.mp4; mv $d/sonra.json /tmp/out/$id-sonra.json
   jq -c '{duration,klipDur,klipSon,klipBas,kadrlar,parts}' /tmp/out/$id-sonra.json
   E=$(jq -r .duration $d/video.json); S=$(jq -r .duration /tmp/out/$id-sonra.json); K=$(jq -r .klipSon /tmp/out/$id-sonra.json)
   # Əvvəl: sonluğun ortası və son kadr; sonra: klipin son 0,3 s-i və sonluğun ortası.
