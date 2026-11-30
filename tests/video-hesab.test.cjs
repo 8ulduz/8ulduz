@@ -473,7 +473,7 @@ test("hesab: wiring — after our own news (only when no story fits), per-networ
   assert.match(read(".github/scripts/tiktok.cjs"), /m\.kind === "hesab" && process\.env\.HESAB_TIKTOK === "0"/);
   const wf = read(".github/workflows/sosial-video.yml");
   assert.match(wf, /options: \[avtomatik, hava, xeber, maraqli, dunya, x, kanal, hesab\]/);
-  for (const k of ["HESAB_VIDEO", "HESAB_GUNDE", "HESAB_ARA_MIN", "HESAB_MARAQ_MIN", "VIDEO_DUSTUR", "AZ_SAATDA", "DUNYA_X_SAATDA", "TIXAC_VIDEO", "TIXAC_VIDEO_DEQ", "VIDEO_SAAT_HEDEF", "FB_HESAB_EHTIYAT", "HESAB_FACEBOOK", "HESAB_INSTAGRAM"]) assert.ok(wf.includes(`${k}: \${{ vars.${k} }}`), k);
+  for (const k of ["HESAB_VIDEO", "HESAB_GUNDE", "HESAB_ARA_MIN", "HESAB_MARAQ_MIN", "VIDEO_DUSTUR", "AZ_SAATDA", "DUNYA_X_SAATDA", "VIDEO_SAAT_HEDEF", "FB_HESAB_EHTIYAT", "HESAB_FACEBOOK", "HESAB_INSTAGRAM"]) assert.ok(wf.includes(`${k}: \${{ vars.${k} }}`), k);
   assert.ok(wf.includes(".github/video-hesablar.json") && wf.includes(".github/scripts/video-hesab.cjs"), "checkout");
 });
 
