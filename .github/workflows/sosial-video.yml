@@ -301,9 +301,20 @@ jobs:
           HESAB_VIDEO: ${{ vars.HESAB_VIDEO }}
           HESAB_GUNDE: ${{ vars.HESAB_GUNDE }}
           HESAB_ARA_MIN: ${{ vars.HESAB_ARA_MIN }}
+          # Maraq qapısı (2026-11-30): oxşar hesabın videosu Azərbaycan tamaşaçısı üçün bal HESAB_MARAQ_MIN-dən (4) aşağıdırsa getmir.
+          HESAB_MARAQ_MIN: ${{ vars.HESAB_MARAQ_MIN }}
+          # Gündəlik düstur (2026-11-30; sosial-video.cjs dustur): saatda VIDEO_SAAT_HEDEF (4), Azərbaycan hadisəsi AZ_SAATDA (2), dünya/X
+          # DUNYA_X_SAATDA (1), hesab HESAB_GUNDE (5) / HESAB_ARA_MIN (180). Söndürmək: VIDEO_DUSTUR=0 (əvvəlki sıra).
+          VIDEO_DUSTUR: ${{ vars.VIDEO_DUSTUR }}
+          AZ_SAATDA: ${{ vars.AZ_SAATDA }}
+          DUNYA_X_SAATDA: ${{ vars.DUNYA_X_SAATDA }}
+          # Xidmət videoları (sahib, 2026-11-30): məzənnə və hava proqnozu xəbərindən video yoxdur; tıxac yalnız real vaxtda — dərcdən
+          # TIXAC_VIDEO_DEQ (30) dəqiqə keçməyibsə, növbədən qabaq. TIXAC_VIDEO=0 — növbədən qabaq keçid yoxdur.
+          TIXAC_VIDEO: ${{ vars.TIXAC_VIDEO }}
+          TIXAC_VIDEO_DEQ: ${{ vars.TIXAC_VIDEO_DEQ }}
           # Mətn videonun özündən (video-yazi.cjs; koordinator, 2026-11-29): hesab və X videosunda danışığın yazısı (faster-whisper «small»,
           # ilk 60 s) — seçimin içində, lazım olanda qurulur (~20 s). Söndürmək: VIDEO_YAZI=0 (mətn yalnız paylaşımdan, əvvəlki kimi).
-          # VIDEO_SAAT_HEDEF (3): Instagram-da saatda bundan az video gedibsə hesab videosu arasını gözləmir, boş pəncərəni doldurur.
+          # VIDEO_SAAT_HEDEF (4): Instagram-da saatın hədəfi — düstur və X-in arası buna baxır (hesab videosu baxmır: gündə 5, 3 saatda 1).
           VIDEO_YAZI: ${{ vars.VIDEO_YAZI }}
           YAZI_MODEL: ${{ vars.YAZI_MODEL }}
           VIDEO_SAAT_HEDEF: ${{ vars.VIDEO_SAAT_HEDEF }}
@@ -627,6 +638,8 @@ jobs:
           FB_GUNDE: ${{ vars.FB_GUNDE }}
           FB_ARA_MIN: ${{ vars.FB_ARA_MIN }}
           FB_ZEIF_ARA_MIN: ${{ vars.FB_ZEIF_ARA_MIN }}
+          # Düstur: hesab videosu Facebook-a yalnız 24 saatda (FB_GUNDE − FB_HESAB_EHTIYAT (6)) Reels-dən az olanda gedir.
+          FB_HESAB_EHTIYAT: ${{ vars.FB_HESAB_EHTIYAT }}
           IG_KVOTA_PAY: ${{ vars.IG_KVOTA_PAY }}
           GERI_SAAT: ${{ vars.GERI_SAAT }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}

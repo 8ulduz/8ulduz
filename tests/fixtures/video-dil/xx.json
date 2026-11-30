@@ -26,7 +26,10 @@
       "menbe_emsal": 5,
       "guclu": [{ "ad": "xxcrash", "emsal": 4, "x": 5, "soz": "xxcrash" }]
     },
-    "yayim": "xxmatch", "xidmet": "xxtraffic"
+    "yayim": "xxmatch", "xidmet": "xxtraffic",
+    "xidmet_tixac": "xxjam",
+    "xidmet_valyuta": "xxrate",
+    "xidmet_hava": "xxweather"
   },
   "video": {
     "xeber": "XX-NEWS",

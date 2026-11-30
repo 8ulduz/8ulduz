@@ -25,8 +25,12 @@
 //   - azərbaycanca mətndə kiril qalırsa mətn bir dəfə düzəlişə qayıdır (yadDuzelt); mənbənin rusca olması rədd səbəbi deyil;
 //   - arxiv: hesabın son 50 mediası, təzəsi qalmayıbsa bir səhifə dərinə (state.hc: kursor); sıra baxışa görə, hesablar növbə ilə
 //     (eyni hesab dalbadal getmir — state.hs); rədd olunan 60 gün bir də yoxlanmır (state.hx);
-//   - tezlik: gündə HESAB_GUNDE (32), ara HESAB_ARA_MIN (30); Instagram-da bu saat hədəfdən (VIDEO_SAAT_HEDEF, 3) az video gedibsə ara
-//     gözlənmir — boş pəncərəni doldurur. Qaynar hadisə və öz xəbər videosu yenə öndədir (sosial-video.cjs sec: hesab axırıncıdır).
+//   - tezlik (sahib, 2026-11-30: «Rus saytlarından seçilən videolar əsasən mənasız idi… Arabir paylaşın»; koordinatorun düsturu): gündə
+//     HESAB_GUNDE (5), ara HESAB_ARA_MIN (180), dalbadal iki hesab videosu getmir; boş pəncərə hesabla DOLDURULMUR (29 noyabrın «saatda
+//     hədəfdən az gedibsə ara gözlənmir» qaydası ləğv olunub — boş yeri Azərbaycan hadisəsi, sonra dünya/X tutur: sosial-video.cjs dustur);
+//   - sıra: əvvəl sahibin özünün göndərdiyi hesablar (siyahıda sahib: true), sonra oxşar hesablar; oxşar hesabın videosu «maraq»
+//     qapısından keçməlidir (MARAQ — mətn sorğusunun əlavə sahəsi, ayrıca sorğu yoxdur): Azərbaycan tamaşaçısı üçün bal 1–5, hədd
+//     HESAB_MARAQ_MIN (4). Maraq qapısından dalbadal MARAQ_DAYAN (3) dəfə keçməyən hesab MARAQ_GUN (7) gün oxunmur (state.hm).
 // Səs: video_qrup.py (xarici dil → oxunuş ↔ altyazı sınağı).
 "use strict";
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
@@ -43,7 +47,7 @@ const clean = S.clean;
 const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== "" ? Number(v) : d);
 const kohne = env => env.VIDEO_TEZLIK === "kohne";   // tezlik: sosial-video.cjs options (2026-11-29: saatda 3–4; köhnə — bir dəyişənlə)
 const idOf = s => crypto.createHash("sha1").update(String(s)).digest("hex").slice(0, 16);
-const OXU_SAY = 3, IG_OXU_SAY = 2, CEHD = 4, METN_MIN = 60, KLIP_BOYU = 60, MIN_S = 8, MAX_S = 180, SEHIFE = 25;
+const OXU_SAY = 3, IG_OXU_SAY = 2, CEHD = 4, SAHIB_ON = 2, METN_MIN = 60, KLIP_BOYU = 60, MIN_S = 8, MAX_S = 180, SEHIFE = 25;
 // Graph API-nin saatlıq büdcəsi (x-app-usage; ölçü 2026-11-29: 50 medialıq bir Business Discovery sorğusu vaxt büdcəsinin ~1,6%-i, 40
 // sorğu → 66%). Paylaşım da bu açarla gedir: 100%-də (#4) paylaşım dayanar və tezliyin sığortası (sosial-video.cjs GERI_KOD) işə düşər.
 // Ona görə dövrədə IG_OXU_SAY hesab, səhifədə SEHIFE media; istifadə YUK_HEDD-ə çatıbsa hesablar YUK_DEQ dəqiqə oxunmur (state.hu).
@@ -58,6 +62,14 @@ const GEMINI_CEHD = 2;
 // yad örtükdən rədd olundu — rus yazısı kadrın özündədir, pəncərə boş qaldı). Seçimdən sonrakı rədd (yad örtük, son qapı) hesab üzrə sayılır
 // (state.ho: hesab → { n, t }); rədd alan hesab sırada arxaya keçir, ORTUK_DAYAN rəddən sonra 24 saat oxunmur. Videosu paylaşılanda sıfırlanır.
 const ORTUK_DAYAN = 3;
+// Maraq qapısı (sahib, 2026-11-30): 30 noyabrda gedən hesab videoları — məhsul reklamı (mühərrik qatqısı), şəxsi vloq (tayqaya balıq
+// ovu) — «mənasız» sayıldı. Bal mətn sorğusunun içində gəlir; oxşar hesabın videosu HESAB_MARAQ_MIN-dən (4) aşağıdırsa getmir. Sahibin
+// özünün göndərdiyi hesabda bal jurnala yazılır, hədd tətbiq olunmur (onları sahib seçib); qalan bütün qapılar hamıya eynidir.
+const MARAQ_MIN = 4, MARAQ_DAYAN = 3, MARAQ_GUN = 7;
+const maraqMin = (env = process.env) => Math.min(5, Math.max(1, num(env.HESAB_MARAQ_MIN, MARAQ_MIN)));
+function maraqReddi(state, hesab, now) { const t = Math.floor(now / 1000); if (hesab) (state.hm ||= {})[hesab] = { n: (Number(state.hm[hesab]?.n) || 0) + 1, t }; }
+function maraqSifirla(state, hesab) { if (hesab && state?.hm) delete state.hm[hesab]; }
+const maraqDayanib = (state, hesab, sec) => { const o = state?.hm?.[hesab]; return Boolean(o) && Number(o.n) >= MARAQ_DAYAN && sec - Number(o.t) < MARAQ_GUN * 86400; };
 const hesabAdi = x => String(x?.esli?.hesab || "").trim();
 function ortukReddi(state, x, now) {
   const k = hesabAdi(x), t = Math.floor(now / 1000);
@@ -75,9 +87,10 @@ const HED = { min: VS.SERH_MIN.simvol, max: 650, sentMin: VS.SERH_MIN.cumle, sen
 const SEBEKE = ["facebook", "instagram", "tiktok", "youtube"];
 
 function options(env = process.env) {
-  // maxAgeH: 0 — yaş həddi yoxdur (arxiv); hedef: Instagram-da saatda ən azı bu qədər video (az gedibsə hesab videosu ara gözləmir).
-  return { on: env.HESAB_VIDEO !== "0", perDay: num(env.HESAB_GUNDE, kohne(env) ? 6 : 32), gapMin: num(env.HESAB_ARA_MIN, kohne(env) ? 120 : 30),
-    maxAgeH: num(env.HESAB_MAX_SAAT, kohne(env) ? 24 * 21 : 0), hedef: num(env.VIDEO_SAAT_HEDEF, kohne(env) ? 0 : 3) };
+  // maxAgeH: 0 — yaş həddi yoxdur (arxiv); hedef: Instagram-da saatın hədəfi (sosial-video.cjs: X-in arası və düstur buna baxır — hesab
+  // videosu baxmır: «arabir», gündə 5, 3 saatda ən çox 1).
+  return { on: env.HESAB_VIDEO !== "0", perDay: num(env.HESAB_GUNDE, kohne(env) ? 6 : 5), gapMin: num(env.HESAB_ARA_MIN, kohne(env) ? 120 : 180),
+    maxAgeH: num(env.HESAB_MAX_SAAT, kohne(env) ? 24 * 21 : 0), hedef: num(env.VIDEO_SAAT_HEDEF, kohne(env) ? 0 : 4) };
 }
 // Bu saatda (Bakı və UTC saat sərhədi eynidir) Instagram-a gedən video sayı — pəncərə jurnalından (state.pn; sosial-video.cjs paylas).
 function saatdaSay(state, now) {
@@ -87,14 +100,19 @@ function saatdaSay(state, now) {
 // Şəbəkə bu növ üçün söndürülübmü (paylas, youtube.cjs, tiktok.cjs).
 const sebekeSondu = (net, env = process.env) => env[`HESAB_${String(net).toUpperCase()}`] === "0";
 
-// say: bu saatda gedən video (saatdaSay) — hədəfdən azdırsa ara gözlənmir (gündəlik hədd qalır).
-function due(state, now, o = options(), say = null) {
+// Son paylaşılan videonun növü (pəncərə jurnalı, state.pn) — dalbadal iki hesab videosu getmir.
+function sonNov(state) {
+  const k = Object.entries(state?.pn || {}).filter(([, o]) => Array.isArray(o?.n) && o.n.length).map(([t]) => Number(t)).filter(t => t > 0).sort((a, b) => b - a)[0];
+  return k ? String(state.pn[k]?.tur || "xeber") : "";
+}
+function due(state, now, o = options()) {
   if (!o.on) return "hesab videosu söndürülüb (HESAB_VIDEO=0)";
   const sec = now / 1000, times = Object.values(state?.hv || {});
   const day = times.filter(t => sec - t < 86400).length;
   if (day >= o.perDay) return `24 saatda ${day} hesab videosu (hədd ${o.perDay})`;
   const ago = Math.floor((sec - Math.max(0, ...times)) / 60);
-  if (ago < o.gapMin && !(o.hedef > 0 && say != null && say < o.hedef)) return `son hesab videosu ${ago} dəq əvvəl (ara ${o.gapMin} dəq)`;
+  if (ago < o.gapMin) return `son hesab videosu ${ago} dəq əvvəl (ara ${o.gapMin} dəq)`;
+  if (sonNov(state) === "hesab") return "son paylaşılan video hesab videosudur (dalbadal iki hesab videosu getmir)";
   return "";
 }
 
@@ -111,7 +129,7 @@ function hesablar(file = FAYL) {
     if (platforma === "telegram" && !/^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(kanal)) { atilan.push(`${h}: Telegram kanalının adı düzgün deyil`); continue; }
     const mx = VK.muxalifet([h, m.ad || "", kanal]);
     if (mx) { atilan.push(`${h}: müxalifət (${mx})`); continue; }
-    out.push({ hesab: h, ad: clean(m.ad) || `@${h}`, dil: m.dil || "", ...(platforma === "telegram" ? { platforma, kanal } : {}) });
+    out.push({ hesab: h, ad: clean(m.ad) || `@${h}`, dil: m.dil || "", ...(m.sahib === true ? { sahib: true } : {}), ...(platforma === "telegram" ? { platforma, kanal } : {}) });
   }
   return { list: out, atilan };
 }
@@ -151,10 +169,20 @@ function sirala(pool, state) {
   const qrup = new Map();
   for (const c of [...pool].sort((a, b) => b.bal - a.bal)) { const k = c.m.hesab; if (!qrup.has(k)) qrup.set(k, []); qrup.get(k).push(c); }
   const redd = k => Number(state?.ho?.[k]?.n) || 0;   // klipi rədd olunan hesab arxaya
-  const sira = [...qrup.entries()].sort((a, b) => redd(a[0]) - redd(b[0]) || (a[0] === son) - (b[0] === son) || b[1][0].bal - a[1][0].bal).map(x => x[1]);
-  const out = [];
-  for (let i = 0; sira.some(q => q[i]); i++) for (const q of sira) if (q[i]) out.push(q[i]);
-  return out;
+  // Sahibin özünün göndərdiyi hesablar (sahib: true) öndədir, oxşar hesablar onlardan sonra (sahib, 2026-11-30).
+  const sahib = q => (q[0].m.sahib ? 0 : 1);
+  const sira = [...qrup.entries()].sort((a, b) => sahib(a[1]) - sahib(b[1]) || redd(a[0]) - redd(b[0]) || (a[0] === son) - (b[0] === son) || b[1][0].bal - a[1][0].bal).map(x => x[1]);
+  const novbe = l => { const o = []; for (let i = 0; l.some(q => q[i]); i++) for (const q of l) if (q[i]) o.push(q[i]); return o; };
+  // Bir dövrədə CEHD (4) namizəd sınanır: əvvəl sahibin hesablarından SAHIB_ON (2), sonra oxşar hesablardan 2 — sahibin hesabında uyğun
+  // video çıxmayanda növbə elə həmin dövrədə oxşar hesaba çatır; qalanlar eyni qayda ilə arxada.
+  const oz = novbe(sira.filter(q => q[0].m.sahib)), yad = novbe(sira.filter(q => !q[0].m.sahib));
+  return [...oz.slice(0, SAHIB_ON), ...yad.slice(0, CEHD - SAHIB_ON), ...oz.slice(SAHIB_ON), ...yad.slice(CEHD - SAHIB_ON)];
+}
+// Dövrədə oxunacaq hesablar: ən çoxdan oxunmayan əvvəl (VK.novbe), amma sahibin hesablarından ən azı biri həmişə içindədir.
+function oxunacaq(list, state, n) {
+  const oz = VK.novbe(list.filter(m => m.sahib), state, "hs"), yad = VK.novbe(list.filter(m => !m.sahib), state, "hs");
+  const ozSay = oz.length ? Math.max(1, n - Math.min(yad.length, n - 1)) : 0;
+  return [...oz.slice(0, ozSay), ...yad.slice(0, n - Math.min(ozSay, oz.length))].slice(0, n);
 }
 // Rədd: bu dövrədə (state.skip — sosial-video.cjs ortukluSec onu saxlayır) və 60 gün (state.hx) bir də yoxlanmır.
 function redd(state, id, t) { (state.skip ||= {})[id] = t; (state.hx ||= {})[id] = t; }
@@ -184,7 +212,9 @@ async function namizedler({ list, state, now, o, env, fetch: f, policy, log, dep
   const sec = Math.floor(now / 1000), out = [], hc = (state.hc ||= {});
   const dayanan = list.filter(m => dayanib(state, m.hesab, sec));
   if (dayanan.length) log(`hesab videosu: klipləri dalbadal rədd olunub, 24 saat oxunmur — ${dayanan.map(m => `@${m.hesab}`).join(", ")}`);
-  list = list.filter(m => !dayanan.includes(m));
+  const maraqsiz = list.filter(m => !m.sahib && maraqDayanib(state, m.hesab, sec));
+  if (maraqsiz.length) log(`hesab videosu: maraq qapısından dalbadal ${MARAQ_DAYAN} dəfə keçməyib, ${MARAQ_GUN} gün oxunmur — ${maraqsiz.map(m => `@${m.hesab}`).join(", ")}`);
+  list = list.filter(m => !dayanan.includes(m) && !maraqsiz.includes(m));
   const al = c => {
     const s = suz(c, { now, o, state, policy });
     if (s.bos) return 0;
@@ -193,7 +223,7 @@ async function namizedler({ list, state, now, o, env, fetch: f, policy, log, dep
     return 1;
   };
   // Telegram hesabları (açarsız, ictimai səhifə; arxiv: ?before=<post nömrəsi>).
-  for (const m of VK.novbe(list.filter(x => x.platforma === "telegram"), state, "hs").slice(0, OXU_SAY)) {
+  for (const m of oxunacaq(list.filter(x => x.platforma === "telegram"), state, OXU_SAY)) {
     const html = await (deps.oxu || VK.oxu)(`https://t.me/s/${m.kanal}`, f);
     (state.km ||= {})[`hs:${m.hesab}`] = sec;
     if (!html) { log(`hesab videosu: t.me/s/${m.kanal} oxunmadı`); continue; }
@@ -223,7 +253,7 @@ async function namizedler({ list, state, now, o, env, fetch: f, policy, log, dep
   if (hu && Number(hu.p) >= YUK_HEDD && sec - Number(hu.t) < YUK_DEQ * 60) { log(`hesab videosu: Graph API istifadəsi ${hu.p}% (hədd ${YUK_HEDD}%) — Instagram hesabları ${YUK_DEQ} dəqiqə oxunmur, paylaşım qorunur`); return sirala(out, state); }
   let dolu = false;
   const oxu = async (h, a) => { const r = await (deps.igMedia || igSehife)(h, a); if (r.yuk > 0) { state.hu = { t: sec, p: r.yuk }; dolu = r.yuk >= YUK_HEDD; } return r; };
-  for (const m of VK.novbe(igList, state, "hs").slice(0, IG_OXU_SAY)) {
+  for (const m of oxunacaq(igList, state, IG_OXU_SAY)) {
     if (dolu) { log(`hesab videosu: Graph API istifadəsi ${state.hu.p}% — bu dövrədə daha oxunmur`); break; }
     const r = await oxu(m.hesab, { ig, env, fetch: f });
     (state.km ||= {})[`hs:${m.hesab}`] = sec;
@@ -269,14 +299,24 @@ Qaydalar:
 - movzu: biri — avto, texnika, qadcet, tikinti, izah, yumor, qeyri_adi, diger; video əsasən heyvan, təbiət və ya kosmos haqqındadırsa
   heyvan, tebiet, kosmos; siyasətdirsə siyaset; qumar və ya mərc reklamıdırsa qumar; film, serial, musiqi klipi kadrıdırsa film;
   bütövlüklə reklamdırsa reklam.
-- "uygun": false — mənbədə üç cümləyə yetən aydın fakt yoxdursa, paylaşım bütövlüklə reklamdırsa, siyasətdirsə, Azərbaycan və ya onun
+{maraq_qayda}- "uygun": false — mənbədə üç cümləyə yetən aydın fakt yoxdursa, paylaşım bütövlüklə reklamdırsa, siyasətdirsə, Azərbaycan və ya onun
   rəhbərliyi haqqındadırsa, qumar və ya mərc reklamıdırsa, videoda ölüm anı, qan, meyit, ağır yaralı, çılpaqlıq varsa, film, serial və
   ya musiqi klipinin kadrıdırsa.
 
 {kadr_qayda}
-Yalnız JSON qaytar: {"uygun": true, "movzu": "...", "basliq": "...", "qisa": "...", "text": "...", "etiket": ["...", "...", "..."]{kadr_json}}
+Yalnız JSON qaytar: {"uygun": true, "movzu": "...", "maraq": "1-5 arası ədəd", "maraq_sebeb": "...", "basliq": "...", "qisa": "...", "text": "...", "etiket": ["...", "...", "..."]{kadr_json}}
 {yazi}
 Paylaşımın mətni ({platforma}): {metn}`;
+// Maraq qapısının qaydası (sahib, 2026-11-30; koordinatorun siyahısı). Ölçü də (hesabların yoxlanması) bu mətni işlədir.
+const MARAQ_QAYDA = `- maraq: bu videonun Azərbaycan tamaşaçısı üçün maraq balı, 1-dən 5-ə tam ədəd. Tamaşaçı müəllifi tanımır, onun dilini bilmir,
+  onun ölkəsində yaşamır. 5 — kadrdan özü anlaşılan, hər kəsə maraqlı real görüntü: avtomobil və yol, qadcet və texnologiya, tikinti və
+  təmir, yumor, qeyri-adi real kadr. 4 — maraqlıdır, bizim mətnimizlə birlikdə aydın olur. 3 — orta. 1–2 — bu tamaşaçıya lazım deyil.
+  Bal 2-dən yuxarı OLA BİLMƏZ, əgər video: məhsulun reklamı və ya brendin təqdimatıdır (qatqı, alət, mağaza, xidmət tərifi); müəllifin
+  şəxsi vloqu və ya səyahət gündəliyidir; müəllifin ölkəsinə xas daxili mövzudur (oranın qanunu, cəriməsi, qiymətləri, yolları, bazarı);
+  oyun, hədiyyə, uduş, tapmaca və ya sorğudur; kadrda əsasən danışan adamdır və göstərilən bir şey yoxdur; müəllifin dilini bilmədən
+  anlaşılmır.
+- maraq_sebeb: balın səbəbi, bir qısa cümlə, {dil}.
+`;
 const YAZI_QAYDA = `- Danışığın yazısı avtomatikdir: səhv eşidilmiş, qırıq söz ola bilər. Yalnız aydın anlaşılan fikri götür; mənası bilinməyən sözü
   mətnə gətirmə. Yazıdan nə deyildiyi anlaşılmırsa "uygun": false.
 - Mətn danışanın dediklərinin çatdırılmasıdır (kim nə göstərir, nə izah edir, nəticə nədir), sözbəsöz tərcümə deyil.
@@ -309,6 +349,7 @@ function promptOf(c, D = dil()) {
   return PROMPT.replace("{dilqayda}", () => VS.dilGosteris(D)).replace(/\{platforma\}/g, () => platformaAdi(c.m)).replace("{dil}", s.dil).replace("{yad}", yad).replace("{nisbi}", s.nisbi_gun_misal)
     .replace("{menbe_izah}", yazi ? "videodakı danışığın yazısı (müəllifin dilində) və paylaşımın öz mətni var" : "paylaşımın öz mətni var (müəllifin dilində)")
     .replace("{menbe_ad}", yazi ? "danışığın yazısındakı və paylaşımın mətnindəki" : "paylaşımın mətnindəki").replace("{yazi_qayda}", yazi ? YAZI_QAYDA : "")
+.replace("{maraq_qayda}", () => MARAQ_QAYDA.replace("{dil}", s.dil))
     .replace("{etiket_dili}", s.etiket_dili).replace("{yazi}", () => (yazi ? `\nVideodakı danışığın yazısı${c.yaziDil ? ` (dil: ${c.yaziDil})` : ""}: ${yazi.slice(0, VY.YAZI_MAX)}\n` : ""))
     .replace("{kadr_qayda}", () => (c.kadrlar?.length ? KADR_QAYDA.replace("{n}", String(c.kadrlar.length)).replace("{dil}", s.dil) : ""))
     .replace("{kadr_json}", () => (c.kadrlar?.length ? KADR_JSON : ""))
@@ -331,6 +372,7 @@ async function yadDuzelt(title, text, { env = process.env, fetch: f = globalThis
   const t = VS.dilLatin(clean(j?.text)), b = VS.dilLatin(clean(j?.title)).replace(/[.!?…]+$/, "");
   return t && b ? { title: b, text: t } : null;
 }
+const maraqOf = j => { const n = Math.round(Number(j?.maraq)); return Number.isFinite(n) && n >= 1 && n <= 5 && String(j?.maraq ?? "").trim() !== "" ? n : 0; };
 async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, policy, log = console.log, D = dil() } = {}) {
   if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
   // c.kadrlar (JPEG-lər) verilibsə kadr yoxlaması bu sorğunun içindədir (kadrCavabi) — ayrıca sorğu getmir.
@@ -345,6 +387,10 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
   if (kadr?.dayan) return { yox: `kadr: ${kadr.dayan}` };
   const movzu = MOVZU.includes(String(j.movzu || "")) ? String(j.movzu) : MOVZU_YOX.includes(String(j.movzu || "")) ? String(j.movzu) : "diger";
   if (MOVZU_YOX.includes(movzu)) return { yox: `qadağan mövzu (${movzu})` };
+  // Maraq qapısı: bal cavabda olmalıdır (1–5); oxşar hesabın videosu hədd-dən aşağıdırsa getmir. Sahibin hesabında yalnız jurnala yazılır.
+  const maraq = maraqOf(j), mSebeb = clean(j.maraq_sebeb).slice(0, 160), mMin = maraqMin(env);
+  if (!maraq) return { yox: "maraq balı cavabda yoxdur" };
+  if (!c.m.sahib && maraq < mMin) return { yox: `maraq balı ${maraq}/5 (hədd ${mMin})${mSebeb ? ` — ${mSebeb}` : ""}`, maraq };
   // Mənbə: danışığın yazısı + paylaşımın mətni — rəqəm yoxlaması (checkText) və dil qapısı buna baxır.
   const menbe = [c.yazi, c.metn].filter(Boolean).join("\n");
   const aOf = (title, text) => ({ id: c.id, kind: "hesab", title, summary: text, source: `@${c.m.hesab}`, sourceUrl: c.link, category: "", lang: D.lent.dil });
@@ -364,7 +410,7 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
   const { title, text, why } = d, a = aOf(title, text);
   if (why) return { yox: `mətn yoxlamadan keçmədi: ${why}` };
   const etiket = VS.hashtags(j.etiket), qisa = VS.qisaDilli(j.qisa, menbe, env, { title, text, log });
-  return { title, text, movzu, ...(etiket.length ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}), ...(kadr ? { kadr } : {}) };
+  return { title, text, movzu, maraq, ...(mSebeb ? { maraqSebeb: mSebeb } : {}), ...(etiket.length ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}), ...(kadr ? { kadr } : {}) };
 }
 // Faylın müddəti (ffprobe); oxunmasa null — müddət yoxlanmır, montajın öz həddi (sosial-video.cjs ortukluSec) qalır.
 function olc(file) {
@@ -377,9 +423,8 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   // Qırmızı xətt 2: siyahıda olmayan mənbə — lentin qaydası (policyViolation) onu bütünlüklə rədd edir, ona görə xarici mənbə qaydası
   // (topics.cjs xariciPozur, assets/content-policy.js) verilir; verilməyibsə heç nə seçilmir.
   if (typeof policy !== "function") throw new Error("hesab videosu: xarici mənbə qaydası (xariciPozur) verilməyib");
-  const o = options(env), say = saatdaSay(state, now), why = zorla ? (o.on ? "" : "hesab videosu söndürülüb (HESAB_VIDEO=0)") : due(state, now, o, say);
+  const o = options(env), why = zorla ? (o.on ? "" : "hesab videosu söndürülüb (HESAB_VIDEO=0)") : due(state, now, o);
   if (why) { log(`video: ${why}`); return null; }
-  if (!zorla && o.hedef > 0 && say < o.hedef) log(`hesab videosu: bu saatda Instagram-a ${say} video gedib (hədəf ${o.hedef}) — boş pəncərə doldurulur`);
   const { list, atilan } = hesablar(file);
   for (const x of atilan) log(`hesab videosu: siyahıdan atıldı — ${x}`);
   // Eyni dövrədə təkrar çağırış (yad örtük rədd edəndə seçim təkrarlanır — sosial-video.cjs ortukluSec): hesablar bir də oxunmur
@@ -387,7 +432,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   const sec0 = Math.floor(now / 1000);
   let pool;
   if (hovuz && hovuz.now === now && hovuz.state === state && hovuz.file === file) {
-    pool = sirala(hovuz.pool.filter(c => !state.skip?.[c.id] && !state.hx?.[c.id] && !dayanib(state, c.m.hesab, sec0)), state);
+    pool = sirala(hovuz.pool.filter(c => !state.skip?.[c.id] && !state.hx?.[c.id] && !dayanib(state, c.m.hesab, sec0) && (c.m.sahib || !maraqDayanib(state, c.m.hesab, sec0))), state);
     log(`hesab videosu: namizədlər bu dövrənin yaddaşından — ${pool.length}`);
   } else { pool = await namizedler({ list, state, now, o, env, fetch: f, policy, log, deps }); hovuz = { now, state, file, pool }; }
   if (!pool.length) { log("hesab videosu: faylı açıq yeni video yoxdur"); return null; }
@@ -425,14 +470,15 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     if (env.HESAB_KADR_BIR === "1") { try { jpg = ((deps.kadrlar || M.kadrlar)(yer) || []).slice(0, M.KADR_SAY); } catch { jpg = []; } }
     const s = await (deps.metnYaz || metnYaz)({ ...c, yazi, yaziDil: y?.dil || "", kadrlar: jpg }, { env, fetch: f, policy, log });
     if (s.gec) { fs.rmSync(yer, { force: true }); log(`hesab videosu: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
-    if (s.yox) { at(c, s.yox); continue; }
+    if (s.yox) { if (s.maraq) maraqReddi(state, c.m.hesab, now); at(c, s.yox); continue; }
+    maraqSifirla(state, c.m.hesab);
     // Kredit: kadrda və mətndə yoxdur (sahib, 2026-11-29: «heç harda saxlama», VIDEO_MENBE=1 qaytarır); video.json və jurnal üçün qalır.
     const kredit = tg ? `t.me/${c.m.kanal} (Telegram)` : `@${c.m.hesab} (Instagram)`, ist = istiqamet(`${s.title} ${s.text}`);
     const x = { id: c.id, tur: "hesab", kind: "hesab", title: s.title, summary: "", text: s.text, category: "", source: kredit, sourceUrl: c.link,
       publishedAt: new Date(c.at).toISOString(), alts: [],
       esli: { metn: c.metn.slice(0, 600), hesab: c.m.hesab, ...(tg ? { platforma: "telegram", kanal: c.m.kanal } : {}), ...(yazi ? { yazi: yazi.slice(0, 900), yazi_dil: y?.dil || "" } : {}) },
       ssenari: "gemini", metn_menbe: yazi ? "danisiq" : "paylasim", baxis: c.baxis,
-      ...(s.movzu ? { movzu: s.movzu } : {}), ...(ist ? { istiqamet: ist.ad } : {}), ...(s.etiket ? { hashtags: s.etiket } : {}), ...(s.qisa ? { qisa: s.qisa } : {}), muellif: `@${c.m.hesab}`, klip_boyu: KLIP_BOYU,
+      ...(s.movzu ? { movzu: s.movzu } : {}), ...(s.maraq ? { maraq: s.maraq, ...(s.maraqSebeb ? { maraq_sebeb: s.maraqSebeb } : {}) } : {}), ...(c.m.sahib ? { sahib: true } : {}), ...(ist ? { istiqamet: ist.ad } : {}), ...(s.etiket ? { hashtags: s.etiket } : {}), ...(s.qisa ? { qisa: s.qisa } : {}), muellif: `@${c.m.hesab}`, klip_boyu: KLIP_BOYU,
       menbeVideo: { file: M.FAYL, url: c.video, sehife: c.link, kredit } };
     // Qan qadağası (sahib, 2026-11-27): başqa müəllifin videosunda yoxlama bağlı qapıdır — yoxlanmasa (açar, Gemini, ffmpeg) video getmir.
     // Mətn sorğusu kadrları da yoxlayıbsa (s.kadr.ok) ayrıca sorğu getmir; cavabda kadr sahələri yoxdursa ayrıca yoxlama işləyir.
@@ -443,12 +489,12 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
       at(c, `kadr: ${k.dayan}`); continue;
     }
     (state.hs ||= {})[c.m.hesab] = t;
-    log(`hesab videosu: @${c.m.hesab}${tg ? ` (Telegram t.me/${c.m.kanal})` : ""} — ${c.baxis} baxış, mətn ${yazi ? `danışıqdan (${y?.dil || "?"}, ${y?.soz || 0} söz)` : "paylaşımdan"}${s.movzu ? `, mövzu ${s.movzu}` : ""} → ${s.title}`);
+    log(`hesab videosu: @${c.m.hesab}${tg ? ` (Telegram t.me/${c.m.kanal})` : ""} — ${c.baxis} baxış, mətn ${yazi ? `danışıqdan (${y?.dil || "?"}, ${y?.soz || 0} söz)` : "paylaşımdan"}${s.movzu ? `, mövzu ${s.movzu}` : ""}${s.maraq ? `, maraq balı ${s.maraq}/5${c.m.sahib ? " (sahibin hesabı — hədd yoxdur)" : ` (hədd ${maraqMin(env)})`}${s.maraqSebeb ? ` — ${s.maraqSebeb}` : ""}` : ""} → ${s.title}`);
     return x;
   }
   log(`hesab videosu: bu dövrədə ${Math.min(pool.length, CEHD)} namizəddən video alınmadı (hovuzda ${pool.length})`);
   return null;
 }
 
-module.exports = { FAYL, SEBEKE, QUMAR, MOVZU, MOVZU_YOX, options, sebekeSondu, saatdaSay, due, hesablar, namized, tgNamized, platformaAdi, suz, bal, sirala, igSehife, yukOf, YUK_HEDD, ortukReddi, ortukSifirla, ORTUK_DAYAN, kadrCavabi, GEMINI_CEHD, namizedler, promptOf, metnYaz, yadDuzelt, hazirla,
+module.exports = { FAYL, SEBEKE, QUMAR, MOVZU, MOVZU_YOX, MARAQ_MIN, MARAQ_DAYAN, MARAQ_GUN, MARAQ_QAYDA, maraqMin, maraqOf, maraqReddi, maraqSifirla, maraqDayanib, sonNov, oxunacaq, options, sebekeSondu, saatdaSay, due, hesablar, namized, tgNamized, platformaAdi, suz, bal, sirala, igSehife, yukOf, YUK_HEDD, ortukReddi, ortukSifirla, ORTUK_DAYAN, kadrCavabi, GEMINI_CEHD, namizedler, promptOf, metnYaz, yadDuzelt, hazirla,
   METN_MIN, KLIP_BOYU, MIN_S, MAX_S };

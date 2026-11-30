@@ -23,7 +23,10 @@ test("hesab: the list file — the owner's accounts, closed-file and inactive ac
   // Sahibin hesabları siyahının başındadır (heç oxunmamış hesablar arasında növbə siyahı sırası ilədir).
   assert.deepEqual(list.slice(0, 7).map(m => m.hesab), ["misteralexandross", "lebedkoss", "ars_service_sakh", "stellan.lab", "sherlock.znaet", "ai_grnero", "extremestars"]);
   // Telegram (koordinator, 2026-11-29): Instagram-da faylı bağlı olan extremestars_pro (aktiv: false qalır) — onun ictimai kanalı.
-  assert.deepEqual(list[6], { hesab: "extremestars", ad: "Extreme Stars", dil: "ru", platforma: "telegram", kanal: "extremestars" });
+  assert.deepEqual(list[6], { hesab: "extremestars", ad: "Extreme Stars", dil: "ru", sahib: true, platforma: "telegram", kanal: "extremestars" });
+  // Sahib, 2026-11-30: sahibin özünün göndərdiyi 7 hesab nişanlıdır (sahib: true) — sırada öndədir; «mənasız» sayılan günün hesabları çıxarılıb.
+  assert.deepEqual(list.filter(m => m.sahib).map(m => m.hesab), list.slice(0, 7).map(m => m.hesab));
+  for (const h of ["mercedes_centr05", "zheki444", "kreginaaa"]) assert.ok(!list.some(m => m.hesab === h), `${h} siyahıdan çıxarılıb`);
   // Koordinator, 2026-11-29 (sahib: «təkcə mən 10-larla mənbə vermişəm… Nə lazımdır et»): oxşar hesablar ölçüdən keçib əlavə olunub
   // (docs/video-hesablar-yoxlama.md) — ən azı 30 işlək hesab; adlar təkrarlanmır; Telegram qeydinin kanalı var; hər yeni qeydin əlavə günü yazılıb.
   assert.ok(list.length >= 30, `işlək hesab ${list.length}`);
@@ -53,21 +56,34 @@ test("hesab: filters — closed file, used, short caption (no facts), film/clip,
   assert.match(H.suz(H.namized(reel("5", { caption: `${UZUN} Президент Азербайджана Ильхам Алиев посмотрел.` }), m), arg).yox, /xarici mənbə qaydası/);
   const c = H.namized(reel("6"), m); st.hv = { [c.id]: NOW / 1000 };
   assert.equal(H.suz(c, arg).bos, "işlənib", "eyni video bir dəfə");
-  // Tezlik (koordinator, 2026-11-29: «hesab gündə 6 / 120 dəqiqə … hədəfə görə dəyişsin»): gündə 32, ara 30 dəq, yaş həddi yoxdur (arxiv);
-  // Instagram-da bu saat hədəfdən (3) az video gedibsə ara gözlənmir. Köhnə (VIDEO_TEZLIK=kohne) — gündə 6, ara 120, 21 gün; söndürmə.
-  assert.deepEqual(H.options({}), { on: true, perDay: 32, gapMin: 30, maxAgeH: 0, hedef: 3 });
+  // Tezlik (sahib, 2026-11-30: «Rus saytlarından seçilən videolar əsasən mənasız idi… Arabir paylaşın»; koordinatorun düsturu): gündə 5,
+  // 3 saatda ən çox 1, dalbadal iki hesab videosu yox; boş pəncərə hesabla doldurulmur (29 noyabrın «gündə 32, ara 30, hədəfdən az gedibsə
+  // arasız» qaydası ləğv olunub). Yaş həddi yoxdur (arxiv). Köhnə (VIDEO_TEZLIK=kohne) — gündə 6, ara 120, 21 gün; söndürmə.
+  assert.deepEqual(H.options({}), { on: true, perDay: 5, gapMin: 180, maxAgeH: 0, hedef: 4 });
+  assert.deepEqual(H.options({ HESAB_GUNDE: "8", HESAB_ARA_MIN: "90" }), { on: true, perDay: 8, gapMin: 90, maxAgeH: 0, hedef: 4 }, "rəqəmlər Variables ilə dəyişir");
   const KOHNE = { VIDEO_TEZLIK: "kohne" };
   assert.deepEqual(H.options(KOHNE), { on: true, perDay: 6, gapMin: 120, maxAgeH: 24 * 21, hedef: 0 });
   const s2 = SV.readState("/yoxdur", NOW);
   assert.equal(H.due(s2, NOW, H.options(KOHNE)), "");
   s2.hv = { a: NOW / 1000 - 3600 };
   assert.match(H.due(s2, NOW, H.options(KOHNE)), /ara 120 dəq/);
-  assert.equal(H.due(s2, NOW, H.options({})), "", "60 dəqiqə keçib, ara 30");
-  s2.hv = { a: NOW / 1000 - 600 };
-  assert.match(H.due(s2, NOW, H.options({})), /ara 30 dəq/);
-  assert.match(H.due(s2, NOW, H.options({}), 3), /ara 30 dəq/, "bu saatda 3 video gedib — hədəf dolub, ara gözlənir");
-  assert.equal(H.due(s2, NOW, H.options({}), 2), "", "bu saatda 2 video — boş pəncərə arasız doldurulur");
-  assert.match(H.due(s2, NOW, H.options(KOHNE), 0), /ara 120 dəq/, "köhnə tezlikdə hədəf yoxdur");
+  assert.match(H.due(s2, NOW, H.options({})), /son hesab videosu 60 dəq əvvəl \(ara 180 dəq\)/, "3 saatda ən çox 1");
+  s2.hv = { a: NOW / 1000 - 181 * 60 };
+  assert.equal(H.due(s2, NOW, H.options({})), "", "181 dəqiqə keçib");
+  // Saatda neçə video getdiyindən asılı deyil: boş pəncərə hesabla doldurulmur.
+  const bas0 = Math.floor(NOW / 3600e3) * 3600;
+  s2.hv = { a: NOW / 1000 - 600 }; s2.pn = { [bas0 + 5]: { n: ["instagram"], tur: "kanal" } };
+  assert.match(H.due(s2, NOW, H.options({})), /ara 180 dəq/, "bu saatda 1 video gedib — hesab yenə arasını gözləyir");
+  // Dalbadal iki hesab videosu getmir: son PAYLAŞILAN video hesabdırsa (boş keçən pəncərə sayılmır) — ara dolsa da yox.
+  s2.hv = { a: NOW / 1000 - 200 * 60 }; s2.pn = { [NOW / 1000 - 12000]: { n: ["instagram"], tur: "hesab" }, [NOW / 1000 - 900]: { n: [], s: "namizəd yoxdur" } };
+  assert.match(H.due(s2, NOW, H.options({})), /dalbadal iki hesab videosu getmir/);
+  assert.equal(H.sonNov(s2), "hesab");
+  s2.pn[NOW / 1000 - 600] = { n: ["facebook", "instagram"], tur: "kanal" };
+  assert.equal(H.due(s2, NOW, H.options({})), "", "arada başqa video gedib");
+  // Gündə 5.
+  s2.hv = Object.fromEntries(Array.from({ length: 5 }, (_, i) => [`g${i}`, NOW / 1000 - (i + 1) * 4 * 3600]));
+  assert.match(H.due(s2, NOW, H.options({})), /24 saatda 5 hesab videosu \(hədd 5\)/);
+  s2.pn = {};
   // Saatın sayı pəncərə jurnalındandır (state.pn): yalnız bu saatda Instagram-a gedənlər.
   const bas = Math.floor(NOW / 3600e3) * 3600;
   assert.equal(H.saatdaSay({ pn: { [bas + 60]: { n: ["facebook", "instagram"] }, [bas + 900]: { n: ["facebook"] }, [bas + 1800]: { n: [], s: "namizəd yoxdur" }, [bas - 60]: { n: ["instagram"] } } }, NOW), 1);
@@ -182,7 +198,7 @@ const gemNet = (cavab, prompts = []) => async (url, o = {}) => {
   return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(j) }] } }] }) };
 };
 const GEM_ENV = { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" };
-const QADCET = { uygun: true, movzu: "qadcet", basliq: "Huawei smartfonu üçün peşəkar obyektiv təqdim olunub",
+const QADCET = { uygun: true, movzu: "qadcet", maraq: 5, maraq_sebeb: "Qadcet kadrda aydın göstərilir.", basliq: "Huawei smartfonu üçün peşəkar obyektiv təqdim olunub",
   text: "Huawei şirkəti yeni smartfonu üçün ayrıca peşəkar obyektiv buraxıb. Obyektiv telefona yaxınlaşdırılan kimi tanınır və kamera açılır. Müəllifin sözlərinə görə, şəkillər axşam saatlarında da çox aydın alınır.", etiket: ["texnologiya", "smartfon", "kamera"] };
 
 test("hesab: text from the video itself — the commentary is built from the speech transcript; no 15-direction requirement for the owner's accounts, the bans stay; Cyrillic left in the Azerbaijani text goes back for one fix; Gemini down → next cycle", async () => {
@@ -197,7 +213,7 @@ test("hesab: text from the video itself — the commentary is built from the spe
   // Yazı yoxdursa tapşırıq əvvəlki kimidir: mənbə yalnız paylaşımın mətni.
   assert.doesNotMatch(H.promptOf({ m: { hesab: "lebedkoss" }, metn: UZUN }), /danışığın yazısı/i);
   // Yumor — 15 istiqamətdən heç birinə düşmür, amma hesabı sahib seçib: keçir.
-  const yumor = { uygun: true, movzu: "yumor", basliq: "Usta müştəriyə maşının axşam hazır olacağını deyir",
+  const yumor = { uygun: true, movzu: "yumor", maraq: 4, maraq_sebeb: "Yumor kadrdan anlaşılır.", basliq: "Usta müştəriyə maşının axşam hazır olacağını deyir",
     text: "Usta müştəriyə maşının axşam hazır olacağını deyir. Müştəri buna inanmır və səbəbini soruşur. Usta gülərək təmirin çox vaxt aparmayacağını bildirir. Söhbət zarafatla bitir və hər ikisi gülür.", etiket: ["avto"] };
   r = await H.metnYaz(c, { env: GEM_ENV, fetch: gemNet(yumor), policy: xarici, log: () => {} });
   assert.equal(r.yox, undefined, JSON.stringify(r));
@@ -435,11 +451,12 @@ test("hesab: archive and pacing — 25 media per request, one page deeper when t
 
 test("hesab: wiring — after our own news (only when no story fits), per-network switches, YouTube on (owner, 2026-11-29) with HESAB_YOUTUBE=0, foreign rule in montage/TikTok/YouTube", () => {
   const sv = read(".github/scripts/sosial-video.cjs");
-  const i = sv.indexOf("const r = await xeberSec(xArgs, false);"), j = sv.indexOf("const x = await hesabSec(");
+  // Əvvəlki sıra (VIDEO_DUSTUR=0 və əl ilə növ): hesab videosu öz xəbər videomuzdan sonra. Düsturda yeri saatın bölgüsünə görədir (ayrıca test).
+  const i = sv.lastIndexOf("const r = await xeberSec(xArgs, false);"), j = sv.lastIndexOf("const x = await hesabSec(");
   assert.ok(i > 0 && j > i, "hesab videosu öz xəbər videomuzdan sonra");
   assert.match(sv, /if \(x\.tur === "hesab" && VHS\.sebekeSondu\(net\.name, env\)\)/);
   // Arxiv (2026-11-29): gedən video 400 gün, rədd olunan 60 gün yadda qalır — eyni video bir dəfə; kursor və son hesab saxlanır.
-  assert.match(sv, /hv: uzun\(s\.hv, 400\), hx: uzun\(s\.hx, 60\), hs: keep\(s\.hs\), ho: /);
+  assert.match(sv, /hv: uzun\(s\.hv, 400\), hx: uzun\(s\.hx, 60\), hs: keep\(s\.hs\), hm: [^\n]*?, ho: /);
   // Seçimdən sonrakı rədd (yad örtük, son qapı) hesab üzrə sayılır, paylaşılanda sıfırlanır.
   assert.match(sv, /if \(x\.tur === "hesab"\) VHS\.ortukReddi\(args\.state, x, args\.now\);/);
   assert.match(sv, /if \(x\.tur === "hesab"\) VHS\.ortukReddi\(state, x, now\);/);
@@ -456,7 +473,7 @@ test("hesab: wiring — after our own news (only when no story fits), per-networ
   assert.match(read(".github/scripts/tiktok.cjs"), /m\.kind === "hesab" && process\.env\.HESAB_TIKTOK === "0"/);
   const wf = read(".github/workflows/sosial-video.yml");
   assert.match(wf, /options: \[avtomatik, hava, xeber, maraqli, dunya, x, kanal, hesab\]/);
-  for (const k of ["HESAB_VIDEO", "HESAB_GUNDE", "HESAB_FACEBOOK", "HESAB_INSTAGRAM"]) assert.ok(wf.includes(`${k}: \${{ vars.${k} }}`), k);
+  for (const k of ["HESAB_VIDEO", "HESAB_GUNDE", "HESAB_ARA_MIN", "HESAB_MARAQ_MIN", "VIDEO_DUSTUR", "AZ_SAATDA", "DUNYA_X_SAATDA", "TIXAC_VIDEO", "TIXAC_VIDEO_DEQ", "VIDEO_SAAT_HEDEF", "FB_HESAB_EHTIYAT", "HESAB_FACEBOOK", "HESAB_INSTAGRAM"]) assert.ok(wf.includes(`${k}: \${{ vars.${k} }}`), k);
   assert.ok(wf.includes(".github/video-hesablar.json") && wf.includes(".github/scripts/video-hesab.cjs"), "checkout");
 });
 

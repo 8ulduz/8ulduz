@@ -564,7 +564,7 @@ test("X: speech — when the post's text is not enough the clip's own speech (tr
   assert.equal(await VD.xEsli(bears, f2, 0), "İkinci ünvandan mətn");
   assert.equal(await VD.xEsli(bears, async () => ({ ok: false, status: 403 }), 0), "");
   // Seçim: X arasına görə ötürülüb, pəncərə boş qalır və bu saatda hədəfdən az video gedib → X arasını gözləmədən bir də yoxlanır;
-  // gündəlik hədd dolubsa yoxlanmır; hədəf dolubsa (3 video gedib) yoxlanmır.
+  // gündəlik hədd dolubsa yoxlanmır; hədəf dolubsa (4 video gedib — sahib, 2026-11-30: «Instagrama çalış 4 video getsin saatda») yoxlanmır.
   const old = process.env.GITHUB_OUTPUT; process.env.GITHUB_OUTPUT = path.join(dir, "out.txt");
   try {
     const sec = Math.floor(NOW / 1000);
@@ -575,13 +575,13 @@ test("X: speech — when the post's text is not enough the clip's own speech (tr
     const s1 = SV.readState("/yoxdur", NOW); s1.xv = { a: sec - 600 };
     const [a1, l1] = await cagir(s1);
     assert.equal(a1, 1, l1.join(" | "));
-    assert.ok(l1.some(s => /pəncərə boşdur, bu saatda hədəfdən \(3\) az video gedib — X videosu arasını gözləmədən/.test(s)));
+    assert.ok(l1.some(s => /pəncərə boşdur, bu saatda hədəfdən \(4\) az video gedib — X videosu arasını gözləmədən/.test(s)));
     const s5 = SV.readState("/yoxdur", NOW); s5.xv = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`x${i}`, sec - 600 - i * 3600]));
     assert.equal((await cagir(s5))[0], 0, "gündəlik hədd (12) dolub — arasız yoxlama yoxdur");
     const s6 = SV.readState("/yoxdur", NOW); s6.xv = { a: sec - 600 };
     const bas = Math.floor(NOW / 3600e3) * 3600;
-    s6.pn = { [bas + 60]: { n: ["instagram"] }, [bas + 120]: { n: ["facebook", "instagram"] }, [bas + 180]: { n: ["instagram"] } };
-    assert.equal((await cagir(s6))[0], 0, "bu saatda 3 video gedib — hədəf dolub");
+    s6.pn = { [bas + 60]: { n: ["instagram"] }, [bas + 120]: { n: ["facebook", "instagram"] }, [bas + 180]: { n: ["instagram"] }, [bas + 240]: { n: ["instagram"] } };
+    assert.equal((await cagir(s6))[0], 0, "bu saatda 4 video gedib — hədəf dolub");
     assert.equal((await cagir(Object.assign(SV.readState("/yoxdur", NOW), { xv: { a: sec - 600 } }), { VIDEO_TEZLIK: "kohne" }))[0], 0, "köhnə tezlikdə hədəf yoxdur");
   } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
 });

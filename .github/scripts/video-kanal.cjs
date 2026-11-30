@@ -202,15 +202,18 @@ function muellifOf(text, own = []) {
   return a && !/https?:/i.test(a[1]) ? clean(a[1]).replace(/[.,;:]+$/, "") : "";
 }
 // «Oxu.az (Telegram)», «Baku.ws (Instagram), @foto_by_gunew»: videoda və post mətnində «Görüntü: …».
+const TIXAC_DEQ = 30;   // tıxac paylaşımı yalnız real vaxtda (sosial-video.cjs TIXAC_VIDEO_DEQ ilə eyni)
 const kredit = (ad, platforma, muellif = "") => `${clean(ad)} (${AD[platforma] || platforma})${muellif ? `, ${muellif}` : ""}`;
 const basliq0 = metn => S.cut(String(metn || "").split("\n")[0], 160);
 
 // --- Tezlik ---------------------------------------------------------------------------------------------------------------------
-// Hər platformanın öz həddi və arası (state.tv, state.iv: video → vaxt); ümumi fasiləyə və gündəlik 30-a (VIDEO_GUNDE) sayılır.
+// Hər platformanın öz həddi və arası (state.tv, state.iv: video → vaxt); ümumi fasiləyə və gündəlik həddə (VIDEO_GUNDE) sayılır.
+// Düstur (sahib, 2026-11-30): Azərbaycan hadisəsi saatda 2–3 (gündə 32–48) — kanalın payı böyüdü: Telegram 16/gün, ara 30 dəq; Instagram
+// 16/gün, ara 45 dəq (29 noyabr: 10/45 və 10/60 — gündə 20 Azərbaycan payına çatmırdı).
 function options(env = process.env) {
   return {
-    telegram: { on: env.TELEGRAM_VIDEO !== "0", perDay: num(env.TELEGRAM_GUNDE, kohne(env) ? 6 : 10), gapMin: num(env.TELEGRAM_ARA_MIN, kohne(env) ? 90 : 45), maxAgeH: num(env.TELEGRAM_MAX_SAAT, 12) },
-    instagram: { on: env.INSTAGRAM_VIDEO !== "0", perDay: num(env.INSTAGRAM_GUNDE, kohne(env) ? 6 : 10), gapMin: num(env.INSTAGRAM_ARA_MIN, kohne(env) ? 120 : 60), maxAgeH: num(env.INSTAGRAM_MAX_SAAT, 48) },
+    telegram: { on: env.TELEGRAM_VIDEO !== "0", perDay: num(env.TELEGRAM_GUNDE, kohne(env) ? 6 : 16), gapMin: num(env.TELEGRAM_ARA_MIN, kohne(env) ? 90 : 30), maxAgeH: num(env.TELEGRAM_MAX_SAAT, 12) },
+    instagram: { on: env.INSTAGRAM_VIDEO !== "0", perDay: num(env.INSTAGRAM_GUNDE, kohne(env) ? 6 : 16), gapMin: num(env.INSTAGRAM_ARA_MIN, kohne(env) ? 120 : 45), maxAgeH: num(env.INSTAGRAM_MAX_SAAT, 48) },
   };
 }
 const SOND = { telegram: "TELEGRAM_VIDEO=0", instagram: "INSTAGRAM_VIDEO=0" };
@@ -250,6 +253,11 @@ function suz(c, { now, o, state, policy, D = dil(), el = false }) {
   if (!D.re.herf.test(c.metn)) return { yox: "mətn videonun dilində deyil" };
   const title = basliq0(c.metn), kenar = D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null;
   if (VS.protokol({ title })) return { yox: "protokol (görüş, qəbul, təbrik)" };
+  // Xidmət xəbəri (sahib, 2026-11-30): məzənnədən video yoxdur; hava proqnozundan ayrıca video yoxdur (gündə bir hava videosu); tıxac
+  // yalnız real vaxtda (paylaşımdan TIXAC_DEQ dəqiqə keçməyibsə).
+  if (D.re.xidmetValyuta?.test(title)) return { yox: "məzənnə xəbəri (video hazırlanmır)" };
+  if (D.re.xidmetHava?.test(title)) return { yox: "hava proqnozu (gündə bir hava videosu gedir)" };
+  if (D.re.xidmetTixac?.test(title) && now - c.at > TIXAC_DEQ * 60000) return { yox: `tıxac xəbəri köhnəlib (${Math.round((now - c.at) / 60000)} dəq) — yalnız real vaxtda` };
   if (kenar?.test(c.metn)) return { yox: "qan və ya meyit sözü" };
   if (M.yayim({ title: c.metn }, D)) return { yox: "film, serial, klip kadrı ola bilər" };
   if (cixarilir(c.metn, D)) return { yox: "heyvan, təbiət, kosmos (insan hadisəsi yoxdur)" };

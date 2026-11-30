@@ -321,7 +321,10 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     let buf;
     try { buf = fs.readFileSync(v.file); } catch { res.skipped.push([id, "fayl oxunmadı"]); continue; }
     const why = foreignReason(m, buf, reels) || policyReason(m, policy) || (buf.length > MAX_SIZE ? "4 GB-dan böyükdür" : "")
-      || (m.kind === "hesab" && process.env.HESAB_TIKTOK === "0" ? "hesab videosu TikTok-da söndürülüb (HESAB_TIKTOK=0)" : "");
+      || (m.kind === "hesab" && process.env.HESAB_TIKTOK === "0" ? "hesab videosu TikTok-da söndürülüb (HESAB_TIKTOK=0)" : "")
+      // Düstur (sahib, 2026-11-30): gündə 5 qaralamanın yerini günün ən güclüləri tutur — qaynar hadisə və Azərbaycan hadisəsi; dünya, X və
+      // hesab videosu TikTok-a getmir (qaynar hadisə istisnadır). Söndürmək: TIKTOK_DUSTUR=0.
+      || (["dunya", "x", "hesab"].includes(m.kind) && !m.qaynar && !m.sinaq && env.TIKTOK_DUSTUR !== "0" ? "düstur: TikTok-a yalnız qaynar və Azərbaycan hadisəsi gedir (TIKTOK_DUSTUR=0 söndürür)" : "");
     if (why) { res.skipped.push([id, why]); ctx.log(`tiktok: ötürülür (${why}) — ${name}`); continue; }
     const h = "h:" + sha(buf), t = titleKey(m.title);
     if (!prev && (posted[h] || (!m.sinaq && posted[t]))) { ctx.log(`tiktok: bu video (və ya bu başlıq) artıq paylaşılıb — ${name}`); continue; }
