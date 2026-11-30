@@ -737,7 +737,8 @@ Düzəlişlər:
   - təsdiqlənmiş kəsikdə son 8 s-də (baş üçün ilk 8 s-də) fasilə yoxdur;
   - və ya qısaltmadan sonra 4 s-dən az, yaxud göstərilən hissənin yarısından az qalır («məna itir»).
   - Ehtimallı kəsikdə fasilə yoxdursa (küy ola bilər) rədd yoxdur: 1 s yumşaq sönmə.
-- Jurnal nümunəsi: «video: sərhəd — göstərilən 0.0–25.6 s → 0.0–19.6 s: son söz ortasında idi → 19.6 s (söz arası); başdan; sönmə 0.8 s (58 söz)».
+- Jurnal (Flora klipi, yeni montaj): «video: sərhəd — göstərilən 0.0–25.4 s → 0.0–23.7 s: son səs ortasında idi → 23.7 s (sakit an); başdan; sönmə 0.56 s (15 söz)». Son misra 23,8 s-də başlayıb mənbədə 25,35 s-də kəsilirdi — düşür.
+- Ölçü (29–30.11, 86 video): 49-u oxunuşlu (mənbənin səsi getmir), 1-ində səs yoxdur. Orijinal səsli 37 klipdən 20-si söz və ya səs ortasında bitirdi: 16-sı fasiləyə çəkilir, 4-ündə fasilə yoxdur və söz təsdiqlənmir — 1 s sönmə. Rədd 0. 16 klip təbii bitir.
 - `video.json` `serhed`: `bas`, `son`, `kesikBas`, `kesikSon`, `giris`, `sonme`. Söndürmək: `VIDEO_SERHED=0`.
 
 **2. Başlıq 2 dəfə böyük.** Sahib: «digər hesablardakı kimi əsas qısa yazının şrifti indikindən 2 dəfə böyük olsun».
