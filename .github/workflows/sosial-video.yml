@@ -91,7 +91,8 @@ jobs:
     # (FB/IG addımı, TikTok, YouTube) yalnız main-dədir.
     if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.paylas)
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # İsti iş (VIDEO_ISTI_S 20 dəq) + montaj və paylaşım.
+    timeout-minutes: 45
     # Gemini kvota dəftəri (gemini-say.cjs; koordinator, 2026-11-29: pulsuz günlük limit 18:17 UTC-də bitdi, ~350 sorğunun kimin etdiyi
     # bilinmirdi). Hər sorğu məqsədi ilə sayılır; dəftər keşlənən qovluqdadır (canlı iş yazır, önizləmə yazmır), hər addımın sonunda
     # xülasəyə bir sətir düşür, gündəlik hesabat (qaynar-hesabat.yml) cədvəl verir.
@@ -221,6 +222,11 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           VIDEO_PAYLAS: ${{ (github.event_name == 'workflow_dispatch' && !inputs.paylas) && '0' || '1' }}
+          # İsti iş (sosial-video.cjs istiOptions): canlı avtomatik seçimdə (cron, girişsiz dispatch) iş VIDEO_ISTI_S (1 200) s qalır,
+          # VIDEO_ISTI_ADDIM_S (30) s-dən bir yoxlayır. Əl ilə növ/xəbər, önizləmə və PR — bir yoxlama. Söndürmək: VIDEO_ISTI=0.
+          VIDEO_ISTI: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.paylas && (inputs.tur == '' || inputs.tur == 'avtomatik') && inputs.xeber == '')) && (vars.VIDEO_ISTI || '1') != '0' && '1' || '0' }}
+          VIDEO_ISTI_S: ${{ vars.VIDEO_ISTI_S }}
+          VIDEO_ISTI_ADDIM_S: ${{ vars.VIDEO_ISTI_ADDIM_S }}
           VIDEO_XEBER: ${{ inputs.xeber }}
           VIDEO_TUR: ${{ inputs.tur }}
           HAVA_VAXT: ${{ vars.HAVA_VAXT }}
@@ -271,6 +277,40 @@ jobs:
             const px = spawnSync("ffmpeg", ["-v", "error", "-i", j, "-vf", "scale=1:1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]).stdout;
             if (!(px[0] > 150 && px[2] < 100)) throw new Error(`kadr ${i + 1} pəncərədən kənardandır (${[...px]})`); });
           console.log(`kadr pəncərəsi: ${jpg.length} kadrın hamısı ilk 60 s-dən`);'
+      # İsti iş (2026-11-30; sosial-video.cjs istiOptions): Python, səs və dinləmə modelləri SEÇİMDƏN ƏVVƏL qurulur — namizəd çıxan anda
+      # montaj quraşdırma gözləmir (ölçü, 104 video: bu mərhələ median 50 s idi). Vaxtı deyilsə («Vaxtdır?» yox) qurulmur.
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        if: steps.vaxt.outputs.lazim != 'yox' && (vars.VIDEO_SES || '1') != '0'
+        with:
+          python-version: '3.12'
+      # SARA modeli (~1 GB torch + model) hər dəfə yüklənməsin: pip və Hugging Face keşi.
+      - name: Səs modelinin keşi
+        if: steps.vaxt.outputs.lazim != 'yox' && (vars.VIDEO_SES || '1') != '0'
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/huggingface
+          key: video-ses-sara-v1
+      # Geri dinləmənin modeli (dil_oxu.py; Whisper large-v3-turbo, ~1,6 GB): öz keşində — Hugging Face cavab verməsə də dinləmə işləsin.
+      - name: Dinləmə modelinin keşi
+        if: steps.vaxt.outputs.lazim != 'yox' && (vars.VIDEO_SES || '1') != '0' && (vars.VIDEO_DINLE || '1') != '0'
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: ~/.cache/dil-asr
+          key: dil-asr-large-v3-turbo-v1
+      # Səs alınmasa (quraşdırma, model) video səssiz hazırlanır: bu addım işi dayandırmır.
+      # Səs Babəkdir (edge-tts, açarsız; sahib, 2026-11-25), Edge cavab verməsə SARA (torch + transformers) — ikisi də quraşdırılır.
+      # faster-whisper: səs qrupu (video_qrup.py) və geri dinləmə (dil_oxu.py) üçün.
+      - name: Səs modeli
+        if: steps.vaxt.outputs.lazim != 'yox' && (vars.VIDEO_SES || '1') != '0'
+        continue-on-error: true
+        run: |
+          pip install -q "edge-tts>=7,<8" faster-whisper
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers numpy
       - name: Xəbər seç
         id: sec
         env:
@@ -281,6 +321,11 @@ jobs:
           # YouTube (youtube.yml) açarı olanda video hazırlanır; FB açarı olmayanda «Paylaş» addımı şəbəkəsiz qalır, heç nə göndərmir.
           VIDEO_ACAR: ${{ (secrets.FB_PAGE_TOKEN != '' || (secrets.TIKTOK_CLIENT_KEY != '' && secrets.TIKTOK_CLIENT_SECRET != '') || (secrets.YOUTUBE_CLIENT_ID != '' && secrets.YOUTUBE_CLIENT_SECRET != '' && secrets.YOUTUBE_REFRESH_TOKEN != '')) && '1' || '0' }}
           VIDEO_PAYLAS: ${{ (github.event_name == 'workflow_dispatch' && !inputs.paylas) && '0' || '1' }}
+          # İsti iş (sosial-video.cjs istiOptions): canlı avtomatik seçimdə (cron, girişsiz dispatch) iş VIDEO_ISTI_S (1 200) s qalır,
+          # VIDEO_ISTI_ADDIM_S (30) s-dən bir yoxlayır. Əl ilə növ/xəbər, önizləmə və PR — bir yoxlama. Söndürmək: VIDEO_ISTI=0.
+          VIDEO_ISTI: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.paylas && (inputs.tur == '' || inputs.tur == 'avtomatik') && inputs.xeber == '')) && (vars.VIDEO_ISTI || '1') != '0' && '1' || '0' }}
+          VIDEO_ISTI_S: ${{ vars.VIDEO_ISTI_S }}
+          VIDEO_ISTI_ADDIM_S: ${{ vars.VIDEO_ISTI_ADDIM_S }}
           VIDEO_XEBER: ${{ inputs.xeber }}
           # Hava videosu: növ (əl ilə), saat və söndürmə (Variables). Open-Meteo açarı istəyə bağlıdır (ödənişli plan; pulsuz API açarsızdır).
           VIDEO_TUR: ${{ inputs.tur }}
@@ -320,6 +365,9 @@ jobs:
           AZ_YAS_DEQ: ${{ vars.AZ_YAS_DEQ }}
           DX_YAS_DEQ: ${{ vars.DX_YAS_DEQ }}
           TELEGRAM_OXU: ${{ vars.TELEGRAM_OXU }}
+          TELEGRAM_OXU_S: ${{ vars.TELEGRAM_OXU_S }}     # isti işdə kanal 60 s-dən tez oxunmur
+          INSTAGRAM_OXU_S: ${{ vars.INSTAGRAM_OXU_S }}   # Instagram hesabı 150 s-dən tez oxunmur (sorğu həddi)
+          DUNYA_OXU_S: ${{ vars.DUNYA_OXU_S }}           # dünya mənbəyi 120 s-dən tez oxunmur
           # Mətn videonun özündən (video-yazi.cjs; koordinator, 2026-11-29): hesab və X videosunda danışığın yazısı (faster-whisper «small»,
           # ilk 60 s) — seçimin içində, lazım olanda qurulur (~20 s). Söndürmək: VIDEO_YAZI=0 (mətn yalnız paylaşımdan, əvvəlki kimi).
           # VIDEO_SAAT_HEDEF (4): Instagram-da saatın hədəfi — düstur və X-in arası buna baxır (hesab videosu baxmır: gündə 5, 3 saatda 1).
@@ -380,8 +428,8 @@ jobs:
           else
             node .github/scripts/sosial-video.cjs sec data/news.json video-out
           fi
-      # Danışığın yazısı (video-yazi.cjs): canlıda seçimin içində, setup-python-dan əvvəl işləyir — PR-da eyni yerdə yoxlanır: faster-whisper
-      # sistem Python-una qurulur, səsli sınaq faylı yazılır (danışıq yoxdur: 0 söz, amma cavab gəlməlidir). Alınmasa PR qırmızıdır.
+      # Danışığın yazısı (video-yazi.cjs): canlıda seçimin içində işləyir (2026-11-30-dan setup-python seçimdən əvvəldir — isti iş) — PR-da eyni yerdə
+      # yoxlanır: faster-whisper Python-a qurulur, səsli sınaq faylı yazılır (danışıq yoxdur: 0 söz, amma cavab gəlməlidir). Alınmasa PR qırmızıdır.
       - name: Danışığın yazısı — qurulma sınağı (PR)
         if: github.event_name == 'pull_request' && matrix.tur == 'xeber'
         timeout-minutes: 6
@@ -394,38 +442,6 @@ jobs:
           const y = VY.yaz(process.argv[1], { log: console.log });
           if (!y || y.audio !== true) { console.log("::error::danışığın yazısı alınmadı (faster-whisper sistem Python-unda qurulmur?)"); process.exit(1); }
           console.log("danışığın yazısı sınağı:", JSON.stringify(y), "→ danışıq:", VY.danisiq(y));' "$RUNNER_TEMP/yazi-sinaq.mp4"
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
-        if: steps.sec.outputs.hazir == '1' && (vars.VIDEO_SES || '1') != '0'
-        with:
-          python-version: '3.12'
-      # SARA modeli (~1 GB torch + model) hər dəfə yüklənməsin: pip və Hugging Face keşi.
-      - name: Səs modelinin keşi
-        if: steps.sec.outputs.hazir == '1' && (vars.VIDEO_SES || '1') != '0'
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        continue-on-error: true
-        with:
-          path: |
-            ~/.cache/pip
-            ~/.cache/huggingface
-          key: video-ses-sara-v1
-      # Geri dinləmənin modeli (dil_oxu.py; Whisper large-v3-turbo, ~1,6 GB): öz keşində — Hugging Face cavab verməsə də dinləmə işləsin.
-      - name: Dinləmə modelinin keşi
-        if: steps.sec.outputs.hazir == '1' && (vars.VIDEO_SES || '1') != '0' && (vars.VIDEO_DINLE || '1') != '0'
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        continue-on-error: true
-        with:
-          path: ~/.cache/dil-asr
-          key: dil-asr-large-v3-turbo-v1
-      # Səs alınmasa (quraşdırma, model) video səssiz hazırlanır: bu addım işi dayandırmır.
-      # Səs Babəkdir (edge-tts, açarsız; sahib, 2026-11-25), Edge cavab verməsə SARA (torch + transformers) — ikisi də quraşdırılır.
-      # faster-whisper: səs qrupu (video_qrup.py) və geri dinləmə (dil_oxu.py) üçün.
-      - name: Səs modeli
-        if: steps.sec.outputs.hazir == '1' && (vars.VIDEO_SES || '1') != '0'
-        continue-on-error: true
-        run: |
-          pip install -q "edge-tts>=7,<8" faster-whisper
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -q transformers numpy
       # Oxunuş qaydası və sınaq (sahib, 2026-11-29; .github/scripts/video_qrup.py): mənbə videosunun öz səsinə görə qrup — azərbaycanca
       # danışıq: diktorsuz, orijinal səs; xarici dil: oxunuş ↔ altyazı; danışıq yoxdur: oxunuş ↔ orijinal səs; hava/tıxac/valyuta: oxunuş.
       # faster-whisper «base» (pulsuz, ilk 30 s; əmin deyilsə large-v3-turbo ikinci rəy). Alınmasa video əvvəlki kimi oxunuşla gedir. Söndürmək: VIDEO_SES_QRUP=0, VIDEO_SINAQ=0.

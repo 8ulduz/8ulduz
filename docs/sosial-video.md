@@ -604,7 +604,19 @@ Sahib, 2026-11-30: «Niyə 30 dəq və 3 saat? Bu qəbuledilməzdir. Bunu əvvə
 - Veb nüsxə paylaşımdan sonraya keçdi.
 - X-də erkən siqnal: 3 saatdan təzə video baxış həddini gözləmir (`X_SURET_MIN`, saatda 25 000).
 
-**Qalan (sonrakı hissələr):** isti video işçisi — ffmpeg, pip, modellər bir dəfə qurulur, namizəd çıxan an başlanır. Bu, hazırlıq, ffmpeg və Python mərhələlərini (~70 s) və pəncərə gözləməsini aradan qaldırır. Bundan sonra yolda seçim, montaj və Instagram qalır.
+**İkinci addım — isti iş** (`sosial-video.cjs` `istiOptions`, `gozle`):
+
+- **Necə işləyir.** Canlı avtomatik seçimdə (cron və ya girişsiz dispatch; `VIDEO_ISTI`) iş Python, səs və dinləmə modellərini seçimdən **əvvəl** qurur. Sonra `VIDEO_ISTI_S` (1 200) saniyə ərzində seçimi `VIDEO_ISTI_ADDIM_S` (30) saniyədən bir təkrarlayır. Namizəd çıxan anda montaj və paylaşım qurulmuş mühitdə başlayır.
+- **Növbəti iş.** İş bitəndə video döngüsü (3 dəq) növbətisini başladır.
+- **Fasilə.** «Vaxtdır?» fasilənin sonu isti işin müddətinə düşürsə işi hazırlayır (`gozle`). Gecə və gündəlik hədddə hazırlamır.
+- **Qoruyucular:**
+  - Telegram kanalı `TELEGRAM_OXU_S` (60), Instagram hesabı `INSTAGRAM_OXU_S` (150 — Business Discovery sorğu həddi), dünya mənbəyi `DUNYA_OXU_S` (120) saniyədən tez oxunmur.
+  - Gemini dünya namizədlərinin hamısına «heç biri uyğun deyil» deyəndə onlar bir də soruşulmur.
+- **Jurnal.** Tam yazılan yalnız ilk yoxlama, namizədi olan və nəyisə rədd edən yoxlamadır; qalanı `video: isti iş — yoxlama N: …` sətridir. Sonunda `video: isti iş — N yoxlama, M s`.
+- **Dəyişməyənlər:** fasilə, saatın hədəfi, gündəlik hədd və bütün qapılar.
+- **Əl ilə seçim, önizləmə, PR:** əvvəlki kimi bir yoxlama.
+- **Söndürmə:** `VIDEO_ISTI=0` (Variables).
+- **Gözlənilən təsir:** namizəd çıxandan Instagram-a ≈ seçim (35 s) + səs qrupu (5) + montaj (90) + qapılar (8) + Instagram (~45) ≈ 3 dəqiqə. Əvvəl 6 dəqiqəlik iş üstəgəl pəncərəni gözləmə idi. Canlı ölçü jurnaldadır.
 
 **1 dəqiqəyə nə mane olur (sübut):**
 

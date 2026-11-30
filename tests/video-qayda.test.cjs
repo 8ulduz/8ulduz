@@ -273,3 +273,21 @@ test("media qaydası: every sparse checkout that ships a script needing video-qa
   for (const w of ["«Hamısını əlavə et»", "14.1.6", "14.1.13", "14.1.14", "15.1.5", "Meta", "video-qayda.cjs", "GOSTERIS", "45960946624"]) assert.ok(sec.includes(w), w);
   assert.ok(!doc.includes("X: kadrları yoxla") && !doc.includes("Kanal: kadrları yoxla"), "köhnə addımlar sənəddə qalmayıb");
 });
+
+// İsti iş (2026-11-30) seçimi 30 saniyədən bir təkrarlayır: Gemini namizədlərin hamısına «heç biri uyğun deyil» deyəndə onlar bir də
+// soruşulmur (əvvəl hər pəncərədə eyni namizədlər üçün yenidən soruşulurdu); cavab pozuqdursa (JSON deyil) namizədlər qalır.
+test("dünya videosu: when Gemini says none fits, those candidates are not asked again; a broken answer keeps them", async () => {
+  const file = path.join(tmp(), "menbeler.json");
+  fs.writeFileSync(file, JSON.stringify({ menbeler: [M1] }));
+  let soruldu = 0;
+  const deps = cavab => ({ oxu: async () => RSS, sec: async () => { soruldu++; return cavab; } });
+  const st = SV.readState("/yoxdur", NOW);
+  assert.equal(await VD.hazirla({ now: NOW, state: st, env: ENV, fetch: async () => ({ ok: false }), policy: () => false, dir: tmp(), log: () => {}, file, deps: deps({ yox: "istiqamətə uyğun video yoxdur" }) }), null);
+  assert.equal(soruldu, 1);
+  assert.ok(Object.keys(st.skip).length >= 1, "namizədlər ötürülənlərdədir");
+  assert.equal(await VD.hazirla({ now: NOW + 600e3, state: st, env: ENV, fetch: async () => ({ ok: false }), policy: () => false, dir: tmp(), log: () => {}, file, deps: deps({ yox: "istiqamətə uyğun video yoxdur" }) }), null);
+  assert.equal(soruldu, 1, "bir də soruşulmur");
+  const s2 = SV.readState("/yoxdur", NOW);
+  await VD.hazirla({ now: NOW, state: s2, env: ENV, fetch: async () => ({ ok: false }), policy: () => false, dir: tmp(), log: () => {}, file, deps: deps({ yox: "cavab JSON deyil" }) });
+  assert.deepEqual(s2.skip, {}, "pozuq cavab — namizədlər qalır");
+});

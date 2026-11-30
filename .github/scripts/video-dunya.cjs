@@ -158,10 +158,11 @@ function novbe(list, state) {
 // anının vaxtını alırdı (publishedAt = c.at || now).
 const sehifeVaxti = html => vaxt(sehifeMeta(html, "article:published_time") || sehifeMeta(html, "og:article:published_time") || sehifeMeta(html, "datePublished")
   || (String(html).match(/"datePublished"\s*:\s*"([^"]+)"/) || [])[1]);
-async function namizedler({ list, state, now, fetch: f, policy, log, deps = {}, dxDeq = 0 }) {
+// oxuS: mənbə bu qədər saniyədən tez oxunmur (isti iş seçimi 30 saniyədən bir təkrarlayır; state.dm).
+async function namizedler({ list, state, now, fetch: f, policy, log, deps = {}, dxDeq = 0, oxuS = 0 }) {
   const read = deps.oxu || oxu, out = [];
   let sehife = 0;
-  for (const m of novbe(list, state).slice(0, MENBE_SAY)) {
+  for (const m of novbe(list, state).filter(m => !(oxuS > 0 && now / 1000 - ((state.dm || {})[m.ad] || 0) < oxuS)).slice(0, MENBE_SAY)) {
     if (out.length >= NAMIZED_MAX) break;
     let body = await read(m.lent, f);
     // Sayt xəritəsinin siyahısı (sitemapindex): ən təzə hissə birincidir.
@@ -282,11 +283,15 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   if (typeof policy !== "function") throw new Error("dünya videosu: saytın qaydası (policyViolation) verilməyib");
   const list = menbeler(file);
   if (!list.length) { log("dünya videosu: mənbə siyahısı boşdur"); return null; }
-  const te = S.tezeOptions(env), pool = await namizedler({ list, state, now, fetch: f, policy, log, deps, dxDeq: te.on && !kohne(env) ? te.dx : 0 });
+  const te = S.tezeOptions(env), t0 = te.on && !kohne(env);
+  const pool = await namizedler({ list, state, now, fetch: f, policy, log, deps, dxDeq: t0 ? te.dx : 0, oxuS: t0 ? num(env.DUNYA_OXU_S, 120) : 0 });
   if (!pool.length) { log("dünya videosu: təzə, faylı açıq video tapılmadı"); return null; }
   const s = await (deps.sec || sec)(pool, { env, fetch: f, policy, log });
   const t = Math.floor(now / 1000);
   if (!s) { log("dünya videosu: Gemini cavab vermir — növbəti dövrədə"); return null; }
+  // Gemini namizədlərin hamısına baxıb «heç biri uyğun deyil» dedisə onlar bir də soruşulmur (əvvəl hər pəncərədə eyni namizədlər üçün
+  // yenidən soruşulurdu; isti iş 30 saniyədən bir yoxlayır — kvota yanardı).
+  if (s.yox && !s.c && /uyğun video yoxdur/.test(s.yox)) for (const c of pool) (state.skip ||= {})[c.a.id] = t;
   if (s.yox) { if (s.c) (state.skip ||= {})[s.c.a.id] = t; log(`dünya videosu: ${s.yox}${s.c ? ` — ${s.c.a.source}: ${s.c.a.title}` : ""}`); return null; }
   const { c } = s;
   fs.mkdirSync(dir, { recursive: true });
