@@ -170,7 +170,7 @@ function readState(file, now) {
     // pn: pəncərə jurnalı (açar — vaxt), geri: tezliyin sığortası (geriAktiv).
     pn: Object.fromEntries(Object.entries(s.pn && typeof s.pn === "object" ? s.pn : {}).filter(([k, o]) => o && sec - Number(k) < KEEP_S)), ...(s.geri ? { geri: s.geri } : {}),
     // gs: namizədin ilk görüldüyü an (id → vaxt; ilkGor) — gecikmənin «aşkarlama» hissəsi (gündəlik hesabat, qaynar-hesabat.cjs).
-    gs: keep(s.gs),
+    gs: keep(s.gs), kh: Object.fromEntries(Object.entries(s.kh && typeof s.kh === "object" ? s.kh : {}).filter(([, t]) => sec - t < 7 * 86400)),
     topics: (Array.isArray(s.topics) ? s.topics : []).filter(x => x && sec - (x.posted || 0) < S.TOPIC_H * 3600), _last: s._last || 0 };
 }
 const writeState = (file, state) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(state)); };
@@ -209,6 +209,20 @@ function gozle(state, now, env = process.env) {
   const io = istiOptions(env), opt = options(env);
   for (let k = 0; k * 60 <= io.s; k++) if (!due(state, now + k * 60e3, opt)) return k * 60;
   return null;
+}
+// Təzə hadisənin fasilə keçidi (koordinator, 2026-12-01; ölçü — 30.11 isti saatı: hər işdə namizəd 15 dəqiqəlik fasilədə gözləyib,
+// 23:48 kanal videosu fasilədə çıxıb 8 dəqiqə gözləyib). Fasilə tempdir (saatda 3–4), hadisə isə gözləməməlidir: mənbədə
+// TEZE_KECID_DEQ (10) dəqiqədən təzə Azərbaycan hadisəsi (sayt xəbəri öz görüntüsü ilə, yerli kanal) fasiləni gözləmir. Qalır: son videodan
+// ən az TEZE_KECID_ARA_MIN (5) dəqiqə, saatın Instagram hədəfi (VIDEO_SAAT_HEDEF, 4) dolmayıb, gündəlik hədd, gecə, sığorta, bütün qapılar.
+// Boş sətir — keçid olar; yoxsa səbəb. TEZE_KECID=0 söndürür.
+function teziKecid(state, now, env = process.env, opt = options(env)) {
+  if (env.TEZE_KECID === "0" || kohne(env) || !S.tezeOptions(env).on) return "söndürülüb";
+  if (due(state, now, { ...opt, gapMin: 0 })) return "fasilədən başqa səbəb";
+  const ara = num(env.TEZE_KECID_ARA_MIN, 5), ago = (now / 1000 - (state._last || 0)) / 60;
+  if (ago < ara) return `son video ${Math.round(ago)} dəq əvvəl (keçid üçün ən az ${ara})`;
+  const d = dusturOptions(env);
+  if (d.on && saatBolgu(state, now).cem >= d.saatda) return `saatın hədəfi dolub (${d.saatda})`;
+  return "";
 }
 function due(state, now, opt) {
   const sec = Math.floor(now / 1000), h = new Date(now + 4 * 3600e3).getUTCHours();   // Bakı vaxtı (UTC+4)
@@ -1045,7 +1059,21 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
   }
   if (!only && post) {   // yalnız hazırlama (önizləmə) fasilə gözləmir
     const why = due(state, now, opt);
-    if (why) { log(`video: ${why}`); return null; }
+    if (why) {
+      log(`video: ${why}`);
+      // Təzə Azərbaycan hadisəsi fasiləni gözləmir (teziKecid): yalnız mənbədə TEZE_KECID_DEQ-dən təzə namizəd (təzəlik həddi daralır).
+      const tk = ["", "avtomatik"].includes(tur) ? teziKecid(state, now, env, opt) : "əl ilə";
+      if (!tk) {
+        const deq = num(env.TEZE_KECID_DEQ, 10), env2 = { ...env, AZ_YAS_DEQ: String(Math.min(deq, S.tezeOptions(env).az || deq)) };
+        const a2 = { articles, env: env2, now, state, f, policy, cats, dir, log, arxiv, only, opt, post, menbe, kadr, sekil, memo: new Map() };
+        if (env.MENBE_VIDEO !== "0") { const r = await xeberSec(a2, true); if (r.x) { log(`video: fasilə keçildi — mənbədə ${deq} dəqiqədən təzə hadisə`); return r.x; } }
+        if (!VK.due(state, now, VK.options(env2), false)) {
+          const x = await kanalSec({ now, state, env: env2, fetch: f, policy, articles, tur, dir, log, post, hazirla: kanal });
+          if (x) { log(`video: fasilə keçildi — mənbədə ${deq} dəqiqədən təzə kanal paylaşımı`); return x; }
+        }
+      }
+      return null;
+    }
   }
   // Öz görüntülü yerli xəbər (sahib, 2026-11-27, «A»): mənbə səhifəsində hadisənin öz video faylı olan xəbər X və dünya videosundan
   // əvvəl gedir (2 mənbə bəs edir, pick kadr). Onların gündəlik həddi və arası dəyişmir: pəncərəni növbəti dəfəyə saxlayırlar.
@@ -1348,7 +1376,9 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   if (x.tur === "hesab") { state.v[x.id] = state.v[x.id] || t; (state.hv ||= {})[x.id] = state.hv[x.id] || t; VHS.ortukSifirla(state, x); return res; }
   if (x.tur === "dunya") { state.v[x.id] = state.v[x.id] || t; (state.dv ||= {})[x.id] = state.dv[x.id] || t; return res; }
   // Kanal videosu yerli hadisədir: mövzu siyahısına da düşür — eyni hadisənin xəbər videosu (və başqa kanalın eyni videosu) getmir.
-  if (x.tur === "kanal") { const k = VK.ACAR[x.platforma] || "tv"; state.v[x.id] = state.v[x.id] || t; (state[k] ||= {})[x.id] = state[k][x.id] || t; }
+  if (x.tur === "kanal") { const k = VK.ACAR[x.platforma] || "tv"; state.v[x.id] = state.v[x.id] || t; (state[k] ||= {})[x.id] = state[k][x.id] || t;
+    // kh: videosu gedən kanal → son vaxt (video-kanal.cjs sıxlaşdırma: hadisə verən kanal tez oxunur).
+    if (res.posted.length && x.esli?.hesab) (state.kh ||= {})[`${x.platforma === "instagram" ? "ig" : "tg"}:${x.esli.hesab}`] = t; }
   if (x.tur === "maraqli") { state.v[x.id] = state.v[x.id] || t; if (x.movzu) (state.m ||= {})[x.movzu] = state.m[x.movzu] || t; return res; }
   state.v[x.id] = state.v[x.id] || t;
   state.t[S.titleKey(x)] = t;
@@ -1500,5 +1530,5 @@ async function main() {
 
 module.exports = { fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
-  yasSetri, istiOptions, gozle, lentTezele, ilkGor };
+  yasSetri, istiOptions, gozle, lentTezele, ilkGor, teziKecid };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });

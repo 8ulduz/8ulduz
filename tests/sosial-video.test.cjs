@@ -852,3 +852,32 @@ test("mərhələ ölçüsü: a candidate's first sighting is kept (not overwritt
   assert.match(fs.readFileSync(path.join(__dirname, "..", ".github/scripts/video-kanal.cjs"), "utf8"), /gs\[c\.id\] \|\|= sec/);
   void K;
 });
+
+// Təzə hadisənin fasilə keçidi (koordinator, 2026-12-01; 30.11 isti saatı: hər işdə namizəd 15 dəqiqəlik fasilədə gözləyib).
+test("təzə keçid: a fresh Azerbaijani story (≤ 10 min at source) does not wait out the 15-minute gap — but not within 5 min of the last video, not past the hour's target, not at night or the daily limit", async () => {
+  const gun = Date.parse("2026-11-30T10:20:00Z"), sec = gun / 1000;   // Bakı 14:20
+  const st = (ago, pn = {}) => ({ _last: sec - ago * 60, v: {}, pn });
+  assert.equal(SV.teziKecid(st(7), gun, {}), "");
+  assert.match(SV.teziKecid(st(3), gun, {}), /son video 3 dəq əvvəl \(keçid üçün ən az 5\)/);
+  const dolu = Object.fromEntries([1, 2, 3, 4].map(i => [sec - i * 240, { n: ["instagram"], tur: "kanal" }]));
+  assert.match(SV.teziKecid(st(7, dolu), gun, {}), /saatın hədəfi dolub \(4\)/);
+  assert.match(SV.teziKecid(st(7), Date.parse("2026-11-30T21:00:00Z"), {}), /fasilədən başqa səbəb/, "gecə");
+  for (const env of [{ TEZE_KECID: "0" }, { VIDEO_TEZE: "0" }, { VIDEO_TEZLIK: "kohne" }]) assert.equal(SV.teziKecid(st(7), gun, env), "söndürülüb", JSON.stringify(env));
+  // sec: fasilədə yalnız 10 dəqiqədən təzə kanal paylaşımı soruşulur (təzəlik həddi daralır), X/dünya/hesab yox.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kecid-")), oldOut = process.env.GITHUB_OUTPUT;
+  process.env.GITHUB_OUTPUT = path.join(dir, "out.txt");
+  try {
+    const asked = [], kanalV = { id: "k7".padEnd(16, "0"), tur: "kanal", kind: "kanal", platforma: "telegram", title: "Bakıda yol qəzası olub", text: "Mətn.", source: "Oxu.az", sourceUrl: "https://t.me/oxuaze/7", publishedAt: new Date(gun - 4 * 60e3).toISOString(), menbeVideo: { file: "klip-menbe.mp4" } };
+    const state = SV.readState("/yoxdur", gun); state._last = sec - 7 * 60;
+    const logs = [];
+    const x = await SV.sec({ articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0" }, now: gun, state, fetch: async () => ({ ok: false }), cats: [], dir, log: s => logs.push(s),
+      kanal: async a => { asked.push(a.env.AZ_YAS_DEQ); return kanalV; }, xvideo: async () => { asked.push("x"); return null; }, dunya: async () => { asked.push("dunya"); return null; }, hesab: async () => { asked.push("hesab"); return null; } });
+    assert.equal(x?.id, kanalV.id, logs.join(" | "));
+    assert.deepEqual(asked, ["10"], "yalnız kanal, 10 dəqiqəlik həddlə");
+    assert.ok(logs.some(s => /fasilə keçildi — mənbədə 10 dəqiqədən təzə kanal paylaşımı/.test(s)), logs.join(" | "));
+    // 3 dəqiqə əvvəl video gedibsə keçid yoxdur.
+    const s2 = SV.readState("/yoxdur", gun); s2._last = sec - 3 * 60; asked.length = 0;
+    assert.equal(await SV.sec({ articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0" }, now: gun, state: s2, fetch: async () => ({ ok: false }), cats: [], dir, log: () => {}, kanal: async () => { asked.push("k"); return kanalV; } }), null);
+    assert.deepEqual(asked, []);
+  } finally { if (oldOut === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = oldOut; }
+});

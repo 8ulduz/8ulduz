@@ -616,6 +616,16 @@ Sahib, 2026-11-30: «Niyə 30 dəq və 3 saat? Bu qəbuledilməzdir. Bunu əvvə
 - **Dəyişməyənlər:** fasilə, saatın hədəfi, gündəlik hədd və bütün qapılar.
 - **Əl ilə seçim, önizləmə, PR:** əvvəlki kimi bir yoxlama.
 - **Söndürmə:** `VIDEO_ISTI=0` (Variables).
+
+**Üçüncü addım (2026-12-01) — təzə hadisə fasiləni gözləmir** (`teziKecid`). Ölçü: 30.11-in ilk isti saatında hər işdə namizəd 15 dəqiqəlik fasilədə gözləyib. 23:48-in kanal videosu fasilə ərzində çıxıb və 8 dəqiqə gözləyib; mənbədən Instagram-a median 12 dəqiqənin əsas hissəsi bu idi.
+
+- **Keçid.** Mənbədə `TEZE_KECID_DEQ` (10) dəqiqədən təzə Azərbaycan hadisəsi fasiləni keçir: sayt xəbəri öz görüntüsü ilə və ya yerli kanal paylaşımı.
+- **Şərtlər:** son videodan ən az `TEZE_KECID_ARA_MIN` (5) dəqiqə keçib, saatın Instagram hədəfi (4) dolmayıb.
+- **Dəyişməyənlər:** gündəlik hədd, gecə, sığorta və bütün qapılar. X, dünya və hesab videosu fasiləni keçmir.
+- **Söndürmə:** `TEZE_KECID=0`.
+- **Kanal yoxlaması sıxlaşdı.** Siyahının ilk `TELEGRAM_TEZ_SAY` (12) kanalı və son 7 gündə videosu getmiş kanal (`state.kh`) `TELEGRAM_OXU_TEZ_S` (30) saniyədən bir oxunur, qalanı `TELEGRAM_OXU_S` (120) saniyədən bir. Ölçü (24–30.11, 40 kanal videosu): oxuaze 5, apa_az 3; kulis_az, qafqazinfo, Axaraz, gencexeberaz 2-şər. Instagram hesabı Business Discovery həddinə görə 150 saniyədə qalır.
+- **Dünya: təzə əvvəl.** `DUNYA_TEZE_DEQ` (60) dəqiqədən təzə namizəd varsa Gemini yalnız onları görür, köhnələr sona qalır. Səbəb: 30.11 23:02-də 155 dəqiqəlik video seçilmişdi.
+- **Geri dinləmə kritik yolda deyil:** səs yazılan kimi montajla paralel başlayır. Dinlənən 22 videonun hamısında montajdan sonra əlavə gözləmə 0 saniyə olub. Orijinal səsli və altyazılı qrupda dinləmə işləmir.
 - **Gözlənilən təsir:** namizəd çıxandan Instagram-a ≈ seçim (35 s) + səs qrupu (5) + montaj (90) + qapılar (8) + Instagram (~45) ≈ 3 dəqiqə. Əvvəl 6 dəqiqəlik iş üstəgəl pəncərəni gözləmə idi. Canlı ölçü jurnaldadır.
 
 **1 dəqiqəyə nə mane olur (sübut):**
