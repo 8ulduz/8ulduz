@@ -259,6 +259,21 @@ test("kanal: Telegram — the channel's recent videos with enough text, ranked b
   const metn = K.metnTemiz(K.tgKanal(KANAL).postlar[1].text);
   s4.topics.push({ ...require("../.github/scripts/social.cjs").topicOf({ title: metn.split("\n")[0], summary: metn }, NOW / 1000 - 3600), posted: NOW / 1000 - 3600 });
   assert.equal(await K.hazirla({ now: NOW, state: s4, env: { ...ENV, INSTAGRAM_VIDEO: "0" }, fetch: net(), policy, dir: tmp(), log: () => {}, file, deps: { indir: indir([]) } }), null);
+  // Mövzu ikinci dəfə yazılmış başlıqla yoxlanır (canlı, 30.11: 20:02 xəbər videosu «Polis Oğuzda 100-dən çox ağac kəsən şəxsi saxlayıb»,
+  // 20:17 kanal videosu «Oğuz rayonunda ağac kəsən şəxs saxlanılıb»). Paylaşılmış xəbər videosunun izi yalnız başlıqdandır (xülasəsi boşdur);
+  // paylaşımın izahının ilk cümləsi onu tutmur, yazılmış başlıq tutur. Fayl yüklənmir, paylaşım bir də sınanmır.
+  const TP = require("../.github/scripts/social.cjs"), OGUZ = { title: "Oğuz rayonunda ağac kəsən şəxs saxlanılıb", text: "Oğuz rayonunun Ərmənət kəndi ərazisində yüz on altı ədəd ağacın kəsilməsi nəticəsində təbiətə on minlərlə manat maddi ziyan vurulub. Polis əməkdaşları tərəfindən keçirilən tədbirlərlə ağacları kəsməkdə şübhəli bilinən şəxs saxlanılıb. Faktla bağlı cinayət işi başlanıb." };
+  const IZ_AT = Date.parse("2026-11-26T18:30:00Z") / 1000;   // xəbərin dərc vaxtı paylaşımın vaxtına (18:45) yaxındır — sameTopic yaxın saatlara baxır
+  const xeberIzi = { ...TP.topicOf({ title: "Polis Oğuzda 100-dən çox ağac kəsən şəxsi saxlayıb", summary: "" }, IZ_AT), posted: NOW / 1000 - 900 };
+  assert.equal(TP.sameTopic(xeberIzi, TP.topicOf({ title: "Oğuz rayonunun Ərmənət kəndi ərazisində 116 ədəd vələs, palıd, qarağac və digər növ ağacların kəsilməsi ilə bağlı istintaq araşdırmaları aparılıb.", summary: "" }, IZ_AT + 900)), false, "izahın ilk cümləsi tutmur");
+  const s5 = SV.readState("/yoxdur", NOW), g5 = [], l5 = []; s5.topics.push(xeberIzi);
+  assert.equal(await K.hazirla({ now: NOW, state: s5, env: { ...ENV, INSTAGRAM_VIDEO: "0" }, fetch: net(), policy, dir: tmp(), log: s => l5.push(s), file, deps: { indir: indir(g5), kadrlar, metnYaz: async () => OGUZ } }), null);
+  assert.deepEqual(g5, [], "fayl yüklənmir");
+  assert.ok(s5.skip[x.id], "bir də sınanmır");
+  assert.ok(l5.some(s => /ötürülür \(eyni mövzuda video var — yazılmış başlığa görə: Oğuz rayonunda ağac kəsən şəxs saxlanılıb\) — https:\/\/t\.me\/modern_azz\//.test(s)), l5.join(" | "));
+  // Başqa mövzunun izi mane olmur.
+  const s6 = SV.readState("/yoxdur", NOW); s6.topics.push({ ...TP.topicOf({ title: "Gəncədə yeni məktəb binası istifadəyə verilib", summary: "" }, IZ_AT), posted: NOW / 1000 - 900 });
+  assert.equal((await K.hazirla({ now: NOW, state: s6, env: { ...ENV, INSTAGRAM_VIDEO: "0" }, fetch: net(), policy, dir: tmp(), log: () => {}, file, deps: { indir: indir([]), kadrlar, metnYaz: async () => OGUZ } }))?.title, OGUZ.title);
   // Saytdakı eyni xəbər tapılır — keçid ona.
   const art = { id: "abcdef0123456789", title: "\"Beşiktaş\" - \"Hapoel Beer-Şeva\" matçı yarımçıq dayandırıldı", source: "Modern.az", sourceUrl: "https://modern.az/x", publishedAt: "2026-11-26T18:40:00Z" };
   const y = await K.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: { ...ENV, INSTAGRAM_VIDEO: "0" }, fetch: net(), policy, dir: tmp(), log: () => {}, file, articles: [art, { ...art, id: "0000000000000001", source: "Oxu.az" }], deps: { indir: indir([]), kadrlar } });
