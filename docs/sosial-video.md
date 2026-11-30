@@ -1823,7 +1823,7 @@ Hədəf gündə 64 videodur (08:00–24:00). Əsas modelin pulsuz payı isə gü
 
 **Ölçü (dəftər, 30 noyabr 04:00–14:17 UTC, 50 iş, 360 sorğu, Instagram-a 33 video).** Paylaşılan videoya **10,9** sorğu düşür.
 - Yad örtük modulu: montajdan əvvəl 57, tapma 58, son qapı 35.
-- Mətn: 107. Kadr yoxlaması: 68. Dil düzəlişi: 23.
+- Mətn: 117. Kadr yoxlaması: 70. Dil düzəlişi: 23.
 - Sorğuların **44%-i** paylaşılmayan namizədlərə gedir: paylaşılan işlərdə rədd edilən namizədlərə 82, video çıxmayan işlərdə 78.
 
 **1. Kadr yoxlaması və yad örtük tapması bir sorğuda** (`video-menbe.cjs` `kadrSor(…, { ortuk: file })`, `video-ortuk.cjs` `birgePrompt`, `birgeYaz`, `birgeOxu`).
