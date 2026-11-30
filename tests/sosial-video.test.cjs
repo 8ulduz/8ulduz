@@ -778,7 +778,7 @@ test("isti iş: only for the live automatic pick; it waits for the gap's end ins
 test("gündəlik sayğac: the share of real-footage videos in the feed (hava video and cards are not) and the latency per kind from the window journal", async () => {
   const QH = require("../.github/scripts/qaynar-hesabat.cjs"), sec = NOW / 1000;
   const state = { pn: {
-    [sec - 600]: { n: ["facebook", "instagram"], tur: "kanal", g: 600 }, [sec - 1200]: { n: ["instagram"], tur: "xeber", q: 1, g: 300 },
+    [sec - 600]: { n: ["facebook", "instagram"], tur: "kanal", g: 600, ga: 120, gn: 420, gh: 60 }, [sec - 1200]: { n: ["instagram"], tur: "xeber", q: 1, g: 300 },
     [sec - 1800]: { n: ["instagram"], tur: "x", g: 5400 }, [sec - 2400]: { n: ["facebook", "instagram"], tur: "hava", g: 60 },
     [sec - 3000]: { n: [], s: "namizəd yoxdur" }, [sec - 90000]: { n: ["instagram"], tur: "kanal", g: 60 } } };
   const L = QH.lentPayi(state, NOW, { instagram: 5, facebook: 4 }).join("\n");
@@ -786,8 +786,8 @@ test("gündəlik sayğac: the share of real-footage videos in the feed (hava vid
   assert.match(L, /\| Facebook \| 4 \| 1 \| 25% ⚠ \| 1 \| 2 \|/);
   assert.match(QH.lentPayi(state, NOW, { instagram: null }).join("\n"), /\| Instagram \| oxunmadı \| 3 \|/);
   const G = QH.gecikme(state, NOW).join("\n");
-  assert.match(G, /\| qaynar \| 1 \| 5 \| 5 \| 5 \|/);
-  assert.match(G, /\| kanal \| 1 \| 10 \| 10 \| 10 \|/, "24 saatdan köhnə sayılmır");
+  assert.match(G, /\| qaynar \| 1 \| 5 \| 5 \| 5 \| — \| — \| — \|/);
+  assert.match(G, /\| kanal \| 1 \| 10 \| 10 \| 10 \| 2\.0 \| 7\.0 \| 1\.0 \|/, "24 saatdan köhnə sayılmır; hissələr dəqiqə ilə");
   assert.match(G, /\| x \| 1 \| 90 \| 90 \| 90 \|/);
   assert.ok(!/hava/.test(G), "hava videosu hadisə deyil");
   // paylas gecikməni yazır (dərcdən platformaya, saniyə).
@@ -830,4 +830,25 @@ test("isti iş: the feed is refreshed from main during the warm job (the live mi
   assert.equal(await SV.lentTezele(file, { env: {}, fetch: async () => ({ ok: true, json: async () => ({ articles: [] }) }) }), null);
   assert.equal(await SV.lentTezele(file, { env: {}, fetch: async () => { throw new Error("şəbəkə"); } }), null);
   assert.equal(JSON.parse(fs.readFileSync(file, "utf8")).articles.length, 2, "köhnə fayl qalır");
+});
+
+// Daimi mərhələ ölçüsü (koordinator, 2026-12-01): namizədin ilk görünməsi (state.gs) və paylaşımda üç hissə.
+test("mərhələ ölçüsü: a candidate's first sighting is kept (not overwritten), the state keeps it, and posting splits the delay into detection, waiting and preparation", async () => {
+  const st = SV.readState("/yoxdur", NOW);
+  SV.ilkGor(st, "a1", NOW - 300e3); SV.ilkGor(st, "a1", NOW);
+  assert.equal(st.gs.a1, Math.floor((NOW - 300e3) / 1000), "ilk görünmə dəyişmir");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gs-")), f = path.join(dir, "st.json");
+  fs.writeFileSync(f, JSON.stringify({ gs: { a1: NOW / 1000 - 60, kohne: NOW / 1000 - 10 * 86400 } }));
+  assert.deepEqual(Object.keys(SV.readState(f, NOW).gs), ["a1"], "köhnə qeyd düşür");
+  const { dir: d2 } = readyDir(), x = JSON.parse(fs.readFileSync(path.join(d2, "xeber.json"), "utf8"));
+  const src = Math.floor(Date.parse(x.publishedAt) / 1000), sec = Math.floor(NOW / 1000);
+  fs.writeFileSync(path.join(d2, "xeber.json"), JSON.stringify({ ...x, ilk: src + 120, secildi: sec - 90 }));
+  const s2 = SV.readState("/yoxdur", NOW);
+  await SV.paylas({ dir: d2, env: { ...ENV, VIDEO_INSTAGRAM: "0" }, now: NOW, state: s2, fetch: meta().f, log: () => {} });
+  const e = Object.values(s2.pn)[0];
+  assert.deepEqual([e.ga, e.gn, e.gh], [120, sec - 90 - (src + 120), 90]);
+  // Kanal paylaşımı oxunanda ilk görünmə yazılır.
+  const K = require("../.github/scripts/video-kanal.cjs");
+  assert.match(fs.readFileSync(path.join(__dirname, "..", ".github/scripts/video-kanal.cjs"), "utf8"), /gs\[c\.id\] \|\|= sec/);
+  void K;
 });

@@ -195,6 +195,7 @@ async function namizedler({ list, state, now, fetch: f, policy, log, deps = {}, 
       // Qırmızı xətt 2: xarici mənbədən Azərbaycan və rəhbərliyi haqqında, müxalifət mövzusunda video olmur — mənbənin öz mətni yoxlanır.
       if (policy(a) || policy({ ...a, summary: `${desc} ${body2}` })) { (state.skip ||= {})[it.id] = Math.floor(now / 1000); log(`dünya videosu: saytın qaydasından keçmir — ${m.ad}: ${a.title}`); continue; }
       if (M.yayim({ title: `${title} ${desc}` })) { (state.skip ||= {})[it.id] = Math.floor(now / 1000); continue; }
+      { const gs = (state.gs ||= {}); gs[it.id] ||= Math.floor(now / 1000); }   // ilk görünmə (sosial-video.cjs ilkGor)
       out.push({ a, m, fayl: fl[0], fayllar: fl, at, source: clean(`${title}. ${desc} ${body2}`).slice(0, SOURCE_MAX) });
       n++;
     }
@@ -368,6 +369,7 @@ function xNamizedler(items, { state = {}, now = Date.now(), policy, o = xOptions
     const ist = istiqamet(c, D, { x: true });
     if (!ist && D.re.cixar?.test(c)) continue;   // heyvan, təbiət, kosmos — insan hadisəsi olmadan yox
     if (policy({ id, kind: "x", title: c, summary: c, category: "dunya", lang: D.lent.dil, source: clean(x.n) || x.a, sourceUrl: `https://x.com/${x.a}/status/${x.id}` })) continue;
+    if (state && typeof state === "object") { const gs = (state.gs ||= {}); gs[id] ||= Math.floor(now / 1000); }   // ilk görünmə (sosial-video.cjs ilkGor)
     const bal = Number(x.v) * k * (ist?.emsal || 1);
     // Təzəlik (DX_YAS_DEQ): erkən siqnal — baxış sürəti faktiki yaşla (ən az 30 dəq), yaşın çəkisi ilə. Ölçü (27–30.11, data/reels.json
     // tarixçəsi, 601 video): siyahıya ilk düşəndə sürət son baxışın sırasını Spearman 0,62 ilə deyir (ilk baxış sayı 0,59); son baxışa görə
