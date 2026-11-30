@@ -897,13 +897,19 @@ async function render(a, out, opt = {}) {
     let tl = timeline(p, v);
     // Oxunuşun ≥ 3 cümləsi klipə sığmır: video oxunuşsuz — orijinal səs, ekranda başlıq, şərh paylaşım mətnində (oxunuş sınağının
     // hesabatında «qısa klip» ayrıca sayılır, A/B-ni pozmur).
+    // Xarici dildə danışıq (qrup 2; koordinator, 2026-11-30, iş 46350760548 — ingiliscə mətbuat konfransı 0 altyazı ilə getdi): oxunuş
+    // sığmırsa video tərcüməsiz getmir — orijinal səs + azərbaycanca yazı (sınağın «altyazi» qolu kimi); yazı da sığmırsa video hazırlanmır.
+    const xarici = a.ses_qrup?.grup === 2;
     if (v && mv && tl.cumle < CUMLE_MIN) {
-      log(`video: klip ${mv.dur.toFixed(1)} s — oxunuşun ${tl.cumle} cümləsi sığır (ən az ${CUMLE_MIN}): oxunuşsuz, orijinal səs`);
+      log(`video: klip ${mv.dur.toFixed(1)} s — oxunuşun ${tl.cumle} cümləsi sığır (ən az ${CUMLE_MIN}): oxunuşsuz, orijinal səs${xarici ? " + azərbaycanca yazı (xarici danışıq)" : ""}`);
       orijinal = true; qisaKlip = true; v = null;
       try { if (probe(mv.file).acodec) origAudio = mv.file; } catch {}
-      p.chunks = []; p.say = [p.say.at(-1)]; p.davam = [false]; p.min_s = p.max_s;
+      if (!xarici) { p.chunks = []; p.say = [p.say.at(-1)]; p.davam = [false]; }
+      p.min_s = p.max_s;
       tl = timeline(p, null);
     }
+    if (xarici && !v && !tl.chunks.length && process.env.VIDEO_SES_QRUP !== "0")
+      throw new Error(`xarici dildə danışıq (${a.ses_qrup.sebeb || a.ses_qrup.dil || "?"}) — klipə nə oxunuş, nə azərbaycanca yazı sığır: tərcüməsiz video hazırlanmır`);
     if (sekiller.length) clips = (opt.sekilKlipleri || sekilKlipleri)(sekiller, tl.duration, dir);
     fs.writeFileSync(path.join(dir, "video.ass"), ass(p, tl));
     fs.mkdirSync(path.dirname(out), { recursive: true });

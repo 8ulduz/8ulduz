@@ -58,6 +58,20 @@ class Qrup(unittest.TestCase):
         self.assertEqual(Q.qrup(x(), {"audio": True, "db": -18.0, "dil": "pt", "dil_p": 0.52, "nitq_s": 3.0, "soz": 6}, env={})["grup"], 3)
         self.assertEqual(Q.qrup(x(), danisiq("ru", p=0.96), env={})["grup"], 2)
 
+    def test_long_wordy_foreign_speech_with_low_language_confidence_is_foreign_not_silence(self):
+        # İş 46350760548 (2026-11-30): Mareskanın ingiliscə mətbuat konfransı — 9,1 s klip, 7,8 s nitq, 25 söz, Whisper «en 0.37».
+        # Əvvəl «danışıq yoxdur» sayılıb tərcüməsiz getmişdi.
+        enso = {"audio": True, "db": -16.1, "dil": "en", "dil_p": 0.37, "nitq_s": 7.8, "soz": 25, "az_p": 0, "tr_p": 0, "dur": 9.1}
+        q = Q.qrup(x(tur="x"), enso, env={})
+        self.assertEqual(q["grup"], 2, q)
+        self.assertIn("nitq güclü", q["sebeb"])
+        # Klipin kiçik hissəsi danışıqdırsa (uzun klipdə 4 s fon danışığı) — əvvəlki kimi.
+        self.assertEqual(Q.qrup(x(), {**enso, "nitq_s": 4.5, "dur": 30.0}, env={})["grup"], 3)
+        # Musiqi süzgəci dəyişmir: 3 s, 6 söz uydurma mətn — danışıq yoxdur.
+        self.assertEqual(Q.qrup(x(), {"audio": True, "db": -18.0, "dil": "pt", "dil_p": 0.52, "nitq_s": 3.0, "soz": 6, "dur": 10.0}, env={})["grup"], 3)
+        # az/tr qarışığı əvvəlki qaydada (güclü nitq qaydası ona toxunmur).
+        self.assertEqual(Q.qrup(x(tur="kanal"), {**enso, "dil": "tr", "dil_p": 0.6}, env={})["grup"], 3)
+
     def test_switches(self):
         self.assertEqual(Q.qrup(x(), danisiq("az"), env={"VIDEO_SES_QRUP": "0"})["qol"], "oxunus")
         for i in range(10):
