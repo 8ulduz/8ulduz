@@ -712,3 +712,15 @@ test("dünya videosu: freshness — older than DX_YAS_DEQ (180) is not a candida
   // hazirla təzəliyi Variables-dan alır.
   assert.equal(require("../.github/scripts/social.cjs").tezeOptions({ DX_YAS_DEQ: "120" }).dx, 120);
 });
+
+// Qırmızı xətt «film/klip yox» (sahib): 2026-11-30 22:24 (Bakı) kanal yolu ilə «Azərbaycanfilm kinostudiyasında istehsal olunan Bəlalı
+// sevgi filmi haqqında məlumat» (Kulis.az Telegram, iş 46482747508) Facebook və Instagram-a getdi — profilin lent.yayim süzgəcində «film»
+// yox idi. Ölçü (7 günün 9 061 az başlığı): yeni süzgəc 16 başlıq tutur, hamısı kino xəbəridir; son 3 günün 104 videosundan heç birini.
+test("qırmızı xətt: film footage — film, its case forms, kinofilm, kinostudiya, фильм are refused like clip, trailer and serial; incident news is not", () => {
+  const D = require("../.github/scripts/video-dil.cjs").dil();
+  for (const t of ["Azərbaycanfilm kinostudiyasında istehsal olunan Bəlalı sevgi filmi haqqında məlumat", "Əfsanəvi qorxu filmi ekranlara qayıdır", "“Avatar”ın növbəti iki filmi bu tarixlərdə yayımlanacaq",
+    "Filmdə geyindiyi libası 267 minə satacaqlar", "2026-cı ildə dövlət sifarişi ilə hansı filmlər çəkiləcək?", "Lənkəranda ilk dəfə Beynəlxalq Film Festivalı keçirilib", "Новый фильм вышел в прокат", "Yeni klipi yayımlandı"])
+    assert.equal(M.yayim({ title: t }, D), true, t);
+  for (const t of ["Bakıda iki avtomobil toqquşub — anbaan görüntü", "Hadisə anı kameraya alınıb", "Yanğın anı mobil telefonla lentə alınıb", "Oğurluq anı filmə alınıb", "Fil balası xilas edilib"])
+    assert.equal(M.yayim({ title: t }, D), false, t);
+});
