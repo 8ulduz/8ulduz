@@ -252,9 +252,17 @@ test("kanal: Telegram — the channel's recent videos with enough text, ranked b
   const s2 = SV.readState("/yoxdur", NOW); s2.tv = { [x.id]: NOW / 1000 - 99 * 60 };
   assert.equal(await K.hazirla({ now: NOW, state: s2, env: { ...ENV, INSTAGRAM_VIDEO: "0" }, fetch: net(), policy, dir: tmp(), log: () => {}, file, deps: { indir: indir([]) } }), null);
   // Gemini cavab vermir: heç nə götürülmür, heç nə «yanmır».
-  const s3 = SV.readState("/yoxdur", NOW), g3 = [];
-  assert.equal(await K.hazirla({ now: NOW, state: s3, env: { ...ENV, INSTAGRAM_VIDEO: "0" }, fetch: net({ yaz: () => null }), policy, dir: tmp(), log: () => {}, file, deps: { indir: indir(g3) } }), null);
-  assert.deepEqual([g3, Object.keys(s3.skip).filter(k => k === x.id)], [[], []]);
+  // Fayl mətndən əvvəl yüklənir (erkən, Gemini-siz rədd: iz, qısa klip — koordinator, 2026-11-30, ≤ 7 sorğu/video); mətn alınmayanda silinir.
+  const s3 = SV.readState("/yoxdur", NOW), g3 = [], d3 = tmp();
+  assert.equal(await K.hazirla({ now: NOW, state: s3, env: { ...ENV, INSTAGRAM_VIDEO: "0" }, fetch: net({ yaz: () => null }), policy, dir: d3, log: () => {}, file, deps: { indir: indir(g3) } }), null);
+  assert.deepEqual([g3.length, Object.keys(s3.skip).filter(k => k === x.id), fs.existsSync(path.join(d3, "klip-menbe.mp4"))], [1, [], false]);
+  // Erkən rədd (əvvəl rədd edilmiş eyni klip, qısa klip): mətn yazılmır — Gemini soruşulmur, paylaşım bir də sınanmır.
+  const se = SV.readState("/yoxdur", NOW), le = [];
+  let yazildi = 0;
+  assert.equal(await K.hazirla({ now: NOW, state: se, env: { ...ENV, INSTAGRAM_VIDEO: "0" }, fetch: net(), policy, dir: tmp(), log: s => le.push(s), file,
+    deps: { indir: indir([]), erkenRedd: () => "klip 7.9 s — videonun ən azı 8 s-i olmalıdır, klip təkrarlanmır (mətn yazılmadı)", metnYaz: async () => { yazildi++; return { title: "t", text: "m" }; } } }), null);
+  assert.equal(yazildi, 0, "metnYaz çağırılmır");
+  assert.ok(se.skip[x.id] && le.some(s => /ötürülür \(klip 7\.9 s/.test(s)), le.join(" | "));
   // Eyni hadisənin videosu son günlərdə paylaşılıbsa (mövzu siyahısı) götürülmür.
   const s4 = SV.readState("/yoxdur", NOW);
   // (paylaşılmış kanal videosunun mövzusu — sosial-video.cjs paylas onu mətnin özü ilə yazır)
@@ -263,14 +271,15 @@ test("kanal: Telegram — the channel's recent videos with enough text, ranked b
   assert.equal(await K.hazirla({ now: NOW, state: s4, env: { ...ENV, INSTAGRAM_VIDEO: "0" }, fetch: net(), policy, dir: tmp(), log: () => {}, file, deps: { indir: indir([]) } }), null);
   // Mövzu ikinci dəfə yazılmış başlıqla yoxlanır (canlı, 30.11: 20:02 xəbər videosu «Polis Oğuzda 100-dən çox ağac kəsən şəxsi saxlayıb»,
   // 20:17 kanal videosu «Oğuz rayonunda ağac kəsən şəxs saxlanılıb»). Paylaşılmış xəbər videosunun izi yalnız başlıqdandır (xülasəsi boşdur);
-  // paylaşımın izahının ilk cümləsi onu tutmur, yazılmış başlıq tutur. Fayl yüklənmir, paylaşım bir də sınanmır.
+  // paylaşımın izahının ilk cümləsi onu tutmur, yazılmış başlıq tutur. Paylaşım bir də sınanmır; fayl (mətndən əvvəl yüklənir — erkən,
+  // Gemini-siz rədd üçün) silinir.
   const TP = require("../.github/scripts/social.cjs"), OGUZ = { title: "Oğuz rayonunda ağac kəsən şəxs saxlanılıb", text: "Oğuz rayonunun Ərmənət kəndi ərazisində yüz on altı ədəd ağacın kəsilməsi nəticəsində təbiətə on minlərlə manat maddi ziyan vurulub. Polis əməkdaşları tərəfindən keçirilən tədbirlərlə ağacları kəsməkdə şübhəli bilinən şəxs saxlanılıb. Faktla bağlı cinayət işi başlanıb." };
   const IZ_AT = Date.parse("2026-11-26T18:30:00Z") / 1000;   // xəbərin dərc vaxtı paylaşımın vaxtına (18:45) yaxındır — sameTopic yaxın saatlara baxır
   const xeberIzi = { ...TP.topicOf({ title: "Polis Oğuzda 100-dən çox ağac kəsən şəxsi saxlayıb", summary: "" }, IZ_AT), posted: NOW / 1000 - 900 };
   assert.equal(TP.sameTopic(xeberIzi, TP.topicOf({ title: "Oğuz rayonunun Ərmənət kəndi ərazisində 116 ədəd vələs, palıd, qarağac və digər növ ağacların kəsilməsi ilə bağlı istintaq araşdırmaları aparılıb.", summary: "" }, IZ_AT + 900)), false, "izahın ilk cümləsi tutmur");
-  const s5 = SV.readState("/yoxdur", NOW), g5 = [], l5 = []; s5.topics.push(xeberIzi);
-  assert.equal(await K.hazirla({ now: NOW, state: s5, env: { ...ENV, INSTAGRAM_VIDEO: "0" }, fetch: net(), policy, dir: tmp(), log: s => l5.push(s), file, deps: { indir: indir(g5), kadrlar, metnYaz: async () => OGUZ } }), null);
-  assert.deepEqual(g5, [], "fayl yüklənmir");
+  const s5 = SV.readState("/yoxdur", NOW), g5 = [], l5 = [], d5 = tmp(); s5.topics.push(xeberIzi);
+  assert.equal(await K.hazirla({ now: NOW, state: s5, env: { ...ENV, INSTAGRAM_VIDEO: "0" }, fetch: net(), policy, dir: d5, log: s => l5.push(s), file, deps: { indir: indir(g5), kadrlar, metnYaz: async () => OGUZ } }), null);
+  assert.ok(!fs.existsSync(path.join(d5, "klip-menbe.mp4")), "fayl silinir");
   assert.ok(s5.skip[x.id], "bir də sınanmır");
   assert.ok(l5.some(s => /ötürülür \(eyni mövzuda video var — yazılmış başlığa görə: Oğuz rayonunda ağac kəsən şəxs saxlanılıb\) — https:\/\/t\.me\/modern_azz\//.test(s)), l5.join(" | "));
   // Başqa mövzunun izi mane olmur.

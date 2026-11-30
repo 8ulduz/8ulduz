@@ -1175,6 +1175,16 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
       got = null;
       continue;
     }
+    // Erkən, Gemini-siz rədd (koordinator, 2026-11-30: ≤ 7 sorğu/video; video-menbe.cjs erkenRedd): mənbə videosu əvvəl rədd edilmiş eyni
+    // klipdirsə və ya qısadırsa ssenari yazılmır (montajdan əvvəlki qayda — ortukluSec — eynidir, yalnız tez işə düşür).
+    const erken = realBu && got.mv?.file ? MV.erkenRedd(path.join(dir, got.mv.file), { env }) : "";
+    if (erken) {
+      log(`video: ötürülür (${erken}) — ${S.clean(got.a.title)}`);
+      sil(got.mv);
+      state.skip[got.a.id] = Math.floor(now / 1000);
+      got = null;
+      continue;
+    }
     const bolme = cats.find(c => c.slug === got.a.category)?.label || "";
     sc = await VS.ssenari({ ...got.a, bolme }, got.page, { env, fetch: f, policy, log, fallback: got.text });
     // Gemini işləmir (gündəlik limit və s.): mənbənin cümlələri və ümumi kadrla video olmur — növbəti dövrədə yenidən.

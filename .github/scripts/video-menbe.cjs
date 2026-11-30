@@ -23,7 +23,7 @@
 // Kadr yoxlaması (kadrYoxla; media qaydası, sahib, 2026-11-27): mənbənin öz videosunda (xəbər və dünya videosu) qan, meyit, ölüm anı,
 // çılpaqlıq və azyaşlı zərərçəkənin üzü varsa o video götürülmür. Seçimin içində işləyir (ffmpeg seçimdən əvvəl quraşdırılır).
 "use strict";
-const fs = require("fs"), path = require("path");
+const fs = require("fs"), path = require("path"), { execFileSync } = require("child_process");
 const { dil } = require("./video-dil.cjs");
 const VQ = require("./video-qayda.cjs");
 
@@ -236,6 +236,19 @@ function izRedd(file, { env = process.env, deps = {} } = {}) {
   const t = (deps.izTap || require("./video-ortuk.cjs").izTap)(file, { env });
   return t ? `eyni klip əvvəl rədd edilib (${String(t.sebeb || "").slice(0, 120)}; iz fərqi ${t.mesafe} bit) — Gemini soruşulmadı` : "";
 }
+// Mətndən əvvəl, Gemini-siz rədd (koordinator, 2026-11-30: video başına ≤ 7 sorğu; #500-dən sonra 7,25). Mətn (1–2 sorğu: ssenari, dil
+// düzəlişi) yazılandan sonra rədd olunan klip sorğuları boşa yeyirdi: əvvəl rədd edilmiş eyni klip (iz; iş 46496981570, oxuaze/202160 —
+// mətn yazıldı, sonra «eyni klip əvvəl rədd edilib») və qısa klip (iş 46454436500, Şarapova — «klip 7.9 s», mətn yazılmışdı). Hər ikisi
+// pulsuzdur (dHash, ffprobe) və montajdakı qaydanın eynisidir (sosial-video.cjs ortukluSec: KLIP_MIN_S, izTap) — qapı dəyişmir, yalnız
+// tez işə düşür. Qaytarır səbəb və ya "".
+const ERKEN_MIN_S = 8.3;   // sosial-video.cjs KLIP_MIN_S (VX.MIN_S + 0,3)
+function erkenRedd(file, { env = process.env, deps = {}, minS = ERKEN_MIN_S } = {}) {
+  const iz = izRedd(file, { env, deps });
+  if (iz) return iz;
+  let dur = 0;
+  try { dur = Number((deps.muddet || (f => execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], { encoding: "utf8", timeout: 30000 })))(file)) || 0; } catch { return ""; }
+  return dur > 0 && dur < minS ? `klip ${Math.round(dur * 10) / 10} s — videonun ən azı ${Math.round(minS - 0.3)} s-i olmalıdır, klip təkrarlanmır (mətn yazılmadı)` : "";
+}
 async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, log = console.log, D = dil(), deps = {} } = {}) {
   if (!env.GEMINI_API_KEY) return { kecdi: "GEMINI_API_KEY yoxdur" };
   const file = path.join(dir, x?.menbeVideo?.file || FAYL), iz = izRedd(file, { env, deps });
@@ -254,4 +267,4 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
   return { ok: true };
 }
 
-module.exports = { kadrlar, kadrPencere, KADR_SAY, kadrSor, kadrYoxla, izRedd, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };
+module.exports = { kadrlar, kadrPencere, KADR_SAY, kadrSor, kadrYoxla, izRedd, erkenRedd, ERKEN_MIN_S, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };

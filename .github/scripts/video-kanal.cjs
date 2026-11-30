@@ -462,19 +462,23 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     if (!pool.length) { log(`kanal videosu: ${AD[p]} — təzə, faylı açıq, mətni yetən video yoxdur`); continue; }
     fs.mkdirSync(dir, { recursive: true });
     for (const c of pool.slice(0, CEHD)) {
+      // Fayl mətndən əvvəl (koordinator, 2026-11-30: video başına ≤ 7 Gemini sorğusu): əvvəl rədd edilmiş eyni klip və qısa klip mətn
+      // yazılmadan, Gemini-siz ötürülür (video-menbe.cjs erkenRedd). Mətn alınmasa fayl silinir.
+      const err = await (deps.indir || M.indir)(c.video, path.join(dir, M.FAYL), f, REFERER[p]).catch(e => String(e?.message || e).slice(0, 120));
+      if (err) { (state.skip ||= {})[c.id] = t; log(`kanal videosu: fayl alınmadı (${err}) — ${c.link}`); continue; }
+      const erken = (deps.erkenRedd || M.erkenRedd)(path.join(dir, M.FAYL), { env, deps });
+      if (erken) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); (state.skip ||= {})[c.id] = t; log(`kanal videosu: ötürülür (${erken}) — ${c.link}`); continue; }
       const s = await (deps.metnYaz || metnYaz)(c, { env, fetch: f, policy, log });
-      if (s.gec) { log(`kanal videosu: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
-      if (s.yox) { (state.skip ||= {})[c.id] = t; log(`kanal videosu: ötürülür (${s.yox}) — ${c.link}`); continue; }
+      if (s.gec) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); log(`kanal videosu: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
+      if (s.yox) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); (state.skip ||= {})[c.id] = t; log(`kanal videosu: ötürülür (${s.yox}) — ${c.link}`); continue; }
       // Mövzu ikinci dəfə — yazılmış başlıqla (2026-11-30, işlər 46457304058 və 46460253451: 20:02-də xəbər videosu «Polis Oğuzda 100-dən çox
       // ağac kəsən şəxsi saxlayıb», 20:17-də Baku.es paylaşımından «Oğuz rayonunda ağac kəsən şəxs saxlanılıb» getdi). Süzgəc (suz) mövzunu
       // izahın ilk cümləsi ilə yoxlayır — o, uzun cümlədir, xəbərin başlığı ilə ortaq sözü çatmır; yazılmış başlıq isə eyni hadisəni tutur.
-      // Fayl yüklənməmiş yoxlanır; tutulan paylaşım bir də sınanmır. Əl ilə seçimdə mövzu bloku keçilir (yuxarıda, suz el).
+      // Tutulan paylaşım bir də sınanmır. Əl ilə seçimdə mövzu bloku keçilir (yuxarıda, suz el).
       if (!el) {
         const mv = S.topicOf({ title: s.title, summary: s.text }, c.at / 1000);
-        if ((state?.topics || []).some(tp => S.sameTopic(tp, mv))) { (state.skip ||= {})[c.id] = t; log(`kanal videosu: ötürülür (eyni mövzuda video var — yazılmış başlığa görə: ${s.title}) — ${c.link}`); continue; }
+        if ((state?.topics || []).some(tp => S.sameTopic(tp, mv))) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); (state.skip ||= {})[c.id] = t; log(`kanal videosu: ötürülür (eyni mövzuda video var — yazılmış başlığa görə: ${s.title}) — ${c.link}`); continue; }
       }
-      const err = await (deps.indir || M.indir)(c.video, path.join(dir, M.FAYL), f, REFERER[p]).catch(e => String(e?.message || e).slice(0, 120));
-      if (err) { (state.skip ||= {})[c.id] = t; log(`kanal videosu: fayl alınmadı (${err}) — ${c.link}`); continue; }
       const ist = istiqamet(`${s.title} ${s.text}`), xb = xeberTap(articles, c, now);
       const x = { id: c.id, tur: "kanal", kind: "kanal", platforma: p, title: s.title, summary: "", text: s.text, category: "", source: c.m.ad, sourceUrl: c.link,
         sayt: c.m.sayt, publishedAt: new Date(c.at).toISOString(), alts: [], esli: { metn: c.metn.slice(0, 600), hesab: c.m.kanal || c.m.hesab }, ssenari: "gemini",

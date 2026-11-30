@@ -1963,6 +1963,14 @@ Hədəf gündə 64 videodur (08:00–24:00). Əsas modelin pulsuz payı isə gü
 
 Hədəf bu iki dəyişikliklə çatmır. 64 video ehtiyat modelin (`gemini-3.1-flash-lite`) ~75 sorğusu ilə tamamlanır. Növbəti iri pay rədd edilən namizədlərin mətnidir: kanal və X-də mətn kadr yoxlamasından **əvvəl** yazılır, kadr yoxlaması isə yaranan mətnə baxır. Kadr yoxlaması mənbənin öz mətni ilə əvvələ keçsə, kadr və örtükdən keçməyən namizəd mətn sorğusu yemir. Bu, «uyğunsuz» yoxlamasının girişini dəyişir, ayrıca ölçü lazımdır.
 
+**Canlı ölçü (#500-dən sonra, 30.11 15:32–19:35 UTC, dəftər).** 13 paylaşılan videoya 92 sorğu: **7,1**. Proqnoz ~9 idi; «tapma» sorğusu bu müddətdə bir dəfə də getmədi (birgə yol). İtki əsasən mətn yazılandan sonra rədd edilən namizədlərdədir.
+
+**4. Mətndən əvvəl, Gemini-siz rədd** (`video-menbe.cjs` `erkenRedd`; kanal `hazirla`, X `xHazirla`, xəbər `xeberSec`).
+- Əvvəl rədd edilmiş eyni klip (iz) və qısa klip (< 8,3 s, `ortukluSec`-in həddi) mətn yazılmadan ötürülür. Qayda montajdan əvvəlkinin eynisidir, yalnız tez işə düşür; qapı dəyişmir.
+- Kanalda fayl indi mətndən əvvəl yüklənir (mətn alınmasa silinir). X-də danışığın yazısı payı bitəndə də fayl Gemini-dən əvvəl yüklənir.
+- Canlı nümunələr: iş 46496981570 (oxuaze/202160 — mətn yazıldı, sonra «eyni klip əvvəl rədd edilib»), iş 46454436500 (Şarapova, «klip 7.9 s» — mətn və kadr yoxlaması getmişdi). Bu pəncərədə 3 sorğu: 92/13 = 7,1 → ~6,8.
+- Dünya yolunda mətn namizədin seçimi ilə bir sorğudadır — dəyişmir.
+
 ## Sahibin əlavə etməli olduğu icazələr
 
 Açar `FB_PAGE_TOKEN` artıq var (social.yml ilə eyni sirr). Açar yoxdursa iş heç nə hazırlamadan ötürülür.
