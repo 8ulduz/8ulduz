@@ -76,6 +76,40 @@ class Qrup(unittest.TestCase):
         self.assertEqual(Q.qrup(x(tur="dunya"), ahaber, env={})["grup"], 2)
         self.assertEqual(Q.qrup(x(tur="kanal"), ahaber, env={})["grup"], 3, "yerli saytda az/tr qarışığı ola bilər — əvvəlki kimi")
 
+    def test_second_opinion_decides_when_base_is_unsure(self):
+        # İş 46401015253 (2026-11-30, Qafqazinfo Telegram, Qaraheybət): base «fa 0.16» — fars hərfləri ilə uydurma mətn; turbo «az 0.57 + tr 0.19»,
+        # mətn azərbaycanca («Biz indi gedirik… Mənlə fəqh eləsin hamısı»). Video xarici danışıq kimi orijinal səs + yazı ilə getmişdi.
+        base = {"audio": True, "db": -16.7, "dil": "fa", "dil_p": 0.156, "nitq_s": 10.0, "soz": 18, "az_p": 0.039, "tr_p": 0.122, "dur": 23.9}
+        self.assertTrue(Q.ikinci_lazim(base))
+        self.assertEqual(Q.qrup(x(tur="kanal"), base, env={})["grup"], 2, "base tək qalsa — güclü nitq qaydası (əvvəlki kimi)")
+        turbo = {"dil": "az", "dil_p": 0.571, "az_p": 0.571, "tr_p": 0.188, "nitq_s": 9.1, "soz": 19}
+        q = Q.qrup(x(tur="kanal"), Q.birlesdir(base, turbo), env={})
+        self.assertEqual((q["grup"], q["qol"]), (1, "orijinal"), q)
+        self.assertIn("ikinci rəy large-v3-turbo (base: fa 0.16)", q["sebeb"])
+        self.assertEqual(q["base"]["dil"], "fa")
+        # İş 46396260368 (Bizim.Media, Kürdəmir): base səs-küyə «en 0.51, 40 söz» uydurdu («yeah, come on»), turbo 4 söz — danışıq yoxdur.
+        kurd = {"audio": True, "db": -26.4, "dil": "en", "dil_p": 0.51, "nitq_s": 13.0, "soz": 40, "az_p": 0.001, "tr_p": 0.02, "dur": 14.0}
+        self.assertEqual(Q.qrup(x(), Q.birlesdir(kurd, {"dil": "tr", "dil_p": 0.605, "az_p": 0, "tr_p": 0.605, "nitq_s": 2.5, "soz": 4}), env={})["grup"], 3)
+        # Xarici danışıq ikinci rəydə də xaricidir — qapı yumşalmır (Enso: base en 0.37, turbo en 0.79).
+        enso = {"audio": True, "db": -16.1, "dil": "en", "dil_p": 0.37, "nitq_s": 7.8, "soz": 25, "az_p": 0, "tr_p": 0, "dur": 9.1}
+        self.assertEqual(Q.qrup(x(tur="x"), Q.birlesdir(enso, {"dil": "en", "dil_p": 0.789, "az_p": 0, "tr_p": 0, "nitq_s": 7.5, "soz": 24}), env={})["grup"], 2)
+        # Azərbaycanca danışıq «danışıq yoxdur» sayılmırdı (iş 46297242736, Oxu.az: base tr 0.16 → turbo az 0.76).
+        pk = {"audio": True, "db": -20.0, "dil": "tr", "dil_p": 0.163, "nitq_s": 11.9, "soz": 20, "az_p": 0.136, "tr_p": 0.163}
+        self.assertEqual(Q.qrup(x(tur="kanal"), pk, env={})["grup"], 3)
+        self.assertEqual(Q.qrup(x(tur="kanal"), Q.birlesdir(pk, {"dil": "az", "dil_p": 0.76, "az_p": 0.76, "tr_p": 0.107, "nitq_s": 11.0, "soz": 30}), env={})["grup"], 1)
+
+    def test_second_opinion_is_asked_only_when_base_is_unsure_and_there_may_be_speech(self):
+        self.assertFalse(Q.ikinci_lazim(danisiq("ru", p=0.96)), "əmin xarici danışıq")
+        self.assertFalse(Q.ikinci_lazim(danisiq("az", p=0.9)), "əmin azərbaycanca")
+        self.assertFalse(Q.ikinci_lazim({**danisiq("tr", p=0.6), "az_p": 0.3, "tr_p": 0.6}), "az+tr cəmi əmindir")
+        self.assertFalse(Q.ikinci_lazim({"audio": True, "db": -20.0, "dil": "en", "dil_p": 0.4, "nitq_s": 0.8, "soz": 2}), "danışıq yoxdur")
+        self.assertFalse(Q.ikinci_lazim({"audio": False}))
+        self.assertFalse(Q.ikinci_lazim({"audio": True, "db": -60.0, "dil": "en", "dil_p": 0.3, "nitq_s": 9, "soz": 20}), "səs yoxdur")
+        self.assertFalse(Q.ikinci_lazim(None))
+        self.assertTrue(Q.ikinci_lazim({"audio": True, "db": -18.0, "dil": "pt", "dil_p": 0.52, "nitq_s": 3.0, "soz": 6}))
+        self.assertEqual(Q.birlesdir(danisiq("ru"), None), danisiq("ru"), "ikinci rəy alınmadı — base ilə")
+        self.assertEqual(Q.birlesdir(danisiq("ru"), {}), danisiq("ru"))
+
     def test_switches(self):
         self.assertEqual(Q.qrup(x(), danisiq("az"), env={"VIDEO_SES_QRUP": "0"})["qol"], "oxunus")
         for i in range(10):

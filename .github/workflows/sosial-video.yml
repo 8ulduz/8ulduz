@@ -402,7 +402,7 @@ jobs:
           pip install -q transformers numpy
       # Oxunuş qaydası və sınaq (sahib, 2026-11-29; .github/scripts/video_qrup.py): mənbə videosunun öz səsinə görə qrup — azərbaycanca
       # danışıq: diktorsuz, orijinal səs; xarici dil: oxunuş ↔ altyazı; danışıq yoxdur: oxunuş ↔ orijinal səs; hava/tıxac/valyuta: oxunuş.
-      # faster-whisper «base» (pulsuz, ilk 30 s). Alınmasa video əvvəlki kimi oxunuşla gedir. Söndürmək: VIDEO_SES_QRUP=0, VIDEO_SINAQ=0.
+      # faster-whisper «base» (pulsuz, ilk 30 s; əmin deyilsə large-v3-turbo ikinci rəy). Alınmasa video əvvəlki kimi oxunuşla gedir. Söndürmək: VIDEO_SES_QRUP=0, VIDEO_SINAQ=0.
       - name: Səs qrupu (oxunuş sınağı)
         if: steps.sec.outputs.hazir == '1' && steps.sec.outputs.tur != 'hava' && (vars.VIDEO_SES || '1') != '0'
         continue-on-error: true
@@ -410,6 +410,8 @@ jobs:
         env:
           VIDEO_SES_QRUP: ${{ vars.VIDEO_SES_QRUP }}
           VIDEO_SINAQ: ${{ vars.VIDEO_SINAQ }}
+          # Base əmin deyilsə ikinci rəy: geri dinləmənin modeli (large-v3-turbo, «Dinləmə modelinin keşi»; yoxdursa base ilə qərar).
+          VIDEO_DINLE_QOVLUQ: /home/runner/.cache/dil-asr
         run: |
           pip install -q faster-whisper
           python3 .github/scripts/video_qrup.py video-out/xeber.json

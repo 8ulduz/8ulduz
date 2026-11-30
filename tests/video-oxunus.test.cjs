@@ -52,6 +52,9 @@ test("oxunuş: workflow — the group step runs before the montage, never for th
   assert.match(step, /continue-on-error: true/);
   assert.match(step, /python3 \.github\/scripts\/video_qrup\.py video-out\/xeber\.json/);
   assert.match(step, /VIDEO_SINAQ: \$\{\{ vars\.VIDEO_SINAQ \}\}/);
+  // İkinci rəy (iş 46401015253): turbo geri dinləmənin keşindən — səs qrupu addımı onun yerini bilir, keş addımı ondan əvvəldir.
+  assert.match(step, /VIDEO_DINLE_QOVLUQ: \/home\/runner\/\.cache\/dil-asr/);
+  assert.ok(wf.indexOf("- name: Dinləmə modelinin keşi") < i, "turbo keşi səs qrupundan əvvəl bərpa olunur");
   assert.ok(wf.includes(".github/scripts/video_qrup.py"), "skript checkout-dadır");
 });
 
