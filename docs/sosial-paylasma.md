@@ -52,6 +52,22 @@ Sahibin göstərişi (2026-11-06). Ayrıca açar lazım deyil, Facebook açarı 
 
 Nə paylaşılır: Facebook-dakı qayda ilə seçilən, **şəkli olan** xəbər, 120 dəqiqədən bir (2026-11-26-dan; `IG_MIN_GAP_MIN`, gündə ən çox ~12). Mətn: başlıq, xülasə, «Ətraflı: 8ulduz.az». Instagram postdakı keçidi basılan etmir, ona görə saytın ünvanı profilin «bio» hissəsinə yazılmalıdır. Instagram şəkli qəbul etməsə (format, ölçü), həmin xəbər ötürülür. Söndürmək: Variables `INSTAGRAM` = `0`.
 
+## Canlı tıxac (sahib, 2026-11-30)
+
+Sahibin sözü: «Tıxac haqqında xəbəri saytımızın canlı tıxac bölməsindən götürüb 1–2 dəqiqəyə hesablarda vermək mümkündür? Hazırki tıxac olub mənasızdır.» Başqa saytların tıxac xəbərindən video (köhnə yol) bağlanır; bu yol yalnız öz ölçümüzdəndir.
+
+- **Harada işləyir:** `tixac.yml`-in ölçü işində, ölçüdən dərhal sonra (`tixac-paylas.cjs gonder`). Ayrıca dispatch yoxdur, Mapbox sorğusu artmır. Kart başsız Chrome ilə çəkilir (runner-də hazırdır, quraşdırma yoxdur), ~1 saniyə.
+- **Nə vaxt:** yol bu ölçüdə ciddi tıxaca düşəndə — «sıx tıxac», və ya «tıxac» ən azı 1 km (`TIXAC_MIN_KM`) — və tıxac son 20 dəqiqədə başlayıbsa. Bir ölçüdə bir neçə yol varsa bir post: ən ağırı əsas, qalanı «Həmçinin» sətrində.
+- **Spam qoruması:** eyni yol və istiqamət 90 dəqiqə təkrar getmir (`TIXAC_SERIN_DEQ`), yalnız «tıxac» → «sıx tıxac» pisləşməsi gözləmir. Postlar arası 10 dəqiqə (`TIXAC_ARA_DEQ`), saatda 4 (`TIXAC_SAATDA`), gündə 16 (`TIXAC_GUNDE`). Bakı vaxtı 07:00–22:00 (`TIXAC_SAAT`), gecə heç nə. 29–30 noyabr ölçüləri ilə sınaq: həftə içi ~13, bazar günü ~5 post.
+- **Telegram** (@sekkizulduz_az, `TELEGRAM_CHAT` ilə başqası): yalnız əsas yol «sıx tıxac»dırsa, gündə 6 (`TIXAC_TG_GUNDE`), aralarında 40 dəqiqə (`TIXAC_TG_ARA_DEQ`). Xəbər postlarının 10-luq sayğacına girmir.
+- **Facebook səhifəsi:** hər post — kart şəkli, mətn, saytın Tıxac bölməsinə keçid (https://8ulduz.az/bolme/tixac/) və abunə çağırışı.
+- **Instagram hekayəsi:** hər post, 9:16 kart, gündə 16 (`TIXAC_IG_HEKAYE_GUNDE`). Instagram-ın 24 saatlıq API həddindən (100, Reels və şəkillə birlikdə) 20-si Reels üçün saxlanır (`TIXAC_IG_REZERV`). Söndürmək: `TIXAC_IG_HEKAYE` = `0`.
+- **Instagram lenti:** yalnız pik saatın (07–10, 17–20) ilk «sıx tıxac» postu — gündə ən çox 2. Söndürmək: `TIXAC_IG_LENT` = `0`.
+- **Tıxac açılanda:** ölçü «tıxac azalıb» deyəndə (son 3 saatın postu) Telegram və Facebook postunun altına bir dəfə «✅ 18:20 yeniləmə: tıxac azalıb…» yazılır. Bu redaktədir, yeni bildiriş getmir.
+- **Vəziyyət və say:** `tixac` budağında `paylas.json`: sərinləmə, gündəlik say (`gun`: post, telegram, facebook, hekaye, lent, aciq), son postların nömrəsi, gecikmə (`gecikme`: ölçünün vaxtından platformada görünənə qədər saniyə). Jurnal sətri: «tıxac-paylaş: 08:12 Moskva prospekti (şəhərə doğru) sıx tıxac 4,5 km +3 dəq → telegram ✓ 9 s · facebook ✓ 12 s · instagram hekayə ✓ 31 s | bu gün 3 post (…)». İşin xülasəsində keçidlər və gecikmənin medianı.
+- **Söndürmək:** Variables `TIXAC_PAYLAS` = `0`.
+- **Sahibdən nə lazımdır:** yeni açar və icazə yoxdur. Facebook açarındakı `pages_manage_posts` şəkil postu üçün, `instagram_content_publish` hekayə üçün kifayətdir. Telegram-da bot @sekkizulduz_az kanalında idarəçi olmalıdır («Mesaj göndərmək» və «Mesajları redaktə etmək»). `feat/tixac-*` budağına push edəndə sınaq işi kartı çəkir (artifact `tixac-kart`) və bunları yalnız oxuyaraq yoxlayır, heç nə paylaşmır.
+
 ## X
 
 1. developer.x.com → Project və App yaradın. User authentication settings → «Read and write».

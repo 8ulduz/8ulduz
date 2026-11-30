@@ -3,7 +3,9 @@ name: Tıxac ölçüsü
 # 35 marşrut (bütün rayonlar). Pik saatlar (Bakı 07–10, 17–20 = UTC 03–05, 13–15) hər 6 dəq, qalan vaxt (Bakı 10–17, 20–22) hər 30 dəq:
 # 78 × 35 = 2 730/gün, ayda ≈ 84 600 < 100 000 (pulsuz hədd). Skript gündə 3 000 sorğudan çox göndərmir (dövrə bütöv buraxılır). Nəticə yalnız «tixac» budağına yazılır
 # (tarixçəsiz: tixac.json, tarix.json, hafta.json); main-ə və xəbər lentinə heç nə yazılmır. Açar (MAPBOX_TOKEN) yalnız ölçü addımındadır.
-# feat/tixac-* budaqlarında: yalnız yoxlama (nöqtələrin hansı yola düşdüyü), heç nə yazılmır.
+# feat/tixac-* budaqlarında: yalnız yoxlama (nöqtələrin hansı yola düşdüyü, canlı tıxac kartı), heç nə yazılmır və paylaşılmır.
+# Canlı tıxac paylaşımı (sahib 2026-11-30: «1–2 dəqiqəyə hesablarda»): ölçü yeni ciddi tıxac tapanda eyni işdə, ölçüdən dərhal sonra
+# tixac-paylas.cjs kart çəkib Telegram, Facebook və Instagram hekayəsinə verir. Söndürmək: Variables TIXAC_PAYLAS=0. Mapbox sorğusu yoxdur.
 
 # Cron ehtiyatdır: GitHub onu saatda bir işlədir. Ölçünü əsasən xəbər işi başladır (pipeline.sh tixac_loop, workflow_dispatch).
 on:
@@ -31,13 +33,29 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          sparse-checkout: .github/scripts/tixac.cjs
+          sparse-checkout: |
+            .github/scripts/tixac.cjs
+            .github/scripts/tixac-paylas.cjs
+            assets/logo-80.png
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - name: Yoxlama (sınaq budağı)
         env:
           MAPBOX_TOKEN: ${{ secrets.MAPBOX_TOKEN }}
         run: node .github/scripts/tixac.cjs --yoxla
+      # Canlı tıxac kartı son ölçüdən (heç nə paylaşılmır) və hesabların yalnız oxu yoxlaması: kanal, botun yeri, səhifə, Instagram həddi.
+      - name: Canlı tıxac kartı (sınaq)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: node .github/scripts/tixac-paylas.cjs sinaq "" tixac-kart --hesab
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: tixac-kart
+          path: tixac-kart
+          retention-days: 3
 
   olc:
     if: github.event_name != 'push' && github.ref == 'refs/heads/main'
@@ -48,7 +66,10 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          sparse-checkout: .github/scripts/tixac.cjs
+          sparse-checkout: |
+            .github/scripts/tixac.cjs
+            .github/scripts/tixac-paylas.cjs
+            assets/logo-80.png
           sparse-checkout-cone-mode: false
       - name: Ölç
         if: github.event_name != 'push' && github.ref == 'refs/heads/main'
@@ -61,7 +82,7 @@ jobs:
           # həftəlik xəbər bunlardandır). Boş başlanğıc yalnız budaq doğrudan yoxdursa (ls-remote çıxış kodu 2), arxiv.yml-dakı kimi.
           tmp="${RUNNER_TEMP:-/tmp}"
           if git fetch -q --depth=1 origin tixac; then
-            for f in tixac tarix hafta; do git show "FETCH_HEAD:$f.json" > "$tmp/$f.json" 2>/dev/null || echo '{}' > "$tmp/$f.json"; done
+            for f in tixac tarix hafta paylas; do git show "FETCH_HEAD:$f.json" > "$tmp/$f.json" 2>/dev/null || echo '{}' > "$tmp/$f.json"; done
           else
             code=0
             git ls-remote --exit-code --heads origin tixac >/dev/null 2>&1 || code=$?
@@ -69,9 +90,37 @@ jobs:
               echo "::error::tixac budağı oxunmadı (ls-remote: $code): bu ölçü ötürülür, budağa toxunulmur"
               exit 1
             fi
-            for f in tixac tarix hafta; do echo '{}' > "$tmp/$f.json"; done
+            for f in tixac tarix hafta paylas; do echo '{}' > "$tmp/$f.json"; done
           fi
           node .github/scripts/tixac.cjs out "$tmp/tixac.json" "$tmp/tarix.json" "$tmp/hafta.json"
+          # Paylaşım vəziyyəti (sərinləmə, gündəlik say) budaqla birlikdə gedir: paylaşım addımı alınmasa da itmir.
+          if [ -f out/tixac.json ]; then cp "$tmp/paylas.json" out/paylas.json; fi
+      # Ölçüdən dərhal sonra, eyni işdə (ayrıca dispatch gecikməsi yoxdur). Alınmasa ölçü yenə budağa yazılır (continue-on-error).
+      # Qayda, həddlər və dəyişənlər: tixac-paylas.cjs başlığı və docs/sosial-paylasma.md «Canlı tıxac».
+      - name: Canlı tıxac paylaşımı
+        if: hashFiles('out/tixac.json') != ''
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          TIXAC_PAYLAS: ${{ vars.TIXAC_PAYLAS }}
+          TIXAC_SAAT: ${{ vars.TIXAC_SAAT }}
+          TIXAC_MIN_KM: ${{ vars.TIXAC_MIN_KM }}
+          TIXAC_SERIN_DEQ: ${{ vars.TIXAC_SERIN_DEQ }}
+          TIXAC_ARA_DEQ: ${{ vars.TIXAC_ARA_DEQ }}
+          TIXAC_SAATDA: ${{ vars.TIXAC_SAATDA }}
+          TIXAC_GUNDE: ${{ vars.TIXAC_GUNDE }}
+          TIXAC_TG_GUNDE: ${{ vars.TIXAC_TG_GUNDE }}
+          TIXAC_TG_ARA_DEQ: ${{ vars.TIXAC_TG_ARA_DEQ }}
+          TIXAC_IG_HEKAYE: ${{ vars.TIXAC_IG_HEKAYE }}
+          TIXAC_IG_HEKAYE_GUNDE: ${{ vars.TIXAC_IG_HEKAYE_GUNDE }}
+          TIXAC_IG_LENT: ${{ vars.TIXAC_IG_LENT }}
+          TIXAC_IG_REZERV: ${{ vars.TIXAC_IG_REZERV }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+        run: node .github/scripts/tixac-paylas.cjs gonder out/tixac.json out/paylas.json out/paylas.json
       - name: «tixac» budağına yaz
         if: github.event_name != 'push' && github.ref == 'refs/heads/main'
         env:
@@ -81,5 +130,6 @@ jobs:
           cd out
           git init -q
           git add tixac.json tarix.json hafta.json
+          if [ -f paylas.json ]; then git add paylas.json; fi
           git -c user.name=8ulduz-bot -c user.email=bot@8ulduz.az commit -q -m "Tıxac ölçüsü"
           git push -q --force "$URL" HEAD:refs/heads/tixac
