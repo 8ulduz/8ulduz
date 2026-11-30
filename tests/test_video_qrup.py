@@ -69,8 +69,12 @@ class Qrup(unittest.TestCase):
         self.assertEqual(Q.qrup(x(), {**enso, "nitq_s": 4.5, "dur": 30.0}, env={})["grup"], 3)
         # Musiqi süzgəci dəyişmir: 3 s, 6 söz uydurma mətn — danışıq yoxdur.
         self.assertEqual(Q.qrup(x(), {"audio": True, "db": -18.0, "dil": "pt", "dil_p": 0.52, "nitq_s": 3.0, "soz": 6, "dur": 10.0}, env={})["grup"], 3)
-        # az/tr qarışığı əvvəlki qaydada (güclü nitq qaydası ona toxunmur).
+        # az/tr qarışığı yerli saytda əvvəlki qaydada (güclü nitq qaydası ona toxunmur).
         self.assertEqual(Q.qrup(x(tur="kanal"), {**enso, "dil": "tr", "dil_p": 0.6}, env={})["grup"], 3)
+        # Dünya mənbəyinin türkcə danışığı xaricidir (iş 46355502721, A Haber: tr 0.47, 16,6 s, 22 söz, 45,7 s klip).
+        ahaber = {"audio": True, "db": -16.7, "dil": "tr", "dil_p": 0.473, "nitq_s": 16.6, "soz": 22, "az_p": 0.002, "tr_p": 0.473, "dur": 45.7}
+        self.assertEqual(Q.qrup(x(tur="dunya"), ahaber, env={})["grup"], 2)
+        self.assertEqual(Q.qrup(x(tur="kanal"), ahaber, env={})["grup"], 3, "yerli saytda az/tr qarışığı ola bilər — əvvəlki kimi")
 
     def test_switches(self):
         self.assertEqual(Q.qrup(x(), danisiq("az"), env={"VIDEO_SES_QRUP": "0"})["qol"], "oxunus")
