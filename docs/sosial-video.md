@@ -366,9 +366,9 @@ Sahib: «istənilən hesabdan götürək». Risklərlə tanış olub qərar veri
 **Səs:** `video_qrup.py` (xarici dil → oxunuş ↔ altyazı sınağı).
 
 **Tezlik:**
-- gündə ən çox 32 (`HESAB_GUNDE`), ara 30 dəq (`HESAB_ARA_MIN`); ümumi gündəlik həddə sayılır. 2026-11-29-dək 6 və 120, sonra 8 və 90;
-- Instagram-da bu saat hədəfdən (`VIDEO_SAAT_HEDEF`, 3) az video gedibsə ara gözlənmir: boş pəncərəni doldurur (say pəncərə jurnalından, `state.pn`);
-- öz xəbər videolarımızdan **sonra** gəlir: yalnız pəncərədə başqa heç nə seçilməyibsə (qaynar hadisə, xəbər, X, kanal, dünya öndədir);
+- **arabir** (sahib, 2026-11-30): gündə ən çox 5 (`HESAB_GUNDE`), 180 dəqiqədə ən çox 1 (`HESAB_ARA_MIN`), dalbadal iki hesab videosu getmir; ümumi gündəlik həddə sayılır. Tarixçə: 2026-11-29-dək 6 və 120; 29–30 noyabr 32 və 30;
+- boş pəncərə hesabla **doldurulmur** (29 noyabrın «saat hədəfdən geridədirsə ara gözlənmir» qaydası 30 noyabrda ləğv olundu): boş yeri Azərbaycan hadisəsi, sonra dünya/X tutur;
+- yeri «Gündəlik düstur»dadır: saatın Azərbaycan payı (2) dolandan sonra, vaxtıdırsa; saatın 4-cü yerinə heç vaxt düşmür;
 - dövrədə 2 Instagram hesabı (hesab başına 25 media, lazım olsa bir arxiv səhifəsi) və 3 Telegram kanalı;
 - Gemini sərfi: namizədə 1 mətn (+ kiril qalıbsa 1 düzəliş) + 1 kadr yoxlaması.
 
@@ -418,7 +418,7 @@ Sahib: «Material çatmır — bu sözə gülməyim tutur. təkcə mən 10-larla
 - Pulsuz yoxlamalar əvvəldir: fayl, müddət, danışığın yazısı (Whisper), söyüş, qumar, qırmızı xətt 2 — bunlardan keçməyən namizədə Gemini xərclənmir.
 - X-də yazı alınmayıbsa (Whisper qurulmadı) qısa mətnli namizəd «yanmır», növbəti dövrədə yenidən sınanır.
 
-**Söndürmə:** `VIDEO_YAZI=0` — mətn yalnız paylaşımdan (əvvəlki kimi); `VIDEO_SAAT_HEDEF=0` — boş pəncərəni doldurma yoxdur; `VIDEO_TEZLIK=kohne` — hamısı əvvəlki tezlikdə.
+**Söndürmə:** `VIDEO_YAZI=0` — mətn yalnız paylaşımdan (əvvəlki kimi); `VIDEO_SAAT_HEDEF=0` — saatın hədəfi və düstur yoxdur; `VIDEO_TEZLIK=kohne` — hamısı əvvəlki tezlikdə.
 
 **Dəyişməyənlər:** yalnız real kadr; yad loqo/altyazı təmizliyi və son qapı; klip təkrarlanmır; mənbə sətri yoxdur; dil qapısı; qan qapısı (bağlı); qırmızı xətt 2; film/klip, heyvan/təbiət/kosmos; YouTube siqnalı (#451); platforma sığortası (#466).
 
@@ -470,6 +470,94 @@ Sahib: «qarabağ 5 oyun sonra qələbə qazandı videosunda sumqayıtın qolu g
 - **Bütün qollar yığılmasa video hazırlanmır.** Jurnalda «bütün qollar yığılmadı — 1/6 qol (çatmayan: …)» yazılır. Gündəlik hesabatda «Futbol nəticələri: bütün qollar yığılmadı» bölməsi var (`state.fq`).
 - 0:0 qol tələb etmir: adi qayda. Söndürmək: `FUTBOL_QOLLAR=0`.
 
+## Gündəlik düstur və maraq qapısı (sahib, 2026-11-30)
+
+Sahib: «Rus saytlarından seçilən videolar əsasən mənasız idi. Azərbaycan auditoriyasına maraqlı olan və mənim şəkillərini bundan əvvəl göndərdiyim videoları daha sonra isə bənzər maraqlı videoları hazırlayın. Arabir paylaşın. Ümumiyyətlə qayda müəyyən et: gündə paylaşılan videolar hansı düsturla hazırlanacaq?»
+
+**Nə olmuşdu (30 noyabr, 04:00–13:00 UTC, Instagram 30 video):** kanal 10, X 7, sayt xəbəri öz görüntüsü ilə 6, dünya 4, hesab 3, hava 1. Gedən hesab videoları: mühərrik qatqısının reklamı, tayqaya balıq ovu vloqu, mühərrikin təmizlənməsi — üçü də «oxşar» hesablardan idi, sahibin göndərdiyi hesablardan heç nə getməmişdi. Səbəb 29 noyabrın qaydası idi: saat hədəfdən geridə olanda hesab videosu arasını gözləmirdi və boş pəncərəni doldururdu.
+
+### Düstur (`sosial-video.cjs` `dustur`, `saatBolgu`)
+
+Pəncərə 08:00–24:00 (Bakı), yoxlama 15 dəqiqədən bir. Instagram-da hədəf saatda 4 video, gündə 64 (sahibin ikinci əlavəsi, 2026-11-30: «Bunların yerinə başqa videolar olsun ən maraqla baxılan videolar. Instagrama çalış 4 video getsin saatda»; əvvəl 3 idi). Say Instagram-a **gedən** videodandır (pəncərə jurnalı `state.pn`).
+
+| Sıra | Növ | Pay | Dəyişən |
+|---|---|---|---|
+| 1 | Qaynar hadisə | həmişə birinci, istənilən saat, saya düşmür | `QAYNAR_*` |
+| 1a | Real vaxt tıxacı (təzə tıxac xəbəri, aşağıda «Xidmət videoları») | növbədən qabaq, saatlıq payı gözləmir | `TIXAC_VIDEO`, `TIXAC_VIDEO_DEQ` |
+| 2 | Azərbaycan hadisəsi real kadrla: sayt xəbəri öz görüntüsü ilə, yerli xəbər kanalları; gündəlik hava videosu bu payın içindədir | saatda 2–3 | `AZ_SAATDA` (2) |
+| 3 | Dünya / X çox baxılan | saatda 1–2 | `DUNYA_X_SAATDA` (1) |
+| 4 | Hesab videosu | 3 saatda ən çox 1, gündə ≤ 5, dalbadal iki dənə yox («arabir») | `HESAB_ARA_MIN`, `HESAB_GUNDE` |
+
+Bir pəncərədə növlərin sırası saatın o ana qədərki bölgüsünə görədir:
+
+| Bu saat Instagram-a gedib | Sıra |
+|---|---|
+| Azərbaycan payı dolmayıb (< 2) | Azərbaycan → boş qalsa dünya/X → hesab (vaxtıdırsa) |
+| Azərbaycan payı dolub, dünya/X payı dolmayıb (< 1) | hesab (vaxtıdırsa) → dünya/X → boş qalsa Azərbaycan |
+| hər iki pay dolub, cəmi < 4 | hesab (vaxtıdırsa) → Azərbaycan (3-cü) → boş qalsa dünya/X (2-ci) |
+| cəmi ≥ 4 (hədəf dolub) | **yalnız** Azərbaycan hadisəsi; yoxdursa pəncərə boş qalır |
+
+- Boş qalan yer əvvəl Azərbaycan hadisəsi, sonra dünya/X ilə dolur; hesab öz payını aşmır.
+- **«Ən maraqla baxılan» sırası** (boş yer və hər növün içi): namizədlər mənbədəki baxış göstəricisi ilə sıralanır — kanal: baxış ÷ paylaşımın yaşı (saatda baxış) × istiqamətin əmsalı (`video-kanal.cjs` `bal`); X: «Çox baxılan» hovuzunun balı (`video-dunya.cjs`); hesab: baxış sayı, son 7 günün videosu 1,5 qat (`video-hesab.cjs` `bal`); sayt xəbəri: mənbə sayı × mövzu çəkisi (`cekisi`). Dünya videosunun mənbəyində (RSS) baxış sayı yoxdur — ən təzəsi öndədir. Sıralama heç bir qapını keçmir.
+- Hər növün öz arası və gündəlik həddi qalır (kanal: Telegram 16/gün, ara 30; Instagram 16/gün, ara 45 — düsturla böyüdü, əvvəl 10/45 və 10/60 idi; X 12/gün, ara 60; dünya 16/gün, ara 45) — hamısı Variables-dadır. Hədlərin cəmi: kanal 32 + sayt xəbəri (həddi yoxdur, gündə ~10) + X 12 + dünya 16 + hesab 5 + hava 1 ≈ 76 ≥ 64.
+- Əl ilə seçilən növ (`tur`) və xəbər (`xeber`) düstura düşmür.
+- **Söndürmə:** `VIDEO_DUSTUR=0` — əvvəlki sıra (öz görüntülü xəbər, X, kanal, dünya, xəbər, hesab); `VIDEO_TEZLIK=kohne` və `VIDEO_SAAT_HEDEF=0` də düsturu söndürür.
+- Jurnalda hər pəncərə: `video: düstur — bu saat Instagram-a N video gedib (Azərbaycan …, dünya/X …, hesab …); …`.
+
+**Platformalar.**
+- Facebook (24 saatda 30 Reels — dəyişmir): qaynar → Azərbaycan (ara 25 dəq) → ən çox baxılan dünya/X (ara 40 dəq); hesab videosu yalnız hədd artıq qalanda — 24 saatda 24-dən (`FB_GUNDE` − `FB_HESAB_EHTIYAT` (6)) az Reels gedibsə.
+- TikTok (gündə 5 qaralama): yalnız qaynar və Azərbaycan hadisəsi; dünya, X və hesab videosu getmir (`TIKTOK_DUSTUR=0` söndürür). Kanal videosu əvvəlki kimi mənbə qaydası ilə ötürülür.
+- YouTube: mövcud qayda (Azərbaycan + hesab).
+
+### Ölçü (2026-11-30; jurnal, kvota dəftəri və canlı siyahıdan — fərz yox)
+
+**Düstur son 24 saata tətbiq olunsa** (29.11 18:00 – 30.11 18:00 Bakı, 16 video saatı): getdi 43 (Azərbaycan 26, dünya/X 14, hesab 3) → düsturla 42 (hesab 2: biri «3 saatda ən çox 1»ə düşür). Bu, aşağı həddir: çıxan videonun yeri boş sayılıb. Saatda ≥ 3 alınan saat: 10/16 (dəyişmir).
+
+**Son 7 gündə xidmət videoları** (23–30.11, 188 paylaşılmış video):
+
+| Növ | Gedib | Yeni qayda ilə |
+|---|---|---|
+| Məzənnə/valyuta | 0 | 0 |
+| Hava proqnozu/xəbərdarlığı xəbərindən video | 8 (24.11 — 3, 25.11, 26.11, 27.11, 30.11 — 2) | 0 |
+| Gündəlik hava videosu (`video-hava.cjs`) | 6 (hər gün 20:47) | 6 |
+| Tıxac | 1 (29.11 21:42, kanal: «Paytaxtda yol qəzası səbəbindən hərəkətdə sıxlıq yaranıb» — paylaşımdan 70 dəq sonra) | 0 (köhnəlmişdi) |
+
+**Saatda 4 üçün tutum:**
+
+| Nə | Ölçü | Nəticə |
+|---|---|---|
+| Instagram `content_publishing_limit` (24 saatda 100 post, video + şəkil) | 30.11 14:10 UTC: 54/100 işlənib — 42 video, ≈ 12 şəkil | 64 video + 12 şəkil = 76; videonun tavanı 90 (`IG_KVOTA_PAY` 10) — **sığır** |
+| Gemini pulsuz kvotası | Dəftər: 29.11 kvota gününün sonu 116 sorğu / 13 video (8,9); 30.11 kvota günü 14:10 UTC-dək 210 sorğu / ≈ 19 video (≈ 11). Orta ≈ 10 sorğu/video | 64 video ≈ 640 sorğu + X yazıçısı ≈ 50. Əsas model (`gemini-3.5-flash-lite`) 500/gün, flash modelləri 20/gün. **Əsas modelə sığmır** (≈ 49 video); qalanı ehtiyat modeldən (`gemini-3.1-flash-lite`) asılıdır — o, 30.11 səhəri 116 sorğunu daşıdı (3-ü cavabsız), günlük həddi ölçülməyib |
+| Material (qapılardan keçən namizəd) | 28–29.11: pəncərə 30 dəq idi (saatda ən çox 2) — müqayisə olunmur. 30.11 (15 dəqiqəlik pəncərə, Bakı 08–18): saatbasaat 4, 3, 2, 4, 3, 3, 4, 3, 4, 2 — orta 3,2 | Saatda 4 on saatın **dördündə** alınıb. Boş pəncərələr (8): namizəd yoxdur 3, qapı saxladı 3 (oxunuş, klip qısa/təmizlənmir), Instagram yükləməsi alınmadı 2 |
+
+**Saatda 4-ə nə çatmır:** (1) Gemini — videoya düşən sorğu azalmalıdır (audit-sosial: kadr yoxlaması ilə yad örtük tapması bir sorğuda, rədd olunmuş klipin izi) və ehtiyat modelin günlük həddi ölçülməlidir; (2) material — saatda orta 3,2; kanal hədləri bu PR-da böyüdü (gündə 20 → 32), yenə çatmasa yeni yerli mənbə (kanal siyahısı) lazımdır; (3) Instagram yükləməsinin «ProcessingFailedError» itkisi (gündə 1–2 video). Qapılar yumşaldılmayıb.
+
+### Xidmət videoları: valyuta yox, hava gündə bir, tıxac real vaxtda (sahib, 2026-11-30)
+
+Sahib: «Valyuta lazımsızdır, tıxac real vaxtda dəyərlidir. Hava gündə 1 dəfə sabahın havası». Bu, 29 noyabrın «Qalsın» qərarını (hava, tıxac, valyuta xəbərləri real kadrsız da gedir) dəyişir. Nümunə: iş 46408010714 (30.11, 11:17 UTC) — «Yağış yağacaq, külək əsəcək - Sabahın havası» (Olke.az, xəbərin bir şəkli) günün ikinci hava videosu oldu.
+
+| Növ (profil) | Qayda |
+|---|---|
+| Məzənnə/kurs xəbəri (`lent.xidmet_valyuta`) | heç bir video hazırlanmır — sayt xəbərində də, kanal paylaşımında da. İqtisadi hadisə xəbəri («valyuta ehtiyatları artıb», «dollar bahalaşdı») xidmət deyil: adi xəbərdir, real kadrla gedə bilər |
+| Hava proqnozu/xəbərdarlığı xəbəri (`lent.xidmet_hava`) | ayrıca video yoxdur. Gündə bir hava videosu gedir: `video-hava.cjs`, 20:45-dən sonrakı pəncərədə «sabahın havası». Təbii hadisənin real kadrı (sel, dağıntı) hadisə videosudur — adi qayda ilə gedir |
+| Tıxac xəbəri (`lent.xidmet_tixac`) | yalnız real vaxtda: dərcdən `TIXAC_VIDEO_DEQ` (30) dəqiqə keçməyibsə **və** öz ölçümüz (`tixac.cjs` → `tixac.json`, Mapbox; ≤ 40 dəqiqəlik) tıxaclı küçə göstərirsə. Belə xəbər növbəni qabaqlayır (qaynar hadisədən sonra, düsturdan əvvəl), tək mənbə bəs edir; real kadr varsa onunla, yoxsa şəkil/kartla gedir. Köhnəlmiş tıxac xəbəri video olmur. Ölçü oxunmasa hökm xəbərin təzəliyindədir |
+
+- Kod: `sosial-video.cjs` `xidmetNov`, `xidmetReddi`, `xidmetXeberi` (real kadrsız gedə bilən yalnız real vaxt tıxacıdır), `tixacDavam`, `sec` (tıxac bloku), `pick` (`yalniz`); `video-kanal.cjs` `suz`.
+- 30 dəqiqə həddi: 15 dəqiqəlik pəncərədə təzə xəbərin ən azı bir, adətən iki şansı olur; ondan köhnə xəbərdə tıxacın davam etdiyi bilinmir.
+- **Söndürmə:** `TIXAC_VIDEO=0` — növbədən qabaq keçid yoxdur.
+
+### Hesab seçimi və maraq qapısı (`video-hesab.cjs`)
+
+- **Sıra.** Əvvəl sahibin özünün göndərdiyi hesablar (siyahıda `sahib: true` — 7 hesab: misteralexandross, lebedkoss, ars_service_sakh, stellan.lab, sherlock.znaet, ai_grnero, extremestars), sonra «oxşar» hesablar. Hər dövrədə sahibin hesablarından ən azı biri oxunur; 4 cəhdin ikisi sahibin hesablarına, ikisi oxşarlara düşür. Sahibin şəkil göndərdiyi konkret videolar qeydlərdə yoxdur (yalnız hesab adları), ona görə hesabın içində sıra baxışa görədir.
+- **Maraq qapısı** (`MARAQ_QAYDA`): mətn sorğusunun əlavə sahəsidir — ayrıca Gemini sorğusu getmir. Azərbaycan tamaşaçısı üçün bal 1–5 və bir cümləlik səbəb; oxşar hesabın videosu `HESAB_MARAQ_MIN`-dən (4) aşağıdırsa getmir.
+  - Bal 2-dən yuxarı ola bilməz: məhsul reklamı və ya brend təqdimatı; şəxsi vloq, səyahət gündəliyi; müəllifin ölkəsinə xas daxili mövzu (qanun, cərimə, qiymət, yerli yollar); oyun, hədiyyə, uduş, tapmaca; kadrda əsasən danışan adam; müəllifin dilini bilmədən anlaşılmayan.
+  - Keçir: kadrdan anlaşılan avto və yol, qadcet və texnologiya, tikinti və təmir, yumor, qeyri-adi real kadr.
+  - Sahibin hesabında bal jurnala yazılır, hədd tətbiq olunmur (hesabı sahib seçib). Qalan bütün qapılar hamıya eynidir.
+  - Bal cavabda yoxdursa video getmir.
+  - Maraq qapısından dalbadal 3 dəfə keçməyən oxşar hesab 7 gün oxunmur (`state.hm`); keçən video sayğacı sıfırlayır.
+- Jurnalda: `hesab videosu: @hesab — … mövzu avto, maraq balı 5/5 (hədd 4) — səbəb → başlıq`; rədd: `ötürülür (maraq balı 2/5 (hədd 4) — səbəb)`. Girişdə (`xeber.json`): `maraq`, `maraq_sebeb`.
+- **Siyahıdan çıxarılanlar (30 noyabr):** mercedes_centr05, zheki444, kreginaaa (`aktiv: false`, səbəbi ilə) — sahibin «mənasız» saydığı günün hesabları.
+
 ## Tezlik: saatda 3–4 video (sahib, 2026-11-29)
 
 Sahib: «1 saatda 3-4 video getsin» → «saatda instaqram azı 3 çoxu 4 video. facebook 2».
@@ -484,7 +572,7 @@ Sahib: «1 saatda 3-4 video getsin» → «saatda instaqram azı 3 çoxu 4 video
 - Yoxlama 15 dəqiqədən bir (cron «2,17,32,47»; əsas tətik `pipeline.sh video_loop`). Video 15 dəqiqədən bir, gündə ən çox 64.
 - Instagram hər videonu alır, kvotanın son 10 yeri şəkilli postlarındır (`IG_KVOTA_PAY`).
 - Facebook növbəsi (`fbNovbe`): 24 saatda 30. Güclü video (qaynar, xəbər, kanal, hava) son Reels-dən 25 dəqiqə sonra gedir, zəif növ (dünya, X, hesab) 40 dəqiqə sonra. Saatda ~2 olur, pay əvvəl güclü videolara çatır. Facebook-a getməyən video yalnız Instagram-a (TikTok və YouTube öz qaydası ilə) gedir.
-- Mənbə hədləri: X 12/gün, ara 60; dünya 16, ara 45; kanal Telegram 10, ara 45; Instagram 10, ara 60; hesab 8, ara 90. Bir dövrədə xəbər 6 (`SECIM_MAX`), X 8 namizəd (`X_CEHD`).
+- Mənbə hədləri: X 12/gün, ara 60; dünya 16, ara 45; kanal Telegram 16, ara 30; Instagram 16, ara 45; hesab 5, ara 180 (30 noyabr — «Gündəlik düstur»; 29 noyabr: kanal 10/45 və 10/60, hesab 32/30). Bir dövrədə xəbər 6 (`SECIM_MAX`), X 8 namizəd (`X_CEHD`).
 - Keyfiyyət qapıları yumşaldılmayıb: yalnız real kadr, yad örtük, dil, qan, qırmızı xətt 2, eyni hadisə bir dəfə.
 - **Sığorta.** Instagram/Facebook məhdudiyyət cavabı (2207051, spam, «too many», #4/#32/#368/#613) gələndə `state.geri` yazılır və 24 saat (`GERI_SAAT`) ara 30 dəqiqə, gündə 30 olur, sonra özü qalxır. Gündəlik hesabatda görünür. Baxışın kəskin düşməsi avtomatik ölçülmür.
 - **Geri qaytarma:** `VIDEO_TEZLIK=kohne` — hamısı əvvəlki kimi.
@@ -764,7 +852,7 @@ Sahib: «Videolarımızda yalnız hadisənin real videosu olsun!!!!» Xəbər (h
 - Montajda fayl oxunmasa video hazırlanmır. Qaydanı `video-xeber.cjs` `yalnizReal` saxlayır.
 - Jurnalda: «hadisənin real videosu yoxdur».
 - X, dünya və kanal videoları onsuz da real kadrdır, dəyişməyib.
-- Xidmət videoları qaydaya aid deyil (sahib, 2026-11-29: real kadrı olmayan hava, tıxac, valyuta videoları «Qalsın»). Bunlar hava videosu (`video-hava.cjs`) və başlığı hava proqnozu/xəbərdarlığı, tıxac və ya məzənnə olan xəbərlərdir (profil `lent.xidmet`, `sosial-video.cjs` `xidmetXeberi`). Belə xəbər əvvəlki kimi şəkil və ya kartla da gedir. Hadisənin özü (məsələn, «güclü külək evləri dağıdıb») xidmət sayılmır. Yoxlama: 7 günün arxivindəki 19 824 başlıqdan 275-i xidmət sayılır; bir neçə iqtisadi «valyuta» xəbəri də bura düşür.
+- Xidmət videoları qaydaya aid deyil — **30 noyabrdan yalnız ikisi:** gündəlik hava videosu (`video-hava.cjs`) və real vaxt tıxacı. Tarixçə: sahib, 2026-11-29 — real kadrı olmayan hava, tıxac, valyuta videoları «Qalsın» (profil `lent.xidmet`); sahib, 2026-11-30 — «Valyuta lazımsızdır, tıxac real vaxtda dəyərlidir. Hava gündə 1 dəfə sabahın havası»: məzənnə və hava proqnozu xəbərindən video hazırlanmır, tıxac yalnız təzə olanda («Gündəlik düstur» → «Xidmət videoları»). Hadisənin özü (məsələn, «güclü külək evləri dağıdıb») xidmət sayılmır. Yoxlama: 7 günün arxivindəki 19 824 başlıqdan 275-i xidmət sayılır; bir neçə iqtisadi «valyuta» xəbəri də bura düşür.
 - Əl ilə seçilən xəbər (`VIDEO_XEBER`) seçimdə aid deyil, amma son qapıdan (aşağıda) o da keçir.
 - **Son bağlı qapı — real kadr** (koordinator, 2026-11-30). 19:47 UTC-də kanal videosu xəbər kartı ilə Instagram-a getdi (iş 46302890178). Səbəb: Telegram faylı 204×360 idi, montajın həddi 240 px-dir. Montaj klipi atdı və köhnə ehtiyat pilləsinə (şəkil/kart) düşdü, `yalnizReal` isə yalnız xəbər yolunda qoyulurdu. İndi qayda üç yerdədir:
   1. **Seçim** (`ortukluSec`). Montajın işləməyəcəyi klip (oxunmur, 240 px-dən kiçik, 4 s-dən qısa — `VX.menbeKlipXeta` səbəbi yazır) montajdan əvvəl rədd olunur. Eyni dövrədə növbəti namizəd seçilir.
@@ -1767,6 +1855,12 @@ Açar `FB_PAGE_TOKEN` artıq var (social.yml ilə eyni sirr). Açar yoxdursa iş
 | `VIDEO_GUNDE` | 64 | 24 saatda ən çox video (16 saat × 4; 2026-11-29-dək 30 — Facebook həddi). Facebook-a ayrıca növbə (`FB_GUNDE`), Instagram-a kvota qalanda (`IG_KVOTA_PAY`), TikTok öz həddi qədər (qaralama 24 saatda 5) |
 | `VIDEO_TEZLIK` | (yeni) | `kohne` — 2026-11-29-dan əvvəlki tezlik bir dəyişənlə: 30 dəqiqə, gündə 30, mənbələrin köhnə hədləri, Facebook növbəsi və Instagram payı yox |
 | `FB_GUNDE`, `FB_ARA_MIN`, `FB_ZEIF_ARA_MIN` | 30, 25, 40 | Facebook Reels: 24 saatda ən çox (rəsmi API həddi 30), güclü video (qaynar, xəbər, kanal, hava) və zəif növ (dünya, X, hesab) son Reels-dən neçə dəqiqə sonra |
+| `VIDEO_DUSTUR` | (açıq) | Gündəlik düstur (2026-11-30): `0` — əvvəlki sıra (öz görüntülü xəbər, X, kanal, dünya, xəbər, hesab) |
+| `VIDEO_SAAT_HEDEF`, `AZ_SAATDA`, `DUNYA_X_SAATDA` | 4, 2, 1 | Düstur: Instagram-da saatın hədəfi (ondan sonrakı yer yalnız Azərbaycan hadisəsi), Azərbaycan hadisəsinin və dünya/X-in saatlıq payı |
+| `HESAB_GUNDE`, `HESAB_ARA_MIN`, `HESAB_MARAQ_MIN` | 5, 180, 4 | Hesab videosu: gündə ən çox, iki video arasında dəqiqə, oxşar hesabın videosu üçün maraq balının həddi (1–5) |
+| `TIXAC_VIDEO`, `TIXAC_VIDEO_DEQ` | (açıq), 30 | Real vaxt tıxacı: `0` — növbədən qabaq keçid yoxdur; tıxac xəbəri dərcdən neçə dəqiqə sonra köhnəlmiş sayılır |
+| `FB_HESAB_EHTIYAT` | 6 | Hesab videosu Facebook-a yalnız 24 saatda (`FB_GUNDE` − bu qədər) Reels-dən az gedibsə düşür |
+| `TIKTOK_DUSTUR` | (açıq) | TikTok-a yalnız qaynar və Azərbaycan hadisəsi gedir; `0` — dünya, X və hesab videosu da (tiktok.yml) |
 | `IG_KVOTA_PAY` | 10 | Instagram `content_publishing_limit` kvotasının (100) son neçə yeri şəkilli postlara qalır — video 90-da dayanır |
 | `GERI_SAAT` | 24 | sığorta: Instagram/Facebook məhdudiyyət cavabından (2207051, spam, «too many», #4/#32/#368/#613) sonra neçə saat ara 30 dəq, gündə 30 |
 | `VIDEO_MIN_SOURCES` | `SOCIAL_MIN_SOURCES` və ya 4 | neçə mənbə yazanda |
@@ -1780,8 +1874,8 @@ Açar `FB_PAGE_TOKEN` artıq var (social.yml ilə eyni sirr). Açar yoxdursa iş
 | `DUNYA_VIDEO` | (açıq) | `0` — dünya videoları hazırlanmır |
 | `DUNYA_GUNDE`, `DUNYA_ARA_MIN` | 16, 45 | dünya videosu: 24 saatda ən çox və iki video arası dəqiqə (2026-11-29-dək 8, 90) |
 | `X_VIDEO`, `X_GUNDE`, `X_ARA_MIN`, `X_MIN_BAXIS` | (açıq), 12, 60, 100000 | X-in ən çox baxılan videoları: söndürmə, 24 saatda ən çox, arası (dəq; 2026-11-29-dək 6, 120), ən az baxış. Bir dövrədə 8 namizəd (X_CEHD; əvvəl 5) |
-| `TELEGRAM_VIDEO`, `TELEGRAM_GUNDE`, `TELEGRAM_ARA_MIN` | (açıq), 10, 45 | kanal videoları — saytların Telegram kanalı: söndürmə (`0`), 24 saatda ən çox, arası (dəq; 2026-11-29-dək 6, 90) |
-| `INSTAGRAM_VIDEO`, `INSTAGRAM_GUNDE`, `INSTAGRAM_ARA_MIN` | (açıq), 10, 60 | kanal videoları — saytların Instagram hesabı (Business Discovery): söndürmə (`0`), 24 saatda ən çox, arası (dəq). `VIDEO_INSTAGRAM` başqadır: bizim videonun Instagram-a getməsi  (2026-11-29-dək 6, 120) |
+| `TELEGRAM_VIDEO`, `TELEGRAM_GUNDE`, `TELEGRAM_ARA_MIN` | (açıq), 16, 30 | kanal videoları — saytların Telegram kanalı: söndürmə (`0`), 24 saatda ən çox, arası (dəq; 2026-11-29-dək 6, 90) |
+| `INSTAGRAM_VIDEO`, `INSTAGRAM_GUNDE`, `INSTAGRAM_ARA_MIN` | (açıq), 16, 45 | kanal videoları — saytların Instagram hesabı (Business Discovery): söndürmə (`0`), 24 saatda ən çox, arası (dəq). `VIDEO_INSTAGRAM` başqadır: bizim videonun Instagram-a getməsi  (2026-11-29-dək 6, 120) |
 | `MARAQLI_VIDEO`, `MARAQLI_GUNDE`, `MARAQLI_ARA_MIN` | (bağlı), 10, 60 | «Maraqlı» rubrikası 2026-11-26-dan söndürülüb (sahibin qərarı): yalnız `1` açır. İstiqamətlərin söz və əmsalları Variables-da yox, profildədir (`lent.ceki.guclu`) |
 | `IG_MIN_GAP_MIN` | 120 | Instagram şəkilli postları arası, dəqiqə (social.yml; 2026-11-26-dək 18). Bölmə əmsalları və zəif mövzu sözləri Variables-da yox, profildədir: `.github/video-dil/az.json` `lent.ceki` |
 | `VIDEO_SES` | (açıq) | `0` — səssiz video (model quraşdırılmır) |

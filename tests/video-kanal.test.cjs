@@ -320,7 +320,8 @@ test("kanal: Instagram — Business Discovery with our key; only reels with a fi
 });
 
 test("kanal: its own pace per platform, counted in the daily 30 and the common gap; TELEGRAM_VIDEO=0 / INSTAGRAM_VIDEO=0 switch it off; VIDEO_TUR=kanal runs it now", async () => {
-  assert.deepEqual(K.options({}), { telegram: { on: true, perDay: 10, gapMin: 45, maxAgeH: 12 }, instagram: { on: true, perDay: 10, gapMin: 60, maxAgeH: 48 } });
+  // 2026-11-30 (düstur: Azərbaycan hadisəsi saatda 2–3): Telegram 16/gün, ara 30; Instagram 16/gün, ara 45 (29 noyabr: 10/45 və 10/60).
+  assert.deepEqual(K.options({}), { telegram: { on: true, perDay: 16, gapMin: 30, maxAgeH: 12 }, instagram: { on: true, perDay: 16, gapMin: 45, maxAgeH: 48 } });
   // Mexanika köhnə rəqəmlərlə (VIDEO_TEZLIK=kohne — 2026-11-29-dək standart).
   const KOHNE = { VIDEO_TEZLIK: "kohne" };
   assert.deepEqual(K.options(KOHNE), { telegram: { on: true, perDay: 6, gapMin: 90, maxAgeH: 12 }, instagram: { on: true, perDay: 6, gapMin: 120, maxAgeH: 48 } });
@@ -345,11 +346,11 @@ test("kanal: its own pace per platform, counted in the daily 30 and the common g
     const r = await SV.sec(args(NOW));
     assert.equal(r.link, "https://8ulduz.az/"); assert.equal(r.url, r.link);
     assert.ok(st.tv[x.id] && st.v[x.id] && st._last, "gündəlik həddə və ümumi fasiləyə sayılır");
-    assert.deepEqual([asked, dunya, xv], [1, 0, 1], "X-dən sonra, dünyadan əvvəl");
+    assert.deepEqual([asked, dunya, xv], [1, 0, 0], "düstur (2026-11-30): Azərbaycan hadisəsi (kanal) X-dən və dünyadan əvvəl");
     assert.match(fs.readFileSync(process.env.GITHUB_OUTPUT, "utf8"), /hazir=1\ntur=kanal/);
     // Növbəti pəncərə: Telegram-ın arası dolmayıb, Instagram vaxtındadır — yenə soruşulur (o, Instagram-ı yoxlayır).
-    await SV.sec(args(NOW + 31 * 60e3, { INSTAGRAM_VIDEO: "0" }));
-    assert.equal(asked, 1, "Telegram-ın arası (90 dəq) dolmayıb, Instagram söndürülüb");
+    await SV.sec(args(NOW + 20 * 60e3, { INSTAGRAM_VIDEO: "0" }));
+    assert.equal(asked, 1, "Telegram-ın arası (30 dəq) dolmayıb, Instagram söndürülüb");
     assert.equal(dunya, 1, "növbə dünya videosundadır");
     // Söndürülüb: soruşulmur. VIDEO_TUR=kanal: dərhal, alınmasa başqa növə keçmir.
     await SV.sec(args(NOW + 200 * 60e3, { TELEGRAM_VIDEO: "0", INSTAGRAM_VIDEO: "0" }));
