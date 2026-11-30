@@ -99,7 +99,12 @@ async function sharePage(id, h, ctx) {
   const cache = globalThis.caches?.default, key = new Request(HOST + id);
   if (cache) { const hit = await cache.match(key); if (hit) return hit; }
   let html = await staticPage(id);
-  if (!html) { const row = await findRow(id); if (row) html = pageHtml(row, h); }
+  if (!html) {
+    // Lent (dəqiqəlik kanal + sayt faylları) və saytın xəbər səhifəsi eyni dalğada: ikinci dalğanın vaxtı dəyişmir.
+    const [row, art] = await Promise.all([findRow(id), articleRow(id)]);
+    if (row) html = pageHtml(row, h);
+    else if (art) html = pageHtml(art, h, false);
+  }
   if (!html) return null;
   html = ownImage(html, id);
   const res = new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": `public, max-age=${CACHE_S}`, "X-Robots-Tag": "noindex" } });
@@ -132,6 +137,25 @@ export async function findRow(id, now = Date.now()) {
   return (await rowIn(minutes, id)) || rowIn(FEEDS.map(f => SITE + f), id);
 }
 
+// 3) Saytın xəbər səhifəsi (/xeber/<id>/, updater-in daimi səhifəsi): lentdən çıxmış köhnə xəbər. 2026-11-30 paylaşım auditi: bir
+// gündən köhnə keçid robotlara (Facebook, WhatsApp, Telegram) baş səhifənin kartını verirdi — YouTube təsvirlərindəki 15 keçidin 10-u.
+// Səhifənin og etiketlərindən sətir: başlıq, təsvir, şəkil, dil, vaxt. Sətir natamamdır (mənbə, bölmə yoxdur) — saytın
+// sessionStorage ötürməsinə getmir (pageHtml jump=false), oxucunu sayt arxivdən açır.
+export async function articleRow(id) {
+  try {
+    const r = await get(`${SITE}xeber/${id}/`, PAGE_MS);
+    if (r.status !== 200 || !/text\/html/.test(r.headers.get("Content-Type") || "")) return null;
+    const html = await r.text(), og = p => unescapeHtml((html.match(new RegExp(`<meta property="${p}" content="([^"]*)"`)) || [])[1] || "").trim();
+    const title = og("og:title");
+    if (!title || /^8ulduz\b/.test(title)) return null;   // 404.html və ya baş səhifə
+    let img = og("og:image");
+    const w = img.match(/^https:\/\/wsrv\.nl\/\?url=([^&]+)/);
+    if (w) img = decodeURIComponent(w[1]);
+    const desc = og("og:description"), lang = (html.match(/<html lang="([a-z]{2})"/) || [])[1] || "az";
+    return { id, title, summary: desc === title ? "" : desc, imageUrl: /^https:\/\//.test(img) && !img.startsWith(`${SITE}assets/`) ? img : "", lang, publishedAt: og("article:published_time") };
+  } catch { return null; }
+}
+
 async function rowIn(urls, id) {
   const found = await Promise.all(urls.map(async u => {
     try {
@@ -160,7 +184,8 @@ async function imageSource(id) {
   if (row) return /^https?:\/\//.test(String(row.imageUrl || "")) ? String(row.imageUrl) : "";
   const page = await staticPage(id);
   const m = page.match(/og:image" content="https:\/\/wsrv\.nl\/\?url=([^&"]+)/);
-  return m ? decodeURIComponent(m[1]) : "";
+  if (m) return decodeURIComponent(m[1]);
+  return (await articleRow(id))?.imageUrl || "";   // köhnə xəbər: saytın xəbər səhifəsi
 }
 
 const isImage = r => r && r.status === 200 && /^image\//.test(r.headers.get("Content-Type") || "") && +(r.headers.get("Content-Length") || 0) <= IMG_MAX;
@@ -194,7 +219,7 @@ const js = v => JSON.stringify(v).replace(/<\//g, "<\\/").replace(/<!--/g, "<\\!
 export const hourOf = a => (String(a.publishedAt || "").match(/^20(\d\d)-(\d\d)-(\d\d)T(\d\d)/) || []).slice(1).join("");
 
 // updater.share_page + share_jump ilə eyni səhifə (tests/x-worker.test.cjs saytdakı x/<id>.html ilə tutuşdurur).
-export function pageHtml(a, h = "") {
+export function pageHtml(a, h = "", ot = true) {
   const id = a.id, title = xml(String(a.title || "").replace(/\s+/g, " ").trim());
   let desc = String(a.summary || "").replace(/<[^>]+>|\s+/g, " ").trim();
   if (desc.length > 200) desc = desc.slice(0, 197).replace(/\s\S*$/, "") + "…";
@@ -209,7 +234,7 @@ export function pageHtml(a, h = "") {
 <meta property="og:type" content="article" /><meta property="og:site_name" content="8ulduz" /><meta property="og:title" content="${title}" />
 <meta property="og:description" content="${desc}" /><meta property="og:url" content="${HOST}${id}" /><meta property="og:image" content="${image}" />
 <meta property="og:locale" content="${LOCALE[lang] || "az_AZ"}" /><meta name="twitter:card" content="summary_large_image" />
-${jump(a, app)}</head><body><p><a href="${xml(app)}">${title}</a> — <a href="${SITE}">8ulduz</a></p></body></html>
+${ot ? jump(a, app) : `<script>location.replace(${js(app)})</script>\n`}</head><body><p><a href="${xml(app)}">${title}</a> — <a href="${SITE}">8ulduz</a></p></body></html>
 `;
 }
 
