@@ -211,7 +211,7 @@ async function render(pages, env = process.env) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tixac-kart-"));
   const proc = spawn(chromePath(env), ["--headless=new", "--remote-debugging-pipe", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage",
     "--hide-scrollbars", "--mute-audio", "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-background-networking",
-    "--disable-component-update", "--disable-sync", "--force-color-profile=srgb", "--force-device-scale-factor=1", `--user-data-dir=${dir}`, ...String(env.TIXAC_CHROME_ARGS || "").split(" ").filter(Boolean), "about:blank"],
+    "--disable-component-update", "--disable-sync", "--force-color-profile=srgb", "--force-device-scale-factor=1", `--user-data-dir=${dir}`, "about:blank"],
   { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"] });
   const out = proc.stdio[3], inp = proc.stdio[4], wait = new Map(), subs = [];
   let buf = Buffer.alloc(0), id = 0;

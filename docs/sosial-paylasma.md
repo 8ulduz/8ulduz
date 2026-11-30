@@ -66,7 +66,7 @@ Sahibin sözü: «Tıxac haqqında xəbəri saytımızın canlı tıxac bölməs
 - **Tıxac açılanda:** ölçü «tıxac azalıb» deyəndə (son 3 saatın postu) Telegram və Facebook postunun altına bir dəfə «✅ 18:20 yeniləmə: tıxac azalıb…» yazılır. Bu redaktədir, yeni bildiriş getmir.
 - **Vəziyyət və say:** `tixac` budağında `paylas.json`: sərinləmə, gündəlik say (`gun`: post, telegram, facebook, hekaye, lent, aciq), son postların nömrəsi, gecikmə (`gecikme`: ölçünün vaxtından platformada görünənə qədər saniyə). Jurnal sətri: «tıxac-paylaş: 08:12 Moskva prospekti (şəhərə doğru) sıx tıxac 4,5 km +3 dəq → telegram ✓ 9 s · facebook ✓ 12 s · instagram hekayə ✓ 31 s | bu gün 3 post (…)». İşin xülasəsində keçidlər və gecikmənin medianı.
 - **Söndürmək:** Variables `TIXAC_PAYLAS` = `0`.
-- **Sahibdən nə lazımdır:** yeni açar və icazə yoxdur. Facebook açarındakı `pages_manage_posts` şəkil postu üçün, `instagram_content_publish` hekayə üçün kifayətdir. Telegram-da bot @sekkizulduz_az kanalında idarəçi olmalıdır («Mesaj göndərmək» və «Mesajları redaktə etmək»). `feat/tixac-*` budağına push edəndə sınaq işi kartı çəkir (artifact `tixac-kart`) və bunları yalnız oxuyaraq yoxlayır, heç nə paylaşmır.
+- **Sahibdən nə lazımdır:** yeni açar və icazə yoxdur. Facebook açarındakı `pages_manage_posts` şəkil postu üçün, `instagram_content_publish` hekayə üçün kifayətdir. Telegram-da bot @sekkizulduz_az kanalında idarəçidir və yaza bilir (2026-11-30 yoxlaması); bot öz postunu əlavə icazəsiz redaktə edir. `feat/tixac-*` budağına push edəndə sınaq işi kartı çəkir (artifact `tixac-kart`) və bunları yalnız oxuyaraq yoxlayır, heç nə paylaşmır.
 
 ## X
 

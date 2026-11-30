@@ -185,6 +185,8 @@ test("tixac-paylaş: the workflow posts in the measuring job right after the mea
   assert.ok(job.includes(".github/scripts/tixac-paylas.cjs\n") && job.includes("assets/logo-80.png"));
   assert.ok(job.includes("for f in tixac tarix hafta paylas;") && job.includes('cp "$tmp/paylas.json" out/paylas.json') && job.includes("git add paylas.json"));
   assert.ok(!/workflow run|gh workflow|dispatch/.test(pay), "ayrıca dispatch yoxdur");
+  const warm = job.indexOf("- name: Chrome-u isit");
+  assert.ok(warm > 0 && warm < iOlc && job.slice(warm, iOlc).includes(">/dev/null 2>&1 &\n"), "Chrome ölçü ilə paralel isinir (təzə runner-in diski: ilk açılış 11 s)");
   const trial = y.slice(y.indexOf("\n  yoxla:\n"), y.indexOf("\n  olc:\n"));
   assert.ok(trial.includes("tixac-paylas.cjs sinaq") && !trial.includes(" gonder "), "sınaq budağı heç nə paylaşmır");
   const src = fs.readFileSync(path.join(root, ".github/scripts/tixac-paylas.cjs"), "utf8");
