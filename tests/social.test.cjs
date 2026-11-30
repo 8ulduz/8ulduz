@@ -194,7 +194,7 @@ test("social: the same headline under a new story number is not posted to a netw
 
 test("social: the site's Facebook button leads to the page the bot posts to, not to the 'Səkkiz Ulduz' profile", () => {
   const cfg = fs.readFileSync(path.join(__dirname, "..", "assets", "config.js"), "utf8");
-  assert.ok(cfg.includes('facebook: "https://www.facebook.com/profile.php?id=61596264031461"'), "«8ulduz» səhifəsi (Graph səhifə nömrəsi 1470250006171917)");
+  assert.ok(cfg.includes('facebook: "https://www.facebook.com/8ulduz.az"'), "«8ulduz» səhifəsi @8ulduz.az (Graph səhifə nömrəsi 1470250006171917; 2026-11-30-dan istifadəçi adı ilə)");
   assert.ok(!cfg.includes("61596034210996"), "«Səkkiz Ulduz» ayrı profildir, xəbərlər ora getmir");
 });
 

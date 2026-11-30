@@ -15,7 +15,7 @@ Ona görə mətnlər burada hazırdır, kopyalayıb hər tətbiqdə yapışdırm
 |---|---|
 | Sayt | https://8ulduz.az |
 | Telegram | https://t.me/sekkizulduz_az |
-| Facebook | https://www.facebook.com/profile.php?id=61596264031461 |
+| Facebook | https://www.facebook.com/8ulduz.az |
 | Instagram | https://www.instagram.com/8ulduz.az/ |
 | TikTok | https://www.tiktok.com/@8ulduz.az |
 | YouTube | https://www.youtube.com/@8ULDUZ |
@@ -34,7 +34,7 @@ Ona görə mətnlər burada hazırdır, kopyalayıb hər tətbiqdə yapışdırm
   Telegram: https://t.me/sekkizulduz_az
   Instagram: https://www.instagram.com/8ulduz.az/
   TikTok: https://www.tiktok.com/@8ulduz.az
-  Facebook: https://www.facebook.com/profile.php?id=61596264031461
+  Facebook: https://www.facebook.com/8ulduz.az
   X: https://x.com/8ulduz
 
   Əlaqə: info@8ulduz.az
@@ -82,7 +82,7 @@ Ona görə mətnlər burada hazırdır, kopyalayıb hər tətbiqdə yapışdırm
   8ULDUZ (8ulduz.az) — Azərbaycan və dünyadan son xəbərlər, hər dəqiqə.
   YouTube: youtube.com/@8ULDUZ
   Instagram/TikTok: @8ulduz.az · X: @8ulduz
-  Facebook: facebook.com/profile.php?id=61596264031461
+  Facebook: facebook.com/8ulduz.az
   Əlaqə: info@8ulduz.az
   ```
 
