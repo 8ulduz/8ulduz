@@ -29,10 +29,13 @@ test("hesab: the list file — the owner's accounts, closed-file and inactive ac
   for (const h of ["mercedes_centr05", "zheki444", "kreginaaa"]) assert.ok(!list.some(m => m.hesab === h), `${h} siyahıdan çıxarılıb`);
   // Koordinator, 2026-11-29 (sahib: «təkcə mən 10-larla mənbə vermişəm… Nə lazımdır et»): oxşar hesablar ölçüdən keçib əlavə olunub
   // (docs/video-hesablar-yoxlama.md) — ən azı 30 işlək hesab; adlar təkrarlanmır; Telegram qeydinin kanalı var; hər yeni qeydin əlavə günü yazılıb.
-  assert.ok(list.length >= 30, `işlək hesab ${list.length}`);
+  // 2026-11-30 (sahib: «Rus saytlarından seçilən videolar əsasən mənasız idi»): say yox, keyfiyyət — maraq ölçüsündə (iş 46430686678) heç bir
+  // videosu keçməyən 48 oxşar hesab çıxarıldı; qalır sahibin 7 hesabı və ölçüdən keçən 21 oxşar hesab (əvvəlki «ən azı 30» həddi 25 oldu).
+  assert.ok(list.length >= 25, `işlək hesab ${list.length}`);
   assert.equal(new Set(list.map(m => m.hesab.toLowerCase())).size, list.length, "hesab adları təkrarlanmır (state açarlarıdır)");
   assert.ok(list.filter(m => m.platforma === "telegram").every(m => /^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(m.kanal)));
   const xam = JSON.parse(read(".github/video-hesablar.json")).hesablar;
+  assert.ok(xam.filter(m => m.aktiv === false && m.cixarilib).every(m => m.sebeb), "çıxarılan hər hesabın səbəbi yazılıb");
   assert.ok(xam.slice(8).every(m => /^\d{4}-\d{2}-\d{2}$/.test(m.elave || "") && m.movzu && m.dil), "yeni qeyd: əlavə günü, mövzu, dil");
   assert.ok(xam.find(m => m.hesab === "extremestars_pro").aktiv === false && !list.some(m => m.hesab === "extremestars_pro"));
   assert.ok(fs.existsSync(path.join(root, "docs/video-hesablar-yoxlama.md")), "rədd olunan namizədlər səbəbi ilə yazılıb");
