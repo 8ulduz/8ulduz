@@ -20,9 +20,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
-          N_RISK: "24"
+          N: "4"
           N_CANLI: "15"
-        run: node .github/olc/birge-olc.cjs
+        run: node .github/olc/usaq-olc.cjs
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         if: always()
         with:
