@@ -136,7 +136,7 @@ Bəyənmənin mövzu üzrə medianı ümumi medianın 0,8–0,9 qatıdır: dövl
 
 ## Video mövzuları (sahibin qərarı, 2026-11-26)
 
-> YouTube-da əlavə süzgəc var (2026-11-29, [youtube.md](youtube.md) «9a»). Ora maraqlı fakt, valyuta, bazar, icmal, dünya və X videosu getmir. Seçim videonun özünə toxunmur: TikTok, Instagram və saytın seçimi aşağıdakı kimidir.
+> YouTube-da əlavə süzgəc var (2026-11-29, [youtube.md](youtube.md) «9a»). Ora maraqlı fakt, valyuta, bazar və icmal videosu getmir; 2026-11-30-dan dünya, X, kanal və hesab gedir, kanalın həddi içində sıra ilə ([youtube.md](youtube.md) «9b»). Seçim videonun özünə toxunmur: TikTok, Instagram və saytın seçimi aşağıdakı kimidir.
 
 Sahib: «nə heyvan nə təbiət nə kosmos ... eyni məsələni neçə dəfə demək olar?» Səbəb «Maraqlı» rubrikası idi: gündə 10-a qədər heyvan, təbiət, kosmos faktı, xəbər videosundan əvvəl. Sonra sahib böyük Azərbaycan Instagram hesablarının təhlilinə görə təklifə «hamısına bəli» dedi (həmçinin: «xarici futbola avto yarışlara da maraq var», «avto və ya digər qəzalara da, ekstremal hadisələrə də», «yarış qəzaları da»).
 
@@ -426,14 +426,14 @@ Sahib: «Material çatmır — bu sözə gülməyim tutur. təkcə mən 10-larla
 - `HESAB_VIDEO=0` — hamısı.
 - `HESAB_FACEBOOK=0`, `HESAB_INSTAGRAM=0`.
 - `HESAB_TIKTOK=0` (tiktok.yml).
-- **YouTube** (sahib, 2026-11-29: «getsin xəbərdarlıq gəlsə dayandırarıq»): hesab videosu gedir, söndürmə `HESAB_YOUTUBE=0`. Dünya və X standartda yenə getmir.
+- **YouTube** (sahib, 2026-11-29: «getsin xəbərdarlıq gəlsə dayandırarıq»): hesab videosu gedir, söndürmə `HESAB_YOUTUBE=0`. 2026-11-30-dan eyni qərar dünya, X və kanal videolarına da aiddir ([youtube.md](youtube.md) «9b»).
 
 **YouTube-da avtomatik dayanma** (`youtube.cjs` `hesabDurum`). Hər yükləmədən əvvəl əvvəlki hesab videolarının statusu oxunur (`videos.list status,contentDetails`, 1 kvota vahidi; `youtube.readonly` bəs edir — sınaq, iş 46256207823). Siqnallar:
 - `uploadStatus` rejected, failed və ya deleted (səbəbi `rejectionReason`, `failureReason`);
 - `regionRestriction.blocked` (ölkələrdə bloklanıb);
 - video cavabda yoxdur (silinib).
 
-Siqnal gələn kimi hesab videoları YouTube-a getmir (`state.hesabDur`). Jurnalda `::error::` yazılır. Gündəlik `qaynar-hesabat` işi cədvələ yazır və qırmızı olur (GitHub sahibə bildiriş göndərir). `SAHIB_TELEGRAM` verilibsə sahibin şəxsi Telegram söhbətinə də yazır; xəbər kanalına yazmır.
+Siqnal gələn kimi hesab videoları YouTube-a getmir (`state.dur`; 2026-11-30-dan X, dünya və hər kanal/xəbər mənbəyi də ayrıca dayanır, açmaq — `YOUTUBE_ACIQ`). Jurnalda `::error::` yazılır. Gündəlik `qaynar-hesabat` işi cədvələ yazır və qırmızı olur (GitHub sahibə bildiriş göndərir). `SAHIB_TELEGRAM` verilibsə sahibin şəxsi Telegram söhbətinə də yazır; xəbər kanalına yazmır.
 
 Yenidən açmaq yalnız sahibin qərarıdır: Variables `HESAB_YOUTUBE_ACIQ` = dayanmanın nömrəsi (hesabatda yazılır).
 

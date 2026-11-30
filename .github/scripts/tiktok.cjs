@@ -218,7 +218,8 @@ function foreignReason(meta, buf, reels = new Set()) {
   // X videosu — «Çox baxılan» (kind: "x"; sahib, 2026-11-26: «X qoş… həm sayt həm də sos şəbəkələrdə "çox baxılan" videolar», YouTube və
   // TikTok üçün: «Bəli, hamısına»): montaj, səs və mətn bizimdir (own və fayldakı «8ulduz.az» nişanı aşağıda yoxlanır), görüntünün
   // mənbəyi X-dir. X-in xam videosu (data/reels.json-dakı nömrə və ya ünvan) əvvəlki kimi qəbul edilmir.
-  if (meta.kind !== "x" && meta.kind !== "hesab" && [meta.sourceUrl, ...(meta.items || []).map(x => x?.sourceUrl)].some(u => FOREIGN_VIDEO.test(hostOf(u)))) return "xəbər video/sosial şəbəkədəndir";
+  // Kanal videosu (2026-11-30, youtube.cjs ilə eyni): siyahıdakı saytın öz Telegram/Instagram paylaşımı, montaj bizimdir.
+  if (!["x", "hesab", "kanal"].includes(meta.kind) && [meta.sourceUrl, ...(meta.items || []).map(x => x?.sourceUrl)].some(u => FOREIGN_VIDEO.test(hostOf(u)))) return "xəbər video/sosial şəbəkədəndir";
   if (reels.has(String(meta.id)) || urls.some(u => reels.has(u))) return "X videosudur (data/reels.json)";
   if (buf.length < 12 || buf.subarray(4, 8).toString("latin1") !== "ftyp") return "mp4 deyil";
   const head = buf.subarray(0, 2 * MB), tail = buf.subarray(Math.max(0, buf.length - 2 * MB));
@@ -233,7 +234,9 @@ function policyReason(meta, policy) {
   const stories = [...(meta.source || meta.sourceUrl ? [meta] : []), ...(Array.isArray(meta.items) ? meta.items : [])];
   for (const s of stories) {
     // kind: dünya və X videosu xarici mənbə qaydası ilə (policyOf). Əvvəl ötürülmürdü: hamısı «mənbə qaydası» ilə rədd olunurdu (2026-11-29).
-    const a = { title: s.title ?? meta.title, summary: s.summary ?? (s === meta ? [meta.summary, meta.text].filter(Boolean).join(" ") : ""), source: s.source, sourceUrl: s.sourceUrl, category: s.category ?? meta.category, lang: s.lang ?? meta.lang, kind: meta.kind };
+    // Kanal videosu saytın öz ünvanı ilə (sayt; seçimdə video-kanal.cjs eyni sətri yoxlayır) — youtube.cjs policyReason ilə eyni.
+    const kanalSayt = s === meta && meta.kind === "kanal" && /^https:\/\/[^/\s]+\/?$/.test(String(meta.sayt || "")) ? meta.sayt : "";
+    const a = { title: s.title ?? meta.title, summary: s.summary ?? (s === meta ? [meta.summary, meta.text].filter(Boolean).join(" ") : ""), source: s.source, sourceUrl: kanalSayt || s.sourceUrl, category: s.category ?? meta.category, lang: s.lang ?? meta.lang, kind: meta.kind };
     if (policy(a)) return `mənbə qaydası (${clean(a.source) || hostOf(a.sourceUrl) || "?"})`;
   }
   return "";

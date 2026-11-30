@@ -467,7 +467,7 @@ test("hesab: wiring — after our own news (only when no story fits), per-networ
   fs.writeFileSync(fst, JSON.stringify({ hv: { a: NOW / 1000 - 300 * 86400, b: NOW / 1000 - 500 * 86400 }, hx: { c: NOW / 1000 - 30 * 86400, d: NOW / 1000 - 90 * 86400 }, hc: { lebedkoss: "QVFIUabc" }, hu: { t: 1, p: 66 } }));
   const s3 = SV.readState(fst, NOW);
   assert.deepEqual([Object.keys(s3.hv), Object.keys(s3.hx), s3.hc, s3.hu], [["a"], ["c"], { lebedkoss: "QVFIUabc" }, { t: 1, p: 66 }]);
-  assert.match(read(".github/scripts/youtube.cjs"), /const ATLA = "maraqli,valyuta,bazar,icmal,dunya,x";/, "hesab YouTube-a gedir; dünya və X dəyişmir");
+  assert.match(read(".github/scripts/youtube.cjs"), /const ATLA = "maraqli,valyuta,bazar,icmal";/, "hesab YouTube-a gedir; 2026-11-30-dan dünya və X də");
   assert.ok(read(".github/workflows/youtube.yml").includes("HESAB_YOUTUBE: ${{ vars.HESAB_YOUTUBE }}"));
   assert.ok(read(".github/workflows/youtube.yml").includes("HESAB_YOUTUBE_ACIQ: ${{ vars.HESAB_YOUTUBE_ACIQ }}"));
   assert.match(read(".github/scripts/tiktok.cjs"), /m\.kind === "hesab" && process\.env\.HESAB_TIKTOK === "0"/);
@@ -488,17 +488,21 @@ test("hesab: YouTube stops by itself on a platform signal (rejected, removed, bl
   const asked = [], logs = [];
   const f = async url => { asked.push(String(url)); return { status: 200, json: async () => ({ items: [{ id: "AbCdEfGhIjK", status: { uploadStatus: "rejected", rejectionReason: "copyright" } }] }) }; };
   const dur = await Y.hesabDurum({ state, access: "t", f, now, log: s => logs.push(s), env: {} });
-  assert.equal(dur.v, "AbCdEfGhIjK");
-  assert.match(asked[0], /videos\?part=status%2CcontentDetails&id=AbCdEfGhIjK$/, "yalnız hesab videoları, 10 dəqiqədən köhnə");
-  assert.ok(logs.some(s => /::error::youtube: hesab videoları DAYANDIRILDI/.test(s)));
+  assert.equal(dur.hesab.v, "AbCdEfGhIjK");
+  assert.match(asked[0], /videos\?part=status%2CcontentDetails&id=AbCdEfGhIjK$/, "yalnız başqasının görüntüsü olan videolar, 10 dəqiqədən köhnə (mənbəsiz xəbər yoxlanmır)");
+  assert.ok(logs.some(s => /::error::youtube: «hesab» DAYANDIRILDI/.test(s)));
   const m = { kind: "hesab", id: "h1", title: "T" };
-  assert.match(Y.hesabReason(m, {}, state.hesabDur), /dayandırılıb.*HESAB_YOUTUBE_ACIQ=/);
-  assert.equal(Y.hesabReason({ kind: "xeber" }, {}, state.hesabDur), "", "öz videolarımız dayanmır");
+  assert.match(Y.hesabReason(m, {}, state.dur), /dayandırılıb.*YOUTUBE_ACIQ=/);
+  assert.equal(Y.hesabReason({ kind: "xeber", source: "APA" }, {}, state.dur), "", "başqa növ dayanmır");
   assert.match(Y.hesabReason(m, { HESAB_YOUTUBE: "0" }, null), /HESAB_YOUTUBE=0/);
-  // Yenidən: bir də sorğu yoxdur; açılış yalnız dayanmanın öz nömrəsi ilə.
-  assert.equal(await Y.hesabDurum({ state, access: "t", f: async () => { throw new Error("sorğu olmamalıdır"); }, now, env: {} }), state.hesabDur);
+  // Yenidən: dayanmış növün videosu bir də sorğulanmır; açılış yalnız dayanmanın öz nömrəsi ilə (köhnə ad HESAB_YOUTUBE_ACIQ da).
+  assert.equal(await Y.hesabDurum({ state, access: "t", f: async () => { throw new Error("sorğu olmamalıdır"); }, now, env: {} }), state.dur);
   assert.ok(Y.hesabAc(state, { HESAB_YOUTUBE_ACIQ: "1" }, now), "yanlış nömrə açmır");
   assert.equal(Y.hesabAc(state, { HESAB_YOUTUBE_ACIQ: String(sec) }, now), null);
+  // Köhnə yazı (state.hesabDur) oxunub state.dur-a köçür.
+  const old = { hesabDur: { t: 5, v: "OlDoLdOlDoL", sebeb: "x" } };
+  assert.equal(Y.hesabAc(old, {}, now).hesab.v, "OlDoLdOlDoL");
+  assert.equal(old.hesabDur, undefined);
   assert.ok(state.hesabYoxlandi.AbCdEfGhIjK, "həmin video bir də dayandırmır");
   assert.equal(Y.kindOf({ kind: "hesab" }), "hesab");
 });

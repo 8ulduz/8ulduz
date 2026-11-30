@@ -141,6 +141,10 @@ jobs:
           # Hesab videosu (video-hesab.cjs): söndürmə HESAB_YOUTUBE=0; YouTube siqnal verəndə özü dayanır, açmaq — HESAB_YOUTUBE_ACIQ=<dayanmanın nömrəsi>.
           HESAB_YOUTUBE: ${{ vars.HESAB_YOUTUBE }}
           HESAB_YOUTUBE_ACIQ: ${{ vars.HESAB_YOUTUBE_ACIQ }}
+          # 2026-11-30: siqnal gələndə həmin növ (hesab, x, dunya) və ya mənbə (kanal:<sayt>, menbe:<mənbə>) dayanır; açmaq — YOUTUBE_ACIQ=<nömrə>.
+          YOUTUBE_ACIQ: ${{ vars.YOUTUBE_ACIQ }}
+          # Kanalın öz 24 saatlıq yükləmə həddi (standart 10, uploadLimitExceeded-dən öyrənilir); növbə pillələri youtube.cjs novbeReason.
+          YOUTUBE_KANAL_HEDD: ${{ vars.YOUTUBE_KANAL_HEDD }}
           YOUTUBE_SERH: ${{ vars.YOUTUBE_SERH }}
         run: node .github/scripts/youtube.cjs post youtube-in
       - name: Saxla

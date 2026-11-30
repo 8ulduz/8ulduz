@@ -803,6 +803,9 @@ function storyFields(a) {
     ...(a.kind === "x" ? { kind: "x", url: a.url || "https://8ulduz.az/#/videolent" } : {}),
     // Kanal videosu (video-kanal.cjs): sourceUrl Telegram/Instagram postudur — YouTube və TikTok yükləyicisi onu mənbə qaydası ilə ötürür.
     ...(a.kind === "kanal" ? { kind: "kanal", url: a.url || "https://8ulduz.az/", sayt: a.sayt || "" } : {}),
+    // Qaynar hadisə (sosial-video.cjs qaynarlar): YouTube növbəsində birinci pillə, TikTok düsturunda istisna (2026-11-30: əvvəl
+    // video.json-a düşmürdü, yükləyicilər onu görmürdü).
+    ...(a.qaynar ? { qaynar: 1 } : {}),
     ...(Array.isArray(a.hashtags) && a.hashtags.length ? { hashtags: a.hashtags.slice(0, 3) } : {}) };   // YouTube/TikTok yükləyicisi oxuyur
 }
 
