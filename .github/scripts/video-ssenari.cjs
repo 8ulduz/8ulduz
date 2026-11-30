@@ -245,7 +245,7 @@ Yalnız bu sözləri düzəlt:
 - oxunuşu bilinməyən qısaltma: qısaltmanın özünü yazma, açılışını Azərbaycan dilində tam yaz («CGT» → «Ümumi Əmək Konfederasiyası»); açılışını bilmirsənsə ümumi adla əvəz et («həmkarlar ittifaqı»). Böyük hərflə yazılmış adi sözü kiçik hərflə yaz.
 - oxunuşu bilinməyən yazılış, xarici yazılışlı ad: Azərbaycan hərfləri ilə, deyildiyi kimi yaz («Beach Boys» → «Biç Boyz», «Juniors» → «Xuniors»).
 - yazı səhvi ola bilər, lüğətdə yoxdur: səhvdirsə düzəlt; düzgün söz və ya düzgün addırsa toxunma.
-Qalan hər şey olduğu kimi qalsın: faktlar, rəqəmlər, adlar, cümlələrin sayı və sırası. Yeni fakt, rəqəm və ya söz əlavə etmə.{yad}
+Qalan hər şey olduğu kimi qalsın: faktlar, rəqəmlər, adlar, cümlələrin sayı və sırası. Siyahıda olmayan sözə və ada toxunma: şəxs, klub və yer adının hərflərini dəyişmə («Enzo» «Enzo» qalır). Yeni fakt, rəqəm, ad və ya söz əlavə etmə.{yad}
 Yalnız JSON qaytar: {"title": "<başlıq>", "text": "<mətn>"}
 
 Başlıq: {title}
@@ -278,7 +278,19 @@ async function dilDovresi(title, text, source, yoxla, { env = process.env, fetch
     n++;
     const g = await dilDuzelt(title, text, r, { env, fetch: f, log });
     if (!g) { log("video: dil düzəlişi alınmadı (Gemini cavab vermir və ya JSON deyil)"); break; }
-    const b2 = basliq ? g.title : title, t2 = g.text;
+    let b2 = basliq ? g.title : title, t2 = g.text;
+    // Adların qorunması (dil-yoxla.cjs adQoru; 2026-11-30, iş 46350760548: «Enzo» → «Enso»): düzəliş istənməyən sözün sübutsuz əvəzi
+    // geri qaytarılır; əvvəlki mətndə və mənbədə olmayan yeni ad yaranıbsa düzəliş rədd olunur. Alət işləməsə düzəliş qəbul olunmur.
+    let q;
+    try { q = DY.adQoru({ title, text }, { title: b2, text: t2 }, { subheli: r.subheli, menbe: `${source || ""}\n${title || ""}`, dil: dil().kod }); }
+    catch (e) { log(`video: dil düzəlişi ${n} — rədd edildi: adların yoxlanması alınmadı (${String(e?.message || e).slice(0, 100)})`); break; }
+    if (q.qaytarildi.length) log(`video: dil düzəlişi ${n} — ad qorundu: ${q.qaytarildi.slice(0, 6).map(([y, x]) => `«${y}» → «${x}»`).join("; ")}`);
+    if (q.yeni.length) {
+      log(`video: dil düzəlişi ${n} — rədd edildi: əvvəlki mətndə və mənbədə olmayan yeni ad (${q.yeni.slice(0, 6).map(x => `«${x}»`).join(", ")})`);
+      if (r.kecir) break;
+      continue;
+    }
+    b2 = q.title; t2 = q.text;
     if (b2 === title && t2 === text) { log(`video: dil düzəlişi ${n} — mətn dəyişmədi`); break; }
     const why2 = yoxla(b2, t2), r2 = dilQapi(b2, t2, source, env);
     if (!why2) {
