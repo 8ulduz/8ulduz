@@ -202,7 +202,6 @@ function muellifOf(text, own = []) {
   return a && !/https?:/i.test(a[1]) ? clean(a[1]).replace(/[.,;:]+$/, "") : "";
 }
 // «Oxu.az (Telegram)», «Baku.ws (Instagram), @foto_by_gunew»: videoda və post mətnində «Görüntü: …».
-const TIXAC_DEQ = 30;   // tıxac paylaşımı yalnız real vaxtda (sosial-video.cjs TIXAC_VIDEO_DEQ ilə eyni)
 const kredit = (ad, platforma, muellif = "") => `${clean(ad)} (${AD[platforma] || platforma})${muellif ? `, ${muellif}` : ""}`;
 const basliq0 = metn => S.cut(String(metn || "").split("\n")[0], 160);
 
@@ -253,11 +252,10 @@ function suz(c, { now, o, state, policy, D = dil(), el = false }) {
   if (!D.re.herf.test(c.metn)) return { yox: "mətn videonun dilində deyil" };
   const title = basliq0(c.metn), kenar = D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null;
   if (VS.protokol({ title })) return { yox: "protokol (görüş, qəbul, təbrik)" };
-  // Xidmət xəbəri (sahib, 2026-11-30): məzənnədən video yoxdur; hava proqnozundan ayrıca video yoxdur (gündə bir hava videosu); tıxac
-  // yalnız real vaxtda (paylaşımdan TIXAC_DEQ dəqiqə keçməyibsə).
+  // Xidmət xəbəri (sahib, 2026-11-30): məzənnədən video yoxdur; hava proqnozundan ayrıca video yoxdur (gündə bir hava videosu). Tıxac
+  // paylaşımı (kanalın öz videosu — real kadr) adi qayda ilə gedir: yol hadisəsinin videosu hadisə videosudur.
   if (D.re.xidmetValyuta?.test(title)) return { yox: "məzənnə xəbəri (video hazırlanmır)" };
   if (D.re.xidmetHava?.test(title)) return { yox: "hava proqnozu (gündə bir hava videosu gedir)" };
-  if (D.re.xidmetTixac?.test(title) && now - c.at > TIXAC_DEQ * 60000) return { yox: `tıxac xəbəri köhnəlib (${Math.round((now - c.at) / 60000)} dəq) — yalnız real vaxtda` };
   if (kenar?.test(c.metn)) return { yox: "qan və ya meyit sözü" };
   if (M.yayim({ title: c.metn }, D)) return { yox: "film, serial, klip kadrı ola bilər" };
   if (cixarilir(c.metn, D)) return { yox: "heyvan, təbiət, kosmos (insan hadisəsi yoxdur)" };
