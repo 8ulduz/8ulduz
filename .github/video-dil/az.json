@@ -51,7 +51,7 @@
         { "ad": "ekstremal", "emsal": 1.5, "x": 1.7, "soz": "(?<![\\p{L}\\p{N}])(?:xilas|canını qurtar|ölümdən qurtar|son anda|ölümdən dönən|möcüzə|təhlükəli an|dəhşət|həyəcanlı an|qorxunc|şok(?:edici| olub| oldu)?(?![\\p{L}])|rekord|Ginnes|Guinness|ekstremal|uçurum|təbii fəlakət|vulkan|tsunami|qasırğa|tornado|zəlzələ|daşqın|hücum etdi|hücum edib|hücumuna məruz|hücum çəkdi|sahibsiz it)" }
       ]
     },
-    "yayim": "(?<![\\p{L}\\p{N}])(klip|klipi|treyler|treyleri|trailer|fraqment|serial|serialın|трейлер|клип|film|filmi|filmin|filmində|filmindən|filmdə|filmdən|filmlər\\p{L}*|kinofilm\\p{L}*|kinostudiya\\p{L}*|фильм\\p{L}*|сериал\\p{L}*)(?![\\p{L}\\p{N}])",
+    "yayim": "(?<![\\p{L}\\p{N}])(klip|klipi|klipin\\p{L}*|treyler\\p{L}*|trailer|fraqment\\p{L}*|serial\\p{L}*|teleserial\\p{L}*|teletamaşa\\p{L}*|трейлер|клип\\p{L}*|film|filmi|filmin|filmini|filmində|filmindən|filmdə|filmdən|filmlər\\p{L}*|kinofilm\\p{L}*|kinostudiya\\p{L}*|azərbaycanfilm\\p{L}*|фильм\\p{L}*|сериал\\p{L}*|кино\\p{L}*)(?![\\p{L}\\p{N}])",
     "xidmet": "tıxac|(?<!\\p{L})sıxlıq|(?<!\\p{L})(?:məzənnə|valyuta)|(?<!\\p{L})hava(?:nın)? (?:proqnoz|necə|şərait|əsasən|yağmursuz|temperatur)|faktiki hava|sabahın havası|(?<!\\p{L})(?:külək|yağış|yağmur|leysan|qar yağ|şaxta|duman|(?<!\\d)\\d{1,2}(?:-\\d{1,2})? dərəcə|isti hava(?!lar)|soyuq hava(?!lar))[^.!?]*(?:(?<!(?<!\\p{L})yan)acaq|əcək|gözlənilir|xəbərdarlıq|proqnoz)|(?:xəbərdarlıq|proqnoz)[^.!?]*(?<!\\p{L})(?:külək|yağış|yağmur|leysan|qar(?!\\p{L})|şaxta|duman)",
     "xidmet_tixac": "tıxac|(?<!\\p{L})sıxlıq",
     "xidmet_valyuta": "(?<!\\p{L})məzənnə|(?<!\\p{L})valyuta(?:ların|nın)?\\s+(?:kurs|məzənnə)|(?<!\\p{L})(?:dollar|avro|rubl|lirə|manat)\\p{L}*\\s+(?:rəsmi\\s+)?kurs",

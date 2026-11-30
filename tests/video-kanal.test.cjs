@@ -569,7 +569,7 @@ test("kanal: the frame check stops a video with another outlet's big title block
   assert.match((await K.kadrYoxla({ ...x, text: "Qısa mətn." }, { dir: tmp(), env: ENV, fetch: cavab({}), deps })).dayan, /şərh azdır/);
   assert.match(K.kadrPromptOf(x, 2), /Baku\.ws saytının Instagram paylaşımından/);
   assert.match(K.KADR_PROMPT, /Küncdəki kiçik loqo/);
-  for (const w of ['"cilpaq": true', '"usaq": true', "əmin deyilsənsə false yaz", '{"yazi": false, "qan": false, "cilpaq": false, "usaq": false, "sebeb": ""}']) assert.ok(K.KADR_PROMPT.includes(w), w);
+  for (const w of ['"cilpaq": true', '"usaq": true', "əmin deyilsənsə false yaz", '{"yazi": false, "qan": false, "cilpaq": false, "usaq": false, "yayim": false, "sebeb": ""}', '"yayim": true']) assert.ok(K.KADR_PROMPT.includes(w), w);
   // Ayrıca addım və əmr yoxdur: yoxlama seçimin içindədir (iş 45960946624).
   assert.doesNotMatch(read(".github/scripts/sosial-video.cjs"), /cmd === "kanal-kadr"|cmd === "x-kadr"/);
 });
@@ -649,4 +649,29 @@ test("kanal: in the warm job a channel is read at most every 60 s and an Instagr
   const s2 = SV.readState("/yoxdur", NOW), seen2 = { asked: [], prompts: [] }; s2.km = { "tg:modern_azz": NOW / 1000 - 30 };
   await K.hazirla({ now: NOW, state: s2, env: { ...ENV, INSTAGRAM_VIDEO: "0", VIDEO_TEZE: "0" }, fetch: net({ seen: seen2 }), policy, dir: tmp(), log: () => {}, file, deps: { indir: indir([]), kadrlar } });
   assert.ok(seen2.asked.includes("https://t.me/s/modern_azz"), "VIDEO_TEZE=0: gözləmə yoxdur");
+});
+
+// Sahib: film/klip kadrı götürülmür. 2026-11-30 22:24 «Bəlalı sevgi filmi» (Kulis.az Telegram, iş 46482747508; kadr-3 köhnə film kadrı)
+// Facebook və Instagram-a getdi. Kadr yoxlaması (mövcud sorğu, əlavə Gemini sorğusu yoxdur) «yayim» sahəsi ilə film/serial/teletamaşa/
+// klip/treyler kadrını tutur — mətndə söz olmasa da.
+test("kanal: the frame check refuses film, serial, teleplay, music-video and trailer footage (yayim) in the same request — the reel is skipped for good", async () => {
+  const VQ = require("../.github/scripts/video-qayda.cjs");
+  assert.match(VQ.KADR_SETIRLER, /"yayim": true — kadr bədii filmin, serialın, teletamaşanın, musiqi klipinin, treylerin/);
+  assert.match(VQ.KADR_SETIRLER, /idman yarışının yayımı, canlı tədbir sayılmır/, "liqaların oyun kadrı (sahib, 2026-11-26) film sayılmır");
+  assert.match(VQ.kadrHokmu({ yayim: true }), /film, serial, teletamaşa, musiqi klipi və ya treyler/);
+  assert.equal(VQ.kadrHokmu({ yayim: false, qan: false }), "");
+  const file = cfgFile({ instagram: [{ ad: "Baku.ws", hesab: "baku.ws_official", fayl: true, yoxlama: "sınaq" }] });
+  const ig = { "baku.ws_official": { business_discovery: { username: "baku.ws_official", followers_count: 900000, media: { data: [reel("1801"), reel("1806", { view_count: 1000 })] } } } };
+  const env = { ...ENV, TELEGRAM_VIDEO: "0", FB_PAGE_TOKEN: "EAAsinaqTOKEN1234567890", IG_USER_ID: "17841400000000000" };
+  let n = 0;
+  const yaz = p => (/kadrı var/.test(p) ? (++n === 1 ? { yazi: false, qan: false, yayim: true, sebeb: "Köhnə bədii filmin səhnəsi" } : { yazi: false, qan: false, yayim: false }) : QUTAB);
+  const state = SV.readState("/yoxdur", NOW), logs = [];
+  const x = await K.hazirla({ now: NOW, state, env, fetch: net({ ig, yaz }), policy, dir: tmp(), log: s => logs.push(s), file, deps: { indir: indir([]), kadrlar } });
+  assert.equal(x.sourceUrl, "https://www.instagram.com/reel/R1806/", "növbəti namizəd");
+  assert.ok(state.skip[K.igNamized(reel("1801"), { hesab: "baku.ws_official" }).id], "film kadrı bir də sınanmır");
+  assert.ok(logs.some(s => /ötürülür \(kadr: kadr film, serial, teletamaşa, musiqi klipi və ya treyler parçasıdır \(film\/klip kadrı götürülmür\) \(Köhnə bədii filmin səhnəsi\)\)/.test(s)), logs.join(" | "));
+  // Söz siyahısı (profil lent.yayim): Azərbaycanfilm, teletamaşa, serialın halları, кино.
+  const D = require("../.github/scripts/video-dil.cjs").dil();
+  for (const t of ["Azərbaycanfilm yeni layihə təqdim edib", "Teletamaşanın çəkilişləri başa çatıb", "Serialda rol alan aktyor danışıb", "Новое кино вышло", "Filmini təqdim etdi"])
+    assert.equal(M.yayim({ title: t }, D), true, t);
 });
