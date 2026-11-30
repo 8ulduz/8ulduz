@@ -354,7 +354,10 @@ test("xidmət: no video from exchange-rate or forecast stories; a traffic-jam st
     "Bakıda bu yollarda sıxlıq var - SİYAHI": "tixac", "Axşam pik saatı: Bakıda 6 küçədə tıxac olub, ən uzunu Moskva prospekti": "tixac",
     // Hadisə və iqtisadi xəbər xidmət deyil: adi qayda ilə (real kadrla) gedir.
     "Türkiyədə güclü külək evləri dağıdıb": "", "Mərkəzi Bankın valyuta ehtiyatları 12 milyard dollara çatıb": "", "Tramp ailəsinin kriptovalyuta layihəsi kəskin dəyər itirdi": "", "Dollar bahalaşdı": "",
-    "Gəncədə iki avtomobil toqquşub": "", "Ələtdə hava limanının tikintisi gələn il yekunlaşacaq": "" };
+    "Gəncədə iki avtomobil toqquşub": "", "Ələtdə hava limanının tikintisi gələn il yekunlaşacaq": "",
+    // Canlı yalançı tutmalar (30.11): «1000 dərəcə» temperatur proqnozu deyil (iş 46457304058); «yanacaq» gələcək zaman şəkilçisi deyil.
+    "Çindən qeyri-adi ixtira: Robotlar 1000 dərəcə istiyə dözəcək - Video": "", "Soyuq havalarda bu səhv yanacaq sərfiyyatını artırır": "",
+    "Sabah 5-10 dərəcə şaxta olacaq": "hava", "Yağış dayanacaq, hava isinəcək": "hava", "Soyuq hava şəraiti davam edəcək": "hava" };
   for (const [t, nov] of Object.entries(NOV)) assert.equal(SV.xidmetNov({ title: t }), nov, t);
   const yasli = (title, deq) => ({ title, publishedAt: new Date(now - deq * 60e3).toISOString() });
   assert.match(SV.xidmetReddi(yasli("Dolların rəsmi kursu açıqlandı", 1), now, {}), /məzənnə xəbəri — video hazırlanmır/);
