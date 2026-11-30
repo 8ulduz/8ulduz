@@ -61,6 +61,16 @@ jobs:
           path: .social
           key: social-state-${{ github.run_id }}
           restore-keys: social-state-
+      # «Son dəqiqə» kartı (son-deqiqe.yml) ilə paylaşılmış hadisə link postu kimi ikinci dəfə getməsin: kartın xəbərləri (24 saat)
+      # Facebook, Telegram, Instagram siyahısına «paylaşılıb» yazılır. Düşsə də paylaşma davam edir.
+      - name: Son dəqiqə kartları (təkrar olmasın)
+        continue-on-error: true
+        run: |
+          if git fetch -q --depth=1 origin son-deqiqe && git show FETCH_HEAD:son-deqiqe.json > "$RUNNER_TEMP/sd.json"; then
+            node .github/scripts/son-deqiqe.cjs social-isaret .social/posted.json "$RUNNER_TEMP/sd.json"
+          else
+            echo "son-deqiqe budağı yoxdur"
+          fi
       # Qaynar hadisə (sosial-video.cjs qaynarlar): Telegram onu fasiləsiz, gecə də (səssiz) göndərir, gündəlik 10-a saymır.
       # Düşsə də paylaşma davam edir (siyahı boş qalır).
       - name: Qaynar hadisə (siyahı)

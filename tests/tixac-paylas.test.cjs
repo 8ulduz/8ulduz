@@ -158,12 +158,18 @@ test("tixac-paylaş: a failing network or card never throws, and the road still 
   assert.match(logs3.join("\n"), /telegram — açar yoxdur|facebook — açar yoxdur/);
 });
 
-test("tixac-paylaş: Instagram keeps room for Reels in the shared 24-hour API limit", async () => {
+test("tixac-paylaş: Instagram cards (traffic + breaking news) share 36 a day so videos keep at least 64 of the 100-post API limit", async () => {
   const m = row("Moskva prospekti", "sixtixac", "4,5"), d = olcu([m], [pis(m)]), net = fakeNet(), logs = [];
-  const f = async (u, i) => (String(u).includes("content_publishing_limit") ? { ok: true, json: async () => ({ data: [{ quota_usage: 85, config: { quota_total: 100 } }] }) } : net.f(u, i));
-  await P.gonder({ d, state: {}, env: ENV, f, log: s => logs.push(s), renderFn: async p => p.map(() => Buffer.from("j")) });
-  assert.match(logs.join("\n"), /instagram hekayə — Instagram həddi 85\/100 \(Reels üçün ehtiyat 20\)/);
+  const sdState = { gecikme: Array.from({ length: 30 }, () => ({ t: AT - 3600e3, net: "instagram hekayə", s: 30 })) };
+  const state = { gecikme: Array.from({ length: 6 }, () => ({ t: AT - 7200e3, net: "instagram hekayə", s: 20 })) };
+  await P.gonder({ d, state, sdState, env: ENV, f: net.f, log: s => logs.push(s), renderFn: async p => p.map(() => Buffer.from("j")), nowFn: () => AT + 30000 });
+  assert.match(logs.join("\n"), /instagram hekayə — kartlar 24 saatda 36\/36 \(videolara yer\)/);
   assert.ok(!net.calls.some(c => String(c.init?.body || "").includes("STORIES")));
+  const full = fakeNet(), logs2 = [];
+  const f = async (u, i) => (String(u).includes("content_publishing_limit") ? { ok: true, json: async () => ({ data: [{ quota_usage: 100, config: { quota_total: 100 } }] }) } : full.f(u, i));
+  await P.gonder({ d, state: {}, env: ENV, f, log: s => logs2.push(s), renderFn: async p => p.map(() => Buffer.from("j")) });
+  assert.match(logs2.join("\n"), /instagram hekayə — Instagram həddi 100\/100/);
+  assert.equal(P.igKartSay([{ gecikme: [{ t: AT, net: "instagram lent" }, { t: AT, net: "facebook" }, { t: AT - 90000e3, net: "instagram hekayə" }] }], AT), 1);
 });
 
 test("tixac-paylaş: old state is pruned and the delay summary is median and worst per network", () => {
