@@ -247,3 +247,92 @@ Mövzuya ən yaxın olanlar: sahibin seçdiyi hesabların istiqamətləri (avto 
 | sherlock.znaet | fayl açıqdır; yandırılmış rus altyazısı var (nümunədə 4/4) — təmizləmədən keçib-keçmədiyi canlıda görünəcək |
 | extremestars_pro | Instagram-da fayl bağlıdır (0/207) — Telegram kanalı `extremestars` işlədilir |
 | the_gelik | Business Discovery açmır (#110: biznes/müəllif hesabı deyil) |
+
+## Maraq ölçüsü (2026-11-30, iş 46430686678)
+
+Sahib, 2026-11-30: «Rus saytlarından seçilən videolar əsasən mənasız idi. Azərbaycan auditoriyasına maraqlı olan və mənim şəkillərini bundan əvvəl göndərdiyim videoları daha sonra isə bənzər maraqlı videoları hazırlayın.» Koordinator: oxşar hesabları maraq qapısı ilə ölç, keçməyənləri sil.
+
+**Yol.** Sahibin özünün göndərdiyi 7 hesab (`sahib: true`) ölçülmür — onlar qalır. Qalan 69 oxşar hesabın hər birindən son paylaşımların ən çox baxılan 3 videosu götürüldü (faylı açıq, 8–180 s, danışığı və ya ≥ 60 simvol izahı olan — canlı xətdə namizəd ola bilən). Hər videonun danışığı yazıya çevrildi (faster-whisper) və Gemini-yə canlı qapının **eyni qaydası** (`video-hesab.cjs` `MARAQ_QAYDA`) ilə bal verdirildi; kvota üçün bir sorğuda 3 hesab — cəmi 23 sorğu. Heç nə paylaşılmayıb, fayllar silinib.
+
+**Nəticə.** 198 video ölçüldü, 37-i (19%) ≥ 4 aldı. Hesab üzrə: bütün videoları keçən 6, qismən keçən 15, heç biri keçməyən 48. Heç bir videosu keçməyən hesab siyahıdan çıxarıldı (`aktiv: false`, səbəbi ilə); qalan 21 oxşar hesabda canlı qapı hər videonu ayrıca yoxlayır.
+
+**Sərhəd (dürüst).** Bal mətnə görədir (danışığın yazısı və izah) — kadr göstərilmir, canlı qapıda da belədir. Hesabdan 3 video kiçik nümunədir: çıxarılan hesabın başqa videosu keçə bilərdi. Ona görə hesablar silinmir, söndürülür; sahib istədiyini `aktiv` sahəsini silməklə geri aça bilər.
+
+### Qalan oxşar hesablar (21)
+
+| Hesab | Platforma | Dil | Ballar | Nümunə səbəb |
+|---|---|---|---|---|
+| tymannastya | Instagram | ru | 4, 2, 2 | Çində alınmış qeyri-adi avtodomun (kempinq maşınının) interyeri vizual olaraq maraqlıdır. |
+| fairbird_sdrperformance | Instagram | ru | 5, 2, 2 | Qarajda özbaşına hərəkət edən qeyri-adi real avtomobil kadrıdır. |
+| anton_adisson | Instagram | ru | 4, 4, 5 | Müasir yolsuzluq avtomobilinin zəngin salonu və maraqlı dizayn detalları vizual olaraq diqqət çəkir. |
+| rozetked_tg | Telegram | ru | 4, 4, 4 | Populyar 'Şrek 5' animasiyasının yeni tizeri vizual olaraq hər kəsə maraqlıdır. |
+| eric_davidich_d3 | Telegram | ru | 4, 5 | Texnologiya və avtopilot mövzusu vizual olaraq maraqlıdır və qlobal tamaşaçı üçün aydındır. |
+| vk_dalnoboy | Telegram | ru | 5, 2, 2 | Qeyri-adi real kadr və nəqliyyatla bağlı olduğuna görə hər kəsə maraqlıdır. |
+| kaketo_delat | Telegram | ru | 2, 2, 4 | Məişət mövzusu olduğu və yerli tamaşaçıya o qədər də maraqlı gəlmədiyi üçün bal 2-dən yuxarı ola bilməz. |
+| proekt_stroyka | Telegram | ru | 4, 2 | Altıbucaqlı plitələrin döşənməsi prosesi tikinti və təmir sahəsinə aid olduğu üçün vizual olaraq maraqlıdır. |
+| mechanictg | Telegram | ru | 4, 4, 2 | Avtomobil və texnika mövzusunda real kaddardır, mətnsiz də anlaşılandır. |
+| chemistry_easy | Instagram | ru | 5, 2, 4 | Ağ fosforun havada öz-özünə yanması kimi qeyri-adi və vizual maraqlı eksperimentdir. |
+| toples_show | Instagram | ru | 3, 4, 4 | Suyun həddindən artıq istehlakının təhlükəsi barədə maraqlı fakt və tarixi hekayədir. |
+| tomofilya | Instagram | tr | 2, 5, 2 | Restomod Mercedes avtomobilinin təqdimat reklamı xarakterli videodur. |
+| autopedya | Instagram | tr | 5, 5, 4 | Yol təhlükəsizliyi və avtomobil bariyerləri barədə hər kəsə maraqlı real kadrlardır. |
+| hakki_alkan | Instagram | tr | 2, 2, 4 | Televizyon təqdimatı və reklam xarakterli məhsul icmalıdır. |
+| shiftdeletenet | Instagram | tr | 2, 5, 3 | Yerli mağaza (BİM) kampaniyası və qadcet reklamıdır. |
+| markrober | Instagram | en | 5, 4, 2 | Su attraksionunda islanma eksperimenti hər kəsə maraqlı və əyani kadr verir. |
+| simonegiertz | Instagram | en | 4, 1, 2 | Qeyri-adi mexaniki qurğunun işləmə prinsipi vizual olaraq maraqlı və aydındır. |
+| setupspawn | Instagram | en | 4, 5, 2 | Televizoru 90-cı illərin retro tərzinə çevirən maraqlı tətbiqdir. |
+| aaronwitt | Instagram | en | 2, 4, 2 | Tikinti texnikası və xidməti haqqında mütəxəssis danışığıdır, ümumi tamaşaçı üçün maraqsızdır. |
+| placitech_ | Instagram | en | 5, 5, 5 | 3D çap üçün qızdırılan dözümlü vintlərin quraşdırılması prosesi əyani və hər kəsə maraqlıdır. |
+| carl_bugeja | Instagram | en | 4, 4, 4 | Kompakt robot modullarının yığılması prosesi aydın və maraqlı şəkildə nümayiş etdirilir. |
+
+### Çıxarılan hesablar (48)
+
+| Hesab | Platforma | Dil | Ballar | Nümunə səbəb |
+|---|---|---|---|---|
+| dimagordey | Instagram | ru | 2, 2, 2 | Müsabiqə və mənzil hədiyyəsi ilə bağlı yerli rusiyalı blogerin şəxsi layihəsidir. |
+| eric_davidich | Instagram | ru | 2, 2, 2 | Avtomobil tüninqi və brend məhsullarının reklam xarakterli təqdimatıdır. |
+| wylsacom | Instagram | ru | 2, 2, 2 | Məhsulun reklamı və tənqidi xarakterli şəxsi vlodur. |
+| asafevstas | Instagram | ru | 2, 2, 1 | Şəxsi avtomobilin batareyası ilə bağlı daxili vəziyyət vlodudur. |
+| mospodbor.auto | Instagram | ru | 2, 2, 2 | Avtomobil icmalı və idxal rüsumları kimi yerli mövzuya həsr olunub. |
+| evgen__avto | Instagram | ru | 2, 1, 2 | Spesifik işlənmiş avtomobilin satışı və qiymət reklamıdır. |
+| lisarulit | Instagram | ru | 2, 1, 2 | Yerli Lada markası və daxili modifikasiya müzakirəsidir. |
+| vasyarnd | Instagram | ru | 2, 2, 2 | Avtomobil təmiri mövzusu olsa da, uzun danışıq və şəxsi proses olduğu üçün bal 2-dən yuxarı ola bilməz. |
+| racekz | Instagram | ru | 2, 2, 2 | Qısa kadrdır, lakin əsasən danışan şəxs və ya qeyri-müəyyən situasiya olduğundan məhdudlaşdırılıb. |
+| vk_logistik | Instagram | ru | 2, 2, 2 | Şəxsi həyat və ailə münasibətlərinə aid bloq yazısı olduğu üçün bal 2-dir. |
+| garage__54 | Instagram | ru | 2, 1, 2 | Avtomobil mövzusunda olsa da, əsasən danışan şəxsdir və məzmun şəxsi vlogger formatındadır. |
+| abram_tv_nsk | Instagram | ru | 2, 1, 1 | Yol qəzası görüntüsüdür, lakin daha çox müəllifin şəxsi şərhi və yerli daxili vəziyyətə bənzəyir. |
+| ratbek_usa | Instagram | ru | 1, 1, 1 | Xarici dildə ev və ya daşınmaz əmlak təqdimatıdır, yerli tamaşaçıya aidiyyəti yoxdur. |
+| goshaturbotech | Instagram | ru | 2, 2, 1 | Kadrda sadəcə danışan şəxslərdir, avtomobil vizual olaraq göstərilmir və dil bilmədən anlaşılmır. |
+| alyasushynskaya | Instagram | ru | 1, 2, 2 | Xaricdə itkin düşmüş sürücü ilə bağlı regional axtarış elanıdır, yerli auditoriyaya heç bir aidiyyəti yoxdur. |
+| merdgio | Instagram | ru | 2, 2, 2 | Çin yük maşınlarının detalları və zavod qüsurları haqqında daxili müzakirədir. |
+| garage54official | Telegram | ru | 2 | Avtomobil uduşu və reklam xarakterli kampaniya təqdimatıdır. |
+| garage_electro | Telegram | ru | 1, 1 | Video avtoservisin reklamı olduğu üçün xarici tamaşaçıya maraqlı deyil. |
+| sergei_petrusha | Telegram | ru | 2 | Tikinti və təmir mövzusu olsa da, konkret yerli təcrübə və mətnə bağlı olduğu üçün balı 2-dən yuxarı ola bilməz. |
+| forumhouseru | Telegram | ru | 1, 2 | Şəxsi vlogging və yumor xarakterli məzmun olduğu üçün yerli izləyiciyə maraqlı deyil. |
+| chestniyblog | Telegram | ru | 2, 3 | Texnologiya və smartfonlardan bəhs etsə də, qiymətlər yerli bazara aid olmadığından maksimum iki bal ala bilər. |
+| carscarssss | Telegram | ru | 2, 2, 2 | Kadrda əsasən danışan adamdır və xarici dildə uzun izahat olduğu üçün bal 2-dən yuxarı ola bilməz. |
+| nashastroika161 | Telegram | ru | 2, 1, 2 | Məişət mövzusunda qısa dialoqdur, xarici tamaşaçı üçün maraqlı deyil. |
+| stroysam27 | Telegram | ru | 1, 1, 1 | Müəllifin şifahi müraciəti və danışığıdır, xarici tamaşaçıya heç bir aidiyyəti yoxdur. |
+| mama.clubnika | Instagram | ru | 1, 1, 1 | Uşağın saçını bəyənməməsi mövzusu xarici izləyici üçün maraqsızdır və kadrdan tam anlaşılmır. |
+| apasnayaryka | Instagram | ru | 2, 2, 2 | Ana və oğul münasibətlərinə aid məişət yumorudur, lakin rus dilini bilmədən mənasını başa düşmək çətindir. |
+| romancev768 | Instagram | ru | 2, 2, 2 | GTA VI oyununun qiymətləri və Rusiya bazarına aid xərclərdən bəhs edildiyi üçün daxili mövzudur. |
+| domometria | Instagram | ru | 2, 2, 2 | Məhsulun təqdimatı və interyer dizaynı üzrə şəxsi vlogging formatıdır. |
+| electmont | Instagram | ru | 2, 2, 1 | Tikinti və elektrik montajı sahəsində daxili peşəkar müzakirədir. |
+| masterskie_abramova | Instagram | ru | 2, 2, 2 | Emalatxanada əl işinin hazırlanması prosesidir, lakin brend reklamı və usta vloqu olduğu üçün bal azdır. |
+| forumhouse | Instagram | ru | 2, ?, 2 | Bağ evinin qızdırılması və rus dilində səyahət/məişət mövzusu olduğu üçün xarici tamaşaçıya uyğun deyil. |
+| efsanegarageturkiye | Instagram | tr | 2, 2, 2 | Başqa ölkənin daxili yol və polis hadisəsidir. |
+| sekizsilindircom | Instagram | tr | 2, 2, 2 | Yeni avtomobil modelinin rəsmi təqdimat və reklam videosudur. |
+| orkunolgarmoto | Instagram | tr | 2, 2, 2 | Motosiklet sürüşü və şəxsi təcrübədir, yerli tamaşaçı üçün maraqlı deyil. |
+| hizlidizeller | Instagram | tr | 1, 1, 1 | Müəllifin şəxsi səhifəsinin trend videosudur, məzmun yoxdur. |
+| avcilar_oto_tuning | Instagram | tr | 2, 2, 2 | Avtomobil tuning işi və xidmət təqdimatıdır. |
+| caddearena54 | Instagram | tr | 1, 2, 2 | Kadrlarda izlənməyə dəyər heç nə yoxdur, sadə başlıqdır. |
+| ceyrek.muhendis | Instagram | tr | 1, 2, 1 | Müəllifin dildən asılı zarafatı və danışan adamdır. |
+| realcolinfurze | Instagram | en | 2, 3, 3 | Müəllifin şəxsi elanı və xəbərdarlığı olduğu üçün yerli auditoriyaya maraqlı deyil. |
+| unboxtherapy | Instagram | en | 2, 2, 2 | Konkret bir məhsulun və brendin reklam xarakterli təqdimatıdır. |
+| beebomco | Instagram | en | 2, 2, 2 | Məhsul qiyməti və təmiri haqqında xüsusi brend məlumatıdır. |
+| mattsoffroadrecovery | Instagram | en | 2, 2, 2 | Alət brendinin sərgidə stendinin və məhsullarının reklamıdır. |
+| stanley_dirtmonkey_genadek | Instagram | en | 2, 2, 2 | Xüsusi tikinti alətinin və məhsulun reklam xarakterli təqdimatıdır. |
+| humblemechanic | Instagram | en | 2, 2, 2 | Avtomobil təmiri və konkret modelin problemlərindən bəhs edən şəxsi bloq videosudur. |
+| enright_automotive | Instagram | en | 2, 2, 1 | Alət və texnologiya təqdimatıdır, yerli auditoriya üçün maraqlı deyil. |
+| msredswrenching | Instagram | en | 2, 1, 2 | Şəxsi kino təəssüratları və danışıq üzərində qurulub. |
+| thedetailgeek1 | Instagram | en | 2, 2, 2 | Avtomobilin boyasının soyulması prosesi yerli izləyici üçün ümumi maraq doğurmur. |
+| trailrecon | Instagram | en | 2, 2, 2 | Video birbaşa Jeep markasının yeni modelinin təqdimat və reklam xarakterli təqdimatıdır. |
