@@ -20,9 +20,11 @@
 //   kalka     hərfi tərcümə: kalka.txt-dəki ifadə («xəstəxanaya qaldırılıb» → «xəstəxanaya çatdırılıb»).
 //   say       say tələb edən ifadə rəqəmsizdir: «il ötür», «gün sonra», «nəfər ölüb»; say mətndən bilinəndə «illər ötür» də
 //             («Say qapısı» bölməsi, say.txt; sahib, 2026-11-30: «Neçə il ötür????»). Gemini-yə düzəlişə getmir: modeldən rəqəm istənilmir.
+//   idman     idman növünə yad termin: basketbolda «qol» («atış», «xal»). Növ hesabın adından və sözlərdən tanınır (idman.txt).
+//   adyaz     xarici adın yazılışı: mənbədə «Gui Santos» — səssiz «u» («Gi»), mətndə «Qiy».
 //   il        tarixin ili düşüb: mənbədə «2021-ci il noyabrın 30-u», mətndə «noyabrın 30-u» — keçmiş hadisə bu günün hadisəsi kimi
 //             oxunur. İl mənbədən yerinə yazılır; Gemini-yə getmir.
-// Sərt siniflər (turk, herf, dil, qisaltma, yazilis, say, il) bir söz də olsa keçmir. Yumşaq siniflərdə (yazi, namelum) ən çox YUMSAQ_MAX
+// Sərt siniflər (turk, herf, dil, qisaltma, yazilis, say, il, idman, adyaz) bir söz də olsa keçmir. Yumşaq siniflərdə (yazi, namelum) ən çox YUMSAQ_MAX
 // söz qala bilər: yeni alınma söz lüğətdə olmaya bilər. «ad», «xarici» və «kalka» saxlamır, amma mətn Gemini-yə bir dəfə qaytarılır.
 // Hamısı həftəlik hesabata düşür (dil-lugat.cjs hesabat) — lüğəti böyütmək üçün.
 // Şübhəli söz varsa mətn Gemini-yə həmin sözlərlə geri qayıdır (video-ssenari.cjs dilDuzelt); yenə keçmirsə video getmir.
@@ -39,8 +41,8 @@ const SES = path.resolve(__dirname, "..", "ses-server");
 const lowerAz = s => String(s).replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase();
 const SAIT = "aıoueəiöü", QALIN = "aıou";
 // OZU: qapının özü düzəldən siniflər (DS.doldur) — Gemini-yə düzəlişə getmir: modeldən rəqəm və il istənilmir.
-const OZU = new Set(["say", "il"]);
-const SERT = new Set(["turk", "herf", "dil", "qisaltma", "yazilis", "say", "il"]), YUMSAQ = new Set(["yazi", "namelum"]);
+const OZU = new Set(["say", "il", "idman", "adyaz"]);
+const SERT = new Set(["turk", "herf", "dil", "qisaltma", "yazilis", "say", "il", "idman", "adyaz"]), YUMSAQ = new Set(["yazi", "namelum"]);
 const YUMSAQ_MAX = 2;
 const sonSait = w => { for (let i = w.length - 1; i >= 0; i--) if (SAIT.includes(w[i])) return w[i]; return ""; };
 const ilkSait = s => { for (const c of s) if (SAIT.includes(c)) return c; return ""; };
@@ -551,6 +553,7 @@ const DS = (() => {
   //   ctx.istinad  videonun başqa yazıları (başlıq üçün mətn, qısa başlıq üçün başlıq və mətn)
   //   ctx.menbe    mənbə mətni
   //   ctx.tarix    bu gün (ms); verilməsə indi
+  //   ctx.baglam   hesabın və ya mənbənin adı («NBA (X)») — idman növünü tanımaq üçün
   function yoxla(text, ctx = {}) {
     const Q = qayda(ctx.dil || "az", ctx);
     if (!Q) return [];
@@ -623,6 +626,125 @@ const DS = (() => {
       out.push({ soz, nov: "il", teklif: yeni, cumle: cumleOf(t, x.i), esas: Y ? `mənbədə ${Y}-${siraSek(Y)} il` : `mənbədə iki il: ${iller.join(", ")}`,
         evez: Y ? { i: x.i, son: x.son, yeni } : null });
     }
+    out.push(...idmanYoxla(t, T, ctx), ...adYazilisi(t, T, ctx));
+    return out;
+  }
+
+  // --- İdman terminləri ----------------------------------------------------------------------------------------------------------
+  // Sahib, 2026-11-30 (Instagram ekran şəkli): «Basketə qol deyir». İş 46419262421 (X @NBA): başlıq «Qıy Santosun son saniyə qolu…».
+  // İdman növü hesabın adından, mənbədəki və mətndəki sözlərdən tanınır (.github/dil/<kod>/idman.txt «tani»); o növdə olmayan termin
+  // («yad») qarşılığı ilə əvəz olunur, qarşılığı yoxdursa mətn keçmir (sinif «idman»). Mətndə iki növ tanınırsa yoxlanmır.
+  const idKes = new Map();
+  function idmanQayda(kod = "az", { kok = KOK } = {}) {
+    const f = path.join(kok, String(kod), "idman.txt");
+    if (idKes.has(f)) return idKes.get(f);
+    let ham;
+    try { ham = fs.readFileSync(f, "utf8"); }
+    catch (e) { if (SAY_MECBURI.has(String(kod))) throw new Error(`idman.txt oxunmadı (${e.code || e.message})`); idKes.set(f, null); return null; }
+    const I = new Map();
+    for (const line of ham.split(/\r?\n/)) {
+      const m = line.replace(/#.*/, "").match(/^\s*([a-z]+)\.(tani|yad|fel|felsek|istisna)\s*:\s*(.+?)\s*$/);
+      if (!m) continue;
+      if (!I.has(m[1])) I.set(m[1], { tani: [], yad: new Map(), fel: new Map(), felsek: new Map(), istisna: new Map() });
+      const n = I.get(m[1]), v = lowerAz(m[3]);
+      if (m[2] === "tani") n.tani.push(...v.split(/\s+/).map(w => ({ w: w.replace(/!$/, ""), tam: w.endsWith("!") || w.replace(/!$/, "").length < 5 })));
+      else if (m[2] === "yad") for (const x of v.split(/\s+/)) { const [a, b] = x.split(">"); n.yad.set(a, (b || "").replace(/_/g, " ")); }
+      else if (m[2] === "istisna") { const [a, b] = v.split(/\s*:\s*/); n.istisna.set(a, (b || "").split(/\s+/).filter(Boolean)); }
+      else { const [a, b] = v.split(/\s*>\s*/); if (a && b) n[m[2]].set(a, b); }
+    }
+    if (!I.size) throw new Error("idman.txt: heç bir növ yoxdur");
+    idKes.set(f, I);
+    return I;
+  }
+  // Mətnlərdə tanınan idman növü: tək bir növ tanınırsa onun adı, yoxsa "".
+  function idmanNovu(I, metn) {
+    const soz = new Set(sozler(lowerAz(metn)).filter(x => !x.num).flatMap(x => [x.lw, ...x.lw.split("-")])), tap = [];
+    for (const [ad, n] of I) if (n.tani.some(q => soz.has(q.w) || (!q.tam && [...soz].some(s => s.startsWith(q.w))))) tap.push(ad);
+    return tap.length === 1 ? tap[0] : "";
+  }
+  // Şəkilçi yeni kökün ahənginə uyğunlaşır: «qol+unun» → «atış+ının», «vur+ub» → «qazan+ıb», «vur+araq» → «yetir+ərək».
+  function sekUygun(sek, kok) {
+    let o = sonSait(kok), out = "";
+    for (const c of sek) {
+      if (c === "a" || c === "ə") { o = QALIN.includes(o) ? "a" : "ə"; out += o; }
+      else if ("ıiuü".includes(c)) { o = o === "a" || o === "ı" ? "ı" : o === "o" || o === "u" ? "u" : o === "ö" || o === "ü" ? "ü" : "i"; out += o; }
+      else if (c === "q" || c === "ğ") out += QALIN.includes(o) ? c : c === "q" ? "k" : "y";   // -araq → -ərək, -acağı → -əcəyi
+      else out += c;
+    }
+    return out;
+  }
+  const boyukKimi = (yeni, kohne) => (/^\p{Lu}/u.test(kohne) ? (yeni[0] === "i" ? "İ" : yeni[0].toUpperCase()) + yeni.slice(1) : yeni);
+  // Sözün kökü verilən kökdürsə şəkilçisi ("" da ola bilər), deyilsə null. Lüğətdəki söz təhlillə («qoltuq» «qol» deyil), qalanı başlanğıcla.
+  function sekOf(L, lw, kok) {
+    if (lw === kok) return "";
+    if (!lw.startsWith(kok)) return null;
+    const y = yol(L, lw);
+    if (y) return y[0].replace(/\(.*\)$/, "") === kok ? lw.slice(kok.length) : null;
+    // Tanınmayan söz («Qolden Steyt») lüğətdəki kökün forması deyil; lüğətdə olmayan termin («ofsayd») başlanğıcı ilə tanınır.
+    return !taniyir(L, kok) && lw.length - kok.length <= 6 ? lw.slice(kok.length) : null;
+  }
+  function idmanYoxla(t, T, ctx) {
+    const kod = ctx.dil || "az", I = idmanQayda(kod, ctx);
+    if (!I) return [];
+    const nov = idmanNovu(I, [t, ...(ctx.istinad || []), ctx.menbe || "", ctx.baglam || ""].join("\n"));
+    if (!nov || !I.get(nov).yad.size) return [];
+    const N = I.get(nov), L = lugat(kod, ctx), out = [];
+    for (let i = 0; i < T.length; i++) {
+      const x = T[i];
+      if (x.num) continue;
+      for (const [kok, evez] of N.yad) {
+        const sek = sekOf(L, x.lw, kok);
+        if (sek == null) continue;
+        const cumle = lowerAz(cumleTam(t, x.i));
+        if ((N.istisna.get(kok) || []).some(k => sozler(cumle).some(q => q.lw !== x.lw && q.lw.startsWith(k)))) break;   // öz mənasındadır
+        const n = T[i + 1] && bitisik(t, x, T[i + 1]) ? T[i + 1] : null;
+        // «qol vurub» → «xal qazanıb»; «qolunu vurub» → «atışını yerinə yetirib».
+        let yeni = "", son = x.son, soz = x.s;
+        for (const [ifade, qarsi] of sek ? N.felsek : N.fel) {
+          const [ad, fel] = ifade.split(" ");
+          if (ad !== kok || !n || n.num || !n.lw.startsWith(fel) || n.lw.length - fel.length > 8 || n.lw.startsWith(fel + "uş")) continue;
+          const fs2 = n.lw.slice(fel.length);
+          if (sek) { if (evez) yeni = `${boyukKimi(evez + sekUygun(sek, evez), x.s)} ${qarsi.replace(/\S+$/, k => k + sekUygun(fs2, k))}`; }
+          else { const [ad2, fel2] = qarsi.split(" "); yeni = `${boyukKimi(ad2, x.s)} ${fel2 + sekUygun(fs2, fel2)}`; }
+          if (yeni) { son = n.son; soz = t.slice(x.i, n.son); }
+          break;
+        }
+        // Qarşılıq samitlə bitməlidir (saitlə bitən qarşılığa şəkilçi başqa cür bitişir) — yoxsa əvəz yoxdur, mətn keçmir. Saitlə bitən
+        // kökdən samitlə bitən qarşılığa keçəndə bitişdirici samit düşür: «zərbə+si» → «atış+ı», «zərbə+nin» → «atış+ın».
+        const kokSait = SAIT.includes(kok[kok.length - 1]);
+        if (!yeni && evez && !/\s/.test(evez) && !SAIT.includes(evez[evez.length - 1]))
+          yeni = boyukKimi(evez + sekUygun(kokSait ? sek.replace(/^[sny](?=[aəıiuü])/, "") : sek, evez), x.s);
+        out.push({ soz, nov: "idman", teklif: yeni, cumle: cumleOf(t, x.i), esas: `${nov}: «${kok}» yoxdur`, evez: yeni ? { i: x.i, son, yeni } : null });
+        if (son !== x.son) i++;
+        break;
+      }
+    }
+    return out;
+  }
+
+  // --- Xarici adın yazılışı: səssiz «u» ----------------------------------------------------------------------------------------
+  // İş 46419262421: mənbədə «Gui Santos», izahda «Qiy Santos» (sonra qapının özü onu «Qıy» etdirdi — aşağıda sozleriYoxla-da bağlanıb).
+  // Portuqal, ispan və fransız adlarında «gui/gue/qui/que»-nin «u»-su oxunmur: «Gui» → «Gi», «Miguel» → «Migel», «Enrique» → «Enrike».
+  // Qayda yalnız mətnin özü də adı «u»-suz yazanda işləyir (italyan «Guido» → «Qvido» başqa cür oxunur: skelet uyğun gəlmir, toxunulmur)
+  // və yalnız hərfləri birmənalı köçürülən adda (c, j, w, x, y olan adda yox). Ad-soyad cütü tələb olunur: ardınca mənbədəki ad gəlməlidir.
+  const AZ_HERF = /^[abdefghiklmnoprstuvz]+$/;
+  function adYazilisi(t, T, ctx) {
+    const menbe = String(ctx.menbe || "");
+    if (!/[gq]u[eiéíèêy]/i.test(menbe)) return [];
+    const M = sozler(menbe), out = [], L = lugat(ctx.dil || "az", ctx);
+    for (let i = 0; i + 1 < T.length; i++) {
+      const x = T[i], y = T[i + 1];
+      if (x.num || y.num || !/^\p{Lu}\p{Ll}/u.test(x.s) || !/^\p{Lu}\p{Ll}/u.test(y.s) || !bitisik(t, x, y) || taniyir(L, x.lw)) continue;
+      for (let j = 0; j + 1 < M.length; j++) {
+        const z = M[j], w = M[j + 1];
+        if (z.num || w.num || !/[gq]u[eiéíèêy]/i.test(z.s) || !bitisik(menbe, z, w) || !menbedeVar(new Set([skelet(w.s)]), y.s)) continue;
+        const norm = sade(lowerAz(z.s).normalize("NFD").replace(/[̀-ͯ]/g, "")).replace(/([gq])u(?=[eiy])/g, "$1");
+        if (skelet(x.s) !== skelet(norm) || !AZ_HERF.test(norm.replace(/q/g, "k"))) continue;
+        const az = norm.replace(/q/g, "k").replace(/g(?![ei])/g, "q"), yeni = az[0].toUpperCase() + az.slice(1);
+        if (yeni !== x.s) out.push({ soz: x.s, nov: "adyaz", teklif: yeni, cumle: cumleOf(t, x.i), esas: `mənbədə «${z.s}»: səssiz «u»`, evez: { i: x.i, son: x.son, yeni } });
+        break;
+      }
+    }
     return out;
   }
 
@@ -685,7 +807,7 @@ const DS = (() => {
       return !(n && !n.num && bitisik(t, T[q.b], n) && sozdur(n.lw));
     }).map(q => t.slice(T[q.a].i, T[q.b].son));
   }
-  return { qayda, yoxla, doldur, qisaUygun, yarimciq, reqemler, ededler, sozFerqi, tarixler, tarixSozleri, hesabla, siraSek, sozler };
+  return { qayda, idmanQayda, idmanNovu, sekUygun, yoxla, doldur, qisaUygun, yarimciq, reqemler, ededler, sozFerqi, tarixler, tarixSozleri, hesabla, siraSek, sozler };
 })();
 
 // Mətnin şübhəli sözləri: [{ soz, nov, teklif, cumle }] və sayğac { soz, herf, schwa }.
@@ -752,7 +874,11 @@ function sozleriYoxla(text, opt = {}) {
       const boyukdur = /^\p{Lu}/u.test(w);
       // Mənbədəki ad: cümlə ortasında böyük hərflə; və ya cümlə başında ad-soyad kimi («Enzo Maresca») — türk siyahısındakı söz istisna.
       const menbede = boyukdur && (menbedeVar(adlar, w) || (!tanindi && adlar.bas.size > 0 && !turkdur(L, lw, false, false) && menbedeVar(adlar.bas, w)));
-      const addir = boyukdur && (!ilk || opt.son || menbede);                            // cümlə ortasında böyük hərf və ya mənbədəki ad
+      // Ad-soyad cütü: böyük hərfli naməlum söz, dərhal ardınca mənbədəki ad («Qiy Santosun» — mənbədə «Gui Santos»). 2026-11-30, iş
+      // 46419262421: «Qiy» cümlə başında idi, ad sayılmadı, «nöqtəsiz yazılış (Qıy)» deyə düzəlişə getdi və «Qıy Santos» paylaşıldı.
+      const sn = boyukdur && !tanindi ? (cumle.slice(m.index + m[0].length).match(/^\s+(\p{Lu}\p{Ll}[\p{L}'-]*)/u) || [])[1] : "";
+      const cut = Boolean(sn) && menbedeVar(adlar, sn);
+      const addir = boyukdur && (!ilk || opt.son || menbede || cut);                     // cümlə ortasında böyük hərf, mənbədəki ad və ya ad-soyad cütü
       const tr = turkdur(L, lw, tanindi, addir);
       if (tr) { elave(w, "turk", tr[1] ? `${tr[0]} → ${tr[1]}` : "", cumle); continue; }
       if (tanindi) continue;
@@ -770,7 +896,7 @@ function sozleriYoxla(text, opt = {}) {
   }
   // Say qapısı: «il ötür», «nəfər ölüb» — say yoxdur. say.txt oxunmasa xəta atılır (qapı bağlı).
   // opt.sayMetn: oxunan hissələr cümlənin ortasından bölünür («…qəzadan 5» / «il ötür.») — say qapısı onları birləşdirilmiş oxuyur.
-  if (opt.say !== false) for (const x of DS.yoxla(opt.sayMetn ?? t, { dil: opt.dil || "az", kok: opt.kok, istinad: opt.istinad, menbe: opt.sayMenbe ?? opt.menbe, tarix: opt.tarix }))
+  if (opt.say !== false) for (const x of DS.yoxla(opt.sayMetn ?? t, { dil: opt.dil || "az", kok: opt.kok, istinad: opt.istinad, menbe: opt.sayMenbe ?? opt.menbe, tarix: opt.tarix, baglam: opt.baglam }))
     elave(x.soz, x.nov, x.teklif, x.cumle);
   // Qeyd (saxlamır, Gemini-yə getmir; həftəlik hesabatda sayılır): sözlə yazılan say Azərbaycan dilindəki mənbədə yoxdur. Ölçü
   // (27–30.11, mənbəsi olan 34 video): 13-ü sayı sözlə yazır, kanal videolarında hamısı mənbə ilə düz gəlir — sərt qayda üçün əsas yoxdur.
@@ -886,7 +1012,8 @@ function adQoru(evvel, sonra, opt = {}) {
 // Şübhəli sözlərin bir sətirlik izahı (jurnal və Gemini-yə göstəriş üçün).
 const NOV_AD = { turk: "türkcə söz", herf: "hərf səhvi və ya nöqtəsiz yazılış", dil: "mətn Azərbaycan dilində deyil", qisaltma: "oxunuşu bilinməyən qısaltma",
   yazilis: "oxunuşu bilinməyən yazılış", yazi: "yazı səhvi ola bilər", ad: "lüğətdə və mənbədə olmayan ad", xarici: "xarici yazılışlı ad", namelum: "lüğətdə yoxdur", kalka: "hərfi tərcümə (kalka)",
-  say: "say tələb edən ifadə rəqəmsizdir", il: "tarixin ili düşüb", sozsay: "sözlə yazılan say mənbədə yoxdur" };
+  say: "say tələb edən ifadə rəqəmsizdir", il: "tarixin ili düşüb", sozsay: "sözlə yazılan say mənbədə yoxdur",
+  idman: "idman növünə yad termin", adyaz: "adın yazılışı mənbədəki oxunuşa uyğun deyil" };
 const izah = r => r.subheli.slice(0, 12).map(x => `«${x.soz}» — ${NOV_AD[x.nov]}${x.teklif ? ` (${x.teklif})` : ""}`).join("; ")
   + (r.subheli.length > 12 ? `; və daha ${r.subheli.length - 12}` : "");
 
@@ -913,7 +1040,7 @@ function videoYoxla(m, opt = {}) {
   // Qısa başlıq (ekranda iri yazılır; xeber.json «qisa») başlıq kimi yoxlanır.
   // Say qapısının mənbəsi: kanal və hesab videosunda paylaşımın mətni xeber.json-dadır (esli.metn) — «illər ötür»ün sayı oradan bilinir.
   const sayMetn = [m.text, (m.oxunan || []).join(" "), (m.yazilar || []).join(" ")].filter(Boolean).map(String).join("\n");
-  return metnYoxla({ basliq: [m.title, m.qisa].filter(Boolean).join("\n"), metn, menbe: opt.menbe || "" }, { son: true, sayMenbe: m.sayMenbe || "", sayMetn, ...opt });
+  return metnYoxla({ basliq: [m.title, m.qisa].filter(Boolean).join("\n"), metn, menbe: opt.menbe || "" }, { son: true, sayMenbe: m.sayMenbe || "", sayMetn, baglam: [m.source, m.sourceUrl].filter(Boolean).join(" "), ...opt });
 }
 
 function main(argv = process.argv.slice(2)) {

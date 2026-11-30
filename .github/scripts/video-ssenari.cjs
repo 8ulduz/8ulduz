@@ -230,7 +230,7 @@ function checkText(text, source, a, policy = () => false, hed = {}) {
   // Dil qapısı (sahib, 2026-11-29; dil-yoxla.cjs): ən sonda — düzəlişə yalnız qalan hər yoxlamadan keçən mətn qayıdır (dilDovresi).
   // hed.dilMenbe: dil qapısının mənbəsi rəqəm yoxlamasının mənbəsindən fərqlidirsə (X videosu: rəqəm öz izahımızda da ola bilər, amma
   // izah yoxlanan mətnin özüdür — onun sözü «mənbədə var» sayılmamalıdır).
-  const dq = dilQapi(clean(a?.title), text, hed.dilMenbe ?? source);
+  const dq = dilQapi(clean(a?.title), text, hed.dilMenbe ?? source, undefined, clean(a?.source));
   if (dq && !dq.kecir) return `dil: ${dq.sebeb}`;
   return "";
 }
@@ -244,11 +244,12 @@ function checkText(text, source, a, policy = () => false, hed = {}) {
 //   dilDovresi()  «dil: …» ilə rədd olunan mətn Gemini-yə şübhəli sözlərlə qayıdır (DIL_CEHD dəfə), sonra çağıranın BÜTÜN
 //                 yoxlamaları yenidən işləyir (rəqəm mənbədə olmalıdır, media qaydası, saytın qaydası). Yenə keçmirsə video yoxdur.
 const DIL_CEHD = 2;
-function dilQapi(title, text, source, env = process.env) {
+// baglam: hesabın və ya mənbənin adı («NBA (X)») — idman növünü tanımaq üçün (dil-yoxla.cjs «İdman terminləri»).
+function dilQapi(title, text, source, env = process.env, baglam = "") {
   if (env.VIDEO_DIL_QAPI === "0") return null;
   const kod = dil().kod;
   if (!DY.varmi(kod)) return null;
-  try { return DY.metnYoxla({ basliq: title || "", metn: text || "", menbe: `${source || ""}\n${title || ""}` }, { dil: kod }); }
+  try { return DY.metnYoxla({ basliq: title || "", metn: text || "", menbe: `${source || ""}\n${title || ""}` }, { dil: kod, baglam }); }
   catch (e) { return { kecir: false, sebeb: `yoxlama alınmadı (${String(e?.message || e).slice(0, 120)})`, subheli: [], xeta: true }; }
 }
 const DIL_PROMPT = `Sən 8ulduz.az saytının Azərbaycan dili redaktorusan. Aşağıda qısa video xəbərin başlığı və diktor mətni var (mətn ekranda yazılır və oxunur).
@@ -284,20 +285,20 @@ async function dilDuzelt(title, text, r, { env = process.env, fetch: f = globalT
 // mənbədə, mətndə və ya başlıqda yazılandan və ya tarixdən hesablanandan gəlir; bilinmirsə mətn dəyişmir və qapıda «say» sinfi ilə
 // saxlanır. Deterministikdir, Gemini-yə getmir. Mətndə hesablanmış (mənbədə yazılmayan) rəqəm checkText-in «mənbədə olmayan rəqəm»
 // qaydasından keçmir — belə mətnlə video olmur; başlıqda hesablanmış say yazılır. basliq: false — başlıq mənbənindir, dəyişmir.
-function sayDoldur(title, text, source, { env = process.env, log = console.log, basliq = true, tarix } = {}) {
+function sayDoldur(title, text, source, { env = process.env, log = console.log, basliq = true, tarix, baglam = "" } = {}) {
   if (env.VIDEO_DIL_QAPI === "0" || !DY.varmi(dil().kod)) return { title, text };
   try {
     const kod = dil().kod, yaz = (ad, d) => { for (const x of d.duzelis) log(`video: say düzəlişi — ${ad}: «${x.evvel}» → «${x.sonra}» (${x.esas})`); return d.text; };
-    text = yaz("mətn", DY.DS.doldur(text, { dil: kod, istinad: [title], menbe: source, tarix }));
-    if (basliq) title = yaz("başlıq", DY.DS.doldur(title, { dil: kod, istinad: [text], menbe: source, tarix }));
+    text = yaz("mətn", DY.DS.doldur(text, { dil: kod, istinad: [title], menbe: source, tarix, baglam }));
+    if (basliq) title = yaz("başlıq", DY.DS.doldur(title, { dil: kod, istinad: [text], menbe: source, tarix, baglam }));
   } catch {}                                                                             // say.txt oxunmasa doldurulmur; qapı (dilQapi) onsuz da bağlıdır
   return { title, text };
 }
 const sayQalir = r => Boolean(r?.subheli?.some(x => DY.OZU.has(x.nov)));
-async function dilDovresi(title, text, source, yoxla, { env = process.env, fetch: f = globalThis.fetch, log = console.log, basliq = true, tarix } = {}) {
+async function dilDovresi(title, text, source, yoxla, { env = process.env, fetch: f = globalThis.fetch, log = console.log, basliq = true, tarix, baglam = "" } = {}) {
   // Başlıq böyük hərflə başlayır (2026-11-29, canlı: «aktyor Şahin Nəsirov küçə həyatı yaşayır» paylaşıldı) — deterministik düzəliş.
   if (basliq && env.VIDEO_DIL_QAPI !== "0" && DY.varmi(dil().kod)) title = DY.boyukBasla(title, { dil: dil().kod });
-  ({ title, text } = sayDoldur(title, text, source, { env, log, basliq, tarix }));
+  ({ title, text } = sayDoldur(title, text, source, { env, log, basliq, tarix, baglam }));
   let why = yoxla(title, text), n = 0, duzeldi = false;
   if (why && !/^dil: /.test(why)) return { title, text, why, duzeldi };
   let r = dilQapi(title, text, source, env);
@@ -332,7 +333,7 @@ async function dilDovresi(title, text, source, yoxla, { env = process.env, fetch
         continue;
       }
     }
-    ({ title: b2, text: t2 } = sayDoldur(b2, t2, source, { env, log, basliq, tarix }));
+    ({ title: b2, text: t2 } = sayDoldur(b2, t2, source, { env, log, basliq, tarix, baglam }));
     if (b2 === title && t2 === text) { log(`video: dil düzəlişi ${n} — mətn dəyişmədi`); break; }
     const why2 = yoxla(b2, t2), r2 = dilQapi(b2, t2, source, env);
     if (!why2) {

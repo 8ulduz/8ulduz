@@ -1063,6 +1063,8 @@ Deterministikdir: model, şəbəkə və açar yoxdur (179 video 3 saniyəyə yox
 | `say` | say tələb edən ifadə rəqəmsizdir: «il ötür», «gün sonra», «nəfər ölüb»; say bilinəndə «illər ötür» də (aşağıda «Say qapısı») | bir ifadə də olsa keçmir; Gemini-yə getmir — bilinən say yerinə yazılır |
 | `il` | tarixin ili düşüb: mənbədə «2021-ci il noyabrın 30-u», mətndə «noyabrın 30-u» (aşağıda «Tarixin ili») | keçmir; Gemini-yə getmir — il mənbədən yerinə yazılır |
 | `sozsay` | sözlə yazılan say Azərbaycan dilindəki mənbədə yoxdur («on beş hərbçi», mənbədə «14») | saxlamır, qeyd olunur (ölçü üçün) |
+| `idman` | idman növünə yad termin: basketbolda «qol», «penalti» (aşağıda «İdman terminləri») | keçmir; Gemini-yə getmir — qarşılığı varsa yerinə yazılır |
+| `adyaz` | adın yazılışı mənbədəki oxunuşa uyğun deyil: mənbədə «Gui Santos», mətndə «Qiy Santos» | keçmir; Gemini-yə getmir — «Gi» yazılır |
 
 - **Azərbaycanca mənbənin sözü.** Mənbə Azərbaycan dilindədirsə (Azərbaycan saytının xəbəri, kanalın paylaşımı; «ə» payı ilə tanınır) orada olan söz naməlum sayılmır. Türkcə mənbədə bu güzəşt yoxdur.
 - **Xüsusi ad.** Mənbə mətnində olan ad şübhəli sayılmır (yazılış fərqi ilə: «Çatalca'da» ~ «Çatalcada», kiril ~ latın, «Kvarchelidze» ~ «Kvarçelidze»). Arxivdə 3 saytda keçən ad da tanınır («Tramp», «İstanbul»).
@@ -1169,6 +1171,7 @@ Son qapıda saxlanan videonun namizədi ötürülənlərə yazılır (`sosial-vi
   | `turk.txt` | türk sözü → qarşılığı (`taşkın → daşqın`) |
   | `kalka.txt` | hərfi tərcümə → düzgün ifadə |
   | `say.txt` | say qapısının sözləri: müddət vahidləri, sayğaclar, say sözləri |
+  | `idman.txt` | idman növləri: növü tanıdan sözlər, yad terminlər və qarşılıqları |
   | `cixar.txt` | lüğətdən çıxarılan söz (səhv və ya köhnəlmiş) |
   | `.github/ses-server/ses-lugat.json` | qısaltmanın oxunuşu (`sozler`), qayda düz oxuyursa `yoxlanib` |
   | `az.dic` | orfoqrafiya lüğəti: 42 937 kök, Mozilla Azərbaycan, **MPL-2.0** (`LISENZIYA.md`); dəyişdirilmir |
@@ -1306,6 +1309,58 @@ Toxunulmur (yalan həyəcan olmasın):
 Səhv tapılmadığına və nümunə kiçik olduğuna görə sərt qayda qoyulmadı. Əvəzində **sözlə yazılan say mənbədə yoxdur** qeyd sinfidir (`sozsay`): Azərbaycan dilindəki mənbədə nə rəqəmlə, nə sözlə olmayan say («on beş hərbçi», mənbədə «14») jurnalda «qeyd:» kimi görünür və həftəlik hesabatda sayılır; videonu saxlamır. Hesabat halların sayını göstərəndə sərtləşdirmək bir sətirdir (`SERT`-ə əlavə). Saatın yuvarlaqlaşdırılması («10:40» → «on radələrində») qeyd yaratmır: «on» mənbədə «10» kimi var.
 
 Sərhəd: tarix yalnız Azərbaycan ay adları ilə oxunur — ingiliscə, rusca, türkcə mənbədəki tarix («1 November 2025») tanınmır. İldönümü günündə mənbənin cümləsinə oxşamayan ilsiz cümlə keçir. Mənbəsi olmayan son qapıda (xəbər videosu) bu qayda işləmir — seçimdə işləyir.
+
+### İdman terminləri (2026-11-30)
+
+Sahib, 2026-11-30 (Instagram ekran şəkli ilə): «Basketə qol deyir».
+
+Canlı səhv: iş 46419262421 (30.11, 12:30 UTC; X @NBA; Babək oxunuşu ilə Instagram-a getdi). Başlıq «Qıy Santosun son saniyə qolu və komanda yoldaşlarının reaksiyası». Basketbolda «qol» yoxdur — «atış», «xal».
+
+Mənşə (jurnal və kod):
+
+1. X videosunun başlığı və diktorun birinci cümləsi saytın öz izahıdır (`data/reels.json`, X yazıçısı): «**Qiy** Santosun son saniyə **qolu**…». Həm termin, həm ad oradan gəlir; mənbədə (paylaşım və danışıq, ingiliscə) «Gui Santos»dur. Eyni günün jurnalında daha üç izah belədir: «@warriors: Basketbol matçında son saniyə qolu ilə qələbə anı», «@BleacherReport: …qələbə qolunun möhtəşəm anı», «@NBA: …məşhur qol sevincini…» (başqa səbəbdən ötürülüb).
+2. «Qiy» → «Qıy»-nı dil qapısının özü etdirdi: «Qiy» cümlə başında idi, ad sayılmadı, «qıy» lüğətdə söz olduğu üçün «video: dil qapısı — şübhəli: «Qiy» — hərf səhvi və ya nöqtəsiz yazılış (Qıy)» deyə düzəlişə getdi və Gemini «Qıy» yazdı.
+3. «qol» üçün qayda yox idi: söz lüğətdədir.
+
+Həll deterministikdir, əlavə Gemini sorğusu yoxdur (`dil-yoxla.cjs` «İdman terminləri», sözlər `.github/dil/az/idman.txt`-də):
+
+- **Növ tanınır**: hesabın adından («NBA», «Formula 1»), mənbədəki və mətndəki sözlərdən («basketbol», «tennisçi», «şahmat»). Hazırda basketbol, voleybol, tennis, avtoyarış, şahmat, futbol, hokkey, həndbol, döyüş növləri. Mətndə iki növ tanınırsa (futbol və basketbol) yoxlama işləmir.
+- **Yad termin** (o növdə heç bir mənada olmayan söz) qarşılığı ilə əvəz olunur; şəkilçi yeni kökün ahənginə uyğunlaşır:
+
+  | Mətn | Olur |
+  |---|---|
+  | «son saniyə qolu», «qələbə qolunun» | «son saniyə atışı», «qələbə atışının» |
+  | «qol vurub» | «xal qazanıb» |
+  | «qələbə qolunu vuraraq» | «qələbə atışını yerinə yetirərək» |
+  | «son saniyə zərbəsi ilə» | «son saniyə atışı ilə» |
+  | «penaltini», «qapıçı» (basketbolda) | əvəz yoxdur — mətn keçmir |
+
+  Jurnalda «video: say düzəlişi — başlıq: «qolu» → «atışı» (basketbol: «qol» yoxdur)». Əvəzi olmayan terminlə namizəd rədd olunur («…— idman növünə yad termin»), son qapıda video getmir. Sinif `idman` sərtdir, Gemini-yə göndərilmir.
+- **Öz mənasında işlənən söz** toxunulmaz qalır: cümlədə «zədə», «dirsək», «sağ», «qaldır»… varsa «qol» bədən üzvüdür («sağ qolundan zədə alıb»); «ağır zərbə aldı» məcazdır. Güləşdə və boksda «qol» siyahıda yoxdur.
+- Göstərişə də yazılıb (`gosteris.txt`), amma qapı göstərişə güvənmir.
+
+**Ad.** İki dəyişiklik:
+
+- *Ad-soyad cütü.* Böyük hərfli naməlum söz, dərhal ardınca mənbədəki ad gəlirsə («Qiy Santosun» — mənbədə «Santos») addır: «nöqtəsiz yazılış» qaydası ona tətbiq olunmur. «Qiy» → «Qıy» bir də olmur.
+- *Səssiz «u».* Portuqal, ispan və fransız adlarında «gui / gue / qui / que»-nin «u»-su oxunmur: mənbədə «Gui Santos», mətndə «Qiy Santos» → «Gi Santos» (sinif `adyaz`; «Miguel» → «Migel», «Enrique» → «Enrike»). Qayda yalnız mətnin özü də adı «u»-suz yazanda işləyir: italyan «Guido» → «Qvido» başqa cür oxunur və toxunulmur; c, j, w, x, y olan ad (köçürməsi birmənalı deyil) toxunulmur.
+
+«Gui Santos»un Azərbaycan mətbuatındakı yazılışı tapılmadı (xəbər arxivimizdə və veb axtarışda yoxdur); oyunçu braziliyalıdır (Guilherme), portuqalca «Gi» oxunur.
+
+Ölçü:
+
+| Nə ölçüldü | Nəticə |
+|---|---|
+| Son 7 gün (23–30.11, 193 paylaşılmış video) | idman növü 15-ində tanınır (futbol 10, basketbol 2, avtoyarış 2, döyüş 1); yanlış terminlə **1 video** gedib — iş 46419262421 |
+| Hazırlanıb, paylaşılmayan | iş 46365318807 (06:17, X @NBA): «son saniyə zərbəsi», «vurulan qol» — başqa qapıda saxlanmışdı |
+| Xəbər arxivi (112 568 xəbər) — yalan həyəcan | 0 (mətbuat basketbol xəbərində «qol» yazmır) |
+| Son qapı 116 real `video.json` ilə | əlavə saxlanan yalnız yuxarıdakı iki basketbol videosudur |
+
+Sərhəd:
+
+- Növ yalnız siyahıdakı sözlərlə tanınır; hesabın adı da, mətn də növü demirsə («Qıy Santosun son saniyə qolu» — hesabsız) qayda işləmir. Xəbər, kanal və hesab videosunda hesabın adı yalnız yoxlamaya çatır (termin əvəz olunmur, video saxlanır); X videosunda əvəz olunur.
+- Terminlər əl ilə yazılır: siyahıda olmayan yanlış söz tutulmur («Qızıl Ştat Döyüşçüləri» — komanda adının tərcüməsi — tutulmur).
+- Adın dili mətndən bilinmir: «səssiz u»dan başqa oxunuş qaydası (fransız «ch», ispan «j», alman «sch») qapıda yoxdur — onlar modelin işidir, qapı yalnız düzəlişin adı dəyişməsinə mane olur («Düzəliş adı dəyişə bilməz»).
+- **Saytın öz mətnləri**: termin və ad X yazıçısının izahında yaranır və saytın «Çox baxılan» zolağında da belə görünür. Bu iş yalnız videonu bağlayır; izahın özünü düzəltmək X yazıçısının işidir (eyni modul `node dil-yoxla.cjs yoxla -` ilə qoşula bilər).
 
 ### Nə tutulmur (dürüst sərhəd)
 

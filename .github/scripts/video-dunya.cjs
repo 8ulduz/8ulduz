@@ -444,7 +444,7 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   // mənbəsi: paylaşımın mətni + izah + danışığın yazısı (menbe).
   const dilMenbe = [esli, yazi].filter(Boolean).join(" ");
   const d = await VS.dilDovresi(a.title, `${izah} ${elave}`, dilMenbe,
-    (b, t) => (kenar?.test(t) ? "qan və ya meyit sözü" : VS.checkText(t, menbe, { ...a, title: b }, policy, { ...X_HED, dilMenbe }) || VS.serhAzdir(t)), { env, fetch: f, log });
+    (b, t) => (kenar?.test(t) ? "qan və ya meyit sözü" : VS.checkText(t, menbe, { ...a, title: b }, policy, { ...X_HED, dilMenbe }) || VS.serhAzdir(t)), { env, fetch: f, log, baglam: `${a.source} @${c.x.a}` });
   if (d.why) return { yox: `əlavə mətn yoxlamadan keçmədi: ${d.why}`, esli };
   return { text: d.text, ...(d.title !== a.title ? { title: d.title } : {}) };
 }
