@@ -363,7 +363,7 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
   }
   const { title, text, why } = d, a = aOf(title, text);
   if (why) return { yox: `mətn yoxlamadan keçmədi: ${why}` };
-  const etiket = VS.hashtags(j.etiket), qisa = VS.qisaDilli(j.qisa, menbe, env);
+  const etiket = VS.hashtags(j.etiket), qisa = VS.qisaDilli(j.qisa, menbe, env, { title, text, log });
   return { title, text, movzu, ...(etiket.length ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}), ...(kadr ? { kadr } : {}) };
 }
 // Faylın müddəti (ffprobe); oxunmasa null — müddət yoxlanmır, montajın öz həddi (sosial-video.cjs ortukluSec) qalır.

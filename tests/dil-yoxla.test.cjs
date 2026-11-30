@@ -80,7 +80,7 @@ test("dil qapısı: a word is known only if it is built from a dictionary root w
 });
 
 test("dil qapısı: classes — hard ones stop one word, soft ones allow two, names only note; the title is not read aloud", () => {
-  assert.deepEqual([...DY.SERT].sort(), ["dil", "herf", "qisaltma", "turk", "yazilis"]);
+  assert.deepEqual([...DY.SERT].sort(), ["dil", "herf", "qisaltma", "say", "turk", "yazilis"]);
   assert.equal(DY.YUMSAQ_MAX, 2);
   const T = "Hadisə şəhərin mərkəzində baş verib. Polis araşdırma aparır. Yaralılar xəstəxanaya çatdırılıb. ";
   assert.equal(DY.yaziYoxla(T + "Qonaqlara tosterlərlə hədiyyə verilib.").kecir, true, "bir naməlum söz keçir");
@@ -332,6 +332,134 @@ test("dil qapısı: the fix round cannot respell a name — «Enzo» stays «Enz
   assert.equal(r.text, m3);
   // Göstəriş də bunu deyir, amma qapı göstərişə güvənmir.
   assert.match(VS.DIL_PROMPT, /Siyahıda olmayan sözə və ada toxunma/);
+});
+
+test("say qapısı: a phrase that needs a number cannot stay without one — «il ötür» is filled from the source or the date, or the video is held", async () => {
+  // Sahib, 2026-11-30: «Qaraheybət hadisəsi videosunda "il ötür" yazılır. Neçə il ötür???? Belə səhv olmasın bir daha.» İş 46401015253
+  // (Facebook və Instagram-a getdi): mənbə «…qəzaya uğramasından 5 il ötür» yazmışdı; Gemini başlıqda «illər ötür», qısa başlıqda
+  // «il ötür» yazdı. Hər söz lüğətdə var — dil qapısı keçirmişdi.
+  const esli = "DSX hərbi helikopterinin Xızı rayonu ərazisində yerləşən “Qaraheybət” aviasiya poliqonunda qəzaya uğramasından 5 il ötür.\nHadisə 2021-ci il noyabrın 30-u, saat 10:40 radələrində təlim uçuşları yerinə yetirərkən baş verib.\nHəmin gün 14 hərbçimiz şəhid olub.";
+  const b = "Qaraheybət aviasiya poliqonunda hərbi helikopterin qəzaya uğramasından illər ötür";
+  const m = "Dövlət Sərhəd Xidmətinin hərbi helikopteri Xızı rayonu ərazisində yerləşən Qaraheybət aviasiya poliqonunda qəzaya uğrayıb. Hadisə 2021-ci il noyabrın 30-u, saat 10:40 radələrində təlim uçuşları yerinə yetirərkən baş verib. Qəza nəticəsində 14 hərbçi şəhid olub.";
+  const q = "Qaraheybət qəzasından il ötür", tarix = Date.parse("2026-11-30T10:36:00Z"), S = DY.DS;
+  const say = (t, o = {}) => S.yoxla(t, { tarix, ...o }).map(x => x.soz);
+
+  // 1) Sinif: sərtdir, Gemini-yə düzəlişə getmir (modeldən rəqəm istənilmir).
+  const r0 = DY.yaziYoxla("Bu gün ağır qəzadan il ötür. Hadisə şəhərin mərkəzində baş verib və polis araşdırma aparıb.");
+  assert.deepEqual([r0.kecir, sinifler(r0), r0.duzelt], [false, ["say"], false]);
+  assert.match(r0.sebeb, /^«il ötür» — say tələb edən ifadə rəqəmsizdir$/);
+
+  // 2) Quruluş: müddət vahidi + «ötür / keçir / sonra / əvvəl», sayğac («nəfər», «dəfə»), «illiyi» — önündə say olmalıdır.
+  for (const [t, soz] of [["Qəzadan il ötür", "il ötür"], ["Faciədən il keçir", "il keçir"], ["Hadisədən gün sonra açıqlama yayılıb", "gün sonra"],
+    ["Yanğın saat əvvəl söndürülüb", "saat əvvəl"], ["Qəzada nəfər ölüb", "nəfər ölüb"], ["Dağıntılar altından nəfər xilas edildi", "nəfər xilas"],
+    ["Qiymətlər dəfə artıb", "dəfə artıb"], ["Şairin illiyi qeyd olunub", "illiyi"], ["İl ötür, yara sağalmır", "İl ötür"]]) assert.deepEqual(say(t), [soz], t);
+  // Düzgün yazılanlar: rəqəm, say sözü, qeyri-müəyyən kəmiyyət, vaxtın adı («bu il», «ötən gün»), dırnaqdakı ad. Xəbər arxivində
+  // (112 568 xəbər, başlıq və xülasə) qayda 14 dəfə işə düşür — hamısı mənbənin öz səhvi və ya sayı bilinən «ildönümü»dür.
+  for (const t of ["Qəzadan 5 il ötür", "Faciədən beş il keçir", "Bir neçə gün sonra açıqlama yayılıb", "İki-üç gün sonra qayıdacaq", "Yanğın 2 saat əvvəl söndürülüb",
+    "Qəzada 3 nəfər ölüb", "20-dən çox nəfər xəsarət alıb", "Zalda 20-dək nəfər olub", "Balina 40 metrik ton ağırlığa çatır", "Bir il yarım sonra qayıdıb", "Minlərlə nəfər küçələrə çıxıb", "3 min nəfər təxliyə olunub", "Bir nəfər xilas edildi", "Hər nəfərə 50 manat veriləcək",
+    "Qiymətlər 2 dəfə artıb", "İlk dəfə Bakıda keçiriləcək", "Bu dəfə fərqli olacaq", "Şairin 100 illiyi qeyd olunub", "Tədbir bu il keçir", "Ötən gün sonra məlum oldu",
+    "İl ərzində 5 min turist gəlib", "Xalq artistindən “Gün keçdi” filmi ilə bağlı təklif", "Aktyor illər sonra səhnəyə qayıtdı", "Üstündən illər keçsə də unudulmur",
+    "Zəfərin ildönümü qeyd olunur", "Saat 10:40 radələrində baş verib", "2021-ci il noyabrın 30-u"]) assert.deepEqual(say(t), [], t);
+
+  // 3) Say haradan bilinir: mənbədə eyni quruluş sayla yazılıb və ya tək bir tam tarixdən hesablanır. Uydurulmur.
+  assert.deepEqual(S.doldur(b, { istinad: [m], menbe: esli, tarix }).text, b.replace("illər ötür", "5 il ötür"));
+  assert.match(S.doldur(b, { istinad: [m], menbe: esli, tarix }).duzelis[0].esas, /sayla yazılıb; tarixdən də 5 \(2021-11-30 → 2026-11-30\)/);
+  assert.equal(S.doldur(q, { istinad: [b, m], tarix }).text, "Qaraheybət qəzasından 5 il ötür", "mənbəsiz: mətndəki tarixdən");
+  assert.equal(S.doldur(q, { istinad: [m], tarix: tarix - 86400e3 }).text, "Qaraheybət qəzasından 4 il ötür", "ildönümündən bir gün əvvəl 4 il dolub");
+  assert.equal(S.doldur(q, { istinad: ["Hadisə 2021-ci ildə baş verib."], tarix }).text, q, "yalnız il bilinir: dolan illərin sayı bilinmir");
+  assert.equal(S.doldur(q, { istinad: ["Hadisə 2021-ci il noyabrın 30-da baş verib. Təmir 2023-cü il mayın 5-də bitib."], tarix }).text, q, "iki il — hansı?");
+  assert.equal(S.doldur(q, { istinad: [m], menbe: "Qəzadan 4 il ötür.", tarix }).text, q, "mənbə 4, tarix 5 deyir: say bilinmir");
+  assert.equal(S.doldur(q, { menbe: "Qəzadan 5 il ötür. Başqa hadisədən 7 il ötür.", tarix }).text, q, "mənbədə iki say");
+  assert.equal(S.doldur("Qəzada nəfər ölüb", { istinad: ["Qəzada 3 nəfər ölüb, 5 nəfər yaralanıb."] }).text, "Qəzada 3 nəfər ölüb", "sayğac: eyni felin sayı");
+  assert.equal(S.doldur("Faciənin ildönümüdür", { istinad: ["Faciə 2021-ci ildə baş verib."], tarix }).text, "Faciənin 5-ci ildönümüdür");
+  assert.equal(S.doldur("Faciənin ildönümüdür", { istinad: ["Faciə barədə məlumat yayılıb."], tarix }).text, "Faciənin ildönümüdür", "say bilinmir — olduğu kimi qalır və keçir");
+  assert.deepEqual([1, 3, 4, 5, 6, 9, 10, 20, 30, 40, 50, 60, 80, 90, 100, 1000].map(n => `${n}-${S.siraSek(n)}`),
+    ["1-ci", "3-cü", "4-cü", "5-ci", "6-cı", "9-cu", "10-cu", "20-ci", "30-cu", "40-cı", "50-ci", "60-cı", "80-ci", "90-cı", "100-cü", "1000-ci"]);
+  // Qeyri-müəyyən «illər ötür»: say bilinəndə keçmir, bilinməyəndə olar.
+  assert.deepEqual(say(b, { istinad: [m] }), ["illər ötür"]);
+  assert.deepEqual(say(b), []);
+
+  // 4) Seçim (dilDovresi): bilinən say yerinə yazılır — Gemini-yə sorğu getmir.
+  const env = { GEMINI_API_KEY: "k", VIDEO_GEMINI_WAIT_MS: "0" };
+  const gemini = cavablar => { const sorgular = []; let i = 0; return { sorgular, f: async (u, o) => {
+    if (!o?.method) return { ok: true, json: async () => ({ models: [{ name: "models/gemini-9-flash", supportedGenerationMethods: ["generateContent"] }] }) };
+    sorgular.push(JSON.parse(o.body).contents[0].parts[0].text);
+    const c = cavablar[Math.min(i++, cavablar.length - 1)];
+    return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(c) }] } }] }) };
+  } }; };
+  const yoxla = M => (bb, t) => { const d = VS.dilQapi(bb, t, M, env); return d && !d.kecir ? "dil: " + d.sebeb : ""; };
+  let g = gemini([{ title: "x", text: "x" }]), jurnal = [];
+  let r = await VS.dilDovresi(b, m, esli, yoxla(esli), { env, fetch: g.f, log: x => jurnal.push(x), tarix });
+  assert.deepEqual([r.why, r.title, r.text, g.sorgular.length], ["", b.replace("illər ötür", "5 il ötür"), m, 0]);
+  assert.ok(jurnal.some(x => x.startsWith("video: say düzəlişi — başlıq: «illər ötür» → «5 il ötür» (")), jurnal.join("\n"));
+  // Say bilinmir: video yoxdur, Gemini-yə sorğu getmir (mətndə başqa şübhəli söz olsa da).
+  const M2 = "Şəhərdə ağır qəzanın ildönümü ilə bağlı anım tədbiri keçirilib. Tədbirdə rəsmilər və sakinlər iştirak edib.";
+  const m2 = "Şəhərdə ağır qəzanın qurbanları anılıb. Tədbirdə rəsmilər və sakinlər iştirak edib. Komandanın avtobusu şoses kənarında uzun müddət gözləyib.";
+  g = gemini([{ title: "Qəzadan 7 il ötür", text: m2.replace("şoses", "şose") }]); jurnal = [];
+  r = await VS.dilDovresi("Ağır qəzadan il ötür", m2, M2, yoxla(M2), { env, fetch: g.f, log: x => jurnal.push(x), tarix });
+  assert.match(r.why, /^dil: «il ötür» — say tələb edən ifadə rəqəmsizdir$/);
+  assert.deepEqual([r.title, g.sorgular.length], ["Ağır qəzadan il ötür", 0]);
+  assert.ok(jurnal.includes("video: dil qapısı — saxlandı: «il ötür» — say tələb edən ifadə rəqəmsizdir"), jurnal.join("\n"));
+  // Başqa sözün düzəlişi başlığa rəqəm əlavə edə bilməz.
+  g = gemini([{ title: "Qəzanın 7 qurbanı anılıb", text: m2.replace("şoses", "şose") }]); jurnal = [];
+  r = await VS.dilDovresi("Qəzanın qurbanları anılıb", m2, M2, yoxla(M2), { env, fetch: g.f, log: x => jurnal.push(x), tarix });
+  assert.deepEqual([r.why, r.title, r.text], ["", "Qəzanın qurbanları anılıb", m2]);
+  assert.ok(jurnal.includes("video: dil düzəlişi 1 — rədd edildi: başlıqda əvvəlki mətndə və mənbədə olmayan rəqəm (7)"), jurnal.join("\n"));
+  // Düzəliş göstərişində «say» sinfi yoxdur: modeldən rəqəm istənilmir.
+  assert.ok(!VS.dilPromptOf("b", "m", { subheli: [{ soz: "il ötür", nov: "say" }, { soz: "dere", nov: "turk" }] }).includes("il ötür"));
+  // Xəbər videosu: başlıq mənbənindir (dəyişmir) — saysız başlıqla video olmur.
+  r = await VS.dilDovresi("Ağır qəzadan il ötür", m2.replace("şoses", "şose"), M2, yoxla(M2), { env, fetch: g.f, log: () => {}, basliq: false, tarix });
+  assert.match(r.why, /say tələb edən ifadə rəqəmsizdir/);
+
+  // 5) Qısa başlıq başlıqdan ayrı yaranır: say doldurulur; bilinmirsə, yeni rəqəm və ya ad varsa, yarımçıq bitirsə atılır.
+  jurnal = [];
+  const ctx = { title: b.replace("illər ötür", "5 il ötür"), text: m, tarix, log: x => jurnal.push(x) };
+  assert.equal(VS.qisaDilli(q, esli, {}, ctx), "Qaraheybət qəzasından 5 il ötür");
+  assert.ok(jurnal[0].startsWith("video: say düzəlişi — qısa başlıq: «il ötür» → «5 il ötür» ("), jurnal.join("\n"));
+  const T = "Bakıda yol qəzası baş verib", MT = "Bakının Nərimanov rayonunda iki avtomobil toqquşub. Qəzada 3 nəfər xəsarət alıb. Polis araşdırma aparır.";
+  const qd = s => VS.qisaDilli(s, "", {}, { title: T, text: MT, tarix, log: x => jurnal.push(x) });
+  assert.equal(qd("Bakıda qəzada 3 nəfər yaralanıb"), "Bakıda qəzada 3 nəfər yaralanıb", "sinonim («xəsarət alıb» → «yaralanıb») uyğunsuzluq deyil");
+  assert.equal(qd("Bakıda qəzada nəfər xəsarət alıb"), "Bakıda qəzada 3 nəfər xəsarət alıb");
+  jurnal = [];
+  assert.equal(qd("Bakıda qəzadan gün sonra açıqlama"), "");
+  assert.equal(jurnal[0], "video: qısa başlıq atıldı — «Bakıda qəzadan gün sonra açıqlama»: «gün sonra» — say tələb edən ifadə rəqəmsizdir");
+  assert.equal(qd("Bakıda qəzada 5 nəfər xəsarət alıb"), "", "başlıqda, mətndə və mənbədə olmayan rəqəm");
+  assert.equal(qd("Bakıda Sumqayıt yolunda qəza olub"), "", "başlıqda, mətndə və mənbədə olmayan ad");
+  assert.equal(qd("Bakıda iki avtomobil toqquşub və"), "", "yarımçıq bitir");
+  assert.match(jurnal.join("\n"), /olmayan rəqəm: 5[\s\S]*olmayan ad: «Sumqayıt»[\s\S]*yarımçıq bitir: «və»/);
+
+  // 6) Son qapı (iş axını): qısa başlıq jurnala yazılır; saysız ifadə ilə video getmir. Paylaşımın mətni xeber.json-dadır (esli.metn).
+  const { spawnSync } = require("child_process");
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "say-")), vf = path.join(d, "video.json"), xf = path.join(d, "xeber.json");
+  const calis = (v, x) => { fs.writeFileSync(vf, JSON.stringify(v)); fs.writeFileSync(xf, JSON.stringify(x)); return spawnSync(process.execPath, [path.join(root, ".github/scripts/dil-yoxla.cjs"), "video", vf, xf], { encoding: "utf8" }); };
+  let c = calis({ lang: "az", title: b.replace("illər ötür", "5 il ötür"), text: m }, { qisa: q, esli: { metn: esli } });
+  assert.equal(c.status, 1);
+  assert.match(c.stdout, /dil qapısı: qısa başlıq — «Qaraheybət qəzasından il ötür»/);
+  assert.match(c.stdout, /::error::Dil qapısı: video getmir — «il ötür» — say tələb edən ifadə rəqəmsizdir/);
+  c = calis({ lang: "az", title: b, text: m.replace("Hadisə 2021-ci il noyabrın 30-u, saat 10:40 radələrində", "Hadisə") }, { esli: { metn: esli.replace(/Hadisə 2021[^\n]*\n/, "") } });
+  assert.equal(c.status, 1, "«illər ötür»: say paylaşımın mətnindən bilinir");
+  assert.equal(calis({ lang: "az", title: b.replace("illər ötür", "5 il ötür"), text: m }, { qisa: "Qaraheybət qəzasından 5 il ötür", esli: { metn: esli } }).status, 0);
+
+  // Oxunan hissələr cümlənin ortasından bölünür («…qəzadan 5» / «il ötür.»): say əvvəlki hissədədir — yalan həyəcan olmamalıdır.
+  const bolunmus = { title: "Ağır qəzadan 5 il ötür", text: "Bu gün ağır qəzadan 5 il ötür. Qəzada 3 nəfər xəsarət alıb.", oxunan: ["Bu gün ağır qəzadan 5", "il ötür.", "Qəzada 3", "nəfər xəsarət alıb."] };
+  assert.equal(DY.videoYoxla(bolunmus).kecir, true);
+  assert.equal(DY.videoYoxla({ ...bolunmus, oxunan: ["Bu gün ağır qəzadan", "il ötür."] }).kecir, false, "oxunan hissədə say yoxdur");
+
+  // 7) Qaydalar verilənlərdir (say.txt): fayl oxunmasa qapı bağlıdır; lüğəti olmayan dildə yoxlanmır.
+  const k = fs.mkdtempSync(path.join(os.tmpdir(), "saykok-"));
+  assert.throws(() => S.qayda("az", { kok: k }), /say\.txt oxunmadı/);
+  assert.equal(S.qayda("xx", { kok: k }), null);
+  fs.mkdirSync(path.join(k, "az"));
+  fs.writeFileSync(path.join(k, "az", "say.txt"), "vahid: il=illər\n");
+  assert.throws(() => S.qayda("az", { kok: k }), /say\.txt: «kecid» sətri yoxdur/);
+  const Q = S.qayda("az");
+  assert.ok(Q.vahid.has("il") && Q.cem.get("illər") === "il" && Q.aile.get("ötür") === "kecid" && Q.saygac.has("nəfər") && Q.ay.length === 12);
+  assert.match(read(".github/dil/az/LISENZIYA.md"), /say\.txt/);
+  // Göstəriş də bunu deyir, amma qapı göstərişə güvənmir.
+  assert.match(read(".github/dil/az/gosteris.txt"), /«5 il ötür»/);
+  // Sənəd: sahibin sözü, iş, ölçü, sərhəd.
+  const sened = read("docs/sosial-video.md");
+  for (const s of ["### Say qapısı", "Neçə il ötür", "46401015253", "say.txt", "112 568"]) assert.ok(sened.includes(s), `sənəddə «${s}» yoxdur`);
 });
 
 test("dil qapısı: the dictionaries are data — one line per word, licence stated, built from the archive, weekly additions on a branch", () => {

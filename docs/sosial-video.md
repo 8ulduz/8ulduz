@@ -1036,6 +1036,7 @@ Deterministikdir: model, şəbəkə və açar yoxdur (179 video 3 saniyəyə yox
 | `ad` | cümlə ortasında böyük hərflə yazılmış, lüğətdə və mənbə mətnində olmayan ad | saxlamır, qeyd olunur |
 | `xarici` | xarici yazılışlı ad («Beach Boys») | saxlamır, Gemini-yə qayıdır |
 | `kalka` | `kalka.txt`-dəki hərfi tərcümə ifadəsi | saxlamır, Gemini-yə qayıdır |
+| `say` | say tələb edən ifadə rəqəmsizdir: «il ötür», «gün sonra», «nəfər ölüb»; say bilinəndə «illər ötür» də (aşağıda «Say qapısı») | bir ifadə də olsa keçmir; Gemini-yə getmir — bilinən say yerinə yazılır |
 
 - **Azərbaycanca mənbənin sözü.** Mənbə Azərbaycan dilindədirsə (Azərbaycan saytının xəbəri, kanalın paylaşımı; «ə» payı ilə tanınır) orada olan söz naməlum sayılmır. Türkcə mənbədə bu güzəşt yoxdur.
 - **Xüsusi ad.** Mənbə mətnində olan ad şübhəli sayılmır (yazılış fərqi ilə: «Çatalca'da» ~ «Çatalcada», kiril ~ latın, «Kvarchelidze» ~ «Kvarçelidze»). Arxivdə 3 saytda keçən ad da tanınır («Tramp», «İstanbul»).
@@ -1141,6 +1142,7 @@ Son qapıda saxlanan videonun namizədi ötürülənlərə yazılır (`sosial-vi
   | `elave.txt` | düzgün Azərbaycan sözü, lüğətdə yoxdursa (`toster`, fel kökü: `aş/V`) |
   | `turk.txt` | türk sözü → qarşılığı (`taşkın → daşqın`) |
   | `kalka.txt` | hərfi tərcümə → düzgün ifadə |
+  | `say.txt` | say qapısının sözləri: müddət vahidləri, sayğaclar, say sözləri |
   | `cixar.txt` | lüğətdən çıxarılan söz (səhv və ya köhnəlmiş) |
   | `.github/ses-server/ses-lugat.json` | qısaltmanın oxunuşu (`sozler`), qayda düz oxuyursa `yoxlanib` |
   | `az.dic` | orfoqrafiya lüğəti: 42 937 kök, Mozilla Azərbaycan, **MPL-2.0** (`LISENZIYA.md`); dəyişdirilmir |
@@ -1194,6 +1196,55 @@ Yekun: 8 dövrədə 4 xüsusi ad dəyişib — 1-i səhv («Enso»), 1-i sübuts
 `kalka.txt` təmizləndi: yalnız **hər** kontekstdə səhv olan ifadə qalır. Azərbaycan dilində də işlənən altı ifadə çıxarıldı («meydana gəl», «nəzarətə götürül», «ilk müdaxilə», «təsirli olan», «həyati təhlükəsi», «qeyd etdi ki»).
 
 Sərhəd: «eyni adın başqa yazılışı» skeletlə ölçülür (c/k/q, x/h, y/i, qoşa hərf eyni sayılır), ona görə «Mbappe» → «Mbape» kimi dəyişiklik qəbul olunur. Hansı transliterasiyanın mətbuatda qəbul olunduğunu qapı bilmir; bilinən ad arxivdə varsa (`korpus.txt`) tanınır, yoxdursa mənbədəki yazılış qalır («Enzo Maresca»).
+
+### Say qapısı (2026-11-30)
+
+Sahib, 2026-11-30: «Qaraheybət hadisəsi videosunda "il ötür" yazılır. Neçə il ötür???? Belə səhv olmasın bir daha.»
+
+Canlı səhv: iş 46401015253 (30.11, 10:32 UTC; kanal videosu, Qafqazinfo Telegram; Facebook və Instagram-a getdi). Kadrdakı qısa başlıq «Qaraheybət qəzasından il ötür», paylaşım başlığı «…qəzaya uğramasından illər ötür».
+
+Mənşə (artefaktdakı `xeber.json` və kod):
+
+1. Paylaşımın öz mətni (`esli.metn`) düzgün idi: «…aviasiya poliqonunda qəzaya uğramasından **5 il ötür**. Hadisə 2021-ci il noyabrın 30-u…».
+2. Sayı atan Gemini-nin «mətn: kanal» sorğusudur (`video-kanal.cjs` `metnYaz`, model `gemini-3.5-flash-lite`): bir cavabda `basliq` «…illər ötür», `qisa` «Qaraheybət qəzasından il ötür» gəlib. Göstərişdə «Rəqəmi mənbədəki kimi yaz» var idi — model onu saxlamadı.
+3. Kod rəqəm atmır: `qisaBasliq` yalnız sondakı durğu işarəsini silir, başlıq kəsilmir. Qısa başlıq başlıqdan düzəlmir — cavabın ayrı sahəsidir.
+4. Dil qapısı keçirdi («keçdi — 45 söz»): hər söz lüğətdə var. Rəqəm yoxlaması (`checkText`) mətndəki artıq rəqəmi tutur, itən rəqəmi yox.
+
+Həll deterministikdir (`dil-yoxla.cjs` «Say qapısı» bölməsi, sözlər `.github/dil/az/say.txt`-də; model, şəbəkə və əlavə Gemini sorğusu yoxdur). Qayda sözlə yox, quruluşla işləyir:
+
+| Quruluş | Nümunə | Qayda |
+|---|---|---|
+| müddət vahidi (il, ay, gün, həftə, saat, dəqiqə) + «ötür / keçir / sonra / əvvəl…» | «il ötür», «gün sonra», «saat əvvəl» | önündə say olmalıdır: rəqəm, say sözü («beş»), qeyri-müəyyən kəmiyyət («bir neçə») |
+| qeyri-müəyyən cəm | «illər ötür», «günlər sonra» | say bilinirsə keçmir; bilinmirsə olar («illər sonra qayıtdı») |
+| sayğac | «nəfər ölüb», «dəfə artıb», «ton yük» | yalnız sayla |
+| «illiyi» | «şairin illiyi» | yalnız sayla («100 illiyi») |
+| «ildönümü» | «faciənin ildönümüdür» | say bilinirsə sıra sayı ilə («5-ci ildönümüdür») |
+
+«Bu il», «ötən gün», «hər nəfərə», «ilk dəfə» say tələb etmir (vaxtın və ya sıranın adıdır); dırnaqda başlayan ad («Gün keçdi» filmi) yoxlanmır.
+
+**Say haradan bilinir (uydurulmur).** (1) Eyni quruluş başlıqda, mətndə və ya mənbədə sayla yazılıb («5 il ötür») və orada tək bir say var. (2) «il ötür / il keçir» üçün: mətndə və mənbədə keçmişə aid tək bir tam tarix var («2021-ci il noyabrın 30-u») — bu günə (Bakı vaxtı) qədər dolan illərin sayı (2021-11-30 → 2026-11-30 = 5; bir gün əvvəl 4). «İldönümü» üçün tək bir il kifayətdir. İkisi də varsa və fərqlidirsə, mənbədə iki fərqli say varsa, mətndə iki fərqli il varsa — say bilinmir.
+
+**Nə olur.**
+
+- Say bilinir → yerinə yazılır (`DS.doldur`, `video-ssenari.cjs` `sayDoldur`), jurnalda «video: say düzəlişi — başlıq: «illər ötür» → «5 il ötür» (mətndə və ya mənbədə sayla yazılıb; tarixdən də 5 (2021-11-30 → 2026-11-30))».
+- Say bilinmir → ifadə `say` sinfi ilə qalır. Sinif sərtdir: seçimdə namizəd rədd olunur («video: dil qapısı — saxlandı: «il ötür» — say tələb edən ifadə rəqəmsizdir»), son qapıda («Videonu yoxla») hazır video getmir. Bu sinif Gemini-yə düzəlişə **göndərilmir**: modeldən rəqəm istənilmir və sorğu xərclənmir.
+- Başqa sözün düzəlişi (Gemini) başlığa rəqəm əlavə edə bilməz: əvvəlki mətndə və mənbədə olmayan rəqəm düzəlişi rədd edir.
+- Xəbər videosunun başlığı mənbənindir və dəyişmir: saytın öz başlığı saysızdırsa («…il ötür») o xəbərdən video olmur.
+
+**Qısa başlıq** (`qisaDilli`; üç yol: xəbər, kanal, hesab) başlıqdan ayrı yaranır, ona görə başlıq və mətnlə tutuşdurulur. Say doldurulur; aşağıdakılardan biri varsa qısa başlıq atılır və montaj tam başlığı yazır (o, qapıdan keçib): sayı bilinməyən saysız ifadə; başlıqda, mətndə və mənbədə olmayan rəqəm; orada olmayan ad (cümlə ortasında böyük hərflə); bağlayıcı ilə yarımçıq bitən cümlə («… və», «… isə»). Jurnalda «video: qısa başlıq atıldı — «…»: səbəb». Son qapı qısa başlığı jurnala yazır («dil qapısı: qısa başlıq — «…»») — həftəlik hesabat üçün.
+
+Ölçü:
+
+| Nə ölçüldü | Nəticə |
+|---|---|
+| Xəbər arxivi (Azərbaycan saytları, 112 568 xəbər, başlıq və xülasə) — yalan həyəcan | qayda 12 dəfə işə düşür: 6-sı sayı tarixdən bilinən «ildönümü» (hesab hər birində düzgündür: Qubadlı 2020 → 6-cı), 4-ü mənbənin öz səhvi və ya səhifə qalığıdır («yanğındanbir il ötür», «6&nbsp;il ötür», kəsilmiş başlıq «nəfərə yaxınlaşıb»), 2-si sayı xülasədə yazılan «illər sonra» |
+| Son 7 gün (23–30.11, 422 iş, 185 paylaşılmış video; başlıq və mətn jurnaldan) | sayı itən və ya qeyri-müəyyən qalan **1 video** — iş 46401015253 (başlıq «illər ötür») |
+| Qısa başlıqlar (artefakt 3 gün saxlanır: 27–30.11, 105 `xeber.json`, 23-ündə qısa başlıq var) | saysız **1** — eyni video («il ötür»); yeni rəqəm, yeni ad və yarımçıq son yoxdur |
+| Sinonim sınağı (eyni 23 qısa başlıq) | «hər söz başlıqda olsun» qaydası 6-sını atardı («aşkarlanıb» → «tapıldı», «başa vurub» → «bitirdi») — məna itmir, ona görə bu qayda qoyulmadı |
+
+Sayğac sözləri arxivlə seçilib: «nəfər», «dəfə», «ton», «kiloqram», «hektar», «litr», «santimetr» arxivdə saysız işlənmir. «Kilometr», «dərəcə», «yaşında», «faiz», «manat», «dollar» saysız da düzgündür («kvadrat kilometr», «elmi dərəcə», «çağırış yaşında», «faiz dərəcəsi») — siyahıda yoxdur. Yeni söz = `say.txt`-də bir söz.
+
+Sərhəd: qayda quruluşu tanıyır, mənanı yox. Tutulmur: siyahıda olmayan ölçü sözünün saysız qalması («kilometr məsafədə»); sayı itən, amma qrammatik düzgün qalan cümlə («5 avtomobil toqquşub» → «avtomobillər toqquşub»); qısa başlıqda cümlənin ortasından atılan söz. Tarixdən hesab yalnız mətndə tək bir il olanda işləyir və o ilin hadisənin ili olduğunu fərz edir; mənbə başqa say yazıbsa hesab işlədilmir. Mətndə (diktor mətni) hesablanmış, mənbədə yazılmayan say `checkText`-in «mənbədə olmayan rəqəm» qaydasından keçmir — belə mətnlə video olmur; başlıqda hesablanmış say yazılır.
 
 ### Nə tutulmur (dürüst sərhəd)
 

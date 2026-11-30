@@ -405,6 +405,20 @@
     "xestexanaya",
     "catdirilib"
    ]
+  },
+  {
+   "izah": "2026-11-30 10:32 UTC, iş 46401015253 (Facebook və Instagram-a getdi): kadrdakı qısa başlıq. Mənbə «…qəzaya uğramasından 5 il ötür» yazmışdı; sahib: «Neçə il ötür????»",
+   "tarix": "2026-11-30",
+   "nov": "kanal",
+   "menbe": "Qafqazinfo (Telegram)",
+   "basliq": "Qaraheybət qəzasından il ötür",
+   "metn": "Dövlət Sərhəd Xidmətinin hərbi helikopteri Xızı rayonu ərazisində yerləşən Qaraheybət aviasiya poliqonunda qəzaya uğrayıb. Hadisə 2021-ci il noyabrın 30-u, saat 10:40 radələrində təlim uçuşları yerinə yetirərkən baş verib. Qəza nəticəsində 14 hərbçi şəhid olub.",
+   "sinif": [
+    "say"
+   ],
+   "soz": [
+    "il ötür"
+   ]
   }
  ],
  "duz": [
@@ -653,6 +667,11 @@
    "nov": "x",
    "basliq": "Mağaza sahibi oğurluqların qarşısını almaq üçün arxa girişə birtərəfli tələ quraşdırıb",
    "metn": "Mağaza sahibi oğurluqların qarşısını almaq üçün arxa girişə birtərəfli tələ quraşdırıb. Bu video 1 milyondan çox dəfə izlənib."
+  },
+  {
+   "nov": "kanal",
+   "basliq": "Qaraheybət aviasiya poliqonunda hərbi helikopterin qəzaya uğramasından 5 il ötür",
+   "metn": "Dövlət Sərhəd Xidmətinin hərbi helikopteri Xızı rayonu ərazisində yerləşən Qaraheybət aviasiya poliqonunda qəzaya uğrayıb. Hadisə 2021-ci il noyabrın 30-u, saat 10:40 radələrində təlim uçuşları yerinə yetirərkən baş verib. Qəza nəticəsində 14 hərbçi şəhid olub."
   }
  ]
 }
