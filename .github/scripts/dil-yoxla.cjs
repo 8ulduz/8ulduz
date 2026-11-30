@@ -469,7 +469,8 @@ const DS = (() => {
       const o = T[i - 1] && bitisik(t, T[i - 1], x) ? T[i - 1] : null, n = T[i + 1] && bitisik(t, x, T[i + 1]) ? T[i + 1] : null;
       // Say sözün önündə və ya bir söz əvvəl ola bilər: «40 metrik ton», «3 tam gün sonra».
       const oo = o && T[i - 2] && bitisik(t, T[i - 2], o) ? T[i - 2] : null;
-      const sayli = o && (saydir(Q, o) || teyindir(Q, o) || (oo && saydir(Q, oo)));
+      // Şəkilçili rəqəm də saydır («20-dək nəfər», «50-dən çox»); sıra sayı («5-ci gün») vaxtın adıdır.
+      const sayli = o && (o.num || saydir(Q, o) || teyindir(Q, o) || (oo && (oo.num || saydir(Q, oo))));
       if (/[«“"'‘„]/.test(t[x.i - 1] || "")) return;                                    // dırnaqda başlayan ad: «Gün keçdi» filmi
       // Müddət: «il ötür», «gün sonra» (saysız tək forma) və «illər ötür» (qeyri-müəyyən cəm).
       const v = Q.vahid.get(x.lw), c = Q.cem.get(x.lw);

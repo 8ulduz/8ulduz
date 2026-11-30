@@ -356,7 +356,7 @@ test("say qapısı: a phrase that needs a number cannot stay without one — «i
   // Düzgün yazılanlar: rəqəm, say sözü, qeyri-müəyyən kəmiyyət, vaxtın adı («bu il», «ötən gün»), dırnaqdakı ad. Xəbər arxivində
   // (112 568 xəbər, başlıq və xülasə) qayda 14 dəfə işə düşür — hamısı mənbənin öz səhvi və ya sayı bilinən «ildönümü»dür.
   for (const t of ["Qəzadan 5 il ötür", "Faciədən beş il keçir", "Bir neçə gün sonra açıqlama yayılıb", "İki-üç gün sonra qayıdacaq", "Yanğın 2 saat əvvəl söndürülüb",
-    "Qəzada 3 nəfər ölüb", "20-dən çox nəfər xəsarət alıb", "Minlərlə nəfər küçələrə çıxıb", "3 min nəfər təxliyə olunub", "Bir nəfər xilas edildi", "Hər nəfərə 50 manat veriləcək",
+    "Qəzada 3 nəfər ölüb", "20-dən çox nəfər xəsarət alıb", "Zalda 20-dək nəfər olub", "Balina 40 metrik ton ağırlığa çatır", "Bir il yarım sonra qayıdıb", "Minlərlə nəfər küçələrə çıxıb", "3 min nəfər təxliyə olunub", "Bir nəfər xilas edildi", "Hər nəfərə 50 manat veriləcək",
     "Qiymətlər 2 dəfə artıb", "İlk dəfə Bakıda keçiriləcək", "Bu dəfə fərqli olacaq", "Şairin 100 illiyi qeyd olunub", "Tədbir bu il keçir", "Ötən gün sonra məlum oldu",
     "İl ərzində 5 min turist gəlib", "Xalq artistindən “Gün keçdi” filmi ilə bağlı təklif", "Aktyor illər sonra səhnəyə qayıtdı", "Üstündən illər keçsə də unudulmur",
     "Zəfərin ildönümü qeyd olunur", "Saat 10:40 radələrində baş verib", "2021-ci il noyabrın 30-u"]) assert.deepEqual(say(t), [], t);
