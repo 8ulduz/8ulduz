@@ -3322,6 +3322,13 @@ test("owner's share notes: the worker leaves /x/ID to the browser, 404.html send
   const hash = require('crypto').createHash('sha256').update(code).digest('base64');
   assert.ok(nf.includes(`'sha256-${hash}'`), '404 səhifəsinin yönləndirmə skripti CSP-dədir');
   assert.ok(code.includes('/\\/x\\/([0-9a-f]{16})$/') && code.includes('location.replace("/#/xeber/"+m[1]+q)') && code.includes('location.replace("/xeber/"+x[1]+"/"+q)'), '/x/ID → #/xeber/ID (tarixçədə iz qoymur)');
+  // 2026-11-30 paylaşım auditi: www-siz paylaşma keçidi (8ulduz.az/<nömrə>?h=…, «www.» silinəndə və ya əl ilə yazılanda) Pages-də 404
+  // idi və ana səhifəyə gedirdi — indi həmin xəbərə.
+  const go404 = (pathname, search = '?h=26113015') => { let out = ''; new Function('location', code)({pathname, search, replace: u => { out = u; }}); return out; };
+  assert.equal(go404('/e08889974783f6fc'), '/#/xeber/e08889974783f6fc?h=26113015');
+  assert.equal(go404('/e08889974783f6fc/', ''), '/#/xeber/e08889974783f6fc');
+  assert.equal(go404('/e08889974783f6fcz'), '', 'nömrə deyil — ana səhifə');
+  assert.equal(go404('/x/e08889974783f6fc'), '/xeber/e08889974783f6fc/?h=26113015');
   const css = fs.readFileSync(path.join(root, 'assets/app.css'), 'utf8').replace(/\r\n/g, '\n');
   const phone = css.slice(css.lastIndexOf('@media(max-width:600px)'));
   assert.ok(phone.includes('.prez .soc-links{flex-direction:column') && phone.includes('.prez .soc-g{flex-direction:row;flex-wrap:wrap') && !phone.includes('attr(title)'), 'telefonda iki sətir: üstdə İlham Əliyev, altda Mehriban Əliyeva, işarələr əvvəlki kimi');

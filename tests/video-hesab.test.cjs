@@ -29,10 +29,13 @@ test("hesab: the list file — the owner's accounts, closed-file and inactive ac
   for (const h of ["mercedes_centr05", "zheki444", "kreginaaa"]) assert.ok(!list.some(m => m.hesab === h), `${h} siyahıdan çıxarılıb`);
   // Koordinator, 2026-11-29 (sahib: «təkcə mən 10-larla mənbə vermişəm… Nə lazımdır et»): oxşar hesablar ölçüdən keçib əlavə olunub
   // (docs/video-hesablar-yoxlama.md) — ən azı 30 işlək hesab; adlar təkrarlanmır; Telegram qeydinin kanalı var; hər yeni qeydin əlavə günü yazılıb.
-  assert.ok(list.length >= 30, `işlək hesab ${list.length}`);
+  // 2026-11-30 (sahib: «Rus saytlarından seçilən videolar əsasən mənasız idi»): say yox, keyfiyyət — maraq ölçüsündə (iş 46430686678) heç bir
+  // videosu keçməyən 48 oxşar hesab çıxarıldı; qalır sahibin 7 hesabı və ölçüdən keçən 21 oxşar hesab (əvvəlki «ən azı 30» həddi 25 oldu).
+  assert.ok(list.length >= 25, `işlək hesab ${list.length}`);
   assert.equal(new Set(list.map(m => m.hesab.toLowerCase())).size, list.length, "hesab adları təkrarlanmır (state açarlarıdır)");
   assert.ok(list.filter(m => m.platforma === "telegram").every(m => /^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(m.kanal)));
   const xam = JSON.parse(read(".github/video-hesablar.json")).hesablar;
+  assert.ok(xam.filter(m => m.aktiv === false && m.cixarilib).every(m => m.sebeb), "çıxarılan hər hesabın səbəbi yazılıb");
   assert.ok(xam.slice(8).every(m => /^\d{4}-\d{2}-\d{2}$/.test(m.elave || "") && m.movzu && m.dil), "yeni qeyd: əlavə günü, mövzu, dil");
   assert.ok(xam.find(m => m.hesab === "extremestars_pro").aktiv === false && !list.some(m => m.hesab === "extremestars_pro"));
   assert.ok(fs.existsSync(path.join(root, "docs/video-hesablar-yoxlama.md")), "rədd olunan namizədlər səbəbi ilə yazılıb");
@@ -467,13 +470,13 @@ test("hesab: wiring — after our own news (only when no story fits), per-networ
   fs.writeFileSync(fst, JSON.stringify({ hv: { a: NOW / 1000 - 300 * 86400, b: NOW / 1000 - 500 * 86400 }, hx: { c: NOW / 1000 - 30 * 86400, d: NOW / 1000 - 90 * 86400 }, hc: { lebedkoss: "QVFIUabc" }, hu: { t: 1, p: 66 } }));
   const s3 = SV.readState(fst, NOW);
   assert.deepEqual([Object.keys(s3.hv), Object.keys(s3.hx), s3.hc, s3.hu], [["a"], ["c"], { lebedkoss: "QVFIUabc" }, { t: 1, p: 66 }]);
-  assert.match(read(".github/scripts/youtube.cjs"), /const ATLA = "maraqli,valyuta,bazar,icmal,dunya,x";/, "hesab YouTube-a gedir; dünya və X dəyişmir");
+  assert.match(read(".github/scripts/youtube.cjs"), /const ATLA = "maraqli,valyuta,bazar,icmal";/, "hesab YouTube-a gedir; 2026-11-30-dan dünya və X də");
   assert.ok(read(".github/workflows/youtube.yml").includes("HESAB_YOUTUBE: ${{ vars.HESAB_YOUTUBE }}"));
   assert.ok(read(".github/workflows/youtube.yml").includes("HESAB_YOUTUBE_ACIQ: ${{ vars.HESAB_YOUTUBE_ACIQ }}"));
   assert.match(read(".github/scripts/tiktok.cjs"), /m\.kind === "hesab" && process\.env\.HESAB_TIKTOK === "0"/);
   const wf = read(".github/workflows/sosial-video.yml");
   assert.match(wf, /options: \[avtomatik, hava, xeber, maraqli, dunya, x, kanal, hesab\]/);
-  for (const k of ["HESAB_VIDEO", "HESAB_GUNDE", "HESAB_ARA_MIN", "HESAB_MARAQ_MIN", "VIDEO_DUSTUR", "AZ_SAATDA", "DUNYA_X_SAATDA", "TIXAC_VIDEO", "TIXAC_VIDEO_DEQ", "VIDEO_SAAT_HEDEF", "FB_HESAB_EHTIYAT", "HESAB_FACEBOOK", "HESAB_INSTAGRAM"]) assert.ok(wf.includes(`${k}: \${{ vars.${k} }}`), k);
+  for (const k of ["HESAB_VIDEO", "HESAB_GUNDE", "HESAB_ARA_MIN", "HESAB_MARAQ_MIN", "VIDEO_DUSTUR", "AZ_SAATDA", "DUNYA_X_SAATDA", "VIDEO_SAAT_HEDEF", "FB_HESAB_EHTIYAT", "HESAB_FACEBOOK", "HESAB_INSTAGRAM"]) assert.ok(wf.includes(`${k}: \${{ vars.${k} }}`), k);
   assert.ok(wf.includes(".github/video-hesablar.json") && wf.includes(".github/scripts/video-hesab.cjs"), "checkout");
 });
 
@@ -488,17 +491,21 @@ test("hesab: YouTube stops by itself on a platform signal (rejected, removed, bl
   const asked = [], logs = [];
   const f = async url => { asked.push(String(url)); return { status: 200, json: async () => ({ items: [{ id: "AbCdEfGhIjK", status: { uploadStatus: "rejected", rejectionReason: "copyright" } }] }) }; };
   const dur = await Y.hesabDurum({ state, access: "t", f, now, log: s => logs.push(s), env: {} });
-  assert.equal(dur.v, "AbCdEfGhIjK");
-  assert.match(asked[0], /videos\?part=status%2CcontentDetails&id=AbCdEfGhIjK$/, "yalnız hesab videoları, 10 dəqiqədən köhnə");
-  assert.ok(logs.some(s => /::error::youtube: hesab videoları DAYANDIRILDI/.test(s)));
+  assert.equal(dur.hesab.v, "AbCdEfGhIjK");
+  assert.match(asked[0], /videos\?part=status%2CcontentDetails&id=AbCdEfGhIjK$/, "yalnız başqasının görüntüsü olan videolar, 10 dəqiqədən köhnə (mənbəsiz xəbər yoxlanmır)");
+  assert.ok(logs.some(s => /::error::youtube: «hesab» DAYANDIRILDI/.test(s)));
   const m = { kind: "hesab", id: "h1", title: "T" };
-  assert.match(Y.hesabReason(m, {}, state.hesabDur), /dayandırılıb.*HESAB_YOUTUBE_ACIQ=/);
-  assert.equal(Y.hesabReason({ kind: "xeber" }, {}, state.hesabDur), "", "öz videolarımız dayanmır");
+  assert.match(Y.hesabReason(m, {}, state.dur), /dayandırılıb.*YOUTUBE_ACIQ=/);
+  assert.equal(Y.hesabReason({ kind: "xeber", source: "APA" }, {}, state.dur), "", "başqa növ dayanmır");
   assert.match(Y.hesabReason(m, { HESAB_YOUTUBE: "0" }, null), /HESAB_YOUTUBE=0/);
-  // Yenidən: bir də sorğu yoxdur; açılış yalnız dayanmanın öz nömrəsi ilə.
-  assert.equal(await Y.hesabDurum({ state, access: "t", f: async () => { throw new Error("sorğu olmamalıdır"); }, now, env: {} }), state.hesabDur);
+  // Yenidən: dayanmış növün videosu bir də sorğulanmır; açılış yalnız dayanmanın öz nömrəsi ilə (köhnə ad HESAB_YOUTUBE_ACIQ da).
+  assert.equal(await Y.hesabDurum({ state, access: "t", f: async () => { throw new Error("sorğu olmamalıdır"); }, now, env: {} }), state.dur);
   assert.ok(Y.hesabAc(state, { HESAB_YOUTUBE_ACIQ: "1" }, now), "yanlış nömrə açmır");
   assert.equal(Y.hesabAc(state, { HESAB_YOUTUBE_ACIQ: String(sec) }, now), null);
+  // Köhnə yazı (state.hesabDur) oxunub state.dur-a köçür.
+  const old = { hesabDur: { t: 5, v: "OlDoLdOlDoL", sebeb: "x" } };
+  assert.equal(Y.hesabAc(old, {}, now).hesab.v, "OlDoLdOlDoL");
+  assert.equal(old.hesabDur, undefined);
   assert.ok(state.hesabYoxlandi.AbCdEfGhIjK, "həmin video bir də dayandırmır");
   assert.equal(Y.kindOf({ kind: "hesab" }), "hesab");
 });

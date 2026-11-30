@@ -254,11 +254,9 @@ test("seçim: only the event's real footage (owner, 2026-11-29) — a story with
     assert.ok(state.skip[a.id], "faylsız xəbər ötürüldü");
   });
   // Xidmət xəbəri. 2026-11-29: hava, tıxac, valyuta videoları «Qalsın». 2026-11-30 (sahib: «Valyuta lazımsızdır, tıxac real vaxtda
-  // dəyərlidir. Hava gündə 1 dəfə sabahın havası»): faylsız yalnız real vaxt tıxacı gedir; məzənnə və hava proqnozu xəbərindən video
-  // hazırlanmır (hava — gündə bir, video-hava.cjs); köhnəlmiş tıxac da yox. Növlər və hökm — «xidmət» testində (video-dustur.test.cjs).
-  for (const t of ["Bakıda bu yollarda sıxlıq var - SİYAHI", "Bakı–Sumqayıt yolunda tıxac yaranıb"])
-    assert.equal(SV.xidmetXeberi({ title: t }), true, t);
-  for (const t of ["Sabah Azərbaycanda 20 dərəcə isti olacaq", "Bakı və rayonlarda sabah külək güclənəcək - Xəbərdarlıq", "Mərkəzi Bankın rəsmi məzənnəsi ( 26.11.2026)", "Küləkli hava şəraiti ilə bağlı sarı xəbərdarlıq verildi"])
+  // dəyərlidir. Hava gündə 1 dəfə sabahın havası», sonra «Hazırki tıxac olub mənasızdır»): real kadrsız gedən xidmət xəbəri qalmayıb —
+  // məzənnə və hava proqnozu xəbərindən video hazırlanmır, tıxac xəbəri adi xəbərdir (real kadrla). Növlər və hökm — aşağıdakı «xidmət» testində.
+  for (const t of ["Bakıda bu yollarda sıxlıq var - SİYAHI", "Bakı–Sumqayıt yolunda tıxac yaranıb", "Sabah Azərbaycanda 20 dərəcə isti olacaq", "Bakı və rayonlarda sabah külək güclənəcək - Xəbərdarlıq", "Mərkəzi Bankın rəsmi məzənnəsi ( 26.11.2026)", "Küləkli hava şəraiti ilə bağlı sarı xəbərdarlıq verildi"])
     assert.equal(SV.xidmetXeberi({ title: t }), false, t);
   for (const t of ["Türkiyədə güclü külək evləri dağıdıb", "Gəncədə iki avtomobil toqquşub", "“Sabah” “Barselona”ya qarşı - Start heyətlər", "Bu futbolçu \"Qarabağ\"dan ayrılacaq?", "Tramp ailəsinin kriptovalyuta layihəsi kəskin dəyər itirdi", "Ələtdə hava limanının tikintisi gələn il yekunlaşacaq"])
     assert.equal(SV.xidmetXeberi({ title: t }), false, t);
@@ -266,8 +264,8 @@ test("seçim: only the event's real footage (owner, 2026-11-29) — a story with
     const h = art("e4", { title: "Bakıda bu yollarda sıxlıq var - SİYAHI", alts: alts("Report", "Oxu.az", "Trend", "Qafqazinfo") });
     const { f } = net([h]), state = SV.readState("/yoxdur", now);
     const x = await SV.sec({ articles: [h], env: E, now, state, fetch: f, cats: [], dir, log: () => {} });
-    assert.equal(x?.id, h.id, "tıxac xəbəri faylsız da video olur");
-    assert.ok(!x.yalnizReal);
+    assert.equal(x, null, "tıxac xəbəri faylsız video olmur (sahib, 2026-11-30)");
+    assert.ok(state.skip[h.id], "real kadrı yoxdur — ötürülür");
   });
   // Geri açmaq (VIDEO_REAL=0): faylsız xəbər əvvəlki kimi (şəkil və ya kart) video olur.
   await withOutput(async dir => {
@@ -345,13 +343,15 @@ test("real kadr: in the pick a source clip the montage cannot use (204×360 Tele
   assert.equal(r.got?.id, x("s1").id, "xidmət xəbəri real kadr tələbinə düşmür");
 });
 
-// Sahib, 2026-11-30: «Valyuta lazımsızdır, tıxac real vaxtda dəyərlidir. Hava gündə 1 dəfə sabahın havası» — 29 noyabrın «Qalsın»ı dəyişdi.
-// Nümunə: iş 46408010714 (30.11, 11:17 UTC) «Yağış yağacaq, külək əsəcək - Sabahın havası» (Olke.az, xəbərin 1 şəkli) — günün ikinci hava videosu oldu.
-test("xidmət: no video from exchange-rate or forecast stories; a traffic-jam story only in real time (≤ 30 min and still jammed), ahead of the queue", async () => {
+// Sahib, 2026-11-30: «Valyuta lazımsızdır… Hava gündə 1 dəfə sabahın havası», sonra «Tıxac haqqında xəbəri saytımızın canlı tıxac
+// bölməsindən götürüb 1 2 dəqiqəyə hesablarda vermək… Hazırki tıxac olub mənasızdır» — 29 noyabrın «Qalsın»ı ləğv olundu.
+// Nümunələr: iş 46408010714 (30.11, 11:17 UTC) «Yağış yağacaq, külək əsəcək - Sabahın havası» — günün ikinci hava videosu; iş 46448518212
+// (30.11, 15:17 UTC) «Axşam pik saatı: Bakıda 6 küçədə tıxac olub…» — xəbər kartı ilə getdi.
+test("xidmət: no video from exchange-rate or forecast stories; a traffic-jam story is an ordinary story — real footage or nothing, no card, no queue jump", async () => {
   const now = Date.parse(FX.now), dord = alts("Report", "Oxu.az", "Trend", "Qafqazinfo");
   const NOV = { "Mərkəzi Bankın rəsmi məzənnəsi ( 26.11.2026)": "valyuta", "Dolların rəsmi kursu açıqlandı": "valyuta", "Valyuta məzənnələri: dollar bahalaşıb": "valyuta", "Manatın kursu sabit qalıb": "valyuta",
     "Sabah Azərbaycanda 20 dərəcə isti olacaq": "hava", "Bakı və rayonlarda sabah külək güclənəcək - Xəbərdarlıq": "hava", "Yağış yağacaq, külək əsəcək - Sabahın havası": "hava", "Küləkli hava şəraiti ilə bağlı sarı xəbərdarlıq verildi": "hava",
-    "Bakıda bu yollarda sıxlıq var - SİYAHI": "tixac", "Bakı–Sumqayıt yolunda tıxac yaranıb": "tixac",
+    "Bakıda bu yollarda sıxlıq var - SİYAHI": "tixac", "Axşam pik saatı: Bakıda 6 küçədə tıxac olub, ən uzunu Moskva prospekti": "tixac",
     // Hadisə və iqtisadi xəbər xidmət deyil: adi qayda ilə (real kadrla) gedir.
     "Türkiyədə güclü külək evləri dağıdıb": "", "Mərkəzi Bankın valyuta ehtiyatları 12 milyard dollara çatıb": "", "Tramp ailəsinin kriptovalyuta layihəsi kəskin dəyər itirdi": "", "Dollar bahalaşdı": "",
     "Gəncədə iki avtomobil toqquşub": "", "Ələtdə hava limanının tikintisi gələn il yekunlaşacaq": "" };
@@ -359,19 +359,15 @@ test("xidmət: no video from exchange-rate or forecast stories; a traffic-jam st
   const yasli = (title, deq) => ({ title, publishedAt: new Date(now - deq * 60e3).toISOString() });
   assert.match(SV.xidmetReddi(yasli("Dolların rəsmi kursu açıqlandı", 1), now, {}), /məzənnə xəbəri — video hazırlanmır/);
   assert.match(SV.xidmetReddi(yasli("Sabah Azərbaycanda 20 dərəcə isti olacaq", 1), now, {}), /hava proqnozu xəbəri — gündə bir hava videosu gedir \(sabahın havası\)/);
-  assert.equal(SV.xidmetReddi(yasli("Bakıda tıxac yaranıb", 30), now, {}), "");
-  assert.match(SV.xidmetReddi(yasli("Bakıda tıxac yaranıb", 31), now, {}), /tıxac xəbəri köhnəlib \(31 dəq, hədd 30 dəq\) — tıxac yalnız real vaxtda/);
-  assert.equal(SV.xidmetReddi(yasli("Bakıda tıxac yaranıb", 45), now, { TIXAC_VIDEO_DEQ: "60" }), "", "hədd Variables ilə dəyişir");
-  assert.match(SV.xidmetReddi({ title: "Bakıda tıxac yaranıb" }, now, {}), /tarixi yoxdur/);
-  assert.equal(SV.xidmetReddi(yasli("Gəncədə iki avtomobil toqquşub", 500), now, {}), "");
-  // Real kadrsız gedə bilən yalnız real vaxt tıxacıdır.
-  assert.deepEqual([SV.xidmetXeberi(yasli("Bakıda tıxac yaranıb", 5), undefined, now, {}), SV.xidmetXeberi(yasli("Bakıda tıxac yaranıb", 45), undefined, now, {}), SV.xidmetXeberi(yasli("Dolların rəsmi kursu açıqlandı", 1), undefined, now, {})], [true, false, false]);
+  // Tıxac xəbəri rədd olunmur və xidmət də deyil: adi xəbərdir (yaşından asılı olmayaraq) — real kadr qaydası ona da aiddir.
+  for (const deq of [5, 45, 500]) assert.equal(SV.xidmetReddi(yasli("Bakıda tıxac yaranıb", deq), now, {}), "");
+  for (const t of Object.keys(NOV)) assert.equal(SV.xidmetXeberi({ title: t }), false, `real kadrsız gedən xidmət xəbəri qalmayıb — ${t}`);
+  assert.ok(!("tixacDavam" in SV) && !("tixacVaxt" in SV), "tıxac yolu çıxarılıb");
 
-  const run = async (articles, { env = {}, tixac = null, kanal = null } = {}) => withOutput(async dir => {
-    const state = SV.readState("/yoxdur", now), logs = [], n = net(articles), cagir = [];
-    const f = async (u, o) => (/\/tixac\/tixac\.json$/.test(u) ? (tixac ? { ok: true, status: 200, json: async () => tixac } : { ok: false, status: 404, json: async () => ({}) }) : n.f(u, o));
-    const x = await SV.sec({ articles, env: { ...ENV, ...env }, now, state, fetch: f, cats: [], dir, log: s => logs.push(s), kanal: async () => { cagir.push("kanal"); return kanal; } });
-    return { x, logs: logs.join(" | "), state, cagir };
+  const run = async (articles, { env = {}, kanal = null, fayl = {} } = {}) => withOutput(async dir => {
+    const state = SV.readState("/yoxdur", now), logs = [], n = net(articles, { fayl }), cagir = [];
+    const x = await SV.sec({ articles, env: { ...ENV, ...env }, now, state, fetch: n.f, cats: [], dir, log: s => logs.push(s), kanal: async () => { cagir.push("kanal"); return kanal; } });
+    return { x, logs: logs.join(" | "), state, cagir, calls: n.calls };
   });
   // Məzənnə: 4 mənbə olsa da, köhnə pillələr açıq olsa da (ENV-də VIDEO_REAL=0) video yoxdur.
   let r = await run([art("c1", { title: "Mərkəzi Bankın rəsmi məzənnəsi (30.11.2026)", alts: dord })]);
@@ -387,36 +383,26 @@ test("xidmət: no video from exchange-rate or forecast stories; a traffic-jam st
   assert.match(r.logs, /hava proqnozu xəbəri — gündə bir hava videosu gedir \(sabahın havası\), ötürülür/);
   r = await run([art("d2", { title: "Türkiyədə güclü külək evləri dağıdıb", alts: dord })]);
   assert.equal(r.x?.id, art("d2").id, r.logs);
-  // Köhnəlmiş tıxac (45 dəqiqə): video olmur.
-  r = await run([art("f1", { title: "Bakıda bu yollarda sıxlıq var - SİYAHI", alts: dord, publishedAt: new Date(now - 45 * 60e3).toISOString() })]);
-  assert.equal(r.x, null);
-  assert.match(r.logs, /tıxac xəbəri köhnəlib \(45 dəq, hədd 30 dəq\) — tıxac yalnız real vaxtda, ötürülür/);
-  // Təzə tıxac: tək mənbə də bəs edir, növbəni qabaqlayır (kanal soruşulmur), real kadrsız (xidmət forması) gedir — «yalnız real kadr» açıq olsa da.
-  const t2 = art("f2", { title: "Bakı–Sumqayıt yolunda tıxac yaranıb", publishedAt: new Date(now - 10 * 60e3).toISOString() });
-  const kanalV = { id: "k9".padEnd(16, "0"), tur: "kanal", kind: "kanal", platforma: "telegram", title: "Bakıda yol qəzası olub", text: "Mətn.", source: "Oxu.az", sourceUrl: "https://t.me/oxuaze/1", publishedAt: new Date(now).toISOString(), menbeVideo: { file: "klip-menbe.mp4" } };
-  for (const env of [{}, { VIDEO_REAL: "" }]) {
-    r = await run([t2], { env, kanal: kanalV });
-    assert.equal(r.x?.id, t2.id, r.logs);
-    assert.deepEqual([r.cagir, r.x.xidmet, r.x.tixac, Boolean(r.x.yalnizReal)], [[], true, true, false]);
-    assert.match(r.logs, /video: real vaxt tıxacı — 1 təzə xəbər \(dərcdən ≤ 30 dəq\), növbədən qabaq: Bakı–Sumqayıt yolunda tıxac yaranıb/);
-  }
-  // Öz ölçümüz (tixac.json) təzədir və tıxaclı küçə yoxdur: tıxac bitib — video yoxdur, növbə adi qaydaya keçir.
-  const olcu = (deq, kuce) => ({ updatedAt: new Date(now - deq * 60e3).toISOString(), streets: Array.from({ length: kuce }, (_, i) => ({ ad: `küçə ${i}` })) });
-  r = await run([t2], { tixac: olcu(5, 0), kanal: kanalV });
-  assert.equal(r.x?.tur, "kanal", r.logs);
-  assert.match(r.logs, /tıxac ölçüsü \(5 dəq əvvəl\) — 0 tıxaclı küçə \| video: tıxac ölçüsünə görə tıxac bitib — tıxac xəbərindən video hazırlanmır/);
-  assert.ok(r.state.skip[t2.id]);
-  r = await run([t2], { tixac: olcu(5, 2) });
-  assert.equal(r.x?.id, t2.id, r.logs);
-  assert.match(r.logs, /tıxac ölçüsü \(5 dəq əvvəl\) — 2 tıxaclı küçə/);
-  r = await run([t2], { tixac: olcu(120, 0) });
-  assert.equal(r.x?.id, t2.id, "ölçü köhnədir (2 saat): hökm xəbərin təzəliyindədir");
-  // Söndürmə: TIXAC_VIDEO=0 — növbədən qabaq keçid yoxdur (tək mənbəli xəbər adi qayda ilə mənbə həddindən keçmir).
-  r = await run([t2], { env: { TIXAC_VIDEO: "0" } });
-  assert.equal(r.x, null);
-  assert.doesNotMatch(r.logs, /real vaxt tıxacı/);
 
-  // Kanal paylaşımı: məzənnə və hava proqnozu getmir; tıxac yalnız 30 dəqiqə ərzində.
+  // Tıxac xəbəri. «Yalnız real kadr» açıqdır (canlı xətt): faylsız xəbər — təzə də olsa, 4 mənbə də olsa — video olmur (xəbər kartı yoxdur).
+  const f1 = art("f1", { title: "Axşam pik saatı: Bakıda 6 küçədə tıxac olub, ən uzunu Moskva prospekti", alts: dord, publishedAt: new Date(now - 5 * 60e3).toISOString() });
+  const kanalV = { id: "k9".padEnd(16, "0"), tur: "kanal", kind: "kanal", platforma: "telegram", title: "Bakıda yol qəzası olub", text: "Mətn.", source: "Oxu.az", sourceUrl: "https://t.me/oxuaze/1", publishedAt: new Date(now).toISOString(), menbeVideo: { file: "klip-menbe.mp4" } };
+  r = await run([f1], { env: { VIDEO_REAL: "" } });
+  assert.equal(r.x, null, r.logs);
+  assert.ok(r.state.skip[f1.id], "real kadrı yoxdur — ötürülür");
+  assert.doesNotMatch(r.logs, /real vaxt tıxacı/);
+  assert.ok(!r.calls.some(u => /tixac\.json/.test(u)), "tıxac ölçüsü soruşulmur — o, ayrı yoldur");
+  // Növbə qabaqlanmır: tək mənbəli təzə tıxac xəbəri mənbə həddindən keçmir, pəncərəni kanal videosu tutur.
+  const f2 = art("f2", { title: "Bakı–Sumqayıt yolunda tıxac yaranıb", publishedAt: new Date(now - 10 * 60e3).toISOString() });
+  r = await run([f2], { env: { VIDEO_REAL: "" }, kanal: kanalV });
+  assert.deepEqual([r.x?.tur, r.cagir], ["kanal", ["kanal"]], r.logs);
+  // Real kadrlı yol hadisəsi (mənbənin öz video faylı) hadisə videosudur: adi qayda ilə gedir, «yalnız real kadr» nişanı ilə.
+  const f3 = art("f3", { title: "Bakıda yol qəzası səbəbindən sıxlıq yaranıb - VİDEO", source: "Bizim.Media", sourceUrl: "https://bizim.media/az/hadise/f3", alts: dord });
+  r = await run([f3], { env: { VIDEO_REAL: "" }, fayl: { [f3.sourceUrl]: "https://bizim.media/video/f3.mp4" } });
+  assert.equal(r.x?.id, f3.id, r.logs);
+  assert.ok(r.x.menbeVideo && r.x.yalnizReal && !r.x.xidmet, "real kadrla, xidmət nişanı olmadan");
+
+  // Kanal paylaşımı: məzənnə və hava proqnozu getmir; tıxac paylaşımı (kanalın öz videosu — real kadr) adi qayda ilə, yaşından asılı olmayaraq.
   const K = require("../.github/scripts/video-kanal.cjs"), app2 = require("../.github/scripts/topics.cjs").loadApp(path.resolve(__dirname, ".."));
   const m = { ad: "Oxu.az", kanal: "oxuaze", domen: "oxu.az", sayt: "https://oxu.az/" }, o = K.options({}).telegram;
   const UZUN = " Hadisə barədə rəsmi məlumat yayılıb, ətraflı siyahı açıqlanıb və sürücülərə alternativ yollardan istifadə etmək tövsiyə olunub. Vəziyyət nəzarətdə saxlanılır.";
@@ -424,7 +410,8 @@ test("xidmət: no video from exchange-rate or forecast stories; a traffic-jam st
   const suz = x => K.suz(x, { now, o, state: { skip: {}, v: {}, tv: {}, topics: [] }, policy: a => app2.policyViolation(a) });
   assert.match(suz(c(`Dolların rəsmi kursu açıqlandı.${UZUN}`)).yox, /məzənnə xəbəri \(video hazırlanmır\)/);
   assert.match(suz(c(`Sabah Azərbaycanda 20 dərəcə isti olacaq.${UZUN}`)).yox, /hava proqnozu \(gündə bir hava videosu gedir\)/);
-  assert.deepEqual(suz(c(`Bakı–Sumqayıt yolunda tıxac yaranıb.${UZUN}`, 10)), {});
-  assert.match(suz(c(`Bakı–Sumqayıt yolunda tıxac yaranıb.${UZUN}`, 45)).yox, /tıxac xəbəri köhnəlib \(45 dəq\) — yalnız real vaxtda/);
+  for (const deq of [10, 45, 300]) assert.deepEqual(suz(c(`Paytaxtda yol qəzası səbəbindən hərəkətdə sıxlıq yaranıb.${UZUN}`, deq)), {}, `${deq} dəq`);
   assert.deepEqual(suz(c(`Bakının Xətai rayonunda iki avtomobil toqquşub.${UZUN}`, 45)), {});
+  // İş axınında və kodda tıxac dəyişənləri qalmayıb.
+  assert.ok(!/TIXAC_VIDEO/.test(fs.readFileSync(path.resolve(__dirname, "..", ".github/workflows/sosial-video.yml"), "utf8")));
 });
