@@ -28,6 +28,8 @@ const { spawn } = require("node:child_process");
 
 const SAYT = "https://8ulduz.az/bolme/tixac/";
 const TG_KANAL = "@sekkizulduz_az";
+// Səhifənin istifadəçi adı (2026-11-30, paylasim-abune sessiyası; id 61596264031461): post paylaşılanda başqasının lentindən bir toxunuşla səhifəyə.
+const FB_SEHIFE = "https://www.facebook.com/8ulduz.az";
 // Loqo videolardakı kimidir (video-xeber.cjs: assets/logo.png, 933×212) və tünd fonda birbaşa durur. «8» nişanı ağ fiqurdur (incə tünd
 // konturla): 2026-11-30-un ilk kartlarında loqo ağ qutuda idi, ağ «8» itirdi və «:ULDUZ» kimi görünürdü (koordinatorun yoxlaması).
 const LOGO = path.join(__dirname, "../../assets/logo.png");
@@ -135,7 +137,8 @@ function metn(post, net) {
   const diger = others.length ? `\n\nHəmçinin: ${others.map(r => `${r.name} (${r.dir}) — ${LEVEL[r.level]}, ${r.jamKm} km`).join("; ")}.` : "";
   const menbe = "Ölçü: 8ulduz.az, Mapbox məlumatı ilə.";
   if (net === "telegram") return `<b>${html(bas)}</b>\n\n${html(cumle(main))}${html(diger)}\n\n🗺 Bütün yollar canlı xəritədə: ${SAYT}\n🔔 Kanalın bildirişini açın — tıxacı yola çıxmadan bilin.\n\n<i>${html(menbe)}</i>`;
-  if (net === "facebook") return `${bas}\n\n${cumle(main)}${diger}\n\n🗺 Bütün yollar canlı xəritədə: ${SAYT}\n👍 Səhifəni izləyin — tıxac xəbəri ilk sizə gəlsin. Telegram: https://t.me/${TG_KANAL.slice(1)}\n\n${menbe}`;
+  if (net === "facebook") return `${bas}\n\n${cumle(main)}${diger}\n\n🗺 Bütün yollar canlı xəritədə: ${SAYT}\n👍 Səhifəni izləyin — tıxac xəbəri ilk sizə gəlsin: ${FB_SEHIFE}
+🔔 Telegram: https://t.me/${TG_KANAL.slice(1)}\n\n${menbe}`;
   return `${bas}\n\n${cumle(main)}${diger}\n\n🗺 Bütün yollar canlı xəritədə: 8ulduz.az → Tıxac (keçid profildədir)\n🔔 Profili izləyin — tıxacı yola çıxmadan bilin.\n\n${menbe}\n\n#tıxac #Bakı #yol #8ulduz`;
 }
 
