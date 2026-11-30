@@ -151,13 +151,29 @@ function qisaBasliq(s) {
 }
 // Qısa başlıq ekranda iri yazılır — dil qapısından keçməlidir (sahib, 2026-11-29: «Düzgün yazan … həll tap»). Böyük hərflə başlayır;
 // sərt sinifdən söz, yazı səhvinə oxşayan və ya naməlum söz varsa qısa başlıq atılır: montaj tam başlığı (o, qapıdan keçib) yazır.
-function qisaDilli(s, menbe = "", env = process.env) {
+// Say qapısı (sahib, 2026-11-30: «"il ötür" yazılır. Neçə il ötür???? Belə səhv olmasın bir daha.»; iş 46401015253 — mənbə «5 il ötür»,
+// Gemini-nin qısa başlığı «Qaraheybət qəzasından il ötür»). Qısa başlıq Gemini cavabının ayrı sahəsidir, başlıqdan ayrı yaranır:
+//   - sayı bilinən saysız ifadə doldurulur («il ötür» → «5 il ötür»: say başlıqda, mətndə və ya mənbədə yazılıb, ya da tarixdən hesablanır);
+//   - sayı bilinməyən saysız ifadə, başlıqda, mətndə və mənbədə olmayan rəqəm və ya ad, bağlayıcı ilə yarımçıq bitən cümlə — qısa başlıq
+//     atılır: montaj tam başlığı yazır (o, qapıdan keçib).
+// ctx: { title, text } — videonun başlığı və mətni (verilməsə yalnız mənbə ilə tutuşdurulur), log, tarix.
+function qisaDilli(s, menbe = "", env = process.env, { title = "", text = "", log = () => {}, tarix } = {}) {
   const q = qisaBasliq(s), kod = dil().kod;
   if (!q || env.VIDEO_DIL_QAPI === "0" || !DY.varmi(kod)) return q;
+  let b = q;
   try {
-    const b = DY.boyukBasla(q, { dil: kod }), r = DY.yaziYoxla(b, { dil: kod, menbe, oxunus: false });
-    return r.kecir && !r.subheli.some(x => DY.YUMSAQ.has(x.nov)) ? b : "";
-  } catch { return ""; }
+    const istinad = [title, text].filter(Boolean);
+    b = DY.boyukBasla(q, { dil: kod });
+    const d = DY.DS.doldur(b, { dil: kod, istinad, menbe, tarix });
+    for (const x of d.duzelis) log(`video: say düzəlişi — qısa başlıq: «${x.evvel}» → «${x.sonra}» (${x.esas})`);
+    b = d.text;
+    const r = DY.yaziYoxla(b, { dil: kod, menbe, oxunus: false, istinad, tarix }), yumsaq = r.subheli.filter(x => DY.YUMSAQ.has(x.nov));
+    const why = !qisaBasliq(b) ? `uzunluq ${b.length}` : !r.kecir ? r.sebeb : yumsaq.length ? DY.izah({ subheli: yumsaq })
+      : istinad.length ? DY.DS.qisaUygun(b, { title, text, menbe, dil: kod }) : "";
+    if (!why) return b;
+    log(`video: qısa başlıq atıldı — «${b}»: ${why}`);
+  } catch (e) { log(`video: qısa başlıq atıldı — «${b}»: yoxlama alınmadı (${String(e?.message || e).slice(0, 100)})`); }
+  return "";
 }
 const promptOf = (D = dil()) => fmt(PROMPT_SABLON, { dilqayda: dilGosteris(D), dil: D.ssenari.dil, yad: yadQeyd(D.ssenari), nisbi: D.ssenari.nisbi_gun_misal, etiket_dili: D.ssenari.etiket_dili });
 const PROMPT = promptOf(dil("az"));
@@ -250,7 +266,7 @@ Yalnız JSON qaytar: {"title": "<başlıq>", "text": "<mətn>"}
 
 Başlıq: {title}
 Mətn: {text}`;
-const dilPromptOf = (title, text, r, D = dil()) => DIL_PROMPT.replace("{sozler}", () => r.subheli.map(x => `- «${x.soz}»: ${DY.NOV_AD[x.nov]}${x.teklif ? ` (ola bilsin: ${x.teklif})` : ""}`).join("\n"))
+const dilPromptOf = (title, text, r, D = dil()) => DIL_PROMPT.replace("{sozler}", () => r.subheli.filter(x => x.nov !== "say").map(x => `- «${x.soz}»: ${DY.NOV_AD[x.nov]}${x.teklif ? ` (ola bilsin: ${x.teklif})` : ""}`).join("\n"))
   .replace("{yad}", yadQeyd(D.ssenari) ? ` Yad əlifba${yadQeyd(D.ssenari)} yoxdur.` : "").replace("{title}", () => title).replace("{text}", () => text);
 // Gemini-dən düzəliş: { title, text } və ya null (cavab yoxdur, JSON deyil).
 async function dilDuzelt(title, text, r, { env = process.env, fetch: f = globalThis.fetch, log = console.log } = {}) {
@@ -264,9 +280,24 @@ async function dilDuzelt(title, text, r, { env = process.env, fetch: f = globalT
 }
 // yoxla(title, text) → səbəb və ya "" (çağıranın bütün yoxlamaları, checkText daxil). basliq: false — başlıq mənbənindir, dəyişmir.
 // → { title, text, why, duzeldi }. Jurnal sətirləri həftəlik hesabatın (dil-lugat.cjs hesabat) mənbəyidir: «video: dil qapısı — …».
-async function dilDovresi(title, text, source, yoxla, { env = process.env, fetch: f = globalThis.fetch, log = console.log, basliq = true } = {}) {
+// Say qapısının doldurması (dil-yoxla.cjs DS.doldur): sayı bilinən saysız ifadəyə say yazılır — «illər ötür» → «5 il ötür». Say yalnız
+// mənbədə, mətndə və ya başlıqda yazılandan və ya tarixdən hesablanandan gəlir; bilinmirsə mətn dəyişmir və qapıda «say» sinfi ilə
+// saxlanır. Deterministikdir, Gemini-yə getmir. Mətndə hesablanmış (mənbədə yazılmayan) rəqəm checkText-in «mənbədə olmayan rəqəm»
+// qaydasından keçmir — belə mətnlə video olmur; başlıqda hesablanmış say yazılır. basliq: false — başlıq mənbənindir, dəyişmir.
+function sayDoldur(title, text, source, { env = process.env, log = console.log, basliq = true, tarix } = {}) {
+  if (env.VIDEO_DIL_QAPI === "0" || !DY.varmi(dil().kod)) return { title, text };
+  try {
+    const kod = dil().kod, yaz = (ad, d) => { for (const x of d.duzelis) log(`video: say düzəlişi — ${ad}: «${x.evvel}» → «${x.sonra}» (${x.esas})`); return d.text; };
+    text = yaz("mətn", DY.DS.doldur(text, { dil: kod, istinad: [title], menbe: source, tarix }));
+    if (basliq) title = yaz("başlıq", DY.DS.doldur(title, { dil: kod, istinad: [text], menbe: source, tarix }));
+  } catch {}                                                                             // say.txt oxunmasa doldurulmur; qapı (dilQapi) onsuz da bağlıdır
+  return { title, text };
+}
+const sayQalir = r => Boolean(r?.subheli?.some(x => x.nov === "say"));
+async function dilDovresi(title, text, source, yoxla, { env = process.env, fetch: f = globalThis.fetch, log = console.log, basliq = true, tarix } = {}) {
   // Başlıq böyük hərflə başlayır (2026-11-29, canlı: «aktyor Şahin Nəsirov küçə həyatı yaşayır» paylaşıldı) — deterministik düzəliş.
   if (basliq && env.VIDEO_DIL_QAPI !== "0" && DY.varmi(dil().kod)) title = DY.boyukBasla(title, { dil: dil().kod });
+  ({ title, text } = sayDoldur(title, text, source, { env, log, basliq, tarix }));
   let why = yoxla(title, text), n = 0, duzeldi = false;
   if (why && !/^dil: /.test(why)) return { title, text, why, duzeldi };
   let r = dilQapi(title, text, source, env);
@@ -274,7 +305,8 @@ async function dilDovresi(title, text, source, yoxla, { env = process.env, fetch
   if (r.xeta) { log(`video: dil qapısı — saxlandı: ${r.sebeb}`); return { title, text, why: why || `dil: ${r.sebeb}`, duzeldi }; }
   if (r.subheli.length) log(`video: dil qapısı — şübhəli: ${DY.izah(r)}`);
   // Sərt sinif: DIL_CEHD dəfə. Yalnız qeyd (yazı səhvinə oxşayan, naməlum söz, xarici yazılışlı ad): bir dəfə, alınmasa əvvəlki mətn qalır.
-  while (r.duzelt && n < (r.kecir ? 1 : DIL_CEHD)) {
+  // Sayı bilinməyən saysız ifadə («il ötür») qalıbsa mətn Gemini-yə getmir: modeldən rəqəm istənilmir, sorğu da xərclənmir.
+  while (r.duzelt && !sayQalir(r) && n < (r.kecir ? 1 : DIL_CEHD)) {
     n++;
     const g = await dilDuzelt(title, text, r, { env, fetch: f, log });
     if (!g) { log("video: dil düzəlişi alınmadı (Gemini cavab vermir və ya JSON deyil)"); break; }
@@ -291,6 +323,16 @@ async function dilDovresi(title, text, source, yoxla, { env = process.env, fetch
       continue;
     }
     b2 = q.title; t2 = q.text;
+    // Düzəliş başlığa rəqəm əlavə edə bilməz (mətnin rəqəmini checkText mənbə ilə yoxlayır; başlığınkını — bu sətir).
+    if (basliq) {
+      const var_ = DY.DS.reqemler(`${title}\n${text}\n${source || ""}`), yeni = [...DY.DS.reqemler(b2)].filter(x => !var_.has(x));
+      if (yeni.length) {
+        log(`video: dil düzəlişi ${n} — rədd edildi: başlıqda əvvəlki mətndə və mənbədə olmayan rəqəm (${yeni.slice(0, 3).join(", ")})`);
+        if (r.kecir) break;
+        continue;
+      }
+    }
+    ({ title: b2, text: t2 } = sayDoldur(b2, t2, source, { env, log, basliq, tarix }));
     if (b2 === title && t2 === text) { log(`video: dil düzəlişi ${n} — mətn dəyişmədi`); break; }
     const why2 = yoxla(b2, t2), r2 = dilQapi(b2, t2, source, env);
     if (!why2) {
@@ -374,7 +416,7 @@ async function ssenari(a, page, { env = process.env, fetch: f = globalThis.fetch
   const why = d.why;
   if (why) { log(`video: Gemini mətni qəbul olunmadı (${why}) — başqa xəbər`); return { uygun: false, sebeb: why }; }
   text = d.text;
-  const etiket = hashtags(j?.etiket), qisa = qisaDilli(j?.qisa, src, env);
+  const etiket = hashtags(j?.etiket), qisa = qisaDilli(j?.qisa, src, env, { title: clean(a.title), text, log });
   return { text, axtar: queries(j?.axtar), yer: places(j?.yer), uygun: true, ...(etiket.length && !policy({ ...a, summary: etiket.join(" ") }) ? { etiket } : {}),
     ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}) };
 }

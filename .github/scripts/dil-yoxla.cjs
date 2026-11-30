@@ -18,7 +18,9 @@
 //   ad        cümlə ortasında böyük hərflə yazılmış, lüğətdə və mənbə mətnində olmayan ad.
 //   xarici    xarici yazılışlı ad («Beach Boys»): diktor onu Azərbaycan hərflərinin səsi ilə oxuyar.
 //   kalka     hərfi tərcümə: kalka.txt-dəki ifadə («xəstəxanaya qaldırılıb» → «xəstəxanaya çatdırılıb»).
-// Sərt siniflər (turk, herf, dil, qisaltma, yazilis) bir söz də olsa keçmir. Yumşaq siniflərdə (yazi, namelum) ən çox YUMSAQ_MAX
+//   say       say tələb edən ifadə rəqəmsizdir: «il ötür», «gün sonra», «nəfər ölüb»; say mətndən bilinəndə «illər ötür» də
+//             («Say qapısı» bölməsi, say.txt; sahib, 2026-11-30: «Neçə il ötür????»). Gemini-yə düzəlişə getmir: modeldən rəqəm istənilmir.
+// Sərt siniflər (turk, herf, dil, qisaltma, yazilis, say) bir söz də olsa keçmir. Yumşaq siniflərdə (yazi, namelum) ən çox YUMSAQ_MAX
 // söz qala bilər: yeni alınma söz lüğətdə olmaya bilər. «ad», «xarici» və «kalka» saxlamır, amma mətn Gemini-yə bir dəfə qaytarılır.
 // Hamısı həftəlik hesabata düşür (dil-lugat.cjs hesabat) — lüğəti böyütmək üçün.
 // Şübhəli söz varsa mətn Gemini-yə həmin sözlərlə geri qayıdır (video-ssenari.cjs dilDuzelt); yenə keçmirsə video getmir.
@@ -34,7 +36,7 @@ const KOK = path.resolve(__dirname, "..", "dil");
 const SES = path.resolve(__dirname, "..", "ses-server");
 const lowerAz = s => String(s).replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase();
 const SAIT = "aıoueəiöü", QALIN = "aıou";
-const SERT = new Set(["turk", "herf", "dil", "qisaltma", "yazilis"]), YUMSAQ = new Set(["yazi", "namelum"]);
+const SERT = new Set(["turk", "herf", "dil", "qisaltma", "yazilis", "say"]), YUMSAQ = new Set(["yazi", "namelum"]);
 const YUMSAQ_MAX = 2;
 const sonSait = w => { for (let i = w.length - 1; i >= 0; i--) if (SAIT.includes(w[i])) return w[i]; return ""; };
 const ilkSait = s => { for (const c of s) if (SAIT.includes(c)) return c; return ""; };
@@ -321,10 +323,243 @@ function menbedeVar(adlar, soz) {
   return false;
 }
 
+// --- Say qapısı ------------------------------------------------------------------------------------------------------------------
+// Say qapısı: say tələb edən ifadə rəqəmsiz qala bilməz (sahib, 2026-11-30: «Qaraheybət hadisəsi videosunda "il ötür" yazılır.
+// Neçə il ötür???? Belə səhv olmasın bir daha.»). İş 46401015253: mənbə «…qəzaya uğramasından 5 il ötür» yazmışdı, Gemini başlıqda
+// «illər ötür», qısa başlıqda «il ötür» yazdı — hər söz lüğətdə var, dil qapısı keçirdi.
+//
+// Deterministikdir: model yoxdur, şəbəkə yoxdur. Qaydalar sözlə yox, quruluşla işləyir (.github/dil/<kod>/say.txt):
+//   müddət     vahid (il, ay, gün, həftə, saat, dəqiqə) + «ötür / keçir / sonra / əvvəl …» — önündə say olmalıdır: «5 il ötür».
+//   qeyri-müəyyən  «illər ötür», «günlər sonra» — say mətndən bilinirsə keçmir (bilinmirsə olar: «illər sonra qayıtdı»).
+//   sayğac     «nəfər» yalnız sayla: «3 nəfər», «bir neçə nəfər».
+//   illik      «100 illiyi» — saysız «illiyi» olmur; «ildönümü» — say bilinəndə saysız olmur.
+// Say haradan bilinir (uydurulmur):
+//   1) eyni quruluş başlıqda, mətndə və ya mənbədə sayla yazılıb («5 il ötür») — tək bir say varsa odur;
+//   2) «il ötür / il keçir» üçün: mətndə və mənbədə tək bir tam tarix var («2021-ci il noyabrın 30-u») — bu günə (Bakı vaxtı) qədər
+//      dolan illərin sayı; «ildönümü» üçün tək bir il kifayətdir.
+//   İkisi də varsa və fərqlidirsə say bilinmir: heç nə yazılmır, ifadə keçmir.
+// doldur() bilinən sayı yerinə yazır; bilinməyən sayla ifadə «say» sinfi ilə qayıdır (dil-yoxla.cjs: sərt sinif, video getmir).
+// Bu sinif Gemini-yə düzəlişə göndərilmir: modeldən rəqəm istənilmir.
+const DS = (() => {
+  const BAKI_MS = 4 * 3600e3;
+  const SAY_MECBURI = new Set(["az"]);
+
+  // say.txt → qaydalar. Mecburi dildə fayl oxunmasa xəta (qapı bağlı); başqa dildə fayl yoxdursa null (yoxlanmır).
+  const kes = new Map();
+  function qayda(kod = "az", { kok = KOK } = {}) {
+    const f = path.join(kok, String(kod), "say.txt");
+    if (kes.has(f)) return kes.get(f);
+    let ham;
+    try { ham = fs.readFileSync(f, "utf8"); }
+    catch (e) { if (SAY_MECBURI.has(String(kod))) throw new Error(`say.txt oxunmadı (${e.code || e.message})`); kes.set(f, null); return null; }
+    const q = {};
+    for (const line of ham.split(/\r?\n/)) {
+      const m = line.replace(/#.*/, "").match(/^\s*([a-z]+)\s*:\s*(.+?)\s*$/);
+      if (m) (q[m[1]] ||= []).push(...lowerAz(m[2]).split(/\s+/));
+    }
+    for (const k of ["vahid", "kecid", "sonra", "evvel", "qeti", "saygac", "say", "kemiyyet", "teyin", "ay"]) if (!q[k]?.length) throw new Error(`say.txt: «${k}» sətri yoxdur`);
+    const vahid = new Map(), cem = new Map(), aile = new Map();
+    for (const x of q.vahid) { const [t, c] = x.split("="); vahid.set(t, t); if (c) cem.set(c, t); }
+    for (const a of ["kecid", "sonra", "evvel"]) for (const w of q[a]) aile.set(w, a);
+    const Q = { vahid, cem, aile, qeti: new Set(q.qeti), saygac: new Set(q.saygac), say: new Set(q.say), kemiyyet: new Set(q.kemiyyet), teyin: new Set(q.teyin), ay: q.ay,
+      ildonumu: q.ildonumu || [], illik: new Set(q.illik || []), son: new Set(q.son || []) };
+    kes.set(f, Q);
+    return Q;
+  }
+
+  // Sözlər və ədədlər yerləri ilə. Ədəd: «5», «3,5», «5-6», şəkilçi ilə «5-ci», «14-ü».
+  const TOK = /\d+(?:[.,]\d+)*(?:[-–]\d+(?:[.,]\d+)*)?(?:-\p{L}+)?|\p{L}[\p{L}'’]*(?:-\p{L}+)*/gu;
+  function sozler(text) {
+    return [...String(text).matchAll(TOK)].map(m => {
+      const s = m[0], lw = lowerAz(s), num = /^\d/.test(s);
+      return { s, lw, i: m.index, son: m.index + s.length, num, ek: num && /-\p{L}+$/u.test(lw), sira: (num && /-c[iıuü]$/.test(lw)) || (!num && /(?:[iıuü]nc[iıuü])$/.test(lw)) };
+    });
+  }
+  const bitisik = (t, a, b) => /^[^\S\n]+$/.test(t.slice(a.son, b.i));
+  // Say: xalis ədəd («5», «5-6») və ya say sözü («iki», «bir-iki»). kem: qeyri-müəyyən kəmiyyət də sayılır («bir neçə», «çox»).
+  const saydir = (Q, x, kem = true) => (x.num && !x.ek) || (!x.num && x.lw.split("-").some(p => Q.say.has(p) || (kem && Q.kemiyyet.has(p))));
+  const teyindir = (Q, x) => x.sira || Q.teyin.has(x.lw);
+  const cumleOf = (t, i) => {
+    const a = Math.max(t.lastIndexOf(".", i - 1), t.lastIndexOf("!", i - 1), t.lastIndexOf("?", i - 1), t.lastIndexOf("\n", i - 1)) + 1;
+    const m = t.slice(i).search(/[.!?\n]/), b = m < 0 ? t.length : i + m + 1;
+    const c = t.slice(a, b).trim();
+    return c.length > 140 ? c.slice(0, 140) + "…" : c;
+  };
+
+  // Sıra sayının şəkilçisi: 5-ci, 3-cü, 6-cı, 9-cu, 10-cu, 20-ci, 100-cü.
+  function siraSek(n) {
+    n = Math.abs(Math.trunc(Number(n))) || 0;
+    if (n && n % 1000000 === 0) return "cu";
+    if (n && n % 1000 === 0) return "ci";
+    if (n && n % 100 === 0) return "cü";
+    if (n % 10 === 0) return ["cı", "cu", "ci", "cu", "cı", "ci", "cı", "ci", "ci", "cı"][Math.floor(n / 10) % 10];
+    return ["", "ci", "ci", "cü", "cü", "ci", "cı", "ci", "ci", "cu"][n % 10];
+  }
+
+  // Mətndəki tarixlər: tam tarixlər [{ y, m, d }] və adı çəkilən illər.
+  function tarixler(text, Q) {
+    const t = lowerAz(text), AY = Q.ay.join("|"), tam = [], iller = new Set();
+    const ayNo = s => Q.ay.findIndex(a => s.startsWith(a)) + 1;
+    const elave = (y, m, d) => { y = +y; m = +m; d = +d; if (y >= 1800 && y <= 2100 && m >= 1 && m <= 12 && d >= 1 && d <= 31) tam.push({ y, m, d }); };
+    for (const m of t.matchAll(new RegExp(`(\\d{4})-c[iıuü] il(?:in|də)?\\s+(\\d{1,2})(?:-\\p{L}+)?\\s+(${AY})`, "gu"))) elave(m[1], ayNo(m[3]), m[2]);
+    for (const m of t.matchAll(new RegExp(`(\\d{4})-c[iıuü] il(?:in|də)?\\s+(${AY})\\p{L}*\\s+(\\d{1,2})`, "gu"))) elave(m[1], ayNo(m[2]), m[3]);
+    for (const m of t.matchAll(new RegExp(`(\\d{1,2})(?:-\\p{L}+)?\\s+(${AY})\\p{L}*\\s+(\\d{4})`, "gu"))) elave(m[3], ayNo(m[2]), m[1]);
+    for (const m of t.matchAll(/(?<![\d.])(\d{1,2})[./](\d{1,2})[./](\d{4})(?![\d.])/g)) elave(m[3], m[2], m[1]);
+    for (const m of t.matchAll(/(?<![\d.,])(1[89]\d\d|20\d\d)(?:-c[iıuü])?\s+il/g)) iller.add(+m[1]);
+    for (const x of tam) iller.add(x.y);
+    const gor = new Set();
+    return { tam: tam.filter(x => { const k = `${x.y}-${x.m}-${x.d}`; if (gor.has(k)) return false; gor.add(k); return true; }), iller };
+  }
+  const bugun = ms => { const d = new Date((Number.isFinite(ms) ? ms : Date.now()) + BAKI_MS); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() }; };
+
+  // İstinad mətnlərindəki (başlıq, mətn, mənbə) saylı quruluşlar və tarixlər.
+  function istinad(metnler, Q) {
+    const muddet = [], saygac = [], sira = [], illik = [];
+    for (const t of metnler.map(x => String(x ?? "")).filter(Boolean)) {
+      const T = sozler(t);
+      T.forEach((x, i) => {
+        const o = T[i - 1], n = T[i + 1];
+        if (!o || !bitisik(t, o, x) || !saydir(Q, o, false)) {
+          if (o && bitisik(t, o, x) && o.num && o.sira && Q.ildonumu.some(k => x.lw.startsWith(k))) sira.push(o.lw.replace(/-.*/, ""));
+          return;
+        }
+        if (Q.vahid.has(x.lw) && n && bitisik(t, x, n) && Q.aile.has(n.lw)) muddet.push({ vahid: x.lw, aile: Q.aile.get(n.lw), n: o.lw });
+        else if (Q.saygac.has(x.lw)) saygac.push({ n: o.lw, sonraki: n && bitisik(t, x, n) ? n.lw.slice(0, 4) : "" });
+        else if (Q.illik.has(x.lw)) illik.push(o.lw);
+        else if (Q.ildonumu.some(k => x.lw.startsWith(k))) sira.push(o.lw);
+      });
+    }
+    return { muddet, saygac, sira, illik, tarix: tarixler(metnler.join("\n"), Q) };
+  }
+  const tek = list => { const s = [...new Set(list)]; return s.length === 1 ? s[0] : null; };
+
+  // Tarixdən hesab: dolan illər (tam tarix lazımdır) və ya ildönümünün sırası (il kifayətdir). Yalnız keçmiş tarix; tək bir il olmalıdır.
+  function hesabla(R, ms, ildonumu = false) {
+    const b = bugun(ms), iller = [...R.tarix.iller].filter(y => y < b.y);                 // bu ilin özü («2026-cı il») hadisənin ili deyil
+    if (iller.length !== 1) return null;
+    if (ildonumu) return { n: b.y - iller[0], esas: `${iller[0]} → ${b.y}` };
+    const tam = R.tarix.tam.filter(x => x.y === iller[0]);
+    if (tam.length !== 1) return null;
+    const x = tam[0], n = b.y - x.y - (b.m < x.m || (b.m === x.m && b.d < x.d) ? 1 : 0);
+    const iki = v => String(v).padStart(2, "0");
+    return n >= 1 ? { n, esas: `${x.y}-${iki(x.m)}-${iki(x.d)} → ${b.y}-${iki(b.m)}-${iki(b.d)}` } : null;
+  }
+  // Bilinən say: { n, esas } | null. yazili — istinaddakı saylar, hes — tarixdən hesab (ola bilər null).
+  function bilinen(yazili, hes) {
+    const y = tek(yazili), cox = new Set(yazili).size > 1;
+    if (cox) return null;
+    if (y != null && hes && /^\d+$/.test(y) && +y !== hes.n) return null;                 // mənbə bir say deyir, tarix başqa
+    if (y != null) return { n: y, esas: `mətndə və ya mənbədə sayla yazılıb${hes ? `; tarixdən də ${hes.n} (${hes.esas})` : ""}` };
+    return hes ? { n: String(hes.n), esas: `tarixdən hesablandı: ${hes.esas}` } : null;
+  }
+
+  // Mətnin saysız ifadələri: [{ soz, nov: "say", teklif, cumle, esas, evez: { i, son, yeni } | null }].
+  //   ctx.istinad  videonun başqa yazıları (başlıq üçün mətn, qısa başlıq üçün başlıq və mətn)
+  //   ctx.menbe    mənbə mətni
+  //   ctx.tarix    bu gün (ms); verilməsə indi
+  function yoxla(text, ctx = {}) {
+    const Q = qayda(ctx.dil || "az", ctx);
+    if (!Q) return [];
+    const t = String(text ?? ""), T = sozler(t), out = [];
+    let R = null;
+    const ref = () => (R ||= istinad([t, ...(ctx.istinad || []), ctx.menbe || ""], Q));
+    const elave = (soz, x, bil, yeni, teklif) => out.push({ soz, nov: "say", teklif: bil ? teklif : "", cumle: cumleOf(t, x.i), esas: bil?.esas || "",
+      evez: bil ? { i: x.i, son: x.son, yeni } : null });
+    T.forEach((x, i) => {
+      const o = T[i - 1] && bitisik(t, T[i - 1], x) ? T[i - 1] : null, n = T[i + 1] && bitisik(t, x, T[i + 1]) ? T[i + 1] : null;
+      // Say sözün önündə və ya bir söz əvvəl ola bilər: «40 metrik ton», «3 tam gün sonra».
+      const oo = o && T[i - 2] && bitisik(t, T[i - 2], o) ? T[i - 2] : null;
+      const sayli = o && (saydir(Q, o) || teyindir(Q, o) || (oo && saydir(Q, oo)));
+      if (/[«“"'‘„]/.test(t[x.i - 1] || "")) return;                                    // dırnaqda başlayan ad: «Gün keçdi» filmi
+      // Müddət: «il ötür», «gün sonra» (saysız tək forma) və «illər ötür» (qeyri-müəyyən cəm).
+      const v = Q.vahid.get(x.lw), c = Q.cem.get(x.lw);
+      if ((v || c) && n && Q.aile.has(n.lw)) {
+        if ((v && sayli) || (c && !Q.qeti.has(n.lw))) return;
+        const a = Q.aile.get(n.lw), vh = v || c;
+        const bil = bilinen(ref().muddet.filter(q => q.vahid === vh && q.aile === a).map(q => q.n), vh === "il" && a === "kecid" ? hesabla(ref(), ctx.tarix) : null);
+        if (c && !bil) return;                                                             // «illər sonra»: say bilinmir — olar
+        const soz = `${x.s} ${n.s}`;
+        // «uzun illər ötür» → «5 il ötür»: qeyri-müəyyən təyin də əvəz olunur.
+        const bas = c && o && Q.kemiyyet.has(o.lw) ? o : x;
+        elave(c && bas !== x ? `${o.s} ${soz}` : soz, { i: bas.i, son: x.son }, bil, bil && `${bil.n} ${vh}`, bil && `${bil.n} ${vh} ${n.s}`);
+        return;
+      }
+      // Sayğac: «nəfər».
+      if (Q.saygac.has(x.lw)) {
+        if (sayli) return;
+        const hamisi = ref().saygac, uygun = n ? hamisi.filter(q => q.sonraki && q.sonraki === n.lw.slice(0, 4)) : [];
+        const bil = bilinen((uygun.length ? uygun : hamisi).map(q => q.n), null);
+        elave(n ? `${x.s} ${n.s}` : x.s, x, bil, bil && `${bil.n} ${x.s}`, bil && `${bil.n} ${x.s}${n ? ` ${n.s}` : ""}`);
+        return;
+      }
+      // «illiyi»: yalnız sayla.
+      if (Q.illik.has(x.lw)) {
+        if (o && saydir(Q, o, false)) return;
+        const bil = bilinen(ref().illik, hesabla(ref(), ctx.tarix, true));
+        elave(x.s, x, bil, bil && `${bil.n} ${x.s}`, bil && `${bil.n} ${x.s}`);
+        return;
+      }
+      // «ildönümü»: say bilinəndə saysız olmur.
+      if (Q.ildonumu.some(k => x.lw.startsWith(k))) {
+        if (o && (o.sira || saydir(Q, o, false))) return;
+        const bil = bilinen(ref().sira, hesabla(ref(), ctx.tarix, true));
+        if (!bil || !/^\d+$/.test(bil.n)) return;
+        const s = `${bil.n}-${siraSek(bil.n)} ${x.s}`;
+        elave(x.s, x, bil, s, s);
+      }
+    });
+    return out;
+  }
+
+  // Bilinən sayı yerinə yazır: { text, duzelis: [{ evvel, sonra, esas }], qalan: [yoxla()-nın sayı bilinməyən nəticələri] }.
+  function doldur(text, ctx = {}) {
+    let t = String(text ?? "");
+    const tap = yoxla(t, ctx), duzelis = [];
+    for (const x of tap.filter(x => x.evez).sort((a, b) => b.evez.i - a.evez.i)) {
+      t = t.slice(0, x.evez.i) + x.evez.yeni + t.slice(x.evez.son);
+      duzelis.unshift({ evvel: x.soz, sonra: x.teklif, esas: x.esas });
+    }
+    return { text: t, duzelis, qalan: tap.filter(x => !x.evez) };
+  }
+
+  // Qısa başlıq başlıqdan ayrı yaranır (Gemini cavabının ayrı sahəsi) — mənanı itirə bilməz. Səbəb (sətir) və ya "" — uyğundur.
+  //   rəqəm     qısa başlıqdakı hər rəqəm başlıqda, mətndə və ya mənbədə olmalıdır;
+  //   ad        cümlə ortasında böyük hərflə yazılan söz (ad) başlıqda, mətndə və ya mənbədə olmalıdır — yeni ad yeni iddiadır;
+  //   son       bağlayıcı ilə bitmir («… və», «… isə»): cümlə yarımçıq kəsilib.
+  // Sinonim uyğunsuzluq deyil («aşkarlanıb» → «tapıldı»): 28–30.11-in qısa başlıqlarının dörddə biri başlıqdakı sözü başqa sözlə
+  // deyirdi, məna itmirdi — hər sözün başlıqda olmasını tələb edən qayda onları da atardı.
+  const REQEM = /\d+(?:[.,]\d+)*/g;
+  const reqemNorm = s => s.replace(/[.,](?=\d{3}(?!\d))/g, "").replace(",", ".");
+  const reqemler = s => new Set((String(s ?? "").match(REQEM) || []).map(reqemNorm));
+  function yarimciq(text, ctx = {}) {
+    const Q = qayda(ctx.dil || "az", ctx);
+    if (!Q) return "";
+    const T = sozler(String(text ?? "").replace(/[\s.!?…:;,«»"“”()–—-]+$/u, ""));
+    const son = T[T.length - 1];
+    return son && !son.num && Q.son.has(son.lw) ? son.s : "";
+  }
+  function qisaUygun(qisa, { title = "", text = "", menbe = "", dil = "az", kok } = {}) {
+    const Q = qayda(dil, { kok });
+    if (!Q) return "";
+    const hamisi = `${title}\n${text}\n${menbe}`;
+    const var_ = reqemler(hamisi), yox = [...reqemler(qisa)].filter(n => !var_.has(n));
+    if (yox.length) return `başlıqda, mətndə və mənbədə olmayan rəqəm: ${yox.slice(0, 3).join(", ")}`;
+    const adlar = new Set();
+    for (const x of sozler(hamisi)) if (!x.num) { const sk = skelet(x.s); if (sk.length >= 3) adlar.add(sk); }
+    const yad = sozler(qisa).filter((x, i) => i > 0 && !x.num && x.s.length >= 3 && /^\p{Lu}\p{Ll}/u.test(x.s) && !menbedeVar(adlar, x.s)).map(x => x.s);
+    if (yad.length) return `başlıqda, mətndə və mənbədə olmayan ad: ${yad.slice(0, 3).map(x => `«${x}»`).join(", ")}`;
+    const y = yarimciq(qisa, { dil, kok });
+    return y ? `yarımçıq bitir: «${y}»` : "";
+  }
+  return { qayda, yoxla, doldur, qisaUygun, yarimciq, reqemler, tarixler, hesabla, siraSek, sozler };
+})();
+
 // Mətnin şübhəli sözləri: [{ soz, nov, teklif, cumle }] və sayğac { soz, herf, schwa }.
 //   opt.menbe   mənbə mətni: oradakı ad şübhəli sayılmır.
 //   opt.oxunus  false — yalnız yazı yoxlanır (başlıq oxunmur: qısaltmanın oxunuşu yoxlanmır).
 //   opt.son     true — son qapı (mənbə əldə yoxdur): böyük hərflə başlayan naməlum söz ad sayılır, seçimdə mənbə ilə yoxlanıb.
+//   opt.istinad videonun başqa yazıları, opt.sayMenbe (yoxdursa opt.menbe), opt.tarix — say qapısı üçün (DS.yoxla).
+//   opt.say     false — say qapısı işləmir.
 function sozleriYoxla(text, opt = {}) {
   const L = opt.lugat || lugat(opt.dil || "az", opt);
   const adlar = menbeAdlari(opt.menbe);
@@ -399,6 +634,10 @@ function sozleriYoxla(text, opt = {}) {
       elave(w, "namelum", "", cumle);
     }
   }
+  // Say qapısı: «il ötür», «nəfər ölüb» — say yoxdur. say.txt oxunmasa xəta atılır (qapı bağlı).
+  // opt.sayMetn: oxunan hissələr cümlənin ortasından bölünür («…qəzadan 5» / «il ötür.») — say qapısı onları birləşdirilmiş oxuyur.
+  if (opt.say !== false) for (const x of DS.yoxla(opt.sayMetn ?? t, { dil: opt.dil || "az", kok: opt.kok, istinad: opt.istinad, menbe: opt.sayMenbe ?? opt.menbe, tarix: opt.tarix }))
+    elave(x.soz, "say", x.teklif, x.cumle);
   return { subheli, say };
 }
 
@@ -414,8 +653,9 @@ function hokm(subheli, say, opt = {}) {
   const kokSay = new Set(yumsaq.map(x => lowerAz(x.soz).slice(0, 4))).size;
   const kecir = !sert.length && kokSay <= (opt.yumsaqMax ?? YUMSAQ_MAX);
   return { subheli: hamisi, soz: say.soz, kecir, sebeb: kecir ? "" : izah({ subheli: sert.length ? sert : yumsaq }),
-    // Gemini-yə bir dəfə qaytarmağa dəyərmi: keçsə də yazı səhvinə oxşayan, naməlum və ya xarici yazılışlı söz var.
-    duzelt: !kecir || yumsaq.length > 0 || hamisi.some(x => x.nov === "xarici" || x.nov === "kalka") };
+    // Gemini-yə bir dəfə qaytarmağa dəyərmi: keçsə də yazı səhvinə oxşayan, naməlum və ya xarici yazılışlı söz var. «say» sinfi
+    // düzəlişə getmir: modeldən rəqəm istənilmir (sayı bilinən ifadəni DS.doldur() özü yazır).
+    duzelt: sert.some(x => x.nov !== "say") || yumsaq.length > 0 || hamisi.some(x => x.nov === "xarici" || x.nov === "kalka") };
 }
 function yaziYoxla(text, opt = {}) {
   const r = sozleriYoxla(text, opt);
@@ -423,7 +663,7 @@ function yaziYoxla(text, opt = {}) {
 }
 // Başlıq və mətn birlikdə (videonun yazısı): başlıq ekranda yazılır, oxunmur — oxunuşu yoxlanmır; mətn həm yazılır, həm oxunur.
 function metnYoxla({ basliq = "", metn = "", menbe = "" }, opt = {}) {
-  const b = sozleriYoxla(basliq, { ...opt, menbe, oxunus: false }), m = sozleriYoxla(metn, { ...opt, menbe });
+  const b = sozleriYoxla(basliq, { ...opt, menbe, oxunus: false, istinad: [metn], sayMetn: undefined }), m = sozleriYoxla(metn, { ...opt, menbe, istinad: [basliq] });
   const gor = new Set(m.subheli.map(x => `${x.nov}|${lowerAz(x.soz)}`));
   const subheli = [...m.subheli, ...b.subheli.filter(x => !gor.has(`${x.nov}|${lowerAz(x.soz)}`)).map(x => ({ ...x, yer: "basliq" }))];
   return hokm(subheli, { soz: b.say.soz + m.say.soz, herf: b.say.herf + m.say.herf, schwa: b.say.schwa + m.say.schwa }, opt);
@@ -507,7 +747,8 @@ function adQoru(evvel, sonra, opt = {}) {
 
 // Şübhəli sözlərin bir sətirlik izahı (jurnal və Gemini-yə göstəriş üçün).
 const NOV_AD = { turk: "türkcə söz", herf: "hərf səhvi və ya nöqtəsiz yazılış", dil: "mətn Azərbaycan dilində deyil", qisaltma: "oxunuşu bilinməyən qısaltma",
-  yazilis: "oxunuşu bilinməyən yazılış", yazi: "yazı səhvi ola bilər", ad: "lüğətdə və mənbədə olmayan ad", xarici: "xarici yazılışlı ad", namelum: "lüğətdə yoxdur", kalka: "hərfi tərcümə (kalka)" };
+  yazilis: "oxunuşu bilinməyən yazılış", yazi: "yazı səhvi ola bilər", ad: "lüğətdə və mənbədə olmayan ad", xarici: "xarici yazılışlı ad", namelum: "lüğətdə yoxdur", kalka: "hərfi tərcümə (kalka)",
+  say: "say tələb edən ifadə rəqəmsizdir" };
 const izah = r => r.subheli.slice(0, 12).map(x => `«${x.soz}» — ${NOV_AD[x.nov]}${x.teklif ? ` (${x.teklif})` : ""}`).join("; ")
   + (r.subheli.length > 12 ? `; və daha ${r.subheli.length - 12}` : "");
 
@@ -532,7 +773,9 @@ const varmi = (kod, { kok = KOK } = {}) => MECBURI.has(String(kod)) || (/^[a-z]{
 function videoYoxla(m, opt = {}) {
   const metn = [...new Set([m.text, ...(m.oxunan || []), ...(m.yazilar || [])].filter(Boolean).map(String))].join("\n");
   // Qısa başlıq (ekranda iri yazılır; xeber.json «qisa») başlıq kimi yoxlanır.
-  return metnYoxla({ basliq: [m.title, m.qisa].filter(Boolean).join("\n"), metn, menbe: opt.menbe || "" }, { son: true, ...opt });
+  // Say qapısının mənbəsi: kanal və hesab videosunda paylaşımın mətni xeber.json-dadır (esli.metn) — «illər ötür»ün sayı oradan bilinir.
+  const sayMetn = [m.text, (m.oxunan || []).join(" "), (m.yazilar || []).join(" ")].filter(Boolean).map(String).join("\n");
+  return metnYoxla({ basliq: [m.title, m.qisa].filter(Boolean).join("\n"), metn, menbe: opt.menbe || "" }, { son: true, sayMenbe: m.sayMenbe || "", sayMetn, ...opt });
 }
 
 function main(argv = process.argv.slice(2)) {
@@ -543,7 +786,10 @@ function main(argv = process.argv.slice(2)) {
     if (mode === "yoxla" && a) r = yaziYoxla(oxu(a), { menbe: b ? oxu(b) : "" });
     else if (mode === "video" && a) {
       const m = JSON.parse(oxu(a)), kod = String(m.lang || "az");
-      if (b) { try { const q = JSON.parse(oxu(b)).qisa; if (q && !m.qisa) m.qisa = String(q); } catch {} }   // xeber.json: qısa başlıq
+      if (b) {                                                                             // xeber.json: qısa başlıq, paylaşımın mətni
+        try { const x = JSON.parse(oxu(b)); if (x.qisa && !m.qisa) m.qisa = String(x.qisa); if (x.esli?.metn) m.sayMenbe = String(x.esli.metn); } catch {}
+      }
+      if (m.qisa) console.log(`dil qapısı: qısa başlıq — «${m.qisa}»`);                    // jurnalda qalır: həftəlik ölçü üçün
       if (process.env.VIDEO_DIL_QAPI === "0") { console.log("dil qapısı: söndürülüb (VIDEO_DIL_QAPI=0)"); return 0; }
       if (!varmi(kod)) { console.log(`dil qapısı: «${kod}» dilinin lüğəti yoxdur — yoxlanmır`); return 0; }
       r = videoYoxla(m, { dil: kod });
@@ -564,4 +810,4 @@ function main(argv = process.argv.slice(2)) {
 if (require.main === module) process.exitCode = main();
 
 module.exports = { lugat, varmi, MECBURI, boyukBasla, duzelir, yol, taniyir, turkdur, oxsar, noqteli, yaziYoxla, metnYoxla, videoYoxla, izah, skelet, sade, menbedeVar, menbeAdlari, adQoru, YAZDIR,
-  lowerAz, NOV_AD, SERT, YUMSAQ, YUMSAQ_MAX, KOK };
+  lowerAz, NOV_AD, SERT, YUMSAQ, YUMSAQ_MAX, KOK, DS };
