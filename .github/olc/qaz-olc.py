@@ -38,7 +38,7 @@ for run in runs:
         arts = api(f"actions/runs/{rid}/artifacts").get("artifacts", [])
         a = next((x for x in arts if x["name"] == "video-xeber" and not x["expired"]), None)
         if not a: continue
-        z = zipfile.ZipFile(io.BytesIO(api(a["archive_download_url"], raw=True)))
+        z = zipfile.ZipFile(io.BytesIO(subprocess.run(["curl", "-sfL", "-H", f"authorization: Bearer {TOK}", a["archive_download_url"]], capture_output=True, timeout=300, check=True).stdout))
         x = json.loads(z.read("xeber.json"))
         q = x.get("ses_qrup") or {}
         if "dil" not in q: continue
