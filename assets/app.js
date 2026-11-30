@@ -2590,7 +2590,7 @@ function trafficView() {
 // modulun şəbəkədən gəlişi gözlənmir (sahib 2026-11-24: «gözqırpımı … ən peşəkar və innovativ üsullarla»). Yalnız basılan düymənin
 // modulu: ilk açılışa sorğu əlavə olunmur. import() eyni modulu ikinci dəfə soruşmur. Videolent: modulla birgə videoların siyahısı da
 // (lent.js load — yaddaşda qalır): lent açılanda siyahı artıq yoldadır (sahib 2026-11-25: «videolent bir neçə saniyəyə açılır»).
-const INTENT = [['[data-act="reels"]', () => import("./lent.js?v=1").then(m => m.load()).catch(() => {})], ['[data-act="follow"]', () => import("./follow.js?v=8").catch(() => {})],
+const INTENT = [['[data-act="reels"]', () => import("./lent.js?v=1").then(m => m.load()).catch(() => {})], ['[data-act="follow"]', () => import("./follow.js?v=9").catch(() => {})],
   ['[data-act="dinle"]', () => import(`${ASSET}dinle.js`).catch(() => {})], ['a[href="#/tixac"]', tixLoad]];
 const INTENT_DONE = new Set();
 function intent(e) {
@@ -3053,7 +3053,7 @@ function onClick(e) {
   else if (act === "clear-saved") { if (confirm("Bütün seçilmişlər silinsin?")) { storage.removeItem(SAVE_KEY); renderView(); } }
   else if (act === "find") { $("#sitehead")?.classList.add("q-open"); const q = $("#q"); q?.focus(); q?.scrollIntoView({ block: "center" }); }
   else if (act === "reels") { e.preventDefault(); import("./lent.js?v=1").then(m => m.open(S)).catch(() => {}); }
-  else if (act === "follow") import("./follow.js?v=8").then(m => m.openFollow(t, trackEvent, chromeLink)).catch(() => alert("İzləmə paneli açılmadı. Yenidən cəhd edin."));
+  else if (act === "follow") import("./follow.js?v=9").then(m => m.openFollow(t, trackEvent, chromeLink)).catch(() => alert("İzləmə paneli açılmadı. Yenidən cəhd edin."));
   else if (act === "lang") { S.langOpen = !S.langOpen; renderTopbar(); }
   else if (act === "motion") toggleMotion();
   else if (act === "tix-ani-off") { storage.setItem(ANI_KEY, JSON.stringify([...aniOff(), t.dataset.ani].slice(-10))); renderTixAlert(null); }
