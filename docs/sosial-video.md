@@ -557,6 +557,45 @@ Sahib: «Valyuta lazımsızdır, tıxac real vaxtda dəyərlidir. Hava gündə 1
 - Jurnalda: `hesab videosu: @hesab — … mövzu avto, maraq balı 5/5 (hədd 4) — səbəb → başlıq`; rədd: `ötürülür (maraq balı 2/5 (hədd 4) — səbəb)`. Girişdə (`xeber.json`): `maraq`, `maraq_sebeb`.
 - **Siyahıdan çıxarılanlar (30 noyabr):** mercedes_centr05, zheki444, kreginaaa (`aktiv: false`, səbəbi ilə) — sahibin «mənasız» saydığı günün hesabları.
 
+## Təzəlik: hadisə videosu gec getmir (koordinator, 2026-11-30)
+
+Sahibin sualı (2026-11-30): «baş vermiş hadisələrin xəbər paylaşımlarımız gec verilmir ki?» Daimi göstəriş (2026-11-29): «Ən son maraqlı hadisəni müəyyən edib ən tez həmin videonu yerləşdirmək lazımdır».
+
+### Ölçü (27.11 16:00 — 30.11 17:20 UTC, 219 iş, Instagram və ya Facebook-a gedən 104 video)
+
+Hər video üçün: mənbədə çıxma vaxtı (xəbərin, paylaşımın, postun dərci — `xeber.json` `publishedAt`), bizdə görünmə vaxtı (sayt xəbəri: main-in `data/news.json` tarixçəsində ilk commit; X: `data/reels.json` tarixçəsində ilk commit; kanal və dünya: mənbədən sonrakı ilk iş), namizəd olma vaxtı (sayt xəbəri: seçildiyi qaydanın mənbə həddinə çatdığı commit), seçən işin başlanğıcı, «seçildi», montajın sonu («Videonu yoxla») və platformaya çıxma sətri. Dəqiqə, median / 90-cı faiz:
+
+| Növ | Say | Cəmi | Mənbə → bizdə | Bizdə → namizəd | Namizəd → seçən iş (növbə) | İş → seçim | Seçim → montaj | Montaj → platforma |
+|---|---|---|---|---|---|---|---|---|
+| Qaynar hadisə | 3 | 12 / 46 | 9 / 41 | 0 / 0 | 0 / 0 | 1 / 8 | 2 / 2 | 2 / 2 |
+| Sayt xəbəri (öz görüntüsü ilə) | 26 | 59 / 149 | 13 / 101 | 0 / 11 | 21 / 91 | 1 / 7 | 3 / 4 | 3 / 6 |
+| Yerli kanal (Telegram, Instagram) | 34 | 79 / 522 | 10 / 18 | — | 60 / 510 | 1 / 5 | 2 / 3 | 2 / 3 |
+| Dünya | 15 | 11 / 383 | 18 / 30 | — | 0 / 345 | 1 / 6 | 3 / 4 | 2 / 3 |
+| X | 19 | 655 / 1530 | 67 / 861 | — | 480 / 783 | 1 / 3 | 2 / 3 | 2 / 2 |
+
+**Nəticə.** Montaj, qapılar və platforma birlikdə 5–7 dəqiqədir — səbəb onlar deyil. Əsas hissə **növbədir**: namizəd hazır olandan sonra saatlarla gözləyirdi, çünki sıra yaşa baxmırdı — kanalda «baxış ÷ max(1 saat, yaş)», X-də eyni, 12 saat (X), 12/48 saat (kanal), 96 saat (dünya) həddi ilə; baxışı yığılmış köhnə paylaşım ilk saatın təzə paylaşımını qabaqlayırdı. Ən pis nümunələr: kanal «Sumqayıtda metal zavodunda partlayışdan sonra yanğın başlayıb» — 644 dəq (növbə 629); X «Beşiktaş Başkanı Serdal Adalı…» — 2 020 dəq. İkinci hissə **aşkarlamadır**: kanalda «mənbədən sonrakı ilk iş» 10 dəqiqədir, amma 31 Telegram kanalından dövrədə yalnız 8-i oxunurdu və yalnız platformanın arası (30/45 dəq) dolanda — kanal təxminən 2 saatda bir oxunurdu (cədvəldə bu, növbəyə düşür); X-də video siyahıya (`data/reels.json`) paylaşımdan median 104 dəqiqə sonra düşür (1 552 yeni video: 25%-i 60 dəqiqədə, 73%-i 180 dəqiqədə) — X yazıcısının işidir (`oz_x.py`), bu qayda onu dəyişmir. Dünya videolarının 8-inin yaşı 0–6 dəqiqə görünürdü: siyahıda vaxtı olmayan video seçim anının vaxtını alırdı.
+
+**Erkən siqnal (X).** Siyahıya ilk düşəndə yaşı ≤ 90 dəqiqə olan və ən az 10 saat izlənən 601 videoda ilk baxış sürəti (baxış ÷ max(30 dəq, yaş)) son baxışın sırasını Spearman 0,62 ilə deyir (ilk baxış sayı 0,59); son baxışa görə ilk 10%-in (61) 41-i ilk sürətə görə üst 25%-dədir. Ona görə X-də baxış yığılması gözlənmir: sıra ilk sürətlədir.
+
+### Qayda (`social.cjs` `tezeOptions`, `yasDeq`, `tezlik`)
+
+| | Azərbaycan hadisəsi (sayt xəbəri, qaynar, yerli kanal) | Dünya, X |
+|---|---|---|
+| Hədd — bundan köhnə hadisə videosu getmir | `AZ_YAS_DEQ` 30 dəq | `DX_YAS_DEQ` 180 dəq |
+| Yaş haradan | videonun öz xəbərinin/paylaşımının dərci; gecə (00:00–07:59) dərc olunanın yaşı 08:00-dan (gecə yığını, sahib 2026-11-27) | postun/videonun dərci |
+| Sırada yaşın çəkisi | `tezlik` = 2^(−2·yaş/hədd): təzə 1, həddin yarısında 0,5, həddə 0,25 | eyni |
+
+- **Sayt xəbəri** (`pick`): hadisənin AZ_YAS_DEQ-dən təzə xəbəri olmalıdır; video onunla gedir. Köhnə xəbərlər hadisənin mənbə sayına düşür (hadisənin ilk xəbəri ilə yox — böyük hadisə saytlara tədricən düşür: Beşiktaş, ilk xəbər 21:30, qaynar siqnal 22:26). Bal: mənbə sayı × tamaşaçı marağı × `tezlik`.
+- **Yerli kanal** (`video-kanal.cjs`): paylaşım AZ_YAS_DEQ-dən təzə olmalıdır; platformanın arası yoxdur (gündəlik həddi 16+16 qalır, pəncərənin 15 dəqiqəlik arası da), hər dövrədə bütün Telegram kanalları oxunur (`TELEGRAM_OXU`); sıra baxış sürəti faktiki yaşla (ən az 10 dəq) × `tezlik`.
+- **X** (`video-dunya.cjs` `xNamizedler`): DX_YAS_DEQ-dən təzə; sıra ilk baxış sürəti (baxış ÷ max(30 dəq, yaş)) × `tezlik`.
+- **Dünya** (`video-dunya.cjs` `namizedler`): DX_YAS_DEQ-dən təzə; siyahıda vaxtı olmayan videonun vaxtı səhifədən (`article:published_time`, JSON-LD `datePublished`), tapılmasa namizəd deyil.
+- **Növbə** (`dustur`): təzə Azərbaycan hadisəsi həmişə birinci yoxlanır — onun namizədləri artıq həddən təzədir. Pay dolanda sıra: Azərbaycan, dünya/X, hesab (dünya/X payı da dolubsa Azərbaycan, hesab, dünya/X). Saatın hədəfi (4) köhnə video ilə doldurulmur: həddi keçən hadisə videosu namizəd deyil, yer boş qalır.
+- **Aid deyil:** hesab videosu (xəbər deyil), gündəlik hava videosu, maraqlı rubrika. Əl ilə seçim (`VIDEO_XEBER`) də yaş blokunu keçir.
+- **Jurnal:** seçilən hər hadisə videosu üçün `video: yaş — <növ>, mənbədə N dəq əvvəl (hədd M dəq)`; həddi keçən hadisələr üçün `video: K hadisənin 30 dəqiqədən təzə xəbəri yoxdur…`.
+- **Söndürmə:** `VIDEO_TEZE=0` — əvvəlki həddlər və sıra (çəkisiz, kanalın arası 30/45, dövrədə 8 Telegram kanalı).
+
+**Proqnoz (əvvəlki seçimlərə tətbiq).** Son 3 günün 63 Azərbaycan hadisəsi videosundan 14-ü (22%) seçiləndə 30 dəqiqədən təzə idi (sayt xəbəri 4/26, kanal 8/34, qaynar 2/3); onların paylaşım gecikməsi median 13, p90 31 dəqiqədir. Dünya və X-in 34 videosundan 14-ü 180 dəqiqədən təzə idi (X 2/19). Yerə həddən təzə başqa namizəd gəlib-gəlməyəcəyi keçmiş jurnaldan bilinmir — kanalların hər dövrədə oxunması və təzəliyin sırada çəkisi bunu artırmalıdır; canlı ölçü jurnaldakı «video: yaş» sətrindəndir. Azərbaycan hadisəsi videolarının sayı azala bilər: hədd Variables-da (`AZ_YAS_DEQ`) dəyişir.
+
 ## Tezlik: saatda 3–4 video (sahib, 2026-11-29)
 
 Sahib: «1 saatda 3-4 video getsin» → «saatda instaqram azı 3 çoxu 4 video. facebook 2».
@@ -1894,6 +1933,7 @@ Açar `FB_PAGE_TOKEN` artıq var (social.yml ilə eyni sirr). Açar yoxdursa iş
 | `VIDEO_TEZLIK` | (yeni) | `kohne` — 2026-11-29-dan əvvəlki tezlik bir dəyişənlə: 30 dəqiqə, gündə 30, mənbələrin köhnə hədləri, Facebook növbəsi və Instagram payı yox |
 | `FB_GUNDE`, `FB_ARA_MIN`, `FB_ZEIF_ARA_MIN` | 30, 25, 40 | Facebook Reels: 24 saatda ən çox (rəsmi API həddi 30), güclü video (qaynar, xəbər, kanal, hava) və zəif növ (dünya, X, hesab) son Reels-dən neçə dəqiqə sonra |
 | `VIDEO_DUSTUR` | (açıq) | Gündəlik düstur (2026-11-30): `0` — əvvəlki sıra (öz görüntülü xəbər, X, kanal, dünya, xəbər, hesab) |
+| `VIDEO_TEZE`, `AZ_YAS_DEQ`, `DX_YAS_DEQ`, `TELEGRAM_OXU` | (açıq), 30, 180, 99 | Təzəlik: `0` — əvvəlki qayda; Azərbaycan hadisəsinin və dünya/X-in seçim anında ən böyük yaşı (dəq); dövrədə oxunan Telegram kanalı (təzəlik söndürüləndə 8) |
 | `VIDEO_SAAT_HEDEF`, `AZ_SAATDA`, `DUNYA_X_SAATDA` | 4, 2, 1 | Düstur: Instagram-da saatın hədəfi (ondan sonrakı yer yalnız Azərbaycan hadisəsi), Azərbaycan hadisəsinin və dünya/X-in saatlıq payı |
 | `HESAB_GUNDE`, `HESAB_ARA_MIN`, `HESAB_MARAQ_MIN` | 5, 180, 4 | Hesab videosu: gündə ən çox, iki video arasında dəqiqə, oxşar hesabın videosu üçün maraq balının həddi (1–5) |
 | `FB_HESAB_EHTIYAT` | 6 | Hesab videosu Facebook-a yalnız 24 saatda (`FB_GUNDE` − bu qədər) Reels-dən az gedibsə düşür |

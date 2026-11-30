@@ -22,7 +22,9 @@ const NOW = Date.parse("2026-11-27T06:00:00Z");
 const KANAL = read("tests/fixtures/telegram-kanal.html"), EMBED = read("tests/fixtures/telegram-embed.html");
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "kanal-"));
 const mp4 = (n = 200e3) => { const b = Buffer.alloc(n); b.write("ftypisom", 4, "latin1"); return b; };
-const ENV = { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" };
+// Səhifələr real nümunədir (27.11): paylaşımları NOW-dan saatlarla əvvəldir. Seçimin mexanikası geniş təzəlik həddi ilə yoxlanır;
+// təzəlik qaydasının özü (AZ_YAS_DEQ 30) ayrıca testdədir («kanal: freshness …»).
+const ENV = { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0", AZ_YAS_DEQ: "4320" };
 
 // Sınaq siyahısı: iki Telegram kanalı və iki Instagram hesabı (biri faylı yoxlanmış, biri yox).
 function cfgFile(o = {}) {
@@ -281,7 +283,7 @@ test("kanal: Telegram — the channel's recent videos with enough text, ranked b
 });
 
 test("kanal: the filter — only the video's language, no protocol, war, film or animal-only post, no repeat; official events rank lower, the strong directions higher", () => {
-  const m = { ad: "Oxu.az", kanal: "oxuaze", domen: "oxu.az", sayt: "https://oxu.az/" }, o = K.options({}).telegram, state = { skip: {}, v: {}, tv: {}, topics: [] };
+  const m = { ad: "Oxu.az", kanal: "oxuaze", domen: "oxu.az", sayt: "https://oxu.az/" }, o = K.options(ENV).telegram, state = { skip: {}, v: {}, tv: {}, topics: [] };
   const c = (text, x = {}) => ({ id: "c", platforma: "telegram", m, link: "https://t.me/oxuaze/1", video: "https://cdn4.telesco.pe/file/a.mp4", at: NOW - 3600e3, baxis: 1000, dur: 30, fwd: null, esli: text, metn: K.metnTemiz(text), muellif: "", ...x });
   const LONG = " Hadisə yerinə polis və təcili yardım əməkdaşları cəlb olunub, ərazidə nəqliyyatın hərəkəti müvəqqəti dayandırılıb. Faktla bağlı araşdırma aparılır.";
   const suz = x => K.suz(x, { now: NOW, o, state, policy });
@@ -336,10 +338,14 @@ test("kanal: Instagram — Business Discovery with our key; only reels with a fi
 
 test("kanal: its own pace per platform, counted in the daily 30 and the common gap; TELEGRAM_VIDEO=0 / INSTAGRAM_VIDEO=0 switch it off; VIDEO_TUR=kanal runs it now", async () => {
   // 2026-11-30 (düstur: Azərbaycan hadisəsi saatda 2–3): Telegram 16/gün, ara 30; Instagram 16/gün, ara 45 (29 noyabr: 10/45 və 10/60).
-  assert.deepEqual(K.options({}), { telegram: { on: true, perDay: 16, gapMin: 30, maxAgeH: 12 }, instagram: { on: true, perDay: 16, gapMin: 45, maxAgeH: 48 } });
+  // Təzəlik (2026-11-30, VIDEO_TEZE açıq): platformanın arası yoxdur, hər dövrədə bütün Telegram kanalları oxunur, paylaşım 30 dəqiqədən
+  // təzə olmalıdır; gündəlik hədd qalır. VIDEO_TEZE=0 — əvvəlki ara (30/45) və dövrədə 8 kanal.
+  const saat = { from: 8, to: 23 };
+  assert.deepEqual(K.options({}), { telegram: { on: true, perDay: 16, gapMin: 0, maxAgeH: 12, oxu: 99, azDeq: 30, saat }, instagram: { on: true, perDay: 16, gapMin: 0, maxAgeH: 48, azDeq: 30, saat } });
+  assert.deepEqual(K.options({ VIDEO_TEZE: "0" }), { telegram: { on: true, perDay: 16, gapMin: 30, maxAgeH: 12, oxu: 8 }, instagram: { on: true, perDay: 16, gapMin: 45, maxAgeH: 48 } });
   // Mexanika köhnə rəqəmlərlə (VIDEO_TEZLIK=kohne — 2026-11-29-dək standart).
   const KOHNE = { VIDEO_TEZLIK: "kohne" };
-  assert.deepEqual(K.options(KOHNE), { telegram: { on: true, perDay: 6, gapMin: 90, maxAgeH: 12 }, instagram: { on: true, perDay: 6, gapMin: 120, maxAgeH: 48 } });
+  assert.deepEqual(K.options(KOHNE), { telegram: { on: true, perDay: 6, gapMin: 90, maxAgeH: 12, oxu: 8 }, instagram: { on: true, perDay: 6, gapMin: 120, maxAgeH: 48 } });
   const o = K.options(KOHNE), sec = NOW / 1000;
   assert.deepEqual(K.sira({ tv: {}, iv: {} }, NOW, o), ["telegram", "instagram"]);
   assert.deepEqual(K.sira({ tv: {}, iv: { a: sec - 200 * 60 }, }, NOW, o), ["telegram", "instagram"]);
@@ -363,13 +369,16 @@ test("kanal: its own pace per platform, counted in the daily 30 and the common g
     assert.ok(st.tv[x.id] && st.v[x.id] && st._last, "gündəlik həddə və ümumi fasiləyə sayılır");
     assert.deepEqual([asked, dunya, xv], [1, 0, 0], "düstur (2026-11-30): Azərbaycan hadisəsi (kanal) X-dən və dünyadan əvvəl");
     assert.match(fs.readFileSync(process.env.GITHUB_OUTPUT, "utf8"), /hazir=1\ntur=kanal/);
-    // Növbəti pəncərə: Telegram-ın arası dolmayıb, Instagram vaxtındadır — yenə soruşulur (o, Instagram-ı yoxlayır).
-    await SV.sec(args(NOW + 20 * 60e3, { INSTAGRAM_VIDEO: "0" }));
+    // Növbəti pəncərə, əvvəlki qayda (VIDEO_TEZE=0): Telegram-ın arası dolmayıb, Instagram söndürülüb — kanal soruşulmur.
+    await SV.sec(args(NOW + 20 * 60e3, { INSTAGRAM_VIDEO: "0", VIDEO_TEZE: "0" }));
     assert.equal(asked, 1, "Telegram-ın arası (30 dəq) dolmayıb, Instagram söndürülüb");
     assert.equal(dunya, 1, "növbə dünya videosundadır");
+    // Təzəlik açıq: platformanın arası yoxdur — kanal yenə soruşulur (təzə paylaşım varsa o gedir; gündəlik hədd qalır).
+    await SV.sec(args(NOW + 35 * 60e3, { INSTAGRAM_VIDEO: "0" }));
+    assert.equal(asked, 2, "təzəlik: Telegram-ın arası gözlənmir");
     // Söndürülüb: soruşulmur. VIDEO_TUR=kanal: dərhal, alınmasa başqa növə keçmir.
     await SV.sec(args(NOW + 200 * 60e3, { TELEGRAM_VIDEO: "0", INSTAGRAM_VIDEO: "0" }));
-    assert.equal(asked, 1);
+    assert.equal(asked, 2);
     const st2 = SV.readState("/yoxdur", NOW); let a2 = 0, d2 = 0;
     const r2 = await SV.sec({ ...args(NOW, { VIDEO_TUR: "kanal" }), state: st2, kanal: async a => { a2++; assert.equal(a.zorla, true); return null; }, dunya: async () => { d2++; return null; } });
     assert.deepEqual([r2, a2, d2], [null, 1, 0]);
@@ -611,4 +620,22 @@ test("kanal: the workflow ships the module and the list, passes the switches and
   const doc = read("docs/sosial-video.md");
   assert.ok(doc.includes("«qutab bölməsi ilə razı deyiləm. Baku VS də sosil şəbəkələrdən götürüb öz komentini verib. Biz bunu da etməliyik»") && doc.includes("«A B ni də.. B tək oxuaz la məhdud qalmasın»"));
   assert.ok(!doc.includes("**YouTube, Instagram, TikTok, Telegram pəncərəsi**"));
+});
+
+test("kanal: freshness — a post older than AZ_YAS_DEQ (30) is not a candidate (the night's posts count from 08:00); views per hour use the real age and the age weight, so a fresh post beats an older one that piled up views", () => {
+  const m = { ad: "Oxu.az", kanal: "oxuaze", domen: "oxu.az", sayt: "https://oxu.az/" }, o = K.options({}).telegram, state = { skip: {}, v: {}, tv: {}, topics: [] };
+  const LONG = " Hadisə yerinə polis və təcili yardım əməkdaşları cəlb olunub, ərazidə nəqliyyatın hərəkəti müvəqqəti dayandırılıb. Faktla bağlı araşdırma aparılır.";
+  const c = (deq, x = {}, now = NOW) => ({ id: "c", platforma: "telegram", m, link: "https://t.me/oxuaze/1", video: "https://cdn4.telesco.pe/file/a.mp4", at: now - deq * 60e3, baxis: 1000, dur: 30, fwd: null,
+    esli: `Bakının Xətai rayonunda iki avtomobil toqquşub.${LONG}`, metn: K.metnTemiz(`Bakının Xətai rayonunda iki avtomobil toqquşub.${LONG}`), muellif: "", ...x });
+  const suz = (x, now = NOW, oo = o) => K.suz(x, { now, o: oo, state, policy });
+  assert.deepEqual(suz(c(20)), {});
+  assert.deepEqual(suz(c(31)), { bos: "köhnədir" }, "ölçü: 34 kanal videosunun yaşı median 69 dəq idi");
+  assert.deepEqual(suz(c(31), NOW, K.options({ VIDEO_TEZE: "0" }).telegram), {}, "VIDEO_TEZE=0: 12 saat");
+  assert.deepEqual(suz(c(31), NOW, K.options({ AZ_YAS_DEQ: "45" }).telegram), {});
+  const seher = Date.parse("2026-11-27T04:10:00Z");   // Bakı 08:10; paylaşım 03:30-da
+  assert.deepEqual(suz(c(280, {}, seher), seher), {}, "gecə yığını: yaş 08:00-dan sayılır");
+  // Sıra: 8 dəqiqəlik 2 000 baxış (15 000/saat × 0,69) > 28 dəqiqəlik 6 000 baxış (12 857/saat × 0,27). Əvvəlki qayda (max 1 saat): 2 000 < 6 000.
+  const teze = c(8, { baxis: 2000 }), yigilmis = c(28, { baxis: 6000 });
+  assert.ok(K.bal(teze, NOW, undefined, o) > K.bal(yigilmis, NOW, undefined, o));
+  assert.ok(K.bal(teze, NOW) < K.bal(yigilmis, NOW), "əvvəlki qayda");
 });

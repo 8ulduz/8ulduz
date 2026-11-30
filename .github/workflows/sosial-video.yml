@@ -311,6 +311,13 @@ jobs:
           VIDEO_DUSTUR: ${{ vars.VIDEO_DUSTUR }}
           AZ_SAATDA: ${{ vars.AZ_SAATDA }}
           DUNYA_X_SAATDA: ${{ vars.DUNYA_X_SAATDA }}
+          # Təzəlik (2026-11-30; social.cjs tezeOptions): hadisə videosunun mənbədəki yaşı seçim anında — Azərbaycan hadisəsi (sayt xəbəri,
+          # qaynar, yerli kanal) AZ_YAS_DEQ (30), dünya və X DX_YAS_DEQ (180) dəqiqədən köhnə olmur; sırada yaşın çəkisi var, təzə
+          # Azərbaycan hadisəsi növbəni qabaqlayır, kanalın platforma arası yoxdur. Hesab, hava, maraqlı aid deyil. VIDEO_TEZE=0 — əvvəlki qayda.
+          VIDEO_TEZE: ${{ vars.VIDEO_TEZE }}
+          AZ_YAS_DEQ: ${{ vars.AZ_YAS_DEQ }}
+          DX_YAS_DEQ: ${{ vars.DX_YAS_DEQ }}
+          TELEGRAM_OXU: ${{ vars.TELEGRAM_OXU }}
           # Mətn videonun özündən (video-yazi.cjs; koordinator, 2026-11-29): hesab və X videosunda danışığın yazısı (faster-whisper «small»,
           # ilk 60 s) — seçimin içində, lazım olanda qurulur (~20 s). Söndürmək: VIDEO_YAZI=0 (mətn yalnız paylaşımdan, əvvəlki kimi).
           # VIDEO_SAAT_HEDEF (4): Instagram-da saatın hədəfi — düstur və X-in arası buna baxır (hesab videosu baxmır: gündə 5, 3 saatda 1).

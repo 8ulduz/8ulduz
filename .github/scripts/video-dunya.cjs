@@ -152,7 +152,13 @@ function novbe(list, state) {
 }
 
 // Namizədlər: faylı məlum, hələ işlənməmiş, saytın qaydasından keçən videolar (mətn mənbənin dilindədir).
-async function namizedler({ list, state, now, fetch: f, policy, log, deps = {} }) {
+// dxDeq (təzəlik, social.cjs tezeOptions DX_YAS_DEQ): bu qədər dəqiqədən köhnə video namizəd deyil. Siyahıda vaxtı olmayan videonun
+// vaxtı səhifəsindən götürülür (article:published_time, JSON-LD datePublished); tapılmasa namizəd deyil — yaşı bilinməyən video
+// «təzə» sayılmır. Ölçü (27–30.11, 15 dünya videosu): 8-inin seçim anında yaşı 0–6 dəqiqə görünürdü — vaxtı olmayan video seçim
+// anının vaxtını alırdı (publishedAt = c.at || now).
+const sehifeVaxti = html => vaxt(sehifeMeta(html, "article:published_time") || sehifeMeta(html, "og:article:published_time") || sehifeMeta(html, "datePublished")
+  || (String(html).match(/"datePublished"\s*:\s*"([^"]+)"/) || [])[1]);
+async function namizedler({ list, state, now, fetch: f, policy, log, deps = {}, dxDeq = 0 }) {
   const read = deps.oxu || oxu, out = [];
   let sehife = 0;
   for (const m of novbe(list, state).slice(0, MENBE_SAY)) {
@@ -167,9 +173,12 @@ async function namizedler({ list, state, now, fetch: f, policy, log, deps = {} }
     for (const it of oxuSiyahi(m, body, now)) {
       if (n >= MENBE_NAMIZED || out.length >= NAMIZED_MAX) break;
       if (state.dv?.[it.id] || state.v?.[it.id] || state.skip?.[it.id]) continue;
-      let { title, desc } = it, body2 = "", fl = it.fayl ? [it.fayl] : [];
+      if (dxDeq && it.at && (now - it.at) / 60e3 > dxDeq) continue;
+      let { title, desc } = it, body2 = "", fl = it.fayl ? [it.fayl] : [], at = it.at;
       // Siyahıda çatmayan (fayl, başlıq, mətn) videonun səhifəsindən götürülür; səhifə oxunmasa siyahıdakı ilə davam edilir.
-      const html = (!fl.length || !title || desc.length < 200) && (m.sehife !== false || !title) && sehife < SEHIFE_SAY ? (sehife++, await read(it.link, f, m.lent)) : "";
+      const html = (!fl.length || !title || desc.length < 200 || (dxDeq && !at)) && (m.sehife !== false || !title || (dxDeq && !at)) && sehife < SEHIFE_SAY ? (sehife++, await read(it.link, f, m.lent)) : "";
+      if (dxDeq && !at && html) at = sehifeVaxti(html);
+      if (dxDeq && (!at || (now - at) / 60e3 > dxDeq)) { if (!at) (state.skip ||= {})[it.id] = Math.floor(now / 1000); continue; }
       if (html) {
         title ||= sehifeMeta(html, "og:title") || metn((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1]);
         if (desc.length < 200) desc = [desc, sehifeMeta(html, "og:description") || sehifeMeta(html, "description")].filter(Boolean).join(" ");
@@ -185,7 +194,7 @@ async function namizedler({ list, state, now, fetch: f, policy, log, deps = {} }
       // Qırmızı xətt 2: xarici mənbədən Azərbaycan və rəhbərliyi haqqında, müxalifət mövzusunda video olmur — mənbənin öz mətni yoxlanır.
       if (policy(a) || policy({ ...a, summary: `${desc} ${body2}` })) { (state.skip ||= {})[it.id] = Math.floor(now / 1000); log(`dünya videosu: saytın qaydasından keçmir — ${m.ad}: ${a.title}`); continue; }
       if (M.yayim({ title: `${title} ${desc}` })) { (state.skip ||= {})[it.id] = Math.floor(now / 1000); continue; }
-      out.push({ a, m, fayl: fl[0], fayllar: fl, at: it.at, source: clean(`${title}. ${desc} ${body2}`).slice(0, SOURCE_MAX) });
+      out.push({ a, m, fayl: fl[0], fayllar: fl, at, source: clean(`${title}. ${desc} ${body2}`).slice(0, SOURCE_MAX) });
       n++;
     }
   }
@@ -273,7 +282,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   if (typeof policy !== "function") throw new Error("dünya videosu: saytın qaydası (policyViolation) verilməyib");
   const list = menbeler(file);
   if (!list.length) { log("dünya videosu: mənbə siyahısı boşdur"); return null; }
-  const pool = await namizedler({ list, state, now, fetch: f, policy, log, deps });
+  const te = S.tezeOptions(env), pool = await namizedler({ list, state, now, fetch: f, policy, log, deps, dxDeq: te.on && !kohne(env) ? te.dx : 0 });
   if (!pool.length) { log("dünya videosu: təzə, faylı açıq video tapılmadı"); return null; }
   const s = await (deps.sec || sec)(pool, { env, fetch: f, policy, log });
   const t = Math.floor(now / 1000);
@@ -319,7 +328,8 @@ const X_ESLI_DOLU = 100, X_GEMINI_CEHD = 3;
 const X_YAZI_CEHD = 3;   // bir dövrədə danışığı yazılan namizəd (fayl + Whisper ~1 dəq): iş 25 dəqiqə ilə məhduddur
 const X_KLIP_BOYU = 30, X_CEHD = 8, X_IZAH_MIN = 40, X_IZAH_MAX = 420, X_BASLIQ_MAX = 100;
 function xOptions(env = process.env, D = dil()) {
-  return { on: env.X_VIDEO !== "0", perDay: num(env.X_GUNDE, kohne(env) ? 6 : 12), gapMin: num(env.X_ARA_MIN, kohne(env) ? 120 : 60), minV: num(env.X_MIN_BAXIS, Number(D.x?.min_baxis) || 0), maxAgeH: num(env.X_MAX_SAAT, 12), sira: env.X_SIRA === "baxis" ? "baxis" : "suret" };
+  const te = S.tezeOptions(env), dxDeq = te.on && !kohne(env) ? te.dx : 0;
+  return { on: env.X_VIDEO !== "0", perDay: num(env.X_GUNDE, kohne(env) ? 6 : 12), gapMin: num(env.X_ARA_MIN, kohne(env) ? 120 : 60), minV: num(env.X_MIN_BAXIS, Number(D.x?.min_baxis) || 0), maxAgeH: num(env.X_MAX_SAAT, 12), sira: env.X_SIRA === "baxis" ? "baxis" : "suret", dxDeq };
 }
 function xDue(state, now, o) {
   if (!o.on) return "X videosu söndürülüb (X_VIDEO=0)";
@@ -341,13 +351,18 @@ function xNamizedler(items, { state = {}, now = Date.now(), policy, o = xOptions
     const c = clean(x?.c), at = Date.parse(x?.t || ""), k = Number(w[x?.m]) || 0, id = xId(x?.id);
     if (!/^\d{5,25}$/.test(String(x?.id || "")) || !/^[A-Za-z0-9_]{1,20}$/.test(String(x?.a || "")) || !/^https:\/\/video\.twimg\.com\/[^\s]+\.mp4(\?[^\s]*)?$/.test(String(x?.u || ""))) continue;
     if (!(k > 0) || !(Number(x.v) >= o.minV) || !Number.isFinite(at) || now - at > o.maxAgeH * 3600e3 || at - now > 600e3) continue;
+    if (o.dxDeq && (now - at) / 60e3 > o.dxDeq) continue;   // təzəlik: DX_YAS_DEQ (180) dəqiqədən köhnə X videosu getmir
     if (c.length < X_IZAH_MIN || c.length > X_IZAH_MAX || (deny && deny.test(x.a)) || (kenar && kenar.test(c)) || M.yayim({ title: c }, D)) continue;
     if (state.xv?.[id] || state.v?.[id] || state.skip?.[id]) continue;
     const ist = istiqamet(c, D, { x: true });
     if (!ist && D.re.cixar?.test(c)) continue;   // heyvan, təbiət, kosmos — insan hadisəsi olmadan yox
     if (policy({ id, kind: "x", title: c, summary: c, category: "dunya", lang: D.lent.dil, source: clean(x.n) || x.a, sourceUrl: `https://x.com/${x.a}/status/${x.id}` })) continue;
     const bal = Number(x.v) * k * (ist?.emsal || 1);
-    out.push({ x, id, c, at, ist: ist?.ad || "", bal: o.sira === "baxis" ? bal : bal / Math.max(1, (now - at) / 3600e3) });
+    // Təzəlik (DX_YAS_DEQ): erkən siqnal — baxış sürəti faktiki yaşla (ən az 30 dəq), yaşın çəkisi ilə. Ölçü (27–30.11, data/reels.json
+    // tarixçəsi, 601 video): siyahıya ilk düşəndə sürət son baxışın sırasını Spearman 0,62 ilə deyir (ilk baxış sayı 0,59); son baxışa görə
+    // ilk 10%-in 41/61-i ilk sürətə görə üst 25%-dədir. Əvvəlki «baxış ÷ max(1 saat, yaş)» 12 saatlıq yığılmış videonu öndə saxlayırdı.
+    const suret = o.dxDeq ? (bal / Math.max(30, (now - at) / 60e3)) * 60 * S.tezlik((now - at) / 60e3, o.dxDeq) : bal / Math.max(1, (now - at) / 3600e3);
+    out.push({ x, id, c, at, ist: ist?.ad || "", bal: o.sira === "baxis" ? bal : suret });
   }
   out.sort((a, b) => b.bal - a.bal || b.at - a.at);
   // Ən son X videosunun mövzusu (state.xm) başqa mövzu olduqca sona keçir: eyni mövzu dalbadal getmir.

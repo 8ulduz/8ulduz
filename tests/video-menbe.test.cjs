@@ -358,13 +358,26 @@ test("X: the most-watched recent videos, weighted by the Instagram directions, l
   // İşlənmiş video bir də getmir.
   assert.deepEqual(VD.xNamizedler(items, { state: { xv: { [VD.xId("100001")]: NOW / 1000 } }, now: NOW, policy }).map(c => c.x.id), ["100003", "100002"]);
   // Təzəlik (koordinator, 2026-11-29): son 12 saat, sıra baxış sürətinə görə (baxış/saat); əvvəlki qayda X_SIRA=baxis, X_MAX_SAAT=36.
-  assert.deepEqual(VD.xOptions({}), { on: true, perDay: 12, gapMin: 60, minV: 100000, maxAgeH: 12, sira: "suret" });
+  // 2026-11-30 (koordinator): təzəlik — 180 dəqiqədən (DX_YAS_DEQ) köhnə X videosu getmir; VIDEO_TEZE=0 — əvvəlki 12 saat.
+  assert.deepEqual(VD.xOptions({}), { on: true, perDay: 12, gapMin: 60, minV: 100000, maxAgeH: 12, sira: "suret", dxDeq: 180 });
+  assert.equal(VD.xOptions({ VIDEO_TEZE: "0" }).dxDeq, 0);
+  assert.equal(VD.xOptions({ VIDEO_TEZLIK: "kohne" }).dxDeq, 0);
   assert.deepEqual([VD.xOptions({ VIDEO_TEZLIK: "kohne" }).perDay, VD.xOptions({ VIDEO_TEZLIK: "kohne" }).gapMin], [6, 120]);
   assert.deepEqual(VD.xOptions({ X_SIRA: "baxis", X_MAX_SAAT: "36" }).sira, "baxis");
   const teze = xi(100021, { v: 400000, t: new Date(NOW - 2 * 3600e3).toISOString() }), kohne = xi(100022, { v: 1500000, t: new Date(NOW - 11 * 3600e3).toISOString() });
-  assert.deepEqual(VD.xNamizedler([kohne, teze], { state: {}, now: NOW, policy }).map(c => c.x.id), ["100021", "100022"], "2 saatda 400 min (200 min/saat) > 11 saatda 1,5 mln (136 min/saat)");
-  assert.deepEqual(VD.xNamizedler([kohne, teze], { state: {}, now: NOW, policy, o: VD.xOptions({ X_SIRA: "baxis" }) }).map(c => c.x.id), ["100022", "100021"]);
-  assert.deepEqual(VD.xNamizedler([xi(100023, { t: new Date(NOW - 13 * 3600e3).toISOString() })], { state: {}, now: NOW, policy }), [], "12 saatdan köhnə");
+  // Təzəlik açıq: 11 saatlıq video namizəd deyil (3 saat həddi).
+  assert.deepEqual(VD.xNamizedler([kohne, teze], { state: {}, now: NOW, policy }).map(c => c.x.id), ["100021"], "11 saatlıq video 180 dəqiqədən köhnədir");
+  // Əvvəlki qayda (VIDEO_TEZE=0): son 12 saat, baxış ÷ saat.
+  const o0 = VD.xOptions({ VIDEO_TEZE: "0" });
+  assert.deepEqual(VD.xNamizedler([kohne, teze], { state: {}, now: NOW, policy, o: o0 }).map(c => c.x.id), ["100021", "100022"], "2 saatda 400 min (200 min/saat) > 11 saatda 1,5 mln (136 min/saat)");
+  assert.deepEqual(VD.xNamizedler([kohne, teze], { state: {}, now: NOW, policy, o: VD.xOptions({ X_SIRA: "baxis", VIDEO_TEZE: "0" }) }).map(c => c.x.id), ["100022", "100021"]);
+  assert.deepEqual(VD.xNamizedler([xi(100023, { t: new Date(NOW - 13 * 3600e3).toISOString() })], { state: {}, now: NOW, policy, o: o0 }), [], "12 saatdan köhnə");
+  // Erkən siqnal (ölçü 27–30.11: siyahıya düşəndə baxış sürəti son baxışın sırasını Spearman 0,62 ilə deyir): 40 dəqiqədə 150 min
+  // (225 min/saat, yaş çəkisi 0,74) 2,5 saatda 1 mln-u (400 min/saat, çəki 0,31) qabaqlayır; əvvəlki qayda «max(1 saat, yaş)» ilə
+  // təzə video 150 min/saat sayılırdı və uduzurdu.
+  const erken = xi(100024, { v: 150000, t: new Date(NOW - 40 * 60e3).toISOString() }), yigilmis = xi(100025, { v: 1000000, t: new Date(NOW - 150 * 60e3).toISOString() });
+  assert.deepEqual(VD.xNamizedler([yigilmis, erken], { state: {}, now: NOW, policy }).map(c => c.x.id), ["100024", "100025"]);
+  assert.deepEqual(VD.xNamizedler([yigilmis, erken], { state: {}, now: NOW, policy, o: o0 }).map(c => c.x.id), ["100025", "100024"]);
   assert.match(VD.xDue({ xv: { a: NOW / 1000 - 3600 } }, NOW, VD.xOptions({ VIDEO_TEZLIK: "kohne" })), /60 dəq əvvəl \(ara 120 dəq\)/);
   assert.match(VD.xDue({ xv: { a: NOW / 1000 - 1800 } }, NOW, VD.xOptions({})), /30 dəq əvvəl \(ara 60 dəq\)/);
   assert.equal(VD.xDue({ xv: {} }, NOW, VD.xOptions({})), "");
@@ -671,4 +684,28 @@ test("mənbə videosu: with real ffmpeg, a 150 s source (red 0–60 s, blue afte
     const px = spawnSync("ffmpeg", ["-v", "error", "-i", j, "-vf", "scale=1:1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]).stdout;
     assert.ok(px[0] > 150 && px[2] < 100, `kadr ${i + 1} qırmızı deyil (${[...px]}) — pəncərədən kənardan götürülüb`);
   }
+});
+
+test("dünya videosu: freshness — older than DX_YAS_DEQ (180) is not a candidate; an undated item takes its date from the page (article:published_time, JSON-LD), and without a date it is not taken as fresh", async () => {
+  const desc = "Mahalle sakinleri ağaçta mahsur kalan kediyi fark edip itfaiyeye haber verdi. ".repeat(3);
+  const url = (n, tarix) => `<url><loc>https://s.example/video/yasam/${n}</loc><video:video><video:title>Olay ${n} kameraya yansıdı</video:title><video:description>${desc}</video:description>
+    <video:content_loc>https://cdn.s.example/${n}.mp4</video:content_loc>${tarix ? `<video:publication_date>${tarix}</video:publication_date>` : ""}</video:video></url>`;
+  const iso = m => new Date(NOW - m * 60e3).toISOString();
+  const part = `<urlset>${url("1-teze", iso(60))}${url("2-kohne", iso(240))}${url("3-meta", "")}${url("4-jsonld", "")}${url("5-tarixsiz", "")}</urlset>`;
+  const sm = { ...M1, ad: "Xəritə", nov: "sitemap", lent: "https://s.example/sitemap/video.xml", sec: "/video/yasam/" };
+  const sehife = extra => `<html><head><meta property="og:title" content="Olay">${extra}</head><body><p>${desc}</p></body></html>`;
+  const map = { [sm.lent]: part,
+    "https://s.example/video/yasam/3-meta": sehife(`<meta property="article:published_time" content="${iso(90)}">`),
+    "https://s.example/video/yasam/4-jsonld": sehife(`<script type="application/ld+json">{"@type":"VideoObject","datePublished":"${iso(500)}"}</script>`),
+    "https://s.example/video/yasam/5-tarixsiz": sehife("") };
+  const st = {};
+  const pool = await VD.namizedler({ list: [sm], state: st, now: NOW, fetch: net(map), policy: () => false, log: () => {}, dxDeq: 180 });
+  assert.deepEqual(pool.map(c => c.a.sourceUrl.split("/").pop()), ["1-teze", "3-meta"]);
+  assert.equal(pool[1].at, NOW - 90 * 60e3, "səhifənin vaxtı");
+  assert.ok(st.skip[VD.idOf("https://s.example/video/yasam/5-tarixsiz")], "tarixsiz — bir də oxunmur");
+  // Təzəlik söndürülüb (dxDeq 0): əvvəlki qayda — hamısı (siyahının 96 saatı içində).
+  const p0 = await VD.namizedler({ list: [sm], state: {}, now: NOW, fetch: net(map), policy: () => false, log: () => {} });
+  assert.equal(p0.length, 4, "MENBE_NAMIZED (4) qədər");
+  // hazirla təzəliyi Variables-dan alır.
+  assert.equal(require("../.github/scripts/social.cjs").tezeOptions({ DX_YAS_DEQ: "120" }).dx, 120);
 });

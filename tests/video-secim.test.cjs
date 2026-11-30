@@ -65,13 +65,16 @@ test("seçim: the Beşiktaş fight (2026-11-26) — 7 small clusters are one eve
   await withOutput(async dir => {
     const state = SV.readState("/yoxdur", now), logs = [], { f } = net(arts, { fayl: { [bizim.sourceUrl]: FX.mp4 } });
     let dunya = 0, xv = 0;
-    const args = t => ({ articles: arts, env: { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", MARAQLI_VIDEO: "0" }, now: t, state, fetch: f, cats: [{ slug: "idman", label: "İdman" }], dir, log: s => logs.push(s),
+    const args = (t, env = {}) => ({ articles: arts, env: { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", MARAQLI_VIDEO: "0", ...env }, now: t, state, fetch: f, cats: [{ slug: "idman", label: "İdman" }], dir, log: s => logs.push(s),
       dunya: async () => { dunya++; return { id: "d1".padEnd(16, "0"), tur: "dunya", title: "Dünya", text: "Mətn." }; },
       xvideo: async () => { xv++; return { id: "x1".padEnd(16, "0"), tur: "x", title: "X", text: "Mətn." }; } });
     // X və dünya videosunun vaxtıdır (siyahı boşdur) — amma öz görüntülü yerli xəbər əvvəl gedir.
+    // Təzəlik (AZ_YAS_DEQ 30): faylı olan Bizim.Media xəbəri 62 dəqiqəlikdir — video hadisənin ən təzə xəbəri ilə gedir (Publika.az,
+    // 20 dəq), görüntü yenə Bizim.Media-nındır (eyni hadisə). 107 dəqiqəlik Qol.az yalnız mənbə sayına düşür.
+    const publika = arts.find(a => a.id === "762813a47a76ce54");
     const x = await SV.sec(args(now));
-    assert.equal(x.id, bizim.id, `nümayəndə faylı olan xəbərdir — ${logs.join(" | ")}`);
-    assert.equal(x.title, bizim.title.replace(/ - Video$/, ""), "başlığın « - Video» nişanı videoya yazılmır");
+    assert.equal(x.id, publika.id, `videonun mətni təzə xəbərdəndir — ${logs.join(" | ")}`);
+    assert.equal(x.title, publika.title.replace(/ - Video$/, ""));
     assert.deepEqual([dunya, xv], [0, 0], "dünya və X videosu soruşulmadı");
     assert.equal(x.menbeVideo.url, FX.mp4);
     assert.equal(x.menbeVideo.kredit, "Bizim.Media");
@@ -82,6 +85,11 @@ test("seçim: the Beşiktaş fight (2026-11-26) — 7 small clusters are one eve
     assert.equal(Object.keys(state.q).length, 6, "qalan 6 parça bir də video olmur");
     assert.equal(out(dir), "hazir=1\n", "xəbər videosu (tur yoxdur)");
     assert.ok(logs.some(s => /öz görüntülü xəbər — 15 mənbə \(7 xəbər bir hadisə\), görüntü: Bizim\.Media/.test(s)), logs.join("\n"));
+    // Əvvəlki qayda (VIDEO_TEZE=0): görüntünün öz xəbəri, başlığın « - Video» nişanı videoya yazılmır.
+    const st0 = SV.readState("/yoxdur", now);
+    const x0 = await SV.sec({ ...args(now, { VIDEO_TEZE: "0" }), state: st0 });
+    assert.equal(x0.id, bizim.id);
+    assert.equal(x0.title, bizim.title.replace(/ - Video$/, ""), "başlığın « - Video» nişanı videoya yazılmır");
     // Növbəti pəncərə: hadisə artıq video olub — X videosu öz növbəsi ilə gedir (həddi və arası dəyişmir).
     const y = await SV.sec(args(now + 31 * 60e3));
     assert.equal(y.tur, "x");
@@ -413,8 +421,66 @@ test("xidmət: no video from exchange-rate or forecast stories; a traffic-jam st
   const suz = x => K.suz(x, { now, o, state: { skip: {}, v: {}, tv: {}, topics: [] }, policy: a => app2.policyViolation(a) });
   assert.match(suz(c(`Dolların rəsmi kursu açıqlandı.${UZUN}`)).yox, /məzənnə xəbəri \(video hazırlanmır\)/);
   assert.match(suz(c(`Sabah Azərbaycanda 20 dərəcə isti olacaq.${UZUN}`)).yox, /hava proqnozu \(gündə bir hava videosu gedir\)/);
-  for (const deq of [10, 45, 300]) assert.deepEqual(suz(c(`Paytaxtda yol qəzası səbəbindən hərəkətdə sıxlıq yaranıb.${UZUN}`, deq)), {}, `${deq} dəq`);
-  assert.deepEqual(suz(c(`Bakının Xətai rayonunda iki avtomobil toqquşub.${UZUN}`, 45)), {});
+  // Xidmət sayılmır — adi hadisə videosudur: başqa hadisə kimi təzəlik həddi (AZ_YAS_DEQ 30) ona da aiddir.
+  for (const deq of [10, 25]) assert.deepEqual(suz(c(`Paytaxtda yol qəzası səbəbindən hərəkətdə sıxlıq yaranıb.${UZUN}`, deq)), {}, `${deq} dəq`);
+  assert.deepEqual(suz(c(`Paytaxtda yol qəzası səbəbindən hərəkətdə sıxlıq yaranıb.${UZUN}`, 45)), { bos: "köhnədir" });
+  assert.deepEqual(suz(c(`Bakının Xətai rayonunda iki avtomobil toqquşub.${UZUN}`, 25)), {});
   // İş axınında və kodda tıxac dəyişənləri qalmayıb.
   assert.ok(!/TIXAC_VIDEO/.test(fs.readFileSync(path.resolve(__dirname, "..", ".github/workflows/sosial-video.yml"), "utf8")));
+});
+
+// Təzəlik (koordinator, 2026-11-30 — sahibin sualı «baş vermiş hadisələrin xəbər paylaşımlarımız gec verilmir ki?»; daimi göstəriş
+// 2026-11-29: «Ən son maraqlı hadisəni müəyyən edib ən tez həmin videonu yerləşdirmək lazımdır»). Ölçü (27–30.11, 104 video): montaj və
+// platforma 5–7 dəq; Azərbaycan hadisəsinin yarısı seçiləndə 57 dəqiqədən köhnə idi (sayt xəbəri 50, kanal 69), X 650.
+test("təzəlik: defaults and switch; the weight halves at half the limit; the night's story is counted from the morning's first window", () => {
+  assert.deepEqual(S.tezeOptions({}), { on: true, az: 30, dx: 180, from: 8, to: 23 });
+  assert.deepEqual([S.tezeOptions({ VIDEO_TEZE: "0" }).on, S.tezeOptions({ AZ_YAS_DEQ: "45" }).az, S.tezeOptions({ DX_YAS_DEQ: "120" }).dx], [false, 45, 120]);
+  assert.deepEqual([S.tezlik(0, 30), S.tezlik(15, 30), S.tezlik(30, 30), S.tezlik(-5, 30)], [1, 0.5, 0.25, 1]);
+  const o = S.tezeOptions({}), now = Date.parse("2026-11-30T04:10:00Z");   // Bakı 08:10
+  const gece = Date.parse("2026-11-29T23:00:00Z"), axsam = Date.parse("2026-11-29T19:30:00Z");   // Bakı 03:00 və 23:30
+  assert.equal(S.yasDeq(gece, now, o, true), 10, "gecə yığını: yaş 08:00-dan");
+  assert.equal(S.yasDeq(gece, now, o), 310, "dünya/X üçün gecə qaydası yoxdur");
+  assert.equal(S.yasDeq(axsam, now, o, true), 520, "dünənki axşamın xəbəri gecə yığınına düşmür");
+  // Jurnal sətri (canlı ölçü): növ, mənbədəki yaş, hədd. Hesab, hava, maraqlı xəbər deyil.
+  const t = Date.parse("2026-11-30T10:00:00Z");
+  assert.equal(SV.yasSetri({ tur: "kanal", publishedAt: new Date(t - 12 * 60e3).toISOString() }, t, {}), "video: yaş — kanal, mənbədə 12 dəq əvvəl (hədd 30 dəq)");
+  assert.equal(SV.yasSetri({ tur: "x", publishedAt: new Date(t - 95 * 60e3).toISOString() }, t, {}), "video: yaş — x, mənbədə 95 dəq əvvəl (hədd 180 dəq)");
+  assert.equal(SV.yasSetri({ id: "a", qaynar: true, publishedAt: new Date(t - 7 * 60e3).toISOString() }, t, {}), "video: yaş — xeber (qaynar), mənbədə 7 dəq əvvəl (hədd 30 dəq)");
+  assert.equal(SV.yasSetri({ tur: "hesab", publishedAt: new Date(t).toISOString() }, t, {}), "");
+});
+
+test("təzəlik: a story with no report younger than AZ_YAS_DEQ gives no video; a fresh report carries the event while older reports still count as sources; the fresher story ranks first", async () => {
+  const now = Date.parse(FX.now), dord = alts("Report", "Oxu.az", "Trend", "Qafqazinfo"), alti = alts("Report", "Oxu.az", "Trend", "Qafqazinfo", "APA", "Milli.az");
+  const yasli = (id, deq, o = {}) => art(id, { publishedAt: new Date(now - deq * 60e3).toISOString(), ...o });
+  const run = async (articles, env = {}) => withOutput(async dir => {
+    const state = SV.readState("/yoxdur", now), logs = [], n = net(articles);
+    const x = await SV.sec({ articles, env: { ...ENV, ...env }, now, state, fetch: n.f, cats: [], dir, log: s => logs.push(s), kanal: async () => null });
+    return { x, logs: logs.join(" | ") };
+  });
+  // 45 dəqiqəlik hadisə (4 mənbə): video yoxdur — əvvəlki qayda (3 saat) ilə gedirdi.
+  const a1 = yasli("a1", 45, { title: "Gəncədə iki avtomobil toqquşub", alts: dord });
+  let r = await run([a1]);
+  assert.equal(r.x, null, r.logs);
+  assert.match(r.logs, /video: 1 hadisənin 30 dəqiqədən təzə xəbəri yoxdur — onlardan video getmir \(AZ_YAS_DEQ\)/);
+  r = await run([a1], { VIDEO_TEZE: "0" });
+  assert.equal(r.x?.id, a1.id, "VIDEO_TEZE=0: əvvəlki qayda");
+  r = await run([a1], { AZ_YAS_DEQ: "60" });
+  assert.equal(r.x?.id, a1.id, "hədd Variables ilə dəyişir");
+  // Təzə hadisə köhnəni qabaqlayır: 25 dəqiqəlik 6 mənbəli hadisə əvvəlki qayda ilə birinci idi (mənbə sayı), indi 5 dəqiqəlik 4 mənbəli.
+  const b1 = yasli("b1", 25, { title: "Sumqayıtda sahil yolundakı piyada körpüsü çöküb, ərazi bağlanıb", alts: alti }), b2 = yasli("b2", 5, { title: "Lənkəranda çayın üzərindəki köhnə körpü çöküb, maşınlar dolama yolla gedir", alts: dord });
+  const c1 = SV.cekisi(b1), c2 = SV.cekisi(b2);
+  assert.ok(c2 / c1 > 0.6 && c2 / c1 < 1.5, `çəkilər yaxındır: ${c1} / ${c2}`);
+  assert.equal(SV.hadiseler([b1, b2], now, SV.options({})).length, 2, "iki ayrı hadisə");
+  r = await run([b1, b2]);
+  assert.equal(r.x?.id, b2.id, r.logs);
+  r = await run([b1, b2], { VIDEO_TEZE: "0" });
+  assert.equal(r.x?.id, b1.id, "əvvəlki qayda: mənbə sayı");
+  // Bir hadisə: köhnə xəbər (50 dəq, 4 mənbə) mənbə sayına düşür, video təzə xəbərlə (10 dəq, 1 mənbə) gedir.
+  const e1 = yasli("e1", 50, { title: "Bakıda metroda qatar dayanıb, sərnişinlər tuneldən çıxarılıb", alts: alts("Report", "Oxu.az", "Trend") });
+  const e2 = yasli("e2", 10, { title: "Bakı metrosunda qatar tuneldə dayanıb, sərnişinlər çıxarılıb", source: "Qafqazinfo", sourceUrl: "https://qafqazinfo.az/e2" });
+  const g = SV.hadiseler([e1, e2], now, SV.options({}));
+  assert.equal(g.length, 1, "bir hadisədir");
+  r = await run([e1, e2]);
+  assert.equal(r.x?.id, e2.id, r.logs);
+  assert.equal(1 + r.x.alts.length, 5, "hadisənin bütün mənbələri");
 });
