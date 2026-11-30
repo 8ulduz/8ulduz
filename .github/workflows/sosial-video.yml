@@ -365,7 +365,15 @@ jobs:
           AZ_YAS_DEQ: ${{ vars.AZ_YAS_DEQ }}
           DX_YAS_DEQ: ${{ vars.DX_YAS_DEQ }}
           TELEGRAM_OXU: ${{ vars.TELEGRAM_OXU }}
-          TELEGRAM_OXU_S: ${{ vars.TELEGRAM_OXU_S }}     # isti işdə kanal 60 s-dən tez oxunmur
+          TELEGRAM_OXU_S: ${{ vars.TELEGRAM_OXU_S }}     # isti işdə seyrək kanal 120 s-dən tez oxunmur
+          TELEGRAM_OXU_TEZ_S: ${{ vars.TELEGRAM_OXU_TEZ_S }}   # əsas kanallar (ilk TELEGRAM_TEZ_SAY, 12) və videosu getmiş kanal 30 s
+          TELEGRAM_TEZ_SAY: ${{ vars.TELEGRAM_TEZ_SAY }}
+          DUNYA_TEZE_DEQ: ${{ vars.DUNYA_TEZE_DEQ }}     # dünya: bu qədər dəqiqədən təzə namizəd varsa köhnələr sona
+          # Təzə hadisə fasiləni keçir (sosial-video.cjs teziKecid): mənbədə TEZE_KECID_DEQ (10) dəqiqədən təzə Azərbaycan hadisəsi, son
+          # videodan TEZE_KECID_ARA_MIN (5) dəqiqə sonra, saatın hədəfi dolmayıbsa. TEZE_KECID=0 söndürür.
+          TEZE_KECID: ${{ vars.TEZE_KECID }}
+          TEZE_KECID_DEQ: ${{ vars.TEZE_KECID_DEQ }}
+          TEZE_KECID_ARA_MIN: ${{ vars.TEZE_KECID_ARA_MIN }}
           INSTAGRAM_OXU_S: ${{ vars.INSTAGRAM_OXU_S }}   # Instagram hesabı 150 s-dən tez oxunmur (sorğu həddi)
           DUNYA_OXU_S: ${{ vars.DUNYA_OXU_S }}           # dünya mənbəyi 120 s-dən tez oxunmur
           # Mətn videonun özündən (video-yazi.cjs; koordinator, 2026-11-29): hesab və X videosunda danışığın yazısı (faster-whisper «small»,

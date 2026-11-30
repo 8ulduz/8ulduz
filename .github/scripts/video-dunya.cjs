@@ -285,7 +285,11 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   const list = menbeler(file);
   if (!list.length) { log("dünya videosu: mənbə siyahısı boşdur"); return null; }
   const te = S.tezeOptions(env), t0 = te.on && !kohne(env);
-  const pool = await namizedler({ list, state, now, fetch: f, policy, log, deps, dxDeq: t0 ? te.dx : 0, oxuS: t0 ? num(env.DUNYA_OXU_S, 120) : 0 });
+  let pool = await namizedler({ list, state, now, fetch: f, policy, log, deps, dxDeq: t0 ? te.dx : 0, oxuS: t0 ? num(env.DUNYA_OXU_S, 120) : 0 });
+  // Təzə əvvəl (koordinator, 2026-12-01; 30.11 23:02 — Gemini 155 dəqiqəlik videonu seçdi): DUNYA_TEZE_DEQ (60) dəqiqədən təzə namizəd
+  // varsa Gemini yalnız onları görür; köhnələr sona qalır (təzələr rədd olunanda və ya yoxdursa növbəti yoxlamada).
+  const tezeDeq = t0 ? num(env.DUNYA_TEZE_DEQ, 60) : 0, teze = tezeDeq ? pool.filter(c => c.at && (now - c.at) / 60e3 <= tezeDeq) : [];
+  if (teze.length && teze.length < pool.length) { log(`dünya videosu: ${teze.length} namizəd ${tezeDeq} dəqiqədən təzədir — köhnə ${pool.length - teze.length} sona qalır`); pool = teze; }
   if (!pool.length) { log("dünya videosu: təzə, faylı açıq video tapılmadı"); return null; }
   const s = await (deps.sec || sec)(pool, { env, fetch: f, policy, log });
   const t = Math.floor(now / 1000);

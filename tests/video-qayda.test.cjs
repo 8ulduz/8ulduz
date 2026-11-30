@@ -291,3 +291,22 @@ test("dünya videosu: when Gemini says none fits, those candidates are not asked
   await VD.hazirla({ now: NOW, state: s2, env: ENV, fetch: async () => ({ ok: false }), policy: () => false, dir: tmp(), log: () => {}, file, deps: deps({ yox: "cavab JSON deyil" }) });
   assert.deepEqual(s2.skip, {}, "pozuq cavab — namizədlər qalır");
 });
+
+// Təzə əvvəl (koordinator, 2026-12-01; 30.11 23:02 — Gemini 155 dəqiqəlik dünya videosunu seçdi): 60 dəqiqədən təzə namizəd varsa
+// Gemini yalnız onları görür, köhnələr sona qalır.
+test("dünya videosu: when a candidate younger than DUNYA_TEZE_DEQ (60) exists, Gemini sees only the fresh ones; the older ones wait", async () => {
+  const file = path.join(tmp(), "menbeler.json");
+  fs.writeFileSync(file, JSON.stringify({ menbeler: [M1] }));
+  const item = RSS.match(/<item>[\s\S]*?<\/item>/)[0];
+  const teze = item.replace("https://tv.example/v/1", "https://tv.example/v/2").replace("Fri, 27 Nov 2026 08:00:00 GMT", "Fri, 27 Nov 2026 09:40:00 GMT").replace("cdn.tv.example/v/1.mp4", "cdn.tv.example/v/2.mp4");
+  const rss = RSS.replace(item, item + teze);
+  const gordu = [], logs = [];
+  const deps = { oxu: async () => rss, sec: async pool => { gordu.push(pool.map(c => c.a.sourceUrl)); return { yox: "istiqamətə uyğun video yoxdur" }; } };
+  const st = SV.readState("/yoxdur", NOW);
+  await VD.hazirla({ now: NOW, state: st, env: ENV, fetch: async () => ({ ok: false }), policy: () => false, dir: tmp(), log: s => logs.push(s), file, deps });
+  assert.deepEqual(gordu[0], ["https://tv.example/v/2"], "yalnız 20 dəqiqəlik");
+  assert.ok(logs.some(s => /1 namizəd 60 dəqiqədən təzədir — köhnə 1 sona qalır/.test(s)), logs.join(" | "));
+  // Təzə rədd olundu: növbəti yoxlamada köhnə namizəd soruşulur.
+  await VD.hazirla({ now: NOW + 130e3, state: st, env: ENV, fetch: async () => ({ ok: false }), policy: () => false, dir: tmp(), log: () => {}, file, deps });
+  assert.deepEqual(gordu[1], ["https://tv.example/v/1"]);
+});

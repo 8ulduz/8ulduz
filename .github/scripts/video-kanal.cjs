@@ -220,7 +220,10 @@ function options(env = process.env) {
   const az = t ? { azDeq: te.az, saat: { from: te.from, to: te.to } } : {};
   return {
     telegram: { on: env.TELEGRAM_VIDEO !== "0", perDay: num(env.TELEGRAM_GUNDE, kohne(env) ? 6 : 16), gapMin: num(env.TELEGRAM_ARA_MIN, kohne(env) ? 90 : t ? 0 : 30), maxAgeH: num(env.TELEGRAM_MAX_SAAT, 12),
-      oxu: num(env.TELEGRAM_OXU, t ? 99 : TG_SAY), oxuS: num(env.TELEGRAM_OXU_S, t ? 60 : 0), ...az },
+      // Sıxlaşdırma (koordinator, 2026-12-01): siyahının ilk TELEGRAM_TEZ_SAY (12) kanalı və son 7 gündə videosu getmiş kanal (state.kh)
+      // TELEGRAM_OXU_TEZ_S (30) saniyədən bir, qalanı TELEGRAM_OXU_S (120) saniyədən bir oxunur. Ölçü (24–30.11, 40 kanal videosu): oxuaze 5,
+      // apa_az 3, kulis_az, qafqazinfo, Axaraz, gencexeberaz 2-şər — hadisə bir neçə əsas kanaldan gəlir.
+      oxu: num(env.TELEGRAM_OXU, t ? 99 : TG_SAY), oxuS: num(env.TELEGRAM_OXU_S, t ? 120 : 0), oxuTezS: num(env.TELEGRAM_OXU_TEZ_S, t ? 30 : 0), tezSay: num(env.TELEGRAM_TEZ_SAY, t ? 12 : 0), ...az },
     instagram: { on: env.INSTAGRAM_VIDEO !== "0", perDay: num(env.INSTAGRAM_GUNDE, kohne(env) ? 6 : 16), gapMin: num(env.INSTAGRAM_ARA_MIN, kohne(env) ? 120 : t ? 0 : 45), maxAgeH: num(env.INSTAGRAM_MAX_SAAT, 48), oxuS: num(env.INSTAGRAM_OXU_S, t ? 150 : 0), ...az },
   };
 }
@@ -311,7 +314,9 @@ async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, 
   // (Instagram Business Discovery sorğu həddi). Vaxt state.km-dədir.
   const tez = (pre, ad, s) => s > 0 && sec - ((state.km || {})[`${pre}:${ad}`] || 0) < s;
   if (p === "telegram") {
-    for (const m of novbe(list.telegram, state, "tg").slice(0, o.telegram.oxu || TG_SAY).filter(m => !tez("tg", m.kanal, o.telegram.oxuS))) {
+    const tezK = new Set([...list.telegram.slice(0, o.telegram.tezSay || 0).map(m => m.kanal), ...Object.keys(state.kh || {}).filter(k => k.startsWith("tg:")).map(k => k.slice(3))]);
+    const araOf = m => (tezK.has(m.kanal) && o.telegram.oxuTezS > 0 ? o.telegram.oxuTezS : o.telegram.oxuS);
+    for (const m of novbe(list.telegram, state, "tg").slice(0, o.telegram.oxu || TG_SAY).filter(m => !tez("tg", m.kanal, araOf(m)))) {
       const html = await read(`https://t.me/s/${m.kanal}`, f);
       (state.km ||= {})[`tg:${m.kanal}`] = sec;
       if (!html) { log(`kanal videosu: t.me/s/${m.kanal} oxunmadı`); continue; }
