@@ -606,8 +606,8 @@ Sahib, 2026-11-30: «Niyə 30 dəq və 3 saat? Bu qəbuledilməzdir. Bunu əvvə
 
 **İkinci addım — isti iş** (`sosial-video.cjs` `istiOptions`, `gozle`):
 
-- **Necə işləyir.** Canlı avtomatik seçimdə (cron və ya girişsiz dispatch; `VIDEO_ISTI`) iş Python, səs və dinləmə modellərini seçimdən **əvvəl** qurur. Sonra `VIDEO_ISTI_S` (1 200) saniyə ərzində seçimi `VIDEO_ISTI_ADDIM_S` (30) saniyədən bir təkrarlayır. Namizəd çıxan anda montaj və paylaşım qurulmuş mühitdə başlayır.
-- **Növbəti iş.** İş bitəndə video döngüsü (3 dəq) növbətisini başladır.
+- **Necə işləyir.** Canlı avtomatik seçimdə (cron və ya girişsiz dispatch; `VIDEO_ISTI`) iş Python, səs və dinləmə modellərini seçimdən **əvvəl** qurur. Sonra `VIDEO_ISTI_S` (3 000; 2026-11-30-da 1 200-dən uzadıldı — işlər arasındakı boşluq qaynar hadisənin gözlədiyi yeganə yerdir) saniyə ərzində seçimi `VIDEO_ISTI_ADDIM_S` (30) saniyədən bir təkrarlayır. Namizəd çıxan anda montaj və paylaşım qurulmuş mühitdə başlayır.
+- **Növbəti iş.** İş bitəndə video döngüsü (3 dəq) növbətisini başladır. İş ərzində lent (`data/news.json`) `VIDEO_LENT_TEZELE_S` (300) saniyədən bir main-dən təzələnir (`lentTezele`): canlı lentin dəqiqə faylı yalnız son ~100 xəbərdir.
 - **Fasilə.** «Vaxtdır?» fasilənin sonu isti işin müddətinə düşürsə işi hazırlayır (`gozle`). Gecə və gündəlik hədddə hazırlamır.
 - **Qoruyucular:**
   - Telegram kanalı `TELEGRAM_OXU_S` (60), Instagram hesabı `INSTAGRAM_OXU_S` (150 — Business Discovery sorğu həddi), dünya mənbəyi `DUNYA_OXU_S` (120) saniyədən tez oxunmur.

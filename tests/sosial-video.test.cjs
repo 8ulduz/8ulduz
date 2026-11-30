@@ -559,7 +559,7 @@ test("sosial-video.yml: separate, read-only workflow; secrets only in the postin
     assert.match(step, /\[ "\$n" = 3 \] && \{ echo "::error::[^"]*"; exit 100; \}/, "3 cəhddən sonra addım yenə düşür — səssiz keçmir");
   }
   assert.match(wf, /retention-days: 3/);
-  assert.match(wf, /timeout-minutes: 45/, "isti iş (20 dəq) + montaj və paylaşım");
+  assert.match(wf, /timeout-minutes: 75/, "isti iş (50 dəq) + montaj və paylaşım");
   assert.match(wf, /moov əvvəldə deyil/, "faststart yoxlanır");
   // Sürətli dövrəyə (update.yml/pipeline.sh) toxunmur: video işi oradan çağırılmır. Yeganə istisna — ayrıca fon döngüsü video_loop,
   // o yalnız iş axınını dispatch edir (cron işləmədi, 2026-11-22; yuxarıdakı test). Ondan başqa heç bir yerdə ad çəkilmir.
@@ -749,7 +749,7 @@ test("sosial-video: Facebook and Instagram are posted at the same time — Insta
 // İsti iş (koordinator, 2026-11-30; sahib: «real kadrlı videolar… 1 dəqiqəyə»). Ölçü (104 video): işin başından Instagram-a median 347 s,
 // ~70 s-i hər işdə quraşdırma idi; namizəd işin özünü gözləyirdi.
 test("isti iş: only for the live automatic pick; it waits for the gap's end inside its time, not for night or the daily limit; installs come before the pick", () => {
-  assert.deepEqual(SV.istiOptions({}), { on: false, s: 1200, addim: 30 });
+  assert.deepEqual(SV.istiOptions({}), { on: false, s: 3000, addim: 30 });
   assert.deepEqual(SV.istiOptions({ VIDEO_ISTI: "1", VIDEO_ISTI_S: "600", VIDEO_ISTI_ADDIM_S: "1" }), { on: true, s: 600, addim: 5 });
   const gun = Date.parse("2026-11-30T10:00:00Z"), env = { VIDEO_ISTI: "1" };   // Bakı 14:00
   assert.equal(SV.gozle({ _last: gun / 1000 - 5 * 60, v: {} }, gun, env), 420, "fasilə 7 dəqiqəyə bitir (15 dəq, pəncərə dəqiqəsinin tolerantlığı ilə 12)");
@@ -817,4 +817,17 @@ test("encode: x264 veryfast by default (twice as fast as medium, same quality cl
   assert.equal(pre(null), "veryfast");
   assert.equal(pre("medium"), "medium");
   assert.equal(pre("x;rm -rf"), "veryfast");
+});
+
+test("isti iş: the feed is refreshed from main during the warm job (the live minute file holds only the last ~100 stories); a bad answer keeps the old file", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lent-")), file = path.join(dir, "news.json");
+  fs.writeFileSync(file, JSON.stringify({ articles: [{ id: "a" }] }));
+  const logs = [];
+  const j = await SV.lentTezele(file, { env: {}, fetch: async u => ({ ok: /raw\.githubusercontent\.com\/8ulduz\/8ulduz\/main\/data\/news\.json$/.test(u), json: async () => ({ articles: [{ id: "a" }, { id: "b" }] }) }), log: s => logs.push(s) });
+  assert.equal(j.articles.length, 2);
+  assert.equal(JSON.parse(fs.readFileSync(file, "utf8")).articles.length, 2);
+  assert.ok(logs.some(s => /lent təzələndi \(2 xəbər\)/.test(s)));
+  assert.equal(await SV.lentTezele(file, { env: {}, fetch: async () => ({ ok: true, json: async () => ({ articles: [] }) }) }), null);
+  assert.equal(await SV.lentTezele(file, { env: {}, fetch: async () => { throw new Error("şəbəkə"); } }), null);
+  assert.equal(JSON.parse(fs.readFileSync(file, "utf8")).articles.length, 2, "köhnə fayl qalır");
 });
