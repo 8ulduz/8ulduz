@@ -80,7 +80,7 @@ test("dil qapısı: a word is known only if it is built from a dictionary root w
 });
 
 test("dil qapısı: classes — hard ones stop one word, soft ones allow two, names only note; the title is not read aloud", () => {
-  assert.deepEqual([...DY.SERT].sort(), ["dil", "herf", "il", "qisaltma", "say", "turk", "yazilis"]);
+  assert.deepEqual([...DY.SERT].sort(), ["adyaz", "dil", "herf", "idman", "il", "qisaltma", "say", "turk", "yazilis"]);
   assert.equal(DY.YUMSAQ_MAX, 2);
   const T = "Hadisə şəhərin mərkəzində baş verib. Polis araşdırma aparır. Yaralılar xəstəxanaya çatdırılıb. ";
   assert.equal(DY.yaziYoxla(T + "Qonaqlara tosterlərlə hədiyyə verilib.").kecir, true, "bir naməlum söz keçir");
@@ -542,6 +542,100 @@ test("say qapısı: a date cannot lose its year — «2021-ci il noyabrın 30-u�
 
   const sened = read("docs/sosial-video.md");
   for (const s of ["### Tarixin ili", "46406753395", "noyabrın otuzu", "sözlə yazılan say"]) assert.ok(sened.includes(s), `sənəddə «${s}» yoxdur`);
+});
+
+test("idman qapısı: a sport has its own words — basketball has no «qol»; the term is replaced or the video is held, and a name keeps the source's reading", async () => {
+  // Sahib, 2026-11-30 (Instagram ekran şəkli): «Basketə qol deyir». İş 46419262421 (12:30 UTC, X @NBA, Instagram-a getdi): başlıq
+  // «Qıy Santosun son saniyə qolu və komanda yoldaşlarının reaksiyası». İzah (X yazıçısı) «Qiy Santosun son saniyə qolu…» idi; mənbədə
+  // «Gui Santos». «Qiy» cümlə başında olduğu üçün dil qapısı onu «nöqtəsiz yazılış (Qıy)» saydı və düzəliş «Qıy» yazdı.
+  const esli = "Gui Santos for the win! The bench goes wild as Gui Santos hits the game-winner at the buzzer on a bad knee.";
+  const b = "Qiy Santosun son saniyə qolu və komanda yoldaşlarının reaksiyası";
+  const m = `${b}. Qiy Santos zədəli dizi ilə oyuna çıxmağa qərar verib. Komanda yoldaşları və ehtiyat oyunçular skamyası qələbəni böyük sevinclə qarşılayıb.`;
+  const S = DY.DS, I = S.idmanQayda("az"), NBA = "NBA @NBA";
+  const duz = (t, o = {}) => S.doldur(t, { baglam: NBA, ...o }).text;
+  const qalan = (t, o = {}) => S.yoxla(t, { baglam: NBA, ...o }).filter(x => !x.evez).map(x => [x.soz, x.nov]);
+
+  // 1) Növ hesabın adından, mənbədəki və mətndəki sözlərdən tanınır; iki növ tanınırsa yoxlama işləmir.
+  assert.equal(S.idmanNovu(I, "NBA (X) https://x.com/NBA/status/1"), "basketbol");
+  assert.equal(S.idmanNovu(I, "Basketbolçular meydana çıxıb"), "basketbol");
+  assert.equal(S.idmanNovu(I, "Formula 1 pilotu Corc Rassell"), "avtoyaris");
+  assert.equal(S.idmanNovu(I, "Yeni dərmanın formulası açıqlanıb"), "", "«formula!» yalnız özüdür");
+  assert.equal(S.idmanNovu(I, "Futbol üzrə Azərbaycan Premyer Liqası"), "futbol");
+  assert.equal(S.idmanNovu(I, "Futbolçu NBA oyununa baxıb"), "", "iki növ");
+  assert.equal(S.idmanNovu(I, "Bakıda yağış yağıb"), "");
+
+  // 2) Yad termin qarşılığı ilə əvəz olunur; şəkilçi yeni kökün ahənginə uyğunlaşır.
+  for (const [t, s] of [
+    ["Santosun son saniyə qolu və komandanın reaksiyası", "Santosun son saniyə atışı və komandanın reaksiyası"],
+    ["Qələbə qolunun möhtəşəm anı", "Qələbə atışının möhtəşəm anı"],
+    ["Basketbol matçında son saniyə qolu ilə qələbə anı", "Basketbol matçında son saniyə atışı ilə qələbə anı"],
+    ["Santos son saniyədə qol vurub və komandasına qələbə qazandırıb", "Santos son saniyədə xal qazanıb və komandasına qələbə qazandırıb"],
+    ["Kürri qələbə qolunu vuraraq oyunu bitirib", "Kürri qələbə atışını yerinə yetirərək oyunu bitirib"],
+    ["Qollar hesabı dəyişdi", "Atışlar hesabı dəyişdi"],
+    ["Gui Santos son saniyə zərbəsi ilə komandasına qələbə qazandırdı", "Gui Santos son saniyə atışı ilə komandasına qələbə qazandırdı"],
+    ["Zərbənin dəqiqliyi yüksək idi, zərbələrdən sonra hesab dəyişdi", "Atışın dəqiqliyi yüksək idi, atışlardan sonra hesab dəyişdi"],
+  ]) assert.equal(duz(t), s, t);
+  assert.equal(S.sekUygun("unun", "atış") + S.sekUygun("ub", "qazan") + S.sekUygun("araq", "yetir"), "ınınıbərək");
+  // Öz mənasında işlənən söz, başqa söz və başqa növ: toxunulmur.
+  for (const t of ["Kürri sağ qolundan zədə alıb və oyunu tərk edib", "Komanda ağır zərbə aldı", "“Qolden Steyt” səfərdə qalib gəlib", "Oyunçu topu qoltuğunun altında saxlayıb"]) assert.deepEqual([duz(t), qalan(t)], [t, []], t);
+  assert.equal(S.doldur("Ronaldo 987-ci qolunu vurdu", { baglam: "Bizim.Media", menbe: "Futbol üzrə çempionatda Əl Nəsr qalib gəlib." }).text, "Ronaldo 987-ci qolunu vurdu", "futbolda «qol» var");
+  assert.equal(S.doldur("Messi qol vurdu, NBA ulduzu tribunada idi", { menbe: "Futbol matçı" }).text, "Messi qol vurdu, NBA ulduzu tribunada idi", "iki növ");
+  assert.equal(S.doldur("Santosun son saniyə qolu", {}).text, "Santosun son saniyə qolu", "növ bilinmir");
+  assert.equal(S.doldur("Zverev qol vurub", { baglam: "ATP Tour" }).text, "Zverev xal qazanıb");
+  // Qarşılığı olmayan yad termin əvəz olunmur — mətn keçmir.
+  assert.deepEqual(qalan("Oyunçu penaltini dəqiq yerinə yetirib"), [["penaltini", "idman"]]);
+  assert.deepEqual(qalan("Hemilton yarışda qol vurub", { baglam: "Formula 1 (X)" }), [["qol", "idman"]]);
+  const r1 = DY.yaziYoxla("Basketbol matçında oyunçu penaltini dəqiq yerinə yetirib. Komanda qələbə qazanıb və azarkeşlər sevinib.");
+  assert.deepEqual([r1.kecir, sinifler(r1), r1.duzelt], [false, ["idman"], false]);
+  assert.ok(DY.SERT.has("idman") && DY.OZU.has("idman") && DY.SERT.has("adyaz") && DY.OZU.has("adyaz"));
+
+  // 3) Ad. Ad-soyad cütü: böyük hərfli naməlum söz, ardınca mənbədəki ad — addır, «nöqtəsiz yazılış» sayılmır (Qiy → Qıy olmur).
+  const r3 = DY.metnYoxla({ basliq: b.replace("Qiy", "Giy"), metn: m.replace(/Qiy/g, "Giy"), menbe: esli });
+  assert.deepEqual(r3.subheli.filter(x => x.nov === "herf"), []);
+  assert.deepEqual(DY.metnYoxla({ basliq: b, metn: m, menbe: esli }).subheli.filter(x => x.nov === "herf"), [], "«Qiy» — ad-soyad cütü");
+  assert.equal(DY.yaziYoxla("Qiy vuran quşlar göyə qalxıb. Hadisə şəhərin mərkəzində baş verib və polis araşdırma aparır.").subheli.some(x => x.nov === "herf" && x.soz === "Qiy"), true, "mənbədə ad yoxdursa qayda qalır");
+  // Səssiz «u» (portuqal, ispan, fransız): «Gui» → «Gi», «Miguel» → «Migel», «Enrique» → «Enrike» — mətn də adı «u»-suz yazıbsa.
+  assert.equal(S.doldur(b, { menbe: esli }).text, b.replace("Qiy", "Gi"));
+  assert.equal(S.doldur("Mıgel Santos oyunu bitirib", { menbe: "Miguel Santos ended the game." }).text, "Migel Santos oyunu bitirib");
+  assert.equal(S.doldur("Enrıke Peres qalib gəlib", { menbe: "Enrique Perez won." }).text, "Enrike Peres qalib gəlib");
+  for (const [t, M] of [["Qvido Santos qalib gəlib", "Guido Santos won."], ["Gi Santos qalib gəlib", "Gui Santos won."], ["Gilyermo Peres qalib gəlib", "Guillermo Perez won."], ["Qiy quşlar göyə qalxıb", "Gui Santos won."]])
+    assert.equal(S.doldur(t, { menbe: M }).text, t, t);
+
+  // 4) Seçim (dilDovresi): termin və ad yerinə yazılır, Gemini-yə sorğu getmir.
+  const env = { GEMINI_API_KEY: "k", VIDEO_GEMINI_WAIT_MS: "0" };
+  let sorgu = 0;
+  const f = async (u, o) => { if (o?.method) sorgu++; return { ok: true, status: 200, json: async () => ({ models: [{ name: "models/gemini-9-flash", supportedGenerationMethods: ["generateContent"] }], candidates: [{ content: { parts: [{ text: "{}" }] } }] }) }; };
+  const yoxla = (bb, t) => { const d = VS.dilQapi(bb, t, esli, env, NBA); return d && !d.kecir ? "dil: " + d.sebeb : ""; };
+  const jurnal = [];
+  let r = await VS.dilDovresi(b, m, esli, yoxla, { env, fetch: f, log: x => jurnal.push(x), baglam: NBA });
+  assert.deepEqual([r.why, r.title, sorgu], ["", "Gi Santosun son saniyə atışı və komanda yoldaşlarının reaksiyası", 0]);
+  assert.equal(r.text, m.replace(/Qiy/g, "Gi").replace("qolu", "atışı"));
+  assert.ok(jurnal.includes("video: say düzəlişi — başlıq: «Qiy» → «Gi» (mənbədə «Gui»: səssiz «u»)") && jurnal.includes("video: say düzəlişi — başlıq: «qolu» → «atışı» (basketbol: «qol» yoxdur)"), jurnal.join("\n"));
+  // Hesabın adı yoxlamaya da çatır (checkText → dilQapi): əvəzi olmayan terminlə video yoxdur.
+  r = await VS.dilDovresi("Oyunçu penaltini dəqiq yerinə yetirib", m.replace(/Qiy/g, "Gi").replace("qolu", "atışı"), esli, yoxla, { env, fetch: f, log: () => {}, baglam: NBA });
+  assert.match(r.why, /^dil: «penaltini» — idman növünə yad termin$/);
+  assert.equal(sorgu, 0);
+  for (const [ad, src] of [["video-dunya.cjs", read(".github/scripts/video-dunya.cjs")], ["video-ssenari.cjs", read(".github/scripts/video-ssenari.cjs")]]) assert.match(src, /baglam/, ad);
+  assert.match(read(".github/scripts/video-ssenari.cjs"), /dilQapi\(clean\(a\?\.title\), text, hed\.dilMenbe \?\? source, undefined, clean\(a\?\.source\)\)/);
+
+  // 5) Son qapı: hesabın adı video.json-dadır (source, sourceUrl).
+  const { spawnSync } = require("child_process");
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "idman-")), vf = path.join(d, "video.json");
+  const calis = v => { fs.writeFileSync(vf, JSON.stringify(v)); return spawnSync(process.execPath, [path.join(root, ".github/scripts/dil-yoxla.cjs"), "video", vf], { encoding: "utf8" }); };
+  const c = calis({ lang: "az", title: b.replace("Qiy", "Gi"), text: m.replace(/Qiy/g, "Gi"), source: "NBA (X)", sourceUrl: "https://x.com/NBA/status/2127252740166529081" });
+  assert.equal(c.status, 1);
+  assert.match(c.stdout, /::error::Dil qapısı: video getmir — «qolu» — idman növünə yad termin \(atışı\)/);
+  assert.equal(calis({ lang: "az", title: b.replace("Qiy", "Gi").replace("qolu", "atışı"), text: m.replace(/Qiy/g, "Gi").replace("qolu", "atışı"), source: "NBA (X)" }).status, 0);
+
+  // 6) Terminlər verilənlərdir (idman.txt): fayl oxunmasa qapı bağlıdır.
+  assert.deepEqual([I.get("basketbol").yad.get("qol"), I.get("basketbol").yad.get("penalti"), I.get("basketbol").fel.get("qol vur"), I.get("futbol").yad.has("qol")], ["atış", "", "xal qazan", false]);
+  const k = fs.mkdtempSync(path.join(os.tmpdir(), "idmankok-"));
+  assert.throws(() => S.idmanQayda("az", { kok: k }), /idman\.txt oxunmadı/);
+  assert.equal(S.idmanQayda("xx", { kok: k }), null);
+  assert.match(read(".github/dil/az/LISENZIYA.md"), /idman\.txt/);
+  assert.match(read(".github/dil/az/gosteris.txt"), /son saniyə atışı/);
+  const sened = read("docs/sosial-video.md");
+  for (const s of ["### İdman terminləri", "Basketə qol deyir", "46419262421", "idman.txt", "Gui Santos"]) assert.ok(sened.includes(s), `sənəddə «${s}» yoxdur`);
 });
 
 test("dil qapısı: the dictionaries are data — one line per word, licence stated, built from the archive, weekly additions on a branch", () => {
