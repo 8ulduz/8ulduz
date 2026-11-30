@@ -478,11 +478,13 @@ async function xKadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fet
   const az = x?.metn !== "paylasim" ? "paylaşımın faktları yoxdur, yalnız izah" : VS.serhAzdir(x.text);
   if (az) return { dayan: az };
   if (!env.GEMINI_API_KEY) return { kecdi: "GEMINI_API_KEY yoxdur" };
+  const file = path.join(dir, M.FAYL), iz = M.izRedd(file, { env, deps });
+  if (iz) return { dayan: iz };
   let jpg = [];
-  try { jpg = ((deps.kadrlar || M.kadrlar)(path.join(dir, M.FAYL)) || []).slice(0, X_KADR_SAY); }
+  try { jpg = ((deps.kadrlar || M.kadrlar)(file) || []).slice(0, X_KADR_SAY); }
   catch (e) { return { kecdi: `kadrlar alınmadı: ${String(e?.message || e).slice(0, 120)}` }; }
   if (!jpg.length) return { kecdi: "kadr yoxdur" };
-  const { j, yox } = await M.kadrSor(xKadrPromptOf(clean(x.text), jpg.length, D), jpg, { env, fetch: f, log });
+  const { j, yox } = await M.kadrSor(xKadrPromptOf(clean(x.text), jpg.length, D), jpg, { env, fetch: f, log, ortuk: file });
   if (yox) return { kecdi: yox };
   const sebeb = clean(j.sebeb) ? ` (${clean(j.sebeb).slice(0, 160)})` : "";
   const hokm = VQ.kadrHokmu(j);

@@ -74,7 +74,7 @@ function statik(file, { probe } = {}) {
 }
 
 // --- (b) Gemini: kadrlarda yad örtüyün qutuları ---------------------------------------------------------------------------------
-const PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Kadrlar başqa müəllifin videosundandır. Videoya SONRADAN əlavə olunmuş
+const ORTUK_TAPSIRIQ = `Videoya SONRADAN əlavə olunmuş
 örtükləri tap: kanal və ya saytın loqosu, su nişanı (yarımşəffaf yazı), yandırılmış altyazı, başlıq və ya xəbər zolağı (ticker), @hesab, kanal
 adı, ekrandakı reklam. Hadisənin özünə aid olan yazılar (küçə lövhəsi, maşın nömrəsi, köynəkdəki yazı, mağaza adı) örtük DEYİL.
 Hər örtük üçün qutu ver — kadrın enində və hündürlüyündə 0–1 kəsrlə (x0, y0 sol yuxarı, x1, y1 sağ aşağı), bütün kadrlarda tutduğu sahə.
@@ -82,8 +82,89 @@ Yeri kadrdan kadra dəyişirsə hereketli: true. "yazi" — örtükdəki yazın�
 (eyni yerdəki yazıları bir qutuya birləşdir).
 Ayrıca "uzler": kadrlarda görünən insan üzlərinin (danışanın, hadisənin iştirakçısının) qutuları, eyni 0–1 kəsrlə, bütün kadrlarda tutduğu
 sahə; ən çox 4. Üz yoxdursa "uzler": [].
-Yalnız JSON qaytar: {"ortukler": [{"tip": "loqo|su_nisani|altyazi|zolaq|kanal_adi", "x0": 0.05, "y0": 0.03, "x1": 0.2, "y1": 0.11, "hereketli": false, "yazi": "..."}], "uzler": [{"x0": 0.3, "y0": 0.1, "x1": 0.7, "y1": 0.5}]}
+Örtük yoxdursa "ortukler": [].`;
+const ORTUK_JSON = `"ortukler": [{"tip": "loqo|su_nisani|altyazi|zolaq|kanal_adi", "x0": 0.05, "y0": 0.03, "x1": 0.2, "y1": 0.11, "hereketli": false, "yazi": "..."}], "uzler": [{"x0": 0.3, "y0": 0.1, "x1": 0.7, "y1": 0.5}]`;
+const PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Kadrlar başqa müəllifin videosundandır. ${ORTUK_TAPSIRIQ}
+Yalnız JSON qaytar: {${ORTUK_JSON}}
 Örtük yoxdursa: {"ortukler": [], "uzler": [...]}.`;
+
+// --- Kadr yoxlaması ilə birgə (koordinator, 2026-11-30: Instagram-a saatda 4 video, Gemini-nin pulsuz payı 500/gün) -------------------
+// Kadr yoxlaması (qan, çılpaqlıq, azyaşlı; video-menbe.cjs kadrYoxla, video-kanal.cjs, video-dunya.cjs xKadrYoxla) və yad örtük tapması
+// eyni klipin EYNİ 6 kadrını (video-menbe.cjs kadrlar) iki ayrı sorğu ilə göndərirdi. İndi kadr yoxlamasının sorğusuna tapşırıq əlavə
+// olunur (birgePrompt), cavabın «ortukler»/«uzler» sahələri klipin faylına görə yadda qalır (birgeYaz), tapma onu götürür — sorğu getmir.
+// Kadr yoxlamasının sahələri və hökmü dəyişmir. Cavabda sahə yoxdursa (model əlavə tapşırığı buraxdı) tapma əvvəlki kimi ayrıca soruşur.
+// Söndürmək: VIDEO_BIRGE=0. Ölçü: docs/sosial-video.md «Gemini qənaəti».
+const birgeAcik = (env = process.env) => env.VIDEO_BIRGE !== "0" && env.VIDEO_ORTUK !== "0";
+const birgePrompt = prompt => `${prompt}
+
+ƏLAVƏ TAPŞIRIQ (eyni kadrlarda; yuxarıdakı yoxlamanın sahələri dəyişmir, eyni JSON cavabına iki sahə əlavə et): ${ORTUK_TAPSIRIQ}
+Əlavə sahələr: ${ORTUK_JSON}`;
+const BIRGE = new Map();
+const faylAcari = file => { try { const st = fs.statSync(file); return `${path.resolve(file)}|${st.size}|${Math.round(st.mtimeMs)}`; } catch { return ""; } };
+function birgeYaz(file, j) {
+  const k = faylAcari(file);
+  if (k && Array.isArray(j?.ortukler)) BIRGE.set(k, { qutular: qutularOf(j), uzler: uzlerOf(j) });
+}
+const birgeOxu = file => BIRGE.get(faylAcari(file)) || null;
+
+// --- Rədd edilmiş klipin izi (koordinator, 2026-11-30) ------------------------------------------------------------------------------
+// Eyni klip müxtəlif mənbədən təkrar namizəd olurdu: «REPORT.AZ» nişanlı Sumqayıt avtobus klipi 30 noyabrda 5 dəfə (8ulduz-un öz xəbəri,
+// Baku TV və Report Telegram) — hər dəfə kadr yoxlaması, tapma və montajdan əvvəlki yoxlama (3–5 Gemini sorğusu), hər dəfə eyni rədd.
+// İz: klipin ilk 59 s-indən bərabər aralı IZ_KADR kadrın dHash-ı (9×8 boz, 64 bit; ffmpeg, pulsuz). Yenidən kodlaşdırma və ölçü dəyişməsi
+// izi az dəyişir, başqa klip isə çox: kadrların orta Hamming məsafəsi ≤ IZ_HEDD bit və uzunluq ±IZ_SAN s — eyni klip. Yad örtüyə görə
+// rədd edilən klipin izi IZ_GUN gün .sosial-video/klip-iz.json-da qalır; eyni klip yenə gəlsə kadr yoxlaması Gemini-siz «dayan» deyir.
+// Yalnız rədd qeyd olunur: iz heç vaxt klipi buraxmır (qapı yumşalmır), ən pis halda oxşar klip boş yerə ötürülür. VIDEO_IZ=0 söndürür.
+const IZ_KADR = 8, IZ_HEDD = 6, IZ_SAN = 1.5, IZ_GUN = 2, IZ_MAX = 300;
+function klipIzi(file, { run = spawnSync } = {}) {
+  try {
+    const p = run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file], { encoding: "utf8", timeout: 30000 });
+    const dur = Number(String(p.stdout || "").trim()) || 0;
+    if (!(dur > 0)) return null;
+    const pen = Math.min(dur, 59), raw = run("ffmpeg", ["-v", "error", "-i", file, "-t", String(pen), "-vf", `fps=${IZ_KADR}/${pen.toFixed(2)},scale=9:8:flags=area,format=gray`,
+      "-frames:v", String(IZ_KADR), "-f", "rawvideo", "pipe:1"], { maxBuffer: 1 << 20, timeout: 60000 }).stdout;
+    if (!raw || raw.length < 72) return null;
+    const h = [];
+    for (let o = 0; o + 72 <= raw.length; o += 72) {
+      let bits = "";
+      for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) bits += raw[o + y * 9 + x] > raw[o + y * 9 + x + 1] ? "1" : "0";
+      h.push(BigInt("0b" + bits).toString(16).padStart(16, "0"));
+    }
+    return { d: Math.round(dur * 10) / 10, h };
+  } catch { return null; }
+}
+const hamming = (a, b) => { let x = BigInt("0x" + a) ^ BigInt("0x" + b), n = 0; while (x) { n += Number(x & 1n); x >>= 1n; } return n; };
+function izMesafe(a, b) {
+  if (!a?.h?.length || !b?.h?.length || Math.abs(a.d - b.d) > IZ_SAN) return Infinity;
+  const n = Math.min(a.h.length, b.h.length);
+  let c = 0;
+  for (let i = 0; i < n; i++) c += hamming(a.h[i], b.h[i]);
+  return c / n;
+}
+// Yalnız VIDEO_IZ_FAYL verilən yerdə (canlı iş: .sosial-video/klip-iz.json, keşdə): testlərdə və PR nümunəsində heç nə oxunmur, yazılmır.
+const izFayl = env => env.VIDEO_IZ_FAYL || "";
+function izOxu(env = process.env, now = Date.now()) {
+  if (!izFayl(env)) return [];
+  try { return (JSON.parse(fs.readFileSync(izFayl(env), "utf8")) || []).filter(x => x && now / 1000 - x.t < IZ_GUN * 86400); } catch { return []; }
+}
+function izYaz(file, sebeb, { env = process.env, now = Date.now(), iz = null } = {}) {
+  if (env.VIDEO_IZ === "0" || !izFayl(env)) return null;
+  const z = iz || klipIzi(file);
+  if (!z) return null;
+  const list = [...izOxu(env, now), { ...z, t: Math.floor(now / 1000), s: String(sebeb || "").slice(0, 160) }].slice(-IZ_MAX);
+  try { fs.mkdirSync(path.dirname(izFayl(env)), { recursive: true }); fs.writeFileSync(izFayl(env), JSON.stringify(list)); } catch {}
+  return z;
+}
+// Klip əvvəl rədd edilibsə { sebeb, mesafe }, yoxsa null.
+function izTap(file, { env = process.env, now = Date.now(), iz = null } = {}) {
+  if (env.VIDEO_IZ === "0") return null;
+  const list = izOxu(env, now);
+  if (!list.length) return null;
+  const z = iz || klipIzi(file);
+  if (!z) return null;
+  let best = null;
+  for (const x of list) { const m = izMesafe(z, x); if (m <= IZ_HEDD && (!best || m < best.mesafe)) best = { sebeb: x.s, mesafe: Math.round(m * 10) / 10 }; }
+  return best;
+}
 const kesr = v => (Number.isFinite(Number(v)) ? Math.max(0, Math.min(1, Number(v))) : NaN);
 function qutularOf(j) {
   const out = [];
@@ -105,6 +186,8 @@ function qutularXam(raw) {
   return qutularOf({ ortukler: out });
 }
 async function gemini(file, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {} } = {}) {
+  const b = birgeAcik(env) && birgeOxu(file);
+  if (b) return { ...b, birge: true };
   if (!env.GEMINI_API_KEY) return { xeta: "GEMINI_API_KEY yoxdur" };
   const M = require("./video-menbe.cjs");
   let jpg = [];
@@ -175,7 +258,8 @@ async function tap(file, { env = process.env, fetch: f = globalThis.fetch, log =
   const st = (deps.statik || statik)(file);
   const gm = await (deps.gemini || gemini)(file, { env, fetch: f, log, deps });
   const qutular = birlesdir(gm.qutular || [], st.qutular || []);
-  const yol = gm.qutular ? (st.xeta ? "gemini" : "gemini+statik") : st.xeta ? "heç biri" : "statik";
+  const g = gm.birge ? "gemini (kadr yoxlaması ilə bir sorğuda)" : "gemini";
+  const yol = gm.qutular ? (st.xeta ? g : `${g}+statik`) : st.xeta ? "heç biri" : "statik";
   const uzler = gm.uzler || null;
   return { ...qerar(qutular, uzler), qutular, uzler, yol, ...(gm.xeta ? { gemXeta: gm.xeta } : {}), ms: Date.now() - t0 };
 }
@@ -539,6 +623,6 @@ async function main() {
   process.exitCode = 1;
 }
 
-module.exports = { UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
+module.exports = { birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
   OCR_PROMPT, YOXLA_OCR, assYazilar, tutusdur, qapiVaxtlari, qatla, sozler, yaxin };
 if (require.main === module) main().catch(e => { console.error(`video-ortuk: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });
