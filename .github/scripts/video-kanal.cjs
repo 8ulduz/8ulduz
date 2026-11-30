@@ -220,8 +220,8 @@ function options(env = process.env) {
   const az = t ? { azDeq: te.az, saat: { from: te.from, to: te.to } } : {};
   return {
     telegram: { on: env.TELEGRAM_VIDEO !== "0", perDay: num(env.TELEGRAM_GUNDE, kohne(env) ? 6 : 16), gapMin: num(env.TELEGRAM_ARA_MIN, kohne(env) ? 90 : t ? 0 : 30), maxAgeH: num(env.TELEGRAM_MAX_SAAT, 12),
-      oxu: num(env.TELEGRAM_OXU, t ? 99 : TG_SAY), ...az },
-    instagram: { on: env.INSTAGRAM_VIDEO !== "0", perDay: num(env.INSTAGRAM_GUNDE, kohne(env) ? 6 : 16), gapMin: num(env.INSTAGRAM_ARA_MIN, kohne(env) ? 120 : t ? 0 : 45), maxAgeH: num(env.INSTAGRAM_MAX_SAAT, 48), ...az },
+      oxu: num(env.TELEGRAM_OXU, t ? 99 : TG_SAY), oxuS: num(env.TELEGRAM_OXU_S, t ? 60 : 0), ...az },
+    instagram: { on: env.INSTAGRAM_VIDEO !== "0", perDay: num(env.INSTAGRAM_GUNDE, kohne(env) ? 6 : 16), gapMin: num(env.INSTAGRAM_ARA_MIN, kohne(env) ? 120 : t ? 0 : 45), maxAgeH: num(env.INSTAGRAM_MAX_SAAT, 48), oxuS: num(env.INSTAGRAM_OXU_S, t ? 150 : 0), ...az },
   };
 }
 const SOND = { telegram: "TELEGRAM_VIDEO=0", instagram: "INSTAGRAM_VIDEO=0" };
@@ -306,8 +306,11 @@ async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, 
     if (r.yox) { (state.skip ||= {})[c.id] = sec; say.yox++; if (!/qısadır|video \d|dilində deyil/.test(r.yox)) log(`kanal videosu: ötürülür (${r.yox}) — ${c.link}`); return; }
     out.push({ ...c, bal: bal(c, now, undefined, o[p]) });
   };
+  // İsti iş seçimi 30 saniyədən bir təkrarlayır: kanal TELEGRAM_OXU_S (60), Instagram hesabı INSTAGRAM_OXU_S (150) saniyədən tez oxunmur
+  // (Instagram Business Discovery sorğu həddi). Vaxt state.km-dədir.
+  const tez = (pre, ad, s) => s > 0 && sec - ((state.km || {})[`${pre}:${ad}`] || 0) < s;
   if (p === "telegram") {
-    for (const m of novbe(list.telegram, state, "tg").slice(0, o.telegram.oxu || TG_SAY)) {
+    for (const m of novbe(list.telegram, state, "tg").slice(0, o.telegram.oxu || TG_SAY).filter(m => !tez("tg", m.kanal, o.telegram.oxuS))) {
       const html = await read(`https://t.me/s/${m.kanal}`, f);
       (state.km ||= {})[`tg:${m.kanal}`] = sec;
       if (!html) { log(`kanal videosu: t.me/s/${m.kanal} oxunmadı`); continue; }
@@ -320,7 +323,7 @@ async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, 
     const ig = await (deps.igHesab || igHesab)(env, f);
     if (!ig) { log("kanal videosu: Instagram — bizim hesabın nömrəsi (IG_USER_ID) tapılmadı, ötürülür"); return out; }
     const sabit = list.instagram.filter(m => m.fayl === true), qalan = novbe(list.instagram.filter(m => m.fayl !== true), state, "ig").slice(0, IG_SINAQ);
-    for (const m of [...sabit, ...qalan]) {
+    for (const m of [...sabit, ...qalan].filter(m => !tez("ig", m.hesab, o.instagram.oxuS))) {
       const r = await igMedia(m.hesab, { ig, env, fetch: f });
       (state.km ||= {})[`ig:${m.hesab}`] = sec;
       if (r.error) { log(`kanal videosu: Instagram @${m.hesab} oxunmadı — ${r.error}`); if (r.limit) break; continue; }

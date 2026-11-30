@@ -559,7 +559,7 @@ test("sosial-video.yml: separate, read-only workflow; secrets only in the postin
     assert.match(step, /\[ "\$n" = 3 \] && \{ echo "::error::[^"]*"; exit 100; \}/, "3 cəhddən sonra addım yenə düşür — səssiz keçmir");
   }
   assert.match(wf, /retention-days: 3/);
-  assert.match(wf, /timeout-minutes: 25/);
+  assert.match(wf, /timeout-minutes: 45/, "isti iş (20 dəq) + montaj və paylaşım");
   assert.match(wf, /moov əvvəldə deyil/, "faststart yoxlanır");
   // Sürətli dövrəyə (update.yml/pipeline.sh) toxunmur: video işi oradan çağırılmır. Yeganə istisna — ayrıca fon döngüsü video_loop,
   // o yalnız iş axınını dispatch edir (cron işləmədi, 2026-11-22; yuxarıdakı test). Ondan başqa heç bir yerdə ad çəkilmir.
@@ -744,4 +744,32 @@ test("sosial-video: Facebook and Instagram are posted at the same time — Insta
   const m0 = meta();
   assert.deepEqual((await SV.paylas({ dir, env: { ...ENV, VIDEO_PAYLAS_PARALEL: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: m0.f, log: () => {} })).posted, ["facebook", "instagram"]);
   assert.ok(m0.calls.findIndex(c => /\/1784\/media$/.test(c.url)) > m0.calls.findIndex(c => /\/comments$/.test(c.url)), "ardıcıl: Instagram Facebook-dan sonra");
+});
+
+// İsti iş (koordinator, 2026-11-30; sahib: «real kadrlı videolar… 1 dəqiqəyə»). Ölçü (104 video): işin başından Instagram-a median 347 s,
+// ~70 s-i hər işdə quraşdırma idi; namizəd işin özünü gözləyirdi.
+test("isti iş: only for the live automatic pick; it waits for the gap's end inside its time, not for night or the daily limit; installs come before the pick", () => {
+  assert.deepEqual(SV.istiOptions({}), { on: false, s: 1200, addim: 30 });
+  assert.deepEqual(SV.istiOptions({ VIDEO_ISTI: "1", VIDEO_ISTI_S: "600", VIDEO_ISTI_ADDIM_S: "1" }), { on: true, s: 600, addim: 5 });
+  const gun = Date.parse("2026-11-30T10:00:00Z"), env = { VIDEO_ISTI: "1" };   // Bakı 14:00
+  assert.equal(SV.gozle({ _last: gun / 1000 - 5 * 60, v: {} }, gun, env), 420, "fasilə 7 dəqiqəyə bitir (15 dəq, pəncərə dəqiqəsinin tolerantlığı ilə 12)");
+  assert.equal(SV.gozle({ _last: 0, v: {} }, gun, env), 0);
+  const gece = Date.parse("2026-11-30T21:00:00Z");   // Bakı 01:00
+  assert.equal(SV.gozle({ _last: 0, v: {} }, gece, env), null, "gecə — isti iş gözləmir");
+  const dolu = { _last: 0, v: Object.fromEntries(Array.from({ length: 64 }, (_, i) => [`v${i}`, gun / 1000 - 3600])) };
+  assert.equal(SV.gozle(dolu, gun, env), null, "gündəlik hədd — gözləmir");
+  // «Vaxtdır?»: isti işdə fasilə bitməmiş də olsa iş hazırlanır; isti iş söndürüləndə yox.
+  const logs = [], st = { _last: gun / 1000 - 5 * 60, v: {}, hava: { "2026-11-30": 1 } };
+  assert.equal(SV.vaxtLazim(st, gun, env, s => logs.push(s)), true);
+  assert.ok(logs.some(s => /isti iş: hazırlanır, 420 s sonra yoxlamağa başlayır/.test(s)), logs.join(" | "));
+  assert.equal(SV.vaxtLazim(st, gun, {}, () => {}), false);
+  // İş axını: Python, səs və dinləmə modelləri seçimdən əvvəl; isti iş yalnız cron və girişsiz dispatch-də.
+  const wf = read(".github/workflows/sosial-video.yml"), sec = wf.indexOf("- name: Xəbər seç");
+  for (const n of ["uses: actions/setup-python@", "- name: Səs modelinin keşi", "- name: Dinləmə modelinin keşi", "- name: Səs modeli"]) {
+    const i = wf.indexOf(n);
+    assert.ok(i > wf.indexOf("- name: ffmpeg və şrift") && i < sec, n);
+    assert.match(wf.slice(i, wf.indexOf("\n      - ", i + 5)), /if: steps\.vaxt\.outputs\.lazim != 'yox'/, n);
+  }
+  assert.equal((wf.match(/VIDEO_ISTI: \$\{\{ \(github\.event_name == 'schedule' \|\| \(github\.event_name == 'workflow_dispatch' && inputs\.paylas && \(inputs\.tur == '' \|\| inputs\.tur == 'avtomatik'\) && inputs\.xeber == ''\)\) && \(vars\.VIDEO_ISTI \|\| '1'\) != '0' && '1' \|\| '0' \}\}/g) || []).length, 2, "«Vaxtdır?» və «Xəbər seç»");
+  assert.ok(!/pull_request/.test(wf.match(/VIDEO_ISTI: [^\n]+/)[0]), "PR-da isti iş yoxdur");
 });

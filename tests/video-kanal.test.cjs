@@ -341,11 +341,11 @@ test("kanal: its own pace per platform, counted in the daily 30 and the common g
   // Təzəlik (2026-11-30, VIDEO_TEZE açıq): platformanın arası yoxdur, hər dövrədə bütün Telegram kanalları oxunur, paylaşım 30 dəqiqədən
   // təzə olmalıdır; gündəlik hədd qalır. VIDEO_TEZE=0 — əvvəlki ara (30/45) və dövrədə 8 kanal.
   const saat = { from: 8, to: 23 };
-  assert.deepEqual(K.options({}), { telegram: { on: true, perDay: 16, gapMin: 0, maxAgeH: 12, oxu: 99, azDeq: 30, saat }, instagram: { on: true, perDay: 16, gapMin: 0, maxAgeH: 48, azDeq: 30, saat } });
-  assert.deepEqual(K.options({ VIDEO_TEZE: "0" }), { telegram: { on: true, perDay: 16, gapMin: 30, maxAgeH: 12, oxu: 8 }, instagram: { on: true, perDay: 16, gapMin: 45, maxAgeH: 48 } });
+  assert.deepEqual(K.options({}), { telegram: { on: true, perDay: 16, gapMin: 0, maxAgeH: 12, oxu: 99, oxuS: 60, azDeq: 30, saat }, instagram: { on: true, perDay: 16, gapMin: 0, maxAgeH: 48, oxuS: 150, azDeq: 30, saat } });
+  assert.deepEqual(K.options({ VIDEO_TEZE: "0" }), { telegram: { on: true, perDay: 16, gapMin: 30, maxAgeH: 12, oxu: 8, oxuS: 0 }, instagram: { on: true, perDay: 16, gapMin: 45, maxAgeH: 48, oxuS: 0 } });
   // Mexanika köhnə rəqəmlərlə (VIDEO_TEZLIK=kohne — 2026-11-29-dək standart).
   const KOHNE = { VIDEO_TEZLIK: "kohne" };
-  assert.deepEqual(K.options(KOHNE), { telegram: { on: true, perDay: 6, gapMin: 90, maxAgeH: 12, oxu: 8 }, instagram: { on: true, perDay: 6, gapMin: 120, maxAgeH: 48 } });
+  assert.deepEqual(K.options(KOHNE), { telegram: { on: true, perDay: 6, gapMin: 90, maxAgeH: 12, oxu: 8, oxuS: 0 }, instagram: { on: true, perDay: 6, gapMin: 120, maxAgeH: 48, oxuS: 0 } });
   const o = K.options(KOHNE), sec = NOW / 1000;
   assert.deepEqual(K.sira({ tv: {}, iv: {} }, NOW, o), ["telegram", "instagram"]);
   assert.deepEqual(K.sira({ tv: {}, iv: { a: sec - 200 * 60 }, }, NOW, o), ["telegram", "instagram"]);
@@ -638,4 +638,15 @@ test("kanal: freshness — a post older than AZ_YAS_DEQ (30) is not a candidate 
   const teze = c(8, { baxis: 2000 }), yigilmis = c(28, { baxis: 6000 });
   assert.ok(K.bal(teze, NOW, undefined, o) > K.bal(yigilmis, NOW, undefined, o));
   assert.ok(K.bal(teze, NOW) < K.bal(yigilmis, NOW), "əvvəlki qayda");
+});
+
+test("kanal: in the warm job a channel is read at most every 60 s and an Instagram account every 150 s (Business Discovery limit); VIDEO_TEZE=0 has no wait", async () => {
+  const file = cfgFile(), state = SV.readState("/yoxdur", NOW), seen = { asked: [], prompts: [] };
+  state.km = { "tg:modern_azz": NOW / 1000 - 30, "tg:oxuaze": NOW / 1000 - 90 };
+  await K.hazirla({ now: NOW, state, env: { ...ENV, INSTAGRAM_VIDEO: "0" }, fetch: net({ seen }), policy, dir: tmp(), log: () => {}, file, deps: { indir: indir([]), kadrlar } });
+  assert.ok(!seen.asked.includes("https://t.me/s/modern_azz"), "30 s əvvəl oxunub");
+  assert.ok(seen.asked.includes("https://t.me/s/oxuaze"), "90 s əvvəl oxunub — yenə oxunur");
+  const s2 = SV.readState("/yoxdur", NOW), seen2 = { asked: [], prompts: [] }; s2.km = { "tg:modern_azz": NOW / 1000 - 30 };
+  await K.hazirla({ now: NOW, state: s2, env: { ...ENV, INSTAGRAM_VIDEO: "0", VIDEO_TEZE: "0" }, fetch: net({ seen: seen2 }), policy, dir: tmp(), log: () => {}, file, deps: { indir: indir([]), kadrlar } });
+  assert.ok(seen2.asked.includes("https://t.me/s/modern_azz"), "VIDEO_TEZE=0: gözləmə yoxdur");
 });
