@@ -72,6 +72,7 @@ test("son-dəqiqə: the card shows the site's title, a short summary, sources an
   assert.ok(h1.includes("Mənbələr: Report, APA, Oxu.az, Qafqazinfo və daha 2 sayt"));
   assert.ok(!h2.includes("<img class=\"pic\""), "ölüm xəbərinin şəkli yoxdur");
   assert.ok(h1.includes("data:image/png;base64,"), "loqo (assets/logo-kicik.png) kartın içindədir");
+  assert.ok(h1.includes("font-variant-ligatures:none") && h1.includes(`"liga" 0,"clig" 0`), "«fi» liqaturası yoxdur (i-nin nöqtəsi itirdi)");
   const tg = SD.metn(post(a), "telegram"), fb = SD.metn(post(a), "facebook");
   assert.match(tg, new RegExp(`https://www\\.8ulduz\\.az/${a.id}\\?h=\\d{8}`)); assert.match(fb, /facebook\.com\/8ulduz\.az/);
 });

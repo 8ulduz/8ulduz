@@ -198,6 +198,7 @@ function metn(post, net) {
 }
 
 const sekil = a => (/^https:\/\/\S+$/.test(String(a?.imageUrl || "")) && !/\.(svg|gif)(?:[?#]|$)/i.test(a.imageUrl) ? `${IMG}?url=${encodeURIComponent(a.imageUrl)}&w=960&we&output=webp&q=70` : "");
+// Liqatura yoxdur: «fi» i-nin nöqtəsini udur və «filmi» «fılmi» oxunur (2026-11-30, video kadrı, iş 46482747508).
 function kartHtml(post, size = "lent") {
   const story = size === "hekaye", W = 1080, H = story ? 1920 : 1350, k = story ? 1 : 0.8, px = n => `${Math.round(n * k)}px`;
   let logo = "";
@@ -206,7 +207,7 @@ function kartHtml(post, size = "lent") {
   const menbe = [...new Set([post.a.source, ...(post.a.alts || []).map(x => x?.source)].map(s => S.clean(s)).filter(Boolean))];
   const tl = post.title.length, ts = (tl > 140 ? 54 : tl > 100 ? 62 : tl > 70 ? 70 : 78) + (story && !img ? 12 : 0);
   return `<!doctype html><html lang="az"><head><meta charset="utf-8"><style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0}
 html,body{width:${W}px;height:${H}px;overflow:hidden}
 body{background:linear-gradient(170deg,#0b1220 0%,#111827 55%,#1a1020 100%);color:#f8fafc;font-family:"Roboto","DejaVu Sans","Liberation Sans","Noto Sans","Segoe UI",Arial,sans-serif;
   display:flex;flex-direction:column;padding:${story ? "190px 64px 230px" : "56px 56px 48px"}}
