@@ -36,7 +36,7 @@ jobs:
           sparse-checkout: |
             .github/scripts/tixac.cjs
             .github/scripts/tixac-paylas.cjs
-            assets/logo.png
+            assets/logo-kicik.png
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - name: Yoxlama (sınaq budağı)
@@ -73,7 +73,7 @@ jobs:
           sparse-checkout: |
             .github/scripts/tixac.cjs
             .github/scripts/tixac-paylas.cjs
-            assets/logo.png
+            assets/logo-kicik.png
           sparse-checkout-cone-mode: false
       - name: Ölç
         if: github.event_name != 'push' && github.ref == 'refs/heads/main'

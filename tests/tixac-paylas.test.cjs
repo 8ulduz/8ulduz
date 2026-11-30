@@ -182,7 +182,7 @@ test("tixac-paylaş: the workflow posts in the measuring job right after the mea
   assert.ok(pay.includes("continue-on-error: true") && pay.includes("if: hashFiles('out/tixac.json') != ''"), "paylaşım alınmasa ölçü yenə yazılır");
   assert.ok(pay.includes("TIXAC_PAYLAS: ${{ vars.TIXAC_PAYLAS }}"), "söndürmə açarı");
   assert.ok(!pay.includes("MAPBOX") && !job.slice(iOlc, iPay).includes("FB_PAGE_TOKEN") && !job.slice(iOlc, iPay).includes("TELEGRAM_BOT_TOKEN"), "açarlar ayrı addımlarda");
-  assert.ok(job.includes(".github/scripts/tixac-paylas.cjs\n") && job.includes("assets/logo.png"));
+  assert.ok(job.includes(".github/scripts/tixac-paylas.cjs\n") && job.includes("assets/logo-kicik.png"));
   assert.ok(job.includes("for f in tixac tarix hafta paylas;") && job.includes('cp "$tmp/paylas.json" out/paylas.json') && job.includes("git add paylas.json"));
   assert.ok(!/workflow run|gh workflow|dispatch/.test(pay), "ayrıca dispatch yoxdur");
   const warm = job.indexOf("- name: Chrome-u isit");

@@ -30,9 +30,10 @@ const SAYT = "https://8ulduz.az/bolme/tixac/";
 const TG_KANAL = "@sekkizulduz_az";
 // Səhifənin istifadəçi adı (2026-11-30, paylasim-abune sessiyası; id 61596264031461): post paylaşılanda başqasının lentindən bir toxunuşla səhifəyə.
 const FB_SEHIFE = "https://www.facebook.com/8ulduz.az";
-// Loqo videolardakı kimidir (video-xeber.cjs: assets/logo.png, 933×212) və tünd fonda birbaşa durur. «8» nişanı ağ fiqurdur (incə tünd
-// konturla): 2026-11-30-un ilk kartlarında loqo ağ qutuda idi, ağ «8» itirdi və «:ULDUZ» kimi görünürdü (koordinatorun yoxlaması).
-const LOGO = path.join(__dirname, "../../assets/logo.png");
+// Loqo videolardakı kimidir və tünd fonda birbaşa durur. «8» nişanı ağ fiqurdur (incə tünd konturla): 2026-11-30-un ilk kartlarında loqo
+// ağ qutuda idi, ağ «8» itirdi və «:ULDUZ» kimi görünürdü (koordinatorun yoxlaması). Sahib, 2026-11-30: «8ulduz.az olsun logo», «kiçik
+// yaxşıdır» — assets/logo-kicik.png (1028×212: ağ «8», sarı «ulduz», ağ «.az»), videolarla eyni fayl (audit-sosial, PR #511).
+const LOGO = path.join(__dirname, "../../assets/logo-kicik.png");
 const num = (v, d) => (String(v ?? "").trim() !== "" && Number.isFinite(Number(v)) ? Number(v) : d);
 const RANK = { serbest: 0, leng: 1, tixac: 2, sixtixac: 3 };
 const bad = l => l === "tixac" || l === "sixtixac";
