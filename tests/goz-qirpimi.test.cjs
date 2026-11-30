@@ -46,7 +46,7 @@ test('gözqırpımı: xəbər açılanda lent yenidən təhlil olunmur, məzənn
 test('gözqırpımı: tənbəl modul barmaq toxunan an soruşulur, ilk açılışa sorğu əlavə olunmur', () => {
   const app = read('assets/app.js');
   assert.ok(app.includes('document.addEventListener("pointerdown", intent, { capture: true, passive: true });'));
-  for (const m of ['import("./lent.js?v=1")', 'import("./follow.js?v=8")', 'dinle.js`)', 'tixLoad']) assert.ok(app.slice(app.indexOf('const INTENT = ['), app.indexOf('function intent(e)')).includes(m), m);
+  for (const m of ['import("./lent.js?v=1")', 'import("./follow.js?v=9")', 'dinle.js`)', 'tixLoad']) assert.ok(app.slice(app.indexOf('const INTENT = ['), app.indexOf('function intent(e)')).includes(m), m);
 });
 
 test('gözqırpımı: ölçü aləti giriş qapılarını və toxunuşları ölçür, büdcələr bir yerdə', () => {

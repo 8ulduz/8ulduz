@@ -84,7 +84,9 @@
     "profil_kecid": "8ulduz.az (XX-link-in-profile)",
     "goruntu": "XX-Footage: {menbe}",
     "maraqli_kredit": "XX-Data: Wikipedia — {url}",
-    "fb_abune": "{ved} — XX-follow-page.",
+    "fb_abune": "{ved} — XX-follow-page: {sehife}",
+    "fb_sehife": "https://www.facebook.com/61596264031461",
+    "fb_serh": "XX-more: {link}\n\nXX-follow: {sehife}",
     "ig_abune": "{ved} — XX-subscribe: @xx.8ulduz"
   },
   "youtube": {

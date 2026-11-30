@@ -110,7 +110,9 @@
     "profil_kecid": "8ulduz.az (keçid profildədir)",
     "goruntu": "Görüntü: {menbe}",
     "maraqli_kredit": "Məlumat: Vikipediya — {url}",
-    "fb_abune": "{ved} — səhifəmizi izləyin.",
+    "fb_abune": "{ved} — səhifəmizi izləyin: {sehife}",
+    "fb_sehife": "https://www.facebook.com/61596264031461",
+    "fb_serh": "Ətraflı: {link}\n\n8ULDUZ-u izləyin, vacib xəbəri qaçırmayın: {sehife}",
     "ig_abune": "{ved} — abunə olun: @8ulduz.az"
   },
   "youtube": {

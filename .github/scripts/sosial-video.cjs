@@ -672,7 +672,10 @@ ${fmt(P().goruntu, { menbe: x.goruntuMenbe || "Pixabay" })}` : ""}`;
 const maraqliTag = x => [...new Set([...(x.hashtags || []).map(t => `#${t}`), ...P().maraqli_etiketler])].join(" ");
 // Abunə çağırışı (sahib, 2026-11-25: «baxanlar abunə olsunlar»): keçid sətrindən sonra — birinci sətir başlıq olaraq qalır (videonun
 // altında o görünür). Vəd videodakı ilə eynidir (video-xeber.cjs ABUNE). Instagram-da @ad basılır; Facebook-da səhifə postun üstündədir.
-const fbAbune = x => fmt(P().fb_abune, { ved: VX.abune(x.tur).ved });
+// 2026-11-30 (sahib: «abunə olmağı tam asanlaşdırmaq lazımdır»; hekayədə paylaşılan Reels-dən səhifə açılmırdı): Facebook mətnində və
+// ilk şərhdə səhifənin birbaşa keçidi — Reels-i hekayədən açan oxucu bir toxunuşla səhifəyə keçir. Səhifənin @adı yoxdur (people/8ulduz/…).
+const fbAbune = x => fmt(P().fb_abune, { ved: VX.abune(x.tur).ved, sehife: P().fb_sehife });
+const fbSerh = x => fmt(P().fb_serh, { link: x.link, sehife: P().fb_sehife });
 const igAbune = x => fmt(P().ig_abune, { ved: VX.abune(x.tur).ved });
 const etrafli = link => fmt(P().etrafli, { link }), dahaCox = link => fmt(P().daha_cox, { link });
 const fbText = x => (x.tur === "maraqli"
@@ -793,7 +796,7 @@ function networks(env = process.env) {
         await wait(num(env.VIDEO_POLL_MS, 10000));
       }
       if (env.VIDEO_FB_SERH !== "0") {
-        const c = await form(f, `${root}${encodeURIComponent(id)}/comments`, { message: etrafli(x.link) }, this.token, 20000).then(json).catch(() => ({}));
+        const c = await form(f, `${root}${encodeURIComponent(id)}/comments`, { message: fbSerh(x) }, this.token, 20000).then(json).catch(() => ({}));
         if (!c?.id) log(`facebook: keçidli şərh yazılmadı (pages_manage_engagement icazəsi lazımdır) — ${JSON.stringify(c?.error?.message || c).slice(0, 160)}`);
       }
       return { ok: true, id, status: st };
@@ -1391,6 +1394,6 @@ async function main() {
   process.exitCode = 2;
 }
 
-module.exports = { saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
+module.exports = { fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });
