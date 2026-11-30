@@ -135,6 +135,7 @@ test("son-dəqiqə: the news job checks its own local file every 20 s without ne
   assert.ok(y.includes("workflow_dispatch:") && y.includes("git push -q --force \"$URL\" HEAD:refs/heads/son-deqiqe") && !/refs\/heads\/main\b(?!')/.test(y.replace("github.ref == 'refs/heads/main'", "")));
   assert.ok(y.includes("SON_DEQIQE: ${{ vars.SON_DEQIQE }}") && y.includes("continue-on-error: true") && y.includes("assets/logo-kicik.png"));
   assert.ok(y.indexOf("Chrome-u isit") < y.indexOf("actions/checkout"));
+  assert.ok(y.includes("git ls-remote --exit-code origin refs/heads/son-deqiqe"), "budağın yoxluğu tam adla (2026-11-30: «--heads son-deqiqe» claude/son-deqiqe budağını da tapırdı)");
   const so = fs.readFileSync(path.join(root, ".github/workflows/social.yml"), "utf8");
   assert.ok(so.indexOf("son-deqiqe.cjs social-isaret .social/posted.json") > so.indexOf("cache/restore") && so.indexOf("son-deqiqe.cjs social-isaret") < so.indexOf("- name: Paylaş\n"), "link postlarından əvvəl");
   const src = fs.readFileSync(path.join(root, ".github/scripts/son-deqiqe.cjs"), "utf8").replace(/^\/\/.*$/gm, "");

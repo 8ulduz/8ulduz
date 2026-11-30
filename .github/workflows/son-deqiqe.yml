@@ -56,7 +56,7 @@ jobs:
             git show FETCH_HEAD:son-deqiqe.json > "$tmp/sd.json" 2>/dev/null || echo '{}' > "$tmp/sd.json"
           else
             code=0
-            git ls-remote --exit-code --heads origin son-deqiqe >/dev/null 2>&1 || code=$?
+            git ls-remote --exit-code origin refs/heads/son-deqiqe >/dev/null 2>&1 || code=$?   # tam ad: «--heads son-deqiqe» claude/son-deqiqe-ni də tuturdu
             if [ "$code" != 2 ]; then echo "::error::son-deqiqe budağı oxunmadı ($code)"; exit 1; fi
             echo '{}' > "$tmp/sd.json"
           fi
