@@ -450,10 +450,10 @@ function ass(p, tl, { footage = false } = {}) {
     dlg(0, 0, D, "Shape", `{\\an5\\move(180,640,280,760)\\p1\\bord0\\shad0\\1c${col(C.blue)}\\1a&HA8&\\blur90}${V.circle(520)}`);
     dlg(0, 0, D, "Shape", `{\\an5\\move(960,1560,880,1460)\\p1\\bord0\\shad0\\1c${col(C.blue2)}\\1a&HDC&\\blur90}${V.circle(440)}`);
   }
-  // Brend zolağı (video-xeber.cjs ilə eyni): loqo ffmpeg-də üstünə qoyulur, yanında «.az»; altında narıncı gediş xətti.
+  // Brend zolağı (video-xeber.cjs ilə eyni): loqo şəkli («8ulduz.az») ffmpeg-də üstünə qoyulur (ASS-də görünməz nişan sətri — son qapı üçün); altında narıncı gediş xətti.
   const L = V.L, py = L.barY + L.barH;
   dlg(1, 0, D, "Shape", `{\\an7\\pos(0,${L.barY})\\p1\\bord0\\shad0\\1c${col(C.bar)}}${V.rect(W, L.barH)}`);
-  dlg(2, 0, D, "Brand", `{\\an1\\pos(${V.logoX() + V.logoW() - 4},${V.logoY() + L.logoH + 4})\\fs72}.az`);
+  dlg(2, 0, D, "Brand", `{\\an1\\pos(${V.logoX()},${V.logoY() + L.logoH})\\fs${L.logoH}}${V.BRAND_ASS}`);
   dlg(2, 0, D, "Shape", `{\\an7\\pos(0,${py})\\p1\\bord0\\shad0\\1c${col(C.orange)}\\clip(0,${py},1,${py + 8})\\t(0,${ms(D)},\\clip(0,${py},${W},${py + 8}))}${V.rect(W, 8)}`);
   // Nişan və tarix: başdan sonluğa qədər.
   const chip = "HAVA PROQNOZU";

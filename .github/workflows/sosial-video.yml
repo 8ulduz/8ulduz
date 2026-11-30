@@ -155,7 +155,7 @@ jobs:
             .github/ses-server/ses-lugat.json
             assets/app.js
             assets/content-policy.js
-            assets/logo.png
+            assets/logo-kicik.png
             data/news.json
             data/reels.json
             data/video-arxiv.json
