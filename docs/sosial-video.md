@@ -1141,6 +1141,51 @@ Son qapıda saxlanan videonun namizədi ötürülənlərə yazılır (`sosial-vi
 - **Həftəlik hesabat** (`dil-hesabat.yml`, bazar ertəsi 07:23 Bakı, əl ilə də): son 7 günün video işlərinin jurnalından — neçə mətn və video yoxlandı, neçəsi Gemini ilə düzəldi, neçəsi saxlandı, səsi dinlənən və söz itən videolar, dinləmənin vaxtı, ən çox rast gələn şübhəli sözlər (lüğətə namizəd). Hesabat işin xülasəsində və tarixçəsiz `dil-lugat` budağındakı `hesabat.md`-dədir. Eyni iş xəbər arxivindən yeni sözləri həmin budağa yazır (`korpus-elave.txt`, `tr-elave.txt`); video işi onları baza ilə birləşdirir. Main-ə heç nə yazılmır.
 - Sözün niyə tanındığını görmək: `node .github/scripts/dil-yoxla.cjs izah evlərimizdədir taşkın`.
 
+### Düzəliş adı dəyişə bilməz (2026-11-30)
+
+Canlı səhv: iş 46350760548 (30.11, 04:02 UTC; Facebook və Instagram-a getdi). Paylaşım «Enzo Maresca: …» ilə başlayırdı, başlıq və kadrdakı yazı «**Enso** Mareska Mançester Yunayted oyunu sonrası üzr gözlədiklərini bildirib» oldu.
+
+Mənşə (jurnal və kod):
+
+1. `dil-yoxla.cjs` adı yalnız cümlə **ortasında** böyük hərflə yazılanda ad sayırdı. «Enzo» həm paylaşımda, həm bizim mətndə cümlənin ilk sözü idi → «video: dil qapısı — şübhəli: «Enzo» — lüğətdə yoxdur».
+2. Bir naməlum söz videonu saxlamır, amma mətni bir dəfə Gemini-yə qaytarır (`dilDovresi`). Model «Enzo»nu «Enso» yazdı, siyahıda olmayan «Maresca»nı da «Mareska» etdi → «video: dil düzəlişi 1 — keçdi», «qeyd: «Enso» — lüğətdə yoxdur».
+3. Düzəlişdən sonra yoxlama yeni sözü yalnız qeyd edirdi; son qapıda da «lüğətdə və mənbədə olmayan ad» yalnız qeyddir (mənbə orada yoxdur).
+
+Öz transliterasiya qaydamız yoxdur — hərfi dəyişən Gemini-nin «dil düzəlişi» sorğusu idi; ona yol açan isə birinci bənddəki qayda.
+
+Həll (tək söz yox):
+
+- **Ad tanıma.** Mənbədə cümlə başında olan, amma dərhal ardınca böyük hərfli söz gələn söz addır («Enzo Maresca»). Türk siyahısındakı söz istisnadır («Kazada İstanbul…» ad olmur). Belə ad şübhəli sayılmır və düzəlişə getmir.
+- **Düzəlişin nəzarəti** (`adQoru`). Əvvəlki və düzəldilmiş mətn söz-söz tutuşdurulur:
+
+  | Dəyişən söz | Qayda |
+  |---|---|
+  | yenidən yazılması istənən sinifdən (türkcə söz, nöqtəsiz yazı, qısaltma, xarici yazılış, kalka) | qəbul olunur — biz istəmişik |
+  | qalan hər söz (ad, «lüğətdə yoxdur», toxunulmamalı söz) | yalnız sübutla: yeni söz lüğətdə/arxivdə var («şoses» → «şose»), mənbədə var və ya eyni adın başqa yazılışıdır («Maresca» → «Mareska», «Karamandere» → «Karamandərə»). Sübut yoxdursa əvvəlki yazılış geri qaytarılır: «video: dil düzəlişi 1 — ad qorundu: «Enso» → «Enzo»» |
+  | düzəlişin əlavə etdiyi, əvvəlki mətndə və mənbədə olmayan, lüğətdə tanınmayan böyük hərfli söz | düzəliş bütöv rədd olunur: «video: dil düzəlişi 1 — rədd edildi: … yeni ad («X»)». Əvvəlki mətn keçirdisə o qalır, keçmirdisə video yoxdur |
+
+  Yoxlama işləməsə düzəliş qəbul olunmur (bağlı qapı). Həftəlik hesabat geri qaytarılan və uydurulan adları siyahı ilə verir.
+- Göstərişə də yazılıb («Siyahıda olmayan sözə və ada toxunma…»), amma qapı göstərişə güvənmir.
+
+Ölçü. Düzəliş addımı 29.11 14:50 UTC-dən işləyir, ona görə «son 7 gün» əslində onun bütün ömrüdür: 30.11 04:30-a qədər 56 iş, 8 düzəliş dövrəsi.
+
+| İş (UTC) | Düzəlişin dəyişdiyi | Qiymət | Yeni qayda ilə |
+|---|---|---|---|
+| 46277527771 (15:17) | «şoses» → «şosedə» | düzgün | eyni |
+| 46283197337 (16:17, paylaşıldı) | «qarşılaşlaşıb» → «qarşılaşıb» | düzgün | eyni |
+| 46294422147 (18:17, paylaşıldı) | **ad:** «Lusail» → «Luseyl» | sübutsuz: mətbuatda «Lusail» yazılır | «Lusail» qalır |
+| 46297242736 (18:47, paylaşıldı) | «məsələ nəzarətə götürülüb» → «məsələ artıq saxlanılıb» | **səhv** (məna pozuldu) — səbəb bizim `kalka.txt` sətri idi | sətir çıxarıldı |
+| 46298629239 (19:02, paylaşıldı) | **ad:** «Karamandere» → «Karamandərə» | məqbul (eyni ad, Azərbaycan yazılışı) | eyni |
+| 46300086667 (19:17, paylaşıldı) | «Melburnaqı» → «Melburndakı», «fanat» → «azarkeş» | düzgün | eyni |
+| 46303625044 (19:55, önizləmə) | «üçdəfəlik» → jurnalda yoxdur | bilinmir | — |
+| 46350760548 (04:02, paylaşıldı) | **ad:** «Enzo» → «Enso»; «Maresca» → «Mareska» | «Enso» **səhv**; «Mareska» qəbul olunmuş yazılışdır | düzəlişə getmir; getsəydi «Enzo Mareska» |
+
+Yekun: 8 dövrədə 4 xüsusi ad dəyişib — 1-i səhv («Enso»), 1-i sübutsuz («Luseyl»), 2-si məqbul. Üstəlik bir səhv ad deyil, kalka siyahısından gəlib.
+
+`kalka.txt` təmizləndi: yalnız **hər** kontekstdə səhv olan ifadə qalır. Azərbaycan dilində də işlənən altı ifadə çıxarıldı («meydana gəl», «nəzarətə götürül», «ilk müdaxilə», «təsirli olan», «həyati təhlükəsi», «qeyd etdi ki»).
+
+Sərhəd: «eyni adın başqa yazılışı» skeletlə ölçülür (c/k/q, x/h, y/i, qoşa hərf eyni sayılır), ona görə «Mbappe» → «Mbape» kimi dəyişiklik qəbul olunur. Hansı transliterasiyanın mətbuatda qəbul olunduğunu qapı bilmir; bilinən ad arxivdə varsa (`korpus.txt`) tanınır, yoxdursa mənbədəki yazılış qalır («Enzo Maresca»).
+
 ### Nə tutulmur (dürüst sərhəd)
 
 «100% səhvsiz» vədi yoxdur. Ölçülmüş və bilinən boşluqlar:

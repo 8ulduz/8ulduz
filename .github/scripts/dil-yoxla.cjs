@@ -277,18 +277,27 @@ const skelet = s => sade(lowerAz(s).replace(/[а-яёіїєґ]/g, c => KIRIL[c] 
   .replace(/y/g, "i").replace(/c/g, "k").replace(/ph/g, "f").replace(/(.)\1/g, "$1").replace(/[^a-z]/g, "");
 // Mənbədəki adlar: cümlə ORTASINDA böyük hərflə yazılmış sözlər. Cümlə başındakı böyük hərf ad demək deyil (türk mənbəsində
 // «Kazada iki kişi…» — «kazada» adi sözdür); mənbədə kiçik hərflə də keçən söz ad sayılmır.
+// .bas — cümlə BAŞINDA olan, amma dərhal ardınca böyük hərfli söz gələn sözlər: ad və soyad («Enzo Maresca: …»). 2026-11-30, iş
+// 46350760548: paylaşım «Enzo Maresca» ilə başlayırdı, «Enzo» ad sayılmadı, «lüğətdə yoxdur» deyə düzəlişə getdi və «Enso» oldu.
+// Bu sübut zəifdir (türk mənbəsində «Kazada İstanbul…» ola bilər), ona görə ayrıca saxlanır: sozleriYoxla onu yalnız türk
+// siyahısında olmayan söz üçün işlədir.
 function menbeAdlari(menbe) {
-  const boyuk = new Set(), kicik = new Set();
+  const boyuk = new Set(), kicik = new Set(), bas = new Set();
   for (const cumle of String(menbe || "").split(/(?<=[.!?…:;])\s+|\n+/)) {
-    let i = 0;
-    for (const m of cumle.matchAll(/[\p{L}][\p{L}'’-]*/gu)) {
-      const sk = skelet(m[0]), ilk = i++ === 0;
-      if (sk.length < 3) continue;
+    const sozler = [...cumle.matchAll(/[\p{L}][\p{L}'’-]*/gu)];
+    sozler.forEach((m, i) => {
+      const sk = skelet(m[0]);
+      if (sk.length < 3) return;
       if (!/^\p{Lu}/u.test(m[0])) kicik.add(sk);
-      else if (!ilk) boyuk.add(sk);
-    }
+      else if (i) boyuk.add(sk);
+      else {
+        const n = sozler[1];
+        if (n && /^\p{Lu}\p{Ll}/u.test(n[0]) && /^\s+$/.test(cumle.slice(m.index + m[0].length, n.index))) bas.add(sk);
+      }
+    });
   }
-  for (const sk of kicik) boyuk.delete(sk);
+  for (const sk of kicik) { boyuk.delete(sk); bas.delete(sk); }
+  boyuk.bas = bas;
   return boyuk;
 }
 // Mənbə Azərbaycan dilindədirsə onun sözləri (kiçik hərflə; «~» + ilk 5 hərf — şəkilçi fərqi üçün), deyilsə null.
@@ -371,7 +380,9 @@ function sozleriYoxla(text, opt = {}) {
       if (lw.length < 2) continue;
       if (L.oxunus.has(w) || L.qisaltma.has(w)) continue;                                // oxunuş lüğətindəki xarici ad (Google, Reuters)
       const tanindi = taniyir(L, lw);
-      const boyukdur = /^\p{Lu}/u.test(w), menbede = boyukdur && menbedeVar(adlar, w);
+      const boyukdur = /^\p{Lu}/u.test(w);
+      // Mənbədəki ad: cümlə ortasında böyük hərflə; və ya cümlə başında ad-soyad kimi («Enzo Maresca») — türk siyahısındakı söz istisna.
+      const menbede = boyukdur && (menbedeVar(adlar, w) || (!tanindi && adlar.bas.size > 0 && !turkdur(L, lw, false, false) && menbedeVar(adlar.bas, w)));
       const addir = boyukdur && (!ilk || opt.son || menbede);                            // cümlə ortasında böyük hərf və ya mənbədəki ad
       const tr = turkdur(L, lw, tanindi, addir);
       if (tr) { elave(w, "turk", tr[1] ? `${tr[0]} → ${tr[1]}` : "", cumle); continue; }
@@ -416,6 +427,82 @@ function metnYoxla({ basliq = "", metn = "", menbe = "" }, opt = {}) {
   const gor = new Set(m.subheli.map(x => `${x.nov}|${lowerAz(x.soz)}`));
   const subheli = [...m.subheli, ...b.subheli.filter(x => !gor.has(`${x.nov}|${lowerAz(x.soz)}`)).map(x => ({ ...x, yer: "basliq" }))];
   return hokm(subheli, { soz: b.say.soz + m.say.soz, herf: b.say.herf + m.say.herf, schwa: b.say.schwa + m.say.schwa }, opt);
+}
+
+// --- Düzəlişdən sonra sözlərin qorunması ----------------------------------------------------------------------------------------
+// Düzəliş (Gemini) yalnız göstərilən sözü dəyişməlidir, amma göstərişə güvənmək olmaz. 2026-11-30, iş 46350760548: «Enzo» —
+// «lüğətdə yoxdur» deyə göndərildi, model «Enso» yazdı, yanındakı «Maresca»nı da «Mareska» etdi; video belə paylaşıldı.
+// adQoru əvvəlki və düzəldilmiş mətni söz-söz tutuşdurur:
+//   1) Yenidən yazılması istənən sinifdən (YAZDIR: türkcə söz, nöqtəsiz yazı, qısaltma, xarici yazılış, kalka) olan sözün dəyişməsi
+//      qəbul olunur — onu biz istəmişik.
+//   2) Qalan hər sözün (ad, «lüğətdə yoxdur», toxunulmamalı söz) əvəzi yalnız sübutla qəbul olunur: yeni söz lüğətdə/arxivdə var
+//      («şoses» → «şose»), mənbədə var və ya eyni adın başqa yazılışıdır (skelet eynidir: «Maresca» → «Mareska»). Sübut yoxdursa
+//      («Enzo» → «Enso») əvvəlki yazılış geri qaytarılır (qaytarildi).
+//   3) Düzəlişdən sonra yaranan, əvvəlki mətndə və mənbədə olmayan, lüğətdə tanınmayan böyük hərfli söz — uydurulmuş ad (yeni):
+//      çağıran düzəlişi rədd edir.
+// evvel, sonra: { sahə: mətn } (eyni sahələr); opt.subheli — düzəlişə göndərilən şübhəli sözlər; opt.menbe — mənbə mətni.
+// → { ...sahələr, qaytarildi: [[yeni, əvvəlki]], yeni: [söz] }
+const YAZDIR = new Set(["turk", "herf", "dil", "qisaltma", "yazilis", "xarici", "kalka"]);
+const SOZ_RE = /[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu;
+function ferq(a, b) {
+  const n = a.length, m = b.length, d = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) d[i][j] = a[i] === b[j] ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
+  const out = [];
+  let i = 0, j = 0, h = null;
+  while (i < n || j < m) {
+    if (i < n && j < m && a[i] === b[j]) { if (h) { out.push(h); h = null; } i++; j++; continue; }
+    h ||= { a: [], b: [] };
+    if (j < m && (i === n || d[i][j + 1] >= d[i + 1][j])) h.b.push(j++);
+    else h.a.push(i++);
+  }
+  if (h) out.push(h);
+  return out;
+}
+function adQoru(evvel, sonra, opt = {}) {
+  const L = opt.lugat || lugat(opt.dil || "az", opt);
+  const adlar = menbeAdlari(opt.menbe);
+  const sinif = new Map(), hisse = [];
+  for (const x of opt.subheli || []) {
+    const k = lowerAz(x.soz);
+    if (x.nov === "kalka") { for (const p of k.split(/\s+/)) if (p.length >= 4) hisse.push(p); continue; }
+    if (!sinif.has(k) || YAZDIR.has(x.nov)) sinif.set(k, x.nov);
+  }
+  const butov = (opt.subheli || []).some(x => x.nov === "dil");
+  const istenib = w => {
+    const lw = lowerAz(w);
+    if (YAZDIR.has(sinif.get(lw))) return true;
+    for (const [k, v] of sinif) if ((v === "qisaltma" || v === "yazilis") && lw.startsWith(k)) return true;     // «CGT-nin» — söz «CGT»
+    return hisse.some(p => lw.startsWith(p));
+  };
+  const bilinir = w => L.oxunus.has(w) || L.qisaltma.has(w) || taniyir(L, lowerAz(w));
+  const menbede = w => menbedeVar(adlar, w) || menbedeVar(adlar.bas, w);
+  const eyniAd = (x, y) => menbedeVar(new Set([skelet(x)]), y);
+  const saheler = Object.keys(sonra), evvelSk = new Set();
+  for (const k of saheler) for (const m of String(evvel[k] ?? "").matchAll(SOZ_RE)) { const s = skelet(m[0]); if (s.length >= 3) evvelSk.add(s); }
+  const out = {}, qaytarildi = [], yeni = [];
+  for (const k of saheler) {
+    let s = String(sonra[k] ?? "");
+    const A = [...String(evvel[k] ?? "").matchAll(SOZ_RE)], B = [...s.matchAll(SOZ_RE)];
+    const geri = [];
+    for (const h of ferq(A.map(m => m[0]), B.map(m => m[0]))) {
+      if (butov) continue;
+      // Yenidən yazılması istənən söz: söz sayı dəyişibsə bütün hissə onundur («CGT» → üç söz); dəyişməyibsə yalnız öz cütü —
+      // yanındakı ad («dere Enzo» → «dərə Enso») yenə yoxlanır.
+      const cut = h.a.length === h.b.length, ist = h.a.map(i => istenib(A[i][0]));
+      if (!cut && ist.some(Boolean)) continue;
+      h.b.forEach((j, n) => {
+        if (cut && ist[n]) return;
+        const Y = B[j][0];
+        if (Y.length < 2 || /^[\d'’-]+$/.test(Y) || bilinir(Y) || menbede(Y)) return;
+        if (h.a.some(i => lowerAz(A[i][0]) === lowerAz(Y) || eyniAd(A[i][0], Y))) return;  // eyni sözün başqa yazılışı
+        if (cut) { const X = A[h.a[n]][0]; geri.push([B[j].index, Y.length, X]); qaytarildi.push([Y, X]); return; }
+        if (/^\p{Lu}/u.test(Y) && Y.length >= 3 && !menbedeVar(evvelSk, Y)) yeni.push(Y);
+      });
+    }
+    for (const [i, n, X] of geri.sort((a, b) => b[0] - a[0])) s = s.slice(0, i) + X + s.slice(i + n);
+    out[k] = s;
+  }
+  return { ...out, qaytarildi, yeni: [...new Set(yeni)] };
 }
 
 // Şübhəli sözlərin bir sətirlik izahı (jurnal və Gemini-yə göstəriş üçün).
@@ -476,5 +563,5 @@ function main(argv = process.argv.slice(2)) {
 
 if (require.main === module) process.exitCode = main();
 
-module.exports = { lugat, varmi, MECBURI, boyukBasla, duzelir, yol, taniyir, turkdur, oxsar, noqteli, yaziYoxla, metnYoxla, videoYoxla, izah, skelet, sade, menbedeVar, menbeAdlari,
+module.exports = { lugat, varmi, MECBURI, boyukBasla, duzelir, yol, taniyir, turkdur, oxsar, noqteli, yaziYoxla, metnYoxla, videoYoxla, izah, skelet, sade, menbedeVar, menbeAdlari, adQoru, YAZDIR,
   lowerAz, NOV_AD, SERT, YUMSAQ, YUMSAQ_MAX, KOK };

@@ -103,6 +103,8 @@ const BASLIQ = {
 // dil-yoxla.cjs video, dil_oxu.py yoxla):
 //   video: dil qapısı — şübhəli: «x» — sinif (təklif); …      mətn Gemini-yə qayıtmazdan əvvəl nə tapılıb
 //   video: dil düzəlişi N — keçdi | yenə keçmir (…) | mətn dəyişmədi
+//   video: dil düzəlişi N — ad qorundu: «Enso» → «Enzo»; …    düzəlişin sübutsuz dəyişdiyi söz geri qaytarılıb (adQoru)
+//   video: dil düzəlişi N — rədd edildi: … yeni ad («X», …)   düzəliş mətndə və mənbədə olmayan ad uydurub
 //   video: dil qapısı — keçdi (düzəlişlə), N söz; qeyd: …     seçimdə keçən mətn
 //   video: dil qapısı — saxlandı: …                           seçimdə rədd olunan namizəd (başqa xəbər götürülür)
 //   dil qapısı: keçdi — N söz; qeyd: …                        son qapı: hazır video
@@ -116,6 +118,8 @@ function jurnalOxu(metn, r = bosHesabat()) {
     let m;
     if ((m = line.match(/video: dil qapısı — şübhəli: (.*)$/))) { r.subheli++; sozler(m[1], r.sozler); }
     else if ((m = line.match(/video: dil düzəlişi \d+ — (keçdi|yenə keçmir|mətn dəyişmədi)/))) r.duzelis[m[1]] = (r.duzelis[m[1]] || 0) + 1;
+    else if ((m = line.match(/video: dil düzəlişi \d+ — ad qorundu: (.*)$/))) { for (const x of m[1].matchAll(/«([^»]+)» → «([^»]+)»/g)) { const k = `${x[1]} → ${x[2]}`; r.adQorundu.set(k, (r.adQorundu.get(k) || 0) + 1); } }
+    else if ((m = line.match(/video: dil düzəlişi \d+ — rədd edildi: (.*)$/))) { r.duzelis["rədd edildi"] = (r.duzelis["rədd edildi"] || 0) + 1; for (const x of m[1].matchAll(/«([^»]+)»/g)) r.uydurma.set(x[1], (r.uydurma.get(x[1]) || 0) + 1); }
     else if (/video: dil düzəlişi alınmadı/.test(line)) r.duzelis["alınmadı"] = (r.duzelis["alınmadı"] || 0) + 1;
     else if ((m = line.match(/video: dil qapısı — keçdi( \(düzəlişlə\))?, (\d+) söz(?:; qeyd: (.*))?$/))) { r.secimKecdi++; if (m[1]) r.secimDuzeldi++; r.soz += Number(m[2]); if (m[3]) sozler(m[3], r.qeyd); }
     else if ((m = line.match(/video: dil qapısı — saxlandı: (.*)$/))) { r.secimSaxlandi++; sozler(m[1], r.saxlanan); }
@@ -133,7 +137,7 @@ function jurnalOxu(metn, r = bosHesabat()) {
 }
 function bosHesabat() {
   return { subheli: 0, duzelis: {}, secimKecdi: 0, secimDuzeldi: 0, secimSaxlandi: 0, soz: 0, video: 0, videoSaxlandi: 0, aletXetasi: 0, dinlenen: 0, dinleCumle: 0,
-    dinleSoz: 0, dinleIten: 0, dinleS: [], gozleme: [], tekrar: 0, dinlenmedi: 0, model: "", sozler: new Map(), qeyd: new Map(), saxlanan: new Map(), iten: new Map() };
+    dinleSoz: 0, dinleIten: 0, dinleS: [], gozleme: [], tekrar: 0, dinlenmedi: 0, model: "", sozler: new Map(), qeyd: new Map(), saxlanan: new Map(), iten: new Map(), adQorundu: new Map(), uydurma: new Map() };
 }
 function hesabatMetni(r, { gun = 7, isler = 0 } = {}) {
   const orta = a => (a.length ? (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1) : "—");
@@ -155,6 +159,10 @@ function hesabatMetni(r, { gun = 7, isler = 0 } = {}) {
   if (r.qeyd.size) out.push("#### Keçən mətnlərdə qalan sözlər (lüğətə namizəd)", "",
     "Düzgün Azərbaycan sözüdürsə `.github/dil/az/elave.txt`-yə, qısaltmadırsa `.github/ses-server/ses-lugat.json`-a, türkcədirsə `turk.txt`-yə bir sətir yazın.", "",
     "| Söz | Sinif | Say |", "|---|---|---:|", ...cedvel(r.qeyd, 60), "");
+  if (r.adQorundu.size || r.uydurma.size) out.push("#### Düzəlişin dəyişmək istədiyi adlar və sözlər (geri qaytarılıb)", "",
+    "Düzəliş (Gemini) bu sözləri sübutsuz dəyişmişdi; əvvəlki yazılış saxlanıb. «Yeni ad» — düzəlişin mətnə əlavə etdiyi, mənbədə olmayan ad (düzəliş rədd edilib).", "",
+    "| Düzəlişin yazdığı → saxlanan | Say |", "|---|---:|", ...[...r.adQorundu.entries()].sort((a, b) => b[1] - a[1]).slice(0, 40).map(([k, v]) => `| ${k} | ${v} |`),
+    ...[...r.uydurma.entries()].sort((a, b) => b[1] - a[1]).slice(0, 20).map(([k, v]) => `| yeni ad: ${k} | ${v} |`), "");
   if (r.iten.size) out.push("#### Səsdə eşidilməyən sözlər", "", "| Söz | Say |", "|---|---:|", ...[...r.iten.entries()].sort((a, b) => b[1] - a[1]).slice(0, 30).map(([k, v]) => `| ${k} | ${v} |`), "");
   return out.join("\n") + "\n";
 }

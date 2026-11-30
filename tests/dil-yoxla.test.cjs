@@ -251,6 +251,89 @@ test("dil qapısı: every text path asks it, and a refused text goes back to Gem
   }
 });
 
+test("dil qapısı: the fix round cannot respell a name — «Enzo» stays «Enzo», an invented name refuses the fix", async () => {
+  // 2026-11-30, iş 46350760548 (Facebook və Instagram-a getdi): paylaşım «Enzo Maresca: …» ilə başlayırdı. «Enzo» cümlə başında olduğu
+  // üçün ad sayılmadı («lüğətdə yoxdur»), düzəlişə getdi, model «Enso Mareska» yazdı və başlıq belə paylaşıldı.
+  const esli = "🚨🔵 Enzo Maresca: “We expect apologies. After the Manchester United game they apologised, so we expect the same now”.";
+  const b = "Enzo Maresca Mançester Yunayted oyunu sonrası üzr gözlədiklərini bildirib";
+  const m = "Enzo Maresca Mançester Yunayted oyunu sonrası üzr gözlədiklərini bildirib. Baş məşqçi hakimlərin qərarları ilə bağlı rəsmi üzrxahlıq gözlədiklərini vurğulayıb. O, Mançester Yunayted ilə matçdan sonra analoji addımın atıldığını xatırladıb.";
+  // 1) Mənbədə cümlə başında ad-soyad kimi yazılan söz addır: şübhəli sayılmır, düzəlişə getmir.
+  assert.ok(DY.menbeAdlari(esli).bas.has("enzo") && DY.menbeAdlari(esli).has("mareska"));
+  const r1 = DY.metnYoxla({ basliq: b, metn: m, menbe: esli });
+  assert.deepEqual([r1.subheli.length, r1.kecir, r1.duzelt], [0, true, false]);
+  // Türk mənbəsində cümlə başındakı adi söz («Kazada İstanbul…») bu yolla ad olmur: türk siyahısındadır.
+  const tr = DY.yaziYoxla("Kazada iki nəfər xəsarət alıb. Hadisə şəhərin mərkəzində baş verib və polis araşdırma aparır.", { menbe: "Kazada İstanbul trafiği kilitlendi. İki kişi yaralandı." });
+  assert.deepEqual(tr.subheli.map(x => [x.soz, x.nov]), [["Kazada", "turk"]]);
+  // Tək söz (ardınca böyük hərfli söz yoxdur) cümlə başında ad sayılmır.
+  assert.equal(DY.menbeAdlari("Zumbalaq satışı başladı. Qiymətlər artıb.").bas.size, 0);
+
+  // 2) adQoru: düzəliş istənməyən sözün sübutsuz əvəzi geri qaytarılır; eyni adın başqa yazılışı («Maresca» → «Mareska») qalır.
+  const q = DY.adQoru({ title: b, text: m }, { title: b.replace("Enzo Maresca", "Enso Mareska"), text: m.replace("Enzo Maresca", "Enso Mareska") },
+    { subheli: [{ soz: "Enzo", nov: "namelum" }], menbe: "" });
+  assert.equal(q.title, "Enzo Mareska Mançester Yunayted oyunu sonrası üzr gözlədiklərini bildirib");
+  assert.ok(q.text.startsWith("Enzo Mareska Mançester"));
+  assert.deepEqual([q.qaytarildi, q.yeni], [[["Enso", "Enzo"], ["Enso", "Enzo"]], []]);
+  // yazı səhvinin düzəlişi (yeni söz lüğətdədir) qəbul olunur
+  const t1 = "Hadisə şəhərin mərkəzində baş verib. Avtomobil şoses kənarında aşıb və polis araşdırma aparır.";
+  assert.deepEqual(DY.adQoru({ text: t1 }, { text: t1.replace("şoses", "şose") }, { subheli: [{ soz: "şoses", nov: "namelum" }] }),
+    { text: t1.replace("şoses", "şose"), qaytarildi: [], yeni: [] });
+  // yenidən yazılması istənən siniflər (türkcə söz, xarici yazılış, qısaltma, kalka) dəyişə bilər
+  const t2 = "Konsertdə Juniors qrupu çıxış edib. CGT-nin üzvləri dere kənarında toplaşıb.";
+  const s2 = "Konsertdə Xuniors qrupu çıxış edib. Ümumi Əmək Konfederasiyasının üzvləri dərə kənarında toplaşıb.";
+  assert.deepEqual(DY.adQoru({ text: t2 }, { text: s2 }, { subheli: [{ soz: "Juniors", nov: "xarici" }, { soz: "CGT", nov: "qisaltma" }, { soz: "dere", nov: "turk" }] }),
+    { text: s2, qaytarildi: [], yeni: [] });
+  // istənən sözün yanındakı ad eyni hissəyə düşsə də yoxlanır
+  const t6 = "Hadisə dere Enzo küçəsində baş verib və polis araşdırma aparır.";
+  assert.deepEqual(DY.adQoru({ text: t6 }, { text: t6.replace("dere Enzo", "dərə Enso") }, { subheli: [{ soz: "dere", nov: "turk" }] }),
+    { text: t6.replace("dere", "dərə"), qaytarildi: [["Enso", "Enzo"]], yeni: [] });
+  // mətn bütöv başqa dildədirsə (sinif «dil») hər söz dəyişə bilər
+  assert.deepEqual(DY.adQoru({ text: "Arac suya dusdu" }, { text: "Avtomobil suya düşüb" }, { subheli: [{ soz: "ə 0.0%", nov: "dil" }] }).qaytarildi, []);
+  // toxunulmamalı ad: mənbədəki yazılış və eyni skelet qəbul olunur, başqa ad — yox
+  const t4 = "Bu gün Kilian Mbappe məşqə qatılmayıb. Klub rəsmi açıqlama yayıb və səbəbi açıqlamayıb.";
+  assert.equal(DY.adQoru({ text: t4 }, { text: t4.replace("Kilian", "Kylian") }, { subheli: [], menbe: "Today Kylian Mbappe missed training." }).text, t4.replace("Kilian", "Kylian"));
+  assert.deepEqual(DY.adQoru({ text: t4 }, { text: t4.replace("Mbappe", "Mbabe") }, { subheli: [] }).qaytarildi, [["Mbabe", "Mbappe"]]);
+  // 3) Düzəliş yeni ad uydurur (əvvəlki mətndə və mənbədə yoxdur): «yeni».
+  const t3 = "Baş məşqçi oyundan sonra açıqlama verib. O, hakimlərin qərarlarından narazı qaldığını bildirib.";
+  assert.deepEqual(DY.adQoru({ text: t3 }, { text: t3.replace("Baş məşqçi", "Baş məşqçi Enso Mareska") }, { subheli: [] }).yeni, ["Enso", "Mareska"]);
+  assert.deepEqual(DY.adQoru({ text: t3 }, { text: t3.replace("Baş məşqçi", "Baş məşqçi Enzo Maresca") }, { subheli: [], menbe: esli }).yeni, [], "mənbədəki ad uydurma deyil");
+
+  // 4) dilDovresi: qoruma düzəliş dövrəsinin içindədir.
+  const env = { GEMINI_API_KEY: "k", VIDEO_GEMINI_WAIT_MS: "0" };
+  const gemini = cavablar => { const sorgular = []; let i = 0; return { sorgular, f: async (u, o) => {
+    if (!o?.method) return { ok: true, json: async () => ({ models: [{ name: "models/gemini-9-flash", supportedGenerationMethods: ["generateContent"] }] }) };
+    sorgular.push(JSON.parse(o.body).contents[0].parts[0].text);
+    const c = cavablar[Math.min(i++, cavablar.length - 1)];
+    return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(c) }] } }] }) };
+  } }; };
+  const yoxla = S => (bb, t) => { const d = VS.dilQapi(bb, t, S, env); return d && !d.kecir ? "dil: " + d.sebeb : ""; };
+  // canlı hal: mənbə ilə «Enzo» addır — Gemini-yə sorğu getmir, mətn olduğu kimi qalır
+  let g = gemini([{ title: "Enso Mareska", text: "x" }]), jurnal = [];
+  let r = await VS.dilDovresi(b, m, esli, yoxla(esli), { env, fetch: g.f, log: x => jurnal.push(x) });
+  assert.deepEqual([r.why, r.title, r.text, g.sorgular.length], ["", b, m, 0]);
+  // mətndə əsl yazı səhvi var; model onu düzəldir, amma adı da dəyişir: səhv düzəlir, ad qalır
+  const S2 = "Chelsea manager spoke after the match. Enzo Maresca said the referee made mistakes on the road to the stadium.";
+  const b2 = "Mareska hakimlərdən narazıdır";
+  const m2 = "Çelsinin baş məşqçisi Enzo Maresca oyundan sonra açıqlama verib. O, hakimlərin səhv qərarlar verdiyini bildirib. Komandanın avtobusu şoses kənarında uzun müddət gözləyib.";
+  g = gemini([{ title: b2, text: m2.replace("şoses", "şose").replace("Enzo Maresca", "Enso Mareska") }]); jurnal = [];
+  r = await VS.dilDovresi(b2, m2, S2, yoxla(S2), { env, fetch: g.f, log: x => jurnal.push(x) });
+  assert.deepEqual([r.why, r.text, r.duzeldi], ["", m2.replace("şoses", "şose").replace("Maresca", "Mareska"), true]);
+  assert.ok(jurnal.includes("video: dil düzəlişi 1 — ad qorundu: «Enso» → «Enzo»"), jurnal.join("\n"));
+  // model yeni ad əlavə edir: düzəliş rədd olunur, əvvəlki (keçən) mətn qalır
+  g = gemini([{ title: b2, text: m2.replace("şoses", "şose").replace("O, hakimlərin", "O və Pedro Nettu hakimlərin") }]); jurnal = [];
+  r = await VS.dilDovresi(b2, m2, S2, yoxla(S2), { env, fetch: g.f, log: x => jurnal.push(x) });
+  assert.deepEqual([r.why, r.text, r.duzeldi, g.sorgular.length], ["", m2, false, 1]);
+  assert.ok(jurnal.some(x => /^video: dil düzəlişi 1 — rədd edildi: əvvəlki mətndə və mənbədə olmayan yeni ad \(«Nettu»\)$/.test(x)), jurnal.join("\n"));
+  // əvvəlki mətn keçmirdisə (sərt sinif) və düzəliş ad uydurursa: ikinci cəhd, yenə uydurursa video yoxdur
+  const m3 = m2.replace("şoses kənarında", "dere kənarında");
+  g = gemini([{ title: b2, text: m3.replace("dere", "dərə").replace("O, hakimlərin", "O və Pedro Nettu hakimlərin") }]); jurnal = [];
+  r = await VS.dilDovresi(b2, m3, S2, yoxla(S2), { env, fetch: g.f, log: x => jurnal.push(x) });
+  assert.match(r.why, /^dil: «dere»/);
+  assert.equal(g.sorgular.length, VS.DIL_CEHD);
+  assert.equal(r.text, m3);
+  // Göstəriş də bunu deyir, amma qapı göstərişə güvənmir.
+  assert.match(VS.DIL_PROMPT, /Siyahıda olmayan sözə və ada toxunma/);
+});
+
 test("dil qapısı: the dictionaries are data — one line per word, licence stated, built from the archive, weekly additions on a branch", () => {
   const d = ".github/dil/az/";
   assert.ok(L.ad.size > 30000 && L.fel.size > 5000, "kök lüğəti");
@@ -356,6 +439,10 @@ test("dil qapısı: the weekly report counts checked, fixed and held videos and 
   const wf = read(".github/workflows/dil-hesabat.yml");
   assert.match(wf, /cron: "23 3 \* \* 1"/);
   assert.match(wf, /dil-lugat\.cjs hesabat jurnal budaq\/hesabat\.md/);
+  // Düzəlişin dəyişmək istədiyi adlar hesabatda görünür (2026-11-30: «Enzo» → «Enso»).
+  const ra = DL.jurnalOxu("x video: dil düzəlişi 1 — ad qorundu: «Enso» → «Enzo»; «Luseyl» → «Lusail»\ny video: dil düzəlişi 1 — rədd edildi: əvvəlki mətndə və mənbədə olmayan yeni ad («Nettu»)\n");
+  assert.deepEqual([[...ra.adQorundu.keys()], [...ra.uydurma.keys()], ra.duzelis["rədd edildi"]], [["Enso → Enzo", "Luseyl → Lusail"], ["Nettu"], 1]);
+  assert.match(DL.hesabatMetni(ra), /\| Enso → Enzo \| 1 \|[\s\S]*\| yeni ad: Nettu \| 1 \|/);
 });
 
 test("dil qapısı: the docs quote the owner, give the measured numbers and say plainly what is not caught", () => {
