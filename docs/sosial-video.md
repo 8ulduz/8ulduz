@@ -718,6 +718,29 @@ Düzəlişlər:
 - Klipə 3 tam cümlə sığmırsa (27.11 qaydası) video oxunuşsuz gedir: orijinal səs, ekranda başlıq, şərh paylaşım mətnində.
 - Bu hal `video.json`-da `qisaKlip`, video siyahısında `sx.qisa` kimi yazılır. Oxunuş sınağının hesabatında «qisa-klip» ayrıca sətirdir, A/B-yə qatılmır.
 
+**1b. Söz və misra ortasında kəsilmir** (sahib, 2026-11-30, Flora Kərimova videosunu özü sildi: «mahnı çox yarımçıq kəsilirdi və keyfi qaçır adamın. Kəsmə olsada elə yerdə olmalıdır ki, söz yarıyarımçıq qalmasın. Vəya mahnını ortadan başladıb sonunu tam vermək kimi»).
+- İş 46471714080 (Kulis.az): mənbənin 25,6 s-lik klipi mahnını söz ortasında başladıb bitirirdi, biz onu olduğu kimi verib dərhal sonluğa keçdik.
+- Orijinal səs eşidilən hər klipdə (mahnı, danışıq, şərh) göstərilən hissənin başı və sonu yoxlanır (`video-serhed.cjs`).
+  - Oxunuşlu videoda mənbənin səsi getmir, yoxlanmır. Xidmət videoları (hava, tıxac, valyuta) da xaricdir.
+- Söz vaxtları Whisper-dəndir (`video_qrup.py` `ses_qrup.sozler`, base, klipin ilk 60 s-i). Durğu ilə bitən söz ayrıca işarələnir (cümlə və vergül sonu).
+  - Oxumada Whisper zəifdir: Flora klipində base 25,6 s-lik mahnıda 8 söz eşitdi, sonuncusu 13,65 s-də idi. Ona görə səsin enerjisi də ölçülür.
+- **Kəsik** iki cürdür:
+  - təsdiqlənmiş: sərhəddə Whisper-in sözü davam edir;
+  - ehtimallı: sərhəddə səs davam edir (aktiv səviyyədən 10 dB-dən az aşağı) və Whisper klipdə ümumiyyətlə söz eşidib, yaxud söz vaxtı yoxdur.
+  - Whisper heç söz eşitməyibsə (küy, sözsüz musiqi) kəsik sayılmır: sonda yalnız 0,5 s yumşaq sönmə olur.
+- **Düzəliş:**
+  - Son ən yaxın təbii fasiləyə çəkilir: cümlə sonu (durğu), sözlər arası boşluq (≥ 0,2 s) və ya sakit an (aktiv səviyyədən 10 dB aşağı, ≥ 0,15 s; sözün içində deyil). Səs 0,5–1 s yumşaq sönür.
+  - Baş da fasilədən başlayır, qısa (0,3 s) yumşaq girişlə.
+  - Mənbənin sonu təbiidirsə son saxlanır, uzun klipdə başı düşür (1a): «ortadan başlat, sonu tam ver».
+  - Sönmə klipin sonunda, sonluq kartından əvvəl bitir.
+- **Rədd** (video hazırlanmır, namizəd saxlananlara yazılır):
+  - təsdiqlənmiş kəsikdə son 8 s-də (baş üçün ilk 8 s-də) fasilə yoxdur;
+  - və ya qısaltmadan sonra 4 s-dən az, yaxud göstərilən hissənin yarısından az qalır («məna itir»).
+  - Ehtimallı kəsikdə fasilə yoxdursa (küy ola bilər) rədd yoxdur: 1 s yumşaq sönmə.
+- Jurnal (Flora klipi, yeni montaj): «video: sərhəd — göstərilən 0.0–25.4 s → 0.0–23.7 s: son səs ortasında idi → 23.7 s (sakit an); başdan; sönmə 0.56 s (15 söz)». Son misra 23,8 s-də başlayıb mənbədə 25,35 s-də kəsilirdi — düşür.
+- Ölçü (29–30.11, 86 video): 49-u oxunuşlu (mənbənin səsi getmir), 1-ində səs yoxdur. Orijinal səsli 37 klipdən 20-si söz və ya səs ortasında bitirdi: 16-sı fasiləyə çəkilir, 4-ündə fasilə yoxdur və söz təsdiqlənmir — 1 s sönmə. Rədd 0. 16 klip təbii bitir.
+- `video.json` `serhed`: `bas`, `son`, `kesikBas`, `kesikSon`, `giris`, `sonme`. Söndürmək: `VIDEO_SERHED=0`.
+
 **2. Başlıq 2 dəfə böyük.** Sahib: «digər hesablardakı kimi əsas qısa yazının şrifti indikindən 2 dəfə böyük olsun».
 - Ölçü 56/52/48 → 112/104/96, 3 sətrə qədər.
 - Tam başlıq sığmırsa ssenarinin qısa başlığı (`qisa`, 12–44 simvol) işlənir. Bu sahə xəbər, kanal və hesab ssenarilərindədir və saytın qaydasından keçir.

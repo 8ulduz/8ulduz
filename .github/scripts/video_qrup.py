@@ -176,6 +176,30 @@ def _yaz(pcm, model_adi, qovluq=None):
             "soz": sum(len(s.text.split()) for s in segs), "metn": " ".join(s.text.strip() for s in segs)[:300]}
 
 
+# Söz vaxtları (koordinator, 2026-11-30; sahib Flora Kərimova videosunu sildi: «mahnı çox yarımçıq kəsilirdi … söz yarıyarımçıq
+# qalmasın»): montaj (video-serhed.cjs) klipin başını və sonunu söz/misra arasındakı fasiləyə çəkir. Dil ölçüsü ilk 30 s-dir, klip isə
+# 59 s-ə qədər göstərilir (KLIP_PENCERE_S) — söz vaxtları ayrıca, klipin ilk SOZ_PENCERE_S saniyəsi üçün, eyni «base» modeli ilə.
+# Oxumada Whisper zəifdir: söz tapılmasa montaj səsin enerjisinə (fasiləyə) baxır. Alınmasa sahə yazılmır.
+SOZ_PENCERE_S = 60
+
+
+def soz_vaxtlari(fayl, model_adi="base", qovluq=None, dil=None):
+    """[[başlanğıc, son(, 1)], …] — klipin ilk SOZ_PENCERE_S saniyəsində Whisper-in eşitdiyi sözlər (saniyə, klipin öz vaxtı)."""
+    import numpy as np
+    from faster_whisper import WhisperModel
+    pcm = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-t", str(SOZ_PENCERE_S), "-i", fayl, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         capture_output=True, timeout=180).stdout
+    audio = np.frombuffer(pcm, dtype=np.float32)
+    if not audio.size:
+        return []
+    model = WhisperModel(model_adi, device="cpu", compute_type="int8", download_root=qovluq or None)
+    segs, _ = model.transcribe(audio, language=dil if dil in ("az", "tr", "en", "ru") else None, beam_size=1, vad_filter=True,
+                               condition_on_previous_text=False, word_timestamps=True)
+    # Durğu ilə bitən söz (cümlə, misra, vergül) — üçüncü element 1: montaj ondan sonra kəsə bilər (Whisper-in söz vaxtları adətən bitişikdir).
+    return [[round(float(w.start), 2), round(float(w.end), 2)] + ([1] if re.search(r"[.!?…,;:]$", (w.word or "").strip()) else [])
+            for s in segs for w in (s.words or []) if w.end > w.start]
+
+
 def main():
     yol = sys.argv[1]
     qovluq = os.path.dirname(os.path.abspath(yol))
@@ -207,6 +231,13 @@ def main():
                             print(f"video: səs qrupu — ikinci rəy alınmadı ({str(e)[:120]}), base ilə qərar")
                 olcu.pop("metn", None)
     q = qrup(x, olcu)
+    if olcu is not None and olcu.get("audio") and q["grup"] != 4:
+        try:
+            q["sozler"] = soz_vaxtlari(os.path.join(qovluq, fayl), os.environ.get("QRUP_MODEL", "base"), dil=olcu.get("dil"))
+            s = q["sozler"]
+            print(f"video: söz vaxtları — {len(s)} söz" + (f", {s[0][0]}–{s[-1][1]} s" if s else " (Whisper söz eşitmədi: sərhəd səsin enerjisinə görə)"))
+        except Exception as e:  # noqa: BLE001 — alınmasa montaj enerjiyə baxır
+            print(f"video: söz vaxtları alınmadı — {str(e)[:120]}")
     with open(yol, "w", encoding="utf-8") as fh:
         json.dump(tetbiq(x, q), fh, ensure_ascii=False, indent=1)
     print(f"video: səs qrupu {q['grup']}, qol «{q['qol']}» — {q['sebeb']}"
