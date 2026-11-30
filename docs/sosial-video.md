@@ -572,8 +572,23 @@ Düzəlişlər:
 ## Montaj: təkrarsız klip, iri başlıq, kompaslı sonluq (sahib, 2026-11-29)
 
 **1. Klip təkrarlanmır.** Sahib: «Videoların orijinalını təkrarlayıb uzatmayaq oxunuşa görə».
-- Real klipli videonun uzunluğu klipin öz uzunluğudur (`video-xeber.cjs` `p.max_s`, 0,25 s ehtiyatla). Klip dövrə vurmur, şəkil və donmuş kadrla uzadılmır.
+- Real klip dövrə vurmur, oxunuş üçün şəkil və donmuş kadrla uzadılmır: yazı və oxunuş klipin özünə sığmalıdır.
 - Oxunuş sığmırsa sondakı cümlələr düşür, səsi də kəsilir (`timeline`, `voiceCut`). Kəsim cümlənin ortasından olmur.
+
+**1a. Hadisə klipi axıradək görünür** (sahib, 2026-11-30: «Formula1 videosu-- belə videolarda o epizoda uyğun intriqanı tam axıradək göstərmək lazımdır»).
+- Əvvəl sonluq kartı (tam ekran tünd fon, ~90%) klipin son 3–4 saniyəsinin üstünə düşürdü, çünki video klipin uzunluğunda idi və sonluq onun içində qalırdı:
+  - iş 46403333756, F1: 14,9 s-lik klipin 11,06–14,66 s-i — Leklerin ötməsinin sonu — kartın altında qaldı, son 0,24 s kəsildi;
+  - iş 46350760548, Enso: 9,1 s-lik klipin 5,28–8,88 s-i.
+- İndi (`video-xeber.cjs` `klipPlani`, `sonKadr`):
+  - klip axıradək açıq görünür, sonluq klip bitəndən sonra gəlir;
+  - sonluğun altında klipin son kadrı donur (`tpad`) və bulanır (`boxblur`), video sonluq qədər (~3,3 s) uzanır;
+  - yazı və oxunuş yenə klipə sığmalıdır, donmuş kadr yalnız sonluğun fonudur.
+- Klip videodan uzundursa (X və kanalda `klip_boyu` 30 s, hesabda 60 s; oxunuş qısadırsa) **sonu saxlanır**, başı düşür: nəticə (ötmə, qol, toqquşma) adətən sondadır, harada olduğu isə bilinmir.
+  - Göstərilən hissə kadr yoxlamasının və yad örtük tapmasının baxdığı ilk 59 s-in içindədir (`KLIP_PENCERE_S`). Yoxlanmamış hissə göstərilmir, qapılar yumşalmır.
+  - Orijinal səs də həmin yerdən başlayır.
+  - Jurnal: «video: klip 45.0 s — göstərilən 14.8–44.8 s (başından 14.8 s düşdü, sonu saxlandı); sonluq klipdən sonra, donmuş son kadrda (3.3 s)». Sahələr: `video.json` `klipSon`, `klipBas`.
+- Mənbə, X, kanal, dünya, hesab, qaynar və futbol kliplərinə aiddir. Xidmət videoları (hava, tıxac, valyuta) əvvəlki qaydadadır.
+- Başlığın təkrarı olan cümlə altyazıya getmir (`bodyText`). F1 videosunda X mətninin birinci cümləsi başlığın özü idi və qrup 2-nin yeganə altyazısı o oldu.
 - Klipə 3 tam cümlə sığmırsa (27.11 qaydası) video oxunuşsuz gedir: orijinal səs, ekranda başlıq, şərh paylaşım mətnində.
 - Bu hal `video.json`-da `qisaKlip`, video siyahısında `sx.qisa` kimi yazılır. Oxunuş sınağının hesabatında «qisa-klip» ayrıca sətirdir, A/B-yə qatılmır.
 
