@@ -803,3 +803,18 @@ test("gündəlik sayğac: the share of real-footage videos in the feed (hava vid
   assert.deepEqual(r, { facebook: 2, instagram: 1 });
   assert.ok(asked.slice(1).every(u => /access_token=p/.test(u)), "səhifə açarı ilə");
 });
+
+// Kodlama sürəti (koordinator, 2026-11-30: real kadrlı video «1 dəqiqəyə»; video-material ölçüsü, iş 46493010771): x264 veryfast —
+// medium-dən ~2 dəfə tez, SSIM ≥ 0,992, fayl böyümür. VIDEO_PRESET dəyişir; tanınmayan dəyər standarta qayıdır.
+test("encode: x264 veryfast by default (twice as fast as medium, same quality class); VIDEO_PRESET overrides, junk is ignored", () => {
+  const p = V.prepare(fixture, {}), tl = V.timeline(p, null);
+  const pre = env => {
+    const o = process.env.VIDEO_PRESET;
+    if (env == null) delete process.env.VIDEO_PRESET; else process.env.VIDEO_PRESET = env;
+    try { const a = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "L.png", out: "o.mp4" }); return a[a.indexOf("-preset") + 1]; }
+    finally { if (o == null) delete process.env.VIDEO_PRESET; else process.env.VIDEO_PRESET = o; }
+  };
+  assert.equal(pre(null), "veryfast");
+  assert.equal(pre("medium"), "medium");
+  assert.equal(pre("x;rm -rf"), "veryfast");
+});
