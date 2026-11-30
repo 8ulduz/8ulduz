@@ -81,7 +81,7 @@ test("tixac-paylaş: the text links the site's Tıxac section, asks to subscribe
   assert.equal(P.SAYT, "https://8ulduz.az/bolme/tixac/");
   assert.ok(tg.includes(P.SAYT) && fb.includes(P.SAYT) && !ig.includes("https://"), "Instagram-da keçid basılmır");
   assert.ok(tg.includes("A&lt;b&gt; küçəsi") && !tg.includes("A<b>"));
-  assert.match(tg, /bildirişini açın/); assert.match(fb, /Səhifəni izləyin/); assert.match(ig, /Profili izləyin/);
+  assert.match(tg, /bildirişini açın/); assert.match(fb, /Səhifəni izləyin — tıxac xəbəri ilk sizə gəlsin: https:\/\/www\.facebook\.com\/8ulduz\.az\n/); assert.match(ig, /Profili izləyin/);
   assert.match(tg, /08:12/); assert.match(fb, /Həmçinin: B \(şəhərə doğru\) — tıxac, 1,1 km/);
   const html = P.kartHtml(post, olcu([], []), "hekaye");
   assert.ok(html.includes("A&lt;b&gt; küçəsi") && html.includes("Canlı tıxac") && html.includes("8 əsas yol indi") && html.includes("ölçülmədi"));
