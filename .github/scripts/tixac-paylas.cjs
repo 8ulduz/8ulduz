@@ -229,21 +229,32 @@ async function render(pages, env = process.env) {
     const i = ++id; wait.set(i, { ok, no }); out.write(JSON.stringify({ id: i, method, params, ...(sessionId ? { sessionId } : {}) }) + "\0");
   })]);
   const timer = setTimeout(() => { try { proc.kill("SIGKILL"); } catch {} }, 60000);
+  const t0 = Date.now(), iz = [], mark = what => iz.push(`${what} ${Date.now() - t0}`);
   try {
     const shots = [];
+    shots.iz = iz;
     for (const pg of pages) {
       const file = path.join(dir, `kart-${shots.length}.html`);
       fs.writeFileSync(file, pg.html);
       const { targetId } = await send("Target.createTarget", { url: "about:blank" });
+      if (!shots.length) mark("Chrome");
       const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
       await send("Page.enable", {}, sessionId);
       await send("Emulation.setDeviceMetricsOverride", { width: pg.w, height: pg.h, deviceScaleFactor: 1, mobile: false }, sessionId);
-      const loaded = new Promise(ok => subs.push(m => { if (m.sessionId === sessionId && m.method === "Page.loadEventFired") ok(); }));
-      await send("Page.navigate", { url: url.pathToFileURL(file).href }, sessionId);
-      await Promise.race([loaded, new Promise(ok => setTimeout(ok, 10000).unref())]);
+      mark("səhifə");
+      const href = url.pathToFileURL(file).href;
+      await send("Page.navigate", { url: href }, sessionId);
+      // Yüklənmə: hadisə əvəzinə sənədin özündən (ünvan yenidir və readyState complete), 10 saniyəyədək.
+      for (let i = 0; i < 200; i++) {
+        const { result } = await send("Runtime.evaluate", { expression: "location.href + ' ' + document.readyState" }, sessionId);
+        if (result?.value === `${href} complete`) break;
+        await new Promise(ok => setTimeout(ok, 50).unref());
+      }
+      mark("yükləndi");
       await send("Runtime.evaluate", { expression: "document.fonts.ready.then(() => (window.fit ? window.fit() : 1))", awaitPromise: true }, sessionId);
       const { data } = await send("Page.captureScreenshot", { format: "jpeg", quality: 90, clip: { x: 0, y: 0, width: pg.w, height: pg.h, scale: 1 } }, sessionId);
       shots.push(Buffer.from(data, "base64"));
+      mark("çəkildi");
       await send("Target.closeTarget", { targetId }).catch(() => {});
     }
     return shots;
@@ -382,9 +393,10 @@ async function gonder({ d, state, env = process.env, f = globalThis.fetch, log =
   let jpg;
   try {
     const t0 = nowFn();
-    const [lent, hekaye] = await renderFn([{ html: kartHtml(post, d, "lent"), w: 1080, h: 1350 }, ...(post.nets.includes("hekaye") ? [{ html: kartHtml(post, d, "hekaye"), w: 1080, h: 1920 }] : [])], env);
+    const shots = await renderFn([{ html: kartHtml(post, d, "lent"), w: 1080, h: 1350 }, ...(post.nets.includes("hekaye") ? [{ html: kartHtml(post, d, "hekaye"), w: 1080, h: 1920 }] : [])], env);
+    const [lent, hekaye] = shots;
     jpg = { lent, hekaye };
-    log(`tıxac-paylaş: kart ${((nowFn() - t0) / 1000).toFixed(1)} s (${Math.round(lent.length / 1024)} KB${hekaye ? ` + ${Math.round(hekaye.length / 1024)} KB` : ""})`);
+    log(`tıxac-paylaş: kart ${((nowFn() - t0) / 1000).toFixed(1)} s${shots.iz ? ` [${shots.iz.join(", ")} ms]` : ""} (${Math.round(lent.length / 1024)} KB${hekaye ? ` + ${Math.round(hekaye.length / 1024)} KB` : ""})`);
   } catch (e) { log(`tıxac-paylaş: ${head} — kart alınmadı: ${e.message}`); return { state: st, sum }; }
   const rec = { t: post.t, id: post.main.id }, done = [];
   const lag = at => Math.round(((at || nowFn()) - post.t) / 1000);
@@ -456,11 +468,12 @@ async function main() {
     const main = worst[0] && bad(worst[0].level) ? worst[0] : { id: "Moskva prospekti|şəhərdən çıxış", name: "Moskva prospekti", dir: "şəhərdən çıxış", level: "sixtixac", jamKm: "4,5", extra: 3, at: now };
     const post = { t: now, main, others: worst.filter(r => r !== main && bad(r.level)).slice(0, 3), nets: [] };
     fs.mkdirSync(dir, { recursive: true });
-    const t0 = Date.now(), [lent, hekaye] = await render([{ html: kartHtml(post, d, "lent"), w: 1080, h: 1350 }, { html: kartHtml(post, d, "hekaye"), w: 1080, h: 1920 }]);
+    const t0 = Date.now(), shots = await render([{ html: kartHtml(post, d, "lent"), w: 1080, h: 1350 }, { html: kartHtml(post, d, "hekaye"), w: 1080, h: 1920 }]);
+    const [lent, hekaye] = shots;
     fs.writeFileSync(path.join(dir, "kart-lent.jpg"), lent); fs.writeFileSync(path.join(dir, "kart-hekaye.jpg"), hekaye);
     fs.writeFileSync(path.join(dir, "kart-lent.html"), kartHtml(post, d, "lent"));
     fs.writeFileSync(path.join(dir, "metn.txt"), ["telegram", "facebook", "lent"].map(n => `--- ${n} ---\n${metn(post, n)}`).join("\n\n") + "\n");
-    console.log(`kart: ${((Date.now() - t0) / 1000).toFixed(1)} s, lent ${Math.round(lent.length / 1024)} KB, hekayə ${Math.round(hekaye.length / 1024)} KB → ${dir}`);
+    console.log(`kart: ${((Date.now() - t0) / 1000).toFixed(1)} s (ms: ${(shots.iz || []).join(", ")}), lent ${Math.round(lent.length / 1024)} KB, hekayə ${Math.round(hekaye.length / 1024)} KB → ${dir}`);
     if (c === "--hesab") await sebekeler().yoxla(console.log);
     return;
   }
