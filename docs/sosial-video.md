@@ -1061,6 +1061,8 @@ Deterministikdir: model, şəbəkə və açar yoxdur (179 video 3 saniyəyə yox
 | `xarici` | xarici yazılışlı ad («Beach Boys») | saxlamır, Gemini-yə qayıdır |
 | `kalka` | `kalka.txt`-dəki hərfi tərcümə ifadəsi | saxlamır, Gemini-yə qayıdır |
 | `say` | say tələb edən ifadə rəqəmsizdir: «il ötür», «gün sonra», «nəfər ölüb»; say bilinəndə «illər ötür» də (aşağıda «Say qapısı») | bir ifadə də olsa keçmir; Gemini-yə getmir — bilinən say yerinə yazılır |
+| `il` | tarixin ili düşüb: mənbədə «2021-ci il noyabrın 30-u», mətndə «noyabrın 30-u» (aşağıda «Tarixin ili») | keçmir; Gemini-yə getmir — il mənbədən yerinə yazılır |
+| `sozsay` | sözlə yazılan say Azərbaycan dilindəki mənbədə yoxdur («on beş hərbçi», mənbədə «14») | saxlamır, qeyd olunur (ölçü üçün) |
 
 - **Azərbaycanca mənbənin sözü.** Mənbə Azərbaycan dilindədirsə (Azərbaycan saytının xəbəri, kanalın paylaşımı; «ə» payı ilə tanınır) orada olan söz naməlum sayılmır. Türkcə mənbədə bu güzəşt yoxdur.
 - **Xüsusi ad.** Mənbə mətnində olan ad şübhəli sayılmır (yazılış fərqi ilə: «Çatalca'da» ~ «Çatalcada», kiril ~ latın, «Kvarchelidze» ~ «Kvarçelidze»). Arxivdə 3 saytda keçən ad da tanınır («Tramp», «İstanbul»).
@@ -1269,6 +1271,41 @@ Həll deterministikdir (`dil-yoxla.cjs` «Say qapısı» bölməsi, sözlər `.g
 Sayğac sözləri arxivlə seçilib: «nəfər», «dəfə», «ton», «kiloqram», «hektar», «litr», «santimetr» arxivdə saysız işlənmir. «Kilometr», «dərəcə», «yaşında», «faiz», «manat», «dollar» saysız da düzgündür («kvadrat kilometr», «elmi dərəcə», «çağırış yaşında», «faiz dərəcəsi») — siyahıda yoxdur. Yeni söz = `say.txt`-də bir söz.
 
 Sərhəd: qayda quruluşu tanıyır, mənanı yox. Tutulmur: siyahıda olmayan ölçü sözünün saysız qalması («kilometr məsafədə»); sayı itən, amma qrammatik düzgün qalan cümlə («5 avtomobil toqquşub» → «avtomobillər toqquşub»); qısa başlıqda cümlənin ortasından atılan söz. Tarixdən hesab yalnız mətndə tək bir il olanda işləyir və o ilin hadisənin ili olduğunu fərz edir; mənbə başqa say yazıbsa hesab işlədilmir. Mətndə (diktor mətni) hesablanmış, mənbədə yazılmayan say `checkText`-in «mənbədə olmayan rəqəm» qaydasından keçmir — belə mətnlə video olmur; başlıqda hesablanmış say yazılır.
+
+### Tarixin ili (2026-11-30)
+
+Koordinator, 2026-11-30: eyni hadisənin önizləməsində (iş 46406753395, 11:10 UTC, paylaşılmayıb) mətn «Hadisə noyabrın otuzu, saat on radələrində… baş verib» idi. Mənbə: «Hadisə **2021-ci il** noyabrın 30-u, saat 10:40 radələrində…». İl düşüb — beş il əvvəlki qəza bu günün hadisəsi kimi oxunur. Bu da Gemini-nin «mətn: kanal» cavabıdır; `checkText` mətndəki artıq rəqəmi tutur, itən rəqəmi yox, sözlə yazılan sayı isə ümumiyyətlə yoxlamır.
+
+Qayda (sinif `il`, sərt; `dil-yoxla.cjs` «Tarixin ili»): mətndə, başlıqda və ya qısa başlıqda gün və ay ilsiz yazılıb («noyabrın 30-u», «noyabrın otuzu», «30 noyabrda»), mənbədə isə həmin gün **başqa illə** yazılıb (dərc ilindən fərqli; keçmiş və ya gələcək). İl mənbədən yerinə yazılır — «video: say düzəlişi — mətn: «noyabrın otuzu» → «2021-ci il noyabrın otuzu» (mənbədə 2021-ci il)». Mənbədə həmin gün iki fərqli illə yazılıbsa il yazıla bilmir: namizəd rədd olunur, son qapıda video getmir. Sinif Gemini-yə düzəlişə göndərilmir.
+
+Toxunulmur (yalan həyəcan olmasın):
+
+- il yerindədir — rəqəmlə və ya sözlə («İki min iyirmi birinci il noyabrın otuzunda» — iş 46352336005-in mətni belədir), ya da nisbi («keçən ilin 1 noyabrında»);
+- il mətnin özündə başqa yerdə var, və ya cümlədə saylı «il» var («5 il əvvəl noyabrın 30-da»);
+- mənbə həmin günü bu ilin tarixi kimi də yazır;
+- cümlə mənbənin illi cümləsinə oxşamır (ortaq söz köklərinin payı üçdə birdən az) **və** gün bu günə yaxındır (±1 gün) və ya mənbə onu ilsiz də yazır: «Noyabrın 30-da şəhidlərin anım mərasimi keçirilib» bu ilin günü ola bilər.
+
+Ölçü:
+
+| Nə ölçüldü | Nəticə |
+|---|---|
+| Son 7 gün (23–30.11), 185 paylaşılmış video | 24-ündə başlıqda və ya mətndə ilsiz tarix var: 7-si hava proqnozudur (öz şablonumuz), 17-sinin mənbəsi oxundu (16 mənbə səhifəsi, 1 paylaşım mətni) — **ili düşən yoxdur**, hamısı bu ilin tarixidir |
+| İli düşən tək hal | önizləmə 46406753395 (paylaşılmayıb). Paylaşılan iki Qaraheybət videosunda il yerində idi: 46401015253 «2021-ci il noyabrın 30-u», 46352336005 «İki min iyirmi birinci il noyabrın otuzunda» |
+| Xəbər arxivi (112 568 xəbər; başlıq xülasə ilə tutuşdurulur) | 13 başlıq: xülasədə il var, başlıqda yoxdur («Herçinskinin 4 oktyabrda prezident sarayına hücumu» — 2025). Belə başlıqlı xəbərdən video olmur (başlıq mənbənindir, dəyişmir) |
+| Son qapı 105 real `video.json` ilə | əlavə saxlanan yoxdur |
+
+**Fakt rəqəmləri (ölçüldü, sərtləşdirilmədi).** Mənbəsi əldə olan 34 videoda (27–30.11, `xeber.json` `esli.metn`):
+
+| Nə | Nəticə |
+|---|---|
+| Rəqəmlə yazılan say mənbədə yoxdur | mətndə mümkün deyil (`checkText`); başlıqda 0 |
+| Sayı sözlə yazan mətn | 13 video, 20 say («on dörd hərbçi», «iki min on ikinci ildə») |
+| Sözlə yazılan say mənbədə yoxdur | kanal videolarında 0; hesab videolarında 3 say yoxlanmadı — onların mənbəyi danışığın yazısıdır, artefaktda saxlanmır |
+| Mənbədə saylı, mətndə saysız qalan söz | 0 |
+
+Səhv tapılmadığına və nümunə kiçik olduğuna görə sərt qayda qoyulmadı. Əvəzində **sözlə yazılan say mənbədə yoxdur** qeyd sinfidir (`sozsay`): Azərbaycan dilindəki mənbədə nə rəqəmlə, nə sözlə olmayan say («on beş hərbçi», mənbədə «14») jurnalda «qeyd:» kimi görünür və həftəlik hesabatda sayılır; videonu saxlamır. Hesabat halların sayını göstərəndə sərtləşdirmək bir sətirdir (`SERT`-ə əlavə). Saatın yuvarlaqlaşdırılması («10:40» → «on radələrində») qeyd yaratmır: «on» mənbədə «10» kimi var.
+
+Sərhəd: tarix yalnız Azərbaycan ay adları ilə oxunur — ingiliscə, rusca, türkcə mənbədəki tarix («1 November 2025») tanınmır. İldönümü günündə mənbənin cümləsinə oxşamayan ilsiz cümlə keçir. Mənbəsi olmayan son qapıda (xəbər videosu) bu qayda işləmir — seçimdə işləyir.
 
 ### Nə tutulmur (dürüst sərhəd)
 

@@ -266,7 +266,7 @@ Yalnız JSON qaytar: {"title": "<başlıq>", "text": "<mətn>"}
 
 Başlıq: {title}
 Mətn: {text}`;
-const dilPromptOf = (title, text, r, D = dil()) => DIL_PROMPT.replace("{sozler}", () => r.subheli.filter(x => x.nov !== "say").map(x => `- «${x.soz}»: ${DY.NOV_AD[x.nov]}${x.teklif ? ` (ola bilsin: ${x.teklif})` : ""}`).join("\n"))
+const dilPromptOf = (title, text, r, D = dil()) => DIL_PROMPT.replace("{sozler}", () => r.subheli.filter(x => !DY.OZU.has(x.nov)).map(x => `- «${x.soz}»: ${DY.NOV_AD[x.nov]}${x.teklif ? ` (ola bilsin: ${x.teklif})` : ""}`).join("\n"))
   .replace("{yad}", yadQeyd(D.ssenari) ? ` Yad əlifba${yadQeyd(D.ssenari)} yoxdur.` : "").replace("{title}", () => title).replace("{text}", () => text);
 // Gemini-dən düzəliş: { title, text } və ya null (cavab yoxdur, JSON deyil).
 async function dilDuzelt(title, text, r, { env = process.env, fetch: f = globalThis.fetch, log = console.log } = {}) {
@@ -293,7 +293,7 @@ function sayDoldur(title, text, source, { env = process.env, log = console.log, 
   } catch {}                                                                             // say.txt oxunmasa doldurulmur; qapı (dilQapi) onsuz da bağlıdır
   return { title, text };
 }
-const sayQalir = r => Boolean(r?.subheli?.some(x => x.nov === "say"));
+const sayQalir = r => Boolean(r?.subheli?.some(x => DY.OZU.has(x.nov)));
 async function dilDovresi(title, text, source, yoxla, { env = process.env, fetch: f = globalThis.fetch, log = console.log, basliq = true, tarix } = {}) {
   // Başlıq böyük hərflə başlayır (2026-11-29, canlı: «aktyor Şahin Nəsirov küçə həyatı yaşayır» paylaşıldı) — deterministik düzəliş.
   if (basliq && env.VIDEO_DIL_QAPI !== "0" && DY.varmi(dil().kod)) title = DY.boyukBasla(title, { dil: dil().kod });

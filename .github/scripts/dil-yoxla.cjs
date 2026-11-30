@@ -20,7 +20,9 @@
 //   kalka     hərfi tərcümə: kalka.txt-dəki ifadə («xəstəxanaya qaldırılıb» → «xəstəxanaya çatdırılıb»).
 //   say       say tələb edən ifadə rəqəmsizdir: «il ötür», «gün sonra», «nəfər ölüb»; say mətndən bilinəndə «illər ötür» də
 //             («Say qapısı» bölməsi, say.txt; sahib, 2026-11-30: «Neçə il ötür????»). Gemini-yə düzəlişə getmir: modeldən rəqəm istənilmir.
-// Sərt siniflər (turk, herf, dil, qisaltma, yazilis, say) bir söz də olsa keçmir. Yumşaq siniflərdə (yazi, namelum) ən çox YUMSAQ_MAX
+//   il        tarixin ili düşüb: mənbədə «2021-ci il noyabrın 30-u», mətndə «noyabrın 30-u» — keçmiş hadisə bu günün hadisəsi kimi
+//             oxunur. İl mənbədən yerinə yazılır; Gemini-yə getmir.
+// Sərt siniflər (turk, herf, dil, qisaltma, yazilis, say, il) bir söz də olsa keçmir. Yumşaq siniflərdə (yazi, namelum) ən çox YUMSAQ_MAX
 // söz qala bilər: yeni alınma söz lüğətdə olmaya bilər. «ad», «xarici» və «kalka» saxlamır, amma mətn Gemini-yə bir dəfə qaytarılır.
 // Hamısı həftəlik hesabata düşür (dil-lugat.cjs hesabat) — lüğəti böyütmək üçün.
 // Şübhəli söz varsa mətn Gemini-yə həmin sözlərlə geri qayıdır (video-ssenari.cjs dilDuzelt); yenə keçmirsə video getmir.
@@ -36,7 +38,9 @@ const KOK = path.resolve(__dirname, "..", "dil");
 const SES = path.resolve(__dirname, "..", "ses-server");
 const lowerAz = s => String(s).replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase();
 const SAIT = "aıoueəiöü", QALIN = "aıou";
-const SERT = new Set(["turk", "herf", "dil", "qisaltma", "yazilis", "say"]), YUMSAQ = new Set(["yazi", "namelum"]);
+// OZU: qapının özü düzəldən siniflər (DS.doldur) — Gemini-yə düzəlişə getmir: modeldən rəqəm və il istənilmir.
+const OZU = new Set(["say", "il"]);
+const SERT = new Set(["turk", "herf", "dil", "qisaltma", "yazilis", "say", "il"]), YUMSAQ = new Set(["yazi", "namelum"]);
 const YUMSAQ_MAX = 2;
 const sonSait = w => { for (let i = w.length - 1; i >= 0; i--) if (SAIT.includes(w[i])) return w[i]; return ""; };
 const ilkSait = s => { for (const c of s) if (SAIT.includes(c)) return c; return ""; };
@@ -361,8 +365,11 @@ const DS = (() => {
     const vahid = new Map(), cem = new Map(), aile = new Map();
     for (const x of q.vahid) { const [t, c] = x.split("="); vahid.set(t, t); if (c) cem.set(c, t); }
     for (const a of ["kecid", "sonra", "evvel"]) for (const w of q[a]) aile.set(w, a);
+    // tek, onluq — say sözlərinin dəyəri (sıra ilə 1–9 və 10–90): sözlə yazılan gün («noyabrın otuzu») üçün.
+    const deyer = (list, vur) => new Map((list || []).map((w, i) => [w, (i + 1) * vur]));
     const Q = { vahid, cem, aile, qeti: new Set(q.qeti), saygac: new Set(q.saygac), say: new Set(q.say), kemiyyet: new Set(q.kemiyyet), teyin: new Set(q.teyin), ay: q.ay,
-      ildonumu: q.ildonumu || [], illik: new Set(q.illik || []), son: new Set(q.son || []) };
+      ildonumu: q.ildonumu || [], illik: new Set(q.illik || []), son: new Set(q.son || []), tekD: deyer(q.tek, 1), onluqD: deyer(q.onluq, 10),
+      boyukD: new Map((q.boyuk || []).map(x => x.split("=")).filter(x => Number(x[1]) >= 100).map(([w, v]) => [w, Number(v)])) };
     kes.set(f, Q);
     return Q;
   }
@@ -412,6 +419,91 @@ const DS = (() => {
   }
   const bugun = ms => { const d = new Date((Number.isFinite(ms) ? ms : Date.now()) + BAKI_MS); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() }; };
 
+  // --- Tarixin ili ---------------------------------------------------------------------------------------------------------------
+  // Koordinator, 2026-11-30 (önizləmə 46406753395): mənbə «Hadisə 2021-ci il noyabrın 30-u, saat 10:40 radələrində…» yazmışdı, mətn
+  // «Hadisə noyabrın otuzu, saat on radələrində… baş verib» oldu — beş il əvvəlki qəza bu günün hadisəsi kimi oxunur.
+  // Tam cümlə (kəsilməmiş) — oxşarlıq üçün.
+  const cumleTam = (t, i) => {
+    const a = Math.max(t.lastIndexOf(".", i - 1), t.lastIndexOf("!", i - 1), t.lastIndexOf("?", i - 1), t.lastIndexOf("\n", i - 1)) + 1;
+    const m = t.slice(i).search(/[.!?\n]/);
+    return t.slice(a, m < 0 ? t.length : i + m + 1).trim();
+  };
+  const sozEded = (m, w, sek) => { for (const [k, v] of m) if (w === k || (sek && w.startsWith(k) && w.length - k.length <= 5)) return v; return 0; };
+  // T[i]-dən başlayan gün (1–31): { d, n — söz sayı } | null. sek: şəkilçi ola bilər («30-u», «otuzu», «iyirmi beşində»).
+  function gunOf(Q, T, i, t, sek) {
+    const x = T[i];
+    if (!x) return null;
+    if (x.num) { const m = x.lw.match(sek ? /^(\d{1,2})(?:-\p{L}+)?$/u : /^(\d{1,2})$/); return m && +m[1] >= 1 && +m[1] <= 31 ? { d: +m[1], n: 1 } : null; }
+    const o = Q.onluqD.get(x.lw), y = T[i + 1];
+    if (o && o <= 30 && y && !y.num && bitisik(t, x, y)) { const u = sozEded(Q.tekD, y.lw, sek); if (u && o + u <= 31) return { d: o + u, n: 2 }; }
+    const v = sozEded(Q.onluqD, x.lw, sek) || sozEded(Q.tekD, x.lw, sek);
+    return v >= 1 && v <= 31 ? { d: v, n: 1 } : null;
+  }
+  // Sözlə yazılan ədədlər (kanal mətnləri rəqəmi bəzən sözlə yazır: «İki min iyirmi birinci il noyabrın otuzunda»): ardıcıl say
+  // sözləri → dəyər. Son sözdə sıra şəkilçisi ola bilər («birinci», «ikinci»). [{ v, a, b — ilk və son sözün nömrəsi }].
+  function sozEdedleri(Q, T, t) {
+    const deyer = w => Q.tekD.get(w) || Q.onluqD.get(w) || Q.boyukD.get(w) || 0;
+    const sirali = w => { for (const k of [w.replace(/[iıuü]nc[iıuü]$/, ""), w.replace(/nc[iıuü]$/, "")]) if (k !== w && deyer(k)) return k; return ""; };
+    const out = [];
+    for (let i = 0; i < T.length;) {
+      let j = i, cem = 0, cari = 0, n = 0;
+      for (; j < T.length && !T[j].num && (j === i || bitisik(t, T[j - 1], T[j])); j++) {
+        const w = deyer(T[j].lw) ? T[j].lw : sirali(T[j].lw), v = deyer(w);
+        if (!v) break;
+        if (v < 100) cari += v; else if (v === 100) cari = (cari || 1) * 100; else { cem += (cari || 1) * v; cari = 0; }
+        n++;
+        if (w !== T[j].lw) { j++; break; }                                                // sıra şəkilçisi ardıcıllığı bitirir
+      }
+      if (n) { out.push({ v: cem + cari, a: i, b: j - 1 }); i = j; } else i++;
+    }
+    return out;
+  }
+  const ILRE = /^(1[89]\d\d|20\d\d)(?:-c[iıuü])?$/;
+  // Mətndəki tarixlər yerləri ilə: [{ m, d, y | null, i, son }]. «noyabrın 30-u», «noyabrın otuzu», «30 noyabr», «otuz noyabrda»;
+  // il: önündə «2021-ci il(in)», «iki min iyirmi birinci il» və ya ardınca «2021(-ci)»; «30.11.2021». «Keçən ilin 1 noyabrında» —
+  // il nisbi verilib (y = 0): ilsiz sayılmır.
+  function tarixSozleri(text, Q) {
+    const t = String(text ?? ""), T = sozler(t), out = [], sozle = sozEdedleri(Q, T, t);
+    const ilOnce = s => {
+      const a = T[s - 2], b = T[s - 1];
+      if (!a || !b || !/^il(in|də)?$/.test(b.lw) || !bitisik(t, a, b) || !bitisik(t, b, T[s])) return null;
+      if (a.num) return ILRE.test(a.lw) ? +a.lw.slice(0, 4) : null;
+      if (Q.teyin.has(a.lw)) return 0;
+      const q = sozle.find(q => q.b === s - 2);
+      return q && q.v >= 1800 && q.v <= 2100 ? q.v : null;
+    };
+    for (let i = 0; i < T.length; i++) {
+      if (T[i].num) continue;
+      const k = Q.ay.findIndex(a => T[i].lw.startsWith(a));
+      if (k < 0) continue;
+      const ek = T[i].lw.slice(Q.ay[k].length), n = T[i + 1], o = T[i - 1];
+      // «noyabrın 30-u», «noyabrın otuzu»
+      const g = /^[ıiuü]n$/.test(ek) && n && bitisik(t, T[i], n) ? gunOf(Q, T, i + 1, t, true) : null;
+      if (g) { out.push({ m: k + 1, d: g.d, y: ilOnce(i), i: T[i].i, son: T[i + g.n].son }); continue; }
+      // «30 noyabr», «iyirmi beş noyabrda», «30 noyabr 2021-ci il»
+      if (!o || !bitisik(t, o, T[i]) || ek.length > 6) continue;
+      let d = 0, s = i - 1;
+      if (o.num) d = gunOf(Q, T, i - 1, t, false)?.d || 0;
+      else {
+        const u = Q.tekD.get(o.lw), oo = T[i - 2], onl = oo && bitisik(t, oo, o) ? Q.onluqD.get(oo.lw) : 0;
+        if (u && onl && onl <= 30 && onl + u <= 31) { d = onl + u; s = i - 2; }
+        else d = u || Q.onluqD.get(o.lw) || 0;
+      }
+      if (d < 1 || d > 31) continue;
+      const y = ilOnce(s) ?? (n && n.num && ILRE.test(n.lw) && bitisik(t, T[i], n) ? +n.lw.slice(0, 4) : null);
+      out.push({ m: k + 1, d, y, i: T[s].i, son: T[i].son });
+    }
+    for (const m of t.matchAll(/(?<![\d.])(\d{1,2})[./](\d{1,2})[./]((?:1[89]|20)\d\d)(?![\d.])/g)) if (+m[2] >= 1 && +m[2] <= 12 && +m[1] >= 1 && +m[1] <= 31) out.push({ m: +m[2], d: +m[1], y: +m[3], i: m.index, son: m.index + m[0].length });
+    return out;
+  }
+  // İki cümlənin oxşarlığı: bizim cümlənin köklərinin (ilk 4 hərf; ay adı və say sözü sayılmır) neçə hissəsi o biri cümlədə var.
+  function oxsarliq(Q, bizim, onlar) {
+    const kok = s => new Set(sozler(s).filter(x => !x.num && x.lw.length >= 4 && !Q.say.has(x.lw) && !Q.ay.some(a => x.lw.startsWith(a))).map(x => x.lw.slice(0, 4)));
+    const a = kok(bizim), b = kok(onlar);
+    return a.size ? [...a].filter(x => b.has(x)).length / a.size : 0;
+  }
+  const gunFerqi = (b, m, d) => Math.abs(Math.round((Date.UTC(b.y, m - 1, d) - Date.UTC(b.y, b.m - 1, b.d)) / 86400e3));
+
   // İstinad mətnlərindəki (başlıq, mətn, mənbə) saylı quruluşlar və tarixlər.
   function istinad(metnler, Q) {
     const muddet = [], saygac = [], sira = [], illik = [];
@@ -429,7 +521,9 @@ const DS = (() => {
         else if (Q.ildonumu.some(k => x.lw.startsWith(k))) sira.push(o.lw);
       });
     }
-    return { muddet, saygac, sira, illik, tarix: tarixler(metnler.join("\n"), Q) };
+    // Başqa yazılardakı (ilk mətn — yoxlananın özüdür) tarixlər cümləsi ilə.
+    const tarixSoz = metnler.slice(1).map(x => String(x ?? "")).flatMap(x => tarixSozleri(x, Q).map(q => ({ ...q, cumle: cumleTam(x, q.i) })));
+    return { muddet, saygac, sira, illik, tarix: tarixler(metnler.join("\n"), Q), tarixSoz };
   }
   const tek = list => { const s = [...new Set(list)]; return s.length === 1 ? s[0] : null; };
 
@@ -509,6 +603,26 @@ const DS = (() => {
         elave(x.s, x, bil, s, s);
       }
     });
+    // Tarixin ili (sinif «il»): mənbədə həmin gün başqa illə yazılıb («2021-ci il noyabrın 30-u»), bizdə ilsizdir. İl mənbədən yerinə
+    // yazılır. Keçir: il mətnin özündə var; cümlədə saylı «il» var («5 il əvvəl noyabrın 30-da»); mənbə həmin günü bu ilin tarixi kimi
+    // də yazır. Cümlə mənbənin illi cümləsinə oxşamırsa və gün bu günə yaxındırsa (±1 gün) və ya mənbə onu ilsiz də yazırsa — bu
+    // ilin günü ola bilər («Noyabrın 30-da anım mərasimi keçirilib»), toxunulmur.
+    const b = bugun(ctx.tarix);
+    for (const x of tarixSozleri(t, Q)) {
+      if (x.y != null) continue;
+      const eyni = ref().tarixSoz.filter(q => q.m === x.m && q.d === x.d), illi = eyni.filter(q => q.y != null && q.y !== b.y);
+      const iller = [...new Set(illi.map(q => q.y))];
+      if (!iller.length || eyni.some(q => q.y === b.y)) continue;
+      if (iller.some(y => new RegExp(`(?<!\\d)${y}(?!\\d)`).test(t)) || sozEdedleri(Q, T, t).some(q => iller.includes(q.v))) continue;   // il mətnin özündə var
+      const cumle = cumleTam(t, x.i), ic = istinad([cumle], Q);
+      if (ic.sira.length || ic.muddet.some(q => q.vahid === "il" && q.aile !== "sonra")) continue;
+      const oxsar = Math.max(...illi.map(q => oxsarliq(Q, cumle, q.cumle)));
+      if (oxsar < 1 / 3 && (eyni.some(q => q.y == null) || gunFerqi(b, x.m, x.d) <= 1)) continue;
+      const Y = iller.length === 1 ? iller[0] : null, soz = t.slice(x.i, x.son);
+      const yeni = Y ? `${Y}-${siraSek(Y)} il ${lowerAz(soz[0])}${soz.slice(1)}` : "";
+      out.push({ soz, nov: "il", teklif: yeni, cumle: cumleOf(t, x.i), esas: Y ? `mənbədə ${Y}-${siraSek(Y)} il` : `mənbədə iki il: ${iller.join(", ")}`,
+        evez: Y ? { i: x.i, son: x.son, yeni } : null });
+    }
     return out;
   }
 
@@ -552,7 +666,26 @@ const DS = (() => {
     const y = yarimciq(qisa, { dil, kok });
     return y ? `yarımçıq bitir: «${y}»` : "";
   }
-  return { qayda, yoxla, doldur, qisaUygun, yarimciq, reqemler, tarixler, hesabla, siraSek, sozler };
+  // Mətndəki sözlə yazılan ədədlər: [{ v, s — mətn, sonraki — ardınca gələn söz }].
+  const ededler = (text, kod = "az") => { const t = String(text ?? ""), T = sozler(t), Q = qayda(kod); return Q ? sozEdedleri(Q, T, t).map(q => ({ v: q.v, s: t.slice(T[q.a].i, T[q.b].son), sonraki: T[q.b + 1]?.lw || "" })) : []; };
+  // Sözlə yazılan say mənbədə yoxdur («on dörd hərbçi» — mənbədə nə «14», nə «on dörd»): [mətn, …]. Rəqəmlə yazılan sayı checkText
+  // mənbə ilə yoxlayır; sözlə yazılanı yoxlamır. Yalnız dəqiq oxunan ardıcıllıq sayılır: ardınca şəkilçili say sözü gəlirsə
+  // («iyirmi səkkizində») və ya önündə rəqəm varsa («300 min») ötürülür. «Bir» say deyil (qeyri-müəyyən artikl).
+  function sozFerqi(text, menbe, kod = "az") {
+    const Q = qayda(kod);
+    if (!Q || !Q.tekD.size) return [];
+    const t = String(text ?? ""), T = sozler(t), m = String(menbe ?? ""), MT = sozler(m);
+    const var_ = new Set([...reqemler(m.replace(/(\d)[  ](?=\d{3}(?!\d))/g, "$1"))].map(x => String(Number(x))));
+    for (const q of sozEdedleri(Q, MT, m)) var_.add(String(q.v));
+    const sozdur = w => [...Q.tekD.keys(), ...Q.onluqD.keys(), ...Q.boyukD.keys()].some(k => w.startsWith(k));
+    return sozEdedleri(Q, T, t).filter(q => {
+      const o = T[q.a - 1], n = T[q.b + 1];
+      if (q.v < 2 || var_.has(String(q.v))) return false;
+      if (o && o.num && bitisik(t, o, T[q.a])) return false;
+      return !(n && !n.num && bitisik(t, T[q.b], n) && sozdur(n.lw));
+    }).map(q => t.slice(T[q.a].i, T[q.b].son));
+  }
+  return { qayda, yoxla, doldur, qisaUygun, yarimciq, reqemler, ededler, sozFerqi, tarixler, tarixSozleri, hesabla, siraSek, sozler };
 })();
 
 // Mətnin şübhəli sözləri: [{ soz, nov, teklif, cumle }] və sayğac { soz, herf, schwa }.
@@ -638,7 +771,11 @@ function sozleriYoxla(text, opt = {}) {
   // Say qapısı: «il ötür», «nəfər ölüb» — say yoxdur. say.txt oxunmasa xəta atılır (qapı bağlı).
   // opt.sayMetn: oxunan hissələr cümlənin ortasından bölünür («…qəzadan 5» / «il ötür.») — say qapısı onları birləşdirilmiş oxuyur.
   if (opt.say !== false) for (const x of DS.yoxla(opt.sayMetn ?? t, { dil: opt.dil || "az", kok: opt.kok, istinad: opt.istinad, menbe: opt.sayMenbe ?? opt.menbe, tarix: opt.tarix }))
-    elave(x.soz, "say", x.teklif, x.cumle);
+    elave(x.soz, x.nov, x.teklif, x.cumle);
+  // Qeyd (saxlamır, Gemini-yə getmir; həftəlik hesabatda sayılır): sözlə yazılan say Azərbaycan dilindəki mənbədə yoxdur. Ölçü
+  // (27–30.11, mənbəsi olan 34 video): 13-ü sayı sözlə yazır, kanal videolarında hamısı mənbə ilə düz gəlir — sərt qayda üçün əsas yoxdur.
+  const sm = opt.sayMenbe ?? opt.menbe;
+  if (opt.say !== false && (menbeSoz || azMenbe(sm))) for (const s of DS.sozFerqi(opt.sayMetn ?? t, sm, opt.dil || "az")) elave(s, "sozsay", "", "");
   return { subheli, say };
 }
 
@@ -656,7 +793,7 @@ function hokm(subheli, say, opt = {}) {
   return { subheli: hamisi, soz: say.soz, kecir, sebeb: kecir ? "" : izah({ subheli: sert.length ? sert : yumsaq }),
     // Gemini-yə bir dəfə qaytarmağa dəyərmi: keçsə də yazı səhvinə oxşayan, naməlum və ya xarici yazılışlı söz var. «say» sinfi
     // düzəlişə getmir: modeldən rəqəm istənilmir (sayı bilinən ifadəni DS.doldur() özü yazır).
-    duzelt: sert.some(x => x.nov !== "say") || yumsaq.length > 0 || hamisi.some(x => x.nov === "xarici" || x.nov === "kalka") };
+    duzelt: sert.some(x => !OZU.has(x.nov)) || yumsaq.length > 0 || hamisi.some(x => x.nov === "xarici" || x.nov === "kalka") };
 }
 function yaziYoxla(text, opt = {}) {
   const r = sozleriYoxla(text, opt);
@@ -749,7 +886,7 @@ function adQoru(evvel, sonra, opt = {}) {
 // Şübhəli sözlərin bir sətirlik izahı (jurnal və Gemini-yə göstəriş üçün).
 const NOV_AD = { turk: "türkcə söz", herf: "hərf səhvi və ya nöqtəsiz yazılış", dil: "mətn Azərbaycan dilində deyil", qisaltma: "oxunuşu bilinməyən qısaltma",
   yazilis: "oxunuşu bilinməyən yazılış", yazi: "yazı səhvi ola bilər", ad: "lüğətdə və mənbədə olmayan ad", xarici: "xarici yazılışlı ad", namelum: "lüğətdə yoxdur", kalka: "hərfi tərcümə (kalka)",
-  say: "say tələb edən ifadə rəqəmsizdir" };
+  say: "say tələb edən ifadə rəqəmsizdir", il: "tarixin ili düşüb", sozsay: "sözlə yazılan say mənbədə yoxdur" };
 const izah = r => r.subheli.slice(0, 12).map(x => `«${x.soz}» — ${NOV_AD[x.nov]}${x.teklif ? ` (${x.teklif})` : ""}`).join("; ")
   + (r.subheli.length > 12 ? `; və daha ${r.subheli.length - 12}` : "");
 
@@ -811,4 +948,4 @@ function main(argv = process.argv.slice(2)) {
 if (require.main === module) process.exitCode = main();
 
 module.exports = { lugat, varmi, MECBURI, boyukBasla, duzelir, yol, taniyir, turkdur, oxsar, noqteli, yaziYoxla, metnYoxla, videoYoxla, izah, skelet, sade, menbedeVar, menbeAdlari, adQoru, YAZDIR,
-  lowerAz, NOV_AD, SERT, YUMSAQ, YUMSAQ_MAX, KOK, DS };
+  lowerAz, NOV_AD, SERT, OZU, YUMSAQ, YUMSAQ_MAX, KOK, DS };
