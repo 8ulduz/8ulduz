@@ -184,7 +184,7 @@ SOZ_PENCERE_S = 60
 
 
 def soz_vaxtlari(fayl, model_adi="base", qovluq=None, dil=None):
-    """[[başlanğıc, son], …] — klipin ilk SOZ_PENCERE_S saniyəsində Whisper-in eşitdiyi sözlər (saniyə, klipin öz vaxtı)."""
+    """[[başlanğıc, son(, 1)], …] — klipin ilk SOZ_PENCERE_S saniyəsində Whisper-in eşitdiyi sözlər (saniyə, klipin öz vaxtı)."""
     import numpy as np
     from faster_whisper import WhisperModel
     pcm = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-t", str(SOZ_PENCERE_S), "-i", fayl, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
@@ -195,7 +195,9 @@ def soz_vaxtlari(fayl, model_adi="base", qovluq=None, dil=None):
     model = WhisperModel(model_adi, device="cpu", compute_type="int8", download_root=qovluq or None)
     segs, _ = model.transcribe(audio, language=dil if dil in ("az", "tr", "en", "ru") else None, beam_size=1, vad_filter=True,
                                condition_on_previous_text=False, word_timestamps=True)
-    return [[round(float(w.start), 2), round(float(w.end), 2)] for s in segs for w in (s.words or []) if w.end > w.start]
+    # Durğu ilə bitən söz (cümlə, misra, vergül) — üçüncü element 1: montaj ondan sonra kəsə bilər (Whisper-in söz vaxtları adətən bitişikdir).
+    return [[round(float(w.start), 2), round(float(w.end), 2)] + ([1] if re.search(r"[.!?…,;:]$", (w.word or "").strip()) else [])
+            for s in segs for w in (s.words or []) if w.end > w.start]
 
 
 def main():

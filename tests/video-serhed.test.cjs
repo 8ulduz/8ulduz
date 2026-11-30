@@ -27,7 +27,7 @@ test("serhed: a song that runs to the clip's end mid-word (Flora Kərimova, iş 
   assert.ok(s.son > sonSoz && s.son <= 19.8, `son misralar arasındadır: ${s.son}`);
   assert.ok(s.sonmeS >= 0.5 && s.sonmeS <= 1, "0,5–1 s yumşaq sönmə");
   assert.ok(!w.some(([a, b]) => a + 0.03 < s.son && s.son < b - 0.03), "son heç bir sözün içində deyil");
-  assert.match(SR.setir(s, [0, 25.6], { sozSay: w.length }), /sərhəd — göstərilən 0\.0–25\.6 s → 0\.0–19\.\d s: son söz ortasında idi → 19\.\d s \(söz arası\); başdan; sönmə 0\.\d s/);
+  assert.match(SR.setir(s, [0, 25.6], { sozSay: w.length }), /sərhəd — göstərilən 0\.0–25\.6 s → 0\.0–19\.\d s: son söz ortasında idi → 19\.\d s \((?:söz arası|sakit an)\); başdan; sönmə 0\.\d s/);
 });
 
 test("serhed: a natural ending is kept; a cut start of a long clip moves to the first pause («ortadan başlat, sonu tam ver»)", () => {
@@ -56,7 +56,7 @@ test("serhed: no pause near the end, or a trim that would take away the meaning 
   assert.ok(davamli.redd && /təbii fasilə yoxdur/.test(davamli.sebeb), davamli.sebeb);
   // Yeganə fasilə 3 s-dədir: 10 s-lik klipin yarısından çoxu gedər.
   const e = enerji(0, 10, [[0, 3, -18], [3.5, 10, -18]]);
-  const s = SR.serhed(e, [...sozler(0, 3), ...sozler(3.5, 10)], [0, 10]);
+  const s = SR.serhed(e, [...sozler(0, 3), ...sozler(3.5, 9.5), [9.5, 10.3]], [0, 10]);
   assert.ok(s.redd, s.sebeb);
   assert.match(SR.setir(s, [0, 10], { sozSay: 20 }), /video hazırlanmır$/);
 });
@@ -76,4 +76,24 @@ test("serhed: the montage — the shown part starts no earlier than klip_bas, th
   assert.ok(args.join(" ").includes("-ss 0.80 -i k.mp4"), "səs klip_bas-dan");
   const adi = V.ffmpegArgs({ tl: { ...tl, giris: 0, sonme: 0 }, assFile: "v.ass", logo: "L.png", out: "o.mp4", clips: [{ file: "k.mp4", w: 1080, h: 1920, dur: 25.6 }], p, origAudio: "k.mp4" });
   assert.ok(!adi[adi.indexOf("-filter_complex") + 1].includes("afade"), "sərhəd təbiidirsə səs dəyişmir");
+});
+
+test("serhed: Whisper hears only part of a song (Flora: 8 words, the last at 13,65 s) — the energy decides at the end; no pause → only a fade, not a rejection", () => {
+  // Oxuma 0–14 və 15–25,6 s; Whisper yalnız ilk hissədə söz eşidib. 22,6–23,2 s misralar arası — səviyyə 12 dB aşağı.
+  const e = enerji(0, 25.6, [[0, 14, -18], [14, 15, -32], [15, 22.6, -18], [22.6, 23.2, -30], [23.2, 25.6, -18]]);
+  const w = sozler(0.3, 13.6);
+  const s = SR.serhed(e, w, [0, 25.6]);
+  assert.ok(s.kesikSon && !s.redd && s.son >= 22.6 && s.son <= 23.2, `son misralar arasında: ${s.son}`);
+  assert.match(s.sebeb, /son səs ortasında idi → 2\d\.\d s \(sakit an\)/);
+  // Eyni klip, amma sonda fasilə yoxdur (son 8 s-də səviyyə düz): söz təsdiqlənmir — rədd yox, 1 s sönmə.
+  const d = SR.serhed(enerji(0, 25.6, [[0, 14, -18], [14, 15, -32], [15, 25.6, -18]]), w, [0, 25.6]);
+  assert.ok(!d.redd && d.son === 25.6 && d.sonmeS === 1, d.sebeb);
+});
+
+test("serhed: speech ends at the last sentence end (Whisper words ending with punctuation), even when the words touch", () => {
+  const e = enerji(0, 20, [[0, 20, -18]]);
+  const w = sozler(0, 20).map((x, i) => (i === 40 ? [...x, 1] : x));   // 40-cı söz (16,0–16,35 s) cümləni bitirir
+  const s = SR.serhed(e, w, [0, 20]);
+  assert.ok(!s.redd && s.son >= 16.35 && s.son <= 16.45, `${s.son} — ${s.sebeb}`);
+  assert.match(s.sebeb, /cümlə sonu/);
 });
