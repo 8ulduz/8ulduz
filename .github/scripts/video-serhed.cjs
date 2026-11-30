@@ -92,7 +92,9 @@ function serhed(e, sozler, [a, b]) {
   const izah = [];
   if (out.kesikSon) {
     const hedd = Math.max(a + qalmali, b - S.maxKes);
-    const c = fasile.filter(x => x.s >= hedd && x.s < b - 0.05).sort((x, y) => y.s - x.s)[0];
+    // Fasilədən sonra kəsilən səs olmalıdır (sərhədə dirənən sakitlik — sönən not — fasilə deyil; Flora: 25,2 s-dəki sönən not seçilmişdi,
+    // misralar arası fasilə 23,4–23,6 s-də idi).
+    const c = fasile.filter(x => x.s >= hedd && x.f < b - S.serhed).sort((x, y) => y.s - x.s)[0];
     if (c) {
       son = r2(Math.min(c.f, c.s + 0.6, b));
       out.sonmeS = r2(Math.min(S.sonmeMax, Math.max(S.sonmeMin, son - c.s + 0.2)));
@@ -105,7 +107,7 @@ function serhed(e, sozler, [a, b]) {
   }
   if (out.kesikBas) {
     const hedd = Math.min(son - qalmali, a + S.maxKes);
-    const c = fasile.filter(x => x.f <= hedd && x.f > a + 0.05).sort((x, y) => x.f - y.f)[0];
+    const c = fasile.filter(x => x.f <= hedd && x.s > a + S.serhed).sort((x, y) => x.f - y.f)[0];
     if (c) {
       bas = r2(Math.max(c.s, c.f - 0.4, a));
       out.girisS = S.giris;
