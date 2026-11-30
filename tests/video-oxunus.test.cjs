@@ -33,7 +33,8 @@ test("oxunuş: the montage wiring — no TTS on the original-sound arm, the grou
   const vx = read(".github/scripts/video-xeber.cjs");
   assert.match(vx, /const wantVoice = !orijinal && \(opt\.voice \?\?/);
   assert.match(vx, /if \(a\.yalniz_basliq\) p\.chunks = \[\];/);
-  assert.match(vx, /\.\.\.\(a\.ses_qrup \? \{ ses_qrup: a\.ses_qrup \} : \{\}\)/);
+  // video.json-da səs qrupu qalır; söz vaxtları (video_qrup.py sozler — montajın səs sərhədi üçün) yalnız sayı ilə.
+  assert.match(vx, /\.\.\.\(a\.ses_qrup \? \{ ses_qrup: \(\(\{ sozler, \.\.\.q \}\) => \(\{ \.\.\.q, \.\.\.\(sozler \? \{ soz: sozler\.length \} : \{\}\) \}\)\)\(a\.ses_qrup\) \} : \{\}\)/);
   assert.match(vx, /orijinal səs, diktorsuz/);
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "oxunus-")), "s.json"), now = Date.parse("2026-11-29T10:00:00Z");
   fs.writeFileSync(f, JSON.stringify({ sx: { a: { t: now / 1000 - 15 * 86400, grup: 3, qol: "orijinal" }, b: { t: now / 1000 - 22 * 86400, grup: 2, qol: "oxunus" } } }));

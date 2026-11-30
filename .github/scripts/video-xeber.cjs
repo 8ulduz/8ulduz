@@ -34,6 +34,7 @@
 "use strict";
 const fs = require("fs"), path = require("path"), os = require("os"), { spawnSync } = require("child_process");
 const { dil, fmt } = require("./video-dil.cjs");
+const SR = require("./video-serhed.cjs");
 
 const ROOT = path.resolve(__dirname, "../..");
 const W = 1080, H = 1920, FPS = 30;
@@ -239,8 +240,9 @@ function klipSetri(dur, tl) {
     + `sonluq klipdən sonra, donmuş son kadrda (${f(tl.duration - tl.klipSon)} s)`;
 }
 
+// p.klip_bas — klipin ən erkən başlanğıcı (video-serhed.cjs: baş söz ortasında idisə fasiləyə çəkilir); göstərilən hissə ondan əvvələ keçmir.
 function klipPlani(p, { spans, n, head, lead, chunks, parts, used, outroD, h }) {
-  const son = Number(p.klip_s), cap = Math.min(son, MAX_S - outroD - 0.3), tam = chunks.length;
+  const son = Number(p.klip_s), cap = Math.min(son - (Number(p.klip_bas) || 0), MAX_S - outroD - 0.3), tam = chunks.length;
   while (chunks.length && parts[parts.length - 1][1] + GAP_S > cap) { chunks.pop(); parts.pop(); }
   if (chunks.length < tam) while (chunks.length && p.davam?.[h ? chunks.length + 1 : chunks.length]) { chunks.pop(); parts.pop(); }
   const keepUntil = parts.length ? parts[parts.length - 1][1] : head[1];
@@ -740,7 +742,10 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
     // Orijinal səs (oxunuş sınağı, video_qrup.py): mənbə videosunun öz səsi başdan, görüntü ilə eyni (shotPlan klipi ardıcıl kəsir);
     // klip bitəndən sonra (və sonluqda) sükut.
     args.push(...(tl.klipBas > 0 ? ["-ss", tl.klipBas.toFixed(2)] : []), "-i", origAudio);
-    audio = `[${ai}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11,apad,atrim=0:${D},aresample=48000[a]`;
+    // Səs sərhədi (video-serhed.cjs): fasilədən qısa yumşaq giriş, klipin sonunda yumşaq sönmə — sonluq kartından əvvəl bitir.
+    const sonme = tl.sonme > 0 && tl.klipSon > 0 ? `,afade=t=out:st=${Math.max(0, tl.klipSon - tl.sonme).toFixed(2)}:d=${tl.sonme.toFixed(2)}` : "";
+    const giris = tl.giris > 0 ? `,afade=t=in:st=0:d=${tl.giris.toFixed(2)}` : "";
+    audio = `[${ai}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11${giris}${sonme},apad,atrim=0:${D},aresample=48000[a]`;
   } else {
     args.push("-f", "lavfi", "-t", D, "-i", "anullsrc=channel_layout=stereo:sample_rate=48000");
     audio = `[${ai}:a]aformat=sample_fmts=fltp:channel_layouts=stereo[a]`;
@@ -964,6 +969,20 @@ async function render(a, out, opt = {}) {
     }
     if (xarici && !v && !tl.chunks.length && process.env.VIDEO_SES_QRUP !== "0")
       throw new Error(`xarici dildə danışıq (${a.ses_qrup.sebeb || a.ses_qrup.dil || "?"}) — klipə nə oxunuş, nə azərbaycanca yazı sığır: tərcüməsiz video hazırlanmır`);
+    // Səs sərhədi (video-serhed.cjs; sahib, 2026-11-30, Flora Kərimova: «söz yarıyarımçıq qalmasın»): mənbənin səsi eşidiləndə klipin başı
+    // və sonu söz/misra ortasındadırsa ən yaxın fasiləyə çəkilir, səs yumşaq sönür; fasilə yoxdursa video hazırlanmır. VIDEO_SERHED=0 söndürür.
+    let serhed = null;
+    if (origAudio && !v && tl.klipSon > 0 && (opt.env || process.env).VIDEO_SERHED !== "0") {
+      const w = [tl.klipBas, r2(tl.klipBas + tl.klipSon)], sozler = Array.isArray(a.ses_qrup?.sozler) ? a.ses_qrup.sozler : null;
+      serhed = (opt.serhedFn || (win => SR.serhed(SR.enerji(mv.file, win[0], win[1]), sozler, win)))(w);
+      log(SR.setir(serhed, w, { sozSay: sozler ? sozler.length : null }));
+      if (serhed.redd) throw new Error(`səs sərhədi: ${serhed.sebeb} — video hazırlanmır`);
+      if (serhed.deyisdi) {
+        p.klip_s = serhed.son; p.klip_bas = serhed.bas; p.min_s = r2(serhed.son - serhed.bas);
+        tl = timeline(p, null);
+      }
+      tl.giris = serhed.girisS; tl.sonme = serhed.sonmeS;
+    }
     if (sekiller.length) clips = (opt.sekilKlipleri || sekilKlipleri)(sekiller, tl.duration, dir);
     fs.writeFileSync(path.join(dir, "video.ass"), ass(p, tl));
     fs.mkdirSync(path.dirname(out), { recursive: true });
@@ -983,7 +1002,8 @@ async function render(a, out, opt = {}) {
       : [cover_s, ...tl.chunks.slice(0, 2).map(c => mid(c.at)), mid([tl.outro[0], tl.duration])];
     const meta = { ...storyFields(a), ...probe(out), cover_s, kadrlar, voice: Boolean(v), ...(v?.motor ? { ses: v.motor } : {}), ...(v ? { oxunan: p.say } : {}), ...(v?.nefes ? { nefes: v.nefes } : {}), parts: 2 + tl.chunks.length, title: p.title,
       ...(mv ? { menbeVideo: true } : {}), ...(tl.klipSon > 0 ? { klipSon: tl.klipSon, klipBas: tl.klipBas } : {}),
-      ...(a.ses_qrup ? { ses_qrup: a.ses_qrup } : {}), ...(qisaKlip ? { qisaKlip: true } : {}), ...(mv ? { klipDur: Math.round(mv.dur * 10) / 10 } : {}), ...(mv && a.ortuk ? { ortuk: { say: a.ortuk.say, silindi: a.ortuk.sil?.length || 0, yol: a.ortuk.yol } } : {}), ...(orijinal ? { orijinal_ses: Boolean(origAudio) } : {}),
+      ...(a.ses_qrup ? { ses_qrup: (({ sozler, ...q }) => ({ ...q, ...(sozler ? { soz: sozler.length } : {}) }))(a.ses_qrup) } : {}),
+      ...(serhed ? { serhed: { bas: serhed.bas, son: serhed.son, kesikBas: serhed.kesikBas, kesikSon: serhed.kesikSon, giris: serhed.girisS, sonme: serhed.sonmeS } } : {}), ...(qisaKlip ? { qisaKlip: true } : {}), ...(mv ? { klipDur: Math.round(mv.dur * 10) / 10 } : {}), ...(mv && a.ortuk ? { ortuk: { say: a.ortuk.say, silindi: a.ortuk.sil?.length || 0, yol: a.ortuk.yol } } : {}), ...(orijinal ? { orijinal_ses: Boolean(origAudio) } : {}),
       ...(sekiller.length ? { sekil: sekiller.length } : {}),
       ...(clips.length ? (shots => ({ goruntu: menbe, klip: new Set(shots.map(s => s.file)).size, kadr: shots.length, kesilen: shots.filter(fitsWide).length }))(shotPlan(clips, tl)) : {}) };
     fs.writeFileSync(out.replace(/\.mp4$/i, "") + ".json", JSON.stringify(meta, null, 1));

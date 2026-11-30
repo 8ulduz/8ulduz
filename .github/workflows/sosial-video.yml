@@ -40,6 +40,7 @@ on:
   pull_request:
     paths:
       - .github/scripts/video-xeber.cjs
+      - .github/scripts/video-serhed.cjs
       - .github/scripts/video-hava.cjs
       - .github/scripts/video-maraqli.cjs
       - .github/scripts/video-ssenari.cjs
@@ -128,6 +129,7 @@ jobs:
             .github/scripts/video-dil.cjs
             .github/video-dil/
             .github/scripts/video-xeber.cjs
+            .github/scripts/video-serhed.cjs
             .github/scripts/video-hava.cjs
             .github/scripts/video-maraqli.cjs
             .github/scripts/video-arxiv.cjs
