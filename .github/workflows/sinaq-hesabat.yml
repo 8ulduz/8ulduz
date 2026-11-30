@@ -1,0 +1,61 @@
+name: Oxunuş sınağı — hesabat
+# Sahib (2026-11-29): oxunuş qaydası və iki həftəlik sınaq (video_qrup.py). Qrup və qol üzrə cədvəl: Instagram baxışı, orta izləmə
+# müddəti, izləmə payı (orta izləmə / video müddəti), paylaşım, saxlama, Facebook baxışı. Ara hesabat — 1 həftə, yekun — 2 həftə.
+# YALNIZ OXUYUR: heç nə paylaşmır, main-ə yazmır; video siyahısı (sosial-video keşi) yalnız oxunur. Kvota: videoya 1 IG + 1 FB sorğusu,
+# ona görə həftədə bir (və əl ilə). Qaydalar: .github/scripts/sinaq-hesabat.cjs, sənəd: docs/sosial-video.md «Oxunuş qaydası və sınaq».
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Hər bazar ertəsi 09:13 (Bakı).
+    - cron: "13 5 * * 1"
+  pull_request:
+    paths:
+      - .github/scripts/sinaq-hesabat.cjs
+      - .github/workflows/sinaq-hesabat.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sinaq-hesabat-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hesabat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts/sinaq-hesabat.cjs
+            tests/sinaq-hesabat.test.cjs
+          sparse-checkout-cone-mode: false
+      - name: Test
+        run: node --test tests/sinaq-hesabat.test.cjs
+      - name: Videoların siyahısı (yalnız oxu)
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .sosial-video
+          key: sosial-video-sinaq-${{ github.run_id }}
+          restore-keys: sosial-video-
+      - name: Hesabat
+        if: github.event_name != 'pull_request'
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
+        run: node .github/scripts/sinaq-hesabat.cjs
+      - name: Nəticə (artefakt, 30 gün)
+        if: github.event_name != 'pull_request' && !cancelled()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: sinaq-hesabat
+          path: sinaq-hesabat.json
+          retention-days: 30
+          if-no-files-found: ignore

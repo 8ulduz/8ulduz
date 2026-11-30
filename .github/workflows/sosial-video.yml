@@ -11,11 +11,12 @@ name: Video xəbər (Facebook, Instagram)
 # yazmır; video fayl yalnız şəbəkələrə və 3 günlük artefakta gedir.
 
 on:
-  # Hər 30 dəqiqə yoxlanır; video VIDEO_MIN_GAP_MIN (30) dəqiqədən bir, gündə VIDEO_GUNDE (30), Bakı vaxtı VIDEO_SAAT (8-23) saatlarında gedir.
+  # Hər 15 dəqiqə yoxlanır (sahib, 2026-11-29: «saatda instaqram azı 3 çoxu 4 video. facebook 2»); video VIDEO_MIN_GAP_MIN (15) dəqiqədən bir,
+  # gündə VIDEO_GUNDE (64), Bakı vaxtı VIDEO_SAAT (8-23) saatlarında; Facebook-a 24 saatda 30 (FB_GUNDE). Köhnə qayda: VIDEO_TEZLIK=kohne.
   # Əsas tətik: xəbər axını (pipeline.sh video_loop) hər 30 dəqiqədə dispatch edir — bu cron 2026-11-22-də heç işləmədi; ehtiyatdır.
   # Vaxtı deyilsə iş ~35 saniyədə bitir (ffmpeg seçimdən əvvəl quraşdırılır — kadr yoxlaması seçimin içindədir; səs modeli quraşdırılmır).
   schedule:
-    - cron: "17,47 * * * *"
+    - cron: "2,17,32,47 * * * *"
   workflow_dispatch:
     inputs:
       paylas:
@@ -23,15 +24,19 @@ on:
         type: boolean
         default: true
       xeber:
-        description: 'Xəbər nömrəsi (16 simvol; boş — avtomatik seçim)'
+        description: 'Xəbər nömrəsi (16 simvol; boş — avtomatik seçim). «tur: kanal» ilə: kanal paylaşımının ünvanı (t.me/kanal/123, instagram.com/reel/…) və ya nömrəsi — yalnız o paylaşım, bütün qapılarla'
         required: false
         default: ''
       tur:
         description: 'Video: avtomatik (cədvəl üzrə), hava (gündəlik hava proqnozu, dərhal), xeber (yalnız xəbər), maraqli (söndürülüb: yalnız önizləmə, «Paylaş»-ı götürün), dunya (dünya videosu tərcümə ilə, dərhal), x (X-in ən çox baxılan videosu, dərhal) və ya kanal (xəbər saytının Telegram/Instagram videosu, dərhal)'
         type: choice
-        options: [avtomatik, hava, xeber, maraqli, dunya, x, kanal]
+        options: [avtomatik, hava, xeber, maraqli, dunya, x, kanal, hesab]
         default: avtomatik
-  # PR-da nümunə xəbərdən video hazırlanır və yoxlanır (paylaşılmır): kadrlar artefaktdadır.
+      numune:
+        description: 'Yad örtük nümunələrini real Gemini ilə yoxla (kvota işlədir; adətən lazım deyil)'
+        type: boolean
+        default: false
+  # PR-da nümunə xəbərdən video hazırlanır və yoxlanır (paylaşılmır): kadrlar artefaktdadır. PR-a canlı Gemini açarı verilmir.
   pull_request:
     paths:
       - .github/scripts/video-xeber.cjs
@@ -48,7 +53,20 @@ on:
       - .github/video-dunya.json
       - .github/scripts/video-kanal.cjs
       - .github/video-kanal.json
+      - .github/video-hesablar.json
+      - .github/scripts/video-hesab.cjs
+      - .github/scripts/video-yazi.cjs
+      - .github/scripts/video_yazi.py
+      - .github/scripts/gemini-say.cjs
       - .github/scripts/video_ses.py
+      - .github/scripts/dil-yoxla.cjs
+      - .github/scripts/dil_oxu.py
+      - .github/dil/**
+      - .github/scripts/video_qrup.py
+      - .github/scripts/video-ortuk.cjs
+      - .github/scripts/video-futbol.cjs
+      - tests/fixtures/ortuk-aktyor/**
+      - tests/fixtures/ortuk-proyektor/**
       - .github/scripts/sosial-video.cjs
       - .github/workflows/sosial-video.yml
       - .github/ses-server/az_text.py
@@ -73,6 +91,14 @@ jobs:
     if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.paylas)
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    # Gemini kvota dəftəri (gemini-say.cjs; koordinator, 2026-11-29: pulsuz günlük limit 18:17 UTC-də bitdi, ~350 sorğunun kimin etdiyi
+    # bilinmirdi). Hər sorğu məqsədi ilə sayılır; dəftər keşlənən qovluqdadır (canlı iş yazır, önizləmə yazmır), hər addımın sonunda
+    # xülasəyə bir sətir düşür, gündəlik hesabat (qaynar-hesabat.yml) cədvəl verir.
+    env:
+      GEMINI_SAY_FAYL: .sosial-video/gemini.json
+      # Yad örtüyə görə rədd edilən klipin izi (video-ortuk.cjs izYaz/izTap; 2026-11-30): eyni klip başqa mənbədən gəlsə Gemini soruşulmur.
+      # Yalnız canlı işdə — PR nümunəsi izi oxumur və yazmır.
+      VIDEO_IZ_FAYL: ${{ github.event_name != 'pull_request' && '.sosial-video/klip-iz.json' || '' }}
     # PR-da iki nümunə: xəbər (tests/fixtures/video-xeber.json) və hava (tests/fixtures/video-hava.json). Qalan hallarda bir iş (avto):
     # seçim özü qərar verir — hava vaxtıdırsa hava, yoxsa xəbər (bir pəncərədə bir video, pipeline.sh video_loop).
     strategy:
@@ -86,7 +112,9 @@ jobs:
       hazir: ${{ steps.sec.outputs.hazir }}
       # Maraqlı video (söndürülüb, 2026-11-26) TikTok və YouTube-a da getmir: yalnız MARAQLI_VIDEO=1 açır.
       paylas: ${{ steps.sec.outputs.hazir == '1' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (steps.sec.outputs.tur != 'maraqli' || vars.MARAQLI_VIDEO == '1') && '1' || '0' }}
-      yoxlandi: ${{ steps.yoxla.outcome == 'success' && '1' || '0' }}
+      # Yad örtük (video-ortuk.cjs): hazır videoda başqa kanalın loqosu, su nişanı, altyazısı qalıbsa və ya yoxlanmadısa TikTok/YouTube/veb də getmir.
+      # Real kadr (2026-11-30): videoda hadisənin real klipi yoxdursa (xidmət videosu deyil) heç yerə getmir.
+      yoxlandi: ${{ steps.yoxla.outcome == 'success' && steps.real.outcome == 'success' && steps.ortuk.outputs.ok == '1' && '1' || '0' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -109,9 +137,20 @@ jobs:
             .github/video-dunya.json
             .github/scripts/video-kanal.cjs
             .github/video-kanal.json
+            .github/video-hesablar.json
+            .github/scripts/video-hesab.cjs
+            .github/scripts/video-yazi.cjs
+            .github/scripts/video_yazi.py
+            .github/scripts/gemini-say.cjs
             .github/scripts/veb-video.cjs
             .github/scripts/video_ses.py
+            .github/scripts/video_qrup.py
+            .github/scripts/video-ortuk.cjs
+            .github/scripts/video-futbol.cjs
             .github/scripts/video_dinle.py
+            .github/scripts/dil-yoxla.cjs
+            .github/scripts/dil_oxu.py
+            .github/dil/
             .github/ses-server/az_text.py
             .github/ses-server/ses-lugat.json
             assets/app.js
@@ -123,6 +162,8 @@ jobs:
             tests/fixtures/video-xeber.json
             tests/fixtures/video-hava.json
             tests/fixtures/video-maraqli.json
+            tests/fixtures/ortuk-aktyor/
+            tests/fixtures/ortuk-proyektor/
           sparse-checkout-cone-mode: false
       # Öz video arxivi (video-arxiv.cjs): kitabxana tarixçəsiz «video-arxiv» budağındadır (video-arxiv.yml yazır, main-ə yox).
       # Oxunmasa montaj repodakı başlanğıc nüsxəyə (data/video-arxiv.json) düşür; video bu addımdan asılı deyil.
@@ -147,6 +188,17 @@ jobs:
           else
             rm -f .github/ses-server/ses-lugat-elave.json
             echo "lüğət: yalnız repodakı ses-lugat.json"
+          fi
+      # Dil qapısının lüğətinə həftəlik əlavələr (dil-hesabat.yml, tarixçəsiz «dil-lugat» budağı): xəbər arxivindən yeni sözlər.
+      # Budaq oxunmasa qapı yalnız repodakı baza lüğətlə işləyir (.github/dil/az/).
+      - name: Dil lüğəti (dil-lugat budağı)
+        continue-on-error: true
+        run: |
+          if git fetch -q --depth 1 origin refs/heads/dil-lugat 2>/dev/null; then
+            for f in korpus-elave.txt tr-elave.txt; do git show "FETCH_HEAD:$f" > ".github/dil/az/$f" 2>/dev/null || rm -f ".github/dil/az/$f"; done
+            echo "dil lüğəti: dil-lugat budağından əlavə ($(cat .github/dil/az/korpus-elave.txt .github/dil/az/tr-elave.txt 2>/dev/null | grep -vc '^#') söz)"
+          else
+            echo "dil lüğəti: yalnız repodakı baza"
           fi
       - name: Videoların siyahısı
         if: github.event_name != 'pull_request'
@@ -174,15 +226,29 @@ jobs:
           VIDEO_MIN_GAP_MIN: ${{ vars.VIDEO_MIN_GAP_MIN }}
           VIDEO_SAAT: ${{ vars.VIDEO_SAAT }}
           VIDEO_GUNDE: ${{ vars.VIDEO_GUNDE }}
+          VIDEO_TEZLIK: ${{ vars.VIDEO_TEZLIK }}
+          GERI_SAAT: ${{ vars.GERI_SAAT }}
           VIDEO_MIN_SOURCES: ${{ vars.VIDEO_MIN_SOURCES }}
           SOCIAL_MIN_SOURCES: ${{ vars.SOCIAL_MIN_SOURCES }}
-        run: node .github/scripts/sosial-video.cjs vaxt
+          # Qaynar hadisə (sosial-video.cjs qaynarlar; social.yml «qaynar» işi başladır): fasilə gözlənmir. Gecə: QAYNAR_GECE=1.
+          QAYNAR: ${{ vars.QAYNAR }}
+          QAYNAR_N: ${{ vars.QAYNAR_N }}
+          QAYNAR_DEQ: ${{ vars.QAYNAR_DEQ }}
+          QAYNAR_GECE: ${{ vars.QAYNAR_GECE }}
+        run: node .github/scripts/sosial-video.cjs vaxt data/news.json
       - name: ffmpeg və şrift
         if: steps.vaxt.outputs.lazim != 'yox'   # rəqəm yox: Actions '' ilə '0'-ı bərabər sayır (ötürülən addımın çıxışı boşdur)
         run: |
           command -v ffmpeg >/dev/null && fc-list | grep -q Roboto-Black || {
-            sudo apt-get update -qq
-            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg fonts-roboto-unhinted >/dev/null
+            # Ubuntu güzgüsü bəzən cavab vermir (iş 46424433903, 2026-11-30: «Failed to fetch … fonts-roboto-unhinted … Could not wait for
+            # server fd», exit 100 — 15 dəqiqəlik pəncərə itdi): apt-ın öz təkrarı (Acquire::Retries) + 3 cəhd, aralarında 20 və 40 s gözləmə.
+            for n in 1 2 3; do
+              sudo apt-get update -qq -o Acquire::Retries=3 \
+                && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends -o Acquire::Retries=3 ffmpeg fonts-roboto-unhinted >/dev/null \
+                && break
+              [ "$n" = 3 ] && { echo "::error::ffmpeg və şrift 3 cəhddə quraşdırılmadı"; exit 100; }
+              echo "::warning::ffmpeg və şrift quraşdırılmadı (cəhd $n), $((n * 20)) s sonra təkrar"; sleep $((n * 20))
+            done
           }
           ffmpeg -hide_banner -filters | grep -qw ass
           fc-list : family style | grep -i roboto | sort | head -12
@@ -222,17 +288,46 @@ jobs:
           OPEN_METEO_API_KEY: ${{ secrets.OPEN_METEO_API_KEY }}
           # Sahib 2026-11-22: «Xəbər uzun olsun biraz və videogörüntü olsun o xəbərə uyğun» (video-ssenari.cjs). Biri yoxdursa
           # həmin hissə ötürülür: mətn mənbənin öz cümlələrindən, fon tünd göy. Gemini kadrları da seçimin içində yoxlayır (media qaydası).
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}   # PR canlı açarın kvotasından yemir
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           # Bank klipləri (Pixabay, Pexels) 2026-11-29-dan söndürülüb: görüntü mənbə videosu, xəbərin şəkilləri, yoxdursa xəbər kartı.
           # Geri açmaq: VIDEO_BANK=1. Xəbərin şəkillərini söndürmək: VIDEO_SEKIL=0. Şəkil mənbədən alınmasa keşdən (IMG_HOST).
+          # Yalnız hadisənin real videosu (sahib, 2026-11-29): mənbənin faylı yoxdursa xəbər videosu yoxdur. Köhnə pillələr: VIDEO_REAL=0.
+          VIDEO_REAL: ${{ vars.VIDEO_REAL }}
+          # Qaynar hadisə (sosial-video.cjs qaynarlar; social.yml «qaynar» işi başladır): fasilə gözlənmir. Gecə: QAYNAR_GECE=1.
+          QAYNAR: ${{ vars.QAYNAR }}
+          QAYNAR_N: ${{ vars.QAYNAR_N }}
+          QAYNAR_DEQ: ${{ vars.QAYNAR_DEQ }}
+          QAYNAR_GECE: ${{ vars.QAYNAR_GECE }}
+          # Hesab videosu (video-hesab.cjs; sahib, 2026-11-29: «istənilən hesabdan götürək»): .github/video-hesablar.json, gündə 32, ara 30 dəq (boş pəncərədə arasız).
+          HESAB_VIDEO: ${{ vars.HESAB_VIDEO }}
+          HESAB_GUNDE: ${{ vars.HESAB_GUNDE }}
+          HESAB_ARA_MIN: ${{ vars.HESAB_ARA_MIN }}
+          # Maraq qapısı (2026-11-30): oxşar hesabın videosu Azərbaycan tamaşaçısı üçün bal HESAB_MARAQ_MIN-dən (4) aşağıdırsa getmir.
+          HESAB_MARAQ_MIN: ${{ vars.HESAB_MARAQ_MIN }}
+          # Gündəlik düstur (2026-11-30; sosial-video.cjs dustur): saatda VIDEO_SAAT_HEDEF (4), Azərbaycan hadisəsi AZ_SAATDA (2), dünya/X
+          # DUNYA_X_SAATDA (1), hesab HESAB_GUNDE (5) / HESAB_ARA_MIN (180). Söndürmək: VIDEO_DUSTUR=0 (əvvəlki sıra).
+          VIDEO_DUSTUR: ${{ vars.VIDEO_DUSTUR }}
+          AZ_SAATDA: ${{ vars.AZ_SAATDA }}
+          DUNYA_X_SAATDA: ${{ vars.DUNYA_X_SAATDA }}
+          # Mətn videonun özündən (video-yazi.cjs; koordinator, 2026-11-29): hesab və X videosunda danışığın yazısı (faster-whisper «small»,
+          # ilk 60 s) — seçimin içində, lazım olanda qurulur (~20 s). Söndürmək: VIDEO_YAZI=0 (mətn yalnız paylaşımdan, əvvəlki kimi).
+          # VIDEO_SAAT_HEDEF (4): Instagram-da saatın hədəfi — düstur və X-in arası buna baxır (hesab videosu baxmır: gündə 5, 3 saatda 1).
+          VIDEO_YAZI: ${{ vars.VIDEO_YAZI }}
+          YAZI_MODEL: ${{ vars.YAZI_MODEL }}
+          VIDEO_SAAT_HEDEF: ${{ vars.VIDEO_SAAT_HEDEF }}
+          # Yad örtük (video-ortuk.cjs): seçilən klipdə loqo/su nişanı/altyazı axtarılır; təmizlənməyən klip götürülmür. Söndürmək: VIDEO_ORTUK=0.
+          VIDEO_ORTUK: ${{ vars.VIDEO_ORTUK }}
+          VIDEO_ON_YOXLA: ${{ vars.VIDEO_ON_YOXLA }}   # 0 — montajdan əvvəlki örtük yoxlaması söndürülür (yalnız son qapı)
           VIDEO_BANK: ${{ vars.VIDEO_BANK }}
           VIDEO_SEKIL: ${{ vars.VIDEO_SEKIL }}
           IMG_HOST: ${{ vars.IMG_HOST }}
           VIDEO_MIN_GAP_MIN: ${{ vars.VIDEO_MIN_GAP_MIN }}
           VIDEO_SAAT: ${{ vars.VIDEO_SAAT }}
           VIDEO_GUNDE: ${{ vars.VIDEO_GUNDE }}
+          VIDEO_TEZLIK: ${{ vars.VIDEO_TEZLIK }}
+          GERI_SAAT: ${{ vars.GERI_SAAT }}
           VIDEO_MIN_SOURCES: ${{ vars.VIDEO_MIN_SOURCES }}
           SOCIAL_MIN_SOURCES: ${{ vars.SOCIAL_MIN_SOURCES }}
           # Maraqlı video 2026-11-26-dan söndürülüb: yalnız MARAQLI_VIDEO=1 açır (boş — söndürülüb).
@@ -276,6 +371,20 @@ jobs:
           else
             node .github/scripts/sosial-video.cjs sec data/news.json video-out
           fi
+      # Danışığın yazısı (video-yazi.cjs): canlıda seçimin içində, setup-python-dan əvvəl işləyir — PR-da eyni yerdə yoxlanır: faster-whisper
+      # sistem Python-una qurulur, səsli sınaq faylı yazılır (danışıq yoxdur: 0 söz, amma cavab gəlməlidir). Alınmasa PR qırmızıdır.
+      - name: Danışığın yazısı — qurulma sınağı (PR)
+        if: github.event_name == 'pull_request' && matrix.tur == 'xeber'
+        timeout-minutes: 6
+        env:
+          YAZI_MODEL: tiny
+        run: |
+          ffmpeg -hide_banner -loglevel error -y -f lavfi -i "sine=frequency=440:duration=4" -f lavfi -i "color=c=black:s=320x568:d=4" -shortest -pix_fmt yuv420p "$RUNNER_TEMP/yazi-sinaq.mp4"
+          node -e '
+          const VY = require("./.github/scripts/video-yazi.cjs");
+          const y = VY.yaz(process.argv[1], { log: console.log });
+          if (!y || y.audio !== true) { console.log("::error::danışığın yazısı alınmadı (faster-whisper sistem Python-unda qurulmur?)"); process.exit(1); }
+          console.log("danışığın yazısı sınağı:", JSON.stringify(y), "→ danışıq:", VY.danisiq(y));' "$RUNNER_TEMP/yazi-sinaq.mp4"
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         if: steps.sec.outputs.hazir == '1' && (vars.VIDEO_SES || '1') != '0'
         with:
@@ -290,23 +399,57 @@ jobs:
             ~/.cache/pip
             ~/.cache/huggingface
           key: video-ses-sara-v1
+      # Geri dinləmənin modeli (dil_oxu.py; Whisper large-v3-turbo, ~1,6 GB): öz keşində — Hugging Face cavab verməsə də dinləmə işləsin.
+      - name: Dinləmə modelinin keşi
+        if: steps.sec.outputs.hazir == '1' && (vars.VIDEO_SES || '1') != '0' && (vars.VIDEO_DINLE || '1') != '0'
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: ~/.cache/dil-asr
+          key: dil-asr-large-v3-turbo-v1
       # Səs alınmasa (quraşdırma, model) video səssiz hazırlanır: bu addım işi dayandırmır.
       # Səs Babəkdir (edge-tts, açarsız; sahib, 2026-11-25), Edge cavab verməsə SARA (torch + transformers) — ikisi də quraşdırılır.
+      # faster-whisper: səs qrupu (video_qrup.py) və geri dinləmə (dil_oxu.py) üçün.
       - name: Səs modeli
         if: steps.sec.outputs.hazir == '1' && (vars.VIDEO_SES || '1') != '0'
         continue-on-error: true
         run: |
-          pip install -q "edge-tts>=7,<8"
+          pip install -q "edge-tts>=7,<8" faster-whisper
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q transformers numpy
+      # Oxunuş qaydası və sınaq (sahib, 2026-11-29; .github/scripts/video_qrup.py): mənbə videosunun öz səsinə görə qrup — azərbaycanca
+      # danışıq: diktorsuz, orijinal səs; xarici dil: oxunuş ↔ altyazı; danışıq yoxdur: oxunuş ↔ orijinal səs; hava/tıxac/valyuta: oxunuş.
+      # faster-whisper «base» (pulsuz, ilk 30 s; əmin deyilsə large-v3-turbo ikinci rəy). Alınmasa video əvvəlki kimi oxunuşla gedir. Söndürmək: VIDEO_SES_QRUP=0, VIDEO_SINAQ=0.
+      - name: Səs qrupu (oxunuş sınağı)
+        if: steps.sec.outputs.hazir == '1' && steps.sec.outputs.tur != 'hava' && (vars.VIDEO_SES || '1') != '0'
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          VIDEO_SES_QRUP: ${{ vars.VIDEO_SES_QRUP }}
+          VIDEO_SINAQ: ${{ vars.VIDEO_SINAQ }}
+          # Base əmin deyilsə ikinci rəy: geri dinləmənin modeli (large-v3-turbo, «Dinləmə modelinin keşi»; yoxdursa base ilə qərar).
+          VIDEO_DINLE_QOVLUQ: /home/runner/.cache/dil-asr
+        run: |
+          pip install -q faster-whisper
+          python3 .github/scripts/video_qrup.py video-out/xeber.json
       - name: Video hazırla
+        id: montaj
         if: steps.sec.outputs.hazir == '1'
         env:
+          # Mənbə sətri (sahib, 2026-11-29: «heç harda saxlama»): standartda kadrda və paylaşım mətnində yoxdur; VIDEO_MENBE=1 qaytarır.
+          VIDEO_MENBE: ${{ vars.VIDEO_MENBE }}
+          VIDEO_ZUM: ${{ vars.VIDEO_ZUM }}   # 0 — yad zolaq həmişə tünd panellə örtülür (böyüdüb kəsmə yox)
           VIDEO_SES: ${{ vars.VIDEO_SES }}
           VIDEO_SES_MOTOR: ${{ vars.VIDEO_SES_MOTOR }}   # boş — Babək (SARA ehtiyat); «sara» — həmişə SARA
           VIDEO_ASS: '1'
           EVENT: ${{ github.event_name }}
           TUR: ${{ steps.sec.outputs.tur }}
+          # Geri dinləmə (sahib, 2026-11-29; dil_oxu.py): səs yazılan kimi Whisper onu arxa planda dinləyir, montaj gözləmir.
+          # Söndürmək: VIDEO_DINLE=0. Hesabat video-out/dinleme.json-dadır (artefaktda qalır).
+          VIDEO_DINLE: ${{ vars.VIDEO_DINLE }}
+          VIDEO_DINLE_MODEL: ${{ vars.VIDEO_DINLE_MODEL }}
+          VIDEO_DINLE_FAYL: ${{ github.workspace }}/video-out/dinleme.json
+          VIDEO_DINLE_QOVLUQ: /home/runner/.cache/dil-asr
         run: |
           # PR: xəbər videosunun standart görüntüsü — xəbərin şəkilləri (video-sekil.cjs; bank klipləri 2026-11-29-dan söndürülüb) — süni
           # şəkillərlə yoxlanır: üfüqi (sürüşmə) və şaquli (yaxınlaşma). Açar və şəbəkə yoxdur.
@@ -322,10 +465,20 @@ jobs:
             node -e 'const fs=require("fs"),f="video-out/xeber.json",x=JSON.parse(fs.readFileSync(f,"utf8"));x.klipler=["klip-1.mp4","klip-2.mp4","klip-3.mp4"];x.goruntu=[{id:0,user:"sınaq"}];x.goruntuMenbe="Pixabay";fs.writeFileSync(f,JSON.stringify(x,null,1))'
           fi
           # Hava planı (tur: hava) — video-hava.cjs, xəbər — video-xeber.cjs. Çıxış müqaviləsi eynidir (video.mp4 + video.json).
-          if [ "$TUR" = hava ]; then
-            node .github/scripts/video-hava.cjs video-out/xeber.json video-out/video.mp4
-          else
-            node .github/scripts/video-xeber.cjs video-out/xeber.json video-out/video.mp4
+          montaj() {
+            if [ "$TUR" = hava ]; then
+              node .github/scripts/video-hava.cjs video-out/xeber.json video-out/video.mp4
+            else
+              node .github/scripts/video-xeber.cjs video-out/xeber.json video-out/video.mp4
+            fi
+          }
+          montaj
+          # Oxunuş qapısı (dil_oxu.py): dinləmə hesabatı gözlənilir (montajla eyni vaxtda işləyib). Səsdə söz itibsə (kod 4) səs başqa
+          # yazılışla bir dəfə də hazırlanır (VIDEO_SES_ALT=1: qısaltmanın hərfləri tire ilə) — kliplər hələ buradadır. Hökm «Videonu yoxla»dadır.
+          kod=0; python3 .github/scripts/dil_oxu.py yoxla video-out/video.json "$VIDEO_DINLE_FAYL" 240 || kod=$?
+          if [ "$kod" = 4 ]; then
+            echo "oxunuş qapısı: səs başqa yazılışla yenidən hazırlanır"
+            VIDEO_SES_ALT=1 montaj
           fi
           # Kliplər və şəkillər artefakta getmir (ölçü; TikTok/YouTube yalnız video.mp4 + video.json götürür).
           rm -f video-out/klip-*.mp4 video-out/sekil-*.jpg
@@ -336,7 +489,17 @@ jobs:
         env:
           TUR: ${{ steps.sec.outputs.tur }}
           EVENT: ${{ github.event_name }}
+          VIDEO_DIL_QAPI: ${{ vars.VIDEO_DIL_QAPI }}       # 0 — dil qapısı söndürülür (yalnız sahibin qərarı ilə)
+          VIDEO_DINLE: ${{ vars.VIDEO_DINLE }}             # 0 — geri dinləmə söndürülüb (oxunuşlu video hesabatsız keçir)
+          VIDEO_DINLE_SERT: ${{ vars.VIDEO_DINLE_SERT }}   # 0 — oxunuşlu videonun səsi dinlənə bilmədisə də video gedir (standart: getmir)
         run: |
+          # Dil qapısı (sahib, 2026-11-29: «Düzgün yazan və oxuyan birdəfəlik həll tap»; docs/sosial-video.md «Dil qapısı»). Bağlı qapıdır:
+          # keçməyən video paylaşılmır, TikTok və YouTube-a getmir (bu addımın nəticəsi — yoxlandi). Yoxlama alınmasa da getmir.
+          #   yazı   dil-yoxla.cjs: başlıq, mətn və oxunan hissələr — lüğət, türkcə söz, nöqtəsiz yazı, oxunuşu bilinməyən qısaltma;
+          #   oxunuş dil_oxu.py: səsə hazırlanmış mətndə oxunmayan işarə qalmayıb; Whisper səsdə hər sözü eşidib (dinləmə hesabatı).
+          #          Diktorsuz videoda (video.json «voice»: false — orijinal səs) tətbiq olunmur; oxunuşlu videoda hesabat yoxdursa video getmir.
+          node .github/scripts/dil-yoxla.cjs video video-out/video.json video-out/xeber.json
+          python3 .github/scripts/dil_oxu.py yoxla video-out/video.json video-out/dinleme.json 240 son
           node -e '
             const fs = require("fs"), m = JSON.parse(fs.readFileSync("video-out/video.json", "utf8"));
             const head = fs.readFileSync("video-out/video.mp4").subarray(0, 1 << 20).toString("latin1");
@@ -383,6 +546,69 @@ jobs:
       # PR: nümunə videonun səsi Whisper ilə «dinlənir» (sahib, 2026-11-25: «iyirmibeş sözünü dinlə. azərtacdan sonra nə deyir
       # dinlə … sən tapmadın?»): oxunmalı mətnlə eşidilən müqayisə olunur, səhv eşidilən və itən sözlər xülasədədir (dinleme.md
       # artefaktda). Whisper özü də səhv edir — iş dayanmır. Model (~3 GB) keşə yazılmır: keşdəki paylaşım siyahıları sıxışdırılmasın.
+      # PR: səs qrupunun ölçüsü öz videomuzda (Babəkin azərbaycanca oxunuşu) — Whisper dili və nitqi necə tanıyır (yanlış təyinatın ölçüsü).
+      # Yad örtük — bağlı qapı (sahib, 2026-11-29: «Su işarə və logoları altyazıları ya ört ya sil»; .github/scripts/video-ortuk.cjs):
+      # hazır videonun 4 kadrında Gemini bütün yazıları oxuyur (OCR), kod onları bizim ASS sətirləri (video.ass: mətn, vaxt, yer) ilə
+      # tutuşdurur — bizim olmayan üst yazı, yad nişan qalıbsa və ya yoxlama alınmasa video heç bir şəbəkəyə getmir. Mənbə videosu olmayan
+      # video (hava, kart) yoxlanmır. PR-da yalnız jurnal.
+      # Son bağlı qapı — real kadr (koordinator, 2026-11-30; iş 46302890178: kanal videosunun klipi montajda oxunmadı, video xəbər kartı
+      # ilə Instagram-a getdi). Hazır videonun video.json-u: hadisənin real klipi montaja girməyibsə (şəkil, kart) — xidmət videosu
+      # (hava, tıxac, valyuta), «Maraqlı» və PR nümunəsi deyilsə — video heç bir şəbəkəyə getmir. Bütün yollar (xəbər, kanal, X, dünya,
+      # hesab, qaynar, əl ilə) bu addımdan keçir. sosial-video.cjs realQapi. Köhnə pillələr: VIDEO_REAL=0.
+      - name: Real kadr (bağlı qapı)
+        id: real
+        if: steps.sec.outputs.hazir == '1' && steps.yoxla.outcome == 'success'
+        env:
+          VIDEO_REAL: ${{ vars.VIDEO_REAL }}
+        run: node .github/scripts/sosial-video.cjs real video-out
+      - name: Yad örtük (bağlı qapı)
+        id: ortuk
+        if: steps.sec.outputs.hazir == '1' && steps.yoxla.outcome == 'success' && steps.real.outcome == 'success'
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
+        env:
+          GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}   # PR canlı açarın kvotasından yemir
+        run: node .github/scripts/video-ortuk.cjs yoxla video-out/video.mp4 video-out/video.json
+      # Daimi nümunə (koordinator, 2026-11-29): aktyor klipi (iş 46280397051) — mənbənin çəhrayı fonlu altyazısı bizim blokun altında idi və
+      # paylaşıldı. Son qapı (OCR + bizim ASS sətirləri) onu buraxsa PR qırmızıdır; Gemini cavab verməsə yalnız xəbərdarlıq.
+      - name: Yad örtük nümunələri (aktyor saxlanmalı, proyektor keçməli; PR)
+        # Kvota (koordinator, 2026-11-29): PR-da açar verilmir — nümunələr qeydə alınmış real Gemini cavabı (tests/fixtures/ortuk-*/ocr-1.json)
+        # ilə qapının özündən keçir: aktyoru buraxsa və ya proyektoru saxlasa PR qırmızıdır. Real Gemini ilə yoxlama əl ilə: workflow_dispatch,
+        # «numune» işarəli (paylaşmadan) — NUMUNE_CANLI=1.
+        if: (github.event_name == 'pull_request' && matrix.tur == 'xeber') || (github.event_name == 'workflow_dispatch' && inputs.numune)
+        env:
+          GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}   # PR canlı açarın kvotasından yemir
+          NUMUNE_CANLI: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+        run: node .github/scripts/video-ortuk.cjs numune
+      # PR: oxunuş qapısının üç halı nümunə videonun öz faylları ilə (2026-11-29, koordinator: diktorsuz video keçməli, oxunuşlu + hesabatsız
+      # saxlanmalı, oxunuşlu + hesabatlı hesabata görə). Diktorsuz hal üçün video.json-un nüsxəsində «voice» söndürülür.
+      - name: Oxunuş qapısının halları (PR)
+        if: github.event_name == 'pull_request' && steps.yoxla.outcome == 'success'
+        run: |
+          mkdir -p qapi-sinaq
+          node -e 'const fs=require("fs"),m=JSON.parse(fs.readFileSync("video-out/video.json","utf8"));if(!m.voice)throw new Error("nümunə video oxunuşlu olmalıdır");fs.writeFileSync("qapi-sinaq/oxunuslu.json",JSON.stringify(m));fs.writeFileSync("qapi-sinaq/diktorsuz.json",JSON.stringify({...m,voice:false,ses:undefined,oxunan:undefined,orijinal_ses:true}));'
+          echo "1) diktorsuz video, hesabat yoxdur — keçməlidir"
+          python3 .github/scripts/dil_oxu.py yoxla qapi-sinaq/diktorsuz.json qapi-sinaq/yoxdur.json 0 son | tee qapi-sinaq/1.txt
+          grep -q "tətbiq olunmur — oxunuş yoxdur" qapi-sinaq/1.txt
+          echo "2) oxunuşlu video, hesabat yoxdur — saxlanmalıdır (kod 5)"
+          kod=0; python3 .github/scripts/dil_oxu.py yoxla qapi-sinaq/oxunuslu.json qapi-sinaq/yoxdur.json 0 son || kod=$?
+          [ "$kod" = 5 ] || { echo "::error::oxunuşlu + hesabatsız video saxlanmadı (kod $kod)"; exit 1; }
+          [ -f qapi-sinaq/dinleme-alet-xetasi ] || { echo "::error::alət nişanı yazılmadı"; exit 1; }
+          echo "3) oxunuşlu video, öz hesabatı ilə — hesabata görə"
+          python3 .github/scripts/dil_oxu.py yoxla qapi-sinaq/oxunuslu.json video-out/dinleme.json 0 son
+      - name: Səs qrupu sınağı (Whisper, PR)
+        if: github.event_name == 'pull_request' && matrix.tur == 'xeber' && steps.yoxla.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          pip install -q faster-whisper
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, sys
+          sys.path.insert(0, ".github/scripts")
+          import video_qrup as Q
+          o = Q.olc("video-out/video.mp4")
+          q = Q.qrup({"id": "pr", "tur": "xeber", "menbeVideo": {"file": "video.mp4"}}, o, env={})
+          print("Səs qrupu sınağı (öz videomuz, azərbaycanca oxunuş):", json.dumps(o, ensure_ascii=False), "→ qrup", q["grup"], q["qol"])
+          PY
       - name: Səsi dinlə (Whisper)
         if: github.event_name == 'pull_request' && steps.yoxla.outcome == 'success'
         continue-on-error: true
@@ -394,13 +620,27 @@ jobs:
       # Artefaktda veb.mp4 kimi qalır (cütü veb.json yoxdur: TikTok/YouTube yükləyicisi onu götürmür). «veb-video» işi onu YouTube
       # nömrəsi ilə R2-yə yazır. Alınmasa paylaşma dayanmır: zolaq bu videonu YouTube oynadıcısı ilə göstərir.
       - name: Veb nüsxə
-        if: steps.sec.outputs.hazir == '1' && steps.yoxla.outcome == 'success'
+        if: steps.sec.outputs.hazir == '1' && steps.yoxla.outcome == 'success' && steps.ortuk.outputs.ok == '1'
         continue-on-error: true
         run: node .github/scripts/veb-video.cjs hazirla video-out/video.mp4 video-out/veb.mp4
       - name: Paylaş
-        if: steps.sec.outputs.hazir == '1' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (steps.sec.outputs.tur != 'maraqli' || vars.MARAQLI_VIDEO == '1')
+        if: steps.sec.outputs.hazir == '1' && steps.ortuk.outputs.ok == '1' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (steps.sec.outputs.tur != 'maraqli' || vars.MARAQLI_VIDEO == '1')
         env:
           MARAQLI_VIDEO: ${{ vars.MARAQLI_VIDEO }}   # paylas maraqlı videonu yalnız 1 olanda göndərir (2026-11-26)
+          VIDEO_MENBE: ${{ vars.VIDEO_MENBE }}   # 1 — paylaşım mətnində «Görüntü: …» qayıdır
+          # Hesab videosu şəbəkə üzrə söndürülür: HESAB_FACEBOOK=0, HESAB_INSTAGRAM=0 (TikTok — tiktok.yml HESAB_TIKTOK, YouTube — YOUTUBE_ATLA).
+          HESAB_FACEBOOK: ${{ vars.HESAB_FACEBOOK }}
+          HESAB_INSTAGRAM: ${{ vars.HESAB_INSTAGRAM }}
+          # Tezlik (2026-11-29): Facebook 24 saatda FB_GUNDE (30), güclü video FB_ARA_MIN (25), zəif FB_ZEIF_ARA_MIN (40) dəqiqə sonra;
+          # Instagram kvotasının son IG_KVOTA_PAY (10) yeri şəkilli postlara; məhdudiyyət cavabında GERI_SAAT (24) saat köhnə tezlik.
+          VIDEO_TEZLIK: ${{ vars.VIDEO_TEZLIK }}
+          FB_GUNDE: ${{ vars.FB_GUNDE }}
+          FB_ARA_MIN: ${{ vars.FB_ARA_MIN }}
+          FB_ZEIF_ARA_MIN: ${{ vars.FB_ZEIF_ARA_MIN }}
+          # Düstur: hesab videosu Facebook-a yalnız 24 saatda (FB_GUNDE − FB_HESAB_EHTIYAT (6)) Reels-dən az olanda gedir.
+          FB_HESAB_EHTIYAT: ${{ vars.FB_HESAB_EHTIYAT }}
+          IG_KVOTA_PAY: ${{ vars.IG_KVOTA_PAY }}
+          GERI_SAAT: ${{ vars.GERI_SAAT }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
@@ -410,6 +650,12 @@ jobs:
           VIDEO_FB_SERH: ${{ vars.VIDEO_FB_SERH }}
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}   # seçimdəki kimi (yoxsa paylaşma v27.0-da qalır)
         run: node .github/scripts/sosial-video.cjs paylas video-out
+      # Son qapıda saxlanan video (dil və oxunuş qapısı, texniki yoxlama, yad örtük): namizəd ötürülənlərə yazılır — növbəti dövrədə yenidən
+      # seçilib növbəni tutmasın (2026-11-29: eyni dünya videosu üç iş dalbadal seçildi və hər dəfə saxlandı). Yalnız əsl paylaşım dövrəsində;
+      # «Paylaş» alınmayanda yazılmır (o, öz vəziyyətini özü saxlayır). Siyahı növbəti addımda keşə yazılır.
+      - name: Saxlanan namizəd (bir də seçilməsin)
+        if: failure() && steps.sec.outputs.hazir == '1' && (steps.montaj.outcome == 'failure' || steps.yoxla.outcome == 'failure' || steps.real.outcome == 'failure' || steps.ortuk.outcome == 'failure') && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas)
+        run: node .github/scripts/sosial-video.cjs saxla video-out
       - name: Siyahını saxla
         # Önizləmə siyahını dəyişmir: onun köhnə nüsxəsi paralel paylaşmanın yazdığını üstələməsin (eyni xəbər iki dəfə getməsin).
         if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas)

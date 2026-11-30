@@ -40,9 +40,10 @@ jobs:
         with:
           fetch-depth: 1
           sparse-checkout: |
-            .github/scripts/social.cjs
-            .github/scripts/topics.cjs
-            .github/scripts/indexnow.cjs
+            .github/scripts/
+            .github/video-dil/
+            .github/video-dunya.json
+            .github/video-kanal.json
             assets/app.js
             assets/content-policy.js
             data/news.json
@@ -60,8 +61,21 @@ jobs:
           path: .social
           key: social-state-${{ github.run_id }}
           restore-keys: social-state-
+      # Qaynar hadisə (sosial-video.cjs qaynarlar): Telegram onu fasiləsiz, gecə də (səssiz) göndərir, gündəlik 10-a saymır.
+      # Düşsə də paylaşma davam edir (siyahı boş qalır).
+      - name: Qaynar hadisə (siyahı)
+        continue-on-error: true
+        env:
+          QAYNAR: ${{ vars.QAYNAR }}
+          QAYNAR_N: ${{ vars.QAYNAR_N }}
+          QAYNAR_DEQ: ${{ vars.QAYNAR_DEQ }}
+        run: node .github/scripts/sosial-video.cjs qaynar-siyahi data/news.json qaynar-out/qaynar.json
       - name: Paylaş
         env:
+          SOCIAL_QAYNAR: qaynar-out/qaynar.json
+          # Telegram-da qaynar hadisə: söndürmək TELEGRAM_QAYNAR=0, gündəlik hədd TELEGRAM_QAYNAR_MAX (5).
+          TELEGRAM_QAYNAR: ${{ vars.TELEGRAM_QAYNAR }}
+          TELEGRAM_QAYNAR_MAX: ${{ vars.TELEGRAM_QAYNAR_MAX }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
@@ -136,3 +150,45 @@ jobs:
           git add ig.json
           git -c user.name=8ulduz-bot -c user.email=bot@8ulduz.az commit -q -m "Instagram siyahısı"
           git push -q --force "$URL" HEAD:refs/heads/ig
+
+  # Qaynar hadisə (sahib, 2026-11-29: «Ən son maraqlı hadisəni müəyyən edib ən tez həmin videonu yerləşdirmək lazımdır»): lentdə qısa
+  # müddətdə çox mənbənin yazdığı, videolu hadisə (sosial-video.cjs qaynarlar; 20 dəq-də 5 sayt) varsa video işini dərhal başladır —
+  # 15 dəqiqəlik növbəni (pipeline.sh video_loop) gözləmir. Bu iş ~11 dəqiqədə bir gəlir (publish_main), sürətli xəbər dövrəsinə heç nə
+  # əlavə etmir. Ayrıca iş: dispatch icazəsi (actions: write) yalnız buradadır, sosial şəbəkə açarları bu işə verilmir. Video siyahısı
+  # (sosial-video keşi) yalnız oxunur: video olmuş hadisə bir də başladılmır. Söndürmək: Variables QAYNAR=0. docs/sosial-video.md «Qaynar hadisə».
+  qaynar:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            .github/
+            assets/app.js
+            assets/content-policy.js
+            data/news.json
+          sparse-checkout-cone-mode: false
+      - name: Videoların siyahısı (yalnız oxu)
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .sosial-video
+          key: sosial-video-oxu-${{ github.run_id }}
+          restore-keys: sosial-video-
+      - name: Qaynar hadisə
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QAYNAR: ${{ vars.QAYNAR }}
+          QAYNAR_N: ${{ vars.QAYNAR_N }}
+          QAYNAR_DEQ: ${{ vars.QAYNAR_DEQ }}
+          QAYNAR_GECE: ${{ vars.QAYNAR_GECE }}
+          VIDEO_SAAT: ${{ vars.VIDEO_SAAT }}
+          VIDEO_GUNDE: ${{ vars.VIDEO_GUNDE }}
+        run: node .github/scripts/sosial-video.cjs qaynar data/news.json

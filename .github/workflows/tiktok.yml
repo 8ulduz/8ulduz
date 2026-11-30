@@ -126,6 +126,8 @@ jobs:
           TIKTOK: ${{ vars.TIKTOK }}
           TIKTOK_MODE: ${{ vars.TIKTOK_MODE }}
           TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY }}
+          HESAB_TIKTOK: ${{ vars.HESAB_TIKTOK }}   # hesab videosu (video-hesab.cjs) TikTok-da: 0 — getmir
+          TIKTOK_DUSTUR: ${{ vars.TIKTOK_DUSTUR }}   # düstur (2026-11-30): TikTok-a yalnız qaynar və Azərbaycan hadisəsi; 0 — hamısı
           TIKTOK_INTERACTIONS: ${{ vars.TIKTOK_INTERACTIONS }}
           TIKTOK_MAX_DAY: ${{ vars.TIKTOK_MAX_DAY }}
           TIKTOK_MIN_GAP_MIN: ${{ vars.TIKTOK_MIN_GAP_MIN }}

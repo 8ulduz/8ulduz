@@ -73,7 +73,7 @@ test("struktur 5: the site (GitHub Pages) only gets folders with a known bound �
 });
 
 test("struktur 6: every Node script that sends or publishes stories applies the site's source rule (red line 2)", () => {
-  const writers = ["topics.cjs", "izle.cjs", "arxiv.cjs", "social.cjs", "prerender.cjs", "sosial-video.cjs", "video-ssenari.cjs", "video-xeber.cjs", "video-hava.cjs", "video-maraqli.cjs", "video-dunya.cjs", "video-kanal.cjs", "tiktok.cjs", "youtube.cjs"];
+  const writers = ["topics.cjs", "izle.cjs", "arxiv.cjs", "social.cjs", "prerender.cjs", "sosial-video.cjs", "video-ssenari.cjs", "video-xeber.cjs", "video-hava.cjs", "video-maraqli.cjs", "video-dunya.cjs", "video-kanal.cjs", "video-hesab.cjs", "tiktok.cjs", "youtube.cjs"];
   for (const f of writers) assert.ok(/policyViolation|content-policy/.test(read(".github/scripts/" + f)), `${f} mənbə qaydasını (policyViolation) işlətmir`);
   // tixac.cjs: öz ölçüsü (Mapbox), başqa saytın xəbərini yazmır. meta-yoxla.cjs: Meta açarını və statistikanı yalnız oxuyur, heç nə paylaşmır.
   // tiktok-demo.cjs: saytın ekran yazısı (TikTok App review demo), xəbər yazmır və paylaşmır — göstərdiyi sayt və video artıq qaydadan keçib.
@@ -87,8 +87,24 @@ test("struktur 6: every Node script that sends or publishes stories applies the 
   // video-ssenari.cjs checkText çağırır (o, yuxarıdakı siyahıdadır və saytın qaydasını da işlədir).
   // video-sekil.cjs: xəbərin mənbə səhifəsindən şəkilləri yükləyir (görüntü), mətn yazmır; xəbərin özü və videonun mətni qaydadan
   // sosial-video.cjs və video-xeber.cjs-də keçir (video-menbe.cjs kimi).
+  // qaynar-hesabat.cjs: qaynar hadisə videomuzun vaxtını rəqiblərin Instagram Reels vaxtı ilə müqayisə edir — yalnız oxuyur (Business
+  // Discovery), işin xülasəsinə cədvəl yazır, heç nə paylaşmır və lentə yazmır.
+  // sinaq-hesabat.cjs: oxunuş sınağının hesabatı — öz videolarımızın Instagram/Facebook statistikasını yalnız oxuyur, işin xülasəsinə
+  // cədvəl yazır, heç nə paylaşmır və lentə yazmır.
+  // video-ortuk.cjs: mənbə klipinin kadrlarında yad loqo, su nişanı, altyazı qutularını tapır (ffmpeg, Gemini) və hazır videonu yoxlayır —
+  // xəbərin mətnini işlətmir və yazmır, heç nə paylaşmır; xəbərin özü və mətni qaydadan sosial-video.cjs və video-xeber.cjs-də keçir.
   // sekil-isit.cjs: img Worker-dən yalnız şəkil soruşur (R2-ni isidir), heç nə yazmır və paylaşmır; ünvanlar prerender.cjs-in homeView-undandır.
-  const known = new Set([...writers, "indexnow.cjs", "milli.cjs", "serve.cjs", "speed.cjs", "tixac.cjs", "meta-yoxla.cjs", "tiktok-demo.cjs", "video-arxiv.cjs", "ses-lugat.cjs", "veb-video.cjs", "video-dil.cjs", "video-menbe.cjs", "video-qayda.cjs", "video-sekil.cjs", "sekil-isit.cjs"]);
+  // dil-yoxla.cjs: dil qapısı (sahib, 2026-11-29) — yalnız mətnin sözlərini lüğətlə yoxlayır, şəbəkə işi yoxdur, heç nə yazmır və paylaşmır; onu
+  // video-ssenari.cjs checkText çağırır (o, yuxarıdakı siyahıdadır). dil-lugat.cjs: arxiv budağındakı (artıq qaydadan keçmiş) sətirlərdən
+  // söz siyahısı və həftəlik hesabat qurur — xəbər yazmır, paylaşmır.
+  // video-futbol.cjs: futbol nəticəsinin bütün qollarını hadisənin mənbə səhifələrindəki kliplərdən yığır (video-menbe.cjs kimi görüntü,
+  // Gemini yalnız kadrdakı qolları sayır) — mətn yazmır, paylaşmır; xəbər və mətn qaydadan sosial-video.cjs və video-xeber.cjs-də keçir.
+  // video-yazi.cjs: mənbə videosunun danışığını yazır (video_yazi.py, faster-whisper) — şəbəkə işi yoxdur, heç nə yazmır və paylaşmır; yazını
+  // işlədən video-hesab.cjs və video-dunya.cjs yuxarıdakı siyahıdadır: yazının özü və ondan qurulan mətn xarici mənbə qaydasından orada keçir.
+  // gemini-say.cjs: Gemini kvota dəftəri — yalnız sorğuları sayır (model, məqsəd), xəbər mətni görmür, heç nə yazmır və paylaşmır.
+  // tixac-paylas.cjs: öz tıxac ölçümüzü (tixac.json, Mapbox) paylaşır — mətn küçə adı və rəqəmlərdən qurulur, başqa saytın xəbəri yoxdur
+  // (tixac.cjs kimi); xəbər lentinə yazmır.
+  const known = new Set([...writers, "indexnow.cjs", "milli.cjs", "serve.cjs", "speed.cjs", "tixac.cjs", "meta-yoxla.cjs", "tiktok-demo.cjs", "video-arxiv.cjs", "ses-lugat.cjs", "veb-video.cjs", "video-dil.cjs", "video-menbe.cjs", "video-qayda.cjs", "video-sekil.cjs", "sekil-isit.cjs", "video-ortuk.cjs", "qaynar-hesabat.cjs", "sinaq-hesabat.cjs", "dil-yoxla.cjs", "dil-lugat.cjs", "video-futbol.cjs", "video-yazi.cjs", "gemini-say.cjs", "tixac-paylas.cjs"]);
   const all = fs.readdirSync(path.join(root, ".github/scripts")).filter(f => f.endsWith(".cjs"));
   assert.deepEqual(all.filter(f => !known.has(f)), [], "yeni Node skripti: xəbər yazırsa policyViolation işlətsin və bu siyahıya əlavə olunsun");
 });

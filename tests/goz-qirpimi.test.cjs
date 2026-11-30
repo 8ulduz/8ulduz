@@ -46,7 +46,7 @@ test('gözqırpımı: xəbər açılanda lent yenidən təhlil olunmur, məzənn
 test('gözqırpımı: tənbəl modul barmaq toxunan an soruşulur, ilk açılışa sorğu əlavə olunmur', () => {
   const app = read('assets/app.js');
   assert.ok(app.includes('document.addEventListener("pointerdown", intent, { capture: true, passive: true });'));
-  for (const m of ['import("./lent.js?v=1")', 'import("./follow.js?v=8")', 'dinle.js`)', 'tixLoad']) assert.ok(app.slice(app.indexOf('const INTENT = ['), app.indexOf('function intent(e)')).includes(m), m);
+  for (const m of ['import("./lent.js?v=1")', 'import("./follow.js?v=9")', 'dinle.js`)', 'tixLoad']) assert.ok(app.slice(app.indexOf('const INTENT = ['), app.indexOf('function intent(e)')).includes(m), m);
 });
 
 test('gözqırpımı: ölçü aləti giriş qapılarını və toxunuşları ölçür, büdcələr bir yerdə', () => {
@@ -76,4 +76,59 @@ test('gözqırpımı: oxucunun açdığı blok çəkilişi gözləmir (skelet v�
   const css = read('assets/app.css');
   assert.ok(!/class=["'][^"']*\bskel\b/.test(app.replace(/function skeleton\(kind\) \{[\s\S]*?\n\}/, '')), 'skel sinfi yalnız skeleton()-dadır');
   assert.ok(css.includes('.skel{'));
+});
+
+// Audit 2026-11-29: Tıxac səhifəsində avtomatik ölçü (tixac.json) yalnız səhifə çəkiləndə soruşulurdu; xəritə (iframe) açıq ikən çəkiliş
+// həmişə təxirə düşür (readerBusy), ona görə səhifə açıq qaldıqca «HH:MM ölçüsü» və hadisələr köhnəlirdi.
+test('audit 2026-11-29: the open Tıxac page refreshes its measurement by itself (every minute tick, loadTixac throttles to 5 minutes)', () => {
+  const app = read('assets/app.js');
+  const tick = app.slice(app.indexOf('let rushWas = bakuRush();'), app.indexOf("// Köməkçi və sürücü rejimi (config.js"));
+  assert.ok(/const rush = bakuRush\(\), n = route\(\)\.name;[\s\S]*?if \(n === "traffic"\) loadTixac\(\);\s*if \(rush === rushWas\) return;/.test(tick), 'dəqiqəlik sayğac pik saat dəyişməsə də ölçünü soruşur');
+  assert.ok(tick.includes('}, 60e3);'));
+  const load = app.slice(app.indexOf('function loadTixac() {'), app.indexOf('// Yalnız dəyişən blok yenilənir.'));
+  assert.ok(load.includes('if (S.tixLoading || Date.now() - (S.tixAt || 0) < 5 * 60e3) return;'), '5 dəqiqədən tez sorğu getmir');
+  assert.ok(load.includes('if (route().name === "traffic") { if (ok) renderView(); }'), 'gələn ölçü səhifəni özü çəkir (təxirə düşmür)');
+});
+
+// 2026-11-29: S.svcOpen istənilən «service-panel» açılanda qoyulurdu — «Yol və hava»nı açan oxucuda üstündəki «İdman nəticələri və
+// cədvəllər» paneli də açılır, futbol modulu yüklənirdi (əvvəl növbəti çəkilişdə, panel dərhal çəkiləndən bəri həmin an: tapılan panel
+// aşağı itələnirdi). Bayraq yalnız futbol panelinindir.
+test('gözqırpımı: opening «Yol və hava» does not open the football panel — S.svcOpen belongs to the football panel only', () => {
+  const app = read('assets/app.js');
+  assert.ok(app.includes('`<details class="service-panel" data-fb${S.svcOpen ? " open" : ""}><summary>İdman nəticələri və cədvəllər ▾</summary>'), 'futbol paneli nişanlıdır');
+  assert.ok(app.includes('`<details class="service-panel"><summary>Yol və hava ▾</summary>'), '«Yol və hava» nişansızdır');
+  assert.equal((app.match(/data-fb(?![a-z])/g) || []).length, 3, 'şablon + iki işləyici (data-fbtab ayrıdır)');
+  assert.ok(app.includes('if (d.matches?.("[data-fb]")) S.svcOpen = d.open;'), 'bayrağı yalnız futbol paneli dəyişir');
+  assert.ok(app.includes('if (e.target.matches?.("[data-fb]")) { wantSports(); if (e.target.open) renderView(); } }, true);'), 'idman faylı və çəkiliş yalnız futbol paneli üçün');
+  assert.ok(!/classList\?\.contains\("service-panel"\)|matches\?\.\("\.service-panel"\)/.test(app), 'köhnə ümumi yoxlama qalmayıb');
+});
+
+// Audit 2026-11-29: «Mənbə vəziyyəti» səhifəsində axtarış süzgəci yalnız sətirlərin hidden atributunda idi; dəqiqəlik yeniləmə siyahını
+// təzədən quranda xanadakı söz qalır, siyahı isə tam görünürdü.
+test('audit 2026-11-29: the source search filter survives a re-render — rows are drawn hidden by the word still in the box', async () => {
+  const { sourcesView } = await import(require('node:url').pathToFileURL(path.join(root, 'assets/sehife.js')).href);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const d = { S: { sources: { sources: [{ name: 'APA', url: 'https://apa.az/rss', count: 12, okAt: '2026-11-29T10:00:00Z' }, { name: 'Report', url: 'https://report.az/rss', count: 0, error: 'vaxt bitdi' }, { name: 'İdman.biz', url: 'https://idman.biz/rss', count: 5 }] } },
+    esc, sourceName: esc, shownSource: a => a.source, removedSource: () => false, sourceLevel: s => s.error ? 'bad' : 'ok', ago: () => '5 dəq əvvəl', trackedSources: () => [], sectionPref: () => ({}), CATS: [], ASSISTANT_ON: false, DRIVER_ON: false, config: {} };
+  const rows = html => [...html.matchAll(/<li class="src-row [a-z]+"( hidden)?>.*?<b>([^<]*)<\/b>/g)].map(m => m[2] + (m[1] ? ' (gizli)' : ''));
+  const was = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  const box = value => Object.defineProperty(globalThis, 'document', { configurable: true, writable: true, value: value == null ? { querySelector: () => null } : { querySelector: s => s === '[data-source-search]' ? { value } : null } });
+  try {
+    box(null);
+    assert.deepEqual(rows(sourcesView(d)), ['APA', 'Report', 'İdman.biz'], 'ilk çəkiliş: xana yoxdur, hamısı görünür');
+    box('report');
+    assert.deepEqual(rows(sourcesView(d)), ['APA (gizli)', 'Report', 'İdman.biz (gizli)'], 'yenidən çəkiliş: xanadakı söz tətbiq olunur');
+    box('İDMAN');
+    assert.deepEqual(rows(sourcesView(d)), ['APA (gizli)', 'Report (gizli)', 'İdman.biz'], 'böyük-kiçik hərf (az) fərq etmir');
+    box('vaxt bitdi');
+    assert.deepEqual(rows(sourcesView(d)), ['APA (gizli)', 'Report', 'İdman.biz (gizli)'], 'sətrin bütün görünən mətni: xəta yazısı da');
+    box('span');
+    assert.deepEqual(rows(sourcesView(d)), ['APA (gizli)', 'Report (gizli)', 'İdman.biz (gizli)'], 'etiket adları mətn sayılmır');
+    box('');
+    assert.deepEqual(rows(sourcesView(d)), ['APA', 'Report', 'İdman.biz'], 'boş xana: hamısı');
+    assert.ok(!sourcesView(d).includes('value='), 'xananın dəyəri HTML-ə yazılmır: yenidən çəkiliş xananı əvəz etmir (yazarkən fokus itmir)');
+  } finally { if (was) Object.defineProperty(globalThis, 'document', was); else delete globalThis.document; }
+  delete globalThis.document;
+  assert.deepEqual(rows(sourcesView(d)), ['APA', 'Report', 'İdman.biz'], 'sənədsiz mühitdə (test, prerender) sınmır');
+  if (was) Object.defineProperty(globalThis, 'document', was);
 });

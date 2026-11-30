@@ -118,7 +118,11 @@ test("youtube: an own vertical video goes up once as a public Short with the sit
   assert.equal(meta.snippet.defaultLanguage, "az");
   assert.match(meta.snippet.title, /^Bakıda yeni metro stansiyası açılır/);
   assert.ok(meta.snippet.description.includes(`Ətraflı: https://www.8ulduz.az/${NEWS}?h=26112211`), meta.snippet.description);
-  assert.match(meta.snippet.description, /Mənbə: APA/);
+  // Sahib, 2026-11-29 («heç harda saxlama»): təsvirdə «Mənbə: …» yoxdur; VIDEO_MENBE=1 olanda qayıdır. Mənbə qaydası süzgəci dəyişmir.
+  assert.doesNotMatch(meta.snippet.description, /Mənbə:|APA/);
+  process.env.VIDEO_MENBE = "1";
+  try { assert.match(Y.descriptionOf({ ...meta.snippet, source: "APA", kind: "xeber", text: "Mətn." }, "https://www.8ulduz.az/"), /Mənbə: APA/); }
+  finally { delete process.env.VIDEO_MENBE; }
   assert.match(meta.snippet.description, /#metro #Bakı #8ulduz #xəbərlər #Shorts$/);
   assert.ok(meta.snippet.tags.includes("8ulduz") && meta.snippet.tags.includes("gündəm") && meta.snippet.tags.includes("metro"));
   assert.match(logs.join("\n"), /yükləndi — https:\/\/www\.youtube\.com\/shorts\/vid123 \(public\)/);
@@ -370,7 +374,7 @@ test("youtube: title, description and tags always fit YouTube's limits and carry
     "«8 ulduz», «səkkiz ulduz», «səkkizulduz» axtarışı da tapsın");
   assert.ok(r.snippet.description.includes("8ulduz.az — 8 Ulduz (Səkkiz Ulduz) xəbər saytı: "), "təsvirdə bütün yazılışlar");
   // Abunə çağırışı (sahib, 2026-11-25): keçid sətrindən sonra, növün vədi ilə; kanal keçidi abunə pəncərəsi ilə açılır.
-  assert.ok(r.snippet.description.includes("\n\nƏn vacib xəbərlər hər gün — abunə olun: https://www.youtube.com/@8ULDUZ?sub_confirmation=1\n\n"), r.snippet.description);
+  assert.ok(r.snippet.description.includes("\n\nDünyanın 8 tərəfindən xəbərlər — abunə olun: https://www.youtube.com/@8ULDUZ?sub_confirmation=1\n\n"), r.snippet.description);
   assert.ok(Y.descriptionOf({ id: "hava-2026-11-25", kind: "hava", title: "Hava" }).includes("Hava proqnozu hər gün — abunə olun: "));
   assert.deepEqual(Y.VED, Object.fromEntries(Object.entries(require("../.github/scripts/video-xeber.cjs").ABUNE).map(([k, v]) => [k, v.ved])), "vəd videodakı ilə eynidir");
   // Keçid yalnız saytın özünə: video modulunun verdiyi başqa sayt ünvanı işlədilmir.
@@ -466,9 +470,14 @@ test("youtube: a real ffmpeg video passes the Shorts checks and is sent whole", 
 });
 
 // YouTube əsas video mühərriki (sahib, 2026-11-29): zəif ümumi fakt növləri YouTube-a getmir, yerli hadisə/hava/idman öndədir.
-test("youtube: weak kinds (maraqli, valyuta, bazar, icmal, dunya, x, world-section news) are skipped, YOUTUBE_ATLA reopens them", async () => {
-  const weak = [{ kind: "maraqli", id: "maraqli-a" }, { kind: "valyuta" }, { kind: "bazar" }, { kind: "icmal" }, { kind: "dunya", url: "https://8ulduz.az/bolme/dunya/" },
-    { kind: "x", url: "https://8ulduz.az/#/videolent", source: "X", sourceUrl: "https://x.com/a/status/1" }, { category: "dunya" }];
+// 2026-11-30 (sahib: «YouTube video getmir»; hesab qərarı bütün növlərə): dünya, X və dünya bölməsinin xəbəri gedir.
+test("youtube: weak kinds (maraqli, valyuta, bazar, icmal) are skipped, YOUTUBE_ATLA reopens them; world and X go since 2026-11-30", async () => {
+  const weak = [{ kind: "maraqli", id: "maraqli-a" }, { kind: "valyuta" }, { kind: "bazar" }, { kind: "icmal" }];
+  for (const [i, meta] of [{ kind: "dunya", url: "https://8ulduz.az/bolme/dunya/" }, { kind: "x", url: "https://8ulduz.az/#/videolent", source: "X", sourceUrl: "https://x.com/a/status/1" }, { category: "dunya" }].entries()) {
+    const dir = tmp(); video(dir, `o${i}`, { source: undefined, sourceUrl: undefined, ...meta });
+    const { res, logs } = await go(dir, youtube());
+    assert.equal(res.posted.length, 1, `o${i} (${meta.kind || meta.category}) gedir — ${logs.join(" | ")}`);
+  }
   for (const [i, meta] of weak.entries()) {
     const dir = tmp(); video(dir, `w${i}`, { source: undefined, sourceUrl: undefined, ...meta });
     const yt = youtube();
@@ -484,7 +493,7 @@ test("youtube: weak kinds (maraqli, valyuta, bazar, icmal, dunya, x, world-secti
   assert.equal((await go(dir, youtube(), { env: { YOUTUBE_ATLA: "hava" } })).res.posted.length, 0);
   assert.equal((await go(dir, youtube(), { env: { YOUTUBE_ATLA: "maraqli" } })).res.posted.length, 1);
   for (const [meta, ok] of [[{ kind: "hava" }, 1], [{ category: "idman" }, 1], [{ category: "bolgeler" }, 1], [{ category: "cemiyyet" }, 1], [{ category: "gundem" }, 1],
-    [{ kind: "sinaq", sinaq: true }, 1], [{ kind: "maraqli" }, 0], [{ category: "dunya" }, 0]])
+    [{ kind: "sinaq", sinaq: true }, 1], [{ kind: "maraqli" }, 0], [{ category: "dunya" }, 1], [{ kind: "x" }, 1], [{ kind: "icmal" }, 0]])
     assert.equal(Y.atlaReason(meta, Y.options({})) === "", ok === 1, JSON.stringify(meta));
 });
 
@@ -575,5 +584,91 @@ test("youtube: the real site policy (main's policyOf) lets world and X videos th
   assert.match(Y.policyReason({ ...d, title: "Azərbaycan prezidenti İlham Əliyev Ankarada" }, P), /mənbə qaydası/);
   assert.match(Y.policyReason({ ...d, kind: undefined }, P), /mənbə qaydası/, "növsüz xəbər lentin qaydası ilə");
   assert.match(Y.policyReason({ kind: "kanal", title: "Batumidə azarkeşlər", source: "Oxu.az (Telegram)", sourceUrl: "https://t.me/oxuaze/201981" }, P), /mənbə qaydası/);
+  // 2026-11-30: kanal videosu saytın öz ünvanı (sayt) ilə yoxlanır — seçimdəki (video-kanal.cjs) sətir. 30.11-də 7 video «mənbə qaydası
+  // (Qafqazinfo)» ilə düşmüşdü. Qayda yumşalmır: saytın adı ilə ünvanı uyğun gəlməsə, müxalifət saytıdırsa yenə düşür.
+  const kanal = { kind: "kanal", title: "Qaraheybət faciəsindən 5 il ötür", source: "Qafqazinfo", sourceUrl: "https://t.me/qafqazinfo/1", sayt: "https://qafqazinfo.az/" };
+  assert.equal(Y.policyReason(kanal, P), "");
+  assert.match(Y.policyReason({ ...kanal, sayt: "https://meydan.tv/" }, P), /mənbə qaydası/);
+  assert.match(Y.policyReason({ ...kanal, source: "Meydan TV", sayt: "https://www.meydan.tv/" }, P), /mənbə qaydası/);
+  assert.match(Y.policyReason({ ...kanal, sayt: "https://qafqazinfo.az/xeber/1" }, P), /mənbə qaydası/, "yalnız saytın kök ünvanı");
+  assert.equal(Y.foreignReason({ ...kanal, own: true, sourceUrl: "https://www.instagram.com/reel/abc/" }, Buffer.alloc(0)).includes("sosial şəbəkədəndir"), false);
   assert.match(fs.readFileSync(path.join(__dirname, "..", ".github/scripts/youtube.cjs"), "utf8"), /policy: policyOf\(app\)/);
+});
+
+// 2026-11-30 (sahib: «YouTube video getmir»; ölçü 04:00–14:40 UTC: 5 yükləmə, 30 ötürmə). Hesab qərarı («getsin xəbərdarlıq gəlsə
+// dayandırarıq») bütün növlərə: kanal videosu, köhnə paylaşımdan hazırlanan hesab videosu da gedir; kanalın öz həddi (~10/24 saat)
+// içində sıra qaynar → Azərbaycan → dünya/X/hesab.
+test("youtube: kanal and hesab videos go — the source post's own date is not the video's age", async () => {
+  const dir = tmp(); video(dir, "hs1", { kind: "hesab", source: "@baku.es", sourceUrl: "https://www.instagram.com/reel/abc/", createdAt: undefined,
+    publishedAt: new Date(NOW - 3 * 86400e3).toISOString(), category: "" });
+  const r = await go(dir, youtube());
+  assert.equal(r.res.posted.length, 1, r.logs.join("\n"));
+  const dir2 = tmp(); video(dir2, "kn1", { kind: "kanal", source: "Qafqazinfo", sourceUrl: "https://www.instagram.com/reel/xyz/", sayt: "https://qafqazinfo.az/", createdAt: undefined,
+    publishedAt: new Date(NOW - 20 * 3600e3).toISOString(), category: "" });
+  const app = loadApp(root);
+  const r2 = await go(dir2, youtube(), { policy: Y.policyOf(app) });
+  assert.equal(r2.res.posted.length, 1, r2.logs.join("\n"));
+  // Xəbərin öz vaxtı yenə sayılır: 13 saatlıq xəbər getmir.
+  const dir3 = tmp(); video(dir3, "old1", { createdAt: undefined, publishedAt: new Date(NOW - 13 * 3600e3).toISOString() });
+  assert.match((await go(dir3, youtube())).logs.join("\n"), /12 saatdan köhnədir/);
+});
+
+test("youtube: inside the channel's own 24 h limit — hot first, then Azerbaijan at a steady rhythm, then world/X/hesab", () => {
+  const sec = NOW / 1000;
+  const st = (n, lastMin = 200) => ({ last: sec - lastMin * 60, posted: Object.fromEntries(Array.from({ length: n }, (_, i) => [`p${i}`, { t: sec - 3600 * (i + 1), v: `v${i}`, k: "xeber" }])) });
+  const V = m => ({ m, prio: 0, pille: Y.pilleOf(m) });
+  assert.equal(Y.pilleOf({ qaynar: 1, category: "dunya" }), 0);
+  assert.equal(Y.pilleOf({ category: "gundem" }), 1);
+  assert.equal(Y.pilleOf({ kind: "kanal" }), 1);
+  assert.equal(Y.pilleOf({ kind: "hava" }), 1);
+  for (const m of [{ kind: "x" }, { kind: "dunya" }, { kind: "hesab" }, { category: "dunya" }]) assert.equal(Y.pilleOf(m), 2, JSON.stringify(m));
+  // Hədd 10: Azərbaycan 9-a qədər, dünya/X/hesab 7-yə qədər, qaynar 10-a qədər.
+  assert.equal(Y.novbeReason(V({ category: "gundem" }), st(8), sec), "");
+  assert.match(Y.novbeReason(V({ category: "gundem" }), st(9), sec), /qalan yer qaynar hadisəyə/);
+  assert.equal(Y.novbeReason(V({ qaynar: 1 }), st(9, 1), sec), "", "qaynar ara gözləmir");
+  assert.match(Y.novbeReason(V({ qaynar: 1 }), st(10), sec), /həddi \(10\/10\)/);
+  assert.equal(Y.novbeReason(V({ kind: "x" }), st(6), sec), "");
+  assert.match(Y.novbeReason(V({ kind: "x" }), st(7), sec), /qaynar və Azərbaycan/);
+  // Ritm: 16 saat / 10 = 96 dəq (Azərbaycan), 144 dəq (dünya/X/hesab).
+  assert.match(Y.novbeReason(V({ category: "gundem" }), st(2, 60), sec), /son video 60 dəq əvvəl, ritm 96 dəq/);
+  assert.equal(Y.novbeReason(V({ category: "gundem" }), st(2, 100), sec), "");
+  assert.match(Y.novbeReason(V({ kind: "hesab" }), st(2, 100), sec), /ritm 144 dəq/);
+  // Hədd öyrənilir; 3 gün dəyməsə bir artır; Variables əl ilə.
+  assert.equal(Y.kanalHeddi({ hedd: 11, heddT: sec - 86400 }, sec), 11);
+  assert.equal(Y.kanalHeddi({ hedd: 11, heddT: sec - 4 * 86400 }, sec), 12);
+  assert.equal(Y.kanalHeddi({}, sec, { YOUTUBE_KANAL_HEDD: "15" }), 15);
+  // Hava videosu da sayılır (YouTube hər yükləməni sayır), kanalda tapılan təkrar (d: 1) sayılmır.
+  assert.equal(Y.kanalYuklemeleri({ posted: { a: { t: sec - 60, v: "x", k: "hava" }, b: { t: sec - 60, v: "y", d: 1 }, "h:1": { t: sec - 60 } } }, sec).length, 1);
+});
+
+test("youtube: uploadLimitExceeded learns the channel limit and pauses only until the oldest upload leaves the 24 h window", async () => {
+  const sec = NOW / 1000, dir = tmp(); video(dir, "lim1");
+  const state = { posted: Object.fromEntries(Array.from({ length: 11 }, (_, i) => [`p${i}`, { t: sec - 3600 * (22 - 2 * i), v: `v${i}` }])) };
+  const lim = { error: { code: 400, errors: [{ reason: "uploadLimitExceeded" }] } };
+  const r = await go(dir, youtube({ init: () => new Response(JSON.stringify(lim), { status: 400 }) }), { state, env: { YOUTUBE_KANAL_HEDD: "20" } });
+  assert.equal(state.hedd, 11);
+  assert.equal(state.pause, sec - 22 * 3600 + 24 * 3600 + 5 * 60, "ən köhnə yükləmə 22 saat əvvəl idi — 2 saat 5 dəq fasilə");
+  assert.match(r.logs.join("\n"), /24 saatda 11 yükləmə — hədd 11 sayılır\) — 125 dəq fasilə/);
+});
+
+test("youtube: a platform signal stops only that kind or source; our own news without source footage keeps going", async () => {
+  const sec = NOW / 1000;
+  assert.equal(Y.durKey("x", "Massimo (X)"), "x");
+  assert.equal(Y.durKey("kanal", "Qafqazinfo"), "kanal:Qafqazinfo");
+  assert.equal(Y.durKey("xeber", "APA"), "menbe:APA");
+  assert.equal(Y.durKey("hava", ""), "");
+  assert.equal(Y.durKeyOf({ category: "dunya", source: "BBC" }), "dunya");
+  const state = { posted: { a: { t: sec - 3600, v: "KaNaLvIdEo1", k: "kanal", s: "Qafqazinfo" }, b: { t: sec - 3600, v: "XvIdEoXvIdE", k: "x", s: "Massimo (X)" } } };
+  const f = async () => ({ status: 200, json: async () => ({ items: [{ id: "XvIdEoXvIdE", status: { uploadStatus: "processed" } }] }) });   // kanal videosu yoxdur — silinib
+  const dur = await Y.hesabDurum({ state, access: "t", f, now: NOW, env: {} });
+  assert.deepEqual(Object.keys(dur), ["kanal:Qafqazinfo"]);
+  assert.match(Y.hesabReason({ kind: "kanal", source: "Qafqazinfo" }, {}, dur), /«kanal:Qafqazinfo» YouTube-da dayandırılıb/);
+  assert.equal(Y.hesabReason({ kind: "kanal", source: "APA" }, {}, dur), "", "başqa saytın kanal videosu gedir");
+  assert.equal(Y.hesabReason({ kind: "x" }, {}, dur), "");
+  // Dayanmış mənbənin videosu növbəyə düşmür, sorğu getmir.
+  const dir = tmp(); video(dir, "kn2", { kind: "kanal", source: "Qafqazinfo", sourceUrl: "https://t.me/qafqazinfo/2", sayt: "https://qafqazinfo.az/" });
+  const yt = youtube();
+  const r = await go(dir, yt, { state: { dur } });
+  assert.equal(yt.calls.length, 0);
+  assert.match(r.logs.join("\n"), /dayandırılıb.*YOUTUBE_ACIQ=/);
 });

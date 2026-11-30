@@ -109,6 +109,19 @@ class MeasureStepTest(unittest.TestCase):
 
 
 class SecretScopeTest(unittest.TestCase):
+    def test_the_trial_branch_job_cannot_write_to_the_repository(self):
+        """Kod auditi 2026-11-29: feat/tixac-** budağının push-u da «contents: write» açarı ilə işləyirdi. Sınaq ayrı işdir:
+        iş axınının ümumi icazəsi (oxu) ilə, açar git ayarında saxlanmadan; yazı icazəsi yalnız main-də ölçən işdədir."""
+        self.assertRegex(WF, r"(?m)^permissions:\n  contents: read\n")
+        trial, measure = WF[WF.index("\n  yoxla:\n"):WF.index("\n  olc:\n")], WF[WF.index("\n  olc:\n"):]
+        self.assertIn("if: github.event_name == 'push'\n", trial)
+        self.assertNotIn("contents: write", trial)
+        self.assertIn("persist-credentials: false", trial)
+        self.assertNotIn("git push", trial)
+        self.assertIn("if: github.event_name != 'push' && github.ref == 'refs/heads/main'\n    runs-on", measure, "ölçən iş yalnız main-də")
+        self.assertIn("permissions:\n      contents: write", measure)
+        self.assertNotIn("--yoxla", measure)
+
     def test_the_install_step_never_sees_the_api_key(self):
         wf = (ROOT / ".github" / "workflows" / "oz-xeber.yml").read_text(encoding="utf-8")
         install = wf[wf.index("- name: Claude SDK"):wf.index("- name: Nümunələr")]

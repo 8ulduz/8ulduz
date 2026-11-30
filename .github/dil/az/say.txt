@@ -1,0 +1,34 @@
+# Say qapısının sözləri (dil-say.cjs; sahib, 2026-11-30: «"il ötür" yazılır. Neçə il ötür???? Belə səhv olmasın bir daha.»).
+# Sətir «açar: söz söz …». Yeni söz = sətrə bir söz. Əl ilə dəyişilir; siyahılar xəbər arxivində ölçülüb (docs/sosial-video.md «Say qapısı»).
+#
+# vahid — müddət vahidi (tək = cəm). Tək formadan sonra «ardınca» sözlərindən biri gəlirsə önündə say olmalıdır: «5 il ötür», «iki gün
+# sonra». Sayı olmayan «il ötür», «gün sonra» keçmir. Cəm forma («illər ötür») qeyri-müəyyəndir: say mətndən bilinəndə keçmir.
+vahid: il=illər ay=aylar gün=günlər həftə=həftələr saat=saatlar dəqiqə=dəqiqələr saniyə=saniyələr
+# ardınca — vahiddən sonra gələn söz, ailəsi ilə (kecid: hadisədən bəri keçən müddət; sonra; evvel).
+kecid: ötür ötüb ötdü ötsə keçir keçib keçdi keçsə keçməsinə ötməsinə keçəndən ötəndən
+sonra: sonra
+evvel: əvvəl öncə qabaq
+# qeti — qeyri-müəyyən cəm («illər ötür») yalnız bu sözlərlə yoxlanır: «illər keçsə də» ümumi sözdür, say tələb etmir.
+qeti: ötür ötüb ötdü keçir keçib keçdi sonra əvvəl öncə
+# saygac — yalnız sayla işlənən söz, bütün formaları ilə: «3 nəfər», «bir neçə nəfərə», «iki dəfə». Arxivdə saysız işlənməyənlər seçilib
+# («kilometr», «dərəcə», «yaşında», «faiz», «manat» saysız da olur: «kvadrat kilometr», «elmi dərəcə» — siyahıda yoxdur).
+saygac: nəfər nəfəri nəfərin nəfərə nəfərdən nəfərlə nəfərdir nəfərlik nəfərədək dəfə ton kiloqram hektar litr santimetr
+# say — say sözləri (rəqəm özü həmişə saydır).
+say: bir iki üç dörd beş altı yeddi səkkiz doqquz on iyirmi otuz qırx əlli altmış yetmiş səksən doxsan yüz min milyon milyard trilyon yarım
+# tek, onluq — say sözlərinin dəyəri, sıra ilə (1–9 və 10–90): sözlə yazılan gün üçün («noyabrın otuzu» = 30).
+tek: bir iki üç dörd beş altı yeddi səkkiz doqquz
+onluq: on iyirmi otuz qırx əlli altmış yetmiş səksən doxsan
+boyuk: yüz=100 min=1000 milyon=1000000 milyard=1000000000
+# kemiyyet — qeyri-müəyyən kəmiyyət: sayın yerini tutur («bir neçə il sonra», «20-dən çox nəfər», «minlərlə nəfər»).
+kemiyyet: neçə çox çoxlu az xeyli yaxın qədər artıq onlarla yüzlərlə minlərlə milyonlarla uzun qısa bəzi hansı
+# teyin — önündə bunlardan biri olan vahid müddət deyil, vaxtın adıdır («bu il», «həmin gün sonra», «ötən ay»): say tələb olunmur.
+teyin: bu o həmin hər ötən keçən gələn növbəti sonrakı əvvəlki ertəsi son ilk cari yeni eyni bütün başqa builki bugünkü dünənki
+# ay — ayların adı, sıra ilə (tarixin oxunması: «2021-ci il noyabrın 30-u»). Mənbədə ili olan tarix mətndə ilsiz qala bilməz (sinif «il»).
+# İl mənbədən yerinə yazılır: «noyabrın otuzu» → «2021-ci il noyabrın otuzu».
+ay: yanvar fevral mart aprel may iyun iyul avqust sentyabr oktyabr noyabr dekabr
+# ildonumu — önündə sıra sayı ola bilən söz («5-ci ildönümü»): say mətndən bilinəndə sayı olmayan forma keçmir.
+ildonumu: ildönüm
+# illik — yalnız sayla işlənir («100 illiyi»): sayı olmayan forma keçmir.
+illik: illiyi illiyinə illiyini illiyində illiyinin illiyindən
+# son — başlıq və qısa başlıq bu sözlə bitə bilməz (cümlə yarımçıq kəsilib).
+son: və ki amma lakin ancaq yaxud həm ən daha hər isə

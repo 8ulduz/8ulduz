@@ -35,7 +35,7 @@ Cavabda `Cache-Control: public, max-age=31536000, immutable` var (şəkli ünvan
 
 ## İsitmə (IMG_HOST)
 
-Yavaş dövrə (`pipeline.sh` → `sekil_isit`, hər ~5 dəqiqə) ilk ekranın təzə şəkillərini (slayd 640 və 480, «Son xəbərlər» 360, Zuğulba 168) Worker-dən bir dəfə soruşur: R2 dolur, Bakıdakı ilk oxucu şəkli wsrv.nl-dən yox, R2-dən alır. Skript: [`.github/scripts/sekil-isit.cjs`](../.github/scripts/sekil-isit.cjs). Ünvanlar app.js-in öz kodundan çıxır (saytın istədiyinin eynisi), 3 paralel sorğu, hər sorğuya 10 s, bütün işə 35 s; xəbər dövrəsi onu gözləmir (qırmızı xətt 1).
+Öz döngüsü (`pipeline.sh` → `isit_loop` → `sekil_isit`; 2026-11-29-dək yavaş dövrədə idi, hər 4–8 dəqiqə) `first.json` dəyişəndən ən geci 20 saniyə sonra (dəyişməsə 4 dəqiqədən bir) ilk ekranın təzə şəkillərini (slayd 640 və 480, «Son xəbərlər» 360, Zuğulba 168) və «Video xəbərlər» zolağının ilk 12 posterini (360; vlent.js pick/poster, data/video.json və reels.json; 2026-11-29) Worker-dən bir dəfə soruşur: R2 dolur, Bakıdakı ilk oxucu şəkli wsrv.nl-dən yox, R2-dən alır. Skript: [`.github/scripts/sekil-isit.cjs`](../.github/scripts/sekil-isit.cjs). Ünvanlar app.js-in öz kodundan çıxır (saytın istədiyinin eynisi), 3 paralel sorğu, hər sorğuya 10 s, bütün işə 35 s; xəbər dövrəsi onu gözləmir (qırmızı xətt 1).
 
 Repo dəyişəni `IMG_HOST` boşdursa isitmə heç nə etmir. Worker yoxlanandan sonra qoyulur: GitHub → repo **Settings** → **Secrets and variables** → **Actions** → **Variables** tabı → **New repository variable** → Name `IMG_HOST`, Value `img.8ulduz.az` → **Add variable**. Növbəti iş (≤ 1 saat) onu götürür. Söndürmək üçün dəyişən silinir.
 
@@ -117,6 +117,10 @@ R2-də obyektlər: **R2 object storage** → `8ulduz-sekil` → **Objects** (`v1
 - Workers pulsuz planı: gündə 100 000 sorğu (hər şəkil bir sorğudur), sorğuya 10 ms prosessor — Worker 1 ms-dən az işlədir. Limit dolanda Cloudflare həmin gün Worker əvəzinə **1027** xətası verir (UTC gecə yarısı sıfırlanır); sayt bunu görüb şəkilləri birbaşa wsrv.nl-dən götürür, oxucu yenə şəkil görür (yalnız keşsiz, əvvəlki kimi).
 - Limit tez-tez dolursa **Workers & Pages** → **Plans** → **Workers Paid** (ayda 5 $, ayda 10 milyon sorğu daxildir). Sahib bunu 2026-11-27-də qəbul edib.
 - R2: yuxarıdakı pulsuz hədd daxilində. 30 günlük qayda anbarı ~0,4 GB-da saxlayır.
+- Hədd hesab üzrə ortaqdır (img + x Worker) və Worker keşdən verdiyi şəkil üçün də işləyir: hər `img.8ulduz.az` sorğusu bir Worker sorğusudur. 2026-11-29 yoxlaması: öz işlərimizdən gələn sorğular azaldıldı:
+  - **CI sürət ölçüsü** (`speed.cjs`). Hər soyuq açılış brauzer keşini silirdi, ölçü ~15 şəkli hər açılışda Worker-dən yenidən istəyirdi. İndi hər ünvan bir ölçüdə Worker-dən bir dəfə alınır, qalanı yaddaşdan verilir (`SPEED_IMG_LIVE=1` ilə əvvəlki kimi). Şəkillər ölçülər arasında da saxlanır (`speed.yml`: `SPEED_IMG_DIR` + `actions/cache`; yaddaşı main və gecə ölçüləri yazır, PR oxuyur), yəni Worker-ə yalnız yeni şəkil gedir.
+  - **İsitmə** (`sekil-isit.cjs`). Daimi 4xx cavabı alan şəkil hər dəqiqə yox, saatda bir dəfə soruşulur (`MISS_H`).
+- 1027-də saytın davranışı 2026-11-29-da canlı səhifədə yoxlandı: `img.8ulduz.az`-ın hər cavabı 429/503 + 1027 səhifəsi ilə əvəz edildi. Görünən 10 şəklin 10-u wsrv.nl-dən yükləndi, sınıq şəkil olmadı.
 
 ## Problem olsa
 

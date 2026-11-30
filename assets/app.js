@@ -916,7 +916,7 @@ async function loadNews(force = false) {
     // yeni 8 kartın şəkli yalnız kartlar çəkiləndə yüklənməyə başlayırdı (canlı sayt, telefon: kartlar 5,3 s-də dəyişir, şəkillər boş). 2026-11-26.
     // Gələn kimi tətbiq olunur (loadLatest, şəkillər gələndən sonra çəkir), tam lenti (~250 KB) gözləmir: telefonda «Son xəbərlər» tam lent
     // gələnə qədər (7–8 s) köhnə siyahıda qalırdı, sonra 8 kartın hamısı birdən dəyişirdi (2026-11-26 ölçüsü). Sorğu yenə birdir.
-    if (!force && (!S.data || S.partial)) S.latestPre = latestJSON().then(got => (loadLatest(), got)).catch(() => null);
+    if (!force && (!S.data || S.partial)) S.latestPre = latestJSON().then(got => (loadLatest(), sharedFrom(got), got)).catch(() => null);
     const {r, d, tag} = await newsJSON(force, controller.signal);
     if(token !== S.newsToken)return;
     if (!Array.isArray(d.articles)) throw new Error("Xəbər məlumatının quruluşu yanlışdır");
@@ -1924,7 +1924,10 @@ function topicRx(t) {
   if (t.stems?.length) parts.push(`(?:${t.stems.map(topicKey).join("|")})`);
   return t.rx = new RegExp(` (?:${parts.join("|")})`, "u");
 }
-const TOPIC_TEXT = new WeakMap(), CLUB_HIT = {}; // CLUB_HIT: sectionView-in idman süzgəci
+const TOPIC_TEXT = new WeakMap(), CLUB_HIT = {}; // CLUB_HIT: alt bölmə süzgəcinin yaddaşı (sectionView, preClub)
+const hit = (a, c) => CLUB_HIT[a.id + a.title + c] ??= clubMatches(a, c);
+// Alt bölmənin siyahısı: Bölgələrdə yer bütün lent və arxivlərdə axtarılır («Qəbələ», «Sabah» həm də klubdur — idman çıxılır), idmanda bölmənin öz siyahısında.
+const clubList = (slug, c, list) => slug === "bolgeler" ? byDate(allNews().filter(a => a.category !== "idman" && hit(a, c))) : list.filter(a => hit(a, c));
 function clubMatches(a, club) {
   const topic = sportTopic(club);
   if (!topic || topic.skip?.includes(a.source)) return false;
@@ -2005,7 +2008,9 @@ function socialBlock(side = false, sel = "") {
 }
 // DOM 1600 → 800), boş vaxtda açılır (lateFill). Kartların HTML-i yaddaşdadır (LATE_HTML, açar keyOf: eyni məzmun eyni açar), səhifə sətrində yalnız
 // açarlı boş şablon: patchView 42 kartı təhlil etmir, rememberSrc onları seriallaşdırmır (2026-11-09).
-const LATE_HERO = 3, LATE_LIST = 6, lateKey = () => here() + "|" + (S.club || ""), LATE_HTML = new Map();
+// FIRST_PICS: bölmə səhifəsində şəkli tənbəl olmayan və toxunuşda isidilən ilk kartlar. Telefonda və planşetdə ilk ekrana 6 kart sığır;
+// kompüterdə ilk iki cərgə 8 kartdır (4 sütun) — 7-ci və 8-ci kartın şəkli tənbəl qalır və ~40 ms gec gəlirdi (canlı ölçü, 2026-11-29).
+const LATE_HERO = 3, LATE_LIST = 6, FIRST_PICS = TOUCH_UI ? LATE_LIST : 8, lateKey = () => here() + "|" + (S.club || ""), LATE_HTML = new Map();
 const recent = (m, k, v, max) => { m.delete(k); m.set(k, v); while (m.size > max) m.delete(m.keys().next().value); }; // son N giriş qalır
 // px: şaquli siyahıda (bölmə səhifəsi) sonraya saxlanan kartların yeri boş saxlanır — kart başına telefonun yığcam kartı (206 px). Əvvəl
 // yer yox idi: tez sürüşdürəndə 6 kartdan sonra altbilgi görünür, 42 kart gələndə onu ekrandan itələyirdi (CLS 1,0, idman, 2026-11-26).
@@ -2240,11 +2245,12 @@ function homeView() {
     const all = (c.slug === "idman" ? S.data.articles : remaining).filter(a => a.category === c.slug), own = all.filter(fresh);
     return lazySection(catSection(c, byDate(own.length >= 4 ? own : all.length ? all : homeArchive(c.slug))));
   }).join("");
-  return top + secs + optional(() => unifiedVideo(byDate(m.filter(a => a.video)))) + optional(() => photoStrip(m.filter(fresh))) + `<details class="service-panel"${S.svcOpen ? " open" : ""}><summary>İdman nəticələri və cədvəllər ▾</summary>${S.svcOpen || S.fbView ? optional(() => footballBlock(S.data.articles)) : ""}</details>` + `<details class="service-panel"><summary>Yol və hava ▾</summary>${optional(alertStrip)}</details>`;
+  return top + secs + optional(() => unifiedVideo(byDate(m.filter(a => a.video)))) + optional(() => photoStrip(m.filter(fresh))) + `<details class="service-panel" data-fb${S.svcOpen ? " open" : ""}><summary>İdman nəticələri və cədvəllər ▾</summary>${S.svcOpen || S.fbView ? optional(() => footballBlock(S.data.articles)) : ""}</details>` + `<details class="service-panel"><summary>Yol və hava ▾</summary>${optional(alertStrip)}</details>`;
 }
 // Paylaşma siyahısı (updater.update_share_index): hissə = id-nin ilk iki hex rəqəmi, 256 fayl, biri ~8 KB gzip (2026-11-09-a qədər 32 fayl,
 // `>> 3`, biri ~54 KB gzip — bir sətir üçün). Keçid dövrü: fayl yoxdursa və ya "parts" 256 deyilsə (updater hələ köhnə bölgü ilə yazır)
 // sətir köhnə hissədə axtarılır; yeni bölgülü fayl sətri tapmayanda ikinci sorğu yoxdur (arxiv budağına keçir).
+const rowOk = r => r && !removedSource(r) && !policyViolation(r) ? r : null; // paylaşılan sətir də mənbə qaydasından keçir (qırmızı xətt 2)
 async function shareRow(id) {
   const part = n => requestJSON(freshUrl(`data/paylas/${n}.json`), {}, 8000).then(x => x.d);
   for (let k = id, hop = 0; hop < 3 && /^[0-9a-f]{16}$/.test(k); hop++) {
@@ -2253,7 +2259,7 @@ async function shareRow(id) {
     if (d?.parts !== 256 && n >> 3 !== n) d = await part(n >> 3);
     const row = d?.articles?.find(a => a.id === k);
     if (row?.of) { k = row.of; continue; }
-    return row && !removedSource(row) && !policyViolation(row) ? row : null;
+    return rowOk(row);
   }
   return null;
 }
@@ -2265,8 +2271,7 @@ async function arxRow(id) {
   if (!h) { const { d } = await requestJSON(`${R}idx/${id.slice(0, 2)}.json`, {}, 8000), v = String(d?.[id] || ""); h = v.slice(0, 8); k = v.slice(8) || id; }
   if (!/^\d{8}$/.test(h)) return null;
   const { d } = await requestJSON(`${R}saat/${h}.json`, {}, 8000);
-  const r = d?.articles?.find(a => a.id === k);
-  return r && !removedSource(r) && !policyViolation(r) ? r : null;
+  return rowOk(d?.articles?.find(a => a.id === k));
 }
 // Paylaşılan keçid.
 function backHome() { try { if (history.length <= 1 && route().name === "article") { const h = location.href; history.replaceState(null, "", "#/"); history.pushState(null, "", h); } } catch {} }
@@ -2275,11 +2280,16 @@ function backY() {
   if (S.backY) return; S.backY = 1;
   try { const y = +sessionStorage.getItem("8y:" + here()); if (y > 0 && performance.getEntriesByType("navigation")[0]?.type === "back_forward" && scrollY < 50) requestAnimationFrame(() => scrollTo(0, y)); } catch {}
 }
+const setShared = (id, row) => { if (row) { S.sharedStory = { id, row }; if (route().name === "article") renderView(); } };
+// Təzə paylaşılan xəbər (2026-11-29): paylaşma siyahısı (data/paylas, Pages — 10 dəqiqəlik yazılış + yayım) və saat arxivi son dəqiqələrin
+// xəbərini hələ daşımır; belə keçid tam lentin (~240 KB) gəlib emal olunmasını gözləyirdi (canlı ölçü, telefon 4×, 4G: başlıq 2,3–2,9 s).
+// Açılışın dəqiqəlik lenti (latest, ~1 s-də gəlir) həmin xəbəri daşıyır: sətir ondan götürülür.
+// Xəbər səhifəsi deyilsə ünvanda nömrə yoxdur — heç bir sətir uyğun gəlmir.
+const sharedFrom = (got, id = route().id) => S.data || S.sharedStory || setShared(id, rowOk(got.d?.articles?.find(a => a.id === id)));
 async function loadShared(id) {
   if (S.data || S.sharedStory?.id === id || !/^[0-9a-f]{16}$/.test(id)) return;
   try {
-    const row = await shareRow(id) || await arxRow(id);
-    if (row) { S.sharedStory = { id, row }; if (route().name === "article") renderView(); } // lent arada gəlsə də
+    setShared(id, await shareRow(id) || await arxRow(id)); // lent arada gəlsə də
   } catch {}
 }
 async function scanArchives(id) {
@@ -2368,7 +2378,7 @@ const lost = (what, why) => `<div class="empty"><h1 style="color:var(--fg)">${wh
 function listPage(title, desc, list, extra = "") {
   const shown = list.slice(0, S.shown);
   return `<div class="page-h"><div><h1>${esc(title)}</h1><p class="sec-desc">${esc(desc)}</p></div><span class="cnt">${list.length} xəbər</span></div>${extra}` +
-    (list.length ? `<div class="grid">${late(shown.map((a, i) => cardAt(a, "h2", "", i < LATE_LIST)), LATE_LIST, 206)}</div>${list.length > shown.length ? `<button class="loadmore" data-act="more">Daha çox (${list.length - shown.length})</button>` : ""}`
+    (list.length ? `<div class="grid">${late(shown.map((a, i) => cardAt(a, "h2", "", i < FIRST_PICS)), LATE_LIST, 206)}</div>${list.length > shown.length ? `<button class="loadmore" data-act="more">Daha çox (${list.length - shown.length})</button>` : ""}`
       : `<p class="empty">${S.q ? "Axtarışınıza uyğun xəbər tapılmadı. Başqa sözlərlə yoxlayın və ya dil süzgəcini dəyişin." : S.club ? "Bu mövzuda son 5 gündə xəbər tapılmadı." : "Bu bölmədə hələ xəbər yoxdur — növbəti yenilənmədə əlavə olunacaq."}</p>`);
 }
 
@@ -2446,14 +2456,13 @@ function sectionView(slug) {
     // Nəticə xəbər (nömrə + başlıq) və düymə üzrə yadda qalır (sahib 2026-11-27: «yenə pis işləyir-tutula-tutula»): «Futbol»da dəqiqəlik
     // hər yeniləmə ~900 sətir üçün 14 000 clubMatches çağırırdı (klub qrupları), telefonda (4×) 256–500 ms; hovuz təzələnəndə sətirlər
     // yeni nüsxədir (collapseExact), ona görə obyekt üzrə yaddaş (TOPIC_TEXT) kömək etmirdi — çəkiliş 430–820 ms uzun iş idi.
-    if (S.club) list = list.filter(a => CLUB_HIT[a.id + a.title + S.club] ??= clubMatches(a, S.club));
+    if (S.club) list = clubList(slug, S.club, list);
   }
   if (slug === "bolgeler") {
     if (S.club) {
       // Yer seçiləndə bütün lent və arxivlər axtarılır.
       CATS.forEach(x => loadArchive(x.slug));
-      // «Qəbələ», «Sabah» həm də klubdur.
-      list = byDate(allNews().filter(a => a.category !== "idman" && clubMatches(a, S.club)));
+      list = clubList(slug, S.club);
     }
   }
   if (slug === "prezident") {
@@ -2581,7 +2590,7 @@ function trafficView() {
 // modulun şəbəkədən gəlişi gözlənmir (sahib 2026-11-24: «gözqırpımı … ən peşəkar və innovativ üsullarla»). Yalnız basılan düymənin
 // modulu: ilk açılışa sorğu əlavə olunmur. import() eyni modulu ikinci dəfə soruşmur. Videolent: modulla birgə videoların siyahısı da
 // (lent.js load — yaddaşda qalır): lent açılanda siyahı artıq yoldadır (sahib 2026-11-25: «videolent bir neçə saniyəyə açılır»).
-const INTENT = [['[data-act="reels"]', () => import("./lent.js?v=1").then(m => m.load()).catch(() => {})], ['[data-act="follow"]', () => import("./follow.js?v=8").catch(() => {})],
+const INTENT = [['[data-act="reels"]', () => import("./lent.js?v=1").then(m => m.load()).catch(() => {})], ['[data-act="follow"]', () => import("./follow.js?v=9").catch(() => {})],
   ['[data-act="dinle"]', () => import(`${ASSET}dinle.js`).catch(() => {})], ['a[href="#/tixac"]', tixLoad]];
 const INTENT_DONE = new Set();
 function intent(e) {
@@ -2798,11 +2807,25 @@ function pageView(name) {
 function preload(h) {
   let [, p, s] =(h || "").match(/^#\/(bolmeler|bolme|komanda|haqqinda|menbeler)(?:\/([^/?#]+))?/) || [];
   if (p === "komanda") preTeam();
-  else if (p === "bolme") { if (s === "cedvel") wantSports(); else if (s && !SERVICE_ROUTES[s] && S.data && !S.partial) { loadArchive(s = SECTION_ALIAS[s] || s); S.warm = (s === "idman" ? x => x : filtered)(catPool(s, S.data.articles.filter(a => a.category === s))).slice(0, LATE_LIST).map(warmPic); } }
+  else if (p === "bolme") { if (s === "cedvel") wantSports(); else if (s && !SERVICE_ROUTES[s] && S.data && !S.partial) { loadArchive(s = SECTION_ALIAS[s] || s); warmList(s); } }
   else if (p) loadPages();
 }
+// Alt bölmə düyməsinə toxunan an (İdman → klub və ya idman növü, Bölgələr → region və rayon; 2026-11-29, sahib: «altbölmələrin ani açılması,
+// oradakı şəkillərin ani yüklənməsi»): siyahısı sectionView-dakı kimi qurulur (süzgəcin nəticəsi CLUB_HIT-də qalır — klikdəki çəkiliş onu
+// hazır tapır) və ilk kartların şəkilləri istənir. Düymə keçid deyil, ona görə preload onu görmürdü.
+// Bölmənin (c varsa alt bölmənin) ilk kartlarının şəkilləri: siyahı sectionView-dakı kimidir, hovuz və süzgəc yaddaşda qalır.
+function warmList(slug, c) {
+  let l = catPool(slug, S.data.articles.filter(a => a.category === slug));
+  if (c) l = clubList(slug, c, l);
+  S.warm = (slug === "idman" ? l : filtered(l)).slice(0, FIRST_PICS).map(warmPic);
+}
+function preClub(t) {
+  const c = t?.dataset.club, slug = t && (t.closest(".nav-pop")?.dataset.slug || route().slug);
+  if (!c || !S.data || S.partial || !SUB_TABS[slug]) return;
+  warmList(slug, c);
+}
 const hashOf = a => a?.getAttribute("href")?.replace(/^\/(bolme\/(?!(?:namaz|hava|mezenne)\/)[^/?#]+).*/, "#/$1"); // namaz, hava, mezenne ayrıca səhifədir, bölmə deyil: arxivi əvvəlcədən istənmir
-document.addEventListener("pointerdown", e => { const h = hashOf(e.target.closest?.("a[href]")); if (h?.[0] == "#") preload(h); }, { passive: true, capture: true });
+document.addEventListener("pointerdown", e => { const h = hashOf(e.target.closest?.("a[href]")); if (h?.[0] == "#") preload(h); else preClub(e.target.closest?.("[data-club]")); }, { passive: true, capture: true });
 // Sahib 2026-11-14: «namazı açandan sonra bir də üstünə basmayınca bağlanmır». Kənara «click» telefonda çox vaxt gəlmir (iPhone adi mətnə
 // və boş yerə toxunuşda click göndərmir; karta və ya düyməyə basanda isə click o düymənin işidir). İndi pəncərədən kənara istənilən
 // toxunuş (sürüşdürmə də) Namaz və hava pəncərəsini bağlayır.
@@ -3030,7 +3053,7 @@ function onClick(e) {
   else if (act === "clear-saved") { if (confirm("Bütün seçilmişlər silinsin?")) { storage.removeItem(SAVE_KEY); renderView(); } }
   else if (act === "find") { $("#sitehead")?.classList.add("q-open"); const q = $("#q"); q?.focus(); q?.scrollIntoView({ block: "center" }); }
   else if (act === "reels") { e.preventDefault(); import("./lent.js?v=1").then(m => m.open(S)).catch(() => {}); }
-  else if (act === "follow") import("./follow.js?v=8").then(m => m.openFollow(t, trackEvent, chromeLink)).catch(() => alert("İzləmə paneli açılmadı. Yenidən cəhd edin."));
+  else if (act === "follow") import("./follow.js?v=9").then(m => m.openFollow(t, trackEvent, chromeLink)).catch(() => alert("İzləmə paneli açılmadı. Yenidən cəhd edin."));
   else if (act === "lang") { S.langOpen = !S.langOpen; renderTopbar(); }
   else if (act === "motion") toggleMotion();
   else if (act === "tix-ani-off") { storage.setItem(ANI_KEY, JSON.stringify([...aniOff(), t.dataset.ani].slice(-10))); renderTixAlert(null); }
@@ -3770,7 +3793,7 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("toggle", (e) => {
   const d = e.target;
-  if (d.classList?.contains("service-panel")) S.svcOpen = d.open; // nəticə/cədvəl düyməsi paneli bağlamasın
+  if (d.matches?.("[data-fb]")) S.svcOpen = d.open; // nəticə/cədvəl düyməsi paneli bağlamasın; yalnız futbol paneli («Yol və hava» onu açmasın)
   if (!d.classList?.contains("altpop") || !d.open) return;
   const t = d.querySelector("template"); if (t) t.replaceWith(t.content);
   document.querySelectorAll("details.altpop[open]").forEach(x => { if (x !== d) x.open = false; });
@@ -3829,7 +3852,7 @@ const socNow = /[?&]s=[0-9a-f]{16}/.test(location.hash) && loadSocial();
 afterNews(() => { socNow || loadSocial(); loadSources(); loadVideo(); loadFootball(); loadAds(); loadLocal(); });
 afterNews(() => setTimeout(wantSports, SPORTS_DELAY_MS));
 afterNews(() => idle(() => loadOg(), 1500, 8000)); // og xəritəsi lentdən sonra, boş anda (H1, 2026-11-09)
-document.addEventListener("toggle", e => { if (e.target.matches?.(".service-panel")) { wantSports(); if (e.target.open) renderView(); } }, true); // oxucu özü açıb: məzmun dərhal
+document.addEventListener("toggle", e => { if (e.target.matches?.("[data-fb]")) { wantSports(); if (e.target.open) renderView(); } }, true); // oxucu özü açıb: məzmun dərhal
 loadMarkets(); loadStatus();
 setInterval(() => pollNews(), POLL_MS);
 addEventListener("scroll", () => {
@@ -3871,20 +3894,15 @@ setInterval(() => { if (S.data) renderTopbar(); }, 30e3);
 let rushWas = bakuRush();
 setInterval(() => {
   syncTixDot();
-  const rush = bakuRush();
+  const rush = bakuRush(), n = route().name;
+  // Tıxac səhifəsi açıq ikən ölçü özü təzələnir (loadTixac 5 dəqiqədən bir soruşur, gələndə səhifəni çəkir). Əvvəl yalnız çəkilişdə
+  // soruşulurdu, xəritə açıq ikən isə çəkiliş həmişə təxirə düşür (readerBusy: #view iframe) — «HH:MM ölçüsü» köhnə qalırdı (audit 2026-11-29).
+  if (n === "traffic") loadTixac();
   if (rush === rushWas) return;
   rushWas = rush;
-  const n = route().name;
   if ((n === "home" || n === "traffic") && S.data) renderView();
 }, 60e3);
 
-if (ASSISTANT_ON) afterNews(() => import("./assistant.js").then(({ mountAssistant }) => mountAssistant({
-  getSnapshot: () => ({ articles: S.data?.articles || [], newsAt: S.data?.updatedAt, categories: CATS, cities: CITIES, road: localRoadItems(S.data?.articles || []), sportsAt: S.sports?.updatedAt, leagues: fbLeagues().map(l => ({...l, updatedAt: l.world ? S.sports?.updatedAt : S.football?.updatedAt})) }),
-  wxCode,
-})).catch(() => {}));
+// Köməkçi və sürücü rejimi (config.js: assistant, driver — hələlik false): qoşulması tənbəl moduldadır (rejim.js), yalnız açıq olanda yüklənir.
+if (ASSISTANT_ON || DRIVER_ON) afterNews(() => import("./rejim.js").then(m => m.start({ S, CATS, CITIES, localRoadItems, fbLeagues, wxCode, savedList, storage, renderLangs, assistant: ASSISTANT_ON, driver: DRIVER_ON })).catch(() => {}));
 afterNews(() => import('./source-stats.js').then(({mountSourceStats}) => mountSourceStats({code:window.SITE_CONFIG?.goatcounter, getArticles:()=>[...(S.data?.articles || []),...savedList()]})).catch(()=>{}));
-if (DRIVER_ON) afterNews(() => import('./reader.js').then(({mountReader}) => mountReader({
-  getArticles:()=>[...(S.data?.articles || []),...savedList()],
-  driverEnabled:()=>storage.getItem('8ulduz-driver')==='on',
-  setDriver:on=>{storage.setItem('8ulduz-driver',on?'on':'off');renderLangs();},
-})).catch(()=>{}));

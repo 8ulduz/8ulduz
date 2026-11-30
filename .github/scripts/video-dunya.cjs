@@ -21,6 +21,7 @@ const S = require("./social.cjs");
 const VS = require("./video-ssenari.cjs");
 const M = require("./video-menbe.cjs");
 const VQ = require("./video-qayda.cjs");
+const VY = require("./video-yazi.cjs");
 const { dil, istiqamet, cixarilir } = require("./video-dil.cjs");
 
 const FAYL = path.join(__dirname, "..", "video-dunya.json");
@@ -41,6 +42,7 @@ const NOVLER = ["rss", "mrss", "atom", "sitemap", "html", "json"];
 const MENBE_SAY = 6, MENBE_NAMIZED = 4, NAMIZED_MAX = 10, SEHIFE_SAY = 12, MAX_AGE_H = 96, SOURCE_MAX = 3500;
 const clean = S.clean;
 const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== "" ? Number(v) : d);
+const kohne = env => env.VIDEO_TEZLIK === "kohne";   // tezlik: sosial-video.cjs options (2026-11-29: saatda 3–4; köhnə — bir dəyişənlə)
 
 // --- Mənbə siyahısı --------------------------------------------------------------------------------------------------------------
 // { ad, dil, lent, nov, sec? (HTML siyahıda və sayt xəritəsində video səhifəsinin ünvan nümunəsi), json? (JSON-un sahələri),
@@ -210,6 +212,7 @@ Mətn qaydaları:
 - Rəqəmi mənbədəki kimi yaz: mənbədə rəqəmlə yazılıbsa rəqəmlə, sözlə yazılıbsa sözlə. Mənbədə olmayan rəqəm yazma.
 - Xarici adları Azərbaycan dilində oxunduğu kimi yaz, inisial yazma.
 ${VQ.GOSTERIS}
+{dilqayda}
 - basliq: 40–90 simvol, hadisəni deyən sadə cümlə; sonda nöqtə olmasın, «video» sözü olmasın.
 - etiket: 3 mövzu etiketi ({etiket_dili}, «#»-siz, boşluqsuz).
 
@@ -221,7 +224,7 @@ function promptOf(list, D = dil()) {
   const s = D.ssenari;
   const yad = s.yad_herf_adi ? `${s.yad_herf_adi[0].toLocaleUpperCase(D.locale)}${s.yad_herf_adi.slice(1)}, ` : "";
   const ist = DUNYA_ISTIQAMET.map(n => `${n}) ${ISTIQAMET[n]};`).join("\n");
-  return PROMPT.replace("{istiqametler}", () => ist).replace("{n}", String(list.length)).replace(/\{dil\}/g, s.dil).replace("{yad}", yad)
+  return PROMPT.replace("{dilqayda}", () => VS.dilGosteris(D)).replace("{istiqametler}", () => ist).replace("{n}", String(list.length)).replace(/\{dil\}/g, s.dil).replace("{yad}", yad)
     .replace("{nisbi}", s.nisbi_gun_misal).replace("{etiket_dili}", s.etiket_dili)
     .replace("{videolar}", list.map((c, i) => `[${i + 1}] Mənbə: ${c.a.source} (${c.m.dil})\n${c.source}`).join("\n\n"));
 }
@@ -236,13 +239,15 @@ async function sec(list, { env = process.env, fetch: f = globalThis.fetch, polic
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
   const i = Number(j?.sec), c = Number.isInteger(i) && i >= 1 ? list[i - 1] : null;
   if (!c) return { yox: i === 0 ? "istiqamətə uyğun video yoxdur" : "cavab JSON deyil" };
-  const title = VS.dilLatin(clean(j.basliq)).replace(/[.!?…]+$/, ""), text = VS.dilLatin(clean(j.text));
-  const az = { ...c.a, title, summary: text, lang: dil().lent.dil };
+  const azOf = (title, text) => ({ ...c.a, title, summary: text, lang: dil().lent.dil });
   // Heyvan, təbiət, kosmos (sahib, 2026-11-26): Gemini seçsə də kodla yoxlanır — tərcümədə heyvan və ya kosmos sözü var, insan hadisəsi
   // (güclü istiqamət, x.cixar) yoxdursa video götürülmür.
-  const why = title.length < BASLIQ_MIN || title.length > BASLIQ_MAX ? `başlıq ${title.length} simvol` : dil().re.yadHerf?.test(title) ? "başlıqda yad hərf"
-    : policy(az) ? "tərcümə saytın qaydasından keçmir" : cixarilir(`${title}. ${text}`) ? "heyvan, təbiət və ya kosmos mövzusu (insan hadisəsi yoxdur)"
-    : VS.checkText(text, c.source, az, policy);
+  const yoxla = (title, text) => (title.length < BASLIQ_MIN || title.length > BASLIQ_MAX ? `başlıq ${title.length} simvol` : dil().re.yadHerf?.test(title) ? "başlıqda yad hərf"
+    : policy(azOf(title, text)) ? "tərcümə saytın qaydasından keçmir" : cixarilir(`${title}. ${text}`) ? "heyvan, təbiət və ya kosmos mövzusu (insan hadisəsi yoxdur)"
+    : VS.checkText(text, c.source, azOf(title, text), policy));
+  // Dil qapısı (sahib, 2026-11-29): tərcümədə türk sözü, nöqtəsiz yazı qalırsa mətn Gemini-yə həmin sözlərlə qayıdır (VS.dilDovresi).
+  const d = await VS.dilDovresi(VS.dilLatin(clean(j.basliq)).replace(/[.!?…]+$/, ""), VS.dilLatin(clean(j.text)), c.source, yoxla, { env, fetch: f, log });
+  const { title, text, why } = d, az = azOf(title, text);
   if (why) return { yox: why, c };
   const etiket = VS.hashtags(j.etiket), ist = Number(j.istiqamet);
   return { c, title, text, istiqamet: DUNYA_ISTIQAMET.includes(ist) ? ist : 0, ...(etiket.length && !policy({ ...az, summary: etiket.join(" ") }) ? { etiket } : {}) };
@@ -251,7 +256,7 @@ async function sec(list, { env = process.env, fetch: f = globalThis.fetch, polic
 // --- Tezlik ---------------------------------------------------------------------------------------------------------------------
 // DUNYA_VIDEO=0 — söndürülüb; gündə ən çox DUNYA_GUNDE (8), arası DUNYA_ARA_MIN (90 dəq). state.dv: video → vaxt (state.dm: mənbə → son oxunma).
 function options(env = process.env) {
-  return { on: env.DUNYA_VIDEO !== "0", perDay: num(env.DUNYA_GUNDE, 8), gapMin: num(env.DUNYA_ARA_MIN, 90) };
+  return { on: env.DUNYA_VIDEO !== "0", perDay: num(env.DUNYA_GUNDE, kohne(env) ? 8 : 16), gapMin: num(env.DUNYA_ARA_MIN, kohne(env) ? 90 : 45) };
 }
 function due(state, now, o) {
   if (!o.on) return "dünya videosu söndürülüb (DUNYA_VIDEO=0)";
@@ -308,9 +313,13 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
 // idman olsa da hər ikinci video başqa mövzudandır. Götürülmür: oyun qrupu (oyun treylerləri), böyük yayımçıların hesabları
 // (x.qadagan), film və klip kadrı (lent.yayim), qan, meyit, ölüm anı (x.kenar; 2026-11-27-dək müharibənin özü də — sahib: «müharibə videolarını tamamən qadağan etmək olmaz», «şiddət … ümumi sözdür. onu dəyiş qan qalsın»), saytın qaydasından keçməyən izah.
 const REELS = path.join(__dirname, "..", "..", "data", "reels.json");
-const X_KLIP_BOYU = 30, X_CEHD = 5, X_IZAH_MIN = 40, X_IZAH_MAX = 420, X_BASLIQ_MAX = 100;
+// X_CEHD: 2026-11-29 ölçüsündə boş X yoxlamalarının 18/18-i 5-ci rəddə dayanmışdı (namizəd qalırdı) — 8.
+// X_ESLI_DOLU: bundan qısa paylaşım mətni (təmizlənmiş) danışıqsız videoda Gemini-yə getmir. X_GEMINI_CEHD: dövrədə Gemini-yə gedən namizəd.
+const X_ESLI_DOLU = 100, X_GEMINI_CEHD = 3;
+const X_YAZI_CEHD = 3;   // bir dövrədə danışığı yazılan namizəd (fayl + Whisper ~1 dəq): iş 25 dəqiqə ilə məhduddur
+const X_KLIP_BOYU = 30, X_CEHD = 8, X_IZAH_MIN = 40, X_IZAH_MAX = 420, X_BASLIQ_MAX = 100;
 function xOptions(env = process.env, D = dil()) {
-  return { on: env.X_VIDEO !== "0", perDay: num(env.X_GUNDE, 6), gapMin: num(env.X_ARA_MIN, 120), minV: num(env.X_MIN_BAXIS, Number(D.x?.min_baxis) || 0), maxAgeH: num(env.X_MAX_SAAT, 36) };
+  return { on: env.X_VIDEO !== "0", perDay: num(env.X_GUNDE, kohne(env) ? 6 : 12), gapMin: num(env.X_ARA_MIN, kohne(env) ? 120 : 60), minV: num(env.X_MIN_BAXIS, Number(D.x?.min_baxis) || 0), maxAgeH: num(env.X_MAX_SAAT, 12), sira: env.X_SIRA === "baxis" ? "baxis" : "suret" };
 }
 function xDue(state, now, o) {
   if (!o.on) return "X videosu söndürülüb (X_VIDEO=0)";
@@ -322,7 +331,9 @@ function xDue(state, now, o) {
   return "";
 }
 const xId = id => idOf(`x:${id}`);
-// Namizədlər, ən çox baxılan (əmsalla) əvvəl. policy məcburidir (izah saytın qaydasından keçməlidir).
+// Namizədlər: baxış sürəti (baxış/saat, əmsalla) əvvəl — təzə post üstündür (koordinator, 2026-11-29: «hadisə videosu üçün təzə post üstün
+// olsun»; ölçü: 16 X videomuzun heç biri 6 saatdan təzə deyildi, median 25 saat). Əvvəlki sıra (ən çox baxılan): X_SIRA=baxis.
+// policy məcburidir (izah saytın qaydasından keçməlidir).
 function xNamizedler(items, { state = {}, now = Date.now(), policy, o = xOptions(), D = dil() } = {}) {
   const cfg = D.x || {}, w = cfg.movzular || {}, deny = cfg.qadagan ? new RegExp(cfg.qadagan, "i") : null, kenar = cfg.kenar ? new RegExp(cfg.kenar, "iu") : null;
   const out = [];
@@ -335,7 +346,8 @@ function xNamizedler(items, { state = {}, now = Date.now(), policy, o = xOptions
     const ist = istiqamet(c, D, { x: true });
     if (!ist && D.re.cixar?.test(c)) continue;   // heyvan, təbiət, kosmos — insan hadisəsi olmadan yox
     if (policy({ id, kind: "x", title: c, summary: c, category: "dunya", lang: D.lent.dil, source: clean(x.n) || x.a, sourceUrl: `https://x.com/${x.a}/status/${x.id}` })) continue;
-    out.push({ x, id, c, at, ist: ist?.ad || "", bal: Number(x.v) * k * (ist?.emsal || 1) });
+    const bal = Number(x.v) * k * (ist?.emsal || 1);
+    out.push({ x, id, c, at, ist: ist?.ad || "", bal: o.sira === "baxis" ? bal : bal / Math.max(1, (now - at) / 3600e3) });
   }
   out.sort((a, b) => b.bal - a.bal || b.at - a.at);
   // Ən son X videosunun mövzusu (state.xm) başqa mövzu olduqca sona keçir: eyni mövzu dalbadal getmir.
@@ -353,6 +365,10 @@ const xBasliq = c => S.cut((c.split(/(?<=[.!?…])\s+(?=[\p{Lu}\d«"“])/u)[0] 
 //      faktlar, rəqəm mənbədə olmalıdır, saytın qaydası və x.kenar tətbiq olunur (xMetn, seçimdə). Cəmi ən az VS.SERH_MIN (3 cümlə,
 //      180 simvol). Paylaşımda buna yetən aydın fakt yoxdursa video götürülmür (növbəti namizəd): kadr təsviri şərh sayılmır.
 //   Baxış sayı səsdə və altyazıda deyilmir (2026-11-26-dək sonuncu cümlə idi). Səsdə «X» deyilmir (hərf kimi oxunur).
+//   3) Danışığın yazısı (koordinator, 2026-11-29; ölçü: rədlərin 101/111-i «şərhə yetən fakt yoxdur / mətn qısadır», 30 namizədin 11-ində
+//      danışıq var): paylaşımın mətni yetməyəndə fayl endirilir, video-yazi.cjs (faster-whisper) danışığı yazır və Gemini əlavə cümlələri
+//      paylaşımın mətni + danışığın yazısından qurur. Hədlər eynidir (3 cümlə, rəqəm mənbədə, saytın qaydası, dil qapısı, kadr
+//      yoxlaması); danışıq da yoxdursa video əvvəlki kimi götürülmür. Söndürmək: VIDEO_YAZI=0.
 const FX_STATUS = (a, id) => `https://api.fxtwitter.com/${a}/status/${id}`;
 const X_ESLI_MIN = 25, X_ESLI_MAX = 1500, X_HED = { min: VS.SERH_MIN.simvol, max: 750, sentMin: VS.SERH_MIN.cumle, sentMax: 5 };
 const xIzah = c => (/[.!?…]$/.test(c) ? c : `${c}.`);
@@ -366,6 +382,7 @@ Qaydalar:
 - Rəqəmi mənbədəki kimi yaz; mənbədə olmayan rəqəm yazma. Xarici adları Azərbaycan dilində oxunduğu kimi yaz, inisial yazma.
 - Hər cümlə 40–140 simvol.
 ${VQ.GOSTERIS}
+{dilqayda}
 - Tamaşaçı Azərbaycandadır və mövzunu bilmir: izah və sənin cümlələrin birlikdə nə baş verdiyini, harada və niyə xəbər olduğunu aydın
   deməlidir.
 - Paylaşımda izahdan artıq ən az iki cümləyə yetən fakt yoxdursa, mətn reklam, çağırış, sual və ya mənası bilinməyən sözlərdirsə, hadisə
@@ -375,37 +392,61 @@ ${VQ.GOSTERIS}
 Yalnız JSON qaytar: {"elave": "..."}
 
 İzah: {izah}
-Paylaşım (@{hesab}): {esli}`;
-function xPromptOf(izah, esli, hesab, D = dil()) {
+Paylaşım (@{hesab}): {esli}{yazi}`;
+// Danışığın yazısı varsa tapşırığa əlavə olunur: yazı avtomatikdir, yalnız aydın anlaşılan fikir götürülür.
+const X_YAZI = `
+
+Videodakı danışığın yazısı{dil} (avtomatik yazıdır: səhv eşidilmiş, qırıq söz ola bilər — yalnız aydın anlaşılan fikri götür, mənası
+bilinməyən sözü gətirmə; burada deyilən fakt da paylaşımın faktı sayılır; rəqəmi yalnız yazıda rəqəmlə yazılıbsa rəqəmlə yaz): `;
+function xPromptOf(izah, esli, hesab, D = dil(), yazi = "", yaziDil = "") {
   const s = D.ssenari;
   const yad = s.yad_herf_adi ? `${s.yad_herf_adi[0].toLocaleUpperCase(D.locale)}${s.yad_herf_adi.slice(1)}, ` : "";
-  return X_PROMPT.replace(/\{dil\}/g, s.dil).replace("{yad}", yad).replace("{nisbi}", s.nisbi_gun_misal)
-    .replace("{izah}", () => izah).replace("{hesab}", () => hesab).replace("{esli}", () => esli);
+  return X_PROMPT.replace("{dilqayda}", () => VS.dilGosteris(D)).replace(/\{dil\}/g, s.dil).replace("{yad}", yad).replace("{nisbi}", s.nisbi_gun_misal)
+    .replace("{izah}", () => izah).replace("{hesab}", () => hesab).replace("{esli}", () => esli || "(mətn yoxdur)")
+    .replace("{yazi}", () => (yazi ? `${X_YAZI.replace("{dil}", yaziDil ? ` (dil: ${yaziDil})` : "")}${yazi}` : ""));
 }
 // Paylaşımın öz mətni: keçidlər atılır, heşteq və @ işarəsi sözdən ayrılır. Alınmasa "".
-async function xEsli(x, f) {
-  const j = await VS.getJson(FX_STATUS(x.a, x.id), { "user-agent": UA, accept: "application/json" }, f);
-  return clean(String(j?.tweet?.text || "").replace(/https?:\/\/\S+/g, " ").replace(/[#@](?=[\p{L}\p{N}_])/gu, "")).slice(0, X_ESLI_MAX);
+// FxTwitter bəzən 403/404 və ya boş cavab verir (koordinator, 2026-11-29): bir də soruşulur, sonra eyni xidmətin ikinci ünvanı
+// (api.vxtwitter.com — eyni açıq mənbəli layihə ailəsi, açarsız). gozle: cəhdlər arasında fasilə (testdə 0).
+const VX_STATUS = (a, id) => `https://api.vxtwitter.com/${a}/status/${id}`;
+async function xEsli(x, f, gozle = 1500) {
+  const h = { "user-agent": UA, accept: "application/json" };
+  const temiz = t => clean(String(t || "").replace(/https?:\/\/\S+/g, " ").replace(/[#@](?=[\p{L}\p{N}_])/gu, "")).slice(0, X_ESLI_MAX);
+  for (let i = 0; i < 2; i++) {
+    const j = await VS.getJson(FX_STATUS(x.a, x.id), h, f);
+    if (j?.tweet) return temiz(j.tweet.text);
+    if (gozle) await new Promise(ok => setTimeout(ok, gozle));
+  }
+  const v = await VS.getJson(VX_STATUS(x.a, x.id), h, f);
+  return v && (v.text != null || v.tweetID) ? temiz(v.text) : "";
 }
 // → { text } (izah + paylaşımın faktları), { yox: səbəb } (bu videoda şərhə yetən fakt yoxdur — bir də sınanmır) və ya
 // { gec: səbəb } (indi yoxlamaq olmur: açar yoxdur, Gemini və ya paylaşımın mətni alınmadı — növbəti dövrədə yenidən).
-async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy, log = console.log, D = dil() } = {}) {
+// yazi: danışığın yazısı (video-yazi.cjs) — verilibsə mənbə paylaşımın mətni + yazıdır, mətnin qısalığı rədd səbəbi deyil.
+// esli: əvvəlki çağırışda alınmış mətn (bir də soruşulmasın).
+async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy, log = console.log, D = dil(), yazi = "", yaziDil = "", esli: hazir = null } = {}) {
   const izah = xIzah(c.c);
   if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
-  const esli = await xEsli(c.x, f);
-  if (!esli) return { gec: "paylaşımın mətni alınmadı" };
-  if (esli.length < X_ESLI_MIN) return { yox: `paylaşımın mətni qısadır (${esli.length} simvol)` };
-  const raw = await VS.gemini(xPromptOf(izah, esli, c.x.a, D), env.GEMINI_API_KEY, f, log, env);
+  const esli = hazir != null ? hazir : await xEsli(c.x, f, num(env.X_ESLI_GOZLE_MS, 1500));
+  if (!esli && !yazi) return { gec: "paylaşımın mətni alınmadı", esli };
+  if (esli.length < X_ESLI_MIN && !yazi) return { yox: `paylaşımın mətni qısadır (${esli.length} simvol)`, esli };
+  const menbe = [esli, izah, yazi].filter(Boolean).join(" ");
+  const raw = await VS.gemini(xPromptOf(izah, esli, c.x.a, D, yazi, yaziDil), env.GEMINI_API_KEY, f, log, env);
   if (raw == null) return { gec: "Gemini cavab vermir" };
   let elave = "";
   try { elave = VS.dilLatin(clean(JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, ""))?.elave)); } catch {}
-  if (!elave) return { yox: "paylaşımda şərhə yetən aydın fakt yoxdur" };
+  if (!elave) return { yox: yazi ? "paylaşımda və danışıqda şərhə yetən aydın fakt yoxdur" : "paylaşımda şərhə yetən aydın fakt yoxdur", esli };
   const kenar = D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null;
   const a = { id: c.id, kind: "x", title: xBasliq(c.c), category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` };
-  const text = `${izah} ${elave}`;
-  const why = kenar?.test(elave) ? "qan və ya meyit sözü" : VS.checkText(text, `${esli} ${izah}`, a, policy, X_HED) || VS.serhAzdir(text);
-  if (why) return { yox: `əlavə mətn yoxlamadan keçmədi: ${why}` };
-  return { text };
+  // Dil qapısı (sahib, 2026-11-29): izah X yazıçısındandır — türkcə qalıbsa başlıq da, mətn də Gemini-yə qayıdır (VS.dilDovresi).
+  // Dil qapısının mənbəsi yalnız xarici mətndir — paylaşımın öz mətni (esli) və danışığın yazısı: izah bizim yazımızdır (X yazıçısı) —
+  // 2026-11-29, iş 46288789629: başlıqdakı «Melburnaqı» seçimdə tutulmadı, çünki izah «azərbaycanca mənbə» sayılırdı. Rəqəm yoxlamasının
+  // mənbəsi: paylaşımın mətni + izah + danışığın yazısı (menbe).
+  const dilMenbe = [esli, yazi].filter(Boolean).join(" ");
+  const d = await VS.dilDovresi(a.title, `${izah} ${elave}`, dilMenbe,
+    (b, t) => (kenar?.test(t) ? "qan və ya meyit sözü" : VS.checkText(t, menbe, { ...a, title: b }, policy, { ...X_HED, dilMenbe }) || VS.serhAzdir(t)), { env, fetch: f, log, baglam: `${a.source} @${c.x.a}` });
+  if (d.why) return { yox: `əlavə mətn yoxlamadan keçmədi: ${d.why}`, esli };
+  return { text: d.text, ...(d.title !== a.title ? { title: d.title } : {}) };
 }
 
 // Kadr yoxlaması (sahib, 2026-11-26 və 2026-11-27: «başa düşülməyən olmasın»). Kadrları montaj redaktoru və video arxivi kimi Gemini
@@ -437,11 +478,13 @@ async function xKadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fet
   const az = x?.metn !== "paylasim" ? "paylaşımın faktları yoxdur, yalnız izah" : VS.serhAzdir(x.text);
   if (az) return { dayan: az };
   if (!env.GEMINI_API_KEY) return { kecdi: "GEMINI_API_KEY yoxdur" };
+  const file = path.join(dir, M.FAYL), iz = M.izRedd(file, { env, deps });
+  if (iz) return { dayan: iz };
   let jpg = [];
-  try { jpg = ((deps.kadrlar || M.kadrlar)(path.join(dir, M.FAYL)) || []).slice(0, X_KADR_SAY); }
+  try { jpg = ((deps.kadrlar || M.kadrlar)(file) || []).slice(0, X_KADR_SAY); }
   catch (e) { return { kecdi: `kadrlar alınmadı: ${String(e?.message || e).slice(0, 120)}` }; }
   if (!jpg.length) return { kecdi: "kadr yoxdur" };
-  const { j, yox } = await M.kadrSor(xKadrPromptOf(clean(x.text), jpg.length, D), jpg, { env, fetch: f, log });
+  const { j, yox } = await M.kadrSor(xKadrPromptOf(clean(x.text), jpg.length, D), jpg, { env, fetch: f, log, ortuk: file });
   if (yox) return { kecdi: yox };
   const sebeb = clean(j.sebeb) ? ` (${clean(j.sebeb).slice(0, 160)})` : "";
   const hokm = VQ.kadrHokmu(j);
@@ -461,16 +504,53 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
   if (!pool.length) { log(`X videosu: son ${o.maxAgeH} saatda ${o.minV}+ baxışlı, istiqamətə uyğun yeni video yoxdur`); return null; }
   fs.mkdirSync(dir, { recursive: true });
   const t = Math.floor(now / 1000);
+  let yazilan = 0, sorulan = 0;
   for (const c of pool.slice(0, X_CEHD)) {
     const { x } = c, sehife = `https://x.com/${x.a}/status/${x.id}`;
-    const m = await xMetn(c, { env, fetch: f, policy, log, D });
-    if (m.gec) { log(`X videosu: indi yoxlanmır (${m.gec}) — @${x.a}: ${xBasliq(c.c)}`); if (/GEMINI|Gemini/.test(m.gec)) break; continue; }
-    if (m.yox) { (state.skip ||= {})[c.id] = t; log(`X videosu: ötürülür (${m.yox}) — @${x.a}: ${xBasliq(c.c)}`); continue; }
-    const err = await (deps.indir || M.indir)(x.u, path.join(dir, M.FAYL), f, "https://x.com/").catch(e => String(e?.message || e).slice(0, 120));
+    const yer = path.join(dir, M.FAYL), indir = () => (deps.indir || M.indir)(x.u, yer, f, "https://x.com/").catch(e => String(e?.message || e).slice(0, 120));
+    let m, endirildi = false;
+    if (env.VIDEO_YAZI === "0" || !env.GEMINI_API_KEY) {
+      // Əvvəlki yol (danışığın yazısı söndürülüb və ya açar yoxdur): yalnız paylaşımın mətni.
+      m = await (deps.xMetn || xMetn)(c, { env, fetch: f, policy, log, D });
+    } else {
+      // Kvota (koordinator, 2026-11-29): X rədlərinin ~90%-i «şərhə yetən fakt yoxdur» idi və hər biri bir Gemini sorğusu yeyirdi (dövrədə
+      // 8-ə qədər). İndi əvvəl pulsuz yoxlamalar — paylaşımın mətni (FxTwitter) və danışığın yazısı (Whisper) — sonra namizədə BİR sorğu,
+      // ən yaxşı mənbə ilə (mətn + yazı). Mətni qısa (< X_ESLI_DOLU simvol), danışığı olmayan video Gemini-siz ötürülür: ondan iki əlavə
+      // cümləlik fakt çıxmır. Dövrədə ən çox X_GEMINI_CEHD namizəd Gemini-yə gedir; qalanı «yanmır», növbəti dövrəyə qalır.
+      if (sorulan >= X_GEMINI_CEHD) { log(`X videosu: bu dövrənin Gemini payı (${X_GEMINI_CEHD} namizəd) bitdi — qalanlar növbəti dövrədə`); break; }
+      const esli = await (deps.xEsli || xEsli)(x, f, num(env.X_ESLI_GOZLE_MS, 1500)), qisa = esli.length < X_ESLI_DOLU;
+      let yazi = "", y = null;
+      if (yazilan < X_YAZI_CEHD) {
+        yazilan++;
+        const err = await indir();
+        if (err) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: fayl alınmadı (${err}) — @${x.a}`); continue; }
+        endirildi = true;
+        y = (deps.yaz || VY.yaz)(yer, { env, log });
+        if (VY.danisiq(y)) {
+          yazi = VY.metn(y);
+          if (/söyüş/.test(VQ.yoxla(yazi, D))) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: ötürülür (danışıqda söyüş var) — @${x.a}: ${xBasliq(c.c)}`); continue; }
+        }
+      } else if (qisa) { log(`X videosu: paylaşımın mətni qısadır (${esli.length} simvol), danışığın yazısı növbəti dövrədə — @${x.a}: ${xBasliq(c.c)}`); continue; }
+      if (!yazi && qisa) {
+        fs.rmSync(yer, { force: true });
+        // Yazı alınmayıbsa (Whisper qurulmadı) namizəd «yanmır»: növbəti dövrədə yenidən.
+        if (!y) { log(`X videosu: indi yoxlanmır (danışığın yazısı alınmadı, paylaşımın mətni qısadır: ${esli.length} simvol) — @${x.a}: ${xBasliq(c.c)}`); continue; }
+        (state.skip ||= {})[c.id] = t;
+        log(`X videosu: ötürülür (paylaşımın mətni qısadır (${esli.length} simvol), danışıq yoxdur (${y.nitq_s || 0} s nitq, ${y.soz || 0} söz) — Gemini soruşulmadı) — @${x.a}: ${xBasliq(c.c)}`);
+        continue;
+      }
+      sorulan++;
+      m = await (deps.xMetn || xMetn)(c, { env, fetch: f, policy, log, D, yazi, yaziDil: y?.dil || "", esli });
+      if (m.text && yazi) { m = { ...m, danisiq: y.dil || "?" }; log(`X videosu: mətn paylaşım və danışıqdan (${y.dil || "?"}, ${y.soz || 0} söz)`); }
+      else if (m.yox && !yazi && endirildi) m = { yox: `${m.yox}; danışıq yoxdur${y ? ` (${y.nitq_s || 0} s nitq, ${y.soz || 0} söz)` : " (yazı alınmadı)"}` };
+    }
+    if (m.gec) { fs.rmSync(yer, { force: true }); log(`X videosu: indi yoxlanmır (${m.gec}) — @${x.a}: ${xBasliq(c.c)}`); if (/GEMINI|Gemini/.test(m.gec)) break; continue; }
+    if (m.yox) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: ötürülür (${m.yox}) — @${x.a}: ${xBasliq(c.c)}`); continue; }
+    const err = endirildi ? "" : await indir();
     if (err) { (state.skip ||= {})[c.id] = t; log(`X videosu: fayl alınmadı (${err}) — @${x.a}`); continue; }
     const ad = clean(x.n) || x.a;
     // izah, metn: kadr yoxlaması (xKadrYoxla) bunlara baxır.
-    const out = { id: c.id, tur: "x", kind: "x", title: xBasliq(c.c), summary: "", text: m.text, izah: xIzah(c.c), metn: "paylasim", category: "dunya",
+    const out = { id: c.id, tur: "x", kind: "x", title: m.title || xBasliq(c.c), summary: "", text: m.text, izah: xIzah(c.c), metn: "paylasim", ...(m.danisiq ? { metn_menbe: "danisiq", yazi_dil: m.danisiq } : {}), category: "dunya",
       bolme: clean(D.x.bolme), source: `${ad} (X)`, sourceUrl: sehife, publishedAt: new Date(c.at).toISOString(), alts: [], baxis: Number(x.v), movzu: x.m,
       ...(c.ist ? { istiqamet: c.ist } : {}), klip_boyu: X_KLIP_BOYU, menbeVideo: { file: M.FAYL, url: x.u, sehife, kredit: `@${x.a} (X)` } };
     const k = await (deps.kadrYoxla || xKadrYoxla)(out, { dir, env, fetch: f, log, D, deps });
@@ -484,4 +564,4 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
 }
 
 module.exports = { FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf,
-  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS };
+  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS };

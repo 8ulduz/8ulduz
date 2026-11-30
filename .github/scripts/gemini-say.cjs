@@ -1,0 +1,137 @@
+// Gemini kvota dəftəri (koordinator, 2026-11-29; sahib: «pullu heç nə olmasın»). Səbəb: 29 noyabrda pulsuz günlük limit (gemini-3.5-flash-lite
+// 500 sorğu, flash modelləri 20) 18:17 UTC-də bitdi; jurnalda cəmi ~226 sorğu görünürdü — qalan ~350-ni kimin etdiyi bilinmirdi (yad örtük
+// modulu və kadr yoxlamaları jurnalı susdurur). Hədəf (saatda ≥ 3 video) bu limitə söykənir, ona görə hər sorğu sayılır:
+//   - hər uğurlu sorğu məqsədi ilə (çağıranın faylı və funksiyası — məqsəd xəritəsi MEQSED) və modeli ilə yazılır;
+//   - dəftər .sosial-video/gemini.json-dadır (canlı iş onu keşə yazır, gündəlik hesabat oxuyur): kvota günü üzrə — bu gün və son 7 gün;
+//   - günlük limiti bitən model (429 PerDay) bir saat soruşulmur (hər çağırışda 4–5 boş sorğu və gözləmə getmir), sonra bir də sınanır;
+//   - dəftər yalnız GEMINI_SAY_FAYL verilən yerdə işləyir (iş faylı verir); testlərdə və yerli işdə heç nə yazılmır;
+//   - hər addımın sonunda bir sətir jurnala və iş xülasəsinə: neçə sorğu, nə üçün, kvota günündə cəmi.
+// Kvota günü: Google pulsuz səviyyənin günlük limitini Sakit okean vaxtı ilə gecəyarısı sıfırlayır (America/Los_Angeles; qışda 08:00 UTC).
+// Qeyri-vacib iş (GEMINI_QEYRI_VACIB=1: arxiv yoxlaması, lüğət, ölçü) kvotanın VACIB_PAY-ı (80%) dolanda Gemini-ni çağırmır — pay canlı
+// video xəttinə qalır. PR yoxlamaları canlı açarı heç almır (sosial-video.yml).
+"use strict";
+const fs = require("fs"), path = require("path");
+
+const SAXLA_GUN = 7, VACIB_PAY = 0.8;
+// Məlum pulsuz günlük limitlər (2026-11-29, 429 cavablarından): lite 500, flash 20. Yeni model: 429-un quotaValue-su dəftərə yazılır.
+const LIMIT = m => (/lite/.test(m) ? 500 : 20);
+const gunOf = now => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(now));
+const faylOf = env => env.GEMINI_SAY_FAYL || path.join(path.dirname(env.VIDEO_STATE || ".sosial-video/state.json"), "gemini.json");
+
+// Çağıranın faylı:funksiyası → məqsəd. Tapılmayan çağırış «fayl:funksiya» kimi yazılır (gizli qalmır).
+const MEQSED = [
+  [/video-ortuk\.cjs:gemini$/, "yad örtük: tapma"], [/video-ortuk\.cjs:onYoxla$/, "yad örtük: montajdan əvvəl"], [/video-ortuk\.cjs:(yoxla|main)$/, "yad örtük: son qapı"],
+  [/video-ssenari\.cjs:dilDuzelt$/, "dil düzəlişi"], [/video-ssenari\.cjs:ssenari$/, "mətn: xəbər"], [/video-ssenari\.cjs:redaktor$/, "görüntü redaktoru"],
+  [/video-hesab\.cjs:metnYaz$/, "mətn: hesab"], [/video-hesab\.cjs:yadDuzelt$/, "kiril düzəlişi"], [/video-kanal\.cjs:metnYaz$/, "mətn: kanal"],
+  [/video-dunya\.cjs:xMetn$/, "mətn: X"], [/video-dunya\.cjs:sec$/, "mətn: dünya"], [/video-maraqli\.cjs:/, "mətn: maraqlı"],
+  [/video-menbe\.cjs:kadrYoxla$/, "kadr yoxlaması: mənbə/hesab"], [/video-dunya\.cjs:xKadrYoxla$/, "kadr yoxlaması: X"], [/video-kanal\.cjs:kadrYoxla$/, "kadr yoxlaması: kanal"],
+  [/video-sekil\.cjs:/, "kadr yoxlaması: şəkil"], [/video-futbol\.cjs:/, "futbol: qol sayı"], [/video-arxiv\.cjs:/, "arxiv yoxlaması"], [/ses-lugat\.cjs:/, "səs lüğəti"],
+];
+// Yığından çağıran: video-ssenari.cjs gemini() və video-menbe.cjs kadrSor() özləri sayılmır (onlar boru xəttidir).
+// Bütün zəncir lazımdır (yaxından uzağa): yad örtüyün montajdan əvvəlki yoxlaması (onYoxla) son qapının funksiyasını (yoxla) çağırır — yalnız
+// ən yaxın çağırana baxılsa ikisi də «son qapı» sayılardı. Eyni səbəbdən dil düzəlişi onu çağıran mətn funksiyasından ayrı sayılır.
+function zencir(stack) {
+  let yigin = stack;
+  if (yigin == null) { const evvel = Error.stackTraceLimit; Error.stackTraceLimit = 30; yigin = new Error().stack; Error.stackTraceLimit = evvel; }
+  const out = [];
+  for (const l of String(yigin || "").split("\n").slice(1)) {
+    const m = l.match(/at (?:async )?(?:Object\.|Module\.)?([\w$.<>]+)?\s*\(?(?:.*[\\/])?([\w.-]+\.cjs):\d+/);
+    if (!m) continue;
+    const fn = (m[1] || "").replace(/^.*\./, ""), f = m[2];
+    if (f === "gemini-say.cjs" || (f === "video-ssenari.cjs" && fn === "gemini") || (f === "video-menbe.cjs" && fn === "kadrSor")) continue;
+    out.push(`${f}:${fn || "?"}`);
+  }
+  return out;
+}
+const cagiran = stack => { const z = zencir(stack); return z.length ? z : ["?"]; };
+// kim: zəncir (massiv) və ya tək «fayl:funksiya». Xəritə sıra ilə yoxlanır; hər sətir zəncirin istənilən halqasına baxır (yaxın halqa üstün
+// deyil — sıra üstündür: montajdan əvvəlki yoxlama son qapıdan, dil düzəlişi mətn funksiyasından əvvəl yazılıb).
+function meqsedOf(kim) {
+  const z = Array.isArray(kim) ? kim : [String(kim || "?")];
+  return (MEQSED.find(([re]) => z.some(x => re.test(x))) || [null, z[0] || "?"])[1];
+}
+
+const bos = gun => ({ gun, n: {}, m: {}, bitib: {}, alinmadi: 0 });
+let yaddas = null, addim = { n: 0, m: {}, eh: {}, sebeb: "" }, yazildi = false;
+// Dəftər: { gun, n: {model: say}, m: {məqsəd: say}, bitib: {model: limit}, alinmadi, kecmis: {gün: {cem, m}}, limit: {model: say} }.
+function oxu(env = process.env, now = Date.now()) {
+  const gun = gunOf(now);
+  if (yaddas && yaddas._fayl === faylOf(env) && yaddas.gun === gun) return yaddas;
+  let d = null;
+  try { d = JSON.parse(fs.readFileSync(faylOf(env), "utf8")); } catch {}
+  if (!d || typeof d !== "object") d = bos(gun);
+  if (d.gun !== gun) {   // yeni kvota günü: dünənki cəm keçmişə
+    const kecmis = { ...(d.kecmis || {}) };
+    if (d.gun) kecmis[d.gun] = { cem: cemi(d), m: d.m || {}, bitib: Object.keys(d.bitib || {}) };
+    d = { ...bos(gun), kecmis: Object.fromEntries(Object.entries(kecmis).sort().slice(-SAXLA_GUN)), limit: d.limit || {} };
+  }
+  for (const k of ["n", "m", "bitib"]) if (!d[k] || typeof d[k] !== "object") d[k] = {};
+  Object.defineProperty(d, "_fayl", { value: faylOf(env), enumerable: false, writable: true });
+  return (yaddas = d);
+}
+function yaz(d, env = process.env) {
+  try { fs.mkdirSync(path.dirname(faylOf(env)), { recursive: true }); fs.writeFileSync(faylOf(env), JSON.stringify(d)); } catch {}
+}
+const cemi = d => Object.values(d?.n || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+// Uğurlu sorğu: model və məqsəd üzrə.
+// ehtiyat: əvvəlki modellər cavab vermədi (günlük limit, 429, 5xx) — sorğu ehtiyat modelə getdi; səbəb addımın xülasəsində görünür
+// (koordinator, 2026-11-30: «ehtiyat modelə keçid jurnalda görünsün»). Qapılar modeldən asılı deyil: eyni sorğu, eyni hökm qaydası.
+function qeyd(model, { env = process.env, now = Date.now(), kim = cagiran(), ehtiyat = "" } = {}) {
+  const d = oxu(env, now), meqsed = meqsedOf(kim);
+  d.n[model] = (d.n[model] || 0) + 1; d.m[meqsed] = (d.m[meqsed] || 0) + 1;
+  addim.n++; addim.m[meqsed] = (addim.m[meqsed] || 0) + 1;
+  if (ehtiyat) { addim.eh[model] = (addim.eh[model] || 0) + 1; addim.sebeb = String(ehtiyat).slice(0, 160); }
+  yaz(d, env); xulaseQur(env);
+  return meqsed;
+}
+// Modelin günlük limiti bitdi (429 PerDay): bu kvota günü bir də soruşulmur; limitin özü yadda qalır.
+function bitdi(model, limit, { env = process.env, now = Date.now() } = {}) {
+  const d = oxu(env, now), n = Number(limit) || 0;
+  d.bitib[model] = Math.floor(now / 1000);
+  if (n) (d.limit ||= {})[model] = n;
+  yaz(d, env);
+}
+// Bitən model YOXLA_DEQ dəqiqədən bir yenidən sınanır (boş 429 kvotadan yemir): sıfırlanma vaxtı fərz olunandan fərqlidirsə model itməsin.
+const YOXLA_DEQ = 60;
+const bitib = (model, { env = process.env, now = Date.now() } = {}) => { const t = Number(oxu(env, now).bitib[model]) || 0; return t > 0 && now / 1000 - t < YOXLA_DEQ * 60; };
+function alinmadi({ env = process.env, now = Date.now() } = {}) { const d = oxu(env, now); d.alinmadi = (d.alinmadi || 0) + 1; yaz(d, env); xulaseQur(env); }
+// Günün tutumu: «lite» modellərin limitlərinin cəmi (video xətti onlara söykənir; flash limitlərini X yazıçısı bitirir) — verilən modellər üzrə.
+function tutum(modeller, d) {
+  const lite = (modeller || []).filter(m => /lite/.test(m));
+  return (lite.length ? lite : ["gemini-flash-lite"]).reduce((a, m) => a + (Number(d?.limit?.[m]) || LIMIT(m)), 0);
+}
+// Qeyri-vacib iş üçün: kvotanın payı dolubmu → səbəb və ya "".
+function doludur(modeller, { env = process.env, now = Date.now() } = {}) {
+  const d = oxu(env, now), t = tutum(modeller, d), c = cemi(d);
+  return c >= t * VACIB_PAY ? `kvota günündə ${c} sorğu (tutum ~${t}, qeyri-vacib iş üçün hədd ${Math.round(VACIB_PAY * 100)}%)` : "";
+}
+const sirala = o => Object.entries(o || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(", ");
+function xulase(env = process.env, now = Date.now()) {
+  const d = oxu(env, now), bit = Object.keys(d.bitib || {});
+  const eh = Object.keys(addim.eh).length ? `; EHTİYAT MODEL: ${sirala(addim.eh)} (əsas cavab vermədi: ${addim.sebeb})` : "";
+  return `gemini: bu addımda ${addim.n} sorğu${addim.n ? ` (${sirala(addim.m)})` : ""}${eh}; kvota günü ${d.gun} (Sakit okean vaxtı): cəmi ${cemi(d)}${cemi(d) ? ` — ${sirala(d.m)}` : ""}`
+    + `${bit.length ? `; günlük limiti bitən: ${bit.join(", ")}` : ""}${d.alinmadi ? `; cavabsız qalan çağırış: ${d.alinmadi}` : ""}`;
+}
+// Addımın sonunda bir dəfə: jurnal və iş xülasəsi (GITHUB_STEP_SUMMARY). Sorğu olmayıbsa heç nə yazılmır.
+function xulaseQur(env = process.env) {
+  if (yazildi) return;
+  yazildi = true;
+  process.once("exit", () => {
+    if (!addim.n && !oxu(env).alinmadi) return;
+    const s = xulase(env);
+    console.log(s);
+    if (env.GITHUB_STEP_SUMMARY) { try { fs.appendFileSync(env.GITHUB_STEP_SUMMARY, `\n${s}\n`); } catch {} }
+  });
+}
+// Gündəlik hesabat üçün: bu gün və son günlər (qaynar-hesabat.cjs).
+function hesabat(env = process.env, now = Date.now()) {
+  const d = oxu(env, now), L = ["### Gemini kvotası (pulsuz səviyyə; kvota günü Sakit okean vaxtı ilə, Bakı 12:00-da sıfırlanır)", "", "| Kvota günü | Sorğu | Nə üçün | Limiti bitən model |", "|---|---|---|---|"];
+  const sat = (gun, cem, m, bit) => `| ${gun} | ${cem} | ${sirala(m) || "—"} | ${bit.length ? bit.join(", ") : "—"} |`;
+  L.push(sat(`${d.gun} (bu gün)`, cemi(d), d.m, Object.keys(d.bitib || {})));
+  for (const [g, o] of Object.entries(d.kecmis || {}).sort().reverse()) L.push(sat(g, o.cem || 0, o.m, o.bitib || []));
+  L.push("", "Sayılan: sosial-video işinin canlı çağırışları (seçim, montaj, qapılar). X yazıçısı, önizləmə və başqa işlər öz xülasəsinə yazır.");
+  return L;
+}
+const _sifirla = () => { yaddas = null; addim = { n: 0, m: {}, eh: {}, sebeb: "" }; };
+
+module.exports = { gunOf, faylOf, cagiran, meqsedOf, MEQSED, oxu, qeyd, bitdi, bitib, alinmadi, tutum, doludur, cemi, xulase, hesabat, VACIB_PAY, LIMIT, _sifirla };

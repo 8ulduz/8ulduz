@@ -54,6 +54,17 @@ export function pickVoice(voices, want = "az") {
   return tr ? { voice: tr, lang: "tr-TR", az: false } : null;
 }
 
+// Barmaq «Dinlə»yə toxunan an (app.js INTENT bu modulu məhz o anda yükləyir; ilk açılışda bu fayl yoxdur) səs serverinə bağlantı açılır:
+// klikdəki səs sorğusu DNS + TLS-i gözləmir. Ünvan config.js-dəndir (tests/fixtures/ucuncu-terefler.json: «klik»).
+export function preconnect(server = globalThis.SITE_CONFIG?.sesServer, doc = globalThis.document) {
+  try {
+    const l = doc.createElement("link");
+    l.rel = "preconnect"; l.href = new URL(server).origin;
+    doc.head.append(l);
+    return l.href;
+  } catch { return ""; }
+}
+preconnect();
 const WAIT = "Səs hazırlanır…";
 const SAYS = { az: " xəbər verir. ", en: " reports. ", ru: " сообщает. ", tr: " bildiriyor. " };
 const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";
@@ -63,7 +74,7 @@ const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQ
 // kilid ekranında fasilə/növbəti (Media Session).
 export function createPlayer({ list, decode = s => s, onState = () => {}, synth = globalThis.speechSynthesis, Utterance = globalThis.SpeechSynthesisUtterance,
   nav = globalThis.navigator, fetchFn = globalThis.fetch, AudioCtor = globalThis.Audio, worker = globalThis.SITE_CONFIG?.sesWorker, server = globalThis.SITE_CONFIG?.sesServer }) {
-  let cur = null, parts = [], i = 0, gen = 0, choice = null, playing = false, mode = "", aud = null;
+  let cur = null, last = null, parts = [], i = 0, gen = 0, choice = null, playing = false, mode = "", aud = null;
   const files = new Map();  // id -> Promise<blob url | "">
   const emit = msg => onState({ id: cur?.id, playing, msg });
   const voices = () => new Promise(res => {
@@ -128,8 +139,14 @@ export function createPlayer({ list, decode = s => s, onState = () => {}, synth 
   function halt() { gen++; synth?.cancel?.(); if (aud) { aud.onended = aud.onerror = null; aud.pause(); } mode = mode === "file" ? "" : mode; }
   // Telefon (xüsusən iPhone) səsi yalnız toxunuşla başladır: element toxunuş anında açılır və bütün xəbərlər üçün o işlədilir.
   const unlock = () => { if (aud || !AudioCtor) return; try { aud = new AudioCtor(); aud.src = SILENT; aud.play()?.catch?.(() => {}); } catch { aud = null; } };
+  // iPhone/iPad cihazın səsini (speechSynthesis) də yalnız toxunuşun içində başladır, play() isə speak()-ə səslərin siyahısını və mətni
+  // gözlədikdən sonra (7 s-ə qədər) çatır — toxunuşdan kənarda. Toxunuş anında bir dəfə səssiz boş cümlə deyilir (assistant.js unlockAudio
+  // kimi), sonrakı speak() qəbul olunur. Yalnız Apple toxunuş cihazında: başqa brauzerlərdə buna ehtiyac yoxdur. Real iPhone-da yoxlanmayıb.
+  const apple = /iPhone|iPad|iPod/.test(nav?.userAgent || "") || (/Mac/.test(nav?.platform || "") && nav?.maxTouchPoints > 1);
+  let primed = !apple;
+  const prime = () => { if (primed || !synth || !Utterance) return; primed = true; try { const u = new Utterance(" "); u.volume = 0; synth.speak(u); } catch {} };
   async function play(a, tries = 0) {
-    unlock(); halt(); const id = gen; cur = a; mode = ""; parts = []; i = 0;
+    unlock(); halt(); prime(); const id = gen; cur = a; mode = ""; parts = []; i = 0;
     playing = true; emit(tries > 0 ? WAIT : undefined);  // düymə dərhal «■ Bitir» olur; gözləmədə «Səs hazırlanır…» qalır
     // «dinle» serveri (Cloudflare, .github/ses-worker): hazır tam səs və ya Azure-un rəsmi Babək səsi, basılan anda.
     // Səs hələ hazır deyilsə (server 503): cihazda Azərbaycan səsi varsa (kompüterdə Edge: Babək) gözləmədən o oxuyur;
@@ -145,9 +162,14 @@ export function createPlayer({ list, decode = s => s, onState = () => {}, synth 
       aud.onended = () => { if (mine()) stop(); };   // xəbər bitdi: dayanır, növbətiyə keçmir
       aud.onerror = () => {
         if (!mine()) return;
-        voices().then(vs => {
+        // Səs elementi xətanın səbəbini demir. İlk xətada server bir dəfə soruşulur: 503 = səs hazırlanır (gözlənilir), 200 = artıq hazırdır
+        // (dərhal yenidən), qalan hər şey (internet yoxdur, server çatmır, 4xx/5xx) = gözləmədən hazır fayl və ya cihazın səsi. Əvvəl hər
+        // xəta 4 dəqiqəlik «Səs hazırlanır…» dövrəsinə girirdi (audit 2026-11-29). Sonrakı cəhdlərdə soruşulmur: gözləmə artıq 503-dəndir.
+        const state = tries > 0 || !fetchFn ? Promise.resolve(503) : fetchFn(src, { signal: AbortSignal.timeout(4000) }).then(r => { r.body?.cancel?.().catch?.(() => {}); return r.status; }, () => 0);
+        Promise.all([voices(), state]).then(([vs, st]) => {
           if (id !== gen) return;
-          if (pickVoice(vs)?.az || tries >= 24) play(a, -1);
+          if (st === 200) play(a, tries + 1);
+          else if (st !== 503 || pickVoice(vs)?.az || tries >= 24) play(a, -1);
           else { emit(WAIT); setTimeout(() => { if (id === gen) play(a, tries + 1); }, 1e4); }
         });
       };
@@ -183,11 +205,11 @@ export function createPlayer({ list, decode = s => s, onState = () => {}, synth 
     emit();
   }
   function next() {
-    const b = after(cur);
+    const b = after(cur || last);   // xəbər bitəndən sonra (cur boşdur) «növbəti» siyahının başına qayıtmır: son oxunandan davam
     if (b) play(b); else stop();
   }
   function stop() {
-    halt(); aud?.pause?.(); playing = false; emit(); cur = null;
+    halt(); aud?.pause?.(); playing = false; emit(); last = cur || last; cur = null;
     for (const p of files.values()) p.then(u => u && URL.revokeObjectURL(u));
     files.clear();
   }

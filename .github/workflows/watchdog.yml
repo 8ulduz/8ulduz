@@ -2,6 +2,13 @@ name: Yeniləmə nəzarətçisi
 # «Xəbərləri yenilə» zənciri qırılsa (iş vaxt limitinə düşüb ləğv olunsa, dispatch alınmasa, cron atılsa)
 # onu yenidən başladır; canlı saytda status.json 30 dəqiqədən köhnədirsə issue açır (sahibinə e-poçt gedir),
 # bərpa olunanda bağlayır. Pages yayımı ilişibsə yenidən yığım istəyir.
+#
+# Nə vaxt işləyir (2026-11-29): nəzarətçi zəncirdir — hər iş yoxlayır, NEXT_AFTER saniyə gözləyir və növbətisini özü başladır
+# (son addım). Səbəb: GitHub bu reponun cədvəlini gündə ~3 dəfə işə salır (5 dəqiqədən bir əvəzinə), «workflow_run» isə botun
+# başlatdığı işlər üçün yaranmır; 2026-11-22 – 11-29 arası nəzarətçi 43 dəfə işləyib (orta ara 229, ən uzunu 610 dəqiqə).
+# Zəncir qırılsa xəbər işi onu 5 dəqiqəyə yenidən başladır (pipeline.sh watchdog_watch), xəbər işi dayansa nəzarətçi onu
+# başladır: ikisi bir-birini yoxlayır. Cədvəl və «workflow_run» ehtiyat qalır (ikisi də dayansa). Workflow söndürülübsə
+# dispatch alınmır və zəncir dayanır.
 
 on:
   workflow_run:
@@ -24,7 +31,7 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12   # yoxlamalar (ən pis halda ~4 dəq) + NEXT_AFTER + növbəti işin başladılması
     steps:
       - name: Yeniləmə zəncirini yoxla
         env:
@@ -82,6 +89,15 @@ jobs:
         run: |
           set -uo pipefail
           TITLE="Sayt yenilənmir"
+          # Yenidən yayım: Pages öz işimizlə yayımlanırsa (pages.yml; sahib 2026-11-29) o iş çağırılır, köhnə rejimdə GitHub-dan
+          # yığım istənir.
+          rebuild() {
+            if [ "$(gh api "repos/$GH_REPO/pages" --jq .build_type 2>/dev/null || echo "")" = workflow ]; then
+              gh workflow run pages.yml --ref main || true
+            else
+              gh api -X POST "repos/$GH_REPO/pages/builds" || true
+            fi
+          }
           # İlişmiş Pages yayımı: «davam edir» vəziyyətində 10 dəqiqədən çox qalan yayım sonrakıların hamısını
           # «əvvəlcə onu ləğv edin» xətası ilə rədd etdirir; yeni yığım istəmək kömək etmir (2026-11-05: sayt 40 dəq köhnə qaldı).
           for sha in $(gh api "repos/$GH_REPO/deployments?environment=github-pages&per_page=6" \
@@ -91,7 +107,7 @@ jobs:
               *queued*|*progress*|syncing_files|finished_file_sync|updating_pages)
                 echo "::warning::İlişmiş Pages yayımı $sha ($st) ləğv edilir"
                 gh api -X POST "repos/$GH_REPO/pages/deployments/$sha/cancel" || true
-                gh api -X POST "repos/$GH_REPO/pages/builds" || true ;;
+                rebuild ;;
             esac
           done
           site="https://$(gh api "repos/$GH_REPO/pages" --jq .cname 2>/dev/null || echo 8ulduz.az)"
@@ -114,7 +130,7 @@ jobs:
           elif [ "$live_try" -ge 30 ] && [ "$repo_try" -lt 30 ]; then
             problem="Repo təzədir (${repo_try} dəq), amma canlı sayt ${live_try} dəqiqədir dəyişmir — GitHub Pages yayımı ilişib."
             echo "::warning::$problem Yenidən yığım istənir."
-            gh api -X POST "repos/$GH_REPO/pages/builds" || true
+            rebuild
           elif [ "$repo_try" -ge 30 ]; then
             problem="main ${repo_try} dəqiqədir yazılmır (tam lent və SEO səhifələri köhnəlir)."
           fi
@@ -132,3 +148,46 @@ jobs:
           elif [ -n "$open" ]; then
             gh issue close "$open" --comment "Bərpa olundu: canlı kanalda son yoxlama ${channel_try} dəqiqə əvvəl." || true
           fi
+
+      # Zuğulba gözətçisi (zugulba-yoxla.yml; sahib 2026-11-29: «Zuğulbaya yad xəbər düşməsin!») 6 saatda bir: bu reponun cədvəli
+      # etibarsızdır (yuxarıda), ona görə gözətçini bu zəncir başladır. Bu pəncərədə artıq iş varsa və ya siyahı oxunmasa heç nə etmir.
+      # Gözətçinin ilk işini əl ilə başlatmaq lazımdır (və ya cədvəl başladır): heç işləməyibsə zəncir onu özü başlatmır — yeni qayda
+      # canlı lenti təmizləməmiş işləsəydi, köhnə qeydlərə görə sahibə yersiz xəbərdarlıq gedərdi.
+      - name: Zuğulba gözətçisini başlat (6 saatda bir)
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ZUGULBA_EVERY: 21600
+        run: |
+          set -uo pipefail
+          last="$(gh run list --workflow zugulba-yoxla.yml --limit 1 --json createdAt --jq '.[0].createdAt // "yox"' 2>/dev/null)" || exit 0
+          [ "$last" = yox ] && exit 0
+          was="$(date -u -d "$last" +%s 2>/dev/null)" || exit 0
+          [ $(( was / ZUGULBA_EVERY )) -ge $(( $(date -u +%s) / ZUGULBA_EVERY )) ] && exit 0
+          gh workflow run zugulba-yoxla.yml --ref main || echo "::warning::Zuğulba gözətçisi başladılmadı (növbəti yoxlamada yenə cəhd olunur)."
+
+      # Zəncir: yuxarıdakı yoxlamalar düşsə də növbəti yoxlama başladılır (yalnız əl ilə ləğv olunan iş zənciri davam etdirmir).
+      # Eyni anda bir nəzarətçi işləyir (concurrency), ona görə zəncir təkdir; növbədə artıq nəzarətçi varsa (cədvəl, xəbər işi)
+      # ikincisi başladılmır.
+      - name: Növbəti yoxlamanı başlat
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NEXT_AFTER: 270
+        run: |
+          set -uo pipefail
+          echo "API həddi (qalan/saatlıq): $(gh api rate_limit --jq '"\(.resources.core.remaining)/\(.resources.core.limit)"' 2>/dev/null || echo bilinmir)"
+          sleep "$NEXT_AFTER"
+          waiting="$(gh run list --workflow watchdog.yml --limit 10 --json databaseId,status \
+            --jq "[.[] | select(.databaseId != ${GITHUB_RUN_ID} and .status != \"completed\")] | length" || echo "")"
+          if [ -n "$waiting" ] && [ "$waiting" != "0" ]; then
+            echo "Növbədə nəzarətçi var ($waiting): o davam etdirir."
+            exit 0
+          fi
+          for i in 1 2 3 4 5; do
+            gh workflow run watchdog.yml --ref main && exit 0
+            sleep 10
+          done
+          echo "::warning::Növbəti nəzarətçi başladılmadı. Xəbər işi (5 dəqiqəyə) və cədvəl ehtiyat qalır."

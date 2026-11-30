@@ -25,7 +25,7 @@ test("video: the plan — big headline that fits, full sentences only, captions 
   assert.ok(p.quietHead && !p.say.includes(fixture.title) && !p.say.some(x => x.includes(fixture.title)), "başlıq oxunmur");
   assert.deepEqual(p.say.slice(0, -1), p.chunks, "səs izahın birinci altyazısı ilə başlayır");
   // Sahib 2026-11-25: «baxış var, lakin baxanlar hesaba abunə olmurlar» — sonluq sayta yox, abunəyə çağırır; hər növün öz vədi.
-  assert.equal(p.say.at(-1), "Abunə olun. Ən vacib xəbərlər hər gün burada.", "sonda abunə çağırışı səslənir: «Abunə olun.» ayrıca cümlədir (fasilə ilə)");
+  assert.equal(p.say.at(-1), "Abunə olun. Dünyanın səkkiz tərəfindən xəbərlər.", "sonda abunə çağırışı səslənir: «Abunə olun.» ayrıca cümlədir (fasilə ilə)");
   assert.equal(p.say.at(-1), V.abune("xeber").say);
   const fact = V.prepare({ ...fixture, tur: "maraqli", bolme: "Maraqlı" }, { cats });
   assert.equal(fact.say.at(-1), "Abunə olun. Hər gün yeni maraqlı faktlar burada.");
@@ -124,7 +124,42 @@ test("video: «8ulduz.az» is burned in at the top from the first to the last fr
   const sec = s => { const [h, m, x] = s.split(":"); return +h * 3600 + +m * 60 + +x; };
   assert.ok(hint && Math.abs(sec(span(hint)[0]) - t.outro[0]) < 0.011 && end(hint) === D && /\\pos\(540,900\).*\\1c&H0AA3F5&/.test(hint), "ipucu sonluqda, ortada, narıncı");
   assert.equal(hint.split("}").pop().replace(/\\N/g, " "), "Abunə olmaq üçün adımızın yanındakı düyməni basın");
-  assert.ok(ev.some(l => l.endsWith("}Ən vacib xəbərlər hər gün") && span(l)[0] === span(hint)[0]), "ipucunun üstündə növün vədi");
+  // Vəd (sahib, 2026-11-29): «Dünyanın 8 tərəfindən xəbərlər», 8-dən sonra öz çəkdiyimiz kompas gülü — «kompas işarəsində 4 əsas
+  // 4 əlavə 8 istiqamət olmalıdır»; nişan mətnin ~1,6–2 qatı, vəd sətri bir pillə böyük (72). Mətn iki parçadır: «Dünyanın 8» sağ kənarı
+  // kompasdan solda, «tərəfindən xəbərlər» sol kənarı kompasdan sağda.
+  const ved = ev.find(l => l.endsWith("}Dünyanın 8")), ved2 = ev.find(l => l.endsWith("}tərəfindən xəbərlər"));
+  assert.ok(ved && ved2 && span(ved)[0] === span(hint)[0] && span(ved2)[0] === span(hint)[0], "ipucunun üstündə növün vədi");
+  const vx = l => { const m = l.match(/\\an([46])\\pos\((\d+),(\d+)\)/); return m && { an: +m[1], x: +m[2], y: +m[3] }; };
+  const [v1, v2] = [vx(ved), vx(ved2)];
+  assert.ok(v1.an === 6 && v2.an === 4 && v1.y === 730 && v2.y === 730, "«…8» sağa, qalanı sola yapışıq, eyni sətirdə");
+  assert.ok([ved, ved2].every(l => l.includes("\\fs72")) && V.KOMPAS.olcu === 72, "vəd sətri 72 (əvvəl 60)");
+  // Kompas gülü: 8 şüa — 4 əsas (0°, 90°, 180°, 270°, uzun) və 4 ara (45°, 135°, 225°, 315°, qısa); hər şüa iki üçbucaq.
+  const komp = ev.filter(l => /\\an7\\pos\(0,0\)\\fad\(300,0\)\\bord0\\shad0\\1c&H[0-9A-F]{6}&\\p1\}m /.test(l) && span(l)[0] === span(hint)[0]);
+  const ucbucaq = komp.flatMap(l => l.split("}")[1].split("{")[0].match(/m [\d.]+ [\d.]+ l [\d.]+ [\d.]+ [\d.]+ [\d.]+/g) || []);
+  assert.equal(ucbucaq.length, 16, "8 şüa × 2 yarı");
+  const cx = (v1.x + v2.x) / 2, gul = V.kompasGulu(cx, 730);
+  const esas = gul.filter(r => r.esas), ara = gul.filter(r => !r.esas);
+  assert.deepEqual(esas.map(r => r.bucaq).sort((x, y) => x - y), [0, 90, 180, 270], "4 əsas istiqamət");
+  assert.deepEqual(ara.map(r => r.bucaq).sort((x, y) => x - y), [45, 135, 225, 315], "4 ara istiqamət");
+  assert.ok(esas.every(r => r.uzun === V.KOMPAS.uzun) && ara.every(r => r.uzun === V.KOMPAS.qisa), "əsas şüalar uzun, ara şüalar qısa");
+  // Ara şüalar görünməlidir (koordinator, ilk kadr: «4 guşəli ulduz kimi oxunacaq»): əsasın 60–70%-i, açıq rəngdə (parlaqlıq ≥ 0,85),
+  // telefon miqyasında (≈ 0,6) da ≥ 20 px uzun, ≥ 5 px enli; arxada nazik halqa.
+  const parlaq = h => (0.2126 * parseInt(h.slice(0, 2), 16) + 0.7152 * parseInt(h.slice(2, 4), 16) + 0.0722 * parseInt(h.slice(4, 6), 16)) / 255;
+  assert.ok(V.KOMPAS.qisa >= V.KOMPAS.uzun * 0.6 && V.KOMPAS.qisa <= V.KOMPAS.uzun * 0.7, `ara şüa ${V.KOMPAS.qisa}/${V.KOMPAS.uzun}`);
+  assert.ok(parlaq(V.KOMPAS.reng.ara[0]) >= 0.85 && parlaq(V.KOMPAS.reng.ara[1]) >= 0.6, "ara şüalar açıq rəngdədir");
+  assert.ok(V.KOMPAS.qisa * 0.6 >= 20 && V.KOMPAS.enQisa * 0.6 >= 5, "telefon miqyasında görünür");
+  assert.ok(ev.some(l => span(l)[0] === span(hint)[0] && l.includes(`\\bord2.5\\shad0\\3c&H${V.KOMPAS.reng.halqa.match(/../g).reverse().join("")}&\\1a&HFF&\\p1}`)), "nazik halqa");
+  for (const r of gul) for (const y of r.yarilar) assert.ok(ucbucaq.includes(y), `şüa ${r.bucaq}° kadrdadır`);
+  // Şimal ucu narıncı (həm açıq, həm kölgəli yarı), qalan əsas şüalar ağ, ara şüalar açıq (ağdan bir ton sönük).
+  const sim = gul.find(r => r.bucaq === 0);
+  assert.ok(komp.some(l => /\\1c&H0AA3F5&/.test(l) && l.includes(sim.yarilar[0])), "şimal ucu narıncı");
+  assert.ok(sim.tip[1] < 730 - 50 && Math.abs(sim.tip[0] - cx) < 1, "şimal yuxarıdadır");
+  // Ölçü: diametr 2 × 60 = 120 px — vəd şriftinin (72) ~1,7 qatı; hər tərəfdən mətnə ≥ 15 px boşluq; «8»-dən sonra, ortadan solda.
+  assert.ok(2 * V.KOMPAS.uzun >= 1.6 * V.KOMPAS.olcu && 2 * V.KOMPAS.uzun <= 2 * V.KOMPAS.olcu);
+  assert.ok(cx - V.KOMPAS.uzun - v1.x >= 15 && v2.x - (cx + V.KOMPAS.uzun) >= 15, `boşluq: ${cx - V.KOMPAS.uzun - v1.x} / ${v2.x - cx - V.KOMPAS.uzun}`);
+  assert.ok(cx > 540 - 400 && cx < 540, `kompas «8»-dən sonra, ortadan solda: ${cx}`);
+  // Sətir kadrın yan kəsilməsindən (hündür telefonda ~44 px) içəridədir.
+  assert.ok(v1.x - V.textWidth("Dünyanın 8", 72, "medium") >= 44 + 20 && v2.x + V.textWidth("tərəfindən xəbərlər", 72, "medium") <= 1080 - 44 - 20);
   assert.ok(!/OutroBig/.test(a), "köhnə sonluq üslubu qalmayıb");
   // ffmpeg: loqo şəkli bütün video boyu (enable/zaman şərti yoxdur), zolağın içində.
   const args = V.ffmpegArgs({ tl: t, assFile: "video.ass", logo: "assets/logo.png", voiceFile: null, out: "o.mp4" });
@@ -178,12 +213,51 @@ test("video: a story that breaks the site's source rule (red line 2) never becom
   await assert.rejects(V.render({ ...fixture, text: "pis izah" }, path.join(os.tmpdir(), "x.mp4"), { policy: a => (a.summary === "pis izah" ? "x" : ""), cats, log: () => {} }), /izah/);
 });
 
-test("sosial-video: owner 2026-11-24 — ten times more own videos: every 30-minute window, at most 30 a day (Facebook limit)", () => {
-  assert.deepEqual(SV.options({}), { minSources: 4, maxAgeH: 3, gapMin: 30, perDay: 30, from: 8, to: 23 });
+test("sosial-video: owner 2026-11-29 — 3–4 videos an hour: every 15-minute window, at most 64 a day; VIDEO_TEZLIK=kohne restores 30 minutes / 30 a day (owner 2026-11-24)", () => {
+  assert.deepEqual(SV.options({}), { minSources: 4, maxAgeH: 3, gapMin: 15, perDay: 64, from: 8, to: 23 });
   const st = SV.readState("/yoxdur", NOW), opt = SV.options({});
-  assert.equal(SV.due({ ...st, _last: NOW / 1000 - 25 * 60 }, NOW, opt), "", "hər 30 dəqiqəlik pəncərədə video (dözüm 7 dəq)");
+  assert.equal(SV.due({ ...st, _last: NOW / 1000 - 12 * 60 }, NOW, opt), "", "hər 15 dəqiqəlik pəncərədə video (dözüm 3 dəq)");
+  assert.match(SV.due({ ...st, _last: NOW / 1000 - 10 * 60 }, NOW, opt), /10 dəq əvvəl, növbəti 2 dəq/);
+  const v = n => Object.fromEntries(Array.from({ length: n }, (_, i) => [`v${i}`, NOW / 1000 - i * 900]));
+  assert.equal(SV.due({ ...st, v: v(40) }, NOW, opt), "");
+  assert.match(SV.due({ ...st, v: v(64) }, NOW, opt), /24 saatda 64 video/);
+  const k = SV.options({ VIDEO_TEZLIK: "kohne" });
+  assert.deepEqual([k.gapMin, k.perDay], [30, 30]);
+  assert.match(SV.due({ ...st, v: v(30) }, NOW, k), /24 saatda 30 video/);
+  assert.equal(SV.due({ ...st, _last: NOW / 1000 - 25 * 60 }, NOW, k), "", "köhnə: 30 dəqiqəlik pəncərə (dözüm 7 dəq)");
+});
+
+test("sosial-video: frequency safety — a platform limit answer (2207051, spam, too many, #4/#368) drops the pace to 30 minutes / 30 a day for GERI_SAAT hours and is kept in state", async () => {
+  for (const m of ['{"error":{"code":9,"error_subcode":2207051}}', "(#368) The action attempted has been deemed abusive", "Application request limit reached (#4)", "spam"]) assert.ok(SV.GERI_KOD.test(m), m);
+  for (const m of ["ProcessingFailedError retriable: false", "HTTP 500", "emal: {\"status\":\"ERROR\"}"]) assert.ok(!SV.GERI_KOD.test(m), m);
+  const st = SV.readState("/yoxdur", NOW), opt = SV.options({}), geri = { t: NOW / 1000 - 3600, net: "instagram", sebeb: "2207051" };
+  assert.match(SV.due({ ...st, geri, _last: NOW / 1000 - 15 * 60 }, NOW, opt), /növbəti 8 dəq sonra \(sığorta: instagram məhdudiyyəti/);
   const v = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`v${i}`, NOW / 1000 - i * 1800]));
-  assert.match(SV.due({ ...st, v }, NOW, opt), /24 saatda 30 video/);
+  assert.match(SV.due({ ...st, geri, v }, NOW, opt), /24 saatda 30 video \(hədd 30\) \(sığorta/);
+  assert.equal(SV.due({ ...st, geri: { ...geri, t: NOW / 1000 - 25 * 3600 }, _last: NOW / 1000 - 15 * 60 }, NOW, opt), "", "24 saatdan sonra özü qalxır");
+  // Paylaşımda məhdudiyyət cavabı: state.geri yazılır; vəziyyət faylından oxunur.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "geri-"));
+  fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "g".repeat(16), title: "Sınaq", text: "Mətn.", link: "https://8ulduz.az/", tur: "kanal" }));
+  fs.writeFileSync(path.join(dir, "video.mp4"), "v");
+  const state = SV.readState("/yoxdur", NOW), logs = [];
+  const fetch = async u => ({ ok: false, status: 400, json: async () => ({ error: { message: "spam", code: 368 } }), text: async () => "" });
+  await SV.paylas({ dir, env: { FB_PAGE_TOKEN: "tok", FB_PAGE_ID: "1", INSTAGRAM: "0" }, now: NOW, state, fetch, log: s => logs.push(s) });
+  assert.equal(state.geri?.net, "facebook", logs.join("\n"));
+  const f = path.join(dir, "state.json");
+  fs.writeFileSync(f, JSON.stringify(state));
+  assert.equal(SV.readState(f, NOW).geri.net, "facebook");
+});
+
+test("sosial-video: Facebook queue — at most 30 Reels in 24 h (official API limit), strong videos (hot, news, channel, weather) 25 minutes after the last Reels, the rest 40", () => {
+  const sec = NOW / 1000, st = { facebook: { a: sec - 30 * 60 } };
+  assert.equal(SV.fbNovbe(st, NOW, { tur: "kanal" }, {}), "");
+  assert.match(SV.fbNovbe(st, NOW, { tur: "x" }, {}), /son Reels 30 dəq əvvəl, zəif növ — ara 40 dəq/);
+  assert.equal(SV.fbNovbe(st, NOW, { tur: "x", qaynar: { say: 6 } }, {}), "", "qaynar hadisə güclüdür");
+  assert.match(SV.fbNovbe({ facebook: { a: sec - 10 * 60 } }, NOW, {}, {}), /ara 25 dəq/);
+  const dolu = { facebook: Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`f${i}`, sec - 3600 - i * 1800])) };
+  assert.match(SV.fbNovbe(dolu, NOW, { tur: "kanal" }, {}), /24 saatda 30 Reels \(hədd 30\)/);
+  assert.equal(SV.fbNovbe(dolu, NOW, { tur: "kanal" }, { VIDEO_TEZLIK: "kohne" }), "", "köhnə qayda: növbə yoxdur");
+  assert.equal(SV.fbNovbe(dolu, NOW, { tur: "kanal" }, { FB_GUNDE: "40" }), "");
 });
 
 test("sosial-video: when a video goes — Baku day hours, 2 hours apart, at most 8 a day (all owner-tunable)", () => {
@@ -263,7 +337,7 @@ test("sosial-video: picks the biggest story with an explanation, never twice, ne
     let st = SV.readState("/yoxdur", NOW);
     assert.equal(await SV.sec({ articles: [a], env: {}, now: NOW, state: st, fetch: f, cats, dir, log: s => logs.push(s) }), null);
     assert.ok(logs.some(s => /açar yoxdur/.test(s)) && !fs.existsSync(path.join(dir, "xeber.json")), "açar yoxdursa video hazırlanmır");
-    const env = { VIDEO_ACAR: "1", GEMINI_API_KEY: "g" };
+    const env = { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", VIDEO_REAL: "0" };
     const x = await SV.sec({ articles: [b, c, a], env, now: NOW, state: st, fetch: f, cats, dir, log: s => logs.push(s) });
     assert.equal(x.id, a.id, "ən çox mənbəli");
     const saved = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
@@ -286,7 +360,7 @@ test("sosial-video: picks the biggest story with an explanation, never twice, ne
     assert.ok(logs.some(s => /eyni mövzuda video var/.test(s)));
     // Əl ilə önizləmə (paylaşmadan): fasilə gözləmir, siyahıya yazmır.
     const st3 = { ...SV.readState("/yoxdur", NOW), _last: NOW / 1000 - 60 };
-    const z = await SV.sec({ articles: [a], env: { VIDEO_PAYLAS: "0", GEMINI_API_KEY: "g" }, now: NOW, state: st3, fetch: f, cats, dir, log: () => {} });
+    const z = await SV.sec({ articles: [a], env: { VIDEO_PAYLAS: "0", GEMINI_API_KEY: "g", VIDEO_REAL: "0" }, now: NOW, state: st3, fetch: f, cats, dir, log: () => {} });
     assert.equal(z.id, a.id);
     assert.equal(st3.v[a.id], undefined);
   } finally {
@@ -346,8 +420,11 @@ test("sosial-video: Facebook Reels — uploaded straight to Meta (no public file
   assert.equal(fin.body.video_state, "PUBLISHED");
   assert.ok(fin.body.description.startsWith("Bakıda yeni metro stansiyası açılıb\n\nStansiya Xətai rayonundadır."));
   assert.ok(fin.body.description.includes(`Ətraflı: ${S.shareUrl(x)}`), "Facebook mətnində saytdakı xəbərin keçidi");
-  assert.ok(fin.body.description.includes("Ən vacib xəbərlər hər gün — səhifəmizi izləyin."), "Facebook mətnində abunə çağırışı (sahib, 2026-11-25)");
-  assert.equal(com.body.message, `Ətraflı: ${S.shareUrl(x)}`);
+  assert.ok(fin.body.description.includes("Dünyanın 8 tərəfindən xəbərlər — səhifəmizi izləyin: https://www.facebook.com/61596264031461"), "Facebook mətnində abunə çağırışı (sahib, 2026-11-25)");
+  // 2026-11-30: ilk şərhdə keçid + səhifənin birbaşa keçidi ilə abunə çağırışı (hekayədən açılan Reels-dən səhifəyə bir toxunuş).
+  assert.equal(com.body.message, `Ətraflı: ${S.shareUrl(x)}
+
+8ULDUZ-u izləyin, vacib xəbəri qaçırmayın: https://www.facebook.com/61596264031461`);
   assert.ok(state.facebook[x.id] && state.v[x.id] && state.t[S.titleKey(x)] && state.topics.length === 1);
   // Şərh icazəsi yoxdursa (pages_manage_engagement) post yenə uğurludur, jurnalda səbəb yazılır.
   const m2 = meta({ fail: { comment: true } }), logs2 = [];
@@ -362,7 +439,7 @@ test("sosial-video: Instagram Reels — resumable upload, waits for FINISHED, ca
   assert.deepEqual(r, { posted: ["instagram"], failed: [] });
   const init = calls.find(c => /\/1784\/media$/.test(c.url)), up = calls.find(c => c.url.includes("/ig-api-upload/")), pub = calls.find(c => /media_publish$/.test(c.url));
   assert.equal(init.body.media_type, "REELS"); assert.equal(init.body.upload_type, "resumable"); assert.equal(init.body.thumb_offset, "1500");
-  assert.ok(init.body.caption.includes("Ən vacib xəbərlər hər gün — abunə olun: @8ulduz.az"), "Instagram mətnində abunə çağırışı: @ad basılır");
+  assert.ok(init.body.caption.includes("Dünyanın 8 tərəfindən xəbərlər — abunə olun: @8ulduz.az"), "Instagram mətnində abunə çağırışı: @ad basılır");
   assert.ok(init.body.caption.includes("Ətraflı: 8ulduz.az (keçid profildədir)") && !/https?:\/\//.test(init.body.caption), "Instagram-da keçid basılmır");
   assert.ok(init.body.caption.startsWith(x.title));
   assert.deepEqual([up.headers.authorization, up.headers.offset, up.headers.file_size], ["OAuth PAGEtoken123456", "0", "4321"]);
@@ -375,6 +452,11 @@ test("sosial-video: Instagram Reels — resumable upload, waits for FINISHED, ca
   const m3 = meta({ quota: 100 }), logs = [];
   assert.deepEqual(await SV.paylas({ dir, env: { ...ENV, VIDEO_FACEBOOK: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: m3.f, log: s => logs.push(s) }), { posted: [], failed: [] });
   assert.ok(logs.some(s => /hədd dolub/.test(s)) && !m3.calls.some(c => /\/media$/.test(c.url)));
+  // Son 10 yer şəkilli postlarındır (2026-11-29): 90/100-də video getmir, 89-da gedir.
+  const logs3b = [];
+  assert.deepEqual((await SV.paylas({ dir, env: { ...ENV, VIDEO_FACEBOOK: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: meta({ quota: 90 }).f, log: s => logs3b.push(s) })).posted, []);
+  assert.ok(logs3b.some(s => /hədd dolub: 90\/100 \(son 10 yer şəkilli postlarındır\)/.test(s)), logs3b.join("\n"));
+  assert.deepEqual((await SV.paylas({ dir, env: { ...ENV, VIDEO_FACEBOOK: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: meta({ quota: 89 }).f, log: () => {} })).posted, ["instagram"]);
   // rupload «ProcessingFailedError» (retriable: false; 2026-11-26: serverin ~30 s vaxt həddi, fayldan asılı deyil) — hər təkrar yeni
   // konteynerlə, ən çox VIDEO_IG_CEHD (4) cəhd; təkrardan əvvəl köhnə konteyner FINISHED-dirsə yenidən yüklənmir.
   const igRun = (m, logs = [], extra = {}) => SV.paylas({ dir, env: { ...ENV, VIDEO_FACEBOOK: "0", VIDEO_IG_RETRY_MS: "0", ...extra }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: m.f, log: s => logs.push(s) });
@@ -418,14 +500,23 @@ test("sosial-video: one network failing does not stop the other; tokens never re
   assert.deepEqual(SV.networks({ FB_PAGE_ID: "1", FB_PAGE_TOKEN: "t", INSTAGRAM: "0" }).map(n => n.name), ["facebook"], "INSTAGRAM=0 videonu da söndürür");
 });
 
-test("sosial-video: the news job starts the video workflow every 30 minutes (its cron never fired, 2026-11-22), never twice at once, dispatch only", () => {
+test("sosial-video: the news job starts the video workflow every 15 minutes (owner 2026-11-29; its cron never fired, 2026-11-22), never twice at once, dispatch only", () => {
   const sh = read(".github/scripts/pipeline.sh");
   const at = sh.indexOf("video_loop() {"), loop = sh.slice(at, sh.indexOf("\n}\n", at));
-  assert.ok(at > 0 && loop.includes("- 1020) / 1800 ))"), "30 dəqiqəlik pəncərə, :17 və :47");
+  assert.ok(at > 0 && loop.includes("slot=$(( ($(date +%s) - 1020) / 900 ))"), "15 dəqiqəlik pəncərə");
+  // Pəncərənin başlanğıcı skriptdəki rəqəmlərdən hesablanır: saatda dörd pəncərə — :02, :17, :32, :47 (cron da həmin dəqiqələrdədir).
+  const [, off, len] = loop.match(/slot=\$\(\( \(\$\(date \+%s\) - (\d+)\) \/ (\d+) \)\)/).map(Number);
+  const t0 = Date.UTC(2026, 10, 29, 18, 0, 0) / 1000, starts = new Set();
+  for (let t = t0; t < t0 + 3600; t += 60) starts.add(new Date((Math.floor((t - off) / len) * len + off) * 1000).toISOString().slice(11, 16));
+  assert.deepEqual([...starts], ["17:47", "18:02", "18:17", "18:32", "18:47"], "bir saatın dəqiqələri: əvvəlki saatın :47-si, sonra :02, :17, :32, :47");
+  assert.ok(!loop.includes("1800"), "30 dəqiqəlik pəncərədən rəqəm qalmayıb");
+  // Dəqiqədə bir yalnız yerli hesab: sorğu (siyahı, dispatch) yalnız pəncərə dəyişəndə, döngüdə başqa sorğu yoxdur.
+  assert.equal(loop.match(/gh_t /g).length, 2, "pəncərədə ən çox iki sorğu: siyahı və dispatch");
+  assert.ok(loop.indexOf('if [ "$slot" != "$last" ]; then') < loop.indexOf("gh_t run list") && loop.includes("sleep 60"), "sorğu yalnız yeni pəncərədə");
   assert.ok(loop.includes("gh_t workflow run sosial-video.yml --ref main") && loop.includes('select(.status != "completed"') && loop.includes("--branch main"),
     "yalnız dispatch, main-də gedən iş varsa yox");
   // Dövrə hər saat yenidən başlayır (yaddaşı sıfır): pəncərədə artıq başlamış iş də sayılır (2026-11-23: 04:17 və 04:36).
-  assert.ok(loop.includes("start=$(( slot * 1800 + 1020 ))") && loop.includes("(.createdAt | fromdateiso8601) >= '\"$start\"'"),
+  assert.ok(loop.includes("start=$(( slot * 900 + 1020 ))") && loop.includes("(.createdAt | fromdateiso8601) >= '\"$start\"'"),
     "eyni pəncərədə ikinci iş yoxdur");
   assert.ok(!/GEMINI|PIXABAY|FB_PAGE|curl |node |python/.test(loop), "açar və şəbəkə işi bu döngüdə yoxdur");
   assert.ok(sh.includes("video_loop &\nVIDEO_PID=$!") && sh.includes('kill "$VIDEO_PID"'));
@@ -448,6 +539,15 @@ test("sosial-video.yml: separate, read-only workflow; secrets only in the postin
   assert.match(post, /FB_PAGE_TOKEN: \$\{\{ secrets\.FB_PAGE_TOKEN \}\}/);
   assert.match(wf, /numune tests\/fixtures\/video-xeber\.json video-out/);
   assert.match(wf, /fonts-roboto-unhinted/);
+  // Ubuntu güzgüsü cavab verməsə pəncərə itməsin (iş 46424433903): apt-ın öz təkrarı + 3 cəhd gözləmə ilə — video-arxiv.yml-də də.
+  for (const f of [wf, fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "video-arxiv.yml"), "utf8")]) {
+    const step = f.slice(f.indexOf("- name: ffmpeg və şrift"), f.indexOf("- name:", f.indexOf("- name: ffmpeg və şrift") + 10));
+    assert.match(step, /for n in 1 2 3; do/);
+    assert.equal((step.match(/-o Acquire::Retries=3/g) || []).length, 2, "update və install");
+    assert.match(step, /&& break/);
+    assert.match(step, /sleep \$\(\(n \* 20\)\)/);
+    assert.match(step, /\[ "\$n" = 3 \] && \{ echo "::error::[^"]*"; exit 100; \}/, "3 cəhddən sonra addım yenə düşür — səssiz keçmir");
+  }
   assert.match(wf, /retention-days: 3/);
   assert.match(wf, /timeout-minutes: 25/);
   assert.match(wf, /moov əvvəldə deyil/, "faststart yoxlanır");
@@ -535,7 +635,7 @@ test("sosial-video: weather post text — the weather page link, Open-Meteo CC B
   fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ cover_s: 1.5 }));
   const fb = SV.fbText(x), ig = SV.igText(x);
   // Abunə çağırışı (sahib, 2026-11-25): keçid sətrindən sonra, növün vədi ilə; Instagram-da @ad, Facebook-da «səhifəmizi izləyin».
-  assert.ok(fb.includes("Hava proqnozu hər gün — səhifəmizi izləyin.") && ig.includes("Hava proqnozu hər gün — abunə olun: @8ulduz.az"));
+  assert.ok(fb.includes("Hava proqnozu hər gün — səhifəmizi izləyin: https://www.facebook.com/61596264031461") && ig.includes("Hava proqnozu hər gün — abunə olun: @8ulduz.az"));
   assert.ok(fb.startsWith(`${x.title}\n\nSabah, 25 noyabr, çərşənbə, hava belə olacaq.`));
   assert.ok(fb.includes("\n\nƏtraflı: https://8ulduz.az/bolme/hava/\n\n"), "Facebook: keçid mətndədir");
   for (const t of [fb, ig]) {
@@ -573,7 +673,7 @@ test("sosial-video.yml: the weather video — PR renders both samples; same chec
   assert.match(wf, /node \.github\/scripts\/video-hava\.cjs video-out\/xeber\.json video-out\/video\.mp4/);
   assert.ok(/            \.github\/scripts\/video-hava\.cjs\n/.test(wf) && /            tests\/fixtures\/video-hava\.json\n/.test(wf), "sparse-checkout");
   assert.ok(/      - \.github\/scripts\/video-hava\.cjs\n/.test(wf) && /      - tests\/fixtures\/video-hava\.json\n/.test(wf), "PR yolları");
-  assert.match(wf, /options: \[avtomatik, hava, xeber, maraqli, dunya, x, kanal\]/);   // dunya: dünya videosu (2026-11-26, video-dunya.cjs); kanal: 2026-11-27, video-kanal.cjs
+  assert.match(wf, /options: \[avtomatik, hava, xeber, maraqli, dunya, x, kanal, hesab\]/);   // dunya: dünya videosu (2026-11-26, video-dunya.cjs); kanal: 2026-11-27, video-kanal.cjs
   assert.ok(wf.includes("name: ${{ matrix.tur == 'avto' && 'video-xeber' || format('video-{0}', matrix.tur) }}"), "main-də artefakt video-xeber (tiktok.yml, youtube.yml)");
   assert.equal((wf.match(/artifact: video-xeber/g) || []).length, 2);
   assert.ok(wf.includes("OPEN_METEO_API_KEY: ${{ secrets.OPEN_METEO_API_KEY }}"));

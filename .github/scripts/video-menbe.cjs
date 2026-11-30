@@ -129,14 +129,18 @@ async function indir(url, file, f, referer) {
 const yayim = (a, D = dil()) => Boolean(D.re.yayim && D.re.yayim.test(String(a?.title || "")));
 
 // Xəbərin mənbə videosu: { file, url, sehife, kredit, bytes } və ya null. page: əsas mənbənin artıq oxunmuş səhifəsi.
-async function menbeVideo(a, page, { env = process.env, fetch: f = globalThis.fetch, log = console.log, dir, D = dil() } = {}) {
-  if (env.MENBE_VIDEO === "0" || !a?.sourceUrl) return null;
-  if (env.MENBE_YAYIM !== "1" && yayim(a, D)) { log(`mənbə videosu: yayım kadrı ola bilər (film, serial, klip) — götürülmür: ${a.title}`); return null; }
+// hamisi > 0 (video-futbol.cjs, 2026-11-29: «bütün qollar»): ilk tapılanla dayanmır — hər səhifədən bir fayl, ən çox «hamisi» klip
+// (klip-menbe-N.mp4), siyahı qaytarır. Səhifələr yalnız xəbərin özü və onun hadisə qrupu (alts) — eyni hadisə; futbolda alts-a
+// lentdəki eyni matçın video səhifələri də əlavə olunur (video-futbol.cjs macSehifeleri), klip Gemini-də matça görə yoxlanır.
+async function menbeVideo(a, page, { env = process.env, fetch: f = globalThis.fetch, log = console.log, dir, D = dil(), hamisi = 0 } = {}) {
+  if (env.MENBE_VIDEO === "0" || !a?.sourceUrl) return hamisi ? [] : null;
+  const yig = [], adi = () => (hamisi ? `klip-menbe-${yig.length + 1}.mp4` : FAYL);
+  if (env.MENBE_YAYIM !== "1" && yayim(a, D)) { log(`mənbə videosu: yayım kadrı ola bilər (film, serial, klip) — götürülmür: ${a.title}`); return hamisi ? [] : null; }
   const alts = (Array.isArray(a.alts) ? a.alts : []).filter(x => x?.sourceUrl && x.source);
   const videolu = x => /video/i.test(String(x.title || ""));
   const sehifeler = [{ source: a.source, url: a.sourceUrl, html: page || "" }, ...alts.filter(videolu), ...alts.filter(x => !videolu(x))]
     .map(x => ({ source: x.source, url: x.url || x.sourceUrl, html: x.html || "" }))
-    .filter((x, i, all) => x.source !== "8ULDUZ" && /^https:\/\//.test(x.url) && all.findIndex(y => y.url === x.url) === i).slice(0, SEHIFE_MAX);
+    .filter((x, i, all) => x.source !== "8ULDUZ" && /^https:\/\//.test(x.url) && all.findIndex(y => y.url === x.url) === i).slice(0, hamisi ? Math.max(SEHIFE_MAX, hamisi * 2) : SEHIFE_MAX);
   for (const s of sehifeler) {
     const html = s.html || await oxu(s.url, f);
     if (!html) continue;
@@ -160,18 +164,25 @@ async function menbeVideo(a, page, { env = process.env, fetch: f = globalThis.fe
       // Saytın öz faylı yoxdur: xəbərin içindəki Telegram postunun videosu (video-kanal.cjs tgEmbed — müxalifət yoxlaması, kredit).
       for (const post of telegramlar(parca)) {
         const tg = await require("./video-kanal.cjs").tgEmbed(post, { fetch: f, log, dir, sehife: s.url }).catch(e => { log(`mənbə videosu: Telegram ${post} — ${String(e?.message || e).slice(0, 120)}`); return null; });
-        if (tg) return tg;
+        if (tg && !hamisi) return tg;
+        if (tg) { const ad = adi(); fs.renameSync(path.join(dir, tg.file), path.join(dir, ad)); yig.push({ ...tg, file: ad }); break; }
       }
+      if (hamisi && yig.length >= hamisi) break;
       continue;
     }
     for (const url of fayl.slice(0, 2)) {
-      const err = await indir(url, path.join(dir, FAYL), f, s.url).catch(e => String(e?.message || e).slice(0, 120));
+      const ad = adi();
+      const err = await indir(url, path.join(dir, ad), f, s.url).catch(e => String(e?.message || e).slice(0, 120));
       if (err) { log(`mənbə videosu: ${s.source} — ${err} (${url})`); continue; }
-      const bytes = fs.statSync(path.join(dir, FAYL)).size;
+      const bytes = fs.statSync(path.join(dir, ad)).size;
       log(`mənbə videosu: ${s.source} — ${(bytes / 1e6).toFixed(1)} MB (${url})`);
-      return { file: FAYL, url, sehife: s.url, kredit: s.source, bytes };
+      if (!hamisi) return { file: FAYL, url, sehife: s.url, kredit: s.source, bytes };
+      yig.push({ file: ad, url, sehife: s.url, kredit: s.source, bytes });
+      break;
     }
+    if (hamisi && yig.length >= hamisi) break;
   }
+  if (hamisi) return yig;
   log("mənbə videosu: mənbə səhifələrində götürülə bilən video faylı yoxdur (YouTube/Instagram pəncərəsi və ya video yoxdur)");
   return null;
 }
@@ -188,14 +199,17 @@ function kadrlar(file) {
   return VA.kadrlar(file, kadrPencere(p.dur), p.w, p.h, { say: KADR_SAY, bas: 0.02 }).jpg;
 }
 // Kadrlar Gemini-yə (göstəriş + «Kadr N:» + şəkil): { j } (cavabın JSON-u) və ya { yox: səbəb } (Gemini cavab vermədi, cavab JSON deyil).
-async function kadrSor(prompt, jpg, { env = process.env, fetch: f = globalThis.fetch, log = console.log } = {}) {
-  const parts = [{ text: prompt }];
+// ortuk: klipin faylı — kadr yoxlaması yad örtük tapması ilə bir sorğuda (video-ortuk.cjs birgePrompt; tapma cavabı yaddaşdan götürür).
+async function kadrSor(prompt, jpg, { env = process.env, fetch: f = globalThis.fetch, log = console.log, ortuk = "" } = {}) {
+  const VO = ortuk ? require("./video-ortuk.cjs") : null, birge = Boolean(VO && VO.birgeAcik(env));
+  const parts = [{ text: birge ? VO.birgePrompt(prompt) : prompt }];
   jpg.forEach((b, i) => parts.push({ text: `Kadr ${i + 1}:` }, { inline_data: { mime_type: "image/jpeg", data: Buffer.from(b).toString("base64") } }));
   const raw = await require("./video-ssenari.cjs").gemini(parts, env.GEMINI_API_KEY, f, log, env);
   if (raw == null) return { yox: "Gemini cavab vermir" };
   let j = null;
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
-  return j && typeof j === "object" ? { j } : { yox: "cavab JSON deyil" };
+  if (j && typeof j === "object" && birge) VO.birgeYaz(ortuk, j);
+  return j && typeof j === "object" ? { j } : { yox: "cavab JSON deyil", raw: String(raw).slice(0, 20000) };   // raw: pozulmuş cavabdan oxumaq üçün (video-ortuk.cjs)
 }
 // Mənbənin öz videosu (xəbər videosunun menbeVideo-su, dünya videosu): media qaydasının kadr sahələri (video-qayda.cjs KADR_SETIRLER).
 // Göstəriş sərtdir: əmin olmayanda false. Bank klipi (Pixabay, Pexels) yoxlanmır — onlar xəbərin kadrı deyil.
@@ -204,9 +218,11 @@ const KADR_PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Qısa
 öz videosundandır ({menbe}); üstünə öz başlığımızı, altyazımızı və səsimizi qoyuruq. Aşağıda başlıq, diktorun mətni və videonun {n}
 kadrı var (əvvəlindən sonuna). Videonu media qaydası ilə yoxla:
 ${VQ.KADR_SETIRLER}
+- "uygunsuz": true — yalnız kadrlar başlığın dediyi hadisəni göstərmirsə: başqa hadisə, başqa oyun və ya başlığın əksi (məs. başlıq bir
+  komandanın qələbəsidir, kadrda yalnız rəqibin qolu və sevinci). Hadisənin ümumi görüntüsü uyğundur. Əmin olmayanda false.
 - "sebeb": true olan sahə üçün bir qısa cümlə, {dil}.
 
-Yalnız JSON qaytar: {${VQ.KADR_JSON}, "sebeb": ""}
+Yalnız JSON qaytar: {${VQ.KADR_JSON}, "uygunsuz": false, "sebeb": ""}
 
 Başlıq: {basliq}
 Mətn: {metn}`;
@@ -215,16 +231,27 @@ const kadrPromptOf = (x, n, D = dil()) => KADR_PROMPT.replace("{menbe}", () => c
   .replace(/\{dil\}/g, D.ssenari.dil).replace("{basliq}", () => clean(x?.title)).replace("{metn}", () => clean(x?.text));
 // x: { title, text, source, menbeVideo? } → { dayan: səbəb } (bu video götürülmür), { ok: true } və ya { kecdi: səbəb } (yoxlanmadı:
 // açar, ffmpeg, kadr, Gemini — video gedir).
+// Klip əvvəl yad örtüyə görə rədd edilibsə (video-ortuk.cjs izTap: başqa mənbədən gələn eyni klip) — səbəb, Gemini soruşulmur.
+function izRedd(file, { env = process.env, deps = {} } = {}) {
+  const t = (deps.izTap || require("./video-ortuk.cjs").izTap)(file, { env });
+  return t ? `eyni klip əvvəl rədd edilib (${String(t.sebeb || "").slice(0, 120)}; iz fərqi ${t.mesafe} bit) — Gemini soruşulmadı` : "";
+}
 async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, log = console.log, D = dil(), deps = {} } = {}) {
   if (!env.GEMINI_API_KEY) return { kecdi: "GEMINI_API_KEY yoxdur" };
+  const file = path.join(dir, x?.menbeVideo?.file || FAYL), iz = izRedd(file, { env, deps });
+  if (iz) return { dayan: iz };
   let jpg = [];
-  try { jpg = ((deps.kadrlar || kadrlar)(path.join(dir, x?.menbeVideo?.file || FAYL)) || []).slice(0, KADR_SAY); }
+  try { jpg = ((deps.kadrlar || kadrlar)(file) || []).slice(0, KADR_SAY); }
   catch (e) { return { kecdi: `kadrlar alınmadı: ${String(e?.message || e).slice(0, 120)}` }; }
   if (!jpg.length) return { kecdi: "kadr yoxdur" };
-  const r = await kadrSor(kadrPromptOf(x, jpg.length, D), jpg, { env, fetch: f, log });
+  const r = await kadrSor(kadrPromptOf(x, jpg.length, D), jpg, { env, fetch: f, log, ortuk: file });
   if (r.yox) return { kecdi: r.yox };
   const why = VQ.kadrHokmu(r.j);
-  return why ? { dayan: `${why}${clean(r.j.sebeb) ? ` (${clean(r.j.sebeb).slice(0, 160)})` : ""}` } : { ok: true };
+  if (why) return { dayan: `${why}${clean(r.j.sebeb) ? ` (${clean(r.j.sebeb).slice(0, 160)})` : ""}` };
+  // Klip başlığın dediyini göstərmir (sahib, 2026-11-29): başlıq klipə uyğunlaşdırılmır — xəbər seçimi eyni hadisənin başqa klipinə
+  // baxır (sosial-video.cjs xeberSec), tapılmasa video yoxdur. Futbol montajı (x.futbol: bütün qollar, rəqibinki də) bu sualdan keçmir.
+  if (r.j?.uygunsuz === true && !x?.futbol) return { dayan: `klip başlığın dediyini göstərmir${clean(r.j.sebeb) ? ` (${clean(r.j.sebeb).slice(0, 160)})` : ""}`, uygunsuz: true };
+  return { ok: true };
 }
 
-module.exports = { kadrlar, kadrPencere, KADR_SAY, kadrSor, kadrYoxla, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };
+module.exports = { kadrlar, kadrPencere, KADR_SAY, kadrSor, kadrYoxla, izRedd, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };

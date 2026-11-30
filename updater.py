@@ -277,6 +277,19 @@ PRESIDENT_STRONG = [
 # «Prezidentlər», «prezidentlə», «prezidentlik» də kimin olduğunu demir. «Prezidentin tapşırığı» isə qalır.
 PRESIDENT_WEAK_RX = re.compile(r"(?<!\w)(?:prezident(?!i(?!\w)|in[iəd]|l)|dövlət başçısı|ölkə başçısı)")
 PRESIDENT_WEAK_EXTRA = ["sərəncam", "fərman", "təltif"]
+# Ölkəsiz söz sübut deyil (sahib, 2026-11-29: «bu problem bir daha olmasın! Zuğulbaya yad xəbər düşməsin!»). Bakupost-un «Nazir bu
+# xəbəri prezidentə ağlayaraq çatdırdı» başlığı (Türkiyə Prezidenti, xülasəsi boş) Zuğulbada idi; son 7 günün arxivində başlığında ad
+# olmayan 86 azərbaycanca qeyddən 11-i yad idi (Monteneqro, ABŞ, Gürcüstan, Ermənistan, NVIDIA və klub prezidentləri). Başlıqda yalnız
+# «prezident», «dövlət başçısı», «vitse-prezident», «Ali Baş Komandan», «Prezident Aparatı» varsa xəbər Zuğulbaya yalnız müsbət sübutla
+# düşür: xülasədə, eyni hadisənin qrupunda və ya (yavaş dövrədə oxunan) mətnin girişində ad. Sübut yoxdursa öz adi bölməsində qalır.
+PRESIDENT_UNNAMED = {"ali baş komandan", "prezident aparatı"}
+_CHRONICLE_NAME = (r"(?:prezident\s+(?:cənab\s+)?|(?:müzəffər\s+)?ali\s+baş\s+komandan\s+|dövlət\s+başçısı\s+|ölkə\s+(?:prezidenti|başçısı)\s+)?ilham\s+əliyev"
+                   r"|(?:birinci\s+vitse-prezident\s+|birinci\s+xanım\s+|fondunun\s+prezidenti\s+)?m[eə]hriban\s+əliyeva"
+                   r"|prezident\s+ilham|azərbaycan(?:\s+respublikası(?:nın)?)?\s+prezident|azərbaycan\s+lideri")
+_CHRONICLE_PROOF = re.compile(r"(?<!\w)(?:" + _CHRONICLE_NAME + ")")
+# Mətndə bizim rəhbərdən əvvəl başqa rəhbər keçirsə başlıqdakı «prezident» odur: «Monteneqro Prezidenti … İlham Əliyevin dəvəti ilə».
+_CHRONICLE_OTHER = re.compile(r"prezident|dövlət başçı|ölkə başçı|baş komandan|birinci xanım|(?<!\w)(?:tramp|trump|putin|ərdoğan|makron|zelenski|"
+                              r"paşinyan|tokayev|mirziyoyev|lukaşenko|pezeşkiyan|si szinpin|bayden)")
 # Xarici kontekst: "Braziliyada prezident seçkiləri" kimi xəbərlər Prezident bölməsinə düşməsin
 SOCIAL_FOREIGN = ["dünyada", "в мире", "росси", "москв", "сша", "европ", "турци", "украин", "грузи", "армени", "казахстан", "герман", "франц", "китай"]
 FOREIGN_MARKERS = [
@@ -956,10 +969,9 @@ _ROLE_FOREIGN = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, FOREIGN_MARKE
 _ROLE_POSSESSED = re.compile(r"birinci xan[ıi]m(?:[ıi]|[ıi]n|[ıi]n[ıi]n|[ıi]na|[ıi]n[ıi]|[ıi]nda|[ıi]ndan)(?!\w)")
 _AZ_CONTEXT = re.compile(r"əliyev|aliyev|алиев|azərbaycan|azerbaycan|azerbaijan|азербайдж")
 
-def president_score(blob, lang):
-    """Rəhbərlik balı: şəxs (ad) > vəzifə > ümumi söz. Vəzifə adı («birinci xanım», «birinci vitse-prezident») yalnız
-    Azərbaycanla əlaqə aydın olanda sayılır: yanında və ya mətndə başqa ölkənin adı, yiyəlik şəkilçisi ilə kiminsə xanımı
-    və Azərbaycan/ad yoxdursa — başqa ölkənin rəhbəridir. Ad varsa («Birinci xanım Mehriban Əliyeva Türkiyədə») həmişə bizimdir."""
+def _president_hits(blob, lang):
+    """Güclü göstəricilər. Vəzifə adı («birinci xanım», «birinci vitse-prezident») yalnız Azərbaycanla əlaqə aydın olanda sayılır:
+    yanında və ya mətndə başqa ölkənin adı, yiyəlik şəkilçisi ilə kiminsə xanımı və Azərbaycan/ad yoxdursa — başqa ölkənin rəhbəridir."""
     hits = [w for w in PRESIDENT_STRONG if _rx(w).search(blob)]
     if hits and all(w in PRESIDENT_ROLES for w in hits):
         if lang == "az":
@@ -968,6 +980,32 @@ def president_score(blob, lang):
             foreign = not _AZ_CONTEXT.search(blob)
         if foreign:
             hits = []
+    return hits
+
+def chronicle_named(blob, lang="az"):
+    """Başlıq özü sübutdur: ad, «Azərbaycan Prezidenti», Azərbaycanla bağlı vəzifə adı. Ölkəsiz «Ali Baş Komandan», «Prezident Aparatı»
+    (PRESIDENT_UNNAMED) və ümumi «prezident» sözü sübut deyil."""
+    return any(w not in PRESIDENT_UNNAMED for w in _president_hits(blob, lang))
+
+def chronicle_verdict(text):
+    """Mətn (xülasə, səhifənin girişi) başlıqdakı ölkəsiz «prezident»in kim olduğunu deyirmi.
+    1: bizim Prezidentdir — ad və ya «Azərbaycan Prezidenti» keçir və ondan əvvəl başqa rəhbər (vəzifə sözü, xarici liderin adı) yoxdur;
+    -1: mətndə rəhbərdən söz var, amma birinci bizimki deyil və ya adı yoxdur (kəsilmiş «Prezident İlha…» da) — şübhə;
+    0: rəhbərdən söz yoxdur."""
+    blob = re.sub(r"\s+", " ", norm_az(text or ""))
+    found, other = _CHRONICLE_PROOF.search(blob), _CHRONICLE_OTHER.search(blob)
+    if found and (other is None or other.start() >= found.start()):
+        return 1
+    return -1 if found or other else 0
+
+def chronicle_proof(text):
+    return chronicle_verdict(text) == 1
+
+def president_score(blob, lang):
+    """Rəhbərlik balı: şəxs (ad) > vəzifə > ümumi söz. Vəzifə adı («birinci xanım», «birinci vitse-prezident») yalnız
+    Azərbaycanla əlaqə aydın olanda sayılır (_president_hits). Ad varsa («Birinci xanım Mehriban Əliyeva Türkiyədə») həmişə bizimdir.
+    Bal Zuğulbaya düşmək üçün tək kifayət deyil: ölkəsiz söz üçün categorize əlavə sübut tələb edir (chronicle_named, chronicle_proof)."""
+    hits = _president_hits(blob, lang)
     if hits:
         return 4 + 2 * len(hits)
     if lang != "az" or has_any(blob, FOREIGN_MARKERS):
@@ -986,11 +1024,19 @@ _NOT_SPORT_TRANSFER = re.compile(r"(?<!\w)((?:ses|səs|veri|data|bilgi|dosya|fay
 def _sport_free(text):
     return _NOT_SPORT_TRANSFER.sub(r"\1trans-fer", text)
 
-def categorize(title, desc, lang="az", hint=None, world=False):
+def categorize(title, desc, lang="az", hint=None, world=False, proof=False):
+    """proof: yavaş dövrə bu xəbərin bizim Prezident haqqında olduğunu artıq sübut edib (qrup və ya mətnin girişi, update_chronicle_proofs)."""
     title, desc = _sport_free(norm_az(title)), _sport_free(norm_az(desc))
     # A clear title topic takes precedence over incidental location words.
     title_text = norm_az(title)
-    if president_score(title_text, lang) < 6:
+    # Zuğulba yalnız müsbət sübutla: başlıqda ad yoxdursa («Prezident sərəncam imzaladı», «Ali Baş Komandan…») xülasə və ya yavaş
+    # dövrə kimin prezidenti olduğunu deməlidir. Şübhə varsa xəbər öz adi bölməsində qalır (sahib, 2026-11-29). Xülasənin yalnız lentdə
+    # saxlanan hissəsi (SUMMARY_MAX) oxunur: təzə xəbərin bölməsi ilə sonrakı yenidən təsnifat eyni cavabı verir, uzun mətnin sonundakı
+    # ötəri ad sübut sayılmır.
+    leader = president_score(title_text, lang)
+    if leader and not chronicle_named(title_text, lang) and not (proof or chronicle_proof(_short(desc))):
+        leader = 0
+    if leader < 6:
         if re.search(r"(?<!\w)(?:bürc|qoroskop|гороскоп|burç)", title_text):
             return "Həyat"
         if re.search(r"\b(?:teatr\w*|tamaşa(?:sı(?:nın|na|nı|nda|ndan)?|lar(?:ı|ın|a|da|dan)?)?|premyera\w*|romanı|muzey\w*|mədəniyyətlərarası dialoq)\b", title_text):
@@ -1003,7 +1049,7 @@ def categorize(title, desc, lang="az", hint=None, world=False):
         if cat == "Prezident":
             # Xronikada xəbər özü rəhbərlik haqqında olmalıdır; xülasədəki
             # tarixi arayış və əlaqəli xəbərlərin mətni bunun üçün kifayət deyil.
-            hits = president_score(norm_az(title), lang)
+            hits = leader
             # Başlıqda yalnız ümumi «prezident» sözü var, ölkəni xülasə deyir: «Husilər prezident sarayına...» — «Yəməndə...».
             if 0 < hits < 6 and has_any(blob, FOREIGN_MARKERS) and not _AZ_CONTEXT.search(blob):
                 hits = 0
@@ -1130,8 +1176,8 @@ def is_video(it):
     l = norm_az(it["link"])
     return "/video/" in l or "video" in norm_az(it["title"])
 
-def label_for(title, summary, lang, hint=None, world=False):
-    label = categorize(title, summary, lang, hint, world)
+def label_for(title, summary, lang, hint=None, world=False, proof=False):
+    label = categorize(title, summary, lang, hint, world, proof)
     if label == "Prezident" and lang in ("tr", "en") and not has_any(norm_az(title + " " + summary), PRESIDENT_STRONG):
         label = "Siyasət"
     return label
@@ -1376,11 +1422,16 @@ def telegram_items(channel, host, pages=3, limit=20):
         url = "https://t.me" + more.group(1)
     return out
 
+_JUST_FAILED = threading.local()  # .url: bu axında indicə şəbəkə xətası vermiş lent ünvanı, .err: xətası (fetch_feed_fast qoyur)
+
 def fetch_feed(feed):
     """(mənbə, elementlər, xəta, istifadə olunan url). Xəta qalırsa mənbə uğursuz sayılır."""
     source, url = feed[0], feed[1]
     errors = []
     for candidate in [url] + DIRECT_ALT.get(source, []):
+        if candidate == getattr(_JUST_FAILED, "url", None):  # sürətli dövrə bu ünvanı indicə soruşub: şəbəkə xətası (fetch_feed_fast)
+            errors.append(_JUST_FAILED.err)
+            continue
         try:
             items = _load_direct(candidate)
         except Exception as e:
@@ -1508,9 +1559,18 @@ def fetch_feed_fast(feed, old=None):
                 return {**old, "at": started, "err": None, "fails": 0, "pausedAt": 0}
             if items:
                 return {**entry, "items": items[:FEED_KEEP], "url": used, "at": started, "err": None}
-        except Exception:
-            pass
-    _, items, err, final = fetch_feed(feed)
+        except Exception as e:
+            # Şəbəkə xətası (vaxt aşımı, bağlantı) vermiş ünvan eyni dövrədə bir də soruşulmur (kod auditi 2026-11-29). fetch_feed
+            # əvvəl həmin ünvanı təkrar soruşurdu (10 s), sonra ehtiyata keçirdi: 8 + 10 = 18 s. Ehtiyatı olmayan mənbədə (lentlərin
+            # çoxu) bu, eyni sorğunun təkrarı idi və bir susan lent dövrəni 5–8 saniyədən 20 saniyəyə çıxarırdı (üç dövrə ardıcıl, sonra
+            # 5 dəqiqədən bir). İndi fetch_feed bu ünvanı ötürüb birbaşa ehtiyatlara (DIRECT_ALT, Telegram, Google News) keçir; pozuq XML
+            # və HTTP xətasında əvvəlki kimi yenidən oxuyur (yumşaq oxuyucu, bloklanma yoxlaması). Lent növbəti dövrədə yenə soruşulur.
+            if isinstance(e, OSError) and not isinstance(e, urllib.error.HTTPError):
+                _JUST_FAILED.url, _JUST_FAILED.err = used, _err(e)
+    try:
+        _, items, err, final = fetch_feed(feed)
+    finally:
+        _JUST_FAILED.url = None
     fails = old.get("fails", 0) + 1 if err else 0
     paused = started if fails >= FEED_FAILS_BEFORE_PAUSE else 0
     if err and old.get("items"):
@@ -1527,6 +1587,14 @@ SLOW_ONLY_FEEDS = {f[0] for f in AZ_FEEDS if ".gov.az/" in f[1]} | {"Mia.az", "N
     | {"РБК", "Tengrinews", "Спорт-Экспресс", "Daryo", "NASA", "iXBT", "Naked Science"}
 
 LATE_FEEDS = set()  # bu dövrədə cavab verməyən, köhnə nəticəsi işlədilən lentlər: statusda uğurlu sayılmır
+
+def live_sources(rows):
+    """Bu sürətli dövrədə həqiqətən oxunmuş lentlərin sayı (kod auditi 2026-11-29). Yalnız yavaş dövrədə oxunan lentlər
+    (SLOW_ONLY_FEEDS) sürətli dövrədə həmişə yaddaşdakı nəticə ilə «xətasız, count>0» gəlir, rəsmi səhifələr də oxunmayanda yaddaşdan
+    götürülür: runner-in şəbəkəsi tam kəsiləndə də dövrə «uğurlu» yazılırdı — status.json-da checkedAt hər dəqiqə təzələnir, sayt təzə
+    vaxt göstərir, nəzarətçinin «uğurlu yoxlama yoxdur» xəbərdarlığı (watchdog.yml) heç vaxt işləmirdi. Mənbə sayı (successfulSources)
+    dəyişmir; dəyişən yalnız dövrənin «ok» işarəsidir."""
+    return sum(1 for row in rows if not row.get("error") and row.get("count", 0) > 0 and row.get("name") not in SLOW_ONLY_FEEDS)
 
 def collect_fast():
     """(results, official items, official errors). Heç bir lent dövrəni FAST_BUDGET_S-dən çox saxlamır."""
@@ -1653,6 +1721,203 @@ def load_official_leads(rows):
         entry = cache.get(a.get("sourceUrl"))
         if a.get("source") == "Prezident.az" and isinstance(entry, dict) and entry.get("lead") and entry.get("title") == a.get("title"):
             _OFFICIAL_LEAD[a["sourceUrl"]] = entry["lead"]
+
+
+# ---------------------------------------------------------------- Zuğulba: sübut (yavaş dövrə) ---
+# Başlığında yalnız ölkəsiz rəhbər sözü olan xəbər («Prezident qəbul keçirdi») Zuğulbaya sübutla düşür (categorize). Xülasə sübut deyilsə
+# yavaş dövrə xəbərin səhifəsini oxuyur: girişdə birinci rəhbər bizim Prezidentdirsə xəbər Zuğulbaya keçir, başqasıdırsa heç vaxt.
+# Sürətli dövrə səhifə soruşmur (qırmızı xətt 1): yalnız bu faylı oxuyur. Fayl data/-dadır ki, növbəti işə qalsın (.cache işlə birgə itir).
+CHRONICLE_FILE = OUT_DIR / "zugulba.json"   # {keçid: {"h": başlığın izi, "ok": 0/1, "by": səbəb, "p": səhifənin cavabı, "at": oxunmayan səhifənin vaxtı}}
+CHRONICLE_BATCH, CHRONICLE_THREADS, CHRONICLE_TIMEOUT = 24, 8, 6   # bir yavaş dövrədə ən çox 24 səhifə, 8 paralel, hərəsi 6 saniyə
+CHRONICLE_RETRY, CHRONICLE_UNREAD_TRIES = datetime.timedelta(minutes=30), 2   # oxunmayan səhifə yarım saatdan sonra; iki dəfə oxunmasa sübut yoxdur
+CHRONICLE_PAGE_BYTES, CHRONICLE_LEAD_PARAS, CHRONICLE_LEAD_REACH, CHRONICLE_LEAD_GAP = 400000, 2, 20000, 2500
+_PAGE_META = re.compile(r"<meta\b[^>]*>", re.I)
+_PAGE_META_KEY = re.compile(r"""(?:property|name)\s*=\s*["']([^"']+)["']""", re.I)
+_PAGE_META_VALUE = re.compile(r"""content\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I | re.S)
+_PAGE_CANONICAL = re.compile(r"""<link\b[^>]*rel\s*=\s*["']canonical["'][^>]*>""", re.I)
+_PAGE_HREF = re.compile(r"""href\s*=\s*["']([^"']+)["']""", re.I)
+_PAGE_H1 = re.compile(r"<h1\b[^>]*>(.*?)</h1>", re.I | re.S)
+_PAGE_P = re.compile(r"<p\b[^>]*>(.*?)</p>", re.I | re.S)
+_PAGE_ONLY_LINK = re.compile(r"\s*<a\b[^>]*>.*</a>\s*", re.I | re.S)
+
+
+def _page_key(url):
+    """Ünvanın müqayisə forması: sxem, www, sorğu və son kəsr nəzərə alınmır."""
+    parts = urllib.parse.urlsplit((url or "").strip())
+    return (_host(url), urllib.parse.unquote(parts.path).rstrip("/").lower())
+
+
+def _same_headline_words(title, other):
+    """Başlığın məzmun sözlərinin çoxu (ən azı ikisi, qısa başlıqda hamısı) o biri başlıqda da var."""
+    toks = [t for t in _norm_title(title).split() if len(t) > 3]
+    words = _norm_title(other).split()
+    found = sum(1 for t in toks if any(o[:5] == t[:5] for o in words))
+    return bool(toks) and found >= min(2, len(toks)) and found * 5 >= len(toks) * 3
+
+
+def page_lead(page, url, title):
+    """Xəbər səhifəsinin girişi: başlığın (<h1>) altındakı ilk iki abzas; abzas tapılmasa səhifənin təsviri (og:description).
+    Əmin deyiliksə boş sətir: səhifə bu xəbərin deyil (2026-11-26: bizim.media «Sarvan Cəfərov…» keçidində indi futbol xəbəri açılır),
+    abzas başqa xəbərdəndir (Publika.az səhifənin altına daha üç xəbər düzür, hərəsi öz <h1>-i ilə) və ya yan sütunun başlığıdır."""
+    meta = {}
+    for tag in _PAGE_META.findall(page or ""):
+        key, value = _PAGE_META_KEY.search(tag), _PAGE_META_VALUE.search(tag)
+        if key and value:
+            meta.setdefault(key.group(1).lower(), _clean_text(value.group(1) or value.group(2) or ""))
+    canonical = _PAGE_CANONICAL.search(page or "")
+    canonical = _PAGE_HREF.search(canonical.group(0)) if canonical else None
+    address = meta.get("og:url") or (canonical.group(1) if canonical else "")
+    mine = bool(address) and _page_key(urllib.parse.urljoin(url, html.unescape(address))) == _page_key(url)
+    heads = [(m.end(), _clean_text(m.group(1))) for m in _PAGE_H1.finditer(page or "")]
+    names = [title, *([meta["og:title"]] if mine and meta.get("og:title") else [])]   # sayt başlığı sonradan dəyişə bilər: ünvan eynidirsə xəbər eynidir
+    start = next((end for end, text in heads if any(_same_headline_words(n, text) for n in names)), None)
+    if not mine and start is None and not _same_headline_words(title, meta.get("og:title") or ""):
+        return ""
+    paras = []
+    if start is not None:
+        stop = next((m.start() for m in _PAGE_H1.finditer(page, start)), len(page))
+        last = None
+        for m in _PAGE_P.finditer(page, start, min(stop, start + CHRONICLE_LEAD_REACH + CHRONICLE_LEAD_PARAS * CHRONICLE_LEAD_GAP)):
+            text = _clean_text(m.group(1))
+            if len(text) < 40 or _PAGE_ONLY_LINK.fullmatch(m.group(1)):
+                continue
+            if (last is None and m.start() - start > CHRONICLE_LEAD_REACH) or (last is not None and m.start() - last > CHRONICLE_LEAD_GAP):
+                break
+            paras.append(text)
+            last = m.end()
+            if len(paras) >= CHRONICLE_LEAD_PARAS:
+                break
+    # Təsvir abzaslardan sonra gəlir (Bakupost mətnin yalnız ilk cümləsini <p>-yə qoyur, davamı təsvirdədir); abzasların təkrarıdırsa
+    # əlavə olunmur. Saytın ümumi təsviri («…operativ xəbərləri fasiləsiz çatdırır») sonda olduğu üçün xəbərin öz mətnini örtmür.
+    lead = " ".join(paras)
+    about = meta.get("og:description") or meta.get("description") or ""
+    if about and _norm_title(about) != _norm_title(title) and _norm_title(about)[:60] not in _norm_title(lead):
+        lead = (lead + " " + about).strip()
+    return lead[:1200]
+
+
+def _chronicle_mark(title):
+    return hashlib.sha1((title or "").encode("utf-8")).hexdigest()[:10]
+
+
+def chronicle_candidate(a):
+    """Başlığında yalnız ölkəsiz rəhbər sözü olan yerli azərbaycanca xəbər: Zuğulbaya düşməsi sübutdan asılıdır."""
+    if (a.get("lang") or "az") != "az" or a.get("source") in OFFICIAL_SOURCES or a.get("source") in WORLD_SOURCES or a.get("source") == OWN_SOURCE:
+        return False
+    title = norm_az(a.get("title") or "")
+    return president_score(title, "az") > 0 and not chronicle_named(title, "az")
+
+
+def _chronicle_page(a):
+    """Səhifənin cavabı: 1 / 0 / -1 (chronicle_verdict) və ya None (oxunmadı)."""
+    url = a.get("sourceUrl") or ""
+    if not content_policy.safe_url(url):
+        return 0
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml"})
+        with urllib.request.urlopen(req, timeout=CHRONICLE_TIMEOUT) as r:
+            ctype = (r.headers.get("Content-Type") or "").lower()
+            if ctype and "html" not in ctype and "xml" not in ctype:
+                return 0
+            page = r.read(CHRONICLE_PAGE_BYTES).decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return None if e.code >= 500 or e.code in (403, 429) else 0   # 404/410: xəbər silinib, sübut olmayacaq
+    except Exception:
+        return None
+    try:
+        return chronicle_verdict(page_lead(page, url, a.get("title") or ""))
+    except Exception:   # gözlənilməz səhifə bütün addımı (və növbədəki səhifələri) dayandırmasın: oxunmadı sayılır
+        return None
+
+
+def chronicle_group_proof(alts):
+    """Eyni hadisənin kartında başlığı özü sübut olan mənbə var («İlham Əliyev Estoniyanın xarici işlər nazirini qəbul edib»)."""
+    for alt in alts or []:
+        title = norm_az(alt.get("title") or "") if isinstance(alt, dict) else ""
+        if title and chronicle_named(title, alt.get("lang") or "az") and chronicle_verdict(title) == 1:
+            return True
+    return False
+
+
+def chronicle_summary_verdict(a):
+    """Xülasənin cavabı (chronicle_verdict). Başlığı təkrarlayan xülasə (Bakupost, Reyting.az) heç nə demir: nə sübutdur, nə şübhə."""
+    same = _norm_title(a.get("summary")) == _norm_title(a.get("title"))
+    return chronicle_verdict("" if same else a.get("summary"))
+
+
+CHRONICLE_PROVEN = ("xülasə", "mətn", "qrup")
+
+def chronicle_decide(summary, page, alts):
+    """Namizədin qərarı: «xülasə» / «mətn» / «qrup» — sübut var; «başqa» (mətndə birinci rəhbər bizimki deyil), «yox» (rəhbərdən söz
+    yoxdur), «oxunmadı» — sübut yoxdur. Sıra: xülasə → səhifənin girişi → qrup; şübhə (-1) varsa qrup kömək etmir."""
+    if summary == 1:
+        return "xülasə"
+    if page == 1:
+        return "mətn"
+    if summary == 0 and page in (0, None) and chronicle_group_proof(alts):
+        return "qrup"
+    return "oxunmadı" if page is None else "başqa" if -1 in (summary, page) else "yox"
+
+
+def load_chronicle_proofs():
+    """{keçid: (başlığın izi, sübut varmı)} — sürətli dövrə üçün; yalnız fayl oxunur. Səhifəsi bir dəfə oxunmayan xəbər hələ qərarsızdır
+    (şəbəkə xətası xəbəri bölmədən-bölməyə atmasın); ikinci dəfə də oxunmasa sübut yoxdur."""
+    doc = _read_json(CHRONICLE_FILE, {})
+    return {u: (e.get("h"), bool(e.get("ok"))) for u, e in (doc if isinstance(doc, dict) else {}).items()
+            if isinstance(e, dict) and not (e.get("by") == "oxunmadı" and (e.get("n") or 0) < CHRONICLE_UNREAD_TRIES)}
+
+
+def update_chronicle_proofs(now=None, read=None):
+    """Zuğulba namizədlərinin sübutu (yavaş proses). Sıra: xülasə → səhifənin girişi → eyni hadisənin qrupu. Səhifədə birinci rəhbər
+    başqasıdırsa qrup da kömək etmir. Bir dövrədə ən çox CHRONICLE_BATCH səhifə: əvvəl hazırda Zuğulbada olanlar (yad xəbər tez çıxsın)."""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    read = read or _chronicle_page
+    articles = read_feed()
+    if not articles:
+        return 0
+    cache = _read_json(CHRONICLE_FILE, {})
+    cache = {u: e for u, e in (cache if isinstance(cache, dict) else {}).items() if isinstance(e, dict)}
+    groups = _read_json(GROUPS_FILE, {})
+    groups = groups if isinstance(groups, dict) else {}
+    rows, todo = [], []
+    for a in articles:
+        url = a.get("sourceUrl")
+        if not url or not chronicle_candidate(a):
+            continue
+        mark, old = _chronicle_mark(a.get("title")), cache.get(url) or {}
+        old = old if old.get("h") == mark else {}
+        row = {"a": a, "mark": mark, "summary": chronicle_summary_verdict(a), "page": old.get("p"), "at": old.get("at"), "n": old.get("n") or 0}
+        rows.append(row)
+        if row["summary"] == 1 or row["page"] in (-1, 0, 1):
+            continue
+        at = _parse_dt(row["at"])
+        if at is None or now - at >= CHRONICLE_RETRY:
+            todo.append(row)
+    todo.sort(key=lambda r: r["a"].get("publishedAt") or "", reverse=True)
+    todo.sort(key=lambda r: r["a"].get("category") != "prezident")
+    todo = todo[:CHRONICLE_BATCH]
+    if todo:
+        with ThreadPoolExecutor(max_workers=CHRONICLE_THREADS) as ex:
+            for row, page in zip(todo, ex.map(read, [r["a"] for r in todo])):
+                row["page"], row["at"] = page, None if page is not None else now.isoformat(timespec="seconds")
+                row["n"] = 0 if page is not None else row["n"] + 1
+    kept = {}
+    for row in rows:
+        a, summary, page = row["a"], row["summary"], row["page"]
+        alts = groups.get(a["sourceUrl"]) if isinstance(groups.get(a["sourceUrl"]), list) else a.get("alts")
+        if summary != 1 and page is None and not row["at"]:
+            continue   # səhifə hələ növbədədir: qərar yoxdur (qrup da səhifədən sonra sayılır), xəbər olduğu bölmədə qalır
+        by = chronicle_decide(summary, page, alts)
+        entry = {"h": row["mark"], "ok": int(by in CHRONICLE_PROVEN), "by": by}
+        if page is not None:
+            entry["p"] = page
+        elif row["at"]:
+            entry["at"], entry["n"] = row["at"], row["n"]
+        kept[a["sourceUrl"]] = entry
+    if kept != cache:
+        OUT_DIR.mkdir(parents=True, exist_ok=True)
+        _write_atomic(CHRONICLE_FILE, json.dumps(kept, ensure_ascii=False, separators=(",", ":"), sort_keys=True))
+    return len(todo)
 
 
 _GROUP_ROW_FIELDS = ("source", "sourceUrl", "publishedAt", "title", "summary", "category", "lang", "imageUrl")
@@ -2113,11 +2378,16 @@ def refresh_slow_feeds(limit_s=150):
 def resolve_undated():
     """Tarixsiz lent elementləri: səhifə tarixi yavaş prosesdə tapılır, sürətli dövrə dates.json-dan oxuyur."""
     dates, lookups = load_dates(), DATE_LOOKUPS
+    fails = _read_json(DATE_FAILS_FILE, {})
+    fails = fails if isinstance(fails, dict) else {}
+    seen = set()
     for it in _read_json(UNDATED_FILE, []):
         if lookups <= 0:
             break
-        _, lookups = undated_date(it, dates, lookups)
+        seen.add(it.get("link"))
+        _, lookups = undated_date(it, dates, lookups, fails=fails)
     save_dates(dates)
+    _save_cache(DATE_FAILS_FILE, {k: v for k, v in fails.items() if k in seen and k not in dates})
 
 
 # Bölmə arxivi: lent gündüz 2-3 saat əhatə edir, bölmə səhifəsi isə günlərlə xəbər göstərməlidir.
@@ -2574,6 +2844,26 @@ def story_page(a, sizes=None, related=(), image=None, xron=None):
 def read_story_index():
     return _read_json(STORY_DIR / "index.json", {})
 
+STORY_RECHECK = 1500  # bir dövrədə bugünkü qayda ilə yenidən yoxlanan yazılmış səhifə
+
+def _story_gate(a):
+    """Yazılmış səhifənin sətri bugünkü qaydadan keçirsə təmizlənmiş sətir (alt mənbələri də süzülür), keçmirsə None."""
+    if removed_source(a) or is_negative_about_leadership(a.get("title", ""), a.get("summary", ""), a.get("source")):
+        return None
+    clean, _ = content_policy.enforce([a])
+    return clean[0] if clean else None
+
+def _unproven_chronicle_section(a):
+    """Zuğulba səhifəsinin sətri sübutsuzdursa (başlıqda ad yoxdur, xülasə və alt mənbələr də bizim Prezidenti göstərmir) onun adi
+    bölməsi; sübut varsa və ya səhifə Zuğulbada deyilsə None. Şəbəkə sorğusu yoxdur."""
+    if a.get("category") != "prezident" or not chronicle_candidate(a):
+        return None
+    if chronicle_decide(chronicle_summary_verdict(a), 0, a.get("alts")) in CHRONICLE_PROVEN:
+        return None
+    hint = next((f[3] for f in FEEDS if f[0] == a.get("source")), None)
+    slug = SLUGS.get(label_for(a.get("title", ""), a.get("summary", ""), a.get("lang") or "az", hint, False), "gundem")
+    return None if slug == "prezident" else slug
+
 def write_story_pages(articles, now=None):
     """Əsas xəbərlərin səhifələrini yazır (yalnız yeni və mənbə sayı dəyişən), 30 gündən köhnəni və silinəni götürür.
     Siyahını {id: [vaxt, mənbə sayı, bölmə]} qaytarır."""
@@ -2581,7 +2871,10 @@ def write_story_pages(articles, now=None):
     index = {k: v for k, v in read_story_index().items() if isinstance(v, list) and len(v) >= 2}
     gone = removed_ids()
     # Öz xəbərin (mənbə «8ULDUZ») xeber/<id>/ səhifəsini dərc dövrəsi yazıb: ümumi şablon onun üstünə yazmır, siyahıya da salmır.
-    rows = [a for a in articles if story_worthy(a) and a.get("source") != OWN_SOURCE and not removed_source(a)
+    # Bölməsi dəyişən xəbərin (2026-11-29: sübutsuz qeyd Zuğulbadan öz bölməsinə qayıdır) artıq yazılmış səhifəsi də yenidən yazılır,
+    # «3+ mənbə» şərtini ödəməsə belə: səhifə «Zuğulba Xronikası» başlığı altında qalmır.
+    moved = lambda a: len(index.get(a.get("id")) or []) > 2 and index[a["id"]][2] != (a.get("category") or "gundem") and (a.get("lang") or "az") == "az"
+    rows = [a for a in articles if (story_worthy(a) or moved(a)) and a.get("source") != OWN_SOURCE and not removed_source(a)
             and not is_negative_about_leadership(a.get("title", ""), a.get("summary", ""), a.get("source"))]
     rows, _ = content_policy.enforce(rows)
     try:  # şəkil ölçüsü alınmasa səhifələr əsas şəkillə yazılır
@@ -2599,7 +2892,7 @@ def write_story_pages(articles, now=None):
         n = 1 + len(a.get("alts") or [])
         old = index.get(a["id"])
         xs = xron_checked(a, xc) if xron_on(a) else 0
-        if old and old[1] == n and (STORY_DIR / a["id"] / "index.html").exists():
+        if old and old[1] == n and not moved(a) and (STORY_DIR / a["id"] / "index.html").exists():
             current = (old[3] if len(old) > 3 else 1) >= STORY_VER
             if current and (old[4] if len(old) > 4 else 0) >= xs:
                 continue   # B səhifəsi yeni təsdiq gələndə də yenidən yazılır (xronologiya tamamlanır)
@@ -2627,12 +2920,43 @@ def write_story_pages(articles, now=None):
                 a, image = story_row_from_page(sid, index[sid], (STORY_DIR / sid / "index.html").read_text(encoding="utf-8"))
             except OSError:
                 continue
-            if (not a or a.get("source") == OWN_SOURCE or removed_source(a) or not content_policy.enforce([a])[0]
-                    or is_negative_about_leadership(a.get("title", ""), a.get("summary", ""), a.get("source"))):
+            if not a or a.get("source") == OWN_SOURCE:
                 continue
-            _write_atomic(STORY_DIR / sid / "index.html", story_page(a, None, rows, image), encoding="utf-8")
-            index[sid] = [index[sid][0], index[sid][1], index[sid][2] if len(index[sid]) > 2 else a.get("category") or "gundem", STORY_VER]
+            clean = _story_gate(a)
+            if clean is None:   # bugünkü qaydadan keçmir: səhifə köhnə şablonda qalmır, aşağıda silinir
+                gone = gone | {sid}
+                continue
+            _write_atomic(STORY_DIR / sid / "index.html", story_page(clean, None, rows, image), encoding="utf-8")
+            index[sid] = [index[sid][0], 1 + len(clean.get("alts") or []), index[sid][2] if len(index[sid]) > 2 else clean.get("category") or "gundem", STORY_VER]
             redo -= 1
+            changed = True
+    # QIRMIZI XƏTT 2 (kod auditi 2026-11-29): səhifə yazılanda qapıdan keçir, amma 30 gün saytda qalır. Qayda sonradan dəyişəndə
+    # (mənbə siyahıdan çıxır, sayt qadağan olunur, termin əlavə olunur) lentdən çıxmış xəbərin səhifəsi yenidən yoxlanmırdı: yalnız
+    # sahibin tək-tək çıxardığı id-lər silinirdi. İndi hər dövrə siyahının bir hissəsi səhifənin öz sətrindən yenidən qapıdan keçir
+    # (22 536 səhifə üçün yerli ölçü 10 s; hissə-hissə bir saata tam dövrə). Keçməyən səhifə silinir, alt mənbəsi düşən yenidən
+    # yazılır. Şəbəkə sorğusu yoxdur; oxunmayan səhifəyə toxunulmur.
+    ids, in_feed = sorted(index), {a.get("id") for a in articles}
+    for sid in ids[int(now // 240) % (len(ids) // STORY_RECHECK + 1) * STORY_RECHECK:][:STORY_RECHECK] if ids else []:
+        if sid in gone:
+            continue
+        try:
+            a, image = story_row_from_page(sid, index[sid], (STORY_DIR / sid / "index.html").read_text(encoding="utf-8"))
+        except OSError:
+            continue
+        if not a or a.get("source") == OWN_SOURCE:
+            continue
+        clean = _story_gate(a)
+        if clean is None:
+            gone = gone | {sid}
+            continue
+        # Lentdən çıxmış Zuğulba səhifəsi (sahib, 2026-11-29): başlığında ad olmayan və sübutu olmayan qeyd öz adi bölməsinə keçir.
+        # Lentdəki sətrin qərarı yavaş dövrədədir (yuxarıda yazılır); burada yalnız səhifənin öz sətri var: xülasə və alt mənbələr.
+        section = _unproven_chronicle_section(clean) if sid not in in_feed else None
+        if section or len(clean.get("alts") or []) != len(a.get("alts") or []):
+            if section:
+                clean = dict(clean, category=section)
+            _write_atomic(STORY_DIR / sid / "index.html", story_page(clean, None, rows, image), encoding="utf-8")
+            index[sid] = [index[sid][0], 1 + len(clean.get("alts") or []), section or (index[sid][2] if len(index[sid]) > 2 else "gundem"), *index[sid][3:]]
             changed = True
     for sid in list(index):
         if now - index[sid][0] > STORY_KEEP_S or sid in gone:
@@ -2795,6 +3119,21 @@ def write_digest(articles, stories=None, now=None):
     index = read_digest_index()
     have = {e.get("slug") for e in index}
     changed = False
+    # QIRMIZI XƏTT 2 (kod auditi 2026-11-29): buraxılış bir dəfə yazılır və 90 gün qalır. Sahibin sonradan çıxardığı xəbər
+    # (content_policy REMOVED) lentdən, arxivdən və xəbər səhifələrindən silinir, icmalın səhifəsində və index.json-da isə qalırdı.
+    # Səhifə xəbərlərin sətirləri olmadan yenidən qurula bilmir, ona görə belə buraxılış bütöv silinir (nadir hal: çıxarılan xəbər
+    # həm də günün ən çox yazılan 10 xəbərindən olmalıdır). Buraxılışın vaxtı hələ keçməyibsə (DIGEST_LATE_H) aşağıda həmin xəbərsiz
+    # yenidən yazılır: çıxarılan xəbər artıq lentdə yoxdur.
+    gone = removed_ids()
+    for e in [e for e in index if gone & set(e.get("ids") or [])]:
+        for p in (DIGEST_DIR / e["slug"] / "index.html", DIGEST_DIR / e["slug"]):
+            try:
+                p.unlink() if p.is_file() else p.rmdir()
+            except OSError:
+                pass
+        index.remove(e)
+        have.discard(e.get("slug"))
+        changed = True
     for key, hour, label, hours in DIGEST_EDITIONS:
         at = local.replace(hour=hour, minute=0, second=0, microsecond=0)
         slug = f"{at:%Y-%m-%d}-{key}"
@@ -2876,7 +3215,9 @@ def update_archive(now=None):
         ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
         _write_atomic(path, json.dumps({"at": now, "grouped": 2, "articles": kept}, ensure_ascii=False, separators=(",", ":")))
         for old in aliases:  # köhnə fayl boşalır: növbəti dəfə eyni xəbər yenidən köçürülməsin
-            if old.exists():
+            # Artıq boş olan fayl yenidən yazılmır (kod auditi 2026-11-29): arxiv/sehiyye.json və texnologiya.json hər saat yalnız
+            # yeni «at» ilə yazılırdı — main-ə hər saat iki boş dəyişiklik.
+            if old.exists() and (_read_json(old, {}).get("articles") if isinstance(_read_json(old, {}), dict) else True):
                 _write_atomic(old, json.dumps({"at": now, "articles": []}, separators=(",", ":")))
     _save_cache(ARCHIVE_OG_FILE, images)
 
@@ -3226,7 +3567,7 @@ def slow_cycle():
     # SOCIAL_LOOP: rəsmi hesabların yazıları pipeline.sh-in social_loop-unda hər dəqiqə yığılır (--social), burada yox.
     social = [] if os.environ.get("SOCIAL_LOOP") else [update_social]
     # update_own_news: yalnız OZ_DERC=1 ilə işləyir (yuxarıda); məzənnədən sonra, çünki təzə data/markets.json-u oxuyur.
-    steps = [update_official_leads, compute_groups, update_markets, update_own_news, resolve_undated, record_time_origins, verify_source_times, *social, update_video, update_football, update_live_scores, update_sports,
+    steps = [update_official_leads, compute_groups, update_chronicle_proofs, update_markets, update_own_news, resolve_undated, record_time_origins, verify_source_times, *social, update_video, update_football, update_live_scores, update_sports,
              lambda: fill_og_images(drop_dead_images(articles)), retire_reader, refresh_slow_feeds, update_city_data, write_public, update_archive, update_team_pages]
     for step in steps:
         try:
@@ -3339,7 +3680,12 @@ def get_commodities():
     for mid in ("XAU", "XAG"):
         try:
             p = fetch_json(f"https://api.gold-api.com/price/{mid}")["price"]
-            res[mid] = {"value": p, "prev": (res.get(mid) or {}).get("prev"), "src": "gold-api.com"}
+            # Dəyişmə eyni alətin dəyişməsi olmalıdır (kod auditi 2026-11-29). Əvvəl qiymət spot, «əvvəlki bağlanış» isə Yahoo-nun
+            # fyuçersi idi: fərq iki alətin arasındakı fərqi də sayırdı (2026-11-29: qızıl +2,40% göstərilirdi, fyuçersin öz
+            # dəyişməsi +2,91%; gümüş 6,64% / 7,80%). İndi spot qiymətin əvvəlki günü fyuçersin günlük dəyişmə faizi ilə hesablanır;
+            # fyuçers alınmayıbsa dəyişmə yazılmır.
+            fut = res.get(mid) or {}
+            res[mid] = {"value": p, "prev": p * fut["prev"] / fut["value"] if fut.get("prev") and fut.get("value") else None, "src": "gold-api.com"}
         except Exception:
             pass
     if "BTC" not in res:
@@ -3714,8 +4060,9 @@ _SOC_SHARE_RX = re.compile(r"paylaş", re.I)
 _SOC_LEADER = ("prezident", "Prezident İlham Əliyev")
 _SOC_LADY = ("birinci-xanim", "Mehriban Əliyeva")
 
-def social_author(title):
-    """Paylaşımın müəllifi. Dövlət başçısının adına başqasının sözü yazılmasın: «ABŞ prezidenti», «Azercell prezidenti» sayılmır."""
+def social_author(title, proven=True):
+    """Paylaşımın müəllifi. Dövlət başçısının adına başqasının sözü yazılmasın: «ABŞ prezidenti», «Azercell prezidenti» sayılmır.
+    proven: xəbər Zuğulbadadır (bizim Prezident olduğu sübut olunub). Sübutsuz «Prezident paylaşım etdi» başlığı kiminsə adına yazılmır."""
     t = norm_az(title)
     if re.search(r"ilham əliyev|azərbaycan prezident", t):
         return _SOC_LEADER
@@ -3723,7 +4070,7 @@ def social_author(title):
         return _SOC_LADY
     if re.search(r"birinci xanım|birinci vitse-prezident", t) and not _ROLE_FOREIGN.search(t):
         return _SOC_LADY
-    if PRESIDENT_WEAK_RX.search(t) and not has_any(t, FOREIGN_MARKERS):
+    if proven and PRESIDENT_WEAK_RX.search(t) and not has_any(t, FOREIGN_MARKERS):
         return _SOC_LEADER
     return None
 
@@ -3738,7 +4085,7 @@ def social_from_news(articles, now=None, window_h=3.0):
         title = a.get("title") or ""
         if not _SOC_SHARE_RX.search(title) or _SOC_SKIP_RX.search(title):
             continue
-        who = social_author(title)
+        who = social_author(title, a.get("category") == "prezident")
         if not who:
             continue
         net = next((n for n, rx in _SOC_NET if rx.search(title)), "X")
@@ -4538,18 +4885,18 @@ def _live_due(old, now_dt):
     return False
 
 
-def merge_live_fallback(rows, fresh, today):
-    """Ehtiyat mənbənin (OpenLigaDB: yalnız Bundesliqa və ÇL, yalnız bu gün) sətirləri əvvəlki sətirlərin üstünə. Kod auditi
+def merge_live_fallback(rows, fresh):
+    """Ehtiyat mənbənin (OpenLigaDB: yalnız Bundesliqa və ÇL, bu gün və gecəyarısını keçən oyun) sətirləri əvvəlki sətirlərin üstünə. Kod auditi
     2026-11-29: əvvəl ehtiyat cavab bütün siyahını əvəz edirdi — football-data.org bir dəfə cavab verməyəndə (429, vaxt aşımı)
     qalan 11 turnirin və başqa günlərin oyunları data/canli.json-dan silinirdi və növbəti uğurlu sorğuya qədər (15 dəqiqəyədək)
-    qayıtmırdı. İndi yalnız ehtiyat mənbənin bu gün sətir verdiyi turnirin bugünkü sətirləri əvəzlənir, qalanı yerində qalır."""
+    qayıtmırdı. İndi yalnız ehtiyat mənbənin sətir verdiyi turnirin həmin günkü (Bakı vaxtı) sətirləri əvəzlənir, qalanı yerində qalır."""
     def day(row):
         try:
             return datetime.datetime.fromisoformat(str(row.get("t") or "")).astimezone(BAKU).date().isoformat()
         except ValueError:
             return ""
-    covered = {r.get("c") for r in fresh}
-    return [r for r in rows if not (r.get("c") in covered and day(r) == today)] + list(fresh)
+    covered = {(r.get("c"), day(r)) for r in fresh}
+    return [r for r in rows if (r.get("c"), day(r)) not in covered] + list(fresh)
 
 
 def update_live_scores():
@@ -4579,7 +4926,7 @@ def update_live_scores():
         except Exception as e:  # açar ünvana və loga düşmür: yalnız xətanın növü
             print("  ! canlı hesab:", getattr(e, "code", "") or type(e).__name__)
             try:
-                main_rows, touched = merge_live_fallback(main_rows, openliga_live(today.isoformat(), now_dt), today.isoformat()), True
+                main_rows, touched = merge_live_fallback(main_rows, openliga_live(today.isoformat(), now_dt)), True
             except Exception as e2:
                 print("  ! canlı hesab (OpenLigaDB):", type(e2).__name__)
     af = old.get("af") if (old.get("af") or {}).get("day") == today.isoformat() else {"day": today.isoformat(), "used": 0}
@@ -4687,20 +5034,35 @@ def _af_due(af, rows, now_dt):
     return "live" if last is None or now_dt - last >= gap else None
 
 
+OPENLIGA_LATE = datetime.timedelta(hours=4)   # dünən (Bakı vaxtı) başlamış oyun bu qədər «gecəyarısını keçən oyun» sayılır
+
+
 def openliga_live(today, now_dt):
-    """football-data.org alınmayanda Bundesliqa və ÇL-in bu günkü oyunları OpenLigaDB-dən (açarsız, ODbL)."""
-    rows = []
+    """football-data.org alınmayanda Bundesliqa və ÇL-in bu günkü oyunları OpenLigaDB-dən (açarsız, ODbL). Gün Bakı vaxtı ilədir,
+    Avropanın axşam oyunu isə gecəyarısını keçir (Bundesliqa 20:30 CET = Bakı 23:30). 2026-11-30: belə oyun 00:00-dan sonra
+    «dünənki» sayılıb oxunmurdu — hesabı donurdu, günün ilk sorğusunda isə fayla düşmürdü (LiveScores testi də Bakı vaxtı
+    00:00–01:00 arasında düşürdü). İndi turnirin dünənki oyunlarından biri son OPENLIGA_LATE ərzində başlayıbsa, həmin turnirin
+    dünənki oyunları da qaytarılır (merge_live_fallback turnirin gününü bütöv əvəz edir, ona görə günün hamısı)."""
+    yesterday = (datetime.date.fromisoformat(today) - datetime.timedelta(days=1)).isoformat()
+    rows, late = [], set()
     for code, league in (("BL1", "bl1"), ("CL", "ucl")):
         for m in _openliga_json(f"getmatchdata/{league}"):
             try:
                 when = datetime.datetime.fromisoformat(str(m.get("matchDateTimeUTC") or "").replace("Z", "+00:00"))
             except ValueError:
                 continue
-            if when.astimezone(BAKU).date().isoformat() != today:
+            day = when.astimezone(BAKU).date().isoformat()
+            if day not in (today, yesterday):
                 continue
             names = [_OPENLIGA_CLUBS.get((m.get(k) or {}).get("teamId"), (str((m.get(k) or {}).get("teamName") or "").strip(),))[0] for k in ("team1", "team2")]
             if not all(_LIVE_NAME.fullmatch(n) for n in names):
                 continue
+            # Başlamasından 3 saat keçmiş, «bitdi» işarəsi olmayan oyun (təxirə salınıb və ya mənbə gecikir) göstərilmir (kod auditi
+            # 2026-11-29): əvvəl belə oyun bütün gün «canlı 0:0» qalırdı.
+            if not m.get("matchIsFinished") and now_dt - when > datetime.timedelta(hours=3):
+                continue
+            if day == yesterday and now_dt - when <= OPENLIGA_LATE:
+                late.add(code)
             status = "ft" if m.get("matchIsFinished") else "live" if when <= now_dt else "ns"
             row = {"c": code, "t": when.isoformat(timespec="seconds"), "s": status, "h": names[0], "a": names[1]}
             goals = m.get("goals") or []
@@ -4711,8 +5073,8 @@ def openliga_live(today, now_dt):
                 last = goals[-1] if goals else {"scoreTeam1": 0, "scoreTeam2": 0}
                 if isinstance(last.get("scoreTeam1"), int) and isinstance(last.get("scoreTeam2"), int):
                     row.update(hs=last["scoreTeam1"], **{"as": last["scoreTeam2"]})
-            rows.append(row)
-    return rows
+            rows.append((day, row))
+    return [row for day, row in rows if day == today or row["c"] in late]
 
 
 # Komanda səhifələri (#/komanda/<liga>/<ad>). Məlumat ayrı fayllardadır (data/futbol/), yalnız o səhifə açılanda yüklənir və
@@ -5613,7 +5975,10 @@ def match_live(g, doc, rows):
             h, a = side(g["home"], r["a" if swap else "h"]), side(g["away"], r["h" if swap else "a"])
             if not (h and a and (h + a >= 3 or abs(r["t"] - kick) <= datetime.timedelta(minutes=15))):
                 continue
-            key = (_LIVE_RANK[r["s"]], h + a, not swap)
+            # Əvvəl adın gücü, sonra vəziyyət (kod auditi 2026-11-29). Əvvəl vəziyyət birinci idi: eyni saatda başlayan başqa oyunun
+            # «bəlkə» sətri («Man City – Newcastle United» üçün «Leicester City – Man United»: ortaq «City» və «United») öz sətrindən
+            # irəlidədirsə (bitib, bizimki gedir; gedir, bizimki gecikir) onun hesabı yazılırdı. Güclü uyğunluq varsa zəif sayılmır.
+            key = (h + a >= 3, _LIVE_RANK[r["s"]], h + a, not swap)
             if best is None or key > best[0]:
                 best = (key, r, swap)
     if best is None or best[1]["s"] == "ns":
@@ -7644,7 +8009,7 @@ def _fetch_page_date(url):
                 return ""
             return parse_page_date(r.read(150000))
     except Exception:
-        return ""
+        return None   # şəbəkə xətası: «səhifədə tarix yoxdur» ("") ilə eyni deyil (undated_date)
 
 def load_dates():
     try:
@@ -7665,9 +8030,14 @@ def save_dates(cache, now=None, keep_days=10, limit=1500):
     except Exception as e:
         print("  ! tarix keşi:", type(e).__name__)
 
-def undated_date(it, cache, budget, now=None, max_age_days=5):
+DATE_FAILS_FILE = CACHE_DIR / "date_fails.json"   # {keçid: səhifəsi şəbəkə xətası ilə oxunmayan cəhdlərin sayı}; yalnız runner-də
+DATE_FETCH_TRIES = 3
+
+def undated_date(it, cache, budget, now=None, max_age_days=5, fails=None):
     """Lentdə tarixi olmayan element üçün (ISO, qalan büdcə). Boş ISO — element bu dövrədə buraxılır.
-    Sıra: ünvan tarixi köhnədirsə atılır; keş; səhifə sorğusu (büdcə daxilində); ünvan tarixi; ilk görülmə vaxtı."""
+    Sıra: ünvan tarixi köhnədirsə atılır; keş; səhifə sorğusu (büdcə daxilində); ünvan tarixi; ilk görülmə vaxtı.
+    fails (kod auditi 2026-11-29): səhifə şəbəkə xətası ilə oxunmayanda «ilk görülmə vaxtı» dərhal yazılmır — əvvəl bir vaxt aşımı
+    köhnə yazıya həmişəlik «indi» tarixi verirdi və o, lentin başına təzə xəbər kimi düşürdü. DATE_FETCH_TRIES cəhdədək gözlənilir."""
     now = now or datetime.datetime.now(datetime.timezone.utc)
     link = it.get("link") or ""
     hint = url_date_hint(link, it.get("image") or "")
@@ -7678,6 +8048,10 @@ def undated_date(it, cache, budget, now=None, max_age_days=5):
     if budget <= 0:
         return "", budget  # büdcə bitdi: növbəti dövrədə
     iso = _fetch_page_date(link)
+    if iso is None and fails is not None and not hint:
+        fails[link] = fails.get(link, 0) + 1
+        if fails[link] < DATE_FETCH_TRIES:
+            return "", budget - 1   # səhifə oxunmadı: növbəti dövrədə yenə (büdcə sayılır: susan sayt növbəni tutmasın)
     if not iso and hint:
         hinted = datetime.datetime(hint.year, hint.month, hint.day, 12, 0, tzinfo=BAKU)
         iso = _norm_iso(min(hinted, now))
@@ -7695,6 +8069,7 @@ def fill_og_images(articles, limit=120):
     except Exception:
         cache = {}
     previous_meta = cache.pop("_meta", {})
+    read_keys = set(cache)   # oxunan andakı açarlar: yazmazdan əvvəl --og prosesinin arada əlavə etdikləri bununla tapılır
     retry_after = previous_meta.get("retryAfter", {}) if isinstance(previous_meta, dict) else {}
     now_ts = datetime.datetime.now(datetime.timezone.utc).timestamp()
     for k in [k for k, v in cache.items() if v and _is_generic_img(v)]:
@@ -7756,6 +8131,22 @@ def fill_og_images(articles, limit=120):
     # şəkilsiz qayıdır, hər yavaş dövrədə eyni 50 səhifə yenidən sorğulanırdı (2026-10-31).
     keep |= set([k for k in cache if k not in keep][-OG_KEEP_OUTSIDE:])
     trimmed = {k: v for k, v in cache.items() if k in keep}
+    # Təzə şəkil prosesi (--og, 30 saniyədən bir) bu faylı arada yazır (kod auditi 2026-11-29): burada fayl əvvəldə oxunur, 120-dək səhifə
+    # soruşulur (dəqiqəyədək), sonra bütöv yazılırdı — arada tapılan şəkillər və onların «yenidən soruşma» vaxtları silinir, təzə
+    # xəbər bir dövrə də şəkilsiz qalır və səhifəsi yenidən soruşulurdu. Yazmazdan əvvəl fayl bir də oxunur: bizdə olmayan açar və
+    # bizdə boş olan şəkil ondan götürülür (fill_fresh_og da belə birləşdirir).
+    latest = _read_json(OG_FILE, {})
+    latest = latest if isinstance(latest, dict) else {}
+    for k, v in latest.items():
+        if k != "_meta" and isinstance(v, str) and (k not in read_keys or (v and k in trimmed and not trimmed[k])):
+            trimmed[k] = v
+            if v:
+                retry_after.pop(k, None)
+    late_retry = (latest.get("_meta") or {}).get("retryAfter") if isinstance(latest.get("_meta"), dict) else None
+    for k, t in (late_retry if isinstance(late_retry, dict) else {}).items():
+        if k not in read_keys and not trimmed.get(k):
+            retry_after[k] = t
+    keep |= set(trimmed)
     # Diaqnostika (loglara girişsiz): neçə xəbər şəkilsizdir, bu dövrədə neçəsi sorğulandı və tapıldı
     trimmed["_meta"] = {"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                         "todo": len(todo), "batch": len(batch), "found": sum(1 for i in found if i), "error": err,
@@ -7946,19 +8337,35 @@ def main(fast=False):
     if fast:
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
         RELABEL_MARK.touch()
+    # Zuğulba sübutları (yavaş dövrə yazır, update_chronicle_proofs): yalnız fayl oxunur, şəbəkə sorğusu yoxdur.
+    proofs = load_chronicle_proofs()
+    def relabeled(a, proof):
+        lbl = label_for(a.get("title", ""), a.get("summary", ""), a.get("lang") or "az",
+                        "Bölgələr" if a.get("sourceUrl") in region_links else hints.get(a.get("source")),
+                        a.get("source") in WORLD_SOURCES, proof)
+        if a.get("source") in ("Prezident.az", "Mehriban Əliyeva"):
+            lbl = "Prezident"
+        return SLUGS.get(lbl, "gundem")
+    def proven(a):
+        """Yavaş dövrənin qərarı (True/False); qərar yoxdursa None."""
+        mark, ok = proofs.get(a.get("sourceUrl")) or (None, None)
+        return ok if mark is not None and mark == _chronicle_mark(a.get("title")) else None
     for a in old if relabel else []:
         if a.get("source") == "AZƏRTAC Regionlar":  # köhnə saxta mənbə adı (lent ümumi lentin eynisi idi)
             a["source"] = "AZƏRTAC"
         # köhnə xəbərlərin dili yoxdursa — avtomatik təyin et (süzgəcin düzgün işləməsi üçün)
         if not a.get("lang") or a.get("lang") == "az":
             a["lang"] = detect_lang(a.get("title", ""), a.get("summary", ""), a.get("lang") or "")
-        # köhnə xəbərləri də yenilənmiş qaydalarla yenidən kateqoriyalaşdır
-        lbl = label_for(a.get("title", ""), a.get("summary", ""), a["lang"],
-                        "Bölgələr" if a.get("sourceUrl") in region_links else hints.get(a.get("source")),
-                        a.get("source") in WORLD_SOURCES)
-        if a.get("source") in ("Prezident.az", "Mehriban Əliyeva"):
-            lbl = "Prezident"
-        a["category"] = SLUGS.get(lbl, "gundem")
+        # köhnə xəbərləri də yenilənmiş qaydalarla yenidən kateqoriyalaşdır. Zuğulba namizədinin (başlıqda ad yoxdur) qərarı yavaş
+        # dövrədədir: qərar hələ yoxdursa xəbər olduğu bölmədə qalır (yaddaş itsə Zuğulba boşalmasın), qərar çıxan kimi aşağıda keçir.
+        ok = proven(a)
+        a["category"] = relabeled(a, a.get("category") == "prezident" if ok is None else ok)
+    # Yavaş dövrənin yeni qərarı hər dövrə tətbiq olunur (yalnız qərarı olan sətirlər: bir neçə lüğət axtarışı): sübutu tapılan xəbər
+    # Zuğulbaya keçir, sübutu olmayan (səhifədə başqa ölkənin rəhbəri) oradan öz bölməsinə qayıdır. Xəbər itmir.
+    for a in old if proofs else []:
+        ok = proven(a)
+        if ok is not None and ok != (a.get("category") == "prezident"):
+            a["category"] = relabeled(a, ok)
     old = [a for a in old if not foreign_about_azerbaijan(a.get("source"), a.get("category"), a.get("title", ""), a.get("summary", ""))]
     for a in old:
         a["sourceUrl"] = fix_source_link(a.get("sourceUrl"))
@@ -8116,6 +8523,7 @@ def main(fast=False):
             except Exception as e:
                 errors.append(f"{source} (element): {type(e).__name__}")
     errors.extend(off_errors)
+    live = live_sources(source_rows) if fast else None   # rəsmi səhifələrin sətirləri əlavə olunmazdan əvvəl: yalnız lentlər
     source_rows.extend(official_source_rows(off_items, off_errors))
     for source, dlang, hint, force, it in off_items:
         try:
@@ -8147,7 +8555,11 @@ def main(fast=False):
     # Tarixə görə birgə sıralama. Əvvəl «yeni» (bu dövrədə ilk dəfə görülən) xəbərlər köhnələrdən qabaq gəlirdi;
     # limitdən kənarda qalan köhnə xəbərlər növbəti dövrədə yenidən «yeni» sayılıb siyahını hər dəfə dəyişirdi
     # (813-dən yalnız ~50 xəbər dövrədən dövrəyə qalırdı; og keşi və qruplar daim sıfırlanırdı).
-    for a in sorted(new_items + old, key=lambda x: x.get("publishedAt") or "", reverse=True):
+    # Eyni vaxtlı xəbərlərdə lentdə olan qabaqdadır (old + new_items; sıralama sabitdir). Kod auditi 2026-11-29: «yeni» qabaqda idi və
+    # bütün elementlərinə eyni vaxt yazan lentdə (Hürriyet, NTV Spor: hamısı «04:00») həddən kənarda qalan xəbər növbəti dövrədə
+    # «yeni» kimi qayıdıb lentdəkinin yerini tuturdu, o da sonrakı dövrədə geri qayıdırdı: canlı latest.json-da 5 dəqiqədə 221
+    # sətirdən 41-i (39-u türkcə) hər dəqiqə lentdən çıxıb-qayıdırdı.
+    for a in sorted(old + new_items, key=lambda x: x.get("publishedAt") or "", reverse=True):
         if a["sourceUrl"] in dseen:
             continue
         # Zuğulba xronikası mənbə limitinə düşmür: öz limiti var (60 gün, 120 xəbər, aşağıda). Əvvəl APA/Report-un köhnə
@@ -8217,7 +8629,8 @@ def main(fast=False):
     stats["articles"], stats["policyDropped"] = len(articles), dropped
     save_sources(source_rows)
     successful = sum(1 for row in source_rows if not row.get("error") and row.get("count", 0) > 0)
-    result = {"ok": successful > 0 and bool(articles), "successful": successful, "total": len(source_rows), "stats": stats}
+    # Sürətli dövrədə «uğur» bu dövrədə həqiqətən oxunmuş lentdir (live_sources): yalnız yaddaşdakı nəticələrlə dövrə uğurlu sayılmır.
+    result = {"ok": (successful if live is None else live) > 0 and bool(articles), "successful": successful, "total": len(source_rows), "stats": stats}
     if not successful:
         print("Heç bir xəbər mənbəyi işləmədi — əvvəlki xəbər lenti saxlanıldı")
         return result

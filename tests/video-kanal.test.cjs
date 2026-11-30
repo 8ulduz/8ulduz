@@ -59,8 +59,9 @@ function net({ yaz = () => BESIKTAS, s = { "modern_azz": KANAL }, ig = IG, seen 
       const j = yaz(p);
       return j == null ? { ok: false, status: 400, json: async () => ({}) } : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(j) }] } }] }) };
     }
-    const tg = url.match(/^https:\/\/t\.me\/s\/([A-Za-z0-9_]+)$/);
-    if (tg) return s[tg[1]] ? { ok: true, status: 200, text: async () => s[tg[1]] } : { ok: false, status: 404, text: async () => "" };
+    // «?before=<nömrə>» — kanalın əvvəlki səhifəsi (əl ilə seçim): s["<kanal>?before"].
+    const tg = url.match(/^https:\/\/t\.me\/s\/([A-Za-z0-9_]+)(\?before=\d+)?$/), tk = tg ? `${tg[1]}${tg[2] ? "?before" : ""}` : "";
+    if (tg) return s[tk] ? { ok: true, status: 200, text: async () => s[tk] } : { ok: false, status: 404, text: async () => "" };
     if (url.startsWith("https://graph.facebook.com/")) {
       const u = new URL(url), h = (u.searchParams.get("fields").match(/business_discovery\.username\(([^)]+)\)/) || [])[1];
       return { ok: true, json: async () => ig[h] || { error: { message: "not found", code: 100 } } };
@@ -319,13 +320,17 @@ test("kanal: Instagram — Business Discovery with our key; only reels with a fi
 });
 
 test("kanal: its own pace per platform, counted in the daily 30 and the common gap; TELEGRAM_VIDEO=0 / INSTAGRAM_VIDEO=0 switch it off; VIDEO_TUR=kanal runs it now", async () => {
-  assert.deepEqual(K.options({}), { telegram: { on: true, perDay: 6, gapMin: 90, maxAgeH: 12 }, instagram: { on: true, perDay: 6, gapMin: 120, maxAgeH: 48 } });
-  const o = K.options({}), sec = NOW / 1000;
+  // 2026-11-30 (düstur: Azərbaycan hadisəsi saatda 2–3): Telegram 16/gün, ara 30; Instagram 16/gün, ara 45 (29 noyabr: 10/45 və 10/60).
+  assert.deepEqual(K.options({}), { telegram: { on: true, perDay: 16, gapMin: 30, maxAgeH: 12 }, instagram: { on: true, perDay: 16, gapMin: 45, maxAgeH: 48 } });
+  // Mexanika köhnə rəqəmlərlə (VIDEO_TEZLIK=kohne — 2026-11-29-dək standart).
+  const KOHNE = { VIDEO_TEZLIK: "kohne" };
+  assert.deepEqual(K.options(KOHNE), { telegram: { on: true, perDay: 6, gapMin: 90, maxAgeH: 12 }, instagram: { on: true, perDay: 6, gapMin: 120, maxAgeH: 48 } });
+  const o = K.options(KOHNE), sec = NOW / 1000;
   assert.deepEqual(K.sira({ tv: {}, iv: {} }, NOW, o), ["telegram", "instagram"]);
   assert.deepEqual(K.sira({ tv: {}, iv: { a: sec - 200 * 60 }, }, NOW, o), ["telegram", "instagram"]);
   assert.deepEqual(K.sira({ tv: { a: sec - 100 * 60 }, iv: { b: sec - 200 * 60 } }, NOW, o), ["instagram", "telegram"], "ən çoxdan videosu olmayan əvvəl");
   assert.match(K.due({ tv: { a: sec - 60 * 60 }, iv: { b: sec - 60 * 60 } }, NOW, o), /son Telegram videosu 60 dəq əvvəl \(ara 90 dəq\); son Instagram videosu 60 dəq əvvəl \(ara 120 dəq\)/);
-  assert.match(K.due({ tv: Object.fromEntries(Array.from({ length: 6 }, (_, i) => [`v${i}`, sec - (i + 2) * 3600])) }, NOW, K.options({ INSTAGRAM_VIDEO: "0" })), /24 saatda 6 Telegram videosu/);
+  assert.match(K.due({ tv: Object.fromEntries(Array.from({ length: 6 }, (_, i) => [`v${i}`, sec - (i + 2) * 3600])) }, NOW, K.options({ ...KOHNE, INSTAGRAM_VIDEO: "0" })), /24 saatda 6 Telegram videosu/);
   assert.match(K.due({}, NOW, K.options({ TELEGRAM_VIDEO: "0", INSTAGRAM_VIDEO: "0" })), /TELEGRAM_VIDEO=0.*INSTAGRAM_VIDEO=0/);
   assert.equal(K.due({ tv: { a: sec - 60 } }, NOW, K.options({ INSTAGRAM_VIDEO: "0" }), true), "", "VIDEO_TUR=kanal: ara gözlənmir");
 
@@ -341,11 +346,11 @@ test("kanal: its own pace per platform, counted in the daily 30 and the common g
     const r = await SV.sec(args(NOW));
     assert.equal(r.link, "https://8ulduz.az/"); assert.equal(r.url, r.link);
     assert.ok(st.tv[x.id] && st.v[x.id] && st._last, "gündəlik həddə və ümumi fasiləyə sayılır");
-    assert.deepEqual([asked, dunya, xv], [1, 0, 1], "X-dən sonra, dünyadan əvvəl");
+    assert.deepEqual([asked, dunya, xv], [1, 0, 0], "düstur (2026-11-30): Azərbaycan hadisəsi (kanal) X-dən və dünyadan əvvəl");
     assert.match(fs.readFileSync(process.env.GITHUB_OUTPUT, "utf8"), /hazir=1\ntur=kanal/);
     // Növbəti pəncərə: Telegram-ın arası dolmayıb, Instagram vaxtındadır — yenə soruşulur (o, Instagram-ı yoxlayır).
-    await SV.sec(args(NOW + 31 * 60e3, { INSTAGRAM_VIDEO: "0" }));
-    assert.equal(asked, 1, "Telegram-ın arası (90 dəq) dolmayıb, Instagram söndürülüb");
+    await SV.sec(args(NOW + 20 * 60e3, { INSTAGRAM_VIDEO: "0" }));
+    assert.equal(asked, 1, "Telegram-ın arası (30 dəq) dolmayıb, Instagram söndürülüb");
     assert.equal(dunya, 1, "növbə dünya videosundadır");
     // Söndürülüb: soruşulmur. VIDEO_TUR=kanal: dərhal, alınmasa başqa növə keçmir.
     await SV.sec(args(NOW + 200 * 60e3, { TELEGRAM_VIDEO: "0", INSTAGRAM_VIDEO: "0" }));
@@ -367,7 +372,7 @@ test("kanal: its own pace per platform, counted in the daily 30 and the common g
   } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
 });
 
-test("kanal: the montage takes the entry under the site's own address; YouTube and TikTok skip it (source rule), only Facebook and Instagram Reels get it", () => {
+test("kanal: the montage takes the entry under the site's own address; YouTube and TikTok check it the same way (since 2026-11-30 they get it too)", () => {
   const x = { id: "k1".padEnd(16, "0"), tur: "kanal", kind: "kanal", title: BESIKTAS.basliq, text: BESIKTAS.text, category: "", source: "Modern.az", sourceUrl: "https://t.me/modern_azz/95488", sayt: "https://modern.az/" };
   // Montajın qaydası (video-xeber.cjs render): kanal girişi saytın öz ünvanı ilə; sayt yoxdursa və ya başqa saytdırsa — keçmir.
   const vx = read(".github/scripts/video-xeber.cjs");
@@ -380,16 +385,137 @@ test("kanal: the montage takes the entry under the site's own address; YouTube a
   assert.equal(montaj({ ...x, source: "Namelum.az", sayt: "https://namelum.az/" }), true, "siyahıda olmayan sayt");
   const meta = V.storyFields(x);
   assert.deepEqual([meta.kind, meta.url, meta.sayt, meta.sourceUrl], ["kanal", "https://8ulduz.az/", "https://modern.az/", "https://t.me/modern_azz/95488"]);
-  // YouTube və TikTok: öz qaydaları ilə ötürülür — Telegram «mənbə qaydası», Instagram «sosial şəbəkədəndir».
+  // YouTube və TikTok (2026-11-30, hesab qərarı bütün növlərə — «getsin xəbərdarlıq gəlsə dayandırarıq»): montajla eyni qayda —
+  // saytın öz ünvanı (sayt). Əvvəl Telegram ünvanı ilə yoxlanırdı və hər kanal videosu «mənbə qaydası» ilə, Instagram-dakı isə
+  // «sosial şəbəkədəndir» ilə düşürdü. sayt yoxdursa, başqa saytdırsa və ya müxalifət saytıdırsa — yenə keçmir.
   const nisanli = Buffer.concat([mp4(4000), Buffer.from("comment=8ulduz.az")]);
   const yuk = a => (a?.kind === "dunya" || a?.kind === "x" ? app.xariciPozur(a) : app.policyViolation(a));
   for (const U of [require("../.github/scripts/youtube.cjs"), require("../.github/scripts/tiktok.cjs")]) {
     assert.equal(U.foreignReason(meta, nisanli), "");
-    assert.match(U.policyReason(meta, yuk), /mənbə qaydası \(Modern\.az\)/);
-    assert.match(U.foreignReason({ ...meta, sourceUrl: "https://www.instagram.com/reel/R1801/", source: "Baku.ws" }, nisanli), /sosial şəbəkədəndir/);
+    assert.equal(U.policyReason(meta, yuk), "");
+    assert.match(U.policyReason({ ...meta, sayt: "" }, yuk), /mənbə qaydası \(Modern\.az\)/);
+    assert.match(U.policyReason({ ...meta, sayt: "https://meydan.tv/" }, yuk), /mənbə qaydası \(Modern\.az\)/);
+    assert.equal(U.foreignReason({ ...meta, sourceUrl: "https://www.instagram.com/reel/R1801/", source: "Baku.ws" }, nisanli), "");
+    assert.match(U.foreignReason({ ...meta, kind: undefined, sourceUrl: "https://www.instagram.com/reel/R1801/", source: "Baku.ws" }, nisanli), /sosial şəbəkədəndir/, "növsüz xəbər — köhnə kimi");
   }
-  // Post mətnində «Görüntü: …» montajın krediti ilə.
-  assert.match(SV.fbText({ ...x, link: "https://8ulduz.az/", goruntu: [{ p: "Mənbə" }], goruntuMenbe: "Baku.ws (Instagram), @foto_by_gunew" }), /Görüntü: Baku\.ws \(Instagram\), @foto_by_gunew/);
+  // Post mətnində mənbə sətri yoxdur (sahib, 2026-11-29: «heç harda saxlama»); VIDEO_MENBE=1 olanda «Görüntü: …» montajın krediti ilə.
+  const kx = { ...x, link: "https://8ulduz.az/", goruntu: [{ p: "Mənbə" }], goruntuMenbe: "Baku.ws (Instagram), @foto_by_gunew" };
+  assert.doesNotMatch(SV.fbText(kx), /Görüntü|foto_by_gunew/);
+  const menbeIle = fn => { const o = process.env.VIDEO_MENBE; process.env.VIDEO_MENBE = "1"; try { return fn(); } finally { if (o === undefined) delete process.env.VIDEO_MENBE; else process.env.VIDEO_MENBE = o; } };
+  assert.match(menbeIle(() => SV.fbText(kx)), /Görüntü: Baku\.ws \(Instagram\), @foto_by_gunew/);
+});
+
+// Əl ilə seçim (koordinator, 2026-11-30): silinmiş Qaraheybət videosu (iş 46401015253, t.me/qafqazinfo/51673) düzgün başlıqla yenidən
+// hazırlanmalı idi — «xeber» yolu yalnız sayt lentini axtarırdı («lentdə yoxdur») və yoxlamasız idi. İndi VIDEO_TUR=kanal + VIDEO_XEBER.
+test("kanal: a post picked by hand (VIDEO_TUR=kanal + VIDEO_XEBER=address or id) skips only the schedule blocks — already posted, age, same topic — and still passes every gate", async () => {
+  const file = cfgFile(), URL = "https://t.me/modern_azz/95488", env = { ...ENV, INSTAGRAM_VIDEO: "0" };
+  const post = K.tgKanal(KANAL).postlar.find(p => p.post === "modern_azz/95488"), id = K.tgNamized(post, { kanal: "modern_azz" }).id;
+  assert.deepEqual(K.elIle(URL), { platforma: "telegram", kanal: "modern_azz", post: "95488" });
+  assert.deepEqual(K.elIle(" t.me/s/modern_azz/95488?single "), { platforma: "telegram", kanal: "modern_azz", post: "95488" });
+  assert.deepEqual(K.elIle("https://www.instagram.com/reel/R1801/?igsh=x"), { platforma: "instagram", kod: "R1801" });
+  assert.deepEqual(K.elIle(id), { id });
+  for (const s of ["", "95488", "https://example.com/modern_azz/95488", "https://t.me/modern_azz", "ABCDEF0123456789"]) assert.equal(K.elIle(s), null, s);
+
+  // Artıq paylaşılıb (v, tv), ötürülənlərdədir (skip), mövzusu siyahıdadır, 30 saat keçib: avtomatik seçim götürmür — əl ilə götürülür.
+  const blok = () => {
+    const st = SV.readState("/yoxdur", NOW), t = NOW / 1000 - 3600, metn = K.metnTemiz(post.text);
+    st.v[id] = t; st.tv[id] = t; st.skip[id] = t;
+    st.topics.push({ ...require("../.github/scripts/social.cjs").topicOf({ title: metn.split("\n")[0], summary: metn }, t), posted: t });
+    return st;
+  };
+  const sonra = NOW + 30 * 3600e3;
+  assert.equal(await K.hazirla({ now: sonra, state: blok(), env, fetch: net(), policy, dir: tmp(), log: () => {}, file, zorla: true, deps: { indir: indir([]), kadrlar } }), null, "avtomatik: bloklar qüvvədədir");
+  for (const yalniz of [URL, id]) {
+    const got = [], logs = [], seen = { asked: [], prompts: [] };
+    const x = await K.hazirla({ now: sonra, state: blok(), env, fetch: net({ seen }), policy, dir: tmp(), log: s => logs.push(s), file, yalniz, deps: { indir: indir(got), kadrlar } });
+    assert.deepEqual([x.id, x.tur, x.sourceUrl, x.title, x.menbeVideo.kredit], [id, "kanal", URL, BESIKTAS.basliq, "Modern.az (Telegram)"], yalniz);
+    assert.equal(got.length, 1);
+    assert.ok(logs.some(s => /əl ilə seçim/.test(s)), logs.join(" | "));
+    // Mətn və kadr yoxlaması soruşulub: əl ilə seçim Gemini qapılarını keçmir.
+    assert.ok(seen.prompts.some(p => /Paylaşım \(Modern\.az, Telegram\)/.test(p)) && seen.prompts.some(p => /kadrı var/.test(p)), "mətn + kadr yoxlaması");
+  }
+  // Paylaşım kanalın ilk səhifəsində yoxdursa əvvəlki səhifə (?before=<nömrə+1>) oxunur.
+  const seen2 = { asked: [], prompts: [] };
+  const x2 = await K.hazirla({ now: NOW, state: blok(), env, fetch: net({ seen: seen2, s: { modern_azz: KANAL.split("modern_azz/95488").join("modern_azz/99999"), "modern_azz?before": KANAL } }), policy, dir: tmp(), log: () => {}, file, yalniz: URL, deps: { indir: indir([]), kadrlar } });
+  assert.equal(x2.sourceUrl, URL);
+  assert.ok(seen2.asked.includes("https://t.me/s/modern_azz?before=95489"), seen2.asked.join(" "));
+
+  // Qapılar bağlıdır. (1) Siyahıda olmayan kanal: heç nə oxunmur.
+  const hal = async (o = {}) => {
+    const logs = [], got = [], seen = { asked: [], prompts: [] };
+    const x = await K.hazirla({ now: NOW, state: blok(), env, policy, dir: tmp(), log: s => logs.push(s), file, yalniz: URL, deps: { indir: indir(got), kadrlar }, ...o, fetch: net({ seen, ...(o.net || {}) }) });
+    return { x, logs: logs.join(" | "), got, seen };
+  };
+  const yad = await hal({ yalniz: "https://t.me/meydantv/123" });
+  assert.deepEqual([yad.x, yad.seen.asked.length], [null, 0]);
+  assert.match(yad.logs, /t\.me\/meydantv siyahıda yoxdur/);
+  assert.match((await hal({ yalniz: "bu ünvan deyil" })).logs, /paylaşım ünvanı və ya nömrəsi deyil/);
+  assert.match((await hal({ yalniz: "https://t.me/modern_azz/11111" })).logs, /tapılmadı/);
+  // (2) Süzgəc: qısa mətnli paylaşım (95490) və videosuz paylaşım (95487) əl ilə də götürülmür; Gemini soruşulmur.
+  const qisa = await hal({ yalniz: "https://t.me/modern_azz/95490" });
+  assert.deepEqual([qisa.x, qisa.seen.prompts.length, qisa.got.length], [null, 0, 0]);
+  assert.match(qisa.logs, /süzgəcdən keçmir \(mətn qısadır/);
+  assert.match((await hal({ yalniz: "https://t.me/modern_azz/95487" })).logs, /süzgəcdən keçmir \(video yoxdur\)/);
+  // (3) Saytın qaydası, müxalifət, qan sözü, protokol, yönləndirmə: suz el: true ilə də rədd edir; keçilən yalnız üç blokdur.
+  const m = { ad: "Oxu.az", kanal: "oxuaze", domen: "oxu.az", sayt: "https://oxu.az/" }, o = K.options({}).telegram;
+  const LONG = " Hadisə yerinə polis və təcili yardım əməkdaşları cəlb olunub, ərazidə nəqliyyatın hərəkəti müvəqqəti dayandırılıb. Faktla bağlı araşdırma aparılır.";
+  const c = (text, x = {}) => ({ id: "c", platforma: "telegram", m, link: "https://t.me/oxuaze/1", video: "https://cdn4.telesco.pe/file/a.mp4", at: NOW - 60 * 3600e3, baxis: 1000, dur: 30, fwd: null, esli: text, metn: K.metnTemiz(text), muellif: "", ...x });
+  const QEZA = `Bakının Xətai rayonunda iki avtomobil toqquşub.${LONG}`;
+  const dolu = { skip: { c: 1 }, v: { c: 1 }, tv: { c: 1 }, topics: [{ ...require("../.github/scripts/social.cjs").topicOf({ title: QEZA.split("\n")[0], summary: QEZA }, NOW / 1000), posted: NOW / 1000 }] };
+  const el = x => K.suz(x, { now: NOW, o, state: dolu, policy, el: true });
+  assert.equal(K.suz(c(QEZA), { now: NOW, o, state: dolu, policy }).bos, "işlənib");
+  assert.deepEqual(el(c(QEZA)), {}, "işlənib + 60 saat + eyni mövzu — əl ilə keçir");
+  assert.match(el(c(`Küçədə meyit tapılıb, polis ərazini bağlayıb.${LONG}`)).yox, /qan və ya meyit/);
+  assert.match(el(c(`Nazir Litva Respublikasının xarici işlər nazirini qəbul edib.${LONG}`)).yox, /protokol/);
+  assert.match(el(c(`${QEZA}\nMənbə: Meydan TV`)).yox, /müxalifət/);
+  assert.match(el(c(QEZA, { m: { ...m, ad: "Namelum.az", sayt: "https://namelum.az/" } })).yox, /qaydasından keçmir/);
+  assert.match(el(c(QEZA, { fwd: { ad: "", kanal: "" } })).yox, /yönləndirilib/);
+  assert.match(el(c(QEZA, { dur: 2 })).yox, /video 2 s/);
+  assert.equal(el(c(QEZA, { at: NOW + 3600e3 })).bos, "köhnədir", "gələcək tarixli paylaşım");
+  // (4) Mətn: Gemini «uyğun deyil» deyirsə video yoxdur. (5) Kadr: qan görünürsə video yoxdur; yoxlamaq alınmırsa da yoxdur.
+  assert.match((await hal({ net: { yaz: () => ({ uygun: false }) } })).logs, /paylaşımdan şərh olmur/);
+  const qan = await hal({ net: { yaz: p => (/kadrı var/.test(p) ? { yazi: false, qan: true, sebeb: "Kadrda qan görünür" } : BESIKTAS) } });
+  assert.equal(qan.x, null);
+  assert.match(qan.logs, /ötürülür \(kadr: /);
+  const lal = await hal({ net: { yaz: p => (/kadrı var/.test(p) ? null : BESIKTAS) } });
+  assert.equal(lal.x, null);
+  assert.match(lal.logs, /kadrlar yoxlanmadı/);
+
+  // Seçim (sosial-video.cjs): VIDEO_TUR=kanal + VIDEO_XEBER → yalnız kanal yolu, ünvan ona ötürülür; fasilə gözlənmir; alınmasa başqa
+  // növ seçilmir. Başqa növlə VIDEO_XEBER əvvəlki kimi lent yoludur (kanal soruşulmur). Girişdə elIle: true — Facebook arası gözlənmir.
+  const dir = tmp(), old = process.env.GITHUB_OUTPUT;
+  process.env.GITHUB_OUTPUT = path.join(dir, "out.txt");
+  try {
+    const giris = { id, tur: "kanal", kind: "kanal", platforma: "telegram", title: BESIKTAS.basliq, text: BESIKTAS.text, category: "", source: "Modern.az", sourceUrl: URL,
+      sayt: "https://modern.az/", publishedAt: new Date(NOW).toISOString(), menbeVideo: { file: "klip-menbe.mp4", kredit: "Modern.az (Telegram)" } };
+    const st = SV.readState("/yoxdur", NOW); st._last = NOW / 1000 - 60; st.v.evvelki = NOW / 1000 - 60;   // son video 1 dəqiqə əvvəl
+    const cagiris = [], logs = [];
+    const args = (e, kanal) => ({ articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0", ...e }, now: NOW, state: st, fetch: async () => ({ ok: false }), cats: [], dir, log: s => logs.push(s),
+      kanal: async a => { cagiris.push(a.yalniz || ""); return kanal; }, dunya: async () => { throw new Error("dünya soruşulmamalıdır"); }, xvideo: async () => { throw new Error("X soruşulmamalıdır"); }, hesab: async () => { throw new Error("hesab soruşulmamalıdır"); } });
+    const r = await SV.sec(args({ VIDEO_TUR: "kanal", VIDEO_XEBER: URL }, giris));
+    assert.deepEqual([r.id, r.elIle, cagiris], [id, true, [URL]]);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8")).elIle, true);
+    assert.ok(st.v[id] && st.tv[id], "paylaşım siyahıya yazılır");
+    assert.equal(await SV.sec(args({ VIDEO_TUR: "kanal", VIDEO_XEBER: URL }, null)), null);
+    assert.ok(logs.some(s => /əl ilə seçilən kanal paylaşımı hazırlanmadı/.test(s)) && !logs.some(s => /lentdə yoxdur/.test(s)), logs.join(" | "));
+    cagiris.length = 0;
+    assert.equal(await SV.sec(args({ VIDEO_XEBER: "0123456789abcdef" }, giris)), null);
+    assert.deepEqual(cagiris, [], "lent yolu: kanal soruşulmur");
+    assert.ok(logs.some(s => /0123456789abcdef lentdə yoxdur/.test(s)));
+    // Facebook: əl ilə seçilən paylaşım aranı gözləmir, 24 saatlıq hədd qalır; adi kanal videosu aranı gözləyir.
+    const sec = NOW / 1000, yaxin = { facebook: { a: sec - 5 * 60 } }, dolu30 = { facebook: Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`f${i}`, sec - 3600 - i * 1800])) };
+    assert.match(SV.fbNovbe(yaxin, NOW, giris, {}), /ara 25 dəq/);
+    assert.equal(SV.fbNovbe(yaxin, NOW, { ...giris, elIle: true }, {}), "");
+    assert.match(SV.fbNovbe(dolu30, NOW, { ...giris, elIle: true }, {}), /24 saatda 30 Reels \(hədd 30\)/);
+    // Yad örtük: əl ilə seçilən paylaşımın klipi təmizlənmirsə video yoxdur — eyni paylaşım yenidən sınanmır, başqa namizədə keçilmir.
+    let say = 0; const l2 = [];
+    const a2 = { ...args({ VIDEO_TUR: "kanal", VIDEO_XEBER: URL }, giris), state: SV.readState("/yoxdur", NOW), log: s => l2.push(s),
+      kanal: async ({ dir: d }) => { say++; fs.writeFileSync(path.join(d, "klip-menbe.mp4"), "x"); return giris; } };
+    const got = await SV.ortukluSec(a2, { log: s => l2.push(s), tapFn: async () => ({ redd: "loqo kadrın mərkəzindədir (8%)", qutular: [] }), olcuFn: () => ({ w: 720, h: 1280, dur: 20 }) });
+    assert.deepEqual([got, say], [null, 1], l2.join(" | "));
+    assert.ok(l2.some(s => /əl ilə seçilən paylaşımın klipi götürülmədi/.test(s)) && !fs.existsSync(path.join(dir, "xeber.json")), l2.join(" | "));
+    assert.equal(fs.readFileSync(process.env.GITHUB_OUTPUT, "utf8").trim().split("\n").filter(l => l.startsWith("hazir=")).pop(), "hazir=0");
+  } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
 });
 
 test("kanal: the frame check stops a video with another outlet's big title block or overlay, or blood; a small corner logo passes; unchecked means not posted", async () => {
@@ -399,7 +525,12 @@ test("kanal: the frame check stops a video with another outlet's big title block
   const deps = { kadrlar: () => [Buffer.from("jpg1"), Buffer.from("jpg2")] };
   const y = (j, o = {}) => K.kadrYoxla(x, { dir: tmp(), env: ENV, fetch: cavab(j), log: () => {}, deps, ...o });
   assert.deepEqual(await y({ yazi: false, qan: false }), { ok: true }, "küncdə kiçik loqo");
-  assert.match((await y({ yazi: true, qan: false, sebeb: "Yuxarıda Baku.ws-in başlıq bloku var" })).dayan, /başqa saytın başlıq bloku və ya yazı örtüyü var \(Yuxarıda Baku\.ws/);
+  // Yazı örtüyü (koordinator, 2026-11-29): klip atılmır, təmizləməyə gedir (video-ortuk.cjs); təmizlənməyəni oradakı qaydalar atır.
+  // VIDEO_ORTUK=0 (təmizləmə söndürülüb) — köhnə qayda: atılır.
+  const yl = [];
+  assert.deepEqual(await y({ yazi: true, qan: false, sebeb: "Yuxarıda Baku.ws-in başlıq bloku var" }, { log: s => yl.push(s) }), { ok: true });
+  assert.ok(yl.some(s => /yazı örtüyü var \(Yuxarıda Baku\.ws-in başlıq bloku var\) — təmizləməyə gedir/.test(s)), yl.join(" | "));
+  assert.match((await y({ yazi: true, qan: false, sebeb: "Yuxarıda Baku.ws-in başlıq bloku var" }, { env: { ...ENV, VIDEO_ORTUK: "0" } })).dayan, /başqa saytın başlıq bloku və ya yazı örtüyü var \(Yuxarıda Baku\.ws/);
   assert.match((await y({ yazi: false, qan: true })).dayan, /qan/);
   // Media qaydası (sahib, 2026-11-27): çılpaqlıq və azyaşlı zərərçəkənin üzü.
   assert.match((await y({ yazi: false, cilpaq: true })).dayan, /çılpaqlıq və ya cinsi səhnə .*14\.1\.13/);
@@ -428,14 +559,15 @@ test("kanal: the frame check runs inside the pick — a refused reel is skipped 
   const kadrSoruldu = [];
   const yaz = cavab => p => (/kadrı var/.test(p) ? (kadrSoruldu.push(p), cavab(kadrSoruldu.length)) : QUTAB);
   const state = SV.readState("/yoxdur", NOW), got = [], logs = [], dir = tmp();
-  const x = await K.hazirla({ now: NOW, state, env, fetch: net({ ig, yaz: yaz(n => (n === 1 ? { yazi: true, qan: false, sebeb: "Yuxarıda böyük başlıq bloku var" } : { yazi: false, qan: false })) }),
+  const x = await K.hazirla({ now: NOW, state, env, fetch: net({ ig, yaz: yaz(n => (n === 1 ? { yazi: false, qan: true, sebeb: "Kadrda qan görünür" } : { yazi: false, qan: false })) }),
     policy, dir, log: s => logs.push(s), file, deps: { indir: indir(got), kadrlar } });
   assert.equal(x.sourceUrl, "https://www.instagram.com/reel/R1806/", "növbəti namizəd");
   assert.ok(state.skip[K.igNamized(reel("1801"), { hesab: "baku.ws_official" }).id], "rədd olunan bir də sınanmır");
   assert.equal(state.skip[x.id], undefined);
   assert.deepEqual(got.map(g => g[0]), ["https://scontent.cdninstagram.com/v/1801.mp4?efg=x", "https://scontent.cdninstagram.com/v/1806.mp4?efg=x"]);
   assert.equal(kadrSoruldu.length, 2);
-  assert.ok(logs.some(s => /ötürülür \(kadr: başqa saytın başlıq bloku və ya yazı örtüyü var \(Yuxarıda böyük başlıq bloku var\)\) — https:\/\/www\.instagram\.com\/reel\/R1801\//.test(s)), logs.join(" | "));
+  // 2026-11-29-dan yazı örtüyü klipi atmır (təmizləməyə gedir) — rədd səbəbi burada qandır.
+  assert.ok(logs.some(s => /ötürülür \(kadr: [^)]*qan[^)]*\(Kadrda qan görünür\)\) — https:\/\/www\.instagram\.com\/reel\/R1801\//.test(s)), logs.join(" | "));
   assert.ok(fs.existsSync(path.join(dir, M.FAYL)), "seçilənin faylı qalır");
   // Kadrlarda qan (media qaydası da) — hər ikisi rədd olunur, video yoxdur, ikisi də siyahıda.
   const s2 = SV.readState("/yoxdur", NOW);
@@ -455,10 +587,11 @@ test("kanal: the workflow ships the module and the list, passes the switches and
   for (const v of ["TELEGRAM_VIDEO", "TELEGRAM_GUNDE", "TELEGRAM_ARA_MIN", "INSTAGRAM_VIDEO", "INSTAGRAM_GUNDE", "INSTAGRAM_ARA_MIN", "IG_USER_ID", "FB_GRAPH_VERSION"]) assert.ok(wf.includes(`${v}: \${{ vars.${v} }}`), v);
   const sa = wf.indexOf("- name: Xəbər seç"), secStep = wf.slice(sa, wf.indexOf("\n      - ", sa + 10));
   assert.ok(secStep.includes("FB_PAGE_TOKEN: ${{ github.event_name != 'pull_request' && secrets.FB_PAGE_TOKEN || '' }}") && /Business Discovery/.test(secStep) && /jurnala düşmür/.test(secStep));
-  assert.ok(secStep.includes("GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}"), "kadrları seçim addımı yoxlayır");
+  // PR-a canlı açar verilmir (kvota, 2026-11-29: tests/gemini-say.test.cjs); canlı işdə və əl ilə önizləmədə açar seçim addımındadır.
+  assert.ok(secStep.includes("GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}"), "kadrları seçim addımı yoxlayır");
   assert.ok(wf.indexOf("- name: ffmpeg və şrift") > 0 && wf.indexOf("- name: ffmpeg və şrift") < sa, "ffmpeg seçimdən əvvəl");
   assert.ok(!wf.includes("Kanal: kadrları yoxla") && !wf.includes("kanal-kadr"), "ayrıca addım yoxdur (iş 45960946624)");
-  assert.match(wf, /options: \[avtomatik, hava, xeber, maraqli, dunya, x, kanal\]/);
+  assert.match(wf, /options: \[avtomatik, hava, xeber, maraqli, dunya, x, kanal, hesab\]/);
   // Sənəd: sahibin sözləri, köhnəlmiş Telegram sətri yoxdur.
   const doc = read("docs/sosial-video.md");
   assert.ok(doc.includes("«qutab bölməsi ilə razı deyiləm. Baku VS də sosil şəbəkələrdən götürüb öz komentini verib. Biz bunu da etməliyik»") && doc.includes("«A B ni də.. B tək oxuaz la məhdud qalmasın»"));

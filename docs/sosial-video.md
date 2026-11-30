@@ -136,7 +136,7 @@ Bəyənmənin mövzu üzrə medianı ümumi medianın 0,8–0,9 qatıdır: dövl
 
 ## Video mövzuları (sahibin qərarı, 2026-11-26)
 
-> YouTube-da əlavə süzgəc var (2026-11-29, [youtube.md](youtube.md) «9a»). Ora maraqlı fakt, valyuta, bazar, icmal, dünya və X videosu getmir. Seçim videonun özünə toxunmur: TikTok, Instagram və saytın seçimi aşağıdakı kimidir.
+> YouTube-da əlavə süzgəc var (2026-11-29, [youtube.md](youtube.md) «9a»). Ora maraqlı fakt, valyuta, bazar və icmal videosu getmir; 2026-11-30-dan dünya, X, kanal və hesab gedir, kanalın həddi içində sıra ilə ([youtube.md](youtube.md) «9b»). Seçim videonun özünə toxunmur: TikTok, Instagram və saytın seçimi aşağıdakı kimidir.
 
 Sahib: «nə heyvan nə təbiət nə kosmos ... eyni məsələni neçə dəfə demək olar?» Səbəb «Maraqlı» rubrikası idi: gündə 10-a qədər heyvan, təbiət, kosmos faktı, xəbər videosundan əvvəl. Sonra sahib böyük Azərbaycan Instagram hesablarının təhlilinə görə təklifə «hamısına bəli» dedi (həmçinin: «xarici futbola avto yarışlara da maraq var», «avto və ya digər qəzalara da, ekstremal hadisələrə də», «yarış qəzaları da»).
 
@@ -214,6 +214,538 @@ Sahib rəqibin Reels-ini göstərdi: Baku.ws, «"Beşiktaş"ın 10-dan çox azar
 - Başlığında «video» olmayan və lentdə video nişanı olmayan 2–3 mənbəli xəbərin səhifəsinə baxılmır (xərc).
 - Qruplaşma başlığa baxır və səhv edə bilər. Məsələn, «Kim Çen In Putinə hərbi yardımı dayandırıb» Trampın Putinə çağırışı ilə bir qrupa düşdü (1 mənbə əlavə etdi). Səhv birləşmə yalnız sıranı və mənbə sayını bir az dəyişir.
 - 26 noyabrda son maneə gündəlik hədd (30) idi; onu dəyişmək sahibin qərarıdır.
+
+## Qaynar hadisə (sahib, 2026-11-29)
+
+Sahib: «Ən son maraqlı hadisəni müəyyən edib ən tez həmin videonu yerləşdirmək lazımdır (məsələn: Beşiktaş maçı qalmaqalı kimi)». Gecə barədə: «gecədə olsa olsun — İstənilən vaxt 1-cilər arasında olmalıyıq».
+
+**Əvvəl (ölçü, 22.11–29.11).** Hadisənin ilk xəbərindən videomuza qədər median 190 dəqiqə keçirdi; mənbə videolu xəbərdə 253, X videosunda 1 527 dəqiqə.
+- Beşiktaş davası 26.11-də 21:30-da (Bakı) lentə düşdü. oxuaz Reels-i 23:34-də çıxdı.
+- Bizim ilk videomuz 27.11-də 10:52-də gəldi, bank klipi ilə.
+
+**Siqnal** (`sosial-video.cjs` `qaynarlar`). Hamısı birlikdə tələb olunur:
+- sürüşən pəncərədə `QAYNAR_DEQ` (20) dəqiqə ərzində `QAYNAR_N` (5; koordinator, 2026-11-29 — «istənilən vaxt birincilər arasında») fərqli sayt eyni hadisəni yazıb (`hadiseler`; saytın ilk yazı vaxtı, alts daxil);
+- mənbələrdən biri videoludur (`videoIpucu`);
+- hadisə 15 istiqamətdən birinə düşür (`istiqamet`);
+- protokol və zəif mövzu deyil;
+- siqnal 90 dəqiqədən köhnə deyil;
+- hadisə video olmayıb.
+
+Faylı tapılmayan hadisə 30 dəqiqə (`QAYNAR_TEKRAR_DEQ`) yenidən sınanmır (`state.qy`).
+
+**Kalibrləmə** (`qaynarlar`-ın özü). 22.11–29.11 arxivi, 19 824 başlıq, 10 dəqiqəlik addımlarla, hər hadisə bir dəfə. Tutulan 9 hadisə (gündə ~1,2):
+- «Sabah» – «Barselona»: matçdan əvvəl, oyun və nəticə;
+- Zaqatalada itkin düşən 80 yaşlı kişi;
+- Elmira Şabanovanın dəfni;
+- **Beşiktaş davası** (ilk xəbər 21:30, siqnal 22:29 Bakı);
+- **Fira Cəlilovanın evinə basqın** (siqnal 08:24) və həmin hadisənin ikinci parçası. Canlıda ikincini mövzu qaydası (`state.topics`) kəsir;
+- Rəşad Sadıqov – Vernidub.
+
+Bu 6 sayt həddi ilədir. **5 sayt (standart)** ilə 17 hadisə tutulur (gündə ~2,3): yuxarıdakılar və palçıq vulkanı, 7 yaşlı uşağın xilası, gürcü polisinin «Beşiktaş» azarkeşlərinə davranışı (2), DİN əməliyyatı, Xaçmazda qəza, «Turan Tovuz»un son dəqiqə qələbəsi, «Neftçi»nin qələbəsi. Rəsmi görüş və qəbul xəbəri heç birində tutulmayıb. Bir həftə sonra gündəlik hesabatdan yanlış tutulanlar sayılır; çox olsa 6-ya qaytarılır. Beşiktaş fiksturasında (`tests/fixtures/video-besiktas.json`, alts ilə): siqnal 22:28, 15 mənbə.
+
+**Siqnal olanda** (`sec`, `pick`):
+- bu hadisə üçün videolar arası fasilə (30 dəq), mənbə həddi (4) və gecə pəncərəsi (00:00–08:00) ötürülür;
+- gündəlik hədd (30) qalır.
+
+**Dəyişməyənlər:** yalnız real kadr, kadr yoxlaması (qan qadağası), saytın qaydası (qırmızı xətt 2), bir hadisə — bir video. `xeber.json`-da `qaynar: { ilk, siqnal }` yazılır. Jurnalda: «QAYNAR hadisə: ilk xəbər …, seçim ilk xəbərdən N dəq sonra».
+
+**Tetik** (`social.yml` `qaynar` işi, ~11 dəqiqədə bir):
+- `node sosial-video.cjs qaynar data/news.json` siqnal varsa `sosial-video.yml`-i dispatch edir. Növbədə iş varsa etmir.
+- İşin icazəsi yalnız `actions: write`-dır, sosial açar ona verilmir. Video siyahısı (keş) yalnız oxunur.
+- Sürətli xəbər dövrəsinə (`pipeline.sh`, `updater.py`, qırmızı xətt 1) heç nə əlavə olunmur.
+
+**Lent.** `data/news.json` main-də 10–16 dəqiqə gecikir. Ona görə canlı lent də oxunur: `live` budağının son tam dəqiqəsinin `m/<dəqiqə>/latest.az.json` faylı. Söndürmək: `QAYNAR_CANLI=0`.
+
+**Hədəf:** videolu ilk mənbədən 10–20 dəqiqə (tetik ≤ 11 + montaj ~6,5).
+
+**Söndürmə (Variables):**
+- `QAYNAR=0` — hamısı.
+- `QAYNAR_GECE=0` — gecə.
+- `QAYNAR_N`, `QAYNAR_DEQ` — hədd.
+
+**Telegram** (`social.cjs` `run`; siyahını `social.yml`-in «Qaynar hadisə (siyahı)» addımı hazırlayır):
+- qaynar hadisə fasiləni (80 dəq), mənbə həddini (8) və saat pəncərəsini gözləmir;
+- gecə (23:00–08:00) səssiz gedir (`disable_notification`);
+- gündəlik 10-a sayılmır: ayrıca sayğac `_daily.telegram_qaynar`, hədd `TELEGRAM_QAYNAR_MAX` (5);
+- söndürmək: `TELEGRAM_QAYNAR=0`;
+- jurnalda: «telegram: QAYNAR hadisə paylaşıldı (gecə, səssiz) … qaynar bu gün n/5».
+
+**Rəqiblərlə gündəlik müqayisə** (`qaynar-hesabat.yml`, hər gün 08:41 Bakı, əl ilə də):
+- Bizim tərəf: video siyahısının `qv`-si. Paylaşılan qaynar videonun ilk xəbəri, siqnalı, paylaşım anı və şəbəkələri burada 3 gün saxlanır.
+- Rəqiblər: oxuaz, 247press.media, baku.ws_official, qafqazinfo_az, protokolaz — hər birinin son 50 mediası, gündə 5 Business Discovery sorğusu.
+- Eyni hadisə: ən az 3 ortaq söz kökü və 1 ortaq ad, ilk xəbərdən 2 saat əvvəl – 24 saat sonra.
+- İşin xülasəsində cədvəl: hər hesabın ilk Reels-i ilk xəbərdən neçə dəqiqə sonra çıxıb və yerimiz.
+
+**X təzəliyi** (koordinator, 2026-11-29: «hadisə videosu üçün təzə post üstün olsun»; `video-dunya.cjs` `xNamizedler`, `xOptions`).
+- **Əvvəl:** son 7 gündə 16 X videomuzun heç biri 6 saatdan təzə deyildi (median 25 saat). Seçim ən çox baxılanı götürürdü, baxış isə köhnə postda yığılır.
+- **İndi:** son 12 saat (`X_MAX_SAAT`, əvvəl 36), sıra baxış sürətinə görədir (baxış/saat × qrup × istiqamət əmsalı).
+- **Ölçü** (29.11 növbəsi, 317 namizəd):
+
+  | Qayda | Namizəd | İlk 10-un yaş medianı | Baxış medianı |
+  |---|---:|---:|---:|
+  | Əvvəlki (≤ 36 saat, ən çox baxılan) | 317 | 15,0 saat (birinci 26,8 saat) | 1,57 mln |
+  | İndi (≤ 12 saat, baxış/saat) | 81 | 9,4 saat | 1,15 mln |
+  | ≤ 6 saat | 8 | — | — (çox az) |
+
+- **Geri qaytarmaq:** `X_SIRA=baxis`, `X_MAX_SAAT=36`.
+
+## Oxunuş qaydası və sınaq (sahib, 2026-11-29)
+
+Rəqiblərin çox baxılan 17 azərbaycanca Reels-ində diktor yoxdur. Onlarda orijinal nitq, musiqi və nitq, ya da hadisənin öz səsi gedir (rəqib təhlili, 29.11). Bizim 142 videomuzun hamısı oxunuşlu idi.
+
+**Qayda.** Qrupu videonun öz səsi təyin edir (`.github/scripts/video_qrup.py`, sosial-video.yml «Səs qrupu» addımı):
+
+| Qrup | Mənbə videosunun səsi | Video |
+|---|---|---|
+| 1 | azərbaycanca danışıq | diktor yoxdur: orijinal səs, ekranda yalnız başlıq zolağı; şərh paylaşım mətnində |
+| 2 | xarici dildə danışıq | sınaq: «oxunus» (azərbaycanca diktor) ↔ «altyazi» (orijinal səs + azərbaycanca yazı) |
+| 3 | danışıq yoxdur (qəza, kamera, küçə) | sınaq: «oxunus» ↔ «orijinal» (hadisənin öz səsi + yazı) |
+| 4 | hava, tıxac, valyuta; görüntüsüz video | oxunuş qalır |
+
+**Ölçü** (pulsuz, Actions-da):
+- ffprobe səs axınını, ffmpeg volumedetect orta səviyyəni yoxlayır (−50 dB-dən aşağı səssiz sayılır).
+- faster-whisper «base» ilk 30 saniyəyə baxır: dil, ehtimal (az/tr ayrıca), VAD ilə nitqin uzunluğu və söz sayı.
+- Danışıq: ən az 2,5 s və 4 söz.
+- Whisper azərbaycanca ilə türkcəni qarışdırır. Ona görə Azərbaycan saytının videosunda «tr» 0,85-dən az əminliklə gəlirsə, azərbaycanca sayılır.
+- **Güclü xarici danışıq** (koordinator, 2026-11-30; iş 46350760548). Mareskanın ingiliscə mətbuat konfransında 9,1 s klipdə 7,8 s nitq, 25 söz var idi, amma Whisper «en 0.37» dedi. Əminlik həddi (0,7) keçilmədiyi üçün video «danışıq yoxdur» sayıldı və tərcüməsiz getdi. Yeni qayda:
+  - nitq ≥ 4 s, ≥ 12 söz və klipin ≥ 40%-i olanda, dil az deyilsə (yerli saytda tr də istisnadır), əminlik aşağı olsa da video qrup 2 sayılır (`GUCLU_*`). Dünya mənbəyinin türkcə danışığı xaricidir (iş 46355502721, A Haber: tr 0.47, 16,6 s);
+  - musiqi süzgəcinə (3 s, 6 söz uydurma mətn) və az/tr qarışığına toxunulmur.
+- **İkinci rəy** (koordinator, 2026-11-30; iş 46401015253). Qafqazinfo-nun Qaraheybət klipində hərbçi azərbaycanca danışırdı. «base» isə «fa 0.16» deyib fars hərfləri ilə uydurma mətn yazdı, güclü nitq qaydası videonu xarici danışıq saydı. Eyni klipdə large-v3-turbo «az 0.57 + tr 0.19» dedi, mətn azərbaycancadır («Biz indi gedirik… Mənlə fəqh eləsin hamısı»). Qayda:
+  - base əmin deyilsə (danışıq var — ≥ 2,5 s, ≥ 4 söz — amma əminlik 0,7-dən aşağıdır; az+tr cəmi sayılır), eyni 30 s-ə large-v3-turbo baxır və qərar onun ölçüsü ilə verilir (`ikinci_lazim`, `birlesdir`). Base-in ölçüsü `ses_qrup.base`-də qalır, səbəbdə «ikinci rəy large-v3-turbo (base: …)» yazılır;
+  - turbo geri dinləmənin modelidir (iş axınının keşində, `VIDEO_DINLE_QOVLUQ`): yeni yükləmə yoxdur. Keşdə yoxdursa və ya alınmasa qərar base ilədir (jurnalda «ikinci rəy alınmadı»);
+  - ölçü (2026-11-29/30, 37 klip turbo ilə yenidən dinlənildi): 6 qərar dəyişir, hamısı düzəlişdir:
+    - Qaraheybət 2 → 1;
+    - Kürdəmir (Bizim.Media; base səs-küyə «en 0.51, 40 söz» uydurdu) 2 → 3;
+    - Oxu.az «piyada keçidi» və Bizim.Media «Şamaxı» (azərbaycanca danışıq) 3 → 1;
+    - Enso 3 → 2.
+  - xarici danışıq ikinci rəydə də xaricidir: F1, Oxu.az Sançes, rus, türk və portuqal klipləri dəyişmir. A Haber (iş 46355502721) turbo ilə də qrup 3-dür: base 22 söz eşitmişdi, turbo 3 söz («Hayır. Polisi ara»).
+- **Xarici danışıq tərcüməsiz getmir** (`video-xeber.cjs`). Qrup 2-də oxunuş klipə sığmırsa, orijinal səs azərbaycanca yazı ilə gedir («altyazi» qolu kimi). Yazı da sığmırsa (məsələn, 9 s-lik klipdə başlıq və sonluqdan sonra yer qalmır) video hazırlanmır.
+- Hər videonun qrupu, qolu və ölçüsü jurnala («video: səs qrupu …»), video.json-a və video siyahısına (`state.sx`, 21 gün; FB/IG media nömrələri ilə) yazılır.
+- Yanlış təyinat bu jurnal sətirlərindən ölçülür (dil, az/tr ehtimalı, nitq saniyəsi).
+
+**Sınaq qolu** xəbərin nömrəsinin cütlüyü ilə (sha1 % 2) təyin olunur: hadisələr növbə ilə bölünür, keş itsə də eyni xəbər eyni qolu alır.
+
+**Şərh qaydası** (27.11, ≥ 3 cümlə) qalır:
+- oxunuşlu videoda diktor mətnidir;
+- oxunuşsuz videoda yazı (qrup 2–3) və ya yalnız paylaşım mətni (qrup 1) olur. Paylaşım mətni həmişə şərhin özüdür.
+
+**Montaj** (`video-xeber.cjs`):
+- Diktorsuz qolda mənbə videosunun öz səsi başdan gedir, görüntü ilə eyni (klip ardıcıl kəsilir), video klip boyudur (≤ 60 s).
+- Mənbədə səs yoxdursa sükut olur.
+- Alınmasa (Whisper, şəbəkə) video əvvəlki kimi oxunuşla gedir.
+
+**Söndürmə (Variables):**
+- `VIDEO_SES_QRUP=0` — hamısı oxunuşla.
+- `VIDEO_SINAQ=0` — qrup 2–3 oxunuşla, qrup 1 orijinal səslə.
+
+**Nəticə.** Bir həftədən sonra ara hesabat, iki həftədən sonra qol üzrə cədvəl: baxış, izləmə müddəti, paylaşım (hansı platforma verirsə).
+
+## İstənilən hesabdan video (sahib, 2026-11-29)
+
+Sahib: «istənilən hesabdan götürək». Risklərlə tanış olub qərar verib: Instagram «aggregator», Facebook «unoriginal content», YouTube «reused content» və strike, TikTok For You-dan çıxma.
+
+**Modul:** `.github/scripts/video-hesab.cjs`, siyahı `.github/video-hesablar.json` (başlanğıc — sahibin göndərdiyi hesablar). Növ `hesab`-dır.
+
+**Siyahı** (2026-11-30, maraq ölçüsündən sonra): 28 işlək hesab — sahibin özünün göndərdiyi 7 (6 Instagram, 1 Telegram) və ölçüdən keçən 21 oxşar hesab (15 Instagram, 6 Telegram). Maraq ölçüsündə (iş 46430686678, 69 oxşar hesab, 198 video) heç bir videosu ≥ 4 almayan 48 hesab və sahibin «mənasız» saydığı günün 3 hesabı söndürülüb (`aktiv: false`, səbəbi ilə) — cədvəllər `docs/video-hesablar-yoxlama.md` «Maraq ölçüsü». Əvvəl: 79 işlək hesab — 64 Instagram, 15 Telegram; dil üzrə rus 52, ingilis 16, türk 11. 29 noyabrda 22 Instagram və 14 Telegram (rusdilli), 30 noyabrda daha 36 Instagram hesabı (rus 9, türk 11, ingilis 16) əlavə olunub: avto servis, təmir, yolsuzluq, yük maşını, qadcet, texnika izahı, tikinti, ustalıq, yumor. Ölçü, əlavə olunanlar, ehtiyat siyahı (işlək, hələ əlavə olunmamış 21 hesab) və rədd olunanlar səbəbi ilə: [video-hesablar-yoxlama.md](video-hesablar-yoxlama.md).
+
+**Fayl** yalnız rəsmi yolla alınır: Instagram Business Discovery-nin `media_url`-u. Faylı bağlı olan hesab video vermir; məsələn, extremestars_pro-da 0/150, ona görə `aktiv: false`. Pəncərədən fayl çıxarılmır, qoruma aşılmır.
+
+**Süzgəclər** (2026-11-29 axşamından — aşağıda «Mətn videonun özündən»):
+- mətnin mənbəyi videodakı danışığın yazısıdır; danışıq yoxdursa paylaşımın mətni ən az 60 simvol olmalıdır (şərhə fakt lazımdır);
+- film, serial, klip kadrı yox (`lent.yayim`);
+- heyvan, təbiət, kosmos yox;
+- müxalifət adı yox;
+- xarici mənbə qaydası (`xariciPozur`, qırmızı xətt 2): Azərbaycan və rəhbərliyi mövzusu yox — izahda, danışığın yazısında və bizim mətndə;
+- qumar və mərc reklamı yox (`QUMAR`); danışığında söyüş olan video götürülmür (orijinal səs gedə bilər);
+- mövzu: 15 istiqamət şərti bu növə aid deyil (hesabı sahib seçib). Gemini mövzunu yazır: avto, texnika, qadcet, tikinti, izah, yumor, qeyri_adi, diger; heyvan, tebiet, kosmos, siyaset, qumar, film, reklam — video olmur;
+- qan, meyit, ölüm anı yoxlaması (`kadrYoxla`) **bağlı qapıdır**: yoxlanmasa video getmir;
+- eyni video bir dəfə (`state.hv`, 400 gün); rədd olunan 60 gün bir də yoxlanmır (`state.hx`).
+
+**Kredit:** kadrda və mətndə yoxdur (sahib, 2026-11-29); `video.json` və jurnalda qalır.
+
+**Səs:** `video_qrup.py` (xarici dil → oxunuş ↔ altyazı sınağı).
+
+**Tezlik:**
+- **arabir** (sahib, 2026-11-30): gündə ən çox 5 (`HESAB_GUNDE`), 180 dəqiqədə ən çox 1 (`HESAB_ARA_MIN`), dalbadal iki hesab videosu getmir; ümumi gündəlik həddə sayılır. Tarixçə: 2026-11-29-dək 6 və 120; 29–30 noyabr 32 və 30;
+- boş pəncərə hesabla **doldurulmur** (29 noyabrın «saat hədəfdən geridədirsə ara gözlənmir» qaydası 30 noyabrda ləğv olundu): boş yeri Azərbaycan hadisəsi, sonra dünya/X tutur;
+- yeri «Gündəlik düstur»dadır: saatın Azərbaycan payı (2) dolandan sonra, vaxtıdırsa; saatın 4-cü yerinə heç vaxt düşmür;
+- dövrədə 2 Instagram hesabı (hesab başına 25 media, lazım olsa bir arxiv səhifəsi) və 3 Telegram kanalı;
+- Gemini sərfi: namizədə 1 mətn (+ kiril qalıbsa 1 düzəliş) + 1 kadr yoxlaması.
+
+### Mətn videonun özündən (koordinator, 2026-11-29)
+
+Sahib: «Material çatmır — bu sözə gülməyim tutur. təkcə mən 10-larla mənbə vermişəm … Qəbul etmirəm.» İlkin istək: «səsini kəsib tərcüməsini Az dilində verə bilərikmi (yazı ilə də olarmı təkcə — oxunuşsuz)».
+
+**Ölçü** (işlər 46290359468, 46292290083; ətraflı — ölçü qeydi `video-material.md`):
+
+| | |
+|---|---|
+| Altı hesabın son 300 mediasında faylı açıq video | **962** (son 30 gündə 92) |
+| Onlardan izahı ≥ 60 simvol olan | 274 (28%) — qalanı «mətn qısadır» ilə baxılmadan atılırdı |
+| Əvvəl oxunan | hesab başına son 12 media, 21 gündən təzə |
+| Nümunə: 26 videoda danışıq (Whisper «small», ≥ 12 söz) | **22 (85%)**, hamısı rusca |
+| Nümunədə yandırılmış rus altyazısı | 12 / 26; mövcud təmizləmə ilə rədd — 4 / 26 |
+| 14 canlı işdə hesab yolu | 1 dəfə işləyib, 0 video |
+
+**Nə dəyişdi:**
+- **Danışığın yazısı** (`video-yazi.cjs` → `video_yazi.py`, faster-whisper «small», ilk 60 s, pulsuz). Seçimin içində işləyir; Python paketi yalnız lazım olanda qurulur (~20 s). Uydurma yazıdan qorunma: VAD, nitq olmama ehtimalı > 0,6, orta log-ehtimal < −1,0 və ya təkrar (sıxılma > 2,4) olan hissə atılır. Danışıq sayılır: ≥ 12 söz, ≥ 4 s, dilin əminliyi ≥ 0,5, mətn ≥ 60 simvol.
+- **Gemini** mətni danışığın yazısı + paylaşımın izahından yazır (3–5 cümlə, 27.11 qaydası). Yazı avtomatikdir: yalnız aydın anlaşılan fikir götürülür. Rəqəm yalnız mənbədə rəqəmlə yazılıbsa rəqəmlə yazılır — `checkText` hər rəqəmi mənbədə axtarır (dəyişməyib).
+- **Kiril:** azərbaycanca mətndə kiril qalıbsa mətn bir dəfə düzəlişə qayıdır (`yadDuzelt`); düzəlişdən sonra da qalırsa video olmur. Mənbənin rusca olması rədd səbəbi deyil.
+- **Arxiv:** hesabın son 25 mediası; orada namizəd qalmayıbsa bir səhifə dərinə (`state.hc` — kursor; boş çıxan səhifədən sonra irəliləyir). Telegram: `t.me/s/<kanal>?before=<nömrə>`. Yaş həddi yoxdur. Sıra baxışa görədir (son 7 gün 1,5 qat), hesablar növbə ilə; son videosu gedən hesab axıra keçir (`state.hs`).
+- **Müddət:** 8–180 s (ffprobe; 8 saniyədən qısa klip təkrarlanmır — montaj qaydası).
+- **Danışıq yoxdur və izah qısadır** → video əvvəlki kimi götürülmür («kadr təsviri şərh sayılmır», 27.11). Yazı alınmayıbsa (Whisper qurulmadı) namizəd itmir, növbəti dövrəyə qalır.
+
+**Klipi dalbadal rədd olunan hesab** (önizləmə, iş 46295070697). stellan.lab-ın üç animasiyası dalbadal seçildi və üçü də yad örtükdən rədd olundu: rus yazısı altyazı deyil, kadrın özündədir («1 СЕКУНДА 0,8 с», «мотор отдельно от колёс»), təmizlənmir. Pəncərə boş qaldı. İndi:
+- seçimdən sonrakı rədd (yad örtük, son qapı) hesab üzrə sayılır (`state.ho`); rədd alan hesab sırada arxaya keçir, 3 rəddən sonra 24 saat oxunmur; videosu paylaşılanda say sıfırlanır;
+- eyni dövrədə seçim təkrarlananda hesablar bir də oxunmur — hovuz yaddaşdandır (Graph API büdcəsi), növbə o biri hesabdadır;
+- bir çağırışın vaxt büdcəsi 210 s (`HESAB_VAXT_S`): hər namizəd fayl + yazı + Gemini deməkdir, iş 25 dəqiqə ilə məhduddur. X-də bir dövrədə ən çox 3 namizədin danışığı yazılır; qalanı «yanmır», növbəti dövrəyə qalır.
+
+**Graph API büdcəsi.** Paylaşım və Business Discovery eyni açarla gedir. Ölçü: 50 medialıq bir sorğu saatlıq vaxt büdcəsinin (`x-app-usage` `total_time`) ~1,6%-ni yeyir; 40 sorğu → 66%. 100%-də (#4) paylaşım dayanar və tezliyin sığortası (`GERI_KOD`) işə düşər. Ona görə: dövrədə 2 hesab, səhifədə 25 media; istifadə 60%-ə çatanda həmin dövrədə daha oxunmur və 20 dəqiqə Instagram hesabları oxunmur (`state.hu`; jurnalda «Graph API istifadəsi … — paylaşım qorunur»).
+
+**X** (`video-dunya.cjs`). Ölçü: hovuza saatda ~20 video gəlir, statik süzgəcdən ~3,8/saat keçir, rədlərin 101/111-i «şərhə yetən fakt yoxdur / mətn qısadır»; 30 namizədin 11-ində danışıq var. Paylaşımın mətni yetməyəndə fayl endirilir, danışıq yazılır və Gemini əlavə cümlələri mətn + yazıdan qurur; hədlər eynidir. Danışıq da yoxdursa video götürülmür. FxTwitter cavab verməsə bir də soruşulur, sonra `api.vxtwitter.com`. Pəncərə boş qalırsa və saat hədəfdən geridədirsə, X arasını (60 dəq) gözləmədən bir də yoxlanır; gündəlik hədd (12) qalır.
+
+**Gemini sorğusunun azaldılması** (koordinator, 2026-11-29: pulsuz günlük limit bitdi — aşağıda «Gemini kvotası»). Qaydalar və qapılar dəyişmir, yalnız sorğuların sayı və sırası:
+
+| | Əvvəl | İndi |
+|---|---|---|
+| Hesab: paylaşılan videoya | mətn 1 + kadr yoxlaması 1 | hələ **2**; `HESAB_KADR_BIR=1` ilə 1 (kadrlar mətn sorğusuna qoşulur) — **susmaya görə söndürülüb** |
+| Hesab: dövrədə Gemini-yə gedən namizəd | 4-ə qədər (seçim təkrarlananda 12) | **2** (təkrarla 6); qalanı «yanmır», növbəti dövrəyə qalır |
+| X: namizədə | mətn 1, yetməsə danışıqla 1 də | **1** — paylaşımın mətni və danışığın yazısı birlikdə |
+| X: mətni qısa (< 100 simvol), danışığı olmayan video | 1 sorğu, sonra rədd | **0** — Gemini-siz ötürülür |
+| X: dövrədə Gemini-yə gedən namizəd | 8 + 3 | **3** |
+
+- Kadr yoxlamasının mətn sorğusuna qoşulması (`HESAB_KADR_BIR=1`) qan qapısına toxunur, ona görə susmaya görə söndürülüb: real Gemini ilə ayrıca yoxlama ilə müqayisə olunmayıb (29 noyabr gecəsi kvota bitmişdi). Açılanda da bağlı qapı qalır: cavabda kadr sahələri yoxdursa və ya kadrlar çıxarıla bilməyibsə əvvəlki ayrıca yoxlama işləyir; o da alınmasa hesab videosu getmir.
+- Pulsuz yoxlamalar əvvəldir: fayl, müddət, danışığın yazısı (Whisper), söyüş, qumar, qırmızı xətt 2 — bunlardan keçməyən namizədə Gemini xərclənmir.
+- X-də yazı alınmayıbsa (Whisper qurulmadı) qısa mətnli namizəd «yanmır», növbəti dövrədə yenidən sınanır.
+
+**Söndürmə:** `VIDEO_YAZI=0` — mətn yalnız paylaşımdan (əvvəlki kimi); `VIDEO_SAAT_HEDEF=0` — saatın hədəfi və düstur yoxdur; `VIDEO_TEZLIK=kohne` — hamısı əvvəlki tezlikdə.
+
+**Dəyişməyənlər:** yalnız real kadr; yad loqo/altyazı təmizliyi və son qapı; klip təkrarlanmır; mənbə sətri yoxdur; dil qapısı; qan qapısı (bağlı); qırmızı xətt 2; film/klip, heyvan/təbiət/kosmos; YouTube siqnalı (#451); platforma sığortası (#466).
+
+**Söndürmə (Variables):**
+- `HESAB_VIDEO=0` — hamısı.
+- `HESAB_FACEBOOK=0`, `HESAB_INSTAGRAM=0`.
+- `HESAB_TIKTOK=0` (tiktok.yml).
+- **YouTube** (sahib, 2026-11-29: «getsin xəbərdarlıq gəlsə dayandırarıq»): hesab videosu gedir, söndürmə `HESAB_YOUTUBE=0`. 2026-11-30-dan eyni qərar dünya, X və kanal videolarına da aiddir ([youtube.md](youtube.md) «9b»).
+
+**YouTube-da avtomatik dayanma** (`youtube.cjs` `hesabDurum`). Hər yükləmədən əvvəl əvvəlki hesab videolarının statusu oxunur (`videos.list status,contentDetails`, 1 kvota vahidi; `youtube.readonly` bəs edir — sınaq, iş 46256207823). Siqnallar:
+- `uploadStatus` rejected, failed və ya deleted (səbəbi `rejectionReason`, `failureReason`);
+- `regionRestriction.blocked` (ölkələrdə bloklanıb);
+- video cavabda yoxdur (silinib).
+
+Siqnal gələn kimi hesab videoları YouTube-a getmir (`state.dur`; 2026-11-30-dan X, dünya və hər kanal/xəbər mənbəyi də ayrıca dayanır, açmaq — `YOUTUBE_ACIQ`). Jurnalda `::error::` yazılır. Gündəlik `qaynar-hesabat` işi cədvələ yazır və qırmızı olur (GitHub sahibə bildiriş göndərir). `SAHIB_TELEGRAM` verilibsə sahibin şəxsi Telegram söhbətinə də yazır; xəbər kanalına yazmır.
+
+Yenidən açmaq yalnız sahibin qərarıdır: Variables `HESAB_YOUTUBE_ACIQ` = dayanmanın nömrəsi (hesabatda yazılır).
+
+**Görünməyənlər:** strike (kanalın müəllif hüququ xəbərdarlığı) və Content ID iddiası (claim). Data API bunları vermir, yalnız YouTube Studio göstərir. Video iddia üzündən bloklananda `regionRestriction` və ya silinmə ilə görünür, iddianın özü isə görünmür.
+
+**Platformanın xəbərdarlığı və silinmə** (`qaynar-hesabat.yml`, hər gün). Son 3 günün hesab videoları yoxlanır:
+- Instagram `copyright_check_information`: müəllif hüququ uyğunluğu, media silinibmi;
+- Facebook video `status`.
+
+Xəbərdarlıq jurnalda `::warning::` kimi, xülasədə cədvəldə görünür. Oxunmayan siqnallar (2026-11-29, iş 46248506485):
+- Facebook-un müəllif hüququ API-si (`copyright_monitoring_status` — «səhifə Video Copyright API-yə qoşulmayıb»);
+- TikTok (qaralama).
+
+**Telegram — ikinci yol** (koordinator, 2026-11-29; sahib: «istənilən hesabdan götürək»): Instagram-da faylı bağlı olan `extremestars_pro` (0/150) üçün onun ictimai kanalı `t.me/extremestars` (`.github/video-hesablar.json`: `platforma: "telegram"`, `kanal`). Instagram qeydi `aktiv: false` qalır.
+- Mənbə: `t.me/s/<kanal>` ictimai səhifəsi (`video-kanal.cjs` `oxu`, `tgKanal`; açarsız). Yalnız birbaşa mp4 verən post (`VK.TG_FAYL`: telesco.pe və s.). «Media is too big» postunda fayl yoxdur və ötürülür; qoruma aşılmır.
+- Başqa kanaldan yönləndirilmiş post götürülmür (müəllifin özü deyil). Kanalın istifadəçi adı siyahıdakı ilə eyni olmalıdır: ad dəyişsə, kanal götürülmür.
+- Video 5–180 s olmalıdır (postda müddət yazılır).
+- Qalan hər şey Instagram yolu ilə eynidir: mətn danışığın yazısından (danışıq yoxdursa izah ≥ 60 simvol), film/klip yox, qadağan mövzular, qırmızı xətt 2, müxalifət, Gemini şərhi və dil qapısı (`VS.dilDovresi`), qan qapısı (`kadrYoxla`), yad loqo/altyazı təmizliyi (#452), gündə 6, eyni video bir dəfə.
+- Kredit kadrda və mətndə yoxdur (sahibin qərarı). `video.json` mənbəni `t.me/<kanal> (Telegram)` kimi yazır, `esli`-də platforma və kanal var.
+- FB açarı olmasa da Telegram oxunur. Instagram hesabları üçün açar lazımdır.
+- Ölçü (2026-11-29): kanal səhifəsindəki 6 videodan 2-si birbaşa mp4 verdi (4,7 MB endirildi).
+
+## Klip başlığın dediyini göstərməlidir; futbolda bütün qollar (sahib, 2026-11-29)
+
+Sahib: «qarabağ 5 oyun sonra qələbə qazandı videosunda sumqayıtın qolu göstərilir. Məntiqsizdir axı». Sonra: «tapılmasa, başlıq klipin göstərdiyinə uyğunlaşdırılır … — bunu etmək olmaz! futbolda nəticə haqqında videolarda bütün qollar verilsin». Və: «OLMAZ — tapşırmışam axı yalnız real görüntülər olsun». Hal: iş 46283197337 — 4:2, klip Bizim.Media-nın tək faylı (11,6 s), kadrda «Sumqayıt»ın qolu.
+
+- **Başlıq heç vaxt klipə uyğunlaşdırılmır.**
+- **Ümumi qayda** (`video-menbe.cjs` kadr yoxlaması, `uygunsuz`). Gemini soruşulur: kadrlar başlığın dediyi hadisəni göstərirmi? Cavab «başqa hadisə, başqa oyun, başlığın əksi» olsa, xəbər seçimi (`xeberSec`) eyni hadisənin başqa mənbə səhifələrindəki kliplərə baxır (`menbeVideo({ hamisi })`; yalnız xəbərin özü və hadisə qrupu `alts`). Uyğunu yoxdursa, bu xəbərdən video hazırlanmır. Oxşar, arxiv, bank və başqa matçın görüntüsü heç vaxt əvəz kimi götürülmür.
+- **Futbol nəticəsi** (`video-futbol.cjs`; idman bölməsi, futbol sözləri, mətndə hesab — 4:2 → 6 qol). Hadisənin mənbə səhifələrindən ən çox 5 real klip yığılır. Hər klipi Gemini kiçildilmiş videonun özü kimi görür və iki şeyi deyir:
+  - bu matçdırmı (tablo, titr, formalar; eyni komandanın başqa matçı sayılmır);
+  - hansı qollar görünür (qoldan sonrakı hesab və klipdə saniyə).
+- **Qolların birləşdirilməsi.** Qollar hesabla birləşdirilir: hər qol bir dəfə, təkrar (replay) sayılmır. Tablo oxunmursa, bir klipdə düz n qol olarsa (icmal) klipin öz sırası götürülür.
+- **Montaj.** Bütün qollar varsa xronoloji montaj qurulur: hər qoldan 5 s əvvəl, 2 s sonra. 59 s-ə sığmırsa parçalar 3+1, sonra 2+0,5 s-ə qısalır; qol atılmır. Klip təkrarlanmır, şəkillə uzadılmır; montaj adi yad örtük təmizliyindən və qapılardan keçir.
+- **Bütün qollar yığılmasa video hazırlanmır.** Jurnalda «bütün qollar yığılmadı — 1/6 qol (çatmayan: …)» yazılır. Gündəlik hesabatda «Futbol nəticələri: bütün qollar yığılmadı» bölməsi var (`state.fq`).
+- 0:0 qol tələb etmir: adi qayda. Söndürmək: `FUTBOL_QOLLAR=0`.
+
+## Gündəlik düstur və maraq qapısı (sahib, 2026-11-30)
+
+Sahib: «Rus saytlarından seçilən videolar əsasən mənasız idi. Azərbaycan auditoriyasına maraqlı olan və mənim şəkillərini bundan əvvəl göndərdiyim videoları daha sonra isə bənzər maraqlı videoları hazırlayın. Arabir paylaşın. Ümumiyyətlə qayda müəyyən et: gündə paylaşılan videolar hansı düsturla hazırlanacaq?»
+
+**Nə olmuşdu (30 noyabr, 04:00–13:00 UTC, Instagram 30 video):** kanal 10, X 7, sayt xəbəri öz görüntüsü ilə 6, dünya 4, hesab 3, hava 1. Gedən hesab videoları: mühərrik qatqısının reklamı, tayqaya balıq ovu vloqu, mühərrikin təmizlənməsi — üçü də «oxşar» hesablardan idi, sahibin göndərdiyi hesablardan heç nə getməmişdi. Səbəb 29 noyabrın qaydası idi: saat hədəfdən geridə olanda hesab videosu arasını gözləmirdi və boş pəncərəni doldururdu.
+
+### Düstur (`sosial-video.cjs` `dustur`, `saatBolgu`)
+
+Pəncərə 08:00–24:00 (Bakı), yoxlama 15 dəqiqədən bir. Instagram-da hədəf saatda 4 video, gündə 64 (sahibin ikinci əlavəsi, 2026-11-30: «Bunların yerinə başqa videolar olsun ən maraqla baxılan videolar. Instagrama çalış 4 video getsin saatda»; əvvəl 3 idi). Say Instagram-a **gedən** videodandır (pəncərə jurnalı `state.pn`).
+
+| Sıra | Növ | Pay | Dəyişən |
+|---|---|---|---|
+| 1 | Qaynar hadisə | həmişə birinci, istənilən saat, saya düşmür | `QAYNAR_*` |
+| 2 | Azərbaycan hadisəsi real kadrla: sayt xəbəri öz görüntüsü ilə, yerli xəbər kanalları; gündəlik hava videosu bu payın içindədir | saatda 2–3 | `AZ_SAATDA` (2) |
+| 3 | Dünya / X çox baxılan | saatda 1–2 | `DUNYA_X_SAATDA` (1) |
+| 4 | Hesab videosu | 3 saatda ən çox 1, gündə ≤ 5, dalbadal iki dənə yox («arabir») | `HESAB_ARA_MIN`, `HESAB_GUNDE` |
+
+Bir pəncərədə növlərin sırası saatın o ana qədərki bölgüsünə görədir:
+
+| Bu saat Instagram-a gedib | Sıra |
+|---|---|
+| Azərbaycan payı dolmayıb (< 2) | Azərbaycan → boş qalsa dünya/X → hesab (vaxtıdırsa) |
+| Azərbaycan payı dolub, dünya/X payı dolmayıb (< 1) | hesab (vaxtıdırsa) → dünya/X → boş qalsa Azərbaycan |
+| hər iki pay dolub, cəmi < 4 | hesab (vaxtıdırsa) → Azərbaycan (3-cü) → boş qalsa dünya/X (2-ci) |
+| cəmi ≥ 4 (hədəf dolub) | **yalnız** Azərbaycan hadisəsi; yoxdursa pəncərə boş qalır |
+
+- Boş qalan yer əvvəl Azərbaycan hadisəsi, sonra dünya/X ilə dolur; hesab öz payını aşmır.
+- **«Ən maraqla baxılan» sırası** (boş yer və hər növün içi): namizədlər mənbədəki baxış göstəricisi ilə sıralanır — kanal: baxış ÷ paylaşımın yaşı (saatda baxış) × istiqamətin əmsalı (`video-kanal.cjs` `bal`); X: «Çox baxılan» hovuzunun balı (`video-dunya.cjs`); hesab: baxış sayı, son 7 günün videosu 1,5 qat (`video-hesab.cjs` `bal`); sayt xəbəri: mənbə sayı × mövzu çəkisi (`cekisi`). Dünya videosunun mənbəyində (RSS) baxış sayı yoxdur — ən təzəsi öndədir. Sıralama heç bir qapını keçmir.
+- Hər növün öz arası və gündəlik həddi qalır (kanal: Telegram 16/gün, ara 30; Instagram 16/gün, ara 45 — düsturla böyüdü, əvvəl 10/45 və 10/60 idi; X 12/gün, ara 60; dünya 16/gün, ara 45) — hamısı Variables-dadır. Hədlərin cəmi: kanal 32 + sayt xəbəri (həddi yoxdur, gündə ~10) + X 12 + dünya 16 + hesab 5 + hava 1 ≈ 76 ≥ 64.
+- Əl ilə seçilən növ (`tur`) və xəbər (`xeber`) düstura düşmür.
+- **Söndürmə:** `VIDEO_DUSTUR=0` — əvvəlki sıra (öz görüntülü xəbər, X, kanal, dünya, xəbər, hesab); `VIDEO_TEZLIK=kohne` və `VIDEO_SAAT_HEDEF=0` də düsturu söndürür.
+- Jurnalda hər pəncərə: `video: düstur — bu saat Instagram-a N video gedib (Azərbaycan …, dünya/X …, hesab …); …`.
+
+**Platformalar.**
+- Facebook (24 saatda 30 Reels — dəyişmir): qaynar → Azərbaycan (ara 25 dəq) → ən çox baxılan dünya/X (ara 40 dəq); hesab videosu yalnız hədd artıq qalanda — 24 saatda 24-dən (`FB_GUNDE` − `FB_HESAB_EHTIYAT` (6)) az Reels gedibsə.
+- TikTok (gündə 5 qaralama): yalnız qaynar və Azərbaycan hadisəsi; dünya, X və hesab videosu getmir (`TIKTOK_DUSTUR=0` söndürür). Kanal videosu əvvəlki kimi mənbə qaydası ilə ötürülür.
+- YouTube: mövcud qayda (Azərbaycan + hesab).
+
+### Ölçü (2026-11-30; jurnal, kvota dəftəri və canlı siyahıdan — fərz yox)
+
+**Düstur son 24 saata tətbiq olunsa** (29.11 18:00 – 30.11 18:00 Bakı, 16 video saatı): getdi 43 (Azərbaycan 26, dünya/X 14, hesab 3) → düsturla 42 (hesab 2: biri «3 saatda ən çox 1»ə düşür). Bu, aşağı həddir: çıxan videonun yeri boş sayılıb. Saatda ≥ 3 alınan saat: 10/16 (dəyişmir).
+
+**Son 7 gündə xidmət videoları** (23–30.11, 188 paylaşılmış video):
+
+| Növ | Gedib | Yeni qayda ilə |
+|---|---|---|
+| Məzənnə/valyuta | 0 | 0 |
+| Hava proqnozu/xəbərdarlığı xəbərindən video | 8 (24.11 — 3, 25.11, 26.11, 27.11, 30.11 — 2) | 0 |
+| Gündəlik hava videosu (`video-hava.cjs`) | 6 (hər gün 20:47) | 6 |
+| Tıxac | 1 (29.11 21:42, kanal videosu — real kadr: «Paytaxtda yol qəzası səbəbindən hərəkətdə sıxlıq yaranıb») | qalır (yol hadisəsinin real kadrı); xəbər kartı ilə tıxac videosu — 0 |
+
+**Saatda 4 üçün tutum:**
+
+| Nə | Ölçü | Nəticə |
+|---|---|---|
+| Instagram `content_publishing_limit` (24 saatda 100 post, video + şəkil) | 30.11 14:10 UTC: 54/100 işlənib — 42 video, ≈ 12 şəkil | 64 video + 12 şəkil = 76; videonun tavanı 90 (`IG_KVOTA_PAY` 10) — **sığır** |
+| Gemini pulsuz kvotası | Dəftər: 29.11 kvota gününün sonu 116 sorğu / 13 video (8,9); 30.11 kvota günü 14:10 UTC-dək 210 sorğu / ≈ 19 video (≈ 11). Orta ≈ 10 sorğu/video | 64 video ≈ 640 sorğu + X yazıçısı ≈ 50. Əsas model (`gemini-3.5-flash-lite`) 500/gün, flash modelləri 20/gün. **Əsas modelə sığmır** (≈ 49 video); qalanı ehtiyat modeldən (`gemini-3.1-flash-lite`) asılıdır — o, 30.11 səhəri 116 sorğunu daşıdı (3-ü cavabsız), günlük həddi ölçülməyib |
+| Material (qapılardan keçən namizəd) | 28–29.11: pəncərə 30 dəq idi (saatda ən çox 2) — müqayisə olunmur. 30.11 (15 dəqiqəlik pəncərə, Bakı 08–18): saatbasaat 4, 3, 2, 4, 3, 3, 4, 3, 4, 2 — orta 3,2 | Saatda 4 on saatın **dördündə** alınıb. Boş pəncərələr (8): namizəd yoxdur 3, qapı saxladı 3 (oxunuş, klip qısa/təmizlənmir), Instagram yükləməsi alınmadı 2 |
+
+**Saatda 4-ə nə çatmır:** (1) Gemini — videoya düşən sorğu azalmalıdır (audit-sosial: kadr yoxlaması ilə yad örtük tapması bir sorğuda, rədd olunmuş klipin izi) və ehtiyat modelin günlük həddi ölçülməlidir; (2) material — saatda orta 3,2; kanal hədləri bu PR-da böyüdü (gündə 20 → 32), yenə çatmasa yeni yerli mənbə (kanal siyahısı) lazımdır; (3) Instagram yükləməsinin «ProcessingFailedError» itkisi (gündə 1–2 video). Qapılar yumşaldılmayıb.
+
+### Xidmət videoları: valyuta yox, hava gündə bir, tıxac öz ölçümüzdən (sahib, 2026-11-30)
+
+Sahib: «Valyuta lazımsızdır, tıxac real vaxtda dəyərlidir. Hava gündə 1 dəfə sabahın havası». Bu, 29 noyabrın «Qalsın» qərarını (hava, tıxac, valyuta xəbərləri real kadrsız da gedir) dəyişir. Nümunə: iş 46408010714 (30.11, 11:17 UTC) — «Yağış yağacaq, külək əsəcək - Sabahın havası» (Olke.az, xəbərin bir şəkli) günün ikinci hava videosu oldu.
+
+| Növ (profil) | Qayda |
+|---|---|
+| Məzənnə/kurs xəbəri (`lent.xidmet_valyuta`) | heç bir video hazırlanmır — sayt xəbərində də, kanal paylaşımında da. İqtisadi hadisə xəbəri («valyuta ehtiyatları artıb», «dollar bahalaşdı») xidmət deyil: adi xəbərdir, real kadrla gedə bilər |
+| Hava proqnozu/xəbərdarlığı xəbəri (`lent.xidmet_hava`) | ayrıca video yoxdur. Gündə bir hava videosu gedir: `video-hava.cjs`, 20:45-dən sonrakı pəncərədə «sabahın havası». Təbii hadisənin real kadrı (sel, dağıntı) hadisə videosudur — adi qayda ilə gedir |
+| Tıxac xəbəri (`lent.xidmet_tixac`) | başqa saytın tıxac xəbərindən xidmət videosu (şəkil/kart) hazırlanmır və növbə qabaqlanmır. Sahib, 2026-11-30: «Tıxac haqqında xəbəri saytımızın canlı tıxac bölməsindən götürüb 1 2 dəqiqəyə hesablarda vermək… Hazırki tıxac olub mənasızdır» — tıxac paylaşımı öz ölçümüzdən (`tixac.json`) ayrıca yolla qurulur. Real kadrlı yol hadisəsi (qəza videosu) hadisə videosudur: adi qayda ilə gedir |
+
+- Kod: `sosial-video.cjs` `xidmetNov`, `xidmetReddi`, `pick`; `video-kanal.cjs` `suz`. Real kadrsız gedə bilən xidmət xəbəri qalmayıb (`xidmetXeberi` həmişə «yox»): yeganə xidmət videosu gündəlik hava videosudur.
+- Tarixçə (30 noyabr, bir neçə saat): #499 tıxac xəbərini dərcdən 30 dəqiqə ərzində növbədən qabaq verirdi; ilk canlı işdə (46448518212) «Axşam pik saatı: Bakıda 6 küçədə tıxac olub…» xəbər kartı ilə getdi — sahib bunu mənasız saydı, yol çıxarıldı.
+
+### Hesab seçimi və maraq qapısı (`video-hesab.cjs`)
+
+- **Sıra.** Əvvəl sahibin özünün göndərdiyi hesablar (siyahıda `sahib: true` — 7 hesab: misteralexandross, lebedkoss, ars_service_sakh, stellan.lab, sherlock.znaet, ai_grnero, extremestars), sonra «oxşar» hesablar. Hər dövrədə sahibin hesablarından ən azı biri oxunur; 4 cəhdin ikisi sahibin hesablarına, ikisi oxşarlara düşür. Sahibin şəkil göndərdiyi konkret videolar qeydlərdə yoxdur (yalnız hesab adları), ona görə hesabın içində sıra baxışa görədir.
+- **Maraq qapısı** (`MARAQ_QAYDA`): mətn sorğusunun əlavə sahəsidir — ayrıca Gemini sorğusu getmir. Azərbaycan tamaşaçısı üçün bal 1–5 və bir cümləlik səbəb; oxşar hesabın videosu `HESAB_MARAQ_MIN`-dən (4) aşağıdırsa getmir.
+  - Bal 2-dən yuxarı ola bilməz: məhsul reklamı və ya brend təqdimatı; şəxsi vloq, səyahət gündəliyi; müəllifin ölkəsinə xas daxili mövzu (qanun, cərimə, qiymət, yerli yollar); oyun, hədiyyə, uduş, tapmaca; kadrda əsasən danışan adam; müəllifin dilini bilmədən anlaşılmayan.
+  - Keçir: kadrdan anlaşılan avto və yol, qadcet və texnologiya, tikinti və təmir, yumor, qeyri-adi real kadr.
+  - Sahibin hesabında bal jurnala yazılır, hədd tətbiq olunmur (hesabı sahib seçib). Qalan bütün qapılar hamıya eynidir.
+  - Bal cavabda yoxdursa video getmir.
+  - Maraq qapısından dalbadal 3 dəfə keçməyən oxşar hesab 7 gün oxunmur (`state.hm`); keçən video sayğacı sıfırlayır.
+- Jurnalda: `hesab videosu: @hesab — … mövzu avto, maraq balı 5/5 (hədd 4) — səbəb → başlıq`; rədd: `ötürülür (maraq balı 2/5 (hədd 4) — səbəb)`. Girişdə (`xeber.json`): `maraq`, `maraq_sebeb`.
+- **Siyahıdan çıxarılanlar (30 noyabr):** mercedes_centr05, zheki444, kreginaaa (`aktiv: false`, səbəbi ilə) — sahibin «mənasız» saydığı günün hesabları.
+
+## Tezlik: saatda 3–4 video (sahib, 2026-11-29)
+
+Sahib: «1 saatda 3-4 video getsin» → «saatda instaqram azı 3 çoxu 4 video. facebook 2».
+
+**Ölçü (2026-11-29, fərz yox).**
+- Hədlər canlı: Instagram `content_publishing_limit` — 35/100 işlənib (24 saat; 21 Reels + 12 şəkil). Facebook — son 24 saatda 21 Reels; rəsmi Reels API həddi 24 saatda 30 (developers.facebook.com, Reels Publishing «Rate Limit»). Adi `/videos` yükləməsi üçün rəsmi səhifədə hədd yazılmayıb; həmin uç bizim səhifə üçün oxunmur (Video Copyright API xətası), sınanmayıb. TikTok qaralama yolu: 24 saatda ən çox 5 gözləyən paylaşım. YouTube: `videos.insert` gündə 100 çağırış.
+- Paylaşılan: 27 (11-27) və 29 (11-28) video — saatda 1,7–1,8. 30 dəqiqəlik pəncərə saatda ən çox 2 deməkdir.
+- Təklif (3 gün, 154 iş): keçən namizəd saatda ~2,3 (mərkəzi qiymət; aşağı 1,7, yuxarı ~4,4). «Namizəd yoxdur» pəncərələrinin hamısı cəhd həddində (4–5 rədd) dayanıb — təklifin bir hissəsi ölçülmürdü. Tam cədvəllər: qeydlər qovluğu `tezlik/teklif-olcu.md`.
+- 2207051 (2026-11-13): Instagram-a ~6,5 saatda 36 post (saatda ~5,5), eyni hadisənin şəkilləri. Yeni hədəfdə Instagram-a gündə ~60–75 post (saatda 3,6–4,6) gedir.
+
+**Qayda.**
+- Yoxlama 15 dəqiqədən bir (cron «2,17,32,47»; əsas tətik `pipeline.sh video_loop`). Video 15 dəqiqədən bir, gündə ən çox 64.
+- Instagram hər videonu alır, kvotanın son 10 yeri şəkilli postlarındır (`IG_KVOTA_PAY`).
+- Facebook növbəsi (`fbNovbe`): 24 saatda 30. Güclü video (qaynar, xəbər, kanal, hava) son Reels-dən 25 dəqiqə sonra gedir, zəif növ (dünya, X, hesab) 40 dəqiqə sonra. Saatda ~2 olur, pay əvvəl güclü videolara çatır. Facebook-a getməyən video yalnız Instagram-a (TikTok və YouTube öz qaydası ilə) gedir.
+- Mənbə hədləri: X 12/gün, ara 60; dünya 16, ara 45; kanal Telegram 16, ara 30; Instagram 16, ara 45; hesab 5, ara 180 (30 noyabr — «Gündəlik düstur»; 29 noyabr: kanal 10/45 və 10/60, hesab 32/30). Bir dövrədə xəbər 6 (`SECIM_MAX`), X 8 namizəd (`X_CEHD`).
+- Keyfiyyət qapıları yumşaldılmayıb: yalnız real kadr, yad örtük, dil, qan, qırmızı xətt 2, eyni hadisə bir dəfə.
+- **Sığorta.** Instagram/Facebook məhdudiyyət cavabı (2207051, spam, «too many», #4/#32/#368/#613) gələndə `state.geri` yazılır və 24 saat (`GERI_SAAT`) ara 30 dəqiqə, gündə 30 olur, sonra özü qalxır. Gündəlik hesabatda görünür. Baxışın kəskin düşməsi avtomatik ölçülmür.
+- **Geri qaytarma:** `VIDEO_TEZLIK=kohne` — hamısı əvvəlki kimi.
+- **Hesabat** (`qaynar-hesabat.cjs` `saatbasaat`, hər gün 08:41 Bakı): son 24 saatın hər saatında Instagram və Facebook sayı. Hədəfə (Instagram ≥ 3) çatmayan saatda həmin saatın boş pəncərələrinin səbəbi (`state.pn`: namizəd yoxdur və son rədd, son qapıda saxlanan video).
+
+**Dürüst gözlənti.** Material saatda ~2,3-dür. 15 dəqiqəlik pəncərə, açılan mənbə hədləri və daha çox yoxlanan namizəd onu artırır, amma Instagram-da saatda 3 hər saat üçün təmin deyil. Saatbasaat hesabat hansı saatın niyə çatmadığını göstərir. Facebook saatda 2 gündə 30-a qədərdir (16 saatda ~1,9).
+
+## Yad örtük: mənbənin loqosu, su nişanı, altyazısı (sahib, 2026-11-29)
+
+Sahib: «Maraqlı TV-də BUS videosu — onun öz alt yazısı və loqoları görünməməlidir. Heç bir videoda belə olmasın! Su işarə və logoları altyazıları ya ört ya sil.»
+
+Nümunə: iş 46251609104, «Bakı ilə Sumqayıt arasında avtobus zolağı salınacaq», Maraqli.tv Instagram klipi. Görünənlər:
+- iki dairəvi «MARAQLI TV» loqosu;
+- «MaraqliTV» su nişanı;
+- mənbənin qırmızı zolağı və iri yazısı — bizim blokun altında qalıb, yazılar üst-üstə düşüb.
+
+Hamısı `.github/scripts/video-ortuk.cjs`-dadır. Bütün növlərə şamil olunur: mənbə videosu, Telegram/Instagram/X klipləri, dünya, hesab, qaynar hadisə.
+
+**1. Tapma** (seçimin sonunda, `sosial-video.cjs` `ortukluSec`). İki yol birlikdə işləyir; biri alınmasa o biri qalır:
+- *statik* (pulsuz, deterministik): 12 kadrda yerini dəyişməyən kəskin kənarlar. Səhnə hərəkətsizdirsə (tripod) bu yol işləmir. Kənara yaxın kiçik qutular götürülür.
+- *Gemini*: kadr yoxlamasının kadrları ilə loqo, su nişanı, altyazı, başlıq/xəbər zolağı, kanal adı, hər birinin qutusu.
+
+**2. Qərar və təmizləmə** (`qerar`; montaj `video-xeber.cjs` `ffmpegArgs` → `clipFilter`):
+- geniş klipin kəsmə pəncərəsi örtükdən yayınır (`kesmeYeri`);
+- bizim blokun zonasına düşən zolaq və yazı qeyri-şəffaf fonla örtülür, zolağın üstündən kadrın sonuna qədər;
+- kadrın içində qalan kiçik loqo və su nişanı `delogo` ilə silinir;
+- kadrın 12%-dən çoxunu tutan, mərkəzdə 3%-dən böyük olan, ortada hündür olan örtük → klip götürülmür. Seçimin izi geri qaytarılır, eyni dövrədə növbəti namizəd seçilir (ən çox 2 dəfə).
+
+**3. Bağlı qapı** (sosial-video.yml «Yad örtük (bağlı qapı)»):
+- hazır videonun 4 kadrı Gemini-yə gedir;
+- bizim «8ULDUZ.az», blok və «Mənbə: … · Görüntü: …» sətrindən başqa loqo, su nişanı, altyazı qalıbsa, ya da yoxlama alınmasa → video heç bir şəbəkəyə getmir (Facebook, Instagram, YouTube, TikTok, veb);
+- mənbə videosu olmayan video (hava, kart) yoxlanmır.
+
+**Qalır:** bizim «8ULDUZ.az» nişanımız və kredit sətri (müəllif göstərilir).
+
+**Ölçü** (iş 46259581015). Son 3 günün 24 videosu: artefaktlar 3 gün saxlanır, 7 günlük video yoxdur. Mənbə klipləri yenidən yükləndi.
+- Köhnə hazır videolarda yad örtük qalmışdı: **13/24**. Məsələn, MARAQLI TV, İHA, DHA, TGRT HABER, Daily Mail, «Київ INFO» loqoları, A Haber zolağı, su nişanları. 10-u təmiz idi, 1-i yoxlanmadı.
+- Mənbə klipləri: 14-ündə örtük tapıldı, 13-ü təmizlənir, 1-i rədd olunur (Gəncə Xəbər loqosu kadrın mərkəzində). 3 klipdə örtük yoxdur, 7 klip yüklənmədi (X ünvanlarının müddəti bitib).
+- Tapma median 4,2 s çəkir (statik + 1 Gemini sorğusu). Qapı 1 Gemini sorğusudur.
+- Avtobus klipi: təmizlənmiş montajda qapı «təmiz» dedi, kadrlar həmin işin `ortuk-olc` artefaktındadır.
+
+**Söndürmə:** `VIDEO_ORTUK=0` — tapma və təmizləmə. Qapı söndürülmür.
+
+**Silmə keyfiyyəti və erkən rədd** (koordinator, 2026-11-29). #452-dən (12:15 UTC) 15:48-ə qədər 7 işdə 5 video hazırlanıb, 2-si paylaşılıb. Saxlananlar:
+- yük maşını (14:48): son qapı, səbəb yazılmamışdı; loqonun yerində delogo-nun zolaqlı izi qalmışdı;
+- Misir (15:08): son qapı — ərəbcə yazılar; seçimdə Gemini «cavab JSON deyil» qaytarmışdı, tapma yalnız statik qalmışdı;
+- Rizespor (14:17): 6,1 s-lik video «Videonu yoxla»-da (müddət ≥ 8 s) düşdü — klip təkrarlanmır (#453).
+
+Düzəlişlər:
+- **Kadrdan çıxarma** (`video-ortuk.cjs` `cixar`). Örtüklər kiçik böyütmə (≤ 1,2) və pəncərənin sürüşdürülməsi ilə kadrdan çıxarılır. Əvvəl hamısı sınanır, sonra kənardakılar (kadrın kənarından 20%-ə qədər) və blokun zonasındakı geniş zolaq. Alınmasa, zolaq üçün əvvəlki `zum` (≤ 1,35) işləyir.
+- **Bulanıq yamaq.** Kadrda qalan örtüyün yeri delogo-dan sonra kəsilir, bulandırılır və üstünə qoyulur (`yamaqlar`, `clipFilter`). Mərkəzdəki böyük loqo üçün rədd qaydası olduğu kimi qalır.
+- **Montajdan əvvəlki yoxlama** (`sosial-video.cjs` `ortukluSec`, `VO.onYoxla`). Klip videonun ən qısa müddətindən (8 s) qısadırsa, növbəti namizəd seçilir. Mənbə klipinin 3 kadrı montajın planı ilə çəkilir (`VX.ortukKlip`) və Gemini-yə (OCR) verilir; örtük qalıbsa, növbəti namizəd. 2026-11-29 axşamdan bu yoxlama hər klipdə gedir, tapma «yoxdur» desə də. Əvvəl yalnız təmizlənəcək örtük olanda gedirdi. Misirdə (iş 46277527771) tapma ərəbcə altyazını görməmişdi, son qapı saxladı, pəncərə boş keçdi (dil-keyfiyyeti qeydi). Yoxlanmasa davam edir, son qapı sığortadır. Son qapı alət üzündən dayansa (Gemini cavab vermir), `dinleme-alet-xetasi` nişanı yazılır və «Saxlanan namizəd» addımı namizədi yandırmır. Söndürmək: `VIDEO_ON_YOXLA=0`.
+- **Gemini cavabı JSON olmasa,** tapmada da, son qapıda da bir dəfə təkrar soruşulur. Tapma yenə alınmasa, jurnal bunu açıq yazır: «Gemini tapmadı …, yalnız statik tapma; montajdan əvvəlki yoxlama və son qapı yoxlayacaq».
+- **Qapının səbəbi.** Gemini nəyin qaldığını, harada olduğunu və hansı kadrda olduğunu (vaxtı ilə) yazmalıdır. Yazmasa, jurnalda «Gemini nəyin qaldığını yazmadı (kadrlar: …)» görünür.
+- **Kanal videosu.** «Başqa saytın başlıq bloku və ya yazı örtüyü var» səbəbi klipi artıq atmır: klip təmizləməyə gedir. `VIDEO_ORTUK=0` olanda köhnə qayda qüvvədədir.
+
+**Qapı məlum məlumata söykənir** (koordinator, 2026-11-29; iş 46280397051). Aktyor videosunda mənbənin çəhrayı fonlu altyazısı («Tanınmış azərbaycanlı aktyor küçələrdə yaşayır») bizim blokun altında oxunurdu, amma video paylaşıldı. Gemini-nin hökmü («yad örtük varmı?») tapmada, montajdan əvvəl və son qapıda — rəng qaydalı promptla da — onu buraxırdı. İndi:
+- **Bizim yazılar montajın ASS faylından** (`VO.assYazilar`; `sosial-video.yml` `VIDEO_ASS=1` ilə `video.ass` videonun yanındadır): hər sətrin mətni, vaxtı və yeri (y). Çəkilişlər (kompas, xətt, keçid) yazı deyil; «.az» loqo ilə birlikdə «8ULDUZ.az»-dır.
+- **Gemini-dən hökm yox, yalnız oxu** (`VO.YOXLA_OCR`): hər kadrda oxunan bütün üst yazılar (bir-birinin arxasındakılar ayrıca), qutusu ilə; hadisənin öz yazıları (lövhə, nömrə, köynək) `sehne: true`; yazısız loqolar ayrıca.
+- **Hökmü kod verir** (`VO.tutusdur`). Hər kadrda o anda (±0,4 s) görünən bizim sətirlərin sözləri bir ehtiyatdır; kadrdakı hər yazı sözlərini oradan götürür, hər söz bir dəfə. Sözlərinin ≥ 75%-i tapılmayan yazı yaddır və video getmir (OCR-un 1–2 hərf səhvi və kəsik söz bağışlanır). Səbəb yazının özüdür: «bizim olmayan yazı «…»; yer; kadr, vaxt». Bizim mətnin ikinci nüsxəsi (mənbənin öz başlığı çox vaxt bizim başlığın eynisidir) söz tapmır — yaddır. Qutu yalnız sıra üçündür (bizim sətrin yerinə ən yaxın yazı onu birinci götürür): ölçüdə Gemini bir dəfə bizim altyazının qutusunu 20% yuxarıda vermişdi. Rəng, fon, şrift əlamətinə baxılmır.
+- **Ölçü** (iş 46282904142, real Gemini, hər videoda 2 cəhd): aktyor 4/4 saxlanır (son qapı və montajdan əvvəl); Misir 4/4; yük maşını, Şamaxı, Şanlıurfa keçir (6/6); bu gün köhnə qapıdan keçib paylaşılmış iki videoda yad agentlik nişanı tapıldı — DHA (Çatalca, iş 46253691169) və İHA (Türkiyə, iş 46256236463). Hər ikisinin klipi yeni təmizləmə ilə montajdan əvvəlki yoxlamadan keçir.
+- **Boş cavab «yad yoxdur» deyil.** Bizim yazılar görünən kadrlarda OCR onları da oxumayıbsa, bir dəfə də soruşulur, sonra «yoxlanmadı» — video getmir.
+- **Montajdan əvvəlki yoxlama da eyni yolla** (`VO.onYoxla`, bizim siyahı boş): təmizlənmiş mənbə kadrında səhnədən başqa oxunan hər yazı yaddır.
+- **Daimi nümunə:** `tests/fixtures/ortuk-aktyor` (həmin videonun qapı kadrları və ASS-i). PR-da `sosial-video.yml` «Yad örtük nümunələri» addımı onu yoxlayır (`video-ortuk.cjs numune`): qapı buraxsa iş qırmızıdır. 2026-11-30-dan PR-da qeydə alınmış real Gemini cavabı (`ocr-1.json`) işlənir, canlı açarın kvotası yeyilmir. Real Gemini ilə yoxlama əl ilə olur: workflow_dispatch, «numune» işarəsi ilə. `tests/video-ortuk.test.cjs` eyni klipin yazılmış OCR cavabı ilə şəbəkəsiz yoxlayır.
+- **Səhnə yazısı — çəkilən əşyanın üzərindəki yazı** (video-material, 2026-11-29; önizləmə işi 46297134004). Hesab videosunda proyektorun gövdəsindəki «DLP TEXAS INSTRUMENTS» son qapıda yad sayıldı, halbuki mənbənin örtüyü yox idi. Sahibin hesabları (qadcet, avto servis, tikinti) məhz əşya göstərir. Təlimat dəqiqləşdi, qayda dəyişmədi:
+  - `sehne: true` bunlara aiddir: çəkilən əşyanın, cihazın, qablaşdırmanın üzərindəki marka və yazı; cihazın ekranında və ya divara salınan görüntüdə görünən menyu.
+  - Montajda üstə qoyulan yazı (düz, kadrın kənarına bərkidilmiş) səhnə deyil. Əşyanın loqosu «nişan» sayılmır.
+  - Ölçü (iş 46298093087, real Gemini, 3 cəhd): yeni təlimatla proyektor 3/3 keçir, aktyor 3/3 saxlanır. Köhnə təlimatla da proyektor 3/3 keçdi: önizləmədəki rədd təsadüfi idi (həmin kadrlar, 4 sorğudan 1-i).
+  - İkinci daimi nümunə: `tests/fixtures/ortuk-proyektor` (`numune.json` `"gozle": "kecir"`). PR-da qapı onu saxlasa iş qırmızıdır. Qapı hər iki tərəfə yoxlanır: yad örtüyü buraxmır, səhnəni yad saymır.
+- **Örtük üzün üstündədirsə təmizlənmiş sayılmır** (koordinator, 2026-11-30; iş 46350760548). Mareskanın videosunda «BEANYMAN SPORTS» nişanı mənbədə danışanın sağ gözünün üstündə idi (x 0,55–0,85, y 0,16–0,26; koordinat çevrilməsi düzgün idi). Bulanıq yama üzün yarısını örtdü və video getdi. İndi:
+  - tapma sorğusu eyni sorğuda üzlərin qutularını da qaytarır (`"uzler"`), əlavə Gemini sorğusu yoxdur;
+  - silinəcək qutunun ≥ 20%-i üzün üstündədirsə klip götürülmür, seçim növbəti namizədə keçir (`qerar`, `UZ_PAY`). Kəsim də kömək etmir, çünki üzü kəsərdi;
+  - üzlər bilinmirsə (Gemini cavab vermədi), kadrın orta-yuxarı hissəsinə (x 0,25–0,75, y 0,08–0,6) düşən və kadrın ≥ 1%-ni tutan yama rədd olunur;
+  - son qapı eyni həndəsəni `xeber.json` `ortuk.sil` və `ortuk.uzler` ilə Gemini-siz bir də yoxlayır.
+- **Gemini sərfi** (koordinator, 2026-11-30: pulsuz günlük hədd 18:17 UTC-də bitdi). Sorğuları kvota dəftəri (`gemini-say.cjs`) mərhələ ilə sayır: «yad örtük: tapma / montajdan əvvəl / son qapı».
+  - Bir video adətən 3 sorğu xərcləyir: tapma 1, montajdan əvvəl 1, son qapı 1. Cavab JSON deyilsə və ya boşdursa, hər mərhələ bir dəfə təkrarlanır, ən çox 6 olur. Seçimdə rədd olunan hər namizəd üçün +2 (tapma və montajdan əvvəl).
+  - PR-dakı nümunə addımı artıq sorğu xərcləmir (yuxarıda).
+  - **Yerli OCR (tesseract) Gemini-ni əvəz edə bilmir.** Ölçü (2026-11-30, işlər 46305955006 və 46306322683; `aze+rus+eng+tur`, psm 11/3/6, 2× böyütmə ilə və onsuz):
+    - aktyor nümunəsinin qapı kadrlarında yad altyazını («Tanınmış azərbaycanlı aktyor küçələrdə yaşayır») heç bir rejimdə oxumadı;
+    - məlum örtüklü 9 xam kadrın 4–7-sində örtüyü ümumiyyətlə görmədi (DHA, TGRT, beIN, oxu.az, CBC loqosu);
+    - proyektor nümunəsini səs-küyə («44.5», «8 аг», «iG») görə hər rejimdə saxladı.
+    - Tesseract-ı «şübhə yoxdur» süzgəci kimi qoymaq qapını yumşaldardı, hakim kimi qoymaq isə səhnəli videoları saxlayardı. Ona görə qəbul edilmədi.
+- `video.ass` yoxdursa (köhnə artefakt) qapı əvvəlki Gemini hökmü ilə işləyir və jurnal bunu yazır.
+
+## Montaj: təkrarsız klip, iri başlıq, kompaslı sonluq (sahib, 2026-11-29)
+
+**1. Klip təkrarlanmır.** Sahib: «Videoların orijinalını təkrarlayıb uzatmayaq oxunuşa görə».
+- Real klip dövrə vurmur, oxunuş üçün şəkil və donmuş kadrla uzadılmır: yazı və oxunuş klipin özünə sığmalıdır.
+- Oxunuş sığmırsa sondakı cümlələr düşür, səsi də kəsilir (`timeline`, `voiceCut`). Kəsim cümlənin ortasından olmur.
+
+**1a. Hadisə klipi axıradək görünür** (sahib, 2026-11-30: «Formula1 videosu-- belə videolarda o epizoda uyğun intriqanı tam axıradək göstərmək lazımdır»).
+- Əvvəl sonluq kartı (tam ekran tünd fon, ~90%) klipin son 3–4 saniyəsinin üstünə düşürdü, çünki video klipin uzunluğunda idi və sonluq onun içində qalırdı:
+  - iş 46403333756, F1: 14,9 s-lik klipin 11,06–14,66 s-i — Leklerin ötməsinin sonu — kartın altında qaldı, son 0,24 s kəsildi;
+  - iş 46350760548, Enso: 9,1 s-lik klipin 5,28–8,88 s-i.
+- İndi (`video-xeber.cjs` `klipPlani`, `sonKadr`):
+  - klip axıradək açıq görünür, sonluq klip bitəndən sonra gəlir;
+  - sonluğun altında klipin son kadrı donur (`tpad`) və bulanır (`boxblur`), video sonluq qədər (~3,3 s) uzanır;
+  - yazı və oxunuş yenə klipə sığmalıdır, donmuş kadr yalnız sonluğun fonudur.
+- Klip videodan uzundursa (X və kanalda `klip_boyu` 30 s, hesabda 60 s; oxunuş qısadırsa) **sonu saxlanır**, başı düşür: nəticə (ötmə, qol, toqquşma) adətən sondadır, harada olduğu isə bilinmir.
+  - Göstərilən hissə kadr yoxlamasının və yad örtük tapmasının baxdığı ilk 59 s-in içindədir (`KLIP_PENCERE_S`). Yoxlanmamış hissə göstərilmir, qapılar yumşalmır.
+  - Orijinal səs də həmin yerdən başlayır.
+  - Jurnal: «video: klip 45.0 s — göstərilən 14.8–44.8 s (başından 14.8 s düşdü, sonu saxlandı); sonluq klipdən sonra, donmuş son kadrda (3.3 s)». Sahələr: `video.json` `klipSon`, `klipBas`.
+- Mənbə, X, kanal, dünya, hesab, qaynar və futbol kliplərinə aiddir. Xidmət videoları (hava, tıxac, valyuta) əvvəlki qaydadadır.
+- Başlığın təkrarı olan cümlə altyazıya getmir (`bodyText`). F1 videosunda X mətninin birinci cümləsi başlığın özü idi və qrup 2-nin yeganə altyazısı o oldu.
+- Klipə 3 tam cümlə sığmırsa (27.11 qaydası) video oxunuşsuz gedir: orijinal səs, ekranda başlıq, şərh paylaşım mətnində.
+- Bu hal `video.json`-da `qisaKlip`, video siyahısında `sx.qisa` kimi yazılır. Oxunuş sınağının hesabatında «qisa-klip» ayrıca sətirdir, A/B-yə qatılmır.
+
+**2. Başlıq 2 dəfə böyük.** Sahib: «digər hesablardakı kimi əsas qısa yazının şrifti indikindən 2 dəfə böyük olsun».
+- Ölçü 56/52/48 → 112/104/96, 3 sətrə qədər.
+- Tam başlıq sığmırsa ssenarinin qısa başlığı (`qisa`, 12–44 simvol) işlənir. Bu sahə xəbər, kanal və hesab ssenarilərindədir və saytın qaydasından keçir.
+- Qısa başlıq da yoxdursa ölçü 88-dən 48-ə qədər enir. Söz ortasından kəsilmir, «…» yalnız heç nə sığmayanda qoyulur.
+- Blok yuxarı qalxır, tündləşən hissə kadrın ~41%-idir (əvvəl ~33%). #452-nin «mənbənin zolağı blokun altında» qaydası blokun yeni yerinə özü uyğunlaşır (`blok(p).fadeTop`).
+
+**3. Sonluq.** Sahib: «"Dünyanın 8 tərəfindən xəbərlər" və 8 rəqəmindən sonra yaxşı görünən kompas şəkli olsun».
+- Xəbər növünün vədi (`az.json` `abune.xeber`): «Dünyanın 8 tərəfindən xəbərlər». Səslənən: «Abunə olun. Dünyanın səkkiz tərəfindən xəbərlər.»
+- Facebook, Instagram, TikTok və YouTube mətnlərindəki abunə çağırışı da bu vədi işlədir.
+- «8»-dən sonra öz çəkdiyimiz vektor kompas: ağ halqa, ağ dördbucaqlı ulduz, narıncı şimal ucu (`KOMPAS`, `kompasli`). Kənar şəkil yoxdur.
+- Hava və başqa növlərin vədi dəyişməyib.
+
+## Düzüm: blok aşağıda, mənbə sətri yoxdur, kompas gülü (sahib, 2026-11-29)
+
+**Mənbə sətri.** Sahibin sözləri: «mənbə sətri lazımdırmı? bizdən başqa heç bir hesabda olmur». Risk soruşulanda (loqosu silinmiş videoda müəllif adı da olmasa, şikayətdə müdafiə zəifdir) cavabı: «şikayət olsa baxarıq. hələ lazım deyil» → «heç harda saxlama». Bu qərar 2026-11-26-nın «mənbə göstərilməklə» qeydini videolar üçün əvəz edir.
+
+- **Kadr.** Xəbər, X, dünya, hesab və qaynar hadisə videolarında «tarix · Mənbə: … · Görüntü: …» sətri yoxdur. Görüntüsüz kartda da mənbə sətri yoxdur.
+- **Paylaşım mətni.** Facebook və Instagram mətnində «Görüntü: …», YouTube təsvirində «Mənbə: …» yoxdur. TikTok mətnində əvvəldən də yox idi. «Ətraflı» və abunə çağırışı qalır.
+- **Geri qaytarma:** `VIDEO_MENBE=1` (Variables). Sətir kadrda da, mətndə də qayıdır.
+  - Kadrda xətt 64 px yuxarı qalxır ki, sətir lentin 4:5 kəsiyində qalsın.
+  - Sətir düymə sütununa girmir: sığmırsa əvvəl tarix düşür, sonra mənbə adları birə enir («və daha N sayt»). Görüntünün müəllifi həmişə qalır.
+- **Dəyişməyənlər.**
+  - `video.json`, jurnal və gündəlik hesabat mənbəni əvvəlki kimi yazır (`source`, `menbeVideo.kredit`, `muellif`).
+  - YouTube/TikTok-un mənbə qaydası süzgəcləri və hesab videosunun avtomatik dayanması (#451) olduğu kimi qalır.
+  - Hava (Open-Meteo, CC BY 4.0) və maraqlı (Vikipediya) atribusiyası lisenziya tələbidir, o da qalır.
+- Saytdakı xəbərlərin mənbə keçidləri və `content_policy` bu qərara aid deyil.
+
+**Blok aşağıda.** Sahib Instagram-da «Şamaxı» videosunun ekran şəklini göndərdi: «işarələdiyim hissələrdən istifadə edib aşağı çəkə bilərikmi yazıları?». Ekran şəklindən ölçü (610×1356, video hündürlüyə görə doldurur, miqyas 0,615):
+
+| Nə | Kadrda (1080×1920) |
+|---|---|
+| Instagram-ın hesab sətri | y ≈ 1697-dən aşağı |
+| Düymə sütunu (bəyən, şərh, paylaş, saxla) | x ≈ 925-dən sağda, y ≈ 1155-dən aşağı |
+| Hündür telefonda yan kəsilmə | hər tərəfdən ≈ 44 px |
+| Lentin 4:5 kəsiyi | y 285–1635 |
+
+- **Xətt** 1560-dan 1645-ə endi; Instagram-ın yazısına 46 px qalır.
+- **Altyazı** 4:5 kəsiyinin sərhədində bitir (≤ 1635).
+- **Başlıq sətirləri** ayrıca yazılır, addım 1,04 × ölçü. libass-ın 1,17-si iri ölçüdə sətirlər arasında boşluq qoyurdu — sahibin işarələdiyi yer bu idi.
+- **Aralar** daralıb: loqo 16 → 12, başlıq–altyazı 14 → 10, altyazı–xətt 14 → 10.
+- **Nəticə:** 3 sətirlik 96 başlıqda blokun yuxarısı 1037-dən 1159-a düşdü (122 px aşağı). Qazanılan yer görüntüyə qalır.
+
+**Platformaların zonası.** Dörd platformanın rəsmi rəqəmi yalnız reklam üçündür:
+- Meta Reels: üst 14%, alt 35% (672 px), yanlar 6%;
+- TikTok və YouTube Shorts: alt ~660–672 px.
+
+Adi post üçün rəsmi rəqəm yoxdur; qeyri-rəsmi mənbələr alt üçün ~300–320 px deyir. Reklam həddi tətbiq olunsaydı, blok aşağı yox, yuxarı qalxmalı olardı. Ona görə ölçü sahibin ekran şəklidir. YouTube və TikTok işləri 2026-11-27-dən bu videonu almır («skipped»): video hazırda yalnız Facebook və Instagram-a gedir. Onlar açılanda öz ekran şəkilləri ilə ölçülməlidir; lazım olsa ayrıca render (yalnız o işlərdə, FB/IG-ni ləngitmədən) təklif olunacaq.
+
+**Yoxlama.** `tests/video-duzum.test.cjs` kadrın hər mətninin qutusunu ASS-dən hesablayır (mövqe, hizalama, şrift ölçüsü, en) və aşağıdakılara qarşı yoxlayır (`PLATFORMA`, `video-xeber.cjs`):
+- Instagram maskası: alt zona, düymə sütunu, yan kəsilmə;
+- 4:5 kəsiyi.
+
+Yoxlama dörd başlıq uzunluğunda, mənbə sətri ilə və onsuz aparılır.
+
+**Kompas gülü.** Sahibin tələbi: «kompas işarəsində 4 əsas 4 əlavə 8 istiqamət olmalıdır». Bu, öz vektorumuzdur, şəkil faylı yoxdur:
+- 4 əsas uzun şüa (60 px): ağ, şimal narıncı;
+- 4 ara qısa şüa (36 px): boz-mavi;
+- hər şüa iki üçbucaqdır (açıq və kölgəli yarı).
+
+Diametr 120 px-dir, vəd şriftinin ~1,7 qatı. Vəd sətri 60-dan 72-yə böyüdü. Test şüa sayını (4 + 4) və bucaqları yoxlayır.
+
+**Yad örtük zolağı: böyüdüb kəsmə.** Koordinator: avtobus klipində zolaq üçün tünd panel blokun altında ~270 px boş sahə qoyurdu. İndi blokun zonasına düşən zolaq kadrın aşağısındadırsa, klip ən çox 1,35 dəfə böyüdülür və yuxarıdan tutulur. Zolağın üst kənarı kadrın altından çıxır, panel lazım olmur, görüntü bütün kadrı tutur.
+- Avtobus klipi: zolaq 0,755-dən başlayır, böyütmə 1,335 dəfə.
+- Zolaq ortadadırsa, daha çox böyütmək kadrın yarısını aparardı; o halda panel qalır.
+- Panel və böyütmə yalnız geniş zolaq üçündür (kadr eninin ≥ 50%-i). Kiçik loqo və su nişanı blokun zonasında da delogo ilə silinir: avtobus klipində y 0,60-dakı kiçik «MaraqliTV» nişanı əvvəl bütün klipi panelə salırdı.
+- Söndürmək: `VIDEO_ZUM=0` (həmişə panel).
+
+Bu yol seçildi, çünki görüntü bizim adi görünüşdə qalır: tam kadr, blok keçidin üstündə. Panel isə yalnız örtüyü gizlədir.
 
 ## Seçimlərimiz
 
@@ -310,6 +842,24 @@ Sonra: «dünya saytlarından lazım olan tipli videoları götürüb tərcümə
 - yoxdursa **xəbərin real şəkilləri** (2026-11-29, aşağıda);
 - onlar da yoxdursa **xəbər kartı**: tünd göy fonda böyük başlıq.
 
+### Yalnız hadisənin real videosu (sahibin göstərişi, 2026-11-29)
+
+Sahib: «Videolarımızda yalnız hadisənin real videosu olsun!!!!» Xəbər (hadisə) videosu yalnız mənbənin öz video faylı ilə hazırlanır.
+- Fayl yoxdursa həmin xəbər ötürülür, növbəti namizəd yoxlanır. Şəkil slaydı, başlıq kartı və bank klipi hadisə videosu sayılmır.
+- Fayl Gemini-dən (ssenari) əvvəl yoxlanır: faylsız xəbər üçün sorğu getmir.
+- Montajda fayl oxunmasa video hazırlanmır. Qaydanı `video-xeber.cjs` `yalnizReal` saxlayır.
+- Jurnalda: «hadisənin real videosu yoxdur».
+- X, dünya və kanal videoları onsuz da real kadrdır, dəyişməyib.
+- Xidmət videoları qaydaya aid deyil — **30 noyabrdan yalnız biri:** gündəlik hava videosu (`video-hava.cjs`). Tarixçə: sahib, 2026-11-29 — real kadrı olmayan hava, tıxac, valyuta videoları «Qalsın» (profil `lent.xidmet`); sahib, 2026-11-30 — «Valyuta lazımsızdır, tıxac real vaxtda dəyərlidir. Hava gündə 1 dəfə sabahın havası»: məzənnə və hava proqnozu xəbərindən video hazırlanmır; sonra «Hazırki tıxac olub mənasızdır» — başqa saytın tıxac xəbərindən də xidmət videosu yoxdur («Gündəlik düstur» → «Xidmət videoları»). Hadisənin özü (məsələn, «güclü külək evləri dağıdıb») xidmət sayılmır. Yoxlama: 7 günün arxivindəki 19 824 başlıqdan 275-i xidmət sayılır; bir neçə iqtisadi «valyuta» xəbəri də bura düşür.
+- Əl ilə seçilən xəbər (`VIDEO_XEBER`) seçimdə aid deyil, amma son qapıdan (aşağıda) o da keçir.
+- **Son bağlı qapı — real kadr** (koordinator, 2026-11-30). 19:47 UTC-də kanal videosu xəbər kartı ilə Instagram-a getdi (iş 46302890178). Səbəb: Telegram faylı 204×360 idi, montajın həddi 240 px-dir. Montaj klipi atdı və köhnə ehtiyat pilləsinə (şəkil/kart) düşdü, `yalnizReal` isə yalnız xəbər yolunda qoyulurdu. İndi qayda üç yerdədir:
+  1. **Seçim** (`ortukluSec`). Montajın işləməyəcəyi klip (oxunmur, 240 px-dən kiçik, 4 s-dən qısa — `VX.menbeKlipXeta` səbəbi yazır) montajdan əvvəl rədd olunur. Eyni dövrədə növbəti namizəd seçilir.
+  2. **Montaj** (`video-xeber.cjs` `render`). Mənbə videosu gəlibsə və ya video real kadr növüdürsə (kanal, X, dünya, hesab), klip işlənməyəndə şəkil/kart pilləsi yoxdur: video hazırlanmır.
+  3. **Son qapı** (`sosial-video.yml` «Real kadr (bağlı qapı)», `sosial-video.cjs realQapi`). Hansı yoldan gəlməsindən asılı olmayaraq hazır videonun `video.json`-u yoxlanır: mənbənin klipi montaja girməlidir (`menbeVideo`, ≥ 1 klip, şəkil slaydı deyil). Keçməsə video heç bir şəbəkəyə getmir (FB, IG, TikTok, YouTube, veb), namizəd ötürülənlərə yazılır. Yalnız hava, xidmət xəbəri, «Maraqlı» rubrikası və PR nümunəsi real kadrsız gedir. Jurnal: «video: real kadr — keçdi (real klip — …)» və ya «video: real kadr — videoda hadisənin real kadrı yoxdur — …».
+- Ölçü (22.11–29.11, 142 video): 26.11-dən sonra 92 hadisə videosunun 55-i real kadr idi, 33-ü bank klipi, 4-ü şəkil. Qaydadan sonra gündə ~20 real kadrlı video qalır (27–28.11 səviyyəsi).
+- Instagram baxış medianı (≥ 24 saatlıq): bank klipi 70, real kadr 131, mənbənin öz videosu 574.
+- Geri açmaq (köhnə ehtiyat pillələri, aşağıdakı 2–4): Variables `VIDEO_REAL=0`.
+
 ### Stok video əvəzinə şəkil və xəbər kartı (sahibin tövsiyəsi, 2026-11-29)
 
 Tövsiyə: «Instagram və TikTok videolarında stok video (Pixabay/Pexels bank klipləri) əvəzinə qısa, diqqətçəkən başlıqlı xəbər kartları və real görüntülər işlənsin».
@@ -325,7 +875,7 @@ Tövsiyə: «Instagram və TikTok videolarında stok video (Pixabay/Pexels bank 
 
 **Qan qadağası.** Şəkillər videoya düşməzdən əvvəl Gemini-yə göstərilir, media qaydası ilə yoxlanır (`video-qayda.cjs` KADR_SETIRLER). Qan, meyit, ölüm anı, çılpaqlıq, azyaşlı zərərçəkənin üzü olan və ya xəbərə aid olmayan şəkil atılır. Gemini cavab verməsə şəkillər gedir: mənbə videosunun yoxlaması da belə işləyir.
 
-**Söndürmə (Variables).** Bank kliplərini geri açmaq: `VIDEO_BANK=1`. Xəbərin şəkillərini söndürmək: `VIDEO_SEKIL=0`. Onda mənbə videosu yoxdursa birbaşa xəbər kartı gedir. İdman oyununun qaydası dəyişməyib: oyunun öz kadrı yoxdursa video olmur.
+**Söndürmə (Variables).** 2026-11-29-dan hadisə videosunda 2–4-cü pillələr yalnız `VIDEO_REAL=0` ilə işləyir (yuxarıda «Yalnız hadisənin real videosu»). Bank kliplərini geri açmaq: `VIDEO_BANK=1`. Xəbərin şəkillərini söndürmək: `VIDEO_SEKIL=0`. Onda mənbə videosu yoxdursa birbaşa xəbər kartı gedir. İdman oyununun qaydası dəyişməyib: oyunun öz kadrı yoxdursa video olmur.
 
 Dəyişməyənlər:
 - **X videoları.** Sahib 2026-11-26-da X-i də qoşdu («X qoş… həm sayt həm də sos şəbəkələrdə "çox baxılan" videolar verilməsini təmin et»; YouTube və TikTok üçün: «Bəli, hamısına»). X-in ən çox baxılan videolarından hazırlanan «Çox baxılan» montajı bütün şəbəkələrə gedir (aşağıda). X-in xam videosu (montajsız fayl) yükləyicilərdə əvvəlki kimi qəbul edilmir. YouTube-da üç xəbərdarlıq kanalı bağlayır və TikTok tətbiqi yoxlamadadır — risk sahibə deyilib; yalnız X-i söndürmək: `X_VIDEO=0`.
@@ -552,6 +1102,372 @@ Düzəliş (`video_ses.py` `sentences`, `breath_cuts`, `splice`):
 
 Saytın «Dinlə» səsi dəyişmir (`az_text.py` toxunulmayıb).
 
+## Dil qapısı (sahib, 2026-11-29)
+
+Sahib: «Türk videoda daşqın yerinə taşkın yazır və oxuyur. Başqa videoda COP 31 cop oxuyur və digər çoxlu səhvlər var. … Düzgün yazan və oxuyan birdəfəlik həll tap.»
+
+Səhv tək-tək sözlə yox, sinfi ilə tutulur. İki qapı var: **yazı** (ekrandakı başlıq, altyazı, paylaşım mətni) və **oxunuş** (diktorun dediyi). İkisi də bağlı qapıdır: keçməyən video heç bir şəbəkəyə getmir, yoxlama alınmasa da getmir. Hamısı pulsuzdur və GitHub Actions-da işləyir: lüğət faylları repodadır, model açıqdır, açar tələb olunmur.
+
+### Əvvəl: ölçü (22–29.11.2026, 179 video)
+
+Son 7 günün paylaşılmış bütün videolarının başlığı və mətni iş jurnallarından yığıldı və iki yolla yoxlandı: müstəqil oxu (redaktor gözü ilə, qapıdan xəbərsiz) və qapının özü.
+
+| Sinif | Müstəqil oxu: qeyd (video) | Nümunə | Qapı |
+|---|---:|---|---|
+| Türkcə söz, türkcə cümlə | 25 (18) | «dere daşıb», «Taşkın nəticəsində», «kata çakılan», «çamura bataraq», «ilçəsində … taklalar … refücdə», bütöv türkcə mətn («Üsküdar sahilində lodosun etkisi ilə yükselen dalgaların…») | 19 söz tutulur; video saxlanır |
+| Nöqtəsiz yazı (ə ı ö ü ş ç ğ yoxdur) | 4 (4) | «Delfinler 40 ferqli novden ibaret…», «Istanbulun Bagcilar rayonunda surucusunun…», «bag evinə basqin» | 4-ü də tutulur; video saxlanır |
+| Yazı səhvi | 34 (27) | «stadondan», «Azərnbaycanın», «payışılıb», «987 ci», «16cı» | 20-si tapılır və Gemini-yə qayıdır; video saxlanmır |
+| Hərfi tərcümə (kalka) | 34 (23) | «xəstəxanaya qaldırılıb», «nəzarətə götürülüb», «təsirli olan yağış», «xəstəxanalıq etdi» | siyahıdakı 14-ü tapılır və Gemini-yə qayıdır; qalanı tutulmur |
+| Xarici yazılışlı ad | 25 (20) | «Boca Juniors», «Olympus Mons», «Truth Social» | 17-si qeyd olunur və Gemini-yə qayıdır; saxlanmır |
+| Qısaltma, rəqəm, vahid oxunuşu | 61 (51) | «XII turunda», «18:00-dək», «N.Əlizadə», «20.8 m/san», «AS-532», «CGT» | oxunuş qatı həll edir (aşağıda); açılışı bilinməyən qısaltma videonu saxlayır |
+| Qrammatika | 16 (13) | «heç-heçə başa çatan», «Xəzər dəniz akvatoriyasında» | tutulmur |
+
+- Müstəqil oxu 179 videodan 109-da ən azı bir qeyd tapdı (199 qeyd). Ağır səhv — türkcə söz və ya nöqtəsiz yazı — **21 videoda** idi; beşi bütöv türkcə və ya «ə»-siz idi və Babək onları olduğu kimi oxumuşdu.
+- Qapı həmin 179 videodan **21-ni saxlayır**: 19-da türkcə söz, nöqtəsiz yazı və ya hərf səhvi var (17-si müstəqil oxunun 21 videosundandır, ikisini — «ticari», «bin» — müstəqil oxu görməmişdi), ikisində açılışı bilinməyən qısaltma («CGT», «FO», «ADÉLA»).
+- Müstəqil oxunun 21 ağır videosundan qapının saxlamadığı 4-ü: «Eskişehir» (Azərbaycan saytları da belə yazır), «evcilləşdirilməsi» və «xaric» (orfoqrafiya lüğətində var), «çəkici» («evakuator» mənasında — söz düzgündür, məna türkcədəndir).
+- Yalan həyəcan: saxlanan 21 videonun heç birində düzgün mətn səhv sayılmayıb. Sabit nümunələrdə (`tests/fixtures/dil-qapi.json`) həmin həftənin 45 düzgün videosu və 4 çətin, amma düzgün yazılış keçir.
+- Yalan həyəcanın ikinci ölçüsü — Azərbaycan saytlarının öz mətnləri (arxivin son 24 saatı, 899 xəbər xülasəsi, 30 739 söz; lüğət eyni arxivdən qurulduğu üçün tam müstəqil deyil): dil sinifləri (türkcə söz, nöqtəsiz yazı) 3 mətni saxlayır (0,3%) — «olay», «Yenıcag» (saytın öz yazı səhvləri), «ini»; açılışı lüğətdə olmayan qısaltma 61 mətndə var (6,8%: WB, EIA, KASKO, SUV, USAID…) — belə mətn Gemini-yə «açılışı ilə yaz» tapşırığı ilə qayıdır, həftəlik hesabat isə qısaltmanı oxunuş lüğətinə namizəd göstərir.
+- Qapı birləşməzdən 2,5 saat əvvəl (29.11, 12:17 UTC, iş 46261520131, TGRT) daha bir nöqtəsiz video Facebook və Instagram-a getmişdi: «Sanliurfada borc yalniz davasi pala qovgasi ile bitdi», altyazıda «sexsler», «xestexanaya catdirilib». Sabit nümunələrə əlavə olunub; qapı onu seçimdə də, son mərhələdə də saxlayır.
+- «COP 31» videosu bu 7 günün jurnalında tapılmadı. Səbəbi tapıldı: səs qatı qısaltmanı yalnız böyük hərflə tanıyırdı — «COP31» «kop otuz bir», «Cop31» və «cop31» isə «cop otuz bir» oxunurdu. İndi hər yazılış «kop otuz bir»dir.
+
+### Yazı qapısı: `.github/scripts/dil-yoxla.cjs`
+
+Deterministikdir: model, şəbəkə və açar yoxdur (179 video 3 saniyəyə yoxlanır). Hər söz ya lüğətdəki kökdən Azərbaycan şəkilçiləri ilə Azərbaycan dilinin sırası ilə düzəlir (kök → düzəltmə → cəm → mənsubiyyət → hal → xəbərlik → şəxs; ahəng qanunu; «ev+lər+imiz+də+dir»), ya xəbər arxivində işlənib, ya da əl ilə əlavə olunub. Türk şəkilçiləri (-yor, -ler, -ecek, -mek) siyahıda yoxdur. Qalan hər söz şübhəlidir və bir sinfə düşür:
+
+| Sinif | Nədir | Hökm |
+|---|---|---|
+| `turk` | `turk.txt`-dəki söz («taşkın → daşqın») və ya türk xəbərlərində işlənən, Azərbaycan lüğətində olmayan söz (`tr.txt`). Lüğət onu təsadüfən tanısa da («için» = «iç» + «in») keçmir | bir söz də olsa saxlayır |
+| `herf` | e i o u s c g yerinə ə ı ö ü ş ç ğ qoyanda lüğətdəki söz alınır («muddetde» → «müddətdə», «Istanbul» → «İstanbul») | saxlayır |
+| `dil` | mətndə «ə» hərfinin payı 2%-dən azdır (Azərbaycan mətnində ~9%; türkcə və nöqtəsiz videolarda 0,6–1,7% idi) | saxlayır |
+| `qisaltma` | diktor mətnində oxunuşu oxunuş lüğətində olmayan böyük hərfli qısaltma; böyük hərflə yazılmış qısa adi söz («ADI») | saxlayır |
+| `yazilis` | oxunuşu bilinməyən hərf-rəqəm yazılışı | saxlayır |
+| `yazi` | bir hərf dəyişəndə arxivdə ən azı 30 dəfə keçən söz forması alınır («prezidneti» → «prezidenti», «program» → «proqram») | ən çox 2 söz qala bilər (`namelum` ilə birlikdə) |
+| `namelum` | lüğətdə yoxdur, yuxarıdakıların heç biri deyil | ən çox 2 söz (kökə görə sayılır: «qutab», «qutabı», «qutabın» — bir söz) |
+| `ad` | cümlə ortasında böyük hərflə yazılmış, lüğətdə və mənbə mətnində olmayan ad | saxlamır, qeyd olunur |
+| `xarici` | xarici yazılışlı ad («Beach Boys») | saxlamır, Gemini-yə qayıdır |
+| `kalka` | `kalka.txt`-dəki hərfi tərcümə ifadəsi | saxlamır, Gemini-yə qayıdır |
+| `say` | say tələb edən ifadə rəqəmsizdir: «il ötür», «gün sonra», «nəfər ölüb»; say bilinəndə «illər ötür» də (aşağıda «Say qapısı») | bir ifadə də olsa keçmir; Gemini-yə getmir — bilinən say yerinə yazılır |
+| `il` | tarixin ili düşüb: mənbədə «2021-ci il noyabrın 30-u», mətndə «noyabrın 30-u» (aşağıda «Tarixin ili») | keçmir; Gemini-yə getmir — il mənbədən yerinə yazılır |
+| `sozsay` | sözlə yazılan say Azərbaycan dilindəki mənbədə yoxdur («on beş hərbçi», mənbədə «14») | saxlamır, qeyd olunur (ölçü üçün) |
+| `idman` | idman növünə yad termin: basketbolda «qol», «penalti» (aşağıda «İdman terminləri») | keçmir; Gemini-yə getmir — qarşılığı varsa yerinə yazılır |
+| `adyaz` | adın yazılışı mənbədəki oxunuşa uyğun deyil: mənbədə «Gui Santos», mətndə «Qiy Santos» | keçmir; Gemini-yə getmir — «Gi» yazılır |
+
+- **Azərbaycanca mənbənin sözü.** Mənbə Azərbaycan dilindədirsə (Azərbaycan saytının xəbəri, kanalın paylaşımı; «ə» payı ilə tanınır) orada olan söz naməlum sayılmır. Türkcə mənbədə bu güzəşt yoxdur.
+- **Xüsusi ad.** Mənbə mətnində olan ad şübhəli sayılmır (yazılış fərqi ilə: «Çatalca'da» ~ «Çatalcada», kiril ~ latın, «Kvarchelidze» ~ «Kvarçelidze»). Arxivdə 3 saytda keçən ad da tanınır («Tramp», «İstanbul»).
+- **Başlıq** ekranda yazılır, oxunmur: yazısı yoxlanır, qısaltmanın oxunuşu yox («AZADLIĞA BURAXILDI» keçir). Bizim yazdığımız başlıq böyük hərflə başlayır.
+- **Qısa başlıq** (`qisa` — ekranda iri yazılan 20–40 simvol; `video-ssenari.cjs` `qisaDilli`) da qapıdan keçir: türkcə söz, nöqtəsiz yazı və ya naməlum söz varsa atılır və montaj tam başlığı yazır. Son qapı onu `xeber.json`-dan oxuyub bir də yoxlayır.
+- **Harada işləyir.** Mətn yazan hər yolda (`video-ssenari.cjs` `checkText` — xəbər, dünya, X, kanal, hesab, maraqlı videosu) və hazır videoda («Videonu yoxla» addımı: `dil-yoxla.cjs video` — başlıq, mətn, oxunan hissələr). Hava videosu şablondur, onu yalnız son qapı yoxlayır.
+- **Gemini-yə qaytarma** (`dilDovresi`). Şübhəli söz varsa mətn Gemini-yə konkret sözlərlə və qarşılıqla qayıdır («dere»: türkcə söz, ola bilsin «dere → dərə»), ən çox 2 dəfə. Düzəlişdən sonra bütün yoxlamalar yenidən işləyir (rəqəm mənbədə olmalıdır, media qaydası, saytın qaydası). Yenə keçmirsə o namizəddən video olmur, növbəti götürülür. Yalnız qeydi olan mətn (yazı səhvinə oxşayan söz, xarici yazılışlı ad, kalka) bir dəfə qaytarılır; alınmasa əvvəlki mətn qalır.
+- **Göstəriş** (prompt) də gücləndirilib: hər mətn göstərişində dil qaydası var (`.github/dil/az/gosteris.txt`: tərcümə et, köçürmə; türk sözlərinin qarşılığı; kalka nümunələri; xarici ad Azərbaycan hərfləri ilə). Qapı göstərişə güvənmir.
+- **Lüğət oxunmasa** (fayl yoxdur, pozulub) qapı bağlıdır: «yoxlanmadı» «keçdi» demək deyil.
+
+### Oxunuş qapısı: `.github/scripts/dil_oxu.py`
+
+1. **Səsə hazırlıq** (`hazirla`, `az_text.for_voice`-dan əvvəl; yalnız videonun səsi — saytın «Dinlə» səsi dəyişməyib):
+
+   | Yazılış | Əvvəl | İndi |
+   |---|---|---|
+   | COP31, COP 31 | kop otuz bir | kop otuz bir |
+   | Cop31, cop31 | cop otuz bir | kop otuz bir |
+   | G20 sammiti | G iyirmi | ci iyirmi |
+   | F-16, 5G, 3D, U-21 | F-on altı, beşG, üçD, U-iyirmi bir | ef on altı, beş ci, üç de, u iyirmi bir |
+   | 120 km/saat, 15 m/s | yüz iyirmi kilometr/saat, on beş m/s | saatda yüz iyirmi kilometr, saniyədə on beş metr |
+   | 1/8 final | bir/səkkiz final | səkkizdə bir final |
+   | AI, FBI, NBA, BP | a ı, fe be ı, en be a, be pe | ey ay, ef bi ay, en bi ey, bi pi |
+   | OPEC+, I Qarabağ müharibəsi | opek+, I Qarabağ | opek plyus, birinci Qarabağ |
+
+   Qısaltmaların oxunuşu `.github/ses-server/ses-lugat.json`-dadır: `sozler` (söz → oxunuş; 2026-11-29-da 120 qısaltma əl ilə baxılıb əlavə olunub), `yoxlanib` (qayda düz oxuyur — hərf-hərf: DTX, HHM, QHT), `tek_herf` (G20, F-16 kimi yazılışda tək hərfin adı). Azərbaycan hərfi olan qısaltma (ÜDM, ƏDV, DQİ) qayda ilə hərf-hərf oxunur. Qalan — lüğətdə olmayan — qısaltma «naməlum»dur: təsadüfi oxunuşa buraxılmır, mətn onu açılışı ilə yazmalıdır, yazmırsa video saxlanır. Sabit nümunələr: `tests/fixtures/dil-oxunus.json` (98 yazılış → diktorun dediyi).
+
+2. **Oxunmayan qalıq.** Hazırlanmış mətndə rəqəm və ya «=», «@», «+» kimi işarə qalıbsa video saxlanır.
+
+3. **Geri dinləmə.** Səs yazılan kimi Whisper onu dinləyir və eşidilən gözlənən oxunuşla hərf səviyyəsində tutuşdurulur (söz sərhədi, ə/e, q/k, x/h fərqi səhv sayılmır; hərf-hərf oxunan qısaltma bir sözdür). Ən azı 4 hərfli sözün hərflərinin yarıdan azı eşidilibsə söz «itib» sayılır. Cümlələr ardıcıl, 28 saniyədən uzun olmayan paketlərlə dinlənir (Whisper hər çağırışda 30 saniyəlik pəncərə emal edir: 40 saniyəlik video 7 yox, 2 çağırışdır). İtən söz varsa səs başqa yazılışla bir dəfə də hazırlanır (`VIDEO_SES_ALT=1`: qısaltmanın hərfləri tire ilə), yenə itirsə video saxlanır.
+
+   **Oxunuşlu və diktorsuz video** (koordinator, 2026-11-29). Oxunuşun olub-olmaması montajın faktiki nəticəsindən götürülür: `video.json`-un `voice` sahəsi (`video-xeber.cjs`, `video-hava.cjs` yazır), təxmindən yox.
+
+   | Video | Hesabat | Qapı |
+   |---|---|---|
+   | diktorsuz (`voice: false` — səs qrupu 1, sınağın «orijinal» və «altyazı» qolu, qısa klip) | — | «tətbiq olunmur — oxunuş yoxdur (diktorsuz video)», keçir; hesabat gözlənilmir |
+   | oxunuşlu | var, söz itməyib | keçir |
+   | oxunuşlu | var, söz itib | səs başqa yazılışla bir dəfə də hazırlanır; yenə itirsə video getmir, namizəd ötürülənlərə yazılır |
+   | oxunuşlu | yoxdur və ya alət işləməyib (model yüklənmədi) | video getmir (bağlı qapı), amma namizəd ötürülənlərə yazılmır (`dinleme-alet-xetasi` nişanı) — növbəti dövrədə yenidən sınanır |
+
+   PR-da nümunə videonun öz faylları ilə üç hal göstərilir («Oxunuş qapısının halları (PR)» addımı). Canlı (#454-dən sonra, bu qayda yazılmazdan əvvəl də): diktorsuz videolar 15:47 və 16:17-də keçib paylaşılıb; 15:08-in «getməyən» işi paylaşmayan önizləmə idi və onu «Yad örtük» qapısı saxlamışdı, oxunuş qapısı yox.
+
+   Hansı alət etibarlıdır — ölçü (`dil-hesabat.yml` «ölçü» işi, 2026-11-29; `tests/fixtures/dil-dinle-korpus.json`: həmin həftənin 71 düzgün cümləsi, 631 s səs + 24 qəsdən səhv oxunuş):
+
+   | Alət | Düzgün cümlədə yalan həyəcan | Səhv oxunuşun tutulması | Dinləmə vaxtı (631 s səs) |
+   |---|---:|---:|---:|
+   | Whisper large-v3-turbo, cümlə-cümlə (3 ölçü) | **0/71** (0/936 söz) hər üçündə | 14–16/24 (58–67%) | 478–656 s |
+   | Whisper large-v3-turbo, paketlə (seçilən; 2 ölçü) | **0/71** hər ikisində | 13–15/24 (54–62%) | 392–449 s |
+   | Whisper medium (2 ölçü) | 3/71 (4,2%) | 15/24 (62%) | 841–844 s |
+   | Whisper small (2 ölçü) | 3–5/71 (4–7%) | 14/24 (58%) | 185–296 s |
+   | Gemini (səsdən mətnə, flash-lite; 2 ölçü) | 1/15 | 5/15 (33%) | 34–50 s |
+
+   Şüa (beam) ölçüsünü 5-dən 1-ə endirmək sürət vermədi (vaxtı kodlayıcı aparır), ona görə 5 qalır.
+
+   Seçilən: **large-v3-turbo**. Gemini eşitdiyini «düzəldir» («cop otuz bir» səsini «COP31», «fe be ı»-nı «DTX» yazdı) və hər cümlə pulsuz limitdən bir sorğudur — yoxlama üçün yaramır. Hədd (yarıdan az hərf) yalan həyəcanı sıfırda saxlayan ən sərt həddir: 0,6-da 1/71, 0,67-də 5/71 olur.
+
+   Tutulanlar: itən söz, təhrif olunmuş və ya türkcə oxunmuş cümlə, oxunmayan qısaltma. Tutulmayanlar: bir səs fərqi («kop» ~ «cop», «dərə» ~ «dere», «daşqın» ~ «taşkın») — bunları yazı qapısı və hazırlıq qatı tutur, dinləmə yox.
+
+### Saxlanan video növbəni tutmur
+
+Son qapıda saxlanan videonun namizədi ötürülənlərə yazılır (`sosial-video.cjs saxla`, iş axınının «Saxlanan namizəd» addımı): növbəti dövrədə başqa namizəd seçilir. Bu, hər son qapıya aiddir — dil, oxunuş, texniki yoxlama və «Yad örtük». Səbəb (2026-11-29, canlı): eyni dünya videosu 14:48, 15:08 və 15:17 işlərində dalbadal seçildi və hər dəfə «Yad örtük»də saxlandı (seçimdəki yoxlama «yoxdur», son yoxlama «ərəbcə altyazı qalıb» dedi) — 13:47-dən sonra heç bir video getmədi.
+
+### Canlı yoxlama (2026-11-29, birləşmədən sonra)
+
+| İş (UTC) | Video | Jurnalda |
+|---|---|---|
+| 46277527771 (15:17, əsl dövrə) | dünya videosu, New York Post | «video: dil qapısı — şübhəli: «şoses» — lüğətdə yoxdur» → «video: dil düzəlişi 1 — keçdi» → «video: dil qapısı — keçdi (düzəlişlə), 60 söz»; son qapıda «dil qapısı: keçdi — 60 söz». Videonu sonra «Yad örtük» qapısı saxladı (kadrda ərəbcə altyazı) |
+| 46280397051 (15:47, əsl dövrə; Facebook, Instagram, TikTok, YouTube-a getdi) | kanal videosu, Baku.es | «video: dil qapısı — keçdi, 35 söz»; son qapıda «dil qapısı: keçdi — 35 söz». Diktorsuz (orijinal səs) — dinləmə tətbiq olunmur |
+| 46281322384 (15:58, önizləmə, paylaşılmayıb) | hava videosu, Babək | «oxunuş qapısı: dinləmə: large-v3-turbo, 10 cümlə, 76 söz, itən 0; model 10.8 s, dinləmə 39.2 s (43.9 s səs)», «oxunuş qapısı: keçdi», «dil qapısı: keçdi — 122 söz»; montajdan sonra gözləmə 0 s («Video hazırla» 85 s) |
+| 46276682588 (15:08, önizləmə) | dünya videosu | «video: dil qapısı — keçdi, 62 söz»; son qapıda keçdi |
+| 46283197337 (16:17, əsl dövrə, qaynar hadisə; 4 şəbəkəyə getdi) | xəbər videosu, «Qarabağ»ın qələbəsi | «video: dil qapısı — şübhəli: «qarşılaşlaşıb» — lüğətdə yoxdur» → «video: dil düzəlişi 1 — keçdi» → «video: dil qapısı — keçdi (düzəlişlə), 59 söz»; son qapıda keçdi. Diktorsuz (azərbaycanca orijinal səs). İş 4 dəq 12 s |
+| 46286001570 (16:47, əsl dövrə; 4 şəbəkəyə getdi) | gündəlik hava videosu, Babək | «oxunuş qapısı: dinləmə: large-v3-turbo, 10 cümlə, 79 söz, itən 0; model 3.8 s, dinləmə 40.3 s (44.5 s səs)», «oxunuş qapısı: keçdi», «dil qapısı: keçdi — 122 söz»; model keşdən, montajdan sonra gözləmə 0 s |
+| 46288789629 (17:17, əsl dövrə; getmədi) | X videosu | dil və oxunuş qapıları keçdi; videonu «Yad örtük» qapısı saxladı → «video: saxlanan namizəd ötürülənlərə yazıldı (bir də seçilməyəcək)» (#462-nin addımı canlıda işlədi). Başlıqdakı «Melburnaqı» seçimdə tutulmamışdı — #472 ilə düzəldi |
+| 46291129893 (17:42, əsl dövrə, #468-dən sonra; 4 şəbəkəyə getdi) | kanal videosu, Telegram (baku_es), **diktorsuz** | «video: dil qapısı — keçdi, 41 söz», «oxunuş qapısı: tətbiq olunmur — oxunuş yoxdur (diktorsuz video)», «oxunuş qapısı: keçdi (tətbiq olunmur)», «dil qapısı: keçdi — 44 söz»; «facebook: video paylaşıldı — Paytaxtda yol qəzası səbəbindən hərəkətdə sıxlıq yaranıb», «instagram: video paylaşıldı — …» |
+| 46292972105 (18:02, əsl dövrə, #468-dən sonra; Instagram, TikTok, YouTube-a getdi, Facebook öz arasına görə ötürdü) | kanal videosu, Metbuat (Instagram), **oxunuşlu** (Babək; səs qrupu 3, qol «oxunus») | «video: dil qapısı — keçdi, 38 söz», «oxunuş qapısı: dinləmə: large-v3-turbo, 4 cümlə, 38 söz, itən 0; model 4.1 s, dinləmə 20.7 s (21.1 s səs)», «oxunuş qapısı: keçdi», «dil qapısı: keçdi — 80 söz»; «instagram: video paylaşıldı — Toy sahibi ofisiantlarla birlikdə rəqs edib». İş 5 dəq 58 s |
+
+- Canlıda görülən və düzəldilən: 15:47-nin videosunun başlığı kiçik hərflə başlayırdı («aktyor Şahin Nəsirov küçə həyatı yaşayır»). İndi bizim yazdığımız başlıq deterministik olaraq böyük hərflə başlayır (`boyukBasla`; «iPhone» kimi adlar olduğu kimi qalır).
+- Hələ canlıda görülməyən: dinləmənin videonu saxlaması və səsin başqa yazılışla yenidən hazırlanması (canlıda söz itməyib), dil qapısının son mərhələdə videonu saxlaması (seçimdə düzəliş üç dəfə görülüb), oxunuşlu videonun hesabatsız qalıb saxlanması (yalnız PR nümunəsində göstərilib), həftəlik hesabatın ilk buraxılışı (bazar ertəsi 07:23 Bakı).
+
+### Sürət
+
+- Yazı qapısı: lüğətin yüklənməsi ~0,1 s, bir mətnin yoxlanması ~0,02 s. Gemini-yə qaytarma yalnız şübhəli söz olanda: hər cəhd bir sorğu (~3–8 s).
+- Geri dinləmə montajı gözlətmir: `video_ses.py` səsi yazan kimi dinləməni ayrıca proses kimi başladır, montaj (ffmpeg) davam edir, hesabatı «Video hazırla» addımının sonu gözləyir. Model ~13 s-ə yüklənir; dinləmə tək işləyəndə səsin 0,6–1 misli çəkir, montajla eyni vaxtda (prosessor bölünür) ~2 misli; montaj özü ~90–100 s-dir.
+- Ölçü (PR #454-ün nümunə videoları, model + dinləmə → montajdan sonra gözləmə):
+
+  | Video | Səs | Cümlə-cümlə, model keşsiz | Paketlə, model keşdən (indiki) |
+  |---|---:|---|---|
+  | xəbər | 19 s | 15 + 49 s → 0 s | 8 + 24 s → 0 s |
+  | maraqlı | 35 s | 19 + 68 s → 0 s | 8 + 46 s → 0 s |
+  | hava | 55 s | 15 + 117 s → 34 s | 5 + 68 s → 0 s |
+
+  Yəni qaynar hadisə yolunda gözlənilən əlavə gecikmə 0 saniyədir: dinləmə montaj bitənə qədər bitir. Əlavə olunan sabit vaxt: `faster-whisper` quraşdırması əvvəl də vardı (səs qrupu), model keşinin oxunması ~5–10 s.
+- Model öz keşindədir (`dil-asr-large-v3-turbo-v1`, ~1,6 GB): Hugging Face cavab verməsə də dinləmə işləyir.
+- Canlı ölçü həftəlik hesabatdadır («Montajdan sonra hesabatı gözləmə, orta»).
+
+### Bir dəfə tutulan səhv təkrarlanmasın
+
+- Sahibin göstərdiyi və ölçüdə tapılan hər səhv sabit nümunədir: `tests/fixtures/dil-qapi.json` (28 səhvli mətn — hamısı saxlanmalıdır; 49 düzgün mətn — hamısı keçməlidir), `tests/fixtures/dil-oxunus.json`, `tests/fixtures/dil-dinle-korpus.json`. Testlər: `tests/dil-yoxla.test.cjs`, `tests/test_dil_oxu.py`.
+- Lüğətlər fayldır, kod dəyişmir — yeni söz = bir sətir (`.github/dil/az/`):
+
+  | Fayl | Nə yazılır |
+  |---|---|
+  | `elave.txt` | düzgün Azərbaycan sözü, lüğətdə yoxdursa (`toster`, fel kökü: `aş/V`) |
+  | `turk.txt` | türk sözü → qarşılığı (`taşkın → daşqın`) |
+  | `kalka.txt` | hərfi tərcümə → düzgün ifadə |
+  | `say.txt` | say qapısının sözləri: müddət vahidləri, sayğaclar, say sözləri |
+  | `idman.txt` | idman növləri: növü tanıdan sözlər, yad terminlər və qarşılıqları |
+  | `cixar.txt` | lüğətdən çıxarılan söz (səhv və ya köhnəlmiş) |
+  | `.github/ses-server/ses-lugat.json` | qısaltmanın oxunuşu (`sozler`), qayda düz oxuyursa `yoxlanib` |
+  | `az.dic` | orfoqrafiya lüğəti: 42 937 kök, Mozilla Azərbaycan, **MPL-2.0** (`LISENZIYA.md`); dəyişdirilmir |
+  | `korpus.txt`, `tr.txt` | xəbər arxivindən (112 568 Azərbaycan və 37 454 türk xəbəri): 3 saytda keçən Azərbaycan sözləri və türk sözləri; `dil-lugat.cjs qur` |
+  | `tezlik.txt` | kök lüğətindən düzələn söz formalarının arxivdəki sayı (≥30 dəfə, 5 430 forma) — yalnız «yazı səhvi ola bilər (X)» təklifi üçün; `dil-lugat.cjs qur` |
+
+- **Həftəlik hesabat** (`dil-hesabat.yml`, bazar ertəsi 07:23 Bakı, əl ilə də): son 7 günün video işlərinin jurnalından — neçə mətn və video yoxlandı, neçəsi Gemini ilə düzəldi, neçəsi saxlandı, səsi dinlənən və söz itən videolar, dinləmənin vaxtı, ən çox rast gələn şübhəli sözlər (lüğətə namizəd). Hesabat işin xülasəsində və tarixçəsiz `dil-lugat` budağındakı `hesabat.md`-dədir. Eyni iş xəbər arxivindən yeni sözləri həmin budağa yazır (`korpus-elave.txt`, `tr-elave.txt`); video işi onları baza ilə birləşdirir. Main-ə heç nə yazılmır.
+- Sözün niyə tanındığını görmək: `node .github/scripts/dil-yoxla.cjs izah evlərimizdədir taşkın`.
+
+### Düzəliş adı dəyişə bilməz (2026-11-30)
+
+Canlı səhv: iş 46350760548 (30.11, 04:02 UTC; Facebook və Instagram-a getdi). Paylaşım «Enzo Maresca: …» ilə başlayırdı, başlıq və kadrdakı yazı «**Enso** Mareska Mançester Yunayted oyunu sonrası üzr gözlədiklərini bildirib» oldu.
+
+Mənşə (jurnal və kod):
+
+1. `dil-yoxla.cjs` adı yalnız cümlə **ortasında** böyük hərflə yazılanda ad sayırdı. «Enzo» həm paylaşımda, həm bizim mətndə cümlənin ilk sözü idi → «video: dil qapısı — şübhəli: «Enzo» — lüğətdə yoxdur».
+2. Bir naməlum söz videonu saxlamır, amma mətni bir dəfə Gemini-yə qaytarır (`dilDovresi`). Model «Enzo»nu «Enso» yazdı, siyahıda olmayan «Maresca»nı da «Mareska» etdi → «video: dil düzəlişi 1 — keçdi», «qeyd: «Enso» — lüğətdə yoxdur».
+3. Düzəlişdən sonra yoxlama yeni sözü yalnız qeyd edirdi; son qapıda da «lüğətdə və mənbədə olmayan ad» yalnız qeyddir (mənbə orada yoxdur).
+
+Öz transliterasiya qaydamız yoxdur — hərfi dəyişən Gemini-nin «dil düzəlişi» sorğusu idi; ona yol açan isə birinci bənddəki qayda.
+
+Həll (tək söz yox):
+
+- **Ad tanıma.** Mənbədə cümlə başında olan, amma dərhal ardınca böyük hərfli söz gələn söz addır («Enzo Maresca»). Türk siyahısındakı söz istisnadır («Kazada İstanbul…» ad olmur). Belə ad şübhəli sayılmır və düzəlişə getmir.
+- **Düzəlişin nəzarəti** (`adQoru`). Əvvəlki və düzəldilmiş mətn söz-söz tutuşdurulur:
+
+  | Dəyişən söz | Qayda |
+  |---|---|
+  | yenidən yazılması istənən sinifdən (türkcə söz, nöqtəsiz yazı, qısaltma, xarici yazılış, kalka) | qəbul olunur — biz istəmişik |
+  | qalan hər söz (ad, «lüğətdə yoxdur», toxunulmamalı söz) | yalnız sübutla: yeni söz lüğətdə/arxivdə var («şoses» → «şose»), mənbədə var və ya eyni adın başqa yazılışıdır («Maresca» → «Mareska», «Karamandere» → «Karamandərə»). Sübut yoxdursa əvvəlki yazılış geri qaytarılır: «video: dil düzəlişi 1 — ad qorundu: «Enso» → «Enzo»» |
+  | düzəlişin əlavə etdiyi, əvvəlki mətndə və mənbədə olmayan, lüğətdə tanınmayan böyük hərfli söz | düzəliş bütöv rədd olunur: «video: dil düzəlişi 1 — rədd edildi: … yeni ad («X»)». Əvvəlki mətn keçirdisə o qalır, keçmirdisə video yoxdur |
+
+  Yoxlama işləməsə düzəliş qəbul olunmur (bağlı qapı). Həftəlik hesabat geri qaytarılan və uydurulan adları siyahı ilə verir.
+- Göstərişə də yazılıb («Siyahıda olmayan sözə və ada toxunma…»), amma qapı göstərişə güvənmir.
+
+Ölçü. Düzəliş addımı 29.11 14:50 UTC-dən işləyir, ona görə «son 7 gün» əslində onun bütün ömrüdür: 30.11 04:30-a qədər 56 iş, 8 düzəliş dövrəsi.
+
+| İş (UTC) | Düzəlişin dəyişdiyi | Qiymət | Yeni qayda ilə |
+|---|---|---|---|
+| 46277527771 (15:17) | «şoses» → «şosedə» | düzgün | eyni |
+| 46283197337 (16:17, paylaşıldı) | «qarşılaşlaşıb» → «qarşılaşıb» | düzgün | eyni |
+| 46294422147 (18:17, paylaşıldı) | **ad:** «Lusail» → «Luseyl» | sübutsuz: mətbuatda «Lusail» yazılır | «Lusail» qalır |
+| 46297242736 (18:47, paylaşıldı) | «məsələ nəzarətə götürülüb» → «məsələ artıq saxlanılıb» | **səhv** (məna pozuldu) — səbəb bizim `kalka.txt` sətri idi | sətir çıxarıldı |
+| 46298629239 (19:02, paylaşıldı) | **ad:** «Karamandere» → «Karamandərə» | məqbul (eyni ad, Azərbaycan yazılışı) | eyni |
+| 46300086667 (19:17, paylaşıldı) | «Melburnaqı» → «Melburndakı», «fanat» → «azarkeş» | düzgün | eyni |
+| 46303625044 (19:55, önizləmə) | «üçdəfəlik» → jurnalda yoxdur | bilinmir | — |
+| 46350760548 (04:02, paylaşıldı) | **ad:** «Enzo» → «Enso»; «Maresca» → «Mareska» | «Enso» **səhv**; «Mareska» qəbul olunmuş yazılışdır | düzəlişə getmir; getsəydi «Enzo Mareska» |
+
+Yekun: 8 dövrədə 4 xüsusi ad dəyişib — 1-i səhv («Enso»), 1-i sübutsuz («Luseyl»), 2-si məqbul. Üstəlik bir səhv ad deyil, kalka siyahısından gəlib.
+
+`kalka.txt` təmizləndi: yalnız **hər** kontekstdə səhv olan ifadə qalır. Azərbaycan dilində də işlənən altı ifadə çıxarıldı («meydana gəl», «nəzarətə götürül», «ilk müdaxilə», «təsirli olan», «həyati təhlükəsi», «qeyd etdi ki»).
+
+Sərhəd: «eyni adın başqa yazılışı» skeletlə ölçülür (c/k/q, x/h, y/i, qoşa hərf eyni sayılır), ona görə «Mbappe» → «Mbape» kimi dəyişiklik qəbul olunur. Hansı transliterasiyanın mətbuatda qəbul olunduğunu qapı bilmir; bilinən ad arxivdə varsa (`korpus.txt`) tanınır, yoxdursa mənbədəki yazılış qalır («Enzo Maresca»).
+
+### Say qapısı (2026-11-30)
+
+Sahib, 2026-11-30: «Qaraheybət hadisəsi videosunda "il ötür" yazılır. Neçə il ötür???? Belə səhv olmasın bir daha.»
+
+Canlı səhv: iş 46401015253 (30.11, 10:32 UTC; kanal videosu, Qafqazinfo Telegram; Facebook və Instagram-a getdi). Kadrdakı qısa başlıq «Qaraheybət qəzasından il ötür», paylaşım başlığı «…qəzaya uğramasından illər ötür».
+
+Mənşə (artefaktdakı `xeber.json` və kod):
+
+1. Paylaşımın öz mətni (`esli.metn`) düzgün idi: «…aviasiya poliqonunda qəzaya uğramasından **5 il ötür**. Hadisə 2021-ci il noyabrın 30-u…».
+2. Sayı atan Gemini-nin «mətn: kanal» sorğusudur (`video-kanal.cjs` `metnYaz`, model `gemini-3.5-flash-lite`): bir cavabda `basliq` «…illər ötür», `qisa` «Qaraheybət qəzasından il ötür» gəlib. Göstərişdə «Rəqəmi mənbədəki kimi yaz» var idi — model onu saxlamadı.
+3. Kod rəqəm atmır: `qisaBasliq` yalnız sondakı durğu işarəsini silir, başlıq kəsilmir. Qısa başlıq başlıqdan düzəlmir — cavabın ayrı sahəsidir.
+4. Dil qapısı keçirdi («keçdi — 45 söz»): hər söz lüğətdə var. Rəqəm yoxlaması (`checkText`) mətndəki artıq rəqəmi tutur, itən rəqəmi yox.
+
+Həll deterministikdir (`dil-yoxla.cjs` «Say qapısı» bölməsi, sözlər `.github/dil/az/say.txt`-də; model, şəbəkə və əlavə Gemini sorğusu yoxdur). Qayda sözlə yox, quruluşla işləyir:
+
+| Quruluş | Nümunə | Qayda |
+|---|---|---|
+| müddət vahidi (il, ay, gün, həftə, saat, dəqiqə) + «ötür / keçir / sonra / əvvəl…» | «il ötür», «gün sonra», «saat əvvəl» | önündə say olmalıdır: rəqəm, say sözü («beş»), qeyri-müəyyən kəmiyyət («bir neçə») |
+| qeyri-müəyyən cəm | «illər ötür», «günlər sonra» | say bilinirsə keçmir; bilinmirsə olar («illər sonra qayıtdı») |
+| sayğac | «nəfər ölüb», «dəfə artıb», «ton yük» | yalnız sayla |
+| «illiyi» | «şairin illiyi» | yalnız sayla («100 illiyi») |
+| «ildönümü» | «faciənin ildönümüdür» | say bilinirsə sıra sayı ilə («5-ci ildönümüdür») |
+
+«Bu il», «ötən gün», «hər nəfərə», «ilk dəfə» say tələb etmir (vaxtın və ya sıranın adıdır); dırnaqda başlayan ad («Gün keçdi» filmi) yoxlanmır.
+
+**Say haradan bilinir (uydurulmur).** (1) Eyni quruluş başlıqda, mətndə və ya mənbədə sayla yazılıb («5 il ötür») və orada tək bir say var. (2) «il ötür / il keçir» üçün: mətndə və mənbədə keçmişə aid tək bir tam tarix var («2021-ci il noyabrın 30-u») — bu günə (Bakı vaxtı) qədər dolan illərin sayı (2021-11-30 → 2026-11-30 = 5; bir gün əvvəl 4). «İldönümü» üçün tək bir il kifayətdir. İkisi də varsa və fərqlidirsə, mənbədə iki fərqli say varsa, mətndə iki fərqli il varsa — say bilinmir.
+
+**Nə olur.**
+
+- Say bilinir → yerinə yazılır (`DS.doldur`, `video-ssenari.cjs` `sayDoldur`), jurnalda «video: say düzəlişi — başlıq: «illər ötür» → «5 il ötür» (mətndə və ya mənbədə sayla yazılıb; tarixdən də 5 (2021-11-30 → 2026-11-30))».
+- Say bilinmir → ifadə `say` sinfi ilə qalır. Sinif sərtdir: seçimdə namizəd rədd olunur («video: dil qapısı — saxlandı: «il ötür» — say tələb edən ifadə rəqəmsizdir»), son qapıda («Videonu yoxla») hazır video getmir. Bu sinif Gemini-yə düzəlişə **göndərilmir**: modeldən rəqəm istənilmir və sorğu xərclənmir.
+- Başqa sözün düzəlişi (Gemini) başlığa rəqəm əlavə edə bilməz: əvvəlki mətndə və mənbədə olmayan rəqəm düzəlişi rədd edir.
+- Xəbər videosunun başlığı mənbənindir və dəyişmir: saytın öz başlığı saysızdırsa («…il ötür») o xəbərdən video olmur.
+
+**Qısa başlıq** (`qisaDilli`; üç yol: xəbər, kanal, hesab) başlıqdan ayrı yaranır, ona görə başlıq və mətnlə tutuşdurulur. Say doldurulur; aşağıdakılardan biri varsa qısa başlıq atılır və montaj tam başlığı yazır (o, qapıdan keçib): sayı bilinməyən saysız ifadə; başlıqda, mətndə və mənbədə olmayan rəqəm; orada olmayan ad (cümlə ortasında böyük hərflə); bağlayıcı ilə yarımçıq bitən cümlə («… və», «… isə»). Jurnalda «video: qısa başlıq atıldı — «…»: səbəb». Son qapı qısa başlığı jurnala yazır («dil qapısı: qısa başlıq — «…»») — həftəlik hesabat üçün.
+
+Ölçü:
+
+| Nə ölçüldü | Nəticə |
+|---|---|
+| Xəbər arxivi (Azərbaycan saytları, 112 568 xəbər, başlıq və xülasə) — yalan həyəcan | qayda 12 dəfə işə düşür: 6-sı sayı tarixdən bilinən «ildönümü» (hesab hər birində düzgündür: Qubadlı 2020 → 6-cı), 4-ü mənbənin öz səhvi və ya səhifə qalığıdır («yanğındanbir il ötür», «6&nbsp;il ötür», kəsilmiş başlıq «nəfərə yaxınlaşıb»), 2-si sayı xülasədə yazılan «illər sonra» |
+| Son 7 gün (23–30.11, 422 iş, 185 paylaşılmış video; başlıq və mətn jurnaldan) | sayı itən və ya qeyri-müəyyən qalan **1 video** — iş 46401015253 (başlıq «illər ötür») |
+| Qısa başlıqlar (artefakt 3 gün saxlanır: 27–30.11, 105 `xeber.json`, 23-ündə qısa başlıq var) | saysız **1** — eyni video («il ötür»); yeni rəqəm, yeni ad və yarımçıq son yoxdur |
+| Sinonim sınağı (eyni 23 qısa başlıq) | «hər söz başlıqda olsun» qaydası 6-sını atardı («aşkarlanıb» → «tapıldı», «başa vurub» → «bitirdi») — məna itmir, ona görə bu qayda qoyulmadı |
+
+Sayğac sözləri arxivlə seçilib: «nəfər», «dəfə», «ton», «kiloqram», «hektar», «litr», «santimetr» arxivdə saysız işlənmir. «Kilometr», «dərəcə», «yaşında», «faiz», «manat», «dollar» saysız da düzgündür («kvadrat kilometr», «elmi dərəcə», «çağırış yaşında», «faiz dərəcəsi») — siyahıda yoxdur. Yeni söz = `say.txt`-də bir söz.
+
+Sərhəd: qayda quruluşu tanıyır, mənanı yox. Tutulmur: siyahıda olmayan ölçü sözünün saysız qalması («kilometr məsafədə»); sayı itən, amma qrammatik düzgün qalan cümlə («5 avtomobil toqquşub» → «avtomobillər toqquşub»); qısa başlıqda cümlənin ortasından atılan söz. Tarixdən hesab yalnız mətndə tək bir il olanda işləyir və o ilin hadisənin ili olduğunu fərz edir; mənbə başqa say yazıbsa hesab işlədilmir. Mətndə (diktor mətni) hesablanmış, mənbədə yazılmayan say `checkText`-in «mənbədə olmayan rəqəm» qaydasından keçmir — belə mətnlə video olmur; başlıqda hesablanmış say yazılır.
+
+### Tarixin ili (2026-11-30)
+
+Koordinator, 2026-11-30: eyni hadisənin önizləməsində (iş 46406753395, 11:10 UTC, paylaşılmayıb) mətn «Hadisə noyabrın otuzu, saat on radələrində… baş verib» idi. Mənbə: «Hadisə **2021-ci il** noyabrın 30-u, saat 10:40 radələrində…». İl düşüb — beş il əvvəlki qəza bu günün hadisəsi kimi oxunur. Bu da Gemini-nin «mətn: kanal» cavabıdır; `checkText` mətndəki artıq rəqəmi tutur, itən rəqəmi yox, sözlə yazılan sayı isə ümumiyyətlə yoxlamır.
+
+Qayda (sinif `il`, sərt; `dil-yoxla.cjs` «Tarixin ili»): mətndə, başlıqda və ya qısa başlıqda gün və ay ilsiz yazılıb («noyabrın 30-u», «noyabrın otuzu», «30 noyabrda»), mənbədə isə həmin gün **başqa illə** yazılıb (dərc ilindən fərqli; keçmiş və ya gələcək). İl mənbədən yerinə yazılır — «video: say düzəlişi — mətn: «noyabrın otuzu» → «2021-ci il noyabrın otuzu» (mənbədə 2021-ci il)». Mənbədə həmin gün iki fərqli illə yazılıbsa il yazıla bilmir: namizəd rədd olunur, son qapıda video getmir. Sinif Gemini-yə düzəlişə göndərilmir.
+
+Toxunulmur (yalan həyəcan olmasın):
+
+- il yerindədir — rəqəmlə və ya sözlə («İki min iyirmi birinci il noyabrın otuzunda» — iş 46352336005-in mətni belədir), ya da nisbi («keçən ilin 1 noyabrında»);
+- il mətnin özündə başqa yerdə var, və ya cümlədə saylı «il» var («5 il əvvəl noyabrın 30-da»);
+- mənbə həmin günü bu ilin tarixi kimi də yazır;
+- cümlə mənbənin illi cümləsinə oxşamır (ortaq söz köklərinin payı üçdə birdən az) **və** gün bu günə yaxındır (±1 gün) və ya mənbə onu ilsiz də yazır: «Noyabrın 30-da şəhidlərin anım mərasimi keçirilib» bu ilin günü ola bilər.
+
+Ölçü:
+
+| Nə ölçüldü | Nəticə |
+|---|---|
+| Son 7 gün (23–30.11), 185 paylaşılmış video | 24-ündə başlıqda və ya mətndə ilsiz tarix var: 7-si hava proqnozudur (öz şablonumuz), 17-sinin mənbəsi oxundu (16 mənbə səhifəsi, 1 paylaşım mətni) — **ili düşən yoxdur**, hamısı bu ilin tarixidir |
+| İli düşən tək hal | önizləmə 46406753395 (paylaşılmayıb). Paylaşılan iki Qaraheybət videosunda il yerində idi: 46401015253 «2021-ci il noyabrın 30-u», 46352336005 «İki min iyirmi birinci il noyabrın otuzunda» |
+| Xəbər arxivi (112 568 xəbər; başlıq xülasə ilə tutuşdurulur) | 13 başlıq: xülasədə il var, başlıqda yoxdur («Herçinskinin 4 oktyabrda prezident sarayına hücumu» — 2025). Belə başlıqlı xəbərdən video olmur (başlıq mənbənindir, dəyişmir) |
+| Son qapı 105 real `video.json` ilə | əlavə saxlanan yoxdur |
+
+**Fakt rəqəmləri (ölçüldü, sərtləşdirilmədi).** Mənbəsi əldə olan 34 videoda (27–30.11, `xeber.json` `esli.metn`):
+
+| Nə | Nəticə |
+|---|---|
+| Rəqəmlə yazılan say mənbədə yoxdur | mətndə mümkün deyil (`checkText`); başlıqda 0 |
+| Sayı sözlə yazan mətn | 13 video, 20 say («on dörd hərbçi», «iki min on ikinci ildə») |
+| Sözlə yazılan say mənbədə yoxdur | kanal videolarında 0; hesab videolarında 3 say yoxlanmadı — onların mənbəyi danışığın yazısıdır, artefaktda saxlanmır |
+| Mənbədə saylı, mətndə saysız qalan söz | 0 |
+
+Səhv tapılmadığına və nümunə kiçik olduğuna görə sərt qayda qoyulmadı. Əvəzində **sözlə yazılan say mənbədə yoxdur** qeyd sinfidir (`sozsay`): Azərbaycan dilindəki mənbədə nə rəqəmlə, nə sözlə olmayan say («on beş hərbçi», mənbədə «14») jurnalda «qeyd:» kimi görünür və həftəlik hesabatda sayılır; videonu saxlamır. Hesabat halların sayını göstərəndə sərtləşdirmək bir sətirdir (`SERT`-ə əlavə). Saatın yuvarlaqlaşdırılması («10:40» → «on radələrində») qeyd yaratmır: «on» mənbədə «10» kimi var.
+
+Sərhəd: tarix yalnız Azərbaycan ay adları ilə oxunur — ingiliscə, rusca, türkcə mənbədəki tarix («1 November 2025») tanınmır. İldönümü günündə mənbənin cümləsinə oxşamayan ilsiz cümlə keçir. Mənbəsi olmayan son qapıda (xəbər videosu) bu qayda işləmir — seçimdə işləyir.
+
+### İdman terminləri (2026-11-30)
+
+Sahib, 2026-11-30 (Instagram ekran şəkli ilə): «Basketə qol deyir».
+
+Canlı səhv: iş 46419262421 (30.11, 12:30 UTC; X @NBA; Babək oxunuşu ilə Instagram-a getdi). Başlıq «Qıy Santosun son saniyə qolu və komanda yoldaşlarının reaksiyası». Basketbolda «qol» yoxdur — «atış», «xal».
+
+Mənşə (jurnal və kod):
+
+1. X videosunun başlığı və diktorun birinci cümləsi saytın öz izahıdır (`data/reels.json`, X yazıçısı): «**Qiy** Santosun son saniyə **qolu**…». Həm termin, həm ad oradan gəlir; mənbədə (paylaşım və danışıq, ingiliscə) «Gui Santos»dur. Eyni günün jurnalında daha üç izah belədir: «@warriors: Basketbol matçında son saniyə qolu ilə qələbə anı», «@BleacherReport: …qələbə qolunun möhtəşəm anı», «@NBA: …məşhur qol sevincini…» (başqa səbəbdən ötürülüb).
+2. «Qiy» → «Qıy»-nı dil qapısının özü etdirdi: «Qiy» cümlə başında idi, ad sayılmadı, «qıy» lüğətdə söz olduğu üçün «video: dil qapısı — şübhəli: «Qiy» — hərf səhvi və ya nöqtəsiz yazılış (Qıy)» deyə düzəlişə getdi və Gemini «Qıy» yazdı.
+3. «qol» üçün qayda yox idi: söz lüğətdədir.
+
+Həll deterministikdir, əlavə Gemini sorğusu yoxdur (`dil-yoxla.cjs` «İdman terminləri», sözlər `.github/dil/az/idman.txt`-də):
+
+- **Növ tanınır**: hesabın adından («NBA», «Formula 1»), mənbədəki və mətndəki sözlərdən («basketbol», «tennisçi», «şahmat»). Hazırda basketbol, voleybol, tennis, avtoyarış, şahmat, futbol, hokkey, həndbol, döyüş növləri. Mətndə iki növ tanınırsa (futbol və basketbol) yoxlama işləmir.
+- **Yad termin** (o növdə heç bir mənada olmayan söz) qarşılığı ilə əvəz olunur; şəkilçi yeni kökün ahənginə uyğunlaşır:
+
+  | Mətn | Olur |
+  |---|---|
+  | «son saniyə qolu», «qələbə qolunun» | «son saniyə atışı», «qələbə atışının» |
+  | «qol vurub» | «xal qazanıb» |
+  | «qələbə qolunu vuraraq» | «qələbə atışını yerinə yetirərək» |
+  | «son saniyə zərbəsi ilə» | «son saniyə atışı ilə» |
+  | «penaltini», «qapıçı» (basketbolda) | əvəz yoxdur — mətn keçmir |
+
+  Jurnalda «video: say düzəlişi — başlıq: «qolu» → «atışı» (basketbol: «qol» yoxdur)». Əvəzi olmayan terminlə namizəd rədd olunur («…— idman növünə yad termin»), son qapıda video getmir. Sinif `idman` sərtdir, Gemini-yə göndərilmir.
+- **Öz mənasında işlənən söz** toxunulmaz qalır: cümlədə «zədə», «dirsək», «sağ», «qaldır»… varsa «qol» bədən üzvüdür («sağ qolundan zədə alıb»); «ağır zərbə aldı» məcazdır. Güləşdə və boksda «qol» siyahıda yoxdur.
+- Göstərişə də yazılıb (`gosteris.txt`), amma qapı göstərişə güvənmir.
+
+**Ad.** İki dəyişiklik:
+
+- *Ad-soyad cütü.* Böyük hərfli naməlum söz, dərhal ardınca mənbədəki ad gəlirsə («Qiy Santosun» — mənbədə «Santos») addır: «nöqtəsiz yazılış» qaydası ona tətbiq olunmur. «Qiy» → «Qıy» bir də olmur.
+- *Səssiz «u».* Portuqal, ispan və fransız adlarında «gui / gue / qui / que»-nin «u»-su oxunmur: mənbədə «Gui Santos», mətndə «Qiy Santos» → «Gi Santos» (sinif `adyaz`; «Miguel» → «Migel», «Enrique» → «Enrike»). Qayda yalnız mətnin özü də adı «u»-suz yazanda işləyir: italyan «Guido» → «Qvido» başqa cür oxunur və toxunulmur; c, j, w, x, y olan ad (köçürməsi birmənalı deyil) toxunulmur.
+
+«Gui Santos»un Azərbaycan mətbuatındakı yazılışı tapılmadı (xəbər arxivimizdə və veb axtarışda yoxdur); oyunçu braziliyalıdır (Guilherme), portuqalca «Gi» oxunur.
+
+Ölçü:
+
+| Nə ölçüldü | Nəticə |
+|---|---|
+| Son 7 gün (23–30.11, 193 paylaşılmış video) | idman növü 15-ində tanınır (futbol 10, basketbol 2, avtoyarış 2, döyüş 1); yanlış terminlə **1 video** gedib — iş 46419262421 |
+| Hazırlanıb, paylaşılmayan | iş 46365318807 (06:17, X @NBA): «son saniyə zərbəsi», «vurulan qol» — başqa qapıda saxlanmışdı |
+| Xəbər arxivi (112 568 xəbər) — yalan həyəcan | 0 (mətbuat basketbol xəbərində «qol» yazmır) |
+| Son qapı 116 real `video.json` ilə | əlavə saxlanan yalnız yuxarıdakı iki basketbol videosudur |
+
+Sərhəd:
+
+- Növ yalnız siyahıdakı sözlərlə tanınır; hesabın adı da, mətn də növü demirsə («Qıy Santosun son saniyə qolu» — hesabsız) qayda işləmir. Xəbər, kanal və hesab videosunda hesabın adı yalnız yoxlamaya çatır (termin əvəz olunmur, video saxlanır); X videosunda əvəz olunur.
+- Terminlər əl ilə yazılır: siyahıda olmayan yanlış söz tutulmur («Qızıl Ştat Döyüşçüləri» — komanda adının tərcüməsi — tutulmur).
+- Adın dili mətndən bilinmir: «səssiz u»dan başqa oxunuş qaydası (fransız «ch», ispan «j», alman «sch») qapıda yoxdur — onlar modelin işidir, qapı yalnız düzəlişin adı dəyişməsinə mane olur («Düzəliş adı dəyişə bilməz»).
+- **Saytın öz mətnləri**: termin və ad X yazıçısının izahında yaranır və saytın «Çox baxılan» zolağında da belə görünür. Bu iş yalnız videonu bağlayır; izahın özünü düzəltmək X yazıçısının işidir (eyni modul `node dil-yoxla.cjs yoxla -` ilə qoşula bilər).
+
+### Nə tutulmur (dürüst sərhəd)
+
+«100% səhvsiz» vədi yoxdur. Ölçülmüş və bilinən boşluqlar:
+
+- **Qrammatika** (uzlaşma, hal, cümlə quruluşu) — 7 gündə 16 qeyd, heç biri tutulmur.
+- **Kalka**: yalnız `kalka.txt`-dəki ifadələr (34 qeyddən 14-ü). Mənası türkcədən gələn düzgün söz («çəkici» — evakuator) tutulmur.
+- **Baza lüğətin köhnə yazılışı** (video-material sessiyası, 2026-11-29, önizləmə 46296001211). Düzgün «proyektoru» sözü lüğətdə yox idi, baza lüğətdə isə köhnə «projektor» var idi: qapı «yazı səhvi ola bilər (projektoru)» dedi və Gemini başlığı pozdu («…portativ projektoru imkanları»). Düzəliş: «proyektor» `elave.txt`-də, «projektor» `cixar.txt`-də; «bir hərf fərqli söz» təklifi indi yalnız arxivdə ən azı 30 dəfə keçən formaya görə verilir (lüğətdən düzələn, amma işlənməyən forma təklif olunmur). Ölçü: arxivdə lüğətdə olmayan və bir hərf fərqli «lüğət sözü» tapılan 866 sözdən təklifi arxivdə ≥30 dəfə keçən 17-sinin hamısı düzgün təklifdir; qalanlarının çoxu təsadüfi oxşarlıq idi («skandal» → «sandal», «hepardlar» → «gepardlar»). 7 günün 179 videosunda təklif 15-dən 4-ə düşdü (çıxanlar: «razılaşlar» → «razılalar», «Çatalcada» → «çatalmada», «payışılıb» → «ayışılıb» kimi səhv təkliflər); saxlanan video sayı dəyişmədi (22), təklifsiz söz yenə şübhəli sayılır və Gemini-yə qayıdır. Baza lüğətdə başqa köhnə yazılış qala bilər — görülən söz `cixar.txt`-yə bir sətirdir.
+- **Lüğətdə olan, amma ədəbi dildə az işlənən söz** («evcilləşdirmə»): orfoqrafiya lüğətində varsa keçir. `cixar.txt` ilə çıxarmaq olar.
+- **Tək naməlum söz**: lüğətdə olmayan, türk siyahısında da olmayan bir-iki söz videonu saxlamır (yeni alınma söz də belə görünür) — Gemini-yə bir dəfə qayıdır və hesabata düşür.
+- **Ad**: mənbədə və arxivdə olmayan adın yazılışı yoxlanmır; xarici yazılışlı ad («Truth Social») yalnız əlamət varsa (w, sh, ch, th, oo, ee…) tanınır və videonu saxlamır.
+- **Oxunuşda bir səs fərqi** dinləmə ilə tutulmur (yuxarıdakı cədvəl: səhv oxunuşların 50–62%-i tutulur).
+- **Diktorsuz video** (orijinal səs, yalnız yazı): oxunuş qapısı tətbiq olunmur, yazı qapısı (başlıq, qısa başlıq, ekrandakı yazı, paylaşım mətni) tətbiq olunur.
+- **Başqa dil**: qapı yalnız azərbaycancadır (`.github/dil/az/`). Yeni dil öz lüğəti ilə açılır.
+- **Saytın öz mətnləri** (X yazıçısı `x_yazici.py`, «Çox baxılan» izahları, dünya tərcüməsi) bu işdə dəyişməyib. Ölçüdə tapıldı: X videolarının başlığı `data/reels.json`-dakı izahdan gəlir və orada türkcə qalan cümlələr var («Beşiktaş Başkanı Serdal Adalı, UEFA maçı sonrası Gürcistan polisinin orantısız güç kullandığını…»). Modul videodan asılı deyil (`dil-yoxla.cjs` `metnYoxla({ basliq, metn, menbe })`), sayta eyni çağırışla qoşula bilər. Saytın «Dinlə» səsi (`az_text.py`, `ses-worker`) yalnız oxunuş lüğətinin yeni sözlərini alıb, `hazirla` qaydalarını yox.
+
+### Söndürmə (Variables)
+
+- `VIDEO_DIL_QAPI=0` — yazı qapısı (seçimdə və son qapıda). Yalnız sahibin qərarı ilə.
+- `VIDEO_DINLE=0` — geri dinləmə (oxunuşlu video hesabatsız keçir). `VIDEO_DINLE_MODEL` — başqa Whisper modeli. `VIDEO_DINLE_SERT=0` — oxunuşlu videonun səsi dinlənə bilmədisə də (hesabat yoxdur, model yüklənmədi) video gedir; standart: getmir.
+
 ## Dil profili (2026-11-26)
 
 Yol xəritəsinin 2-ci addımı (sahib, 2026-11-26: «Bəli, başla»): video sistemi dildən asılı deyil. Dilə bağlı hər şey bir fayldadır: `.github/video-dil/<kod>.json`. Faylı `.github/scripts/video-dil.cjs` oxuyur, Python tərəfi (`video_ses.py`, `video_dinle.py`) eyni faylı oxuyur. İşin dili `VIDEO_DIL`-dir, boşdursa `az`. Bu gün yalnız `az.json` var və videolar əvvəlki kimidir: azərbaycanca çıxışlar dəyişiklikdən əvvəlki nüsxə ilə tutuşdurulub, 56 çıxışdan 55-i hərfi-hərfinə eynidir. Tək fərq «maraqlı» videonun Gemini göstərişində bir sətir sonunun yeridir.
@@ -669,7 +1585,7 @@ Bir söz səhv oxunursa, `ses-lugat.json`-a `"Söz": "oxunuş"` sətri əlavə e
 
 ## Paylaşım: `.github/workflows/sosial-video.yml` + `.github/scripts/sosial-video.cjs`
 
-1. Hər 30 dəqiqədən bir (:17, :47) iş başlayır. Vaxtı deyilsə (gecə, fasilə, gündəlik hədd) ~35 saniyədə bitir: səs modeli quraşdırılmır. ffmpeg 2026-11-27-dən seçimdən əvvəl quraşdırılır (~15 s), çünki kadr yoxlaması seçimin içindədir («Media qaydası»).
+1. Hər 15 dəqiqədən bir (:02, :17, :32, :47; 2026-11-29-dək 30 dəqiqədən bir, :17 və :47) iş başlayır. Vaxtı deyilsə (gecə, fasilə, gündəlik hədd) ~35 saniyədə bitir: səs modeli quraşdırılmır. ffmpeg 2026-11-27-dən seçimdən əvvəl quraşdırılır (~15 s), çünki kadr yoxlaması seçimin içindədir («Media qaydası»).
    İşi xəbər axını başladır (`pipeline.sh` `video_loop`, yalnız dispatch; main-də video işi gedirsə və ya bu pəncərədə artıq başlayıbsa yox): iş axınının cron-u 2026-11-22-də
    bir dəfə də işləmədi (X yazıcısında da belə olmuşdu). Cron ehtiyat qalır. Xəbər axını hər saat yenidən başlayır: pəncərə yoxlanmasa, 04:17 pəncərəsində 04:36-da ikinci iş gedirdi (2026-11-23).
 2. **Seçim** (`sosial-video.cjs sec`): lent saytın qaydasından keçir; social.cjs-in namizədləri; əvvəl video olmuş xəbər, başlıq və mövzu (24 saat) ötürülür; mənbə səhifəsindən izah tapılmayan xəbər video olmur. Mətn media qaydasından, mənbənin, X-in və kanalın öz videosu kadr yoxlamasından keçir; keçməyən namizəd ötürülür, növbəti götürülür.
@@ -752,11 +1668,11 @@ Hədlər testlə `oz_hava.py`-yə bağlıdır (`tests/video-hava.test.cjs`). Bak
 - TV-nin, X-in və saytların videosu yoxdur, su nişanı silinmir.
 
 **Cədvəl: hər gün 20:47 (Bakı), ayrıca qayda.**
-- Hava videosu `HAVA_VAXT` (20:45) saatından sonrakı ilk 30 dəqiqəlik pəncərədə gedir: `pipeline.sh` `video_loop`, :17 və :47.
+- Hava videosu `HAVA_VAXT` (20:45) saatından sonrakı ilk pəncərədə gedir: `pipeline.sh` `video_loop`, :02, :17, :32 və :47 (2026-11-29-dək :17 və :47).
 - Gündə bir dəfə (`state.hava`). Seçim günü sayır, video alınmasa da eyni gün təkrar hazırlanmır.
 - Open-Meteo cavab verməsə gün sayılmır. Həmin pəncərədə xəbər videosu gedir, hava növbəti pəncərədə (23:59-a qədər) yenidən sınanır.
 - Xəbər videosunun fasiləsinə, gündəlik həddinə (`VIDEO_GUNDE`) və mövzu siyahısına sayılmır. YouTube-un gündəlik həddinə (`YOUTUBE_MAX_DAY`) də sayılmır: 2026-11-23-də hava videosu bu həddi doldurdu və 21:48-in xəbəri YouTube-a getmədi.
-- Bir pəncərədə bir iş qaydası (PR 303) dəyişmir. Hava pəncərəsində xəbər videosu növbəti pəncərəyə (30 dəqiqə sonra) qalır. İki video eyni anda getmir.
+- Bir pəncərədə bir iş qaydası (PR 303) dəyişmir. Hava pəncərəsində xəbər videosu növbəti pəncərəyə (15 dəqiqə sonra; 2026-11-29-dək 30) qalır. İki video eyni anda getmir.
 
 Niyə 20:47 (araşdırma, 2026-11-23):
 - **Təzə model.** Open-Meteo-nun yenilənmə cədvəlinə görə ICON-un günorta buraxılışı (12 UTC) ~16:20–16:30 UTC-də (Bakı ~20:25) gəlir, 06 UTC buraxılışı səhər ~10:20 UTC-də. Daha erkən saatda dünənki səhər modeli işlənərdi ([model yenilənmələri](https://open-meteo.com/en/docs/model-updates)).
@@ -877,6 +1793,66 @@ Kredit belə yazılır: öz çəkilişdə «Görüntü: 8ulduz.az», icazəli g�
 
 Rədd edilən fayl təkrar yoxlanmır. Faylı dəyişsəniz (yeni yükləmə), yenidən yoxlanır.
 
+## Gemini kvotası (koordinator, 2026-11-29; sahib: «pullu heç nə olmasın»)
+
+**Nə oldu.** 29 noyabrda pulsuz günlük limit 18:17 UTC-də bitdi: `gemini-3.5-flash-lite` 500 sorğu, üç `flash` modeli hərəsi 20. Yalnız `gemini-3.1-flash-lite` qaldı və o da bir neçə dəfə 120 s vaxt aşımı verdi. Jurnalda cəmi ~226 sorğu görünürdü (canlı video 149, önizləmələr 26, X yazıçısı 51); qalan ~350-ni kimin etdiyi bilinmirdi — yad örtük modulu və kadr yoxlamaları jurnalı susdurur, PR-lar isə hər push-da real Gemini çağırırdı. Mətn, kadr yoxlaması və yad örtük qapısı hamısı Gemini-dir: limit bitəndə heç bir mənbədən video çıxmır. Saatda ≥ 3 hədəfinin tavanı material yox, bu limitdir.
+
+**Dəftər** (`.github/scripts/gemini-say.cjs`; bütün Node çağırışları `video-ssenari.cjs` `gemini`-dən keçir):
+- hər uğurlu sorğu modeli və **məqsədi** ilə sayılır. Məqsəd çağıranın faylı və funksiyasıdır (`MEQSED` xəritəsi: mətn — xəbər/kanal/dünya/X/hesab, dil düzəlişi, kadr yoxlaması, yad örtük — tapma/montajdan əvvəl/son qapı, futbol, arxiv); xəritədə olmayan çağırış «fayl:funksiya» kimi yazılır, gizli qalmır;
+- dəftər `.sosial-video/gemini.json`-dadır (`GEMINI_SAY_FAYL`): canlı iş onu keşə yazır, önizləmə yazmır. Kvota günü üzrə — bu gün və son 7 gün;
+- hər addımın sonunda jurnala və iş xülasəsinə bir sətir: `gemini: bu addımda N sorğu (…); kvota günü … cəmi M — …`;
+- gündəlik hesabat (`qaynar-hesabat.yml`) cədvəl verir: kvota günü, sorğu sayı, nə üçün, limiti bitən model;
+- günlük limiti bitən model (429 `PerDay`) bir saat soruşulmur — əvvəl hər çağırış 4–5 boş sorğu göndərib gözləyirdi; bir saatdan sonra bir də sınanır;
+- limitin özü (`quotaValue`) dəftərdə qalır.
+
+**Kvota günü** Sakit okean vaxtı ilədir (`America/Los_Angeles`): qışda 08:00 UTC = Bakı 12:00, yayda 07:00 UTC. Yəni Bakı səhərinin (08:00–12:00) videoları dünənki payın qalığı ilə çıxır.
+
+**Pay sırası:**
+1. canlı video xətti;
+2. X yazıçısı (`x-yazici.yml`, 20 dəqiqədən bir; ölçü 29.11: 49 işdə 51 sorğu);
+3. PR yoxlamaları canlı açarı **almır**: `sosial-video.yml`-də hər `GEMINI_API_KEY` sətri `pull_request`-də boşdur. Nümunələr qeydə alınmış cavabla testlərdə yoxlanır; real Gemini yalnız əl ilə — `workflow_dispatch`, `numune` işarəli;
+4. qeyri-vacib iş (`GEMINI_QEYRI_VACIB=1`) kvotanın 80%-i dolanda Gemini-ni çağırmır. Tutum: «lite» modellərin limitlərinin cəmi.
+
+**Görünməyən:** X yazıçısı (Python) və başqa iş fayllarının sorğuları bu dəftərə düşmür — öz jurnallarında «Model: …» sətri var; önizləmə öz xülasəsinə yazır, dəftəri dəyişmir.
+
+### Gemini qənaəti (koordinator, 2026-11-30; sahib: «Instagrama çalış 4 video getsin saatda»)
+
+Hədəf gündə 64 videodur (08:00–24:00). Əsas modelin pulsuz payı isə gündə 500 sorğudur.
+
+**Ölçü (dəftər, 30 noyabr 04:00–14:17 UTC, 50 iş, 360 sorğu, Instagram-a 33 video).** Paylaşılan videoya **10,9** sorğu düşür.
+- Yad örtük modulu: montajdan əvvəl 57, tapma 58, son qapı 35.
+- Mətn: 117. Kadr yoxlaması: 70. Dil düzəlişi: 23.
+- Sorğuların **44%-i** paylaşılmayan namizədlərə gedir: paylaşılan işlərdə rədd edilən namizədlərə 82, video çıxmayan işlərdə 78.
+
+**1. Kadr yoxlaması və yad örtük tapması bir sorğuda** (`video-menbe.cjs` `kadrSor(…, { ortuk: file })`, `video-ortuk.cjs` `birgePrompt`, `birgeYaz`, `birgeOxu`).
+- İkisi eyni klipin eyni 6 kadrını iki ayrı sorğu ilə göndərirdi. İndi kadr yoxlamasının sorğusuna (mənbə, kanal, X) tapmanın tapşırığı sözbəsöz əlavə olunur: «ƏLAVƏ TAPŞIRIQ …», əlavə sahələr `ortukler` və `uzler`.
+- Cavab klipin faylına (yol, ölçü, vaxt) görə yadda qalır və tapma onu götürür. Jurnalda yol belə yazılır: «gemini (kadr yoxlaması ilə bir sorğuda)+statik».
+- Kadr yoxlamasının sahələri və hökmü dəyişmir. Fayl dəyişibsə və ya cavabda sahə yoxdursa, tapma əvvəlki kimi ayrıca soruşur. Hesab videosunda kadr yoxlaması mətn sorğusundadır, tapma orada ayrıca qalır. Söndürmək: `VIDEO_BIRGE=0`.
+- Keyfiyyət (ölçü işləri 46444078533 və 46446018902; ölçü sorğuları canlı paydan getdi, dəftərə düşmədi):
+  - **Kadr hökmü:** video-material-ın riskli dəstindən (başlığında qan/ölüm/yaralı olan Telegram videoları) 24 klip yoxlandı. 23 mənfi nümunə birgə sorğuda da keçdi. Yeganə müsbət nümunəni (crossmediaaz/25665, əvvəlki ayrıca sorğuda «azyaşlı» deyə rədd edilmişdi) indi canlıdakı ayrıca sorğu da 4/4, birgə sorğu da 4/4 keçirir. Deməli, birləşmə hökmü dəyişmir, həmin ayrıca rədd isə təkrarlanmır. Bu, kadr yoxlamasının özünün qeyri-sabitliyidir və birləşmədən əvvəl də var idi.
+  - **Örtük:** canlı paylaşılmış 15 klipdə birgə sorğu ayrıca tapma ilə eyni anda tutuşduruldu. Birgə sorğu örtükləri eyni və ya daha çox tapdı: F1 loqosu, «BAKU.WS» və «Adobe» yazısını ayrıca tapma görməmişdi. Model əlavə sahəni 39 cavabın hamısında qaytardı.
+- Son qapı (OCR) və montajdan əvvəlki yoxlama dəyişmir.
+
+**2. Rədd edilmiş klipin izi** (`video-ortuk.cjs` `klipIzi`, `izYaz`, `izTap`; `video-menbe.cjs` `izRedd`; `sosial-video.cjs` `ortukluSec`).
+- 30 noyabrda «REPORT.AZ» nişanlı Sumqayıt avtobus klipi müxtəlif mənbədən 5 dəfə namizəd oldu: 8ulduz-un öz xəbəri, Baku TV, Report Telegram. Hər dəfə kadr yoxlaması, tapma və montajdan əvvəlki yoxlama getdi, hər dəfə eyni rədd.
+- İndi yad örtüyə görə rədd edilən klipin izi 2 gün `.sosial-video/klip-iz.json`-da qalır (`VIDEO_IZ_FAYL`, yalnız canlı işdə). İz klipin ilk 59 s-indən 8 kadrın dHash-ıdır (9×8 boz, ffmpeg, pulsuz).
+- Eyni klip başqa mənbədən gələndə kadr yoxlaması da, seçim də onu Gemini-siz ötürür. Eyni klip sayılır: kadrların orta fərqi ≤ 6 bit və uzunluq ±1,5 s. Jurnalda «eyni klip əvvəl rədd edilib (…; iz fərqi N bit) — Gemini soruşulmadı» yazılır.
+- Yalnız rədd yadda qalır: iz heç bir klipi buraxmır, ən pis halda oxşar klip boş yerə ötürülür. Söndürmək: `VIDEO_IZ=0`.
+
+**3. Ehtiyat model jurnalda.** Əsas «lite» model cavab vermirsə (günlük limit, 429, 5xx), sorğu növbəti lite modelə gedir. Bu, addımın xülasəsində görünür: «EHTİYAT MODEL: gemini-3.1-flash-lite N (əsas cavab vermədi: …)». Jurnalda da yazılır: «ssenari modeli … (ehtiyat: …)».
+- Flash modellərinin keçilməsi ehtiyat sayılmır: onların gündə 20-lik payını X yazıçısı bitirir.
+- Qapılar modeldən asılı deyil: eyni sorğu, eyni hökm qaydası, son qapı bağlıdır. Heç bir model cavab vermirsə video getmir.
+
+**Nəticə və qalan fərq.** Proqnoz eyni 50 iş üzrədir: tapma sorğuları kadr yoxlamasına birləşir, eyni klipin təkrarları düşür.
+
+| | paylaşılan videoya sorğu | əsas model (500/gün) ilə video/gün |
+|---|---|---|
+| əvvəl | 10,9 | ~46 |
+| sonra (proqnoz) | ~9,0 | ~55 |
+| hədəf | ≤ 7 | 64 |
+
+Hədəf bu iki dəyişikliklə çatmır. 64 video ehtiyat modelin (`gemini-3.1-flash-lite`) ~75 sorğusu ilə tamamlanır. Növbəti iri pay rədd edilən namizədlərin mətnidir: kanal və X-də mətn kadr yoxlamasından **əvvəl** yazılır, kadr yoxlaması isə yaranan mətnə baxır. Kadr yoxlaması mənbənin öz mətni ilə əvvələ keçsə, kadr və örtükdən keçməyən namizəd mətn sorğusu yemir. Bu, «uyğunsuz» yoxlamasının girişini dəyişir, ayrıca ölçü lazımdır.
+
 ## Sahibin əlavə etməli olduğu icazələr
 
 Açar `FB_PAGE_TOKEN` artıq var (social.yml ilə eyni sirr). Açar yoxdursa iş heç nə hazırlamadan ötürülür.
@@ -910,19 +1886,31 @@ Açar `FB_PAGE_TOKEN` artıq var (social.yml ilə eyni sirr). Açar yoxdursa iş
 
 | Dəyişən | Standart | Nə |
 |---|---|---|
-| `VIDEO_MIN_GAP_MIN` | 30 | iki video arasında dəqiqə (2026-11-24-dək 120). Yoxlama 30 dəqiqədən birdir və işin başlaması bir-iki dəqiqə oynayır, ona görə dözüm var — 10 dəqiqə, amma fasilənin ¼-indən çox deyil: 30 dəqiqəlik fasilədə 7 dəqiqə, 23 dəqiqə keçibsə video gedir. Dözümsüz 2026-11-23-də dördüncü pəncərə «119 dəq əvvəl» ilə ötürülürdü, ara 2,5 saat olurdu |
+| `VIDEO_MIN_GAP_MIN` | 15 | iki video arasında dəqiqə (2026-11-29-dək 30, 2026-11-24-dək 120). Yoxlama 15 dəqiqədən birdir, işin başlaması bir-iki dəqiqə oynayır: dözüm fasilənin ¼-i (15-də 3 dəq, 12 dəqiqə keçibsə gedir; 10 dəqiqədən çox deyil) |
 | `VIDEO_SAAT` | 8-23 | Bakı vaxtı ilə hansı saatlarda (daxil) |
-| `VIDEO_GUNDE` | 30 | 24 saatda ən çox video (Facebook həddi 30; 2026-11-24-dək 8). Instagram-a video kvota qalanda gedir (kod hər videodan əvvəl yoxlayır), TikTok öz həddi qədər (qaralama 24 saatda 5) |
+| `VIDEO_GUNDE` | 64 | 24 saatda ən çox video (16 saat × 4; 2026-11-29-dək 30 — Facebook həddi). Facebook-a ayrıca növbə (`FB_GUNDE`), Instagram-a kvota qalanda (`IG_KVOTA_PAY`), TikTok öz həddi qədər (qaralama 24 saatda 5) |
+| `VIDEO_TEZLIK` | (yeni) | `kohne` — 2026-11-29-dan əvvəlki tezlik bir dəyişənlə: 30 dəqiqə, gündə 30, mənbələrin köhnə hədləri, Facebook növbəsi və Instagram payı yox |
+| `FB_GUNDE`, `FB_ARA_MIN`, `FB_ZEIF_ARA_MIN` | 30, 25, 40 | Facebook Reels: 24 saatda ən çox (rəsmi API həddi 30), güclü video (qaynar, xəbər, kanal, hava) və zəif növ (dünya, X, hesab) son Reels-dən neçə dəqiqə sonra |
+| `VIDEO_DUSTUR` | (açıq) | Gündəlik düstur (2026-11-30): `0` — əvvəlki sıra (öz görüntülü xəbər, X, kanal, dünya, xəbər, hesab) |
+| `VIDEO_SAAT_HEDEF`, `AZ_SAATDA`, `DUNYA_X_SAATDA` | 4, 2, 1 | Düstur: Instagram-da saatın hədəfi (ondan sonrakı yer yalnız Azərbaycan hadisəsi), Azərbaycan hadisəsinin və dünya/X-in saatlıq payı |
+| `HESAB_GUNDE`, `HESAB_ARA_MIN`, `HESAB_MARAQ_MIN` | 5, 180, 4 | Hesab videosu: gündə ən çox, iki video arasında dəqiqə, oxşar hesabın videosu üçün maraq balının həddi (1–5) |
+| `FB_HESAB_EHTIYAT` | 6 | Hesab videosu Facebook-a yalnız 24 saatda (`FB_GUNDE` − bu qədər) Reels-dən az gedibsə düşür |
+| `TIKTOK_DUSTUR` | (açıq) | TikTok-a yalnız qaynar və Azərbaycan hadisəsi gedir; `0` — dünya, X və hesab videosu da (tiktok.yml) |
+| `IG_KVOTA_PAY` | 10 | Instagram `content_publishing_limit` kvotasının (100) son neçə yeri şəkilli postlara qalır — video 90-da dayanır |
+| `GERI_SAAT` | 24 | sığorta: Instagram/Facebook məhdudiyyət cavabından (2207051, spam, «too many», #4/#32/#368/#613) sonra neçə saat ara 30 dəq, gündə 30 |
 | `VIDEO_MIN_SOURCES` | `SOCIAL_MIN_SOURCES` və ya 4 | neçə mənbə yazanda |
 | `VIDEO_BANK` | (bağlı) | `1` — Pixabay/Pexels bank klipləri yenə axtarılır (2026-11-29-dan söndürülüb: görüntü mənbə videosu, xəbərin şəkilləri, yoxdursa xəbər kartı) |
 | `VIDEO_SEKIL` | (açıq) | `0` — xəbərin şəkilləri videoya düşmür: mənbə videosu yoxdursa xəbər kartı |
+| `VIDEO_MENBE` | (bağlı) | `1` — mənbə/kredit sətri kadrda və paylaşım mətnində qayıdır (sahib, 2026-11-29: «heç harda saxlama»; «Düzüm» bölməsi) |
+| `VIDEO_ZUM` | (açıq) | `0` — yad örtük zolağı həmişə tünd panellə örtülür (böyüdüb kəsmə yox) |
+| `VIDEO_ON_YOXLA` | (açıq) | `0` — montajdan əvvəlki yad örtük yoxlaması söndürülür (yalnız son qapı) |
 | `MENBE_VIDEO` | (açıq) | `0` — xəbərin mənbə saytındakı video götürülmür (xəbərin şəkilləri və ya xəbər kartı); öz görüntülü xəbərin növbəsi (2 mənbə, X/dünyadan əvvəl) də bağlanır |
 | `MENBE_YAYIM` | (bağlı) | `1` — oyun, film, klip kadrı da götürülür (platformaların avtomatik hüquq yoxlaması riski) |
 | `DUNYA_VIDEO` | (açıq) | `0` — dünya videoları hazırlanmır |
-| `DUNYA_GUNDE`, `DUNYA_ARA_MIN` | 8, 90 | dünya videosu: 24 saatda ən çox və iki video arası dəqiqə |
-| `X_VIDEO`, `X_GUNDE`, `X_ARA_MIN`, `X_MIN_BAXIS` | (açıq), 6, 120, 100000 | X-in ən çox baxılan videoları: söndürmə, 24 saatda ən çox, arası (dəq), ən az baxış |
-| `TELEGRAM_VIDEO`, `TELEGRAM_GUNDE`, `TELEGRAM_ARA_MIN` | (açıq), 6, 90 | kanal videoları — saytların Telegram kanalı: söndürmə (`0`), 24 saatda ən çox, arası (dəq) |
-| `INSTAGRAM_VIDEO`, `INSTAGRAM_GUNDE`, `INSTAGRAM_ARA_MIN` | (açıq), 6, 120 | kanal videoları — saytların Instagram hesabı (Business Discovery): söndürmə (`0`), 24 saatda ən çox, arası (dəq). `VIDEO_INSTAGRAM` başqadır: bizim videonun Instagram-a getməsi |
+| `DUNYA_GUNDE`, `DUNYA_ARA_MIN` | 16, 45 | dünya videosu: 24 saatda ən çox və iki video arası dəqiqə (2026-11-29-dək 8, 90) |
+| `X_VIDEO`, `X_GUNDE`, `X_ARA_MIN`, `X_MIN_BAXIS` | (açıq), 12, 60, 100000 | X-in ən çox baxılan videoları: söndürmə, 24 saatda ən çox, arası (dəq; 2026-11-29-dək 6, 120), ən az baxış. Bir dövrədə 8 namizəd (X_CEHD; əvvəl 5) |
+| `TELEGRAM_VIDEO`, `TELEGRAM_GUNDE`, `TELEGRAM_ARA_MIN` | (açıq), 16, 30 | kanal videoları — saytların Telegram kanalı: söndürmə (`0`), 24 saatda ən çox, arası (dəq; 2026-11-29-dək 6, 90) |
+| `INSTAGRAM_VIDEO`, `INSTAGRAM_GUNDE`, `INSTAGRAM_ARA_MIN` | (açıq), 16, 45 | kanal videoları — saytların Instagram hesabı (Business Discovery): söndürmə (`0`), 24 saatda ən çox, arası (dəq). `VIDEO_INSTAGRAM` başqadır: bizim videonun Instagram-a getməsi  (2026-11-29-dək 6, 120) |
 | `MARAQLI_VIDEO`, `MARAQLI_GUNDE`, `MARAQLI_ARA_MIN` | (bağlı), 10, 60 | «Maraqlı» rubrikası 2026-11-26-dan söndürülüb (sahibin qərarı): yalnız `1` açır. İstiqamətlərin söz və əmsalları Variables-da yox, profildədir (`lent.ceki.guclu`) |
 | `IG_MIN_GAP_MIN` | 120 | Instagram şəkilli postları arası, dəqiqə (social.yml; 2026-11-26-dək 18). Bölmə əmsalları və zəif mövzu sözləri Variables-da yox, profildədir: `.github/video-dil/az.json` `lent.ceki` |
 | `VIDEO_SES` | (açıq) | `0` — səssiz video (model quraşdırılmır) |
@@ -933,6 +1921,19 @@ Açar `FB_PAGE_TOKEN` artıq var (social.yml ilə eyni sirr). Açar yoxdursa iş
 | `OPEN_METEO_API_KEY` (sirr) | (yoxdur) | Open-Meteo-nun ödənişli planı (kommersiya istifadəsi); yoxdursa pulsuz API |
 
 Əl ilə: Run workflow → «Xəbər nömrəsi» (16 simvol) — həmin xəbərin videosu fasiləni gözləmədən hazırlanır.
+
+**Əl ilə kanal paylaşımı** (koordinator, 2026-11-30; silinmiş Qaraheybət videosunun yenidən hazırlanması, iş 46401015253): «tur: kanal» +
+«Xəbər nömrəsi» sahəsinə paylaşımın ünvanı (`https://t.me/<kanal>/<nömrə>`, `https://www.instagram.com/reel/<kod>/`) və ya 16 simvollu
+nömrəsi. Yalnız həmin paylaşım hazırlanır; alınmasa yerinə başqa video getmir. Bu yol lent yolu («qrupsuz və yoxlamasız») deyil — əl ilə
+seçim qapını keçmək deyil:
+
+- **Keçilən (yalnız cədvəl blokları):** ümumi fasilə və kanalın arası, «işlənib» (`state.v`, `tv`/`iv`, `skip`), paylaşımın yaşı,
+  «eyni mövzuda video var» (3 gün), Facebook-un 25 dəqiqəlik arası (ötürülsə video yalnız Instagram-a gedərdi; 24 saatda 30 həddi qalır).
+- **Qüvvədə qalan:** paylaşım siyahıdakı mənbənin öz kanalından olmalıdır (`video-kanal.json`; başlıq saytı yazmalıdır); süzgəc (videonun
+  dili, protokol, qan/meyit sözü, film/klip, heyvan/təbiət/kosmos, yönləndirmə, müxalifət, `content_policy`); mətn və dil qapısı; kadr
+  yoxlaması (qan, çılpaqlıq, azyaşlı); yad örtük (tapma, montajdan əvvəl, son qapı); real kadr; oxunuş qapısı; səs qrupu.
+- Klipi yad örtükdən təmizlənməyən paylaşım yenidən sınanmır. Əvvəl önizləmə («Paylaş» söndürülmüş), sonra eyni girişlə paylaşım.
+- Kod: `video-kanal.cjs` `elIle`, `elNamized`, `suz(…, { el })`; `sosial-video.cjs` `elKanal`, `kanalSec({ yalniz })`, `fbNovbe` (`x.elIle`).
 
 ## Yoxlama
 

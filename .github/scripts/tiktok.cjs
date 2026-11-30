@@ -218,7 +218,8 @@ function foreignReason(meta, buf, reels = new Set()) {
   // X videosu — «Çox baxılan» (kind: "x"; sahib, 2026-11-26: «X qoş… həm sayt həm də sos şəbəkələrdə "çox baxılan" videolar», YouTube və
   // TikTok üçün: «Bəli, hamısına»): montaj, səs və mətn bizimdir (own və fayldakı «8ulduz.az» nişanı aşağıda yoxlanır), görüntünün
   // mənbəyi X-dir. X-in xam videosu (data/reels.json-dakı nömrə və ya ünvan) əvvəlki kimi qəbul edilmir.
-  if (meta.kind !== "x" && [meta.sourceUrl, ...(meta.items || []).map(x => x?.sourceUrl)].some(u => FOREIGN_VIDEO.test(hostOf(u)))) return "xəbər video/sosial şəbəkədəndir";
+  // Kanal videosu (2026-11-30, youtube.cjs ilə eyni): siyahıdakı saytın öz Telegram/Instagram paylaşımı, montaj bizimdir.
+  if (!["x", "hesab", "kanal"].includes(meta.kind) && [meta.sourceUrl, ...(meta.items || []).map(x => x?.sourceUrl)].some(u => FOREIGN_VIDEO.test(hostOf(u)))) return "xəbər video/sosial şəbəkədəndir";
   if (reels.has(String(meta.id)) || urls.some(u => reels.has(u))) return "X videosudur (data/reels.json)";
   if (buf.length < 12 || buf.subarray(4, 8).toString("latin1") !== "ftyp") return "mp4 deyil";
   const head = buf.subarray(0, 2 * MB), tail = buf.subarray(Math.max(0, buf.length - 2 * MB));
@@ -228,12 +229,14 @@ function foreignReason(meta, buf, reels = new Set()) {
 // Qırmızı xətt 2: videonun aid olduğu hər xəbər saytın qaydasından keçir. Xəbəri olmayan (öz) video, məs. sınaq, qaydaya düşmür.
 // Saytın qaydası: dünya və X videosu (kind) xarici mənbə qaydası ilə (topics.cjs xariciPozur), qalanı lentin qaydası ilə. Kanal videosu
 // (sourceUrl Telegram/Instagram postudur) lentin qaydası ilə ötürülür (video-xeber.cjs storyFields).
-const policyOf = app => a => (a?.kind === "dunya" || a?.kind === "x" ? app.xariciPozur(a) : app.policyViolation(a));
+const policyOf = app => a => (a?.kind === "dunya" || a?.kind === "x" || a?.kind === "hesab" ? app.xariciPozur(a) : app.policyViolation(a));
 function policyReason(meta, policy) {
   const stories = [...(meta.source || meta.sourceUrl ? [meta] : []), ...(Array.isArray(meta.items) ? meta.items : [])];
   for (const s of stories) {
     // kind: dünya və X videosu xarici mənbə qaydası ilə (policyOf). Əvvəl ötürülmürdü: hamısı «mənbə qaydası» ilə rədd olunurdu (2026-11-29).
-    const a = { title: s.title ?? meta.title, summary: s.summary ?? (s === meta ? [meta.summary, meta.text].filter(Boolean).join(" ") : ""), source: s.source, sourceUrl: s.sourceUrl, category: s.category ?? meta.category, lang: s.lang ?? meta.lang, kind: meta.kind };
+    // Kanal videosu saytın öz ünvanı ilə (sayt; seçimdə video-kanal.cjs eyni sətri yoxlayır) — youtube.cjs policyReason ilə eyni.
+    const kanalSayt = s === meta && meta.kind === "kanal" && /^https:\/\/[^/\s]+\/?$/.test(String(meta.sayt || "")) ? meta.sayt : "";
+    const a = { title: s.title ?? meta.title, summary: s.summary ?? (s === meta ? [meta.summary, meta.text].filter(Boolean).join(" ") : ""), source: s.source, sourceUrl: kanalSayt || s.sourceUrl, category: s.category ?? meta.category, lang: s.lang ?? meta.lang, kind: meta.kind };
     if (policy(a)) return `mənbə qaydası (${clean(a.source) || hostOf(a.sourceUrl) || "?"})`;
   }
   return "";
@@ -320,16 +323,21 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     if (!m.sinaq && (now - at > opt.maxAgeH * 3600e3)) { res.skipped.push([id, "köhnədir"]); ctx.log(`tiktok: ötürülür (${opt.maxAgeH} saatdan köhnədir) — ${name}`); continue; }
     let buf;
     try { buf = fs.readFileSync(v.file); } catch { res.skipped.push([id, "fayl oxunmadı"]); continue; }
-    const why = foreignReason(m, buf, reels) || policyReason(m, policy) || (buf.length > MAX_SIZE ? "4 GB-dan böyükdür" : "");
+    const why = foreignReason(m, buf, reels) || policyReason(m, policy) || (buf.length > MAX_SIZE ? "4 GB-dan böyükdür" : "")
+      || (m.kind === "hesab" && process.env.HESAB_TIKTOK === "0" ? "hesab videosu TikTok-da söndürülüb (HESAB_TIKTOK=0)" : "")
+      // Düstur (sahib, 2026-11-30): gündə 5 qaralamanın yerini günün ən güclüləri tutur — qaynar hadisə və Azərbaycan hadisəsi; dünya, X və
+      // hesab videosu TikTok-a getmir (qaynar hadisə istisnadır). Söndürmək: TIKTOK_DUSTUR=0.
+      || (["dunya", "x", "hesab"].includes(m.kind) && !m.qaynar && !m.sinaq && env.TIKTOK_DUSTUR !== "0" ? "düstur: TikTok-a yalnız qaynar və Azərbaycan hadisəsi gedir (TIKTOK_DUSTUR=0 söndürür)" : "");
     if (why) { res.skipped.push([id, why]); ctx.log(`tiktok: ötürülür (${why}) — ${name}`); continue; }
     const h = "h:" + sha(buf), t = titleKey(m.title);
     if (!prev && (posted[h] || (!m.sinaq && posted[t]))) { ctx.log(`tiktok: bu video (və ya bu başlıq) artıq paylaşılıb — ${name}`); continue; }
     list.push({ id, m, buf, at, h, t, name });
   }
   list.sort((x, y) => (y.m.sinaq ? 1 : 0) - (x.m.sinaq ? 1 : 0) || y.at - x.at);
-  // Emalda olanlar əvvəl, sonra dərc gözləyən ən təzə qaralamalar; dövrədə ən çox 3 status sorğusu.
+  // Emalda olanlar əvvəl, sonra dərc gözləyən ən təzə qaralamalar; dövrədə ən çox 5 status sorğusu (24 saatın bütün qaralamaları —
+  // dərc olunan qaralama sayğacdan çıxsın; əvvəl 3 idi).
   const waiting = Object.entries(posted).filter(([k, v]) => !/^[th]:/.test(k) && (PENDING.has(v.s) || v.s === INBOX_WAIT) && v.p && sec - v.t < 86400)
-    .sort(([, x], [, y]) => (PENDING.has(y.s) - PENDING.has(x.s)) || y.t - x.t).slice(0, 3);
+    .sort(([, x], [, y]) => (PENDING.has(y.s) - PENDING.has(x.s)) || y.t - x.t).slice(0, 5);
   if (!list.length && !waiting.length) { ctx.log(`tiktok: paylaşılacaq yeni video yoxdur${videos.length ? ` (${videos.length} fayl baxıldı)` : ""}`); return res; }
 
   let auth;
@@ -355,10 +363,18 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   const fallback = opt.mode === "auto" && canUpload;
   let mode = opt.mode === "auto" ? (canPublish ? "direct" : "inbox") : opt.mode;
   const toInbox = why => { mode = "inbox"; ctx.log(`tiktok: ${why} — video qaralama kimi gedir, TikTok tətbiqində görünməni özünüz seçib dərc edirsiniz`); };
+  // Həddə yalnız dərc GÖZLƏYƏN qaralamalar sayılır (TikTok: «at most 5 pending shares within any 24-hour period»). Sahibin tətbiqdə dərc
+  // etdiyi qaralama (status PUBLISH_COMPLETE) yer tutmur (koordinator, 2026-11-29: 26–27 noyabrda sahib 7 qaralama dərc etdi, sayğac
+  // onları da saydığı üçün 20 dövrə həddə dayandı). TikTok-un öz həddi dərcdən sonra boşalırmı — sınaqdır: belə göndərişdə jurnala
+  // «sınaq» sətri yazılır, TikTok rədd etsə (spam_risk_too_many_pending_share) stop() bunu sayları ilə yazır.
+  const inboxSay = () => { const q = live(state, sec).filter(([, e]) => e.v === "inbox"); return { cemi: q.length, gozleyen: q.filter(([, e]) => e.s !== "PUBLISH_COMPLETE").length }; };
   const inboxFull = () => {
-    const n = live(state, sec).filter(([, e]) => e.v === "inbox").length;
-    if (n < opt.maxInbox) return false;
-    ctx.log(`tiktok: 24 saatda ${n} qaralama göndərilib (TikTok-un həddi ${opt.maxInbox}) — tətbiqdə dərc edin, növbəti sonra`);
+    const { cemi, gozleyen } = inboxSay();
+    if (gozleyen < opt.maxInbox) {
+      if (cemi >= opt.maxInbox) ctx.log(`tiktok: sınaq — 24 saatda ${cemi} qaralama göndərilib, ${cemi - gozleyen} dərc olunub, ${gozleyen} gözləyir: TikTok-un həddinin dərcdən sonra boşaldığı bu göndərişlə ölçülür`);
+      return false;
+    }
+    ctx.log(`tiktok: 24 saatda ${gozleyen} qaralama dərc gözləyir (TikTok-un həddi ${opt.maxInbox}; cəmi göndərilən ${cemi}) — tətbiqdə dərc edin, növbəti sonra`);
     return true;
   };
 
@@ -366,7 +382,11 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   const stop = r => {
     const why = `${r.code}${r.message ? `: ${r.message}` : ""}`;
     if (r.code === "spam_risk_too_many_posts") { state.pause = sec + PAUSE_H * 3600; ctx.log(`tiktok: hesabın gündəlik API həddi dolub — ${PAUSE_H} saat fasilə`); }
-    else if (r.code === "spam_risk_too_many_pending_share") { state.pause = sec + PAUSE_H * 3600; ctx.log(`tiktok: TikTok-da dərc gözləyən qaralama həddi (24 saatda 5) dolub — tətbiqdə dərc edin, ${PAUSE_H} saat fasilə`); }
+    else if (r.code === "spam_risk_too_many_pending_share") {
+      state.pause = sec + PAUSE_H * 3600;
+      const { cemi, gozleyen } = inboxSay();
+      ctx.log(`tiktok: TikTok-da dərc gözləyən qaralama həddi (24 saatda 5) dolub — tətbiqdə dərc edin, ${PAUSE_H} saat fasilə${cemi > gozleyen ? ` (sınaq nəticəsi: 24 saatda ${cemi} göndərilib, ${cemi - gozleyen} dərc olunub, bizdə ${gozleyen} gözləyir — TikTok dərc olunanları da sayır)` : ""}`);
+    }
     else if (r.code === "reached_active_user_cap") { state.pause = sec + 24 * 3600; ctx.log("tiktok: tətbiqin gündəlik istifadəçi həddi dolub — 24 saat fasilə"); }
     else if (r.code === "unaudited_client_can_only_post_to_private_accounts") { state.pause = sec + 12 * 3600; ctx.log("tiktok: tətbiq hələ auditdən keçməyib — birbaşa paylaşımı TikTok yalnız GİZLİ hesaba və yalnız SELF_ONLY qəbul edir. B yolu: video.upload icazəsi ilə qoşulun (docs/tiktok.md). 12 saat fasilə"); }
     else if (r.code === "spam_risk_user_banned_from_posting") { state.pause = sec + 24 * 3600; ctx.log("tiktok: TikTok bu hesaba API ilə paylaşmağı bağlayıb — 24 saat fasilə, hesabı tətbiqdə yoxlayın"); }

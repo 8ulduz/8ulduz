@@ -18,8 +18,11 @@ const fs = require("fs"), path = require("path");
 const S = require("./social.cjs");
 const { dil, fmt } = require("./video-dil.cjs");
 const VQ = require("./video-qayda.cjs");
+const DY = require("./dil-yoxla.cjs");
 
 const GEMINI = "https://generativelanguage.googleapis.com/v1beta/models";
+let GS = null;
+try { GS = require("./gemini-say.cjs"); } catch { /* seyrək checkout-da fayl yoxdur: sayğacsız işləyir */ }
 const FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-flash-lite-latest"];   // siyahı alınmasa
 const TEXT_MIN = 350, TEXT_MAX = 750, SOURCE_MAX = 5000, SENT_MIN = 4, SENT_MAX = 8;
 const KLIP_SAY = 8, SPARE_MIN = 3, KLIP_MAX_BYTES = 60e6;   // 8 klip: ~45 s-lik videoda kadr 3–6 s-dən bir dəyişir (video-xeber.cjs shotPlan)
@@ -52,13 +55,21 @@ async function quota(r) {
 // Mətn və ya null (heç bir model cavab vermədi: açar, limit, şəbəkə). Boş sətir — model cavab verdi, amma mətn yoxdur.
 // prompt: mətn və ya hazır hissələr ([{ text }, { inline_data }] — redaktorun şəkilləri).
 // info: cavab verən modelin adı (info.model) — video arxivinin yoxlama sübutu üçün (video-arxiv.cjs).
+// Kvota dəftəri (gemini-say.cjs; koordinator, 2026-11-29): GEMINI_SAY_FAYL verilibsə hər uğurlu sorğu məqsədi (çağıranın faylı və funksiyası)
+// və modeli ilə sayılır, günlük limiti bitən model bir saat soruşulmur, qeyri-vacib iş (GEMINI_QEYRI_VACIB=1) pay dolanda çağırmır.
 async function gemini(prompt, key, f, log, env = process.env, info = {}) {
+  const say = Boolean(GS && env.GEMINI_SAY_FAYL), kim = say ? GS.cagiran() : "";   // çağıran: ilk gözləmədən əvvəl (yığın sonra itir)
   const listed = await models(key, f);
   const order = [...new Set([env.GEMINI_MODEL, ...(listed.length ? listed : FALLBACK_MODELS)].filter(Boolean))].slice(0, 6);
+  if (say && env.GEMINI_QEYRI_VACIB === "1") {
+    const dolu = GS.doludur(order, { env });
+    if (dolu) { log(`video: Gemini çağırılmır (qeyri-vacib iş) — ${dolu}`); return null; }
+  }
   const body = JSON.stringify({ contents: [{ role: "user", parts: Array.isArray(prompt) ? prompt : [{ text: prompt }] }],
     generationConfig: { temperature: 0.3, maxOutputTokens: 8000, responseMimeType: "application/json" } });
   const tried = [];
   for (const model of order) {
+    if (say && GS.bitib(model, { env })) { tried.push(`${model}: günlük limit bitib (dəftər)`); continue; }
     for (let attempt = 0; attempt < 3; attempt++) {
       let r;
       try {
@@ -68,6 +79,7 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
       if (r.status === 429) {
         const q = await quota(r);
         tried.push(`${model}: 429${q.daily ? ` günlük limit${q.limit ? ` ${q.limit}` : ""}` : ""}`);
+        if (q.daily && say) GS.bitdi(model, q.limit, { env });
         if (q.daily) break;
         await wait(Number(env.VIDEO_GEMINI_WAIT_MS ?? 10000) * (attempt + 1)); continue;
       }
@@ -75,11 +87,16 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
       if (!r.ok) { tried.push(`${model}: ${r.status}`); break; }
       const j = await r.json().catch(() => ({}));
       const parts = j?.candidates?.[0]?.content?.parts || [];
-      log(`video: ssenari modeli ${model}`);
+      // Ehtiyat model: əvvəlki «lite» model cavab vermədi (video xətti lite payına söykənir; flash modellərinin 20/günlük payını X yazıçısı
+      // bitirir, onların keçilməsi adi haldır və sayılmır) — jurnalda və addımın xülasəsində görünür.
+      const eh = tried.filter(t => /lite/.test(t)).join(", ");
+      log(`video: ssenari modeli ${model}${eh ? ` (ehtiyat: ${eh})` : ""}`);
       info.model = model;
+      if (say) info.meqsed = GS.qeyd(model, { env, kim, ehtiyat: eh });
       return parts.filter(p => !p.thought).map(p => p.text || "").join("");
     }
   }
+  if (say) GS.alinmadi({ env });
   log(`video: Gemini cavab vermədi (${tried.join(", ") || "model yoxdur"})`);
   return null;
 }
@@ -100,6 +117,7 @@ Qaydalar:
 - Neytral xəbər dili. Ən vacib fakt birinci cümlədə. Şərh və qiymətləndirmə yoxdur.
 - Adları inisialsız yaz: «Cey. Di. Vens» yox, «ABŞ vitse-prezidenti Vens»; «İ. Əliyev» yox, «İlham Əliyev».
 ${VQ.GOSTERIS}
+{dilqayda}
 Videonun görüntüsü üçün 6–8 ingiliscə axtarış ifadəsi də yaz (Pixabay video bankı, 2–4 söz) — montaj planı kimi, SIRA İLƏ: birinci
 ifadə xəbərin əsas səhnəsidir (başlıq ekranda olanda, birinci cümlə ilə görünür), sonra diktor mətninin hər cümləsinə bir səhnə, cümlələrin sırası ilə.
 Video bankında çox olan sadə səhnə yaz: 2–3 söz, adi isimlər ("police car lights", "crime scene tape", "night village road") —
@@ -117,15 +135,50 @@ məsələn ["Ganja City Stadium", "Ganja", "Azerbaijan"], ["Qardabani", "Georgia
 Yer yoxdursa []. Video əvvəlcə bu yerlərin əsl görüntüsü ilə axtarılır, başqa ölkənin və şəhərin tanınan görüntüsü götürülmür.
 "etiket": postun 3 mövzu etiketi (hashtag), {etiket_dili} və ya xəbərdəki xüsusi adla, boşluqsuz, məsələn "futbol", "PremyerLiqa",
 "Qarabağ", "neft", "hava". Partiya, siyasi şüar və təhqir yoxdur.
-Yalnız JSON qaytar, başqa heç nə: {"uygun": true, "text": "<diktor mətni>", "axtar": ["...", "..."], "yer": ["...", "..."], "etiket": ["...", "...", "..."]}
+"qisa": ekranda iri hərflə yazılan qısa başlıq (sahib, 2026-11-29: başlıq 2 dəfə böyük) — {dil}, 20–40 simvol, xəbərin əsası, tam sözlərlə, «…» və sonda nöqtə yoxdur.
+Yalnız JSON qaytar, başqa heç nə: {"uygun": true, "text": "<diktor mətni>", "qisa": "<qısa başlıq>", "axtar": ["...", "..."], "yer": ["...", "..."], "etiket": ["...", "...", "..."]}
 
 Başlıq: {title}
 Bölmə: {bolme}
 Mənbə mətni:
 {source}`;
+// Dil göstərişi (sahib, 2026-11-29): hər mətn göstərişinə düşür ({dilqayda}) — .github/dil/<kod>/gosteris.txt. Yalnız göstərişə güvənilmir:
+// mətn onsuz da dil qapısından keçir (dilQapi). Bu dilin faylı yoxdursa boşdur.
+const dilGosteris = (D = dil()) => { try { return fs.readFileSync(path.join(DY.KOK, D.kod, "gosteris.txt"), "utf8").trim(); } catch { return ""; } };
 // Profilin dili ilə göstəriş ({title}, {bolme}, {source} ssenari()-də doldurulur). PROMPT — az profilininki (testlər oxuyur).
 const yadQeyd = s => (s.yad_herf ? `, ${s.yad_herf_adi}` : "");
-const promptOf = (D = dil()) => fmt(PROMPT_SABLON, { dil: D.ssenari.dil, yad: yadQeyd(D.ssenari), nisbi: D.ssenari.nisbi_gun_misal, etiket_dili: D.ssenari.etiket_dili });
+// Qısa başlıq (montaj iri başlığa sığmayanda işlədir; video-xeber.cjs prepare): 12–44 simvol, «…» yoxdur, sonda nöqtə yoxdur.
+function qisaBasliq(s) {
+  const t = dilLatin(clean(s)).replace(/[.!?;:,–—-]+$/u, "").trim();
+  return t.length >= 12 && t.length <= 44 && !/…|\.\.\./.test(t) ? t : "";
+}
+// Qısa başlıq ekranda iri yazılır — dil qapısından keçməlidir (sahib, 2026-11-29: «Düzgün yazan … həll tap»). Böyük hərflə başlayır;
+// sərt sinifdən söz, yazı səhvinə oxşayan və ya naməlum söz varsa qısa başlıq atılır: montaj tam başlığı (o, qapıdan keçib) yazır.
+// Say qapısı (sahib, 2026-11-30: «"il ötür" yazılır. Neçə il ötür???? Belə səhv olmasın bir daha.»; iş 46401015253 — mənbə «5 il ötür»,
+// Gemini-nin qısa başlığı «Qaraheybət qəzasından il ötür»). Qısa başlıq Gemini cavabının ayrı sahəsidir, başlıqdan ayrı yaranır:
+//   - sayı bilinən saysız ifadə doldurulur («il ötür» → «5 il ötür»: say başlıqda, mətndə və ya mənbədə yazılıb, ya da tarixdən hesablanır);
+//   - sayı bilinməyən saysız ifadə, başlıqda, mətndə və mənbədə olmayan rəqəm və ya ad, bağlayıcı ilə yarımçıq bitən cümlə — qısa başlıq
+//     atılır: montaj tam başlığı yazır (o, qapıdan keçib).
+// ctx: { title, text } — videonun başlığı və mətni (verilməsə yalnız mənbə ilə tutuşdurulur), log, tarix.
+function qisaDilli(s, menbe = "", env = process.env, { title = "", text = "", log = () => {}, tarix } = {}) {
+  const q = qisaBasliq(s), kod = dil().kod;
+  if (!q || env.VIDEO_DIL_QAPI === "0" || !DY.varmi(kod)) return q;
+  let b = q;
+  try {
+    const istinad = [title, text].filter(Boolean);
+    b = DY.boyukBasla(q, { dil: kod });
+    const d = DY.DS.doldur(b, { dil: kod, istinad, menbe, tarix });
+    for (const x of d.duzelis) log(`video: say düzəlişi — qısa başlıq: «${x.evvel}» → «${x.sonra}» (${x.esas})`);
+    b = d.text;
+    const r = DY.yaziYoxla(b, { dil: kod, menbe, oxunus: false, istinad, tarix }), yumsaq = r.subheli.filter(x => DY.YUMSAQ.has(x.nov));
+    const why = !qisaBasliq(b) ? `uzunluq ${b.length}` : !r.kecir ? r.sebeb : yumsaq.length ? DY.izah({ subheli: yumsaq })
+      : istinad.length ? DY.DS.qisaUygun(b, { title, text, menbe, dil: kod }) : "";
+    if (!why) return b;
+    log(`video: qısa başlıq atıldı — «${b}»: ${why}`);
+  } catch (e) { log(`video: qısa başlıq atıldı — «${b}»: yoxlama alınmadı (${String(e?.message || e).slice(0, 100)})`); }
+  return "";
+}
+const promptOf = (D = dil()) => fmt(PROMPT_SABLON, { dilqayda: dilGosteris(D), dil: D.ssenari.dil, yad: yadQeyd(D.ssenari), nisbi: D.ssenari.nisbi_gun_misal, etiket_dili: D.ssenari.etiket_dili });
 const PROMPT = promptOf(dil("az"));
 
 // Kiril hərfinin latın oxşarı (lite modellər «ə» yerinə kiril «ә» yazır, 2026-11-22 beşinci nümunə). Qalan kiril hərfi yoxlamada düşür.
@@ -177,7 +230,127 @@ function checkText(text, source, a, policy = () => false, hed = {}) {
   const mq = VQ.yoxla([clean(a?.title), text].filter(Boolean).join(". "), D);
   if (mq) return `media qaydası: ${mq}`;
   if (policy({ ...a, summary: text })) return "saytın qaydasından keçmir";
+  // Dil qapısı (sahib, 2026-11-29; dil-yoxla.cjs): ən sonda — düzəlişə yalnız qalan hər yoxlamadan keçən mətn qayıdır (dilDovresi).
+  // hed.dilMenbe: dil qapısının mənbəsi rəqəm yoxlamasının mənbəsindən fərqlidirsə (X videosu: rəqəm öz izahımızda da ola bilər, amma
+  // izah yoxlanan mətnin özüdür — onun sözü «mənbədə var» sayılmamalıdır).
+  const dq = dilQapi(clean(a?.title), text, hed.dilMenbe ?? source, undefined, clean(a?.source));
+  if (dq && !dq.kecir) return `dil: ${dq.sebeb}`;
   return "";
+}
+
+// --- Dil qapısı ----------------------------------------------------------------------------------------------------------------
+// Sahib, 2026-11-29: «Türk videoda daşqın yerinə taşkın yazır və oxuyur. Başqa videoda COP 31 cop oxuyur və digər çoxlu səhvlər var.
+// … Düzgün yazan və oxuyan birdəfəlik həll tap.» Ölçü (22–29.11, 179 video): 18-də türkcə söz, nöqtəsiz yazı və ya hərf səhvi vardı,
+// beşi bütöv türkcə və ya «ə»-siz idi. Göstəriş (prompt) bunu saxlamır — qapı deterministikdir (dil-yoxla.cjs: lüğət, şəkilçi
+// qaydaları, türk söz siyahısı; model və şəbəkə yoxdur). Başlıq və mətn yoxlanır; ad mənbə mətnində varsa şübhəli sayılmır.
+//   dilQapi()     { kecir, sebeb, subheli, duzelt } | null (bu dilin lüğəti yoxdur və ya VIDEO_DIL_QAPI=0). Lüğət oxunmasa keçmir.
+//   dilDovresi()  «dil: …» ilə rədd olunan mətn Gemini-yə şübhəli sözlərlə qayıdır (DIL_CEHD dəfə), sonra çağıranın BÜTÜN
+//                 yoxlamaları yenidən işləyir (rəqəm mənbədə olmalıdır, media qaydası, saytın qaydası). Yenə keçmirsə video yoxdur.
+const DIL_CEHD = 2;
+// baglam: hesabın və ya mənbənin adı («NBA (X)») — idman növünü tanımaq üçün (dil-yoxla.cjs «İdman terminləri»).
+function dilQapi(title, text, source, env = process.env, baglam = "") {
+  if (env.VIDEO_DIL_QAPI === "0") return null;
+  const kod = dil().kod;
+  if (!DY.varmi(kod)) return null;
+  try { return DY.metnYoxla({ basliq: title || "", metn: text || "", menbe: `${source || ""}\n${title || ""}` }, { dil: kod, baglam }); }
+  catch (e) { return { kecir: false, sebeb: `yoxlama alınmadı (${String(e?.message || e).slice(0, 120)})`, subheli: [], xeta: true }; }
+}
+const DIL_PROMPT = `Sən 8ulduz.az saytının Azərbaycan dili redaktorusan. Aşağıda qısa video xəbərin başlığı və diktor mətni var (mətn ekranda yazılır və oxunur).
+Yoxlama bu sözləri tapıb:
+{sozler}
+Yalnız bu sözləri düzəlt:
+- türkcə söz: Azərbaycan ədəbi dilindəki qarşılığı ilə əvəz et («taşkın» → «daşqın», «dere» → «dərə», «ilçe» → «rayon», «için» → «üçün»). Türk yer və şəxs adları Azərbaycan yazılışı ilə: «Gürcistan» → «Gürcüstan», «Filistin» → «Fələstin».
+- hərf səhvi və ya nöqtəsiz yazılış: ə, ı, ö, ü, ş, ç, ğ hərflərini yerinə qoy («muddetde» → «müddətdə», «Istanbulun» → «İstanbulun»).
+- mətn Azərbaycan dilində deyil: bütün mətni Azərbaycan ədəbi dilinə çevir, faktları dəyişmə.
+- oxunuşu bilinməyən qısaltma: qısaltmanın özünü yazma, açılışını Azərbaycan dilində tam yaz («CGT» → «Ümumi Əmək Konfederasiyası»); açılışını bilmirsənsə ümumi adla əvəz et («həmkarlar ittifaqı»). Böyük hərflə yazılmış adi sözü kiçik hərflə yaz.
+- oxunuşu bilinməyən yazılış, xarici yazılışlı ad: Azərbaycan hərfləri ilə, deyildiyi kimi yaz («Beach Boys» → «Biç Boyz», «Juniors» → «Xuniors»).
+- yazı səhvi ola bilər, lüğətdə yoxdur: səhvdirsə düzəlt; düzgün söz və ya düzgün addırsa toxunma.
+Qalan hər şey olduğu kimi qalsın: faktlar, rəqəmlər, adlar, cümlələrin sayı və sırası. Siyahıda olmayan sözə və ada toxunma: şəxs, klub və yer adının hərflərini dəyişmə («Enzo» «Enzo» qalır). Yeni fakt, rəqəm, ad və ya söz əlavə etmə.{yad}
+Yalnız JSON qaytar: {"title": "<başlıq>", "text": "<mətn>"}
+
+Başlıq: {title}
+Mətn: {text}`;
+const dilPromptOf = (title, text, r, D = dil()) => DIL_PROMPT.replace("{sozler}", () => r.subheli.filter(x => !DY.OZU.has(x.nov)).map(x => `- «${x.soz}»: ${DY.NOV_AD[x.nov]}${x.teklif ? ` (ola bilsin: ${x.teklif})` : ""}`).join("\n"))
+  .replace("{yad}", yadQeyd(D.ssenari) ? ` Yad əlifba${yadQeyd(D.ssenari)} yoxdur.` : "").replace("{title}", () => title).replace("{text}", () => text);
+// Gemini-dən düzəliş: { title, text } və ya null (cavab yoxdur, JSON deyil).
+async function dilDuzelt(title, text, r, { env = process.env, fetch: f = globalThis.fetch, log = console.log } = {}) {
+  if (!env.GEMINI_API_KEY) return null;
+  const raw = await gemini(dilPromptOf(title, text, r), env.GEMINI_API_KEY, f, log, env);
+  if (raw == null) return null;
+  let j = null;
+  try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
+  const t = dilLatin(clean(j?.text)), b = dilLatin(clean(j?.title)).replace(/[.!?…]+$/, "");
+  return t ? { title: b || title, text: t } : null;
+}
+// yoxla(title, text) → səbəb və ya "" (çağıranın bütün yoxlamaları, checkText daxil). basliq: false — başlıq mənbənindir, dəyişmir.
+// → { title, text, why, duzeldi }. Jurnal sətirləri həftəlik hesabatın (dil-lugat.cjs hesabat) mənbəyidir: «video: dil qapısı — …».
+// Say qapısının doldurması (dil-yoxla.cjs DS.doldur): sayı bilinən saysız ifadəyə say yazılır — «illər ötür» → «5 il ötür». Say yalnız
+// mənbədə, mətndə və ya başlıqda yazılandan və ya tarixdən hesablanandan gəlir; bilinmirsə mətn dəyişmir və qapıda «say» sinfi ilə
+// saxlanır. Deterministikdir, Gemini-yə getmir. Mətndə hesablanmış (mənbədə yazılmayan) rəqəm checkText-in «mənbədə olmayan rəqəm»
+// qaydasından keçmir — belə mətnlə video olmur; başlıqda hesablanmış say yazılır. basliq: false — başlıq mənbənindir, dəyişmir.
+function sayDoldur(title, text, source, { env = process.env, log = console.log, basliq = true, tarix, baglam = "" } = {}) {
+  if (env.VIDEO_DIL_QAPI === "0" || !DY.varmi(dil().kod)) return { title, text };
+  try {
+    const kod = dil().kod, yaz = (ad, d) => { for (const x of d.duzelis) log(`video: say düzəlişi — ${ad}: «${x.evvel}» → «${x.sonra}» (${x.esas})`); return d.text; };
+    text = yaz("mətn", DY.DS.doldur(text, { dil: kod, istinad: [title], menbe: source, tarix, baglam }));
+    if (basliq) title = yaz("başlıq", DY.DS.doldur(title, { dil: kod, istinad: [text], menbe: source, tarix, baglam }));
+  } catch {}                                                                             // say.txt oxunmasa doldurulmur; qapı (dilQapi) onsuz da bağlıdır
+  return { title, text };
+}
+const sayQalir = r => Boolean(r?.subheli?.some(x => DY.OZU.has(x.nov)));
+async function dilDovresi(title, text, source, yoxla, { env = process.env, fetch: f = globalThis.fetch, log = console.log, basliq = true, tarix, baglam = "" } = {}) {
+  // Başlıq böyük hərflə başlayır (2026-11-29, canlı: «aktyor Şahin Nəsirov küçə həyatı yaşayır» paylaşıldı) — deterministik düzəliş.
+  if (basliq && env.VIDEO_DIL_QAPI !== "0" && DY.varmi(dil().kod)) title = DY.boyukBasla(title, { dil: dil().kod });
+  ({ title, text } = sayDoldur(title, text, source, { env, log, basliq, tarix, baglam }));
+  let why = yoxla(title, text), n = 0, duzeldi = false;
+  if (why && !/^dil: /.test(why)) return { title, text, why, duzeldi };
+  let r = dilQapi(title, text, source, env);
+  if (!r) return { title, text, why, duzeldi };
+  if (r.xeta) { log(`video: dil qapısı — saxlandı: ${r.sebeb}`); return { title, text, why: why || `dil: ${r.sebeb}`, duzeldi }; }
+  if (r.subheli.length) log(`video: dil qapısı — şübhəli: ${DY.izah(r)}`);
+  // Sərt sinif: DIL_CEHD dəfə. Yalnız qeyd (yazı səhvinə oxşayan, naməlum söz, xarici yazılışlı ad): bir dəfə, alınmasa əvvəlki mətn qalır.
+  // Sayı bilinməyən saysız ifadə («il ötür») qalıbsa mətn Gemini-yə getmir: modeldən rəqəm istənilmir, sorğu da xərclənmir.
+  while (r.duzelt && !sayQalir(r) && n < (r.kecir ? 1 : DIL_CEHD)) {
+    n++;
+    const g = await dilDuzelt(title, text, r, { env, fetch: f, log });
+    if (!g) { log("video: dil düzəlişi alınmadı (Gemini cavab vermir və ya JSON deyil)"); break; }
+    let b2 = basliq ? g.title : title, t2 = g.text;
+    // Adların qorunması (dil-yoxla.cjs adQoru; 2026-11-30, iş 46350760548: «Enzo» → «Enso»): düzəliş istənməyən sözün sübutsuz əvəzi
+    // geri qaytarılır; əvvəlki mətndə və mənbədə olmayan yeni ad yaranıbsa düzəliş rədd olunur. Alət işləməsə düzəliş qəbul olunmur.
+    let q;
+    try { q = DY.adQoru({ title, text }, { title: b2, text: t2 }, { subheli: r.subheli, menbe: `${source || ""}\n${title || ""}`, dil: dil().kod }); }
+    catch (e) { log(`video: dil düzəlişi ${n} — rədd edildi: adların yoxlanması alınmadı (${String(e?.message || e).slice(0, 100)})`); break; }
+    if (q.qaytarildi.length) log(`video: dil düzəlişi ${n} — ad qorundu: ${q.qaytarildi.slice(0, 6).map(([y, x]) => `«${y}» → «${x}»`).join("; ")}`);
+    if (q.yeni.length) {
+      log(`video: dil düzəlişi ${n} — rədd edildi: əvvəlki mətndə və mənbədə olmayan yeni ad (${q.yeni.slice(0, 6).map(x => `«${x}»`).join(", ")})`);
+      if (r.kecir) break;
+      continue;
+    }
+    b2 = q.title; t2 = q.text;
+    // Düzəliş başlığa rəqəm əlavə edə bilməz (mətnin rəqəmini checkText mənbə ilə yoxlayır; başlığınkını — bu sətir).
+    if (basliq) {
+      const var_ = DY.DS.reqemler(`${title}\n${text}\n${source || ""}`), yeni = [...DY.DS.reqemler(b2)].filter(x => !var_.has(x));
+      if (yeni.length) {
+        log(`video: dil düzəlişi ${n} — rədd edildi: başlıqda əvvəlki mətndə və mənbədə olmayan rəqəm (${yeni.slice(0, 3).join(", ")})`);
+        if (r.kecir) break;
+        continue;
+      }
+    }
+    ({ title: b2, text: t2 } = sayDoldur(b2, t2, source, { env, log, basliq, tarix, baglam }));
+    if (b2 === title && t2 === text) { log(`video: dil düzəlişi ${n} — mətn dəyişmədi`); break; }
+    const why2 = yoxla(b2, t2), r2 = dilQapi(b2, t2, source, env);
+    if (!why2) {
+      title = b2; text = t2; why = ""; duzeldi = true; r = r2 || r;
+      log(`video: dil düzəlişi ${n} — keçdi`);
+      break;
+    }
+    log(`video: dil düzəlişi ${n} — yenə keçmir (${why2})`);
+    if (r.kecir || !/^dil: /.test(why2) || !r2 || r2.xeta) break;         // əvvəlki mətn keçirdi və ya yeni mətn başqa yoxlamadan düşdü
+    title = b2; text = t2; why = why2; r = r2;
+  }
+  if (why) log(`video: dil qapısı — saxlandı: ${why.replace(/^dil: /, "")}`);
+  else log(`video: dil qapısı — keçdi${duzeldi ? " (düzəlişlə)" : ""}, ${r.soz} söz${r.subheli.length ? `; qeyd: ${DY.izah(r)}` : ""}`);
+  return { title, text, why, duzeldi };
 }
 
 // Mövzu etiketləri (sahib 2026-11-23: «tam professional»; kəşf üçün): «#» atılır, yalnız hərf, rəqəm, «_», 2–30 simvol, ən çox 3,
@@ -240,11 +413,16 @@ async function ssenari(a, page, { env = process.env, fetch: f = globalThis.fetch
   let j = null;
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
   if (j?.uygun === false) { log("video: Gemini — xəbəri ümumi kadrla yanıltmadan göstərmək olmur (görüş, qəbul), başqa xəbər"); return { uygun: false, sebeb: "kadrla göstərilmir" }; }
-  const text = dilLatin(clean(j?.text));
-  const why = text ? checkText(text, `${source}\n${clean(a.title)}`, a, policy) : "cavab boşdur və ya JSON deyil";
+  let text = dilLatin(clean(j?.text));
+  // Dil qapısı: başlıq mənbənindir (dəyişmir), mətn şübhəli sözlərlə Gemini-yə qayıda bilər (dilDovresi).
+  const src = `${source}\n${clean(a.title)}`;
+  const d = text ? await dilDovresi(clean(a.title), text, src, (b, t) => checkText(t, src, a, policy), { env, fetch: f, log, basliq: false }) : { why: "cavab boşdur və ya JSON deyil" };
+  const why = d.why;
   if (why) { log(`video: Gemini mətni qəbul olunmadı (${why}) — başqa xəbər`); return { uygun: false, sebeb: why }; }
-  const etiket = hashtags(j?.etiket);
-  return { text, axtar: queries(j?.axtar), yer: places(j?.yer), uygun: true, ...(etiket.length && !policy({ ...a, summary: etiket.join(" ") }) ? { etiket } : {}) };
+  text = d.text;
+  const etiket = hashtags(j?.etiket), qisa = qisaDilli(j?.qisa, src, env, { title: clean(a.title), text, log });
+  return { text, axtar: queries(j?.axtar), yer: places(j?.yer), uygun: true, ...(etiket.length && !policy({ ...a, summary: etiket.join(" ") }) ? { etiket } : {}),
+    ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}) };
 }
 
 // --- Görüntü: Pexels və Pixabay ------------------------------------------------------------------------------------------------------------------
@@ -580,4 +758,4 @@ const BANK = ["Pixabay", "Pexels"];
 const kredit = klip => [...new Set((klip || []).map(k => clean(k.kredit || k.p)).filter(Boolean))]
   .sort((a, b) => BANK.includes(a) - BANK.includes(b)).join(", ");
 
-module.exports = { bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };
+module.exports = { qisaDilli, dilGosteris, dilQapi, dilDovresi, dilDuzelt, dilPromptOf, DIL_PROMPT, DIL_CEHD, qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };

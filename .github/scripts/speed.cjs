@@ -30,6 +30,7 @@
 //   node .github/scripts/speed.cjs https://8ulduz.az/ --budget --third-party --pages --data  # gecə dövrəsi
 //   CHROME=/path/to/chrome  SPEED_CPU=4  SPEED_REPS=3  SPEED_QUICK=1  SPEED_JSON=speed.json  SPEED_NO_BROWSER=1 (yalnız gecə yoxlamaları)
 //   SPEED_COLD_ONLY=1 (yalnız soyuq açılışlar, bfcache, A/B — A/A sınağı üçün)
+//   SPEED_IMG_LIVE=1 (şəkil keşinin hər sorğusu canlı Worker-ə — IMG_FETCH-ə bax)  SPEED_IMG_DIR=/qovluq (şəkillər ölçülər arasında)
 //   GH_TOKEN=… (--pages: STORY_VER artımının vaxtı GitHub API-dən)
 "use strict";
 const { spawn } = require("child_process");
@@ -203,6 +204,19 @@ function zolaqNews(text) {
   return JSON.stringify(d);
 }
 const zolaqTix = () => JSON.stringify({ updatedAt: new Date().toISOString(), events: [], streets: [{ name: ZOLAQ_KUCE, level: "tixac" }] });
+// Şəkil keşi (img.8ulduz.az) ölçüdə (2026-11-29): Cloudflare Workers pulsuz həddi gündə 100 000 sorğudur (img və x Worker-ləri ortaq).
+// Hər soyuq açılış brauzer keşini silir və ilk ekranın ~15 şəklini yenidən Worker-dən istəyirdi: PR ölçüsü ~35 soyuq açılışdır (≈ 500
+// Worker sorğusu), gündə ~40 ölçü — həddin ~20%-i oxucu yox, CI idi. İndi hər şəkil ünvanı bir ölçüdə Worker-dən bir dəfə alınır
+// (Node fetch), sonrakı açılışlarda brauzerə yaddaşdan verilir (Fetch.fulfillRequest; status, Content-Type, Cache-Control eynidir).
+// A və B eyni yaddaşdan alır: müqayisə ədalətlidir. Sayğaclar (sorğu, bayt, slayd şəklinin təkrar yüklənməsi) əvvəlki kimidir — yaddaşdan
+// verilən şəkil «keşdən» sayılmır. Alınmasa (vaxt həddi, şəbəkə) sorğu canlı Worker-ə gedir. SPEED_IMG_LIVE=1: əvvəlki kimi.
+const IMG_LIVE = !!process.env.SPEED_IMG_LIVE;
+const IMG_FETCH = IMG_LIVE ? [] : [{ urlPattern: "https://img.8ulduz.az/*", requestStage: "Request" }];
+const IMG_MS = 15000;
+// SPEED_IMG_DIR: şəkillər ölçülər arasında da saxlanır (speed.yml actions/cache): Worker-ə yalnız əvvəlki ölçülərdə olmayan şəkil gedir.
+// Ünvanın məzmunu dəyişmir (Worker: Cache-Control immutable), ona görə saxlanmış 200 cavab eynisidir. Yalnız 200 yazılır.
+const IMG_DIR = process.env.SPEED_IMG_DIR || "";
+const imgStat = { asked: 0, live: 0, failed: 0, net: 0, disk: 0 };   // net: brauzerin özü şəbəkədən aldığı şəkil keşi cavabı (SPEED_IMG_LIVE və ya alınmayan)
 // Köhnə görünmə yoxlaması (ehtiyat: IntersectionObserver 3 s görmədisə, saniyədə bir): ekranda görünən ilk məzmun — xəbər kartı, slayd
 // və ya cədvəl (gizli hazır HTML və skelet sayılmır), yalnız app.css yüklənəndən sonra.
 const OLD_VISIBLE = `(() => { const v = document.querySelector("#view"), css = (document.querySelector('link[href*="app.css"]') || {}).sheet; return !!v && !!css && [...v.querySelectorAll("article,.card,.hero-main,.tm-sec,.tm-table,table")].some(e => e.checkVisibility() && !e.closest(".skel,.skeleton")) && Math.round(performance.now()); })()`;
@@ -354,10 +368,10 @@ async function browser() {
       if (m.method === "Network.requestWillBeSent") { if (!net.reqs.has(m.params.requestId)) net.reqs.set(m.params.requestId, { url: m.params.request.url, bytes: 0 }); }
       else if (m.method === "Network.requestServedFromCache") { const r = net.reqs.get(m.params.requestId); if (r) r.cached = true; }
       else if (m.method === "Network.responseReceived") { const r = net.reqs.get(m.params.requestId); if (r && (m.params.response.fromDiskCache || m.params.response.fromPrefetchCache || m.params.response.fromServiceWorker)) r.cached = true; }
-      else if (m.method === "Network.loadingFinished") { const r = net.reqs.get(m.params.requestId); if (r) { r.bytes = m.params.encodedDataLength || 0; if (!r.bytes) r.cached = true; } }
+      else if (m.method === "Network.loadingFinished") { const r = net.reqs.get(m.params.requestId); if (r) { r.bytes = m.params.encodedDataLength || imgLocal.get(m.params.requestId) || 0; if (!r.bytes) r.cached = true; if (!r.cached && !imgLocal.has(m.params.requestId) && r.url.startsWith("https://img.8ulduz.az/")) imgStat.net++; } }
       else if (m.method === "Page.backForwardCacheNotUsed") bf.push(m.params);
       else if (m.method === "Page.frameNavigated" && !m.params.frame.parentId) navs.push({ url: m.params.frame.url, type: m.params.type, at: Date.now() });
-      else if (m.method === "Fetch.requestPaused") zolaqPaused(m.params);
+      else if (m.method === "Fetch.requestPaused") (/^https:\/\/img\.8ulduz\.az\//.test(m.params.request.url) ? imgPaused : zolaqPaused)(m.params);
     });
     // «zolaq» sətirləri: tixac.json sorğuya cavab verilir (şəbəkəyə getmir), data/news*.json serverdən gəlib dəyişdirilir.
     const zolaqPaused = async p => {
@@ -370,7 +384,38 @@ async function browser() {
         await send("Fetch.fulfillRequest", { requestId: p.requestId, responseCode: 200, responseHeaders: (p.responseHeaders || []).filter(h => !/^content-(encoding|length)$/i.test(h.name)), body: body(out) });
       } catch { await send("Fetch.continueRequest", { requestId: p.requestId }).catch(() => {}); }
     };
+    // Şəkil keşi: ünvan → cavab (bir ölçüdə Worker-dən bir dəfə; IMG_FETCH). imgLocal: yaddaşdan verilən sorğunun baytı (sayğac üçün).
+    const imgMem = new Map(), imgLocal = new Map();
+    const imgFile = u => path.join(IMG_DIR, require("crypto").createHash("sha1").update(u).digest("hex"));
+    const imgGet = u => {
+      if (IMG_DIR) {
+        try {
+          const meta = JSON.parse(fs.readFileSync(imgFile(u) + ".json", "utf8"));
+          if (meta.u === u) { imgStat.disk++; return Promise.resolve({ status: 200, headers: meta.headers, body: fs.readFileSync(imgFile(u)) }); }
+        } catch {}
+      }
+      imgStat.live++;
+      return fetch(u, { headers: { "User-Agent": UA_PHONE, "Accept": "image/avif,image/webp,image/*,*/*;q=0.8" }, signal: AbortSignal.timeout(IMG_MS) })
+        .then(async r => ({ status: r.status, headers: ["content-type", "cache-control", "x-sekil"].filter(h => r.headers.get(h)).map(h => ({ name: h, value: r.headers.get(h) })), body: Buffer.from(await r.arrayBuffer()) }))
+        .then(r => {
+          if (IMG_DIR && r.status === 200) { try { fs.mkdirSync(IMG_DIR, { recursive: true }); fs.writeFileSync(imgFile(u), r.body); fs.writeFileSync(imgFile(u) + ".json", JSON.stringify({ u, headers: r.headers })); } catch {} }
+          return r;
+        })
+        .catch(() => null);
+    };
+    const imgPaused = async p => {
+      const u = p.request.url;
+      imgStat.asked++;
+      try {
+        if (!imgMem.has(u)) imgMem.set(u, imgGet(u));
+        const r = await imgMem.get(u);
+        if (!r || r.status >= 500) { imgMem.delete(u); imgStat.failed++; return await send("Fetch.continueRequest", { requestId: p.requestId }); }
+        if (p.networkId) imgLocal.set(p.networkId, r.body.length);
+        await send("Fetch.fulfillRequest", { requestId: p.requestId, responseCode: r.status, responseHeaders: [...r.headers, { name: "access-control-allow-origin", value: "*" }], body: r.body.toString("base64") });
+      } catch { await send("Fetch.continueRequest", { requestId: p.requestId }).catch(() => {}); }
+    };
     await send("Page.enable"); await send("Runtime.enable"); await send("Network.enable");
+    if (IMG_FETCH.length) await send("Fetch.enable", { patterns: IMG_FETCH });
     await send("Page.addScriptToEvaluateOnNewDocument", { source: MON });
     await send("Emulation.setDeviceMetricsOverride", { width: 412, height: 915, deviceScaleFactor: 2.625, mobile: true });
     await send("Emulation.setUserAgentOverride", { userAgent: UA_PHONE });
@@ -393,7 +438,8 @@ async function browser() {
       if (!warm) { await send("Network.clearBrowserCache"); await send("Storage.clearDataForOrigin", { origin: new URL(base).origin, storageTypes: "all" }).catch(() => {}); }
       net.reset(); bf.length = 0;
       if (zolaq) await send("Fetch.enable", { patterns: ZOLAQ_FETCH });
-      try { return await coldLoad(base, hash, key, hero, url); } finally { if (zolaq) await send("Fetch.disable").catch(() => {}); }
+      if (zolaq && IMG_FETCH.length) await send("Fetch.enable", { patterns: [...ZOLAQ_FETCH, ...IMG_FETCH] });   // şəkil keşi zolaq sətrində də yaddaşdan
+      try { return await coldLoad(base, hash, key, hero, url); } finally { if (zolaq) await (IMG_FETCH.length ? send("Fetch.enable", { patterns: IMG_FETCH }) : send("Fetch.disable")).catch(() => {}); }
     };
     // url: ünvan bazadan deyil (paylaşma keçidi www.8ulduz.az → 302 → sayt). key "lcp": tətbiqsiz ayrıca səhifə (#view yoxdur) —
     // görünmə ən böyük məzmunun boyandığı andır (LCP).
@@ -736,6 +782,8 @@ async function main() {
   if (NIGHT.pages) await pagesCheck();
   if (NIGHT.data) await dataCheck();
   if (!process.env.SPEED_NO_BROWSER) await browser();
+  if (imgStat.asked) console.log(`\nŞəkil keşi (img.8ulduz.az): brauzer ${imgStat.asked} dəfə istədi, Worker-dən ${imgStat.live} (yaddaşdan ${imgStat.asked - imgStat.live}${IMG_DIR ? `, o cümlədən əvvəlki ölçülərdən ${imgStat.disk}` : ""}${imgStat.failed ? `, alınmayıb canlıya ${imgStat.failed}` : ""}).`);
+  else if (imgStat.net) console.log(`\nŞəkil keşi (img.8ulduz.az, SPEED_IMG_LIVE): Worker-ə ${imgStat.net} sorğu.`);
   const worst = rows.filter(r => !["cold", "ab", "bfcache", "ucuncu", "sehife", "data"].includes(r.kind) && num(r.first)).sort((a, b) => b.first - a.first).slice(0, 8);
   console.log(`\n${rows.length} ölçü, prosessor ${CPU}× yavaş.${worst.length ? " Ən yavaş keçidlər:" : ""}`);
   worst.forEach(r => console.log(`  ${r.kind} ${r.name}: ${r.first} ms${(r.net || []).length ? " (şəbəkə)" : ""}`));

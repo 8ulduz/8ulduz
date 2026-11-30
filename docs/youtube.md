@@ -38,8 +38,9 @@ Açarı, parolu və kodu heç kimə göndərməyin, söhbətə yapışdırmayın
    - video şaquli və ya kvadratdır və **60 saniyədən uzun deyil**. Bu hədd dəyişəndə də 60-dan yuxarı qalxmır.
 2. **Qırmızı xətt 2.** Videonun aid olduğu hər xəbər saytın öz mənbə qaydasından (`policyViolation`) keçir. Xarici mənbədən Azərbaycan və rəhbərlik mövzusu, müxalifət mənbəyi olan video yüklənmir. Qayda faylı oxunmasa, iş dayanır və heç nə yüklənmir.
 3. **Kvota.** 2026-06-01-dən yükləmənin ayrıca kvotası var: gündə 100 yükləmə, hər biri 1 vahid. Kvota Sakit okean vaxtı ilə gecə yarısı yenilənir: Bakı vaxtı ilə qışda 12:00, yayda 11:00.
-   - Bizim seçim: gündə ən çox 30 video, aralarında ən az 20 dəqiqə (sahib, 2026-11-24: video sayı 10 qat; əvvəl 8 və 30 dəqiqə). «Günün icmalı» aranı gözləmir. Gündəlik hava videosu bu 30-a sayılmır (xəbər videosunun həddinə də sayılmır), yəni gündə 30 xəbər + 1 hava. Kanalın öz yükləmə həddi dolsa, yükləyici 24 saat fasilə verir.
-   - Kvota dolsa, yükləyici yenilənməyə qədər fasilə verir. Kanalın öz həddi dolsa, 24 saat fasilə verir.
+   - Bizim seçim: gündə ən çox 30 video, aralarında ən az 20 dəqiqə (sahib, 2026-11-24: video sayı 10 qat; əvvəl 8 və 30 dəqiqə). «Günün icmalı» aranı gözləmir. Gündəlik hava videosu bu 30-a sayılmır (xəbər videosunun həddinə də sayılmır), yəni gündə 30 xəbər + 1 hava. 
+   - Kvota dolsa, yükləyici yenilənməyə qədər fasilə verir.
+   - **Kanalın öz həddi** layihənin kvotasından ayrıdır və daha kiçikdir: 24 və 26 noyabrda ~10–11 yükləmədən sonra `uploadLimitExceeded`. Ondan necə istifadə olunur — «9b».
 4. **Audit lazım deyil.** 2020-07-28-dən 2026-11-02-dək yoxlanmamış layihənin videoları məcburi gizli (private) olurdu. YouTube 2026-11-02-də bu məhdudiyyəti götürdü. İndi video birbaşa ictimai (public) çıxır. YouTube videonu yenə də gizli qoysa, jurnalda «DİQQƏT» yazılır.
 5. **Token.** Razılıq ekranı «Testing» rejimindədirsə, Google-un refresh tokeni **7 gündə** ölür. Ona görə tətbiqi «In production» edin (3-cü addım).
    - Google tətbiqi yoxlamayıbsa, icazə verəndə «Google hasn't verified this app» xəbərdarlığı çıxır. Öz hesabınız üçün bu normaldır.
@@ -61,7 +62,7 @@ Açarı, parolu və kodu heç kimə göndərməyin, söhbətə yapışdırmayın
 4. Studio → **Ayarlar** → **Kanal** → **Qabaqcıl ayarlar** → Auditoriya: «Xeyr, uşaqlar üçün deyil».
    Eyni yerdə (**Ayarlar** → **Kanal** → **Əsas məlumat**) **Açar sözlər**: `8 ulduz`, `8ulduz`, `8ulduz.az`, `səkkiz ulduz`, `səkkizulduz`, `səkkiz`, `8`, `xəbər`, `xəbərlər`, `son xəbərlər`, `Azərbaycan xəbərləri`. Yükləyici hər videonun teqlərinə və təsvirinə də bu yazılışları qoyur (`youtube.cjs` `BASE_TAGS`, `TAGLINE`).
 5. Studio → **Ayarlar** → **Yükləmə standartları** → Dil: Azərbaycan dili. Bu istəyə bağlıdır, yükləyici dili özü də göndərir.
-6. İstəyə bağlı: youtube.com/verify — telefonla təsdiq. Shorts üçün şərt deyil.
+6. İstəyə bağlı: youtube.com/verify — telefonla təsdiq. Shorts üçün şərt deyil və **gündəlik yükləmə həddini artırmır** (YouTube-un «Feature eligibility» cədvəlində yükləmə sətri: təsdiqsiz — «Limited daily limit», telefonla — dəyişmir, «advanced» — «Higher daily limit»; support.google.com/youtube/answer/9890437). Həddi yalnız «advanced features» artırır — «9b», sahibin addımı.
 
 ## 2. Google Cloud layihəsi
 
@@ -186,8 +187,10 @@ GitHub → Settings → Secrets and variables → Actions → **Variables**:
 | `YOUTUBE_MAX_AGE_H` | `12` | bundan köhnə video yüklənmir |
 | `YOUTUBE_MAX_S` | `60` | ən uzun video, saniyə (60-dan yuxarı qalxmır) |
 | `YOUTUBE_NOTIFY` | — | `0` — abunəçilərə bildiriş göndərilmir |
-| `YOUTUBE_ATLA` | `maraqli,valyuta,bazar,icmal,dunya,x` | YouTube-a getməyən növlər (vergüllə). `-` — hamısı gedir. Yalnız YouTube-a aiddir |
+| `YOUTUBE_ATLA` | `maraqli,valyuta,bazar,icmal` | YouTube-a getməyən növlər (vergüllə). `-` — hamısı gedir. Yalnız YouTube-a aiddir |
 | `YOUTUBE_SERH` | — | `0` — videonun altına keçidli şərh yazılmır |
+| `YOUTUBE_KANAL_HEDD` | `10` (öyrənilir) | kanalın öz 24 saatlıq yükləmə həddi (9b) |
+| `YOUTUBE_ACIQ` | — | dayanmış növü/mənbəni yenidən açır: dayanmanın nömrəsi, vergüllə bir neçəsi (9b); köhnə ad `HESAB_YOUTUBE_ACIQ` da işləyir |
 
 ## 9a. Növ seçimi və şərh (2026-11-29)
 
@@ -213,14 +216,36 @@ Sahibin tövsiyəsi: «YouTube-u əsas video mühərriki et». YouTube-a yerli h
 
 ### YouTube-a getməyənlər
 
-Standart siyahı (`YOUTUBE_ATLA`): `maraqli`, `valyuta`, `bazar`, `icmal`, `dunya`, `x`. Dünya bölməsinin adi xəbəri də `dunya` sayılır.
+Standart siyahı (`YOUTUBE_ATLA`): `maraqli`, `valyuta`, `bazar`, `icmal`. 2026-11-30-dan dünya, X, kanal və hesab videoları gedir — «9b».
 
-- Maraqlı fakt və dünya rəqəmlə zəifdir: median 19 və 5, ümumi median isə 95.
+- Maraqlı fakt rəqəmlə zəifdir: median 19, ümumi median isə 95.
 - Valyuta, bazar və icmal videosu kanala heç getməyib. Bunlar ümumi fakt və icmal növləridir. Bağlı qalırlar.
 - Ötürülən video xəta sayılmır, iş yaşıl qalır.
 - TikTok, Instagram və saytın seçimi dəyişmir.
 - Bir dövrədə bir neçə fayl olsa, öndə bunlar gedir: hava, idman, bölgələr, cəmiyyət, gündəm.
 - İdmanın medianı aşağıdır (4 video), amma bu, sahibin fokus mövzusudur, ona görə qalır.
+
+## 9b. Bütün növlər gedir, kanalın həddi içində sıra ilə (2026-11-30)
+
+Sahib: «YouTube video getmir». Ölçü (30.11, 04:00–14:40 UTC): 5 yükləmə (hamısı öz görüntülü sayt xəbəri), qalanı ötürülüb — «x» növü 8, «xəbər video/sosial şəbəkədəndir» 7, «mənbə qaydası (Qafqazinfo, İki Sahil…)» 7, «dunya» 4, «12 saatdan köhnədir» (hesab) 4. Hesab videoları üçün sahibin qərarı («getsin xəbərdarlıq gəlsə dayandırarıq») bütün növlərə tətbiq olundu:
+
+- **Dünya və X** gedir (`YOUTUBE_ATLA`-dan çıxdı).
+- **Kanal videosu** (siyahıdakı saytın Telegram/Instagram paylaşımı): qırmızı xətt 2 saytın öz ünvanı (`sayt`) ilə yoxlanır — seçimdə `video-kanal.cjs` və montajda `video-xeber.cjs` eyni sətri yoxlayır. Əvvəl Telegram ünvanı ilə yoxlanırdı və hər kanal videosu «mənbə qaydası» ilə, Instagram-dakı isə «sosial şəbəkədəndir» ilə düşürdü. Qayda yumşalmayıb: sayt siyahıda deyilsə, adla ünvan uyğun gəlmirsə, müxalifət saytıdırsa — yenə düşür. TikTok da eyni.
+- **Yaş**: videonun hazırlandığı vaxt (`createdAt`) və ya xəbərin öz vaxtı. Kanal, hesab, X və dünya videosunda `publishedAt` mənbədəki paylaşımın vaxtıdır, video isə bu dövrədə hazırlanıb — yaşa düşmür.
+
+**Kanalın öz həddi.** YouTube kanalın 24 saatda nə qədər yükləyə biləcəyini məhdudlaşdırır — masaüstü, telefon və API birlikdə (support.google.com/youtube/answer/10383400); rəqəm dərc olunmur. Bizdə ~10–11 (24 və 26.11). Əvvəl hədd dolanda yükləyici 24 saat fasilə verirdi və səhərin videoları həddi doldurub axşamı və növbəti səhəri bağlayırdı. İndi:
+
+- hədd öyrənilir (`uploadLimitExceeded` gələndə 24 saatdakı yükləmə sayı), 3 gün dəyməsə bir artırılır; `YOUTUBE_KANAL_HEDD` əl ilə verir; standart 10. Hava videosu da sayılır;
+- hədd dolanda fasilə 24 saat yox — 24 saatlıq pəncərədən ən köhnə yükləmə çıxanadək (+5 dəq);
+- sıra (`novbeReason`): **qaynar hadisə** — ara gözləmir, yalnız hədd; **Azərbaycan** (xəbər, hava, kanal) — 1 yer qaynara saxlanır, ritm: aktiv 16 saat həddə bölünür (10 → 96 dəq); **dünya/X/hesab** — daha 2 yer Azərbaycana saxlanır, ritmin 1,5 qatı (144 dəq). Yəni gündə ~10 video, səhərdən gecəyə paylanır, Azərbaycan videosu gəlməyəndə boş yeri dünya/X/hesab tutur. Ötürülən video xəta deyil, jurnalda səbəbi: «növbə…».
+
+**Siqnal gələndə avtomatik dayanma** (#451 mexanizmi, indi bütün başqasının görüntüsü olan videolara): hər dövrədə son 7 günün videolarının statusu oxunur (`videos.list`, 50 video = 1 vahid). Rədd (`rejected`), silinmə, ölkələrdə blok görünsə həmin **növ** (hesab, x, dunya) və ya **mənbə** (`kanal:Qafqazinfo`, xəbərdə `menbe:APA`) dayanır; öz videolarımız (hava, şəkilli xəbər) dayanmır. Dayanma jurnalda `::error::`, gündəlik hesabatda (`qaynar-hesabat.yml`) qırmızı sətir və sahibə Telegram mesajıdır. Yenidən açmaq sahibin qərarıdır: Variables `YOUTUBE_ACIQ=<dayanmanın nömrəsi>`. Strike və Content ID iddiası Data API-də görünmür — onlar YouTube Studio-da və e-poçtla gəlir; gələrsə sahib `YOUTUBE_ATLA`-ya həmin növü yazır (məs. `maraqli,valyuta,bazar,icmal,x`).
+
+**Həddi artırmaq — sahibin addımı.** Telefonla təsdiq (youtube.com/verify) yükləmə həddini artırmır. «Higher daily limit» yalnız «advanced features» ilədir:
+
+1. YouTube Studio → **Ayarlar** (Settings) → **Kanal** → **Xüsusiyyətlərə uyğunluq** (Feature eligibility).
+2. «Advanced features» bölməsi «Enabled» deyilsə → **Access features** → üç yoldan biri: video ilə təsdiq (üzü kameraya göstərmək), şəxsiyyət vəsiqəsi, ya da kanal tarixçəsi kifayətdirsə özü açılır. Təsdiqdən sonra 24 saat gözləmək lazım ola bilər.
+3. Açılandan sonra heç nə dəyişməyə ehtiyac yoxdur: yükləyici növbəti həddə dəyməyəndə həddi özü 3 gündə bir artırır; tez görmək üçün Variables `YOUTUBE_KANAL_HEDD` (məs. 20) yazın.
 
 Tıxac videosu üçün ayrıca növ yoxdur. `tixac.cjs` saytın Tıxac səhifəsini qurur, videonu qurmur. Tıxac xəbərləri adi xəbər kimi gəlir. Ən çox baxılan video da belə xəbərdir: «Bakıda bu yollarda sıxlıq var». Təklif: pik saatlarda `tixac.json`-dan gündə 1–2 tıxac videosu hazırlamaq (`video-hava.cjs` nümunəsi ilə). Bu, video modulunun işidir, sahibin qərarı lazımdır.
 

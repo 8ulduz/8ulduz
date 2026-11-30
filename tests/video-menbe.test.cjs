@@ -128,12 +128,12 @@ test("mənbə videosu: selection keeps bank clips as a fallback, goes ahead on t
     const mv = { file: "klip-menbe.mp4", url: "https://cdn.apa.az/v/1.mp4", sehife: a.sourceUrl, kredit: "APA", bytes: 1 };
     // Bank açarı yoxdur: video mənbənin öz görüntüsü ilə gedir, xeber.json-da menbeVideo var.
     const st = SV.readState("/yoxdur", NOW);
-    const x = await SV.sec({ articles: [a], env: { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", DUNYA_VIDEO: "0", X_VIDEO: "0", MARAQLI_VIDEO: "0" }, now: NOW, state: st, fetch: f, cats: [{ slug: "gundem", label: "Gündəm" }], dir, log: () => {}, menbe: async () => mv });
+    const x = await SV.sec({ articles: [a], env: { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", DUNYA_VIDEO: "0", X_VIDEO: "0", MARAQLI_VIDEO: "0", VIDEO_REAL: "0" }, now: NOW, state: st, fetch: f, cats: [{ slug: "gundem", label: "Gündəm" }], dir, log: () => {}, menbe: async () => mv });
     assert.equal(x.id, a.id);
     assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8")).menbeVideo, mv);
     // Mənbə videosu tapılmayanda əvvəlki kimi (sahə yoxdur).
     const st2 = SV.readState("/yoxdur", NOW);
-    await SV.sec({ articles: [a], env: { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", DUNYA_VIDEO: "0", X_VIDEO: "0", MARAQLI_VIDEO: "0" }, now: NOW, state: st2, fetch: f, cats: [], dir, log: () => {}, menbe: async () => null });
+    await SV.sec({ articles: [a], env: { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", DUNYA_VIDEO: "0", X_VIDEO: "0", MARAQLI_VIDEO: "0", VIDEO_REAL: "0" }, now: NOW, state: st2, fetch: f, cats: [], dir, log: () => {}, menbe: async () => null });
     assert.equal(JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8")).menbeVideo, undefined);
   } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
 });
@@ -145,9 +145,15 @@ test("mənbə videosu: the post text credits the footage the montage really used
   // Paylaşma: mətnə gedən giriş montajın nəticəsi (video.json menbeVideo, goruntu) ilə birləşdirilir.
   const sv = read(".github/scripts/sosial-video.cjs");
   assert.ok(/const gorunen = meta\.menbeVideo \|\| meta\.sekil \? \{ goruntu: \[\{ p: "Mənbə" \}\], goruntuMenbe: meta\.goruntu \} : \{\};/.test(sv) && /net\.post\(\{ \.\.\.x, \.\.\.gorunen,/.test(sv));
-  assert.match(SV.fbText({ ...x, goruntu: [{ p: "Mənbə" }], goruntuMenbe: "Bizim.Media" }), /Görüntü: Bizim\.Media/);
-  assert.match(SV.igText({ ...x, goruntu: [{ p: "Mənbə" }], goruntuMenbe: "Bizim.Media" }), /Görüntü: Bizim\.Media/);
-  assert.match(SV.igText(x), /Görüntü: Pixabay/, "mənbə videosu montajda işlənməyibsə bank krediti");
+  // Sahib, 2026-11-29 («heç harda saxlama»): standartda mətndə mənbə yoxdur; VIDEO_MENBE=1 olanda montajın krediti qayıdır.
+  const mx = { ...x, goruntu: [{ p: "Mənbə" }], goruntuMenbe: "Bizim.Media" };
+  for (const t of [SV.fbText(mx), SV.igText(mx), SV.igText(x)]) assert.doesNotMatch(t, /Görüntü|Bizim\.Media|Pixabay/);
+  const menbeIle = fn => { const o = process.env.VIDEO_MENBE; process.env.VIDEO_MENBE = "1"; try { return fn(); } finally { if (o === undefined) delete process.env.VIDEO_MENBE; else process.env.VIDEO_MENBE = o; } };
+  menbeIle(() => {
+    assert.match(SV.fbText(mx), /Görüntü: Bizim\.Media/);
+    assert.match(SV.igText(mx), /Görüntü: Bizim\.Media/);
+    assert.match(SV.igText(x), /Görüntü: Pixabay/, "mənbə videosu montajda işlənməyibsə bank krediti");
+  });
   // Montaj: mənbə videosu oxunursa yeganə klipdir və video.json-da nişanlanır (koda baxış — ffmpeg burada işləmir).
   const vx = read(".github/scripts/video-xeber.cjs");
   assert.ok(/if \(mv\) \{ clips = \[mv\];/.test(vx) && /menbeVideo: true/.test(vx) && typeof V.menbeKlip === "function");
@@ -245,10 +251,11 @@ test("dünya videosu: one Gemini call picks by direction and translates; the sit
   assert.ok(st2.skip[x.id]);
 });
 
-test("dünya videosu: its own pace (8 a day, 90 minutes apart), before the news pick, never in the topic list; only in a language that has it", async () => {
-  assert.deepEqual(VD.options({}), { on: true, perDay: 8, gapMin: 90 });
+test("dünya videosu: its own pace (16 a day, 45 minutes apart since 2026-11-29; VIDEO_TEZLIK=kohne — 8 a day, 90 minutes), before the news pick, never in the topic list; only in a language that has it", async () => {
+  assert.deepEqual(VD.options({}), { on: true, perDay: 16, gapMin: 45 });
+  assert.deepEqual(VD.options({ VIDEO_TEZLIK: "kohne" }), { on: true, perDay: 8, gapMin: 90 });
   assert.deepEqual(VD.options({ DUNYA_VIDEO: "0", DUNYA_GUNDE: "3", DUNYA_ARA_MIN: "30" }), { on: false, perDay: 3, gapMin: 30 });
-  const sec = NOW / 1000, o = VD.options({});
+  const sec = NOW / 1000, o = VD.options({ VIDEO_TEZLIK: "kohne" });
   assert.equal(VD.due({ dv: {} }, NOW, o), "");
   assert.match(VD.due({ dv: { a: sec - 60 * 60 } }, NOW, o), /60 dəq əvvəl \(ara 90 dəq\)/);
   assert.equal(VD.due({ dv: { a: sec - 91 * 60 } }, NOW, o), "");
@@ -280,7 +287,7 @@ test("dünya videosu: its own pace (8 a day, 90 minutes apart), before the news 
   const wf = read(".github/workflows/sosial-video.yml");
   for (const f of [".github/scripts/video-menbe.cjs", ".github/scripts/video-dunya.cjs", ".github/video-dunya.json"]) assert.ok(wf.split(f).length >= 3, `${f}: PR yolu və sparse-checkout`);
   for (const v of ["MENBE_VIDEO", "MENBE_YAYIM", "DUNYA_VIDEO", "DUNYA_GUNDE", "DUNYA_ARA_MIN"]) assert.ok(wf.includes(`${v}: \${{ vars.${v} }}`), v);
-  assert.match(wf, /options: \[avtomatik, hava, xeber, maraqli, dunya, x, kanal\]/);   // kanal: 2026-11-27, video-kanal.cjs
+  assert.match(wf, /options: \[avtomatik, hava, xeber, maraqli, dunya, x, kanal, hesab\]/);   // kanal: 2026-11-27, video-kanal.cjs
 });
 
 test("arxiv: the owner's release also takes credited third-party footage («mənbə: Ad») — no watermark or platform refusal for it", () => {
@@ -315,7 +322,9 @@ const xNet = (elave = X_ELAVE, post = X_POST, seen = { asked: [], prompt: "" }) 
   }
   return { ok: false, status: 404 };
 };
-const X_ENV = { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" };
+// VIDEO_YAZI=0: bu testlər paylaşımın mətni ilə işləyən yolu yoxlayır (danışığın yazısı — ayrıca testdə, saxta yazı ilə); testdə Python
+// və Whisper işə düşmür. X_ESLI_GOZLE_MS=0: FxTwitter təkrar cəhdinin fasiləsi.
+const X_ENV = { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0", VIDEO_YAZI: "0", X_ESLI_GOZLE_MS: "0" };
 
 test("X: the most-watched recent videos, weighted by the Instagram directions, league footage included (owner 2026-11-26); big media companies, trailers, blood/death footage and anything the site rule refuses are left out (war itself is not, owner 2026-11-27); no topic twice in a row", () => {
   const items = [xi(100001), xi(100002, { m: "xeber", a: "bpthaber", v: 600000, c: "İstanbulda yanğınsöndürənlər balkonda qalan uşağı xilas ediblər, görüntülər yayılıb." }),
@@ -348,8 +357,16 @@ test("X: the most-watched recent videos, weighted by the Instagram directions, l
   assert.deepEqual(VD.xNamizedler([xi(100003, { m: "idman", a: "trtspor", v: 5000000, c: items[2].c })], { state: { xm: { idman: sec } }, now: NOW, policy }).map(c => c.x.id), ["100003"]);
   // İşlənmiş video bir də getmir.
   assert.deepEqual(VD.xNamizedler(items, { state: { xv: { [VD.xId("100001")]: NOW / 1000 } }, now: NOW, policy }).map(c => c.x.id), ["100003", "100002"]);
-  assert.deepEqual(VD.xOptions({}), { on: true, perDay: 6, gapMin: 120, minV: 100000, maxAgeH: 36 });
-  assert.match(VD.xDue({ xv: { a: NOW / 1000 - 3600 } }, NOW, VD.xOptions({})), /60 dəq əvvəl \(ara 120 dəq\)/);
+  // Təzəlik (koordinator, 2026-11-29): son 12 saat, sıra baxış sürətinə görə (baxış/saat); əvvəlki qayda X_SIRA=baxis, X_MAX_SAAT=36.
+  assert.deepEqual(VD.xOptions({}), { on: true, perDay: 12, gapMin: 60, minV: 100000, maxAgeH: 12, sira: "suret" });
+  assert.deepEqual([VD.xOptions({ VIDEO_TEZLIK: "kohne" }).perDay, VD.xOptions({ VIDEO_TEZLIK: "kohne" }).gapMin], [6, 120]);
+  assert.deepEqual(VD.xOptions({ X_SIRA: "baxis", X_MAX_SAAT: "36" }).sira, "baxis");
+  const teze = xi(100021, { v: 400000, t: new Date(NOW - 2 * 3600e3).toISOString() }), kohne = xi(100022, { v: 1500000, t: new Date(NOW - 11 * 3600e3).toISOString() });
+  assert.deepEqual(VD.xNamizedler([kohne, teze], { state: {}, now: NOW, policy }).map(c => c.x.id), ["100021", "100022"], "2 saatda 400 min (200 min/saat) > 11 saatda 1,5 mln (136 min/saat)");
+  assert.deepEqual(VD.xNamizedler([kohne, teze], { state: {}, now: NOW, policy, o: VD.xOptions({ X_SIRA: "baxis" }) }).map(c => c.x.id), ["100022", "100021"]);
+  assert.deepEqual(VD.xNamizedler([xi(100023, { t: new Date(NOW - 13 * 3600e3).toISOString() })], { state: {}, now: NOW, policy }), [], "12 saatdan köhnə");
+  assert.match(VD.xDue({ xv: { a: NOW / 1000 - 3600 } }, NOW, VD.xOptions({ VIDEO_TEZLIK: "kohne" })), /60 dəq əvvəl \(ara 120 dəq\)/);
+  assert.match(VD.xDue({ xv: { a: NOW / 1000 - 1800 } }, NOW, VD.xOptions({})), /30 dəq əvvəl \(ara 60 dəq\)/);
   assert.equal(VD.xDue({ xv: {} }, NOW, VD.xOptions({})), "");
   assert.match(VD.xDue({ xv: {} }, NOW, VD.xOptions({ X_VIDEO: "0" })), /söndürülüb/);
 });
@@ -382,7 +399,8 @@ test("X: the picked video becomes a «Çox baxılan» entry — the clip leads (
   const old = process.env.GITHUB_OUTPUT; process.env.GITHUB_OUTPUT = path.join(dir, "out.txt");
   try {
     const s2 = SV.readState("/yoxdur", NOW); let asked = 0, dunya = 0;
-    const args = now => ({ articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0" }, now, state: s2, fetch: async () => ({ ok: false }), cats: [], dir, log: () => {},
+    // VIDEO_SAAT_HEDEF=0: X-in öz arası yoxlanır (boş pəncərədə arasız ikinci yoxlama — «X: speech» testində).
+    const args = now => ({ articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0", VIDEO_SAAT_HEDEF: "0", HESAB_VIDEO: "0" }, now, state: s2, fetch: async () => ({ ok: false }), cats: [], dir, log: () => {},
       xvideo: async a => { asked++; assert.equal(typeof a.policy, "function"); return x; }, dunya: async () => { dunya++; return null; } });
     const r = await SV.sec(args(NOW));
     assert.equal(r.link, "https://8ulduz.az/#/videolent");
@@ -467,13 +485,105 @@ test("X: a post with too little to say is skipped for good and the next candidat
     assert.equal(await VD.xHazirla({ now: NOW, state: s3, ...o, policy: () => false, dir, log: () => {}, file, deps: { indir: async u => (g3.push(u), "") } }), null);
     assert.deepEqual([Object.keys(s3.skip), g3], [[], []]);
   }
-  assert.equal(VD.X_CEHD, 5, "bir dövrədə ən çox 5 namizəd");
+  assert.equal(VD.X_CEHD, 8, "bir dövrədə ən çox 8 namizəd (2026-11-29: 5-də boş X yoxlamalarının hamısı həddə dayanırdı)");
   // Şərh həddi: silinən videonun mətni keçmir; dünya videosunun mətni keçir.
   assert.match(VS.serhAzdir("Bears-Lions matçı zamanı efirə ABŞ-ın təcili xəbərdarlıq sistemi daxil olub. Stadionda idmançılar yaşıl sahə üzərində dayanaraq oyununu davam etdirirlər."),
     /şərh azdır: 2 cümlə, 153 simvol \(ən az 3 cümlə, 180 simvol\)/);
   assert.equal(VS.serhAzdir("İstanbulun Fatih rayonunda tramvay ilə İETT avtobusu toqquşub. Qəza nəticəsində on beş nəfər xəsarət alıb. Hadisə yerindən gələn məlumata görə yaralananlar müxtəlif xəstəxanalara aparılıb."), "");
   assert.match(VS.serhAzdir(""), /0 cümlə, 0 simvol/);
   assert.deepEqual(VS.SERH_MIN, { cumle: 3, simvol: 180 });
+});
+
+// Koordinator, 2026-11-29 (sahib: «Material çatmır — … Qəbul etmirəm»): ölçüdə X rədlərinin 101/111-i «şərhə yetən fakt yoxdur / mətn
+// qısadır» idi, 30 namizədin 11-ində isə danışıq var. Paylaşımın mətni yetməyəndə mətn videonun danışığından qurulur; hədlər eynidir.
+test("X: speech — when the post's text is not enough the clip's own speech (transcript) feeds the commentary, same gates; no speech → still skipped; FxTwitter retried; an empty window reopens X without its gap", async () => {
+  const dir = tmp(), file = path.join(dir, "reels.json");
+  const bears = xi(200001, { a: "Breaking911", n: "Breaking911", m: "xeber", v: 3838656, c: "Bears-Lions matçı zamanı efirə ABŞ-ın təcili xəbərdarlıq sistemi daxil olub." });
+  fs.writeFileSync(file, JSON.stringify({ items: [bears] }));
+  const ENV = { ...X_ENV, VIDEO_YAZI: "1" };
+  const YAZI = "This is a test of the emergency alert system. The broadcast was interrupted during the game for about one minute and then the match coverage resumed in Chicago.";
+  const danisiq = { audio: true, dil: "en", dil_p: 0.98, nitq_s: 14, soz: 29, metn: YAZI };
+  const ELAVE = "Yayım oyun zamanı təxminən bir dəqiqə kəsilib. Bu, təcili xəbərdarlıq sisteminin sınağı olub. Sonra Çikaqodakı matçın yayımı davam edib.";
+  // Paylaşımın mətni ilə Gemini boş qaytarır; danışığın yazısı tapşırıqda olanda mətn alınır.
+  const seen = { asked: [], prompt: "" }, got = [], logs = [];
+  const prompts = [], elave = p => { prompts.push(p); return /Videodakı danışığın yazısı/.test(p) ? ELAVE : ""; };
+  const st = { skip: {} };
+  const x = await VD.xHazirla({ now: NOW, state: st, env: ENV, fetch: xNet(elave, X_POST, seen), policy: () => false, dir, log: s => logs.push(s), file,
+    deps: { indir: async (u, f) => { got.push(u); fs.writeFileSync(f, mp4()); return ""; }, yaz: () => danisiq } });
+  assert.equal(x.sourceUrl, "https://x.com/Breaking911/status/200001");
+  assert.equal(x.text, `${bears.c} ${ELAVE}`, "izah + danışığın faktları");
+  assert.deepEqual([x.metn, x.metn_menbe, x.yazi_dil], ["paylasim", "danisiq", "en"], "kadr yoxlaması (xKadrYoxla) dəyişmir");
+  assert.deepEqual(got, [bears.u], "fayl bir dəfə endirilir (yazı üçün endirilən fayl montaja gedir)");
+  assert.ok(prompts.some(p => /Videodakı danışığın yazısı \(dil: en\)[\s\S]*emergency alert system/.test(p)), "tapşırıqda danışığın yazısı var");
+  assert.ok(logs.some(s => /X videosu: mətn paylaşım və danışıqdan \(en, 29 söz\)/.test(s)), logs.join(" | "));
+  assert.equal(Object.keys(st.skip).length, 0);
+  // Kvota (2026-11-29): namizədə BİR mətn sorğusu — paylaşımın mətni və danışığın yazısı birlikdə (əvvəl iki sorğu gedirdi).
+  assert.equal(prompts.filter(p => /Paylaşım \(@Breaking911\)/.test(p)).length, 1, "bir X mətn sorğusu");
+  // Mətni qısa (< 100 simvol), danışığı olmayan video Gemini-siz ötürülür: pulsuz yoxlama əvvəl.
+  const qisaPost = "SCARY moment at the game tonight 😱 #NFL", gq = [], lq = [], sq = { skip: {} };
+  const sessiz = { audio: true, dil: "en", dil_p: 0.33, nitq_s: 0, soz: 0, metn: "" };
+  assert.equal(await VD.xHazirla({ now: NOW, state: sq, env: ENV, fetch: xNet(p => { gq.push(p); return ELAVE; }, qisaPost), policy: () => false, dir, log: s => lq.push(s), file,
+    deps: { indir: async (u, f) => { fs.writeFileSync(f, mp4()); return ""; }, yaz: () => sessiz } }), null);
+  assert.deepEqual([gq.length, Object.keys(sq.skip).length], [0, 1], "Gemini soruşulmur, namizəd bir də sınanmır");
+  assert.ok(lq.some(s => /ötürülür \(paylaşımın mətni qısadır \(\d+ simvol\), danışıq yoxdur \(0 s nitq, 0 söz\) — Gemini soruşulmadı\)/.test(s)), lq.join(" | "));
+  // Yazı alınmadı (Whisper qurulmadı): qısa mətnli namizəd «yanmır».
+  const sy = { skip: {} };
+  assert.equal(await VD.xHazirla({ now: NOW, state: sy, env: ENV, fetch: xNet(ELAVE, qisaPost), policy: () => false, dir, log: () => {}, file,
+    deps: { indir: async (u, f) => { fs.writeFileSync(f, mp4()); return ""; }, yaz: () => null } }), null);
+  assert.equal(Object.keys(sy.skip).length, 0);
+  // Dövrənin payı: ən çox 3 namizəd Gemini-yə gedir (əvvəl 8-ə qədər); qalanı «yanmır» və növbəti dövrəyə qalır.
+  const file5 = path.join(dir, "reels5.json");
+  fs.writeFileSync(file5, JSON.stringify({ items: [1, 2, 3, 4, 5].map(i => xi(300000 + i, { v: 900000 - i })) }));
+  const g5 = [], s5 = { skip: {} }, l5 = [];
+  assert.equal(await VD.xHazirla({ now: NOW, state: s5, env: ENV, fetch: xNet(p => { if (/Paylaşım \(@/.test(p)) g5.push(p); return ""; }), policy: () => false, dir, log: s => l5.push(s), file: file5,
+    deps: { indir: async (u, f) => { fs.writeFileSync(f, mp4()); return ""; }, yaz: () => sessiz } }), null);
+  assert.deepEqual([g5.length, Object.keys(s5.skip).length, VD.X_GEMINI_CEHD, VD.X_ESLI_DOLU], [3, 3, 3, 100]);
+  assert.ok(l5.some(s => /bu dövrənin Gemini payı \(3 namizəd\) bitdi — qalanlar növbəti dövrədə/.test(s)), l5.join(" | "));
+  // Danışıq yoxdur (musiqi, küy): video əvvəlki kimi götürülmür, səbəbdə hər ikisi yazılır; kadr təsviri şərh sayılmır (27.11).
+  const st2 = { skip: {} }, l2 = [];
+  assert.equal(await VD.xHazirla({ now: NOW, state: st2, env: ENV, fetch: xNet(""), policy: () => false, dir, log: s => l2.push(s), file,
+    deps: { indir: async (u, f) => { fs.writeFileSync(f, mp4()); return ""; }, yaz: () => ({ audio: true, dil: "en", dil_p: 0.33, nitq_s: 0, soz: 0, metn: "" }) } }), null);
+  assert.ok(st2.skip[VD.xId("200001")]);
+  assert.ok(l2.some(s => /ötürülür \(paylaşımda şərhə yetən aydın fakt yoxdur; danışıq yoxdur \(0 s nitq, 0 söz\)\)/.test(s)), l2.join(" | "));
+  // Danışıqdan yazılan mətn də eyni hədlərdən keçir: iki cümləlik əlavə (şərh azdır) → götürülmür.
+  const st3 = { skip: {} };
+  assert.equal(await VD.xHazirla({ now: NOW, state: st3, env: ENV, fetch: xNet(p => (/Videodakı danışığın yazısı/.test(p) ? "Yayım kəsilib." : "")), policy: () => false, dir, log: () => {}, file,
+    deps: { indir: async (u, f) => { fs.writeFileSync(f, mp4()); return ""; }, yaz: () => danisiq } }), null);
+  assert.ok(st3.skip[VD.xId("200001")]);
+  // Danışıqda söyüş: orijinal səs gedə bilər — video götürülmür.
+  const st4 = { skip: {} }, l4 = [];
+  assert.equal(await VD.xHazirla({ now: NOW, state: st4, env: ENV, fetch: xNet(""), policy: () => false, dir, log: s => l4.push(s), file,
+    deps: { indir: async (u, f) => { fs.writeFileSync(f, mp4()); return ""; }, yaz: () => ({ ...danisiq, metn: `${YAZI} What the fuck is going on here` }) } }), null);
+  assert.ok(l4.some(s => /danışıqda söyüş var/.test(s)), l4.join(" | "));
+  // FxTwitter: birinci cavab 404, ikinci cəhd alınır; ikisi də alınmasa ikinci ünvan (api.vxtwitter.com).
+  let n = 0;
+  const f1 = async url => (url.startsWith("https://api.fxtwitter.com/") ? (n++ ? { ok: true, status: 200, json: async () => ({ tweet: { text: "Salam dünya https://t.co/x" } }) } : { ok: false, status: 404 }) : { ok: false, status: 404 });
+  assert.equal(await VD.xEsli(bears, f1, 0), "Salam dünya");
+  assert.equal(n, 2);
+  const f2 = async url => (url === VD.VX_STATUS("Breaking911", "200001") ? { ok: true, status: 200, json: async () => ({ tweetID: "200001", text: "İkinci ünvandan #mətn" }) } : { ok: false, status: 403 });
+  assert.equal(await VD.xEsli(bears, f2, 0), "İkinci ünvandan mətn");
+  assert.equal(await VD.xEsli(bears, async () => ({ ok: false, status: 403 }), 0), "");
+  // Seçim: X arasına görə ötürülüb, pəncərə boş qalır və bu saatda hədəfdən az video gedib → X arasını gözləmədən bir də yoxlanır;
+  // gündəlik hədd dolubsa yoxlanmır; hədəf dolubsa (4 video gedib — sahib, 2026-11-30: «Instagrama çalış 4 video getsin saatda») yoxlanmır.
+  const old = process.env.GITHUB_OUTPUT; process.env.GITHUB_OUTPUT = path.join(dir, "out.txt");
+  try {
+    const sec = Math.floor(NOW / 1000);
+    const cagir = async (state, env = {}) => { let asked = 0; const l = [];
+      await SV.sec({ articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0", HESAB_VIDEO: "0", ...env }, now: NOW, state, fetch: async () => ({ ok: false }), cats: [], dir, log: s => l.push(s),
+        xvideo: async () => { asked++; return null; }, dunya: async () => null, kanal: async () => null });
+      return [asked, l]; };
+    const s1 = SV.readState("/yoxdur", NOW); s1.xv = { a: sec - 600 };
+    const [a1, l1] = await cagir(s1);
+    assert.equal(a1, 1, l1.join(" | "));
+    assert.ok(l1.some(s => /pəncərə boşdur, bu saatda hədəfdən \(4\) az video gedib — X videosu arasını gözləmədən/.test(s)));
+    const s5 = SV.readState("/yoxdur", NOW); s5.xv = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`x${i}`, sec - 600 - i * 3600]));
+    assert.equal((await cagir(s5))[0], 0, "gündəlik hədd (12) dolub — arasız yoxlama yoxdur");
+    const s6 = SV.readState("/yoxdur", NOW); s6.xv = { a: sec - 600 };
+    const bas = Math.floor(NOW / 3600e3) * 3600;
+    s6.pn = { [bas + 60]: { n: ["instagram"] }, [bas + 120]: { n: ["facebook", "instagram"] }, [bas + 180]: { n: ["instagram"] }, [bas + 240]: { n: ["instagram"] } };
+    assert.equal((await cagir(s6))[0], 0, "bu saatda 4 video gedib — hədəf dolub");
+    assert.equal((await cagir(Object.assign(SV.readState("/yoxdur", NOW), { xv: { a: sec - 600 } }), { VIDEO_TEZLIK: "kohne" }))[0], 0, "köhnə tezlikdə hədəf yoxdur");
+  } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
 });
 
 test("qırmızı xətt 2: sources outside the feed list (world video, X) pass the foreign-source rule — nothing about Azerbaijan or its leadership, no blocked host", () => {
@@ -488,13 +598,16 @@ test("qırmızı xətt 2: sources outside the feed list (world video, X) pass th
   assert.equal(app.policyViolation({ title: "Neytral", source: "Sınaq TV", sourceUrl: "https://tv.example/v/1" }), true);
   // Qayda hər yerdə növə görə seçilir: seçim (sosial-video.cjs), montaj (video-xeber.cjs), YouTube və TikTok (yalnız dünya videosu).
   assert.match(read(".github/scripts/sosial-video.cjs"), /xarici: a => app\.xariciPozur\(a\)/);
-  assert.match(read(".github/scripts/video-xeber.cjs"), /x\?\.kind === "dunya" \|\| x\?\.kind === "x" \? app\.xariciPozur\(x\) : app\.policyViolation\(x\)/);
+  // Hesab videosu (video-hesab.cjs, 2026-11-29: başqa müəllifin videosu) da xarici mənbə qaydasından keçir.
+  assert.match(read(".github/scripts/video-xeber.cjs"), /x\?\.kind === "dunya" \|\| x\?\.kind === "x" \|\| x\?\.kind === "hesab" \? app\.xariciPozur\(x\) : app\.policyViolation\(x\)/);
+  assert.equal(t("Avtoservisdə usta müştəriyə maşının hazır olacağını deyir", "https://www.instagram.com/reel/1/"), false);
+  assert.equal(t("Bakıda Prezident İlham Əliyev", "https://www.instagram.com/reel/1/"), true, "hesab videosu: Azərbaycan rəhbərliyi mövzusu yox");
   // YouTube və TikTok (sahib, 2026-11-26: «Bəli, hamısına»): bizim montajımız olan X videosu (kind: "x") gedir; X-in xam videosu,
   // nişansız fayl və növsüz x.com xəbəri əvvəlki kimi getmir.
   const nisanli = Buffer.concat([mp4(4000), Buffer.from("comment=8ulduz.az")]);
   for (const [f, U] of [["youtube.cjs", require("../.github/scripts/youtube.cjs")], ["tiktok.cjs", require("../.github/scripts/tiktok.cjs")]]) {
     const s = read(`.github/scripts/${f}`);
-    assert.match(s, /a\?\.kind === "dunya" \|\| a\?\.kind === "x" \? app\.xariciPozur\(a\) : app\.policyViolation\(a\)/, f);
+    assert.match(s, /a\?\.kind === "dunya" \|\| a\?\.kind === "x" \|\| a\?\.kind === "hesab" \? app\.xariciPozur\(a\) : app\.policyViolation\(a\)/, f);
     const m = { id: "ab12".padEnd(16, "0"), own: true, kind: "x", title: "T", sourceUrl: "https://x.com/TheFigen_/status/100001" };
     assert.equal(U.foreignReason(m, nisanli, new Set(["100001"])), "", `${f}: «Çox baxılan» montajı`);
     assert.match(U.foreignReason({ ...m, kind: undefined }, nisanli), /sosial şəbəkədəndir/, `${f}: növsüz x.com xəbəri`);

@@ -792,6 +792,31 @@ class EuropeHoleTest(unittest.TestCase):
         self.assertEqual(item["lead"], "Çempionlar Liqasının 1/8 finalının ilk oyununda «Galatasaray» 10 fevralda doğma meydanda "
                                        "«Real Madrid»i 2:1 hesabı ilə məğlub edib.")
 
+    def test_an_incomplete_file_never_claims_a_first_win_or_a_streak(self):
+        """Kod auditi 2026-11-29: faylda turun yalnız son oyunları olanda (rəsmi cədvəl daha çox oyun sayır) əvvəlki qələbə görünmür
+        və «turnirdəki ilk qələbəsidir» yazılırdı. Natamam faylda seriya cümləsi yoxdur; tam faylda əvvəlki kimi qalır."""
+        names = {"galatasaray": "Galatasaray", "juventus": "Juventus", "real-madrid": "Real Madrid", "benfica": "Benfica"}
+        early = [game(iso(2026, 9, 16, 20), "galatasaray", "benfica", 2, 0, "1"), game(iso(2026, 9, 16, 20), "real-madrid", "juventus", 1, 0, "1"),
+                 game(iso(2026, 10, 1, 20), "juventus", "galatasaray", 0, 1, "2"), game(iso(2026, 10, 1, 20), "benfica", "real-madrid", 0, 2, "2"),
+                 game(iso(2026, 10, 21, 20), "galatasaray", "real-madrid", 1, 0, "3"), game(iso(2026, 10, 21, 20), "benfica", "juventus", 0, 0, "3")]
+        late = [game(iso(2027, 1, 20, 20), "juventus", "galatasaray", 1, 0, "7"), game(iso(2027, 1, 20, 20), "real-madrid", "benfica", 2, 0, "7"),
+                game(iso(2027, 1, 28, 20), "galatasaray", "real-madrid", 2, 1, "8"), game(iso(2027, 1, 28, 20), "benfica", "juventus", 1, 1, "8")]
+        now = baku(2027, 1, 29, 8, 30)
+        pick = lambda lg: next(x for x in lg["games"] if x["home"] == "galatasaray" and x["rnd"] == "8")
+        with site({"cl": doc(late, names, rows=official(early + late, names))}) as root:   # faylda yalnız 7–8-ci turlar, cədvəldə 5 oyun
+            lg = fd.load(root)["cl"]
+            self.assertTrue(lg["partial"])
+            item, why = fd.club_item("cl", lg, pick(lg), now)
+        self.assertIsNotNone(item, why)
+        self.assertIn("«Real Madrid»i 2:1 hesabı ilə məğlub edib", item["lead"])
+        self.assertNotIn("ilk qələbəsidir", item["lead"], "«Galatasaray» 1–3-cü turlarda üç qələbə qazanıb: onlar faylda yoxdur")
+        self.assertNotIn("ardıcıl", item["lead"])
+        with site({"cl": doc(late, names)}) as root:   # eyni oyunlar tam fayl kimi: 7-ci turda məğlubiyyət, 8-ci turda qələbə
+            lg = fd.load(root)["cl"]
+            self.assertFalse(lg["partial"])
+            item, why = fd.club_item("cl", lg, pick(lg), now)
+        self.assertIn("ilk qələbəsidir", item["lead"], "tam faylda cümlə əvvəlki kimi yazılır")
+
     def test_postponed_game_does_not_block_the_matchday(self):
         d = copy.deepcopy(fd.load(FIX)["cl"]["doc"])
         g = next(x for x in d["games"] if x["home"] == "lens" and x["away"] == "como")

@@ -67,7 +67,7 @@ function keep(id, rerender) {
   if (timer || !globalThis.document?.querySelector) return;
   const run = () => {
     timer = null;
-    if (!watch || !globalThis.document?.querySelector(`[data-oy="${watch.id}"]`)) return;
+    if (!watch || !globalThis.document?.querySelector(`[data-oy="${watch.id}"],.tm-games`)) return; // .tm-games: komanda səhifəsinin oyun kartları
     pull(watch.id, watch.rerender);
     timer = setTimeout(run, MIN);
     timer?.unref?.(); // Node (testlər): proses taymeri gözləməsin
@@ -77,6 +77,8 @@ function keep(id, rerender) {
 }
 // Liqanın faylı (isti ikən canlı nüsxə ilə). İsti deyilsə fayl olduğu kimi.
 export function use(doc, rerender) {
+  // Komanda səhifəsinin gətirdiyi fayl futbol blokuna da yarayır (ikinci dəfə yüklənmir).
+  if (doc?.id && Array.isArray(doc.games) && !FILES.get(doc.id)?.doc) FILES.set(doc.id, { t: Date.now(), doc, busy: false });
   if (!doc?.id || !hot(doc)) return doc;
   pull(doc.id, rerender);
   keep(doc.id, rerender);
@@ -85,6 +87,12 @@ export function use(doc, rerender) {
 // Futbol bloku üçün liqanın faylı (komanda.js öz faylını özü gətirir), 10 dəqiqə yaddaşda. Fayl və ya canlı nüsxə gələndə blok
 // yerində yenilənir (draw): bütöv səhifə çəkilişi oxucu səhifə ilə işləyərkən təxirə düşür (requestRender), blok isə gözləməsin.
 const FILES = new Map();
+// Əks istiqamət: futbol blokunun gətirdiyi fayl komanda səhifəsinə (komanda.js fileOf; yol data/futbol/<liqa>.json). Əvvəl iki modul eyni
+// 40–86 KB-lıq faylı ayrı-ayrı saxlayır, cədvəldən liqa və ya komanda səhifəsinə keçəndə yenidən yükləyirdi (audit 2026-11-29).
+export function peek(path) {
+  const f = FILES.get((/futbol\/([a-z0-9-]+)\.json$/.exec(path) || [])[1]);
+  return f?.doc ? { at: f.t, doc: f.doc, failed: false } : null;
+}
 export function league(id) {
   if (!/^[a-z0-9-]+$/.test(id || "")) return null;
   let f = FILES.get(id);
@@ -153,4 +161,32 @@ export function block(doc, { now = Date.now() } = {}) {
   if (!body) return "";
   const src = doc.liveAt && games.some(g => g.live) ? `<p class="oy-src">Canlı hesab: TheSportsDB, football-data.org · yoxlanıb ${hm(Date.parse(doc.liveAt))}</p>` : "";
   return `<section class="tm-sec oy" data-oy="${esc(doc.id)}"><div class="sec-h"><h2>Oyunlar</h2>${live.length ? `<span class="oy-on">● ${live.length} canlı</span>` : ""}</div>${body}${src}</section>`;
+}
+
+// Komanda səhifəsinin «Bütün oyunlar» pəncərəsi (komanda.js-dən köçürülüb: o faylın 30 KB həddi var). Pəncərə açılanda tarixçəyə bir addım
+// qoyulur ki, telefonun «geri» düyməsi onu bağlasın. Pəncərədəki oyuna basanda (audit 2026-11-29) əvvəl həmin addım geri alınır, sonra keçid
+// edilir: əvvəl keçid pəncərənin addımının üstünə yazılırdı və sonra «geri» bir dəfə boşa gedirdi (eyni ünvan, pəncərəsiz).
+export function sheet(sheet, esc) {
+  if (!sheet) return;
+  const dlg = document.createElement("dialog"), ac = new AbortController(), on = { signal: ac.signal }, close = () => dlg.close();
+  let go = "";
+  dlg.className = "tm-sheet";
+  dlg.innerHTML = `<div class="tm-sheet-h"><h2>${esc(sheet.title)}</h2><button type="button" data-tm-close aria-label="Bağla">×</button></div><div class="tm-sheet-b">${sheet.html}</div>`;
+  document.body.append(dlg);
+  history.pushState({ tmSheet: 1 }, "", location.href);
+  addEventListener("popstate", close, on);
+  addEventListener("hashchange", close, on);
+  dlg.addEventListener("click", e => {
+    const a = e.target.closest("a[href^='#']");
+    if (a) { e.preventDefault(); go = a.getAttribute("href"); }
+    if (a || e.target === dlg || e.target.closest("[data-tm-close]")) close();
+  });
+  dlg.addEventListener("close", () => {
+    const back = !!history.state?.tmSheet, move = () => { location.hash = go; };
+    ac.abort();
+    dlg.remove();
+    if (go) back ? addEventListener("popstate", move, { once: true }) : move();
+    if (back) history.back();
+  });
+  dlg.showModal();
 }

@@ -1,0 +1,134 @@
+# Dil qapısı: həftəlik hesabat və ölçü (sahib, 2026-11-29: «Düzgün yazan və oxuyan birdəfəlik həll tap»; docs/sosial-video.md «Dil qapısı»).
+#
+#   hesabat  Həftədə bir (bazar ertəsi 07:23 Bakı) və əl ilə. Son 7 günün video işlərinin jurnalından: neçə video yoxlandı, neçəsi
+#            Gemini ilə düzəldildi, neçəsi saxlandı, ən çox rast gələn şübhəli sözlər (lüğəti böyütmək üçün). Xəbər arxivindən yeni
+#            sözlər tarixçəsiz «dil-lugat» budağına yazılır (korpus-elave.txt, tr-elave.txt); video işi onları baza lüğətlə birləşdirir.
+#            Hesabat işin xülasəsində və «dil-lugat» budağındakı hesabat.md-dədir. Main-ə heç nə yazılmır.
+#   olcu     Geri dinləmənin ölçüsü (yalnız əl ilə və ya ölçü faylları dəyişən PR-da): Babək korpusu oxuyur, hər Whisper modeli
+#            dinləyir — yalan həyəcan, səhv oxunuşun tutulması, vaxt. Heç nə paylaşmır, repoya yazmır.
+# Pulsuzdur: GitHub Actions, faster-whisper (açıq model), edge-tts (açarsız). Bu kompüterdən asılı deyil.
+name: Dil qapısı (hesabat, ölçü)
+
+on:
+  workflow_dispatch:
+    inputs:
+      olcu:
+        description: 'Geri dinləmə ölçüsü (Whisper modelləri)'
+        type: boolean
+        default: false
+      modeller:
+        description: 'Ölçüdə sınanan modellər (JSON siyahı); boş — standart dəst'
+        required: false
+        default: ''
+  schedule:
+    - cron: "23 3 * * 1"
+  pull_request:
+    paths:
+      - .github/scripts/dil_oxu.py
+      - tests/fixtures/dil-dinle-korpus.json
+      - .github/workflows/dil-hesabat.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dil-hesabat-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  olcu:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.olcu)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ${{ fromJSON(inputs.modeller || '["large-v3-turbo","large-v3-turbo+paket"]') }}
+    name: ölçü (${{ matrix.model }})
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/scripts/dil_oxu.py
+            .github/ses-server/az_text.py
+            .github/ses-server/ses-lugat.json
+            tests/fixtures/dil-dinle-korpus.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Alətlər
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
+          pip install -q "edge-tts>=7,<8" faster-whisper numpy
+      - name: Ölç
+        env:
+          DINLE_MODELLER: ${{ matrix.model }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 .github/scripts/dil_oxu.py olc tests/fixtures/dil-dinle-korpus.json olcu-out >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        if: always()
+        with:
+          name: dil-olcu-${{ matrix.model }}
+          path: olcu-out/
+          retention-days: 7
+
+  hesabat:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.olcu)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write   # yalnız tarixçəsiz «dil-lugat» budağına yazır (main-ə yox)
+      actions: read     # video işlərinin jurnalı
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/scripts/dil-yoxla.cjs
+            .github/scripts/dil-lugat.cjs
+            .github/dil/
+            .github/ses-server/ses-lugat.json
+          sparse-checkout-cone-mode: false
+      # Son 7 günün video işləri (PR nümunələri yox): yalnız qapının sətirləri saxlanır.
+      - name: Video işlərinin jurnalı
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p jurnal
+          bas=$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/sosial-video.yml/runs?per_page=100&created=>$bas" \
+            -q '.workflow_runs[] | select(.event != "pull_request" and .status == "completed") | .id' > isler.txt
+          echo "iş: $(wc -l < isler.txt)"
+          xargs -P 6 -I{} sh -c 'gh run view {} -R "$GITHUB_REPOSITORY" --log 2>/dev/null | grep -a -E "dil qapısı|dil düzəlişi|Dil qapısı|oxunuş qapısı|Oxunuş qapısı" > jurnal/{}.log || true' < isler.txt
+          find jurnal -size 0 -delete
+      - name: Hesabat
+        run: mkdir -p budaq && node .github/scripts/dil-lugat.cjs hesabat jurnal budaq/hesabat.md >> "$GITHUB_STEP_SUMMARY"
+      # Lüğətə əlavə: xəbər arxivində ən azı 3 saytda keçən yeni Azərbaycan sözləri və türk xəbərlərindəki yeni türk sözləri.
+      - name: Arxivdən yeni sözlər
+        run: |
+          git fetch -q --depth 1 origin refs/heads/arxiv
+          mkdir -p arxiv && git archive FETCH_HEAD saat | tar -x -C arxiv
+          node .github/scripts/dil-lugat.cjs elave arxiv budaq | tee -a "$GITHUB_STEP_SUMMARY"
+      # Tarixçəsiz yazı (ses-lugat.yml kimi): üç fayllı ağac, valideynsiz commit. Yalnız main-dən.
+      - name: dil-lugat budağına yaz
+        if: github.ref == 'refs/heads/main'
+        run: |
+          agac=""
+          for f in korpus-elave.txt tr-elave.txt hesabat.md; do
+            [ -f "budaq/$f" ] || continue
+            agac="$agac$(printf '100644 blob %s\t%s' "$(git hash-object -w "budaq/$f")" "$f")"$'\n'
+          done
+          [ -n "$agac" ] || { echo "yazılacaq fayl yoxdur"; exit 0; }
+          tree=$(printf '%s' "$agac" | git mktree)
+          commit=$(git -c user.name=8ulduz-bot -c user.email=bot@8ulduz.az commit-tree "$tree" -m "Dil lüğəti və hesabat")
+          git push -q --force origin "$commit:refs/heads/dil-lugat"
+          echo "dil-lugat budağı yeniləndi" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        if: always()
+        with:
+          name: dil-hesabat
+          path: budaq/
+          if-no-files-found: ignore
+          retention-days: 14

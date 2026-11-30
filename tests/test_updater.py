@@ -452,8 +452,11 @@ class SocialFromNewsTest(unittest.TestCase):
 
     def test_leadership_posts_are_taken_from_news_and_deduplicated(self):
         arts = [
-            {"id": "1", "title": "Prezidentin sosial şəbəkə hesablarında forumun açılışına dair video paylaşılıb",
+            # başlıqda ad yoxdur: yalnız Zuğulbada olan (bizim Prezident olduğu sübut olunmuş) xəbər onun adına yazılır
+            {"id": "1", "title": "Prezidentin sosial şəbəkə hesablarında forumun açılışına dair video paylaşılıb", "category": "prezident",
              "source": "Modern.az", "sourceUrl": "https://m/1", "publishedAt": "2026-10-27T11:57:00+00:00", "alts": []},
+            {"id": "6", "title": "Prezident sosial şəbəkədə yanğınla bağlı paylaşım edib", "category": "dunya",
+             "source": "Publika.az", "sourceUrl": "https://p/6", "publishedAt": "2026-10-27T19:57:00+00:00", "alts": []},
             {"id": "2", "title": "Mehriban Əliyeva bugünkü sərgidən paylaşım etdi - Video",
              "source": "Azpolitika.info", "sourceUrl": "https://a/2", "publishedAt": "2026-10-27T15:35:00+00:00", "alts": []},
             {"id": "3", "title": "Mehriban Əliyevanın Instagram hesabında sərgidən videoçarx paylaşıldı",
@@ -1942,6 +1945,30 @@ class SectionPagesTest(unittest.TestCase):
         with patch.object(updater.urllib.request, "urlopen", side_effect=TimeoutError()):
             self.assertIsNone(updater._fetch_og("https://report.az/1"))
 
+    def test_the_slow_pass_does_not_wipe_what_the_fresh_image_pass_wrote_meanwhile(self):
+        """Kod auditi 2026-11-29: yavaş dövrə og.json-u əvvəldə oxuyur, 120-dək səhifə soruşur, sonra bütöv yazırdı. Arada təzə şəkil
+        prosesinin (--og, 30 saniyədən bir) yazdığı şəkil və «yenidən soruşma» vaxtı silinirdi."""
+        with tempfile.TemporaryDirectory() as tmp, patch.object(updater, "OUT_DIR", pathlib.Path(tmp)), patch.object(updater, "OG_FILE", pathlib.Path(tmp) / "og.json"), \
+                patch.object(updater, "IMG_CHECK_FILE", pathlib.Path(tmp) / "img.json"):
+            og = pathlib.Path(tmp) / "og.json"
+            og.write_text(json.dumps({"https://x.az/kohne": "https://x.az/k.jpg", "https://x.az/bos": "", "_meta": {"retryAfter": {}}}), encoding="utf-8")
+            def page(url, skip=()):
+                # səhifə soruşularkən --og prosesi faylı yazır: yeni xəbərin şəkli, əvvəl boş olanın şəkli, bir «yenidən soruş» vaxtı
+                doc = json.loads(og.read_text(encoding="utf-8"))
+                doc.update({"https://x.az/teze": "https://x.az/t.jpg", "https://x.az/bos": "https://x.az/b.jpg", "https://x.az/gozle": ""})
+                doc["_meta"] = {"retryAfter": {"https://x.az/gozle": 9999999999}}
+                og.write_text(json.dumps(doc), encoding="utf-8")
+                return "https://x.az/y.jpg"
+            rows = [{"sourceUrl": "https://x.az/yavas"}, {"sourceUrl": "https://x.az/kohne"}, {"sourceUrl": "https://x.az/bos", "imageUrl": "https://x.az/lent.jpg"}]
+            with patch.object(updater, "_fetch_og", side_effect=page):
+                updater.fill_og_images(rows)
+            doc = json.loads(og.read_text(encoding="utf-8"))
+        self.assertEqual(doc["https://x.az/yavas"], "https://x.az/y.jpg", "yavaş dövrənin öz tapdığı")
+        self.assertEqual(doc["https://x.az/teze"], "https://x.az/t.jpg", "arada yazılan yeni şəkil qalır")
+        self.assertEqual(doc["https://x.az/bos"], "https://x.az/b.jpg", "arada tapılan şəkil boş cavabın üstünə yazılır")
+        self.assertEqual(doc["https://x.az/kohne"], "https://x.az/k.jpg")
+        self.assertEqual(doc["_meta"]["retryAfter"].get("https://x.az/gozle"), 9999999999, "«yenidən soruşma» vaxtı itmir")
+
     def test_found_image_survives_while_the_story_is_out_of_the_list(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(updater, "OUT_DIR", pathlib.Path(tmp)), patch.object(updater, "OG_FILE", pathlib.Path(tmp) / "og.json"), patch.object(updater, "IMG_CHECK_FILE", pathlib.Path(tmp) / "c.json"):
             with patch.object(updater, "_fetch_og", return_value="https://x.az/a.jpg") as fetch:
@@ -2036,7 +2063,7 @@ class SectionPagesTest(unittest.TestCase):
 
     def test_actual_chronicle_in_multiple_languages(self):
         for title, lang in (("İlham Əliyev qonağı qəbul edib", "az"),
-                            ("Prezidentin sosial şəbəkə hesablarında paylaşım", "az"),
+                            ("Prezident İlham Əliyevin sosial şəbəkə hesablarında paylaşım", "az"),
                             ("Mehriban Əliyeva rəssamı təbrik edib", "az"),
                             ("Ильхам Алиев принял делегацию", "ru"),
                             ("President Ilham Aliyev meets delegation", "en")):
@@ -2057,11 +2084,21 @@ class SectionPagesTest(unittest.TestCase):
                 self.assertNotEqual(updater.label_for(title, summary, "az"), "Prezident")
 
     def test_our_president_without_a_name_stays_in_chronicle(self):
-        for title, summary in (("Prezident: Beynəlxalq təmaslarımız göstərir ki, Azərbaycan etibar qazanan tərəfdir", ""),
-                               ("Prezidentin tapşırığı icra edilir", ""),
-                               ("Prezidentdən dünyaya qəti və birmənalı mesaj", ""),
-                               ("Prezident Mürvət Həsənlini medalla təltif etdi", ""),
-                               ("Azərbaycan lideri Çex Respublikasının Prezidentini təbrik edib", ""),
+        """Sahib, 2026-11-29 («Zuğulbaya yad xəbər düşməsin!»): başlıqda ad yoxdursa sübut lazımdır — xülasədə ad və ya yavaş dövrənin
+        qərarı (proof). Əvvəl bu başlıqlar boş xülasə ilə də Zuğulbaya düşürdü; eyni yolla «Nazir bu xəbəri prezidentə ağlayaraq
+        çatdırdı» (Türkiyə) də düşmüşdü. Sübutsuz başlıq öz adi bölməsində qalır, sübut tapılanda keçir."""
+        unnamed = ("Prezident: Beynəlxalq təmaslarımız göstərir ki, Azərbaycan etibar qazanan tərəfdir",
+                   "Prezidentin tapşırığı icra edilir",
+                   "Prezidentdən dünyaya qəti və birmənalı mesaj",
+                   "Prezident Mürvət Həsənlini medalla təltif etdi",
+                   "Prezidentin sosial şəbəkə hesablarında paylaşım")
+        for title in unnamed:
+            with self.subTest(title=title):
+                self.assertNotEqual(updater.label_for(title, "", "az"), "Prezident", "sübut yoxdur")
+                self.assertNotEqual(updater.label_for(title, title, "az"), "Prezident", "xülasə başlığın təkrarıdır")
+                self.assertEqual(updater.label_for(title, "", "az", proof=True), "Prezident", "yavaş dövrə sübut tapıb")
+                self.assertEqual(updater.label_for(title, "Bununla bağlı Prezident İlham Əliyev sərəncam imzalayıb.", "az"), "Prezident", "xülasədə ad")
+        for title, summary in (("Azərbaycan lideri Çex Respublikasının Prezidentini təbrik edib", ""),
                                ("Prezident tədbir iştirakçılarına müraciət ünvaladı", "İlham Əliyev Fransa nümayəndələrini salamlayıb")):
             with self.subTest(title=title):
                 self.assertEqual(updater.label_for(title, summary, "az"), "Prezident")
@@ -2358,6 +2395,33 @@ class ResponseLimitTest(unittest.TestCase):
             self.assertEqual(updater._read_capped(io.BytesIO(b"a" * 10)), b"a" * 10)
             with self.assertRaises(urllib.error.URLError):
                 updater._read_capped(io.BytesIO(b"a" * 11))
+
+    def test_a_page_that_could_not_be_read_does_not_get_todays_date_at_once(self):
+        """Kod auditi 2026-11-29: tarixsiz elementin səhifəsi şəbəkə xətası ilə oxunmayanda «ilk görülmə vaxtı» (indi) dərhal və
+        həmişəlik yazılırdı: bir vaxt aşımı günlərlə köhnə yazını lentin başına təzə xəbər kimi çıxarırdı. İndi üç cəhd gözlənilir;
+        səhifə oxunub tarix tapılmayanda («») əvvəlki kimi dərhal ilk görülmə vaxtı yazılır."""
+        now = datetime.datetime(2026, 10, 28, 9, 0, tzinfo=datetime.timezone.utc)
+        item, cache, fails = {"link": "https://x.az/xeber"}, {}, {}
+        with patch.object(updater.urllib.request, "urlopen", side_effect=TimeoutError("timed out")):
+            self.assertIsNone(updater._fetch_page_date(item["link"]), "şəbəkə xətası «tarix yoxdur» deyil")
+            for attempt in (1, 2):
+                self.assertEqual(updater.undated_date(item, cache, 5, now=now, fails=fails), ("", 4), f"cəhd {attempt}: tarix yazılmır")
+                self.assertEqual((cache, fails), ({}, {item["link"]: attempt}))
+            iso, _ = updater.undated_date(item, cache, 5, now=now, fails=fails)
+            self.assertEqual((iso, cache), ("2026-10-28T09:00:00+00:00", {item["link"]: "2026-10-28T09:00:00+00:00"}), "üçüncü cəhddən sonra əvvəlki qayda")
+            hinted = {"link": "https://x.az/d", "image": "https://x.az/i/2026/10/27/p.jpg"}
+            self.assertTrue(updater.undated_date(hinted, cache, 5, now=now, fails=fails)[0].startswith("2026-10-27"), "ünvanda tarix varsa gözlənilmir")
+        with patch.object(updater, "_fetch_page_date", return_value=""):
+            self.assertEqual(updater.undated_date({"link": "https://x.az/tarixsiz"}, {}, 5, now=now, fails={})[0], "2026-10-28T09:00:00+00:00")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            with patch.object(updater, "UNDATED_FILE", root / "undated.json"), patch.object(updater, "DATE_FAILS_FILE", root / "fails.json"), \
+                    patch.object(updater, "DATES_FILE", root / "dates.json"), patch.object(updater, "OUT_DIR", root), patch.object(updater, "CACHE_DIR", root), \
+                    patch.object(updater, "_fetch_page_date", return_value=None):
+                (root / "undated.json").write_text(json.dumps([item]), encoding="utf-8")
+                updater.resolve_undated()
+                self.assertEqual(json.loads((root / "fails.json").read_text(encoding="utf-8")), {item["link"]: 1}, "say yavaş dövrələr arasında saxlanır")
+                self.assertEqual(json.loads((root / "dates.json").read_text(encoding="utf-8")), {})
 
     def test_no_request_goes_to_an_internal_address(self):
         with patch.object(updater.urllib.request, "urlopen", side_effect=AssertionError("sorğu getdi")):
@@ -2713,6 +2777,38 @@ class FirstScreenAltsTest(unittest.TestCase):
         self.assertEqual(self.write([row])["articles"], [row])
 
 
+class MetalsChangeTest(unittest.TestCase):
+    """Kod auditi 2026-11-29: qızıl və gümüşdə qiymət spot (gold-api), «əvvəlki bağlanış» isə fyuçers (Yahoo GC=F, SI=F) idi —
+    dəyişmə iki alətin arasındakı fərqi də sayırdı. Həmin günün real rəqəmləri: qızıl +2,40% göstərilirdi, fyuçers +2,91%."""
+    SPARK = {"spark": {"result": [{"symbol": "GC=F", "response": [{"meta": {"regularMarketPrice": 3668.5, "previousClose": 3564.6}}]},
+                                  {"symbol": "SI=F", "response": [{"meta": {"regularMarketPrice": 43.702, "previousClose": 40.538}}]}]}}
+
+    def fetch(self, yahoo=True):
+        def fake(url, *args, **kw):
+            if "finance.yahoo.com" in url and yahoo:
+                return self.SPARK
+            if url.endswith("/price/XAU"):
+                return {"price": 3650.0}
+            if url.endswith("/price/XAG"):
+                return {"price": 43.23}
+            raise OSError("şəbəkə yoxdur")
+        return fake
+
+    def test_the_change_is_the_change_of_one_instrument(self):
+        with patch.object(updater, "fetch_json", self.fetch()), contextlib.redirect_stdout(io.StringIO()):
+            res = updater.get_commodities()
+        pct = lambda r: (r["value"] - r["prev"]) / r["prev"] * 100
+        self.assertEqual((res["XAU"]["value"], res["XAG"]["value"], res["XAU"]["src"]), (3650.0, 43.23, "gold-api.com"), "göstərilən qiymət spot qalır")
+        self.assertAlmostEqual(pct(res["XAU"]), (3668.5 - 3564.6) / 3564.6 * 100, places=6)
+        self.assertAlmostEqual(pct(res["XAG"]), (43.702 - 40.538) / 40.538 * 100, places=6)
+        self.assertAlmostEqual(round(pct(res["XAU"]), 2), 2.91)
+
+    def test_without_the_futures_quote_no_change_is_shown(self):
+        with patch.object(updater, "fetch_json", self.fetch(yahoo=False)), contextlib.redirect_stdout(io.StringIO()):
+            res = updater.get_commodities()
+        self.assertEqual((res["XAU"]["value"], res["XAU"]["prev"]), (3650.0, None), "uydurma dəyişmə yazılmır")
+
+
 class LiveScoresTest(unittest.TestCase):
     """Bu günün oyunları (sahib 2026-11-20: «pulsuz həll»): football-data.org pulsuz planı, açar yoxdursa heç nə."""
     DOC = {"matches": [
@@ -2756,8 +2852,58 @@ class LiveScoresTest(unittest.TestCase):
         self.assertEqual(sorted(map(key, rows)), sorted([("PL", "Arsenal", "live"), ("BL1", "Bayern", "live"), ("BL1", "Leipzig", "ft"),
                                                          ("CL", "Real Madrid", "ns"), ("PD", "Barça", "ns")]))
         self.assertEqual(next(r for r in rows if r["h"] == "Bayern")["hs"], 1, "ehtiyat mənbənin verdiyi oyun yenilənir")
-        self.assertEqual(updater.merge_live_fallback(old, [], day.isoformat()), old, "ehtiyat boşdursa heç nə silinmir")
-        self.assertEqual(updater.merge_live_fallback([], fresh, day.isoformat()), fresh, "günün ilk sorğusu: yalnız ehtiyat sətirlər")
+        self.assertEqual(updater.merge_live_fallback(old, []), old, "ehtiyat boşdursa heç nə silinmir")
+        self.assertEqual(updater.merge_live_fallback([], fresh), fresh, "günün ilk sorğusu: yalnız ehtiyat sətirlər")
+
+    def test_the_fallback_does_not_show_a_postponed_game_as_live_all_day(self):
+        """Kod auditi 2026-11-29: OpenLigaDB ehtiyatında başlama vaxtı keçmiş, «bitdi» işarəsi olmayan oyun bütün gün «canlı» qalırdı."""
+        # Saat sabitdir (şənbə, Bakı 22:00): əvvəl sınaq əsl saatla işləyirdi və Bakı vaxtı 00:00–01:00 arasında düşürdü (2026-11-30).
+        state = self.fallback(datetime.datetime(2026, 11, 28, 18, 0, tzinfo=datetime.timezone.utc))
+        self.assertEqual(state, {"Bayern": "live", "Freiburg": "ft"},
+                         "Leipzig 5 saat əvvəl başlamalı idi, bitməyib: təxirə salınıb və ya mənbə gecikir — göstərilmir")
+
+    @staticmethod
+    def fallback(now, ucl=()):
+        """OpenLigaDB ehtiyatının cavabı `now` anında: Bundesliqada 1 saat əvvəl başlamış, 5 saat əvvəl başlayıb bitməmiş və 5 saat
+        əvvəl başlayıb bitmiş oyun; `ucl` — ÇL oyunları (neçə saat əvvəl, ev sahibi, bitibmi). Nəticə: {ev sahibi: vəziyyət}."""
+        def m(hours_ago, home, finished=False):
+            return {"matchDateTimeUTC": (now - datetime.timedelta(hours=hours_ago)).strftime("%Y-%m-%dT%H:%M:%SZ"), "matchIsFinished": finished,
+                    "team1": {"teamId": -1, "teamName": home}, "team2": {"teamId": -2, "teamName": "Qonaq"},
+                    "goals": [{"scoreTeam1": 1, "scoreTeam2": 0}], "matchResults": [{"resultTypeKind": "After90Minutes", "pointsTeam1": 1, "pointsTeam2": 0}]}
+        games = {"/bl1": [m(1, "Bayern"), m(5, "Leipzig"), m(5, "Freiburg", True)], "/ucl": [m(*g) for g in ucl]}
+        with patch.object(updater, "_openliga_json", side_effect=lambda path: games[path[path.rindex("/"):]]):
+            return {r["h"]: r["s"] for r in updater.openliga_live(now.astimezone(updater.BAKU).date().isoformat(), now)}
+
+    def test_the_fallback_reads_a_game_that_runs_past_baku_midnight(self):
+        """2026-11-30: gün Bakı vaxtı ilədir, Avropanın axşam oyunu isə gecəyarısını keçir (Bundesliqa 20:30 CET = Bakı 23:30). Belə
+        oyun 00:00-dan sonra «dünənki» sayılıb ehtiyat mənbədən oxunmurdu: hesabı donurdu, günün ilk sorğusunda fayla düşmürdü."""
+        utc = lambda h, mi: datetime.datetime(2026, 11, 28, h, mi, tzinfo=datetime.timezone.utc)
+        both = {"Bayern": "live", "Freiburg": "ft"}
+        # Bakı 00:00, 00:30, 00:59 (ilin son gecəsi də): 1 saat əvvəl başlamış oyun dünənə düşür və gedir — turnirin dünənki günü oxunur.
+        for now in (utc(20, 0), utc(20, 30), utc(20, 59), datetime.datetime(2026, 12, 31, 20, 30, tzinfo=datetime.timezone.utc)):
+            with self.subTest(baki=now.astimezone(updater.BAKU).strftime("%d.%m %H:%M")):
+                self.assertEqual(self.fallback(now), both)
+        # Bakı 23:59 və 12:00: hər üç oyun bu gündədir — cavab eynidir.
+        for now in (utc(19, 59), utc(8, 0)):
+            with self.subTest(baki=now.astimezone(updater.BAKU).strftime("%H:%M")):
+                self.assertEqual(self.fallback(now), both)
+        # Bakı 01:00 və 03:59: gedən oyun artıq bu gün başlayıb, dünən başlamış davam edən oyun yoxdur — dünənki gün oxunmur.
+        for now in (utc(21, 0), utc(23, 59)):
+            with self.subTest(baki=now.astimezone(updater.BAKU).strftime("%H:%M")):
+                self.assertEqual(self.fallback(now), {"Bayern": "live"})
+        # Dünənki gün yalnız oyunu hələ davam edən (son 4 saatda başlamış) turnir üçün oxunur: ÇL-in dünən günorta bitmiş oyunu qayıtmır,
+        # 2 saat əvvəl başlamışı isə qayıdır.
+        self.assertNotIn("Inter", self.fallback(utc(20, 30), ucl=[(8, "Inter", True)]))
+        self.assertEqual(self.fallback(utc(20, 30), ucl=[(8, "Inter", True), (2, "Real Madrid")]).get("Real Madrid"), "live")
+        self.assertEqual(self.fallback(utc(20, 30), ucl=[(8, "Inter", True), (2, "Real Madrid")]).get("Inter"), "ft", "turnirin günü bütöv qaytarılır")
+        # Yazı yolu: gecəyarısından sonrakı ilk sorğuda əsas mənbə cavab vermir — gedən oyun fayla düşür, dünənki günün qalan sətirləri
+        # (başqa turnir) silinmir, eyni oyun iki dəfə yazılmır.
+        now = utc(20, 30)
+        iso = lambda hours_ago: (now - datetime.timedelta(hours=hours_ago)).isoformat(timespec="seconds")
+        old = [{"c": "BL1", "t": iso(1), "s": "live", "h": "FC Bayern", "a": "Qonaq", "hs": 0, "as": 0},
+               {"c": "PL", "t": iso(3), "s": "ft", "h": "Arsenal", "a": "Chelsea", "hs": 2, "as": 0}]
+        fresh = [{"c": "BL1", "t": iso(1), "s": "live", "h": "Bayern", "a": "Qonaq", "hs": 1, "as": 0}]
+        self.assertEqual([(r["c"], r["h"], r.get("hs")) for r in updater.merge_live_fallback(old, fresh)], [("PL", "Arsenal", 2), ("BL1", "Bayern", 1)])
 
     def test_no_key_no_request_no_file(self):
         with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {"FOOTBALL_DATA_KEY": "", "API_FOOTBALL_KEY": ""}), \

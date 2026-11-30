@@ -85,6 +85,39 @@ class StoryPagesTest(unittest.TestCase):
                 updater.write_story_pages([], now=updater.time.time() + 31 * 86400)
                 self.assertFalse((pathlib.Path(tmp) / 'xeber' / ('1' * 16)).exists(), '30 gündən sonra silinir')
 
+    def test_a_written_page_is_checked_again_when_the_rule_changes(self):
+        """QIRMIZI XƏTT 2 (kod auditi 2026-11-29): səhifə yazılanda qapıdan keçir və 30 gün saytda qalır. Qayda sonradan dəyişəndə
+        (mənbə siyahıdan çıxır) lentdən çıxmış xəbərin səhifəsi yenidən yoxlanmırdı. İndi səhifənin öz sətri hər dövrə (hissə-hissə)
+        bugünkü qaydadan keçir: alt mənbəsi düşən səhifə yenidən yazılır, özü keçməyən səhifə silinir."""
+        cp, sid, other = updater.content_policy, '7' * 16, '8' * 16
+        allowed = cp.source_allowed
+        with tempfile.TemporaryDirectory() as tmp, patch.object(updater, 'STORY_DIR', pathlib.Path(tmp) / 'xeber'):
+            page = pathlib.Path(tmp) / 'xeber' / sid / 'index.html'
+            updater.write_story_pages([self.story(sid), self.story(other)])
+            self.assertEqual(updater.write_story_pages([])[sid][1], 4, 'xəbər lentdən çıxıb, səhifəsi qalır: 4 mənbə')
+            self.assertIn('axar.az/x/', page.read_text(encoding='utf-8'))
+            # 1. Axar.az siyahıdan çıxır: səhifə yenidən yazılır, mənbə səhifədə və sayda qalmır
+            with patch.object(cp, 'source_allowed', lambda s, u: 'axar.az' not in (u or '') and allowed(s, u)):
+                index = updater.write_story_pages([])
+            text = page.read_text(encoding='utf-8')
+            self.assertNotIn('axar.az', text)
+            self.assertIn('3 mənbə', text)
+            self.assertEqual((index[sid][1], index[sid][3]), (3, updater.STORY_VER))
+            self.assertIn('report.az/x/', text, 'qalan mənbələr yerindədir')
+            # 2. Əsas mənbə (APA) siyahıdan çıxır: hər iki səhifə və siyahıdakı sətirlər silinir
+            with patch.object(cp, 'source_allowed', lambda s, u: 'apa.az' not in (u or '') and allowed(s, u)):
+                index = updater.write_story_pages([])
+            self.assertEqual(index, {})
+            self.assertFalse(page.exists())
+            self.assertFalse((pathlib.Path(tmp) / 'xeber' / other).exists())
+            self.assertEqual(updater.json.loads((pathlib.Path(tmp) / 'xeber' / 'index.json').read_text(encoding='utf-8')), {})
+
+    def test_the_recheck_walks_the_whole_list_in_slices(self):
+        self.assertGreaterEqual(updater.STORY_RECHECK, 1000, '22 min səhifə bir saata yaxın müddətdə tam dövr edir')
+        src = __import__('inspect').getsource(updater.write_story_pages)
+        self.assertIn('int(now // 240) % (len(ids) // STORY_RECHECK + 1) * STORY_RECHECK', src, 'hər dövrə siyahının növbəti hissəsi')
+        self.assertNotIn('fetch(', src, 'şəbəkə sorğusu yoxdur')
+
     def test_story_pages_are_in_the_sitemap_and_linked_from_their_section(self):
         sid = '4' * 16
         with tempfile.TemporaryDirectory() as tmp:
@@ -177,6 +210,32 @@ class DigestTest(unittest.TestCase):
                 archive = (pathlib.Path(tmp) / 'icmal' / 'index.html').read_text(encoding='utf-8')
                 self.assertIn(f'<link rel="canonical" href="{updater.SITE}icmal/" />', archive)
                 self.assertIn('icmal/2026-11-06-seher/', archive)
+
+    def test_a_story_the_owner_removed_does_not_stay_in_a_written_edition(self):
+        """QIRMIZI XƏTT 2 (kod auditi 2026-11-29): buraxılış bir dəfə yazılır və 90 gün qalır; sahibin sonradan çıxardığı xəbər
+        icmalın səhifəsində və index.json-da qalırdı. Belə buraxılış silinir; vaxtı keçməyibsə həmin xəbərsiz yenidən yazılır."""
+        import datetime
+        nine = datetime.datetime(2026, 11, 6, 9, 5, tzinfo=updater.BAKU).timestamp()
+        arts = [self.art(f'{i:016x}', 5, 1 + i * 0.5) for i in range(14)]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(updater, 'DIGEST_DIR', pathlib.Path(tmp) / 'icmal'):
+            first = updater.write_digest(arts, {}, now=nine)[0]
+            page = pathlib.Path(tmp) / 'icmal' / first['slug'] / 'index.html'
+            victim = first['ids'][0]
+            title = next(a['title'] for a in arts if a['id'] == victim)
+            self.assertIn(title, page.read_text(encoding='utf-8'))
+            left = [a for a in arts if a['id'] != victim]   # çıxarılan xəbər lentdə də yoxdur (content_policy.enforce)
+            with patch.object(updater, 'removed_ids', return_value={victim}):
+                again = updater.write_digest(left, {}, now=nine + 1800)
+                self.assertEqual([e['slug'] for e in again], [first['slug']], 'vaxtı keçməyib: buraxılış yenidən yazılır')
+                self.assertNotIn(victim, again[0]['ids'])
+                self.assertNotIn(title, page.read_text(encoding='utf-8'))
+                self.assertNotIn(title, (pathlib.Path(tmp) / 'icmal' / 'index.json').read_text(encoding='utf-8'))
+                other = again[0]['ids'][0]
+            with patch.object(updater, 'removed_ids', return_value={other}):
+                late = updater.write_digest(left, {}, now=nine + (updater.DIGEST_LATE_H + 1) * 3600)
+            self.assertEqual(late, [], 'vaxtı keçib: buraxılış bütöv silinir')
+            self.assertFalse(page.exists())
+            self.assertEqual(updater.json.loads((pathlib.Path(tmp) / 'icmal' / 'index.json').read_text(encoding='utf-8')), [])
 
     def test_evening_edition_does_not_repeat_the_morning(self):
         import datetime

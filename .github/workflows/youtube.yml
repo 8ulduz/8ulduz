@@ -128,6 +128,7 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          VIDEO_MENBE: ${{ vars.VIDEO_MENBE }}   # 1 — təsvirdə «Mənbə: …» qayıdır (sahib, 2026-11-29: standartda yoxdur)
           YOUTUBE: ${{ vars.YOUTUBE }}
           YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY }}
           YOUTUBE_MAX_DAY: ${{ vars.YOUTUBE_MAX_DAY }}
@@ -137,6 +138,13 @@ jobs:
           YOUTUBE_NOTIFY: ${{ vars.YOUTUBE_NOTIFY }}
           # YouTube-a getməyən növlər (standart: maraqli,valyuta,bazar,icmal,dunya,x; «-» — hamısı gedir) və şərh (0 — yazılmır).
           YOUTUBE_ATLA: ${{ vars.YOUTUBE_ATLA }}
+          # Hesab videosu (video-hesab.cjs): söndürmə HESAB_YOUTUBE=0; YouTube siqnal verəndə özü dayanır, açmaq — HESAB_YOUTUBE_ACIQ=<dayanmanın nömrəsi>.
+          HESAB_YOUTUBE: ${{ vars.HESAB_YOUTUBE }}
+          HESAB_YOUTUBE_ACIQ: ${{ vars.HESAB_YOUTUBE_ACIQ }}
+          # 2026-11-30: siqnal gələndə həmin növ (hesab, x, dunya) və ya mənbə (kanal:<sayt>, menbe:<mənbə>) dayanır; açmaq — YOUTUBE_ACIQ=<nömrə>.
+          YOUTUBE_ACIQ: ${{ vars.YOUTUBE_ACIQ }}
+          # Kanalın öz 24 saatlıq yükləmə həddi (standart 10, uploadLimitExceeded-dən öyrənilir); növbə pillələri youtube.cjs novbeReason.
+          YOUTUBE_KANAL_HEDD: ${{ vars.YOUTUBE_KANAL_HEDD }}
           YOUTUBE_SERH: ${{ vars.YOUTUBE_SERH }}
         run: node .github/scripts/youtube.cjs post youtube-in
       - name: Saxla

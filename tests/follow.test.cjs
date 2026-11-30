@@ -144,3 +144,11 @@ test('owner 2026-11-10: TikTok account in the follow panel, opened in the TikTok
   assert.match(appIntent('https://www.tiktok.com/@8ulduz.az', 'tiktok', 'Linux; Android 14'), /package=com\.zhiliaoapp\.musically/);
   assert.deepEqual(followLinks({follow:{tiktok:'https://evil.example/@8ulduz.az'}}), [], 'yad host qəbul edilmir');
 });
+
+test('owner 2026-11-30: the YouTube button subscribes in one tap (sub_confirmation=1); the panel stays a lazy module', async () => {
+  const {followLinks, appIntent} = await ready;
+  const [yt] = followLinks({follow:{youtube:'https://www.youtube.com/@8ULDUZ'}});
+  assert.equal(yt.href, 'https://www.youtube.com/@8ULDUZ?sub_confirmation=1');
+  assert.equal(followLinks({follow:{youtube:'https://www.youtube.com/@8ULDUZ?sub_confirmation=1'}})[0].href, 'https://www.youtube.com/@8ULDUZ?sub_confirmation=1', 'iki dəfə yazılmır');
+  assert.match(appIntent(yt.href, 'youtube', 'Linux; Android 14'), /^intent:\/\/www\.youtube\.com\/@8ULDUZ\?sub_confirmation=1#Intent;.*package=com\.google\.android\.youtube/, 'Android-də YouTube tətbiqində abunə pəncərəsi');
+});

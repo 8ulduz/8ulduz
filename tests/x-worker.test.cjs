@@ -214,7 +214,7 @@ test("x-worker: the minute channel is asked with the same path scheme pipeline.s
 });
 
 // Sürət müqaviləsi (2026-11-09): Worker-in gecikməsi demək olar ki, tamamilə yuxarı sorğulardır — sayı pinlənir.
-test("x-worker speed contract: upstream work per request is bounded — 1 fetch when the static page exists, exactly 8 (two parallel waves) otherwise, 0 for a reader's browser", async () => {
+test("x-worker speed contract: upstream work per request is bounded — 1 fetch when the static page exists, exactly 9 (two parallel waves) otherwise, 0 for a reader's browser", async () => {
   const w = await load();
   const page = `<!doctype html>\n<html lang="az"><head><meta property="og:title" content="N" /><meta property="og:url" content="https://8ulduz.az/x/${ID}" /></head></html>\n`;
   const ask = (ua, extra = {}) => w.default.fetch(new Request(`https://www.8ulduz.az/${ID}?h=26110813`, { headers: { "user-agent": ua, ...extra } }), {}, { waitUntil() {} });
@@ -224,7 +224,7 @@ test("x-worker speed contract: upstream work per request is bounded — 1 fetch 
     assert.equal(seen.length, 1, ua + ": statik səhifə varsa bir yuxarı sorğu");
     seen = world({}); memoryCache();
     assert.equal((await ask(ua)).status, 302);
-    assert.equal(seen.length, 8, ua + ": statik səhifə + 4 dəqiqə + 3 lent faylı, iki paralel dalğa — dördüncü lent və ya ardıcıl gözləmə əlavə etməyin");
+    assert.equal(seen.length, 9, ua + ": statik səhifə + (4 dəqiqə + 3 lent faylı + saytın xəbər səhifəsi — 2026-11-30, köhnə xəbər), iki paralel dalğa — dördüncü lent və ya ardıcıl gözləmə əlavə etməyin");
   }
   const seen = world({}); memoryCache();
   const r = await ask("Mozilla/5.0 (Linux; Android 14) Chrome/130.0 Mobile Safari/537.36", { "sec-fetch-dest": "document", "sec-fetch-mode": "navigate" });
@@ -352,4 +352,26 @@ test("x-worker .well-known: when the site fails (5xx, timeout, broken JSON) the 
   // Başqa /.well-known/ yolları əvvəlki kimidir (yalnız iki fayl).
   world({});
   assert.equal((await call(w, "https://www.8ulduz.az/.well-known/security.txt")).status, 302);
+});
+
+// 2026-11-30 paylaşım auditi: lentdən çıxmış köhnə xəbərin keçidi (YouTube təsvirindəki 15 keçidin 10-u) robota 302 → baş səhifənin
+// kartı verirdi. Saytın daimi xəbər səhifəsi (/xeber/<id>/) var — kart ondan qurulur; oxucu yenə dərhal sayta.
+test("x-worker 2d: an old story that left every feed gets its card from the site's own article page (/xeber/<id>/)", async () => {
+  const w = await load();
+  const art = `<!doctype html>\n<html lang="az"><head><meta property="og:title" content="Əfqanıstanda partlayış &amp; 7 ölü" />\n<meta property="og:description" content="Əfqanıstanda partlayış &amp; 7 ölü" />\n<meta property="og:image" content="https://crossmedia.az/a.jpeg" />\n<meta property="article:published_time" content="2026-11-28T10:35:00+00:00" /></head><body></body></html>\n`;
+  world({ [`https://8ulduz.az/xeber/${ID}/`]: () => html(200, art) }); memoryCache();
+  const r = await w.default.fetch(new Request(`https://www.8ulduz.az/${ID}?h=26112810`, { headers: { "user-agent": "facebookexternalhit/1.1" } }), {}, { waitUntil() {} });
+  assert.equal(r.status, 200);
+  const b = await r.text();
+  assert.ok(b.includes('<meta property="og:title" content="Əfqanıstanda partlayış &amp; 7 ölü" />'), b);
+  assert.ok(b.includes(`<meta property="og:image" content="https://www.8ulduz.az/i/${ID}.jpg" />`), "şəkil bu serverdən");
+  assert.ok(b.includes('<meta property="og:description" content="8ulduz · 2026-11-28" />'), "təsvir başlığın təkrarıdırsa yazılmır");
+  assert.ok(!b.includes("sessionStorage"), "natamam sətir sayta ötürülmür");
+  assert.ok(b.includes(`location.replace("https://8ulduz.az/#/xeber/${ID}?b=&h=26112810")`));
+  // Şəkil də həmin səhifədən.
+  const { articleRow } = w;
+  assert.equal((await articleRow(ID)).imageUrl, "https://crossmedia.az/a.jpeg");
+  // 404.html (200 ilə də gəlsə) və baş səhifə sayılmır.
+  world({ [`https://8ulduz.az/xeber/${ID}/`]: html(200, '<html lang="az"><head><meta property="og:title" content="8ulduz — Son xəbərlər" /></head></html>') });
+  assert.equal(await articleRow(ID), null);
 });

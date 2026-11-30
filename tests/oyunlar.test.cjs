@@ -14,6 +14,7 @@ const read = f => fs.readFileSync(path.join(root, f), "utf8");
 const fix = f => JSON.parse(read("tests/fixtures/canli_liqa/" + f));
 const mod = () => import(pathToFileURL(path.join(root, "assets/oyunlar.js")).href);
 const T = s => Date.parse(s);
+const { istinad } = require("./qabiq.cjs");
 
 test("oyunlar: «isti» liqa qaydası updater.py ilə eynidir (30 dəq əvvəl — 4 saat sonra; saatsız oyun o gecə)", async () => {
   const { windowOf, hot } = await mod();
@@ -75,19 +76,24 @@ test("oyunlar: 22:12 — oyunlar bitəndə «Canlı» yoxdur, hesab «Bitdi» il
 test("oyunlar: qayda bütün turnirlərdə eynidir — saytdakı hər liqanın faylı eyni blokla çəkilir", async () => {
   const { block } = await mod();
   const index = JSON.parse(read("data/futbol/index.json"));
-  let shown = 0;
+  let checked = 0;
   for (const l of index.leagues) {
     const file = path.join(root, "data/futbol", l.id + ".json");
     if (!fs.existsSync(file)) continue;
     const doc = JSON.parse(fs.readFileSync(file, "utf8"));
     const html = block(doc, { now: T("2026-11-25T21:40:00Z") });
-    if ((doc.games || []).some(g => g.date && g.home && g.away)) {
-      assert.ok(html.includes(`data-oy="${l.id}"`), `${l.id}: oyunları var, blok çıxmalıdır`);
-      shown++;
-    } else assert.equal(html, "", `${l.id}: oyun yoxdur — blok yoxdur`);
+    if ((doc.games || []).some(g => g.date && g.home && g.away)) assert.ok(html.includes(`data-oy="${l.id}"`), `${l.id}: oyunları var, blok çıxmalıdır`);
+    else assert.equal(html, "", `${l.id}: oyun yoxdur — blok yoxdur`);
     assert.ok(!/<script|javascript:/i.test(html), l.id);
+    checked++;
   }
-  assert.ok(shown >= 40, `blok ${shown} turnirdə`);
+  // Say canlı məlumatın mövsümündən asılı olmamalıdır: əvvəl «oyunu olan ≥ 40 turnir» sayılırdı (2026-11-29: 49 fayldan 43-ü; mövsüm
+  // bitib 4 liqanın təqvimi boşalsa, test kodla bağlı olmayan səbəbdən düşərdi). İndi sayılan yoxlanan fayldır — saytın liqa siyahısı;
+  // «oyunu var → blok çıxır» qolunun boş keçmədiyini sabit nümunə təmin edir (yuxarıdakı testlərin ÇL faylı).
+  assert.ok(checked >= 40, `qayda ${checked} turnirin faylında yoxlandı`);
+  const cl = fix("cl.json");
+  assert.ok(cl.games.some(g => g.date && g.home && g.away) && block(cl, { now: T("2026-11-25T21:40:00Z") }).includes('data-oy="cl"'), "sabit nümunə: oyunu olan liqada blok çıxır");
+  assert.equal(block({ ...cl, games: [] }, { now: T("2026-11-25T21:40:00Z") }), "", "sabit nümunə: oyunsuz liqada blok yoxdur");
 });
 
 test("oyunlar: isti liqa dəqiqəlik canlı kanaldan oxunur, soyuq liqaya sorğu getmir", async () => {
@@ -118,7 +124,10 @@ test("oyunlar: isti liqa dəqiqəlik canlı kanaldan oxunur, soyuq liqaya sorğu
 test("oyunlar: sürət — tənbəl moduldur, ilk açılışa düşmür, yerləşdirmə oxumur, büdcəyə sığır", () => {
   const src = read("assets/oyunlar.js"), app = read("assets/app.js"), sw = read("sw.js"), budce = JSON.parse(read("tests/budce.json"));
   assert.ok(Buffer.byteLength(src) < budce.kod["tenbel.js"], "tənbəl modul büdcəsi");
-  assert.ok(!app.includes("oyunlar.js") && !read("index.html").includes("oyunlar") && !sw.includes("oyunlar"), "app.js, index.html, service worker onu bilmir");
+  // index.html-in hazır ilk ekranını bot hər 10 dəqiqədə xəbər başlıqları ilə yazır: «oyunlar» adi sözdür (2026-11-29: ilk ekranda
+  // «…oyunları…» başlığı olanda bu test bütün PR-ları qırmızı etdi). Modulun faylı bütün səhifədə, söz yalnız sabit qabıqda axtarılır.
+  const index = read("index.html");
+  assert.ok(!app.includes("oyunlar.js") && !istinad(index, "oyunlar") && !sw.includes("oyunlar"), "app.js, index.html, service worker onu bilmir");
   for (const f of ["assets/komanda.js", "assets/futbol.js"]) assert.equal(read(f).split('import("./oyunlar.js")').length - 1, 1, f + " modulu bir yerdən yükləyir");
   assert.ok(!/getBoundingClientRect|offset(?:Top|Left|Width|Height)|client(?:Width|Height)|inner(?:Width|Height)|scroll[XY]|getComputedStyle/.test(src), "çəkilişdə yerləşdirmə oxuması yoxdur");
   assert.ok(!/setInterval/.test(src), "dövri iş yalnız blok səhifədə olanda (setTimeout + querySelector)");
@@ -159,4 +168,71 @@ test("oyunlar: futbol blokunda fayl gələndə yalnız blok yerində dəyişir �
     assert.equal(files().length, 1, "fayl bir dəfə (isti saatda canlı nüsxə də soruşula bilər)");
     assert.equal(league("../x"), null);
   } finally { globalThis.fetch = real.fetch; if (real.document === undefined) delete globalThis.document; else globalThis.document = real.document; }
+});
+
+// Audit 2026-11-29: futbol bloku (oyunlar.js FILES) və komanda səhifəsi (komanda.js S.tmFiles) eyni 40–86 KB-lıq liqa faylını ayrı-ayrı
+// saxlayır, cədvəldən liqa və ya komanda səhifəsinə (və əksinə) keçəndə yenidən yükləyirdi.
+test("oyunlar audit 2026-11-29: the league file is shared both ways — what the team page loaded serves the football block, what the block loaded serves the team page", async () => {
+  const m = await import(pathToFileURL(path.join(root, "assets/oyunlar.js")).href + "?paylas=1");
+  const doc = { id: "sinaq-liqa", name: "Sınaq", games: [{ home: "a", away: "b", date: "2020-01-01T10:00:00Z", played: true, hs: 1, as: 0 }], groups: [] };
+  assert.equal(m.peek("data/futbol/sinaq-liqa.json"), null, "hələ heç kim gətirməyib");
+  const was = globalThis.fetch; let asked = 0;
+  globalThis.fetch = async () => { asked++; throw Error("şəbəkə yoxdur"); };
+  try {
+    assert.equal(m.use(doc), doc, "isti olmayan fayl olduğu kimi qayıdır");
+    const got = m.peek("data/futbol/sinaq-liqa.json");
+    assert.ok(got && got.doc === doc && got.failed === false && Date.now() - got.at < 1000, "komanda səhifəsi üçün: { at, doc, failed }");
+    assert.ok(m.league("sinaq-liqa"), "futbol bloku faylı hazır tapır");
+    assert.equal(asked, 0, "şəbəkəyə sorğu getmir");
+  } finally { globalThis.fetch = was; }
+  for (const p of ["data/futbol/yoxdur.json", "data/futbol/../x.json", "sinaq-liqa", "data/futbol/SINAQ.json", ""]) assert.equal(m.peek(p), null, p);
+  const src = read("assets/oyunlar.js");
+  assert.ok(src.includes('`[data-oy="${watch.id}"],.tm-games`'), "komanda səhifəsində (data-oy yoxdur) canlı sayğac dayanmır");
+  assert.ok(read("assets/komanda.js").includes("let f = files.get(path) || S.oyun?.peek?.(path);"), "komanda.js paylaşılan faylı soruşur");
+});
+
+// Audit 2026-11-29: «Bütün oyunlar» pəncərəsində oyuna basanda keçid pəncərənin tarixçə addımının ÜSTÜNƏ yazılırdı — sonra «geri» bir dəfə
+// boşa gedirdi (eyni ünvan, pəncərəsiz). İndi əvvəl pəncərənin addımı geri alınır, sonra keçid edilir.
+test("oyunlar audit 2026-11-29: a game picked inside the «all games» sheet leaves no dead Back step; ✕ and the Back button close it as before", async () => {
+  const m = await import(pathToFileURL(path.join(root, "assets/oyunlar.js")).href + "?sheet=1");
+  const saved = {}; for (const k of ["document", "history", "location", "addEventListener"]) saved[k] = Object.getOwnPropertyDescriptor(globalThis, k);
+  const open = () => {
+    const win = [], stack = [{ url: "#/komanda/premyer-liqa/qarabag", state: null }]; let at = 0, dlg;
+    const fire = type => win.filter(l => l.type === type && !l.off).slice().forEach(l => { if (l.once) l.off = true; l.fn(); });
+    const location = { get href() { return stack[at].url; }, get hash() { return stack[at].url; }, set hash(v) { stack.length = at + 1; stack.push({ url: v, state: null }); at++; fire("hashchange"); } };
+    const history = { get state() { return stack[at].state; }, pushState(state, _, url) { stack.length = at + 1; stack.push({ url, state }); at++; }, back() { if (at > 0) { const was = stack[at].url; at--; fire("popstate"); if (stack[at].url !== was) fire("hashchange"); } } };
+    const document = { body: { append() {} }, createElement: tag => { assert.equal(tag, "dialog"); const on = {}; return dlg = { on, open: false, addEventListener: (t, f) => { on[t] = f; }, showModal() { this.open = true; }, close() { if (this.open) { this.open = false; on.close(); } }, remove() { this.removed = true; } }; } };
+    const addEventListener = (type, fn, o = {}) => { const l = { type, fn, once: !!o.once }; win.push(l); o.signal?.addEventListener("abort", () => { l.off = true; }); };
+    for (const [k, v] of Object.entries({ document, history, location, addEventListener })) Object.defineProperty(globalThis, k, { value: v, configurable: true, writable: true });
+    m.sheet({ title: "Qarabağ: bütün oyunlar", html: "<a class=\"tm-game\" href=\"#/komanda/premyer-liqa/sabah\">oyun</a>" }, s => String(s));
+    return { stack, get at() { return at; }, get dlg() { return dlg; }, history, live: () => win.filter(l => !l.off).length };
+  };
+  const urls = h => h.stack.map(e => e.url + (e.state ? "*" : ""));
+  try {
+    let h = open();
+    assert.ok(h.dlg.open && h.dlg.innerHTML.includes("Qarabağ: bütün oyunlar") && h.dlg.className === "tm-sheet");
+    assert.deepEqual(urls(h), ["#/komanda/premyer-liqa/qarabag", "#/komanda/premyer-liqa/qarabag*"], "pəncərə tarixçəyə bir addım qoyur");
+    // pəncərədəki oyuna basılır
+    let stopped = false;
+    h.dlg.on.click({ target: { closest: s => s === "a[href^='#']" ? { getAttribute: () => "#/komanda/premyer-liqa/sabah" } : null }, preventDefault() { stopped = true; } });
+    assert.ok(stopped && !h.dlg.open && h.dlg.removed);
+    assert.deepEqual(urls(h), ["#/komanda/premyer-liqa/qarabag", "#/komanda/premyer-liqa/sabah"], "pəncərənin addımı qalmır: komanda → digər komanda");
+    assert.equal(h.at, 1);
+    h.history.back();
+    assert.equal(h.stack[h.at].url, "#/komanda/premyer-liqa/qarabag", "bir «geri» əvvəlki komandaya qaytarır (boşa getmir)");
+    assert.equal(h.live(), 0, "dinləyicilər sökülüb");
+    // ✕ düyməsi
+    h = open();
+    h.dlg.on.click({ target: { closest: s => s === "[data-tm-close]" ? {} : null }, preventDefault() {} });
+    assert.ok(!h.dlg.open); assert.equal(h.at, 0, "✕: pəncərənin addımı geri alınır, ünvan dəyişmir"); assert.equal(h.live(), 0);
+    // telefonun «geri» düyməsi
+    h = open();
+    h.history.back();
+    assert.ok(!h.dlg.open && h.dlg.removed); assert.equal(h.at, 0, "«geri»: pəncərə bağlanır, ikinci addım atılmır"); assert.equal(h.live(), 0);
+    // boş pəncərə açılmır
+    assert.equal(m.sheet(null, String), undefined);
+  } finally { for (const [k, d] of Object.entries(saved)) { if (d) Object.defineProperty(globalThis, k, d); else delete globalThis[k]; } }
+  const km = read("assets/komanda.js");
+  assert.ok(km.includes('if (e.target.closest?.("[data-tm-sheet]")) { const O = oyun(); O ? O.sheet(S.teamSheet, esc) : S.oyunP?.then(() => S.oyun?.sheet(S.teamSheet, esc)); }'), "komanda.js pəncərəni oyunlar.js-dən açır (modul hələ gəlməyibsə gələndə)");
+  assert.ok(!km.includes("function openSheet"), "köhnə nüsxə qalmayıb");
 });

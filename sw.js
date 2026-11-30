@@ -201,6 +201,14 @@ async function izOf(text) { // .github/kicilt/kod.cjs iz ilə eyni
     return btoa(String.fromCharCode(...d.subarray(0, 12))).replace(/\+/g, "-").replace(/\//g, "_");
   } catch { return null; }
 }
+// Xəbər səhifələri (xeber/<id>/) kod keşində ən çox PAGES_MAX qalır, ən köhnələri silinir (docs/sw-versiyalar.md «Xəbər səhifələri»).
+const PAGE = /\/xeber\/[0-9a-f]{16}\/$/, PAGES_MAX = 40;
+async function trimPages(cache) {
+  try {
+    const pages = (await cache.keys()).filter((r) => PAGE.test(new URL(r.url).pathname));
+    for (const r of pages.slice(0, -PAGES_MAX)) await cache.delete(r);
+  } catch {}
+}
 async function cachedShell(req, event) {
   const cache = await caches.open(STATIC);
   // Açar həmişə yalnız yoldur (naviqasiya da, kod faylı da): ?utm_source=… və ya app.js?c=… kimi sorğu öz nüsxəsini
@@ -229,6 +237,7 @@ async function cachedShell(req, event) {
     const copy = fresh.clone(), text = savedText && CODE_FILE.test(path) ? fresh.clone().text() : null; // surətlər gövdə səhifəyə verilməzdən əvvəl
     const changed = !!text && (await savedText) !== (await text);
     await cache.put(key, copy).catch(() => {});
+    if (PAGE.test(path)) await trimPages(cache);
     if (changed && tell) for (const client of await self.clients.matchAll({ type: "window" })) client.postMessage({ type: "shell-updated" });
     return fresh;
   });

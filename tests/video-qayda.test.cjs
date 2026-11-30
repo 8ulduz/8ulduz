@@ -115,11 +115,17 @@ test("media qaydası: VS.checkText runs it on the title plus the voice text (sit
   try { assert.equal(VQ.yoxla("Sumqayıtda 15 yaşlı Əli Məmmədov bıçaqlanıb. Qatil saxlanılıb. Blyat.", DL.dil("xx")), ""); }
   finally { if (keep === undefined) delete process.env.VIDEO_DIL_QOVLUQ; else process.env.VIDEO_DIL_QOVLUQ = keep; }
   assert.deepEqual(Object.keys(DL.dil("az").qayda).sort(), ["ad", "azyasli", "etiket", "hadise", "hokm", "intihar", "soyus", "usul"]);
-  // Mətni yoxlayan hər yol checkText-dən keçir: xəbər (ssenari), dünya (sec), X (xMetn), kanal (metnYaz).
-  assert.match(read(".github/scripts/video-ssenari.cjs"), /checkText\(text, `\$\{source\}\\n\$\{clean\(a\.title\)\}`, a, policy\)/);
+  // Mətni yoxlayan hər yol checkText-dən keçir: xəbər (ssenari), dünya (sec), X (xMetn), kanal (metnYaz). 2026-11-29-dan çağırış dil
+  // dövrəsinin içindədir (VS.dilDovresi: mətn Gemini-yə şübhəli sözlərlə qayıdanda bütün yoxlamalar yenidən işləyir).
+  const vs = read(".github/scripts/video-ssenari.cjs");
+  assert.match(vs, /const src = `\$\{source\}\\n\$\{clean\(a\.title\)\}`;/);
+  assert.match(vs, /dilDovresi\(clean\(a\.title\), text, src, \(b, t\) => checkText\(t, src, a, policy\)/);
   const vd = read(".github/scripts/video-dunya.cjs"), vk = read(".github/scripts/video-kanal.cjs");
-  assert.ok(/VS\.checkText\(text, c\.source, az, policy\)/.test(vd) && /VS\.checkText\(text, `\$\{esli\} \$\{izah\}`, a, policy, X_HED\)/.test(vd));
-  assert.match(vk, /VS\.checkText\(text, `\$\{c\.metn\}\\n\$\{c\.esli\}`, a, policy, HED\)/);
+  // menbe: paylaşımın mətni + izah + danışığın yazısı; dilMenbe: paylaşımın mətni + danışığın yazısı (2026-11-29).
+  assert.ok(/VS\.checkText\(text, c\.source, azOf\(title, text\), policy\)/.test(vd) && /VS\.checkText\(t, menbe, \{ \.\.\.a, title: b \}, policy, \{ \.\.\.X_HED, dilMenbe \}\)/.test(vd));
+  assert.match(vk, /VS\.checkText\(text, `\$\{c\.metn\}\\n\$\{c\.esli\}`, aOf\(title, text\), policy, HED\)/);
+  for (const [ad, src] of [["video-dunya.cjs", vd], ["video-kanal.cjs", vk], ["video-hesab.cjs", read(".github/scripts/video-hesab.cjs")]])
+    assert.ok((src.match(/await VS\.dilDovresi\(/g) || []).length >= 1, ad + ": mətn dil dövrəsindən keçmir");
 });
 
 test("media qaydası: every Gemini text prompt (site news, world, X, kanal) carries the rule; the world and kanal prompts also refuse nudity", () => {
@@ -158,6 +164,10 @@ test("mənbə videosu kadrı: the generic check for world videos and site news w
   assert.match((await M.kadrYoxla(x, opt({ cilpaq: true, sebeb: "Çimərlikdə çılpaq adam" }))).dayan, /çılpaqlıq .*\(Çimərlikdə çılpaq adam\)/);
   assert.match((await M.kadrYoxla(x, opt({ usaq: true }))).dayan, /azyaşlı/);
   assert.deepEqual(await M.kadrYoxla(x, opt({}, { env: {} })), { kecdi: "GEMINI_API_KEY yoxdur" });
+  // Klip başlığın dediyini göstərmir (sahib, 2026-11-29; «Qarabağ» qələbəsi — kadrda «Sumqayıt»ın qolu): rədd, seçim başqa klipə baxır.
+  assert.deepEqual(await M.kadrYoxla(x, opt({ uygunsuz: true, sebeb: "kadrda rəqibin qolu" })), { dayan: "klip başlığın dediyini göstərmir (kadrda rəqibin qolu)", uygunsuz: true });
+  assert.deepEqual(await M.kadrYoxla({ ...x, futbol: true }, opt({ uygunsuz: true })), { ok: true }, "futbol montajı bütün qollardır — rəqibinki də");
+  assert.ok(M.KADR_PROMPT.includes('"uygunsuz": true') && M.KADR_PROMPT.includes("Əmin olmayanda false"));
   assert.match((await M.kadrYoxla(x, opt({}, { deps: { kadrlar: () => { throw new Error("ffmpeg yoxdur"); } } }))).kecdi, /kadrlar alınmadı: ffmpeg yoxdur/);
   assert.deepEqual(await M.kadrYoxla(x, opt({}, { deps: { kadrlar: () => [] } })), { kecdi: "kadr yoxdur" });
   assert.deepEqual(await M.kadrYoxla(x, opt(null)), { kecdi: "Gemini cavab vermir" });

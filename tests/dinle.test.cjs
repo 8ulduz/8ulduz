@@ -57,12 +57,14 @@ function fakeEnv(hasFile) {
   const fetchFn = async url => {
     fetched.push(url.split("?")[0]);
     if (url.includes("index.json")) return { ok: true, json: async () => ({ ids: hasFile ? ["aaaaaaaaaaaaaaaa", "cccccccccccccccc"] : [] }) };
+    if (url.includes("/ses?")) { if (!env.ses) throw Error("şəbəkə yoxdur"); return { ok: env.ses === 200, status: env.ses }; }   // «dinle» serverinin cavabı: 503 = səs hazırlanır (standart)
     return { ok: true, arrayBuffer: async () => new ArrayBuffer(8) };
   };
   class AudioCtor { constructor() { this.src = ""; els.push(this); } get currentSrc() { return this.src; } play() { played.push(this.src); return Promise.resolve(); } pause() {} }
   const synth = { getVoices: () => [{ name: "Google Türkçe", lang: "tr-TR", localService: true }], speak: u => spoken.push(u), cancel() {}, pause() {}, resume() {} };
   class Utterance { constructor(t) { this.text = t; } }
-  return { doc, fetchFn, AudioCtor, synth, Utterance, fetched, played, spoken, els, nav: {}, store: { getItem: () => null, setItem() {} } };
+  const env = { doc, fetchFn, AudioCtor, synth, Utterance, fetched, played, spoken, els, nav: {}, store: { getItem: () => null, setItem() {} }, ses: 503 };
+  return env;
 }
 const flush = async (n = 10) => { for (let k = 0; k < n; k++) await new Promise(r => setImmediate(r)); };
 const list = [{ id: "aaaaaaaaaaaaaaaa", title: "Xəbər bir", lang: "az" }, { id: "bbbbbbbbbbbbbbbb", title: "Xəbər iki", lang: "az" }, { id: "cccccccccccccccc", title: "Xəbər üç", lang: "az" }];
@@ -266,4 +268,98 @@ test("dinlə: a title with an apostrophe still stops at the end and still falls 
   env.els[0].onended(); await flush();
   assert.equal(states.at(-1).playing, false, "xəbər bitəndə düymə dayanır");
   p.stop();
+});
+
+// Audit 2026-11-29: səs elementi xətanın səbəbini demir, ona görə hər xəta (internet yoxdur, server çatmır, 404) «Səs hazırlanır…» yazısı ilə
+// 4 dəqiqəlik təkrar dövrəsinə girirdi; hazır fayl və ya cihazın səsi dərhal işləyə bilərdi. İndi ilk xətada server bir dəfə soruşulur.
+test("dinlə audit 2026-11-29: only a 503 waits for the voice — an unreachable server or another status falls back at once, a 200 retries at once", async t => {
+  const { createPlayer } = await load();
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const story = { ...list[0], title: "Klub prezidenti", source: "Sportinfo", sourceUrl: "https://www.sportinfo.az/1.html" };
+  const run = async ses => {
+    const env = fakeEnv(false), states = [];
+    env.ses = ses;
+    const p = createPlayer({ list: () => list, ...env, server: "https://dinle.example/ses", onState: s => states.push({ ...s }) });
+    await p.play(story);
+    env.els[0].onerror(); await flush(30);
+    return { env, states, server: env.played.filter(s => s.startsWith("https://dinle.example/")).length };
+  };
+  for (const ses of [0, 404, 500]) {
+    const { env, states, server } = await run(ses);
+    assert.ok(!states.some(s => s.msg === "Səs hazırlanır…"), `${ses}: gözləmə yazısı çıxmır`);
+    assert.equal(server, 1, `${ses}: server yenidən soruşulmur`);
+    assert.ok(env.spoken.length >= 1, `${ses}: cihazın səsi dərhal oxuyur`);
+    t.mock.timers.tick(3e4); await flush();
+    assert.equal(env.played.filter(s => s.startsWith("https://dinle.example/")).length, 1, `${ses}: 10 saniyəlik təkrar yoxdur`);
+  }
+  const busy = await run(503);
+  assert.equal(busy.states.at(-1).msg, "Səs hazırlanır…", "503: səs hazırlanır, gözlənilir (əvvəlki kimi)");
+  assert.equal(busy.env.spoken.length, 0);
+  assert.equal(busy.env.fetched.filter(u => u === "https://dinle.example/ses").length, 1, "server bir dəfə soruşulur");
+  busy.env.ses = 0; t.mock.timers.tick(1e4); await flush(30);
+  busy.env.els[0].onerror(); await flush(30);
+  assert.equal(busy.env.fetched.filter(u => u === "https://dinle.example/ses").length, 1, "sonrakı cəhdlərdə soruşulmur: gözləmə 503-dəndir");
+  assert.equal(busy.states.at(-1).msg, "Səs hazırlanır…");
+  const ready = await run(200);
+  assert.equal(ready.server, 2, "200: səs artıq hazırdır — dərhal yenidən");
+  assert.equal(ready.env.spoken.length, 0);
+});
+
+test("dinlə audit 2026-11-29: «next» after a story has ended continues from that story, not from the top of the list", async () => {
+  const { createPlayer } = await load();
+  const env = fakeEnv(true), p = createPlayer({ list: () => list, ...env });
+  const same = list.filter(x => (x.lang || "az") === (list[1].lang || "az"));
+  assert.ok(same.length >= 3, "sınaq siyahısında eyni dildə ən azı üç xəbər");
+  await p.play(same[1]);
+  p.stop();
+  assert.equal(p.id, undefined);
+  p.next(); await flush(30);
+  assert.ok(p.id && p.id !== same[0].id && p.id !== same[1].id, "son oxunandan sonrakı xəbər: " + p.id);
+});
+
+// 2026-11-29 (suret-worker təklifi, koordinator): düyməyə ilk toxunuşda Dinlə serverinə bağlantı açılsın — yalnız toxunuşda (modul o anda
+// yüklənir), ilk açılışa yeni sorğu yoxdur; ünvan config.js-dəndir və üçüncü tərəflər siyahısındadır.
+test("dinlə 2026-11-29: the module preconnects to the voice server when it loads (the finger touches «Dinlə»), never at startup", async () => {
+  const { preconnect } = await load();
+  const made = [], doc = { createElement: tag => ({ tag }), head: { append: l => made.push(l) } };
+  assert.equal(preconnect("https://dinle.8ulduz-az.workers.dev/ses", doc), "https://dinle.8ulduz-az.workers.dev");
+  assert.deepEqual(made, [{ tag: "link", rel: "preconnect", href: "https://dinle.8ulduz-az.workers.dev" }], "yalnız mənşə (yol yox)");
+  made.length = 0;
+  for (const bad of ["", undefined, "ses", null]) assert.equal(preconnect(bad, doc), "", "server yazılmayıbsa bağlantı açılmır: " + bad);
+  assert.equal(made.length, 0);
+  assert.equal(preconnect("https://dinle.8ulduz-az.workers.dev/ses", undefined), "", "sənədsiz mühitdə sınmır");
+  const src = fs.readFileSync(path.join(root, "assets/dinle.js"), "utf8");
+  assert.ok(/\npreconnect\(\);\n/.test(src), "modul yüklənən kimi (toxunuş anı)");
+  const cfg = fs.readFileSync(path.join(root, "assets/config.js"), "utf8"), host = new URL(cfg.match(/sesServer: "([^"]+)"/)[1]).hostname;
+  const third = JSON.parse(fs.readFileSync(path.join(root, "tests/fixtures/ucuncu-terefler.json"), "utf8"));
+  assert.equal(third[host]?.vaxt, "klik", host + " üçüncü tərəflər siyahısında «klik» kimi qeydlidir");
+  // ilk açılış: modul nə index.html-də, nə service worker-in ilkin keşində, nə də app.js-in açılış kodundadır — yalnız toxunuş və klikdə
+  const app = fs.readFileSync(path.join(root, "assets/app.js"), "utf8");
+  const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.ok(!index.includes("dinle.js") && !index.includes(host) && !fs.readFileSync(path.join(root, "sw.js"), "utf8").includes("dinle.js"), "index.html-də nə modul, nə serverin ünvanı var (hazır kartlardakı «Dinlə» düyməsi istisna)");
+  assert.ok(app.includes("['[data-act=\"dinle\"]', () => import(`${ASSET}dinle.js`).catch(() => {})]"), "toxunuş niyyəti modulu yükləyir");
+  assert.equal(app.split("import(`${ASSET}dinle.js`)").length - 1, 2, "app.js-də modul yalnız iki yerdə yüklənir: toxunuş niyyəti və klik");
+});
+
+// Audit 2026-11-29: iPhone cihazın səsini yalnız toxunuşun içində başladır; play() isə speak()-ə səslərin siyahısını və mətni gözlədikdən
+// sonra çatırdı. Real iPhone-da yoxlanmayıb — burada yalnız çağırışın toxunuş anında (sinxron) edildiyi təsbit olunur.
+test("dinlə audit 2026-11-29: on an iPhone or iPad the device voice is primed inside the tap (a silent utterance, once); other devices are untouched", async () => {
+  const { createPlayer } = await load();
+  const story = { ...list[1], sourceUrl: "https://example.az/1" };
+  const start = nav => { const env = fakeEnv(false), p = createPlayer({ list: () => list, ...env, nav }); const pending = p.play(story); return { env, p, pending, atTap: env.spoken.map(u => [u.text, u.volume]) }; };
+  for (const nav of [{ userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1" }, { userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15", platform: "MacIntel", maxTouchPoints: 5 }]) {
+    const r = start(nav);
+    assert.deepEqual(r.atTap, [[" ", 0]], "toxunuş anında (heç bir gözləmədən əvvəl) səssiz boş cümlə");
+    await r.pending; await flush(30);
+    assert.ok(r.env.spoken.length >= 2 && r.env.spoken.slice(1).every(u => u.text.trim()), "sonra xəbərin özü oxunur");
+    const n = r.env.spoken.filter(u => u.text === " ").length;
+    await r.p.play(story); await flush(30);
+    assert.equal(r.env.spoken.filter(u => u.text === " ").length, n, "hazırlıq bir dəfədir");
+  }
+  for (const nav of [{}, { userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/130.0 Mobile Safari/537.36", maxTouchPoints: 5 }, { userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15", platform: "MacIntel", maxTouchPoints: 0 }]) {
+    const r = start(nav);
+    assert.deepEqual(r.atTap, [], "Android və kompüterdə hazırlıq yoxdur");
+    await r.pending; await flush(30);
+    assert.ok(r.env.spoken.every(u => u.text !== " "));
+  }
 });

@@ -1,0 +1,53 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Shape,Roboto,10,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,72,72,0,1
+Style: Brand,Roboto Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,7,72,72,0,1
+Style: Chip,Roboto Black,40,&H0026140B,&H0026140B,&H000AA3F5,&H00000000,-1,0,0,0,100,100,0,0,3,12,0,7,72,72,0,1
+Style: When,Roboto,40,&H00D8C0AF,&H00D8C0AF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,72,72,0,1
+Style: Head,Roboto Black,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,7,72,72,0,1
+Style: Cap,Roboto Medium,42,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,72,72,0,1
+Style: Small,Roboto,36,&H00D8C0AF,&H00D8C0AF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,72,72,0,1
+Style: Outro,Roboto Medium,60,&H00D8C0AF,&H00D8C0AF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,72,72,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:17.56,Shape,,0,0,0,,{\an7\pos(0,1121)\p1\bord0\shad0\blur24\1c&H26140B&\1a&HD4&}m 0 0 l 1080 0 1080 694 0 694
+Dialogue: 0,0:00:00.00,0:00:17.56,Shape,,0,0,0,,{\an7\pos(0,1143)\p1\bord0\shad0\blur24\1c&H26140B&\1a&HD4&}m 0 0 l 1080 0 1080 658 0 658
+Dialogue: 0,0:00:00.00,0:00:17.56,Shape,,0,0,0,,{\an7\pos(0,1165)\p1\bord0\shad0\blur24\1c&H26140B&\1a&HD4&}m 0 0 l 1080 0 1080 622 0 622
+Dialogue: 0,0:00:00.00,0:00:17.56,Shape,,0,0,0,,{\an7\pos(0,1187)\p1\bord0\shad0\blur24\1c&H26140B&\1a&HD4&}m 0 0 l 1080 0 1080 586 0 586
+Dialogue: 0,0:00:00.00,0:00:17.56,Shape,,0,0,0,,{\an7\pos(0,1209)\p1\bord0\shad0\blur24\1c&H26140B&\1a&HD4&}m 0 0 l 1080 0 1080 550 0 550
+Dialogue: 0,0:00:00.00,0:00:17.56,Shape,,0,0,0,,{\an7\pos(0,1231)\p1\bord0\shad0\blur24\1c&H26140B&\1a&HD4&}m 0 0 l 1080 0 1080 514 0 514
+Dialogue: 0,0:00:00.00,0:00:17.56,Shape,,0,0,0,,{\an7\pos(0,1253)\p1\bord0\shad0\blur24\1c&H26140B&\1a&HD4&}m 0 0 l 1080 0 1080 478 0 478
+Dialogue: 0,0:00:00.00,0:00:17.56,Shape,,0,0,0,,{\an7\pos(0,1275)\p1\bord0\shad0\blur24\1c&H26140B&\1a&HD4&}m 0 0 l 1080 0 1080 442 0 442
+Dialogue: 0,0:00:00.00,0:00:17.56,Shape,,0,0,0,,{\an7\pos(0,1297)\p1\bord0\shad0\blur24\1c&H26140B&\1a&HD4&}m 0 0 l 1080 0 1080 406 0 406
+Dialogue: 1,0:00:13.96,0:00:17.56,Shape,,0,0,0,,{\an7\pos(0,0)\p1\bord0\shad0\1c&H26140B&\1a&H18&\fad(300,0)}m 0 0 l 1080 0 1080 1920 0 1920
+Dialogue: 3,0:00:13.96,0:00:17.56,Brand,,0,0,0,,{\an1\pos(710,575)\fs88\fad(300,0)}.az
+Dialogue: 3,0:00:13.96,0:00:17.56,Shape,,0,0,0,,{\an7\pos(480,614)\p1\bord0\shad0\1c&H0AA3F5&\fad(300,0)}m 0 0 l 120 0 120 6 0 6
+Dialogue: 2,0:00:00.00,0:00:14.26,Shape,,0,0,0,,{\an7\pos(0,0)\p1\bord0\shad0\1c&H0AA3F5&\1a&HA0&\fad(250,300)}m 60 1233 l 60 1605 b 60 1627.1 77.9 1645 100 1645 l 880 1645 880 1639 100 1639 b 81.2 1639 66 1623.8 66 1605 l 66 1233
+Dialogue: 2,0:00:00.00,0:00:14.26,Shape,,0,0,0,,{\an7\pos(0,0)\p1\bord0\shad0\1c&H0AA3F5&\clip(0,0,106,1920)\t(0,13957,\clip(0,0,880,1920))\fad(250,300)}m 60 1233 l 60 1605 b 60 1627.1 77.9 1645 100 1645 l 880 1645 880 1639 100 1639 b 81.2 1639 66 1623.8 66 1605 l 66 1233
+Dialogue: 3,0:00:00.00,0:00:14.26,Brand,,0,0,0,,{\an1\pos(291,1288)\fs40\fad(250,300)}.az
+Dialogue: 3,0:00:00.00,0:00:14.26,Chip,,0,0,0,,{\an4\pos(361,1263)\fs28\bord8\fad(250,300)}XƏBƏR
+Dialogue: 3,0:00:00.00,0:00:14.26,Head,,0,0,0,,{\an7\move(100,1317,100,1297,0,300)\fad(120,300)\shad2\4c&H1A0D06&\4a&H60&}aktyor Şahin Nəsirov
+Dialogue: 3,0:00:00.00,0:00:14.26,Head,,0,0,0,,{\an7\move(100,1425,100,1405,0,300)\fad(120,300)\shad2\4c&H1A0D06&\4a&H60&}küçə həyatı yaşayır
+Dialogue: 4,0:00:00.35,0:00:05.52,Cap,,0,0,0,,{\an7\pos(100,1537)\fad(180,120)\shad1\4c&H1A0D06&\4a&H60&}{\1c&HFFFFFF&\t(0,60,\1c&H0AA3F5&)\t(507,567,\1c&HFFFFFF&)}Aktyor {\1c&HFFFFFF&\t(507,567,\1c&H0AA3F5&)\t(941,1001,\1c&HFFFFFF&)}Şahin {\1c&HFFFFFF&\t(941,1001,\1c&H0AA3F5&)\t(1520,1580,\1c&HFFFFFF&)}Nəsirov {\1c&HFFFFFF&\t(1520,1580,\1c&H0AA3F5&)\t(1882,1942,\1c&HFFFFFF&)}küçə {\1c&HFFFFFF&\t(1882,1942,\1c&H0AA3F5&)\t(2389,2449,\1c&HFFFFFF&)}həyatı {\1c&HFFFFFF&\t(2389,2449,\1c&H0AA3F5&)\t(2968,3028,\1c&HFFFFFF&)}yaşayır {\1c&HFFFFFF&\t(2968,3028,\1c&H0AA3F5&)\t(3186,3246,\1c&HFFFFFF&)}və\N{\1c&HFFFFFF&\t(3186,3246,\1c&H0AA3F5&)\t(3910,3970,\1c&HFFFFFF&)}yoxsulluq {\1c&HFFFFFF&\t(3910,3970,\1c&H0AA3F5&)\t(4923,4983,\1c&HFFFFFF&)}içindədir.
+Dialogue: 4,0:00:05.52,0:00:13.96,Cap,,0,0,0,,{\an7\pos(100,1537)\fad(180,120)\shad1\4c&H1A0D06&\4a&H60&}{\1c&HFFFFFF&\t(0,60,\1c&H0AA3F5&)\t(219,279,\1c&HFFFFFF&)}Bu {\1c&HFFFFFF&\t(219,279,\1c&H0AA3F5&)\t(729,789,\1c&HFFFFFF&)}barədə {\1c&HFFFFFF&\t(729,789,\1c&H0AA3F5&)\t(1312,1372,\1c&HFFFFFF&)}aktrisa {\1c&HFFFFFF&\t(1312,1372,\1c&H0AA3F5&)\t(1676,1736,\1c&HFFFFFF&)}Rada {\1c&HFFFFFF&\t(1676,1736,\1c&H0AA3F5&)\t(2332,2392,\1c&HFFFFFF&)}Nəsibova {\1c&HFFFFFF&\t(2332,2392,\1c&H0AA3F5&)\t(2842,2902,\1c&HFFFFFF&)}sosial {\1c&HFFFFFF&\t(2842,2902,\1c&H0AA3F5&)\t(3279,3339,\1c&HFFFFFF&)}media\N{\1c&HFFFFFF&\t(3279,3339,\1c&H0AA3F5&)\t(4008,4068,\1c&HFFFFFF&)}hesabında {\1c&HFFFFFF&\t(4008,4068,\1c&H0AA3F5&)\t(4591,4651,\1c&HFFFFFF&)}məlumat {\1c&HFFFFFF&\t(4591,4651,\1c&H0AA3F5&)\t(5538,5598,\1c&HFFFFFF&)}paylaşıb.
+Dialogue: 3,0:00:13.96,0:00:17.56,Outro,,0,0,0,,{\an6\pos(357,730)\fad(300,0)\fs72\1c&HFFFFFF&}Dünyanın 8
+Dialogue: 3,0:00:13.96,0:00:17.56,Outro,,0,0,0,,{\an7\pos(399,690)\fad(300,0)\bord2.5\shad0\3c&HE7DED8&\1a&HFF&\p1}m 40 0 b 62 0 80 18 80 40 b 80 62 62 80 40 80 b 18 80 0 62 0 40 b 0 18 18 0 40 0{\p0}
+Dialogue: 3,0:00:13.96,0:00:17.56,Outro,,0,0,0,,{\an7\pos(0,0)\fad(300,0)\bord0\shad0\1c&HF0E9E4&\p1}m 439 730 l 465.9 703.1 446.1 737.1 m 439 730 l 465.9 756.9 431.9 737.1 m 439 730 l 412.1 756.9 431.9 722.9 m 439 730 l 412.1 703.1 446.1 722.9{\p0}
+Dialogue: 3,0:00:13.96,0:00:17.56,Outro,,0,0,0,,{\an7\pos(0,0)\fad(300,0)\bord0\shad0\1c&HBFAFA3&\p1}m 439 730 l 465.9 703.1 431.9 722.9 m 439 730 l 465.9 756.9 446.1 722.9 m 439 730 l 412.1 756.9 446.1 737.1 m 439 730 l 412.1 703.1 431.9 737.1{\p0}
+Dialogue: 3,0:00:13.96,0:00:17.56,Outro,,0,0,0,,{\an7\pos(0,0)\fad(300,0)\bord0\shad0\1c&HFFFFFF&\p1}m 439 730 l 499 730 439 743 m 439 730 l 439 790 426 730 m 439 730 l 379 730 439 717{\p0}
+Dialogue: 3,0:00:13.96,0:00:17.56,Outro,,0,0,0,,{\an7\pos(0,0)\fad(300,0)\bord0\shad0\1c&HD0C3B9&\p1}m 439 730 l 499 730 439 717 m 439 730 l 439 790 452 730 m 439 730 l 379 730 439 743{\p0}
+Dialogue: 3,0:00:13.96,0:00:17.56,Outro,,0,0,0,,{\an7\pos(0,0)\fad(300,0)\bord0\shad0\1c&H0AA3F5&\p1}m 439 730 l 439 670 452 730{\p0}
+Dialogue: 3,0:00:13.96,0:00:17.56,Outro,,0,0,0,,{\an7\pos(0,0)\fad(300,0)\bord0\shad0\1c&H006FB8&\p1}m 439 730 l 439 670 426 730{\p0}
+Dialogue: 3,0:00:13.96,0:00:17.56,Outro,,0,0,0,,{\an7\pos(434,725)\fad(300,0)\bord0\shad0\1c&H26140B&\p1}m 5 0 b 8 0 10 2 10 5 b 10 8 8 10 5 10 b 2 10 0 8 0 5 b 0 2 2 0 5 0{\p0}
+Dialogue: 3,0:00:13.96,0:00:17.56,Outro,,0,0,0,,{\an4\pos(521,730)\fad(300,0)\fs72\1c&HFFFFFF&}tərəfindən xəbərlər
+Dialogue: 3,0:00:13.96,0:00:17.56,Outro,,0,0,0,,{\pos(540,900)\fad(300,0)\fs50\1c&H0AA3F5&}Abunə olmaq üçün adımızın yanındakı düyməni basın
+Dialogue: 3,0:00:13.96,0:00:17.56,Outro,,0,0,0,,{\pos(540,1070)\fad(300,0)\fs48}Ətraflı: {\1c&H0AA3F5&}8ulduz{\1c&HFFFFFF&}.az

@@ -51,7 +51,11 @@
         { "ad": "ekstremal", "emsal": 1.5, "x": 1.7, "soz": "(?<![\\p{L}\\p{N}])(?:xilas|canını qurtar|ölümdən qurtar|son anda|ölümdən dönən|möcüzə|təhlükəli an|dəhşət|həyəcanlı an|qorxunc|şok(?:edici| olub| oldu)?(?![\\p{L}])|rekord|Ginnes|Guinness|ekstremal|uçurum|təbii fəlakət|vulkan|tsunami|qasırğa|tornado|zəlzələ|daşqın|hücum etdi|hücum edib|hücumuna məruz|hücum çəkdi|sahibsiz it)" }
       ]
     },
-    "yayim": "(?<![\\p{L}\\p{N}])(klip|klipi|treyler|treyleri|trailer|fraqment|serial|serialın|трейлер|клип)(?![\\p{L}\\p{N}])"
+    "yayim": "(?<![\\p{L}\\p{N}])(klip|klipi|treyler|treyleri|trailer|fraqment|serial|serialın|трейлер|клип)(?![\\p{L}\\p{N}])",
+    "xidmet": "tıxac|(?<!\\p{L})sıxlıq|(?<!\\p{L})(?:məzənnə|valyuta)|(?<!\\p{L})hava(?:nın)? (?:proqnoz|necə|şərait|əsasən|yağmursuz|temperatur)|faktiki hava|sabahın havası|(?<!\\p{L})(?:külək|yağış|yağmur|leysan|qar yağ|şaxta|duman|\\d+(?:-\\d+)? dərəcə|isti hava|soyuq hava)[^.!?]*(?:acaq|əcək|gözlənilir|xəbərdarlıq|proqnoz)|(?:xəbərdarlıq|proqnoz)[^.!?]*(?<!\\p{L})(?:külək|yağış|yağmur|leysan|qar(?!\\p{L})|şaxta|duman)",
+    "xidmet_tixac": "tıxac|(?<!\\p{L})sıxlıq",
+    "xidmet_valyuta": "(?<!\\p{L})məzənnə|(?<!\\p{L})valyuta(?:ların|nın)?\\s+(?:kurs|məzənnə)|(?<!\\p{L})(?:dollar|avro|rubl|lirə|manat)\\p{L}*\\s+(?:rəsmi\\s+)?kurs",
+    "xidmet_hava": "(?<!\\p{L})hava(?:nın)? (?:proqnoz|necə|şərait|əsasən|yağmursuz|temperatur)|faktiki hava|sabahın havası|(?<!\\p{L})(?:külək|yağış|yağmur|leysan|qar yağ|şaxta|duman|\\d+(?:-\\d+)? dərəcə|isti hava|soyuq hava)[^.!?]*(?:acaq|əcək|gözlənilir|xəbərdarlıq|proqnoz)|(?:xəbərdarlıq|proqnoz)[^.!?]*(?<!\\p{L})(?:külək|yağış|yağmur|leysan|qar(?!\\p{L})|şaxta|duman)"
   },
   "video": {
     "xeber": "Xəbər",
@@ -66,7 +70,7 @@
     "bagliyicilar": ["və", "amma", "lakin", "ancaq", "çünki", "həmçinin", "habelə", "eləcə", "bununla", "həm", "yaxud", "ya", "ki"]
   },
   "abune": {
-    "xeber": { "ved": "Ən vacib xəbərlər hər gün", "say": "Abunə olun. Ən vacib xəbərlər hər gün burada." },
+    "xeber": { "ved": "Dünyanın 8 tərəfindən xəbərlər", "say": "Abunə olun. Dünyanın səkkiz tərəfindən xəbərlər." },
     "maraqli": { "ved": "Hər gün yeni maraqlı faktlar", "say": "Abunə olun. Hər gün yeni maraqlı faktlar burada." },
     "hava": { "ved": "Hava proqnozu hər gün", "say": "Abunə olun. Hava proqnozu hər gün burada." }
   },
@@ -106,7 +110,9 @@
     "profil_kecid": "8ulduz.az (keçid profildədir)",
     "goruntu": "Görüntü: {menbe}",
     "maraqli_kredit": "Məlumat: Vikipediya — {url}",
-    "fb_abune": "{ved} — səhifəmizi izləyin.",
+    "fb_abune": "{ved} — səhifəmizi izləyin: {sehife}",
+    "fb_sehife": "https://www.facebook.com/61596264031461",
+    "fb_serh": "Ətraflı: {link}\n\n8ULDUZ-u izləyin, vacib xəbəri qaçırmayın: {sehife}",
     "ig_abune": "{ved} — abunə olun: @8ulduz.az"
   },
   "youtube": {

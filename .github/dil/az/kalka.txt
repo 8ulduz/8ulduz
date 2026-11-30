@@ -1,0 +1,25 @@
+# Hərfi tərcümə (kalka): türkcədən sözbəsöz çevrilmiş, Azərbaycan dilində belə deyilməyən ifadə → düzgün ifadə.
+# Mətndə ifadənin başlanğıcı axtarılır («xəstəxanaya qaldırıl» həm «qaldırılıb», həm «qaldırıldı» tutur). Kiçik hərflə yazın.
+# Bu sinif videonu saxlamır: mətn Gemini-yə qarşılıqla birlikdə bir dəfə qaytarılır. Yeni ifadə = bir sətir.
+# Yalnız HƏR kontekstdə səhv olan ifadə yazılır. 2026-11-30: «nəzarətə götürül → saxlanıl» sətri düzgün cümləni pozdu (iş 46297242736:
+# «məsələ nəzarətə götürülüb» → «məsələ artıq saxlanılıb»). Azərbaycan dilində də işlənən ifadələr çıxarıldı: «meydana gəl», «nəzarətə
+# götürül», «ilk müdaxilə», «təsirli olan», «həyati təhlükəsi», «qeyd etdi ki».
+
+# 2026-11-29: son 7 günün video ssenarilərinin müstəqil oxusundan (Türkiyə mənbəli videolar)
+xəbərdarlıq üzərinə → məlumat əsasında
+saniyə-saniyə → anbaan
+xəstəxanalıq et → ağır xəsarət yetir
+ünvan tərifi → ünvanın izahı
+təslim al → təhvil al
+asma kat → aralıq mərtəbə
+kameralara əks olun → kameraya düş
+kameraya əks olun → kameraya düş
+qanun pozuntusu edən → qanunu pozan
+dalğalara yaxalan → dalğaların altında qal
+sıx qohum → yaxın qohum
+xəstəxanaya qaldırıl → xəstəxanaya çatdırıl
+müalicə altına alın → müalicəyə başlanıl
+yerinə sövq edil → yerinə göndəril
+araşdırma başladıl → araşdırmaya başlanıl
+istintaq başladıl → istintaqa başlanıl
+açıqlama et → açıqlama ver

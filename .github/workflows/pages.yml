@@ -1,0 +1,105 @@
+name: Saytı yayımla
+# GitHub Pages-in yayımı öz işimizlədir (sahib 2026-11-29: «Bəli, başla»). Köhnə («legacy») rejimdə GitHub hər push-da saytı özü
+# qururdu və saatda 10 qurulma həddi vardı: 27 noyabrda 194, 28-də 122 qurulma, bir saatda ən çoxu 26. GitHub-ın sənədi: hədd öz
+# Actions işi ilə yayımlanan sayta tətbiq olunmur. Ətraflı: docs/qirmizi-xetler.md §1 «Pages yayımı».
+#
+# Nə vaxt işləyir:
+# - push (main): insan və ya sessiya PR birləşdirəndə;
+# - workflow_dispatch: xəbər işi (pipeline.sh publish_main) hər main yazısından sonra çağırır — «Xəbərlər yeniləndi» commit-i
+#   GITHUB_TOKEN ilə göndərilir, belə push «on: push» işlərini işə salmır;
+# - nəzarətçi (watchdog.yml) sayt köhnələndə çağırır.
+# Dəqiqəlik lent bura aid deyil: o, live budağından gedir (qırmızı xətt 1).
+#
+# Geri qaytarma (sayt köhnəlsə): gh api -X PUT repos/8ulduz/8ulduz/pages -f build_type=legacy -f 'source[branch]=main' -f 'source[path]=/'
+# Köhnə rejimdə bu iş heç nə yayımlamır (aşağıdakı «Pages rejimi» addımı), GitHub yenə hər push-da özü qurur.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sinaq:
+        description: Yalnız arxivi qur və yüklə, yayımlama (müddəti ölçmək üçün)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Eyni anda bir yayım; növbədə yalnız sonuncu qalır (əvvəlki gözləyən iş ləğv olunur), gedən yayım yarıda kəsilmir.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  yayim:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9   # Pages yerləşdirməsi 10 dəqiqədə vaxtı bitir: ondan əvvəl dayanırıq, sayt əvvəlki yayımda qalır
+    environment:
+      name: github-pages
+      url: ${{ steps.yayimla.outputs.page_url || steps.tekrar.outputs.page_url }}
+    steps:
+      - name: Pages rejimi
+        id: rejim
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SINAQ: ${{ inputs.sinaq && '1' || '' }}
+        run: |
+          tip=""
+          for i in 1 2 3; do
+            tip="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || true)"
+            [ -n "$tip" ] && break
+            sleep 2
+          done
+          echo "Pages rejimi: ${tip:-bilinmir}"
+          # Rejim oxunmasa yayım buraxılmır: öz işimizlə yayımlanan saytda bu, yeganə yoldur.
+          if [ "$tip" != legacy ] || [ -n "$SINAQ" ]; then echo "qur=1" >> "$GITHUB_OUTPUT"; fi
+          if [ "$tip" != legacy ] && [ -z "$SINAQ" ]; then echo "yayimla=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        if: steps.rejim.outputs.qur
+        with:
+          ref: main   # növbədə gözləmiş iş də main-in son vəziyyətini yayımlayır
+          fetch-depth: 1
+          persist-credentials: false
+      # Artefakta yalnız saytın faylları düşür. Siyahı tests/test_pages_yayim.py ilə kilidlidir: kökdə yeni fayl və ya qovluq
+      # yarananda test onun sayta aid olub-olmadığını soruşur (nə səhvən yayımlanır, nə səhvən 404 olur). .git və .github-ı
+      # artefakt addımı özü çıxarır.
+      - name: Saytın faylları
+        if: steps.rejim.outputs.qur
+        run: |
+          rm -rf -- .claude .gitignore tests docs android ios README.md AGENTS.md CLAUDE.md ./*.py ./oz_*.json
+          echo "Fayl: $(find . -path ./.git -prune -o -path ./.github -prune -o -type f -print | wc -l), ölçü: $(du -sm --exclude=.git --exclude=.github . | cut -f1) MB (hədd 1024 MB)"
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: steps.rejim.outputs.qur
+        with:
+          path: .
+          include-hidden-files: true   # .well-known/ (Android tətbiq keçidləri, security.txt): susmaya görə nöqtəli qovluqlar atılır
+      # deploy-pages arxivi yükləmədən dərhal sonra siyahıda axtarır, GitHub-ın siyahısı isə bəzən bir an gecikir (2026-11-29 08:01 UTC:
+      # yükləmədən 0,4 s sonra «Found 0 artifact(s)», yayım düşdü, sayt əvvəlki yayımda qaldı). Arxiv siyahıda görünənədək
+      # gözləyirik (ən çoxu 10 s; cavab oxunmasa gözləmirik), yayım yenə də düşsə 8 saniyədən sonra bir dəfə də cəhd olunur.
+      - name: Arxiv siyahıdadır
+        if: steps.rejim.outputs.qur
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            say="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq .total_count 2>/dev/null)" || break
+            [ "${say:-0}" -ge 1 ] && break
+            sleep 1
+          done
+          echo "Arxiv siyahıda: ${say:-oxunmadı} (cəhd $i)"
+      - name: Yayımla
+        id: yayimla
+        if: steps.rejim.outputs.yayimla
+        continue-on-error: true   # düşsə aşağıda bir dəfə də cəhd olunur; o da düşsə iş qırmızıdır
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Təkrar cəhddən əvvəl gözlə
+        if: steps.rejim.outputs.yayimla && steps.yayimla.outcome == 'failure'
+        run: sleep 8
+      - name: Yayımla (təkrar)
+        id: tekrar
+        if: steps.rejim.outputs.yayimla && steps.yayimla.outcome == 'failure'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

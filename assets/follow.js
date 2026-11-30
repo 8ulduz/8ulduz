@@ -31,6 +31,8 @@ export function followLinks(config = {}) {
       if (id === 'whatsapp' && !/^\/channel\/[^/]+\/?$/.test(url.pathname)) return [];
       if (id === 'googleNews' && !/^\/publications\/[^/]+/.test(url.pathname)) return [];
       if (id === 'linkedin' && !/^\/(?:company|in)\/[^/]+\/?$/.test(url.pathname)) return [];
+      // Bir toxunuşla abunə (sahib, 2026-11-30: «abunə olmağı tam asanlaşdırmaq lazımdır»): kanal abunə pəncərəsi ilə açılır.
+      if (id === 'youtube' && /^\/@[^/]+\/?$/.test(url.pathname)) url.searchParams.set('sub_confirmation', '1');
       return [{id, label, icon, href: url.href}];
     } catch { return []; }
   });

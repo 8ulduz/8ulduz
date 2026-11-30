@@ -189,9 +189,11 @@ async function ssenari(m, source, { env = process.env, fetch: f = globalThis.fet
   if (raw == null) return null;
   let j = null;
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
-  const title = VS.dilLatin(clean(j?.title)).replace(/[.。]+$/, ""), text = VS.dilLatin(clean(j?.text));
-  const a = { title, category: "maraqli", lang: dil().kod, source: "Vikipediya", sourceUrl: wikiUrl(m.wiki) }, q = x => qayda(x, policy);
-  const why = !title || !text ? "cavab boşdur və ya JSON deyil" : checkTitle(title, source, q) || VS.checkText(text, source, a, q);
+  const aOf = title => ({ title, category: "maraqli", lang: dil().kod, source: "Vikipediya", sourceUrl: wikiUrl(m.wiki) }), q = x => qayda(x, policy);
+  // Dil qapısı (sahib, 2026-11-29): şübhəli söz varsa mətn Gemini-yə həmin sözlərlə qayıdır (VS.dilDovresi).
+  const d = await VS.dilDovresi(VS.dilLatin(clean(j?.title)).replace(/[.。]+$/, ""), VS.dilLatin(clean(j?.text)), source,
+    (b, t) => (!b || !t ? "cavab boşdur və ya JSON deyil" : checkTitle(b, source, q) || VS.checkText(t, source, aOf(b), q)), { env, fetch: f, log });
+  const { title, text, why } = d, a = aOf(title);
   if (why) return { uygun: false, sebeb: why };
   const etiket = VS.hashtags(j?.etiket);
   return { title, text, uygun: true, ...(etiket.length && !q({ ...a, summary: etiket.join(" ") }) ? { etiket } : {}) };

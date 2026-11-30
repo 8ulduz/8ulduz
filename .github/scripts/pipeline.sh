@@ -26,6 +26,8 @@ LINKS_EVERY="${LINKS_EVERY:-30}"
 OG_LIMIT="${OG_LIMIT:-25}"   # təzə xəbərin şəkli (--og): link yoxlamasından sonra, eyni 30 saniyəlik döngüdə
 SOCIAL_LIMIT="${SOCIAL_LIMIT:-50}"
 SOCIAL_EVERY="${SOCIAL_EVERY:-60}"
+ISIT_EVERY="${ISIT_EVERY:-20}"     # şəkil isitməsi: first.json dəyişəndən ən geci bu qədər sonra (isit_loop)
+ISIT_RETRY="${ISIT_RETRY:-240}"    # first.json dəyişməsə də alınmayan şəkil bu qədərdən bir yenə soruşulur
 MAIN_EVERY="${MAIN_EVERY:-600}"
 HANDOFF_AFTER="${HANDOFF_AFTER:-2820}"   # 47 dəq: növbəti işi başlat
 MAX_RUN="${MAX_RUN:-3600}"               # 60 dəq: növbəti iş görünməsə də çıx (timeout-minutes-dən əvvəl)
@@ -35,6 +37,7 @@ HANDOFF_SETTLE="${HANDOFF_SETTLE:-75}"   # növbə dəyişəndə: yeni işin dö
 PENDING_WAIT="${PENDING_WAIT:-300}"      # başladılmış iş bu qədər gözlənilir, sonra yenisi başladılır
 YIELD_EVERY="${YIELD_EVERY:-180}"        # paralel qalmış iş bu qədərdən bir yoxlanır (arxa planda)
 YIELD_AFTER="${YIELD_AFTER:-240}"        # yeni işin dövrəsi bu qədər gedirsə köhnə iş yerini verir
+WATCHDOG_EVERY="${WATCHDOG_EVERY:-300}"  # nəzarətçi zəncirinin (watchdog.yml) sağ olduğu bu qədərdən bir yoxlanır (arxa planda)
 FEED_STEP="${FEED_STEP:-Hər 60 saniyədən bir yenilə}"   # update.yml-da bu skripti işlədən addımın adı
 BRANCH="${BRANCH:-main}"
 LIVE_BRANCH="${LIVE_BRANCH:-live}"
@@ -74,12 +77,15 @@ TIXAC_PID=""
 XYAZICI_PID=""
 VIDEO_PID=""
 ARXIV_PID=""
+ISIT_PID=""
 YIELD_PID=""
+NEZARET_PID=""
 RUNS=""                  # update_runs-ın son çıxışı (newer_runs oxuyur)
 
 cleanup() {
   [ -n "$WATCH_PID" ] && kill "$WATCH_PID" 2>/dev/null
   [ -n "$YIELD_PID" ] && kill "$YIELD_PID" 2>/dev/null
+  [ -n "$NEZARET_PID" ] && kill "$NEZARET_PID" 2>/dev/null
   [ -n "$SLOW_PID" ] && kill "$SLOW_PID" 2>/dev/null
   [ -n "$LINKS_PID" ] && kill "$LINKS_PID" 2>/dev/null
   [ -n "$SOCIAL_PID" ] && kill "$SOCIAL_PID" 2>/dev/null
@@ -89,6 +95,7 @@ cleanup() {
   [ -n "$XYAZICI_PID" ] && kill "$XYAZICI_PID" 2>/dev/null
   [ -n "$VIDEO_PID" ] && kill "$VIDEO_PID" 2>/dev/null
   [ -n "$ARXIV_PID" ] && kill "$ARXIV_PID" 2>/dev/null
+  [ -n "$ISIT_PID" ] && kill "$ISIT_PID" 2>/dev/null
   [ -n "$PUBLISH_PID" ] && wait "$PUBLISH_PID" 2>/dev/null
   return 0
 }
@@ -183,6 +190,20 @@ yield_watch() {
       touch "$STATE/yerini-ver"
       return 0
     fi
+  done
+}
+
+# Nəzarətçi zənciri (watchdog.yml). GitHub bu reponun cədvəlini gündə ~3 dəfə işə salır (5 dəqiqədən bir əvəzinə), «workflow_run»
+# isə botun başlatdığı işlər üçün yaranmır: 2026-11-22 – 11-29 arası nəzarətçi 43 dəfə işləyib, orta ara 229, ən uzunu 610 dəqiqə.
+# Ona görə nəzarətçi hər yoxlamadan sonra növbətisini özü başladır, bu iş isə onun sağ olduğunu yoxlayır: növbədə və ya işləyən
+# nəzarətçi yoxdursa (zəncir qırılıb) yenisini başladır. Xəbər işi dayansa onu nəzarətçi başladır — ikisi bir-birini yoxlayır.
+# Arxa plandadır: xəbər dövrəsi sorğunu gözləmir. Siyahı alınmasa heç nə başladılmır (növbəti yoxlamada); süzgəc serverdə deyil.
+watchdog_watch() {
+  local n
+  while sleep "$WATCHDOG_EVERY"; do
+    n="$(gh_t run list --workflow watchdog.yml --limit 10 --json status --jq '[.[] | select(.status != "completed")] | length' 2>/dev/null)" || continue
+    [ "$n" = 0 ] || continue
+    if gh_t workflow run watchdog.yml --ref "$BRANCH" >/dev/null 2>&1; then echo "Nəzarətçi zənciri dayanmışdı — yenidən başladıldı."; fi
   done
 }
 
@@ -373,6 +394,10 @@ publish_main() {
     git -C "$REPO_DIR" commit -q -m "Xəbərlər yeniləndi"
     if timeout 90 git -C "$REPO_DIR" push -q origin "HEAD:$BRANCH"; then
       touch "$STATE/code-sync"
+      # Saytın yayımı (pages.yml; sahib 2026-11-29): Pages öz işimizlə yayımlanır, bu push isə GITHUB_TOKEN ilədir və «on: push»
+      # işlərini işə salmır — yayımı biz çağırırıq. Arxa planda, üç cəhd; alınmasa növbəti main yazısı (10 dəqiqə) yenə çağırır,
+      # nəzarətçi də sayt köhnələndə çağırır. Köhnə («legacy») rejimdə iş heç nə yayımlamır. Xəbər dövrəsi gözləmir.
+      ( for _ in 1 2 3; do gh_t workflow run pages.yml --ref "$BRANCH" >/dev/null 2>&1 && break; sleep 5; done ) &
       # «Profillərdə paylaş» işi: GitHub cron-u saatlarla gecikir, Pages yayımı isə workflow_run başlatmır.
       # Pages yeni /x/ səhifələrini yayımlasın deyə 90 s sonra, arxa planda; xəta nəzərə alınmır, dövrə gözləmir.
       ( sleep 90; gh_t workflow run social.yml --ref "$BRANCH" >/dev/null 2>&1 ) &
@@ -397,6 +422,8 @@ milli_step() {
 # Şəkil keşi (sahib 2026-11-27: «Bəli, qur»; docs/img-worker.md): ilk ekranın təzə şəkilləri img Worker-dən bir dəfə soruşulur ki,
 # R2-yə düşsün və ilk oxucu soyuq wsrv.nl-i gözləməsin. Yalnız IMG_HOST (repo dəyişəni) qoyulanda; yavaş dövrədədir, xəbər dövrəsi
 # gözləmir. Ən çox 45 s (skriptin öz həddi 35 s, 3 paralel sorğu); alınmasa növbəti dövrə yenə soruşur.
+# 2026-11-29 (sürət): öz döngüsündədir (isit_loop). Yavaş dövrədə 4–8 dəqiqədən bir işləyirdi: təzə xəbərin şəklini oxucu isitmədən
+# qabaq soyuq wsrv.nl-dən alırdı (jurnal: isitmə çatanda yeni şəkillər artıq «r2» idi — oxucu soruşmuşdu).
 sekil_isit() {
   [ -n "${IMG_HOST:-}" ] && command -v node >/dev/null 2>&1 || return 0
   env -u GH_TOKEN -u GITHUB_TOKEN timeout -k 5 45 node "$REPO_DIR/.github/scripts/sekil-isit.cjs" "$REPO_DIR" "$WORK/data/first.json" "$STATE/sekil-isit.json" || echo "şəkil isitməsi xəta verdi"
@@ -408,9 +435,24 @@ slow_loop() {
     local began=$SECONDS left
     run_py --slow "$SLOW_LIMIT" || echo "yavaş dövrə xəta verdi"
     milli_step
-    sekil_isit
     left=$((SLOW_EVERY - (SECONDS - began)))
     [ "$left" -gt 0 ] && sleep "$left"
+  done
+}
+
+# Şəkil isitməsi: first.json dəyişəndən (sürətli dövrə yeni xəbər yazdı, --og şəkil tapdı) ən geci ISIT_EVERY saniyə sonra, dəyişməsə
+# ISIT_RETRY-dən bir (alınmayan şəkil yenə soruşulur). Ayrı prosesdir: nə sürətli, nə yavaş dövrə onu gözləmir (qırmızı xətt 1).
+# Yoxlama yalnız faylın ölçü+vaxtıdır (stat), şəbəkə yox; isidilmiş şəkli yaddaş faylı təkrar soruşmağa qoymur.
+isit_loop() {
+  local seen="" now last=-100000
+  while :; do
+    now=$(stat -c '%s %Y' "$WORK/data/first.json" 2>/dev/null || true)
+    if [ -n "$now" ] && { [ "$now" != "$seen" ] || [ $((SECONDS - last)) -ge "$ISIT_RETRY" ]; }; then
+      seen=$now
+      last=$SECONDS
+      sekil_isit
+    fi
+    sleep "$ISIT_EVERY"
   done
 }
 
@@ -526,16 +568,16 @@ xyazici_loop() {
 
 # Video xəbər (sosial-video.yml; sahib 2026-11-22: «Facebook-da video xəbərlər verilsin… İnstagramda videolar verilsin»): iş
 # axınının cron-u («17,47») 2026-11-22-də bir dəfə də işləmədi — bütün işlər əl ilə və ya PR-dan idi. İşi bu döngü başladır: hər
-# 30 dəqiqəlik pəncərədə (UTC dəqiqə 17 və 47-dən sonra) bir dəfə; main-də gedən, növbədə olan və ya bu pəncərədə artıq başlamış
+# 15 dəqiqəlik pəncərədə (UTC dəqiqə 2, 17, 32, 47-dən sonra) bir dəfə; main-də gedən, növbədə olan və ya bu pəncərədə artıq başlamış
 # video işi varsa yox (2026-11-23: dövrə hər saat yenidən başlayanda yaddaşı sıfırlanırdı və 04:17 pəncərəsində 04:36-da ikinci iş
-# getdi). Yalnız dispatch: açar, Gemini, video bankı bu döngüyə gəlmir. Vaxt (Bakı 08–23), 120 dəqiqəlik fasilə və gündəlik hədd
+# getdi). Pəncərə 2026-11-29-dək 30 dəqiqə idi (sahib: «saatda instaqram azı 3 çoxu 4 video. facebook 2»). Yalnız dispatch: açar, Gemini, video bankı bu döngüyə gəlmir. Vaxt (Bakı 08–23), 120 dəqiqəlik fasilə və gündəlik hədd
 # sosial-video.cjs-dədir: vaxtı deyilsə iş ~20 saniyədə bitir. Cron ehtiyat qalır.
 video_loop() {
   local last=-1 slot start busy
   while :; do
-    slot=$(( ($(date +%s) - 1020) / 1800 ))
+    slot=$(( ($(date +%s) - 1020) / 900 ))
     if [ "$slot" != "$last" ]; then
-      start=$(( slot * 1800 + 1020 ))   # pəncərənin başlanğıcı (epoch)
+      start=$(( slot * 900 + 1020 ))   # pəncərənin başlanğıcı (epoch)
       busy="$(gh_t run list --workflow sosial-video.yml --branch main --limit 5 --json status,createdAt --jq '[.[] | select(.status != "completed" or (.createdAt | fromdateiso8601) >= '"$start"')] | length' 2>/dev/null || echo "")"
       if [ "$busy" = 0 ]; then
         gh_t workflow run sosial-video.yml --ref main >/dev/null 2>&1 && last=$slot
@@ -630,6 +672,8 @@ video_loop &
 VIDEO_PID=$!
 arxiv_loop &
 ARXIV_PID=$!
+isit_loop &
+ISIT_PID=$!
 # Etibarlı köməkçi yalnız sabit GitHub API ünvanından qayda faylını oxuyur. Mənbə/lent prosesləri açarı görmür.
 UPDATER_ROOT="$WORK" "$PY" "$REPO_DIR/.github/scripts/editorial_sync.py" --watch &
 EDITORIAL_PID=$!
@@ -638,6 +682,8 @@ self_watch $$ "$SLOW_PID" "$LINKS_PID" "$SOCIAL_PID" &
 WATCH_PID=$!
 yield_watch &
 YIELD_PID=$!
+watchdog_watch &
+NEZARET_PID=$!
 
 START=$SECONDS
 last_main=$SECONDS

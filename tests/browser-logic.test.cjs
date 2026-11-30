@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
+const { qabiq } = require('./qabiq.cjs'); // index.html-in sabit qabığı: botun yazdığı hazır ilk ekran, yuxarı zolaq və valyuta zolağı çıxarılır
 
 // Kiçildilmiş kodda yuxarı adlar qısadır (kicilt.cjs, 2026-11-13): eyni funksiyalar ad cədvəli ilə çağırılır. Mənbə üçün heç nə dəyişmir.
 const MIN = 'assets/app.min.js';
@@ -1206,6 +1207,59 @@ test('football block offers every league and keeps the cup without a table', asy
   assert.ok(ctx.api.footballBlock([]).includes('Şəki'));
 });
 
+// Audit 2026-11-29: «Bu gün» canlı hesabları yalnız blok çəkiləndə soruşulurdu və gələn hesab bütöv səhifə çəkilişinə düşürdü — oxucu bloka
+// baxarkən (panel ana səhifənin sonundadır, çəkiliş təxirdədir) hesab donurdu. İndi blok sənəddə ikən sayğac faylı özü soruşur və yerində əvəz edir.
+test('audit 2026-11-29: «Bu gün» live scores refresh in place while the block is on screen — no page render needed, the timer stops when the block is gone', async () => {
+  const saved = { document: globalThis.document, fetch: globalThis.fetch, setInterval: globalThis.setInterval, clearInterval: globalThis.clearInterval, now: Date.now };
+  const timers = [], cleared = [], swaps = [], asked = [];
+  let onPage = true, score = 1, clock = saved.now();
+  const el = { replaceWith: c => swaps.push(c.html) };
+  globalThis.document = { visibilityState: 'visible', addEventListener() {}, querySelector: s => { assert.equal(s, '#view [data-bugun]'); return onPage ? el : null; },
+    createElement: tag => { assert.equal(tag, 'template'); const c = { html: '' }; return { set innerHTML(v) { c.html = v; }, content: c }; } };
+  globalThis.setInterval = (fn, ms) => { timers.push([fn, ms]); return timers.length; };
+  globalThis.clearInterval = id => cleared.push(id);
+  globalThis.fetch = async url => { asked.push(String(url)); return { ok: true, json: async () => ({ matches: [{ c: 'PL', h: 'Arsenal', a: 'Chelsea', hs: score, as: 0, s: 'live', min: '34', t: new Date(clock).toISOString() }] }) }; };
+  Date.now = () => clock;
+  try {
+    const ctx = app();
+    await withFb(ctx.api.S);
+    let renders = 0;
+    ctx.api.S.football = { table: [{ pos: 1, team: 'Qarabağ', pts: 30, p: 10, w: 9, d: 3, l: 0, gf: 20, ga: 5, gd: 15 }], results: [] };
+    const mod = await import(require('url').pathToFileURL(path.join(root, 'assets/futbol.js')).href);
+    const view = list => mod.view({ ...vm.runInContext('fbHelpers()', ctx), requestRender: () => { renders++; } }, list);
+    clock += 10 * 60e3; // modul başqa testlərdə də işlənib: fayl köhnəlmiş sayılsın
+    const first = view([]);
+    assert.ok(first.includes('data-bugun'), 'blokun yeri nişanlıdır (oyun olmasa da boş yer tutucu)');
+    for (let i = 0; i < 20 && !swaps.length; i++) await new Promise(r => setImmediate(r));
+    assert.equal(swaps.length, 1, 'fayl gələn kimi blok yerində əvəz olunur');
+    assert.ok(swaps[0].includes('<section class="foot" data-bugun>') && swaps[0].includes('Bu gün') && swaps[0].includes('1 : 0') && swaps[0].includes('Arsenal'), swaps[0].slice(0, 120));
+    assert.equal(renders, 0, 'bütöv səhifə çəkilişi istənmir');
+    assert.equal(timers.length, 1, 'bir sayğac');
+    assert.equal(timers[0][1], 30e3);
+    score = 2; clock += 61e3; timers[0][0]();
+    for (let i = 0; i < 20 && swaps.length < 2; i++) await new Promise(r => setImmediate(r));
+    assert.equal(swaps.length, 2, 'canlı oyun varkən dəqiqədə bir: çəkiliş olmadan');
+    assert.ok(swaps[1].includes('2 : 0'));
+    const n = asked.length; clock += 20e3; timers[0][0]();
+    await new Promise(r => setImmediate(r));
+    assert.equal(asked.length, n, 'dəqiqə dolmayıbsa sorğu yoxdur');
+    onPage = false; clock += 61e3; timers[0][0]();
+    await new Promise(r => setImmediate(r));
+    assert.deepEqual(cleared, [1], 'blok səhifədə yoxdursa sayğac dayanır');
+    assert.equal(asked.length, n, 'və sorğu getmir');
+    // blok səhifədə deyilkən gələn dəyişiklik adi çəkilişə düşür
+    score = 3; clock += 10 * 60e3; view([]);
+    for (let i = 0; i < 20 && !renders; i++) await new Promise(r => setImmediate(r));
+    assert.equal(renders, 1, 'blok yoxdursa (başqa səhifə) əvvəlki yol');
+    assert.equal(swaps.length, 2);
+    // modul bütün testlər üçün birdir: canlı siyahı boşaldılır ki, sonrakı testlərin bloku əvvəlki kimi qalsın
+    globalThis.fetch = async () => ({ ok: true, json: async () => ({ matches: [] }) });
+    clock += 10 * 60e3; view([]);
+    for (let i = 0; i < 20 && renders < 2; i++) await new Promise(r => setImmediate(r));
+    assert.ok(!view([]).includes('Bu gün'), 'bu gün oyun yoxdursa blok çıxmır');
+  } finally { globalThis.document = saved.document; globalThis.fetch = saved.fetch; globalThis.setInterval = saved.setInterval; globalThis.clearInterval = saved.clearInterval; Date.now = saved.now; }
+});
+
 test('football block is hidden while the league table is unavailable', async () => {
   const ctx = app();
   await withFb(ctx.api.S);
@@ -1608,6 +1662,31 @@ test('a navigation with a query string reads and stores the shell under the path
   assert.deepEqual(seen.put, ['https://example.com/8ulduz/'], 'təzə nüsxə eyni açarın üstünə yazılır');
   assert.equal(seen.fetched, 'https://example.com/8ulduz/');
 });
+// Audit 2026-11-29: açılan hər xəbər səhifəsi (xeber/<id>/, ~9 KB) kod keşinə yazılır, keş isə yalnız VERSION dəyişəndə silinir; kod izləri
+// (v184) ilə versiya nadir artır — Google-dan və paylaşımdan gündə 20 xəbər açan oxucuda keş ayda ~5 MB böyüyürdü. İndi son 40 səhifə qalır.
+test('audit 2026-11-29: the code cache keeps only the newest 40 story pages; shell files and other pages are never trimmed', async () => {
+  const {context} = worker();
+  const base = 'https://example.com/8ulduz/', page = i => `${base}xeber/${String(i).padStart(16, '0')}/`;
+  const store = new Map([[base, 1], [base + 'assets/app.min.js', 1], [base + 'bolme/idman/', 1], [base + 'haqqinda/', 1]]);
+  for (let i = 0; i < 45; i++) store.set(page(i), 1);
+  context.fetch = async () => new Response('<p>fresh</p>');
+  context.caches.open = async () => ({ match: async () => undefined, put: async key => { store.delete(String(key)); store.set(String(key), 1); },
+    keys: async () => [...store.keys()].map(url => ({ url })), delete: async r => store.delete(r.url) });
+  context.navReq = { url: page(99) + '?utm_source=google', mode: 'navigate', method: 'GET' };
+  const res = await vm.runInContext('cachedShell(navReq)', context);
+  assert.equal(await res.text(), '<p>fresh</p>');
+  for (let i = 0; i < 30 && store.has(page(5)); i++) await new Promise(r => setImmediate(r));
+  const pages = [...store.keys()].filter(k => k.includes('/xeber/'));
+  assert.equal(pages.length, 40, 'son 40 xəbər səhifəsi');
+  assert.ok(!store.has(page(0)) && !store.has(page(5)) && store.has(page(6)) && store.has(page(99)), 'ən köhnə 6-sı silinib, təzə açılan qalıb');
+  assert.ok(store.has(base) && store.has(base + 'assets/app.min.js') && store.has(base + 'bolme/idman/') && store.has(base + 'haqqinda/'), 'qabıq, kod və başqa səhifələr toxunulmur');
+  // köhnə səhifəni yenidən açmaq onu təzələyir (ən sona keçir), keş maketi keys/delete vermirsə işçi sınmır
+  context.navReq = { url: page(6), mode: 'navigate', method: 'GET' };
+  await vm.runInContext('cachedShell(navReq)', context); for (let i = 0; i < 10; i++) await new Promise(r => setImmediate(r));
+  assert.equal([...store.keys()].pop(), page(6));
+  context.caches.open = async () => ({ match: async () => undefined, put: async () => {} });
+  assert.equal(await (await vm.runInContext('cachedShell(navReq)', context)).text(), '<p>fresh</p>');
+});
 // Kod faylı da: bir dəfə app.js?c=… istənəndə (yoxlama sorğusu) ayrı nüsxə yaranırdı və ignoreSearch həmişə onu qaytarırdı —
 // arxa yoxlama sorğusuz açarı təzələsə də oxucu köhnə kodda qalırdı (sw v39, 4 noyabr).
 test('a code file asked with a query string is read and stored under the path only', async () => {
@@ -2008,6 +2087,37 @@ function dilModule(file) {
   vm.runInContext(src, ctx);
   return ctx;
 }
+// Audit 2026-11-29: «Prezident: yeni sərəncam» ingilis rejimində «President: yeni sərəncam» olurdu — birləşmiş yazı qaydası (« · », «: », «, »)
+// bir hissə tanınan kimi işləyirdi, DOM gəzişi isə başlıq elementlərini ötürmürdü.
+test('audit 2026-11-29: a headline is never half-translated — a composite text needs every part known or a bare name, and headline elements are skipped', () => {
+  const mod = dilModule('assets/dil.js');
+  for (const code of ['en', 'ru', 'tr']) {
+    const tr = mod.makeTr(dilModule(`assets/dil-${code}.js`).__d);
+    for (const s of ['Prezident: yeni sərəncam imzalandı', 'Bakı, Gəncə və Sumqayıtda yağış yağacaq', 'Türkiyə: zəlzələ nəticəsində 3 nəfər xəsarət alıb', 'İdman — Qarabağ səfərdə qalib gəldi', 'Bakı · yollarda vəziyyət gərgindir'])
+      assert.equal(tr(s), s, `${code}: «${s}» toxunulmur`);
+  }
+  const ru = mod.makeTr(dilModule('assets/dil-ru.js').__d), en = mod.makeTr(dilModule('assets/dil-en.js').__d);
+  assert.equal(ru('Namaz · Bakı'), 'Намаз · Баку', 'hər hissə tanınır');
+  assert.ok(/^Baku, Sum/.test(en('Bakı, Sumqayıt')), 'şəhər siyahısı');
+  assert.ok(/: AMB$/.test(en('Mənbə: AMB')) && !en('Mənbə: AMB').startsWith('Mənbə') && en('Yeniləndi: 12:05') !== 'Yeniləndi: 12:05', 'tərcüməsiz hissə addırsa (böyük hərf, rəqəm) qalan hissə tərcümə olunur');
+  assert.equal(en('Misli Premier League: xəbərlər'), 'Misli Premier League: ' + en('xəbərlər'), 'çoxsözlü ad + sayt sözü');
+  assert.notEqual(en('xəbərlər'), 'xəbərlər');
+  // DOM: başlıq yerlərindəki mətn düyünü tərcüməyə getmir; içindəki sayt yazısı (.tag) və adi düyün gedir
+  const src = fs.readFileSync(path.join(root, 'assets/dil.js'), 'utf8');
+  const sel = src.match(/const NEWS = "([^"]+)";/)[1];
+  for (const part of ['.card-hit', '.hero-main h2', '.pcard .t', '#ticker a', '.phrow span', '.article-detail h1', '[lang]:not(html)']) assert.ok(sel.split(',').includes(part), part);
+  const text = (value, parent) => ({ nodeType: 3, nodeValue: value, parentNode: parent });
+  const el = (inNews, tag = false) => ({ tagName: 'SPAN', closest: s => { assert.equal(s, sel); return inNews ? {} : null; }, matches: s => { assert.equal(s, '.tag'); return tag; } });
+  const nodes = [text('Baş səhifə', el(true)), text('Birinci xanım', el(true, true)), text('Baş səhifə', el(false))];
+  const walker = { i: 0, nextNode() { return nodes[this.i++] || null; } };
+  mod.translateTree({ nodeType: 11, createTreeWalker: () => walker, querySelectorAll: () => [] }, ru);
+  assert.equal(nodes[0].nodeValue, 'Baş səhifə', 'başlıq yerindəki mətn toxunulmur (lüğətdə olsa da)');
+  assert.notEqual(nodes[1].nodeValue, 'Birinci xanım', 'başlığın içindəki sayt yazısı tərcümə olunur');
+  assert.equal(nodes[2].nodeValue, 'Главная', 'adi yazı tərcümə olunur');
+  const single = text('Baş səhifə', el(true)); mod.translateTree(single, ru);
+  assert.equal(single.nodeValue, 'Baş səhifə', 'tək mətn düyünü (MutationObserver) də ötürülür');
+});
+
 test('site language: interface words and dates change, a news headline does not', () => {
   const mod = dilModule('assets/dil.js');
   const ru = dilModule('assets/dil-ru.js').__d;
@@ -2087,7 +2197,8 @@ test('Videolent button replaces the Telegram top-10 header line and the video ta
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const btn = '<a class="nav-tg" href="/bolme/video/" data-act="reels"><span>Videolentə bax</span></a>';
   const tab = '<a href="/bolme/video/" data-tab="video" data-act="reels">';
-  for (const [name, text] of [['app.js', src], ['index.html (hazır qabıq)', html]]) {
+  // index.html-in sabit qabığı: hazır ilk ekranın xəbər mətni yoxlamaya qarışmır (düymələr qabıqdadır; ilk ekranı app.js yazır, o da yoxlanır).
+  for (const [name, text] of [['app.js', src], ['index.html (hazır qabıq)', qabiq(html)]]) {
     assert.ok(text.includes(btn), name + ': başlıqda Videolent düyməsi');
     assert.ok(text.includes(tab) && text.includes('<span>Videolent</span></a>'), name + ': aşağı menyuda Videolent');
     assert.ok(!text.includes('Günün 10 əsas xəbəri — Telegram-da'), name + ': köhnə Telegram sətri yoxdur');
@@ -2164,11 +2275,46 @@ test('speed red line: index.html carries the same shell app.js builds, with nav 
 });
 test('speed red line: no web font is downloaded; header has no backdrop blur', () => {
   const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8'), css = fs.readFileSync(path.join(root, 'assets/app.css'), 'utf8'), sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), updater = fs.readFileSync(path.join(root, 'updater.py'), 'utf8');
-  for (const [name, text] of [['index.html', index], ['sw.js', sw], ['updater.py', updater], ['app.css', css]]) assert.ok(!/fonts\.css|as="font"|woff2|@font-face/.test(text), name + ' şrift yükləyir');
+  // index.html: sözlər sabit qabıqda axtarılır (hazır ilk ekranın xəbər mətni və şəkil ünvanı «woff2» kimi söz daşıya bilər); bütün
+  // faylda isə şrifti yükləyən teqin özü (mətn daxilində dırnaq və «<» qaçırılır, yəni xəbər onu yarada bilməz).
+  for (const [name, text] of [['index.html', qabiq(index)], ['sw.js', sw], ['updater.py', updater], ['app.css', css]]) assert.ok(!/fonts\.css|as="font"|woff2|@font-face/.test(text), name + ' şrift yükləyir');
+  assert.ok(!/as="font"|<link\b[^>]*(?:fonts\.css|woff2)|@font-face\s*\{/.test(index), 'index.html (hazır ilk ekran daxil) şrift yükləyir');
   assert.ok(!fs.existsSync(path.join(root, 'assets/fonts')), 'assets/fonts qovluğu qalıb');
   assert.ok(!/backdrop-filter/.test(css), 'backdrop-filter telefonda sürüşməni ağırlaşdırır');
   assert.ok(index.includes('<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />'), 'canlı kanalın hostu əvvəlcədən açılmalıdır');
 });
+// 2026-11-29 (sahib: «paylaşımdan açılma … ümumiyyətlə gecikmə olmasın»). Təzə xəbərin (son dəqiqələr) sətri paylaşma siyahısında (Pages,
+// 10 dəqiqəlik yazılış + yayım) və saat arxivində hələ yoxdur: belə keçid tam lenti (~240 KB) gözləyirdi — canlıda başlıq 2,3–2,9 s-də.
+// Açılışın dəqiqəlik lenti (~1 s) həmin xəbəri daşıyır.
+test('owner 2026-11-29: a just-published shared story is drawn from the opening minute feed — it does not wait for the full feed; the source rule still applies', async () => {
+  const fresh = { id: '0c0c0c0c0c0c0c0c', title: 'Təzə xəbər', source: 'APA', sourceUrl: 'https://apa.az/teze', publishedAt: new Date().toISOString(), category: 'gundem', lang: 'az' };
+  const banned = { ...fresh, id: '0d0d0d0d0d0d0d0d', title: 'Qadağan mənbə', source: 'Azadlıq', sourceUrl: 'https://www.azadliq.org/a/1.html' };
+  const start = hash => { const ctx = app({ location: { hash } }); vm.runInContext('renderView = () => { globalThis.rendered = (globalThis.rendered || 0) + 1; };', ctx); return ctx; };
+  let ctx = start('#/xeber/0c0c0c0c0c0c0c0c'), run = code => vm.runInContext(code, ctx);
+  ctx.got = { d: { articles: [{ ...fresh, id: '0e0e0e0e0e0e0e0e', title: 'Başqa' }, fresh, banned] } };
+  run('sharedFrom(got)');
+  assert.equal(ctx.api.S.sharedStory?.row.title, 'Təzə xəbər', 'sətir dəqiqəlik lentdən');
+  assert.equal(ctx.rendered, 1, 'tam lent olmadan çəkilir');
+  assert.equal(ctx.api.S.data, null);
+  assert.ok(ctx.api.articleView('0c0c0c0c0c0c0c0c').includes('Təzə xəbər'));
+  ctx.got = { d: { articles: [{ ...fresh, title: 'Dəyişmiş' }] } }; run('sharedFrom(got)');
+  assert.equal(ctx.api.S.sharedStory.row.title, 'Təzə xəbər', 'artıq tapılmış sətir əvəz olunmur');
+  assert.equal(ctx.rendered, 1);
+  // qadağan mənbənin sətri keçmir (qırmızı xətt 2); lentdə olmayan xəbər və başqa səhifə toxunulmur
+  ctx = start('#/xeber/0d0d0d0d0d0d0d0d'); run = code => vm.runInContext(code, ctx); ctx.got = { d: { articles: [fresh, banned] } };
+  run('sharedFrom(got)');
+  assert.equal(ctx.api.S.sharedStory, undefined, 'qadağan mənbə');
+  ctx = start('#/xeber/0f0f0f0f0f0f0f0f'); run = code => vm.runInContext(code, ctx); ctx.got = { d: { articles: [fresh] } };
+  run('sharedFrom(got); sharedFrom({ d: null }); sharedFrom({})');
+  assert.equal(ctx.api.S.sharedStory, undefined, 'lentdə yoxdur');
+  ctx = start('#/'); run = code => vm.runInContext(code, ctx); ctx.got = { d: { articles: [fresh] } };
+  run('sharedFrom(got)');
+  assert.ok(!ctx.api.S.sharedStory && !ctx.rendered, 'ana səhifədə heç nə');
+  const src = fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8');
+  assert.ok(src.includes('S.latestPre = latestJSON().then(got => (loadLatest(), sharedFrom(got), got)).catch(() => null);'), 'açılışın dəqiqəlik lenti gələn kimi');
+  assert.ok(src.includes('const rowOk = r => r && !removedSource(r) && !policyViolation(r) ? r : null;') && src.includes('return rowOk(row);') && src.includes('return rowOk(d?.articles?.find(a => a.id === k));'), 'üç mənbənin sətri eyni qaydadan keçir');
+});
+
 test('speed red line: a shared link renders the story from the share index before the full feed', async () => {
   const ctx = app({ location: { hash: '#/xeber/0a0a0a0a0a0a0a0a' } });
   const { S, loadShared, articleView } = ctx.api;
@@ -2424,6 +2570,49 @@ test('audit 2026-11-29: a team address that is a prototype key (constructor, toS
   }
 });
 
+// Audit 2026-11-29 (sahib 2026-11-26: «oyunlar və canlı skorlar olsun … bütün turnirlərdə»): gedən oyun komanda icmalından itirdi (nə
+// «Növbəti oyunlar», nə «Son oyunlar»), kart canlı hesabı göstərmirdi; futbol blokunun artıq gətirdiyi liqa faylı komanda səhifəsində
+// yenidən yüklənirdi; «Səhifə özü yenidən cəhd edəcək» yazılır, təkrar cəhd isə yox idi.
+test('audit 2026-11-29: a match in progress stays on the team overview with its live score; the league file the football block already has is not downloaded again; a failed file is retried', async () => {
+  const live = { ...PREMYER, games: [...PREMYER.games, { home: 'qarabag', away: 'sabah', date: new Date(Date.now() - 30 * 60e3).toISOString(), played: false, round: '5', live: { s: 'live', hs: 3, as: 1 } }] };
+  let ctx = teamPage({ 'data/futbol/index.json': TEAM_INDEX, 'data/futbol/premyer-liqa.json': live });
+  let html = await teamHtml(ctx, { liga: 'premyer-liqa', team: 'qarabag' });
+  const next = html.slice(html.indexOf('Növbəti oyunlar'), html.indexOf('Son oyunlar'));
+  assert.ok(next.includes('Oyun gedir'), 'gedən oyun «Növbəti oyunlar»dadır');
+  assert.ok(next.indexOf('Oyun gedir') < next.indexOf('2099') || !next.includes('2099'), 'ən əvvəl');
+  const card = next.slice(next.lastIndexOf('<a class="tm-game"', next.indexOf('Oyun gedir')), next.indexOf('Oyun gedir'));
+  assert.ok(card.includes('<b>3</b>') && card.includes('<b>1</b>'), 'kartda canlı hesab: ' + card.slice(-200));
+  assert.ok(!html.slice(html.indexOf('Son oyunlar')).includes('Oyun gedir'), '«Son oyunlar»a düşmür');
+  // qarşıdakı oyunun kartında hesab yoxdur, oynanmış oyunda var (əvvəlki kimi)
+  const base = teamPage({ 'data/futbol/index.json': TEAM_INDEX, 'data/futbol/premyer-liqa.json': PREMYER });
+  const plain = await teamHtml(base, { liga: 'premyer-liqa', team: 'qarabag' });
+  const up = plain.slice(plain.indexOf('Növbəti oyunlar'), plain.indexOf('Son oyunlar'));
+  assert.ok(up.includes('tm-game') && !up.includes('<b>') && !up.includes('Oyun gedir'), 'qarşıdakı oyun: hesabsız');
+  assert.ok(plain.slice(plain.indexOf('Son oyunlar')).includes('<b>2</b>'), 'oynanmış oyunun hesabı');
+
+  // futbol bloku (oyunlar.js) liqa faylını artıq gətiribsə komanda səhifəsi onu yenidən istəmir
+  ctx = teamPage({ 'data/futbol/index.json': TEAM_INDEX });
+  ctx.shared = PREMYER;
+  vm.runInContext('S.oyun = { peek: p => p === "data/futbol/premyer-liqa.json" ? { at: Date.now(), doc: shared, failed: false } : null, use: d => d };', ctx);
+  html = await teamHtml(ctx, { liga: 'premyer-liqa', team: 'qarabag' });
+  assert.ok(html.includes('Qarabağ') && html.includes('tm-game'), 'səhifə paylaşılan fayldan çəkilir');
+  assert.ok(!Array.from(ctx.asked).includes('data/futbol/premyer-liqa.json'), 'liqa faylı ikinci dəfə yüklənmir: ' + Array.from(ctx.asked).join(', '));
+
+  // alınmayan fayl: FAIL_WAIT-dən sonra səhifə özü yenidən çəkilir (yazıdakı vəd)
+  const km = fs.readFileSync(path.join(root, 'assets/komanda.js'), 'utf8');
+  assert.ok(km.includes('mine.failed = true; mine.at = Date.now() - FILE_TTL + FAIL_WAIT; setTimeout(dp.requestRender, FAIL_WAIT + 99)?.unref?.();'), 'təkrar cəhd qurulur');
+  const timers = [];
+  ctx = teamPage({});
+  ctx.timers = timers;
+  vm.runInContext('globalThis.setTimeout = (fn, ms) => { timers.push([fn, ms]); return 0; };', ctx);
+  html = await teamHtml(ctx, { liga: 'premyer-liqa', team: 'qarabag' });
+  assert.ok(html.includes('Səhifə özü yenidən cəhd edəcək'));
+  const retry = timers.find(t => t[1] === 30099);
+  assert.ok(retry, 'təkrar cəhd 30 s sonra');
+  const before = ctx.renders; retry[0]();
+  assert.equal(ctx.renders, before + 1, 'səhifə yenidən çəkilir');
+});
+
 test('speed red line: the home page loads no team page code or data', () => {
   const src = fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8');
   assert.ok(!src.includes('data/futbol'), 'məlumat yalnız komanda.js-dən istənir');
@@ -2459,7 +2648,11 @@ test('team page helpers: form, next games, standing line and zones', () => {
   ctx.dayGames = [{ home: 'a', away: 'b', date: '2026-12-05T12:00:00+00:00', day: true }, { home: 'a', away: 'c', date: '2026-12-05T12:00:00+00:00' }];
   const nextAt = iso => Array.from(run(`splitGames(dayGames, Date.parse("${iso}")).next`)).map(g => g.away);
   assert.deepEqual(nextAt('2026-12-05T11:59:00Z'), ['b', 'c']);
-  assert.deepEqual(nextAt('2026-12-05T12:01:00Z'), ['b'], 'saatı məlum oyun başlayıb, saatsız oyun hələ qarşıdadır');
+  // Audit 2026-11-29: başlamış, nəticəsi hələ gəlməmiş oyun nə «növbəti», nə «oynanılıb» idi — gedən oyun komanda icmalından itirdi.
+  // İndi saatı məlum oyun başlanğıcdan 3 saat «növbəti»də qalır (kartda «Oyun gedir» və canlı hesab), sonra çıxır.
+  assert.deepEqual(nextAt('2026-12-05T12:01:00Z'), ['b', 'c'], 'saatı məlum oyun başlayıb: gedir, siyahıda qalır');
+  assert.deepEqual(nextAt('2026-12-05T14:59:00Z'), ['b', 'c'], 'əlavə vaxt və penaltilər də daxil');
+  assert.deepEqual(nextAt('2026-12-05T15:01:00Z'), ['b'], '3 saatdan sonra çıxır; saatsız oyun hələ qarşıdadır');
   assert.deepEqual(nextAt('2026-12-06T12:01:00Z'), [], 'ertəsi gün o da keçmiş sayılır');
   ctx.rows = TURKIYE.groups[0].rows;
   assert.deepEqual(JSON.parse(run('JSON.stringify(zonesOf(rows))')), [{ note: 'Çempionlar Liqası', color: '#81D6AC' }, { note: 'Aşağı liqaya düşmə', color: 'red;background:url(x)' }]);
@@ -3129,6 +3322,13 @@ test("owner's share notes: the worker leaves /x/ID to the browser, 404.html send
   const hash = require('crypto').createHash('sha256').update(code).digest('base64');
   assert.ok(nf.includes(`'sha256-${hash}'`), '404 səhifəsinin yönləndirmə skripti CSP-dədir');
   assert.ok(code.includes('/\\/x\\/([0-9a-f]{16})$/') && code.includes('location.replace("/#/xeber/"+m[1]+q)') && code.includes('location.replace("/xeber/"+x[1]+"/"+q)'), '/x/ID → #/xeber/ID (tarixçədə iz qoymur)');
+  // 2026-11-30 paylaşım auditi: www-siz paylaşma keçidi (8ulduz.az/<nömrə>?h=…, «www.» silinəndə və ya əl ilə yazılanda) Pages-də 404
+  // idi və ana səhifəyə gedirdi — indi həmin xəbərə.
+  const go404 = (pathname, search = '?h=26113015') => { let out = ''; new Function('location', code)({pathname, search, replace: u => { out = u; }}); return out; };
+  assert.equal(go404('/e08889974783f6fc'), '/#/xeber/e08889974783f6fc?h=26113015');
+  assert.equal(go404('/e08889974783f6fc/', ''), '/#/xeber/e08889974783f6fc');
+  assert.equal(go404('/e08889974783f6fcz'), '', 'nömrə deyil — ana səhifə');
+  assert.equal(go404('/x/e08889974783f6fc'), '/xeber/e08889974783f6fc/?h=26113015');
   const css = fs.readFileSync(path.join(root, 'assets/app.css'), 'utf8').replace(/\r\n/g, '\n');
   const phone = css.slice(css.lastIndexOf('@media(max-width:600px)'));
   assert.ok(phone.includes('.prez .soc-links{flex-direction:column') && phone.includes('.prez .soc-g{flex-direction:row;flex-wrap:wrap') && !phone.includes('attr(title)'), 'telefonda iki sətir: üstdə İlham Əliyev, altda Mehriban Əliyeva, işarələr əvvəlki kimi');
@@ -3217,7 +3417,8 @@ test('owner 2026-11-14: a new story does not move the ticker line being read; a 
 test('owner 2026-11-14: the currency strip keeps its scroll on refresh and is prerendered like prayer and weather', () => {
   const src = fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8'), pre = require(path.join(root, '.github/scripts/prerender.cjs'));
   assert.ok(src.includes('if (S.mkHtml !== html) { S.mkHtml = html; const x = S.mkMoved ? grid.scrollLeft : 0; grid.innerHTML = html; if (x) grid.scrollLeft = x; }'), 'eyni qiymət yenidən yazılmır, sürüşdürülən yer saxlanır');
-  const first = JSON.parse(fs.readFileSync(path.join(root, 'data/first.json'), 'utf8'));
+  // Sabit nümunə (2026-11-29): valyuta zolağının yoxlaması canlı data/first.json-un o dəqiqəki xəbərlərindən asılı olmasın.
+  const first = firstFixture(Date.parse('2026-11-14T12:00:00Z'));
   const items = [{ id: 'USD', label: 'Dollar', value: 1.7, unit: 'AZN', src: 'AMB', change: 0, changePct: 0 }, { id: 'EUR', label: 'Avro', value: 1.88, unit: 'AZN', src: 'AMB', change: -0.01, changePct: -0.5 }];
   const home = pre.renderHome(root, first, { now: Date.parse(first.updatedAt) || Date.now(), markets: items });
   assert.equal((home.markets.match(/class="mk"/g) || []).length, 2); assert.ok(home.markets.includes('1.88'));

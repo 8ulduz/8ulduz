@@ -150,6 +150,67 @@ class ChronicleTest(unittest.TestCase):
                       "Birinci xanım Mehriban Əliyeva Fransaya səfər edib"]:
             self.assertEqual(self.label(title), "Prezident", title)
 
+    # Sahib, 2026-11-29 (telefon ekran şəkli): «bu problem bir daha olmasın! Zuğulbaya yad xəbər düşməsin!» — canlı lentdə Zuğulbada olan
+    # beş real qeyd: mənbə, başlıq, lentdəki xülasə, mənbə səhifəsinin girişi. Hamısı Azərbaycan mənbəsidir, başlıqda ölkə adı yoxdur.
+    LEAKED = [
+        ("Bakupost", "Nazir bu xəbəri prezidentə ağlayaraq çatdırdı", "Nazir bu xəbəri prezidentə ağlayaraq çatdırdı",
+         "Türkiyədə ekskursiyadan qayıdarkən itkin düşən 10 qız uşağı xilas edilib. Nazir xəbəri Türkiyə Prezidenti Rəcəb Tayyib Ərdoğana çatdırıb."),
+        ("Ordu.az", "Erməni vəkil: “Ali baş komandan birbaşa səsvermə yolu ilə seçilməli, müharibə zamanı isə Baş Qərargah rəisini dəyişmək hüququna malik olmalıdır”",
+         "“Hesab edirəm ki, ölkə rəhbərinin bir nömrəli vəzifəsi ölkənin müdafiəsini təmin etməkdir və o, ali baş komandan olmalıdır”.", ""),
+        ("Qafqazinfo", "Vitse-prezident ailəsi ilə hərbçilərə yemək payladı", "",
+         "ABŞ Vitse-prezidenti Ceyms Devid Vens, xanımı Uşa Vens və övladları Şükran Günü münasibətilə hərbi bazanı ziyarət ediblər."),
+        ("Axar.az", "Təsdiqləndi, prezident Azərbaycana gələcək", "Yakov Milatoviç",
+         "Monteneqro Prezidenti Yakov Milatoviç 2027-ci ildə Azərbaycana səfər etməyi planlaşdırdığını təsdiqləyib."),
+        ("Sportinfo", "Prezidentin müşaviri: “Hələ yekun qərar verilməyib”", "",
+         "Sportinfo.az xəbər verir ki, bu sözləri Birinci Liqada çıxış edən “Səbail”in prezidentinin müşaviri Emin Abbasov deyib."),
+    ]
+    # Bizim Prezident haqqında, başlığında ad olmayan real qeydlər (eyni günlərin lenti): xülasə boşdur və ya başlığın təkrarıdır.
+    OURS_UNNAMED = [
+        ("Publika.az", "Prezident onu ordenlə təltif etdi", "",
+         "Əhməd Abdulkərim oğlu Vəliyev “Vətənə xidmətə görə” ordeni ilə təltif edilib. Publika.az-ın məlumatına görə, Prezident İlham Əliyev bununla bağlı Sərəncam imzalayıb."),
+        ("Reyting.az", "Prezident Əhməd Vəliyevlə bağlı sərəncam imzalayıb", "Prezident Əhməd Vəliyevlə bağlı sərəncam imzalayıb",
+         "Əhməd Vəliyev ordenlə təltif edilib. “Reyting.az” xəbər verir ki, Prezident İlham Əliyev bununla bağlı Sərəncam imzalayıb."),
+        ("Qafqazinfo", "Prezident qəbul keçirdi", "", "Azərbaycan Prezidenti İlham Əliyev bu gün Monteneqronun Baş nazirinin rəhbərlik etdiyi nümayəndə heyətini qəbul edib."),
+        ("Bakupost", "Prezidentdən Mavritaniyanın dövlət başçısına məktub", "Prezidentdən Mavritaniyanın dövlət başçısına məktub",
+         "Azərbaycan Respublikasının Prezidenti İlham Əliyev Mavritaniya İslam Respublikasının Prezidenti Məhəmməd uld Şeyx əl-Qazuaniyə təbrik məktubu ünvanlayıb."),
+        ("Xezerxeber", "Prezident onlara müraciət etdi", "", "Prezident İlham Əliyev Beynəlxalq Qafqaz Konqresinin iştirakçılarına müraciət ünvanlayıb."),
+    ]
+
+    def made(self, source, title, summary):
+        feeds = {f[0]: f for f in updater.FEEDS}
+        item = {"title": title, "link": "https://example.az/xeber/" + str(abs(hash(title))), "description": summary, "pubDate": "Sat, 28 Nov 2026 11:17:00 +0000", "author": ""}
+        return updater.make_article(item, source, "az", feeds[source][3] if source in feeds else None)
+
+    def test_a_headline_with_only_the_word_president_never_enters_without_proof(self):
+        for source, title, summary, lead in self.LEAKED:
+            with self.subTest(title=title):
+                self.assertNotEqual(self.made(source, title, summary)["category"], "prezident", "lentdən gələn kimi")
+                self.assertNotEqual(self.made(source, title, "")["category"], "prezident", "boş xülasə ilə")
+                self.assertNotEqual(self.made(source, title, title)["category"], "prezident", "başlığı təkrarlayan xülasə ilə")
+                self.assertNotEqual(updater.chronicle_verdict(lead), 1, "mətnin girişi bizim Prezidenti göstərmir")
+                self.assertNotIn(updater.chronicle_decide(updater.chronicle_summary_verdict({"title": title, "summary": summary}), updater.chronicle_verdict(lead), []),
+                                 updater.CHRONICLE_PROVEN, "yavaş dövrə də sübut tapmır")
+                self.assertTrue(updater.chronicle_candidate({"title": title, "source": source, "lang": "az"}) or updater.president_score(updater.norm_az(title), "az") == 0)
+        # başqa rəhbər birinci keçirsə bizim Prezidentin adı da kömək etmir, kartdakı adlı mənbə də
+        mixed = "Monteneqro Prezidenti Yakov Milatoviç Prezident İlham Əliyevin dəvəti ilə Azərbaycana gələcək."
+        named = [{"title": "İlham Əliyev Monteneqronun Baş nazirini qəbul edib", "lang": "az"}]
+        self.assertEqual(updater.chronicle_decide(0, updater.chronicle_verdict(mixed), named), "başqa")
+        self.assertNotEqual(self.made("Axar.az", "Təsdiqləndi, prezident Azərbaycana gələcək", mixed)["category"], "prezident")
+
+    def test_our_president_without_a_name_enters_only_after_proof_and_is_never_lost(self):
+        for source, title, summary, lead in self.OURS_UNNAMED:
+            with self.subTest(title=title):
+                first = self.made(source, title, summary)
+                self.assertNotEqual(first["category"], "prezident", "sübut hələ yoxdur: şübhə varsa düşmür")
+                self.assertIn(first["category"], updater.SLUGS.values(), "xəbər itmir: öz adi bölməsindədir")
+                self.assertEqual(updater.chronicle_decide(updater.chronicle_summary_verdict(first), updater.chronicle_verdict(lead), []), "mətn")
+                self.assertEqual(updater.label_for(title, summary, "az", proof=True), "Prezident", "yavaş dövrə sübutu tapandan sonra")
+                self.assertEqual(self.made(source, title, lead)["category"], "prezident", "lentin xülasəsində ad varsa dərhal")
+        # adı başlıqda olan xəbər əvvəlki kimi dərhal düşür
+        for title in ("İlham Əliyev SƏRƏNCAM İMZALADI", "Azərbaycan Prezidenti Mavritaniyanın dövlət başçısına təbrik məktubu ünvanlayıb",
+                      "Müzəffər Ali Baş Komandan İlham Əliyevin azad olunmuş Kəlbəcərə səfərləri"):
+            self.assertEqual(self.made("Report", title, "")["category"], "prezident", title)
+
     def test_social_post_is_not_attributed_to_the_wrong_person(self):
         self.assertIsNone(updater.social_author("ABŞ prezidenti Tramp Truth Social-da paylaşım edib"))
         self.assertIsNone(updater.social_author("Azercell prezidenti sosial şəbəkədə paylaşıb"))
@@ -186,6 +247,7 @@ class FastCycleTest(unittest.TestCase):
                  "SLOW_FEED_CACHE": root / ".cache" / "slow.json", "OFFICIAL_CACHE": root / ".cache" / "official.json",
                  "UNDATED_FILE": root / ".cache" / "undated.json", "RECENT_FILE": root / ".cache" / "recent.json", "GNEWS_CACHE": root / ".cache" / "gnews.json",
                  "GROUPS_FILE": root / ".cache" / "groups.json", "RELABEL_MARK": root / ".cache" / "relabeled",
+                 "CHRONICLE_FILE": root / "data" / "zugulba.json",
                  # main() hər dövrədə Google News sitemap-ı da yazır: yamaqsız test repodakı əsl sitemap-news.xml-i boşaldırdı
                  "NEWS_SITEMAP_FILE": root / "sitemap-news.xml"}
         self.patches = [patch.object(updater, key, value) for key, value in names.items()]
@@ -211,6 +273,98 @@ class FastCycleTest(unittest.TestCase):
 
     def news(self, name="news.json"):
         return json.loads((self.root / "data" / name).read_text(encoding="utf-8"))["articles"]
+
+    def test_the_chronicle_proof_comes_from_a_file_and_the_fast_cycle_never_reads_a_page(self):
+        """Sahib, 2026-11-29: «Zuğulbaya yad xəbər düşməsin!» — başlığında ad olmayan xəbər Zuğulbaya yalnız sübutla düşür. Sübutu
+        yavaş dövrə axtarır (xəbərin səhifəsini oxuyur) və data/zugulba.json-a yazır; sürətli dövrə yalnız o faylı oxuyur."""
+        feeds = [("APA", "https://apa.az/rss", "az", None)]
+        items = [self.item("https://apa.az/x-1", "Prezident qəbul keçirdi"), self.item("https://apa.az/x-2", "Təsdiqləndi, prezident Azərbaycana gələcək"),
+                 self.item("https://apa.az/x-3", "İlham Əliyev qonağı qəbul edib")]
+        fetcher = lambda feed, old=None: {"items": items, "url": feed[1], "at": time.time(), "err": None}
+        where = lambda: {a["sourceUrl"][-1]: a["category"] for a in self.news()}
+        mark = lambda n: updater._chronicle_mark(items[n - 1]["title"])
+        decide = lambda doc: (self.root / "data" / "zugulba.json").write_text(json.dumps(doc), encoding="utf-8")
+        no_network = AssertionError("sürətli dövrə səhifə soruşmur (qırmızı xətt 1)")
+        with patch.object(updater, "_chronicle_page", side_effect=no_network), patch.object(updater, "update_chronicle_proofs", side_effect=no_network),                 patch.object(updater, "page_lead", side_effect=no_network):
+            self.cycle(fetcher, feeds=feeds)
+            first = where()
+            self.assertEqual(first["3"], "prezident", "başlıqda ad var: dərhal")
+            self.assertNotEqual(first["1"], "prezident", "sübut hələ yoxdur")
+            self.assertNotEqual(first["2"], "prezident")
+            # yavaş dövrə səhifələri oxudu: birincidə bizim Prezident, ikincidə Monteneqro Prezidenti
+            decide({"https://apa.az/x-1": {"h": mark(1), "ok": 1, "by": "mətn", "p": 1}, "https://apa.az/x-2": {"h": mark(2), "ok": 0, "by": "başqa", "p": -1}})
+            self.cycle(fetcher, feeds=feeds)
+            self.assertEqual(where(), {"1": "prezident", "2": first["2"], "3": "prezident"}, "növbəti dövrədə keçir; yad xəbər adi bölməsində qalır")
+            # köhnə qayda ilə Zuğulbaya düşmüş yad qeyd: qərarı yoxdursa yerində qalır (yaddaş itsə Zuğulba boşalmasın), qərar çıxan kimi çıxır
+            doc = json.loads((self.root / "data" / "news.json").read_text(encoding="utf-8"))
+            for a in doc["articles"]:
+                if a["sourceUrl"].endswith("x-2"):
+                    a["category"] = "prezident"
+            (self.root / "data" / "news.json").write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+            decide({"https://apa.az/x-1": {"h": mark(1), "ok": 1, "by": "mətn", "p": 1}, "https://apa.az/x-2": {"h": "basqa-basliq", "ok": 0, "by": "başqa", "p": -1},
+                    "https://apa.az/x-3": {"h": mark(3), "ok": 0, "by": "oxunmadı", "at": "2026-11-29T10:00:00+00:00", "n": 1}})
+            (self.root / ".cache" / "relabeled").unlink()   # yeni iş: köhnə sətirlər yenidən təsnif olunur
+            self.cycle(fetcher, feeds=feeds)
+            self.assertEqual(where()["2"], "prezident", "başqa başlığın qərarı bu sətrə aid deyil: hələ qərarsızdır")
+            self.assertEqual(where()["3"], "prezident", "adı başlıqda olan xəbərə yaddaş toxunmur")
+            decide({"https://apa.az/x-1": {"h": mark(1), "ok": 1, "by": "mətn", "p": 1}, "https://apa.az/x-2": {"h": mark(2), "ok": 0, "by": "başqa", "p": -1}})
+            self.cycle(fetcher, feeds=feeds)
+            self.assertEqual(where(), {"1": "prezident", "2": first["2"], "3": "prezident"}, "qərar çıxdı: yad xəbər Zuğulbadan çıxır, lentdə qalır")
+        import inspect
+        fast = inspect.getsource(updater.main) + inspect.getsource(updater.run_fast) + inspect.getsource(updater.load_chronicle_proofs)
+        for call in ("_chronicle_page(", "update_chronicle_proofs(", "page_lead(", "urlopen("):
+            self.assertFalse(call in fast, f"səhifə yalnız yavaş dövrədə oxunur: sürətli dövrədə {call}…) çağırışı var")
+        self.assertIn("update_chronicle_proofs", inspect.getsource(updater.slow_cycle))
+
+    def test_a_cycle_that_read_nothing_new_is_not_reported_as_fresh(self):
+        """Kod auditi 2026-11-29: yalnız yavaş dövrədə oxunan lent (Mia.az) sürətli dövrədə həmişə yaddaşdakı nəticə ilə «xətasız»
+        gəlir. Runner-in şəbəkəsi kəsiləndə də dövrə uğurlu yazılırdı: checkedAt hər dəqiqə təzələnir, nəzarətçi (watchdog.yml:
+        «uğurlu yoxlama yoxdur») heç vaxt xəbər vermirdi. Uğur — bu dövrədə həqiqətən oxunmuş lentdir; lent və mənbə sayı dəyişmir."""
+        self.assertIn("Mia.az", updater.SLOW_ONLY_FEEDS)
+        feeds = [("APA", "https://apa.az/rss", "az", None), ("Mia.az", "https://mia.az/feed", "az", None)]
+        apa, mia = [self.item("https://apa.az/x-1", "Bakıda yeni yol açıldı")], [self.item("https://mia.az/x-2", "Gəncədə sərgi keçirildi")]
+        def fetcher(down):
+            def run(feed, old=None):
+                if feed[0] == "APA":
+                    return {"items": apa, "url": feed[1], "at": time.time(), "err": "TimeoutError" if down else None}
+                return {"items": mia, "url": feed[1], "at": time.time() - 200, "err": None}   # yavaş dövrənin yaddaşdakı nəticəsi
+            return run
+        status = lambda: json.loads((self.root / "data" / "status.json").read_text(encoding="utf-8"))
+        self.assertEqual(self.cycle(fetcher(False), feeds=feeds), 0)
+        first = status()
+        self.assertTrue(first["ok"])
+        time.sleep(1.1)
+        self.assertEqual(self.cycle(fetcher(True), feeds=feeds), 1, "heç bir canlı lent oxunmayıb: dövrə uğurlu deyil")
+        second = status()
+        self.assertFalse(second["ok"])
+        self.assertEqual(second["checkedAt"], first["checkedAt"], "son uğurlu yoxlama köhnə qalır: sayt və nəzarətçi fasiləni görür")
+        self.assertGreater(second["attemptedAt"], first["attemptedAt"])
+        self.assertEqual(second["successfulSources"], 1, "mənbə sayı əvvəlki kimi sayılır")
+        self.assertEqual(len(self.news()), 2, "lent yerindədir")
+        self.assertEqual(self.cycle(fetcher(False), feeds=feeds), 0, "lent qayıdan kimi dövrə yenə uğurludur")
+        self.assertGreater(status()["checkedAt"], first["checkedAt"])
+        self.assertEqual(updater.live_sources([{"name": "APA", "count": 3, "error": None}, {"name": "Mia.az", "count": 5, "error": None},
+                                               {"name": "Report", "count": 4, "error": "cavab gecikir"}, {"name": "BBC News", "count": 0, "error": None}]), 1)
+        watchdog = (ROOT / ".github" / "workflows" / "watchdog.yml").read_text(encoding="utf-8")
+        self.assertIn('elif [ "$channel_ok" -ge 10 ]; then', watchdog, "nəzarətçi checkedAt-a baxır")
+
+    def test_stories_with_one_timestamp_do_not_swap_in_and_out_every_minute(self):
+        """Kod auditi 2026-11-29: bütün elementlərinə eyni vaxt yazan lentdə (Hürriyet) mənbə həddindən (10) artıq xəbər olanda
+        seçim hər dəqiqə dəyişirdi: həddən kənarda qalan növbəti dövrədə «yeni» kimi qayıdıb lentdəkinin yerini tuturdu. Canlı lentdə
+        5 dəqiqədə 221 sətirdən 41-i belə çıxıb-qayıdırdı. Eyni vaxtlı xəbərlərdə lentdə olan yerində qalır."""
+        self.assertIn("Hürriyet", updater.WORLD_SOURCES)
+        cap = updater.source_cap("Hürriyet")
+        pub = email.utils.format_datetime((datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=1)).replace(minute=0, second=0, microsecond=0))
+        rows = [{"title": f"İstanbul'da hava durumu raporu açıklandı {i}", "link": f"https://www.hurriyet.com.tr/gundem/haber-{4000 + i}",
+                 "description": "", "pubDate": pub, "author": "", "image": None} for i in range(cap + 6)]
+        feeds = [("Hürriyet", "https://www.hurriyet.com.tr/rss/anasayfa", "tr", None)]
+        fetcher = lambda feed, old=None: {"items": rows, "url": feed[1], "at": time.time(), "err": None}
+        seen = []
+        for _ in range(4):
+            self.cycle(fetcher, feeds=feeds)
+            seen.append(sorted(a["sourceUrl"] for a in self.news("news.json") if a["source"] == "Hürriyet"))
+        self.assertEqual(len(seen[0]), cap, "mənbə həddi qədər xəbər")
+        self.assertEqual(seen[1:], [seen[0]] * 3, "seçim dövrədən dövrəyə dəyişmir")
 
     def test_image_added_to_the_feed_later_reaches_the_story(self):
         link = "https://apa.az/haqqinda-1"
@@ -605,6 +759,36 @@ class FastCycleReliefTest(unittest.TestCase):
         self.assertEqual(len(calls), 3)
         self.assertTrue(entry["late"])
         self.assertEqual(entry["err"], "TimeoutError")
+
+    def test_a_silent_feed_is_asked_once_per_cycle(self):
+        """Kod auditi 2026-11-29: şəbəkə xətası vermiş ünvan eyni dövrədə bir də soruşulurdu (8 s + 10 s): bir susan lent dövrəni
+        5–8 saniyədən 20 saniyəyə çıxarırdı. İndi ikinci oxu həmin ünvanı ötürür, ehtiyatı olan mənbədə birbaşa ehtiyata keçir."""
+        asked = []
+        def direct(url, items=()):
+            asked.append(url)
+            return list(items)
+        old = {"items": [{"link": "https://femida.az/1"}], "at": 1}
+        with patch.object(updater, "_fetch_conditional", side_effect=TimeoutError("timed out")), patch.object(updater, "_load_direct", direct):
+            entry = updater.fetch_feed_fast(self.feed, old)
+        self.assertEqual(asked, [], "ehtiyatı olmayan mənbə: eyni ünvan təkrar soruşulmur")
+        self.assertEqual((entry["items"], entry["fails"]), (old["items"], 1), "son nəticə qalır, xəta sayılır")
+        self.assertIn("TimeoutError", entry["err"])
+        self.assertIsNone(updater._JUST_FAILED.url, "iz növbəti lentə keçmir")
+        report = next(f for f in updater.FEEDS if f[0] == "Report")
+        alt = updater.DIRECT_ALT["Report"][0]
+        fresh = [{"link": "https://report.az/2"}]
+        with patch.object(updater, "_fetch_conditional", side_effect=updater.urllib.error.URLError("timed out")), \
+                patch.object(updater, "_load_direct", lambda url: direct(url, fresh if url == alt else ())):
+            entry = updater.fetch_feed_fast(report, None)
+        self.assertEqual(asked, [alt], "ehtiyatı olan mənbə: susan ünvan ötürülür, ehtiyat ünvan soruşulur")
+        self.assertEqual((entry["items"], entry["err"], entry["url"]), (fresh, None, alt))
+        # Pozuq XML və HTTP xətası şəbəkə xətası deyil: ünvan əvvəlki kimi yenidən oxunur (yumşaq oxuyucu, bloklanma yoxlaması)
+        for error in (updater.ET.ParseError("pozuq"), updater.urllib.error.HTTPError(self.feed[1], 403, "Forbidden", None, None)):
+            del asked[:]
+            with patch.object(updater, "_fetch_conditional", side_effect=error), patch.object(updater, "_load_direct", lambda url: direct(url, fresh)):
+                entry = updater.fetch_feed_fast(self.feed, None)
+            self.assertEqual(asked, [self.feed[1]], type(error).__name__)
+            self.assertEqual(entry["items"], fresh)
 
     def test_a_paused_feed_is_tried_again(self):
         old = {"items": [{"link": "https://femida.az/1"}], "pausedAt": updater.time.time() - updater.FEED_RETRY_S - 1, "fails": 3}

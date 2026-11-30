@@ -92,7 +92,7 @@ test("seçim: the Beşiktaş fight (2026-11-26) — 7 small clusters are one eve
 const art = (id, o = {}) => ({ id: id.padEnd(16, "0"), title: `Xəbər ${id}`, summary: "", category: "gundem", lang: "az", source: "APA", sourceUrl: `https://apa.az/${id}`,
   publishedAt: new Date(Date.parse(FX.now) - 20 * 60e3).toISOString(), alts: [], ...o });
 const alts = (...names) => names.map((source, i) => ({ source, sourceUrl: `https://${source.toLowerCase().replace(/[^a-z]/g, "")}.az/${i}`, title: "" }));
-const ENV = { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", MARAQLI_VIDEO: "0", X_VIDEO: "0", DUNYA_VIDEO: "0" };
+const ENV = { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", MARAQLI_VIDEO: "0", X_VIDEO: "0", DUNYA_VIDEO: "0", VIDEO_REAL: "0" };   // seçim qaydaları (mənbə həddi, hadisə) faylsız xəbərdə də yoxlanır; «yalnız real kadr» ayrıca testdədir
 const mvOf = a => ({ file: MV.FAYL, url: "https://cdn.apa.az/v/1.mp4", sehife: a.sourceUrl, kredit: a.source, bytes: 1 });
 
 test("seçim: own footage lowers the bar to 2 sources; without a file 4 are still needed; pages are read only for the top-ranked video stories", async () => {
@@ -128,16 +128,16 @@ test("seçim: own footage lowers the bar to 2 sources; without a file 4 are stil
   r = await run([art("d3", { title: "Gəncədə avtobus aşıb", alts: alts("Report", "Oxu.az") })], a => mvOf(a));
   assert.equal(r.x, null);
   assert.deepEqual(r.probed, []);
-  // Xərc: yalnız sıranın ilk SECIM_MAX (4) hadisəsindən videolu olanlar. Dörd böyük xəbər öndədirsə 2 mənbəli videolu xəbərə baxılmır;
-  // seçilən adi xəbərin səhifəsinə isə əvvəlki kimi bir dəfə baxılır (montajdan əvvəl).
-  const big = ["Sumqayıt", "Şəki", "Lənkəran", "Quba"].map((c, i) => art(`9${i}`, { title: `${c} rayonunda yeni məktəb tikilib`, alts: alts("Report", "Oxu.az", "Trend", "Qafqazinfo", "Milli.az", "Metbuat", "Axar.az") }));
+  // Xərc: yalnız sıranın ilk SECIM_MAX (6; 2026-11-29-dək 4) hadisəsindən videolu olanlar. Altı böyük xəbər öndədirsə 2 mənbəli videolu
+  // xəbərə baxılmır; seçilən adi xəbərin səhifəsinə isə əvvəlki kimi bir dəfə baxılır (montajdan əvvəl).
+  const big = ["Sumqayıt", "Şəki", "Lənkəran", "Quba", "Qusar", "Xaçmaz"].map((c, i) => art(`9${i}`, { title: `${c} rayonunda yeni məktəb tikilib`, alts: alts("Report", "Oxu.az", "Trend", "Qafqazinfo", "Milli.az", "Metbuat", "Axar.az") }));
   r = await run([...big, v("c3", 2)], a => (a.id === v("c3", 2).id ? mvOf(a) : null));
   assert.equal(r.x?.id, big[0].id, "adi xəbər gedir");
   assert.deepEqual(r.probed, [big[0].id]);
   assert.equal(r.x.menbeVideo, undefined);
-  // Altı videolu xəbər: dövrədə ən çox 4 səhifə yoxlanır.
-  r = await run(["Bərdə", "Tərtər", "Ağdam", "Füzuli", "Zaqatala", "Qəbələ"].map((c, i) => v(`7${i}`, 2, { title: `${c}da avtobus aşıb - Video` })), () => null);
-  assert.equal(r.probed.length, 4);
+  // Səkkiz videolu xəbər: dövrədə ən çox 6 səhifə yoxlanır.
+  r = await run(["Bərdə", "Tərtər", "Ağdam", "Füzuli", "Zaqatala", "Qəbələ", "Şamaxı", "İsmayıllı"].map((c, i) => v(`7${i}`, 2, { title: `${c}da avtobus aşıb - Video` })), () => null);
+  assert.equal(r.probed.length, 6);
   assert.equal(r.x, null);
 });
 
@@ -226,4 +226,192 @@ test("seçim: a sports match story without the game's own footage is not made wi
   assert.equal(SV.nisansiz("Bakıda QƏZA - VİDEO - FOTO"), "Bakıda QƏZA");
   assert.equal(SV.nisansiz("Final - Yenilənir"), "Final");
   assert.equal(SV.nisansiz("Prezident - Ali Baş Komandan"), "Prezident - Ali Baş Komandan");
+});
+
+test("seçim: only the event's real footage (owner, 2026-11-29) — a story without the source's own video file is not made from photos, a title card or stock clips, and Gemini is not asked", async () => {
+  const now = Date.parse(FX.now), E = { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", MARAQLI_VIDEO: "0", X_VIDEO: "0", DUNYA_VIDEO: "0" };
+  assert.equal(SV.realKadr({}), true, "standart: yalnız real kadr");
+  assert.equal(SV.realKadr({ VIDEO_REAL: "0" }), false, "VIDEO_REAL=0 köhnə ehtiyat pillələrini (şəkil, kart, bank) qaytarır");
+  assert.equal(SV.realKadr({}, "abc"), false, "əl ilə seçilən xəbər (VIDEO_XEBER) operatorun seçimidir");
+  const a = art("e1", { title: "Bakıda yaşayış binasında yanğın oldu", alts: alts("Report", "Oxu.az", "Trend", "Qafqazinfo") });
+  const b = art("e2", { title: "Gəncədə iki avtomobil toqquşub", alts: alts("Milli.az", "Axar.az", "Teleqraf") });
+  await withOutput(async dir => {
+    const { f, calls } = net([a]), state = SV.readState("/yoxdur", now), logs = [];
+    const x = await SV.sec({ articles: [a], env: E, now, state, fetch: f, cats: [], dir, log: s => logs.push(s) });
+    assert.equal(x, null, logs.join("\n"));
+    assert.ok(logs.some(s => s.includes(SV.REAL_YOX)), `səbəb jurnalda — ${logs.join(" | ")}`);
+    assert.ok(!calls.some(u => /generativelanguage/.test(u)), "faylsız xəbər üçün Gemini (ssenari) soruşulmur");
+    assert.ok(state.skip[a.id], "xəbər yadda qalır: hər dövrədə yenidən yoxlanmır");
+    assert.ok(!fs.existsSync(path.join(dir, "xeber.json")) && out(dir) === "", "video hazırlanmır");
+  });
+  // Eyni lentdə mənbəsinin öz faylı olan xəbər (başlığında «Video» yoxdur — adi seçimdə səhifədən tapılır): o gedir, şəkil/kart yoxdur.
+  await withOutput(async dir => {
+    const { f } = net([a, b], { fayl: { [b.sourceUrl]: "https://cdn.apa.az/v/r2.mp4" } }), state = SV.readState("/yoxdur", now), logs = [];
+    const x = await SV.sec({ articles: [a, b], env: E, now, state, fetch: f, cats: [], dir, log: s => logs.push(s) });
+    assert.equal(x?.id, b.id, logs.join("\n"));
+    assert.equal(x.menbeVideo.url, "https://cdn.apa.az/v/r2.mp4");
+    assert.ok(!x.sekiller && !x.klipler, "yalnız mənbənin videosu");
+    assert.ok(state.skip[a.id], "faylsız xəbər ötürüldü");
+  });
+  // Xidmət xəbəri. 2026-11-29: hava, tıxac, valyuta videoları «Qalsın». 2026-11-30 (sahib: «Valyuta lazımsızdır, tıxac real vaxtda
+  // dəyərlidir. Hava gündə 1 dəfə sabahın havası», sonra «Hazırki tıxac olub mənasızdır»): real kadrsız gedən xidmət xəbəri qalmayıb —
+  // məzənnə və hava proqnozu xəbərindən video hazırlanmır, tıxac xəbəri adi xəbərdir (real kadrla). Növlər və hökm — aşağıdakı «xidmət» testində.
+  for (const t of ["Bakıda bu yollarda sıxlıq var - SİYAHI", "Bakı–Sumqayıt yolunda tıxac yaranıb", "Sabah Azərbaycanda 20 dərəcə isti olacaq", "Bakı və rayonlarda sabah külək güclənəcək - Xəbərdarlıq", "Mərkəzi Bankın rəsmi məzənnəsi ( 26.11.2026)", "Küləkli hava şəraiti ilə bağlı sarı xəbərdarlıq verildi"])
+    assert.equal(SV.xidmetXeberi({ title: t }), false, t);
+  for (const t of ["Türkiyədə güclü külək evləri dağıdıb", "Gəncədə iki avtomobil toqquşub", "“Sabah” “Barselona”ya qarşı - Start heyətlər", "Bu futbolçu \"Qarabağ\"dan ayrılacaq?", "Tramp ailəsinin kriptovalyuta layihəsi kəskin dəyər itirdi", "Ələtdə hava limanının tikintisi gələn il yekunlaşacaq"])
+    assert.equal(SV.xidmetXeberi({ title: t }), false, t);
+  await withOutput(async dir => {
+    const h = art("e4", { title: "Bakıda bu yollarda sıxlıq var - SİYAHI", alts: alts("Report", "Oxu.az", "Trend", "Qafqazinfo") });
+    const { f } = net([h]), state = SV.readState("/yoxdur", now);
+    const x = await SV.sec({ articles: [h], env: E, now, state, fetch: f, cats: [], dir, log: () => {} });
+    assert.equal(x, null, "tıxac xəbəri faylsız video olmur (sahib, 2026-11-30)");
+    assert.ok(state.skip[h.id], "real kadrı yoxdur — ötürülür");
+  });
+  // Geri açmaq (VIDEO_REAL=0): faylsız xəbər əvvəlki kimi (şəkil və ya kart) video olur.
+  await withOutput(async dir => {
+    const { f } = net([a]), state = SV.readState("/yoxdur", now);
+    const x = await SV.sec({ articles: [a], env: { ...E, VIDEO_REAL: "0" }, now, state, fetch: f, cats: [], dir, log: () => {} });
+    assert.equal(x?.id, a.id);
+    assert.ok(!x.menbeVideo);
+  });
+});
+
+test("seçim: only real footage also holds in the montage — an event video whose source file cannot be read is not made from photos or a card", async () => {
+  const VX = require("../.github/scripts/video-xeber.cjs"), dir = tmp();
+  const x = { id: "e3".padEnd(16, "0"), title: "Gəncədə iki avtomobil toqquşub", text: "Qəza şəhərin mərkəzində baş verib.", category: "gundem", publishedAt: new Date(Date.parse(FX.now)).toISOString(),
+    menbeVideo: { file: "yoxdur.mp4", kredit: "APA" }, sekiller: [{ file: "sekil-1.jpg", w: 1600, h: 900 }], yalnizReal: true };
+  const opt = { policy: () => "", cats: [], log: () => {}, base: dir };
+  await assert.rejects(VX.render(x, path.join(dir, "video.mp4"), opt), /real videosu montajda işlənmir/);
+  assert.ok(!fs.existsSync(path.join(dir, "video.mp4")));
+});
+
+// Real kadr (koordinator, 2026-11-30; iş 46302890178): kanal videosunun Telegram faylı 204×360 idi — montaj onu atdı, video xəbər kartı ilə
+// hazırlandı və Instagram-a getdi (yalnizReal yalnız xəbər yolunda qoyulurdu). İndi üç yerdə saxlanır: seçim, montaj, son qapı.
+test("real kadr: a channel video whose clip the montage cannot use is not made from a card; the final gate refuses any video without a real clip, service videos go", async () => {
+  const VX = require("../.github/scripts/video-xeber.cjs"), dir = tmp();
+  fs.writeFileSync(path.join(dir, "klip-menbe.mp4"), "x");
+  const kanal = { id: "k1".padEnd(16, "0"), tur: "kanal", kind: "kanal", title: "Xocalının Qızıloba kəndində tələlər aşkarlanıb", text: "Kəşfiyyat zamanı tələlər tapılıb.", category: "gundem",
+    publishedAt: new Date(Date.parse(FX.now)).toISOString(), menbeVideo: { file: "klip-menbe.mp4", kredit: "Media.az (Telegram)" } };
+  const opt = { policy: () => "", cats: [], log: () => {}, base: dir, menbeKlip: () => null };
+  // 1) Montaj: klip işlənmir → kart yox, xəta (yalnizReal olmadan da — kanal real kadr növüdür).
+  await assert.rejects(VX.render(kanal, path.join(dir, "video.mp4"), opt), /real videosu montajda işlənmir/);
+  await assert.rejects(VX.render({ ...kanal, tur: "", kind: "" }, path.join(dir, "video.mp4"), opt), /real videosu montajda işlənmir/, "mənbə videosu gəlibsə — hər yol");
+  assert.ok(!fs.existsSync(path.join(dir, "video.mp4")));
+  // 2) Son qapı (realQapi): iş 46302890178-in video.json-u — xəbər kartı.
+  const kart = { width: 1080, height: 1920, duration: 29.3, voice: false, ses_qrup: { grup: 1, qol: "orijinal" } };
+  assert.deepEqual(SV.realQapi(kanal, kart, {}), { ok: false, sebeb: "videoda hadisənin real kadrı yoxdur — xəbər kartı (görüntüsüz)" });
+  assert.equal(SV.realQapi({ id: "a" }, { sekil: 3, klip: 3, kadr: 3 }, {}).sebeb, "videoda hadisənin real kadrı yoxdur — xəbərin 3 şəkli");
+  assert.match(SV.realQapi({ id: "a" }, { klip: 2, goruntu: "Pexels" }, {}).sebeb, /2 klip, mənbənin videosu deyil \(Pexels\)/);
+  assert.equal(SV.realQapi({ id: "a" }, null, {}).ok, false, "video.json yoxdur — getmir");
+  assert.deepEqual(SV.realQapi(kanal, { menbeVideo: true, klip: 1, kadr: 4, goruntu: "Media.az (Telegram)", klipDur: 51.8 }, {}), { ok: true, sebeb: "real klip — Media.az (Telegram), 51.8 s" });
+  // Xidmət videoları, «Maraqlı», PR nümunəsi, VIDEO_REAL=0 — real kadrsız gedir.
+  for (const [x, env] of [[{ tur: "hava" }, {}], [{ xidmet: true, title: "Bakıda tıxac" }, {}], [{ tur: "maraqli", kind: "maraqli" }, {}], [{ numune: true }, {}], [kanal, { VIDEO_REAL: "0" }]])
+    assert.equal(SV.realQapi(x, kart, env).ok, true, JSON.stringify(x));
+  // 3) CLI (iş axını addımı): keçməyən video — çıxış 1, ok=0; xidmət — 0.
+  const { spawnSync } = require("child_process");
+  fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(kanal)); fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify(kart));
+  const out = path.join(dir, "out.txt"), envR = { ...process.env, GITHUB_OUTPUT: out, VIDEO_REAL: "" };
+  let r = spawnSync(process.execPath, [path.resolve(__dirname, "../.github/scripts/sosial-video.cjs"), "real", dir], { env: envR, encoding: "utf8" });
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stdout, /::error::video: real kadr — videoda hadisənin real kadrı yoxdur — xəbər kartı \(görüntüsüz\); video heç bir şəbəkəyə getmir/);
+  assert.match(fs.readFileSync(out, "utf8"), /ok=0/);
+  fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "h", tur: "hava", title: "Hava" }));
+  r = spawnSync(process.execPath, [path.resolve(__dirname, "../.github/scripts/sosial-video.cjs"), "real", dir], { env: envR, encoding: "utf8" });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /video: real kadr — keçdi \(xidmət videosu \(hava\)\)/);
+});
+
+test("real kadr: in the pick a source clip the montage cannot use (204×360 Telegram file) is refused before the montage and the next candidate goes in the same cycle; a service story keeps going", async () => {
+  const now = Date.parse("2026-11-29T19:45:00Z");
+  const x = (id, extra = {}) => ({ id: id.padEnd(16, "0"), tur: "kanal", kind: "kanal", title: `Klip ${id}`, text: "Mətn.", menbeVideo: { file: "klip-menbe.mp4", kredit: "Media.az (Telegram)" }, ...extra });
+  const run = async (verilen, olcu) => {
+    const dir = tmp(), old = process.env.GITHUB_OUTPUT; process.env.GITHUB_OUTPUT = path.join(dir, "out.txt");
+    try {
+      const state = SV.readState("/yoxdur", now), logs = [];
+      const hesab = async ({ dir: d }) => { const v = verilen.shift(); if (!v) return null; fs.writeFileSync(path.join(d, "klip-menbe.mp4"), "x"); return v; };
+      const args = { articles: [], env: { VIDEO_ACAR: "1", VIDEO_TUR: "hesab", VIDEO_ORTUK: "0" }, now, state, dir, log: s => logs.push(s), hesab, dunya: async () => null, maraqli: async () => null };
+      let k = 0;
+      const got = await SV.ortukluSec(args, { log: s => logs.push(s), olcuFn: () => olcu(k++), xetaFn: () => "klip 204×360 — ən azı 240 px olmalıdır" });
+      return { got, state, logs };
+    } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
+  };
+  let r = await run([x("t1"), x("t2")], k => (k === 0 ? null : { w: 720, h: 1280, dur: 20 }));
+  assert.equal(r.got?.id, x("t2").id, r.logs.join("\n"));
+  assert.ok(r.state.skip[x("t1").id]);
+  assert.ok(r.logs.some(s => /klip götürülmür \(mənbə videosu montajda işlənmir — klip 204×360 — ən azı 240 px olmalıdır; real kadrsız video hazırlanmır\)/.test(s)), r.logs.join("\n"));
+  r = await run([x("s1", { xidmet: true })], () => null);
+  assert.equal(r.got?.id, x("s1").id, "xidmət xəbəri real kadr tələbinə düşmür");
+});
+
+// Sahib, 2026-11-30: «Valyuta lazımsızdır… Hava gündə 1 dəfə sabahın havası», sonra «Tıxac haqqında xəbəri saytımızın canlı tıxac
+// bölməsindən götürüb 1 2 dəqiqəyə hesablarda vermək… Hazırki tıxac olub mənasızdır» — 29 noyabrın «Qalsın»ı ləğv olundu.
+// Nümunələr: iş 46408010714 (30.11, 11:17 UTC) «Yağış yağacaq, külək əsəcək - Sabahın havası» — günün ikinci hava videosu; iş 46448518212
+// (30.11, 15:17 UTC) «Axşam pik saatı: Bakıda 6 küçədə tıxac olub…» — xəbər kartı ilə getdi.
+test("xidmət: no video from exchange-rate or forecast stories; a traffic-jam story is an ordinary story — real footage or nothing, no card, no queue jump", async () => {
+  const now = Date.parse(FX.now), dord = alts("Report", "Oxu.az", "Trend", "Qafqazinfo");
+  const NOV = { "Mərkəzi Bankın rəsmi məzənnəsi ( 26.11.2026)": "valyuta", "Dolların rəsmi kursu açıqlandı": "valyuta", "Valyuta məzənnələri: dollar bahalaşıb": "valyuta", "Manatın kursu sabit qalıb": "valyuta",
+    "Sabah Azərbaycanda 20 dərəcə isti olacaq": "hava", "Bakı və rayonlarda sabah külək güclənəcək - Xəbərdarlıq": "hava", "Yağış yağacaq, külək əsəcək - Sabahın havası": "hava", "Küləkli hava şəraiti ilə bağlı sarı xəbərdarlıq verildi": "hava",
+    "Bakıda bu yollarda sıxlıq var - SİYAHI": "tixac", "Axşam pik saatı: Bakıda 6 küçədə tıxac olub, ən uzunu Moskva prospekti": "tixac",
+    // Hadisə və iqtisadi xəbər xidmət deyil: adi qayda ilə (real kadrla) gedir.
+    "Türkiyədə güclü külək evləri dağıdıb": "", "Mərkəzi Bankın valyuta ehtiyatları 12 milyard dollara çatıb": "", "Tramp ailəsinin kriptovalyuta layihəsi kəskin dəyər itirdi": "", "Dollar bahalaşdı": "",
+    "Gəncədə iki avtomobil toqquşub": "", "Ələtdə hava limanının tikintisi gələn il yekunlaşacaq": "" };
+  for (const [t, nov] of Object.entries(NOV)) assert.equal(SV.xidmetNov({ title: t }), nov, t);
+  const yasli = (title, deq) => ({ title, publishedAt: new Date(now - deq * 60e3).toISOString() });
+  assert.match(SV.xidmetReddi(yasli("Dolların rəsmi kursu açıqlandı", 1), now, {}), /məzənnə xəbəri — video hazırlanmır/);
+  assert.match(SV.xidmetReddi(yasli("Sabah Azərbaycanda 20 dərəcə isti olacaq", 1), now, {}), /hava proqnozu xəbəri — gündə bir hava videosu gedir \(sabahın havası\)/);
+  // Tıxac xəbəri rədd olunmur və xidmət də deyil: adi xəbərdir (yaşından asılı olmayaraq) — real kadr qaydası ona da aiddir.
+  for (const deq of [5, 45, 500]) assert.equal(SV.xidmetReddi(yasli("Bakıda tıxac yaranıb", deq), now, {}), "");
+  for (const t of Object.keys(NOV)) assert.equal(SV.xidmetXeberi({ title: t }), false, `real kadrsız gedən xidmət xəbəri qalmayıb — ${t}`);
+  assert.ok(!("tixacDavam" in SV) && !("tixacVaxt" in SV), "tıxac yolu çıxarılıb");
+
+  const run = async (articles, { env = {}, kanal = null, fayl = {} } = {}) => withOutput(async dir => {
+    const state = SV.readState("/yoxdur", now), logs = [], n = net(articles, { fayl }), cagir = [];
+    const x = await SV.sec({ articles, env: { ...ENV, ...env }, now, state, fetch: n.f, cats: [], dir, log: s => logs.push(s), kanal: async () => { cagir.push("kanal"); return kanal; } });
+    return { x, logs: logs.join(" | "), state, cagir, calls: n.calls };
+  });
+  // Məzənnə: 4 mənbə olsa da, köhnə pillələr açıq olsa da (ENV-də VIDEO_REAL=0) video yoxdur.
+  let r = await run([art("c1", { title: "Mərkəzi Bankın rəsmi məzənnəsi (30.11.2026)", alts: dord })]);
+  assert.equal(r.x, null);
+  assert.match(r.logs, /video: məzənnə xəbəri — video hazırlanmır \(sahib, 2026-11-30\), ötürülür — Mərkəzi Bankın rəsmi məzənnəsi/);
+  assert.ok(r.state.skip[art("c1").id], "bir də sınanmır");
+  // İqtisadi hadisə xəbəri «valyuta» sözünə görə rədd olunmur.
+  r = await run([art("c2", { title: "Mərkəzi Bankın valyuta ehtiyatları 12 milyard dollara çatıb", alts: dord })]);
+  assert.equal(r.x?.id, art("c2").id, r.logs);
+  // Hava proqnozu xəbəri: ayrıca video yoxdur. Təbii hadisənin xəbəri adi qayda ilə gedir.
+  r = await run([art("d1", { title: "Yağış yağacaq, külək əsəcək - Sabahın havası", alts: dord })]);
+  assert.equal(r.x, null);
+  assert.match(r.logs, /hava proqnozu xəbəri — gündə bir hava videosu gedir \(sabahın havası\), ötürülür/);
+  r = await run([art("d2", { title: "Türkiyədə güclü külək evləri dağıdıb", alts: dord })]);
+  assert.equal(r.x?.id, art("d2").id, r.logs);
+
+  // Tıxac xəbəri. «Yalnız real kadr» açıqdır (canlı xətt): faylsız xəbər — təzə də olsa, 4 mənbə də olsa — video olmur (xəbər kartı yoxdur).
+  const f1 = art("f1", { title: "Axşam pik saatı: Bakıda 6 küçədə tıxac olub, ən uzunu Moskva prospekti", alts: dord, publishedAt: new Date(now - 5 * 60e3).toISOString() });
+  const kanalV = { id: "k9".padEnd(16, "0"), tur: "kanal", kind: "kanal", platforma: "telegram", title: "Bakıda yol qəzası olub", text: "Mətn.", source: "Oxu.az", sourceUrl: "https://t.me/oxuaze/1", publishedAt: new Date(now).toISOString(), menbeVideo: { file: "klip-menbe.mp4" } };
+  r = await run([f1], { env: { VIDEO_REAL: "" } });
+  assert.equal(r.x, null, r.logs);
+  assert.ok(r.state.skip[f1.id], "real kadrı yoxdur — ötürülür");
+  assert.doesNotMatch(r.logs, /real vaxt tıxacı/);
+  assert.ok(!r.calls.some(u => /tixac\.json/.test(u)), "tıxac ölçüsü soruşulmur — o, ayrı yoldur");
+  // Növbə qabaqlanmır: tək mənbəli təzə tıxac xəbəri mənbə həddindən keçmir, pəncərəni kanal videosu tutur.
+  const f2 = art("f2", { title: "Bakı–Sumqayıt yolunda tıxac yaranıb", publishedAt: new Date(now - 10 * 60e3).toISOString() });
+  r = await run([f2], { env: { VIDEO_REAL: "" }, kanal: kanalV });
+  assert.deepEqual([r.x?.tur, r.cagir], ["kanal", ["kanal"]], r.logs);
+  // Real kadrlı yol hadisəsi (mənbənin öz video faylı) hadisə videosudur: adi qayda ilə gedir, «yalnız real kadr» nişanı ilə.
+  const f3 = art("f3", { title: "Bakıda yol qəzası səbəbindən sıxlıq yaranıb - VİDEO", source: "Bizim.Media", sourceUrl: "https://bizim.media/az/hadise/f3", alts: dord });
+  r = await run([f3], { env: { VIDEO_REAL: "" }, fayl: { [f3.sourceUrl]: "https://bizim.media/video/f3.mp4" } });
+  assert.equal(r.x?.id, f3.id, r.logs);
+  assert.ok(r.x.menbeVideo && r.x.yalnizReal && !r.x.xidmet, "real kadrla, xidmət nişanı olmadan");
+
+  // Kanal paylaşımı: məzənnə və hava proqnozu getmir; tıxac paylaşımı (kanalın öz videosu — real kadr) adi qayda ilə, yaşından asılı olmayaraq.
+  const K = require("../.github/scripts/video-kanal.cjs"), app2 = require("../.github/scripts/topics.cjs").loadApp(path.resolve(__dirname, ".."));
+  const m = { ad: "Oxu.az", kanal: "oxuaze", domen: "oxu.az", sayt: "https://oxu.az/" }, o = K.options({}).telegram;
+  const UZUN = " Hadisə barədə rəsmi məlumat yayılıb, ətraflı siyahı açıqlanıb və sürücülərə alternativ yollardan istifadə etmək tövsiyə olunub. Vəziyyət nəzarətdə saxlanılır.";
+  const c = (text, deq = 10) => ({ id: "c", platforma: "telegram", m, link: "https://t.me/oxuaze/1", video: "https://cdn4.telesco.pe/file/a.mp4", at: now - deq * 60e3, baxis: 1000, dur: 30, fwd: null, esli: text, metn: K.metnTemiz(text), muellif: "" });
+  const suz = x => K.suz(x, { now, o, state: { skip: {}, v: {}, tv: {}, topics: [] }, policy: a => app2.policyViolation(a) });
+  assert.match(suz(c(`Dolların rəsmi kursu açıqlandı.${UZUN}`)).yox, /məzənnə xəbəri \(video hazırlanmır\)/);
+  assert.match(suz(c(`Sabah Azərbaycanda 20 dərəcə isti olacaq.${UZUN}`)).yox, /hava proqnozu \(gündə bir hava videosu gedir\)/);
+  for (const deq of [10, 45, 300]) assert.deepEqual(suz(c(`Paytaxtda yol qəzası səbəbindən hərəkətdə sıxlıq yaranıb.${UZUN}`, deq)), {}, `${deq} dəq`);
+  assert.deepEqual(suz(c(`Bakının Xətai rayonunda iki avtomobil toqquşub.${UZUN}`, 45)), {});
+  // İş axınında və kodda tıxac dəyişənləri qalmayıb.
+  assert.ok(!/TIXAC_VIDEO/.test(fs.readFileSync(path.resolve(__dirname, "..", ".github/workflows/sosial-video.yml"), "utf8")));
 });

@@ -57,12 +57,23 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha }}
           path: base
           fetch-depth: 1
+      # Şəkil keşinin (img.8ulduz.az) şəkilləri ölçülər arasında saxlanır (2026-11-29): Cloudflare Workers pulsuz həddi gündə 100 000
+      # sorğudur (img + x ortaq), hər soyuq açılış isə şəkilləri yenidən istəyirdi. speed.cjs hər şəkli bir ölçüdə bir dəfə alır,
+      # bu yaddaş da əvvəlki ölçülərdə alınmışı verir: Worker-ə yalnız yeni şəkil gedir. Yaddaşı main və gecə ölçüləri yazır, PR oxuyur.
+      - name: Şəkil yaddaşı (əvvəlki ölçülərdən)
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/speed-img
+          key: speed-img-${{ github.run_id }}
+          restore-keys: speed-img-
       - name: Bu nüsxə (yerli server, qısa dövrə; PR-da baza ilə A/B)
         if: github.event_name != 'schedule' && !(github.event_name == 'workflow_dispatch' && inputs.canli)
         env:
           SPEED_QUICK: "1"
           SPEED_REPS: "3"
           SPEED_JSON: speed.json
+          SPEED_IMG_DIR: ${{ runner.temp }}/speed-img
         run: |
           node .github/scripts/serve.cjs . 8080 &
           AB=()
@@ -78,7 +89,19 @@ jobs:
           SPEED_REPS: "2"
           SPEED_JSON: speed.json
           GH_TOKEN: ${{ github.token }}   # --pages: STORY_VER artımının vaxtı (commits API)
+          SPEED_IMG_DIR: ${{ runner.temp }}/speed-img
         run: CHROME="$(command -v google-chrome || command -v chromium)" node .github/scripts/speed.cjs https://8ulduz.az/ --budget --third-party --pages --data
+      # 2 gündən köhnə şəkil silinir (lentdə qalmır): yaddaş ~10 MB-da qalır, repo keşinin 10 GB-ı başqa işlərə qalır.
+      - name: Şəkil yaddaşını təmizlə
+        if: always() && github.event_name != 'pull_request'
+        run: find "${{ runner.temp }}/speed-img" -type f -mtime +2 -delete 2>/dev/null || true
+      - name: Şəkil yaddaşını saxla
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/speed-img
+          key: speed-img-${{ github.run_id }}
       - name: Ölçülər
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

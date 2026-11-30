@@ -1,0 +1,46 @@
+# İdman növləri və terminləri (dil-yoxla.cjs «İdman terminləri»; sahib, 2026-11-30: «Basketə qol deyir»).
+# İş 46419262421: NBA videosunun başlığı «…son saniyə qolu» idi. Basketbolda «qol» yoxdur — «atış», «xal».
+# Sətir «növ.sahə: söz söz …». Yeni növ və ya yeni söz = bir sətir; kod dəyişmir.
+#
+#   tani     növü tanıdan sözlər: hesabın adı (NBA, Formula 1), mənbədəki və mətndəki sözlər. Beş və daha çox hərfli söz şəkilçi ilə də
+#            tanınır («basketbolda»); sonu «!» olan söz yalnız özü («formula!» — «formulası» deyil). İki növ tanınırsa yoxlama işləmir.
+#   yad      bu növdə olmayan termin: «söz>qarşılıq» — qarşılıqla əvəz olunur (şəkilçi ahəngə görə dəyişir: «qolunun» → «atışının»);
+#            qarşılıqsız söz əvəz olunmur — mətn keçmir.
+#   fel      «ad fel>ad fel» — şəkilçisiz ad + fel: «qol vurub» → «xal qazanıb».
+#   felsek   «ad fel>fel» — şəkilçili ad + fel: «qələbə qolunu vurub» → «qələbə atışını yerinə yetirib».
+#   istisna  «söz: kök kök …» — cümlədə bu köklərdən biri varsa söz termin deyil, öz mənasındadır («qolundan zədə alıb»): toxunulmur.
+#
+# Yalnız həmin növdə heç bir mənada işlənməyən söz yazılır. «Raund» basketbolda var (pley-off raundu), «qol» hokkeydə və həndbolda
+# var, güləşdə və boksda «qol» bədən üzvüdür — onlar siyahıda yoxdur.
+
+basketbol.tani: basketbol basketball nba wnba euroleague avroliqa fiba warriors lakers celtics knicks mavericks nuggets clippers raptors timberwolves cavaliers grizzlies pelicans pistons pacers
+basketbol.yad: qol>atış zərbə>atış qapıçı penalti ofsayd şayba
+basketbol.fel: qol vur>xal qazan
+basketbol.felsek: qol vur>yerinə yetir
+basketbol.istisna: qol: zədə sın ağrı əməliyyat dirsək bilək çiyin sağ sol qaldır bük uzat tut sarğı
+basketbol.istisna: zərbə: ağır ciddi böyük mənəvi psixoloji aldı alıb endir
+
+voleybol.tani: voleybol volleyball
+voleybol.yad: qol>xal qapıçı penalti ofsayd şayba
+voleybol.fel: qol vur>xal qazan
+voleybol.istisna: qol: zədə sın ağrı əməliyyat dirsək bilək çiyin sağ sol qaldır bük uzat tut sarğı
+
+tennis.tani: tennis tennisçi atp wta uimbldon wimbledon
+tennis.yad: qol>xal qapıçı penalti ofsayd şayba
+tennis.fel: qol vur>xal qazan
+tennis.istisna: qol: zədə sın ağrı əməliyyat dirsək bilək çiyin sağ sol qaldır bük uzat tut sarğı
+
+avtoyaris.tani: formula! motogp nascar bolid qran-pri
+avtoyaris.yad: qol qapıçı ofsayd şayba
+avtoyaris.istisna: qol: zədə sın ağrı əməliyyat dirsək bilək çiyin sağ sol qaldır bük uzat tut sarğı
+
+sahmat.tani: şahmat şahmatçı qrossmeyster fide
+sahmat.yad: qol qapıçı penalti ofsayd şayba
+sahmat.istisna: qol: zədə sın ağrı əməliyyat dirsək bilək çiyin sağ sol qaldır bük uzat tut sarğı
+
+futbol.tani: futbol futbolçu soccer uefa fifa mundial bundesliqa laliqa
+futbol.yad: şayba
+
+hokkey.tani: hokkey hokkeyçi nhl khl
+handbol.tani: həndbol həndbolçu handball
+doyus.tani: boks boksçu ufc mma güləş güləşçi cüdo cüdoçu karate taekvondo

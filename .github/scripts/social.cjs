@@ -259,7 +259,7 @@ function networks(env = process.env) {
       const text = a.digest ? `<b>${html(a.title)}</b>\nGünün ən çox yazılan ${a.items.length} xəbəri:\n\n${digestHtml(a)}\n\n${url}`
         : `<b>${html(noLinks(cut(a.title, 250)))}</b>${sum && sum !== clean(a.title) ? `\n\n${html(noLinks(sum))}` : ""}\n\n${url}`;
       return [`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ chat_id: this.chat, text, parse_mode: "HTML", link_preview_options: { url, prefer_large_media: true } }) }];
+        body: JSON.stringify({ chat_id: this.chat, text, parse_mode: "HTML", link_preview_options: { url, prefer_large_media: true }, ...(a.sessiz ? { disable_notification: true } : {}) }) }];
     } });
   if (env.FB_PAGE_ID && env.FB_PAGE_TOKEN) {
     const graphRoot = `https://graph.facebook.com/${env.FB_GRAPH_VERSION || "v27.0"}/`, graph = `${graphRoot}${encodeURIComponent(env.FB_PAGE_ID)}`;
@@ -404,7 +404,7 @@ function readState(file, now) {
 }
 
 // Bir dövrə: hər şəbəkəyə ən vacib, hələ paylaşılmamış xəbər(lər). Paylaşma səhifəsi saytda yoxdursa (main hələ yayımlanmayıb) növbəti.
-async function run({ articles, digestIndex = [], env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false }) {
+async function run({ articles, digestIndex = [], env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, qaynar = [] }) {
   const opt = options(env), nets = networks(env), eds = digests(digestIndex, now, articles), list = [...eds, ...candidates(articles, now, opt)];
   const result = { posted: [], failed: [] };
   // X açarları natamamdırsa şəbəkə sakitcə düşürdü (2026-11-10: «X-də xəbər yoxdur»): hansı sirrin çatmadığını jurnala yaz.
@@ -437,6 +437,40 @@ async function run({ articles, digestIndex = [], env = process.env, now = Date.n
       let ok = 0;
       for (const a of again) { const og = await net.scrape(shareUrl(a), f).catch(() => null); if ((og?.image || []).length) ok++; }
       log(`${net.name}: ${again.length} paylaşılmış keçid yenidən oxudildi, ${ok}-də şəkil var`);
+    }
+    // Qaynar hadisə (sahib, 2026-11-29: «gecədə olsa olsun — İstənilən vaxt 1-cilər arasında olmalıyıq»; sosial-video.cjs qaynarlar):
+    // Telegram-da fasiləni, mənbə həddini (8) və saat pəncərəsini gözləmir. Gecə (TELEGRAM_HOURS xaricində, 23:00–08:00) səssiz
+    // (disable_notification). Gündəlik 10-a sayılmır — ayrıca sayğac (_daily.telegram_qaynar, TELEGRAM_QAYNAR_MAX, 5).
+    if (net.name === "telegram" && qaynar.length && env.TELEGRAM_QAYNAR !== "0") {
+      const today = bakuDay(now), qd = (state._daily ||= {}).telegram_qaynar, qn = qd?.d === today ? qd.n : 0, qmax = num(env.TELEGRAM_QAYNAR_MAX, 5);
+      const sec = Math.floor(now / 1000), byId = new Map((articles || []).map(a => [a.id, a]));
+      const recent = Object.entries(done).filter(([id, t]) => byId.has(id) && sec - t < TOPIC_H * 3600).map(([id]) => topicOf(byId.get(id), Date.parse(byId.get(id).publishedAt) / 1000 || sec));
+      let sent = 0;
+      for (const h of qaynar) {
+        const a = h?.a;
+        if (!a?.id || !Array.isArray(h.ids) || policy(a)) continue;   // qırmızı xətt 2 — burada da
+        if (h.ids.some(id => done[id]) || done[titleKey(a)]) continue;
+        if (qn + sent >= qmax) { log(`telegram: qaynar hadisə — bugünkü hədd dolub (${qn + sent}/${qmax})`); break; }
+        const topic = topicOf(a, Date.parse(a.publishedAt) / 1000 || sec);
+        if (recent.some(t => sameTopic(t, topic))) { for (const id of h.ids) done[id] = sec; log(`telegram: qaynar hadisə — eyni mövzu artıq paylaşılıb — ${clean(a.title)}`); continue; }
+        if (!(await pageLive(a))) { log(`telegram: qaynar hadisə — saytdakı səhifə hələ yoxdur, növbəti dövrədə — ${clean(a.title)}`); continue; }
+        const sessiz = net.hours ? !inHours(net.hours, bakuHour(now)) : false;
+        try {
+          const [url, init] = net.request({ ...a, sessiz });
+          const r = await f(url, { ...init, signal: AbortSignal.timeout(20000) });
+          if (!r.ok) throw new Error(`HTTP ${r.status} ${String(await r.text().catch(() => "")).slice(0, 300)}`);
+          for (const id of h.ids) done[id] = sec;
+          done[a.id] = done[titleKey(a)] = last[net.name] = sec;
+          recent.push(topic);
+          sent++;
+          state._daily.telegram_qaynar = { d: today, n: qn + sent };
+          result.posted.push([net.name, a.id]);
+          log(`telegram: QAYNAR hadisə paylaşıldı${sessiz ? " (gecə, səssiz)" : ""} — ${clean(a.title)} (qaynar bu gün ${qn + sent}/${qmax}; ilk xəbər ${h.ilk || "?"}, siqnal ${h.siqnal || "?"})`);
+        } catch (e) {
+          result.failed.push([net.name, a.id]);
+          log(`telegram: qaynar hadisə alınmadı — ${hide(e)}`);
+        }
+      }
     }
     const ago = Math.round((now / 1000 - (last[net.name] || 0)) / 60);
     // İcmal saatında getməlidir: fasiləni gözləmir (xəbər postları gözləyir).
@@ -574,7 +608,10 @@ async function main() {
   let digestIndex = [];
   try { digestIndex = JSON.parse(fs.readFileSync("icmal/index.json", "utf8")); } catch {}
   if (seedCold(state, { articles, digestIndex, now })) { fs.mkdirSync(path.dirname(stateFile), { recursive: true }); fs.writeFileSync(stateFile, JSON.stringify(state)); return; }
-  const res = await run({ articles, digestIndex, now, state, policy: a => app.policyViolation(a) });
+  // Qaynar hadisələr (social.yml «Qaynar hadisə» addımı, sosial-video.cjs qaynar-siyahi): fayl yoxdursa boş.
+  let qaynar = [];
+  try { qaynar = process.env.SOCIAL_QAYNAR ? JSON.parse(fs.readFileSync(process.env.SOCIAL_QAYNAR, "utf8")) || [] : []; } catch {}
+  const res = await run({ articles, digestIndex, now, state, policy: a => app.policyViolation(a), qaynar: Array.isArray(qaynar) ? qaynar : [] });
   // /ig/ səhifəsinin siyahısı (social.yml «ig» işi budağa yazır). Instagram qoşulu deyilsə və ya siyahı boşdursa fayl yazılmır.
   // Instagram-dan siyahı saatda bir dəfə və ya bu dövrədə post çıxanda soruşulur (Meta sorğu həddi; iş ~10 dəqiqədən bir işləyir).
   const lastAsk = state._igAsked || 0, posted = res.posted.some(x => x[0] === "instagram") || (state._last?.instagram || 0) > lastAsk;
