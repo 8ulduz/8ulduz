@@ -96,6 +96,9 @@ jobs:
     # xülasəyə bir sətir düşür, gündəlik hesabat (qaynar-hesabat.yml) cədvəl verir.
     env:
       GEMINI_SAY_FAYL: .sosial-video/gemini.json
+      # Yad örtüyə görə rədd edilən klipin izi (video-ortuk.cjs izYaz/izTap; 2026-11-30): eyni klip başqa mənbədən gəlsə Gemini soruşulmur.
+      # Yalnız canlı işdə — PR nümunəsi izi oxumur və yazmır.
+      VIDEO_IZ_FAYL: ${{ github.event_name != 'pull_request' && '.sosial-video/klip-iz.json' || '' }}
     # PR-da iki nümunə: xəbər (tests/fixtures/video-xeber.json) və hava (tests/fixtures/video-hava.json). Qalan hallarda bir iş (avto):
     # seçim özü qərar verir — hava vaxtıdırsa hava, yoxsa xəbər (bir pəncərədə bir video, pipeline.sh video_loop).
     strategy:

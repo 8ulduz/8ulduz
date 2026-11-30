@@ -796,7 +796,9 @@ function networks(env = process.env) {
 // 6,1 s); (2) təmizləmə planı ilə çəkilmiş 3 kadrda yad örtük qalıbsa (VO.onYoxla) — son qapı videonu sonra saxlayırdı (yük maşını, iş
 // 46274809532). Hər ikisində seçim növbəti namizədə keçir. Yoxlama alınmasa davam edir: son qapı sığortadır. Söndürmək: VIDEO_ON_YOXLA=0.
 const ORTUK_CEHD = 2, KLIP_MIN_S = VX.MIN_S + 0.3;
-async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX.menbeKlip, onFn = VO.onYoxla, xetaFn = VX.menbeKlipXeta } = {}) {
+// Kadr izi (video-ortuk.cjs izYaz/izTap; koordinator, 2026-11-30): yad örtüyə görə rədd edilən klipin izi 2 gün qalır — eyni klip başqa
+// mənbədən yenə gələndə tapma və montajdan əvvəlki yoxlama (2 Gemini sorğusu) soruşulmur. Kadr yoxlaması da izə baxır (video-menbe.cjs izRedd).
+async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX.menbeKlip, onFn = VO.onYoxla, xetaFn = VX.menbeKlipXeta, izTap = VO.izTap, izYaz = VO.izYaz } = {}) {
   const env = args.env || process.env;
   for (let i = 0; i <= ORTUK_CEHD; i++) {
     const snap = JSON.parse(JSON.stringify(args.state));
@@ -808,7 +810,13 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     // Montaj bu klipi işləməyəcək (oxunmur, 240 px-dən kiçik, 4 s-dən qısa — menbeKlip): video real kadrsız qalardı (iş 46302890178,
     // Telegram faylı 204×360 — xəbər kartı ilə Instagram-a getdi). Montajdan əvvəl rədd, eyni dövrədə növbəti namizəd. Xidmət videosu deyil.
     if (!redd && !olcu && !x.xidmet && x.tur !== "hava" && env.VIDEO_REAL !== "0") redd = `mənbə videosu montajda işlənmir — ${xetaFn(file) || "oxunmadı"}; real kadrsız video hazırlanmır`;
+    let ortukRedd = false;
     if (!redd && env.VIDEO_ORTUK !== "0") {
+      const iz = izTap(file, { env });
+      if (iz) redd = `eyni klip əvvəl rədd edilib (${String(iz.sebeb || "").slice(0, 120)}; iz fərqi ${iz.mesafe} bit) — Gemini soruşulmadı`;
+    }
+    if (!redd && env.VIDEO_ORTUK !== "0") {
+      ortukRedd = true;
       const r = await tapFn(file, { env, log });
       const gem = r.gemXeta ? ` — Gemini tapmadı (${r.gemXeta}), yalnız statik tapma; montajdan əvvəlki yoxlama və son qapı yoxlayacaq` : "";
       if (r.redd) redd = r.redd;
@@ -834,6 +842,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
       }
     }
     if (!redd) return x;
+    if (ortukRedd) izYaz(file, redd, { env });
     log(`video: klip götürülmür (${redd}) — ${x.title}; növbəti namizəd`);
     const skip = { ...(args.state.skip || {}) };   // bu cəhddə ötürülən namizədlər yadda qalsın (bir də yoxlanmasın)
     const hx = { ...(args.state.hx || {}) };       // hesab videosunun rədləri (video-hesab.cjs, 60 gün): geri qaytarmada itməsin
