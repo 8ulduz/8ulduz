@@ -340,12 +340,15 @@ test("X: the most-watched recent videos, weighted by the Instagram directions, l
   // (X əmsalı; sahib, 2026-11-26): 5 000 000 × 1,3 (idman) × 1,7 (xarici futbol: Arda Güler) birincidir; 600 000 × 1,1 (xəbər) × 1,7
   // (qəza/xilasetmə) = 1 122 000 > 500 000 × 1,3 (maraqlı) × 1,5 (insan hekayəsi: əkizlər) = 975 000. Təbiət qrupu (fil) çıxıb
   // («nə heyvan nə təbiət nə kosmos»). Fox News, treyler, meyit görünən kadr yoxdur.
-  assert.deepEqual(pool.map(c => c.x.id), ["100003", "100002", "100001"]);
+  // 100004 (2 saatda 90 000 — 100 000-dən az): erkən siqnalla (saatda 45 000 ≥ X_SURET_MIN 25 000; 2026-11-30) namizəddir.
+  assert.deepEqual(pool.map(c => c.x.id), ["100003", "100002", "100001", "100004"]);
+  assert.deepEqual(VD.xNamizedler(items, { state: { xv: {}, v: {}, skip: {} }, now: NOW, policy, o: VD.xOptions({ VIDEO_TEZE: "0" }) }).map(c => c.x.id), ["100003", "100002", "100001"], "erkən siqnalsız: 100 000 həddi");
+  assert.deepEqual(VD.xNamizedler([xi(100031, { v: 40000, t: new Date(NOW - 2 * 3600e3).toISOString() })], { state: {}, now: NOW, policy }), [], "saatda 20 000 — az");
   // Sahib, 2026-11-27: «müharibə videolarını tamamən qadağan etmək olmaz. qan şiddət və s. ümumi qadağalara riayət etsək kifayətdir».
   // Sonra: «Şiddət yazdım amma bu sözü sən necə başa düşəcəksən? ümumi sözdür. onu dəyiş qan qalsın» — süzgəc qan, meyit, ölüm anıdır.
   const herb = xi(100013, { m: "xeber", v: 2000000, c: "Hava limanında təyyarəyə endirilən zərbənin görüntüləri yayılıb, hadisə yerində yanğın başlayıb." });
   assert.deepEqual(VD.xNamizedler([herb], { state: { xv: {}, v: {}, skip: {} }, now: NOW, policy }).map(c => c.x.id), ["100013"], "müharibə kadrı (qansız) götürülür");
-  assert.deepEqual(pool.map(c => c.ist), ["xarici_futbol", "qeza", "insan"]);
+  assert.deepEqual(pool.map(c => c.ist), ["xarici_futbol", "qeza", "insan", "insan"]);
   assert.equal(VD.xBasliq(pool[2].c), "Yenidoğulmuş əkizlərin bir-birinə sarılaraq yatdığı anlar", "başlıq: izahın birinci cümləsi, nöqtəsiz");
   // Liqa və idman yayımçıları qadağan siyahısında deyil; media şirkətləri qalır.
   const deny = new RegExp(require("../.github/video-dil/az.json").x.qadagan, "i");
@@ -353,13 +356,13 @@ test("X: the most-watched recent videos, weighted by the Instagram directions, l
   for (const h of ["FoxNews", "BBCWorld", "netflix", "redbull", "IGN"]) assert.equal(deny.test(h), true, h);
   // Eyni mövzu dalbadal getmir: son X videosu idmandırsa idman sona keçir (başqa mövzu yoxdursa yenə gedir).
   const sec = NOW / 1000;
-  assert.deepEqual(VD.xNamizedler(items, { state: { xm: { idman: sec - 600, maraqli: sec - 9000 } }, now: NOW, policy }).map(c => c.x.id), ["100002", "100001", "100003"]);
+  assert.deepEqual(VD.xNamizedler(items, { state: { xm: { idman: sec - 600, maraqli: sec - 9000 } }, now: NOW, policy }).map(c => c.x.id), ["100002", "100001", "100004", "100003"]);
   assert.deepEqual(VD.xNamizedler([xi(100003, { m: "idman", a: "trtspor", v: 5000000, c: items[2].c })], { state: { xm: { idman: sec } }, now: NOW, policy }).map(c => c.x.id), ["100003"]);
   // İşlənmiş video bir də getmir.
-  assert.deepEqual(VD.xNamizedler(items, { state: { xv: { [VD.xId("100001")]: NOW / 1000 } }, now: NOW, policy }).map(c => c.x.id), ["100003", "100002"]);
+  assert.deepEqual(VD.xNamizedler(items, { state: { xv: { [VD.xId("100001")]: NOW / 1000 } }, now: NOW, policy }).map(c => c.x.id), ["100003", "100002", "100004"]);
   // Təzəlik (koordinator, 2026-11-29): son 12 saat, sıra baxış sürətinə görə (baxış/saat); əvvəlki qayda X_SIRA=baxis, X_MAX_SAAT=36.
   // 2026-11-30 (koordinator): təzəlik — 180 dəqiqədən (DX_YAS_DEQ) köhnə X videosu getmir; VIDEO_TEZE=0 — əvvəlki 12 saat.
-  assert.deepEqual(VD.xOptions({}), { on: true, perDay: 12, gapMin: 60, minV: 100000, maxAgeH: 12, sira: "suret", dxDeq: 180 });
+  assert.deepEqual(VD.xOptions({}), { on: true, perDay: 12, gapMin: 60, minV: 100000, maxAgeH: 12, sira: "suret", dxDeq: 180, suretMin: 25000 });
   assert.equal(VD.xOptions({ VIDEO_TEZE: "0" }).dxDeq, 0);
   assert.equal(VD.xOptions({ VIDEO_TEZLIK: "kohne" }).dxDeq, 0);
   assert.deepEqual([VD.xOptions({ VIDEO_TEZLIK: "kohne" }).perDay, VD.xOptions({ VIDEO_TEZLIK: "kohne" }).gapMin], [6, 120]);

@@ -593,12 +593,15 @@ xyazici_loop() {
 # video işi varsa yox (2026-11-23: dövrə hər saat yenidən başlayanda yaddaşı sıfırlanırdı və 04:17 pəncərəsində 04:36-da ikinci iş
 # getdi). Pəncərə 2026-11-29-dək 30 dəqiqə idi (sahib: «saatda instaqram azı 3 çoxu 4 video. facebook 2»). Yalnız dispatch: açar, Gemini, video bankı bu döngüyə gəlmir. Vaxt (Bakı 08–23), 120 dəqiqəlik fasilə və gündəlik hədd
 # sosial-video.cjs-dədir: vaxtı deyilsə iş ~20 saniyədə bitir. Cron ehtiyat qalır.
+# 2026-11-30 (sahib: «1-2 dəqiqəyə verilməlidir»): pəncərə VIDEO_LOOP_S (180) saniyədir — ölçü (104 video): hazır namizəd növbəti 15
+# dəqiqəlik pəncərəni gözləyirdi. Fasilə (VIDEO_MIN_GAP_MIN), saatın hədəfi və gündəlik hədd sosial-video.cjs-dədir: vaxtı deyilsə iş
+# «Vaxtdır?»-da ~20 s-də bitir; vacib hadisənin fasiləni gözləməməsi də oradadır.
 video_loop() {
-  local last=-1 slot start busy
+  local last=-1 slot start busy step="${VIDEO_LOOP_S:-180}"
   while :; do
-    slot=$(( ($(date +%s) - 1020) / 900 ))
+    slot=$(( ($(date +%s) - 120) / step ))
     if [ "$slot" != "$last" ]; then
-      start=$(( slot * 900 + 1020 ))   # pəncərənin başlanğıcı (epoch)
+      start=$(( slot * step + 120 ))   # pəncərənin başlanğıcı (epoch)
       busy="$(gh_t run list --workflow sosial-video.yml --branch main --limit 5 --json status,createdAt --jq '[.[] | select(.status != "completed" or (.createdAt | fromdateiso8601) >= '"$start"')] | length' 2>/dev/null || echo "")"
       if [ "$busy" = 0 ]; then
         gh_t workflow run sosial-video.yml --ref main >/dev/null 2>&1 && last=$slot

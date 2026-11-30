@@ -577,11 +577,45 @@ Hər video üçün: mənbədə çıxma vaxtı (xəbərin, paylaşımın, postun 
 
 **Erkən siqnal (X).** Siyahıya ilk düşəndə yaşı ≤ 90 dəqiqə olan və ən az 10 saat izlənən 601 videoda ilk baxış sürəti (baxış ÷ max(30 dəq, yaş)) son baxışın sırasını Spearman 0,62 ilə deyir (ilk baxış sayı 0,59); son baxışa görə ilk 10%-in (61) 41-i ilk sürətə görə üst 25%-dədir. Ona görə X-də baxış yığılması gözlənmir: sıra ilk sürətlədir.
 
+### Mərhələlər: hadisədən platformaya (saniyə, 104 paylaşılmış video, 27–30.11)
+
+Sahib, 2026-11-30: «Niyə 30 dəq və 3 saat? Bu qəbuledilməzdir. Bunu əvvəl razılaşmışdıq ki, 1-2 dəqiqəyə verilməlidir»; sonra: «Əsas baxılan real kadrlı videolardır. Bizdə də 90 faizdən çox belə videolar olmalıdır, lakin 1 dəqiqəyə». 1–2 dəqiqəlik ilk xəbər «Son dəqiqə» kartıdır (`son-deqiqe.cjs`); real kadrlı videonun özü mümkün qədər tez getməlidir. İşin addımları (jobs API) və jurnal sətirləri ilə:
+
+| Mərhələ | Median | p90 | Ən pis |
+|---|---|---|---|
+| Pəncərəni gözləmə (namizəd hazırdır, iş başlamayıb) | 0–15 dəq (pəncərə 15 dəqiqə) | | |
+| Runner növbəsi | 3 | 4 | 388 |
+| Hazırlıq: checkout, budaqlar, «Vaxtdır?» | 5 | 9 | 18 |
+| ffmpeg və şrift (apt) | 14 | 24 | 51 |
+| Seçim (namizədlər, Gemini mətni, kadr yoxlaması, yad örtük tapması) | 35 | 304 | 844 |
+| Python, model keşləri, pip (səs, Whisper) | 50 | 64 | 86 |
+| Səs qrupu (oxunuş sınağı) | 5 | 13 | 69 |
+| Montaj (səs, kodlama, geri dinləmə) | 90 | 139 | 181 |
+| Yoxlama, real kadr, yad örtük qapısı | 8 | 12 | 46 |
+| Veb nüsxə | 14 | 21 | 28 |
+| Paylaşım → Facebook-da | 36 | 45 | 68 |
+| Paylaşım → Instagram-da (Facebook-dan sonra başlayırdı; «ProcessingFailedError» təkrarı) | 89 | 292 | 469 |
+| **İşin başından Instagram-a** | **347** | **686** | 1 054 |
+
+**Birinci addım (bu PR):**
+
+- Video işi 15 dəqiqəlik pəncərə əvəzinə 3 dəqiqədən bir yoxlanır (`pipeline.sh` `video_loop`, `VIDEO_LOOP_S` 180). Vaxtı deyilsə iş «Vaxtdır?»-da ~20 saniyədə bitir. Fasilə, saatın hədəfi və gündəlik hədd dəyişmir; vacib hadisə fasiləni gözləmir.
+- Facebook və Instagram eyni anda yüklənir (`VIDEO_PAYLAS_PARALEL`). Instagram emalı 5 saniyədən bir yoxlanır (`VIDEO_IG_POLL_MS`; əvvəl 15 s).
+- Veb nüsxə paylaşımdan sonraya keçdi.
+- X-də erkən siqnal: 3 saatdan təzə video baxış həddini gözləmir (`X_SURET_MIN`, saatda 25 000).
+
+**Qalan (sonrakı hissələr):** isti video işçisi — ffmpeg, pip, modellər bir dəfə qurulur, namizəd çıxan an başlanır. Bu, hazırlıq, ffmpeg və Python mərhələlərini (~70 s) və pəncərə gözləməsini aradan qaldırır. Bundan sonra yolda seçim, montaj və Instagram qalır.
+
+**1 dəqiqəyə nə mane olur (sübut):**
+
+- Instagram yükləmə və emalı tək başına ~40–50 saniyədir (Meta tərəfi).
+- Montaj median 90 saniyədir. Montajın faylları audit-sosial-ındır; kodlama presetinin ölçüsü onunla razılaşdırılır.
+
 ### Qayda (`social.cjs` `tezeOptions`, `yasDeq`, `tezlik`)
 
 | | Azərbaycan hadisəsi (sayt xəbəri, qaynar, yerli kanal) | Dünya, X |
 |---|---|---|
-| Hədd — bundan köhnə hadisə videosu getmir | `AZ_YAS_DEQ` 30 dəq | `DX_YAS_DEQ` 180 dəq |
+| Köhnəlmə həddi — hədəf deyil (hədəf ən tez başlamaqdır), saatın hədəfi köhnə videoyla dolmasın | `AZ_YAS_DEQ` 30 dəq | `DX_YAS_DEQ` 180 dəq (X-də 3 saatdan təzə namizəd erkən siqnalla pəncərədə median 6) |
 | Yaş haradan | videonun öz xəbərinin/paylaşımının dərci; gecə (00:00–07:59) dərc olunanın yaşı 08:00-dan (gecə yığını, sahib 2026-11-27) | postun/videonun dərci |
 | Sırada yaşın çəkisi | `tezlik` = 2^(−2·yaş/hədd): təzə 1, həddin yarısında 0,5, həddə 0,25 | eyni |
 

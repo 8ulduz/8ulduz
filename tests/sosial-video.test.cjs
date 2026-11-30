@@ -509,15 +509,16 @@ test("sosial-video: one network failing does not stop the other; tokens never re
   assert.deepEqual(SV.networks({ FB_PAGE_ID: "1", FB_PAGE_TOKEN: "t", INSTAGRAM: "0" }).map(n => n.name), ["facebook"], "INSTAGRAM=0 videonu da söndürür");
 });
 
-test("sosial-video: the news job starts the video workflow every 15 minutes (owner 2026-11-29; its cron never fired, 2026-11-22), never twice at once, dispatch only", () => {
+test("sosial-video: the news job starts the video workflow every 3 minutes (2026-11-30: «1-2 dəqiqəyə»; 15-minute windows before, owner 2026-11-29; its cron never fired, 2026-11-22), never twice at once, dispatch only", () => {
   const sh = read(".github/scripts/pipeline.sh");
   const at = sh.indexOf("video_loop() {"), loop = sh.slice(at, sh.indexOf("\n}\n", at));
-  assert.ok(at > 0 && loop.includes("slot=$(( ($(date +%s) - 1020) / 900 ))"), "15 dəqiqəlik pəncərə");
-  // Pəncərənin başlanğıcı skriptdəki rəqəmlərdən hesablanır: saatda dörd pəncərə — :02, :17, :32, :47 (cron da həmin dəqiqələrdədir).
-  const [, off, len] = loop.match(/slot=\$\(\( \(\$\(date \+%s\) - (\d+)\) \/ (\d+) \)\)/).map(Number);
+  assert.ok(at > 0 && loop.includes("slot=$(( ($(date +%s) - 120) / step ))") && loop.includes('step="${VIDEO_LOOP_S:-180}"'), "3 dəqiqəlik pəncərə");
+  // Pəncərənin başlanğıcı: 180 saniyədən bir, :02-dən sayılır (cron ehtiyatı :02, :17, :32, :47-dədir) — saatda 20 pəncərə.
+  const off = 120, len = 180;
   const t0 = Date.UTC(2026, 10, 29, 18, 0, 0) / 1000, starts = new Set();
   for (let t = t0; t < t0 + 3600; t += 60) starts.add(new Date((Math.floor((t - off) / len) * len + off) * 1000).toISOString().slice(11, 16));
-  assert.deepEqual([...starts], ["17:47", "18:02", "18:17", "18:32", "18:47"], "bir saatın dəqiqələri: əvvəlki saatın :47-si, sonra :02, :17, :32, :47");
+  assert.equal(starts.size, 21);
+  assert.ok(["18:02", "18:17", "18:32", "18:47"].every(m => starts.has(m)), "cron dəqiqələri də pəncərənin başlanğıcıdır");
   assert.ok(!loop.includes("1800"), "30 dəqiqəlik pəncərədən rəqəm qalmayıb");
   // Dəqiqədə bir yalnız yerli hesab: sorğu (siyahı, dispatch) yalnız pəncərə dəyişəndə, döngüdə başqa sorğu yoxdur.
   assert.equal(loop.match(/gh_t /g).length, 2, "pəncərədə ən çox iki sorğu: siyahı və dispatch");
@@ -525,7 +526,7 @@ test("sosial-video: the news job starts the video workflow every 15 minutes (own
   assert.ok(loop.includes("gh_t workflow run sosial-video.yml --ref main") && loop.includes('select(.status != "completed"') && loop.includes("--branch main"),
     "yalnız dispatch, main-də gedən iş varsa yox");
   // Dövrə hər saat yenidən başlayır (yaddaşı sıfır): pəncərədə artıq başlamış iş də sayılır (2026-11-23: 04:17 və 04:36).
-  assert.ok(loop.includes("start=$(( slot * 900 + 1020 ))") && loop.includes("(.createdAt | fromdateiso8601) >= '\"$start\"'"),
+  assert.ok(loop.includes("start=$(( slot * step + 120 ))") && loop.includes("(.createdAt | fromdateiso8601) >= '\"$start\"'"),
     "eyni pəncərədə ikinci iş yoxdur");
   assert.ok(!/GEMINI|PIXABAY|FB_PAGE|curl |node |python/.test(loop), "açar və şəbəkə işi bu döngüdə yoxdur");
   assert.ok(sh.includes("video_loop &\nVIDEO_PID=$!") && sh.includes('kill "$VIDEO_PID"'));
@@ -729,4 +730,18 @@ test("sosial-video: the cheap «is it time?» check skips ffmpeg only when neith
   // ffmpeg qurulmayıbsa seçim heç işləmir: kadr yoxlaması ffmpeg-siz «yoxlanmadı — video gedir» yoluna düşməsin (qan qadağası).
   assert.match(wf, /VIDEO_LAZIM: \$\{\{ steps\.vaxt\.outputs\.lazim \}\}/);
   assert.match(fs.readFileSync(path.join(__dirname, "..", ".github/scripts/sosial-video.cjs"), "utf8"), /if \(cmd === "sec"\) \{[\s\S]{0,400}process\.env\.VIDEO_LAZIM === "yox"\) \{[^\n]*return; \}/);
+});
+
+// 2026-11-30 (sahib: «1-2 dəqiqəyə»): ölçü, 104 video — «Paylaş» median 89 s: Facebook (~37 s: yükləmə, emal, şərh) bitməmiş Instagram
+// başlamırdı. İndi şəbəkələr eyni anda; nəticə siyahıya şəbəkələrin sırası ilə düşür. VIDEO_PAYLAS_PARALEL=0 — ardıcıl.
+test("sosial-video: Facebook and Instagram are posted at the same time — Instagram's container is made before Facebook finishes; the result keeps the network order", async () => {
+  const { dir, x } = readyDir(), { f, calls } = meta(), state = SV.readState("/yoxdur", NOW);
+  const r = await SV.paylas({ dir, env: ENV, now: NOW, state, fetch: f, log: () => {} });
+  assert.deepEqual(r, { posted: ["facebook", "instagram"], failed: [] });
+  const igInit = calls.findIndex(c => /\/1784\/media$/.test(c.url)), fbFin = calls.findIndex(c => c.body?.upload_phase === "finish");
+  assert.ok(igInit >= 0 && fbFin >= 0 && igInit < fbFin, "Instagram Facebook-u gözləmir");
+  assert.ok(state.facebook[x.id] && state.instagram[x.id]);
+  const m0 = meta();
+  assert.deepEqual((await SV.paylas({ dir, env: { ...ENV, VIDEO_PAYLAS_PARALEL: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: m0.f, log: () => {} })).posted, ["facebook", "instagram"]);
+  assert.ok(m0.calls.findIndex(c => /\/1784\/media$/.test(c.url)) > m0.calls.findIndex(c => /\/comments$/.test(c.url)), "ardıcıl: Instagram Facebook-dan sonra");
 });
