@@ -310,6 +310,15 @@ Rəqiblərin çox baxılan 17 azərbaycanca Reels-ində diktor yoxdur. Onlarda o
 - **Güclü xarici danışıq** (koordinator, 2026-11-30; iş 46350760548). Mareskanın ingiliscə mətbuat konfransında 9,1 s klipdə 7,8 s nitq, 25 söz var idi, amma Whisper «en 0.37» dedi. Əminlik həddi (0,7) keçilmədiyi üçün video «danışıq yoxdur» sayıldı və tərcüməsiz getdi. Yeni qayda:
   - nitq ≥ 4 s, ≥ 12 söz və klipin ≥ 40%-i olanda, dil az deyilsə (yerli saytda tr də istisnadır), əminlik aşağı olsa da video qrup 2 sayılır (`GUCLU_*`). Dünya mənbəyinin türkcə danışığı xaricidir (iş 46355502721, A Haber: tr 0.47, 16,6 s);
   - musiqi süzgəcinə (3 s, 6 söz uydurma mətn) və az/tr qarışığına toxunulmur.
+- **İkinci rəy** (koordinator, 2026-11-30; iş 46401015253). Qafqazinfo-nun Qaraheybət klipində hərbçi azərbaycanca danışırdı. «base» isə «fa 0.16» deyib fars hərfləri ilə uydurma mətn yazdı, güclü nitq qaydası videonu xarici danışıq saydı. Eyni klipdə large-v3-turbo «az 0.57 + tr 0.19» dedi, mətn azərbaycancadır («Biz indi gedirik… Mənlə fəqh eləsin hamısı»). Qayda:
+  - base əmin deyilsə (danışıq var — ≥ 2,5 s, ≥ 4 söz — amma əminlik 0,7-dən aşağıdır; az+tr cəmi sayılır), eyni 30 s-ə large-v3-turbo baxır və qərar onun ölçüsü ilə verilir (`ikinci_lazim`, `birlesdir`). Base-in ölçüsü `ses_qrup.base`-də qalır, səbəbdə «ikinci rəy large-v3-turbo (base: …)» yazılır;
+  - turbo geri dinləmənin modelidir (iş axınının keşində, `VIDEO_DINLE_QOVLUQ`): yeni yükləmə yoxdur. Keşdə yoxdursa və ya alınmasa qərar base ilədir (jurnalda «ikinci rəy alınmadı»);
+  - ölçü (2026-11-29/30, 37 klip turbo ilə yenidən dinlənildi): 6 qərar dəyişir, hamısı düzəlişdir:
+    - Qaraheybət 2 → 1;
+    - Kürdəmir (Bizim.Media; base səs-küyə «en 0.51, 40 söz» uydurdu) 2 → 3;
+    - Oxu.az «piyada keçidi» və Bizim.Media «Şamaxı» (azərbaycanca danışıq) 3 → 1;
+    - Enso 3 → 2.
+  - xarici danışıq ikinci rəydə də xaricidir: F1, Oxu.az Sançes, rus, türk və portuqal klipləri dəyişmir. A Haber (iş 46355502721) turbo ilə də qrup 3-dür: base 22 söz eşitmişdi, turbo 3 söz («Hayır. Polisi ara»).
 - **Xarici danışıq tərcüməsiz getmir** (`video-xeber.cjs`). Qrup 2-də oxunuş klipə sığmırsa, orijinal səs azərbaycanca yazı ilə gedir («altyazi» qolu kimi). Yazı da sığmırsa (məsələn, 9 s-lik klipdə başlıq və sonluqdan sonra yer qalmır) video hazırlanmır.
 - Hər videonun qrupu, qolu və ölçüsü jurnala («video: səs qrupu …»), video.json-a və video siyahısına (`state.sx`, 21 gün; FB/IG media nömrələri ilə) yazılır.
 - Yanlış təyinat bu jurnal sətirlərindən ölçülür (dil, az/tr ehtimalı, nitq saniyəsi).

@@ -33,6 +33,12 @@ YERLI = ("xeber", "kanal", "")   # mənbəsi azərbaycan saytı olan növlər
 GUCLU_NITQ_S = 4.0
 GUCLU_SOZ = 12
 GUCLU_PAY = 0.4
+# İkinci rəy (koordinator, 2026-11-30; iş 46401015253): «base» Qafqazinfo-nun Qaraheybət klipində azərbaycanca danışığı «fa 0.16» eşitdi
+# (fars hərfləri ilə uydurma mətn), güclü nitq qaydası onu xarici saydı. Eyni klipdə large-v3-turbo: az 0.57 + tr 0.19, mətn azərbaycanca
+# («Biz indi gedirik… Mənlə fəqh eləsin hamısı»). 2026-11-29/30-un 37 klipində turbo hər dəfə düzgün dil verdi (Kürdəmir: base «en 0.51,
+# 40 söz» — səs-küyə uydurma «yeah, come on»; turbo 4 söz). Ona görə base əmin deyilsə (danışıq var, əminlik DIL_P_MIN-dən aşağı) qərar
+# turbonun ölçüsü ilə verilir. Turbo geri dinləmənin modelidir (dil_oxu.py, iş axınının keşində): yeni yükləmə yoxdur.
+IKINCI_MODEL = "large-v3-turbo"
 
 
 def paritet(xid):
@@ -57,6 +63,24 @@ def _guclu_xarici(olcu, tur=""):
     return not dur or nitq / min(float(dur), 30.0) >= GUCLU_PAY
 
 
+def ikinci_lazim(olcu):
+    """Base-in dil ölçüsü əmin deyil, amma danışıq ola bilər — turbonun ikinci rəyi lazımdır."""
+    if not olcu or not olcu.get("audio") or (olcu.get("db") is not None and olcu["db"] < SESSIZ_DB) or "dil" not in olcu:
+        return False
+    return (olcu.get("nitq_s") or 0) >= NITQ_MIN_S and (olcu.get("soz") or 0) >= SOZ_MIN and _eminlik(olcu) < DIL_P_MIN
+
+
+def birlesdir(olcu, ikinci):
+    """İkinci rəyin dil ölçüsü əsasdır; base-in ölçüsü «base» sahəsində qalır (jurnal və hesabat üçün)."""
+    if not ikinci or "dil" not in ikinci:
+        return olcu
+    out = dict(olcu)
+    out.update({k: ikinci[k] for k in ("dil", "dil_p", "az_p", "tr_p", "nitq_s", "soz") if k in ikinci})
+    out["base"] = {k: olcu.get(k) for k in ("dil", "dil_p", "az_p", "tr_p", "nitq_s", "soz")}
+    out["model"] = IKINCI_MODEL
+    return out
+
+
 def qrup(x, olcu, env=None):
     """Təmiz qərar: x — xeber.json, olcu — {audio, db, dil, dil_p, nitq_s, soz} və ya None (ölçülmədi). Qaytarır ses_qrup lüğəti."""
     env = os.environ if env is None else env
@@ -70,7 +94,7 @@ def qrup(x, olcu, env=None):
         return {"grup": 4, "qol": "oxunus", "sebeb": "görüntü mənbənin videosu deyil"}
     if olcu is None:
         return {"grup": 4, "qol": "oxunus", "sebeb": "səs ölçülmədi"}
-    out = {k: olcu.get(k) for k in ("audio", "db", "dil", "dil_p", "nitq_s", "soz", "az_p", "tr_p", "dur")}
+    out = {k: olcu.get(k) for k in ("audio", "db", "dil", "dil_p", "nitq_s", "soz", "az_p", "tr_p", "dur", "model", "base")}
     if not olcu.get("audio") or (olcu.get("db") is not None and olcu["db"] < SESSIZ_DB):
         grup, sebeb = 3, "səs yoxdur"
     elif _guclu_xarici(olcu, tur):
@@ -83,6 +107,9 @@ def qrup(x, olcu, env=None):
             grup, sebeb = 2, f"xarici dildə danışıq ({dil} {olcu.get('dil_p', 0):.2f})"
     else:
         grup, sebeb = 3, f"danışıq yoxdur ({olcu.get('nitq_s') or 0:.1f} s nitq)"
+    if olcu.get("model"):
+        b = olcu.get("base") or {}
+        sebeb += f" — ikinci rəy {olcu['model']} (base: {b.get('dil')} {b.get('dil_p') or 0:.2f})"
     sinaq = env.get("VIDEO_SINAQ") != "0"
     par = paritet(xid)
     if grup == 1:
@@ -106,9 +133,11 @@ def tetbiq(x, q):
     return x
 
 
-def olc(fayl, model_adi="base"):
+def olc(fayl, model_adi="base", qovluq=None, pcm=None):
     def run(args):
         return subprocess.run(args, capture_output=True, text=True, timeout=180)
+    if pcm is not None:
+        return _yaz(pcm, model_adi, qovluq)
     pr = run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type:format=duration", "-of", "json", fayl])
     pj = json.loads(pr.stdout or "{}")
     st = pj.get("streams", [])
@@ -126,24 +155,25 @@ def olc(fayl, model_adi="base"):
     # «metadata_errors» arqumentini qəbul etmir (2026-11-29, iş 46246011595) — massivlə PyAV işə düşmür.
     pcm = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-t", "30", "-i", fayl, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
                          capture_output=True, timeout=180).stdout
-    wav = None
-    try:
-        import numpy as np
-        from faster_whisper import WhisperModel
-        audio = np.frombuffer(pcm, dtype=np.float32)
-        if not audio.size:
-            return olcu
-        model = WhisperModel(model_adi, device="cpu", compute_type="int8")
-        segs, info = model.transcribe(audio, language=None, beam_size=1, vad_filter=True, condition_on_previous_text=False)
-        segs = list(segs)
-        probs = dict(info.all_language_probs or [])
-        olcu.update({"dil": info.language, "dil_p": round(float(info.language_probability or 0), 3),
-                     "az_p": round(float(probs.get("az", 0)), 3), "tr_p": round(float(probs.get("tr", 0)), 3),
-                     "nitq_s": round(sum(max(0.0, s.end - s.start) for s in segs), 1),
-                     "soz": sum(len(s.text.split()) for s in segs)})
-    finally:
-        pass
+    olcu["_pcm"] = pcm
+    olcu.update(_yaz(pcm, model_adi, qovluq))
     return olcu
+
+
+def _yaz(pcm, model_adi, qovluq=None):
+    import numpy as np
+    from faster_whisper import WhisperModel
+    audio = np.frombuffer(pcm, dtype=np.float32)
+    if not audio.size:
+        return {}
+    model = WhisperModel(model_adi, device="cpu", compute_type="int8", download_root=qovluq or None)
+    segs, info = model.transcribe(audio, language=None, beam_size=1, vad_filter=True, condition_on_previous_text=False)
+    segs = list(segs)
+    probs = dict(info.all_language_probs or [])
+    return {"dil": info.language, "dil_p": round(float(info.language_probability or 0), 3),
+            "az_p": round(float(probs.get("az", 0)), 3), "tr_p": round(float(probs.get("tr", 0)), 3),
+            "nitq_s": round(sum(max(0.0, s.end - s.start) for s in segs), 1),
+            "soz": sum(len(s.text.split()) for s in segs), "metn": " ".join(s.text.strip() for s in segs)[:300]}
 
 
 def main():
@@ -160,6 +190,22 @@ def main():
                 olcu = olc(yer, os.environ.get("QRUP_MODEL", "base"))
             except Exception as e:  # noqa: BLE001 — ölçü alınmasa video oxunuşla gedir
                 print(f"video: səs qrupu ölçülmədi — {str(e)[:160]}")
+            if olcu is not None:
+                pcm = olcu.pop("_pcm", None)
+                if ikinci_lazim(olcu):
+                    qov = os.environ.get("VIDEO_DINLE_QOVLUQ") or ""
+                    base_s = f"{olcu.get('dil')} {olcu.get('dil_p')}, az {olcu.get('az_p')}, tr {olcu.get('tr_p')}, {olcu.get('soz')} söz «{(olcu.get('metn') or '')[:80]}»"
+                    if not (qov and os.path.isdir(qov) and os.listdir(qov)):
+                        print(f"video: səs qrupu — base əmin deyil ({base_s}), ikinci rəy alınmadı (turbo keşdə yoxdur), base ilə qərar")
+                    else:
+                        try:
+                            ik = olc(yer, IKINCI_MODEL, qov, pcm=pcm)
+                            print(f"video: səs qrupu — base əmin deyil ({base_s}); ikinci rəy {IKINCI_MODEL}: {ik.get('dil')} {ik.get('dil_p')},"
+                                  f" az {ik.get('az_p')}, tr {ik.get('tr_p')}, {ik.get('nitq_s')} s, {ik.get('soz')} söz «{(ik.get('metn') or '')[:120]}»")
+                            olcu = birlesdir(olcu, ik)
+                        except Exception as e:  # noqa: BLE001
+                            print(f"video: səs qrupu — ikinci rəy alınmadı ({str(e)[:120]}), base ilə qərar")
+                olcu.pop("metn", None)
     q = qrup(x, olcu)
     with open(yol, "w", encoding="utf-8") as fh:
         json.dump(tetbiq(x, q), fh, ensure_ascii=False, indent=1)
