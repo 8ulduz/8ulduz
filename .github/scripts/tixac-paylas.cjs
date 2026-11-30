@@ -28,7 +28,9 @@ const { spawn } = require("node:child_process");
 
 const SAYT = "https://8ulduz.az/bolme/tixac/";
 const TG_KANAL = "@sekkizulduz_az";
-const LOGO = path.join(__dirname, "../../assets/logo-80.png");
+// Loqo videolardakı kimidir (video-xeber.cjs: assets/logo.png, 933×212) və tünd fonda birbaşa durur. «8» nişanı ağ fiqurdur (incə tünd
+// konturla): 2026-11-30-un ilk kartlarında loqo ağ qutuda idi, ağ «8» itirdi və «:ULDUZ» kimi görünürdü (koordinatorun yoxlaması).
+const LOGO = path.join(__dirname, "../../assets/logo.png");
 const num = (v, d) => (String(v ?? "").trim() !== "" && Number.isFinite(Number(v)) ? Number(v) : d);
 const RANK = { serbest: 0, leng: 1, tixac: 2, sixtixac: 3 };
 const bad = l => l === "tixac" || l === "sixtixac";
@@ -155,8 +157,8 @@ html,body{width:${W}px;height:${H}px;overflow:hidden}
 body{background:linear-gradient(170deg,#0b1220 0%,#111827 55%,#1a1020 100%);color:#f8fafc;font-family:"Roboto","DejaVu Sans","Liberation Sans","Noto Sans","Segoe UI",Arial,sans-serif;
   display:flex;flex-direction:column;padding:${story ? "190px 64px 230px" : "56px 56px 48px"}}
 .top{display:flex;justify-content:space-between;align-items:center}
-.logo{background:#fff;border-radius:${px(22)};padding:${px(14)} ${px(24)};display:flex}
-.logo img{height:${px(58)};display:block}
+.logo{display:flex}
+.logo img{height:${px(76)};display:block}
 .live{background:#dc2626;border-radius:999px;padding:${px(12)} ${px(28)};font-weight:800;font-size:${px(34)};letter-spacing:2px;display:flex;align-items:center;gap:${px(14)}}
 .live:before{content:"";width:${px(18)};height:${px(18)};border-radius:50%;background:#fff}
 h1{font-size:${px(100)};font-weight:800;margin-top:${px(54)};line-height:1}
@@ -182,7 +184,7 @@ h2{font-size:${px(36)};color:#94a3b8;font-weight:700;margin-top:${px(story ? 56 
 .cta small{display:block;font-size:${px(30)};font-weight:400;color:#cbd5e1;margin-top:${px(6)}}
 .src{font-size:${px(24)};color:#64748b;text-align:right}
 </style></head><body><div class="wrap"><div class="in">
-<div class="top"><div class="logo">${logo ? `<img src="${logo}" alt="">` : "<b style=\"color:#111\">8ULDUZ</b>"}</div><div class="live">CANLI</div></div>
+<div class="top"><div class="logo">${logo ? `<img src="${logo}" alt="">` : "<b style=\"color:#f59e0b;font-size:60px\">8ULDUZ</b>"}</div><div class="live">CANLI</div></div>
 <h1>Canlı tıxac</h1>
 <div class="when">${bakuClock(t)} · ${html(bakuDate(t))}</div>
 <div class="main"><div class="lvl">${html(LEVEL[main.level])}</div><div class="road">${html(main.name)}</div><div class="dir">${html(main.dir)}</div>
