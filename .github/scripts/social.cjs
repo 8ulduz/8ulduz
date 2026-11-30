@@ -38,6 +38,29 @@ function options(env = process.env) {
   };
 }
 
+// Hadisə videosunun təzəliyi (sahib, 2026-11-29: «Ən son maraqlı hadisəni müəyyən edib ən tez həmin videonu yerləşdirmək lazımdır»;
+// koordinator, 2026-11-30). Yaş seçim anında mənbədəki vaxtdan (xəbərin, paylaşımın, postun dərci) sayılır. Ölçü (27–30.11, 104 video):
+// montaj və platforma 5–7 dəqiqədir; gecikmə növbədədir — Azərbaycan hadisəsinin yarısı seçiləndə 57 dəqiqədən, X videosunun yarısı
+// 650 dəqiqədən köhnə idi. Həddi keçən hadisə videosu getmir (hesab, hava, maraqlı xəbər deyil — onlara aid deyil):
+//   AZ_YAS_DEQ (30) — Azərbaycan hadisəsi (sayt xəbəri, qaynar, yerli kanal); DX_YAS_DEQ (180) — dünya və X.
+// Sırada yaşın çəkisi tezlik(): təzə 1, həddin yarısında 0,5, həddə 0,25. VIDEO_TEZE=0 — əvvəlki qayda (köhnə həddlər, çəkisiz).
+function tezeOptions(env = process.env) {
+  const [from, to] = String(env.VIDEO_SAAT || "8-23").split("-").map(Number);
+  return { on: env.VIDEO_TEZE !== "0", az: num(env.AZ_YAS_DEQ, 30), dx: num(env.DX_YAS_DEQ, 180),
+    from: Number.isInteger(from) ? from : 8, to: Number.isInteger(to) ? to : 23 };
+}
+// Gecə yığını (sahib, 2026-11-27, «A»): video gecə getmir; pəncərə (VIDEO_SAAT) açılmamış dərc olunanın yaşı səhərin ilk pəncərəsindən
+// sayılır — gecənin hadisəsi səhər ilk namizəddir. Pəncərədən əvvəl (önizləmə) və pəncərədə dərc olunanın yaşı dərc vaxtındandır.
+function yasBasi(at, now, opt) {
+  const d = new Date(now + 4 * 3600e3), open = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), opt.from) - 4 * 3600e3;
+  if (now < open) return at;
+  const gece = Math.max(0, 24 - (opt.to - opt.from + 1)) * 3600e3;
+  return at >= open - gece && at < open ? open : at;
+}
+// Yaş dəqiqə ilə. gece: Azərbaycan hadisəsi üçün gecə yığını qaydası (dünya və X üçün yox).
+const yasDeq = (at, now, opt, gece = false) => (now - (gece ? yasBasi(at, now, opt) : at)) / 60e3;
+const tezlik = (yas, hedd) => (hedd > 0 ? 2 ** (-2 * Math.max(0, yas) / hedd) : 1);
+
 const sources = a => 1 + (Array.isArray(a.alts) ? a.alts.length : 0);
 // icmalın öz ünvanı var (icmal/<tarix>-seher/). h: xəbərin saatı — keçid günlər sonra arxiv budağından açılır (arxiv.cjs).
 const shareUrl = a => a.url || `${SHARE}${a.id}${hourOf(a.publishedAt) ? `?h=${hourOf(a.publishedAt)}` : ""}`;
@@ -629,5 +652,6 @@ async function main() {
 }
 
 module.exports = { digests, seedCold, candidates, networks, oauthHeader, readState, run, options, cut, sentences, describe, pageDescriptions, pageParagraphs, topicOf, sameTopic, igGrid, igRemember, igMedia, noLinks,
-  titleKey, shareUrl, clean, TOPIC_H };   // sosial-video.cjs eyni seçim və mövzu qaydasını işlədir
+  titleKey, shareUrl, clean, TOPIC_H,
+  tezeOptions, yasBasi, yasDeq, tezlik };   // sosial-video.cjs eyni seçim və mövzu qaydasını işlədir
 if (require.main === module) main().catch(e => { console.error(String(e?.message || e)); process.exitCode = 1; });

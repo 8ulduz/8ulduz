@@ -209,10 +209,19 @@ const basliq0 = metn => S.cut(String(metn || "").split("\n")[0], 160);
 // Hər platformanın öz həddi və arası (state.tv, state.iv: video → vaxt); ümumi fasiləyə və gündəlik həddə (VIDEO_GUNDE) sayılır.
 // Düstur (sahib, 2026-11-30): Azərbaycan hadisəsi saatda 2–3 (gündə 32–48) — kanalın payı böyüdü: Telegram 16/gün, ara 30 dəq; Instagram
 // 16/gün, ara 45 dəq (29 noyabr: 10/45 və 10/60 — gündə 20 Azərbaycan payına çatmırdı).
+// Təzəlik (social.cjs tezeOptions; koordinator, 2026-11-30): paylaşım AZ_YAS_DEQ (30) dəqiqədən köhnədirsə namizəd deyil, sırada yaşın
+// çəkisi var. Ölçü (27–30.11, 34 kanal videosu): seçiləndə yaş median 69 dəq, ən pisi 10,7 saat («Sumqayıtda metal zavodunda
+// partlayış…»). Səbəb: 31 Telegram kanalından dövrədə 8-i oxunurdu və yalnız platformanın arası (30/45 dəq) dolanda — kanal ~2 saatda
+// bir oxunurdu; sıra «baxış ÷ max(1 saat, yaş)» idi — ilk saatın təzə paylaşımı baxışı yığılmış köhnəyə uduzurdu. İndi təzəlik açıq
+// olanda platformanın arası yoxdur (gündəlik həddi qalır; pəncərənin 15 dəqiqəlik arası da), hər dövrədə bütün Telegram kanalları
+// oxunur (TELEGRAM_OXU), baxış sürəti faktiki yaşla (ən az 10 dəq) sayılır.
 function options(env = process.env) {
+  const te = S.tezeOptions(env), t = te.on && !kohne(env);
+  const az = t ? { azDeq: te.az, saat: { from: te.from, to: te.to } } : {};
   return {
-    telegram: { on: env.TELEGRAM_VIDEO !== "0", perDay: num(env.TELEGRAM_GUNDE, kohne(env) ? 6 : 16), gapMin: num(env.TELEGRAM_ARA_MIN, kohne(env) ? 90 : 30), maxAgeH: num(env.TELEGRAM_MAX_SAAT, 12) },
-    instagram: { on: env.INSTAGRAM_VIDEO !== "0", perDay: num(env.INSTAGRAM_GUNDE, kohne(env) ? 6 : 16), gapMin: num(env.INSTAGRAM_ARA_MIN, kohne(env) ? 120 : 45), maxAgeH: num(env.INSTAGRAM_MAX_SAAT, 48) },
+    telegram: { on: env.TELEGRAM_VIDEO !== "0", perDay: num(env.TELEGRAM_GUNDE, kohne(env) ? 6 : 16), gapMin: num(env.TELEGRAM_ARA_MIN, kohne(env) ? 90 : t ? 0 : 30), maxAgeH: num(env.TELEGRAM_MAX_SAAT, 12),
+      oxu: num(env.TELEGRAM_OXU, t ? 99 : TG_SAY), ...az },
+    instagram: { on: env.INSTAGRAM_VIDEO !== "0", perDay: num(env.INSTAGRAM_GUNDE, kohne(env) ? 6 : 16), gapMin: num(env.INSTAGRAM_ARA_MIN, kohne(env) ? 120 : t ? 0 : 45), maxAgeH: num(env.INSTAGRAM_MAX_SAAT, 48), ...az },
   };
 }
 const SOND = { telegram: "TELEGRAM_VIDEO=0", instagram: "INSTAGRAM_VIDEO=0" };
@@ -245,6 +254,7 @@ function suz(c, { now, o, state, policy, D = dil(), el = false }) {
   if (!c.video) return { bos: "video yoxdur" };
   if (!el && (state?.[ACAR[c.platforma]]?.[c.id] || state?.v?.[c.id] || state?.skip?.[c.id])) return { bos: "işlənib" };
   if (!c.at || c.at - now > 600e3 || (!el && now - c.at > o.maxAgeH * 3600e3)) return { bos: "köhnədir" };
+  if (!el && o.azDeq && S.yasDeq(c.at, now, o.saat, true) > o.azDeq) return { bos: "köhnədir" };
   if (c.fwd) return { yox: `başqa kanaldan yönləndirilib (${c.fwd.ad || c.fwd.kanal || "?"})` };
   if (c.dur && (c.dur < MIN_S || c.dur > MAX_S)) return { yox: `video ${c.dur} s` };
   if (c.metn.length < METN_MIN) return { yox: `mətn qısadır (${c.metn.length} simvol, ən az ${METN_MIN})` };
@@ -268,9 +278,12 @@ function suz(c, { now, o, state, policy, D = dil(), el = false }) {
 }
 // Sıra: baxış sürəti × tamaşaçı marağı — rəsmi tədbir (zəif mövzu, lent.ceki.zeif) zəif əmsalla, yoxsa güclü istiqamətin əmsalı
 // (sosial-video.cjs cekisi kimi; «Video mövzuları»).
-function bal(c, now, D = dil()) {
+function bal(c, now, D = dil(), o = {}) {
   const k = D.re.zeif?.test(basliq0(c.metn)) ? Number(D.lent.ceki?.zeif_emsal) || 1 : istiqamet(c.metn, D)?.emsal || 1;
-  return (c.baxis / Math.max(1, (now - c.at) / 3600e3)) * k;
+  if (!o.azDeq) return (c.baxis / Math.max(1, (now - c.at) / 3600e3)) * k;
+  // Təzəlik: baxış sürəti faktiki yaşla (ən az 10 dəqiqə) və yaşın çəkisi — köhnə paylaşım yığılmış baxışı ilə önə keçmir.
+  const yas = S.yasDeq(c.at, now, o.saat, true);
+  return (c.baxis / Math.max(10, (now - c.at) / 60e3)) * 60 * k * S.tezlik(yas, o.azDeq);
 }
 
 function tgNamized(p, m) {
@@ -291,10 +304,10 @@ async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, 
     const r = suz(c, { now, o: o[p], state, policy });
     if (r.bos) return;
     if (r.yox) { (state.skip ||= {})[c.id] = sec; say.yox++; if (!/qısadır|video \d|dilində deyil/.test(r.yox)) log(`kanal videosu: ötürülür (${r.yox}) — ${c.link}`); return; }
-    out.push({ ...c, bal: bal(c, now) });
+    out.push({ ...c, bal: bal(c, now, undefined, o[p]) });
   };
   if (p === "telegram") {
-    for (const m of novbe(list.telegram, state, "tg").slice(0, TG_SAY)) {
+    for (const m of novbe(list.telegram, state, "tg").slice(0, o.telegram.oxu || TG_SAY)) {
       const html = await read(`https://t.me/s/${m.kanal}`, f);
       (state.km ||= {})[`tg:${m.kanal}`] = sec;
       if (!html) { log(`kanal videosu: t.me/s/${m.kanal} oxunmadı`); continue; }

@@ -40,18 +40,23 @@ test("düstur: the hour's split decides the order — Azerbaijan first until 2, 
   assert.equal(sira(["x"]), "az dx hesab", "dünya/X getsə də Azərbaycan payı dolmayıb");
   assert.equal(sira(["x", "dunya"]), "az dx hesab");
   assert.equal(sira(["hesab"]), "az dx hesab");
-  assert.equal(sira(["kanal", "xeber"]), "hesab dx az", "Azərbaycan payı dolub: hesab (vaxtıdırsa), sonra dünya/X");
-  assert.equal(sira(["hava", "kanal"]), "hesab dx az", "hava videosu Azərbaycan payındadır");
+  // Təzəlik (2026-11-30): pay dolanda da təzə Azərbaycan hadisəsi birinci yoxlanır — onun namizədləri AZ_YAS_DEQ-dən təzədir.
+  assert.equal(sira(["kanal", "xeber"]), "az dx hesab", "Azərbaycan payı dolub: təzə Azərbaycan hadisəsi varsa o, sonra dünya/X, sonra hesab");
+  assert.equal(sira(["hava", "kanal"]), "az dx hesab", "hava videosu Azərbaycan payındadır");
+  const sira0 = novler => SV.dustur(saat(novler), NOW, { VIDEO_TEZE: "0" }).sira.join(" ");
+  assert.equal(sira0(["kanal", "xeber"]), "hesab dx az", "VIDEO_TEZE=0: əvvəlki sıra");
+  assert.equal(sira0(["kanal", "xeber", "x"]), "hesab az dx");
+  assert.equal(sira0([]), "az dx hesab");
   // Azərbaycan (2) və dünya/X (1) payı dolub, hədəfə (4) bir yer qalıb: növbə yenə Azərbaycandadır (saatda 2–3), boş qalsa dünya/X (1–2).
-  assert.equal(sira(["kanal", "xeber", "x"]), "hesab az dx");
-  assert.equal(sira(["kanal", "xeber", "hesab"]), "hesab dx az", "dünya/X payı hələ dolmayıb");
+  assert.equal(sira(["kanal", "xeber", "x"]), "az hesab dx");
+  assert.equal(sira(["kanal", "xeber", "hesab"]), "az dx hesab", "dünya/X payı hələ dolmayıb");
   // Hədəf dolub (4): sonrakı yer yalnız Azərbaycan hadisəsi — nə hesab, nə dünya/X.
   for (const n of [["kanal", "xeber", "x", "kanal"], ["kanal", "xeber", "hesab", "x"], ["x", "dunya", "x", "x"]]) assert.equal(sira(n), "az", n.join(","));
   assert.match(SV.dustur(saat(["kanal", "xeber", "x", "kanal"]), NOW, {}).izah, /saatın 5-ci yeri — yalnız Azərbaycan hadisəsi/);
   // Hədəf 3 (Variables): 4-cü yer yalnız Azərbaycan.
   assert.equal(SV.dustur(saat(["kanal", "xeber", "x"]), NOW, { VIDEO_SAAT_HEDEF: "3" }).sira.join(" "), "az");
   // Qaynar hadisə saya düşmür: iki adi video + bir qaynar — Azərbaycan payı dolub, cəmi 2.
-  assert.equal(SV.dustur(saat(["kanal", "xeber", "xeber"], { 2: { q: 1 } }), NOW, {}).sira.join(" "), "hesab dx az");
+  assert.equal(SV.dustur(saat(["kanal", "xeber", "xeber"], { 2: { q: 1 } }), NOW, {}).sira.join(" "), "az dx hesab");
 });
 
 test("düstur: the pick follows it — channel before X/world, the hesab video takes the third slot, the fourth slot asks only for Azerbaijan; VIDEO_DUSTUR=0 keeps the old order", async () => {
@@ -70,9 +75,11 @@ test("düstur: the pick follows it — channel before X/world, the hesab video t
     assert.deepEqual([r.x, r.sira], [null, "kanal x dunya hesab"]);
     assert.match(r.logs, /video: düstur — bu saat Instagram-a 0 video gedib \(Azərbaycan 0, dünya\/X 0, hesab 0\); Azərbaycan payı 0\/2/);
     r = await calis(["kanal", "xeber"]);
-    assert.equal(r.sira, "hesab x dunya kanal", "Azərbaycan payı dolub");
+    assert.equal(r.sira, "kanal x dunya hesab", "Azərbaycan payı dolub: təzə Azərbaycan hadisəsi yenə birinci (təzəlik)");
     r = await calis(["kanal", "xeber", "x"]);
-    assert.equal(r.sira, "hesab kanal x dunya", "4-cü yer: hesab (vaxtıdırsa), Azərbaycan, boş qalsa dünya/X");
+    assert.equal(r.sira, "kanal hesab x dunya", "4-cü yer: təzə Azərbaycan hadisəsi, hesab (vaxtıdırsa), boş qalsa dünya/X");
+    r = await calis(["kanal", "xeber"], { VIDEO_TEZE: "0" });
+    assert.equal(r.sira, "hesab x dunya kanal", "VIDEO_TEZE=0: əvvəlki sıra — pay dolanda hesab əvvəl");
     r = await calis(["kanal", "xeber", "x", "kanal"]);
     assert.equal(r.sira, "kanal", "hədəf (4) dolub: yalnız Azərbaycan hadisəsi soruşulur");
     assert.match(r.logs, /saatın hədəfi dolub, əlavə Azərbaycan hadisəsi yoxdur — bu pəncərədə video yoxdur/);
@@ -82,7 +89,7 @@ test("düstur: the pick follows it — channel before X/world, the hesab video t
     assert.deepEqual([r.x.tur, r.sira], ["kanal", "kanal"]);
     const hesabV = { id: "h1".padEnd(16, "0"), tur: "hesab", kind: "hesab", title: "Usta mühərriki sökür", text: "Mətn.", source: "@a (Instagram)", sourceUrl: "https://www.instagram.com/reel/a/", publishedAt: new Date(NOW).toISOString(), menbeVideo: { file: "klip-menbe.mp4" } };
     r = await calis(["kanal", "xeber"], {}, { hesab: hesabV });
-    assert.deepEqual([r.x.tur, r.sira], ["hesab", "hesab"]);
+    assert.deepEqual([r.x.tur, r.sira], ["hesab", "kanal x dunya hesab"], "təzə Azərbaycan hadisəsi və dünya/X yoxdursa hesab videosu");
     // Söndürülmüş düstur: əvvəlki sıra (X, kanal, dünya, hesab). Əl ilə növ düstura düşmür.
     r = await calis(["kanal", "xeber", "x", "kanal"], { VIDEO_DUSTUR: "0" });
     assert.equal(r.sira, "x kanal dunya hesab");
