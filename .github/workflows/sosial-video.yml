@@ -24,7 +24,7 @@ on:
         type: boolean
         default: true
       xeber:
-        description: 'Xəbər nömrəsi (16 simvol; boş — avtomatik seçim)'
+        description: 'Xəbər nömrəsi (16 simvol; boş — avtomatik seçim). «tur: kanal» ilə: kanal paylaşımının ünvanı (t.me/kanal/123, instagram.com/reel/…) və ya nömrəsi — yalnız o paylaşım, bütün qapılarla'
         required: false
         default: ''
       tur:

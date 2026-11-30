@@ -82,14 +82,16 @@ const geriAktiv = (state, now, env = process.env) => {
 };
 // Facebook növbəsi: 24 saatda FB_GUNDE (30, rəsmi Reels API həddi) — saatda ~2. Güclü video (qaynar, xəbər, kanal, hava) son FB
 // videosundan FB_ARA_MIN (25) dəqiqə sonra gedir, qalanı (dünya, X, hesab) FB_ZEIF_ARA_MIN (40) sonra: pay əvvəl güclüyə çatır, ilk 30
-// təsadüfi olmur. Boş sətir — gedir; yoxsa səbəb.
+// təsadüfi olmur. Boş sətir — gedir; yoxsa səbəb. Əl ilə seçilən kanal paylaşımı (x.elIle; koordinator, 2026-11-30 — silinmiş videonun
+// yenidən paylaşılması) aranı gözləmir: Facebook ötürülsə video yalnız Instagram-a gedər və Facebook-a ayrıca göndərmək yolu yoxdur.
+// 24 saatlıq hədd (Meta-nın öz həddi) ona da aiddir.
 const fbGuclu = x => Boolean(x?.qaynar) || ["", "xeber", "kanal", "hava"].includes(String(x?.tur || ""));
 function fbNovbe(state, now, x, env = process.env) {
   if (kohne(env)) return "";
   const sec = now / 1000, ts = Object.values(state?.facebook || {}).map(Number).filter(t => sec - t < 86400);
   const hedd = num(env.FB_GUNDE, 30);
   if (ts.length >= hedd) return `Facebook: 24 saatda ${ts.length} Reels (hədd ${hedd})`;
-  const ara = fbGuclu(x) ? num(env.FB_ARA_MIN, 25) : num(env.FB_ZEIF_ARA_MIN, 40), son = ts.length ? Math.round((sec - Math.max(...ts)) / 60) : Infinity;
+  const ara = x?.elIle ? 0 : fbGuclu(x) ? num(env.FB_ARA_MIN, 25) : num(env.FB_ZEIF_ARA_MIN, 40), son = ts.length ? Math.round((sec - Math.max(...ts)) / 60) : Infinity;
   return son < ara ? `Facebook: son Reels ${son} dəq əvvəl, ${fbGuclu(x) ? "" : "zəif növ — "}ara ${ara} dəq (24 saatda 30 Reels həddi, saatda ~2)` : "";
 }
 
@@ -567,12 +569,12 @@ async function hesabSec({ now, state, env, fetch: f, policy, tur, dir, log, post
   return out;
 }
 
-async function kanalSec({ now, state, env, fetch: f, policy, articles, tur, dir, log, post, hazirla = VK.hazirla }) {
+async function kanalSec({ now, state, env, fetch: f, policy, articles, tur, dir, log, post, hazirla = VK.hazirla, yalniz = "" }) {
   let x = null;
-  try { x = await hazirla({ now, state, env, fetch: f, policy, articles, zorla: tur === "kanal", dir, log }); }
+  try { x = await hazirla({ now, state, env, fetch: f, policy, articles, zorla: tur === "kanal", dir, log, ...(yalniz ? { yalniz } : {}) }); }
   catch (e) { log(`::warning::kanal videosu alınmadı — ${VK.gizle(String(e?.message || e), env).slice(0, 300)}`); return null; }
   if (!x) return null;
-  const out = { ...x, link: x.link || KANAL_URL, url: x.link || KANAL_URL };
+  const out = { ...x, link: x.link || KANAL_URL, url: x.link || KANAL_URL, ...(yalniz ? { elIle: true } : {}) };
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(out, null, 1));
   if (post) { const t = Math.floor(now / 1000); state.v[out.id] = t; state._last = t; (state[VK.ACAR[out.platforma]] ||= {})[out.id] = t; }
   log(`kanal videosu: seçildi — ${out.title} (${out.sourceUrl})`);
@@ -840,10 +842,15 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     if (x.tur === "hesab") VHS.ortukReddi(args.state, x, args.now);
     for (const f of ["xeber.json", x.menbeVideo.file]) fs.rmSync(path.join(args.dir, f), { force: true });
     output("hazir", "0");
+    // Əl ilə seçimdə başqa namizəd yoxdur: klipi təmizlənməyən paylaşım yenidən sınanmır, yerinə başqa video getmir.
+    if (elKanal(env)) { log("video: əl ilə seçilən paylaşımın klipi götürülmədi — bu işdə video yoxdur"); return null; }
   }
   log("video: namizədlərin kliplərindən video olmadı (qısa və ya təmizlənmir), bu dövrədə video yoxdur");
   return null;
 }
+
+// Əl ilə seçilən kanal paylaşımı: VIDEO_TUR=kanal və VIDEO_XEBER dolu (sec, ortukluSec).
+const elKanal = (env = process.env) => String(env.VIDEO_TUR || "").trim() === "kanal" && String(env.VIDEO_XEBER || "").trim() !== "";
 
 function output(key, value) {
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `${key}=${value}\n`);
@@ -862,6 +869,14 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
   // Hava videosu (VIDEO_TUR: avtomatik — vaxtıdırsa; hava — dərhal, önizləmə və əl ilə; xeber — yalnız xəbər). Alınmasa (Open-Meteo cavab
   // vermədi) bu pəncərədə xəbər videosu gedir, hava növbəti pəncərədə yenidən sınanır. Paylaşma rejimində gündə bir dəfə.
   const tur = String(env.VIDEO_TUR || "").trim();
+  // Əl ilə seçilən kanal paylaşımı (VIDEO_TUR=kanal + VIDEO_XEBER=paylaşımın ünvanı və ya nömrəsi; koordinator, 2026-11-30): yalnız o
+  // paylaşım, cədvəl blokları (fasilə, «işlənib», yaş, eyni mövzu) olmadan — qapıların hamısı ilə (video-kanal.cjs elIle). Lent yolu
+  // (aşağıda, «qrupsuz və yoxlamasız») buna aid deyil: kanal paylaşımı heç vaxt o yolla getmir.
+  if (elKanal(env)) {
+    const x = await kanalSec({ now, state, env, fetch: f, policy, articles, tur, dir, log, post, hazirla: kanal, yalniz: only });
+    if (!x) log("video: əl ilə seçilən kanal paylaşımı hazırlanmadı (səbəb yuxarıda) — başqa video seçilmir");
+    return x;
+  }
   // Hava videosunun mətnləri (video-hava.cjs: şəhər adlarının şəkilçiləri, külək, xəbərdarlıq) azərbaycancadır: yalnız profildə hava: true.
   if (!only && tur !== "xeber" && app?.CITIES && dil().hava) {
     const why = tur === "hava" ? (post && state.hava?.[bakuClock(now).day] ? "bu günün hava videosu artıq paylaşılıb (önizləmə üçün «Paylaş»-ı söndürün)" : "")

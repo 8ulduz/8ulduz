@@ -238,10 +238,11 @@ function novbe(list, state, pre) {
 }
 // Namizəd: { id, platforma, m, link, video, at, baxis, dur, esli, metn, muellif } → "" (uyğundur) və ya səbəb. bos: səbəb jurnala yazılmır,
 // siyahıya (skip) düşmür (köhnə, videosuz, işlənmiş).
-function suz(c, { now, o, state, policy, D = dil() }) {
+// el: əl ilə seçilən paylaşım (hazirla yalniz) — yalnız «işlənib», yaş və «eyni mövzuda video var» blokları keçilir; qalan hamısı qüvvədədir.
+function suz(c, { now, o, state, policy, D = dil(), el = false }) {
   if (!c.video) return { bos: "video yoxdur" };
-  if (state?.[ACAR[c.platforma]]?.[c.id] || state?.v?.[c.id] || state?.skip?.[c.id]) return { bos: "işlənib" };
-  if (!c.at || now - c.at > o.maxAgeH * 3600e3 || c.at - now > 600e3) return { bos: "köhnədir" };
+  if (!el && (state?.[ACAR[c.platforma]]?.[c.id] || state?.v?.[c.id] || state?.skip?.[c.id])) return { bos: "işlənib" };
+  if (!c.at || c.at - now > 600e3 || (!el && now - c.at > o.maxAgeH * 3600e3)) return { bos: "köhnədir" };
   if (c.fwd) return { yox: `başqa kanaldan yönləndirilib (${c.fwd.ad || c.fwd.kanal || "?"})` };
   if (c.dur && (c.dur < MIN_S || c.dur > MAX_S)) return { yox: `video ${c.dur} s` };
   if (c.metn.length < METN_MIN) return { yox: `mətn qısadır (${c.metn.length} simvol, ən az ${METN_MIN})` };
@@ -256,7 +257,7 @@ function suz(c, { now, o, state, policy, D = dil() }) {
   if (mx) return { yox: `müxalifət mənbəsi (${mx})` };
   if (policy({ id: c.id, title, summary: c.metn, source: c.m.ad, sourceUrl: c.m.sayt, category: "", lang: D.lent.dil })) return { yox: "saytın qaydasından keçmir" };
   const topic = S.topicOf({ title, summary: c.metn }, c.at / 1000);
-  if ((state?.topics || []).some(t => S.sameTopic(t, topic))) return { yox: "eyni mövzuda video var" };
+  if (!el && (state?.topics || []).some(t => S.sameTopic(t, topic))) return { yox: "eyni mövzuda video var" };
   return {};
 }
 // Sıra: baxış sürəti × tamaşaçı marağı — rəsmi tədbir (zəif mövzu, lent.ceki.zeif) zəif əmsalla, yoxsa güclü istiqamətin əmsalı
@@ -311,6 +312,55 @@ async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, 
   }
   if (say.yox) log(`kanal videosu: ${AD[p]} — ${say.yox} video süzgəcdən keçmədi`);
   return out.sort((a, b) => b.bal - a.bal || b.at - a.at);
+}
+
+// --- Əl ilə seçim (koordinator, 2026-11-30) -------------------------------------------------------------------------------------------
+// VIDEO_TUR=kanal + VIDEO_XEBER=<paylaşımın ünvanı və ya nömrəsi>: yalnız həmin bir paylaşım hazırlanır (silinmiş videonu düzgün mətnlə
+// yenidən çıxarmaq üçün — Qaraheybət, iş 46401015253). Əl ilə seçim qapını keçmək deyil: paylaşım yenə siyahıdakı mənbənin öz kanalından
+// olmalıdır və süzgəcin (dil, protokol, qan sözü, film, müxalifət, saytın qaydası), mətnin, kadr yoxlamasının, yad örtüyün, real kadrın,
+// oxunuşun bütün qapılarından keçir. Keçilən yalnız cədvəl bloklarıdır: «işlənib» (state.v, tv/iv, skip), yaş və «eyni mövzuda video var».
+function elIle(s) {
+  const t = String(s || "").trim();
+  let m = t.match(/^(?:https?:\/\/)?t\.me\/(?:s\/)?([A-Za-z][A-Za-z0-9_]{3,31})\/(\d{1,10})(?:[/?#].*)?$/);
+  if (m) return { platforma: "telegram", kanal: m[1], post: m[2] };
+  m = t.match(/^(?:https?:\/\/)?(?:www\.)?instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(?:reels?|p|tv)\/([A-Za-z0-9_-]+)(?:[/?#].*)?$/);
+  if (m) return { platforma: "instagram", kod: m[1] };
+  return /^[0-9a-f]{16}$/.test(t) ? { id: t } : null;
+}
+const igKod = u => (String(u || "").match(/instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(?:reels?|p|tv)\/([A-Za-z0-9_-]+)/) || [])[1] || "";
+// → süzgəcdən keçmiş namizəd və ya null (səbəb jurnalda). Nömrə ilə (16 simvol) axtarışda siyahının bütün kanalları oxunur.
+async function elNamized(y, { list, state, now, o, env, fetch: f, policy, log, deps = {} }) {
+  const read = deps.oxu || oxu;
+  let c = null;
+  if (y.platforma !== "instagram") {
+    const kanallar = y.kanal ? list.telegram.filter(m => String(m.kanal).toLowerCase() === y.kanal.toLowerCase()) : list.telegram;
+    if (y.kanal && !kanallar.length) { log(`kanal videosu: əl ilə — t.me/${y.kanal} siyahıda yoxdur (yalnız siyahıdakı mənbələrin öz kanalı götürülür)`); return null; }
+    for (const m of kanallar) {
+      const html = await read(`https://t.me/s/${m.kanal}`, f);
+      if (!html) { log(`kanal videosu: t.me/s/${m.kanal} oxunmadı`); continue; }
+      const info = tgKanal(html);
+      if (!bizimdir(info, m)) { log(`kanal videosu: t.me/${m.kanal} — başlıq və təsvir ${m.domen} saytını yazmır («${info.ad || "?"}»), götürülmür`); continue; }
+      const tap = l => l.map(x => tgNamized(x, m)).find(n => (y.post ? n.id === idOf(`tg:${m.kanal}/${y.post}`.toLowerCase()) : n.id === y.id));
+      c = tap(info.postlar);
+      // Köhnə paylaşım kanalın ilk səhifəsində olmaya bilər: ondan əvvəlki səhifə (?before=<nömrə+1>).
+      if (!c && y.post) { const h2 = await read(`https://t.me/s/${m.kanal}?before=${Number(y.post) + 1}`, f); c = h2 ? tap(tgKanal(h2).postlar) : null; }
+      if (c) break;
+    }
+  }
+  if (!c && y.platforma !== "telegram") {
+    const ig = env.FB_PAGE_TOKEN ? await (deps.igHesab || igHesab)(env, f) : "";
+    if (!ig) log("kanal videosu: əl ilə — Instagram oxunmur (FB_PAGE_TOKEN və ya bizim hesabın nömrəsi yoxdur)");
+    for (const m of ig ? list.instagram : []) {
+      const r = await igMedia(m.hesab, { ig, env, fetch: f });
+      if (r.error) { log(`kanal videosu: Instagram @${m.hesab} oxunmadı — ${r.error}`); if (r.limit) break; continue; }
+      c = r.media.filter(x => x?.media_product_type === "REELS" || x?.media_type === "VIDEO").map(x => igNamized(x, m)).find(n => (y.kod ? igKod(n.link) === y.kod : n.id === y.id)) || null;
+      if (c) break;
+    }
+  }
+  if (!c) { log("kanal videosu: əl ilə — paylaşım siyahıdakı mənbələrin kanallarında tapılmadı (silinib, çox köhnədir və ya ünvan səhvdir)"); return null; }
+  const r = suz(c, { now, o: o[c.platforma], state, policy, el: true });
+  if (r.bos || r.yox) { log(`kanal videosu: əl ilə seçilən paylaşım süzgəcdən keçmir (${r.bos || r.yox}) — ${c.link}`); return null; }
+  return { ...c, bal: bal(c, now) };
 }
 
 // --- Şərh: Gemini yalnız paylaşımın mətnindən -----------------------------------------------------------------------------------
@@ -372,15 +422,21 @@ function xeberTap(articles, c, now = Date.now()) {
 }
 
 // Seçim + şərh + fayl → xeber.json-un girişi (sosial-video.cjs kanalSec yazır) və ya null. Gemini olmayanda heç nə «yanmır» (növbəti dövrə).
-async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = globalThis.fetch, policy, dir, log = console.log, articles = [], zorla = false, file = FAYL, deps = {} }) {
+// yalniz: əl ilə seçilən paylaşımın ünvanı və ya nömrəsi (elIle) — yalnız o, cədvəl blokları olmadan, bütün qapılarla.
+async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = globalThis.fetch, policy, dir, log = console.log, articles = [], zorla = false, file = FAYL, deps = {}, yalniz = "" }) {
   if (typeof policy !== "function") throw new Error("kanal videosu: saytın qaydası (policyViolation) verilməyib");
-  const o = options(env), plat = sira(state, now, o, zorla);
-  if (!plat.length) return null;
+  const y = yalniz ? elIle(yalniz) : null;
+  if (yalniz && !y) { log("kanal videosu: əl ilə — verilən dəyər paylaşım ünvanı və ya nömrəsi deyil (t.me/<kanal>/<nömrə>, instagram.com/reel/<kod> və ya 16 simvol)"); return null; }
+  const o = options(env), sirada = y ? [] : sira(state, now, o, zorla);
+  if (!y && !sirada.length) return null;
   const list = menbeler(file);
   for (const x of list.atilan) log(`kanal videosu: siyahıdan atıldı — ${x}`);
+  const el = y ? await elNamized(y, { list, state, now, o, env, fetch: f, policy, log, deps }) : null;
+  if (y && !el) return null;
+  const plat = el ? [el.platforma] : sirada;
   const t = Math.floor(now / 1000);
   for (const p of plat) {
-    const pool = await namizedler(p, { list, state, now, o, env, fetch: f, policy, log, deps });
+    const pool = el ? [el] : await namizedler(p, { list, state, now, o, env, fetch: f, policy, log, deps });
     if (!pool.length) { log(`kanal videosu: ${AD[p]} — təzə, faylı açıq, mətni yetən video yoxdur`); continue; }
     fs.mkdirSync(dir, { recursive: true });
     for (const c of pool.slice(0, CEHD)) {
@@ -404,7 +460,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
         if (k.gec) { log(`kanal videosu: ${k.dayan} — bu dövrədə kanal videosu yoxdur`); return null; }
         (state.skip ||= {})[c.id] = t; log(`kanal videosu: ötürülür (kadr: ${k.dayan}) — ${c.link}`); continue;
       }
-      log(`kanal videosu: ${c.m.ad} (${AD[p]}) — ${c.baxis} baxış${ist ? `, istiqamət ${ist.ad}` : ""} → ${s.title}`);
+      log(`kanal videosu: ${c.m.ad} (${AD[p]})${el ? " — əl ilə seçim" : ""} — ${c.baxis} baxış${ist ? `, istiqamət ${ist.ad}` : ""} → ${s.title}`);
       return x;
     }
   }
@@ -477,4 +533,4 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
 
 module.exports = { oxu, FAYL, AD, ACAR, TG_SAY, IG_SINAQ, CEHD, METN_MIN, HED, qayda, norm, kokler, muxalifet, muxalifetMetn, kecerli, menbeler, TG_FAYL, sayi, muddet,
   tgMetn, tgPostlar, tgKanal, bizimdir, igHesab, igMedia, gizle, metnTemiz, muellifOf, kredit, options, dueBir, sira, due, novbe, suz, bal, tgNamized, igNamized,
-  namizedler, PROMPT, promptOf, metnYaz, xeberTap, hazirla, tgEmbed, KADR_PROMPT, kadrPromptOf, kadrYoxla };
+  namizedler, elIle, elNamized, PROMPT, promptOf, metnYaz, xeberTap, hazirla, tgEmbed, KADR_PROMPT, kadrPromptOf, kadrYoxla };

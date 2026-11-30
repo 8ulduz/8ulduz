@@ -1626,6 +1626,19 @@ Açar `FB_PAGE_TOKEN` artıq var (social.yml ilə eyni sirr). Açar yoxdursa iş
 
 Əl ilə: Run workflow → «Xəbər nömrəsi» (16 simvol) — həmin xəbərin videosu fasiləni gözləmədən hazırlanır.
 
+**Əl ilə kanal paylaşımı** (koordinator, 2026-11-30; silinmiş Qaraheybət videosunun yenidən hazırlanması, iş 46401015253): «tur: kanal» +
+«Xəbər nömrəsi» sahəsinə paylaşımın ünvanı (`https://t.me/<kanal>/<nömrə>`, `https://www.instagram.com/reel/<kod>/`) və ya 16 simvollu
+nömrəsi. Yalnız həmin paylaşım hazırlanır; alınmasa yerinə başqa video getmir. Bu yol lent yolu («qrupsuz və yoxlamasız») deyil — əl ilə
+seçim qapını keçmək deyil:
+
+- **Keçilən (yalnız cədvəl blokları):** ümumi fasilə və kanalın arası, «işlənib» (`state.v`, `tv`/`iv`, `skip`), paylaşımın yaşı,
+  «eyni mövzuda video var» (3 gün), Facebook-un 25 dəqiqəlik arası (ötürülsə video yalnız Instagram-a gedərdi; 24 saatda 30 həddi qalır).
+- **Qüvvədə qalan:** paylaşım siyahıdakı mənbənin öz kanalından olmalıdır (`video-kanal.json`; başlıq saytı yazmalıdır); süzgəc (videonun
+  dili, protokol, qan/meyit sözü, film/klip, heyvan/təbiət/kosmos, yönləndirmə, müxalifət, `content_policy`); mətn və dil qapısı; kadr
+  yoxlaması (qan, çılpaqlıq, azyaşlı); yad örtük (tapma, montajdan əvvəl, son qapı); real kadr; oxunuş qapısı; səs qrupu.
+- Klipi yad örtükdən təmizlənməyən paylaşım yenidən sınanmır. Əvvəl önizləmə («Paylaş» söndürülmüş), sonra eyni girişlə paylaşım.
+- Kod: `video-kanal.cjs` `elIle`, `elNamized`, `suz(…, { el })`; `sosial-video.cjs` `elKanal`, `kanalSec({ yalniz })`, `fbNovbe` (`x.elIle`).
+
 ## Yoxlama
 
 GitHub → Actions → «Video xəbər (Facebook, Instagram)» → son iş. Jurnalda: «video: seçildi — …», «video: 1080×1920, 24.3 s, 1.6 MB, 4 altyazı, səsli — …», hər şəbəkə üçün «video paylaşıldı» və ya «video alınmadı — səbəb». Açar heç vaxt jurnala düşmür. İşin xülasəsində videonun başlığı və ölçüsü, Artifacts-da video və kadrlar.
