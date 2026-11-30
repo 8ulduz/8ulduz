@@ -174,11 +174,26 @@ const gapTol = gapMin => Math.min(GAP_TOL_MIN, Math.floor(gapMin / 4));
 // Vaxtıdırmı? Boş sətir — bəli; yoxsa səbəb.
 // İsti iş (koordinator, 2026-11-30 — sahib: «Əsas baxılan real kadrlı videolardır… lakin 1 dəqiqəyə»). Ölçü (104 video): işin başından
 // Instagram-a median 347 s, bunun ~70 s-i hər işdə yenidən quraşdırmadır (ffmpeg, Python, pip, modellər), üstəlik namizəd işin özünü
-// gözləyirdi. İndi iş qurulandan sonra «isti» qalır: VIDEO_ISTI_S (1 200) saniyə ərzində VIDEO_ISTI_ADDIM_S (30) saniyədən bir seçim
+// gözləyirdi. İndi iş qurulandan sonra «isti» qalır: VIDEO_ISTI_S (3 000) saniyə ərzində VIDEO_ISTI_ADDIM_S (30) saniyədən bir seçim
 // yenidən yoxlanır; namizəd çıxan anda qurulmuş mühitdə montaj və paylaşım başlayır. İş bitəndə (pipeline.sh video_loop) növbəti iş
 // başlanır. Yalnız canlı avtomatik seçimdə (VIDEO_ISTI=1: cron və ya girişsiz dispatch); əl ilə seçim, önizləmə və PR — bir dəfə.
 // Fasilə, saatın hədəfi, gündəlik hədd və bütün qapılar dəyişmir. VIDEO_ISTI=0 (Variables) — əvvəlki kimi, bir yoxlama.
-const istiOptions = (env = process.env) => ({ on: env.VIDEO_ISTI === "1", s: num(env.VIDEO_ISTI_S, 1200), addim: Math.max(5, num(env.VIDEO_ISTI_ADDIM_S, 30)) });
+// 50 dəqiqə (2026-11-30, əvvəl 20): işlər arasındakı boşluq (növbəti işin dispatch-i və quraşdırması, ~3–4 dəq) qaynar hadisənin pəncərə
+// gözlədiyi yeganə yerdir — iş uzandıqca boşluq azalır. İş ərzində lent (data/news.json) VIDEO_LENT_TEZELE_S (300) saniyədən bir main-dən
+// təzələnir (canlı lentin dəqiqə faylı yalnız son ~100 xəbərdir); paylaşılan video dövrəni bitirir — vəziyyət işin sonunda yazılır.
+const istiOptions = (env = process.env) => ({ on: env.VIDEO_ISTI === "1", s: num(env.VIDEO_ISTI_S, 3000), addim: Math.max(5, num(env.VIDEO_ISTI_ADDIM_S, 30)) });
+const LENT_URL = "https://raw.githubusercontent.com/8ulduz/8ulduz/main/data/news.json";
+// Lentin təzə nüsxəsi (isti iş): { articles } və ya null. Faylı yerində yeniləyir (yalnız işin qovluğunda; repoya yazılmır).
+async function lentTezele(file, { env = process.env, fetch: f = globalThis.fetch, log = () => {} } = {}) {
+  try {
+    const r = await f(env.VIDEO_LENT_URL || LENT_URL, { signal: AbortSignal.timeout(15000) });
+    const j = r?.ok ? await r.json() : null;
+    if (!Array.isArray(j?.articles) || !j.articles.length) return null;
+    fs.writeFileSync(file, JSON.stringify(j));
+    log(`video: isti iş — lent təzələndi (${j.articles.length} xəbər)`);
+    return j;
+  } catch { return null; }
+}
 // Fasilə nə vaxt bitir (saniyə; isti işin müddətində), yoxsa null (gecə, gündəlik hədd — isti iş gözləmir).
 function gozle(state, now, env = process.env) {
   const io = istiOptions(env), opt = options(env);
@@ -1396,11 +1411,12 @@ async function main() {
     // İsti iş (istiOptions): seçim VIDEO_ISTI_S ərzində təkrarlanır. Hər yoxlama təzə vaxtla və canlı lentin təzə dəqiqəsi ilə; jurnala
     // tam yazılan yalnız ilk yoxlama, namizədi olan və nəyisə rədd edən yoxlamadır, qalanı bir sətirdir.
     const io = istiOptions(process.env), bas = Date.now(), arxiv = VA.kitabxana(process.env, console.log), MARAQLI = /ötürülür|rədd|Gemini|::warning|::error|seçildi|alınmadı|qəbul olunmadı|QAYNAR|hazırlanır/;
-    let x = null, n = 0, t = now;
+    let x = null, n = 0, t = now, tezelendi = now;
     const son = [];
     for (;;) {
       n++; t = n === 1 ? now : Date.now();
       const buf = [], yaz = l => { buf.push(String(l)); if (/^video: /.test(String(l))) son.push(String(l)); };
+      if (io.on && a1 && t - tezelendi >= num(process.env.VIDEO_LENT_TEZELE_S, 300) * 1000) { tezelendi = t; await lentTezele(a1, { log: yaz }); }
       // Qırmızı xətt 2, ikinci qapı: lent saytın öz qaydasından keçir; qayda faylı oxunmasa xəta ilə dayanır (heç nə seçilmir).
       const { app, articles } = await lent(a1, t, yaz);
       // xarici: dünya və X videolarının mənbəsi lentin siyahısında deyil — xarici mənbə qaydası (topics.cjs xariciPozur).
@@ -1453,5 +1469,5 @@ async function main() {
 
 module.exports = { fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
-  yasSetri, istiOptions, gozle };
+  yasSetri, istiOptions, gozle, lentTezele };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });
