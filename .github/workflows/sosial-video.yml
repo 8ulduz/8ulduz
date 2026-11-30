@@ -237,8 +237,15 @@ jobs:
         if: steps.vaxt.outputs.lazim != 'yox'   # rəqəm yox: Actions '' ilə '0'-ı bərabər sayır (ötürülən addımın çıxışı boşdur)
         run: |
           command -v ffmpeg >/dev/null && fc-list | grep -q Roboto-Black || {
-            sudo apt-get update -qq
-            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg fonts-roboto-unhinted >/dev/null
+            # Ubuntu güzgüsü bəzən cavab vermir (iş 46424433903, 2026-11-30: «Failed to fetch … fonts-roboto-unhinted … Could not wait for
+            # server fd», exit 100 — 15 dəqiqəlik pəncərə itdi): apt-ın öz təkrarı (Acquire::Retries) + 3 cəhd, aralarında 20 və 40 s gözləmə.
+            for n in 1 2 3; do
+              sudo apt-get update -qq -o Acquire::Retries=3 \
+                && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends -o Acquire::Retries=3 ffmpeg fonts-roboto-unhinted >/dev/null \
+                && break
+              [ "$n" = 3 ] && { echo "::error::ffmpeg və şrift 3 cəhddə quraşdırılmadı"; exit 100; }
+              echo "::warning::ffmpeg və şrift quraşdırılmadı (cəhd $n), $((n * 20)) s sonra təkrar"; sleep $((n * 20))
+            done
           }
           ffmpeg -hide_banner -filters | grep -qw ass
           fc-list : family style | grep -i roboto | sort | head -12
