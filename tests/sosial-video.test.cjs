@@ -773,3 +773,33 @@ test("isti iş: only for the live automatic pick; it waits for the gap's end ins
   assert.equal((wf.match(/VIDEO_ISTI: \$\{\{ \(github\.event_name == 'schedule' \|\| \(github\.event_name == 'workflow_dispatch' && inputs\.paylas && \(inputs\.tur == '' \|\| inputs\.tur == 'avtomatik'\) && inputs\.xeber == ''\)\) && \(vars\.VIDEO_ISTI \|\| '1'\) != '0' && '1' \|\| '0' \}\}/g) || []).length, 2, "«Vaxtdır?» və «Xəbər seç»");
   assert.ok(!/pull_request/.test(wf.match(/VIDEO_ISTI: [^\n]+/)[0]), "PR-da isti iş yoxdur");
 });
+
+// Gündəlik sayğac (sahib, 2026-11-30: «real kadrlı videolar… 90 faizdən çox… 1 dəqiqəyə»): lentdə real kadrlı video payı və gecikmə.
+test("gündəlik sayğac: the share of real-footage videos in the feed (hava video and cards are not) and the latency per kind from the window journal", async () => {
+  const QH = require("../.github/scripts/qaynar-hesabat.cjs"), sec = NOW / 1000;
+  const state = { pn: {
+    [sec - 600]: { n: ["facebook", "instagram"], tur: "kanal", g: 600 }, [sec - 1200]: { n: ["instagram"], tur: "xeber", q: 1, g: 300 },
+    [sec - 1800]: { n: ["instagram"], tur: "x", g: 5400 }, [sec - 2400]: { n: ["facebook", "instagram"], tur: "hava", g: 60 },
+    [sec - 3000]: { n: [], s: "namizəd yoxdur" }, [sec - 90000]: { n: ["instagram"], tur: "kanal", g: 60 } } };
+  const L = QH.lentPayi(state, NOW, { instagram: 5, facebook: 4 }).join("\n");
+  assert.match(L, /\| Instagram \| 5 \| 3 \| 60% ⚠ \| 1 \| 1 \|/);
+  assert.match(L, /\| Facebook \| 4 \| 1 \| 25% ⚠ \| 1 \| 2 \|/);
+  assert.match(QH.lentPayi(state, NOW, { instagram: null }).join("\n"), /\| Instagram \| oxunmadı \| 3 \|/);
+  const G = QH.gecikme(state, NOW).join("\n");
+  assert.match(G, /\| qaynar \| 1 \| 5 \| 5 \| 5 \|/);
+  assert.match(G, /\| kanal \| 1 \| 10 \| 10 \| 10 \|/, "24 saatdan köhnə sayılmır");
+  assert.match(G, /\| x \| 1 \| 90 \| 90 \| 90 \|/);
+  assert.ok(!/hava/.test(G), "hava videosu hadisə deyil");
+  // paylas gecikməni yazır (dərcdən platformaya, saniyə).
+  const { dir } = readyDir(), st = SV.readState("/yoxdur", NOW);
+  await SV.paylas({ dir, env: { ...ENV, VIDEO_INSTAGRAM: "0" }, now: NOW, state: st, fetch: meta().f, log: () => {} });
+  const e = Object.values(st.pn)[0], x = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
+  assert.equal(e.g, Math.round(NOW / 1000 - Date.parse(x.publishedAt) / 1000));
+  // Hesabat: lentin sayı API-dən (səhifə açarı ilə, son 24 saat).
+  const asked = [];
+  const r = await QH.lentSay({ FB_PAGE_ID: "1470", FB_PAGE_TOKEN: "u" }, async u => { asked.push(String(u)); const s = String(u);
+    return { json: async () => (/fields=access_token/.test(s) ? { access_token: "p", instagram_business_account: { id: "1784" } } : /\/posts/.test(s) ? { data: [{ id: 1 }, { id: 2 }] }
+      : { data: [{ timestamp: new Date(NOW - 3600e3).toISOString() }, { timestamp: new Date(NOW - 90000e3).toISOString() }] }) }; }, NOW);
+  assert.deepEqual(r, { facebook: 2, instagram: 1 });
+  assert.ok(asked.slice(1).every(u => /access_token=p/.test(u)), "səhifə açarı ilə");
+});
