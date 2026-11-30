@@ -101,7 +101,15 @@ function oxuVeziyyet(s, now) {
 }
 
 // Kartın mətni: saytdakı başlıq və 1–2 tam cümlə xülasə (mənbədə kəsilibsə yalnız tam cümlələr).
-const xulase = a => { const s = S.sentences(a?.summary, 260, true) || S.sentences(a?.summary, 260); return s && s !== S.clean(a?.title) ? s : ""; };
+// Mənbəyə istinad cümləsi («Moderator.az "Haber Global"a istinadən xəbər verir ki, …») kartda yoxdur.
+const ISTINAD = /xəbər verir|istinadən|məlumat verir ki|bildirir ki|xəbər verib ki/iu;
+const xulase = a => {
+  const s = S.sentences(a?.summary, 400, true) || S.sentences(a?.summary, 400);
+  const cumleler = (s || "").split(/(?<=[.!?])\s+(?=\p{Lu})/u).filter(c => c && !ISTINAD.test(c));
+  let out = "";
+  for (const c of cumleler) { if ((out + " " + c).trim().length > 260) break; out = (out + " " + c).trim(); }
+  return out && out !== S.clean(a?.title) ? out : "";
+};
 
 // Qrupun nümayəndəsi: öz sətri + qrupun digər xəbərlərinin mənbələri (kartdakı «Mənbələr» bütün hadisəni göstərir).
 function birlesik(x, uzv) {
@@ -126,6 +134,10 @@ function hadiseQiymeti(g, now, o, policy, D = dil()) {
   if (D.re.xidmetHava?.test(title) || D.re.xidmetTixac?.test(title) || D.re.xidmetValyuta?.test(title)) return { yox: "xidmət xəbəri (hava/tıxac/məzənnə)" };
   const nov = a.category === "dunya" && !FELAKET.test(title) ? "" : vacib(title, D);
   if (!nov) return { yox: "vacib hadisə növü deyil" };
+  // Başlıqda ölkə yoxdur, amma xəbər xaricdəndir («Ağır qəza baş verdi - 10 nəfər yaralandı» — xülasə: «Türkiyənin Elazığ vilayətində…»,
+  // 2026-11-30 Linux sınağı): xülasənin ilk cümləsi də yoxlanır. Xaricdən yalnız təbii fəlakət.
+  const ilk = S.clean(a.summary).split(/(?<=[.!?])\s+/)[0] || "";
+  if (nov !== "felaket" && XARICI.test(ilk)) return { yox: "xarici hadisə" };
   const mq = VQ.yoxla([title, sum].filter(Boolean).join(". "), D);
   if (mq) return { yox: `media qaydası: ${mq}` };
   if (policy({ ...a, summary: sum || a.summary })) return { yox: "saytın qaydası" };
@@ -184,13 +196,13 @@ function kartHtml(post, size = "lent") {
   try { logo = `data:image/png;base64,${fs.readFileSync(LOGO).toString("base64")}`; } catch {}
   const img = AGIR.test(`${post.title} ${post.sum}`) ? "" : sekil(post.a);
   const menbe = [...new Set([post.a.source, ...(post.a.alts || []).map(x => x?.source)].map(s => S.clean(s)).filter(Boolean))];
-  const tl = post.title.length, ts = tl > 140 ? 54 : tl > 100 ? 62 : tl > 70 ? 70 : 78;
+  const tl = post.title.length, ts = (tl > 140 ? 54 : tl > 100 ? 62 : tl > 70 ? 70 : 78) + (story && !img ? 12 : 0);
   return `<!doctype html><html lang="az"><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:${W}px;height:${H}px;overflow:hidden}
 body{background:linear-gradient(170deg,#0b1220 0%,#111827 55%,#1a1020 100%);color:#f8fafc;font-family:"Roboto","DejaVu Sans","Liberation Sans","Noto Sans","Segoe UI",Arial,sans-serif;
   display:flex;flex-direction:column;padding:${story ? "190px 64px 230px" : "56px 56px 48px"}}
-.wrap{flex:1;min-height:0;overflow:hidden}.in{transform-origin:0 0}
+.wrap{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center}.in{transform-origin:0 0}
 .top{display:flex;justify-content:space-between;align-items:center}
 .logo img{height:${px(76)};display:block}
 .live{background:#dc2626;border-radius:999px;padding:${px(12)} ${px(28)};font-weight:800;font-size:${px(34)};letter-spacing:2px;display:flex;align-items:center;gap:${px(14)}}
@@ -203,8 +215,9 @@ h1{font-size:${px(ts)};font-weight:800;line-height:1.12;margin-top:${px(30)};bor
 .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;padding-top:${px(24)}}
 .cta{font-size:${px(46)};font-weight:800;color:#fbbf24}
 .cta small{display:block;font-size:${px(30)};font-weight:400;color:#cbd5e1;margin-top:${px(6)}}
-</style></head><body><div class="wrap"><div class="in">
+</style></head><body>
 <div class="top"><div class="logo">${logo ? `<img src="${logo}" alt="">` : `<b style="color:#f59e0b;font-size:60px">8ulduz.az</b>`}</div><div class="live">SON DƏQİQƏ</div></div>
+<div class="wrap"><div class="in">
 <div class="when">${bakuClock(post.t)} · ${html(bakuDate(post.t))}</div>
 ${img ? `<img class="pic" src="${html(img)}" data-o="${html(post.a.imageUrl)}" alt="" referrerpolicy="no-referrer" onerror="if(this.dataset.o){this.src=this.dataset.o;this.dataset.o=''}else this.remove()">` : ""}
 <h1>${html(post.title)}</h1>

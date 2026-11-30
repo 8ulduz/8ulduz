@@ -37,6 +37,7 @@ test("son-dəqiqə: few sites, an old signal, official events, the President sec
   yox(xeber("Qaraheybət faciəsindən 5 il ötür"), "ildönümü");
   yox(xeber("Ukrayna Rusiyanın neft obyektini vurub, yanğın baş verib"), "xarici müharibə");
   yox(xeber("Yevlaxda qəzada xəsarət alan 17 nəfərin adı - YENİLƏNDİ"), "davam xəbəri (böyük İ ilə)");
+  yox(xeber("Ağır qəza baş verdi - 10 nəfər yaralandı", { summary: "Türkiyənin Elazığ vilayətində baş verən yol qəzasında 10 nəfər xəsarət alıb. Mikroavtobusla minik avtomobili toqquşub." }), "xarici hadisə (ölkə xülasədə)");
   assert.equal(SD.secim([xeber("Meksikada güclü zəlzələ baş verdi")], NOW, bos(), o()).post.nov, "felaket", "xaricdə təbii fəlakət olar");
   assert.equal(SD.secim([xeber("“Qarabağ” “Sumqayıt”ı məğlub edib")], NOW, bos(), o()).post.nov, "yerli_idman", "idman nəticəsi olar");
   assert.equal(SD.secim([xeber("Tanınmış aktyor vəfat edib")], NOW, bos(), o()).post.nov, "taninmis");
