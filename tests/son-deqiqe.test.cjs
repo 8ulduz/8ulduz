@@ -17,12 +17,14 @@ function xeber(title, { n = 6, deq = 12, category = "cemiyyet", summary = "Hadis
 const o = (env = {}) => SD.ayarlar(env);
 const bos = () => SD.oxuVeziyyet({}, NOW);
 
-test("son-dəqiqə: a fresh Azerbaijani incident that 5 sites wrote within 20 minutes becomes one card for Telegram, Facebook and the story", () => {
+test("son-dəqiqə: a fresh Azerbaijani incident that 5 sites wrote within 20 minutes becomes a Telegram + story card; the Facebook feed only for the biggest events without a coming video", () => {
   const a = xeber("Yevlaxda avtobus yük maşını ilə toqquşub, xəsarət alanlar var");
   const s = SD.secim([a, xeber("Bakıda yeni park açılıb", { n: 7, summary: "Parkda uşaqlar üçün meydança və velosiped yolu var." })], NOW, bos(), o());
   assert.equal(s.post.a.id, a.id); assert.equal(s.post.nov, "qeza");
-  assert.deepEqual(s.post.nets, ["telegram", "facebook", "hekaye"]);
+  assert.deepEqual(s.post.nets, ["telegram", "hekaye"], "sahib 2026-11-30: kart köməkçidir — hekayə və Telegram");
   assert.equal(s.post.say, 6);
+  assert.deepEqual(SD.secim([xeber("Yevlaxda iki avtobus toqquşub", { n: 8 })], NOW, bos(), o()).post.nets, ["telegram", "hekaye", "facebook"], "8 sayt: ən vacib — Facebook lentinə də");
+  assert.deepEqual(SD.secim([xeber("Yevlaxda iki avtobus toqquşub - VİDEO", { n: 8 })], NOW, bos(), o()).post.nets, ["telegram", "hekaye"], "videolu mənbə: real kadrlı video lentə gedəcək, kart yox");
 });
 
 test("son-dəqiqə: few sites, an old signal, official events, the President section, ads, forecasts, previews and foreign politics are not cards", () => {
@@ -58,7 +60,7 @@ test("son-dəqiqə: one card per event — posted ids, the same topic and the sa
   const day = bos(); day.gun["2026-11-30"] = { post: 12 };
   assert.match(SD.secim([xeber("Lənkəranda iki avtomobil toqquşub")], NOW, day, o()).yox, /gündəlik hədd/);
   const tg = bos(); tg.gun["2026-11-30"] = { post: 2, telegram: 5 };
-  assert.deepEqual(SD.secim([xeber("Lənkəranda iki avtomobil toqquşub")], NOW, tg, o()).post.nets, ["facebook", "hekaye"], "Telegram gündə 5");
+  assert.deepEqual(SD.secim([xeber("Lənkəranda iki avtomobil toqquşub")], NOW, tg, o()).post.nets, ["hekaye"], "Telegram gündə 5");
 });
 
 test("son-dəqiqə: the card shows the site's title, a short summary, sources and our logo; no source photo for deaths and injuries", () => {
@@ -78,6 +80,7 @@ function fakeNet() {
   const calls = [], res = body => ({ ok: true, status: 200, json: async () => body, text: async () => JSON.stringify(body) });
   const f = async (u, init = {}) => {
     calls.push({ u: String(u), init }); const s = String(u);
+    if (s.includes("/posts?fields=id")) return res({ data: Array.from({ length: 60 }, (_, i) => ({ id: "p" + i })) });   // lentin 24 saatı: 60 post
     if (s.includes("sendPhoto")) return res({ ok: true, result: { message_id: 9, date: Math.floor((NOW + 20000) / 1000), chat: { id: -1, username: "sekkizulduz_az" } } });
     if (s.includes("fields=access_token")) return res({ access_token: "PAGE", instagram_business_account: { id: "IG1" } });
     if (s.includes("/photos")) return res({ id: "PH", post_id: "1_2" });
@@ -93,12 +96,12 @@ function fakeNet() {
 const ENV = { TELEGRAM_BOT_TOKEN: "TGSECRET", FB_PAGE_ID: "1", FB_PAGE_TOKEN: "FBSECRET" };
 
 test("son-dəqiqə: posting logs the delay from when the site showed it, the Instagram card budget is shared with traffic, link posts are marked", async () => {
-  const a = xeber("Yevlaxda avtobus yük maşını ilə toqquşub, xəsarət alanlar var"), { f, calls } = fakeNet(), logs = [];
+  const a = xeber("Yevlaxda avtobus yük maşını ilə toqquşub, xəsarət alanlar var", { n: 8 }), { f, calls } = fakeNet(), logs = [];
   let clock = NOW + 20000;
   const r = await SD.gonder({ articles: [a], now: NOW, gordu: NOW - 5000, state: {}, env: ENV, f, log: s => logs.push(s), renderFn: async p => p.map(() => Buffer.from("j")), nowFn: () => (clock += 1000) });
   const log = logs.join("\n");
   assert.ok(!/TGSECRET|FBSECRET/.test(log));
-  assert.match(log, /son-dəqiqə: 15:50 Yevlaxda avtobus .* \(6 sayt, siqnal 15:42\) → telegram ✓ 25 s · facebook ✓ \d+ s · instagram hekayə ✓ \d+ s/);
+  assert.match(log, /son-dəqiqə: 15:50 Yevlaxda avtobus .* \(8 sayt, siqnal 15:42\) → telegram ✓ 25 s · instagram hekayə ✓ \d+ s · facebook ✓ \d+ s/);
   assert.equal(calls.find(c => c.u.includes("sendPhoto")).init.body.get("disable_notification"), null, "gündüz bildirişlə");
   assert.deepEqual(r.state.gun["2026-11-30"], { post: 1, telegram: 1, facebook: 1, hekaye: 1 });
   assert.equal(r.state.posts[0].fb, "1_2"); assert.ok(r.state.posts[0].ig);
@@ -106,6 +109,10 @@ test("son-dəqiqə: posting logs the delay from when the site showed it, the Ins
   const tix = { gecikme: Array.from({ length: 36 }, () => ({ t: NOW - 3600e3, net: "instagram hekayə", s: 20 })) }, logs2 = [];
   await SD.gonder({ articles: [xeber("Lənkəranda iki avtomobil toqquşub")], now: NOW, state: {}, tixacState: tix, env: ENV, f: fakeNet().f, log: s => logs2.push(s), renderFn: async p => p.map(() => Buffer.from("j")) });
   assert.match(logs2.join("\n"), /instagram hekayə — kartlar 24 saatda 36\/36 \(videolara yer\)/);
+  // Lentdə kartların payı (tıxac + son dəqiqə) 10%-dən az: lentdə 60 post, 6 kart artıq var → 7/61 ≥ 10% — Facebook-a getmir.
+  const tixFb = { gecikme: Array.from({ length: 6 }, () => ({ t: NOW - 3600e3, net: "facebook", s: 10 })) }, logs3 = [];
+  await SD.gonder({ articles: [xeber("Lənkəranda iki avtobus toqquşub", { n: 8 })], now: NOW, state: {}, tixacState: tixFb, env: ENV, f: fakeNet().f, log: s => logs3.push(s), renderFn: async p => p.map(() => Buffer.from("j")), nowFn: () => NOW });
+  assert.match(logs3.join("\n"), /facebook — lentdə kart payı: 7\/61 \(10%-dən az olmalıdır\)/);
   // social.yml: kartın xəbəri link postlarının yaddaşına yazılır.
   const m = SD.socialIsaret({ facebook: { old: 1 } }, r.state, NOW + 60e3);
   assert.ok(m.social.facebook[a.id] && m.social.telegram[a.id] && m.social.instagram[a.id] && m.social.facebook.old);

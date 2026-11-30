@@ -78,6 +78,8 @@ jobs:
           SON_DEQIQE_TG_GUNDE: ${{ vars.SON_DEQIQE_TG_GUNDE }}
           SON_DEQIQE_IG: ${{ vars.SON_DEQIQE_IG }}
           IG_KART_24: ${{ vars.IG_KART_24 }}
+          KART_LENT_PAYI: ${{ vars.KART_LENT_PAYI }}
+          SON_DEQIQE_FB_N: ${{ vars.SON_DEQIQE_FB_N }}
           SON_DEQIQE_GORDU: ${{ inputs.gordu }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT }}
