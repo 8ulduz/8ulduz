@@ -159,17 +159,20 @@ function lentPayi(state, now, say) {
 // Gecikmə (mənbədə çıxandan platformaya; state.pn g) növ üzrə, son 24 saat: median, 90-cı faiz, ən pis (dəqiqə).
 function gecikme(state, now) {
   const sec = now / 1000, q = (a, p) => a[Math.min(a.length - 1, Math.floor(p * (a.length - 1) + 0.5))];
-  const by = {};
+  const by = {}, hs = {};
   for (const [k, o] of Object.entries(state.pn || {})) {
     if (sec - Number(k) >= 86400 || !Number.isFinite(o?.g) || !(o.n || []).length) continue;
     const nov = o.q ? "qaynar" : String(o.tur || "xeber");
     if (["hava", "hesab", "maraqli"].includes(nov)) continue;
     (by[nov] ||= []).push(o.g / 60);
+    (hs[nov] ||= []).push(o);
   }
-  const L = ["### Gecikmə: mənbədə çıxandan platformaya (son 24 saat, dəqiqə)", "", "| Növ | Video | Median | p90 | Ən pis |", "|---|---|---|---|---|"];
+  const L = ["### Gecikmə: mənbədə çıxandan platformaya (son 24 saat, dəqiqə)", "", "Hissələr (median): aşkarlama — mənbədə dərc → video işi namizədi ilk görür; gözləmə — ilk görünmə → seçim (fasilə, növbə, qapılar); hazırlıq — seçim → platforma.", "",
+    "| Növ | Video | Median | p90 | Ən pis | Aşkarlama | Gözləmə | Hazırlıq |", "|---|---|---|---|---|---|---|---|"];
+  const med = (nov, k) => { const a = (hs[nov] || []).map(o => o[k]).filter(Number.isFinite).sort((x, y) => x - y); return a.length ? (q(a, 0.5) / 60).toFixed(1) : "—"; };
   for (const nov of ["qaynar", "xeber", "kanal", "dunya", "x"]) {
     const a = (by[nov] || []).sort((x, y) => x - y);
-    L.push(a.length ? `| ${nov} | ${a.length} | ${Math.round(q(a, 0.5))} | ${Math.round(q(a, 0.9))} | ${Math.round(a.at(-1))} |` : `| ${nov} | 0 | — | — | — |`);
+    L.push(a.length ? `| ${nov} | ${a.length} | ${Math.round(q(a, 0.5))} | ${Math.round(q(a, 0.9))} | ${Math.round(a.at(-1))} | ${med(nov, "ga")} | ${med(nov, "gn")} | ${med(nov, "gh")} |` : `| ${nov} | 0 | — | — | — | — | — | — |`);
   }
   return L;
 }

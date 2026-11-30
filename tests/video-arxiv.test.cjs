@@ -358,7 +358,7 @@ test("arxiv: the library lives outside main — history-less video-arxiv branch;
   assert.match(sv, /VIDEO_ARXIV_FAYL=/);
   assert.match(sv, /data\/video-arxiv\.json/);
   assert.match(sv, /\.github\/scripts\/video-arxiv\.cjs/);
-  assert.match(read(".github/scripts/sosial-video.cjs"), /arxiv = VA\.kitabxana\(process\.env, console\.log\)[\s\S]*?cats: app\.CATS, dir: a2, app, arxiv \}/, "montaj kitabxananı oxuyur (isti işdə bir dəfə)");
+  assert.match(read(".github/scripts/sosial-video.cjs"), /arxiv = VA\.kitabxana\(process\.env, console\.log\)[\s\S]*?cats: app\.CATS, dir: a2, app, arxiv[, }]/, "montaj kitabxananı oxuyur (isti işdə bir dəfə)");
   const src = read(".github/scripts/video-arxiv.cjs");
   for (const bad of ["reels.json", "oz_x.json", "video.twimg.com", "youtube.com/watch"]) assert.ok(!src.includes(bad), `arxiv X/TV videosu oxumur: ${bad}`);
   assert.match(read("docs/sosial-video.md"), /## Video arxivi/);

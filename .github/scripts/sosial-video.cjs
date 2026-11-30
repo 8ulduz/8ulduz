@@ -145,6 +145,14 @@ function fbNovbe(state, now, x, env = process.env) {
   return son < ara ? `Facebook: son Reels ${son} dəq əvvəl, ${fbGuclu(x) ? "" : "zəif növ — "}ara ${ara} dəq (24 saatda 30 Reels həddi, saatda ~2)` : "";
 }
 
+// Namizədin ilk görüldüyü an (koordinator, 2026-12-01: «12 dəqiqənin ~8–9 dəqiqəsi namizəd tapılmamışdan əvvəldir — ölç»). Video işi
+// namizədi (sayt xəbəri, kanal paylaşımı, X və dünya videosu) ilk dəfə görəndə vaxt yazılır; paylaşımda gecikmə üç hissəyə bölünür:
+// aşkarlama (mənbədə dərc → ilk görünmə), gözləmə (ilk görünmə → seçim: fasilə, növbə, qapılar), hazırlıq (seçim → platforma).
+function ilkGor(state, id, now) {
+  if (!state || !id) return;
+  const gs = (state.gs ||= {});
+  if (!gs[id]) gs[id] = Math.floor(now / 1000);
+}
 function readState(file, now) {
   let s = {};
   try { s = JSON.parse(fs.readFileSync(file, "utf8")) || {}; } catch {}
@@ -161,6 +169,8 @@ function readState(file, now) {
     fq: Object.fromEntries(Object.entries(s.fq && typeof s.fq === "object" ? s.fq : {}).filter(([, o]) => o && sec - Number(o.t) < KEEP_S)),
     // pn: pəncərə jurnalı (açar — vaxt), geri: tezliyin sığortası (geriAktiv).
     pn: Object.fromEntries(Object.entries(s.pn && typeof s.pn === "object" ? s.pn : {}).filter(([k, o]) => o && sec - Number(k) < KEEP_S)), ...(s.geri ? { geri: s.geri } : {}),
+    // gs: namizədin ilk görüldüyü an (id → vaxt; ilkGor) — gecikmənin «aşkarlama» hissəsi (gündəlik hesabat, qaynar-hesabat.cjs).
+    gs: keep(s.gs),
     topics: (Array.isArray(s.topics) ? s.topics : []).filter(x => x && sec - (x.posted || 0) < S.TOPIC_H * 3600), _last: s._last || 0 };
 }
 const writeState = (file, state) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(state)); };
@@ -545,6 +555,7 @@ async function pick({ articles, state, now, opt, fetch: f, policy, log, only = "
   if (kohne(env)) te.on = false;
   let kohneSay = 0;
   for (const g of hadiseler(articles, now, opt, D)) {
+    for (const x of g.uzv) ilkGor(state, x.a.id, now);
     const uzv = g.uzv.filter(x => !state.skip[x.a.id]);
     if (!uzv.length || g.uzv.some(x => state.v[x.a.id] || state.q?.[x.a.id] || state.t[x.key])) continue;
     if (g.uzv.some(x => state.topics.some(t => S.sameTopic(t, x.t)))) {
@@ -1323,7 +1334,10 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   // Pəncərə jurnalı (saatbasaat hesabat, qaynar-hesabat.cjs): paylaşım anı, şəbəkələr, növ.
   // g: mənbədən platformaya gecikmə, saniyə (xəbərin/paylaşımın/postun dərcindən; gündəlik hesabat qaynar-hesabat.cjs gecikme).
   const src = Date.parse(x.publishedAt || ""), g = res.posted.length && Number.isFinite(src) && src <= now ? Math.round(t - src / 1000) : null;
-  (state.pn ||= {})[t] = { n: res.posted, tur: x.tur || "xeber", ...(x.qaynar ? { q: 1 } : {}), ...(res.failed.length ? { x: res.failed } : {}), ...(g != null ? { g } : {}) };
+  // ga: aşkarlama (dərc → ilk görünmə), gn: gözləmə (ilk görünmə → seçim), gh: hazırlıq (seçim → platforma), saniyə.
+  const ilk = Number(x.ilk) || null, secildi = Number(x.secildi) || null;
+  const hisse = g == null ? {} : { ...(ilk && ilk * 1000 >= src ? { ga: Math.round(ilk - src / 1000) } : {}), ...(ilk && secildi && secildi >= ilk ? { gn: secildi - ilk } : {}), ...(secildi && t >= secildi ? { gh: t - secildi } : {}) };
+  (state.pn ||= {})[t] = { n: res.posted, tur: x.tur || "xeber", ...(x.qaynar ? { q: 1 } : {}), ...(res.failed.length ? { x: res.failed } : {}), ...(g != null ? { g } : {}), ...hisse };
   const sq = meta.ses_qrup || x.ses_qrup;
   if (sq && res.posted.length) (state.sx ||= {})[x.id] = { t, grup: sq.grup, qol: sq.qol, dil: sq.dil || "", tur: x.tur || "xeber", title: x.title, ids,
     dur: Number(meta.duration) || 0, orijinal: Boolean(meta.orijinal_ses), ...(meta.qisaKlip ? { qisa: true } : {}) };
@@ -1430,7 +1444,7 @@ async function main() {
       // Qırmızı xətt 2, ikinci qapı: lent saytın öz qaydasından keçir; qayda faylı oxunmasa xəta ilə dayanır (heç nə seçilmir).
       const { app, articles } = await lent(a1, t, yaz);
       // xarici: dünya və X videolarının mənbəsi lentin siyahısında deyil — xarici mənbə qaydası (topics.cjs xariciPozur).
-      const args = { articles, state, now: t, policy: a => app.policyViolation(a), xarici: a => app.xariciPozur(a), cats: app.CATS, dir: a2, app, arxiv };
+      const args = { articles, state, now: t, policy: a => app.policyViolation(a), xarici: a => app.xariciPozur(a), cats: app.CATS, dir: a2, app, arxiv, log: yaz };
       x = await ortukluSec(args, { log: yaz });
       if (!io.on || n === 1 || x || buf.some(l => MARAQLI.test(l))) for (const l of buf) console.log(l);
       else console.log(`video: isti iş — yoxlama ${n}: ${String(son.at(-1) || "namizəd yoxdur").replace(/^video: /, "").slice(0, 160)}`);
@@ -1439,6 +1453,13 @@ async function main() {
     }
     if (io.on) console.log(`video: isti iş — ${n} yoxlama, ${Math.round((Date.now() - bas) / 1000)} s${x ? " — namizəd tapıldı, montaj qurulmuş mühitdə" : " — namizəd yoxdur, növbəti iş başlayacaq"}`);
     if (x && yasSetri(x, t)) console.log(yasSetri(x, t));
+    if (x) {
+      try {
+        const f = path.join(a2, "xeber.json"), j = JSON.parse(fs.readFileSync(f, "utf8"));
+        const secildi = Math.floor(Date.now() / 1000), ilk = Number(state.gs?.[j.id]) || null;
+        fs.writeFileSync(f, JSON.stringify({ ...j, secildi, ...(ilk ? { ilk } : {}) }, null, 1));
+      } catch {}
+    }
     // Pəncərə jurnalı: video seçilmədisə səbəbi (son «video:» sətri) — saatbasaat hesabatda «hədəfə niyə çatmadı».
     if (!x) (state.pn ||= {})[Math.floor(t / 1000)] = { n: [], s: String(son.at(-1) || "namizəd yoxdur").replace(/^video: /, "").slice(0, 160) };
     writeState(stateFile, state);
@@ -1479,5 +1500,5 @@ async function main() {
 
 module.exports = { fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
-  yasSetri, istiOptions, gozle, lentTezele };
+  yasSetri, istiOptions, gozle, lentTezele, ilkGor };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });

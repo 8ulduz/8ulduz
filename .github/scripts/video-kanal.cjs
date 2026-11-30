@@ -301,6 +301,7 @@ function igNamized(x, m) {
 async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, deps = {} }) {
   const read = deps.oxu || oxu, out = [], sec = Math.floor(now / 1000), say = { yox: 0 };
   const al = c => {
+    if (c?.id) { const gs = (state.gs ||= {}); gs[c.id] ||= sec; }   // ilk görünmə (sosial-video.cjs ilkGor) — gecikmənin aşkarlama hissəsi
     const r = suz(c, { now, o: o[p], state, policy });
     if (r.bos) return;
     if (r.yox) { (state.skip ||= {})[c.id] = sec; say.yox++; if (!/qısadır|video \d|dilində deyil/.test(r.yox)) log(`kanal videosu: ötürülür (${r.yox}) — ${c.link}`); return; }
