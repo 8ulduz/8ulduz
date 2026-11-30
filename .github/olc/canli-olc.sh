@@ -31,3 +31,11 @@ for id in $RUNS; do
   fi
 done
 ls -la /tmp/out
+# Yaxın plan: sonluqdakı «tərəfindən» (x 500–1000, y 690–780), 3 dəfə böyüdülmüş; yuxarı — ilk RUNS-un sonuncusu (əvvəl), aşağı — birincisi (sonra).
+set -- $RUNS
+son=$1; for x in $RUNS; do evvel=$x; done
+[ -n "${ZUM_EVVEL:-}" ] && evvel=$ZUM_EVVEL
+for v in $evvel $son; do ffmpeg -v error -y -i /tmp/out/$v-fi.png -vf "crop=500:90:500:690,scale=1500:270:flags=neighbor" /tmp/out/$v-zum.png; done
+ffmpeg -v error -y -i /tmp/out/$evvel-zum.png -i /tmp/out/$son-zum.png -filter_complex vstack /tmp/out/terefinden-evvel-sonra.png
+ffmpeg -v error -y -i /tmp/out/46482747508-fi.png -vf "crop=1000:420:40:1060" /tmp/out/filmi-evvel.png 2>/dev/null
+ls /tmp/out | grep -E 'zum|evvel'

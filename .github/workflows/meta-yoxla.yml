@@ -18,7 +18,8 @@ jobs:
       - name: Qur
         env:
           GH_TOKEN: ${{ github.token }}
-          RUNS: '46496981570 46494756033 46493653875 46490904098 46488207520 46482747508'
+          RUNS: '46496981570 46488207520 46482747508'
+          ZUM_EVVEL: '46488207520'
         run: bash .github/olc/canli-olc.sh
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         if: always()
