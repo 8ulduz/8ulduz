@@ -148,6 +148,7 @@ function metn(post, net) {
 }
 
 // Kart: hekaye 1080×1920 (Instagram-ın üst/alt zolağı boş qalır), lent 1080×1350 (Facebook, Telegram, Instagram lenti).
+// Liqatura yoxdur: «fi» i-nin nöqtəsini udur və «filmi» «fılmi» oxunur (2026-11-30, video kadrı, iş 46482747508).
 function kartHtml(post, d, size = "lent") {
   const { main, others, t } = post, story = size === "hekaye", W = 1080, H = story ? 1920 : 1350;
   let logo = "";
@@ -160,7 +161,7 @@ function kartHtml(post, d, size = "lent") {
   const k = story ? 1 : 0.8;
   const px = n => `${Math.round(n * k)}px`;
   return `<!doctype html><html lang="az"><head><meta charset="utf-8"><style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0}
 html,body{width:${W}px;height:${H}px;overflow:hidden}
 body{background:linear-gradient(170deg,#0b1220 0%,#111827 55%,#1a1020 100%);color:#f8fafc;font-family:"Roboto","DejaVu Sans","Liberation Sans","Noto Sans","Segoe UI",Arial,sans-serif;
   display:flex;flex-direction:column;padding:${story ? "190px 64px 230px" : "56px 56px 48px"}}
