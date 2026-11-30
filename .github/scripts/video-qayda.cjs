@@ -54,13 +54,19 @@ const KADR_SETIRLER = `- "qan": true — yalnız kadrda ölüm anı, qan, meyit 
 - "cilpaq": true — yalnız kadrda çılpaq bədən (cinsiyyət orqanı, açıq qadın döşü) və ya cinsi səhnə görünürsə.
 - "usaq": true — yalnız 18 yaşından kiçik uşağın üzü aydın görünürsə və o, mətnə görə hadisənin zərərçəkəni (cinayət, zorakılıq,
   təcavüz, ağır xəsarət) və ya şübhəlisidir. Kütlədə, uzaqdan, bulanıq görünən, xilas edilən və ya sağ-salamat tapılan uşaq sayılmır.
-- "qan", "cilpaq", "usaq": əmin deyilsənsə false yaz.`;
-const KADR_JSON = `"qan": false, "cilpaq": false, "usaq": false`;
+- "yayim": true — kadr bədii filmin, serialın, teletamaşanın, musiqi klipinin, treylerin və ya animasiya filminin parçasıdırsa (aktyor
+  oyunu, kino montajı və işığı, köhnə kino lenti, ekrandan çəkilmiş film səhnəsi, klipin səhnələşdirilmiş çəkilişi). Hadisənin şahid və
+  ya kamera görüntüsü, xəbər çəkilişi, müsahibə, xəbər studiyası, idman yarışının yayımı, canlı tədbir sayılmır.
+- "qan", "cilpaq", "usaq", "yayim": əmin deyilsənsə false yaz.`;
+const KADR_JSON = `"qan": false, "cilpaq": false, "usaq": false, "yayim": false`;
 // Gemini-nin cavabı → səbəb və ya "" (keçdi).
 function kadrHokmu(j) {
   if (j?.qan === true) return "kadrda ölüm anı, qan və ya meyit görünür";
   if (j?.cilpaq === true) return "kadrda çılpaqlıq və ya cinsi səhnə görünür (Media haqqında Qanun 14.1.13)";
   if (j?.usaq === true) return "kadrda azyaşlı zərərçəkənin və ya şübhəlinin üzü görünür (Media haqqında Qanun 15.1.5)";
+  // Sahib: film və klip kadrı götürülmür (müəllif hüququ: YouTube Content ID, Meta Rights Manager). 2026-11-30 22:24 (Bakı) «Bəlalı sevgi
+  // filmi» (Kulis.az Telegram, iş 46482747508; kadr-3 köhnə film kadrı) Facebook və Instagram-a getdi — mətndə söz olmasa da kadr tutulsun.
+  if (j?.yayim === true) return "kadr film, serial, teletamaşa, musiqi klipi və ya treyler parçasıdır (film/klip kadrı götürülmür)";
   return "";
 }
 
