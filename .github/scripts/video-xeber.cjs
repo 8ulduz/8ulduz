@@ -702,6 +702,7 @@ function ortukKlip(c, ortuk, p) {
 // qurmur; mətn dəyişmir (son qapının OCR tutuşdurması eyni qalır). Ölçü: «fi», «ffi» düzəlir, sətrin eni eynidir. Azərbaycan latın və kiril
 // yazısı mürəkkəb formalaşdırma istəmir.
 const ASS_SHAPING = ":shaping=simple";
+const PRESET = "veryfast";   // x264; ffmpegArgs-da izahı
 // Hadisə klipi bitəndən sonra (sonluq): klipin son kadrı donur (tpad clone) və bulanır — sonluq klipin üstünə düşmür, klip təkrarlanmır.
 const SON_BULANIQ = 24;
 function sonKadr(tl) {
@@ -764,8 +765,12 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
   } else {
     video = `${bg},ass=${assFile}${ASS_SHAPING}[t];[${li}:v]scale=-1:${L.logoH}:flags=lanczos,format=rgba[lg];[t][lg]overlay=${logoX()}:${logoY()}:format=rgb,format=yuv420p[v]`;
   }
+  // Kodlama sürəti (koordinator, 2026-11-30: real kadrlı video «1 dəqiqəyə»; video-material sessiyasının ölçüsü, iş 46493010771 — 3 canlı
+  // video, 31–33 s, 4 vCPU): medium 26–37 s, SSIM 0,9947–0,9970; veryfast 12–16 s, SSIM 0,9922–0,9952, fayl bir az kiçik (10,1–17,4 MB).
+  // ultrafast/superfast faylı 1,5–3 dəfə böyüdür (yükləmə uzanır). VIDEO_PRESET başqa preset seçir (məs. medium — əvvəlki).
+  const preset = /^(ultrafast|superfast|veryfast|faster|fast|medium|slow)$/.test(process.env.VIDEO_PRESET || "") ? process.env.VIDEO_PRESET : PRESET;
   args.push("-filter_complex", `${video};${audio}`, "-map", "[v]", "-map", "[a]", "-t", D,
-    "-c:v", "libx264", "-preset", "medium", "-profile:v", "high", "-level:v", "4.1", "-crf", "21", "-maxrate", "8M", "-bufsize", "16M",
+    "-c:v", "libx264", "-preset", preset, "-profile:v", "high", "-level:v", "4.1", "-crf", "21", "-maxrate", "8M", "-bufsize", "16M",
     "-r", String(FPS), "-g", String(2 * FPS), "-keyint_min", String(2 * FPS), "-sc_threshold", "0", "-pix_fmt", "yuv420p",
     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
     "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart",
