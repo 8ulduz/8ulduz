@@ -1296,7 +1296,9 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   // paylaşım anı və şəbəkələr.
   // Oxunuş sınağı (video_qrup.py; sinaq-hesabat.cjs): qrup, qol, səs ölçüsü və şəbəkə nömrələri 21 gün saxlanır (iki həftəlik sınaq + ara).
   // Pəncərə jurnalı (saatbasaat hesabat, qaynar-hesabat.cjs): paylaşım anı, şəbəkələr, növ.
-  (state.pn ||= {})[t] = { n: res.posted, tur: x.tur || "xeber", ...(x.qaynar ? { q: 1 } : {}), ...(res.failed.length ? { x: res.failed } : {}) };
+  // g: mənbədən platformaya gecikmə, saniyə (xəbərin/paylaşımın/postun dərcindən; gündəlik hesabat qaynar-hesabat.cjs gecikme).
+  const src = Date.parse(x.publishedAt || ""), g = res.posted.length && Number.isFinite(src) && src <= now ? Math.round(t - src / 1000) : null;
+  (state.pn ||= {})[t] = { n: res.posted, tur: x.tur || "xeber", ...(x.qaynar ? { q: 1 } : {}), ...(res.failed.length ? { x: res.failed } : {}), ...(g != null ? { g } : {}) };
   const sq = meta.ses_qrup || x.ses_qrup;
   if (sq && res.posted.length) (state.sx ||= {})[x.id] = { t, grup: sq.grup, qol: sq.qol, dil: sq.dil || "", tur: x.tur || "xeber", title: x.title, ids,
     dur: Number(meta.duration) || 0, orijinal: Boolean(meta.orijinal_ses), ...(meta.qisaKlip ? { qisa: true } : {}) };

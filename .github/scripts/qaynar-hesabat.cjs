@@ -139,6 +139,56 @@ function saatbasaat(state, now, { igHedef = 3, fbHedef = 2, from = 8, to = 23 } 
   return L;
 }
 
+// Lentdə real kadrlı video payı (sahib, 2026-11-30: «Əsas baxılan real kadrlı videolardır. Bizdə də 90 faizdən çox belə videolar
+// olmalıdır, lakin 1 dəqiqəyə»). Lent: Facebook səhifəsinin postları və Instagram lenti (hekayə yox) — ümumi say API-dən (lentSay,
+// tixac-paylas.cjs-dəki kimi), bizim videolar pəncərə jurnalından (state.pn). Real kadrlı: hava videosundan başqa hər video (xəbər, kanal,
+// dünya, X, hesab — hamısı «real kadr» qapısından keçib). Qalanı: kartlar (tıxac, son dəqiqə), link və şəkil postları, hava videosu.
+function lentPayi(state, now, say) {
+  const sec = now / 1000;
+  const bizim = (net, hava) => Object.entries(state.pn || {}).filter(([k, o]) => sec - Number(k) < 86400 && (o?.n || []).includes(net) && (String(o.tur) === "hava") === hava).length;
+  const L = ["### Lentdə real kadrlı video payı (son 24 saat)", "", "Hədəf (sahib, 2026-11-30): ≥ 90%. Kartlar (tıxac, son dəqiqə) əsasən hekayəyə və Telegram-a gedir.", "",
+    "| Lent | Bütün postlar | Real kadrlı video | Pay | Hava videosu | Qalan (kart, link, şəkil) |", "|---|---|---|---|---|---|"];
+  for (const [ad, net] of [["Instagram", "instagram"], ["Facebook", "facebook"]]) {
+    const cem = say?.[net], real = bizim(net, false), hava = bizim(net, true);
+    if (!Number.isFinite(cem)) { L.push(`| ${ad} | oxunmadı | ${real} | — | ${hava} | — |`); continue; }
+    const pay = cem ? Math.round(real / cem * 100) : 0;
+    L.push(`| ${ad} | ${cem} | ${real} | ${pay}%${pay < 90 ? " ⚠" : ""} | ${hava} | ${Math.max(0, cem - real - hava)} |`);
+  }
+  return L;
+}
+// Gecikmə (mənbədə çıxandan platformaya; state.pn g) növ üzrə, son 24 saat: median, 90-cı faiz, ən pis (dəqiqə).
+function gecikme(state, now) {
+  const sec = now / 1000, q = (a, p) => a[Math.min(a.length - 1, Math.floor(p * (a.length - 1) + 0.5))];
+  const by = {};
+  for (const [k, o] of Object.entries(state.pn || {})) {
+    if (sec - Number(k) >= 86400 || !Number.isFinite(o?.g) || !(o.n || []).length) continue;
+    const nov = o.q ? "qaynar" : String(o.tur || "xeber");
+    if (["hava", "hesab", "maraqli"].includes(nov)) continue;
+    (by[nov] ||= []).push(o.g / 60);
+  }
+  const L = ["### Gecikmə: mənbədə çıxandan platformaya (son 24 saat, dəqiqə)", "", "| Növ | Video | Median | p90 | Ən pis |", "|---|---|---|---|---|"];
+  for (const nov of ["qaynar", "xeber", "kanal", "dunya", "x"]) {
+    const a = (by[nov] || []).sort((x, y) => x - y);
+    L.push(a.length ? `| ${nov} | ${a.length} | ${Math.round(q(a, 0.5))} | ${Math.round(q(a, 0.9))} | ${Math.round(a.at(-1))} |` : `| ${nov} | 0 | — | — | — |`);
+  }
+  return L;
+}
+// Lentin ümumi sayı (Facebook postları + Instagram lenti, son 24 saat): { facebook, instagram } — oxunmayan null.
+async function lentSay(env, f = globalThis.fetch, now = Date.now()) {
+  const G = `https://graph.facebook.com/${env.FB_GRAPH_VERSION || "v27.0"}/`, tok = env.FB_PAGE_TOKEN, since = Math.floor(now / 1000) - 86400;
+  if (!tok || !env.FB_PAGE_ID) return { facebook: null, instagram: null };
+  const get = async (p, q) => { const u = new URL(G + p); for (const [k, v] of Object.entries(q)) u.searchParams.set(k, v); u.searchParams.set("access_token", tok);
+    try { return await (await f(u, { signal: AbortSignal.timeout(20000) })).json(); } catch { return {}; } };
+  // İstifadəçi açarından səhifə açarı (Instagram lenti üçün də).
+  const pg = await get(encodeURIComponent(env.FB_PAGE_ID), { fields: "access_token,instagram_business_account" });
+  const t2 = pg?.access_token || tok, get2 = async (p, q) => { const u = new URL(G + p); for (const [k, v] of Object.entries(q)) u.searchParams.set(k, v); u.searchParams.set("access_token", t2);
+    try { return await (await f(u, { signal: AbortSignal.timeout(20000) })).json(); } catch { return {}; } };
+  const fb = await get2(`${encodeURIComponent(env.FB_PAGE_ID)}/posts`, { fields: "id", since: String(since), limit: "100" });
+  const ig = env.IG_USER_ID || pg?.instagram_business_account?.id || "";
+  const im = ig ? await get2(`${encodeURIComponent(ig)}/media`, { fields: "timestamp", limit: "100" }) : null;
+  return { facebook: Array.isArray(fb?.data) ? fb.data.length : null, instagram: Array.isArray(im?.data) ? im.data.filter(m => Date.parse(m.timestamp) / 1000 >= since).length : null };
+}
+
 // Futbol nəticəsi (sahib, 2026-11-29: «bütün qollar verilsin»): bütün qolları yığılmadığı üçün videosuz qalan matçlar (state.fq).
 function futbolSay(state, now) {
   const sec = now / 1000, q = Object.values(state.fq || {}).filter(o => o && sec - Number(o.t) < 86400);
@@ -181,6 +231,7 @@ async function main() {
     process.exitCode = 1;   // iş qırmızı: GitHub sahibə bildiriş göndərir (dayanma qalanadək hər gün)
   }
   L.push("", ...saatbasaat(state, Date.now()), "", ...futbolSay(state, Date.now()));
+  L.push("", ...lentPayi(state, Date.now(), await lentSay(env).catch(() => null)), "", ...gecikme(state, Date.now()));
   // Gemini kvotası (gemini-say.cjs): canlı video xəttinin sorğuları məqsədi ilə — bu gün və son 7 kvota günü.
   try { L.push("", ...require("./gemini-say.cjs").hesabat(process.env, Date.now())); } catch (e) { L.push("", `Gemini kvota dəftəri oxunmadı: ${String(e?.message || e).slice(0, 120)}`); }
   const t2 = L.join("\n") + "\n";
@@ -189,5 +240,5 @@ async function main() {
   fs.writeFileSync("qaynar-hesabat.json", JSON.stringify({ at: new Date().toISOString(), rows, hesab: hs }, null, 1));
 }
 
-module.exports = { HESABLAR, eyni, muqayise, cedvel, siqnalHokmu, sahibeYaz, saatbasaat, futbolSay };
+module.exports = { HESABLAR, eyni, muqayise, cedvel, siqnalHokmu, sahibeYaz, saatbasaat, futbolSay, lentPayi, gecikme, lentSay };
 if (require.main === module) main().catch(e => { console.error(`qaynar-hesabat: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });
