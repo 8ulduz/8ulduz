@@ -80,7 +80,7 @@ test("dil qapısı: a word is known only if it is built from a dictionary root w
 });
 
 test("dil qapısı: classes — hard ones stop one word, soft ones allow two, names only note; the title is not read aloud", () => {
-  assert.deepEqual([...DY.SERT].sort(), ["dil", "herf", "qisaltma", "say", "turk", "yazilis"]);
+  assert.deepEqual([...DY.SERT].sort(), ["dil", "herf", "il", "qisaltma", "say", "turk", "yazilis"]);
   assert.equal(DY.YUMSAQ_MAX, 2);
   const T = "Hadisə şəhərin mərkəzində baş verib. Polis araşdırma aparır. Yaralılar xəstəxanaya çatdırılıb. ";
   assert.equal(DY.yaziYoxla(T + "Qonaqlara tosterlərlə hədiyyə verilib.").kecir, true, "bir naməlum söz keçir");
@@ -460,6 +460,88 @@ test("say qapısı: a phrase that needs a number cannot stay without one — «i
   // Sənəd: sahibin sözü, iş, ölçü, sərhəd.
   const sened = read("docs/sosial-video.md");
   for (const s of ["### Say qapısı", "Neçə il ötür", "46401015253", "say.txt", "112 568"]) assert.ok(sened.includes(s), `sənəddə «${s}» yoxdur`);
+});
+
+test("say qapısı: a date cannot lose its year — «2021-ci il noyabrın 30-u» in the source stays a 2021 date in the text, the year comes from the source", async () => {
+  // Koordinator, 2026-11-30 (önizləmə 46406753395, 11:10 UTC): mənbə «Hadisə 2021-ci il noyabrın 30-u, saat 10:40 radələrində…» yazmışdı,
+  // Gemini-nin mətni «Hadisə noyabrın otuzu, saat on radələrində… baş verib» oldu — beş il əvvəlki qəza bu günün hadisəsi kimi oxunur.
+  const esli = "DSX hərbi helikopterinin Xızı rayonu ərazisində yerləşən “Qaraheybət” aviasiya poliqonunda qəzaya uğramasından 5 il ötür.\nHadisə 2021-ci il noyabrın 30-u, saat 10:40 radələrində təlim uçuşları yerinə yetirərkən baş verib.\nHəmin gün 14 hərbçimiz şəhid olub.";
+  const b = "Qaraheybət poliqonunda Dövlət Sərhəd Xidmətinin helikopterinin qəzaya uğramasından 5 il ötür";
+  const m = "Dövlət Sərhəd Xidmətinin hərbi helikopteri Xızı rayonu ərazisində yerləşən Qaraheybət aviasiya poliqonunda qəzaya uğrayıb. Hadisə noyabrın otuzu, saat on radələrində təlim uçuşları yerinə yetirərkən baş verib. Qəza nəticəsində on dörd hərbçi şəhid olub.";
+  const tarix = Date.parse("2026-11-30T11:10:00Z"), S = DY.DS, Q = S.qayda("az");
+  const il = (t, o = {}) => S.yoxla(t, { tarix, menbe: esli, ...o }).filter(x => x.nov === "il").map(x => [x.soz, x.teklif]);
+
+  // 1) Sinif sərtdir və qapının özü düzəldir (Gemini-yə getmir): il mənbədən yerinə yazılır.
+  assert.ok(DY.SERT.has("il") && DY.OZU.has("il") && DY.OZU.has("say"));
+  assert.deepEqual(il(m), [["noyabrın otuzu", "2021-ci il noyabrın otuzu"]]);
+  assert.equal(S.doldur(m, { menbe: esli, tarix }).text, m.replace("noyabrın otuzu", "2021-ci il noyabrın otuzu"));
+  const r0 = DY.metnYoxla({ basliq: b, metn: m, menbe: esli }, { tarix });
+  assert.deepEqual([r0.kecir, sinifler(r0), r0.duzelt], [false, ["il"], false]);
+  assert.match(r0.sebeb, /^«noyabrın otuzu» — tarixin ili düşüb \(2021-ci il noyabrın otuzu\)$/);
+
+  // 2) Tarix rəqəmlə və sözlə, iki düzülüşdə oxunur; il önündə («2021-ci il», «iki min iyirmi birinci il») və ya ardınca ola bilər.
+  const oxu = t => S.tarixSozleri(t, Q).map(q => [q.y, q.m, q.d]);
+  assert.deepEqual(oxu("Hadisə 2021-ci il noyabrın 30-u baş verib"), [[2021, 11, 30]]);
+  assert.deepEqual(oxu("İki min iyirmi birinci il noyabrın otuzunda baş verən hadisə"), [[2021, 11, 30]]);
+  assert.deepEqual(oxu("30 noyabr 2021-ci ildə; 2020-ci il 27 sentyabrda; 05.05.2020"), [[2021, 11, 30], [2020, 9, 27], [2020, 5, 5]]);
+  assert.deepEqual(oxu("noyabrın 30-da, iyirmi beş dekabrda, mayın birindən"), [[null, 11, 30], [null, 12, 25], [null, 5, 1]]);
+  assert.deepEqual(oxu("keçən ilin 1 noyabr tarixində"), [[0, 11, 1]], "il nisbi verilib — ilsiz deyil");
+  assert.deepEqual(oxu("on dörd hərbçi şəhid olub, saat on radələrində"), []);
+  for (const [t, s] of [["Qəza noyabrın 30-da təlim uçuşları zamanı baş verib.", "2021-ci il noyabrın 30-da"], ["Hadisə 30 noyabrda təlim uçuşları yerinə yetirərkən baş verib.", "2021-ci il 30 noyabrda"],
+    ["Noyabrın 30-u təlim uçuşları yerinə yetirərkən hadisə baş verib.", "2021-ci il noyabrın 30-u"]]) assert.equal(il(t)[0]?.[1], s, t);
+
+  // 3) Yalan həyəcan olmamalıdır.
+  for (const [t, o, niye] of [
+    [m.replace("noyabrın otuzu", "2021-ci il noyabrın otuzu"), {}, "il yerindədir"],
+    ["Qəza təlim uçuşu zamanı baş verib. İki min iyirmi birinci il noyabrın otuzunda baş verən hadisə nəticəsində on dörd hərbi qulluqçu şəhid olub.", {}, "il sözlə yazılıb (iş 46352336005)"],
+    ["Qəza 2021-ci ildə baş verib. Hadisə noyabrın 30-da təlim uçuşları yerinə yetirərkən baş verib.", {}, "il mətnin özündə var"],
+    ["Beş il əvvəl noyabrın 30-da təlim uçuşları yerinə yetirərkən hadisə baş verib.", {}, "cümlədə saylı «il» var"],
+    ["Noyabrın 30-da şəhidlərin anım mərasimi keçirilib.", {}, "bu ilin günü ola bilər: cümlə mənbənin illi cümləsinə oxşamır, gün bu gündür"],
+    ["Hadisə noyabrın 28-də qeydə alınıb.", { menbe: "Noyabrın 28-də Batumi hava limanında azarkeşlər arasında qarşıdurma baş verib." }, "mənbədə il yoxdur"],
+    ["Hadisə noyabrın 30-da təlim uçuşları yerinə yetirərkən baş verib.", { menbe: esli.replace("2021-ci", "2026-cı") }, "mənbədəki il bu ildir"],
+    ["Təlim uçuşları dekabrın 5-də keçiriləcək.", {}, "mənbədə belə gün yoxdur"],
+  ]) assert.deepEqual(il(t, o), [], niye);
+  // Mənbədə həmin gün iki fərqli illə yazılıb: il yerinə yazıla bilmir — mətn keçmir.
+  const iki = esli + "\nOxşar hadisə 2019-cu il noyabrın 30-da təlim uçuşları yerinə yetirərkən baş vermişdi.";
+  const r2 = S.yoxla("Hadisə noyabrın 30-da təlim uçuşları yerinə yetirərkən baş verib.", { menbe: iki, tarix });
+  assert.deepEqual([r2.length, r2[0].nov, r2[0].evez, r2[0].teklif], [1, "il", null, ""]);
+  // Gələcək il də ildir: «2027-ci il yanvarın 1-dən» → «yanvarın 1-dən» olmur.
+  assert.equal(S.doldur("Yeni qayda yanvarın 1-dən qüvvəyə minir.", { menbe: "Yeni qayda 2027-ci il yanvarın 1-dən qüvvəyə minir.", tarix }).text, "Yeni qayda 2027-ci il yanvarın 1-dən qüvvəyə minir.");
+
+  // 4) Seçim (dilDovresi): il yerinə yazılır, Gemini-yə sorğu getmir; yazıla bilmirsə video yoxdur.
+  const env = { GEMINI_API_KEY: "k", VIDEO_GEMINI_WAIT_MS: "0" };
+  let sorgu = 0;
+  const f = async (u, o) => { if (o?.method) sorgu++; return { ok: true, status: 200, json: async () => ({ models: [{ name: "models/gemini-9-flash", supportedGenerationMethods: ["generateContent"] }], candidates: [{ content: { parts: [{ text: "{}" }] } }] }) }; };
+  const yoxla = M => (bb, t) => { const d = VS.dilQapi(bb, t, M, env); return d && !d.kecir ? "dil: " + d.sebeb : ""; };
+  let jurnal = [];
+  let r = await VS.dilDovresi(b, m, esli, yoxla(esli), { env, fetch: f, log: x => jurnal.push(x), tarix });
+  assert.deepEqual([r.why, r.title, r.text, sorgu], ["", b, m.replace("noyabrın otuzu", "2021-ci il noyabrın otuzu"), 0]);
+  assert.ok(jurnal.includes("video: say düzəlişi — mətn: «noyabrın otuzu» → «2021-ci il noyabrın otuzu» (mənbədə 2021-ci il)"), jurnal.join("\n"));
+  r = await VS.dilDovresi(b, m.replace("noyabrın otuzu", "noyabrın 30-da"), iki, yoxla(iki), { env, fetch: f, log: () => {}, tarix });
+  assert.match(r.why, /^dil: «noyabrın 30-da» — tarixin ili düşüb$/);
+  assert.equal(sorgu, 0);
+
+  // 5) Son qapı: kanal və hesab videosunda paylaşımın mətni xeber.json-dadır.
+  const { spawnSync } = require("child_process");
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "il-")), vf = path.join(d, "video.json"), xf = path.join(d, "xeber.json");
+  const calis = (v, x) => { fs.writeFileSync(vf, JSON.stringify(v)); fs.writeFileSync(xf, JSON.stringify(x)); return spawnSync(process.execPath, [path.join(root, ".github/scripts/dil-yoxla.cjs"), "video", vf, xf], { encoding: "utf8" }); };
+  const c = calis({ lang: "az", title: b, text: m }, { esli: { metn: esli } });
+  assert.equal(c.status, 1);
+  assert.match(c.stdout, /::error::Dil qapısı: video getmir — «noyabrın otuzu» — tarixin ili düşüb \(2021-ci il noyabrın otuzu\)/);
+  assert.equal(calis({ lang: "az", title: b, text: m.replace("noyabrın otuzu", "2021-ci il noyabrın otuzu") }, { esli: { metn: esli } }).status, 0);
+
+  // 6) Sözlə yazılan say mənbədə yoxdursa yalnız qeyd olunur (ölçü üçün; saxlamır). Rəqəmlə yazılan sayı checkText yoxlayır.
+  const M6 = esli + "\nQəza nəticəsində yaralanan iki nəfər hazırda xidmətini davam etdirir. Hadisə ilə bağlı cinayət işi başlanıb və araşdırma aparılıb.";
+  const qeyd = t => DY.yaziYoxla(t, { menbe: M6, tarix }).subheli.filter(x => x.nov === "sozsay").map(x => x.soz);
+  assert.deepEqual(qeyd("Qəza nəticəsində on dörd hərbçi şəhid olub, iki nəfər yaralanıb."), []);
+  assert.deepEqual(qeyd("Qəza nəticəsində on beş hərbçi şəhid olub."), ["on beş"]);
+  assert.deepEqual(qeyd("Hadisə noyabrın iyirmi səkkizində qeydə alınıb, 300 min manat ziyan dəyib, bir nəfər saxlanılıb."), [], "şəkilçili say, «300 min» və «bir» sayılmır");
+  const r6 = DY.yaziYoxla("Qəza nəticəsində on beş hərbçi şəhid olub. Hadisə ilə bağlı cinayət işi başlanıb və araşdırma aparılıb.", { menbe: M6, tarix });
+  assert.deepEqual([r6.kecir, r6.duzelt], [true, false]);
+  assert.deepEqual(DY.yaziYoxla("Qəza nəticəsində on beş hərbçi şəhid olub.", { menbe: "Fifteen servicemen were killed in the helicopter crash, officials said on Monday.", tarix }).subheli.filter(x => x.nov === "sozsay"), [], "yalnız Azərbaycan dilindəki mənbə ilə");
+
+  const sened = read("docs/sosial-video.md");
+  for (const s of ["### Tarixin ili", "46406753395", "noyabrın otuzu", "sözlə yazılan say"]) assert.ok(sened.includes(s), `sənəddə «${s}» yoxdur`);
 });
 
 test("dil qapısı: the dictionaries are data — one line per word, licence stated, built from the archive, weekly additions on a branch", () => {

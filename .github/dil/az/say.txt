@@ -15,11 +15,16 @@ qeti: ötür ötüb ötdü keçir keçib keçdi sonra əvvəl öncə
 saygac: nəfər nəfəri nəfərin nəfərə nəfərdən nəfərlə nəfərdir nəfərlik nəfərədək dəfə ton kiloqram hektar litr santimetr
 # say — say sözləri (rəqəm özü həmişə saydır).
 say: bir iki üç dörd beş altı yeddi səkkiz doqquz on iyirmi otuz qırx əlli altmış yetmiş səksən doxsan yüz min milyon milyard trilyon yarım
+# tek, onluq — say sözlərinin dəyəri, sıra ilə (1–9 və 10–90): sözlə yazılan gün üçün («noyabrın otuzu» = 30).
+tek: bir iki üç dörd beş altı yeddi səkkiz doqquz
+onluq: on iyirmi otuz qırx əlli altmış yetmiş səksən doxsan
+boyuk: yüz=100 min=1000 milyon=1000000 milyard=1000000000
 # kemiyyet — qeyri-müəyyən kəmiyyət: sayın yerini tutur («bir neçə il sonra», «20-dən çox nəfər», «minlərlə nəfər»).
 kemiyyet: neçə çox çoxlu az xeyli yaxın qədər artıq onlarla yüzlərlə minlərlə milyonlarla uzun qısa bəzi hansı
 # teyin — önündə bunlardan biri olan vahid müddət deyil, vaxtın adıdır («bu il», «həmin gün sonra», «ötən ay»): say tələb olunmur.
 teyin: bu o həmin hər ötən keçən gələn növbəti sonrakı əvvəlki ertəsi son ilk cari yeni eyni bütün başqa builki bugünkü dünənki
-# ay — ayların adı, sıra ilə (tarixin oxunması: «2021-ci il noyabrın 30-u»).
+# ay — ayların adı, sıra ilə (tarixin oxunması: «2021-ci il noyabrın 30-u»). Mənbədə ili olan tarix mətndə ilsiz qala bilməz (sinif «il»).
+# İl mənbədən yerinə yazılır: «noyabrın otuzu» → «2021-ci il noyabrın otuzu».
 ay: yanvar fevral mart aprel may iyun iyul avqust sentyabr oktyabr noyabr dekabr
 # ildonumu — önündə sıra sayı ola bilən söz («5-ci ildönümü»): say mətndən bilinəndə sayı olmayan forma keçmir.
 ildonumu: ildönüm
