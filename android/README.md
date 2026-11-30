@@ -70,6 +70,16 @@ Sayt dəyişiklikləri üçün buna ehtiyac yoxdur. Yalnız tətbiqin özü (iko
 
 **Avtomatik yükləmə (istəyə bağlı):** Google Cloud-da Play Developer API xidmət hesabı yaradıb Play Console-da ona «Buraxılışları idarə et» icazəsi verin, JSON açarını `PLAY_SERVICE_ACCOUNT_JSON` secret-inə yazın. Sonra Actions → Android tətbiqi → **Run workflow** → `internal` / `alpha` / `production`. İstehsal buraxılışı qaralama kimi gedir, «Yayımla»nı Play Console-da siz basırsınız. İlk buraxılış həmişə əl ilə yüklənməlidir.
 
+## Paylaşım keçidi (www.8ulduz.az)
+
+Saytın «Paylaş» keçidi `https://www.8ulduz.az/<nömrə>?h=…`-dir (docs/x-worker.md). Tətbiq bu hostu da tutur və keçidi
+özü `https://8ulduz.az/#/xeber/<nömrə>?h=…`-ə çevirir (`ShareLink.java`): Worker-in 302-si, www-yə ayrıca bağlantı və ünvan
+sətri olmur. Tətbiqin öz kodu yalnız budur (`az.ulduz8.app.LauncherActivity` kitabxananınkını genişləndirir); komponentin
+adı dəyişmir — `com.google.androidbrowserhelper.trusted.LauncherActivity` activity-alias kimi qalır, ana ekrandakı ikonlar itmir.
+
+Şərt: `https://www.8ulduz.az/.well-known/assetlinks.json` 200 ilə, yönləndirməsiz gəlməlidir (Worker verir). Workflow hər
+hostu yoxlayır; biri alınmasa yığım düşür — Android 7–11-də bir hostun təsdiqi alınmasa heç biri təsdiqlənmir.
+
 ## Problemlər
 
 | Əlamət | Səbəb və həll |

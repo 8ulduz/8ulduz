@@ -55,4 +55,14 @@ for i in 1 2 3; do run "soyuq-$i" soyuq -n "$LAUNCH"; done
 for i in 1 2; do run "isti-$i" isti -n "$LAUNCH"; done
 # Paylaşım/bildiriş keçidi: xəbər birbaşa açılır (sayt xəbəri lentdən və ya arxivdən tapır).
 run kecid soyuq -a android.intent.action.VIEW -d "https://8ulduz.az/#/xeber/olcu" "$APP"
+# Saytın paylaşım keçidi (www.8ulduz.az/<id>?h=): tətbiq onu yönləndirməsiz 8ulduz.az/#/xeber/<id>-ə çevirməlidir (ShareLink).
+ID=$(curl -s --max-time 10 "https://8ulduz.az/data/latest.json" | grep -o '"id": *"[0-9a-f]\{16\}"' | head -1 | grep -o '[0-9a-f]\{16\}')
+if [ -n "$ID" ]; then
+  run paylasim soyuq -a android.intent.action.VIEW -d "https://www.8ulduz.az/$ID?h=$(date -u +%y%m%d%H)" "$APP"
+  if grep -q "pkg=com.android.chrome.*dat=https://8ulduz.az/\|dat=https://8ulduz.az/.*pkg=com.android.chrome" "$OUT/paylasim-log.txt"; then
+    echo >> "$REPORT"; echo "Paylaşım keçidi Chrome-a **8ulduz.az** ünvanı ilə getdi (www yönləndirməsi yoxdur)." >> "$REPORT"
+  else
+    echo >> "$REPORT"; echo "Paylaşım keçidi Chrome-a 8ulduz.az ilə getmədi: $(grep -o 'dat=[^ ]*' "$OUT/paylasim-log.txt" | head -2 | tr '\n' ' ')" >> "$REPORT"
+  fi
+fi
 cat "$REPORT"

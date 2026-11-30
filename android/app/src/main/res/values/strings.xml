@@ -3,6 +3,8 @@
     <string name="appName">8ulduz — Son xəbərlər</string>
     <string name="launcherName">8ulduz</string>
     <string name="hostName" translatable="false">8ulduz.az</string>
+    <!-- Paylaşım keçidinin hostu (Worker, docs/x-worker.md). -->
+    <string name="shareHostName" translatable="false">www.8ulduz.az</string>
     <!-- utm_source: GoatCounter-də tətbiqdən gələn ziyarətlər ayrıca görünür. -->
     <string name="launchUrl" translatable="false">https://8ulduz.az/?utm_source=android</string>
     <string name="webManifestUrl" translatable="false">https://8ulduz.az/manifest.webmanifest</string>
