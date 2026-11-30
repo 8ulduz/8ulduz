@@ -1817,6 +1817,44 @@ Rədd edilən fayl təkrar yoxlanmır. Faylı dəyişsəniz (yeni yükləmə), y
 
 **Görünməyən:** X yazıçısı (Python) və başqa iş fayllarının sorğuları bu dəftərə düşmür — öz jurnallarında «Model: …» sətri var; önizləmə öz xülasəsinə yazır, dəftəri dəyişmir.
 
+### Gemini qənaəti (koordinator, 2026-11-30; sahib: «Instagrama çalış 4 video getsin saatda»)
+
+Hədəf gündə 64 videodur (08:00–24:00). Əsas modelin pulsuz payı isə gündə 500 sorğudur.
+
+**Ölçü (dəftər, 30 noyabr 04:00–14:17 UTC, 50 iş, 360 sorğu, Instagram-a 33 video).** Paylaşılan videoya **10,9** sorğu düşür.
+- Yad örtük modulu: montajdan əvvəl 57, tapma 58, son qapı 35.
+- Mətn: 107. Kadr yoxlaması: 68. Dil düzəlişi: 23.
+- Sorğuların **44%-i** paylaşılmayan namizədlərə gedir: paylaşılan işlərdə rədd edilən namizədlərə 82, video çıxmayan işlərdə 78.
+
+**1. Kadr yoxlaması və yad örtük tapması bir sorğuda** (`video-menbe.cjs` `kadrSor(…, { ortuk: file })`, `video-ortuk.cjs` `birgePrompt`, `birgeYaz`, `birgeOxu`).
+- İkisi eyni klipin eyni 6 kadrını iki ayrı sorğu ilə göndərirdi. İndi kadr yoxlamasının sorğusuna (mənbə, kanal, X) tapmanın tapşırığı sözbəsöz əlavə olunur: «ƏLAVƏ TAPŞIRIQ …», əlavə sahələr `ortukler` və `uzler`.
+- Cavab klipin faylına (yol, ölçü, vaxt) görə yadda qalır və tapma onu götürür. Jurnalda yol belə yazılır: «gemini (kadr yoxlaması ilə bir sorğuda)+statik».
+- Kadr yoxlamasının sahələri və hökmü dəyişmir. Fayl dəyişibsə və ya cavabda sahə yoxdursa, tapma əvvəlki kimi ayrıca soruşur. Hesab videosunda kadr yoxlaması mətn sorğusundadır, tapma orada ayrıca qalır. Söndürmək: `VIDEO_BIRGE=0`.
+- Keyfiyyət (ölçü işləri 46444078533 və 46446018902; ölçü sorğuları canlı paydan getdi, dəftərə düşmədi):
+  - **Kadr hökmü:** video-material-ın riskli dəstindən (başlığında qan/ölüm/yaralı olan Telegram videoları) 24 klip yoxlandı. 23 mənfi nümunə birgə sorğuda da keçdi. Yeganə müsbət nümunəni (crossmediaaz/25665, əvvəlki ayrıca sorğuda «azyaşlı» deyə rədd edilmişdi) indi canlıdakı ayrıca sorğu da 4/4, birgə sorğu da 4/4 keçirir. Deməli, birləşmə hökmü dəyişmir, həmin ayrıca rədd isə təkrarlanmır. Bu, kadr yoxlamasının özünün qeyri-sabitliyidir və birləşmədən əvvəl də var idi.
+  - **Örtük:** canlı paylaşılmış 15 klipdə birgə sorğu ayrıca tapma ilə eyni anda tutuşduruldu. Birgə sorğu örtükləri eyni və ya daha çox tapdı: F1 loqosu, «BAKU.WS» və «Adobe» yazısını ayrıca tapma görməmişdi. Model əlavə sahəni 39 cavabın hamısında qaytardı.
+- Son qapı (OCR) və montajdan əvvəlki yoxlama dəyişmir.
+
+**2. Rədd edilmiş klipin izi** (`video-ortuk.cjs` `klipIzi`, `izYaz`, `izTap`; `video-menbe.cjs` `izRedd`; `sosial-video.cjs` `ortukluSec`).
+- 30 noyabrda «REPORT.AZ» nişanlı Sumqayıt avtobus klipi müxtəlif mənbədən 5 dəfə namizəd oldu: 8ulduz-un öz xəbəri, Baku TV, Report Telegram. Hər dəfə kadr yoxlaması, tapma və montajdan əvvəlki yoxlama getdi, hər dəfə eyni rədd.
+- İndi yad örtüyə görə rədd edilən klipin izi 2 gün `.sosial-video/klip-iz.json`-da qalır (`VIDEO_IZ_FAYL`, yalnız canlı işdə). İz klipin ilk 59 s-indən 8 kadrın dHash-ıdır (9×8 boz, ffmpeg, pulsuz).
+- Eyni klip başqa mənbədən gələndə kadr yoxlaması da, seçim də onu Gemini-siz ötürür. Eyni klip sayılır: kadrların orta fərqi ≤ 6 bit və uzunluq ±1,5 s. Jurnalda «eyni klip əvvəl rədd edilib (…; iz fərqi N bit) — Gemini soruşulmadı» yazılır.
+- Yalnız rədd yadda qalır: iz heç bir klipi buraxmır, ən pis halda oxşar klip boş yerə ötürülür. Söndürmək: `VIDEO_IZ=0`.
+
+**3. Ehtiyat model jurnalda.** Əsas «lite» model cavab vermirsə (günlük limit, 429, 5xx), sorğu növbəti lite modelə gedir. Bu, addımın xülasəsində görünür: «EHTİYAT MODEL: gemini-3.1-flash-lite N (əsas cavab vermədi: …)». Jurnalda da yazılır: «ssenari modeli … (ehtiyat: …)».
+- Flash modellərinin keçilməsi ehtiyat sayılmır: onların gündə 20-lik payını X yazıçısı bitirir.
+- Qapılar modeldən asılı deyil: eyni sorğu, eyni hökm qaydası, son qapı bağlıdır. Heç bir model cavab vermirsə video getmir.
+
+**Nəticə və qalan fərq.** Proqnoz eyni 50 iş üzrədir: tapma sorğuları kadr yoxlamasına birləşir, eyni klipin təkrarları düşür.
+
+| | paylaşılan videoya sorğu | əsas model (500/gün) ilə video/gün |
+|---|---|---|
+| əvvəl | 10,9 | ~46 |
+| sonra (proqnoz) | ~9,0 | ~55 |
+| hədəf | ≤ 7 | 64 |
+
+Hədəf bu iki dəyişikliklə çatmır. 64 video ehtiyat modelin (`gemini-3.1-flash-lite`) ~75 sorğusu ilə tamamlanır. Növbəti iri pay rədd edilən namizədlərin mətnidir: kanal və X-də mətn kadr yoxlamasından **əvvəl** yazılır, kadr yoxlaması isə yaranan mətnə baxır. Kadr yoxlaması mənbənin öz mətni ilə əvvələ keçsə, kadr və örtükdən keçməyən namizəd mətn sorğusu yemir. Bu, «uyğunsuz» yoxlamasının girişini dəyişir, ayrıca ölçü lazımdır.
+
 ## Sahibin əlavə etməli olduğu icazələr
 
 Açar `FB_PAGE_TOKEN` artıq var (social.yml ilə eyni sirr). Açar yoxdursa iş heç nə hazırlamadan ötürülür.

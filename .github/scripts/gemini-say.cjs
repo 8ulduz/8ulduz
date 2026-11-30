@@ -52,7 +52,7 @@ function meqsedOf(kim) {
 }
 
 const bos = gun => ({ gun, n: {}, m: {}, bitib: {}, alinmadi: 0 });
-let yaddas = null, addim = { n: 0, m: {} }, yazildi = false;
+let yaddas = null, addim = { n: 0, m: {}, eh: {}, sebeb: "" }, yazildi = false;
 // Dəftər: { gun, n: {model: say}, m: {məqsəd: say}, bitib: {model: limit}, alinmadi, kecmis: {gün: {cem, m}}, limit: {model: say} }.
 function oxu(env = process.env, now = Date.now()) {
   const gun = gunOf(now);
@@ -74,10 +74,13 @@ function yaz(d, env = process.env) {
 }
 const cemi = d => Object.values(d?.n || {}).reduce((a, b) => a + (Number(b) || 0), 0);
 // Uğurlu sorğu: model və məqsəd üzrə.
-function qeyd(model, { env = process.env, now = Date.now(), kim = cagiran() } = {}) {
+// ehtiyat: əvvəlki modellər cavab vermədi (günlük limit, 429, 5xx) — sorğu ehtiyat modelə getdi; səbəb addımın xülasəsində görünür
+// (koordinator, 2026-11-30: «ehtiyat modelə keçid jurnalda görünsün»). Qapılar modeldən asılı deyil: eyni sorğu, eyni hökm qaydası.
+function qeyd(model, { env = process.env, now = Date.now(), kim = cagiran(), ehtiyat = "" } = {}) {
   const d = oxu(env, now), meqsed = meqsedOf(kim);
   d.n[model] = (d.n[model] || 0) + 1; d.m[meqsed] = (d.m[meqsed] || 0) + 1;
   addim.n++; addim.m[meqsed] = (addim.m[meqsed] || 0) + 1;
+  if (ehtiyat) { addim.eh[model] = (addim.eh[model] || 0) + 1; addim.sebeb = String(ehtiyat).slice(0, 160); }
   yaz(d, env); xulaseQur(env);
   return meqsed;
 }
@@ -105,7 +108,8 @@ function doludur(modeller, { env = process.env, now = Date.now() } = {}) {
 const sirala = o => Object.entries(o || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(", ");
 function xulase(env = process.env, now = Date.now()) {
   const d = oxu(env, now), bit = Object.keys(d.bitib || {});
-  return `gemini: bu addımda ${addim.n} sorğu${addim.n ? ` (${sirala(addim.m)})` : ""}; kvota günü ${d.gun} (Sakit okean vaxtı): cəmi ${cemi(d)}${cemi(d) ? ` — ${sirala(d.m)}` : ""}`
+  const eh = Object.keys(addim.eh).length ? `; EHTİYAT MODEL: ${sirala(addim.eh)} (əsas cavab vermədi: ${addim.sebeb})` : "";
+  return `gemini: bu addımda ${addim.n} sorğu${addim.n ? ` (${sirala(addim.m)})` : ""}${eh}; kvota günü ${d.gun} (Sakit okean vaxtı): cəmi ${cemi(d)}${cemi(d) ? ` — ${sirala(d.m)}` : ""}`
     + `${bit.length ? `; günlük limiti bitən: ${bit.join(", ")}` : ""}${d.alinmadi ? `; cavabsız qalan çağırış: ${d.alinmadi}` : ""}`;
 }
 // Addımın sonunda bir dəfə: jurnal və iş xülasəsi (GITHUB_STEP_SUMMARY). Sorğu olmayıbsa heç nə yazılmır.
@@ -128,6 +132,6 @@ function hesabat(env = process.env, now = Date.now()) {
   L.push("", "Sayılan: sosial-video işinin canlı çağırışları (seçim, montaj, qapılar). X yazıçısı, önizləmə və başqa işlər öz xülasəsinə yazır.");
   return L;
 }
-const _sifirla = () => { yaddas = null; addim = { n: 0, m: {} }; };
+const _sifirla = () => { yaddas = null; addim = { n: 0, m: {}, eh: {}, sebeb: "" }; };
 
 module.exports = { gunOf, faylOf, cagiran, meqsedOf, MEQSED, oxu, qeyd, bitdi, bitib, alinmadi, tutum, doludur, cemi, xulase, hesabat, VACIB_PAY, LIMIT, _sifirla };

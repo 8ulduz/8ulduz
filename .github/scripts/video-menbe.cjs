@@ -199,13 +199,16 @@ function kadrlar(file) {
   return VA.kadrlar(file, kadrPencere(p.dur), p.w, p.h, { say: KADR_SAY, bas: 0.02 }).jpg;
 }
 // Kadrlar Gemini-yə (göstəriş + «Kadr N:» + şəkil): { j } (cavabın JSON-u) və ya { yox: səbəb } (Gemini cavab vermədi, cavab JSON deyil).
-async function kadrSor(prompt, jpg, { env = process.env, fetch: f = globalThis.fetch, log = console.log } = {}) {
-  const parts = [{ text: prompt }];
+// ortuk: klipin faylı — kadr yoxlaması yad örtük tapması ilə bir sorğuda (video-ortuk.cjs birgePrompt; tapma cavabı yaddaşdan götürür).
+async function kadrSor(prompt, jpg, { env = process.env, fetch: f = globalThis.fetch, log = console.log, ortuk = "" } = {}) {
+  const VO = ortuk ? require("./video-ortuk.cjs") : null, birge = Boolean(VO && VO.birgeAcik(env));
+  const parts = [{ text: birge ? VO.birgePrompt(prompt) : prompt }];
   jpg.forEach((b, i) => parts.push({ text: `Kadr ${i + 1}:` }, { inline_data: { mime_type: "image/jpeg", data: Buffer.from(b).toString("base64") } }));
   const raw = await require("./video-ssenari.cjs").gemini(parts, env.GEMINI_API_KEY, f, log, env);
   if (raw == null) return { yox: "Gemini cavab vermir" };
   let j = null;
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
+  if (j && typeof j === "object" && birge) VO.birgeYaz(ortuk, j);
   return j && typeof j === "object" ? { j } : { yox: "cavab JSON deyil", raw: String(raw).slice(0, 20000) };   // raw: pozulmuş cavabdan oxumaq üçün (video-ortuk.cjs)
 }
 // Mənbənin öz videosu (xəbər videosunun menbeVideo-su, dünya videosu): media qaydasının kadr sahələri (video-qayda.cjs KADR_SETIRLER).
@@ -228,13 +231,20 @@ const kadrPromptOf = (x, n, D = dil()) => KADR_PROMPT.replace("{menbe}", () => c
   .replace(/\{dil\}/g, D.ssenari.dil).replace("{basliq}", () => clean(x?.title)).replace("{metn}", () => clean(x?.text));
 // x: { title, text, source, menbeVideo? } → { dayan: səbəb } (bu video götürülmür), { ok: true } və ya { kecdi: səbəb } (yoxlanmadı:
 // açar, ffmpeg, kadr, Gemini — video gedir).
+// Klip əvvəl yad örtüyə görə rədd edilibsə (video-ortuk.cjs izTap: başqa mənbədən gələn eyni klip) — səbəb, Gemini soruşulmur.
+function izRedd(file, { env = process.env, deps = {} } = {}) {
+  const t = (deps.izTap || require("./video-ortuk.cjs").izTap)(file, { env });
+  return t ? `eyni klip əvvəl rədd edilib (${String(t.sebeb || "").slice(0, 120)}; iz fərqi ${t.mesafe} bit) — Gemini soruşulmadı` : "";
+}
 async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, log = console.log, D = dil(), deps = {} } = {}) {
   if (!env.GEMINI_API_KEY) return { kecdi: "GEMINI_API_KEY yoxdur" };
+  const file = path.join(dir, x?.menbeVideo?.file || FAYL), iz = izRedd(file, { env, deps });
+  if (iz) return { dayan: iz };
   let jpg = [];
-  try { jpg = ((deps.kadrlar || kadrlar)(path.join(dir, x?.menbeVideo?.file || FAYL)) || []).slice(0, KADR_SAY); }
+  try { jpg = ((deps.kadrlar || kadrlar)(file) || []).slice(0, KADR_SAY); }
   catch (e) { return { kecdi: `kadrlar alınmadı: ${String(e?.message || e).slice(0, 120)}` }; }
   if (!jpg.length) return { kecdi: "kadr yoxdur" };
-  const r = await kadrSor(kadrPromptOf(x, jpg.length, D), jpg, { env, fetch: f, log });
+  const r = await kadrSor(kadrPromptOf(x, jpg.length, D), jpg, { env, fetch: f, log, ortuk: file });
   if (r.yox) return { kecdi: r.yox };
   const why = VQ.kadrHokmu(r.j);
   if (why) return { dayan: `${why}${clean(r.j.sebeb) ? ` (${clean(r.j.sebeb).slice(0, 160)})` : ""}` };
@@ -244,4 +254,4 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
   return { ok: true };
 }
 
-module.exports = { kadrlar, kadrPencere, KADR_SAY, kadrSor, kadrYoxla, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };
+module.exports = { kadrlar, kadrPencere, KADR_SAY, kadrSor, kadrYoxla, izRedd, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };

@@ -87,9 +87,12 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
       if (!r.ok) { tried.push(`${model}: ${r.status}`); break; }
       const j = await r.json().catch(() => ({}));
       const parts = j?.candidates?.[0]?.content?.parts || [];
-      log(`video: ssenari modeli ${model}`);
+      // Ehtiyat model: əvvəlki «lite» model cavab vermədi (video xətti lite payına söykənir; flash modellərinin 20/günlük payını X yazıçısı
+      // bitirir, onların keçilməsi adi haldır və sayılmır) — jurnalda və addımın xülasəsində görünür.
+      const eh = tried.filter(t => /lite/.test(t)).join(", ");
+      log(`video: ssenari modeli ${model}${eh ? ` (ehtiyat: ${eh})` : ""}`);
       info.model = model;
-      if (say) info.meqsed = GS.qeyd(model, { env, kim });
+      if (say) info.meqsed = GS.qeyd(model, { env, kim, ehtiyat: eh });
       return parts.filter(p => !p.thought).map(p => p.text || "").join("");
     }
   }
