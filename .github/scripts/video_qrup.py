@@ -47,10 +47,11 @@ def _eminlik(olcu):
     return p
 
 
-def _guclu_xarici(olcu):
-    """Əminlik həddindən aşağı, amma uzun və sözlü nitq, dil az/tr deyil (az/tr qarışığı əvvəlki qaydada qalır)."""
+def _guclu_xarici(olcu, tur=""):
+    """Əminlik həddindən aşağı, amma uzun və sözlü nitq, dil az deyil. «tr» yalnız yerli saytda (az/tr qarışığı) istisnadır — dünya
+    mənbəyinin türkcə danışığı xaricidir (iş 46355502721, A Haber: tr 0.47, 16,6 s, 22 söz «danışıq yoxdur» sayılmışdı)."""
     nitq, soz, dil = olcu.get("nitq_s") or 0, olcu.get("soz") or 0, olcu.get("dil") or ""
-    if dil in ("az", "tr", "") or _eminlik(olcu) >= DIL_P_MIN or nitq < GUCLU_NITQ_S or soz < GUCLU_SOZ:
+    if dil in ("az", "") or (dil == "tr" and tur in YERLI) or _eminlik(olcu) >= DIL_P_MIN or nitq < GUCLU_NITQ_S or soz < GUCLU_SOZ:
         return False
     dur = olcu.get("dur")
     return not dur or nitq / min(float(dur), 30.0) >= GUCLU_PAY
@@ -72,7 +73,7 @@ def qrup(x, olcu, env=None):
     out = {k: olcu.get(k) for k in ("audio", "db", "dil", "dil_p", "nitq_s", "soz", "az_p", "tr_p", "dur")}
     if not olcu.get("audio") or (olcu.get("db") is not None and olcu["db"] < SESSIZ_DB):
         grup, sebeb = 3, "səs yoxdur"
-    elif _guclu_xarici(olcu):
+    elif _guclu_xarici(olcu, tur):
         grup, sebeb = 2, f"xarici dildə danışıq ({olcu.get('dil')} {olcu.get('dil_p') or 0:.2f}; {olcu.get('nitq_s') or 0:.1f} s nitq, {olcu.get('soz') or 0} söz — dil əminliyi aşağı, nitq güclü)"
     elif (olcu.get("nitq_s") or 0) >= NITQ_MIN_S and (olcu.get("soz") or 0) >= SOZ_MIN and _eminlik(olcu) >= DIL_P_MIN:
         dil = olcu.get("dil") or ""

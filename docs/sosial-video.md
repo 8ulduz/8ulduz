@@ -308,7 +308,7 @@ Rəqiblərin çox baxılan 17 azərbaycanca Reels-ində diktor yoxdur. Onlarda o
 - Danışıq: ən az 2,5 s və 4 söz.
 - Whisper azərbaycanca ilə türkcəni qarışdırır. Ona görə Azərbaycan saytının videosunda «tr» 0,85-dən az əminliklə gəlirsə, azərbaycanca sayılır.
 - **Güclü xarici danışıq** (koordinator, 2026-11-30; iş 46350760548). Mareskanın ingiliscə mətbuat konfransında 9,1 s klipdə 7,8 s nitq, 25 söz var idi, amma Whisper «en 0.37» dedi. Əminlik həddi (0,7) keçilmədiyi üçün video «danışıq yoxdur» sayıldı və tərcüməsiz getdi. Yeni qayda:
-  - nitq ≥ 4 s, ≥ 12 söz və klipin ≥ 40%-i olanda, dil az/tr deyilsə, əminlik aşağı olsa da video qrup 2 sayılır (`GUCLU_*`);
+  - nitq ≥ 4 s, ≥ 12 söz və klipin ≥ 40%-i olanda, dil az deyilsə (yerli saytda tr də istisnadır), əminlik aşağı olsa da video qrup 2 sayılır (`GUCLU_*`). Dünya mənbəyinin türkcə danışığı xaricidir (iş 46355502721, A Haber: tr 0.47, 16,6 s);
   - musiqi süzgəcinə (3 s, 6 söz uydurma mətn) və az/tr qarışığına toxunulmur.
 - **Xarici danışıq tərcüməsiz getmir** (`video-xeber.cjs`). Qrup 2-də oxunuş klipə sığmırsa, orijinal səs azərbaycanca yazı ilə gedir («altyazi» qolu kimi). Yazı da sığmırsa (məsələn, 9 s-lik klipdə başlıq və sonluqdan sonra yer qalmır) video hazırlanmır.
 - Hər videonun qrupu, qolu və ölçüsü jurnala («video: səs qrupu …»), video.json-a və video siyahısına (`state.sx`, 21 gün; FB/IG media nömrələri ilə) yazılır.
