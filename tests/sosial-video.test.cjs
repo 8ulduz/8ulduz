@@ -536,6 +536,15 @@ test("sosial-video.yml: separate, read-only workflow; secrets only in the postin
   assert.match(post, /FB_PAGE_TOKEN: \$\{\{ secrets\.FB_PAGE_TOKEN \}\}/);
   assert.match(wf, /numune tests\/fixtures\/video-xeber\.json video-out/);
   assert.match(wf, /fonts-roboto-unhinted/);
+  // Ubuntu güzgüsü cavab verməsə pəncərə itməsin (iş 46424433903): apt-ın öz təkrarı + 3 cəhd gözləmə ilə — video-arxiv.yml-də də.
+  for (const f of [wf, fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "video-arxiv.yml"), "utf8")]) {
+    const step = f.slice(f.indexOf("- name: ffmpeg və şrift"), f.indexOf("- name:", f.indexOf("- name: ffmpeg və şrift") + 10));
+    assert.match(step, /for n in 1 2 3; do/);
+    assert.equal((step.match(/-o Acquire::Retries=3/g) || []).length, 2, "update və install");
+    assert.match(step, /&& break/);
+    assert.match(step, /sleep \$\(\(n \* 20\)\)/);
+    assert.match(step, /\[ "\$n" = 3 \] && \{ echo "::error::[^"]*"; exit 100; \}/, "3 cəhddən sonra addım yenə düşür — səssiz keçmir");
+  }
   assert.match(wf, /retention-days: 3/);
   assert.match(wf, /timeout-minutes: 25/);
   assert.match(wf, /moov əvvəldə deyil/, "faststart yoxlanır");
