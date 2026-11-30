@@ -372,7 +372,7 @@ test("kanal: its own pace per platform, counted in the daily 30 and the common g
   } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
 });
 
-test("kanal: the montage takes the entry under the site's own address; YouTube and TikTok skip it (source rule), only Facebook and Instagram Reels get it", () => {
+test("kanal: the montage takes the entry under the site's own address; YouTube and TikTok check it the same way (since 2026-11-30 they get it too)", () => {
   const x = { id: "k1".padEnd(16, "0"), tur: "kanal", kind: "kanal", title: BESIKTAS.basliq, text: BESIKTAS.text, category: "", source: "Modern.az", sourceUrl: "https://t.me/modern_azz/95488", sayt: "https://modern.az/" };
   // Montajın qaydası (video-xeber.cjs render): kanal girişi saytın öz ünvanı ilə; sayt yoxdursa və ya başqa saytdırsa — keçmir.
   const vx = read(".github/scripts/video-xeber.cjs");
@@ -385,13 +385,18 @@ test("kanal: the montage takes the entry under the site's own address; YouTube a
   assert.equal(montaj({ ...x, source: "Namelum.az", sayt: "https://namelum.az/" }), true, "siyahıda olmayan sayt");
   const meta = V.storyFields(x);
   assert.deepEqual([meta.kind, meta.url, meta.sayt, meta.sourceUrl], ["kanal", "https://8ulduz.az/", "https://modern.az/", "https://t.me/modern_azz/95488"]);
-  // YouTube və TikTok: öz qaydaları ilə ötürülür — Telegram «mənbə qaydası», Instagram «sosial şəbəkədəndir».
+  // YouTube və TikTok (2026-11-30, hesab qərarı bütün növlərə — «getsin xəbərdarlıq gəlsə dayandırarıq»): montajla eyni qayda —
+  // saytın öz ünvanı (sayt). Əvvəl Telegram ünvanı ilə yoxlanırdı və hər kanal videosu «mənbə qaydası» ilə, Instagram-dakı isə
+  // «sosial şəbəkədəndir» ilə düşürdü. sayt yoxdursa, başqa saytdırsa və ya müxalifət saytıdırsa — yenə keçmir.
   const nisanli = Buffer.concat([mp4(4000), Buffer.from("comment=8ulduz.az")]);
   const yuk = a => (a?.kind === "dunya" || a?.kind === "x" ? app.xariciPozur(a) : app.policyViolation(a));
   for (const U of [require("../.github/scripts/youtube.cjs"), require("../.github/scripts/tiktok.cjs")]) {
     assert.equal(U.foreignReason(meta, nisanli), "");
-    assert.match(U.policyReason(meta, yuk), /mənbə qaydası \(Modern\.az\)/);
-    assert.match(U.foreignReason({ ...meta, sourceUrl: "https://www.instagram.com/reel/R1801/", source: "Baku.ws" }, nisanli), /sosial şəbəkədəndir/);
+    assert.equal(U.policyReason(meta, yuk), "");
+    assert.match(U.policyReason({ ...meta, sayt: "" }, yuk), /mənbə qaydası \(Modern\.az\)/);
+    assert.match(U.policyReason({ ...meta, sayt: "https://meydan.tv/" }, yuk), /mənbə qaydası \(Modern\.az\)/);
+    assert.equal(U.foreignReason({ ...meta, sourceUrl: "https://www.instagram.com/reel/R1801/", source: "Baku.ws" }, nisanli), "");
+    assert.match(U.foreignReason({ ...meta, kind: undefined, sourceUrl: "https://www.instagram.com/reel/R1801/", source: "Baku.ws" }, nisanli), /sosial şəbəkədəndir/, "növsüz xəbər — köhnə kimi");
   }
   // Post mətnində mənbə sətri yoxdur (sahib, 2026-11-29: «heç harda saxlama»); VIDEO_MENBE=1 olanda «Görüntü: …» montajın krediti ilə.
   const kx = { ...x, link: "https://8ulduz.az/", goruntu: [{ p: "Mənbə" }], goruntuMenbe: "Baku.ws (Instagram), @foto_by_gunew" };

@@ -169,12 +169,15 @@ async function main() {
   // YouTube: hesab videolarının avtomatik dayanması (youtube.cjs hesabDurum; youtube-state keşi yalnız oxunur).
   let yt = {};
   try { yt = JSON.parse(fs.readFileSync(env.YOUTUBE_STATE || ".youtube/state.json", "utf8")) || {}; } catch {}
-  const dur = yt.hesabDur;
-  L.push("", dur ? `**YouTube: hesab videoları DAYANDIRILIB** (${baku(Number(dur.t) * 1000)}): ${dur.sebeb} — https://youtu.be/${dur.v}. Yenidən açmaq sahibin qərarıdır: Variables \`HESAB_YOUTUBE_ACIQ=${dur.t}\`.`
-    : `YouTube: hesab videoları gedir (${Object.values(yt.posted || {}).filter(x => x?.k === "hesab").length} video yüklənib, siqnal yoxdur). Strike və Content ID iddiası API-də görünmür — YouTube Studio.`);
-  if (dur) {
-    console.log(`::error::YouTube: hesab videoları dayandırılıb — ${dur.sebeb} (https://youtu.be/${dur.v}); açmaq: HESAB_YOUTUBE_ACIQ=${dur.t}`);
-    await sahibeYaz(env, `8ulduz.az — YouTube: hesab videoları avtomatik DAYANDIRILDI.\nSəbəb: ${dur.sebeb}\nVideo: https://youtu.be/${dur.v}\nYenidən açmaq: Variables HESAB_YOUTUBE_ACIQ=${dur.t}`);
+  // 2026-11-30-dan hər növ/mənbə ayrıca dayanır (youtube.cjs durKey: hesab, x, dunya, kanal:<sayt>, menbe:<mənbə>); köhnə yazı hesabDur.
+  const durlar = Object.entries({ ...(yt.hesabDur ? { hesab: yt.hesabDur } : {}), ...(yt.dur || {}) });
+  const say = k => Object.values(yt.posted || {}).filter(x => x?.v && !x.d && Date.now() / 1000 - Number(x.t) < 86400 && (!k || x.k === k)).length;
+  L.push("", `YouTube (son 24 saat): ${say()} yükləmə — Azərbaycan/xəbər ${say("xeber") + say("kanal") + say("hava")}, dünya ${say("dunya")}, X ${say("x")}, hesab ${say("hesab")}; kanalın həddi ${yt.hedd ? `${yt.hedd} (öyrənilib)` : "10 (standart)"}${(yt.pause || 0) > Date.now() / 1000 && yt.why ? `; fasilə — ${yt.why}` : ""}.`);
+  if (!durlar.length) L.push("", "YouTube: dayanma yoxdur (siqnal gəlməyib). Strike və Content ID iddiası API-də görünmür — YouTube Studio.");
+  for (const [k, dur] of durlar) {
+    L.push("", `**YouTube: «${k}» DAYANDIRILIB** (${baku(Number(dur.t) * 1000)}): ${dur.sebeb} — https://youtu.be/${dur.v}. Yenidən açmaq sahibin qərarıdır: Variables \`YOUTUBE_ACIQ=${dur.t}\`.`);
+    console.log(`::error::YouTube: «${k}» dayandırılıb — ${dur.sebeb} (https://youtu.be/${dur.v}); açmaq: YOUTUBE_ACIQ=${dur.t}`);
+    await sahibeYaz(env, `8ulduz.az — YouTube: «${k}» videoları avtomatik DAYANDIRILDI.\nSəbəb: ${dur.sebeb}\nVideo: https://youtu.be/${dur.v}\nYenidən açmaq: Variables YOUTUBE_ACIQ=${dur.t}`);
     process.exitCode = 1;   // iş qırmızı: GitHub sahibə bildiriş göndərir (dayanma qalanadək hər gün)
   }
   L.push("", ...saatbasaat(state, Date.now()), "", ...futbolSay(state, Date.now()));
