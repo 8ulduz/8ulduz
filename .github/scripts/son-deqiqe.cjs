@@ -86,6 +86,7 @@ function ayarlar(env = process.env) {
     araDeq: num(env.SON_DEQIQE_ARA_DEQ, 10), saatda: num(env.SON_DEQIQE_SAATDA, 3), gunde: num(env.SON_DEQIQE_GUNDE, 12),
     tg: env.SON_DEQIQE_TG !== "0", tgGunde: num(env.SON_DEQIQE_TG_GUNDE, 5),
     hekaye: env.SON_DEQIQE_IG !== "0", igKart24: num(env.IG_KART_24, 36),
+    fbN: num(env.SON_DEQIQE_FB_N, 8), payi: num(env.KART_LENT_PAYI, 0.1),
   };
 }
 
@@ -174,9 +175,16 @@ function secim(articles, now, st, o, policy = () => false, D = dil()) {
   if (last && now - last < o.araDeq * 60e3) return { yox: `${title}: son kart ${Math.round((now - last) / 60e3)} dəq əvvəl (ara ${o.araDeq})`, redd, q };
   if (st.posts.filter(p => now - p.t < 3600e3).length >= o.saatda) return { yox: `${title}: saatlıq hədd (${o.saatda})`, redd, q };
   if ((g.post || 0) >= o.gunde) return { yox: `${title}: gündəlik hədd (${o.gunde})`, redd, q };
-  const nets = ["facebook"];
-  if (o.tg && (g.telegram || 0) < o.tgGunde) nets.unshift("telegram");
+  // Sahib (2026-11-30): «Əsas baxılan real kadrlı videolardır. Bizdə də 90 faizdən çox belə videolar olmalıdır, lakin 1 dəqiqəyə».
+  // Kart köməkçidir: Telegram və Instagram hekayəsi. Facebook lentinə yalnız ən vacib hadisə (SON_DEQIQE_FB_N, 8 sayt) və yalnız
+  // hadisənin real kadrlı videosu gözlənilmirsə (qrupda videolu mənbə yoxdur — video işi onu tez hazırlayacaq, lentə video gedəcək).
+  // Instagram lentinə kart getmir. Lentdə kartların payı 10%-dən az (lentPayi, paylaşanda yoxlanır).
+  const nets = [];
+  if (o.tg && (g.telegram || 0) < o.tgGunde) nets.push("telegram");
   if (o.hekaye) nets.push("hekaye");
+  const videolu = q.uzv.some(x => VS.videoIpucu(x.a));
+  if (q.say >= o.fbN && !videolu) nets.push("facebook");
+  if (!nets.length) return { yox: `${title}: Telegram həddi dolub, hekayə söndürülüb, lent üçün az vacib`, redd, q };
   return { post: { t: now, day, ...q, title, nets }, redd };
 }
 
@@ -253,7 +261,7 @@ async function gonder({ articles, now, gordu, state, tixacState = {}, env = proc
   const NAME = { hekaye: "instagram hekayə" };
   const note = (n, r) => {
     const name = NAME[n] || n;
-    done.push(`${name} ${r.ok ? `✓ ${lag(r.at)} s` : r.skip ? `— ${r.skip}` : `✗ ${r.error}`}`);
+    done.push(`${name} ${r.ok ? `✓ ${lag(r.at)} s${r.pay ? ` (lentdə kart ${r.pay.ours + 1}/${r.pay.total + 1})` : ""}` : r.skip ? `— ${r.skip}` : `✗ ${r.error}`}`);
     if (r.ok) { st.gecikme.push({ t: now, net: name, s: lag(r.at) }); sum.push({ name, link: r.link || "", s: lag(r.at) }); }
   };
   const safe = p => p.catch(e => ({ ok: false, error: String(e?.message || e).slice(0, 200) }));
@@ -266,7 +274,10 @@ async function gonder({ articles, now, gordu, state, tixacState = {}, env = proc
       note(n, r);
     } else if (n === "facebook") {
       if (!net.has.facebook) { note(n, { skip: "açar yoxdur" }); continue; }
+      const pay = await safe(TP.lentPayi(net, [st, tixacState], nowFn(), o.payi));
+      if (!pay.ok) { note(n, { skip: pay.sebeb || pay.error }); continue; }
       const r = await safe(net.facebook(metn(post, "facebook"), jpg.lent));
+      if (r.ok) r.pay = pay;
       if (r.ok) { g.facebook = (g.facebook || 0) + 1; rec.fb = r.post; }
       note(n, r);
     } else if (n === "hekaye") {

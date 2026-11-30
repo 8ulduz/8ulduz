@@ -14,13 +14,14 @@ const pis = (r, t = AT) => ({ t, kind: "pis", road: r.id, text: "x" });
 const o = (env = {}) => P.ayarlar(env);
 const bos = t => P.oxuVeziyyet({}, t);
 
-test("tixac-paylaş: a fresh severe jam is posted at once to Telegram, Facebook and the Instagram story, the feed gets the first one of the peak", () => {
+test("tixac-paylaş: a fresh severe jam is posted at once to Telegram, Facebook and the Instagram story (the Instagram feed only when switched on)", () => {
   const m = row("Moskva prospekti", "sixtixac", "4,5"), h = row("Heydər Əliyev prospekti", "tixac", "1,2"), q = row("Qısa küçə", "tixac", "0,6");
   const s = P.secim(olcu([h, m, q], [pis(m), pis(h), pis(q)]), bos(AT), o());
   assert.equal(s.post.main.id, m.id, "ən ağırı əsasdır");
   assert.deepEqual(s.post.others.map(r => r.id), [h.id], "0,6 km «tıxac» ciddi sayılmır (TIXAC_MIN_KM 1,0)");
-  assert.deepEqual(s.post.nets, ["telegram", "facebook", "hekaye", "lent"]);
+  assert.deepEqual(s.post.nets, ["telegram", "facebook", "hekaye"], "sahib 2026-11-30: kart Instagram lentinə getmir");
   assert.equal(s.post.pik, "seher");
+  assert.deepEqual(P.secim(olcu([h, m, q], [pis(m), pis(h), pis(q)]), bos(AT), o({ TIXAC_IG_LENT: "1" })).post.nets, ["telegram", "facebook", "hekaye", "lent"]);
 });
 
 test("tixac-paylaş: only new jams, not old ones still standing; night, the switch and a stale measurement post nothing", () => {
@@ -50,13 +51,14 @@ test("tixac-paylaş: the same road waits 90 minutes unless it gets worse; gap, h
   assert.match(P.secim(olcu([m], [pis(m)]), d, o()).yox, /gündəlik hədd/);
 });
 
-test("tixac-paylaş: Telegram stays sparse (severe only, 6 a day, 40 minutes apart); the Instagram feed gets one post per peak", () => {
+test("tixac-paylaş: Telegram and Facebook only for severe jams (Telegram 6 a day, 40 minutes apart); the switched-on Instagram feed gets one post per peak", () => {
   const m = row("Moskva prospekti", "sixtixac", "4,5"), t = row("Babək prospekti", "tixac", "2,0");
-  assert.deepEqual(P.secim(olcu([t], [pis(t)]), bos(AT), o()).post.nets, ["facebook", "hekaye"], "«tıxac» Telegram-a və lentə getmir");
+  assert.deepEqual(P.secim(olcu([t], [pis(t)]), bos(AT), o()).post.nets, ["hekaye"], "«tıxac» yalnız hekayəyə (sahib 2026-11-30: kart köməkçidir)");
+  const L = o({ TIXAC_IG_LENT: "1" });
   const st = bos(AT); st.posts.push({ t: AT - 20 * 60e3, id: "x", tg: { msg: 1 } }); st.lent["2026-11-30-seher"] = AT - 20 * 60e3;
-  assert.deepEqual(P.secim(olcu([m], [pis(m)]), st, o()).post.nets, ["facebook", "hekaye"], "Telegram 40 dəq, lent pikdə bir dəfə");
+  assert.deepEqual(P.secim(olcu([m], [pis(m)]), st, L).post.nets, ["facebook", "hekaye"], "Telegram 40 dəq, lent pikdə bir dəfə");
   const g = bos(AT); g.gun["2026-11-30"] = { post: 3, telegram: 6, hekaye: 16 };
-  assert.deepEqual(P.secim(olcu([m], [pis(m)]), g, o()).post.nets, ["facebook", "lent"]);
+  assert.deepEqual(P.secim(olcu([m], [pis(m)]), g, L).post.nets, ["facebook", "lent"]);
   const noon = Date.parse("2026-11-30T08:00:00Z"), n = row("Moskva prospekti", "sixtixac", "4,5", 3, noon);
   assert.deepEqual(P.secim(olcu([n], [pis(n, noon)], noon), bos(noon), o()).post.nets, ["telegram", "facebook", "hekaye"], "pikdən kənar lent yoxdur");
   assert.deepEqual(P.secim(olcu([m], [pis(m)]), bos(AT), o({ TIXAC_IG_HEKAYE: "0", TIXAC_IG_LENT: "0" })).post.nets, ["telegram", "facebook"]);
@@ -96,6 +98,7 @@ function fakeNet(fail = {}) {
     calls.push({ u: String(u), init });
     const s = String(u);
     if (fail[s.match(/sendPhoto|photos|media_publish|\/media\b/)?.[0]]) return res({ error: { message: "rədd" } }, false);
+    if (s.includes("/posts?fields=id")) return res({ data: Array.from({ length: 60 }, (_, i) => ({ id: "p" + i })) });   // lentin 24 saatı: 60 post
     if (s.includes("sendPhoto")) return res({ ok: true, result: { message_id: 77, date: Math.floor((AT + 9000) / 1000), chat: { id: -100, username: "sekkizulduz_az" } } });
     if (s.includes("editMessageCaption")) return res({ ok: true });
     if (s.includes("fields=access_token")) return res({ access_token: "PAGE", instagram_business_account: { id: "IG1" } });
@@ -111,7 +114,7 @@ function fakeNet(fail = {}) {
   };
   return { f, calls };
 }
-const ENV = { TELEGRAM_BOT_TOKEN: "TGSECRET", FB_PAGE_ID: "1470250006171917", FB_PAGE_TOKEN: "FBSECRET" };
+const ENV = { TELEGRAM_BOT_TOKEN: "TGSECRET", FB_PAGE_ID: "1470250006171917", FB_PAGE_TOKEN: "FBSECRET", TIXAC_IG_LENT: "1" };
 
 test("tixac-paylaş: one measurement → Telegram photo, Facebook photo post, Instagram story via the fbcdn copy; state, counts and delay are kept", async () => {
   const m = row("Moskva prospekti", "sixtixac", "4,5"), d = olcu([m], [pis(m)]), { f, calls } = fakeNet(), logs = [];
@@ -119,7 +122,7 @@ test("tixac-paylaş: one measurement → Telegram photo, Facebook photo post, In
   const r = await P.gonder({ d, state: {}, env: ENV, f, log: s => logs.push(s), renderFn: async pages => pages.map(p => Buffer.from(`jpg${p.h}`)), nowFn: () => (clock += 1000) });
   const log = logs.join("\n");
   assert.ok(!/TGSECRET|FBSECRET|PAGE\b/.test(log), "açar jurnalda yoxdur");
-  assert.match(log, /tıxac-paylaş: 08:12 Moskva prospekti \(şəhərə doğru\) sıx tıxac 4,5 km \+3 dəq → telegram ✓ 9 s · facebook ✓ \d+ s · instagram hekayə ✓ \d+ s · instagram lent ✓ \d+ s \| bu gün 1 post/);
+  assert.match(log, /tıxac-paylaş: 08:12 Moskva prospekti \(şəhərə doğru\) sıx tıxac 4,5 km \+3 dəq → telegram ✓ 9 s · facebook ✓ \d+ s \(lentdə kart 1\/61\) · instagram hekayə ✓ \d+ s · instagram lent ✓ \d+ s \| bu gün 1 post/);
   const tg = calls.find(c => c.u.includes("sendPhoto"));
   assert.equal(tg.init.body.get("chat_id"), "@sekkizulduz_az"); assert.equal(tg.init.body.get("photo").size, 7, "lent kartı (1350)");
   const story = calls.find(c => c.u.includes("/IG1/media") && String(c.init.body).includes("STORIES"));

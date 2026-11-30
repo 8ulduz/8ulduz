@@ -69,7 +69,10 @@ function ayarlar(env = process.env) {
     tgAraDeq: num(env.TIXAC_TG_ARA_DEQ, 40),
     hekaye: env.TIXAC_IG_HEKAYE !== "0",
     hekayeGunde: num(env.TIXAC_IG_HEKAYE_GUNDE, 16),
-    lent: env.TIXAC_IG_LENT !== "0",
+    // Sahib (2026-11-30): «Əsas baxılan real kadrlı videolardır» — kart köməkçidir: Instagram lentinə kart getmir (TIXAC_IG_LENT=1 açır),
+    // Facebook-a yalnız «sıx tıxac» və lentdə kartların payı KART_LENT_PAYI (10%) altında qalanda.
+    lent: env.TIXAC_IG_LENT === "1",
+    payi: num(env.KART_LENT_PAYI, 0.1),
     igKart24: num(env.IG_KART_24, 36),
     aciqSaat: num(env.TIXAC_ACILDI_SAAT, 3),
   };
@@ -107,7 +110,7 @@ function secim(d, st, o) {
   if (last && now - last < o.araDeq * 60e3) return { yox: `${why}: son post ${Math.round((now - last) / 60e3)} dəq əvvəl (ara ${o.araDeq} dəq)`, c };
   if (st.posts.filter(p => now - p.t < 3600e3).length >= o.saatda) return { yox: `${why}: saatlıq hədd (${o.saatda})`, c };
   if ((g.post || 0) >= o.gunde) return { yox: `${why}: gündəlik hədd (${o.gunde})`, c };
-  const main = c[0], nets = ["facebook"];
+  const main = c[0], nets = main.level === "sixtixac" ? ["facebook"] : [];
   const tgLast = st.posts.filter(p => p.tg).reduce((m, p) => Math.max(m, p.t), 0);
   if (main.level === "sixtixac" && (g.telegram || 0) < o.tgGunde && (!tgLast || now - tgLast >= o.tgAraDeq * 60e3)) nets.unshift("telegram");
   if (o.hekaye && (g.hekaye || 0) < o.hekayeGunde) nets.push("hekaye");
@@ -332,6 +335,15 @@ function sebekeler(env = process.env, f = globalThis.fetch) {
       const r = await form(encodeURIComponent(p.fb.post), { message }), j = await json(r);
       return j?.success ? { ok: true } : { ok: false, error: errOf(j, r) };
     },
+    // Lentə (Facebook səhifəsi + Instagram lenti; hekayə yox) son 24 saatda düşən bütün postlar: videolar, link postları, kartlar.
+    async lentSay(since) {
+      if (!(await this.prepare())) return null;
+      const fbj = await get(`${page}/posts?fields=id&since=${Math.floor(since / 1000)}&limit=100`);
+      if (!Array.isArray(fbj?.data)) return null;
+      let ig = 0;
+      if (fb.ig) { const ij = await get(`${encodeURIComponent(fb.ig)}/media?fields=timestamp&limit=100`); if (Array.isArray(ij?.data)) ig = ij.data.filter(m => Date.parse(m.timestamp) >= since).length; }
+      return fbj.data.length + ig;
+    },
     // Instagram API həddi (24 saat, Reels + şəkil + hekayə birlikdə).
     async igLimit() {
       if (!(await this.prepare()) || !fb.ig) return null;
@@ -410,7 +422,7 @@ async function gonder({ d, state, sdState = {}, env = process.env, f = globalThi
   const lag = at => Math.round(((at || nowFn()) - post.t) / 1000);
   const note = (n, r) => {
     const name = { hekaye: "instagram hekayə", lent: "instagram lent" }[n] || n;
-    done.push(`${name} ${r.ok ? `✓ ${lag(r.at)} s` : r.skip ? `— ${r.skip}` : `✗ ${r.error}`}`);
+    done.push(`${name} ${r.ok ? `✓ ${lag(r.at)} s${r.pay ? ` (lentdə kart ${r.pay.ours + 1}/${r.pay.total + 1})` : ""}` : r.skip ? `— ${r.skip}` : `✗ ${r.error}`}`);
     if (r.ok) { st.gecikme.push({ t: post.t, net: name, s: lag(r.at) }); sum.push({ name, link: r.link || "", s: lag(r.at) }); }
   };
   const safe = p => p.catch(e => ({ ok: false, error: String(e?.message || e).slice(0, 200) }));
@@ -422,11 +434,15 @@ async function gonder({ d, state, sdState = {}, env = process.env, f = globalThi
       note(n, r);
     } else if (n === "facebook") {
       if (!net.has.facebook) { note(n, { skip: "açar yoxdur" }); continue; }
+      const pay = await safe(lentPayi(net, [st, sdState], nowFn(), o.payi));
+      if (!pay.ok) { note(n, { skip: pay.sebeb || pay.error }); continue; }
       const cap = metn(post, "facebook"), r = await safe(net.facebook(cap, jpg.lent));
+      if (r.ok) r.pay = pay;
       if (r.ok) { rec.fb = { post: r.post, cap }; rec.fbSrc = r.src; g.facebook = (g.facebook || 0) + 1; }
       note(n, r);
     } else if (n === "hekaye" || n === "lent") {
       if (!net.has.facebook) { note(n, { skip: "açar yoxdur" }); continue; }
+      if (n === "lent") { const pay = await safe(lentPayi(net, [st, sdState], nowFn(), o.payi)); if (!pay.ok) { note(n, { skip: pay.sebeb || pay.error }); continue; } }
       // Kartlar (tıxac + son dəqiqə) 24 saatda IG_KART_24 (36): Instagram-ın 100-lük API həddindən videolara ən azı 64 yer qalır.
       const ours = igKartSay([st, sdState], nowFn());
       if (ours >= o.igKart24) { note(n, { skip: `kartlar 24 saatda ${ours}/${o.igKart24} (videolara yer)` }); continue; }
@@ -450,6 +466,19 @@ function igKartSay(states, now) {
   return states.flatMap(s => (Array.isArray(s?.gecikme) ? s.gecikme : [])).filter(x => String(x?.net).startsWith("instagram") && now - x.t < 86400e3).length;
 }
 
+// Lentdə kartların payı (sahib, 2026-11-30: «Bizdə də 90 faizdən çox belə videolar olmalıdır»): tıxac və son dəqiqə kartlarının
+// Facebook + Instagram lenti postları son 24 saatda bütün lent postlarının KART_LENT_PAYI-sindən (10%) az qalmalıdır — bu kartla birlikdə.
+// Kartlar vəziyyətlərin gecikmə qeydlərindən, ümumi say API-dən (lentSay). Say alınmasa kart lentə getmir.
+function lentKartSay(states, now) {
+  return states.flatMap(s => (Array.isArray(s?.gecikme) ? s.gecikme : [])).filter(x => (x?.net === "facebook" || x?.net === "instagram lent") && now - x.t < 86400e3).length;
+}
+async function lentPayi(net, states, now, payi = 0.1) {
+  const ours = lentKartSay(states, now), total = await net.lentSay(now - 86400e3);
+  if (total == null) return { ok: false, sebeb: "lentin 24 saatlıq sayı alınmadı" };
+  const ok = (ours + 1) < payi * (total + 1);
+  return { ok, ours, total, sebeb: ok ? "" : `lentdə kart payı: ${ours + 1}/${total + 1} (${Math.round(payi * 100)}%-dən az olmalıdır)` };
+}
+
 // Gecikmə: ölçünün updatedAt-ından platformada görünənə qədər (saniyə) — median və ən pis, şəbəkə üzrə.
 function gecikmeHesabi(list) {
   const by = {};
@@ -457,7 +486,7 @@ function gecikmeHesabi(list) {
   return Object.fromEntries(Object.entries(by).map(([n, a]) => { a.sort((x, y) => x - y); return [n, { n: a.length, median: a[Math.floor((a.length - 1) / 2)], max: a.at(-1) }]; }));
 }
 
-module.exports = { ayarlar, oxuVeziyyet, secim, aciqlar, metn, kartHtml, render, sebekeler, gonder, gecikmeHesabi, igKartSay, SAYT };
+module.exports = { ayarlar, oxuVeziyyet, secim, aciqlar, metn, kartHtml, render, sebekeler, gonder, gecikmeHesabi, igKartSay, lentKartSay, lentPayi, SAYT };
 
 async function main() {
   const [cmd, a, b, c, e] = process.argv.slice(2);
