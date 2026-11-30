@@ -847,10 +847,12 @@ function networks(env = process.env) {
         if (up.ok && upj?.success !== false) break;
       }
       if (!hazir && (!up.ok || upj?.success === false)) return { ok: false, error: `yükləmə (${cehd} cəhd): HTTP ${up.status} ${JSON.stringify(upj?.error || upj).slice(0, 300)}` };
-      // Meta tövsiyəsi: statusu dəqiqədə bir, 5 dəqiqədən çox olmayaraq; qısa video adətən 20–60 s-də hazır olur.
+      // Emal (qısa video adətən 20–60 s): status VIDEO_IG_POLL_MS (5 000) ms-dən bir soruşulur, ən çox VIDEO_IG_WAIT_S (300) s. 2026-11-30
+      // ölçüsü (104 video): 15 s-lik addımla hazır video ortalama ~7 s gözləyirdi; 5 s ilə ~2,5 s. Bir video üçün ən çox 60 sorğu.
       let st = "";
-      for (let i = 0, n = Math.ceil(num(env.VIDEO_IG_WAIT_S, 300) * 1000 / num(env.VIDEO_POLL_MS, 15000)); i < n && st !== "FINISHED"; i++) {
-        await wait(num(env.VIDEO_POLL_MS, 15000));
+      const igPoll = num(env.VIDEO_IG_POLL_MS, num(env.VIDEO_POLL_MS, 5000));
+      for (let i = 0, n = Math.ceil(num(env.VIDEO_IG_WAIT_S, 300) * 1000 / Math.max(1, igPoll)); i < n && st !== "FINISHED"; i++) {
+        await wait(igPoll);
         const s = await get(`${root}${encodeURIComponent(init.id)}?fields=status_code,status&${q}`);
         st = s?.status_code || "";
         if (st === "ERROR" || st === "EXPIRED") return { ok: false, error: `emal: ${st} ${String(s?.status || "").slice(0, 200)}` };
@@ -1247,25 +1249,32 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   const gorunen = meta.menbeVideo || meta.sekil ? { goruntu: [{ p: "Mənbə" }], goruntuMenbe: meta.goruntu } : {};
   const nets = networks(env), t = Math.floor(now / 1000), res = { posted: [], failed: [] }, ids = {};   // ids: şəbəkənin media nömrəsi (sınaq ölçüsü)
   const hide = s => [env.FB_PAGE_TOKEN, ...nets.map(n => n.token)].filter(k => k && k.length > 8).reduce((m, k) => m.split(k).join("***"), String(s?.message || s));
-  for (const net of nets) {
+  // Şəbəkələr eyni anda (2026-11-30 ölçüsü, 104 video: Facebook ~37 s — yükləmə, emal, keçidli şərh — bitməmiş Instagram başlamırdı;
+  // «Paylaş» median 89 s idi). Hər şəbəkə öz işini görür, nəticə siyahıya şəbəkələrin sırası ilə düşür. VIDEO_PAYLAS_PARALEL=0 — ardıcıl.
+  const bir = async net => {
     try {
-      if (x.tur === "hesab" && VHS.sebekeSondu(net.name, env)) { log(`${net.name}: hesab videosu bu şəbəkədə söndürülüb (HESAB_${net.name.toUpperCase()}=0)`); continue; }
-      if (net.name === "facebook") { const n = fbNovbe(state, now, x, env); if (n) { log(`facebook: video ötürülür (${n})`); res.novbe = n; continue; } }
-      if (!(await net.prepare(f, log))) continue;
+      if (x.tur === "hesab" && VHS.sebekeSondu(net.name, env)) { log(`${net.name}: hesab videosu bu şəbəkədə söndürülüb (HESAB_${net.name.toUpperCase()}=0)`); return null; }
+      if (net.name === "facebook") { const n = fbNovbe(state, now, x, env); if (n) { log(`facebook: video ötürülür (${n})`); res.novbe = n; return null; } }
+      if (!(await net.prepare(f, log))) return null;
       const r = await net.post({ ...x, ...gorunen, cover_s: meta.cover_s }, video, f, log);
-      if (r?.skip) { log(`${net.name}: video ötürülür (${r.skip})`); continue; }
+      if (r?.skip) { log(`${net.name}: video ötürülür (${r.skip})`); return null; }
       if (!r?.ok) throw new Error(r?.error || "naməlum xəta");
-      state[net.name][x.id] = t;
-      res.posted.push(net.name);
-      if (r.id) ids[net.name] = String(r.id);
       log(`${net.name}: video paylaşıldı — ${x.title}`);
+      return { ok: true, id: r.id };
     } catch (e) {
-      res.failed.push(net.name);
       log(`${net.name}: video alınmadı — ${hide(e)}`);
-      if (GERI_KOD.test(hide(e))) {
-        state.geri = { t, net: net.name, sebeb: hide(e).slice(0, 200) };
-        log(`::warning::${net.name}: məhdudiyyət cavabı — tezlik ${num(env.GERI_SAAT, 24)} saat əvvəlki səviyyəyə enir (ara 30 dəq, gündə 30)`);
-      }
+      return { ok: false, e: hide(e) };
+    }
+  };
+  const netice = env.VIDEO_PAYLAS_PARALEL === "0" ? [] : await Promise.all(nets.map(bir));
+  for (const [i, net] of nets.entries()) {
+    const r = env.VIDEO_PAYLAS_PARALEL === "0" ? await bir(net) : netice[i];
+    if (!r) continue;
+    if (r.ok) { state[net.name][x.id] = t; res.posted.push(net.name); if (r.id) ids[net.name] = String(r.id); continue; }
+    res.failed.push(net.name);
+    if (GERI_KOD.test(r.e)) {
+      state.geri = { t, net: net.name, sebeb: r.e.slice(0, 200) };
+      log(`::warning::${net.name}: məhdudiyyət cavabı — tezlik ${num(env.GERI_SAAT, 24)} saat əvvəlki səviyyəyə enir (ara 30 dəq, gündə 30)`);
     }
   }
   // Hava videosu ayrıca qaydadır: xəbər videosunun siyahısına (fasilə, gündəlik hədd, mövzu) düşmür.

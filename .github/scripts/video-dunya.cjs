@@ -329,7 +329,12 @@ const X_YAZI_CEHD = 3;   // bir dövrədə danışığı yazılan namizəd (fayl
 const X_KLIP_BOYU = 30, X_CEHD = 8, X_IZAH_MIN = 40, X_IZAH_MAX = 420, X_BASLIQ_MAX = 100;
 function xOptions(env = process.env, D = dil()) {
   const te = S.tezeOptions(env), dxDeq = te.on && !kohne(env) ? te.dx : 0;
-  return { on: env.X_VIDEO !== "0", perDay: num(env.X_GUNDE, kohne(env) ? 6 : 12), gapMin: num(env.X_ARA_MIN, kohne(env) ? 120 : 60), minV: num(env.X_MIN_BAXIS, Number(D.x?.min_baxis) || 0), maxAgeH: num(env.X_MAX_SAAT, 12), sira: env.X_SIRA === "baxis" ? "baxis" : "suret", dxDeq };
+  return { on: env.X_VIDEO !== "0", perDay: num(env.X_GUNDE, kohne(env) ? 6 : 12), gapMin: num(env.X_ARA_MIN, kohne(env) ? 120 : 60), minV: num(env.X_MIN_BAXIS, Number(D.x?.min_baxis) || 0), maxAgeH: num(env.X_MAX_SAAT, 12), sira: env.X_SIRA === "baxis" ? "baxis" : "suret", dxDeq,
+    // Erkən siqnal (koordinator, 2026-11-30): təzəlik açıq olanda DX_YAS_DEQ-dən təzə video baxış həddini (X_MIN_BAXIS, 100 000) gözləmədən
+    // saatda X_SURET_MIN (25 000) baxış sürəti ilə də namizəddir. Ölçü (27–30.11, data/reels.json tarixçəsi, siyahıya ≤ 90 dəq yaşında
+    // düşüb ≥ 10 saat izlənən 596 video): sürət ≥ 25 000/saat olanların 83%-i sonra 100 000-i keçir və 100 000-i keçənlərin 67%-i tutulur
+    // (50 000: 99% / 46%). Pəncərədə 3 saatdan təzə namizəd median 2-dən 6-ya çıxır, namizədsiz pəncərə 26/150-dən 10/150-yə enir.
+    suretMin: dxDeq ? num(env.X_SURET_MIN, 25000) : 0 };
 }
 function xDue(state, now, o) {
   if (!o.on) return "X videosu söndürülüb (X_VIDEO=0)";
@@ -350,7 +355,8 @@ function xNamizedler(items, { state = {}, now = Date.now(), policy, o = xOptions
   for (const x of Array.isArray(items) ? items : []) {
     const c = clean(x?.c), at = Date.parse(x?.t || ""), k = Number(w[x?.m]) || 0, id = xId(x?.id);
     if (!/^\d{5,25}$/.test(String(x?.id || "")) || !/^[A-Za-z0-9_]{1,20}$/.test(String(x?.a || "")) || !/^https:\/\/video\.twimg\.com\/[^\s]+\.mp4(\?[^\s]*)?$/.test(String(x?.u || ""))) continue;
-    if (!(k > 0) || !(Number(x.v) >= o.minV) || !Number.isFinite(at) || now - at > o.maxAgeH * 3600e3 || at - now > 600e3) continue;
+    const erken = o.suretMin > 0 && Number.isFinite(at) && Number(x.v) / Math.max(30, (now - at) / 60e3) * 60 >= o.suretMin;
+    if (!(k > 0) || !(Number(x.v) >= o.minV || erken) || !Number.isFinite(at) || now - at > o.maxAgeH * 3600e3 || at - now > 600e3) continue;
     if (o.dxDeq && (now - at) / 60e3 > o.dxDeq) continue;   // təzəlik: DX_YAS_DEQ (180) dəqiqədən köhnə X videosu getmir
     if (c.length < X_IZAH_MIN || c.length > X_IZAH_MAX || (deny && deny.test(x.a)) || (kenar && kenar.test(c)) || M.yayim({ title: c }, D)) continue;
     if (state.xv?.[id] || state.v?.[id] || state.skip?.[id]) continue;

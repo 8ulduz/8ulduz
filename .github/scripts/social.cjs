@@ -41,8 +41,11 @@ function options(env = process.env) {
 // Hadisə videosunun təzəliyi (sahib, 2026-11-29: «Ən son maraqlı hadisəni müəyyən edib ən tez həmin videonu yerləşdirmək lazımdır»;
 // koordinator, 2026-11-30). Yaş seçim anında mənbədəki vaxtdan (xəbərin, paylaşımın, postun dərci) sayılır. Ölçü (27–30.11, 104 video):
 // montaj və platforma 5–7 dəqiqədir; gecikmə növbədədir — Azərbaycan hadisəsinin yarısı seçiləndə 57 dəqiqədən, X videosunun yarısı
-// 650 dəqiqədən köhnə idi. Həddi keçən hadisə videosu getmir (hesab, hava, maraqlı xəbər deyil — onlara aid deyil):
-//   AZ_YAS_DEQ (30) — Azərbaycan hadisəsi (sayt xəbəri, qaynar, yerli kanal); DX_YAS_DEQ (180) — dünya və X.
+// 650 dəqiqədən köhnə idi. Bu rəqəmlər HƏDƏF DEYİL (sahib, 2026-11-30: «Niyə 30 dəq və 3 saat? Bu qəbuledilməzdir… 1-2 dəqiqəyə
+// verilməlidir»): hədəf video işinin ən tez başlamasıdır (pipeline.sh video_loop, isti işçi). Bunlar köhnəlmə həddidir — saatın hədəfi
+// köhnə videoyla doldurulmasın (koordinator: «saatda 4 hədəfi təzəlik hesabına doldurulmur»). Hesab, hava, maraqlı aid deyil:
+//   AZ_YAS_DEQ (30) — Azərbaycan hadisəsi (sayt xəbəri, qaynar, yerli kanal); DX_YAS_DEQ (180) — dünya və X (ölçü: X-də 3 saatdan
+//   təzə namizəd erkən siqnalla pəncərədə median 6; dünyanın 15 videosundan 12-si 3 saatdan təzə idi). 0 — hədd yoxdur.
 // Sırada yaşın çəkisi tezlik(): təzə 1, həddin yarısında 0,5, həddə 0,25. VIDEO_TEZE=0 — əvvəlki qayda (köhnə həddlər, çəkisiz).
 function tezeOptions(env = process.env) {
   const [from, to] = String(env.VIDEO_SAAT || "8-23").split("-").map(Number);
