@@ -122,6 +122,8 @@ test("ortuk: in the pick a clip that cannot be cleaned is dropped and the next c
     const j = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
     assert.deepEqual([j.id, j.ortuk.say, j.ortuk.yol], [x("b2").id, 1, "gemini+statik"]);
     assert.ok(logs.some(s => /klip götürülmür \(loqo kadrın mərkəzindədir/.test(s)) && logs.some(s => /1 örtük \(loqo\), montajda təmizlənir/.test(s)), logs.join("\n"));
+    // Üz qaydası (#488) keçəndə də jurnalda: tapma üzləri qaytarmayıbsa «bilinmir».
+    assert.ok(logs.some(s => /montajda təmizlənir \(gemini\+statik, 1\.2 s\); üzlər: bilinmir \(orta hissə yoxlandı\)/.test(s)), logs.join("\n"));
     assert.equal(fs.readFileSync(path.join(dir, "out.txt"), "utf8").trim().split("\n").filter(l => l.startsWith("hazir=")).pop(), "hazir=1");
   } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
 });
