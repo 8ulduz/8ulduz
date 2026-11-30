@@ -147,3 +147,23 @@ test("qənaət: a switch to the fallback model shows in the step summary; skippi
   assert.ok(logs.some(s => /^video: ssenari modeli gemini-3\.1-flash-lite \(ehtiyat: gemini-3\.5-flash-lite: 429 günlük limit 500\)$/.test(s)), logs.join("\n"));
   assert.match(GS.xulase(env), /; EHTİYAT MODEL: gemini-3\.1-flash-lite 1 \(əsas cavab vermədi: gemini-3\.5-flash-lite: 429 günlük limit 500\); kvota günü/);
 });
+
+// Erkən, Gemini-siz rədd (koordinator, 2026-11-30: ≤ 7 sorğu/video; #500-dən sonra canlı 7,25): əvvəl rədd edilmiş eyni klip və qısa klip
+// mətn (ssenari, dil düzəlişi) yazılmadan ötürülür. Qayda montajdan əvvəlkinin (ortukluSec) eynisidir — yalnız tez işə düşür.
+test("qənaət: a fingerprinted or short clip is dropped before any text is written — no Gemini request", async () => {
+  const izTap = () => ({ sebeb: "loqo kadrın mərkəzindədir (4%)", mesafe: 0 });
+  assert.match(M.erkenRedd("x.mp4", { env: {}, deps: { izTap, muddet: () => "20" } }), /eyni klip əvvəl rədd edilib \(loqo kadrın mərkəzindədir \(4%\); iz fərqi 0 bit\) — Gemini soruşulmadı/);
+  assert.match(M.erkenRedd("x.mp4", { env: {}, deps: { izTap: () => null, muddet: () => "7.9" } }), /^klip 7\.9 s — videonun ən azı 8 s-i olmalıdır/);
+  assert.equal(M.erkenRedd("x.mp4", { env: {}, deps: { izTap: () => null, muddet: () => "12.4" } }), "");
+  assert.equal(M.erkenRedd("x.mp4", { env: {}, deps: { izTap: () => null, muddet: () => { throw new Error("ffprobe yoxdur"); } } }), "", "ölçülə bilmirsə montajdakı qayda qalır");
+  assert.equal(M.ERKEN_MIN_S, require("../.github/scripts/video-xeber.cjs").MIN_S + 0.3, "montajın həddi ilə eyni (sosial-video.cjs KLIP_MIN_S)");
+  // Kanal: fayl mətndən əvvəl yüklənir; erkən rədd olunan paylaşıma metnYaz çağırılmır.
+  const K = require("../.github/scripts/video-kanal.cjs"), src = fs.readFileSync(path.join(__dirname, "..", ".github/scripts/video-kanal.cjs"), "utf8");
+  const h = src.slice(src.indexOf("async function hazirla("));
+  assert.ok(h.indexOf("erkenRedd") > 0 && h.indexOf("erkenRedd") < h.indexOf("metnYaz)(c"), "kanal: erkən rədd mətndən əvvəl");
+  const d = fs.readFileSync(path.join(__dirname, "..", ".github/scripts/video-dunya.cjs"), "utf8"), xh = d.slice(d.indexOf("async function xHazirla("));
+  assert.ok(xh.indexOf("erkenRedd") > 0 && xh.indexOf("erkenRedd") < xh.indexOf("sorulan++"), "X: erkən rədd Gemini-dən əvvəl");
+  const sv = fs.readFileSync(path.join(__dirname, "..", ".github/scripts/sosial-video.cjs"), "utf8"), xs = sv.slice(sv.indexOf("async function xeberSec("));
+  assert.ok(xs.indexOf("MV.erkenRedd") > 0 && xs.indexOf("MV.erkenRedd") < xs.indexOf("VS.ssenari("), "xəbər: erkən rədd ssenaridən əvvəl");
+  assert.equal(typeof K.hazirla, "function");
+});

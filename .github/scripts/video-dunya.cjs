@@ -565,6 +565,15 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
         log(`X videosu: ötürülür (paylaşımın mətni qısadır (${esli.length} simvol), danışıq yoxdur (${y.nitq_s || 0} s nitq, ${y.soz || 0} söz) — Gemini soruşulmadı) — @${x.a}: ${xBasliq(c.c)}`);
         continue;
       }
+      // Erkən, Gemini-siz rədd (koordinator, 2026-11-30: ≤ 7 sorğu/video; video-menbe.cjs erkenRedd): əvvəl rədd edilmiş eyni klip və qısa
+      // klip mətn yazılmadan ötürülür. Fayl yüklənməyibsə (danışığın yazısı payı bitib) indi yüklənir — mətndən sonra onsuz da lazımdır.
+      if (!endirildi) {
+        const err = await indir();
+        if (err) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: fayl alınmadı (${err}) — @${x.a}`); continue; }
+        endirildi = true;
+      }
+      const erken = (deps.erkenRedd || M.erkenRedd)(yer, { env, deps });
+      if (erken) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: ötürülür (${erken}) — @${x.a}: ${xBasliq(c.c)}`); continue; }
       sorulan++;
       m = await (deps.xMetn || xMetn)(c, { env, fetch: f, policy, log, D, yazi, yaziDil: y?.dil || "", esli });
       if (m.text && yazi) { m = { ...m, danisiq: y.dil || "?" }; log(`X videosu: mətn paylaşım və danışıqdan (${y.dil || "?"}, ${y.soz || 0} söz)`); }
