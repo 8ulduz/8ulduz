@@ -1,0 +1,100 @@
+name: Son dəqiqə kartı
+# Sahib (2026-11-30): «Niyə 30 dəq və 3 saat? Bu qəbuledilməzdir. Bunu əvvəl razılaşmışdıq ki, 1-2 dəqiqəyə verilməlidir.»
+# Vacib hadisə saytın canlı lentinə düşən kimi Facebook, Instagram hekayəsi və Telegram-a «Son dəqiqə» kartı (son-deqiqe.cjs).
+# İşi xəbər işi başladır (pipeline.sh son_deqiqe_loop: yerli lent faylında namizəd görəndə dispatch). Lent «live» budağındandır
+# (saytın dəqiqəlik kanalı), vəziyyət tarixçəsiz «son-deqiqe» budağındadır (son-deqiqe.json). main-ə heç nə yazılmır.
+# Söndürmək: Variables SON_DEQIQE=0. Həddlər: son-deqiqe.cjs başlığı və docs/sosial-paylasma.md «Son dəqiqə kartı».
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: Namizəd xəbərin nömrəsi (son_deqiqe_loop; yalnız jurnal üçün — seçimi iş özü təkrar edir)
+        required: false
+        default: ''
+      gordu:
+        description: Hadisənin saytın canlı lentində göründüyü an (ISO, UTC) — gecikmə ondan sayılır
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: son-deqiqe
+  cancel-in-progress: false
+
+jobs:
+  paylas:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      # Təzə runner-in diski ilk oxunuşda yavaşdır (tixac.yml, 2026-11-30: Chrome-un ilk açılışı 11 s): checkout ilə paralel isinir.
+      - name: Chrome-u isit
+        run: nohup google-chrome --headless=new --no-sandbox --disable-gpu --dump-dom about:blank >/dev/null 2>&1 &
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: |
+            .github/scripts/
+            .github/dil/
+            .github/video-dil/
+            .github/ses-server/ses-lugat.json
+            assets/app.js
+            assets/content-policy.js
+            assets/logo-kicik.png
+          sparse-checkout-cone-mode: false
+      - name: Lent və vəziyyət
+        run: |
+          # Lent: saytın dəqiqəlik kanalı (live budağı). Vəziyyət: son-deqiqe budağı; budaq oxunmasa (yoxdursa yox) iş dayanır —
+          # boş vəziyyətlə eyni hadisə ikinci dəfə paylaşıla bilərdi.
+          tmp="${RUNNER_TEMP:-/tmp}"
+          git fetch -q --depth=1 origin live
+          git show FETCH_HEAD:data/latest.az.json > "$tmp/lent.json"
+          if git fetch -q --depth=1 origin son-deqiqe; then
+            git show FETCH_HEAD:son-deqiqe.json > "$tmp/sd.json" 2>/dev/null || echo '{}' > "$tmp/sd.json"
+          else
+            code=0
+            git ls-remote --exit-code --heads origin son-deqiqe >/dev/null 2>&1 || code=$?
+            if [ "$code" != 2 ]; then echo "::error::son-deqiqe budağı oxunmadı ($code)"; exit 1; fi
+            echo '{}' > "$tmp/sd.json"
+          fi
+          # Instagram kartlarının ortaq sayğacı (tıxac + son dəqiqə ≤ IG_KART_24): tıxacın vəziyyəti.
+          { git fetch -q --depth=1 origin tixac && git show FETCH_HEAD:paylas.json > "$tmp/tixac.json"; } 2>/dev/null || echo '{}' > "$tmp/tixac.json"
+          mkdir -p out && cp "$tmp/sd.json" out/son-deqiqe.json
+      - name: Paylaş
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          SON_DEQIQE: ${{ vars.SON_DEQIQE }}
+          SON_DEQIQE_N: ${{ vars.SON_DEQIQE_N }}
+          SON_DEQIQE_DEQ: ${{ vars.SON_DEQIQE_DEQ }}
+          SON_DEQIQE_YAS_DEQ: ${{ vars.SON_DEQIQE_YAS_DEQ }}
+          SON_DEQIQE_ARA_DEQ: ${{ vars.SON_DEQIQE_ARA_DEQ }}
+          SON_DEQIQE_SAATDA: ${{ vars.SON_DEQIQE_SAATDA }}
+          SON_DEQIQE_GUNDE: ${{ vars.SON_DEQIQE_GUNDE }}
+          SON_DEQIQE_TG: ${{ vars.SON_DEQIQE_TG }}
+          SON_DEQIQE_TG_GUNDE: ${{ vars.SON_DEQIQE_TG_GUNDE }}
+          SON_DEQIQE_IG: ${{ vars.SON_DEQIQE_IG }}
+          IG_KART_24: ${{ vars.IG_KART_24 }}
+          SON_DEQIQE_GORDU: ${{ inputs.gordu }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+        run: |
+          tmp="${RUNNER_TEMP:-/tmp}"
+          node .github/scripts/son-deqiqe.cjs gonder "$tmp/lent.json" "$tmp/sd.json" out/son-deqiqe.json "$tmp/tixac.json"
+      - name: «son-deqiqe» budağına yaz
+        env:
+          URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+        run: |
+          tmp="${RUNNER_TEMP:-/tmp}"
+          if cmp -s out/son-deqiqe.json "$tmp/sd.json"; then echo "vəziyyət dəyişməyib: yazılmır"; exit 0; fi
+          cd out
+          git init -q
+          git add son-deqiqe.json
+          git -c user.name=8ulduz-bot -c user.email=bot@8ulduz.az commit -q -m "Son dəqiqə kartı"
+          git push -q --force "$URL" HEAD:refs/heads/son-deqiqe

@@ -118,13 +118,16 @@ jobs:
           TIXAC_IG_HEKAYE: ${{ vars.TIXAC_IG_HEKAYE }}
           TIXAC_IG_HEKAYE_GUNDE: ${{ vars.TIXAC_IG_HEKAYE_GUNDE }}
           TIXAC_IG_LENT: ${{ vars.TIXAC_IG_LENT }}
-          TIXAC_IG_REZERV: ${{ vars.TIXAC_IG_REZERV }}
+          IG_KART_24: ${{ vars.IG_KART_24 }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
-        run: node .github/scripts/tixac-paylas.cjs gonder out/tixac.json out/paylas.json out/paylas.json
+        run: |
+          # Instagram kartlarının ortaq sayğacı (tıxac + son dəqiqə): son dəqiqə kartının vəziyyəti (yoxdursa boş).
+          { git fetch -q --depth=1 origin son-deqiqe && git show FETCH_HEAD:son-deqiqe.json > "$RUNNER_TEMP/sd.json"; } 2>/dev/null || echo '{}' > "$RUNNER_TEMP/sd.json"
+          node .github/scripts/tixac-paylas.cjs gonder out/tixac.json out/paylas.json out/paylas.json "$RUNNER_TEMP/sd.json"
       - name: «tixac» budağına yaz
         if: github.event_name != 'push' && github.ref == 'refs/heads/main'
         env:

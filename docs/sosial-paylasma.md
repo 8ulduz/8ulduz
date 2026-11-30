@@ -61,12 +61,35 @@ Sahibin sözü: «Tıxac haqqında xəbəri saytımızın canlı tıxac bölməs
 - **Spam qoruması:** eyni yol və istiqamət 90 dəqiqə təkrar getmir (`TIXAC_SERIN_DEQ`), yalnız «tıxac» → «sıx tıxac» pisləşməsi gözləmir. Postlar arası 10 dəqiqə (`TIXAC_ARA_DEQ`), saatda 4 (`TIXAC_SAATDA`), gündə 16 (`TIXAC_GUNDE`). Bakı vaxtı 07:00–22:00 (`TIXAC_SAAT`), gecə heç nə. 29–30 noyabr ölçüləri ilə sınaq: həftə içi ~13, bazar günü ~5 post.
 - **Telegram** (@sekkizulduz_az, `TELEGRAM_CHAT` ilə başqası): yalnız əsas yol «sıx tıxac»dırsa, gündə 6 (`TIXAC_TG_GUNDE`), aralarında 40 dəqiqə (`TIXAC_TG_ARA_DEQ`). Xəbər postlarının 10-luq sayğacına girmir.
 - **Facebook səhifəsi:** hər post — kart şəkli, mətn, saytın Tıxac bölməsinə keçid (https://8ulduz.az/bolme/tixac/) və abunə çağırışı.
-- **Instagram hekayəsi:** hər post, 9:16 kart, gündə 16 (`TIXAC_IG_HEKAYE_GUNDE`). Instagram-ın 24 saatlıq API həddindən (100, Reels və şəkillə birlikdə) 20-si Reels üçün saxlanır (`TIXAC_IG_REZERV`). Söndürmək: `TIXAC_IG_HEKAYE` = `0`.
+- **Instagram hekayəsi:** hər post, 9:16 kart, gündə 16 (`TIXAC_IG_HEKAYE_GUNDE`). Instagram-ın 24 saatlıq API həddi 100-dür (Reels və şəkillə birlikdə). Kartlara (tıxac + son dəqiqə) 24 saatda ən çox 36 düşür (`IG_KART_24`), videolara ən azı 64 yer qalır. Söndürmək: `TIXAC_IG_HEKAYE` = `0`.
 - **Instagram lenti:** yalnız pik saatın (07–10, 17–20) ilk «sıx tıxac» postu — gündə ən çox 2. Söndürmək: `TIXAC_IG_LENT` = `0`.
 - **Tıxac açılanda:** ölçü «tıxac azalıb» deyəndə (son 3 saatın postu) Telegram və Facebook postunun altına bir dəfə «✅ 18:20 yeniləmə: tıxac azalıb…» yazılır. Bu redaktədir, yeni bildiriş getmir.
 - **Vəziyyət və say:** `tixac` budağında `paylas.json`: sərinləmə, gündəlik say (`gun`: post, telegram, facebook, hekaye, lent, aciq), son postların nömrəsi, gecikmə (`gecikme`: ölçünün vaxtından platformada görünənə qədər saniyə). Jurnal sətri: «tıxac-paylaş: 08:12 Moskva prospekti (şəhərə doğru) sıx tıxac 4,5 km +3 dəq → telegram ✓ 9 s · facebook ✓ 12 s · instagram hekayə ✓ 31 s | bu gün 3 post (…)». İşin xülasəsində keçidlər və gecikmənin medianı.
 - **Söndürmək:** Variables `TIXAC_PAYLAS` = `0`.
 - **Sahibdən nə lazımdır:** yeni açar və icazə yoxdur. Facebook açarındakı `pages_manage_posts` şəkil postu üçün, `instagram_content_publish` hekayə üçün kifayətdir. Telegram-da bot @sekkizulduz_az kanalında idarəçidir və yaza bilir (2026-11-30 yoxlaması); bot öz postunu əlavə icazəsiz redaktə edir. `feat/tixac-*` budağına push edəndə sınaq işi kartı çəkir (artifact `tixac-kart`) və bunları yalnız oxuyaraq yoxlayır, heç nə paylaşmır.
+
+## Son dəqiqə kartı (sahib, 2026-11-30)
+
+Sahibin sözü: «Niyə 30 dəq və 3 saat? Bu qəbuledilməzdir. Bunu əvvəl razılaşmışdıq ki, 1-2 dəqiqəyə verilməlidir.» Real kadrlı video 5–8 dəqiqə çəkir. Bu birinci pillədir: vacib hadisə saytın canlı lentinə düşən kimi hesablarda şəkilli kart gedir. Video sonra adi qaydada gedir, kart onu saxlamır.
+
+- **Necə işə düşür:** xəbər işinin arxa plan döngüsü (`pipeline.sh` `son_deqiqe_loop`) hər 20 saniyədə dəqiqəlik kanala gedən yerli faylı (`latest.az.json`) yoxlayır. Bu yoxlama şəbəkəsizdir, 0,1–0,2 s çəkir və sürətli dövrədən ayrıdır. Namizəd varsa `son-deqiqe.yml` başlayır. İş lenti `live` budağından oxuyur, seçimi təkrar yoxlayır, kartı çəkir (başsız Chrome, Gemini və ffmpeg yoxdur) və paylaşır. Vəziyyət `son-deqiqe` budağındadır.
+- **Hansı xəbər:**
+  - eyni hadisəni 20 dəqiqə içində ən azı 5 fərqli sayt yazıb (`SON_DEQIQE_N`, `SON_DEQIQE_DEQ`), siqnal 15 dəqiqədən köhnə deyil (`SON_DEQIQE_YAS_DEQ`);
+  - növ: qəza, yanğın, partlayış, təbii fəlakət, ordu, tanınmış adamın vəfatı, yerli idmanın nəticəsi;
+  - xaricdən yalnız təbii fəlakət;
+  - getməyənlər: rəsmi tədbir, protokol, Prezident bölməsi, reklam və elan, proqnoz, oyun anonsu, ildönümü, davam xəbəri («vəziyyəti açıqlanıb», «adları»);
+  - Azərbaycan hadisəsi birincidir;
+  - eyni hadisəyə bir kart: xəbərləri, mövzusu, eyni yerdə eyni növ hadisə 3 saat;
+  - saytın qaydası (qırmızı xətt 2), media qaydası və dil qapısının deterministik hissəsi başlığa və xülasəyə tətbiq olunur;
+  - ölüm, yaralanma, qətl xəbərində mənbə şəkli göstərilmir (qan qadağası).
+- **Ölçü (27–30 noyabr arxivi):** bu süzgəcdən gündə 12–30 xəbər keçərdi. Bu yuxarı həddir: arxivdə alt mənbələrin vaxtı saxlanmır, real «20 dəqiqədə 5 sayt» siqnalı daha azdır. Kart həddi saatda 3 (`SON_DEQIQE_SAATDA`), gündə 12 (`SON_DEQIQE_GUNDE`), aralarında 10 dəqiqə (`SON_DEQIQE_ARA_DEQ`).
+- **Hara gedir:**
+  - Facebook səhifəsi: kart, başlıq, xülasə, xəbərin `www.8ulduz.az/<nömrə>` keçidi, səhifə keçidi.
+  - Instagram hekayəsi: kartlara (tıxac + son dəqiqə) 24 saatda ən çox 36 (`IG_KART_24`).
+  - Telegram: gündə ən çox 5 (`SON_DEQIQE_TG_GUNDE`), 23:00–08:00 arası səssiz. Gecə də işləyir.
+- **Təkrar yoxdur:** `social.yml` kartla getmiş xəbərləri link postlarının yaddaşına yazır (`son-deqiqe.cjs social-isaret`). Eyni xəbər sonra Facebook, Telegram və Instagram-a link postu kimi ikinci dəfə getmir, Telegram-ın qaynar hadisəsi də getmir.
+- **Gecikmə:** hadisənin saytın canlı lentində göründüyü andan (döngünün gördüyü an) platformaya qədər ölçülür. Jurnal sətri: `son-dəqiqə: 15:50 <başlıq> (6 sayt, siqnal 15:42) → telegram ✓ 25 s · facebook ✓ … | saytda görünəndən`. `son-deqiqe.json`-da `gecikme`, işin xülasəsində median və ən pis hal.
+- **Söndürmək:** Variables `SON_DEQIQE` = `0`. Ayrıca: `SON_DEQIQE_TG` = `0`, `SON_DEQIQE_IG` = `0`.
 
 ## X
 

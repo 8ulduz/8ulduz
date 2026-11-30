@@ -14,7 +14,8 @@
 //     TIXAC_TG_GUNDE (6), aralarında TIXAC_TG_ARA_DEQ (40) dəqiqə. Tıxac açılanda postun altına «✅ açıldı» yazılır (redaktə: bildiriş getmir).
 //   Facebook səhifəsi — hər post (şəkil + mətn + keçid); açılanda eyni redaktə.
 //   Instagram hekayəsi (STORIES, 9:16 kart) — hər post, gündə TIXAC_IG_HEKAYE (16); Instagram-ın 24 saatlıq API həddindən (100, Reels və
-//     şəkillə birlikdə) TIXAC_IG_REZERV (20) Reels üçün saxlanır. Söndürmək: TIXAC_IG_HEKAYE=0.
+//     şəkillə birlikdə) kartlara (tıxac + son dəqiqə, son-deqiqe.cjs) 24 saatda IG_KART_24 (36) düşür — videolara ən azı 64 yer qalır.
+//     Söndürmək: TIXAC_IG_HEKAYE=0.
 //   Instagram lenti (4:5 kart) — yalnız pik saatın (07–10, 17–20) ilk «sıx tıxac» postu: gündə ≤2. Söndürmək: TIXAC_IG_LENT=0.
 // Kart: HTML → runner-də hazır olan Chrome (başsız, --remote-debugging-pipe, npm paketi yoxdur) → JPEG. Instagram yalnız ictimai ünvandan
 // JPEG götürür: kart əvvəl Facebook-a yüklənir (hekayə kartı dərcsiz şəkil kimi), Instagram onun fbcdn ünvanını alır.
@@ -69,7 +70,7 @@ function ayarlar(env = process.env) {
     hekaye: env.TIXAC_IG_HEKAYE !== "0",
     hekayeGunde: num(env.TIXAC_IG_HEKAYE_GUNDE, 16),
     lent: env.TIXAC_IG_LENT !== "0",
-    igRezerv: num(env.TIXAC_IG_REZERV, 20),
+    igKart24: num(env.IG_KART_24, 36),
     aciqSaat: num(env.TIXAC_ACILDI_SAAT, 3),
   };
 }
@@ -301,9 +302,10 @@ function sebekeler(env = process.env, f = globalThis.fetch) {
         return true;
       })();
     },
-    async telegram(caption, jpg) {
+    async telegram(caption, jpg, sessiz = false) {
       const fd = new FormData();
       fd.append("chat_id", chat); fd.append("caption", caption); fd.append("parse_mode", "HTML"); fd.append(...photo("photo", jpg));
+      if (sessiz) fd.append("disable_notification", "true");
       const r = await f(`${tg}sendPhoto`, { method: "POST", body: fd, signal: AbortSignal.timeout(30000) }), j = await json(r);
       if (!j?.ok) return { ok: false, error: errOf(j, r) };
       return { ok: true, at: (j.result.date || 0) * 1000, msg: j.result.message_id, chat: j.result.chat?.id ?? chat,
@@ -374,7 +376,7 @@ function sebekeler(env = process.env, f = globalThis.fetch) {
 }
 
 // Bir ölçü üçün bütün iş: seçim, kart, paylaşım, açılma redaktəsi. Vəziyyəti yeniləyib qaytarır; heç vaxt atmır.
-async function gonder({ d, state, env = process.env, f = globalThis.fetch, log = console.log, renderFn = render, nowFn = Date.now }) {
+async function gonder({ d, state, sdState = {}, env = process.env, f = globalThis.fetch, log = console.log, renderFn = render, nowFn = Date.now }) {
   const o = ayarlar(env), measured = Date.parse(d?.updatedAt || "");
   const st = oxuVeziyyet(state, Number.isFinite(measured) ? measured : nowFn());
   const net = sebekeler(env, f), sum = [];
@@ -425,8 +427,11 @@ async function gonder({ d, state, env = process.env, f = globalThis.fetch, log =
       note(n, r);
     } else if (n === "hekaye" || n === "lent") {
       if (!net.has.facebook) { note(n, { skip: "açar yoxdur" }); continue; }
+      // Kartlar (tıxac + son dəqiqə) 24 saatda IG_KART_24 (36): Instagram-ın 100-lük API həddindən videolara ən azı 64 yer qalır.
+      const ours = igKartSay([st, sdState], nowFn());
+      if (ours >= o.igKart24) { note(n, { skip: `kartlar 24 saatda ${ours}/${o.igKart24} (videolara yer)` }); continue; }
       const lim = await safe(net.igLimit());
-      if (lim && lim.used >= lim.total - (n === "hekaye" ? o.igRezerv : o.igRezerv / 2)) { note(n, { skip: `Instagram həddi ${lim.used}/${lim.total} (Reels üçün ehtiyat ${o.igRezerv})` }); continue; }
+      if (lim && lim.used >= lim.total) { note(n, { skip: `Instagram həddi ${lim.used}/${lim.total}` }); continue; }
       let src = n === "lent" ? rec.fbSrc : "";
       if (!src) { const u = await safe(net.facebook("", n === "hekaye" ? jpg.hekaye : jpg.lent, false)); src = u.ok ? u.src : ""; if (!src) { note(n, { ok: false, error: `fbcdn ünvanı alınmadı${u.error ? `: ${u.error}` : ""}` }); continue; } }
       const r = await safe(net.instagram(src, n === "hekaye", metn(post, "lent")));
@@ -440,6 +445,11 @@ async function gonder({ d, state, env = process.env, f = globalThis.fetch, log =
   return { state: st, sum, post };
 }
 
+// Instagram kartları (tıxac + son dəqiqə, son-deqiqe.cjs) son 24 saatda: vəziyyətlərin gecikmə qeydlərindən (uğurlu Instagram dərci).
+function igKartSay(states, now) {
+  return states.flatMap(s => (Array.isArray(s?.gecikme) ? s.gecikme : [])).filter(x => String(x?.net).startsWith("instagram") && now - x.t < 86400e3).length;
+}
+
 // Gecikmə: ölçünün updatedAt-ından platformada görünənə qədər (saniyə) — median və ən pis, şəbəkə üzrə.
 function gecikmeHesabi(list) {
   const by = {};
@@ -447,15 +457,16 @@ function gecikmeHesabi(list) {
   return Object.fromEntries(Object.entries(by).map(([n, a]) => { a.sort((x, y) => x - y); return [n, { n: a.length, median: a[Math.floor((a.length - 1) / 2)], max: a.at(-1) }]; }));
 }
 
-module.exports = { ayarlar, oxuVeziyyet, secim, aciqlar, metn, kartHtml, render, sebekeler, gonder, gecikmeHesabi, SAYT };
+module.exports = { ayarlar, oxuVeziyyet, secim, aciqlar, metn, kartHtml, render, sebekeler, gonder, gecikmeHesabi, igKartSay, SAYT };
 
 async function main() {
-  const [cmd, a, b, c] = process.argv.slice(2);
+  const [cmd, a, b, c, e] = process.argv.slice(2);
   if (cmd === "gonder") {
-    let d = null, state = {};
+    let d = null, state = {}, sdState = {};
+    try { sdState = JSON.parse(fs.readFileSync(e, "utf8")); } catch {}
     try { d = JSON.parse(fs.readFileSync(a, "utf8")); } catch { console.log("tıxac-paylaş: ölçü yoxdur"); return; }
     try { state = JSON.parse(fs.readFileSync(b, "utf8")); } catch {}
-    const res = await gonder({ d, state });
+    const res = await gonder({ d, state, sdState });
     fs.writeFileSync(c, JSON.stringify(res.state));
     const gs = process.env.GITHUB_STEP_SUMMARY;
     if (gs && res.post) {

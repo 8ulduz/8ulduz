@@ -78,6 +78,7 @@ XYAZICI_PID=""
 VIDEO_PID=""
 ARXIV_PID=""
 ISIT_PID=""
+SONDEQIQE_PID=""
 YIELD_PID=""
 NEZARET_PID=""
 RUNS=""                  # update_runs-ın son çıxışı (newer_runs oxuyur)
@@ -96,6 +97,7 @@ cleanup() {
   [ -n "$VIDEO_PID" ] && kill "$VIDEO_PID" 2>/dev/null
   [ -n "$ARXIV_PID" ] && kill "$ARXIV_PID" 2>/dev/null
   [ -n "$ISIT_PID" ] && kill "$ISIT_PID" 2>/dev/null
+  [ -n "$SONDEQIQE_PID" ] && kill "$SONDEQIQE_PID" 2>/dev/null
   [ -n "$PUBLISH_PID" ] && wait "$PUBLISH_PID" 2>/dev/null
   return 0
 }
@@ -499,6 +501,25 @@ tixac_loop() {
   done
 }
 
+# «Son dəqiqə» kartı (sahib 2026-11-30: «Bunu əvvəl razılaşmışdıq ki, 1-2 dəqiqəyə verilməlidir»): vacib hadisə saytın canlı
+# lentinə düşən kimi hesablarda kart. Döngü sürətli dövrədən ayrıdır: 20 saniyədən bir dəqiqəlik kanala gedən yerli faylı
+# (latest.az.json) son-deqiqe.cjs yoxla ilə oxuyur — şəbəkə sorğusu yoxdur, ən çox 15 s. Namizəd varsa son-deqiqe.yml-i dispatch edir
+# (gordu: saytda göründüyü an, gecikmə ondan sayılır). Seçimin özü, vəziyyət, açarlar və paylaşım iş axınındadır; təkrar hadisəni o
+# buraxır. Söndürmək: Variables SON_DEQIQE=0 (iş heç nə paylaşmır).
+son_deqiqe_loop() {
+  local id mem="$STATE/son-deqiqe.json" lent="$WORK/data/latest.az.json"
+  command -v node >/dev/null 2>&1 || return 0
+  while :; do
+    if [ -f "$lent" ]; then
+      id="$(env -u GH_TOKEN -u GITHUB_TOKEN timeout -k 2 15 node "$REPO_DIR/.github/scripts/son-deqiqe.cjs" yoxla "$lent" "$mem" 2>/dev/null)"
+      if [ -n "$id" ] && ! gh_t workflow run son-deqiqe.yml --ref "$BRANCH" -f id="$id" -f gordu="$(date -u +%Y-%m-%dT%H:%M:%SZ)" >/dev/null 2>&1; then
+        rm -f "$mem"   # dispatch alınmadı: növbəti yoxlama yenə cəhd edir (iş təkrarı özü buraxır)
+      fi
+    fi
+    sleep 20
+  done
+}
+
 # Videolent (sahib 2026-11-20: «ən önəmli olan videoların daima yenilənməsidir», «çox sayda olmasıdır»): GitHub cron-u
 # x-yazici.yml-in «20 dəqiqədən bir»ini 2026-11-19 17:26 – 11-20 03:57 arası heç işlətmədi, lent 11 saat dayandı. İşi bu döngü
 # başladır: hər 20 dəqiqəlik pəncərədə (UTC dəqiqə 5, 25, 45-dən sonra) bir dəfə; əvvəlki iş hələ gedirsə və ya növbədədirsə yox.
@@ -674,6 +695,8 @@ arxiv_loop &
 ARXIV_PID=$!
 isit_loop &
 ISIT_PID=$!
+son_deqiqe_loop &
+SONDEQIQE_PID=$!
 # Etibarlı köməkçi yalnız sabit GitHub API ünvanından qayda faylını oxuyur. Mənbə/lent prosesləri açarı görmür.
 UPDATER_ROOT="$WORK" "$PY" "$REPO_DIR/.github/scripts/editorial_sync.py" --watch &
 EDITORIAL_PID=$!
