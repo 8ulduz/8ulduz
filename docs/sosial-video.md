@@ -307,6 +307,10 @@ Rəqiblərin çox baxılan 17 azərbaycanca Reels-ində diktor yoxdur. Onlarda o
 - faster-whisper «base» ilk 30 saniyəyə baxır: dil, ehtimal (az/tr ayrıca), VAD ilə nitqin uzunluğu və söz sayı.
 - Danışıq: ən az 2,5 s və 4 söz.
 - Whisper azərbaycanca ilə türkcəni qarışdırır. Ona görə Azərbaycan saytının videosunda «tr» 0,85-dən az əminliklə gəlirsə, azərbaycanca sayılır.
+- **Güclü xarici danışıq** (koordinator, 2026-11-30; iş 46350760548). Mareskanın ingiliscə mətbuat konfransında 9,1 s klipdə 7,8 s nitq, 25 söz var idi, amma Whisper «en 0.37» dedi. Əminlik həddi (0,7) keçilmədiyi üçün video «danışıq yoxdur» sayıldı və tərcüməsiz getdi. Yeni qayda:
+  - nitq ≥ 4 s, ≥ 12 söz və klipin ≥ 40%-i olanda, dil az/tr deyilsə, əminlik aşağı olsa da video qrup 2 sayılır (`GUCLU_*`);
+  - musiqi süzgəcinə (3 s, 6 söz uydurma mətn) və az/tr qarışığına toxunulmur.
+- **Xarici danışıq tərcüməsiz getmir** (`video-xeber.cjs`). Qrup 2-də oxunuş klipə sığmırsa, orijinal səs azərbaycanca yazı ilə gedir («altyazi» qolu kimi). Yazı da sığmırsa (məsələn, 9 s-lik klipdə başlıq və sonluqdan sonra yer qalmır) video hazırlanmır.
 - Hər videonun qrupu, qolu və ölçüsü jurnala («video: səs qrupu …»), video.json-a və video siyahısına (`state.sx`, 21 gün; FB/IG media nömrələri ilə) yazılır.
 - Yanlış təyinat bu jurnal sətirlərindən ölçülür (dil, az/tr ehtimalı, nitq saniyəsi).
 
@@ -541,6 +545,11 @@ Düzəlişlər:
   - Montajda üstə qoyulan yazı (düz, kadrın kənarına bərkidilmiş) səhnə deyil. Əşyanın loqosu «nişan» sayılmır.
   - Ölçü (iş 46298093087, real Gemini, 3 cəhd): yeni təlimatla proyektor 3/3 keçir, aktyor 3/3 saxlanır. Köhnə təlimatla da proyektor 3/3 keçdi: önizləmədəki rədd təsadüfi idi (həmin kadrlar, 4 sorğudan 1-i).
   - İkinci daimi nümunə: `tests/fixtures/ortuk-proyektor` (`numune.json` `"gozle": "kecir"`). PR-da qapı onu saxlasa iş qırmızıdır. Qapı hər iki tərəfə yoxlanır: yad örtüyü buraxmır, səhnəni yad saymır.
+- **Örtük üzün üstündədirsə təmizlənmiş sayılmır** (koordinator, 2026-11-30; iş 46350760548). Mareskanın videosunda «BEANYMAN SPORTS» nişanı mənbədə danışanın sağ gözünün üstündə idi (x 0,55–0,85, y 0,16–0,26; koordinat çevrilməsi düzgün idi). Bulanıq yama üzün yarısını örtdü və video getdi. İndi:
+  - tapma sorğusu eyni sorğuda üzlərin qutularını da qaytarır (`"uzler"`), əlavə Gemini sorğusu yoxdur;
+  - silinəcək qutunun ≥ 20%-i üzün üstündədirsə klip götürülmür, seçim növbəti namizədə keçir (`qerar`, `UZ_PAY`). Kəsim də kömək etmir, çünki üzü kəsərdi;
+  - üzlər bilinmirsə (Gemini cavab vermədi), kadrın orta-yuxarı hissəsinə (x 0,25–0,75, y 0,08–0,6) düşən və kadrın ≥ 1%-ni tutan yama rədd olunur;
+  - son qapı eyni həndəsəni `xeber.json` `ortuk.sil` və `ortuk.uzler` ilə Gemini-siz bir də yoxlayır.
 - **Gemini sərfi** (koordinator, 2026-11-30: pulsuz günlük hədd 18:17 UTC-də bitdi). Sorğuları kvota dəftəri (`gemini-say.cjs`) mərhələ ilə sayır: «yad örtük: tapma / montajdan əvvəl / son qapı».
   - Bir video adətən 3 sorğu xərcləyir: tapma 1, montajdan əvvəl 1, son qapı 1. Cavab JSON deyilsə və ya boşdursa, hər mərhələ bir dəfə təkrarlanır, ən çox 6 olur. Seçimdə rədd olunan hər namizəd üçün +2 (tapma və montajdan əvvəl).
   - PR-dakı nümunə addımı artıq sorğu xərcləmir (yuxarıda).
