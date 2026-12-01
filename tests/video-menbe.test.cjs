@@ -943,3 +943,24 @@ test("X: a speechless no-voice video with no extra facts gets its second sentenc
   assert.equal(x.kadr_cumle, "İt sürünün ətrafında qaçaraq qoyunları bir-bir qapıya doğru sürür.");
   assert.ok(logs.some(s => /X videosu: kadr cümləsi: «İt sürünün ətrafında qaçaraq qoyunları bir-bir qapıya doğru sürür\.»/.test(s)), logs.join(" | "));
 });
+
+// Ms. Rachel (iş 46660769576): 23 hissəyə 22 tərcümə — «say tutmur»; tərcümə ayrıca sorğu ilə bir dəfə (dunyaTercume).
+test("X: a translation whose segment count does not match gets one separate translation request; any other refusal is not retried", async () => {
+  const D = require("../.github/scripts/video-dil.cjs").dil();
+  const seqmentler = [{ b: 0, s: 5, m: "As a preschool teacher I have seen children treated differently because of their names." }, { b: 5, s: 11, m: "Every child deserves to feel welcome in the classroom." }, { b: 11, s: 17, m: "We should learn about each other's cultures." }];
+  const cavablar = [
+    { elave: "O, bağça müəllimi kimi uşaqlara adlarına görə fərqli münasibət göstərildiyini gördüyünü deyib. Onun sözlərinə görə, hər uşaq sinifdə özünü xoş qarşılanmış hiss etməlidir.",
+      basliq: "", tercume: ["Bağça müəllimi kimi uşaqlara adlarına görə fərqli münasibət göstərildiyini görmüşəm.", "Hər uşaq sinifdə özünü xoş qarşılanmış hiss etməlidir."] },
+    { tercume: ["Bağça müəllimi kimi uşaqlara adlarına görə fərqli münasibət göstərildiyini görmüşəm.", "Hər uşaq sinifdə özünü xoş qarşılanmış hiss etməlidir.", "Biz bir-birimizin mədəniyyətini öyrənməliyik."] },
+  ];
+  let n = 0;
+  const f = async url => (/models\?pageSize/.test(url) ? { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) }
+    : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(cavablar[Math.min(n++, 1)]) }] } }] }) });
+  const c = { id: VD.xId("2127477400355422401"), c: "Uşaq bloqeri Ms. Rachel adlarına görə uşaqlara fərqli münasibətə qarşı çıxıb", x: { id: "2127477400355422401", a: "CollinRugg", n: "Collin Rugg" } };
+  const logs = [];
+  const m = await VD.xMetn(c, { env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: f, policy: () => false, log: s => logs.push(s), D, esli: "Ms. Rachel speaks about children and names in the classroom", yazi: seqmentler.map(s => s.m).join(" "), yaziDil: "en", seqmentler });
+  assert.ok(m.tercume, JSON.stringify(m) + " | " + logs.join(" | "));
+  assert.equal(m.tercume.seqmentler.length, 3);
+  assert.ok(n >= 2, "mətn sorğusu + bir ayrıca tərcümə sorğusu (dil düzəlişi ola bilər)");
+  assert.ok(logs.some(s => /sayı tutmur \(2\/3\) — tərcümə ayrıca sorğu ilə bir dəfə/.test(s)), logs.join(" | "));
+});
