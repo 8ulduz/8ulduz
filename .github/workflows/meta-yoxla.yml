@@ -30,4 +30,4 @@ jobs:
           sleep 1
           CHROME="$(command -v google-chrome || command -v chromium)"
           echo "=== main (indi)"; CHROME="$CHROME" node .github/scripts/speed.cjs http://localhost:8080/ --budget 2>&1 | grep -E 'SLAYD|slayd|^cold +ana' | head -40 || true
-          echo "=== PR eb2fc27"; CHROME="$CHROME" node pr/.github/scripts/speed.cjs http://localhost:8081/ --budget 2>&1 | grep -E 'SLAYD|slayd|^cold +ana' | head -40 || true
+          echo "=== main, SPEED_IMG_LIVE=1 (tutmasız)"; SPEED_IMG_LIVE=1 CHROME="$CHROME" node .github/scripts/speed.cjs http://localhost:8080/ --budget 2>&1 | grep -E 'SLAYD|slayd|^cold +ana' | head -40 || true

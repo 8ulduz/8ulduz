@@ -365,10 +365,10 @@ async function browser() {
     const bf = [], navs = []; // bfcache səbəbləri; əsas çərçivənin naviqasiyaları (type: BackForwardCacheRestore = keşdən qayıdış)
     c.on(m => {
       if (m.sessionId !== s) return;
-      if (m.method === "Network.requestWillBeSent") { if (!net.reqs.has(m.params.requestId)) net.reqs.set(m.params.requestId, { url: m.params.request.url, bytes: 0, ini: m.params.initiator?.type, t: m.params.type }); }
+      if (m.method === "Network.requestWillBeSent") { if (!net.reqs.has(m.params.requestId)) net.reqs.set(m.params.requestId, { url: m.params.request.url, bytes: 0, ini: m.params.initiator?.type, t: m.params.type, ts: m.params.timestamp, st: (m.params.initiator?.stack?.callFrames || []).slice(0, 2).map(c => c.functionName + "@" + c.lineNumber).join("<") }); }
       else if (m.method === "Network.requestServedFromCache") { const r = net.reqs.get(m.params.requestId); if (r) r.cached = true; }
       else if (m.method === "Network.responseReceived") { const r = net.reqs.get(m.params.requestId); if (r) { r.status = m.params.response.status; r.type = m.params.type; } if (r && (m.params.response.fromDiskCache || m.params.response.fromPrefetchCache || m.params.response.fromServiceWorker)) r.cached = true; }
-      else if (m.method === "Network.loadingFinished") { const r = net.reqs.get(m.params.requestId); if (r) { r.bytes = m.params.encodedDataLength || imgLocal.get(m.params.requestId) || 0; if (!r.bytes) r.cached = true; if (!r.cached && !imgLocal.has(m.params.requestId) && r.url.startsWith("https://img.8ulduz.az/")) imgStat.net++; } }
+      else if (m.method === "Network.loadingFinished") { const r = net.reqs.get(m.params.requestId); if (r) { r.te = m.params.timestamp; r.bytes = m.params.encodedDataLength || imgLocal.get(m.params.requestId) || 0; if (!r.bytes) r.cached = true; if (!r.cached && !imgLocal.has(m.params.requestId) && r.url.startsWith("https://img.8ulduz.az/")) imgStat.net++; } }
       else if (m.method === "Page.backForwardCacheNotUsed") bf.push(m.params);
       else if (m.method === "Page.frameNavigated" && !m.params.frame.parentId) navs.push({ url: m.params.frame.url, type: m.params.type, at: Date.now() });
       else if (m.method === "Fetch.requestPaused") (/^https:\/\/img\.8ulduz\.az\//.test(m.params.request.url) ? imgPaused : zolaqPaused)(m.params);
@@ -457,7 +457,7 @@ async function browser() {
       const m = await evaluate(READ);
       if (key === "lcp") shown = m.lcp;
       const r = { first: shown, ...m, requests: net.count(), bytes: net.bytes(), heroLoads: hero ? net.hero(hero) : null };
-      if (hero) for (const q of net.reqs.values()) if (heroKey(q.url) === hero) console.log(`SLAYD ${hash || "/"}: ${q.url.slice(0, 220)} status=${q.status} cached=${!!q.cached} bytes=${q.bytes} ini=${q.ini} type=${q.t}`);
+      if (hero) for (const q of net.reqs.values()) if (heroKey(q.url) === hero) console.log(`SLAYD ${hash || "/"}: ${q.url.slice(0, 220)} status=${q.status} cached=${!!q.cached} bytes=${q.bytes} ini=${q.ini} type=${q.t} basla=${q.ts} bitdi=${q.te} stack=${q.st}`);
       r.fcpAfterCss = num(m.fcp) && num(m.cssEnd) ? m.fcp - m.cssEnd : null;
       if (fallback) r.fallback = true;
       return r;
