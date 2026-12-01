@@ -771,7 +771,7 @@ class ReelAnswerTest(unittest.TestCase):
         p = xy.REELS_PROMPT.format(n=12, items="- x")
         for word in ("lüks avtomobilin qəzası", "polis tərəfindən saxlanılması", "İslam və ərəb dili", "çiyələk", "çoban itinin",   # sahibin 5 seçimi
                      "WWE", "NBA", "beysbol",                                                                                       # bugünkü zəif X videoları
-                     "Rusiyanın daxili mövzuları", "Türkiyənin daxili siyasəti", "Heyvan, təbiət və kosmos yalnız insan işinin",     # sahibin qaydaları
+                     "Rusiyanın daxili mövzuları", "Türkiyənin daxili siyasəti", "sənədli kadrı ən çoxu 3",                       # sahibin qaydaları
                      "qəza", "ekstremal", "polis və cinayət", "insan hekayəsi", "tanınmış adam", "fırıldaq", "xarici futbol", "avto yarış",
                      "konsert", "Türkiyədən viral", "texnologiya", "şəhər və məişət", "hava hadisəsi", "ordu", "idmançının",        # 15 istiqamət
                      "MƏZMUNA bax", "qırx videodan birinə", '"m": <1–5>, "ms": "<səbəb>"'):
@@ -779,7 +779,7 @@ class ReelAnswerTest(unittest.TestCase):
         self.assertNotIn("{maraq}", p)
         src = (ROOT / ".github" / "scripts" / "x_yazici.py").read_text(encoding="utf-8")
         self.assertIn("MARAQ_NOVBE[:] = maraq_novbe(reels, now) if az else []", src, "AZ_MARAQ=0: bal da soruşulmur")
-        self.assertIn('or az != doc.get("az") or balli:', src, "yalnız bal dəyişəndə də növbə faylı yazılır")
+        self.assertIn('or az != doc.get("az") or balli or duzelen:', src, "yalnız bal (və ya yenidən yazılan izah) dəyişəndə də növbə faylı yazılır")
         self.assertEqual(src.count("ask_gemini(REELS_PROMPT"), 1, "bal üçün ayrıca sorğu yoxdur")
         # 2026-12-01, canlıda: model seçim etməyəndə və edəndə də «Qiymətləndir» siyahısını buraxdı (0/60), seçdiyi 10 videonun hamısına 4 verdi.
         self.assertNotIn("Uyğun video yoxdursa boş siyahı qaytar.", p, "boş seçim balları buraxmağa icazə deyil")
@@ -808,3 +808,58 @@ class ReelAnswerTest(unittest.TestCase):
         with mock.patch.dict(xy.os.environ, {"GEMINI_API_KEY": "k"}), mock.patch.object(xy, "ask_gemini", return_value=cut):
             self.assertEqual(xy.pick_reels([tamir, gs], 6), [tamir["id"]], "kəsik cavabda ehtiyat yoluna keçilmir")
         self.assertEqual(xy.REEL_META[tamir["id"]], {"sinif": "u", "c": "Usta qırılmış plastik borunu lehimlə bərpa edir"})
+
+
+class VideolentQusurTest(unittest.TestCase):
+    """Koordinator, 2026-12-01 (Videolent canlı qüsurları): türkcə izah lentə düşməsin — silinən izah eyni sorğuda azərbaycanca yenidən
+    yazdırılır; mətn kadrı demirsə izah yazılmır; sahibin 14 seçimi maraq balında müsbət nümunədir."""
+
+    def test_a_removed_turkish_caption_is_rewritten_in_the_same_request(self):
+        from unittest import mock
+        t = lambda h: (NOW - datetime.timedelta(hours=h)).isoformat(timespec="seconds")
+        rows = [{"id": "2127752929318993967", "handle": "bosunatiklama", "at": t(3), "v": 474397, "cd": 1,
+                 "src": ["Muş'ta oto galerinin önündeki araçlarla fotoğraf çekip yoluna devam eden aileye araba hediye edilecek."]},
+                {"id": "2", "at": t(3), "v": 900, "cd": 3, "src": ["x"]}, {"id": "3", "at": t(3), "v": 800, "cd": 1, "c": "var", "src": ["x"]},
+                {"id": "4", "at": t(50), "v": 700, "cd": 1, "src": ["x"]}, {"id": "5", "at": t(3), "v": 600, "src": ["x"]},
+                {"id": "6", "at": t(3), "v": 999, "cd": 2, "src": ["y"]}, "pozuq"]
+        self.assertEqual([r["id"] for r in xy.izah_novbe(rows, NOW)], ["2127752929318993967", "6"],
+                         "izahı silinmiş, 48 saat, cd < 3, ən çox baxılan əvvəl")
+        tamir = xy.candidate("TamirveTadilat", post(author={"screen_name": "TamirveTadilat"}, id="2123096874748186941"), set(), NOW)
+        answer = json.dumps([{"id": tamir["id"], "s": "usta", "c": "Usta qırılmış plastik borunu lehimlə bərpa edir", "m": 4},
+                             {"id": "2127752929318993967", "c": "Muşda avtosalonun önündə şəkil çəkdirən ailəyə maşın hədiyyə ediləcək", "m": 5}],
+                            ensure_ascii=False)
+        sent = []
+        xy.IZAH_NOVBE[:] = [rows[0]]
+        xy.IZAH_YENI.clear()
+        xy.MARAQ_BAL.clear()
+        try:
+            with mock.patch.dict(xy.os.environ, {"GEMINI_API_KEY": "k"}), \
+                 mock.patch.object(xy, "ask_gemini", side_effect=lambda p, k, n, lite=False: sent.append(p) or answer):
+                self.assertEqual(xy.pick_reels([tamir], 6), [tamir["id"]], "yenidən yazılan video seçimə qatılmır")
+            self.assertEqual(len(sent), 1, "ayrıca sorğu yoxdur")
+            self.assertIn("Azərbaycan dilində izah yaz (bu videoları seçmə; əvvəlki izah türkcə idi", sent[0])
+            self.assertIn("- id 2127752929318993967, hesab @bosunatiklama: Muş'ta oto galerinin", sent[0])
+            self.assertEqual(xy.IZAH_YENI, {"2127752929318993967": "Muşda avtosalonun önündə şəkil çəkdirən ailəyə maşın hədiyyə ediləcək"})
+            self.assertEqual(xy.MARAQ_BAL["2127752929318993967"], {"mq": 5}, "eyni element balı da daşıya bilər")
+        finally:
+            xy.IZAH_NOVBE[:] = []
+            xy.IZAH_YENI.clear()
+            xy.MARAQ_BAL.clear()
+        src = (ROOT / ".github" / "scripts" / "x_yazici.py").read_text(encoding="utf-8")
+        self.assertIn("if c and not xm.izah_check(c) and not xm.turkce(c):", src, "yeni izah da yoxlamadan keçir")
+        self.assertIn('elif k == "c" and k in row and xm.turkce(row[k]):', src, "yeni seçilən videonun türkcə izahı düşür")
+        wf = (ROOT / ".github" / "workflows" / "x-yazici.yml").read_text(encoding="utf-8")
+        step = wf.index("run: node .github/scripts/videolent-yoxla.cjs oz_x.json")
+        self.assertLess(wf.index("run: python -u .github/scripts/x_yazici.py"), step)
+        self.assertLess(step, wf.index("Növbəni x-novbe budağına göndər"), "yoxlama növbə göndərilməzdən əvvəl")
+
+    def test_the_caption_rules_and_the_owners_fourteen_picks(self):
+        p = xy.REELS_PROMPT.format(n=12, items="- x")
+        for word in ("İzah YALNIZ Azərbaycan dilindədir", "türk paylaşımının mətnini köçürmə", "Sən videonu görmürsən",
+                     "He turned a major repair to a minor repair", "boş qalsın", "izah deyil",
+                     # sahibin 14 seçimi (2026-12-01 axşam): usta işi, qeyri-adi texnika və elm, polis və qəza, futbol, insan hekayəsi, heyvan
+                     "boru və laminat təmiri", "bacanı", "mikroskop altında", "Praqada", "polis dronunun", "Oklahomada",
+                     "dəmiryol keçidində ilişən Lamborghini", "Premyer Liqanın", "Muşda avtosalonun", "pişiklərin", "pumanın",
+                     "vəhşi heyvanla gözlənilməz qarşılaşma"):
+            self.assertIn(word, p, word)
+        self.assertNotIn("Heyvan, təbiət və kosmos yalnız insan işinin", p, "sahibin seçimlərindən sonra heyvan da yüksək bal ala bilər")

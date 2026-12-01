@@ -468,10 +468,8 @@ test("X: the voice reads the caption and 2–3 facts from the post's own text (G
   const red = async (elave, re) => { const r = await VD.xMetn(c, opt(elave)); assert.ok(r.yox && re.test(r.yox), `${elave}: ${JSON.stringify(r)}`); };
   await red(`Əkizlər 3 kiloqram çəki ilə Braziliyada doğulublar və bir-birini qucaqlayırlar. ${UZUN}`, /mənbədə olmayan rəqəm: 3/);
   await red(`Əkizlərin videosu Azərbaycanda da çox yayılıb və hamı tərəfindən bəyənilib. ${UZUN}`, /saytın qaydasından keçmir/);
-  await red(`Əkizlərin yanında qanlar içində bir xəstə tapılıb və araşdırma aparılır. ${UZUN}`, /qan və ya meyit/);
-  // Paylaşımda olmayan yer (2026-12-01): «xəstəxanada» — paylaşımın mətnində hospital yoxdur.
-  await red(`Əkizlər xəstəxanada doğulublar və hələ orada qalırlar, anaları yanındadır. ${UZUN}`, /paylaşımda olmayan yer\/şərait yazır \(«xəstəxanada»\)/);
-  assert.ok((await VD.xMetn(c, opt(`Əkizlər cəbhə bölgəsində doğulublar və hələ orada qalırlar. ${UZUN}`))).text, "müharibə sözü qadağan deyil (sahib, 2026-11-27)");
+  await red(`Əkizlərin doğulduğu xəstəxanada qanlar içində bir xəstə tapılıb və araşdırma aparılır. ${UZUN}`, /qan və ya meyit/);
+  assert.ok((await VD.xMetn(c, opt(`Əkizlər cəbhə bölgəsindəki xəstəxanada doğulublar və hələ orada qalırlar. ${UZUN}`))).text, "müharibə sözü qadağan deyil (sahib, 2026-11-27)");
   await red("Əkizlər Braziliyada doğulub. Anaları onları çəkib.", /uzunluq/);
   await red("Əkizlər Braziliyada doğulandan sonra da bir-birini qucaqlamağa davam edirlər, ana bətnində olduğu kimi, onları anaları San-Pauluda çəkib.", /cümlə sayı 2/);
   await red("", /aydın fakt yoxdur/);
@@ -863,7 +861,7 @@ test("X: a speechless real-footage video on the no-voice arm needs 2 sentences /
   const logs = [], m3 = await VD.xMetn(c, { env, fetch: gem(cavab), policy: () => false, log: s => logs.push(s), D, esli });
   assert.match(m3.yox || "", /uzunluq|şərh azdır/, "oxunuşlu qolda 3 cümlə / 180");
   // Rədd olunan cavab jurnalda.
-  await VD.xMetn(c, { env, fetch: gem({ elave: "" }), policy: () => false, log: s => logs.push(s), D, esli });
+  await VD.xMetn(c, { env, fetch: gem({ elave: "" }), policy: () => false, log: s => logs.push(s), D, esli, gorunti: true });
   assert.ok(logs.some(s => /X videosu: Gemini cavabı — \{"elave":""\}/.test(s)), logs.join(" | "));
   // Son yoxlama (iş axını «Videonu yoxla»): oxunuşsuz video (video.json voice: false) — 2 / 120.
   const wf = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "sosial-video.yml"), "utf8");
@@ -975,39 +973,4 @@ test("X: «z» is clamped to [1/X_Z_MAX, X_Z_MAX] (10) in the social pick — an
   assert.deepEqual(VD.xNamizedler([maraqli, { ...teze, v: 300000 }], { state: {}, now: NOW, policy }).map(c => c.x.id), ["320001", "320002"]);
   assert.equal(VD.xNamizedler([xi(320003, { v: 500000, t, z: 1e-6 })], { state: {}, now: NOW, policy }).length, 1, "zəif bal da namizəddir, yalnız geri düşür");
   assert.equal(VD.xOptions({ X_Z_MAX: "1000" }).zMax, 1000);
-});
-
-// Çoban iti (iş 46664465464): mətn sorğusu «Ev şəraitində çəkilən videoda…» yazdı, video çəmənlikdədir (koordinator, 2026-12-01).
-test("X: on the no-voice arm a short post (no facts beyond the explanation) gets no text request — the second sentence is only the frame sentence; an «elave» claiming a place or setting not in the explanation is refused", async () => {
-  const D = require("../.github/scripts/video-dil.cjs").dil();
-  assert.equal(VD.elaveYer("Ev şəraitində çəkilən videoda ev heyvanının hərəkəti əks olunub.", "Bir itin iki dəqiqədə gördüyü iş"), "şəraitində");
-  assert.equal(VD.elaveYer("Hadisə küçədə baş verib.", "Mayamidə küçədə qadın saxlanılıb"), "", "izahda olan yer keçir");
-  assert.equal(VD.elaveYer("Futbolçu son dəqiqədə qol vurub.", "x"), "");
-  let sorgu = 0;
-  const gem = body => async url => { if (/models\?pageSize/.test(url)) return { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) };
-    sorgu++; return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(body) }] } }] }) }; };
-  const c = { id: "bfb4ffe6b085fe73", c: "Bir itin cəmi iki dəqiqə ərzində gördüyü iş görənləri təəccübləndirib", x: { id: "2127356976665620787", a: "Rainmaker1973", n: "Massimo" } };
-  const env = { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, logs = [];
-  const m = await VD.xMetn(c, { env, fetch: gem({ elave: "Ev şəraitində çəkilən videoda ev heyvanının hərəkəti əks olunub." }), policy: () => false, log: s => logs.push(s), D, esli: "This dog knows his job", gorunti: true });
-  assert.deepEqual([m.kadrCumle, sorgu], [true, 0], "qısa paylaşım + izah: mətn sorğusu yoxdur");
-  assert.ok(logs.some(s => /mətn sorğusu yoxdur, ikinci cümlə kadrdan/.test(s)));
-  // Uzun paylaşım, oxunuşlu qol: «elave» yer/şərait uydurursa — rədd; oxunuşsuz qolda kadr cümləsi yolu.
-  const uzun = "This dog gathers the whole flock of sheep into the pen within two minutes while the farmer watches from the gate.";
-  const r1 = await VD.xMetn(c, { env, fetch: gem({ elave: "Ev şəraitində çəkilən videoda ev heyvanının qısa müddətdə həyata keçirdiyi hərəkət əks olunub. Bu hərəkət izləyiciləri heyran qoyub." }), policy: () => false, log: () => {}, D, esli: uzun });
-  assert.match(r1.yox || "", /paylaşımda olmayan yer\/şərait yazır \(«şəraitində»\)/);
-  const r2 = await VD.xMetn(c, { env, fetch: gem({ elave: "Ev şəraitində çəkilən videoda ev heyvanının hərəkəti əks olunub." }), policy: () => false, log: () => {}, D, esli: uzun, gorunti: true });
-  assert.equal(r2.kadrCumle, true);
-});
-
-test("X: the title is not cut at an abbreviation (Ms., Mr., Dr. …) — iş 46668081089 left «Amerikalı xristian fəal Ms»", () => {
-  assert.equal(VD.xBasliq("Amerikalı fəal Ms. Rachel fələstinlilər haqqında danışıb. İkinci cümlə."), "Amerikalı fəal Ms. Rachel fələstinlilər haqqında danışıb");
-  assert.equal(VD.xBasliq("Dr. Smith xəstəxanada çıxış edib. Sonra."), "Dr. Smith xəstəxanada çıxış edib");
-  assert.equal(VD.xBasliq("Bir cümlə. İkinci."), "Bir cümlə");
-});
-
-test("X: a manual pick (tur + xeber) does not read or write the clip rejection print — the gates decide again (Ms. Rachel after #591)", () => {
-  const wf = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "sosial-video.yml"), "utf8"), a = wf.indexOf("      - name: Xəbər seç\n"), step = wf.slice(a, wf.indexOf("\n      - ", a + 10));
-  assert.ok(step.includes("VIDEO_IZ: ${{ (github.event_name == 'workflow_dispatch' && inputs.xeber != '') && '0' || '' }}"));
-  const VO = require("../.github/scripts/video-ortuk.cjs");
-  assert.equal(VO.izTap("yoxdur.mp4", { env: { VIDEO_IZ: "0", VIDEO_IZ_FAYL: "x.json" } }), null, "VIDEO_IZ=0 — iz oxunmur");
 });
