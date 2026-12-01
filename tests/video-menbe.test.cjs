@@ -364,7 +364,7 @@ test("X: the most-watched recent videos, weighted by the Instagram directions, l
   assert.deepEqual(VD.xNamizedler(items, { state: { xv: { [VD.xId("100001")]: NOW / 1000 } }, now: NOW, policy, o: ESKI }).map(c => c.x.id), ["100003", "100002", "100004"]);
   // Təzəlik (koordinator, 2026-11-29): son 12 saat, sıra baxış sürətinə görə (baxış/saat); əvvəlki qayda X_SIRA=baxis, X_MAX_SAAT=36.
   // 2026-11-30 (koordinator): təzəlik — 180 dəqiqədən (DX_YAS_DEQ) köhnə X videosu getmir; VIDEO_TEZE=0 — əvvəlki 12 saat.
-  assert.deepEqual(VD.xOptions({}), { on: true, perDay: 12, gapMin: 60, minV: 100000, maxAgeH: 12, sira: "suret", dxDeq: 180, suretMin: 25000, gundemBaxis: 1000000, gundemSaat: 24, hovuzSaat: 48, hovuzMin: 20000 });
+  assert.deepEqual(VD.xOptions({}), { on: true, perDay: 12, gapMin: 60, minV: 100000, maxAgeH: 12, sira: "suret", dxDeq: 180, suretMin: 25000, gundemBaxis: 1000000, gundemSaat: 24, hovuzSaat: 48, hovuzMin: 20000, zMax: 10 });
   assert.equal(VD.xOptions({ VIDEO_TEZE: "0" }).dxDeq, 0);
   assert.equal(VD.xOptions({ VIDEO_TEZLIK: "kohne" }).dxDeq, 0);
   assert.deepEqual([VD.xOptions({ VIDEO_TEZLIK: "kohne" }).perDay, VD.xOptions({ VIDEO_TEZLIK: "kohne" }).gapMin], [6, 120]);
@@ -963,4 +963,14 @@ test("X: a translation whose segment count does not match gets one separate tran
   assert.equal(m.tercume.seqmentler.length, 3);
   assert.ok(n >= 2, "mətn sorğusu + bir ayrıca tərcümə sorğusu (dil düzəlişi ola bilər)");
   assert.ok(logs.some(s => /sayı tutmur \(2\/3\) — tərcümə ayrıca sorğu ilə bir dəfə/.test(s)), logs.join(" | "));
+});
+
+// z-nin həddi (audit-axin, 2026-12-01: maraq balı pillə kimi 1e-6 … 1e6): sosial seçimdə [1/10, 10].
+test("X: «z» is clamped to [1/X_Z_MAX, X_Z_MAX] (10) in the social pick — an interesting video leads, a fresh strong one is not shut out", () => {
+  const t = new Date(NOW - 3600e3).toISOString(), policy = () => false;
+  const maraqli = xi(320001, { a: "TMZ", m: "kino", v: 100000, t, z: 1e6 }), teze = xi(320002, { a: "NBA", m: "idman", v: 2000000, t });
+  assert.deepEqual(VD.xNamizedler([maraqli, teze], { state: {}, now: NOW, policy }).map(c => c.x.id), ["320002", "320001"], "10 qat: 20× baxış fərqini bağlamır");
+  assert.deepEqual(VD.xNamizedler([maraqli, { ...teze, v: 300000 }], { state: {}, now: NOW, policy }).map(c => c.x.id), ["320001", "320002"]);
+  assert.equal(VD.xNamizedler([xi(320003, { v: 500000, t, z: 1e-6 })], { state: {}, now: NOW, policy }).length, 1, "zəif bal da namizəddir, yalnız geri düşür");
+  assert.equal(VD.xOptions({ X_Z_MAX: "1000" }).zMax, 1000);
 });

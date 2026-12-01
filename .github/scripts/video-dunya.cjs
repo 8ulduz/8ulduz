@@ -398,7 +398,10 @@ function xOptions(env = process.env, D = dil()) {
     // namizədlərinin əsas mənbəyidir. Sıra: baxış sürəti × hesabın öz medianına nisbətin kökü (kiçik hesabın güclü videosu da çıxsın;
     // 0,5–10) × mövzu × istiqamət × təzəlik (48 saat horizontu). Ölçü (01.12 15:00): 48 saatın 737 videosu deterministik qapılardan
     // keçir; TMZ 2-ci, Ms. Rachel 18-ci, bu günün WWE/basketbol videoları 28–114-cü olardı. X_HOVUZ_SAAT=0 — əvvəlki qayda (180 dəq + gündəm).
-    hovuzSaat: dxDeq ? num(env.X_HOVUZ_SAAT, 48) : 0, hovuzMin: num(env.X_HOVUZ_MIN_BAXIS, 20000) };
+    hovuzSaat: dxDeq ? num(env.X_HOVUZ_SAAT, 48) : 0, hovuzMin: num(env.X_HOVUZ_MIN_BAXIS, 20000),
+    // z-nin həddi (audit-axin, 2026-12-01: z-yə Gemini-nin maraq balı pillə kimi qatılır — 1 → 1e-6 … 5 → 1e6): sosial seçimdə z [1/X_Z_MAX, X_Z_MAX]
+    // (10) aralığındadır — maraqlı video öndə, amma təzə güclü video (isti hesab, z-siz) və zəif balın yaxşı sürəti tamam bağlanmır.
+    zMax: Math.max(1, num(env.X_Z_MAX, 10)) };
 }
 function xDue(state, now, o) {
   if (!o.on) return "X videosu söndürülüb (X_VIDEO=0)";
@@ -442,7 +445,7 @@ function xNamizedler(items, { state = {}, now = Date.now(), policy, o = xOptions
     // Azərbaycan çəkisi (audit-axin, 2026-12-01; data/reels.json «z» — oz_x.reels: öyrənilmiş mövzu × hesab × yerli siqnal): varsa mövzu
     // əmsalının yerinə; yoxdursa əl ilə yazılmış x.movzular. k > 0 qapısı (mövzu icazəsi) dəyişmir.
     // z öyrənilmiş istiqamət çəkisini də daşıyır (audit-axin, 2026-12-01: «bir bal, iki istifadəçi»): z olanda ist.emsal ikinci dəfə vurulmur.
-    const bal = Number(x.v) * (Number(x.z) > 0 ? Number(x.z) : k * (ist?.emsal || 1));
+    const bal = Number(x.v) * (Number(x.z) > 0 ? Math.min(o.zMax || 10, Math.max(1 / (o.zMax || 10), Number(x.z))) : k * (ist?.emsal || 1));
     // Təzəlik (DX_YAS_DEQ): erkən siqnal — baxış sürəti faktiki yaşla (ən az 30 dəq), yaşın çəkisi ilə. Ölçü (27–30.11, data/reels.json
     // tarixçəsi, 601 video): siyahıya ilk düşəndə sürət son baxışın sırasını Spearman 0,62 ilə deyir (ilk baxış sayı 0,59); son baxışa görə
     // ilk 10%-in 41/61-i ilk sürətə görə üst 25%-dədir. Əvvəlki «baxış ÷ max(1 saat, yaş)» 12 saatlıq yığılmış videonu öndə saxlayırdı.
