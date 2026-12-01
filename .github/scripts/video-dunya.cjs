@@ -771,6 +771,8 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59 } = {}) {
   const sebebler = [];
   for (const it of acik) {
     const e = sq[it.id] || {};
+    // dayan: element növbədə qalır, sınanmır (koordinator, 2026-12-01 — Muş: azyaşlı qapısı 0,47/0,45, sahibin cavabı gözlənilir).
+    if (it.dayan) { sebebler.push(`${it.id}: dayandırılıb — ${it.dayan}`); continue; }
     if (Number(it.dur) > maxS) { sebebler.push(`${it.id}: klip ${it.dur} s — montaj bütöv ${maxS} s göstərir`); continue; }
     if (e.tr === gun) { sebebler.push(`${it.id}: Türkiyə payı bu gün dolub`); continue; }
     if ((e.n || e.gec) && sec - Number(e.t) < SAHIB_ARA_DEQ * 60) { sebebler.push(`${it.id}: ${e.gec && !e.n ? "müvəqqəti xəta" : `${e.n}-ci cəhd`} ${Math.round((sec - e.t) / 60)} dəq əvvəl alınmadı`); continue; }

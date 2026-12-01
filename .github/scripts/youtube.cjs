@@ -109,6 +109,10 @@ function options(env = process.env) {
     // Sahibin seçimi (video.json sahib: 1; koordinator, 2026-12-01 — sahibin 29.11 qərarı: «getsin, xəbərdarlıq gəlsə dayandırarıq»):
     // Shorts-un öz həddinə (3 dəqiqə) qədər. Content ID iddiası xəbərdarlıq deyil — video bloklanır; bloklanan jurnala yazılır (hesabDurum).
     sahibMaxS: Math.max(1, Math.min(num(env.YOUTUBE_SAHIB_MAX_S, 180), 180)),
+    // Əl ilə sonradan göndərmə (video-yeniden.yml, YOUTUBE_EL=1; koordinator, 2026-12-01 — sahib: «bütün hesablarda»): operatorun seçdiyi
+    // hazır video — yaş, növün ötürülməsi (atla), növbə ritmi və ara gözlənmir, Shorts 3 dəqiqəyədək; kanalın 24 saatlıq həddi, gündəlik
+    // hədd, təkrar, siqnal dayanması, saytın qaydası və yad video yoxlaması qalır.
+    el: env.YOUTUBE_EL === "1",
     category: /^\d{1,3}$/.test(env.YOUTUBE_CATEGORY || "") ? env.YOUTUBE_CATEGORY : "25",   // 25 = News & Politics
     notify: env.YOUTUBE_NOTIFY !== "0",
     atla: new Set(String(env.YOUTUBE_ATLA ?? "").trim() === "" ? ATLA.split(",") : String(env.YOUTUBE_ATLA).split(/[\s,]+/).filter(x => x && x !== "-")),
@@ -496,14 +500,14 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     // paylaşımın vaxtıdır (hesab videosu 7 günlük paylaşımdan da seçilir) — video bu dövrədə hazırlanıb, yaşa düşmür (2026-11-30:
     // «12 saatdan köhnədir» ilə 4 hesab videosu getməmişdi).
     const at = Date.parse(m.createdAt || "") || (YAS_NOV.has(kindOf(m)) ? Date.parse(m.publishedAt || "") : 0) || now;
-    if (!m.sinaq && now - at > opt.maxAgeH * 3600e3) { res.skipped.push([id, "köhnədir"]); ctx.log(`youtube: ötürülür (${opt.maxAgeH} saatdan köhnədir) — ${name}`); continue; }
+    if (!m.sinaq && !opt.el && now - at > opt.maxAgeH * 3600e3) { res.skipped.push([id, "köhnədir"]); ctx.log(`youtube: ötürülür (${opt.maxAgeH} saatdan köhnədir) — ${name}`); continue; }
     let buf;
     try { buf = fs.readFileSync(v.file); } catch { res.skipped.push([id, "fayl oxunmadı"]); continue; }
-    const why = foreignReason(m, buf, reels) || policyReason(m, policy) || atlaReason(m, opt) || hesabReason(m, env, state.dur) || shortsReason(mp4Info(buf), m.sahib ? { ...opt, maxS: opt.sahibMaxS } : opt);
+    const why = foreignReason(m, buf, reels) || policyReason(m, policy) || (opt.el ? "" : atlaReason(m, opt)) || hesabReason(m, env, state.dur) || shortsReason(mp4Info(buf), m.sahib || opt.el ? { ...opt, maxS: opt.sahibMaxS } : opt);
     if (why) { res.skipped.push([id, why]); ctx.log(`youtube: ötürülür (${why}) — ${name}`); continue; }
     const h = "h:" + sha(buf), t = titleKey(m.title);
     if (posted[h] || (!m.sinaq && posted[t])) { ctx.log(`youtube: bu video (və ya bu başlıq) artıq yüklənib — ${name}`); continue; }
-    list.push({ id, m, buf, at, h, t, name, prio: m.sinaq ? 2 : kindOf(m) === "icmal" ? 1 : 0, pille: pilleOf(m), yer: YERLI.has(novOf(m)) ? 1 : 0 });
+    list.push({ id, m, buf, at, h, t, name, prio: m.sinaq ? 2 : kindOf(m) === "icmal" ? 1 : 0, pille: opt.el ? 0 : pilleOf(m), yer: YERLI.has(novOf(m)) ? 1 : 0 });
   }
   if (!list.length) { ctx.log(`youtube: yüklənəcək yeni video yoxdur${videos.length ? ` (${videos.length} fayl baxıldı)` : ""}`); return res; }
   list.sort((x, y) => y.prio - x.prio || x.pille - y.pille || y.yer - x.yer || y.at - x.at);

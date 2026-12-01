@@ -67,6 +67,11 @@ test("sahib queue: file order, posted items out, a failed try waits an hour, thr
   assert.equal(bos.item, null);
   assert.match(bos.sebeb, /1 video gözləyir — 5: mövzu «polis» — dalbadal getmir/);
   assert.deepEqual(VD.sahibNovbe({}, NOW, { items: [] }), { item: null, qalan: 0, sebeb: "" });
+  // dayan: növbədə qalır, sınanmır, cəhd sayılmır.
+  const d = VD.sahibNovbe({}, NOW, { items: [it(7, { dayan: "sahibin cavabı gözlənilir" })] });
+  assert.deepEqual([d.item, d.qalan], [null, 1]);
+  assert.match(d.sebeb, /7: dayandırılıb — sahibin cavabı gözlənilir/);
+  assert.match(JSON.parse(fs.readFileSync(path.join(root, ".github", "video-sahib.json"), "utf8")).items.find(x => x.id === "2127752929318993967").dayan, /sahibin cavabı/, "Muş dayandırılıb");
 });
 
 test("sahib queue: the X path takes the item with our explanation even when it is not in data/reels.json — manual arm, second sentence from the frames, old rejection trace not read", async () => {
@@ -217,7 +222,7 @@ test("owner's picks: a temporary failure (Gemini quota, download) is retried wit
   assert.equal(YT.pilleOf({ kind: "x", sahib: 1 }), 1);
   assert.equal(YT.pilleOf({ kind: "x" }), 2);
   const tk = fs.readFileSync(path.join(root, ".github", "scripts", "tiktok.cjs"), "utf8");
-  assert.match(tk, /\.includes\(m\.kind\) && !m\.qaynar && !m\.sahib && !m\.sinaq && env\.TIKTOK_DUSTUR !== "0"/);
+  assert.match(tk, /\.includes\(m\.kind\) && !m\.qaynar && !m\.sahib && !m\.sinaq && !opt\.el && env\.TIKTOK_DUSTUR !== "0"/);
 });
 
 // 01.12, 19:22 (iş 46721145018): jurnala «bu dövrədə … video alınmadı» yazılırdı, əsl səbəb («kadr cümləsi alınmadı (Gemini cavab vermir)»)
@@ -230,4 +235,25 @@ test("sahib queue: the specific skip line is the reason, not the generic end-of-
   assert.equal(state.sq[ilk.id].n, undefined, "cəhd sayılmır");
   assert.match(state.sq[ilk.id].gec, /kadr cümləsi alınmadı \(Gemini cavab vermir\)/);
   assert.ok(logs.some(s => /müvəqqəti xəta \(cəhd sayılmır\).*kadr cümləsi alınmadı/.test(s)), logs.join(" | "));
+});
+
+// Koordinator, 2026-12-01: Oklahoma (iş 46717757156) YouTube və TikTok-a getmədi (#597-dən əvvəl) — hazır videonu sonradan göndərmə yolu.
+test("re-post: video-yeniden.yml takes another run's finished video; YOUTUBE_EL/TIKTOK_EL drop age, rhythm, gap and the TikTok formula but keep the caps", () => {
+  const Y = require("../.github/scripts/youtube.cjs"), T = require("../.github/scripts/tiktok.cjs");
+  assert.equal(Y.options({ YOUTUBE_EL: "1" }).el, true);
+  assert.equal(Y.options({}).el, false);
+  assert.equal(T.options({ TIKTOK_EL: "1" }).el, true);
+  const yt = fs.readFileSync(path.join(root, ".github", "scripts", "youtube.cjs"), "utf8"), tk = fs.readFileSync(path.join(root, ".github", "scripts", "tiktok.cjs"), "utf8");
+  assert.match(yt, /if \(!m\.sinaq && !opt\.el && now - at > opt\.maxAgeH \* 3600e3\)/);
+  assert.match(yt, /\(opt\.el \? "" : atlaReason\(m, opt\)\) \|\| hesabReason\(m, env, state\.dur\)/, "siqnal dayanması qalır");
+  assert.match(yt, /pille: opt\.el \? 0 : pilleOf\(m\)/, "pillə 0: ritm yox, kanalın həddi qalır");
+  assert.match(tk, /if \(!m\.sinaq && !opt\.el && \(now - at > opt\.maxAgeH \* 3600e3\)\)/);
+  assert.match(tk, /if \(!v\.m\.sinaq && !opt\.el && lastAgo < opt\.minGapMin\)/);
+  assert.match(tk, /if \(day\.length >= opt\.maxDay\)/, "gündəlik hədd qalır");
+  const wf = fs.readFileSync(path.join(root, ".github", "workflows", "video-yeniden.yml"), "utf8");
+  assert.match(wf, /workflow_dispatch:/); assert.doesNotMatch(wf, /schedule:|pull_request:/, "yalnız əl ilə");
+  assert.match(wf, /actions: read/);
+  assert.equal(wf.split("run-id: ${{ inputs.run_id }}").length, 3);
+  assert.match(wf, /YOUTUBE_EL: '1'/); assert.match(wf, /TIKTOK_EL: '1'/);
+  assert.match(wf, /group: youtube\n/); assert.match(wf, /group: tiktok\n/);
 });

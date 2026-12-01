@@ -88,6 +88,9 @@ function options(env = process.env) {
     maxInbox: Math.min(num(env.TIKTOK_MAX_DAY, 5), 5),
     minGapMin: num(env.TIKTOK_MIN_GAP_MIN, 60),
     maxAgeH: num(env.TIKTOK_MAX_AGE_H, 12),
+    // Əl ilə sonradan göndərmə (video-yeniden.yml, TIKTOK_EL=1; koordinator, 2026-12-01 — sahib: «bütün hesablarda»): yaş, düstur və ara
+    // gözlənmir; gündəlik hədd, təkrar, saytın qaydası və yad video yoxlaması qalır.
+    el: env.TIKTOK_EL === "1",
     // Kommersiya məzmunu açıqlaması: «Your brand» (öz biznesinin reklamı) və «Branded content» (pullu əməkdaşlıq). Videonun
     // JSON-u da verə bilər: brandOrganic / brandedContent: true.
     brandOrganic: env.TIKTOK_BRAND_ORGANIC === "1",
@@ -323,7 +326,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     const at = Date.parse(m.createdAt || "") || (["hesab", "kanal", "x", "dunya"].includes(m.kind) ? 0 : Date.parse(m.publishedAt || "")) || now;
     const prev = posted[id];
     if (prev && !(RETRY.has(String(prev.s).replace(/^FAILED:/, "")) && (prev.a || 1) < 2)) continue;   // eyni video iki dəfə getmir
-    if (!m.sinaq && (now - at > opt.maxAgeH * 3600e3)) { res.skipped.push([id, "köhnədir"]); ctx.log(`tiktok: ötürülür (${opt.maxAgeH} saatdan köhnədir) — ${name}`); continue; }
+    if (!m.sinaq && !opt.el && (now - at > opt.maxAgeH * 3600e3)) { res.skipped.push([id, "köhnədir"]); ctx.log(`tiktok: ötürülür (${opt.maxAgeH} saatdan köhnədir) — ${name}`); continue; }
     let buf;
     try { buf = fs.readFileSync(v.file); } catch { res.skipped.push([id, "fayl oxunmadı"]); continue; }
     const why = foreignReason(m, buf, reels) || policyReason(m, policy) || (buf.length > MAX_SIZE ? "4 GB-dan böyükdür" : "")
@@ -331,7 +334,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
       // Düstur (sahib, 2026-11-30): gündə 5 qaralamanın yerini günün ən güclüləri tutur — qaynar hadisə və Azərbaycan hadisəsi; dünya, X və
       // hesab videosu TikTok-a getmir (qaynar hadisə istisnadır). Söndürmək: TIKTOK_DUSTUR=0.
       // Sahibin seçimi (video.json sahib: 1; sahib, 2026-12-01: «… bütün hesablarda paylaşılar») da istisnadır.
-      || (["dunya", "x", "hesab"].includes(m.kind) && !m.qaynar && !m.sahib && !m.sinaq && env.TIKTOK_DUSTUR !== "0" ? "düstur: TikTok-a yalnız qaynar və Azərbaycan hadisəsi gedir (TIKTOK_DUSTUR=0 söndürür)" : "");
+      || (["dunya", "x", "hesab"].includes(m.kind) && !m.qaynar && !m.sahib && !m.sinaq && !opt.el && env.TIKTOK_DUSTUR !== "0" ? "düstur: TikTok-a yalnız qaynar və Azərbaycan hadisəsi gedir (TIKTOK_DUSTUR=0 söndürür)" : "");
     if (why) { res.skipped.push([id, why]); ctx.log(`tiktok: ötürülür (${why}) — ${name}`); continue; }
     const h = "h:" + sha(buf), t = titleKey(m.title);
     if (!prev && (posted[h] || (!m.sinaq && posted[t]))) { ctx.log(`tiktok: bu video (və ya bu başlıq) artıq paylaşılıb — ${name}`); continue; }
@@ -358,7 +361,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   if (pause > sec && !list[0].m.sinaq) { ctx.log(`tiktok: TikTok həddinə görə fasilə, ${Math.ceil((pause - sec) / 60)} dəq qalıb`); return res; }
   const day = live(state, sec), lastAgo = Math.round((sec - (state.last || 0)) / 60), v = list[0];
   if (day.length >= opt.maxDay) { ctx.log(`tiktok: 24 saatda ${day.length} video getdi (hədd ${opt.maxDay}) — növbəti sonra`); return res; }
-  if (!v.m.sinaq && lastAgo < opt.minGapMin) { ctx.log(`tiktok: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); return res; }
+  if (!v.m.sinaq && !opt.el && lastAgo < opt.minGapMin) { ctx.log(`tiktok: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); return res; }
   const scope = String(auth.scope), canPublish = scope.includes("video.publish"), canUpload = scope.includes("video.upload");
   if (opt.mode === "direct" && !canPublish) { ctx.log("tiktok: tokendə video.publish icazəsi yoxdur — yenidən qoşulun (docs/tiktok.md)"); res.failed.push([v.id, "scope"]); return res; }
   if (opt.mode === "inbox" && !canUpload) { ctx.log("tiktok: tokendə video.upload icazəsi yoxdur — yenidən qoşulun (docs/tiktok.md)"); res.failed.push([v.id, "scope"]); return res; }
