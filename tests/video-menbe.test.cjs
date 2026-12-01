@@ -670,7 +670,13 @@ test("mənbə videosu: frames are checked only in the part the montage uses (fir
   assert.equal(M.kadrPencere(0), 60, "müddət bilinmirsə — ən çox 60 s");
   assert.ok(M.KADR_SAY >= 6, "59 s-lik videoda ~9 s-dən bir kadr");
   const src = read(".github/scripts/video-menbe.cjs");
-  assert.match(src, /VA\.kadrlar\(file, kadrPencere\(p\.dur\)/);
+  assert.match(src, /kadrVaxtlari\(p\.dur\)/);
+  // İlk və son saniyə mütləq nümunədədir (koordinator, 2026-12-01; iş 46622276694: «İHA» loqosu yalnız klipin ilk saniyəsində idi).
+  const v = M.kadrVaxtlari(59);
+  assert.equal(v.length, M.KADR_SAY);
+  assert.equal(v[0], M.KADR_ILK_S);
+  assert.ok(v.at(-1) >= 58.6 && v.at(-1) <= 59, String(v.at(-1)));
+  assert.equal(M.kadrVaxtlari(300).at(-1), 59.7, "60 s-lik pəncərənin sonu");
 });
 
 const { spawnSync } = require("child_process");

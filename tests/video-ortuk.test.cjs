@@ -210,8 +210,9 @@ test("ortuk: the final gate — every overlay text that is not one of our lines 
   // Vaxt da sayılır: ikinci altyazı birinci kadrda (4,4 s) hələ yoxdur.
   assert.match(VO.tutusdur({ kadrlar: [kadr(1, [...OCR_BIZIM.slice(0, 3), OCR_BIZIM[3]])] }, bizim, vaxtlar).gecmir, /«Bu barədə aktrisa/);
   // Qapının kadrları sonluqdan əvvəldir: sonluğun başlanğıcı ASS-dən (13,96 s; video.json-da outroAt yoxdur) — əvvəl 4-cü kadr 14,1 s idi.
-  assert.deepEqual(VO.qapiVaxtlari({ duration: 17.566667 }, bizim), [4.4, 7.9, 11.4, 13.5]);
-  assert.deepEqual(VO.qapiVaxtlari({ duration: 17.566667 }, undefined), [4.4, 7.9, 11.4, 14.1], "ASS yoxdursa əvvəlki kimi");
+  assert.deepEqual(VO.qapiVaxtlari({ duration: 17.566667 }, bizim), [0.3, 4.4, 7.9, 11.4, 13.5], "örtük kadrı (0,3 s) da — iş 46622276694: loqo yalnız ilk saniyədə idi");
+  assert.deepEqual(VO.qapiVaxtlari({ duration: 17.566667 }, undefined), [0.3, 4.4, 7.9, 11.4, 14.1], "ASS yoxdursa əvvəlki kimi");
+  assert.equal(VO.qapiVaxtlari({ duration: 17.5, cover_s: 1.2 }, bizim)[0], 1.2, "örtük kadrının öz vaxtı");
   // Sonluq kadrında (14,1 s) qutusuz «logo_nisan» bizim böyük loqodur (iş 46288789629); sonluqdan əvvəl qutusuz nişan yaddır.
   assert.deepEqual(VO.tutusdur({ kadrlar: [kadr(4, OCR_SONLUQ, [{ ad: "logo_nisan" }])] }, bizim, vaxtlar), { ok: true, say: { bizim: 2, sehne: 0 } });
   assert.match(VO.tutusdur({ kadrlar: [kadr(1, ilk, [{ ad: "logo_nisan" }])] }, bizim, vaxtlar).gecmir, /«nişan: logo_nisan»; kadr 1 4\.4 s/);
