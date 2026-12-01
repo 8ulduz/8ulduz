@@ -310,3 +310,22 @@ test("dünya videosu: when a candidate younger than DUNYA_TEZE_DEQ (60) exists, 
   await VD.hazirla({ now: NOW + 130e3, state: st, env: ENV, fetch: async () => ({ ok: false }), policy: () => false, dir: tmp(), log: () => {}, file, deps });
   assert.deepEqual(gordu[1], ["https://tv.example/v/1"]);
 });
+
+// Tam tərcümə (sahib, 2026-12-01): dünya yolunda tərcümə hələ yoxdur — xarici danışıqlı dünya videosu montajdan əvvəl ötürülür
+// (2026-12-01, iş 46606106782: DVIDS konsert videosu montajda dayandı, pəncərə itdi).
+test("dünya videosu: a clip with foreign speech is skipped before the montage (no translation on this path yet); no speech or VIDEO_YAZI=0 goes on", async () => {
+  const file = path.join(tmp(), "menbeler.json");
+  fs.writeFileSync(file, JSON.stringify({ menbeler: [M1] }));
+  const TEXT = "Osloda yanğınsöndürənlər donmuş göldə qalan iti xilas ediblər. Heyvan buzun üstündə saatlarla qalıb. Xilasedicilər itə nərdivan və kəndirlərin köməyi ilə çatıblar. İt sahibinə qaytarılıb.";
+  const danisiq = { audio: true, dil: "en", dil_p: 0.99, soz: 40, nitq_s: 20, metn: "We rescued the dog from the frozen lake this morning, it was there for hours.", hisseler: [{ b: 0, s: 6, m: "We rescued the dog from the frozen lake this morning." }] };
+  const deps = y => ({ oxu: async () => RSS, sec: async pool => ({ c: pool[0], title: "Osloda donmuş göldən it xilas edildi", text: TEXT, istiqamet: 15 }),
+    indir: async (u, f) => (fs.writeFileSync(f, Buffer.from("ftypisom")), ""), kadrYoxla: async () => ({ ok: true }), yaz: () => y });
+  const st = SV.readState("/yoxdur", NOW), logs = [];
+  assert.equal(await VD.hazirla({ now: NOW, state: st, env: ENV, fetch: async () => ({ ok: false }), policy: () => false, dir: tmp(), log: s => logs.push(s), file, deps: deps(danisiq) }), null);
+  assert.ok(logs.some(s => /ötürülür \(xarici danışıq — en, 40 söz; dünya yolunda tam tərcümə hələ yoxdur\)/.test(s)), logs.join(" | "));
+  assert.equal(Object.keys(st.skip).length, 1, "bir də sınanmır");
+  const y2 = await VD.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: ENV, fetch: async () => ({ ok: false }), policy: () => false, dir: tmp(), log: () => {}, file, deps: deps({ audio: true, dil: "en", dil_p: 0.3, soz: 0, nitq_s: 0, metn: "", hisseler: [] }) });
+  assert.equal(y2?.tur, "dunya", "danışıq yoxdur — gedir");
+  const y3 = await VD.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: { ...ENV, VIDEO_YAZI: "0" }, fetch: async () => ({ ok: false }), policy: () => false, dir: tmp(), log: () => {}, file, deps: deps(danisiq) });
+  assert.equal(y3?.tur, "dunya", "yazı söndürülüb — montajın qapısı qalır");
+});

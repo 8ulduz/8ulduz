@@ -307,6 +307,18 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     log(`dünya videosu: fayl alınmadı (${err}) — ${c.a.source}: ${u}`);
   }
   if (err) { (state.skip ||= {})[c.a.id] = t; return null; }
+  // Tam tərcümə (sahib, 2026-12-01: «Axıra qədər bütün tərcümə verilməlidir»): dünya videosunun mətni fayl yüklənməmişdən yazılır —
+  // xarici danışığın tərcüməsi bu yolda hələ yoxdur, montaj (video-xeber.cjs) qrup 2-ni tərcüməsiz hazırlamır. Ona görə danışıq burada,
+  // montajdan əvvəl yoxlanır: xarici danışıq varsa namizəd ötürülür, dövrə başqa növə keçir (2026-12-01, iş 46606106782: DVIDS «ABŞ
+  // hərbçiləri Riqada bayram konsertində…» montajda dayandı, pəncərə itdi). Yazı alınmasa (Whisper) montajın qapısı qalır.
+  if (env.VIDEO_YAZI !== "0" && env.TERCUME_TAM !== "0") {
+    const y = (deps.yaz || VY.yaz)(path.join(dir, M.FAYL), { env, log });
+    if (VY.xariciDanisiq(y, dil(), env)) {
+      fs.rmSync(path.join(dir, M.FAYL), { force: true }); (state.skip ||= {})[c.a.id] = t;
+      log(`dünya videosu: ötürülür (xarici danışıq — ${y.dil}, ${y.soz} söz; dünya yolunda tam tərcümə hələ yoxdur) — ${c.a.source}: ${s.title}`);
+      return null;
+    }
+  }
   // Kadr yoxlaması seçimin içində (media qaydası, sahib, 2026-11-27; video-menbe.cjs kadrYoxla): qan, meyit, çılpaqlıq, azyaşlı
   // zərərçəkənin üzü varsa video götürülmür və bir də sınanmır — pəncərə boş qalmır, seçim növbəti növə keçir (sosial-video.cjs sec).
   // Yoxlamaq mümkün olmasa (açar, ffmpeg, Gemini) video gedir.
