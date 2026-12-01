@@ -203,12 +203,26 @@ async function yukle(env, f, url) {
   if (!z.ok) throw new Error(`artefakt ${z.status}`);
   return Buffer.from(await z.arrayBuffer());
 }
+// Klip izlərinin birləşməsi (audit-sosial, 2026-12-01): açar — klipin izi (vaxtsız və səbəbsiz qeyd), təzə vaxtlı qalır; IZ_GUN-dan köhnə
+// birləşmədən sonra atılır, siyahı IZ_MAX ilə kəsilir. Fayl üstələnmir — iki işdən birinin rədd izi o birininkini silmir.
+function izBirlesdir(list, yeni, now = Date.now()) {
+  const VO = require("./video-ortuk.cjs"), gun = Number(VO.IZ_GUN) || 2, max = Number(VO.IZ_MAX) || 300;
+  const acar = x => JSON.stringify(Object.fromEntries(Object.entries(x || {}).filter(([k]) => k !== "t" && k !== "s").sort(([a], [b]) => (a < b ? -1 : 1))));
+  const m = new Map();
+  for (const x of [...(Array.isArray(list) ? list : []), ...(Array.isArray(yeni) ? yeni : [])]) {
+    if (!x || typeof x !== "object") continue;
+    const k = acar(x), o = m.get(k);
+    if (!o || Number(x.t) > Number(o.t)) m.set(k, x);
+  }
+  return [...m.values()].filter(x => now / 1000 - Number(x.t) < gun * 86400).sort((a, b) => Number(a.t) - Number(b.t)).slice(-max);
+}
 // Bir fərqi tətbiq edir: state (yaddaşdakı obyekt), Gemini dəftəri (sayğaclar toplanır), klip izləri (fayl).
 function birFerq(d, { state, env = process.env, now = Date.now() } = {}) {
   if (state && d.state?.length) tetbiq(state, d.state);
   if (d.gemini) GS.ferqTetbiq(d.gemini, { env, now });
   if (d.iz?.length && env.VIDEO_IZ_FAYL) {
-    try { fs.mkdirSync(path.dirname(env.VIDEO_IZ_FAYL), { recursive: true }); fs.writeFileSync(env.VIDEO_IZ_FAYL, JSON.stringify(tetbiq(oxu(env.VIDEO_IZ_FAYL) || [], d.iz))); } catch {}
+    const yeni = d.iz.flatMap(op => (Array.isArray(op?.p) && !op.p.length && Array.isArray(op.a) ? op.a : []));
+    try { fs.mkdirSync(path.dirname(env.VIDEO_IZ_FAYL), { recursive: true }); fs.writeFileSync(env.VIDEO_IZ_FAYL, JSON.stringify(izBirlesdir(oxu(env.VIDEO_IZ_FAYL) || [], yeni, now))); } catch {}
   }
 }
 // Başqa işlərin fərqlərini birləşdirir (seçən: «Vaxtdır?» və seçim dövrəsi). VIDEO_DURUM_S (60) s-dən bir; ilk çağırış həmişə. → say.
@@ -236,7 +250,7 @@ async function birlesdir({ state, env = process.env, fetch: f = globalThis.fetch
   return say;
 }
 
-module.exports = { WF, ADDIM, ARTEFAKT, FAYL, canli, api, halOf, qerar, novbeHali, rolTap, gozle, novbeYarat, ferqOps, tetbiq, ferq, bosdur, zipFayl, birFerq, birlesdir, _sifirla: () => { etag.clear(); sonBir = 0; } };
+module.exports = { WF, ADDIM, ARTEFAKT, FAYL, canli, api, halOf, qerar, novbeHali, rolTap, gozle, novbeYarat, ferqOps, tetbiq, ferq, bosdur, zipFayl, izBirlesdir, birFerq, birlesdir, _sifirla: () => { etag.clear(); sonBir = 0; } };
 
 async function main() {
   const [cmd, a1, a2, a3] = process.argv.slice(2);

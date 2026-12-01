@@ -156,17 +156,17 @@ function zip(ad, metn) {
 }
 
 test("vəziyyət fərqi: the posting run's changes after the pick (post, journal, Gemini, clip print) become an artifact; the next picker merges each once", async () => {
-  const d0 = tmpDir(), d1 = tmpDir(), now = Date.parse("2026-12-01T09:10:00Z");
+  const d0 = tmpDir(), d1 = tmpDir(), now = Date.parse("2026-12-01T09:10:00Z"), IZT = now / 1000 - 600;
   const st0 = { v: { a: 1 }, _last: 100, sn: { 100: { tur: "kanal" } }, fr: {} };
   fs.writeFileSync(path.join(d0, "state.json"), JSON.stringify(st0));
   fs.writeFileSync(path.join(d1, "state.json"), JSON.stringify({ ...st0, instagram: { a: 200 }, pn: { 200: { n: ["instagram"], tur: "kanal", sc: 100 } }, sn: { 100: { tur: "kanal" }, 150: { tur: "x" } }, fr: { 9: 1 } }));
   fs.writeFileSync(path.join(d0, "gemini.json"), JSON.stringify({ gun: "2026-12-01", n: { lite: 5 }, m: { a: 5 }, bitib: {} }));
   fs.writeFileSync(path.join(d1, "gemini.json"), JSON.stringify({ gun: "2026-12-01", n: { lite: 6 }, m: { a: 5, "yad örtük: son qapı": 1 }, bitib: {} }));
-  fs.writeFileSync(path.join(d1, "klip-iz.json"), JSON.stringify([{ h: "x", t: 1 }]));
+  fs.writeFileSync(path.join(d1, "klip-iz.json"), JSON.stringify([{ h: "x", t: IZT }]));
   const d = D.ferq(d0, d1, { run: "400", t: 1 });
   assert.deepEqual(d.state.map(o => o.p[0]).sort(), ["instagram", "pn"], "fr və sn seçənindir — fərqə düşmür");
   assert.deepEqual(d.gemini.n, { lite: 1 });
-  assert.deepEqual(d.iz, [{ p: [], a: [{ h: "x", t: 1 }] }]);
+  assert.deepEqual(d.iz, [{ p: [], a: [{ h: "x", t: IZT }] }]);
   assert.equal(D.bosdur(d), false);
   assert.equal(D.bosdur(D.ferq(d0, d0)), true);
   // Növbəti seçən: artefakt siyahısı → yönləndirmə (imzalı blob ünvanı, açarsız) → zip → tətbiq; ikinci dəfə yox.
@@ -191,11 +191,66 @@ test("vəziyyət fərqi: the posting run's changes after the pick (post, journal
   assert.equal(state.pn[200].sc, 100);
   assert.ok(state.fr[400], "birləşdirilən iş yadda qalır");
   assert.deepEqual(JSON.parse(fs.readFileSync(env.GEMINI_SAY_FAYL, "utf8")).n, { lite: 51 });
-  assert.deepEqual(JSON.parse(fs.readFileSync(env.VIDEO_IZ_FAYL, "utf8")), [{ h: "x", t: 1 }]);
+  assert.deepEqual(JSON.parse(fs.readFileSync(env.VIDEO_IZ_FAYL, "utf8")), [{ h: "x", t: IZT }]);
   assert.ok(!asked.find(a => /blob\.example/.test(a.url)).auth, "açar blob ünvanına getmir");
   assert.equal(await D.birlesdir({ state, env, fetch: f, now: now + 61e3, log: () => {} }), 0, "eyni fərq ikinci dəfə yox");
   assert.equal(await D.birlesdir({ state, env, fetch: async () => { throw new Error("dəqiqə keçməyib"); }, now: now + 70e3, log: () => {} }), 0, "dəqiqədə bir");
   assert.equal(await D.birlesdir({ state, env: ENV({ VIDEO_NOVBE: "0" }), fetch: f, now, ilk: true }), 0);
+  GS._sifirla();
+});
+
+// İki yazıçı (koordinator və audit-sosial, 2026-12-01): A işi seçib keşə yazır və paylaşır; B işi eyni bazadan başlayıb seçir və öz
+// yazısını edir. A-nın paylaşım fərqi B-yə birləşəndə heç kimin yazısı itmir, sayğaclar cəmdir.
+test("iki yazıçı: the posting run and the next picker start from the same cache — window journal, Facebook/Instagram times, Gemini counts and clip prints of both survive the merge", () => {
+  const now = Date.parse("2026-12-01T09:30:00Z"), s = Math.floor(now / 1000), baza = { v: { a: s - 300 }, _last: s - 300, pn: { [s - 1500]: { n: ["instagram"], tur: "x" } }, facebook: { o: s - 1500 }, instagram: { o: s - 1500 }, sn: { [s - 300]: { tur: "kanal" } }, topics: [] };
+  const A0 = tmpDir(), A1 = tmpDir(), B = tmpDir();
+  const yaz = (d, f, o) => fs.writeFileSync(path.join(d, f), JSON.stringify(o));
+  // Baza: A-nın «Seçimi saxla» anı (keş). B onu oxuyub seçməyə başlayır.
+  yaz(A0, "state.json", baza);
+  yaz(A0, "gemini.json", { gun: "2026-12-01", n: { lite: 10 }, m: { "mətn: kanal": 10 }, bitib: {}, alinmadi: 0 });
+  yaz(A0, "klip-iz.json", [{ h: "k1", t: s - 4000 }]);
+  // A: paylaşım (pn, FB/IG vaxtları), son örtük qapısının 3 sorğusu, rədd izi; bitib — təzə vaxt.
+  yaz(A1, "state.json", { ...baza, pn: { ...baza.pn, [s - 120]: { n: ["facebook", "instagram"], tur: "kanal", sc: s - 300 } }, facebook: { ...baza.facebook, a: s - 120 }, instagram: { ...baza.instagram, a: s - 120 }, topics: [{ k: "a" }] });
+  yaz(A1, "gemini.json", { gun: "2026-12-01", n: { lite: 13 }, m: { "mətn: kanal": 10, "yad örtük: son qapı": 3 }, bitib: { flash: s - 200 }, alinmadi: 1 });
+  yaz(A1, "klip-iz.json", [{ h: "k1", t: s - 4000 }, { h: "k2", t: s - 150, s: "yad loqo" }]);
+  const d = D.ferq(A0, A1, { run: "400" });
+  // B: eyni bazadan seçdi və öz yazısını etdi (seçim, kanal oxunuşu, 5 Gemini sorğusu, öz rədd izi, öz bitib vaxtı).
+  const st = JSON.parse(JSON.stringify(baza));
+  Object.assign(st, { _last: s - 60, v: { ...st.v, b: s - 60 }, sn: { ...st.sn, [s - 60]: { tur: "xeber" } }, kh: { "tg:oxuaze": s - 90 } });
+  GS._sifirla();
+  const env = ENV({ GEMINI_SAY_FAYL: path.join(B, "gemini.json"), VIDEO_IZ_FAYL: path.join(B, "klip-iz.json") });
+  yaz(B, "gemini.json", { gun: "2026-12-01", n: { lite: 15 }, m: { "mətn: kanal": 10, "kadr yoxlaması: kanal": 5 }, bitib: { flash: s - 100 }, alinmadi: 0 });
+  yaz(B, "klip-iz.json", [{ h: "k1", t: s - 4000 }, { h: "k3", t: s - 80, s: "su nişanı" }, { h: "k2", t: s - 30, s: "yad loqo" }, { h: "kohne", t: s - 3 * 86400 }]);
+  D.birFerq(d, { state: st, env, now });
+  // pn və FB/IG vaxtları: A-nınkı əlavə olunur, B-ninki qalır.
+  assert.deepEqual(Object.keys(st.pn).map(Number).sort(), [s - 1500, s - 120]);
+  assert.deepEqual(st.facebook, { o: s - 1500, a: s - 120 });
+  assert.deepEqual(st.instagram, { o: s - 1500, a: s - 120 });
+  assert.equal(st._last, s - 60, "B-nin seçimi geri getmir");
+  assert.deepEqual(st.v, { a: s - 300, b: s - 60 });
+  assert.deepEqual(st.kh, { "tg:oxuaze": s - 90 });
+  assert.deepEqual(st.topics, [{ k: "a" }]);
+  // Saatın sayı: A paylaşıldı (sn bağlandı), B seçilib gözləyir — ikisi də sayılır, A iki dəfə yox.
+  assert.equal(SV.saatBolgu(st, now).cem, 3, "x (s-1500) + A (pn) + B (sn)");
+  // Gemini: cəm 15 + 3 = 18, məqsədlər ikisininki; bitib — təzə vaxt (B-ninki), alinmadi A-dan.
+  const g = JSON.parse(fs.readFileSync(env.GEMINI_SAY_FAYL, "utf8"));
+  assert.deepEqual([g.n, g.m, g.alinmadi, g.bitib], [{ lite: 18 }, { "mətn: kanal": 10, "kadr yoxlaması: kanal": 5, "yad örtük: son qapı": 3 }, 1, { flash: s - 100 }]);
+  // Klip izləri: A-nın k2-si B-nin daha təzə k2-sini üstələmir, B-nin k3-ü qalır, köhnə (IZ_GUN) atılır.
+  const iz = JSON.parse(fs.readFileSync(env.VIDEO_IZ_FAYL, "utf8"));
+  assert.deepEqual(iz.map(x => [x.h, x.t]), [["k1", s - 4000], ["k3", s - 80], ["k2", s - 30]]);
+  // İkinci tətbiq (eyni fərq) heç nəyi dəyişmir — sayğac iki dəfə toplanmasın deyə birlesdir fərqi state.fr-də yadda saxlayır.
+  GS._sifirla();
+  assert.deepEqual(D.izBirlesdir([{ h: "k", t: 5 }], [{ h: "k", t: 9 }, { h: "k", t: 7 }], 10e3), [{ h: "k", t: 9 }]);
+});
+
+test("Gemini dəftəri: a difference from a past quota day goes into kecmis (as the day roll-over does), not into today", () => {
+  GS._sifirla();
+  const dir = tmpDir(), env = { GEMINI_SAY_FAYL: path.join(dir, "gemini.json") }, now = Date.parse("2026-12-01T12:00:00Z");
+  fs.writeFileSync(env.GEMINI_SAY_FAYL, JSON.stringify({ gun: "2026-12-01", n: { lite: 2 }, m: { a: 2 }, bitib: {}, alinmadi: 0, kecmis: { "2026-11-30": { cem: 100, m: { a: 100 }, bitib: [] } } }));
+  assert.equal(GS.ferqTetbiq({ gun: "2026-11-30", n: { lite: 4 }, m: { a: 3, b: 1 }, alinmadi: 0, bitib: { flash: 1 }, limit: {} }, { env, now }), false);
+  const d = JSON.parse(fs.readFileSync(env.GEMINI_SAY_FAYL, "utf8"));
+  assert.deepEqual(d.n, { lite: 2 }, "bu günə düşmür");
+  assert.deepEqual(d.kecmis["2026-11-30"], { cem: 104, m: { a: 103, b: 1 }, bitib: ["flash"] });
   GS._sifirla();
 });
 
