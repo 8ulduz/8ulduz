@@ -392,7 +392,13 @@ function xOptions(env = process.env, D = dil()) {
     // hamısı kənarda qalırdı, X payı isə WWE/basketbol kimi zəif təzə videolara gedirdi. İndi X_GUNDEM_BAXIS (1 000 000) baxışlı video
     // X_GUNDEM_SAAT (24) saata qədər namizəddir; sırası baxış sürəti ilə, yaşın çəkisi öz horizontu (24 saat) ilə — təzə güclü video yenə
     // öndədir, köhnə güclü video zəif təzəni qabaqlayır. Hər video bir dəfə (state.xv). X_GUNDEM_BAXIS=0 — söndürülür.
-    gundemBaxis: dxDeq ? num(env.X_GUNDEM_BAXIS, 1e6) : 0, gundemSaat: num(env.X_GUNDEM_SAAT, 24) };
+    gundemBaxis: dxDeq ? num(env.X_GUNDEM_BAXIS, 1e6) : 0, gundemSaat: num(env.X_GUNDEM_SAAT, 24),
+    // Videolent hovuzu (koordinator, 2026-12-01; sahibin beş nümunəsi 76 min – 3,6 mln baxış, hamısı Videolentin «Çox baxılan»ındandır):
+    // saytın Videolenti (data/reels.json — seçilmiş hesablar, öz süzgəci) son X_HOVUZ_SAAT (48, «Çox baxılan»-ın pəncərəsi) saatda X
+    // namizədlərinin əsas mənbəyidir. Sıra: baxış sürəti × hesabın öz medianına nisbətin kökü (kiçik hesabın güclü videosu da çıxsın;
+    // 0,5–10) × mövzu × istiqamət × təzəlik (48 saat horizontu). Ölçü (01.12 15:00): 48 saatın 737 videosu deterministik qapılardan
+    // keçir; TMZ 2-ci, Ms. Rachel 18-ci, bu günün WWE/basketbol videoları 28–114-cü olardı. X_HOVUZ_SAAT=0 — əvvəlki qayda (180 dəq + gündəm).
+    hovuzSaat: dxDeq ? num(env.X_HOVUZ_SAAT, 48) : 0, hovuzMin: num(env.X_HOVUZ_MIN_BAXIS, 20000) };
 }
 function xDue(state, now, o) {
   if (!o.on) return "X videosu söndürülüb (X_VIDEO=0)";
@@ -411,15 +417,20 @@ const xId = id => idOf(`x:${id}`);
 function xNamizedler(items, { state = {}, now = Date.now(), policy, o = xOptions(), D = dil(), yalniz = false } = {}) {
   const cfg = D.x || {}, w = cfg.movzular || {}, deny = cfg.qadagan ? new RegExp(cfg.qadagan, "i") : null, kenar = cfg.kenar ? new RegExp(cfg.kenar, "iu") : null;
   const out = [];
+  // Hesabın öz medianı (Videolentdəki bütün videoları üzrə): nisbi güc.
+  const hv = {};
+  for (const x of Array.isArray(items) ? items : []) if (Number.isFinite(Number(x?.v))) (hv[x.a] ||= []).push(Number(x.v));
+  const hm = Object.fromEntries(Object.entries(hv).map(([a, l]) => { const s = l.sort((p, q) => p - q); return [a, s[Math.floor(s.length / 2)] || 1]; }));
   for (const x of Array.isArray(items) ? items : []) {
     // İsti hesabın təzə videosu (video-x-isti.cjs, fx: 1) izahsızdır: yoxlamalar paylaşımın öz mətni ilə, izahı xMetn yazır.
     const fx = x?.fx === 1 && !clean(x?.c), c = fx ? clean(x?.src) : clean(x?.c), at = Date.parse(x?.t || ""), k = Number(w[x?.m]) || 0, id = xId(x?.id);
     if (!/^\d{5,25}$/.test(String(x?.id || "")) || !/^[A-Za-z0-9_]{1,20}$/.test(String(x?.a || "")) || !/^https:\/\/video\.twimg\.com\/[^\s]+\.mp4(\?[^\s]*)?$/.test(String(x?.u || ""))) continue;
     const erken = o.suretMin > 0 && Number.isFinite(at) && Number(x.v) / Math.max(30, (now - at) / 60e3) * 60 >= o.suretMin;
     const yasD = (now - at) / 60e3, gundem = o.gundemBaxis > 0 && Number(x.v) >= o.gundemBaxis && yasD <= o.gundemSaat * 60 && (!o.dxDeq || yasD > o.dxDeq);
+    const hovuz = o.hovuzSaat > 0 && yasD <= o.hovuzSaat * 60 && Number(x.v) >= o.hovuzMin;
     if (!(k > 0) || !Number.isFinite(at) || at - now > 600e3) continue;
-    if (!yalniz && (!(Number(x.v) >= o.minV || erken || gundem) || (now - at > o.maxAgeH * 3600e3 && !gundem))) continue;
-    if (!yalniz && o.dxDeq && yasD > o.dxDeq && !gundem) continue;   // təzəlik: DX_YAS_DEQ (180) dəqiqədən köhnə X videosu getmir (gündəm istisnadır)
+    if (!yalniz && !hovuz && (!(Number(x.v) >= o.minV || erken || gundem) || (now - at > o.maxAgeH * 3600e3 && !gundem))) continue;
+    if (!yalniz && !hovuz && o.dxDeq && yasD > o.dxDeq && !gundem) continue;   // təzəlik: DX_YAS_DEQ (180) dəqiqədən köhnə X videosu getmir (gündəm istisnadır)
     if ((fx ? c.length < 20 : c.length < X_IZAH_MIN || c.length > X_IZAH_MAX) || (deny && deny.test(x.a)) || (kenar && kenar.test(c)) || M.yayim({ title: c }, D)) continue;
     if (!yalniz && (state.xv?.[id] || state.v?.[id] || state.skip?.[id])) continue;
     const ist = istiqamet(c, D, { x: true });
@@ -428,13 +439,17 @@ function xNamizedler(items, { state = {}, now = Date.now(), policy, o = xOptions
     if (!yalniz && !ist && D.re.cixar?.test(c)) continue;
     if (policy({ id, kind: "x", title: c, summary: c, category: "dunya", lang: D.lent.dil, source: clean(x.n) || x.a, sourceUrl: `https://x.com/${x.a}/status/${x.id}` })) continue;
     if (state && typeof state === "object") { const gs = (state.gs ||= {}); gs[id] ||= Math.floor(now / 1000); }   // ilk görünmə (sosial-video.cjs ilkGor)
-    const bal = Number(x.v) * k * (ist?.emsal || 1);
+    // Azərbaycan çəkisi (audit-axin, 2026-12-01; data/reels.json «z» — oz_x.reels: öyrənilmiş mövzu × hesab × yerli siqnal): varsa mövzu
+    // əmsalının yerinə; yoxdursa əl ilə yazılmış x.movzular. k > 0 qapısı (mövzu icazəsi) dəyişmir.
+    const bal = Number(x.v) * (Number(x.z) > 0 ? Number(x.z) : k) * (ist?.emsal || 1);
     // Təzəlik (DX_YAS_DEQ): erkən siqnal — baxış sürəti faktiki yaşla (ən az 30 dəq), yaşın çəkisi ilə. Ölçü (27–30.11, data/reels.json
     // tarixçəsi, 601 video): siyahıya ilk düşəndə sürət son baxışın sırasını Spearman 0,62 ilə deyir (ilk baxış sayı 0,59); son baxışa görə
     // ilk 10%-in 41/61-i ilk sürətə görə üst 25%-dədir. Əvvəlki «baxış ÷ max(1 saat, yaş)» 12 saatlıq yığılmış videonu öndə saxlayırdı.
-    const suret = gundem ? (bal / Math.max(30, yasD)) * 60 * S.tezlik(yasD, o.gundemSaat * 60)
+    const nisbi = Math.min(10, Math.max(0.5, Number(x.v) / (hm[x.a] || 1)));
+    const suret = o.hovuzSaat > 0 ? (bal / Math.max(30, yasD)) * 60 * Math.sqrt(nisbi) * S.tezlik(yasD, o.hovuzSaat * 60)
+      : gundem ? (bal / Math.max(30, yasD)) * 60 * S.tezlik(yasD, o.gundemSaat * 60)
       : o.dxDeq ? (bal / Math.max(30, (now - at) / 60e3)) * 60 * S.tezlik((now - at) / 60e3, o.dxDeq) : bal / Math.max(1, (now - at) / 3600e3);
-    out.push({ x, id, c: fx ? "" : c, at, ist: ist?.ad || "", bal: o.sira === "baxis" ? bal : suret, ...(fx ? { fx: true } : {}), ...(gundem ? { gundem: true } : {}) });
+    out.push({ x, id, c: fx ? "" : c, at, ist: ist?.ad || "", bal: o.sira === "baxis" ? bal : suret, ...(fx ? { fx: true } : {}), ...(gundem ? { gundem: true } : {}), nisbi: Math.round(nisbi * 10) / 10 });
   }
   out.sort((a, b) => b.bal - a.bal || b.at - a.at);
   // Ən son X videosunun mövzusu (state.xm) başqa mövzu olduqca sona keçir: eyni mövzu dalbadal getmir.
@@ -699,7 +714,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
     const k = await (deps.kadrYoxla || xKadrYoxla)(out, { dir, env, fetch: f, log, D, deps });
     if (k.dayan) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: ötürülür (kadr: ${k.dayan}) — @${x.a}: ${xBasliq(c.c)}`); continue; }
     log(k.kecdi ? `X videosu: kadrlar yoxlanmadı (${k.kecdi}) — mətn yoxlanıb, video gedir` : "X videosu: kadrlar mətnə uyğundur");
-    log(`X videosu: @${x.a} — ${x.v} baxış, mövzu ${x.m}${c.ist ? `, istiqamət ${c.ist}` : ""}${c.gundem ? `, gündəm (${Math.round((now - c.at) / 3600e3)} saat əvvəl)` : ""}${yid ? ", əl ilə" : ""} → ${xBasliq(c.c)}`);
+    log(`X videosu: @${x.a} — ${x.v} baxış, mövzu ${x.m}${c.ist ? `, istiqamət ${c.ist}` : ""}${c.gundem ? `, gündəm (${Math.round((now - c.at) / 3600e3)} saat əvvəl)` : ""}, hesabın medianına ${c.nisbi}×${yid ? ", əl ilə" : ""} → ${xBasliq(c.c)}`);
     return out;
   }
   log("X videosu: bu dövrədə şərhə yetən faktlı, kadrları yoxlamadan keçən video alınmadı");
