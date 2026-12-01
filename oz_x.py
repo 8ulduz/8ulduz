@@ -559,10 +559,11 @@ CIXAN = {"CrazyClips_": "Crazy Clips"}   # 2026-11-20–22: öz videolarında ka
 _CIXAN = {h.lower() for h in CIXAN}
 ADLAR = {**HESABLAR, **VIDEOLENT_HESABLAR, **CIXAN}
 _REEL_HANDLE = {h.lower(): h for h in ADLAR}
-# Xəbər hesablarının mövzusu (idman olmayanlar); qalanı idmandır.
+# Xəbər hesablarının mövzusu (idman olmayanlar); qalanı idmandır. TamirveTadilat — təmir və usta işi, «texnika» (koordinator,
+# 2026-12-01: boru və laminat təmiri «yemek»də idi — səhv təsnifat).
 _XEBER_MOVZU = {"TUBITAK": "elm", "wonderofscience": "elm", "Rainmaker1973": "maraqli", "buitengebieden": "tebiet",
                 "Yoda4ever": "tebiet", "IGN": "oyun", "GameSpot": "oyun", "Discovery": "tebiet", "TansuYegen": "maraqli",
-                "TamirveTadilat": "yemek", "avionot": "texnika", "anadoluajansi": "xeber", "trthaber": "xeber", "dhainternet": "xeber",
+                "TamirveTadilat": "texnika", "avionot": "texnika", "anadoluajansi": "xeber", "trthaber": "xeber", "dhainternet": "xeber",
                 "ihacomtr": "xeber", "euronews_tr": "xeber", "clashreport": "xeber", "ConflictTR": "xeber", "gusholderhaber": "xeber",
                 "Pars_Pluss": "xeber", "Derinkuvvet": "xeber", "gdhdijital": "xeber", "ozetgechaber": "xeber", "VoiceOfLevant": "xeber"}
 _MOVZU = {h: m for m, q in VIDEOLENT_QRUPLAR.items() for h in q}
@@ -682,6 +683,31 @@ _ARMENIA = re.compile(r"armeni|ermeni|erməni|армян|армени|pashinyan|
 def forbidden_topic(text):
     """Qısa videoda olmayan mövzu: Azərbaycan və rəhbərliyi (qırmızı xətt 2) və ya Ermənistan."""
     return about_azerbaijan(text) or bool(_ARMENIA.search(text))
+
+
+# Türkcə izah (koordinator, 2026-12-01: «Lentə türkcə başlıq düşməməlidir»). Əsas qapı lüğətlədir və X yazıçısının işindədir
+# (videolent-yoxla.cjs: izahı silir, yazıçı azərbaycanca yenidən istəyir). Bu, lüğətsiz ehtiyat qapıdır — həm yazıçıda, həm saytın
+# lentində (reels): «ə» yoxdur və ən az iki açıq türkcə nişan var — «-yor» feili, «Muş'ta» kimi apostroflu şəkilçi, yalnız türkcədə
+# olan söz. Tək nişan («İraola'nın») izahı silmir.
+_TR_SOZ = re.compile(r"(?<![^\W\d_])(?:ve|ile|için|gibi|değil|çok|olarak|kadar|önce|tarafından|yaptı|etti|bile|şekilde|sonrası|öncesi|"
+                     r"edilecek|ediliyor|görüntülendi|hediye|araba)(?![^\W\d_])", re.I)
+_TR_YOR = re.compile(r"[^\W\d_]{2,}(?:ıyor|iyor|uyor|üyor)(?:lar|du|muş|sa)?(?![^\W\d_])", re.I)
+_TR_APOS = re.compile(r"(?<![^\W\d_])[A-ZÇĞİÖŞÜ][^\W\d_]*['’][^\W\d_]{1,4}(?![^\W\d_])")
+
+
+def turkce(c):
+    """İzah türkcədirmi (lüğətsiz ehtiyat yoxlama): «ə» yoxdur və ən az iki türkcə nişan."""
+    c = str(c or "")
+    if "ə" in c.lower():
+        return False
+    return len(_TR_SOZ.findall(c)) + len(_TR_YOR.findall(c)) + len(_TR_APOS.findall(c)) >= 2
+
+
+# İzahı kadra uyğun gəlməyən videolar (koordinator, 2026-12-01): izah paylaşımın mətnindən yazılır, model kadrı görmür — mətn
+# zarafat və ya şüar olanda izah yanlış çıxır (NoContextHumans: «böyük təmiri kiçik toxunuşla…», kadrda dəmiryol keçidində Lamborghini).
+# Yeni videolar üçün təlimat (x_yazici.REELS_PROMPT) belə mətnə izah yazdırmır; bu sətirlər həmin qaydadan əvvəl yazılıb — izahsız
+# göstərilir. REELS_DAYS-dan sonra (2026-12-08) siyahı silinə bilər.
+IZAH_SIL = {"2127734459692953764", "2127560812919443522", "2127422874570874967"}
 
 
 def izah_check(c):
@@ -882,6 +908,12 @@ def reel_check(row):
         return "mq: maraq balı 1–5 tam ədəd olmalıdır"
     if "ms" in row and (not isinstance(row["ms"], str) or len(row["ms"]) > 120):
         return "ms: maraq balının qısa səbəbi (mətn, ən çox 120 simvol)"
+    if "hk" in row and (not isinstance(row["hk"], str) or not _ID.fullmatch(row["hk"])):
+        return "hk: hekayə qrupu — qrupun ilk videosunun nömrəsi"
+    if "mv" in row and (type(row["mv"]) is not int or not 1 <= row["mv"] <= 99):
+        return "mv: maraq təlimatının versiyası (tam ədəd)"
+    if "cd" in row and (type(row["cd"]) is not int or not 1 <= row["cd"] <= 9):
+        return "cd: türkcə izahın silinmə sayı (1–9)"
     return None
 
 
@@ -996,17 +1028,27 @@ def az_ceki(row, az, mq=True):
 def reels(now, path=None):
     """Saytın qısa video lenti: yoxlamadan keçən, son REELS_DAYS günün videoları, ən yenisi əvvəl. Paylaşımın mətni (src) çıxmır.
     Sətir: id, a (hesab), n (hesabın adı), u (mp4), i (poster), w, h, t (vaxt), q (sinif: h/u); v — baxış sayı (lent.js ən çox
-    baxılanı önə qoyur); z — Azərbaycan çəkisi (az_ceki; cədvəl yoxdursa yazılmır); c — Azərbaycan dilində izah (varsa), ru/en — rus və ingilis oxucusu üçün izah (varsa); p: 1 — birinci dərəcəli mənbə (VIDEOLENT_ONDE). Eyni video (media
-    nömrəsi) bir dəfə; köhnə klipin təzə paylaşımı hadisə deyil; REEL_MIN_VIEWS-dan az baxılan video yoxdur; usta işi USTA_PAY qədər."""
+    baxılanı önə qoyur); z — Azərbaycan çəkisi (az_ceki; cədvəl yoxdursa yazılmır); c — Azərbaycan dilində izah (varsa; türkcə izah
+    getmir — turkce), ru/en — rus və ingilis oxucusu üçün izah (varsa); p: 1 — birinci dərəcəli mənbə (VIDEOLENT_ONDE). Eyni video
+    (media nömrəsi) və eyni hekayə («hk») bir dəfə; köhnə klipin təzə paylaşımı hadisə deyil; REEL_MIN_VIEWS-dan az baxılan video
+    yoxdur; usta işi USTA_PAY qədər."""
     floor, out, seen = now - datetime.timedelta(days=REELS_DAYS), [], set()
     rows = [r for r in load_reels(path) if not reel_check(r) and floor <= _at(r["at"]) <= now + datetime.timedelta(hours=1)]
     az = load_az(path)
     mq = bool(az) and mq_ehate(rows, now) >= AZ_MQ_PAY
-    for row in sorted(rows, key=lambda r: _at(r["at"]), reverse=True):
-        # İzah məcburi deyil (sahib 2026-11-23: «Alınmırsa izah lazım deyil»). Baxış sayı bilinən və REEL_MIN_VIEWS-dan az olan video
-        # «boş»dur; sayı hələ bilinməyən köhnə sətir qalır, lent onu ən sona qoyur (yazıcı sayları yeniləyir).
+    # İzah məcburi deyil (sahib 2026-11-23: «Alınmırsa izah lazım deyil»). Baxış sayı bilinən və REEL_MIN_VIEWS-dan az olan video
+    # «boş»dur; sayı hələ bilinməyən köhnə sətir qalır, lent onu ən sona qoyur (yazıcı sayları yeniləyir).
+    ok = [r for r in sorted(rows, key=lambda r: _at(r["at"]), reverse=True)
+          if not (stale_event(r, now) or empty(r) or r["handle"].lower() in _CIXAN)]
+    # Eyni hekayə bir dəfə (koordinator, 2026-12-01: Muş avtosalon hekayəsi üç hesabdan üç video idi): qrupu X yazıçısının işi
+    # yazır («hk», videolent-yoxla.cjs — burada hesablama yoxdur), lent qrupdan ən çox baxılanı götürür.
+    hekaye = {}
+    for r in ok:
+        if r.get("hk") and (r["hk"] not in hekaye or r.get("v", -1) > hekaye[r["hk"]].get("v", -1)):
+            hekaye[r["hk"]] = r
+    for row in ok:
         key = video_key(row["video"])
-        if stale_event(row, now) or empty(row) or row["id"] in seen or key in seen or row["handle"].lower() in _CIXAN:
+        if row["id"] in seen or key in seen or (row.get("hk") and hekaye[row["hk"]] is not row):
             continue
         seen.update((row["id"], key))
         h = _REEL_HANDLE[row["handle"].lower()]
@@ -1014,7 +1056,7 @@ def reels(now, path=None):
                     "w": row["w"], "h": row["h"], "t": _at(row["at"]).astimezone(datetime.timezone.utc).isoformat(timespec="seconds"),
                     "q": sinif(row), **({"v": row["v"]} if "v" in row else {}), **({"z": az_ceki(row, az, mq)} if az else {}),
                     **({"p": 1} if onde(h) else {}),
-                    **{k: row[k] for k in ("c", "ru", "en") if row.get(k)}})
+                    **{k: row[k] for k in ("c", "ru", "en") if row.get(k) and row["id"] not in IZAH_SIL and not (k == "c" and turkce(row[k]))}})
     return balance(out)
 
 

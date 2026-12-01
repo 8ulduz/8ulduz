@@ -97,6 +97,13 @@ jobs:
       - name: İstiqamət
         continue-on-error: true
         run: node .github/scripts/az-maraq.cjs ist oz_x.json
+      # Videolent yoxlaması (koordinator, 2026-12-01): türkcə izah silinir — yazıçı növbəti işdə onu eyni sorğuda azərbaycanca yenidən
+      # istəyir (x_yazici.IZAH_NOVBE); eyni hekayənin videoları «hk» ilə qruplanır — sayt qrupdan yalnız ən çox baxılanı göstərir.
+      # Açarsız, sorğusuz (dil qapısının lüğəti repodadır); alınmasa növbə olduğu kimi gedir, saytın lenti türkcəni ehtiyat qapı ilə
+      # yenə süzür (oz_x.turkce).
+      - name: Videolent yoxlaması
+        continue-on-error: true
+        run: node .github/scripts/videolent-yoxla.cjs oz_x.json
       - name: Növbəni x-novbe budağına göndər (yalnız oz_x.json; main-ə heç nə)
         run: |
           if cmp -s oz_x.json "$RUNNER_TEMP/novbe.json"; then echo "dəyişiklik yoxdur"; exit 0; fi

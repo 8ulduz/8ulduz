@@ -562,5 +562,64 @@ class TransferTest(unittest.TestCase):
         self.assertEqual(xm.credit("FabrizioRomano"), "Fabrizio Romano (X, @FabrizioRomano)")
 
 
+class VideolentQusurTest(unittest.TestCase):
+    """Koordinator, 2026-12-01 (Videolent «Çox baxılan» canlı qüsurları): türkcə başlıq, eyni hekayənin üç videosu, TamirveTadilat
+    «yemek»də, kadra uyğun olmayan izah."""
+    NOW = datetime.datetime(2026, 11, 19, 10, 0, tzinfo=datetime.timezone.utc)
+
+    def write(self, rows):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = pathlib.Path(tmp.name) / "oz_x.json"
+        path.write_text(json.dumps({"v": 1, "items": [], "reels": rows}), encoding="utf-8")
+        return path
+
+    def test_a_turkish_caption_never_reaches_the_feed(self):
+        for c in ("Muş'ta oto galerinin önündeki araçlarla hatıra fotoğrafı çektiren aileye araba hediye edilecek.",
+                  "Türkiye'nin en pahalı ve lezzetli balığının ustalıkla nasıl temizlendiği gösterildi.",
+                  "Dusan Vlahovic derbi sonrası Galatasaraylı futbolcuları tebrik ediyor.",
+                  "İsrailli Bakan Ben Gvir, Filistinli mahkumun avukatına saldırıyor ve kaçıyor."):
+            self.assertTrue(xm.turkce(c), c)
+        for c in ("Muşda avtosalonun qarşısından keçən ailə satışdakı avtomobillərlə şəkil çəkdirib.",
+                  "Andoni İraola'nın Liverpula qarşı vurduğu ilk derbi qolu matça damğa vurdu.",   # tək nişan: silinmir
+                  "39 yaşlı Nordin Amrabat qol vurmağa davam edir.", "Neymar karyerasında 500-cü qolunu vurdu.", CAP, ""):
+            self.assertFalse(xm.turkce(c), c)
+        tr = "Muş'ta oto galerinin önündeki araçlarla fotoğraf çektiren aileye araba hediye edilecek."
+        out = xm.reels(self.NOW, path=self.write([reel(c=tr, ru="Семье из Муша подарят автомобиль.")]))
+        self.assertEqual(len(out), 1, "video qalır")
+        self.assertNotIn("c", out[0], "türkcə izah lentə getmir")
+        self.assertEqual(out[0]["ru"], "Семье из Муша подарят автомобиль.", "rus izahı qalır")
+
+    def test_one_story_shows_once_the_most_viewed(self):
+        """Muş avtosalon hekayəsi üç hesabdan üç video idi (gusholderhaber 452 min, bosunatiklama 474 min, bpthaber 54 min). Qrupu
+        X yazıçısının işi yazır («hk», videolent-yoxla.cjs); lent qrupdan ən çox baxılanı göstərir — burada hesablama yoxdur."""
+        t = lambda h: (self.NOW - datetime.timedelta(hours=h)).isoformat(timespec="seconds")
+        def one(n, v, hk=None, **kw):
+            pid = str(2127324041245839700 + n)
+            return reel(id=pid, post=f"https://x.com/TamirveTadilat/status/{pid}", video=media(self.NOW - datetime.timedelta(hours=n), n),
+                        at=t(n), v=v, sinif="u", **({"hk": hk} if hk else {}), **kw)
+        hk = "2127324041245839701"
+        rows = [one(1, 452570, hk), one(2, 474397, hk), one(3, 54378, hk), one(4, 10000), one(5, 20000, "2127324041245839705")]
+        out = xm.reels(self.NOW, path=self.write(rows))
+        self.assertEqual(sorted(r["v"] for r in out), [10000, 20000, 474397], "qrupdan biri — ən çox baxılan; tək qrup və qrupsuz qalır")
+        self.assertNotIn("hk", out[0], "qrup nişanı sayta getmir")
+        # Ən çox baxılan «boş» və ya köhnə klipdirsə qrupun növbəti videosu göstərilir (hekayə itmir).
+        rows[1]["video"] = media(self.NOW - datetime.timedelta(days=10), 2)
+        rows[1]["sinif"] = "h"
+        self.assertIn(452570, [r["v"] for r in xm.reels(self.NOW, path=self.write(rows))])
+        for bad in ({"hk": 5}, {"hk": "abc"}, {"cd": 0}, {"cd": "1"}, {"cd": True}, {"mv": "2"}, {"mv": 0}):
+            self.assertIsNotNone(xm.reel_check(reel(**bad)), repr(bad))
+        self.assertIsNone(xm.reel_check(reel(hk=hk, cd=1, ctr="köhnə türkcə izah")))
+
+    def test_repair_videos_are_technique_and_wrong_captions_are_not_shown(self):
+        self.assertEqual(xm.movzu("TamirveTadilat"), "texnika", "boru və laminat təmiri «yemek» deyil")
+        bad = "2127734459692953764"   # NoContextHumans: izah «böyük təmiri kiçik toxunuşla…», kadrda dəmiryol keçidində Lamborghini
+        self.assertIn(bad, xm.IZAH_SIL)
+        rows = [reel(id=bad, post=f"https://x.com/TamirveTadilat/status/{bad}", c="Böyük təmiri kiçik bir toxunuşla həll edən faydalı video.",
+                     en="A useful video showing how a major repair was turned into a quick fix.")]
+        out = xm.reels(self.NOW + datetime.timedelta(days=5), path=self.write(rows))
+        self.assertEqual([sorted(k for k in ("c", "ru", "en") if k in r) for r in out], [[]], "video izahsız göstərilir")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -117,9 +117,11 @@ test("struktur 6: every Node script that sends or publishes stories applies the 
   // paylaşmır və lentə yazmır (meta-yoxla.cjs kimi).
   // az-maraq.cjs: Azərbaycan maraq balının ölçüsü — öz videolarımızın Instagram statistikasını yalnız oxuyur (sinaq-hesabat.cjs kimi), çəki
   // cədvəlini öz keşinə və işin xülasəsinə yazır; xəbər mətni qurmur, lentə yazmır və paylaşmır.
+  // videolent-yoxla.cjs: Videolentin növbə faylında türkcə izahı silir və eyni hekayənin videolarını qruplayır («hk») — mətn yazmır,
+  // yalnız sahə silir və nişan qoyur; lentə gedən sətir saytda oz_x.reel_check-dən (Azərbaycan mövzusu qaydası) keçir.
   // fb-sil.cjs: sahibin göstərişi ilə adı açıq verilən Facebook videolarını silir (və ya başlığa görə nömrəni yalnız oxuyur) — xəbər yazmır,
   // paylaşmır.
-  const known = new Set([...writers, "indexnow.cjs", "milli.cjs", "serve.cjs", "speed.cjs", "tixac.cjs", "meta-yoxla.cjs", "tiktok-demo.cjs", "video-arxiv.cjs", "ses-lugat.cjs", "veb-video.cjs", "video-dil.cjs", "video-menbe.cjs", "video-qayda.cjs", "video-sekil.cjs", "sekil-isit.cjs", "video-ortuk.cjs", "qaynar-hesabat.cjs", "sinaq-hesabat.cjs", "dil-yoxla.cjs", "dil-lugat.cjs", "video-futbol.cjs", "video-yazi.cjs", "gemini-say.cjs", "tixac-paylas.cjs", "video-serhed.cjs", "video-durum.cjs", "video-x-isti.cjs", "video-turkiye.cjs", "az-maraq.cjs", "ig-artim.cjs", "qadaga.cjs", "fb-sil.cjs"]);
+  const known = new Set([...writers, "indexnow.cjs", "milli.cjs", "serve.cjs", "speed.cjs", "tixac.cjs", "meta-yoxla.cjs", "tiktok-demo.cjs", "video-arxiv.cjs", "ses-lugat.cjs", "veb-video.cjs", "video-dil.cjs", "video-menbe.cjs", "video-qayda.cjs", "video-sekil.cjs", "sekil-isit.cjs", "video-ortuk.cjs", "qaynar-hesabat.cjs", "sinaq-hesabat.cjs", "dil-yoxla.cjs", "dil-lugat.cjs", "video-futbol.cjs", "video-yazi.cjs", "gemini-say.cjs", "tixac-paylas.cjs", "video-serhed.cjs", "video-durum.cjs", "video-x-isti.cjs", "video-turkiye.cjs", "az-maraq.cjs", "ig-artim.cjs", "qadaga.cjs", "fb-sil.cjs", "videolent-yoxla.cjs"]);
   const all = fs.readdirSync(path.join(root, ".github/scripts")).filter(f => f.endsWith(".cjs"));
   assert.deepEqual(all.filter(f => !known.has(f)), [], "yeni Node skripti: xəbər yazırsa policyViolation işlətsin və bu siyahıya əlavə olunsun");
 });
