@@ -563,12 +563,28 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
   const esli = hazir != null ? hazir : await xEsli(c.x, f, num(env.X_ESLI_GOZLE_MS, 1500));
   if (!esli && !yazi) return { gec: "paylaşımın mətni alınmadı", esli };
+  // Kadr cümləsi yolu (koordinator, 2026-12-01 — çoban iti, iş 46664465464: mətn sorğusu «Ev şəraitində çəkilən videoda…» yazdı, video
+  // çəmənlikdədir): oxunuşsuz qolda paylaşımın mətni izahdan artıq fakt daşımırsa (X_ESLI_DOLU, 100 simvoldan qısa) «elave» yazılmır —
+  // ikinci cümlə yalnız kadr cümləsidir (xKadrYoxla, ad/yer/rəqəm/emosiya süzgəci). İzah varsa mətn sorğusu da getmir.
+  const yalnizKadr = gorunti && !yazi && esli.length < X_ESLI_DOLU;
+  if (yalnizKadr && clean(c.c)) {
+    const iz = clean(c.c).replace(/[.…]+$/, "");
+    if (policy({ id: c.id, kind: "x", title: iz, summary: iz, category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` })) return { yox: "izah saytın qaydasından keçmir", esli };
+    log(`X videosu: paylaşımın mətni qısadır (${esli.length} simvol) — mətn sorğusu yoxdur, ikinci cümlə kadrdan`);
+    return { text: xIzah(iz), gorunti: true, kadrCumle: true, esli };
+  }
   if (esli.length < (gorunti ? X_ESLI_GORUNTU : X_ESLI_MIN) && !yazi) return { yox: `paylaşımın mətni qısadır (${esli.length} simvol)`, esli };
   const menbe = [esli, izah, yazi].filter(Boolean).join(" ");
   const raw = await VS.gemini(xPromptOf(izah, esli, c.x.a, D, yazi, yaziDil, seqmentler, gorunti), env.GEMINI_API_KEY, f, log, env);
   if (raw == null) return { gec: "Gemini cavab vermir" };
   let elave = "", jj = null;
   try { jj = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); elave = VS.dilLatin(clean(jj?.elave)); } catch {}
+  // Danışıqsız videoda «elave» paylaşımda (izahda) olmayan yer/şərait yazırsa («ev şəraitində») — rədd; oxunuşsuz qolda kadr cümləsi yolu.
+  if (elave && !yazi) {
+    const yer = elaveYer(elave, `${izah} ${clean(jj?.basliq)} ${clean(jj?.izah)}`, esli);
+    if (yer) { log(`X videosu: «elave» paylaşımda olmayan yer/şərait yazır («${yer}») — atılır`); elave = ""; if (!gorunti) return { yox: `əlavə mətn paylaşımda olmayan yer/şərait yazır («${yer}»)`, esli }; }
+  }
+  if (yalnizKadr) elave = "";   // izahsız (isti hesab) video: mətn sorğusu yalnız izah üçündür
   // Rədd olunan cavab jurnalda (koordinator, 2026-12-01: Ms. Rachel — «elave» boş gəldi, səbəbi görünmürdü).
   // Ehtiyat (koordinator, 2026-12-01 — Ms. Rachel: cavabda dəqiq «basliq» və tam tərcümə var idi, «elave» boş): danışıq tam tərcümə
   // olunubsa (seqmentler) mətnin davamı adamın öz sözləridir — tərcümənin ilk hissələri (2–3 cümlə, ≤ 400 simvol). Yoxlamalar eynidir.
@@ -656,6 +672,28 @@ const X_KADR_CUMLE = `
 function xKadrPromptOf(metn, n, D = dil(), kadrCumle = false) {
   const p = X_KADR_PROMPT.replace("{n}", String(n)).replace(/\{dil\}/g, D.ssenari.dil).replace("{metn}", () => metn);
   return kadrCumle ? p.replace('"sebeb": ""}', '"sebeb": "", "kadr_cumle": ""}').replace(/\n\nYalnız JSON qaytar:/, `${X_KADR_CUMLE.replace(/\{dil\}/g, D.ssenari.dil)}\n\nYalnız JSON qaytar:`) : p;
+}
+// «elave»nin yer/şərait sözü (yerlik halında) izahda yoxdursa — paylaşımda olmayan fakt (2026-12-01, «Ev şəraitində çəkilən videoda…»).
+// Yer kökü → paylaşımın dilində qarşılıqları (en, tr, ru): paylaşım xarici dildədir, yer sözü orada yoxdursa uydurmadır.
+const YER_LUGAT = {
+  ev: /\b(home|house|indoors?|ev(de|inde|imiz)?|дом)/iu, otaq: /\b(room|oda|комнат)/iu, "mətbəx": /\b(kitchen|mutfak|кухн)/iu, "həyət": /\b(yard|backyard|courtyard|bahçe|avlu|двор)/iu,
+  park: /\b(park|парк)/iu, "küçə": /\b(street|road|sokak|cadde|улиц)/iu, yol: /\b(road|highway|street|yol|дорог|шосс)/iu, "çəmənlik": /\b(field|meadow|pasture|grass|çayır|çimen|луг|пол[ея])/iu,
+  "meşə": /\b(forest|woods?|orman|лес)/iu, "dağ": /\b(mountain|hill|dağ|гор)/iu, "dəniz": /\b(sea|ocean|beach|deniz|море|пляж)/iu, "göl": /\b(lake|göl|озер)/iu,
+  "şəhər": /\b(city|town|şehir|город)/iu, "kənd": /\b(village|köy|деревн|сел)/iu, ferma: /\b(farm|çiftlik|ферм)/iu, zavod: /\b(factory|plant|fabrika|завод)/iu,
+  "məktəb": /\b(school|okul|школ)/iu, "xəstəxana": /\b(hospital|hastane|больниц)/iu, "mağaza": /\b(store|shop|market|mağaza|магазин)/iu, restoran: /\b(restaurant|cafe|restoran|ресторан|кафе)/iu,
+  stadion: /\b(stadium|arena|stadyum|стадион)/iu, ofis: /\b(office|ofis|офис)/iu, studiya: /\b(studio|stüdyo|студи)/iu, zal: /\b(hall|gym|salon|зал)/iu,
+};
+const ELAVE_YER = new RegExp(`(?<![\\p{L}])(${Object.keys(YER_LUGAT).join("|")})(?:da|də|ında|ində|unda|ündə|nda|ndə)(?![\\p{L}])|(?<![\\p{L}])\\p{L}*şəraitində|şəraitdə`, "iu");
+// «elave»nin yer/şərait sözü (yerlik halında) nə izahda, nə paylaşımın öz mətnində (onun dilində) yoxdursa — paylaşımda olmayan fakt
+// (2026-12-01, çoban iti: «Ev şəraitində çəkilən videoda…» — video çəmənlikdədir). «şərait» həmişə uydurma sayılır (izahda yoxdursa).
+function elaveYer(elave, izah, esli = "") {
+  for (const m of String(elave || "").matchAll(new RegExp(ELAVE_YER.source, "giu"))) {
+    const kok = (m[1] || "şərait").toLocaleLowerCase("az");
+    if (String(izah || "").toLocaleLowerCase("az").includes(kok)) continue;
+    if (YER_LUGAT[kok]?.test(String(esli || ""))) continue;
+    return m[0];
+  }
+  return "";
 }
 // Kadr cümləsinin sərhədi (koordinator): ad, yer, ölkə, tarix, rəqəm, səbəb, qiymət, emosiya — paylaşımın mətnində yoxdursa yox.
 const KADR_EMOSIYA = /(sevin|kədər|qəzəb|təəccüb|heyran|qorx|xoşbəxt|məyus|həyəcan|gülümsəy|ağla|sevgi|nifrət|çünki|səbəbi|ona görə|qiymət|manat|dollar)/iu;
@@ -797,4 +835,4 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
 }
 
 module.exports = { FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
-  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, paritet, oxunussuz, kadrCumleYoxla, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS };
+  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, paritet, oxunussuz, kadrCumleYoxla, elaveYer, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS };
