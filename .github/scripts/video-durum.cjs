@@ -1,0 +1,277 @@
+// Kor pəncərə yoxdur: video işlərinin növbəsi və vəziyyətin birləşməsi (koordinator, 2026-12-01: «1 dəqiqə hədəfinə qalan ən böyük
+// mərhələyə növbəti PR-ı yönəlt»). Ölçü (Bakı 07:11–12:37, 1 dekabr): Azərbaycan hadisəsinin videosu mənbədən Instagram-a median 6,9 dəq,
+// bunun 2,4-ü aşkarlamadır; aşkarlamanın əsas səbəbi işlər arasındakı kor pəncərədir — iş namizədi seçəndən sonra montaj və paylaşımla
+// məşğuldur (~3 dəq), növbəti iş isə yalnız o bitəndən sonra dispatch olunur və quraşdırılır (~1,5 dəq). Bu vaxt heç bir mənbə oxunmur:
+// 270 dəqiqənin 97-si (36%), 19 pəncərə, median 4,6 dəq.
+//
+// İndi işlər üst-üstə düşür, amma seçimi yalnız biri edir:
+//   seçən    — «Xəbər seç» addımındadır (isti iş: 30 s-dən bir mənbələri oxuyur). Başlayanda növbəti işi özü dispatch edir (novbeYarat).
+//   gözləyən — seçən varkən başlayan iş: quraşdırılır (ffmpeg, Python, modellər) və seçənin «Seçimi saxla» addımını gözləyir (gozle);
+//              o bitən kimi vəziyyəti keşdən təzə oxuyur və özü seçən olur — montaj gedərkən mənbələr artıq oxunur.
+//   artıq    — gözləyən artıq varsa (cron, əlavə dispatch): heç nə etmir, ~15 s-də bitir.
+// Sıra işin başlama anı ilədir (eyni anda — kiçik nömrə). Növbəni iş axınının özünün addımları göstərir (GitHub API, ETag ilə: dəyişməyən
+// cavab sorğu kvotasından yemir). API cavab verməsə iş «artıq» olur — iki seçən heç vaxt olmur (eyni video iki dəfə getməsin).
+//
+// Vəziyyət (.sosial-video: state.json, Gemini dəftəri, klip izləri) keşdə yalnız seçən tərəfindən yazılır — seçimdən dərhal sonra. Seçimdən
+// sonrakı dəyişikliklər (paylaşım, son qapıda saxlanan namizəd, montajın Gemini sorğuları, rədd olunan klipin izi) fərq kimi «video-durum»
+// artefaktına gedir (ferq); növbəti seçən onları dəqiqədə bir birləşdirir (birlesdir) və hansını birləşdirdiyini state.fr-də saxlayır.
+// Fərq əlavədir: xəritədə yeni/dəyişən açar, siyahıya yeni element, Gemini sayğacına artım — iki işin yazısı bir-birini silmir.
+// Söndürmək: VIDEO_NOVBE=0 (Variables) — əvvəlki kimi: bir növbə, vəziyyət işin sonunda keşə.
+"use strict";
+const fs = require("fs"), path = require("path"), zlib = require("zlib");
+const GS = require("./gemini-say.cjs");
+
+const WF = "sosial-video.yml";
+const ADDIM = { sec: "Xəbər seç", saxla: "Seçimi saxla" };
+const ARTEFAKT = "video-durum";
+const FAYL = { state: "state.json", gemini: "gemini.json", iz: "klip-iz.json" };
+const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== "" ? Number(v) : d);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+// Növbədə iştirak: yalnız canlı paylaşım işi (PR, önizləmə və söndürülmüş halda yox).
+const canli = (env = process.env) => env.VIDEO_NOVBE !== "0" && env.VIDEO_PAYLAS !== "0" && env.EVENT !== "pull_request" && Boolean(env.GITHUB_RUN_ID);
+
+// --- GitHub API (ETag: dəyişməyən cavab — 304, kvotadan yemir) -----------------------------------------------------------------
+const etag = new Map();
+async function api(env, f, yol, { method = "GET", body } = {}) {
+  const base = `${env.GITHUB_API_URL || "https://api.github.com"}/repos/${env.GITHUB_REPOSITORY || "8ulduz/8ulduz"}`;
+  const url = /^https?:/.test(yol) ? yol : `${base}${yol}`, token = env.GH_TOKEN || env.GITHUB_TOKEN || "";
+  const h = { accept: "application/vnd.github+json", "user-agent": "8ulduz-video", ...(token ? { authorization: `Bearer ${token}` } : {}), ...(body ? { "content-type": "application/json" } : {}) };
+  const e = method === "GET" ? etag.get(url) : null;
+  if (e) h["if-none-match"] = e.etag;
+  const r = await f(url, { method, headers: h, ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(20000) });
+  if (r.status === 304 && e) return e.json;
+  if (!r.ok) throw new Error(`GitHub API ${r.status} — ${yol.replace(/\?.*/, "")}`);
+  if (r.status === 204) return null;
+  const j = await r.json(), t = r.headers?.get?.("etag");
+  if (method === "GET" && t) etag.set(url, { etag: t, json: j });
+  return j;
+}
+const videoIsi = jobs => (jobs || []).find(j => /^video\b/.test(String(j?.name || "")));
+
+// İşin növbədəki halı: «kecdi» — seçimini saxlayıb və ya bitib; «secir» — seçim addımındadır (və ya seçib, hələ saxlamayıb);
+// «erken» — seçimdən əvvəl (quraşdırma, gözləmə).
+function halOf(job) {
+  if (!job || job.status === "completed") return "kecdi";
+  const st = job.steps || [], ad = n => st.find(s => s.name === n);
+  const sv = ad(ADDIM.saxla), sc = ad(ADDIM.sec);
+  if (sv?.status === "completed") return "kecdi";
+  if (sc && (sc.status === "in_progress" || sc.status === "completed")) return "secir";
+  return "erken";
+}
+// isler: [{ run, bas (işin başlama anı, ms), hal }]. Məndən əvvəl başlayan (eyni anda — kiçik nömrə) gözləyən/quraşdırılan iş varsa
+// mən artığam; seçən varsa gözləyirəm; yoxsa seçirəm.
+function qerar(isler, me, menBas = Infinity) {
+  const evvel = x => x.bas < menBas || (x.bas === menBas && Number(x.run) < Number(me));
+  const diger = isler.filter(x => String(x.run) !== String(me));
+  const erken = diger.find(x => x.hal === "erken" && evvel(x));
+  if (erken) return { rol: "artiq", run: erken.run, sebeb: `iş ${erken.run} növbədədir (seçimə hazırlaşır)` };
+  const secen = diger.find(x => x.hal === "secir");
+  if (secen) return { rol: "gozle", run: secen.run, sebeb: `iş ${secen.run} seçir` };
+  return { rol: "sec", run: null, sebeb: "növbədə başqa iş yoxdur" };
+}
+async function isler(env, f) {
+  const runs = (await api(env, f, `/actions/workflows/${WF}/runs?branch=main&status=in_progress&per_page=20`))?.workflow_runs || [];
+  const out = [];
+  for (const r of runs) {
+    if (r.event === "pull_request") continue;
+    const j = videoIsi((await api(env, f, `/actions/runs/${r.id}/jobs?per_page=30`))?.jobs);
+    if (j?.started_at) out.push({ run: String(r.id), bas: Date.parse(j.started_at), hal: halOf(j) });
+  }
+  return out;
+}
+async function novbeHali({ env = process.env, fetch: f = globalThis.fetch } = {}) {
+  const me = String(env.GITHUB_RUN_ID), list = await isler(env, f), men = list.find(x => x.run === me);
+  return { ...qerar(list, me, men ? men.bas : Infinity), isler: list };
+}
+// «Vaxtdır?» addımı: { rol, sebeb }. Növbədə iştirak etməyən iş (PR, önizləmə, VIDEO_NOVBE=0) — həmişə «sec».
+async function rolTap({ env = process.env, fetch: f = globalThis.fetch, log = console.log, gozleMs = 5000 } = {}) {
+  if (!canli(env)) return { rol: "sec", sebeb: "növbəsiz iş" };
+  let son = "";
+  for (let i = 0; i < 3; i++) {
+    try { return await novbeHali({ env, fetch: f }); } catch (e) { son = String(e?.message || e); if (i < 2) await wait(gozleMs); }
+  }
+  log(`::warning::video: növbə yoxlanmadı (${son}) — iş heç nə etmir (iki iş eyni anda seçməsin)`);
+  return { rol: "artiq", sebeb: `növbə yoxlanmadı: ${son}` };
+}
+// Gözləyən: seçən işin «Seçimi saxla» addımı bitənə qədər. Ucuz yoxlama — yalnız seçənin addımları (ETag), VIDEO_NOVBE_ADDIM_S (5) s-dən
+// bir; dəyişəndə və VIDEO_NOVBE_TAM_S (300) s-dən bir bütün növbə. → { ok, s, sebeb }.
+async function gozle({ env = process.env, fetch: f = globalThis.fetch, log = console.log, now = Date.now, yat = wait } = {}) {
+  const bas = now(), addim = Math.max(1, num(env.VIDEO_NOVBE_ADDIM_S, 5)) * 1000, tam = num(env.VIDEO_NOVBE_TAM_S, 300) * 1000, maxS = num(env.VIDEO_NOVBE_GOZLE_S, 3300);
+  const s = () => Math.round((now() - bas) / 1000);
+  let h = null, sonTam = 0, xeta = 0, secen = "";
+  for (;;) {
+    try {
+      if (!h || now() - sonTam >= tam) { h = await novbeHali({ env, fetch: f }); sonTam = now(); }
+      else {
+        const hal = halOf(videoIsi((await api(env, f, `/actions/runs/${h.run}/jobs?per_page=30`))?.jobs));
+        if (hal !== "secir") { h = await novbeHali({ env, fetch: f }); sonTam = now(); }
+      }
+      xeta = 0;
+    } catch (e) { if (++xeta === 1) log(`video: növbə — sorğu alınmadı (${String(e?.message || e)}), gözləyirəm`); }
+    if (h?.rol === "gozle") secen = String(h.run);
+    if (h?.rol === "sec") return { ok: true, s: s(), sebeb: h.sebeb, secen };
+    if (h?.rol === "artiq") return { ok: false, s: s(), sebeb: h.sebeb };
+    if (s() > maxS) return { ok: false, s: s(), sebeb: `seçən iş ${h?.run || "?"} ${maxS} s-də seçimini bitirmədi` };
+    await yat(addim);
+  }
+}
+// Seçən iş başlayanda növbəti işi özü dispatch edir: o, montaj gedərkən quraşdırılıb gözləyəcək. Gedən daha yeni iş varsa — yox.
+async function novbeYarat({ env = process.env, fetch: f = globalThis.fetch, log = console.log } = {}) {
+  if (!canli(env) || env.VIDEO_NOVBE_YARAT === "0") return false;
+  try {
+    const me = Number(env.GITHUB_RUN_ID);
+    for (const st of ["queued", "in_progress"]) {
+      const runs = (await api(env, f, `/actions/workflows/${WF}/runs?branch=main&status=${st}&per_page=20`))?.workflow_runs || [];
+      if (runs.some(r => Number(r.id) > me && r.event !== "pull_request")) { log("video: növbə — növbəti iş artıq var"); return false; }
+    }
+    await api(env, f, `/actions/workflows/${WF}/dispatches`, { method: "POST", body: { ref: "main" } });
+    log("video: növbə — növbəti iş başladıldı (quraşdırılıb bu işin seçimini gözləyəcək)");
+    return true;
+  } catch (e) { log(`::warning::video: növbəti iş başladılmadı (${String(e?.message || e)}) — xəbər axınının döngüsü başladacaq`); return false; }
+}
+
+// --- Fərq: əlavə əməliyyatlar ------------------------------------------------------------------------------------------------
+const obyekt = x => x && typeof x === "object" && !Array.isArray(x);
+// a → b: [{ p: yol, v: dəyər } | { p: yol, a: [yeni elementlər] }]. Silinən açar fərqə düşmür (köhnələri hər iş özü təmizləyir).
+function ferqOps(a, b, p = [], out = []) {
+  if (obyekt(a) && obyekt(b)) {
+    for (const k of Object.keys(b)) {
+      if (!(k in a)) out.push({ p: [...p, k], v: b[k] });
+      else ferqOps(a[k], b[k], [...p, k], out);
+    }
+    return out;
+  }
+  if (Array.isArray(a) && Array.isArray(b)) {
+    const var_ = new Set(a.map(x => JSON.stringify(x))), yeni = b.filter(x => !var_.has(JSON.stringify(x)));
+    if (yeni.length) out.push({ p, a: yeni });
+    return out;
+  }
+  if (JSON.stringify(a) !== JSON.stringify(b)) out.push({ p, v: b });
+  return out;
+}
+// Əməliyyatları tətbiq edir → yeni kök (kök siyahıdırsa yeni siyahı, obyektdirsə həmin obyekt).
+function tetbiq(kok, ops) {
+  for (const op of ops || []) {
+    if (!Array.isArray(op?.p)) continue;
+    if (!op.p.length) {
+      if (op.a) { const l = Array.isArray(kok) ? kok : [], var_ = new Set(l.map(x => JSON.stringify(x))); kok = [...l, ...op.a.filter(x => !var_.has(JSON.stringify(x)))]; }
+      else kok = op.v;
+      continue;
+    }
+    if (!obyekt(kok)) kok = {};
+    let o = kok;
+    for (const k of op.p.slice(0, -1)) { if (!obyekt(o[k])) o[k] = {}; o = o[k]; }
+    const k = op.p.at(-1);
+    if (op.a) { const l = Array.isArray(o[k]) ? o[k] : [], var_ = new Set(l.map(x => JSON.stringify(x))); o[k] = [...l, ...op.a.filter(x => !var_.has(JSON.stringify(x)))]; }
+    else o[k] = op.v;
+  }
+  return kok;
+}
+const oxu = f => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return null; } };
+// İki qovluğun (seçimin nüsxəsi → işin sonu) fərqi. fr (birləşdirilən fərqlər) və sn (seçim növbəsi) seçənindir — fərqə düşmür.
+function ferq(evvelDir, sonraDir, { run = "", t = Math.floor(Date.now() / 1000) } = {}) {
+  const st0 = oxu(path.join(evvelDir, FAYL.state)) || {}, st1 = oxu(path.join(sonraDir, FAYL.state)) || {};
+  const state = ferqOps(st0, st1).filter(op => !["fr", "sn"].includes(op.p[0]));
+  const gemini = GS.ferqOf(oxu(path.join(evvelDir, FAYL.gemini)), oxu(path.join(sonraDir, FAYL.gemini)));
+  const iz = ferqOps(oxu(path.join(evvelDir, FAYL.iz)) || [], oxu(path.join(sonraDir, FAYL.iz)) || []);
+  return { v: 1, run: String(run), t, state, gemini, iz };
+}
+const bosdur = d => !d || (!d.state?.length && !d.gemini && !d.iz?.length);
+
+// --- Artefaktdan birləşdirmə -------------------------------------------------------------------------------------------------
+// Zip-dən bir fayl (artefakt kiçikdir: bütövlükdə yüklənir; mərkəzi kataloqdan oxunur — yerli başlıqda ölçü olmaya bilər).
+function zipFayl(buf, ad) {
+  const e = buf.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  if (e < 0) return null;
+  let i = buf.readUInt32LE(e + 16);
+  const son = i + buf.readUInt32LE(e + 12);
+  while (i < son && buf.readUInt32LE(i) === 0x02014b50) {
+    const meth = buf.readUInt16LE(i + 10), comp = buf.readUInt32LE(i + 20), nl = buf.readUInt16LE(i + 28), xl = buf.readUInt16LE(i + 30), cl = buf.readUInt16LE(i + 32), lo = buf.readUInt32LE(i + 42);
+    if (buf.slice(i + 46, i + 46 + nl).toString() === ad) {
+      const st = lo + 30 + buf.readUInt16LE(lo + 26) + buf.readUInt16LE(lo + 28), data = buf.slice(st, st + comp);
+      return (meth === 8 ? zlib.inflateRawSync(data) : data).toString("utf8");
+    }
+    i += 46 + nl + xl + cl;
+  }
+  return null;
+}
+async function yukle(env, f, url) {
+  const token = env.GH_TOKEN || env.GITHUB_TOKEN || "";
+  const r = await f(url, { headers: { accept: "application/vnd.github+json", "user-agent": "8ulduz-video", ...(token ? { authorization: `Bearer ${token}` } : {}) }, redirect: "manual", signal: AbortSignal.timeout(20000) });
+  const yer = r.headers?.get?.("location");
+  const z = yer ? await f(yer, { signal: AbortSignal.timeout(30000) }) : r;   // blob ünvanı imzalıdır: açar ora getmir
+  if (!z.ok) throw new Error(`artefakt ${z.status}`);
+  return Buffer.from(await z.arrayBuffer());
+}
+// Klip izlərinin birləşməsi (audit-sosial, 2026-12-01): açar — klipin izi (vaxtsız və səbəbsiz qeyd), təzə vaxtlı qalır; IZ_GUN-dan köhnə
+// birləşmədən sonra atılır, siyahı IZ_MAX ilə kəsilir. Fayl üstələnmir — iki işdən birinin rədd izi o birininkini silmir.
+function izBirlesdir(list, yeni, now = Date.now()) {
+  const VO = require("./video-ortuk.cjs"), gun = Number(VO.IZ_GUN) || 2, max = Number(VO.IZ_MAX) || 300;
+  const acar = x => JSON.stringify(Object.fromEntries(Object.entries(x || {}).filter(([k]) => k !== "t" && k !== "s").sort(([a], [b]) => (a < b ? -1 : 1))));
+  const m = new Map();
+  for (const x of [...(Array.isArray(list) ? list : []), ...(Array.isArray(yeni) ? yeni : [])]) {
+    if (!x || typeof x !== "object") continue;
+    const k = acar(x), o = m.get(k);
+    if (!o || Number(x.t) > Number(o.t)) m.set(k, x);
+  }
+  return [...m.values()].filter(x => now / 1000 - Number(x.t) < gun * 86400).sort((a, b) => Number(a.t) - Number(b.t)).slice(-max);
+}
+// Bir fərqi tətbiq edir: state (yaddaşdakı obyekt), Gemini dəftəri (sayğaclar toplanır), klip izləri (fayl).
+function birFerq(d, { state, env = process.env, now = Date.now() } = {}) {
+  if (state && d.state?.length) tetbiq(state, d.state);
+  if (d.gemini) GS.ferqTetbiq(d.gemini, { env, now });
+  if (d.iz?.length && env.VIDEO_IZ_FAYL) {
+    const yeni = d.iz.flatMap(op => (Array.isArray(op?.p) && !op.p.length && Array.isArray(op.a) ? op.a : []));
+    try { fs.mkdirSync(path.dirname(env.VIDEO_IZ_FAYL), { recursive: true }); fs.writeFileSync(env.VIDEO_IZ_FAYL, JSON.stringify(izBirlesdir(oxu(env.VIDEO_IZ_FAYL) || [], yeni, now))); } catch {}
+  }
+}
+// Başqa işlərin fərqlərini birləşdirir (seçən: «Vaxtdır?» və seçim dövrəsi). VIDEO_DURUM_S (60) s-dən bir; ilk çağırış həmişə. → say.
+let sonBir = 0;
+async function birlesdir({ state, env = process.env, fetch: f = globalThis.fetch, log = console.log, now = Date.now(), ilk = false } = {}) {
+  if (!canli(env) || !state) return 0;
+  if (!ilk && now - sonBir < num(env.VIDEO_DURUM_S, 60) * 1000) return 0;
+  sonBir = now;
+  let say = 0;
+  try {
+    const me = String(env.GITHUB_RUN_ID), fr = (state.fr ||= {});
+    const list = ((await api(env, f, `/actions/artifacts?name=${ARTEFAKT}&per_page=30`))?.artifacts || [])
+      .filter(a => !a.expired && a.workflow_run?.id && String(a.workflow_run.id) !== me && !fr[a.workflow_run.id] && now - Date.parse(a.created_at) < 2 * 86400e3)
+      .sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
+    for (const a of list) {
+      try {
+        const d = JSON.parse(zipFayl(await yukle(env, f, a.archive_download_url), "ferq.json") || "null");
+        if (d) birFerq(d, { state, env, now });
+        fr[a.workflow_run.id] = Math.floor(now / 1000);
+        say++;
+      } catch (e) { log(`video: iş ${a.workflow_run.id}-in vəziyyət fərqi oxunmadı (${String(e?.message || e)}) — növbəti dəfə`); }
+    }
+    if (say) log(`video: növbə — ${say} işin paylaşım nəticəsi birləşdirildi`);
+  } catch (e) { log(`video: vəziyyət fərqləri oxunmadı (${String(e?.message || e)})`); }
+  return say;
+}
+
+module.exports = { WF, ADDIM, ARTEFAKT, FAYL, canli, api, halOf, qerar, novbeHali, rolTap, gozle, novbeYarat, ferqOps, tetbiq, ferq, bosdur, zipFayl, izBirlesdir, birFerq, birlesdir, _sifirla: () => { etag.clear(); sonBir = 0; } };
+
+async function main() {
+  const [cmd, a1, a2, a3] = process.argv.slice(2);
+  const output = (k, v) => { if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`); };
+  if (cmd === "gozle") {
+    console.log("video: növbə — seçən işin seçimini gözləyirəm (quraşdırma bitib; o saxlayan kimi mənbələri bu iş oxuyur)");
+    const r = await gozle();
+    console.log(`video: növbə — ${r.ok ? `seçən iş seçimini saxladı, ${r.s} s gözlədim — indi bu iş seçir` : `${r.sebeb}; bu iş heç nə etmir`}`);
+    output("ok", r.ok ? "1" : "0"); output("s", String(r.s)); output("secen", r.secen || "");
+    return;
+  }
+  if (cmd === "ferq") {
+    if (!fs.existsSync(path.join(a1, FAYL.state))) { console.log("::warning::video: vəziyyət fərqi — seçimin nüsxəsi yoxdur, fərq yazılmır"); output("var", "0"); return; }
+    const d = ferq(a1, a2, { run: process.env.GITHUB_RUN_ID || "" });
+    fs.mkdirSync(path.dirname(path.resolve(a3)), { recursive: true });
+    fs.writeFileSync(a3, JSON.stringify(d));
+    console.log(`video: vəziyyət fərqi — state ${d.state.length}, Gemini ${d.gemini ? Object.values(d.gemini.m || {}).reduce((x, y) => x + y, 0) : 0} sorğu, klip izi ${d.iz.reduce((n, op) => n + (op.a?.length || 0), 0)}`);
+    output("var", bosdur(d) ? "0" : "1");
+    return;
+  }
+  console.error("İşlədilmə: video-durum.cjs gozle | ferq <seçimin nüsxəsi> <.sosial-video> <çıxış.json>");
+  process.exitCode = 2;
+}
+if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });

@@ -138,4 +138,36 @@ function hesabat(env = process.env, now = saat()) {
 }
 const _sifirla = () => { yaddas = null; addim = { n: 0, m: {}, eh: {}, sebeb: "" }; };
 
-module.exports = { gunOf, faylOf, cagiran, meqsedOf, MEQSED, oxu, qeyd, bitdi, bitib, alinmadi, tutum, doludur, cemi, xulase, hesabat, VACIB_PAY, LIMIT, _sifirla, _saat };
+// Başqa işin dəftər fərqi (video-durum.cjs, 2026-12-01: işlər üst-üstə düşür — montaj mərhələsinin sorğuları növbəti seçənin dəftərinə
+// toplanır, üstünə yazılmır). evvel → sonra: { gun, n, m, alinmadi, bitib, limit } və ya null (fərq yoxdur). Kvota günü dəyişibsə — yeni
+// günün sayğacları bütövlükdə.
+function ferqOf(evvel, sonra) {
+  if (!sonra || typeof sonra !== "object" || !sonra.gun) return null;
+  const eyni = evvel && evvel.gun === sonra.gun, art = (a, b) => Object.fromEntries(Object.entries(b || {}).map(([k, v]) => [k, (Number(v) || 0) - (eyni ? Number(a?.[k]) || 0 : 0)]).filter(([, v]) => v > 0));
+  const f = { gun: sonra.gun, n: art(evvel?.n, sonra.n), m: art(evvel?.m, sonra.m), alinmadi: Math.max(0, (Number(sonra.alinmadi) || 0) - (eyni ? Number(evvel.alinmadi) || 0 : 0)),
+    bitib: Object.fromEntries(Object.entries(sonra.bitib || {}).filter(([k, v]) => !eyni || evvel.bitib?.[k] !== v)), limit: Object.fromEntries(Object.entries(sonra.limit || {}).filter(([k, v]) => evvel?.limit?.[k] !== v)) };
+  return Object.keys(f.n).length || Object.keys(f.m).length || f.alinmadi || Object.keys(f.bitib).length || Object.keys(f.limit).length ? f : null;
+}
+// Fərqi dəftərə toplayır (audit-sosial, 2026-12-01): n, m, alinmadi — artım toplanır (kimin yazdığı yox, ikisinin cəmi); bitib — daha təzə
+// vaxt; limit — son dəyər. Fərq keçmiş kvota gününündürsə sayğacları kecmis[gün]-ə düşür (oxu-dakı keçid kimi). → bu günə yazıldımı.
+function ferqTetbiq(f, { env = process.env, now = saat() } = {}) {
+  if (!f || typeof f !== "object" || !env.GEMINI_SAY_FAYL) return false;
+  const d = oxu(env, now), cem = o => Object.values(o || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+  Object.assign((d.limit ||= {}), f.limit || {});
+  if (f.gun === d.gun) {
+    for (const k of ["n", "m"]) for (const [x, v] of Object.entries(f[k] || {})) d[k][x] = (d[k][x] || 0) + (Number(v) || 0);
+    d.alinmadi = (d.alinmadi || 0) + (Number(f.alinmadi) || 0);
+    for (const [x, t] of Object.entries(f.bitib || {})) if (!(Number(d.bitib[x]) >= Number(t))) d.bitib[x] = Number(t);
+  } else if (f.gun && f.gun < d.gun) {
+    const kecmis = (d.kecmis ||= {}), o = (kecmis[f.gun] ||= { cem: 0, m: {}, bitib: [] });
+    o.cem = (Number(o.cem) || 0) + cem(f.n);
+    o.m = { ...(o.m || {}) };
+    for (const [x, v] of Object.entries(f.m || {})) o.m[x] = (Number(o.m[x]) || 0) + (Number(v) || 0);
+    o.bitib = [...new Set([...(o.bitib || []), ...Object.keys(f.bitib || {})])];
+    d.kecmis = Object.fromEntries(Object.entries(kecmis).sort().slice(-SAXLA_GUN));
+  }
+  yaz(d, env);
+  return f.gun === d.gun;
+}
+
+module.exports = { gunOf, faylOf, cagiran, meqsedOf, MEQSED, oxu, qeyd, bitdi, bitib, alinmadi, tutum, doludur, cemi, xulase, hesabat, ferqOf, ferqTetbiq, VACIB_PAY, LIMIT, _sifirla, _saat };

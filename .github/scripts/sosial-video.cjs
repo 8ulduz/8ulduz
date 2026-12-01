@@ -51,6 +51,7 @@ const VHS = require("./video-hesab.cjs");
 const VO = require("./video-ortuk.cjs");
 const VSK = require("./video-sekil.cjs");
 const VY = require("./video-yazi.cjs");
+const VDR = require("./video-durum.cjs");
 
 const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== "" ? Number(v) : d);
 const KEEP_S = 3 * 86400;
@@ -99,15 +100,25 @@ function dusturOptions(env = process.env) {
   return { on: env.VIDEO_DUSTUR !== "0" && !kohne(env) && saatda > 0, saatda, az: num(env.AZ_SAATDA, 2), dx: num(env.DUNYA_X_SAATDA, 1) };
 }
 // Bu saatda (Bakı və UTC saat sərhədi eynidir) Instagram-a gedənlər, növ üzrə. Qaynar hadisə saya düşmür.
+// Seçilib hələ nəticəsi gəlməyən video da sayılır (state.sn: seçim anı → növ; 2026-12-01, video-durum.cjs): növbəti iş montaj gedərkən
+// seçir, paylaşımın nəticəsi (pn) isə ~3 dəqiqə sonra gəlir — saatın hədəfi aşılmasın. Nəticəsi (pn.sc — seçim anı) gələn və ya
+// SN_DEQ (15) dəqiqədən köhnə seçim sayılmır.
+const SN_DEQ = 15;
 function saatBolgu(state, now) {
   const bas = Math.floor(now / 3600e3) * 3600, b = { cem: 0, az: 0, dx: 0, hesab: 0, qaynar: 0 };
-  for (const [t, e] of Object.entries(state?.pn || {})) {
-    if (Number(t) < bas || !Array.isArray(e?.n) || !e.n.includes("instagram")) continue;
-    if (e.q) { b.qaynar++; continue; }
+  const say = e => {
+    if (e.q) { b.qaynar++; return; }
     const tur = String(e.tur || "xeber");
     b.cem++;
     if (tur === "hesab") b.hesab++; else if (DX_NOV.has(tur)) b.dx++; else b.az++;
+  };
+  const netice = new Set();
+  for (const [t, e] of Object.entries(state?.pn || {})) {
+    if (e?.sc) netice.add(Number(e.sc));
+    if (Number(t) < bas || !Array.isArray(e?.n) || !e.n.includes("instagram")) continue;
+    say(e);
   }
+  for (const [t, e] of Object.entries(state?.sn || {})) if (Number(t) >= bas && now / 1000 - Number(t) < SN_DEQ * 60 && !netice.has(Number(t)) && e) say(e);
   return b;
 }
 // Bu pəncərədə növlərin sırası → { sira: ["az" | "dx" | "hesab", …], b, d, izah } və ya null (düstur söndürülüb).
@@ -172,6 +183,9 @@ function readState(file, now) {
     pn: Object.fromEntries(Object.entries(s.pn && typeof s.pn === "object" ? s.pn : {}).filter(([k, o]) => o && sec - Number(k) < KEEP_S)), ...(s.geri ? { geri: s.geri } : {}),
     // gs: namizədin ilk görüldüyü an (id → vaxt; ilkGor) — gecikmənin «aşkarlama» hissəsi (gündəlik hesabat, qaynar-hesabat.cjs).
     gs: keep(s.gs), kh: Object.fromEntries(Object.entries(s.kh && typeof s.kh === "object" ? s.kh : {}).filter(([, t]) => sec - t < 7 * 86400)),
+    // fr: birləşdirilən vəziyyət fərqləri (iş nömrəsi → vaxt; video-durum.cjs), sv: vəziyyəti son yazan seçən iş, sn: seçilib nəticəsi gözlənən
+    // video (seçim anı → növ; saatBolgu).
+    fr: keep(s.fr), ...(s.sv && typeof s.sv === "object" ? { sv: s.sv } : {}), sn: Object.fromEntries(Object.entries(s.sn && typeof s.sn === "object" ? s.sn : {}).filter(([k, o]) => o && sec - Number(k) < 7200)),
     topics: (Array.isArray(s.topics) ? s.topics : []).filter(x => x && sec - (x.posted || 0) < S.TOPIC_H * 3600), _last: s._last || 0 };
 }
 const writeState = (file, state) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(state)); };
@@ -193,6 +207,10 @@ const gapTol = gapMin => Math.min(GAP_TOL_MIN, Math.floor(gapMin / 4));
 // gözlədiyi yeganə yerdir — iş uzandıqca boşluq azalır. İş ərzində lent (data/news.json) VIDEO_LENT_TEZELE_S (300) saniyədən bir main-dən
 // təzələnir (canlı lentin dəqiqə faylı yalnız son ~100 xəbərdir); paylaşılan video dövrəni bitirir — vəziyyət işin sonunda yazılır.
 const istiOptions = (env = process.env) => ({ on: env.VIDEO_ISTI === "1", s: num(env.VIDEO_ISTI_S, 3000), addim: Math.max(5, num(env.VIDEO_ISTI_ADDIM_S, 30)) });
+const istiBudce = (io, env = process.env, now = Date.now()) => {
+  const bas = num(env.VIDEO_IS_BAS, 0);
+  return bas > 0 ? { ...io, s: Math.max(io.addim, Math.min(io.s, Math.round(num(env.VIDEO_ISTI_SON_S, 4500) - (now / 1000 - bas)))) } : io;
+};
 const LENT_URL = "https://raw.githubusercontent.com/8ulduz/8ulduz/main/data/news.json";
 // Lentin təzə nüsxəsi (isti iş): { articles } və ya null. Faylı yerində yeniləyir (yalnız işin qovluğunda; repoya yazılmır).
 async function lentTezele(file, { env = process.env, fetch: f = globalThis.fetch, log = () => {} } = {}) {
@@ -1372,7 +1390,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   // ga: aşkarlama (dərc → ilk görünmə), gn: gözləmə (ilk görünmə → seçim), gh: hazırlıq (seçim → platforma), saniyə.
   const ilk = Number(x.ilk) || null, secildi = Number(x.secildi) || null;
   const hisse = g == null ? {} : { ...(ilk && ilk * 1000 >= src ? { ga: Math.round(ilk - src / 1000) } : {}), ...(ilk && secildi && secildi >= ilk ? { gn: secildi - ilk } : {}), ...(secildi && t >= secildi ? { gh: t - secildi } : {}) };
-  (state.pn ||= {})[t] = { n: res.posted, tur: x.tur || "xeber", ...(x.qaynar ? { q: 1 } : {}), ...(res.failed.length ? { x: res.failed } : {}), ...(g != null ? { g } : {}), ...hisse };
+  (state.pn ||= {})[t] = { n: res.posted, tur: x.tur || "xeber", ...(x.qaynar ? { q: 1 } : {}), ...(res.failed.length ? { x: res.failed } : {}), ...(g != null ? { g } : {}), ...hisse, ...(secildi ? { sc: secildi } : {}) };
   const sq = meta.ses_qrup || x.ses_qrup;
   if (sq && res.posted.length) (state.sx ||= {})[x.id] = { t, grup: sq.grup, qol: sq.qol, dil: sq.dil || "", tur: x.tur || "xeber", title: x.title, ids,
     dur: Number(meta.duration) || 0, orijinal: Boolean(meta.orijinal_ses), ...(meta.qisaKlip ? { qisa: true } : {}) };
@@ -1431,7 +1449,18 @@ async function main() {
     if (qaynarOptions().on) list = await canliLent(list, { now: t, log });
     return { app, articles: list.filter(a => !app.policyViolation(a)) };
   };
-  if (cmd === "vaxt") { const { articles } = a1 ? await lent(a1) : { articles: [] }; output("lazim", vaxtLazim(state, now, process.env, console.log, articles) ? "var" : "yox"); return; }
+  if (cmd === "vaxt") {
+    // Növbə (video-durum.cjs; 2026-12-01 — kor pəncərə): seçən iş varsa bu iş gözləyəndir (quraşdırılır, seçimi gözləyir), gözləyən də varsa
+    // artıqdır (heç nə etmir). Seçən olacaq iş əvvəlki işlərin paylaşım nəticəsini (fərq artefaktları) birləşdirib vəziyyəti yazır.
+    const r = await VDR.rolTap();
+    output("rol", r.rol); output("bas", String(Math.floor(Date.now() / 1000)));
+    if (r.rol === "artiq") { console.log(`video: növbə — ${r.sebeb}; bu iş heç nə etmir`); output("lazim", "yox"); return; }
+    if (r.rol === "gozle") { console.log(`video: növbə — ${r.sebeb}; bu iş quraşdırılır və onun seçimini gözləyir (kor pəncərə yoxdur)`); output("lazim", "var"); return; }
+    if (VDR.canli()) { await VDR.birlesdir({ state, ilk: true }); state.sv = { run: String(process.env.GITHUB_RUN_ID), t: Math.floor(Date.now() / 1000) }; writeState(stateFile, state); }
+    const { articles } = a1 ? await lent(a1) : { articles: [] };
+    output("lazim", vaxtLazim(state, now, process.env, console.log, articles) ? "var" : "yox");
+    return;
+  }
   if (cmd === "qaynar-siyahi") {
     // social.yml (paylaşım işi): Telegram üçün qaynar hadisələr — nümayəndə xəbər (canlı lentdən də) ilə. Video siyahısı burada yoxdur.
     const { articles } = await lent(a1), opt = options(), byId = new Map(articles.map(a => [a.id, a]));
@@ -1471,7 +1500,19 @@ async function main() {
     if (process.env.VIDEO_LAZIM === "yox") { console.log("video: vaxt deyil («Vaxtdır?» addımı) — seçim işləmir"); return; }
     // İsti iş (istiOptions): seçim VIDEO_ISTI_S ərzində təkrarlanır. Hər yoxlama təzə vaxtla və canlı lentin təzə dəqiqəsi ilə; jurnala
     // tam yazılan yalnız ilk yoxlama, namizədi olan və nəyisə rədd edən yoxlamadır, qalanı bir sətirdir.
-    const io = istiOptions(process.env), bas = Date.now(), arxiv = VA.kitabxana(process.env, console.log), MARAQLI = /ötürülür|rədd|Gemini|::warning|::error|seçildi|alınmadı|qəbul olunmadı|QAYNAR|hazırlanır/;
+    // Gözləyən iş (video-durum.cjs) seçimə gec başlayır: isti işin vaxtı işin başlanğıcından (VIDEO_IS_BAS) VIDEO_ISTI_SON_S (4 500) saniyəyə
+    // qədərdir — montaj və paylaşım işin vaxt həddinə (90 dəq) sığır.
+    const io = istiBudce(istiOptions(process.env), process.env), bas = Date.now(), arxiv = VA.kitabxana(process.env, console.log), MARAQLI = /ötürülür|rədd|Gemini|::warning|::error|seçildi|alınmadı|qəbul olunmadı|QAYNAR|hazırlanır|növbə/;
+    const canli = VDR.canli();
+    // Gözləyən iş keşdən seçənin yazdığı vəziyyəti oxumalıdır (sv). Başqasıdırsa (keşə yazılmadı, oxunmadı) seçənin seçimini bilmir — eyni
+    // video iki dəfə getməsin deyə heç nə etmir; növbəni xəbər axınının döngüsü bərpa edir.
+    const secen = String(process.env.VIDEO_SECEN || "");
+    if (canli && secen && String(state.sv?.run || "") !== secen) {
+      console.log(`::warning::video: növbə — keşdə seçən işin (${secen}) vəziyyəti yoxdur (${state.sv?.run || "yoxdur"}); iki dəfə seçməmək üçün bu iş heç nə etmir`);
+      output("novbe", "pozuldu");
+      return;
+    }
+    if (canli) state.sv = { run: String(process.env.GITHUB_RUN_ID), t: Math.floor(Date.now() / 1000) };
     let x = null, n = 0, t = now, tezelendi = now;
     const son = [];
     for (;;) {
@@ -1480,6 +1521,13 @@ async function main() {
       if (io.on && a1 && t - tezelendi >= num(process.env.VIDEO_LENT_TEZELE_S, 300) * 1000) { tezelendi = t; await lentTezele(a1, { log: yaz }); }
       // Qırmızı xətt 2, ikinci qapı: lent saytın öz qaydasından keçir; qayda faylı oxunmasa xəta ilə dayanır (heç nə seçilmir).
       const { app, articles } = await lent(a1, t, yaz);
+      // Başqa işlərin paylaşım nəticəsi (fərq artefaktları; dəqiqədə bir): saatın sayı, Facebook növbəsi, kanalın sıxlığı təzə qalsın.
+      if (canli) await VDR.birlesdir({ state, log: yaz, ilk: n === 1 });
+      // Gecə, gündəlik hədd və ya isti işdən uzun fasilə — dövrə bitir (gözləyən iş seçimə gec başlaya bilər; «Vaxtdır?» onu yoxlamayıb).
+      if (io.on && !vaxtLazim(state, t, process.env, () => {}, articles)) { for (const l of buf) console.log(l); console.log("video: isti iş — vaxt deyil (gecə, gündəlik hədd və ya fasilə isti işdən uzundur), dövrə bitir"); break; }
+      // Seçən iş (ilk yoxlamada, vaxtıdırsa) növbəti işi özü başladır: o, bu işin montajı gedərkən quraşdırılıb gözləyir (kor pəncərə yoxdur).
+      // Gecə zəncir qırılır: vaxtı olmayan iş növbəti işi başlatmır, səhər xəbər axınının döngüsü (pipeline.sh video_loop) başladır.
+      if (n === 1 && io.on && canli) await VDR.novbeYarat({ log: yaz });
       // xarici: dünya və X videolarının mənbəsi lentin siyahısında deyil — xarici mənbə qaydası (topics.cjs xariciPozur).
       const args = { articles, state, now: t, policy: a => app.policyViolation(a), xarici: a => app.xariciPozur(a), cats: app.CATS, dir: a2, app, arxiv, log: yaz };
       x = await ortukluSec(args, { log: yaz });
@@ -1495,6 +1543,7 @@ async function main() {
         const f = path.join(a2, "xeber.json"), j = JSON.parse(fs.readFileSync(f, "utf8"));
         const secildi = Math.floor(Date.now() / 1000), ilk = Number(state.gs?.[j.id]) || null;
         fs.writeFileSync(f, JSON.stringify({ ...j, secildi, ...(ilk ? { ilk } : {}) }, null, 1));
+        (state.sn ||= {})[secildi] = { tur: j.tur || "xeber", ...(j.qaynar ? { q: 1 } : {}) };
       } catch {}
     }
     // Pəncərə jurnalı: video seçilmədisə səbəbi (son «video:» sətri) — saatbasaat hesabatda «hədəfə niyə çatmadı».
@@ -1518,7 +1567,7 @@ async function main() {
     // yenə o seçilir, yenə saxlanır və növbəni tutur (2026-11-29: eyni dünya videosu 14:48, 15:08 və 15:17 işlərində dalbadal seçildi,
     // hər dəfə «Yad örtük»də saxlandı — 13:47-dən sonra heç bir video getmədi). Hava videosu günə bağlıdır, nömrəsi yoxdur — yazılmır.
     const x = saxlananNamized(a1, state, now);
-    if (x) (state.pn ||= {})[Math.floor(now / 1000)] = { n: [], tur: x.tur || "xeber", s: `seçildi, son qapıda saxlandı — ${S.clean(x.title).slice(0, 80)}` };
+    if (x) (state.pn ||= {})[Math.floor(now / 1000)] = { n: [], tur: x.tur || "xeber", s: `seçildi, son qapıda saxlandı — ${S.clean(x.title).slice(0, 80)}`, ...(Number(x.secildi) ? { sc: Number(x.secildi) } : {}) };
     if (x) { writeState(stateFile, state); console.log(`video: saxlanan namizəd ötürülənlərə yazıldı (bir də seçilməyəcək) — ${S.clean(x.title)}`); }
     else console.log("video: saxlanan namizəd ötürülənlərə yazılmır (xeber.json oxunmadı, hava videosudur və ya yoxlama aləti işləməyib)");
     return;
@@ -1537,5 +1586,5 @@ async function main() {
 
 module.exports = { fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
-  yasSetri, istiOptions, gozle, lentTezele, ilkGor, teziKecid };
+  yasSetri, istiOptions, istiBudce, gozle, lentTezele, ilkGor, teziKecid, SN_DEQ };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });

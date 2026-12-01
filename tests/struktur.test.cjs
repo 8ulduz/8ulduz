@@ -106,7 +106,9 @@ test("struktur 6: every Node script that sends or publishes stories applies the 
   // (tixac.cjs kimi); xəbər lentinə yazmır.
   // video-serhed.cjs: mənbə klipinin səs enerjisini ölçür (ffmpeg) və klipin başını/sonunu fasiləyə çəkir — mətn görmür, heç nə yazmır və paylaşmır;
   // onu video-xeber.cjs çağırır (yuxarıdakı siyahıdadır).
-  const known = new Set([...writers, "indexnow.cjs", "milli.cjs", "serve.cjs", "speed.cjs", "tixac.cjs", "meta-yoxla.cjs", "tiktok-demo.cjs", "video-arxiv.cjs", "ses-lugat.cjs", "veb-video.cjs", "video-dil.cjs", "video-menbe.cjs", "video-qayda.cjs", "video-sekil.cjs", "sekil-isit.cjs", "video-ortuk.cjs", "qaynar-hesabat.cjs", "sinaq-hesabat.cjs", "dil-yoxla.cjs", "dil-lugat.cjs", "video-futbol.cjs", "video-yazi.cjs", "gemini-say.cjs", "tixac-paylas.cjs", "video-serhed.cjs"]);
+  // video-durum.cjs: video işlərinin növbəsi (GitHub Actions API) və vəziyyətin (seçim siyahısı, Gemini dəftəri) bir işdən o birinə birləşməsi —
+  // xəbər seçmir, mətn qurmur, lentə yazmır və paylaşmır; siyahıdakı xəbərlər artıq sosial-video.cjs-də qaydadan keçib.
+  const known = new Set([...writers, "indexnow.cjs", "milli.cjs", "serve.cjs", "speed.cjs", "tixac.cjs", "meta-yoxla.cjs", "tiktok-demo.cjs", "video-arxiv.cjs", "ses-lugat.cjs", "veb-video.cjs", "video-dil.cjs", "video-menbe.cjs", "video-qayda.cjs", "video-sekil.cjs", "sekil-isit.cjs", "video-ortuk.cjs", "qaynar-hesabat.cjs", "sinaq-hesabat.cjs", "dil-yoxla.cjs", "dil-lugat.cjs", "video-futbol.cjs", "video-yazi.cjs", "gemini-say.cjs", "tixac-paylas.cjs", "video-serhed.cjs", "video-durum.cjs"]);
   const all = fs.readdirSync(path.join(root, ".github/scripts")).filter(f => f.endsWith(".cjs"));
   assert.deepEqual(all.filter(f => !known.has(f)), [], "yeni Node skripti: xəbər yazırsa policyViolation işlətsin və bu siyahıya əlavə olunsun");
 });
