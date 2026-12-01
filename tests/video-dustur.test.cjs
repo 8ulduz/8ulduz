@@ -67,7 +67,7 @@ test("düstur: the pick follows it — channel before X/world, the hesab video t
     const args = (novler, env = {}, ver = {}) => {
       const st = SV.readState("/yoxdur", NOW); Object.assign(st.pn, saat(novler).pn);
       const stub = ad => async () => { cagir.push(ad); return ver[ad] || null; };
-      return { articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0", ...env }, now: NOW, state: st, fetch: async () => ({ ok: false }), cats: [], dir, log: s => logs.push(s),
+      return { articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0", SAHIB_NOVBE: "0", ...env }, now: NOW, state: st, fetch: async () => ({ ok: false }), cats: [], dir, log: s => logs.push(s),   // sahibin növbəsi: tests/video-sahib.test.cjs
         kanal: stub("kanal"), xvideo: stub("x"), dunya: stub("dunya"), hesab: stub("hesab") };
     };
     const calis = async (...a) => { cagir.length = 0; logs.length = 0; const x = await SV.sec(args(...a)); return { x, sira: cagir.join(" "), logs: logs.join(" | ") }; };
