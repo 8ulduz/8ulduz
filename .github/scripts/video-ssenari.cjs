@@ -204,6 +204,9 @@ function roman(s) {
 // Instagram və Facebook-dan silindi): diktor mətni ən az SERH_MIN.cumle cümlə və SERH_MIN.simvol simvol. X videosu seçimdə
 // (video-dunya.cjs xHazirla) və «Videonu yoxla» addımında (sosial-video.yml, hava videosundan başqa hər video) yoxlanır.
 const SERH_MIN = { cumle: 3, simvol: 180 };
+// Oxunuşsuz video (orijinal səs + başlıq + qısa yazı; koordinator, 2026-12-01 — sahibin danışıqsız real kadr nümunələri: TMZ, çoban iti,
+// çiyələk ferması): 27.11-in 3 cümlə / 180 simvol qaydası diktor oxuyan videoya aiddir, oxunuşsuz videoda 2 cümlə / 120 simvol.
+const SERH_ORIJINAL = { cumle: 2, simvol: 120 };
 function serhAzdir(text, h = SERH_MIN) {
   const t = String(text ?? "").replace(/\s+/g, " ").trim(), n = t ? t.split(/(?<=[.!?…])\s+(?=[\p{Lu}\d«"])/u).filter(Boolean).length : 0;
   return n < h.cumle || t.length < h.simvol ? `şərh azdır: ${n} cümlə, ${t.length} simvol (ən az ${h.cumle} cümlə, ${h.simvol} simvol)` : "";
@@ -779,4 +782,4 @@ const BANK = ["Pixabay", "Pexels"];
 const kredit = klip => [...new Set((klip || []).map(k => clean(k.kredit || k.p)).filter(Boolean))]
   .sort((a, b) => BANK.includes(a) - BANK.includes(b)).join(", ");
 
-module.exports = { qisaDilli, dilGosteris, dilQapi, dilDovresi, dilDuzelt, dilPromptOf, DIL_PROMPT, DIL_CEHD, qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };
+module.exports = { qisaDilli, dilGosteris, dilQapi, dilDovresi, dilDuzelt, dilPromptOf, DIL_PROMPT, DIL_CEHD, qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, SERH_ORIJINAL, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };

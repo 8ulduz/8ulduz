@@ -44,6 +44,7 @@ const VA = require("./video-arxiv.cjs");
 const VM = require("./video-maraqli.cjs");
 const VX = require("./video-xeber.cjs");
 const MV = require("./video-menbe.cjs");
+const VQ = require("./video-qayda.cjs");
 const VD = require("./video-dunya.cjs");
 const VK = require("./video-kanal.cjs");
 const VF = require("./video-futbol.cjs");
@@ -720,7 +721,7 @@ async function pick({ articles, state, now, opt, fetch: f, policy, log, only = "
 
 // X videosu — «Çox baxılan» (video-dunya.cjs xHazirla): ən çox baxılan video və izahı → <qovluq>/xeber.json (tur: "x"). Alınmasa null.
 const X_URL = "https://8ulduz.az/#/videolent";
-async function xSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla = VD.xHazirla, yalniz = "" }) {
+async function xSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla = VD.xHazirla, yalniz = "" }) {   // yalniz: əl ilə — qol «orijinal» (xHazirla)
   let x = null;
   try { x = await hazirla({ now, state, env, fetch: f, policy, dir, log, ...(yalniz ? { yalniz } : {}) }); }
   catch (e) { log(`::warning::X videosu alınmadı — ${String(e?.message || e).slice(0, 300)}`); return null; }
@@ -772,7 +773,8 @@ async function kanalSec({ now, state, env, fetch: f, policy, articles, tur, dir,
   try { x = await hazirla({ now, state, env, fetch: f, policy, articles, zorla: tur === "kanal", dir, log, ...(yalniz ? { yalniz } : {}) }); }
   catch (e) { log(`::warning::kanal videosu alınmadı — ${VK.gizle(String(e?.message || e), env).slice(0, 300)}`); return null; }
   if (!x) return null;
-  const out = { ...x, link: x.link || KANAL_URL, url: x.link || KANAL_URL, ...(yalniz ? { elIle: true } : {}) };
+  // Əl ilə seçim (koordinator, 2026-12-01): sahibin seçdiyi video oxunuşsuz qolda — «qol» (video_qrup.py paritet əvəzinə oxuyur).
+  const out = { ...x, link: x.link || KANAL_URL, url: x.link || KANAL_URL, ...(yalniz ? { elIle: true, qol: "orijinal" } : {}) };
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(out, null, 1));
   if (post) { const t = Math.floor(now / 1000); state.v[out.id] = t; state._last = t; (state[VK.ACAR[out.platforma]] ||= {})[out.id] = t; }
   log(`kanal videosu: seçildi — ${out.title} (${out.sourceUrl})`);
@@ -844,7 +846,10 @@ ${maraqliTag(x)}`
   ? `${S.cut(x.title, 300)}\n\n${S.cut(x.text, 1500)}\n\n${etrafli(x.link)}\n\n${fbAbune(x)}\n\n${havaKredit(x)}\n\n${havaTag(x)}`
   : `${S.cut(x.title, 300)}\n\n${S.cut(x.text, 900)}\n\n${etrafli(x.link)}\n\n${fbAbune(x)}${credit(x)}\n\n${tag(x)}`);
 // Instagram: keçid basılmır (sosial-paylasma.md) — sayt adı və «sayt keçidi profildədir» (2026-12-01: profildəki keçid saytın ana səhifəsinə aparır, /ig/-ə yox).
-const igText = x => (x.tur === "maraqli"
+// Abunə çağırışı mətnin ilk sətrində (koordinator, 2026-12-01: lentdə mətnin yalnız başı görünür) — videodakı çağırışla eyni A/B qolu
+// (video.json cagiris; video-xeber.cjs cagirisQolu: Instagram günü cüt/tək).
+const igText = x => (x.cagiris ? `${P().ig_cagiris}\n` : "") + igMetn(x);
+const igMetn = x => (x.tur === "maraqli"
   ? `${S.cut(x.title, 300)}
 
 ${S.cut(x.text, 1500)}
@@ -949,7 +954,7 @@ function networks(env = process.env) {
         const c = await form(f, `${root}${encodeURIComponent(id)}/comments`, { message: fbSerh(x) }, this.token, 20000).then(json).catch(() => ({}));
         if (!c?.id) log(`facebook: keçidli şərh yazılmadı (pages_manage_engagement icazəsi lazımdır) — ${JSON.stringify(c?.error?.message || c).slice(0, 160)}`);
       }
-      return { ok: true, id, status: st };
+      return { ok: true, id, link: `https://www.facebook.com/reel/${id}`, status: st };
     } });
   if (env.INSTAGRAM !== "0" && env.VIDEO_INSTAGRAM !== "0") list.push({ name: "instagram", token: env.FB_PAGE_TOKEN, ig: env.IG_USER_ID || "",
     async prepare(f, log) {
@@ -998,12 +1003,27 @@ function networks(env = process.env) {
         if (st === "ERROR" || st === "EXPIRED") return { ok: false, error: `emal: ${st} ${String(s?.status || "").slice(0, 200)}` };
       }
       if (st !== "FINISHED") return { ok: false, error: `emal ${num(env.VIDEO_IG_WAIT_S, 300)} s-də bitmədi (${st || "?"})` };
+      const basla = Date.now();
       const pub = await form(f, `${root}${encodeURIComponent(this.ig)}/media_publish`, { creation_id: init.id }, this.token);
       const pj = await json(pub);
-      if (pub.ok && pj?.id) return { ok: true, id: pj.id };
+      // Görünmə yoxlaması (koordinator, 2026-12-01: «bal yarmarkası» və «Avtomobilə…» ProcessingFailedError-dan sonra «paylaşıldı» yazıldı,
+      // amma hesabın media siyahısında yox idi): media nömrəsi hesabın son mediaları arasında permalink ilə görünməlidir. Dərc cavabı
+      // nömrə verməyibsə (konteyner PUBLISHED) post son medialarda mətnə və vaxta görə axtarılır. Görünməyən post «alınmadı» sayılır.
+      const gorun = async mediaId => {
+        const son = Date.now() + num(env.VIDEO_IG_GORUN_S, 45) * 1000, mtn = igText(x).slice(0, 120);
+        for (let i = 0; ; i++) {
+          if (i) await wait(num(env.VIDEO_IG_GORUN_MS, 10000));
+          const l = await get(`${root}${encodeURIComponent(this.ig)}/media?fields=id,permalink,caption,timestamp&limit=10&${q}`);
+          const m = (l?.data || []).find(m => mediaId ? String(m.id) === String(mediaId)
+            : String(m.caption || "").slice(0, 120) === mtn && Date.parse(m.timestamp) >= basla - 120000);
+          if (m) return { ok: true, id: String(m.id), link: m.permalink || "" };
+          if (Date.now() >= son) return { ok: false, error: `dərc cavabı ${mediaId ? `media nömrəsi verdi (${mediaId})` : "xəta idi, konteyner PUBLISHED"}, amma post hesabın son mediaları arasında görünmür (${num(env.VIDEO_IG_GORUN_S, 45)} s)` };
+        }
+      };
+      if (pub.ok && pj?.id) return gorun(pj.id);
       // social.cjs (2026-11-13…20): dərc cavabı xəta olsa da post çıxa bilir — konteynerin statusu yoxlanır.
       await wait(num(env.VIDEO_POLL_MS, 15000) / 3);
-      if ((await get(`${root}${encodeURIComponent(init.id)}?fields=status_code&${q}`))?.status_code === "PUBLISHED") return { ok: true, id: init.id };
+      if ((await get(`${root}${encodeURIComponent(init.id)}?fields=status_code&${q}`))?.status_code === "PUBLISHED") return gorun(null);
       return { ok: false, error: `dərc: HTTP ${pub.status} ${JSON.stringify(pj?.error || pj).slice(0, 300)}` };
     } });
   return list;
@@ -1032,9 +1052,12 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
       try { const xf = path.join(args.dir, "xeber.json"), j = JSON.parse(fs.readFileSync(xf, "utf8")); fs.writeFileSync(xf, JSON.stringify({ ...j, turkiye: trk.sebeb }, null, 1)); } catch {}
       log(`video: Türkiyə haqqında (${trk.sebeb}) — bu gün ${turkiyeSay(args.state, args.now) + 1}-ci`);
     }
-    if (!x || (!trk?.redd && (!file || !fs.existsSync(file)))) return x;
-    const olcu = trk?.redd ? null : olcuFn(file);
-    let redd = trk?.redd || (olcu && olcu.dur < KLIP_MIN_S ? `klip ${Math.round(olcu.dur * 10) / 10} s — videonun ən azı ${VX.MIN_S} s-i olmalıdır, klip təkrarlanmır` : "");
+    // Sərt qapı (koordinator, 2026-12-01; Instagram postumuzu sildi — iş 46454436500, İzmir): uşaqlara zorakılıq haqqında xəbərdən video
+    // hazırlanmır, kadra baxmadan (video-qayda.cjs usaqZorakiliq; bütün yollar — faylsız şəkilli/kart videosu da).
+    const usq = x && env.QADAGA !== "0" ? VQ.qadaganMetn(x.title, x.text, x.summary, x.esli?.metn, x.izah) : "";
+    if (!x || (!(trk?.redd || usq) && (!file || !fs.existsSync(file)))) return x;
+    const olcu = trk?.redd || usq ? null : olcuFn(file);
+    let redd = trk?.redd || usq || (olcu && olcu.dur < KLIP_MIN_S ? `klip ${Math.round(olcu.dur * 10) / 10} s — videonun ən azı ${VX.MIN_S} s-i olmalıdır, klip təkrarlanmır` : "");
     // Montaj bu klipi işləməyəcək (oxunmur, 240 px-dən kiçik, 4 s-dən qısa — menbeKlip): video real kadrsız qalardı (iş 46302890178,
     // Telegram faylı 204×360 — xəbər kartı ilə Instagram-a getdi). Montajdan əvvəl rədd, eyni dövrədə növbəti namizəd. Xidmət videosu deyil.
     if (!redd && !olcu && !x.xidmet && x.tur !== "hava" && env.VIDEO_REAL !== "0") redd = `mənbə videosu montajda işlənmir — ${xetaFn(file) || "oxunmadı"}; real kadrsız video hazırlanmır`;
@@ -1432,7 +1455,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   const video = fs.readFileSync(path.join(dir, "video.mp4"));
   // Mənbənin videosu və ya şəkilləri montajda işlənibsə (video.json menbeVideo, sekil) mətndə «Görüntü: <mənbə>»; işlənməyibsə bank kliplərinin krediti qalır.
   const gorunen = meta.menbeVideo || meta.sekil ? { goruntu: [{ p: "Mənbə" }], goruntuMenbe: meta.goruntu } : {};
-  const nets = networks(env), t = Math.floor(now / 1000), res = { posted: [], failed: [] }, ids = {};   // ids: şəbəkənin media nömrəsi (sınaq ölçüsü)
+  const nets = networks(env), t = Math.floor(now / 1000), res = { posted: [], failed: [] }, ids = {}, links = {};   // ids: şəbəkənin media nömrəsi (sınaq ölçüsü)
   const hide = s => [env.FB_PAGE_TOKEN, ...nets.map(n => n.token)].filter(k => k && k.length > 8).reduce((m, k) => m.split(k).join("***"), String(s?.message || s));
   // Şəbəkələr eyni anda (2026-11-30 ölçüsü, 104 video: Facebook ~37 s — yükləmə, emal, keçidli şərh — bitməmiş Instagram başlamırdı;
   // «Paylaş» median 89 s idi). Hər şəbəkə öz işini görür, nəticə siyahıya şəbəkələrin sırası ilə düşür. VIDEO_PAYLAS_PARALEL=0 — ardıcıl.
@@ -1441,11 +1464,12 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
       if (x.tur === "hesab" && VHS.sebekeSondu(net.name, env)) { log(`${net.name}: hesab videosu bu şəbəkədə söndürülüb (HESAB_${net.name.toUpperCase()}=0)`); return null; }
       if (net.name === "facebook") { const n = fbNovbe(state, now, x, env); if (n) { log(`facebook: video ötürülür (${n})`); res.novbe = n; return null; } }
       if (!(await net.prepare(f, log))) return null;
-      const r = await net.post({ ...x, ...gorunen, cover_s: meta.cover_s }, video, f, log);
+      const r = await net.post({ ...x, ...gorunen, cover_s: meta.cover_s, cagiris: meta.cagiris === 1 }, video, f, log);
       if (r?.skip) { log(`${net.name}: video ötürülür (${r.skip})`); return null; }
       if (!r?.ok) throw new Error(r?.error || "naməlum xəta");
-      log(`${net.name}: video paylaşıldı — ${x.title}`);
-      return { ok: true, id: r.id };
+      // Platformanın nömrəsi və keçidi jurnal sətrində (koordinator, 2026-12-01: silmə və yoxlama dəqiq olsun).
+      log(`${net.name}: video paylaşıldı — ${x.title} (nömrə ${r.id || "?"}${r.link ? `, ${r.link}` : ""})`);
+      return { ok: true, id: r.id, link: r.link };
     } catch (e) {
       log(`${net.name}: video alınmadı — ${hide(e)}`);
       return { ok: false, e: hide(e) };
@@ -1455,7 +1479,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   for (const [i, net] of nets.entries()) {
     const r = env.VIDEO_PAYLAS_PARALEL === "0" ? await bir(net) : netice[i];
     if (!r) continue;
-    if (r.ok) { state[net.name][x.id] = t; res.posted.push(net.name); if (r.id) ids[net.name] = String(r.id); continue; }
+    if (r.ok) { state[net.name][x.id] = t; res.posted.push(net.name); if (r.id) ids[net.name] = String(r.id); if (r.link) links[net.name] = r.link; continue; }
     res.failed.push(net.name);
     if (GERI_KOD.test(r.e)) {
       state.geri = { t, net: net.name, sebeb: r.e.slice(0, 200) };
@@ -1469,11 +1493,13 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   // Oxunuş sınağı (video_qrup.py; sinaq-hesabat.cjs): qrup, qol, səs ölçüsü və şəbəkə nömrələri 21 gün saxlanır (iki həftəlik sınaq + ara).
   // Pəncərə jurnalı (saatbasaat hesabat, qaynar-hesabat.cjs): paylaşım anı, şəbəkələr, növ.
   // g: mənbədən platformaya gecikmə, saniyə (xəbərin/paylaşımın/postun dərcindən; gündəlik hesabat qaynar-hesabat.cjs gecikme).
+  // Platforma nömrələri və keçidləri video.json-a (artefakt «video-xeber», 3 gün) və pəncərə jurnalına (state.pn i): silmə və yoxlama üçün.
+  if (Object.keys(ids).length && Object.keys(meta).length) try { fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ ...meta, paylasim: Object.fromEntries(Object.entries(ids).map(([k, v]) => [k, { id: v, ...(links[k] ? { link: links[k] } : {}) }])) }, null, 1)); } catch {}
   const src = Date.parse(x.publishedAt || ""), g = res.posted.length && Number.isFinite(src) && src <= now ? Math.round(t - src / 1000) : null;
   // ga: aşkarlama (dərc → ilk görünmə), gn: gözləmə (ilk görünmə → seçim), gh: hazırlıq (seçim → platforma), saniyə.
   const ilk = Number(x.ilk) || null, secildi = Number(x.secildi) || null;
   const hisse = g == null ? {} : { ...(ilk && ilk * 1000 >= src ? { ga: Math.round(ilk - src / 1000) } : {}), ...(ilk && secildi && secildi >= ilk ? { gn: secildi - ilk } : {}), ...(secildi && t >= secildi ? { gh: t - secildi } : {}) };
-  (state.pn ||= {})[t] = { n: res.posted, tur: x.tur || "xeber", ...(x.qaynar ? { q: 1 } : {}), ...(res.failed.length ? { x: res.failed } : {}), ...(g != null ? { g } : {}), ...hisse, ...(secildi ? { sc: secildi } : {}), ...(x.turkiye ? { tr: 1 } : {}) };
+  (state.pn ||= {})[t] = { n: res.posted, tur: x.tur || "xeber", ...(x.qaynar ? { q: 1 } : {}), ...(res.failed.length ? { x: res.failed } : {}), ...(g != null ? { g } : {}), ...hisse, ...(secildi ? { sc: secildi } : {}), ...(meta.cagiris != null ? { cg: meta.cagiris ? 1 : 0 } : {}), ...(Object.keys(ids).length ? { i: ids } : {}), ...(x.turkiye ? { tr: 1 } : {}) };
   const sq = meta.ses_qrup || x.ses_qrup;
   // a, m, ist (audit-axin, 2026-12-01): Azərbaycan maraq balının ölçüsü (az-maraq.yml) mövzu, hesab və istiqamət üzrə bölünür.
   const xa = x.tur === "x" ? String(x.sourceUrl || "").match(/^https:\/\/x\.com\/([A-Za-z0-9_]{1,20})\//)?.[1] || "" : x.esli?.hesab || "";

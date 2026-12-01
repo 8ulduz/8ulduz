@@ -137,10 +137,15 @@ test("son-dəqiqə: the card shows the site’s title, the fullest whole-sentenc
   assert.match(tg, new RegExp(`https://www\\.8ulduz\\.az/${a.id}\\?h=\\d{8}`)); assert.match(fb, /facebook\.com\/8ulduz\.az/);
 });
 
-function fakeNet() {
+// sekil: şəkil qapısının cavabı (Decision, input type "image") — { usaq, cilpaq }, null — cavab yoxdur.
+function fakeNet({ sekil = { usaq: 0.05, cilpaq: 0.04 } } = {}) {
   const calls = [], res = body => ({ ok: true, status: 200, json: async () => body, text: async () => JSON.stringify(body) });
   const f = async (u, init = {}) => {
     calls.push({ u: String(u), init }); const s = String(u);
+    if (s.includes("/v1beta/decisions") && String(init.body || "").includes('"type":"image"')) {
+      if (!sekil) return { ok: false, status: 503, json: async () => ({ error: { message: "unavailable" } }) };
+      return res({ answers: { usaq: { noul: sekil.usaq }, cilpaq: { noul: sekil.cilpaq } } });
+    }
     if (s.includes("/v1beta/decisions")) return res({ answers: { hadise: { noul: 0.95 }, deyil: { noul: 0.1 } } });
     if (s.includes("/posts?fields=id")) return res({ data: Array.from({ length: 60 }, (_, i) => ({ id: "p" + i })) });   // lentin 24 saatı: 60 post
     if (s.includes("sendPhoto")) return res({ ok: true, result: { message_id: 9, date: Math.floor((NOW + 20000) / 1000), chat: { id: -1, username: "sekkizulduz_az" } } });
@@ -216,13 +221,13 @@ test("son-dəqiqə: a card needs a concrete subject (name, place, body); if the 
   for (const t of ["Vaqif Şıxəliyev vəfat etdi", "Ağsuda qəza olub, ölən var", "FHN müraciət edib", "“Qarabağ” “Sumqayıt”ı məğlub edib", "Lənkəranda ağır qəza - Avtomobil hasara çırpılıb"]) assert.ok(SD.subyekt(t), t);
   for (const t of ["İkiqat olimpiya çempionu öldü", "Tanınmış aktyor vəfat edib", "Ağır qəza baş verdi - 10 nəfər yaralandı - Ölən var"]) assert.ok(!SD.subyekt(t), t);
   const baslig = (summary = "") => ({ ...xeber("İkiqat olimpiya çempionu öldü", { n: 1 }), summary });
-  const sehife = d => async u => (String(u).startsWith("https://report.az/") ? { ok: true, text: async () => `<meta property="og:description" content="${d}">` } : fakeNet().f(u));
+  const sehife = d => async (u, i) => (String(u).startsWith("https://report.az/") ? { ok: true, text: async () => `<meta property="og:description" content="${d}">` } : fakeNet().f(u, i));
   const run = async (a, f) => { const logs = []; const r = await SD.gonder({ articles: [a], now: NOW, state: {}, env: ENV, f, log: s => logs.push(s), renderFn: async p => p.map(() => Buffer.from("j")), nowFn: () => NOW }); return { r, log: logs.join("\n") }; };
   const xarici = await run(baslig(), sehife("Publika.az xəbər verir ki, 1988-ci ildə Seulda iki Olimpiya qızıl medalı qazanan keçmiş idmançı vəfat edib. Amerikalı üzgüçü ən böyük uğurunu Seulda qazanıb."));
   assert.match(xarici.log, /ehtiyat xülasə mənbə səhifəsindən — tapıldı: «1988-ci ildə Seulda/, "«… xəbər verir ki,» girişi kəsilir, cümlə qalır");
   assert.match(xarici.log, /keçmədi — xarici hadisə \(mənbə səhifəsindən\): İkiqat olimpiya çempionu öldü/);
   assert.equal(xarici.r.state.posts.length, 0); assert.ok(Object.keys(xarici.r.state.ids).length, "hadisə yaddaşdadır — təkrar yoxlanmır");
-  const yoxdur = await run(baslig(), async u => (String(u).startsWith("https://report.az/") ? { ok: false, status: 404 } : fakeNet().f(u)));
+  const yoxdur = await run(baslig(), async (u, i) => (String(u).startsWith("https://report.az/") ? { ok: false, status: 404 } : fakeNet().f(u, i)));
   assert.match(yoxdur.log, /ehtiyat xülasə mənbə səhifəsindən — yoxdur[\s\S]*keçmədi — konkret subyekt \(ad, yer, qurum\) yoxdur/);
   const yerli = await run(baslig(), sehife("Olimpiya çempionu Vaqif Məmmədov Bakıda uzun sürən xəstəlikdən sonra vəfat edib. Dəfn mərasimi sabah keçiriləcək."));
   assert.match(yerli.log, /→ telegram ✓/); assert.match(yerli.r.state.posts[0].title, /İkiqat olimpiya/);
@@ -295,4 +300,34 @@ test("son-dəqiqə: manual delete (el_sil, owner's order) removes only the named
   assert.match(log, /SİLİNDİ — aaaaaaaaaaaaaaa2: sahibin göstərişi ilə \(əl ilə silmə\) → facebook ✓ · instagram hekayə ✗ Unsupported delete request/);
   assert.match(log, /bbbbbbbbbbbbbbbb vəziyyətdə yoxdur/);
   assert.ok(!r.state.posts[2].silindi, "adı çəkilməyən kart qalır"); assert.ok(!calls.some(c => /1_3|sendPhoto|\/photos/.test(c)), "başqa heç nə");
+});
+
+test("son-dəqiqə: hard gate (coordinator 2026-12-01, Instagram removal): child abuse in the text stops the card before any request; the finished card image goes to the Decision API and child abuse, nudity or no answer stops it before any network", async () => {
+  const run = async (a, net) => { const logs = []; const r = await SD.gonder({ articles: [a], now: NOW, state: {}, env: ENV, f: net.f, log: s => logs.push(s), renderFn: async p => p.map(() => Buffer.from("j")), nowFn: () => NOW }); return { r, log: logs.join("\n"), calls: net.calls }; };
+  const paylasildi = calls => calls.some(c => /sendPhoto|\/photos|\/media/.test(c.u));
+  const gun = r => Object.values(r.state.gun)[0]?.post || 0;
+  // mətn: eyni cümlədə uşaq + zorakılıq sözü — şəbəkəyə heç bir sorğu getmir
+  const m = await run(xeber("Lənkəranda iki avtomobil toqquşub", { summary: "Qəza yerində mübahisə olub. Sürücü azyaşlı sərnişini döyüb." }), fakeNet());
+  assert.match(m.log, /keçmədi — sərt qapı: xəbər uşaqlara zorakılıq haqqındadır \(«azyaşlı» \+ «döyüb»\): Lənkəranda/);
+  assert.equal(m.calls.length, 0); assert.equal(m.r.state.posts.length, 0); assert.equal(gun(m.r), 0);
+  // azyaşlının ölümü və sahibin qan qadağası (#582, Siyəzən videosu) — eyni yol, sorğusuz
+  for (const [summary, re] of [["Qəza nəticəsində 12 yaşlı uşaq ölüb.", /xəbər azyaşlının ölümü haqqındadır \(«uşaq» \+ «ölüb»\)/], ["Hadisə yerində meyit tapılıb.", /qan qadağası: «meyit/]]) {
+    const x = await run(xeber("Lənkəranda iki avtomobil toqquşub", { summary }), fakeNet());
+    assert.match(x.log, new RegExp(`keçmədi — sərt qapı: ${re.source}`)); assert.equal(x.calls.length, 0); assert.equal(x.r.state.posts.length, 0);
+  }
+  assert.match(require("../.github/scripts/video-qayda.cjs").qadaganMetn("Siyəzəndə kanala düşən 13 yaşlı məktəblinin meyiti tapıldı"), /azyaşlının ölümü/);
+  // şəkil: uşaq / çılpaqlıq balı həddə çatır, Decision cavab vermir — kart getmir, günlük saya düşmür
+  for (const [sekil, re] of [[{ usaq: 0.74, cilpaq: 0.1 }, /keçmədi — şəkil qapısı: kadrda azyaşlıya zorakılıq.*bal 0\.74 ≥ 0\.45/], [{ usaq: 0.1, cilpaq: 0.5 }, /keçmədi — şəkil qapısı: kadrda çılpaqlıq.*bal 0\.50 ≥ 0\.45/],
+    [null, /keçmədi — şəkil qapısı: Decision cavab vermədi — kart getmir/]]) {
+    const x = await run(xeber("Lənkəranda iki avtomobil toqquşub"), fakeNet({ sekil }));
+    assert.match(x.log, re); assert.ok(!paylasildi(x.calls), "heç bir şəbəkəyə getmir"); assert.equal(x.r.state.posts.length, 0); assert.equal(gun(x.r), 0);
+  }
+  // keçir: sorğu kartın özü ilə (image/jpeg), paylaşımdan əvvəl
+  const k = await run(xeber("Lənkəranda iki avtomobil toqquşub"), fakeNet());
+  assert.match(k.log, /şəkil qapısı — keçdi: uşaq 0\.05, çılpaqlıq 0\.04/); assert.match(k.log, /→ telegram ✓/);
+  const i = k.calls.findIndex(c => String(c.init.body || "").includes('"type":"image"'));
+  assert.ok(i >= 0 && i < k.calls.findIndex(c => c.u.includes("sendPhoto")), "şəkil qapısı paylaşımdan əvvəl");
+  const body = JSON.parse(k.calls[i].init.body);
+  assert.deepEqual(body.input, [{ type: "image", mime_type: "image/jpeg", data: Buffer.from("j").toString("base64") }]);
+  assert.ok(!k.log.includes("GKEY"));
 });

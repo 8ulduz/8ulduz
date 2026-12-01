@@ -266,7 +266,7 @@ test("X kadrlar: the frame check runs inside the pick — a refused video (also 
   assert.equal(x.sourceUrl, "https://x.com/TheFigen_/status/100002", "növbəti namizəd");
   assert.ok(st.skip[VD.xId("100001")] && !st.skip[x.id], "rədd olunan bir də sınanmır");
   assert.equal(n.asked.length, 2);
-  for (const w of ['"cilpaq": true', '"usaq": true', "əmin deyilsənsə false yaz", '{"gorunur": true, "qan": false, "cilpaq": false, "usaq": false, "yayim": false, "sebeb": ""}', '"yayim": true']) assert.ok(n.asked[0].includes(w), w);
+  for (const w of ['"cilpaq": true', '"usaq": true', "əmin deyilsənsə false yaz", '{"gorunur": true, "qan": false, "cilpaq": false, "usaq": false, "usaq_zorakiliq": false, "yayim": false, "sebeb": ""}', '"yayim": true']) assert.ok(n.asked[0].includes(w), w);
   assert.ok(logs.some(s => /X videosu: ötürülür \(kadr: kadrda azyaşlı zərərçəkənin və ya şübhəlinin üzü görünür .*\(Saxlanılan yeniyetmənin üzü görünür\)\) — @TheFigen_/.test(s)), logs.join(" | "));
   // Çılpaqlıq: hər ikisi rədd olunur — X videosu yoxdur, iş qırmızı olmur (seçim növbəti növə keçir).
   const s2 = { skip: {} };
@@ -294,7 +294,8 @@ test("şərh həddi: the «Videonu yoxla» step refuses any non-weather video wi
   const wf = read(".github/workflows/sosial-video.yml");
   const a = wf.indexOf("      - name: Videonu yoxla"), step = wf.slice(a, wf.indexOf("\n      - ", a + 10));
   assert.ok(step.includes("EVENT: ${{ github.event_name }}"), "addım hadisəni bilir");
-  assert.ok(step.includes(`if (process.env.EVENT !== "pull_request" && process.env.TUR !== "hava") { const az = require("./.github/scripts/video-ssenari.cjs").serhAzdir(m.text); if (az) bad.push(az); }`), step);
+  // Oxunuşsuz video (video.json voice: false; koordinator, 2026-12-01): 2 cümlə / 120 simvol.
+  assert.ok(step.includes(`if (process.env.EVENT !== "pull_request" && process.env.TUR !== "hava") { const VSS = require("./.github/scripts/video-ssenari.cjs"), az = VSS.serhAzdir(m.text, m.voice === false ? VSS.SERH_ORIJINAL : VSS.SERH_MIN); if (az) bad.push(az); }`), step);
   // Addımın skripti eyni yolla işləyir: qısa mətn — xəta, uzun mətn — keçir.
   const js = step.slice(step.indexOf("node -e '") + 9, step.indexOf("\n          '", step.indexOf("node -e '")));
   const yoxla = (text, env, extra = {}) => {

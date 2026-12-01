@@ -289,6 +289,27 @@ Bu 6 sayt həddi ilədir. **5 sayt (standart)** ilə 17 hadisə tutulur (gündə
 
 - **Geri qaytarmaq:** `X_SIRA=baxis`, `X_MAX_SAAT=36`.
 
+## Abunə çağırışı videonun içində və A/B (koordinator, 2026-12-01)
+
+Ölçü (ig-artim.cjs, 2026-12-01): Reels-ə baxanların ~0,2%-i profilə keçir (IG günü 11-30: əhatə 9 559 → profil baxışı 22). Çox tamaşaçı sonluq kartına çatmır.
+- **Videoda** (`video-xeber.cjs` `abuneCagiris`): kiçik ağ «+ Abunə ol» kapsulu (`video.abune_qisa`).
+  - Görüntülü videoda loqo sətrində sağdadır. Bölmə nişanı uzundursa, loqo sətrinin üstünə keçir. Tünd kartda yuxarı zolaqda sağdadır.
+  - 2-ci saniyədə və videonun ortasında görünür, hər dəfə 2,6 s. Yayla böyüyüb oturur.
+  - Başlığı örtmür. Instagram düymələrinin zonasından solda (x < 925) və 4:5 lent kəsiyinin içindədir (`tests/video-cagiris.test.cjs`). Sonluq kartı qalır.
+- **Instagram mətnində** ilk sətir `paylasim.ig_cagiris`-dir: «🔔 @8ulduz.az — abunə ol, vacib xəbəri qaçırma». Lentdə mətnin yalnız başı görünür.
+- **A/B.** Reels statistikasında izləmə və profil ziyarəti yoxdur (Meta #100), ona görə qol Instagram günüdür (Sakit okean tarixi): cüt gün — videoda və mətndə çağırış var, tək gün — yoxdur (`cagirisQolu`).
+  - `video.json` `cagiris`, pəncərə jurnalı `state.pn` `cg`.
+  - Göstərici: profil baxışı / 1000 əhatə və öz izləyici sayğacımız (`ig-izleyici.yml`). Cədvəl gündəlik hesabatdadır (`ig-artim.cjs` «Abunə çağırışı A/B», 2026-12-02-dən).
+  - Nəticəni 7 gündən sonra oxumaq olar. `VIDEO_CAGIRIS=1/0` hər gün üçün açır/söndürür. PR nümunəsində çağırış həmişə var.
+
+## Instagram abunəçi artımı (sahib, 2026-12-01)
+
+Sahib: «Bugün Instagramda abunə olan yoxdur. Hər gün var idi. Səbəb?» Ölçü: `.github/scripts/ig-artim.cjs`. Yalnız oxuyur (GET), mövcud açarla (`instagram_manage_insights`). `qaynar-hesabat.yml`-də hər gün işləyir; PR-da və əl ilə də işə düşür. Xətası işi qırmızı etmir.
+- **Instagram günü** Sakit okean vaxtı ilə bitir (qışda 08:00 UTC = 12:00 Bakı). Gündəlik metrikalar (`total_value`) bu günə bağlıdır; «bu gün» sətri natamamdır.
+- **İzlədi/çıxdı.** Meta `follower_count` və `follows_and_unfollows` metrikalarını 100-dən az izləyicili hesaba vermir: 2026-12-01-də 46 izləyici var idi, cavab boş gəldi. Reels üçün `follows` və `profile_visits` metrikaları da yoxdur (#100).
+- **Gündəlik fərq** öz ölçümüzdən çıxır: hər işdə `followers_count` yazılır (keş `ig-izleyici-`, `.ig-izleyici/tarix.json`, 120 gün). Cədvəl Bakı günü üzrədir.
+- **Cədvəldə:** son 14 gün — əhatə və onun izləməyən payı, profil baxışı, profil keçidi, sayt kliki, fəal hesab. Son 3 günün postları növ üzrə: növü pəncərə jurnalından (`state.pn`) gəlir, link və kart postu ayrıca sayılır. Cari hekayələr ayrıca.
+
 ## Oxunuş qaydası və sınaq (sahib, 2026-11-29)
 
 Rəqiblərin çox baxılan 17 azərbaycanca Reels-ində diktor yoxdur. Onlarda orijinal nitq, musiqi və nitq, ya da hadisənin öz səsi gedir (rəqib təhlili, 29.11). Bizim 142 videomuzun hamısı oxunuşlu idi.
@@ -693,6 +714,7 @@ Sahib (saytın Videolentindən ekran): «Saytda videolentdə gedən bu videonu h
   - Ölçü (01.12 15:00, 48 saat): 835 videodan 737-si deterministik qapılardan keçir (qadağan hesab, oyun və təbiət mövzusu, film, qan sözü, heyvan profili düşür). Yeni sırada TMZ 2-ci, Ms. Rachel 18-ci, Mayami 54-cü; bu günün WWE/basketbol X videoları 28-ci, 35-ci, 114-cü olardı. Çiyələk ferması (77 min, hesabın medianından aşağı) 441-ci — sahibin bu seçimi metrikdən deyil, mövzudandır.
   - Söndürmə: `X_HOVUZ_SAAT=0` — əvvəlki qayda (180 dəq + gündəm).
 - **Paylaşımçının çərçivəsi fakt deyil** (koordinator, 2026-12-01; sahibin ikinci nümunəsi — Collin Rugg: «Ms. Rachel ABŞ-nin islamlaşmasını dəstəklədiyini…»). X mətn sorğusu real adam haqqında iddianı yalnız videoda onun özünün dediyi (danışığın yazısı, tam tərcümə) və ya kadrda görünən təsdiqləyirsə yazır. İzah təsdiqlənməyən iddia, rəy və ya şişirtmə daşıyırsa cavabın `basliq` sahəsi danışığa uyğun dəqiq izah verir; başlıq və birinci cümlə ondan qurulur, jurnalda `izah danışığa/kadra görə düzəldildi — «…» → «…»` yazılır. Mübahisəli iddia heç nə ilə təsdiqlənmirsə video getmir. Yeni Gemini sorğusu yoxdur.
+- **Oxunuşsuz (orijinal səsli) danışıqsız real kadr videosu** (koordinator, 2026-12-01): mətn 2 cümlə / 120 simvol; fakt paylaşımın mətnindən. Paylaşımda izahdan artıq fakt yoxdursa ikinci cümlə **kadr cümləsidir** — kadr yoxlamasının (eyni sorğu) gördüyü və təsdiqlədiyi görünən hərəkət («İt sürünün ətrafında qaçaraq qoyunları bir-bir qapıya doğru sürür»). Sərhəd: ad, yer, ölkə, tarix, rəqəm (paylaşımda yoxdursa), səbəb, qiymət, emosiya yazılmır (`kadrCumleYoxla`). Oxunuşlu qolda kadr cümləsi yoxdur (diktor kadrı təsvir etmir — 26.11 qaydası). Jurnal: `X videosu: kadr cümləsi: «…»`. Əl ilə seçilən video həmişə oxunuşsuz qoldadır (`xeber.json` `qol: orijinal`). Danışıq anlaşılırsa `elave` boş olmur; boş gəlsə mətn adamın tərcümə olunmuş öz sözlərindəndir.
 - **Əl ilə seçimdə mövzu profili tətbiq olunmur** (heyvan, təbiət, kosmos — sahibin üçüncü nümunəsi: Rainmaker1973, it sürünü toplayır, 3,6 mln). Avtomatik seçimdə profil dəyişmir (sahibin ümumi qərarı gözlənilir). Qan, qadağan hesab, film/klip, saytın qaydası və qalan qapılar əl ilə seçimdə də qalır.
 - **Əl ilə X:** `workflow_dispatch` — `tur: x`, `xeber: x.com/<hesab>/status/<nömrə>` (və ya nömrə). Yalnız o paylaşım işlənir: yaş, baxış, X həddi və fasilə tətbiq olunmur, bütün qapılar tətbiq olunur. Paylaşım siyahıda (`data/reels.json` və ya isti hesablar) olmalıdır. Kanaldakı əl ilə yolun (#492) tayıdır; alınmasa başqa video seçilmir.
 

@@ -294,9 +294,10 @@ async function checkStatus(f, token, key, entry, opt, ctx, wait) {
   if (id) entry.id = id;
   // Sonrakı dövrələrdə dərc olunmamış qaralama üçün eyni sətir hər dəfə yazılmır.
   if (!wait && st === old && st === INBOX_WAIT) return entry.s;
-  if (st === "PUBLISH_COMPLETE") ctx.log(`tiktok: paylaşıldı — ${entry.n}${entry.id ? ` (ictimai: https://www.tiktok.com/@${ctx.user || "8ulduz.az"}/video/${entry.id})` : entry.v === "SELF_ONLY" ? " (yalnız hesab sahibinə görünür: SELF_ONLY)" : entry.v === "inbox" ? " (tətbiqdə dərc olundu)" : " (moderasiyadan sonra ictimai olacaq)"}`);
-  else if (st === INBOX_WAIT) ctx.log(`tiktok: qaralama göndərildi — TikTok tətbiqində bildirişə toxunun, görünməni («Hamı») seçib dərc edin: ${entry.n}`);
-  else if (st === "FAILED") ctx.log(`tiktok: TikTok qəbul etmədi (${reason}${FAIL[reason] ? ` — ${FAIL[reason]}` : ""}) — ${entry.n}`);
+  // publish_id jurnalda (koordinator, 2026-12-01: hər paylaşımın platforma nömrəsi görünsün — silmə və yoxlama üçün).
+  if (st === "PUBLISH_COMPLETE") ctx.log(`tiktok: paylaşıldı — ${entry.n}${entry.id ? ` (ictimai: https://www.tiktok.com/@${ctx.user || "8ulduz.az"}/video/${entry.id})` : entry.v === "SELF_ONLY" ? " (yalnız hesab sahibinə görünür: SELF_ONLY)" : entry.v === "inbox" ? " (tətbiqdə dərc olundu)" : " (moderasiyadan sonra ictimai olacaq)"} [publish_id ${entry.p}]`);
+  else if (st === INBOX_WAIT) ctx.log(`tiktok: qaralama göndərildi — TikTok tətbiqində bildirişə toxunun, görünməni («Hamı») seçib dərc edin: ${entry.n} [publish_id ${entry.p}]`);
+  else if (st === "FAILED") ctx.log(`tiktok: TikTok qəbul etmədi (${reason}${FAIL[reason] ? ` — ${FAIL[reason]}` : ""}) — ${entry.n} [publish_id ${entry.p}]`);
   else ctx.log(`tiktok: hələ emal olunur (${st || "?"}), növbəti dövrədə yoxlanır — ${entry.n}`);
   return entry.s;
 }

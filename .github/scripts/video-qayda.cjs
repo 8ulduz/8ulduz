@@ -51,18 +51,24 @@ const GOSTERIS = `- Media qaydası. Azyaşlı zərərçəkənin və ya şübhəl
 
 // Kadr yoxlamasının ortaq sahələri (X, kanal və mənbə videosunun yoxlaması): qan, çılpaqlıq, azyaşlının üzü. Əmin olmayanda false.
 const KADR_SETIRLER = `- "qan": true — yalnız kadrda ölüm anı, qan, meyit və ya ağır yaralı açıq görünürsə.
-- "cilpaq": true — yalnız kadrda çılpaq bədən (cinsiyyət orqanı, açıq qadın döşü) və ya cinsi səhnə görünürsə.
+- "cilpaq": true — kadrda çılpaqlıq (tam və ya qismən: cinsiyyət orqanı, açıq qadın döşü, açıq oturaq), alt paltarında və ya çimərlik
+  paltarında insan, açıq-saçıq geyim, cinsi xarakterli poza və ya hərəkət, cinsi səhnə və ya intim səhnə görünürsə (Instagram-ın «nudity and sexual
+  activity» qaydası). Uşaqla bağlı hər hansı çılpaqlıq — həmişə true.
+- "usaq_zorakiliq": true — kadrda 18 yaşından kiçik uşağa zorakılıq (vurma, itələmə, bağlama, sürükləmə), istismar və ya uşağın
+  alçaldıcı/təhlükəli vəziyyəti görünürsə — üzü bulanıq, uzaqdan və ya kamera görüntüsü olsa da.
 - "usaq": true — yalnız 18 yaşından kiçik uşağın üzü aydın görünürsə və o, mətnə görə hadisənin zərərçəkəni (cinayət, zorakılıq,
   təcavüz, ağır xəsarət) və ya şübhəlisidir. Kütlədə, uzaqdan, bulanıq görünən, xilas edilən və ya sağ-salamat tapılan uşaq sayılmır.
 - "yayim": true — kadr bədii filmin, serialın, teletamaşanın, musiqi klipinin, treylerin və ya animasiya filminin parçasıdırsa (aktyor
   oyunu, kino montajı və işığı, köhnə kino lenti, ekrandan çəkilmiş film səhnəsi, klipin səhnələşdirilmiş çəkilişi). Hadisənin şahid və
   ya kamera görüntüsü, xəbər çəkilişi, müsahibə, xəbər studiyası, idman yarışının yayımı, canlı tədbir sayılmır.
-- "qan", "cilpaq", "usaq", "yayim": əmin deyilsənsə false yaz.`;
-const KADR_JSON = `"qan": false, "cilpaq": false, "usaq": false, "yayim": false`;
+- "qan", "usaq", "yayim": əmin deyilsənsə false yaz. "cilpaq" və "usaq_zorakiliq": şübhədə true yaz (sərt qapı).`;
+const KADR_JSON = `"qan": false, "cilpaq": false, "usaq": false, "usaq_zorakiliq": false, "yayim": false`;
 // Gemini-nin cavabı → səbəb və ya "" (keçdi).
 function kadrHokmu(j) {
   if (j?.qan === true) return "kadrda ölüm anı, qan və ya meyit görünür";
   if (j?.cilpaq === true) return "kadrda çılpaqlıq və ya cinsi səhnə görünür (Media haqqında Qanun 14.1.13)";
+  // Sərt qapı (koordinator, 2026-12-01; Instagram postumuzu sildi, iş 46454436500 — İzmir, uşaqlara zorakılıq): üz görünməsə də.
+  if (j?.usaq_zorakiliq === true) return "kadrda azyaşlıya zorakılıq, istismar və ya alçaldıcı/təhlükəli vəziyyət görünür";
   if (j?.usaq === true) return "kadrda azyaşlı zərərçəkənin və ya şübhəlinin üzü görünür (Media haqqında Qanun 15.1.5)";
   // Sahib: film və klip kadrı götürülmür (müəllif hüququ: YouTube Content ID, Meta Rights Manager). 2026-11-30 22:24 (Bakı) «Bəlalı sevgi
   // filmi» (Kulis.az Telegram, iş 46482747508; kadr-3 köhnə film kadrı) Facebook və Instagram-a getdi — mətndə söz olmasa da kadr tutulsun.
@@ -70,4 +76,34 @@ function kadrHokmu(j) {
   return "";
 }
 
-module.exports = { yoxla, GOSTERIS, KADR_SETIRLER, KADR_JSON, kadrHokmu };
+// Uşaqlara zorakılıq haqqında xəbər (koordinator, 2026-12-01; söz siyahısı video-material ilə): eyni cümlədə uşaq sözü VƏ zorakılıq
+// sözü varsa video hazırlanmır — kadra baxmadan (seçim, ortukluSec, montaj, «Son dəqiqə» kartı). Səbəb və ya "".
+const USAQ_SOZ = /(?<![\p{L}])(uşa[qğ]\p{L}*|azyaşlı\p{L}*|körpə\p{L}*|yeniyetmə\p{L}*|şagird\p{L}*|məktəbli\p{L}*|bağça\p{L}*|autizmli\p{L}*|qızcığaz\p{L}*|çocu[kğ]\p{L}*)/iu;
+const ZORAKILIQ_SOZ = /(?<![\p{L}])(zorakılı\p{L}*|döy\p{L}*|işgəncə\p{L}*|istismar\p{L}*|təcavüz\p{L}*|sui-istifadə\p{L}*|qəddar\p{L}*|şiddət\p{L}*|incid\p{L}*|alçald\p{L}*|zorla\p{L}*|qısnama\p{L}*)/iu;
+function usaqZorakiliq(...metnler) {
+  for (const c of metnler.filter(Boolean).join("\n").split(/(?<=[.!?…])\s+|\n+/)) {
+    const u = c.match(USAQ_SOZ), z = c.match(ZORAKILIQ_SOZ);
+    if (u && z) return `xəbər uşaqlara zorakılıq haqqındadır («${u[0]}» + «${z[0]}») — video hazırlanmır`;
+  }
+  return "";
+}
+
+// Qan qadağası və azyaşlının ölümü (koordinator, 2026-12-01; iş 46177716154 — «Siyəzəndə kanala düşən 13 yaşlı məktəblinin meyiti tapıldı»
+// FB, IG, YouTube və TikTok-a getdi). Sahibin qan qadağasının sözləri (27.11, #361; dil profili x.kenar: qanlı, qan içində, meyit, cəsəd,
+// ölüm anı, edam, baş kəs…) əvvəl yalnız X/dünya seçimində işləyirdi — indi bütün yollarda başlıq/mətn/izah. Eyni cümlədə uşaq sözü və
+// ölüm sözü — azyaşlının ölümü haqqında xəbər — video hazırlanmır. Səbəb və ya "".
+const OLUM_SOZ = /(?<![\p{L}])(öl(?:dü|üb|ən|ənlər|üm|ümü|ümə|ümdən)(?![\p{L}])|öldür\p{L}*|həlak\p{L}*|boğul\p{L}*|dünyasını dəyiş\p{L}*|meyit\p{L}*|cəsəd\p{L}*|vəfat\p{L}*|can verdi)/iu;
+function qadaganMetn(...metnler) {
+  const z = usaqZorakiliq(...metnler);
+  if (z) return z;
+  const D = dil(), kenar = D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null;
+  for (const c of metnler.filter(Boolean).join("\n").split(/(?<=[.!?…])\s+|\n+/)) {
+    const u = c.match(USAQ_SOZ), o = c.match(OLUM_SOZ);
+    if (u && o) return `xəbər azyaşlının ölümü haqqındadır («${u[0]}» + «${o[0]}») — video hazırlanmır`;
+    const k = kenar && c.match(kenar);
+    if (k) return `qan qadağası: «${k[0]}» (qan, meyit, ölüm anı — sahib, 2026-11-27) — video hazırlanmır`;
+  }
+  return "";
+}
+
+module.exports = { yoxla, GOSTERIS, KADR_SETIRLER, KADR_JSON, kadrHokmu, usaqZorakiliq, USAQ_SOZ, ZORAKILIQ_SOZ, OLUM_SOZ, qadaganMetn };

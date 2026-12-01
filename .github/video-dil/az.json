@@ -62,6 +62,7 @@
     "bolmeler": {},
     "maraqli": "BİLİRDİNİZMİ?",
     "abune_ipucu": "Abunə olmaq üçün adımızın yanındakı düyməni basın",
+    "abune_qisa": "+ Abunə ol",
     "menbe": "Mənbə: {adlar}",
     "menbe_cox": "Mənbə: {adlar} və daha {n} sayt",
     "goruntu": "Görüntü: {menbe}",
@@ -113,7 +114,8 @@
     "fb_abune": "{ved} — səhifəmizi izləyin: {sehife}",
     "fb_sehife": "https://www.facebook.com/8ulduz.az",
     "fb_serh": "Ətraflı: {link}\n\n8ULDUZ-u izləyin, vacib xəbəri qaçırmayın: {sehife}",
-    "ig_abune": "{ved} — abunə olun: @8ulduz.az"
+    "ig_abune": "{ved} — abunə olun: @8ulduz.az",
+    "ig_cagiris": "🔔 @8ulduz.az — abunə ol, vacib xəbəri qaçırma"
   },
   "youtube": {
     "kanal": "https://www.youtube.com/@8ULDUZ?sub_confirmation=1",

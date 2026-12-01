@@ -834,3 +834,112 @@ test("X: the learned Azerbaijan weight (reels «z») replaces the hand-set topic
   assert.deepEqual(VD.xNamizedler([a, { ...b, z: 0.2 }], { state: {}, now: NOW, policy }).map(c => c.x.id), ["300001", "300002"]);
   assert.equal(VD.xNamizedler([xi(300003, { m: "oyun", v: 900000, t, z: 5 })], { state: {}, now: NOW, policy }).length, 0, "icazəsiz mövzu z ilə də yox");
 });
+
+// Danışıqsız real görüntü, oxunuşsuz qol (koordinator, 2026-12-01; sahibin nümunələri — TMZ, çoban iti, çiyələk): 2 cümlə / 120 simvol,
+// fakt paylaşımın mətnindən və kadrda; oxunuşlu qolda 3 cümlə / 180 qalır. Qol montajın səs qrupu kimi (video_qrup.py paritet).
+test("X: a speechless real-footage video on the no-voice arm needs 2 sentences / 120 characters (fact from the post, seen in the frames); the voiced arm keeps 3 / 180", async () => {
+  const D = require("../.github/scripts/video-dil.cjs").dil(), VSS = require("../.github/scripts/video-ssenari.cjs");
+  assert.deepEqual(VSS.SERH_ORIJINAL, { cumle: 2, simvol: 120 });
+  // Paritet video_qrup.py ilə eynidir: int(sha1(id).hexdigest(), 16) % 2.
+  const crypto = require("crypto");
+  for (const id of ["586c5f6a066d3c49", "bfb4ffe6b085fe73", "x"]) assert.equal(VD.paritet(id), Number(BigInt(`0x${crypto.createHash("sha1").update(id).digest("hex")}`) % 2n));
+  assert.equal(VD.oxunussuz("bfb4ffe6b085fe73", {}), true);
+  assert.equal(VD.oxunussuz("bfb4ffe6b085fe73", { VIDEO_SINAQ: "0" }), false, "sınaq söndürülüb — hamısı oxunuşla");
+  assert.equal(VD.oxunussuz("586c5f6a066d3c49", {}), false);
+  const p = VD.xPromptOf("Bir itin cəmi iki dəqiqə ərzində gördüyü iş görənləri təəccübləndirib.", "Border collie gathers the flock", "Rainmaker1973", D, "", "", [], true);
+  assert.match(p, /İzahdan sonra oxunmayacaq 1–2 cümlə yaz/);
+  assert.match(p, /kadrda görünməyən faktı yazma, heç nə uydurma/);
+  assert.match(p, /ən az bir cümləyə yetən fakt yoxdursa/);
+  assert.match(VD.xPromptOf("İzah.", "mətn", "a", D), /İzahdan sonra oxunacaq 2–3 cümlə yaz[\s\S]*ən az iki cümləyə yetən fakt yoxdursa/);
+  const gem = body => async url => (/models\?pageSize/.test(url) ? { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) }
+    : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(body) }] } }] }) });
+  const c = { id: "bfb4ffe6b085fe73", c: "Bir itin cəmi iki dəqiqə ərzində gördüyü iş görənləri təəccübləndirib", x: { id: "2127356976665620787", a: "Rainmaker1973", n: "Massimo" } };
+  const env = { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, esli = "A border collie gathers the whole flock in two minutes";
+  const cavab = { elave: "Çoban iti bütün sürünü iki dəqiqə ərzində bir yerə toplayıb." };
+  const m = await VD.xMetn(c, { env, fetch: gem(cavab), policy: () => false, log: () => {}, D, esli, gorunti: true });
+  assert.ok(m.text && m.gorunti, JSON.stringify(m));
+  const logs = [], m3 = await VD.xMetn(c, { env, fetch: gem(cavab), policy: () => false, log: s => logs.push(s), D, esli });
+  assert.match(m3.yox || "", /uzunluq|şərh azdır/, "oxunuşlu qolda 3 cümlə / 180");
+  // Rədd olunan cavab jurnalda.
+  await VD.xMetn(c, { env, fetch: gem({ elave: "" }), policy: () => false, log: s => logs.push(s), D, esli, gorunti: true });
+  assert.ok(logs.some(s => /X videosu: Gemini cavabı — \{"elave":""\}/.test(s)), logs.join(" | "));
+  // Son yoxlama (iş axını «Videonu yoxla»): oxunuşsuz video (video.json voice: false) — 2 / 120.
+  const wf = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "sosial-video.yml"), "utf8");
+  assert.match(wf, /VSS\.serhAzdir\(m\.text, m\.voice === false \? VSS\.SERH_ORIJINAL : VSS\.SERH_MIN\)/);
+});
+
+// Əl ilə seçim (koordinator, 2026-12-01): sahibin seçdiyi video paritetə qalmır — oxunuşsuz qol («qol»: «orijinal»), mətn 2 / 120.
+test("X: a manual pick goes on the no-voice arm whatever the parity — «qol»: «orijinal» in xeber.json, the short-text rule (2 / 120) applies", async () => {
+  const os = require("os"), dir = fs.mkdtempSync(path.join(os.tmpdir(), "elqol-")), file = path.join(dir, "reels.json");
+  // Paritet 0 olan nömrə (oxunuşlu qol olardı): 2127530677977362717 → 586c5f6a066d3c49.
+  fs.writeFileSync(file, JSON.stringify({ items: [xi("2127530677977362717", { a: "TMZ", m: "kino", v: 2088079, t: new Date(NOW - 12 * 3600e3).toISOString(), c: "MrBeast yarışmasında Lamborghini sürən iştirakçı Hindistanda motosikletlə toqquşub." })] }));
+  assert.equal(VD.paritet(VD.xId("2127530677977362717")), 0);
+  const sorgu = [];
+  const x = await VD.xHazirla({ now: NOW, state: {}, env: { ...X_ENV, VIDEO_YAZI: "1", GEMINI_API_KEY: "g" }, policy: () => false, dir, log: () => {}, file, yalniz: "https://x.com/TMZ/status/2127530677977362717",
+    deps: { xEsli: async () => "Contestant crashes Lamborghini into a motorbike in India", indir: async (u, f) => (fs.writeFileSync(f, "x"), ""), yaz: () => ({ audio: true, soz: 0, nitq_s: 0 }), erkenRedd: () => "",
+      xMetn: async (c, o) => { sorgu.push(o.gorunti); return { text: "Mətn.", gorunti: o.gorunti }; }, kadrYoxla: async () => ({ ok: true }) } });
+  assert.ok(x, "əl ilə seçim hazırlandı");
+  assert.deepEqual(sorgu, [true], "qısa mətn də Gemini-yə oxunuşsuz qolda gedir");
+  assert.deepEqual([x.qol, x.gorunti], ["orijinal", true]);
+  // Avtomatik seçimdə qol yazılmır (paritet montajda).
+  const sv = fs.readFileSync(path.join(__dirname, "..", ".github", "scripts", "sosial-video.cjs"), "utf8");
+  assert.match(sv, /\.\.\.\(yalniz \? \{ elIle: true, qol: "orijinal" \} : \{\}\)/, "əl ilə kanal da");
+});
+
+// z öyrənilmiş istiqaməti də daşıyır (audit-axin, 2026-12-01): z olanda istiqamət əmsalı ikinci dəfə vurulmur.
+test("X: when «z» is present it already holds the learned direction — the hand-set direction factor is not applied again", () => {
+  const D = require("../.github/scripts/video-dil.cjs").dil(), t = new Date(NOW - 3600e3).toISOString();
+  const c = "Arda Güler komandasına qələbə gətirən hərəkəti ilə yadda qaldı, azarkeşlər ayaqda alqışladı.";
+  const ist = require("../.github/scripts/video-dil.cjs").istiqamet(c, D, { x: true });
+  assert.ok(ist?.emsal > 1, "istiqamətli izah");
+  const [a] = VD.xNamizedler([xi(310001, { a: "trtspor", m: "idman", v: 500000, t, c })], { state: {}, now: NOW, policy: () => false });
+  const [b] = VD.xNamizedler([xi(310002, { a: "trtspor", m: "idman", v: 500000, t, c, z: 1.3 * ist.emsal })], { state: {}, now: NOW, policy: () => false });
+  assert.ok(Math.abs(a.bal - b.bal) < 1e-6 * a.bal, `z = k × emsal → eyni bal (${a.bal} / ${b.bal})`);
+});
+
+// Ms. Rachel (koordinator, 2026-12-01; iş 46646092118): cavabda dəqiq «basliq» və tam tərcümə var idi, «elave» boş — video getmədi.
+test("X: speech fully translated, an exact neutral explanation, but an empty «elave» — the text continues with the person's own translated words", async () => {
+  const D = require("../.github/scripts/video-dil.cjs").dil();
+  assert.match(VD.xPromptOf("İzah.", "mətn", "a", D, "danışıq", "en"), /"elave" BOŞ OLMASIN: adamın nə dediyini 2–3 cümlə ilə, neytral/);
+  const gem = body => async url => (/models\?pageSize/.test(url) ? { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) }
+    : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(body) }] } }] }) });
+  const seqmentler = [{ b: 0, s: 5, m: "Why don't people know about Palestinians?" }, { b: 5, s: 11, m: "As a preschool teacher I have seen children treated differently because of their names." }, { b: 11, s: 18, m: "Every child deserves to feel welcome in the classroom." }];
+  const c = { id: VD.xId("2127477400355422401"), c: "Amerikalı xristian fəal Ms. Rachel ABŞ-nin islamlaşmasını dəstəklədiyini deyib", x: { id: "2127477400355422401", a: "CollinRugg", n: "Collin Rugg" } };
+  const logs = [];
+  const m = await VD.xMetn(c, { env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: gem({ elave: "", basliq: "Uşaq bloqeri Ms. Rachel adlarına görə uşaqlara fərqli münasibətə qarşı çıxıb.",
+    tercume: ["İnsanlar niyə fələstinlilər haqqında bilmir?", "Bağça müəllimi kimi uşaqlara adlarına görə fərqli münasibət göstərildiyini görmüşəm.", "Hər uşaq sinifdə özünü xoş qarşılanmış hiss etməlidir."] }),
+    policy: () => false, log: s => logs.push(s), D, esli: "Ms. Rachel speaks about Palestinians and discrimination against children because of their names", yazi: seqmentler.map(s => s.m).join(" "), yaziDil: "en", seqmentler });
+  assert.ok(m.text, JSON.stringify(m) + " | " + logs.join(" | "));
+  assert.ok(!/islamlaş/.test(`${m.title || ""} ${m.text}`));
+  assert.ok(logs.some(s => /«elave» boş idi — mətn adamın danışığının tərcüməsindən/.test(s)));
+});
+
+// Kadr cümləsi (koordinator, 2026-12-01 — çoban iti): yalnız oxunuşsuz qolda və danışıqsız real kadr videosunda ikinci cümlə kadr
+// yoxlamasının gördüyü görünən hərəkətdir; ad, yer, ölkə, tarix, rəqəm, səbəb, qiymət, emosiya yoxdur.
+test("X: a speechless no-voice video with no extra facts gets its second sentence from the frames — only a visible action; names, places, numbers and emotions are refused; never on the voiced arm", async () => {
+  const D = require("../.github/scripts/video-dil.cjs").dil(), os = require("os");
+  assert.equal(VD.kadrCumleYoxla("İt sürünün ətrafında qaçaraq qoyunları bir-bir qapıya doğru sürür.", "dog gathers sheep"), "");
+  assert.match(VD.kadrCumleYoxla("İt Şotlandiyada qoyunları qapıya doğru sürür.", "dog"), /ad\/yer: Şotlandiyada/);
+  assert.match(VD.kadrCumleYoxla("İt 300 qoyunu iki dəqiqədə qapıya doğru sürür.", "dog"), /rəqəm/);
+  assert.match(VD.kadrCumleYoxla("Sevincli it qoyunları qapıya doğru sürür və hamı heyran qalır.", "dog"), /emosiya/);
+  assert.match(VD.xKadrPromptOf("Mətn.", 4, D, true), /"kadr_cumle": kadrlarda AÇIQ görünən hərəkəti[\s\S]*"sebeb": "", "kadr_cumle": ""\}/);
+  assert.doesNotMatch(VD.xKadrPromptOf("Mətn.", 4, D), /kadr_cumle/);
+  // xMetn: oxunuşsuz qolda boş «elave» — rədd yox, kadr cümləsi lazımdır; oxunuşlu qolda rədd.
+  const gem = body => async url => (/models\?pageSize/.test(url) ? { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) }
+    : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(body) }] } }] }) });
+  const c = { id: "bfb4ffe6b085fe73", c: "Bir itin cəmi iki dəqiqə ərzində gördüyü iş görənləri təəccübləndirib", x: { id: "2127356976665620787", a: "Rainmaker1973", n: "Massimo" } };
+  const env = { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, bos = gem({ elave: "", basliq: "Bir itin cəmi iki dəqiqə ərzində gördüyü iş görənləri təəccübləndirib." });
+  const m = await VD.xMetn(c, { env, fetch: bos, policy: () => false, log: () => {}, D, esli: "This dog knows his job perfectly", gorunti: true });
+  assert.deepEqual([m.kadrCumle, m.gorunti, m.text], [true, true, "Bir itin cəmi iki dəqiqə ərzində gördüyü iş görənləri təəccübləndirib."]);
+  assert.ok((await VD.xMetn(c, { env, fetch: bos, policy: () => false, log: () => {}, D, esli: "This dog knows his job perfectly" })).yox, "oxunuşlu qolda kadr cümləsi yoxdur");
+  // xHazirla: kadr yoxlaması cümləni verir → mətn = izah + cümlə, jurnalda «kadr cümləsi».
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kc-")), file = path.join(dir, "reels.json"), logs = [];
+  fs.writeFileSync(file, JSON.stringify({ items: [xi("2127356976665620787", { a: "Rainmaker1973", m: "maraqli", v: 3690973, t: new Date(NOW - 20 * 3600e3).toISOString(), c: c.c })] }));
+  const x = await VD.xHazirla({ now: NOW, state: {}, env: { ...X_ENV, VIDEO_YAZI: "1", GEMINI_API_KEY: "g" }, policy: () => false, dir, log: s => logs.push(s), file, yalniz: "2127356976665620787",
+    deps: { xEsli: async () => "This dog knows his job perfectly", indir: async (u, f) => (fs.writeFileSync(f, "x"), ""), yaz: () => ({ audio: true, soz: 0, nitq_s: 0 }), erkenRedd: () => "",
+      xMetn: (cc, o) => VD.xMetn(cc, { ...o, fetch: bos }), kadrYoxla: async (o) => { assert.equal(o.kadrCumle, true); return { ok: true, kadrCumle: "İt sürünün ətrafında qaçaraq qoyunları bir-bir qapıya doğru sürür." }; } } });
+  assert.ok(x, logs.join(" | "));
+  assert.equal(x.text, "Bir itin cəmi iki dəqiqə ərzində gördüyü iş görənləri təəccübləndirib. İt sürünün ətrafında qaçaraq qoyunları bir-bir qapıya doğru sürür.");
+  assert.equal(x.kadr_cumle, "İt sürünün ətrafında qaçaraq qoyunları bir-bir qapıya doğru sürür.");
+  assert.ok(logs.some(s => /X videosu: kadr cümləsi: «İt sürünün ətrafında qaçaraq qoyunları bir-bir qapıya doğru sürür\.»/.test(s)), logs.join(" | "));
+});
