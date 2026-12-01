@@ -34,14 +34,14 @@ async function sehife(env, g) {
 
 // Başlıqlara uyğun Facebook Reels və Instagram media (yalnız oxu).
 async function tap({ env = process.env, f = globalThis.fetch, basliqlar }) {
-  const g = graph(env, f), { PT, ig, keys } = await sehife(env, g), out = { fb: [], ig: [], xeta: [] };
+  const g = graph(env, f), { PT, ig, keys } = await sehife(env, g), out = { fb: [], ig: [], xeta: [], baxildi: { fb: 0, ig: 0, fbIlk: "", fbSon: "", igSon: "" } };
   const axtar = basliqlar.map(norm).filter(Boolean);
   const uyar = t => axtar.find(b => norm(t).includes(b));
   let url = `${encodeURIComponent(env.FB_PAGE_ID)}/video_reels`, q = { fields: "id,created_time,description,permalink_url", limit: "50" };
   for (let i = 0; i < 4 && url; i++) {
     const r = await g.get(url, q, PT);
     if (r?.error) { out.xeta.push(`Facebook Reels: ${xeta(r, keys)}`); break; }
-    for (const v of r?.data || []) { const b = uyar(String(v.description || "").split("\n")[0]); if (b) out.fb.push({ id: v.id, vaxt: v.created_time, basliq: String(v.description || "").split("\n")[0].slice(0, 120), keçid: v.permalink_url || "", axtar: b }); }
+    for (const v of r?.data || []) { out.baxildi.fb++; out.baxildi.fbIlk ||= v.created_time; out.baxildi.fbSon = v.created_time; const b = uyar(String(v.description || "").split("\n")[0]); if (b) out.fb.push({ id: v.id, vaxt: v.created_time, basliq: String(v.description || "").split("\n")[0].slice(0, 120), keçid: v.permalink_url || "", axtar: b }); }
     const after = r?.paging?.cursors?.after;
     if (!after || !(r?.data || []).length) break;
     q = { ...q, after };
@@ -49,7 +49,7 @@ async function tap({ env = process.env, f = globalThis.fetch, basliqlar }) {
   if (ig) {
     const r = await g.get(`${encodeURIComponent(ig)}/media`, { fields: "id,caption,timestamp,permalink,media_product_type", limit: "100" }, PT);
     if (r?.error) out.xeta.push(`Instagram: ${xeta(r, keys)}`);
-    for (const m of r?.data || []) { const b = uyar(String(m.caption || "").split("\n").find(l => l && !/^🔔/.test(l)) || ""); if (b) out.ig.push({ id: m.id, vaxt: m.timestamp, keçid: m.permalink || "", axtar: b }); }
+    for (const m of r?.data || []) { out.baxildi.ig++; out.baxildi.igSon = m.timestamp; const b = uyar(String(m.caption || "").split("\n").find(l => l && !/^🔔/.test(l)) || ""); if (b) out.ig.push({ id: m.id, vaxt: m.timestamp, keçid: m.permalink || "", axtar: b }); }
   }
   return out;
 }
@@ -78,7 +78,8 @@ async function main() {
     const o = await tap({ env, basliqlar: giris.split(";") });
     text = ["## Facebook Reels: başlığa görə (yalnız oxu)", "", "| Nömrə | Vaxt (UTC) | Başlıq | Keçid |", "|---|---|---|---|",
       ...o.fb.map(v => `| ${v.id} | ${v.vaxt} | ${v.basliq.replace(/\|/g, "/")} | ${v.keçid} |`), "", "### Instagram (silinmir)", "",
-      ...o.ig.map(m => `- ${m.id} ${m.vaxt} ${m.keçid} («${m.axtar}»)`), ...o.xeta.map(e => `- ⚠️ ${e}`)].join("\n");
+      ...o.ig.map(m => `- ${m.id} ${m.vaxt} ${m.keçid} («${m.axtar}»)`), ...o.xeta.map(e => `- ⚠️ ${e}`),
+      "", `Baxıldı: Facebook Reels ${o.baxildi.fb} (${o.baxildi.fbIlk} … ${o.baxildi.fbSon}), Instagram media ${o.baxildi.ig} (ən köhnəsi ${o.baxildi.igSon}).`].join("\n");
   } else if (rejim === "sil") {
     const ids = giris.split(/[\s,]+/).filter(x => /^\d{5,25}$/.test(x));
     if (!ids.length) { console.log("fb-sil: silinəcək nömrə verilməyib"); process.exitCode = 1; return; }
