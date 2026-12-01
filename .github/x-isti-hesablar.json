@@ -1,0 +1,18 @@
+{
+  "haqqinda": "İsti X hesabları (video-x-isti.cjs): isti seçim işi bunları api.fxtwitter.com-dan özü oxuyur. Seçim — data/reels.json-un main tarixçəsi 26.11–01.12: videosu ilk 3 saatda ≥ 25 000 baxış/saat sürətə çatan hesablar, ən çox belə video verən 12-si (x.qadagan siyahısındakı FoxNews çıxarılıb); 847 isti videonun ~75%-i. m — hesabın videolarının əsas mövzusu, isti — 6 gündə isti video sayı.",
+  "tarix": "2026-12-01",
+  "hesablar": [
+    { "a": "NBA", "n": "NBA", "m": "idman", "isti": 127 },
+    { "a": "WWE", "n": "WWE", "m": "idman", "isti": 78 },
+    { "a": "bpthaber", "n": "BPT", "m": "xeber", "isti": 77 },
+    { "a": "F1", "n": "Formula 1", "m": "idman", "isti": 65 },
+    { "a": "premierleague", "n": "Premyer Liqa", "m": "idman", "isti": 46 },
+    { "a": "beINSPORTS_TR", "n": "beIN SPORTS Türkiyə", "m": "idman", "isti": 41 },
+    { "a": "pusholder", "n": "Pusholder", "m": "xeber", "isti": 36 },
+    { "a": "Breaking911", "n": "Breaking911", "m": "xeber", "isti": 29 },
+    { "a": "bosunatiklama", "n": "Boşuna Tıklama", "m": "xeber", "isti": 23 },
+    { "a": "ChampionsLeague", "n": "UEFA Çempionlar Liqası", "m": "idman", "isti": 22 },
+    { "a": "ConflictTR", "n": "Conflict", "m": "xeber", "isti": 21 },
+    { "a": "LFC", "n": "Liverpool FC", "m": "idman", "isti": 19 }
+  ]
+}
