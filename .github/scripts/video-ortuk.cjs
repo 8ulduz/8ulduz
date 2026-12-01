@@ -15,7 +15,7 @@
 const fs = require("fs"), path = require("path"), { spawnSync } = require("child_process");
 
 const TIPLER = ["loqo", "su_nisani", "altyazi", "zolaq", "kanal_adi"];
-const H = { fw: 160, say: 12, kenar: 24, davam: 0.9, std: 10, hereket: 5, kenarPay: 0.22, kicik: 0.04, boyuk: 0.12, merkezBoyuk: 0.03, zolaqH: 0.14, zolaqMax: 0.3, zolaqSahe: 0.25, statikMax: 4 };
+const H = { fw: 160, say: 12, kenar: 24, davam: 0.9, std: 10, hereket: 5, kenarPay: 0.22, kicik: 0.04, boyuk: 0.12, merkezBoyuk: 0.03, zolaqH: 0.14, zolaqMax: 0.3, zolaqSahe: 0.25, statikMax: 4, sehneKadr: 2, sehneVar: 0.5 };
 
 // --- (a) Statik örtük: kadrlar (boz, fw×fh, n ədəd) → normallaşmış qutular [{ x0, y0, x1, y1, tip: "statik" }] -----------------
 function statikQutular(frames, fw, fh, o = H) {
@@ -43,7 +43,7 @@ function statikQutular(frames, fw, fh, o = H) {
   const dil = new Uint8Array(N);
   for (let y = 0; y < fh; y++) for (let x = 0; x < fw; x++) if (mask[y * fw + x])
     for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < fw && Y < fh) dil[Y * fw + X] = 1; }
-  const seen = new Uint8Array(N), out = [];
+  const seen = new Uint8Array(N), out = [], sehne = [];
   for (let i = 0; i < N; i++) {
     if (!dil[i] || seen[i]) continue;
     let x0 = fw, y0 = fh, x1 = 0, y1 = 0, cnt = 0;
@@ -54,9 +54,33 @@ function statikQutular(frames, fw, fh, o = H) {
       for (const k of [j - 1, j + 1, j - fw, j + fw]) if (k >= 0 && k < N && dil[k] && !seen[k] && Math.abs((k % fw) - x) <= 1) { seen[k] = 1; st.push(k); }
     }
     const a = ((x1 - x0 + 1) * (y1 - y0 + 1)) / N;
-    if (cnt >= 12 && a >= 0.002 && a <= 0.3) out.push({ x0: x0 / fw, y0: y0 / fh, x1: (x1 + 1) / fw, y1: (y1 + 1) / fh, tip: "statik" });
+    if (!(cnt >= 12 && a >= 0.002 && a <= 0.3)) continue;
+    const q = { x0: x0 / fw, y0: y0 / fh, x1: (x1 + 1) / fw, y1: (y1 + 1) / fh, tip: "statik" };
+    const itir = sehneItir(frames, fw, x0, y0, x1, y1, o);
+    if (itir >= o.sehneKadr) sehne.push({ ...q, itir }); else out.push(q);
   }
-  return { qutular: out, hereket: motion };
+  return { qutular: out, hereket: motion, ...(sehne.length ? { sehne } : {}) };
+}
+// Səhnə obyekti (koordinator, 2026-12-01; iş 46668081089, Ms. Rachel — tripod kadrında mikrofonun sarı yazılı kubu «statik kadrın
+// mərkəzindədir (4%)» sayıldı, Gemini kadrda örtük görmədi). Yad örtük kadrın ÜSTÜNDƏDİR: səhnə dəyişəndə (geniş plana keçid) də bütün
+// konturu ilə yerində qalır. Qutunun konturu (kadrların ≥ yarısında kənar olan piksellər) neçə kadrda yarıdan çox itir — ≥ sehneKadr-dırsa
+// qutu səhnənin əşyasıdır (həmin kadrlarda yerində başqa görüntü var), örtük deyil. Kontur 11/12 kadrda olan örtük bu sayla heç vaxt düşmür
+// (davam həddi). Plan dəyişməyən tripod kadrında əşya da dəyişmir — orada ayrım yoxdur, qutu qalır (Gemini, montajdan əvvəlki yoxlama).
+function sehneItir(frames, fw, x0, y0, x1, y1, o = H) {
+  const n = frames.length, bw = x1 - x0 + 1, bh = y1 - y0 + 1, fh = frames[0].length / fw;
+  const kenar = (fr, x, y) => { const i = y * fw + x, v = fr[i]; return (x + 1 < fw ? Math.abs(fr[i + 1] - v) : 0) + (y + 1 < fh ? Math.abs(fr[i + fw] - v) : 0) > o.kenar; };
+  const say = new Uint8Array(bw * bh);
+  for (const fr of frames) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (kenar(fr, x, y)) say[(y - y0) * bw + (x - x0)]++;
+  const kontur = [];
+  for (let j = 0; j < say.length; j++) if (say[j] * 2 >= n) kontur.push(j);
+  if (kontur.length < 12) return 0;
+  let itir = 0;
+  for (const fr of frames) {
+    let var_ = 0;
+    for (const j of kontur) if (kenar(fr, x0 + (j % bw), y0 + ((j / bw) | 0))) var_++;
+    if (var_ < o.sehneVar * kontur.length) itir++;
+  }
+  return itir;
 }
 const kenaraYaxin = (b, p = H.kenarPay) => b.x0 < p || b.y0 < p || b.x1 > 1 - p || b.y1 > 1 - p;
 const sahe = b => Math.max(0, b.x1 - b.x0) * Math.max(0, b.y1 - b.y0);
@@ -266,7 +290,7 @@ async function tap(file, { env = process.env, fetch: f = globalThis.fetch, log =
   const g = gm.birge ? "gemini (kadr yoxlaması ilə bir sorğuda)" : "gemini";
   const yol = gm.qutular ? (st.xeta ? g : `${g}+statik`) : st.xeta ? "heç biri" : "statik";
   const uzler = gm.uzler || null;
-  return { ...qerar(qutular, uzler), qutular, uzler, yol, ...(gm.xeta ? { gemXeta: gm.xeta } : {}), ms: Date.now() - t0 };
+  return { ...qerar(qutular, uzler), qutular, uzler, yol, ...(gm.xeta ? { gemXeta: gm.xeta } : {}), ...(st.sehne?.length ? { sehne: st.sehne.length } : {}), ms: Date.now() - t0 };
 }
 
 // --- Montaj: mənbə qutusu → çıxış kadrının pikselləri və filtr ---------------------------------------------------------------
@@ -680,6 +704,6 @@ async function main() {
   process.exitCode = 1;
 }
 
-module.exports = { birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
+module.exports = { sehneItir, birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
   OCR_PROMPT, YOXLA_OCR, assYazilar, tutusdur, qapiVaxtlari, qatla, sozler, yaxin, qaraDonmus, qaraHokm, QARA_PAY };
 if (require.main === module) main().catch(e => { console.error(`video-ortuk: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });
