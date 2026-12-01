@@ -314,7 +314,7 @@ test("sosial-video.yml: the queue contract — overlapping live runs, the pick s
   assert.match(blok("Xəbər seç"), /VIDEO_SECEN: \$\{\{ steps\.gozle\.outputs\.secen \}\}/);
   assert.match(blok("Seçimin nüsxəsi"), /continue-on-error: true/, "nüsxə alınmasa montaj dayanmır");
   // Keşə yalnız seçim addımı işləyibsə (artıq iş və alınmayan gözləmə köhnə nüsxəni yazmır) və keşdə seçənin vəziyyəti tapılıbsa.
-  const kesh = "if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (vars.VIDEO_NOVBE || '1') != '0' && (steps.sec.outcome == 'success' || steps.sec.outcome == 'failure' || steps.sec.outcome == 'cancelled') && steps.sec.outputs.novbe != 'pozuldu'";
+  const kesh = "if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (vars.VIDEO_NOVBE || '1') != '0' && (steps.sec.outcome == 'success' || steps.sec.outcome == 'failure' || steps.sec.outcome == 'cancelled') && steps.sec.outputs.novbe != 'pozuldu' && steps.vaxt.outputs.rol != 'el'";
   for (const n of ["Seçimin nüsxəsi", "Seçimi saxla"]) assert.ok(blok(n).includes(kesh), n);
   assert.match(blok("Seçimi saxla"), /uses: actions\/cache\/save@[\s\S]*key: sosial-video-\$\{\{ github\.run_id \}\}-\$\{\{ github\.run_attempt \}\}/);
   assert.ok(blok("Siyahını saxla").includes("&& (vars.VIDEO_NOVBE || '1') == '0'\n"), "işin sonunda keşə yalnız bir növbədə");
@@ -336,4 +336,26 @@ test("sosial-video.yml: no condition compares a possibly empty output or variabl
     assert.ok(!/steps\.(gozle|novbe|vaxt)\.outputs\.\w+ (?:==|!=) '\d'/.test(l), `ötürülə bilən addımın çıxışı rəqəmlə: ${l.trim()}`);
   }
   assert.match(read(".github/scripts/video-durum.cjs"), /output\("ok", r\.ok \? "var" : "yox"\)/);
+});
+
+// 2026-12-01: gündüz gözləyən iş həmişə olduğu üçün əl ilə iş (tur, xeber) «artıq» sayılıb heç nə etmirdi.
+test("növbə: a manual run (VIDEO_XEBER or a type) stays out of the queue — it does not wait, does not write the cache, its result comes as a difference; others do not count it", async () => {
+  for (const env of [ENV({ VIDEO_XEBER: "https://x.com/TMZ/status/1" }), ENV({ VIDEO_TUR: "x" }), ENV({ VIDEO_TUR: "kanal", VIDEO_XEBER: "t.me/a/1" })]) {
+    assert.equal((await D.rolTap({ env, fetch: async () => { throw new Error("sorğu olmamalıdır"); } })).rol, "el");
+  }
+  assert.equal(D.elIs(ENV({ VIDEO_TUR: "avtomatik" })), false);
+  // Əl ilə işin nişan addımı bitibsə o, başqalarının növbəsində sayılmır.
+  const el = { ...job(0, "erken"), steps: [...job(0, "erken").steps, { name: D.ADDIM.el, status: "completed", conclusion: "success" }] };
+  assert.equal(D.halOf(el), "kecdi");
+  assert.equal(D.halOf({ ...el, steps: [...job(0, "erken").steps, { name: D.ADDIM.el, status: "completed", conclusion: "skipped" }] }), "erken");
+  // Fərq: sv və xi seçənindir — əl ilə işin fərqi onları dəyişmir (gözləyən iş sv ilə yoxlayır).
+  const d0 = tmpDir(), d1 = tmpDir();
+  fs.writeFileSync(path.join(d0, "state.json"), JSON.stringify({ v: {}, sv: { run: "400" }, xi: { s: {} } }));
+  fs.writeFileSync(path.join(d1, "state.json"), JSON.stringify({ v: { a: 1 }, sv: { run: "777" }, xi: { s: { NBA: 1 } } }));
+  assert.deepEqual(D.ferq(d0, d1).state, [{ p: ["v", "a"], v: 1 }]);
+  // İş axını: baza «Vaxtdır?»-dan dərhal sonra, keşə yazan addımlar əl ilə işdə yoxdur.
+  const wf = read(".github/workflows/sosial-video.yml");
+  const i = wf.indexOf(`      - name: ${D.ADDIM.el}\n`);
+  assert.ok(i > wf.indexOf("      - name: Vaxtdır?\n") && i < wf.indexOf("      - name: ffmpeg və şrift\n"));
+  assert.match(wf.slice(i, i + 300), /if: steps\.vaxt\.outputs\.rol == 'el'/);
 });

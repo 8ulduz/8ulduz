@@ -1529,6 +1529,7 @@ async function main() {
     const r = await VDR.rolTap();
     output("rol", r.rol); output("bas", String(Math.floor(Date.now() / 1000)));
     if (r.rol === "artiq") { console.log(`video: növbə — ${r.sebeb}; bu iş heç nə etmir`); output("lazim", "yox"); return; }
+    if (r.rol === "el") console.log("video: növbə — əl ilə seçim: növbəni gözləmir, keşə yazmır (nəticə vəziyyət fərqi ilə birləşir)");
     if (r.rol === "gozle") { console.log(`video: növbə — ${r.sebeb}; bu iş quraşdırılır və onun seçimini gözləyir (kor pəncərə yoxdur)`); output("lazim", "var"); return; }
     if (VDR.canli()) { await VDR.birlesdir({ state, ilk: true }); state.sv = { run: String(process.env.GITHUB_RUN_ID), t: Math.floor(Date.now() / 1000) }; writeState(stateFile, state); }
     const { articles } = a1 ? await lent(a1) : { articles: [] };

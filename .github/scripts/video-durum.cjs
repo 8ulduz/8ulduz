@@ -22,12 +22,13 @@ const fs = require("fs"), path = require("path"), zlib = require("zlib");
 const GS = require("./gemini-say.cjs");
 
 const WF = "sosial-video.yml";
-const ADDIM = { sec: "Xəbər seç", saxla: "Seçimi saxla" };
+const ADDIM = { sec: "Xəbər seç", saxla: "Seçimi saxla", el: "Əl ilə seçimin bazası" };
 const ARTEFAKT = "video-durum";
 const FAYL = { state: "state.json", gemini: "gemini.json", iz: "klip-iz.json" };
 const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== "" ? Number(v) : d);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 // Növbədə iştirak: yalnız canlı paylaşım işi (PR, önizləmə və söndürülmüş halda yox).
+const elIs = (env = process.env) => String(env.VIDEO_XEBER || "").trim() !== "" || !["", "avtomatik"].includes(String(env.VIDEO_TUR || "").trim());
 const canli = (env = process.env) => env.VIDEO_NOVBE !== "0" && env.VIDEO_PAYLAS !== "0" && env.EVENT !== "pull_request" && Boolean(env.GITHUB_RUN_ID);
 
 // --- GitHub API (ETag: dəyişməyən cavab — 304, kvotadan yemir) -----------------------------------------------------------------
@@ -55,6 +56,8 @@ function halOf(job) {
   const st = job.steps || [], ad = n => st.find(s => s.name === n);
   const sv = ad(ADDIM.saxla), sc = ad(ADDIM.sec);
   if (sv?.status === "completed") return "kecdi";
+  // Əl ilə iş (rol «el») növbəyə qoşulmur: başqa işin gözləməsinə və «artıq» qərarına təsir etmir.
+  if (ad(ADDIM.el)?.conclusion === "success") return "kecdi";
   if (sc && (sc.status === "in_progress" || sc.status === "completed")) return "secir";
   return "erken";
 }
@@ -86,6 +89,9 @@ async function novbeHali({ env = process.env, fetch: f = globalThis.fetch } = {}
 // «Vaxtdır?» addımı: { rol, sebeb }. Növbədə iştirak etməyən iş (PR, önizləmə, VIDEO_NOVBE=0) — həmişə «sec».
 async function rolTap({ env = process.env, fetch: f = globalThis.fetch, log = console.log, gozleMs = 5000 } = {}) {
   if (!canli(env)) return { rol: "sec", sebeb: "növbəsiz iş" };
+  // Əl ilə iş (VIDEO_XEBER və ya VIDEO_TUR; 2026-12-01: gündüz gözləyən iş həmişə olduğu üçün əl ilə iş «artıq» sayılıb heç nə etmirdi):
+  // növbəyə qoşulmur, gözləmir, keşə yazmır — öz seçimini və paylaşımını fərq artefaktı ilə verir (növbəti seçən birləşdirir).
+  if (elIs(env)) return { rol: "el", sebeb: "əl ilə seçim" };
   let son = "";
   for (let i = 0; i < 3; i++) {
     try { return await novbeHali({ env, fetch: f }); } catch (e) { son = String(e?.message || e); if (i < 2) await wait(gozleMs); }
@@ -171,7 +177,8 @@ const oxu = f => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch 
 // İki qovluğun (seçimin nüsxəsi → işin sonu) fərqi. fr (birləşdirilən fərqlər) və sn (seçim növbəsi) seçənindir — fərqə düşmür.
 function ferq(evvelDir, sonraDir, { run = "", t = Math.floor(Date.now() / 1000) } = {}) {
   const st0 = oxu(path.join(evvelDir, FAYL.state)) || {}, st1 = oxu(path.join(sonraDir, FAYL.state)) || {};
-  const state = ferqOps(st0, st1).filter(op => !["fr", "sn"].includes(op.p[0]));
+  // sv (vəziyyəti yazan seçən) və xi (isti X hesablarının oxunması) seçənindir: əl ilə işin fərqi onları dəyişməməlidir (gözləyən iş sv ilə yoxlayır).
+  const state = ferqOps(st0, st1).filter(op => !["fr", "sn", "sv", "xi"].includes(op.p[0]));
   const gemini = GS.ferqOf(oxu(path.join(evvelDir, FAYL.gemini)), oxu(path.join(sonraDir, FAYL.gemini)));
   const iz = ferqOps(oxu(path.join(evvelDir, FAYL.iz)) || [], oxu(path.join(sonraDir, FAYL.iz)) || []);
   return { v: 1, run: String(run), t, state, gemini, iz };
@@ -250,7 +257,7 @@ async function birlesdir({ state, env = process.env, fetch: f = globalThis.fetch
   return say;
 }
 
-module.exports = { WF, ADDIM, ARTEFAKT, FAYL, canli, api, halOf, qerar, novbeHali, rolTap, gozle, novbeYarat, ferqOps, tetbiq, ferq, bosdur, zipFayl, izBirlesdir, birFerq, birlesdir, _sifirla: () => { etag.clear(); sonBir = 0; } };
+module.exports = { WF, ADDIM, ARTEFAKT, FAYL, canli, elIs, api, halOf, qerar, novbeHali, rolTap, gozle, novbeYarat, ferqOps, tetbiq, ferq, bosdur, zipFayl, izBirlesdir, birFerq, birlesdir, _sifirla: () => { etag.clear(); sonBir = 0; } };
 
 async function main() {
   const [cmd, a1, a2, a3] = process.argv.slice(2);

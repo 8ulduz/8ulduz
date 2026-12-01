@@ -265,6 +265,13 @@ jobs:
           QAYNAR_DEQ: ${{ vars.QAYNAR_DEQ }}
           QAYNAR_GECE: ${{ vars.QAYNAR_GECE }}
         run: node .github/scripts/sosial-video.cjs vaxt data/news.json
+      # Əl ilə iş (rol «el»: VIDEO_XEBER və ya növ): növbəyə qoşulmur və keşə yazmır — fərqin bazası seçimdən ƏVVƏL götürülür, seçim də,
+      # paylaşım da «Vəziyyət fərqi» artefaktı ilə növbəti seçənə çatır. Addım «Vaxtdır?»-dan dərhal sonradır: başqa işlər onu görüb bu işi
+      # növbədə saymır (video-durum.cjs halOf — addımın adı nişandır).
+      - name: Əl ilə seçimin bazası
+        if: steps.vaxt.outputs.rol == 'el'
+        continue-on-error: true
+        run: rm -rf "$RUNNER_TEMP/durum-0" && mkdir -p .sosial-video && cp -r .sosial-video "$RUNNER_TEMP/durum-0"
       - name: ffmpeg və şrift
         if: steps.vaxt.outputs.lazim != 'yox'   # rəqəm yox: Actions '' ilə '0'-ı bərabər sayır (ötürülən addımın çıxışı boşdur)
         run: |
@@ -503,11 +510,11 @@ jobs:
       # Seçim işləyibsə, alınmasa da (xəta, ləğv) yazılır: növbə boşalır. Seçim işləməyibsə (artıq iş, gözləmə alınmadı) və ya keşdə seçənin
       # vəziyyəti tapılmayıbsa (novbe=pozuldu) yazılmır — köhnə nüsxə seçənin yazısını üstələməsin. Önizləmə, PR və VIDEO_NOVBE=0 — yox.
       - name: Seçimin nüsxəsi
-        if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (vars.VIDEO_NOVBE || '1') != '0' && (steps.sec.outcome == 'success' || steps.sec.outcome == 'failure' || steps.sec.outcome == 'cancelled') && steps.sec.outputs.novbe != 'pozuldu'
+        if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (vars.VIDEO_NOVBE || '1') != '0' && (steps.sec.outcome == 'success' || steps.sec.outcome == 'failure' || steps.sec.outcome == 'cancelled') && steps.sec.outputs.novbe != 'pozuldu' && steps.vaxt.outputs.rol != 'el'
         continue-on-error: true
         run: rm -rf "$RUNNER_TEMP/durum-0" && mkdir -p .sosial-video && cp -r .sosial-video "$RUNNER_TEMP/durum-0"
       - name: Seçimi saxla
-        if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (vars.VIDEO_NOVBE || '1') != '0' && (steps.sec.outcome == 'success' || steps.sec.outcome == 'failure' || steps.sec.outcome == 'cancelled') && steps.sec.outputs.novbe != 'pozuldu'
+        if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (vars.VIDEO_NOVBE || '1') != '0' && (steps.sec.outcome == 'success' || steps.sec.outcome == 'failure' || steps.sec.outcome == 'cancelled') && steps.sec.outputs.novbe != 'pozuldu' && steps.vaxt.outputs.rol != 'el'
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         continue-on-error: true
         with:
