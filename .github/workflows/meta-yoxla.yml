@@ -1,5 +1,5 @@
 name: Meta açarı və görünmə
-# MÜVƏQQƏTİ ÖLÇÜ BUDAĞI (claude/pn-olc; birləşmir): publishNews testinin sabitliyi — köhnə və yeni üsul runner-də 15 dəfə.
+# MÜVƏQQƏTİ ÖLÇÜ BUDAĞI (claude/pn-olc; birləşmir): publishNews testinin sabitliyi — tam test dəsti (paralel) içində, köhnə və yeni.
 on:
   workflow_dispatch:
 permissions:
@@ -7,15 +7,22 @@ permissions:
 jobs:
   yoxla:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix .github/kicilt --ignore-scripts --no-audit --no-fund
       - run: |
-          git show origin/main:tests/speed-guard.test.cjs > tests/speed-guard-kohne.test.cjs
-          for i in $(seq 1 15); do
-            k=$(node --test --test-reporter=tap --test-name-pattern='second publishNews' tests/speed-guard-kohne.test.cjs 2>&1 | grep -oE 'soyuq [0-9.]+, isti [0-9.]+' | awk '{gsub(",","",$2); printf "%.2f", $4/$2}')
-            y=$(node --test --test-reporter=tap --test-name-pattern='second publishNews' tests/speed-guard.test.cjs 2>&1 | grep -oE 'nisbət [0-9.]+' | cut -d' ' -f2)
+          cp tests/speed-guard.test.cjs /tmp/yeni.cjs
+          git show origin/main:tests/speed-guard.test.cjs > /tmp/kohne.cjs
+          for i in $(seq 1 6); do
+            cp /tmp/kohne.cjs tests/speed-guard.test.cjs
+            k=$(node --test --test-reporter=tap tests/*.test.cjs 2>&1 | grep -oE 'soyuq [0-9.]+, isti [0-9.]+' | awk '{gsub(",","",$2); printf "%.2f", $4/$2}')
+            cp /tmp/yeni.cjs tests/speed-guard.test.cjs
+            y=$(node --test --test-reporter=tap tests/*.test.cjs 2>&1 | grep -oE 'nisbət [0-9.]+' | cut -d' ' -f2)
             echo "NISBET köhnə $k yeni $y"
           done
