@@ -50,6 +50,7 @@ const VF = require("./video-futbol.cjs");
 const VHS = require("./video-hesab.cjs");
 const VO = require("./video-ortuk.cjs");
 const VSK = require("./video-sekil.cjs");
+const VY = require("./video-yazi.cjs");
 
 const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== "" ? Number(v) : d);
 const KEEP_S = 3 * 86400;
@@ -1225,7 +1226,13 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
       continue;
     }
     const bolme = cats.find(c => c.slug === got.a.category)?.label || "";
-    sc = await VS.ssenari({ ...got.a, bolme }, got.page, { env, fetch: f, policy, log, fallback: got.text });
+    // Tam tərcümə (sahib, 2026-12-01): mənbə klipində xarici danışıq varsa hissələri ssenari sorğusunda tərcümə olunur (video-yazi.cjs).
+    let seqmentler = [], yaziDil = "";
+    if (realBu && got.mv?.file && env.VIDEO_YAZI !== "0" && env.TERCUME_TAM !== "0") {
+      const y = VY.yaz(path.join(dir, got.mv.file), { env, log });
+      if (VY.xariciDanisiq(y, dil(), env)) { seqmentler = VY.seqmentler(y); yaziDil = y.dil; log(`video: mənbə klipində xarici danışıq (${y.dil}, ${y.soz} söz) — ${seqmentler.length} hissə tərcüməyə gedir`); }
+    }
+    sc = await VS.ssenari({ ...got.a, bolme }, got.page, { env, fetch: f, policy, log, fallback: got.text, seqmentler, yaziDil });
     // Gemini işləmir (gündəlik limit və s.): mənbənin cümlələri və ümumi kadrla video olmur — növbəti dövrədə yenidən.
     if (!only && !sc) { sil(got.mv); log("video: Gemini mətni yoxdur — bu dövrədə video hazırlanmır, növbəti dövrədə yenidən"); return { dur: true }; }
     if (only || sc.uygun !== false) {
@@ -1296,7 +1303,7 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
     sk = await sekil(got.a, got.page, { env, fetch: f, log, dir, text: sc?.text || got.text }).catch(e => { log(`şəkil: alınmadı — ${String(e?.message || e).slice(0, 160)}`); return { list: [], kredit: "" }; });
     log(sk.list.length ? `video: görüntü — xəbərin ${sk.list.length} şəkli (${sk.kredit})` : "video: görüntü — xəbər kartı (mənbə videosu və şəkli yoxdur)");
   }
-  const x = { ...entry(got.a, sc?.text || got.text, cats), ...(sc?.text ? { ssenari: "gemini" } : {}), ...(sc?.qisa ? { qisa: sc.qisa } : {}), ...(sc?.etiket?.length ? { hashtags: sc.etiket } : {}),
+  const x = { ...entry(got.a, sc?.text || got.text, cats), ...(sc?.text ? { ssenari: "gemini" } : {}), ...(sc?.tercume ? { tercume: sc.tercume } : {}), ...(sc?.qisa ? { qisa: sc.qisa } : {}), ...(sc?.etiket?.length ? { hashtags: sc.etiket } : {}),
     ...(klip.length ? { klipler: klip.map(k => k.file), goruntu: klip.map(goruntuSetir), goruntuMenbe: VS.kredit(klip) } : {}),
     ...(mv ? { menbeVideo: mv } : {}), ...(real && !xidmetXeberi(got.a) ? { yalnizReal: true } : {}), ...(xidmetXeberi(got.a) ? { xidmet: true } : {}),
     ...(qaynar ? { qaynar: (got.qrup || [got.a.id]).map(id => qaynar.get(id)).find(Boolean) || null } : {}),
