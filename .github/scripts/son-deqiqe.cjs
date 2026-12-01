@@ -439,8 +439,9 @@ async function gonder({ articles, now, gordu, state, tixacState = {}, lent = {},
     if (yox) { log(`son-dəqiqə: keçmədi — ${yox}: ${post.title}`); return { state: st, sum: [] }; }
   }
   // Sərt qapı, mətn (koordinator, 2026-12-01: Instagram postumuzu çılpaqlıq qaydası ilə sildi; ən uyğun — uşaqlara zorakılıq görüntüsü):
-  // eyni cümlədə uşaq sözü + zorakılıq sözü varsa kart getmir. Söndürmə açarı yoxdur.
-  const uz = VQ.usaqZorakiliq(post.title, post.sum, S.clean(post.a.summary), ...post.uzv.map(x => x.a.title));
+  // eyni cümlədə uşaq sözü + zorakılıq və ya ölüm sözü, ya da sahibin qan qadağası sözü (qanlı, meyit, cəsəd, ölüm anı …) varsa kart getmir
+  // (#582, Siyəzən videosu). Söndürmə açarı yoxdur.
+  const uz = VQ.qadaganMetn(post.title, post.sum, S.clean(post.a.summary), ...post.uzv.map(x => x.a.title));
   if (uz) { log(`son-dəqiqə: keçmədi — sərt qapı: ${uz.replace(/ — video hazırlanmır$/, "")}: ${post.title}`); return { state: st, sum: [] }; }
   // Son qapı — semantik (koordinator, 2026-12-01: bir gündə üç yalançı kart; söz siyahısı hər dəfə bir addım geridə qalırdı).
   const sq = await semantikQapi(post, env, f, nowFn);

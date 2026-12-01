@@ -93,7 +93,7 @@ Sahibin sözü: «Niyə 30 dəq və 3 saat? Bu qəbuledilməzdir. Bunu əvvəl r
   - Decision cavab verməsə ehtiyat Gemini modeli (`GEMINI_MODEL`, standart `gemini-flash-lite-latest`) YES/NO deyir; o da alınmasa kart getmir.
   - Söndürmək: `SON_DEQIQE_SEMANTIK` = `0`.
 - **Sərt qapı (koordinator, 2026-12-01; Instagram postumuzu çılpaqlıq qaydası ilə sildi, ən uyğun — uşaqlara zorakılıq görüntüsü):** videolarla eyni qayda (#575).
-  - Mətn, semantik qapıdan əvvəl, şəbəkəsiz: başlıq, xülasə və eyni hadisənin başlıqlarında eyni cümlədə uşaq sözü + zorakılıq sözü varsa (`video-qayda.cjs` `usaqZorakiliq`) kart getmir. Söndürmə açarı yoxdur.
+  - Mətn, semantik qapıdan əvvəl, şəbəkəsiz: başlıq, xülasə və eyni hadisənin başlıqlarında eyni cümlədə uşaq sözü + zorakılıq və ya ölüm sözü, ya da sahibin qan qadağası sözü (qanlı, meyit, cəsəd, ölüm anı, edam …) varsa (`video-qayda.cjs` `qadaganMetn`, #582) kart getmir. Söndürmə açarı yoxdur.
   - Şəkil, kart çəkiləndən sonra, heç bir şəbəkəyə getməzdən əvvəl: hazır lent kartı (hekayədəki şəkil eynidir) `qadaga.cjs` `sekiller` ilə Decision API-yə gedir — azyaşlıya zorakılıq və ya çılpaqlıq/cinsi məzmun balı ≥ 0,45 olsa, ya da Decision cavab verməsə kart getmir (şübhədə rədd) və günlük saya düşmür. Jurnal: `şəkil qapısı — keçdi: uşaq …, çılpaqlıq …`. İş axınında söndürmə açarı yoxdur.
 - **Şəkilsiz və xülasəsiz kart:** başlıq böyük şriftlə kartın ortasındadır, boşluq qalmır. Kartda və post mətnində mənbə/kredit sətri yoxdur (sahib, 2026-11-29: «bizdən başqa heç bir hesabda olmur»); mənbə keçidləri saytın xəbər səhifəsində qalır.
 - **Həddlər:** saatda 3 (`SON_DEQIQE_SAATDA`), gündə 12 (`SON_DEQIQE_GUNDE`), aralarında 10 dəqiqə (`SON_DEQIQE_ARA_DEQ`). Limitə yaxınlaşanda yalnız ən vacib gedir:
