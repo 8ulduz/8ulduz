@@ -506,16 +506,30 @@ tixac_loop() {
 # (latest.az.json) son-deqiqe.cjs yoxla ilə oxuyur — şəbəkə sorğusu yoxdur, ən çox 15 s. Namizəd varsa son-deqiqe.yml-i dispatch edir
 # (gordu: saytda göründüyü an, gecikmə ondan sayılır). Seçimin özü, vəziyyət, açarlar və paylaşım iş axınındadır; təkrar hadisəni o
 # buraxır. Söndürmək: Variables SON_DEQIQE=0 (iş heç nə paylaşmır).
+# Jurnal (2026-12-01: 6 saat heç bir dispatch yox idi, döngünün işlədiyi görünmürdü): hər dispatch, yoxlamanın xətası (iş başına bir
+# dəfə) və saatda bir «sağ» sətri — yoxlama sayı və son namizəd.
 son_deqiqe_loop() {
-  local id mem="$STATE/son-deqiqe.json" lent="$WORK/data/latest.az.json"
-  command -v node >/dev/null 2>&1 || return 0
+  local id rc gordu mem="$STATE/son-deqiqe.json" lent="$WORK/data/latest.az.json" err="$STATE/son-deqiqe.err" n=0 warned="" last_log=$SECONDS
+  command -v node >/dev/null 2>&1 || { echo "::warning::son-dəqiqə: node yoxdur, döngü işləmir"; return 0; }
+  echo "son-dəqiqə: döngü başladı (20 s, $lent)"
   while :; do
     if [ -f "$lent" ]; then
-      id="$(env -u GH_TOKEN -u GITHUB_TOKEN timeout -k 2 15 node "$REPO_DIR/.github/scripts/son-deqiqe.cjs" yoxla "$lent" "$mem" 2>/dev/null)"
-      if [ -n "$id" ] && ! gh_t workflow run son-deqiqe.yml --ref "$BRANCH" -f id="$id" -f gordu="$(date -u +%Y-%m-%dT%H:%M:%SZ)" >/dev/null 2>&1; then
-        rm -f "$mem"   # dispatch alınmadı: növbəti yoxlama yenə cəhd edir (iş təkrarı özü buraxır)
+      id="$(env -u GH_TOKEN -u GITHUB_TOKEN timeout -k 2 15 node "$REPO_DIR/.github/scripts/son-deqiqe.cjs" yoxla "$lent" "$mem" 2>"$err")"; rc=$?
+      n=$((n + 1))
+      if [ "$rc" != 0 ] && [ -z "$warned" ]; then
+        echo "::warning::son-dəqiqə: yoxlama alınmadı ($rc): $(head -c 300 "$err" | tr '\n' ' ')"; warned=1
+      fi
+      if [ -n "$id" ]; then
+        gordu="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+        if gh_t workflow run son-deqiqe.yml --ref "$BRANCH" -f id="$id" -f gordu="$gordu" >/dev/null 2>&1; then
+          echo "son-dəqiqə: namizəd $id ($gordu) — son-deqiqe.yml başladıldı"
+        else
+          rm -f "$mem"   # dispatch alınmadı: növbəti yoxlama yenə cəhd edir (iş təkrarı özü buraxır)
+          echo "::warning::son-dəqiqə: namizəd $id — dispatch alınmadı, növbəti yoxlamada yenə"
+        fi
       fi
     fi
+    if [ $((SECONDS - last_log)) -ge 3600 ]; then echo "son-dəqiqə: sağdır, son saatda $n yoxlama"; n=0; last_log=$SECONDS; fi
     sleep 20
   done
 }
