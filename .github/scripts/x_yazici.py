@@ -399,14 +399,14 @@ edən qadının polis tərəfindən saxlanılması; tanınmış xristian fəalı
 xeyirxahlıq; tanınmış adamın anı; fırıldaq və istehlakçı xəbərdarlığı; xarici futbolun ulduz anı; avto yarış; konsert və şou;
 Türkiyədən viral hadisə; texnologiya yeniliyi; şəhər və məişət hadisəsi; faktiki hava hadisəsi; ordu; idmançının böyük uğuru — və ya
 faydalı, heyrətləndirən iş (usta işi, ixtira, kənd təsərrüfatı, istehsal).
-3 — orta: baxmaq olar, amma seçilmir.
+3 — orta: baxmaq olar, amma seçilmir. Videoların ƏKSƏRİYYƏTİ 3 alır; 4 təxminən beş videodan birinə verilir.
 2 — zəif, Azərbaycan tamaşaçısına uzaq mövzu: güləş şousu (WWE) klipləri; NBA, beysbol, Amerika futbolu, xokkey kimi uzaq liqaların
 adi oyun anları; ABŞ və Avropanın daxili siyasəti; məşhurların adi çıxışı.
 1 — maraqsız: Rusiyanın daxili mövzuları, reklam və anons, statistika, ancaq danışıq.
 Türkiyə: viral hadisə və futbolun ulduz anı yüksək bal ala bilər, Türkiyənin daxili siyasəti və gündəlik xəbəri ən çoxu 3.
 Heyvan, təbiət və kosmos yalnız insan işinin və ya hadisəsinin içində yüksək bal ala bilər.
-Paylaşımlardan sonra «Qiymətləndir» siyahısı gələ bilər: oradakı videoları SEÇMƏ, onlara izah yazma — hər biri üçün eyni JSON
-siyahısında yalnız {{"id": "<id>", "m": <1–5>, "ms": "<səbəb>"}} qaytar."""
+Paylaşımlardan sonra «Qiymətləndir» siyahısı gələ bilər: oradakı videoları SEÇMƏ, onlara izah yazma — amma HƏR BİRİ üçün (heç birini
+buraxmadan) eyni JSON siyahısına {{"id": "<id>", "m": <1–5>, "ms": "<səbəb>"}} əlavə et. Bu iki işdir: seçim və qiymətləndirmə."""
 # Bir işdə ən çox bu qədər növbə sətri qiymətləndirilir (son 48 saatın balı olmayan videoları, ən çox baxılan əvvəl): sorğu sayı
 # dəyişmir, cavab ~35 token/video uzanır (REELS_TOKENS 16 000).
 MARAQ_SAY = 60
@@ -472,7 +472,7 @@ SEÇMƏ: açıq-saçıq və erotik görüntü, qan, meyit, yaralı, ölüm və y
 döyüş anı, əsir görüntüsü, terror təbliğatı, mərc və qumar reklamı, təhqir, nifrət, siyasi təbliğat və çağırış, Azərbaycan, Ermənistan və Qarabağ mövzusu, uşağın
 təhlükədə olduğu görüntü.
 {saxta}
-Uyğun video yoxdursa boş siyahı qaytar.
+Uyğun video yoxdursa heç birini seçmə: onda cavabda yalnız «Qiymətləndir» videolarının balları olur (o siyahı da yoxdursa boş siyahı qaytar).
 
 Eyni izahı rus («ru») və ingilis («en») dilində də yaz: eyni məna, 20–100 simvol, tərcümə kimi yox, həmin dilin xəbər üslubunda.
 
@@ -556,7 +556,8 @@ def pick_reels(cands, n):
         items = "\n".join(f"- id {c['id']}, hesab {xm.ADLAR[c['handle']]} (@{c['handle']}{', seçilmiş mənbə' if xm.onde(c['handle']) else ''}), "
                           f"baxış {c.get('_views', 0)}: {c['src'][0][:300]}" for c in cands)
         if MARAQ_NOVBE:   # yalnız bal: seçilmir, izah yazılmır (ayrıca sorğu yoxdur — namizəd yoxdursa bu da getmir)
-            items += "\n\nQiymətləndir:\n" + "\n".join(
+            items += ("\n\nQiymətləndir (bu videoları seçmə və izah yazma; hər biri üçün cavab siyahısına yalnız id, m və ms yaz — "
+                      f"cəmi {len(MARAQ_NOVBE)} video, hamısı cavabda olmalıdır):\n") + "\n".join(
                 f"- id {r['id']}, hesab {xm.ADLAR.get(xm._REEL_HANDLE.get(str(r.get('handle') or '').lower(), ''), r.get('handle'))}, baxış {int(r.get('v') or 0)}: "
                 f"{str(r.get('c') or (r.get('src') or [''])[0])[:300]}" for r in MARAQ_NOVBE)
         text = ask_gemini(REELS_PROMPT.format(n=n, items=items), os.environ["GEMINI_API_KEY"], REELS_TOKENS, lite=True)
@@ -733,7 +734,8 @@ def main():
             r.update(MARAQ_BAL[str(r["id"])])
             balli += 1
     if MARAQ_NOVBE:
-        print(f"Maraq balı: növbədən {balli}/{len(MARAQ_NOVBE)} video qiymətləndirildi", flush=True)
+        print(f"Maraq balı: növbədən {balli}/{len(MARAQ_NOVBE)} video qiymətləndirildi; yeni seçilənlərdən "
+              f"{sum(1 for r in new_reels if 'mq' in r)}/{len(new_reels)}; əhatə {xm.mq_ehate(reels + new_reels, now):.0%} (pillə {xm.AZ_MQ_PAY:.0%}-dən işləyir)", flush=True)
     for r in new_reels + [x for x in MARAQ_NOVBE if "mq" in x]:
         if r.get("mq", 0) >= 4:
             print(f"Maraq {r['mq']}: {r['id']} @{r.get('handle')} — {r.get('ms', '')}", flush=True)

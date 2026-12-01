@@ -90,6 +90,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AZ_MARAQ: ${{ vars.AZ_MARAQ }}
+          AZ_MARAQ_CEKI: ${{ vars.AZ_MARAQ_CEKI }}
         run: python -u .github/scripts/x_yazici.py
       # Videonun istiqaməti (profilin 15 istiqaməti, sosial seçimlə eyni sözlər: video-dil.cjs) sətrin «ist» sahəsinə. Açarsız, sorğusuz;
       # alınmasa növbə faylı olduğu kimi gedir (istiqamətsiz sətrin çəkisi mövzu və hesabdan ibarətdir).

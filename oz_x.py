@@ -943,6 +943,11 @@ def balance(rows, n=REELS_MAX, cls=lambda r: r["q"]):
 # ölçü azdırsa profilin əl ilə yazılmış əmsalına çəkilir (x.movzular, lent.ceki.guclu). Cədvəl növbə faylının «az» açarındadır
 # (x_yazici.py köçürür); videonun istiqaməti sətrin «ist» sahəsindədir (X yazıçısının iş axını yazır: az-maraq.cjs ist — video-dil.cjs
 # istiqamet, sosial seçimlə eyni sözlər). Cədvəl yoxdursa «z» yazılmır: sıra əvvəlki kimidir. Hesablama yerlidir (sorğu yoxdur).
+# Maraq pilləsi yalnız son AZ_MQ_SAAT saatın videolarının ən azı AZ_MQ_PAY hissəsi qiymətləndiriləndə işləyir (2026-12-01, canlıda:
+# yeni seçilən 10 videonun hamısı 4 bal aldı, növbədəki 944 video isə balsız qaldı — 8–70 min baxışlı on video «Çox baxılan»da
+# milyonluqlardan önə keçdi). Balsız video 3 sayıldığı üçün yarımçıq qiymətləndirmə sıranı pozur; əhatə çatana qədər bal yığılır,
+# sıraya təsir etmir.
+AZ_MQ_SAAT, AZ_MQ_PAY = 48, 0.8
 AZ_Z_HED = (0.00000001, 100000000.0)   # maraq pilləsi 1000 qatdır; pilləsiz hissə (mövzu × hesab × istiqamət × yerli) öz cədvəllərində hədlidir
 
 
@@ -969,13 +974,21 @@ def load_az(path=None):
             "ist": _weights(az.get("ist")), "y": _weights(az.get("y")), "mq": _weights(az.get("mq"))}
 
 
-def az_ceki(row, az):
-    """Sətrin Azərbaycan çəkisi («z») və ya None (cədvəl yoxdur). Cədvəldə olmayan mövzu, hesab, istiqamət 1 sayılır."""
+def mq_ehate(rows, now):
+    """Son AZ_MQ_SAAT saatın sətirlərindən maraq balı olanların payı (0–1); sətir yoxdursa 0."""
+    floor = now - datetime.timedelta(hours=AZ_MQ_SAAT)
+    win = [r for r in rows if (_at(r.get("at")) or floor) > floor]
+    return sum(1 for r in win if "mq" in r) / len(win) if win else 0.0
+
+
+def az_ceki(row, az, mq=True):
+    """Sətrin Azərbaycan çəkisi («z») və ya None (cədvəl yoxdur). Cədvəldə olmayan mövzu, hesab, istiqamət 1 sayılır.
+    mq=False: maraq pilləsi tətbiq olunmur (əhatə çatmır — mq_ehate)."""
     if not az:
         return None
     h = str(row.get("handle") or "").lower()
     z = (az["m"].get(movzu(_REEL_HANDLE.get(h, h)), 1.0) * az["a"].get(h, 1.0) * az["ist"].get(str(row.get("ist") or ""), 1.0)
-         * az["y"].get(str(row.get("id") or ""), 1.0) * az["mq"].get(str(row.get("mq") or ""), 1.0))
+         * az["y"].get(str(row.get("id") or ""), 1.0) * (az["mq"].get(str(row.get("mq") or ""), 1.0) if mq else 1.0))
     z = min(AZ_Z_HED[1], max(AZ_Z_HED[0], z))
     return round(z, 2) if z >= 0.1 else float(f"{z:.2g}")   # kiçik pillə (0,000001) yuvarlaqlaşanda sıfır olmasın
 
@@ -988,6 +1001,7 @@ def reels(now, path=None):
     floor, out, seen = now - datetime.timedelta(days=REELS_DAYS), [], set()
     rows = [r for r in load_reels(path) if not reel_check(r) and floor <= _at(r["at"]) <= now + datetime.timedelta(hours=1)]
     az = load_az(path)
+    mq = bool(az) and mq_ehate(rows, now) >= AZ_MQ_PAY
     for row in sorted(rows, key=lambda r: _at(r["at"]), reverse=True):
         # İzah məcburi deyil (sahib 2026-11-23: «Alınmırsa izah lazım deyil»). Baxış sayı bilinən və REEL_MIN_VIEWS-dan az olan video
         # «boş»dur; sayı hələ bilinməyən köhnə sətir qalır, lent onu ən sona qoyur (yazıcı sayları yeniləyir).
@@ -998,7 +1012,7 @@ def reels(now, path=None):
         h = _REEL_HANDLE[row["handle"].lower()]
         out.append({"id": row["id"], "a": h, "n": ADLAR[h], "m": movzu(h), "u": row["video"], "i": row["poster"],
                     "w": row["w"], "h": row["h"], "t": _at(row["at"]).astimezone(datetime.timezone.utc).isoformat(timespec="seconds"),
-                    "q": sinif(row), **({"v": row["v"]} if "v" in row else {}), **({"z": az_ceki(row, az)} if az else {}),
+                    "q": sinif(row), **({"v": row["v"]} if "v" in row else {}), **({"z": az_ceki(row, az, mq)} if az else {}),
                     **({"p": 1} if onde(h) else {}),
                     **{k: row[k] for k in ("c", "ru", "en") if row.get(k)}})
     return balance(out)
