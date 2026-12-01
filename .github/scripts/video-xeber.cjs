@@ -1227,7 +1227,7 @@ async function render(a, out, opt = {}) {
   }
 }
 
-module.exports = { CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,
