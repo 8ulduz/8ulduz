@@ -986,6 +986,7 @@ function storyFields(a) {
     // Qaynar hadisə (sosial-video.cjs qaynarlar): YouTube növbəsində birinci pillə, TikTok düsturunda istisna (2026-11-30: əvvəl
     // video.json-a düşmürdü, yükləyicilər onu görmürdü).
     ...(a.qaynar ? { qaynar: 1 } : {}),
+    ...(require("./video-menbe.cjs").tamKlip(a) ? { sahib: 1 } : {}),   // sahibin seçimi (tam): YouTube/TikTok pillə və düsturdan istisna (video-material)
     ...(Array.isArray(a.hashtags) && a.hashtags.length ? { hashtags: a.hashtags.slice(0, 3) } : {}) };   // YouTube/TikTok yükləyicisi oxuyur
 }
 

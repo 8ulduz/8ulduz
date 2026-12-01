@@ -16,6 +16,9 @@ const read = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 test("tam: only sahib: true or tam: true makes a whole clip; the owner's longest clips (88.8, 97.7, 103.1 s) fit whole", () => {
   assert.equal(M.tamKlip({ sahib: true }), true);
   assert.equal(M.tamKlip({ tam: true }), true);
+  // video.json (storyFields): YouTube və TikTok yalnız onu oxuyur — sahibin seçimi «bütün hesablarda» (video-material, iş 46715883331).
+  assert.equal(V.storyFields({ title: "Çiyələk", tam: true, sahib: "2127" }).sahib, 1);
+  assert.equal(V.storyFields({ title: "Adi" }).sahib, undefined);
   for (const a of [{}, { sahib: "true" }, { tam: 1 }, null]) assert.equal(M.tamKlip(a), false, JSON.stringify(a));
   assert.equal(V.TAM_MAX_S, 120);
   assert.equal(V.SAHIB_MAX_S, 116, "bütöv sığan ən uzun klip (sonluq 3,3 s + 0,3 s)");
