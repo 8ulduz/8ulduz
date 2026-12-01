@@ -2133,7 +2133,7 @@ Nəticə işin xülasəsində (cədvəllər) və `az-maraq` artefaktındadır; c
 
 ```
 bal = baxış × z × √(baxış ÷ hesabın medianı)      nisbət 0,5–10 arasında
-z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli siqnal      0,2–5 arasında
+z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli siqnal × maraq balının çəkisi
 ```
 
 - Hesabın medianı lentdəki bütün videoları üzrədir: nəhəng hesabın adi videosu geri çəkilir, kiçik hesabın sıçrayışı önə keçir.
@@ -2141,7 +2141,15 @@ z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli 
 - `z` `data/reels.json` sətrindədir (`oz_x.az_ceki`). Cədvəl yolu: `az-maraq` keşi → X yazıçısı (`x_yazici.az_cedvel`) → növbə faylının `az` açarı → saytın lenti. Xəbər axını heç nə soruşmur (qırmızı xətt 1).
 - İstiqamət (profilin 15 istiqaməti) sətrə X yazıçısının iş axınında yazılır (`az-maraq.cjs ist`, sosial seçimlə eyni sözlər: `video-dil.cjs` `istiqamet`). X videosunda istiqamət cədvəli `istx`-dir: əl ilə əmsalı profilin X əmsalıdır.
 - Yerli siqnal (`y`: eyni videonu Azərbaycan media kanalları da veribsə) üçün yer hazırdır, mənbəyi hələ yazılmayıb.
-- Cədvəl yoxdursa `z` yazılmır. Söndürmək: Variables `AZ_MARAQ=0` (cədvəl növbə faylından silinir).
+- Cədvəl yoxdursa `z` yazılmır. Söndürmək: Variables `AZ_MARAQ=0` (cədvəl növbə faylından silinir, maraq balı da soruşulmur).
+
+**Maraq balı — məzmun siqnalı (koordinatorun qərarı, 2026-12-01).** Baxışa əsaslanan bal sahibin seçimlərindən üçünü yuxarı çıxarmırdı (aşağıdakı ilk ölçü): zövq mövzudan gəlir. X yazıçısı video seçərkən **eyni Gemini sorğusunda** (yeni sorğu yoxdur) hər videonun Azərbaycan tamaşaçısı üçün marağını 1–5 balla qiymətləndirir və qısa səbəb yazır (`x_yazici.MARAQ`).
+
+- Bal və səbəb növbə sətrindədir (`mq`, `ms`); sayta yalnız `z` gedir.
+- Seçilən videonun balı cavabın öz elementindədir. Növbədəki videolar (son 48 saat, balı olmayan, ən çox baxılan əvvəl) «Qiymətləndir» siyahısı ilə gedir: bir işdə ən çox `MARAQ_SAY` (60), yalnız bal qaytarılır. Namizəd yoxdursa yalnız bal üçün sorğu getmir.
+- Təlimatdakı nümunələr: 5 — sahibin beş əl seçimi; 2 — bugünkü zəif X videoları (WWE, NBA, beysbol). Qaydalar profildəndir: 15 istiqamət 4 bal; Rusiyanın daxili mövzusu 1; Türkiyənin daxili siyasəti ən çoxu 3; heyvan, təbiət, kosmos yalnız insan işinin içində (sahibin cavabına qədər profil qalır).
+- Çəkisi pillədir (`MARAQ_CEKI`: 0,000001 · 0,001 · 1 · 1000 · 1 000 000): yuxarı bal həmişə öndədir, pillənin içində sıra baxış balı ilədir. Balsız video 3 kimi sayılır. Başlanğıc dəyərlərdir, ölçüdən hələ öyrənilmir. Dəyişmək: Variables `AZ_MARAQ_CEKI` (`1,1,1,1,1` — bal sıraya təsir etmir).
+- Adi (qarışıq) lentdə `z`-nin təsiri bir onluq dərəcə ilə hədlidir (`lent.js` `Z_LENT`): 5 ballıq video günlərlə başda qalmır. «Çox baxılan» və sosial X seçimi `z`-ni tam işlədir.
 
 **İlk ölçü (2026-12-01, 33 video).** Baxış bütün növlərdə median 117–139-dur: hesab üzrə çəki öyrənmək üçün ölçü hələ azdır, çəkilər əl ilə yazılmış əmsallara yaxındır. Bugünkü «Çox baxılan»ın ilk 20-sindən 16-sı yerində qalır. Sahibin beş əl seçimi (738–835 videoluq pəncərə): çoban iti 5 → 3, TMZ MrBeast 9 → 5, Ms. Rachel 16 → 32, Mayami polisi 74 → 139, Çin çiyələk ferması 438 → 487. Son ikisi hesabının adi videolarıdır (baxışı hesabın medianına bərabər və ya ondan az): baxışa əsaslanan heç bir çəki onları yuxarı çıxarmır — zövq mövzudan gəlir, onu ölçmək üçün məzmuna baxan siqnal lazımdır (qərar gözləyir).
 

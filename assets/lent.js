@@ -114,9 +114,10 @@ const PATTERN = [0, 0, 1, 0, 1];   // 1 — usta işi
 const AGE_PER_DECADE = 12 * 3600e3, P_BONUS = 0.5, OWN_V = 1e5, LEAD = "xeber", SPREAD = 3;
 // Azərbaycan maraq balı (sahib 2026-12-01: «Çoxbaxılan seçimini də dəyişmək lazımdır. Dünyada çox izlənənlə Azərbaycanda çox izlənən
 // fərqlidir»): reels «z» — Azərbaycan çəkisi (oz_x.az_ceki: bizim tamaşaçının ölçüsündən öyrənilən mövzu × hesab × istiqamət çəkisi).
-// «z» yoxdursa 1. Kartda X-in öz sayı qalır.
-const emsal = v => (v.z > 0 ? v.z : 1);
-const rank = v => Math.log10(Math.max(v.v ?? 0, 0) * emsal(v) + 1) - (Date.now() - (Date.parse(v.t) || 0)) / AGE_PER_DECADE + (v.p ? P_BONUS : 0);
+// «z» yoxdursa 1. Kartda X-in öz sayı qalır. Çəkinin içində maraq balı da var (X yazıçısı, Gemini 1–5; pillə 1000 qatdır): «Çox baxılan»
+// onu tam işlədir, adi lentdə isə təsiri bir onluq dərəcə ilə hədlidir (Z_LENT) — 5 ballıq video 12 saat «gənc» sayılır, günlərlə başda qalmır.
+const emsal = v => (v.z > 0 ? v.z : 1), Z_LENT = 10;
+const rank = v => Math.log10(Math.max(v.v ?? 0, 0) * Math.min(Z_LENT, Math.max(1 / Z_LENT, emsal(v))) + 1) - (Date.now() - (Date.parse(v.t) || 0)) / AGE_PER_DECADE + (v.p ? P_BONUS : 0);
 function lane(list) {
   const rest = list.map(v => [rank(v), v]).sort((a, b) => b[0] - a[0]).map(([, v]) => v), out = [];
   const lead = rest.findIndex(v => v.m === LEAD);
