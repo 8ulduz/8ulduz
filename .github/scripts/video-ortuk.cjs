@@ -502,7 +502,7 @@ function tutusdur(j, bizim, vaxtlar) {
         if (e) al.push(e);
       }
       if (al.length / s.length >= ORTUK_UST) { al.forEach(e => { e.alindi = true; }); say.bizim++; continue; }
-      yad.push({ metn: String(x.metn).replace(/\s+/g, " ").trim(), yer: yerAdi(x.box), kadr: n, t, oxsar: tutar(s) });
+      yad.push({ metn: String(x.metn).replace(/\s+/g, " ").trim(), yer: yerAdi(x.box), kadr: n, t, oxsar: tutar(s), ...(Array.isArray(x.box) ? { box: x.box } : {}) });
     }
     // Sonluq kadrı: ekran bizim tünd fonumuzdur, ortada bizim böyük loqo və kompas — yazısız nişan bizimdir (iş 46288789629: «logo_nisan»,
     // qutusuz). Yazılar yenə yoxlanır.
@@ -588,12 +588,158 @@ async function onYoxla(file, plan, dur, { env = process.env, fetch: f = globalTh
   const vaxtlar = [Math.min(M.KADR_ILK_S, dur / 4), ...(tam ? [0.1, 0.26, 0.42, 0.58, 0.74, 0.9] : [0.2, 0.5, 0.8]).map(k => Math.min(dur, P) * k)]
     .map(t => Math.round(t * 10) / 10);
   const planAt = t => { try { return (planOf && planOf(t)) || plan; } catch { return plan; } };
-  const cek = deps.cek || ((t, pl) => spawnSync("ffmpeg", ["-v", "error", "-ss", String(t), "-i", file,
-    "-filter_complex", `${VX.clipFilter({ ...pl, d: 0.5 }, 0)};[c0]scale=540:-2[o]`, "-map", "[o]", "-frames:v", "1", "-q:v", "4", "-f", "image2", "-c:v", "mjpeg", "pipe:1"],
-  { maxBuffer: 16 << 20, timeout: 60000 }).stdout);
+  const cek = deps.cek || ((t, pl) => onKadr(file, t, pl));
   const kadrlar = deps.kadrlar || (() => vaxtlar.map(t => cek(t, planAt(t))).filter(b => b?.length));
   // «return await» — kvota dəftəri (gemini-say.cjs) məqsədi asinxron çağırış zəncirindən tapır; təkrar cəhd də «montajdan əvvəl» sayılsın.
   return await yoxla(file, { env, fetch: f, log, vaxtlar, prompt: ON_PROMPT, bizim: [], deps: { ...deps, kadrlar } });
+}
+// Montajın planı ilə t anının kadrı (540 px; jpg buferi).
+function onKadr(file, t, pl) {
+  const VX = require("./video-xeber.cjs");
+  return spawnSync("ffmpeg", ["-v", "error", "-ss", String(t), "-i", file,
+    "-filter_complex", `${VX.clipFilter({ ...pl, d: 0.5 }, 0)};[c0]scale=540:-2[o]`, "-map", "[o]", "-frames:v", "1", "-q:v", "4", "-f", "image2", "-c:v", "mjpeg", "pipe:1"],
+  { maxBuffer: 16 << 20, timeout: 60000 }).stdout;
+}
+
+// --- Örtmək və ya kəsmək (koordinator, 2026-12-01; sahibin qaydası: yad loqo və yazı «ört və ya sil» — rədd yalnız mümkün olmayanda) ---
+// Montajdan əvvəlki yoxlama yad yazı tapanda (onYoxla → gecmir, yad) klip dərhal atılmır:
+//   statik — eyni yazı ≥ 2 kadrda eyni yerdə (iş 46712808036, TMZ: sağ yuxarıdakı «MrBeast's "Drive Around…» klip boyu; tapma görmədi):
+//            OCR-un qutusu (çıxış kadrında, 0–1000) həmin anın montaj planı ilə mənbə kadrına çevrilir və silinəcəklərə (sil) əlavə olunur —
+//            montaj onu kəsimlə kadrdan çıxarır və ya delogo + bulanıq yamaqla örtür (qerar: üzün üstündədirsə, mərkəzdə böyükdürsə — rədd);
+//   keçici — yazı yalnız bir kadrda (iş 46711079206, Ms. Rachel: 28,5–30,5 s-də videoya qoyulmuş «WE NEED TO TALK ABOUT ZOHRAN» reklam
+//            kartı): onun ətrafındakı kadrlar (KES.addim) bir sorğuda oxunur, kartın göründüyü aralıq tapılır, klipdən kəsilib çıxarılır.
+//            Kəsimin iki ucu səs fasiləsinə çəkilir (video-serhed.cjs: söz/cümlə ortasında kəsilmir; fasilə yoxdursa rədd).
+// Sonra montajdan əvvəlki yoxlama yenidən (bir dəfə); keçməsə klip götürülmür. Son qapı hazır videonu yenə yoxlayır.
+const KES = { addim: 0.5, yaricap: 3, maxS: 12, ust: 0.5, pay: 0.012 };
+// Çıxış kadrındakı OCR qutusu ([ymin, xmin, ymax, xmax], 0–1000) → mənbə kadrının kəsri (planın xəritəsi ilə; kəsim/zum nəzərə alınır).
+function menbeQutu(box, pl, W = 1080, Hh = 1920) {
+  if (!(Array.isArray(box) && box.length === 4 && box.every(Number.isFinite) && box[2] > box[0] && box[3] > box[1])) return null;
+  const VX = require("./video-xeber.cjs");
+  const m = pl.kesim || (pl.tamEn ? VX.tamEnXerite(pl) : xerite(pl, W, Hh, VX.fitsWide(pl)));
+  if (!(m?.sx > 0 && m?.sy > 0)) return null;
+  const X = v => Math.max(0, Math.min(1, (v / 1000 * W + m.ox) / m.sx)), Y = v => Math.max(0, Math.min(1, (v / 1000 * Hh + m.oy) / m.sy));
+  const q = { x0: X(box[1]) - KES.pay, y0: Y(box[0]) - KES.pay, x1: X(box[3]) + KES.pay, y1: Y(box[2]) + KES.pay };
+  for (const k of ["x0", "y0"]) q[k] = Math.max(0, q[k]);
+  for (const k of ["x1", "y1"]) q[k] = Math.min(1, q[k]);
+  return q.x1 > q.x0 && q.y1 > q.y0 ? q : null;
+}
+// Eyni yazı: sözlərin ≥ KES.ust-u o birində var (OCR kadrdan kadra bir-iki hərf fərqli oxuya bilər).
+const eyniYazi = (a, b) => { const sa = sozler(a), sb = sozler(b); return sa.length && sb.length && sa.filter(w => sb.some(v => yaxin(w, v))).length / Math.min(sa.length, sb.length) >= KES.ust; };
+function yadQruplari(yad) {
+  const qr = [];
+  for (const y of yad || []) {
+    if (/^nişan:/.test(y.metn)) { qr.push({ metn: y.metn, items: [y] }); continue; }
+    const g = qr.find(g => !/^nişan:/.test(g.metn) && eyniYazi(g.metn, y.metn));
+    if (g) g.items.push(y); else qr.push({ metn: y.metn, items: [y] });
+  }
+  return qr.map(g => ({ ...g, kadrlar: [...new Set(g.items.map(i => i.t))].sort((a, b) => a - b) }));
+}
+// Keçici yazının aralığı: t ətrafında hər KES.addim-dən bir kadr (montajın planı ilə), bir OCR sorğusu; kənarda da görünürsə pəncərə
+// genişlənir (cəmi ≤ KES.maxS). Qaytarır { bas, son } — yazının görünmədiyi ən yaxın kadrlar arası (onlar da kəsilmir) və ya { statik }.
+async function yaziAraligi(file, metn, t, dur, { planAt, env, fetch: f, log, deps = {} }) {
+  const M = require("./video-menbe.cjs"), cek = deps.cek || ((x, pl) => onKadr(file, x, pl));
+  let a = Math.max(0, t - KES.yaricap), b = Math.min(dur - 0.1, t + KES.yaricap);
+  const gor = new Map();
+  for (let c = 0; c < 3; c++) {
+    const vaxtlar = [];
+    for (let x = a; x <= b + 1e-6; x += KES.addim) { const r = Math.round(x * 100) / 100; if (!gor.has(r)) vaxtlar.push(r); }
+    if (vaxtlar.length) {
+      const jpg = vaxtlar.map(x => cek(x, planAt(x)));
+      const r = await (deps.kadrSor || M.kadrSor)(ON_PROMPT, jpg.filter(Boolean), { env, fetch: f, log, qadaga: false });
+      if (r.yox) return { yox: `aralıq oxunmadı (${r.yox})` };
+      (r.j?.kadrlar || []).forEach((k, i) => {
+        const n = Number.isInteger(+k?.kadr) && +k.kadr >= 1 ? +k.kadr - 1 : i, x = vaxtlar[n];
+        if (x != null) gor.set(x, (k.yazilar || []).some(y => y?.sehne !== true && eyniYazi(y?.metn, metn)));
+      });
+      for (const x of vaxtlar) if (!gor.has(x)) gor.set(x, false);
+    }
+    const var_ = [...gor].filter(([, v]) => v).map(([x]) => x).sort((p, q) => p - q);
+    if (!var_.length) return { yox: "yazı yaxın kadrlarda oxunmadı" };
+    const ilk = var_[0], son = var_.at(-1);
+    if (son - ilk > KES.maxS) return { statik: true };
+    const solda = ilk <= a + 1e-6 && a > 0, sagda = son >= b - 1e-6 && b < dur - 0.1;
+    if (!solda && !sagda) {
+      const evvel = [...gor].filter(([x, v]) => !v && x < ilk).map(([x]) => x), sonra = [...gor].filter(([x, v]) => !v && x > son).map(([x]) => x);
+      return { bas: evvel.length ? Math.max(...evvel) : 0, son: sonra.length ? Math.min(...sonra) : dur, gorundu: var_ };
+    }
+    if (solda) a = Math.max(0, a - KES.yaricap * 2);
+    if (sagda) b = Math.min(dur - 0.1, b + KES.yaricap * 2);
+  }
+  return { statik: true };
+}
+// Yad yazılar → { sil (əlavə qutularla), kes: [{ bas, son, metn }], izah } və ya { redd }.
+async function duzelt({ file, dur, yad, sil = [], uzler = [], planAt, env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {} }) {
+  const yeni = [...sil], kes = [], izah = [];
+  for (const g of yadQruplari(yad)) {
+    let statikdir = g.kadrlar.length >= 2;
+    if (!statikdir) {
+      const r = await yaziAraligi(file, g.metn, g.kadrlar[0], dur, { planAt, env, fetch: f, log, deps });
+      if (r.yox) return { redd: `«${g.metn.slice(0, 40)}» — ${r.yox}` };
+      if (r.statik) statikdir = true;
+      else { kes.push({ bas: r.bas, son: r.son, metn: g.metn }); izah.push(`«${g.metn.slice(0, 40)}» ${r.gorundu[0]}–${r.gorundu.at(-1)} s-də — kəsilir`); continue; }
+    }
+    const qs = g.items.map(i => menbeQutu(i.box, planAt(i.t))).filter(Boolean);
+    if (!qs.length) return { redd: `«${g.metn.slice(0, 40)}» — yeri bilinmir (qutu yoxdur)` };
+    const q = { x0: Math.min(...qs.map(b => b.x0)), y0: Math.min(...qs.map(b => b.y0)), x1: Math.max(...qs.map(b => b.x1)), y1: Math.max(...qs.map(b => b.y1)), tip: "altyazi", yazi: g.metn.slice(0, 60) };
+    if (qs.length >= 2 && qs.some(b => !(Math.min(b.x1, q.x1) - Math.max(b.x0, q.x0) > 0.5 * (b.x1 - b.x0)))) return { redd: `«${g.metn.slice(0, 40)}» kadrdan kadra yerini dəyişir — örtülmür` };
+    q.tip = q.x1 - q.x0 >= 0.6 ? "zolaq" : "yazi";
+    yeni.push(q);
+    izah.push(`«${g.metn.slice(0, 40)}» statik (${g.kadrlar.join(", ")} s) — örtülür (x ${q.x0.toFixed(2)}–${q.x1.toFixed(2)}, y ${q.y0.toFixed(2)}–${q.y1.toFixed(2)})`);
+  }
+  const d = qerar(yeni, uzler);
+  if (d.redd) return { redd: `örtülə bilmir: ${d.redd}` };
+  const kesSum = kes.reduce((s, k) => s + (k.son - k.bas), 0);
+  if (kesSum > dur * 0.5) return { redd: `kəsiləcək ${kesSum.toFixed(1)} s — klipin yarısından çoxu` };
+  return { sil: d.sil, kes: kes.sort((a, b) => a.bas - b.bas), izah: izah.join("; ") };
+}
+// Kəsimin uclarını səs fasiləsinə çəkir (video-serhed.cjs serhed: birinci hissənin sonu, ikinci hissənin başı) — [{ bas, son }] → { araliq, sonme, giris } | { redd }.
+function kesSerhed(file, dur, kes, sozler, { enerjiFn } = {}) {
+  const SR = require("./video-serhed.cjs"), en = enerjiFn || ((a, b) => SR.enerji(file, a, b));
+  const out = [];
+  for (const k of kes) {
+    let A = k.bas, B = k.son, sonme = 0, giris = 0;
+    if (A > SR.S.minS) {
+      const s = SR.serhed(en(Math.max(0, A - 20), A), sozler, [Math.max(0, A - 20), A]);
+      if (s.redd) return { redd: `kəsimin başı: ${s.sebeb}` };
+      A = s.son; sonme = s.sonmeS;
+    } else A = 0;
+    if (dur - B > SR.S.minS) {
+      const s = SR.serhed(en(B, Math.min(dur, B + 20)), sozler, [B, Math.min(dur, B + 20)]);
+      if (s.redd) return { redd: `kəsimin sonu: ${s.sebeb}` };
+      B = s.bas; giris = s.girisS;
+    } else B = dur;
+    out.push({ bas: Math.round(A * 100) / 100, son: Math.round(B * 100) / 100, sonme, giris });
+  }
+  return { araliq: out };
+}
+// Vaxt xəritəsi: kəsilən aralıqlardan sonra köhnə vaxt → yeni vaxt (aralığın içi — null).
+function vaxtXeritesi(araliq) {
+  return t => {
+    let d = 0;
+    for (const k of araliq) { if (t >= k.son) d += k.son - k.bas; else if (t > k.bas) return null; }
+    return Math.round((t - d) * 100) / 100;
+  };
+}
+// Kəsilmiş klip faylı: hissələr birləşir, kəsimdə səs yumşaq sönür/girir (afade). Video kodlaşdırılır (CRF 18 — montaj yenə kodlaşdırır).
+function kesFayl(file, out, araliq, dur, { hasAudio = true, run = (c, a) => spawnSync(c, a, { encoding: "utf8", maxBuffer: 16 << 20, timeout: 600000 }) } = {}) {
+  const hisse = [];
+  let t = 0;
+  for (const k of araliq) { if (k.bas > t + 0.05) hisse.push({ a: t, b: k.bas, sonme: k.sonme, giris: 0 }); t = k.son; }
+  if (dur > t + 0.05) hisse.push({ a: t, b: dur, sonme: 0, giris: 0 });
+  for (const k of araliq) { const h = hisse.find(x => Math.abs(x.a - k.son) < 1e-6); if (h) h.giris = k.giris; }
+  const f = [], cat = [];
+  hisse.forEach((h, i) => {
+    f.push(`[0:v]trim=start=${h.a.toFixed(3)}:end=${h.b.toFixed(3)},setpts=PTS-STARTPTS[v${i}]`);
+    if (hasAudio) {
+      const fx = [h.giris > 0 ? `afade=t=in:st=0:d=${h.giris}` : "", h.sonme > 0 ? `afade=t=out:st=${Math.max(0, h.b - h.a - h.sonme).toFixed(3)}:d=${h.sonme}` : ""].filter(Boolean);
+      f.push(`[0:a]atrim=start=${h.a.toFixed(3)}:end=${h.b.toFixed(3)},asetpts=PTS-STARTPTS${fx.length ? "," + fx.join(",") : ""}[a${i}]`);
+    }
+    cat.push(`[v${i}]${hasAudio ? `[a${i}]` : ""}`);
+  });
+  f.push(`${cat.join("")}concat=n=${hisse.length}:v=1:a=${hasAudio ? 1 : 0}[v]${hasAudio ? "[a]" : ""}`);
+  const r = run("ffmpeg", ["-v", "error", "-y", "-i", file, "-filter_complex", f.join(";"), "-map", "[v]", ...(hasAudio ? ["-map", "[a]", "-c:a", "aac", "-b:a", "192k"] : []),
+    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", out]);
+  return { ok: r?.status === 0, hisse, xeta: r?.status === 0 ? "" : String(r?.stderr || "").slice(-300) };
 }
 
 // Qara/donmuş kadr qapısı. meta: video.json. Görüntüsüz video (tünd kart; klip, şəkil yoxdur) yoxlanmır — onun fonu qəsdən tünddür.
@@ -718,6 +864,6 @@ async function main() {
   process.exitCode = 1;
 }
 
-module.exports = { sehneItir, birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
+module.exports = { sehneItir, onKadr, KES, menbeQutu, eyniYazi, yadQruplari, yaziAraligi, duzelt, kesSerhed, vaxtXeritesi, kesFayl, birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
   OCR_PROMPT, YOXLA_OCR, assYazilar, tutusdur, qapiVaxtlari, qatla, sozler, yaxin, qaraDonmus, qaraHokm, QARA_PAY };
 if (require.main === module) main().catch(e => { console.error(`video-ortuk: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });

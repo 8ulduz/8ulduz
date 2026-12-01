@@ -1090,7 +1090,7 @@ function networks(env = process.env) {
 const ORTUK_CEHD = 2, KLIP_MIN_S = VX.MIN_S + 0.3;
 // Kadr izi (video-ortuk.cjs izYaz/izTap; koordinator, 2026-11-30): yad örtüyə görə rədd edilən klipin izi 2 gün qalır — eyni klip başqa
 // mənbədən yenə gələndə tapma və montajdan əvvəlki yoxlama (2 Gemini sorğusu) soruşulmur. Kadr yoxlaması da izə baxır (video-menbe.cjs izRedd).
-async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX.menbeKlip, onFn = VO.onYoxla, xetaFn = VX.menbeKlipXeta, izTap = VO.izTap, izYaz = VO.izYaz } = {}) {
+async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX.menbeKlip, onFn = VO.onYoxla, xetaFn = VX.menbeKlipXeta, izTap = VO.izTap, izYaz = VO.izYaz, duzeltFn = VO.duzelt, kesFn = VO.kesFayl, kesSerhedFn = VO.kesSerhed } = {}) {
   const env = args.env || process.env;
   for (let i = 0; i <= ORTUK_CEHD; i++) {
     const snap = JSON.parse(JSON.stringify(args.state));
@@ -1140,7 +1140,52 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           // Hər yoxlama anının kəsimi montajdakı kimi (focusOf — ağıllı kəsim; iş 46712808036, TMZ): ortadan kəsilmiş kadr kənardakı yazını görmür.
           const prep = VX.prepare(j, { footage: true });
           const planOf = t => VX.ortukKlip({ file, w: olcu.w, h: olcu.h, cx: VX.focusOf({ file, w: olcu.w, h: olcu.h, ss: Math.max(0, t - 2), d: 4 }), d: 1 }, { sil: r.sil }, prep);
-          const g = plan ? await onFn(file, plan, olcu.dur, { env, log, tam, planOf }) : { gecmir: "plan qurulmadı — yoxlanmadı" };
+          let g = plan ? await onFn(file, plan, olcu.dur, { env, log, tam, planOf }) : { gecmir: "plan qurulmadı — yoxlanmadı" };
+          // Örtmək və ya kəsmək (koordinator, 2026-12-01; sahib: yad yazı «ört və ya sil»): statik yazı silinəcəklərə əlavə olunur, keçici
+          // kart klipdən kəsilib çıxarılır (video-ortuk.cjs duzelt), sonra yoxlama bir də. Alınmasa klip əvvəlki kimi götürülmür.
+          if (!g.ok && /^yad örtük qalıb/.test(g.gecmir || "") && g.yad?.length && env.VIDEO_DUZELT !== "0") {
+            const planAt = t => { try { return planOf(t); } catch { return plan; } };
+            const d = await duzeltFn({ file, dur: olcu.dur, yad: g.yad, sil: r.sil, uzler: r.uzler || [], planAt, env, log });
+            let araliq = null, kesik = "";
+            if (!d.redd && d.kes.length) {
+              let ks;
+              try { ks = kesSerhedFn(file, olcu.dur, d.kes, Array.isArray(j.ses_qrup?.sozler) ? j.ses_qrup.sozler : null); }
+              catch (e) { ks = { redd: `səs oxunmadı (${String(e?.message || e).slice(0, 80)})` }; }
+              if (ks.redd) d.redd = ks.redd;
+              else {
+                let audio = true;
+                try { audio = Boolean(VX.probe(file).acodec); } catch {}
+                kesik = `${file}.kesik.mp4`;
+                const kf = kesFn(file, kesik, ks.araliq, olcu.dur, { hasAudio: audio });
+                if (kf.ok) araliq = ks.araliq; else d.redd = `kəsim alınmadı (${kf.xeta})`;
+              }
+            }
+            if (d.redd) log(`video: yad örtük — örtmək/kəsmək alınmadı: ${d.redd}`);
+            else {
+              const f2 = araliq ? kesik : file, dur2 = Math.round((olcu.dur - (araliq || []).reduce((s, k) => s + k.son - k.bas, 0)) * 100) / 100;
+              const p2 = VX.ortukKlip({ file: f2, w: olcu.w, h: olcu.h, cx: 0.5, d: 1 }, { sil: d.sil }, prep);
+              const g2 = await onFn(f2, p2, dur2, { env, log, tam,
+                planOf: t => VX.ortukKlip({ file: f2, w: olcu.w, h: olcu.h, cx: VX.focusOf({ file: f2, w: olcu.w, h: olcu.h, ss: Math.max(0, t - 2), d: 4 }), d: 1 }, { sil: d.sil }, prep) });
+              if (g2.ok) {
+                const kesilen = araliq ? araliq.map(k => `${k.bas.toFixed(1)}–${k.son.toFixed(1)} s`).join(", ") : "";
+                log(`video: yad örtük — ${d.izah}${kesilen ? `; klipdən kəsildi: ${kesilen} (səs fasiləsində)` : ""}; təkrar yoxlama keçdi`);
+                if (araliq) {
+                  fs.renameSync(f2, file);
+                  const xt = VO.vaxtXeritesi(araliq), sq = j.ses_qrup;
+                  if (Array.isArray(sq?.sozler)) sq.sozler = sq.sozler.map(w => { const a = xt(w[0]), b = xt(w[1]); return a == null || b == null ? null : [a, b, ...w.slice(2)]; }).filter(Boolean);
+                  if (sq && Number(sq.dur) > 0) sq.dur = dur2;
+                  if (Array.isArray(j.tercume?.seqmentler)) j.tercume.seqmentler = j.tercume.seqmentler.map(s => { const b = xt(Number(s.b)), e = xt(Number(s.s)); return b == null || e == null ? null : { ...s, b, s: e }; }).filter(Boolean);
+                  j.kesilen = araliq.map(k => ({ bas: k.bas, son: k.son }));
+                }
+                j.ortuk = { ...j.ortuk, sil: d.sil, duzelis: d.izah };
+                fs.writeFileSync(xf, JSON.stringify(j, null, 1));
+                g = g2;
+              } else {
+                log(`video: yad örtük — ${d.izah}; təkrar yoxlama keçmədi: ${g2.gecmir}`);
+                if (araliq) fs.rmSync(f2, { force: true });
+              }
+            }
+          }
           const ne = r.sil.length ? "təmizlənmiş kadr" : "kadr";
           if (g.ok) log(`video: yad örtük — montajdan əvvəl yoxlandı: ${ne}larda yad örtük yoxdur`);
           else if (/^yad örtük qalıb/.test(g.gecmir || "")) redd = `montajdan əvvəl: ${ne}da ${g.gecmir}`;
