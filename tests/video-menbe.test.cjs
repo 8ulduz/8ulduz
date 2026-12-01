@@ -1004,3 +1004,10 @@ test("X: the title is not cut at an abbreviation (Ms., Mr., Dr. …) — iş 466
   assert.equal(VD.xBasliq("Dr. Smith xəstəxanada çıxış edib. Sonra."), "Dr. Smith xəstəxanada çıxış edib");
   assert.equal(VD.xBasliq("Bir cümlə. İkinci."), "Bir cümlə");
 });
+
+test("X: a manual pick (tur + xeber) does not read or write the clip rejection print — the gates decide again (Ms. Rachel after #591)", () => {
+  const wf = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "sosial-video.yml"), "utf8"), a = wf.indexOf("      - name: Xəbər seç\n"), step = wf.slice(a, wf.indexOf("\n      - ", a + 10));
+  assert.ok(step.includes("VIDEO_IZ: ${{ (github.event_name == 'workflow_dispatch' && inputs.xeber != '') && '0' || '' }}"));
+  const VO = require("../.github/scripts/video-ortuk.cjs");
+  assert.equal(VO.izTap("yoxdur.mp4", { env: { VIDEO_IZ: "0", VIDEO_IZ_FAYL: "x.json" } }), null, "VIDEO_IZ=0 — iz oxunmur");
+});
