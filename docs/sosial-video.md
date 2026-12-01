@@ -797,12 +797,11 @@ Düzəlişlər:
 - Ölçü (29–30.11, 86 video): 49-u oxunuşlu (mənbənin səsi getmir), 1-ində səs yoxdur. Orijinal səsli 37 klipdən 20-si söz və ya səs ortasında bitirdi: 16-sı fasiləyə çəkilir, 4-ündə fasilə yoxdur və söz təsdiqlənmir — 1 s sönmə. Rədd 0. 16 klip təbii bitir.
 - `video.json` `serhed`: `bas`, `son`, `kesikBas`, `kesikSon`, `giris`, `sonme`. Söndürmək: `VIDEO_SERHED=0`.
 
-**1c. Altyazı donub qalmır, xarici danışıq tərcüməsiz quyruqla getmir** (koordinator, 2026-11-30; video-material ölçüsü).
+**1c. Altyazı donub qalmır** (koordinator, 2026-11-30; video-material ölçüsü).
 - İş 46590117336 (@misteralexandross, proyektor): klip 51,5 s, qrup 2 «oxunus», Babəkin 3 cümləsi 0–10,7 s. Son altyazı 10,70–51,28 s səssiz kadrda donub qaldı.
-- Son 2 gündə qrup 2-nin 23 videosundan 16-sında ən uzun altyazı 8 s-dən uzun idi, 6-sında 25–41 s. Altyazı qolunda son yazıdan sonra 26–38 s xarici danışıq tərcüməsiz gedirdi.
-- İndi:
-  - **qrup 2:** klip mətnin (oxunuşun və ya son yazının) sonu + 1,5 s-də bitir (`XARICI_QUYRUQ_S`). Klipin **sonu saxlanır**, başı düşür (1a: F1-də ötmə sondadır). Orijinal səs eşidilirsə kəsiyi səs sərhədi (1b) fasiləyə çəkir.
-  - **hamısı:** altyazı ekranda ən çox 8 s qalır; oxunuşlu videoda sözlər bitəndən 1 s sonra çəkilir (`altyaziSonu`). Qrup 3-də klip əvvəlki kimi axıradək gedir, sadəcə yazı donmur.
+- Son 2 gündə qrup 2-nin 23 videosundan 16-sında ən uzun altyazı 8 s-dən uzun idi, 6-sında 25–41 s.
+- İndi altyazı ekranda ən çox 8 s qalır; oxunuşlu videoda sözlər bitəndən 1 s sonra çəkilir (`altyaziSonu`). Klip qısaldılmır.
+- Xarici danışığın tam tərcüməsi (sahib, 2026-12-01: «Axıra qədər bütün tərcümə verilməlidir ki, mənası olsun videonun») ayrıca işdir: seçim danışığın vaxtına bağlı tərcüməni (`tercume`) yazır, montaj onu altyazı kimi verir.
 
 **2. Başlıq 2 dəfə böyük.** Sahib: «digər hesablardakı kimi əsas qısa yazının şrifti indikindən 2 dəfə böyük olsun».
 - Ölçü 56/52/48 → 112/104/96, 3 sətrə qədər.

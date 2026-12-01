@@ -39,7 +39,6 @@ const SR = require("./video-serhed.cjs");
 const ROOT = path.resolve(__dirname, "../..");
 const W = 1080, H = 1920, FPS = 30;
 const X0 = 72, TEXT_W = W - 2 * X0;            // sağda Reels düymələri, aşağıda Reels izahı: mətn bu sahədə qalır
-const XARICI_QUYRUQ_S = 1.5;   // qrup 2: mətnin sonundan sonra klip ən çox bu qədər davam edir (klipPlani)
 const ALTYAZI_MAX_S = 8, ALTYAZI_QAL_S = 1;   // altyazı ekranda ən çox 8 s; oxunuşlu videoda sözlər bitəndən 1 s sonra çəkilir (altyaziSonu)
 const MIN_S = 8, MAX_S = 59;                   // Facebook Reels API 3–90 s; qısa video daha çox sona qədər baxılır
 const BODY_MAX = 750;                          // izahın ekranda/səsdə ən çox simvolu (≈ 5–7 cümlə, 35–45 s; sahib 2026-11-22: «4-7 cümlədə olsun. uzun da olsun»)
@@ -257,13 +256,7 @@ function klipPlani(p, { spans, n, head, lead, chunks, parts, used, outroD, h }) 
   while (chunks.length && parts[parts.length - 1][1] + GAP_S > cap) { chunks.pop(); parts.pop(); }
   if (chunks.length < tam) while (chunks.length && p.davam?.[h ? chunks.length + 1 : chunks.length]) { chunks.pop(); parts.pop(); }
   const keepUntil = parts.length ? parts[parts.length - 1][1] : head[1];
-  let klipSon = Math.round(Math.min(cap, Math.max(keepUntil + GAP_S, Math.min(Number(p.min_s) || 0, cap))) * 100) / 100;
-  // Xarici danışıq (qrup 2; koordinator, 2026-11-30, video-material ölçüsü — iş 46590117336: 51,5 s klip, Babəkin oxunuşu 0–10,7 s, son
-  // altyazı 40 s səssiz kadrda donub qaldı; son 2 gündə qrup 2-nin 6 videosunda bir yazı 25–41 s ekranda idi). Mətnin əhatə etdiyi yerdən
-  // sonra oxunuş qolunda sükut, altyazı qolunda tərcüməsiz xarici danışıq qalırdı. İndi klip mətnin sonu + XARICI_QUYRUQ_S-də bitir;
-  // klipin SONU saxlanır, başı düşür (#495: F1 — ötmə klipin sonundadır). Səs sərhədi (video-serhed.cjs) kəsiyi sonra fasiləyə çəkir;
-  // ondan sonrakı plan (p.serhedli) yenidən kəsilmir.
-  if (p.xarici && !p.serhedli) klipSon = Math.round(Math.min(klipSon, keepUntil + XARICI_QUYRUQ_S) * 100) / 100;
+  const klipSon = Math.round(Math.min(cap, Math.max(keepUntil + GAP_S, Math.min(Number(p.min_s) || 0, cap))) * 100) / 100;
   const outro = [klipSon, Math.max(klipSon + outroD, MIN_S - 0.3)];
   const duration = Math.round(Math.min(MAX_S, outro[1] + 0.3) * 100) / 100;
   return { duration, head, lead, chunks: chunks.map((text, i) => ({ text, at: parts[i] })), outro, cumle: cumleSay(p, chunks.length),
@@ -979,8 +972,6 @@ async function render(a, out, opt = {}) {
   try {
     const wantVoice = !orijinal && (opt.voice ?? (a.ses !== false && process.env.VIDEO_SES !== "0"));
     let v = wantVoice ? voice(p, dir, log) : null;
-    // Xarici danışıq (qrup 2): klip mətnin əhatə etdiyi yerdə bitir (klipPlani, XARICI_QUYRUQ_S).
-    p.xarici = a.ses_qrup?.grup === 2 && process.env.VIDEO_SES_QRUP !== "0";
     let tl = timeline(p, v);
     // Oxunuşun ≥ 3 cümləsi klipə sığmır: video oxunuşsuz — orijinal səs, ekranda başlıq, şərh paylaşım mətnində (oxunuş sınağının
     // hesabatında «qısa klip» ayrıca sayılır, A/B-ni pozmur).
@@ -1006,7 +997,7 @@ async function render(a, out, opt = {}) {
       log(SR.setir(serhed, w, { sozSay: sozler ? sozler.length : null }));
       if (serhed.redd) throw new Error(`səs sərhədi: ${serhed.sebeb} — video hazırlanmır`);
       if (serhed.deyisdi) {
-        p.klip_s = serhed.son; p.klip_bas = serhed.bas; p.serhedli = true; p.min_s = r2(serhed.son - serhed.bas);
+        p.klip_s = serhed.son; p.klip_bas = serhed.bas; p.min_s = r2(serhed.son - serhed.bas);
         tl = timeline(p, null);
       }
       tl.giris = serhed.girisS; tl.sonme = serhed.sonmeS;
