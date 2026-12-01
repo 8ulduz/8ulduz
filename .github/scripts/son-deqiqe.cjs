@@ -111,14 +111,37 @@ function oxuVeziyyet(s, now) {
 
 // Kartın mətni: saytdakı başlıq və 1–2 tam cümlə xülasə (mənbədə kəsilibsə yalnız tam cümlələr).
 // Mənbəyə istinad cümləsi («Moderator.az "Haber Global"a istinadən xəbər verir ki, …») kartda yoxdur.
-const ISTINAD = /xəbər verir|istinadən|məlumat verir ki|bildirir ki|xəbər verib ki/iu;
+const ISTINAD = /xəbər verir|istinadən|məlumat verir ki|bildirir ki|xəbər verib ki|bu barədə/iu;
 // Koordinator, 2026-12-01 (ilk kart: xülasə tək söz «Müğənni» idi): hadisənin bütün xəbərlərinin (qrupun) xülasələrindən ən dolğunu
 // deterministik seçilir — yalnız tam cümlələr (ən azı 4 söz, sonu . ! ?), ən çox 260 simvol; ən uzunu birinci, dil qapısından (say qapısı
 // da) keçən götürülür. Heç biri yoxdursa kartda xülasə sətri yoxdur (tək söz qoyulmur).
 const TAM = c => /[.!?…]["»”')]*$/.test(c) && (c.match(/\p{L}+/gu) || []).length >= 4;
+
+// Konkret subyekt (koordinator, 2026-12-01: «İkiqat olimpiya çempionu öldü» kartı oxucuya heç nə demirdi): mətndə ad, yer və ya qurum
+// var — cümlənin (və ya « - », «:» ilə ayrılan hissənin) ilk sözündən başqa böyük hərfli söz, ilk sözdə yer şəkilçisi («Bakıda»,
+// «Yevlaxdan»), qısaltma («FHN») və ya dırnaqdakı ad. «Tanınmış aktyor vəfat edib», «Ağır qəza baş verdi» — yoxdur.
+const YERLIK = /\p{L}(?:da|də|dan|dən|nda|ndə|ndan|ndən)$/u;
+function subyekt(metn) {
+  const t = S.clean(metn);
+  if (!t) return false;
+  if (/[«"“„][^«»"“”„]{2,}[»"”“]/u.test(t)) return true;
+  for (const hisse of t.split(/(?<=[.!?])\s+|\s[-–—:]\s|:\s/u)) {
+    const w = hisse.split(/\s+/).map(x => x.replace(/[^\p{L}-]/gu, "")).filter(Boolean);
+    for (let i = 0; i < w.length; i++) {
+      if (/^\p{Lu}{2,}(?:-\p{L}+)?$/u.test(w[i]) && w[i].length <= 6) return true;   // FHN, DYP, ABŞ
+      if (!/^\p{Lu}\p{Ll}/u.test(w[i])) continue;
+      if (/-\p{Lu}/u.test(w[i])) return true;   // Los-Anceles, Nyu-York
+      if (i > 0 || YERLIK.test(w[i].toLocaleLowerCase("az"))) return true;
+    }
+  }
+  return false;
+}
+// «Publika.az xəbər verir ki, 1988-ci ildə …» — istinad girişi kəsilir, cümlənin özü qalır (ilk hərf böyük).
+const GIRIS = /^[^!?]{0,80}?(?:xəbər verir|məlumat verir|bildirir|xəbər verib|məlumat verib) ki,?\s+/u;   // nöqtə olar: «Publika.az xəbər verir ki»
+const girissiz = c => { const t = c.replace(GIRIS, ""); return t === c ? c : t.charAt(0).toLocaleUpperCase("az") + t.slice(1); };
 function xulaseOf(a) {
-  const s = S.sentences(a?.summary, 400, true) || S.sentences(a?.summary, 400);
-  const cumleler = (s || "").split(/(?<=[.!?])\s+(?=\p{Lu})/u).filter(c => c && TAM(c) && !ISTINAD.test(c));
+  const s = S.sentences(a?.summary, 600, true) || S.sentences(a?.summary, 600);
+  const cumleler = (s || "").split(/(?<=[.!?])\s+(?=\p{Lu})/u).map(girissiz).filter(c => c && TAM(c) && !ISTINAD.test(c));
   let out = "";
   for (const c of cumleler) { if ((out + " " + c).trim().length > 260) break; out = (out + " " + c).trim(); }
   return out && out !== S.clean(a?.title) ? out : "";
@@ -172,7 +195,7 @@ function hadiseQiymeti(g, now, o, policy, D = dil()) {
     if (r && !r.kecir) return { yox: `dil: ${r.sebeb}` };
   }
   const az = a.category !== "dunya" && !XARICI.test(`${title} ${ilk}`);
-  return { a, uzv: g.uzv, an, say: an.say, sum, nov, az, bal: bal({ say: an.say, nov, az, agir: AGIR.test(`${title} ${sum}`) }) };
+  return { a, uzv: g.uzv, an, say: an.say, sum, nov, az, subyekt: subyekt(title) || subyekt(sum), bal: bal({ say: an.say, nov, az, agir: AGIR.test(`${title} ${sum}`) }) };
 }
 
 // Vaciblik balı (sahib, 2026-12-01: tək mənbə ilə namizəd çoxalır; limitə çatanda ən vacibi): sayt sayı (ən çox 6) + ağır hadisə
@@ -243,7 +266,9 @@ function kartHtml(post, size = "lent") {
   let logo = "";
   try { logo = `data:image/png;base64,${fs.readFileSync(LOGO).toString("base64")}`; } catch {}
   const img = post.nov !== "taninmis" && AGIR.test(`${post.title} ${post.sum}`) ? "" : sekil(post.a);
-  const tl = post.title.length, ts = (tl > 140 ? 54 : tl > 100 ? 62 : tl > 70 ? 70 : 78) + (story && !img ? 12 : 0);
+  // Şəkilsiz kartda başlıq böyükdür, şəkilsiz və xülasəsiz kartda daha böyük: məzmun kartın ortasındadır (.wrap), boşluq qalmır.
+  const tl = post.title.length, bos = !img && !post.sum;
+  const ts = bos ? (tl < 40 ? 118 : tl < 70 ? 100 : tl < 110 ? 86 : 72) : (tl > 140 ? 54 : tl > 100 ? 62 : tl > 70 ? 70 : 78) + (!img ? (story ? 12 : 6) : 0);
   return `<!doctype html><html lang="az"><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0;padding:0;font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0}
 html,body{width:${W}px;height:${H}px;overflow:hidden}
@@ -303,6 +328,20 @@ async function silmeler({ st, lent, policy, net, log, now }) {
   }
 }
 
+// Ehtiyat xülasə: hadisənin ilk iki mənbə səhifəsi (paralel, hər biri ≤ 4 s) — naşirin təsviri və abzasları (social.cjs describe, saytın
+// qaydası ilə), sonra eyni tam cümlə, istinad və dil/say qapısı qaydası (xulase).
+async function ehtiyat(post, f, policy) {
+  const urls = [...new Set(post.uzv.map(x => x.a.sourceUrl).filter(u => /^https?:\/\//.test(String(u || ""))))].slice(0, 2);
+  const pages = await Promise.all(urls.map(u => f(u, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)" }, signal: AbortSignal.timeout(4000) })
+    .then(r => (r?.ok && r.text ? r.text() : ""), () => "").catch(() => "")));
+  for (const page of pages) {
+    if (!page) continue;
+    const d = S.describe(post.a, page, policy), t = d && xulase({ ...post.a, summary: d });
+    if (t) return { t, d: d.slice(0, 600) };
+  }
+  return null;
+}
+
 // Bir dövrə: seçim, kart, paylaşım. Heç vaxt atmır; vəziyyəti qaytarır. gordu: hadisənin saytın canlı lentində görüldüyü an (dispatch-in
 // «gordu» girişi, yoxdursa lentin updatedAt-ı) — gecikmə ondan sayılır.
 async function gonder({ articles, now, gordu, state, tixacState = {}, lent = {}, env = process.env, f = globalThis.fetch, log = console.log, renderFn = TP.render, nowFn = Date.now, policy = () => false }) {
@@ -314,6 +353,17 @@ async function gonder({ articles, now, gordu, state, tixacState = {}, lent = {},
   const post = s.post, g = st.gun[post.day] ||= {}, sec = Math.floor(now / 1000), base = Number.isFinite(gordu) ? gordu : now;
   // Yaddaş paylaşımdan əvvəl: şəbəkə xətası olsa da eyni hadisə təkrar cəhd edilmir.
   for (const x of post.uzv) { st.ids[x.a.id] = now; st.ids[S.titleKey(x.a)] = now; }
+  // Xülasə və ya konkret subyekt yoxdursa: mənbə səhifəsinin təsviri (ehtiyat, dil modeli yox). Subyekt yenə yoxdursa və ya xəbər xaricdən
+  // çıxırsa kart getmir (koordinator, 2026-12-01).
+  if (!post.sum || !post.subyekt) {
+    // Xarici yoxlaması təsvirin bütün əvvəlinə (600 simvol): «Amerikalı üzgüçü» ikinci cümlədə idi (01.12 11:14 kartı).
+    const t0 = nowFn(), r = await ehtiyat(post, f, policy).catch(() => null), eh = r?.t || "", ilk = r?.d || "";
+    log(`son-dəqiqə: ehtiyat xülasə mənbə səhifəsindən — ${eh ? `tapıldı: «${eh.slice(0, 80)}…»` : "yoxdur"} (${((nowFn() - t0) / 1000).toFixed(1)} s)`);
+    if (eh && !post.sum) post.sum = eh;
+    if (eh && !post.subyekt) post.subyekt = subyekt(eh);
+    const yox = !post.subyekt ? "konkret subyekt (ad, yer, qurum) yoxdur" : post.nov !== "felaket" && XARICI.test(ilk) ? "xarici hadisə (mənbə səhifəsindən)" : "";
+    if (yox) { log(`son-dəqiqə: keçmədi — ${yox}: ${post.title}`); return { state: st, sum: [] }; }
+  }
   g.post = (g.post || 0) + 1;
   const head = `${bakuClock(post.t)} ${post.title.slice(0, 100)} (${post.say} sayt, siqnal ${bakuClock(post.an.siqnal)})`;
   let jpg;
@@ -377,7 +427,7 @@ function socialIsaret(social, sd, now = Date.now()) {
   return { social: out, n };
 }
 
-module.exports = { silinmeli, yer, vacib, ayarlar, oxuVeziyyet, secim, hadiseQiymeti, igKartSay, metn, kartHtml, gonder, socialIsaret, AGIR, REKLAM, xulase };
+module.exports = { subyekt, ehtiyat, silinmeli, yer, vacib, ayarlar, oxuVeziyyet, secim, hadiseQiymeti, igKartSay, metn, kartHtml, gonder, socialIsaret, AGIR, REKLAM, xulase };
 
 async function main() {
   const [cmd, a, b, c, d] = process.argv.slice(2);

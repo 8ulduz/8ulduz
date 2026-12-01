@@ -208,3 +208,27 @@ test("son-dəqiqə: the news job checks its own local file every 20 s without ne
   const src = fs.readFileSync(path.join(root, ".github/scripts/son-deqiqe.cjs"), "utf8").replace(/^\/\/.*$/gm, "");
   assert.ok(!/gemini|ffmpeg/i.test(src), "Gemini, ffmpeg yoxdur");
 });
+
+test("son-dəqiqə: a card needs a concrete subject (name, place, body); if the summary is missing it comes from the source page (no Gemini); a foreign story found there is dropped", async () => {
+  for (const t of ["Vaqif Şıxəliyev vəfat etdi", "Ağsuda qəza olub, ölən var", "FHN müraciət edib", "“Qarabağ” “Sumqayıt”ı məğlub edib", "Lənkəranda ağır qəza - Avtomobil hasara çırpılıb"]) assert.ok(SD.subyekt(t), t);
+  for (const t of ["İkiqat olimpiya çempionu öldü", "Tanınmış aktyor vəfat edib", "Ağır qəza baş verdi - 10 nəfər yaralandı - Ölən var"]) assert.ok(!SD.subyekt(t), t);
+  const baslig = (summary = "") => ({ ...xeber("İkiqat olimpiya çempionu öldü", { n: 1 }), summary });
+  const sehife = d => async u => (String(u).startsWith("https://report.az/") ? { ok: true, text: async () => `<meta property="og:description" content="${d}">` } : fakeNet().f(u));
+  const run = async (a, f) => { const logs = []; const r = await SD.gonder({ articles: [a], now: NOW, state: {}, env: ENV, f, log: s => logs.push(s), renderFn: async p => p.map(() => Buffer.from("j")), nowFn: () => NOW }); return { r, log: logs.join("\n") }; };
+  const xarici = await run(baslig(), sehife("Publika.az xəbər verir ki, 1988-ci ildə Seulda iki Olimpiya qızıl medalı qazanan keçmiş idmançı vəfat edib. Amerikalı üzgüçü ən böyük uğurunu Seulda qazanıb."));
+  assert.match(xarici.log, /ehtiyat xülasə mənbə səhifəsindən — tapıldı: «1988-ci ildə Seulda/, "«… xəbər verir ki,» girişi kəsilir, cümlə qalır");
+  assert.match(xarici.log, /keçmədi — xarici hadisə \(mənbə səhifəsindən\): İkiqat olimpiya çempionu öldü/);
+  assert.equal(xarici.r.state.posts.length, 0); assert.ok(Object.keys(xarici.r.state.ids).length, "hadisə yaddaşdadır — təkrar yoxlanmır");
+  const yoxdur = await run(baslig(), async u => (String(u).startsWith("https://report.az/") ? { ok: false, status: 404 } : fakeNet().f(u)));
+  assert.match(yoxdur.log, /ehtiyat xülasə mənbə səhifəsindən — yoxdur[\s\S]*keçmədi — konkret subyekt \(ad, yer, qurum\) yoxdur/);
+  const yerli = await run(baslig(), sehife("Olimpiya çempionu Vaqif Məmmədov Bakıda uzun sürən xəstəlikdən sonra vəfat edib. Dəfn mərasimi sabah keçiriləcək."));
+  assert.match(yerli.log, /→ telegram ✓/); assert.match(yerli.r.state.posts[0].title, /İkiqat olimpiya/);
+});
+
+test("son-dəqiqə: a card with neither picture nor summary puts a big title in the middle", () => {
+  const a = { ...xeber("Bakıda binada yanğın baş verib", { n: 1, imageUrl: "" }), summary: "" };
+  const post = { t: NOW, a, title: a.title, sum: "", say: 1, an: { siqnal: NOW }, nets: [], nov: "qeza" };
+  assert.match(SD.kartHtml(post, "hekaye"), /h1\{font-size:118px/); assert.match(SD.kartHtml(post, "lent"), /h1\{font-size:94px/);
+  assert.match(SD.kartHtml(post, "lent"), /\.wrap\{[^}]*justify-content:center/);
+  assert.match(SD.kartHtml({ ...post, sum: "Yanğın söndürülüb, xəsarət alan yoxdur." }, "lent"), /h1\{font-size:67px/, "xülasə varsa adi ölçü");
+});
