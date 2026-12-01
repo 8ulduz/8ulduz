@@ -1,0 +1,50 @@
+name: Instagram izləyici sayı
+# Sahib (2026-12-01): «Bugün Instagramda abunə olan yoxdur. Hər gün var idi. Səbəb?» Meta gündəlik artımı (follower_count,
+# follows_and_unfollows) 100-dən az izləyicili hesaba vermir, ona görə izləyici sayını özümüz yazırıq: hər 2 saatdan bir followers_count
+# (2 Graph sorğusu) keşə (ig-izleyici-, .ig-izleyici/tarix.json, 120 gün). Gündəlik hesabat (qaynar-hesabat.yml, ig-artim.cjs) keşi
+# yalnız oxuyur. YALNIZ OXUYUR: heç nə paylaşmır, main-ə və sayta yazmır.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */2 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ig-izleyici
+  cancel-in-progress: false
+
+jobs:
+  say:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts/ig-artim.cjs
+          sparse-checkout-cone-mode: false
+      - name: Tarixçə (keş)
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .ig-izleyici
+          key: ig-izleyici-${{ github.run_id }}
+          restore-keys: ig-izleyici-
+      - name: İzləyici sayı
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
+        run: node .github/scripts/ig-artim.cjs izleyici
+      - name: Tarixçəni saxla
+        if: hashFiles('.ig-izleyici/tarix.json') != ''
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .ig-izleyici
+          key: ig-izleyici-${{ github.run_id }}

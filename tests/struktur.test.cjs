@@ -112,7 +112,9 @@ test("struktur 6: every Node script that sends or publishes stories applies the 
   // video-dunya.cjs xNamizedler/xMetn-də keçir (yuxarıdakı siyahıdadır).
   // video-turkiye.cjs: videonun Türkiyə haqqında olub-olmadığını mətndən və mənbədən deyir (Türkiyə payı) — şəbəkə işi yoxdur, heç nə yazmır və
   // paylaşmır; onu sosial-video.cjs çağırır (yuxarıdakı siyahıdadır).
-  const known = new Set([...writers, "indexnow.cjs", "milli.cjs", "serve.cjs", "speed.cjs", "tixac.cjs", "meta-yoxla.cjs", "tiktok-demo.cjs", "video-arxiv.cjs", "ses-lugat.cjs", "veb-video.cjs", "video-dil.cjs", "video-menbe.cjs", "video-qayda.cjs", "video-sekil.cjs", "sekil-isit.cjs", "video-ortuk.cjs", "qaynar-hesabat.cjs", "sinaq-hesabat.cjs", "dil-yoxla.cjs", "dil-lugat.cjs", "video-futbol.cjs", "video-yazi.cjs", "gemini-say.cjs", "tixac-paylas.cjs", "video-serhed.cjs", "video-durum.cjs", "video-x-isti.cjs", "video-turkiye.cjs"]);
+  // ig-artim.cjs: öz Instagram hesabımızın statistikasını və izləyici sayını yalnız oxuyur (GET), işin xülasəsinə cədvəl yazır, heç nə
+  // paylaşmır və lentə yazmır (meta-yoxla.cjs kimi).
+  const known = new Set([...writers, "indexnow.cjs", "milli.cjs", "serve.cjs", "speed.cjs", "tixac.cjs", "meta-yoxla.cjs", "tiktok-demo.cjs", "video-arxiv.cjs", "ses-lugat.cjs", "veb-video.cjs", "video-dil.cjs", "video-menbe.cjs", "video-qayda.cjs", "video-sekil.cjs", "sekil-isit.cjs", "video-ortuk.cjs", "qaynar-hesabat.cjs", "sinaq-hesabat.cjs", "dil-yoxla.cjs", "dil-lugat.cjs", "video-futbol.cjs", "video-yazi.cjs", "gemini-say.cjs", "tixac-paylas.cjs", "video-serhed.cjs", "video-durum.cjs", "video-x-isti.cjs", "video-turkiye.cjs", "ig-artim.cjs"]);
   const all = fs.readdirSync(path.join(root, ".github/scripts")).filter(f => f.endsWith(".cjs"));
   assert.deepEqual(all.filter(f => !known.has(f)), [], "yeni Node skripti: xəbər yazırsa policyViolation işlətsin və bu siyahıya əlavə olunsun");
 });

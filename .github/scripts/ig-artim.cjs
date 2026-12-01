@@ -1,6 +1,6 @@
 // Instagram abunəçi artımı (sahib, 2026-12-01: «Bugün Instagramda abunə olan yoxdur. Hər gün var idi. Səbəb?»). YALNIZ OXUYUR (GET),
 // heç nə paylaşmır. Açar: mövcud FB_PAGE_TOKEN (instagram_manage_insights). İş axını: .github/workflows/qaynar-hesabat.yml —
-// gündəlik hesabata qısa sətir (qaynar-hesabat.cjs → setir), PR-da və əl ilə tam cədvəl (bu fayl birbaşa: node ig-artim.cjs).
+// gündəlik hesabatda və PR-da tam cədvəl (node ig-artim.cjs); ig-izleyici.yml hər 2 saatdan bir izləyici sayını yazır (node ig-artim.cjs izleyici).
 //
 // Instagram günü Sakit okean vaxtı ilə bitir (end_time 07:00/08:00 UTC) və rəqəmlər gecikə bilər: follower_count cari günü vermir.
 // Ona görə cədvəl Instagram günləri ilədir, «bu gün» natamamdır (Sakit okean 00:00-dan indiyədək) və ayrıca Bakı günü (00:00 Bakı-dan).
@@ -260,6 +260,18 @@ async function main() {
   const yol = env.IG_TARIX || ".ig-izleyici/tarix.json";
   let tarix = [];
   try { tarix = JSON.parse(fs.readFileSync(yol, "utf8")); } catch {}
+  // «izleyici» rejimi (ig-izleyici.yml, hər 2 saatdan bir): yalnız followers_count tarixçəyə yazılır — 2 sorğu.
+  if (process.argv[2] === "izleyici") {
+    const g = grafik(env, globalThis.fetch), { PT, ig, e } = await hesab(env, g);
+    const pr = ig ? await g.get(encodeURIComponent(ig), { fields: "followers_count" }, PT) : null;
+    const say = Number(pr?.followers_count);
+    if (!Number.isFinite(say)) { console.log(`ig-artim: izləyici sayı alınmadı (${e || xeta(pr, PT) || "boş"})`); return; }
+    const t = tarixYaz(tarix, Date.now(), say);
+    fs.mkdirSync(require("path").dirname(yol), { recursive: true });
+    fs.writeFileSync(yol, JSON.stringify(t));
+    console.log(`ig-artim: izləyici ${say} (tarixçədə ${t.length} ölçü)`);
+    return;
+  }
   const o = await olc({ env, state, tarix });
   if (o.hesab) { fs.mkdirSync(require("path").dirname(yol), { recursive: true }); fs.writeFileSync(yol, JSON.stringify(o.tarix)); }
   const text = cedvel(o);

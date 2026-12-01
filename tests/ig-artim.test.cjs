@@ -67,6 +67,8 @@ test("açar yoxdursa sorğu yoxdur, sətir səbəbi deyir", async () => {
 
 test("iş axını: gündəlik hesabatda və PR-da işləyir, xətası işi qırmızı etmir", () => {
   const y = require("fs").readFileSync(require("path").join(__dirname, "../.github/workflows/qaynar-hesabat.yml"), "utf8");
+  const z = require("fs").readFileSync(require("path").join(__dirname, "../.github/workflows/ig-izleyici.yml"), "utf8");
+  assert.ok(z.includes("run: node .github/scripts/ig-artim.cjs izleyici") && z.includes("restore-keys: ig-izleyici-") && y.includes("restore-keys: ig-izleyici-"));
   assert.match(y, /- name: Instagram abunəçi artımı\n\s+if: \$\{\{ !cancelled\(\) \}\}\n\s+continue-on-error: true/);
   assert.ok(y.includes("run: node .github/scripts/ig-artim.cjs"));
 });

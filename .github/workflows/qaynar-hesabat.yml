@@ -73,7 +73,8 @@ jobs:
         run: node .github/scripts/qaynar-hesabat.cjs
       # Sahib (2026-12-01): «Bugün Instagramda abunə olan yoxdur. Hər gün var idi. Səbəb?» — gündəlik və PR-da tam cədvəl (ig-artim.cjs).
       # Ölçü xətası işi qırmızı etmir: cədvəldə yazılır.
-      # İzləyici sayının öz tarixçəsi: Meta gündəlik artımı (follower_count) 100-dən az izləyicili hesaba vermir.
+      # İzləyici sayının öz tarixçəsi (yalnız oxu; ig-izleyici.yml hər 2 saatdan bir yazır): Meta gündəlik artımı (follower_count)
+      # 100-dən az izləyicili hesaba vermir.
       - name: İzləyici tarixçəsi (keş)
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         continue-on-error: true
@@ -90,13 +91,6 @@ jobs:
           IG_USER_ID: ${{ vars.IG_USER_ID }}
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
         run: node .github/scripts/ig-artim.cjs
-      - name: İzləyici tarixçəsini saxla
-        if: github.event_name != 'pull_request' && !cancelled() && hashFiles('.ig-izleyici/tarix.json') != ''
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        continue-on-error: true
-        with:
-          path: .ig-izleyici
-          key: ig-izleyici-${{ github.run_id }}
       - name: Nəticə (artefakt, 30 gün)
         if: github.event_name != 'pull_request' && !cancelled()
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
