@@ -740,7 +740,7 @@ class ReelAnswerTest(unittest.TestCase):
             with mock.patch.dict(xy.os.environ, {"GEMINI_API_KEY": "k"}), mock.patch.object(xy, "ask_gemini", side_effect=fake):
                 self.assertEqual(xy.pick_reels([tamir, gs], 6), [tamir["id"], gs["id"]], "növbədəki videolar seçimə qatılmır")
                 self.assertEqual(len(sent), 1, "bir sorğu: seçim və bal birlikdə")
-                self.assertIn("Qiymətləndir:\n- id 2127478102569668781, hesab", sent[0])
+                self.assertIn("cəmi 2 video, hamısı cavabda olmalıdır):\n- id 2127478102569668781, hesab", sent[0])
                 self.assertIn("baxış 82385: Çində torpaqsız çiyələk", sent[0])
                 self.assertIn("baxış 900000: Raw highlights", sent[0], "izahı olmayan sətirdə paylaşımın mətni")
                 self.assertEqual(xy.MARAQ_BAL, {tamir["id"]: {"mq": 4, "ms": "faydalı usta işi"}, gs["id"]: {"mq": 3, "ms": "adi məşq"},
@@ -781,6 +781,13 @@ class ReelAnswerTest(unittest.TestCase):
         self.assertIn("MARAQ_NOVBE[:] = maraq_novbe(reels, now) if az else []", src, "AZ_MARAQ=0: bal da soruşulmur")
         self.assertIn('or az != doc.get("az") or balli:', src, "yalnız bal dəyişəndə də növbə faylı yazılır")
         self.assertEqual(src.count("ask_gemini(REELS_PROMPT"), 1, "bal üçün ayrıca sorğu yoxdur")
+        # 2026-12-01, canlıda: model seçim etməyəndə və edəndə də «Qiymətləndir» siyahısını buraxdı (0/60), seçdiyi 10 videonun hamısına 4 verdi.
+        self.assertNotIn("Uyğun video yoxdursa boş siyahı qaytar.", p, "boş seçim balları buraxmağa icazə deyil")
+        for word in ("yalnız «Qiymətləndir» videolarının balları olur", "HƏR BİRİ üçün (heç birini\nburaxmadan)", "ƏKSƏRİYYƏTİ 3 alır", "beş videodan birinə"):
+            self.assertIn(word, p, word)
+        wf = (ROOT / ".github" / "workflows" / "x-yazici.yml").read_text(encoding="utf-8")
+        self.assertIn("AZ_MARAQ_CEKI: ${{ vars.AZ_MARAQ_CEKI }}", wf, "sənəddəki tənzimləmə dəyişəni yazıcıya çatır")
+        self.assertIn("AZ_MARAQ: ${{ vars.AZ_MARAQ }}", wf)
         self.assertEqual(xy.maraq_ceki({}), {"1": 0.000001, "2": 0.001, "3": 1, "4": 1000, "5": 1000000})
 
     def test_cut_answer_keeps_the_whole_items(self):

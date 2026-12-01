@@ -488,6 +488,23 @@ class AzBalTest(unittest.TestCase):
         self.assertEqual(huge[rows[0]["id"]], xm.AZ_Z_HED[1])
         self.assertEqual(self.z(rows, {"m": {"xeber": 0.000000001}})[rows[0]["id"]], xm.AZ_Z_HED[0])
 
+    def test_a_partly_rated_window_does_not_reorder_anything(self):
+        """2026-12-01, canlıda: yeni seçilən 10 videonun hamısı 4 bal aldı, növbədəki 944 video balsız qaldı — 8–70 min baxışlı on video
+        «Çox baxılan»da milyonluqlardan önə keçdi. Pillə yalnız 48 saatlıq pəncərənin ən azı 80%-i qiymətləndiriləndə işləyir."""
+        az = {**self.AZ, "mq": {"1": 0.000001, "2": 0.001, "3": 1, "4": 1000, "5": 1000000}}
+        rows = [self.fox(i, mq=4) for i in range(1, 4)] + [self.fox(i) for i in range(4, 11)]
+        self.assertEqual(xm.mq_ehate(rows, self.NOW), 0.3)
+        self.assertEqual(set(self.z(rows, az).values()), {1.1}, "əhatə 30%: bal yığılır, sıraya təsir etmir")
+        for r in rows[3:8]:
+            r["mq"] = 3
+        self.assertEqual(xm.mq_ehate(rows, self.NOW), 0.8)
+        out = self.z(rows, az)
+        self.assertEqual((out[rows[0]["id"]], out[rows[4]["id"]], out[rows[9]["id"]]), (1100.0, 1.1, 1.1), "əhatə 80%: pillə işləyir")
+        # Pəncərədən köhnə sətirlər əhatəyə sayılmır (onlar bir də qiymətləndirilmir).
+        old = [event(50 + i, self.NOW - datetime.timedelta(hours=60), v=400000) for i in range(20)]
+        self.assertEqual(xm.mq_ehate(rows + old, self.NOW), 0.8)
+        self.assertEqual(xm.mq_ehate([], self.NOW), 0.0)
+
     def test_the_site_row_carries_the_weight_but_not_the_direction_name(self):
         out = xm.reels(self.NOW, path=self.write([self.fox(1, ist="qeza", mq=4, ms="polis anı")], self.AZ))
         self.assertEqual(out[0]["z"], 1.87)
@@ -500,7 +517,7 @@ class AzBalTest(unittest.TestCase):
         az = {**self.AZ, "mq": {"1": 0.000001, "2": 0.001, "3": 1, "4": 1000, "5": 1000000}}
         rows = [self.fox(1, mq=5), self.fox(2, mq=4), self.fox(3, mq=3), self.fox(4, mq=2), self.fox(5, mq=1), self.fox(6)]
         out = self.z(rows, az)
-        self.assertEqual([out[r["id"]] for r in rows], [1100000.0, 1100.0, 1.1, 0.0011, 0.0000011, 1.1], "balsız video 3 kimi sayılır")
+        self.assertEqual([out[r["id"]] for r in rows], [1100000.0, 1100.0, 1.1, 0.0011, 0.0000011, 1.1], "balsız video 3 kimi sayılır (əhatə 5/6)")
         # Sıra (lent.js top: baxış × z × √nisbət): 82 min baxışlı 5-lik video 4 mln baxışlı 4-lükdən öndədir.
         self.assertGreater(82000 * out[rows[0]["id"]], 4000000 * 3.16 * out[rows[1]["id"]])
         self.assertGreater(100000 * out[rows[1]["id"]], 2000000 * 3.16 * out[rows[2]["id"]])
