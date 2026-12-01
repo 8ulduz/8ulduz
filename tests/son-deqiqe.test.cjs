@@ -141,6 +141,7 @@ function fakeNet() {
   const calls = [], res = body => ({ ok: true, status: 200, json: async () => body, text: async () => JSON.stringify(body) });
   const f = async (u, init = {}) => {
     calls.push({ u: String(u), init }); const s = String(u);
+    if (s.includes("/v1beta/decisions")) return res({ answers: { hadise: { noul: 0.95 }, deyil: { noul: 0.1 } } });
     if (s.includes("/posts?fields=id")) return res({ data: Array.from({ length: 60 }, (_, i) => ({ id: "p" + i })) });   // lentin 24 saatı: 60 post
     if (s.includes("sendPhoto")) return res({ ok: true, result: { message_id: 9, date: Math.floor((NOW + 20000) / 1000), chat: { id: -1, username: "sekkizulduz_az" } } });
     if (s.includes("fields=access_token")) return res({ access_token: "PAGE", instagram_business_account: { id: "IG1" } });
@@ -154,7 +155,7 @@ function fakeNet() {
   };
   return { f, calls };
 }
-const ENV = { TELEGRAM_BOT_TOKEN: "TGSECRET", FB_PAGE_ID: "1", FB_PAGE_TOKEN: "FBSECRET" };
+const ENV = { TELEGRAM_BOT_TOKEN: "TGSECRET", FB_PAGE_ID: "1", FB_PAGE_TOKEN: "FBSECRET", GEMINI_API_KEY: "GKEY" };
 
 test("son-dəqiqə: posting logs the delay from when the site showed it, the Instagram card budget is shared with traffic, link posts are marked", async () => {
   const a = xeber("Yevlaxda avtobus yük maşını ilə toqquşub, xəsarət alanlar var", { n: 8 }), { f, calls } = fakeNet(), logs = [];
@@ -208,7 +209,7 @@ test("son-dəqiqə: the news job checks its own local file every 20 s without ne
   const so = fs.readFileSync(path.join(root, ".github/workflows/social.yml"), "utf8");
   assert.ok(so.indexOf("son-deqiqe.cjs social-isaret .social/posted.json") > so.indexOf("cache/restore") && so.indexOf("son-deqiqe.cjs social-isaret") < so.indexOf("- name: Paylaş\n"), "link postlarından əvvəl");
   const src = fs.readFileSync(path.join(root, ".github/scripts/son-deqiqe.cjs"), "utf8").replace(/^\/\/.*$/gm, "");
-  assert.ok(!/gemini|ffmpeg/i.test(src), "Gemini, ffmpeg yoxdur");
+  assert.ok(!/ffmpeg/i.test(src) && src.includes("gemini-decision-1"), "ffmpeg yoxdur; dil modeli yalnız semantik qapıda (Decision API)");
 });
 
 test("son-dəqiqə: a card needs a concrete subject (name, place, body); if the summary is missing it comes from the source page (no Gemini); a foreign story found there is dropped", async () => {
@@ -253,4 +254,27 @@ test("son-dəqiqə: the same kind of event in the same place within 6 hours is o
   assert.ok(SD.secim([xeber("Kürdəmirdə maşınlar toqquşdu - Xəsarət alan var")], NOW, st, o()).post, "7 saat sonra yeni hadisə ola bilər");
   const z = bos(); z.posts.push({ t: NOW - 3600e3, id: "z", topic: null, yer: "meksi", nov: "felaket" });
   assert.ok(!SD.secim([xeber("Şamaxı-Ağsu sərhədində zəlzələ olub")], NOW, z, o()).post, "fəlakət 2 saatda bir");
+});
+
+test("son-dəqiqə: the last gate is semantic — the Decision API (event minus non-event ≥ 0.45), a Gemini yes/no as fallback, and no card when neither answers", async () => {
+  const a = xeber("Bakıda binada yanğın baş verib, bir nəfər xəsarət alıb", { n: 3 });
+  const post = { t: NOW, a, title: a.title, sum: "Yanğın söndürülüb.", say: 3 };
+  const ans = (h, d) => async u => (String(u).includes("/v1beta/decisions") ? { ok: true, json: async () => ({ answers: { hadise: { noul: h }, deyil: { noul: d } } }) } : { ok: false, json: async () => ({}) });
+  const gem = cav => async u => (String(u).includes("/v1beta/decisions") ? { ok: false, status: 429, json: async () => ({ error: { message: "quota" } }) }
+    : { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: cav }] } }] }) });
+  const E = { GEMINI_API_KEY: "GKEY" };
+  let r = await SD.semantikQapi(post, E, ans(0.95, 0.1)); assert.ok(r.kecir); assert.match(r.izah, /Decision hadisə 0\.95 − qeyri-hadisə 0\.10 = 0\.85 ≥ 0\.45/);
+  r = await SD.semantikQapi(post, E, ans(0.94, 0.52)); assert.ok(!r.kecir, "0,42 < 0,45 (məs. «… qaçan sürücü tutulub»)");
+  r = await SD.semantikQapi(post, E, ans(0.03, 0.97)); assert.ok(!r.kecir, "FHN müraciəti: 0,027 − 0,967");
+  r = await SD.semantikQapi(post, E, gem("YES")); assert.ok(r.kecir); assert.match(r.izah, /Decision cavab vermədi; ehtiyat gemini-flash-lite-latest: YES/);
+  r = await SD.semantikQapi(post, E, gem("NO")); assert.ok(!r.kecir);
+  r = await SD.semantikQapi(post, E, async () => { throw new Error("şəbəkə"); }); assert.ok(!r.kecir); assert.match(r.izah, /cavab vermədi — kart getmir/);
+  r = await SD.semantikQapi(post, {}, ans(0.95, 0.1)); assert.ok(!r.kecir, "açar yoxdur — kart getmir");
+  assert.ok((await SD.semantikQapi(post, { SON_DEQIQE_SEMANTIK: "0" }, ans(0, 1))).kecir, "söndürmə açarı");
+  // gonder: rədd olunan namizəd paylaşılmır, açar jurnala düşmür
+  const logs = [], calls = [];
+  const f = async (u, i) => { calls.push(String(u)); return ans(0.2, 0.9)(u, i); };
+  const res = await SD.gonder({ articles: [a], now: NOW, state: {}, env: ENV, f, log: s => logs.push(s), renderFn: async p => p.map(() => Buffer.from("j")), nowFn: () => NOW });
+  assert.match(logs.join("\n"), /semantik qapı — Decision hadisə 0\.20 − qeyri-hadisə 0\.90 = -0\.70 < 0\.45[\s\S]*keçmədi — semantik qapı/);
+  assert.equal(res.state.posts.length, 0); assert.ok(!calls.some(u => /sendPhoto|photos/.test(u))); assert.ok(!logs.join("\n").includes("GKEY"));
 });

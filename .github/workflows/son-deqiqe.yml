@@ -85,6 +85,10 @@ jobs:
           KART_LENT_PAYI: ${{ vars.KART_LENT_PAYI }}
           SON_DEQIQE_FB_N: ${{ vars.SON_DEQIQE_FB_N }}
           SON_DEQIQE_GORDU: ${{ inputs.gordu }}
+          # Semantik son qapı (Gemini Decision API, ayrıca pulsuz pay; alınmasa ehtiyat model, o da alınmasa kart getmir).
+          SON_DEQIQE_SEMANTIK: ${{ vars.SON_DEQIQE_SEMANTIK }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SON_DEQIQE_VACIB_BAL: ${{ vars.SON_DEQIQE_VACIB_BAL }}
           SON_DEQIQE_MIN_BAL: ${{ vars.SON_DEQIQE_MIN_BAL }}
           SON_DEQIQE_COK_VACIB: ${{ vars.SON_DEQIQE_COK_VACIB }}
