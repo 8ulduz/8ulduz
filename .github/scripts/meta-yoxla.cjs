@@ -128,6 +128,8 @@ async function check({ env = process.env, f = fetch, now = Date.now() } = {}) {
       const p = `${encodeURIComponent(m.id)}/insights`;
       const plays = await metric(p, IG_PLAYS, PT), reach = plays.e && /\(#(10|200)\)/.test(plays.e) ? plays : await metric(p, IG_REACH, PT);
       out.ig.push({ id: m.id, time: m.timestamp || "", title: String(m.caption || "").split("\n")[0].slice(0, 80), link: m.permalink || "",
+        // Keçid sətri (2026-12-01: profil keçidi sayta aparır — mətnin dəqiqliyi canlıda görünsün): «Ətraflı: …», «Daha çox: …», «🗺 …».
+        kecid: String(m.caption || "").split("\n").map(l => l.trim()).find(l => /^(Ətraflı|Daha çox|🗺)/.test(l))?.slice(0, 120) || "",
         plays: plays.v, reach: reach.v, likes: m.like_count ?? null, comments: m.comments_count ?? null,
         error: plays.v == null && reach.v == null ? plays.e || reach.e : "" });
     }
@@ -184,6 +186,8 @@ function report(out) {
   };
   table("Facebook Reels", out.fb);
   table("Instagram Reels", out.ig);
+  const kecid = out.ig.filter(x => x.kecid).slice(0, 3);
+  if (kecid.length) L.push("", "Instagram mətnində keçid sətri (son videolar):", "", ...kecid.map(x => `- ${day(x.time)}: «${x.kecid.replace(/\|/g, "/")}»`));
   return masker(out.keys)(L.join("\n")) + "\n";
 }
 
