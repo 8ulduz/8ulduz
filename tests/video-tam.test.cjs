@@ -78,14 +78,14 @@ test("tam: overlay finding, the pre-montage check and the render are wired to th
   await VO.tap("k.mp4", { env: {}, tam: true, deps: { statik: (f, o) => { got.statik = o; return { qutular: [] }; }, gemini: async (f, o) => { got.gemini = o.tam; return { qutular: [], uzler: [] }; } } });
   assert.deepEqual(got.statik, { tam: true });
   assert.equal(got.gemini, true);
-  // Montajdan əvvəlki yoxlama: 6 kadr bütün 88 s-dən (adi klip — 3 kadr ilk 59 s-dən).
+  // Montajdan əvvəlki yoxlama: ilk kadr (0,3 s) + 6 kadr bütün 88 s-dən (adi klip — ilk kadr + 3 kadr ilk 59 s-dən).
   const vaxt = async (tam) => { let v = null; await VO.onYoxla("k.mp4", {}, 88, { env: { GEMINI_API_KEY: "g" }, tam, deps: { kadrlar: (f, t) => { v = t; return []; } } }); return v; };
-  assert.deepEqual(await vaxt(true), [8.8, 22.9, 37, 51, 65.1, 79.2]);
-  assert.deepEqual(await vaxt(false), [11.8, 29.5, 47.2]);
+  assert.deepEqual(await vaxt(true), [0.3, 8.8, 22.9, 37, 51, 65.1, 79.2]);
+  assert.deepEqual(await vaxt(false), [0.3, 11.8, 29.5, 47.2]);
   const sv = read(".github/scripts/sosial-video.cjs"), vx = read(".github/scripts/video-xeber.cjs"), vo = read(".github/scripts/video-ortuk.cjs");
   assert.match(sv, /tam = MV\.tamKlip\(JSON\.parse\(fs\.readFileSync\(path\.join\(args\.dir, "xeber\.json"\)/);
   assert.match(sv, /await tapFn\(file, \{ env, log, tam \}\)/);
-  assert.match(sv, /await onFn\(file, plan, olcu\.dur, \{ env, log, tam \}\)/);
+  assert.match(sv, /await onFn\(file, plan, olcu\.dur, \{ env, log, tam, planOf \}\)/);
   assert.match(vo, /\(deps\.kadrlar \|\| M\.kadrlar\)\(file, \{ tam \}\)/);
   assert.match(vx, /if \(tamK\) \{ p\.tam = true; p\.tamMax = TAM_MAX_S; p\.min_s = p\.klip_s;/);
   assert.match(vx, /const butov = p\.tam && tl\.klipBas < 0\.05;/);

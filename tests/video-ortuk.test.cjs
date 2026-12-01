@@ -283,7 +283,7 @@ test("ortuk: the OCR gate — an empty or broken answer is asked once more and t
   // Montajdan əvvəl: bizim yazı hələ yoxdur — səhnədən başqa oxunan hər yazı yaddır, boş kadr keçir.
   const plan = { file: "k.mp4", w: 720, h: 1280, cx: 0.5, d: 1, ortuk: "", yamaq: [] }, sor = j => ({ kadrlar: () => [Buffer.from("a")], kadrSor: async () => ({ j }) });
   assert.match((await VO.onYoxla("k.mp4", plan, 17.8, { env, deps: sor({ kadrlar: [kadr(1, [{ metn: "Tanınmış azərbaycanlı aktyor", box: [700, 100, 760, 900] }])] }) })).gecmir,
-    /yad örtük qalıb: bizim olmayan yazı «Tanınmış azərbaycanlı aktyor»; yer: aşağıda; kadr 1 3\.6 s/);
+    /yad örtük qalıb: bizim olmayan yazı «Tanınmış azərbaycanlı aktyor»; yer: aşağıda; kadr 1 0\.3 s/);   // kadr 1 — ilk kadr (iş 46712808036, TMZ)
   assert.deepEqual(await VO.onYoxla("k.mp4", plan, 17.8, { env, deps: sor({ kadrlar: [kadr(1, [{ metn: "STOP", box: [300, 300, 340, 400], sehne: true }])] }) }), { ok: true, say: { bizim: 0, sehne: 1 } });
 });
 
@@ -413,4 +413,22 @@ test("ortuk: an overlay sitting on a face is not «cleaned» — the clip is ref
   const g = spawnSync(process.execPath, [path.resolve(".github/scripts/video-ortuk.cjs"), "yoxla", path.join(dir, "video.mp4"), path.join(dir, "video.json")], { env: { ...process.env, GEMINI_API_KEY: "", GITHUB_OUTPUT: "" }, encoding: "utf8" });
   assert.equal(g.status, 1, g.stdout + g.stderr);
   assert.match(g.stdout, /təmizləmə yaması üzün üstündədir \(kanal_adi «BEANYMAN SPORTS»\); video heç bir şəbəkəyə getmir/);
+});
+
+// TMZ (koordinator, 2026-12-01; iş 46712808036): sağ yuxarıdakı «MrBeast's "Drive Around Earth in Lamborghini, Keep It"» yazısı klip boyu
+// idi; montajdan əvvəlki yoxlama kadrı ortadan (cx 0,5) kəsdiyi üçün görmədi, montajın ağıllı kəsimi sağa sürüşdü, son qapı 0,3 s-də tutdu.
+test("ortuk: the pre-montage check looks at the first frame too and crops every moment where the montage will (smart crop), not the middle", async () => {
+  const cekilen = [];
+  const planOf = t => ({ cx: t < 1 ? 0.85 : 0.5 });
+  const r = await VO.onYoxla("tmz.mp4", { cx: 0.5 }, 25.1, { env: { GEMINI_API_KEY: "g" }, planOf,
+    deps: { cek: (t, pl) => { cekilen.push([t, pl.cx]); return Buffer.from("k"); },
+      kadrSor: async () => ({ j: { kadrlar: [{ kadr: 1, yazilar: [{ metn: "MrBeast's \"Drive Around Earth in Lamborghini, Keep It\"", box: [60, 700, 160, 980], sehne: false }] }] } }) } });
+  assert.deepEqual(cekilen, [[0.3, 0.85], [5, 0.5], [12.6, 0.5], [20.1, 0.5]], "ilk kadr + 3 kadr, hər birinin öz kəsimi");
+  assert.match(r.gecmir, /yad örtük qalıb: .*MrBeast's "Drive Around/);
+  assert.match(r.gecmir, /kadr 1 0\.3 s/);
+  // planOf xəta versə ortadakı plan qalır (yoxlama dayanmır).
+  const c2 = [];
+  await VO.onYoxla("k.mp4", { cx: 0.5 }, 20, { env: { GEMINI_API_KEY: "g" }, planOf: () => { throw new Error("ffmpeg"); },
+    deps: { cek: (t, pl) => { c2.push(pl.cx); return Buffer.from("k"); }, kadrSor: async () => ({ yox: "Gemini cavab vermir" }) } });
+  assert.deepEqual(c2, [0.5, 0.5, 0.5, 0.5]);
 });

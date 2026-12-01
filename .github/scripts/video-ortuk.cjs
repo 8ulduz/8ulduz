@@ -579,13 +579,19 @@ async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch
 const ON_PROMPT = OCR_PROMPT.replace("{kontekst}", `Kadrlar başqa müəllifin videosundandır; videoya sonradan əlavə olunmuş loqo, su nişanı
 və yazılar silinib (bulanıq yamaq) və ya kadrdan kəsilib. Kadrın aşağısındakı düz tünd zolaq (panel) bizimdir.`).replace("{nisan}", "");
 // tam (bütöv klip, ≤ 120 s): 6 kadr bütün pəncərədən — kadrlar arası ~20 s qalır.
-async function onYoxla(file, plan, dur, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {}, tam = false } = {}) {
-  const VX = require("./video-xeber.cjs");
-  const P = tam ? require("./video-menbe.cjs").TAM_PENCERE_S : 59;
-  const vaxtlar = (tam ? [0.1, 0.26, 0.42, 0.58, 0.74, 0.9] : [0.2, 0.5, 0.8]).map(k => Math.round(Math.min(dur, P) * k * 10) / 10);
-  const kadrlar = deps.kadrlar || (() => vaxtlar.map(t => spawnSync("ffmpeg", ["-v", "error", "-ss", String(t), "-i", file,
-    "-filter_complex", `${VX.clipFilter({ ...plan, d: 0.5 }, 0)};[c0]scale=540:-2[o]`, "-map", "[o]", "-frames:v", "1", "-q:v", "4", "-f", "image2", "-c:v", "mjpeg", "pipe:1"],
-  { maxBuffer: 16 << 20, timeout: 60000 }).stdout).filter(b => b?.length));
+// İlk kadr (KADR_ILK_S) və montajın kəsim yeri (koordinator, 2026-12-01; iş 46712808036, TMZ — sağ yuxarıdakı «MrBeast's "Drive Around
+// Lamborghini…» yazısı klip boyu idi: bu yoxlama kadrı ortadan (cx 0,5) kəsib yazını görmədi, montajın ağıllı kəsimi isə sağa sürüşdü və
+// son qapı onu örtük kadrında, 0,3 s-də tutdu). planOf(t): həmin anın kəsimi montajdakı kimi (focusOf: t ətrafındakı 4 s-in hərəkəti).
+async function onYoxla(file, plan, dur, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {}, tam = false, planOf = null } = {}) {
+  const VX = require("./video-xeber.cjs"), M = require("./video-menbe.cjs");
+  const P = tam ? M.TAM_PENCERE_S : 59;
+  const vaxtlar = [Math.min(M.KADR_ILK_S, dur / 4), ...(tam ? [0.1, 0.26, 0.42, 0.58, 0.74, 0.9] : [0.2, 0.5, 0.8]).map(k => Math.min(dur, P) * k)]
+    .map(t => Math.round(t * 10) / 10);
+  const planAt = t => { try { return (planOf && planOf(t)) || plan; } catch { return plan; } };
+  const cek = deps.cek || ((t, pl) => spawnSync("ffmpeg", ["-v", "error", "-ss", String(t), "-i", file,
+    "-filter_complex", `${VX.clipFilter({ ...pl, d: 0.5 }, 0)};[c0]scale=540:-2[o]`, "-map", "[o]", "-frames:v", "1", "-q:v", "4", "-f", "image2", "-c:v", "mjpeg", "pipe:1"],
+  { maxBuffer: 16 << 20, timeout: 60000 }).stdout);
+  const kadrlar = deps.kadrlar || (() => vaxtlar.map(t => cek(t, planAt(t))).filter(b => b?.length));
   // «return await» — kvota dəftəri (gemini-say.cjs) məqsədi asinxron çağırış zəncirindən tapır; təkrar cəhd də «montajdan əvvəl» sayılsın.
   return await yoxla(file, { env, fetch: f, log, vaxtlar, prompt: ON_PROMPT, bizim: [], deps: { ...deps, kadrlar } });
 }
