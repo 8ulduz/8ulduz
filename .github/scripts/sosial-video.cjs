@@ -1038,7 +1038,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     }
     // Sərt qapı (koordinator, 2026-12-01; Instagram postumuzu sildi — iş 46454436500, İzmir): uşaqlara zorakılıq haqqında xəbərdən video
     // hazırlanmır, kadra baxmadan (video-qayda.cjs usaqZorakiliq; bütün yollar — faylsız şəkilli/kart videosu da).
-    const usq = x && env.QADAGA !== "0" ? VQ.usaqZorakiliq(x.title, x.text, x.summary, x.esli?.metn) : "";
+    const usq = x && env.QADAGA !== "0" ? VQ.qadaganMetn(x.title, x.text, x.summary, x.esli?.metn, x.izah) : "";
     if (!x || (!(trk?.redd || usq) && (!file || !fs.existsSync(file)))) return x;
     const olcu = trk?.redd || usq ? null : olcuFn(file);
     let redd = trk?.redd || usq || (olcu && olcu.dur < KLIP_MIN_S ? `klip ${Math.round(olcu.dur * 10) / 10} s — videonun ən azı ${VX.MIN_S} s-i olmalıdır, klip təkrarlanmır` : "");

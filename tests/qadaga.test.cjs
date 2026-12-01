@@ -65,6 +65,20 @@ test("qadağa: the montage refuses a child-violence story whatever path it came 
   await assert.rejects(V.render({ ...fixture, title: "İzmirdə autizmli uşaqlara qarşı zorakılıq kameralara düşdü" }, "/yoxdur/v.mp4", { policy: () => "", cats: [], log: () => {} }), /sərt qapı: xəbər uşaqlara zorakılıq haqqındadır/);
   const fs = require("fs"), path = require("path"), src = f => fs.readFileSync(path.join(__dirname, "..", ".github/scripts", f), "utf8");
   assert.match(src("video-ortuk.cjs"), /require\("\.\/qadaga\.cjs"\)\.sekiller\(jpg/, "son qapı hazır kadrları Decision-dan keçirir");
-  assert.match(src("sosial-video.cjs"), /VQ\.usaqZorakiliq\(x\.title, x\.text, x\.summary, x\.esli\?\.metn\)/, "seçim (ortukluSec): bütün yollar");
+  assert.match(src("sosial-video.cjs"), /VQ\.qadaganMetn\(x\.title, x\.text, x\.summary, x\.esli\?\.metn, x\.izah\)/, "seçim (ortukluSec): bütün yollar");
+});
+
+// Qan qadağası və azyaşlının ölümü (koordinator, 2026-12-01; iş 46177716154 — «Siyəzəndə kanala düşən 13 yaşlı məktəblinin meyiti tapıldı»
+// FB, IG, YouTube və TikTok-a getdi; sahibin qan qadağasının sözləri yalnız X yolunda işləyirdi).
+test("qadağa: the blood ban words and a minor's death stop a video on every path; an adult's accident and a rescued child pass", async () => {
+  const fs = require("fs"), path = require("path"), src = f => fs.readFileSync(path.join(__dirname, "..", ".github/scripts", f), "utf8");
+  assert.match(VQ.qadaganMetn("Siyəzəndə kanala düşən 13 yaşlı məktəblinin meyiti tapıldı"), /azyaşlının ölümü haqqındadır \(«məktəblinin» \+ «meyiti»\)/);
+  assert.match(VQ.qadaganMetn("Lənkəranda avtomobil 10 yaşlı uşağı vuraraq öldürüb"), /azyaşlının ölümü/);
+  assert.match(VQ.qadaganMetn("Başlıq", "Hadisə yerində qanlı izlər qalıb."), /qan qadağası: «qanlı»/);
+  assert.match(VQ.qadaganMetn("Kişinin cəsədi çaydan çıxarılıb"), /qan qadağası: «cəsəd/);
+  assert.match(VQ.qadaganMetn("İzmirdə autizmli uşaqlara qarşı zorakılıq kameralara düşdü"), /uşaqlara zorakılıq/, "əvvəlki qayda qalır");
+  for (const t of ["Bakıda yol qəzasında sürücü həlak olub", "Ölkədə uşaqların sayı artıb", "Körpənin həyatı xilas edildi", "Uşaq bağçasında yanğın baş verib"]) assert.equal(VQ.qadaganMetn(t), "", t);
+  const V = require("../.github/scripts/video-xeber.cjs"), fixture = require("./fixtures/video-xeber.json");
+  await assert.rejects(V.render({ ...fixture, title: "Siyəzəndə kanala düşən 13 yaşlı məktəblinin meyiti tapıldı" }, "/yoxdur/v.mp4", { policy: () => "", cats: [], log: () => {} }), /sərt qapı: xəbər azyaşlının ölümü haqqındadır/);
   assert.match(src("video-sekil.cjs"), /QD\.bal\(jpg\[i\]/, "şəkilli video: hər şəkil");
 });
