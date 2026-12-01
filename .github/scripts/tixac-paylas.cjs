@@ -332,6 +332,18 @@ function sebekeler(env = process.env, f = globalThis.fetch) {
       const src = (img?.images || []).sort((a, b) => (b.width || 0) - (a.width || 0))[0]?.source || "";
       return { ok: true, at, id: j.id, post: j.post_id || "", src, link: j.post_id ? `https://www.facebook.com/${j.post_id}` : "" };
     },
+    // Silmə (son-deqiqe.cjs: xəbər saytdan çıxarılanda kart da silinir). Bot kanalda öz mesajını 48 saat silə bilir; Instagram media
+    // silməyi API ilə hər hesabda verməyə bilər — cavab olduğu kimi jurnala gedir (hekayə onsuz da 24 saatda düşür).
+    async telegramSil(chatId, msg) {
+      const r = await f(`${tg}deleteMessage`, { method: "POST", headers: { "content-type": "application/json" }, signal: AbortSignal.timeout(20000),
+        body: JSON.stringify({ chat_id: chatId, message_id: msg }) }), j = await json(r);
+      return j?.ok ? { ok: true } : { ok: false, error: errOf(j, r) };
+    },
+    async metaSil(id) {
+      if (!(await this.prepare())) return { ok: false, error: "açar yoxdur" };
+      const r = await f(`${root}${encodeURIComponent(id)}?access_token=${encodeURIComponent(fb.token)}`, { method: "DELETE", signal: AbortSignal.timeout(20000) }), j = await json(r);
+      return j?.success ? { ok: true } : { ok: false, error: errOf(j, r) };
+    },
     async facebookEdit(p, message) {
       const r = await form(encodeURIComponent(p.fb.post), { message }), j = await json(r);
       return j?.success ? { ok: true } : { ok: false, error: errOf(j, r) };

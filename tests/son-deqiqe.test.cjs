@@ -17,27 +17,31 @@ function xeber(title, { n = 6, deq = 12, category = "cemiyyet", summary = "Hadis
 const o = (env = {}) => SD.ayarlar(env);
 const bos = () => SD.oxuVeziyyet({}, NOW);
 
-test("son-dəqiqə: a fresh Azerbaijani incident that 5 sites wrote within 20 minutes becomes a Telegram + story card; the Facebook feed only for the biggest events without a coming video", () => {
+test("son-dəqiqə: one site is enough (owner 2026-12-01); a card goes to Telegram, the story and the Facebook feed unless a real video is coming", () => {
   const a = xeber("Yevlaxda avtobus yük maşını ilə toqquşub, xəsarət alanlar var");
   const s = SD.secim([a, xeber("Bakıda yeni park açılıb", { n: 7, summary: "Parkda uşaqlar üçün meydança və velosiped yolu var." })], NOW, bos(), o());
   assert.equal(s.post.a.id, a.id); assert.equal(s.post.nov, "qeza");
-  assert.deepEqual(s.post.nets, ["telegram", "hekaye"], "sahib 2026-11-30: kart köməkçidir — hekayə və Telegram");
-  assert.equal(s.post.say, 6);
-  assert.deepEqual(SD.secim([xeber("Yevlaxda iki avtobus toqquşub", { n: 8 })], NOW, bos(), o()).post.nets, ["telegram", "hekaye", "facebook"], "8 sayt: ən vacib — Facebook lentinə də");
+  assert.deepEqual(s.post.nets, ["telegram", "hekaye", "facebook"], "FB həddi 1 sayt; lentdə 10% payı paylaşanda yoxlanır");
+  assert.equal(s.post.say, 6); assert.equal(s.post.bal, 10, "6 sayt + ağır (xəsarət) 3 + Azərbaycan 1");
+  const tek = SD.secim([xeber("Bakıda binada yanğın baş verib, bir nəfər xəsarət alıb", { n: 1 })], NOW, bos(), o());
+  assert.ok(tek.post, "tək saytlı ağır hadisə kartdır"); assert.equal(tek.post.say, 1); assert.equal(tek.post.bal, 5);
   assert.deepEqual(SD.secim([xeber("Yevlaxda iki avtobus toqquşub - VİDEO", { n: 8 })], NOW, bos(), o()).post.nets, ["telegram", "hekaye"], "videolu mənbə: real kadrlı video lentə gedəcək, kart yox");
 });
 
-test("son-dəqiqə: few sites, an old signal, official events, the President section, ads, forecasts, previews and foreign politics are not cards", () => {
+test("son-dəqiqə: a plain one-site story, an old signal, official events, the President section, ads, forecasts, previews and foreign politics are not cards", () => {
   const yox = (a, why) => assert.ok(!SD.secim([a], NOW, bos(), o()).post, why);
-  yox(xeber("Yevlaxda iki avtomobil toqquşub", { n: 4 }), "4 sayt");
+  yox(xeber("Çempionunun mülkü yandı", { n: 1, summary: "Mülk tamamilə yanıb. Yanğının səbəbi araşdırılır." }), "tək sayt, ağır deyil: bal 2 < 3");
   yox(xeber("Yevlaxda iki avtomobil toqquşub", { deq: 60 }), "siqnal 15 dəqiqədən köhnə");
   yox(xeber("Nazir Yevlaxda sərgi ilə tanış olub, forum keçirilib"), "rəsmi tədbir");
   yox(xeber("Bakıda qəza olub", { category: "prezident" }), "Prezident bölməsi");
   yox(xeber("Avtomobil yanğını sığortasına endirim kampaniyası başladı"), "reklam");
   yox(xeber("Sabahın havası: leysan və sel gözlənilir"), "proqnoz");
+  yox(xeber("Leysan, şimşək, qar - Azərbaycanda hava pisləşəcək"), "proqnoz (gələcək zaman)");
   yox(xeber("“Qarabağ” bu gün “Sabah”a qarşı oynayacaq"), "oyun anonsu");
   yox(xeber("Qaraheybət faciəsindən 5 il ötür"), "ildönümü");
   yox(xeber("Ukrayna Rusiyanın neft obyektini vurub, yanğın baş verib"), "xarici müharibə");
+  yox(xeber("Donetskdə hücumlar: Ölən və yaralananlar var"), "xarici şəhər");
+  yox(xeber("“Mançester Siti” “Arsenal”la heç-heçə etdi"), "xarici futbol");
   yox(xeber("Yevlaxda qəzada xəsarət alan 17 nəfərin adı - YENİLƏNDİ"), "davam xəbəri (böyük İ ilə)");
   yox(xeber("Ağır qəza baş verdi - 10 nəfər yaralandı", { summary: "Türkiyənin Elazığ vilayətində baş verən yol qəzasında 10 nəfər xəsarət alıb. Mikroavtobusla minik avtomobili toqquşub." }), "xarici hadisə (ölkə xülasədə)");
   assert.equal(SD.secim([xeber("Meksikada güclü zəlzələ baş verdi")], NOW, bos(), o()).post.nov, "felaket", "xaricdə təbii fəlakət olar");
@@ -46,21 +50,65 @@ test("son-dəqiqə: few sites, an old signal, official events, the President sec
   assert.match(SD.secim([xeber("Bakıda qəza olub")], NOW, bos(), o({ SON_DEQIQE: "0" })).yox, /söndürülüb/);
 });
 
-test("son-dəqiqə: one card per event — posted ids, the same topic and the same place within 3 hours are skipped; caps hold", () => {
+test("son-dəqiqə: one card per event; caps hold and near them only the most important goes (second card of an hour, night, the day's pace, half the day, Telegram)", () => {
   const a = xeber("Kürdəmirdə qaz partlayışı evi külə döndərdi"), st = bos();
   const s = SD.secim([a], NOW, st, o());
   st.posts.push({ t: NOW - 30 * 60e3, id: a.id, topic: null, yer: SD.yer(s.post.title), nov: s.post.nov });
   assert.ok(!SD.secim([xeber("Kürdəmirdə evdə partlayış olub, iki ailə küçədə qalıb")], NOW, st, o()).post, "eyni yer, eyni növ, 3 saat");
   const ids = bos(); ids.ids[a.id] = NOW - 60e3;
   assert.ok(!SD.secim([a], NOW, ids, o()).post);
+  const adi = () => xeber("Lənkəranda iki avtomobil toqquşub", { n: 2, summary: "Hadisə yerinə polis əməkdaşları gəlib. Araşdırma aparılır." });   // bal 3
+  const boyuk = () => xeber("Lənkəranda avtobus aşıb, ölənlər var", { n: 7 });   // bal 10
   const gap = bos(); gap.posts.push({ t: NOW - 5 * 60e3, id: "x" });
-  assert.match(SD.secim([xeber("Lənkəranda iki avtomobil toqquşub")], NOW, gap, o()).yox, /son kart 5 dəq əvvəl/);
+  assert.match(SD.secim([adi()], NOW, gap, o()).yox, /son kart 5 dəq əvvəl/);
+  const bir = bos(); bir.posts.push({ t: NOW - 20 * 60e3, id: "x" });
+  assert.match(SD.secim([adi()], NOW, bir, o()).yox, /bu saat kart var — yalnız ən vacib \(bal 3 < 7\)/);
+  assert.ok(SD.secim([boyuk()], NOW, bir, o()).post, "saatın 2-ci kartı: vacib hadisə");
   const hour = bos(); for (let i = 1; i <= 3; i++) hour.posts.push({ t: NOW - i * 15 * 60e3, id: "h" + i });
-  assert.match(SD.secim([xeber("Lənkəranda iki avtomobil toqquşub")], NOW, hour, o()).yox, /saatlıq hədd/);
+  assert.match(SD.secim([boyuk()], NOW, hour, o()).yox, /saatlıq hədd/);
+  const gece = Date.parse("2026-11-30T23:00:00Z"), kay = x => ({ ...x, publishedAt: new Date(Date.parse(x.publishedAt) + gece - NOW).toISOString(), alts: x.alts.map(y => ({ ...y, publishedAt: new Date(Date.parse(y.publishedAt) + gece - NOW).toISOString() })) });
+  const gx = kay(adi());
+  assert.match(SD.secim([gx], gece, SD.oxuVeziyyet({}, gece), o()).yox, /gecə — yalnız ən vacib/, "Bakı 03:00");
+  const temp = bos(); temp.gun["2026-11-30"] = { post: 8 };
+  assert.match(SD.secim([adi()], NOW, temp, o()).yox, /günün tempi \(8\/7 saat 15:00-da\)/, "15:00-da büdcə 12-nin 7-si (07–23 bərabər)");
+  assert.ok(SD.secim([boyuk()], NOW, temp, o()).post, "tempodan qabağa çox vacib (bal ≥ 9) keçir");
   const day = bos(); day.gun["2026-11-30"] = { post: 12 };
-  assert.match(SD.secim([xeber("Lənkəranda iki avtomobil toqquşub")], NOW, day, o()).yox, /gündəlik hədd/);
-  const tg = bos(); tg.gun["2026-11-30"] = { post: 2, telegram: 5 };
-  assert.deepEqual(SD.secim([xeber("Lənkəranda iki avtomobil toqquşub")], NOW, tg, o()).post.nets, ["hekaye"], "Telegram gündə 5");
+  assert.match(SD.secim([boyuk()], NOW, day, o()).yox, /gündəlik hədd/);
+  const tg = bos(); tg.gun["2026-11-30"] = { post: 2, telegram: 2 };
+  assert.deepEqual(SD.secim([adi()], NOW, tg, o()).post.nets, ["hekaye", "facebook"], "Telegram-ın 3-cü kartından sonra yalnız vacib");
+  const tg5 = bos(); tg5.gun["2026-11-30"] = { post: 2, telegram: 5 };
+  assert.deepEqual(SD.secim([boyuk()], NOW, tg5, o()).post.nets, ["hekaye", "facebook"], "Telegram gündə 5");
+});
+
+test("son-dəqiqə: a card whose story leaves the site (editorial removal, dead source link, the rule now rejects it) is deleted from Telegram, Facebook and the story once", async () => {
+  const p = { t: NOW - 600e3, id: "aaaaaaaaaaaaaaa1", ids: ["aaaaaaaaaaaaaaa1", "aaaaaaaaaaaaaaa2"], urls: ["https://report.az/x"], title: "Bakıda yanğın", a: { title: "Bakıda yanğın", summary: "" }, tg: { chat: -1, msg: 7 }, fb: "1_2", igId: "M9" };
+  assert.equal(SD.silinmeli(p, { removed: { k: { ids: ["aaaaaaaaaaaaaaa2"] } } }, () => false), "redaksiya xəbəri saytdan çıxarıb");
+  assert.equal(SD.silinmeli(p, { dead: ["https://report.az/x"] }, () => false), "mənbədə xəbər silinib (ölü keçid)");
+  assert.equal(SD.silinmeli(p, {}, x => x.title === "Bakıda yanğın"), "saytın qaydası indi rədd edir");
+  assert.equal(SD.silinmeli(p, { removed: {}, dead: [] }, () => false), "");
+  const calls = [], f = async (u, init = {}) => { calls.push({ u: String(u), m: init.method || "GET" }); return { ok: true, status: 200, json: async () => (String(u).includes("fields=access_token") ? { access_token: "P" } : String(u).includes("deleteMessage") ? { ok: true } : { success: true }) }; };
+  const logs = [];
+  const r = await SD.gonder({ articles: [], now: NOW, state: { posts: [p] }, lent: { removed: { k: { ids: ["aaaaaaaaaaaaaaa1"] } } }, env: ENV, f, log: s => logs.push(s), renderFn: async x => x.map(() => Buffer.from("j")) });
+  assert.match(logs.join("\n"), /son-dəqiqə: SİLİNDİ — Bakıda yanğın: redaksiya xəbəri saytdan çıxarıb → telegram ✓ · facebook ✓ · instagram hekayə ✓/);
+  assert.ok(calls.some(c => c.u.includes("deleteMessage")) && calls.filter(c => c.m === "DELETE").length === 2);
+  assert.equal(r.state.posts[0].silindi.sebeb, "redaksiya xəbəri saytdan çıxarıb"); assert.equal(r.state.gun["2026-11-30"].silindi, 1);
+  const logs2 = [];
+  await SD.gonder({ articles: [], now: NOW, state: r.state, lent: { removed: { k: { ids: ["aaaaaaaaaaaaaaa1"] } } }, env: ENV, f, log: s => logs2.push(s), renderFn: async x => x.map(() => Buffer.from("j")) });
+  assert.ok(!logs2.join("\n").includes("SİLİNDİ"), "bir dəfə");
+});
+
+test("son-dəqiqə: the news job's check prints the candidate and, once, «sil:<id>» when that story is removed from the site", () => {
+  const os = require("node:os"), { spawnSync } = require("node:child_process");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sd-")), lent = path.join(dir, "l.json"), mem = path.join(dir, "m.json");
+  const now = Date.now(), t0 = now - 8 * 60e3, title = "Yevlaxda iki avtobus toqquşub, xəsarət alanlar var";
+  const a = { id: "abcdefabcdef0001", title, summary: "Hadisə yerinə təcili yardım cəlb olunub. Araşdırma aparılır.", category: "cemiyyet", lang: "az", source: "Report", sourceUrl: "https://report.az/y", publishedAt: new Date(t0).toISOString(), alts: [] };
+  const run = () => spawnSync(process.execPath, [path.join(root, ".github/scripts/son-deqiqe.cjs"), "yoxla", lent, mem], { encoding: "utf8" }).stdout;
+  fs.writeFileSync(lent, JSON.stringify({ articles: [a] }));
+  const h = new Date(now + 4 * 3600e3).getUTCHours();
+  if (h < 7) return;   // gecə yalnız ən vacib (bal ≥ 7) — bu tək saytlı nümunə gündüz yoxlanır
+  assert.equal(run(), a.id); assert.equal(run(), "", "30 dəqiqə təkrar yoxdur");
+  fs.writeFileSync(lent, JSON.stringify({ articles: [], removed: { k: { ids: [a.id], urls: [] } } }));
+  assert.equal(run(), `sil:${a.id}`); assert.equal(run(), "", "silmə bir dəfə");
 });
 
 test("son-dəqiqə: the card shows the site’s title, the fullest whole-sentence summary and our logo, no source line; no scene photo for deaths and injuries, a portrait for an obituary", () => {
@@ -111,7 +159,7 @@ test("son-dəqiqə: posting logs the delay from when the site showed it, the Ins
   const r = await SD.gonder({ articles: [a], now: NOW, gordu: NOW - 5000, state: {}, env: ENV, f, log: s => logs.push(s), renderFn: async p => p.map(() => Buffer.from("j")), nowFn: () => (clock += 1000) });
   const log = logs.join("\n");
   assert.ok(!/TGSECRET|FBSECRET/.test(log));
-  assert.match(log, /son-dəqiqə: 15:50 Yevlaxda avtobus .* \(8 sayt, siqnal 15:42\) → telegram ✓ 25 s · instagram hekayə ✓ \d+ s · facebook ✓ \d+ s/);
+  assert.match(log, /son-dəqiqə: 15:50 Yevlaxda avtobus .* \(8 sayt, siqnal 15:38\) → telegram ✓ 25 s · instagram hekayə ✓ \d+ s · facebook ✓ \d+ s/);
   assert.equal(calls.find(c => c.u.includes("sendPhoto")).init.body.get("disable_notification"), null, "gündüz bildirişlə");
   assert.deepEqual(r.state.gun["2026-11-30"], { post: 1, telegram: 1, facebook: 1, hekaye: 1 });
   assert.equal(r.state.posts[0].fb, "1_2"); assert.ok(r.state.posts[0].ig);

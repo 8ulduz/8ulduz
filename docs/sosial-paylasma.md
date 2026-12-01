@@ -75,20 +75,29 @@ Sahibin sözü: «Niyə 30 dəq və 3 saat? Bu qəbuledilməzdir. Bunu əvvəl r
 
 - **Necə işə düşür:** xəbər işinin arxa plan döngüsü (`pipeline.sh` `son_deqiqe_loop`) hər 20 saniyədə dəqiqəlik kanala gedən yerli faylı (`latest.az.json`) yoxlayır. Bu yoxlama şəbəkəsizdir, 0,1–0,2 s çəkir və sürətli dövrədən ayrıdır. Namizəd varsa `son-deqiqe.yml` başlayır. İş lenti `live` budağından oxuyur, seçimi təkrar yoxlayır, kartı çəkir (başsız Chrome, Gemini və ffmpeg yoxdur) və paylaşır. Vəziyyət `son-deqiqe` budağındadır.
 - **Hansı xəbər:**
-  - eyni hadisəni 20 dəqiqə içində ən azı 5 fərqli sayt yazıb (`SON_DEQIQE_N`, `SON_DEQIQE_DEQ`), siqnal 15 dəqiqədən köhnə deyil (`SON_DEQIQE_YAS_DEQ`);
+  - 1 sayt bəs edir (sahib, 2026-12-01: «Son dəqiqə 1 sayt versə də olar»; əvvəl 20 dəqiqədə 5 sayt idi — `SON_DEQIQE_N`); siqnal (ilk xəbər) 15 dəqiqədən köhnə deyil (`SON_DEQIQE_YAS_DEQ`);
+  - vaciblik balı: sayt sayı (ən çox 6) + ağır hadisə (ölüm, yaralanma, 3) + təbii fəlakət (3) + Azərbaycan (1). Bal 3-dən azdırsa kart deyil (`SON_DEQIQE_MIN_BAL`): tək saytlı adi xəbər («Çempionunun mülkü yandı») getmir;
   - növ: qəza, yanğın, partlayış, təbii fəlakət, ordu, tanınmış adamın vəfatı, yerli idmanın nəticəsi;
   - xaricdən yalnız təbii fəlakət;
   - getməyənlər: rəsmi tədbir, protokol, Prezident bölməsi, reklam və elan, proqnoz, oyun anonsu, ildönümü, davam xəbəri («vəziyyəti açıqlanıb», «adları»);
-  - Azərbaycan hadisəsi birincidir;
+  - bir neçə namizəd varsa balı yüksək olan birincidir (sonra Azərbaycan, sonra təzə);
   - eyni hadisəyə bir kart: xəbərləri, mövzusu, eyni yerdə eyni növ hadisə 3 saat;
   - saytın qaydası (qırmızı xətt 2), media qaydası və dil qapısının deterministik hissəsi başlığa və xülasəyə tətbiq olunur;
   - qan qadağası: ölüm, yaralanma, qətl xəbərində hadisə yerinin şəkli göstərilmir. Tanınmış adamın vəfatında (nekroloq) onun portreti olar (koordinator, 2026-12-01).
 - **Kartın mətni:** saytdakı başlıq və xülasə. Xülasə hadisənin bütün xəbərlərindən deterministik seçilir: yalnız tam cümlələr (ən azı 4 söz), ən çox 260 simvol, ən dolğunu birinci, dil qapısından (say qapısı da) keçən. «… xəbər verir ki» kimi istinad cümlələri çıxır. Uyğun cümlə yoxdursa xülasə sətri olmur (2026-12-01-in ilk kartında tək «Müğənni» sözü idi). Kartda və post mətnində mənbə/kredit sətri yoxdur (sahib, 2026-11-29: «bizdən başqa heç bir hesabda olmur»); mənbə keçidləri saytın xəbər səhifəsində qalır.
-- **Ölçü (27–30 noyabr arxivi):** bu süzgəcdən gündə 12–30 xəbər keçərdi. Bu yuxarı həddir: arxivdə alt mənbələrin vaxtı saxlanmır, real «20 dəqiqədə 5 sayt» siqnalı daha azdır. Kart həddi saatda 3 (`SON_DEQIQE_SAATDA`), gündə 12 (`SON_DEQIQE_GUNDE`), aralarında 10 dəqiqə (`SON_DEQIQE_ARA_DEQ`).
+- **Həddlər:** saatda 3 (`SON_DEQIQE_SAATDA`), gündə 12 (`SON_DEQIQE_GUNDE`), aralarında 10 dəqiqə (`SON_DEQIQE_ARA_DEQ`). Limitə yaxınlaşanda yalnız ən vacib gedir:
+  - saatın 2-ci və 3-cü kartı, gecə (Bakı 00–07) və günün yarısından sonrası üçün bal ən azı 7 olmalıdır (`SON_DEQIQE_VACIB_BAL`);
+  - gün boyu tempo: 07–23 arası büdcə bərabər paylanır (10:00-da ~3, 15:00-da ~7, 18:00-da ~9), tempodan qabağa yalnız bal ≥ 9 keçir (`SON_DEQIQE_COK_VACIB`);
+  - Telegram: ilk 2 kartdan sonra yalnız bal ≥ 7.
+- **Ölçü (27–30 noyabr arxivi, 1 sayt həddi, 5 dəqiqəlik addım):**
+  - növ süzgəcindən keçən xəbər gündə 13–24 hadisədir (həddsiz, bal ≥ 3);
+  - həddlərlə gündə 8–12 kart (28.11 — 12, 29.11 — 8, 30.11 — 9), gün boyu yayılmış; Telegram-a 3 gündə 15;
+  - əvvəlki «15 istiqamət» süzgəci ilə tək mənbədə gündə 51–92 namizəd olardı.
+- **Silmə (tək mənbə səhv çıxa bilər):** kartın xəbəri saytdan çıxarılsa kart avtomatik silinir: Telegram mesajı, Facebook postu, Instagram hekayəsi. Səbəblər: redaksiyanın silinənlər siyahısı (lentin `removed`-i), mənbədə ölü keçid (`dead`, 404/410), saytın qaydası xəbəri indi rədd edir. Xəbər işinin döngüsü öz başlatdığı hadisəni 48 saat izləyir və silinəndə işi `sil` girişi ilə başladır; iş səbəbi özü yoxlayır. Jurnal: `son-dəqiqə: SİLİNDİ — <başlıq>: <səbəb> → telegram ✓ · facebook ✓ · instagram hekayə …`. Instagram API-nin hekayəni silməyə icazə verib-verməməsi cavabda görünür; hekayə onsuz da 24 saatda düşür.
 - **Hara gedir:**
   - Telegram: gündə ən çox 5 (`SON_DEQIQE_TG_GUNDE`), 23:00–08:00 arası səssiz. Gecə də işləyir.
   - Instagram hekayəsi: kartlara (tıxac + son dəqiqə) 24 saatda ən çox 36 (`IG_KART_24`).
-  - Facebook səhifəsi: yalnız ən vacib hadisə — siqnalda ən azı 8 sayt (`SON_DEQIQE_FB_N`). Hadisənin videolu mənbəyi varsa kart Facebook-a getmir: real kadrlı videonu video işi hazırlayır və lentə o gedir. Lent payı tıxacla ortaqdır, 10%-dən az qalmalıdır. Postda kart, başlıq, xülasə, xəbərin `www.8ulduz.az/<nömrə>` keçidi və səhifə keçidi var.
+  - Facebook səhifəsi: 1 saytdan (`SON_DEQIQE_FB_N`, 2026-12-01-dən; lent payı 10% qoruyur). Hadisənin videolu mənbəyi varsa kart Facebook-a getmir: real kadrlı videonu video işi hazırlayır və lentə o gedir. Lent payı tıxacla ortaqdır, 10%-dən az qalmalıdır. Postda kart, başlıq, xülasə, xəbərin `www.8ulduz.az/<nömrə>` keçidi və səhifə keçidi var.
   - Instagram lentinə kart getmir (sahib, 2026-11-30: kart köməkçidir, lentdə 90%-dən çox real kadrlı video).
 - **Təkrar yoxdur:** `social.yml` kartla getmiş xəbərləri link postlarının yaddaşına yazır (`son-deqiqe.cjs social-isaret`). Eyni xəbər sonra Facebook, Telegram və Instagram-a link postu kimi ikinci dəfə getmir, Telegram-ın qaynar hadisəsi də getmir.
 - **Gecikmə:** hadisənin saytın canlı lentində göründüyü andan (döngünün gördüyü an) platformaya qədər ölçülür. Jurnal sətri: `son-dəqiqə: 15:50 <başlıq> (6 sayt, siqnal 15:42) → telegram ✓ 25 s · facebook ✓ … | saytda görünəndən`. `son-deqiqe.json`-da `gecikme`, işin xülasəsində median və ən pis hal.

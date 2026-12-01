@@ -11,6 +11,10 @@ on:
         description: Namizəd xəbərin nömrəsi (son_deqiqe_loop; yalnız jurnal üçün — seçimi iş özü təkrar edir)
         required: false
         default: ''
+      sil:
+        description: Saytdan çıxarılmış xəbərin nömrəsi (son_deqiqe_loop) — iş onun kartını silir (səbəbi özü yoxlayır)
+        required: false
+        default: ''
       gordu:
         description: Hadisənin saytın canlı lentində göründüyü an (ISO, UTC) — gecikmə ondan sayılır
         required: false
@@ -81,6 +85,9 @@ jobs:
           KART_LENT_PAYI: ${{ vars.KART_LENT_PAYI }}
           SON_DEQIQE_FB_N: ${{ vars.SON_DEQIQE_FB_N }}
           SON_DEQIQE_GORDU: ${{ inputs.gordu }}
+          SON_DEQIQE_VACIB_BAL: ${{ vars.SON_DEQIQE_VACIB_BAL }}
+          SON_DEQIQE_MIN_BAL: ${{ vars.SON_DEQIQE_MIN_BAL }}
+          SON_DEQIQE_COK_VACIB: ${{ vars.SON_DEQIQE_COK_VACIB }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
