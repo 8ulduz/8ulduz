@@ -119,6 +119,32 @@ test("az-maraq.yml: read-only, its own cache, the token only in the measuring st
   assert.ok(!/az-maraq/.test(read(".github/scripts/pipeline.sh") + read(".github/workflows/update.yml")));
 });
 
+test("az-maraq: X videos get the direction table with the profile's X coefficient; queue rows get the direction name once", () => {
+  const bos = AZ.oyren(anbar([]), { now: NOW, D });
+  const x = Object.fromEntries(D.lent.ceki.guclu.map(g => [g.ad, g.x || g.emsal]));
+  assert.deepEqual(bos.istx, x, "ölçü yoxdur: X istiqamət çəkisi profilin X əmsalıdır");
+  assert.ok(bos.istx.qeza > bos.ist.qeza, "qəza: X-də 1,7, xəbərdə 1,5");
+  // Növbə faylı: izahı olan və istiqaməti yazılmamış sətirlərə ad; boş ad da yazılır (bir də yoxlanmır); izahsız sətir toxunulmur.
+  const { istiqamet } = require("../.github/scripts/video-dil.cjs");
+  const doc = { v: 1, items: [], reels: [
+    { id: "1", c: "MrBeast yarışmasında Lamborghini sürən iştirakçı motosikletlə toqquşub." },
+    { id: "2", c: "Usta laminat parketi səliqə ilə kəsir." },
+    { id: "3", c: "Polis oğurluq edən şəxsi saxlayıb.", ist: "" },
+    { id: "4" }, { id: "5", c: "  " }, null] };
+  assert.equal(AZ.istYaz(doc, D), 2);
+  assert.deepEqual(doc.reels.slice(0, 5).map(r => r.ist), ["qeza", "", "", undefined, undefined]);
+  assert.equal(doc.reels[0].ist, istiqamet(doc.reels[0].c, D, { x: true }).ad, "sosial seçimlə eyni funksiya");
+  assert.equal(AZ.istYaz(doc, D), 0, "ikinci dəfə heç nə yazılmır");
+  assert.equal(AZ.istYaz({ v: 1 }, D), 0);
+  // X yazıçısının iş axını: cədvəl keşdən yalnız oxunur, istiqamət addımı yazıdan sonra və göndərişdən əvvəldir, ikisi də işi dayandırmır.
+  const wf = read(".github/workflows/x-yazici.yml");
+  const keş = wf.indexOf("- name: Azərbaycan çəkiləri (yalnız oxu)"), yaz = wf.indexOf("- name: Yaz"), ist = wf.indexOf("- name: İstiqamət"), gonder = wf.indexOf("- name: Növbəni x-novbe budağına göndər");
+  assert.ok(keş > 0 && keş < yaz && yaz < ist && ist < gonder, "sıra: keş → yaz → istiqamət → göndər");
+  assert.ok(wf.slice(keş, yaz).includes("actions/cache/restore") && wf.slice(keş, yaz).includes("continue-on-error: true") && !wf.includes("actions/cache/save"));
+  assert.ok(wf.slice(ist, gonder).includes("continue-on-error: true") && wf.slice(ist, gonder).includes("node .github/scripts/az-maraq.cjs ist oz_x.json"));
+  assert.ok(!/FB_PAGE_TOKEN/.test(wf), "Meta açarı yazıcıya getmir");
+});
+
 test("az-maraq: the store survives a round trip and a broken file starts empty", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "az-maraq-")), f = path.join(dir, "olcu.json");
   assert.deepEqual(AZ.anbarOxu(f), { v: 1, videolar: {} });

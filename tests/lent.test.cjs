@@ -439,6 +439,40 @@ test('Videolent «Çox baxılan»: the last 48 hours by X view count, most watch
   assert.deepEqual(top([], NOW, []), []);
 });
 
+// Sahib 2026-12-01: «Çoxbaxılan seçimini də dəyişmək lazımdır. Dünyada çox izlənənlə Azərbaycanda çox izlənən fərqlidir». Bir bal, iki
+// istifadəçi (sosial X seçimi — video-dunya.cjs xNamizedler): bal = baxış × z × √(baxış ÷ hesabın medianı, 0,5–10). z — Azərbaycan çəkisi
+// (reels «z», oz_x.az_ceki): nəhəng hesabın adi videosu geri çəkilir, bizim tamaşaçının baxdığı mövzu və kiçik hesabın sıçrayışı önə keçir.
+test('Videolent «Çox baxılan»: the score is views × the Azerbaijan weight × √(views ÷ the account median) (owner 2026-12-01)', async () => {
+  const { top, mix, views } = await import(pathToFileURL(file).href);
+  const t = h => new Date(NOW - h * HOUR).toISOString();
+  const v = (u, a, hours, n, z, more = {}) => ({ u, key: u, n: a, a, m: 'idman', t: t(hours), v: n, ...(z === undefined ? {} : { z }), ...more });
+  // WWE adətən 2 mln yığır, TMZ 100 min: TMZ-nin 600 minliyi (6 dəfə) WWE-nin adi 2 mln-undan güclüdür.
+  const items = [v('wwe1', 'WWE', 10, 2000000), v('wwe2', 'WWE', 12, 2100000), v('wwe3', 'WWE', 14, 1900000),
+    v('tmz1', 'TMZ', 10, 100000), v('tmz2', 'TMZ', 12, 90000), v('tmz3', 'TMZ', 14, 110000), v('tmz-sicrayis', 'TMZ', 5, 900000)];
+  assert.deepEqual(top(items, NOW, []).map(x => x.u).slice(0, 4), ['tmz-sicrayis', 'wwe2', 'wwe1', 'wwe3'],
+    '900 min × √9 = 2,7 mln; WWE-nin 2 mln-luq videoları öz ortasındadır (× 1)');
+  // Azərbaycan çəkisi: eyni hesabın eyni baxışlı iki videosundan çəkisi böyük olan öndədir; çəki nəhəng hesabı da geri çəkə bilər.
+  const z = [v('nba', 'NBA', 10, 1500000, 0.5), v('nba2', 'NBA', 11, 1500000, 0.5), v('qeza', 'Xeber', 10, 600000, 1.9), v('qeza2', 'Xeber', 11, 600000, 1)];
+  assert.deepEqual(top(z, NOW, []).map(x => x.u), ['qeza', 'nba', 'nba2', 'qeza2'], '600 min × 1,9 = 1,14 mln > 1,5 mln × 0,5 = 750 min > 600 min');
+  assert.equal(views(z[0]), 1500000, 'kartdakı say X-in öz sayıdır: bal onu dəyişmir');
+  // Nisbət hədlidir: 0,5–10 (√ ilə 0,71–3,16). Bir videolu hesab öz medianıdır (× 1).
+  const hed = [v('a1', 'A', 5, 1000), v('a2', 'A', 5, 1000), v('a3', 'A', 5, 1000), v('a-nehenq', 'A', 5, 1000000), v('tek', 'B', 5, 3200000)];
+  assert.deepEqual(top(hed, NOW, []).map(x => x.u).slice(0, 2), ['tek', 'a-nehenq'], '1 mln × √10 = 3,16 mln < 3,2 mln × 1');
+  // Çəki yoxdursa, pozuqdursa və ya sıfır baxışda sıra pozulmur; öz video xəbərimiz əvvəlki kimi sonda.
+  for (const bad of [0, -2, NaN, 'çox', null]) assert.deepEqual(top([v('a', 'A', 5, 100, bad), v('b', 'B', 5, 200, bad)], NOW, []).map(x => x.u), ['b', 'a'], String(bad));
+  assert.deepEqual(top([v('sifir', 'A', 5, 0, 5), v('oz', '', 4, 100000, 5, { title: 'Öz video xəbərimiz' }), v('az', 'B', 5, 10)], NOW, []).map(x => x.u), ['az', 'sifir', 'oz']);
+  // Düsturun sabitləri sosial seçimlə eynidir (video-dunya.cjs): nisbət 0,5–10, kök.
+  const vd = fs.readFileSync(path.join(__dirname, '..', '.github/scripts/video-dunya.cjs'), 'utf8');
+  assert.ok(vd.includes('const nisbi = Math.min(10, Math.max(0.5, Number(x.v) / (hm[x.a] || 1)));') && vd.includes('Math.sqrt(nisbi)'), 'sosial seçimin düsturu dəyişibsə lent.js NISBET də dəyişsin');
+  assert.ok(fs.readFileSync(file, 'utf8').includes('NISBET = [0.5, 10]'));
+  // Adi lentin sırası (rank) çəkini işlədir.
+  const realNow = Date.now; Date.now = () => NOW;
+  try {
+    assert.deepEqual(mix([v('wwe', 'WWE', 5, 2000000, 0.4), v('qeza', 'Xeber', 5, 900000, 1.8)]).map(x => x.u), ['qeza', 'wwe']);
+    assert.deepEqual(mix([v('wwe', 'WWE', 5, 2000000), v('qeza', 'Xeber', 5, 900000)]).map(x => x.u), ['wwe', 'qeza']);
+  } finally { Date.now = realNow; }
+});
+
 test('Videolent «Çox baxılan»: a watched video never comes first here either; with the real feed shape nothing but the count decides (owner 2026-11-23, 2026-11-26)', async () => {
   const { top, list, markSeen, vkey } = await import(pathToFileURL(file).href);
   store();

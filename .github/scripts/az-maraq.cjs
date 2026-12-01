@@ -12,6 +12,7 @@
 //   m    X videosunun mövzusu (oz_x VIDEOLENT_QRUPLAR; əmsal: profil x.movzular) — X videolarının öz medianına nisbətən;
 //   a    X hesabı — mövzusunun çəkisindən artıq/əskik hissə (əmsal 1);
 //   ist  güclü istiqamət (profil lent.ceki.guclu; əmsal: emsal) — istiqamətsiz videolara nisbətən, bütün növlərdə;
+//   istx eyni ölçü, əl ilə əmsalı profilin X əmsalı ilə (x; yoxdursa emsal) — X videosunun «z» çəkisinə bu gedir;
 //   tur  videonun növü (xəbər, dünya, X, kanal, hesab …) — hamısının medianına nisbətən (əmsal 1).
 // Çıxış: .az-maraq/az-maraq.json (keşdə; x_yazici.py onu növbə faylına köçürür, saytın lenti və sosial X seçimi «z» əmsalını
 // oradan alır — oz_x.az_emsal), işin xülasəsi (cədvəllər) və artefakt.
@@ -104,7 +105,7 @@ function oyren(anbar, { now = Date.now(), gun = 7, D = dil() } = {}) {
   const qrup = (list, key) => { const g = new Map(); for (const v of list) { const k = key(v); if (k) { if (!g.has(k)) g.set(k, []); g.get(k).push(v); } } return g; };
   const setir = (list, xal) => ({ n: list.length, baxis: med(list.map(v => v.ig.views)), pay: med(list.map(pay).filter(p => p != null)),
     paylasim: list.reduce((s, v) => s + (v.ig.shares || 0) + (v.ig.saved || 0), 0), xal: hendesi(list.map(v => xal.get(v.id))) });
-  const out = { v: 1, at: new Date(now).toISOString(), gun, say: rows.length, m: {}, a: {}, ist: {}, tur: {}, cedvel: { m: [], a: [], ist: [], tur: [] } };
+  const out = { v: 1, at: new Date(now).toISOString(), gun, say: rows.length, m: {}, a: {}, ist: {}, istx: {}, tur: {}, cedvel: { m: [], a: [], ist: [], tur: [] } };
 
   // Növ: hamısının medianına nisbətən.
   const hamisi = xallar(rows);
@@ -119,6 +120,7 @@ function oyren(anbar, { now = Date.now(), gun = 7, D = dil() } = {}) {
   for (const g of D.re.guclu || []) {
     const list = istGr.get(g.ad) || [];
     out.ist[g.ad] = yuvarla(ceki(list.map(v => hamisi.get(v.id)), g.emsal, K.ist, adi));
+    out.istx[g.ad] = yuvarla(ceki(list.map(v => hamisi.get(v.id)), g.x || g.emsal, K.ist, adi));
     out.cedvel.ist.push({ ad: g.ad, ...setir(list, hamisi), emsal: g.emsal, ceki: out.ist[g.ad] });
   }
   // X: mövzu (profilin əmsalına çəkilir) və hesab (mövzusundan artıq/əskik hissə) — X videolarının öz medianına nisbətən.
@@ -152,6 +154,27 @@ function cedvel(o, { olcu = null } = {}) {
   return L.join("\n") + "\n";
 }
 
+// Növbə faylının (oz_x.json) qısa video sətirlərinə istiqamətin adı («ist»): izahı (c) olan və «ist»i hələ yazılmamış sətirlər.
+// Söz siyahısı sosial seçimlə eynidir (video-dil.cjs istiqamet, X əmsalı). Boş ad da yazılır: sətir hər işdə yenidən yoxlanmır.
+// Qaytarır: yazılan sətirlərin sayı. Saytın lenti çəkini bu addan tapır (oz_x.az_ceki); ad sayta getmir.
+function istYaz(doc, D = dil()) {
+  let n = 0;
+  for (const r of Array.isArray(doc?.reels) ? doc.reels : []) {
+    if (!r || typeof r !== "object" || typeof r.c !== "string" || !r.c.trim() || typeof r.ist === "string") continue;
+    r.ist = istiqamet(r.c, D, { x: true })?.ad || "";
+    n++;
+  }
+  return n;
+}
+function istFayl(file) {
+  const doc = JSON.parse(fs.readFileSync(file, "utf8"));
+  if (doc?.v !== 1) throw new Error("növbə faylı tanınmadı");
+  const n = istYaz(doc);
+  // Format x_yazici.py ilə eynidir (indent 2, ASCII-yə çevrilmir, sonda sətir sonu).
+  if (n) fs.writeFileSync(file, JSON.stringify(doc, null, 2) + "\n");
+  console.log(`az-maraq: istiqamət ${n} sətrə yazıldı`);
+}
+
 async function main() {
   const env = process.env, qovluq = env.AZ_MARAQ_QOVLUQ || ".az-maraq", now = Date.now();
   let state = {}, reels = [];
@@ -172,5 +195,6 @@ async function main() {
   fs.writeFileSync("az-maraq-hesabat.json", JSON.stringify({ ...o, olcu, x_hesabsiz: list.filter(v => v.tur === "x" && !v.a).length }, null, 1));
 }
 
-module.exports = { videolar, anbarOxu, olc, xallar, ceki, oyren, cedvel, xId, med, K, HED };
-if (require.main === module) main().catch(e => { console.error(`az-maraq: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });
+module.exports = { videolar, anbarOxu, olc, xallar, ceki, oyren, cedvel, istYaz, xId, med, K, HED };
+if (require.main === module && process.argv[2] === "ist") { try { istFayl(process.argv[3] || "oz_x.json"); } catch (e) { console.error(`az-maraq ist: ${String(e?.message || e).slice(0, 200)}`); process.exitCode = 1; } }
+else if (require.main === module) main().catch(e => { console.error(`az-maraq: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });

@@ -542,11 +542,30 @@ def refresh(reels, now, fetch=None):
     return [r for r in reels if r.get("id") not in drop]
 
 
+def az_cedvel(old, env=None):
+    """Azərbaycan çəkiləri (az-maraq.cjs-in cədvəli, iş axını onu keşdən AZ_MARAQ_FAYL-a qoyur) növbə faylının «az» açarı üçün:
+    saytın lenti bal əmsalını (oz_x.az_emsal) buradan hesablayır — xəbər axını heç nə soruşmur. AZ_MARAQ=0: cədvəl silinir (əmsal
+    yazılmır, sıra əvvəlki kimi). Fayl yoxdursa və ya pozulubsa əvvəlki cədvəl qalır."""
+    env = os.environ if env is None else env
+    if env.get("AZ_MARAQ") == "0":
+        return None
+    try:
+        doc = json.loads(pathlib.Path(env.get("AZ_MARAQ_FAYL") or ROOT / ".az-maraq" / "az-maraq.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return old
+    if not isinstance(doc, dict) or doc.get("v") != 1 or not isinstance(doc.get("m"), dict) or not doc["m"]:
+        return old
+    # ist: X videosunun istiqamət çəkiləri (öyrənənin «istx» cədvəli — əl ilə əmsalı profilin X əmsalıdır).
+    return {"at": str(doc.get("at") or ""), "m": doc["m"], **({"ist": doc["istx"]} if isinstance(doc.get("istx"), dict) and doc["istx"] else {}),
+            **{k: doc[k] for k in ("a", "y") if isinstance(doc.get(k), dict) and doc[k]}}
+
+
 def main():
     now = datetime.datetime.now(datetime.timezone.utc)
     baku = now.astimezone(BAKU)
     doc = json.loads((ROOT / "oz_x.json").read_text(encoding="utf-8"))
     rows = doc.get("items") or []
+    az = az_cedvel(doc.get("az"))
     # son həftənin videoları; usta işi bütün həftə qalır (oz_x.keep_reels)
     reels = xm.keep_reels(doc.get("reels") or [], now)
     floor = baku.date() - datetime.timedelta(days=MAX_AGE_DAYS)
@@ -631,8 +650,8 @@ def main():
         print(f"Növbəyə: {row['id']} @{row['handle']} — {row['title']}")
     new = kept + [r for r, _ in added]
     all_reels = reels + new_reels
-    if new != rows or all_reels != (doc.get("reels") or []):
-        new_doc = {"v": 1, "items": new, **({"reels": all_reels} if all_reels else {})}
+    if new != rows or all_reels != (doc.get("reels") or []) or az != doc.get("az"):
+        new_doc = {"v": 1, "items": new, **({"reels": all_reels} if all_reels else {}), **({"az": az} if az else {})}
         (ROOT / "oz_x.json").write_text(json.dumps(new_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
