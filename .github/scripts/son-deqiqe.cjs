@@ -64,7 +64,7 @@ const HADISE = new Set(["ordu", "qeza", "hava", "yerli_idman"]);
 const VEFAT = /vəfat|dünyasını dəyiş|həyatını itir|dəfn olun|son mənzil/iu;
 const FELAKET = /zəlzələ|təbii fəlakət|vulkan|tsunami|sunami|tornado|torpaq sürüşmə|daşqın|(?<!\p{L})sel(?:lər|ə|in|i)?(?!\p{L})/iu;
 // Hadisə deyil: proqnoz, anons (gələcək zaman), ildönümü, köhnə hadisənin «sirri», sual başlıq, «adları», «vəziyyəti açıqlanıb».
-const DEYIL = /\p{L}(?:acaq|əcək|acağı|əcəyi)(?!\p{L})|maarifləndir|il (?:ötür|keçir|sonra|əvvəl)|ildönüm|xatirə|anım|keçiriləcək|olacaq|gözlənilir|yağacaq|çəkəcək|qarşılaşacaq|bu gün|sabahın|proqnoz|qasırğası|vəziyyəti (?:açıqlan|məlum)|ad(?:ı|ları?)(?:\s|$|\s*-)|açıqlama|anası|atası|danışdı|yenilən|təfərrüat|\?\s*$/iu;
+const DEYIL = /\p{L}(?:acaq|əcək|acağı|əcəyi)(?!\p{L})|maarifləndir|müraciət|tövsiyə|çağırış|xəbərdarlıq ed|təhlükəsizliyinə dair|qaydalarına (?:əməl|riayət)|il (?:ötür|keçir|sonra|əvvəl)|ildönüm|xatirə|anım|keçiriləcək|olacaq|gözlənilir|yağacaq|çəkəcək|qarşılaşacaq|bu gün|sabahın|proqnoz|qasırğası|vəziyyəti (?:açıqlan|məlum)|ad(?:ı|ları?)(?:\s|$|\s*-)|açıqlama|anası|atası|danışdı|yenilən|təfərrüat|\?\s*$/iu;
 // İdman: yalnız nəticə.
 const NETICE = /qələbə|qalib|məğlub|heç-heçə|qazan|medal|çempion|finala|finalda|yüksəldi|vurdu|vurub|hesabla/iu;
 // Xarici hadisə (bölmə «dunya» və ya başlıqda xarici ölkə/şəhər): yalnız təbii fəlakət. Azərbaycan hadisəsi birincidir; xarici müharibə və
