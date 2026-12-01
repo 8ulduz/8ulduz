@@ -41,4 +41,59 @@ const metn = y => String(y?.metn || "").replace(/\s+/g, " ").trim().slice(0, YAZ
 // Yazı mətnə mənbə ola bilərmi (danışıq var və faktı daşıyacaq qədərdir).
 const danisiq = y => Boolean(y?.audio) && (y.soz || 0) >= DANISIQ.soz && (y.nitq_s || 0) >= DANISIQ.nitq_s && (y.dil_p || 0) >= DANISIQ.dil_p && metn(y).length >= DANISIQ.simvol;
 
-module.exports = { DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; } };
+// --- Tam tərcümə (sahib, 2026-12-01, proyektor videosu, iş 46590117336: «Axıra qədər bütün tərcümə verilməlidir ki, mənası olsun
+// videonun») ------------------------------------------------------------------------------------------------------------------------
+// Ölçü (29.11–01.12, xarici danışıqlı 23 video): mətn danışığın tərcüməsi deyil, 3–6 cümləlik xülasə idi — söz nisbəti median 79%, 13
+// videoda 90%-dən az (proyektor 32%: 94 sözlük rusca danışığa 30 söz); oxunuş 10,7 s, klip 51,5 s. İndi xarici danışığın (Whisper-in
+// dili lentin dili deyil) HƏR hissəsi (video_yazi.py hisseler: b, s, m — vaxtı ilə) mövcud mətn sorğusunun içində tərcümə olunur
+// (video-hesab.cjs metnYaz, video-dunya.cjs xMetn: ayrıca Gemini sorğusu yoxdur). Tərcümə dil, rəqəm və qayda yoxlamasından keçir,
+// danışığın ən azı TERCUME.ehate-sini (90%) əhatə etməlidir — yoxsa video getmir. Montaj (video-xeber.cjs) xeber.json «tercume»-ni
+// danışığın vaxtına bağlı altyazı kimi göstərir. Söndürmək: TERCUME_TAM=0.
+const TERCUME = { pencere_s: 59, ehate: 0.9, max: 40, soz: 3, dil_p: 0.5 };
+// Tərcümə lazımdır: səs var, xarici dildə ən azı 3 söz (qısa danışıq da tərcüməsiz qalmasın), dilin əminliyi 0,5.
+const xariciDanisiq = (y, D, env = process.env) => env.TERCUME_TAM !== "0" && Boolean(y?.audio) && Boolean(y?.dil) && y.dil !== (D?.lent?.dil || "az")
+  && (y.soz || 0) >= TERCUME.soz && (y.dil_p || 0) >= TERCUME.dil_p && seqmentler(y).length > 0;
+// Klipin göstərilən pəncərəsindəki (video-menbe.cjs KADR_PENCERE_S, 59 s) hissələr: [{ b, s, m }].
+function seqmentler(y, pencere = TERCUME.pencere_s) {
+  return (Array.isArray(y?.hisseler) ? y.hisseler : []).map(h => ({ b: Number(h?.b), s: Math.min(Number(h?.s), pencere), m: String(h?.m || "").replace(/\s+/g, " ").trim() }))
+    .filter(h => h.m && Number.isFinite(h.b) && Number.isFinite(h.s) && h.b < pencere && h.s > h.b).slice(0, TERCUME.max);
+}
+// Göstərişin parçası: qayda + nömrələnmiş hissələr. dil: lentin dili («Azərbaycan dilinə»).
+const TERCUME_QAYDA = `- "tercume": videodakı danışıq xarici dildədir ({kod}). Aşağıdakı nömrələnmiş hissələrin HƏR BİRİNİ {dil} tam tərcümə et: tamaşaçı
+  danışığın hamısını başa düşməlidir — mənanı tam ver, xülasə etmə, qısaltma, heç nə əlavə etmə. Hər hissə öz vaxtında ekranda altyazı
+  olacaq. Rəqəmi hissədə necə deyilibsə elə yaz, yeni rəqəm yazma. Hissə anlaşılmırsa (qırıq, səhv eşidilmiş sözlər) onun yerinə ""
+  yaz. Massivdə element sayı hissələrin sayına bərabər olsun.
+`;
+const tercumeQayda = (y, D) => TERCUME_QAYDA.replace("{kod}", String(y?.dil || "?")).replace("{dil}", D?.ssenari?.dil || "Azərbaycan dilinə");
+const tercumeBlok = segs => `\nDanışığın hissələri (vaxt saniyə ilə, tərcümə üçün):\n${segs.map((h, i) => `[${i + 1}] ${h.b.toFixed(1)}–${h.s.toFixed(1)}: ${h.m}`).join("\n")}\n`;
+const reqemler = s => (String(s || "").match(/\d+(?:[.,]\d+)*/g) || []).map(x => x.replace(/[.,](?=\d{3}\b)/g, "").replace(",", "."));
+const r2 = n => Math.round(n * 100) / 100;
+// Cavabın «tercume» massivi → { seqmentler: [{ b, s, az }], ehate } və ya { yox: səbəb }. dovre(text) → { text, why } — dil qapısı və
+// qayda yoxlaması (çağıran VS.dilDovresi ilə verir; hissələr «‖» ilə birləşir — dil qapısı sətir sonunu boşluğa çevirir —
+// düzəlişdən sonra yenə bölünür; say tutmursa video getmir).
+// kecirmi(text): dil qapısının yalnız yumşaq qeydi varmı (VS.dilQapi kecir) — düzəliş hissələri birləşdirəndə əvvəlki tərcümə qalır.
+async function tercumeYoxla(arr, segs, { dovre = async t => ({ text: t, why: "" }), kecirmi = () => false } = {}) {
+  if (!Array.isArray(arr) || arr.length !== segs.length) return { yox: `tərcümə hissələrin sayı tutmur (${Array.isArray(arr) ? arr.length : 0}/${segs.length})` };
+  let cem = 0, tutulan = 0;
+  const out = [];
+  for (const [i, h] of segs.entries()) {
+    const az = String(arr[i] ?? "").replace(/\s+/g, " ").trim(), d = h.s - h.b;
+    cem += d;
+    if (!az) continue;
+    const yeni = reqemler(az).filter(n => !reqemler(h.m).includes(n));
+    if (yeni.length) return { yox: `tərcümədə hissənin mənbəsində olmayan rəqəm: ${yeni.slice(0, 3).join(", ")} ([${i + 1}] ${h.m.slice(0, 60)})` };
+    tutulan += d;
+    out.push({ b: r2(h.b), s: r2(h.s), az });
+  }
+  const ehate = cem ? tutulan / cem : 0;
+  if (ehate < TERCUME.ehate) return { yox: `tərcümə danışığın ${Math.round(ehate * 100)}%-ni əhatə edir (ən az ${Math.round(TERCUME.ehate * 100)}%) — tərcüməsiz video getmir`, ehate: r2(ehate) };
+  const birge = out.map(x => x.az).join(" ‖ "), d = await dovre(birge);
+  if (d?.why) return { yox: `tərcümə yoxlamadan keçmədi: ${d.why}` };
+  const yeniler = String(d?.text ?? "").split("‖").map(x => x.trim()).filter(Boolean);
+  if (yeniler.length !== out.length && kecirmi(birge)) return { seqmentler: out, ehate: r2(ehate) };
+  if (yeniler.length !== out.length) return { yox: `tərcümənin dil düzəlişindən sonra hissələr tutmur (${yeniler.length}/${out.length})` };
+  return { seqmentler: out.map((x, i) => ({ ...x, az: yeniler[i] })), ehate: r2(ehate) };
+}
+
+module.exports = { DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; },
+  TERCUME, xariciDanisiq, seqmentler, tercumeQayda, tercumeBlok, tercumeYoxla };

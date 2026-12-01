@@ -724,3 +724,23 @@ test("qırmızı xətt: film footage — film, its case forms, kinofilm, kinostu
   for (const t of ["Bakıda iki avtomobil toqquşub — anbaan görüntü", "Hadisə anı kameraya alınıb", "Yanğın anı mobil telefonla lentə alınıb", "Oğurluq anı filmə alınıb", "Fil balası xilas edilib"])
     assert.equal(M.yayim({ title: t }, D), false, t);
 });
+
+// Tam tərcümə (sahib, 2026-12-01: «Axıra qədər bütün tərcümə verilməlidir»): X videosunun xarici danışığı da mətn sorğusunun içində,
+// hissə-hissə tərcümə olunur (video-yazi.cjs tercumeYoxla); düzəliş hissələri birləşdirsə və qeyd yumşaqdırsa əvvəlki tərcümə qalır.
+test("X: foreign speech segments ride in the same text request and come back as a full per-segment translation", async () => {
+  const VY = require("../.github/scripts/video-yazi.cjs");
+  const segs = [{ b: 0, s: 4, m: "We are live from the stadium." }, { b: 4, s: 9.5, m: "The crowd has been waiting for 2 hours." }];
+  const p = VD.xPromptOf("Stadionda azarkeşlər gözləyir", "Live from the stadium", "F1", undefined, "We are live from the stadium. The crowd has been waiting for 2 hours.", "en", segs);
+  assert.match(p, /"tercume": videodakı danışıq xarici dildədir \(en\)/);
+  assert.match(p, /\[2\] 4\.0–9\.5: The crowd has been waiting for 2 hours\./);
+  assert.match(p, /Yalnız JSON qaytar: \{"elave": "\.\.\.", "tercume": \["\.\.\.", "\.\.\."\]\}/);
+  assert.doesNotMatch(VD.xPromptOf("İzah", "Mətn", "F1"), /tercume/);
+  let r = await VY.tercumeYoxla(["Stadiondan canlı yayımdayıq.", "Azarkeşlər 2 saatdır gözləyir."], segs);
+  assert.deepEqual(r, { seqmentler: [{ b: 0, s: 4, az: "Stadiondan canlı yayımdayıq." }, { b: 4, s: 9.5, az: "Azarkeşlər 2 saatdır gözləyir." }], ehate: 1 });
+  r = await VY.tercumeYoxla(["Stadiondan canlı yayımdayıq.", "Azarkeşlər 3 saatdır gözləyir."], segs);
+  assert.match(r.yox, /mənbəsində olmayan rəqəm: 3/);
+  // Düzəliş hissələri birləşdirdi: qeyd yumşaqdırsa əvvəlki tərcümə, sərtdirsə video yoxdur.
+  const birlesdi = async () => ({ text: "Hamısı bir cümlədə.", why: "" });
+  assert.equal((await VY.tercumeYoxla(["A var.", "B var."], segs.map(h => ({ ...h, m: h.m.replace(/\d+/, "") })), { dovre: birlesdi, kecirmi: () => true })).seqmentler.length, 2);
+  assert.match((await VY.tercumeYoxla(["A var.", "B var."], segs.map(h => ({ ...h, m: h.m.replace(/\d+/, "") })), { dovre: birlesdi })).yox, /dil düzəlişindən sonra hissələr tutmur/);
+});
