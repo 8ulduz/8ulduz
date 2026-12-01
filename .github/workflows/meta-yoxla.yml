@@ -1,45 +1,33 @@
 name: Meta açarı və görünmə
-# Facebook/Instagram açarının sağlamlığı (etibarlılıq, müddət, icazələr, səhifədə hüquq) və paylaşımların görünməsi
-# (son Reels-in baxışı). Yalnız oxuyur, heç nə paylaşmır, main-ə və sayta yazmır. Qaydalar: .github/scripts/meta-yoxla.cjs,
-# qurulum: docs/sosial-video.md «Meta açarı: yoxlama və yeniləmə». Problem olsa iş qırmızı olur, səbəb işin xülasəsindədir.
-
+# MÜVƏQQƏTİ ÖLÇÜ BUDAĞI (claude/speed-hero-olc; birləşmir): sürət ölçüsündə slayd şəklinin iki yüklənməsi — URL-lər. Heç nə paylaşmır.
 on:
   workflow_dispatch:
-  schedule:
-    # Hər bazar ertəsi 09:23 (Bakı): açarın müddəti və ya icazəsi gözlənilmədən bitməsin.
-    - cron: "23 5 * * 1"
-  pull_request:
-    paths:
-      - .github/scripts/meta-yoxla.cjs
-      - .github/workflows/meta-yoxla.yml
-      - tests/meta-yoxla.test.cjs
-
 permissions:
   contents: read
-
-concurrency:
-  group: meta-yoxla-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   yoxla:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 1
-          sparse-checkout: |
-            .github/scripts/meta-yoxla.cjs
-            tests/meta-yoxla.test.cjs
-          sparse-checkout-cone-mode: false
-      - name: Test
-        run: node --test tests/meta-yoxla.test.cjs
-      - name: Açar və görünmə
+      - name: PR-ın nüsxəsi (eb2fc27, düşən iş 46599240839)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: eb2fc27160bce2784f44039449d2943729fab1ef
+          path: pr
+          fetch-depth: 1
+      - name: Ölç
         env:
-          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
-          IG_USER_ID: ${{ vars.IG_USER_ID }}
-          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
-          META_ROLE_MAX: ${{ vars.META_ROLE_MAX }}
-        run: node .github/scripts/meta-yoxla.cjs
+          SPEED_QUICK: "1"
+          SPEED_REPS: "3"
+          SPEED_COLD_ONLY: "1"
+        run: |
+          cp .github/scripts/speed.cjs pr/.github/scripts/speed.cjs
+          node .github/scripts/serve.cjs . 8080 &
+          node .github/scripts/serve.cjs pr 8081 &
+          sleep 1
+          CHROME="$(command -v google-chrome || command -v chromium)"
+          echo "=== main (indi)"; CHROME="$CHROME" node .github/scripts/speed.cjs http://localhost:8080/ --budget 2>&1 | grep -E 'SLAYD|slayd|^cold +ana' | head -40 || true
+          echo "=== PR eb2fc27"; CHROME="$CHROME" node pr/.github/scripts/speed.cjs http://localhost:8081/ --budget 2>&1 | grep -E 'SLAYD|slayd|^cold +ana' | head -40 || true
