@@ -145,3 +145,77 @@ test("sahib queue: in the automatic pick the item takes the world/X place after 
   assert.equal(SV.sahibMaxS(), VX.SAHIB_MAX_S);
   assert.equal(SV.sahibMaxS(), 116);
 });
+
+// Koordinator, 2026-12-01: «#1 (97,7 s) və #12 (103,1 s) … kəsmə yoxdur … Facebook-a bu iki klip Reels kimi yox, adi səhifə videosu kimi getsin».
+test("Facebook: a finished video longer than the Reels limit (90 s) goes up as a page video (/{page}/videos), a shorter one stays a Reel; VIDEO_FB_UZUN=0 skips it", async () => {
+  const env = { FB_PAGE_ID: "111", FB_PAGE_TOKEN: "ACAR-12345678", VIDEO_POLL_MS: "0", VIDEO_FB_WAIT_S: "0", VIDEO_FB_SERH: "0" };
+  const calls = [];
+  const f = async (u, o = {}) => { calls.push({ u: String(u), body: o.body }); return { ok: true, status: 200, json: async () => (/\/videos$/.test(u) ? { id: "9001" } : /video_reels/.test(u) ? { video_id: "77", success: true } : { success: true }) }; };
+  const fb = SV.networks(env).find(n => n.name === "facebook");
+  const x = { tur: "x", title: "Ağ-qara pişik hündür divara dəfələrlə dırmaşmağa çalışır", text: "Ağ-qara pişik.", sourceUrl: "https://x.com/a/status/1", duration: 101.4 };
+  const logs = [];
+  const r = await fb.post(x, Buffer.from("mp4"), f, s => logs.push(s));
+  assert.deepEqual([r.ok, r.id, r.link, r.sehife], [true, "9001", "https://www.facebook.com/111/videos/9001", true]);
+  assert.equal(calls[0].u, "https://graph-video.facebook.com/v27.0/111/videos");
+  assert.ok(calls[0].body instanceof FormData);
+  assert.equal(calls[0].body.get("published"), "true");
+  assert.ok(calls[0].body.get("source") instanceof Blob);
+  assert.ok(!calls.some(c => /video_reels/.test(c.u)));
+  assert.ok(logs.some(s => /video 101 s — Reels həddindən \(90 s\) uzundur, səhifə videosu kimi yükləndi/.test(s)), logs.join(" | "));
+  calls.length = 0;
+  const qisa = await fb.post({ ...x, duration: 58 }, Buffer.from("mp4"), f, () => {});
+  assert.equal(qisa.link, "https://www.facebook.com/reel/77");
+  assert.ok(calls.some(c => /video_reels/.test(c.u)) && !calls.some(c => /\/videos$/.test(c.u)));
+  const fb0 = SV.networks({ ...env, VIDEO_FB_UZUN: "0" }).find(n => n.name === "facebook");
+  assert.match((await fb0.post(x, Buffer.from("mp4"), f, () => {})).skip, /səhifə videosu söndürülüb/);
+  const sv = fs.readFileSync(path.join(root, ".github", "scripts", "sosial-video.cjs"), "utf8");
+  assert.match(sv, /duration: Number\(meta\.duration\) \|\| 0 \}, video, f, log\)/, "paylas uzunluğu video.json-dan verir");
+});
+
+// Bütöv klip (koordinator, 2026-12-01: «kəsmə yoxdur … axıradək»; audit-sosial #595 — montaj və ortukluSec xeber.json «tam»-ı oxuyur).
+test("owner's picks are whole clips: tam: true in xeber.json, speech transcribed and translated over the whole window, frame check over the whole window", async () => {
+  const M = require("../.github/scripts/video-menbe.cjs"), VY = require("../.github/scripts/video-yazi.cjs");
+  const TAM_S = Number(M.TAM_PENCERE_S) || VY.TERCUME.pencere_s;
+  // Kadr yoxlaması: tam klipdə kadrlar { tam: true } ilə və TAM_KADR_SAY qədər.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tam-")), arg = [];
+  const kadrlar = (f, o) => { arg.push(o); return []; };
+  const x = { metn: "paylasim", text: "Bir. İki.", gorunti: true, kadrCumle: true, tam: true, menbeVideo: { file: "menbe.mp4" } };
+  assert.deepEqual(await VD.xKadrYoxla(x, { dir, env: { GEMINI_API_KEY: "g" }, log: () => {}, deps: { kadrlar } }), { kecdi: "kadr yoxdur" });
+  await VD.xKadrYoxla({ ...x, tam: undefined }, { dir, env: { GEMINI_API_KEY: "g" }, log: () => {}, deps: { kadrlar } });
+  assert.deepEqual(arg, [{ tam: true }, undefined]);
+  // Danışığın yazısı və tərcümə pəncərəsi: yaz YAZI_SANIYE = pəncərə; 59 s-dən sonrakı hissə də tərcüməyə düşür.
+  const file = path.join(dir, "reels.json"), yazEnv = [], segs = [];
+  fs.writeFileSync(file, JSON.stringify({ items: [] }));
+  const hisseler = [{ b: 0, s: 30, m: "First part of the speech here." }, { b: 30, s: 58, m: "Second part of the speech here." }, { b: 58, s: 73, m: "Third part said at the very end." }];
+  await VD.xHazirla({ now: NOW, state: {}, env: { GEMINI_API_KEY: "g", VIDEO_YAZI: "1", X_ESLI_GOZLE_MS: "0" }, policy: () => false, dir, log: () => {}, file, sahib: { ...it("2127477400355422401"), dur: 74.3 },
+    deps: { xEsli: async () => "Ms. Rachel speaks about children and names in the classroom today", indir: async (u, f) => (fs.writeFileSync(f, "x"), ""), isti: () => [], erkenRedd: () => "",
+      yaz: (f, o) => { yazEnv.push(o.env.YAZI_SANIYE); return { audio: true, dil: "en", dil_p: 0.99, soz: 20, nitq_s: 70, metn: hisseler.map(h => h.m).join(" "), hisseler }; },
+      xMetn: async (cc, o) => { segs.push(o.seqmentler); return { yox: "sınaq" }; } } });
+  assert.deepEqual(yazEnv, [String(TAM_S)]);
+  assert.equal(segs[0].length, TAM_S > 58 ? 3 : 2);
+  if (TAM_S >= 73) assert.equal(segs[0][2].s, 73, "sonuncu hissə kəsilmir");
+  // xeber.json-da tam: true (montaj üçün) — növbə və əl ilə X.
+  const sv = fs.readFileSync(path.join(root, ".github", "scripts", "video-dunya.cjs"), "utf8");
+  assert.match(sv, /\.\.\.\(yid \? \{ qol: "orijinal", tam: true \} : \{\}\)/);
+});
+
+// 01.12 axşamı (Mayami, iş 46716919698): Gemini-nin günlük limiti bitmişdi — müvəqqəti xəta sahibin elementini «rədd»ə aparmamalıdır.
+// Çiyələk (iş 46715883331): Instagram-a getdi; Facebook «zəif növ — ara 40 dəq», TikTok «düstur», YouTube «ritm 144 dəq» ilə ötürüldü.
+test("owner's picks: a temporary failure (Gemini quota, download) is retried without counting; Facebook, YouTube and TikTok do not drop them for the weak-type rules", () => {
+  const items = [it(1, { movzu: "polis" }), it(2, { movzu: "heyvan" })], st = {};
+  for (let i = 0; i < 5; i++) assert.equal(VD.sahibRedd(st, "1", "X videosu: indi yoxlanmır (Gemini cavab vermir) — @a: …", NOW + i * 3600e3), false);
+  assert.equal(st.sq["1"].n, undefined);
+  assert.equal(VD.sahibNovbe(st, NOW + 4 * 3600e3 + 10 * 60e3, { items }).item.id, "2", "bir saat gözləyir");
+  assert.equal(VD.sahibNovbe(st, NOW + 5 * 3600e3 + 60e3, { items }).item.id, "1", "sonra yenidən — rədd deyil");
+  assert.equal(VD.sahibRedd(st, "1", "X videosu: ötürülür (kadr: deyilən hadisə kadrlarda görünmür)", NOW), false);
+  assert.equal(st.sq["1"].n, 1, "qapının rəddi sayılır");
+  // Facebook: əl ilə X (tam) da aranı gözləmir.
+  const sec = NOW / 1000;
+  assert.equal(SV.fbNovbe({ facebook: { a: sec - 600 } }, NOW, { tur: "x", tam: true }), "");
+  // YouTube: sahibin videosu Azərbaycan pilləsində; TikTok: düsturdan istisna.
+  const YT = require("../.github/scripts/youtube.cjs");
+  assert.equal(YT.pilleOf({ kind: "x", sahib: 1 }), 1);
+  assert.equal(YT.pilleOf({ kind: "x" }), 2);
+  const tk = fs.readFileSync(path.join(root, ".github", "scripts", "tiktok.cjs"), "utf8");
+  assert.match(tk, /\.includes\(m\.kind\) && !m\.qaynar && !m\.sahib && !m\.sinaq && env\.TIKTOK_DUSTUR !== "0"/);
+});

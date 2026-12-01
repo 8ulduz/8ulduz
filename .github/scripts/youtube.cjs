@@ -106,6 +106,9 @@ function options(env = process.env) {
     maxAgeH: num(env.YOUTUBE_MAX_AGE_H, 12),
     // Shorts 3 dəqiqəyə qədər ola bilər, amma 1 dəqiqədən uzun Shorts müəllif hüququ iddiasında bütün dünyada bloklanır: 60-dan çox olmur.
     maxS: Math.max(1, Math.min(num(env.YOUTUBE_MAX_S, 60), 60)),
+    // Sahibin seçimi (video.json sahib: 1; koordinator, 2026-12-01 — sahibin 29.11 qərarı: «getsin, xəbərdarlıq gəlsə dayandırarıq»):
+    // Shorts-un öz həddinə (3 dəqiqə) qədər. Content ID iddiası xəbərdarlıq deyil — video bloklanır; bloklanan jurnala yazılır (hesabDurum).
+    sahibMaxS: Math.max(1, Math.min(num(env.YOUTUBE_SAHIB_MAX_S, 180), 180)),
     category: /^\d{1,3}$/.test(env.YOUTUBE_CATEGORY || "") ? env.YOUTUBE_CATEGORY : "25",   // 25 = News & Politics
     notify: env.YOUTUBE_NOTIFY !== "0",
     atla: new Set(String(env.YOUTUBE_ATLA ?? "").trim() === "" ? ATLA.split(",") : String(env.YOUTUBE_ATLA).split(/[\s,]+/).filter(x => x && x !== "-")),
@@ -218,7 +221,8 @@ function durKey(k, src) {
   const s = clean(src).replace(/\s*\((Telegram|Instagram|X)\)$/i, "").slice(0, 60);
   return s && (k === "kanal" || k === "xeber") ? `${k === "kanal" ? "kanal" : "menbe"}:${s}` : "";
 }
-const durKeyOf = m => durKey(novOf(m) === "dunya" ? "dunya" : kindOf(m), m?.source);
+// Sahibin seçimi öz açarındadır («sahib»): onun bloku X/dünya videolarını dayandırmır.
+const durKeyOf = m => (m?.sahib ? "sahib" : durKey(novOf(m) === "dunya" ? "dunya" : kindOf(m), m?.source));
 function hesabSiqnali(v) {
   if (!v) return "video YouTube-da tapılmadı (silinib)";
   const st = v.status || {}, up = String(st.uploadStatus || "");
@@ -242,7 +246,7 @@ function hesabAc(state, env = process.env, now = Date.now(), log = () => {}) {
 async function hesabDurum({ state, access, f, now = Date.now(), log = () => {}, env = process.env }) {
   const sec = Math.floor(now / 1000);
   hesabAc(state, env, now, log);
-  const keyOf = x => durKey(x?.k || "", x?.s || "");
+  const keyOf = x => (x?.sh ? "sahib" : durKey(x?.k || "", x?.s || ""));
   const ids = Object.values(state.posted || {}).filter(x => keyOf(x) && !state.dur?.[keyOf(x)] && /^[\w-]{11}$/.test(String(x.v || "")) && !x.d
     && sec - (x.t || 0) >= HESAB_YOXLA_MIN * 60 && sec - (x.t || 0) < DUR_GUN * 86400 && !state.hesabYoxlandi?.[x.v]).map(x => [x.v, keyOf(x)]);
   for (let i = 0; i < ids.length; i += 50) {
@@ -253,6 +257,8 @@ async function hesabDurum({ state, access, f, now = Date.now(), log = () => {}, 
     for (const [id, key] of part) {
       const why = hesabSiqnali(by.get(id));
       if (!why || state.dur?.[key]) continue;
+      // Sahibin uzun videosunun bloku (Content ID): dayanma yox, jurnala — koordinator sahibə bildirir. Rədd/silinmə isə dayandırır.
+      if (key === "sahib" && /bloklanıb/.test(why)) { (state.hesabYoxlandi ||= {})[id] = sec; log(`::warning::youtube: sahibin videosu BLOKLANIB — https://youtu.be/${id}: ${why} (dayanma yoxdur; sahibə bildirilməlidir)`); continue; }
       (state.dur ||= {})[key] = { t: sec, v: id, sebeb: why };
       (state.hesabYoxlandi ||= {})[id] = sec;
       log(`::error::youtube: «${key}» DAYANDIRILDI — https://youtu.be/${id}: ${why}. Yenidən açmaq sahibin qərarıdır: Variables YOUTUBE_ACIQ=${sec}`);
@@ -354,7 +360,8 @@ const uploadsSince = (state, sec) => Object.entries(state.posted || {}).filter((
 //   2 — dünya/X/hesab: daha 2 yer Azərbaycana saxlanır, ritmin 1,5 qatı gözlənir — Azərbaycan videosu gəlməyəndə boş qalan yeri tutur.
 const KANAL_HEDD = 10, AKTIV_DEQ = 16 * 60;
 const YAS_NOV = new Set(["xeber", "icmal", "hava", "valyuta", "bazar", "maraqli"]);
-const pilleOf = m => (m?.sinaq || m?.qaynar || kindOf(m) === "icmal" ? 0 : ["dunya", "x", "hesab"].includes(novOf(m)) ? 2 : 1);
+// Sahibin seçimi (video.json sahib: 1; sahib, 2026-12-01: «Növbə ilə bütün hesablarda paylaşılar») — Azərbaycan pilləsində (1).
+const pilleOf = m => (m?.sinaq || m?.qaynar || kindOf(m) === "icmal" ? 0 : m?.sahib ? 1 : ["dunya", "x", "hesab"].includes(novOf(m)) ? 2 : 1);
 const kanalYuklemeleri = (state, sec) => Object.entries(state.posted || {}).filter(([k, v]) => !/^[th]:/.test(k) && v?.v && !v.d && sec - v.t < 86400).map(([, v]) => v.t).sort((a, b) => a - b);
 function kanalHeddi(state, sec, env = {}) {
   const e = num(env.YOUTUBE_KANAL_HEDD, 0);
@@ -492,7 +499,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     if (!m.sinaq && now - at > opt.maxAgeH * 3600e3) { res.skipped.push([id, "köhnədir"]); ctx.log(`youtube: ötürülür (${opt.maxAgeH} saatdan köhnədir) — ${name}`); continue; }
     let buf;
     try { buf = fs.readFileSync(v.file); } catch { res.skipped.push([id, "fayl oxunmadı"]); continue; }
-    const why = foreignReason(m, buf, reels) || policyReason(m, policy) || atlaReason(m, opt) || hesabReason(m, env, state.dur) || shortsReason(mp4Info(buf), opt);
+    const why = foreignReason(m, buf, reels) || policyReason(m, policy) || atlaReason(m, opt) || hesabReason(m, env, state.dur) || shortsReason(mp4Info(buf), m.sahib ? { ...opt, maxS: opt.sahibMaxS } : opt);
     if (why) { res.skipped.push([id, why]); ctx.log(`youtube: ötürülür (${why}) — ${name}`); continue; }
     const h = "h:" + sha(buf), t = titleKey(m.title);
     if (posted[h] || (!m.sinaq && posted[t])) { ctx.log(`youtube: bu video (və ya bu başlıq) artıq yüklənib — ${name}`); continue; }
@@ -515,13 +522,13 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   if (tok.scope && !UPLOAD_SCOPE.test(tok.scope)) { ctx.log("youtube: tokendə youtube.upload icazəsi yoxdur — tokeni yenidən alın (docs/youtube.md «Token»)"); res.failed.push([v.id, "scope"]); return res; }
   // Başqasının görüntüsü olan videolar (hesab, X, dünya, kanal, mənbə videolu xəbər): əvvəl yüklənənlərin YouTube statusu (rədd,
   // silinmə, blok) — siqnal varsa həmin növ/mənbə bir də getmir.
-  if (READ_SCOPE.test(tok.scope) && Object.values(posted).some(x => durKey(x?.k || "", x?.s || ""))) {
+  if (READ_SCOPE.test(tok.scope) && Object.values(posted).some(x => x?.sh || durKey(x?.k || "", x?.s || ""))) {
     const dur = await hesabDurum({ state, access: tok.access, f, now, log: ctx.log, env });
     const why = hesabReason(v.m, env, dur);
     if (why) { res.skipped.push([v.id, why]); return res; }
   }
   const src = clean(v.m.source).slice(0, 60);
-  const remember = (vid, dup = false) => { posted[v.id] = { t: sec, v: vid || "?", n: v.name, k: novOf(v.m) === "dunya" ? "dunya" : kindOf(v.m), ...(src ? { s: src } : {}), ...(v.pille === 0 && !v.prio ? { q: 1 } : {}), ...(dup ? { d: 1 } : {}) }; posted[v.h] = { t: sec }; if (!v.m.sinaq) posted[v.t] = { t: sec }; };
+  const remember = (vid, dup = false) => { posted[v.id] = { t: sec, v: vid || "?", n: v.name, k: novOf(v.m) === "dunya" ? "dunya" : kindOf(v.m), ...(src ? { s: src } : {}), ...(v.m.sahib ? { sh: 1 } : {}), ...(v.pille === 0 && !v.prio ? { q: 1 } : {}), ...(dup ? { d: 1 } : {}) }; posted[v.h] = { t: sec }; if (!v.m.sinaq) posted[v.t] = { t: sec }; };
 
   // Keş itsə də təkrar olmasın: kanalın son 50 videosunda eyni başlıq və ya eyni keçid varsa yüklənmir.
   if (READ_SCOPE.test(tok.scope)) {

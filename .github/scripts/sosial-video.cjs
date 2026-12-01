@@ -188,8 +188,9 @@ function fbNovbe(state, now, x, env = process.env) {
   // 24 saatda (hədd − FB_HESAB_EHTIYAT (6)) Reels-dən az olanda.
   const ehtiyat = num(env.FB_HESAB_EHTIYAT, 6);
   if (String(x?.tur || "") === "hesab" && ts.length >= hedd - ehtiyat) return `Facebook: hesab videosu yalnız hədd artıq qalanda gedir (24 saatda ${ts.length} Reels, hesab üçün hədd ${hedd - ehtiyat})`;
-  // Sahibin növbəsi (x.sahib; sahib, 2026-12-01: «Növbə ilə bütün hesablarda paylaşılar») da aranı gözləmir — 24 saatlıq hədd qalır.
-  const ara = x?.elIle || x?.sahib ? 0 : fbGuclu(x) ? num(env.FB_ARA_MIN, 25) : num(env.FB_ZEIF_ARA_MIN, 40), son = ts.length ? Math.round((sec - Math.max(...ts)) / 60) : Infinity;
+  // Sahibin seçimi (x.sahib — növbə, x.tam — növbə və əl ilə X; sahib, 2026-12-01: «Növbə ilə bütün hesablarda paylaşılar») da aranı
+  // gözləmir — 24 saatlıq hədd qalır (01.12, çiyələk: Instagram-a getdi, Facebook «zəif növ — ara 40 dəq» ilə ötürüldü).
+  const ara = x?.elIle || x?.sahib || x?.tam ? 0 : fbGuclu(x) ? num(env.FB_ARA_MIN, 25) : num(env.FB_ZEIF_ARA_MIN, 40), son = ts.length ? Math.round((sec - Math.max(...ts)) / 60) : Infinity;
   return son < ara ? `Facebook: son Reels ${son} dəq əvvəl, ${fbGuclu(x) ? "" : "zəif növ — "}ara ${ara} dəq (24 saatda 30 Reels həddi, saatda ~2)` : "";
 }
 
@@ -759,8 +760,8 @@ async function sahibSec({ now, state, env, fetch: f, policy, dir, log, post, haz
 }
 function sahibXeta(state, id, sebeb, now, log, { tr = false } = {}) {
   const son = VD.sahibRedd(state, id, sebeb, now, { tr });
-  const e = state.sq?.[id] || {};
-  log(`::warning::sahibin növbəsi: ${id} — ${tr ? "Türkiyə payı bu gün dolub, sabah" : son ? `RƏDD (${e.n} cəhd), koordinatora bildirilməlidir` : `alınmadı (${e.n}/${VD.SAHIB_CEHD}), ${VD.SAHIB_ARA_DEQ} dəq sonra yenidən`}: ${String(sebeb).slice(0, 240)}`);
+  const e = state.sq?.[id] || {}, gec = !tr && VD.SAHIB_GEC.test(String(sebeb || ""));
+  log(`::warning::sahibin növbəsi: ${id} — ${tr ? "Türkiyə payı bu gün dolub, sabah" : gec ? `müvəqqəti xəta (cəhd sayılmır), ${VD.SAHIB_ARA_DEQ} dəq sonra yenidən` : son ? `RƏDD (${e.n} cəhd), koordinatora bildirilməlidir` : `alınmadı (${e.n}/${VD.SAHIB_CEHD}), ${VD.SAHIB_ARA_DEQ} dəq sonra yenidən`}: ${String(sebeb).slice(0, 240)}`);
 }
 
 // Dünya videosu (video-dunya.cjs hazirla): seçim, tərcümə, fayl → <qovluq>/xeber.json (tur: "dunya"). Alınmasa null (maraqlı və ya xəbər gedir).
@@ -943,6 +944,7 @@ const xidmetXeberi = () => false;
 const json = r => (r?.json ? r.json().catch(() => ({})) : {});
 
 // Hər şəbəkə: { name, prepare(f, log), post(x, video, f, log) → { ok, id } | { skip } }. Açar yoxdursa siyahı boşdur.
+const FB_REELS_MAX_S = 90;   // Facebook Reels API: 3–90 s
 function networks(env = process.env) {
   const list = [];
   if (!env.FB_PAGE_ID || !env.FB_PAGE_TOKEN) return list;
@@ -957,9 +959,40 @@ function networks(env = process.env) {
     if (r?.access_token && r.access_token !== env.FB_PAGE_TOKEN) { self.token = r.access_token; log(`${self.name}: istifadəçi açarından səhifə açarı alındı`); }
     return r || {};
   };
+  // Emal bitənə qədər gözlə (şərh yalnız dərc olunmuş videoya yazılır), sonra keçidli şərh. Gözləmə bitsə də post dərc olunub sayılır.
+  const fbSonra = async (self, x, id, f, log) => {
+    let st = "";
+    for (let i = 0, n = Math.ceil(num(env.VIDEO_FB_WAIT_S, 180) * 1000 / num(env.VIDEO_POLL_MS, 10000)); i < n; i++) {
+      const s = await f(`${root}${encodeURIComponent(id)}?fields=status&access_token=${encodeURIComponent(self.token)}`, { signal: AbortSignal.timeout(15000) }).then(json).catch(() => ({}));
+      st = s?.status?.video_status || "";
+      if (st === "ready" || s?.status?.publishing_phase?.status === "complete") break;
+      if (/error|expired|failed/.test(st)) return { xeta: `emal: ${JSON.stringify(s.status).slice(0, 300)}` };
+      await wait(num(env.VIDEO_POLL_MS, 10000));
+    }
+    if (env.VIDEO_FB_SERH !== "0") {
+      const c = await form(f, `${root}${encodeURIComponent(id)}/comments`, { message: fbSerh(x) }, self.token, 20000).then(json).catch(() => ({}));
+      if (!c?.id) log(`facebook: keçidli şərh yazılmadı (pages_manage_engagement icazəsi lazımdır) — ${JSON.stringify(c?.error?.message || c).slice(0, 160)}`);
+    }
+    return { st };
+  };
   if (env.VIDEO_FACEBOOK !== "0") list.push({ name: "facebook", token: env.FB_PAGE_TOKEN,
     async prepare(f, log) { await pageToken(f, log, this); return true; },
+    // Reels həddindən (FB_REELS_MAX_S, 90 s) uzun video (sahibin bütöv klipi; koordinator, 2026-12-01: «kəsmə yoxdur … Facebook-a bu iki
+    // klip Reels kimi yox, adi səhifə videosu kimi getsin») — POST graph-video /{page}/videos, bir hissədə. VIDEO_FB_UZUN=0 — ötürülür.
+    async sehifeVideo(x, video, f, log) {
+      if (env.VIDEO_FB_UZUN === "0") return { skip: `video ${Math.round(x.duration)} s — Reels həddindən (${FB_REELS_MAX_S} s) uzundur, səhifə videosu söndürülüb (VIDEO_FB_UZUN=0)` };
+      const fd = new FormData();
+      for (const [k, v] of Object.entries({ access_token: this.token, title: S.cut(x.title, 100), description: fbText(x), published: "true" })) fd.append(k, v);
+      fd.append("source", new Blob([video], { type: "video/mp4" }), "video.mp4");
+      const r = await f(`https://graph-video.facebook.com/${ver}/${page}/videos`, { method: "POST", body: fd, signal: AbortSignal.timeout(300000) }).then(json);
+      if (!r?.id) return { ok: false, error: `səhifə videosu: ${JSON.stringify(r?.error || r).slice(0, 300)}` };
+      log(`facebook: video ${Math.round(x.duration)} s — Reels həddindən (${FB_REELS_MAX_S} s) uzundur, səhifə videosu kimi yükləndi`);
+      const z = await fbSonra(this, x, r.id, f, log);
+      if (z.xeta) return { ok: false, error: z.xeta };
+      return { ok: true, id: r.id, link: `https://www.facebook.com/${encodeURIComponent(env.FB_PAGE_ID)}/videos/${r.id}`, status: z.st, sehife: true };
+    },
     async post(x, video, f, log) {
+      if (Number(x.duration) > FB_REELS_MAX_S) return this.sehifeVideo(x, video, f, log);
       const start = await form(f, `${root}${page}/video_reels`, { upload_phase: "start" }, this.token).then(json);
       if (!start?.video_id) return { ok: false, error: `başlanğıc: ${JSON.stringify(start?.error || start).slice(0, 300)}` };
       const id = start.video_id;
@@ -969,20 +1002,9 @@ function networks(env = process.env) {
       const fin = await form(f, `${root}${page}/video_reels`, { upload_phase: "finish", video_id: id, video_state: "PUBLISHED",
         title: S.cut(x.title, 100), description: fbText(x) }, this.token).then(json);
       if (!fin?.success) return { ok: false, error: `dərc: ${JSON.stringify(fin?.error || fin).slice(0, 300)}` };
-      // Emal bitənə qədər gözlə (şərh yalnız dərc olunmuş videoya yazılır). Gözləmə bitsə də post dərc olunub sayılır.
-      let st = "";
-      for (let i = 0, n = Math.ceil(num(env.VIDEO_FB_WAIT_S, 180) * 1000 / num(env.VIDEO_POLL_MS, 10000)); i < n; i++) {
-        const s = await f(`${root}${encodeURIComponent(id)}?fields=status&access_token=${encodeURIComponent(this.token)}`, { signal: AbortSignal.timeout(15000) }).then(json).catch(() => ({}));
-        st = s?.status?.video_status || "";
-        if (st === "ready" || s?.status?.publishing_phase?.status === "complete") break;
-        if (/error|expired|failed/.test(st)) return { ok: false, error: `emal: ${JSON.stringify(s.status).slice(0, 300)}` };
-        await wait(num(env.VIDEO_POLL_MS, 10000));
-      }
-      if (env.VIDEO_FB_SERH !== "0") {
-        const c = await form(f, `${root}${encodeURIComponent(id)}/comments`, { message: fbSerh(x) }, this.token, 20000).then(json).catch(() => ({}));
-        if (!c?.id) log(`facebook: keçidli şərh yazılmadı (pages_manage_engagement icazəsi lazımdır) — ${JSON.stringify(c?.error?.message || c).slice(0, 160)}`);
-      }
-      return { ok: true, id, link: `https://www.facebook.com/reel/${id}`, status: st };
+      const z = await fbSonra(this, x, id, f, log);
+      if (z.xeta) return { ok: false, error: z.xeta };
+      return { ok: true, id, link: `https://www.facebook.com/reel/${id}`, status: z.st };
     } });
   if (env.INSTAGRAM !== "0" && env.VIDEO_INSTAGRAM !== "0") list.push({ name: "instagram", token: env.FB_PAGE_TOKEN, ig: env.IG_USER_ID || "",
     async prepare(f, log) {
@@ -1503,7 +1525,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
       if (x.tur === "hesab" && VHS.sebekeSondu(net.name, env)) { log(`${net.name}: hesab videosu bu şəbəkədə söndürülüb (HESAB_${net.name.toUpperCase()}=0)`); return null; }
       if (net.name === "facebook") { const n = fbNovbe(state, now, x, env); if (n) { log(`facebook: video ötürülür (${n})`); res.novbe = n; return null; } }
       if (!(await net.prepare(f, log))) return null;
-      const r = await net.post({ ...x, ...gorunen, cover_s: meta.cover_s, cagiris: meta.cagiris === 1 }, video, f, log);
+      const r = await net.post({ ...x, ...gorunen, cover_s: meta.cover_s, cagiris: meta.cagiris === 1, duration: Number(meta.duration) || 0 }, video, f, log);
       if (r?.skip) { log(`${net.name}: video ötürülür (${r.skip})`); return null; }
       if (!r?.ok) throw new Error(r?.error || "naməlum xəta");
       // Platformanın nömrəsi və keçidi jurnal sətrində (koordinator, 2026-12-01: silmə və yoxlama dəqiq olsun).
