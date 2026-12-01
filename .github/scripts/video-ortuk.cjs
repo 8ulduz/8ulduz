@@ -56,7 +56,8 @@ function statikQutular(frames, fw, fh, o = H) {
     const a = ((x1 - x0 + 1) * (y1 - y0 + 1)) / N;
     if (!(cnt >= 12 && a >= 0.002 && a <= 0.3)) continue;
     const q = { x0: x0 / fw, y0: y0 / fh, x1: (x1 + 1) / fw, y1: (y1 + 1) / fh, tip: "statik" };
-    const itir = sehneItir(frames, fw, x0, y0, x1, y1, o);
+    const cx = (q.x0 + q.x1) / 2, cy = (q.y0 + q.y1) / 2, ic = [cx, cy].every(c => c > o.kenarPay && c < 1 - o.kenarPay);
+    const itir = ic ? sehneItir(frames, fw, x0, y0, x1, y1, o) : 0;
     if (itir >= o.sehneKadr) sehne.push({ ...q, itir }); else out.push(q);
   }
   return { qutular: out, hereket: motion, ...(sehne.length ? { sehne } : {}) };
@@ -65,7 +66,9 @@ function statikQutular(frames, fw, fh, o = H) {
 // mərkəzindədir (4%)» sayıldı, Gemini kadrda örtük görmədi). Yad örtük kadrın ÜSTÜNDƏDİR: səhnə dəyişəndə (geniş plana keçid) də bütün
 // konturu ilə yerində qalır. Qutunun konturu (kadrların ≥ yarısında kənar olan piksellər) neçə kadrda yarıdan çox itir — ≥ sehneKadr-dırsa
 // qutu səhnənin əşyasıdır (həmin kadrlarda yerində başqa görüntü var), örtük deyil. Kontur 11/12 kadrda olan örtük bu sayla heç vaxt düşmür
-// (davam həddi). Plan dəyişməyən tripod kadrında əşya da dəyişmir — orada ayrım yoxdur, qutu qalır (Gemini, montajdan əvvəlki yoxlama).
+// (davam həddi). Yalnız kadrın içindəki qutu (mərkəzi kənar zolaqlardan kənarda): küncdəki hesab lövhəsi təkrarda gizlənir, saatı dəyişir —
+// o da «itir» (MLS ölçüsü, 33 X klipi), amma örtükdür, qalır. Plan dəyişməyən tripod kadrında əşya da dəyişmir — orada ayrım yoxdur,
+// qutu qalır (Gemini, montajdan əvvəlki yoxlama).
 function sehneItir(frames, fw, x0, y0, x1, y1, o = H) {
   const n = frames.length, bw = x1 - x0 + 1, bh = y1 - y0 + 1, fh = frames[0].length / fw;
   const kenar = (fr, x, y) => { const i = y * fw + x, v = fr[i]; return (x + 1 < fw ? Math.abs(fr[i + 1] - v) : 0) + (y + 1 < fh ? Math.abs(fr[i + fw] - v) : 0) > o.kenar; };
