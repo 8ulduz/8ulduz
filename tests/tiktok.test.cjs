@@ -103,6 +103,7 @@ test("tiktok: Direct Post — refresh, creator info, FILE_UPLOAD, status; unaudi
   assert.equal(tk.calls.find(c => c.url.endsWith("/video/init/")).headers.authorization, "Bearer act.access-1-" + "a".repeat(20));
   assert.equal(polls, 2, "status emal bitənə qədər soruşulur");
   assert.match(logs.join("\n"), /paylaşıldı — .*SELF_ONLY/);
+  assert.match(logs.join("\n"), /paylaşıldı — .*\[publish_id [^\]]+\]/, "TikTok publish_id jurnalda (koordinator, 2026-12-01)");
   noSecrets(logs.join("\n") + JSON.stringify(state));
   assert.ok(state.auth && T.unseal(state.auth, KEYS.TIKTOK_CLIENT_SECRET).refresh === "rft.rotated-1-" + "r".repeat(20), "yeni refresh token şifrəli saxlanır");
   assert.equal(T.unseal(state.auth, "başqa açar"), null);

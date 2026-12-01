@@ -382,7 +382,7 @@ function meta({ fail = {}, quota = 10, igAccount = "1784" } = {}) {
   const calls = [];
   // Instagram konteynerləri 555, 556, …; yükləməsi rədd olunan konteyner IN_PROGRESS qalır (fail.igGec: server vaxt həddindən sonra
   // emalı bitirib — FINISHED).
-  let published = false, igUploads = 0, igContainers = 0;
+  let published = false, igUploads = 0, igContainers = 0, igCaption = "";
   const igRedd = new Set();
   const res = (status, body) => ({ ok: status < 400, status, json: async () => body, text: async () => JSON.stringify(body) });
   const f = async (url, init = {}) => {
@@ -395,7 +395,9 @@ function meta({ fail = {}, quota = 10, igAccount = "1784" } = {}) {
     if (/\/777\?fields=status/.test(url)) return res(200, { status: { video_status: "ready" } });
     if (/\/777\/comments$/.test(url)) return fail.comment ? res(403, { error: { message: "(#200) requires pages_manage_engagement" } }) : res(200, { id: "c1" });
     if (/\/1784\/content_publishing_limit/.test(url)) return res(200, { data: [{ quota_usage: quota, config: { quota_total: 100 } }] });
-    if (/\/1784\/media$/.test(url)) { const id = String(555 + igContainers++); return res(200, { id, uri: `https://rupload.facebook.com/ig-api-upload/v27.0/${id}` }); }
+    // Görünmə yoxlaması: hesabın son mediaları (dərcdən sonra IG1 görünür; fail.igGorunmur — görünmür).
+    if (/\/1784\/media\?fields=id,permalink/.test(url)) return res(200, { data: published && !fail.igGorunmur ? [{ id: "IG1", permalink: "https://www.instagram.com/reel/IG1/", caption: igCaption, timestamp: new Date().toISOString() }] : [] });
+    if (/\/1784\/media$/.test(url)) { igCaption = body.caption; const id = String(555 + igContainers++); return res(200, { id, uri: `https://rupload.facebook.com/ig-api-upload/v27.0/${id}` }); }
     const igUp = url.match(/^https:\/\/rupload\.facebook\.com\/ig-api-upload\/v27\.0\/(\d+)$/);
     if (igUp) return (fail.igUpload > igUploads++)
       ? (igRedd.add(igUp[1]), res(400, { debug_info: { retriable: false, type: "ProcessingFailedError", message: "Request processing failed" } })) : res(200, { success: true, message: "Upload successful." });
@@ -911,4 +913,24 @@ test("təzə keçid: a fresh Azerbaijani story (≤ 10 min at source) does not w
     assert.equal(await SV.sec({ articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0" }, now: gun, state: s2, fetch: async () => ({ ok: false }), cats: [], dir, log: () => {}, kanal: async () => { asked.push("k"); return kanalV; } }), null);
     assert.deepEqual(asked, []);
   } finally { if (oldOut === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = oldOut; }
+});
+
+// Koordinator (2026-12-01): «paylaşıldı» sətri platformanın nömrəsi ilə; Instagram-da dərc cavabından sonra post hesabın son mediaları
+// arasında görünməlidir (bal yarmarkası «paylaşıldı» yazıldı, amma son 100 mediada yox idi) — görünmürsə «alınmadı».
+test("sosial-video: the posted line carries the platform id and link; video.json keeps them; an Instagram post that never shows up is a failure", async () => {
+  const { dir, x } = readyDir(), m = meta(), logs = [], state = SV.readState("/yoxdur", NOW);
+  const r = await SV.paylas({ dir, env: { ...ENV }, now: NOW, state, fetch: m.f, log: s => logs.push(s) });
+  assert.deepEqual(r.posted, ["facebook", "instagram"]);
+  assert.ok(logs.includes(`facebook: video paylaşıldı — ${x.title} (nömrə 777, https://www.facebook.com/reel/777)`), logs.join("\n"));
+  assert.ok(logs.includes(`instagram: video paylaşıldı — ${x.title} (nömrə IG1, https://www.instagram.com/reel/IG1/)`), logs.join("\n"));
+  const vj = JSON.parse(fs.readFileSync(path.join(dir, "video.json"), "utf8"));
+  assert.deepEqual(vj.paylasim, { facebook: { id: "777", link: "https://www.facebook.com/reel/777" }, instagram: { id: "IG1", link: "https://www.instagram.com/reel/IG1/" } });
+  assert.equal(vj.cover_s, 1.5, "montajın sahələri qalır");
+  assert.deepEqual(Object.values(state.pn).at(-1).i, { facebook: "777", instagram: "IG1" });
+  // Görünmür: dərc cavabı nömrə verdi, amma son medialarda yoxdur — alınmadı, saatlıq saya düşmür.
+  const { dir: d2 } = readyDir(), logs2 = [], st2 = SV.readState("/yoxdur", NOW);
+  const r2 = await SV.paylas({ dir: d2, env: { ...ENV, VIDEO_FACEBOOK: "0", VIDEO_IG_GORUN_S: "0", VIDEO_IG_GORUN_MS: "1" }, now: NOW, state: st2, fetch: meta({ fail: { igGorunmur: true } }).f, log: s => logs2.push(s) });
+  assert.deepEqual(r2, { posted: [], failed: ["instagram"] });
+  assert.ok(logs2.some(s => /^instagram: video alınmadı — dərc cavabı media nömrəsi verdi \(IG1\), amma post hesabın son mediaları arasında görünmür/.test(s)), logs2.join("\n"));
+  assert.ok(!st2.instagram?.[x.id]);
 });
