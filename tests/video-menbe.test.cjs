@@ -998,3 +998,9 @@ test("X: on the no-voice arm a short post (no facts beyond the explanation) gets
   const r2 = await VD.xMetn(c, { env, fetch: gem({ elave: "Ev şəraitində çəkilən videoda ev heyvanının hərəkəti əks olunub." }), policy: () => false, log: () => {}, D, esli: uzun, gorunti: true });
   assert.equal(r2.kadrCumle, true);
 });
+
+test("X: the title is not cut at an abbreviation (Ms., Mr., Dr. …) — iş 46668081089 left «Amerikalı xristian fəal Ms»", () => {
+  assert.equal(VD.xBasliq("Amerikalı fəal Ms. Rachel fələstinlilər haqqında danışıb. İkinci cümlə."), "Amerikalı fəal Ms. Rachel fələstinlilər haqqında danışıb");
+  assert.equal(VD.xBasliq("Dr. Smith xəstəxanada çıxış edib. Sonra."), "Dr. Smith xəstəxanada çıxış edib");
+  assert.equal(VD.xBasliq("Bir cümlə. İkinci."), "Bir cümlə");
+});

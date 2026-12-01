@@ -461,7 +461,8 @@ function xNamizedler(items, { state = {}, now = Date.now(), policy, o = xOptions
   return son ? [...out.filter(c => c.x.m !== son), ...out.filter(c => c.x.m === son)] : out;
 }
 // Başlıq: izahın birinci cümləsi (sonda nöqtəsiz), uzundursa söz sərhədində kəsilir.
-const xBasliq = c => S.cut((c.split(/(?<=[.!?…])\s+(?=[\p{Lu}\d«"“])/u)[0] || c).replace(/[.…]+$/, ""), X_BASLIQ_MAX);
+// Qısaltmada (Ms., Mr., Dr., St. …) cümlə bölünmür (2026-12-01, iş 46668081089: başlıq «Amerikalı xristian fəal Ms» qalmışdı).
+const xBasliq = c => S.cut((c.split(/(?<!(?:^|[\s(«"“])(?:Ms|Mr|Mrs|Dr|St|Jr|Sr|Mt|Prof|Gen|Lt|Sgt|No|vs)\.)(?<=[.!?…])\s+(?=[\p{Lu}\d«"“])/u)[0] || c).replace(/[.…]+$/, ""), X_BASLIQ_MAX);
 
 // Səs mətni (sahib, 2026-11-26: «Bəli, uzat» — izah həmişə bir cümlədir, 30 saniyəlik videoda səs ~4 saniyə oxuyurdu; həmin gün:
 // «Bu video 4 milyondan çox dəfə izlənib — nəyə lazımdır? başqa mənalı nəsə deyə bilməz?»; 2026-11-27: «belə çox qısa və şərhi çox az
