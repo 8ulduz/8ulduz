@@ -548,13 +548,14 @@ Sahib: «Valyuta lazımsızdır, tıxac real vaxtda dəyərlidir. Hava gündə 1
 ### Hesab seçimi və maraq qapısı (`video-hesab.cjs`)
 
 - **Sıra.** Əvvəl sahibin özünün göndərdiyi hesablar (siyahıda `sahib: true` — 7 hesab: misteralexandross, lebedkoss, ars_service_sakh, stellan.lab, sherlock.znaet, ai_grnero, extremestars), sonra «oxşar» hesablar. Hər dövrədə sahibin hesablarından ən azı biri oxunur; 4 cəhdin ikisi sahibin hesablarına, ikisi oxşarlara düşür. Sahibin şəkil göndərdiyi konkret videolar qeydlərdə yoxdur (yalnız hesab adları), ona görə hesabın içində sıra baxışa görədir.
-- **Maraq qapısı** (`MARAQ_QAYDA`): mətn sorğusunun əlavə sahəsidir — ayrıca Gemini sorğusu getmir. Azərbaycan tamaşaçısı üçün bal 1–5 və bir cümləlik səbəb; oxşar hesabın videosu `HESAB_MARAQ_MIN`-dən (4) aşağıdırsa getmir.
+- **Maraq qapısı** (`MARAQ_QAYDA`): mətn sorğusunun əlavə sahəsidir — ayrıca Gemini sorğusu getmir. Azərbaycan tamaşaçısı üçün bal 1–5 və bir cümləlik səbəb; video `HESAB_MARAQ_MIN`-dən (4) aşağıdırsa getmir.
   - Bal 2-dən yuxarı ola bilməz: məhsul reklamı və ya brend təqdimatı; şəxsi vloq, səyahət gündəliyi; müəllifin ölkəsinə xas daxili mövzu (qanun, cərimə, qiymət, yerli yollar); oyun, hədiyyə, uduş, tapmaca; kadrda əsasən danışan adam; müəllifin dilini bilmədən anlaşılmayan.
   - Keçir: kadrdan anlaşılan avto və yol, qadcet və texnologiya, tikinti və təmir, yumor, qeyri-adi real kadr.
-  - Sahibin hesabında bal jurnala yazılır, hədd tətbiq olunmur (hesabı sahib seçib). Qalan bütün qapılar hamıya eynidir.
+  - **2026-12-01-dən hədd sahibin hesablarına da aiddir.** Sahib @lebedkoss-un videosunu (Rusiyada sığorta qaydası, bal 2/5) özü silib: «Rusiyada sığorta işinin bizə nə dəxli. Sildim». Sahibin hesabları yalnız sırada öndədir, qapılar hamıya eynidir.
+  - **Ölkəyə xas daxili mövzu** — oranın qanunu, sığortası, cəriməsi, vergisi, qiymətləri, yerli yol və qaydaları, bazarı — baldan asılı olmayaraq getmir. Mətn sorğusunun cavabında `"daxili": true` gəlir, və ya balın səbəbində «ölkəsinə xas», «daxili mövzu» yazılır.
   - Bal cavabda yoxdursa video getmir.
-  - Maraq qapısından dalbadal 3 dəfə keçməyən oxşar hesab 7 gün oxunmur (`state.hm`); keçən video sayğacı sıfırlayır.
-- Jurnalda: `hesab videosu: @hesab — … mövzu avto, maraq balı 5/5 (hədd 4) — səbəb → başlıq`; rədd: `ötürülür (maraq balı 2/5 (hədd 4) — səbəb)`. Girişdə (`xeber.json`): `maraq`, `maraq_sebeb`.
+  - Maraq qapısından dalbadal 3 dəfə keçməyən hesab (sahibinki də) 7 gün oxunmur (`state.hm`); keçən video sayğacı sıfırlayır.
+- Jurnalda: `hesab videosu: @hesab — … mövzu avto, maraq balı 5/5 (hədd 4[, sahibin hesabı]) — səbəb → başlıq`; rədd: `ötürülür (maraq balı 2/5 (hədd 4) — səbəb)` və ya `ötürülür (ölkəyə xas daxili mövzu (maraq balı N/5) — səbəb)`. Girişdə (`xeber.json`): `maraq`, `maraq_sebeb`.
 - **Siyahıdan çıxarılanlar (30 noyabr):** mercedes_centr05, zheki444, kreginaaa (`aktiv: false`, səbəbi ilə) — sahibin «mənasız» saydığı günün hesabları.
 
 ## Təzəlik: hadisə videosu gec getmir (koordinator, 2026-11-30)
