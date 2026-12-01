@@ -558,7 +558,10 @@ async function onYoxla(file, plan, dur, { env = process.env, fetch: f = globalTh
 function qapiVaxtlari(meta, bizim) {
   const sonluq = (bizim || []).filter(b => b.stil === "Outro").map(b => b.t0);
   const d = Number(meta?.duration) || 30, son = Number(meta?.outroAt) || (sonluq.length ? Math.min(...sonluq) : d - 3);
-  return [0.25, 0.45, 0.65, 0.85].map(k => Math.round(Math.min(son - 0.5, d * k) * 10) / 10).filter(t => t > 0);
+  // Örtük kadrı (cover_s, ~0,3 s) da yoxlanır (koordinator, 2026-12-01; iş 46622276694 — «İHA» loqosu yalnız ilk saniyədə idi, qapı
+  // 25–85%-ə baxırdı, lentdə ilk görünən örtük kadrı loqo ilə getdi).
+  const ilk = Math.round(Math.max(0.2, Math.min(Number(meta?.cover_s) || 0.3, 1.5)) * 10) / 10;
+  return [ilk, ...[0.25, 0.45, 0.65, 0.85].map(k => Math.round(Math.min(son - 0.5, d * k) * 10) / 10)].filter((t, i, a) => t > 0 && a.indexOf(t) === i);
 }
 
 async function main() {

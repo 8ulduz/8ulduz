@@ -194,9 +194,20 @@ async function menbeVideo(a, page, { env = process.env, fetch: f = globalThis.fe
 // qan/meyit qaydası işlənən hissəyə baxmırdı (2026-11-29 auditi).
 const KADR_PENCERE_S = 60;
 const kadrPencere = dur => Math.min(Number(dur) > 0 ? Number(dur) : KADR_PENCERE_S, KADR_PENCERE_S);
-function kadrlar(file) {
+// Kadrların vaxtları: ilk və son saniyə mütləq (koordinator, 2026-12-01; iş 46622276694, @bpthaber — «İHA» loqosu yalnız klipin ilk
+// saniyəsində sağ yuxarıda idi, sonra aşağıda; nümunə 2%-dən başlayırdı, tapma onu görmədi, örtük kadrı (0,3 s) loqo ilə getdi). İlk kadr
+// KADR_ILK_S-də, sonuncu pəncərənin sonundan KADR_ILK_S əvvəl, qalanları aralarında bərabər.
+const KADR_ILK_S = 0.3;
+function kadrVaxtlari(dur, say = KADR_SAY) {
+  const d = kadrPencere(dur), a = Math.min(KADR_ILK_S, d / 4), b = Math.max(a, d - KADR_ILK_S);
+  return Array.from({ length: say }, (_, i) => Math.round((say > 1 ? a + (b - a) * i / (say - 1) : a) * 100) / 100);
+}
+function kadrlar(file, { run = (c, a) => execFileSync(c, a, { maxBuffer: 16 * 1024 * 1024, timeout: 60000 }) } = {}) {
   const VA = require("./video-arxiv.cjs"), p = VA.probe(file);
-  return VA.kadrlar(file, kadrPencere(p.dur), p.w, p.h, { say: KADR_SAY, bas: 0.02 }).jpg;
+  return kadrVaxtlari(p.dur).map(t => {
+    try { return run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-ss", t.toFixed(2), "-i", file, "-frames:v", "1", "-vf", "scale=512:-2", "-q:v", "5", "-f", "image2pipe", "-c:v", "mjpeg", "pipe:1"]); }
+    catch { return null; }
+  }).filter(b => b && b.length);
 }
 // Kadrlar Gemini-yə (göstəriş + «Kadr N:» + şəkil): { j } (cavabın JSON-u) və ya { yox: səbəb } (Gemini cavab vermədi, cavab JSON deyil).
 // ortuk: klipin faylı — kadr yoxlaması yad örtük tapması ilə bir sorğuda (video-ortuk.cjs birgePrompt; tapma cavabı yaddaşdan götürür).
@@ -267,4 +278,4 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
   return { ok: true };
 }
 
-module.exports = { kadrlar, kadrPencere, KADR_SAY, kadrSor, kadrYoxla, izRedd, erkenRedd, ERKEN_MIN_S, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };
+module.exports = { kadrlar, kadrPencere, KADR_SAY, kadrSor, kadrYoxla, izRedd, erkenRedd, ERKEN_MIN_S, kadrVaxtlari, KADR_ILK_S, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };
