@@ -1053,6 +1053,10 @@ function probe(file) {
 // Bir xəbər → mp4 (+ .json, .jpg). opt: { voice: false, log, policy, cats }.
 async function render(a, out, opt = {}) {
   const log = opt.log || console.log;
+  // Sərt qapı (koordinator, 2026-12-01; video-qayda.cjs usaqZorakiliq): uşaqlara zorakılıq haqqında xəbərdən video hazırlanmır — hansı
+  // yoldan gəlsə də (seçim onu artıq ötürür; bu, montajın sığortasıdır).
+  const usq = process.env.QADAGA !== "0" ? require("./video-qayda.cjs").usaqZorakiliq(a.title, a.text, a.summary, a.esli?.metn) : "";
+  if (usq) throw new Error(`sərt qapı: ${usq}`);
   let policy = opt.policy, cats = opt.cats;
   if (!policy || !cats) {
     const app = require("./topics.cjs").loadApp(ROOT);    // qayda faylı oxunmasa xəta: video olmur

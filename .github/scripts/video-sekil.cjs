@@ -118,9 +118,15 @@ async function yoxla(x, files, { dir, env = process.env, fetch: f = globalThis.f
   let jpg;
   try { jpg = files.map(s => run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-i", path.join(dir, s.file), "-vf", "scale='min(512,iw)':-2", "-q:v", "5", "-f", "mjpeg", "-"])); }
   catch (e) { log(`şəkil: kadr yoxlanmadı (${String(e?.message || e).slice(0, 120)}) — şəkillər gedir`); return null; }
-  const r = await kadrSor(promptOf(x, jpg.length), jpg, { env, fetch: f, log });
-  if (r.yox || !Array.isArray(r.j?.sekiller)) { log(`şəkil: kadr yoxlanmadı (${r.yox || "cavabda «sekiller» yoxdur"}) — şəkillər gedir`); return null; }
-  const at = new Map();
+  // Sərt qapı (qadaga.cjs; koordinator, 2026-12-01): hər şəkil Decision API ilə — azyaşlıya zorakılıq, çılpaqlıq/cinsi məzmun; şübhəli
+  // atılır. Gemini-nin şəkil yoxlamasından əvvəl: o cavab verməsə də Decision-un hökmü qalır.
+  const at = new Map(), QD = require("./qadaga.cjs");
+  for (let i = 0; i < jpg.length; i++) {
+    const b = await QD.bal(jpg[i], { env, fetch: f });
+    for (const k of ["usaq", "cilpaq"]) if (b && b[k] >= QD.hedd(k, env) && !at.has(i)) at.set(i, `sərt qapı: ${k === "usaq" ? "azyaşlıya zorakılıq" : "çılpaqlıq/cinsi məzmun"} (Decision ${b[k].toFixed(2)})`);
+  }
+  const r = await kadrSor(promptOf(x, jpg.length), jpg, { env, fetch: f, log, qadaga: false });
+  if (r.yox || !Array.isArray(r.j?.sekiller)) { log(`şəkil: kadr yoxlanmadı (${r.yox || "cavabda «sekiller» yoxdur"})${at.size ? ` — sərt qapı ${at.size} şəkli atdı` : " — şəkillər gedir"}`); return at.size ? at : null; }
   for (const e of r.j.sekiller) {
     const k = Number(e?.sekil);
     if (!Number.isInteger(k) || k < 1 || k > files.length) continue;
