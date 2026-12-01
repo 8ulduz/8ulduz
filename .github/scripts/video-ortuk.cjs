@@ -15,7 +15,7 @@
 const fs = require("fs"), path = require("path"), { spawnSync } = require("child_process");
 
 const TIPLER = ["loqo", "su_nisani", "altyazi", "zolaq", "kanal_adi"];
-const H = { fw: 160, say: 12, kenar: 24, davam: 0.9, std: 10, hereket: 5, kenarPay: 0.22, kicik: 0.04, boyuk: 0.12, merkezBoyuk: 0.03, zolaqH: 0.14, statikMax: 4 };
+const H = { fw: 160, say: 12, kenar: 24, davam: 0.9, std: 10, hereket: 5, kenarPay: 0.22, kicik: 0.04, boyuk: 0.12, merkezBoyuk: 0.03, zolaqH: 0.14, zolaqMax: 0.3, zolaqSahe: 0.25, statikMax: 4 };
 
 // --- (a) Statik örtük: kadrlar (boz, fw×fh, n ədəd) → normallaşmış qutular [{ x0, y0, x1, y1, tip: "statik" }] -----------------
 function statikQutular(frames, fw, fh, o = H) {
@@ -224,9 +224,11 @@ function birlesdir(gem = [], st = []) {
 // korlayır, kəsim isə üzü kəsər — klip götürülmür. Hədd: qutunun ≥ UZ_PAY-ı üzün üstündədir.
 const UZ_PAY = 0.2;
 const kesisme = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+// Üzün üstündə: kəsişmə qutunun və ya ÜZÜN sahəsinin UZ_PAY-ı qədərdir (2026-12-01, iş 46637852479 — kadrın 77%-ni tutan «altyazi» qutusu
+// üzü tam örtürdü, amma kəsişmə qutunun öz sahəsinə görə kiçik idi və «üzün üstündə deyil» sayıldı).
 function uzUstunde(b, uzler = []) {
   const a = sahe(b);
-  return a > 0 && uzler.some(u => kesisme(b, u) / a >= UZ_PAY);
+  return a > 0 && uzler.some(u => { const k = kesisme(b, u), au = sahe(u); return k / a >= UZ_PAY || (au > 0 && k / au >= UZ_PAY); });
 }
 // uzler === null: üzlər bilinmir (Gemini cavab vermədi, cavab pozuldu) — ehtiyat həndəsə: kadrın orta-yuxarı hissəsinə (üz adətən oradadır)
 // düşən, kadrın ≥ 1%-ni tutan yama riskdir, klip götürülmür.
@@ -242,6 +244,9 @@ function qerar(qutular, uzler = []) {
     const a = sahe(b), cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2, en = b.x1 - b.x0, hund = b.y1 - b.y0;
     const zolaq = b.tip === "altyazi" || b.tip === "zolaq" || en >= 0.6;
     if (zolaq) {
+      // Kadrın böyük hissəsini tutan «zolaq/altyazı» qutusu (2026-12-01, iş 46637852479 «Bal yarmarkası»: Gemini altyazını y 0–0,82 kimi
+      // verdi, panel bütün kadrı tünd rəngə boyadı, video qara ekranla getdi) — tapma səhvdir və ya təmizləmə görüntünü örtür: klip götürülmür.
+      if (hund > H.zolaqMax || a > H.zolaqSahe) return { redd: `${b.tip} kadrın ${Math.round(a * 100)}%-ni tutur (hündürlük ${Math.round(hund * 100)}%) — təmizləmə görüntünü örtər` };
       if (hund > H.zolaqH && b.y1 < 0.55) return { redd: `${b.tip} kadrın ortasında, hündür (${Math.round(hund * 100)}%) — təmizləmək görüntünü korlayır` };
       sil.push({ ...b, zolaq: true });
       continue;
