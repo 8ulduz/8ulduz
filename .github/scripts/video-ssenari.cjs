@@ -402,12 +402,16 @@ const protokol = a => a?.category === "prezident" || dil().re.protokol.test(clea
 // Ssenari: { text, axtar, uygun: true } — mətn hazırdır; { uygun: false, sebeb } — bu xəbərdən video olmur (kadrla göstərilmir,
 // mənbə qısadır, mətn yoxlamadan keçmədi), başqa xəbər seçilir; null — Gemini işləmir (açar yoxdur, limit bitib): bu dövrədə video yoxdur.
 // Sahib, 2026-11-22: mənbənin öz cümlələri və ümumi kadrla video «biabırçılıqdır» — Gemini-siz video paylaşılmır.
-async function ssenari(a, page, { env = process.env, fetch: f = globalThis.fetch, policy = () => false, log = console.log, fallback = "" } = {}) {
+// seqmentler, yaziDil: mənbə klipində xarici danışıq (video-yazi.cjs) — hər hissəsi bu sorğunun içində tərcümə olunur (sahib, 2026-12-01:
+// «Axıra qədər bütün tərcümə verilməlidir»); tərcümə alınmasa (əhatə < 90%, rəqəm, dil, qayda) xəbər videosu olmur.
+async function ssenari(a, page, { env = process.env, fetch: f = globalThis.fetch, policy = () => false, log = console.log, fallback = "", seqmentler = [], yaziDil = "" } = {}) {
   const key = env.GEMINI_API_KEY;
   if (!key) { log("video: GEMINI_API_KEY yoxdur — ssenari yazılmır"); return null; }
   const source = sourceText(a, page, fallback);
   if (source.length < 120) { log("video: mənbə mətni qısadır — başqa xəbər"); return { uygun: false, sebeb: "mənbə qısadır" }; }
-  const prompt = promptOf().replace("{title}", clean(a.title)).replace("{bolme}", clean(a.bolme || a.category || "")).replace("{source}", source);
+  const VY = require("./video-yazi.cjs");
+  const tq = seqmentler.length ? `\n${VY.tercumeQayda({ dil: yaziDil }, dil())}${VY.tercumeBlok(seqmentler)}\nJSON cavaba "tercume" massivini də əlavə et: [${seqmentler.map(() => '"..."').join(", ")}].\n` : "";
+  const prompt = promptOf().replace("{title}", clean(a.title)).replace("{bolme}", clean(a.bolme || a.category || "")).replace("{source}", source) + tq;
   const raw = await gemini(prompt, key, f, log, env);
   if (raw == null) return null;
   let j = null;
@@ -420,8 +424,18 @@ async function ssenari(a, page, { env = process.env, fetch: f = globalThis.fetch
   const why = d.why;
   if (why) { log(`video: Gemini mətni qəbul olunmadı (${why}) — başqa xəbər`); return { uygun: false, sebeb: why }; }
   text = d.text;
+  let tercume = null;
+  if (seqmentler.length) {
+    const yad = dil().re?.yadHerf;
+    const tYox = t => (yad?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy({ ...a, summary: t }) ? "saytın qaydasından keçmir" : "");
+    const menbe = seqmentler.map(h => h.m).join(" ");
+    const tr = await VY.tercumeYoxla(j?.tercume, seqmentler, { dovre: t => dilDovresi(clean(a.title), dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false }),
+      kecirmi: t => { const q = dilQapi(clean(a.title), dilLatin(t), menbe); return !q || (q.kecir === true && !q.xeta); } });
+    if (tr.yox) { log(`video: ${tr.yox} — başqa xəbər`); return { uygun: false, sebeb: tr.yox }; }
+    tercume = { dil: yaziDil, seqmentler: tr.seqmentler, ehate: tr.ehate };
+  }
   const etiket = hashtags(j?.etiket), qisa = qisaDilli(j?.qisa, src, env, { title: clean(a.title), text, log });
-  return { text, axtar: queries(j?.axtar), yer: places(j?.yer), uygun: true, ...(etiket.length && !policy({ ...a, summary: etiket.join(" ") }) ? { etiket } : {}),
+  return { text, axtar: queries(j?.axtar), yer: places(j?.yer), uygun: true, ...(tercume ? { tercume } : {}), ...(etiket.length && !policy({ ...a, summary: etiket.join(" ") }) ? { etiket } : {}),
     ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}) };
 }
 

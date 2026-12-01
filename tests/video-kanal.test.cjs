@@ -24,7 +24,7 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "kanal-"));
 const mp4 = (n = 200e3) => { const b = Buffer.alloc(n); b.write("ftypisom", 4, "latin1"); return b; };
 // Səhifələr real nümunədir (27.11): paylaşımları NOW-dan saatlarla əvvəldir. Seçimin mexanikası geniş təzəlik həddi ilə yoxlanır;
 // təzəlik qaydasının özü (AZ_YAS_DEQ 30) ayrıca testdədir («kanal: freshness …»).
-const ENV = { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0", AZ_YAS_DEQ: "4320" };
+const ENV = { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0", AZ_YAS_DEQ: "4320", VIDEO_YAZI: "0" };   // danışığın yazısı (Whisper) ayrıca testdə — deps.yaz
 
 // Sınaq siyahısı: iki Telegram kanalı və iki Instagram hesabı (biri faylı yoxlanmış, biri yox).
 function cfgFile(o = {}) {
@@ -690,4 +690,25 @@ test("kanal: the frame check refuses film, serial, teleplay, music-video and tra
   const D = require("../.github/scripts/video-dil.cjs").dil();
   for (const t of ["Azərbaycanfilm yeni layihə təqdim edib", "Teletamaşanın çəkilişləri başa çatıb", "Serialda rol alan aktyor danışıb", "Новое кино вышло", "Filmini təqdim etdi"])
     assert.equal(M.yayim({ title: t }, D), true, t);
+});
+
+// Tam tərcümə (sahib, 2026-12-01): kanal videosunda xarici danışıq varsa hər hissə mətn sorğusunda tərcümə olunur (video-yazi.cjs).
+test("kanal: foreign speech in the reel — the transcript segments go into the text request and come back translated; an untranslated reel is not taken", async () => {
+  const file = cfgFile(), segs = [{ b: 0, s: 6, m: "Today we are protesting in front of the parliament." }, { b: 6, s: 12, m: "The police closed the main square." }];
+  const yaz = () => ({ audio: true, dil: "en", dil_p: 0.98, soz: 18, nitq_s: 12, metn: segs.map(h => h.m).join(" "), hisseler: segs });
+  const TR = ["Bu gün parlamentin qarşısında etiraz edirik.", "Polis əsas meydanı bağlayıb."];
+  const prompts = [], logs = [];
+  const yazGem = p => { prompts.push(p); return /kadrı var/.test(p) ? { yazi: false, qan: false } : { uygun: true, basliq: BESIKTAS.basliq, qisa: "", text: BESIKTAS.text, etiket: [], tercume: TR }; };
+  const env = { ...ENV, INSTAGRAM_VIDEO: "0", VIDEO_YAZI: "" };
+  const x = await K.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env, fetch: net({ yaz: yazGem }), policy, dir: tmp(), log: s => logs.push(s), file, deps: { indir: indir([]), kadrlar, yaz } });
+  assert.ok(x, logs.join(" | "));
+  assert.deepEqual(x.tercume, { dil: "en", ehate: 1, seqmentler: [{ b: 0, s: 6, az: TR[0] }, { b: 6, s: 12, az: TR[1] }] });
+  assert.ok(prompts.some(p => /\[1\] 0\.0–6\.0: Today we are protesting/.test(p)), "hissələr mətn sorğusundadır");
+  assert.ok(logs.some(s => /xarici danışıq \(en, 18 söz\) — 2 hissə tərcüməyə gedir/.test(s)));
+  // Tərcümə yarımçıqdır (bir hissə boş): paylaşım götürülmür.
+  const st2 = SV.readState("/yoxdur", NOW), l2 = [];
+  const yarim = p => (/kadrı var/.test(p) ? { yazi: false, qan: false } : { uygun: true, basliq: BESIKTAS.basliq, qisa: "", text: BESIKTAS.text, etiket: [], tercume: [TR[0], ""] });
+  const y2 = await K.hazirla({ now: NOW, state: st2, env, fetch: net({ yaz: yarim }), policy, dir: tmp(), log: s => l2.push(s), file, deps: { indir: indir([]), kadrlar, yaz } });
+  assert.ok(!y2 || !y2.tercume, "yarımçıq tərcümə ilə video yoxdur");
+  assert.ok(l2.some(s => /tərcümə danışığın 50%-ni əhatə edir/.test(s)), l2.join(" | "));
 });

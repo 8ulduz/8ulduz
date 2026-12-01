@@ -29,3 +29,38 @@ test("altyazı: a caption stays at most 8 s; with narration it leaves 1 s after 
   const o = plan({ voice: false, min_s: 51 });
   for (const [a, b] of caps(o.p, o.tl)) assert.ok(b - a <= 8.01, `oxunuşsuz altyazı ${a}–${b}`);
 });
+
+// Xarici danışığın tam tərcüməsi (sahib, 2026-12-01: «Axıra qədər bütün tərcümə verilməlidir ki, mənası olsun videonun»): seçim
+// (video-material) xeber.json-a `tercume: { dil, seqmentler: [{ b, s, az }], ehate }` yazır; montaj altyazını danışığın vaxtı ilə verir.
+const SEQ = [
+  { b: 0.5, s: 4.1, az: "Bu proyektor evdə kinoteatr kimi işləyir." },
+  { b: 4.6, s: 22.8, az: "Onun parlaqlığı gündüz də kifayət edir, səsi isə ayrıca dinamik olmadan otağı doldurur və bütün parametrlər telefon tətbiqindən rahat şəkildə tənzimlənir, qiyməti də orta səviyyədədir." },
+  { b: 24.0, s: 27.5, az: "Satışa gələn ay çıxacaq." },
+];
+test("tərcümə: a long segment is split by words — every caption ≤ 8 s and ≤ 2 lines, times follow the speech", () => {
+  const par = V.tercumeParcala(SEQ);
+  assert.ok(par.length >= 5, String(par.length));
+  for (const x of par) {
+    assert.ok(x.s - x.b <= 8.01 && x.s > x.b, `${x.b}–${x.s}`);
+    assert.ok(V.wrap(x.az, V.CAPF.size, "medium", V.CAPF.w).length <= V.CAPF.lines, x.az);
+  }
+  assert.equal(par.map(x => x.az).join(" "), SEQ.map(x => x.az).join(" "), "heç bir söz itmir");
+  assert.equal(par[0].b, 0.5); assert.equal(par.at(-1).s, 27.5);
+  assert.equal(V.tercumeOxu({ seqmentler: [{ b: 3, s: 2, az: "x" }, { b: 1, s: 2, az: "" }] }), null, "yararsız seqment götürülmür");
+  assert.equal(V.tercumeOxu({ seqmentler: SEQ }).ehate, 0, "əhatə yoxdursa 0 — qapıdan keçmir");
+});
+
+test("tərcümə: the clip runs from its start; captions sit on the speech; the clip ends 1,5 s after the last words (silent tail only)", () => {
+  const p = V.prepare(fixture, { footage: true }), par = V.tercumeParcala(SEQ);
+  p.chunks = par.map(x => x.az); p.say = [...p.chunks, p.say.at(-1)]; p.davam = p.say.map(() => false);
+  Object.assign(p, { klip_s: 51.25, klip_bas: 0, min_s: 51.25, tercumeVaxt: par.map(x => [x.b, x.s]) });
+  const tl = V.timeline(p, null);
+  assert.equal(tl.klipBas, 0, "klip başdan");
+  assert.equal(tl.klipSon, 29, "son danışıq 27,5 + 1,5");
+  assert.equal(tl.chunks.length, par.length);
+  tl.chunks.forEach((c, i) => assert.deepEqual(c.at, [par[i].b, par[i].s]));
+  for (const [a, b] of caps(p, tl)) assert.ok(b - a <= 8.01, `altyazı ${a}–${b}`);
+  // Səs sərhədi pəncərəni dəyişibsə (p.serhedli) klip o pəncərə boyda qalır.
+  Object.assign(p, { klip_s: 28.4, serhedli: true });
+  assert.equal(V.timeline(p, null).klipSon, 28.4);
+});

@@ -24,6 +24,7 @@
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const S = require("./social.cjs");
 const VS = require("./video-ssenari.cjs");
+const VY = require("./video-yazi.cjs");
 const M = require("./video-menbe.cjs");
 const VQ = require("./video-qayda.cjs");
 const { dil, istiqamet, cixarilir } = require("./video-dil.cjs");
@@ -409,13 +410,16 @@ ${VQ.GOSTERIS}
   cümləyə yetən aydın fakt yoxdursa; videoda ölüm anı, qan, meyit, ağır yaralı və ya işgəncə varsa (müharibə xəbəri özü qadağan deyil); videoda
   çılpaqlıq və ya cinsi səhnə varsa; mətn yalnız oyunun hesabıdırsa.
 
-Yalnız JSON qaytar: {"uygun": true, "basliq": "...", "qisa": "...", "text": "...", "etiket": ["...", "...", "..."]}
+{tercume_qayda}Yalnız JSON qaytar: {"uygun": true, "basliq": "...", "qisa": "...", "text": "...", "etiket": ["...", "...", "..."]{tercume_json}}
 
 Paylaşım ({menbe}, {platforma}): {metn}`;
 function promptOf(c, D = dil()) {
   const s = D.ssenari, yad = s.yad_herf_adi ? `${s.yad_herf_adi[0].toLocaleUpperCase(D.locale)}${s.yad_herf_adi.slice(1)}, ` : "";
   return PROMPT.replace("{dilqayda}", () => VS.dilGosteris(D)).replace(/\{menbe\}/g, () => clean(c.m.ad)).replace(/\{platforma\}/g, AD[c.platforma]).replace(/\{dil\}/g, s.dil).replace("{yad}", yad)
-    .replace("{nisbi}", s.nisbi_gun_misal).replace("{etiket_dili}", s.etiket_dili).replace("{metn}", () => c.metn);
+    .replace("{nisbi}", s.nisbi_gun_misal).replace("{etiket_dili}", s.etiket_dili).replace("{metn}", () => c.metn)
+    // Tam tərcümə (video-yazi.cjs; sahib, 2026-12-01): videoda xarici danışıq varsa hər hissəsi bu sorğunun içində tərcümə olunur.
+    .replace("{tercume_qayda}", () => (c.seqmentler?.length ? `${VY.tercumeQayda({ dil: c.yaziDil }, D)}${VY.tercumeBlok(c.seqmentler)}\n` : ""))
+    .replace("{tercume_json}", () => (c.seqmentler?.length ? `, "tercume": [${c.seqmentler.map(() => '"..."').join(", ")}]` : ""));
 }
 // → { title, text, etiket } | { yox: səbəb } (bu videodan şərh olmur — bir də sınanmır) | { gec: səbəb } (indi olmur: açar, Gemini).
 async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, policy, log = console.log, D = dil() } = {}) {
@@ -437,7 +441,18 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
   const { title, text, why } = d, a = aOf(title, text);
   if (why) return { yox: `mətn yoxlamadan keçmədi: ${why}` };
   const etiket = VS.hashtags(j.etiket), qisa = VS.qisaDilli(j.qisa, `${c.metn}\n${c.esli}`, env, { title, text, log });
-  return { title, text, ...(etiket.length && !policy({ ...a, summary: etiket.join(" ") }) ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}) };
+  // Tam tərcümə: xarici danışığın hər hissəsi — dil qapısı və qayda (yad hərf, saytın qaydası, müxalifət, qan).
+  let tercume = null;
+  if (c.seqmentler?.length) {
+    const tYox = t => (D.re.yadHerf?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy(aOf(title, t)) ? "saytın qaydasından keçmir"
+      : muxalifetMetn(t) ? "müxalifət mənbəsi" : kenar?.test(t) ? "qan və ya meyit sözü" : "");
+    const menbe = c.seqmentler.map(h => h.m).join(" ");
+    const tr = await VY.tercumeYoxla(j.tercume, c.seqmentler, { dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false }),
+      kecirmi: t => { const q = VS.dilQapi(title, VS.dilLatin(t), menbe); return !q || (q.kecir === true && !q.xeta); } });
+    if (tr.yox) return { yox: tr.yox };
+    tercume = { dil: c.yaziDil || "", seqmentler: tr.seqmentler, ehate: tr.ehate };
+  }
+  return { title, text, ...(tercume ? { tercume } : {}), ...(etiket.length && !policy({ ...a, summary: etiket.join(" ") }) ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}) };
 }
 
 // Saytdakı xəbər: eyni saytın son 24 saatdakı xəbəri, başlığı paylaşımın birinci sətri ilə eynidir (və ya onun başlanğıcıdır) — keçid
@@ -474,7 +489,14 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
       if (err) { (state.skip ||= {})[c.id] = t; log(`kanal videosu: fayl alınmadı (${err}) — ${c.link}`); continue; }
       const erken = (deps.erkenRedd || M.erkenRedd)(path.join(dir, M.FAYL), { env, deps });
       if (erken) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); (state.skip ||= {})[c.id] = t; log(`kanal videosu: ötürülür (${erken}) — ${c.link}`); continue; }
-      const s = await (deps.metnYaz || metnYaz)(c, { env, fetch: f, policy, log });
+      // Tam tərcümə (sahib, 2026-12-01: «Axıra qədər bütün tərcümə verilməlidir»): danışığın yazısı (video-yazi.cjs, Whisper) — xarici dildə
+      // danışıq varsa hissələri mətn sorğusunda tərcümə olunur. Ölçü (29.11–01.12): xarici danışıqlı 23 videodan 6-sı kanal videosu idi.
+      let seqmentler = [], yaziDil = "";
+      if (env.VIDEO_YAZI !== "0" && env.TERCUME_TAM !== "0") {
+        const y = (deps.yaz || VY.yaz)(path.join(dir, M.FAYL), { env, log });
+        if (VY.xariciDanisiq(y, dil(), env)) { seqmentler = VY.seqmentler(y); yaziDil = y.dil; log(`kanal videosu: xarici danışıq (${y.dil}, ${y.soz} söz) — ${seqmentler.length} hissə tərcüməyə gedir`); }
+      }
+      const s = await (deps.metnYaz || metnYaz)({ ...c, seqmentler, yaziDil }, { env, fetch: f, policy, log });
       if (s.gec) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); log(`kanal videosu: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
       if (s.yox) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); (state.skip ||= {})[c.id] = t; log(`kanal videosu: ötürülür (${s.yox}) — ${c.link}`); continue; }
       // Mövzu ikinci dəfə — yazılmış başlıqla (2026-11-30, işlər 46457304058 və 46460253451: 20:02-də xəbər videosu «Polis Oğuzda 100-dən çox
@@ -489,7 +511,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
       const x = { id: c.id, tur: "kanal", kind: "kanal", platforma: p, title: s.title, summary: "", text: s.text, category: "", source: c.m.ad, sourceUrl: c.link,
         sayt: c.m.sayt, publishedAt: new Date(c.at).toISOString(), alts: [], esli: { metn: c.metn.slice(0, 600), hesab: c.m.kanal || c.m.hesab }, ssenari: "gemini",
         baxis: c.baxis, ...(ist ? { istiqamet: ist.ad } : {}), ...(s.etiket ? { hashtags: s.etiket } : {}), ...(s.qisa ? { qisa: s.qisa } : {}), ...(c.muellif ? { muellif: c.muellif } : {}),
-        ...(xb ? { link: S.shareUrl(xb), xeber: xb.id } : {}), klip_boyu: KLIP_BOYU,
+        ...(xb ? { link: S.shareUrl(xb), xeber: xb.id } : {}), ...(s.tercume ? { tercume: s.tercume } : {}), klip_boyu: KLIP_BOYU,
         menbeVideo: { file: M.FAYL, url: c.video, sehife: c.link, kredit: kredit(c.m.ad, p, c.muellif) } };
       // Kadr yoxlaması seçimin içində (2026-11-27, iş 45960946624: ayrıca addım Baku.es-in Reels-ini rədd etdi, iş qırmızı oldu, 30 dəqiqəlik
       // pəncərə boş qaldı). Rədd olunan video bir də sınanmır, növbəti namizəd; yoxlamaq mümkün deyilsə (açar, Gemini) bu dövrədə kanal
