@@ -43,6 +43,11 @@ const ALTYAZI_MAX_S = 8, ALTYAZI_QAL_S = 1;   // altyazı ekranda ən çox 8 s; 
 const MIN_S = 8, MAX_S = 59;                   // Facebook Reels API 3–90 s; qısa video daha çox sona qədər baxılır
 const BODY_MAX = 750;                          // izahın ekranda/səsdə ən çox simvolu (≈ 5–7 cümlə, 35–45 s; sahib 2026-11-22: «4-7 cümlədə olsun. uzun da olsun»)
 const LEAD_S = 0.35, GAP_S = 0.25, OUTRO_S = 2.8;
+// Bütöv klip (video-material, 2026-12-01; sahib: «epizod sonadək göstərilir», «Toplunun bütün qolları axıradək olsun»): xeber.json-da
+// sahib: true və ya tam: true (video-menbe.cjs tamKlip) — video TAM_MAX_S-dək (Facebook Reels API ən çox 90 s; 0,5 s ehtiyat), klip
+// başdan sona göstərilir, sonluq ondan sonra. SAHIB_MAX_S — bütöv sığan ən uzun klip (sonluq 3,3 s + 0,3 s; klip_s = dur − 0,25):
+// seçim növbəsi bunu oxuyur (dur ≤ SAHIB_MAX_S). Daha uzun tam klipdə də sonu saxlanır, başı düşür. YouTube Shorts 60 s-də qalır.
+const TAM_MAX_S = 89.5, SAHIB_MAX_S = Math.floor(TAM_MAX_S - (OUTRO_S + 0.5) - 0.3 + 0.25);
 // Başlıq oxunmur (sahib, 2026-11-24: «Başlıqları oxumasın»; 2026-11-25: «8ulduz videolarında başlıq oxunmamalı idi»): başlıq ekranda
 // başdan sonluğa qədər yazılıb qalır, səs birinci cümlə ilə başlayır. Başlıq üçün ayrıca səssiz an yoxdur: səs LEAD_S-də başlayır
 // (2026-11-25, YouTube Studio: baxanların 60,6%-i videonu ilk saniyələrdə ötürür, orta baxış ~7 s — ilk saniyə sükutla getməsin).
@@ -277,25 +282,26 @@ function tercumeParcala(seqmentler, { maxS = ALTYAZI_MAX_S, size = CAPF.size, w 
   return out;
 }
 // Jurnal: klipin hansı hissəsi göstərildi və niyə (koordinator, 2026-11-30: nəticənin daxil olduğu necə bilinir).
-function klipSetri(dur, tl) {
+function klipSetri(dur, tl, pencere = KLIP_PENCERE_S) {
   const a = tl.klipBas, b = r2(tl.klipBas + tl.klipSon), f = x => x.toFixed(1);
-  const kesik = dur - 0.25 > KLIP_PENCERE_S + 0.01 ? `; klipin ${f(KLIP_PENCERE_S)} s-dən sonrası kadr yoxlamasının pəncərəsindən kənardadır, göstərilmir` : "";
+  const kesik = dur - 0.25 > pencere + 0.01 ? `; klipin ${f(pencere)} s-dən sonrası kadr yoxlamasının pəncərəsindən kənardadır, göstərilmir` : "";
   return `video: klip ${f(dur)} s — göstərilən ${f(a)}–${f(b)} s (${a > 0 ? `başından ${f(a)} s düşdü, sonu saxlandı` : "başdan"}${kesik}); `
     + `sonluq klipdən sonra, donmuş son kadrda (${f(tl.duration - tl.klipSon)} s)`;
 }
 
 // p.klip_bas — klipin ən erkən başlanğıcı (video-serhed.cjs: baş söz ortasında idisə fasiləyə çəkilir); göstərilən hissə ondan əvvələ keçmir.
 function klipPlani(p, { spans, n, head, lead, chunks, parts, used, outroD, h }) {
-  const son = Number(p.klip_s), cap = Math.min(son - (Number(p.klip_bas) || 0), MAX_S - outroD - 0.3), tam = chunks.length;
+  const MX = p.tamMax > 0 ? p.tamMax : MAX_S;
+  const son = Number(p.klip_s), cap = Math.min(son - (Number(p.klip_bas) || 0), MX - outroD - 0.3), tam = chunks.length;
   // Tərcümə (render: p.tercumeVaxt — altyazıların klipdəki vaxtı): klip p.klip_bas-dan (başdan) göstərilir, altyazı danışığın anında;
   // klip son danışıqdan TERCUME_QUYRUQ_S sonra bitir (səs sərhədindən sonra — p.serhedli — pəncərə olduğu kimi qalır).
   if (p.tercumeVaxt) {
     const bas = Number(p.klip_bas) || 0, r = x => Math.round(x * 100) / 100;
     const items = p.tercumeVaxt.map(([b, s], i) => ({ text: chunks[i], at: [r(Math.max(0, b - bas)), r(s - bas)] })).filter(c => c.text && c.at[1] > 0 && c.at[0] < cap);
     const sonDanisiq = items.length ? items.at(-1).at[1] : head[1];
-    const klipSon = r(p.serhedli ? cap : Math.min(cap, sonDanisiq + TERCUME_QUYRUQ_S));
+    const klipSon = r(p.serhedli || p.tam ? cap : Math.min(cap, sonDanisiq + TERCUME_QUYRUQ_S));   // bütöv klip: səssiz quyruq da qalır
     const outro = [klipSon, Math.max(klipSon + outroD, MIN_S - 0.3)];
-    return { duration: r(Math.min(MAX_S, outro[1] + 0.3)), head, lead, chunks: items.map(c => ({ ...c, at: [c.at[0], Math.min(c.at[1], klipSon)] })), outro,
+    return { duration: r(Math.min(MX, outro[1] + 0.3)), head, lead, chunks: items.map(c => ({ ...c, at: [c.at[0], Math.min(c.at[1], klipSon)] })), outro,
       cumle: items.length, klipSon, klipBas: r(bas), voiceCut: null };
   }
   while (chunks.length && parts[parts.length - 1][1] + GAP_S > cap) { chunks.pop(); parts.pop(); }
@@ -303,7 +309,7 @@ function klipPlani(p, { spans, n, head, lead, chunks, parts, used, outroD, h }) 
   const keepUntil = parts.length ? parts[parts.length - 1][1] : head[1];
   const klipSon = Math.round(Math.min(cap, Math.max(keepUntil + GAP_S, Math.min(Number(p.min_s) || 0, cap))) * 100) / 100;
   const outro = [klipSon, Math.max(klipSon + outroD, MIN_S - 0.3)];
-  const duration = Math.round(Math.min(MAX_S, outro[1] + 0.3) * 100) / 100;
+  const duration = Math.round(Math.min(MX, outro[1] + 0.3) * 100) / 100;
   return { duration, head, lead, chunks: chunks.map((text, i) => ({ text, at: parts[i] })), outro, cumle: cumleSay(p, chunks.length),
     klipSon, klipBas: Math.round(Math.max(0, son - klipSon) * 100) / 100,
     voiceCut: used ? { keepUntil, outroFrom: spans[n - 1][0], outroAt: outro[0] } : null };
@@ -337,7 +343,8 @@ function timeline(p, voice = null) {
   if (Number(p.klip_s) > 0) return klipPlani(p, { spans, n, head, lead, chunks, parts, used, outroD: Math.max(OUTRO_S, outroLen + 0.5), h });
   // Klip təkrarlanmır (sahib, 2026-11-29: «Videoların orijinalını təkrarlayıb uzatmayaq oxunuşa görə»): p.max_s — real klipin öz uzunluğu;
   // oxunuş ona sığmırsa sondakı cümlələr düşür (cümlənin ortasından yox — davam), səsi də kəsilir (voiceCut).
-  const hedd = Math.min(MAX_S, Number(p.max_s) > 0 ? Number(p.max_s) : MAX_S), tam = chunks.length;
+  const MX = p.tamMax > 0 ? p.tamMax : MAX_S;
+  const hedd = Math.min(MX, Number(p.max_s) > 0 ? Number(p.max_s) : MX), tam = chunks.length;
   while (chunks.length && fullEnd(parts[parts.length - 1][1]) > hedd) { chunks.pop(); parts.pop(); }
   if (chunks.length < tam) while (chunks.length && p.davam?.[h ? chunks.length + 1 : chunks.length]) { chunks.pop(); parts.pop(); }
   const outroD = Math.max(OUTRO_S, outroLen + 0.5);
@@ -345,7 +352,7 @@ function timeline(p, voice = null) {
   const want = Math.min(hedd, Number(p.min_s) || 0) - outroD - 0.3;
   const keepUntil = parts.length ? parts[parts.length - 1][1] : head[1], mainEnd = Math.max(keepUntil + GAP_S, want);
   const outro = [mainEnd, mainEnd + outroD];
-  const duration = Math.round(Math.min(hedd, Math.max(MIN_S, Math.min(MAX_S, outro[1] + 0.3))) * 100) / 100;
+  const duration = Math.round(Math.min(hedd, Math.max(MIN_S, Math.min(MX, outro[1] + 0.3))) * 100) / 100;
   // Səs ekranla eyni: altyazı düşübsə onun səsi kəsilir, sonluq səsi sonluğun başlanğıcına sürüşür (hamısı video vaxtı ilə).
   // lead: səs faylının videoda başladığı an (ffmpegArgs adelay).
   return { duration, head, lead, chunks: chunks.map((text, i) => ({ text, at: parts[i] })), outro, cumle: cumleSay(p, chunks.length),
@@ -1107,7 +1114,11 @@ async function render(a, out, opt = {}) {
   // Hadisə klipi (mənbə, X, kanal, dünya, hesab, qaynar; timeline klipPlani): klip axıradək açıq görünür, sonluq ondan sonra donmuş son
   // kadrdadır; klip həddən uzundursa sonu saxlanır. Sonun yuxarı həddi kadr yoxlamasının pəncərəsidir (video-menbe.cjs KADR_PENCERE_S,
   // yad örtük tapması — ilk 59 s): yoxlanmamış hissə göstərilmir. Xidmət videoları (hava, tıxac, valyuta) əvvəlki qaydadadır.
-  if (mv && mv.dur > 0 && !a.xidmet && a.tur !== "hava") p.klip_s = Math.max(1, Math.min(mv.dur - 0.25, KLIP_PENCERE_S));
+  const tamK = Boolean(mv && mv.dur > 0 && !a.xidmet && a.tur !== "hava" && require("./video-menbe.cjs").tamKlip(a));
+  const pencere = tamK ? require("./video-menbe.cjs").TAM_PENCERE_S : KLIP_PENCERE_S;
+  if (mv && mv.dur > 0 && !a.xidmet && a.tur !== "hava") p.klip_s = Math.max(1, Math.min(mv.dur - 0.25, pencere));
+  // Bütöv klip: mətnin uzunluğundan asılı olmayaraq klip başdan sona (TAM_MAX_S-ə sığdığı qədər) göstərilir.
+  if (tamK) { p.tam = true; p.tamMax = TAM_MAX_S; p.min_s = p.klip_s; log(`video: bütöv klip (${a.sahib === true ? "sahibin seçimi" : "tam"}) — ${mv.dur.toFixed(1)} s, video ən çox ${TAM_MAX_S} s${mv.dur > SAHIB_MAX_S ? `; klip ${SAHIB_MAX_S} s-dən uzundur, başı düşəcək` : ""}`); }
   // Xarici danışığın tam tərcüməsi (sahib, 2026-12-01: «Axıra qədər bütün tərcümə verilməlidir ki, mənası olsun videonun»; seçim —
   // video-material — xeber.json-a danışığın vaxtına bağlı tərcüməni yazır): Babək yox, orijinal səs; altyazılar seqmentlərin vaxtı ilə
   // (≤ 8 s, ≤ 2 sətir); klip başdan göstərilir, yalnız danışıqdan sonrakı səssiz quyruq kəsilir. Qrup 2-də tərcümə yoxdursa, əhatəsi
@@ -1130,7 +1141,7 @@ async function render(a, out, opt = {}) {
   let orijinal = Boolean(a.orijinal_ses && mv);
   let origAudio = "", qisaKlip = false;
   if (orijinal) {
-    p.min_s = Math.min(mv.dur, MAX_S);
+    p.min_s = Math.min(mv.dur, p.tamMax || MAX_S);
     if (a.yalniz_basliq) p.chunks = [];
     try { if (probe(mv.file).acodec) origAudio = mv.file; } catch {}
   }
@@ -1157,7 +1168,11 @@ async function render(a, out, opt = {}) {
     // Səs sərhədi (video-serhed.cjs; sahib, 2026-11-30, Flora Kərimova: «söz yarıyarımçıq qalmasın»): mənbənin səsi eşidiləndə klipin başı
     // və sonu söz/misra ortasındadırsa ən yaxın fasiləyə çəkilir, səs yumşaq sönür; fasilə yoxdursa video hazırlanmır. VIDEO_SERHED=0 söndürür.
     let serhed = null;
-    if (origAudio && !v && tl.klipSon > 0 && (opt.env || process.env).VIDEO_SERHED !== "0") {
+    // Bütöv klip başdan sona göstərilirsə (klipBas 0) başı və sonu mənbənin öz başı və sonudur — sərhəd onları içəri çəkməz (iş 46664465464,
+    // «Dog»: 104 s-lik klipin yalnız 3,6–50,6 s-i göstərildi). Başı düşən uzun tam klipdə sərhəd adi qaydadadır.
+    const butov = p.tam && tl.klipBas < 0.05;
+    if (butov && origAudio && !v && tl.klipSon > 0) log(`video: səs sərhədi — bütöv klip, başı və sonu mənbənindir (0,0–${tl.klipSon.toFixed(1)} s), kəsilmir`);
+    if (origAudio && !v && tl.klipSon > 0 && !butov && (opt.env || process.env).VIDEO_SERHED !== "0") {
       const w = [tl.klipBas, r2(tl.klipBas + tl.klipSon)], sozler = Array.isArray(a.ses_qrup?.sozler) ? a.ses_qrup.sozler : null;
       serhed = (opt.serhedFn || (win => SR.serhed(SR.enerji(mv.file, win[0], win[1]), sozler, win)))(w);
       log(SR.setir(serhed, w, { sozSay: sozler ? sozler.length : null }));
@@ -1193,7 +1208,7 @@ async function render(a, out, opt = {}) {
     const cagAn = p.cagiris ? cagirisAnlari(tl.outro[0])[0] : null;
     if (cagAn != null) { kadrlar.push(Math.round((cagAn + 1) * 100) / 100); kadrlar.sort((x, y) => x - y); }
     const meta = { ...storyFields(a), ...probe(out), cover_s, kadrlar, cagiris: p.cagiris ? 1 : 0, ...(p.cagiris ? { cagirisAn: cagirisAnlari(tl.outro[0]) } : {}), voice: Boolean(v), ...(v?.motor ? { ses: v.motor } : {}), ...(v ? { oxunan: p.say } : {}), ...(v?.nefes ? { nefes: v.nefes } : {}), parts: 2 + tl.chunks.length, title: p.title,
-      ...(mv ? { menbeVideo: true } : {}), ...(tl.klipSon > 0 ? { klipSon: tl.klipSon, klipBas: tl.klipBas } : {}),
+      ...(mv ? { menbeVideo: true } : {}), ...(p.tam ? { tam: true } : {}), ...(tl.klipSon > 0 ? { klipSon: tl.klipSon, klipBas: tl.klipBas } : {}),
       ...(a.ses_qrup ? { ses_qrup: (({ sozler, ...q }) => ({ ...q, ...(sozler ? { soz: sozler.length } : {}) }))(a.ses_qrup) } : {}),
       ...(tc && p.tercumeVaxt ? { tercume: { dil: tc.dil, seqment: tc.seqmentler.length, altyazi: tl.chunks.length, ehate: tc.ehate } } : {}),
       ...(uzQerar ? { uz: uzQerar.tamEn ? "tam_en" : "kesim" } : {}),
@@ -1202,7 +1217,7 @@ async function render(a, out, opt = {}) {
       ...(clips.length ? (shots => ({ goruntu: menbe, klip: new Set(shots.map(s => s.file)).size, kadr: shots.length, kesilen: shots.filter(fitsWide).length }))(shotPlan(clips, tl)) : {}) };
     fs.writeFileSync(out.replace(/\.mp4$/i, "") + ".json", JSON.stringify(meta, null, 1));
     if (opt.keepAss) fs.copyFileSync(path.join(dir, "video.ass"), out.replace(/\.mp4$/i, "") + ".ass");
-    if (tl.klipSon > 0) log(klipSetri(mv.dur, tl));
+    if (tl.klipSon > 0) log(klipSetri(mv.dur, tl, pencere));
     log(`video: ${meta.width}×${meta.height}, ${meta.duration.toFixed(1)} s, ${(meta.bytes / 1e6).toFixed(1)} MB, ${tl.chunks.length} altyazı, ${v ? `səsli (${sesAdi(v.motor)})` : orijinal ? (origAudio ? "orijinal səs, diktorsuz" : "diktorsuz, mənbədə səs yoxdur") : "səssiz"}${a.ses_qrup ? `, səs qrupu ${a.ses_qrup.grup}/${a.ses_qrup.qol}` : ""}, ${sekiller.length ? `${meta.kadr} kadr, xəbərin ${sekiller.length} şəkli (${menbe}; yaxınlaşma/sürüşmə)` : clips.length ? `${meta.kadr} kadr, ${meta.klip} klip (${menbe}; ${meta.kesilen} kadr üfüqi, ağıllı kəsildi)` : "xəbər kartı (görüntüsüz)"} — ${p.title}`);
     return meta;
   } finally {
@@ -1211,7 +1226,7 @@ async function render(a, out, opt = {}) {
 }
 
 module.exports = { CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
-  W, H, FPS, MIN_S, MAX_S, L, COLOR,
+  W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,
   // Abunə çağırışı: üç video növündə eyni sonluq (vəd, ipucu), hər növün öz vədi.
