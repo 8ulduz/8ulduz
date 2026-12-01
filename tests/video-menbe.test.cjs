@@ -819,3 +819,12 @@ test("X: the Videolent pool (48 h, the «Çox baxılan» window) is the main sou
   // Baxış həddi: hovuzda ən az X_HOVUZ_MIN_BAXIS (20 000).
   assert.equal(VD.xNamizedler([xi(200400, { v: 15000, t: saat(5) })], { state: {}, now: NOW, policy }).length, 0);
 });
+
+// Azərbaycan çəkisi (audit-axin, 2026-12-01): data/reels.json «z» varsa mövzu əmsalının yerinə; mövzu icazəsi (k > 0) qalır.
+test("X: the learned Azerbaijan weight (reels «z») replaces the hand-set topic weight when present; a topic without permission stays out", () => {
+  const policy = () => false, t = new Date(NOW - 3600e3).toISOString();
+  const a = xi(300001, { a: "NBA", m: "idman", v: 500000, t }), b = xi(300002, { a: "WWE", m: "idman", v: 500000, t, z: 3 });
+  assert.deepEqual(VD.xNamizedler([a, b], { state: {}, now: NOW, policy }).map(c => c.x.id), ["300002", "300001"]);
+  assert.deepEqual(VD.xNamizedler([a, { ...b, z: 0.2 }], { state: {}, now: NOW, policy }).map(c => c.x.id), ["300001", "300002"]);
+  assert.equal(VD.xNamizedler([xi(300003, { m: "oyun", v: 900000, t, z: 5 })], { state: {}, now: NOW, policy }).length, 0, "icazəsiz mövzu z ilə də yox");
+});
