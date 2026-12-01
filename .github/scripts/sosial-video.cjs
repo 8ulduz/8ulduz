@@ -720,7 +720,7 @@ async function pick({ articles, state, now, opt, fetch: f, policy, log, only = "
 
 // X videosu — «Çox baxılan» (video-dunya.cjs xHazirla): ən çox baxılan video və izahı → <qovluq>/xeber.json (tur: "x"). Alınmasa null.
 const X_URL = "https://8ulduz.az/#/videolent";
-async function xSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla = VD.xHazirla, yalniz = "" }) {
+async function xSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla = VD.xHazirla, yalniz = "" }) {   // yalniz: əl ilə — qol «orijinal» (xHazirla)
   let x = null;
   try { x = await hazirla({ now, state, env, fetch: f, policy, dir, log, ...(yalniz ? { yalniz } : {}) }); }
   catch (e) { log(`::warning::X videosu alınmadı — ${String(e?.message || e).slice(0, 300)}`); return null; }
@@ -772,7 +772,8 @@ async function kanalSec({ now, state, env, fetch: f, policy, articles, tur, dir,
   try { x = await hazirla({ now, state, env, fetch: f, policy, articles, zorla: tur === "kanal", dir, log, ...(yalniz ? { yalniz } : {}) }); }
   catch (e) { log(`::warning::kanal videosu alınmadı — ${VK.gizle(String(e?.message || e), env).slice(0, 300)}`); return null; }
   if (!x) return null;
-  const out = { ...x, link: x.link || KANAL_URL, url: x.link || KANAL_URL, ...(yalniz ? { elIle: true } : {}) };
+  // Əl ilə seçim (koordinator, 2026-12-01): sahibin seçdiyi video oxunuşsuz qolda — «qol» (video_qrup.py paritet əvəzinə oxuyur).
+  const out = { ...x, link: x.link || KANAL_URL, url: x.link || KANAL_URL, ...(yalniz ? { elIle: true, qol: "orijinal" } : {}) };
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(out, null, 1));
   if (post) { const t = Math.floor(now / 1000); state.v[out.id] = t; state._last = t; (state[VK.ACAR[out.platforma]] ||= {})[out.id] = t; }
   log(`kanal videosu: seçildi — ${out.title} (${out.sourceUrl})`);

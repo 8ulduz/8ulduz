@@ -867,3 +867,21 @@ test("X: a speechless real-footage video on the no-voice arm needs 2 sentences /
   const wf = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "sosial-video.yml"), "utf8");
   assert.match(wf, /VSS\.serhAzdir\(m\.text, m\.voice === false \? VSS\.SERH_ORIJINAL : VSS\.SERH_MIN\)/);
 });
+
+// Əl ilə seçim (koordinator, 2026-12-01): sahibin seçdiyi video paritetə qalmır — oxunuşsuz qol («qol»: «orijinal»), mətn 2 / 120.
+test("X: a manual pick goes on the no-voice arm whatever the parity — «qol»: «orijinal» in xeber.json, the short-text rule (2 / 120) applies", async () => {
+  const os = require("os"), dir = fs.mkdtempSync(path.join(os.tmpdir(), "elqol-")), file = path.join(dir, "reels.json");
+  // Paritet 0 olan nömrə (oxunuşlu qol olardı): 2127530677977362717 → 586c5f6a066d3c49.
+  fs.writeFileSync(file, JSON.stringify({ items: [xi("2127530677977362717", { a: "TMZ", m: "kino", v: 2088079, t: new Date(NOW - 12 * 3600e3).toISOString(), c: "MrBeast yarışmasında Lamborghini sürən iştirakçı Hindistanda motosikletlə toqquşub." })] }));
+  assert.equal(VD.paritet(VD.xId("2127530677977362717")), 0);
+  const sorgu = [];
+  const x = await VD.xHazirla({ now: NOW, state: {}, env: { ...X_ENV, VIDEO_YAZI: "1", GEMINI_API_KEY: "g" }, policy: () => false, dir, log: () => {}, file, yalniz: "https://x.com/TMZ/status/2127530677977362717",
+    deps: { xEsli: async () => "Contestant crashes Lamborghini into a motorbike in India", indir: async (u, f) => (fs.writeFileSync(f, "x"), ""), yaz: () => ({ audio: true, soz: 0, nitq_s: 0 }), erkenRedd: () => "",
+      xMetn: async (c, o) => { sorgu.push(o.gorunti); return { text: "Mətn.", gorunti: o.gorunti }; }, kadrYoxla: async () => ({ ok: true }) } });
+  assert.ok(x, "əl ilə seçim hazırlandı");
+  assert.deepEqual(sorgu, [true], "qısa mətn də Gemini-yə oxunuşsuz qolda gedir");
+  assert.deepEqual([x.qol, x.gorunti], ["orijinal", true]);
+  // Avtomatik seçimdə qol yazılmır (paritet montajda).
+  const sv = fs.readFileSync(path.join(__dirname, "..", ".github", "scripts", "sosial-video.cjs"), "utf8");
+  assert.match(sv, /\.\.\.\(yalniz \? \{ elIle: true, qol: "orijinal" \} : \{\}\)/, "əl ilə kanal da");
+});
