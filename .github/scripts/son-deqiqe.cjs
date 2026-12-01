@@ -49,6 +49,7 @@ const bakuClock = t => new Date(t + BAKU).toISOString().slice(11, 16);
 const AY = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avqust", "sentyabr", "oktyabr", "noyabr", "dekabr"];
 const HEFTE = ["bazar", "bazar ertəsi", "çərşənbə axşamı", "çərşənbə", "cümə axşamı", "cümə", "şənbə"];
 const bakuDate = t => { const d = new Date(t + BAKU); return `${d.getUTCDate()} ${AY[d.getUTCMonth()]}, ${HEFTE[d.getUTCDay()]}`; };
+const json = r => (r?.json ? r.json().catch(() => ({})) : {});
 const html = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // Reklam, elan, xidmət: hadisə deyil.
 const REKLAM = /reklam|\belan\b|endirim|kampaniya|aksiya|vakansiya|tender|müsabiqə elan|qeydiyyat başla|bilet satışı|promo/iu;
@@ -371,6 +372,44 @@ async function ehtiyat(post, f, policy) {
   return null;
 }
 
+// Semantik qapı: «Bu xəbər indi baş vermiş konkret hadisədirmi?» — bütün deterministik süzgəclərdən sonra, kart namizədinə bir dəfə.
+// Gemini Decision API (/v1beta/decisions, gemini-decision-1; eyni açar, ayrıca pulsuz pay — gündə 10 000, əsas Gemini payına dəymir).
+// İki sual: hadisə (qəza, yanğın, partlayış, fəlakət, ölüm, silahlı hücum, idman nəticəsi) və qeyri-hadisə (məhkəmə, müraciət,
+// oçerk, müsahibə, anons/proqnoz, xatırlatma, davam xəbəri); bal = hadisə − qeyri-hadisə ≥ SON_DEQIQE_SEMANTIK (0,45).
+// Hədd 160 əl ilə etiketlənmiş xəbərlə seçilib (7 günlük arxiv + 01.12-nin 3 yalançı kartı, PR cədvəli): yalançı 0, real itki 3 (biri — eyni
+// hadisənin ikinci başlığı); ehtiyat payı kiçikdir (ən yüksək qeyri-hadisə 0,449). Gecikmə median 0,2 s. Decision cavab verməsə ehtiyat — Gemini modeli (bəli/xeyr); o da alınmasa kart getmir.
+const DECISION = "https://generativelanguage.googleapis.com/v1beta/decisions";
+const SEMANTIK_SUAL = {
+  hadise: { type: "noul", instructions: "Does this news item report a specific event that has just happened: an accident, a fire, an explosion, a natural disaster, a death, an armed attack or fighting, or a sports result?" },
+  deyil: { type: "noul", instructions: "Is this news item a court case, an appeal or warning by an agency, a feature story, an interview or opinion, an announcement or forecast, a reminder or anniversary, or a follow-up to an earlier event?" },
+};
+async function semantikQapi(post, env = process.env, f = globalThis.fetch, nowFn = Date.now) {
+  if (env.SON_DEQIQE_SEMANTIK === "0") return { kecir: true, izah: "söndürülüb (SON_DEQIQE_SEMANTIK=0)" };
+  const key = env.GEMINI_API_KEY, hedd = num(env.SON_DEQIQE_SEMANTIK, 0.45);
+  if (!key) return { kecir: false, izah: "GEMINI_API_KEY yoxdur — kart getmir" };
+  const text = `Azerbaijani news item.\nHeadline: ${post.title}\n${post.sum || S.clean(post.a.summary) ? `Summary: ${(post.sum || S.clean(post.a.summary)).slice(0, 400)}\n` : ""}`;
+  const t0 = nowFn();
+  try {
+    const r = await f(DECISION, { method: "POST", headers: { "x-goog-api-key": key, "content-type": "application/json" }, signal: AbortSignal.timeout(8000),
+      body: JSON.stringify({ model: "gemini-decision-1", input: [{ type: "text", text }], questions: SEMANTIK_SUAL }) });
+    const j = await json(r), h = j?.answers?.hadise?.noul, d = j?.answers?.deyil?.noul;
+    if (typeof h === "number" && typeof d === "number") {
+      const bal = h - d;
+      return { kecir: bal >= hedd, bal, izah: `Decision hadisə ${h.toFixed(2)} − qeyri-hadisə ${d.toFixed(2)} = ${bal.toFixed(2)} ${bal >= hedd ? "≥" : "<"} ${hedd} (${nowFn() - t0} ms)` };
+    }
+  } catch {}
+  // Ehtiyat: Gemini modeli bəli/xeyr cavabı ilə (əsas paydan bir sorğu).
+  const model = env.GEMINI_MODEL || "gemini-flash-lite-latest", t1 = nowFn();
+  try {
+    const prompt = `${text}\nQuestion: Does this news item report a specific event that has just happened (an accident, a fire, an explosion, a natural disaster, a death, an armed attack or fighting, or a sports result)? A court case, an appeal or warning by an agency, a feature story, an interview, an announcement, a forecast, a reminder or a follow-up story is NOT such an event. Answer with exactly one word: YES or NO.`;
+    const r = await f(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: "POST", headers: { "x-goog-api-key": key, "content-type": "application/json" },
+      signal: AbortSignal.timeout(15000), body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0, maxOutputTokens: 5 } }) });
+    const j = await json(r), cav = String(j?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim().toUpperCase();
+    if (/^(YES|NO)/.test(cav)) return { kecir: cav.startsWith("YES"), izah: `Decision cavab vermədi; ehtiyat ${model}: ${cav.slice(0, 3)} (${nowFn() - t1} ms)` };
+  } catch {}
+  return { kecir: false, izah: "Decision və ehtiyat model cavab vermədi — kart getmir" };
+}
+
 // Bir dövrə: seçim, kart, paylaşım. Heç vaxt atmır; vəziyyəti qaytarır. gordu: hadisənin saytın canlı lentində görüldüyü an (dispatch-in
 // «gordu» girişi, yoxdursa lentin updatedAt-ı) — gecikmə ondan sayılır.
 async function gonder({ articles, now, gordu, state, tixacState = {}, lent = {}, env = process.env, f = globalThis.fetch, log = console.log, renderFn = TP.render, nowFn = Date.now, policy = () => false }) {
@@ -393,6 +432,10 @@ async function gonder({ articles, now, gordu, state, tixacState = {}, lent = {},
     const yox = !post.subyekt ? "konkret subyekt (ad, yer, qurum) yoxdur" : post.nov !== "felaket" && XARICI.test(ilk) ? "xarici hadisə (mənbə səhifəsindən)" : "";
     if (yox) { log(`son-dəqiqə: keçmədi — ${yox}: ${post.title}`); return { state: st, sum: [] }; }
   }
+  // Son qapı — semantik (koordinator, 2026-12-01: bir gündə üç yalançı kart; söz siyahısı hər dəfə bir addım geridə qalırdı).
+  const sq = await semantikQapi(post, env, f, nowFn);
+  log(`son-dəqiqə: semantik qapı — ${sq.izah}`);
+  if (!sq.kecir) { log(`son-dəqiqə: keçmədi — semantik qapı: ${post.title}`); return { state: st, sum: [] }; }
   g.post = (g.post || 0) + 1;
   const head = `${bakuClock(post.t)} ${post.title.slice(0, 100)} (${post.say} sayt, siqnal ${bakuClock(post.an.siqnal)})`;
   let jpg;
@@ -456,7 +499,7 @@ function socialIsaret(social, sd, now = Date.now()) {
   return { social: out, n };
 }
 
-module.exports = { hadiseQurulus, subyekt, ehtiyat, silinmeli, yer, vacib, ayarlar, oxuVeziyyet, secim, hadiseQiymeti, igKartSay, metn, kartHtml, gonder, socialIsaret, AGIR, REKLAM, xulase };
+module.exports = { semantikQapi, hadiseQurulus, subyekt, ehtiyat, silinmeli, yer, vacib, ayarlar, oxuVeziyyet, secim, hadiseQiymeti, igKartSay, metn, kartHtml, gonder, socialIsaret, AGIR, REKLAM, xulase };
 
 async function main() {
   const [cmd, a, b, c, d] = process.argv.slice(2);
