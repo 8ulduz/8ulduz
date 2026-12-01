@@ -691,3 +691,27 @@ test("youtube: a hesab video as the montage writes it (storyFields) keeps its ki
   const d2 = tmp(); video(d2, "1234567890abcdef", { ...V.storyFields({ ...x, id: "1234567890abcdef", tur: "xeber", kind: undefined, source: "APA", sourceUrl: "https://apa.az/1" }), createdAt: undefined });
   assert.match((await go(d2, youtube(), { now })).logs.join("\n"), /12 saatdan köhnədir/);
 });
+
+// Koordinator, 2026-12-01 (sahibin 29.11 qərarı: «getsin, xəbərdarlıq gəlsə dayandırarıq»): sahibin seçimi 60 s-dən uzun da YouTube-a gedir
+// (Shorts 3 dəqiqəyədək); bloku (Content ID) X/dünyanı dayandırmır, jurnala yazılır; rədd/silinmə isə «sahib» açarını dayandırır.
+test("youtube: the owner's pick goes up to 3 minutes; its block is logged without stopping, its rejection stops only the owner's key", async () => {
+  const o = Y.options({});
+  assert.equal(o.sahibMaxS, 180);
+  assert.equal(Y.options({ YOUTUBE_SAHIB_MAX_S: "600" }).sahibMaxS, 180);
+  const info = { width: 1080, height: 1920, duration: 101.4 };
+  assert.match(Y.shortsReason(info, o), /60 saniyədən uzundur/);
+  assert.equal(Y.shortsReason(info, { ...o, maxS: o.sahibMaxS }), "");
+  const yt = require("fs").readFileSync(require("path").join(__dirname, "..", ".github", "scripts", "youtube.cjs"), "utf8");
+  assert.match(yt, /shortsReason\(mp4Info\(buf\), m\.sahib \? \{ \.\.\.opt, maxS: opt\.sahibMaxS \} : opt\)/);
+  assert.equal(Y.durKeyOf({ kind: "x", sahib: 1, source: "Massimo (X)" }), "sahib");
+  const sec = NOW / 1000, logs = [];
+  const state = { posted: { a: { t: sec - 3600, v: "SaHiBvIdEo1", k: "x", s: "Massimo (X)", sh: 1 }, b: { t: sec - 3600, v: "SaHiBvIdEo2", k: "x", s: "TMZ (X)", sh: 1 } } };
+  const f = async () => ({ status: 200, json: async () => ({ items: [{ id: "SaHiBvIdEo1", status: { uploadStatus: "processed" }, contentDetails: { regionRestriction: { blocked: ["US", "GB"] } } },
+    { id: "SaHiBvIdEo2", status: { uploadStatus: "rejected", rejectionReason: "copyright" } }] }) });
+  const dur = await Y.hesabDurum({ state, access: "t", f, now: NOW, env: {}, log: s => logs.push(s) });
+  assert.deepEqual(Object.keys(dur), ["sahib"]);
+  assert.match(dur.sahib.sebeb, /rejected/);
+  assert.ok(logs.some(s => /^::warning::youtube: sahibin videosu BLOKLANIB — https:\/\/youtu\.be\/SaHiBvIdEo1: 2 ölkədə bloklanıb/.test(s)), logs.join(" | "));
+  assert.equal(Y.hesabReason({ kind: "x", source: "Massimo (X)" }, {}, dur), "", "adi X videosu dayanmır");
+  assert.match(Y.hesabReason({ kind: "x", sahib: 1 }, {}, dur), /«sahib» YouTube-da dayandırılıb/);
+});
