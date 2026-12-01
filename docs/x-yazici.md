@@ -224,3 +224,27 @@ keçir və `reel_check` onları onsuz da lentə buraxmır. X Azərbaycan hadisə
 
 **Nəticə.** İstənən 30–60 hesaba çatılmadı: X-də son 3 gündə real video verən və baxışı olan hesab azdır. Həddi aşağı salmaq
 (məs. median 10 min) əsasən televiziya kanallarının danışıq kadrını gətirir, onların videoları da `REEL_MIN_VIEWS`-dan keçmir.
+
+## Videolent: türkcə izah, eyni hekayə, kadra uyğun izah (koordinator, 2026-12-01)
+
+Canlı «Çox baxılan»da dörd qüsur görünmüşdü: türkcə başlıqlar, eyni hekayənin üç hesabdan üç videosu (Muşda avtosalon), TamirveTadilat-ın
+təmir videolarının «yemek» mövzusunda olması və kadra uyğun gəlməyən izahlar.
+
+- **Türkcə izah.** Gemini bəzən türk paylaşımının mətnini olduğu kimi köçürürdü; `oz_x.izah_check` dili yoxlamırdı (canlı lentdə
+  1000 videodan ~17-si, növbədə 46). İndi üç qapı var. Təlimat: izah yalnız Azərbaycan dilindədir (`REELS_PROMPT`). X yazıçısının işində
+  `videolent-yoxla.cjs` (dil qapısının lüğəti ilə, `dil-yoxla.cjs`): «ə» yoxdursa və ən az iki türk sözü varsa izah silinir, sətrə `cd`
+  yazılır. Yazıçı növbəti işdə həmin videonun izahını eyni sorğuda azərbaycanca yenidən istəyir (`IZAH_NOVBE`, yeni sorğu yoxdur; 3
+  cəhddən sonra video izahsız qalır). Saytın lenti də lüğətsiz ehtiyat yoxlama ilə (`oz_x.turkce`) türkcə izahı göstərmir. Tək türk sözü
+  («derbi», «performans») izahı silmir.
+- **Eyni hekayə.** Media nömrəsi fərqli olduğu üçün `video_key` eyni hekayəni tutmurdu. `videolent-yoxla.cjs` paylaşımın mətnini və
+  izahı söz köklərinə bölür, hesabın şablon sözlərini atır, ortaq kökləri nadirliyinə görə toplayır. Ortaq xüsusi ad və kifayət qədər bal
+  olanda videolar bir qrupa düşür (72 saat içində, keçidli). Qrupun hər sətrinə `hk` yazılır; sayt qrupdan yalnız ən çox baxılanı
+  göstərir. Hesablama yazıçının işindədir: xəbər axınında iş yoxdur (qırmızı xətt 1). Ölçü (1111 sətir): 42 qrupda 100 video.
+- **Mövzu.** TamirveTadilat `yemek`-dən `texnika`-ya keçdi.
+- **Kadra uyğun izah.** İzahı model paylaşımın mətnindən yazır, kadrı görmür. Mətn zarafat və ya şüar olanda («He turned a major repair
+  to a minor repair» — kadrda dəmiryol keçidində Lamborghini) izah yanlış çıxır. Təlimat indi belə mətnə izah yazdırmır («c», «ru», «en»
+  boş qalır). Bu qaydadan əvvəl yazılmış üç video `oz_x.IZAH_SIL`-dədir (izahsız göstərilir). Kadra baxıb izah yazmaq ayrıca sorğu və
+  ffmpeg tələb edir — kvota qərarıdır, bu dəyişikliyə daxil deyil.
+- **Sahibin 14 seçimi** (təmir və usta işi, qeyri-adi texnika və elm, polis və qəza kadrları, futbolun köhnə qolları, insan hekayəsi,
+  heyvan) maraq balının təlimatında 5-in nümunələridir (`x_yazici.MARAQ`). Heyvan videosu yüksək bal ala bilər; seçimin «hadise»
+  qaydası dəyişməyib.

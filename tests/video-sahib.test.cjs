@@ -1,0 +1,143 @@
+// Sahibin növbəsi (sahib, 2026-12-01: Videolentin 14 «Çox baxılan» videosu — «Bunların hamısına keyfiyyətli video hazırlansın. Əskiksiz
+// olmalarına diqqət et. Növbə ilə bütün hesablarda paylaşılar.»): .github/video-sahib.json, video-dunya.cjs sahibNovbe, sosial-video.cjs sahibSec.
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs"), path = require("path"), os = require("os");
+const VD = require("../.github/scripts/video-dunya.cjs");
+const SV = require("../.github/scripts/sosial-video.cjs");
+const { dil } = require("../.github/scripts/video-dil.cjs");
+
+const root = path.join(__dirname, "..");
+const NOW = Date.UTC(2026, 11, 2, 8, 0);   // 12:00 Bakı
+const it = (id, o = {}) => ({ id: String(id), a: "Rainmaker1973", n: "Massimo", u: `https://video.twimg.com/amplify_video/${id}/vid/avc1/480x852/a.mp4?tag=29`, t: "2026-12-01T10:00:00+00:00", v: 50000, m: "maraqli",
+  c: "Ağ-qara pişik hündür divara dəfələrlə dırmaşmağa çalışır və sonunda divarın üstünə çıxır.", movzu: "heyvan", dur: 30, ...o });
+
+test("sahib queue file: every item carries what the X path needs, an Azerbaijani neutral explanation, a topic and a length; shipped by the sparse checkout", () => {
+  const j = JSON.parse(fs.readFileSync(path.join(root, ".github", "video-sahib.json"), "utf8")), D = dil();
+  assert.equal(j.items.length, 14);
+  const ids = new Set();
+  for (const x of j.items) {
+    assert.match(x.id, /^\d{5,25}$/); assert.ok(!ids.has(x.id), `təkrar ${x.id}`); ids.add(x.id);
+    assert.match(x.a, /^[A-Za-z0-9_]{1,20}$/);
+    assert.match(x.u, /^https:\/\/video\.twimg\.com\/[^\s]+\.mp4(\?[^\s]*)?$/, x.id);
+    assert.ok(Number.isFinite(Date.parse(x.t)), x.id);
+    assert.ok(Number(D.x.movzular[x.m]) > 0, `${x.id}: X mövzusu ${x.m}`);
+    assert.ok(x.c.length >= 40 && x.c.length <= 420, `${x.id}: izah ${x.c.length}`);
+    assert.doesNotMatch(x.c, /\b(?:gösteril|edilecek|çektiren|temizlendi|ülkesi|bir usta|ortalık)\b/i, `${x.id}: izah türkcə qalıb`);
+    assert.ok(x.movzu, x.id); assert.ok(Number(x.dur) > 0, x.id);
+    assert.ok(VD.xBasliq(x.c).length <= 100, `${x.id}: başlıq`);
+  }
+  // Koordinator: 8 (balıq) və 13 (Muş) Türkiyədir, 12 (baca, özbək usta) deyil.
+  const by = Object.fromEntries(j.items.map(x => [x.id, x]));
+  assert.equal(by["2127628762195886092"].tr, true); assert.equal(by["2127752929318993967"].tr, true); assert.equal(by["2127724137548329003"].tr, false);
+  // Dalbadal eyni mövzu yoxdur (faylın sırası).
+  for (let i = 1; i < j.items.length; i++) assert.notEqual(j.items[i].movzu, j.items[i - 1].movzu, `${j.items[i].id}: mövzu təkrarı`);
+  const yml = fs.readFileSync(path.join(root, ".github", "workflows", "sosial-video.yml"), "utf8");
+  assert.equal(yml.split("            .github/video-sahib.json\n").length, 2, "sparse-checkout siyahısında");
+  assert.equal(VD.SAHIB, path.join(root, ".github", "video-sahib.json"));
+});
+
+test("sahib queue: file order, posted items out, a failed try waits an hour, three failures are final, Turkey cap waits until tomorrow, long clips wait for the montage, no topic twice in a row", () => {
+  const items = [it(1, { movzu: "polis" }), it(2, { movzu: "heyvan" }), it(3, { movzu: "heyvan", dur: 88.8 }), it(4, { movzu: "yemek" })];
+  const sec = NOW / 1000;
+  assert.equal(VD.sahibNovbe({}, NOW, { items }).item.id, "1");
+  assert.equal(VD.sahibNovbe({ sq: { 1: { s: 1, t: sec - 60, movzu: "polis" } } }, NOW, { items }).item.id, "2");
+  assert.equal(VD.sahibNovbe({ xv: { [VD.xId("1")]: sec } }, NOW, { items }).item.id, "2", "X yolu ilə seçilib (state.xv)");
+  // Uğursuz cəhd: bir saat gözləyir, sonra yenidən; 3 cəhddən sonra rədd.
+  const st = {};
+  assert.equal(VD.sahibRedd(st, "1", "X videosu: ötürülür (kadr: …)", NOW), false);
+  assert.equal(VD.sahibNovbe(st, NOW + 10 * 60e3, { items }).item.id, "2");
+  assert.equal(VD.sahibNovbe(st, NOW + 61 * 60e3, { items }).item.id, "1");
+  VD.sahibRedd(st, "1", "b", NOW); assert.equal(VD.sahibRedd(st, "1", "c", NOW), true);
+  assert.equal(VD.sahibNovbe(st, NOW + 5 * 3600e3, { items }).item.id, "2");
+  assert.equal(st.sq["1"].sebeb, "c");
+  // Türkiyə payı: cəhd sayılmır, bu Bakı günü gözləyir, sabah gedir.
+  const tr = {};
+  assert.equal(VD.sahibRedd(tr, "1", "Türkiyə payı", NOW, { tr: true }), false);
+  assert.equal(tr.sq["1"].n, undefined);
+  assert.equal(VD.sahibNovbe(tr, NOW + 3600e3, { items }).item.id, "2");
+  assert.equal(VD.sahibNovbe(tr, NOW + 13 * 3600e3, { items }).item.id, "1", "Bakı vaxtı ilə ertəsi gün");
+  // Uzun klip: montajın bütöv göstərdiyindən uzundursa gözləyir; mövzu dalbadal təkrarlanmır.
+  const st2 = { sq: { 1: { s: 1, t: sec - 60, movzu: "polis" }, 2: { s: 1, t: sec - 30, movzu: "heyvan" } } };
+  assert.equal(VD.sahibNovbe(st2, NOW, { items }).item.id, "4", "3 uzundur (88,8 s)");
+  assert.equal(VD.sahibNovbe(st2, NOW, { items, maxS: 90 }).item.id, "4", "3 bütöv göstərilə bilər, amma heyvan dalbadal olardı");
+  assert.equal(VD.sahibNovbe({ sq: { 1: { s: 1, t: sec, movzu: "polis" } } }, NOW, { items: [items[2]], maxS: 90 }).item.id, "3");
+  const bos = VD.sahibNovbe({ sq: { 1: { s: 1, t: sec, movzu: "polis" } } }, NOW, { items: [it(1, { movzu: "polis" }), it(5, { movzu: "polis" })] });
+  assert.equal(bos.item, null);
+  assert.match(bos.sebeb, /1 video gözləyir — 5: mövzu «polis» — dalbadal getmir/);
+  assert.deepEqual(VD.sahibNovbe({}, NOW, { items: [] }), { item: null, qalan: 0, sebeb: "" });
+});
+
+test("sahib queue: the X path takes the item with our explanation even when it is not in data/reels.json — manual arm, second sentence from the frames, old rejection trace not read", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sahib-")), file = path.join(dir, "reels.json"), logs = [];
+  // Siyahıda eyni video türkcə izahla var — növbənin izahı onu əvəz edir; ikinci video siyahıda ümumiyyətlə yoxdur.
+  fs.writeFileSync(file, JSON.stringify({ items: [{ ...it("2127752929318993967"), c: "Muş'ta oto galerinin önündeki araçlarla hatıra fotoğrafı çektiren aileye araba hediye edilecek." }] }));
+  const D = dil(), gem = async url => (/models\?pageSize/.test(url) ? { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) }
+    : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: "{}" }] } }] }) });
+  const kadrEnv = [];
+  const run = sahib => VD.xHazirla({ now: NOW, state: {}, env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0", VIDEO_YAZI: "1", X_ESLI_GOZLE_MS: "0" }, policy: () => false, dir, log: s => logs.push(s), file, sahib,
+    deps: { xEsli: async () => "", indir: async (u, f) => (fs.writeFileSync(f, "x"), ""), yaz: () => ({ audio: true, soz: 0, nitq_s: 0 }), erkenRedd: () => "", isti: () => [],
+      xMetn: (cc, o) => VD.xMetn(cc, { ...o, fetch: gem, D }), kadrYoxla: async (o, k) => { kadrEnv.push(k.env.VIDEO_IZ); return { ok: true, kadrCumle: "Ailə üzvləri avtomobillərin yanında dayanıb şəkil çəkdirir." }; } } });
+  const muş = { ...it("2127752929318993967"), c: "Muşda avtosalonun qarşısındakı maşınlarla xatirə şəkli çəkdirən ailəyə avtomobil hədiyyə ediləcək.", movzu: "gundelik", tr: true, qeyd: "«Kaynak: IG/akhan.auto» örtülsün" };
+  const x = await run(muş);
+  assert.ok(x, logs.join(" | "));
+  assert.equal(x.title, "Muşda avtosalonun qarşısındakı maşınlarla xatirə şəkli çəkdirən ailəyə avtomobil hədiyyə ediləcək");
+  assert.equal(x.text, "Muşda avtosalonun qarşısındakı maşınlarla xatirə şəkli çəkdirən ailəyə avtomobil hədiyyə ediləcək. Ailə üzvləri avtomobillərin yanında dayanıb şəkil çəkdirir.");
+  assert.deepEqual([x.sahib, x.turkiyeSahib, x.qol, x.sahib_qeyd, x.sourceUrl], ["2127752929318993967", true, "orijinal", "«Kaynak: IG/akhan.auto» örtülsün", "https://x.com/Rainmaker1973/status/2127752929318993967"]);
+  assert.deepEqual(kadrEnv, ["0"], "köhnə rədd izi oxunmur");
+  assert.ok(logs.some(s => /sahibin növbəsi → Muşda/.test(s)), logs.join(" | "));
+  // Siyahıda olmayan video (puma — saytda öz xəbərimiz).
+  const puma = { ...it("2127731435633311882"), c: "Pataqoniyanın vəhşi təbiətində Petaka adlı puma görüntülənib.", movzu: "heyvan", m: "maraqli" };
+  const p = await run(puma);
+  assert.ok(p, logs.join(" | "));
+  assert.equal(p.sahib, "2127731435633311882");
+  assert.equal(p.turkiyeSahib, undefined);
+  // Heyvan profili (cixar) sahibin seçiminə tətbiq olunmur, qan sözü (kenar) isə qalır.
+  assert.equal(await run({ ...puma, c: "Pataqoniyada puma ovunu qanlı halda yeyir, kadrlar vəhşi təbiətdə çəkilib." }), null);
+});
+
+test("sahib queue: Facebook does not drop the owner's pick for the weak-type gap (it would never reach Facebook); the 24-hour cap stays", () => {
+  const sec = NOW / 1000, st = { facebook: { a: sec - 10 * 60 } };
+  assert.match(SV.fbNovbe(st, NOW, { tur: "x" }), /zəif növ — ara 40 dəq/);
+  assert.equal(SV.fbNovbe(st, NOW, { tur: "x", sahib: "1" }), "");
+  const dolu = { facebook: Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`v${i}`, sec - 3600 - i])) };
+  assert.match(SV.fbNovbe(dolu, NOW, { tur: "x", sahib: "1" }), /24 saatda 30 Reels/);
+});
+
+test("sahib queue: Turkey items count against the daily cap (2 for the owner's pick), an item marked not-Turkey is not counted", () => {
+  const gb = Math.floor((NOW + 4 * 3600e3) / 86400e3) * 86400 - 4 * 3600;
+  const bir = { pn: { [gb + 100]: { tr: 1, n: ["instagram"] } } }, iki = { pn: { [gb + 100]: { tr: 1, n: ["instagram"] }, [gb + 200]: { tr: 1, n: ["instagram"] } } };
+  const x = { tur: "x", title: "Muşda ailəyə avtomobil hədiyyə ediləcək", sahib: "2127752929318993967", turkiyeSahib: true, baxis: 474397 };
+  assert.equal(SV.turkiyeRedd(x, bir, NOW, {}).redd, "", "sahibin seçimi: ikincisi də gedir");
+  assert.match(SV.turkiyeRedd(x, iki, NOW, {}).redd, /Türkiyə payı: bu gün 2/);
+  assert.match(SV.turkiyeRedd({ ...x, sahib: undefined }, bir, NOW, {}).redd, /Türkiyə payı/, "adi X videosu: gündə 1");
+  const baca = { tur: "x", title: "Özbəkistanlı usta benzinli cihazla bacanı təmizləyib", source: "Kupür Haber (X)", sahib: "2127724137548329003", turkiyeSahib: false };
+  assert.deepEqual(SV.turkiyeRedd(baca, iki, NOW, {}), { tr: false, sebeb: "", redd: "" });
+});
+
+test("sahib queue: in the automatic pick the item takes the world/X place after Azerbaijani news; a failure is logged as a warning with its reason, a success marks the item", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sahibsec-")), ilk = JSON.parse(fs.readFileSync(path.join(root, ".github", "video-sahib.json"), "utf8")).items[0];
+  const env = { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0", HESAB_VIDEO: "0", X_VIDEO: "0", DUNYA_VIDEO: "0", TELEGRAM_VIDEO: "0", INSTAGRAM_VIDEO: "0" };
+  const yox = name => async () => { throw new Error(`${name} soruşulmamalıdır`); };
+  const calls = [], logs = [];
+  let state = SV.readState("/yoxdur", NOW);
+  const xvideo = cavab => async a => { calls.push(a.sahib?.id || "-"); if (a.sahib) { a.log("X videosu: ötürülür (kadr: yad örtük təmizlənmir) — @Rainmaker1973: …"); } return a.sahib ? cavab : null; };
+  let x = await SV.sec({ articles: [], env, now: NOW, state, dir, log: s => logs.push(s), xvideo: xvideo(null), kanal: async () => null, hesab: async () => null, dunya: yox("dünya"), maraqli: async () => null });
+  assert.equal(x, null);
+  assert.equal(calls[0], ilk.id, logs.join(" | "));
+  assert.equal(state.sq[ilk.id].n, 1);
+  assert.ok(logs.some(s => s.startsWith(`::warning::sahibin növbəsi: ${ilk.id} — alınmadı (1/3), 60 dəq sonra yenidən: X videosu: ötürülür (kadr: yad örtük təmizlənmir)`)), logs.join(" | "));
+  // Uğur: element seçildi (sq.s), mövzusu yadda qalır.
+  state = SV.readState("/yoxdur", NOW); calls.length = 0;
+  const out = { id: VD.xId(ilk.id), tur: "x", title: "Polis dronu", text: "Polis dronu.", sahib: ilk.id, menbeVideo: { file: "x.mp4" } };
+  x = await SV.sec({ articles: [], env, now: NOW, state, dir, log: () => {}, xvideo: xvideo(out), kanal: async () => null, hesab: async () => null, dunya: yox("dünya"), maraqli: async () => null });
+  assert.equal(x.sahib, ilk.id);
+  assert.deepEqual([state.sq[ilk.id].s, state.sq[ilk.id].movzu], [1, ilk.movzu]);
+  assert.ok(state.xv[VD.xId(ilk.id)]);
+  // Söndürülüb: SAHIB_NOVBE=0.
+  state = SV.readState("/yoxdur", NOW); calls.length = 0;
+  await SV.sec({ articles: [], env: { ...env, SAHIB_NOVBE: "0" }, now: NOW, state, dir, log: () => {}, xvideo: xvideo(null), kanal: async () => null, hesab: async () => null, dunya: yox("dünya"), maraqli: async () => null });
+  assert.ok(!calls.includes(ilk.id));
+  assert.equal(SV.sahibMaxS(), 59, "montaj bütöv 59 s göstərir (VX.MAX_S), SAHIB_MAX_S gələnədək");
+});

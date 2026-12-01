@@ -602,7 +602,7 @@ test("X: speech — when the post's text is not enough the clip's own speech (tr
   try {
     const sec = Math.floor(NOW / 1000);
     const cagir = async (state, env = {}) => { let asked = 0; const l = [];
-      await SV.sec({ articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0", HESAB_VIDEO: "0", ...env }, now: NOW, state, fetch: async () => ({ ok: false }), cats: [], dir, log: s => l.push(s),
+      await SV.sec({ articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0", HESAB_VIDEO: "0", SAHIB_NOVBE: "0", ...env }, now: NOW, state, fetch: async () => ({ ok: false }), cats: [], dir, log: s => l.push(s),
         xvideo: async () => { asked++; return null; }, dunya: async () => null, kanal: async () => null });
       return [asked, l]; };
     const s1 = SV.readState("/yoxdur", NOW); s1.xv = { a: sec - 600 };

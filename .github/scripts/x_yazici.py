@@ -388,13 +388,20 @@ Paylaşımlar:
 # eyni sorğuda (yeni sorğu yoxdur) Gemini hər videonun Azərbaycan tamaşaçısı üçün marağını 1–5 balla qiymətləndirir və qısa səbəb
 # yazır. Bal növbə sətrindədir («mq», «ms»), çəkisi «az» cədvəlində (MARAQ_CEKI): saytın lenti və sosial X seçimi onu «z» ilə alır
 # (oz_x.az_ceki). Nümunələr sahibin seçdikləri və bu günün zəif X videolarıdır (WWE, NBA); qaydalar profildəndir (15 istiqamət,
-# Rusiyanın daxili mövzusu yox, heyvan yalnız insan işinin içində — sahibin cavabına qədər profil qalır).
+# Rusiyanın daxili mövzusu yox). 2026-12-01 axşam sahib daha 14 videonu öz seçimi kimi göndərdi (koordinator: «maraq modeli üçün
+# müsbət nümunə»): təmir və usta işi, qeyri-adi texnika və elm, polis və qəza kadrları, futbolun yaddaqalan qolları, insan hekayəsi,
+# heyvan (pişiklər, puma). Heyvan videosu bu seçimlərdən sonra yüksək bal ala bilər; seçim təlimatındakı «hadise» sinfinin heyvan
+# qaydası (REELS_PROMPT) dəyişməyib.
 MARAQ = """Hər video üçün Azərbaycan tamaşaçısının marağını 1–5 balla qiymətləndir («m», tam ədəd) və 3–8 sözlə səbəbini yaz («ms»).
 Baxış sayına yox, MƏZMUNA bax: az baxılan video da 5 ala bilər, milyonlarla baxılan da 2.
 5 — Azərbaycanda hər kəsin dayanıb baxacağı və paylaşacağı nadir video; çox az videoya verilir (təxminən qırx videodan birinə).
 Nümunələr (sayt sahibinin seçdikləri): məşhur blogerin yarışmasında lüks avtomobilin qəzası; restoranda sifariş verməkdən imtina
 edən qadının polis tərəfindən saxlanılması; tanınmış xristian fəalın İslam və ərəb dili haqqında gözlənilməz sözləri; Çində torpaqsız
-çiyələk yetişdirilən ferma (kənd təsərrüfatında yenilik); çoban itinin sürünü iki dəqiqəyə yığması.
+çiyələk yetişdirilən ferma (kənd təsərrüfatında yenilik); çoban itinin sürünü iki dəqiqəyə yığması; ustanın boru və laminat təmiri,
+özbək ustanın bacanı öz düzəltdiyi benzinli cihazla təmizləməsi; telefon ekranının mikroskop altında görünüşü; Praqada yeməyi masaya
+oyuncaq qatarla gətirən restoran; Londonda polis dronunun telefon oğrusunu izləməsi; Oklahomada itin gəmirdiyi batareyadan evdə yanğın;
+dəmiryol keçidində ilişən Lamborghini; Premyer Liqanın illər əvvəlki ən gözəl qolları; Muşda avtosalonun önündə şəkil çəkdirən ailəyə
+maşın hədiyyəsi; pişiklərin gülməli hərəkətləri; pumanın insanla gözlənilməz qarşılaşması.
 4 — güclü: bu istiqamətlərdən biri aydın görünür — qəza; ekstremal və gözlənilməz an; polis və cinayət anı; insan hekayəsi və
 xeyirxahlıq; tanınmış adamın anı; fırıldaq və istehlakçı xəbərdarlığı; xarici futbolun ulduz anı; avto yarış; konsert və şou;
 Türkiyədən viral hadisə; texnologiya yeniliyi; şəhər və məişət hadisəsi; faktiki hava hadisəsi; ordu; idmançının böyük uğuru — və ya
@@ -404,18 +411,30 @@ faydalı, heyrətləndirən iş (usta işi, ixtira, kənd təsərrüfatı, isteh
 adi oyun anları; ABŞ və Avropanın daxili siyasəti; məşhurların adi çıxışı.
 1 — maraqsız: Rusiyanın daxili mövzuları, reklam və anons, statistika, ancaq danışıq.
 Türkiyə: viral hadisə və futbolun ulduz anı yüksək bal ala bilər, Türkiyənin daxili siyasəti və gündəlik xəbəri ən çoxu 3.
-Heyvan, təbiət və kosmos yalnız insan işinin və ya hadisəsinin içində yüksək bal ala bilər.
+Heyvan: ev heyvanının gülməli və ya ağıllı hərəkəti, vəhşi heyvanla gözlənilməz qarşılaşma yüksək bal ala bilər; təbiət və kosmosun
+sənədli kadrı ən çoxu 3.
 Paylaşımlardan sonra «Qiymətləndir» siyahısı gələ bilər: oradakı videoları SEÇMƏ, onlara izah yazma — amma HƏR BİRİ üçün (heç birini
 buraxmadan) eyni JSON siyahısına {{"id": "<id>", "m": <1–5>, "ms": "<səbəb>"}} əlavə et. Bu iki işdir: seçim və qiymətləndirmə."""
 # Bir işdə ən çox bu qədər növbə sətri qiymətləndirilir (son 48 saatın balı olmayan videoları, ən çox baxılan əvvəl): sorğu sayı
 # dəyişmir, cavab ~35 token/video uzanır (REELS_TOKENS 16 000).
 MARAQ_SAY = 60
+# Təlimatın versiyası: sətirdə «mv». Təlimat dəyişəndə (nümunə və qayda) artırılır — köhnə versiya ilə qiymətləndirilmiş videolar
+# növbəti işlərdə yenidən qiymətləndirilir (əvvəl balsızlar, sonra köhnələr; köhnə bal yenisi gələnədək qalır, əhatə düşmür).
+# 2: sahibin 14 seçimi və heyvan qaydası (2026-12-01 axşam) — 1-ci versiyada bu seçimlərin 6-sı 4, biri 3 almışdı.
+MARAQ_V = 2
 # Balın çəkisi — pillə: yuxarı bal həmişə öndədir, pillənin içində sıra baxış balı ilədir (82 min baxışlı 5-lik video milyonluq
 # 3-lükdən, 4-lük isə hesabının medianından 10 dəfə çox yığmış milyonluq 3-lükdən öndə olsun deyə fərq 1000 qatdır). Başlanğıc dəyərlərdir, ölçüdən hələ öyrənilmir. Dəyişmək: Variables AZ_MARAQ_CEKI
 # («b1,b2,b3,b4,b5»; «1,1,1,1,1» — bal sıraya təsir etmir).
 MARAQ_CEKI = (0.000001, 0.001, 1, 1000, 1000000)
 MARAQ_BAL = {}   # id -> {"mq": 1–5, "ms": səbəb}: pick_reels Gemini-nin cavabından doldurur (seçilən və qiymətləndirilən videolar)
 MARAQ_NOVBE = []   # bu işdə qiymətləndirilməyə verilən növbə sətirləri (main doldurur)
+# Türkcə izah (koordinator, 2026-12-01: «Lentə türkcə başlıq düşməməlidir»): x-yazici.yml-in «Videolent yoxlaması» addımı
+# (videolent-yoxla.cjs) türkcə izahı silir və sətrə «cd» (neçənci dəfə) yazır. Növbəti işdə həmin videolar eyni sorğuda «Azərbaycan
+# dilində yaz» siyahısı ilə gedir (yeni sorğu yoxdur): son 48 saat, izahı yoxdur, cd < IZAH_CD_MAX, ən çox baxılan əvvəl, bir işdə
+# ən çox IZAH_SAY. Yeni izah da yoxlamadan keçir; yenə türkcədirsə cd artır, IZAH_CD_MAX-da daha soruşulmur (video izahsız qalır).
+IZAH_SAY, IZAH_CD_MAX = 15, 3
+IZAH_NOVBE = []   # bu işdə izahı yenidən yazılan növbə sətirləri (main doldurur)
+IZAH_YENI = {}   # id -> yeni azərbaycanca izah (pick_reels cavabdan doldurur)
 
 
 def maraq_of(g):
@@ -429,9 +448,19 @@ def maraq_of(g):
 
 
 def maraq_novbe(reels, now, n=MARAQ_SAY):
-    """Qiymətləndirilməyə gedən növbə sətirləri: son 48 saat (lentin «Çox baxılan» pəncərəsi), balı yoxdur, ən çox baxılan əvvəl."""
+    """Qiymətləndirilməyə gedən növbə sətirləri: son 48 saat (lentin «Çox baxılan» pəncərəsi), balı yoxdur və ya təlimatın köhnə
+    versiyası ilə qiymətləndirilib (MARAQ_V); əvvəl balsızlar, hər birinin içində ən çox baxılan əvvəl."""
     floor = now - datetime.timedelta(hours=48)
-    todo = [r for r in reels if isinstance(r, dict) and "mq" not in r and (xm._at(r.get("at")) or floor) > floor and (r.get("c") or r.get("src"))]
+    todo = [r for r in reels if isinstance(r, dict) and ("mq" not in r or r.get("mv") != MARAQ_V)
+            and (xm._at(r.get("at")) or floor) > floor and (r.get("c") or r.get("src"))]
+    return sorted(todo, key=lambda r: ("mq" in r, -int(r.get("v") or 0)))[:n]
+
+
+def izah_novbe(reels, now, n=IZAH_SAY):
+    """İzahı yenidən yazılan növbə sətirləri: türkcə izahı silinmiş («cd»), son 48 saat, ən çox baxılan əvvəl."""
+    floor = now - datetime.timedelta(hours=48)
+    todo = [r for r in reels if isinstance(r, dict) and not r.get("c") and isinstance(r.get("cd"), int) and 0 < r["cd"] < IZAH_CD_MAX
+            and (xm._at(r.get("at")) or floor) > floor and r.get("src")]
     return sorted(todo, key=lambda r: -int(r.get("v") or 0))[:n]
 
 
@@ -468,6 +497,11 @@ videoları üstündür. Mövzular MÜXTƏLİF olsun: eyni mövzudan (məsələn 
 Hər video üçün Azərbaycan dilində bir qısa cümlə izah yaz («c», 20–100 simvol): videoda nə baş verir, kim, harada — yalnız paylaşımın
 mətnindən, uydurma yox. İzahla da mənası başa düşülməyən, ancaq danışıqdan ibarət (müsahibə, çıxış, studiya söhbəti), dil bilmədən
 anlaşılmayan videoları SEÇMƏ.
+İzah YALNIZ Azərbaycan dilindədir: türk paylaşımının mətnini köçürmə, tərcümə et («Muş'ta oto galerinin önündeki araçlarla … hediye
+edilecek» yox, «Muşda avtosalonun önündəki maşınlarla … hədiyyə ediləcək»).
+Sən videonu görmürsən, yalnız paylaşımın mətnini. Mətn kadrda NƏ baş verdiyini demirsə (şüar, zarafat, hiss: «Never give up»,
+«He turned a major repair to a minor repair», «Sometimes, the smallest moments leave the biggest smiles»), izah yazma: "c", "ru", "en"
+boş qalsın. Ümumi söz («faydalı video», «motivasiyaedici kadrlar», «həyatın kiçik anları») izah deyil.
 SEÇMƏ: açıq-saçıq və erotik görüntü, qan, meyit, yaralı, ölüm və ya özünə qəsd anı, edam, işgəncə, heyvana zülm, insanın vurulduğu
 döyüş anı, əsir görüntüsü, terror təbliğatı, mərc və qumar reklamı, təhqir, nifrət, siyasi təbliğat və çağırış, Azərbaycan, Ermənistan və Qarabağ mövzusu, uşağın
 təhlükədə olduğu görüntü.
@@ -560,17 +594,24 @@ def pick_reels(cands, n):
                       f"cəmi {len(MARAQ_NOVBE)} video, hamısı cavabda olmalıdır):\n") + "\n".join(
                 f"- id {r['id']}, hesab {xm.ADLAR.get(xm._REEL_HANDLE.get(str(r.get('handle') or '').lower(), ''), r.get('handle'))}, baxış {int(r.get('v') or 0)}: "
                 f"{str(r.get('c') or (r.get('src') or [''])[0])[:300]}" for r in MARAQ_NOVBE)
+        if IZAH_NOVBE:   # türkcə izahı silinmiş videolar: yalnız azərbaycanca izah (seçilmir)
+            items += ("\n\nAzərbaycan dilində izah yaz (bu videoları seçmə; əvvəlki izah türkcə idi — hər biri üçün cavab siyahısına "
+                      f"id və «c» yaz, mətn kadrı demirsə «c» boş qalsın; cəmi {len(IZAH_NOVBE)} video):\n") + "\n".join(
+                f"- id {r['id']}, hesab @{r.get('handle')}: {str((r.get('src') or [''])[0])[:300]}" for r in IZAH_NOVBE)
         text = ask_gemini(REELS_PROMPT.format(n=n, items=items), os.environ["GEMINI_API_KEY"], REELS_TOKENS, lite=True)
     got = json_list(text)
     ids = None
     if isinstance(got, list):
         ids = []
-        yalniz_bal = {str(r.get("id")) for r in MARAQ_NOVBE}
+        yalniz_bal = {str(r.get("id")) for r in MARAQ_NOVBE + IZAH_NOVBE}
+        yeniden = {str(r.get("id")) for r in IZAH_NOVBE}
         for g in got:   # yeni cavab: {"id", "s", "c", "ru", "en", "m", "ms"}; köhnə cavab: yalnız id
             if isinstance(g, dict):
                 pid = str(g.get("id") or "")
                 if maraq_of(g):
                     MARAQ_BAL[pid] = maraq_of(g)
+                if pid in yeniden and izah(g.get("c")):
+                    IZAH_YENI[pid] = izah(g.get("c"))
                 if pid in yalniz_bal:   # növbədəki video: yalnız balı götürülür, seçimə qatılmır
                     continue
                 meta = {"sinif": "u" if str(g.get("s") or "").strip().lower() == "usta" else "h"}
@@ -706,6 +747,7 @@ def main():
     pool = by_topic(first, lambda c: c["handle"], REELS_ASK)   # hər mövzudan, mövzunun içində ən çox baxılan əvvəl
     by_id = {c["id"]: c for c in pool}
     MARAQ_NOVBE[:] = maraq_novbe(reels, now) if az else []   # cədvəl söndürülübsə (AZ_MARAQ=0) bal da soruşulmur
+    IZAH_NOVBE[:] = izah_novbe(reels, now)
     picked = [i for i in pick_reels(pool, REELS_PER_RUN * 3)
               if not xm.stale_event({"video": by_id[i]["video"], "handle": by_id[i]["handle"], **REEL_META.get(i, {})}, now)]
     # 60% hadisə, 40% usta işi (sahib 2026-11-22); bir işdə hər sinifdə mövzu təkrarlanmır
@@ -713,10 +755,13 @@ def main():
         c = by_id[pid]
         meta = REEL_META.get(pid, {})
         row = {**{k: c[k] for k in ("id", "handle", "post", "video", "poster", "w", "h", "at")}, "src": [c["src"][0][:300]],   # tam mətn namizəddə yoxlanıb; fayl kiçik qalsın
-               "sinif": meta.get("sinif") or guess(c), **counts(c, now), **{k: meta[k] for k in ("c", *DILLER) if meta.get(k)}, **MARAQ_BAL.get(pid, {})}
+               "sinif": meta.get("sinif") or guess(c), **counts(c, now), **{k: meta[k] for k in ("c", *DILLER) if meta.get(k)}, **MARAQ_BAL.get(pid, {}),
+               **({"mv": MARAQ_V} if pid in MARAQ_BAL else {})}
         for k in ("c", *DILLER):
             if k in row and xm.izah_check(row[k]) and not xm.forbidden_topic(row[k]):
-                print(f"Qısa video: {pid} {k} izahsız — {xm.izah_check(row.pop(k))}")   # biçim xətası: video qalır, izah düşür (izah məcburi deyil)
+                print(f"Qısa video: {pid} {k} izahsız — {xm.izah_check(row.pop(k))}")
+            elif k == "c" and k in row and xm.turkce(row[k]):
+                print(f"Qısa video: {pid} izahsız — izah türkcədir: {row.pop(k)}")   # biçim xətası: video qalır, izah düşür (izah məcburi deyil)
         why = xm.reel_check(row)   # izahda Azərbaycan/Ermənistan mövzusu varsa video düşür
         if why:
             print(f"Qısa video rədd: {pid} — {why}")
@@ -731,8 +776,16 @@ def main():
     balli = 0
     for r in MARAQ_NOVBE:
         if str(r.get("id")) in MARAQ_BAL:
-            r.update(MARAQ_BAL[str(r["id"])])
+            r.update(MARAQ_BAL[str(r["id"])], mv=MARAQ_V)
             balli += 1
+    duzelen = 0
+    for r in IZAH_NOVBE:
+        c = IZAH_YENI.get(str(r.get("id")))
+        if c and not xm.izah_check(c) and not xm.turkce(c):
+            r["c"] = c
+            duzelen += 1
+    if IZAH_NOVBE:
+        print(f"Türkcə izah: {duzelen}/{len(IZAH_NOVBE)} video azərbaycanca yenidən yazıldı", flush=True)
     if MARAQ_NOVBE:
         print(f"Maraq balı: növbədən {balli}/{len(MARAQ_NOVBE)} video qiymətləndirildi; yeni seçilənlərdən "
               f"{sum(1 for r in new_reels if 'mq' in r)}/{len(new_reels)}; əhatə {xm.mq_ehate(reels + new_reels, now):.0%} (pillə {xm.AZ_MQ_PAY:.0%}-dən işləyir)", flush=True)
@@ -741,7 +794,7 @@ def main():
             print(f"Maraq {r['mq']}: {r['id']} @{r.get('handle')} — {r.get('ms', '')}", flush=True)
     new = kept + [r for r, _ in added]
     all_reels = reels + new_reels
-    if new != rows or all_reels != (doc.get("reels") or []) or az != doc.get("az") or balli:
+    if new != rows or all_reels != (doc.get("reels") or []) or az != doc.get("az") or balli or duzelen:
         new_doc = {"v": 1, "items": new, **({"reels": all_reels} if all_reels else {}), **({"az": az} if az else {})}
         (ROOT / "oz_x.json").write_text(json.dumps(new_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")

@@ -61,6 +61,7 @@ on:
       - .github/x-isti-hesablar.json
       - .github/scripts/video-turkiye.cjs
       - .github/video-turkiye.json
+      - .github/video-sahib.json
       - .github/scripts/video_yazi.py
       - .github/scripts/gemini-say.cjs
       - .github/scripts/video_ses.py
@@ -162,6 +163,7 @@ jobs:
             .github/x-isti-hesablar.json
             .github/scripts/video-turkiye.cjs
             .github/video-turkiye.json
+            .github/video-sahib.json
             .github/scripts/veb-video.cjs
             .github/scripts/video_ses.py
             .github/scripts/video_qrup.py

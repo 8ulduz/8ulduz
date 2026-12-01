@@ -147,10 +147,11 @@ function turkiyeSay(state, now) {
 function turkiyeRedd(x, state, now, env = process.env) {
   const o = turkiyeOptions(env);
   if (!o.on || !x || x.tur === "hava") return { tr: false, sebeb: "", redd: "" };
-  const t = VT.turkiyeHaqqinda(x);
+  // Sahibin növbəsi (x.turkiyeSahib): Türkiyə mövzusu növbədə qeyd olunub (koordinator: 8 və 13 Türkiyədir, 12 deyil — usta özbəkdir).
+  const t = typeof x.turkiyeSahib === "boolean" ? { tr: x.turkiyeSahib, sebeb: x.turkiyeSahib ? "sahibin növbəsində Türkiyə mövzusu" : "" } : VT.turkiyeHaqqinda(x);
   if (!t.tr) return { tr: false, sebeb: "", redd: "" };
   const el = String(env.VIDEO_XEBER || "").trim() || !["", "avtomatik"].includes(String(env.VIDEO_TUR || "").trim());
-  const guclu = Boolean(x.qaynar) || Number(x.menbeSay) >= o.gucluMenbe || Number(x.baxis) >= o.gucluBaxis;
+  const guclu = Boolean(x.qaynar) || Boolean(x.sahib) || Number(x.menbeSay) >= o.gucluMenbe || Number(x.baxis) >= o.gucluBaxis;   // sahibin seçimi — gündə VIDEO_TURKIYE_GUNDE-yə qədər
   const n = turkiyeSay(state, now), hedd = guclu ? o.gunde : Math.min(o.adi, o.gunde);
   if (el || n < hedd) return { tr: true, sebeb: t.sebeb, redd: "" };
   return { tr: true, sebeb: t.sebeb, redd: `Türkiyə payı: bu gün ${n} Türkiyə videosu (hədd ${hedd}${guclu ? "" : `; ikincisi yalnız qaynar və ya çox güclü hadisə`}; ${t.sebeb})` };
@@ -187,7 +188,8 @@ function fbNovbe(state, now, x, env = process.env) {
   // 24 saatda (hədd − FB_HESAB_EHTIYAT (6)) Reels-dən az olanda.
   const ehtiyat = num(env.FB_HESAB_EHTIYAT, 6);
   if (String(x?.tur || "") === "hesab" && ts.length >= hedd - ehtiyat) return `Facebook: hesab videosu yalnız hədd artıq qalanda gedir (24 saatda ${ts.length} Reels, hesab üçün hədd ${hedd - ehtiyat})`;
-  const ara = x?.elIle ? 0 : fbGuclu(x) ? num(env.FB_ARA_MIN, 25) : num(env.FB_ZEIF_ARA_MIN, 40), son = ts.length ? Math.round((sec - Math.max(...ts)) / 60) : Infinity;
+  // Sahibin növbəsi (x.sahib; sahib, 2026-12-01: «Növbə ilə bütün hesablarda paylaşılar») da aranı gözləmir — 24 saatlıq hədd qalır.
+  const ara = x?.elIle || x?.sahib ? 0 : fbGuclu(x) ? num(env.FB_ARA_MIN, 25) : num(env.FB_ZEIF_ARA_MIN, 40), son = ts.length ? Math.round((sec - Math.max(...ts)) / 60) : Infinity;
   return son < ara ? `Facebook: son Reels ${son} dəq əvvəl, ${fbGuclu(x) ? "" : "zəif növ — "}ara ${ara} dəq (24 saatda 30 Reels həddi, saatda ~2)` : "";
 }
 
@@ -210,6 +212,8 @@ function readState(file, now) {
     // ho: hesab → { n, t } — klipi dalbadal yad örtükdən rədd olunan hesab (VHS.ortukReddi; paylaşılanda sıfırlanır).
     hv: uzun(s.hv, 400), hx: uzun(s.hx, 60), hs: keep(s.hs), hm: s.hm && typeof s.hm === "object" && !Array.isArray(s.hm) ? Object.fromEntries(Object.entries(s.hm).filter(([, o]) => o && sec - Number(o.t) < 8 * 86400)) : {}, ho: s.ho && typeof s.ho === "object" && !Array.isArray(s.ho) ? Object.fromEntries(Object.entries(s.ho).filter(([, o]) => o && sec - Number(o.t) < KEEP_S)) : {}, hc: s.hc && typeof s.hc === "object" && !Array.isArray(s.hc) ? s.hc : {}, ...(s.hu && typeof s.hu === "object" ? { hu: s.hu } : {}),
     sx: Object.fromEntries(Object.entries(s.sx && typeof s.sx === "object" ? s.sx : {}).filter(([, o]) => o && sec - Number(o.t) < 21 * 86400)),
+    // sq: sahibin növbəsi (video-dunya.cjs sahibNovbe: id → { s, n, t, sebeb, tr, movzu }), 14 gün.
+    sq: Object.fromEntries(Object.entries(s.sq && typeof s.sq === "object" ? s.sq : {}).filter(([, o]) => o && sec - Number(o.t) < 14 * 86400)),
     qv: Object.fromEntries(Object.entries(s.qv && typeof s.qv === "object" ? s.qv : {}).filter(([, o]) => o && sec - Number(o.t) < KEEP_S)),
     // fq: bütün qolları yığılmayan futbol nəticələri (videosuz qalan matçlar, gündəlik hesabat).
     fq: Object.fromEntries(Object.entries(s.fq && typeof s.fq === "object" ? s.fq : {}).filter(([, o]) => o && sec - Number(o.t) < KEEP_S)),
@@ -721,18 +725,42 @@ async function pick({ articles, state, now, opt, fetch: f, policy, log, only = "
 
 // X videosu — «Çox baxılan» (video-dunya.cjs xHazirla): ən çox baxılan video və izahı → <qovluq>/xeber.json (tur: "x"). Alınmasa null.
 const X_URL = "https://8ulduz.az/#/videolent";
-async function xSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla = VD.xHazirla, yalniz = "" }) {   // yalniz: əl ilə — qol «orijinal» (xHazirla)
+async function xSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla = VD.xHazirla, yalniz = "", sahib = null }) {   // yalniz: əl ilə — qol «orijinal» (xHazirla); sahib: sahibin növbəsinin elementi
   let x = null;
-  try { x = await hazirla({ now, state, env, fetch: f, policy, dir, log, ...(yalniz ? { yalniz } : {}) }); }
+  try { x = await hazirla({ now, state, env, fetch: f, policy, dir, log, ...(yalniz ? { yalniz } : {}), ...(sahib ? { sahib } : {}) }); }
   catch (e) { log(`::warning::X videosu alınmadı — ${String(e?.message || e).slice(0, 300)}`); return null; }
   if (!x) return null;
   const out = { ...x, link: X_URL, url: X_URL };
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(out, null, 1));
-  if (post) { const t = Math.floor(now / 1000); state.v[out.id] = t; state._last = t; (state.xv ||= {})[out.id] = t; if (out.movzu) (state.xm ||= {})[out.movzu] = t; }
+  if (post) { const t = Math.floor(now / 1000); state.v[out.id] = t; state._last = t; (state.xv ||= {})[out.id] = t; if (out.movzu) (state.xm ||= {})[out.movzu] = t; if (sahib) (state.sq ||= {})[String(sahib.id)] = { ...(state.sq[String(sahib.id)] || {}), s: 1, t, movzu: String(sahib.movzu || "") }; }
   log(`X videosu: seçildi — ${out.title} (${out.sourceUrl})`);
   output("hazir", "1");
   output("tur", "x");
   return out;
+}
+
+// Sahibin növbəsi (video-dunya.cjs sahibNovbe; sahib, 2026-12-01 — Videolentin 14 «Çox baxılan» videosu): avtomatik axında dünya/X yerində
+// və saatın boş yerində, növbəti element X yolu ilə (əl ilə seçim kimi). Alınmasa səbəb jurnala ::warning:: ilə yazılır (səssiz atılmır),
+// element SAHIB_ARA_DEQ sonra yenidən, SAHIB_CEHD cəhddən sonra rədd. Klip montajın bütöv göstərdiyindən (VX.SAHIB_MAX_S, yoxdursa VX.MAX_S)
+// uzundursa gözləyir. SAHIB_NOVBE=0 — söndürülür.
+const sahibMaxS = () => Number(VX.SAHIB_MAX_S) || Number(VX.MAX_S) || 59;
+const SAHIB_SEBEB = /X videosu: (ötürülür|indi yoxlanmır|əl ilə seçim|fayl alınmadı|bu dövrədə|bu dövrənin)|::warning::X videosu/;
+async function sahibSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla = VD.xHazirla, novbe = VD.sahibNovbe }) {
+  if (env.SAHIB_NOVBE === "0") return null;
+  const n = novbe(state, now, { maxS: sahibMaxS() });
+  if (!n.item) { if (n.sebeb) log(`video: sahibin növbəsi — ${n.sebeb}`); return null; }
+  const it = n.item, setir = [];
+  log(`video: sahibin növbəsi — ${it.id} (@${it.a}, ${it.movzu || "mövzusuz"}; ${n.qalan} video gözləyir): ${it.c}`);
+  const x = await xSec({ now, state, env, fetch: f, policy, dir, log: s => { setir.push(String(s)); log(s); }, post, hazirla, sahib: it });
+  if (x) return x;
+  const sebeb = setir.filter(s => SAHIB_SEBEB.test(s)).pop() || "səbəb jurnalda yoxdur";
+  if (post) sahibXeta(state, it.id, sebeb, now, log);
+  return null;
+}
+function sahibXeta(state, id, sebeb, now, log, { tr = false } = {}) {
+  const son = VD.sahibRedd(state, id, sebeb, now, { tr });
+  const e = state.sq?.[id] || {};
+  log(`::warning::sahibin növbəsi: ${id} — ${tr ? "Türkiyə payı bu gün dolub, sabah" : son ? `RƏDD (${e.n} cəhd), koordinatora bildirilməlidir` : `alınmadı (${e.n}/${VD.SAHIB_CEHD}), ${VD.SAHIB_ARA_DEQ} dəq sonra yenidən`}: ${String(sebeb).slice(0, 240)}`);
 }
 
 // Dünya videosu (video-dunya.cjs hazirla): seçim, tərcümə, fayl → <qovluq>/xeber.json (tur: "dunya"). Alınmasa null (maraqlı və ya xəbər gedir).
@@ -1063,7 +1091,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     if (!redd && !olcu && !x.xidmet && x.tur !== "hava" && env.VIDEO_REAL !== "0") redd = `mənbə videosu montajda işlənmir — ${xetaFn(file) || "oxunmadı"}; real kadrsız video hazırlanmır`;
     let ortukRedd = false;
     if (!redd && env.VIDEO_ORTUK !== "0") {
-      const iz = izTap(file, { env });
+      const iz = izTap(file, { env: x.sahib ? { ...env, VIDEO_IZ: "0" } : env });
       if (iz) redd = `eyni klip əvvəl rədd edilib (${String(iz.sebeb || "").slice(0, 120)}; iz fərqi ${iz.mesafe} bit) — Gemini soruşulmadı`;
     }
     if (!redd && env.VIDEO_ORTUK !== "0") {
@@ -1097,13 +1125,15 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
       }
     }
     if (!redd) return x;
-    if (ortukRedd) izYaz(file, redd, { env });
+    if (ortukRedd) izYaz(file, redd, { env: x.sahib ? { ...env, VIDEO_IZ: "0" } : env });
     log(`video: ${trk?.redd ? "namizəd" : "klip"} götürülmür (${redd}) — ${x.title}; növbəti namizəd`);
     const skip = { ...(args.state.skip || {}) };   // bu cəhddə ötürülən namizədlər yadda qalsın (bir də yoxlanmasın)
     const hx = { ...(args.state.hx || {}) };       // hesab videosunun rədləri (video-hesab.cjs, 60 gün): geri qaytarmada itməsin
     for (const k of Object.keys(args.state)) delete args.state[k];
     Object.assign(args.state, snap, { skip: { ...(snap.skip || {}), ...skip, [x.id]: Math.floor(args.now / 1000) }, hx: { ...(snap.hx || {}), ...hx } });
     if (x.tur === "hesab") VHS.ortukReddi(args.state, x, args.now);
+    // Sahibin növbəsi: səbəb jurnala, Türkiyə payı cəhd sayılmır (sabah).
+    if (x.sahib && env.VIDEO_PAYLAS !== "0") sahibXeta(args.state, x.sahib, redd, args.now, log, { tr: Boolean(trk?.redd) });
     for (const f of ["xeber.json", x.menbeVideo?.file].filter(Boolean)) fs.rmSync(path.join(args.dir, f), { force: true });
     output("hazir", "0");
     // Əl ilə seçimdə başqa namizəd yoxdur: klipi təmizlənməyən paylaşım yenidən sınanmır, yerinə başqa video getmir.
@@ -1222,6 +1252,8 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
         if (!why) { const x = await kanalSec({ now, state, env, fetch: f, policy, articles, tur, dir, log, post, hazirla: kanal }); if (x) return x; }
         else log(`video: ${why}`);
       } else if (nov === "dx") {
+        // Sahibin növbəsi (sahibSec) dünya/X yerinin birincisidir (payı dolsa da — saatın boş yeri): Azərbaycan hadisəsi ondan əvvəl yoxlanıb.
+        { const x = await sahibSec({ now, state, env, fetch: f, policy: xarici, dir, log, post, hazirla: xvideo }); if (x) return x; }
         if (xVarD) {
           const why = VD.xDue(state, now, VD.xOptions(env));
           if (!why) { const x = await xSec({ now, state, env, fetch: f, policy: xarici, dir, log, post, hazirla: xvideo }); if (x) return x; }
@@ -1704,7 +1736,7 @@ async function main() {
   process.exitCode = 2;
 }
 
-module.exports = { fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
+module.exports = { sahibSec, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
   yasSetri, turkiyeOptions, turkiyeSay, turkiyeRedd, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, SN_DEQ };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });
