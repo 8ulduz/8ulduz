@@ -334,20 +334,22 @@ test("X: the most-watched recent videos, weighted by the Instagram directions, l
     xi(100008, { m: "kino", v: 800000, c: "Yeni filmin treyleri yayımlanıb və qısa vaxtda milyonlarla baxış toplayıb, izləyicilər həyəcanla gözləyir." }),
     xi(100009, { m: "tebiet", a: "AMAZlNGNATURE", v: 450000, c: "Ana fil balasını çaydan çıxarmaq üçün xortumu ilə kömək edir, sürü onları gözləyir." }),
     xi(100010, { c: "Qısa izah." }), xi(100011, { v: 700000, c: "Azərbaycan haqqında xarici mənbənin yaydığı video sosial şəbəkələrdə müzakirə olunur." }), xi("x12")];
+  // Əvvəlki qayda (180 dəq, baxış həddi, gündəm) X_HOVUZ_SAAT=0 ilə yoxlanır; Videolent hovuzu ayrıca testdədir (2026-12-01).
+  const ESKI = VD.xOptions({ X_HOVUZ_SAAT: "0" });
   const policy = a => /Azərbaycan/.test(`${a.title} ${a.summary}`) || !/^https:\/\/x\.com\//.test(a.sourceUrl);
-  const pool = VD.xNamizedler(items, { state: { xv: {}, v: {}, skip: {} }, now: NOW, policy });
+  const pool = VD.xNamizedler(items, { state: { xv: {}, v: {}, skip: {} }, now: NOW, policy, o: ESKI });
   // Liqaların oyun kadrı (sahib 2026-11-26: «liqaların oyun kadrını niyə götürmürük?» → «3 et»). Sıra baxış × qrup × güclü istiqamət
   // (X əmsalı; sahib, 2026-11-26): 5 000 000 × 1,3 (idman) × 1,7 (xarici futbol: Arda Güler) birincidir; 600 000 × 1,1 (xəbər) × 1,7
   // (qəza/xilasetmə) = 1 122 000 > 500 000 × 1,3 (maraqlı) × 1,5 (insan hekayəsi: əkizlər) = 975 000. Təbiət qrupu (fil) çıxıb
   // («nə heyvan nə təbiət nə kosmos»). Fox News, treyler, meyit görünən kadr yoxdur.
   // 100004 (2 saatda 90 000 — 100 000-dən az): erkən siqnalla (saatda 45 000 ≥ X_SURET_MIN 25 000; 2026-11-30) namizəddir.
   assert.deepEqual(pool.map(c => c.x.id), ["100003", "100002", "100001", "100004"]);
-  assert.deepEqual(VD.xNamizedler(items, { state: { xv: {}, v: {}, skip: {} }, now: NOW, policy, o: VD.xOptions({ VIDEO_TEZE: "0" }) }).map(c => c.x.id), ["100003", "100002", "100001"], "erkən siqnalsız: 100 000 həddi");
-  assert.deepEqual(VD.xNamizedler([xi(100031, { v: 40000, t: new Date(NOW - 2 * 3600e3).toISOString() })], { state: {}, now: NOW, policy }), [], "saatda 20 000 — az");
+  assert.deepEqual(VD.xNamizedler(items, { state: { xv: {}, v: {}, skip: {} }, now: NOW, policy, o: VD.xOptions({ VIDEO_TEZE: "0", X_HOVUZ_SAAT: "0" }) }).map(c => c.x.id), ["100003", "100002", "100001"], "erkən siqnalsız: 100 000 həddi");
+  assert.deepEqual(VD.xNamizedler([xi(100031, { v: 40000, t: new Date(NOW - 2 * 3600e3).toISOString() })], { state: {}, now: NOW, policy, o: ESKI }), [], "saatda 20 000 — az");
   // Sahib, 2026-11-27: «müharibə videolarını tamamən qadağan etmək olmaz. qan şiddət və s. ümumi qadağalara riayət etsək kifayətdir».
   // Sonra: «Şiddət yazdım amma bu sözü sən necə başa düşəcəksən? ümumi sözdür. onu dəyiş qan qalsın» — süzgəc qan, meyit, ölüm anıdır.
   const herb = xi(100013, { m: "xeber", v: 2000000, c: "Hava limanında təyyarəyə endirilən zərbənin görüntüləri yayılıb, hadisə yerində yanğın başlayıb." });
-  assert.deepEqual(VD.xNamizedler([herb], { state: { xv: {}, v: {}, skip: {} }, now: NOW, policy }).map(c => c.x.id), ["100013"], "müharibə kadrı (qansız) götürülür");
+  assert.deepEqual(VD.xNamizedler([herb], { state: { xv: {}, v: {}, skip: {} }, now: NOW, policy, o: ESKI }).map(c => c.x.id), ["100013"], "müharibə kadrı (qansız) götürülür");
   assert.deepEqual(pool.map(c => c.ist), ["xarici_futbol", "qeza", "insan", "insan"]);
   assert.equal(VD.xBasliq(pool[2].c), "Yenidoğulmuş əkizlərin bir-birinə sarılaraq yatdığı anlar", "başlıq: izahın birinci cümləsi, nöqtəsiz");
   // Liqa və idman yayımçıları qadağan siyahısında deyil; media şirkətləri qalır.
@@ -356,28 +358,28 @@ test("X: the most-watched recent videos, weighted by the Instagram directions, l
   for (const h of ["FoxNews", "BBCWorld", "netflix", "redbull", "IGN"]) assert.equal(deny.test(h), true, h);
   // Eyni mövzu dalbadal getmir: son X videosu idmandırsa idman sona keçir (başqa mövzu yoxdursa yenə gedir).
   const sec = NOW / 1000;
-  assert.deepEqual(VD.xNamizedler(items, { state: { xm: { idman: sec - 600, maraqli: sec - 9000 } }, now: NOW, policy }).map(c => c.x.id), ["100002", "100001", "100004", "100003"]);
-  assert.deepEqual(VD.xNamizedler([xi(100003, { m: "idman", a: "trtspor", v: 5000000, c: items[2].c })], { state: { xm: { idman: sec } }, now: NOW, policy }).map(c => c.x.id), ["100003"]);
+  assert.deepEqual(VD.xNamizedler(items, { state: { xm: { idman: sec - 600, maraqli: sec - 9000 } }, now: NOW, policy, o: ESKI }).map(c => c.x.id), ["100002", "100001", "100004", "100003"]);
+  assert.deepEqual(VD.xNamizedler([xi(100003, { m: "idman", a: "trtspor", v: 5000000, c: items[2].c })], { state: { xm: { idman: sec } }, now: NOW, policy, o: ESKI }).map(c => c.x.id), ["100003"]);
   // İşlənmiş video bir də getmir.
-  assert.deepEqual(VD.xNamizedler(items, { state: { xv: { [VD.xId("100001")]: NOW / 1000 } }, now: NOW, policy }).map(c => c.x.id), ["100003", "100002", "100004"]);
+  assert.deepEqual(VD.xNamizedler(items, { state: { xv: { [VD.xId("100001")]: NOW / 1000 } }, now: NOW, policy, o: ESKI }).map(c => c.x.id), ["100003", "100002", "100004"]);
   // Təzəlik (koordinator, 2026-11-29): son 12 saat, sıra baxış sürətinə görə (baxış/saat); əvvəlki qayda X_SIRA=baxis, X_MAX_SAAT=36.
   // 2026-11-30 (koordinator): təzəlik — 180 dəqiqədən (DX_YAS_DEQ) köhnə X videosu getmir; VIDEO_TEZE=0 — əvvəlki 12 saat.
-  assert.deepEqual(VD.xOptions({}), { on: true, perDay: 12, gapMin: 60, minV: 100000, maxAgeH: 12, sira: "suret", dxDeq: 180, suretMin: 25000, gundemBaxis: 1000000, gundemSaat: 24 });
+  assert.deepEqual(VD.xOptions({}), { on: true, perDay: 12, gapMin: 60, minV: 100000, maxAgeH: 12, sira: "suret", dxDeq: 180, suretMin: 25000, gundemBaxis: 1000000, gundemSaat: 24, hovuzSaat: 48, hovuzMin: 20000 });
   assert.equal(VD.xOptions({ VIDEO_TEZE: "0" }).dxDeq, 0);
   assert.equal(VD.xOptions({ VIDEO_TEZLIK: "kohne" }).dxDeq, 0);
   assert.deepEqual([VD.xOptions({ VIDEO_TEZLIK: "kohne" }).perDay, VD.xOptions({ VIDEO_TEZLIK: "kohne" }).gapMin], [6, 120]);
   assert.deepEqual(VD.xOptions({ X_SIRA: "baxis", X_MAX_SAAT: "36" }).sira, "baxis");
   const teze = xi(100021, { v: 400000, t: new Date(NOW - 2 * 3600e3).toISOString() }), kohne = xi(100022, { v: 1500000, t: new Date(NOW - 11 * 3600e3).toISOString() });
   // Təzəlik açıq: 11 saatlıq video namizəd deyil (3 saat həddi).
-  assert.deepEqual(VD.xNamizedler([kohne, teze], { state: {}, now: NOW, policy, o: VD.xOptions({ X_GUNDEM_BAXIS: "0" }) }).map(c => c.x.id), ["100021"], "11 saatlıq video 180 dəqiqədən köhnədir");
+  assert.deepEqual(VD.xNamizedler([kohne, teze], { state: {}, now: NOW, policy, o: VD.xOptions({ X_GUNDEM_BAXIS: "0", X_HOVUZ_SAAT: "0" }) }).map(c => c.x.id), ["100021"], "11 saatlıq video 180 dəqiqədən köhnədir");
   // Gündəm (sahib, 2026-12-01 — TMZ, 2,09 mln, 12 saat): 1 mln+ baxışlı video 24 saata qədər namizəddir, təzə güclü videodan sonra.
-  const gd = VD.xNamizedler([kohne, teze], { state: {}, now: NOW, policy });
+  const gd = VD.xNamizedler([kohne, teze], { state: {}, now: NOW, policy, o: ESKI });
   assert.deepEqual(gd.map(c => [c.x.id, Boolean(c.gundem)]), [["100021", false], ["100022", true]]);
-  assert.deepEqual(VD.xNamizedler([xi(100023, { v: 900000, t: new Date(NOW - 5 * 3600e3).toISOString() })], { state: {}, now: NOW, policy }).length, 0, "1 mln-dan az — gündəm deyil");
-  assert.deepEqual(VD.xNamizedler([xi(100024, { v: 5000000, t: new Date(NOW - 25 * 3600e3).toISOString() })], { state: {}, now: NOW, policy }).length, 0, "24 saatdan köhnə");
+  assert.deepEqual(VD.xNamizedler([xi(100023, { v: 900000, t: new Date(NOW - 5 * 3600e3).toISOString() })], { state: {}, now: NOW, policy, o: ESKI }).length, 0, "1 mln-dan az — gündəm deyil");
+  assert.deepEqual(VD.xNamizedler([xi(100024, { v: 5000000, t: new Date(NOW - 25 * 3600e3).toISOString() })], { state: {}, now: NOW, policy, o: ESKI }).length, 0, "24 saatdan köhnə");
   // Gündəmdəki güclü video zəif təzəni qabaqlayır (bugünkü WWE kimi: 2 saatda 60 000).
   const zeif = xi(100025, { v: 60000, t: new Date(NOW - 2 * 3600e3).toISOString() });
-  assert.deepEqual(VD.xNamizedler([zeif, kohne], { state: {}, now: NOW, policy }).map(c => c.x.id), ["100022", "100025"]);
+  assert.deepEqual(VD.xNamizedler([zeif, kohne], { state: {}, now: NOW, policy, o: ESKI }).map(c => c.x.id), ["100022", "100025"]);
   // Əl ilə seçim (VIDEO_TUR=x + VIDEO_XEBER): yaş, baxış və «getdi» blokları yoxdur — qapılar qalır.
   const kohne2 = xi(100026, { v: 3000, t: new Date(NOW - 40 * 3600e3).toISOString() });
   assert.equal(VD.xNamizedler([kohne2], { state: { xv: { [VD.xId("100026")]: 1 } }, now: NOW, policy, yalniz: true }).length, 1);
@@ -392,7 +394,7 @@ test("X: the most-watched recent videos, weighted by the Instagram directions, l
   // (225 min/saat, yaş çəkisi 0,74) 2,5 saatda 1 mln-u (400 min/saat, çəki 0,31) qabaqlayır; əvvəlki qayda «max(1 saat, yaş)» ilə
   // təzə video 150 min/saat sayılırdı və uduzurdu.
   const erken = xi(100024, { v: 150000, t: new Date(NOW - 40 * 60e3).toISOString() }), yigilmis = xi(100025, { v: 1000000, t: new Date(NOW - 150 * 60e3).toISOString() });
-  assert.deepEqual(VD.xNamizedler([yigilmis, erken], { state: {}, now: NOW, policy }).map(c => c.x.id), ["100024", "100025"]);
+  assert.deepEqual(VD.xNamizedler([yigilmis, erken], { state: {}, now: NOW, policy, o: ESKI }).map(c => c.x.id), ["100024", "100025"]);
   assert.deepEqual(VD.xNamizedler([yigilmis, erken], { state: {}, now: NOW, policy, o: o0 }).map(c => c.x.id), ["100025", "100024"]);
   assert.match(VD.xDue({ xv: { a: NOW / 1000 - 3600 } }, NOW, VD.xOptions({ VIDEO_TEZLIK: "kohne" })), /60 dəq əvvəl \(ara 120 dəq\)/);
   assert.match(VD.xDue({ xv: { a: NOW / 1000 - 1800 } }, NOW, VD.xOptions({})), /30 dəq əvvəl \(ara 60 dəq\)/);
@@ -792,4 +794,28 @@ test("X: the poster's framing is not a fact — the same text request returns an
   // Təsdiq yoxdur, dəqiq izah da yoxdur → {"elave": ""} → video getmir.
   const yox = await VD.xMetn(c, { env, fetch: gem({ elave: "", basliq: "" }), policy: () => false, log: () => {}, D, esli });
   assert.ok(yox.yox);
+});
+
+// Videolent hovuzu (koordinator, 2026-12-01; sahibin beş nümunəsi 76 min – 3,6 mln, hamısı «Çox baxılan»dan): son 48 saatın Videolenti
+// X namizədlərinin əsas mənbəyidir; sıra baxış sürəti × hesabın öz medianına nisbət × təzəlik.
+test("X: the Videolent pool (48 h, the «Çox baxılan» window) is the main source — a strong video of a small account rises by its own median, a weak fresh one does not beat a strong 12-hour one", () => {
+  const policy = () => false, saat = h => new Date(NOW - h * 3600e3).toISOString();
+  const items = [
+    xi(200001, { a: "TMZ", m: "kino", v: 2088079, t: saat(12.7), c: "MrBeast yarışmasında Lamborghini sürən iştirakçı Hindistanda motosikletlə toqquşub." }),
+    xi(200002, { a: "WWE", m: "idman", v: 269000, t: saat(7.8), c: "LA Knight və Seth Rollinsin rinqdə nümayiş etdirdiyi təsirli qarşıdurma anları." }),
+    xi(200003, { a: "NBA", m: "idman", v: 154000, t: saat(7), c: "Darius Acuff Jr. basketbol oyununda 18 xal toplayaraq komandasının qələbəsinə töhfə verib." }),
+    ...[1, 2, 3, 4, 5].map(i => xi(200100 + i, { a: "TMZ", m: "kino", v: 90000, t: saat(30 + i), c: "TMZ-nin adi videosu: məşhurlar hava limanında jurnalistlərin suallarını cavablandırıb." })),
+    ...[1, 2, 3].map(i => xi(200200 + i, { a: "WWE", m: "idman", v: 225000, t: saat(30 + i), c: "WWE-nin adi videosu: güləşçilər məşq zalında növbəti şou üçün hazırlaşıblar." })),
+    xi(200300, { a: "TMZ", m: "kino", v: 5000000, t: saat(50), c: "Köhnə video: 48 saatdan əvvəl yayılmış məşhur görüntü yenidən gündəmə gəlib." }),
+  ];
+  const pool = VD.xNamizedler(items, { state: {}, now: NOW, policy });
+  const ids = pool.map(c => c.x.id);
+  assert.equal(ids[0], "200001", "TMZ (12,7 saat, hesabın medianının ~10 qatı) birincidir");
+  assert.ok(ids.indexOf("200002") > 0 && ids.indexOf("200003") > ids.indexOf("200001"));
+  assert.ok(!ids.includes("200300"), "48 saatdan köhnə hovuzda deyil");
+  assert.equal(pool[0].nisbi, 10, "nisbət 10-a qədər");
+  // Söndürülmüş hovuz — əvvəlki qayda: 3 saatdan köhnə yalnız gündəm (1 mln+).
+  assert.deepEqual(VD.xNamizedler(items, { state: {}, now: NOW, policy, o: VD.xOptions({ X_HOVUZ_SAAT: "0" }) }).map(c => c.x.id), ["200001"]);
+  // Baxış həddi: hovuzda ən az X_HOVUZ_MIN_BAXIS (20 000).
+  assert.equal(VD.xNamizedler([xi(200400, { v: 15000, t: saat(5) })], { state: {}, now: NOW, policy }).length, 0);
 });
