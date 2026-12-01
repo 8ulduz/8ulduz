@@ -27,7 +27,7 @@ const MEQSED = [
   [/video-ortuk\.cjs:gemini$/, "yad örtük: tapma"], [/video-ortuk\.cjs:onYoxla$/, "yad örtük: montajdan əvvəl"], [/video-ortuk\.cjs:(yoxla|main)$/, "yad örtük: son qapı"],
   [/video-ssenari\.cjs:dilDuzelt$/, "dil düzəlişi"], [/video-ssenari\.cjs:ssenari$/, "mətn: xəbər"], [/video-ssenari\.cjs:redaktor$/, "görüntü redaktoru"],
   [/video-hesab\.cjs:metnYaz$/, "mətn: hesab"], [/video-hesab\.cjs:yadDuzelt$/, "kiril düzəlişi"], [/video-kanal\.cjs:metnYaz$/, "mətn: kanal"],
-  [/video-dunya\.cjs:xMetn$/, "mətn: X"], [/video-dunya\.cjs:sec$/, "mətn: dünya"], [/video-maraqli\.cjs:/, "mətn: maraqlı"],
+  [/video-dunya\.cjs:xMetn$/, "mətn: X"], [/video-dunya\.cjs:sec$/, "mətn: dünya"], [/video-dunya\.cjs:dunyaTercume$/, "tərcümə: dünya"], [/video-maraqli\.cjs:/, "mətn: maraqlı"],
   [/video-menbe\.cjs:kadrYoxla$/, "kadr yoxlaması: mənbə/hesab"], [/video-dunya\.cjs:xKadrYoxla$/, "kadr yoxlaması: X"], [/video-kanal\.cjs:kadrYoxla$/, "kadr yoxlaması: kanal"],
   [/video-sekil\.cjs:/, "kadr yoxlaması: şəkil"], [/video-futbol\.cjs:/, "futbol: qol sayı"], [/video-arxiv\.cjs:/, "arxiv yoxlaması"], [/ses-lugat\.cjs:/, "səs lüğəti"],
 ];
