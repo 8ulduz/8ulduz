@@ -705,12 +705,83 @@ class ReelAnswerTest(unittest.TestCase):
                 self.assertEqual(xy.az_cedvel(old, env), old, repr(bad))
             f.write_text(json.dumps({"v": 1, "at": "2026-12-01T05:00:00Z", "gun": 7, "say": 120, "m": {"idman": 0.8, "kino": 1.6},
                                      "a": {"wwe": 0.6}, "ist": {"qeza": 1.9}, "istx": {"qeza": 2.1}, "tur": {"x": 0.7}, "y": {}}), encoding="utf-8")
-            self.assertEqual(xy.az_cedvel(old, env), {"at": "2026-12-01T05:00:00Z", "m": {"idman": 0.8, "kino": 1.6}, "ist": {"qeza": 2.1}, "a": {"wwe": 0.6}},
-                             "lentə lazım olan cədvəllər: mövzu, X istiqaməti (istx), hesab, yerli siqnal (boşdursa yazılmır)")
+            self.assertEqual(xy.az_cedvel(old, env), {"at": "2026-12-01T05:00:00Z", "m": {"idman": 0.8, "kino": 1.6}, "ist": {"qeza": 2.1}, "a": {"wwe": 0.6},
+                              "mq": {"1": 0.000001, "2": 0.001, "3": 1.0, "4": 1000.0, "5": 1000000.0}},
+                             "lentə lazım olan cədvəllər: mövzu, X istiqaməti (istx), hesab, yerli siqnal (boşdursa yazılmır), maraq pillələri")
+            flat = xy.az_cedvel(old, {**env, "AZ_MARAQ_CEKI": "1,1,1,1,1"})
+            self.assertEqual(set(flat["mq"].values()), {1.0}, "AZ_MARAQ_CEKI=1,1,1,1,1: maraq balı sıraya təsir etmir")
+            for bad in ("1,2,3", "a,b,c,d,e", "0,1,1,1,1", "-1,1,1,1,1", ""):
+                self.assertEqual(xy.az_cedvel(old, {**env, "AZ_MARAQ_CEKI": bad})["mq"]["5"], 1000000.0, bad)
             self.assertIsNone(xy.az_cedvel(old, {**env, "AZ_MARAQ": "0"}), "AZ_MARAQ=0: cədvəl silinir, əmsal yazılmır")
         src = (ROOT / ".github" / "scripts" / "x_yazici.py").read_text(encoding="utf-8")
         self.assertIn('**({"az": az} if az else {})', src, "cədvəl növbə faylı yazılanda itmir")
         self.assertIn('or az != doc.get("az")', src, "cədvəl dəyişəndə fayl yazılır")
+
+    def test_the_interest_score_rides_in_the_same_request(self):
+        """Koordinatorun qərarı (2026-12-01): məzmun siqnalı — «Azərbaycan tamaşaçısı üçün maraq 1–5 + qısa səbəb» video seçiminin
+        öz sorğusunda (yeni sorğu yoxdur). Seçilən videonun balı sətrinə, növbədəki videoların balı «Qiymətləndir» siyahısı ilə."""
+        from unittest import mock
+        tamir = xy.candidate("TamirveTadilat", post(author={"screen_name": "TamirveTadilat"}, id="2123096874748186941"), set(), NOW)
+        gs = xy.candidate("GalatasaraySK", post(id="2123096874748186942"), set(), NOW)
+        queue = [{"id": "2127478102569668781", "handle": "sciencegirl", "v": 82385, "c": "Çində torpaqsız çiyələk yetişdirilən innovativ ferma."},
+                 {"id": "2127000000000000002", "handle": "WWE", "v": 900000, "src": ["Raw highlights"]}]
+        answer = json.dumps([
+            {"id": tamir["id"], "s": "usta", "c": "Usta qırılmış plastik borunu lehimlə bərpa edir", "m": 4, "ms": "faydalı usta işi"},
+            {"id": gs["id"], "s": "hadise", "c": "Qalatasaray futbolçuları məşqdə top oyunu oynayır", "m": "3", "ms": "  adi   məşq  "},
+            {"id": "2127478102569668781", "m": 5, "ms": "kənd təsərrüfatında yenilik"},
+            {"id": "2127000000000000002", "m": 2, "ms": "güləş şousu — uzaq mövzu"}], ensure_ascii=False)
+        sent = []
+        def fake(prompt, key, tokens, lite=False):
+            sent.append(prompt)
+            return answer
+        xy.MARAQ_BAL.clear()
+        xy.MARAQ_NOVBE[:] = queue
+        try:
+            with mock.patch.dict(xy.os.environ, {"GEMINI_API_KEY": "k"}), mock.patch.object(xy, "ask_gemini", side_effect=fake):
+                self.assertEqual(xy.pick_reels([tamir, gs], 6), [tamir["id"], gs["id"]], "növbədəki videolar seçimə qatılmır")
+                self.assertEqual(len(sent), 1, "bir sorğu: seçim və bal birlikdə")
+                self.assertIn("Qiymətləndir:\n- id 2127478102569668781, hesab", sent[0])
+                self.assertIn("baxış 82385: Çində torpaqsız çiyələk", sent[0])
+                self.assertIn("baxış 900000: Raw highlights", sent[0], "izahı olmayan sətirdə paylaşımın mətni")
+                self.assertEqual(xy.MARAQ_BAL, {tamir["id"]: {"mq": 4, "ms": "faydalı usta işi"}, gs["id"]: {"mq": 3, "ms": "adi məşq"},
+                                                "2127478102569668781": {"mq": 5, "ms": "kənd təsərrüfatında yenilik"},
+                                                "2127000000000000002": {"mq": 2, "ms": "güləş şousu — uzaq mövzu"}})
+                # Namizəd yoxdursa yalnız bal üçün sorğu getmir (kvota dəftərində say artmır).
+                sent.clear()
+                self.assertEqual(xy.pick_reels([], 6), [])
+                self.assertEqual(sent, [])
+        finally:
+            xy.MARAQ_NOVBE[:] = []
+            xy.MARAQ_BAL.clear()
+        # Bal: yalnız 1–5 tam ədəd; səbəb 80 simvola qədər.
+        for bad in ({"m": 0}, {"m": 6}, {"m": 3.5}, {"m": "çox"}, {"m": True}, {"m": None}, {}):
+            self.assertEqual(xy.maraq_of(bad), {}, repr(bad))
+        self.assertEqual(xy.maraq_of({"m": 5.0, "ms": "x" * 200}), {"mq": 5, "ms": "x" * 80})
+        self.assertEqual(xy.maraq_of({"m": 2}), {"mq": 2})
+
+    def test_the_rating_queue_is_the_last_48_hours_unrated_most_viewed_first(self):
+        t = lambda h: (NOW - datetime.timedelta(hours=h)).isoformat(timespec="seconds")
+        rows = [{"id": "1", "at": t(5), "v": 100, "c": "a"}, {"id": "2", "at": t(5), "v": 900, "c": "b"}, {"id": "3", "at": t(5), "v": 500, "c": "c", "mq": 3},
+                {"id": "4", "at": t(49), "v": 9999, "c": "d"}, {"id": "5", "at": t(5), "v": 700}, {"id": "6", "at": t(5), "src": ["mətn"]}, "pozuq"]
+        self.assertEqual([r["id"] for r in xy.maraq_novbe(rows, NOW)], ["2", "1", "6"], "balı olan, 48 saatdan köhnə və mətnsiz sətir getmir")
+        self.assertEqual([r["id"] for r in xy.maraq_novbe(rows, NOW, 1)], ["2"])
+        self.assertLessEqual(xy.MARAQ_SAY, 80, "cavab REELS_TOKENS-ə sığsın")
+
+    def test_the_rubric_names_the_owners_picks_the_weak_topics_and_the_rules(self):
+        p = xy.REELS_PROMPT.format(n=12, items="- x")
+        for word in ("lüks avtomobilin qəzası", "polis tərəfindən saxlanılması", "İslam və ərəb dili", "çiyələk", "çoban itinin",   # sahibin 5 seçimi
+                     "WWE", "NBA", "beysbol",                                                                                       # bugünkü zəif X videoları
+                     "Rusiyanın daxili mövzuları", "Türkiyənin daxili siyasəti", "Heyvan, təbiət və kosmos yalnız insan işinin",     # sahibin qaydaları
+                     "qəza", "ekstremal", "polis və cinayət", "insan hekayəsi", "tanınmış adam", "fırıldaq", "xarici futbol", "avto yarış",
+                     "konsert", "Türkiyədən viral", "texnologiya", "şəhər və məişət", "hava hadisəsi", "ordu", "idmançının",        # 15 istiqamət
+                     "MƏZMUNA bax", "qırx videodan birinə", '"m": <1–5>, "ms": "<səbəb>"'):
+            self.assertIn(word, p, word)
+        self.assertNotIn("{maraq}", p)
+        src = (ROOT / ".github" / "scripts" / "x_yazici.py").read_text(encoding="utf-8")
+        self.assertIn("MARAQ_NOVBE[:] = maraq_novbe(reels, now) if az else []", src, "AZ_MARAQ=0: bal da soruşulmur")
+        self.assertIn('or az != doc.get("az") or balli:', src, "yalnız bal dəyişəndə də növbə faylı yazılır")
+        self.assertEqual(src.count("ask_gemini(REELS_PROMPT"), 1, "bal üçün ayrıca sorğu yoxdur")
+        self.assertEqual(xy.maraq_ceki({}), {"1": 0.000001, "2": 0.001, "3": 1, "4": 1000, "5": 1000000})
 
     def test_cut_answer_keeps_the_whole_items(self):
         whole = {"id": "1", "s": "usta", "c": "Usta qırılmış borunu lehimlə bərpa edir"}

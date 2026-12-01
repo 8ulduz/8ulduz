@@ -484,14 +484,31 @@ class AzBalTest(unittest.TestCase):
         rows = [self.fox(1), self.fox(2)]
         rows[1].pop("v")
         self.assertEqual(self.z(rows, self.AZ)[rows[1]["id"]], 1.1, "çəki baxış sayından asılı deyil")
-        huge = self.z(rows, {**self.AZ, "a": {"foxnews": 99}, "y": {rows[0]["id"]: 99}})
+        huge = self.z(rows, {**self.AZ, "a": {"foxnews": 999999}, "y": {rows[0]["id"]: 999999}})
         self.assertEqual(huge[rows[0]["id"]], xm.AZ_Z_HED[1])
-        self.assertEqual(self.z(rows, {"m": {"xeber": 0.01}})[rows[0]["id"]], xm.AZ_Z_HED[0])
+        self.assertEqual(self.z(rows, {"m": {"xeber": 0.000000001}})[rows[0]["id"]], xm.AZ_Z_HED[0])
 
     def test_the_site_row_carries_the_weight_but_not_the_direction_name(self):
-        out = xm.reels(self.NOW, path=self.write([self.fox(1, ist="qeza")], self.AZ))
+        out = xm.reels(self.NOW, path=self.write([self.fox(1, ist="qeza", mq=4, ms="polis anı")], self.AZ))
         self.assertEqual(out[0]["z"], 1.87)
-        self.assertNotIn("ist", out[0], "istiqamətin adı növbə faylında qalır, sayta yalnız çəki gedir")
+        for k in ("ist", "mq", "ms"):
+            self.assertNotIn(k, out[0], "istiqamətin adı, maraq balı və səbəbi növbə faylında qalır, sayta yalnız çəki gedir")
+
+    def test_the_interest_score_is_a_tier_a_higher_score_always_leads(self):
+        """Koordinatorun qərarı (2026-12-01): məzmun siqnalı — Gemini-nin maraq balı (1–5). Sahibin 82 min baxışlı seçimi (çiyələk
+        ferması) milyonluq adi videodan öndə olmalıdır: balın çəkisi pillədir (1000 qat), pillənin içində sıra baxış balı ilədir."""
+        az = {**self.AZ, "mq": {"1": 0.000001, "2": 0.001, "3": 1, "4": 1000, "5": 1000000}}
+        rows = [self.fox(1, mq=5), self.fox(2, mq=4), self.fox(3, mq=3), self.fox(4, mq=2), self.fox(5, mq=1), self.fox(6)]
+        out = self.z(rows, az)
+        self.assertEqual([out[r["id"]] for r in rows], [1100000.0, 1100.0, 1.1, 0.0011, 0.0000011, 1.1], "balsız video 3 kimi sayılır")
+        # Sıra (lent.js top: baxış × z × √nisbət): 82 min baxışlı 5-lik video 4 mln baxışlı 4-lükdən öndədir.
+        self.assertGreater(82000 * out[rows[0]["id"]], 4000000 * 3.16 * out[rows[1]["id"]])
+        self.assertGreater(100000 * out[rows[1]["id"]], 2000000 * 3.16 * out[rows[2]["id"]])
+        # Cədvəldə maraq çəkiləri yoxdursa bal sıraya təsir etmir; pozuq bal sətri lentə buraxmır.
+        self.assertEqual(self.z(rows, self.AZ)[rows[0]["id"]], 1.1)
+        for bad in ({"mq": 0}, {"mq": 6}, {"mq": "5"}, {"mq": True}, {"mq": 4.0}, {"ms": 5}, {"ms": "x" * 121}):
+            self.assertIsNotNone(xm.reel_check(self.fox(9, **bad)), repr(bad))
+        self.assertIsNone(xm.reel_check(self.fox(9, mq=5, ms="Çində torpaqsız çiyələk ferması — yenilik")))
 
 
 def transfer_row(**kw):

@@ -878,6 +878,10 @@ def reel_check(row):
             return f"{k}: mənfi olmayan tam ədəd (X-in sayı)"
     if "vt" in row and _at(row["vt"]) is None:
         return "vt: sayların vaxtı (ISO, saat qurşağı ilə)"
+    if "mq" in row and (type(row["mq"]) is not int or not 1 <= row["mq"] <= 5):
+        return "mq: maraq balı 1–5 tam ədəd olmalıdır"
+    if "ms" in row and (not isinstance(row["ms"], str) or len(row["ms"]) > 120):
+        return "ms: maraq balının qısa səbəbi (mətn, ən çox 120 simvol)"
     return None
 
 
@@ -932,26 +936,28 @@ def balance(rows, n=REELS_MAX, cls=lambda r: r["q"]):
 # Azərbaycan maraq balı (sahib, 2026-12-01: «Çoxbaxılan seçimini də dəyişmək lazımdır. Dünyada çox izlənənlə Azərbaycanda çox izlənən
 # fərqlidir»). Bir bal, iki istifadəçi: saytın «Çox baxılan» sırası (lent.js top) və sosial X seçimi (video-dunya.cjs xNamizedler)
 # eyni vaxtsız düsturu işlədir — baxış × z × √(baxış ÷ hesabın medianı). Lentin sətrində «z» — Azərbaycan çəkisi:
-#   mövzunun çəkisi (m) × hesabın çəkisi (a) × istiqamətin çəkisi (ist) × yerli siqnal (y).
+#   mövzunun çəkisi (m) × hesabın çəkisi (a) × istiqamətin çəkisi (ist) × yerli siqnal (y) × maraq balının çəkisi (mq).
+# Maraq balı məzmun siqnalıdır: X yazıçısı video seçərkən eyni Gemini sorğusunda hər videonun Azərbaycan tamaşaçısı üçün marağını 1–5
+# balla qiymətləndirir (sətrin «mq» sahəsi, səbəbi «ms»; x_yazici.MARAQ). Çəkisi pillədir (x_yazici.MARAQ_CEKI): yuxarı bal öndədir.
 # Çəkilər bizim öz Instagram videolarımızın baxışı və izlənmə payından öyrənilir (.github/scripts/az-maraq.cjs, gündəlik iş);
 # ölçü azdırsa profilin əl ilə yazılmış əmsalına çəkilir (x.movzular, lent.ceki.guclu). Cədvəl növbə faylının «az» açarındadır
 # (x_yazici.py köçürür); videonun istiqaməti sətrin «ist» sahəsindədir (X yazıçısının iş axını yazır: az-maraq.cjs ist — video-dil.cjs
 # istiqamet, sosial seçimlə eyni sözlər). Cədvəl yoxdursa «z» yazılmır: sıra əvvəlki kimidir. Hesablama yerlidir (sorğu yoxdur).
-AZ_Z_HED = (0.2, 5.0)
+AZ_Z_HED = (0.00000001, 100000000.0)   # maraq pilləsi 1000 qatdır; pilləsiz hissə (mövzu × hesab × istiqamət × yerli) öz cədvəllərində hədlidir
 
 
 def _weights(table):
     """{ad: çəki} — yalnız müsbət sonlu rəqəmlər (pozuq cədvəl sıranı korlamasın)."""
     out = {}
     for key, w in (table.items() if isinstance(table, dict) else ()):
-        if isinstance(key, str) and isinstance(w, (int, float)) and not isinstance(w, bool) and 0 < w < 100:
+        if isinstance(key, str) and isinstance(w, (int, float)) and not isinstance(w, bool) and 0 < w <= 1e6:
             out[key] = float(w)
     return out
 
 
 def load_az(path=None):
     """Növbə faylındakı Azərbaycan çəkiləri: {"m": {mövzu: çəki}, "a": {hesab (kiçik hərflə): çəki}, "ist": {istiqamət: çəki},
-    "y": {paylaşım nömrəsi: çəki}}. Açar yoxdursa və ya mövzu cədvəli boşdursa None: «z» yazılmır."""
+    "y": {paylaşım nömrəsi: çəki}, "mq": {"1"–"5": çəki}}. Açar yoxdursa və ya mövzu cədvəli boşdursa None: «z» yazılmır."""
     try:
         doc = json.loads(pathlib.Path(path or NOVBE).read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -960,7 +966,7 @@ def load_az(path=None):
     if not isinstance(az, dict) or not _weights(az.get("m")):
         return None
     return {"m": _weights(az.get("m")), "a": {k.lower(): w for k, w in _weights(az.get("a")).items()},
-            "ist": _weights(az.get("ist")), "y": _weights(az.get("y"))}
+            "ist": _weights(az.get("ist")), "y": _weights(az.get("y")), "mq": _weights(az.get("mq"))}
 
 
 def az_ceki(row, az):
@@ -969,8 +975,9 @@ def az_ceki(row, az):
         return None
     h = str(row.get("handle") or "").lower()
     z = (az["m"].get(movzu(_REEL_HANDLE.get(h, h)), 1.0) * az["a"].get(h, 1.0) * az["ist"].get(str(row.get("ist") or ""), 1.0)
-         * az["y"].get(str(row.get("id") or ""), 1.0))
-    return round(min(AZ_Z_HED[1], max(AZ_Z_HED[0], z)), 2)
+         * az["y"].get(str(row.get("id") or ""), 1.0) * az["mq"].get(str(row.get("mq") or ""), 1.0))
+    z = min(AZ_Z_HED[1], max(AZ_Z_HED[0], z))
+    return round(z, 2) if z >= 0.1 else float(f"{z:.2g}")   # kiçik pillə (0,000001) yuvarlaqlaşanda sıfır olmasın
 
 
 def reels(now, path=None):

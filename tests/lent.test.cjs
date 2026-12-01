@@ -470,6 +470,12 @@ test('Videolent «Çox baxılan»: the score is views × the Azerbaijan weight �
   try {
     assert.deepEqual(mix([v('wwe', 'WWE', 5, 2000000, 0.4), v('qeza', 'Xeber', 5, 900000, 1.8)]).map(x => x.u), ['qeza', 'wwe']);
     assert.deepEqual(mix([v('wwe', 'WWE', 5, 2000000), v('qeza', 'Xeber', 5, 900000)]).map(x => x.u), ['wwe', 'qeza']);
+    // Maraq pilləsi (z = 1 000 000): «Çox baxılan»da 82 min baxışlı 5 ballıq video milyonluqlardan öndədir; adi lentdə çəkinin təsiri
+    // bir onluq dərəcə ilə hədlidir — iki günlük 5 ballıq video təzə güclü videonun qabağına keçmir.
+    const ferma = v('ferma', 'sciencegirl', 20, 82000, 1e6), nehenq = v('nehenq', 'Brand', 20, 9600000, 1.1), zeif = v('zeif', 'WWE', 20, 3000000, 1e-3);
+    assert.deepEqual(top([nehenq, zeif, ferma], NOW, []).map(x => x.u), ['ferma', 'nehenq', 'zeif']);
+    assert.deepEqual(mix([v('kohne5', 'A', 40, 82000, 1e6), v('teze', 'B', 2, 600000, 1)]).map(x => x.u), ['teze', 'kohne5']);
+    assert.ok(fs.readFileSync(file, 'utf8').includes('Z_LENT = 10'));
   } finally { Date.now = realNow; }
 });
 
