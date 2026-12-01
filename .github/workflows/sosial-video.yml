@@ -369,6 +369,7 @@ jobs:
           TELEGRAM_OXU_TEZ_S: ${{ vars.TELEGRAM_OXU_TEZ_S }}   # əsas kanallar (ilk TELEGRAM_TEZ_SAY, 12) və videosu getmiş kanal 30 s
           TELEGRAM_TEZ_SAY: ${{ vars.TELEGRAM_TEZ_SAY }}
           DUNYA_TEZE_DEQ: ${{ vars.DUNYA_TEZE_DEQ }}     # dünya: bu qədər dəqiqədən təzə namizəd varsa köhnələr sona
+          DUNYA_TERCUME: ${{ vars.DUNYA_TERCUME }}       # 0 — dünya klipinin xarici danışığı tərcümə olunmur, klip ötürülür
           # Təzə hadisə fasiləni keçir (sosial-video.cjs teziKecid): mənbədə TEZE_KECID_DEQ (10) dəqiqədən təzə Azərbaycan hadisəsi, son
           # videodan TEZE_KECID_ARA_MIN (5) dəqiqə sonra, saatın hədəfi dolmayıbsa. TEZE_KECID=0 söndürür.
           TEZE_KECID: ${{ vars.TEZE_KECID }}

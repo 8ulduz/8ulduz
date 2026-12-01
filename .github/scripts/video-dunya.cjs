@@ -307,16 +307,24 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     log(`dünya videosu: fayl alınmadı (${err}) — ${c.a.source}: ${u}`);
   }
   if (err) { (state.skip ||= {})[c.a.id] = t; return null; }
-  // Tam tərcümə (sahib, 2026-12-01: «Axıra qədər bütün tərcümə verilməlidir»): dünya videosunun mətni fayl yüklənməmişdən yazılır —
-  // xarici danışığın tərcüməsi bu yolda hələ yoxdur, montaj (video-xeber.cjs) qrup 2-ni tərcüməsiz hazırlamır. Ona görə danışıq burada,
-  // montajdan əvvəl yoxlanır: xarici danışıq varsa namizəd ötürülür, dövrə başqa növə keçir (2026-12-01, iş 46606106782: DVIDS «ABŞ
-  // hərbçiləri Riqada bayram konsertində…» montajda dayandı, pəncərə itdi). Yazı alınmasa (Whisper) montajın qapısı qalır.
+  // Tam tərcümə (sahib, 2026-12-01: «Axıra qədər bütün tərcümə verilməlidir»). Dünya videosunun mətni fayl yüklənməmişdən yazılır
+  // (Gemini ~10 namizəd arasından seçir), ona görə xarici danışığın hissələri yükləmədən sonra AYRICA mətn sorğusunda tərcümə olunur
+  // (dunyaTercume; şəkilsiz). Kadr yoxlamasına qoşulmur: o, bağlı qapıdır və hökmü ölçülüb (audit-sosial, #500) — uzun tərcümə tapşırığı
+  // eyni sorğuda onu yenidən ölçü tələb edərdi. Əlavə sorğu yalnız danışıqlı dünya klipindədir (ölçü: 9 dünya videosundan 1-i).
+  // Tərcümə alınmasa (əhatə < 90%, rəqəm, dil, qayda) namizəd ötürülür; Gemini cavab vermirsə bu dövrədə (bir də sınanır).
+  // DUNYA_TERCUME=0 — tərcümə yoxdur, xarici danışıqlı klip ötürülür (#546-nın davranışı). Yazı alınmasa montajın qapısı qalır.
+  let tercume = null;
   if (env.VIDEO_YAZI !== "0" && env.TERCUME_TAM !== "0") {
     const y = (deps.yaz || VY.yaz)(path.join(dir, M.FAYL), { env, log });
     if (VY.xariciDanisiq(y, dil(), env)) {
-      fs.rmSync(path.join(dir, M.FAYL), { force: true }); (state.skip ||= {})[c.a.id] = t;
-      log(`dünya videosu: ötürülür (xarici danışıq — ${y.dil}, ${y.soz} söz; dünya yolunda tam tərcümə hələ yoxdur) — ${c.a.source}: ${s.title}`);
-      return null;
+      const at = sebeb => { fs.rmSync(path.join(dir, M.FAYL), { force: true }); (state.skip ||= {})[c.a.id] = t; log(`dünya videosu: ötürülür (${sebeb}) — ${c.a.source}: ${s.title}`); return null; };
+      if (env.DUNYA_TERCUME === "0") return at(`xarici danışıq — ${y.dil}, ${y.soz} söz; DUNYA_TERCUME=0`);
+      const seg = VY.seqmentler(y);
+      log(`dünya videosu: xarici danışıq (${y.dil}, ${y.soz} söz) — ${seg.length} hissə tərcüməyə gedir`);
+      const tr = await (deps.dunyaTercume || dunyaTercume)(seg, { dilKod: y.dil, title: s.title, a: c.a, env, fetch: f, policy, log });
+      if (tr.gec) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); log(`dünya videosu: tərcümə indi alınmadı (${tr.gec}) — növbəti dövrədə`); return null; }
+      if (tr.yox) return at(tr.yox);
+      tercume = { dil: y.dil, seqmentler: tr.seqmentler, ehate: tr.ehate };
     }
   }
   // Kadr yoxlaması seçimin içində (media qaydası, sahib, 2026-11-27; video-menbe.cjs kadrYoxla): qan, meyit, çılpaqlıq, azyaşlı
@@ -328,7 +336,27 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   log(`dünya videosu: ${c.a.source} (${c.m.dil}) → ${s.title}`);
   return { id: c.a.id, tur: "dunya", kind: "dunya", title: s.title, summary: "", text: s.text, category: "dunya", source: c.a.source, sourceUrl: c.a.sourceUrl,
     publishedAt: new Date(c.at || now).toISOString(), alts: [], esli: { title: c.a.title, dil: c.m.dil }, istiqamet: s.istiqamet, ssenari: "gemini",
-    ...(s.etiket ? { hashtags: s.etiket } : {}), menbeVideo: { file: M.FAYL, url: fayl, sehife: c.a.sourceUrl, kredit: c.a.source } };
+    ...(s.etiket ? { hashtags: s.etiket } : {}), ...(tercume ? { tercume } : {}), menbeVideo: { file: M.FAYL, url: fayl, sehife: c.a.sourceUrl, kredit: c.a.source } };
+}
+// Dünya klipinin xarici danışığının tərcüməsi — ayrıca, şəkilsiz mətn sorğusu (gemini-say: «tərcümə: dünya»).
+// → { seqmentler, ehate } | { yox: səbəb } | { gec: səbəb }.
+const DUNYA_TERCUME_PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Dünya saytının videosunu Azərbaycan tamaşaçısına göstəririk; videonun
+başlığı: «{title}». Videodakı danışığı tamaşaçı başa düşməlidir — onu altyazı kimi veririk.
+{qayda}{blok}
+Yalnız JSON qaytar: {"tercume": [{json}]}`;
+async function dunyaTercume(seg, { dilKod = "", title = "", a = {}, env = process.env, fetch: f = globalThis.fetch, policy = () => false, log = console.log, D = dil() } = {}) {
+  if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
+  const p = DUNYA_TERCUME_PROMPT.replace("{title}", () => title).replace("{qayda}", () => VY.tercumeQayda({ dil: dilKod }, D)).replace("{blok}", () => VY.tercumeBlok(seg))
+    .replace("{json}", seg.map(() => '"..."').join(", "));
+  const raw = await VS.gemini(p, env.GEMINI_API_KEY, f, log, env);
+  if (raw == null) return { gec: "Gemini cavab vermir" };
+  let j = null;
+  try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
+  const kenar = D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null, menbe = seg.map(h => h.m).join(" ");
+  const tYox = t => (D.re.yadHerf?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy({ ...a, title, summary: t }) ? "xarici mənbə qaydasından keçmir"
+    : kenar?.test(t) ? "qan və ya meyit sözü" : "");
+  return VY.tercumeYoxla(j?.tercume, seg, { dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false }),
+    kecirmi: t => { const q = VS.dilQapi(title, VS.dilLatin(t), menbe); return !q || (q.kecir === true && !q.xeta); } });
 }
 
 // --- X videoları: «Çox baxılan» ----------------------------------------------------------------------------------------------------
@@ -630,5 +658,5 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
   return null;
 }
 
-module.exports = { FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf,
+module.exports = { FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
   MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS };
