@@ -37,14 +37,22 @@ async function tap({ env = process.env, f = globalThis.fetch, basliqlar }) {
   const g = graph(env, f), { PT, ig, keys } = await sehife(env, g), out = { fb: [], ig: [], xeta: [], baxildi: { fb: 0, ig: 0, fbIlk: "", fbSon: "", igSon: "" } };
   const axtar = basliqlar.map(norm).filter(Boolean);
   const uyar = t => axtar.find(b => norm(t).includes(b));
-  let url = `${encodeURIComponent(env.FB_PAGE_ID)}/video_reels`, q = { fields: "id,created_time,description,permalink_url", limit: "50" };
-  for (let i = 0; i < 4 && url; i++) {
-    const r = await g.get(url, q, PT);
-    if (r?.error) { out.xeta.push(`Facebook Reels: ${xeta(r, keys)}`); break; }
-    for (const v of r?.data || []) { out.baxildi.fb++; out.baxildi.fbIlk ||= v.created_time; out.baxildi.fbSon = v.created_time; const b = uyar(String(v.description || "").split("\n")[0]); if (b) out.fb.push({ id: v.id, vaxt: v.created_time, basliq: String(v.description || "").split("\n")[0].slice(0, 120), keçid: v.permalink_url || "", axtar: b }); }
-    const after = r?.paging?.cursors?.after;
-    if (!after || !(r?.data || []).length) break;
-    q = { ...q, after };
+  // İki siyahı: /video_reels (Reels) və /videos (səhifənin bütün videoları — Reels də orada görünür). Başlıq təsvirin ilk sətrində və ya title-da.
+  const gorulen = new Set();
+  for (const [ad, kenar] of [["Reels", "video_reels"], ["videos", "videos"]]) {
+    let q = { fields: "id,created_time,description,title,permalink_url", limit: "50" };
+    for (let i = 0; i < 4; i++) {
+      const r = await g.get(`${encodeURIComponent(env.FB_PAGE_ID)}/${kenar}`, q, PT);
+      if (r?.error) { out.xeta.push(`Facebook ${ad}: ${xeta(r, keys)}`); break; }
+      for (const v of r?.data || []) {
+        out.baxildi.fb++; out.baxildi.fbIlk ||= v.created_time; out.baxildi.fbSon = v.created_time;
+        const bas = String(v.description || "").split("\n")[0], b = uyar(bas) || uyar(v.title);
+        if (b && !gorulen.has(v.id)) { gorulen.add(v.id); out.fb.push({ id: v.id, vaxt: v.created_time, basliq: (bas || v.title || "").slice(0, 120), keçid: v.permalink_url || "", axtar: b, siyahi: ad }); }
+      }
+      const after = r?.paging?.cursors?.after;
+      if (!after || !(r?.data || []).length) break;
+      q = { ...q, after };
+    }
   }
   if (ig) {
     const r = await g.get(`${encodeURIComponent(ig)}/media`, { fields: "id,caption,timestamp,permalink,media_product_type", limit: "100" }, PT);
