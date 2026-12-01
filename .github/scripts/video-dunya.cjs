@@ -423,7 +423,9 @@ function xNamizedler(items, { state = {}, now = Date.now(), policy, o = xOptions
     if ((fx ? c.length < 20 : c.length < X_IZAH_MIN || c.length > X_IZAH_MAX) || (deny && deny.test(x.a)) || (kenar && kenar.test(c)) || M.yayim({ title: c }, D)) continue;
     if (!yalniz && (state.xv?.[id] || state.v?.[id] || state.skip?.[id])) continue;
     const ist = istiqamet(c, D, { x: true });
-    if (!ist && D.re.cixar?.test(c)) continue;   // heyvan, təbiət, kosmos — insan hadisəsi olmadan yox
+    // Heyvan, təbiət, kosmos — insan hadisəsi olmadan yox (profil, 2026-11-26). Əl ilə seçimdə (sahibin göstərdiyi video, 2026-12-01: it
+    // sürünü toplayır, 3,6 mln) profil tətbiq olunmur — qan, qadağan hesab, film/klip, saytın qaydası və qalan qapılar qalır.
+    if (!yalniz && !ist && D.re.cixar?.test(c)) continue;
     if (policy({ id, kind: "x", title: c, summary: c, category: "dunya", lang: D.lent.dil, source: clean(x.n) || x.a, sourceUrl: `https://x.com/${x.a}/status/${x.id}` })) continue;
     if (state && typeof state === "object") { const gs = (state.gs ||= {}); gs[id] ||= Math.floor(now / 1000); }   // ilk görünmə (sosial-video.cjs ilkGor)
     const bal = Number(x.v) * k * (ist?.emsal || 1);
@@ -470,11 +472,17 @@ ${VQ.GOSTERIS}
 {dilqayda}
 - Tamaşaçı Azərbaycandadır və mövzunu bilmir: izah və sənin cümlələrin birlikdə nə baş verdiyini, harada və niyə xəbər olduğunu aydın
   deməlidir.
+- İzah və paylaşımın mətni paylaşımçının (X hesabının) sözüdür, fakt deyil. Real adam haqqında iddianı (kimisə və ya nəyisə dəstəkləyir,
+  ifşa edir, təhqir edib, günahkardır, «etdi») yalnız videoda onun özünün dediyi (danışığın yazısı) və ya kadrda açıq görünən təsdiqləyirsə
+  yaz. Paylaşımçının rəyini, qiymətini və şərhini fakt kimi yazma; adamın nə dediyini onun sözləri ilə ver.
+- "basliq": izah danışıqla və ya kadrla təsdiqlənməyən iddia, rəy və ya şişirtmə daşıyırsa, danışığın və kadrın təsdiqlədiyi dəqiq izah yaz
+  (40–120 simvol, sonda nöqtə: adam nə deyib və ya nə edib — o); izah düzgündürsə "" yaz. Real adam haqqında mübahisəli iddia heç nə ilə
+  təsdiqlənmirsə və dəqiq izah yazmaq olmursa {"elave": ""} qaytar.
 {izah_qayda}- Paylaşımda izahdan artıq ən az iki cümləyə yetən fakt yoxdursa, mətn reklam, çağırış, sual və ya mənası bilinməyən sözlərdirsə, hadisə
   yalnız ekran yazısı və ya teleyayımın bir anıdırsa, Azərbaycanda tanınmayan komanda, veriliş və ya adam adı izahsız qalırsa
   {"elave": ""} qaytar.
 
-{tercume_qayda}Yalnız JSON qaytar: {"elave": "..."{izah_json}{tercume_json}}
+{tercume_qayda}Yalnız JSON qaytar: {"elave": "...", "basliq": ""{izah_json}{tercume_json}}
 
 İzah: {izah}
 Paylaşım (@{hesab}): {esli}{yazi}`;
@@ -530,8 +538,12 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   let elave = "", jj = null;
   try { jj = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); elave = VS.dilLatin(clean(jj?.elave)); } catch {}
   if (!elave) return { yox: yazi ? "paylaşımda və danışıqda şərhə yetən aydın fakt yoxdur" : "paylaşımda şərhə yetən aydın fakt yoxdur", esli };
-  // İzahsız video: izahı bu cavab verir (40–160 simvol); yoxdursa video götürülmür.
+  // İzahsız video: izahı bu cavab verir (40–160 simvol); yoxdursa video götürülmür. Çərçivə (koordinator, 2026-12-01 — Collin Rugg-un
+  // «Ms. Rachel ABŞ-nin islamlaşmasını dəstəklədiyini…» izahı): izah danışıqla/kadrla təsdiqlənməyən iddia daşıyırsa cavab dəqiq izah
+  // verir («basliq») — başlıq və birinci cümlə ondan qurulur, paylaşımçının rəyi fakt kimi getmir.
   let yeniIzah = "";
+  const duz = VS.dilLatin(clean(jj?.basliq)).replace(/[.…]+$/, "");
+  if (izah && duz.length >= X_IZAH_MIN && duz.length <= 160) { log(`X videosu: izah danışığa/kadra görə düzəldildi — «${clean(c.c).slice(0, 100)}» → «${duz}»`); yeniIzah = duz; izah = xIzah(duz); }
   if (!izah) {
     yeniIzah = VS.dilLatin(clean(jj?.izah)).replace(/[.…]+$/, "");
     if (yeniIzah.length < X_IZAH_MIN || yeniIzah.length > 160) return { yox: "izah yazılmadı", esli };
@@ -674,7 +686,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
       if (m.text && yazi) { m = { ...m, danisiq: y.dil || "?" }; log(`X videosu: mətn paylaşım və danışıqdan (${y.dil || "?"}, ${y.soz || 0} söz)`); }
       else if (m.yox && !yazi && endirildi) m = { yox: `${m.yox}; danışıq yoxdur${y ? ` (${y.nitq_s || 0} s nitq, ${y.soz || 0} söz)` : " (yazı alınmadı)"}` };
     }
-    if (m.izah && !clean(c.c)) c.c = m.izah;   // isti hesabın videosu: izahı xMetn yazdı
+    if (m.izah) c.c = m.izah;   // izahı xMetn yazdı (isti hesabın videosu) və ya danışığa/kadra görə düzəltdi
     if (m.gec) { fs.rmSync(yer, { force: true }); log(`X videosu: indi yoxlanmır (${m.gec}) — @${x.a}: ${xBasliq(c.c)}`); if (/GEMINI|Gemini/.test(m.gec)) break; continue; }
     if (m.yox) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: ötürülür (${m.yox}) — @${x.a}: ${xBasliq(c.c)}`); continue; }
     const err = endirildi ? "" : await indir();

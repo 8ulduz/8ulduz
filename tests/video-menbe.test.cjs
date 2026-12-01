@@ -746,7 +746,7 @@ test("X: foreign speech segments ride in the same text request and come back as 
   const p = VD.xPromptOf("Stadionda azarkeşlər gözləyir", "Live from the stadium", "F1", undefined, "We are live from the stadium. The crowd has been waiting for 2 hours.", "en", segs);
   assert.match(p, /"tercume": videodakı danışıq xarici dildədir \(en\)/);
   assert.match(p, /\[2\] 4\.0–9\.5: The crowd has been waiting for 2 hours\./);
-  assert.match(p, /Yalnız JSON qaytar: \{"elave": "\.\.\.", "tercume": \["\.\.\.", "\.\.\."\]\}/);
+  assert.match(p, /Yalnız JSON qaytar: \{"elave": "\.\.\.", "basliq": "", "tercume": \["\.\.\.", "\.\.\."\]\}/);
   assert.doesNotMatch(VD.xPromptOf("İzah", "Mətn", "F1"), /tercume/);
   let r = await VY.tercumeYoxla(["Stadiondan canlı yayımdayıq.", "Azarkeşlər 2 saatdır gözləyir."], segs);
   assert.deepEqual(r, { seqmentler: [{ b: 0, s: 4, az: "Stadiondan canlı yayımdayıq." }, { b: 4, s: 9.5, az: "Azarkeşlər 2 saatdır gözləyir." }], ehate: 1 });
@@ -768,4 +768,28 @@ test("X: a manual pick (VIDEO_TUR=x + VIDEO_XEBER) goes straight to the X path w
   assert.equal(args.length, 1);
   assert.equal(args[0].yalniz, "https://x.com/TMZ/status/2127530677977362717");
   assert.ok(logs.some(s => /əl ilə seçilən X paylaşımı hazırlanmadı/.test(s)), logs.join(" | "));
+});
+
+// Çərçivə (koordinator, 2026-12-01 — Collin Rugg: «Ms. Rachel ABŞ-nin islamlaşmasını dəstəklədiyini…»): başlıq və birinci cümlə
+// paylaşımçının şərhini yox, danışığın/kadrın təsdiqlədiyini deyir; mübahisəli iddia təsdiqlənmirsə video getmir.
+test("X: the poster's framing is not a fact — the same text request returns an exact explanation from the speech, which becomes the title; no confirmation → no video", async () => {
+  const D = require("../.github/scripts/video-dil.cjs").dil();
+  const p = VD.xPromptOf("Ms. Rachel ABŞ-nin islamlaşmasını dəstəklədiyini və hər kəsin ərəb dilini öyrənməli olduğunu deyib.", "mətn", "CollinRugg", D);
+  assert.match(p, /Paylaşımçının rəyini, qiymətini və şərhini fakt kimi yazma/);
+  assert.match(p, /"basliq": izah danışıqla və ya kadrla təsdiqlənməyən iddia/);
+  const gem = body => async url => (/models\?pageSize/.test(url) ? { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) }
+    : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(body) }] } }] }) });
+  const c = { id: VD.xId("2127477400355422401"), c: "Amerikalı xristian fəal Ms. Rachel ABŞ-nin islamlaşmasını dəstəklədiyini və hər kəsin ərəb dilini öyrənməli olduğunu deyib",
+    x: { id: "2127477400355422401", a: "CollinRugg", n: "Collin Rugg" } };
+  const esli = "Ms. Rachel says everyone should learn Arabic and shares a video teaching Arabic words to children on her channel this week";
+  const logs = [], env = { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" };
+  const m = await VD.xMetn(c, { env, fetch: gem({ basliq: "Uşaq bloqeri Ms. Rachel ərəb dilini öyrənməyi tövsiyə edib.",
+    elave: "Bloqer kanalında uşaqlara ərəb sözlərini öyrədən yeni video paylaşıb. O, hər kəsin ərəb dilini öyrənməli olduğunu deyib. Videoda uşaqlar üçün sadə ərəb sözləri və onların mənası göstərilir." }), policy: () => false, log: s => logs.push(s), D, esli });
+  assert.ok(m.text, JSON.stringify(m));
+  assert.equal(m.izah, "Uşaq bloqeri Ms. Rachel ərəb dilini öyrənməyi tövsiyə edib");
+  assert.ok(!/islamlaş/.test(`${m.title || ""} ${m.text}`), "paylaşımçının iddiası mətndə yoxdur");
+  assert.ok(logs.some(s => /izah danışığa\/kadra görə düzəldildi — «Amerikalı xristian fəal/.test(s)), logs.join(" | "));
+  // Təsdiq yoxdur, dəqiq izah da yoxdur → {"elave": ""} → video getmir.
+  const yox = await VD.xMetn(c, { env, fetch: gem({ elave: "", basliq: "" }), policy: () => false, log: () => {}, D, esli });
+  assert.ok(yox.yox);
 });

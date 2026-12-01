@@ -686,6 +686,8 @@ Sahib (saytın Videolentindən ekran): «Saytda videolentdə gedən bu videonu h
   - Təzə güclü video yenə öndədir (sahibin «ən tez» qaydası). Gündəmdəki güclü video zəif təzəni qabaqlayır. Hər video bir dəfə gedir (`state.xv`).
   - Qapıların hamısı (mətn, kadr, yad örtük, Türkiyə payı, X həddi) eynidir.
   - Söndürmə: `X_GUNDEM_BAXIS=0`.
+- **Paylaşımçının çərçivəsi fakt deyil** (koordinator, 2026-12-01; sahibin ikinci nümunəsi — Collin Rugg: «Ms. Rachel ABŞ-nin islamlaşmasını dəstəklədiyini…»). X mətn sorğusu real adam haqqında iddianı yalnız videoda onun özünün dediyi (danışığın yazısı, tam tərcümə) və ya kadrda görünən təsdiqləyirsə yazır. İzah təsdiqlənməyən iddia, rəy və ya şişirtmə daşıyırsa cavabın `basliq` sahəsi danışığa uyğun dəqiq izah verir; başlıq və birinci cümlə ondan qurulur, jurnalda `izah danışığa/kadra görə düzəldildi — «…» → «…»` yazılır. Mübahisəli iddia heç nə ilə təsdiqlənmirsə video getmir. Yeni Gemini sorğusu yoxdur.
+- **Əl ilə seçimdə mövzu profili tətbiq olunmur** (heyvan, təbiət, kosmos — sahibin üçüncü nümunəsi: Rainmaker1973, it sürünü toplayır, 3,6 mln). Avtomatik seçimdə profil dəyişmir (sahibin ümumi qərarı gözlənilir). Qan, qadağan hesab, film/klip, saytın qaydası və qalan qapılar əl ilə seçimdə də qalır.
 - **Əl ilə X:** `workflow_dispatch` — `tur: x`, `xeber: x.com/<hesab>/status/<nömrə>` (və ya nömrə). Yalnız o paylaşım işlənir: yaş, baxış, X həddi və fasilə tətbiq olunmur, bütün qapılar tətbiq olunur. Paylaşım siyahıda (`data/reels.json` və ya isti hesablar) olmalıdır. Kanaldakı əl ilə yolun (#492) tayıdır; alınmasa başqa video seçilmir.
 
 ### İsti X hesabları (2026-12-01; `video-x-isti.cjs`)
