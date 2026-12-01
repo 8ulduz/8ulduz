@@ -131,3 +131,12 @@ test("insight names Meta retired are skipped one by one; a permission error stop
   assert.equal(g.calls.filter(c => c.p === "v0/video_insights").length, 1, "icazə yoxdursa bir sorğu");
   assert.match(out.fb[0].error, /\(#10\)/);
 });
+
+// 2026-12-01: profil keçidi sayta aparır — Instagram mətnindəki keçid sətri hesabatda görünür (canlı yoxlama).
+test("the Instagram caption's link line is shown in the report", () => {
+  const out = { fail: [], warn: [], info: [], keys: [], fb: [], ig: [
+    { id: "m0", time: "2026-12-01T09:00:00Z", title: "Başlıq", link: "https://instagram.com/reel/m0", kecid: "Ətraflı: 8ulduz.az (sayt keçidi profildədir)" },
+    { id: "m1", time: "2026-12-01T08:00:00Z", title: "Başqa", link: "", kecid: "" }] };
+  const text = M.report(out);
+  assert.match(text, /Instagram mətnində keçid sətri[\s\S]*«Ətraflı: 8ulduz\.az \(sayt keçidi profildədir\)»/);
+});
