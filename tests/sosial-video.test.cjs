@@ -690,8 +690,8 @@ test("sosial-video.yml: the weather video — PR renders both samples; same chec
   assert.match(wf, /m\.kind !== "hava"/, "hava videosunun müqaviləsi yoxlanır");
   // Önizləmə öz növbəsində: paylaşmanı gözlətmir; siyahını yazmır.
   // Canlı işlər üst-üstə düşür (növbə — video-durum.cjs); VIDEO_NOVBE=0 — bir növbə «main».
-  assert.ok(wf.includes("group: sosial-video-${{ (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.paylas)) && github.ref || (vars.VIDEO_NOVBE == '0' && 'main' || github.run_id) }}"));
-  assert.ok(wf.slice(wf.indexOf("- name: Siyahını saxla")).includes("        if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && vars.VIDEO_NOVBE == '0'\n"));
+  assert.ok(wf.includes("group: sosial-video-${{ (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.paylas)) && github.ref || ((vars.VIDEO_NOVBE || '1') == '0' && 'main' || github.run_id) }}"));
+  assert.ok(wf.slice(wf.indexOf("- name: Siyahını saxla")).includes("        if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (vars.VIDEO_NOVBE || '1') == '0'\n"));
   for (const n of ["- name: Seçimin nüsxəsi\n", "- name: Seçimi saxla\n", "- name: Vəziyyət fərqi\n"]) {
     assert.ok(wf.slice(wf.indexOf(n)).split("\n").find(l => l.startsWith("        if: ")).includes("github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas)"), `${n.trim()}: önizləmə və PR siyahını yazmır`);
   }

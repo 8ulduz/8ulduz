@@ -296,7 +296,7 @@ test("isti iş: a run that waited for the picker keeps its pick inside the job's
 
 test("sosial-video.yml: the queue contract — overlapping live runs, the pick saved right after «Xəbər seç», later changes as the video-durum artifact; VIDEO_NOVBE=0 restores one queue", () => {
   const wf = read(".github/workflows/sosial-video.yml");
-  assert.ok(wf.includes("group: sosial-video-${{ (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.paylas)) && github.ref || (vars.VIDEO_NOVBE == '0' && 'main' || github.run_id) }}"));
+  assert.ok(wf.includes("group: sosial-video-${{ (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.paylas)) && github.ref || ((vars.VIDEO_NOVBE || '1') == '0' && 'main' || github.run_id) }}"));
   assert.match(wf, /^permissions:\n  contents: read$/m, "iş axınının özü yalnız oxuyur");
   assert.match(wf, /\n    permissions:\n      contents: read\n      actions: write\n/, "video işi: növbə (dispatch, addımlar, artefakt)");
   assert.match(wf, /timeout-minutes: 90/);
@@ -308,16 +308,16 @@ test("sosial-video.yml: the queue contract — overlapping live runs, the pick s
   for (let i = 1; i < sira.length; i++) assert.ok(at(sira[i - 1]) < at(sira[i]), `${sira[i - 1]} → ${sira[i]}`);
   assert.match(blok("Vaxtdır?"), /GH_TOKEN: \$\{\{ github\.token \}\}/);
   assert.match(blok("Növbəni gözlə"), /if: steps\.vaxt\.outputs\.rol == 'gozle'/);
-  assert.match(blok("Videoların siyahısı (seçəndən sonra)"), /if: steps\.gozle\.outputs\.ok == '1'[\s\S]*restore-keys: sosial-video-/);
-  assert.match(blok("Xəbər seç"), /if: steps\.vaxt\.outputs\.rol != 'artiq' && steps\.gozle\.outputs\.ok != '0'/);
+  assert.match(blok("Videoların siyahısı (seçəndən sonra)"), /if: steps\.gozle\.outputs\.ok == 'var'[\s\S]*restore-keys: sosial-video-/);
+  assert.match(blok("Xəbər seç"), /if: steps\.vaxt\.outputs\.rol != 'artiq' && steps\.gozle\.outputs\.ok != 'yox'/);
   assert.match(blok("Xəbər seç"), /VIDEO_IS_BAS: \$\{\{ steps\.vaxt\.outputs\.bas \}\}/);
   assert.match(blok("Xəbər seç"), /VIDEO_SECEN: \$\{\{ steps\.gozle\.outputs\.secen \}\}/);
   assert.match(blok("Seçimin nüsxəsi"), /continue-on-error: true/, "nüsxə alınmasa montaj dayanmır");
   // Keşə yalnız seçim addımı işləyibsə (artıq iş və alınmayan gözləmə köhnə nüsxəni yazmır) və keşdə seçənin vəziyyəti tapılıbsa.
-  const kesh = "if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && vars.VIDEO_NOVBE != '0' && (steps.sec.outcome == 'success' || steps.sec.outcome == 'failure' || steps.sec.outcome == 'cancelled') && steps.sec.outputs.novbe != 'pozuldu'";
+  const kesh = "if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (vars.VIDEO_NOVBE || '1') != '0' && (steps.sec.outcome == 'success' || steps.sec.outcome == 'failure' || steps.sec.outcome == 'cancelled') && steps.sec.outputs.novbe != 'pozuldu'";
   for (const n of ["Seçimin nüsxəsi", "Seçimi saxla"]) assert.ok(blok(n).includes(kesh), n);
   assert.match(blok("Seçimi saxla"), /uses: actions\/cache\/save@[\s\S]*key: sosial-video-\$\{\{ github\.run_id \}\}-\$\{\{ github\.run_attempt \}\}/);
-  assert.ok(blok("Siyahını saxla").includes("&& vars.VIDEO_NOVBE == '0'\n"), "işin sonunda keşə yalnız bir növbədə");
+  assert.ok(blok("Siyahını saxla").includes("&& (vars.VIDEO_NOVBE || '1') == '0'\n"), "işin sonunda keşə yalnız bir növbədə");
   assert.match(blok("Vəziyyət fərqi"), /steps\.sec\.outputs\.hazir == '1'[\s\S]*video-durum\.cjs ferq "\$RUNNER_TEMP\/durum-0" \.sosial-video video-durum\/ferq\.json/);
   assert.match(blok("Vəziyyət fərqi (artefakt)"), /name: video-durum\n\s+path: video-durum\/ferq\.json\n\s+retention-days: 2/);
   assert.ok(wf.includes("            .github/scripts/video-durum.cjs\n"), "sparse-checkout");
@@ -325,4 +325,15 @@ test("sosial-video.yml: the queue contract — overlapping live runs, the pick s
   const sv = read(".github/scripts/sosial-video.cjs"), dovr = sv.slice(sv.indexOf('if (cmd === "sec") {'), sv.indexOf('if (cmd === "real") {'));
   assert.ok(dovr.indexOf("VDR.birlesdir(") < dovr.indexOf("vaxtLazim(state, t") && dovr.indexOf("vaxtLazim(state, t") < dovr.indexOf("VDR.novbeYarat(") && dovr.indexOf("VDR.novbeYarat(") < dovr.indexOf("ortukluSec(args"));
   assert.match(read("docs/sosial-video.md"), /### Növbə: kor pəncərə yoxdur/);
+});
+
+// 2026-12-01, iş 46619592749: «Xəbər seç» ötürüldü — Actions boş çıxışı (ötürülən «Növbəni gözlə») və boş dəyişəni (VIDEO_NOVBE) '0'-a
+// bərabər sayır: `steps.gozle.outputs.ok != '0'` və `vars.VIDEO_NOVBE != '0'` yanlış oldu, 09:45-dən video seçilmədi.
+test("sosial-video.yml: no condition compares a possibly empty output or variable with a number-like string ('' == '0' in Actions)", () => {
+  const wf = read(".github/workflows/sosial-video.yml");
+  for (const l of wf.split("\n").filter(l => /^\s*(if:|group:)/.test(l))) {
+    assert.ok(!/vars\.VIDEO_NOVBE (?:==|!=) '\d'/.test(l), `boş dəyişən rəqəmlə: ${l.trim()}`);
+    assert.ok(!/steps\.(gozle|novbe|vaxt)\.outputs\.\w+ (?:==|!=) '\d'/.test(l), `ötürülə bilən addımın çıxışı rəqəmlə: ${l.trim()}`);
+  }
+  assert.match(read(".github/scripts/video-durum.cjs"), /output\("ok", r\.ok \? "var" : "yox"\)/);
 });
