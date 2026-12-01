@@ -610,8 +610,15 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   let tercume = null;
   if (seqmentler.length) {
     const tYox = t => (D.re.yadHerf?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy({ ...a, summary: t }) ? "xarici mənbə qaydasından keçmir" : kenar?.test(t) ? "qan və ya meyit sözü" : "");
-    const tr = await VY.tercumeYoxla(jj?.tercume, seqmentler, { dovre: t => VS.dilDovresi(d.title, VS.dilLatin(t), dilMenbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
+    let tr = await VY.tercumeYoxla(jj?.tercume, seqmentler, { dovre: t => VS.dilDovresi(d.title, VS.dilLatin(t), dilMenbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
       kecirmi: t => { const q = VS.dilQapi(d.title, VS.dilLatin(t), dilMenbe); return !q || (q.kecir === true && !q.xeta); } });
+    // Say tutmur (2026-12-01, Ms. Rachel, iş 46660769576: 23 hissəyə 22 tərcümə): hissələr yerinə düşmür — tərcümə ayrıca sorğu ilə bir dəfə
+    // (dünya yolunun dunyaTercume-si, eyni yoxlamalar). Başqa səbəbdən rədd (dil, qayda, əhatə) təkrarlanmır.
+    if (tr.yox && /sayı tutmur/.test(tr.yox)) {
+      log(`X videosu: ${tr.yox} — tərcümə ayrıca sorğu ilə bir dəfə`);
+      const t2 = await dunyaTercume(seqmentler, { dilKod: yaziDil, title: d.title, a, env, fetch: f, policy, log, D });
+      tr = t2.gec ? { yox: `${tr.yox}; ayrıca sorğu: ${t2.gec}` } : t2;
+    }
     if (tr.yox) return { yox: tr.yox, esli };
     tercume = { dil: yaziDil || "", seqmentler: tr.seqmentler, ehate: tr.ehate };
   }
