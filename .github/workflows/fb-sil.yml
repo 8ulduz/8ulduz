@@ -1,0 +1,52 @@
+name: Facebook videosunu sil (əl ilə)
+# Sahibin göstərişi ilə Facebook Reels-ini silmək (.github/scripts/fb-sil.cjs). Yalnız əl ilə: «tap» — başlığa görə nömrələri tapır
+# (yalnız oxuyur), «sil» — yalnız verilən nömrələri silir və silindiyini yoxlayır. Başqa heç nəyə toxunmur, main-ə yazmır.
+on:
+  workflow_dispatch:
+    inputs:
+      tap:
+        description: Başlıqlar (nöqtəli vergüllə) — yalnız tapır, silmir
+        required: false
+        default: ''
+      sil:
+        description: Silinəcək Facebook video nömrələri (vergüllə) — sahibin göstərişi ilə
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fb-sil
+  cancel-in-progress: false
+
+jobs:
+  is:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts/fb-sil.cjs
+          sparse-checkout-cone-mode: false
+      - name: Tap (yalnız oxu)
+        if: inputs.tap != ''
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
+          TAP: ${{ inputs.tap }}
+        run: node .github/scripts/fb-sil.cjs tap "$TAP"
+      - name: Sil
+        if: inputs.sil != ''
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
+          SIL: ${{ inputs.sil }}
+        run: node .github/scripts/fb-sil.cjs sil "$SIL"
