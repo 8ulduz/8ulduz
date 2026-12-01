@@ -88,4 +88,22 @@ function usaqZorakiliq(...metnler) {
   return "";
 }
 
-module.exports = { yoxla, GOSTERIS, KADR_SETIRLER, KADR_JSON, kadrHokmu, usaqZorakiliq, USAQ_SOZ, ZORAKILIQ_SOZ };
+// Qan qadağası və azyaşlının ölümü (koordinator, 2026-12-01; iş 46177716154 — «Siyəzəndə kanala düşən 13 yaşlı məktəblinin meyiti tapıldı»
+// FB, IG, YouTube və TikTok-a getdi). Sahibin qan qadağasının sözləri (27.11, #361; dil profili x.kenar: qanlı, qan içində, meyit, cəsəd,
+// ölüm anı, edam, baş kəs…) əvvəl yalnız X/dünya seçimində işləyirdi — indi bütün yollarda başlıq/mətn/izah. Eyni cümlədə uşaq sözü və
+// ölüm sözü — azyaşlının ölümü haqqında xəbər — video hazırlanmır. Səbəb və ya "".
+const OLUM_SOZ = /(?<![\p{L}])(öl(?:dü|üb|ən|ənlər|üm|ümü|ümə|ümdən)(?![\p{L}])|öldür\p{L}*|həlak\p{L}*|boğul\p{L}*|dünyasını dəyiş\p{L}*|meyit\p{L}*|cəsəd\p{L}*|vəfat\p{L}*|can verdi)/iu;
+function qadaganMetn(...metnler) {
+  const z = usaqZorakiliq(...metnler);
+  if (z) return z;
+  const D = dil(), kenar = D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null;
+  for (const c of metnler.filter(Boolean).join("\n").split(/(?<=[.!?…])\s+|\n+/)) {
+    const u = c.match(USAQ_SOZ), o = c.match(OLUM_SOZ);
+    if (u && o) return `xəbər azyaşlının ölümü haqqındadır («${u[0]}» + «${o[0]}») — video hazırlanmır`;
+    const k = kenar && c.match(kenar);
+    if (k) return `qan qadağası: «${k[0]}» (qan, meyit, ölüm anı — sahib, 2026-11-27) — video hazırlanmır`;
+  }
+  return "";
+}
+
+module.exports = { yoxla, GOSTERIS, KADR_SETIRLER, KADR_JSON, kadrHokmu, usaqZorakiliq, USAQ_SOZ, ZORAKILIQ_SOZ, OLUM_SOZ, qadaganMetn };
