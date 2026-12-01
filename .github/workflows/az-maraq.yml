@@ -1,0 +1,81 @@
+name: Azərbaycan maraq balı — ölçü
+# Sahib (2026-12-01): «Çoxbaxılan seçimini də dəyişmək lazımdır. Dünyada çox izlənənlə Azərbaycanda çox izlənən fərqlidir».
+# Bizim öz Instagram videolarımızın baxışı və izlənmə payından mövzu, hesab, istiqamət və növ üzrə çəkilər öyrənilir; saytın
+# Videolenti və sosial X seçimi bal əmsalını (reels.json «z») bu cədvəldən alır (oz_x.az_emsal; cədvəli X yazıçısı növbə faylına köçürür).
+# YALNIZ OXUYUR: heç nə paylaşmır, main-ə yazmır; video siyahısı (sosial-video keşi) yalnız oxunur. Ölçü öz keşində yığılır (az-maraq-).
+# Kvota: videoya bir Instagram insights sorğusu, bir dəfə (24 saatlıq olanda), bir işdə ən çox AZ_OLC_MAX (80) — Graph API həddi
+# saatda 200-dür və paylaşımla ortaqdır. Xəbər axınından ayrıdır: düşsə də sayta və lentə təsir etmir, əvvəlki cədvəl qalır.
+# Qaydalar: .github/scripts/az-maraq.cjs, sənəd: docs/sosial-video.md «Azərbaycan maraq balı».
+
+on:
+  workflow_dispatch:
+    inputs:
+      say:
+        description: 'Bu işdə ən çox neçə video ölçülsün (boş — 80)'
+        default: ''
+  schedule:
+    # Gündə dörd dəfə (Bakı 05:17, 11:17, 17:17, 23:17): cədvəl bu repoda gec və ya seyrək işləyir, artıq iş heç nə xərcləmir —
+    # ölçülmüş video bir də soruşulmur.
+    - cron: "17 1,7,13,19 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: az-maraq
+  cancel-in-progress: false
+
+jobs:
+  olcu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts/az-maraq.cjs
+            .github/scripts/video-dil.cjs
+            .github/video-dil/
+            data/reels.json
+          sparse-checkout-cone-mode: false
+      - name: Videoların siyahısı (yalnız oxu)
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .sosial-video
+          key: sosial-video-az-maraq-${{ github.run_id }}
+          restore-keys: sosial-video-
+      - name: Əvvəlki ölçü
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .az-maraq
+          key: az-maraq-${{ github.run_id }}
+          restore-keys: az-maraq-
+      - name: Ölç və öyrən
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
+          AZ_OLC_MAX: ${{ inputs.say || vars.AZ_OLC_MAX }}
+          AZ_GUN: ${{ vars.AZ_GUN }}
+        run: node .github/scripts/az-maraq.cjs
+      - name: Ölçünü saxla
+        if: ${{ !cancelled() && hashFiles('.az-maraq/olcu.json') != '' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .az-maraq
+          key: az-maraq-${{ github.run_id }}
+      - name: Nəticə (artefakt, 30 gün)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: az-maraq
+          path: |
+            az-maraq-hesabat.json
+            .az-maraq/az-maraq.json
+          include-hidden-files: true
+          retention-days: 30
+          if-no-files-found: ignore

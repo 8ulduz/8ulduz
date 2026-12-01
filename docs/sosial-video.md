@@ -694,6 +694,12 @@ Sahib (saytın Videolentindən ekran): «Saytda videolentdə gedən bu videonu h
   - Təzə güclü video yenə öndədir (sahibin «ən tez» qaydası). Gündəmdəki güclü video zəif təzəni qabaqlayır. Hər video bir dəfə gedir (`state.xv`).
   - Qapıların hamısı (mətn, kadr, yad örtük, Türkiyə payı, X həddi) eynidir.
   - Söndürmə: `X_GUNDEM_BAXIS=0`.
+- **Videolent hovuzu — X namizədlərinin əsas mənbəyi** (koordinator, 2026-12-01; sahibin beş nümunəsi 76 min – 3,6 mln baxış, hamısı Videolentin «Çox baxılan»ındandır: TMZ/MrBeast, Ms. Rachel, çoban iti, Mayami, çiyələk fermasi).
+  - Hovuz: son `X_HOVUZ_SAAT` (48 — «Çox baxılan»-ın pəncərəsi) saatın Videolent videoları, ən az `X_HOVUZ_MIN_BAXIS` (20 000) baxışla.
+  - Sıra = baxış sürəti × hesabın öz medianına nisbətin kökü (0,5–10; kiçik hesabın güclü videosu da çıxsın) × mövzu × istiqamət × təzəlik (48 saat horizontu).
+  - Qapılar eynidir: mətn, kadr, yad örtük, qan, dil, Türkiyə payı, X həddi. Heyvan qaydasına toxunulmayıb (sahibin cavabı gözlənilir).
+  - Ölçü (01.12 15:00, 48 saat): 835 videodan 737-si deterministik qapılardan keçir (qadağan hesab, oyun və təbiət mövzusu, film, qan sözü, heyvan profili düşür). Yeni sırada TMZ 2-ci, Ms. Rachel 18-ci, Mayami 54-cü; bu günün WWE/basketbol X videoları 28-ci, 35-ci, 114-cü olardı. Çiyələk ferması (77 min, hesabın medianından aşağı) 441-ci — sahibin bu seçimi metrikdən deyil, mövzudandır.
+  - Söndürmə: `X_HOVUZ_SAAT=0` — əvvəlki qayda (180 dəq + gündəm).
 - **Paylaşımçının çərçivəsi fakt deyil** (koordinator, 2026-12-01; sahibin ikinci nümunəsi — Collin Rugg: «Ms. Rachel ABŞ-nin islamlaşmasını dəstəklədiyini…»). X mətn sorğusu real adam haqqında iddianı yalnız videoda onun özünün dediyi (danışığın yazısı, tam tərcümə) və ya kadrda görünən təsdiqləyirsə yazır. İzah təsdiqlənməyən iddia, rəy və ya şişirtmə daşıyırsa cavabın `basliq` sahəsi danışığa uyğun dəqiq izah verir; başlıq və birinci cümlə ondan qurulur, jurnalda `izah danışığa/kadra görə düzəldildi — «…» → «…»` yazılır. Mübahisəli iddia heç nə ilə təsdiqlənmirsə video getmir. Yeni Gemini sorğusu yoxdur.
 - **Əl ilə seçimdə mövzu profili tətbiq olunmur** (heyvan, təbiət, kosmos — sahibin üçüncü nümunəsi: Rainmaker1973, it sürünü toplayır, 3,6 mln). Avtomatik seçimdə profil dəyişmir (sahibin ümumi qərarı gözlənilir). Qan, qadağan hesab, film/klip, saytın qaydası və qalan qapılar əl ilə seçimdə də qalır.
 - **Əl ilə X:** `workflow_dispatch` — `tur: x`, `xeber: x.com/<hesab>/status/<nömrə>` (və ya nömrə). Yalnız o paylaşım işlənir: yaş, baxış, X həddi və fasilə tətbiq olunmur, bütün qapılar tətbiq olunur. Paylaşım siyahıda (`data/reels.json` və ya isti hesablar) olmalıdır. Kanaldakı əl ilə yolun (#492) tayıdır; alınmasa başqa video seçilmir.
@@ -2088,6 +2094,26 @@ Kredit belə yazılır: öz çəkilişdə «Görüntü: 8ulduz.az», icazəli g�
 - **Kiçik fayl.** 720p-dən kiçik fayl qəbul edilmir.
 
 Rədd edilən fayl təkrar yoxlanmır. Faylı dəyişsəniz (yeni yükləmə), yenidən yoxlanır.
+
+## Azərbaycan maraq balı (sahib, 2026-12-01)
+
+Sahib: «Çoxbaxılan seçimini də dəyişmək lazımdır. Dünyada çox izlənənlə Azərbaycanda çox izlənən fərqlidir».
+
+**Ölçü və öyrənmə** — `.github/workflows/az-maraq.yml`, `.github/scripts/az-maraq.cjs`. Yalnız oxuyur: heç nə paylaşmır, main-ə yazmır.
+
+- Ölçülən: bizim öz Instagram videolarımız (video siyahısının `state.sx`-i). Hər video bir dəfə, ən azı 24 saatlıq olanda: baxış, əhatə, paylaşım, saxlama, orta izləmə müddəti. Videoya bir sorğu, bir işdə ən çox `AZ_OLC_MAX` (80): Graph API həddi saatda 200-dür və paylaşımla ortaqdır; hədd cavabında iş dayanır. Ölçü öz keşində yığılır (`az-maraq-`, 21 gün).
+- Facebook-da yayılma yoxdur (baxış 0), YouTube-da yalnız baxış var: hələlik yalnız Instagram.
+- Videonun xalı = (baxış ÷ orta baxış) × √(izlənmə payı ÷ orta pay). İzlənmə payı = orta izləmə müddəti ÷ videonun müddəti. Bir videonun xalı 1/8–8 arasında saxlanır.
+- Qrupun çəkisi = son `AZ_GUN` (7) günün xallarının həndəsi ortası, əl ilə yazılmış əmsala «ehtiyat video» ilə çəkilmiş (mövzu və istiqamətdə 6, hesabda 4). Ölçü yoxdursa çəki əmsalın özüdür; ölçü artdıqca çəki ölçüyə keçir. Çəki 0,4–2,5 arasındadır.
+
+| Cədvəl | Qrup | Əl ilə əmsal | Nəyə nisbətən |
+|---|---|---|---|
+| `m` | X videosunun mövzusu | profil `x.movzular` | X videolarının ortası |
+| `a` | X hesabı (ən azı 2 video) | 1 | mövzusunun çəkisi |
+| `ist` | güclü istiqamət | profil `lent.ceki.guclu` | istiqamətsiz videolar |
+| `tur` | videonun növü | 1 | bütün videoların ortası |
+
+Nəticə işin xülasəsində (cədvəllər) və `az-maraq` artefaktındadır; cədvəl faylı keşdə `.az-maraq/az-maraq.json`-dur.
 
 ## Gemini kvotası (koordinator, 2026-11-29; sahib: «pullu heç nə olmasın»)
 

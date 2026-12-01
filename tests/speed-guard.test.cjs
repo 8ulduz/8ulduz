@@ -295,11 +295,17 @@ test('speed 2026-11-09: memoized publishNews is byte-identical to the old pipeli
 test('speed 2026-11-09: the second publishNews on an unchanged feed costs less than half of the first (per-minute refresh)', t => {
   const rows = JSON.parse(fs.readFileSync(path.join(root, 'data/news.json'), 'utf8')).articles, og = JSON.parse(fs.readFileSync(path.join(root, 'data/og.json'), 'utf8'));
   const ctx = feed(rows, og);
-  // Ən yaxşı/7; klonlama ölçüyə daxil deyil. Soyuq: təzə obyektlər (tam lent hər 10 dəqiqə), isti: eyni obyektlər (dəqiqəlik lent).
-  const timed = (prep, code) => { let m = Infinity; for (let i = 0; i < 7; i++) { prep(); const t0 = performance.now(); run(ctx, code); m = Math.min(m, performance.now() - t0); } return m; };
-  const cold = timed(() => run(ctx, 'S.rawNews = S.rawNews.map(a => ({ ...a }))'), 'publishNews()');
-  const warm = timed(() => {}, 'publishNews()');
-  t.diagnostic(`publishNews ms (ən yaxşı/7): soyuq ${cold.toFixed(1)}, isti ${warm.toFixed(1)}`);
+  // Soyuq: təzə obyektlər (tam lent hər 10 dəqiqə), isti: eyni obyektlər (dəqiqəlik lent); klonlama ölçüyə daxil deyil.
+  // Ölçü (koordinator, 2026-12-01: test CI-də kodsuz düşürdü — 7 gündə main-də 3 dəfə, isti/soyuq 0,59; keçən işlərdə 0,17–0,49): əvvəl
+  // 7 soyuq, sonra 7 isti ölçülürdü — soyuq JIT isinməsini, isti soyuqların zibilinin GC-sini daşıyırdı. İndi: isinmə, soyuq/isti cütlər
+  // növbə ilə, hər ölçüdən əvvəl GC, ən yaxşı/15. Yerli 12 ölçü: əvvəl 0,20–1,10, indi 0,29–0,32. Hədd (yarıdan az) dəyişmir.
+  const gc = (() => { try { require('node:v8').setFlagsFromString('--expose-gc'); return vm.runInNewContext('gc'); } catch { return () => {}; } })();
+  const once = prep => { prep(); gc(); const t0 = performance.now(); run(ctx, 'publishNews()'); return performance.now() - t0; };
+  const fresh = () => run(ctx, 'S.rawNews = S.rawNews.map(a => ({ ...a }))'), same = () => {};
+  for (let i = 0; i < 3; i++) { once(fresh); once(same); }
+  let cold = Infinity, warm = Infinity;
+  for (let i = 0; i < 15; i++) { cold = Math.min(cold, once(fresh)); warm = Math.min(warm, once(same)); }
+  t.diagnostic(`publishNews ms (ən yaxşı/15, növbəli, GC ilə): soyuq ${cold.toFixed(1)}, isti ${warm.toFixed(1)}, nisbət ${(warm / cold).toFixed(2)}`);
   assert.ok(warm < cold / 2, `isti ${warm.toFixed(1)} ms ≥ soyuq ${cold.toFixed(1)} / 2 — hazır sətir yaddaşı işləmir`);
 });
 
