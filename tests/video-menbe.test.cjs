@@ -885,3 +885,14 @@ test("X: a manual pick goes on the no-voice arm whatever the parity — «qol»:
   const sv = fs.readFileSync(path.join(__dirname, "..", ".github", "scripts", "sosial-video.cjs"), "utf8");
   assert.match(sv, /\.\.\.\(yalniz \? \{ elIle: true, qol: "orijinal" \} : \{\}\)/, "əl ilə kanal da");
 });
+
+// z öyrənilmiş istiqaməti də daşıyır (audit-axin, 2026-12-01): z olanda istiqamət əmsalı ikinci dəfə vurulmur.
+test("X: when «z» is present it already holds the learned direction — the hand-set direction factor is not applied again", () => {
+  const D = require("../.github/scripts/video-dil.cjs").dil(), t = new Date(NOW - 3600e3).toISOString();
+  const c = "Arda Güler komandasına qələbə gətirən hərəkəti ilə yadda qaldı, azarkeşlər ayaqda alqışladı.";
+  const ist = require("../.github/scripts/video-dil.cjs").istiqamet(c, D, { x: true });
+  assert.ok(ist?.emsal > 1, "istiqamətli izah");
+  const [a] = VD.xNamizedler([xi(310001, { a: "trtspor", m: "idman", v: 500000, t, c })], { state: {}, now: NOW, policy: () => false });
+  const [b] = VD.xNamizedler([xi(310002, { a: "trtspor", m: "idman", v: 500000, t, c, z: 1.3 * ist.emsal })], { state: {}, now: NOW, policy: () => false });
+  assert.ok(Math.abs(a.bal - b.bal) < 1e-6 * a.bal, `z = k × emsal → eyni bal (${a.bal} / ${b.bal})`);
+});
