@@ -1077,7 +1077,8 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
         fs.writeFileSync(xf, JSON.stringify(j, null, 1));
         // Üz qaydası (#488) keçəndə də jurnalda görünsün: neçə üz, örtük onların üstündə deyil (və ya üzlər bilinmir).
         const uz = r.qutular.length ? `; üzlər: ${r.uzler == null ? "bilinmir (orta hissə yoxlandı)" : r.uzler.length ? `${r.uzler.length}, örtük üzün üstündə deyil` : "yoxdur"}` : "";
-        log(`video: yad örtük — ${r.qutular.length ? `${r.qutular.length} örtük (${r.qutular.map(b => b.tip).join(", ")}), montajda təmizlənir` : "yoxdur"} (${r.yol}, ${Math.round(r.ms / 100) / 10} s)${uz}${gem}`);
+        const sehne = r.sehne ? `; səhnə obyekti: ${r.sehne} statik qutu plan dəyişəndə itir — örtük sayılmadı` : "";
+        log(`video: yad örtük — ${r.qutular.length ? `${r.qutular.length} örtük (${r.qutular.map(b => b.tip).join(", ")}), montajda təmizlənir` : "yoxdur"} (${r.yol}, ${Math.round(r.ms / 100) / 10} s)${uz}${sehne}${gem}`);
         // Montajdan əvvəlki yoxlama hər klipdə, tapma «yoxdur» desə də: tapma ərəb altyazısını görməmişdi, son qapı OCR ilə tapdı və
         // pəncərə boş keçdi, namizəd yandı (Misir, iş 46277527771; dil-keyfiyyeti qeydi, 2026-11-29). Qiyməti 3 kadrlıq bir OCR sorğusudur.
         if (olcu && env.VIDEO_ON_YOXLA !== "0") {
