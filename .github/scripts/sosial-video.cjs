@@ -223,6 +223,40 @@ async function lentTezele(file, { env = process.env, fetch: f = globalThis.fetch
     return j;
   } catch { return null; }
 }
+// X siyahısı (data/reels.json) isti işdə (koordinator, 2026-12-01: «dünya/X-də aşkarlama median 113 dəq … ≤10 dəq»). Ölçü (1 dekabr,
+// 4 X videosu): tvit → main-in siyahısı 26–126 dəq, siyahı → seçim daha 49–90 dəq. İsti iş siyahını işin başında checkout-dan alırdı və
+// 50 dəqiqə yeniləmirdi; main-in nüsxəsi də 10 dəqiqəlik yayımı gözləyir. İndi siyahı VIDEO_REELS_TEZELE_S (60) saniyədən bir canlı
+// kanaldan (live budağı, dəqiqə yolu — sayt Videolenti də oradan alır), alınmasa main-dən təzələnir; yalnız daha təzə nüsxə (updatedAt)
+// yazılır. Yeni görünən videonun ilk görünməsi (state.gs) yazılır — aşkarlamanın ölçüsü siyahıya düşmə anıdır, növbənin gözləməsi yox.
+// VIDEO_REELS_TEZELE=0 — söndürülür.
+async function reelsTezele(file, { env = process.env, fetch: f = globalThis.fetch, now = Date.now(), state = null, log = () => {} } = {}) {
+  if (env.VIDEO_REELS_TEZELE === "0" || !f) return null;
+  let kohne = 0;
+  try { kohne = Date.parse(JSON.parse(fs.readFileSync(file, "utf8")).updatedAt) || 0; } catch {}
+  const base = env.QAYNAR_CANLI || "https://raw.githubusercontent.com/8ulduz/8ulduz/live/", m = Math.floor(now / 60e3) - 1;
+  for (const u of [`${base}m/${m}/reels.json`, `${base}data/reels.json`, env.VIDEO_REELS_URL || "https://raw.githubusercontent.com/8ulduz/8ulduz/main/data/reels.json"]) {
+    try {
+      const r = await f(u, { signal: AbortSignal.timeout(15000) });
+      const j = r?.ok ? await r.json() : null;
+      if (!Array.isArray(j?.items) || !j.items.length) continue;
+      const t = Date.parse(j.updatedAt) || 0;
+      if (t && t <= kohne) return null;   // əlimizdəki nüsxə təzədir (və ya eynidir)
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, JSON.stringify(j));
+      let yeni = 0;
+      if (state) {
+        const gs = (state.gs ||= {}), dx = S.tezeOptions(env).dx * 60e3;
+        for (const x of j.items) {
+          const at = Date.parse(x?.t || ""), id = /^\d{5,25}$/.test(String(x?.id || "")) ? VD.xId(x.id) : "";
+          if (id && Number.isFinite(at) && now - at <= dx && !gs[id]) { gs[id] = Math.floor(now / 1000); yeni++; }
+        }
+      }
+      log(`video: X siyahısı təzələndi (${u.includes("/m/") ? "canlı kanal, dəqiqə" : u.includes("/live/") ? "canlı kanal" : "main"}; ${j.items.length} video${yeni ? `, ${yeni} yeni təzə` : ""})`);
+      return j;
+    } catch {}
+  }
+  return null;
+}
 // Fasilə nə vaxt bitir (saniyə; isti işin müddətində), yoxsa null (gecə, gündəlik hədd — isti iş gözləmir).
 function gozle(state, now, env = process.env) {
   const io = istiOptions(env), opt = options(env);
@@ -1513,12 +1547,14 @@ async function main() {
       return;
     }
     if (canli) state.sv = { run: String(process.env.GITHUB_RUN_ID), t: Math.floor(Date.now() / 1000) };
-    let x = null, n = 0, t = now, tezelendi = now;
+    let x = null, n = 0, t = now, tezelendi = now, reelsT = 0;
     const son = [];
     for (;;) {
       n++; t = n === 1 ? now : Date.now();
       const buf = [], yaz = l => { buf.push(String(l)); if (/^video: /.test(String(l))) son.push(String(l)); };
       if (io.on && a1 && t - tezelendi >= num(process.env.VIDEO_LENT_TEZELE_S, 300) * 1000) { tezelendi = t; await lentTezele(a1, { log: yaz }); }
+      // X siyahısı: ilk yoxlamada da (checkout-un nüsxəsi main-in 10 dəqiqəlik yayımındandır).
+      if (io.on && t - reelsT >= num(process.env.VIDEO_REELS_TEZELE_S, 60) * 1000) { reelsT = t; await reelsTezele(VD.REELS, { now: t, state, log: yaz }); }
       // Qırmızı xətt 2, ikinci qapı: lent saytın öz qaydasından keçir; qayda faylı oxunmasa xəta ilə dayanır (heç nə seçilmir).
       const { app, articles } = await lent(a1, t, yaz);
       // Başqa işlərin paylaşım nəticəsi (fərq artefaktları; dəqiqədə bir): saatın sayı, Facebook növbəsi, kanalın sıxlığı təzə qalsın.
@@ -1586,5 +1622,5 @@ async function main() {
 
 module.exports = { fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
-  yasSetri, istiOptions, istiBudce, gozle, lentTezele, ilkGor, teziKecid, SN_DEQ };
+  yasSetri, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, SN_DEQ };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });
