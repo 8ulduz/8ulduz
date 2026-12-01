@@ -61,6 +61,7 @@ const AGIR = /həlak|ölüb|öldü|ölən|ölüm|meyit|cəsəd|\bqan\b|qanl|yara
 // (2026-11-27–30 arxivi: 15 istiqamətlə gündə 58–89 xəbər, aralarında «məşhurların narkotik testi», «İlon Maskın sərvəti»). Tanınmış adam
 // yalnız vəfat xəbəri ilə; «ekstremal» yalnız təbii fəlakət sözləri ilə («rekord» hadisə deyil).
 const HADISE = new Set(["ordu", "qeza", "hava", "yerli_idman"]);
+const ORDU_HADISE = /şəhid|həlak|yaralan|yaralı|atəş|təxribat|toqquşma|hücum|partla|minaya|mina partla|itkin|vəfat|öldü|qəza|xəsarət/iu;
 const VEFAT = /vəfat|dünyasını dəyiş|həyatını itir|dəfn olun|son mənzil/iu;
 const FELAKET = /zəlzələ|təbii fəlakət|vulkan|tsunami|sunami|tornado|torpaq sürüşmə|daşqın|(?<!\p{L})sel(?:lər|ə|in|i)?(?!\p{L})/iu;
 // Hadisə deyil: proqnoz, anons (gələcək zaman), ildönümü, köhnə hadisənin «sirri», sual başlıq, «adları», «vəziyyəti açıqlanıb».
@@ -77,6 +78,9 @@ function vacib(title, D = dil()) {
   const ad = (D.re.guclu || []).filter(g => g.re.test(title)).map(g => g.ad);
   if (ad.includes("xarici_futbol")) return "";   // «Mançester Siti» – «Arsenal»: yerli idman deyil
   if (ad.includes("yerli_idman")) return NETICE.test(title) ? "yerli_idman" : "";
+  // Ordu: yalnız real hadisə — «hərbçi», «əsgər» sözü tək başına oçerk və ya elan da ola bilər («“Əlbəttə, hərbçi!” – Bir ömrün ən
+  // doğru seçimi», «Əsgərliyə gedəcək hər kəsə məcburi tələb», 01.12).
+  if (ad.includes("ordu") && !ad.some(x => x !== "ordu" && HADISE.has(x)) && !ORDU_HADISE.test(title)) return "";
   if (ad.some(x => HADISE.has(x))) return ad.find(x => HADISE.has(x));
   if (ad.includes("taninmis") && VEFAT.test(title)) return "taninmis";
   return "";
@@ -124,7 +128,8 @@ const YERLIK = /\p{L}(?:da|də|dan|dən|nda|ndə|ndan|ndən)$/u;
 function subyekt(metn) {
   const t = S.clean(metn);
   if (!t) return false;
-  if (/[«"“„][^«»"“”„]{2,}[»"”“]/u.test(t)) return true;
+  // Dırnaqda yalnız qısa xüsusi ad («Qarabağ», «Neftçi PFK»): şüar və ya nida yox («Əlbəttə, hərbçi!» — 01.12 12:52 kartı).
+  if (/[«"“„]\p{Lu}[\p{L}\d .-]{1,30}[»"”“]/u.test(t)) return true;
   for (const hisse of t.split(/(?<=[.!?])\s+|\s[-–—:]\s|:\s/u)) {
     const w = hisse.split(/\s+/).map(x => x.replace(/[^\p{L}-]/gu, "")).filter(Boolean);
     for (let i = 0; i < w.length; i++) {
