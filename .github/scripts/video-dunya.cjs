@@ -575,6 +575,15 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
     if (s) { elave = s.replace(/[!?]/g, "."); log("X videosu: «elave» boş idi — mətn adamın danışığının tərcüməsindən (öz sözləri)"); }
   }
   if (!elave) log(`X videosu: Gemini cavabı — ${clean(raw).slice(0, 400)}`);
+  // Kadr cümləsi (koordinator, 2026-12-01 — çoban iti: paylaşımın mətni 32 simvol, izahdan artıq fakt yoxdur): yalnız oxunuşsuz qolda və
+  // danışıqsız real kadr videosunda ikinci cümlə kadr yoxlamasının gördüyü və təsdiqlədiyi görünən hərəkətdir (xKadrYoxla, eyni sorğu).
+  if (!elave && gorunti && !yazi) {
+    const iz = VS.dilLatin(clean(jj?.basliq)).replace(/[.…]+$/, "") || clean(c.c).replace(/[.…]+$/, "");
+    if (iz.length >= X_IZAH_MIN && iz.length <= 160 && !policy({ id: c.id, kind: "x", title: iz, summary: iz, category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` })) {
+      log(`X videosu: «elave» boşdur — ikinci cümlə kadrdan (kadr yoxlaması)`);
+      return { text: xIzah(iz), izah: iz, gorunti: true, kadrCumle: true, esli };
+    }
+  }
   if (!elave) return { yox: yazi ? "paylaşımda və danışıqda şərhə yetən aydın fakt yoxdur" : "paylaşımda şərhə yetən aydın fakt yoxdur", esli };
   // İzahsız video: izahı bu cavab verir (40–160 simvol); yoxdursa video götürülmür. Çərçivə (koordinator, 2026-12-01 — Collin Rugg-un
   // «Ms. Rachel ABŞ-nin islamlaşmasını dəstəklədiyini…» izahı): izah danışıqla/kadrla təsdiqlənməyən iddia daşıyırsa cavab dəqiq izah
@@ -630,26 +639,49 @@ ${VQ.KADR_SETIRLER}
 Yalnız JSON qaytar: {"gorunur": true, ${VQ.KADR_JSON}, "sebeb": ""}
 
 Mətn: {metn}`;
-function xKadrPromptOf(metn, n, D = dil()) {
-  return X_KADR_PROMPT.replace("{n}", String(n)).replace(/\{dil\}/g, D.ssenari.dil).replace("{metn}", () => metn);
+const X_KADR_CUMLE = `
+- "kadr_cumle": kadrlarda AÇIQ görünən hərəkəti təsvir edən BİR cümlə, {dil} (60–140 simvol, sonda nöqtə; məsələn «İt sürünün ətrafında qaçaraq qoyunları bir-bir
+  qapıya doğru sürür.»). Yalnız görünən hərəkət və obyekt: ad, yer, ölkə, tarix, rəqəm, səbəb, qiymət, emosiya YAZMA. Mətndə deyiləni
+  təkrarlama. Görünən aydın hərəkət yoxdursa "".`;
+function xKadrPromptOf(metn, n, D = dil(), kadrCumle = false) {
+  const p = X_KADR_PROMPT.replace("{n}", String(n)).replace(/\{dil\}/g, D.ssenari.dil).replace("{metn}", () => metn);
+  return kadrCumle ? p.replace('"sebeb": ""}', '"sebeb": "", "kadr_cumle": ""}').replace(/\n\nYalnız JSON qaytar:/, `${X_KADR_CUMLE.replace(/\{dil\}/g, D.ssenari.dil)}\n\nYalnız JSON qaytar:`) : p;
 }
+// Kadr cümləsinin sərhədi (koordinator): ad, yer, ölkə, tarix, rəqəm, səbəb, qiymət, emosiya — paylaşımın mətnində yoxdursa yox.
+const KADR_EMOSIYA = /(sevin|kədər|qəzəb|təəccüb|heyran|qorx|xoşbəxt|məyus|həyəcan|gülümsəy|ağla|sevgi|nifrət|çünki|səbəbi|ona görə|qiymət|manat|dollar)/iu;
+function kadrCumleYoxla(s, menbe, D = dil()) {
+  const t = clean(s);
+  if (t.length < 30 || t.length > 160) return `uzunluq ${t.length}`;
+  if (/\d/.test(t) && !(t.match(/\d+/g) || []).every(r => String(menbe).includes(r))) return "rəqəm";
+  const adlar = t.split(/\s+/).slice(1).map(w => w.replace(/[^\p{L}-]/gu, "")).filter(w => /^\p{Lu}/u.test(w) && !kicikVar(w, menbe));
+  if (adlar.length) return `ad/yer: ${adlar.join(", ")}`;
+  if (KADR_EMOSIYA.test(t)) return "emosiya, səbəb və ya qiymət";
+  if (D.re.yadHerf?.test(t)) return "yad hərf";
+  return "";
+}
+const kicikVar = (w, m) => String(m || "").toLocaleLowerCase("az").includes(w.toLocaleLowerCase("az").slice(0, Math.max(4, w.length - 3)));
 // X girişi → { dayan: səbəb } (video götürülmür), { ok: true } və ya { kecdi: səbəb } (yoxlanmadı, video gedir).
 async function xKadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, log = console.log, D = dil(), deps = {} } = {}) {
-  const az = x?.metn !== "paylasim" ? "paylaşımın faktları yoxdur, yalnız izah" : VS.serhAzdir(x.text, x.gorunti ? VS.SERH_ORIJINAL : VS.SERH_MIN);
+  const az = x?.metn !== "paylasim" ? "paylaşımın faktları yoxdur, yalnız izah" : x.kadrCumle ? "" : VS.serhAzdir(x.text, x.gorunti ? VS.SERH_ORIJINAL : VS.SERH_MIN);
   if (az) return { dayan: az };
-  if (!env.GEMINI_API_KEY) return { kecdi: "GEMINI_API_KEY yoxdur" };
+  if (!env.GEMINI_API_KEY) return x.kadrCumle ? { dayan: "kadr cümləsi üçün GEMINI_API_KEY yoxdur" } : { kecdi: "GEMINI_API_KEY yoxdur" };
   const file = path.join(dir, M.FAYL), iz = M.izRedd(file, { env, deps });
   if (iz) return { dayan: iz };
   let jpg = [];
   try { jpg = ((deps.kadrlar || M.kadrlar)(file) || []).slice(0, X_KADR_SAY); }
   catch (e) { return { kecdi: `kadrlar alınmadı: ${String(e?.message || e).slice(0, 120)}` }; }
   if (!jpg.length) return { kecdi: "kadr yoxdur" };
-  const { j, yox } = await M.kadrSor(xKadrPromptOf(clean(x.text), jpg.length, D), jpg, { env, fetch: f, log, ortuk: file });
-  if (yox) return { kecdi: yox };
+  const { j, yox } = await M.kadrSor(xKadrPromptOf(clean(x.text), jpg.length, D, Boolean(x.kadrCumle)), jpg, { env, fetch: f, log, ortuk: file });
+  if (yox) return x.kadrCumle ? { dayan: `kadr cümləsi alınmadı (${yox})` } : { kecdi: yox };
   const sebeb = clean(j.sebeb) ? ` (${clean(j.sebeb).slice(0, 160)})` : "";
   const hokm = VQ.kadrHokmu(j);
   if (hokm) return { dayan: `${hokm}${sebeb}` };
   if (j.gorunur === false) return { dayan: `deyilən hadisə kadrlarda görünmür${sebeb}` };
+  if (x.kadrCumle) {
+    const s = VS.dilLatin(clean(j.kadr_cumle)), q = s ? kadrCumleYoxla(s, `${x.izah || ""} ${x.esli || ""}`, D) : "boşdur";
+    if (q) return { dayan: `kadr cümləsi keçmədi (${q}): «${s.slice(0, 140)}»` };
+    return { ok: true, kadrCumle: /[.!?…]$/.test(s) ? s.replace(/[!?]$/, ".") : `${s}.` };
+  }
   return { ok: true };
 }
 // Ən çox baxılan X videosu → xeber.json-un girişi (sosial-video.cjs xSec yazır) və ya null. Namizəd ancaq paylaşımın öz faktları ilə
@@ -737,7 +769,14 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
     const out = { id: c.id, tur: "x", kind: "x", title: m.title || xBasliq(c.c), summary: "", text: m.text, izah: xIzah(c.c), metn: "paylasim", ...(m.gorunti ? { gorunti: true } : {}), ...(yid ? { qol: "orijinal" } : {}), ...(m.danisiq ? { metn_menbe: "danisiq", yazi_dil: m.danisiq } : {}), category: "dunya",
       bolme: clean(D.x.bolme), source: `${ad} (X)`, sourceUrl: sehife, publishedAt: new Date(c.at).toISOString(), alts: [], baxis: Number(x.v), movzu: x.m,
       ...(c.ist ? { istiqamet: c.ist } : {}), ...(m.tercume ? { tercume: m.tercume } : {}), klip_boyu: X_KLIP_BOYU, menbeVideo: { file: M.FAYL, url: x.u, sehife, kredit: `@${x.a} (X)` } };
+    if (m.kadrCumle) Object.assign(out, { kadrCumle: true, esli: x.src || "" });
     const k = await (deps.kadrYoxla || xKadrYoxla)(out, { dir, env, fetch: f, log, D, deps });
+    if (!k.dayan && m.kadrCumle) {
+      // Kadr cümləsi (yalnız oxunuşsuz qol): mətn = izah + kadrda görünən hərəkət; son yoxlama 2 cümlə / 120 və saytın qaydası.
+      const text = `${out.text} ${k.kadrCumle || ""}`.trim(), az = VS.serhAzdir(text, VS.SERH_ORIJINAL) || (policy({ id: c.id, kind: "x", title: out.title, summary: text, category: "dunya", lang: D.lent.dil, source: out.source, sourceUrl: sehife }) ? "saytın qaydası" : "");
+      if (az || !k.kadrCumle) k.dayan = `kadr cümləsi ilə mətn keçmədi (${az || "cümlə yoxdur"})`;
+      else { log(`X videosu: kadr cümləsi: «${k.kadrCumle}»`); out.text = text; out.kadr_cumle = k.kadrCumle; delete out.kadrCumle; delete out.esli; }
+    }
     if (k.dayan) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: ötürülür (kadr: ${k.dayan}) — @${x.a}: ${xBasliq(c.c)}`); continue; }
     log(k.kecdi ? `X videosu: kadrlar yoxlanmadı (${k.kecdi}) — mətn yoxlanıb, video gedir` : "X videosu: kadrlar mətnə uyğundur");
     log(`X videosu: @${x.a} — ${x.v} baxış, mövzu ${x.m}${c.ist ? `, istiqamət ${c.ist}` : ""}${c.gundem ? `, gündəm (${Math.round((now - c.at) / 3600e3)} saat əvvəl)` : ""}, hesabın medianına ${c.nisbi}×${yid ? ", əl ilə" : ""} → ${xBasliq(c.c)}`);
@@ -748,4 +787,4 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
 }
 
 module.exports = { FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
-  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, paritet, oxunussuz, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS };
+  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, paritet, oxunussuz, kadrCumleYoxla, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS };

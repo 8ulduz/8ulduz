@@ -913,3 +913,33 @@ test("X: speech fully translated, an exact neutral explanation, but an empty «e
   assert.ok(!/islamlaş/.test(`${m.title || ""} ${m.text}`));
   assert.ok(logs.some(s => /«elave» boş idi — mətn adamın danışığının tərcüməsindən/.test(s)));
 });
+
+// Kadr cümləsi (koordinator, 2026-12-01 — çoban iti): yalnız oxunuşsuz qolda və danışıqsız real kadr videosunda ikinci cümlə kadr
+// yoxlamasının gördüyü görünən hərəkətdir; ad, yer, ölkə, tarix, rəqəm, səbəb, qiymət, emosiya yoxdur.
+test("X: a speechless no-voice video with no extra facts gets its second sentence from the frames — only a visible action; names, places, numbers and emotions are refused; never on the voiced arm", async () => {
+  const D = require("../.github/scripts/video-dil.cjs").dil(), os = require("os");
+  assert.equal(VD.kadrCumleYoxla("İt sürünün ətrafında qaçaraq qoyunları bir-bir qapıya doğru sürür.", "dog gathers sheep"), "");
+  assert.match(VD.kadrCumleYoxla("İt Şotlandiyada qoyunları qapıya doğru sürür.", "dog"), /ad\/yer: Şotlandiyada/);
+  assert.match(VD.kadrCumleYoxla("İt 300 qoyunu iki dəqiqədə qapıya doğru sürür.", "dog"), /rəqəm/);
+  assert.match(VD.kadrCumleYoxla("Sevincli it qoyunları qapıya doğru sürür və hamı heyran qalır.", "dog"), /emosiya/);
+  assert.match(VD.xKadrPromptOf("Mətn.", 4, D, true), /"kadr_cumle": kadrlarda AÇIQ görünən hərəkəti[\s\S]*"sebeb": "", "kadr_cumle": ""\}/);
+  assert.doesNotMatch(VD.xKadrPromptOf("Mətn.", 4, D), /kadr_cumle/);
+  // xMetn: oxunuşsuz qolda boş «elave» — rədd yox, kadr cümləsi lazımdır; oxunuşlu qolda rədd.
+  const gem = body => async url => (/models\?pageSize/.test(url) ? { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) }
+    : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(body) }] } }] }) });
+  const c = { id: "bfb4ffe6b085fe73", c: "Bir itin cəmi iki dəqiqə ərzində gördüyü iş görənləri təəccübləndirib", x: { id: "2127356976665620787", a: "Rainmaker1973", n: "Massimo" } };
+  const env = { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, bos = gem({ elave: "", basliq: "Bir itin cəmi iki dəqiqə ərzində gördüyü iş görənləri təəccübləndirib." });
+  const m = await VD.xMetn(c, { env, fetch: bos, policy: () => false, log: () => {}, D, esli: "This dog knows his job perfectly", gorunti: true });
+  assert.deepEqual([m.kadrCumle, m.gorunti, m.text], [true, true, "Bir itin cəmi iki dəqiqə ərzində gördüyü iş görənləri təəccübləndirib."]);
+  assert.ok((await VD.xMetn(c, { env, fetch: bos, policy: () => false, log: () => {}, D, esli: "This dog knows his job perfectly" })).yox, "oxunuşlu qolda kadr cümləsi yoxdur");
+  // xHazirla: kadr yoxlaması cümləni verir → mətn = izah + cümlə, jurnalda «kadr cümləsi».
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kc-")), file = path.join(dir, "reels.json"), logs = [];
+  fs.writeFileSync(file, JSON.stringify({ items: [xi("2127356976665620787", { a: "Rainmaker1973", m: "maraqli", v: 3690973, t: new Date(NOW - 20 * 3600e3).toISOString(), c: c.c })] }));
+  const x = await VD.xHazirla({ now: NOW, state: {}, env: { ...X_ENV, VIDEO_YAZI: "1", GEMINI_API_KEY: "g" }, policy: () => false, dir, log: s => logs.push(s), file, yalniz: "2127356976665620787",
+    deps: { xEsli: async () => "This dog knows his job perfectly", indir: async (u, f) => (fs.writeFileSync(f, "x"), ""), yaz: () => ({ audio: true, soz: 0, nitq_s: 0 }), erkenRedd: () => "",
+      xMetn: (cc, o) => VD.xMetn(cc, { ...o, fetch: bos }), kadrYoxla: async (o) => { assert.equal(o.kadrCumle, true); return { ok: true, kadrCumle: "İt sürünün ətrafında qaçaraq qoyunları bir-bir qapıya doğru sürür." }; } } });
+  assert.ok(x, logs.join(" | "));
+  assert.equal(x.text, "Bir itin cəmi iki dəqiqə ərzində gördüyü iş görənləri təəccübləndirib. İt sürünün ətrafında qaçaraq qoyunları bir-bir qapıya doğru sürür.");
+  assert.equal(x.kadr_cumle, "İt sürünün ətrafında qaçaraq qoyunları bir-bir qapıya doğru sürür.");
+  assert.ok(logs.some(s => /X videosu: kadr cümləsi: «İt sürünün ətrafında qaçaraq qoyunları bir-bir qapıya doğru sürür\.»/.test(s)), logs.join(" | "));
+});
