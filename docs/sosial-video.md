@@ -2087,6 +2087,26 @@ Kredit belə yazılır: öz çəkilişdə «Görüntü: 8ulduz.az», icazəli g�
 
 Rədd edilən fayl təkrar yoxlanmır. Faylı dəyişsəniz (yeni yükləmə), yenidən yoxlanır.
 
+## Azərbaycan maraq balı (sahib, 2026-12-01)
+
+Sahib: «Çoxbaxılan seçimini də dəyişmək lazımdır. Dünyada çox izlənənlə Azərbaycanda çox izlənən fərqlidir».
+
+**Ölçü və öyrənmə** — `.github/workflows/az-maraq.yml`, `.github/scripts/az-maraq.cjs`. Yalnız oxuyur: heç nə paylaşmır, main-ə yazmır.
+
+- Ölçülən: bizim öz Instagram videolarımız (video siyahısının `state.sx`-i). Hər video bir dəfə, ən azı 24 saatlıq olanda: baxış, əhatə, paylaşım, saxlama, orta izləmə müddəti. Videoya bir sorğu, bir işdə ən çox `AZ_OLC_MAX` (80): Graph API həddi saatda 200-dür və paylaşımla ortaqdır; hədd cavabında iş dayanır. Ölçü öz keşində yığılır (`az-maraq-`, 21 gün).
+- Facebook-da yayılma yoxdur (baxış 0), YouTube-da yalnız baxış var: hələlik yalnız Instagram.
+- Videonun xalı = (baxış ÷ orta baxış) × √(izlənmə payı ÷ orta pay). İzlənmə payı = orta izləmə müddəti ÷ videonun müddəti. Bir videonun xalı 1/8–8 arasında saxlanır.
+- Qrupun çəkisi = son `AZ_GUN` (7) günün xallarının həndəsi ortası, əl ilə yazılmış əmsala «ehtiyat video» ilə çəkilmiş (mövzu və istiqamətdə 6, hesabda 4). Ölçü yoxdursa çəki əmsalın özüdür; ölçü artdıqca çəki ölçüyə keçir. Çəki 0,4–2,5 arasındadır.
+
+| Cədvəl | Qrup | Əl ilə əmsal | Nəyə nisbətən |
+|---|---|---|---|
+| `m` | X videosunun mövzusu | profil `x.movzular` | X videolarının ortası |
+| `a` | X hesabı (ən azı 2 video) | 1 | mövzusunun çəkisi |
+| `ist` | güclü istiqamət | profil `lent.ceki.guclu` | istiqamətsiz videolar |
+| `tur` | videonun növü | 1 | bütün videoların ortası |
+
+Nəticə işin xülasəsində (cədvəllər) və `az-maraq` artefaktındadır; cədvəl faylı keşdə `.az-maraq/az-maraq.json`-dur.
+
 ## Gemini kvotası (koordinator, 2026-11-29; sahib: «pullu heç nə olmasın»)
 
 **Nə oldu.** 29 noyabrda pulsuz günlük limit 18:17 UTC-də bitdi: `gemini-3.5-flash-lite` 500 sorğu, üç `flash` modeli hərəsi 20. Yalnız `gemini-3.1-flash-lite` qaldı və o da bir neçə dəfə 120 s vaxt aşımı verdi. Jurnalda cəmi ~226 sorğu görünürdü (canlı video 149, önizləmələr 26, X yazıçısı 51); qalan ~350-ni kimin etdiyi bilinmirdi — yad örtük modulu və kadr yoxlamaları jurnalı susdurur, PR-lar isə hər push-da real Gemini çağırırdı. Mətn, kadr yoxlaması və yad örtük qapısı hamısı Gemini-dir: limit bitəndə heç bir mənbədən video çıxmır. Saatda ≥ 3 hədəfinin tavanı material yox, bu limitdir.
