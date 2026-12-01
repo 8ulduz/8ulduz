@@ -138,4 +138,28 @@ function hesabat(env = process.env, now = saat()) {
 }
 const _sifirla = () => { yaddas = null; addim = { n: 0, m: {}, eh: {}, sebeb: "" }; };
 
-module.exports = { gunOf, faylOf, cagiran, meqsedOf, MEQSED, oxu, qeyd, bitdi, bitib, alinmadi, tutum, doludur, cemi, xulase, hesabat, VACIB_PAY, LIMIT, _sifirla, _saat };
+// Başqa işin dəftər fərqi (video-durum.cjs, 2026-12-01: işlər üst-üstə düşür — montaj mərhələsinin sorğuları növbəti seçənin dəftərinə
+// toplanır, üstünə yazılmır). evvel → sonra: { gun, n, m, alinmadi, bitib, limit } və ya null (fərq yoxdur). Kvota günü dəyişibsə — yeni
+// günün sayğacları bütövlükdə.
+function ferqOf(evvel, sonra) {
+  if (!sonra || typeof sonra !== "object" || !sonra.gun) return null;
+  const eyni = evvel && evvel.gun === sonra.gun, art = (a, b) => Object.fromEntries(Object.entries(b || {}).map(([k, v]) => [k, (Number(v) || 0) - (eyni ? Number(a?.[k]) || 0 : 0)]).filter(([, v]) => v > 0));
+  const f = { gun: sonra.gun, n: art(evvel?.n, sonra.n), m: art(evvel?.m, sonra.m), alinmadi: Math.max(0, (Number(sonra.alinmadi) || 0) - (eyni ? Number(evvel.alinmadi) || 0 : 0)),
+    bitib: Object.fromEntries(Object.entries(sonra.bitib || {}).filter(([k, v]) => !eyni || evvel.bitib?.[k] !== v)), limit: Object.fromEntries(Object.entries(sonra.limit || {}).filter(([k, v]) => evvel?.limit?.[k] !== v)) };
+  return Object.keys(f.n).length || Object.keys(f.m).length || f.alinmadi || Object.keys(f.bitib).length || Object.keys(f.limit).length ? f : null;
+}
+// Fərqi dəftərə toplayır (eyni kvota günü; köhnə günün fərqi yalnız limitləri verir). → true/false.
+function ferqTetbiq(f, { env = process.env, now = saat() } = {}) {
+  if (!f || typeof f !== "object" || !env.GEMINI_SAY_FAYL) return false;
+  const d = oxu(env, now);
+  Object.assign((d.limit ||= {}), f.limit || {});
+  if (f.gun === d.gun) {
+    for (const k of ["n", "m"]) for (const [x, v] of Object.entries(f[k] || {})) d[k][x] = (d[k][x] || 0) + (Number(v) || 0);
+    d.alinmadi = (d.alinmadi || 0) + (Number(f.alinmadi) || 0);
+    Object.assign(d.bitib, f.bitib || {});
+  }
+  yaz(d, env);
+  return f.gun === d.gun;
+}
+
+module.exports = { gunOf, faylOf, cagiran, meqsedOf, MEQSED, oxu, qeyd, bitdi, bitib, alinmadi, tutum, doludur, cemi, xulase, hesabat, ferqOf, ferqTetbiq, VACIB_PAY, LIMIT, _sifirla, _saat };

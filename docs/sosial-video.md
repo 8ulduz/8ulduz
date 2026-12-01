@@ -633,6 +633,29 @@ Sahib, 2026-11-30: «Niyə 30 dəq və 3 saat? Bu qəbuledilməzdir. Bunu əvvə
 - Instagram yükləmə və emalı tək başına ~40–50 saniyədir (Meta tərəfi).
 - Montaj median 90 saniyədir. Montajın faylları audit-sosial-ındır; kodlama presetinin ölçüsü onunla razılaşdırılır.
 
+### Növbə: kor pəncərə yoxdur (2026-12-01; `video-durum.cjs`)
+
+Koordinator, 2026-12-01: «1 dəqiqə hədəfinə qalan ən böyük mərhələyə növbəti PR-ı yönəlt». Ölçü — Bakı 08:00–12:00 (15 video; xeber.json-un `ilk`/`secildi` sahələri, jurnal), dəqiqə, median / ən pis:
+
+| Növ | Cəmi | Aşkarlama (dərc → ilk görünmə) | Gözləmə (→ seçim) | Hazırlıq (→ Instagram) |
+|---|---|---|---|---|
+| Azərbaycan hadisəsi (8) | 6,9 / 20,4 | 2,4 / 8,4 | 0,7 / 10,9 | 2,5 / 9,6 |
+| Dünya/X (6) | 115 / 182 | 113 / 180 | 1,2 / 36 | 2,4 / 4,1 |
+
+Azərbaycan hadisəsində ən böyük hissə aşkarlamadır, onun da səbəbi işlər arasındakı **kor pəncərə** idi. İş seçəndən sonra montaj və paylaşımla məşğul olur (~3 dəq). Növbəti iş yalnız o bitəndən sonra dispatch olunur (3 dəqiqəlik döngü) və quraşdırılır (~1,5 dəq). Bu vaxt heç bir mənbə oxunmurdu: Bakı 07:11–12:37 arasında 270 dəqiqənin 97-si (36%), 19 pəncərə, median 4,6 dəq. (Dünya/X-in aşkarlaması — X-in «Çox baxılan» siyahısı, `x_yazici` — bu işdən kənardır.)
+
+- **Rollar.** İşlər üst-üstə düşür, seçimi yalnız biri edir. Növbəni «Vaxtdır?» iş axınının öz addımlarından oxuyur (GitHub API, ETag ilə: dəyişməyən cavab kvotadan yemir):
+  - **seçən** — «Xəbər seç» addımındadır;
+  - **gözləyən** — seçən varkən başlayan iş: quraşdırılır, «Növbəni gözlə»də seçənin «Seçimi saxla» addımını 5 s-dən bir yoxlayır, o bitən kimi vəziyyəti keşdən təzə oxuyub özü seçir;
+  - **artıq** — gözləyən də varsa (cron, əlavə dispatch): heç nə etmir, ~15 s-də bitir. Sıra işin başlama anı ilədir.
+- **Növbəti iş.** Seçən iş ilk yoxlamada (vaxtıdırsa) növbəti işi özü dispatch edir (`novbeYarat`). Gecə, gündəlik hədddə zəncir qırılır; səhər `pipeline.sh` `video_loop` başladır.
+- **Vəziyyət.** Keşə yalnız seçən yazır — seçimdən dərhal sonra («Seçimi saxla»). Sonrakı dəyişikliklər fərq kimi `video-durum` artefaktına gedir («Vəziyyət fərqi», 2 gün): paylaşım (`pn`, şəbəkələrin vaxtları, `kh`, `sx`), son qapıda saxlanan namizəd, montajın Gemini sorğuları, rədd olunan klipin izi. Növbəti seçən onları dəqiqədə bir birləşdirir (`birlesdir`; `state.fr` — birləşdirilənlər). Fərq əlavədir: yeni/dəyişən açar, siyahıya yeni element, Gemini sayğacına artım — iki işin yazısı bir-birini silmir.
+- **Saatın sayı.** Seçilib hələ nəticəsi gəlməyən video (`state.sn`) saatın sayına düşür (`saatBolgu`). Nəticə (`pn.sc` — seçim anı) gələndə və ya 15 dəqiqədən sonra düşmür. Montaj gedərkən beşinci video seçilmir.
+- **Vaxt həddi.** Gözləyən iş seçimə gec başlayır: isti işin vaxtı işin başından `VIDEO_ISTI_SON_S` (4 500) saniyəyədək (`istiBudce`), iş həddi 90 dəqiqə. Gecə və gündəlik hədddə dövrə dərhal bitir.
+- **Qoruyucu.** API cavab verməsə iş «artıq» olur — iki seçən olmur, eyni video iki dəfə getmir.
+- **Gözlənilən təsir:** kor pəncərə ~0 (gözləyən işə keçid ~5–15 s). Azərbaycan hadisəsinin aşkarlaması median ~0,5–1 dəq, cəmi ~4 dəq. Hazırlığın alt həddi (montaj ≥ ~40 s, Instagram ~38 s) qalır.
+- **Söndürmə:** `VIDEO_NOVBE=0` — əvvəlki kimi bir növbə («main»), vəziyyət işin sonunda keşə («Siyahını saxla»).
+
 ### Qayda (`social.cjs` `tezeOptions`, `yasDeq`, `tezlik`)
 
 | | Azərbaycan hadisəsi (sayt xəbəri, qaynar, yerli kanal) | Dünya, X |

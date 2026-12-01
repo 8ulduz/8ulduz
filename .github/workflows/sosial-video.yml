@@ -79,10 +79,12 @@ on:
 permissions:
   contents: read
 
-# Paylaşan işlər bir növbədədir (siyahı keşi). PR və önizləmə (paylas söndürülüb) öz budağının növbəsindədir: paylaşmanı gözlətmir, onun
-# növbəsində ləğv olunmur və siyahını yazmır («Siyahını saxla»).
+# Paylaşan işlər üst-üstə düşə bilər (2026-12-01, kor pəncərə; .github/scripts/video-durum.cjs): seçimi yalnız biri edir — növbəni
+# «Vaxtdır?» addımı iş axınının öz addımlarından oxuyur (seçən, gözləyən, artıq). Seçən iş «Seçimi saxla»-dan sonra montaj və paylaşımla
+# məşğuldur, gözləyən iş isə artıq quraşdırılıb mənbələri oxuyur. VIDEO_NOVBE=0 — əvvəlki kimi bir növbə («main»), siyahı işin sonunda.
+# PR və önizləmə (paylas söndürülüb) öz budağının növbəsindədir: paylaşmanı gözlətmir, onun növbəsində ləğv olunmur və siyahını yazmır.
 concurrency:
-  group: sosial-video-${{ (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.paylas)) && github.ref || 'main' }}
+  group: sosial-video-${{ (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.paylas)) && github.ref || (vars.VIDEO_NOVBE == '0' && 'main' || github.run_id) }}
   cancel-in-progress: false
 
 jobs:
@@ -91,8 +93,13 @@ jobs:
     # (FB/IG addımı, TikTok, YouTube) yalnız main-dədir.
     if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.paylas)
     runs-on: ubuntu-latest
-    # İsti iş (VIDEO_ISTI_S 50 dəq) + montaj və paylaşım.
-    timeout-minutes: 75
+    # İsti iş (VIDEO_ISTI_S 50 dəq; gözləyən iş üçün işin başından VIDEO_ISTI_SON_S 75 dəq-dək) + montaj və paylaşım.
+    timeout-minutes: 90
+    # actions: write — növbə (video-durum.cjs): seçən iş növbəti işi dispatch edir, işlərin addımlarını və vəziyyət fərqlərini (artefakt) oxuyur.
+    # Repoya və sayta yazmır.
+    permissions:
+      contents: read
+      actions: write
     # Gemini kvota dəftəri (gemini-say.cjs; koordinator, 2026-11-29: pulsuz günlük limit 18:17 UTC-də bitdi, ~350 sorğunun kimin etdiyi
     # bilinmirdi). Hər sorğu məqsədi ilə sayılır; dəftər keşlənən qovluqdadır (canlı iş yazır, önizləmə yazmır), hər addımın sonunda
     # xülasəyə bir sətir düşür, gündəlik hesabat (qaynar-hesabat.yml) cədvəl verir.
@@ -145,6 +152,7 @@ jobs:
             .github/scripts/video-yazi.cjs
             .github/scripts/video_yazi.py
             .github/scripts/gemini-say.cjs
+            .github/scripts/video-durum.cjs
             .github/scripts/veb-video.cjs
             .github/scripts/video_ses.py
             .github/scripts/video_qrup.py
@@ -217,10 +225,15 @@ jobs:
       # dəqiqəlik pəncərə boş qalırdı. Hər işə ~15 s əlavə olunur. PR nümunəsi də ffmpeg işlədir (montaj).
       # Gecə və fasilədə (vaxt deyil) seçim heç nə hazırlamır: ffmpeg qurulmur (hər işdə ~35 s; 2026-11-29 auditi). Qayda seçimin özününkü
       # (sosial-video.cjs vaxtLazim), dəyişənlər «Xəbər seç»-dəki kimidir. PR-da addım ötürülür — ffmpeg həmişə qurulur.
+      # Növbə də buradadır (video-durum.cjs rolTap): çıxış «rol» — sec (seçən olur), gozle (seçən var: quraşdırılır, «Növbəni gözlə»),
+      # artiq (gözləyən də var: heç nə etmir — lazim=yox). Seçən olacaq iş əvvəlki işlərin paylaşım nəticəsini (video-durum artefaktları) birləşdirir.
       - name: Vaxtdır?
         id: vaxt
         if: github.event_name != 'pull_request'
         env:
+          EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+          VIDEO_NOVBE: ${{ vars.VIDEO_NOVBE }}
           VIDEO_PAYLAS: ${{ (github.event_name == 'workflow_dispatch' && !inputs.paylas) && '0' || '1' }}
           # İsti iş (sosial-video.cjs istiOptions): canlı avtomatik seçimdə (cron, girişsiz dispatch) iş VIDEO_ISTI_S (3 000) s qalır,
           # VIDEO_ISTI_ADDIM_S (30) s-dən bir yoxlayır. Əl ilə növ/xəbər, önizləmə və PR — bir yoxlama. Söndürmək: VIDEO_ISTI=0.
@@ -311,10 +324,36 @@ jobs:
           pip install -q "edge-tts>=7,<8" faster-whisper
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q transformers numpy
-      - name: Xəbər seç
-        id: sec
+      # Gözləyən iş (2026-12-01, kor pəncərə): quraşdırma bitib — seçən işin «Seçimi saxla» addımını gözləyir (ETag ilə, 5 s-dən bir), sonra
+      # vəziyyəti keşdən təzə oxuyur və özü seçir. Montaj gedərkən mənbələr oxunur: ölçüdə (Bakı 07:11–12:37) 270 dəqiqənin 97-si kor idi.
+      - name: Növbəni gözlə
+        id: gozle
+        if: steps.vaxt.outputs.rol == 'gozle'
+        timeout-minutes: 60
         env:
           EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+          VIDEO_NOVBE: ${{ vars.VIDEO_NOVBE }}
+        run: node .github/scripts/video-durum.cjs gozle
+      - name: Videoların siyahısı (seçəndən sonra)
+        if: steps.gozle.outputs.ok == '1'
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .sosial-video
+          key: sosial-video-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: sosial-video-
+      - name: Xəbər seç
+        id: sec
+        if: steps.vaxt.outputs.rol != 'artiq' && steps.gozle.outputs.ok != '0'
+        env:
+          EVENT: ${{ github.event_name }}
+          # Növbə (video-durum.cjs): seçən iş növbəti işi başladır və başqa işlərin paylaşım nəticəsini dəqiqədə bir birləşdirir.
+          GH_TOKEN: ${{ github.token }}
+          VIDEO_NOVBE: ${{ vars.VIDEO_NOVBE }}
+          VIDEO_IS_BAS: ${{ steps.vaxt.outputs.bas }}
+          VIDEO_SECEN: ${{ steps.gozle.outputs.secen }}   # gözlənən seçən iş: keşdəki vəziyyət onunku olmalıdır
+          VIDEO_ISTI_SON_S: ${{ vars.VIDEO_ISTI_SON_S }}
           VIDEO_LAZIM: ${{ steps.vaxt.outputs.lazim }}   # «yox» — ffmpeg qurulmayıb, seçim işləmir (sosial-video.cjs sec)
           # Seçim paylaşmır; VIDEO_ACAR — açarın olub-olmadığı (yoxdursa heç nə hazırlanmır; açarın özü yalnız Instagram kanal videoları
           # üçündür, aşağıda FB_PAGE_TOKEN). Facebook, TikTok (tiktok.yml) və ya
@@ -437,6 +476,21 @@ jobs:
           else
             node .github/scripts/sosial-video.cjs sec data/news.json video-out
           fi
+      # Seçimdən dərhal sonra vəziyyət keşə yazılır (video-durum.cjs): gözləyən iş onu oxuyub seçməyə başlayır — bu iş montajla məşğul
+      # olanda. Addımın adı növbənin nişanıdır (ADDIM.saxla): dəyişsə video-durum.cjs də dəyişməlidir. Nüsxə — işin sonundakı fərqin bazası.
+      # Seçim işləyibsə, alınmasa da (xəta, ləğv) yazılır: növbə boşalır. Seçim işləməyibsə (artıq iş, gözləmə alınmadı) və ya keşdə seçənin
+      # vəziyyəti tapılmayıbsa (novbe=pozuldu) yazılmır — köhnə nüsxə seçənin yazısını üstələməsin. Önizləmə, PR və VIDEO_NOVBE=0 — yox.
+      - name: Seçimin nüsxəsi
+        if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && vars.VIDEO_NOVBE != '0' && (steps.sec.outcome == 'success' || steps.sec.outcome == 'failure' || steps.sec.outcome == 'cancelled') && steps.sec.outputs.novbe != 'pozuldu'
+        continue-on-error: true
+        run: rm -rf "$RUNNER_TEMP/durum-0" && mkdir -p .sosial-video && cp -r .sosial-video "$RUNNER_TEMP/durum-0"
+      - name: Seçimi saxla
+        if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && vars.VIDEO_NOVBE != '0' && (steps.sec.outcome == 'success' || steps.sec.outcome == 'failure' || steps.sec.outcome == 'cancelled') && steps.sec.outputs.novbe != 'pozuldu'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .sosial-video
+          key: sosial-video-${{ github.run_id }}-${{ github.run_attempt }}
       # Danışığın yazısı (video-yazi.cjs): canlıda seçimin içində işləyir (2026-11-30-dan setup-python seçimdən əvvəldir — isti iş) — PR-da eyni yerdə
       # yoxlanır: faster-whisper Python-a qurulur, səsli sınaq faylı yazılır (danışıq yoxdur: 0 söz, amma cavab gəlməlidir). Alınmasa PR qırmızıdır.
       - name: Danışığın yazısı — qurulma sınağı (PR)
@@ -696,12 +750,28 @@ jobs:
         run: node .github/scripts/sosial-video.cjs saxla video-out
       - name: Siyahını saxla
         # Önizləmə siyahını dəyişmir: onun köhnə nüsxəsi paralel paylaşmanın yazdığını üstələməsin (eyni xəbər iki dəfə getməsin).
-        if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas)
+        # Yalnız VIDEO_NOVBE=0 (bir növbə): adi halda keşə yalnız seçən iş yazır («Seçimi saxla»), sonrakı dəyişiklik — «Vəziyyət fərqi».
+        if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && vars.VIDEO_NOVBE == '0'
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         continue-on-error: true
         with:
           path: .sosial-video
           key: sosial-video-${{ github.run_id }}-${{ github.run_attempt }}   # «Re-run»: yeni açar, yoxsa saxlama sakitcə alınmır (tiktok.yml kimi)
+      # Seçimdən sonrakı dəyişikliklər (paylaşım, son qapıda saxlanan namizəd, montajın Gemini sorğuları, rədd olunan klipin izi) — fərq kimi
+      # artefakta (video-durum.cjs ferq): keşə yazılsa növbəti seçənin yazısını silərdi. Növbəti seçən onu dəqiqədə bir birləşdirir.
+      - name: Vəziyyət fərqi
+        id: ferq
+        if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && vars.VIDEO_NOVBE != '0' && steps.sec.outputs.hazir == '1'
+        continue-on-error: true
+        run: node .github/scripts/video-durum.cjs ferq "$RUNNER_TEMP/durum-0" .sosial-video video-durum/ferq.json
+      - name: Vəziyyət fərqi (artefakt)
+        if: always() && steps.ferq.outputs.var == '1'
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        continue-on-error: true
+        with:
+          name: video-durum
+          path: video-durum/ferq.json
+          retention-days: 2
       - name: Video (artefakt, 3 gün)
         if: steps.sec.outputs.hazir == '1' && !cancelled()
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5

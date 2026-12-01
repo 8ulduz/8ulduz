@@ -559,7 +559,7 @@ test("sosial-video.yml: separate, read-only workflow; secrets only in the postin
     assert.match(step, /\[ "\$n" = 3 \] && \{ echo "::error::[^"]*"; exit 100; \}/, "3 cəhddən sonra addım yenə düşür — səssiz keçmir");
   }
   assert.match(wf, /retention-days: 3/);
-  assert.match(wf, /timeout-minutes: 75/, "isti iş (50 dəq) + montaj və paylaşım");
+  assert.match(wf, /timeout-minutes: 90/, "isti iş (50 dəq; gözləyən iş işin başından 75 dəq-dək) + montaj və paylaşım");
   assert.match(wf, /moov əvvəldə deyil/, "faststart yoxlanır");
   // Sürətli dövrəyə (update.yml/pipeline.sh) toxunmur: video işi oradan çağırılmır. Yeganə istisna — ayrıca fon döngüsü video_loop,
   // o yalnız iş axınını dispatch edir (cron işləmədi, 2026-11-22; yuxarıdakı test). Ondan başqa heç bir yerdə ad çəkilmir.
@@ -689,8 +689,12 @@ test("sosial-video.yml: the weather video — PR renders both samples; same chec
   assert.ok(wf.includes("OPEN_METEO_API_KEY: ${{ secrets.OPEN_METEO_API_KEY }}"));
   assert.match(wf, /m\.kind !== "hava"/, "hava videosunun müqaviləsi yoxlanır");
   // Önizləmə öz növbəsində: paylaşmanı gözlətmir; siyahını yazmır.
-  assert.ok(wf.includes("group: sosial-video-${{ (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.paylas)) && github.ref || 'main' }}"));
-  assert.ok(wf.slice(wf.indexOf("- name: Siyahını saxla")).includes("        if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas)\n"));
+  // Canlı işlər üst-üstə düşür (növbə — video-durum.cjs); VIDEO_NOVBE=0 — bir növbə «main».
+  assert.ok(wf.includes("group: sosial-video-${{ (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.paylas)) && github.ref || (vars.VIDEO_NOVBE == '0' && 'main' || github.run_id) }}"));
+  assert.ok(wf.slice(wf.indexOf("- name: Siyahını saxla")).includes("        if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && vars.VIDEO_NOVBE == '0'\n"));
+  for (const n of ["- name: Seçimin nüsxəsi\n", "- name: Seçimi saxla\n", "- name: Vəziyyət fərqi\n"]) {
+    assert.ok(wf.slice(wf.indexOf(n)).split("\n").find(l => l.startsWith("        if: ")).includes("github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas)"), `${n.trim()}: önizləmə və PR siyahını yazmır`);
+  }
   // Pəncərə qaydası (PR 303) dəyişmir: hava videosu eyni dispatch-lə, ayrıca döngü yoxdur.
   assert.ok(!/hava/i.test(read(".github/scripts/pipeline.sh").match(/video_loop\(\) \{[\s\S]*?\n\}\n/)[0]));
 });
