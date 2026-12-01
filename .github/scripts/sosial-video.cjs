@@ -44,6 +44,7 @@ const VA = require("./video-arxiv.cjs");
 const VM = require("./video-maraqli.cjs");
 const VX = require("./video-xeber.cjs");
 const MV = require("./video-menbe.cjs");
+const VQ = require("./video-qayda.cjs");
 const VD = require("./video-dunya.cjs");
 const VK = require("./video-kanal.cjs");
 const VF = require("./video-futbol.cjs");
@@ -1035,9 +1036,12 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
       try { const xf = path.join(args.dir, "xeber.json"), j = JSON.parse(fs.readFileSync(xf, "utf8")); fs.writeFileSync(xf, JSON.stringify({ ...j, turkiye: trk.sebeb }, null, 1)); } catch {}
       log(`video: Türkiyə haqqında (${trk.sebeb}) — bu gün ${turkiyeSay(args.state, args.now) + 1}-ci`);
     }
-    if (!x || (!trk?.redd && (!file || !fs.existsSync(file)))) return x;
-    const olcu = trk?.redd ? null : olcuFn(file);
-    let redd = trk?.redd || (olcu && olcu.dur < KLIP_MIN_S ? `klip ${Math.round(olcu.dur * 10) / 10} s — videonun ən azı ${VX.MIN_S} s-i olmalıdır, klip təkrarlanmır` : "");
+    // Sərt qapı (koordinator, 2026-12-01; Instagram postumuzu sildi — iş 46454436500, İzmir): uşaqlara zorakılıq haqqında xəbərdən video
+    // hazırlanmır, kadra baxmadan (video-qayda.cjs usaqZorakiliq; bütün yollar — faylsız şəkilli/kart videosu da).
+    const usq = x && env.QADAGA !== "0" ? VQ.usaqZorakiliq(x.title, x.text, x.summary, x.esli?.metn) : "";
+    if (!x || (!(trk?.redd || usq) && (!file || !fs.existsSync(file)))) return x;
+    const olcu = trk?.redd || usq ? null : olcuFn(file);
+    let redd = trk?.redd || usq || (olcu && olcu.dur < KLIP_MIN_S ? `klip ${Math.round(olcu.dur * 10) / 10} s — videonun ən azı ${VX.MIN_S} s-i olmalıdır, klip təkrarlanmır` : "");
     // Montaj bu klipi işləməyəcək (oxunmur, 240 px-dən kiçik, 4 s-dən qısa — menbeKlip): video real kadrsız qalardı (iş 46302890178,
     // Telegram faylı 204×360 — xəbər kartı ilə Instagram-a getdi). Montajdan əvvəl rədd, eyni dövrədə növbəti namizəd. Xidmət videosu deyil.
     if (!redd && !olcu && !x.xidmet && x.tur !== "hava" && env.VIDEO_REAL !== "0") redd = `mənbə videosu montajda işlənmir — ${xetaFn(file) || "oxunmadı"}; real kadrsız video hazırlanmır`;

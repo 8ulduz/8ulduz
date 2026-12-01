@@ -104,6 +104,7 @@ test("struktur 6: every Node script that sends or publishes stories applies the 
   // gemini-say.cjs: Gemini kvota dəftəri — yalnız sorğuları sayır (model, məqsəd), xəbər mətni görmür, heç nə yazmır və paylaşmır.
   // tixac-paylas.cjs: öz tıxac ölçümüzü (tixac.json, Mapbox) paylaşır — mətn küçə adı və rəqəmlərdən qurulur, başqa saytın xəbəri yoxdur
   // (tixac.cjs kimi); xəbər lentinə yazmır.
+  // qadaga.cjs: sərt qapı — şəkli/kadrı Decision API-yə verib bal alır (azyaşlıya zorakılıq, çılpaqlıq); mətn yazmır, paylaşmır.
   // video-serhed.cjs: mənbə klipinin səs enerjisini ölçür (ffmpeg) və klipin başını/sonunu fasiləyə çəkir — mətn görmür, heç nə yazmır və paylaşmır;
   // onu video-xeber.cjs çağırır (yuxarıdakı siyahıdadır).
   // video-durum.cjs: video işlərinin növbəsi (GitHub Actions API) və vəziyyətin (seçim siyahısı, Gemini dəftəri) bir işdən o birinə birləşməsi —
@@ -116,7 +117,7 @@ test("struktur 6: every Node script that sends or publishes stories applies the 
   // paylaşmır və lentə yazmır (meta-yoxla.cjs kimi).
   // az-maraq.cjs: Azərbaycan maraq balının ölçüsü — öz videolarımızın Instagram statistikasını yalnız oxuyur (sinaq-hesabat.cjs kimi), çəki
   // cədvəlini öz keşinə və işin xülasəsinə yazır; xəbər mətni qurmur, lentə yazmır və paylaşmır.
-  const known = new Set([...writers, "indexnow.cjs", "milli.cjs", "serve.cjs", "speed.cjs", "tixac.cjs", "meta-yoxla.cjs", "tiktok-demo.cjs", "video-arxiv.cjs", "ses-lugat.cjs", "veb-video.cjs", "video-dil.cjs", "video-menbe.cjs", "video-qayda.cjs", "video-sekil.cjs", "sekil-isit.cjs", "video-ortuk.cjs", "qaynar-hesabat.cjs", "sinaq-hesabat.cjs", "dil-yoxla.cjs", "dil-lugat.cjs", "video-futbol.cjs", "video-yazi.cjs", "gemini-say.cjs", "tixac-paylas.cjs", "video-serhed.cjs", "video-durum.cjs", "video-x-isti.cjs", "video-turkiye.cjs", "az-maraq.cjs", "ig-artim.cjs"]);
+  const known = new Set([...writers, "indexnow.cjs", "milli.cjs", "serve.cjs", "speed.cjs", "tixac.cjs", "meta-yoxla.cjs", "tiktok-demo.cjs", "video-arxiv.cjs", "ses-lugat.cjs", "veb-video.cjs", "video-dil.cjs", "video-menbe.cjs", "video-qayda.cjs", "video-sekil.cjs", "sekil-isit.cjs", "video-ortuk.cjs", "qaynar-hesabat.cjs", "sinaq-hesabat.cjs", "dil-yoxla.cjs", "dil-lugat.cjs", "video-futbol.cjs", "video-yazi.cjs", "gemini-say.cjs", "tixac-paylas.cjs", "video-serhed.cjs", "video-durum.cjs", "video-x-isti.cjs", "video-turkiye.cjs", "az-maraq.cjs", "ig-artim.cjs", "qadaga.cjs"]);
   const all = fs.readdirSync(path.join(root, ".github/scripts")).filter(f => f.endsWith(".cjs"));
   assert.deepEqual(all.filter(f => !known.has(f)), [], "yeni Node skripti: xəbər yazırsa policyViolation işlətsin və bu siyahıya əlavə olunsun");
 });

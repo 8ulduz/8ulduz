@@ -211,7 +211,16 @@ function kadrlar(file, { run = (c, a) => execFileSync(c, a, { maxBuffer: 16 * 10
 }
 // Kadrlar Gemini-yə (göstəriş + «Kadr N:» + şəkil): { j } (cavabın JSON-u) və ya { yox: səbəb } (Gemini cavab vermədi, cavab JSON deyil).
 // ortuk: klipin faylı — kadr yoxlaması yad örtük tapması ilə bir sorğuda (video-ortuk.cjs birgePrompt; tapma cavabı yaddaşdan götürür).
-async function kadrSor(prompt, jpg, { env = process.env, fetch: f = globalThis.fetch, log = console.log, ortuk = "" } = {}) {
+// Sərt qapı (qadaga.cjs; koordinator, 2026-12-01): kadr yoxlamasının hər sorğusundan əvvəl bütün kadrlar Decision API-dən keçir (azyaşlıya
+// zorakılıq, çılpaqlıq/cinsi məzmun). Kadr şübhəlidirsə Gemini soruşulmur — cavab həmin sahə ilə qaytarılır, çağıranın kadrHokmu-su rədd
+// edir (bütün yollar: mənbə, dünya, kanal, X, hesab). Decision cavab verməsə Gemini-nin eyni sahələri (KADR_SETIRLER) qalır, son qapı
+// da hazır videonu Decision ilə yoxlayır. qadaga: false — şəkil yolu (video-sekil.cjs şəkilləri özü ayrıca yoxlayır).
+async function kadrSor(prompt, jpg, { env = process.env, fetch: f = globalThis.fetch, log = console.log, ortuk = "", qadaga = true, deps = {} } = {}) {
+  if (qadaga && jpg?.length) {
+    const q = await (deps.qadaga || require("./qadaga.cjs").sekiller)(jpg, { env, fetch: f, log });
+    if (q.dayan) { log(`kadr: sərt qapı — ${q.dayan}`); return { j: { [q.sahe === "usaq" ? "usaq_zorakiliq" : "cilpaq"]: true, sebeb: q.dayan }, qadaga: q }; }
+    if (q.yox) log(`kadr: sərt qapı yoxlanmadı (${q.yox}) — Gemini-nin kadr sahələri və son qapı qalır`);
+  }
   const VO = ortuk ? require("./video-ortuk.cjs") : null, birge = Boolean(VO && VO.birgeAcik(env));
   const parts = [{ text: birge ? VO.birgePrompt(prompt) : prompt }];
   jpg.forEach((b, i) => parts.push({ text: `Kadr ${i + 1}:` }, { inline_data: { mime_type: "image/jpeg", data: Buffer.from(b).toString("base64") } }));

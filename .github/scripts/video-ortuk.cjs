@@ -614,6 +614,20 @@ async function main() {
   // Kadrlar sonluqdan əvvəl (mənbənin görüntüsü): video.json-da outroAt yoxdur, sonluğun başlanğıcı ASS-dəndir. Əvvəl son kadr (d − 3)
   // çox vaxt sonluğa düşürdü: orada mənbə görünmür, Gemini bizim böyük loqonu «nişan» saydı (iş 46288789629, 2026-11-29).
   const vaxtlar = qapiVaxtlari(meta, bizim);
+  // Sərt qapı (qadaga.cjs; koordinator, 2026-12-01): hazır videonun eyni kadrları (örtük kadrı daxil) Decision API ilə — azyaşlıya
+  // zorakılıq, çılpaqlıq/cinsi məzmun. Bütün yolların (şəkilli video, birləşmiş hesab yoxlaması da) son sığortasıdır. Şübhədə video
+  // getmir; Decision cavab verməsə də getmir (alət xətası — namizəd yanmır).
+  // Açar yoxdursa (PR) bu qapı da, aşağıdakı OCR qapısı da yoxlaya bilmir — OCR qapısının öz mesajı ilə dayanır.
+  if (process.env.QADAGA !== "0" && process.env.GEMINI_API_KEY) {
+    const jpg = vaxtlar.map(t => spawnSync("ffmpeg", ["-v", "error", "-ss", String(t), "-i", a1, "-frames:v", "1", "-vf", "scale=512:-2", "-q:v", "5", "-f", "image2pipe", "-c:v", "mjpeg", "pipe:1"], { maxBuffer: 16 << 20 }).stdout).filter(b => b?.length);
+    const q = await require("./qadaga.cjs").sekiller(jpg, {});
+    if (q.dayan || q.yox) {
+      console.log(`::error::video: sərt qapı — ${q.dayan || `yoxlanmadı (${q.yox})`}; video heç bir şəbəkəyə getmir`);
+      if (q.yox) try { fs.writeFileSync(path.join(path.dirname(path.resolve(a2)), "dinleme-alet-xetasi"), `sərt qapı: ${q.yox}\n`); } catch {}
+      out("ok", "0"); process.exitCode = 1; return;
+    }
+    console.log(`video: sərt qapı — keçdi (${jpg.length} kadr; ən yüksək bal: azyaşlıya zorakılıq ${q.max?.usaq?.toFixed(2)}, çılpaqlıq ${q.max?.cilpaq?.toFixed(2)})`);
+  }
   const r = await yoxla(a1, { vaxtlar, bizim });
   if (r.ok) {
     console.log(`video: yad örtük yoxlaması — keçdi (${r.say ? `kadrlarda oxunan yazıların hamısı bizimdir: ${r.say.bizim} bizim, ${r.say.sehne} səhnə yazısı; ASS-də ${bizim.length} sətir` : "yad loqo, su nişanı, altyazı yoxdur"})`);
