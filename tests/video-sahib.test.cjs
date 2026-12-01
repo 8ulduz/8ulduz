@@ -139,5 +139,9 @@ test("sahib queue: in the automatic pick the item takes the world/X place after 
   state = SV.readState("/yoxdur", NOW); calls.length = 0;
   await SV.sec({ articles: [], env: { ...env, SAHIB_NOVBE: "0" }, now: NOW, state, dir, log: () => {}, xvideo: xvideo(null), kanal: async () => null, hesab: async () => null, dunya: yox("dünya"), maraqli: async () => null });
   assert.ok(!calls.includes(ilk.id));
-  assert.equal(SV.sahibMaxS(), 59, "montaj bütöv 59 s göstərir (VX.MAX_S), SAHIB_MAX_S gələnədək");
+  // Montaj bütöv klipi (tam: true) 120 s-dək göstərir (#595, video-xeber.cjs SAHIB_MAX_S — sonluqla birlikdə TAM_MAX_S-ə sığan klip):
+  // sahibin 88,8, 97,7 və 103,1 s-lik klipləri növbədə gözləmir.
+  const VX = require("../.github/scripts/video-xeber.cjs");
+  assert.equal(SV.sahibMaxS(), VX.SAHIB_MAX_S);
+  assert.equal(SV.sahibMaxS(), 116);
 });

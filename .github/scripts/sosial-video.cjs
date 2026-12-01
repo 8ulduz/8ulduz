@@ -1096,7 +1096,10 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     }
     if (!redd && env.VIDEO_ORTUK !== "0") {
       ortukRedd = true;
-      const r = await tapFn(file, { env, log });
+      // Bütöv klip (sahib/tam, ≤ 90 s — video-menbe.cjs tamKlip): tapma və montajdan əvvəlki yoxlama bütün pəncərəyə baxır.
+      let tam = false;
+      try { tam = MV.tamKlip(JSON.parse(fs.readFileSync(path.join(args.dir, "xeber.json"), "utf8"))); } catch {}
+      const r = await tapFn(file, { env, log, tam });
       const gem = r.gemXeta ? ` — Gemini tapmadı (${r.gemXeta}), yalnız statik tapma; montajdan əvvəlki yoxlama və son qapı yoxlayacaq` : "";
       if (r.redd) redd = r.redd;
       else {
@@ -1112,7 +1115,10 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
         if (olcu && env.VIDEO_ON_YOXLA !== "0") {
           let plan = null;
           try { plan = VX.ortukKlip({ file, w: olcu.w, h: olcu.h, cx: 0.5, d: 1 }, { sil: r.sil }, VX.prepare(j, { footage: true })); } catch {}
-          const g = plan ? await onFn(file, plan, olcu.dur, { env, log }) : { gecmir: "plan qurulmadı — yoxlanmadı" };
+          // Hər yoxlama anının kəsimi montajdakı kimi (focusOf — ağıllı kəsim; iş 46712808036, TMZ): ortadan kəsilmiş kadr kənardakı yazını görmür.
+          const prep = VX.prepare(j, { footage: true });
+          const planOf = t => VX.ortukKlip({ file, w: olcu.w, h: olcu.h, cx: VX.focusOf({ file, w: olcu.w, h: olcu.h, ss: Math.max(0, t - 2), d: 4 }), d: 1 }, { sil: r.sil }, prep);
+          const g = plan ? await onFn(file, plan, olcu.dur, { env, log, tam, planOf }) : { gecmir: "plan qurulmadı — yoxlanmadı" };
           const ne = r.sil.length ? "təmizlənmiş kadr" : "kadr";
           if (g.ok) log(`video: yad örtük — montajdan əvvəl yoxlandı: ${ne}larda yad örtük yoxdur`);
           else if (/^yad örtük qalıb/.test(g.gecmir || "")) redd = `montajdan əvvəl: ${ne}da ${g.gecmir}`;

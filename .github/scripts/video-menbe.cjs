@@ -193,18 +193,24 @@ async function menbeVideo(a, page, { env = process.env, fetch: f = globalThis.fe
 // görəcəyi hissədən (kadrPencere) alınır. Əvvəl bütün faylın 10–74%-i yoxlanırdı: 300 s-lik mənbədə görünən ilk 30 s heç yoxlanmırdı,
 // qan/meyit qaydası işlənən hissəyə baxmırdı (2026-11-29 auditi).
 const KADR_PENCERE_S = 60;
-const kadrPencere = dur => Math.min(Number(dur) > 0 ? Number(dur) : KADR_PENCERE_S, KADR_PENCERE_S);
+// Bütöv klip (video-material, 2026-12-01; sahib: «epizod sonadək göstərilir», «Toplunun bütün qolları axıradək olsun»): xeber.json-da
+// sahib: true və ya tam: true olan klip 120 s-dək bütöv göstərilir (video-xeber.cjs TAM_MAX_S; koordinator, 2026-12-01: kəsmə yoxdur,
+// «axıradək»; 90 s-dən uzun video Facebook-a Reels yox, səhifə videosu kimi gedir) — kadr yoxlaması, yad örtük tapması və montajdan
+// əvvəlki yoxlama da bütün pəncərəyə (TAM_PENCERE_S) baxır, kadrların sıxlığı eyni qalır (~10 s-dən bir: TAM_KADR_SAY).
+const TAM_PENCERE_S = 120, TAM_KADR_SAY = 12;
+const tamKlip = a => a?.sahib === true || a?.tam === true;
+const kadrPencere = (dur, tam = false) => { const P = tam ? TAM_PENCERE_S : KADR_PENCERE_S; return Math.min(Number(dur) > 0 ? Number(dur) : P, P); };
 // Kadrların vaxtları: ilk və son saniyə mütləq (koordinator, 2026-12-01; iş 46622276694, @bpthaber — «İHA» loqosu yalnız klipin ilk
 // saniyəsində sağ yuxarıda idi, sonra aşağıda; nümunə 2%-dən başlayırdı, tapma onu görmədi, örtük kadrı (0,3 s) loqo ilə getdi). İlk kadr
 // KADR_ILK_S-də, sonuncu pəncərənin sonundan KADR_ILK_S əvvəl, qalanları aralarında bərabər.
 const KADR_ILK_S = 0.3;
-function kadrVaxtlari(dur, say = KADR_SAY) {
-  const d = kadrPencere(dur), a = Math.min(KADR_ILK_S, d / 4), b = Math.max(a, d - KADR_ILK_S);
+function kadrVaxtlari(dur, say = KADR_SAY, tam = false) {
+  const d = kadrPencere(dur, tam), a = Math.min(KADR_ILK_S, d / 4), b = Math.max(a, d - KADR_ILK_S);
   return Array.from({ length: say }, (_, i) => Math.round((say > 1 ? a + (b - a) * i / (say - 1) : a) * 100) / 100);
 }
-function kadrlar(file, { run = (c, a) => execFileSync(c, a, { maxBuffer: 16 * 1024 * 1024, timeout: 60000 }) } = {}) {
+function kadrlar(file, { run = (c, a) => execFileSync(c, a, { maxBuffer: 16 * 1024 * 1024, timeout: 60000 }), tam = false } = {}) {
   const VA = require("./video-arxiv.cjs"), p = VA.probe(file);
-  return kadrVaxtlari(p.dur).map(t => {
+  return kadrVaxtlari(p.dur, tam ? TAM_KADR_SAY : KADR_SAY, tam).map(t => {
     try { return run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-ss", t.toFixed(2), "-i", file, "-frames:v", "1", "-vf", "scale=512:-2", "-q:v", "5", "-f", "image2pipe", "-c:v", "mjpeg", "pipe:1"]); }
     catch { return null; }
   }).filter(b => b && b.length);
@@ -287,4 +293,4 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
   return { ok: true };
 }
 
-module.exports = { kadrlar, kadrPencere, KADR_SAY, kadrSor, kadrYoxla, izRedd, erkenRedd, ERKEN_MIN_S, kadrVaxtlari, KADR_ILK_S, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };
+module.exports = { kadrlar, kadrPencere, KADR_SAY, TAM_PENCERE_S, TAM_KADR_SAY, tamKlip, kadrSor, kadrYoxla, izRedd, erkenRedd, ERKEN_MIN_S, kadrVaxtlari, KADR_ILK_S, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };

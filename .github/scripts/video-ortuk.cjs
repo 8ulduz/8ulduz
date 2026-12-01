@@ -88,10 +88,10 @@ function sehneItir(frames, fw, x0, y0, x1, y1, o = H) {
 const kenaraYaxin = (b, p = H.kenarPay) => b.x0 < p || b.y0 < p || b.x1 > 1 - p || b.y1 > 1 - p;
 const sahe = b => Math.max(0, b.x1 - b.x0) * Math.max(0, b.y1 - b.y0);
 
-function statik(file, { probe } = {}) {
+function statik(file, { probe, tam = false } = {}) {
   const VA = require("./video-arxiv.cjs"), p = probe || VA.probe(file);
   if (!(p.w > 0 && p.h > 0)) return { qutular: [], hereket: 0, xeta: "ölçü oxunmadı" };
-  const fw = H.fw, fh = Math.max(16, Math.round(fw * p.h / p.w / 2) * 2), d = Math.min(Number(p.dur) || 30, 60);
+  const fw = H.fw, fh = Math.max(16, Math.round(fw * p.h / p.w / 2) * 2), d = Math.min(Number(p.dur) || 30, tam ? require("./video-menbe.cjs").TAM_PENCERE_S : 60);
   const r = spawnSync("ffmpeg", ["-v", "error", "-t", String(d), "-i", file, "-vf", `fps=${(H.say / d).toFixed(4)},scale=${fw}:${fh},format=gray`, "-frames:v", String(H.say),
     "-f", "rawvideo", "pipe:1"], { maxBuffer: 64 << 20, timeout: 60000 });
   if (r.status !== 0 || !r.stdout?.length) return { qutular: [], hereket: 0, xeta: "ffmpeg" };
@@ -212,13 +212,13 @@ function qutularXam(raw) {
   }
   return qutularOf({ ortukler: out });
 }
-async function gemini(file, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {} } = {}) {
+async function gemini(file, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {}, tam = false } = {}) {
   const b = birgeAcik(env) && birgeOxu(file);
   if (b) return { ...b, birge: true };
   if (!env.GEMINI_API_KEY) return { xeta: "GEMINI_API_KEY yoxdur" };
   const M = require("./video-menbe.cjs");
   let jpg = [];
-  try { jpg = (deps.kadrlar || M.kadrlar)(file) || []; } catch (e) { return { xeta: `kadrlar: ${String(e?.message || e).slice(0, 80)}` }; }
+  try { jpg = (deps.kadrlar || M.kadrlar)(file, { tam }) || []; } catch (e) { return { xeta: `kadrlar: ${String(e?.message || e).slice(0, 80)}` }; }
   if (!jpg.length) return { xeta: "kadr yoxdur" };
   // Cavab JSON deyilsə bir dəfə də soruşulur (2026-11-29, iş 46276682588: «cavab JSON deyil» → tapma yalnız statik qaldı, ərəbcə yazılar
   // son qapıda tutuldu). Yenə alınmasa xəta — tap statik nəticə ilə davam edir, montajdan əvvəlki yoxlama və son qapı qalır.
@@ -285,10 +285,11 @@ function qerar(qutular, uzler = []) {
   return { sil };
 }
 // Seçimin sonunda: { qutular, sil, redd, yol } — yol: hansı tapma işlədi ("gemini+statik", "statik", "heç biri").
-async function tap(file, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {} } = {}) {
+// tam: bütöv klip (sahib/tam — video-menbe.cjs tamKlip): statik və Gemini tapması bütün pəncərəyə (TAM_PENCERE_S) baxır.
+async function tap(file, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {}, tam = false } = {}) {
   const t0 = Date.now();
-  const st = (deps.statik || statik)(file);
-  const gm = await (deps.gemini || gemini)(file, { env, fetch: f, log, deps });
+  const st = (deps.statik || statik)(file, { tam });
+  const gm = await (deps.gemini || gemini)(file, { env, fetch: f, log, deps, tam });
   const qutular = birlesdir(gm.qutular || [], st.qutular || []);
   const g = gm.birge ? "gemini (kadr yoxlaması ilə bir sorğuda)" : "gemini";
   const yol = gm.qutular ? (st.xeta ? g : `${g}+statik`) : st.xeta ? "heç biri" : "statik";
@@ -577,12 +578,20 @@ async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch
 // Burada bizim yazı hələ yoxdur: oxunan hər üst yazı yaddır (eyni OCR yolu, bizim siyahı boş).
 const ON_PROMPT = OCR_PROMPT.replace("{kontekst}", `Kadrlar başqa müəllifin videosundandır; videoya sonradan əlavə olunmuş loqo, su nişanı
 və yazılar silinib (bulanıq yamaq) və ya kadrdan kəsilib. Kadrın aşağısındakı düz tünd zolaq (panel) bizimdir.`).replace("{nisan}", "");
-async function onYoxla(file, plan, dur, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {} } = {}) {
-  const VX = require("./video-xeber.cjs");
-  const vaxtlar = [0.2, 0.5, 0.8].map(k => Math.round(Math.min(dur, 59) * k * 10) / 10);
-  const kadrlar = deps.kadrlar || (() => vaxtlar.map(t => spawnSync("ffmpeg", ["-v", "error", "-ss", String(t), "-i", file,
-    "-filter_complex", `${VX.clipFilter({ ...plan, d: 0.5 }, 0)};[c0]scale=540:-2[o]`, "-map", "[o]", "-frames:v", "1", "-q:v", "4", "-f", "image2", "-c:v", "mjpeg", "pipe:1"],
-  { maxBuffer: 16 << 20, timeout: 60000 }).stdout).filter(b => b?.length));
+// tam (bütöv klip, ≤ 120 s): 6 kadr bütün pəncərədən — kadrlar arası ~20 s qalır.
+// İlk kadr (KADR_ILK_S) və montajın kəsim yeri (koordinator, 2026-12-01; iş 46712808036, TMZ — sağ yuxarıdakı «MrBeast's "Drive Around
+// Lamborghini…» yazısı klip boyu idi: bu yoxlama kadrı ortadan (cx 0,5) kəsib yazını görmədi, montajın ağıllı kəsimi isə sağa sürüşdü və
+// son qapı onu örtük kadrında, 0,3 s-də tutdu). planOf(t): həmin anın kəsimi montajdakı kimi (focusOf: t ətrafındakı 4 s-in hərəkəti).
+async function onYoxla(file, plan, dur, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {}, tam = false, planOf = null } = {}) {
+  const VX = require("./video-xeber.cjs"), M = require("./video-menbe.cjs");
+  const P = tam ? M.TAM_PENCERE_S : 59;
+  const vaxtlar = [Math.min(M.KADR_ILK_S, dur / 4), ...(tam ? [0.1, 0.26, 0.42, 0.58, 0.74, 0.9] : [0.2, 0.5, 0.8]).map(k => Math.min(dur, P) * k)]
+    .map(t => Math.round(t * 10) / 10);
+  const planAt = t => { try { return (planOf && planOf(t)) || plan; } catch { return plan; } };
+  const cek = deps.cek || ((t, pl) => spawnSync("ffmpeg", ["-v", "error", "-ss", String(t), "-i", file,
+    "-filter_complex", `${VX.clipFilter({ ...pl, d: 0.5 }, 0)};[c0]scale=540:-2[o]`, "-map", "[o]", "-frames:v", "1", "-q:v", "4", "-f", "image2", "-c:v", "mjpeg", "pipe:1"],
+  { maxBuffer: 16 << 20, timeout: 60000 }).stdout);
+  const kadrlar = deps.kadrlar || (() => vaxtlar.map(t => cek(t, planAt(t))).filter(b => b?.length));
   // «return await» — kvota dəftəri (gemini-say.cjs) məqsədi asinxron çağırış zəncirindən tapır; təkrar cəhd də «montajdan əvvəl» sayılsın.
   return await yoxla(file, { env, fetch: f, log, vaxtlar, prompt: ON_PROMPT, bizim: [], deps: { ...deps, kadrlar } });
 }
@@ -618,7 +627,9 @@ function qapiVaxtlari(meta, bizim) {
   // Örtük kadrı (cover_s, ~0,3 s) da yoxlanır (koordinator, 2026-12-01; iş 46622276694 — «İHA» loqosu yalnız ilk saniyədə idi, qapı
   // 25–85%-ə baxırdı, lentdə ilk görünən örtük kadrı loqo ilə getdi).
   const ilk = Math.round(Math.max(0.2, Math.min(Number(meta?.cover_s) || 0.3, 1.5)) * 10) / 10;
-  return [ilk, ...[0.25, 0.45, 0.65, 0.85].map(k => Math.round(Math.min(son - 0.5, d * k) * 10) / 10)].filter((t, i, a) => t > 0 && a.indexOf(t) === i);
+  // Uzun (bütöv, > 60 s) videoda kadrlar arası ~12 s qalır: 4 əvəzinə 8 nöqtə.
+  const pay = d > 60 ? [0.12, 0.23, 0.34, 0.45, 0.56, 0.67, 0.78, 0.89] : [0.25, 0.45, 0.65, 0.85];
+  return [ilk, ...pay.map(k => Math.round(Math.min(son - 0.5, d * k) * 10) / 10)].filter((t, i, a) => t > 0 && a.indexOf(t) === i);
 }
 
 async function main() {

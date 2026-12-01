@@ -687,7 +687,9 @@ test("mənbə videosu: frames are checked only in the part the montage uses (fir
   assert.equal(M.kadrPencere(0), 60, "müddət bilinmirsə — ən çox 60 s");
   assert.ok(M.KADR_SAY >= 6, "59 s-lik videoda ~9 s-dən bir kadr");
   const src = read(".github/scripts/video-menbe.cjs");
-  assert.match(src, /kadrVaxtlari\(p\.dur\)/);
+  // Adi klip (tam = false): 60 s pəncərə, KADR_SAY kadr; bütöv klip (sahib/tam) — tests/video-tam.test.cjs.
+  assert.match(src, /kadrVaxtlari\(p\.dur, tam \? TAM_KADR_SAY : KADR_SAY, tam\)/);
+  assert.match(src, /function kadrlar\(file, \{ run = [^}]*\}\), tam = false \} = \{\}\)/);
   // İlk və son saniyə mütləq nümunədədir (koordinator, 2026-12-01; iş 46622276694: «İHA» loqosu yalnız klipin ilk saniyəsində idi).
   const v = M.kadrVaxtlari(59);
   assert.equal(v.length, M.KADR_SAY);
