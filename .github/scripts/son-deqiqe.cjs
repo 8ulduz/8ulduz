@@ -65,14 +65,34 @@ const ORDU_HADISE = /şəhid|həlak|yaralan|yaralı|atəş|təxribat|toqquşma|h
 const VEFAT = /vəfat|dünyasını dəyiş|həyatını itir|dəfn olun|son mənzil/iu;
 const FELAKET = /zəlzələ|təbii fəlakət|vulkan|tsunami|sunami|tornado|torpaq sürüşmə|daşqın|(?<!\p{L})sel(?:lər|ə|in|i)?(?!\p{L})/iu;
 // Hadisə deyil: proqnoz, anons (gələcək zaman), ildönümü, köhnə hadisənin «sirri», sual başlıq, «adları», «vəziyyəti açıqlanıb».
-const DEYIL = /\p{L}(?:acaq|əcək|acağı|əcəyi)(?!\p{L})|maarifləndir|müraciət|tövsiyə|çağırış|xəbərdarlıq ed|təhlükəsizliyinə dair|qaydalarına (?:əməl|riayət)|il (?:ötür|keçir|sonra|əvvəl)|ildönüm|xatirə|anım|keçiriləcək|olacaq|gözlənilir|yağacaq|çəkəcək|qarşılaşacaq|bu gün|sabahın|proqnoz|qasırğası|vəziyyəti (?:açıqlan|məlum)|ad(?:ı|ları?)(?:\s|$|\s*-)|açıqlama|anası|atası|danışdı|yenilən|təfərrüat|\?\s*$/iu;
+const DEYIL = /\p{L}(?:acaq|əcək|acağı|əcəyi)(?!\p{L})|maarifləndir|siyasi zəlzələ|roman(?:ı|ın)?(?!\p{L})|kitab|çap olun|sığorta|zərərini qarşıla|son vəziyyət|son durum|vəziyyəti necə|qəzaları:|müraciət|tövsiyə|çağırış|xəbərdarlıq ed|təhlükəsizliyinə dair|qaydalarına (?:əməl|riayət)|il (?:ötür|keçir|sonra|əvvəl)|ildönüm|xatirə|anım|keçiriləcək|olacaq|gözlənilir|yağacaq|çəkəcək|qarşılaşacaq|bu gün|sabahın|proqnoz|qasırğası|vəziyyəti (?:açıqlan|məlum)|ad(?:ı|ları?)(?:\s|$|\s*-)|açıqlama|anası|atası|danışdı|yenilən|təfərrüat|\?\s*$/iu;
 // İdman: yalnız nəticə.
 const NETICE = /qələbə|qalib|məğlub|heç-heçə|qazan|medal|çempion|finala|finalda|yüksəldi|vurdu|vurub|hesabla/iu;
 // Xarici hadisə (bölmə «dunya» və ya başlıqda xarici ölkə/şəhər): yalnız təbii fəlakət. Azərbaycan hadisəsi birincidir; xarici müharibə və
 // siyasət xəbəri hər saat var (arxivdə gündə 10+), kart üçün deyil. «Moskva prospekti» Bakıdadır: şəhər adı kimi yoxlanmır.
-const XARICI = /(?<!\p{L})(?:ABŞ|Amerika|Rusiya|Ukrayna|[İI]ran|Türkiyə|[İI]srail|Qəzza|Gürcüstan|Ermənistan|Çin|Hindistan|Pakistan|Əfqanıstan|Yaponiya|Kamçatka|Alyaska|Myanma|Honduras|Nyu-York|Peru|Niger|Nigeriya|Konqo|[İI]ngiltərə|Britaniya|Almaniya|Fransa|[İI]taliya|[İI]spaniya|Qazaxıstan|Özbəkistan|Suriya|Livan|[İI]raq|Səudiyyə|Misir|Meksika|Braziliya|Kanada|Avstraliya|[İI]ndoneziya|Filippin|Koreya|Tayvan|Hörmüz|Kiyev|[İI]stanbul|Ankara|Tehran|Vaşinqton|London|Paris|Los-Anceles|Avropa|Qardaş ölkə|Donetsk|Luhansk|Xarkov|Odessa|Kursk|Belqorod|Krasnoyarsk|Tolyatti|Samara|Novoşaxtinsk|Polşa|Kaliforniya|Ekvador|Mançester|Arsenal|Liverpul|Barselona|Real Madrid|Çelsi|Tottenhem|Bavariya|Yuventus)/u;
+const XARICI = /(?<!\p{L})(?:ABŞ|Amerika|Rusiya|Ukrayna|[İI]ran|Türkiyə|[İI]srail|Qəzza|Gürcüstan|Ermənistan|Çin|Hindistan|Pakistan|Əfqanıstan|Yaponiya|Kamçatka|Alyaska|Myanma|Honduras|Nyu-York|Peru|Niger|Nigeriya|Konqo|[İI]ngiltərə|Britaniya|Almaniya|Fransa|[İI]taliya|[İI]spaniya|Qazaxıstan|Özbəkistan|Suriya|Livan|[İI]raq|Səudiyyə|Misir|Meksika|Braziliya|Kanada|Avstraliya|[İI]ndoneziya|Filippin|Koreya|Tayvan|Hörmüz|Kiyev|[İI]stanbul|Ankara|Tehran|Vaşinqton|London|Paris|Los-Anceles|Avropa|Qardaş ölkə|Kolumbiya|Sudan|Almatı|İslandiya|Islandiya|Kipr|İsveçrə|Isveçrə|Rumıniya|Şri-Lanka|Xamenei|Bolqarıstan|İrlandiya|Dublin|Florida|Texas|Havay|Hindistanda|Yunanıstan|Serbiya|Macarıstan|Çexiya|Avstriya|Niderland|Belçika|İsveç|Norveç|Finlandiya|Danimarka|Portuqaliya|Belarus|Moldova|Qırğızıstan|Tacikistan|Türkmənistan|Əfqan|Banqladeş|Nepal|Tailand|Vyetnam|Malayziya|Sinqapur|Argentina|Çili|Venesuela|Kuba|Nigeriya|Efiopiya|Keniya|Somali|Liviya|Tunis|Əlcəzair|Mərakeş|İordaniya|Küveyt|Qətər|Bəhreyn|Oman|Yəmən|BƏƏ|Dubay|Pekin|Tokio|Seul|Berlin|Roma|Madrid|Afina|Kiyev|Kyiv|Minsk|İrəvan|Yerevan|Astana|Daşkənd|Bişkek|Donetsk|Luhansk|Xarkov|Odessa|Kursk|Belqorod|Krasnoyarsk|Tolyatti|Samara|Novoşaxtinsk|Polşa|Kaliforniya|Ekvador|Mançester|Arsenal|Liverpul|Barselona|Real Madrid|Çelsi|Tottenhem|Bavariya|Yuventus)/u;
+// Hadisə quruluşu (koordinator, 2026-12-01: iki yalançı kartdan sonra — FHN müraciəti, «“Əlbəttə, hərbçi!” – …» oçerki): başlıqda
+// keçmiş zamanlı hadisə feli (baş verib, yanıb, toqquşub, həlak olub, partlayıb, vəfat edib, məğlub edib …) və ya hadisə adı (yanğın,
+// qəza, partlayış, zəlzələ, daşqın) olmalıdır. Oçerk, müsahibə, rəy, şüar forması kart deyil: nida və ya sual, dırnaqla başlayan başlıq
+// (dırnaqdakı qısa xüsusi ad — «“Qarabağ” …» — istisnadır), «X – Y» iki hissəli forma (birinci hissədə hadisə yoxdursa).
+// Söndürmək (yalnız ölçü üçün): SON_DEQIQE_FEL=0.
+// 7 günlük arxivin əl yoxlamasından sonra (PR cədvəli): «püskürdü», «həyatını itirib», «öldürdü», cəm («qazanıblar»), «… ölən və
+// yaralananlar var», «bədbəxt hadisə» əlavə olundu — bunlarsız real hadisələr itirdi.
+const FEL = /(?<!\p{L})(?:baş ver|yan|toqquş|həlak ol|partla|vəfat e[dt]|dünyasını dəyiş|həyatını itir|öl|öldür|aş|çırpıl|vur|xəsarət al|yaralan|boğul|zəhərlən|çök|düş|sürüş|uğra|tapıl|atəş aç|məğlub e[dt]|məğlub ol|qalib gəl|qalib ol|uduz|qazan|heç-heçə e[dt]|xilas e[dt]il|bıçaqlan|öldürül|güllələn|bat|devril|alovlan|dağıl|sıradan çıx|itkin düş|püskür)(?:ıb|ib|ub|üb|dı|di|du|dü|tı|ti|tu|tü|ılıb|ilib|ulub|ülüb|mış|miş|muş|müş)(?:lar|lər)?(?!\p{L})/iu;
+const ISIM = /(?<!\p{L})(?:zəlzələ|yanğın|partlayış|qəza|daşqın|torpaq sürüşməsi|faciə|atışma|bədbəxt hadisə|ölən(?:lər)? (?:və yaralananlar )?var|yaralananlar var|xəsarət alan(?:lar)? var)/iu;
+function hadiseQurulus(title) {
+  const t = S.clean(title), var_ = s => FEL.test(s) || ISIM.test(s) || FEL.test(s.toLocaleLowerCase("az")) || ISIM.test(s.toLocaleLowerCase("az"));
+  // Dırnaq içi sitatdır və ya addır: yoxlama dırnaqdan kənar mətndədir («"Naxçıvandan gəlmişik…" sözləri ilə yadda qalan qazi vəfat etdi»
+  // — hadisədir; «“Əlbəttə, hərbçi!” – Bir ömrün ən doğru seçimi» — dırnaqdan kənarda hadisə yoxdur).
+  const kenar = t.replace(/[«"“„][^«»"“”„]*[»"”“]/gu, " ").trim();
+  if (/[!?]/.test(kenar)) return false;
+  const hisse = kenar.split(/\s[–—]\s/u);
+  if (hisse.length > 1 && !var_(hisse[0])) return false;
+  return var_(kenar);
+}
 function vacib(title, D = dil()) {
   if (DEYIL.test(title) || DEYIL.test(title.toLocaleLowerCase("az"))) return "";   // JS-in /i-si «İ»-ni «i» saymır («YENİLƏNDİ»)
+  if (process.env.SON_DEQIQE_FEL !== "0" && !hadiseQurulus(title)) return "";
   if (FELAKET.test(title)) return "felaket";
   if (XARICI.test(title)) return "";
   const ad = (D.re.guclu || []).filter(g => g.re.test(title)).map(g => g.ad);
@@ -215,7 +235,11 @@ const yer = title => (S.clean(title).match(/^\p{Lu}\p{Ll}{3,}/u)?.[0] || "").toL
 function secim(articles, now, st, o, policy = () => false, D = dil()) {
   if (!o.on) return { yox: "söndürülüb (SON_DEQIQE=0)" };
   const topics = st.posts.map(p => p.topic).filter(Boolean), redd = [], ok = [];
-  const yerdə = (title, nov) => st.posts.some(p => p.yer && p.yer === yer(title) && p.nov === nov && now - p.t < 3 * 3600e3);
+  // Eyni yerdə eyni növ hadisə: 6 saat (Bakı və «Azərbaycanda» — çox hadisə olur — 3 saat); təbii fəlakət yerindən asılı olmayaraq 2 saatda
+  // bir (7 günlük arxiv: eyni qəzanın davamları əsasən 3,5–5,5 saat sonra gəlir; 12 saat eyni rayonun iki fərqli qəzasını da birləşdirirdi —
+// Astara 4 saat, Lənkəran 9,5 saat ara ilə; eyni zəlzələ başqa yer adı ilə 10 dəqiqə sonra gəlirdi).
+  const yerdə = (title, nov) => st.posts.some(p => (p.nov === nov && now - p.t < (nov === "felaket" ? 2 : 0) * 3600e3)
+    || (p.yer && p.yer === yer(title) && p.nov === nov && now - p.t < (["bakıd", "azərb"].includes(p.yer) ? 3 : 6) * 3600e3));
   for (const g of VS.hadiseler(articles, now, { maxAgeH: 3, from: 0, to: 23 }, D)) {
     if (g.uzv.some(x => st.ids[x.a.id] || st.ids[S.titleKey(x.a)])) continue;
     if (g.uzv.some(x => topics.some(t => S.sameTopic(t, x.t)))) continue;
@@ -432,7 +456,7 @@ function socialIsaret(social, sd, now = Date.now()) {
   return { social: out, n };
 }
 
-module.exports = { subyekt, ehtiyat, silinmeli, yer, vacib, ayarlar, oxuVeziyyet, secim, hadiseQiymeti, igKartSay, metn, kartHtml, gonder, socialIsaret, AGIR, REKLAM, xulase };
+module.exports = { hadiseQurulus, subyekt, ehtiyat, silinmeli, yer, vacib, ayarlar, oxuVeziyyet, secim, hadiseQiymeti, igKartSay, metn, kartHtml, gonder, socialIsaret, AGIR, REKLAM, xulase };
 
 async function main() {
   const [cmd, a, b, c, d] = process.argv.slice(2);
