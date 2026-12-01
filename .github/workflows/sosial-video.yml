@@ -368,6 +368,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VIDEO_NOVBE: ${{ vars.VIDEO_NOVBE }}
           VIDEO_IS_BAS: ${{ steps.vaxt.outputs.bas }}
+          # Əl ilə seçim (tur + xeber; koordinator, 2026-12-01 — Ms. Rachel: #591-dən əvvəlki yalançı rəddin izi): klipin rədd izi (klip-iz.json)
+          # oxunmur və yazılmır — qapılar klipə bu gün yenidən qərar verir. Avtomatik seçimdə iz qalır.
+          VIDEO_IZ: ${{ (github.event_name == 'workflow_dispatch' && inputs.xeber != '') && '0' || '' }}
           VIDEO_SECEN: ${{ steps.gozle.outputs.secen }}   # gözlənən seçən iş: keşdəki vəziyyət onunku olmalıdır
           VIDEO_ISTI_SON_S: ${{ vars.VIDEO_ISTI_SON_S }}
           VIDEO_LAZIM: ${{ steps.vaxt.outputs.lazim }}   # «yox» — ffmpeg qurulmayıb, seçim işləmir (sosial-video.cjs sec)
