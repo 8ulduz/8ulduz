@@ -53,6 +53,7 @@ const VSK = require("./video-sekil.cjs");
 const VY = require("./video-yazi.cjs");
 const VDR = require("./video-durum.cjs");
 const XI = require("./video-x-isti.cjs");
+const VT = require("./video-turkiye.cjs");
 
 const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== "" ? Number(v) : d);
 const KEEP_S = 3 * 86400;
@@ -121,6 +122,37 @@ function saatBolgu(state, now) {
   }
   for (const [t, e] of Object.entries(state?.sn || {})) if (Number(t) >= bas && now / 1000 - Number(t) < SN_DEQ * 60 && !netice.has(Number(t)) && e) say(e);
   return b;
+}
+// --- Türkiyə payı (sahib, 2026-12-01: «Türkiyə haqqında gündə 1 maks. 2 video bəsdir»; video-turkiye.cjs) -------------------------
+// Bakı günü ərzində Türkiyə haqqında ən çox VIDEO_TURKIYE_GUNDE (2) video; ikincisi yalnız qaynar və ya çox güclü hadisə (sayt xəbərinin
+// TURKIYE_GUCLU_MENBE (8) mənbəsi, X videosunun TURKIYE_GUCLU_BAXIS (1 000 000) baxışı), adi halda VIDEO_TURKIYE_ADI (1). Bütün yollar
+// (xəbər, kanal, X, dünya, hesab) ortukluSec-dən keçir: hədd dolanda Türkiyə namizədi atılır, eyni dövrədə növbəti namizəd (başqa növ).
+// Əl ilə seçim (VIDEO_XEBER, VIDEO_TUR) paya düşmür, amma sayılır. Ölçü (25.11–01.12, Instagram-a gedən 188 video): gündə 1, 3, 5, 5, 6, 9, 4
+// Türkiyə videosu. VIDEO_TURKIYE=0 — söndürülür.
+const turkiyeOptions = (env = process.env) => ({ on: env.VIDEO_TURKIYE !== "0", gunde: num(env.VIDEO_TURKIYE_GUNDE, 2), adi: num(env.VIDEO_TURKIYE_ADI, 1),
+  gucluMenbe: num(env.TURKIYE_GUCLU_MENBE, 8), gucluBaxis: num(env.TURKIYE_GUCLU_BAXIS, 1e6) });
+// Bu Bakı günü Türkiyə videoları: paylaşılan (pn.tr) + seçilib nəticəsi gözlənən (sn.tr, saatBolgu kimi).
+function turkiyeSay(state, now) {
+  const gb = Math.floor((now + 4 * 3600e3) / 86400e3) * 86400 - 4 * 3600, netice = new Set();
+  let n = 0;
+  for (const [t, e] of Object.entries(state?.pn || {})) {
+    if (e?.sc) netice.add(Number(e.sc));
+    if (Number(t) >= gb && e?.tr && Array.isArray(e.n) && e.n.length) n++;
+  }
+  for (const [t, e] of Object.entries(state?.sn || {})) if (e?.tr && Number(t) >= gb && now / 1000 - Number(t) < SN_DEQ * 60 && !netice.has(Number(t))) n++;
+  return n;
+}
+// → { tr, sebeb, redd } — redd: pay dolub, namizəd atılır.
+function turkiyeRedd(x, state, now, env = process.env) {
+  const o = turkiyeOptions(env);
+  if (!o.on || !x || x.tur === "hava") return { tr: false, sebeb: "", redd: "" };
+  const t = VT.turkiyeHaqqinda(x);
+  if (!t.tr) return { tr: false, sebeb: "", redd: "" };
+  const el = String(env.VIDEO_XEBER || "").trim() || !["", "avtomatik"].includes(String(env.VIDEO_TUR || "").trim());
+  const guclu = Boolean(x.qaynar) || Number(x.menbeSay) >= o.gucluMenbe || Number(x.baxis) >= o.gucluBaxis;
+  const n = turkiyeSay(state, now), hedd = guclu ? o.gunde : Math.min(o.adi, o.gunde);
+  if (el || n < hedd) return { tr: true, sebeb: t.sebeb, redd: "" };
+  return { tr: true, sebeb: t.sebeb, redd: `Türkiyə payı: bu gün ${n} Türkiyə videosu (hədd ${hedd}${guclu ? "" : `; ikincisi yalnız qaynar və ya çox güclü hadisə`}; ${t.sebeb})` };
 }
 // Bu pəncərədə növlərin sırası → { sira: ["az" | "dx" | "hesab", …], b, d, izah } və ya null (düstur söndürülüb).
 function dustur(state, now, env = process.env) {
@@ -994,9 +1026,15 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     const snap = JSON.parse(JSON.stringify(args.state));
     const x = await sec(args);
     const file = x?.menbeVideo?.file ? path.join(args.dir, x.menbeVideo.file) : "";
-    if (!x || !file || !fs.existsSync(file)) return x;
-    const olcu = olcuFn(file);
-    let redd = olcu && olcu.dur < KLIP_MIN_S ? `klip ${Math.round(olcu.dur * 10) / 10} s — videonun ən azı ${VX.MIN_S} s-i olmalıdır, klip təkrarlanmır` : "";
+    // Türkiyə payı (turkiyeRedd): pay dolubsa namizəd atılır (klip yoxlanmır); keçirsə xeber.json-a «turkiye» yazılır (pn.tr, sn.tr).
+    const trk = x ? turkiyeRedd(x, args.state, args.now, env) : null;
+    if (trk?.tr && !trk.redd) {
+      try { const xf = path.join(args.dir, "xeber.json"), j = JSON.parse(fs.readFileSync(xf, "utf8")); fs.writeFileSync(xf, JSON.stringify({ ...j, turkiye: trk.sebeb }, null, 1)); } catch {}
+      log(`video: Türkiyə haqqında (${trk.sebeb}) — bu gün ${turkiyeSay(args.state, args.now) + 1}-ci`);
+    }
+    if (!x || (!trk?.redd && (!file || !fs.existsSync(file)))) return x;
+    const olcu = trk?.redd ? null : olcuFn(file);
+    let redd = trk?.redd || (olcu && olcu.dur < KLIP_MIN_S ? `klip ${Math.round(olcu.dur * 10) / 10} s — videonun ən azı ${VX.MIN_S} s-i olmalıdır, klip təkrarlanmır` : "");
     // Montaj bu klipi işləməyəcək (oxunmur, 240 px-dən kiçik, 4 s-dən qısa — menbeKlip): video real kadrsız qalardı (iş 46302890178,
     // Telegram faylı 204×360 — xəbər kartı ilə Instagram-a getdi). Montajdan əvvəl rədd, eyni dövrədə növbəti namizəd. Xidmət videosu deyil.
     if (!redd && !olcu && !x.xidmet && x.tur !== "hava" && env.VIDEO_REAL !== "0") redd = `mənbə videosu montajda işlənmir — ${xetaFn(file) || "oxunmadı"}; real kadrsız video hazırlanmır`;
@@ -1033,13 +1071,13 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     }
     if (!redd) return x;
     if (ortukRedd) izYaz(file, redd, { env });
-    log(`video: klip götürülmür (${redd}) — ${x.title}; növbəti namizəd`);
+    log(`video: ${trk?.redd ? "namizəd" : "klip"} götürülmür (${redd}) — ${x.title}; növbəti namizəd`);
     const skip = { ...(args.state.skip || {}) };   // bu cəhddə ötürülən namizədlər yadda qalsın (bir də yoxlanmasın)
     const hx = { ...(args.state.hx || {}) };       // hesab videosunun rədləri (video-hesab.cjs, 60 gün): geri qaytarmada itməsin
     for (const k of Object.keys(args.state)) delete args.state[k];
     Object.assign(args.state, snap, { skip: { ...(snap.skip || {}), ...skip, [x.id]: Math.floor(args.now / 1000) }, hx: { ...(snap.hx || {}), ...hx } });
     if (x.tur === "hesab") VHS.ortukReddi(args.state, x, args.now);
-    for (const f of ["xeber.json", x.menbeVideo.file]) fs.rmSync(path.join(args.dir, f), { force: true });
+    for (const f of ["xeber.json", x.menbeVideo?.file].filter(Boolean)) fs.rmSync(path.join(args.dir, f), { force: true });
     output("hazir", "0");
     // Əl ilə seçimdə başqa namizəd yoxdur: klipi təmizlənməyən paylaşım yenidən sınanmır, yerinə başqa video getmir.
     if (elKanal(env)) { log("video: əl ilə seçilən paylaşımın klipi götürülmədi — bu işdə video yoxdur"); return null; }
@@ -1426,7 +1464,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   // ga: aşkarlama (dərc → ilk görünmə), gn: gözləmə (ilk görünmə → seçim), gh: hazırlıq (seçim → platforma), saniyə.
   const ilk = Number(x.ilk) || null, secildi = Number(x.secildi) || null;
   const hisse = g == null ? {} : { ...(ilk && ilk * 1000 >= src ? { ga: Math.round(ilk - src / 1000) } : {}), ...(ilk && secildi && secildi >= ilk ? { gn: secildi - ilk } : {}), ...(secildi && t >= secildi ? { gh: t - secildi } : {}) };
-  (state.pn ||= {})[t] = { n: res.posted, tur: x.tur || "xeber", ...(x.qaynar ? { q: 1 } : {}), ...(res.failed.length ? { x: res.failed } : {}), ...(g != null ? { g } : {}), ...hisse, ...(secildi ? { sc: secildi } : {}) };
+  (state.pn ||= {})[t] = { n: res.posted, tur: x.tur || "xeber", ...(x.qaynar ? { q: 1 } : {}), ...(res.failed.length ? { x: res.failed } : {}), ...(g != null ? { g } : {}), ...hisse, ...(secildi ? { sc: secildi } : {}), ...(x.turkiye ? { tr: 1 } : {}) };
   const sq = meta.ses_qrup || x.ses_qrup;
   if (sq && res.posted.length) (state.sx ||= {})[x.id] = { t, grup: sq.grup, qol: sq.qol, dil: sq.dil || "", tur: x.tur || "xeber", title: x.title, ids,
     dur: Number(meta.duration) || 0, orijinal: Boolean(meta.orijinal_ses), ...(meta.qisaKlip ? { qisa: true } : {}) };
@@ -1583,7 +1621,7 @@ async function main() {
         const f = path.join(a2, "xeber.json"), j = JSON.parse(fs.readFileSync(f, "utf8"));
         const secildi = Math.floor(Date.now() / 1000), ilk = Number(state.gs?.[j.id]) || null;
         fs.writeFileSync(f, JSON.stringify({ ...j, secildi, ...(ilk ? { ilk } : {}) }, null, 1));
-        (state.sn ||= {})[secildi] = { tur: j.tur || "xeber", ...(j.qaynar ? { q: 1 } : {}) };
+        (state.sn ||= {})[secildi] = { tur: j.tur || "xeber", ...(j.qaynar ? { q: 1 } : {}), ...(j.turkiye ? { tr: 1 } : {}) };
       } catch {}
     }
     // Pəncərə jurnalı: video seçilmədisə səbəbi (son «video:» sətri) — saatbasaat hesabatda «hədəfə niyə çatmadı».
@@ -1626,5 +1664,5 @@ async function main() {
 
 module.exports = { fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
-  yasSetri, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, SN_DEQ };
+  yasSetri, turkiyeOptions, turkiyeSay, turkiyeRedd, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, SN_DEQ };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });
