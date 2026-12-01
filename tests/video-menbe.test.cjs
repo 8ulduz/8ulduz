@@ -896,3 +896,20 @@ test("X: when «z» is present it already holds the learned direction — the ha
   const [b] = VD.xNamizedler([xi(310002, { a: "trtspor", m: "idman", v: 500000, t, c, z: 1.3 * ist.emsal })], { state: {}, now: NOW, policy: () => false });
   assert.ok(Math.abs(a.bal - b.bal) < 1e-6 * a.bal, `z = k × emsal → eyni bal (${a.bal} / ${b.bal})`);
 });
+
+// Ms. Rachel (koordinator, 2026-12-01; iş 46646092118): cavabda dəqiq «basliq» və tam tərcümə var idi, «elave» boş — video getmədi.
+test("X: speech fully translated, an exact neutral explanation, but an empty «elave» — the text continues with the person's own translated words", async () => {
+  const D = require("../.github/scripts/video-dil.cjs").dil();
+  assert.match(VD.xPromptOf("İzah.", "mətn", "a", D, "danışıq", "en"), /"elave" BOŞ OLMASIN: adamın nə dediyini 2–3 cümlə ilə, neytral/);
+  const gem = body => async url => (/models\?pageSize/.test(url) ? { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) }
+    : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(body) }] } }] }) });
+  const seqmentler = [{ b: 0, s: 5, m: "Why don't people know about Palestinians?" }, { b: 5, s: 11, m: "As a preschool teacher I have seen children treated differently because of their names." }, { b: 11, s: 18, m: "Every child deserves to feel welcome in the classroom." }];
+  const c = { id: VD.xId("2127477400355422401"), c: "Amerikalı xristian fəal Ms. Rachel ABŞ-nin islamlaşmasını dəstəklədiyini deyib", x: { id: "2127477400355422401", a: "CollinRugg", n: "Collin Rugg" } };
+  const logs = [];
+  const m = await VD.xMetn(c, { env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: gem({ elave: "", basliq: "Uşaq bloqeri Ms. Rachel adlarına görə uşaqlara fərqli münasibətə qarşı çıxıb.",
+    tercume: ["İnsanlar niyə fələstinlilər haqqında bilmir?", "Bağça müəllimi kimi uşaqlara adlarına görə fərqli münasibət göstərildiyini görmüşəm.", "Hər uşaq sinifdə özünü xoş qarşılanmış hiss etməlidir."] }),
+    policy: () => false, log: s => logs.push(s), D, esli: "Ms. Rachel speaks about Palestinians and discrimination against children because of their names", yazi: seqmentler.map(s => s.m).join(" "), yaziDil: "en", seqmentler });
+  assert.ok(m.text, JSON.stringify(m) + " | " + logs.join(" | "));
+  assert.ok(!/islamlaş/.test(`${m.title || ""} ${m.text}`));
+  assert.ok(logs.some(s => /«elave» boş idi — mətn adamın danışığının tərcüməsindən/.test(s)));
+});

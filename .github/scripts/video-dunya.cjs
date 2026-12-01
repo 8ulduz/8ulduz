@@ -516,7 +516,9 @@ const X_IZAH_QAYDA = `- İzah verilməyib: "izah" sahəsinə diktorun birinci c�
 const X_YAZI = `
 
 Videodakı danışığın yazısı{dil} (avtomatik yazıdır: səhv eşidilmiş, qırıq söz ola bilər — yalnız aydın anlaşılan fikri götür, mənası
-bilinməyən sözü gətirmə; burada deyilən fakt da paylaşımın faktı sayılır; rəqəmi yalnız yazıda rəqəmlə yazılıbsa rəqəmlə yaz): `;
+bilinməyən sözü gətirmə; burada deyilən fakt da paylaşımın faktı sayılır; rəqəmi yalnız yazıda rəqəmlə yazılıbsa rəqəmlə yaz. Danışıq
+anlaşılırsa "elave" BOŞ OLMASIN: adamın nə dediyini 2–3 cümlə ilə, neytral, onun öz fikirləri ilə çatdır — paylaşımçının izahı təsdiqlənməsə
+də; "elave" yalnız danışıq anlaşılmırsa boşdur): `;
 const X_GORUNTU_QAYDA = `- Video danışıqsız real görüntüdür və oxunmayacaq (orijinal səs, başlıq və qısa yazı): izahdan sonra 1–2 cümlə kifayətdir. Yalnız
   paylaşımın mətnindəki və kadrda görünəcək fakt — kadrda görünməyən faktı yazma, heç nə uydurma.
 `;
@@ -565,6 +567,13 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   let elave = "", jj = null;
   try { jj = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); elave = VS.dilLatin(clean(jj?.elave)); } catch {}
   // Rədd olunan cavab jurnalda (koordinator, 2026-12-01: Ms. Rachel — «elave» boş gəldi, səbəbi görünmürdü).
+  // Ehtiyat (koordinator, 2026-12-01 — Ms. Rachel: cavabda dəqiq «basliq» və tam tərcümə var idi, «elave» boş): danışıq tam tərcümə
+  // olunubsa (seqmentler) mətnin davamı adamın öz sözləridir — tərcümənin ilk hissələri (2–3 cümlə, ≤ 400 simvol). Yoxlamalar eynidir.
+  if (!elave && yazi && seqmentler.length && Array.isArray(jj?.tercume) && clean(jj?.basliq)) {
+    let s = "";
+    for (const t of jj.tercume.map(x => VS.dilLatin(clean(x))).filter(Boolean)) { if (s.length > 200) break; s = `${s} ${/[.!?…]$/.test(t) ? t : `${t}.`}`.trim(); }
+    if (s) { elave = s.replace(/[!?]/g, "."); log("X videosu: «elave» boş idi — mətn adamın danışığının tərcüməsindən (öz sözləri)"); }
+  }
   if (!elave) log(`X videosu: Gemini cavabı — ${clean(raw).slice(0, 400)}`);
   if (!elave) return { yox: yazi ? "paylaşımda və danışıqda şərhə yetən aydın fakt yoxdur" : "paylaşımda şərhə yetən aydın fakt yoxdur", esli };
   // İzahsız video: izahı bu cavab verir (40–160 simvol); yoxdursa video götürülmür. Çərçivə (koordinator, 2026-12-01 — Collin Rugg-un
