@@ -294,7 +294,8 @@ test("şərh həddi: the «Videonu yoxla» step refuses any non-weather video wi
   const wf = read(".github/workflows/sosial-video.yml");
   const a = wf.indexOf("      - name: Videonu yoxla"), step = wf.slice(a, wf.indexOf("\n      - ", a + 10));
   assert.ok(step.includes("EVENT: ${{ github.event_name }}"), "addım hadisəni bilir");
-  assert.ok(step.includes(`if (process.env.EVENT !== "pull_request" && process.env.TUR !== "hava") { const az = require("./.github/scripts/video-ssenari.cjs").serhAzdir(m.text); if (az) bad.push(az); }`), step);
+  // Oxunuşsuz video (video.json voice: false; koordinator, 2026-12-01): 2 cümlə / 120 simvol.
+  assert.ok(step.includes(`if (process.env.EVENT !== "pull_request" && process.env.TUR !== "hava") { const VSS = require("./.github/scripts/video-ssenari.cjs"), az = VSS.serhAzdir(m.text, m.voice === false ? VSS.SERH_ORIJINAL : VSS.SERH_MIN); if (az) bad.push(az); }`), step);
   // Addımın skripti eyni yolla işləyir: qısa mətn — xəta, uzun mətn — keçir.
   const js = step.slice(step.indexOf("node -e '") + 9, step.indexOf("\n          '", step.indexOf("node -e '")));
   const yoxla = (text, env, extra = {}) => {
