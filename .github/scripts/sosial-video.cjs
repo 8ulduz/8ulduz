@@ -1143,9 +1143,13 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           let g = plan ? await onFn(file, plan, olcu.dur, { env, log, tam, planOf }) : { gecmir: "plan qurulmadı — yoxlanmadı" };
           // Örtmək və ya kəsmək (koordinator, 2026-12-01; sahib: yad yazı «ört və ya sil»): statik yazı silinəcəklərə əlavə olunur, keçici
           // kart klipdən kəsilib çıxarılır (video-ortuk.cjs duzelt), sonra yoxlama bir də. Alınmasa klip əvvəlki kimi götürülmür.
-          if (!g.ok && /^yad örtük qalıb/.test(g.gecmir || "") && g.yad?.length && env.VIDEO_DUZELT !== "0") {
+          // Tapmanın keçici örtükləri (video-ortuk.cjs tap kecici — yalnız 1–2 kadrda) də buradan kəsilir.
+          const kecYad = (r.kecici || []).map(b => ({ metn: b.yazi || b.tip, t: b.t, qutu: { x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 } }));
+          const yadlar = [...(!g.ok && /^yad örtük qalıb/.test(g.gecmir || "") && g.yad?.length ? g.yad : []), ...kecYad];
+          let duzeldi = false;
+          if (yadlar.length && env.VIDEO_DUZELT !== "0") {
             const planAt = t => { try { return planOf(t); } catch { return plan; } };
-            const d = await duzeltFn({ file, dur: olcu.dur, yad: g.yad, sil: r.sil, uzler: r.uzler || [], planAt, env, log });
+            const d = await duzeltFn({ file, dur: olcu.dur, yad: yadlar, sil: r.sil, uzler: r.uzler || [], planAt, env, log });
             let araliq = null, kesik = "";
             if (!d.redd && d.kes.length) {
               let ks;
@@ -1179,11 +1183,22 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
                 }
                 j.ortuk = { ...j.ortuk, sil: d.sil, duzelis: d.izah };
                 fs.writeFileSync(xf, JSON.stringify(j, null, 1));
-                g = g2;
+                g = g2; duzeldi = true;
               } else {
                 log(`video: yad örtük — ${d.izah}; təkrar yoxlama keçmədi: ${g2.gecmir}`);
                 if (araliq) fs.rmSync(f2, { force: true });
               }
+            }
+          }
+          // Keçici örtük kəsilmədisə əvvəlki qayda: qutusu klip boyu təmizlənir və yoxlama bir də (kart qalmasın).
+          if (kecYad.length && !duzeldi) {
+            const k = VO.qerar([...r.qutular, ...r.kecici], r.uzler || []);
+            if (k.redd) g = { gecmir: `yad örtük qalıb: keçici örtük kəsilmədi, klip boyu təmizlənə də bilmir — ${k.redd}` };
+            else {
+              r.sil = k.sil; j.ortuk = { ...j.ortuk, sil: k.sil }; fs.writeFileSync(xf, JSON.stringify(j, null, 1));
+              log(`video: yad örtük — keçici örtük (${kecYad.map(y => `«${y.metn.slice(0, 30)}» ${y.t} s`).join(", ")}) kəsilmədi: klip boyu təmizlənir`);
+              try { plan = VX.ortukKlip({ file, w: olcu.w, h: olcu.h, cx: 0.5, d: 1 }, { sil: r.sil }, prep); } catch {}
+              g = plan ? await onFn(file, plan, olcu.dur, { env, log, tam, planOf }) : { gecmir: "plan qurulmadı — yoxlanmadı" };
             }
           }
           const ne = r.sil.length ? "təmizlənmiş kadr" : "kadr";

@@ -112,3 +112,44 @@ test("duzelt: in the pick a failed pre-montage check is fixed (cover or cut) and
   assert.deepEqual(j.ses_qrup.sozler, [[10, 10.4], [37, 37.5]]);
   assert.ok(logs.some(s => /klipdən kəsildi: 28\.0–31\.0 s \(səs fasiləsində\); təkrar yoxlama keçdi/.test(s)), logs.join("\n"));
 });
+
+// Ms. Rachel, 12 kadrlıq tapma (bütöv klip): Gemini kartı bir kadrda gördü, adını səhv yazdı («HASAN MINHAJ DOESN'T KNOW» — studiya ekranı)
+// və «altyazı» qutusu verdi; əvvəl bu qutu klip boyu təmizlənirdi, kadr böyüdü, danışan kadrdan çıxdı (son qapı: donmuş 44%).
+test("duzelt: a tapma box seen on 1–2 of the frames is transient — not cleaned for the whole clip, found by its place and cut", async () => {
+  const kart = { tip: "altyazi", x0: 0.36, y0: 0.78, x1: 0.61, y1: 0.87, yazi: "HASAN MINHAJ DOESN'T KNOW" };
+  assert.deepEqual(VO.qutularOf({ ortukler: [{ ...kart, kadrlar: [5, "5", 0, 99] }] })[0].kadrlar, [5], "nömrələr təmizlənir");
+  const N = [0.3, 7, 13.7, 20.4, 27.1, 33.8, 40.5, 47.2, 53.9, 60.6, 67.3, 74];
+  const r = await VO.tap("k.mp4", { env: {}, deps: { kadrSay: () => N, statik: () => ({ qutular: [] }),
+    gemini: async () => ({ qutular: [{ ...kart, kadrlar: [5] }, { tip: "loqo", x0: 0.02, y0: 0.02, x1: 0.1, y1: 0.08, kadrlar: N.map((_, i) => i + 1) }], uzler: [] }) } });
+  assert.equal(r.kecici.length, 1);
+  assert.equal(r.kecici[0].t, 27.1);
+  assert.deepEqual(r.sil.map(b => b.tip), ["loqo"], "klip boyu yalnız daimi loqo təmizlənir");
+  // kadrlar yoxdursa (köhnə cavab) — əvvəlki kimi daimi.
+  const k = await VO.tap("k.mp4", { env: {}, deps: { kadrSay: () => N, statik: () => ({ qutular: [] }), gemini: async () => ({ qutular: [kart], uzler: [] }) } });
+  assert.equal(k.kecici, undefined);
+  // Yer üzrə tapılır: OCR kartın yazısını başqa oxuyur, amma qutusu eyni yerdədir.
+  const plan = { file: "k.mp4", w: 640, h: 360, cx: 0.5, d: 1 };
+  const out = VO.menbeQutu([700, 0, 900, 1000], plan);   // çıxış kadrının aşağısı
+  const a = await VO.yaziAraligi("k.mp4", "HASAN MINHAJ DOESN'T KNOW", 27.1, 74.3, { planAt: () => plan, qutu: { x0: out.x0, y0: 0.78, x1: out.x1, y1: 0.87 },
+    deps: { cek: t => Buffer.from(String(t)), kadrSor: async (p, jpg) => ({ j: { kadrlar: jpg.map((b, i) => { const t = Number(String(b)); return { kadr: i + 1, yazilar: t >= 28.5 && t <= 30.5 ? [{ metn: "WE NEED TO TALK ABOUT ZOHRAN", box: [700, 100, 900, 900], sehne: false }] : [] }; }) } }) } });
+  assert.deepEqual([a.bas, a.son], [28.1, 30.6], "kartın görünmədiyi ən yaxın kadrlar (24,1 + 0,5·n)");
+});
+
+test("duzelt: if the transient box cannot be cut, the old rule stays — it is cleaned for the whole clip and checked again (the card never slips through)", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "duzelt2-")), now = Date.parse("2026-12-01T12:00:00Z");
+  const x = { id: "kart".padEnd(16, "0"), tur: "hesab", kind: "hesab", title: "Kart", text: "Mətn.", menbeVideo: { file: "klip-menbe.mp4", kredit: "@a (X)" } };
+  let verildi = false;
+  const hesab = async ({ dir: d }) => { if (verildi) return null; verildi = true; fs.writeFileSync(path.join(d, "klip-menbe.mp4"), "x"); return x; };
+  const kart = { tip: "altyazi", x0: 0.36, y0: 0.78, x1: 0.61, y1: 0.87, yazi: "KART", kadrlar: [5], t: 27.1 };
+  const logs = [], onCalls = [];
+  const args = { articles: [], env: { VIDEO_ACAR: "1", VIDEO_TUR: "hesab", GEMINI_API_KEY: "g" }, now, state: SV.readState("/yoxdur", now), dir, log: s => logs.push(s), hesab, dunya: async () => null, maraqli: async () => null };
+  const got = await SV.ortukluSec(args, { log: s => logs.push(s), olcuFn: () => ({ w: 640, h: 360, dur: 74.3 }),
+    tapFn: async () => ({ sil: [], qutular: [], kecici: [kart], uzler: [], yol: "gemini+statik", ms: 900 }),
+    onFn: async (f, p) => { onCalls.push(p.ortuk); return { ok: true }; },
+    duzeltFn: async () => ({ redd: "kəsimin başı: söz ortasında" }) });
+  assert.equal(got?.id, x.id, logs.join("\n"));
+  assert.equal(onCalls.length, 2, "yoxlama bir də — kart təmizlənmiş planla");
+  assert.ok(logs.some(s => /örtmək\/kəsmək alınmadı: kəsimin başı/.test(s)) && logs.some(s => /keçici örtük \(«KART» 27\.1 s\) kəsilmədi: klip boyu təmizlənir/.test(s)), logs.join("\n"));
+  const j = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
+  assert.equal(j.ortuk.sil.length, 1);
+});

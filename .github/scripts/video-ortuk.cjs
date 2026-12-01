@@ -106,11 +106,11 @@ const ORTUK_TAPSIRIQ = `Videoya SONRADAN əlavə olunmuş
 adı, ekrandakı reklam. Hadisənin özünə aid olan yazılar (küçə lövhəsi, maşın nömrəsi, köynəkdəki yazı, mağaza adı) örtük DEYİL.
 Hər örtük üçün qutu ver — kadrın enində və hündürlüyündə 0–1 kəsrlə (x0, y0 sol yuxarı, x1, y1 sağ aşağı), bütün kadrlarda tutduğu sahə.
 Yeri kadrdan kadra dəyişirsə hereketli: true. "yazi" — örtükdəki yazının ən çox 30 simvolu, dırnaq işarəsi olmadan; ən çox 8 örtük
-(eyni yerdəki yazıları bir qutuya birləşdir).
+(eyni yerdəki yazıları bir qutuya birləşdir). "kadrlar" — örtüyün göründüyü kadrların nömrələri (1-dən); hamısındadırsa hamısını yaz.
 Ayrıca "uzler": kadrlarda görünən insan üzlərinin (danışanın, hadisənin iştirakçısının) qutuları, eyni 0–1 kəsrlə, bütün kadrlarda tutduğu
 sahə; ən çox 4. Üz yoxdursa "uzler": [].
 Örtük yoxdursa "ortukler": [].`;
-const ORTUK_JSON = `"ortukler": [{"tip": "loqo|su_nisani|altyazi|zolaq|kanal_adi", "x0": 0.05, "y0": 0.03, "x1": 0.2, "y1": 0.11, "hereketli": false, "yazi": "..."}], "uzler": [{"x0": 0.3, "y0": 0.1, "x1": 0.7, "y1": 0.5}]`;
+const ORTUK_JSON = `"ortukler": [{"tip": "loqo|su_nisani|altyazi|zolaq|kanal_adi", "x0": 0.05, "y0": 0.03, "x1": 0.2, "y1": 0.11, "hereketli": false, "yazi": "...", "kadrlar": [1, 2, 3]}], "uzler": [{"x0": 0.3, "y0": 0.1, "x1": 0.7, "y1": 0.5}]`;
 const PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Kadrlar başqa müəllifin videosundandır. ${ORTUK_TAPSIRIQ}
 Yalnız JSON qaytar: {${ORTUK_JSON}}
 Örtük yoxdursa: {"ortukler": [], "uzler": [...]}.`;
@@ -197,6 +197,8 @@ function qutularOf(j) {
   const out = [];
   for (const o of Array.isArray(j?.ortukler) ? j.ortukler : []) {
     const b = { x0: kesr(o?.x0), y0: kesr(o?.y0), x1: kesr(o?.x1), y1: kesr(o?.y1), tip: TIPLER.includes(o?.tip) ? o.tip : "loqo", hereketli: o?.hereketli === true, yazi: String(o?.yazi || "").slice(0, 80) };
+    const kd = Array.isArray(o?.kadrlar) ? [...new Set(o.kadrlar.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 40))].sort((a, b) => a - b) : [];
+    if (kd.length) b.kadrlar = kd;
     if ([b.x0, b.y0, b.x1, b.y1].some(Number.isNaN) || b.x1 <= b.x0 || b.y1 <= b.y0) continue;
     out.push(b);
   }
@@ -290,11 +292,17 @@ async function tap(file, { env = process.env, fetch: f = globalThis.fetch, log =
   const t0 = Date.now();
   const st = (deps.statik || statik)(file, { tam });
   const gm = await (deps.gemini || gemini)(file, { env, fetch: f, log, deps, tam });
-  const qutular = birlesdir(gm.qutular || [], st.qutular || []);
+  // Keçici örtük (koordinator, 2026-12-01; iş 46711079206, Ms. Rachel — 28,5–30,5 s-dəki reklam kartı bütün klip boyu «altyazı zolağı»
+  // sayıldı, montaj onu gizlətmək üçün kadrı böyütdü və danışan kadrdan çıxdı): Gemini-nin qutusu kadrların yalnız KECICI_MAX-ında (və
+  // ≤ 1/3-ində) görünürsə klip boyu təmizlənmir — kecici: yeri və anı ilə (t — həmin kadrın vaxtı); seçim onu klipdən kəsir (duzelt).
+  const N = (deps.kadrSay || (() => { try { const M = require("./video-menbe.cjs"), p = require("./video-arxiv.cjs").probe(file); return M.kadrVaxtlari(p.dur, tam ? M.TAM_KADR_SAY : M.KADR_SAY, tam); } catch { return []; } }))();
+  const kecici = (gm.qutular || []).filter(b => b.kadrlar?.length && N.length >= 6 && b.kadrlar.length <= KECICI_MAX && b.kadrlar.length * 3 <= N.length && b.kadrlar.every(k => k <= N.length))
+    .map(b => ({ ...b, t: N[b.kadrlar[0] - 1], tler: b.kadrlar.map(k => N[k - 1]) }));
+  const qutular = birlesdir((gm.qutular || []).filter(b => !kecici.some(k => k.x0 === b.x0 && k.y0 === b.y0 && k.x1 === b.x1 && k.y1 === b.y1)), st.qutular || []);
   const g = gm.birge ? "gemini (kadr yoxlaması ilə bir sorğuda)" : "gemini";
   const yol = gm.qutular ? (st.xeta ? g : `${g}+statik`) : st.xeta ? "heç biri" : "statik";
   const uzler = gm.uzler || null;
-  return { ...qerar(qutular, uzler), qutular, uzler, yol, ...(gm.xeta ? { gemXeta: gm.xeta } : {}), ...(st.sehne?.length ? { sehne: st.sehne.length } : {}), ms: Date.now() - t0 };
+  return { ...qerar(qutular, uzler), qutular, uzler, yol, ...(kecici.length ? { kecici } : {}), ...(gm.xeta ? { gemXeta: gm.xeta } : {}), ...(st.sehne?.length ? { sehne: st.sehne.length } : {}), ms: Date.now() - t0 };
 }
 
 // --- Montaj: mənbə qutusu → çıxış kadrının pikselləri və filtr ---------------------------------------------------------------
@@ -610,7 +618,7 @@ function onKadr(file, t, pl) {
 //            kartı): onun ətrafındakı kadrlar (KES.addim) bir sorğuda oxunur, kartın göründüyü aralıq tapılır, klipdən kəsilib çıxarılır.
 //            Kəsimin iki ucu səs fasiləsinə çəkilir (video-serhed.cjs: söz/cümlə ortasında kəsilmir; fasilə yoxdursa rədd).
 // Sonra montajdan əvvəlki yoxlama yenidən (bir dəfə); keçməsə klip götürülmür. Son qapı hazır videonu yenə yoxlayır.
-const KES = { addim: 0.5, yaricap: 3, maxS: 12, ust: 0.5, pay: 0.012 };
+const KES = { addim: 0.5, yaricap: 3, maxS: 12, ust: 0.5, pay: 0.012 }, KECICI_MAX = 2;
 // Çıxış kadrındakı OCR qutusu ([ymin, xmin, ymax, xmax], 0–1000) → mənbə kadrının kəsri (planın xəritəsi ilə; kəsim/zum nəzərə alınır).
 function menbeQutu(box, pl, W = 1080, Hh = 1920) {
   if (!(Array.isArray(box) && box.length === 4 && box.every(Number.isFinite) && box[2] > box[0] && box[3] > box[1])) return null;
@@ -636,7 +644,9 @@ function yadQruplari(yad) {
 }
 // Keçici yazının aralığı: t ətrafında hər KES.addim-dən bir kadr (montajın planı ilə), bir OCR sorğusu; kənarda da görünürsə pəncərə
 // genişlənir (cəmi ≤ KES.maxS). Qaytarır { bas, son } — yazının görünmədiyi ən yaxın kadrlar arası (onlar da kəsilmir) və ya { statik }.
-async function yaziAraligi(file, metn, t, dur, { planAt, env, fetch: f, log, deps = {} }) {
+// qutu (mənbə kəsri; tapmanın keçici qutusu): yazının mətni OCR-dakından fərqli ola bilər — həmin yerdəki istənilən yad yazı sayılır.
+const ortusur = (a, b) => { const k = kesisme(a, b), m = Math.min(sahe(a), sahe(b)); return m > 0 && k / m >= 0.3; };
+async function yaziAraligi(file, metn, t, dur, { planAt, env, fetch: f, log, deps = {}, qutu = null }) {
   const M = require("./video-menbe.cjs"), cek = deps.cek || ((x, pl) => onKadr(file, x, pl));
   let a = Math.max(0, t - KES.yaricap), b = Math.min(dur - 0.1, t + KES.yaricap);
   const gor = new Map();
@@ -649,7 +659,7 @@ async function yaziAraligi(file, metn, t, dur, { planAt, env, fetch: f, log, dep
       if (r.yox) return { yox: `aralıq oxunmadı (${r.yox})` };
       (r.j?.kadrlar || []).forEach((k, i) => {
         const n = Number.isInteger(+k?.kadr) && +k.kadr >= 1 ? +k.kadr - 1 : i, x = vaxtlar[n];
-        if (x != null) gor.set(x, (k.yazilar || []).some(y => y?.sehne !== true && eyniYazi(y?.metn, metn)));
+        if (x != null) gor.set(x, (k.yazilar || []).some(y => y?.sehne !== true && (eyniYazi(y?.metn, metn) || (qutu && (() => { const q = menbeQutu(y?.box, planAt(x)); return q && ortusur(q, qutu); })()))));
       });
       for (const x of vaxtlar) if (!gor.has(x)) gor.set(x, false);
     }
@@ -671,14 +681,15 @@ async function yaziAraligi(file, metn, t, dur, { planAt, env, fetch: f, log, dep
 async function duzelt({ file, dur, yad, sil = [], uzler = [], planAt, env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {} }) {
   const yeni = [...sil], kes = [], izah = [];
   for (const g of yadQruplari(yad)) {
-    let statikdir = g.kadrlar.length >= 2;
+    const qutu = g.items.find(i => i.qutu)?.qutu || null;
+    let statikdir = g.kadrlar.length >= 2 && !qutu;
     if (!statikdir) {
-      const r = await yaziAraligi(file, g.metn, g.kadrlar[0], dur, { planAt, env, fetch: f, log, deps });
+      const r = await yaziAraligi(file, g.metn, g.kadrlar[0], dur, { planAt, env, fetch: f, log, deps, qutu });
       if (r.yox) return { redd: `«${g.metn.slice(0, 40)}» — ${r.yox}` };
       if (r.statik) statikdir = true;
       else { kes.push({ bas: r.bas, son: r.son, metn: g.metn }); izah.push(`«${g.metn.slice(0, 40)}» ${r.gorundu[0]}–${r.gorundu.at(-1)} s-də — kəsilir`); continue; }
     }
-    const qs = g.items.map(i => menbeQutu(i.box, planAt(i.t))).filter(Boolean);
+    const qs = g.items.map(i => i.qutu || menbeQutu(i.box, planAt(i.t))).filter(Boolean);
     if (!qs.length) return { redd: `«${g.metn.slice(0, 40)}» — yeri bilinmir (qutu yoxdur)` };
     const q = { x0: Math.min(...qs.map(b => b.x0)), y0: Math.min(...qs.map(b => b.y0)), x1: Math.max(...qs.map(b => b.x1)), y1: Math.max(...qs.map(b => b.y1)), tip: "altyazi", yazi: g.metn.slice(0, 60) };
     if (qs.length >= 2 && qs.some(b => !(Math.min(b.x1, q.x1) - Math.max(b.x0, q.x0) > 0.5 * (b.x1 - b.x0)))) return { redd: `«${g.metn.slice(0, 40)}» kadrdan kadra yerini dəyişir — örtülmür` };
