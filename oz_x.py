@@ -1077,7 +1077,7 @@ def reels(now, path=None, sahib=True):
     (media nömrəsi) və eyni hekayə («hk») bir dəfə; köhnə klipin təzə paylaşımı hadisə deyil; REEL_MIN_VIEWS-dan az baxılan video
     yoxdur; usta işi USTA_PAY qədər. Pillə işləyəndə (mq_ehate) b — 1–10 maraq balı (bal10, balsız 5), o — sahibin seçimlərinə oxşarlıq
     (0–100, x_yazici.oxsarliq; hesablanmayıbsa pəncərənin medianı): «Çox baxılan» əvvəl b, sonra o, sonra baxış balı ilə düzülür (lent.js
-    top). Sahibin seçimi (SAHIB_SECIM) b=10, o=100; sahib=False — modelin öz balı ilə (ölçü üçün)."""
+    top). Sahibin seçimi (SAHIB_SECIM) b=10, o=100, s=1 (izahsız da ilk 30-da ola bilər); sahib=False — modelin öz balı ilə (ölçü üçün)."""
     floor, out, seen = now - datetime.timedelta(days=REELS_DAYS), [], set()
     rows = [r for r in load_reels(path) if not reel_check(r) and floor <= _at(r["at"]) <= now + datetime.timedelta(hours=1)]
     az = load_az(path)
@@ -1106,6 +1106,7 @@ def reels(now, path=None, sahib=True):
                     "q": sinif(row), **({"v": row["v"]} if "v" in row else {}), **({"z": az_ceki(row, az, mq, sahib)} if az else {}),
                     **({"p": 1} if onde(h) else {}),
                     **({"b": 10 if sec(row) else bal10(row) or 5, "o": 100 if sec(row) else row.get("o", o_orta)} if az and mq else {}),
+                    **({"s": 1} if sec(row) else {}),
                     **{k: apostrof(row[k]) if k == "c" else row[k] for k in ("c", "ru", "en")
                        if row.get(k) and row["id"] not in IZAH_SIL and not (k == "c" and turkce(row[k]))}})
     return balance(out)
@@ -1128,7 +1129,7 @@ def cox_baxilan(items, now):
     srt = sorted(win, key=lambda v: (-(v.get("b") or 0), -((v.get("o") or 0) // 5), -bal(v)))
     ilk, qalan = [], []
     for v in srt:
-        (ilk if len(ilk) < 30 and v.get("c") and views(v) >= 0 else qalan).append(v)
+        (ilk if len(ilk) < 30 and (v.get("c") or v.get("s")) and views(v) >= 0 else qalan).append(v)
     return ilk + qalan
 
 

@@ -667,3 +667,5 @@ class Maraq10Test(unittest.TestCase):
         self.assertEqual([x["id"] for x in xm.cox_baxilan(items, self.NOW)], ["5", "3", "4", "1", "2"],
                          "əvvəl bal; bərabər balda oxşarlıq (5 xallıq addım: 90 və 92 bir addımdır — orada baxış); sonra baxış")
         self.assertEqual([x["id"] for x in xm.cox_baxilan([v(1, 9, 90, 10, ""), v(2, 5, 0, 10)], self.NOW)], ["2", "1"], "izahsız video ilk 30-da deyil")
+        self.assertEqual([x["id"] for x in xm.cox_baxilan([{**v(1, 10, 100, 10, ""), "s": 1}, v(2, 5, 0, 10)], self.NOW)], ["1", "2"],
+                         "sahibin əl seçimi izahsız da ilk yerlərdədir")

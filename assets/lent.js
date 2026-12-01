@@ -177,8 +177,9 @@ export function top(items, now = Date.now(), order = seenOrder()) {
   const win = items.filter(v => now - Date.parse(v.t) <= TOP_MS), pool = win.length ? win : items;
   // İzahsız video ilk IZAHSIZ_YER yerə düşmür (koordinator, 2026-12-01: türkcə izahı silinmiş video izah gələnədək 8-ci idi): ilk yerləri
   // izahlı videolar öz sırası ilə tutur, qalanı (izahsızlar da) sırası ilə onlardan sonra; sayı bilinməyən və öz xəbərimiz yenə sonda.
+  // Sahibin əl seçimi (s: 1, oz_x.SAHIB_SECIM) izahsız da ilk yerlərdə ola bilər (2026-12-01: izahı yanlış olduğu üçün söndürülmüş 3 seçim 31–33-cü idi).
   const ilk = [], qalan = [];
-  for (const v of pool.filter(v => !seen.has(K(v))).sort(by)) (ilk.length < IZAHSIZ_YER && v.c && views(v) >= 0 ? ilk : qalan).push(v);
+  for (const v of pool.filter(v => !seen.has(K(v))).sort(by)) (ilk.length < IZAHSIZ_YER && (v.c || v.s) && views(v) >= 0 ? ilk : qalan).push(v);
   return [...ilk, ...qalan, ...pool.filter(v => seen.has(K(v))).sort(by)];
 }
 const IZAHSIZ_YER = 30;

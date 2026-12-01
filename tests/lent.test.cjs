@@ -464,6 +464,8 @@ test('Videolent «Çox baxılan»: a video without a caption stays out of the fi
     '31-ci yerdən sıra baxış balı ilədir; öz xəbərimiz yenə sonda');
   assert.deepEqual(top([v('a', 10), v('b', 20, 'İzah')], NOW, []).map(x => x.u), ['b', 'a'], 'izahlı video azdırsa izahsızlar onlardan sonra');
   assert.deepEqual(top([v('a', 10), v('b', 20)], NOW, []).map(x => x.u), ['b', 'a'], 'heç biri izahlı deyilsə sıra dəyişmir');
+  assert.equal(top([v('sahib', 9e6, '', { s: 1 }), ...Array.from({ length: 30 }, (_, i) => v(`i${i}`, 1e6 - i, 'İzah'))], NOW, []).map(x => x.u)[0], 'sahib',
+    'sahibin əl seçimi izahsız da ilk yerdədir');
 });
 
 // Sahib 2026-12-01: «Çoxbaxılan seçimini də dəyişmək lazımdır. Dünyada çox izlənənlə Azərbaycanda çox izlənən fərqlidir». Bir bal, iki
