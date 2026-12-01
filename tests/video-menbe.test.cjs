@@ -362,14 +362,27 @@ test("X: the most-watched recent videos, weighted by the Instagram directions, l
   assert.deepEqual(VD.xNamizedler(items, { state: { xv: { [VD.xId("100001")]: NOW / 1000 } }, now: NOW, policy }).map(c => c.x.id), ["100003", "100002", "100004"]);
   // Təzəlik (koordinator, 2026-11-29): son 12 saat, sıra baxış sürətinə görə (baxış/saat); əvvəlki qayda X_SIRA=baxis, X_MAX_SAAT=36.
   // 2026-11-30 (koordinator): təzəlik — 180 dəqiqədən (DX_YAS_DEQ) köhnə X videosu getmir; VIDEO_TEZE=0 — əvvəlki 12 saat.
-  assert.deepEqual(VD.xOptions({}), { on: true, perDay: 12, gapMin: 60, minV: 100000, maxAgeH: 12, sira: "suret", dxDeq: 180, suretMin: 25000 });
+  assert.deepEqual(VD.xOptions({}), { on: true, perDay: 12, gapMin: 60, minV: 100000, maxAgeH: 12, sira: "suret", dxDeq: 180, suretMin: 25000, gundemBaxis: 1000000, gundemSaat: 24 });
   assert.equal(VD.xOptions({ VIDEO_TEZE: "0" }).dxDeq, 0);
   assert.equal(VD.xOptions({ VIDEO_TEZLIK: "kohne" }).dxDeq, 0);
   assert.deepEqual([VD.xOptions({ VIDEO_TEZLIK: "kohne" }).perDay, VD.xOptions({ VIDEO_TEZLIK: "kohne" }).gapMin], [6, 120]);
   assert.deepEqual(VD.xOptions({ X_SIRA: "baxis", X_MAX_SAAT: "36" }).sira, "baxis");
   const teze = xi(100021, { v: 400000, t: new Date(NOW - 2 * 3600e3).toISOString() }), kohne = xi(100022, { v: 1500000, t: new Date(NOW - 11 * 3600e3).toISOString() });
   // Təzəlik açıq: 11 saatlıq video namizəd deyil (3 saat həddi).
-  assert.deepEqual(VD.xNamizedler([kohne, teze], { state: {}, now: NOW, policy }).map(c => c.x.id), ["100021"], "11 saatlıq video 180 dəqiqədən köhnədir");
+  assert.deepEqual(VD.xNamizedler([kohne, teze], { state: {}, now: NOW, policy, o: VD.xOptions({ X_GUNDEM_BAXIS: "0" }) }).map(c => c.x.id), ["100021"], "11 saatlıq video 180 dəqiqədən köhnədir");
+  // Gündəm (sahib, 2026-12-01 — TMZ, 2,09 mln, 12 saat): 1 mln+ baxışlı video 24 saata qədər namizəddir, təzə güclü videodan sonra.
+  const gd = VD.xNamizedler([kohne, teze], { state: {}, now: NOW, policy });
+  assert.deepEqual(gd.map(c => [c.x.id, Boolean(c.gundem)]), [["100021", false], ["100022", true]]);
+  assert.deepEqual(VD.xNamizedler([xi(100023, { v: 900000, t: new Date(NOW - 5 * 3600e3).toISOString() })], { state: {}, now: NOW, policy }).length, 0, "1 mln-dan az — gündəm deyil");
+  assert.deepEqual(VD.xNamizedler([xi(100024, { v: 5000000, t: new Date(NOW - 25 * 3600e3).toISOString() })], { state: {}, now: NOW, policy }).length, 0, "24 saatdan köhnə");
+  // Gündəmdəki güclü video zəif təzəni qabaqlayır (bugünkü WWE kimi: 2 saatda 60 000).
+  const zeif = xi(100025, { v: 60000, t: new Date(NOW - 2 * 3600e3).toISOString() });
+  assert.deepEqual(VD.xNamizedler([zeif, kohne], { state: {}, now: NOW, policy }).map(c => c.x.id), ["100022", "100025"]);
+  // Əl ilə seçim (VIDEO_TUR=x + VIDEO_XEBER): yaş, baxış və «getdi» blokları yoxdur — qapılar qalır.
+  const kohne2 = xi(100026, { v: 3000, t: new Date(NOW - 40 * 3600e3).toISOString() });
+  assert.equal(VD.xNamizedler([kohne2], { state: { xv: { [VD.xId("100026")]: 1 } }, now: NOW, policy, yalniz: true }).length, 1);
+  assert.equal(VD.xNamizedler([{ ...kohne2, a: "FoxNews" }], { state: {}, now: NOW, policy, yalniz: true }).length, 0, "qadağan hesab əl ilə də yox");
+  assert.deepEqual([VD.xYalniz("https://x.com/TMZ/status/2127530677977362717"), VD.xYalniz("2127530677977362717"), VD.xYalniz("TMZ")], ["2127530677977362717", "2127530677977362717", ""]);
   // Əvvəlki qayda (VIDEO_TEZE=0): son 12 saat, baxış ÷ saat.
   const o0 = VD.xOptions({ VIDEO_TEZE: "0" });
   assert.deepEqual(VD.xNamizedler([kohne, teze], { state: {}, now: NOW, policy, o: o0 }).map(c => c.x.id), ["100021", "100022"], "2 saatda 400 min (200 min/saat) > 11 saatda 1,5 mln (136 min/saat)");
@@ -733,7 +746,7 @@ test("X: foreign speech segments ride in the same text request and come back as 
   const p = VD.xPromptOf("Stadionda azarkeşlər gözləyir", "Live from the stadium", "F1", undefined, "We are live from the stadium. The crowd has been waiting for 2 hours.", "en", segs);
   assert.match(p, /"tercume": videodakı danışıq xarici dildədir \(en\)/);
   assert.match(p, /\[2\] 4\.0–9\.5: The crowd has been waiting for 2 hours\./);
-  assert.match(p, /Yalnız JSON qaytar: \{"elave": "\.\.\.", "tercume": \["\.\.\.", "\.\.\."\]\}/);
+  assert.match(p, /Yalnız JSON qaytar: \{"elave": "\.\.\.", "basliq": "", "tercume": \["\.\.\.", "\.\.\."\]\}/);
   assert.doesNotMatch(VD.xPromptOf("İzah", "Mətn", "F1"), /tercume/);
   let r = await VY.tercumeYoxla(["Stadiondan canlı yayımdayıq.", "Azarkeşlər 2 saatdır gözləyir."], segs);
   assert.deepEqual(r, { seqmentler: [{ b: 0, s: 4, az: "Stadiondan canlı yayımdayıq." }, { b: 4, s: 9.5, az: "Azarkeşlər 2 saatdır gözləyir." }], ehate: 1 });
@@ -743,4 +756,40 @@ test("X: foreign speech segments ride in the same text request and come back as 
   const birlesdi = async () => ({ text: "Hamısı bir cümlədə.", why: "" });
   assert.equal((await VY.tercumeYoxla(["A var.", "B var."], segs.map(h => ({ ...h, m: h.m.replace(/\d+/, "") })), { dovre: birlesdi, kecirmi: () => true })).seqmentler.length, 2);
   assert.match((await VY.tercumeYoxla(["A var.", "B var."], segs.map(h => ({ ...h, m: h.m.replace(/\d+/, "") })), { dovre: birlesdi })).yox, /dil düzəlişindən sonra hissələr tutmur/);
+});
+
+// Sahib, 2026-12-01: «Saytda videolentdə gedən bu videonu hazırlayın!» — əl ilə X yolu (VIDEO_TUR=x + VIDEO_XEBER), kanaldakı kimi (#492).
+test("X: a manual pick (VIDEO_TUR=x + VIDEO_XEBER) goes straight to the X path with that post only — no schedule, no other video in its place", async () => {
+  const SV = require("../.github/scripts/sosial-video.cjs"), os = require("os");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "elx-")), logs = [], args = [];
+  const x = await SV.sec({ articles: [], env: { VIDEO_TUR: "x", VIDEO_XEBER: "https://x.com/TMZ/status/2127530677977362717", VIDEO_ACAR: "1", VIDEO_PAYLAS: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW),
+    dir, log: s => logs.push(s), xvideo: async a => { args.push(a); return null; }, kanal: async () => { throw new Error("kanal yox"); }, dunya: async () => { throw new Error("dünya yox"); } });
+  assert.equal(x, null);
+  assert.equal(args.length, 1);
+  assert.equal(args[0].yalniz, "https://x.com/TMZ/status/2127530677977362717");
+  assert.ok(logs.some(s => /əl ilə seçilən X paylaşımı hazırlanmadı/.test(s)), logs.join(" | "));
+});
+
+// Çərçivə (koordinator, 2026-12-01 — Collin Rugg: «Ms. Rachel ABŞ-nin islamlaşmasını dəstəklədiyini…»): başlıq və birinci cümlə
+// paylaşımçının şərhini yox, danışığın/kadrın təsdiqlədiyini deyir; mübahisəli iddia təsdiqlənmirsə video getmir.
+test("X: the poster's framing is not a fact — the same text request returns an exact explanation from the speech, which becomes the title; no confirmation → no video", async () => {
+  const D = require("../.github/scripts/video-dil.cjs").dil();
+  const p = VD.xPromptOf("Ms. Rachel ABŞ-nin islamlaşmasını dəstəklədiyini və hər kəsin ərəb dilini öyrənməli olduğunu deyib.", "mətn", "CollinRugg", D);
+  assert.match(p, /Paylaşımçının rəyini, qiymətini və şərhini fakt kimi yazma/);
+  assert.match(p, /"basliq": izah danışıqla və ya kadrla təsdiqlənməyən iddia/);
+  const gem = body => async url => (/models\?pageSize/.test(url) ? { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) }
+    : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(body) }] } }] }) });
+  const c = { id: VD.xId("2127477400355422401"), c: "Amerikalı xristian fəal Ms. Rachel ABŞ-nin islamlaşmasını dəstəklədiyini və hər kəsin ərəb dilini öyrənməli olduğunu deyib",
+    x: { id: "2127477400355422401", a: "CollinRugg", n: "Collin Rugg" } };
+  const esli = "Ms. Rachel says everyone should learn Arabic and shares a video teaching Arabic words to children on her channel this week";
+  const logs = [], env = { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" };
+  const m = await VD.xMetn(c, { env, fetch: gem({ basliq: "Uşaq bloqeri Ms. Rachel ərəb dilini öyrənməyi tövsiyə edib.",
+    elave: "Bloqer kanalında uşaqlara ərəb sözlərini öyrədən yeni video paylaşıb. O, hər kəsin ərəb dilini öyrənməli olduğunu deyib. Videoda uşaqlar üçün sadə ərəb sözləri və onların mənası göstərilir." }), policy: () => false, log: s => logs.push(s), D, esli });
+  assert.ok(m.text, JSON.stringify(m));
+  assert.equal(m.izah, "Uşaq bloqeri Ms. Rachel ərəb dilini öyrənməyi tövsiyə edib");
+  assert.ok(!/islamlaş/.test(`${m.title || ""} ${m.text}`), "paylaşımçının iddiası mətndə yoxdur");
+  assert.ok(logs.some(s => /izah danışığa\/kadra görə düzəldildi — «Amerikalı xristian fəal/.test(s)), logs.join(" | "));
+  // Təsdiq yoxdur, dəqiq izah da yoxdur → {"elave": ""} → video getmir.
+  const yox = await VD.xMetn(c, { env, fetch: gem({ elave: "", basliq: "" }), policy: () => false, log: () => {}, D, esli });
+  assert.ok(yox.yox);
 });

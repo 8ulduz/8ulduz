@@ -720,9 +720,9 @@ async function pick({ articles, state, now, opt, fetch: f, policy, log, only = "
 
 // X videosu — «Çox baxılan» (video-dunya.cjs xHazirla): ən çox baxılan video və izahı → <qovluq>/xeber.json (tur: "x"). Alınmasa null.
 const X_URL = "https://8ulduz.az/#/videolent";
-async function xSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla = VD.xHazirla }) {
+async function xSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla = VD.xHazirla, yalniz = "" }) {
   let x = null;
-  try { x = await hazirla({ now, state, env, fetch: f, policy, dir, log }); }
+  try { x = await hazirla({ now, state, env, fetch: f, policy, dir, log, ...(yalniz ? { yalniz } : {}) }); }
   catch (e) { log(`::warning::X videosu alınmadı — ${String(e?.message || e).slice(0, 300)}`); return null; }
   if (!x) return null;
   const out = { ...x, link: X_URL, url: X_URL };
@@ -1080,7 +1080,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     for (const f of ["xeber.json", x.menbeVideo?.file].filter(Boolean)) fs.rmSync(path.join(args.dir, f), { force: true });
     output("hazir", "0");
     // Əl ilə seçimdə başqa namizəd yoxdur: klipi təmizlənməyən paylaşım yenidən sınanmır, yerinə başqa video getmir.
-    if (elKanal(env)) { log("video: əl ilə seçilən paylaşımın klipi götürülmədi — bu işdə video yoxdur"); return null; }
+    if (elKanal(env) || elX(env)) { log("video: əl ilə seçilən paylaşımın klipi götürülmədi — bu işdə video yoxdur"); return null; }
   }
   log("video: namizədlərin kliplərindən video olmadı (qısa və ya təmizlənmir), bu dövrədə video yoxdur");
   return null;
@@ -1088,6 +1088,8 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
 
 // Əl ilə seçilən kanal paylaşımı: VIDEO_TUR=kanal və VIDEO_XEBER dolu (sec, ortukluSec).
 const elKanal = (env = process.env) => String(env.VIDEO_TUR || "").trim() === "kanal" && String(env.VIDEO_XEBER || "").trim() !== "";
+// Əl ilə seçilən X paylaşımı: VIDEO_TUR=x və VIDEO_XEBER dolu.
+const elX = (env = process.env) => String(env.VIDEO_TUR || "").trim() === "x" && String(env.VIDEO_XEBER || "").trim() !== "";
 
 function output(key, value) {
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `${key}=${value}\n`);
@@ -1119,6 +1121,13 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
   if (elKanal(env)) {
     const x = await kanalSec({ now, state, env, fetch: f, policy, articles, tur, dir, log, post, hazirla: kanal, yalniz: only });
     if (!x) log("video: əl ilə seçilən kanal paylaşımı hazırlanmadı (səbəb yuxarıda) — başqa video seçilmir");
+    return x;
+  }
+  // Əl ilə seçilən X paylaşımı (VIDEO_TUR=x + VIDEO_XEBER; koordinator, 2026-12-01 — sahibin göstərdiyi TMZ videosu): yalnız o, yaş, baxış,
+  // X həddi və fasilə olmadan — bütün qapılarla (mətn, kadr, yad örtük, son qapılar).
+  if (elX(env)) {
+    const x = await xSec({ now, state, env, fetch: f, policy: xarici, dir, log, post, hazirla: xvideo, yalniz: only });
+    if (!x) log("video: əl ilə seçilən X paylaşımı hazırlanmadı (səbəb yuxarıda) — başqa video seçilmir");
     return x;
   }
   // Hava videosunun mətnləri (video-hava.cjs: şəhər adlarının şəkilçiləri, külək, xəbərdarlıq) azərbaycancadır: yalnız profildə hava: true.
