@@ -427,6 +427,49 @@ function subOutro(dlg, out, D, y, tur, alt) {
   dlg(3, out, D, "Outro", `{\\pos(540,${y + 170})\\fad(300,0)\\fs48}${alt}`);
 }
 
+// Videonun içində abunə çağırışı (koordinator, 2026-12-01; ölçü ig-artim.cjs: Reels əhatəsindən profilə ~0,2% keçir, çox tamaşaçı
+// sonluq kartına çatmır). Kiçik ağ «+ Abunə ol» kapsulu loqo sətrində sağda (tünd kartda — yuxarı zolaqda sağda): 2-ci saniyədə və
+// videonun ortasında, hər dəfə CAGIRIS.dur saniyə, yaylı böyüyüb oturur. Başlığı və altyazını örtmür, Instagram-ın sağ düymələrinin
+// ölçülmüş zonasından (PLATFORMA.instagram.sag: x ≥ 925, y ≥ 1155) solda və 4:5 lent kəsiyinin (y 285–1635) içindədir. Sonluq kartı qalır.
+// A/B (koordinator: «videoların yarısında çağırış, yarısında yox»): Reels-in öz statistikasında izləmə və profil ziyarəti yoxdur (Meta #100),
+// göstərici hesabın gündəlik profil baxışı / əhatəsidir — ona görə qol Instagram günüdür (Sakit okean): cüt gün çağırışlı, tək gün
+// çağırışsız (cagirisQolu; ig-artim.cjs eyni qaydanı oxuyur). VIDEO_CAGIRIS=1/0 hər gün üçün açır/söndürür.
+const CAGIRIS = { at: 2, dur: 2.6, fs: 30, h: 54, padX: 22, ara: 16, minAra: 3 };
+const igGunu = ms => Math.round(Date.parse(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date(ms))) / 86400e3);
+function cagirisQolu(now = Date.now(), env = process.env) {
+  if (env.VIDEO_CAGIRIS === "1") return true;
+  if (env.VIDEO_CAGIRIS === "0") return false;
+  return igGunu(now) % 2 === 0;
+}
+// Çağırışın anları: 2-ci saniyə və ortası (sonluqdan ən azı 1 s əvvəl bitir; qısa videoda yalnız biri və ya heç biri).
+function cagirisAnlari(out) {
+  const c = CAGIRIS, list = [];
+  if (c.at + c.dur <= out - 1) list.push(c.at);
+  const orta = Math.max(c.at + c.dur + c.minAra, out / 2 - c.dur / 2);
+  if (list.length && orta + c.dur <= out - 1) list.push(Math.round(orta * 100) / 100);
+  return list;
+}
+// Yuvarlaq kənarlı kapsul (ASS çəkilişi), en w, hündürlük h.
+function kapsul(w, h) {
+  const r = h / 2, k = Math.round(0.5523 * r * 10) / 10;
+  return `m ${r} 0 l ${w - r} 0 b ${w - r + k} 0 ${w} ${r - k} ${w} ${r} b ${w} ${r + k} ${w - r + k} ${h} ${w - r} ${h} l ${r} ${h} `
+    + `b ${r - k} ${h} 0 ${r + k} 0 ${r} b 0 ${r - k} ${r - k} 0 ${r} 0`;
+}
+const cagirisMetni = () => dil().video.abune_qisa;
+const cagirisEni = () => Math.round(textWidth(cagirisMetni(), CAGIRIS.fs, "black")) + 2 * CAGIRIS.padX;
+// sag: kapsulun sağ kənarı, cy: ortasının y-i. Mətnin başındakı «+» narıncıdır.
+function abuneCagiris(dlg, out, sag, cy) {
+  const c = CAGIRIS, w = cagirisEni(), cx = Math.round(sag - w / 2), m = cagirisMetni();
+  const art = /^\+\s*/.test(m) ? `{\\1c${assColor(COLOR.orange)}}+ {\\1c${assColor(COLOR.bg)}}${assText(m.replace(/^\+\s*/, ""))}` : assText(m);
+  const yay = "\\fscx40\\fscy40\\t(0,220,\\fscx112\\fscy112)\\t(220,380,\\fscx100\\fscy100)\\fad(120,260)";
+  const anlar = cagirisAnlari(out);
+  for (const a of anlar) {
+    dlg(5, a, a + c.dur, "Shape", `{\\an5\\pos(${cx},${cy})\\p1\\bord0\\shad3\\4c${assColor(COLOR.bar)}\\4a&H80&\\1c${assColor(COLOR.white)}${yay}}${kapsul(w, c.h)}`);
+    dlg(6, a, a + c.dur, "Chip", `{\\an5\\pos(${cx},${cy})\\fs${c.fs}\\bord0\\shad0\\1c${assColor(COLOR.bg)}${yay}}${art}`);
+  }
+  return { cx, cy, w, h: c.h, anlar };
+}
+
 // Görüntülü video — aşağı blok (sahib, 2026-11-26: «videolarda yazı və logo Baku WS bənzəri olsun eynisi yox. hazırda videonun üstünü
 // örtür»; həmin gün Baku WS-in üç Reels şəkli ilə: «çox sadə edibsən … rənglər, loqo bizə məxsus olsun, lakin format eyni bu
 // şəkildəkilər kimi olsun, azca fərqlilik qat»). Görüntü bütün kadrı tutur və yuxarısı açıqdır (brend zolağı yoxdur). Aşağıda görüntü
@@ -554,6 +597,12 @@ function assFootage(p, tl, dlg) {
     }).join(" "));
     dlg(4, c.at[0], until, "Cap", `{\\an7\\pos(${x},${b.capTop})\\fad(180,120)\\shad1\\4c${assColor(COLOR.bar)}\\4a&H60&}${lines.join("\\N")}`);
   });
+  // Abunə çağırışı: loqo sətrində sağda; bölmə nişanı ilə toqquşsa loqo sətrinin üstündə.
+  if (p.cagiris) {
+    const chipSon = x + lw + LOGO_ARA + 8 + textWidth(p.label || "", 28, "black") + 8;
+    const yanda = chipSon + CAGIRIS.ara <= LF.right - cagirisEni();
+    abuneCagiris(dlg, out, LF.right, yanda ? b.logoY + LF.logoH / 2 : b.logoY - CAGIRIS.ara - CAGIRIS.h / 2);
+  }
   subOutro(dlg, out, D, L.outroY, p.tur, `${assText(dil().video.etrafli)} {\\1c${lit}}8ulduz{\\1c${white}}.az`);
 }
 
@@ -594,6 +643,8 @@ function assTund(p, tl, dlg) {
     }).join(" "));
     dlg(4, c.at[0], until, "Cap", `{\\an7\\pos(${X0 + CAP_PAD},${capY + CAP_PAD})\\fad(180,120)}${lines.join("\\N")}`);
   });
+  // Abunə çağırışı: yuxarı zolaqda sağda (loqo solda).
+  if (p.cagiris) abuneCagiris(dlg, out, W - X0, L.barY + L.barH / 2);
   // Sonluq: vəd, abunə ipucu, altında sayt.
   subOutro(dlg, out, D, L.outroY, p.tur, `${assText(dil().video.etrafli)} {\\1c${lit}}8ulduz{\\1c${white}}.az`);
 }
@@ -1042,6 +1093,7 @@ async function render(a, out, opt = {}) {
     .filter(x => x && x.w > 0 && x.h > 0);
   if (sekiller.length) { menbe = clean(a.goruntuMenbe) || clean(a.source) || "Mənbə"; a = { ...a, goruntuMenbe: menbe }; }
   const p = prepare(a, { cats, footage: clips.length > 0 || sekiller.length > 0 });
+  p.cagiris = cagirisQolu(opt.now ?? Date.now());
   // klip_boyu (X videosu): video ən azı klipin uzunluğu qədər (həddə qədər) davam edir — baxılan şey görüntünün özüdür.
   if (mv && Number(a.klip_boyu) > 0) p.min_s = Math.min(mv.dur, Number(a.klip_boyu));
   // Oxunuş sınağı (sahib, 2026-11-29; video_qrup.py): diktorsuz qolda mənbənin öz səsi gedir, video klip boyudur. Azərbaycanca danışıqda
@@ -1133,7 +1185,10 @@ async function render(a, out, opt = {}) {
     const kadrlar = clips.length
       ? [cover_s, ...shotMids.slice(1, 8).filter(x => x < tl.outro[0]), mid([tl.outro[0], tl.duration])]
       : [cover_s, ...tl.chunks.slice(0, 2).map(c => mid(c.at)), mid([tl.outro[0], tl.duration])];
-    const meta = { ...storyFields(a), ...probe(out), cover_s, kadrlar, voice: Boolean(v), ...(v?.motor ? { ses: v.motor } : {}), ...(v ? { oxunan: p.say } : {}), ...(v?.nefes ? { nefes: v.nefes } : {}), parts: 2 + tl.chunks.length, title: p.title,
+    // Abunə çağırışının oturduğu an (ilk görünmədən 1 s sonra) önizləmədə də olsun.
+    const cagAn = p.cagiris ? cagirisAnlari(tl.outro[0])[0] : null;
+    if (cagAn != null) { kadrlar.push(Math.round((cagAn + 1) * 100) / 100); kadrlar.sort((x, y) => x - y); }
+    const meta = { ...storyFields(a), ...probe(out), cover_s, kadrlar, cagiris: p.cagiris ? 1 : 0, ...(p.cagiris ? { cagirisAn: cagirisAnlari(tl.outro[0]) } : {}), voice: Boolean(v), ...(v?.motor ? { ses: v.motor } : {}), ...(v ? { oxunan: p.say } : {}), ...(v?.nefes ? { nefes: v.nefes } : {}), parts: 2 + tl.chunks.length, title: p.title,
       ...(mv ? { menbeVideo: true } : {}), ...(tl.klipSon > 0 ? { klipSon: tl.klipSon, klipBas: tl.klipBas } : {}),
       ...(a.ses_qrup ? { ses_qrup: (({ sozler, ...q }) => ({ ...q, ...(sozler ? { soz: sozler.length } : {}) }))(a.ses_qrup) } : {}),
       ...(tc && p.tercumeVaxt ? { tercume: { dil: tc.dil, seqment: tc.seqmentler.length, altyazi: tl.chunks.length, ehate: tc.ehate } } : {}),
@@ -1151,7 +1206,7 @@ async function render(a, out, opt = {}) {
   }
 }
 
-module.exports = { uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,

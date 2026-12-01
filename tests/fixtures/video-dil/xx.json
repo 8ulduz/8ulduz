@@ -36,6 +36,7 @@
     "bolmeler": { "cemiyyet": "XX-SOCIETY", "idman": "XX-SPORT" },
     "maraqli": "XX-DIDYOUKNOW",
     "abune_ipucu": "XX-TAP-FOLLOW",
+    "abune_qisa": "+ XX-FOLLOW",
     "menbe": "XX-Source: {adlar}",
     "menbe_cox": "XX-Source: {adlar} +{n} XX-sites",
     "goruntu": "XX-Footage: {menbe}",
@@ -87,7 +88,8 @@
     "fb_abune": "{ved} — XX-follow-page: {sehife}",
     "fb_sehife": "https://www.facebook.com/8ulduz.az",
     "fb_serh": "XX-more: {link}\n\nXX-follow: {sehife}",
-    "ig_abune": "{ved} — XX-subscribe: @xx.8ulduz"
+    "ig_abune": "{ved} — XX-subscribe: @xx.8ulduz",
+    "ig_cagiris": "XX-FOLLOW @xx.8ulduz"
   },
   "youtube": {
     "kanal": "https://www.youtube.com/@8ULDUZ-XX?sub_confirmation=1",
