@@ -910,6 +910,8 @@ def reel_check(row):
         return "ms: maraq balının qısa səbəbi (mətn, ən çox 120 simvol)"
     if "hk" in row and (not isinstance(row["hk"], str) or not _ID.fullmatch(row["hk"])):
         return "hk: hekayə qrupu — qrupun ilk videosunun nömrəsi"
+    if "mv" in row and (type(row["mv"]) is not int or not 1 <= row["mv"] <= 99):
+        return "mv: maraq təlimatının versiyası (tam ədəd)"
     if "cd" in row and (type(row["cd"]) is not int or not 1 <= row["cd"] <= 9):
         return "cd: türkcə izahın silinmə sayı (1–9)"
     return None

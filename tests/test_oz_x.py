@@ -607,7 +607,7 @@ class VideolentQusurTest(unittest.TestCase):
         rows[1]["video"] = media(self.NOW - datetime.timedelta(days=10), 2)
         rows[1]["sinif"] = "h"
         self.assertIn(452570, [r["v"] for r in xm.reels(self.NOW, path=self.write(rows))])
-        for bad in ({"hk": 5}, {"hk": "abc"}, {"cd": 0}, {"cd": "1"}, {"cd": True}):
+        for bad in ({"hk": 5}, {"hk": "abc"}, {"cd": 0}, {"cd": "1"}, {"cd": True}, {"mv": "2"}, {"mv": 0}):
             self.assertIsNotNone(xm.reel_check(reel(**bad)), repr(bad))
         self.assertIsNone(xm.reel_check(reel(hk=hk, cd=1, ctr="köhnə türkcə izah")))
 

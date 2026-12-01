@@ -418,6 +418,10 @@ buraxmadan) eyni JSON siyahısına {{"id": "<id>", "m": <1–5>, "ms": "<səbəb
 # Bir işdə ən çox bu qədər növbə sətri qiymətləndirilir (son 48 saatın balı olmayan videoları, ən çox baxılan əvvəl): sorğu sayı
 # dəyişmir, cavab ~35 token/video uzanır (REELS_TOKENS 16 000).
 MARAQ_SAY = 60
+# Təlimatın versiyası: sətirdə «mv». Təlimat dəyişəndə (nümunə və qayda) artırılır — köhnə versiya ilə qiymətləndirilmiş videolar
+# növbəti işlərdə yenidən qiymətləndirilir (əvvəl balsızlar, sonra köhnələr; köhnə bal yenisi gələnədək qalır, əhatə düşmür).
+# 2: sahibin 14 seçimi və heyvan qaydası (2026-12-01 axşam) — 1-ci versiyada bu seçimlərin 6-sı 4, biri 3 almışdı.
+MARAQ_V = 2
 # Balın çəkisi — pillə: yuxarı bal həmişə öndədir, pillənin içində sıra baxış balı ilədir (82 min baxışlı 5-lik video milyonluq
 # 3-lükdən, 4-lük isə hesabının medianından 10 dəfə çox yığmış milyonluq 3-lükdən öndə olsun deyə fərq 1000 qatdır). Başlanğıc dəyərlərdir, ölçüdən hələ öyrənilmir. Dəyişmək: Variables AZ_MARAQ_CEKI
 # («b1,b2,b3,b4,b5»; «1,1,1,1,1» — bal sıraya təsir etmir).
@@ -444,10 +448,12 @@ def maraq_of(g):
 
 
 def maraq_novbe(reels, now, n=MARAQ_SAY):
-    """Qiymətləndirilməyə gedən növbə sətirləri: son 48 saat (lentin «Çox baxılan» pəncərəsi), balı yoxdur, ən çox baxılan əvvəl."""
+    """Qiymətləndirilməyə gedən növbə sətirləri: son 48 saat (lentin «Çox baxılan» pəncərəsi), balı yoxdur və ya təlimatın köhnə
+    versiyası ilə qiymətləndirilib (MARAQ_V); əvvəl balsızlar, hər birinin içində ən çox baxılan əvvəl."""
     floor = now - datetime.timedelta(hours=48)
-    todo = [r for r in reels if isinstance(r, dict) and "mq" not in r and (xm._at(r.get("at")) or floor) > floor and (r.get("c") or r.get("src"))]
-    return sorted(todo, key=lambda r: -int(r.get("v") or 0))[:n]
+    todo = [r for r in reels if isinstance(r, dict) and ("mq" not in r or r.get("mv") != MARAQ_V)
+            and (xm._at(r.get("at")) or floor) > floor and (r.get("c") or r.get("src"))]
+    return sorted(todo, key=lambda r: ("mq" in r, -int(r.get("v") or 0)))[:n]
 
 
 def izah_novbe(reels, now, n=IZAH_SAY):
@@ -749,7 +755,8 @@ def main():
         c = by_id[pid]
         meta = REEL_META.get(pid, {})
         row = {**{k: c[k] for k in ("id", "handle", "post", "video", "poster", "w", "h", "at")}, "src": [c["src"][0][:300]],   # tam mətn namizəddə yoxlanıb; fayl kiçik qalsın
-               "sinif": meta.get("sinif") or guess(c), **counts(c, now), **{k: meta[k] for k in ("c", *DILLER) if meta.get(k)}, **MARAQ_BAL.get(pid, {})}
+               "sinif": meta.get("sinif") or guess(c), **counts(c, now), **{k: meta[k] for k in ("c", *DILLER) if meta.get(k)}, **MARAQ_BAL.get(pid, {}),
+               **({"mv": MARAQ_V} if pid in MARAQ_BAL else {})}
         for k in ("c", *DILLER):
             if k in row and xm.izah_check(row[k]) and not xm.forbidden_topic(row[k]):
                 print(f"Qısa video: {pid} {k} izahsız — {xm.izah_check(row.pop(k))}")
@@ -769,7 +776,7 @@ def main():
     balli = 0
     for r in MARAQ_NOVBE:
         if str(r.get("id")) in MARAQ_BAL:
-            r.update(MARAQ_BAL[str(r["id"])])
+            r.update(MARAQ_BAL[str(r["id"])], mv=MARAQ_V)
             balli += 1
     duzelen = 0
     for r in IZAH_NOVBE:

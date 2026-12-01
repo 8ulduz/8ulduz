@@ -763,7 +763,10 @@ class ReelAnswerTest(unittest.TestCase):
         t = lambda h: (NOW - datetime.timedelta(hours=h)).isoformat(timespec="seconds")
         rows = [{"id": "1", "at": t(5), "v": 100, "c": "a"}, {"id": "2", "at": t(5), "v": 900, "c": "b"}, {"id": "3", "at": t(5), "v": 500, "c": "c", "mq": 3},
                 {"id": "4", "at": t(49), "v": 9999, "c": "d"}, {"id": "5", "at": t(5), "v": 700}, {"id": "6", "at": t(5), "src": ["mətn"]}, "pozuq"]
-        self.assertEqual([r["id"] for r in xy.maraq_novbe(rows, NOW)], ["2", "1", "6"], "balı olan, 48 saatdan köhnə və mətnsiz sətir getmir")
+        self.assertEqual([r["id"] for r in xy.maraq_novbe(rows, NOW)], ["2", "1", "6", "3"],
+                         "48 saatdan köhnə və mətnsiz sətir getmir; köhnə versiya ilə qiymətləndirilmiş (mv yoxdur) balsızlardan sonra")
+        rows[2]["mv"] = xy.MARAQ_V
+        self.assertEqual([r["id"] for r in xy.maraq_novbe(rows, NOW)], ["2", "1", "6"], "bu versiya ilə qiymətləndirilmiş sətir bir də getmir")
         self.assertEqual([r["id"] for r in xy.maraq_novbe(rows, NOW, 1)], ["2"])
         self.assertLessEqual(xy.MARAQ_SAY, 80, "cavab REELS_TOKENS-ə sığsın")
 
