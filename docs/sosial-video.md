@@ -7,7 +7,7 @@ Sahibin göstərişi (2026-11-22): «Facebook-da video xəbərlər verilsin. Bun
 ## Qısa
 
 - Ən vacib xəbərdən (social.cjs-in seçimi: son 3 saatda 4+ mənbə və ya Prezident bölməsi) **öz hazırladığımız** şaquli video düzəlir: brend fonu, yuxarıda başdan sona loqo və «8ulduz.az», böyük başlıq, izah altyazı kimi, istəyə görə Azərbaycan səsi (SARA), görüntü bütün kadrda, yazı aşağıdakı blokda (Baku WS formatı, öz rənglərimizlə), sonda abunə çağırışı (vəd və şəbəkənin öz düyməsini göstərən ipucu) və «Ətraflı: 8ulduz.az».
-- Video Facebook səhifəsinə Reels, Instagram-a Reels kimi gedir. Facebook mətnində saytdakı həmin xəbərin keçidi var, Instagram-da «Ətraflı: 8ulduz.az (keçid profildədir)». Hər mətndə keçid sətrindən sonra abunə çağırışı var ([«Abunə çağırışı»](#abunə-çağırışı)).
+- Video Facebook səhifəsinə Reels, Instagram-a Reels kimi gedir. Facebook mətnində saytdakı həmin xəbərin keçidi var, Instagram-da «Ətraflı: 8ulduz.az (sayt keçidi profildədir)». Hər mətndə keçid sətrindən sonra abunə çağırışı var ([«Abunə çağırışı»](#abunə-çağırışı)).
 - 30 dəqiqədən bir (hər yoxlama pəncərəsi), Bakı vaxtı ilə 08:00–23:59 arası, gündə ən çox 30 video (sahib, 2026-11-24: «öz video sayımızı 10 dəfə artırmaq lazımdır»; 10 qat — 80 — Facebook-un API həddini, 24 saatda 30 Reels, keçir, ona görə hər platforma öz həddinə qədər; əvvəl 2 saatdan bir, gündə 8). Hamısı GitHub Actions-da işləyir, kompüterdən asılı deyil.
 - Görüntü (sahibin qərarı, 2026-11-26; tövsiyəsi, 2026-11-29): xəbərin mənbə saytındakı öz videosu, mənbə göstərilməklə; yoxdursa xəbərin real şəkilləri yavaş yaxınlaşma/sürüşmə ilə; onlar da yoxdursa böyük, vurğulu başlıqlı xəbər kartı. Pixabay/Pexels bank klipləri standartda söndürülüb. Dünya saytlarının videoları Azərbaycan dilində tərcümə ilə verilir. X-in ən çox baxılan videoları «Çox baxılan» rubrikası ilə gedir. Musiqi videoya düşmür (aşağıda «Görüntünün mənbəyi»).
 - Mövzu (sahibin qərarı, 2026-11-26): heyvan, təbiət, kosmos yoxdur — «Maraqlı» rubrikası söndürülüb. Xəbər, X və dünya videosunun seçimi böyük Azərbaycan Instagram hesablarının 15 istiqaməti ilə gedir (aşağıda «Video mövzuları»).
@@ -892,7 +892,7 @@ Bu yol seçildi, çünki görüntü bizim adi görünüşdə qalır: tam kadr, b
 | Mənbə | Videoda «Mənbə: Day.Az, Azpolitika.info və daha 11 sayt» | Aqreqatoruq: mənbəni göstərmək həm dürüstdür, həm də başqasının xəbərini öz adımıza çıxarmırıq |
 | Səs | SARA (sahibin «Dinlə» üçün seçdiyi açıq model), pulsuz, GitHub-da | Səs «əhəmiyyətli əlavə»dir (Meta), səslə izləyən də anlayır |
 | Facebook mətni | Başlıq, izah (≤900 simvol), «Ətraflı: https://www.8ulduz.az/<nömrə>?h=<saat>», 3 heşteq; eyni keçid ilk şərhdə də | Sahibin göstərişi (keçid basılan olsun). Meta keçidsiz mətni üstün tutur — ona görə keçid ilk şərhdə də var; yayılma zəif olarsa mətndəki keçidi götürmək bir sətirlik dəyişiklikdir |
-| Instagram mətni | Başlıq, izah, «Ətraflı: 8ulduz.az (keçid profildədir)», 4 heşteq | Instagram keçidi basılan etmir; profildəki keçid 8ulduz.az/ig/ səhifəsinə aparır |
+| Instagram mətni | Başlıq, izah, «Ətraflı: 8ulduz.az (sayt keçidi profildədir)», 4 heşteq | Instagram keçidi basılan etmir; profildəki keçid saytın ana səhifəsinə aparır (2026-12-01-dən; əvvəl 8ulduz.az/ig/ idi) |
 | Tezlik | 30 dəqiqədən bir, 08–23 Bakı vaxtı, gündə ≤30 (2026-11-24-dək 2 saatdan bir, ≤8) | Rəqiblər gündə ~6 Reels (baku.ws ~30); Facebook API həddi 30; Instagram həddi 100 (şəkilli postlar 2026-11-26-dan gündə ≤12, həddi kod hər videodan əvvəl yoxlayır) |
 | Mövzu | social.cjs seçimi: 4+ mənbəli xəbər, Prezident bölməsi; sıra mənbə sayı × tamaşaçı marağı (2026-11-26-dan: bölmə, zəif mövzu və 15 istiqamət — yuxarıda «Rəqib təhlili» və «Video mövzuları»); eyni mövzu 24 saatda bir dəfə. 2026-11-27-dən: bir hadisənin parçaları bir sayılır, öz görüntülü xəbərə 2 mənbə bəs edir və o, X/dünya videosundan əvvəl gedir, gecənin xəbəri səhər namizəddir (yuxarıda «Seçim: bir hadisə, öz görüntü, gecə») | Əvvəl sıra yalnız mənbə sayı idi: ən çox yazılan xəbər çox vaxt rəsmi tədbirdir və ən az baxılır. Böyük hadisə lentdə çox qrupa bölünürdü və heç biri 4 mənbəyə çatmırdı |
 
@@ -1815,7 +1815,7 @@ Niyə 20:47 (araşdırma, 2026-11-23):
 
 **Platformalar.**
 - Facebook: mətndə `https://8ulduz.az/bolme/hava/` keçidi var. Keçid birbaşa sayta gedir: `www.8ulduz.az` paylaşma serveridir və xəbər nömrəsi olmayan yolu ana səhifəyə yönləndirir. İlk şərh icazəsizdir, ona görə keçid mətndədir.
-- Instagram: «Ətraflı: 8ulduz.az (keçid profildədir)».
+- Instagram: «Ətraflı: 8ulduz.az (sayt keçidi profildədir)».
 - TikTok: SELF_ONLY olduğu kimi qalır, `docs/tiktok.md` §7 müqaviləsi işləyir: `video.json` `own: true`, mp4-də `comment=8ulduz.az`.
 - YouTube: `kind: "hava"`, `url` — hava səhifəsi. Keçid hər gün eyni olduğundan YouTube təkrarı yalnız tarixli başlıqla yoxlayır (`youtube.cjs`). Əvvəlki qayda ilə ikinci günün videosu dünənkinin təkrarı sayılardı.
 - `video.json`-da `source`/`sourceUrl` yoxdur: bu, başqa saytın xəbəri deyil, öz məlumat məhsulumuzdur. Mətn isə saytın qaydasından «8ULDUZ» mənbəyi kimi keçir (`policyViolation`).

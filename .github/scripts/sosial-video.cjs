@@ -757,7 +757,7 @@ ${maraqliTag(x)}`
   : x.tur === "hava"
   ? `${S.cut(x.title, 300)}\n\n${S.cut(x.text, 1500)}\n\n${etrafli(x.link)}\n\n${fbAbune(x)}\n\n${havaKredit(x)}\n\n${havaTag(x)}`
   : `${S.cut(x.title, 300)}\n\n${S.cut(x.text, 900)}\n\n${etrafli(x.link)}\n\n${fbAbune(x)}${credit(x)}\n\n${tag(x)}`);
-// Instagram: keçid basılmır (sosial-paylasma.md) — sayt adı və «keçid profildədir».
+// Instagram: keçid basılmır (sosial-paylasma.md) — sayt adı və «sayt keçidi profildədir» (2026-12-01: profildəki keçid saytın ana səhifəsinə aparır, /ig/-ə yox).
 const igText = x => (x.tur === "maraqli"
   ? `${S.cut(x.title, 300)}
 

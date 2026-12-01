@@ -1,5 +1,5 @@
-// 8ulduz.az/ig/ (sahib, 2026-11-13): Instagram profilindəki keçid bura aparır. Instagram-da paylaşılan son xəbərlər eyni sıra ilə və
-// eyni şəkillə; şəklə toxunanda xəbər açılır. Siyahını «Profillərdə paylaş» işi (.github/scripts/social.cjs igGrid) «ig» budağına yazır.
+// 8ulduz.az/ig/ (sahib, 2026-11-13): Instagram profilindəki keçid bura aparırdı; 2026-12-01-dən profil keçidi saytın ana səhifəsinədir və
+// siyahı yenilənmir (social.cjs IG_SIYAHI). Səhifə köhnə keçidlər üçün son siyahı ilə işləyir: şəklə toxunanda xəbər açılır.
 // Səhifə saytın tətbiqini yükləmir, saytın sürətinə təsir etmir.
 "use strict";
 (function () {

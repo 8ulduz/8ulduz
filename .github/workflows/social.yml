@@ -99,6 +99,8 @@ jobs:
           SOCIAL_MIN_SOURCES: ${{ vars.SOCIAL_MIN_SOURCES }}
           # Instagram şəkilli postları arası, dəqiqə (boş — 120; docs/sosial-video.md «Rəqib təhlili»). Facebook-un arası ayrıdır (18).
           IG_MIN_GAP_MIN: ${{ vars.IG_MIN_GAP_MIN }}
+          # 8ulduz.az/ig/ siyahısı 2026-12-01-dən yenilənmir (profil keçidi sayta aparır); 1 — yenidən yenilənir (social.cjs).
+          IG_SIYAHI: ${{ vars.IG_SIYAHI }}
           SOCIAL_PER_RUN: ${{ vars.SOCIAL_PER_RUN }}
           # Siyahı boşdursa (keş itib) bu dövrə heç nə paylaşılmır (social.cjs seedCold); 1 — məqsədli sıfırlamada dərhal paylaş.
           SOCIAL_COLD: ${{ vars.SOCIAL_COLD }}
@@ -136,7 +138,7 @@ jobs:
   # sosial şəbəkə açarları bu işə verilmir. main-ə və saytın xəbər axınına toxunmur.
   ig:
     needs: post
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && vars.IG_SIYAHI == '1' }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:

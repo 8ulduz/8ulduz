@@ -51,7 +51,14 @@ Ona görə mətnlər burada hazırdır, kopyalayıb hər tətbiqdə yapışdırm
   YouTube · TikTok · Telegram · Facebook — keçidlər aşağıda
   X: @8ulduz · ✉️ info@8ulduz.az
   ```
-- **Keçidlər** (5-ə qədər): Sayt, YouTube, TikTok, Telegram, Facebook.
+- **Keçidlər** (5-ə qədər; sahib 2026-12-01-də qurdu, bu sıra ilə):
+  1. `https://8ulduz.az` — «Sayt - ən son xəbərlər» (postların «Ətraflı: 8ulduz.az (sayt keçidi profildədir)» sətri buna aparır);
+  2. `https://www.youtube.com/@8ULDUZ?sub_confirmation=1` — YouTube abunə pəncərəsi ilə;
+  3. `https://t.me/sekkizulduz_az`;
+  4. `https://www.facebook.com/8ulduz.az`;
+  5. `https://www.tiktok.com/@8ulduz.az`.
+
+  `8ulduz.az/ig/` profildən çıxarılıb: səhifə köhnə keçidlər üçün açıq qalır (son siyahı), yenilənmir (`IG_SIYAHI`, [sosial-paylasma.md](sosial-paylasma.md)).
 - **Əlaqə seçimləri** (peşəkar hesab): e-poçt `info@8ulduz.az` («E-poçt» düyməsi profildə görünür).
 
 ## Facebook (səhifə → Haqqında / Redaktə et)

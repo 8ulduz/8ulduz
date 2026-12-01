@@ -4,7 +4,7 @@ Sahibin göstərişi (2026-11-05): «bizim xəbərlərimiz profillərimizdə pay
 
 ## Necə işləyir
 
-- `.github/workflows/social.yml` hər 20 dəqiqədən bir (:07, :27, :47) işə düşür. Xəbər axınından ayrıdır, main-ə yazmır (yalnız `/ig/` siyahısını `ig` budağına), sayta yük gətirmir.
+- `.github/workflows/social.yml` hər 20 dəqiqədən bir (:07, :27, :47) işə düşür. Xəbər axınından ayrıdır, main-ə yazmır (`/ig/` siyahısı 2026-12-01-dən yenilənmir — `IG_SIYAHI`), sayta yük gətirmir.
 - `.github/scripts/social.cjs` lentdən ən vacib xəbəri seçir: son 3 saatda ən azı 4 mənbənin yazdığı azərbaycanca xəbər və ya Prezident bölməsinin xəbəri. Ən çox mənbəli birinci gedir.
 - Hər şəbəkəyə bir dövrədə bir post gedir, yəni saatda ən çox 3. Eyni xəbər iki dəfə getmir.
 - Keçid saytın paylaşma səhifəsidir (`https://www.8ulduz.az/<nömrə>?h=<saat>`). Önizləmədə başlıq və şəkil görünür, oxucu saytda açılır.
@@ -50,7 +50,7 @@ Sahibin göstərişi (2026-11-06). Ayrıca açar lazım deyil, Facebook açarı 
 3. developers.facebook.com → «8ulduz paylasma» tətbiqi → istifadə ssenarisi əlavə edin: Instagram məzmununu idarə etmək. İcazələr: `instagram_basic`, `instagram_content_publish`.
 4. Graph API Explorer: əvvəlki icazələr (`pages_show_list`, `pages_read_engagement`, `pages_manage_posts`) üstəgəl yuxarıdakı ikisi ilə yeni açar alın, «Extend» edin. Secrets: `FB_PAGE_TOKEN`-i yeniləyin.
 
-Nə paylaşılır: Facebook-dakı qayda ilə seçilən, **şəkli olan** xəbər, 120 dəqiqədən bir (2026-11-26-dan; `IG_MIN_GAP_MIN`, gündə ən çox ~12). Mətn: başlıq, xülasə, «Ətraflı: 8ulduz.az». Instagram postdakı keçidi basılan etmir, ona görə saytın ünvanı profilin «bio» hissəsinə yazılmalıdır. Instagram şəkli qəbul etməsə (format, ölçü), həmin xəbər ötürülür. Söndürmək: Variables `INSTAGRAM` = `0`.
+Nə paylaşılır: Facebook-dakı qayda ilə seçilən, **şəkli olan** xəbər, 120 dəqiqədən bir (2026-11-26-dan; `IG_MIN_GAP_MIN`, gündə ən çox ~12). Mətn: başlıq, xülasə, «Ətraflı: 8ulduz.az (sayt keçidi profildədir)». Instagram postdakı keçidi basılan etmir; profildə (2026-12-01, sahib) 5 keçid var: sayt `8ulduz.az`, YouTube `@8ULDUZ?sub_confirmation=1`, Telegram, Facebook `8ulduz.az`, TikTok. `8ulduz.az/ig/` profildən çıxarılıb: səhifə köhnə keçidlər üçün son siyahı ilə açıq qalır, siyahı yenilənmir (`IG_SIYAHI=1` qaytarır). Instagram şəkli qəbul etməsə (format, ölçü), həmin xəbər ötürülür. Söndürmək: Variables `INSTAGRAM` = `0`.
 
 ## Canlı tıxac (sahib, 2026-11-30)
 
