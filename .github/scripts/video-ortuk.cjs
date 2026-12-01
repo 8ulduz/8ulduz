@@ -263,12 +263,15 @@ function uzUstunde(b, uzler = []) {
 // düşən, kadrın ≥ 1%-ni tutan yama riskdir, klip götürülmür.
 const ORTA = { x0: 0.25, x1: 0.75, y0: 0.08, y1: 0.6 }, ORTA_SAHE = 0.01;
 function qerar(qutular, uzler = []) {
-  const sil = [];
+  const sil = [], atilan = [];
   for (const b of qutular || []) {
     if (uzler === null && !(b.tip === "altyazi" || b.tip === "zolaq" || b.x1 - b.x0 >= 0.6) && sahe(b) >= ORTA_SAHE) {
       const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
       if (cx > ORTA.x0 && cx < ORTA.x1 && cy > ORTA.y0 && cy < ORTA.y1) return { redd: `${b.tip} kadrın orta hissəsindədir, üzlər bilinmir (Gemini cavab vermədi) — təmizləmə əsas obyekti korlaya bilər` };
     }
+    // Yalnız statik tapmanın qutusu (Gemini görməyib) üzün üstündədirsə klip atılmır, qutu təmizlənmir (iş 46733544924, Ms. Rachel —
+    // tripod kadrında mikrofonun hissəsi): üz korlanmır; əsl örtük olsa montajdan əvvəlki OCR və son qapı tutur.
+    if (b.tip === "statik" && uzUstunde(b, uzler || [])) { atilan.push(b); continue; }
     if (uzUstunde(b, uzler || [])) return { redd: `${b.tip}${b.yazi ? ` «${b.yazi.slice(0, 30)}»` : ""} üzün üstündədir — təmizləmə əsas obyekti (üzü) korlayır` };
     const a = sahe(b), cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2, en = b.x1 - b.x0, hund = b.y1 - b.y0;
     const zolaq = b.tip === "altyazi" || b.tip === "zolaq" || en >= 0.6;
@@ -284,7 +287,7 @@ function qerar(qutular, uzler = []) {
     if (a > H.merkezBoyuk && cx > 0.3 && cx < 0.7 && cy > 0.3 && cy < 0.7) return { redd: `${b.tip} kadrın mərkəzindədir (${Math.round(a * 100)}%)` };
     sil.push(b);
   }
-  return { sil };
+  return { sil, ...(atilan.length ? { atilan } : {}) };
 }
 // Seçimin sonunda: { qutular, sil, redd, yol } — yol: hansı tapma işlədi ("gemini+statik", "statik", "heç biri").
 // tam: bütöv klip (sahib/tam — video-menbe.cjs tamKlip): statik və Gemini tapması bütün pəncərəyə (TAM_PENCERE_S) baxır.

@@ -179,3 +179,13 @@ test("duzelt: a transient tapma box that the dense OCR reads only as scene text 
   assert.equal(d.kes.length, 1);
   assert.equal(d.sil.length, 0);
 });
+
+// Canlı yol (iş 46733544924, Ms. Rachel, paylaşmadan): statik tapmanın səhnə qutusu (mikrofon) üzə düşdü, klip atıldı.
+test("duzelt: a static-only box (Gemini did not see it) on a face is not cleaned and does not refuse the clip; a Gemini overlay on a face still refuses", () => {
+  const uz = [{ x0: 0.45, y0: 0.1, x1: 0.7, y1: 0.75 }];
+  const d = VO.qerar([{ x0: 0.575, y0: 0.68, x1: 0.63, y1: 0.79, tip: "statik" }, { x0: 0.02, y0: 0.02, x1: 0.1, y1: 0.08, tip: "loqo" }], uz);
+  assert.equal(d.redd, undefined);
+  assert.deepEqual(d.sil.map(b => b.tip), ["loqo"]);
+  assert.equal(d.atilan.length, 1);
+  assert.match(VO.qerar([{ x0: 0.5, y0: 0.2, x1: 0.65, y1: 0.3, tip: "loqo", yazi: "BEANYMAN" }], uz).redd, /üzün üstündədir/);
+});
