@@ -823,6 +823,10 @@ function storyFields(a) {
     ...(a.kind === "x" ? { kind: "x", url: a.url || "https://8ulduz.az/#/videolent" } : {}),
     // Kanal videosu (video-kanal.cjs): sourceUrl Telegram/Instagram postudur — YouTube və TikTok yükləyicisi onu mənbə qaydası ilə ötürür.
     ...(a.kind === "kanal" ? { kind: "kanal", url: a.url || "https://8ulduz.az/", sayt: a.sayt || "" } : {}),
+    // Hesab videosu (video-hesab.cjs): növ yükləyicilərə düşməlidir — publishedAt mənbədəki paylaşımın vaxtıdır (həftələr əvvəl ola bilər).
+    // 2026-12-01 (iş 46590117336): kind düşmürdü, YouTube/TikTok onu adi xəbər sayıb «12 saatdan köhnədir» ilə ötürürdü; xarici mənbə
+    // qaydası və YouTube-un avtomatik dayanması (hesab) da ona tətbiq olunmurdu.
+    ...(a.kind === "hesab" ? { kind: "hesab", ...(a.url ? { url: a.url } : {}) } : {}),
     // Qaynar hadisə (sosial-video.cjs qaynarlar): YouTube növbəsində birinci pillə, TikTok düsturunda istisna (2026-11-30: əvvəl
     // video.json-a düşmürdü, yükləyicilər onu görmürdü).
     ...(a.qaynar ? { qaynar: 1 } : {}),
