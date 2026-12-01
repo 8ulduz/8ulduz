@@ -219,3 +219,15 @@ test("owner's picks: a temporary failure (Gemini quota, download) is retried wit
   const tk = fs.readFileSync(path.join(root, ".github", "scripts", "tiktok.cjs"), "utf8");
   assert.match(tk, /\.includes\(m\.kind\) && !m\.qaynar && !m\.sahib && !m\.sinaq && env\.TIKTOK_DUSTUR !== "0"/);
 });
+
+// 01.12, 19:22 (iş 46721145018): jurnala «bu dövrədə … video alınmadı» yazılırdı, əsl səbəb («kadr cümləsi alınmadı (Gemini cavab vermir)»)
+// itirdi — müvəqqəti xəta cəhd kimi sayılırdı.
+test("sahib queue: the specific skip line is the reason, not the generic end-of-cycle line; a Gemini outage is not counted", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sebeb-")), logs = [];
+  const state = SV.readState("/yoxdur", NOW), ilk = JSON.parse(fs.readFileSync(path.join(root, ".github", "video-sahib.json"), "utf8")).items[0];
+  const hazirla = async a => { a.log("X videosu: ötürülür (kadr: kadr cümləsi alınmadı (Gemini cavab vermir)) — @a: …"); a.log("X videosu: bu dövrədə şərhə yetən faktlı, kadrları yoxlamadan keçən video alınmadı"); return null; };
+  assert.equal(await SV.sahibSec({ now: NOW, state, env: {}, policy: () => false, dir, log: s => logs.push(s), post: true, hazirla }), null);
+  assert.equal(state.sq[ilk.id].n, undefined, "cəhd sayılmır");
+  assert.match(state.sq[ilk.id].gec, /kadr cümləsi alınmadı \(Gemini cavab vermir\)/);
+  assert.ok(logs.some(s => /müvəqqəti xəta \(cəhd sayılmır\).*kadr cümləsi alınmadı/.test(s)), logs.join(" | "));
+});

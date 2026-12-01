@@ -745,7 +745,9 @@ async function xSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla
 // element SAHIB_ARA_DEQ sonra yenidən, SAHIB_CEHD cəhddən sonra rədd. Klip montajın bütöv göstərdiyindən (VX.SAHIB_MAX_S, yoxdursa VX.MAX_S)
 // uzundursa gözləyir. SAHIB_NOVBE=0 — söndürülür.
 const sahibMaxS = () => Number(VX.SAHIB_MAX_S) || Number(VX.MAX_S) || 59;
-const SAHIB_SEBEB = /X videosu: (ötürülür|indi yoxlanmır|əl ilə seçim|fayl alınmadı|bu dövrədə|bu dövrənin)|::warning::X videosu/;
+// Səbəb: əvvəl konkret sətir (ötürülür, indi yoxlanmır …), yoxdursa ümumi («bu dövrədə …»). 01.12, 19:22 (iş 46721145018): «kadr cümləsi alınmadı
+// (Gemini cavab vermir)» yerinə ümumi sətir yazılırdı — müvəqqəti xəta tanınmırdı, cəhd sayılırdı.
+const SAHIB_SEBEB = /X videosu: (ötürülür|indi yoxlanmır|əl ilə seçim|fayl alınmadı)|::warning::X videosu/, SAHIB_SEBEB_UMUMI = /X videosu: (bu dövrədə|bu dövrənin)/;
 async function sahibSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla = VD.xHazirla, novbe = VD.sahibNovbe }) {
   if (env.SAHIB_NOVBE === "0") return null;
   const n = novbe(state, now, { maxS: sahibMaxS() });
@@ -754,7 +756,7 @@ async function sahibSec({ now, state, env, fetch: f, policy, dir, log, post, haz
   log(`video: sahibin növbəsi — ${it.id} (@${it.a}, ${it.movzu || "mövzusuz"}; ${n.qalan} video gözləyir): ${it.c}`);
   const x = await xSec({ now, state, env, fetch: f, policy, dir, log: s => { setir.push(String(s)); log(s); }, post, hazirla, sahib: it });
   if (x) return x;
-  const sebeb = setir.filter(s => SAHIB_SEBEB.test(s)).pop() || "səbəb jurnalda yoxdur";
+  const sebeb = setir.filter(s => SAHIB_SEBEB.test(s)).pop() || setir.filter(s => SAHIB_SEBEB_UMUMI.test(s)).pop() || "səbəb jurnalda yoxdur";
   if (post) sahibXeta(state, it.id, sebeb, now, log);
   return null;
 }
