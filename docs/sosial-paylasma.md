@@ -82,7 +82,8 @@ Sahibin sözü: «Niyə 30 dəq və 3 saat? Bu qəbuledilməzdir. Bunu əvvəl r
   - Azərbaycan hadisəsi birincidir;
   - eyni hadisəyə bir kart: xəbərləri, mövzusu, eyni yerdə eyni növ hadisə 3 saat;
   - saytın qaydası (qırmızı xətt 2), media qaydası və dil qapısının deterministik hissəsi başlığa və xülasəyə tətbiq olunur;
-  - ölüm, yaralanma, qətl xəbərində mənbə şəkli göstərilmir (qan qadağası).
+  - qan qadağası: ölüm, yaralanma, qətl xəbərində hadisə yerinin şəkli göstərilmir. Tanınmış adamın vəfatında (nekroloq) onun portreti olar (koordinator, 2026-12-01).
+- **Kartın mətni:** saytdakı başlıq və xülasə. Xülasə hadisənin bütün xəbərlərindən deterministik seçilir: yalnız tam cümlələr (ən azı 4 söz), ən çox 260 simvol, ən dolğunu birinci, dil qapısından (say qapısı da) keçən. «… xəbər verir ki» kimi istinad cümlələri çıxır. Uyğun cümlə yoxdursa xülasə sətri olmur (2026-12-01-in ilk kartında tək «Müğənni» sözü idi). Kartda və post mətnində mənbə/kredit sətri yoxdur (sahib, 2026-11-29: «bizdən başqa heç bir hesabda olmur»); mənbə keçidləri saytın xəbər səhifəsində qalır.
 - **Ölçü (27–30 noyabr arxivi):** bu süzgəcdən gündə 12–30 xəbər keçərdi. Bu yuxarı həddir: arxivdə alt mənbələrin vaxtı saxlanmır, real «20 dəqiqədə 5 sayt» siqnalı daha azdır. Kart həddi saatda 3 (`SON_DEQIQE_SAATDA`), gündə 12 (`SON_DEQIQE_GUNDE`), aralarında 10 dəqiqə (`SON_DEQIQE_ARA_DEQ`).
 - **Hara gedir:**
   - Telegram: gündə ən çox 5 (`SON_DEQIQE_TG_GUNDE`), 23:00–08:00 arası səssiz. Gecə də işləyir.

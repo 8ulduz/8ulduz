@@ -13,7 +13,8 @@
 // protokol və Prezident bölməsi (Zuğulba) yox; reklam/elan yox. Media qaydası (video-qayda.cjs) və saytın qaydası (policyViolation, qırmızı
 // xətt 2) başlıq və xülasəyə tətbiq olunur; dil qapısının deterministik hissəsi (dil-yoxla.cjs, say qapısı da) başlığı yoxlayır.
 // Azərbaycan hadisəsi (bölmə «dunya» deyil) birinci. Eyni hadisəyə bir kart (qrupun hər xəbəri və mövzusu yadda qalır, 24 saat).
-// Qan qadağası: ölüm, yaralanma, qətl sözü olan xəbərin şəkli kartda yoxdur (yalnız mətn).
+// Qan qadağası: ölüm, yaralanma, qətl xəbərində hadisə yerinin şəkli kartda yoxdur (yalnız mətn); tanınmış adamın vəfatında portret olar.
+// Kartda və post mətnində mənbə/kredit sətri yoxdur (sahib, 2026-11-29: «bizdən başqa heç bir hesabda olmur»); saytın xəbər səhifəsində qalır.
 //
 // Hara: Facebook səhifəsi (kart + mətn + xəbərin www.8ulduz.az keçidi + səhifə keçidi), Instagram hekayəsi, Telegram kanalı (gündə
 // SON_DEQIQE_TG_GUNDE (5), gecə səssiz). Saatda SON_DEQIQE_SAATDA (3), gündə SON_DEQIQE_GUNDE (12), aralarında SON_DEQIQE_ARA_DEQ (10)
@@ -51,7 +52,8 @@ const bakuDate = t => { const d = new Date(t + BAKU); return `${d.getUTCDate()} 
 const html = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // Reklam, elan, xidmət: hadisə deyil.
 const REKLAM = /reklam|\belan\b|endirim|kampaniya|aksiya|vakansiya|tender|müsabiqə elan|qeydiyyat başla|bilet satışı|promo/iu;
-// Qan qadağası (sahib, 2026-11-27): ölüm, yaralanma, qətl xəbərinin mənbə şəkli kartda göstərilmir.
+// Qan qadağası (sahib, 2026-11-27: meyit, qan, ölüm anı yox). Ölüm, yaralanma, qətl xəbərində hadisə yerinin (mənbənin) şəkli kartda
+// göstərilmir. İstisna — tanınmış adamın vəfatı (nekroloq): şəkil onun portretidir, hadisə yeri deyil (koordinator, 2026-12-01).
 const AGIR = /həlak|ölüb|öldü|ölən|ölüm|meyit|cəsəd|\bqan\b|qanl|yaral|qətl|öldür|intihar|bıçaq|güllə|xəsarət/iu;
 
 // Vacib hadisə (koordinator, 2026-11-30: yanğın, qəza, partlayış, təbii fəlakət, ordu, böyük idman nəticəsi): video profilinin 15
@@ -104,13 +106,29 @@ function oxuVeziyyet(s, now) {
 // Kartın mətni: saytdakı başlıq və 1–2 tam cümlə xülasə (mənbədə kəsilibsə yalnız tam cümlələr).
 // Mənbəyə istinad cümləsi («Moderator.az "Haber Global"a istinadən xəbər verir ki, …») kartda yoxdur.
 const ISTINAD = /xəbər verir|istinadən|məlumat verir ki|bildirir ki|xəbər verib ki/iu;
-const xulase = a => {
+// Koordinator, 2026-12-01 (ilk kart: xülasə tək söz «Müğənni» idi): hadisənin bütün xəbərlərinin (qrupun) xülasələrindən ən dolğunu
+// deterministik seçilir — yalnız tam cümlələr (ən azı 4 söz, sonu . ! ?), ən çox 260 simvol; ən uzunu birinci, dil qapısından (say qapısı
+// da) keçən götürülür. Heç biri yoxdursa kartda xülasə sətri yoxdur (tək söz qoyulmur).
+const TAM = c => /[.!?…]["»”')]*$/.test(c) && (c.match(/\p{L}+/gu) || []).length >= 4;
+function xulaseOf(a) {
   const s = S.sentences(a?.summary, 400, true) || S.sentences(a?.summary, 400);
-  const cumleler = (s || "").split(/(?<=[.!?])\s+(?=\p{Lu})/u).filter(c => c && !ISTINAD.test(c));
+  const cumleler = (s || "").split(/(?<=[.!?])\s+(?=\p{Lu})/u).filter(c => c && TAM(c) && !ISTINAD.test(c));
   let out = "";
   for (const c of cumleler) { if ((out + " " + c).trim().length > 260) break; out = (out + " " + c).trim(); }
   return out && out !== S.clean(a?.title) ? out : "";
-};
+}
+function xulase(a, diger = [], D = dil()) {
+  const title = S.clean(a?.title), seen = new Set(), list = [];
+  for (const x of [a, ...diger]) { const t = xulaseOf(x); if (t && !seen.has(t)) { seen.add(t); list.push({ t, menbe: S.clean(x?.summary) }); } }
+  list.sort((x, y) => y.t.length - x.t.length);
+  for (const c of list) {
+    if (!DY.varmi(D.kod)) return c.t;
+    let r = null;
+    try { r = DY.metnYoxla({ basliq: title, metn: c.t, menbe: `${c.menbe}\n${title}` }, { dil: D.kod }); } catch { r = { kecir: false }; }
+    if (!r || r.kecir) return c.t;
+  }
+  return "";
+}
 
 // Qrupun nümayəndəsi: öz sətri + qrupun digər xəbərlərinin mənbələri (kartdakı «Mənbələr» bütün hadisəni göstərir).
 function birlesik(x, uzv) {
@@ -127,7 +145,7 @@ function hadiseQiymeti(g, now, o, policy, D = dil()) {
   const an = VS.qaynarAni(g.uzv, { n: o.n, deq: o.deq });
   if (!an) return null;
   if (now - an.siqnal > o.yasDeq * 60e3) return { yox: `siqnal köhnədir (${Math.round((now - an.siqnal) / 60e3)} dəq)` };
-  const x = g.uzv.find(u => u.a.category !== "prezident") || g.uzv[0], a = birlesik(x, g.uzv), title = S.clean(a.title), sum = xulase(a);
+  const x = g.uzv.find(u => u.a.category !== "prezident") || g.uzv[0], a = birlesik(x, g.uzv), title = S.clean(a.title), sum = xulase(a, g.uzv.map(u => u.a).filter(y => y !== x.a), D);
   const metn = `${title} ${S.clean(a.summary)}`;
   if (a.category === "prezident" || D.re.protokol.test(title)) return { yox: "protokol" };
   if (D.re.zeif?.test(title)) return { yox: "rəsmi tədbir" };
@@ -203,8 +221,7 @@ function kartHtml(post, size = "lent") {
   const story = size === "hekaye", W = 1080, H = story ? 1920 : 1350, k = story ? 1 : 0.8, px = n => `${Math.round(n * k)}px`;
   let logo = "";
   try { logo = `data:image/png;base64,${fs.readFileSync(LOGO).toString("base64")}`; } catch {}
-  const img = AGIR.test(`${post.title} ${post.sum}`) ? "" : sekil(post.a);
-  const menbe = [...new Set([post.a.source, ...(post.a.alts || []).map(x => x?.source)].map(s => S.clean(s)).filter(Boolean))];
+  const img = post.nov !== "taninmis" && AGIR.test(`${post.title} ${post.sum}`) ? "" : sekil(post.a);
   const tl = post.title.length, ts = (tl > 140 ? 54 : tl > 100 ? 62 : tl > 70 ? 70 : 78) + (story && !img ? 12 : 0);
   return `<!doctype html><html lang="az"><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0;padding:0;font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0}
@@ -220,7 +237,6 @@ body{background:linear-gradient(170deg,#0b1220 0%,#111827 55%,#1a1020 100%);colo
 .pic{margin-top:${px(28)};width:100%;aspect-ratio:16/9;border-radius:${px(28)};background:#1f2937;object-fit:cover;display:block}
 h1{font-size:${px(ts)};font-weight:800;line-height:1.12;margin-top:${px(30)};border-left:${px(14)} solid #dc2626;padding-left:${px(28)}}
 .sum{font-size:${px(38)};line-height:1.35;color:#cbd5e1;margin-top:${px(26)}}
-.src{font-size:${px(28)};color:#94a3b8;margin-top:${px(24)}}
 .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;padding-top:${px(24)}}
 .cta{font-size:${px(46)};font-weight:800;color:#fbbf24}
 .cta small{display:block;font-size:${px(30)};font-weight:400;color:#cbd5e1;margin-top:${px(6)}}
@@ -231,7 +247,6 @@ h1{font-size:${px(ts)};font-weight:800;line-height:1.12;margin-top:${px(30)};bor
 ${img ? `<img class="pic" src="${html(img)}" data-o="${html(post.a.imageUrl)}" alt="" referrerpolicy="no-referrer" onerror="if(this.dataset.o){this.src=this.dataset.o;this.dataset.o=''}else this.remove()">` : ""}
 <h1>${html(post.title)}</h1>
 ${post.sum ? `<div class="sum">${html(post.sum)}</div>` : ""}
-<div class="src">Mənbələr: ${html(menbe.slice(0, 4).join(", "))}${menbe.length > 4 ? ` və daha ${menbe.length - 4} sayt` : ""}</div>
 </div></div>
 <div class="foot"><div class="cta">8ulduz.az<small>ətraflı və bütün xəbərlər</small></div></div>
 <script>

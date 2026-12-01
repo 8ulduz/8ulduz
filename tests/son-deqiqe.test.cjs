@@ -63,14 +63,23 @@ test("son-dəqiqə: one card per event — posted ids, the same topic and the sa
   assert.deepEqual(SD.secim([xeber("Lənkəranda iki avtomobil toqquşub")], NOW, tg, o()).post.nets, ["hekaye"], "Telegram gündə 5");
 });
 
-test("son-dəqiqə: the card shows the site's title, a short summary, sources and our logo; no source photo for deaths and injuries", () => {
+test("son-dəqiqə: the card shows the site’s title, the fullest whole-sentence summary and our logo, no source line; no scene photo for deaths and injuries, a portrait for an obituary", () => {
   const a = xeber("Sumqayıtda avtobusda yanğın başlayıb"), b = xeber("Ağsuda qəza olub, ölən var");
   const post = x => ({ t: NOW, a: x, title: x.title, sum: SD.xulase(x), say: 6, an: { siqnal: NOW }, nets: [] });
   const h1 = SD.kartHtml(post(a), "hekaye"), h2 = SD.kartHtml(post(b), "lent");
   assert.ok(h1.includes("SON DƏQİQƏ") && h1.includes("Sumqayıtda avtobusda yanğın başlayıb") && h1.includes("Hadisə yerinə təcili yardım"));
   assert.ok(h1.includes("https://img.8ulduz.az/?url=https%3A%2F%2Freport.az%2Fs.jpg&amp;w=960&amp;we&amp;output=webp&amp;q=70"), "şəkil öz keşimizdən");
-  assert.ok(h1.includes("Mənbələr: Report, APA, Oxu.az, Qafqazinfo və daha 2 sayt"));
-  assert.ok(!h2.includes("<img class=\"pic\""), "ölüm xəbərinin şəkli yoxdur");
+  assert.ok(!h1.includes("Mənbələr") && !h1.includes("Report"), "sahib 2026-11-29: kartda mənbə/kredit sətri yoxdur");
+  assert.ok(!h2.includes("<img class=\"pic\""), "ölüm/yaralanma xəbərində hadisə yerinin şəkli yoxdur");
+  const nek = xeber("Xalq artisti vəfat etdi", { summary: "Tanınmış müğənni uzun sürən xəstəlikdən sonra dünyasını dəyişib. Ölümü ailəsini sarsıdıb." });
+  assert.ok(SD.kartHtml({ ...post(nek), sum: nek.summary, nov: "taninmis" }, "lent").includes("<img class=\"pic\""), "nekroloq: portret olar (koordinator 2026-12-01)");
+  assert.ok(!SD.kartHtml({ ...post(nek), sum: nek.summary, nov: "qeza" }, "lent").includes("<img class=\"pic\""), "eyni mətn qəzadırsa — şəkil yox");
+  // Xülasə: tək söz yox; qrupun ən dolğun tam cümləsi; heç biri yoxdursa sətir yoxdur.
+  const tek = { ...xeber("Vaqif Şıxəliyev vəfat etdi"), summary: "Müğənni." };
+  assert.equal(SD.xulase(tek), "", "tək söz xülasə deyil");
+  assert.equal(SD.xulase(tek, [{ ...tek, summary: "Tanınmış müğənni Vaqif Şıxəliyev uzun sürən xəstəlikdən sonra vəfat edib. Moderator.az xəbər verir ki, dəfn sabah olacaq." }]),
+    "Tanınmış müğənni Vaqif Şıxəliyev uzun sürən xəstəlikdən sonra vəfat edib.", "qrupun digər xəbərinin tam cümləsi, istinad cümləsi yox");
+  assert.ok(!SD.kartHtml({ ...post(tek), sum: SD.xulase(tek) }, "lent").includes("class=\"sum\""), "xülasəsiz kartda boş sətir yoxdur");
   assert.ok(h1.includes("data:image/png;base64,"), "loqo (assets/logo-kicik.png) kartın içindədir");
   assert.ok(h1.includes("font-variant-ligatures:none") && h1.includes(`"liga" 0,"clig" 0`), "«fi» liqaturası yoxdur (i-nin nöqtəsi itirdi)");
   const tg = SD.metn(post(a), "telegram"), fb = SD.metn(post(a), "facebook");
