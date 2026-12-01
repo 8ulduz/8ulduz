@@ -110,12 +110,13 @@ const QADCET = { uygun: true, movzu: "qadcet", maraq: 5, maraq_sebeb: "Qadcet ka
 const reel = (id, o = {}) => ({ id, media_product_type: "REELS", media_url: `https://cdn.ig.example/${id}.mp4`, permalink: `https://www.instagram.com/reel/${id}/`,
   timestamp: new Date(NOW - 3 * 3600e3).toISOString(), caption: "Как вам такое ребят ?", view_count: 100000, ...o });
 
-test("maraq: the score rides in the text request — a similar account's video below 4 does not go (ad, vlog, local topic, giveaway, talking head); the owner's own accounts are only logged; no score → no video", async () => {
+test("maraq: the score rides in the text request — a video below 4 does not go (ad, vlog, local topic, giveaway, talking head), the owner's own accounts too (2026-12-01); a country-specific local topic never goes; no score → no video", async () => {
   const p = H.promptOf({ m: { hesab: "x" }, metn: "Блогер показывает новый смартфон." });
   assert.match(p, /maraq: bu videonun Azərbaycan tamaşaçısı üçün maraq balı, 1-dən 5-ə tam ədəd/);
   for (const rx of [/məhsulun reklamı və ya brendin təqdimatıdır/, /şəxsi vloqu və ya səyahət gündəliyidir/, /müəllifin ölkəsinə xas daxili mövzudur/, /oyun, hədiyyə, uduş, tapmaca və ya sorğudur/,
     /kadrda əsasən danışan adamdır/, /müəllifin dilini bilmədən\s+anlaşılmır/]) assert.match(p, rx);
-  assert.match(p, /"maraq": "1-5 arası ədəd", "maraq_sebeb": "\.\.\."/);
+  assert.match(p, /"maraq": "1-5 arası ədəd", "maraq_sebeb": "\.\.\.", "daxili": false/);
+  assert.match(p, /daxili: true — video müəllifin ölkəsinə xas daxili mövzudur \(oranın qanunu, sığortası/);
   assert.ok(!/\{maraq_qayda\}|\{dil\}/.test(p), "yer tutucu qalmayıb");
   assert.deepEqual([H.MARAQ_MIN, H.maraqMin({}), H.maraqMin({ HESAB_MARAQ_MIN: "3" }), H.maraqMin({ HESAB_MARAQ_MIN: "9" })], [4, 4, 3, 5]);
   assert.deepEqual([4, "4", 4.4, 0, 6, "", null, "yüksək"].map(v => H.maraqOf({ maraq: v })), [4, 4, 4, 0, 0, 0, 0, 0]);
@@ -130,9 +131,16 @@ test("maraq: the score rides in the text request — a similar account's video b
   assert.deepEqual([r.yox, r.maraq, r.maraqSebeb, r.title], [undefined, 4, "Qadcet kadrda aydın göstərilir.", QADCET.basliq]);
   r = await yaz({ maraq: 3 }, false, { HESAB_MARAQ_MIN: "3" });
   assert.equal(r.maraq, 3, "hədd Variables ilə dəyişir");
-  // Sahibin özünün göndərdiyi hesab: bal jurnala düşür, hədd tətbiq olunmur.
+  // Sahibin özünün göndərdiyi hesab da (sahib, 2026-12-01: «Rusiyada sığorta işinin bizə nə dəxli. Sildim» — @lebedkoss, 2/5): hədd eynidir.
   r = await yaz({ maraq: 2, maraq_sebeb: "Uzun izahdır." }, true);
-  assert.deepEqual([r.yox, r.maraq], [undefined, 2]);
+  assert.deepEqual([r.yox, r.maraq], ["maraq balı 2/5 (hədd 4) — Uzun izahdır.", 2]);
+  assert.equal((await yaz({ maraq: 4 }, true)).yox, undefined);
+  // Ölkəyə xas daxili mövzu — baldan asılı olmayaraq (cavabın sahəsi və ya balın səbəbi), hər iki növ hesabda.
+  for (const sahib of [false, true]) {
+    assert.match((await yaz({ maraq: 5, daxili: true, maraq_sebeb: "Rusiyada sığorta qaydası izah olunur." }, sahib)).yox, /^ölkəyə xas daxili mövzu \(maraq balı 5\/5\) — Rusiyada sığorta/);
+    assert.match((await yaz({ maraq: 4, maraq_sebeb: "Müəllifin ölkəsinə xas daxili sığorta məsələsindən bəhs edilir." }, sahib)).yox, /^ölkəyə xas daxili mövzu \(maraq balı 4\/5\)/);
+  }
+  assert.equal((await yaz({ maraq: 5, daxili: false }, true)).yox, undefined);
   // Bal cavabda yoxdursa (və ya 1–5 deyilsə) video getmir — hər iki növ hesabda.
   for (const sahib of [false, true]) for (const m of [undefined, 0, 7, "bilmirəm"]) assert.equal((await yaz({ maraq: m }, sahib)).yox, "maraq balı cavabda yoxdur", `${sahib} ${m}`);
   // Qalan qapılar hamıya eynidir: sahibin hesabında da reklam mövzusu getmir.
@@ -193,6 +201,11 @@ test("maraq: in the pick the owner's accounts come first, then similar ones; a l
   st2.hm = { "oxsar.bir": { n: 3, t: NOW / 1000 - 3600 } };
   await H.hazirla({ now: NOW, state: st2, env: { FB_PAGE_TOKEN: "t" }, policy: xarici, dir: tmp(), log: s => l2.push(s), file, deps: { ...deps, igMedia: async h => { oxunan.push(h); return { media: [] }; } } });
   assert.deepEqual(oxunan, ["oz.hesab"]);
+  // Sahibin hesabı da dalbadal 3 rəddən sonra 7 gün oxunmur (2026-12-01: qapı hamıya eynidir, sahibin hesabı yalnız sırada öndədir).
+  const st3 = SV.readState("/yoxdur", NOW), oxunan3 = [];
+  st3.hm = { "oz.hesab": { n: 3, t: NOW / 1000 - 3600 } };
+  await H.hazirla({ now: NOW, state: st3, env: { FB_PAGE_TOKEN: "t" }, policy: xarici, dir: tmp(), log: () => {}, file, deps: { ...deps, igMedia: async h => { oxunan3.push(h); return { media: [] }; } } });
+  assert.deepEqual(oxunan3, ["oxsar.bir"]);
   assert.ok(l2.some(s => /maraq qapısından dalbadal 3 dəfə keçməyib, 7 gün oxunmur — @oxsar\.bir/.test(s)), l2.join(" | "));
 });
 

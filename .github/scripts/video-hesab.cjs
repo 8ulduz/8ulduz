@@ -63,9 +63,12 @@ const GEMINI_CEHD = 2;
 // (state.ho: hesab → { n, t }); rədd alan hesab sırada arxaya keçir, ORTUK_DAYAN rəddən sonra 24 saat oxunmur. Videosu paylaşılanda sıfırlanır.
 const ORTUK_DAYAN = 3;
 // Maraq qapısı (sahib, 2026-11-30): 30 noyabrda gedən hesab videoları — məhsul reklamı (mühərrik qatqısı), şəxsi vloq (tayqaya balıq
-// ovu) — «mənasız» sayıldı. Bal mətn sorğusunun içində gəlir; oxşar hesabın videosu HESAB_MARAQ_MIN-dən (4) aşağıdırsa getmir. Sahibin
-// özünün göndərdiyi hesabda bal jurnala yazılır, hədd tətbiq olunmur (onları sahib seçib); qalan bütün qapılar hamıya eynidir.
+// ovu) — «mənasız» sayıldı. Bal mətn sorğusunun içində gəlir; video HESAB_MARAQ_MIN-dən (4) aşağıdırsa getmir. 2026-12-01-dən hədd
+// sahibin hesablarına da aiddir (sahib: «Rusiyada sığorta işinin bizə nə dəxli. Sildim» — @lebedkoss, bal 2/5, sahibin hesabı olduğu üçün
+// keçmişdi; 1 dekabrda @misteralexandross-un proyektor reklamı da 2/5 ilə getmişdi): sahibin hesabları yalnız sırada öndədir. Müəllifin
+// ölkəsinə xas daxili mövzu (qanun, sığorta, cərimə, qiymət, yerli yol və qaydalar, bazar) baldan asılı olmayaraq getmir ("daxili": true).
 const MARAQ_MIN = 4, MARAQ_DAYAN = 3, MARAQ_GUN = 7;
+const DAXILI = /ölkəsinə xas|daxili (?:mövzu|məsələ|qayda|qanun)/iu;
 const maraqMin = (env = process.env) => Math.min(5, Math.max(1, num(env.HESAB_MARAQ_MIN, MARAQ_MIN)));
 function maraqReddi(state, hesab, now) { const t = Math.floor(now / 1000); if (hesab) (state.hm ||= {})[hesab] = { n: (Number(state.hm[hesab]?.n) || 0) + 1, t }; }
 function maraqSifirla(state, hesab) { if (hesab && state?.hm) delete state.hm[hesab]; }
@@ -212,7 +215,7 @@ async function namizedler({ list, state, now, o, env, fetch: f, policy, log, dep
   const sec = Math.floor(now / 1000), out = [], hc = (state.hc ||= {});
   const dayanan = list.filter(m => dayanib(state, m.hesab, sec));
   if (dayanan.length) log(`hesab videosu: klipləri dalbadal rədd olunub, 24 saat oxunmur — ${dayanan.map(m => `@${m.hesab}`).join(", ")}`);
-  const maraqsiz = list.filter(m => !m.sahib && maraqDayanib(state, m.hesab, sec));
+  const maraqsiz = list.filter(m => maraqDayanib(state, m.hesab, sec));
   if (maraqsiz.length) log(`hesab videosu: maraq qapısından dalbadal ${MARAQ_DAYAN} dəfə keçməyib, ${MARAQ_GUN} gün oxunmur — ${maraqsiz.map(m => `@${m.hesab}`).join(", ")}`);
   list = list.filter(m => !dayanan.includes(m) && !maraqsiz.includes(m));
   const al = c => {
@@ -304,7 +307,7 @@ Qaydalar:
   ya musiqi klipinin kadrıdırsa.
 
 {kadr_qayda}
-{tercume_qayda}Yalnız JSON qaytar: {"uygun": true, "movzu": "...", "maraq": "1-5 arası ədəd", "maraq_sebeb": "...", "basliq": "...", "qisa": "...", "text": "...", "etiket": ["...", "...", "..."]{kadr_json}{tercume_json}}
+{tercume_qayda}Yalnız JSON qaytar: {"uygun": true, "movzu": "...", "maraq": "1-5 arası ədəd", "maraq_sebeb": "...", "daxili": false, "basliq": "...", "qisa": "...", "text": "...", "etiket": ["...", "...", "..."]{kadr_json}{tercume_json}}
 {yazi}
 Paylaşımın mətni ({platforma}): {metn}`;
 // Maraq qapısının qaydası (sahib, 2026-11-30; koordinatorun siyahısı). Ölçü də (hesabların yoxlanması) bu mətni işlədir.
@@ -316,6 +319,8 @@ const MARAQ_QAYDA = `- maraq: bu videonun Azərbaycan tamaşaçısı üçün mar
   oyun, hədiyyə, uduş, tapmaca və ya sorğudur; kadrda əsasən danışan adamdır və göstərilən bir şey yoxdur; müəllifin dilini bilmədən
   anlaşılmır.
 - maraq_sebeb: balın səbəbi, bir qısa cümlə, {dil}.
+- daxili: true — video müəllifin ölkəsinə xas daxili mövzudur (oranın qanunu, sığortası, cəriməsi, vergisi, qiymətləri, yerli yolları və
+  qaydaları, bazarı, dövlət xidməti); yoxsa false.
 `;
 const YAZI_QAYDA = `- Danışığın yazısı avtomatikdir: səhv eşidilmiş, qırıq söz ola bilər. Yalnız aydın anlaşılan fikri götür; mənası bilinməyən sözü
   mətnə gətirmə. Yazıdan nə deyildiyi anlaşılmırsa "uygun": false.
@@ -390,10 +395,12 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
   if (kadr?.dayan) return { yox: `kadr: ${kadr.dayan}` };
   const movzu = MOVZU.includes(String(j.movzu || "")) ? String(j.movzu) : MOVZU_YOX.includes(String(j.movzu || "")) ? String(j.movzu) : "diger";
   if (MOVZU_YOX.includes(movzu)) return { yox: `qadağan mövzu (${movzu})` };
-  // Maraq qapısı: bal cavabda olmalıdır (1–5); oxşar hesabın videosu hədd-dən aşağıdırsa getmir. Sahibin hesabında yalnız jurnala yazılır.
+  // Maraq qapısı: bal cavabda olmalıdır (1–5); video hədd-dən aşağıdırsa getmir — sahibin hesabı da (2026-12-01). Ölkəyə xas daxili mövzu
+  // baldan asılı olmayaraq getmir: cavabın «daxili» sahəsi və ya balın səbəbi («ölkəsinə xas», «daxili mövzu»).
   const maraq = maraqOf(j), mSebeb = clean(j.maraq_sebeb).slice(0, 160), mMin = maraqMin(env);
   if (!maraq) return { yox: "maraq balı cavabda yoxdur" };
-  if (!c.m.sahib && maraq < mMin) return { yox: `maraq balı ${maraq}/5 (hədd ${mMin})${mSebeb ? ` — ${mSebeb}` : ""}`, maraq };
+  if (j.daxili === true || DAXILI.test(mSebeb)) return { yox: `ölkəyə xas daxili mövzu (maraq balı ${maraq}/5)${mSebeb ? ` — ${mSebeb}` : ""}`, maraq };
+  if (maraq < mMin) return { yox: `maraq balı ${maraq}/5 (hədd ${mMin})${mSebeb ? ` — ${mSebeb}` : ""}`, maraq };
   // Mənbə: danışığın yazısı + paylaşımın mətni — rəqəm yoxlaması (checkText) və dil qapısı buna baxır.
   const menbe = [c.yazi, c.metn].filter(Boolean).join("\n");
   const aOf = (title, text) => ({ id: c.id, kind: "hesab", title, summary: text, source: `@${c.m.hesab}`, sourceUrl: c.link, category: "", lang: D.lent.dil });
@@ -445,7 +452,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   const sec0 = Math.floor(now / 1000);
   let pool;
   if (hovuz && hovuz.now === now && hovuz.state === state && hovuz.file === file) {
-    pool = sirala(hovuz.pool.filter(c => !state.skip?.[c.id] && !state.hx?.[c.id] && !dayanib(state, c.m.hesab, sec0) && (c.m.sahib || !maraqDayanib(state, c.m.hesab, sec0))), state);
+    pool = sirala(hovuz.pool.filter(c => !state.skip?.[c.id] && !state.hx?.[c.id] && !dayanib(state, c.m.hesab, sec0) && !maraqDayanib(state, c.m.hesab, sec0)), state);
     log(`hesab videosu: namizədlər bu dövrənin yaddaşından — ${pool.length}`);
   } else { pool = await namizedler({ list, state, now, o, env, fetch: f, policy, log, deps }); hovuz = { now, state, file, pool }; }
   if (!pool.length) { log("hesab videosu: faylı açıq yeni video yoxdur"); return null; }
@@ -504,12 +511,12 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
       at(c, `kadr: ${k.dayan}`); continue;
     }
     (state.hs ||= {})[c.m.hesab] = t;
-    log(`hesab videosu: @${c.m.hesab}${tg ? ` (Telegram t.me/${c.m.kanal})` : ""} — ${c.baxis} baxış, mətn ${yazi ? `danışıqdan (${y?.dil || "?"}, ${y?.soz || 0} söz)` : "paylaşımdan"}${s.movzu ? `, mövzu ${s.movzu}` : ""}${s.maraq ? `, maraq balı ${s.maraq}/5${c.m.sahib ? " (sahibin hesabı — hədd yoxdur)" : ` (hədd ${maraqMin(env)})`}${s.maraqSebeb ? ` — ${s.maraqSebeb}` : ""}` : ""} → ${s.title}`);
+    log(`hesab videosu: @${c.m.hesab}${tg ? ` (Telegram t.me/${c.m.kanal})` : ""} — ${c.baxis} baxış, mətn ${yazi ? `danışıqdan (${y?.dil || "?"}, ${y?.soz || 0} söz)` : "paylaşımdan"}${s.movzu ? `, mövzu ${s.movzu}` : ""}${s.maraq ? `, maraq balı ${s.maraq}/5 (hədd ${maraqMin(env)}${c.m.sahib ? ", sahibin hesabı" : ""})${s.maraqSebeb ? ` — ${s.maraqSebeb}` : ""}` : ""} → ${s.title}`);
     return x;
   }
   log(`hesab videosu: bu dövrədə ${Math.min(pool.length, CEHD)} namizəddən video alınmadı (hovuzda ${pool.length})`);
   return null;
 }
 
-module.exports = { FAYL, SEBEKE, QUMAR, MOVZU, MOVZU_YOX, MARAQ_MIN, MARAQ_DAYAN, MARAQ_GUN, MARAQ_QAYDA, maraqMin, maraqOf, maraqReddi, maraqSifirla, maraqDayanib, sonNov, oxunacaq, options, sebekeSondu, saatdaSay, due, hesablar, namized, tgNamized, platformaAdi, suz, bal, sirala, igSehife, yukOf, YUK_HEDD, ortukReddi, ortukSifirla, ORTUK_DAYAN, kadrCavabi, GEMINI_CEHD, namizedler, promptOf, metnYaz, yadDuzelt, hazirla,
+module.exports = { FAYL, SEBEKE, QUMAR, MOVZU, MOVZU_YOX, DAXILI, MARAQ_MIN, MARAQ_DAYAN, MARAQ_GUN, MARAQ_QAYDA, maraqMin, maraqOf, maraqReddi, maraqSifirla, maraqDayanib, sonNov, oxunacaq, options, sebekeSondu, saatdaSay, due, hesablar, namized, tgNamized, platformaAdi, suz, bal, sirala, igSehife, yukOf, YUK_HEDD, ortukReddi, ortukSifirla, ORTUK_DAYAN, kadrCavabi, GEMINI_CEHD, namizedler, promptOf, metnYaz, yadDuzelt, hazirla,
   METN_MIN, KLIP_BOYU, MIN_S, MAX_S };
