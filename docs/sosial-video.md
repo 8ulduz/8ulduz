@@ -753,6 +753,31 @@ X-in gecikməsinin əsas hissəsi X yazıçısının hesab növbəsidir (hər Vi
 
 **Proqnoz (əvvəlki seçimlərə tətbiq).** Son 3 günün 63 Azərbaycan hadisəsi videosundan 14-ü (22%) seçiləndə 30 dəqiqədən təzə idi (sayt xəbəri 4/26, kanal 8/34, qaynar 2/3); onların paylaşım gecikməsi median 13, p90 31 dəqiqədir. Dünya və X-in 34 videosundan 14-ü 180 dəqiqədən təzə idi (X 2/19). Yerə həddən təzə başqa namizəd gəlib-gəlməyəcəyi keçmiş jurnaldan bilinmir — kanalların hər dövrədə oxunması və təzəliyin sırada çəkisi bunu artırmalıdır; canlı ölçü jurnaldakı «video: yaş» sətrindəndir. Azərbaycan hadisəsi videolarının sayı azala bilər: hədd Variables-da (`AZ_YAS_DEQ`) dəyişir.
 
+## Sahibin növbəsi (sahib, 2026-12-01)
+
+Sahib saytın Videolentindəki 14 «Çox baxılan» videonu göstərib yazdı: «Bunların hamısına keyfiyyətli video hazırlansın. Əskiksiz olmalarına diqqət et. Növbə ilə bütün hesablarda paylaşılar.»
+
+- **Siyahı:** `.github/video-sahib.json`. Sahibin hər videosu üçün bir element var. Element paylaşımın lazımi sahələrini özü daşıyır, çünki `data/reels.json` 1 000 videodur və köhnələri düşür. Sahələr:
+  - `id`, `a`, `u`, `t`, `v`, `m` — X paylaşımının sahələri;
+  - `c` — bizim yoxladığımız neytral izah, azərbaycanca. Saytdakı izah türkcə idisə və ya kadra uyğun deyildisə, kadrlara baxıb yazılıb;
+  - `movzu` — eyni mövzu ard-arda getməsin deyə;
+  - `dur` — klipin uzunluğu (s);
+  - `tr` — Türkiyə mövzusudurmu;
+  - `qeyd` — koordinatorun qeydi, məs. örtüləcək yazı.
+  
+  Yeni video əlavə etmək üçün fayla bir sətir yazmaq kifayətdir, kod dəyişmir.
+- **Yer:** avtomatik axında dünya/X-in yeri. Azərbaycan hadisəsi həmişə əvvəl yoxlanır. Fasilə, saatın hədəfi (4) və 4-cü yerin yalnız Azərbaycana verilməsi dəyişmir (`sosial-video.cjs` `sahibSec`). Facebook sahibin videosunu «zəif növ» arasına (40 dəq) görə ötürmür, 24 saatlıq hədd (30) isə qalır.
+- **Əl ilə seçim kimi:**
+  - Maraq balı, yaş, baxış həddi və heyvan profili tətbiq olunmur.
+  - Qol «orijinal»dır (`qol`).
+  - Danışıqsız videoda ikinci cümlə kadrdan yazılır (kadr cümləsi).
+  - Klipin köhnə rədd izi oxunmur, yəni qapılar klipi yenidən yoxlayır.
+  - Bütün qapılar qalır: qan, yad örtük, azyaşlı, saytın qaydası, kadr yoxlaması, son qapılar.
+- **Türkiyə:** sahibin seçimi gündə `VIDEO_TURKIYE_GUNDE`-yə (2) qədər gedir. Pay dolubsa, video Bakı vaxtı ilə ertəsi günə qalır.
+- **Səssiz atılmır:** alınmayan cəhd jurnala `::warning::sahibin növbəsi: <id> — …` sətri ilə səbəbi ilə yazılır. Element 60 dəqiqə sonra yenidən sınanır, 3 cəhddən sonra rədd sayılır (`state.sq`).
+- **Uzun klip gözləyir:** montaj klipi yalnız 59 s-dək bütöv göstərir (`VX.SAHIB_MAX_S`, yoxdursa `VX.MAX_S`). Ondan uzun klip montaj onu bütöv göstərənə qədər növbədə qalır, çünki epizod sonadək göstərilməlidir.
+- **Söndürmə:** `SAHIB_NOVBE=0`.
+
 ## Türkiyə payı: gündə 1, ən çox 2 video (sahib, 2026-12-01)
 
 Sahib: «Türkiyə haqqında gündə 1 maks. 2 video bəsdir». Kod: `video-turkiye.cjs` (aşkarlama), `sosial-video.cjs` `turkiyeRedd` (pay), siyahılar — `.github/video-turkiye.json`.
