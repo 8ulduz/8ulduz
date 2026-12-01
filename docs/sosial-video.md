@@ -674,6 +674,20 @@ X-in gecikməsinin hissələri:
 
 **Birinci addım** (`reelsTezele`): isti iş X siyahısını `VIDEO_REELS_TEZELE_S` (60) saniyədən bir canlı kanaldan (dəqiqə yolu), alınmasa main-dən təzələyir. Yalnız daha təzə nüsxə (`updatedAt`) yazılır. Siyahıya yeni düşən təzə video (`DX_YAS_DEQ` daxilində) ilk görünməsini (`state.gs`) dərhal alır: aşkarlama artıq siyahıya düşmə anıdır, növbənin gözləməsi «gözləmə»yə düşür. Söndürmə: `VIDEO_REELS_TEZELE=0`.
 
+### Gündəmdə qalan güclü X videosu və əl ilə X (2026-12-01)
+
+Sahib (saytın Videolentindən ekran): «Saytda videolentdə gedən bu videonu hazırlayın! Mən necə tapıram, əslində sistem özü düzgün tapmalıdır». Video: TMZ, MrBeast yarışmasının Lamborghini qəzası, 2,09 mln baxış.
+
+- **Niyə tapılmadı (sübut).** Video `data/reels.json`-dadır: `a: TMZ`, `m: kino`, `t: 2026-11-30T22:30Z` — gecə 02:30 Bakı vaxtı. Pəncərə 08:00-da açılanda video 5,5 saatlıq idi. `DX_YAS_DEQ` (180 dəq) onu namizədlərdən çıxarırdı (`xNamizedler`), `X_MAX_SAAT` (12) də 12 saatdan sonra kəsərdi. Video jurnala heç düşmürdü: maraq, real kadr və örtük qapılarına gəlib çatmırdı. Hesab qadağan deyil, mövzu (`kino`, 1,3) və mətn uyğundur.
+- **Ölçü** (01.12 14:30): son 24 saatda 1 mln+ baxışlı 15 video var idi, 14-ü 3 saatdan köhnə idi — hamısı kənarda qalırdı. X payı isə WWE/basketbol kimi zəif təzə videolara gedirdi.
+- **Qayda** (`xOptions` `gundemBaxis`, `gundemSaat`):
+  - `X_GUNDEM_BAXIS` (1 000 000) baxışlı video `X_GUNDEM_SAAT` (24) saata qədər namizəddir.
+  - Sırası baxış sürəti ilədir; yaşın çəkisi 180 dəqiqə yox, 24 saat horizontu ilə hesablanır.
+  - Təzə güclü video yenə öndədir (sahibin «ən tez» qaydası). Gündəmdəki güclü video zəif təzəni qabaqlayır. Hər video bir dəfə gedir (`state.xv`).
+  - Qapıların hamısı (mətn, kadr, yad örtük, Türkiyə payı, X həddi) eynidir.
+  - Söndürmə: `X_GUNDEM_BAXIS=0`.
+- **Əl ilə X:** `workflow_dispatch` — `tur: x`, `xeber: x.com/<hesab>/status/<nömrə>` (və ya nömrə). Yalnız o paylaşım işlənir: yaş, baxış, X həddi və fasilə tətbiq olunmur, bütün qapılar tətbiq olunur. Paylaşım siyahıda (`data/reels.json` və ya isti hesablar) olmalıdır. Kanaldakı əl ilə yolun (#492) tayıdır; alınmasa başqa video seçilmir.
+
 ### İsti X hesabları (2026-12-01; `video-x-isti.cjs`)
 
 X-in gecikməsinin əsas hissəsi X yazıçısının hesab növbəsidir (hər Videolent hesabı 4–12 saatda bir yoxlanır). Ən çox fayda verən hesabları isti seçim işi özü oxuyur.
