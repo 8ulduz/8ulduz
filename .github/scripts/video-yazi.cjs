@@ -18,6 +18,9 @@ function qur(log = () => {}, run = spawnSync) {
   if (hazir != null) return hazir;
   const var_ = () => run("python3", ["-c", "import faster_whisper, numpy"], { timeout: 60000 }).status === 0;
   if (var_()) return (hazir = true);
+  // Testdə (node --test: NODE_TEST_CONTEXT) şəbəkədən quraşdırma yoxdur — seçim yolları (sayt xəbəri, kanal) yazını həqiqi faylla
+  // çağırır; test yazını deps.yaz ilə verir. Başqa run ötürülübsə (testin öz saxta run-u) qayda işləyir.
+  if (process.env.NODE_TEST_CONTEXT && run === spawnSync) return (hazir = false);
   for (const elave of [[], ["--user"], ["--break-system-packages"]]) {
     const r = run("python3", ["-m", "pip", "install", "-q", ...elave, "faster-whisper", "numpy"], { timeout: 300000 });
     if (r.status === 0 && var_()) { log("video: danışığın yazısı — faster-whisper quruldu"); return (hazir = true); }

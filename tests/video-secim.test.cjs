@@ -484,3 +484,29 @@ test("təzəlik: a story with no report younger than AZ_YAS_DEQ gives no video; 
   assert.equal(r.x?.id, e2.id, r.logs);
   assert.equal(1 + r.x.alts.length, 5, "hadisənin bütün mənbələri");
 });
+
+// Tam tərcümə (sahib, 2026-12-01: «Axıra qədər bütün tərcümə verilməlidir»): sayt xəbərinin mənbə klipində xarici danışıq varsa hissələri
+// ssenari sorğusunun içində tərcümə olunur (video-yazi.cjs); alınmasa xəbər videosu olmur. Ölçüdə 23 videodan 2-si sayt xəbəri idi.
+test("tam tərcümə: foreign speech in a story's own clip is translated segment by segment inside the script request; without a full translation there is no video", async () => {
+  const VS = require("../.github/scripts/video-ssenari.cjs");
+  const a = art("t1", { title: "Türkiyədə körpü çöküb, yaralılar var", alts: alts("Report", "Oxu.az", "Trend", "Qafqazinfo") });
+  const segs = [{ b: 0, s: 5, m: "Köprü bu sabah çöktü." }, { b: 5, s: 9, m: "Yaralılar hastaneye kaldırıldı." }];
+  const TR = ["Körpü bu səhər çöküb.", "Yaralılar xəstəxanaya aparılıb."];
+  const cavab = tercume => async (url, o = {}) => {
+    if (/models\?pageSize/.test(url)) return { ok: true, json: async () => ({ models: [] }) };
+    const p = JSON.parse(o.body).contents[0].parts[0].text, src = ((p.split("Mənbə mətni:\n")[1] || "").split('\n- "tercume"')[0] || "").trim();
+    const j = { uygun: true, text: `${FILLER} ${src.split(/(?<=\.)\s+/).filter(Boolean).pop()}`, axtar: [], ...(/"tercume"/.test(p) && tercume ? { tercume } : {}) };
+    return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(j) }] } }] }) };
+  };
+  const sayfa = html(a.title, "Türkiyənin Bursa şəhərində çay üzərindəki köhnə körpü bu səhər çöküb. Hadisə zamanı körpüdən keçən iki avtomobil suya düşüb. Yaralılar yaxınlıqdakı xəstəxanaya aparılıb. Ərazidə xilasetmə işləri davam edir.");
+  const env = { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, logs = [];
+  let sc = await VS.ssenari(a, sayfa, { env, fetch: cavab(TR), log: s => logs.push(s), seqmentler: segs, yaziDil: "tr" });
+  assert.equal(sc.uygun, true, logs.join(" | "));
+  assert.deepEqual(sc.tercume, { dil: "tr", ehate: 1, seqmentler: [{ b: 0, s: 5, az: TR[0] }, { b: 5, s: 9, az: TR[1] }] });
+  sc = await VS.ssenari(a, sayfa, { env, fetch: cavab([TR[0]]), log: () => {}, seqmentler: segs, yaziDil: "tr" });
+  assert.deepEqual([sc.uygun, /hissələrin sayı tutmur \(1\/2\)/.test(sc.sebeb)], [false, true]);
+  // Xarici danışıq yoxdursa tərcümə istənmir.
+  sc = await VS.ssenari(a, sayfa, { env, fetch: cavab(null), log: () => {} });
+  assert.equal(sc.uygun, true);
+  assert.equal(sc.tercume, undefined);
+});
