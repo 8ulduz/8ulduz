@@ -304,7 +304,7 @@ Qaydalar:
   ya musiqi klipinin kadrıdırsa.
 
 {kadr_qayda}
-Yalnız JSON qaytar: {"uygun": true, "movzu": "...", "maraq": "1-5 arası ədəd", "maraq_sebeb": "...", "basliq": "...", "qisa": "...", "text": "...", "etiket": ["...", "...", "..."]{kadr_json}}
+{tercume_qayda}Yalnız JSON qaytar: {"uygun": true, "movzu": "...", "maraq": "1-5 arası ədəd", "maraq_sebeb": "...", "basliq": "...", "qisa": "...", "text": "...", "etiket": ["...", "...", "..."]{kadr_json}{tercume_json}}
 {yazi}
 Paylaşımın mətni ({platforma}): {metn}`;
 // Maraq qapısının qaydası (sahib, 2026-11-30; koordinatorun siyahısı). Ölçü də (hesabların yoxlanması) bu mətni işlədir.
@@ -353,6 +353,9 @@ function promptOf(c, D = dil()) {
     .replace("{etiket_dili}", s.etiket_dili).replace("{yazi}", () => (yazi ? `\nVideodakı danışığın yazısı${c.yaziDil ? ` (dil: ${c.yaziDil})` : ""}: ${yazi.slice(0, VY.YAZI_MAX)}\n` : ""))
     .replace("{kadr_qayda}", () => (c.kadrlar?.length ? KADR_QAYDA.replace("{n}", String(c.kadrlar.length)).replace("{dil}", s.dil) : ""))
     .replace("{kadr_json}", () => (c.kadrlar?.length ? KADR_JSON : ""))
+    // Tam tərcümə (video-yazi.cjs): xarici danışığın hissələri — hər biri tərcümə olunur (mətn sorğusunun içində).
+    .replace("{tercume_qayda}", () => (c.seqmentler?.length ? `${VY.tercumeQayda({ dil: c.yaziDil }, D)}${VY.tercumeBlok(c.seqmentler)}\n` : ""))
+    .replace("{tercume_json}", () => (c.seqmentler?.length ? `, "tercume": [${c.seqmentler.map(() => '"..."').join(", ")}]` : ""))
     .replace("{metn}", () => c.metn.slice(0, 1500) || "(yoxdur)");
 }
 // Azərbaycanca mətndə yad əlifba (kiril) qalıb: rədd yox, bir dəfə düzəliş (koordinator, 2026-11-29: «mənbənin rusca olması rədd səbəbi
@@ -409,8 +412,18 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
   }
   const { title, text, why } = d, a = aOf(title, text);
   if (why) return { yox: `mətn yoxlamadan keçmədi: ${why}` };
+  // Tam tərcümə: xarici danışıq varsa hər hissənin tərcüməsi — dil qapısı və qayda (yad hərf, xarici mənbə, müxalifət, qan, qumar).
+  let tercume = null;
+  if (c.seqmentler?.length) {
+    const tYox = t => (D.re.yadHerf?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy(aOf(title, t)) ? "xarici mənbə qaydasından keçmir"
+      : VK.muxalifetMetn(t) ? "müxalifət" : kenar?.test(t) ? "qan və ya meyit sözü" : QUMAR.test(t) ? "qumar və ya mərc reklamı" : "");
+    const tr = await VY.tercumeYoxla(j.tercume, c.seqmentler, { dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false }),
+      kecirmi: t => { const q = VS.dilQapi(title, VS.dilLatin(t), menbe); return !q || (q.kecir === true && !q.xeta); } });
+    if (tr.yox) return { yox: tr.yox };
+    tercume = { dil: c.yaziDil || "", seqmentler: tr.seqmentler, ehate: tr.ehate };
+  }
   const etiket = VS.hashtags(j.etiket), qisa = VS.qisaDilli(j.qisa, menbe, env, { title, text, log });
-  return { title, text, movzu, maraq, ...(mSebeb ? { maraqSebeb: mSebeb } : {}), ...(etiket.length ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}), ...(kadr ? { kadr } : {}) };
+  return { title, text, movzu, maraq, ...(tercume ? { tercume } : {}), ...(mSebeb ? { maraqSebeb: mSebeb } : {}), ...(etiket.length ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}), ...(kadr ? { kadr } : {}) };
 }
 // Faylın müddəti (ffprobe); oxunmasa null — müddət yoxlanmır, montajın öz həddi (sosial-video.cjs ortukluSec) qalır.
 function olc(file) {
@@ -468,7 +481,9 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     // ayrıca yoxlama ilə müqayisə olunmayıb (29 noyabr gecəsi kvota bitmişdi) — ölçüdən sonra açılacaq. Sönülü halda əvvəlki iki sorğu.
     let jpg = [];
     if (env.HESAB_KADR_BIR === "1") { try { jpg = ((deps.kadrlar || M.kadrlar)(yer) || []).slice(0, M.KADR_SAY); } catch { jpg = []; } }
-    const s = await (deps.metnYaz || metnYaz)({ ...c, yazi, yaziDil: y?.dil || "", kadrlar: jpg }, { env, fetch: f, policy, log });
+    // Tam tərcümə: xarici danışığın hissələri (video-yazi.cjs). Danışıq yazılmayıbsa montaj qrup 2-ni (səs qrupu) tərcüməsiz hazırlamır.
+    const seqmentler = VY.xariciDanisiq(y, dil(), env) ? VY.seqmentler(y) : [];
+    const s = await (deps.metnYaz || metnYaz)({ ...c, yazi, yaziDil: y?.dil || "", kadrlar: jpg, seqmentler }, { env, fetch: f, policy, log });
     if (s.gec) { fs.rmSync(yer, { force: true }); log(`hesab videosu: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
     if (s.yox) { if (s.maraq) maraqReddi(state, c.m.hesab, now); at(c, s.yox); continue; }
     maraqSifirla(state, c.m.hesab);
@@ -477,7 +492,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     const x = { id: c.id, tur: "hesab", kind: "hesab", title: s.title, summary: "", text: s.text, category: "", source: kredit, sourceUrl: c.link,
       publishedAt: new Date(c.at).toISOString(), alts: [],
       esli: { metn: c.metn.slice(0, 600), hesab: c.m.hesab, ...(tg ? { platforma: "telegram", kanal: c.m.kanal } : {}), ...(yazi ? { yazi: yazi.slice(0, 900), yazi_dil: y?.dil || "" } : {}) },
-      ssenari: "gemini", metn_menbe: yazi ? "danisiq" : "paylasim", baxis: c.baxis,
+      ssenari: "gemini", metn_menbe: yazi ? "danisiq" : "paylasim", baxis: c.baxis, ...(s.tercume ? { tercume: s.tercume } : {}),
       ...(s.movzu ? { movzu: s.movzu } : {}), ...(s.maraq ? { maraq: s.maraq, ...(s.maraqSebeb ? { maraq_sebeb: s.maraqSebeb } : {}) } : {}), ...(c.m.sahib ? { sahib: true } : {}), ...(ist ? { istiqamet: ist.ad } : {}), ...(s.etiket ? { hashtags: s.etiket } : {}), ...(s.qisa ? { qisa: s.qisa } : {}), muellif: `@${c.m.hesab}`, klip_boyu: KLIP_BOYU,
       menbeVideo: { file: M.FAYL, url: c.video, sehife: c.link, kredit } };
     // Qan qadağası (sahib, 2026-11-27): başqa müəllifin videosunda yoxlama bağlı qapıdır — yoxlanmasa (açar, Gemini, ffmpeg) video getmir.

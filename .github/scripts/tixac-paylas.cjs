@@ -144,7 +144,7 @@ function metn(post, net) {
   if (net === "telegram") return `<b>${html(bas)}</b>\n\n${html(cumle(main))}${html(diger)}\n\n🗺 Bütün yollar canlı xəritədə: ${SAYT}\n🔔 Kanalın bildirişini açın — tıxacı yola çıxmadan bilin.\n\n<i>${html(menbe)}</i>`;
   if (net === "facebook") return `${bas}\n\n${cumle(main)}${diger}\n\n🗺 Bütün yollar canlı xəritədə: ${SAYT}\n👍 Səhifəni izləyin — tıxac xəbəri ilk sizə gəlsin: ${FB_SEHIFE}
 🔔 Telegram: https://t.me/${TG_KANAL.slice(1)}\n\n${menbe}`;
-  return `${bas}\n\n${cumle(main)}${diger}\n\n🗺 Bütün yollar canlı xəritədə: 8ulduz.az → Tıxac (keçid profildədir)\n🔔 Profili izləyin — tıxacı yola çıxmadan bilin.\n\n${menbe}\n\n#tıxac #Bakı #yol #8ulduz`;
+  return `${bas}\n\n${cumle(main)}${diger}\n\n🗺 Bütün yollar canlı xəritədə: 8ulduz.az → Tıxac (sayt keçidi profildədir)\n🔔 Profili izləyin — tıxacı yola çıxmadan bilin.\n\n${menbe}\n\n#tıxac #Bakı #yol #8ulduz`;
 }
 
 // Kart: hekaye 1080×1920 (Instagram-ın üst/alt zolağı boş qalır), lent 1080×1350 (Facebook, Telegram, Instagram lenti).

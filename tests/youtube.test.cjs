@@ -672,3 +672,22 @@ test("youtube: a platform signal stops only that kind or source; our own news wi
   assert.equal(yt.calls.length, 0);
   assert.match(r.logs.join("\n"), /dayandırılıb.*YOUTUBE_ACIQ=/);
 });
+
+// 2026-12-01 (iş 46590117336, @misteralexandross): video-xeber.cjs storyFields hesab videosunun növünü video.json-a yazmırdı — yükləyici
+// onu adi xəbər sayıb mənbədəki paylaşımın vaxtı (29.11) ilə «12 saatdan köhnədir» deyirdi. Montajın yazdığı sahələrlə uçdan-uca.
+test("youtube: a hesab video as the montage writes it (storyFields) keeps its kind and is not refused for the source post's age", async () => {
+  const V = require("../.github/scripts/video-xeber.cjs");
+  const x = { id: "4b1f00c2a9e3d6f7", tur: "hesab", kind: "hesab", title: "Çin istehsalı olan portativ proyektorun imkanları nümayiş olunub", summary: "", text: "Kiçik proyektor divara böyük ekran salır.",
+    category: "", source: "@misteralexandross (Instagram)", sourceUrl: "https://www.instagram.com/reel/DgVMFLzTRpK/", publishedAt: "2026-11-29T15:55:30.000Z" };
+  const meta = V.storyFields(x);
+  assert.equal(meta.kind, "hesab");
+  assert.equal(Y.kindOf(meta), "hesab");
+  const dir = tmp(); video(dir, x.id, { ...meta, createdAt: undefined });
+  const now = Date.parse("2026-12-01T06:45:00Z");
+  const r = await go(dir, youtube(), { now, policy: Y.policyOf(loadApp(root)) });
+  assert.ok(!/köhnədir/.test(r.logs.join("\n")), r.logs.join("\n"));
+  assert.equal(r.res.posted.length, 1, r.logs.join("\n"));
+  // Xəbər növündə təzəlik qaydası qalır.
+  const d2 = tmp(); video(d2, "1234567890abcdef", { ...V.storyFields({ ...x, id: "1234567890abcdef", tur: "xeber", kind: undefined, source: "APA", sourceUrl: "https://apa.az/1" }), createdAt: undefined });
+  assert.match((await go(d2, youtube(), { now })).logs.join("\n"), /12 saatdan köhnədir/);
+});

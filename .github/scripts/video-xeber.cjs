@@ -39,6 +39,7 @@ const SR = require("./video-serhed.cjs");
 const ROOT = path.resolve(__dirname, "../..");
 const W = 1080, H = 1920, FPS = 30;
 const X0 = 72, TEXT_W = W - 2 * X0;            // sağda Reels düymələri, aşağıda Reels izahı: mətn bu sahədə qalır
+const ALTYAZI_MAX_S = 8, ALTYAZI_QAL_S = 1;   // altyazı ekranda ən çox 8 s; oxunuşlu videoda sözlər bitəndən 1 s sonra çəkilir (altyaziSonu)
 const MIN_S = 8, MAX_S = 59;                   // Facebook Reels API 3–90 s; qısa video daha çox sona qədər baxılır
 const BODY_MAX = 750;                          // izahın ekranda/səsdə ən çox simvolu (≈ 5–7 cümlə, 35–45 s; sahib 2026-11-22: «4-7 cümlədə olsun. uzun da olsun»)
 const LEAD_S = 0.35, GAP_S = 0.25, OUTRO_S = 2.8;
@@ -232,6 +233,15 @@ function prepare(a, opt = {}) {
 // görünür, sonluq ondan sonra klipin son kadrının donmuş, bulanıq fonunda gəlir (ffmpegArgs: tpad + boxblur). Klip təkrarlanmır: yazı və
 // oxunuş klipə sığmalıdır (sığmayan sondakı cümlələr düşür). Göstərilən hissə klipin SONUDUR (nəticə — ötmə, qol, toqquşma — adətən
 // sondadır, harada olduğu bilinmir): klip həddən (klip_boyu, MAX_S) uzundursa başı düşür, sonu yox. klipBas — klipin başından ötürülən saniyə.
+// Altyazının ekrandan çəkildiyi an (koordinator, 2026-11-30; iş 46590117336: son altyazı 40 s donub qalmışdı). Növbəti altyazıya (və ya
+// sonluğa) qədər, amma ən çox ALTYAZI_MAX_S; oxunuşlu videoda (tl.voiceCut) sözlər bitəndən ALTYAZI_QAL_S sonra (ən az 2,4 s görünür).
+// Uzun deyilən hissə öz sonuna qədər qalır.
+function altyaziSonu(tl, i, out) {
+  const c = tl.chunks[i], next = i + 1 < tl.chunks.length ? tl.chunks[i + 1].at[0] : out;
+  const hedd = Math.max(c.at[1] + 0.3, c.at[0] + ALTYAZI_MAX_S);
+  const sesli = tl.voiceCut ? Math.max(c.at[1] + ALTYAZI_QAL_S, c.at[0] + 2.4) : Infinity;
+  return Math.round(Math.min(next, hedd, sesli) * 100) / 100;
+}
 // Jurnal: klipin hansı hissəsi göstərildi və niyə (koordinator, 2026-11-30: nəticənin daxil olduğu necə bilinir).
 function klipSetri(dur, tl) {
   const a = tl.klipBas, b = r2(tl.klipBas + tl.klipSon), f = x => x.toFixed(1);
@@ -490,7 +500,7 @@ function assFootage(p, tl, dlg) {
   if (alt) dlg(3, 0, out + 0.3, "Small", `{\\an7\\pos(${x},${b.lineY + LF.srcGap})\\fs30${fade}}${alt}`);
   // Altyazılar: başlığın altında, qutusuz; deyilən söz narıncı yanır (sözbəsöz).
   tl.chunks.forEach((c, i) => {
-    const until = i + 1 < tl.chunks.length ? tl.chunks[i + 1].at[0] : out;
+    const until = altyaziSonu(tl, i, out);
     const times = wordTimes(c.text, c.at[0], c.at[1]);
     let k = 0;
     const lines = wrap(c.text, CAPF.size, "medium", CAPF.w).map(line => line.split(" ").filter(Boolean).map(w => {
@@ -530,7 +540,7 @@ function assTund(p, tl, dlg) {
   // hər sözün öz \t keçidi var, vaxt sətrin başlanğıcından ms ilə (wordTimes). Qutunun ölçüsü dəyişmir: yalnız rəng.
   const white = assColor(COLOR.white), lit = assColor(COLOR.orange), ms = x => Math.max(0, Math.round(x * 1000));
   tl.chunks.forEach((c, i) => {
-    const until = i + 1 < tl.chunks.length ? tl.chunks[i + 1].at[0] : out;
+    const until = altyaziSonu(tl, i, out);
     const times = wordTimes(c.text, c.at[0], c.at[1]);
     let k = 0;
     const lines = wrap(c.text, CAP_SIZE, "medium", CAP_W).map(line => line.split(" ").filter(Boolean).map(w => {
@@ -823,6 +833,10 @@ function storyFields(a) {
     ...(a.kind === "x" ? { kind: "x", url: a.url || "https://8ulduz.az/#/videolent" } : {}),
     // Kanal videosu (video-kanal.cjs): sourceUrl Telegram/Instagram postudur — YouTube və TikTok yükləyicisi onu mənbə qaydası ilə ötürür.
     ...(a.kind === "kanal" ? { kind: "kanal", url: a.url || "https://8ulduz.az/", sayt: a.sayt || "" } : {}),
+    // Hesab videosu (video-hesab.cjs): növ yükləyicilərə düşməlidir — publishedAt mənbədəki paylaşımın vaxtıdır (həftələr əvvəl ola bilər).
+    // 2026-12-01 (iş 46590117336): kind düşmürdü, YouTube/TikTok onu adi xəbər sayıb «12 saatdan köhnədir» ilə ötürürdü; xarici mənbə
+    // qaydası və YouTube-un avtomatik dayanması (hesab) da ona tətbiq olunmurdu.
+    ...(a.kind === "hesab" ? { kind: "hesab", ...(a.url ? { url: a.url } : {}) } : {}),
     // Qaynar hadisə (sosial-video.cjs qaynarlar): YouTube növbəsində birinci pillə, TikTok düsturunda istisna (2026-11-30: əvvəl
     // video.json-a düşmürdü, yükləyicilər onu görmürdü).
     ...(a.qaynar ? { qaynar: 1 } : {}),

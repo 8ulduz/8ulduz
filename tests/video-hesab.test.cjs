@@ -520,3 +520,38 @@ test("hesab: the owner's Telegram alert goes only to SAHIB_TELEGRAM (never the n
   const wf = read(".github/workflows/qaynar-hesabat.yml");
   assert.ok(wf.includes("restore-keys: youtube-state-") && !/actions\/cache\/save@/.test(wf), "YouTube siyahısı yalnız oxunur");
 });
+
+// Tam tərcümə (sahib, 2026-12-01, proyektor videosu iş 46590117336: «Axıra qədər bütün tərcümə verilməlidir ki, mənası olsun videonun»).
+// Xarici danışığın hər hissəsi (Whisper hisseler) mövcud mətn sorğusunda tərcümə olunur; dil/rəqəm/qayda yoxlamasından keçir; ≥ 90% əhatə.
+test("tam tərcümə: every foreign-speech segment is translated in the same text request — numbered segments in the prompt, a full translation per segment, numbers checked, ≥ 90% of the speech covered, otherwise no video", async () => {
+  const VY = require("../.github/scripts/video-yazi.cjs"), D = require("../.github/scripts/video-dil.cjs").dil();
+  const y = { audio: true, dil: "ru", dil_p: 0.99, soz: 40, nitq_s: 20, metn: YAZI, hisseler: [
+    { b: 0, s: 5.2, m: "Ребята, вот такой смартфон выпустила компания Huawei." }, { b: 5.2, s: 11, m: "И для него вот такой профессиональный объектив." },
+    { b: 11, s: 17.5, m: "Просто прикладываешь, он распознал, и камера открывается." }, { b: 61, s: 66, m: "Это уже за окном кадра." }] };
+  assert.equal(VY.xariciDanisiq(y, D, {}), true);
+  assert.equal(VY.xariciDanisiq({ ...y, dil: "az" }, D, {}), false, "azərbaycanca danışıq tərcümə olunmur");
+  assert.equal(VY.xariciDanisiq(y, D, { TERCUME_TAM: "0" }), false);
+  assert.equal(VY.xariciDanisiq({ ...y, soz: 2 }, D, {}), false, "2 söz — danışıq deyil");
+  const segs = VY.seqmentler(y);
+  assert.equal(segs.length, 3, "klipin göstərilən pəncərəsindən (59 s) kənar hissə yoxdur");
+  const c = { ...H.namized(reel("21", { caption: "Как вам такое ребят ?🤓" }), { hesab: "misteralexandross" }), yazi: YAZI, yaziDil: "ru", seqmentler: segs };
+  const TR = ["Uşaqlar, Huawei şirkəti belə bir smartfon buraxıb.", "Onun üçün də belə peşəkar obyektiv var.", "Sadəcə yaxınlaşdırırsan, o tanıyır və kamera açılır."];
+  const prompts = [];
+  let r = await H.metnYaz(c, { env: GEM_ENV, fetch: gemNet({ ...QADCET, tercume: TR }, prompts), policy: xarici, log: () => {} });
+  assert.equal(r.yox, undefined, JSON.stringify(r));
+  assert.match(prompts[0], /"tercume": videodakı danışıq xarici dildədir \(ru\)\. Aşağıdakı nömrələnmiş hissələrin HƏR BİRİNİ/);
+  assert.match(prompts[0], /\[1\] 0\.0–5\.2: Ребята, вот такой смартфон[\s\S]*\[3\] 11\.0–17\.5: Просто прикладываешь/);
+  assert.match(prompts[0], /"tercume": \["\.\.\.", "\.\.\.", "\.\.\."\]\}/);
+  assert.deepEqual(r.tercume, { dil: "ru", ehate: 1, seqmentler: [{ b: 0, s: 5.2, az: TR[0] }, { b: 5.2, s: 11, az: TR[1] }, { b: 11, s: 17.5, az: TR[2] }] });
+  // Hissənin tərcüməsi boşdur (anlaşılmır): əhatə 63% — video getmir.
+  r = await H.metnYaz(c, { env: GEM_ENV, fetch: gemNet({ ...QADCET, tercume: [TR[0], TR[1], ""] }), policy: xarici, log: () => {} });
+  assert.match(r.yox, /tərcümə danışığın 63%-ni əhatə edir \(ən az 90%\) — tərcüməsiz video getmir/);
+  // Sayı tutmur, tərcümə yoxdur, mənbədə olmayan rəqəm.
+  assert.match((await H.metnYaz(c, { env: GEM_ENV, fetch: gemNet({ ...QADCET, tercume: [TR[0]] }), policy: xarici, log: () => {} })).yox, /hissələrin sayı tutmur \(1\/3\)/);
+  assert.match((await H.metnYaz(c, { env: GEM_ENV, fetch: gemNet(QADCET), policy: xarici, log: () => {} })).yox, /hissələrin sayı tutmur \(0\/3\)/);
+  assert.match((await H.metnYaz(c, { env: GEM_ENV, fetch: gemNet({ ...QADCET, tercume: [TR[0], "Onun üçün 300 manatlıq obyektiv var.", TR[2]] }), policy: xarici, log: () => {} })).yox, /mənbəsində olmayan rəqəm: 300/);
+  // Tərcümədə kiril qalıb — dil qapısı/qayda saxlayır.
+  assert.match((await H.metnYaz(c, { env: GEM_ENV, fetch: gemNet({ ...QADCET, tercume: [TR[0], "Для него объектив var.", TR[2]] }), policy: xarici, log: () => {} })).yox, /tərcümə yoxlamadan keçmədi/);
+  // Hissə yoxdursa (danışıq azərbaycancadır və ya yoxdur) tapşırıqda tərcümə yoxdur.
+  assert.doesNotMatch(H.promptOf({ ...c, seqmentler: [] }), /"tercume"/);
+});
