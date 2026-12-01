@@ -74,9 +74,17 @@ async function izleyiciSeriyasi(g, ig, PT, now, gun = 29) {
 }
 
 // Bir pəncərə [since, until) üçün GUN_METRIKA (alınmayan metrika `olu`-ya yazılır, sonrakı pəncərələrdə soruşulmur).
+// Sorğu qənaəti (2026-12-01: tam ölçü ~230 sorğu idi, Meta tətbiqin saatlıq həddi — «(#4) Application request limit reached» — paylaşımla
+// ortaqdır): bölgüsüz metrikalar bir sorğuda; alınmasa tək-tək.
 async function pencere(g, ig, PT, since, until, olu, metrika = GUN_METRIKA) {
   const row = {};
+  const sade = metrika.filter(([m, bd]) => !bd && !olu[m]).map(([m]) => m);
+  if (sade.length > 1) {
+    const r = await g.get(`${encodeURIComponent(ig)}/insights`, { metric: sade.join(","), metric_type: "total_value", period: "day", since: String(Math.floor(since / 1000)), until: String(Math.floor(until / 1000)) }, PT);
+    if (!r?.error) for (const m of sade) { const tv = totalValue(r, m); if (tv) row[m] = tv; else olu[m] = "boş cavab"; }
+  }
   for (const [m, bd] of metrika) {
+    if (row[m]) continue;
     if (olu[m]) continue;
     const q = { metric: m, metric_type: "total_value", period: "day", since: String(Math.floor(since / 1000)), until: String(Math.floor(until / 1000)) };
     if (bd) q.breakdown = bd;
@@ -177,9 +185,11 @@ async function olc({ env = process.env, f = globalThis.fetch, now = Date.now(), 
     if (!after || !d.length || Date.parse(d.at(-1).timestamp) < sinir) break;
     q = { ...q, after };
   }
-  for (const m of list) {
+  // Statistika ən yeni IG_ARTIM_MEDIA (40) post üçün və ümumi büdcə IG_ARTIM_MAX (130) sorğu içində; qalanı sayılır, statistikasız.
+  const mMax = Number(env.IG_ARTIM_MEDIA) || 40, bMax = Number(env.IG_ARTIM_MAX) || 130;
+  for (const [k, m] of list.entries()) {
     const tip = m.media_product_type === "REELS" ? "REELS" : m.media_type;
-    const st = await mediaStat(g, m.id, PT, [...MEDIA_METRIKA, ...MEDIA_ELAVE], (molu[tip] ||= {}));
+    const st = k < mMax && g.say() < bMax ? await mediaStat(g, m.id, PT, [...MEDIA_METRIKA, ...MEDIA_ELAVE], (molu[tip] ||= {})) : {};
     out.media.push({ id: m.id, ts: m.timestamp, tip, tur: novu(state, m.timestamp, tip), title: String(m.caption || "").split("\n")[0].slice(0, 70), link: m.permalink || "",
       likes: m.like_count ?? null, comments: m.comments_count ?? null, ...st });
   }
@@ -187,10 +197,11 @@ async function olc({ env = process.env, f = globalThis.fetch, now = Date.now(), 
   const st = await g.get(`${encodeURIComponent(ig)}/stories`, { fields: "id,media_type,timestamp,permalink", limit: "100" }, PT);
   if (st?.error) out.xeta.push(`hekayələr: ${xeta(st, PT)}`);
   const holu = {};
-  for (const h of st?.data || []) out.hekaye.push({ id: h.id, ts: h.timestamp, ...(await mediaStat(g, h.id, PT, [...MEDIA_METRIKA, ...MEDIA_ELAVE], holu)) });
+  for (const h of (st?.data || []).slice(0, 10)) if (g.say() < bMax) out.hekaye.push({ id: h.id, ts: h.timestamp, ...(await mediaStat(g, h.id, PT, [...MEDIA_METRIKA, ...MEDIA_ELAVE], holu)) });
   for (const [tip, o] of Object.entries(molu)) for (const [m, e] of Object.entries(o)) out.olu[`${tip} ${m}`] = e;
   for (const [m, e] of Object.entries(holu)) out.olu[`STORY ${m}`] = e;
   out.sorgu = g.say();
+  out.hekayeCemi = (st?.data || []).length;
   return out;
 }
 
@@ -280,7 +291,7 @@ function cedvel(o) {
     for (const m of o.media) L.push(`| ${baku(Date.parse(m.ts))} | ${m.tur} | ${m.link ? `[${m.title.replace(/\|/g, "/") || m.id}](${m.link})` : m.id} | ${n(m.reach)} | ${n(m.views)} | ${n(m.likes)} |`);
     L.push("", "</details>");
   }
-  L.push("", `### Hekayələr (son 24 saat): ${o.hekaye.length}`);
+  L.push("", `### Hekayələr (son 24 saat): ${o.hekayeCemi ?? o.hekaye.length}${o.hekayeCemi > o.hekaye.length ? ` (statistika ilk ${o.hekaye.length}-də)` : ""}`);
   if (o.hekaye.length) L.push("", `Əhatə median ${n(med(o.hekaye.map(x => x.reach)))}, cəm ${n(sum(o.hekaye.map(x => x.reach)))}; izləmə cəm ${o.hekaye.some(x => Number.isFinite(x.follows)) ? n(sum(o.hekaye.map(x => x.follows))) : "—"}; profil ziyarəti cəm ${o.hekaye.some(x => Number.isFinite(x.profile_visits)) ? n(sum(o.hekaye.map(x => x.profile_visits))) : "—"}; statistikası alınmayan ${o.hekaye.filter(x => x.e).length}${o.hekaye.find(x => x.e) ? ` («${o.hekaye.find(x => x.e).e.slice(0, 100)}»)` : ""}.`);
   L.push("", `Graph sorğusu: ${o.sorgu ?? "—"}.`);
   return L.join("\n") + "\n";
