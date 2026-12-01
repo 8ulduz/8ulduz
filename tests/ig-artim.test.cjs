@@ -35,7 +35,8 @@ test("ölçü: seriya, günlər, bu gün, postlar; açar mətnə düşmür; alı
     if (p.endsWith("/111") && u.searchParams.get("fields")?.includes("access_token")) return j({ access_token: "SEHIFE-ACARI-123", instagram_business_account: { id: "222" } });
     if (p.endsWith("/222")) return j({ username: "8ulduz.az", followers_count: 5000, media_count: 900, website: "https://8ulduz.az/" });
     if (p.endsWith("/222/insights") && m === "follower_count") return j({ data: [{ name: "follower_count", values: [{ value: 30, end_time: "2026-11-29T08:00:00+0000" }, { value: 2, end_time: "2026-11-30T08:00:00+0000" }, { value: 0, end_time: "2026-12-01T08:00:00+0000" }] }] });
-    if (p.endsWith("/222/insights") && m === "website_clicks") return j({ error: { message: "(#100) website_clicks SEHIFE-ACARI-123 yoxdur" } });
+    if (p.endsWith("/222/insights") && m.split(",").includes("website_clicks")) return j({ error: { message: "(#100) website_clicks SEHIFE-ACARI-123 yoxdur" } });   // siyahıda olsa bütün sorğu düşür (real API kimi)
+    if (p.endsWith("/222/insights") && m.includes(",")) return j({ data: m.split(",").map(name => ({ name, total_value: { value: 10 } })) });
     if (p.endsWith("/222/insights")) return j({ data: [{ name: m, total_value: { value: 10, breakdowns: [{ results: [{ dimension_values: ["FOLLOWER"], value: 4 }, { dimension_values: ["NON_FOLLOWER"], value: 6 }] }] } }] });
     if (p.endsWith("/222/media")) return j({ data: [{ id: "m1", media_product_type: "REELS", media_type: "VIDEO", timestamp: "2026-12-01T10:12:00+0000", caption: "Başlıq\nmətn", permalink: "https://www.instagram.com/reel/A/" }, { id: "m0", media_product_type: "FEED", media_type: "IMAGE", timestamp: "2026-11-20T10:00:00+0000" }] });
     if (p.endsWith("/m1/insights")) return j({ data: [{ name: "reach", values: [{ value: 120 }] }, { name: "views", values: [{ value: 300 }] }] });
@@ -97,4 +98,28 @@ test("hekayənin öz xətası (az baxış) başqa hekayələrin metrikasını ba
   assert.equal(o.hekaye[1].reach, 7);
   assert.match(o.hekaye[0].e, /Not enough viewers/);
   assert.match(A.cedvel(o), /statistikası alınmayan 1/);
+});
+
+test("sorğu qənaəti: bölgüsüz gündəlik metrikalar bir sorğuda, post statistikası büdcə içində (Meta tətbiq həddi, 2026-12-01)", async () => {
+  const now = Date.parse("2026-12-01T11:10:00Z");
+  let say = 0;
+  const media = Array.from({ length: 60 }, (_, i) => ({ id: `m${i}`, media_product_type: "REELS", media_type: "VIDEO", timestamp: new Date(now - (i + 1) * 600e3).toISOString() }));
+  const f = async url => {
+    say++;
+    const u = new URL(url), p = u.pathname, m = u.searchParams.get("metric"), j = x => ({ json: async () => x });
+    if (p.endsWith("/111")) return j({ access_token: "PT-ACAR-0003", instagram_business_account: { id: "222" } });
+    if (p.endsWith("/222")) return j({ username: "x", followers_count: 46 });
+    if (p.endsWith("/222/insights") && m && m.includes(",")) return j({ data: m.split(",").map(name => ({ name, total_value: { value: 1 } })) });
+    if (p.endsWith("/222/insights")) return j({ data: [] });
+    if (p.endsWith("/222/media")) return j({ data: media });
+    if (p.endsWith("/222/stories")) return j({ data: Array.from({ length: 16 }, (_, i) => ({ id: `s${i}` })) });
+    return j({ data: [{ name: "reach", values: [{ value: 5 }] }, { name: "views", values: [{ value: 6 }] }] });
+  };
+  const o = await A.olc({ env: { FB_PAGE_TOKEN: "U-ACAR-0004", FB_PAGE_ID: "111" }, f, now });
+  assert.ok(o.sorgu <= 140, `sorğu ${o.sorgu}`);
+  assert.equal(o.gunler[0].profile_views.v, 1, "bölgüsüz metrikalar bir sorğudan");
+  assert.equal(o.media.length, 60, "postların hamısı sayılır");
+  assert.ok(o.media.filter(x => Number.isFinite(x.reach)).length <= 40);
+  assert.equal(o.hekayeCemi, 16);
+  assert.ok(o.hekaye.length <= 10);
 });
