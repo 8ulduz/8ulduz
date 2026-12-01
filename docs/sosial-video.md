@@ -1789,6 +1789,17 @@ Sərhəd:
 - Böyük hərfli söz cümlə ortasında addır: «Zəfər Gününu» düzəlmir (qeyd olunur).
 - Lüğətdə olmayan düzgün söz səhvin «düzgün» yazılışına oxşaya bilər («xəyalət» → «xəyalat» idi): görülən söz `elave.txt`-yə bir sətirdir.
 
+### Müraciət sözləri (2026-12-01)
+
+İş 46711079206 (X videosu, səhnə adı «Ms. Rachel»): qapı «Ms»-i «lüğətdə yoxdur» deyə düzəlişə göndərdi, model başlıqda «Mister Rachel» yazdı. «mister» lüğətdə olduğu üçün `adQoru` əvəzi qəbul etdi, qadın kişi kimi yazıldı.
+
+- `MURACIET` (`dil-yoxla.cjs`): Ms., Mrs., Miss — xanım; Mr. — cənab. Addan əvvəl gələn müraciət adın hissəsidir: olduğu kimi qalır, açılmır və tərcümə olunmur.
+- Qapı onu şübhəli saymır, nöqtəsi cümləni bölmür (ardındakı ad cümlə başı sayılmır).
+- `adQoru`: düzəliş müraciəti dəyişibsə («Ms.» → «Mister», «Cənab») əvvəlki yazılış nöqtəsi ilə qaytarılır (jurnalda «ad qorundu»). Qaytarıla bilmirsə («Rachel xanım») və ya müraciətin cinsi dəyişibsə (bütöv yenidən yazılan mətndə də) düzəliş rədd olunur: «rədd edildi: müraciət dəyişdi».
+- `gosteris.txt`: «Ms. Rachel» («Mister Rachel» yox).
+- Arxivdə (112 568 xəbər) müraciət sözü 12 xəbərdə var («Miss Universe», «Mr. & Ms. Azerbaijan»); qapının hökmü heç birində dəyişmir.
+- Sərhəd: diktorun oxunuşu (`az_text.py`) dəyişməyib — «Ms» oxunuş lüğətində yoxdur.
+
 ### Nə tutulmur (dürüst sərhəd)
 
 «100% səhvsiz» vədi yoxdur. Ölçülmüş və bilinən boşluqlar:
