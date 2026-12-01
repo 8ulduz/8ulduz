@@ -80,7 +80,7 @@ test("dil qapısı: a word is known only if it is built from a dictionary root w
 });
 
 test("dil qapısı: classes — hard ones stop one word, soft ones allow two, names only note; the title is not read aloud", () => {
-  assert.deepEqual([...DY.SERT].sort(), ["adyaz", "dil", "herf", "idman", "il", "qisaltma", "say", "turk", "yazilis"]);
+  assert.deepEqual([...DY.SERT].sort(), ["adyaz", "ahenk", "dil", "herf", "idman", "il", "qisaltma", "say", "turk", "yazilis"]);
   assert.equal(DY.YUMSAQ_MAX, 2);
   const T = "Hadisə şəhərin mərkəzində baş verib. Polis araşdırma aparır. Yaralılar xəstəxanaya çatdırılıb. ";
   assert.equal(DY.yaziYoxla(T + "Qonaqlara tosterlərlə hədiyyə verilib.").kecir, true, "bir naməlum söz keçir");
@@ -758,4 +758,74 @@ test("dil qapısı: the docs quote the owner, give the measured numbers and say 
   assert.match(b, /Düzgün yazan və oxuyan birdəfəlik həll tap/);
   assert.match(b, /2026-11-29/);
   for (const s of ["MPL-2.0", "179", "Nə tutulmur", "VIDEO_DIL_QAPI", "VIDEO_DINLE", "large-v3-turbo", "elave.txt", "turk.txt", "ses-lugat.json", "dil-hesabat.yml"]) assert.ok(b.includes(s), `sənəddə «${s}» yoxdur`);
+});
+
+// 2026-12-01, iş 46621986757 (hesab videosu @lebedkoss, rusca danışıq): tərcümə altyazısında «vurarsə» getdi. Altyazının yoxlaması dil
+// qapısının hökmünü saymırdı, son qapı altyazını heç oxumurdu; lüğət isə şəkilçinin içindəki ahəngi yoxlamırdı («gələcaq» söz sayılırdı).
+test("ahəng qapısı: a suffix follows the vowels of its root — «vurarsə» becomes «vurarsa»; translated subtitles pass the language gate in full", async () => {
+  // 1) Lüğət: şəkilçinin içində və dodaq ahəngi.
+  for (const w of ["gələcaq", "gəlməlı", "gözin", "evün", "vurarsə", "görüntülərü"]) assert.equal(DY.taniyir(L, w), false, w);
+  for (const w of ["gələcək", "gəlməli", "gözün", "evin", "vurarsa", "alarkən", "gələrkən", "kitabların", "oxumalı", "radiosu", "saatlar", "kitablar", "deyilsənsə", "bilmiriksə", "lazımdırsa", "vəssalam", "oferta"]) assert.equal(DY.taniyir(L, w), true, w);
+  assert.equal(DY.taniyir(L, "evsəsə"), false, "«isə» ədatı iki dəfə gəlmir");
+
+  // 2) Düzəliş: kök lüğətdədir, şəkilçi kökün ahənginə görə yazılanda söz tanınır — yerinə yazılır.
+  for (const [a, b] of [["vurarsə", "vurarsa"], ["görüntülərü", "görüntüləri"], ["keçirildı", "keçirildi"], ["cəmiyyətinün", "cəmiyyətinin"], ["olinub", "olunub"], ["orkestrın", "orkestrin"], ["evlərda", "evlərdə"]])
+    assert.deepEqual(DY.ahengDuzelt(L, a), [b], a);
+  const S = DY.DS, alt = "əgər səni icbari sığortası olmayan şəxs vurarsə, sənin sığortan sənə ziyanı tam həcmdə ödəyir";
+  assert.deepEqual(S.doldur(alt), { text: alt.replace("vurarsə", "vurarsa"), duzelis: [{ evvel: "vurarsə", sonra: "vurarsa", esas: "şəkilçi kökün ahənginə uyğunlaşdı" }], qalan: [] });
+  assert.equal(S.doldur("Güləşçimuz finalda qalib gəlib.").text, "Güləşçimiz finalda qalib gəlib.", "cümlə başında");
+
+  // 3) Yalançı tutma (arxivdə ölçülüb): alınma söz, mürəkkəb söz, qısa kök, nöqtəsiz yazılış, ad — toxunulmur.
+  for (const w of ["oferta", "sanitariya", "klassika", "metrikaları", "təhsilalanlar", "kabində", "diva", "humani", "irfani", "xəyalət"]) assert.deepEqual(DY.ahengDuzelt(L, w), [], w);
+  const adlar = "Keçmiş katib Artur Baqdasaryan danışıb. Qaşim qızıl, Minayə bürünc medal qazandı. Qız adları: Melisa, Zeynəb. Sandu bəyanat verib.";
+  assert.equal(S.doldur(adlar).text, adlar);
+  assert.deepEqual(S.doldur("Artur bəyanat verib.", { menbe: "Артур Багдасарян" }).duzelis, [], "mənbədəki ad");
+
+  // 4) Hökm: «ahenk» sərt sinifdir, qapının özü düzəldir — Gemini-yə getmir.
+  assert.ok(DY.SERT.has("ahenk") && DY.OZU.has("ahenk"));
+  const r = DY.metnYoxla({ basliq: "Sığorta qaydası", metn: alt + "." });
+  assert.deepEqual([r.kecir, sinifler(r), r.duzelt], [false, ["ahenk"], false]);
+
+  // 5) Tərcümə yolu (dilDovresi qapi): dil qapısının hökmü bağlayıcıdır, ahəng yerinə yazılır; düzələ bilməyən mətn getmir.
+  const VY = require("../.github/scripts/video-yazi.cjs");
+  const env = { GEMINI_API_KEY: "k", VIDEO_GEMINI_WAIT_MS: "0" };
+  let sorgu = 0;
+  const f = async (u, o) => {
+    if (!o?.method) return { ok: true, json: async () => ({ models: [{ name: "models/gemini-9-flash", supportedGenerationMethods: ["generateContent"] }] }) };
+    sorgu++;
+    const p = JSON.parse(o.body).contents[0].parts[0].text, t = p.slice(p.lastIndexOf("Mətn: ") + 6);
+    return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify({ title: "Sığorta qaydası", text: t }) }] } }] }) };
+  };
+  const seg = [{ b: 0, s: 5, m: "если тебя ударит человек без страховки" }, { b: 5, s: 9, m: "твоя страховка всё оплатит" }];
+  const jurnal = [], dovre = qapi => t => VS.dilDovresi("Sığorta qaydası", t, "", () => "", { env, fetch: f, log: x => jurnal.push(x), basliq: false, qapi });
+  let x = await VY.tercumeYoxla(["əgər səni sığortası olmayan şəxs vurarsə", "sənin sığortan ziyanı ödəyir"], seg, { dovre: dovre(true) });
+  assert.deepEqual(x.seqmentler.map(q => q.az), ["əgər səni sığortası olmayan şəxs vurarsa", "sənin sığortan ziyanı ödəyir"]);
+  assert.ok(jurnal.includes("video: say düzəlişi — mətn: «vurarsə» → «vurarsa» (şəkilçi kökün ahənginə uyğunlaşdı)"), jurnal.join("\n"));
+  assert.equal(sorgu, 0);
+  const pis = ["şmarqa blüqa vurdu", "zorpaq tımbıl qaçdı"];
+  x = await VY.tercumeYoxla(pis, seg, { dovre: dovre(true) });
+  assert.match(x.yox || "", /^tərcümə yoxlamadan keçmədi: dil: «/);
+  assert.ok(sorgu > 0, "düzəlişə göndərildi");
+  x = await VY.tercumeYoxla(pis, seg, { dovre: dovre(false) });
+  assert.ok(x.seqmentler, "qapi olmadan (köhnə yol) dil qapısı yalnız məsləhət idi");
+  for (const ad of ["video-hesab.cjs", "video-kanal.cjs", "video-dunya.cjs", "video-ssenari.cjs"])
+    assert.match(read(`.github/scripts/${ad}`), /tercumeYoxla\([\s\S]{0,200}basliq: false, qapi: true \}\)/, ad);
+
+  // 6) Son qapı: altyazılar xeber.json-dan («tercume.seqmentler[].az») oxunur və ayrıca yoxlanır.
+  const { spawnSync } = require("child_process");
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "ahenk-")), vf = path.join(d, "video.json"), xf = path.join(d, "xeber.json");
+  const calis = az => {
+    fs.writeFileSync(vf, JSON.stringify({ lang: "az", title: "Avtomobilə dəyən ziyanın sığorta ilə ödənilməsi qaydası", text: "Sürücünün sığortası olmayanda ziyan necə ödənilir." }));
+    fs.writeFileSync(xf, JSON.stringify({ tercume: { dil: "ru", seqmentler: az.map((a, i) => ({ b: i * 5, s: i * 5 + 4, az: a })), ehate: 1 } }));
+    return spawnSync(process.execPath, [path.join(root, ".github/scripts/dil-yoxla.cjs"), "video", vf, xf], { encoding: "utf8" });
+  };
+  let c = calis(["əgər səni sığortası olmayan şəxs vurarsə", "sənin sığortan ziyanı ödəyir"]);
+  assert.equal(c.status, 1, c.stdout);
+  assert.match(c.stdout, /dil qapısı: altyazı — 2 seqment: «əgər səni/);
+  assert.match(c.stdout, /::error::Dil qapısı: video getmir — altyazıda: «vurarsə» — saitlərin ahəngi pozulub \(vurarsa\)/);
+  c = calis(["əgər səni sığortası olmayan şəxs vurarsa", "sənin sığortan ziyanı ödəyir"]);
+  assert.equal(c.status, 0, c.stdout);
+
+  const sened = read("docs/sosial-video.md");
+  for (const s of ["### Saitlərin ahəngi", "46621986757", "vurarsə", "qapi: true", "altyazı"]) assert.ok(sened.includes(s), `sənəddə «${s}» yoxdur`);
 });

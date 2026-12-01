@@ -356,7 +356,7 @@ async function dunyaTercume(seg, { dilKod = "", title = "", a = {}, env = proces
   const kenar = D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null, menbe = seg.map(h => h.m).join(" ");
   const tYox = t => (D.re.yadHerf?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy({ ...a, title, summary: t }) ? "xarici mənbə qaydasından keçmir"
     : kenar?.test(t) ? "qan və ya meyit sözü" : "");
-  return VY.tercumeYoxla(j?.tercume, seg, { dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false }),
+  return VY.tercumeYoxla(j?.tercume, seg, { dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
     kecirmi: t => { const q = VS.dilQapi(title, VS.dilLatin(t), menbe); return !q || (q.kecir === true && !q.xeta); } });
 }
 
@@ -540,7 +540,7 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   let tercume = null;
   if (seqmentler.length) {
     const tYox = t => (D.re.yadHerf?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy({ ...a, summary: t }) ? "xarici mənbə qaydasından keçmir" : kenar?.test(t) ? "qan və ya meyit sözü" : "");
-    const tr = await VY.tercumeYoxla(jj?.tercume, seqmentler, { dovre: t => VS.dilDovresi(d.title, VS.dilLatin(t), dilMenbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false }),
+    const tr = await VY.tercumeYoxla(jj?.tercume, seqmentler, { dovre: t => VS.dilDovresi(d.title, VS.dilLatin(t), dilMenbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
       kecirmi: t => { const q = VS.dilQapi(d.title, VS.dilLatin(t), dilMenbe); return !q || (q.kecir === true && !q.xeta); } });
     if (tr.yox) return { yox: tr.yox, esli };
     tercume = { dil: yaziDil || "", seqmentler: tr.seqmentler, ehate: tr.ehate };
