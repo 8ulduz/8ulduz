@@ -23,6 +23,7 @@ test("postun növü pəncərə jurnalından (± 20 dəq), tapılmasa media növ�
   assert.equal(A.novu(state, "2026-12-01T10:21:00+0000", "REELS"), "qaynar");
   assert.equal(A.novu(state, "2026-12-01T11:53:20+0000", "REELS"), "Reels (jurnalda yoxdur)");  // yalnız facebook
   assert.equal(A.novu({}, "2026-12-01T10:00:00+0000", "IMAGE"), "şəkil/kart/link");
+  assert.equal(A.novu(state, "2026-12-01T10:12:00+0000", "IMAGE"), "şəkil/kart/link");   // vaxtı videoya yaxın olsa da
 });
 
 test("ölçü: seriya, günlər, bu gün, postlar; açar mətnə düşmür; alınmayan metrika bir dəfə soruşulur", async () => {

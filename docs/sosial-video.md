@@ -289,6 +289,14 @@ Bu 6 sayt həddi ilədir. **5 sayt (standart)** ilə 17 hadisə tutulur (gündə
 
 - **Geri qaytarmaq:** `X_SIRA=baxis`, `X_MAX_SAAT=36`.
 
+## Instagram abunəçi artımı (sahib, 2026-12-01)
+
+Sahib: «Bugün Instagramda abunə olan yoxdur. Hər gün var idi. Səbəb?» Ölçü: `.github/scripts/ig-artim.cjs`. Yalnız oxuyur (GET), mövcud açarla (`instagram_manage_insights`). `qaynar-hesabat.yml`-də hər gün işləyir; PR-da və əl ilə də işə düşür. Xətası işi qırmızı etmir.
+- **Instagram günü** Sakit okean vaxtı ilə bitir (qışda 08:00 UTC = 12:00 Bakı). Gündəlik metrikalar (`total_value`) bu günə bağlıdır; «bu gün» sətri natamamdır.
+- **İzlədi/çıxdı.** Meta `follower_count` və `follows_and_unfollows` metrikalarını 100-dən az izləyicili hesaba vermir: 2026-12-01-də 46 izləyici var idi, cavab boş gəldi. Reels üçün `follows` və `profile_visits` metrikaları da yoxdur (#100).
+- **Gündəlik fərq** öz ölçümüzdən çıxır: hər işdə `followers_count` yazılır (keş `ig-izleyici-`, `.ig-izleyici/tarix.json`, 120 gün). Cədvəl Bakı günü üzrədir.
+- **Cədvəldə:** son 14 gün — əhatə və onun izləməyən payı, profil baxışı, profil keçidi, sayt kliki, fəal hesab. Son 3 günün postları növ üzrə: növü pəncərə jurnalından (`state.pn`) gəlir, link və kart postu ayrıca sayılır. Cari hekayələr ayrıca.
+
 ## Oxunuş qaydası və sınaq (sahib, 2026-11-29)
 
 Rəqiblərin çox baxılan 17 azərbaycanca Reels-ində diktor yoxdur. Onlarda orijinal nitq, musiqi və nitq, ya da hadisənin öz səsi gedir (rəqib təhlili, 29.11). Bizim 142 videomuzun hamısı oxunuşlu idi.

@@ -90,6 +90,8 @@ async function pencere(g, ig, PT, since, until, olu, metrika = GUN_METRIKA) {
 
 // Pəncərə jurnalı (state.pn: paylaşım anı → { n, tur, q }) — Instagram mediasının növü (paylaşım anı ± 20 dəq).
 function novu(state, ts, mediaType) {
+  const video = mediaType === "REELS" || mediaType === "VIDEO";
+  if (!video) return "şəkil/kart/link";           // link/kart postu video jurnalına düşmür (vaxtı təsadüfən yaxın ola bilər)
   const t = Date.parse(ts) / 1000;
   let best = null;
   for (const [k, o] of Object.entries(state?.pn || {})) {
@@ -98,7 +100,7 @@ function novu(state, ts, mediaType) {
     if (d <= 1200 && (!best || d < best.d)) best = { d, tur: o.q ? "qaynar" : String(o.tur || "xeber") };
   }
   if (best) return best.tur;
-  return mediaType === "REELS" || mediaType === "VIDEO" ? "Reels (jurnalda yoxdur)" : "şəkil/kart/link";
+  return "Reels (jurnalda yoxdur)";
 }
 
 // Bu media növü üçün metrika dəstəklənmir (#100 «metric»): sonrakı medialarda soruşulmur. Başqa xəta (məs. hekayəni az adam görüb)
