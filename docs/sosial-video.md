@@ -801,7 +801,14 @@ Düzəlişlər:
 - İş 46590117336 (@misteralexandross, proyektor): klip 51,5 s, qrup 2 «oxunus», Babəkin 3 cümləsi 0–10,7 s. Son altyazı 10,70–51,28 s səssiz kadrda donub qaldı.
 - Son 2 gündə qrup 2-nin 23 videosundan 16-sında ən uzun altyazı 8 s-dən uzun idi, 6-sında 25–41 s.
 - İndi altyazı ekranda ən çox 8 s qalır; oxunuşlu videoda sözlər bitəndən 1 s sonra çəkilir (`altyaziSonu`). Klip qısaldılmır.
-- Xarici danışığın tam tərcüməsi (sahib, 2026-12-01: «Axıra qədər bütün tərcümə verilməlidir ki, mənası olsun videonun») ayrıca işdir: seçim danışığın vaxtına bağlı tərcüməni (`tercume`) yazır, montaj onu altyazı kimi verir.
+**1d. Xarici danışıq axıradək tərcümə olunur** (sahib, 2026-12-01, proyektor videosu: «Axıra qədər bütün tərcümə verilməlidir ki, mənası olsun videonun»).
+- Seçim (video-material) xeber.json-a danışığın vaxtına bağlı tərcüməni yazır: `tercume: { dil, seqmentler: [{ b, s, az }], ehate }`. b və s klip faylının öz vaxtıdır, `ehate` tərcümənin əhatə etdiyi nitqin bütün nitqə nisbətidir.
+- Montaj (`video-xeber.cjs` `tercumeOxu`, `tercumeParcala`, `klipPlani`):
+  - Babək yoxdur, orijinal səs gedir, başlıq zolağı qalır;
+  - altyazılar seqmentlərin vaxtı ilədir; uzun seqment sözlərə görə bölünür, hər yazı ≤ 8 s və ≤ 2 sətir;
+  - klip başdan göstərilir və qısaldılmır, yalnız son danışıqdan 1,5 s sonrakı səssiz quyruq kəsilir (səs sərhədi qaydası ilə).
+- **Qapı:** qrup 2-də `tercume` yoxdursa, əhatə 90%-dən azdırsa və ya danışıq göstərilən pəncərədən (59 s) uzundursa video hazırlanmır. `VIDEO_TERCUME=0` qapını söndürür (əvvəlki oxunuş/altyazı sınağı).
+- `video.json` `tercume`: `dil`, `seqment`, `altyazi`, `ehate`. Jurnal: «video: tərcümə (ru) — 3 seqment → 6 altyazı, əhatə 97%, danışıq 0.5–27.5 s».
 
 **2. Başlıq 2 dəfə böyük.** Sahib: «digər hesablardakı kimi əsas qısa yazının şrifti indikindən 2 dəfə böyük olsun».
 - Ölçü 56/52/48 → 112/104/96, 3 sətrə qədər.
