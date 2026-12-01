@@ -101,15 +101,21 @@ function novu(state, ts, mediaType) {
   return mediaType === "REELS" || mediaType === "VIDEO" ? "Reels (jurnalda yoxdur)" : "şəkil/kart/link";
 }
 
+// Bu media növü üçün metrika dəstəklənmir (#100 «metric»): sonrakı medialarda soruşulmur. Başqa xəta (məs. hekayəni az adam görüb)
+// yalnız həmin mediaya aiddir.
+const desteklenmir = r => Number(r?.error?.code) === 100 && /metric/i.test(String(r?.error?.message || ""));
 async function mediaStat(g, id, PT, mlist, olu) {
-  const out = {};
-  const r = await g.get(`${encodeURIComponent(id)}/insights`, { metric: mlist.join(",") }, PT);
+  const out = {}, list = mlist.filter(m => !olu[m]);
+  if (!list.length) return out;
+  const r = await g.get(`${encodeURIComponent(id)}/insights`, { metric: list.join(",") }, PT);
   if (r?.error) {
-    for (const m of mlist) {                          // biri dəstəklənmirsə hamısı düşür — tək-tək
-      if (olu[m]) continue;
+    if (!desteklenmir(r)) { out.e = xeta(r, PT); return out; }
+    for (const m of list) {                           // biri dəstəklənmirsə hamısı düşür — tək-tək
       const r1 = await g.get(`${encodeURIComponent(id)}/insights`, { metric: m }, PT);
       const v = (r1?.data || []).find(x => x?.name === m)?.values?.[0]?.value;
-      if (Number.isFinite(Number(v))) out[m] = Number(v); else olu[m] = xeta(r1, PT) || "boş";
+      if (Number.isFinite(Number(v))) out[m] = Number(v);
+      else if (desteklenmir(r1)) olu[m] = xeta(r1, PT);
+      else out.e = xeta(r1, PT) || "boş";
     }
     return out;
   }
@@ -117,9 +123,24 @@ async function mediaStat(g, id, PT, mlist, olu) {
   return out;
 }
 
+// İzləyici sayının öz tarixçəsi (keş: .ig-izleyici/tarix.json): Meta follower_count və follows_and_unfollows-u 100-dən az izləyicili
+// hesaba vermir (2026-12-01: 46 izləyici, cavab boşdur), ona görə gündəlik artım öz ölçümüzdən — hər işdə followers_count yazılır.
+function tarixYaz(tarix, now, izleyici, gun = 120) {
+  const t = (Array.isArray(tarix) ? tarix : []).filter(x => Number.isFinite(x?.t) && Number.isFinite(x?.n) && now - x.t < gun * DAY);
+  if (Number.isFinite(izleyici)) t.push({ t: now, n: izleyici });
+  return t.sort((a, b) => a.t - b.t);
+}
+// Bakı günləri üzrə: günün son ölçüsü və əvvəlki ölçüdən fərq.
+function tarixCedveli(tarix) {
+  const gun = {};
+  for (const x of tarix) gun[new Date(x.t + 4 * 3600e3).toISOString().slice(0, 10)] = x;
+  const g = Object.entries(gun);
+  return g.map(([d, x], i) => ({ gun: d, n: x.n, t: x.t, ferq: i ? x.n - g[i - 1][1].n : null }));
+}
+
 // Tam ölçü. tam=false: gündəlik hesabat üçün qısa (hesab, seriya, dünən və bu gün).
-async function olc({ env = process.env, f = globalThis.fetch, now = Date.now(), state = {}, tam = true, gunSay = 14, mediaGun = 3 } = {}) {
-  const out = { at: now, xeta: [], olu: {}, hesab: null, seriya: [], gunler: [], buGun: null, bakuGun: null, media: [], hekaye: [] };
+async function olc({ env = process.env, f = globalThis.fetch, now = Date.now(), state = {}, tarix = [], tam = true, gunSay = 14, mediaGun = 3 } = {}) {
+  const out = { at: now, xeta: [], olu: {}, hesab: null, seriya: [], gunler: [], buGun: null, media: [], hekaye: [], tarix: [] };
   if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) { out.xeta.push("FB_PAGE_TOKEN/FB_PAGE_ID yoxdur"); return out; }
   const g = grafik(env, f);
   const { PT, ig, e } = await hesab(env, g);
@@ -127,6 +148,7 @@ async function olc({ env = process.env, f = globalThis.fetch, now = Date.now(), 
   const pr = await g.get(encodeURIComponent(ig), { fields: "username,followers_count,follows_count,media_count,website" }, PT);
   out.hesab = pr?.error ? null : { ad: pr.username || "", izleyici: Number(pr.followers_count), media: Number(pr.media_count), website: pr.website || "" };
   if (pr?.error) out.xeta.push(`hesab oxunmadı: ${xeta(pr, PT)}`);
+  out.tarix = tarixYaz(tarix, now, out.hesab?.izleyici);
   const s = await izleyiciSeriyasi(g, ig, PT, now);
   out.seriya = s.list;
   if (s.e) out.xeta.push(`follower_count: ${s.e}`);
@@ -138,8 +160,6 @@ async function olc({ env = process.env, f = globalThis.fetch, now = Date.now(), 
     out.gunler.push({ gun: new Date(a).toISOString().slice(0, 10), since: a, until: b, ...(await pencere(g, ig, PT, a, b, out.olu)) });
   }
   out.buGun = { since: bas, until: now, saat: (now - bas) / 3600e3, ...(await pencere(g, ig, PT, bas, now, out.olu)) };
-  const bb = bakuGunBasi(now);
-  out.bakuGun = { since: bb, until: now, saat: (now - bb) / 3600e3, ...(await pencere(g, ig, PT, bb, now, out.olu, GUN_METRIKA.slice(0, 2))) };
   if (!tam) { out.sorgu = g.say(); return out; }
 
   // Son mediaGun günün postları
@@ -157,7 +177,7 @@ async function olc({ env = process.env, f = globalThis.fetch, now = Date.now(), 
   }
   for (const m of list) {
     const tip = m.media_product_type === "REELS" ? "REELS" : m.media_type;
-    const st = await mediaStat(g, m.id, PT, m.media_product_type === "REELS" ? MEDIA_METRIKA : [...MEDIA_METRIKA, ...MEDIA_ELAVE], molu);
+    const st = await mediaStat(g, m.id, PT, [...MEDIA_METRIKA, ...MEDIA_ELAVE], (molu[tip] ||= {}));
     out.media.push({ id: m.id, ts: m.timestamp, tip, tur: novu(state, m.timestamp, tip), title: String(m.caption || "").split("\n")[0].slice(0, 70), link: m.permalink || "",
       likes: m.like_count ?? null, comments: m.comments_count ?? null, ...st });
   }
@@ -166,7 +186,8 @@ async function olc({ env = process.env, f = globalThis.fetch, now = Date.now(), 
   if (st?.error) out.xeta.push(`hekayələr: ${xeta(st, PT)}`);
   const holu = {};
   for (const h of st?.data || []) out.hekaye.push({ id: h.id, ts: h.timestamp, ...(await mediaStat(g, h.id, PT, [...MEDIA_METRIKA, ...MEDIA_ELAVE], holu)) });
-  out.molu = molu; out.holu = holu;
+  for (const [tip, o] of Object.entries(molu)) for (const [m, e] of Object.entries(o)) out.olu[`${tip} ${m}`] = e;
+  for (const [m, e] of Object.entries(holu)) out.olu[`STORY ${m}`] = e;
   out.sorgu = g.say();
   return out;
 }
@@ -174,16 +195,17 @@ async function olc({ env = process.env, f = globalThis.fetch, now = Date.now(), 
 const fv = (row, m, k) => (k ? row?.[m]?.b?.[k] : row?.[m]?.v);
 const izlemeyenPay = row => { const r = row?.reach; if (!r) return null; const nf = r.b?.NON_FOLLOWER; return Number.isFinite(nf) && r.v ? Math.round(nf / r.v * 100) : null; };
 
-// Gündəlik hesabat üçün qısa sətir (qaynar-hesabat.cjs).
+// Gündəlik hesabat üçün qısa sətir.
 function setir(o) {
   if (!o.hesab && !o.seriya.length) return `Instagram abunəçi: ölçülmədi (${o.xeta.join("; ") || "cavab yoxdur"}).`;
-  const son = o.seriya.at(-1), evvel = o.seriya.slice(-15, -1).map(x => x.v);
-  const orta = evvel.length ? sum(evvel) / evvel.length : null;
-  const d = o.gunler.at(-1), bg = o.buGun;
-  const fu = (row, k) => fv(row, "follows_and_unfollows", k);
-  return `Instagram abunəçi: ${n(o.hesab?.izleyici)}; Instagram günü ${son ? son.gun : "—"}: +${n(son?.v)} yeni (follower_count), 14 günün ortası +${orta == null ? "—" : orta.toFixed(1)}/gün`
-    + `; izlədi/çıxdı (follows_and_unfollows) dünən ${n(fu(d, "FOLLOWER"))}/${n(fu(d, "NON_FOLLOWER"))}, bu gün (${bg ? bg.saat.toFixed(1) : "—"} saat) ${n(fu(bg, "FOLLOWER"))}/${n(fu(bg, "NON_FOLLOWER"))}`
-    + `; əhatədə izləməyən payı dünən ${n(izlemeyenPay(d))}%.`;
+  const tc = tarixCedveli(o.tarix || []), son = tc.at(-1), evvel = tc.at(-2);
+  const tx = son && evvel ? `, öz ölçümüz: ${evvel.n} (${baku(evvel.t)}) → ${son.n} (${baku(son.t)}), fərq ${son.n - evvel.n >= 0 ? "+" : ""}${son.n - evvel.n}`
+    : ", öz ölçümüz: ilk ölçü (fərq növbəti gündən)";
+  const fs = o.seriya.at(-1), evv = o.seriya.slice(-15, -1).map(x => x.v);
+  const fc = fs ? `; follower_count ${fs.gun}: +${fs.v} (14 günün ortası +${evv.length ? (sum(evv) / evv.length).toFixed(1) : "—"})`
+    : "; follower_count və izlədi/çıxdı: Meta 100-dən az izləyicili hesaba vermir";
+  const d = o.gunler.at(-1);
+  return `Instagram abunəçi: ${n(o.hesab?.izleyici)}${tx}${fc}; Instagram günü ${d?.gun || "—"}: profil baxışı ${n(fv(d, "profile_views"))}, əhatə ${n(fv(d, "reach"))} (izləməyən ${n(izlemeyenPay(d))}%), profil keçidi ${n(fv(d, "profile_links_taps"))}.`;
 }
 
 function cedvel(o) {
@@ -193,6 +215,8 @@ function cedvel(o) {
   const olu = Object.entries(o.olu || {});
   if (olu.length) L.push(...olu.map(([m, e]) => `- ℹ️ \`${m}\` alınmadı: ${e}`), "");
   L.push(setir(o), "");
+  const tc = tarixCedveli(o.tarix || []);
+  if (tc.length > 1) L.push("### İzləyici sayı (öz ölçümüz, Bakı günü — günün son ölçüsü)", "", "| Gün | İzləyici | Fərq |", "|---|---:|---:|", ...tc.slice(-30).map(x => `| ${x.gun} | ${x.n} | ${x.ferq == null ? "—" : (x.ferq >= 0 ? "+" : "") + x.ferq} |`), "");
   if (o.seriya.length) {
     L.push("### Gündəlik yeni izləyici (follower_count, Instagram günü)", "", "| Gün | Yeni |", "|---|---:|", ...o.seriya.map(x => `| ${x.gun} | ${x.v} |`), "");
     const evvel = o.seriya.slice(-15, -1).map(x => x.v);
@@ -203,7 +227,6 @@ function cedvel(o) {
     "| Gün | İzlədi | Çıxdı | Əhatə | İzləməyən payı | Profil baxışı | Profil keçidi | Sayt kliki | Fəal hesab |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|");
   for (const r of o.gunler) L.push(sat(r.gun, r));
   if (o.buGun) L.push(sat(`bu gün (${o.buGun.saat.toFixed(1)} saat)`, o.buGun));
-  if (o.bakuGun) L.push(sat(`Bakı günü (${o.bakuGun.saat.toFixed(1)} saat)`, o.bakuGun));
   const ort = (m, k) => { const a = o.gunler.map(r => fv(r, m, k)).filter(Number.isFinite); return a.length ? sum(a) / a.length : null; };
   if (o.gunler.length && o.buGun) {
     const h = o.buGun.saat / 24, mq = (m, k) => { const a = ort(m, k), b = fv(o.buGun, m, k); return `${n(b)} (gözlənən ~${a == null ? "—" : Math.round(a * h)})`; };
@@ -223,7 +246,7 @@ function cedvel(o) {
     L.push("", "</details>");
   }
   L.push("", `### Hekayələr (son 24 saat): ${o.hekaye.length}`);
-  if (o.hekaye.length) L.push("", `Əhatə median ${n(med(o.hekaye.map(x => x.reach)))}, cəm ${n(sum(o.hekaye.map(x => x.reach)))}; izləmə cəm ${o.hekaye.some(x => Number.isFinite(x.follows)) ? n(sum(o.hekaye.map(x => x.follows))) : "—"}; profil ziyarəti cəm ${o.hekaye.some(x => Number.isFinite(x.profile_visits)) ? n(sum(o.hekaye.map(x => x.profile_visits))) : "—"}.`);
+  if (o.hekaye.length) L.push("", `Əhatə median ${n(med(o.hekaye.map(x => x.reach)))}, cəm ${n(sum(o.hekaye.map(x => x.reach)))}; izləmə cəm ${o.hekaye.some(x => Number.isFinite(x.follows)) ? n(sum(o.hekaye.map(x => x.follows))) : "—"}; profil ziyarəti cəm ${o.hekaye.some(x => Number.isFinite(x.profile_visits)) ? n(sum(o.hekaye.map(x => x.profile_visits))) : "—"}; statistikası alınmayan ${o.hekaye.filter(x => x.e).length}${o.hekaye.find(x => x.e) ? ` («${o.hekaye.find(x => x.e).e.slice(0, 100)}»)` : ""}.`);
   L.push("", `Graph sorğusu: ${o.sorgu ?? "—"}.`);
   return L.join("\n") + "\n";
 }
@@ -232,12 +255,16 @@ async function main() {
   const env = process.env;
   let state = {};
   try { state = JSON.parse(fs.readFileSync(env.VIDEO_STATE || ".sosial-video/state.json", "utf8")) || {}; } catch {}
-  const o = await olc({ env, state });
+  const yol = env.IG_TARIX || ".ig-izleyici/tarix.json";
+  let tarix = [];
+  try { tarix = JSON.parse(fs.readFileSync(yol, "utf8")); } catch {}
+  const o = await olc({ env, state, tarix });
+  if (o.hesab) { fs.mkdirSync(require("path").dirname(yol), { recursive: true }); fs.writeFileSync(yol, JSON.stringify(o.tarix)); }
   const text = cedvel(o);
   console.log(text);
   if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, text);
   fs.writeFileSync("ig-artim.json", JSON.stringify(o, null, 1));
 }
 
-module.exports = { ptGunBasi, bakuGunBasi, totalValue, novu, olc, setir, cedvel, GUN_METRIKA };
+module.exports = { ptGunBasi, bakuGunBasi, totalValue, novu, olc, setir, cedvel, tarixYaz, tarixCedveli, GUN_METRIKA };
 if (require.main === module) main().catch(e => { console.error(`ig-artim: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });

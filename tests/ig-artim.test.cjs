@@ -52,7 +52,7 @@ test("ölçü: seriya, günlər, bu gün, postlar; açar mətnə düşmür; alı
   assert.equal(o.media[0].tur, "kanal");
   assert.equal(o.media[0].reach, 120);
   const text = A.cedvel(o);
-  assert.match(text, /Instagram abunəçi: 5000; Instagram günü 2026-11-30: \+0 yeni/);
+  assert.match(text, /Instagram abunəçi: 5000, öz ölçümüz: ilk ölçü \(fərq növbəti gündən\); follower_count 2026-11-30: \+0 \(14 günün ortası \+16\.0\); Instagram günü 2026-11-30: profil baxışı 10, əhatə 10 \(izləməyən 60%\)/);
   assert.match(text, /\| 2026-12-01 \| kanal \| 1 \| 120 \| 300 \|/);
   assert.ok(!text.includes("SEHIFE-ACARI-123") && !text.includes("ISTIFADECI-ACARI-456"));
 });
@@ -68,4 +68,30 @@ test("iş axını: gündəlik hesabatda və PR-da işləyir, xətası işi qırm
   const y = require("fs").readFileSync(require("path").join(__dirname, "../.github/workflows/qaynar-hesabat.yml"), "utf8");
   assert.match(y, /- name: Instagram abunəçi artımı\n\s+if: \$\{\{ !cancelled\(\) \}\}\n\s+continue-on-error: true/);
   assert.ok(y.includes("run: node .github/scripts/ig-artim.cjs"));
+});
+
+test("izləyici tarixçəsi: Bakı günü üzrə son ölçü və fərq; 120 gündən köhnəsi atılır", () => {
+  const d = Date.parse("2026-12-01T11:00:00Z");
+  const t = A.tarixYaz([{ t: d - 200 * 86400e3, n: 1 }, { t: d - 86400e3, n: 40 }, { t: d - 3600e3, n: 45 }], d, 46);
+  assert.equal(t.length, 3);
+  assert.deepEqual(A.tarixCedveli(t).map(x => [x.gun, x.n, x.ferq]), [["2026-11-30", 40, null], ["2026-12-01", 46, 6]]);
+  assert.match(A.setir({ hesab: { izleyici: 46 }, seriya: [], gunler: [], xeta: [], tarix: t }), /Instagram abunəçi: 46, öz ölçümüz: 40 \(11-30 15:00\) → 46 \(12-01 15:00\), fərq \+6; follower_count və izlədi\/çıxdı: Meta 100-dən az/);
+});
+
+test("hekayənin öz xətası (az baxış) başqa hekayələrin metrikasını bağlamır", async () => {
+  const f = async url => {
+    const u = new URL(url), p = u.pathname, j = x => ({ json: async () => x });
+    if (p.endsWith("/111")) return j({ access_token: "PT-ACAR-0001", instagram_business_account: { id: "222" } });
+    if (p.endsWith("/222")) return j({ username: "x", followers_count: 46 });
+    if (p.endsWith("/222/insights")) return j({ data: [] });
+    if (p.endsWith("/222/media")) return j({ data: [] });
+    if (p.endsWith("/222/stories")) return j({ data: [{ id: "s1" }, { id: "s2" }] });
+    if (p.endsWith("/s1/insights")) return j({ error: { code: 10, message: "(#10) Not enough viewers for the media to show insights" } });
+    if (p.endsWith("/s2/insights")) return j({ data: [{ name: "reach", values: [{ value: 7 }] }] });
+    return j({});
+  };
+  const o = await A.olc({ env: { FB_PAGE_TOKEN: "U-ACAR-0002", FB_PAGE_ID: "111" }, f, now: Date.parse("2026-12-01T11:00:00Z"), gunSay: 1 });
+  assert.equal(o.hekaye[1].reach, 7);
+  assert.match(o.hekaye[0].e, /Not enough viewers/);
+  assert.match(A.cedvel(o), /statistikası alınmayan 1/);
 });
