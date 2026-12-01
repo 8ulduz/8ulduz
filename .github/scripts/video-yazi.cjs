@@ -5,7 +5,7 @@
 // (video-hesab.cjs, video-dunya.cjs xMetn). Python və model yalnız lazım olanda qurulur (seçim addımı ondan əvvəldir); alınmasa null —
 // çağıran əvvəlki yolla (yalnız paylaşımın mətni) davam edir. Söndürmək: VIDEO_YAZI=0.
 "use strict";
-const { spawnSync } = require("child_process"), path = require("path");
+const { spawnSync } = require("child_process"), path = require("path"), fs = require("fs");
 const PY = path.join(__dirname, "video_yazi.py");
 // Danışıq sayılır: ən azı 12 söz, 4 saniyə nitq, dilin əminliyi 0,5 (video_qrup.py-da qrup üçün 4 söz bəs edir; burada mətn faktı
 // daşımalıdır). Yazının mətni METN_MIN-dən (60 simvol — video-hesab.cjs-in izah həddi) qısa olmamalıdır.
@@ -28,10 +28,26 @@ function qur(log = () => {}, run = spawnSync) {
   log("video: danışığın yazısı — faster-whisper qurulmadı; mətn yalnız paylaşımdan");
   return (hazir = false);
 }
+// İkinci rəy (2026-12-01, iş 46624553264): seçimdə «small» kanal klipinin danışığını «az» saydı (tərcümə hazırlanmadı), montajın səs
+// qrupu isə (video_qrup.py: base əmin deyil → large-v3-turbo) «tr 0.95» dedi — xarici danışıqlı video tərcüməsiz hazırlanmır, pəncərə itdi.
+// Whisper az və tr-ni qarışdırır: dil az/tr və əminlik IKINCI_REY.dil_p-dən (0,7 — video_qrup.py DIL_P_MIN) aşağıdırsa yazı montajın
+// modeli ilə (large-v3-turbo, geri dinləmənin keşi VIDEO_DINLE_QOVLUQ — yeni yükləmə yoxdur) bir də alınır və qərar onunla verilir.
+// Keş yoxdursa ikinci rəy yoxdur. Söndürmək: YAZI_IKINCI=0.
+const IKINCI_REY = { model: "large-v3-turbo", dil_p: 0.7, soz: 4 };
+const ikinciLazim = (y, env = process.env) => env.YAZI_IKINCI !== "0" && Boolean(y?.audio) && ["az", "tr"].includes(y?.dil) && (y.dil_p || 0) < IKINCI_REY.dil_p
+  && (y.soz || 0) >= IKINCI_REY.soz && Boolean(env.VIDEO_DINLE_QOVLUQ) && fs.existsSync(env.VIDEO_DINLE_QOVLUQ);
 // Faylın yazısı: { audio, db, dil, dil_p, nitq_s, soz, metn, hisseler } və ya null (söndürülüb, qurulmadı, alınmadı).
 function yaz(file, { env = process.env, log = () => {}, run = spawnSync } = {}) {
   if (env.VIDEO_YAZI === "0") return null;
   if (!qur(log, run)) return null;
+  const y = yazBir(file, { env, log, run });
+  if (!ikinciLazim(y, env)) return y;
+  const ik = yazBir(file, { env: { ...env, YAZI_MODEL: IKINCI_REY.model, YAZI_QOVLUQ: env.VIDEO_DINLE_QOVLUQ }, log, run });
+  if (!ik?.audio || !ik.dil) { log(`video: danışığın yazısı — ikinci rəy alınmadı, birinci ilə (${y.dil} ${y.dil_p})`); return y; }
+  log(`video: danışığın yazısı — ${y.dil} ${y.dil_p} əmin deyil, ikinci rəy ${IKINCI_REY.model}: ${ik.dil} ${ik.dil_p}, ${ik.soz} söz`);
+  return { ...ik, ikinci: { dil: y.dil, dil_p: y.dil_p } };
+}
+function yazBir(file, { env, log, run }) {
   const t0 = Date.now();
   const r = run("python3", [PY, file], { encoding: "utf8", maxBuffer: 16 << 20, timeout: 300000, env: { ...env, YAZI_SANIYE: String(env.YAZI_SANIYE || 60) } });
   let j = null;
@@ -99,4 +115,4 @@ async function tercumeYoxla(arr, segs, { dovre = async t => ({ text: t, why: "" 
 }
 
 module.exports = { DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; },
-  TERCUME, xariciDanisiq, seqmentler, tercumeQayda, tercumeBlok, tercumeYoxla };
+  IKINCI_REY, ikinciLazim, TERCUME, xariciDanisiq, seqmentler, tercumeQayda, tercumeBlok, tercumeYoxla };
