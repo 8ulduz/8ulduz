@@ -24,14 +24,18 @@ test("duzelt: OCR box on the output frame maps back to the source frame through 
 test("duzelt: a text on 2+ frames at the same place is static — it is added to the boxes to clean; on a face or huge — refused", async () => {
   const yad = [{ metn: TMZ, t: 0.3, box: [60, 700, 160, 980] }, { metn: "MrBeast's \"Drive Around Lamborghini,", t: 20.1, box: [62, 698, 158, 978] }];
   const d = await VO.duzelt({ file: "k.mp4", dur: 25.1, yad, sil: [{ x0: 0.91, y0: 0.07, x1: 0.96, y1: 0.17, tip: "statik" }], planAt: () => plan(0.8),
-    deps: { kadrSor: async () => { throw new Error("statikdə əlavə sorğu yoxdur"); } } });
+    deps: { qutuItir: () => 0, kadrSor: async () => { throw new Error("statikdə əlavə sorğu yoxdur"); } } });
   assert.equal(d.redd, undefined, d.redd);
   assert.equal(d.kes.length, 0);
   assert.equal(d.sil.length, 2);
   assert.ok(d.sil.some(b => b.tip === "yazi" && b.yazi.startsWith("MrBeast") && b.x0 < 0.88));
   assert.match(d.izah, /statik \(0\.3, 20\.1 s\) — örtülür/);
   // Üzün üstündədir — örtmək üzü korlayar: rədd.
-  const u = await VO.duzelt({ file: "k.mp4", dur: 25.1, yad, uzler: [{ x0: 0.8, y0: 0.0, x1: 1, y1: 0.3 }], planAt: () => plan(0.8) });
+  const u = await VO.duzelt({ file: "k.mp4", dur: 25.1, yad, uzler: [{ x0: 0.8, y0: 0.0, x1: 1, y1: 0.3 }], planAt: () => plan(0.8), deps: { qutuItir: () => 0 } });
+  // Yalnız bəzi planlarda görünən «statik» yazı (studiyanın ekranı) — səhnədir, örtülmür.
+  const s2 = await VO.duzelt({ file: "k.mp4", dur: 25.1, yad, planAt: () => plan(0.8), deps: { qutuItir: () => 3 } });
+  assert.equal(s2.sil.length, 0);
+  assert.match(s2.izah, /plan dəyişəndə yerində olmur \(3 kadrda yox\) — səhnə yazısıdır, örtülmür/);
   assert.match(u.redd, /örtülə bilmir: .*üzün üstündədir/);
 });
 

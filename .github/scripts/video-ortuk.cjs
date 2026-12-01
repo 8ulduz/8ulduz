@@ -680,6 +680,19 @@ async function yaziAraligi(file, metn, t, dur, { planAt, env, fetch: f, log, dep
   }
   return { statik: true };
 }
+// Qutunun konturu neçə kadrda itir (statik() kadrları, sehneItir) — oxunmasa 0 (örtülür, əvvəlki kimi).
+function qutuItir(file, q, { dur = 60 } = {}) {
+  try {
+    const VA = require("./video-arxiv.cjs"), p = VA.probe(file);
+    const fw = H.fw, fh = Math.max(16, Math.round(fw * p.h / p.w / 2) * 2), d = Math.min(Number(p.dur) || dur, 120);
+    const r = spawnSync("ffmpeg", ["-v", "error", "-t", String(d), "-i", file, "-vf", `fps=${(H.say / d).toFixed(4)},scale=${fw}:${fh},format=gray`, "-frames:v", String(H.say), "-f", "rawvideo", "pipe:1"], { maxBuffer: 64 << 20, timeout: 60000 });
+    if (r.status !== 0 || !r.stdout?.length) return 0;
+    const frames = [];
+    for (let o = 0; o + fw * fh <= r.stdout.length; o += fw * fh) frames.push(r.stdout.subarray(o, o + fw * fh));
+    const x0 = Math.max(0, Math.floor(q.x0 * fw)), y0 = Math.max(0, Math.floor(q.y0 * fh)), x1 = Math.min(fw - 1, Math.ceil(q.x1 * fw) - 1), y1 = Math.min(fh - 1, Math.ceil(q.y1 * fh) - 1);
+    return frames.length >= 4 && x1 > x0 && y1 > y0 ? sehneItir(frames, fw, x0, y0, x1, y1) : 0;
+  } catch { return 0; }
+}
 // Yad yazılar → { sil (əlavə qutularla), kes: [{ bas, son, metn }], izah } və ya { redd }.
 async function duzelt({ file, dur, yad, sil = [], uzler = [], planAt, env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {} }) {
   const yeni = [...sil], kes = [], izah = [];
@@ -701,6 +714,10 @@ async function duzelt({ file, dur, yad, sil = [], uzler = [], planAt, env = proc
     const q = { x0: Math.min(...qs.map(b => b.x0)), y0: Math.min(...qs.map(b => b.y0)), x1: Math.max(...qs.map(b => b.x1)), y1: Math.max(...qs.map(b => b.y1)), tip: "altyazi", yazi: g.metn.slice(0, 60) };
     if (qs.length >= 2 && qs.some(b => !(Math.min(b.x1, q.x1) - Math.max(b.x0, q.x0) > 0.5 * (b.x1 - b.x0)))) return { redd: `«${g.metn.slice(0, 40)}» kadrdan kadra yerini dəyişir — örtülmür` };
     q.tip = q.x1 - q.x0 >= 0.6 ? "zolaq" : "yazi";
+    // Yazı videonun üstündədirsə plan dəyişəndə də yerində qalır (sehneItir, #591). Yalnız bəzi planlarda görünən yazı (iş 46711079206:
+    // studiyanın ekranı geniş planda; yaxın planda həmin yerdə danışanın başı) səhnənindir — örtülmür, son qapı yoxlayır.
+    const itir = (deps.qutuItir || qutuItir)(file, q, { dur });
+    if (itir >= H.sehneKadr) { izah.push(`«${g.metn.slice(0, 40)}» plan dəyişəndə yerində olmur (${itir} kadrda yox) — səhnə yazısıdır, örtülmür`); continue; }
     yeni.push(q);
     izah.push(`«${g.metn.slice(0, 40)}» statik (${g.kadrlar.join(", ")} s) — örtülür (x ${q.x0.toFixed(2)}–${q.x1.toFixed(2)}, y ${q.y0.toFixed(2)}–${q.y1.toFixed(2)})`);
   }
@@ -882,6 +899,6 @@ async function main() {
   process.exitCode = 1;
 }
 
-module.exports = { sehneItir, onKadr, KES, menbeQutu, eyniYazi, yadQruplari, yaziAraligi, duzelt, kesSerhed, vaxtXeritesi, kesFayl, birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
+module.exports = { sehneItir, qutuItir, onKadr, KES, menbeQutu, eyniYazi, yadQruplari, yaziAraligi, duzelt, kesSerhed, vaxtXeritesi, kesFayl, birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
   OCR_PROMPT, YOXLA_OCR, assYazilar, tutusdur, qapiVaxtlari, qatla, sozler, yaxin, qaraDonmus, qaraHokm, QARA_PAY };
 if (require.main === module) main().catch(e => { console.error(`video-ortuk: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });
