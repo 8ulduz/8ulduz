@@ -35,7 +35,10 @@ test("videolent 1: a Turkish caption is removed (Russian and English stay), a si
   for (const c of ["Muş'ta oto galerinin önündeki araçlarla hatıra fotoğrafı çektiren aileye araba hediye edilecek.",
     "Özbekistanlı bir usta geliştirdiği benzinli cihazla bacayı temizleyince ortalık dumana büründü.",
     "Türkiye'nin en pahalı ve lezzetli balığının ustalıkla nasıl temizlendiği gösterildi.",
-    "İsrailli Bakan Ben Gvir, Filistinli mahkumun avukatına saldırıyor."]) assert.ok(V.turkIzah(c).length >= V.TURK_MIN, c);
+    "İsrailli Bakan Ben Gvir, Filistinli mahkumun avukatına saldırıyor.",
+    // yarımtürkcə qarışıq (koordinator, 2026-12-01)
+    "Testo Taylan, sınırsız ters takla atabilen adamla bir araya gələrək maraqlı anlar yaşatdı.",
+    "Elazığda makas atan ticari aracın yola açtığı ağır trafik qəzası anı."]) assert.ok(V.turkIzah(c).length >= V.TURK_MIN, c);
   for (const c of ["Muşda avtosalonun qarşısından keçən ailə satışdakı avtomobillərlə şəkil çəkdirib.", "Beşiktaş və Galatasaray derbi tarixinin ən maraqlı anları xatırlanıb.",
     "Qalatasaray komandası derbi matçı üçün Tüpraş Stadionuna doğru yola düşüb.", "Neymar karyerasında 500-cü qolunu vurdu.", ""]) assert.deepEqual(V.turkIzah(c), [], c);
   const doc = { v: 1, reels: [...fon(), ...MUS()] };

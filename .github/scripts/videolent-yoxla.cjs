@@ -8,7 +8,7 @@
 //    İzahda «ə» yoxdursa və dil qapısı (dil-yoxla.cjs: Azərbaycan lüğəti + türk xəbərlərinin sözləri) ən azı TURK_MIN türk sözü
 //    tapırsa izah silinir («c»; rus və ingilis izahı qalır), sətrə «cd» (neçənci dəfə) yazılır: X yazıçısı növbəti işində həmin
 //    videonun izahını eyni sorğuda Azərbaycan dilində yenidən istəyir (x_yazici.IZAH_NOVBE). Tək türk sözü («derbi», «performans»)
-//    izahı silmir — o, ayrıca dil işidir. Silinən izah «ctr»-də qalır (sayta getmir): hekayə qrupu sonrakı işlərdə də dağılmasın.
+//    izahı silmir — o, ayrıca dil işidir. «ə»-li yarımtürkcə izah da (ən az iki türk sözü) eyni yolla gedir. Silinən izah «ctr»-də qalır (sayta getmir): hekayə qrupu sonrakı işlərdə də dağılmasın.
 //
 // 2. Eyni hekayə. «Bir hekayə lentdə bir dəfə görünməlidir»: Muşda avtosalon qarşısında şəkil çəkdirən ailənin videosu üç hesabdan
 //    (gusholderhaber, bosunatiklama, bpthaber) üç ayrı video kimi gəlmişdi — media nömrələri fərqlidir (oz_x.video_key tutmur).
@@ -30,12 +30,16 @@ let DIL = null;
 const dilYoxla = () => (DIL ||= require("./dil-yoxla.cjs"));
 const low = s => String(s || "").toLocaleLowerCase("tr");
 
-// İzah türkcədirmi: «ə» yoxdur və ən az TURK_MIN türk sözü (dil qapısının «turk»/«herf» sinfi, «-yor» feili). → türk sözləri və ya [].
+// İzah türkcədirmi və ya yarımtürkcə qarışıqdırmı. → türk sözləri və ya [].
+//   «ə» yoxdur: ən az TURK_MIN türk sözü (dil qapısının «turk»/«herf» sinfi, «-yor» feili).
+//   «ə» var (qarışıq izah, koordinator 2026-12-01: «sınırsız ters takla atabilen adamla … gələrək»): ən az TURK_MIN söz lüğətin «turk»
+//   sinfindəndir — «herf» (nöqtəsiz yazı, yazı səhvi) burada sayılmır. Canlı növbədə (1133 «ə»-li izah) 10 izah: «makas atan ticari
+//   aracın», «çamura batan minibüs» kimi. Tək söz («derbi», «tırın») izahı silmir.
 function turkIzah(c, menbe = "", D = dilYoxla()) {
   const s = String(c || "");
-  if (!s.trim() || /[əƏ]/.test(s)) return [];
-  const sozler = new Set((s.match(YOR) || []).map(low));
-  for (const x of D.yaziYoxla(s, { menbe }).subheli) if (x.nov === "turk" || x.nov === "herf") sozler.add(low(x.soz));
+  if (!s.trim()) return [];
+  const qarisiq = /[əƏ]/.test(s), sozler = new Set(qarisiq ? [] : (s.match(YOR) || []).map(low));
+  for (const x of D.yaziYoxla(s, { menbe }).subheli) if (x.nov === "turk" || (!qarisiq && x.nov === "herf")) sozler.add(low(x.soz));
   return sozler.size >= TURK_MIN ? [...sozler] : [];
 }
 
