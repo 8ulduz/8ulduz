@@ -36,6 +36,7 @@ const { dil } = require("./video-dil.cjs");
 const VQ = require("./video-qayda.cjs");
 const DY = require("./dil-yoxla.cjs");
 const TP = require("./tixac-paylas.cjs");
+const QD = require("./qadaga.cjs");
 
 const FB_SEHIFE = "https://www.facebook.com/8ulduz.az";
 const TG = "https://t.me/sekkizulduz_az";
@@ -437,6 +438,10 @@ async function gonder({ articles, now, gordu, state, tixacState = {}, lent = {},
     const yox = !post.subyekt ? "konkret subyekt (ad, yer, qurum) yoxdur" : post.nov !== "felaket" && XARICI.test(ilk) ? "xarici hadisə (mənbə səhifəsindən)" : "";
     if (yox) { log(`son-dəqiqə: keçmədi — ${yox}: ${post.title}`); return { state: st, sum: [] }; }
   }
+  // Sərt qapı, mətn (koordinator, 2026-12-01: Instagram postumuzu çılpaqlıq qaydası ilə sildi; ən uyğun — uşaqlara zorakılıq görüntüsü):
+  // eyni cümlədə uşaq sözü + zorakılıq sözü varsa kart getmir. Söndürmə açarı yoxdur.
+  const uz = VQ.usaqZorakiliq(post.title, post.sum, S.clean(post.a.summary), ...post.uzv.map(x => x.a.title));
+  if (uz) { log(`son-dəqiqə: keçmədi — sərt qapı: ${uz.replace(/ — video hazırlanmır$/, "")}: ${post.title}`); return { state: st, sum: [] }; }
   // Son qapı — semantik (koordinator, 2026-12-01: bir gündə üç yalançı kart; söz siyahısı hər dəfə bir addım geridə qalırdı).
   const sq = await semantikQapi(post, env, f, nowFn);
   log(`son-dəqiqə: semantik qapı — ${sq.izah}`);
@@ -449,6 +454,14 @@ async function gonder({ articles, now, gordu, state, tixacState = {}, lent = {},
     jpg = { lent: shots[0], hekaye: shots[1] };
     log(`son-dəqiqə: kart ${((nowFn() - t0) / 1000).toFixed(1)} s${shots.iz ? ` [${shots.iz.join(", ")} ms]` : ""}`);
   } catch (e) { log(`son-dəqiqə: ${head} — kart alınmadı: ${e.message}`); st.posts.push({ t: now, id: post.a.id, topic: S.topicOf(post.a, sec), yer: yer(post.title), nov: post.nov }); return { state: st, sum: [] }; }
+  // Sərt qapı, şəkil (qadaga.cjs, Decision API): hazır kartda azyaşlıya zorakılıq və ya çılpaqlıq/cinsi məzmun — kart getmir; Decision cavab
+  // verməsə də getmir (şübhədə rədd). Hekayə eyni şəkildir, lent kartı yoxlanır.
+  {
+    const t0 = nowFn(), q = await QD.sekiller([jpg.lent], { env, fetch: f }).catch(e => ({ yox: String(e?.message || e).slice(0, 120) }));
+    const ms = nowFn() - t0, b = q.max ? `uşaq ${q.max.usaq.toFixed(2)}, çılpaqlıq ${q.max.cilpaq.toFixed(2)}` : "";
+    if (q.dayan || q.yox) { g.post--; log(`son-dəqiqə: keçmədi — şəkil qapısı: ${q.dayan || `${q.yox} — kart getmir`} (${ms} ms): ${post.title}`); return { state: st, sum: [] }; }
+    log(`son-dəqiqə: şəkil qapısı — ${q.sondu ? "söndürülüb (QADAGA=0)" : `keçdi: ${b}`} (${ms} ms)`);
+  }
   const net = TP.sebekeler(env, f), rec = { t: now, id: post.a.id, ids: post.uzv.map(x => x.a.id), keys: [...new Set(post.uzv.map(x => S.titleKey(x.a)))], topic: S.topicOf(post.a, sec), yer: yer(post.title), nov: post.nov, title: post.title,
     urls: [...new Set(post.uzv.flatMap(x => [x.a.sourceUrl, ...(x.a.alts || []).map(y => y?.sourceUrl)]).filter(Boolean))].slice(0, 30),
     a: { id: post.a.id, title: post.a.title, summary: S.clean(post.a.summary).slice(0, 400), source: post.a.source, sourceUrl: post.a.sourceUrl, category: post.a.category, lang: post.a.lang } }, done = [], sum = [];
