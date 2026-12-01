@@ -161,3 +161,14 @@ test("duzelt: in the dense check a card seen on two close frames (28.3 and 30.3 
   assert.equal(d.kes.length, 1);
   assert.ok(d.kes[0].bas < 28.3 && d.kes[0].son > 30.3, JSON.stringify(d.kes));
 });
+
+test("duzelt: a transient tapma box that the dense OCR reads only as scene text (the studio screen) is not an overlay — skipped, the card is still cut", async () => {
+  const deps = { cek: t => Buffer.from(String(t)), kadrSor: async (p, jpg) => ({ j: { kadrlar: jpg.map((b, i) => { const t = Number(String(b)); return { kadr: i + 1,
+    yazilar: [{ metn: "HASAN MINHAJ DOESN'T KNOW", box: [100, 300, 200, 700], sehne: true }, ...(t >= 28.3 && t <= 30.3 ? [{ metn: "HMDK", sehne: false }] : [])] }; }) } }) };
+  const d = await VO.duzelt({ file: "k.mp4", dur: 74.3, planAt: () => plan(0.5), deps,
+    yad: [{ metn: "HASAN MINHAJ DOESN'T KNOW", t: 18.5, qutu: { x0: 0.36, y0: 0.08, x1: 0.64, y1: 0.36 } }, { metn: "HMDK", t: 28.3, box: [400, 650, 430, 720] }] });
+  assert.equal(d.redd, undefined, d.redd);
+  assert.match(d.izah, /HASAN MINHAJ.*örtük sayılmadı/);
+  assert.equal(d.kes.length, 1);
+  assert.equal(d.sil.length, 0);
+});

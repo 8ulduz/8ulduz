@@ -667,7 +667,7 @@ async function yaziAraligi(file, metn, t, dur, { planAt, env, fetch: f, log, dep
       for (const x of vaxtlar) if (!gor.has(x)) gor.set(x, false);
     }
     const var_ = [...gor].filter(([, v]) => v).map(([x]) => x).sort((p, q) => p - q);
-    if (!var_.length) return { yox: "yazı yaxın kadrlarda oxunmadı" };
+    if (!var_.length) return { yox: "yazı yaxın kadrlarda oxunmadı", bos: true };
     const ilk = var_[0], son = var_.at(-1);
     if (son - ilk > KES.maxS) return { statik: true };
     const solda = ilk <= a + 1e-6 && a > 0, sagda = son >= b - 1e-6 && b < dur - 0.1;
@@ -689,6 +689,9 @@ async function duzelt({ file, dur, yad, sil = [], uzler = [], planAt, env = proc
     let statikdir = g.kadrlar.length >= 2 && !qutu && g.kadrlar.at(-1) - g.kadrlar[0] > KES.maxS;
     if (!statikdir) {
       const r = await yaziAraligi(file, g.metn, g.kadrlar[0], dur, { planAt, env, fetch: f, log, deps, qutu });
+      // Tapmanın keçici qutusu (qutu) sıx kadrlarda yad yazı kimi oxunmur — səhnə yazısıdır (iş 46711079206: studiyanın ekranı «HASAN
+      // MINHAJ DOESN'T KNOW» geniş planda, OCR sehne: true), örtük deyil; son qapı yenə yoxlayır.
+      if (r.bos && qutu) { izah.push(`«${g.metn.slice(0, 40)}» — yaxın kadrlarda yad yazı kimi oxunmadı (səhnə), örtük sayılmadı`); continue; }
       if (r.yox) return { redd: `«${g.metn.slice(0, 40)}» — ${r.yox}` };
       if (r.statik) statikdir = true;
       else { kes.push({ bas: r.bas, son: r.son, metn: g.metn }); izah.push(`«${g.metn.slice(0, 40)}» ${r.gorundu[0]}–${r.gorundu.at(-1)} s-də — kəsilir`); continue; }
