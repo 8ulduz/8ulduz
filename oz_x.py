@@ -921,6 +921,10 @@ def reel_check(row):
         return "vt: sayların vaxtı (ISO, saat qurşağı ilə)"
     if "mq" in row and (type(row["mq"]) is not int or not 1 <= row["mq"] <= 5):
         return "mq: maraq balı 1–5 tam ədəd olmalıdır"
+    if "mb" in row and (type(row["mb"]) is not int or not 1 <= row["mb"] <= 10):
+        return "mb: maraq balı 1–10 tam ədəd olmalıdır"
+    if "o" in row and (type(row["o"]) is not int or not 0 <= row["o"] <= 100):
+        return "o: sahibin seçimlərinə oxşarlıq 0–100 tam ədəd olmalıdır"
     if "ms" in row and (not isinstance(row["ms"], str) or len(row["ms"]) > 120):
         return "ms: maraq balının qısa səbəbi (mətn, ən çox 120 simvol)"
     if "hk" in row and (not isinstance(row["hk"], str) or not _ID.fullmatch(row["hk"])):
@@ -995,6 +999,25 @@ def balance(rows, n=REELS_MAX, cls=lambda r: r["q"]):
 # milyonluqlardan önə keçdi). Balsız video 3 sayıldığı üçün yarımçıq qiymətləndirmə sıranı pozur; əhatə çatana qədər bal yığılır,
 # sıraya təsir etmir.
 AZ_MQ_SAAT, AZ_MQ_PAY = 48, 0.8
+# Sahibin əl seçimləri (redaksiya siyahısı; koordinatorun qərarı, 2026-12-01 axşam): ilk 5 (it, MrBeast, Mayami, Ms. Rachel, çiyələk) və
+# 13 yeni (puma öz xəbər videomuzdur — X sətri deyil). Onlara ən yuxarı bal (10) və tam oxşarlıq verilir — «Çox baxılan»ın başındadırlar.
+# Modelin öz yeri ayrıca ölçülür (reels sahib=False, cox_baxilan): siyahı olmasa model onu harada qoyardı — modelin keyfiyyəti bu rəqəmlə.
+SAHIB_SECIM = frozenset({
+    "2127356976665620787", "2127530677977362717", "2127526104084922678", "2127477400355422401", "2127478102569668781",
+    "2127560812919443522", "2127422874570874967", "2127658963026206943", "2127796112144978232", "2127632533806342169",
+    "2127704271181455542", "2127722725783540045", "2127628762195886092", "2127738985334337857", "2127734459692953764",
+    "2127734469616418995", "2127724137548329003", "2127752929318993967"})
+# Maraq balı 1–10 («mb», x_yazici MARAQ_V ≥ 4; koordinator: «270 videonun 4 alması — şkala ayırd etmir»). Köhnə 1–5 bal («mq») yenisi
+# gələnədək çevrilir. Çəki pilləsi (az «mq» cədvəli, 5 pillə) cüt-cüt: 9–10 → «5», 7–8 → «4», 5–6 → «3», 3–4 → «2», 1–2 → «1».
+_MQ_10 = {1: 2, 2: 3, 3: 5, 4: 7, 5: 9}
+
+
+def bal10(row):
+    """Sətrin 1–10 maraq balı (yeni «mb», yoxdursa köhnə «mq» çevrilir) və ya None."""
+    mb, mq = row.get("mb"), row.get("mq")
+    if type(mb) is int and 1 <= mb <= 10:
+        return mb
+    return _MQ_10.get(mq) if type(mq) is int else None
 AZ_Z_HED = (0.00000001, 100000000.0)   # maraq pilləsi 1000 qatdır; pilləsiz hissə (mövzu × hesab × istiqamət × yerli) öz cədvəllərində hədlidir
 
 
@@ -1025,28 +1048,36 @@ def mq_ehate(rows, now):
     """Son AZ_MQ_SAAT saatın sətirlərindən maraq balı olanların payı (0–1); sətir yoxdursa 0."""
     floor = now - datetime.timedelta(hours=AZ_MQ_SAAT)
     win = [r for r in rows if (_at(r.get("at")) or floor) > floor]
-    return sum(1 for r in win if "mq" in r) / len(win) if win else 0.0
+    return sum(1 for r in win if "mq" in r or "mb" in r) / len(win) if win else 0.0
 
 
-def az_ceki(row, az, mq=True):
+def _pille(row, sahib=True):
+    """Çəki cədvəlinin pilləsi ("1"–"5") 1–10 baldan; sahibin seçimi — "5"; balsız — ""."""
+    b = 10 if sahib and str(row.get("id")) in SAHIB_SECIM else bal10(row)
+    return str((b + 1) // 2) if b else ""
+
+
+def az_ceki(row, az, mq=True, sahib=True):
     """Sətrin Azərbaycan çəkisi («z») və ya None (cədvəl yoxdur). Cədvəldə olmayan mövzu, hesab, istiqamət 1 sayılır.
-    mq=False: maraq pilləsi tətbiq olunmur (əhatə çatmır — mq_ehate)."""
+    mq=False: maraq pilləsi tətbiq olunmur (əhatə çatmır — mq_ehate). sahib=False: sahibin seçimi də modelin balı ilə (ölçü üçün)."""
     if not az:
         return None
     h = str(row.get("handle") or "").lower()
     z = (az["m"].get(movzu(_REEL_HANDLE.get(h, h)), 1.0) * az["a"].get(h, 1.0) * az["ist"].get(str(row.get("ist") or ""), 1.0)
-         * az["y"].get(str(row.get("id") or ""), 1.0) * (az["mq"].get(str(row.get("mq") or ""), 1.0) if mq else 1.0))
+         * az["y"].get(str(row.get("id") or ""), 1.0) * (az["mq"].get(_pille(row, sahib), 1.0) if mq else 1.0))
     z = min(AZ_Z_HED[1], max(AZ_Z_HED[0], z))
     return round(z, 2) if z >= 0.1 else float(f"{z:.2g}")   # kiçik pillə (0,000001) yuvarlaqlaşanda sıfır olmasın
 
 
-def reels(now, path=None):
+def reels(now, path=None, sahib=True):
     """Saytın qısa video lenti: yoxlamadan keçən, son REELS_DAYS günün videoları, ən yenisi əvvəl. Paylaşımın mətni (src) çıxmır.
     Sətir: id, a (hesab), n (hesabın adı), u (mp4), i (poster), w, h, t (vaxt), q (sinif: h/u); v — baxış sayı (lent.js ən çox
     baxılanı önə qoyur); z — Azərbaycan çəkisi (az_ceki; cədvəl yoxdursa yazılmır); c — Azərbaycan dilində izah (varsa; türkcə izah
     getmir — turkce), ru/en — rus və ingilis oxucusu üçün izah (varsa); p: 1 — birinci dərəcəli mənbə (VIDEOLENT_ONDE). Eyni video
     (media nömrəsi) və eyni hekayə («hk») bir dəfə; köhnə klipin təzə paylaşımı hadisə deyil; REEL_MIN_VIEWS-dan az baxılan video
-    yoxdur; usta işi USTA_PAY qədər."""
+    yoxdur; usta işi USTA_PAY qədər. Pillə işləyəndə (mq_ehate) b — 1–10 maraq balı (bal10, balsız 5), o — sahibin seçimlərinə oxşarlıq
+    (0–100, x_yazici.oxsarliq; hesablanmayıbsa pəncərənin medianı): «Çox baxılan» əvvəl b, sonra o, sonra baxış balı ilə düzülür (lent.js
+    top). Sahibin seçimi (SAHIB_SECIM) b=10, o=100; sahib=False — modelin öz balı ilə (ölçü üçün)."""
     floor, out, seen = now - datetime.timedelta(days=REELS_DAYS), [], set()
     rows = [r for r in load_reels(path) if not reel_check(r) and floor <= _at(r["at"]) <= now + datetime.timedelta(hours=1)]
     az = load_az(path)
@@ -1057,6 +1088,9 @@ def reels(now, path=None):
           if not (stale_event(r, now) or empty(r) or r["handle"].lower() in _CIXAN)]
     # Eyni hekayə bir dəfə (koordinator, 2026-12-01: Muş avtosalon hekayəsi üç hesabdan üç video idi): qrupu X yazıçısının işi
     # yazır («hk», videolent-yoxla.cjs — burada hesablama yoxdur), lent qrupdan ən çox baxılanı götürür.
+    os_ = sorted(r["o"] for r in ok if type(r.get("o")) is int)
+    o_orta = os_[len(os_) // 2] if os_ else 50
+    sec = lambda r: sahib and r["id"] in SAHIB_SECIM
     hekaye = {}
     for r in ok:
         if r.get("hk") and (r["hk"] not in hekaye or r.get("v", -1) > hekaye[r["hk"]].get("v", -1)):
@@ -1069,11 +1103,33 @@ def reels(now, path=None):
         h = _REEL_HANDLE[row["handle"].lower()]
         out.append({"id": row["id"], "a": h, "n": ADLAR[h], "m": movzu(h), "u": row["video"], "i": row["poster"],
                     "w": row["w"], "h": row["h"], "t": _at(row["at"]).astimezone(datetime.timezone.utc).isoformat(timespec="seconds"),
-                    "q": sinif(row), **({"v": row["v"]} if "v" in row else {}), **({"z": az_ceki(row, az, mq)} if az else {}),
+                    "q": sinif(row), **({"v": row["v"]} if "v" in row else {}), **({"z": az_ceki(row, az, mq, sahib)} if az else {}),
                     **({"p": 1} if onde(h) else {}),
+                    **({"b": 10 if sec(row) else bal10(row) or 5, "o": 100 if sec(row) else row.get("o", o_orta)} if az and mq else {}),
                     **{k: apostrof(row[k]) if k == "c" else row[k] for k in ("c", "ru", "en")
                        if row.get(k) and row["id"] not in IZAH_SIL and not (k == "c" and turkce(row[k]))}})
     return balance(out)
+
+
+def cox_baxilan(items, now):
+    """«Çox baxılan»ın sırası (lent.js top-un nüsxəsi, izlənmiş video yoxdur): son 48 saat; əvvəl b, sonra o (5 xallıq addım), sonra
+    baxış × z × √(baxış ÷ hesabın medianı, 0,5–10); ilk 30 yeri izahlı video tutur. Ölçü üçündür (x_yazici jurnalı) — sayt lent.js-dədir."""
+    views = lambda v: v["v"] if not v.get("title") and type(v.get("v")) is int and v["v"] >= 0 else -1
+    g = {}
+    for v in items:
+        if views(v) >= 0 and v.get("a"):
+            g.setdefault(v["a"], []).append(views(v))
+    med = {a: sorted(l)[len(l) // 2] or 1 for a, l in g.items()}
+    def bal(v):
+        n = views(v)
+        z = v.get("z") if isinstance(v.get("z"), (int, float)) and v.get("z") > 0 else 1
+        return n * z * min(10, max(0.5, n / med.get(v.get("a"), 1))) ** 0.5 if n > 0 else n
+    win = [v for v in items if (_at(v.get("t")) or now) >= now - datetime.timedelta(hours=48)] or list(items)
+    srt = sorted(win, key=lambda v: (-(v.get("b") or 0), -((v.get("o") or 0) // 5), -bal(v)))
+    ilk, qalan = [], []
+    for v in srt:
+        (ilk if len(ilk) < 30 and v.get("c") and views(v) >= 0 else qalan).append(v)
+    return ilk + qalan
 
 
 def keep_reels(rows, now):

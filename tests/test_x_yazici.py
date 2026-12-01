@@ -743,9 +743,9 @@ class ReelAnswerTest(unittest.TestCase):
                 self.assertIn("cəmi 2 video, hamısı cavabda olmalıdır):\n- id 2127478102569668781, hesab", sent[0])
                 self.assertIn("baxış 82385: Çində torpaqsız çiyələk", sent[0])
                 self.assertIn("baxış 900000: Raw highlights", sent[0], "izahı olmayan sətirdə paylaşımın mətni")
-                self.assertEqual(xy.MARAQ_BAL, {tamir["id"]: {"mq": 4, "ms": "faydalı usta işi"}, gs["id"]: {"mq": 3, "ms": "adi məşq"},
-                                                "2127478102569668781": {"mq": 5, "ms": "kənd təsərrüfatında yenilik"},
-                                                "2127000000000000002": {"mq": 2, "ms": "güləş şousu — uzaq mövzu"}})
+                self.assertEqual(xy.MARAQ_BAL, {tamir["id"]: {"mb": 4, "ms": "faydalı usta işi"}, gs["id"]: {"mb": 3, "ms": "adi məşq"},
+                                                "2127478102569668781": {"mb": 5, "ms": "kənd təsərrüfatında yenilik"},
+                                                "2127000000000000002": {"mb": 2, "ms": "güləş şousu — uzaq mövzu"}})
                 # Namizəd yoxdursa yalnız bal üçün sorğu getmir (kvota dəftərində say artmır).
                 sent.clear()
                 self.assertEqual(xy.pick_reels([], 6), [])
@@ -753,11 +753,12 @@ class ReelAnswerTest(unittest.TestCase):
         finally:
             xy.MARAQ_NOVBE[:] = []
             xy.MARAQ_BAL.clear()
-        # Bal: yalnız 1–5 tam ədəd; səbəb 80 simvola qədər.
-        for bad in ({"m": 0}, {"m": 6}, {"m": 3.5}, {"m": "çox"}, {"m": True}, {"m": None}, {}):
+        # Bal: yalnız 1–10 tam ədəd (MARAQ_V 4-dən, «mb»); səbəb 80 simvola qədər.
+        for bad in ({"m": 0}, {"m": 11}, {"m": 3.5}, {"m": "çox"}, {"m": True}, {"m": None}, {}):
             self.assertEqual(xy.maraq_of(bad), {}, repr(bad))
-        self.assertEqual(xy.maraq_of({"m": 5.0, "ms": "x" * 200}), {"mq": 5, "ms": "x" * 80})
-        self.assertEqual(xy.maraq_of({"m": 2}), {"mq": 2})
+        self.assertEqual(xy.maraq_of({"m": 5.0, "ms": "x" * 200}), {"mb": 5, "ms": "x" * 80})
+        self.assertEqual(xy.maraq_of({"m": 2}), {"mb": 2})
+        self.assertEqual(xy.maraq_of({"m": "10"}), {"mb": 10})
 
     def test_the_rating_queue_is_the_last_48_hours_unrated_most_viewed_first(self):
         t = lambda h: (NOW - datetime.timedelta(hours=h)).isoformat(timespec="seconds")
@@ -765,7 +766,7 @@ class ReelAnswerTest(unittest.TestCase):
                 {"id": "4", "at": t(49), "v": 9999, "c": "d"}, {"id": "5", "at": t(5), "v": 700}, {"id": "6", "at": t(5), "src": ["mətn"]}, "pozuq"]
         self.assertEqual([r["id"] for r in xy.maraq_novbe(rows, NOW)], ["2", "1", "6", "3"],
                          "48 saatdan köhnə və mətnsiz sətir getmir; köhnə versiya ilə qiymətləndirilmiş (mv yoxdur) balsızlardan sonra")
-        rows[2]["mv"] = xy.MARAQ_V
+        rows[2].update(mb=6, mv=xy.MARAQ_V)
         self.assertEqual([r["id"] for r in xy.maraq_novbe(rows, NOW)], ["2", "1", "6"], "bu versiya ilə qiymətləndirilmiş sətir bir də getmir")
         self.assertEqual([r["id"] for r in xy.maraq_novbe(rows, NOW, 1)], ["2"])
         self.assertLessEqual(xy.MARAQ_SAY, 80, "cavab REELS_TOKENS-ə sığsın")
@@ -774,20 +775,22 @@ class ReelAnswerTest(unittest.TestCase):
         p = xy.REELS_PROMPT.format(n=12, items="- x")
         for word in ("lüks avtomobilin qəzası", "polis tərəfindən saxlanılması", "İslam və ərəb dili", "çiyələk", "çoban itinin",   # sahibin 5 seçimi
                      "WWE", "NBA", "beysbol",                                                                                       # bugünkü zəif X videoları
-                     "Rusiyanın daxili mövzuları", "Türkiyənin daxili siyasəti", "sənədli kadrı ən çoxu 3",                       # sahibin qaydaları
+                     "Rusiyanın daxili mövzuları", "Türkiyənin daxili siyasəti", "sənədli kadrı ən çoxu 6",                       # sahibin qaydaları
                      "qəza", "ekstremal", "polis və cinayət", "insan hekayəsi", "tanınmış adam", "fırıldaq", "xarici futbol", "avto yarış",
                      "konsert", "Türkiyədən viral", "texnologiya", "şəhər və məişət", "hava hadisəsi", "ordu", "idmançının",        # 15 istiqamət
-                     "MƏZMUNA bax", "qırx videodan birinə", '"m": <1–5>, "ms": "<səbəb>"'):
+                     "MƏZMUNA bax", "iyirmi videodan biri", '"m": <1–10>, "ms": "<səbəb>"', "10–9 — sayt sahibinin seçdiyi videolara bənzəyən"):
             self.assertIn(word, p, word)
         self.assertNotIn("{maraq}", p)
         src = (ROOT / ".github" / "scripts" / "x_yazici.py").read_text(encoding="utf-8")
         self.assertIn("MARAQ_NOVBE[:] = [r for r in maraq_novbe(reels, now) if str(r.get(\"id\")) not in yeniden] if az else []", src,
                       "AZ_MARAQ=0: bal da soruşulmur; «yenidən yaz» siyahısındakı video «Qiymətləndir»ə düşmür")
-        self.assertIn('or az != doc.get("az") or balli or duzelen:', src, "yalnız bal (və ya yenidən yazılan izah) dəyişəndə də növbə faylı yazılır")
+        self.assertIn('or az != doc.get("az") or balli or duzelen or oxs or sahib != doc.get("sahib", {}):', src,
+                      "yalnız bal, yenidən yazılan izah və ya oxşarlıq dəyişəndə də növbə faylı yazılır")
+        self.assertIn('**({"sahib": sahib} if sahib else {})', src, "sahibin seçimlərinin vektorları növbə faylında qalır")
         self.assertEqual(src.count("ask_gemini(REELS_PROMPT"), 1, "bal üçün ayrıca sorğu yoxdur")
         # 2026-12-01, canlıda: model seçim etməyəndə və edəndə də «Qiymətləndir» siyahısını buraxdı (0/60), seçdiyi 10 videonun hamısına 4 verdi.
         self.assertNotIn("Uyğun video yoxdursa boş siyahı qaytar.", p, "boş seçim balları buraxmağa icazə deyil")
-        for word in ("yalnız «Qiymətləndir» videolarının balları olur", "HƏR BİRİ üçün (heç birini\nburaxmadan)", "ƏKSƏRİYYƏTİ 3 alır", "beş videodan birinə"):
+        for word in ("yalnız «Qiymətləndir» videolarının balları olur", "HƏR BİRİ üçün (heç birini\nburaxmadan)", "ƏKSƏRİYYƏTİ 5 və ya 6 alır"):
             self.assertIn(word, p, word)
         wf = (ROOT / ".github" / "workflows" / "x-yazici.yml").read_text(encoding="utf-8")
         self.assertIn("AZ_MARAQ_CEKI: ${{ vars.AZ_MARAQ_CEKI }}", wf, "sənəddəki tənzimləmə dəyişəni yazıcıya çatır")
@@ -845,7 +848,7 @@ class VideolentQusurTest(unittest.TestCase):
             self.assertIn('{"id", "c", "ru", "en", "m", "ms"}', sent[0], "bal da bu siyahıda istənir")
             self.assertIn("- id 2127752929318993967, hesab @bosunatiklama: Muş'ta oto galerinin", sent[0])
             self.assertEqual(xy.IZAH_YENI, {"2127752929318993967": {"c": "Muşda avtosalonun önündə şəkil çəkdirən ailəyə maşın hədiyyə ediləcək"}})
-            self.assertEqual(xy.MARAQ_BAL["2127752929318993967"], {"mq": 5}, "eyni element balı da daşıya bilər")
+            self.assertEqual(xy.MARAQ_BAL["2127752929318993967"], {"mb": 5}, "eyni element balı da daşıya bilər")
         finally:
             xy.IZAH_NOVBE[:] = []
             xy.IZAH_YENI.clear()
@@ -863,8 +866,9 @@ class VideolentQusurTest(unittest.TestCase):
         for word in ("İzah YALNIZ Azərbaycan dilindədir", "türk paylaşımının mətnini köçürmə", "Videonu tam görmürsən",
                      "He turned a major", "boş qalsın", "izah deyil",
                      # sahibin 14 seçimi (2026-12-01 axşam): usta işi, qeyri-adi texnika və elm, polis və qəza, futbol, insan hekayəsi, heyvan
-                     "boru və laminat təmiri", "bacanı", "mikroskop altında", "Praqada", "polis dronunun", "Oklahomada",
-                     "dəmiryol keçidində ilişən Lamborghini", "Premyer Liqanın", "Muşda avtosalonun", "pişiklərin", "pumanın",
+                     "qırılmış borunu və laminatı təmiri", "bacanı", "mikroskop altında", "Praqada", "dronunun telefon oğrusunu", "Oklahomada",
+                     "dəmiryol keçidində ilişən Lamborghini", "illər əvvəlki ən gözəl qolları", "Muşda avtosalonun", "pişiklərin", "ən bahalı balığının",
+                     "qarlı küçədə",
                      "vəhşi heyvanla gözlənilməz qarşılaşma"):
             self.assertIn(word, p, word)
         self.assertNotIn("Heyvan, təbiət və kosmos yalnız insan işinin", p, "sahibin seçimlərindən sonra heyvan da yüksək bal ala bilər")
@@ -931,8 +935,8 @@ class SekilTest(unittest.TestCase):
         finally:
             xy.MARAQ_NOVBE[:] = []
         wf = (ROOT / ".github" / "workflows" / "x-yazici.yml").read_text(encoding="utf-8")
-        self.assertIn("X_SEKIL: ${{ vars.X_SEKIL || '1' }}", wf)
-        self.assertEqual(xy.MARAQ_V, 3, "şəkillə yenidən qiymətləndirilir")
+        self.assertIn("X_SEKIL: ${{ vars.X_SEKIL || '0' }}", wf, "şəkil söndürülüb: flash-lite onu işlətmir, işə 40–45 s əlavə edirdi")
+        self.assertEqual(xy.MARAQ_V, 4, "şkala 1–10: hamısı yenidən qiymətləndirilir")
 
     def test_the_rules_for_apostrophes_and_kinship_words(self):
         p = xy.REELS_PROMPT.format(n=12, items="- x")
@@ -942,3 +946,63 @@ class SekilTest(unittest.TestCase):
         src = (ROOT / ".github" / "scripts" / "x_yazici.py").read_text(encoding="utf-8")
         self.assertIn('c = xm.apostrof(izah(g.get("c")))', src, "yeni izahda apostrof düzəlir")
         self.assertIn('{\\"id\\", \\"c\\", \\"ru\\", \\"en\\", \\"m\\", \\"ms\\"}', src, "yenidən yazmada rus və ingilis izahı və bal da")
+
+
+class OxsarliqTest(unittest.TestCase):
+    """Koordinator, 2026-12-01 axşam: şkala 1–10; bərabər balda sahibin seçimlərinə oxşarlıq (Gemini embedding, ayrı kvota); sahibin
+    seçimləri redaksiya siyahısında, «yalnız model» yeri jurnalda."""
+
+    def test_similarity_to_the_owners_picks_is_written_once_per_row(self):
+        import io
+        t = lambda h: (NOW - datetime.timedelta(hours=h)).isoformat(timespec="seconds")
+        pick = sorted(xy.xm.SAHIB_SECIM)[:2]
+        rows = [{"id": pick[0], "at": t(5), "v": 10, "c": "Çoban iti sürünü yığır"}, {"id": pick[1], "at": t(5), "v": 20, "c": "Usta borunu təmir edir"},
+                {"id": "5", "at": t(5), "v": 900, "c": "İt qoyunları yığır"}, {"id": "6", "at": t(5), "v": 100, "c": "NBA oyunu"},
+                {"id": "7", "at": t(60), "v": 9, "c": "köhnə"}, {"id": "8", "at": t(5), "v": 50, "c": "var", "o": 40}]
+        vecs = {"Çoban iti sürünü yığır": [1, 0], "Usta borunu təmir edir": [0, 1], "İt qoyunları yığır": [0.9, 0.1], "NBA oyunu": [-1, 0]}
+        sent = []
+        def post(req, timeout=None):
+            body = json.loads(req.data)
+            sent.append(body)
+            self.assertIn(":batchEmbedContents", req.full_url)
+            return io.BytesIO(json.dumps({"embeddings": [{"values": vecs[r["content"]["parts"][0]["text"]]} for r in body["requests"]]}).encode("utf-8"))
+        sahib = {}
+        n, req, why = xy.oxsarliq(rows, sahib, NOW, "k", post=post)
+        self.assertEqual((n, req, why), (4, 1, ""), "bir sorğu: sahibin 2 seçiminin vektoru + 4 sətir (48 saatdan köhnə və «o»-su olan getmir)")
+        self.assertEqual(len(sent[0]["requests"]), 6)
+        self.assertEqual(sent[0]["requests"][0]["outputDimensionality"], xy.EMB_OLCU)
+        self.assertEqual(rows[2]["o"], 99, "it — sahibin it seçiminə yaxın")
+        self.assertEqual(rows[3]["o"], 0, "NBA — uzaq")
+        self.assertEqual(rows[0]["o"], 0, "seçimin öz oxşarlığı digər seçimlərə görədir (yalnız model yeri üçün)")
+        self.assertEqual(set(sahib["v"]), set(pick))
+        self.assertEqual(xy.oxsarliq(rows, sahib, NOW, "k", post=post), (0, 0, ""), "hər sətir bir dəfə; vektorlar keşdədir")
+        # Gündəlik kvota bitəndə həmin kvota günü bir də soruşulmur.
+        rows.append({"id": "9", "at": t(1), "v": 5, "c": "NBA oyunu"})
+        def quota(req, timeout=None):
+            raise xy.urllib.error.HTTPError(req.full_url, 429, "x", {}, io.BytesIO(json.dumps({"error": {"message": "Quota exceeded for metric: embed_content_free_tier_requests, limit: 1000, PerDay"}}).encode("utf-8")))
+        n, req, why = xy.oxsarliq(rows, sahib, NOW, "k", post=quota)
+        self.assertEqual((n, req), (0, 1))
+        self.assertIn("429", why)
+        self.assertEqual(xy.oxsarliq(rows, sahib, NOW, "k", post=post), (0, 0, "embedding kvotası bu gün bitib"))
+        self.assertLessEqual(xy.EMB_SAY, 50, "bir işdə az mətn: pulsuz kvota (~1000/gün)")
+
+    def test_the_owners_picks_are_measured_without_the_list_too(self):
+        import contextlib
+        import io
+        import tempfile
+        t = lambda h: (NOW - datetime.timedelta(hours=h)).isoformat(timespec="seconds")
+        pick = sorted(xy.xm.SAHIB_SECIM)[0]
+        def row(pid, v, mb, o):
+            return {"id": pid, "handle": "TamirveTadilat", "post": f"https://x.com/TamirveTadilat/status/{pid}",
+                    "video": f"https://video.twimg.com/amplify_video/{pid}/vid/avc1/720x1280/a.mp4?tag=29",
+                    "poster": "https://pbs.twimg.com/amplify_video_thumb/1/img/a.jpg", "w": 720, "h": 1280, "at": t(3),
+                    "src": ["Usta işi"], "c": "Usta borunu təmir edir", "sinif": "u", "v": v, "mb": mb, "mv": 4, "o": o}
+        rows = [row(pick, 12000, 7, 60)] + [row(str(2127000000000000100 + i), 500000 - i, 8, 40) for i in range(40)]
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / "oz_x.json"
+            p.write_text(json.dumps({"v": 1, "items": [], "reels": rows, "az": {"m": {"texnika": 1.0}, "mq": {"1": 1e-6, "2": 1e-3, "3": 1, "4": 1e3, "5": 1e6}}}), encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                xy.sahib_olcu(NOW, p)
+        self.assertIn("Maraq 9–10: pəncərədə 0/41 video (yalnız model)", out.getvalue())
+        self.assertIn(f"Sahibin seçimləri (yalnız model): ilk 30-da 0/1; {pick[-6:]} 41→1", out.getvalue(),
+                      "model onu 41-ci qoyur (bal 7 < 8), siyahı ilə 1-ci")

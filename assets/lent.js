@@ -171,7 +171,9 @@ function medianlar(items) {
 export const views = v => !v.title && Number.isInteger(v.v) && v.v >= 0 ? v.v : -1;
 export function top(items, now = Date.now(), order = seenOrder()) {
   const med = medianlar(items), bal = v => { const n = views(v); return n > 0 ? n * emsal(v) * Math.sqrt(Math.min(NISBET[1], Math.max(NISBET[0], n / (med.get(v.a) || 1)))) : n; };
-  const seen = new Set(order), by = (a, b) => bal(b) - bal(a);
+  // Maraq balı (b, 1–10) və sahibin seçimlərinə oxşarlıq (o, 0–100; 5 xallıq addım) varsa əvvəl onlar, sonra baxış balı (koordinator,
+  // 2026-12-01: «bərabər balda baxış sayı yox, sahibin seçimlərinə oxşarlıq üstün olsun»; oz_x.reels pillə işləyəndə yazır).
+  const seen = new Set(order), by = (a, b) => (b.b || 0) - (a.b || 0) || Math.floor((b.o || 0) / 5) - Math.floor((a.o || 0) / 5) || bal(b) - bal(a);
   const win = items.filter(v => now - Date.parse(v.t) <= TOP_MS), pool = win.length ? win : items;
   // İzahsız video ilk IZAHSIZ_YER yerə düşmür (koordinator, 2026-12-01: türkcə izahı silinmiş video izah gələnədək 8-ci idi): ilk yerləri
   // izahlı videolar öz sırası ilə tutur, qalanı (izahsızlar da) sırası ilə onlardan sonra; sayı bilinməyən və öz xəbərimiz yenə sonda.

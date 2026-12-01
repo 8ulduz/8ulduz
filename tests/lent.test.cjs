@@ -439,6 +439,19 @@ test('Videolent «Çox baxılan»: the last 48 hours by X view count, most watch
   assert.deepEqual(top([], NOW, []), []);
 });
 
+// Koordinator, 2026-12-01 axşam: maraq balı 1–10 (b) və sahibin seçimlərinə oxşarlıq (o) — əvvəl bal, bərabər balda oxşarlıq (5 xallıq
+// addım), sonra baxış balı. oz_x.reels onları pillə işləyəndə yazır; yoxdursa sıra əvvəlki kimidir. oz_x.cox_baxilan eyni sıranı ölçür.
+test('Videolent «Çox baxılan»: the 1–10 interest score first, then similarity to the owner picks, then the view score', async () => {
+  const { top } = await import(pathToFileURL(file).href);
+  const t = h => new Date(NOW - h * HOUR).toISOString();
+  const v = (u, b, o, n) => ({ u, key: u, a: 'A' + u, m: 'idman', t: t(3), v: n, c: 'İzah', ...(b === undefined ? {} : { b, o }) });
+  assert.deepEqual(top([v('1', 6, 90, 1000), v('2', 6, 40, 9000000), v('3', 9, 10, 500), v('4', 6, 92, 5000), v('5', 9, 60, 100)], NOW, []).map(x => x.u),
+    ['5', '3', '4', '1', '2'], 'əvvəl bal; bərabər balda oxşarlıq (90 və 92 bir addımdır — orada baxış); sonra baxış');
+  assert.deepEqual(top([v('a', undefined, undefined, 10), v('b', undefined, undefined, 20)], NOW, []).map(x => x.u), ['b', 'a'], 'bal yoxdursa baxışla');
+  const py = fs.readFileSync(path.join(__dirname, '..', 'oz_x.py'), 'utf8');
+  assert.match(py, /srt = sorted\(win, key=lambda v: \(-\(v\.get\("b"\) or 0\), -\(\(v\.get\("o"\) or 0\) \/\/ 5\), -bal\(v\)\)\)/, 'ölçü (oz_x.cox_baxilan) eyni sıra ilədir');
+});
+
 // Koordinator, 2026-12-01: türkcə izahı silinmiş video (izah gələnədək izahsız) «Çox baxılan»da 8-ci idi. İzahsız video ilk 30 yerə düşmür.
 test('Videolent «Çox baxılan»: a video without a caption stays out of the first 30 places; the rest keep their order', async () => {
   const { top } = await import(pathToFileURL(file).href);

@@ -255,3 +255,11 @@ təmir videolarının «yemek» mövzusunda olması və kadra uyğun gəlməyən
 - **Qohumluq sözləri.** Türkcə «baba» — «ata», azərbaycanca «baba» — «grandfather». Bu sözlər eyni yazılır, mənaları fərqlidir. Təlimatda cədvəl var. Cümlədə kimin nə etdiyi mənbədəki kimi qalmalıdır (Sportsnet: «atasının matçını izləyəcəyini» məna tərsinə dönmüşdü).
 - **Yanlış izahlar.** Koordinatorun göstərdiyi izahlar (`videolent-yoxla.cjs IZAH_YENIDEN`, `oz_x.IZAH_SIL`) bir dəfə silinir və şəkillə yenidən yazdırılır (`cy`).
 - **İzahsız video** «Çox baxılan»ın ilk 30 yerinə düşmür (`lent.js top`, `IZAHSIZ_YER`).
+
+**Maraq balı 1–10, oxşarlıq və sahibin siyahısı (koordinator, 2026-12-01 gecə):**
+- **Səbəb.** 1–5 şkalasında pəncərənin ~270 videosu 4 alırdı, yəni şkala videoları bir-birindən ayırmırdı. Sahibin 14 yeni seçimi də 4 alırdı, halbuki adları təlimatda demək olar sözbəsöz yazılmışdı.
+- **Şkala.** İndi 1–10-dur (`mb`, `MARAQ_V = 4`); 9–10 — sahibin seçimlərinə bənzəyən videolar. Köhnə `mq` (1–5) yenisi gələnə qədər çevrilib işlədilir (`oz_x.bal10`).
+- **Oxşarlıq.** Gemini embedding ilə hesablanır (`x_yazici.oxsarliq`, `gemini-embedding-001`, 256 ölçü, ayrı kvota). Sətrə sahibin seçimlərinə ən böyük kosinus oxşarlığı yazılır: `o`, 0–100. Hər sətir bir dəfə hesablanır; bir işdə bir sorğu, ən çox 40 mətn. Sahibin seçimlərinin vektorları növbə faylının `sahib` açarındadır. Gündəlik kvota bitəndə həmin gün sorğu getmir.
+- **«Çox baxılan»ın sırası** (`lent.js top`, `oz_x.cox_baxilan`): əvvəl bal (`b`), sonra oxşarlıq (5 xallıq addım), sonra baxış balı.
+- **Sahibin siyahısı.** Sahibin seçimləri (`oz_x.SAHIB_SECIM`, 18 video) `b=10`, `o=100` və 5-ci çəki pilləsi alır. Jurnala hər seçimin «yalnız model» yeri ayrıca yazılır, yəni siyahı olmasa model onu harada qoyardı (`sahib_olcu`). Modelin keyfiyyəti bu rəqəmlə ölçülür.
+- **Önizləmə şəkli** standart olaraq söndürülüb (`X_SEKIL=0`): flash-lite onu işlətmirdi, işə 40–45 s əlavə edirdi.
