@@ -634,7 +634,7 @@ jobs:
             if (m.own !== true || !m.id || !m.text) bad.push("video.json-da xəbərin sahələri yoxdur");
             // Şərh həddi (sahib, 2026-11-27: «şərhi çox az … olmasın»; video-ssenari.cjs serhAzdir): hava videosundan başqa hər video. PR nümunəsi
             // (tests/fixtures/video-xeber.json, iki cümlə) montajı yoxlayır, paylaşılmır.
-            if (process.env.EVENT !== "pull_request" && process.env.TUR !== "hava") { const az = require("./.github/scripts/video-ssenari.cjs").serhAzdir(m.text); if (az) bad.push(az); }
+            if (process.env.EVENT !== "pull_request" && process.env.TUR !== "hava") { const VSS = require("./.github/scripts/video-ssenari.cjs"), az = VSS.serhAzdir(m.text, m.voice === false ? VSS.SERH_ORIJINAL : VSS.SERH_MIN); if (az) bad.push(az); }   // oxunuşsuz video: 2 cümlə / 120 simvol (2026-12-01)
             if (process.env.TUR === "maraqli" && (m.kind !== "maraqli" || m.url !== "https://8ulduz.az/" || m.source !== "Vikipediya" || !String(m.sourceUrl || "").startsWith("https://en.wikipedia.org/wiki/"))) bad.push("maraqlı videonun video.json-u: kind, url və ya Vikipediya mənbəyi yoxdur");
             if (process.env.TUR === "hava" && (m.kind !== "hava" || !String(m.url || "").startsWith("https://8ulduz.az/") || !m.text.includes("Open-Meteo"))) bad.push("hava videosunun video.json-u: kind, url və ya Open-Meteo krediti yoxdur");
             console.log(JSON.stringify(m));
