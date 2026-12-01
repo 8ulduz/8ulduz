@@ -194,3 +194,24 @@ test("owner's picks are whole clips: tam: true in xeber.json, speech transcribed
   const sv = fs.readFileSync(path.join(root, ".github", "scripts", "video-dunya.cjs"), "utf8");
   assert.match(sv, /\.\.\.\(yid \? \{ qol: "orijinal", tam: true \} : \{\}\)/);
 });
+
+// 01.12 axşamı (Mayami, iş 46716919698): Gemini-nin günlük limiti bitmişdi — müvəqqəti xəta sahibin elementini «rədd»ə aparmamalıdır.
+// Çiyələk (iş 46715883331): Instagram-a getdi; Facebook «zəif növ — ara 40 dəq», TikTok «düstur», YouTube «ritm 144 dəq» ilə ötürüldü.
+test("owner's picks: a temporary failure (Gemini quota, download) is retried without counting; Facebook, YouTube and TikTok do not drop them for the weak-type rules", () => {
+  const items = [it(1, { movzu: "polis" }), it(2, { movzu: "heyvan" })], st = {};
+  for (let i = 0; i < 5; i++) assert.equal(VD.sahibRedd(st, "1", "X videosu: indi yoxlanmır (Gemini cavab vermir) — @a: …", NOW + i * 3600e3), false);
+  assert.equal(st.sq["1"].n, undefined);
+  assert.equal(VD.sahibNovbe(st, NOW + 4 * 3600e3 + 10 * 60e3, { items }).item.id, "2", "bir saat gözləyir");
+  assert.equal(VD.sahibNovbe(st, NOW + 5 * 3600e3 + 60e3, { items }).item.id, "1", "sonra yenidən — rədd deyil");
+  assert.equal(VD.sahibRedd(st, "1", "X videosu: ötürülür (kadr: deyilən hadisə kadrlarda görünmür)", NOW), false);
+  assert.equal(st.sq["1"].n, 1, "qapının rəddi sayılır");
+  // Facebook: əl ilə X (tam) da aranı gözləmir.
+  const sec = NOW / 1000;
+  assert.equal(SV.fbNovbe({ facebook: { a: sec - 600 } }, NOW, { tur: "x", tam: true }), "");
+  // YouTube: sahibin videosu Azərbaycan pilləsində; TikTok: düsturdan istisna.
+  const YT = require("../.github/scripts/youtube.cjs");
+  assert.equal(YT.pilleOf({ kind: "x", sahib: 1 }), 1);
+  assert.equal(YT.pilleOf({ kind: "x" }), 2);
+  const tk = fs.readFileSync(path.join(root, ".github", "scripts", "tiktok.cjs"), "utf8");
+  assert.match(tk, /\.includes\(m\.kind\) && !m\.qaynar && !m\.sahib && !m\.sinaq && env\.TIKTOK_DUSTUR !== "0"/);
+});

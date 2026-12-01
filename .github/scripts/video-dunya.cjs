@@ -773,16 +773,20 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59 } = {}) {
     const e = sq[it.id] || {};
     if (Number(it.dur) > maxS) { sebebler.push(`${it.id}: klip ${it.dur} s — montaj bütöv ${maxS} s göstərir`); continue; }
     if (e.tr === gun) { sebebler.push(`${it.id}: Türkiyə payı bu gün dolub`); continue; }
-    if (e.n && sec - Number(e.t) < SAHIB_ARA_DEQ * 60) { sebebler.push(`${it.id}: ${e.n}-ci cəhd ${Math.round((sec - e.t) / 60)} dəq əvvəl alınmadı`); continue; }
+    if ((e.n || e.gec) && sec - Number(e.t) < SAHIB_ARA_DEQ * 60) { sebebler.push(`${it.id}: ${e.gec && !e.n ? "müvəqqəti xəta" : `${e.n}-ci cəhd`} ${Math.round((sec - e.t) / 60)} dəq əvvəl alınmadı`); continue; }
     if (sonMovzu && String(it.movzu || "") === sonMovzu) { sebebler.push(`${it.id}: mövzu «${sonMovzu}» — dalbadal getmir`); continue; }
     return { item: it, qalan: acik.length, sebeb: "" };
   }
   return { item: null, qalan: acik.length, sebeb: `${acik.length} video gözləyir — ${sebebler.slice(0, 4).join("; ")}` };
 }
-// Uğursuz cəhd: tr — Türkiyə payına görə (cəhd sayılmır, sabah); yoxsa n artır. Qaytarır: son cəhd idimi.
-function sahibRedd(state, id, sebeb, now, { tr = false } = {}) {
+// Uğursuz cəhd: tr — Türkiyə payına görə (cəhd sayılmır, sabah); gec — müvəqqəti (Gemini cavab vermir / kvota, fayl alınmadı: cəhd
+// sayılmır, SAHIB_ARA_DEQ sonra yenidən — 01.12 axşamı Gemini-nin günlük limiti bitmişdi, kvota Bakı vaxtı ~12:00-da yenilənir); yoxsa n
+// artır. Qaytarır: son cəhd idimi.
+const SAHIB_GEC = /Gemini|GEMINI|kvota|limit|fayl alınmadı|indi yoxlanmır|bu dövrənin|TimeoutError|ENOTFOUND|ECONNRESET/;
+function sahibRedd(state, id, sebeb, now, { tr = false, gec = SAHIB_GEC.test(String(sebeb || "")) } = {}) {
   const sq = (state.sq ||= {}), e = sq[id] || {}, t = Math.floor(now / 1000);
   if (tr) { sq[id] = { ...e, tr: bakuGun(now), t }; return false; }
+  if (gec) { sq[id] = { ...e, gec: String(sebeb || "").slice(0, 240), t }; return false; }
   sq[id] = { ...e, n: (Number(e.n) || 0) + 1, t, sebeb: String(sebeb || "").slice(0, 240) };
   return sq[id].n >= SAHIB_CEHD;
 }
@@ -892,4 +896,4 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
 }
 
 module.exports = { FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
-  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, SAHIB, SAHIB_CEHD, SAHIB_ARA_DEQ, sahibOxu, sahibNovbe, sahibRedd, sahibReels, paritet, oxunussuz, kadrCumleYoxla, elaveYer, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS };
+  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, SAHIB, SAHIB_CEHD, SAHIB_ARA_DEQ, SAHIB_GEC, sahibOxu, sahibNovbe, sahibRedd, sahibReels, paritet, oxunussuz, kadrCumleYoxla, elaveYer, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS };

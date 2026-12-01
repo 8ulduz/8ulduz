@@ -354,7 +354,8 @@ const uploadsSince = (state, sec) => Object.entries(state.posted || {}).filter((
 //   2 — dünya/X/hesab: daha 2 yer Azərbaycana saxlanır, ritmin 1,5 qatı gözlənir — Azərbaycan videosu gəlməyəndə boş qalan yeri tutur.
 const KANAL_HEDD = 10, AKTIV_DEQ = 16 * 60;
 const YAS_NOV = new Set(["xeber", "icmal", "hava", "valyuta", "bazar", "maraqli"]);
-const pilleOf = m => (m?.sinaq || m?.qaynar || kindOf(m) === "icmal" ? 0 : ["dunya", "x", "hesab"].includes(novOf(m)) ? 2 : 1);
+// Sahibin seçimi (video.json sahib: 1; sahib, 2026-12-01: «Növbə ilə bütün hesablarda paylaşılar») — Azərbaycan pilləsində (1).
+const pilleOf = m => (m?.sinaq || m?.qaynar || kindOf(m) === "icmal" ? 0 : m?.sahib ? 1 : ["dunya", "x", "hesab"].includes(novOf(m)) ? 2 : 1);
 const kanalYuklemeleri = (state, sec) => Object.entries(state.posted || {}).filter(([k, v]) => !/^[th]:/.test(k) && v?.v && !v.d && sec - v.t < 86400).map(([, v]) => v.t).sort((a, b) => a - b);
 function kanalHeddi(state, sec, env = {}) {
   const e = num(env.YOUTUBE_KANAL_HEDD, 0);

@@ -188,8 +188,9 @@ function fbNovbe(state, now, x, env = process.env) {
   // 24 saatda (hədd − FB_HESAB_EHTIYAT (6)) Reels-dən az olanda.
   const ehtiyat = num(env.FB_HESAB_EHTIYAT, 6);
   if (String(x?.tur || "") === "hesab" && ts.length >= hedd - ehtiyat) return `Facebook: hesab videosu yalnız hədd artıq qalanda gedir (24 saatda ${ts.length} Reels, hesab üçün hədd ${hedd - ehtiyat})`;
-  // Sahibin növbəsi (x.sahib; sahib, 2026-12-01: «Növbə ilə bütün hesablarda paylaşılar») da aranı gözləmir — 24 saatlıq hədd qalır.
-  const ara = x?.elIle || x?.sahib ? 0 : fbGuclu(x) ? num(env.FB_ARA_MIN, 25) : num(env.FB_ZEIF_ARA_MIN, 40), son = ts.length ? Math.round((sec - Math.max(...ts)) / 60) : Infinity;
+  // Sahibin seçimi (x.sahib — növbə, x.tam — növbə və əl ilə X; sahib, 2026-12-01: «Növbə ilə bütün hesablarda paylaşılar») da aranı
+  // gözləmir — 24 saatlıq hədd qalır (01.12, çiyələk: Instagram-a getdi, Facebook «zəif növ — ara 40 dəq» ilə ötürüldü).
+  const ara = x?.elIle || x?.sahib || x?.tam ? 0 : fbGuclu(x) ? num(env.FB_ARA_MIN, 25) : num(env.FB_ZEIF_ARA_MIN, 40), son = ts.length ? Math.round((sec - Math.max(...ts)) / 60) : Infinity;
   return son < ara ? `Facebook: son Reels ${son} dəq əvvəl, ${fbGuclu(x) ? "" : "zəif növ — "}ara ${ara} dəq (24 saatda 30 Reels həddi, saatda ~2)` : "";
 }
 
@@ -759,8 +760,8 @@ async function sahibSec({ now, state, env, fetch: f, policy, dir, log, post, haz
 }
 function sahibXeta(state, id, sebeb, now, log, { tr = false } = {}) {
   const son = VD.sahibRedd(state, id, sebeb, now, { tr });
-  const e = state.sq?.[id] || {};
-  log(`::warning::sahibin növbəsi: ${id} — ${tr ? "Türkiyə payı bu gün dolub, sabah" : son ? `RƏDD (${e.n} cəhd), koordinatora bildirilməlidir` : `alınmadı (${e.n}/${VD.SAHIB_CEHD}), ${VD.SAHIB_ARA_DEQ} dəq sonra yenidən`}: ${String(sebeb).slice(0, 240)}`);
+  const e = state.sq?.[id] || {}, gec = !tr && VD.SAHIB_GEC.test(String(sebeb || ""));
+  log(`::warning::sahibin növbəsi: ${id} — ${tr ? "Türkiyə payı bu gün dolub, sabah" : gec ? `müvəqqəti xəta (cəhd sayılmır), ${VD.SAHIB_ARA_DEQ} dəq sonra yenidən` : son ? `RƏDD (${e.n} cəhd), koordinatora bildirilməlidir` : `alınmadı (${e.n}/${VD.SAHIB_CEHD}), ${VD.SAHIB_ARA_DEQ} dəq sonra yenidən`}: ${String(sebeb).slice(0, 240)}`);
 }
 
 // Dünya videosu (video-dunya.cjs hazirla): seçim, tərcümə, fayl → <qovluq>/xeber.json (tur: "dunya"). Alınmasa null (maraqlı və ya xəbər gedir).
