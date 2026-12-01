@@ -85,6 +85,23 @@ test("videolent 3: an account's template words and distant days do not make two 
   assert.equal(d2.reels.filter(x => x.hk).length, 0, `${V.HEKAYE_SAAT} saatdan uzaq videolar bir hekayə sayılmır`);
 });
 
+test("videolent 5: a wrong caption the coordinator named is removed once and rewritten with the preview image", () => {
+  const id = "2127467198440497496";   // Sportsnet: «Beysbolçu atasının peşəkar matçını … izləyəcəyini» — məna tərsinə
+  assert.ok(V.IZAH_YENIDEN.has(id));
+  const r = { id, handle: "Sportsnet", at: at(5), v: 1, cd: 1, src: ["My dad will get to see me play for the first time."],
+    c: "Beysbolçu atasının peşəkar matçını ilk dəfə canlı izləyəcəyini bildirib.", ru: "Отец впервые увидит его игру." };
+  const doc = { v: 1, reels: [...fon(), r] };
+  assert.equal(V.yoxla(doc).deyisdi, true);
+  assert.equal(r.c, undefined);
+  assert.equal(r.cd, 2, "yazıçının növbəsinə düşür (cd < 3)");
+  assert.equal(r.cy, 1);
+  assert.match(r.ctr, /^Beysbolçu/);
+  r.c = "Beysbolçunun atası onun peşəkar oyununa ilk dəfə canlı baxacaq.";   // yazıçının yeni izahı
+  V.yoxla(doc);
+  assert.equal(r.c, "Beysbolçunun atası onun peşəkar oyununa ilk dəfə canlı baxacaq.", "yeni izah bir də silinmir");
+  assert.equal(r.cd, 2);
+});
+
 test("videolent 4: the CLI keeps the writer's file format and runs before the queue is pushed", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "videolent-"));
   const f = path.join(dir, "oz_x.json");

@@ -439,6 +439,20 @@ test('Videolent «Çox baxılan»: the last 48 hours by X view count, most watch
   assert.deepEqual(top([], NOW, []), []);
 });
 
+// Koordinator, 2026-12-01: türkcə izahı silinmiş video (izah gələnədək izahsız) «Çox baxılan»da 8-ci idi. İzahsız video ilk 30 yerə düşmür.
+test('Videolent «Çox baxılan»: a video without a caption stays out of the first 30 places; the rest keep their order', async () => {
+  const { top } = await import(pathToFileURL(file).href);
+  const t = h => new Date(NOW - h * HOUR).toISOString();
+  const v = (u, n, c, more = {}) => ({ u, key: u, n: 'A', a: 'A' + u, m: 'idman', t: t(5), v: n, ...(c ? { c } : {}), ...more });
+  const items = [v('izahsiz-1', 9e6), ...Array.from({ length: 35 }, (_, i) => v(`izahli-${i}`, 5e6 - i * 1e4, 'İzah')), v('izahsiz-2', 4e6), v('oz', 100000, '', { title: 'Öz xəbər' })];
+  const out = top(items, NOW, []).map(x => x.u);
+  assert.deepEqual(out.slice(0, 30), Array.from({ length: 30 }, (_, i) => `izahli-${i}`), 'ilk 30 yer izahlı videolarındır, öz sıraları ilə');
+  assert.deepEqual(out.slice(30), ['izahsiz-1', 'izahli-30', 'izahli-31', 'izahli-32', 'izahli-33', 'izahli-34', 'izahsiz-2', 'oz'],
+    '31-ci yerdən sıra baxış balı ilədir; öz xəbərimiz yenə sonda');
+  assert.deepEqual(top([v('a', 10), v('b', 20, 'İzah')], NOW, []).map(x => x.u), ['b', 'a'], 'izahlı video azdırsa izahsızlar onlardan sonra');
+  assert.deepEqual(top([v('a', 10), v('b', 20)], NOW, []).map(x => x.u), ['b', 'a'], 'heç biri izahlı deyilsə sıra dəyişmir');
+});
+
 // Sahib 2026-12-01: «Çoxbaxılan seçimini də dəyişmək lazımdır. Dünyada çox izlənənlə Azərbaycanda çox izlənən fərqlidir». Bir bal, iki
 // istifadəçi (sosial X seçimi — video-dunya.cjs xNamizedler): bal = baxış × z × √(baxış ÷ hesabın medianı, 0,5–10). z — Azərbaycan çəkisi
 // (reels «z», oz_x.az_ceki): nəhəng hesabın adi videosu geri çəkilir, bizim tamaşaçının baxdığı mövzu və kiçik hesabın sıçrayışı önə keçir.

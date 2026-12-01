@@ -173,8 +173,13 @@ export function top(items, now = Date.now(), order = seenOrder()) {
   const med = medianlar(items), bal = v => { const n = views(v); return n > 0 ? n * emsal(v) * Math.sqrt(Math.min(NISBET[1], Math.max(NISBET[0], n / (med.get(v.a) || 1)))) : n; };
   const seen = new Set(order), by = (a, b) => bal(b) - bal(a);
   const win = items.filter(v => now - Date.parse(v.t) <= TOP_MS), pool = win.length ? win : items;
-  return [...pool.filter(v => !seen.has(K(v))).sort(by), ...pool.filter(v => seen.has(K(v))).sort(by)];
+  // İzahsız video ilk IZAHSIZ_YER yerə düşmür (koordinator, 2026-12-01: türkcə izahı silinmiş video izah gələnədək 8-ci idi): ilk yerləri
+  // izahlı videolar öz sırası ilə tutur, qalanı (izahsızlar da) sırası ilə onlardan sonra; sayı bilinməyən və öz xəbərimiz yenə sonda.
+  const ilk = [], qalan = [];
+  for (const v of pool.filter(v => !seen.has(K(v))).sort(by)) (ilk.length < IZAHSIZ_YER && v.c && views(v) >= 0 ? ilk : qalan).push(v);
+  return [...ilk, ...qalan, ...pool.filter(v => seen.has(K(v))).sort(by)];
 }
+const IZAHSIZ_YER = 30;
 // Baxış sayı kartda, qısa: «2,1 mln baxış», «94 min baxış», «850 baxış». Aşağı yuvarlaqlaşır: say olduğundan çox göstərilmir.
 const short = (n, unit) => String(n < unit * 10 ? Math.floor(n * 10 / unit) / 10 : Math.floor(n / unit)).replace(".", ",");
 export const baxis = n => Number.isInteger(n) && n > 0 ? `${n < 1e3 ? n : n < 1e6 ? short(n, 1e3) + " min" : short(n, 1e6) + " mln"} baxış` : "";

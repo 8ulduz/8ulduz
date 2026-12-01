@@ -619,6 +619,24 @@ class VideolentQusurTest(unittest.TestCase):
                      en="A useful video showing how a major repair was turned into a quick fix.")]
         out = xm.reels(self.NOW + datetime.timedelta(days=5), path=self.write(rows))
         self.assertEqual([sorted(k for k in ("c", "ru", "en") if k in r) for r in out], [[]], "video izahsız göstərilir")
+        # X yazıçısının işi izahı önizləmə şəkli ilə yenidən yazıb («cy»): yeni izah göstərilir.
+        rows[0].update(cy=1, cd=2, c="Dəmiryol keçidində ilişib qalan Lamborghini qatar gəlməzdən əvvəl çıxarılır.")
+        out = xm.reels(self.NOW + datetime.timedelta(days=5), path=self.write(rows))
+        self.assertEqual(out[0]["c"], "Dəmiryol keçidində ilişib qalan Lamborghini qatar gəlməzdən əvvəl çıxarılır.")
+        self.assertIn("2127467198440497496", xm.IZAH_SIL, "Sportsnet: «atasının matçını izləyəcəyini» — məna tərsinə")
+
+    def test_no_apostrophe_between_a_name_and_its_suffix(self):
+        """Koordinator, 2026-12-01: canlıda «Başakşehir'de», «Samsun'da», «İraola'nın», «Jakobs'a» — Azərbaycan yazısında apostrof yoxdur."""
+        for raw, good in (("Başakşehir'de ambulansa yol verməyən sürücü cəzalandırılıb.", "Başakşehirdə ambulansa yol verməyən sürücü cəzalandırılıb."),
+                          ("Samsun'da futbolçu hakimə hücum edib.", "Samsunda futbolçu hakimə hücum edib."),
+                          ("Andoni İraola'nın Liverpula qarşı qolu.", "Andoni İraolanın Liverpula qarşı qolu."),
+                          ("Azarkeş Jakobs’a tüpürüb.", "Azarkeş Jakobsa tüpürüb."),
+                          ("Ankara’nın Mamak rayonunda qəza.", "Ankaranın Mamak rayonunda qəza."),
+                          ("Netflix-in «Devil's Plan» şousu və Dave & Buster’s məkanı.", "Netflix-in «Devil's Plan» şousu və Dave & Buster’s məkanı."),
+                          ("O'Neal oyunu tərk edib.", "O'Neal oyunu tərk edib."), ("", "")):
+            self.assertEqual(xm.apostrof(raw), good, raw)
+        out = xm.reels(self.NOW, path=self.write([reel(c="Samsun'da usta plastik borulardan rəf düzəldir")]))
+        self.assertEqual(out[0]["c"], "Samsunda usta plastik borulardan rəf düzəldir", "lentə apostrofsuz gedir")
 
 
 if __name__ == "__main__":

@@ -23,6 +23,10 @@
 const fs = require("fs");
 
 const TURK_MIN = 2;
+// Yanlış izah (koordinator, 2026-12-01; oz_x.IZAH_SIL ilə eyni siyahı): bir dəfə silinir və yazıçı onu önizləmə şəkli ilə yenidən
+// yazır (x_yazici.IZAH_NOVBE). «cy» — bu iş görülüb: yeni izah bir də silinmir, sayt onu göstərir.
+const IZAH_YENIDEN = new Set(["2127734459692953764", "2127560812919443522", "2127422874570874967", "2127467198440497496"]);
+const IZAH_CD = 2;   // yenidən yazma üçün cd (x_yazici.IZAH_CD_MAX = 3-dən az)
 const HEKAYE_SAAT = 72, HEKAYE_BAL = [30, 45], SABLON = 3;
 const YOR = /\p{L}{2,}(?:ıyor|iyor|uyor|üyor)(?:lar|du|muş|sa)?(?=$|[^\p{L}])/giu;
 
@@ -115,6 +119,13 @@ function yoxla(doc, D) {
     if (yeni ? r.hk !== yeni : "hk" in r) { if (yeni) r.hk = yeni; else delete r.hk; deyisdi = true; }
   }
   for (const r of rows) {
+    if (!IZAH_YENIDEN.has(String(r.id)) || r.cy) continue;
+    if (typeof r.c === "string") { r.ctr = r.c; delete r.c; }
+    r.cd = Math.min(IZAH_CD, (Number.isInteger(r.cd) ? r.cd : 0) + 1);
+    r.cy = 1;
+    deyisdi = true;
+  }
+  for (const r of rows) {
     if (typeof r.c !== "string") continue;
     const sozler = turkIzah(r.c, (Array.isArray(r.src) ? r.src : []).join("\n"), D);
     if (!sozler.length) continue;
@@ -137,5 +148,5 @@ function main(file = process.argv[2] || "oz_x.json") {
   for (const [id, s] of r.turk) console.log(`  türkcə izah: ${id} — ${s.slice(0, 6).join(", ")}`);
 }
 
-module.exports = { turkIzah, kokler, hekayeler, yoxla, TURK_MIN, HEKAYE_SAAT, HEKAYE_BAL };
+module.exports = { turkIzah, kokler, hekayeler, yoxla, TURK_MIN, HEKAYE_SAAT, HEKAYE_BAL, IZAH_YENIDEN };
 if (require.main === module) { try { main(); } catch (e) { console.error(`videolent-yoxla: ${String(e?.message || e).slice(0, 200)}`); process.exitCode = 1; } }
