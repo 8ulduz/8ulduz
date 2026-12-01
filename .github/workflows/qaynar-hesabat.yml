@@ -13,6 +13,8 @@ on:
     paths:
       - .github/scripts/qaynar-hesabat.cjs
       - .github/workflows/qaynar-hesabat.yml
+      - .github/scripts/ig-artim.cjs
+      - tests/ig-artim.test.cjs
 
 permissions:
   contents: read
@@ -34,10 +36,13 @@ jobs:
             .github/scripts/
             .github/video-dil/
             tests/video-qaynar.test.cjs
+            tests/ig-artim.test.cjs
             tests/fixtures/video-besiktas.json
           sparse-checkout-cone-mode: false
+      - name: Test (Instagram artımı)
+        run: node --test tests/ig-artim.test.cjs
+      # PR-da da: Instagram artımı cədvəli postların növünü pəncərə jurnalından (state.pn) götürür.
       - name: Videoların siyahısı (yalnız oxu)
-        if: github.event_name != 'pull_request'
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         continue-on-error: true
         with:
@@ -65,11 +70,24 @@ jobs:
           SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: node .github/scripts/qaynar-hesabat.cjs
+      # Sahib (2026-12-01): «Bugün Instagramda abunə olan yoxdur. Hər gün var idi. Səbəb?» — gündəlik və PR-da tam cədvəl (ig-artim.cjs).
+      # Ölçü xətası işi qırmızı etmir: cədvəldə yazılır.
+      - name: Instagram abunəçi artımı
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
+        run: node .github/scripts/ig-artim.cjs
       - name: Nəticə (artefakt, 30 gün)
         if: github.event_name != 'pull_request' && !cancelled()
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         with:
           name: qaynar-hesabat
-          path: qaynar-hesabat.json
+          path: |
+            qaynar-hesabat.json
+            ig-artim.json
           retention-days: 30
           if-no-files-found: ignore
