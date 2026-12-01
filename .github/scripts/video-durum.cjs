@@ -259,7 +259,7 @@ async function main() {
     console.log("video: növbə — seçən işin seçimini gözləyirəm (quraşdırma bitib; o saxlayan kimi mənbələri bu iş oxuyur)");
     const r = await gozle();
     console.log(`video: növbə — ${r.ok ? `seçən iş seçimini saxladı, ${r.s} s gözlədim — indi bu iş seçir` : `${r.sebeb}; bu iş heç nə etmir`}`);
-    output("ok", r.ok ? "1" : "0"); output("s", String(r.s)); output("secen", r.secen || "");
+    output("ok", r.ok ? "var" : "yox");   // rəqəm yox: Actions boş çıxışı (ötürülən addım) '0'-a bərabər sayır output("s", String(r.s)); output("secen", r.secen || "");
     return;
   }
   if (cmd === "ferq") {
