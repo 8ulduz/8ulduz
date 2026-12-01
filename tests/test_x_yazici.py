@@ -840,9 +840,9 @@ class VideolentQusurTest(unittest.TestCase):
                  mock.patch.object(xy, "ask_gemini", side_effect=lambda p, k, n, lite=False: sent.append(p) or answer):
                 self.assertEqual(xy.pick_reels([tamir], 6), [tamir["id"]], "yenidən yazılan video seçimə qatılmır")
             self.assertEqual(len(sent), 1, "ayrıca sorğu yoxdur")
-            self.assertIn("Azərbaycan dilində izah yaz (bu videoları seçmə; əvvəlki izah türkcə idi", sent[0])
+            self.assertIn("Azərbaycan dilində izah yaz (bu videoları seçmə; əvvəlki izah türkcə və ya yanlış idi", sent[0])
             self.assertIn("- id 2127752929318993967, hesab @bosunatiklama: Muş'ta oto galerinin", sent[0])
-            self.assertEqual(xy.IZAH_YENI, {"2127752929318993967": "Muşda avtosalonun önündə şəkil çəkdirən ailəyə maşın hədiyyə ediləcək"})
+            self.assertEqual(xy.IZAH_YENI, {"2127752929318993967": {"c": "Muşda avtosalonun önündə şəkil çəkdirən ailəyə maşın hədiyyə ediləcək"}})
             self.assertEqual(xy.MARAQ_BAL["2127752929318993967"], {"mq": 5}, "eyni element balı da daşıya bilər")
         finally:
             xy.IZAH_NOVBE[:] = []
@@ -858,11 +858,85 @@ class VideolentQusurTest(unittest.TestCase):
 
     def test_the_caption_rules_and_the_owners_fourteen_picks(self):
         p = xy.REELS_PROMPT.format(n=12, items="- x")
-        for word in ("İzah YALNIZ Azərbaycan dilindədir", "türk paylaşımının mətnini köçürmə", "Sən videonu görmürsən",
-                     "He turned a major repair to a minor repair", "boş qalsın", "izah deyil",
+        for word in ("İzah YALNIZ Azərbaycan dilindədir", "türk paylaşımının mətnini köçürmə", "Videonu tam görmürsən",
+                     "He turned a major", "boş qalsın", "izah deyil",
                      # sahibin 14 seçimi (2026-12-01 axşam): usta işi, qeyri-adi texnika və elm, polis və qəza, futbol, insan hekayəsi, heyvan
                      "boru və laminat təmiri", "bacanı", "mikroskop altında", "Praqada", "polis dronunun", "Oklahomada",
                      "dəmiryol keçidində ilişən Lamborghini", "Premyer Liqanın", "Muşda avtosalonun", "pişiklərin", "pumanın",
                      "vəhşi heyvanla gözlənilməz qarşılaşma"):
             self.assertIn(word, p, word)
         self.assertNotIn("Heyvan, təbiət və kosmos yalnız insan işinin", p, "sahibin seçimlərindən sonra heyvan da yüksək bal ala bilər")
+
+
+class SekilTest(unittest.TestCase):
+    """Koordinator, 2026-12-01: «Kadrsız bal riski … pulsuz həll var» — önizləmə şəkli eyni sorğuda (yeni sorğu yoxdur, ffmpeg yoxdur);
+    apostrof və qohumluq sözləri (türkcə «baba» — «ata»)."""
+
+    def test_preview_images_ride_in_the_same_request(self):
+        self.assertEqual(xy.sekil_url("https://pbs.twimg.com/amplify_video_thumb/2127466337597325312/img/qYnbR8HUlqGC760e.jpg"),
+                         "https://pbs.twimg.com/amplify_video_thumb/2127466337597325312/img/qYnbR8HUlqGC760e?format=jpg&name=360x360")
+        self.assertEqual(xy.sekil_url("https://pbs.twimg.com/ext_tw_video_thumb/1/pu/img/a.jpg?name=orig"),
+                         "https://pbs.twimg.com/ext_tw_video_thumb/1/pu/img/a?format=jpg&name=360x360")
+        for bad in ("https://evil.example/a.jpg", "http://pbs.twimg.com/a.jpg", "", None, "https://pbs.twimg.com/a.mp4"):
+            self.assertIsNone(xy.sekil_url(bad), repr(bad))
+        jpg = b"\xff\xd8kadr"
+        asked = []
+        def fetch(u):
+            asked.append(u)
+            return None if "yox" in u else jpg
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            got = xy.sekiller([("1", "https://pbs.twimg.com/a/1.jpg"), ("2", "https://pbs.twimg.com/a/yox.jpg"), ("1", "https://pbs.twimg.com/a/1b.jpg"),
+                               ("3", "https://evil.example/3.jpg"), ("4", "https://pbs.twimg.com/a/4.jpg")], fetch=fetch)
+        self.assertEqual(got, [("1", jpg), ("4", jpg)], "sıra qorunur, hər id bir dəfə, alınmayan və yad ünvan ötürülür")
+        self.assertEqual(len(asked), 3)
+        self.assertIn("Önizləmə şəkli: 2/3", out.getvalue())
+        self.assertEqual(xy.sekiller([]), [])
+        self.assertLessEqual(xy.SEKIL_MAX, 250, "sorğu ~5 MB-dan böyük olmasın (inline hədd 20 MB)")
+
+    def test_gemini_gets_the_images_as_numbered_inline_parts(self):
+        import contextlib
+        import io
+        from unittest import mock
+        sent = {}
+        def fake_urlopen(req, timeout=None):
+            sent.update(json.loads(req.data))
+            return io.BytesIO(json.dumps({"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": "[]"}]}}]}).encode("utf-8"))
+        with mock.patch.object(xy, "_safe_models", return_value=["ok-flash"]), mock.patch.object(xy, "GEMINI_MODEL", ""), \
+             mock.patch.object(xy.urllib.request, "urlopen", fake_urlopen), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(xy.ask_gemini("p", "k", 100, images=[("2127", b"\xff\xd8a"), ("2128", b"\xff\xd8b")]), "[]")
+        parts = sent["contents"][0]["parts"]
+        self.assertEqual([p["text"] for p in parts if "text" in p], ["p", "Şəkil 2127:", "Şəkil 2128:"], "hər şəkil öz nömrəsi ilə")
+        self.assertEqual(parts[2], {"inline_data": {"mime_type": "image/jpeg", "data": "/9hh"}})
+        self.assertRegex(out.getvalue(), r"Gemini sorğusu: \d+ KB, 2 şəkil, [\d.]+ s", "ölçü və gecikmə jurnalda")
+        # pick_reels: şəkillər yalnız X_SEKIL=1 olanda (iş axını verir); namizəd, qiymətləndirmə və yenidən yazma videoları.
+        tamir = xy.candidate("TamirveTadilat", post(author={"screen_name": "TamirveTadilat"}, id="2123096874748186941"), set(), NOW)
+        calls = []
+        xy.MARAQ_NOVBE[:] = [{"id": "2127560812919443522", "handle": "Rainmaker1973", "v": 64276, "src": ["Never give up"],
+                              "poster": "https://pbs.twimg.com/amplify_video_thumb/9/img/p.jpg"}]
+        try:
+            for env, n in (({"GEMINI_API_KEY": "k"}, 0), ({"GEMINI_API_KEY": "k", "X_SEKIL": "1"}, 2)):
+                calls.clear()
+                with mock.patch.dict(xy.os.environ, env, clear=False), \
+                     mock.patch.object(xy, "sekiller", side_effect=lambda pairs, fetch=None: [(p, b"\xff\xd8") for p, u in pairs if u]), \
+                     mock.patch.object(xy, "ask_gemini", side_effect=lambda *a, **k: calls.append(k) or "[]"):
+                    if "X_SEKIL" not in env:
+                        xy.os.environ.pop("X_SEKIL", None)
+                    xy.pick_reels([tamir], 6)
+                self.assertEqual(len(calls), 1, "bir sorğu")
+                self.assertEqual([p for p, _ in calls[0].get("images", [])], [tamir["id"], "2127560812919443522"][:n], env)
+        finally:
+            xy.MARAQ_NOVBE[:] = []
+        wf = (ROOT / ".github" / "workflows" / "x-yazici.yml").read_text(encoding="utf-8")
+        self.assertIn("X_SEKIL: ${{ vars.X_SEKIL || '1' }}", wf)
+        self.assertEqual(xy.MARAQ_V, 3, "şəkillə yenidən qiymətləndirilir")
+
+    def test_the_rules_for_apostrophes_and_kinship_words(self):
+        p = xy.REELS_PROMPT.format(n=12, items="- x")
+        for word in ("apostrof YOXDUR", "«Samsunda», «Başakşehirdə», «İraolanın», «Jakobsa»", "türkcə «baba» — «ata»", "«grandfather» — «baba»",
+                     "kimin nə etdiyi mənbədəki kimi", "şəkildə AYDIN görünəndən yaz", "Şəkil <id>"):
+            self.assertIn(word, p, word)
+        src = (ROOT / ".github" / "scripts" / "x_yazici.py").read_text(encoding="utf-8")
+        self.assertIn('c = xm.apostrof(izah(g.get("c")))', src, "yeni izahda apostrof düzəlir")
+        self.assertIn("id, «c», «ru» və «en» yaz", src, "yenidən yazmada rus və ingilis izahı da")

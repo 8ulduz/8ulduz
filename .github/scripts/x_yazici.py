@@ -12,6 +12,8 @@ bağlama»). İş axını: .github/workflows/x-yazici.yml. Təlimat və qaydalar
 
 Açar yoxdursa: X-dən oxuyur, namizədləri sayır, heç nə yazmır (FxTwitter-in GitHub-dan işlədiyinin yoxlaması).
 """
+import base64
+import concurrent.futures
 import datetime
 import json
 import os
@@ -263,10 +265,15 @@ def _gemini_models(key, lite=False):
     return sorted(names, key=lambda s: [int(x) if x.isdigit() else 0 for x in re.findall(r"\d+", s)], reverse=True)
 
 
-def ask_gemini(prompt, key, max_tokens=4000, lite=False):
+def ask_gemini(prompt, key, max_tokens=4000, lite=False, images=None):
     """Gemini API (pulsuz səviyyə, açar başlıqda; ünvanda yox). Model: GEMINI_MODEL, alınmasa siyahıdakı ən yeni flash.
-    lite: flash modellərin hamısı cavab verməsə «flash-lite» da sınanır (qısa videonun sinfi və izahı üçün; kvotası ayrıdır)."""
-    body = json.dumps({"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+    lite: flash modellərin hamısı cavab verməsə «flash-lite» da sınanır (qısa videonun sinfi və izahı üçün; kvotası ayrıdır).
+    images: [(nişan, jpeg baytları)] — mətndən sonra eyni sorğuda «Şəkil <nişan>:» ilə (sekiller); sorğu sayı artmır."""
+    parts = [{"text": prompt}]
+    for label, data in images or ():
+        parts += [{"text": f"Şəkil {label}:"}, {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(data).decode("ascii")}}]
+    t0 = time.monotonic()
+    body = json.dumps({"contents": [{"role": "user", "parts": parts}],
                        "generationConfig": {"temperature": 0.4, "maxOutputTokens": max_tokens, "responseMimeType": "application/json"}}).encode("utf-8")
     tried, listed = [], _safe_models(key)
     # 2026-11-22: 04:25 UTC-dən model siyahısı HTTP xətası verirdi, siyahı boş qalırdı və Gemini heç çağırılmırdı (videolar izahsız,
@@ -300,6 +307,8 @@ def ask_gemini(prompt, key, max_tokens=4000, lite=False):
         parts = (cand.get("content") or {}).get("parts") or []
         end = cand.get("finishReason") or ""   # MAX_TOKENS: cavab həddə dəyib kəsilib (düşünmə də həddən yeyir)
         print(f"Model: {model}" + (f" (cavab sonu: {end})" if end not in ("", "STOP") else ""), flush=True)
+        if images:   # koordinator, 2026-12-01: şəkillər sorğunu nə qədər böyüdür və gecikdirir
+            print(f"Gemini sorğusu: {len(body) // 1024} KB, {len(images)} şəkil, {time.monotonic() - t0:.1f} s", flush=True)
         return "".join(p.get("text", "") for p in parts if not p.get("thought"))
     print("Gemini cavab vermədi: " + ", ".join(tried), flush=True)
     return ""
@@ -421,7 +430,8 @@ MARAQ_SAY = 60
 # Təlimatın versiyası: sətirdə «mv». Təlimat dəyişəndə (nümunə və qayda) artırılır — köhnə versiya ilə qiymətləndirilmiş videolar
 # növbəti işlərdə yenidən qiymətləndirilir (əvvəl balsızlar, sonra köhnələr; köhnə bal yenisi gələnədək qalır, əhatə düşmür).
 # 2: sahibin 14 seçimi və heyvan qaydası (2026-12-01 axşam) — 1-ci versiyada bu seçimlərin 6-sı 4, biri 3 almışdı.
-MARAQ_V = 2
+# 3: önizləmə şəkli eyni sorğuda (sekiller) — mətni ümumi olan video (pişik, qarlı küçə) şəkillə yenidən qiymətləndirilir.
+MARAQ_V = 3
 # Balın çəkisi — pillə: yuxarı bal həmişə öndədir, pillənin içində sıra baxış balı ilədir (82 min baxışlı 5-lik video milyonluq
 # 3-lükdən, 4-lük isə hesabının medianından 10 dəfə çox yığmış milyonluq 3-lükdən öndə olsun deyə fərq 1000 qatdır). Başlanğıc dəyərlərdir, ölçüdən hələ öyrənilmir. Dəyişmək: Variables AZ_MARAQ_CEKI
 # («b1,b2,b3,b4,b5»; «1,1,1,1,1» — bal sıraya təsir etmir).
@@ -434,7 +444,7 @@ MARAQ_NOVBE = []   # bu işdə qiymətləndirilməyə verilən növbə sətirlə
 # ən çox IZAH_SAY. Yeni izah da yoxlamadan keçir; yenə türkcədirsə cd artır, IZAH_CD_MAX-da daha soruşulmur (video izahsız qalır).
 IZAH_SAY, IZAH_CD_MAX = 15, 3
 IZAH_NOVBE = []   # bu işdə izahı yenidən yazılan növbə sətirləri (main doldurur)
-IZAH_YENI = {}   # id -> yeni azərbaycanca izah (pick_reels cavabdan doldurur)
+IZAH_YENI = {}   # id -> {"c": yeni azərbaycanca izah, "ru"/"en": varsa} (pick_reels cavabdan doldurur)
 
 
 def maraq_of(g):
@@ -499,9 +509,16 @@ mətnindən, uydurma yox. İzahla da mənası başa düşülməyən, ancaq danı
 anlaşılmayan videoları SEÇMƏ.
 İzah YALNIZ Azərbaycan dilindədir: türk paylaşımının mətnini köçürmə, tərcümə et («Muş'ta oto galerinin önündeki araçlarla … hediye
 edilecek» yox, «Muşda avtosalonun önündəki maşınlarla … hədiyyə ediləcək»).
-Sən videonu görmürsən, yalnız paylaşımın mətnini. Mətn kadrda NƏ baş verdiyini demirsə (şüar, zarafat, hiss: «Never give up»,
-«He turned a major repair to a minor repair», «Sometimes, the smallest moments leave the biggest smiles»), izah yazma: "c", "ru", "en"
-boş qalsın. Ümumi söz («faydalı video», «motivasiyaedici kadrlar», «həyatın kiçik anları») izah deyil.
+Videonu tam görmürsən: paylaşımın mətnini və videonun bir önizləmə kadrını («Şəkil <id>», siyahıdan sonra) görürsən. Bal, sinif və
+izah üçün mətnlə birlikdə şəklə də bax. Mətn kadrda NƏ baş verdiyini demirsə (şüar, zarafat, hiss: «Never give up», «He turned a major
+repair to a minor repair», «Sometimes, the smallest moments leave the biggest smiles»), izahı şəkildə AYDIN görünəndən yaz (pişik,
+qarlı küçə, dəmiryol keçidində avtomobil); şəkil də aydın deyilsə izah yazma — "c", "ru", "en" boş qalsın. Uydurma yox. Ümumi söz
+(«faydalı video», «motivasiyaedici kadrlar», «həyatın kiçik anları») izah deyil.
+Azərbaycan yazısında xüsusi adla şəkilçi arasında apostrof YOXDUR: «Samsunda», «Başakşehirdə», «İraolanın», «Jakobsa» («Samsun'da»,
+«İraola'nın» yox).
+Türk sözləri azərbaycancada başqa məna verə bilər, xüsusən qohumluq: türkcə «baba» — «ata», «anne» — «ana», «dede» — «baba»,
+«anneanne» və «babaanne» — «nənə», «abla» — «böyük bacı», «amca» — «əmi», «teyze» — «xala»; ingiliscə «dad», «father» — «ata»,
+«grandfather» — «baba». Cümlədə kimin nə etdiyi mənbədəki kimi qalsın (atası oğlunun oyununa baxır, oğul atasının oyununa yox).
 SEÇMƏ: açıq-saçıq və erotik görüntü, qan, meyit, yaralı, ölüm və ya özünə qəsd anı, edam, işgəncə, heyvana zülm, insanın vurulduğu
 döyüş anı, əsir görüntüsü, terror təbliğatı, mərc və qumar reklamı, təhqir, nifrət, siyasi təbliğat və çağırış, Azərbaycan, Ermənistan və Qarabağ mövzusu, uşağın
 təhlükədə olduğu görüntü.
@@ -521,6 +538,49 @@ DILLER = ("ru", "en")   # sahib 2026-11-24: «videoları tam şəkildə rus və 
 # 2026-11-22: yeni açarla ilk işdə Gemini cavab verdi, amma siyahı oxunmadı — 36 video × izah 4000 token həddinə sığmır
 # (Azərbaycan mətni çox token tutur, model düşünməyə də həddən xərcləyir). Videoya geniş hədd; kəsilsə tam elementlər götürülür.
 REELS_TOKENS = 16000
+
+
+# Önizləmə şəkli (koordinator, 2026-12-01: «Kadrsız bal riski … pulsuz həll var»). Model yalnız paylaşımın mətnini görəndə «Never
+# give up», «Sometimes, the smallest moments…» kimi mətndən pişiyi, qarlı küçəni tanımır — bal da, izah da yanlış çıxırdı. Hər
+# videonun önizləmə şəkli (pbs.twimg.com, videonun kadrı) eyni sorğuya inline şəkil kimi qoşulur: yeni sorğu yoxdur, ffmpeg yoxdur.
+# Ölçü 360×360-a qədər (pbs «name=360x360», ~15 KB; Gemini 384 px-dək şəkli ~258 token sayır). Paralel endirilir; alınmayan şəkil
+# ötürülür (video mətnlə qalır). X_SEKIL=1 iş axınında verilir (Variables X_SEKIL=0 — söndürür); yerli işdə və testlərdə şəbəkə yoxdur.
+SEKIL_MAX, SEKIL_BAYT, SEKIL_AXIN = 200, 200_000, 8
+
+
+def sekil_url(url):
+    """Önizləmə şəklinin kiçik nüsxəsi (pbs.twimg.com, jpg, 360×360-dək) və ya None."""
+    m = re.fullmatch(r"(https://pbs\.twimg\.com/[^?#\s]+?)\.(?:jpg|jpeg|png)(?:\?[^#\s]*)?", str(url or ""))
+    return f"{m.group(1)}?format=jpg&name=360x360" if m else None
+
+
+def _sekil_al(url):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=15) as r:
+            b = r.read(SEKIL_BAYT + 1)
+    except Exception:   # bir şəkil alınmasa digərləri
+        return None
+    return b if 0 < len(b) <= SEKIL_BAYT and b[:2] == b"\xff\xd8" else None
+
+
+def sekiller(pairs, fetch=None):
+    """[(id, poster ünvanı)] → [(id, jpeg baytları)], sıra qorunur, hər id bir dəfə, ən çox SEKIL_MAX."""
+    fetch = fetch or _sekil_al
+    todo, seen = [], set()
+    for pid, url in pairs:
+        u = sekil_url(url)
+        if u and pid not in seen:
+            seen.add(pid)
+            todo.append((pid, u))
+    todo = todo[:SEKIL_MAX]
+    if not todo:
+        return []
+    t0 = time.monotonic()
+    with concurrent.futures.ThreadPoolExecutor(SEKIL_AXIN) as ex:
+        got = list(ex.map(lambda p: (p[0], fetch(p[1])), todo))
+    out = [(pid, b) for pid, b in got if b]
+    print(f"Önizləmə şəkli: {len(out)}/{len(todo)}, {sum(len(b) for _, b in out) // 1024} KB, {time.monotonic() - t0:.1f} s", flush=True)
+    return out
 
 
 def json_list(text):
@@ -595,10 +655,13 @@ def pick_reels(cands, n):
                 f"- id {r['id']}, hesab {xm.ADLAR.get(xm._REEL_HANDLE.get(str(r.get('handle') or '').lower(), ''), r.get('handle'))}, baxış {int(r.get('v') or 0)}: "
                 f"{str(r.get('c') or (r.get('src') or [''])[0])[:300]}" for r in MARAQ_NOVBE)
         if IZAH_NOVBE:   # türkcə izahı silinmiş videolar: yalnız azərbaycanca izah (seçilmir)
-            items += ("\n\nAzərbaycan dilində izah yaz (bu videoları seçmə; əvvəlki izah türkcə idi — hər biri üçün cavab siyahısına "
-                      f"id və «c» yaz, mətn kadrı demirsə «c» boş qalsın; cəmi {len(IZAH_NOVBE)} video):\n") + "\n".join(
+            items += ("\n\nAzərbaycan dilində izah yaz (bu videoları seçmə; əvvəlki izah türkcə və ya yanlış idi — hər biri üçün cavab siyahısına "
+                      f"id, «c», «ru» və «en» yaz, mətn və şəkil kadrı demirsə boş qalsın; cəmi {len(IZAH_NOVBE)} video):\n") + "\n".join(
                 f"- id {r['id']}, hesab @{r.get('handle')}: {str((r.get('src') or [''])[0])[:300]}" for r in IZAH_NOVBE)
-        text = ask_gemini(REELS_PROMPT.format(n=n, items=items), os.environ["GEMINI_API_KEY"], REELS_TOKENS, lite=True)
+        sekil = sekiller([(c["id"], c.get("poster")) for c in cands] + [(str(r.get("id")), r.get("poster")) for r in MARAQ_NOVBE + IZAH_NOVBE]) \
+            if os.environ.get("X_SEKIL") == "1" else []
+        text = ask_gemini(REELS_PROMPT.format(n=n, items=items), os.environ["GEMINI_API_KEY"], REELS_TOKENS, lite=True,
+                          **({"images": sekil} if sekil else {}))
     got = json_list(text)
     ids = None
     if isinstance(got, list):
@@ -611,11 +674,11 @@ def pick_reels(cands, n):
                 if maraq_of(g):
                     MARAQ_BAL[pid] = maraq_of(g)
                 if pid in yeniden and izah(g.get("c")):
-                    IZAH_YENI[pid] = izah(g.get("c"))
+                    IZAH_YENI[pid] = {"c": xm.apostrof(izah(g.get("c"))), **{k: izah(g.get(k)) for k in DILLER if izah(g.get(k))}}
                 if pid in yalniz_bal:   # növbədəki video: yalnız balı götürülür, seçimə qatılmır
                     continue
                 meta = {"sinif": "u" if str(g.get("s") or "").strip().lower() == "usta" else "h"}
-                c = izah(g.get("c"))
+                c = xm.apostrof(izah(g.get("c")))
                 if c:
                     meta["c"] = c
                 for k in DILLER:
@@ -780,9 +843,11 @@ def main():
             balli += 1
     duzelen = 0
     for r in IZAH_NOVBE:
-        c = IZAH_YENI.get(str(r.get("id")))
+        yeni = IZAH_YENI.get(str(r.get("id"))) or {}
+        c = yeni.get("c")
         if c and not xm.izah_check(c) and not xm.turkce(c):
             r["c"] = c
+            r.update({k: yeni[k] for k in DILLER if k in yeni and not xm.izah_check(yeni[k])})
             duzelen += 1
     if IZAH_NOVBE:
         print(f"Türkcə izah: {duzelen}/{len(IZAH_NOVBE)} video azərbaycanca yenidən yazıldı", flush=True)

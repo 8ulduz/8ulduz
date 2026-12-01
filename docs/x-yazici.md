@@ -248,3 +248,10 @@ təmir videolarının «yemek» mövzusunda olması və kadra uyğun gəlməyən
 - **Sahibin 14 seçimi** (təmir və usta işi, qeyri-adi texnika və elm, polis və qəza kadrları, futbolun köhnə qolları, insan hekayəsi,
   heyvan) maraq balının təlimatında 5-in nümunələridir (`x_yazici.MARAQ`). Heyvan videosu yüksək bal ala bilər; seçimin «hadise»
   qaydası dəyişməyib.
+
+**Davamı (2026-12-01 axşam, koordinator):**
+- **Önizləmə şəkli.** Hər videonun önizləmə şəkli (pbs.twimg.com, 360×360-dək, ~15 KB) eyni Gemini sorğusuna «Şəkil <id>» ilə inline qoşulur (`x_yazici.sekiller`): namizədlər, «Qiymətləndir» və «yenidən yaz» siyahıları. Yeni sorğu yoxdur, ffmpeg yoxdur. Model bal, sinif və izah üçün şəklə də baxır; mətn kadrı demirsə izahı şəkildə aydın görünəndən yazır. Sorğunun ölçüsü və müddəti jurnaldadır («Gemini sorğusu: … KB, … şəkil, … s»). Söndürmək: Variables `X_SEKIL=0`. Maraq təlimatının versiyası 3-dür: köhnə ballar şəkillə yenidən qiymətləndirilir.
+- **Apostrof.** Azərbaycan yazısında xüsusi adla şəkilçi arasında apostrof yoxdur. Təlimatda qaydadır; yazıçı və sayt (`oz_x.apostrof`) onu silir və türk şəkilçisinin «e»-sini «ə» edir («Başakşehir'de» → «Başakşehirdə»).
+- **Qohumluq sözləri.** Türkcə «baba» — «ata», azərbaycanca «baba» — «grandfather». Bu sözlər eyni yazılır, mənaları fərqlidir. Təlimatda cədvəl var. Cümlədə kimin nə etdiyi mənbədəki kimi qalmalıdır (Sportsnet: «atasının matçını izləyəcəyini» məna tərsinə dönmüşdü).
+- **Yanlış izahlar.** Koordinatorun göstərdiyi izahlar (`videolent-yoxla.cjs IZAH_YENIDEN`, `oz_x.IZAH_SIL`) bir dəfə silinir və şəkillə yenidən yazdırılır (`cy`).
+- **İzahsız video** «Çox baxılan»ın ilk 30 yerinə düşmür (`lent.js top`, `IZAHSIZ_YER`).

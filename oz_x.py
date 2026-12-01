@@ -703,11 +703,24 @@ def turkce(c):
     return len(_TR_SOZ.findall(c)) + len(_TR_YOR.findall(c)) + len(_TR_APOS.findall(c)) >= 2
 
 
-# İzahı kadra uyğun gəlməyən videolar (koordinator, 2026-12-01): izah paylaşımın mətnindən yazılır, model kadrı görmür — mətn
-# zarafat və ya şüar olanda izah yanlış çıxır (NoContextHumans: «böyük təmiri kiçik toxunuşla…», kadrda dəmiryol keçidində Lamborghini).
-# Yeni videolar üçün təlimat (x_yazici.REELS_PROMPT) belə mətnə izah yazdırmır; bu sətirlər həmin qaydadan əvvəl yazılıb — izahsız
-# göstərilir. REELS_DAYS-dan sonra (2026-12-08) siyahı silinə bilər.
-IZAH_SIL = {"2127734459692953764", "2127560812919443522", "2127422874570874967"}
+# İzahı yanlış videolar (koordinator, 2026-12-01): izah paylaşımın mətnindən yazılırdı, model kadrı görmürdü — mətn zarafat və ya şüar
+# olanda izah yanlış çıxırdı (NoContextHumans: «böyük təmiri kiçik toxunuşla…», kadrda dəmiryol keçidində Lamborghini); Sportsnet:
+# «Beysbolçu atasının peşəkar matçını … izləyəcəyini» — məna tərsinə (atası onun oyununa baxır). X yazıçısının işi (videolent-yoxla.cjs
+# IZAH_YENIDEN) bu izahları silib önizləmə şəkli ilə yenidən yazdırır («cy»); o vaxtadək video izahsız göstərilir. REELS_DAYS-dan
+# sonra (2026-12-08) siyahı silinə bilər.
+IZAH_SIL = {"2127734459692953764", "2127560812919443522", "2127422874570874967", "2127467198440497496"}
+
+# Apostrof (koordinator, 2026-12-01): Azərbaycan yazısında xüsusi adla şəkilçi arasında apostrof yoxdur — «Samsun'da», «Başakşehir'de»,
+# «İraola'nın», «Jakobs'a» əvəzinə «Samsunda», «Başakşehirdə», «İraolanın», «Jakobsa». Türk şəkilçisinin «e»-si «ə» olur. Yalnız
+# Azərbaycan izahında (c); ingilis «Buster's», «Devil's» kimi yazılışlara toxunmur (şəkilçi siyahıda deyil).
+_APOS_EK = ("da|de|ta|te|dan|den|tan|ten|ın|in|un|ün|nın|nin|nun|nün|a|e|ya|ye|ı|i|u|ü|yı|yi|yu|yü|la|le|yla|yle|lar|ler|ları|leri|"
+            "nda|nde|ndan|nden|na|ne|daki|deki|taki|teki|dakı|dəki|də|dən|tə|tən|ə|yə|lə|ylə|lər|ləri|ndə|ndən|nə|li|lı|lu|lü")
+_APOS = re.compile(r"(?<![^\W\d_])([A-ZÇƏĞİÖŞÜ][^\W\d_]*)['’](" + _APOS_EK + r")(?![^\W\d_])")
+
+
+def apostrof(c):
+    """Xüsusi adla şəkilçi arasındakı apostrof silinir, türk şəkilçisinin «e»-si «ə» olur: «Başakşehir'de» → «Başakşehirdə»."""
+    return _APOS.sub(lambda m: m.group(1) + m.group(2).replace("e", "ə"), str(c or ""))
 
 
 def izah_check(c):
@@ -1056,7 +1069,8 @@ def reels(now, path=None):
                     "w": row["w"], "h": row["h"], "t": _at(row["at"]).astimezone(datetime.timezone.utc).isoformat(timespec="seconds"),
                     "q": sinif(row), **({"v": row["v"]} if "v" in row else {}), **({"z": az_ceki(row, az, mq)} if az else {}),
                     **({"p": 1} if onde(h) else {}),
-                    **{k: row[k] for k in ("c", "ru", "en") if row.get(k) and row["id"] not in IZAH_SIL and not (k == "c" and turkce(row[k]))}})
+                    **{k: apostrof(row[k]) if k == "c" else row[k] for k in ("c", "ru", "en")
+                       if row.get(k) and (row["id"] not in IZAH_SIL or row.get("cy")) and not (k == "c" and turkce(row[k]))}})
     return balance(out)
 
 
