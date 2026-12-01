@@ -440,6 +440,9 @@ jobs:
           # VIDEO_SAAT_HEDEF (4): Instagram-da saatın hədəfi — düstur və X-in arası buna baxır (hesab videosu baxmır: gündə 5, 3 saatda 1).
           VIDEO_YAZI: ${{ vars.VIDEO_YAZI }}
           YAZI_MODEL: ${{ vars.YAZI_MODEL }}
+          # İkinci rəy (video-yazi.cjs ikinciLazim): az/tr əmin deyilsə montajın modeli (large-v3-turbo, «Dinləmə modelinin keşi») ilə. YAZI_IKINCI=0 söndürür.
+          VIDEO_DINLE_QOVLUQ: /home/runner/.cache/dil-asr
+          YAZI_IKINCI: ${{ vars.YAZI_IKINCI }}
           VIDEO_SAAT_HEDEF: ${{ vars.VIDEO_SAAT_HEDEF }}
           # Yad örtük (video-ortuk.cjs): seçilən klipdə loqo/su nişanı/altyazı axtarılır; təmizlənməyən klip götürülmür. Söndürmək: VIDEO_ORTUK=0.
           VIDEO_ORTUK: ${{ vars.VIDEO_ORTUK }}

@@ -69,7 +69,9 @@ def main():
         print("işlədilmə: video_yazi.py <fayl> …", file=sys.stderr)
         return 2
     from faster_whisper import WhisperModel
-    model = WhisperModel(os.environ.get("YAZI_MODEL") or "small", device="cpu", compute_type="int8")   # boş dəyişən (Actions vars) — «small»
+    # YAZI_QOVLUQ: modelin keşi (ikinci rəy — large-v3-turbo geri dinləmənin keşindədir, video-yazi.cjs yaz); boşdursa Hugging Face keşi.
+    model = WhisperModel(os.environ.get("YAZI_MODEL") or "small", device="cpu", compute_type="int8",   # boş dəyişən (Actions vars) — «small»
+                         download_root=os.environ.get("YAZI_QOVLUQ") or None)
     saniye = int(os.environ.get("YAZI_SANIYE") or "60")
     for f in fayllar:
         try:

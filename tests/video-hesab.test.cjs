@@ -555,3 +555,36 @@ test("tam tərcümə: every foreign-speech segment is translated in the same tex
   // Hissə yoxdursa (danışıq azərbaycancadır və ya yoxdur) tapşırıqda tərcümə yoxdur.
   assert.doesNotMatch(H.promptOf({ ...c, seqmentler: [] }), /"tercume"/);
 });
+
+// İkinci rəy (2026-12-01, iş 46624553264): seçimdə «small» kanal klipini «az 0.6» eşitdi, montajın səs qrupu (large-v3-turbo) «tr 0.95» —
+// xarici danışıqlı video tərcüməsiz qaldı, pəncərə itdi. İndi seçimdə də az/tr əmin deyilsə qərar montajın modeli ilə verilir.
+test("danışığın yazısı: an unsure az/tr answer gets the montage model's second opinion (large-v3-turbo from the listening cache); a sure or foreign answer does not", () => {
+  const VY = require("../.github/scripts/video-yazi.cjs"), os = require("os");
+  const qov = fs.mkdtempSync(path.join(os.tmpdir(), "asr-"));
+  const cavablar = [], env = { VIDEO_DINLE_QOVLUQ: qov };
+  const run = cavab => (cmd, args, o) => {
+    if (args[0] === "-c") return { status: 0 };
+    cavablar.push({ model: o.env.YAZI_MODEL || "small", qov: o.env.YAZI_QOVLUQ || "" });
+    return { stdout: JSON.stringify(cavab(o.env.YAZI_MODEL)) + "\n" };
+  };
+  const small = { audio: true, dil: "az", dil_p: 0.6, soz: 21, nitq_s: 10.3, metn: "Dün müğrem bu dərdəşkindir", hisseler: [{ b: 0, s: 5, m: "Dün müğrem" }] };
+  const turbo = { audio: true, dil: "tr", dil_p: 0.95, soz: 21, nitq_s: 10.3, metn: "Bilmiyorum", hisseler: [{ b: 0, s: 5, m: "Bilmiyorum" }] };
+  const logs = [];
+  const y = VY.yaz("v.mp4", { env, log: s => logs.push(s), run: run(m => (m === "large-v3-turbo" ? turbo : small)) });
+  assert.deepEqual([y.dil, y.dil_p, y.ikinci], ["tr", 0.95, { dil: "az", dil_p: 0.6 }]);
+  assert.deepEqual(cavablar, [{ model: "small", qov: "" }, { model: "large-v3-turbo", qov }], "turbo geri dinləmənin keşindən");
+  assert.ok(logs.some(s => /az 0\.6 əmin deyil, ikinci rəy large-v3-turbo: tr 0\.95, 21 söz/.test(s)), logs.join(" | "));
+  assert.equal(VY.xariciDanisiq(y, require("../.github/scripts/video-dil.cjs").dil(), {}), true, "indi tərcümə hazırlanır");
+  // Əmin az, xarici dil, keş yoxdur, söndürülüb — ikinci rəy yoxdur.
+  for (const [ad, c, e] of [["əmin az", { ...small, dil_p: 0.9 }, env], ["ingiliscə", { ...small, dil: "en" }, env], ["keş yoxdur", small, {}], ["söndürülüb", small, { ...env, YAZI_IKINCI: "0" }], ["az söz", { ...small, soz: 2 }, env]]) {
+    cavablar.length = 0;
+    VY.yaz("v.mp4", { env: e, log: () => {}, run: run(() => c) });
+    assert.equal(cavablar.length, 1, ad);
+  }
+  // İkinci rəy alınmasa birinci qalır.
+  const y2 = VY.yaz("v.mp4", { env, log: () => {}, run: run(m => (m === "large-v3-turbo" ? { xeta: "model" } : small)) });
+  assert.equal(y2.dil, "az");
+  const wf = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "sosial-video.yml"), "utf8"), sec = wf.slice(wf.indexOf("- name: Xəbər seç"), wf.indexOf("\n      - ", wf.indexOf("- name: Xəbər seç") + 10));
+  assert.match(sec, /VIDEO_DINLE_QOVLUQ: \/home\/runner\/\.cache\/dil-asr/, "seçim addımı keşin yerini bilir");
+  assert.ok(wf.indexOf("- name: Dinləmə modelinin keşi") < wf.indexOf("- name: Xəbər seç"), "keş seçimdən əvvəl bərpa olunur");
+});
