@@ -112,7 +112,11 @@ const PATTERN = [0, 0, 1, 0, 1];   // 1 — usta işi
 // bilinməyən video ən sonda; öz video xəbərimizin sayı yoxdur, orta populyar video kimi sayılır (OWN_V). Əvvəl mövzular ciddi növbə
 // ilə gəlirdi və hər mövzunun başı — 6 min baxışlı da olsa — lentin əvvəlinə düşürdü.
 const AGE_PER_DECADE = 12 * 3600e3, P_BONUS = 0.5, OWN_V = 1e5, LEAD = "xeber", SPREAD = 3;
-const rank = v => Math.log10(Math.max(v.v ?? 0, 0) + 1) - (Date.now() - (Date.parse(v.t) || 0)) / AGE_PER_DECADE + (v.p ? P_BONUS : 0);
+// Azərbaycan maraq balı (sahib 2026-12-01: «Çoxbaxılan seçimini də dəyişmək lazımdır. Dünyada çox izlənənlə Azərbaycanda çox izlənən
+// fərqlidir»): reels «z» — Azərbaycan çəkisi (oz_x.az_ceki: bizim tamaşaçının ölçüsündən öyrənilən mövzu × hesab × istiqamət çəkisi).
+// «z» yoxdursa 1. Kartda X-in öz sayı qalır.
+const emsal = v => (v.z > 0 ? v.z : 1);
+const rank = v => Math.log10(Math.max(v.v ?? 0, 0) * emsal(v) + 1) - (Date.now() - (Date.parse(v.t) || 0)) / AGE_PER_DECADE + (v.p ? P_BONUS : 0);
 function lane(list) {
   const rest = list.map(v => [rank(v), v]).sort((a, b) => b[0] - a[0]).map(([, v]) => v), out = [];
   const lead = rest.findIndex(v => v.m === LEAD);
@@ -149,13 +153,24 @@ export function replay(pool, order, gap = REPLAY_GAP) {
 const REPLAY_GAP = 15, REPLAY_BATCH = 30;
 
 // «Çox baxılan» (sahib 2026-11-26: «həm sayt həmdə sos şəbəkələrdə "çox baxılan" videolar verilməsini təmin et»): lentin yuxarıdakı
-// düymə ilə açılan ikinci görünüşü — son 48 saatın videoları yalnız X-in baxış sayı ilə; adi lent (mövzu növbəsi, 60/40, xəbər anı)
+// düymə ilə açılan ikinci görünüşü — son 48 saatın videoları bal ilə; adi lent (mövzu növbəsi, 60/40, xəbər anı)
 // dəyişmir. 48 saat: yazıcı sayları son 2 gün üçün yeniləyir (x_yazici.refresh); 24 saatda milyonluq videoların çoxu düşürdü.
 // İzlənmiş video sona (sahib 2026-11-23); sayı bilinməyən və öz video xəbərimiz (OWN_V təxmindir) ən sonda; pəncərə boşsa bütün lent.
+// Bal (2026-12-01) — bir bal, iki istifadəçi: sosial X seçimi (video-dunya.cjs xNamizedler) eyni vaxtsız düsturu işlədir.
+//   bal = baxış × z × √(baxış ÷ hesabın medianı), nisbət 0,5–10 arasında
+// Hesabın medianı lentdəki bütün videoları üzrədir: nəhəng hesabın adi videosu geri çəkilir, kiçik hesabın sıçrayışı önə keçir.
+// «z» yoxdursa və hesabın bir videosu varsa sıra baxış sayına yaxın qalır.
 const TOP_MS = 48 * 3600e3;
+const NISBET = [0.5, 10];
+function medianlar(items) {
+  const g = new Map();
+  for (const v of items) { const n = views(v); if (n >= 0 && v.a) g.set(v.a, [...(g.get(v.a) || []), n]); }
+  return new Map([...g].map(([a, l]) => [a, l.sort((p, q) => p - q)[Math.floor(l.length / 2)] || 1]));
+}
 export const views = v => !v.title && Number.isInteger(v.v) && v.v >= 0 ? v.v : -1;
 export function top(items, now = Date.now(), order = seenOrder()) {
-  const seen = new Set(order), by = (a, b) => views(b) - views(a);
+  const med = medianlar(items), bal = v => { const n = views(v); return n > 0 ? n * emsal(v) * Math.sqrt(Math.min(NISBET[1], Math.max(NISBET[0], n / (med.get(v.a) || 1)))) : n; };
+  const seen = new Set(order), by = (a, b) => bal(b) - bal(a);
   const win = items.filter(v => now - Date.parse(v.t) <= TOP_MS), pool = win.length ? win : items;
   return [...pool.filter(v => !seen.has(K(v))).sort(by), ...pool.filter(v => seen.has(K(v))).sort(by)];
 }

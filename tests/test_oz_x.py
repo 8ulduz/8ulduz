@@ -441,6 +441,59 @@ class ReelsTest(unittest.TestCase):
 
 
 
+class AzBalTest(unittest.TestCase):
+    """Azərbaycan maraq balı (sahib, 2026-12-01: «Çoxbaxılan seçimini də dəyişmək lazımdır. Dünyada çox izlənənlə Azərbaycanda çox
+    izlənən fərqlidir»): lentin sətrində «z» — Azərbaycan çəkisi (mövzu × hesab × istiqamət × yerli siqnal). Cədvəl yoxdursa yazılmır."""
+    NOW = datetime.datetime(2026, 11, 19, 10, 0, tzinfo=datetime.timezone.utc)
+    AZ = {"at": "2026-11-19T05:00:00Z", "m": {"xeber": 1.1, "idman": 0.8, "maraqli": 1.5}, "ist": {"qeza": 1.7, "polis": 1.2}}
+
+    def write(self, rows, az=None):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = pathlib.Path(tmp.name) / "oz_x.json"
+        path.write_text(json.dumps({"v": 1, "items": [], "reels": rows, **({"az": az} if az is not None else {})}), encoding="utf-8")
+        return path
+
+    def fox(self, n, **kw):
+        return event(n, self.NOW - datetime.timedelta(hours=5), v=400000, **kw)
+
+    def z(self, rows, az):
+        return {r["id"]: r.get("z", "yoxdur") for r in xm.reels(self.NOW, path=self.write(rows, az))}
+
+    def test_without_the_table_no_weight_is_written(self):
+        rows = [self.fox(i) for i in range(3)]
+        self.assertEqual(set(self.z(rows, None).values()), {"yoxdur"}, "cədvəl yoxdur: sıra əvvəlki kimi")
+        for broken in ({}, {"m": {}}, {"m": []}, {"m": {"xeber": -1}}, {"m": {"xeber": True}}, {"m": {"xeber": "1.2"}}, []):
+            self.assertEqual(set(self.z(rows, broken).values()), {"yoxdur"}, repr(broken))
+        self.assertEqual(xm.movzu("FoxNews"), "xeber")
+
+    def test_the_weight_is_topic_times_account_times_direction_times_local_signal(self):
+        rows = [self.fox(1), self.fox(2, ist="qeza"), self.fox(3, ist="polis"), self.fox(4, ist=""), self.fox(5, ist="cedvelde-yoxdur")]
+        out = self.z(rows, self.AZ)
+        self.assertEqual([out[r["id"]] for r in rows], [1.1, 1.87, 1.32, 1.1, 1.1], "mövzu × istiqamət; istiqaməti olmayan və tanınmayan — 1")
+        az = {**self.AZ, "a": {"FoxNews": 0.5}, "y": {rows[1]["id"]: 1.6}}
+        out = self.z(rows, az)
+        self.assertEqual((out[rows[0]["id"]], out[rows[1]["id"]]), (0.55, 1.5), "1,1 × 0,5 və 1,1 × 0,5 × 1,7 × 1,6; hesab adı hərf fərqinə baxmır")
+        # Cədvəldə olmayan mövzu 1 sayılır (saytda görünür; sosial seçimdə mövzu icazəsi ayrıca qapıdır).
+        other = reel(id="2123096874748187001", handle="TheFigen_", post="https://x.com/TheFigen_/status/2123096874748187001",
+                     video=media(self.NOW - datetime.timedelta(hours=3), 77), at=(self.NOW - datetime.timedelta(hours=3)).isoformat(),
+                     src=["Silky smooth turn."], c="Sürücü dar döngəni maşınla hamar keçir", v=90000, ist="qeza")
+        self.assertEqual(self.z([other], {"m": {"xeber": 1.1}, "ist": {"qeza": 1.7}})[other["id"]], 1.7)
+
+    def test_the_weight_is_bounded_and_does_not_need_a_view_count(self):
+        rows = [self.fox(1), self.fox(2)]
+        rows[1].pop("v")
+        self.assertEqual(self.z(rows, self.AZ)[rows[1]["id"]], 1.1, "çəki baxış sayından asılı deyil")
+        huge = self.z(rows, {**self.AZ, "a": {"foxnews": 99}, "y": {rows[0]["id"]: 99}})
+        self.assertEqual(huge[rows[0]["id"]], xm.AZ_Z_HED[1])
+        self.assertEqual(self.z(rows, {"m": {"xeber": 0.01}})[rows[0]["id"]], xm.AZ_Z_HED[0])
+
+    def test_the_site_row_carries_the_weight_but_not_the_direction_name(self):
+        out = xm.reels(self.NOW, path=self.write([self.fox(1, ist="qeza")], self.AZ))
+        self.assertEqual(out[0]["z"], 1.87)
+        self.assertNotIn("ist", out[0], "istiqamətin adı növbə faylında qalır, sayta yalnız çəki gedir")
+
+
 def transfer_row(**kw):
     base = {"id": "2123096874748186950", "date": "2026-11-19", "slot": "15:10", "kind": "x-transfer",
             "title": "Transfer: Real Madrid Çuameni ilə müqaviləni 2030-cu ilədək uzadıb",

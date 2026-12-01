@@ -929,13 +929,58 @@ def balance(rows, n=REELS_MAX, cls=lambda r: r["q"]):
     return [r for r in rows if id(r) in keep]
 
 
+# Azərbaycan maraq balı (sahib, 2026-12-01: «Çoxbaxılan seçimini də dəyişmək lazımdır. Dünyada çox izlənənlə Azərbaycanda çox izlənən
+# fərqlidir»). Bir bal, iki istifadəçi: saytın «Çox baxılan» sırası (lent.js top) və sosial X seçimi (video-dunya.cjs xNamizedler)
+# eyni vaxtsız düsturu işlədir — baxış × z × √(baxış ÷ hesabın medianı). Lentin sətrində «z» — Azərbaycan çəkisi:
+#   mövzunun çəkisi (m) × hesabın çəkisi (a) × istiqamətin çəkisi (ist) × yerli siqnal (y).
+# Çəkilər bizim öz Instagram videolarımızın baxışı və izlənmə payından öyrənilir (.github/scripts/az-maraq.cjs, gündəlik iş);
+# ölçü azdırsa profilin əl ilə yazılmış əmsalına çəkilir (x.movzular, lent.ceki.guclu). Cədvəl növbə faylının «az» açarındadır
+# (x_yazici.py köçürür); videonun istiqaməti sətrin «ist» sahəsindədir (X yazıçısının iş axını yazır: az-maraq.cjs ist — video-dil.cjs
+# istiqamet, sosial seçimlə eyni sözlər). Cədvəl yoxdursa «z» yazılmır: sıra əvvəlki kimidir. Hesablama yerlidir (sorğu yoxdur).
+AZ_Z_HED = (0.2, 5.0)
+
+
+def _weights(table):
+    """{ad: çəki} — yalnız müsbət sonlu rəqəmlər (pozuq cədvəl sıranı korlamasın)."""
+    out = {}
+    for key, w in (table.items() if isinstance(table, dict) else ()):
+        if isinstance(key, str) and isinstance(w, (int, float)) and not isinstance(w, bool) and 0 < w < 100:
+            out[key] = float(w)
+    return out
+
+
+def load_az(path=None):
+    """Növbə faylındakı Azərbaycan çəkiləri: {"m": {mövzu: çəki}, "a": {hesab (kiçik hərflə): çəki}, "ist": {istiqamət: çəki},
+    "y": {paylaşım nömrəsi: çəki}}. Açar yoxdursa və ya mövzu cədvəli boşdursa None: «z» yazılmır."""
+    try:
+        doc = json.loads(pathlib.Path(path or NOVBE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    az = doc.get("az") if isinstance(doc, dict) and doc.get("v") == 1 else None
+    if not isinstance(az, dict) or not _weights(az.get("m")):
+        return None
+    return {"m": _weights(az.get("m")), "a": {k.lower(): w for k, w in _weights(az.get("a")).items()},
+            "ist": _weights(az.get("ist")), "y": _weights(az.get("y"))}
+
+
+def az_ceki(row, az):
+    """Sətrin Azərbaycan çəkisi («z») və ya None (cədvəl yoxdur). Cədvəldə olmayan mövzu, hesab, istiqamət 1 sayılır."""
+    if not az:
+        return None
+    h = str(row.get("handle") or "").lower()
+    z = (az["m"].get(movzu(_REEL_HANDLE.get(h, h)), 1.0) * az["a"].get(h, 1.0) * az["ist"].get(str(row.get("ist") or ""), 1.0)
+         * az["y"].get(str(row.get("id") or ""), 1.0))
+    return round(min(AZ_Z_HED[1], max(AZ_Z_HED[0], z)), 2)
+
+
 def reels(now, path=None):
     """Saytın qısa video lenti: yoxlamadan keçən, son REELS_DAYS günün videoları, ən yenisi əvvəl. Paylaşımın mətni (src) çıxmır.
     Sətir: id, a (hesab), n (hesabın adı), u (mp4), i (poster), w, h, t (vaxt), q (sinif: h/u); v — baxış sayı (lent.js ən çox
-    baxılanı önə qoyur); c — Azərbaycan dilində izah (varsa), ru/en — rus və ingilis oxucusu üçün izah (varsa); p: 1 — birinci dərəcəli mənbə (VIDEOLENT_ONDE). Eyni video (media
+    baxılanı önə qoyur); z — Azərbaycan çəkisi (az_ceki; cədvəl yoxdursa yazılmır); c — Azərbaycan dilində izah (varsa), ru/en — rus və ingilis oxucusu üçün izah (varsa); p: 1 — birinci dərəcəli mənbə (VIDEOLENT_ONDE). Eyni video (media
     nömrəsi) bir dəfə; köhnə klipin təzə paylaşımı hadisə deyil; REEL_MIN_VIEWS-dan az baxılan video yoxdur; usta işi USTA_PAY qədər."""
     floor, out, seen = now - datetime.timedelta(days=REELS_DAYS), [], set()
     rows = [r for r in load_reels(path) if not reel_check(r) and floor <= _at(r["at"]) <= now + datetime.timedelta(hours=1)]
+    az = load_az(path)
     for row in sorted(rows, key=lambda r: _at(r["at"]), reverse=True):
         # İzah məcburi deyil (sahib 2026-11-23: «Alınmırsa izah lazım deyil»). Baxış sayı bilinən və REEL_MIN_VIEWS-dan az olan video
         # «boş»dur; sayı hələ bilinməyən köhnə sətir qalır, lent onu ən sona qoyur (yazıcı sayları yeniləyir).
@@ -946,7 +991,8 @@ def reels(now, path=None):
         h = _REEL_HANDLE[row["handle"].lower()]
         out.append({"id": row["id"], "a": h, "n": ADLAR[h], "m": movzu(h), "u": row["video"], "i": row["poster"],
                     "w": row["w"], "h": row["h"], "t": _at(row["at"]).astimezone(datetime.timezone.utc).isoformat(timespec="seconds"),
-                    "q": sinif(row), **({"v": row["v"]} if "v" in row else {}), **({"p": 1} if onde(h) else {}),
+                    "q": sinif(row), **({"v": row["v"]} if "v" in row else {}), **({"z": az_ceki(row, az)} if az else {}),
+                    **({"p": 1} if onde(h) else {}),
                     **{k: row[k] for k in ("c", "ru", "en") if row.get(k)}})
     return balance(out)
 

@@ -75,11 +75,27 @@ jobs:
           # Yazıcı budağın nüsxəsini oxuyur və yazır; main-in donmuş nüsxəsi onu əvəz etmir.
           git show "refs/remotes/origin/$NOVBE:oz_x.json" > "$RUNNER_TEMP/novbe.json"
           cp "$RUNNER_TEMP/novbe.json" oz_x.json
+      # Azərbaycan maraq balı (sahib, 2026-12-01): öyrənilmiş çəkilər az-maraq.yml-in keşindədir (yalnız oxunur). Yazıcı cədvəli növbə
+      # faylının «az» açarına köçürür; saytın lenti «z» çəkisini oradan hesablayır (oz_x.az_ceki) — xəbər axını heç nə soruşmur.
+      # Keş yoxdursa və ya addım alınmasa əvvəlki cədvəl qalır. Söndürmək: Variables AZ_MARAQ=0 (cədvəl silinir, «z» yazılmır).
+      - name: Azərbaycan çəkiləri (yalnız oxu)
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .az-maraq
+          key: az-maraq-x-${{ github.run_id }}
+          restore-keys: az-maraq-
       - name: Yaz
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AZ_MARAQ: ${{ vars.AZ_MARAQ }}
         run: python -u .github/scripts/x_yazici.py
+      # Videonun istiqaməti (profilin 15 istiqaməti, sosial seçimlə eyni sözlər: video-dil.cjs) sətrin «ist» sahəsinə. Açarsız, sorğusuz;
+      # alınmasa növbə faylı olduğu kimi gedir (istiqamətsiz sətrin çəkisi mövzu və hesabdan ibarətdir).
+      - name: İstiqamət
+        continue-on-error: true
+        run: node .github/scripts/az-maraq.cjs ist oz_x.json
       - name: Növbəni x-novbe budağına göndər (yalnız oz_x.json; main-ə heç nə)
         run: |
           if cmp -s oz_x.json "$RUNNER_TEMP/novbe.json"; then echo "dəyişiklik yoxdur"; exit 0; fi

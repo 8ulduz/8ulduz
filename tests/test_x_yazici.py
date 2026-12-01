@@ -689,6 +689,29 @@ class ReelAnswerTest(unittest.TestCase):
         self.assertEqual(sent["generationConfig"]["maxOutputTokens"], xy.REELS_TOKENS)
         self.assertIn("MAX_TOKENS", out.getvalue(), "kəsilmiş cavab jurnalda görünür")
 
+    def test_the_azerbaijan_weights_travel_in_the_queue_file(self):
+        """Sahib 2026-12-01 («Dünyada çox izlənənlə Azərbaycanda çox izlənən fərqlidir»): az-maraq.cjs-in cədvəli növbə faylının «az»
+        açarına köçür — saytın lenti bal əmsalını oradan hesablayır, xəbər axını heç nə soruşmur."""
+        import tempfile
+        old = {"at": "2026-11-30T05:00:00Z", "m": {"idman": 1.3}}
+        with tempfile.TemporaryDirectory() as d:
+            f = pathlib.Path(d) / "az-maraq.json"
+            env = {"AZ_MARAQ_FAYL": str(f)}
+            self.assertEqual(xy.az_cedvel(old, env), old, "fayl yoxdur: əvvəlki cədvəl qalır")
+            f.write_text("{pozuq", encoding="utf-8")
+            self.assertEqual(xy.az_cedvel(old, env), old)
+            for bad in ({"v": 2, "m": {"idman": 1}}, {"v": 1, "m": {}}, {"v": 1, "m": [1]}, [1]):
+                f.write_text(json.dumps(bad), encoding="utf-8")
+                self.assertEqual(xy.az_cedvel(old, env), old, repr(bad))
+            f.write_text(json.dumps({"v": 1, "at": "2026-12-01T05:00:00Z", "gun": 7, "say": 120, "m": {"idman": 0.8, "kino": 1.6},
+                                     "a": {"wwe": 0.6}, "ist": {"qeza": 1.9}, "istx": {"qeza": 2.1}, "tur": {"x": 0.7}, "y": {}}), encoding="utf-8")
+            self.assertEqual(xy.az_cedvel(old, env), {"at": "2026-12-01T05:00:00Z", "m": {"idman": 0.8, "kino": 1.6}, "ist": {"qeza": 2.1}, "a": {"wwe": 0.6}},
+                             "lentə lazım olan cədvəllər: mövzu, X istiqaməti (istx), hesab, yerli siqnal (boşdursa yazılmır)")
+            self.assertIsNone(xy.az_cedvel(old, {**env, "AZ_MARAQ": "0"}), "AZ_MARAQ=0: cədvəl silinir, əmsal yazılmır")
+        src = (ROOT / ".github" / "scripts" / "x_yazici.py").read_text(encoding="utf-8")
+        self.assertIn('**({"az": az} if az else {})', src, "cədvəl növbə faylı yazılanda itmir")
+        self.assertIn('or az != doc.get("az")', src, "cədvəl dəyişəndə fayl yazılır")
+
     def test_cut_answer_keeps_the_whole_items(self):
         whole = {"id": "1", "s": "usta", "c": "Usta qırılmış borunu lehimlə bərpa edir"}
         cut = "[" + json.dumps(whole, ensure_ascii=False) + ', {"id": "2", "s": "hadise", "c": "Sürücü son anda'

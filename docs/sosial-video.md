@@ -2129,6 +2129,22 @@ Sahib: «Çoxbaxılan seçimini də dəyişmək lazımdır. Dünyada çox izlən
 
 Nəticə işin xülasəsində (cədvəllər) və `az-maraq` artefaktındadır; cədvəl faylı keşdə `.az-maraq/az-maraq.json`-dur.
 
+**Bal — bir düstur, iki istifadəçi.** Saytın Videolentində «Çox baxılan» (`assets/lent.js` `top`) və sosial X seçimi (`video-dunya.cjs` `xNamizedler`) eyni vaxtsız balı işlədir:
+
+```
+bal = baxış × z × √(baxış ÷ hesabın medianı)      nisbət 0,5–10 arasında
+z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli siqnal      0,2–5 arasında
+```
+
+- Hesabın medianı lentdəki bütün videoları üzrədir: nəhəng hesabın adi videosu geri çəkilir, kiçik hesabın sıçrayışı önə keçir.
+- Sosial seçim bunun üstünə vaxtı əlavə edir (baxış sürəti, təzəlik); saytda pəncərə 48 saatdır. Kartda X-in öz baxış sayı qalır.
+- `z` `data/reels.json` sətrindədir (`oz_x.az_ceki`). Cədvəl yolu: `az-maraq` keşi → X yazıçısı (`x_yazici.az_cedvel`) → növbə faylının `az` açarı → saytın lenti. Xəbər axını heç nə soruşmur (qırmızı xətt 1).
+- İstiqamət (profilin 15 istiqaməti) sətrə X yazıçısının iş axınında yazılır (`az-maraq.cjs ist`, sosial seçimlə eyni sözlər: `video-dil.cjs` `istiqamet`). X videosunda istiqamət cədvəli `istx`-dir: əl ilə əmsalı profilin X əmsalıdır.
+- Yerli siqnal (`y`: eyni videonu Azərbaycan media kanalları da veribsə) üçün yer hazırdır, mənbəyi hələ yazılmayıb.
+- Cədvəl yoxdursa `z` yazılmır. Söndürmək: Variables `AZ_MARAQ=0` (cədvəl növbə faylından silinir).
+
+**İlk ölçü (2026-12-01, 33 video).** Baxış bütün növlərdə median 117–139-dur: hesab üzrə çəki öyrənmək üçün ölçü hələ azdır, çəkilər əl ilə yazılmış əmsallara yaxındır. Bugünkü «Çox baxılan»ın ilk 20-sindən 16-sı yerində qalır. Sahibin beş əl seçimi (738–835 videoluq pəncərə): çoban iti 5 → 3, TMZ MrBeast 9 → 5, Ms. Rachel 16 → 32, Mayami polisi 74 → 139, Çin çiyələk ferması 438 → 487. Son ikisi hesabının adi videolarıdır (baxışı hesabın medianına bərabər və ya ondan az): baxışa əsaslanan heç bir çəki onları yuxarı çıxarmır — zövq mövzudan gəlir, onu ölçmək üçün məzmuna baxan siqnal lazımdır (qərar gözləyir).
+
 ## Gemini kvotası (koordinator, 2026-11-29; sahib: «pullu heç nə olmasın»)
 
 **Nə oldu.** 29 noyabrda pulsuz günlük limit 18:17 UTC-də bitdi: `gemini-3.5-flash-lite` 500 sorğu, üç `flash` modeli hərəsi 20. Yalnız `gemini-3.1-flash-lite` qaldı və o da bir neçə dəfə 120 s vaxt aşımı verdi. Jurnalda cəmi ~226 sorğu görünürdü (canlı video 149, önizləmələr 26, X yazıçısı 51); qalan ~350-ni kimin etdiyi bilinmirdi — yad örtük modulu və kadr yoxlamaları jurnalı susdurur, PR-lar isə hər push-da real Gemini çağırırdı. Mətn, kadr yoxlaması və yad örtük qapısı hamısı Gemini-dir: limit bitəndə heç bir mənbədən video çıxmır. Saatda ≥ 3 hədəfinin tavanı material yox, bu limitdir.
