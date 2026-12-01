@@ -39,6 +39,14 @@ GUCLU_PAY = 0.4
 # 40 söz» — səs-küyə uydurma «yeah, come on»; turbo 4 söz). Ona görə base əmin deyilsə (danışıq var, əminlik DIL_P_MIN-dən aşağı) qərar
 # turbonun ölçüsü ilə verilir. Turbo geri dinləmənin modelidir (dil_oxu.py, iş axınının keşində): yeni yükləmə yoxdur.
 IKINCI_MODEL = "large-v3-turbo"
+# Mahnı danışıq deyil (koordinator, 2026-12-01; iş 46636330200 — Mayami polisi, X: fon musiqisi «Bad boys» 29,7 s «nitq», cəmi 14 söz,
+# turbo «en 0.73» dedi, qrup 2 oldu, tərcümə yox idi (seçimdə Whisper 0 söz eşitmişdi: video_yazi.py uydurma süzgəci 8 hissəni atdı) —
+# video hazırlanmadı). Qrup 2 (xarici danışıq) qərarı seçimin süzgəci ilə ölçülən etibarlı nitqə baxır (video_yazi.temiz: nitq olmama
+# ehtimalı > 0,6, orta log-ehtimal < −1, sıxılma > 2,4 olan hissə atılır) — seçim və montaj eyni qərarı verir. Etibarlı nitq azdırsa və ya
+# söz sıxlığı danışıqdan xeyli azdırsa (mahnı: VAD musiqinin hamısını «nitq» sayır, sözlər seyrəkdir; danışıq ~2–3 söz/s) — qrup 3
+# (orijinal səs, tərcümə tələb olunmur; mahnının sözləri altyazı ilə tərcümə olunmur). Qrup 1 (azərbaycanca) qərarı dəyişmir.
+SIXLIQ_MIN = 1.0      # söz/saniyə (nitq vaxtına görə)
+MAHNI_NITQ_S = 5.0    # sıxlıq qaydası bu qədər «nitq»dən sonra
 
 
 def paritet(xid):
@@ -75,10 +83,23 @@ def birlesdir(olcu, ikinci):
     if not ikinci or "dil" not in ikinci:
         return olcu
     out = dict(olcu)
-    out.update({k: ikinci[k] for k in ("dil", "dil_p", "az_p", "tr_p", "nitq_s", "soz") if k in ikinci})
+    out.update({k: ikinci[k] for k in ("dil", "dil_p", "az_p", "tr_p", "nitq_s", "soz", "e_nitq_s", "e_soz") if k in ikinci})
     out["base"] = {k: olcu.get(k) for k in ("dil", "dil_p", "az_p", "tr_p", "nitq_s", "soz")}
     out["model"] = IKINCI_MODEL
     return out
+
+
+def mahni(olcu):
+    """Xarici «danışıq» əslində mahnı/musiqidirsə səbəb, yoxsa "". e_* — seçimin süzgəcindən keçən (etibarlı) nitq; yoxdursa xam ölçü."""
+    nitq, soz = olcu.get("nitq_s") or 0, olcu.get("soz") or 0
+    if "e_nitq_s" in olcu:
+        en, es = olcu.get("e_nitq_s") or 0, olcu.get("e_soz") or 0
+        if en < NITQ_MIN_S or es < SOZ_MIN:
+            return f"etibarlı nitq {en:.1f} s, {es} söz — Whisper-in hissələri uydurma süzgəcindən keçmədi (musiqi/mahnı)"
+        nitq, soz = en, es
+    if nitq >= MAHNI_NITQ_S and soz / nitq < SIXLIQ_MIN:
+        return f"söz sıxlığı {soz / nitq:.1f}/s ({soz} söz, {nitq:.1f} s) — danışıq deyil, mahnı/musiqi"
+    return ""
 
 
 def qrup(x, olcu, env=None):
@@ -94,7 +115,7 @@ def qrup(x, olcu, env=None):
         return {"grup": 4, "qol": "oxunus", "sebeb": "görüntü mənbənin videosu deyil"}
     if olcu is None:
         return {"grup": 4, "qol": "oxunus", "sebeb": "səs ölçülmədi"}
-    out = {k: olcu.get(k) for k in ("audio", "db", "dil", "dil_p", "nitq_s", "soz", "az_p", "tr_p", "dur", "model", "base")}
+    out = {k: olcu.get(k) for k in ("audio", "db", "dil", "dil_p", "nitq_s", "soz", "e_nitq_s", "e_soz", "az_p", "tr_p", "dur", "model", "base")}
     if not olcu.get("audio") or (olcu.get("db") is not None and olcu["db"] < SESSIZ_DB):
         grup, sebeb = 3, "səs yoxdur"
     elif _guclu_xarici(olcu, tur):
@@ -107,6 +128,9 @@ def qrup(x, olcu, env=None):
             grup, sebeb = 2, f"xarici dildə danışıq ({dil} {olcu.get('dil_p', 0):.2f})"
     else:
         grup, sebeb = 3, f"danışıq yoxdur ({olcu.get('nitq_s') or 0:.1f} s nitq)"
+    m = mahni(olcu) if grup == 2 else ""
+    if m:
+        grup, sebeb = 3, f"danışıq yoxdur — {m}"
     if olcu.get("model"):
         b = olcu.get("base") or {}
         sebeb += f" — ikinci rəy {olcu['model']} (base: {b.get('dil')} {b.get('dil_p') or 0:.2f})"
@@ -118,6 +142,13 @@ def qrup(x, olcu, env=None):
         qol = ("oxunus", "altyazi")[par] if sinaq else "oxunus"
     else:
         qol = ("oxunus", "orijinal")[par] if sinaq else "oxunus"
+    # Əl ilə seçilmiş video (koordinator, 2026-12-01; seçim xeber.json-a «qol» yazır — video-material): sahibin seçdiyi qol sınaq
+    # paritetindən üstündür (danışıqsız video oxunuşsuz gedir). Qrup 2-də «orijinal» — orijinal səs + azərbaycanca yazı (altyazi qolu);
+    # tam tərcümə qaydası montajda qalır.
+    el = x.get("qol")
+    if el in ("orijinal", "oxunus") and grup in (2, 3):
+        qol = ("altyazi" if el == "orijinal" else "oxunus") if grup == 2 else el
+        sebeb += f" — əl ilə seçilmiş qol «{el}»"
     return {"grup": grup, "qol": qol, "sebeb": sebeb, **{k: v for k, v in out.items() if v is not None}}
 
 
@@ -170,7 +201,10 @@ def _yaz(pcm, model_adi, qovluq=None):
     segs, info = model.transcribe(audio, language=None, beam_size=1, vad_filter=True, condition_on_previous_text=False)
     segs = list(segs)
     probs = dict(info.all_language_probs or [])
-    return {"dil": info.language, "dil_p": round(float(info.language_probability or 0), 3),
+    import video_yazi as VY
+    his = VY.temiz([{"b": s.start, "s": s.end, "m": s.text, "sessiz": s.no_speech_prob, "logp": s.avg_logprob, "sixilma": s.compression_ratio} for s in segs])
+    return {"e_nitq_s": round(sum(max(0.0, h["s"] - h["b"]) for h in his), 1), "e_soz": sum(len(h["m"].split()) for h in his),
+            "dil": info.language, "dil_p": round(float(info.language_probability or 0), 3),
             "az_p": round(float(probs.get("az", 0)), 3), "tr_p": round(float(probs.get("tr", 0)), 3),
             "nitq_s": round(sum(max(0.0, s.end - s.start) for s in segs), 1),
             "soz": sum(len(s.text.split()) for s in segs), "metn": " ".join(s.text.strip() for s in segs)[:300]}
@@ -241,7 +275,7 @@ def main():
     with open(yol, "w", encoding="utf-8") as fh:
         json.dump(tetbiq(x, q), fh, ensure_ascii=False, indent=1)
     print(f"video: səs qrupu {q['grup']}, qol «{q['qol']}» — {q['sebeb']}"
-          + (f" (dil {q.get('dil')}, az {q.get('az_p')}, tr {q.get('tr_p')}, nitq {q.get('nitq_s')} s, {q.get('soz')} söz, {q.get('db')} dB)" if "dil" in q else "")
+          + (f" (dil {q.get('dil')}, az {q.get('az_p')}, tr {q.get('tr_p')}, nitq {q.get('nitq_s')} s, {q.get('soz')} söz, etibarlı {q.get('e_nitq_s')} s/{q.get('e_soz')} söz, {q.get('db')} dB)" if "dil" in q else "")
           + f" — {x.get('title', '')}")
 
 
