@@ -77,7 +77,12 @@ test("gemini-say: the purpose comes from the whole call chain — the pre-montag
   assert.equal(GS.meqsedOf(["yeni-modul.cjs:nese"]), "yeni-modul.cjs:nese", "xəritədə olmayan çağırış gizli qalmır");
 });
 
-test("gemini-say: a model whose daily limit is spent is not asked again for an hour (no 4–5 empty requests per call), then probed once more; the limit is remembered", async () => {
+test("gemini-say: a model whose daily limit is spent is not asked again for an hour (no 4–5 empty requests per call), then probed once more; the limit is remembered", async (t) => {
+  // Sabit saat (koordinator, 2026-12-01: test real saatla 07:30–08:00 UTC arasında — kvota gününün sonunda — hər gün düşürdü):
+  // 30.11 12:00 UTC = Sakit okean vaxtı ilə 04:00, kvota günü 30.11; +30 və +61 dəqiqə eyni gündədir.
+  const T = Date.parse("2026-11-30T12:00:00Z");
+  GS._saat(() => T);
+  t.after(() => GS._saat(null));
   GS._sifirla();
   const f = tmp(), env = ENV(f), asked = [], logs = [];
   const cavab = m => (m === "gemini-3.1-flash-lite" ? tamam : gunluk(m === "gemini-3.8-flash" ? 20 : 500));
@@ -89,11 +94,9 @@ test("gemini-say: a model whose daily limit is spent is not asked again for an h
   const d = JSON.parse(fs.readFileSync(f, "utf8"));
   assert.deepEqual([d.limit["gemini-3.8-flash"], d.limit["gemini-3.5-flash-lite"], d.n["gemini-3.1-flash-lite"]], [20, 500, 2]);
   assert.match(GS.xulase(env), /günlük limiti bitən: gemini-3\.8-flash, gemini-3\.5-flash-lite/);
-  // Bir saatdan sonra bir də sınanır (sıfırlanma vaxtı fərz olunandan fərqlidirsə model itməsin). Kvota günü 08:00 UTC-də dəyişir:
-  // 30 dəqiqə sonrası yeni günə düşürsə dəftər sıfırlanır və model yenə soruşulur (2026-12-01: test 07:30–08:00 UTC arasında düşürdü).
-  const yarim = Date.now() + 30 * 60e3;
-  assert.equal(GS.bitib("gemini-3.5-flash-lite", { env, now: yarim }), GS.gunOf(yarim) === GS.gunOf(Date.now()));
-  assert.equal(GS.bitib("gemini-3.5-flash-lite", { env, now: Date.now() + 61 * 60e3 }), false);
+  // Bir saatdan sonra bir də sınanır (sıfırlanma vaxtı fərz olunandan fərqlidirsə model itməsin); yarım saat sonra hələ soruşulmur.
+  assert.equal(GS.bitib("gemini-3.5-flash-lite", { env, now: T + 30 * 60e3 }), true);
+  assert.equal(GS.bitib("gemini-3.5-flash-lite", { env, now: T + 61 * 60e3 }), false);
   // Hamısı bitib: çağırış cavabsız qalır və sayılır.
   GS._sifirla();
   const f3 = tmp(), e3 = ENV(f3);
@@ -141,4 +144,27 @@ test("gemini-say: wiring — the live job keeps the ledger in the cached state f
   for (const l of acar) assert.match(l, /github\.event_name != 'pull_request' && secrets\.GEMINI_API_KEY \|\| ''/, l.trim());
   assert.match(read(".github/scripts/qaynar-hesabat.cjs"), /require\("\.\/gemini-say\.cjs"\)\.hesabat\(/);
   assert.ok(read(".github/workflows/qaynar-hesabat.yml").includes("GEMINI_SAY_FAYL: .sosial-video/gemini.json"));
+});
+
+// Gün keçidi (koordinator, 2026-12-01): Google pulsuz payı Sakit okean gecəyarısında (qışda 08:00 UTC) sıfırlayır. 07:50 UTC-də limiti
+// bitən model 08:10 UTC-də (yeni kvota günü) dərhal yenə soruşulur; dünənin sayı tarixçəyə keçir, bu günün sayı sıfırdan başlayır.
+test("gemini-say: at the Pacific midnight (08:00 UTC) a spent model is asked again at once and the day's count starts from zero", (t) => {
+  const f = tmp(), env = ENV(f), axsam = Date.parse("2026-11-30T07:50:00Z"), seher = Date.parse("2026-11-30T08:10:00Z");
+  t.after(() => GS._saat(null));
+  GS._sifirla();
+  assert.notEqual(GS.gunOf(axsam), GS.gunOf(seher), "07:50 və 08:10 UTC fərqli kvota günləridir");
+  GS._saat(() => axsam);
+  for (let i = 0; i < 4; i++) GS.qeyd("gemini-3.5-flash-lite", { env, kim: "video-kanal.cjs:metnYaz" });
+  GS.bitdi("gemini-3.5-flash-lite", 500, { env });
+  assert.equal(GS.bitib("gemini-3.5-flash-lite", { env }), true);
+  assert.equal(GS.bitib("gemini-3.5-flash-lite", { env, now: axsam + 9 * 60e3 }), true, "gecəyarısından əvvəl hələ bitib");
+  GS._sifirla();
+  GS._saat(() => seher);
+  assert.equal(GS.bitib("gemini-3.5-flash-lite", { env }), false, "yeni günün ilk sorğusu əsas modelə gedir");
+  const d = GS.oxu(env);
+  assert.equal(GS.cemi(d), 0, "bu günün sayı sıfırdan");
+  assert.equal(d.gun, GS.gunOf(seher));
+  assert.equal(d.kecmis[GS.gunOf(axsam)].cem, 4, "dünənin sayı tarixçədə");
+  assert.deepEqual(d.kecmis[GS.gunOf(axsam)].bitib, ["gemini-3.5-flash-lite"]);
+  assert.equal(d.limit["gemini-3.5-flash-lite"], 500, "limitin özü yadda qalır");
 });
