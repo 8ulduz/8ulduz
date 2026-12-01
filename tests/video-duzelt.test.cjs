@@ -97,7 +97,8 @@ test("duzelt: the cut file joins the parts with a short audio fade at the joins"
 test("duzelt: in the pick a failed pre-montage check is fixed (cover or cut) and checked once more; the clip goes ahead with shifted times", async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "duzelt-")), now = Date.parse("2026-12-01T12:00:00Z");
   const x = { id: "rachel".padEnd(16, "0"), tur: "hesab", kind: "hesab", title: "Ms. Rachel", text: "Mətn.", menbeVideo: { file: "klip-menbe.mp4", kredit: "@a (X)" },
-    ses_qrup: { grup: 3, qol: "orijinal", dur: 74.3, sozler: [[10, 10.4], [40, 40.5]] } };
+    ses_qrup: { grup: 3, qol: "orijinal", dur: 74.3, sozler: [[10, 10.4], [40, 40.5]] },
+    tercume: { dil: "en", ehate: 0.95, seqmentler: [{ b: 9, s: 12, az: "Birinci." }, { b: 28.5, s: 30, az: "Kartın içi." }, { b: 40, s: 43, az: "Sonra." }] } };
   let verildi = false;
   const hesab = async ({ dir: d }) => { if (verildi) return null; verildi = true; fs.writeFileSync(path.join(d, "klip-menbe.mp4"), "köhnə"); return x; };
   const logs = [], onCalls = [];
@@ -114,6 +115,8 @@ test("duzelt: in the pick a failed pre-montage check is fixed (cover or cut) and
   const j = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
   assert.deepEqual(j.kesilen, [{ bas: 28, son: 31 }]);
   assert.deepEqual(j.ses_qrup.sozler, [[10, 10.4], [37, 37.5]]);
+  // Tərcümə seqmentləri də sürüşür (kəsilən hissənin içindəki düşür) — altyazılar danışığın anında qalır.
+  assert.deepEqual(j.tercume.seqmentler.map(x => [x.b, x.s, x.az]), [[9, 12, "Birinci."], [37, 40, "Sonra."]]);
   assert.ok(logs.some(s => /klipdən kəsildi: 28\.0–31\.0 s \(səs fasiləsində\); təkrar yoxlama keçdi/.test(s)), logs.join("\n"));
 });
 
