@@ -110,6 +110,39 @@ class Qrup(unittest.TestCase):
         self.assertEqual(Q.birlesdir(danisiq("ru"), None), danisiq("ru"), "ikinci rəy alınmadı — base ilə")
         self.assertEqual(Q.birlesdir(danisiq("ru"), {}), danisiq("ru"))
 
+    def test_a_song_is_not_foreign_speech_the_pick_and_the_montage_agree(self):
+        # İş 46636330200 (Mayami polisi, X): fon musiqisi «Bad boys» — turbo en 0.73, VAD 29,7 s «nitq», 14 söz; seçimin süzgəci
+        # (video_yazi.temiz) bütün hissələri atdı (0 söz). Əvvəl qrup 2 idi və tərcümə tələb olunduğu üçün video hazırlanmadı.
+        mayami = {**danisiq("en", p=0.73, s=29.7, soz=14), "e_nitq_s": 0.0, "e_soz": 0}
+        q = Q.qrup(x(tur="x"), mayami, env={})
+        self.assertEqual(q["grup"], 3, q["sebeb"])
+        self.assertIn("musiqi/mahnı", q["sebeb"])
+        self.assertIs(Q.tetbiq(x(tur="x"), q).get("yalniz_basliq"), None, "mahnı üçün tərcümə/yazı tələb olunmur")
+        # Süzgəcin ölçüsü yoxdursa (köhnə ölçü) xam söz sıxlığı: 14 söz / 29,7 s = 0,5/s — danışıq deyil.
+        xam = danisiq("en", p=0.9, s=29.7, soz=14)
+        self.assertEqual(Q.qrup(x(tur="x"), xam, env={})["grup"], 3)
+        self.assertIn("söz sıxlığı 0.5/s", Q.qrup(x(tur="x"), xam, env={})["sebeb"])
+        # Real xarici danışıq (Mareska, mətbuat konfransı: 7,8 s, 25 söz) qrup 2 qalır.
+        mareska = {**danisiq("en", p=0.95, s=7.8, soz=25), "e_nitq_s": 7.5, "e_soz": 24}
+        self.assertEqual(Q.qrup(x(tur="x"), mareska, env={})["grup"], 2)
+        # Azərbaycanca danışıq qərarı dəyişmir (base az danışıqda tez-tez aşağı ehtimal verir — süzgəc qrup 1-ə tətbiq olunmur).
+        self.assertEqual(Q.qrup(x(), {**danisiq("az"), "e_nitq_s": 0.0, "e_soz": 0}, env={})["grup"], 1)
+        # İkinci rəy etibarlı ölçünü də gətirir.
+        b = Q.birlesdir(mayami, {"dil": "en", "dil_p": 0.73, "nitq_s": 29.7, "soz": 14, "e_nitq_s": 1.2, "e_soz": 3})
+        self.assertEqual((b["e_nitq_s"], b["e_soz"]), (1.2, 3))
+
+    def test_a_hand_picked_video_keeps_the_chosen_arm_over_the_experiment_parity(self):
+        # Seçim əl ilə yolda xeber.json-a «qol» yazır (video-material); sahibin seçdiyi danışıqsız video oxunuşsuz gedir.
+        sessiz = {"audio": True, "db": -20.0, "dil": "en", "dil_p": 0.4, "nitq_s": 0.0, "soz": 0}
+        for xid in ("a1", "b2", "c3", "d4"):
+            q = Q.qrup(x(xid, tur="x", qol="orijinal"), sessiz, env={})
+            self.assertEqual((q["grup"], q["qol"]), (3, "orijinal"), xid)
+            self.assertIn("əl ilə seçilmiş qol", q["sebeb"])
+        xarici = {**danisiq("en", p=0.95, s=12.0, soz=30), "e_nitq_s": 11.0, "e_soz": 29}
+        self.assertEqual(Q.qrup(x("a1", tur="x", qol="orijinal"), xarici, env={})["qol"], "altyazi", "qrup 2: orijinal səs + yazı (tərcümə qaydası qalır)")
+        self.assertEqual(Q.qrup(x("a1", tur="x", qol="oxunus"), sessiz, env={})["qol"], "oxunus")
+        self.assertEqual(Q.qrup(x("a1", tur="hava", qol="orijinal"), sessiz, env={})["qol"], "oxunus", "xidmət videosu dəyişmir")
+
     def test_switches(self):
         self.assertEqual(Q.qrup(x(), danisiq("az"), env={"VIDEO_SES_QRUP": "0"})["qol"], "oxunus")
         for i in range(10):
