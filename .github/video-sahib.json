@@ -63,7 +63,8 @@
    "movzu": "gundelik",
    "dur": 14,
    "tr": true,
-   "qeyd": "«Kaynak: IG/akhan.auto» yazısı örtülməlidir. Kadrda azyaşlı var — öz qaydamız."
+   "qeyd": "«Kaynak: IG/akhan.auto» yazısı örtülməlidir. Kadrda azyaşlı var — öz qaydamız.",
+   "dayan": "sahibin cavabı gözlənilir: azyaşlı qapısı 0,47 ≥ 0,45 (iş 46721145018), koordinator 2026-12-01"
   },
   {
    "id": "2127422874570874967",
@@ -179,6 +180,21 @@
    "dur": 103.1,
    "tr": false,
    "qeyd": "Türkiyə mövzusu deyil — usta özbəkdir (türk hesabı paylaşıb)."
+  },
+  {
+   "id": "2127477400355422401",
+   "a": "CollinRugg",
+   "n": "Collin Rugg",
+   "u": "https://video.twimg.com/amplify_video/2127456784017436672/vid/avc1/640x360/oTJG7KuZ4gNmQZQJ.mp4?tag=29",
+   "t": "2026-11-30T18:58:33+00:00",
+   "v": 2803494,
+   "m": "xeber",
+   "c": "Məktəbəqədər təhsil müəllimi Rachel insanların ərəb adlarına və mədəniyyətinə qarşı irqçi münasibətini tənqid edib.",
+   "movzu": "danisiq",
+   "dur": 74.3,
+   "tr": false,
+   "qeyd": "Sahibin əvvəlki seçimi (Ms. Rachel). Başlıq paylaşımçının şərhini yox, danışığın özünü deməlidir; böhtan riski olan başlıq getmir. Mətn danışıqdan yenidən yazılır.",
+   "dayan": "koordinator altyazılı kadr vərəqini (0–68 s) görənə qədər — audit-sosial #603 sınağı, 2026-12-02"
   }
  ]
 }

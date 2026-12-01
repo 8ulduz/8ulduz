@@ -15,7 +15,11 @@ const it = (id, o = {}) => ({ id: String(id), a: "Rainmaker1973", n: "Massimo", 
 
 test("sahib queue file: every item carries what the X path needs, an Azerbaijani neutral explanation, a topic and a length; shipped by the sparse checkout", () => {
   const j = JSON.parse(fs.readFileSync(path.join(root, ".github", "video-sahib.json"), "utf8")), D = dil();
-  assert.equal(j.items.length, 14);
+  assert.equal(j.items.length, 15, "14 video + Ms. Rachel (sahibin əvvəlki seçimi, 2026-12-02)");
+  // Ms. Rachel: koordinator altyazılı kadr vərəqini görənə qədər dayandırılıb; başlıqda paylaşımçının çərçivəsi yoxdur.
+  const rachel = j.items.find(x => x.id === "2127477400355422401");
+  assert.match(rachel.dayan, /kadr vərəqi/);
+  assert.doesNotMatch(rachel.c, /islamlaş|xristian fəal/);
   const ids = new Set();
   for (const x of j.items) {
     assert.match(x.id, /^\d{5,25}$/); assert.ok(!ids.has(x.id), `təkrar ${x.id}`); ids.add(x.id);
@@ -67,6 +71,11 @@ test("sahib queue: file order, posted items out, a failed try waits an hour, thr
   assert.equal(bos.item, null);
   assert.match(bos.sebeb, /1 video gözləyir — 5: mövzu «polis» — dalbadal getmir/);
   assert.deepEqual(VD.sahibNovbe({}, NOW, { items: [] }), { item: null, qalan: 0, sebeb: "" });
+  // dayan: növbədə qalır, sınanmır, cəhd sayılmır.
+  const d = VD.sahibNovbe({}, NOW, { items: [it(7, { dayan: "sahibin cavabı gözlənilir" })] });
+  assert.deepEqual([d.item, d.qalan], [null, 1]);
+  assert.match(d.sebeb, /7: dayandırılıb — sahibin cavabı gözlənilir/);
+  assert.match(JSON.parse(fs.readFileSync(path.join(root, ".github", "video-sahib.json"), "utf8")).items.find(x => x.id === "2127752929318993967").dayan, /sahibin cavabı/, "Muş dayandırılıb");
 });
 
 test("sahib queue: the X path takes the item with our explanation even when it is not in data/reels.json — manual arm, second sentence from the frames, old rejection trace not read", async () => {
@@ -217,7 +226,7 @@ test("owner's picks: a temporary failure (Gemini quota, download) is retried wit
   assert.equal(YT.pilleOf({ kind: "x", sahib: 1 }), 1);
   assert.equal(YT.pilleOf({ kind: "x" }), 2);
   const tk = fs.readFileSync(path.join(root, ".github", "scripts", "tiktok.cjs"), "utf8");
-  assert.match(tk, /\.includes\(m\.kind\) && !m\.qaynar && !m\.sahib && !m\.sinaq && env\.TIKTOK_DUSTUR !== "0"/);
+  assert.match(tk, /\.includes\(m\.kind\) && !m\.qaynar && !m\.sahib && !m\.sinaq && !opt\.el && env\.TIKTOK_DUSTUR !== "0"/);
 });
 
 // 01.12, 19:22 (iş 46721145018): jurnala «bu dövrədə … video alınmadı» yazılırdı, əsl səbəb («kadr cümləsi alınmadı (Gemini cavab vermir)»)
@@ -230,4 +239,51 @@ test("sahib queue: the specific skip line is the reason, not the generic end-of-
   assert.equal(state.sq[ilk.id].n, undefined, "cəhd sayılmır");
   assert.match(state.sq[ilk.id].gec, /kadr cümləsi alınmadı \(Gemini cavab vermir\)/);
   assert.ok(logs.some(s => /müvəqqəti xəta \(cəhd sayılmır\).*kadr cümləsi alınmadı/.test(s)), logs.join(" | "));
+});
+
+// Koordinator, 2026-12-01: Oklahoma (iş 46717757156) YouTube və TikTok-a getmədi (#597-dən əvvəl) — hazır videonu sonradan göndərmə yolu.
+test("re-post: video-yeniden.yml takes another run's finished video; YOUTUBE_EL/TIKTOK_EL drop age, rhythm, gap and the TikTok formula but keep the caps", () => {
+  const Y = require("../.github/scripts/youtube.cjs"), T = require("../.github/scripts/tiktok.cjs");
+  assert.equal(Y.options({ YOUTUBE_EL: "1" }).el, true);
+  assert.equal(Y.options({}).el, false);
+  assert.equal(T.options({ TIKTOK_EL: "1" }).el, true);
+  const yt = fs.readFileSync(path.join(root, ".github", "scripts", "youtube.cjs"), "utf8"), tk = fs.readFileSync(path.join(root, ".github", "scripts", "tiktok.cjs"), "utf8");
+  assert.match(yt, /if \(!m\.sinaq && !opt\.el && now - at > opt\.maxAgeH \* 3600e3\)/);
+  assert.match(yt, /\(opt\.el \? "" : atlaReason\(m, opt\)\) \|\| hesabReason\(m, env, state\.dur\)/, "siqnal dayanması qalır");
+  assert.match(yt, /pille: opt\.el \? 0 : pilleOf\(m\)/, "pillə 0: ritm yox, kanalın həddi qalır");
+  assert.match(tk, /if \(!m\.sinaq && !opt\.el && \(now - at > opt\.maxAgeH \* 3600e3\)\)/);
+  assert.match(tk, /if \(!v\.m\.sinaq && !opt\.el && lastAgo < opt\.minGapMin\)/);
+  assert.match(tk, /if \(day\.length >= opt\.maxDay\)/, "gündəlik hədd qalır");
+  const wf = fs.readFileSync(path.join(root, ".github", "workflows", "video-yeniden.yml"), "utf8");
+  assert.match(wf, /workflow_dispatch:/); assert.doesNotMatch(wf, /schedule:|pull_request:/, "yalnız əl ilə");
+  assert.match(wf, /actions: read/);
+  assert.equal(wf.split("run-id: ${{ inputs.run_id }}").length, 3);
+  assert.match(wf, /YOUTUBE_EL: '1'/); assert.match(wf, /TIKTOK_EL: '1'/);
+  assert.match(wf, /group: youtube\n/); assert.match(wf, /group: tiktok\n/);
+});
+
+// Koordinator, 2026-12-02 (Ms. Rachel: iş 46733544924 keçdi, 46734420741 «deyilən hadisə kadrlarda görünmür (Videoda yalnız müsahibə
+// verən şəxslər görünür…)»): danışıq videosunda hadisə danışığın özüdür — sual dəqiqləşir, qapı yumşalmır.
+test("X frame check: a speech video asks whether the speaker is seen and whether the title and text are in the speaker's words (transcript given)", async () => {
+  const p = VD.xKadrPromptOf("Rachel uşaqlara fərqli münasibəti tənqid edib.", 8, dil(), false, "As a preschool teacher I have seen children treated differently because of their names.");
+  assert.match(p, /Bu DANIŞIQ videosudur/);
+  assert.match(p, /kadrlarda danışan şəxs görünür[\s\S]*VƏ başlıqla mətndə deyilən hər şey aşağıdakı\s+danışığın yazısında var/);
+  assert.match(p, /"gorunur": false — kadrlarda danışan görünmür[\s\S]*danışığın yazısında olmayan iddia/);
+  assert.doesNotMatch(p, /mətndə deyilən hadisə kadrlarda açıq görünür/);
+  assert.match(p, /Danışığın yazısı \(orijinal dildə\): As a preschool teacher/);
+  assert.match(p, /"qan": true/, "qalan qapılar eynidir");
+  const adi = VD.xKadrPromptOf("İt qoyunları sürür.", 8);
+  assert.match(adi, /mətndə deyilən hadisə kadrlarda açıq görünür/);
+  assert.doesNotMatch(adi, /DANIŞIQ|Danışığın yazısı/);
+  // xKadrYoxla: out.danisiq_yazi sualın içinə gedir (xHazirla qoyur, xeber.json-a yazılmır).
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "dan-"));
+  fs.writeFileSync(path.join(dir, "menbe.mp4"), "x");
+  const sorgu = [];
+  const f = async (u, o) => { if (/models\?pageSize/.test(u)) return { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) };
+    sorgu.push(JSON.parse(o.body).contents[0].parts[0].text); return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify({ gorunur: true, sebeb: "" }) }] } }] }) }; };
+  await VD.xKadrYoxla({ metn: "paylasim", gorunti: true, text: "Məktəbəqədər təhsil müəllimi Rachel uşaqlara adlarına görə fərqli münasibəti tənqid edib. O, hər uşağın sinifdə özünü xoş qarşılanmış hiss etməli olduğunu deyib.", danisiq_yazi: "children treated differently", menbeVideo: { file: "menbe.mp4" } },
+    { dir, env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: f, log: () => {}, deps: { kadrlar: () => [Buffer.from("jpg")] } });
+  assert.ok(sorgu.some(t => /Danışığın yazısı \(orijinal dildə\): children treated differently/.test(t)), sorgu.join(" | ").slice(0, 300));
+  const vd = fs.readFileSync(path.join(root, ".github", "scripts", "video-dunya.cjs"), "utf8");
+  assert.match(vd, /if \(m\.danisiqYazi\) out\.danisiq_yazi = m\.danisiqYazi;[\s\S]{0,200}delete out\.danisiq_yazi;/);
 });

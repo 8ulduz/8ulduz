@@ -1,0 +1,141 @@
+name: Videonu sonradan YouTube və TikTok-a göndər
+# Koordinator, 2026-12-01 (sahib: «Növbə ilə bütün hesablarda paylaşılar»): Facebook/Instagram-a gedib YouTube və ya TikTok-a getməyən hazır
+# video (məs. Oklahoma iti, iş 46717757156 — iş #597-dən əvvəl idi) sonradan göndərilir. Video yenidən hazırlanmır: sosial-video işinin
+# «video-xeber» artefaktı (video.mp4 + video.json) götürülür. Bu, operatorun qərarıdır (YOUTUBE_EL / TIKTOK_EL): yaş, növün ötürülməsi,
+# növbə ritmi, ara və TikTok düsturu gözlənmir; kanalın/hesabın gündəlik həddi, təkrar yoxlaması (eyni fayl, eyni başlıq), YouTube siqnal
+# dayanması, saytın qaydası və yad video yoxlaması qalır. Vəziyyət (yüklənənlər, TikTok tokeni) adi işlərlə eyni keşdədir, eyni növbə
+# qrupu ilə (youtube, tiktok) — iki iş eyni anda yazmır. Artefakt 3 gün saxlanır (sosial-video.yml retention-days).
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'sosial-video işinin nömrəsi (actions/runs/<nömrə>) — onun hazır videosu göndərilir'
+        type: string
+        required: true
+      sebeke:
+        description: 'Hara göndərilsin'
+        type: choice
+        options: [hamisi, youtube, tiktok]
+        default: hamisi
+
+permissions:
+  contents: read
+  actions: read   # başqa işin artefaktını endirmək üçün
+
+jobs:
+  youtube:
+    if: github.ref == 'refs/heads/main' && inputs.sebeke != 'tiktok'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: youtube
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/scripts/youtube.cjs
+            .github/scripts/video-dil.cjs
+            .github/video-dil/
+            .github/scripts/topics.cjs
+            assets/app.js
+            assets/content-policy.js
+            data/reels.json
+          sparse-checkout-cone-mode: false
+      - name: Yüklənənlərin siyahısı
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .youtube
+          key: youtube-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: youtube-state-
+      - name: Videonu al (iş ${{ inputs.run_id }})
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: video-xeber
+          path: youtube-in
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Yüklə (əl ilə)
+        env:
+          YOUTUBE_EL: '1'
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          VIDEO_MENBE: ${{ vars.VIDEO_MENBE }}
+          YOUTUBE: ${{ vars.YOUTUBE }}
+          YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY }}
+          YOUTUBE_MAX_DAY: ${{ vars.YOUTUBE_MAX_DAY }}
+          YOUTUBE_NOTIFY: ${{ vars.YOUTUBE_NOTIFY }}
+          HESAB_YOUTUBE: ${{ vars.HESAB_YOUTUBE }}
+          HESAB_YOUTUBE_ACIQ: ${{ vars.HESAB_YOUTUBE_ACIQ }}
+          YOUTUBE_ACIQ: ${{ vars.YOUTUBE_ACIQ }}
+          YOUTUBE_KANAL_HEDD: ${{ vars.YOUTUBE_KANAL_HEDD }}
+          YOUTUBE_SERH: ${{ vars.YOUTUBE_SERH }}
+        run: node .github/scripts/youtube.cjs post youtube-in
+      - name: Saxla
+        if: always()
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .youtube
+          key: youtube-state-${{ github.run_id }}-${{ github.run_attempt }}
+
+  tiktok:
+    if: github.ref == 'refs/heads/main' && inputs.sebeke != 'youtube'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: tiktok
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/scripts/tiktok.cjs
+            .github/scripts/video-dil.cjs
+            .github/video-dil/
+            .github/scripts/topics.cjs
+            assets/app.js
+            assets/content-policy.js
+            data/reels.json
+          sparse-checkout-cone-mode: false
+      - name: Token və paylaşılanlar (şifrəli)
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .tiktok
+          key: tiktok-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: tiktok-state-
+      - name: Videonu al (iş ${{ inputs.run_id }})
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: video-xeber
+          path: tiktok-in
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Paylaş (əl ilə)
+        env:
+          TIKTOK_EL: '1'
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK: ${{ vars.TIKTOK }}
+          TIKTOK_MODE: ${{ vars.TIKTOK_MODE }}
+          TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY }}
+          HESAB_TIKTOK: ${{ vars.HESAB_TIKTOK }}
+          TIKTOK_INTERACTIONS: ${{ vars.TIKTOK_INTERACTIONS }}
+          TIKTOK_MAX_DAY: ${{ vars.TIKTOK_MAX_DAY }}
+          TIKTOK_BRAND_ORGANIC: ${{ vars.TIKTOK_BRAND_ORGANIC }}
+          TIKTOK_BRANDED_CONTENT: ${{ vars.TIKTOK_BRANDED_CONTENT }}
+        run: node .github/scripts/tiktok.cjs post tiktok-in
+      - name: Saxla
+        if: always()
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .tiktok
+          key: tiktok-state-${{ github.run_id }}-${{ github.run_attempt }}
