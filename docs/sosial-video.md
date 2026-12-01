@@ -656,6 +656,23 @@ Azərbaycan hadisəsində ən böyük hissə aşkarlamadır, onun da səbəbi i�
 - **Gözlənilən təsir:** kor pəncərə ~0 (gözləyən işə keçid ~5–15 s). Azərbaycan hadisəsinin aşkarlaması median ~0,5–1 dəq, cəmi ~4 dəq. Hazırlığın alt həddi (montaj ≥ ~40 s, Instagram ~38 s) qalır.
 - **Söndürmə:** `VIDEO_NOVBE=0` — əvvəlki kimi bir növbə («main»), vəziyyət işin sonunda keşə («Siyahını saxla»).
 
+### Dünya/X aşkarlaması (2026-12-01; hədəf ≤ 10 dəq)
+
+Koordinator: «dünya/X-də aşkarlama median 113 dəq — bu, Azərbaycan hadisəsindən 16 dəfə yavaşdır. Səbəbi ölç». Ölçü, 1 dekabr səhəri:
+
+| Video | Dərc → seçim | Necə gəldi |
+|---|---|---|
+| Dünya (2 video) | 11 və 21 dəq | dünya səhifələri 120 s-dən bir oxunur |
+| X (4 video) | 114–181 dəq | tvit → main-in `data/reels.json`-u 26–126 dəq, siyahı → seçim daha 49–90 dəq |
+
+X-in gecikməsinin hissələri:
+- **X yazıçısı** (`x_yazici.py`, `x-yazici.yml`) 20 dəqiqədən bir işləyir və bir işdə ən çox baxılan 12 videonu seçir (son 6 saat). Təzə videonun baxışı azdır, seçilmək üçün baxış yığmalıdır. Bu iş saytın Videolentini də qurur.
+- **Yayım.** Siyahı canlı kanala (live budağı) dəqiqədə bir, main-ə ~10 dəqiqədən bir düşür.
+- **İsti iş** siyahını checkout-dan işin başında alırdı və 50 dəqiqə yeniləmirdi.
+- **Növbə.** Dünya/X payı saatda 1-dir (düstur), yerini gözləyir.
+
+**Birinci addım** (`reelsTezele`): isti iş X siyahısını `VIDEO_REELS_TEZELE_S` (60) saniyədən bir canlı kanaldan (dəqiqə yolu), alınmasa main-dən təzələyir. Yalnız daha təzə nüsxə (`updatedAt`) yazılır. Siyahıya yeni düşən təzə video (`DX_YAS_DEQ` daxilində) ilk görünməsini (`state.gs`) dərhal alır: aşkarlama artıq siyahıya düşmə anıdır, növbənin gözləməsi «gözləmə»yə düşür. Söndürmə: `VIDEO_REELS_TEZELE=0`.
+
 ### Qayda (`social.cjs` `tezeOptions`, `yasDeq`, `tezlik`)
 
 | | Azərbaycan hadisəsi (sayt xəbəri, qaynar, yerli kanal) | Dünya, X |

@@ -836,6 +836,33 @@ test("isti iş: the feed is refreshed from main during the warm job (the live mi
   assert.equal(JSON.parse(fs.readFileSync(file, "utf8")).articles.length, 2, "köhnə fayl qalır");
 });
 
+// Dünya/X aşkarlaması (koordinator, 2026-12-01: median 113 dəq, hədəf ≤ 10): isti iş X siyahısını işin başında alırdı və 50 dəqiqə yeniləmirdi.
+test("isti iş: the X list (data/reels.json) is refreshed every minute from the live minute channel (main as fallback), never with an older copy; new fresh videos get their first sighting", async () => {
+  const VD = require("../.github/scripts/video-dunya.cjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "reels-")), file = path.join(dir, "reels.json"), now = Date.parse("2026-12-01T09:40:30Z");
+  fs.writeFileSync(file, JSON.stringify({ updatedAt: "2026-12-01T09:00:00+00:00", items: [{ id: "111111", t: "2026-12-01T08:00:00Z" }] }));
+  const canli = { updatedAt: "2026-12-01T09:38:58+00:00", items: [{ id: "111111", t: "2026-12-01T08:00:00Z" }, { id: "222222", t: "2026-12-01T09:35:00Z" }, { id: "333333", t: "2026-11-30T09:00:00Z" }] };
+  const asked = [], logs = [], state = { gs: { [VD.xId("111111")]: 1 } };
+  const j = await SV.reelsTezele(file, { env: {}, now, state, log: s => logs.push(s), fetch: async u => { asked.push(u); return { ok: true, json: async () => canli }; } });
+  assert.equal(asked[0], `https://raw.githubusercontent.com/8ulduz/8ulduz/live/m/${Math.floor(now / 60e3) - 1}/reels.json`, "dəqiqə yolu (budaq yolu 5 dəq keşlənir)");
+  assert.equal(j.items.length, 3);
+  assert.equal(JSON.parse(fs.readFileSync(file, "utf8")).updatedAt, canli.updatedAt);
+  assert.deepEqual(state.gs, { [VD.xId("111111")]: 1, [VD.xId("222222")]: Math.floor(now / 1000) }, "yalnız DX_YAS_DEQ-dən təzə yeni video; köhnə ilk görünmə dəyişmir");
+  assert.ok(logs.some(s => /X siyahısı təzələndi \(canlı kanal, dəqiqə; 3 video, 1 yeni təzə\)/.test(s)), logs.join(" | "));
+  // Daha köhnə və ya eyni nüsxə yazılmır; canlı kanal alınmasa main.
+  assert.equal(await SV.reelsTezele(file, { env: {}, now, fetch: async () => ({ ok: true, json: async () => ({ ...canli, updatedAt: "2026-12-01T09:30:00+00:00" }) }) }), null);
+  assert.equal(JSON.parse(fs.readFileSync(file, "utf8")).updatedAt, canli.updatedAt);
+  const sira = [];
+  await SV.reelsTezele(file, { env: {}, now, fetch: async u => { sira.push(u.replace(/^https:\/\/raw\.githubusercontent\.com\/8ulduz\/8ulduz\//, "")); return /\/main\//.test(u) ? { ok: true, json: async () => ({ ...canli, updatedAt: "2026-12-01T09:39:30+00:00" }) } : { ok: false }; } });
+  assert.deepEqual(sira, [`live/m/${Math.floor(now / 60e3) - 1}/reels.json`, "live/data/reels.json", "main/data/reels.json"]);
+  assert.equal(JSON.parse(fs.readFileSync(file, "utf8")).updatedAt, "2026-12-01T09:39:30+00:00");
+  assert.equal(await SV.reelsTezele(file, { env: { VIDEO_REELS_TEZELE: "0" }, now, fetch: async () => { throw new Error("sorğu olmamalıdır"); } }), null);
+  // Seçim dövrəsində: dəqiqədə bir, X videosunun seçimindən əvvəl.
+  const sv = read(".github/scripts/sosial-video.cjs"), dovr = sv.slice(sv.indexOf('if (cmd === "sec") {'), sv.indexOf('if (cmd === "real") {'));
+  assert.ok(dovr.includes("reelsTezele(VD.REELS, { now: t, state, log: yaz })") && dovr.indexOf("reelsTezele(") < dovr.indexOf("ortukluSec(args"));
+  assert.match(dovr, /VIDEO_REELS_TEZELE_S, 60/);
+});
+
 // Daimi mərhələ ölçüsü (koordinator, 2026-12-01): namizədin ilk görünməsi (state.gs) və paylaşımda üç hissə.
 test("mərhələ ölçüsü: a candidate's first sighting is kept (not overwritten), the state keeps it, and posting splits the delay into detection, waiting and preparation", async () => {
   const st = SV.readState("/yoxdur", NOW);
