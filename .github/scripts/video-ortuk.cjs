@@ -15,7 +15,7 @@
 const fs = require("fs"), path = require("path"), { spawnSync } = require("child_process");
 
 const TIPLER = ["loqo", "su_nisani", "altyazi", "zolaq", "kanal_adi"];
-const H = { fw: 160, say: 12, kenar: 24, davam: 0.9, std: 10, hereket: 5, kenarPay: 0.22, kicik: 0.04, boyuk: 0.12, merkezBoyuk: 0.03, zolaqH: 0.14, statikMax: 4 };
+const H = { fw: 160, say: 12, kenar: 24, davam: 0.9, std: 10, hereket: 5, kenarPay: 0.22, kicik: 0.04, boyuk: 0.12, merkezBoyuk: 0.03, zolaqH: 0.14, zolaqMax: 0.3, zolaqSahe: 0.25, statikMax: 4 };
 
 // --- (a) Statik örtük: kadrlar (boz, fw×fh, n ədəd) → normallaşmış qutular [{ x0, y0, x1, y1, tip: "statik" }] -----------------
 function statikQutular(frames, fw, fh, o = H) {
@@ -224,9 +224,11 @@ function birlesdir(gem = [], st = []) {
 // korlayır, kəsim isə üzü kəsər — klip götürülmür. Hədd: qutunun ≥ UZ_PAY-ı üzün üstündədir.
 const UZ_PAY = 0.2;
 const kesisme = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+// Üzün üstündə: kəsişmə qutunun və ya ÜZÜN sahəsinin UZ_PAY-ı qədərdir (2026-12-01, iş 46637852479 — kadrın 77%-ni tutan «altyazi» qutusu
+// üzü tam örtürdü, amma kəsişmə qutunun öz sahəsinə görə kiçik idi və «üzün üstündə deyil» sayıldı).
 function uzUstunde(b, uzler = []) {
   const a = sahe(b);
-  return a > 0 && uzler.some(u => kesisme(b, u) / a >= UZ_PAY);
+  return a > 0 && uzler.some(u => { const k = kesisme(b, u), au = sahe(u); return k / a >= UZ_PAY || (au > 0 && k / au >= UZ_PAY); });
 }
 // uzler === null: üzlər bilinmir (Gemini cavab vermədi, cavab pozuldu) — ehtiyat həndəsə: kadrın orta-yuxarı hissəsinə (üz adətən oradadır)
 // düşən, kadrın ≥ 1%-ni tutan yama riskdir, klip götürülmür.
@@ -242,6 +244,9 @@ function qerar(qutular, uzler = []) {
     const a = sahe(b), cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2, en = b.x1 - b.x0, hund = b.y1 - b.y0;
     const zolaq = b.tip === "altyazi" || b.tip === "zolaq" || en >= 0.6;
     if (zolaq) {
+      // Kadrın böyük hissəsini tutan «zolaq/altyazı» qutusu (2026-12-01, iş 46637852479 «Bal yarmarkası»: Gemini altyazını y 0–0,82 kimi
+      // verdi, panel bütün kadrı tünd rəngə boyadı, video qara ekranla getdi) — tapma səhvdir və ya təmizləmə görüntünü örtür: klip götürülmür.
+      if (hund > H.zolaqMax || a > H.zolaqSahe) return { redd: `${b.tip} kadrın ${Math.round(a * 100)}%-ni tutur (hündürlük ${Math.round(hund * 100)}%) — təmizləmə görüntünü örtər` };
       if (hund > H.zolaqH && b.y1 < 0.55) return { redd: `${b.tip} kadrın ortasında, hündür (${Math.round(hund * 100)}%) — təmizləmək görüntünü korlayır` };
       sil.push({ ...b, zolaq: true });
       continue;
@@ -555,6 +560,31 @@ async function onYoxla(file, plan, dur, { env = process.env, fetch: f = globalTh
   return await yoxla(file, { env, fetch: f, log, vaxtlar, prompt: ON_PROMPT, bizim: [], deps: { ...deps, kadrlar } });
 }
 
+// Qara/donmuş kadr qapısı. meta: video.json. Görüntüsüz video (tünd kart; klip, şəkil yoxdur) yoxlanmır — onun fonu qəsdən tünddür.
+// Klip hissəsi: 0 … klipSon (hadisə klipi) və ya sonluğun başlanğıcı; yuxarı 1000 px (blok aşağıdadır). Qaytarır { gecmir } | { izah }.
+const QARA_PAY = 0.2;
+function qaraDonmus(file, meta, { run = (c, a) => spawnSync(c, a, { encoding: "utf8", maxBuffer: 64 << 20, timeout: 300000 }) } = {}) {
+  if (process.env.VIDEO_QARA === "0") return {};
+  if (!(meta?.menbeVideo || meta?.klip > 0 || meta?.sekil > 0)) return {};
+  const d = Number(meta?.duration) || 0, T = Math.round(Math.min(d, Number(meta?.klipSon) > 0 ? Number(meta.klipSon) : Number(meta?.outroAt) > 0 ? Number(meta.outroAt) : d - 3.5) * 100) / 100;
+  if (!(T > 2)) return {};
+  const r = run("ffmpeg", ["-hide_banner", "-nostats", "-t", T.toFixed(2), "-i", file, "-an", "-vf", "crop=1080:1000:0:0,blackdetect=d=0.5:pic_th=0.92:pix_th=0.08,freezedetect=n=0.002:d=1.5", "-f", "null", "-"]);
+  return qaraHokm(String(r?.stderr || ""), T);
+}
+// ffmpeg-in jurnalı → hökm (test edilir).
+function qaraHokm(log, T) {
+  const sum = re => [...log.matchAll(re)].reduce((a, m) => a + (Number(m[1]) || 0), 0);
+  const qara = sum(/black_duration:\s*([\d.]+)/g), donmus = sum(/freeze_duration:\s*([\d.]+)/g);
+  // freezedetect-in son (bağlanmamış) donması: freeze_start var, freeze_end yoxdur — klipin sonuna qədər.
+  const acik = [...log.matchAll(/freeze_start:\s*([\d.]+)/g)].length > [...log.matchAll(/freeze_end:\s*([\d.]+)/g)].length
+    ? Math.max(0, T - Number([...log.matchAll(/freeze_start:\s*([\d.]+)/g)].at(-1)[1])) : 0;
+  const qaraAcik = [...log.matchAll(/black_start:\s*([\d.]+)/g)].length > [...log.matchAll(/black_end:\s*([\d.]+)/g)].length
+    ? Math.max(0, T - Number([...log.matchAll(/black_start:\s*([\d.]+)/g)].at(-1)[1])) : 0;
+  const q = qara + qaraAcik, dn = donmus + acik, pay = Math.min(1, (q + dn) / T);
+  const izah = `klip hissəsi ${T.toFixed(1)} s: qara ${q.toFixed(1)} s, donmuş ${dn.toFixed(1)} s — ${Math.round(pay * 100)}%`;
+  return pay > QARA_PAY ? { gecmir: `qara/donmuş kadr ${izah} (hədd ${QARA_PAY * 100}%)`, pay } : { izah, pay };
+}
+
 function qapiVaxtlari(meta, bizim) {
   const sonluq = (bizim || []).filter(b => b.stil === "Outro").map(b => b.t0);
   const d = Number(meta?.duration) || 30, son = Number(meta?.outroAt) || (sonluq.length ? Math.min(...sonluq) : d - 3);
@@ -613,6 +643,15 @@ async function main() {
   if (!bizim?.length) { bizim = undefined; console.log("video: yad örtük yoxlaması — video.ass yoxdur, bizim yazılar bilinmir: Gemini hökmü ilə"); }
   // Kadrlar sonluqdan əvvəl (mənbənin görüntüsü): video.json-da outroAt yoxdur, sonluğun başlanğıcı ASS-dəndir. Əvvəl son kadr (d − 3)
   // çox vaxt sonluğa düşürdü: orada mənbə görünmür, Gemini bizim böyük loqonu «nişan» saydı (iş 46288789629, 2026-11-29).
+  // Qara/donmuş kadr (koordinator, 2026-12-01; sahib: «Bal yarmarkası qara ekrandır» — iş 46637852479, Patrul.az reel; 9 kadrın hamısı
+  // qara idi, yalnız bizim blok görünürdü, OCR qapısı keçdi — qara kadrda yad yazı yoxdur). Gemini-siz: klip hissəsinin (sonluqdan əvvəl)
+  // yuxarı tərəfi (bizim blokdan yuxarı) ffmpeg blackdetect + freezedetect ilə; qara və donmuş kadrın payı QARA_PAY-dan çoxdursa video getmir.
+  const qd = qaraDonmus(a1, meta);
+  if (qd.gecmir) {
+    console.log(`::error::video: kadr qapısı — ${qd.gecmir}; video heç bir şəbəkəyə getmir`);
+    out("ok", "0"); process.exitCode = 1; return;
+  }
+  if (qd.izah) console.log(`video: kadr qapısı — keçdi (${qd.izah})`);
   const vaxtlar = qapiVaxtlari(meta, bizim);
   // Sərt qapı (qadaga.cjs; koordinator, 2026-12-01): hazır videonun eyni kadrları (örtük kadrı daxil) Decision API ilə — azyaşlıya
   // zorakılıq, çılpaqlıq/cinsi məzmun. Bütün yolların (şəkilli video, birləşmiş hesab yoxlaması da) son sığortasıdır. Şübhədə video
@@ -642,5 +681,5 @@ async function main() {
 }
 
 module.exports = { birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
-  OCR_PROMPT, YOXLA_OCR, assYazilar, tutusdur, qapiVaxtlari, qatla, sozler, yaxin };
+  OCR_PROMPT, YOXLA_OCR, assYazilar, tutusdur, qapiVaxtlari, qatla, sozler, yaxin, qaraDonmus, qaraHokm, QARA_PAY };
 if (require.main === module) main().catch(e => { console.error(`video-ortuk: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });
