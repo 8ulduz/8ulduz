@@ -14,6 +14,7 @@ on:
       - .github/scripts/qaynar-hesabat.cjs
       - .github/workflows/qaynar-hesabat.yml
       - .github/scripts/ig-artim.cjs
+      - .github/workflows/ig-izleyici.yml
       - tests/ig-artim.test.cjs
 
 permissions:
@@ -38,6 +39,7 @@ jobs:
             tests/video-qaynar.test.cjs
             tests/ig-artim.test.cjs
             .github/workflows/qaynar-hesabat.yml
+            .github/workflows/ig-izleyici.yml
             tests/fixtures/video-besiktas.json
           sparse-checkout-cone-mode: false
       - name: Test (Instagram artımı)
