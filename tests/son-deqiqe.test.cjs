@@ -234,3 +234,23 @@ test("son-dəqiqə: a card with neither picture nor summary puts a big title in 
   assert.match(SD.kartHtml(post, "lent"), /\.wrap\{[^}]*justify-content:center/);
   assert.match(SD.kartHtml({ ...post, sum: "Yanğın söndürülüb, xəsarət alan yoxdur." }, "lent"), /h1\{font-size:67px/, "xülasə varsa adi ölçü");
 });
+
+test("son-dəqiqə: the headline must read as an event (past-tense event verb or event noun); features, slogans, interviews, court and follow-up stories are not cards", () => {
+  for (const t of ["Azərbaycanda palçıq vulkanı püskürdü - Video", "Lökbatanda topun ardınca qaçan uşaq həyatını itirib - VİDEO", "Məktəbin önündə arvadını və özünü öldürdü - VİDEO",
+    "Bakıda çay evində QANLI DAVA: ölən və yaralananlar var", "Azərbaycan millisinin üzvləri qızıl medal qazanıblar", "Bakıda Yeni il hazırlığı bədbəxt hadisə ilə nəticələnib, xəsarət alan var",
+    "\"Naxçıvandan gəlmişik, dağıdacağıq\" sözləri ilə yadda qalan qazi vəfat etdi - Video", "“Qarabağ” “Sumqayıt”ı məğlub edib", "Azərbaycan millisi Şimali Makedoniyaya məğlub oldu"]) assert.ok(SD.hadiseQurulus(t), t);
+  for (const t of ["“Əlbəttə, hərbçi!” – Bir ömrün ən doğru seçimi", "Maraqlar toqquşmasına yol verən vəzifəli şəxslər vəzifədən azad edilə bilər", "Azərbaycanda yenidən vulkan püskürməsi ola bilər"]) assert.ok(!SD.hadiseQurulus(t), t);
+  for (const t of ["Ağstafadakı qəzada xəsarət alanların son vəziyyəti", "İspaniyada siyasi zəlzələ: Sançes partiya liderliyindən getdi", "Daşqın Eldarın romanı çap olundu", "“PAŞA Sığorta” mənzildə baş verən yanğının zərərini qarşılayıb",
+    "Kolumbiyada qubernatorluq binası yaxınlığında partlayış – 23 nəfər yaralanıb", "Sudanın cənub-şərqində dron zərbələri nəticəsində 19 dinc sakin ölüb"]) assert.equal(SD.vacib(t), "", t);
+});
+
+test("son-dəqiqə: the same kind of event in the same place within 6 hours is one card (Baku 3 h); a natural disaster at most once in 2 hours", () => {
+  const st = bos(), a = xeber("Kürdəmirdə ağır qəzada xəsarət alan var");
+  const s = SD.secim([a], NOW, st, o());
+  st.posts.push({ t: NOW - 5 * 3600e3, id: a.id, topic: null, yer: SD.yer(s.post.title), nov: s.post.nov });
+  assert.ok(!SD.secim([xeber("Kürdəmirdə maşınlar toqquşdu - Xəsarət alan var")], NOW, st, o()).post, "5 saat sonra davam");
+  st.posts[0].t = NOW - 7 * 3600e3;
+  assert.ok(SD.secim([xeber("Kürdəmirdə maşınlar toqquşdu - Xəsarət alan var")], NOW, st, o()).post, "7 saat sonra yeni hadisə ola bilər");
+  const z = bos(); z.posts.push({ t: NOW - 3600e3, id: "z", topic: null, yer: "meksi", nov: "felaket" });
+  assert.ok(!SD.secim([xeber("Şamaxı-Ağsu sərhədində zəlzələ olub")], NOW, z, o()).post, "fəlakət 2 saatda bir");
+});
