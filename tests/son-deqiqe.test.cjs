@@ -310,6 +310,12 @@ test("son-dəqiqə: hard gate (coordinator 2026-12-01, Instagram removal): child
   const m = await run(xeber("Lənkəranda iki avtomobil toqquşub", { summary: "Qəza yerində mübahisə olub. Sürücü azyaşlı sərnişini döyüb." }), fakeNet());
   assert.match(m.log, /keçmədi — sərt qapı: xəbər uşaqlara zorakılıq haqqındadır \(«azyaşlı» \+ «döyüb»\): Lənkəranda/);
   assert.equal(m.calls.length, 0); assert.equal(m.r.state.posts.length, 0); assert.equal(gun(m.r), 0);
+  // azyaşlının ölümü və sahibin qan qadağası (#582, Siyəzən videosu) — eyni yol, sorğusuz
+  for (const [summary, re] of [["Qəza nəticəsində 12 yaşlı uşaq ölüb.", /xəbər azyaşlının ölümü haqqındadır \(«uşaq» \+ «ölüb»\)/], ["Hadisə yerində meyit tapılıb.", /qan qadağası: «meyit/]]) {
+    const x = await run(xeber("Lənkəranda iki avtomobil toqquşub", { summary }), fakeNet());
+    assert.match(x.log, new RegExp(`keçmədi — sərt qapı: ${re.source}`)); assert.equal(x.calls.length, 0); assert.equal(x.r.state.posts.length, 0);
+  }
+  assert.match(require("../.github/scripts/video-qayda.cjs").qadaganMetn("Siyəzəndə kanala düşən 13 yaşlı məktəblinin meyiti tapıldı"), /azyaşlının ölümü/);
   // şəkil: uşaq / çılpaqlıq balı həddə çatır, Decision cavab vermir — kart getmir, günlük saya düşmür
   for (const [sekil, re] of [[{ usaq: 0.74, cilpaq: 0.1 }, /keçmədi — şəkil qapısı: kadrda azyaşlıya zorakılıq.*bal 0\.74 ≥ 0\.45/], [{ usaq: 0.1, cilpaq: 0.5 }, /keçmədi — şəkil qapısı: kadrda çılpaqlıq.*bal 0\.50 ≥ 0\.45/],
     [null, /keçmədi — şəkil qapısı: Decision cavab vermədi — kart getmir/]]) {
