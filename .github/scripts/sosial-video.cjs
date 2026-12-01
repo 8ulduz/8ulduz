@@ -52,6 +52,7 @@ const VO = require("./video-ortuk.cjs");
 const VSK = require("./video-sekil.cjs");
 const VY = require("./video-yazi.cjs");
 const VDR = require("./video-durum.cjs");
+const XI = require("./video-x-isti.cjs");
 
 const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== "" ? Number(v) : d);
 const KEEP_S = 3 * 86400;
@@ -185,7 +186,8 @@ function readState(file, now) {
     gs: keep(s.gs), kh: Object.fromEntries(Object.entries(s.kh && typeof s.kh === "object" ? s.kh : {}).filter(([, t]) => sec - t < 7 * 86400)),
     // fr: birləşdirilən vəziyyət fərqləri (iş nömrəsi → vaxt; video-durum.cjs), sv: vəziyyəti son yazan seçən iş, sn: seçilib nəticəsi gözlənən
     // video (seçim anı → növ; saatBolgu).
-    fr: keep(s.fr), ...(s.sv && typeof s.sv === "object" ? { sv: s.sv } : {}), sn: Object.fromEntries(Object.entries(s.sn && typeof s.sn === "object" ? s.sn : {}).filter(([k, o]) => o && sec - Number(k) < 7200)),
+    // xi: isti X hesablarının oxunması (video-x-isti.cjs: hesab → son oxunma, son saatın sorğuları, geri çəkilmə).
+    ...(s.xi && typeof s.xi === "object" && !Array.isArray(s.xi) ? { xi: s.xi } : {}), fr: keep(s.fr), ...(s.sv && typeof s.sv === "object" ? { sv: s.sv } : {}), sn: Object.fromEntries(Object.entries(s.sn && typeof s.sn === "object" ? s.sn : {}).filter(([k, o]) => o && sec - Number(k) < 7200)),
     topics: (Array.isArray(s.topics) ? s.topics : []).filter(x => x && sec - (x.posted || 0) < S.TOPIC_H * 3600), _last: s._last || 0 };
 }
 const writeState = (file, state) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(state)); };
@@ -1555,6 +1557,8 @@ async function main() {
       if (io.on && a1 && t - tezelendi >= num(process.env.VIDEO_LENT_TEZELE_S, 300) * 1000) { tezelendi = t; await lentTezele(a1, { log: yaz }); }
       // X siyahısı: ilk yoxlamada da (checkout-un nüsxəsi main-in 10 dəqiqəlik yayımındandır).
       if (io.on && t - reelsT >= num(process.env.VIDEO_REELS_TEZELE_S, 60) * 1000) { reelsT = t; await reelsTezele(VD.REELS, { now: t, state, log: yaz }); }
+      // İsti X hesabları (video-x-isti.cjs): FxTwitter-dən təzə video — yalnız növbədəki canlı seçən iş (saatda ≤ X_ISTI_SAAT sorğu).
+      if (io.on && canli) await XI.yoxla({ state, now: t, log: yaz });
       // Qırmızı xətt 2, ikinci qapı: lent saytın öz qaydasından keçir; qayda faylı oxunmasa xəta ilə dayanır (heç nə seçilmir).
       const { app, articles } = await lent(a1, t, yaz);
       // Başqa işlərin paylaşım nəticəsi (fərq artefaktları; dəqiqədə bir): saatın sayı, Facebook növbəsi, kanalın sıxlığı təzə qalsın.

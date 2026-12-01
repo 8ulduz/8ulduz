@@ -673,6 +673,22 @@ X-in gecikməsinin hissələri:
 
 **Birinci addım** (`reelsTezele`): isti iş X siyahısını `VIDEO_REELS_TEZELE_S` (60) saniyədən bir canlı kanaldan (dəqiqə yolu), alınmasa main-dən təzələyir. Yalnız daha təzə nüsxə (`updatedAt`) yazılır. Siyahıya yeni düşən təzə video (`DX_YAS_DEQ` daxilində) ilk görünməsini (`state.gs`) dərhal alır: aşkarlama artıq siyahıya düşmə anıdır, növbənin gözləməsi «gözləmə»yə düşür. Söndürmə: `VIDEO_REELS_TEZELE=0`.
 
+### İsti X hesabları (2026-12-01; `video-x-isti.cjs`)
+
+X-in gecikməsinin əsas hissəsi X yazıçısının hesab növbəsidir (hər Videolent hesabı 4–12 saatda bir yoxlanır). Ən çox fayda verən hesabları isti seçim işi özü oxuyur.
+
+- **Siyahı** — `.github/x-isti-hesablar.json`, 12 hesab: NBA, WWE, bpthaber, F1, premierleague, beINSPORTS_TR, pusholder, Breaking911, bosunatiklama, ChampionsLeague, ConflictTR, LFC.
+  - Ölçü: `data/reels.json`-un 26.11–01.12 tarixçəsi.
+  - Bu hesablar ilk 3 saatda ≥ 25 000 baxış/saat sürətə çatan 847 videonun ~75%-ini verir. Onların siyahıya düşmə gecikməsi median 50–105 dəqiqə idi.
+  - FoxNews x.qadagan siyahısında olduğu üçün çıxarılıb.
+- **Oxunuş.** `api.fxtwitter.com` (açarsız), hər hesab `X_ISTI_ARA_S` (300) saniyədən tez yox, seçim dövrəsinin addımında ən çox `X_ISTI_ADDIM` (3) hesab, sorğular arası 2 s. Saatda ~144 sorğu.
+- **FxTwitter-i qorumaq** (koordinator: «sıx sorğu bizi bloklata bilər»):
+  - saatlıq hədd `X_ISTI_SAAT` (300), hər saatın sayı jurnalda;
+  - 429/5xx-də eksponensial geri çəkilmə (2, 4, 8 … 60 dəq);
+  - X yazıçısının işi son `X_ISTI_YAZICI_S` (300) saniyədə başlayıbsa sorğu yoxdur — onun hesab keçidini qabaqlamırıq, eyni hesab eyni dəqiqədə iki yerdən soruşulmur. GitHub API cavab verməsə də sorğu yoxdur.
+- **Namizəd.** Təzə video (`DX_YAS_DEQ` daxilində) siyahıya izahsız düşür (`fx: 1`). Yoxlamalar paylaşımın öz mətni ilə gedir: saytın qaydası, qan, film/klip, qadağan hesab. Namizəd baxış sürəti ilə seçilir (`X_SURET_MIN` 25 000/saat). İzahı mövcud X mətn sorğusu (`xMetn`) yazır — yeni Gemini sorğusu yoxdur. İzah gəlməsə video götürülmür.
+- **Söndürmə:** `X_ISTI=0`.
+
 ### Qayda (`social.cjs` `tezeOptions`, `yasDeq`, `tezlik`)
 
 | | Azərbaycan hadisəsi (sayt xəbəri, qaynar, yerli kanal) | Dünya, X |

@@ -57,6 +57,8 @@ on:
       - .github/video-hesablar.json
       - .github/scripts/video-hesab.cjs
       - .github/scripts/video-yazi.cjs
+      - .github/scripts/video-x-isti.cjs
+      - .github/x-isti-hesablar.json
       - .github/scripts/video_yazi.py
       - .github/scripts/gemini-say.cjs
       - .github/scripts/video_ses.py
@@ -153,6 +155,8 @@ jobs:
             .github/scripts/video_yazi.py
             .github/scripts/gemini-say.cjs
             .github/scripts/video-durum.cjs
+            .github/scripts/video-x-isti.cjs
+            .github/x-isti-hesablar.json
             .github/scripts/veb-video.cjs
             .github/scripts/video_ses.py
             .github/scripts/video_qrup.py
@@ -408,6 +412,13 @@ jobs:
           TELEGRAM_OXU_TEZ_S: ${{ vars.TELEGRAM_OXU_TEZ_S }}   # əsas kanallar (ilk TELEGRAM_TEZ_SAY, 12) və videosu getmiş kanal 30 s
           TELEGRAM_TEZ_SAY: ${{ vars.TELEGRAM_TEZ_SAY }}
           DUNYA_TEZE_DEQ: ${{ vars.DUNYA_TEZE_DEQ }}     # dünya: bu qədər dəqiqədən təzə namizəd varsa köhnələr sona
+          # İsti X hesabları (video-x-isti.cjs): FxTwitter — hesab X_ISTI_ARA_S (300) s-dən bir, addımda X_ISTI_ADDIM (3), saatda ≤ X_ISTI_SAAT (300),
+          # X yazıçısının işi son X_ISTI_YAZICI_S (300) s-də başlayıbsa sorğu yoxdur. X_ISTI=0 söndürür.
+          X_ISTI: ${{ vars.X_ISTI }}
+          X_ISTI_ARA_S: ${{ vars.X_ISTI_ARA_S }}
+          X_ISTI_ADDIM: ${{ vars.X_ISTI_ADDIM }}
+          X_ISTI_SAAT: ${{ vars.X_ISTI_SAAT }}
+          X_ISTI_YAZICI_S: ${{ vars.X_ISTI_YAZICI_S }}
           DUNYA_TERCUME: ${{ vars.DUNYA_TERCUME }}       # 0 — dünya klipinin xarici danışığı tərcümə olunmur, klip ötürülür
           # Təzə hadisə fasiləni keçir (sosial-video.cjs teziKecid): mənbədə TEZE_KECID_DEQ (10) dəqiqədən təzə Azərbaycan hadisəsi, son
           # videodan TEZE_KECID_ARA_MIN (5) dəqiqə sonra, saatın hədəfi dolmayıbsa. TEZE_KECID=0 söndürür.
