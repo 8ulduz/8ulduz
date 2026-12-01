@@ -160,7 +160,7 @@ test("qənaət: a fingerprinted or short clip is dropped before any text is writ
   // Kanal: fayl mətndən əvvəl yüklənir; erkən rədd olunan paylaşıma metnYaz çağırılmır.
   const K = require("../.github/scripts/video-kanal.cjs"), src = fs.readFileSync(path.join(__dirname, "..", ".github/scripts/video-kanal.cjs"), "utf8");
   const h = src.slice(src.indexOf("async function hazirla("));
-  assert.ok(h.indexOf("erkenRedd") > 0 && h.indexOf("erkenRedd") < h.indexOf("metnYaz)(c"), "kanal: erkən rədd mətndən əvvəl");
+  assert.ok(h.indexOf("erkenRedd") > 0 && h.indexOf("erkenRedd") < h.indexOf("metnYaz)("), "kanal: erkən rədd mətndən əvvəl");
   const d = fs.readFileSync(path.join(__dirname, "..", ".github/scripts/video-dunya.cjs"), "utf8"), xh = d.slice(d.indexOf("async function xHazirla("));
   assert.ok(xh.indexOf("erkenRedd") > 0 && xh.indexOf("erkenRedd") < xh.indexOf("sorulan++"), "X: erkən rədd Gemini-dən əvvəl");
   const sv = fs.readFileSync(path.join(__dirname, "..", ".github/scripts/sosial-video.cjs"), "utf8"), xs = sv.slice(sv.indexOf("async function xeberSec("));
