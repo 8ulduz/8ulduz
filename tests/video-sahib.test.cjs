@@ -141,3 +141,29 @@ test("sahib queue: in the automatic pick the item takes the world/X place after 
   assert.ok(!calls.includes(ilk.id));
   assert.equal(SV.sahibMaxS(), 59, "montaj bütöv 59 s göstərir (VX.MAX_S), SAHIB_MAX_S gələnədək");
 });
+
+// Koordinator, 2026-12-01: «#1 (97,7 s) və #12 (103,1 s) … kəsmə yoxdur … Facebook-a bu iki klip Reels kimi yox, adi səhifə videosu kimi getsin».
+test("Facebook: a finished video longer than the Reels limit (90 s) goes up as a page video (/{page}/videos), a shorter one stays a Reel; VIDEO_FB_UZUN=0 skips it", async () => {
+  const env = { FB_PAGE_ID: "111", FB_PAGE_TOKEN: "ACAR-12345678", VIDEO_POLL_MS: "0", VIDEO_FB_WAIT_S: "0", VIDEO_FB_SERH: "0" };
+  const calls = [];
+  const f = async (u, o = {}) => { calls.push({ u: String(u), body: o.body }); return { ok: true, status: 200, json: async () => (/\/videos$/.test(u) ? { id: "9001" } : /video_reels/.test(u) ? { video_id: "77", success: true } : { success: true }) }; };
+  const fb = SV.networks(env).find(n => n.name === "facebook");
+  const x = { tur: "x", title: "Ağ-qara pişik hündür divara dəfələrlə dırmaşmağa çalışır", text: "Ağ-qara pişik.", sourceUrl: "https://x.com/a/status/1", duration: 101.4 };
+  const logs = [];
+  const r = await fb.post(x, Buffer.from("mp4"), f, s => logs.push(s));
+  assert.deepEqual([r.ok, r.id, r.link, r.sehife], [true, "9001", "https://www.facebook.com/111/videos/9001", true]);
+  assert.equal(calls[0].u, "https://graph-video.facebook.com/v27.0/111/videos");
+  assert.ok(calls[0].body instanceof FormData);
+  assert.equal(calls[0].body.get("published"), "true");
+  assert.ok(calls[0].body.get("source") instanceof Blob);
+  assert.ok(!calls.some(c => /video_reels/.test(c.u)));
+  assert.ok(logs.some(s => /video 101 s — Reels həddindən \(90 s\) uzundur, səhifə videosu kimi yükləndi/.test(s)), logs.join(" | "));
+  calls.length = 0;
+  const qisa = await fb.post({ ...x, duration: 58 }, Buffer.from("mp4"), f, () => {});
+  assert.equal(qisa.link, "https://www.facebook.com/reel/77");
+  assert.ok(calls.some(c => /video_reels/.test(c.u)) && !calls.some(c => /\/videos$/.test(c.u)));
+  const fb0 = SV.networks({ ...env, VIDEO_FB_UZUN: "0" }).find(n => n.name === "facebook");
+  assert.match((await fb0.post(x, Buffer.from("mp4"), f, () => {})).skip, /səhifə videosu söndürülüb/);
+  const sv = fs.readFileSync(path.join(root, ".github", "scripts", "sosial-video.cjs"), "utf8");
+  assert.match(sv, /duration: Number\(meta\.duration\) \|\| 0 \}, video, f, log\)/, "paylas uzunluğu video.json-dan verir");
+});
