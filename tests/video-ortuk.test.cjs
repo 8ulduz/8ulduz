@@ -34,6 +34,36 @@ test("ortuk: static overlay finder — a logo and a text band that never move on
   assert.deepEqual(VO.statikQutular(frames.slice(0, 3), fw, fh).qutular, []);
 });
 
+// Səhnə obyekti (koordinator, 2026-12-01; iş 46668081089, Ms. Rachel): tripod kadrında mikrofonun yazılı kubu 10/12 kadrda; 2 geniş plan
+// kadrında onun yerində başqa görüntü var, yalnız bir neçə sütun təsadüfən eynidir — statik nüvə yaranır, «statik kadrın mərkəzindədir».
+test("ortuk: a scene object whose outline vanishes when the shot changes is not an overlay; a logo on every shot and a corner score bug hidden in replays stay; a tripod shot without a cut keeps the box", () => {
+  const fw = 160, fh = 90, n = 12, genis = new Set([3, 5]);
+  let seed = 11;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  const kadrlar = kesim => Array.from({ length: n }, (_, k) => {
+    const fr = new Uint8Array(fw * fh);
+    for (let i = 0; i < fr.length; i++) fr[i] = 60 + Math.floor(rnd() * 120);   // hərəkətli səhnə
+    for (let y = 4; y < 16; y++) for (let x = 4; x < 24; x++) fr[y * fw + x] = (x + y) % 4 < 2 ? 250 : 10;   // loqo: hər planda üstdədir
+    for (let y = 4; y < 14; y++) for (let x = 120; x < 150; x++)   // sağ yuxarıda hesab lövhəsi: təkrarda (geniş plan kadrları) gizlənir
+      fr[y * fw + x] = kesim && genis.has(k) && !(x >= 134 && x < 136) ? 15 : (x + y) % 2 ? 250 : 10;
+    for (let y = 46; y < 72; y++) for (let x = 80; x < 100; x++) {   // mikrofon kubu (x 0,5–0,63, y 0,51–0,8)
+      const kub = (x + y) % 2 ? 250 : 10;
+      fr[y * fw + x] = kesim && genis.has(k) && !(x >= 89 && x < 91) ? 15 : kub;   // geniş planda yalnız 2 sütun təsadüfən eyni
+    }
+    return fr;
+  });
+  const r = VO.statikQutular(kadrlar(true), fw, fh);
+  assert.ok(r.qutular.find(b => b.x0 < 0.05 && b.y0 < 0.06), "loqo qalır: " + JSON.stringify(r.qutular));
+  assert.equal(r.qutular.filter(b => b.x0 > 0.4 && b.y0 > 0.4).length, 0, "kub örtük deyil: " + JSON.stringify(r.qutular));
+  assert.ok(r.qutular.find(b => b.x0 > 0.7 && b.y1 < 0.2), "küncdəki lövhə də planda itir, amma kənardadır — örtük kimi qalır");
+  assert.equal(r.sehne?.length, 1);
+  assert.equal(r.sehne[0].itir, 2, "2 geniş plan kadrında kontur itir");
+  assert.ok(VO.sahe(r.sehne[0]) > VO.H.merkezBoyuk, "əvvəl bu qutu «kadrın mərkəzindədir» rəddi verirdi");
+  const tripod = VO.statikQutular(kadrlar(false), fw, fh);
+  assert.ok(tripod.qutular.find(b => b.x0 > 0.4 && b.y0 > 0.4), "plan dəyişmirsə ayrım yoxdur — qutu qalır (Gemini və montajdan əvvəlki yoxlama)");
+  assert.equal(tripod.sehne, undefined);
+});
+
 test("ortuk: the decision — the bus clip is cleanable (2 logos and the watermark removed, the band under our block covered); a big central logo or a tall mid-frame band rejects the clip", () => {
   const d = VO.qerar(AVTOBUS);
   assert.equal(d.redd, undefined);

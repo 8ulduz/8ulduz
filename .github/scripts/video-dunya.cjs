@@ -398,7 +398,10 @@ function xOptions(env = process.env, D = dil()) {
     // namizədlərinin əsas mənbəyidir. Sıra: baxış sürəti × hesabın öz medianına nisbətin kökü (kiçik hesabın güclü videosu da çıxsın;
     // 0,5–10) × mövzu × istiqamət × təzəlik (48 saat horizontu). Ölçü (01.12 15:00): 48 saatın 737 videosu deterministik qapılardan
     // keçir; TMZ 2-ci, Ms. Rachel 18-ci, bu günün WWE/basketbol videoları 28–114-cü olardı. X_HOVUZ_SAAT=0 — əvvəlki qayda (180 dəq + gündəm).
-    hovuzSaat: dxDeq ? num(env.X_HOVUZ_SAAT, 48) : 0, hovuzMin: num(env.X_HOVUZ_MIN_BAXIS, 20000) };
+    hovuzSaat: dxDeq ? num(env.X_HOVUZ_SAAT, 48) : 0, hovuzMin: num(env.X_HOVUZ_MIN_BAXIS, 20000),
+    // z-nin həddi (audit-axin, 2026-12-01: z-yə Gemini-nin maraq balı pillə kimi qatılır — 1 → 1e-6 … 5 → 1e6): sosial seçimdə z [1/X_Z_MAX, X_Z_MAX]
+    // (10) aralığındadır — maraqlı video öndə, amma təzə güclü video (isti hesab, z-siz) və zəif balın yaxşı sürəti tamam bağlanmır.
+    zMax: Math.max(1, num(env.X_Z_MAX, 10)) };
 }
 function xDue(state, now, o) {
   if (!o.on) return "X videosu söndürülüb (X_VIDEO=0)";
@@ -442,7 +445,7 @@ function xNamizedler(items, { state = {}, now = Date.now(), policy, o = xOptions
     // Azərbaycan çəkisi (audit-axin, 2026-12-01; data/reels.json «z» — oz_x.reels: öyrənilmiş mövzu × hesab × yerli siqnal): varsa mövzu
     // əmsalının yerinə; yoxdursa əl ilə yazılmış x.movzular. k > 0 qapısı (mövzu icazəsi) dəyişmir.
     // z öyrənilmiş istiqamət çəkisini də daşıyır (audit-axin, 2026-12-01: «bir bal, iki istifadəçi»): z olanda ist.emsal ikinci dəfə vurulmur.
-    const bal = Number(x.v) * (Number(x.z) > 0 ? Number(x.z) : k * (ist?.emsal || 1));
+    const bal = Number(x.v) * (Number(x.z) > 0 ? Math.min(o.zMax || 10, Math.max(1 / (o.zMax || 10), Number(x.z))) : k * (ist?.emsal || 1));
     // Təzəlik (DX_YAS_DEQ): erkən siqnal — baxış sürəti faktiki yaşla (ən az 30 dəq), yaşın çəkisi ilə. Ölçü (27–30.11, data/reels.json
     // tarixçəsi, 601 video): siyahıya ilk düşəndə sürət son baxışın sırasını Spearman 0,62 ilə deyir (ilk baxış sayı 0,59); son baxışa görə
     // ilk 10%-in 41/61-i ilk sürətə görə üst 25%-dədir. Əvvəlki «baxış ÷ max(1 saat, yaş)» 12 saatlıq yığılmış videonu öndə saxlayırdı.
@@ -610,8 +613,15 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   let tercume = null;
   if (seqmentler.length) {
     const tYox = t => (D.re.yadHerf?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy({ ...a, summary: t }) ? "xarici mənbə qaydasından keçmir" : kenar?.test(t) ? "qan və ya meyit sözü" : "");
-    const tr = await VY.tercumeYoxla(jj?.tercume, seqmentler, { dovre: t => VS.dilDovresi(d.title, VS.dilLatin(t), dilMenbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
+    let tr = await VY.tercumeYoxla(jj?.tercume, seqmentler, { dovre: t => VS.dilDovresi(d.title, VS.dilLatin(t), dilMenbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
       kecirmi: t => { const q = VS.dilQapi(d.title, VS.dilLatin(t), dilMenbe); return !q || (q.kecir === true && !q.xeta); } });
+    // Say tutmur (2026-12-01, Ms. Rachel, iş 46660769576: 23 hissəyə 22 tərcümə): hissələr yerinə düşmür — tərcümə ayrıca sorğu ilə bir dəfə
+    // (dünya yolunun dunyaTercume-si, eyni yoxlamalar). Başqa səbəbdən rədd (dil, qayda, əhatə) təkrarlanmır.
+    if (tr.yox && /sayı tutmur/.test(tr.yox)) {
+      log(`X videosu: ${tr.yox} — tərcümə ayrıca sorğu ilə bir dəfə`);
+      const t2 = await dunyaTercume(seqmentler, { dilKod: yaziDil, title: d.title, a, env, fetch: f, policy, log, D });
+      tr = t2.gec ? { yox: `${tr.yox}; ayrıca sorğu: ${t2.gec}` } : t2;
+    }
     if (tr.yox) return { yox: tr.yox, esli };
     tercume = { dil: yaziDil || "", seqmentler: tr.seqmentler, ehate: tr.ehate };
   }

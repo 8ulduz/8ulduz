@@ -364,7 +364,7 @@ test("X: the most-watched recent videos, weighted by the Instagram directions, l
   assert.deepEqual(VD.xNamizedler(items, { state: { xv: { [VD.xId("100001")]: NOW / 1000 } }, now: NOW, policy, o: ESKI }).map(c => c.x.id), ["100003", "100002", "100004"]);
   // Təzəlik (koordinator, 2026-11-29): son 12 saat, sıra baxış sürətinə görə (baxış/saat); əvvəlki qayda X_SIRA=baxis, X_MAX_SAAT=36.
   // 2026-11-30 (koordinator): təzəlik — 180 dəqiqədən (DX_YAS_DEQ) köhnə X videosu getmir; VIDEO_TEZE=0 — əvvəlki 12 saat.
-  assert.deepEqual(VD.xOptions({}), { on: true, perDay: 12, gapMin: 60, minV: 100000, maxAgeH: 12, sira: "suret", dxDeq: 180, suretMin: 25000, gundemBaxis: 1000000, gundemSaat: 24, hovuzSaat: 48, hovuzMin: 20000 });
+  assert.deepEqual(VD.xOptions({}), { on: true, perDay: 12, gapMin: 60, minV: 100000, maxAgeH: 12, sira: "suret", dxDeq: 180, suretMin: 25000, gundemBaxis: 1000000, gundemSaat: 24, hovuzSaat: 48, hovuzMin: 20000, zMax: 10 });
   assert.equal(VD.xOptions({ VIDEO_TEZE: "0" }).dxDeq, 0);
   assert.equal(VD.xOptions({ VIDEO_TEZLIK: "kohne" }).dxDeq, 0);
   assert.deepEqual([VD.xOptions({ VIDEO_TEZLIK: "kohne" }).perDay, VD.xOptions({ VIDEO_TEZLIK: "kohne" }).gapMin], [6, 120]);
@@ -942,4 +942,35 @@ test("X: a speechless no-voice video with no extra facts gets its second sentenc
   assert.equal(x.text, "Bir itin cəmi iki dəqiqə ərzində gördüyü iş görənləri təəccübləndirib. İt sürünün ətrafında qaçaraq qoyunları bir-bir qapıya doğru sürür.");
   assert.equal(x.kadr_cumle, "İt sürünün ətrafında qaçaraq qoyunları bir-bir qapıya doğru sürür.");
   assert.ok(logs.some(s => /X videosu: kadr cümləsi: «İt sürünün ətrafında qaçaraq qoyunları bir-bir qapıya doğru sürür\.»/.test(s)), logs.join(" | "));
+});
+
+// Ms. Rachel (iş 46660769576): 23 hissəyə 22 tərcümə — «say tutmur»; tərcümə ayrıca sorğu ilə bir dəfə (dunyaTercume).
+test("X: a translation whose segment count does not match gets one separate translation request; any other refusal is not retried", async () => {
+  const D = require("../.github/scripts/video-dil.cjs").dil();
+  const seqmentler = [{ b: 0, s: 5, m: "As a preschool teacher I have seen children treated differently because of their names." }, { b: 5, s: 11, m: "Every child deserves to feel welcome in the classroom." }, { b: 11, s: 17, m: "We should learn about each other's cultures." }];
+  const cavablar = [
+    { elave: "O, bağça müəllimi kimi uşaqlara adlarına görə fərqli münasibət göstərildiyini gördüyünü deyib. Onun sözlərinə görə, hər uşaq sinifdə özünü xoş qarşılanmış hiss etməlidir.",
+      basliq: "", tercume: ["Bağça müəllimi kimi uşaqlara adlarına görə fərqli münasibət göstərildiyini görmüşəm.", "Hər uşaq sinifdə özünü xoş qarşılanmış hiss etməlidir."] },
+    { tercume: ["Bağça müəllimi kimi uşaqlara adlarına görə fərqli münasibət göstərildiyini görmüşəm.", "Hər uşaq sinifdə özünü xoş qarşılanmış hiss etməlidir.", "Biz bir-birimizin mədəniyyətini öyrənməliyik."] },
+  ];
+  let n = 0;
+  const f = async url => (/models\?pageSize/.test(url) ? { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) }
+    : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(cavablar[Math.min(n++, 1)]) }] } }] }) });
+  const c = { id: VD.xId("2127477400355422401"), c: "Uşaq bloqeri Ms. Rachel adlarına görə uşaqlara fərqli münasibətə qarşı çıxıb", x: { id: "2127477400355422401", a: "CollinRugg", n: "Collin Rugg" } };
+  const logs = [];
+  const m = await VD.xMetn(c, { env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: f, policy: () => false, log: s => logs.push(s), D, esli: "Ms. Rachel speaks about children and names in the classroom", yazi: seqmentler.map(s => s.m).join(" "), yaziDil: "en", seqmentler });
+  assert.ok(m.tercume, JSON.stringify(m) + " | " + logs.join(" | "));
+  assert.equal(m.tercume.seqmentler.length, 3);
+  assert.ok(n >= 2, "mətn sorğusu + bir ayrıca tərcümə sorğusu (dil düzəlişi ola bilər)");
+  assert.ok(logs.some(s => /sayı tutmur \(2\/3\) — tərcümə ayrıca sorğu ilə bir dəfə/.test(s)), logs.join(" | "));
+});
+
+// z-nin həddi (audit-axin, 2026-12-01: maraq balı pillə kimi 1e-6 … 1e6): sosial seçimdə [1/10, 10].
+test("X: «z» is clamped to [1/X_Z_MAX, X_Z_MAX] (10) in the social pick — an interesting video leads, a fresh strong one is not shut out", () => {
+  const t = new Date(NOW - 3600e3).toISOString(), policy = () => false;
+  const maraqli = xi(320001, { a: "TMZ", m: "kino", v: 100000, t, z: 1e6 }), teze = xi(320002, { a: "NBA", m: "idman", v: 2000000, t });
+  assert.deepEqual(VD.xNamizedler([maraqli, teze], { state: {}, now: NOW, policy }).map(c => c.x.id), ["320002", "320001"], "10 qat: 20× baxış fərqini bağlamır");
+  assert.deepEqual(VD.xNamizedler([maraqli, { ...teze, v: 300000 }], { state: {}, now: NOW, policy }).map(c => c.x.id), ["320001", "320002"]);
+  assert.equal(VD.xNamizedler([xi(320003, { v: 500000, t, z: 1e-6 })], { state: {}, now: NOW, policy }).length, 1, "zəif bal da namizəddir, yalnız geri düşür");
+  assert.equal(VD.xOptions({ X_Z_MAX: "1000" }).zMax, 1000);
 });
