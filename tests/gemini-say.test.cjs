@@ -89,8 +89,10 @@ test("gemini-say: a model whose daily limit is spent is not asked again for an h
   const d = JSON.parse(fs.readFileSync(f, "utf8"));
   assert.deepEqual([d.limit["gemini-3.8-flash"], d.limit["gemini-3.5-flash-lite"], d.n["gemini-3.1-flash-lite"]], [20, 500, 2]);
   assert.match(GS.xulase(env), /günlük limiti bitən: gemini-3\.8-flash, gemini-3\.5-flash-lite/);
-  // Bir saatdan sonra bir də sınanır (sıfırlanma vaxtı fərz olunandan fərqlidirsə model itməsin).
-  assert.equal(GS.bitib("gemini-3.5-flash-lite", { env, now: Date.now() + 30 * 60e3 }), true);
+  // Bir saatdan sonra bir də sınanır (sıfırlanma vaxtı fərz olunandan fərqlidirsə model itməsin). Kvota günü 08:00 UTC-də dəyişir:
+  // 30 dəqiqə sonrası yeni günə düşürsə dəftər sıfırlanır və model yenə soruşulur (2026-12-01: test 07:30–08:00 UTC arasında düşürdü).
+  const yarim = Date.now() + 30 * 60e3;
+  assert.equal(GS.bitib("gemini-3.5-flash-lite", { env, now: yarim }), GS.gunOf(yarim) === GS.gunOf(Date.now()));
   assert.equal(GS.bitib("gemini-3.5-flash-lite", { env, now: Date.now() + 61 * 60e3 }), false);
   // Hamısı bitib: çağırış cavabsız qalır və sayılır.
   GS._sifirla();
