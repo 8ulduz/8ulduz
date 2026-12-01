@@ -170,6 +170,11 @@ class HumanReadingTest(unittest.TestCase):
         self.assertEqual(v("kitablar və b."), "kitablar və başqaları.")
         self.assertEqual(v("Bakı ş., Xətai r., Azadlıq pr. 10"), "Bakı şəhəri, Xətai rayonu, Azadlıq prospekti on")
         self.assertEqual(v("prof. Əliyev, Dr. Smith, akad. Məmmədov"), "professor Əliyev, doktor Smith, akademik Məmmədov")
+        # Müraciət (2026-12-01, iş 46711079206): «Ms» «em-es» və ya «mister» deyil — «miss»; nöqtə cümləni bölmür. «Rachel» →
+        # «reyçel» oxunuş lüğətindədir (fikstur ses-oxunus.json lüğətlə yoxlayır).
+        self.assertEqual(v("Fəal Ms. Rachel çıxış edib. Mr. Smith və Mrs. Smith, Ms Rachel"),
+                         "Fəal miss Rachel çıxış edib. mister Smith və misis Smith, miss Rachel")
+        self.assertEqual([s for s, _ in az_text.phrases("Fəal Ms. Rachel çıxış edib.")], ["fəal miss rachel çıxış edib"])
         self.assertEqual(v("5 mln. manat, 2 mlrd. dollar"), "beş milyon manat, iki milyard dollar")
         self.assertEqual([s for s, _ in az_text.phrases("Bakı ş. Nizami r. ərazisində və s. yerlərdə qəza olub.")],
                          ["bakı şəhəri", "nizami rayonu ərazisində və sairə yerlərdə qəza olub"])
@@ -267,6 +272,8 @@ VOICE_EXTRA = [
     "80 m², 120 kv. m, 100 m2 mənzil, 5 ha, 10 MVt, 20 kVt-lıq, 100 m məsafə, 3 m³, 2 km², 1 m-dən.",
     "Prezident (Azərbaycan) bildirib - əməkdaşlıq davam edəcək. Bakı – Azərbaycanın paytaxtıdır. O dedi: «Biz gələcəyik (inşallah).»",
     "(APA) Xəbər. Necə? Niyə belə oldu? +12° – +17° olacaq, 10 - 15 nəfər, Qarabağ - Neftçi oyunu (2:1) bitdi.",
+    # 2026-12-01, iş 46711079206: addan əvvəlki müraciət («Ms. Rachel» → «miss reyçel»)
+    "Amerikalı fəal Ms. Rachel çıxış edib. Mr. Smith, Mrs. Smith və Ms Rachel, Miss Universe.",
 ]
 
 

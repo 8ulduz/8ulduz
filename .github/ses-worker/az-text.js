@@ -56,7 +56,7 @@ const ORD_RE = /^(?:ci|cı|cu|cü|nci|ncı|ncu|ncü|inci|ıncı|uncu|üncü)$/u;
 const YEAR_WORD = "il(?:in|də|dən|ədək|inə|ini|dir|ində|indən)?";
 const YEAR_CASE = { da: "ildə", "də": "ildə", dan: "ildən", "dən": "ildən", "dək": "ilədək", "dakı": "ildəki", "dəki": "ildəki" };
 const ABBR_AFTER = { "ş": "şəhəri", r: "rayonu", "küç": "küçəsi", pr: "prospekti", "qəs": "qəsəbəsi" };
-const ABBR_BEFORE = { prof: "professor", dos: "dosent", akad: "akademik", dr: "doktor", st: "sent" };
+const ABBR_BEFORE = { prof: "professor", dos: "dosent", akad: "akademik", dr: "doktor", st: "sent", mr: "mister", mrs: "misis", ms: "miss" };
 const SQUARE = { km: "kvadrat kilometr", sm: "kvadrat santimetr", m: "kvadrat metr" };
 const POWER = { kvt: "kilovat", mvt: "meqavat", qvt: "qiqavat" };
 const ONSETS = new Set(["tr", "dr", "kr", "qr", "pr", "br", "fr", "st", "sp", "sk", "kl", "pl", "bl", "fl", "kv", "sm", "sn", "şt", "sv", "tv"]);
@@ -294,6 +294,8 @@ const RULES = [
   [rx(String.raw`${B}və ([sb])\.(?=(\s+[${UP}]|\s*$)|)`), (m0, c, end) => (c === "s" ? "və sairə" : "və başqaları") + (end !== undefined ? "." : "")],
   [rx(String.raw`${B}([${UP}][${LO}]+) (ş|r|küç|pr|qəs)\.(?=(\s+[${UP}]|\s*$)|)`), (m0, w, a, end) => `${w} ${ABBR_AFTER[a]}${end !== undefined ? "." : ""}`],
   [rx(String.raw`${B}([Pp]rof|[Dd]os|[Aa]kad|[Dd]r|St)\.\s?(?=[${UP}])`), (m0, a) => ABBR_BEFORE[lowerAz(a)] + " "],
+  // Addan əvvəlki müraciət («Ms. Rachel» → «miss Reyçel»; az_text.py ilə eyni, 2026-12-01).
+  [rx(String.raw`${B}(Mrs|Mr|Ms)\.?\s(?=[${UP}])`), (m0, a) => ABBR_BEFORE[lowerAz(a)] + " "],
   [rx(String.raw`(?<=\d)(\s?)(mln|mlrd|min|kv|km|kq|sm|mm|ha)\.(?=\s+[${LO}\d])`), "$1$2"],
   [/(\d)\s?(km|sm|m)²/gu, (m0, d, u) => `${d} ${SQUARE[u]}`],
   [rx(String.raw`(\d)\s?kv\.?\s?(km|m)${E}`), (m0, d, u) => `${d} ${SQUARE[u]}`],
