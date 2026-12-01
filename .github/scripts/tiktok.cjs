@@ -317,7 +317,9 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   for (const v of videos) {
     const m = v.meta, id = clean(m.id).slice(0, 80), name = cut(m.title || id, 120);
     if (!id || !clean(m.title)) { res.skipped.push([id, "id/başlıq yoxdur"]); continue; }
-    const at = Date.parse(m.createdAt || m.publishedAt || "") || now;
+    // Yaş: videonun hazırlandığı vaxt (createdAt) və ya xəbərin öz vaxtı. Hesab, kanal, X və dünya videosunda publishedAt mənbədəki
+    // paylaşımın vaxtıdır — video bu dövrədə hazırlanıb, yaşa düşmür (youtube.cjs ilə eyni; 2026-12-01, iş 46590117336).
+    const at = Date.parse(m.createdAt || "") || (["hesab", "kanal", "x", "dunya"].includes(m.kind) ? 0 : Date.parse(m.publishedAt || "")) || now;
     const prev = posted[id];
     if (prev && !(RETRY.has(String(prev.s).replace(/^FAILED:/, "")) && (prev.a || 1) < 2)) continue;   // eyni video iki dəfə getmir
     if (!m.sinaq && (now - at > opt.maxAgeH * 3600e3)) { res.skipped.push([id, "köhnədir"]); ctx.log(`tiktok: ötürülür (${opt.maxAgeH} saatdan köhnədir) — ${name}`); continue; }

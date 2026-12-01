@@ -611,3 +611,18 @@ test("tiktok: a refreshed token chain is saved at once, before the upload", asyn
   assert.match(src, /policy: policyOf\(app\), save \}\)/);
   assert.match(src, /ctx\.mask\(init\.data\.upload_url\)/);
 });
+
+// 2026-12-01 (iş 46590117336): hesab videosu mənbədəki paylaşımın vaxtı ilə «12 saatdan köhnədir» deyilirdi. İndi yaşa düşmür,
+// TikTok-un öz düsturu (gündə 5 qaralama: qaynar və Azərbaycan) qərar verir; qaynar hesab videosu gedir; xəbərdə təzəlik qaydası qalır.
+test("tiktok: a hesab video is not refused for the source post's age; the daily formula decides; news keeps the 12 h rule", async () => {
+  const hesab = { kind: "hesab", source: "@a (Instagram)", sourceUrl: "https://www.instagram.com/reel/X/", createdAt: undefined, publishedAt: new Date(NOW - 40 * 3600e3).toISOString() };
+  const d1 = tmp(); video(d1, "h1", hesab);
+  const r1 = await go(d1, tiktok(), { env: { TIKTOK_REFRESH_TOKEN: SEED } });
+  assert.ok(!/köhnədir/.test(r1.logs.join("\n")), r1.logs.join("\n"));
+  assert.match(r1.logs.join("\n"), /düstur: TikTok-a yalnız qaynar və Azərbaycan hadisəsi gedir/);
+  const d2 = tmp(); video(d2, "h2", { ...hesab, qaynar: 1 });
+  const r2 = await go(d2, tiktok(), { env: { TIKTOK_REFRESH_TOKEN: SEED } });
+  assert.deepEqual(r2.res.posted.map(x => x[1]), ["h2"], r2.logs.join("\n"));
+  const d3 = tmp(); video(d3, "n1", { createdAt: undefined, publishedAt: new Date(NOW - 13 * 3600e3).toISOString() });
+  assert.match((await go(d3, tiktok(), { env: { TIKTOK_REFRESH_TOKEN: SEED } })).logs.join("\n"), /12 saatdan köhnədir/);
+});
