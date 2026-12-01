@@ -449,7 +449,7 @@ test("sosial-video: Instagram Reels — resumable upload, waits for FINISHED, ca
   const init = calls.find(c => /\/1784\/media$/.test(c.url)), up = calls.find(c => c.url.includes("/ig-api-upload/")), pub = calls.find(c => /media_publish$/.test(c.url));
   assert.equal(init.body.media_type, "REELS"); assert.equal(init.body.upload_type, "resumable"); assert.equal(init.body.thumb_offset, "1500");
   assert.ok(init.body.caption.includes("Dünyanın 8 tərəfindən xəbərlər — abunə olun: @8ulduz.az"), "Instagram mətnində abunə çağırışı: @ad basılır");
-  assert.ok(init.body.caption.includes("Ətraflı: 8ulduz.az (keçid profildədir)") && !/https?:\/\//.test(init.body.caption), "Instagram-da keçid basılmır");
+  assert.ok(init.body.caption.includes("Ətraflı: 8ulduz.az (sayt keçidi profildədir)") && !/https?:\/\//.test(init.body.caption), "Instagram-da keçid basılmır");
   assert.ok(init.body.caption.startsWith(x.title));
   assert.deepEqual([up.headers.authorization, up.headers.offset, up.headers.file_size], ["OAuth PAGEtoken123456", "0", "4321"]);
   assert.ok(calls.indexOf(up) < calls.findIndex(c => /\/555\?fields=status_code/.test(c.url)) && pub.body.creation_id === "555");
@@ -653,7 +653,7 @@ test("sosial-video: weather post text — the weather page link, Open-Meteo CC B
     assert.ok(/#havaproqnozu #hava #Bakı #8ulduz #Azərbaycan( #video)?$/.test(t), t.slice(-80));
     assert.ok(!t.includes("#xəbərlər"));
   }
-  assert.ok(ig.includes("Ətraflı: 8ulduz.az (keçid profildədir)") && !/https?:\/\//.test(ig), "Instagram-da keçid basılmır");
+  assert.ok(ig.includes("Ətraflı: 8ulduz.az (sayt keçidi profildədir)") && !/https?:\/\//.test(ig), "Instagram-da keçid basılmır");
   const { f, calls } = meta(), state = SV.readState("/yoxdur", NOW);
   const r = await SV.paylas({ dir, env: ENV, now: Date.parse(HAVA.now), state, fetch: f, log: () => {} });
   assert.deepEqual(r, { posted: ["facebook", "instagram"], failed: [] });

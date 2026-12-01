@@ -351,7 +351,7 @@ function networks(env = process.env) {
         return true;
       },
       caption(a, desc = describe(a, "")) {
-        return `${cut(a.title, 300)}${desc ? `\n\n${desc}` : ""}\n\nƏtraflı: 8ulduz.az (keçid profildədir)\n\n#8ulduz #xəbərlər #Azərbaycan`;
+        return `${cut(a.title, 300)}${desc ? `\n\n${desc}` : ""}\n\nƏtraflı: 8ulduz.az (sayt keçidi profildədir)\n\n#8ulduz #xəbərlər #Azərbaycan`;
       },
       // Konteyner → (hazır olanda) dərc. Cavab fetch Response kimidir: run eyni yoxlamanı edir.
       async post(a, f, policy) {
@@ -639,9 +639,12 @@ async function main() {
   try { qaynar = process.env.SOCIAL_QAYNAR ? JSON.parse(fs.readFileSync(process.env.SOCIAL_QAYNAR, "utf8")) || [] : []; } catch {}
   const res = await run({ articles, digestIndex, now, state, policy: a => app.policyViolation(a), qaynar: Array.isArray(qaynar) ? qaynar : [] });
   // /ig/ səhifəsinin siyahısı (social.yml «ig» işi budağa yazır). Instagram qoşulu deyilsə və ya siyahı boşdursa fayl yazılmır.
+  // 2026-12-01: sahib Instagram profilindəki keçidi 8ulduz.az/ig/-dən saytın ana səhifəsinə dəyişdi; postların mətnində /ig/ ünvanı heç vaxt
+  // olmayıb — səhifəyə yeni gələn yol yoxdur. Siyahı yenilənmir (saatda bir Graph sorğusu və «ig» budağına push dayanır), səhifə son
+  // siyahı ilə işləməyə davam edir (köhnə keçidlər üçün). Geri qaytarmaq: Variables IG_SIYAHI=1.
   // Instagram-dan siyahı saatda bir dəfə və ya bu dövrədə post çıxanda soruşulur (Meta sorğu həddi; iş ~10 dəqiqədən bir işləyir).
   const lastAsk = state._igAsked || 0, posted = res.posted.some(x => x[0] === "instagram") || (state._last?.instagram || 0) > lastAsk;
-  if (res.ig && (posted || now / 1000 - lastAsk >= 3600)) try {
+  if (res.ig && process.env.IG_SIYAHI === "1" && (posted || now / 1000 - lastAsk >= 3600)) try {
     state._igAsked = Math.floor(now / 1000);
     let archive = [];
     try { archive = fs.readdirSync("data/arxiv").filter(f => f.endsWith(".json")).flatMap(f => JSON.parse(fs.readFileSync(path.join("data/arxiv", f), "utf8")).articles || []).filter(a => !app.policyViolation(a)); } catch {}
