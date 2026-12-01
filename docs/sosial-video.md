@@ -1374,12 +1374,13 @@ Deterministikdir: model, şəbəkə və açar yoxdur (179 video 3 saniyəyə yox
 | `sozsay` | sözlə yazılan say Azərbaycan dilindəki mənbədə yoxdur («on beş hərbçi», mənbədə «14») | saxlamır, qeyd olunur (ölçü üçün) |
 | `idman` | idman növünə yad termin: basketbolda «qol», «penalti» (aşağıda «İdman terminləri») | keçmir; Gemini-yə getmir — qarşılığı varsa yerinə yazılır |
 | `adyaz` | adın yazılışı mənbədəki oxunuşa uyğun deyil: mənbədə «Gui Santos», mətndə «Qiy Santos» | keçmir; Gemini-yə getmir — «Gi» yazılır |
+| `ahenk` | saitlərin ahəngi pozulub: «vurarsə», «görüntülərü» (aşağıda «Saitlərin ahəngi») | keçmir; Gemini-yə getmir — düzgün yazılış yerinə yazılır |
 
 - **Azərbaycanca mənbənin sözü.** Mənbə Azərbaycan dilindədirsə (Azərbaycan saytının xəbəri, kanalın paylaşımı; «ə» payı ilə tanınır) orada olan söz naməlum sayılmır. Türkcə mənbədə bu güzəşt yoxdur.
 - **Xüsusi ad.** Mənbə mətnində olan ad şübhəli sayılmır (yazılış fərqi ilə: «Çatalca'da» ~ «Çatalcada», kiril ~ latın, «Kvarchelidze» ~ «Kvarçelidze»). Arxivdə 3 saytda keçən ad da tanınır («Tramp», «İstanbul»).
 - **Başlıq** ekranda yazılır, oxunmur: yazısı yoxlanır, qısaltmanın oxunuşu yox («AZADLIĞA BURAXILDI» keçir). Bizim yazdığımız başlıq böyük hərflə başlayır.
 - **Qısa başlıq** (`qisa` — ekranda iri yazılan 20–40 simvol; `video-ssenari.cjs` `qisaDilli`) da qapıdan keçir: türkcə söz, nöqtəsiz yazı və ya naməlum söz varsa atılır və montaj tam başlığı yazır. Son qapı onu `xeber.json`-dan oxuyub bir də yoxlayır.
-- **Harada işləyir.** Mətn yazan hər yolda (`video-ssenari.cjs` `checkText` — xəbər, dünya, X, kanal, hesab, maraqlı videosu) və hazır videoda («Videonu yoxla» addımı: `dil-yoxla.cjs video` — başlıq, mətn, oxunan hissələr). Hava videosu şablondur, onu yalnız son qapı yoxlayır.
+- **Harada işləyir.** Mətn yazan hər yolda (`video-ssenari.cjs` `checkText` — xəbər, dünya, X, kanal, hesab, maraqlı videosu) və hazır videoda («Videonu yoxla» addımı: `dil-yoxla.cjs video` — başlıq, mətn, oxunan hissələr, tərcümə altyazıları). Hava videosu şablondur, onu yalnız son qapı yoxlayır.
 - **Gemini-yə qaytarma** (`dilDovresi`). Şübhəli söz varsa mətn Gemini-yə konkret sözlərlə və qarşılıqla qayıdır («dere»: türkcə söz, ola bilsin «dere → dərə»), ən çox 2 dəfə. Düzəlişdən sonra bütün yoxlamalar yenidən işləyir (rəqəm mənbədə olmalıdır, media qaydası, saytın qaydası). Yenə keçmirsə o namizəddən video olmur, növbəti götürülür. Yalnız qeydi olan mətn (yazı səhvinə oxşayan söz, xarici yazılışlı ad, kalka) bir dəfə qaytarılır; alınmasa əvvəlki mətn qalır.
 - **Göstəriş** (prompt) də gücləndirilib: hər mətn göstərişində dil qaydası var (`.github/dil/az/gosteris.txt`: tərcümə et, köçürmə; türk sözlərinin qarşılığı; kalka nümunələri; xarici ad Azərbaycan hərfləri ilə). Qapı göstərişə güvənmir.
 - **Lüğət oxunmasa** (fayl yoxdur, pozulub) qapı bağlıdır: «yoxlanmadı» «keçdi» demək deyil.
@@ -1670,6 +1671,54 @@ Sərhəd:
 - Terminlər əl ilə yazılır: siyahıda olmayan yanlış söz tutulmur («Qızıl Ştat Döyüşçüləri» — komanda adının tərcüməsi — tutulmur).
 - Adın dili mətndən bilinmir: «səssiz u»dan başqa oxunuş qaydası (fransız «ch», ispan «j», alman «sch») qapıda yoxdur — onlar modelin işidir, qapı yalnız düzəlişin adı dəyişməsinə mane olur («Düzəliş adı dəyişə bilməz»).
 - **Saytın öz mətnləri**: termin və ad X yazıçısının izahında yaranır və saytın «Çox baxılan» zolağında da belə görünür. Bu iş yalnız videonu bağlayır; izahın özünü düzəltmək X yazıçısının işidir (eyni modul `node dil-yoxla.cjs yoxla -` ilə qoşula bilər).
+
+### Saitlərin ahəngi (2026-12-01)
+
+Canlı səhv: iş 46621986757 (01.12, 09:59 UTC; hesab videosu @lebedkoss, rusca danışıq; tam tərcümə altyazısı ilə paylaşıldı). Altyazıda «əgər səni icbari sığortası olmayan şəxs **vurarsə**» — kök «vurar» qalın saitlidir, şəkilçi «-sa» olmalıdır.
+
+Mənşə (jurnal və kod):
+
+1. Tərcüməni Gemini yazıb (mövcud mətn sorğusunun «tercume» massivi, `video-yazi.cjs` `tercumeYoxla`). Dil qapısı onu tapmışdı: «video: dil qapısı — şübhəli: … «vəssalam» — lüğətdə yoxdur; «deyilsənsə» — lüğətdə yoxdur; «oferta» — lüğətdə yoxdur; «vurarsə» — lüğətdə yoxdur», düzəlişə göndərdi, model «mətn dəyişmədi».
+2. Amma altyazının yoxlaması (`dilDovresi`-yə verilən `yoxla`) yalnız qaydaları (yad hərf, qan, müxalifət, qumar) yoxlayırdı — dil qapısının hökmü hesaba alınmırdı. Mətn yolunda bu hökm `checkText`-in içindədir, tərcümə yolunda yox idi. Dörd naməlum söz (yumşaq hədd 2-dir) olan altyazı «keçdi, 126 söz; qeyd: …» ilə videoya getdi.
+3. Son qapı («Videonu yoxla») altyazını heç oxumurdu: yalnız başlıq, qısa başlıq və diktor mətni.
+4. Lüğət ahəngi yarımçıq yoxlayırdı: şəkilçinin yalnız ilk saiti kökə tutuşdurulurdu (qalın/incə). Şəkilçinin içindəki saitlər ayrıca açılırdı — «gələcaq», «gəlməlı» söz sayılırdı; dodaq ahəngi yox idi — «gözin», «görüntülərü» söz sayılırdı.
+
+Həll (deterministik, əlavə Gemini sorğusu yoxdur):
+
+- **Tərcümə yolu bağlıdır.** `dilDovresi(…, { qapi: true })`: dil qapısının hökmü çağıranın yoxlamasına qoşulur — keçməyən altyazı Gemini-yə düzəlişə gedir (ən çox 2 dəfə), yenə keçmirsə tərcümə rədd olunur və video getmir («tərcümə yoxlamadan keçmədi: dil: …»). Dörd yol: `video-hesab.cjs`, `video-kanal.cjs`, `video-dunya.cjs` (iki yer), `video-ssenari.cjs`.
+- **Son qapı altyazını oxuyur.** `dil-yoxla.cjs video video.json xeber.json` `xeber.json`-dan `tercume.seqmentler[].az`-ı götürür (montaj onları sözlərinə görə bölüb vaxta bağlayır, söz dəyişmir — `video.ass`-dakı altyazı sətirləri eyni sözlərdir) və ayrıca yoxlayır: ikisi də keçməlidir. Jurnalda «dil qapısı: altyazı — N seqment: «…»», saxlananda «Dil qapısı: video getmir — altyazıda: …».
+- **Lüğət ahəngi tam yoxlayır.** Şəkilçinin hər saiti əvvəlkinə tabedir («AcAQ» → «acaq», «əcək»), dördvariantlı saitdə dodaq ahəngi də var (a, ı → ı; o, u → u; ö, ü → ü; e, ə, i → i). «-arkən/-ərkən»in «kən»i dəyişmir (gələrkən, alarkən).
+- **Yeni sərt sinif `ahenk`.** Söz lüğətdə yoxdur, amma lüğətdəki kökündən sonrakı şəkilçini kökün ahənginə görə yazanda tanınırsa (a/ə; ı/i/u/ü; q/k, ğ/y) düzgün yazılış yerinə yazılır: «vurarsə» → «vurarsa». Jurnalda «video: say düzəlişi — mətn: «vurarsə» → «vurarsa» (şəkilçi kökün ahənginə uyğunlaşdı)». İki fərqli yazılış mümkündürsə əvəz yoxdur, mətn keçmir. Gemini-yə getmir.
+
+Yalançı tutmanın ölçüsü (xəbər arxivi, 112 568 xəbər, 90 711 fərqli söz):
+
+| Nə ölçüldü | Nəticə |
+|---|---|
+| Lüğətin dəyişməsi: əvvəl tanınan, indi tanınmayan | 58 söz: demək olar hamısı yanlış təhlillə «söz» sayılan addır («Baku» = «bak+u», «Artur» = «art+ur», «Sandu») və əsl səhvlərdir («görüntülərü», «cəmiyyətinün», «müəllimü», «hədəfimız») |
+| Ahəng düzəlişi, kiçik hərfli söz, ilk qayda (hər tanınan yazılış) | 175 söz — yeni yazılışı arxivdə işlənən 46-sı hamısı əsl səhv; işlənməyənlərin təxminən yarısı alınma və ya düzgün söz: «sanitariya» → «sanitarıya», «klassika», «kabində» → «kabında», «diva» → «divə», «təhsilalanlar» |
+| Süzgəcdən sonra (kök ≥ 4 hərf, yoxsa yazılış arxivdə işlənməlidir; mürəkkəb söz, «-iya», «-ika», sondakı tək «-a», yalnız «i → ı» dəyişməsi istisna) | Azərbaycan saytlarında 45 söz: «orkestrın», «keçirildı», «xəsarətlərdın», «olinub», «mövzusundə», «yerunə»… Yanlış: «xəyalət» («xəyalət şəhəri» — `elave.txt`-yə yazıldı), «sənayə» → «sənaya» (düzgünü «sənaye»), «gediba» (qırıq söz) |
+| Böyük hərfli söz | 114 namizədin çoxu ad idi («Artur» → «artır», «Melisa» → «melisə», «Minayə» → «minaya»). Ona görə böyük hərfli söz yalnız cümlə başında (və ya bütünlüklə böyük hərflə), ardınca böyük hərfli söz gəlmirsə və mənbədə ad deyilsə düzəlir, yeni yazılış da arxivdə ən azı 30 dəfə işlənməlidir; son qapıda böyük hərfli söz addır |
+| «saat-lar», «kitab-lar» | düzgündür, toxunulmur (ahəngə tabedir) |
+| İş 46621986757-nin altyazısı | «vurarsə» → «vurarsa». İlk qayda «oferta»nı da «ofertə» edirdi (lüğətdə «ofert» kökü var) — sondakı tək «-a» istisnası bundandır |
+
+Lüğətə əlavə (düzgün sözlər tanınmırdı, altyazı bağlananda yalan saxlama olardı): «isə» ədatı şəxs şəkilçisindən sonra — «deyilsənsə», «bilirsənsə», «lazımdırsa» (arxivdə 78 söz yeni tanınır, hamısı düzgündür; «evsəsə» kimi cüt ədat tanınmır); `elave.txt`-yə «vəssalam», «oferta», «xəyalət».
+
+Son 7 gün (24.11 11:00 – 01.12 11:00 UTC, 219 paylaşılmış video; tərcümə altyazısı 01.12-dən var — 3 video, 17 seqment, `xeber.json`-dan):
+
+| Nə ölçüldü | Nəticə |
+|---|---|
+| Ahəng səhvi ilə gedən video (başlıq, qısa başlıq, mətn, altyazı) | **1** — iş 46621986757, altyazıda «vurarsə» |
+| Nöqtəsiz yazılış ahəngə oxşayır | iş 45813793223 (26.11, nöqtəsiz türk mətni): «heyatini» — ahəng qaydası «heyətini» deyirdi, düzgünü «həyatını»; indi nöqtəsiz yazılış (`herf`) üstündür, ahəng yalnız eyni sözü verəndə («keçirildı» → «keçirildi») özü yazır |
+| Yeni son qapı 219 video ilə | 25-i saxlanır; 24-ü köhnə qapıda da saxlanırdı (son qapıdan əvvəlki və ya köhnə qaydalı videolar), yeni olan yalnız 46621986757 — yalan saxlama 0 |
+| Seçim qapısı 3 tərcümə altyazısı ilə (`qapi: true`) | üçü də keçir; 46621986757-də «vurarsə» → «vurarsa» yerinə yazılır (əlavələrdən əvvəl «vəssalam», «deyilsənsə», «oferta» — 3 naməlum söz — onu saxlayardı) |
+| Lüğətdən düşən söz bu videolarda | «Baku» (46118208852, ad — qeyd olunur, saxlamır) |
+
+Sərhəd:
+
+- Qayda yalnız kökü lüğətdə olan sözdə işləyir. Kökü bilinməyən sözdə (ad, yeni alınma) ahəng yoxlanmır.
+- Qısa kökdə (3 hərf) yazılış arxivdə işlənməlidirsə, «gözin» → «gözün» kimi səhv yalnız «lüğətdə yoxdur» qeydi alır (yumşaq sinif).
+- Böyük hərfli söz cümlə ortasında addır: «Zəfər Gününu» düzəlmir (qeyd olunur).
+- Lüğətdə olmayan düzgün söz səhvin «düzgün» yazılışına oxşaya bilər («xəyalət» → «xəyalat» idi): görülən söz `elave.txt`-yə bir sətirdir.
 
 ### Nə tutulmur (dürüst sərhəd)
 

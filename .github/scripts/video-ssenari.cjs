@@ -298,7 +298,14 @@ function sayDoldur(title, text, source, { env = process.env, log = console.log, 
   return { title, text };
 }
 const sayQalir = r => Boolean(r?.subheli?.some(x => DY.OZU.has(x.nov)));
-async function dilDovresi(title, text, source, yoxla, { env = process.env, fetch: f = globalThis.fetch, log = console.log, basliq = true, tarix, baglam = "" } = {}) {
+// qapi: true — dil qapısının hökmü bağlayıcıdır (çağıranın yoxla()-sı onu özü yoxlamır). Tərcümə altyazıları üçün: 2026-12-01, iş
+// 46621986757 — altyazının yoxla()-sı yalnız qaydaları (yad hərf, qan, müxalifət) yoxlayırdı, dil qapısı «vurarsə»ni (və daha üç
+// naməlum sözü) tapıb düzəlişə göndərdi, model «mətn dəyişmədi» dedi və altyazı qapıdan keçməmiş halda videoya getdi.
+async function dilDovresi(title, text, source, yoxla, { env = process.env, fetch: f = globalThis.fetch, log = console.log, basliq = true, tarix, baglam = "", qapi = false } = {}) {
+  if (qapi) {
+    const oz = yoxla;
+    yoxla = (b, t) => { const w = oz(b, t); if (w) return w; const q = dilQapi(b, t, source, env, baglam); return q && !q.kecir ? `dil: ${q.sebeb}` : ""; };
+  }
   // Başlıq böyük hərflə başlayır (2026-11-29, canlı: «aktyor Şahin Nəsirov küçə həyatı yaşayır» paylaşıldı) — deterministik düzəliş.
   if (basliq && env.VIDEO_DIL_QAPI !== "0" && DY.varmi(dil().kod)) title = DY.boyukBasla(title, { dil: dil().kod });
   ({ title, text } = sayDoldur(title, text, source, { env, log, basliq, tarix, baglam }));
@@ -429,7 +436,7 @@ async function ssenari(a, page, { env = process.env, fetch: f = globalThis.fetch
     const yad = dil().re?.yadHerf;
     const tYox = t => (yad?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy({ ...a, summary: t }) ? "saytın qaydasından keçmir" : "");
     const menbe = seqmentler.map(h => h.m).join(" ");
-    const tr = await VY.tercumeYoxla(j?.tercume, seqmentler, { dovre: t => dilDovresi(clean(a.title), dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false }),
+    const tr = await VY.tercumeYoxla(j?.tercume, seqmentler, { dovre: t => dilDovresi(clean(a.title), dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
       kecirmi: t => { const q = dilQapi(clean(a.title), dilLatin(t), menbe); return !q || (q.kecir === true && !q.xeta); } });
     if (tr.yox) { log(`video: ${tr.yox} — başqa xəbər`); return { uygun: false, sebeb: tr.yox }; }
     tercume = { dil: yaziDil, seqmentler: tr.seqmentler, ehate: tr.ehate };

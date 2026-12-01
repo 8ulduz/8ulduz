@@ -52,3 +52,6 @@ qoğal
 səməni
 proyektor
 skandal
+xəyalət                 # «xəyalət şəhəri» (2026-12-01: ahəng qaydası onu «xəyal+at» sayıb «xəyalat» edirdi — arxivdə işlənir, lüğətdə yox idi)
+vəssalam                # danışıq dili: «vəssalam» (iş 46621986757 altyazısı)
+oferta                  # «icbari sığorta ofertası» (sığorta termini; lüğətdə «ofert» kökü var — ahəng qaydası «ofertə» etməsin)

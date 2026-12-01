@@ -22,9 +22,11 @@
 //             («Say qapısı» bölməsi, say.txt; sahib, 2026-11-30: «Neçə il ötür????»). Gemini-yə düzəlişə getmir: modeldən rəqəm istənilmir.
 //   idman     idman növünə yad termin: basketbolda «qol» («atış», «xal»). Növ hesabın adından və sözlərdən tanınır (idman.txt).
 //   adyaz     xarici adın yazılışı: mənbədə «Gui Santos» — səssiz «u» («Gi»), mətndə «Qiy».
+//   ahenk     saitlərin ahəngi: şəkilçi kökün son saitinə uyğun deyil («vurarsə» → «vurarsa», «görüntülərü» → «görüntüləri»).
+//             Kök lüğətdədir, düzgün yazılış tanınır — qapı özü yerinə yazır; Gemini-yə getmir.
 //   il        tarixin ili düşüb: mənbədə «2021-ci il noyabrın 30-u», mətndə «noyabrın 30-u» — keçmiş hadisə bu günün hadisəsi kimi
 //             oxunur. İl mənbədən yerinə yazılır; Gemini-yə getmir.
-// Sərt siniflər (turk, herf, dil, qisaltma, yazilis, say, il, idman, adyaz) bir söz də olsa keçmir. Yumşaq siniflərdə (yazi, namelum) ən çox YUMSAQ_MAX
+// Sərt siniflər (turk, herf, dil, qisaltma, yazilis, say, il, idman, adyaz, ahenk) bir söz də olsa keçmir. Yumşaq siniflərdə (yazi, namelum) ən çox YUMSAQ_MAX
 // söz qala bilər: yeni alınma söz lüğətdə olmaya bilər. «ad», «xarici» və «kalka» saxlamır, amma mətn Gemini-yə bir dəfə qaytarılır.
 // Hamısı həftəlik hesabata düşür (dil-lugat.cjs hesabat) — lüğəti böyütmək üçün.
 // Şübhəli söz varsa mətn Gemini-yə həmin sözlərlə geri qayıdır (video-ssenari.cjs dilDuzelt); yenə keçmirsə video getmir.
@@ -41,11 +43,13 @@ const SES = path.resolve(__dirname, "..", "ses-server");
 const lowerAz = s => String(s).replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase();
 const SAIT = "aıoueəiöü", QALIN = "aıou";
 // OZU: qapının özü düzəldən siniflər (DS.doldur) — Gemini-yə düzəlişə getmir: modeldən rəqəm və il istənilmir.
-const OZU = new Set(["say", "il", "idman", "adyaz"]);
-const SERT = new Set(["turk", "herf", "dil", "qisaltma", "yazilis", "say", "il", "idman", "adyaz"]), YUMSAQ = new Set(["yazi", "namelum"]);
+const OZU = new Set(["say", "il", "idman", "adyaz", "ahenk"]);
+const SERT = new Set(["turk", "herf", "dil", "qisaltma", "yazilis", "say", "il", "idman", "adyaz", "ahenk"]), YUMSAQ = new Set(["yazi", "namelum"]);
 const YUMSAQ_MAX = 2;
 const sonSait = w => { for (let i = w.length - 1; i >= 0; i--) if (SAIT.includes(w[i])) return w[i]; return ""; };
 const ilkSait = s => { for (const c of s) if (SAIT.includes(c)) return c; return ""; };
+// Dördvariantlı şəkilçinin saiti (I): a, ı → ı; o, u → u; ö, ü → ü; e, ə, i → i («kitab+ı», «göz+ü», «ev+i», «yol+u»).
+const dodaq = v => ("aı".includes(v) ? "ı" : "ou".includes(v) ? "u" : "öü".includes(v) ? "ü" : "i");
 // Nöqtəsiz yazılış: ə ı ö ü ş ç ğ → e i o u s c g (türk klaviaturası və ya ASCII).
 const sade = s => s.replace(/ə/g, "e").replace(/ı/g, "i").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ş/g, "s").replace(/ç/g, "c").replace(/ğ/g, "g")
   .normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -55,9 +59,12 @@ const sade = s => s.replace(/ə/g, "e").replace(/ı/g, "i").replace(/ö/g, "o").
 // kökdən sonra gəlir (ata+sı), «-» — samitlə bitəndən sonra (ev+i). Ahəng: şəkilçinin ilk saiti kökün son saiti ilə eyni sıradan
 // olmalıdır (qalın/incə). Sıra Azərbaycan dilinin qaydasıdır: kök → düzəltmə → cəm → mənsubiyyət → hal → ədat → xəbərlik → şəxs
 // («ev+lər+imiz+də+dir»); sıranı pozan düzülüş («xak+a+sı+ya») söz sayılmır. Türk şəkilçiləri (-yor, -ecek, -ler, -mek, -den) yoxdur.
+// Şəkilçinin içində də ahəng var: ilk saitdən sonrakı hər A və I əvvəlki saitə tabedir («AcAQ» → «acaq», «əcək»; «əcaq» yox).
+// 2026-12-01-ə qədər hər sait ayrıca açılırdı və «gələcaq», «gəlməlı» lüğət sözü sayılırdı.
 const ac = s => {
   let out = [""];
-  for (const c of s) out = c === "A" ? out.flatMap(x => [x + "a", x + "ə"]) : c === "I" ? out.flatMap(x => [x + "ı", x + "i", x + "u", x + "ü"]) : out.map(x => x + c);
+  for (const c of s) out = c === "A" ? out.flatMap(x => { const v = sonSait(x); return v ? [x + (QALIN.includes(v) ? "a" : "ə")] : [x + "a", x + "ə"]; })
+    : c === "I" ? out.flatMap(x => { const v = sonSait(x); return v ? [x + dodaq(v)] : [x + "ı", x + "i", x + "u", x + "ü"]; }) : out.map(x => x + c);
   return out.map(x => x.replace(/Q/g, (_, i) => (QALIN.includes(sonSait(x.slice(0, i))) ? "q" : "k")));
 };
 // "lAr m+ Im-" → [{ s: "lar", sert: "" }, { s: "m", sert: "V" }, { s: "ım", sert: "C" } …]
@@ -71,6 +78,7 @@ const AD_SEK = [
   ...siyahi("dIr dI- ydI+ mIş- ymIş+ sA- ysA+", 6),                                // xəbərlik
   ...siyahi("Am- yAm+ sAn IQ- yIQ+ sInIz lAr", 7),                                 // şəxs
   ...siyahi("m n q k nIz", 7).map(e => ({ ...e, sert: "D" })),                     // gəldi+m, gəlsə+k: yalnız -dI, -sA-dan sonra
+  ...siyahi("sA", 8).map(e => ({ ...e, sert: "P" })),                              // «isə» ədatı şəxsdən sonra: bilirsən+sə, deyiləm+sə (sə+sə yox)
 ];
 const DUZELTME = siyahi("lIQ lI sIz çI cIQ ncI+ IncI- şünas xana namə sevər pərəst vari");
 const KI = siyahi("kI ki");
@@ -81,7 +89,7 @@ const SABIT = new Set(["gil", "dək", "kən", "ki", "şünas", "xana", "namə", 
 // bağlama: ardınca yalnız xəbərlik və şəxs şəkilçisi gələ bilər (gəlir+di+m, gəlsin+lər), hal və cəm yox.
 const FEL_AD = [
   ...siyahi("AcAQ- yAcAQ+ mIş Ar- yAr+ mAlI AsI- yAsI+ mAz An- yAn+ dIQ mAQ mA Iş- yIş+ IcI- yIcI+"),
-  ...siyahi("Ir- yIr+ dI Ib- yIb+ sA mIr mAdAn ArAQ- yArAQ+ ArkAn- yArkAn+ sIn In- yIn+ AQ- yAQ+ Im- yIm+ IncA- yIncA+ AlI- yAlI+ dIQcA A- yA+").map(e => ({ ...e, xeber: true })),
+  ...siyahi("Ir- yIr+ dI Ib- yIb+ sA mIr mAdAn ArAQ- yArAQ+ Arkən- yArkən+ sIn In- yIn+ AQ- yAQ+ Im- yIm+ IncA- yIncA+ AlI- yAlI+ dIQcA A- yA+").map(e => ({ ...e, xeber: true })),
 ];
 // Fel kökündən fel: növ (məchul, qayıdış, qarşılıq, icbar).
 const FEL_FEL = siyahi("Il- In- n+ Iş- ş+ dIr t+");
@@ -95,7 +103,8 @@ function aheng(kok, sek) {
   if (!v) return true;
   const k = sonSait(kok);
   if (!k) return true;
-  return QALIN.includes(v) === QALIN.includes(k);
+  // Dördvariantlı saitdə dodaq ahəngi də: «göz+ün», «göz+in» yox.
+  return "ıiuü".includes(v) ? v === dodaq(k) : QALIN.includes(v) === QALIN.includes(k);
 }
 // Sait önündə kökün son samiti dəyişir: uşaq → uşağ+ı, çiçək → çiçəy+i, get → ged+ir; son sait düşür: oğul → oğl+u.
 function kokler(b, sek, L) {
@@ -115,7 +124,7 @@ function kokler(b, sek, L) {
 function ayir(L, w, e) {
   if (e.s.length >= w.length - 1 || !w.endsWith(e.s)) return [];
   const b = w.slice(0, -e.s.length), saitle = SAIT.includes(b[b.length - 1]);
-  if ((e.sert === "V" && !saitle) || (e.sert === "C" && saitle) || (e.sert === "D" && !/(?:d[ıiuü]|s[aə])$/.test(b))) return [];
+  if ((e.sert === "V" && !saitle) || (e.sert === "C" && saitle) || (e.sert === "D" && !/(?:d[ıiuü]|s[aə])$/.test(b)) || (e.sert === "P" && /s[aə]$/.test(b))) return [];
   return kokler(b, e.s, L).filter(k => aheng(k, e.s));
 }
 
@@ -176,12 +185,12 @@ function lugat(kod = "az", { kok = KOK, ses = SES } = {}) {
 // Söz kökdən şəkilçilərlə düzəlirmi. Qaytarır: törəmə yolu (["kök(ad)", "+lər", "+in"]) və ya null.
 //   adYol(w, hedd, ki, duz): hedd — bu yerdə icazəli ən böyük pillədən bir artıq (şəkilçilər sondan soyulur, pillə azalmalıdır);
 //   ki — «-ki» hələ işlənə bilər (evdə+ki+lər); duz — düzəltmə şəkilçisi sayı.
-function adYol(L, w, hedd = 8, ki = 1, duz = 2, fel = true) {
+function adYol(L, w, hedd = 9, ki = 1, duz = 2, fel = true) {
   const acar = `${w}|${hedd}|${ki}|${duz}|${fel}`;
   if (L.yad.ad.has(acar)) return L.yad.ad.get(acar);
   let r = null;
   // Arxiv sözü kök kimi yalnız 3 hərfdən uzundursa işlənir («pa», «ko» kimi qırıntılardan söz düzəlməsin).
-  if (L.ad.has(w) || (L.korpus.has(w) && (hedd === 8 || w.length > 2))) r = [`${w}(${L.ad.has(w) ? "ad" : "arxiv"})`];
+  if (L.ad.has(w) || (L.korpus.has(w) && (hedd === 9 || w.length > 2))) r = [`${w}(${L.ad.has(w) ? "ad" : "arxiv"})`];
   else if (w.length > 2) {
     L.yad.ad.set(acar, null);                              // dövrə olmasın
     const sina = (sekler, davam) => { for (const e of sekler) for (const k of ayir(L, w, e)) { const y = davam(k, e); if (y) return [...y, "+" + e.s]; } return null; };
@@ -240,6 +249,63 @@ function taniyir(L, w) {
   if (w.length > 8 && w.endsWith("arası")) return duzelir(L, w.slice(0, -5), "ad");
   return false;
 }
+
+// Şəkilçi kökün ahənginə görə yazılır: a/ə; ı/i/u/ü; saitdən sonra q/k (-lıq/-lik, -acaq/-əcək); iki sait arasında ğ/y (-acağı/-əcəyi;
+// qalın sözdə «y» bitişdirici də ola bilər — «atası+yla» — ona görə hər ikisi namizəddir). Qaytarır: mümkün yazılışlar.
+function ahengle(kok, sek) {
+  let o = sonSait(kok), out = [""], harm = false;
+  for (let i = 0; i < sek.length; i++) {
+    const c = sek[i], qalin = QALIN.includes(o), sonra = sek[i + 1] || "";
+    if (c === "a" || c === "ə") { o = qalin ? "a" : "ə"; out = out.map(x => x + o); harm = true; continue; }
+    if ("ıiuü".includes(c)) { o = dodaq(o); out = out.map(x => x + o); harm = true; continue; }
+    if (harm && (c === "q" || c === "k") && !SAIT.includes(sonra)) out = out.map(x => x + (qalin ? "q" : "k"));
+    else if (harm && (c === "ğ" || c === "y") && SAIT.includes(sonra)) out = qalin ? out.flatMap(x => [x + "ğ", x + "y"]) : out.map(x => x + "y");
+    else out = out.map(x => x + c);
+    harm = false;
+  }
+  return out;
+}
+// Ahəng səhvi: söz tanınmır, amma lüğətdəki kökündən sonrakı şəkilçini kökün ahənginə görə yazanda tanınır («vurarsə» → «vurarsa»:
+// «vurar» + «sə»). Qaytarır: tanınan yazılışlar (kiçik hərflə; boşdursa ahəng səhvi deyil). Dəyişən yalnız şəkilçidir — kök qalır.
+// Ölçü (2026-12-01, xəbər arxivi, 112 568 xəbər, kiçik hərfli sözlər): yeni yazılışı arxivdə işlənən 46 sözün hamısı əsl səhvdir
+// («keçirildı», «görüntülərü», «cəmiyyətinün», «olinub»); arxivdə işlənməyən yazılışların təxminən yarısı alınma və ya düzgün sözdür:
+// qısa kökdən («kab+ində» → «kabında», «div+a» → «divə», «bar+də» → «barda»), alınma şəkilçidən («sanitariya», «klassika»,
+// «metrikaları»), mürəkkəb sözdən («təhsil+alanlar»). Ona görə:
+//   kök ən azı AHENG_KOK hərfdir, deyilsə yeni yazılış arxivdə işlənməlidir (korpus.txt, tezlik.txt);
+//   kökdən sonrakı hissə özü söz deyil (mürəkkəb söz); «-iya», «-ika» və sondakı tək «-a» alınma sonluğu deyil (iş 46621986757:
+//   rusca «oferta» — lüğətdə «ofert» kökü var, «ofertə» olmamalıdır);
+//   yalnız «i» → «ı» dəyişirsə bu ahəng yox, nöqtəsiz yazılışdır (herf sinfi: «humani», «irfani» — Gemini-yə gedir).
+const AHENG_KOK = 4;
+function ahengDuzelt(L, w) {
+  if (w.length < 4 || !/^[a-zçəğıöşü]+$/.test(w) || taniyir(L, w)) return [];
+  const tap = new Set(), tez = y => (L.korpusSay.get(y) || L.tezlik.get(y) || 0) > 0;
+  for (let k = w.length - 1; k >= 2; k--) {
+    const kok = w.slice(0, k), sek = w.slice(k);
+    if (!sonSait(kok) || !(taniyir(L, kok) || felYol(L, kok))) continue;
+    if ((sek.length >= 3 && taniyir(L, sek)) || /i[yk][aə]/.test(w.slice(Math.max(0, k - 2)))) continue;
+    if (sek === "a") continue;                                       // alınma ismin sonu: «oferta» (kök «ofert»), «klassika», «diva»
+    for (const s of ahengle(kok, sek)) {
+      const y = kok + s;
+      if (y === w || !taniyir(L, y) || (k < AHENG_KOK && !tez(y))) continue;
+      if ([...y].every((c, i) => c === w[i] || (w[i] === "i" && c === "ı"))) continue;
+      tap.add(y);
+    }
+  }
+  return [...tap];
+}
+// Mətndəki söz üçün ahəng düzəlişi (sözleriYoxla və DS.yoxla eyni qaydanı işlədir). Böyük hərfli söz çox vaxt addır: arxivdə böyük
+// hərfli 114 namizədin çoxu ad idi («Artur» → «artır», «Melisa» → «melisə», «Minayə» → «minaya»). Ona görə böyük hərfli söz yalnız
+// cümlənin başında (və ya bütünlüklə böyük hərflə) və ardınca böyük hərfli söz gəlmirsə (ad-soyad) düzəlir, yeni yazılış da arxivdə
+// ən azı AHENG_BOYUK dəfə işlənməlidir («Güləşçimuz» → «Güləşçimiz», «İçındə» → «İçində»). Son qapıda (opt.son) böyük hərfli söz addır.
+const AHENG_BOYUK = 30;
+function ahengSoz(L, s, { ilk = false, sonraBoyuk = false, son = false } = {}) {
+  const boyuk = /^\p{Lu}/u.test(s), hamisi = s.length >= 4 && !/\p{Ll}/u.test(s);
+  if (boyuk && (son || sonraBoyuk || (!ilk && !hamisi))) return [];
+  const d = ahengDuzelt(L, lowerAz(s));
+  return boyuk ? d.filter(y => (L.korpusSay.get(y) || L.tezlik.get(y) || 0) >= AHENG_BOYUK) : d;
+}
+const yazilisKimi = (yeni, kohne) => (kohne.length >= 4 && !/\p{Ll}/u.test(kohne) ? yeni.replace(/i/g, "İ").toUpperCase()
+  : /^\p{Lu}/u.test(kohne) ? (yeni[0] === "i" ? "İ" : yeni[0].toUpperCase()) + yeni.slice(1) : yeni);
 
 // Türkcə söz: turk.txt (sözün özü və ya şəkilçili forması) — [türk sözü, qarşılıq]; tr.txt — [söz, ""].
 // Şəkilçili forma yalnız ən azı 4 hərfli sözdən və ən çox 7 hərfli şəkilçi ilə tutulur («abd» sözü «Abdullazadə»ni tutmasın).
@@ -626,7 +692,32 @@ const DS = (() => {
       out.push({ soz, nov: "il", teklif: yeni, cumle: cumleOf(t, x.i), esas: Y ? `mənbədə ${Y}-${siraSek(Y)} il` : `mənbədə iki il: ${iller.join(", ")}`,
         evez: Y ? { i: x.i, son: x.son, yeni } : null });
     }
-    out.push(...idmanYoxla(t, T, ctx), ...adYazilisi(t, T, ctx));
+    out.push(...idmanYoxla(t, T, ctx), ...adYazilisi(t, T, ctx), ...ahengYoxla(t, T, ctx));
+    return out;
+  }
+
+  // --- Saitlərin ahəngi -----------------------------------------------------------------------------------------------------------
+  // 2026-12-01, iş 46621986757 (hesab videosu, rusca danışığın tərcümə altyazısı): «vurarsə» getdi — kök «vurar» qalın saitlidir,
+  // şəkilçi «-sa» olmalıdır. Söz lüğətdə yoxdur, amma şəkilçini kökün ahənginə görə yazanda tanınır — yeni yazılış yerinə yazılır
+  // (sinif «ahenk», Gemini-yə getmir). İki fərqli yazılış tanınırsa əvəz yoxdur, mətn keçmir. Qayda və ölçü: ahengDuzelt, ahengSoz.
+  function ahengYoxla(t, T, ctx) {
+    const L = lugat(ctx.dil || "az", ctx), adlar = menbeAdlari(ctx.adMenbe ?? ctx.menbe), out = [];
+    for (let i = 0; i < T.length; i++) {
+      const x = T[i];
+      if (x.num || x.s.length < 4 || !/^\p{L}+$/u.test(x.s)) continue;
+      if (L.oxunus.has(x.s) || L.qisaltma.has(x.s) || taniyir(L, x.lw) || turkdur(L, x.lw, false, false)) continue;
+      if (/^\p{Lu}/u.test(x.s) && (menbedeVar(adlar, x.s) || menbedeVar(adlar.bas, x.s))) continue;        // mənbədəki ad
+      const once = t.slice(0, x.i), p = Math.max(...[".", "!", "?", "…", ":", ";", "\n"].map(c => once.lastIndexOf(c)));
+      const ilk = !/\p{L}/u.test(once.slice(p + 1).replace(/[«"“(]/g, ""));
+      const n = T[i + 1], sonraBoyuk = Boolean(n && !n.num && /^\p{Lu}\p{Ll}/u.test(n.s) && /^\s+$/.test(t.slice(x.son, n.i)));
+      const d = ahengSoz(L, x.s, { ilk, sonraBoyuk, son: ctx.son });
+      if (!d.length) continue;
+      const nq = noqteli(L, x.lw, false);
+      if (nq && !d.includes(nq)) continue;                                               // nöqtəsiz yazılışdır (herf): «heyatini» → «həyatını»
+      const yeni = d.length === 1 ? yazilisKimi(d[0], x.s) : "";
+      out.push({ soz: x.s, nov: "ahenk", teklif: yeni || d.map(y => yazilisKimi(y, x.s)).join(" / "), cumle: cumleOf(t, x.i),
+        esas: yeni ? "şəkilçi kökün ahənginə uyğunlaşdı" : "iki yazılış mümkündür", evez: yeni ? { i: x.i, son: x.son, yeni } : null });
+    }
     return out;
   }
 
@@ -886,6 +977,10 @@ function sozleriYoxla(text, opt = {}) {
       // Nöqtəsiz yazılış. Qısa adda yalnız arxivdəki məlum ada görə («Istanbul» → «İstanbul»): «Karcı» soyadı «karçı» sözü deyil.
       // Uzun söz lüğətdən də düzələ bilər («Prokurorlugunun» → «Prokurorluğunun»).
       const nq = noqteli(L, lw, addir && lw.length < 9);
+      // Ahəng səhvi («vurarsə»): DS.yoxla eyni qayda ilə tapır, DS.doldur yerinə yazır (sinif «ahenk»). Nöqtəsiz yazılış başqa söz
+      // verirsə o üstündür: «heyatini» «həyatını»dır, «heyət+ini» yox (26.11, iş 45813793223); eyni sözü verirsə («keçirildı») — ahəng.
+      const ah = opt.say !== false ? ahengSoz(L, w, { ilk, sonraBoyuk: Boolean(sn), son: opt.son }) : [];
+      if (ah.length && (!nq || ah.includes(nq))) continue;
       if (nq) { elave(w, "herf", boyukdur ? nq[0].replace("i", "İ").toUpperCase() + nq.slice(1) : nq, cumle); continue; }
       if (addir) { elave(w, XARICI.test(w) ? "xarici" : "ad", "", cumle); continue; }
       if (menbedeSoz(lw)) continue;                                                      // azərbaycanca mənbənin öz sözü
@@ -896,7 +991,7 @@ function sozleriYoxla(text, opt = {}) {
   }
   // Say qapısı: «il ötür», «nəfər ölüb» — say yoxdur. say.txt oxunmasa xəta atılır (qapı bağlı).
   // opt.sayMetn: oxunan hissələr cümlənin ortasından bölünür («…qəzadan 5» / «il ötür.») — say qapısı onları birləşdirilmiş oxuyur.
-  if (opt.say !== false) for (const x of DS.yoxla(opt.sayMetn ?? t, { dil: opt.dil || "az", kok: opt.kok, istinad: opt.istinad, menbe: opt.sayMenbe ?? opt.menbe, tarix: opt.tarix, baglam: opt.baglam }))
+  if (opt.say !== false) for (const x of DS.yoxla(opt.sayMetn ?? t, { dil: opt.dil || "az", kok: opt.kok, istinad: opt.istinad, menbe: opt.sayMenbe ?? opt.menbe, adMenbe: opt.menbe, tarix: opt.tarix, baglam: opt.baglam, son: opt.son }))
     elave(x.soz, x.nov, x.teklif, x.cumle);
   // Qeyd (saxlamır, Gemini-yə getmir; həftəlik hesabatda sayılır): sözlə yazılan say Azərbaycan dilindəki mənbədə yoxdur. Ölçü
   // (27–30.11, mənbəsi olan 34 video): 13-ü sayı sözlə yazır, kanal videolarında hamısı mənbə ilə düz gəlir — sərt qayda üçün əsas yoxdur.
@@ -1013,7 +1108,7 @@ function adQoru(evvel, sonra, opt = {}) {
 const NOV_AD = { turk: "türkcə söz", herf: "hərf səhvi və ya nöqtəsiz yazılış", dil: "mətn Azərbaycan dilində deyil", qisaltma: "oxunuşu bilinməyən qısaltma",
   yazilis: "oxunuşu bilinməyən yazılış", yazi: "yazı səhvi ola bilər", ad: "lüğətdə və mənbədə olmayan ad", xarici: "xarici yazılışlı ad", namelum: "lüğətdə yoxdur", kalka: "hərfi tərcümə (kalka)",
   say: "say tələb edən ifadə rəqəmsizdir", il: "tarixin ili düşüb", sozsay: "sözlə yazılan say mənbədə yoxdur",
-  idman: "idman növünə yad termin", adyaz: "adın yazılışı mənbədəki oxunuşa uyğun deyil" };
+  idman: "idman növünə yad termin", adyaz: "adın yazılışı mənbədəki oxunuşa uyğun deyil", ahenk: "saitlərin ahəngi pozulub" };
 const izah = r => r.subheli.slice(0, 12).map(x => `«${x.soz}» — ${NOV_AD[x.nov]}${x.teklif ? ` (${x.teklif})` : ""}`).join("; ")
   + (r.subheli.length > 12 ? `; və daha ${r.subheli.length - 12}` : "");
 
@@ -1040,7 +1135,16 @@ function videoYoxla(m, opt = {}) {
   // Qısa başlıq (ekranda iri yazılır; xeber.json «qisa») başlıq kimi yoxlanır.
   // Say qapısının mənbəsi: kanal və hesab videosunda paylaşımın mətni xeber.json-dadır (esli.metn) — «illər ötür»ün sayı oradan bilinir.
   const sayMetn = [m.text, (m.oxunan || []).join(" "), (m.yazilar || []).join(" ")].filter(Boolean).map(String).join("\n");
-  return metnYoxla({ basliq: [m.title, m.qisa].filter(Boolean).join("\n"), metn, menbe: opt.menbe || "" }, { son: true, sayMenbe: m.sayMenbe || "", sayMetn, baglam: [m.source, m.sourceUrl].filter(Boolean).join(" "), ...opt });
+  const baglam = [m.source, m.sourceUrl].filter(Boolean).join(" ");
+  const r = metnYoxla({ basliq: [m.title, m.qisa].filter(Boolean).join("\n"), metn, menbe: opt.menbe || "" }, { son: true, sayMenbe: m.sayMenbe || "", sayMetn, baglam, ...opt });
+  // Tərcümə altyazıları (xeber.json «tercume.seqmentler[].az»; montaj onları sözlərinə görə bölüb vaxta bağlayır, söz dəyişmir) ayrıca
+  // yoxlanır — seçimdə də ayrıca yoxlanıb (dilDovresi qapi). Ekranda yazılır, oxunmur: qısaltmanın oxunuşu yoxlanmır. İkisi də keçməlidir.
+  const alt = (m.altyazi || []).map(String).filter(Boolean);
+  if (!alt.length) return r;
+  const s = sozleriYoxla(alt.join("\n"), { son: true, ...opt, menbe: opt.menbe || "", oxunus: false, istinad: [m.title || ""], sayMenbe: m.sayMenbe || "", sayMetn: alt.join(" "), baglam });
+  const a = hokm(s.subheli, s.say, opt);
+  return { subheli: [...r.subheli, ...a.subheli.map(x => ({ ...x, yer: "altyazi" }))], soz: r.soz + a.soz, kecir: r.kecir && a.kecir, altyazi: alt.length,
+    sebeb: !r.kecir ? r.sebeb : a.kecir ? "" : `altyazıda: ${a.sebeb}`, duzelt: r.duzelt || a.duzelt };
 }
 
 function main(argv = process.argv.slice(2)) {
@@ -1052,9 +1156,15 @@ function main(argv = process.argv.slice(2)) {
     else if (mode === "video" && a) {
       const m = JSON.parse(oxu(a)), kod = String(m.lang || "az");
       if (b) {                                                                             // xeber.json: qısa başlıq, paylaşımın mətni
-        try { const x = JSON.parse(oxu(b)); if (x.qisa && !m.qisa) m.qisa = String(x.qisa); if (x.esli?.metn) m.sayMenbe = String(x.esli.metn); } catch {}
+        try {
+          const x = JSON.parse(oxu(b));
+          if (x.qisa && !m.qisa) m.qisa = String(x.qisa);
+          if (x.esli?.metn) m.sayMenbe = String(x.esli.metn);
+          if (Array.isArray(x.tercume?.seqmentler)) m.altyazi = x.tercume.seqmentler.map(q => String(q?.az ?? "").trim()).filter(Boolean);   // tərcümə altyazıları
+        } catch {}
       }
       if (m.qisa) console.log(`dil qapısı: qısa başlıq — «${m.qisa}»`);                    // jurnalda qalır: həftəlik ölçü üçün
+      if (m.altyazi?.length) console.log(`dil qapısı: altyazı — ${m.altyazi.length} seqment: «${m.altyazi.join(" ‖ ").slice(0, 600)}»`);
       if (process.env.VIDEO_DIL_QAPI === "0") { console.log("dil qapısı: söndürülüb (VIDEO_DIL_QAPI=0)"); return 0; }
       if (!varmi(kod)) { console.log(`dil qapısı: «${kod}» dilinin lüğəti yoxdur — yoxlanmır`); return 0; }
       r = videoYoxla(m, { dil: kod });
@@ -1074,5 +1184,5 @@ function main(argv = process.argv.slice(2)) {
 
 if (require.main === module) process.exitCode = main();
 
-module.exports = { lugat, varmi, MECBURI, boyukBasla, duzelir, yol, taniyir, turkdur, oxsar, noqteli, yaziYoxla, metnYoxla, videoYoxla, izah, skelet, sade, menbedeVar, menbeAdlari, adQoru, YAZDIR,
+module.exports = { lugat, varmi, ahengDuzelt, ahengle, MECBURI, boyukBasla, duzelir, yol, taniyir, turkdur, oxsar, noqteli, yaziYoxla, metnYoxla, videoYoxla, izah, skelet, sade, menbedeVar, menbeAdlari, adQoru, YAZDIR,
   lowerAz, NOV_AD, SERT, OZU, YUMSAQ, YUMSAQ_MAX, KOK, DS };
