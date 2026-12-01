@@ -278,3 +278,21 @@ test("son-dəqiqə: the last gate is semantic — the Decision API (event minus 
   assert.match(logs.join("\n"), /semantik qapı — Decision hadisə 0\.20 − qeyri-hadisə 0\.90 = -0\.70 < 0\.45[\s\S]*keçmədi — semantik qapı/);
   assert.equal(res.state.posts.length, 0); assert.ok(!calls.some(u => /sendPhoto|photos/.test(u))); assert.ok(!logs.join("\n").includes("GKEY"));
 });
+
+test("son-dəqiqə: manual delete (el_sil, owner's order) removes only the named cards and posts nothing new", async () => {
+  const mk = (id, extra) => ({ t: NOW - 3600e3, id, ids: [id], urls: [], title: id, a: { title: id, summary: "" }, ...extra });
+  const state = { posts: [mk("aaaaaaaaaaaaaaa1", { tg: { chat: -1, msg: 1255 }, igId: "I1" }), mk("aaaaaaaaaaaaaaa2", { fb: "1_2", igId: "I2" }), mk("aaaaaaaaaaaaaaa3", { fb: "1_3" })] };
+  const calls = [], f = async (u, init = {}) => { calls.push(`${init.method || "GET"} ${u}`); const s = String(u);
+    if (s.includes("fields=access_token")) return { ok: true, json: async () => ({ access_token: "P" }) };
+    if (s.includes("deleteMessage")) return { ok: true, json: async () => ({ ok: true }) };
+    if (s.includes("/I2?")) return { ok: false, status: 400, json: async () => ({ error: { message: "Unsupported delete request" } }) };
+    return { ok: true, json: async () => ({ success: true }) }; };
+  const logs = [];
+  const r = await SD.gonder({ articles: [xeber("Bakıda binada yanğın baş verib", { n: 5 })], now: NOW, state, env: ENV, f, log: s => logs.push(s), elSil: ["aaaaaaaaaaaaaaa1", "aaaaaaaaaaaaaaa2", "bbbbbbbbbbbbbbbb"],
+    renderFn: async () => { throw new Error("kart çəkilməməli idi"); } });
+  const log = logs.join("\n");
+  assert.match(log, /SİLİNDİ — aaaaaaaaaaaaaaa1: sahibin göstərişi ilə \(əl ilə silmə\) → telegram ✓ · instagram hekayə ✓/);
+  assert.match(log, /SİLİNDİ — aaaaaaaaaaaaaaa2: sahibin göstərişi ilə \(əl ilə silmə\) → facebook ✓ · instagram hekayə ✗ Unsupported delete request/);
+  assert.match(log, /bbbbbbbbbbbbbbbb vəziyyətdə yoxdur/);
+  assert.ok(!r.state.posts[2].silindi, "adı çəkilməyən kart qalır"); assert.ok(!calls.some(c => /1_3|sendPhoto|\/photos/.test(c)), "başqa heç nə");
+});

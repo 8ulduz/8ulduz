@@ -343,10 +343,11 @@ function silinmeli(p, lent, policy) {
   if (p.a && policy(p.a)) return "saytın qaydası indi rədd edir";
   return "";
 }
-async function silmeler({ st, lent, policy, net, log, now }) {
+async function silmeler({ st, lent, policy, net, log, now, elle = new Set() }) {
   for (const p of st.posts) {
     if (p.silindi || !(p.tg || p.fb || p.igId)) continue;
-    const sebeb = silinmeli(p, lent, policy);
+    // Əl ilə silmə (iş axınının el_sil girişi, kartın nömrəsi): sahibin göstərişi ilə — məs. 01.12-nin üç yalançı kartı («Sil»).
+    const sebeb = elle.has(p.id) ? "sahibin göstərişi ilə (əl ilə silmə)" : silinmeli(p, lent, policy);
     if (!sebeb) continue;
     const res = [], safe = pr => pr.catch(e => ({ ok: false, error: String(e?.message || e).slice(0, 200) }));
     if (p.tg && net.has.telegram) res.push(["telegram", await safe(net.telegramSil(p.tg.chat, p.tg.msg))]);
@@ -412,9 +413,13 @@ async function semantikQapi(post, env = process.env, f = globalThis.fetch, nowFn
 
 // Bir dövrə: seçim, kart, paylaşım. Heç vaxt atmır; vəziyyəti qaytarır. gordu: hadisənin saytın canlı lentində görüldüyü an (dispatch-in
 // «gordu» girişi, yoxdursa lentin updatedAt-ı) — gecikmə ondan sayılır.
-async function gonder({ articles, now, gordu, state, tixacState = {}, lent = {}, env = process.env, f = globalThis.fetch, log = console.log, renderFn = TP.render, nowFn = Date.now, policy = () => false }) {
+async function gonder({ articles, now, gordu, state, tixacState = {}, lent = {}, elSil = [], env = process.env, f = globalThis.fetch, log = console.log, renderFn = TP.render, nowFn = Date.now, policy = () => false }) {
   const o = ayarlar(env), st = oxuVeziyyet(state, now);
-  await silmeler({ st, lent, policy, net: TP.sebekeler(env, f), log, now });
+  const elle = new Set(elSil);
+  for (const id of elle) if (!st.posts.some(p => p.id === id)) log(`son-dəqiqə: əl ilə silmə — ${id} vəziyyətdə yoxdur (son 48 saatın kartı deyil)`);
+  await silmeler({ st, lent, policy, net: TP.sebekeler(env, f), log, now, elle });
+  // Əl ilə silmə işi yalnız silir: yeni kart seçilmir və paylaşılmır.
+  if (elle.size) return { state: st, sum: [] };
   const s = secim(articles, now, st, o, policy);
   for (const r of (s.redd || []).slice(0, 5)) log(`son-dəqiqə: keçmədi — ${r}`);
   if (!s.post) { log(`son-dəqiqə: ${s.yox}`); return { state: st, sum: [] }; }
@@ -533,7 +538,8 @@ async function main() {
     const lent = readJson(a, {}), state = readJson(b, {}), tixacState = readJson(d, {}), now = Date.now();
     const gordu = Date.parse(process.env.SON_DEQIQE_GORDU || "") || Date.parse(lent.updatedAt || "") || now;
     const policy = policyOf(), articles = (lent.articles || []).filter(x => !policy(x));
-    const res = await gonder({ articles, now, gordu, state, tixacState, policy, lent });
+    const elSil = String(process.env.SON_DEQIQE_EL_SIL || "").split(/[\s,]+/).filter(x => /^[0-9a-f]{16}$/.test(x));
+    const res = await gonder({ articles, now, gordu, state, tixacState, policy, lent, elSil });
     fs.writeFileSync(c, JSON.stringify(res.state));
     const gs = process.env.GITHUB_STEP_SUMMARY;
     if (gs && res.post) {
