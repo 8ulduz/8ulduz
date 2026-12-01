@@ -586,15 +586,18 @@ async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch
 // Burada bizim yazı hələ yoxdur: oxunan hər üst yazı yaddır (eyni OCR yolu, bizim siyahı boş).
 const ON_PROMPT = OCR_PROMPT.replace("{kontekst}", `Kadrlar başqa müəllifin videosundandır; videoya sonradan əlavə olunmuş loqo, su nişanı
 və yazılar silinib (bulanıq yamaq) və ya kadrdan kəsilib. Kadrın aşağısındakı düz tünd zolaq (panel) bizimdir.`).replace("{nisan}", "");
-// tam (bütöv klip, ≤ 120 s): 6 kadr bütün pəncərədən — kadrlar arası ~20 s qalır.
+// tam (bütöv klip, ≤ 120 s; sahibin seçimi): bir sorğuda hər ON_TAM_ADDIM s-dən bir kadr — videoya qısa müddətə qoyulan kart da düşür
+// (iş 46711079206, Ms. Rachel: 28,5–30,5 s-dəki reklam kartı 6 kadrın arasında qaldı, son qapı tutdu). Sorğu sayı dəyişmir.
 // İlk kadr (KADR_ILK_S) və montajın kəsim yeri (koordinator, 2026-12-01; iş 46712808036, TMZ — sağ yuxarıdakı «MrBeast's "Drive Around
 // Lamborghini…» yazısı klip boyu idi: bu yoxlama kadrı ortadan (cx 0,5) kəsib yazını görmədi, montajın ağıllı kəsimi isə sağa sürüşdü və
 // son qapı onu örtük kadrında, 0,3 s-də tutdu). planOf(t): həmin anın kəsimi montajdakı kimi (focusOf: t ətrafındakı 4 s-in hərəkəti).
+const ON_TAM_ADDIM = 2;
 async function onYoxla(file, plan, dur, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {}, tam = false, planOf = null } = {}) {
   const VX = require("./video-xeber.cjs"), M = require("./video-menbe.cjs");
   const P = tam ? M.TAM_PENCERE_S : 59;
-  const vaxtlar = [Math.min(M.KADR_ILK_S, dur / 4), ...(tam ? [0.1, 0.26, 0.42, 0.58, 0.74, 0.9] : [0.2, 0.5, 0.8]).map(k => Math.min(dur, P) * k)]
-    .map(t => Math.round(t * 10) / 10);
+  const pd = Math.min(dur, P), sik = [];
+  if (tam) for (let t = ON_TAM_ADDIM; t < pd - 0.3; t += ON_TAM_ADDIM) sik.push(t);
+  const vaxtlar = [Math.min(M.KADR_ILK_S, dur / 4), ...(tam ? sik : [0.2, 0.5, 0.8].map(k => pd * k))].map(t => Math.round(t * 10) / 10);
   const planAt = t => { try { return (planOf && planOf(t)) || plan; } catch { return plan; } };
   const cek = deps.cek || ((t, pl) => onKadr(file, t, pl));
   const kadrlar = deps.kadrlar || (() => vaxtlar.map(t => cek(t, planAt(t))).filter(b => b?.length));
@@ -682,7 +685,8 @@ async function duzelt({ file, dur, yad, sil = [], uzler = [], planAt, env = proc
   const yeni = [...sil], kes = [], izah = [];
   for (const g of yadQruplari(yad)) {
     const qutu = g.items.find(i => i.qutu)?.qutu || null;
-    let statikdir = g.kadrlar.length >= 2 && !qutu;
+    // Statik: ən azı iki kadrda və aralarında KES.maxS-dən çox (sıx yoxlamada yaxın iki kadr keçici kart ola bilər — aralığı yoxlanır).
+    let statikdir = g.kadrlar.length >= 2 && !qutu && g.kadrlar.at(-1) - g.kadrlar[0] > KES.maxS;
     if (!statikdir) {
       const r = await yaziAraligi(file, g.metn, g.kadrlar[0], dur, { planAt, env, fetch: f, log, deps, qutu });
       if (r.yox) return { redd: `«${g.metn.slice(0, 40)}» — ${r.yox}` };

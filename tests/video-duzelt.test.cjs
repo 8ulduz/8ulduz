@@ -153,3 +153,11 @@ test("duzelt: if the transient box cannot be cut, the old rule stays — it is c
   const j = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
   assert.equal(j.ortuk.sil.length, 1);
 });
+
+test("duzelt: in the dense check a card seen on two close frames (28.3 and 30.3 s) is transient — its span is looked up and cut, not covered for the whole clip", async () => {
+  const deps = { cek: t => Buffer.from(String(t)), kadrSor: async (p, jpg) => ({ j: { kadrlar: jpg.map((b, i) => { const t = Number(String(b)); return { kadr: i + 1, yazilar: t >= 28.3 && t <= 30.3 ? [{ metn: "HMDK", sehne: false }] : [] }; }) } }) };
+  const d = await VO.duzelt({ file: "k.mp4", dur: 74.3, yad: [{ metn: "HMDK", t: 28.3, box: [400, 650, 430, 720] }, { metn: "HMDK", t: 30.3, box: [400, 650, 430, 720] }], planAt: () => plan(0.5), deps });
+  assert.equal(d.redd, undefined, d.redd);
+  assert.equal(d.kes.length, 1);
+  assert.ok(d.kes[0].bas < 28.3 && d.kes[0].son > 30.3, JSON.stringify(d.kes));
+});
