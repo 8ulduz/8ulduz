@@ -901,6 +901,21 @@ const DS = (() => {
   return { qayda, idmanQayda, idmanNovu, sekUygun, yoxla, doldur, qisaUygun, yarimciq, reqemler, ededler, sozFerqi, tarixler, tarixSozleri, hesabla, siraSek, sozler };
 })();
 
+// --- Müraciət sözləri -----------------------------------------------------------------------------------------------------------
+// 2026-12-01, iş 46711079206: başlıqda «Ms. Rachel» (səhnə adı) — qapı «Ms»-i «lüğətdə yoxdur» deyə düzəlişə göndərdi, model
+// «Mister Rachel» yazdı, «mister» lüğətdə olduğu üçün adQoru əvəzi qəbul etdi: qadın kişi kimi yazıldı.
+// Ms./Mrs./Miss — xanım, Mr. — cənab deməkdir. Addan əvvəl gələn müraciət adın hissəsidir: olduğu kimi qalır (açılmır, tərcümə
+// olunmur), şübhəli sayılmır, nöqtəsi cümləni bölmür; düzəliş onu dəyişsə geri qaytarılır, müraciətin cinsini dəyişən düzəliş rədd olunur.
+const MURACIET = new Map([["Mr", "cənab"], ["Mrs", "xanım"], ["Ms", "xanım"], ["Miss", "xanım"]]);
+const muracietdir = (w, sonra) => MURACIET.has(w) && /^\.?\s*\p{Lu}/u.test(sonra);
+const CUMLE_BOL = /(?<!(?:^|[^\p{L}])(?:Mr|Mrs|Ms)\.)(?<=[.!?…:;])\s+|\n+/u;
+// Mətndəki müraciətlərin cinsi: kişi (Mr, Mister, cənab) və qadın (Ms, Mrs, Miss, xanım).
+function muracietCinsi(s) {
+  const t = lowerAz(String(s ?? "")), c = new Set();
+  for (const m of t.matchAll(/(?<!\p{L})(?:(mr|mrs|ms|miss)(?!\p{L})|(mister|cənab|xanım))/gu)) c.add(/^(?:mr|mister|cənab)$/.test(m[1] || m[2]) ? "kişi" : "qadın");
+  return c;
+}
+
 // Mətnin şübhəli sözləri: [{ soz, nov, teklif, cumle }] və sayğac { soz, herf, schwa }.
 //   opt.menbe   mənbə mətni: oradakı ad şübhəli sayılmır.
 //   opt.oxunus  false — yalnız yazı yoxlanır (başlıq oxunmur: qısaltmanın oxunuşu yoxlanmır).
@@ -925,7 +940,7 @@ function sozleriYoxla(text, opt = {}) {
   // Hərfi tərcümə (kalka.txt): ifadə söz başlanğıcında axtarılır.
   const kicik = ` ${lowerAz(t).replace(/[^\p{L}\p{N}-]+/gu, " ")} `;
   for (const [k, v] of L.kalka) if (kicik.includes(` ${k}`)) elave(k, "kalka", `${k}… → ${v}…`, "");
-  for (const cumle of t.split(/(?<=[.!?…:;])\s+|\n+/)) {
+  for (const cumle of t.split(CUMLE_BOL)) {
     for (const m of cumle.matchAll(/[\p{L}\p{N}][\p{L}\p{N}'-]*/gu)) {
       const w = m[0].replace(/[-']+$/g, "");
       if (!w || /^[\d'-]+$/.test(w)) continue;
@@ -960,6 +975,7 @@ function sozleriYoxla(text, opt = {}) {
       const lw = lowerAz(w);
       for (const c of lw) { say.herf++; if (c === "ə") say.schwa++; }
       if (lw.length < 2) continue;
+      if (muracietdir(w, cumle.slice(m.index + m[0].length))) continue;                  // «Ms. Rachel»: müraciət adın hissəsidir (MURACIET)
       if (L.oxunus.has(w) || L.qisaltma.has(w)) continue;                                // oxunuş lüğətindəki xarici ad (Google, Reuters)
       const tanindi = taniyir(L, lw);
       const boyukdur = /^\p{Lu}/u.test(w);
@@ -1039,8 +1055,10 @@ function metnYoxla({ basliq = "", metn = "", menbe = "" }, opt = {}) {
 //      («Enzo» → «Enso») əvvəlki yazılış geri qaytarılır (qaytarildi).
 //   3) Düzəlişdən sonra yaranan, əvvəlki mətndə və mənbədə olmayan, lüğətdə tanınmayan böyük hərfli söz — uydurulmuş ad (yeni):
 //      çağıran düzəlişi rədd edir.
+//   4) Addan əvvəlki müraciət (MURACIET: «Ms. Rachel») dəyişsə geri qaytarılır; qaytarıla bilmirsə və ya müraciətin cinsi dəyişibsə
+//      («Ms» → «Mister») — muraciet: çağıran düzəlişi rədd edir.
 // evvel, sonra: { sahə: mətn } (eyni sahələr); opt.subheli — düzəlişə göndərilən şübhəli sözlər; opt.menbe — mənbə mətni.
-// → { ...sahələr, qaytarildi: [[yeni, əvvəlki]], yeni: [söz] }
+// → { ...sahələr, qaytarildi: [[yeni, əvvəlki]], yeni: [söz], muraciet?: [izah] } (muraciet yalnız rədd səbəbi olanda)
 const YAZDIR = new Set(["turk", "herf", "dil", "qisaltma", "yazilis", "xarici", "kalka"]);
 const SOZ_RE = /[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu;
 function ferq(a, b) {
@@ -1078,18 +1096,26 @@ function adQoru(evvel, sonra, opt = {}) {
   const eyniAd = (x, y) => menbedeVar(new Set([skelet(x)]), y);
   const saheler = Object.keys(sonra), evvelSk = new Set();
   for (const k of saheler) for (const m of String(evvel[k] ?? "").matchAll(SOZ_RE)) { const s = skelet(m[0]); if (s.length >= 3) evvelSk.add(s); }
-  const out = {}, qaytarildi = [], yeni = [];
+  const out = {}, qaytarildi = [], yeni = [], muraciet = [];
   for (const k of saheler) {
     let s = String(sonra[k] ?? "");
-    const A = [...String(evvel[k] ?? "").matchAll(SOZ_RE)], B = [...s.matchAll(SOZ_RE)];
+    const E = String(evvel[k] ?? ""), A = [...E.matchAll(SOZ_RE)], B = [...s.matchAll(SOZ_RE)];
     const geri = [];
     for (const h of ferq(A.map(m => m[0]), B.map(m => m[0]))) {
       if (butov) continue;
+      // Addan əvvəlki müraciət (MURACIET: «Ms. Rachel») adın hissəsidir: söz sayı eynidirsə əvvəlki yazılış qaytarılır, deyilsə
+      // («Ms. Rachel» → «Rachel xanım») düzəliş rədd olunur.
+      const mur = h.a.map(i => muracietdir(A[i][0], E.slice(A[i].index + A[i][0].length)));
+      const cut = h.a.length === h.b.length, ist = h.a.map(i => istenib(A[i][0]));
+      if (!cut && mur.some(Boolean)) { muraciet.push(`${h.a.map(i => A[i][0]).join(" ")} → ${h.b.map(j => B[j][0]).join(" ") || "—"}`); continue; }
       // Yenidən yazılması istənən söz: söz sayı dəyişibsə bütün hissə onundur («CGT» → üç söz); dəyişməyibsə yalnız öz cütü —
       // yanındakı ad («dere Enzo» → «dərə Enso») yenə yoxlanır.
-      const cut = h.a.length === h.b.length, ist = h.a.map(i => istenib(A[i][0]));
       if (!cut && ist.some(Boolean)) continue;
       h.b.forEach((j, n) => {
+        if (cut && mur[n]) {                                                             // «Ms.» → «Mister»: nöqtəsi ilə qaytarılır
+          const a = A[h.a[n]], X = a[0] + (E[a.index + a[0].length] === "." && s[B[j].index + B[j][0].length] !== "." ? "." : "");
+          geri.push([B[j].index, B[j][0].length, X]); qaytarildi.push([B[j][0], a[0]]); return;
+        }
         if (cut && ist[n]) return;
         const Y = B[j][0];
         if (Y.length < 2 || /^[\d'’-]+$/.test(Y) || bilinir(Y) || menbede(Y)) return;
@@ -1101,7 +1127,11 @@ function adQoru(evvel, sonra, opt = {}) {
     for (const [i, n, X] of geri.sort((a, b) => b[0] - a[0])) s = s.slice(0, i) + X + s.slice(i + n);
     out[k] = s;
   }
-  return { ...out, qaytarildi, yeni: [...new Set(yeni)] };
+  // Müraciətin cinsi dəyişməməlidir: əvvəlki mətndə qadın müraciəti (Ms, xanım) var idisə düzəlişdə kişi müraciəti (Mister, cənab)
+  // yarana bilməz — və əksinə (bütöv yenidən yazılan mətndə də).
+  const cE = muracietCinsi(saheler.map(k => evvel[k] ?? "").join("\n")), cS = muracietCinsi(saheler.map(k => out[k]).join("\n"));
+  if (cE.size) for (const c of cS) if (!cE.has(c)) muraciet.push(`müraciətin cinsi dəyişdi: ${[...cE].join("/")} → ${c}`);
+  return { ...out, qaytarildi, yeni: [...new Set(yeni)], ...(muraciet.length ? { muraciet } : {}) };
 }
 
 // Şübhəli sözlərin bir sətirlik izahı (jurnal və Gemini-yə göstəriş üçün).
@@ -1184,5 +1214,5 @@ function main(argv = process.argv.slice(2)) {
 
 if (require.main === module) process.exitCode = main();
 
-module.exports = { lugat, varmi, ahengDuzelt, ahengle, MECBURI, boyukBasla, duzelir, yol, taniyir, turkdur, oxsar, noqteli, yaziYoxla, metnYoxla, videoYoxla, izah, skelet, sade, menbedeVar, menbeAdlari, adQoru, YAZDIR,
+module.exports = { lugat, varmi, ahengDuzelt, ahengle, MECBURI, boyukBasla, duzelir, yol, taniyir, turkdur, oxsar, noqteli, yaziYoxla, metnYoxla, videoYoxla, izah, skelet, sade, menbedeVar, menbeAdlari, adQoru, YAZDIR, MURACIET, muracietCinsi,
   lowerAz, NOV_AD, SERT, OZU, YUMSAQ, YUMSAQ_MAX, KOK, DS };

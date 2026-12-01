@@ -829,3 +829,61 @@ test("ahəng qapısı: a suffix follows the vowels of its root — «vurarsə» 
   const sened = read("docs/sosial-video.md");
   for (const s of ["### Saitlərin ahəngi", "46621986757", "vurarsə", "qapi: true", "altyazı"]) assert.ok(sened.includes(s), `sənəddə «${s}» yoxdur`);
 });
+
+// 2026-12-01, iş 46711079206 (X videosu, səhnə adı «Ms. Rachel»): qapı «Ms»-i «lüğətdə yoxdur» deyə düzəlişə göndərdi, model başlıqda
+// «Mister Rachel» yazdı, «mister» lüğətdə olduğu üçün adQoru əvəzi qəbul etdi — qadın kişi kimi yazıldı (video getmədi).
+test("müraciət: «Ms. Rachel» stays as written — Ms./Mrs./Miss mean xanım, Mr. means cənab; a fix that expands or flips it is undone or rejected", async () => {
+  assert.equal(DY.MURACIET.get("Ms"), "xanım");
+  assert.equal(DY.MURACIET.get("Mrs"), "xanım");
+  assert.equal(DY.MURACIET.get("Miss"), "xanım");
+  assert.equal(DY.MURACIET.get("Mr"), "cənab");
+  assert.deepEqual([...DY.muracietCinsi("Ms. Rachel və Rachel xanım")], ["qadın"]);
+  assert.deepEqual([...DY.muracietCinsi("Mister Rachel, cənab Smit, Mr. Beast")], ["kişi"]);
+  assert.equal(DY.muracietCinsi("Mismar və Mrsa").size, 0, "sözün başı müraciət deyil");
+
+  // 1) Qapı: addan əvvəlki müraciət şübhəli deyil, nöqtəsi cümləni bölmür (ardındakı ad cümlə başı sayılmır).
+  const b = "Amerikalı xristian fəal Ms. Rachel fələstinlilər haqqında kifayət qədər məlumat verilmədiyini bildirib";
+  const m = "Uşaqlar üçün tanınmış aparıcı Ms. Rachel çıxışında fələstinlilər barədə danışıb. Mr. Beast və Miss Universe də bu barədə yazıb.";
+  for (const o of [{}, { son: true }]) {
+    const r = DY.metnYoxla(b, m, o);
+    assert.deepEqual(r.subheli.filter(x => /^(?:Ms|Mr|Mrs|Miss|Rachel|Beast)$/.test(x.soz)).map(x => [x.soz, x.nov]), [], JSON.stringify(r.subheli));
+  }
+
+  // 2) adQoru: «Ms.» → «Mister» geri qaytarılır (nöqtəsi ilə); söz sayı dəyişibsə və ya cins dəyişibsə — muraciet (rədd).
+  const subheli = [{ soz: "Rachel", nov: "namelum" }];
+  let q = DY.adQoru({ title: b, text: m }, { title: b.replace("Ms.", "Mister"), text: m }, { subheli, menbe: "" });
+  assert.deepEqual([q.title, q.qaytarildi, q.muraciet], [b, [["Mister", "Ms"]], undefined]);
+  q = DY.adQoru({ title: b, text: m }, { title: b.replace("Ms.", "Mr."), text: m }, { subheli, menbe: "" });
+  assert.deepEqual([q.title, q.muraciet], [b, undefined], "müraciət qaytarıldı, cins dəyişmədi");
+  q = DY.adQoru({ title: b, text: m }, { title: b.replace("Ms. Rachel", "Rachel xanım"), text: m }, { subheli, menbe: "" });
+  assert.equal(q.muraciet.length, 1);
+  q = DY.adQoru({ title: b }, { title: b.replace("Ms. Rachel", "cənab Rachel") }, { subheli: [{ soz: "ə 0.0%", nov: "dil" }], menbe: "" });
+  assert.deepEqual(q.muraciet, ["müraciətin cinsi dəyişdi: qadın → kişi"], "bütöv yenidən yazılan mətndə də");
+  const t = "Mr. Beast yeni video yayımladı";
+  assert.deepEqual(DY.adQoru({ text: t }, { text: t.replace("yayımladı", "yayımlayıb") }, { subheli: [] }), { text: t.replace("yayımladı", "yayımlayıb"), qaytarildi: [], yeni: [] });
+
+  // 3) Düzəliş dövrəsi (canlı yol): model başlıqda «Mister Rachel» yazır — səhv düzəlir, müraciət qalır; cinsi dəyişən düzəliş rədd olunur.
+  const env = { GEMINI_API_KEY: "k", VIDEO_GEMINI_WAIT_MS: "0" };
+  const gemini = c => ({ f: async (u, o) => o?.method
+    ? { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(c) }] } }] }) }
+    : { ok: true, json: async () => ({ models: [{ name: "models/gemini-9-flash", supportedGenerationMethods: ["generateContent"] }] }) } });
+  const S = "Ms. Rachel said Palestinians are not covered enough.";
+  const yoxla = (bb, tt) => { const d = VS.dilQapi(bb, tt, S, env); return d && !d.kecir ? "dil: " + d.sebeb : ""; };
+  const m2 = "Ms. Rachel çıxışında fələstinlilər barədə danışıb. Aparıcının sözləri şoses kənarında çəkilən videoda yayılıb.";
+  let jurnal = [];
+  let r = await VS.dilDovresi(b, m2, S, yoxla, { env, fetch: gemini({ title: b.replace("Ms.", "Mister"), text: m2.replace("şoses", "şose") }).f, log: x => jurnal.push(x) });
+  assert.deepEqual([r.why, r.title, r.text, r.duzeldi], ["", b, m2.replace("şoses", "şose"), true], jurnal.join("\n"));
+  assert.ok(jurnal.includes("video: dil düzəlişi 1 — ad qorundu: «Mister» → «Ms»"), jurnal.join("\n"));
+  jurnal = [];
+  r = await VS.dilDovresi(b, m2, S, yoxla, { env, fetch: gemini({ title: b.replace("Ms. Rachel", "Cənab Rachel"), text: m2.replace("şoses", "şose") }).f, log: x => jurnal.push(x) });
+  assert.deepEqual([r.title, r.text], [b, m2.replace("şoses", "şose")]);
+  assert.ok(jurnal.includes("video: dil düzəlişi 1 — ad qorundu: «Cənab» → «Ms»"), jurnal.join("\n"));
+  // müraciət qaytarıla bilmir («Rachel xanım» — söz sırası dəyişib): düzəliş rədd olunur, başlıq olduğu kimi qalır
+  jurnal = [];
+  r = await VS.dilDovresi(b, m2, S, yoxla, { env, fetch: gemini({ title: b.replace("Ms. Rachel", "Rachel xanım"), text: m2.replace("şoses", "şose") }).f, log: x => jurnal.push(x) });
+  assert.equal(r.title, b);
+  assert.ok(jurnal.includes("video: dil düzəlişi 1 — rədd edildi: müraciət dəyişdi (Ms → —)"), jurnal.join("\n"));
+
+  // 4) Göstəriş də bunu deyir (qapı göstərişə güvənmir).
+  assert.match(read(".github/dil/az/gosteris.txt"), /«Ms\. Rachel» \(«Mister Rachel» yox\)/);
+});

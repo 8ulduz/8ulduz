@@ -336,6 +336,12 @@ async function dilDovresi(title, text, source, yoxla, { env = process.env, fetch
       if (r.kecir) break;
       continue;
     }
+    // Müraciət adın hissəsidir (dil-yoxla.cjs MURACIET; 2026-12-01, iş 46711079206: «Ms. Rachel» → «Mister Rachel»).
+    if (q.muraciet?.length) {
+      log(`video: dil düzəlişi ${n} — rədd edildi: müraciət dəyişdi (${q.muraciet.slice(0, 3).join("; ")})`);
+      if (r.kecir) break;
+      continue;
+    }
     b2 = q.title; t2 = q.text;
     // Düzəliş başlığa rəqəm əlavə edə bilməz (mətnin rəqəmini checkText mənbə ilə yoxlayır; başlığınkını — bu sətir).
     if (basliq) {
