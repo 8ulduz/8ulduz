@@ -167,3 +167,30 @@ test("Facebook: a finished video longer than the Reels limit (90 s) goes up as a
   const sv = fs.readFileSync(path.join(root, ".github", "scripts", "sosial-video.cjs"), "utf8");
   assert.match(sv, /duration: Number\(meta\.duration\) \|\| 0 \}, video, f, log\)/, "paylas uzunluğu video.json-dan verir");
 });
+
+// Bütöv klip (koordinator, 2026-12-01: «kəsmə yoxdur … axıradək»; audit-sosial #595 — montaj və ortukluSec xeber.json «tam»-ı oxuyur).
+test("owner's picks are whole clips: tam: true in xeber.json, speech transcribed and translated over the whole window, frame check over the whole window", async () => {
+  const M = require("../.github/scripts/video-menbe.cjs"), VY = require("../.github/scripts/video-yazi.cjs");
+  const TAM_S = Number(M.TAM_PENCERE_S) || VY.TERCUME.pencere_s;
+  // Kadr yoxlaması: tam klipdə kadrlar { tam: true } ilə və TAM_KADR_SAY qədər.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tam-")), arg = [];
+  const kadrlar = (f, o) => { arg.push(o); return []; };
+  const x = { metn: "paylasim", text: "Bir. İki.", gorunti: true, kadrCumle: true, tam: true, menbeVideo: { file: "menbe.mp4" } };
+  assert.deepEqual(await VD.xKadrYoxla(x, { dir, env: { GEMINI_API_KEY: "g" }, log: () => {}, deps: { kadrlar } }), { kecdi: "kadr yoxdur" });
+  await VD.xKadrYoxla({ ...x, tam: undefined }, { dir, env: { GEMINI_API_KEY: "g" }, log: () => {}, deps: { kadrlar } });
+  assert.deepEqual(arg, [{ tam: true }, undefined]);
+  // Danışığın yazısı və tərcümə pəncərəsi: yaz YAZI_SANIYE = pəncərə; 59 s-dən sonrakı hissə də tərcüməyə düşür.
+  const file = path.join(dir, "reels.json"), yazEnv = [], segs = [];
+  fs.writeFileSync(file, JSON.stringify({ items: [] }));
+  const hisseler = [{ b: 0, s: 30, m: "First part of the speech here." }, { b: 30, s: 58, m: "Second part of the speech here." }, { b: 58, s: 73, m: "Third part said at the very end." }];
+  await VD.xHazirla({ now: NOW, state: {}, env: { GEMINI_API_KEY: "g", VIDEO_YAZI: "1", X_ESLI_GOZLE_MS: "0" }, policy: () => false, dir, log: () => {}, file, sahib: { ...it("2127477400355422401"), dur: 74.3 },
+    deps: { xEsli: async () => "Ms. Rachel speaks about children and names in the classroom today", indir: async (u, f) => (fs.writeFileSync(f, "x"), ""), isti: () => [], erkenRedd: () => "",
+      yaz: (f, o) => { yazEnv.push(o.env.YAZI_SANIYE); return { audio: true, dil: "en", dil_p: 0.99, soz: 20, nitq_s: 70, metn: hisseler.map(h => h.m).join(" "), hisseler }; },
+      xMetn: async (cc, o) => { segs.push(o.seqmentler); return { yox: "sınaq" }; } } });
+  assert.deepEqual(yazEnv, [String(TAM_S)]);
+  assert.equal(segs[0].length, TAM_S > 58 ? 3 : 2);
+  if (TAM_S >= 73) assert.equal(segs[0][2].s, 73, "sonuncu hissə kəsilmir");
+  // xeber.json-da tam: true (montaj üçün) — növbə və əl ilə X.
+  const sv = fs.readFileSync(path.join(root, ".github", "scripts", "video-dunya.cjs"), "utf8");
+  assert.match(sv, /\.\.\.\(yid \? \{ qol: "orijinal", tam: true \} : \{\}\)/);
+});

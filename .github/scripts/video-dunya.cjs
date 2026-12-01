@@ -719,7 +719,8 @@ async function xKadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fet
   const file = path.join(dir, M.FAYL), iz = M.izRedd(file, { env, deps });
   if (iz) return { dayan: iz };
   let jpg = [];
-  try { jpg = ((deps.kadrlar || M.kadrlar)(file) || []).slice(0, X_KADR_SAY); }
+  // Bütöv klip (x.tam — sahibin seçimi; audit-sosial #595): kadrlar bütün pəncərədən (M.TAM_PENCERE_S, 120 s), ~10 s-dən bir.
+  try { jpg = ((deps.kadrlar || M.kadrlar)(file, ...(x.tam ? [{ tam: true }] : [])) || []).slice(0, x.tam ? (M.TAM_KADR_SAY || X_KADR_SAY) : X_KADR_SAY); }
   catch (e) { return { kecdi: `kadrlar alınmadı: ${String(e?.message || e).slice(0, 120)}` }; }
   if (!jpg.length) return { kecdi: "kadr yoxdur" };
   const { j, yox } = await M.kadrSor(xKadrPromptOf(clean(x.text), jpg.length, D, Boolean(x.kadrCumle)), jpg, { env, fetch: f, log, ortuk: file });
@@ -798,6 +799,9 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
   // Sahibin növbəsi: element öz sahələri və öz izahı ilə (siyahıdakının yerinə); klipin köhnə rədd izi oxunmur — qapılar yenidən qərar verir.
   if (sahib) { items = [sahibReels(sahib), ...items.filter(x => String(x?.id) !== String(sahib.id))]; yalniz = String(sahib.id); env = { ...env, VIDEO_IZ: "0" }; }
   const yid = xYalniz(yalniz);
+  // Bütöv klip (koordinator, 2026-12-01: «kəsmə yoxdur, sahibin qaydası «axıradək»dir»): sahibin seçimi — növbə və əl ilə X. Danışığın yazısı,
+  // tərcümə və kadr yoxlaması bütün pəncərəyə (M.TAM_PENCERE_S, 120 s) baxır; montaj xeber.json «tam»-ı oxuyur (audit-sosial #595).
+  const tam = Boolean(yid), TAM_S = Number(M.TAM_PENCERE_S) || VY.TERCUME.pencere_s;
   if (yalniz && !yid) { log(`X videosu: əl ilə seçim — nömrə tanınmadı (${String(yalniz).slice(0, 80)})`); return null; }
   if (yid) { items = items.filter(x => String(x?.id) === yid); if (!items.length) { log(`X videosu: əl ilə seçim — ${yid} siyahıda (data/reels.json, isti hesablar) yoxdur`); return null; } }
   const pool = xNamizedler(items, { state, now, policy, o, D, yalniz: Boolean(yid) });
@@ -827,7 +831,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
         const err = await indir();
         if (err) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: fayl alınmadı (${err}) — @${x.a}`); continue; }
         endirildi = true;
-        y = (deps.yaz || VY.yaz)(yer, { env, log });
+        y = (deps.yaz || VY.yaz)(yer, { env: tam ? { ...env, YAZI_SANIYE: String(TAM_S) } : env, log });
         if (VY.danisiq(y)) {
           yazi = VY.metn(y);
           if (/söyüş/.test(VQ.yoxla(yazi, D))) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: ötürülür (danışıqda söyüş var) — @${x.a}: ${xBasliq(c.c)}`); continue; }
@@ -855,7 +859,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
       if (erken) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: ötürülür (${erken}) — @${x.a}: ${xBasliq(c.c)}`); continue; }
       sorulan++;
       // Tam tərcümə: xarici danışığın hissələri (video-yazi.cjs); yazılmayıbsa montaj qrup 2-ni tərcüməsiz hazırlamır.
-      const seqmentler = VY.xariciDanisiq(y, D, env) ? VY.seqmentler(y) : [];
+      const seqmentler = VY.xariciDanisiq(y, D, env) ? VY.seqmentler(y, tam ? TAM_S : undefined) : [];
       m = await (deps.xMetn || xMetn)(c, { env, fetch: f, policy, log, D, yazi, yaziDil: y?.dil || "", esli, seqmentler, gorunti: !yazi && Boolean(yid || oxunussuz(c.id, env)), sahib: Boolean(sahib) });
       if (m.text && yazi) { m = { ...m, danisiq: y.dil || "?" }; log(`X videosu: mətn paylaşım və danışıqdan (${y.dil || "?"}, ${y.soz || 0} söz)`); }
       else if (m.yox && !yazi && endirildi) m = { yox: `${m.yox}; danışıq yoxdur${y ? ` (${y.nitq_s || 0} s nitq, ${y.soz || 0} söz)` : " (yazı alınmadı)"}` };
@@ -867,7 +871,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
     if (err) { (state.skip ||= {})[c.id] = t; log(`X videosu: fayl alınmadı (${err}) — @${x.a}`); continue; }
     const ad = clean(x.n) || x.a;
     // izah, metn: kadr yoxlaması (xKadrYoxla) bunlara baxır.
-    const out = { id: c.id, tur: "x", kind: "x", title: m.title || xBasliq(c.c), summary: "", text: m.text, izah: xIzah(c.c), metn: "paylasim", ...(m.gorunti ? { gorunti: true } : {}), ...(yid ? { qol: "orijinal" } : {}), ...(sahib ? { sahib: String(sahib.id), ...(typeof sahib.tr === "boolean" ? { turkiyeSahib: sahib.tr } : {}), ...(sahib.qeyd ? { sahib_qeyd: String(sahib.qeyd) } : {}) } : {}), ...(m.danisiq ? { metn_menbe: "danisiq", yazi_dil: m.danisiq } : {}), category: "dunya",
+    const out = { id: c.id, tur: "x", kind: "x", title: m.title || xBasliq(c.c), summary: "", text: m.text, izah: xIzah(c.c), metn: "paylasim", ...(m.gorunti ? { gorunti: true } : {}), ...(yid ? { qol: "orijinal", tam: true } : {}), ...(sahib ? { sahib: String(sahib.id), ...(typeof sahib.tr === "boolean" ? { turkiyeSahib: sahib.tr } : {}), ...(sahib.qeyd ? { sahib_qeyd: String(sahib.qeyd) } : {}) } : {}), ...(m.danisiq ? { metn_menbe: "danisiq", yazi_dil: m.danisiq } : {}), category: "dunya",
       bolme: clean(D.x.bolme), source: `${ad} (X)`, sourceUrl: sehife, publishedAt: new Date(c.at).toISOString(), alts: [], baxis: Number(x.v), movzu: x.m,
       ...(c.ist ? { istiqamet: c.ist } : {}), ...(m.tercume ? { tercume: m.tercume } : {}), klip_boyu: X_KLIP_BOYU, menbeVideo: { file: M.FAYL, url: x.u, sehife, kredit: `@${x.a} (X)` } };
     if (m.kadrCumle) Object.assign(out, { kadrCumle: true, esli: x.src || "" });
