@@ -706,9 +706,11 @@ def turkce(c):
 # İzahı yanlış videolar (koordinator, 2026-12-01): izah paylaşımın mətnindən yazılırdı, model kadrı görmürdü — mətn zarafat və ya şüar
 # olanda izah yanlış çıxırdı (NoContextHumans: «böyük təmiri kiçik toxunuşla…», kadrda dəmiryol keçidində Lamborghini); Sportsnet:
 # «Beysbolçu atasının peşəkar matçını … izləyəcəyini» — məna tərsinə (atası onun oyununa baxır). X yazıçısının işi (videolent-yoxla.cjs
-# IZAH_YENIDEN) bu izahları silib önizləmə şəkli ilə yenidən yazdırır («cy»); o vaxtadək video izahsız göstərilir. REELS_DAYS-dan
-# sonra (2026-12-08) siyahı silinə bilər.
-IZAH_SIL = {"2127734459692953764", "2127560812919443522", "2127422874570874967", "2127467198440497496"}
+# IZAH_YENIDEN) bu izahları silib önizləmə şəkli ilə yenidən yazdırır («cy»). Sportsnet düzəldi («atasının onu … izləyəcəyini»), o
+# siyahıdan çıxıb. Üç ümumi izah şəkillə də mətndən yazıldı (2026-12-01, iş 46733725896: pişik — «Həyatda heç vaxt təslim olmamaq
+# lazımdır», Lamborghini — «Usta böyük təmir işini kiçik bir toxunuşla həll edir»): flash-lite şəkli izaha işlətmir. Onlar yenidən
+# yazılsa da izahsız göstərilir. REELS_DAYS-dan sonra (2026-12-08) siyahı silinə bilər.
+IZAH_SIL = {"2127734459692953764", "2127560812919443522", "2127422874570874967"}
 
 # Apostrof (koordinator, 2026-12-01): Azərbaycan yazısında xüsusi adla şəkilçi arasında apostrof yoxdur — «Samsun'da», «Başakşehir'de»,
 # «İraola'nın», «Jakobs'a» əvəzinə «Samsunda», «Başakşehirdə», «İraolanın», «Jakobsa». Türk şəkilçisinin «e»-si «ə» olur. Yalnız
@@ -1070,7 +1072,7 @@ def reels(now, path=None):
                     "q": sinif(row), **({"v": row["v"]} if "v" in row else {}), **({"z": az_ceki(row, az, mq)} if az else {}),
                     **({"p": 1} if onde(h) else {}),
                     **{k: apostrof(row[k]) if k == "c" else row[k] for k in ("c", "ru", "en")
-                       if row.get(k) and (row["id"] not in IZAH_SIL or row.get("cy")) and not (k == "c" and turkce(row[k]))}})
+                       if row.get(k) and row["id"] not in IZAH_SIL and not (k == "c" and turkce(row[k]))}})
     return balance(out)
 
 

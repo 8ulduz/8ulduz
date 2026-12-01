@@ -619,11 +619,12 @@ class VideolentQusurTest(unittest.TestCase):
                      en="A useful video showing how a major repair was turned into a quick fix.")]
         out = xm.reels(self.NOW + datetime.timedelta(days=5), path=self.write(rows))
         self.assertEqual([sorted(k for k in ("c", "ru", "en") if k in r) for r in out], [[]], "video izahsız göstərilir")
-        # X yazıçısının işi izahı önizləmə şəkli ilə yenidən yazıb («cy»): yeni izah göstərilir.
-        rows[0].update(cy=1, cd=2, c="Dəmiryol keçidində ilişib qalan Lamborghini qatar gəlməzdən əvvəl çıxarılır.")
+        # 2026-12-01, iş 46733725896: yenidən yazılmış izah da mətndən idi («Usta böyük təmir işini kiçik bir toxunuşla həll edir») —
+        # bu üç video yenidən yazılsa da («cy») izahsız göstərilir.
+        rows[0].update(cy=1, cd=2, c="Usta böyük təmir işini kiçik bir toxunuşla həll edir.")
         out = xm.reels(self.NOW + datetime.timedelta(days=5), path=self.write(rows))
-        self.assertEqual(out[0]["c"], "Dəmiryol keçidində ilişib qalan Lamborghini qatar gəlməzdən əvvəl çıxarılır.")
-        self.assertIn("2127467198440497496", xm.IZAH_SIL, "Sportsnet: «atasının matçını izləyəcəyini» — məna tərsinə")
+        self.assertNotIn("c", out[0])
+        self.assertNotIn("2127467198440497496", xm.IZAH_SIL, "Sportsnet düzəldi: yeni izah göstərilir")
 
     def test_no_apostrophe_between_a_name_and_its_suffix(self):
         """Koordinator, 2026-12-01: canlıda «Başakşehir'de», «Samsun'da», «İraola'nın», «Jakobs'a» — Azərbaycan yazısında apostrof yoxdur."""
