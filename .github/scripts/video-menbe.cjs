@@ -194,9 +194,10 @@ async function menbeVideo(a, page, { env = process.env, fetch: f = globalThis.fe
 // qan/meyit qaydası işlənən hissəyə baxmırdı (2026-11-29 auditi).
 const KADR_PENCERE_S = 60;
 // Bütöv klip (video-material, 2026-12-01; sahib: «epizod sonadək göstərilir», «Toplunun bütün qolları axıradək olsun»): xeber.json-da
-// sahib: true və ya tam: true olan klip 90 s-dək bütöv göstərilir (video-xeber.cjs TAM_MAX_S) — kadr yoxlaması, yad örtük tapması və
-// montajdan əvvəlki yoxlama da bütün pəncərəyə (TAM_PENCERE_S) baxır, kadrların sıxlığı eyni qalır (~10 s-dən bir: TAM_KADR_SAY).
-const TAM_PENCERE_S = 90, TAM_KADR_SAY = 9;
+// sahib: true və ya tam: true olan klip 120 s-dək bütöv göstərilir (video-xeber.cjs TAM_MAX_S; koordinator, 2026-12-01: kəsmə yoxdur,
+// «axıradək»; 90 s-dən uzun video Facebook-a Reels yox, səhifə videosu kimi gedir) — kadr yoxlaması, yad örtük tapması və montajdan
+// əvvəlki yoxlama da bütün pəncərəyə (TAM_PENCERE_S) baxır, kadrların sıxlığı eyni qalır (~10 s-dən bir: TAM_KADR_SAY).
+const TAM_PENCERE_S = 120, TAM_KADR_SAY = 12;
 const tamKlip = a => a?.sahib === true || a?.tam === true;
 const kadrPencere = (dur, tam = false) => { const P = tam ? TAM_PENCERE_S : KADR_PENCERE_S; return Math.min(Number(dur) > 0 ? Number(dur) : P, P); };
 // Kadrların vaxtları: ilk və son saniyə mütləq (koordinator, 2026-12-01; iş 46622276694, @bpthaber — «İHA» loqosu yalnız klipin ilk

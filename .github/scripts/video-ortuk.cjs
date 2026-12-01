@@ -578,11 +578,11 @@ async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch
 // Burada bizim yazı hələ yoxdur: oxunan hər üst yazı yaddır (eyni OCR yolu, bizim siyahı boş).
 const ON_PROMPT = OCR_PROMPT.replace("{kontekst}", `Kadrlar başqa müəllifin videosundandır; videoya sonradan əlavə olunmuş loqo, su nişanı
 və yazılar silinib (bulanıq yamaq) və ya kadrdan kəsilib. Kadrın aşağısındakı düz tünd zolaq (panel) bizimdir.`).replace("{nisan}", "");
-// tam (bütöv klip, ≤ 90 s): 4 kadr bütün pəncərədən — kadrlar arası ~20 s qalır.
+// tam (bütöv klip, ≤ 120 s): 6 kadr bütün pəncərədən — kadrlar arası ~20 s qalır.
 async function onYoxla(file, plan, dur, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {}, tam = false } = {}) {
   const VX = require("./video-xeber.cjs");
   const P = tam ? require("./video-menbe.cjs").TAM_PENCERE_S : 59;
-  const vaxtlar = (tam ? [0.15, 0.38, 0.62, 0.85] : [0.2, 0.5, 0.8]).map(k => Math.round(Math.min(dur, P) * k * 10) / 10);
+  const vaxtlar = (tam ? [0.1, 0.26, 0.42, 0.58, 0.74, 0.9] : [0.2, 0.5, 0.8]).map(k => Math.round(Math.min(dur, P) * k * 10) / 10);
   const kadrlar = deps.kadrlar || (() => vaxtlar.map(t => spawnSync("ffmpeg", ["-v", "error", "-ss", String(t), "-i", file,
     "-filter_complex", `${VX.clipFilter({ ...plan, d: 0.5 }, 0)};[c0]scale=540:-2[o]`, "-map", "[o]", "-frames:v", "1", "-q:v", "4", "-f", "image2", "-c:v", "mjpeg", "pipe:1"],
   { maxBuffer: 16 << 20, timeout: 60000 }).stdout).filter(b => b?.length));
@@ -621,7 +621,9 @@ function qapiVaxtlari(meta, bizim) {
   // Örtük kadrı (cover_s, ~0,3 s) da yoxlanır (koordinator, 2026-12-01; iş 46622276694 — «İHA» loqosu yalnız ilk saniyədə idi, qapı
   // 25–85%-ə baxırdı, lentdə ilk görünən örtük kadrı loqo ilə getdi).
   const ilk = Math.round(Math.max(0.2, Math.min(Number(meta?.cover_s) || 0.3, 1.5)) * 10) / 10;
-  return [ilk, ...[0.25, 0.45, 0.65, 0.85].map(k => Math.round(Math.min(son - 0.5, d * k) * 10) / 10)].filter((t, i, a) => t > 0 && a.indexOf(t) === i);
+  // Uzun (bütöv, > 60 s) videoda kadrlar arası ~12 s qalır: 4 əvəzinə 8 nöqtə.
+  const pay = d > 60 ? [0.12, 0.23, 0.34, 0.45, 0.56, 0.67, 0.78, 0.89] : [0.25, 0.45, 0.65, 0.85];
+  return [ilk, ...pay.map(k => Math.round(Math.min(son - 0.5, d * k) * 10) / 10)].filter((t, i, a) => t > 0 && a.indexOf(t) === i);
 }
 
 async function main() {

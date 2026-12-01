@@ -44,10 +44,11 @@ const MIN_S = 8, MAX_S = 59;                   // Facebook Reels API 3–90 s; q
 const BODY_MAX = 750;                          // izahın ekranda/səsdə ən çox simvolu (≈ 5–7 cümlə, 35–45 s; sahib 2026-11-22: «4-7 cümlədə olsun. uzun da olsun»)
 const LEAD_S = 0.35, GAP_S = 0.25, OUTRO_S = 2.8;
 // Bütöv klip (video-material, 2026-12-01; sahib: «epizod sonadək göstərilir», «Toplunun bütün qolları axıradək olsun»): xeber.json-da
-// sahib: true və ya tam: true (video-menbe.cjs tamKlip) — video TAM_MAX_S-dək (Facebook Reels API ən çox 90 s; 0,5 s ehtiyat), klip
-// başdan sona göstərilir, sonluq ondan sonra. SAHIB_MAX_S — bütöv sığan ən uzun klip (sonluq 3,3 s + 0,3 s; klip_s = dur − 0,25):
-// seçim növbəsi bunu oxuyur (dur ≤ SAHIB_MAX_S). Daha uzun tam klipdə də sonu saxlanır, başı düşür. YouTube Shorts 60 s-də qalır.
-const TAM_MAX_S = 89.5, SAHIB_MAX_S = Math.floor(TAM_MAX_S - (OUTRO_S + 0.5) - 0.3 + 0.25);
+// sahib: true və ya tam: true (video-menbe.cjs tamKlip) — video TAM_MAX_S-dək, klip başdan sona göstərilir, sonluq ondan sonra
+// (koordinator, 2026-12-01: kəsmə yoxdur; 90 s-dən uzun video Facebook-a Reels yox, səhifə videosu kimi gedir — paylaşım, video-material).
+// SAHIB_MAX_S — bütöv sığan ən uzun klip (sonluq 3,3 s + 0,3 s; klip_s = dur − 0,25): seçim növbəsi bunu oxuyur (dur ≤ SAHIB_MAX_S).
+// Daha uzun tam klipdə də sonu saxlanır, başı düşür. YouTube Shorts 60 s-də qalır.
+const TAM_MAX_S = 120, SAHIB_MAX_S = Math.floor(TAM_MAX_S - (OUTRO_S + 0.5) - 0.3 + 0.25);
 // Başlıq oxunmur (sahib, 2026-11-24: «Başlıqları oxumasın»; 2026-11-25: «8ulduz videolarında başlıq oxunmamalı idi»): başlıq ekranda
 // başdan sonluğa qədər yazılıb qalır, səs birinci cümlə ilə başlayır. Başlıq üçün ayrıca səssiz an yoxdur: səs LEAD_S-də başlayır
 // (2026-11-25, YouTube Studio: baxanların 60,6%-i videonu ilk saniyələrdə ötürür, orta baxış ~7 s — ilk saniyə sükutla getməsin).

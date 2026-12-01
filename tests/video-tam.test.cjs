@@ -1,6 +1,7 @@
 // Bütöv klip (video-material, 2026-12-01; sahib: «epizod sonadək göstərilir», 11-ci video üçün «Toplunun bütün qolları axıradək olsun»;
-// iş 46664465464 «Dog» — 104 s-lik klipin yalnız 3,6–50,6 s-i göstərildi). xeber.json-da sahib: true və ya tam: true olan klip 90 s-dək
-// (Facebook Reels API həddi) başdan sona göstərilir; kadr yoxlaması, yad örtük tapması və montajdan əvvəlki yoxlama bütün pəncərəyə baxır.
+// iş 46664465464 «Dog» — 104 s-lik klipin yalnız 3,6–50,6 s-i göstərildi). xeber.json-da sahib: true və ya tam: true olan klip 120 s-dək
+// başdan sona göstərilir (koordinator, 2026-12-01: kəsmə yoxdur; 90 s-dən uzun video Facebook-a səhifə videosu kimi gedir); kadr
+// yoxlaması, yad örtük tapması, montajdan əvvəlki yoxlama və son qapı bütün pəncərəyə baxır.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -12,25 +13,27 @@ const VO = require("../.github/scripts/video-ortuk.cjs");
 const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "video-xeber.json"), "utf8"));
 const read = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 
-test("tam: only sahib: true or tam: true makes a whole clip; the limits fit Facebook Reels (≤ 90 s with the outro)", () => {
+test("tam: only sahib: true or tam: true makes a whole clip; the owner's longest clips (88.8, 97.7, 103.1 s) fit whole", () => {
   assert.equal(M.tamKlip({ sahib: true }), true);
   assert.equal(M.tamKlip({ tam: true }), true);
   for (const a of [{}, { sahib: "true" }, { tam: 1 }, null]) assert.equal(M.tamKlip(a), false, JSON.stringify(a));
-  assert.ok(V.TAM_MAX_S <= 90, "Facebook Reels API: ən çox 90 s");
-  assert.equal(V.SAHIB_MAX_S, 86, "bütöv sığan ən uzun klip (sonluq 3,3 s + 0,3 s)");
+  assert.equal(V.TAM_MAX_S, 120);
+  assert.equal(V.SAHIB_MAX_S, 116, "bütöv sığan ən uzun klip (sonluq 3,3 s + 0,3 s)");
+  for (const d of [88.8, 97.7, 103.1]) assert.ok(d <= V.SAHIB_MAX_S, String(d));
+  assert.equal(M.TAM_PENCERE_S, V.TAM_MAX_S, "yoxlamaların pəncərəsi videonun həddi qədərdir");
   assert.equal(V.MAX_S, 59, "adi videolar dəyişmir");
 });
 
-test("tam: the frame check samples the whole 90 s window at the same density; ordinary clips keep the 60 s window", () => {
+test("tam: the frame check samples the whole 120 s window at the same density; ordinary clips keep the 60 s window", () => {
   const adi = M.kadrVaxtlari(97.7);
   assert.equal(adi.length, M.KADR_SAY);
   assert.ok(adi.at(-1) <= 60, JSON.stringify(adi));
-  const tam = M.kadrVaxtlari(97.7, M.TAM_KADR_SAY, true);
-  assert.equal(tam.length, 9);
+  const tam = M.kadrVaxtlari(150, M.TAM_KADR_SAY, true);
+  assert.equal(tam.length, 12);
   assert.equal(tam[0], 0.3);
-  assert.equal(tam.at(-1), 89.7, "pəncərənin sonu da (90 − 0,3)");
-  assert.ok(tam.every((t, i) => !i || t - tam[i - 1] <= 11.2), "kadrlar arası ~11 s");
-  assert.equal(M.kadrVaxtlari(74.3, M.TAM_KADR_SAY, true).at(-1), 74, "qısa tam klip: öz sonuna qədər");
+  assert.equal(tam.at(-1), 119.7, "pəncərənin sonu da (120 − 0,3)");
+  assert.ok(tam.every((t, i) => !i || t - tam[i - 1] <= 11), "kadrlar arası ~11 s");
+  assert.equal(M.kadrVaxtlari(103.1, M.TAM_KADR_SAY, true).at(-1), 102.8, "baca (103,1 s): öz sonuna qədər");
 });
 
 test("tam: the montage plan shows the clip from its first to its last frame, then the outro; a longer tam clip keeps its end", () => {
@@ -45,10 +48,17 @@ test("tam: the montage plan shows the clip from its first to its last frame, the
   const s = V.timeline({ ...p, klip_s: V.SAHIB_MAX_S - 0.25, min_s: V.SAHIB_MAX_S - 0.25, tam: true, tamMax: V.TAM_MAX_S }, null);
   assert.equal(s.klipBas, 0, JSON.stringify({ bas: s.klipBas, son: s.klipSon, d: s.duration }));
   assert.ok(s.duration <= V.TAM_MAX_S);
-  // Premyer Liqa toplusu, 88,8 s: sığmır — sonu (sonuncu qol) saxlanır, başından ~2,7 s düşür, video 89,5 s-dən uzun deyil.
-  const u = V.timeline({ ...p, klip_s: 88.55, min_s: 88.55, tam: true, tamMax: V.TAM_MAX_S }, null);
-  assert.equal(Math.round((u.klipBas + u.klipSon) * 100) / 100, 88.55, "sonu daxildir");
-  assert.ok(u.klipBas > 0 && u.klipBas < 3, String(u.klipBas));
+  // Premyer Liqa toplusu (88,8 s) və baca (103,1 s): bütöv.
+  for (const d of [88.8, 103.1]) {
+    const b = V.timeline({ ...p, klip_s: d - 0.25, min_s: d - 0.25, tam: true, tamMax: V.TAM_MAX_S }, null);
+    assert.equal(b.klipBas, 0, String(d));
+    assert.equal(b.klipSon, Math.round((d - 0.25) * 100) / 100);
+    assert.ok(b.duration <= V.TAM_MAX_S, String(b.duration));
+  }
+  // Həddən uzun tam klip (125 s): sonu saxlanır, başı düşür, video 120 s-dən uzun deyil.
+  const u = V.timeline({ ...p, klip_s: 120, min_s: 120, tam: true, tamMax: V.TAM_MAX_S }, null);
+  assert.equal(Math.round((u.klipBas + u.klipSon) * 100) / 100, 120, "sonu daxildir");
+  assert.ok(u.klipBas > 0 && u.klipBas < 4, String(u.klipBas));
   assert.ok(u.duration <= V.TAM_MAX_S, String(u.duration));
   // Eyni klip tam olmadan: 59 s-lik video.
   const adi = V.timeline({ ...p, klip_s: 59, min_s: 59 }, null);
@@ -65,9 +75,9 @@ test("tam: overlay finding, the pre-montage check and the render are wired to th
   await VO.tap("k.mp4", { env: {}, tam: true, deps: { statik: (f, o) => { got.statik = o; return { qutular: [] }; }, gemini: async (f, o) => { got.gemini = o.tam; return { qutular: [], uzler: [] }; } } });
   assert.deepEqual(got.statik, { tam: true });
   assert.equal(got.gemini, true);
-  // Montajdan əvvəlki yoxlama: 4 kadr bütün 88 s-dən (adi klip — 3 kadr ilk 59 s-dən).
+  // Montajdan əvvəlki yoxlama: 6 kadr bütün 88 s-dən (adi klip — 3 kadr ilk 59 s-dən).
   const vaxt = async (tam) => { let v = null; await VO.onYoxla("k.mp4", {}, 88, { env: { GEMINI_API_KEY: "g" }, tam, deps: { kadrlar: (f, t) => { v = t; return []; } } }); return v; };
-  assert.deepEqual(await vaxt(true), [13.2, 33.4, 54.6, 74.8]);
+  assert.deepEqual(await vaxt(true), [8.8, 22.9, 37, 51, 65.1, 79.2]);
   assert.deepEqual(await vaxt(false), [11.8, 29.5, 47.2]);
   const sv = read(".github/scripts/sosial-video.cjs"), vx = read(".github/scripts/video-xeber.cjs"), vo = read(".github/scripts/video-ortuk.cjs");
   assert.match(sv, /tam = MV\.tamKlip\(JSON\.parse\(fs\.readFileSync\(path\.join\(args\.dir, "xeber\.json"\)/);
@@ -77,5 +87,11 @@ test("tam: overlay finding, the pre-montage check and the render are wired to th
   assert.match(vx, /if \(tamK\) \{ p\.tam = true; p\.tamMax = TAM_MAX_S; p\.min_s = p\.klip_s;/);
   assert.match(vx, /const butov = p\.tam && tl\.klipBas < 0\.05;/);
   assert.match(vx, /&& !butov && \(opt\.env \|\| process\.env\)\.VIDEO_SERHED !== "0"/);
-  assert.match(V.klipSetri(97.7, { klipBas: 0, klipSon: 85.9, duration: 89.5 }, 90), /göstərilən 0\.0–85\.9 s \(başdan; klipin 90\.0 s-dən sonrası/);
+  assert.match(V.klipSetri(125, { klipBas: 1.4, klipSon: 116.1, duration: 120 }, 120), /göstərilən 1\.4–117\.5 s \(başından 1\.4 s düşdü, sonu saxlandı; klipin 120\.0 s-dən sonrası/);
+  // Son qapı: uzun videoda kadrlar arası ~12 s (8 nöqtə + örtük kadrı); 60 s-ə qədər əvvəlki 4 nöqtə.
+  const uzun = VO.qapiVaxtlari({ duration: 106.6, outroAt: 102.85, cover_s: 0.3 }, []);
+  assert.equal(uzun.length, 9, JSON.stringify(uzun));
+  assert.ok(uzun.every((t, i) => !i || t - uzun[i - 1] <= 12.5), JSON.stringify(uzun));
+  assert.ok(uzun.at(-1) >= 90, "klipin sonuna yaxın");
+  assert.equal(VO.qapiVaxtlari({ duration: 56.2, outroAt: 52.6, cover_s: 0.3 }, []).length, 5);
 });
