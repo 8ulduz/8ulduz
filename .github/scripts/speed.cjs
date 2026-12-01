@@ -361,11 +361,11 @@ async function browser() {
     const { sessionId: s } = await c.send("Target.attachToTarget", { targetId, flatten: true });
     const send = (m, p) => c.send(m, p, s);
     // Şəbəkə hadisələri (sorğu sayı, bayt, slayd şəkli) və bfcache səbəbləri.
-    const net = { reqs: new Map(), reset() { this.reqs = new Map(); }, count() { return this.reqs.size; }, bytes() { let n = 0; for (const r of this.reqs.values()) n += r.bytes; return n; }, hero(key) { let n = 0; for (const r of this.reqs.values()) if (key && heroKey(r.url) === key && !r.cached) n++; return n; } }; // yalnız şəbəkədən gələn yükləmə: hazır ilk ekran təzə məlumatla əvəz olunanda eyni şəkil brauzerin keşindən (0 bayt) yenidən soruşulur — o sayılmır (2026-11-09)
+    const net = { reqs: new Map(), verildi: new Set(), tekrar: new Set(), reset() { this.reqs = new Map(); this.verildi = new Set(); this.tekrar = new Set(); }, count() { return this.reqs.size; }, bytes() { let n = 0; for (const r of this.reqs.values()) n += r.bytes; return n; }, hero(key) { let n = 0; for (const r of this.reqs.values()) if (key && heroKey(r.url) === key && !r.cached) n++; return n; } }; // yalnız şəbəkədən gələn yükləmə: hazır ilk ekran təzə məlumatla əvəz olunanda eyni şəkil brauzerin keşindən (0 bayt) yenidən soruşulur — o sayılmır (2026-11-09)
     const bf = [], navs = []; // bfcache səbəbləri; əsas çərçivənin naviqasiyaları (type: BackForwardCacheRestore = keşdən qayıdış)
     c.on(m => {
       if (m.sessionId !== s) return;
-      if (m.method === "Network.requestWillBeSent") { if (!net.reqs.has(m.params.requestId)) net.reqs.set(m.params.requestId, { url: m.params.request.url, bytes: 0 }); }
+      if (m.method === "Network.requestWillBeSent") { if (!net.reqs.has(m.params.requestId)) net.reqs.set(m.params.requestId, { url: m.params.request.url, bytes: 0, ...(net.tekrar.has(m.params.requestId) ? { cached: true } : {}) }); }
       else if (m.method === "Network.requestServedFromCache") { const r = net.reqs.get(m.params.requestId); if (r) r.cached = true; }
       else if (m.method === "Network.responseReceived") { const r = net.reqs.get(m.params.requestId); if (r && (m.params.response.fromDiskCache || m.params.response.fromPrefetchCache || m.params.response.fromServiceWorker)) r.cached = true; }
       else if (m.method === "Network.loadingFinished") { const r = net.reqs.get(m.params.requestId); if (r) { r.bytes = m.params.encodedDataLength || imgLocal.get(m.params.requestId) || 0; if (!r.bytes) r.cached = true; if (!r.cached && !imgLocal.has(m.params.requestId) && r.url.startsWith("https://img.8ulduz.az/")) imgStat.net++; } }
@@ -411,7 +411,15 @@ async function browser() {
         const r = await imgMem.get(u);
         if (!r || r.status >= 500) { imgMem.delete(u); imgStat.failed++; return await send("Fetch.continueRequest", { requestId: p.requestId }); }
         if (p.networkId) imgLocal.set(p.networkId, r.body.length);
+        // Eyni açılışda eyni şəklin təkrar sorğusu (2026-12-01, ana səhifənin slayd şəkli: HTML-in <img>-i, ~1,4 s sonra səhifənin özü
+        // yenidən istəyir). Brauzer onu öz keşindən verir (Cache-Control: immutable; SPEED_IMG_LIVE=1 ilə ölçüdə ikinci sorğu
+        // «cached»), amma Fetch.fulfillRequest-in cavabı brauzerin HTTP keşinə düşmür — təkrar sorğu yenə tutulur və «şəbəkədən» sayılırdı:
+        // slayd şəkli yükləmə 2 > 1 (PR-ların sürət ölçüsü, main-də də; data-dan asılı). Belə sorğu keşdən sayılır — real brauzerdəki kimi.
+        const kesh = (r.headers.find(h => h.name === "cache-control")?.value || "");
+        const tekrar = r.status === 200 && net.verildi.has(u) && /immutable|max-age=[1-9]/.test(kesh) && !/no-store/.test(kesh);
+        if (r.status === 200) net.verildi.add(u);
         await send("Fetch.fulfillRequest", { requestId: p.requestId, responseCode: r.status, responseHeaders: [...r.headers, { name: "access-control-allow-origin", value: "*" }], body: r.body.toString("base64") });
+        if (tekrar && p.networkId) { net.tekrar.add(p.networkId); const q = net.reqs.get(p.networkId); if (q) q.cached = true; }
       } catch { await send("Fetch.continueRequest", { requestId: p.requestId }).catch(() => {}); }
     };
     await send("Page.enable"); await send("Runtime.enable"); await send("Network.enable");
