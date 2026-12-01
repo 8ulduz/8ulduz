@@ -37,6 +37,7 @@ test("son-dəqiqə: a plain one-site story, an old signal, official events, the 
   yox(xeber("Avtomobil yanğını sığortasına endirim kampaniyası başladı"), "reklam");
   yox(xeber("Sabahın havası: leysan və sel gözlənilir"), "proqnoz");
   yox(xeber("Leysan, şimşək, qar - Azərbaycanda hava pisləşəcək"), "proqnoz (gələcək zaman)");
+  yox(xeber("FHN havaların soyuması ilə əlaqədar yanğın təhlükəsizliyinə dair müraciət edib - VİDEO", { n: 8 }), "müraciət hadisə deyil (2026-12-01 10:03 kartı)");
   yox(xeber("“Qarabağ” bu gün “Sabah”a qarşı oynayacaq"), "oyun anonsu");
   yox(xeber("Qaraheybət faciəsindən 5 il ötür"), "ildönümü");
   yox(xeber("Ukrayna Rusiyanın neft obyektini vurub, yanğın baş verib"), "xarici müharibə");
