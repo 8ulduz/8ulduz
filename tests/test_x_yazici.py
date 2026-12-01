@@ -781,7 +781,8 @@ class ReelAnswerTest(unittest.TestCase):
             self.assertIn(word, p, word)
         self.assertNotIn("{maraq}", p)
         src = (ROOT / ".github" / "scripts" / "x_yazici.py").read_text(encoding="utf-8")
-        self.assertIn("MARAQ_NOVBE[:] = maraq_novbe(reels, now) if az else []", src, "AZ_MARAQ=0: bal da soruşulmur")
+        self.assertIn("MARAQ_NOVBE[:] = [r for r in maraq_novbe(reels, now) if str(r.get(\"id\")) not in yeniden] if az else []", src,
+                      "AZ_MARAQ=0: bal da soruşulmur; «yenidən yaz» siyahısındakı video «Qiymətləndir»ə düşmür")
         self.assertIn('or az != doc.get("az") or balli or duzelen:', src, "yalnız bal (və ya yenidən yazılan izah) dəyişəndə də növbə faylı yazılır")
         self.assertEqual(src.count("ask_gemini(REELS_PROMPT"), 1, "bal üçün ayrıca sorğu yoxdur")
         # 2026-12-01, canlıda: model seçim etməyəndə və edəndə də «Qiymətləndir» siyahısını buraxdı (0/60), seçdiyi 10 videonun hamısına 4 verdi.
@@ -840,7 +841,8 @@ class VideolentQusurTest(unittest.TestCase):
                  mock.patch.object(xy, "ask_gemini", side_effect=lambda p, k, n, lite=False: sent.append(p) or answer):
                 self.assertEqual(xy.pick_reels([tamir], 6), [tamir["id"]], "yenidən yazılan video seçimə qatılmır")
             self.assertEqual(len(sent), 1, "ayrıca sorğu yoxdur")
-            self.assertIn("Azərbaycan dilində izah yaz (bu videoları seçmə; əvvəlki izah türkcə və ya yanlış idi", sent[0])
+            self.assertIn("Azərbaycan dilində izah yaz (bu videoları seçmə; əvvəlki izah türkcə və ya yanlış idi — HƏR BİRİ", sent[0])
+            self.assertIn('{"id", "c", "ru", "en", "m", "ms"}', sent[0], "bal da bu siyahıda istənir")
             self.assertIn("- id 2127752929318993967, hesab @bosunatiklama: Muş'ta oto galerinin", sent[0])
             self.assertEqual(xy.IZAH_YENI, {"2127752929318993967": {"c": "Muşda avtosalonun önündə şəkil çəkdirən ailəyə maşın hədiyyə ediləcək"}})
             self.assertEqual(xy.MARAQ_BAL["2127752929318993967"], {"mq": 5}, "eyni element balı da daşıya bilər")
@@ -939,4 +941,4 @@ class SekilTest(unittest.TestCase):
             self.assertIn(word, p, word)
         src = (ROOT / ".github" / "scripts" / "x_yazici.py").read_text(encoding="utf-8")
         self.assertIn('c = xm.apostrof(izah(g.get("c")))', src, "yeni izahda apostrof düzəlir")
-        self.assertIn("id, «c», «ru» və «en» yaz", src, "yenidən yazmada rus və ingilis izahı da")
+        self.assertIn('{\\"id\\", \\"c\\", \\"ru\\", \\"en\\", \\"m\\", \\"ms\\"}', src, "yenidən yazmada rus və ingilis izahı və bal da")

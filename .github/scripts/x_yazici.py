@@ -445,6 +445,10 @@ MARAQ_NOVBE = []   # bu işdə qiymətləndirilməyə verilən növbə sətirlə
 IZAH_SAY, IZAH_CD_MAX = 15, 3
 IZAH_NOVBE = []   # bu işdə izahı yenidən yazılan növbə sətirləri (main doldurur)
 IZAH_YENI = {}   # id -> {"c": yeni azərbaycanca izah, "ru"/"en": varsa} (pick_reels cavabdan doldurur)
+# 2026-12-01, iş 46729881128 (#600-dən sonra): yenidən yazma 0/7 — video həm «Qiymətləndir» («izah yazma»), həm «Azərbaycan dilində izah
+# yaz» siyahısında idi, model yalnız bal qaytardı. İndi «yenidən yaz» siyahısındakı video «Qiymətləndir»ə düşmür, balı da orada istənir;
+# jurnalda cavabın özü sayılır (IZAH_CAVAB: cavabda olan id-lər, «c» ilə gələnlər).
+IZAH_CAVAB = {"id": 0, "c": 0}
 
 
 def maraq_of(g):
@@ -655,8 +659,9 @@ def pick_reels(cands, n):
                 f"- id {r['id']}, hesab {xm.ADLAR.get(xm._REEL_HANDLE.get(str(r.get('handle') or '').lower(), ''), r.get('handle'))}, baxış {int(r.get('v') or 0)}: "
                 f"{str(r.get('c') or (r.get('src') or [''])[0])[:300]}" for r in MARAQ_NOVBE)
         if IZAH_NOVBE:   # türkcə izahı silinmiş videolar: yalnız azərbaycanca izah (seçilmir)
-            items += ("\n\nAzərbaycan dilində izah yaz (bu videoları seçmə; əvvəlki izah türkcə və ya yanlış idi — hər biri üçün cavab siyahısına "
-                      f"id, «c», «ru» və «en» yaz, mətn və şəkil kadrı demirsə boş qalsın; cəmi {len(IZAH_NOVBE)} video):\n") + "\n".join(
+            items += ("\n\nAzərbaycan dilində izah yaz (bu videoları seçmə; əvvəlki izah türkcə və ya yanlış idi — HƏR BİRİ üçün cavab siyahısına "
+                      "{\"id\", \"c\", \"ru\", \"en\", \"m\", \"ms\"} yaz: izahı mətndən və şəkildən, balı «Qiymətləndir» qaydası ilə; "
+                      f"«c» yalnız mətn də, şəkil də heç nə demirsə boş qalsın; cəmi {len(IZAH_NOVBE)} video):\n") + "\n".join(
                 f"- id {r['id']}, hesab @{r.get('handle')}: {str((r.get('src') or [''])[0])[:300]}" for r in IZAH_NOVBE)
         sekil = sekiller([(c["id"], c.get("poster")) for c in cands] + [(str(r.get("id")), r.get("poster")) for r in MARAQ_NOVBE + IZAH_NOVBE]) \
             if os.environ.get("X_SEKIL") == "1" else []
@@ -673,8 +678,11 @@ def pick_reels(cands, n):
                 pid = str(g.get("id") or "")
                 if maraq_of(g):
                     MARAQ_BAL[pid] = maraq_of(g)
-                if pid in yeniden and izah(g.get("c")):
-                    IZAH_YENI[pid] = {"c": xm.apostrof(izah(g.get("c"))), **{k: izah(g.get(k)) for k in DILLER if izah(g.get(k))}}
+                if pid in yeniden:
+                    IZAH_CAVAB["id"] += 1
+                    if izah(g.get("c")):
+                        IZAH_CAVAB["c"] += 1
+                        IZAH_YENI[pid] = {"c": xm.apostrof(izah(g.get("c"))), **{k: izah(g.get(k)) for k in DILLER if izah(g.get(k))}}
                 if pid in yalniz_bal:   # növbədəki video: yalnız balı götürülür, seçimə qatılmır
                     continue
                 meta = {"sinif": "u" if str(g.get("s") or "").strip().lower() == "usta" else "h"}
@@ -809,8 +817,9 @@ def main():
         first.append(c)
     pool = by_topic(first, lambda c: c["handle"], REELS_ASK)   # hər mövzudan, mövzunun içində ən çox baxılan əvvəl
     by_id = {c["id"]: c for c in pool}
-    MARAQ_NOVBE[:] = maraq_novbe(reels, now) if az else []   # cədvəl söndürülübsə (AZ_MARAQ=0) bal da soruşulmur
     IZAH_NOVBE[:] = izah_novbe(reels, now)
+    yeniden = {str(r.get("id")) for r in IZAH_NOVBE}   # bu videolar «Qiymətləndir»ə düşmür: balı «yenidən yaz» siyahısında istənir
+    MARAQ_NOVBE[:] = [r for r in maraq_novbe(reels, now) if str(r.get("id")) not in yeniden] if az else []   # AZ_MARAQ=0: bal da soruşulmur
     picked = [i for i in pick_reels(pool, REELS_PER_RUN * 3)
               if not xm.stale_event({"video": by_id[i]["video"], "handle": by_id[i]["handle"], **REEL_META.get(i, {})}, now)]
     # 60% hadisə, 40% usta işi (sahib 2026-11-22); bir işdə hər sinifdə mövzu təkrarlanmır
@@ -837,7 +846,7 @@ def main():
         print(f"Növbəyə: {row['id']} @{row['handle']} — {row['title']}")
     # Maraq balı növbədəki sətirlərə (yerində yazılır — fayl ayrıca şərtlə yenilənir).
     balli = 0
-    for r in MARAQ_NOVBE:
+    for r in MARAQ_NOVBE + (IZAH_NOVBE if az else []):
         if str(r.get("id")) in MARAQ_BAL:
             r.update(MARAQ_BAL[str(r["id"])], mv=MARAQ_V)
             balli += 1
@@ -850,7 +859,8 @@ def main():
             r.update({k: yeni[k] for k in DILLER if k in yeni and not xm.izah_check(yeni[k])})
             duzelen += 1
     if IZAH_NOVBE:
-        print(f"Türkcə izah: {duzelen}/{len(IZAH_NOVBE)} video azərbaycanca yenidən yazıldı", flush=True)
+        print(f"Türkcə izah: {duzelen}/{len(IZAH_NOVBE)} video azərbaycanca yenidən yazıldı (cavabda {IZAH_CAVAB['id']} id, "
+              f"«c» ilə {IZAH_CAVAB['c']})", flush=True)
     if MARAQ_NOVBE:
         print(f"Maraq balı: növbədən {balli}/{len(MARAQ_NOVBE)} video qiymətləndirildi; yeni seçilənlərdən "
               f"{sum(1 for r in new_reels if 'mq' in r)}/{len(new_reels)}; əhatə {xm.mq_ehate(reels + new_reels, now):.0%} (pillə {xm.AZ_MQ_PAY:.0%}-dən işləyir)", flush=True)
