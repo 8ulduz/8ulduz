@@ -15,7 +15,11 @@ const it = (id, o = {}) => ({ id: String(id), a: "Rainmaker1973", n: "Massimo", 
 
 test("sahib queue file: every item carries what the X path needs, an Azerbaijani neutral explanation, a topic and a length; shipped by the sparse checkout", () => {
   const j = JSON.parse(fs.readFileSync(path.join(root, ".github", "video-sahib.json"), "utf8")), D = dil();
-  assert.equal(j.items.length, 14);
+  assert.equal(j.items.length, 15, "14 video + Ms. Rachel (sahibin əvvəlki seçimi, 2026-12-02)");
+  // Ms. Rachel: koordinator altyazılı kadr vərəqini görənə qədər dayandırılıb; başlıqda paylaşımçının çərçivəsi yoxdur.
+  const rachel = j.items.find(x => x.id === "2127477400355422401");
+  assert.match(rachel.dayan, /kadr vərəqi/);
+  assert.doesNotMatch(rachel.c, /islamlaş|xristian fəal/);
   const ids = new Set();
   for (const x of j.items) {
     assert.match(x.id, /^\d{5,25}$/); assert.ok(!ids.has(x.id), `təkrar ${x.id}`); ids.add(x.id);
@@ -256,4 +260,30 @@ test("re-post: video-yeniden.yml takes another run's finished video; YOUTUBE_EL/
   assert.equal(wf.split("run-id: ${{ inputs.run_id }}").length, 3);
   assert.match(wf, /YOUTUBE_EL: '1'/); assert.match(wf, /TIKTOK_EL: '1'/);
   assert.match(wf, /group: youtube\n/); assert.match(wf, /group: tiktok\n/);
+});
+
+// Koordinator, 2026-12-02 (Ms. Rachel: iş 46733544924 keçdi, 46734420741 «deyilən hadisə kadrlarda görünmür (Videoda yalnız müsahibə
+// verən şəxslər görünür…)»): danışıq videosunda hadisə danışığın özüdür — sual dəqiqləşir, qapı yumşalmır.
+test("X frame check: a speech video asks whether the speaker is seen and whether the title and text are in the speaker's words (transcript given)", async () => {
+  const p = VD.xKadrPromptOf("Rachel uşaqlara fərqli münasibəti tənqid edib.", 8, dil(), false, "As a preschool teacher I have seen children treated differently because of their names.");
+  assert.match(p, /Bu DANIŞIQ videosudur/);
+  assert.match(p, /kadrlarda danışan şəxs görünür[\s\S]*VƏ başlıqla mətndə deyilən hər şey aşağıdakı\s+danışığın yazısında var/);
+  assert.match(p, /"gorunur": false — kadrlarda danışan görünmür[\s\S]*danışığın yazısında olmayan iddia/);
+  assert.doesNotMatch(p, /mətndə deyilən hadisə kadrlarda açıq görünür/);
+  assert.match(p, /Danışığın yazısı \(orijinal dildə\): As a preschool teacher/);
+  assert.match(p, /"qan": true/, "qalan qapılar eynidir");
+  const adi = VD.xKadrPromptOf("İt qoyunları sürür.", 8);
+  assert.match(adi, /mətndə deyilən hadisə kadrlarda açıq görünür/);
+  assert.doesNotMatch(adi, /DANIŞIQ|Danışığın yazısı/);
+  // xKadrYoxla: out.danisiq_yazi sualın içinə gedir (xHazirla qoyur, xeber.json-a yazılmır).
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "dan-"));
+  fs.writeFileSync(path.join(dir, "menbe.mp4"), "x");
+  const sorgu = [];
+  const f = async (u, o) => { if (/models\?pageSize/.test(u)) return { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) };
+    sorgu.push(JSON.parse(o.body).contents[0].parts[0].text); return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify({ gorunur: true, sebeb: "" }) }] } }] }) }; };
+  await VD.xKadrYoxla({ metn: "paylasim", gorunti: true, text: "Məktəbəqədər təhsil müəllimi Rachel uşaqlara adlarına görə fərqli münasibəti tənqid edib. O, hər uşağın sinifdə özünü xoş qarşılanmış hiss etməli olduğunu deyib.", danisiq_yazi: "children treated differently", menbeVideo: { file: "menbe.mp4" } },
+    { dir, env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: f, log: () => {}, deps: { kadrlar: () => [Buffer.from("jpg")] } });
+  assert.ok(sorgu.some(t => /Danışığın yazısı \(orijinal dildə\): children treated differently/.test(t)), sorgu.join(" | ").slice(0, 300));
+  const vd = fs.readFileSync(path.join(root, ".github", "scripts", "video-dunya.cjs"), "utf8");
+  assert.match(vd, /if \(m\.danisiqYazi\) out\.danisiq_yazi = m\.danisiqYazi;[\s\S]{0,200}delete out\.danisiq_yazi;/);
 });

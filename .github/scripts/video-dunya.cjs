@@ -672,8 +672,20 @@ const X_KADR_CUMLE = `
 - "kadr_cumle": kadrlarda AÇIQ görünən hərəkəti təsvir edən BİR cümlə, {dil} (60–140 simvol, sonda nöqtə; məsələn «İt sürünün ətrafında qaçaraq qoyunları bir-bir
   qapıya doğru sürür.»). Yalnız görünən hərəkət və obyekt: ad, yer, ölkə, tarix, rəqəm, səbəb, qiymət, emosiya YAZMA. Mətndə deyiləni
   təkrarlama. Görünən aydın hərəkət yoxdursa "".`;
-function xKadrPromptOf(metn, n, D = dil(), kadrCumle = false) {
-  const p = X_KADR_PROMPT.replace("{n}", String(n)).replace(/\{dil\}/g, D.ssenari.dil).replace("{metn}", () => metn);
+// Danışıq videosu (mətn danışığın yazısından — metn_menbe «danisiq»; koordinator, 2026-12-02 — Ms. Rachel: eyni klip iş 46733544924-də
+// keçdi, 46734420741-də «deyilən hadisə kadrlarda görünmür (Videoda yalnız müsahibə verən şəxslər görünür…)» ilə ötürüldü): hadisə
+// danışığın özüdür. Sual kadrda başqa hadisə axtarmır — kadrda danışan görünürmü və başlıqla mətnin dedikləri danışanın sözlərində
+// varmı (danışığın yazısı verilir). Qapı yumşalmır: danışan görünmürsə və ya mətn danışıqda olmayanı deyirsə — false.
+const X_KADR_GORUNUR = /- "gorunur": true — [\s\S]*?Əmin deyilsənsə true yaz\.\n/;
+const X_KADR_DANISIQ = `- Bu DANIŞIQ videosudur (çıxış, müsahibə, video müraciət): hadisə danışığın özüdür, kadrda başqa hadisə axtarma.
+- "gorunur": true — kadrlarda danışan şəxs görünür (danışır, müsahibə verir, çıxış edir) VƏ başlıqla mətndə deyilən hər şey aşağıdakı
+  danışığın yazısında var (danışan bunu deyir).
+- "gorunur": false — kadrlarda danışan görünmür (başqa səhnə, yalnız yazı), ya da başlıq və ya mətn danışığın yazısında olmayan iddia
+  deyir (paylaşımçının şərhi, şişirtmə, başqa mövzu, danışanın demədiyi niyyət). "sebeb"-də hansı ifadə olduğunu yaz.
+`;
+function xKadrPromptOf(metn, n, D = dil(), kadrCumle = false, danisiq = "") {
+  let p = X_KADR_PROMPT.replace("{n}", String(n)).replace(/\{dil\}/g, D.ssenari.dil).replace("{metn}", () => metn);
+  if (clean(danisiq)) p = p.replace(X_KADR_GORUNUR, () => X_KADR_DANISIQ) + `\n\nDanışığın yazısı (orijinal dildə): ${clean(danisiq).slice(0, 3000)}`;
   return kadrCumle ? p.replace('"sebeb": ""}', '"sebeb": "", "kadr_cumle": ""}').replace(/\n\nYalnız JSON qaytar:/, `${X_KADR_CUMLE.replace(/\{dil\}/g, D.ssenari.dil)}\n\nYalnız JSON qaytar:`) : p;
 }
 // «elave»nin yer/şərait sözü (yerlik halında) izahda yoxdursa — paylaşımda olmayan fakt (2026-12-01, «Ev şəraitində çəkilən videoda…»).
@@ -723,7 +735,7 @@ async function xKadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fet
   try { jpg = ((deps.kadrlar || M.kadrlar)(file, ...(x.tam ? [{ tam: true }] : [])) || []).slice(0, x.tam ? (M.TAM_KADR_SAY || X_KADR_SAY) : X_KADR_SAY); }
   catch (e) { return { kecdi: `kadrlar alınmadı: ${String(e?.message || e).slice(0, 120)}` }; }
   if (!jpg.length) return { kecdi: "kadr yoxdur" };
-  const { j, yox } = await M.kadrSor(xKadrPromptOf(clean(x.text), jpg.length, D, Boolean(x.kadrCumle)), jpg, { env, fetch: f, log, ortuk: file });
+  const { j, yox } = await M.kadrSor(xKadrPromptOf(clean(x.text), jpg.length, D, Boolean(x.kadrCumle), x.danisiq_yazi || ""), jpg, { env, fetch: f, log, ortuk: file });
   if (yox) return x.kadrCumle ? { dayan: `kadr cümləsi alınmadı (${yox})` } : { kecdi: yox };
   const sebeb = clean(j.sebeb) ? ` (${clean(j.sebeb).slice(0, 160)})` : "";
   const hokm = VQ.kadrHokmu(j);
@@ -867,7 +879,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
       // Tam tərcümə: xarici danışığın hissələri (video-yazi.cjs); yazılmayıbsa montaj qrup 2-ni tərcüməsiz hazırlamır.
       const seqmentler = VY.xariciDanisiq(y, D, env) ? VY.seqmentler(y, tam ? TAM_S : undefined) : [];
       m = await (deps.xMetn || xMetn)(c, { env, fetch: f, policy, log, D, yazi, yaziDil: y?.dil || "", esli, seqmentler, gorunti: !yazi && Boolean(yid || oxunussuz(c.id, env)), sahib: Boolean(sahib) });
-      if (m.text && yazi) { m = { ...m, danisiq: y.dil || "?" }; log(`X videosu: mətn paylaşım və danışıqdan (${y.dil || "?"}, ${y.soz || 0} söz)`); }
+      if (m.text && yazi) { m = { ...m, danisiq: y.dil || "?", danisiqYazi: yazi }; log(`X videosu: mətn paylaşım və danışıqdan (${y.dil || "?"}, ${y.soz || 0} söz)`); }
       else if (m.yox && !yazi && endirildi) m = { yox: `${m.yox}; danışıq yoxdur${y ? ` (${y.nitq_s || 0} s nitq, ${y.soz || 0} söz)` : " (yazı alınmadı)"}` };
     }
     if (m.izah) c.c = m.izah;   // izahı xMetn yazdı (isti hesabın videosu) və ya danışığa/kadra görə düzəltdi
@@ -881,7 +893,9 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
       bolme: clean(D.x.bolme), source: `${ad} (X)`, sourceUrl: sehife, publishedAt: new Date(c.at).toISOString(), alts: [], baxis: Number(x.v), movzu: x.m,
       ...(c.ist ? { istiqamet: c.ist } : {}), ...(m.tercume ? { tercume: m.tercume } : {}), klip_boyu: X_KLIP_BOYU, menbeVideo: { file: M.FAYL, url: x.u, sehife, kredit: `@${x.a} (X)` } };
     if (m.kadrCumle) Object.assign(out, { kadrCumle: true, esli: x.src || "" });
+    if (m.danisiqYazi) out.danisiq_yazi = m.danisiqYazi;   // kadr yoxlamasının sualı üçün (xKadrPromptOf), xeber.json-a yazılmır
     const k = await (deps.kadrYoxla || xKadrYoxla)(out, { dir, env, fetch: f, log, D, deps });
+    delete out.danisiq_yazi;
     if (!k.dayan && m.kadrCumle) {
       // Kadr cümləsi (yalnız oxunuşsuz qol): mətn = izah + kadrda görünən hərəkət; son yoxlama 2 cümlə / 120 və saytın qaydası.
       const text = `${out.text} ${k.kadrCumle || ""}`.trim(), az = VS.serhAzdir(text, VS.SERH_ORIJINAL) || (policy({ id: c.id, kind: "x", title: out.title, summary: text, category: "dunya", lang: D.lent.dil, source: out.source, sourceUrl: sehife }) ? "saytın qaydası" : "");
