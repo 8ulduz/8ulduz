@@ -555,6 +555,9 @@ jobs:
         env:
           # Mənbə sətri (sahib, 2026-11-29: «heç harda saxlama»): standartda kadrda və paylaşım mətnində yoxdur; VIDEO_MENBE=1 qaytarır.
           VIDEO_MENBE: ${{ vars.VIDEO_MENBE }}
+          # Abunə çağırışı videonun içində (video-xeber.cjs cagirisQolu): A/B — Instagram günü cüt çağırışlı, tək çağırışsız. PR nümunəsində
+          # həmişə var (kadrda görünsün). VIDEO_CAGIRIS=1/0 hər gün üçün açır/söndürür.
+          VIDEO_CAGIRIS: ${{ github.event_name == 'pull_request' && '1' || vars.VIDEO_CAGIRIS }}
           VIDEO_ZUM: ${{ vars.VIDEO_ZUM }}   # 0 — yad zolaq həmişə tünd panellə örtülür (böyüdüb kəsmə yox)
           VIDEO_PRESET: ${{ vars.VIDEO_PRESET }}   # boş — veryfast (kodlama sürəti); medium — əvvəlki
           VIDEO_SES: ${{ vars.VIDEO_SES }}

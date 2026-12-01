@@ -289,6 +289,19 @@ Bu 6 sayt həddi ilədir. **5 sayt (standart)** ilə 17 hadisə tutulur (gündə
 
 - **Geri qaytarmaq:** `X_SIRA=baxis`, `X_MAX_SAAT=36`.
 
+## Abunə çağırışı videonun içində və A/B (koordinator, 2026-12-01)
+
+Ölçü (ig-artim.cjs, 2026-12-01): Reels-ə baxanların ~0,2%-i profilə keçir (IG günü 11-30: əhatə 9 559 → profil baxışı 22). Çox tamaşaçı sonluq kartına çatmır.
+- **Videoda** (`video-xeber.cjs` `abuneCagiris`): kiçik ağ «+ Abunə ol» kapsulu (`video.abune_qisa`).
+  - Görüntülü videoda loqo sətrində sağdadır. Bölmə nişanı uzundursa, loqo sətrinin üstünə keçir. Tünd kartda yuxarı zolaqda sağdadır.
+  - 2-ci saniyədə və videonun ortasında görünür, hər dəfə 2,6 s. Yayla böyüyüb oturur.
+  - Başlığı örtmür. Instagram düymələrinin zonasından solda (x < 925) və 4:5 lent kəsiyinin içindədir (`tests/video-cagiris.test.cjs`). Sonluq kartı qalır.
+- **Instagram mətnində** ilk sətir `paylasim.ig_cagiris`-dir: «🔔 @8ulduz.az — abunə ol, vacib xəbəri qaçırma». Lentdə mətnin yalnız başı görünür.
+- **A/B.** Reels statistikasında izləmə və profil ziyarəti yoxdur (Meta #100), ona görə qol Instagram günüdür (Sakit okean tarixi): cüt gün — videoda və mətndə çağırış var, tək gün — yoxdur (`cagirisQolu`).
+  - `video.json` `cagiris`, pəncərə jurnalı `state.pn` `cg`.
+  - Göstərici: profil baxışı / 1000 əhatə və öz izləyici sayğacımız (`ig-izleyici.yml`). Cədvəl gündəlik hesabatdadır (`ig-artim.cjs` «Abunə çağırışı A/B», 2026-12-02-dən).
+  - Nəticəni 7 gündən sonra oxumaq olar. `VIDEO_CAGIRIS=1/0` hər gün üçün açır/söndürür. PR nümunəsində çağırış həmişə var.
+
 ## Instagram abunəçi artımı (sahib, 2026-12-01)
 
 Sahib: «Bugün Instagramda abunə olan yoxdur. Hər gün var idi. Səbəb?» Ölçü: `.github/scripts/ig-artim.cjs`. Yalnız oxuyur (GET), mövcud açarla (`instagram_manage_insights`). `qaynar-hesabat.yml`-də hər gün işləyir; PR-da və əl ilə də işə düşür. Xətası işi qırmızı etmir.

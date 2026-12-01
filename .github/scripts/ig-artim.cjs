@@ -197,6 +197,31 @@ async function olc({ env = process.env, f = globalThis.fetch, now = Date.now(), 
 const fv = (row, m, k) => (k ? row?.[m]?.b?.[k] : row?.[m]?.v);
 const izlemeyenPay = row => { const r = row?.reach; if (!r) return null; const nf = r.b?.NON_FOLLOWER; return Number.isFinite(nf) && r.v ? Math.round(nf / r.v * 100) : null; };
 
+// Abunə çağırışının A/B qolu — video-xeber.cjs cagirisQolu ilə eyni qayda: Instagram günü (Sakit okean tarixi) cüt — çağırışlı, tək —
+// çağırışsız. Reels-in öz statistikasında izləmə və profil ziyarəti yoxdur (Meta #100), ona görə müqayisə hesabın gündəlik rəqəmi ilədir.
+// Sınaq 2026-12-02-dən (çağırış 2026-12-01-də birləşdi — ilk tam Instagram günü). VIDEO_CAGIRIS dəyişəndə qol tarixi burada yazılmır.
+const AB_BAS = "2026-12-02";
+const qol = gun => (gun >= AB_BAS ? (Math.round(Date.parse(gun) / DAY) % 2 === 0 ? "çağırış" : "yox") : null);
+// İzləyici fərqi [since, until]: hər ucuna ən yaxın öz ölçümüz (≤ 3 saat aralı; ig-izleyici.yml hər 2 saatdan bir yazır).
+function tarixFerqi(tarix, since, until) {
+  const yaxin = t => { let b = null; for (const x of tarix || []) { const d = Math.abs(x.t - t); if (d <= 3 * 3600e3 && (!b || d < b.d)) b = { d, n: x.n }; } return b ? b.n : null; };
+  const a = yaxin(since), b = yaxin(until);
+  return a != null && b != null ? b - a : null;
+}
+function abNetice(o) {
+  const q = {};
+  for (const r of o.gunler || []) {
+    const k = qol(r.gun), re = fv(r, "reach"), pv = fv(r, "profile_views");
+    if (!k || !Number.isFinite(re) || !Number.isFinite(pv)) continue;
+    const s = (q[k] ||= { gun: 0, reach: 0, pv: 0, izl: 0, izlGun: 0 });
+    s.gun++; s.reach += re; s.pv += pv;
+    const f = tarixFerqi(o.tarix, r.since, r.until);
+    if (f != null) { s.izl += f; s.izlGun++; }
+  }
+  return q;
+}
+const promil = s => (s && s.reach ? (s.pv / s.reach * 1000).toFixed(2) : "—");
+
 // Gündəlik hesabat üçün qısa sətir.
 function setir(o) {
   if (!o.hesab && !o.seriya.length) return `Instagram abunəçi: ölçülmədi (${o.xeta.join("; ") || "cavab yoxdur"}).`;
@@ -206,8 +231,9 @@ function setir(o) {
   const fs = o.seriya.at(-1), evv = o.seriya.slice(-15, -1).map(x => x.v);
   const fc = fs ? `; follower_count ${fs.gun}: +${fs.v} (14 günün ortası +${evv.length ? (sum(evv) / evv.length).toFixed(1) : "—"})`
     : "; follower_count və izlədi/çıxdı: Meta 100-dən az izləyicili hesaba vermir";
-  const d = o.gunler.at(-1);
-  return `Instagram abunəçi: ${n(o.hesab?.izleyici)}${tx}${fc}; Instagram günü ${d?.gun || "—"}: profil baxışı ${n(fv(d, "profile_views"))}, əhatə ${n(fv(d, "reach"))} (izləməyən ${n(izlemeyenPay(d))}%), profil keçidi ${n(fv(d, "profile_links_taps"))}.`;
+  const d = o.gunler.at(-1), ab = abNetice(o);
+  const abS = ab["çağırış"] || ab.yox ? `; A/B profil baxışı / 1000 əhatə: çağırışlı ${promil(ab["çağırış"])} (${ab["çağırış"]?.gun || 0} gün), çağırışsız ${promil(ab.yox)} (${ab.yox?.gun || 0} gün)` : "";
+  return `Instagram abunəçi: ${n(o.hesab?.izleyici)}${tx}${fc}; Instagram günü ${d?.gun || "—"}: profil baxışı ${n(fv(d, "profile_views"))}, əhatə ${n(fv(d, "reach"))} (izləməyən ${n(izlemeyenPay(d))}%), profil keçidi ${n(fv(d, "profile_links_taps"))}${abS}.`;
 }
 
 function cedvel(o) {
@@ -224,11 +250,18 @@ function cedvel(o) {
     const evvel = o.seriya.slice(-15, -1).map(x => x.v);
     if (evvel.length) L.push(`Son gün (${o.seriya.at(-1).gun}): ${o.seriya.at(-1).v}; ondan əvvəlki ${evvel.length} günün ortası ${(sum(evvel) / evvel.length).toFixed(1)}, ən az ${Math.min(...evvel)}, ən çox ${Math.max(...evvel)}.`, "");
   }
-  const sat = (ad, r) => `| ${ad} | ${n(fv(r, "follows_and_unfollows", "FOLLOWER"))} | ${n(fv(r, "follows_and_unfollows", "NON_FOLLOWER"))} | ${n(fv(r, "reach"))} | ${n(izlemeyenPay(r))}% | ${n(fv(r, "profile_views"))} | ${n(fv(r, "profile_links_taps"))} | ${n(fv(r, "website_clicks"))} | ${n(fv(r, "accounts_engaged"))} |`;
+  const sat = (ad, r, q) => `| ${ad} | ${n(fv(r, "follows_and_unfollows", "FOLLOWER"))} | ${n(fv(r, "follows_and_unfollows", "NON_FOLLOWER"))} | ${n(fv(r, "reach"))} | ${n(izlemeyenPay(r))}% | ${n(fv(r, "profile_views"))} | ${n(fv(r, "profile_links_taps"))} | ${n(fv(r, "website_clicks"))} | ${n(fv(r, "accounts_engaged"))} | ${q || "—"} |`;
   L.push("### Gündəlik göstəricilər (total_value)", "", "İzlədi = follows_and_unfollows FOLLOWER, çıxdı = NON_FOLLOWER. İzləməyən payı = reach-in NON_FOLLOWER hissəsi.", "",
-    "| Gün | İzlədi | Çıxdı | Əhatə | İzləməyən payı | Profil baxışı | Profil keçidi | Sayt kliki | Fəal hesab |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|");
-  for (const r of o.gunler) L.push(sat(r.gun, r));
-  if (o.buGun) L.push(sat(`bu gün (${o.buGun.saat.toFixed(1)} saat)`, o.buGun));
+    "| Gün | İzlədi | Çıxdı | Əhatə | İzləməyən payı | Profil baxışı | Profil keçidi | Sayt kliki | Fəal hesab | Çağırış (A/B) |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|");
+  for (const r of o.gunler) L.push(sat(r.gun, r, qol(r.gun)));
+  if (o.buGun) L.push(sat(`bu gün (${o.buGun.saat.toFixed(1)} saat)`, o.buGun, qol(new Date(o.buGun.since).toISOString().slice(0, 10))));
+  const ab = abNetice(o);
+  if (ab["çağırış"] || ab.yox) {
+    L.push("", `### Abunə çağırışı A/B (${AB_BAS}-dən; Instagram günü cüt — videoda və mətndə çağırış, tək — yoxdur)`, "",
+      "| Qol | Tam gün | Əhatə | Profil baxışı | Profil baxışı / 1000 əhatə | İzləyici artımı (öz sayğac) |", "|---|---:|---:|---:|---:|---:|");
+    for (const k of ["çağırış", "yox"]) { const s = ab[k]; L.push(`| ${k} | ${s?.gun || 0} | ${n(s?.reach)} | ${n(s?.pv)} | ${promil(s)} | ${s?.izlGun ? `${s.izl >= 0 ? "+" : ""}${s.izl} (${s.izlGun} gün)` : "—"} |`); }
+    L.push("", "Nəticə hər qolda ən azı 3 tam gün olanda oxunur (7 gün). Günlər arasında əhatə 2 dəfəyə qədər dəyişir — bir günün fərqi sübut deyil.");
+  }
   const ort = (m, k) => { const a = o.gunler.map(r => fv(r, m, k)).filter(Number.isFinite); return a.length ? sum(a) / a.length : null; };
   if (o.gunler.length && o.buGun) {
     const h = o.buGun.saat / 24, mq = (m, k) => { const a = ort(m, k), b = fv(o.buGun, m, k); return `${n(b)} (gözlənən ~${a == null ? "—" : Math.round(a * h)})`; };
@@ -280,5 +313,5 @@ async function main() {
   fs.writeFileSync("ig-artim.json", JSON.stringify(o, null, 1));
 }
 
-module.exports = { ptGunBasi, bakuGunBasi, totalValue, novu, olc, setir, cedvel, tarixYaz, tarixCedveli, GUN_METRIKA };
+module.exports = { ptGunBasi, bakuGunBasi, totalValue, novu, olc, setir, cedvel, tarixYaz, tarixCedveli, qol, abNetice, tarixFerqi, AB_BAS, GUN_METRIKA };
 if (require.main === module) main().catch(e => { console.error(`ig-artim: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });
