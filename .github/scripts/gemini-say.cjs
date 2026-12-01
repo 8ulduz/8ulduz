@@ -15,6 +15,10 @@ const fs = require("fs"), path = require("path");
 const SAXLA_GUN = 7, VACIB_PAY = 0.8;
 // Məlum pulsuz günlük limitlər (2026-11-29, 429 cavablarından): lite 500, flash 20. Yeni model: 429-un quotaValue-su dəftərə yazılır.
 const LIMIT = m => (/lite/.test(m) ? 500 : 20);
+// Saat: testlər sabit vaxt verir (_saat) — kvota günü 08:00 UTC-də dəyişir, «indi + 30 dəq» testi 07:30–08:00 UTC arasında yeni günə
+// düşürdü (koordinator, 2026-12-01). Canlıda həmişə Date.now().
+let saat = () => Date.now();
+const _saat = fn => { saat = typeof fn === "function" ? fn : () => Date.now(); };
 const gunOf = now => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(now));
 const faylOf = env => env.GEMINI_SAY_FAYL || path.join(path.dirname(env.VIDEO_STATE || ".sosial-video/state.json"), "gemini.json");
 
@@ -54,7 +58,7 @@ function meqsedOf(kim) {
 const bos = gun => ({ gun, n: {}, m: {}, bitib: {}, alinmadi: 0 });
 let yaddas = null, addim = { n: 0, m: {}, eh: {}, sebeb: "" }, yazildi = false;
 // Dəftər: { gun, n: {model: say}, m: {məqsəd: say}, bitib: {model: limit}, alinmadi, kecmis: {gün: {cem, m}}, limit: {model: say} }.
-function oxu(env = process.env, now = Date.now()) {
+function oxu(env = process.env, now = saat()) {
   const gun = gunOf(now);
   if (yaddas && yaddas._fayl === faylOf(env) && yaddas.gun === gun) return yaddas;
   let d = null;
@@ -76,7 +80,7 @@ const cemi = d => Object.values(d?.n || {}).reduce((a, b) => a + (Number(b) || 0
 // Uğurlu sorğu: model və məqsəd üzrə.
 // ehtiyat: əvvəlki modellər cavab vermədi (günlük limit, 429, 5xx) — sorğu ehtiyat modelə getdi; səbəb addımın xülasəsində görünür
 // (koordinator, 2026-11-30: «ehtiyat modelə keçid jurnalda görünsün»). Qapılar modeldən asılı deyil: eyni sorğu, eyni hökm qaydası.
-function qeyd(model, { env = process.env, now = Date.now(), kim = cagiran(), ehtiyat = "" } = {}) {
+function qeyd(model, { env = process.env, now = saat(), kim = cagiran(), ehtiyat = "" } = {}) {
   const d = oxu(env, now), meqsed = meqsedOf(kim);
   d.n[model] = (d.n[model] || 0) + 1; d.m[meqsed] = (d.m[meqsed] || 0) + 1;
   addim.n++; addim.m[meqsed] = (addim.m[meqsed] || 0) + 1;
@@ -85,7 +89,7 @@ function qeyd(model, { env = process.env, now = Date.now(), kim = cagiran(), eht
   return meqsed;
 }
 // Modelin günlük limiti bitdi (429 PerDay): bu kvota günü bir də soruşulmur; limitin özü yadda qalır.
-function bitdi(model, limit, { env = process.env, now = Date.now() } = {}) {
+function bitdi(model, limit, { env = process.env, now = saat() } = {}) {
   const d = oxu(env, now), n = Number(limit) || 0;
   d.bitib[model] = Math.floor(now / 1000);
   if (n) (d.limit ||= {})[model] = n;
@@ -93,20 +97,20 @@ function bitdi(model, limit, { env = process.env, now = Date.now() } = {}) {
 }
 // Bitən model YOXLA_DEQ dəqiqədən bir yenidən sınanır (boş 429 kvotadan yemir): sıfırlanma vaxtı fərz olunandan fərqlidirsə model itməsin.
 const YOXLA_DEQ = 60;
-const bitib = (model, { env = process.env, now = Date.now() } = {}) => { const t = Number(oxu(env, now).bitib[model]) || 0; return t > 0 && now / 1000 - t < YOXLA_DEQ * 60; };
-function alinmadi({ env = process.env, now = Date.now() } = {}) { const d = oxu(env, now); d.alinmadi = (d.alinmadi || 0) + 1; yaz(d, env); xulaseQur(env); }
+const bitib = (model, { env = process.env, now = saat() } = {}) => { const t = Number(oxu(env, now).bitib[model]) || 0; return t > 0 && now / 1000 - t < YOXLA_DEQ * 60; };
+function alinmadi({ env = process.env, now = saat() } = {}) { const d = oxu(env, now); d.alinmadi = (d.alinmadi || 0) + 1; yaz(d, env); xulaseQur(env); }
 // Günün tutumu: «lite» modellərin limitlərinin cəmi (video xətti onlara söykənir; flash limitlərini X yazıçısı bitirir) — verilən modellər üzrə.
 function tutum(modeller, d) {
   const lite = (modeller || []).filter(m => /lite/.test(m));
   return (lite.length ? lite : ["gemini-flash-lite"]).reduce((a, m) => a + (Number(d?.limit?.[m]) || LIMIT(m)), 0);
 }
 // Qeyri-vacib iş üçün: kvotanın payı dolubmu → səbəb və ya "".
-function doludur(modeller, { env = process.env, now = Date.now() } = {}) {
+function doludur(modeller, { env = process.env, now = saat() } = {}) {
   const d = oxu(env, now), t = tutum(modeller, d), c = cemi(d);
   return c >= t * VACIB_PAY ? `kvota günündə ${c} sorğu (tutum ~${t}, qeyri-vacib iş üçün hədd ${Math.round(VACIB_PAY * 100)}%)` : "";
 }
 const sirala = o => Object.entries(o || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(", ");
-function xulase(env = process.env, now = Date.now()) {
+function xulase(env = process.env, now = saat()) {
   const d = oxu(env, now), bit = Object.keys(d.bitib || {});
   const eh = Object.keys(addim.eh).length ? `; EHTİYAT MODEL: ${sirala(addim.eh)} (əsas cavab vermədi: ${addim.sebeb})` : "";
   return `gemini: bu addımda ${addim.n} sorğu${addim.n ? ` (${sirala(addim.m)})` : ""}${eh}; kvota günü ${d.gun} (Sakit okean vaxtı): cəmi ${cemi(d)}${cemi(d) ? ` — ${sirala(d.m)}` : ""}`
@@ -124,7 +128,7 @@ function xulaseQur(env = process.env) {
   });
 }
 // Gündəlik hesabat üçün: bu gün və son günlər (qaynar-hesabat.cjs).
-function hesabat(env = process.env, now = Date.now()) {
+function hesabat(env = process.env, now = saat()) {
   const d = oxu(env, now), L = ["### Gemini kvotası (pulsuz səviyyə; kvota günü Sakit okean vaxtı ilə, Bakı 12:00-da sıfırlanır)", "", "| Kvota günü | Sorğu | Nə üçün | Limiti bitən model |", "|---|---|---|---|"];
   const sat = (gun, cem, m, bit) => `| ${gun} | ${cem} | ${sirala(m) || "—"} | ${bit.length ? bit.join(", ") : "—"} |`;
   L.push(sat(`${d.gun} (bu gün)`, cemi(d), d.m, Object.keys(d.bitib || {})));
@@ -134,4 +138,4 @@ function hesabat(env = process.env, now = Date.now()) {
 }
 const _sifirla = () => { yaddas = null; addim = { n: 0, m: {}, eh: {}, sebeb: "" }; };
 
-module.exports = { gunOf, faylOf, cagiran, meqsedOf, MEQSED, oxu, qeyd, bitdi, bitib, alinmadi, tutum, doludur, cemi, xulase, hesabat, VACIB_PAY, LIMIT, _sifirla };
+module.exports = { gunOf, faylOf, cagiran, meqsedOf, MEQSED, oxu, qeyd, bitdi, bitib, alinmadi, tutum, doludur, cemi, xulase, hesabat, VACIB_PAY, LIMIT, _sifirla, _saat };
