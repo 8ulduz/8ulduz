@@ -91,7 +91,9 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AZ_MARAQ: ${{ vars.AZ_MARAQ }}
           AZ_MARAQ_CEKI: ${{ vars.AZ_MARAQ_CEKI }}
-          X_SEKIL: ${{ vars.X_SEKIL || '1' }}   # önizləmə şəkli Gemini sorğusunda (x_yazici.sekiller); 0 — söndürür
+          # Önizləmə şəkli (x_yazici.sekiller) söndürülüb (koordinator, 2026-12-01): flash-lite onu izaha və bala işlətmir, işə 40–45 s
+          # əlavə edirdi (3 işin ölçüsü). Variables X_SEKIL=1 — yenidən açır.
+          X_SEKIL: ${{ vars.X_SEKIL || '0' }}
         run: python -u .github/scripts/x_yazici.py
       # Videonun istiqaməti (profilin 15 istiqaməti, sosial seçimlə eyni sözlər: video-dil.cjs) sətrin «ist» sahəsinə. Açarsız, sorğusuz;
       # alınmasa növbə faylı olduğu kimi gedir (istiqamətsiz sətrin çəkisi mövzu və hesabdan ibarətdir).

@@ -642,3 +642,28 @@ class VideolentQusurTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Maraq10Test(unittest.TestCase):
+    """Koordinator, 2026-12-01 axşam: maraq balı 1–10, bərabər balda sahibin seçimlərinə oxşarlıq; sahibin seçimləri redaksiya siyahısında."""
+    NOW = datetime.datetime(2026, 11, 19, 10, 0, tzinfo=datetime.timezone.utc)
+
+    def test_the_ten_point_score_and_the_owners_list(self):
+        self.assertEqual([xm.bal10(r) for r in ({"mb": 9}, {"mq": 5}, {"mq": 4}, {"mq": 3}, {"mb": 6, "mq": 2}, {}, {"mb": 11}, {"mq": 9})],
+                         [9, 9, 7, 5, 6, None, None, None], "yeni «mb» üstündür; köhnə 1–5 çevrilir")
+        self.assertEqual(len(xm.SAHIB_SECIM), 18, "ilk 5 + yeni 13 (puma öz xəbər videomuzdur)")
+        for bad in ({"mb": 0}, {"mb": "9"}, {"o": 101}, {"o": -1}, {"o": 5.5}):
+            self.assertIsNotNone(xm.reel_check(reel(**bad)), repr(bad))
+        az = {"m": {}, "a": {}, "ist": {}, "y": {}, "mq": {"1": 1e-6, "2": 1e-3, "3": 1.0, "4": 1e3, "5": 1e6}}
+        pick = sorted(xm.SAHIB_SECIM)[0]
+        self.assertEqual([xm.az_ceki({"handle": "X", "mb": b}, az) for b in (10, 9, 8, 6, 3, 1)], [1e6, 1e6, 1000.0, 1.0, 0.001, 1e-6])
+        self.assertEqual(xm.az_ceki({"id": pick, "handle": "X", "mb": 3}, az), 1e6, "sahibin seçimi — ən yuxarı pillə")
+        self.assertEqual(xm.az_ceki({"id": pick, "handle": "X", "mb": 3}, az, sahib=False), 0.001, "ölçü üçün — modelin öz balı")
+
+    def test_most_watched_orders_by_score_then_similarity_then_views(self):
+        t = lambda h: (self.NOW - datetime.timedelta(hours=h)).isoformat(timespec="seconds")
+        v = lambda i, b, o, n, c="İzah": {"id": str(i), "a": f"A{i}", "t": t(3), "v": n, "z": 1, "b": b, "o": o, **({"c": c} if c else {})}
+        items = [v(1, 6, 90, 1000), v(2, 6, 40, 9000000), v(3, 9, 10, 500), v(4, 6, 92, 5000), v(5, 9, 60, 100)]
+        self.assertEqual([x["id"] for x in xm.cox_baxilan(items, self.NOW)], ["5", "3", "4", "1", "2"],
+                         "əvvəl bal; bərabər balda oxşarlıq (5 xallıq addım: 90 və 92 bir addımdır — orada baxış); sonra baxış")
+        self.assertEqual([x["id"] for x in xm.cox_baxilan([v(1, 9, 90, 10, ""), v(2, 5, 0, 10)], self.NOW)], ["2", "1"], "izahsız video ilk 30-da deyil")

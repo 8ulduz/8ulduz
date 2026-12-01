@@ -16,6 +16,7 @@ import base64
 import concurrent.futures
 import datetime
 import json
+import math
 import os
 import pathlib
 import re
@@ -401,29 +402,33 @@ Paylaşımlar:
 # müsbət nümunə»): təmir və usta işi, qeyri-adi texnika və elm, polis və qəza kadrları, futbolun yaddaqalan qolları, insan hekayəsi,
 # heyvan (pişiklər, puma). Heyvan videosu bu seçimlərdən sonra yüksək bal ala bilər; seçim təlimatındakı «hadise» sinfinin heyvan
 # qaydası (REELS_PROMPT) dəyişməyib.
-MARAQ = """Hər video üçün Azərbaycan tamaşaçısının marağını 1–5 balla qiymətləndir («m», tam ədəd) və 3–8 sözlə səbəbini yaz («ms»).
-Baxış sayına yox, MƏZMUNA bax: az baxılan video da 5 ala bilər, milyonlarla baxılan da 2.
-5 — Azərbaycanda hər kəsin dayanıb baxacağı və paylaşacağı nadir video; çox az videoya verilir (təxminən qırx videodan birinə).
-Nümunələr (sayt sahibinin seçdikləri): məşhur blogerin yarışmasında lüks avtomobilin qəzası; restoranda sifariş verməkdən imtina
-edən qadının polis tərəfindən saxlanılması; tanınmış xristian fəalın İslam və ərəb dili haqqında gözlənilməz sözləri; Çində torpaqsız
-çiyələk yetişdirilən ferma (kənd təsərrüfatında yenilik); çoban itinin sürünü iki dəqiqəyə yığması; ustanın boru və laminat təmiri,
-özbək ustanın bacanı öz düzəltdiyi benzinli cihazla təmizləməsi; telefon ekranının mikroskop altında görünüşü; Praqada yeməyi masaya
-oyuncaq qatarla gətirən restoran; Londonda polis dronunun telefon oğrusunu izləməsi; Oklahomada itin gəmirdiyi batareyadan evdə yanğın;
-dəmiryol keçidində ilişən Lamborghini; Premyer Liqanın illər əvvəlki ən gözəl qolları; Muşda avtosalonun önündə şəkil çəkdirən ailəyə
-maşın hədiyyəsi; pişiklərin gülməli hərəkətləri; pumanın insanla gözlənilməz qarşılaşması.
-4 — güclü: bu istiqamətlərdən biri aydın görünür — qəza; ekstremal və gözlənilməz an; polis və cinayət anı; insan hekayəsi və
+# Şkala 1–10 (koordinator, 2026-12-01 axşam: 1–5-də pəncərənin ~270 videosu 4 alırdı — şkala ayırd etmirdi; sahibin 14 seçimi də,
+# adları təlimatda sözbəsöz olsa da, 4 alırdı). 9–10 — sahibin seçimlərinə bənzəyən; bərabər balda sıra sahibin seçimlərinə
+# oxşarlıqladır (oxsarliq), sonra baxışla. Yeni bal «mb»-dədir; köhnə «mq» (1–5) yenisi gələnədək çevrilir (oz_x.bal10).
+MARAQ = """Hər video üçün Azərbaycan tamaşaçısının marağını 1–10 balla qiymətləndir («m», tam ədəd) və 3–8 sözlə səbəbini yaz («ms»).
+Baxış sayına yox, MƏZMUNA bax: az baxılan video da 10 ala bilər, milyonlarla baxılan da 3.
+10–9 — sayt sahibinin seçdiyi videolara bənzəyən (10 — tam bu növdən, 9 — yaxın); təxminən iyirmi videodan biri. Sahibin seçdikləri:
+məşhur blogerin yarışmasında lüks avtomobilin qəzası; restoranda sifariş verməkdən imtina edən qadının polis tərəfindən saxlanılması;
+tanınmış xristian fəalın İslam və ərəb dili haqqında gözlənilməz sözləri; Çində torpaqsız çiyələk yetişdirilən ferma; çoban itinin
+sürünü iki dəqiqəyə yığması; ustanın qırılmış borunu və laminatı təmiri; özbək ustanın bacanı öz düzəltdiyi benzinli cihazla
+təmizləməsi; telefon ekranının mikroskop altında görünüşü; Praqada yeməyi masaya oyuncaq qatarla gətirən restoran; Londonda polis
+dronunun telefon oğrusunu izləməsi; Oklahomada itin gəmirdiyi batareyadan evdə yanğın; dəmiryol keçidində ilişən Lamborghini; Premyer
+Liqanın illər əvvəlki ən gözəl qolları; Muşda avtosalonun önündə şəkil çəkdirən ailəyə maşın hədiyyəsi; Türkiyənin ən bahalı balığının
+ustalıqla təmizlənməsi; pişiklərin gülməli hərəkətləri; qarlı küçədə insanların kiçik sevincli anları. Ortaq cəhət: gözlənilməz,
+real, insanın işi və ya anı, dil bilmədən başa düşülür, Azərbaycanda paylaşılar.
+8–7 — güclü: bu istiqamətlərdən biri aydın görünür — qəza; ekstremal və gözlənilməz an; polis və cinayət anı; insan hekayəsi və
 xeyirxahlıq; tanınmış adamın anı; fırıldaq və istehlakçı xəbərdarlığı; xarici futbolun ulduz anı; avto yarış; konsert və şou;
 Türkiyədən viral hadisə; texnologiya yeniliyi; şəhər və məişət hadisəsi; faktiki hava hadisəsi; ordu; idmançının böyük uğuru — və ya
 faydalı, heyrətləndirən iş (usta işi, ixtira, kənd təsərrüfatı, istehsal).
-3 — orta: baxmaq olar, amma seçilmir. Videoların ƏKSƏRİYYƏTİ 3 alır; 4 təxminən beş videodan birinə verilir.
-2 — zəif, Azərbaycan tamaşaçısına uzaq mövzu: güləş şousu (WWE) klipləri; NBA, beysbol, Amerika futbolu, xokkey kimi uzaq liqaların
+6–5 — orta: baxmaq olar, amma seçilmir. Videoların ƏKSƏRİYYƏTİ 5 və ya 6 alır.
+4–3 — zəif, Azərbaycan tamaşaçısına uzaq mövzu: güləş şousu (WWE) klipləri; NBA, beysbol, Amerika futbolu, xokkey kimi uzaq liqaların
 adi oyun anları; ABŞ və Avropanın daxili siyasəti; məşhurların adi çıxışı.
-1 — maraqsız: Rusiyanın daxili mövzuları, reklam və anons, statistika, ancaq danışıq.
-Türkiyə: viral hadisə və futbolun ulduz anı yüksək bal ala bilər, Türkiyənin daxili siyasəti və gündəlik xəbəri ən çoxu 3.
+2–1 — maraqsız: Rusiyanın daxili mövzuları, reklam və anons, statistika, ancaq danışıq.
+Türkiyə: viral hadisə və futbolun ulduz anı yüksək bal ala bilər, Türkiyənin daxili siyasəti və gündəlik xəbəri ən çoxu 6.
 Heyvan: ev heyvanının gülməli və ya ağıllı hərəkəti, vəhşi heyvanla gözlənilməz qarşılaşma yüksək bal ala bilər; təbiət və kosmosun
-sənədli kadrı ən çoxu 3.
+sənədli kadrı ən çoxu 6.
 Paylaşımlardan sonra «Qiymətləndir» siyahısı gələ bilər: oradakı videoları SEÇMƏ, onlara izah yazma — amma HƏR BİRİ üçün (heç birini
-buraxmadan) eyni JSON siyahısına {{"id": "<id>", "m": <1–5>, "ms": "<səbəb>"}} əlavə et. Bu iki işdir: seçim və qiymətləndirmə."""
+buraxmadan) eyni JSON siyahısına {{"id": "<id>", "m": <1–10>, "ms": "<səbəb>"}} əlavə et. Bu iki işdir: seçim və qiymətləndirmə."""
 # Bir işdə ən çox bu qədər növbə sətri qiymətləndirilir (son 48 saatın balı olmayan videoları, ən çox baxılan əvvəl): sorğu sayı
 # dəyişmir, cavab ~35 token/video uzanır (REELS_TOKENS 16 000).
 MARAQ_SAY = 60
@@ -431,12 +436,13 @@ MARAQ_SAY = 60
 # növbəti işlərdə yenidən qiymətləndirilir (əvvəl balsızlar, sonra köhnələr; köhnə bal yenisi gələnədək qalır, əhatə düşmür).
 # 2: sahibin 14 seçimi və heyvan qaydası (2026-12-01 axşam) — 1-ci versiyada bu seçimlərin 6-sı 4, biri 3 almışdı.
 # 3: önizləmə şəkli eyni sorğuda (sekiller) — mətni ümumi olan video (pişik, qarlı küçə) şəkillə yenidən qiymətləndirilir.
-MARAQ_V = 3
+# 4: şkala 1–10 («mb»), 9–10 — sahibin seçimlərinə bənzəyən (koordinator, 2026-12-01 axşam).
+MARAQ_V = 4
 # Balın çəkisi — pillə: yuxarı bal həmişə öndədir, pillənin içində sıra baxış balı ilədir (82 min baxışlı 5-lik video milyonluq
 # 3-lükdən, 4-lük isə hesabının medianından 10 dəfə çox yığmış milyonluq 3-lükdən öndə olsun deyə fərq 1000 qatdır). Başlanğıc dəyərlərdir, ölçüdən hələ öyrənilmir. Dəyişmək: Variables AZ_MARAQ_CEKI
 # («b1,b2,b3,b4,b5»; «1,1,1,1,1» — bal sıraya təsir etmir).
 MARAQ_CEKI = (0.000001, 0.001, 1, 1000, 1000000)
-MARAQ_BAL = {}   # id -> {"mq": 1–5, "ms": səbəb}: pick_reels Gemini-nin cavabından doldurur (seçilən və qiymətləndirilən videolar)
+MARAQ_BAL = {}   # id -> {"mb": 1–10, "ms": səbəb}: pick_reels Gemini-nin cavabından doldurur (seçilən və qiymətləndirilən videolar)
 MARAQ_NOVBE = []   # bu işdə qiymətləndirilməyə verilən növbə sətirləri (main doldurur)
 # Türkcə izah (koordinator, 2026-12-01: «Lentə türkcə başlıq düşməməlidir»): x-yazici.yml-in «Videolent yoxlaması» addımı
 # (videolent-yoxla.cjs) türkcə izahı silir və sətrə «cd» (neçənci dəfə) yazır. Növbəti işdə həmin videolar eyni sorğuda «Azərbaycan
@@ -452,22 +458,92 @@ IZAH_CAVAB = {"id": 0, "c": 0}
 
 
 def maraq_of(g):
-    """Cavab elementindən {"mq", "ms"} və ya {} (bal 1–5 tam ədəd deyilsə)."""
+    """Cavab elementindən {"mb", "ms"} və ya {} (bal 1–10 tam ədəd deyilsə)."""
     m = g.get("m")
     m = int(m) if isinstance(m, (int, float)) and not isinstance(m, bool) and float(m).is_integer() else int(m) if isinstance(m, str) and m.strip().isdigit() else 0
-    if not 1 <= m <= 5:
+    if not 1 <= m <= 10:
         return {}
     ms = " ".join(str(g.get("ms") or "").split())[:80]
-    return {"mq": m, **({"ms": ms} if ms else {})}
+    return {"mb": m, **({"ms": ms} if ms else {})}
 
 
 def maraq_novbe(reels, now, n=MARAQ_SAY):
     """Qiymətləndirilməyə gedən növbə sətirləri: son 48 saat (lentin «Çox baxılan» pəncərəsi), balı yoxdur və ya təlimatın köhnə
     versiyası ilə qiymətləndirilib (MARAQ_V); əvvəl balsızlar, hər birinin içində ən çox baxılan əvvəl."""
     floor = now - datetime.timedelta(hours=48)
-    todo = [r for r in reels if isinstance(r, dict) and ("mq" not in r or r.get("mv") != MARAQ_V)
+    todo = [r for r in reels if isinstance(r, dict) and ("mb" not in r or r.get("mv") != MARAQ_V)
             and (xm._at(r.get("at")) or floor) > floor and (r.get("c") or r.get("src"))]
-    return sorted(todo, key=lambda r: ("mq" in r, -int(r.get("v") or 0)))[:n]
+    return sorted(todo, key=lambda r: ("mq" in r or "mb" in r, -int(r.get("v") or 0)))[:n]
+
+
+# Oxşarlıq (koordinator, 2026-12-01 axşam: «Bərabər balda baxış sayı yox, sahibin seçimlərinə oxşarlıq üstün olsun … pulsuz embedding»).
+# Gemini embedding (ayrı kvota): sətrin izahı (yoxdursa paylaşımın mətni) vektora çevrilir, sahibin seçimlərinin (oz_x.SAHIB_SECIM)
+# vektorları ilə ən böyük kosinus oxşarlığı × 100 sətrin «o»-suna yazılır. Hər sətir bir dəfə; bir işdə bir sorğu, ən çox EMB_SAY mətn
+# (pulsuz səviyyə ~1000 sorğu/gün; toplu sorğunun hər mətni ayrıca sayılırsa da gündə ~70 iş × yeni videolar sığır). Sahibin
+# seçimlərinin vektorları növbə faylının «sahib» açarında saxlanılır (model dəyişəndə yenidən). Seçimin öz oxşarlığı digər seçimlərə
+# görədir (ölçü: «yalnız model» yeri). Gündəlik kvota bitəndə (429 PerDay) o kvota günü bir də soruşulmur; «o»-suz video lentdə
+# pəncərənin medianı ilə durur.
+EMB_MODEL, EMB_OLCU, EMB_SAY = "gemini-embedding-001", 256, 40
+
+
+def embed(texts, key, post=None):
+    """Mətnlərin vektorları (bir batchEmbedContents sorğusu) → (vektorlar, "") və ya (None, səbəb)."""
+    body = json.dumps({"requests": [{"model": f"models/{EMB_MODEL}", "content": {"parts": [{"text": t[:500]}]},
+                                     "taskType": "SEMANTIC_SIMILARITY", "outputDimensionality": EMB_OLCU} for t in texts]}).encode("utf-8")
+    req = urllib.request.Request(f"{GEMINI}/{EMB_MODEL}:batchEmbedContents", data=body, method="POST",
+                                 headers={"x-goog-api-key": key, "Content-Type": "application/json"})
+    try:
+        with (post or urllib.request.urlopen)(req, timeout=60) as r:
+            doc = json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        return None, f"{e.code} {_why(e)}"
+    except (TimeoutError, OSError, ValueError) as e:
+        return None, type(e).__name__
+    vecs = [e.get("values") for e in (doc.get("embeddings") or []) if isinstance(e, dict)]
+    if len(vecs) != len(texts) or not all(isinstance(v, list) and v for v in vecs):
+        return None, "cavab natamamdır"
+    return vecs, ""
+
+
+def _cos(a, b):
+    na, nb = math.sqrt(sum(x * x for x in a)), math.sqrt(sum(x * x for x in b))
+    return sum(x * y for x, y in zip(a, b)) / (na * nb) if na and nb else 0.0
+
+
+def _metn(r):
+    return " ".join(str(r.get("c") or r.get("ctr") or (r.get("src") or [""])[0]).split())
+
+
+def oxsarliq(rows, sahib, now, key, post=None):
+    """Sətirlərə «o» (0–100) yazır. sahib — növbə faylının «sahib» açarı ({"m", "v": {id: vektor}, "q": kvotası bitən gün}), yerində
+    dəyişir. → (yazılan sətir, sorğu sayı, səbəb)."""
+    gun = (now - datetime.timedelta(hours=8)).date().isoformat()   # kvota günü Sakit okean vaxtı ilə
+    if sahib.get("q") == gun:
+        return 0, 0, "embedding kvotası bu gün bitib"
+    if sahib.get("m") != f"{EMB_MODEL}/{EMB_OLCU}":
+        sahib.clear()
+        sahib["m"] = f"{EMB_MODEL}/{EMB_OLCU}"
+    vec = sahib.setdefault("v", {})
+    by = {str(r.get("id")): r for r in rows if isinstance(r, dict)}
+    yox = [p for p in sorted(xm.SAHIB_SECIM) if p not in vec and p in by and _metn(by[p])]
+    floor = now - datetime.timedelta(hours=48)
+    todo = sorted((r for r in rows if isinstance(r, dict) and "o" not in r and (xm._at(r.get("at")) or floor) > floor and _metn(r)),
+                  key=lambda r: -int(r.get("v") or 0))[:max(0, EMB_SAY - len(yox))]
+    if not yox and not todo:
+        return 0, 0, ""
+    vecs, why = embed([_metn(by[p]) for p in yox] + [_metn(r) for r in todo], key, post)
+    if vecs is None:
+        if "perday" in why.lower().replace(" ", "").replace("_", ""):
+            sahib["q"] = gun
+        return 0, 1, why
+    for p, v in zip(yox, vecs):
+        vec[p] = [round(x, 4) for x in v]
+    if not vec:
+        return 0, 1, "sahibin seçimlərinin mətni növbədə yoxdur"
+    for r, v in zip(todo, vecs[len(yox):]):
+        sim = [_cos(v, s) for p, s in vec.items() if p != str(r.get("id"))]
+        r["o"] = max(0, min(100, round(100 * max(sim)))) if sim else 0
+    return len(todo), 1, ""
 
 
 def izah_novbe(reels, now, n=IZAH_SAY):
@@ -533,7 +609,7 @@ Eyni izahı rus («ru») və ingilis («en») dilində də yaz: eyni məna, 20�
 
 {maraq}
 
-Yalnız JSON siyahısı qaytar, başqa heç nə: [{{"id": "<id>", "s": "hadise" və ya "usta", "c": "<izah>", "ru": "<izah rusca>", "en": "<izah ingiliscə>", "m": <1–5>, "ms": "<səbəb>"}}, ...]
+Yalnız JSON siyahısı qaytar, başqa heç nə: [{{"id": "<id>", "s": "hadise" və ya "usta", "c": "<izah>", "ru": "<izah rusca>", "en": "<izah ingiliscə>", "m": <1–10>, "ms": "<səbəb>"}}, ...]
 
 Paylaşımlar:
 {items}""".replace("{saxta}", SAXTA).replace("{maraq}", MARAQ)
@@ -750,6 +826,24 @@ def az_cedvel(old, env=None):
             **{k: doc[k] for k in ("a", "y") if isinstance(doc.get(k), dict) and doc[k]}, "mq": maraq_ceki(env)}
 
 
+def sahib_olcu(now, path=None):
+    """Jurnala: sahibin hər seçiminin «Çox baxılan»da yeri — yalnız modellə (siyahısız) və siyahı ilə; pəncərədə 9–10 alan video sayı.
+    Modelin keyfiyyəti «yalnız model» yeri ilə ölçülür (koordinator, 2026-12-01 axşam)."""
+    try:
+        path = path or ROOT / "oz_x.json"
+        model, siyahi = xm.cox_baxilan(xm.reels(now, path, sahib=False), now), xm.cox_baxilan(xm.reels(now, path), now)
+    except Exception as e:   # ölçü işi dayandırmır
+        print(f"Sahibin seçimləri: ölçülmədi ({type(e).__name__})", flush=True)
+        return
+    y0, y1 = ({v["id"]: i + 1 for i, v in enumerate(l)} for l in (model, siyahi))
+    pencere = [v for v in model if (xm._at(v.get("t")) or now) >= now - datetime.timedelta(hours=48)]
+    print(f"Maraq 9–10: pəncərədə {sum(1 for v in pencere if (v.get('b') or 0) >= 9)}/{len(pencere)} video (yalnız model)", flush=True)
+    yer = sorted((y0[p], p) for p in xm.SAHIB_SECIM if p in y0)
+    if yer:
+        print(f"Sahibin seçimləri (yalnız model): ilk 30-da {sum(1 for y, _ in yer if y <= 30)}/{len(yer)}; "
+              + ", ".join(f"{p[-6:]} {y}→{y1.get(p)}" for y, p in yer), flush=True)
+
+
 def main():
     now = datetime.datetime.now(datetime.timezone.utc)
     baku = now.astimezone(BAKU)
@@ -850,6 +944,13 @@ def main():
         if str(r.get("id")) in MARAQ_BAL:
             r.update(MARAQ_BAL[str(r["id"])], mv=MARAQ_V)
             balli += 1
+    sahib = doc.get("sahib") if isinstance(doc.get("sahib"), dict) else {}
+    oxs = 0
+    if az and os.environ.get("GEMINI_API_KEY"):
+        oxs, n_emb, why = oxsarliq(reels + new_reels, sahib, now, os.environ["GEMINI_API_KEY"])
+        if n_emb or why:
+            print(f"Oxşarlıq: {oxs} video, {n_emb} embedding sorğusu{'; ' + why if why else ''}; sahibin seçimlərinin vektoru: "
+                  f"{len(sahib.get('v') or {})}/{len(xm.SAHIB_SECIM)}", flush=True)
     duzelen = 0
     for r in IZAH_NOVBE:
         yeni = IZAH_YENI.get(str(r.get("id"))) or {}
@@ -863,15 +964,17 @@ def main():
               f"«c» ilə {IZAH_CAVAB['c']})", flush=True)
     if MARAQ_NOVBE:
         print(f"Maraq balı: növbədən {balli}/{len(MARAQ_NOVBE)} video qiymətləndirildi; yeni seçilənlərdən "
-              f"{sum(1 for r in new_reels if 'mq' in r)}/{len(new_reels)}; əhatə {xm.mq_ehate(reels + new_reels, now):.0%} (pillə {xm.AZ_MQ_PAY:.0%}-dən işləyir)", flush=True)
-    for r in new_reels + [x for x in MARAQ_NOVBE if "mq" in x]:
-        if r.get("mq", 0) >= 4:
-            print(f"Maraq {r['mq']}: {r['id']} @{r.get('handle')} — {r.get('ms', '')}", flush=True)
+              f"{sum(1 for r in new_reels if 'mb' in r)}/{len(new_reels)}; əhatə {xm.mq_ehate(reels + new_reels, now):.0%} (pillə {xm.AZ_MQ_PAY:.0%}-dən işləyir)", flush=True)
+    for r in new_reels + [x for x in MARAQ_NOVBE if "mb" in x]:
+        if (xm.bal10(r) or 0) >= 9:
+            print(f"Maraq {xm.bal10(r)}: {r['id']} @{r.get('handle')} — {r.get('ms', '')}", flush=True)
     new = kept + [r for r, _ in added]
     all_reels = reels + new_reels
-    if new != rows or all_reels != (doc.get("reels") or []) or az != doc.get("az") or balli or duzelen:
-        new_doc = {"v": 1, "items": new, **({"reels": all_reels} if all_reels else {}), **({"az": az} if az else {})}
+    if new != rows or all_reels != (doc.get("reels") or []) or az != doc.get("az") or balli or duzelen or oxs or sahib != doc.get("sahib", {}):
+        new_doc = {"v": 1, "items": new, **({"reels": all_reels} if all_reels else {}), **({"az": az} if az else {}),
+                   **({"sahib": sahib} if sahib else {})}
         (ROOT / "oz_x.json").write_text(json.dumps(new_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    sahib_olcu(now)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
