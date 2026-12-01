@@ -1798,7 +1798,7 @@ Sərhəd:
 - `adQoru`: düzəliş müraciəti dəyişibsə («Ms.» → «Mister», «Cənab») əvvəlki yazılış nöqtəsi ilə qaytarılır (jurnalda «ad qorundu»). Qaytarıla bilmirsə («Rachel xanım») və ya müraciətin cinsi dəyişibsə (bütöv yenidən yazılan mətndə də) düzəliş rədd olunur: «rədd edildi: müraciət dəyişdi».
 - `gosteris.txt`: «Ms. Rachel» («Mister Rachel» yox).
 - Arxivdə (112 568 xəbər) müraciət sözü 12 xəbərdə var («Miss Universe», «Mr. & Ms. Azerbaijan»); qapının hökmü heç birində dəyişmir.
-- Sərhəd: diktorun oxunuşu (`az_text.py`) dəyişməyib — «Ms» oxunuş lüğətində yoxdur.
+- Diktorun oxunuşu (`az_text.py` və `az-text.js`, eyni qayda): «Ms. Rachel» → «miss reyçel», «Mr.» → «mister», «Mrs.» → «misis». Nöqtə cümləni bölmür, nöqtəsiz yazılış da oxunur. Əvvəl «Ms.» dəyişmədən gedirdi, böyük hərflə «MS.» isə «em-es» oxunurdu. «Rachel» → «reyçel» oxunuş lüğətinə (`ses-lugat.json`) yazıldı.
 
 ### Nə tutulmur (dürüst sərhəd)
 

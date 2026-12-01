@@ -90,7 +90,8 @@ YEAR_WORD = r"il(?:in|də|dən|ədək|inə|ini|dir|ində|indən)?"
 YEAR_CASE = {"da": "ildə", "də": "ildə", "dan": "ildən", "dən": "ildən", "dək": "ilədək", "dakı": "ildəki", "dəki": "ildəki"}
 # Nöqtəli ixtisarlar: addan sonra («Bakı ş.») və addan əvvəl («prof. Əliyev»). Nöqtə cümləni bölməsin.
 ABBR_AFTER = {"ş": "şəhəri", "r": "rayonu", "küç": "küçəsi", "pr": "prospekti", "qəs": "qəsəbəsi"}
-ABBR_BEFORE = {"prof": "professor", "dos": "dosent", "akad": "akademik", "dr": "doktor", "st": "sent"}
+ABBR_BEFORE = {"prof": "professor", "dos": "dosent", "akad": "akademik", "dr": "doktor", "st": "sent",
+               "mr": "mister", "mrs": "misis", "ms": "miss"}
 # Rəqəmdən sonra ölçü vahidləri (WORD_UNITS-dan əvvəl, «m2» hərf-rəqəm kimi bölünməzdən əvvəl).
 SQUARE = {"km": "kvadrat kilometr", "sm": "kvadrat santimetr", "m": "kvadrat metr"}
 POWER = {"kvt": "kilovat", "mvt": "meqavat", "qvt": "qiqavat"}
@@ -469,6 +470,9 @@ def verbalize(text):
     t = re.sub(rf"\bvə ([sb])\.(?=(\s+[{UP}]|\s*$)|)", _abbr_and_so_on, t)
     t = re.sub(rf"\b([{UP}][{LO}]+) (ş|r|küç|pr|qəs)\.(?=(\s+[{UP}]|\s*$)|)", _abbr_after, t)
     t = re.sub(rf"\b([Pp]rof|[Dd]os|[Aa]kad|[Dd]r|St)\.\s?(?=[{UP}])", lambda m: ABBR_BEFORE[lower_az(m.group(1))] + " ", t)
+    # Addan əvvəlki müraciət (2026-12-01, iş 46711079206, «Ms. Rachel»): samit yığını «Ms» qırıq oxunur, nöqtəsi cümləni bölür —
+    # «miss Reyçel», «mister Bist», «misis Smit». Nöqtəsiz yazılış da («Ms Rachel»). Bax: dil-yoxla.cjs MURACIET.
+    t = re.sub(rf"\b(Mrs|Mr|Ms)\.?\s(?=[{UP}])", lambda m: ABBR_BEFORE[lower_az(m.group(1))] + " ", t)
     t = re.sub(rf"(?<=\d)(\s?)(mln|mlrd|min|kv|km|kq|sm|mm|ha)\.(?=\s+[{LO}\d])", r"\1\2", t)
     # Ölçü vahidləri (hərf-rəqəm bölünməzdən əvvəl: «m2»): 80 m² / kv. m / m2 → kvadrat metr, 5 ha → hektar, 10 MVt → meqavat
     t = re.sub(r"(\d)\s?(km|sm|m)²", lambda m: f"{m.group(1)} {SQUARE[m.group(2)]}", t)
