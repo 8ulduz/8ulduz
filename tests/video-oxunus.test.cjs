@@ -67,9 +67,20 @@ test("oxunuş: foreign speech never goes untranslated — a short clip with no r
   const qrup2 = { grup: 2, qol: "altyazi", sebeb: "xarici dildə danışıq (en 0.37; 7.8 s nitq, 25 söz — dil əminliyi aşağı, nitq güclü)", dil: "en" };
   const x = { ...fixture, id: "enso".padEnd(16, "0"), kind: "x", tur: "x", menbeVideo: { file: "klip-menbe.mp4", kredit: "@FabrizioRomano (X)" }, ses_qrup: qrup2, ses: false, orijinal_ses: true };
   const opt = d => ({ policy: () => "", cats, log: () => {}, base: dir, voice: false, menbeKlip: f => ({ file: f, w: 480, h: 852, dur: d }) });
-  await assert.rejects(V.render(x, path.join(dir, "video.mp4"), opt(9.1)), /xarici dildə danışıq .* klipə nə oxunuş, nə azərbaycanca yazı sığır: tərcüməsiz video hazırlanmır/);
-  // 15 s klip: yazı sığır — bu qayda saxlamır (montaj ffmpeg-ə çatır; burada ffmpeg yoxdursa başqa xəta ilə düşür).
-  await assert.rejects(V.render(x, path.join(dir, "video.mp4"), opt(15)), e => !/tərcüməsiz video hazırlanmır/.test(String(e?.message)));
+  // Sahib, 2026-12-01 («Axıra qədər bütün tərcümə verilməlidir ki, mənası olsun videonun»): qrup 2-də tam tərcümə (seçimin yazdığı
+  // `tercume`) yoxdursa video hazırlanmır — qısa da, uzun da. VIDEO_TERCUME=0 əvvəlki qaydanı qaytarır (aşağıda).
+  for (const d of [9.1, 15]) await assert.rejects(V.render(x, path.join(dir, "video.mp4"), opt(d)), /xarici dildə danışıq .* tam tərcümə yoxdur: video hazırlanmır/);
+  const kohne = process.env.VIDEO_TERCUME;
+  process.env.VIDEO_TERCUME = "0";
+  try {
+    await assert.rejects(V.render(x, path.join(dir, "video.mp4"), opt(9.1)), /xarici dildə danışıq .* klipə nə oxunuş, nə azərbaycanca yazı sığır: tərcüməsiz video hazırlanmır/);
+    // 15 s klip: yazı sığır — bu qayda saxlamır (montaj ffmpeg-ə çatır; burada ffmpeg yoxdursa başqa xəta ilə düşür).
+    await assert.rejects(V.render(x, path.join(dir, "video.mp4"), opt(15)), e => !/tərcüməsiz video hazırlanmır/.test(String(e?.message)));
+  } finally { if (kohne == null) delete process.env.VIDEO_TERCUME; else process.env.VIDEO_TERCUME = kohne; }
+  // Tərcümə var, amma danışıq göstərilən pəncərədən (59 s) uzundur və ya əhatəsi azdır — video yoxdur.
+  const tc = { dil: "en", ehate: 0.97, seqmentler: [{ b: 0.4, s: 5.2, az: "Biz bu oyunu qazanmaq üçün gəlmişik." }, { b: 6, s: 70, az: "Uzun nitq." }] };
+  await assert.rejects(V.render({ ...x, tercume: tc }, path.join(dir, "video.mp4"), opt(80)), /danışıq 70\.0 s-ə qədərdir, göstərilən pəncərə 59\.0 s — tərcümə axıradək verilə bilmir/);
+  await assert.rejects(V.render({ ...x, tercume: { ...tc, ehate: 0.6, seqmentler: tc.seqmentler.slice(0, 1) } }, path.join(dir, "video.mp4"), opt(15)), /tərcümə danışığın 60%-ni əhatə edir \(ən az 90%\)/);
   // Qrup 3 (danışıq yoxdur) qısa klipdə əvvəlki kimi gedə bilər.
   await assert.rejects(V.render({ ...x, ses_qrup: { ...qrup2, grup: 3 } }, path.join(dir, "video.mp4"), opt(9.1)), e => !/tərcüməsiz/.test(String(e?.message)));
   // Kodda: qısa klip yolunda xarici danışıqda yazı silinmir.
