@@ -64,17 +64,18 @@ const HADISE = new Set(["ordu", "qeza", "hava", "yerli_idman"]);
 const VEFAT = /vəfat|dünyasını dəyiş|həyatını itir|dəfn olun|son mənzil/iu;
 const FELAKET = /zəlzələ|təbii fəlakət|vulkan|tsunami|sunami|tornado|torpaq sürüşmə|daşqın|(?<!\p{L})sel(?:lər|ə|in|i)?(?!\p{L})/iu;
 // Hadisə deyil: proqnoz, anons (gələcək zaman), ildönümü, köhnə hadisənin «sirri», sual başlıq, «adları», «vəziyyəti açıqlanıb».
-const DEYIL = /il (?:ötür|keçir|sonra|əvvəl)|ildönüm|xatirə|anım|keçiriləcək|olacaq|gözlənilir|yağacaq|çəkəcək|qarşılaşacaq|bu gün|sabahın|proqnoz|qasırğası|vəziyyəti (?:açıqlan|məlum)|ad(?:ı|ları?)(?:\s|$|\s*-)|açıqlama|anası|atası|danışdı|yenilən|təfərrüat|\?\s*$/iu;
+const DEYIL = /\p{L}(?:acaq|əcək|acağı|əcəyi)(?!\p{L})|maarifləndir|il (?:ötür|keçir|sonra|əvvəl)|ildönüm|xatirə|anım|keçiriləcək|olacaq|gözlənilir|yağacaq|çəkəcək|qarşılaşacaq|bu gün|sabahın|proqnoz|qasırğası|vəziyyəti (?:açıqlan|məlum)|ad(?:ı|ları?)(?:\s|$|\s*-)|açıqlama|anası|atası|danışdı|yenilən|təfərrüat|\?\s*$/iu;
 // İdman: yalnız nəticə.
 const NETICE = /qələbə|qalib|məğlub|heç-heçə|qazan|medal|çempion|finala|finalda|yüksəldi|vurdu|vurub|hesabla/iu;
 // Xarici hadisə (bölmə «dunya» və ya başlıqda xarici ölkə/şəhər): yalnız təbii fəlakət. Azərbaycan hadisəsi birincidir; xarici müharibə və
 // siyasət xəbəri hər saat var (arxivdə gündə 10+), kart üçün deyil. «Moskva prospekti» Bakıdadır: şəhər adı kimi yoxlanmır.
-const XARICI = /(?<!\p{L})(?:ABŞ|Amerika|Rusiya|Ukrayna|[İI]ran|Türkiyə|[İI]srail|Qəzza|Gürcüstan|Ermənistan|Çin|Hindistan|Pakistan|Əfqanıstan|Yaponiya|Kamçatka|Alyaska|Myanma|Honduras|Nyu-York|Peru|Niger|Nigeriya|Konqo|[İI]ngiltərə|Britaniya|Almaniya|Fransa|[İI]taliya|[İI]spaniya|Qazaxıstan|Özbəkistan|Suriya|Livan|[İI]raq|Səudiyyə|Misir|Meksika|Braziliya|Kanada|Avstraliya|[İI]ndoneziya|Filippin|Koreya|Tayvan|Hörmüz|Kiyev|[İI]stanbul|Ankara|Tehran|Vaşinqton|London|Paris|Los-Anceles|Avropa|Qardaş ölkə)/u;
+const XARICI = /(?<!\p{L})(?:ABŞ|Amerika|Rusiya|Ukrayna|[İI]ran|Türkiyə|[İI]srail|Qəzza|Gürcüstan|Ermənistan|Çin|Hindistan|Pakistan|Əfqanıstan|Yaponiya|Kamçatka|Alyaska|Myanma|Honduras|Nyu-York|Peru|Niger|Nigeriya|Konqo|[İI]ngiltərə|Britaniya|Almaniya|Fransa|[İI]taliya|[İI]spaniya|Qazaxıstan|Özbəkistan|Suriya|Livan|[İI]raq|Səudiyyə|Misir|Meksika|Braziliya|Kanada|Avstraliya|[İI]ndoneziya|Filippin|Koreya|Tayvan|Hörmüz|Kiyev|[İI]stanbul|Ankara|Tehran|Vaşinqton|London|Paris|Los-Anceles|Avropa|Qardaş ölkə|Donetsk|Luhansk|Xarkov|Odessa|Kursk|Belqorod|Krasnoyarsk|Tolyatti|Samara|Novoşaxtinsk|Polşa|Kaliforniya|Ekvador|Mançester|Arsenal|Liverpul|Barselona|Real Madrid|Çelsi|Tottenhem|Bavariya|Yuventus)/u;
 function vacib(title, D = dil()) {
   if (DEYIL.test(title) || DEYIL.test(title.toLocaleLowerCase("az"))) return "";   // JS-in /i-si «İ»-ni «i» saymır («YENİLƏNDİ»)
   if (FELAKET.test(title)) return "felaket";
   if (XARICI.test(title)) return "";
   const ad = (D.re.guclu || []).filter(g => g.re.test(title)).map(g => g.ad);
+  if (ad.includes("xarici_futbol")) return "";   // «Mançester Siti» – «Arsenal»: yerli idman deyil
   if (ad.includes("yerli_idman")) return NETICE.test(title) ? "yerli_idman" : "";
   if (ad.some(x => HADISE.has(x))) return ad.find(x => HADISE.has(x));
   if (ad.includes("taninmis") && VEFAT.test(title)) return "taninmis";
@@ -84,11 +85,16 @@ function vacib(title, D = dil()) {
 function ayarlar(env = process.env) {
   return {
     on: env.SON_DEQIQE !== "0",
-    n: Math.max(3, num(env.SON_DEQIQE_N, 5)), deq: num(env.SON_DEQIQE_DEQ, 20), yasDeq: num(env.SON_DEQIQE_YAS_DEQ, 15),
+    // Sahib, 2026-12-01: «Son dəqiqə 1 sayt versə də olar» (əvvəl 20 dəqiqədə 5 sayt). Növ süzgəci, qaydalar və həddlər qalır.
+    n: Math.max(1, num(env.SON_DEQIQE_N, 1)), deq: num(env.SON_DEQIQE_DEQ, 20), yasDeq: num(env.SON_DEQIQE_YAS_DEQ, 15),
     araDeq: num(env.SON_DEQIQE_ARA_DEQ, 10), saatda: num(env.SON_DEQIQE_SAATDA, 3), gunde: num(env.SON_DEQIQE_GUNDE, 12),
     tg: env.SON_DEQIQE_TG !== "0", tgGunde: num(env.SON_DEQIQE_TG_GUNDE, 5),
     hekaye: env.SON_DEQIQE_IG !== "0", igKart24: num(env.IG_KART_24, 36),
-    fbN: num(env.SON_DEQIQE_FB_N, 8), payi: num(env.KART_LENT_PAYI, 0.1),
+    fbN: num(env.SON_DEQIQE_FB_N, 1), payi: num(env.KART_LENT_PAYI, 0.1),
+    // Vaciblik balı (bal): həddə yaxınlaşanda yalnız ən vacib — günün kartlarının yarısından sonra və Telegram-ın ilk 2-sindən sonra bal ≥ bu.
+    vacibBal: num(env.SON_DEQIQE_VACIB_BAL, 7),
+    // Tək saytlı adi xəbər (bal 2: «Çempionunun mülkü yandı», «Trampın kriptovalyutaları çökdü») kart deyil: ən az bal.
+    minBal: num(env.SON_DEQIQE_MIN_BAL, 3), cokVacib: num(env.SON_DEQIQE_COK_VACIB, 9),
   };
 }
 
@@ -165,8 +171,13 @@ function hadiseQiymeti(g, now, o, policy, D = dil()) {
     try { r = DY.metnYoxla({ basliq: title, metn: sum, menbe: `${S.clean(a.summary)}\n${title}` }, { dil: D.kod, baglam: S.clean(a.source) }); } catch (e) { r = { kecir: false, sebeb: `yoxlama alınmadı (${e.message})` }; }
     if (r && !r.kecir) return { yox: `dil: ${r.sebeb}` };
   }
-  return { a, uzv: g.uzv, an, say: an.say, sum, nov, az: a.category !== "dunya" };
+  const az = a.category !== "dunya" && !XARICI.test(`${title} ${ilk}`);
+  return { a, uzv: g.uzv, an, say: an.say, sum, nov, az, bal: bal({ say: an.say, nov, az, agir: AGIR.test(`${title} ${sum}`) }) };
 }
+
+// Vaciblik balı (sahib, 2026-12-01: tək mənbə ilə namizəd çoxalır; limitə çatanda ən vacibi): sayt sayı (ən çox 6) + ağır hadisə
+// (ölüm, yaralanma; 3) + təbii fəlakət (3) + Azərbaycan (1). Tək saytlı adi Azərbaycan qəzası 2, beş saytlı ölümlü qəza 9.
+const bal = ({ say, nov, az, agir }) => Math.min(say || 1, 6) + (agir ? 3 : 0) + (nov === "felaket" ? 3 : 0) + (az ? 1 : 0);
 
 // Hadisənin yeri: başlığın ilk sözünün kökü («Yevlaxda» → «yevla»). Eyni yerdə eyni növ hadisə 3 saat içində davamdır (2026-11-30 arxivi:
 // «Yevlaxda qəza» dörd başlıqla — toqquşma, yaralıların vəziyyəti, adları — mövzu qaydası onları birləşdirmirdi).
@@ -183,22 +194,32 @@ function secim(articles, now, st, o, policy = () => false, D = dil()) {
     const q = hadiseQiymeti(g, now, o, policy, D);
     if (!q) continue;
     if (q.yox) { redd.push(`${q.yox}: ${S.clean(g.uzv[0].a.title).slice(0, 90)}`); continue; }
+    if (q.bal < o.minBal) { redd.push(`bal ${q.bal} < ${o.minBal} (tək sayt, ağır deyil): ${S.clean(q.a.title).slice(0, 90)}`); continue; }
     if (yerdə(S.clean(q.a.title), q.nov)) { redd.push(`eyni yerdə eyni növ hadisə 3 saat içində: ${S.clean(q.a.title).slice(0, 90)}`); continue; }
     ok.push(q);
   }
-  ok.sort((x, y) => Number(y.az) - Number(x.az) || y.an.siqnal - x.an.siqnal);
+  ok.sort((x, y) => y.bal - x.bal || Number(y.az) - Number(x.az) || y.an.siqnal - x.an.siqnal);
   if (!ok.length) return { yox: "vacib hadisə yoxdur", redd };
   const q = ok[0], day = bakuDay(now), g = st.gun[day] || {}, last = st.posts.reduce((m, p) => Math.max(m, p.t), 0);
   const title = S.clean(q.a.title);
   if (last && now - last < o.araDeq * 60e3) return { yox: `${title}: son kart ${Math.round((now - last) / 60e3)} dəq əvvəl (ara ${o.araDeq})`, redd, q };
-  if (st.posts.filter(p => now - p.t < 3600e3).length >= o.saatda) return { yox: `${title}: saatlıq hədd (${o.saatda})`, redd, q };
+  const saatda = st.posts.filter(p => now - p.t < 3600e3).length;
+  if (saatda >= o.saatda) return { yox: `${title}: saatlıq hədd (${o.saatda})`, redd, q };
+  // Tək mənbə ilə namizəd gündə 50–90-dır (27–30.11 arxivi): günün büdcəsi gecə və səhər tükənməsin — saatın 2-ci, 3-cü kartı və
+  // gecə (Bakı 00–07) yalnız vacib hadisə (bal ≥ vacibBal).
+  if (saatda >= 1 && q.bal < o.vacibBal) return { yox: `${title}: bu saat kart var — yalnız ən vacib (bal ${q.bal} < ${o.vacibBal})`, redd, q };
+  if (bakuHour(now) < 7 && q.bal < o.vacibBal) return { yox: `${title}: gecə — yalnız ən vacib (bal ${q.bal} < ${o.vacibBal})`, redd, q };
+  // Gün boyu tempo: Bakı 07–23 arası büdcə bərabər paylanır (10:00-da ~3, 14:00-da ~6, 18:00-da ~9); tempodan qabağa yalnız çox vacib.
+  const h = bakuHour(now), temp = Math.max(1, Math.ceil(o.gunde * Math.min(1, Math.max(0, h - 6) / 17)));
+  if ((g.post || 0) >= temp && q.bal < o.cokVacib) return { yox: `${title}: günün tempi (${g.post}/${temp} saat ${h}:00-da) — yalnız çox vacib (bal ${q.bal} < ${o.cokVacib})`, redd, q };
   if ((g.post || 0) >= o.gunde) return { yox: `${title}: gündəlik hədd (${o.gunde})`, redd, q };
+  if ((g.post || 0) >= o.gunde / 2 && q.bal < o.vacibBal) return { yox: `${title}: günün yarısı dolub (${g.post}/${o.gunde}) — yalnız ən vacib (bal ${q.bal} < ${o.vacibBal})`, redd, q };
   // Sahib (2026-11-30): «Əsas baxılan real kadrlı videolardır. Bizdə də 90 faizdən çox belə videolar olmalıdır, lakin 1 dəqiqəyə».
-  // Kart köməkçidir: Telegram və Instagram hekayəsi. Facebook lentinə yalnız ən vacib hadisə (SON_DEQIQE_FB_N, 8 sayt) və yalnız
+  // Kart köməkçidir: Telegram və Instagram hekayəsi. Facebook lentinə (SON_DEQIQE_FB_N sayt, 2026-12-01-dən 1 — lent payı 10% onsuz da qoruyur) yalnız
   // hadisənin real kadrlı videosu gözlənilmirsə (qrupda videolu mənbə yoxdur — video işi onu tez hazırlayacaq, lentə video gedəcək).
   // Instagram lentinə kart getmir. Lentdə kartların payı 10%-dən az (lentPayi, paylaşanda yoxlanır).
   const nets = [];
-  if (o.tg && (g.telegram || 0) < o.tgGunde) nets.push("telegram");
+  if (o.tg && (g.telegram || 0) < o.tgGunde && ((g.telegram || 0) < 2 || q.bal >= o.vacibBal)) nets.push("telegram");
   if (o.hekaye) nets.push("hekaye");
   const videolu = q.uzv.some(x => VS.videoIpucu(x.a));
   if (q.say >= o.fbN && !videolu) nets.push("facebook");
@@ -255,10 +276,39 @@ window.fit = () => { const w = document.querySelector(".wrap"), c = document.que
 </script></body></html>`;
 }
 
+// Tək mənbəli xəbər səhv çıxa bilər (sahib, 2026-12-01: «1 sayt versə də olar»; koordinator: saytdan çıxarılsa kart da silinsin).
+// Kartın xəbəri (qrupun hər nömrəsi və ünvanı) redaksiyanın silinənlər siyahısındadırsa (lentin «removed»-i), mənbədə ölü keçiddirsə
+// («dead»: 404/410) və ya saytın qaydası onu indi rədd edirsə (content_policy yeniləndi) — Telegram mesajı, Facebook postu və Instagram
+// hekayəsi silinir, səbəb və nəticə jurnala və vəziyyətə yazılır. Bir dəfə (p.silindi).
+function silinmeli(p, lent, policy) {
+  const rem = Object.values(lent?.removed || {}), ids = new Set(rem.flatMap(r => [r?.id, ...(r?.ids || [])]).filter(Boolean));
+  const urls = new Set([...rem.flatMap(r => r?.urls || []), ...(Array.isArray(lent?.dead) ? lent.dead : [])]);
+  if ([p.id, ...(p.ids || [])].some(id => ids.has(id))) return "redaksiya xəbəri saytdan çıxarıb";
+  if ((p.urls || []).some(u => urls.has(u))) return "mənbədə xəbər silinib (ölü keçid)";
+  if (p.a && policy(p.a)) return "saytın qaydası indi rədd edir";
+  return "";
+}
+async function silmeler({ st, lent, policy, net, log, now }) {
+  for (const p of st.posts) {
+    if (p.silindi || !(p.tg || p.fb || p.igId)) continue;
+    const sebeb = silinmeli(p, lent, policy);
+    if (!sebeb) continue;
+    const res = [], safe = pr => pr.catch(e => ({ ok: false, error: String(e?.message || e).slice(0, 200) }));
+    if (p.tg && net.has.telegram) res.push(["telegram", await safe(net.telegramSil(p.tg.chat, p.tg.msg))]);
+    if (p.fb && net.has.facebook) res.push(["facebook", await safe(net.metaSil(p.fb))]);
+    if (p.igId && net.has.facebook) res.push(["instagram hekayə", await safe(net.metaSil(p.igId))]);
+    p.silindi = { t: now, sebeb, n: res.map(([n, r]) => `${n}:${r.ok ? "ok" : r.error}`) };
+    const g = st.gun[bakuDay(now)] ||= {}; g.silindi = (g.silindi || 0) + 1;
+    log(`son-dəqiqə: SİLİNDİ — ${(p.title || p.id).slice(0, 100)}: ${sebeb} → ${res.map(([n, r]) => `${n} ${r.ok ? "✓" : `✗ ${r.error}`}`).join(" · ") || "paylaşım yox idi"}`);
+  }
+}
+
 // Bir dövrə: seçim, kart, paylaşım. Heç vaxt atmır; vəziyyəti qaytarır. gordu: hadisənin saytın canlı lentində görüldüyü an (dispatch-in
 // «gordu» girişi, yoxdursa lentin updatedAt-ı) — gecikmə ondan sayılır.
-async function gonder({ articles, now, gordu, state, tixacState = {}, env = process.env, f = globalThis.fetch, log = console.log, renderFn = TP.render, nowFn = Date.now, policy = () => false }) {
-  const o = ayarlar(env), st = oxuVeziyyet(state, now), s = secim(articles, now, st, o, policy);
+async function gonder({ articles, now, gordu, state, tixacState = {}, lent = {}, env = process.env, f = globalThis.fetch, log = console.log, renderFn = TP.render, nowFn = Date.now, policy = () => false }) {
+  const o = ayarlar(env), st = oxuVeziyyet(state, now);
+  await silmeler({ st, lent, policy, net: TP.sebekeler(env, f), log, now });
+  const s = secim(articles, now, st, o, policy);
   for (const r of (s.redd || []).slice(0, 5)) log(`son-dəqiqə: keçmədi — ${r}`);
   if (!s.post) { log(`son-dəqiqə: ${s.yox}`); return { state: st, sum: [] }; }
   const post = s.post, g = st.gun[post.day] ||= {}, sec = Math.floor(now / 1000), base = Number.isFinite(gordu) ? gordu : now;
@@ -272,7 +322,9 @@ async function gonder({ articles, now, gordu, state, tixacState = {}, env = proc
     jpg = { lent: shots[0], hekaye: shots[1] };
     log(`son-dəqiqə: kart ${((nowFn() - t0) / 1000).toFixed(1)} s${shots.iz ? ` [${shots.iz.join(", ")} ms]` : ""}`);
   } catch (e) { log(`son-dəqiqə: ${head} — kart alınmadı: ${e.message}`); st.posts.push({ t: now, id: post.a.id, topic: S.topicOf(post.a, sec), yer: yer(post.title), nov: post.nov }); return { state: st, sum: [] }; }
-  const net = TP.sebekeler(env, f), rec = { t: now, id: post.a.id, ids: post.uzv.map(x => x.a.id), keys: [...new Set(post.uzv.map(x => S.titleKey(x.a)))], topic: S.topicOf(post.a, sec), yer: yer(post.title), nov: post.nov, title: post.title }, done = [], sum = [];
+  const net = TP.sebekeler(env, f), rec = { t: now, id: post.a.id, ids: post.uzv.map(x => x.a.id), keys: [...new Set(post.uzv.map(x => S.titleKey(x.a)))], topic: S.topicOf(post.a, sec), yer: yer(post.title), nov: post.nov, title: post.title,
+    urls: [...new Set(post.uzv.flatMap(x => [x.a.sourceUrl, ...(x.a.alts || []).map(y => y?.sourceUrl)]).filter(Boolean))].slice(0, 30),
+    a: { id: post.a.id, title: post.a.title, summary: S.clean(post.a.summary).slice(0, 400), source: post.a.source, sourceUrl: post.a.sourceUrl, category: post.a.category, lang: post.a.lang } }, done = [], sum = [];
   const lag = at => Math.round(((at || nowFn()) - base) / 1000);
   const NAME = { hekaye: "instagram hekayə" };
   const note = (n, r) => {
@@ -305,7 +357,7 @@ async function gonder({ articles, now, gordu, state, tixacState = {}, env = proc
       const u = await safe(net.facebook("", jpg.hekaye, false));
       if (!u.ok || !u.src) { note(n, { ok: false, error: `fbcdn ünvanı alınmadı${u.error ? `: ${u.error}` : ""}` }); continue; }
       const r = await safe(net.instagram(u.src, true, ""));
-      if (r.ok) { g.hekaye = (g.hekaye || 0) + 1; rec.ig = true; }
+      if (r.ok) { g.hekaye = (g.hekaye || 0) + 1; rec.ig = true; rec.igId = r.id; }
       note(n, r);
     }
   }
@@ -325,27 +377,41 @@ function socialIsaret(social, sd, now = Date.now()) {
   return { social: out, n };
 }
 
-module.exports = { yer, vacib, ayarlar, oxuVeziyyet, secim, hadiseQiymeti, igKartSay, metn, kartHtml, gonder, socialIsaret, AGIR, REKLAM, xulase };
+module.exports = { silinmeli, yer, vacib, ayarlar, oxuVeziyyet, secim, hadiseQiymeti, igKartSay, metn, kartHtml, gonder, socialIsaret, AGIR, REKLAM, xulase };
 
 async function main() {
   const [cmd, a, b, c, d] = process.argv.slice(2);
   const readJson = (p, dflt) => { try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch { return dflt; } };
   const policyOf = () => { const { loadApp } = require("./topics.cjs"); const app = loadApp(path.resolve(__dirname, "../..")); return x => app.policyViolation(x); };
   if (cmd === "yoxla") {
-    // Xəbər işinin arxa plan döngüsü: şəbəkəsiz, yalnız yerli fayl. Eyni namizəd yerli yaddaşda 30 dəqiqə təkrar çap olunmur.
-    const lent = readJson(a, {}), now = Date.now(), mem = readJson(b, {});
+    // Xəbər işinin arxa plan döngüsü: şəbəkəsiz, yalnız yerli fayl. Çıxış sətirləri: namizədin nömrəsi (eyni namizəd 30 dəqiqə təkrar
+    // çap olunmur) və «sil:<nömrə>» — bu döngünün başlatdığı hadisə (48 saat) indi lentin «removed»/«dead» siyahısındadır (bir dəfə).
+    const lent = readJson(a, {}), now = Date.now(), raw = readJson(b, {});
+    const mem = raw && raw.s && raw.d ? raw : { s: {}, d: {}, x: {} }, out = [];
     const o = ayarlar(), s = secim(lent.articles || [], now, oxuVeziyyet({}, now), { ...o, araDeq: 0, saatda: 1e9, gunde: 1e9 });
-    const id = s.post?.a?.id || "";
-    for (const k of Object.keys(mem)) if (now - mem[k] > 30 * 60e3) delete mem[k];
-    if (id && !s.post.uzv.some(x => mem[x.a.id])) { for (const x of s.post.uzv) mem[x.a.id] = now; process.stdout.write(id); }
+    for (const k of Object.keys(mem.s)) if (now - mem.s[k] > 30 * 60e3) delete mem.s[k];
+    for (const k of Object.keys(mem.d)) if (now - mem.d[k].t > 48 * 3600e3) { delete mem.d[k]; delete mem.x[k]; }
+    if (s.post && !s.post.uzv.some(x => mem.s[x.a.id])) {
+      for (const x of s.post.uzv) mem.s[x.a.id] = now;
+      mem.d[s.post.a.id] = { t: now, ids: s.post.uzv.map(x => x.a.id), urls: s.post.uzv.flatMap(x => [x.a.sourceUrl, ...(x.a.alts || []).map(y => y?.sourceUrl)]).filter(Boolean).slice(0, 30) };
+      out.push(s.post.a.id);
+    }
+    for (const [id, d] of Object.entries(mem.d)) if (!mem.x[id] && silinmeli({ id, ids: d.ids, urls: d.urls }, lent, () => false)) { mem.x[id] = now; out.push(`sil:${id}`); }
     fs.writeFileSync(b, JSON.stringify(mem));
+    process.stdout.write(out.join("\n"));
+    return;
+  }
+  if (cmd === "unut") {
+    // Döngü: dispatch alınmayan namizəd yaddaşdan çıxır (növbəti yoxlama yenə cəhd edir).
+    const mem = readJson(a, {});
+    if (mem.s) { for (const id of mem.d?.[b]?.ids || [b]) delete mem.s[id]; delete mem.d?.[b]; fs.writeFileSync(a, JSON.stringify(mem)); }
     return;
   }
   if (cmd === "gonder") {
     const lent = readJson(a, {}), state = readJson(b, {}), tixacState = readJson(d, {}), now = Date.now();
     const gordu = Date.parse(process.env.SON_DEQIQE_GORDU || "") || Date.parse(lent.updatedAt || "") || now;
     const policy = policyOf(), articles = (lent.articles || []).filter(x => !policy(x));
-    const res = await gonder({ articles, now, gordu, state, tixacState, policy });
+    const res = await gonder({ articles, now, gordu, state, tixacState, policy, lent });
     fs.writeFileSync(c, JSON.stringify(res.state));
     const gs = process.env.GITHUB_STEP_SUMMARY;
     if (gs && res.post) {

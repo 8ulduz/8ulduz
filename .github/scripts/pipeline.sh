@@ -509,25 +509,32 @@ tixac_loop() {
 # Jurnal (2026-12-01: 6 saat heç bir dispatch yox idi, döngünün işlədiyi görünmürdü): hər dispatch, yoxlamanın xətası (iş başına bir
 # dəfə) və saatda bir «sağ» sətri — yoxlama sayı və son namizəd.
 son_deqiqe_loop() {
-  local id rc gordu mem="$STATE/son-deqiqe.json" lent="$WORK/data/latest.az.json" err="$STATE/son-deqiqe.err" n=0 warned="" last_log=$SECONDS
+  local id out rc gordu mem="$STATE/son-deqiqe.json" lent="$WORK/data/latest.az.json" err="$STATE/son-deqiqe.err" n=0 warned="" last_log=$SECONDS
   command -v node >/dev/null 2>&1 || { echo "::warning::son-dəqiqə: node yoxdur, döngü işləmir"; return 0; }
   echo "son-dəqiqə: döngü başladı (20 s, $lent)"
   while :; do
     if [ -f "$lent" ]; then
-      id="$(env -u GH_TOKEN -u GITHUB_TOKEN timeout -k 2 15 node "$REPO_DIR/.github/scripts/son-deqiqe.cjs" yoxla "$lent" "$mem" 2>"$err")"; rc=$?
+      out="$(env -u GH_TOKEN -u GITHUB_TOKEN timeout -k 2 15 node "$REPO_DIR/.github/scripts/son-deqiqe.cjs" yoxla "$lent" "$mem" 2>"$err")"; rc=$?
       n=$((n + 1))
       if [ "$rc" != 0 ] && [ -z "$warned" ]; then
         echo "::warning::son-dəqiqə: yoxlama alınmadı ($rc): $(head -c 300 "$err" | tr '\n' ' ')"; warned=1
       fi
-      if [ -n "$id" ]; then
+      # Sətirlər: namizədin nömrəsi və ya «sil:<nömrə>» (xəbər saytdan çıxarılıb — iş kartı silir).
+      for id in $out; do
         gordu="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-        if gh_t workflow run son-deqiqe.yml --ref "$BRANCH" -f id="$id" -f gordu="$gordu" >/dev/null 2>&1; then
-          echo "son-dəqiqə: namizəd $id ($gordu) — son-deqiqe.yml başladıldı"
-        else
-          rm -f "$mem"   # dispatch alınmadı: növbəti yoxlama yenə cəhd edir (iş təkrarı özü buraxır)
-          echo "::warning::son-dəqiqə: namizəd $id — dispatch alınmadı, növbəti yoxlamada yenə"
-        fi
-      fi
+        case "$id" in
+          sil:*) if gh_t workflow run son-deqiqe.yml --ref "$BRANCH" -f sil="${id#sil:}" -f gordu="$gordu" >/dev/null 2>&1; then
+                   echo "son-dəqiqə: ${id#sil:} saytdan çıxarılıb — kartı silmək üçün son-deqiqe.yml başladıldı"
+                 else echo "::warning::son-dəqiqə: silmə dispatch-i alınmadı (${id#sil:})"; fi ;;
+          *) if gh_t workflow run son-deqiqe.yml --ref "$BRANCH" -f id="$id" -f gordu="$gordu" >/dev/null 2>&1; then
+               echo "son-dəqiqə: namizəd $id ($gordu) — son-deqiqe.yml başladıldı"
+             else
+               # dispatch alınmadı: namizəd yaddaşdan çıxır, növbəti yoxlama yenə cəhd edir (iş təkrarı özü buraxır)
+               env -u GH_TOKEN -u GITHUB_TOKEN timeout -k 2 10 node "$REPO_DIR/.github/scripts/son-deqiqe.cjs" unut "$mem" "$id" 2>/dev/null
+               echo "::warning::son-dəqiqə: namizəd $id — dispatch alınmadı, növbəti yoxlamada yenə"
+             fi ;;
+        esac
+      done
     fi
     if [ $((SECONDS - last_log)) -ge 3600 ]; then echo "son-dəqiqə: sağdır, son saatda $n yoxlama"; n=0; last_log=$SECONDS; fi
     sleep 20
