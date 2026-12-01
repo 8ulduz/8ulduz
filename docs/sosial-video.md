@@ -708,6 +708,39 @@ X-in gecikməsinin əsas hissəsi X yazıçısının hesab növbəsidir (hər Vi
 
 **Proqnoz (əvvəlki seçimlərə tətbiq).** Son 3 günün 63 Azərbaycan hadisəsi videosundan 14-ü (22%) seçiləndə 30 dəqiqədən təzə idi (sayt xəbəri 4/26, kanal 8/34, qaynar 2/3); onların paylaşım gecikməsi median 13, p90 31 dəqiqədir. Dünya və X-in 34 videosundan 14-ü 180 dəqiqədən təzə idi (X 2/19). Yerə həddən təzə başqa namizəd gəlib-gəlməyəcəyi keçmiş jurnaldan bilinmir — kanalların hər dövrədə oxunması və təzəliyin sırada çəkisi bunu artırmalıdır; canlı ölçü jurnaldakı «video: yaş» sətrindəndir. Azərbaycan hadisəsi videolarının sayı azala bilər: hədd Variables-da (`AZ_YAS_DEQ`) dəyişir.
 
+## Türkiyə payı: gündə 1, ən çox 2 video (sahib, 2026-12-01)
+
+Sahib: «Türkiyə haqqında gündə 1 maks. 2 video bəsdir». Kod: `video-turkiye.cjs` (aşkarlama), `sosial-video.cjs` `turkiyeRedd` (pay), siyahılar — `.github/video-turkiye.json`.
+
+**Ölçü — Instagram-a gedən videolar, Bakı günü:**
+
+| Gün | Video | Türkiyə haqqında |
+|---|---|---|
+| 25.11 | 21 | 1 |
+| 26.11 | 22 | 3 |
+| 27.11 | 24 | 5 |
+| 28.11 | 28 | 5 |
+| 29.11 | 27 | 6 |
+| 30.11 | 48 | 9 |
+| 01.12 (14:00-dək) | 18 | 4 |
+
+Türkiyə videolarının çoxu dünya yolundandır: TGRT, Sabah, A Haber, Mynet, Takvim, TRT-nin İstanbul, Bursa, İzmir qəzaları. Qalanı türk X hesablarından (BPT, beIN SPORTS TR, Boşuna Tıklama) və yerli saytların «Türkiyədə …» xəbərlərindəndir.
+
+**Video «Türkiyə haqqında»dır** — deterministik qayda, sıra ilə:
+1. **Azərbaycan xəbəri deyil.** Mətndə Azərbaycan, Bakı, azərbaycanlı, Əliyev, Qarabağ, Naxçıvan və s. varsa — yox. Azərbaycan–Türkiyə ikitərəfli xəbəri (məs. Azərbaycan rəsmisinin Ankara səfəri, türk müğənninin Bakıda çıxışı) Azərbaycan xəbəridir.
+2. **Mətndə Türkiyə adı.** Başlıqda və ya mətndə Türkiyə, türk…, 70-dən çox şəhər, bölgə və İstanbul rayonu, Ərdoğan, TBMM, türk klubları varsa — bəli. Çoxmənalı sözlər siyahıda yoxdur: Ordu, Van, Batman, Aydın, Ağrı, Karaman.
+3. **Türkiyə mənbəsi.** Mənbə Türkiyə saytıdır (TRT, TGRT, DHA, CNN Türk, Hürriyet, Yeni Şafak, Sabah, A Haber, Mynet, Takvim, Türkiye Gazetesi …) və ya türk X/Instagram hesabıdır, və mətndə başqa ölkə və ya mövzu adı yoxdur — bəli. TRT-nin Ukrayna xəbəri Türkiyə haqqında deyil.
+4. **Türkcə danışıq** — yalnız dünya, X və hesab videosunda. Whisper azərbaycanca danışığı tez-tez «tr» tanıyır: ölçüdə yerli kanal və xəbər videolarından 7-si yalnız buna görə yalançı tutulurdu (metro, Xızı, Qaradağ), ona görə onlarda bu siqnal işlədilmir.
+
+**Pay:**
+- Bakı günü ərzində Türkiyə haqqında ən çox `VIDEO_TURKIYE_GUNDE` (2) video.
+- İkinci yer yalnız qaynar və ya çox güclü hadisəyədir: sayt xəbərinin `TURKIYE_GUCLU_MENBE` (8) mənbəsi və ya X videosunun `TURKIYE_GUCLU_BAXIS` (1 000 000) baxışı. Adi halda `VIDEO_TURKIYE_ADI` (1).
+- Sayılır: paylaşılan (`pn.tr`) və seçilib nəticəsi gözlənən (`sn.tr`) video.
+- Bütün yollar (xəbər, kanal, X, dünya, hesab) `ortukluSec`-dən keçir. Hədd dolanda Türkiyə namizədi atılır (`skip`, vəziyyət geri qaytarılır) və eyni dövrədə növbəti namizəd yoxlanır: yer başqa növə gedir. Yoxlama klip yoxlamalarından əvvəldir, Gemini sorğusu yoxdur.
+- Əl ilə seçim (`VIDEO_XEBER`, `VIDEO_TUR`) paya düşmür, amma sayılır.
+- Jurnal: `video: Türkiyə haqqında (<səbəb>) — bu gün N-ci` və `video: namizəd götürülmür (Türkiyə payı: …)`.
+- **Söndürmə:** `VIDEO_TURKIYE=0`.
+
 ## Tezlik: saatda 3–4 video (sahib, 2026-11-29)
 
 Sahib: «1 saatda 3-4 video getsin» → «saatda instaqram azı 3 çoxu 4 video. facebook 2».
