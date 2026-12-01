@@ -146,6 +146,7 @@ jobs:
             .github/scripts/video-maraqli.cjs
             .github/scripts/video-arxiv.cjs
             .github/scripts/video-menbe.cjs
+            .github/scripts/qadaga.cjs
             .github/scripts/video-sekil.cjs
             .github/scripts/video-dunya.cjs
             .github/video-dunya.json
