@@ -236,7 +236,9 @@ test("dil qapısı: every text path asks it, and a refused text goes back to Gem
   const xq = VS.dilQapi(xA.title, xIzah, xEsli);
   assert.deepEqual([xq.kecir, xq.duzelt, xq.subheli.map(x => x.soz)], [true, true, ["Melburnaqı"]]);
   // dilMenbe: paylaşımın öz mətni (esli) + videodakı danışığın yazısı (2026-11-29, video-yazi.cjs) — izah (bizim yazımız) mənbə sayılmır.
-  assert.match(read(".github/scripts/video-dunya.cjs"), /const dilMenbe = \[esli, yazi\]\.filter\(Boolean\)\.join\(" "\);\s+const d = await VS\.dilDovresi\(a\.title, `\$\{izah\} \$\{elave\}`, dilMenbe,/);
+  // 2026-12-02: çağırış «dovre» köməkçisindən keçir (cümlə sayının yenidən sorğusu da eyni dövrədən, eyni mənbə ilə keçir).
+  assert.match(read(".github/scripts/video-dunya.cjs"), /const dilMenbe = \[esli, yazi\]\.filter\(Boolean\)\.join\(" "\);\s+const yoxla = [^\n]+\n\s+const dovre = async \(b, t\) => await VS\.dilDovresi\(b, t, dilMenbe, yoxla,[^\n]+\n\s+let d = await dovre\(a\.title, `\$\{izah\} \$\{elave\}`\);/);
+  assert.match(read(".github/scripts/video-dunya.cjs"), /const d2 = await dovre\(d\.title, t2\);/);
   // 7) Söndürmə yalnız dəyişənlə: VIDEO_DIL_QAPI=0.
   assert.equal(VS.dilQapi(a.title, pis, S, { VIDEO_DIL_QAPI: "0" }), null);
   assert.equal(VS.dilQapi(a.title, pis, S, {}).kecir, false);
@@ -244,10 +246,11 @@ test("dil qapısı: every text path asks it, and a refused text goes back to Gem
   const vd = read(".github/scripts/video-dunya.cjs"), vk = read(".github/scripts/video-kanal.cjs"), vh = read(".github/scripts/video-hesab.cjs");
   assert.match(VS.promptOf(), /Dil qaydası\. Mətn yalnız Azərbaycan ədəbi dilində/);
   assert.match(VS.promptOf(), /«taşkın» → «daşqın», «dere» → «dərə»/);
-  for (const [ad, src, n] of [["video-dunya.cjs", vd, 2], ["video-kanal.cjs", vk, 1], ["video-hesab.cjs", vh, 1]]) {
+  // video-dunya.cjs: 3 göstəriş (dünya, X, X-in cümlə sayı sorğusu — 2026-12-02), 2 dil dövrəsi (dünya, X; sayı sorğusu X-in dövrəsindən keçir).
+  for (const [ad, src, n, dd = n] of [["video-dunya.cjs", vd, 3, 2], ["video-kanal.cjs", vk, 1], ["video-hesab.cjs", vh, 1]]) {
     assert.equal((src.match(/\{dilqayda\}\n/g) || []).length, n, `${ad}: göstərişdə {dilqayda} yoxdur`);
     assert.equal((src.match(/replace\("\{dilqayda\}", \(\) => VS\.dilGosteris\(D\)\)/g) || []).length, n, `${ad}: {dilqayda} doldurulmur`);
-    assert.ok((src.match(/await VS\.dilDovresi\(/g) || []).length >= n, `${ad}: mətn dil dövrəsindən keçmir`);
+    assert.ok((src.match(/await VS\.dilDovresi\(/g) || []).length >= dd, `${ad}: mətn dil dövrəsindən keçmir`);
   }
 });
 

@@ -479,6 +479,18 @@ const xBasliq = c => S.cut((c.split(/(?<!(?:^|[\s(«"“])(?:Ms|Mr|Mrs|Dr|St|Jr|
 const FX_STATUS = (a, id) => `https://api.fxtwitter.com/${a}/status/${id}`;
 // Cümlələr qapının saydığı kimi (video-ssenari.cjs checkText, serhAzdir).
 const cumleler = t => String(t ?? "").replace(/\s+/g, " ").trim().split(/(?<=[.!?…])\s+(?=[\p{Lu}\d«"])/u).filter(Boolean);
+// Cümlə sayının yenidən sorğusu (xMetn; koordinator, 2026-12-02): eyni faktlar, dəqiq N cümlə, birinci cümlə dəyişmir.
+const X_SAY_PROMPT = `Aşağıdakı mətn 8ulduz.az-ın qısa videosunun mətnidir. Onu DƏQİQ {n} cümlə ilə yenidən yaz.
+- Faktları dəyişmə: yeni fakt, ad, yer, rəqəm, tarix, səbəb və ya qiymətləndirmə əlavə etmə; mətndəki heç bir faktı atma. Cümlələri
+  birləşdirə və ya bölə bilərsən, sözləri yalnız buna lazım olan qədər dəyişə bilərsən.
+- Birinci cümlə hərfi-hərfinə olduğu kimi qalsın: «{ilk}»
+- Neytral xəbər üslubu; hər cümlə nöqtə ilə bitir; sual, nida, @hesab, heşteq, keçid yoxdur.
+{dilqayda}
+Yalnız JSON qaytar: {"text": "..."}
+
+Mətn:
+{metn}`;
+const xSayPromptOf = (metn, n, ilk, D = dil()) => X_SAY_PROMPT.replace("{dilqayda}", () => VS.dilGosteris(D)).replace("{n}", String(n)).replace("{ilk}", () => ilk).replace("{metn}", () => metn);
 const X_ESLI_MIN = 25, X_ESLI_MAX = 1500, X_HED ={ min: VS.SERH_MIN.simvol, max: 750, sentMin: VS.SERH_MIN.cumle, sentMax: 5 };
 // Danışıqsız real görüntü, oxunuşsuz qol (koordinator, 2026-12-01): mətn 2 cümlə / 120 simvol, fakt paylaşımın mətnindən, kadr yoxlaması
 // onu təsdiqləyir. Qol montajın səs qrupu kimi seçilir (video_qrup.py: qrup 3 — danışıq yoxdur, paritet(id) 1 → orijinal; VIDEO_SINAQ=0 —
@@ -593,17 +605,10 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   // Rədd olunan cavab jurnalda (koordinator, 2026-12-01: Ms. Rachel — «elave» boş gəldi, səbəbi görünmürdü).
   // Ehtiyat (koordinator, 2026-12-01 — Ms. Rachel: cavabda dəqiq «basliq» və tam tərcümə var idi, «elave» boş): danışıq tam tərcümə
   // olunubsa (seqmentler) mətnin davamı adamın öz sözləridir — tərcümənin ilk hissələri (2–3 cümlə, ≤ 400 simvol). Yoxlamalar eynidir.
-  // Bütöv cümlələrlə, cümlə sayı izahla birlikdə X_HED.sentMax-ı (5) keçmir: 02.12, iş 46855737527 (Ms. Rachel, sahibin elementi) —
-  // hissələr uzun idi, 200 simvola qədər hissə-hissə yığılan mətn 6 cümlə oldu və qapıdan keçmədi. Qapı dəyişmir; cümlələr tərcümənin
-  // başından, sırası ilə, kəsilmədən götürülür (fakt dəyişmir).
   if (!elave && yazi && seqmentler.length && Array.isArray(jj?.tercume) && clean(jj?.basliq)) {
-    const izahSay = Math.max(1, cumleler(izah).length), maxS = Math.min(3, Math.max(2, X_HED.sentMax - izahSay));
-    let s = "", n = 0;
-    for (const t of cumleler(jj.tercume.map(x => VS.dilLatin(clean(x))).filter(Boolean).map(t => (/[.!?…]$/.test(t) ? t : `${t}.`)).join(" "))) {
-      if (s.length > 200 || n >= maxS) break;
-      s = `${s} ${t}`.trim(); n++;
-    }
-    if (s) { elave = s.replace(/[!?]/g, "."); log(`X videosu: «elave» boş idi — mətn adamın danışığının tərcüməsindən (öz sözləri, ${n} cümlə)`); }
+    let s = "";
+    for (const t of jj.tercume.map(x => VS.dilLatin(clean(x))).filter(Boolean)) { if (s.length > 200) break; s = `${s} ${/[.!?…]$/.test(t) ? t : `${t}.`}`.trim(); }
+    if (s) { elave = s.replace(/[!?]/g, "."); log("X videosu: «elave» boş idi — mətn adamın danışığının tərcüməsindən (öz sözləri)"); }
   }
   if (!elave) log(`X videosu: Gemini cavabı — ${clean(raw).slice(0, 400)}`);
   // Kadr cümləsi (koordinator, 2026-12-01 — çoban iti: paylaşımın mətni 32 simvol, izahdan artıq fakt yoxdur): yalnız oxunuşsuz qolda və
@@ -634,8 +639,27 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   // 2026-11-29, iş 46288789629: başlıqdakı «Melburnaqı» seçimdə tutulmadı, çünki izah «azərbaycanca mənbə» sayılırdı. Rəqəm yoxlamasının
   // mənbəsi: paylaşımın mətni + izah + danışığın yazısı (menbe).
   const dilMenbe = [esli, yazi].filter(Boolean).join(" ");
-  const d = await VS.dilDovresi(a.title, `${izah} ${elave}`, dilMenbe,
-    (b, t) => (kenar?.test(t) ? "qan və ya meyit sözü" : VS.checkText(t, menbe, { ...a, title: b }, policy, { ...(gorunti ? X_HED_ORIJINAL : X_HED), dilMenbe }) || VS.serhAzdir(t, gorunti ? VS.SERH_ORIJINAL : VS.SERH_MIN)), { env, fetch: f, log, baglam: `${a.source} @${c.x.a}` });
+  const yoxla = (b, t) => (kenar?.test(t) ? "qan və ya meyit sözü" : VS.checkText(t, menbe, { ...a, title: b }, policy, { ...(gorunti ? X_HED_ORIJINAL : X_HED), dilMenbe }) || VS.serhAzdir(t, gorunti ? VS.SERH_ORIJINAL : VS.SERH_MIN));
+  const dovre = async (b, t) => await VS.dilDovresi(b, t, dilMenbe, yoxla, { env, fetch: f, log, baglam: `${a.source} @${c.x.a}` });
+  let d = await dovre(a.title, `${izah} ${elave}`);
+  // Cümlə sayı aralıqdan kənardırsa (koordinator, 2026-12-02 — Ms. Rachel, iş 46855737527: «cümlə sayı 6 (3–5)»): Gemini-dən bir dəfə
+  // «dəqiq N cümlə, faktları dəyişmə» istənir. Kod cümlə kəsib qısaltmır (fakt itə bilər), qapı yumşalmır: ikinci cavab da eyni
+  // yoxlamalardan keçməlidir, birinci cümlə (izah) dəyişməz qalmalıdır, keçməsə element əvvəlki kimi rədd olunur. Hər iki cavab jurnalda.
+  const say = /^cümlə sayı (\d+) \((\d+)–(\d+)\)$/.exec(String(d.why || ""));
+  if (say && env.GEMINI_API_KEY) {
+    const [n, lo, hi] = say.slice(1).map(Number), N = n > hi ? hi : lo, ilk = cumleler(d.text)[0] || "";
+    log(`X videosu: cümlə sayı ${n} (${lo}–${hi}) — birinci cavab: «${d.text}»; Gemini-dən bir dəfə dəqiq ${N} cümlə istənir`);
+    const raw2 = await VS.gemini(xSayPromptOf(d.text, N, ilk, D), env.GEMINI_API_KEY, f, log, env);
+    let t2 = "";
+    try { t2 = VS.dilLatin(clean(JSON.parse(String(raw2).replace(/^```(?:json)?\s*|\s*```$/g, "")).text)); } catch {}
+    log(`X videosu: cümlə sayı — ikinci cavab (${N} cümlə istəndi): «${t2 || clean(raw2 ?? "cavab yoxdur").slice(0, 400)}»`);
+    if (!t2) d = { ...d, why: `${d.why}; ikinci cavab alınmadı` };
+    else if (cumleler(t2)[0] !== ilk) d = { ...d, why: `${d.why}; ikinci cavabda birinci cümlə (izah) dəyişib` };
+    else {
+      const d2 = await dovre(d.title, t2);
+      d = d2.why ? { ...d2, why: `${d2.why} (ikinci cavabda)` } : d2;
+    }
+  }
   if (d.why) return { yox: `əlavə mətn yoxlamadan keçmədi: ${d.why}`, esli };
   // Tam tərcümə: xarici danışıq varsa hər hissənin tərcüməsi — dil qapısı və qayda (yad hərf, xarici mənbə, qan).
   let tercume = null;
@@ -932,4 +956,4 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
 }
 
 module.exports = { FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
-  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, SAHIB, SAHIB_CEHD, SAHIB_ARA_DEQ, SAHIB_GEC, sahibOxu, sahibNovbe, sahibRedd, sahibReels, paritet, oxunussuz, kadrCumleYoxla, elaveYer, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS };
+  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, SAHIB, SAHIB_CEHD, SAHIB_ARA_DEQ, SAHIB_GEC, sahibOxu, sahibNovbe, sahibRedd, sahibReels, paritet, oxunussuz, kadrCumleYoxla, elaveYer, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS, xSayPromptOf, X_SAY_PROMPT };
