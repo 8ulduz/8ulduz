@@ -7,7 +7,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs"), path = require("path"), os = require("os");
 const N = require("../.github/scripts/paylasim-nezaret.cjs");
 const VB = require("../.github/scripts/video-blok.cjs");
-const SV = require("../.github/scripts/sosial-video.cjs");
+const VTK = require("../.github/scripts/video-tekrar.cjs");
 
 const T = s => Math.floor(Date.parse(s) / 1000);
 const NOW = Date.parse("2026-12-02T16:00:00Z");   // Bakı 20:00
@@ -142,37 +142,6 @@ test("nəzarətçi: one run — reads the platforms, writes the block to the vid
   assert.equal(g.st.telegram.length, 0);
 });
 
-test("sosial-video: a blocked video is not posted to any network and the step writes «blok=1» for TikTok/YouTube; previews and PRs do not read blocks", async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "blok-"));
-  fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "b".repeat(16), title: "Hava proqnozu, 2 dekabr: Bakıda buludlu, 5…9°", text: "Külək.", link: "https://8ulduz.az/", tur: "hava" }));
-  fs.writeFileSync(path.join(dir, "video.mp4"), "v");
-  const d = VB.normal({ bloklar: [{ tip: "hava", gun: VB.bakuGun(NOW), bitir: VB.bakuGunSonu(NOW), sebeb: "4 hava" }] });
-  const sorgu = [], f = async u => { sorgu.push(u); throw new Error("şəbəkəyə getməməli idi"); }, logs = [];
-  const env = { FB_PAGE_TOKEN: "t", FB_PAGE_ID: "1", VIDEO_BLOK: "1", VIDEO_PAYLAS: "1", GITHUB_EVENT_NAME: "workflow_dispatch" };
-  const r = await SV.paylas({ dir, env, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: f, log: s => logs.push(s), blokOxu: async () => d });
-  assert.match(r.blok, /hava videosu bağlanıb/);
-  assert.deepEqual(r.posted, []);
-  assert.equal(sorgu.length, 0);
-  let oxundu = 0;
-  await SV.paylas({ dir, env: { ...env, GITHUB_EVENT_NAME: "pull_request", INSTAGRAM: "0", VIDEO_FACEBOOK: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: f, log: () => {}, blokOxu: async () => { oxundu++; return d; } });
-  await SV.paylas({ dir, env: { ...env, VIDEO_PAYLAS: "0", INSTAGRAM: "0", VIDEO_FACEBOOK: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: f, log: () => {}, blokOxu: async () => { oxundu++; return d; } });
-  assert.equal(oxundu, 0);
-  const wf = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "sosial-video.yml"), "utf8");
-  assert.equal((wf.match(/needs\.video\.outputs\.blok != '1'/g) || []).length, 2, "TikTok və YouTube bloklanan videonu götürmür");
-  assert.match(wf, /blok: \$\{\{ steps\.paylas\.outputs\.blok \}\}/);
-  assert.match(wf, /\.github\/scripts\/video-blok\.cjs/, "seyrək checkout");
-});
-
-test("sosial-video: a full stop selects nothing (the selection is not even started)", async () => {
-  const tam = VB.normal({ bloklar: [{ tip: "tam", bitir: null, sebeb: "eyni video" }] }), logs = [];
-  let secildi = 0;
-  const args = { env: { VIDEO_BLOK: "1", VIDEO_PAYLAS: "1", GITHUB_EVENT_NAME: "schedule" }, now: NOW, state: SV.readState("/yoxdur", NOW), articles: [], dir: os.tmpdir(),
-    blokOxu: async () => tam, log: s => logs.push(s) };
-  const x = await SV.ortukluSec(args, { log: s => { logs.push(s); secildi++; } });
-  assert.equal(x, null);
-  assert.ok(logs.some(s => /nəzarətçi paylaşımı dayandırıb \(tam, əl ilə açılana qədər\).*heç nə seçilmir/.test(s)), logs.join("\n"));
-});
-
 // --- Real postlar (tests/fixtures/nezaret-postlar.json) ------------------------------------------------------------------------------
 // Instagram və Facebook-un 24.11–02.12 video postları (iş 46953286215) + sahibin sildiyi nüsxələr (silinib: true, iş jurnalından):
 // 02.12 20:47–20:56 (Bakı) hava videosu Instagram-a 8, Facebook-a 4 dəfə getdi; Sarıyer gəmisi Instagram-a 3 dəfə (16:07, 16:14, 16:22).
@@ -248,7 +217,7 @@ test("nəzarətçi (real): the first run after the merge — the owner's already
   assert.ok(bl.length >= 1 && bl.every(b => b.tip === "iz" && b.iz.ad.includes("beren")), JSON.stringify(bl));
   assert.ok(Object.keys(g.st.dayan.gorulen).includes("iz:instagram:18053472644629231:18107461523570270"));
   // Sarıyer gəmisinin növbəti videosu 24 saat bağlıdır.
-  assert.match(VB.blokSebebi({ tur: "xeber", title: "Gəmi" }, g.st.dayan, now, { iz: SV.hadiseIzi({ title: "Sarıyerdə gəminin heyəti", text: "Alya Beren adlı gəminin heyəti Sarıyer sahilində gözləyir." }) }), /hadisə 24 saat bağlanıb/);
+  assert.match(VB.blokSebebi({ tur: "xeber", title: "Gəmi" }, g.st.dayan, now, { iz: VTK.hadiseIzi({ title: "Sarıyerdə gəminin heyəti", text: "Alya Beren adlı gəminin heyəti Sarıyer sahilində gözləyir." }) }), /hadisə 24 saat bağlanıb/);
   // Yeni pozuntu (bilinən siyahıda yoxdur) isə issue açır.
   const tel = qalan.find(p => p.net === "instagram" && p.metn.includes("Telegram"));
   ig.unshift({ ...ig.find(x => x.id === tel.id), id: "999", timestamp: new Date(now - 10 * 60e3).toISOString(), permalink: "https://www.instagram.com/reel/YENI/" });

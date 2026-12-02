@@ -178,9 +178,9 @@ function eyniVideo(a, b, hedd = HEDD) {
 // Hava videosu: başlığı video-hava.cjs şablonudur («Hava proqnozu, 2 dekabr: Bakıda …»; havaYoxla eyni şablonu yoxlayır).
 const HAVA_RE = /^hava proqnozu\b/iu;
 const havaMi = p => HAVA_RE.test(p.basliq || "");
-// Postlara növ yazır: hava, tr (Türkiyə — video-turkiye.cjs, mətndən), iz (sosial-video hadiseIzi, mətndən), soz (başlığın kökləri).
+// Postlara növ yazır: hava, tr (Türkiyə — video-turkiye.cjs, mətndən), iz (video-tekrar.cjs hadiseIzi — sosial-video ilə eyni, mətndən), soz (başlığın kökləri).
 function novler(postlar, { izOf, trOf } = {}) {
-  izOf ||= x => require("./sosial-video.cjs").hadiseIzi(x);
+  izOf ||= x => require("./video-tekrar.cjs").hadiseIzi(x);
   trOf ||= x => require("./video-turkiye.cjs").turkiyeHaqqinda(x).tr;
   for (const p of postlar) {
     const { basliq, govde } = hisseler(p.metn);
