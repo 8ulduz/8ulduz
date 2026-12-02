@@ -62,8 +62,11 @@ jobs:
           path: .nezaret
           key: paylasim-nezaret-${{ github.run_id }}
           restore-keys: paylasim-nezaret-
+      # Ubuntu güzgüsü bəzən çox yavaşdır (ölçü işi 46953286215: 11 dəqiqə). 4 dəqiqədən çox çəksə iş kadr izisiz davam edir.
       - name: ffmpeg
         if: github.event_name != 'pull_request'
+        timeout-minutes: 4
+        continue-on-error: true
         run: |
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq -o Acquire::Retries=3 \
             && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends -o Acquire::Retries=3 ffmpeg >/dev/null; }

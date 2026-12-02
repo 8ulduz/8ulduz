@@ -23,7 +23,7 @@ test("nəzarətçi: the caption's fixed lines (subscription call, «Ətraflı»,
   assert.equal(h.govde, "Sərnişinlər Nərimanov stansiyasında gözlədi.");
 });
 
-test("nəzarətçi: dHash — 9×8 grey frame to 64 bits; Hamming distance; same video = at least 2 of 3 frames within the bit limit", () => {
+test("nəzarətçi: dHash — 9×8 grey frame to 64 bits; Hamming distance; same video = all 3 frames within the bit limit (2 of 3 matched two different crashes)", () => {
   const b = Buffer.from(Array.from({ length: 72 }, (_, i) => (i * 37) % 251));
   const h = N.dhash(b);
   assert.equal(h.length, 16);
@@ -31,8 +31,8 @@ test("nəzarətçi: dHash — 9×8 grey frame to 64 bits; Hamming distance; same
   assert.equal(N.hamming("0000000000000000", "ffffffffffffffff"), 64);
   assert.equal(N.hamming("00", "0f"), 4);
   const a = { h: ["0000000000000000", "ffff000000000000", "00000000ffff0000"] };
-  assert.equal(N.eyniVideo(a, { h: ["0000000000000001", "ffff000000000003", "123456789abcdef0"] }), 2);
-  assert.equal(N.eyniVideo(a, { h: ["0000000000000001", "0f0f0f0f0f0f0f0f", "123456789abcdef0"] }), 0, "bir kadr bəs deyil");
+  assert.equal(N.eyniVideo(a, { h: ["0000000000000001", "ffff000000000003", "00000000ffff0007"] }), 3, "təkrar yükləmə: 3 kadr yaxın");
+  assert.equal(N.eyniVideo(a, { h: ["0000000000000001", "ffff000000000003", "123456789abcdef0"] }), 0, "3-dən 2-si bəs deyil (Lənkəran/Bakı qəzaları 1/9/17)");
 });
 
 test("nəzarətçi: rules on synthetic posts — weather twice a day, the same event within 3 h, the same title, Türkiye three times, six in an hour", () => {
@@ -171,4 +171,59 @@ test("sosial-video: a full stop selects nothing (the selection is not even start
   const x = await SV.ortukluSec(args, { log: s => { logs.push(s); secildi++; } });
   assert.equal(x, null);
   assert.ok(logs.some(s => /nəzarətçi paylaşımı dayandırıb \(tam, əl ilə açılana qədər\).*heç nə seçilmir/.test(s)), logs.join("\n"));
+});
+
+// --- Real postlar (tests/fixtures/nezaret-postlar.json) ------------------------------------------------------------------------------
+// Instagram və Facebook-un 24.11–02.12 video postları (iş 46953286215) + sahibin sildiyi nüsxələr (silinib: true, iş jurnalından):
+// 02.12 20:47–20:56 (Bakı) hava videosu Instagram-a 8, Facebook-a 4 dəfə getdi; Sarıyer gəmisi Instagram-a 3 dəfə (16:07, 16:14, 16:22).
+const FX = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "nezaret-postlar.json"), "utf8"));
+const REAL = N.novler(FX.postlar.map(p => ({ ...p })));
+const REAL_POZ = N.pozuntular(REAL, Date.parse(FX.alindi));
+const ids = p => p.postlar.map(x => x.id).sort().join(",");
+// Qaydaların qüvvəyə mindiyi an: Türkiyə payı #556 (01.12 14:22 Bakı — ilk tam Bakı günü 02.12), hadisə izi #617 (02.12 16:48 Bakı).
+const QAYDA_BASI = { turkiye: T("2026-12-01T20:00:00Z"), iz: T("2026-12-02T12:48:03Z") };
+
+test("nəzarətçi (real): the 02.12 incidents are caught — 8+4 weather copies, the three Sarıyer ship videos, the weather burst", () => {
+  const hava = REAL_POZ.filter(p => p.qayda === "hava");
+  assert.deepEqual(hava.map(p => [p.net, p.postlar.length, p.blok?.tip, p.blok?.gun]).sort(), [["facebook", 4, "hava", "2026-12-02"], ["instagram", 8, "hava", "2026-12-02"]]);
+  const gemi = ["18053472644629231", "18107461523570270", "18067272830551554"];   // DgchFCcwzAD, Dgch5nrh_2M, Dgci0PdzlDV
+  const iz = REAL_POZ.filter(p => p.qayda === "iz" && p.postlar.every(x => gemi.includes(x.id)));
+  assert.equal(iz.length, 3, "üç gəmi videosunun hər cütü");
+  assert.ok(iz.every(p => p.blok?.tip === "iz" && p.blok.iz.ad.includes("beren")));
+  const tz = REAL_POZ.filter(p => p.qayda === "tezlik");
+  assert.deepEqual(tz.map(p => [p.net, p.postlar.length]), [["instagram", 6]]);
+  assert.match(N.xeberdarliq(hava).metn, /https:\/\/www\.instagram\.com\/reel\/DgdCKG8hycz\//);
+});
+
+test("nəzarətçi (real): 8 days of real posts — no false alarm: every other flag is a real repeat made before its rule existed; after the rules only the 02.12 incidents", () => {
+  const gozlenen = new Set([
+    // Türkiyə payından əvvəl (#556): Instagram 26.11–01.12, Facebook 26.11–29.11 və 01.12 — 3–6 Türkiyə videosu (hamısı Türkiyə xəbəridir).
+    ...["2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01"].map(g => `turkiye:instagram:${g}`),
+    ...["2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-12-01"].map(g => `turkiye:facebook:${g}`),
+    // Hadisə izindən əvvəl (#617): Tramp — Əliyevin Vaşinqton səfəri (01.12 21:00 və 22:36), Vens görüşü (02.12 08:05 və 10:03).
+    "iz:instagram:18151913092590244:18132730537908388", "iz:instagram:18027300566947387:18131607466860745", "iz:facebook:1470033155226565:1501516748551906",
+    // 02.12-nin hadisələri (reqressiya).
+    "hava:instagram:2026-12-02", "hava:facebook:2026-12-02",
+    "iz:instagram:18053472644629231:18107461523570270", "iz:instagram:18053472644629231:18067272830551554", "iz:instagram:18107461523570270:18067272830551554",
+    "tezlik:instagram:17882277684561181"]);
+  assert.deepEqual(REAL_POZ.map(p => p.acar).filter(k => !gozlenen.has(k)), [], "yanlış həyəcan");
+  assert.deepEqual([...gozlenen].filter(k => !REAL_POZ.some(p => p.acar === k)), [], "tutulmayan");
+  // Qayda qüvvədə olandan sonra yalnız 02.12-nin hadisələri (hava, tezlik — hər zaman qüvvədə idi; gəmi #617-nin səbəbidir).
+  const sonra = REAL_POZ.filter(p => p.postlar.at(-1).t >= (QAYDA_BASI[p.qayda] || 0) && !(p.qayda === "iz" && p.postlar.some(x => x.basliq.includes("gəmi"))));
+  assert.deepEqual(sonra.map(p => p.qayda).sort(), ["hava", "hava", "tezlik"]);
+  // Kadr izi və başlıq qaydası 8 gündə heç nə tutmur.
+  assert.equal(REAL_POZ.filter(p => p.qayda === "video" || p.qayda === "basliq").length, 0);
+});
+
+test("nəzarətçi (real): frame hashes — no two different Instagram videos of the 8 days match (21 945 pairs; nearest 12/12/16 bits, limit 8), weather is never compared", () => {
+  const ig = REAL.filter(p => p.net === "instagram" && p.iz && !p.hava);
+  assert.ok(ig.length >= 200, `${ig.length}`);
+  let en = 64;
+  for (let i = 0; i < ig.length; i++) for (let k = i + 1; k < ig.length; k++) {
+    assert.equal(N.eyniVideo(ig[i].iz, ig[k].iz), 0, `${ig[i].link} ${ig[k].link}`);
+    en = Math.min(en, Math.max(...ig[k].iz.h.map(h => Math.min(...ig[i].iz.h.map(y => N.hamming(h, y))))));
+  }
+  assert.ok(en >= 2 * N.HEDD.hashBit, `ən yaxın fərqli cüt ${en} bit`);
+  // Hava videoları gündən-günə kadrla oxşardır (30.11→01.12, 01.12→03.12) — ona görə kadrla müqayisə olunmur.
+  assert.ok(REAL.filter(p => p.hava && p.iz).length >= 5);
 });

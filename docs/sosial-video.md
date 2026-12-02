@@ -217,13 +217,16 @@ Nəzarətçi (`paylasim-nezaret.yml`, `.github/scripts/paylasim-nezaret.cjs`) pa
 | eyni başlıq | başlıq kökləri oxşarlığı ≥ `basliqJ`, 24 saat içində | o başlıq, 24 saat |
 | Türkiyə | Bakı günündə 2-dən çox Türkiyə videosu (`video-turkiye.cjs`, mətndən) | həmin gün yalnız Türkiyə |
 | tezlik | bir şəbəkədə 60 dəqiqədə 5-dən çox video | 60 dəqiqəlik fasilə |
-| eyni video | Instagram videosunun 3 kadrının (25/50/75%) dHash-ı başqa videonunku ilə eyni | tam dayanma, yalnız əl ilə açılır |
+| eyni video | Instagram videosunun 3 kadrının (25/50/75%) hamısı başqa videonun kadrından ≤ 8 bit fərqli (dHash) | tam dayanma, yalnız əl ilə açılır |
 
 - **Kadr izi.** dHash yalnız mənbə görüntüsünün sahəsindən hesablanır (kadrın yuxarı 3–54%-i): bizim blok, loqo və sonluq kartı çıxarılır, eyni şablonlu fərqli xəbərlər «təkrar» sayılmır. Hava videosu kadrla müqayisə olunmur (hər gün oxşardır), onun üçün gün qaydası var. İzlər Actions keşindədir, hər video bir dəfə ölçülür (ffmpeg kadrı birbaşa Instagram ünvanından oxuyur).
 - **Bloklar.** `video-dayan` budağında `dayan.json` (`video-blok.cjs`): hər blokun səbəbi və bitmə vaxtı. Sosial-video onu seçimdə (`ortukluSec`, havanın vaxtı) və paylaşmadan dərhal əvvəl (`paylas`) oxuyur. Bloklanan video heç bir şəbəkəyə getmir, TikTok və YouTube da (`blok` çıxışı). Önizləmə və PR blokları oxumur. Fayl oxunmasa paylaşım bloksuz davam edir, jurnalda xəbərdarlıq qalır.
 - **Xəbərdarlıq.** Yeni pozuntu bir dəfə yazılır: «[nəzarətçi] …» başlıqlı GitHub issue (sahibə e-poçt), `SAHIB_TELEGRAM` verilibsə Telegram. Mətndə hər post vaxtı, başlığı və linki ilə. Post silinmir — silmək sahibin qərarıdır.
 - **Açmaq.** Actions → Paylaşım nəzarətçisi → Run workflow → `ac: true`: bütün bloklar silinir, indiki pozuntular «görülən» olur. Söndürmək: `NEZARET=0`.
-- **Test.** `tests/paylasim-nezaret.test.cjs`: real postlar (`tests/fixtures/nezaret-postlar.json`) — 2 dekabrın 4 hava və 2 gəmi videosu tutulur, qalan günlər təmiz keçir.
+- **Test.** `tests/paylasim-nezaret.test.cjs`, real postlarla (`tests/fixtures/nezaret-postlar.json`: 24.11–02.12 Instagram və Facebook, sahibin sildiyi nüsxələr iş jurnalından):
+  - **2 dekabrın hadisələri tutulur.** 20:47–20:56 (Bakı) hava videosu Instagram-a 8, Facebook-a 4 dəfə getmişdi (sahib 7+3 nüsxəni sildi). Sarıyer gəmisi Instagram-a 3 dəfə getmişdi (16:07, 16:14, 16:22). Həmin partlayış tezlik qaydasına da düşür.
+  - **Yanlış həyəcan yoxdur.** Qalan işarələrin hamısı qayda qüvvəyə minməmişdən əvvəlki həqiqi təkrarlardır: Türkiyə payından (#556) əvvəl gündə 3–6 Türkiyə videosu, hadisə izindən (#617) əvvəl Vaşinqton səfərinin iki cütü. Qaydalar qüvvədə olandan sonra yalnız 2 dekabrın hadisələri qalır.
+  - **Kadr izi.** 8 günün 21 945 fərqli video cütündən heç biri eyni sayılmır: ən yaxını 12/12/16 bitdir, hədd 8 bitdir. «3 kadrdan 2-si ≤ 10 bit» qaydası iki fərqli qəza videosunu (1/9/17) eyni sayırdı. Hava videoları gündən-günə 2/7/7 bit qədər oxşardır, ona görə kadrla müqayisə olunmur.
 
 ## Seçim: bir hadisə, öz görüntü, gecə (sahibin qərarı, 2026-11-27)
 

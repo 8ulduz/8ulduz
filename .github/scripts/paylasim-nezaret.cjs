@@ -24,8 +24,11 @@ const HEDD = {
   izS: 3 * 3600,         // eyni hadisə izi bu aralıqda ikinci dəfə — pozuntu
   turkiyeGunde: 2,       // Bakı günündə Türkiyə videosu
   saatda: 5,             // bir şəbəkədə 60 dəqiqədə video
-  hashBit: 10,           // iki kadr eynidir: 64 bitin ən çoxu bu qədəri fərqlidir
-  hashKadr: 2,           // eyni video: 3 kadrdan ən azı bu qədəri o biri videonun hansısa kadrı ilə eynidir
+  // Eyni video: 3 kadrın hamısı o biri videonun hansısa kadrından ≤ 8 bit fərqlidir. Ölçü (8 gün, 210 Instagram videosu, 21 945 fərqli cüt):
+  // fərqli videoların ən yaxın cütü 12/12/16 bitdir — 3 kadrın ən uzağı heç vaxt 16-dan az deyil (iki qat ehtiyat). «3-dən 2-si ≤ 10» isə
+  // Lənkəran və Bakı qəzalarını (1/9/17) eyni sayırdı. Hava videoları gündən-günə 2/7/7 qədər oxşardır — onlar kadrla müqayisə olunmur.
+  hashBit: 8,
+  hashKadr: 3,
   basliqJ: 0.8,          // başlıqların söz köklərinin Jaccard oxşarlığı
   basliqMinSoz: 3,       // daha qısa başlıq müqayisə olunmur
   kadrlar: [0.25, 0.5, 0.75],
@@ -146,8 +149,13 @@ function kadrIzi(url, { spawn = cp.spawnSync, hedd = HEDD } = {}) {
   return h.every(Boolean) ? { dur: Math.round(dur * 10) / 10, h } : null;
 }
 // Keşdə olmayan Instagram videolarının izi (keş: media nömrəsi → iz). Ən çox `max` yeni video bir işdə.
-function izleriTap(postlar, kes = {}, { max = 40, log = console.log, iz = kadrIzi } = {}) {
+// ffmpeg yoxdursa (quraşdırma alınmadı) izlər bu işdə ölçülmür — mətn qaydaları işləyir, izlər növbəti işdə.
+function izleriTap(postlar, kes = {}, { max = 40, log = console.log, iz = kadrIzi, ffmpeg = () => cp.spawnSync("ffmpeg", ["-version"]).status === 0 } = {}) {
   let n = 0;
+  if (iz === kadrIzi && postlar.some(p => p.net === "instagram" && !kes[p.id] && p.video) && !ffmpeg()) {
+    log("::warning::nəzarətçi: ffmpeg yoxdur — yeni Instagram videolarının kadr izi bu işdə ölçülmür");
+    max = 0;
+  }
   for (const p of postlar) {
     if (p.net !== "instagram") continue;
     if (kes[p.id]) { p.iz = kes[p.id]; continue; }
