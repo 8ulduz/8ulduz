@@ -297,27 +297,46 @@ async function telegramYaz(env, { basliq, metn }, f = globalThis.fetch) {
 }
 
 // --- Bir yoxlama ---------------------------------------------------------------------------------------------------------------------
+// Nəzarətçidən əvvəl məlum olan pozuntular (koordinator, 2026-12-02: sahibə köhnə xəbər üçün e-poçt getməsin): «görülmüş» yazılır, issue
+// açılmır. true — bloku yenə yazılır (Sarıyer gəmisi: iz 24 saat bağlı qalır), false — blok yoxdur. 24 saatdan sonra pəncərədən çıxırlar.
+const BILINEN = {
+  // 02.12 20:47–20:56 hava videosu (IG 8, FB 4 — sahib 7+3 nüsxəni sildi) və həmin partlayış; günü və fasiləsi artıq bitib.
+  "hava:instagram:2026-12-02": false, "hava:facebook:2026-12-02": false, "tezlik:instagram:17882277684561181": false,
+  // Sarıyer gəmisi (IG 16:07, 16:14, 16:22) — #617-nin səbəbi; iz bloku qalır.
+  "iz:instagram:18053472644629231:18107461523570270": true, "iz:instagram:18053472644629231:18067272830551554": true,
+  "iz:instagram:18107461523570270:18067272830551554": true,
+  // Vens görüşü (02.12 08:05 və 10:03, #617-dən əvvəl).
+  "iz:instagram:18027300566947387:18131607466860745": false, "iz:facebook:1470033155226565:1501516748551906": false,
+};
 // ac: əl ilə açma — bütün aktiv bloklar silinir, indiki pozuntular «görülən» olur (yenidən bloklamır).
-async function isle({ env = process.env, f = globalThis.fetch, now = Date.now(), log = console.log, kes = {}, iz = kadrIzi, izOf, trOf } = {}) {
+// NEZARET_QURU=1: yalnız oxu və yoxla — dayan.json, issue və Telegram yazılmır (önizləmə).
+async function isle({ env = process.env, f = globalThis.fetch, now = Date.now(), log = console.log, kes = {}, iz = kadrIzi, izOf, trOf, bilinen = BILINEN } = {}) {
   const { postlar, xetalar } = await oxu(env, { f, now, log });
   izleriTap(postlar, kes, { log, iz });
   novler(postlar, { izOf, trOf });
   const poz = pozuntular(postlar, now);
   const { d, sha } = await VB.oxuXam(env, f);
-  const ac = env.NEZARET_AC === "1";
+  const ac = env.NEZARET_AC === "1", quru = env.NEZARET_QURU === "1";
   if (ac) d.bloklar = [];
-  const yeni = poz.filter(p => !d.gorulen[p.acar]);
   const evvel = JSON.stringify(VB.aktiv(normalKopya(d), now));
+  const bil = poz.filter(p => !d.gorulen[p.acar] && p.acar in bilinen);
+  bloklaraYaz(d, bil.map(p => (bilinen[p.acar] && !ac ? p : { ...p, blok: null })), now);
+  for (const p of bil) log(`nəzarətçi: məlum pozuntu (nəzarətçidən əvvəl) — xəbərdarlıq yoxdur${bilinen[p.acar] ? ", blok qalır" : ""}: ${p.net}: ${p.sebeb}`);
+  const yeni = poz.filter(p => !d.gorulen[p.acar]);
   bloklaraYaz(d, ac ? yeni.map(p => ({ ...p, blok: null })) : yeni, now);
-  const deyisdi = ac || yeni.length || evvel !== JSON.stringify(d.bloklar);
-  if (deyisdi) await VB.yaz(env, d, sha, ac ? "Nəzarətçi: paylaşım əl ilə açıldı" : `Nəzarətçi: ${yeni.length} yeni pozuntu`, f);
+  const deyisdi = ac || yeni.length || bil.length || evvel !== JSON.stringify(d.bloklar);
+  if (deyisdi && !quru) await VB.yaz(env, d, sha, ac ? "Nəzarətçi: paylaşım əl ilə açıldı" : `Nəzarətçi: ${yeni.length} yeni pozuntu`, f);
   let link = "";
   if (yeni.length && !ac) {
     const x = xeberdarliq(yeni);
     log(`::error::${x.basliq}\n${x.metn}`);
-    link = await issueAc(env, x, f).catch(e => { log(`::warning::nəzarətçi: ${e.message}`); return ""; });
-    if (!(await telegramYaz(env, x, f))) log("nəzarətçi: Telegram xəbərdarlığı getmədi (SAHIB_TELEGRAM verilməyib və ya bot cavab vermədi) — issue var");
+    if (quru) log("nəzarətçi: quru rejim — issue və Telegram yazılmadı");
+    else {
+      link = await issueAc(env, x, f).catch(e => { log(`::warning::nəzarətçi: ${e.message}`); return ""; });
+      if (!(await telegramYaz(env, x, f))) log("nəzarətçi: Telegram xəbərdarlığı getmədi (SAHIB_TELEGRAM verilməyib və ya bot cavab vermədi) — issue var");
+    }
   }
+  if (quru) log(`nəzarətçi: quru rejim — dayan.json yazılmadı${deyisdi ? " (yazılacaqdı)" : ""}`);
   for (const b of VB.aktiv(d, now)) log(`nəzarətçi: aktiv blok — ${b.tip}${b.gun ? ` ${b.gun}` : ""}${b.bitir ? ` (bitir ${SAAT(b.bitir)} Bakı)` : " (əl ilə açılır)"}: ${String(b.sebeb).slice(0, 160)}`);
   log(`nəzarətçi: ${postlar.length} video oxundu (${["instagram", "facebook", "youtube"].map(n => `${n} ${postlar.filter(p => p.net === n).length}`).join(", ")}); pozuntu ${poz.length}, yeni ${yeni.length}${ac ? " — əl ilə açıldı" : ""}${link ? `; ${link}` : ""}`);
   return { postlar, xetalar, poz, yeni, d, link };
@@ -325,7 +344,7 @@ async function isle({ env = process.env, f = globalThis.fetch, now = Date.now(),
 const normalKopya = d => VB.normal(JSON.parse(JSON.stringify(d)));
 
 module.exports = { HEDD, SABIT, num, clean, hisseler, basliqOf, graphSiyahi, instagram, facebook, youtube, oxu, dhash, hamming, kadrIzi, izleriTap, eyniVideo,
-  HAVA_RE, havaMi, novler, pozuntular, bloklaraYaz, xeberdarliq, issueAc, telegramYaz, isle };
+  HAVA_RE, havaMi, novler, pozuntular, bloklaraYaz, xeberdarliq, issueAc, telegramYaz, BILINEN, isle };
 
 if (require.main === module) {
   const fs = require("fs"), path = require("path");

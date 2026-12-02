@@ -127,16 +127,16 @@ const ENV = { FB_PAGE_TOKEN: "tok", FB_PAGE_ID: "1470", GH_TOKEN: "gh", GITHUB_R
 test("nəzarətçi: one run — reads the platforms, writes the block to the video-dayan branch, opens a «[nəzarətçi]» issue; the next run does not repeat it; ac=true clears", async () => {
   const ig = [IG("h2", "2026-12-02T09:05:00+0000", "Hava proqnozu, 2 dekabr: Bakıda buludlu, 5…9°\n\n#hava"), IG("h1", "2026-12-02T04:05:00+0000", "Hava proqnozu, 2 dekabr: Bakıda buludlu, 5…9°\n\n#hava")];
   const g = saxtaGithub({ ig }), logs = [];
-  const r = await N.isle({ env: ENV, f: g.f, now: NOW, log: s => logs.push(s), iz: () => null });
+  const r = await N.isle({ env: ENV, f: g.f, now: NOW, log: s => logs.push(s), iz: () => null, bilinen: {} });
   assert.equal(r.yeni.length, 1, logs.join("\n"));
   assert.equal(g.st.issues.length, 1);
   assert.match(g.st.issues[0].title, /^\[nəzarətçi\] 1 pozuntu: hava gündə birdən çox/);
   assert.equal(g.st.dayan.bloklar[0].tip, "hava");
   assert.ok(logs.some(s => /Telegram xəbərdarlığı getmədi/.test(s)), "SAHIB_TELEGRAM yoxdur — issue qalır");
-  const r2 = await N.isle({ env: ENV, f: g.f, now: NOW + 15 * 60e3, log: () => {}, iz: () => null });
+  const r2 = await N.isle({ env: ENV, f: g.f, now: NOW + 15 * 60e3, log: () => {}, iz: () => null, bilinen: {} });
   assert.equal(r2.yeni.length, 0);
   assert.equal(g.st.issues.length, 1, "ikinci dəfə xəbərdarlıq yoxdur");
-  const r3 = await N.isle({ env: { ...ENV, NEZARET_AC: "1", SAHIB_TELEGRAM: "5", TELEGRAM_BOT_TOKEN: "b" }, f: g.f, now: NOW + 30 * 60e3, log: () => {}, iz: () => null });
+  const r3 = await N.isle({ env: { ...ENV, NEZARET_AC: "1", SAHIB_TELEGRAM: "5", TELEGRAM_BOT_TOKEN: "b" }, f: g.f, now: NOW + 30 * 60e3, log: () => {}, iz: () => null, bilinen: {} });
   assert.equal(VB.aktiv(g.st.dayan, NOW + 30 * 60e3).length, 0, "ac=true bütün blokları silir");
   assert.equal(r3.yeni.length, 0);
   assert.equal(g.st.telegram.length, 0);
@@ -226,4 +226,34 @@ test("nəzarətçi (real): frame hashes — no two different Instagram videos of
   assert.ok(en >= 2 * N.HEDD.hashBit, `ən yaxın fərqli cüt ${en} bit`);
   // Hava videoları gündən-günə kadrla oxşardır (30.11→01.12, 01.12→03.12) — ona görə kadrla müqayisə olunmur.
   assert.ok(REAL.filter(p => p.hava && p.iz).length >= 5);
+});
+
+test("nəzarətçi (real): the first run after the merge — the owner's already known 02.12 incidents become «seen» without an issue, the ship block stays; a new violation still alerts; dry mode writes nothing", async () => {
+  const now = Date.parse("2026-12-02T21:00:00Z");
+  const qalan = FX.postlar.filter(p => !p.silinib && p.t >= now / 1000 - 86400);
+  const ig = qalan.filter(p => p.net === "instagram").map(p => ({ id: p.id, caption: p.metn, timestamp: new Date(p.t * 1000).toISOString(), permalink: p.link, media_type: "VIDEO", media_url: `https://cdn/${p.id}.mp4` })).reverse();
+  const fb = qalan.filter(p => p.net === "facebook").map(p => ({ id: p.id, description: p.metn, created_time: new Date(p.t * 1000).toISOString(), permalink_url: p.link })).reverse();
+  const kes = Object.fromEntries(qalan.filter(p => p.iz).map(p => [p.id, p.iz]));
+  // Quru rejim: heç nə yazılmır.
+  const q = saxtaGithub({ ig, fb });
+  const rq = await N.isle({ env: { ...ENV, NEZARET_QURU: "1" }, f: q.f, now, log: () => {}, kes: { ...kes }, iz: () => null });
+  assert.equal(q.st.yazildi.length + q.st.issues.length, 0);
+  assert.ok(rq.poz.length >= 2, "gəmi və Vens cütləri görünür");
+  // Canlı ilk iş: issue yoxdur, gəmi bloku var, Vens bloku yoxdur.
+  const g = saxtaGithub({ ig, fb }), logs = [];
+  const r = await N.isle({ env: ENV, f: g.f, now, log: s => logs.push(s), kes: { ...kes }, iz: () => null });
+  assert.equal(r.yeni.length, 0, logs.join("\n"));
+  assert.equal(g.st.issues.length, 0, "köhnə xəbər üçün e-poçt yoxdur");
+  const bl = VB.aktiv(g.st.dayan, now);
+  assert.ok(bl.length >= 1 && bl.every(b => b.tip === "iz" && b.iz.ad.includes("beren")), JSON.stringify(bl));
+  assert.ok(Object.keys(g.st.dayan.gorulen).includes("iz:instagram:18053472644629231:18107461523570270"));
+  // Sarıyer gəmisinin növbəti videosu 24 saat bağlıdır.
+  assert.match(VB.blokSebebi({ tur: "xeber", title: "Gəmi" }, g.st.dayan, now, { iz: SV.hadiseIzi({ title: "Sarıyerdə gəminin heyəti", text: "Alya Beren adlı gəminin heyəti Sarıyer sahilində gözləyir." }) }), /hadisə 24 saat bağlanıb/);
+  // Yeni pozuntu (bilinən siyahıda yoxdur) isə issue açır.
+  const tel = qalan.find(p => p.net === "instagram" && p.metn.includes("Telegram"));
+  ig.unshift({ ...ig.find(x => x.id === tel.id), id: "999", timestamp: new Date(now - 10 * 60e3).toISOString(), permalink: "https://www.instagram.com/reel/YENI/" });
+  const r2 = await N.isle({ env: ENV, f: g.f, now, log: () => {}, kes: { ...kes }, iz: () => null });
+  assert.ok(r2.yeni.length >= 1);
+  assert.equal(g.st.issues.length, 1);
+  assert.match(g.st.issues[0].body, /reel\/YENI\//);
 });
