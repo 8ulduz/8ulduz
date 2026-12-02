@@ -325,21 +325,21 @@ test("dünya videosu: foreign speech is translated in a separate text request af
   const deps = (y, extra = {}) => ({ oxu: async () => RSS, sec: async pool => ({ c: pool[0], title: "Osloda donmuş göldən it xilas edildi", text: TEXT, istiqamet: 15 }),
     indir: async (u, f) => (fs.writeFileSync(f, Buffer.from("ftypisom")), ""), kadrYoxla: async () => ({ ok: true }), yaz: () => y, ...extra });
   const logs = [];
-  const x = await VD.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: ENV, fetch: gem(TR), policy: () => false, dir: tmp(), log: s => logs.push(s), file, deps: deps(danisiq) });
+  const x = await VD.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: { ...ENV, TERCUME_MENA: "0" }, fetch: gem(TR), policy: () => false, dir: tmp(), log: s => logs.push(s), file, deps: deps(danisiq) });
   assert.deepEqual(x?.tercume, { dil: "en", ehate: 1, seqmentler: [{ b: 0, s: 6, az: TR[0] }, { b: 6, s: 11, az: TR[1] }] }, logs.join(" | "));
   assert.ok(logs.some(s => /xarici danışıq \(en, 40 söz\) — 2 hissə tərcüməyə gedir/.test(s)));
   // Yarımçıq tərcümə: namizəd ötürülür, bir də sınanmır.
   const st = SV.readState("/yoxdur", NOW), l2 = [];
-  assert.equal(await VD.hazirla({ now: NOW, state: st, env: ENV, fetch: gem([TR[0], ""]), policy: () => false, dir: tmp(), log: s => l2.push(s), file, deps: deps(danisiq) }), null);
+  assert.equal(await VD.hazirla({ now: NOW, state: st, env: { ...ENV, TERCUME_MENA: "0" }, fetch: gem([TR[0], ""]), policy: () => false, dir: tmp(), log: s => l2.push(s), file, deps: deps(danisiq) }), null);
   assert.ok(l2.some(s => /ötürülür \(tərcümə danışığın 55%-ni əhatə edir/.test(s)), l2.join(" | "));
   assert.equal(Object.keys(st.skip).length, 1);
   // Gemini cavab vermir: bu dövrədə yox, namizəd «yanmır».
   const st3 = SV.readState("/yoxdur", NOW);
-  assert.equal(await VD.hazirla({ now: NOW, state: st3, env: ENV, fetch: async () => ({ ok: false, status: 500, json: async () => ({}) }), policy: () => false, dir: tmp(), log: () => {}, file, deps: deps(danisiq, { dunyaTercume: async () => ({ gec: "Gemini cavab vermir" }) }) }), null);
+  assert.equal(await VD.hazirla({ now: NOW, state: st3, env: { ...ENV, TERCUME_MENA: "0" }, fetch: async () => ({ ok: false, status: 500, json: async () => ({}) }), policy: () => false, dir: tmp(), log: () => {}, file, deps: deps(danisiq, { dunyaTercume: async () => ({ gec: "Gemini cavab vermir" }) }) }), null);
   assert.deepEqual(st3.skip, {});
   // DUNYA_TERCUME=0 — tərcümə yoxdur, xarici danışıqlı klip ötürülür. Danışıq yoxdursa video gedir.
-  assert.equal(await VD.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: { ...ENV, DUNYA_TERCUME: "0" }, fetch: gem(TR), policy: () => false, dir: tmp(), log: () => {}, file, deps: deps(danisiq) }), null);
-  const y2 = await VD.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: ENV, fetch: gem(TR), policy: () => false, dir: tmp(), log: () => {}, file, deps: deps({ audio: true, dil: "en", dil_p: 0.3, soz: 0, nitq_s: 0, metn: "", hisseler: [] }) });
+  assert.equal(await VD.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: { ...ENV, DUNYA_TERCUME: "0", TERCUME_MENA: "0" }, fetch: gem(TR), policy: () => false, dir: tmp(), log: () => {}, file, deps: deps(danisiq) }), null);
+  const y2 = await VD.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: { ...ENV, TERCUME_MENA: "0" }, fetch: gem(TR), policy: () => false, dir: tmp(), log: () => {}, file, deps: deps({ audio: true, dil: "en", dil_p: 0.3, soz: 0, nitq_s: 0, metn: "", hisseler: [] }) });
   assert.equal(y2?.tur, "dunya");
   assert.equal(y2.tercume, undefined);
   // Kvota dəftərində ayrıca məqsəd.

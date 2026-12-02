@@ -74,15 +74,28 @@ const xariciDanisiq = (y, D, env = process.env) => env.TERCUME_TAM !== "0" && Bo
   && (y.soz || 0) >= TERCUME.soz && (y.dil_p || 0) >= TERCUME.dil_p && seqmentler(y).length > 0;
 // Klipin göstərilən pəncərəsindəki (video-menbe.cjs KADR_PENCERE_S, 59 s) hissələr: [{ b, s, m }].
 function seqmentler(y, pencere = TERCUME.pencere_s) {
+  // Hərfsiz hissə («...», «♪»): danışıq deyil — altyazıda «...» kimi 8 saniyə qalırdı (koordinator, 2026-12-02, Ms. Rachel #11).
   return (Array.isArray(y?.hisseler) ? y.hisseler : []).map(h => ({ b: Number(h?.b), s: Math.min(Number(h?.s), pencere), m: String(h?.m || "").replace(/\s+/g, " ").trim() }))
-    .filter(h => h.m && Number.isFinite(h.b) && Number.isFinite(h.s) && h.b < pencere && h.s > h.b).slice(0, TERCUME.max);
+    .filter(h => /\p{L}/u.test(h.m) && Number.isFinite(h.b) && Number.isFinite(h.s) && h.b < pencere && h.s > h.b).slice(0, TERCUME.max);
 }
 // Göstərişin parçası: qayda + nömrələnmiş hissələr. dil: lentin dili («Azərbaycan dilinə»).
+// Koordinator, 2026-12-02 (Ms. Rachel, iş 46897832219: «Zoranı xoşlayıb», «ona zəng etməzdin» — «call him names», «bir-birlərini adla
+// çağırmamalı» — mənası tərsinə, «çünki onların mədəniyyəti kimi» — yarımçıq): tərcümə bütün danışığın konteksti ilə, ad lüğəti ilə
+// («adlar»: hər ad bir yazılışla), idiom mənası ilə; bölünmüş cümlənin hər hissəsi öz-özlüyündə anlaşılmalıdır.
 const TERCUME_QAYDA = `- "tercume": videodakı danışıq xarici dildədir ({kod}). Aşağıdakı nömrələnmiş hissələrin HƏR BİRİNİ {dil} tam tərcümə et: tamaşaçı
   danışığın hamısını başa düşməlidir — mənanı tam ver, xülasə etmə, qısaltma, heç nə əlavə etmə. Hər hissə öz vaxtında ekranda altyazı
-  olacaq. Rəqəmi hissədə necə deyilibsə elə yaz, yeni rəqəm yazma. Hissə anlaşılmırsa (qırıq, səhv eşidilmiş sözlər) onun yerinə ""
-  yaz. Massivdə element sayı hissələrin sayına bərabər olsun.
+  olacaq. Əvvəl BÜTÜN danışığı oxu və kimin nə dediyini anla, sonra hər hissəni bu kontekstlə tərcümə et:
+  - idiomu və danışıq ifadəsini mənası ilə ver, hərfi yox (məs. «call someone names» — «ələ salmaq, ləqəb qoymaq», «adla çağırmaq» və ya
+    «zəng etmək» yox);
+  - cümlə iki hissəyə bölünübsə, hər hissənin altyazısı azərbaycanca anlaşılsın: sözləri qonşu hissələr arasında yerdəyişə bilərsən,
+    amma heç bir hissə yarımçıq və ya mənasız qalmasın;
+  - hər adı (adam, yer, təşkilat) Azərbaycan əlifbası ilə bir yazılışla ver və bütün hissələrdə eyni yaz (məs. «Zohran Mamdani» —
+    «Zöhran Məmdani»); adları "adlar" massivinə yaz: [{"o": "orijinal yazılış", "az": "bizim yazılış"}].
+  Rəqəmi hissədə necə deyilibsə elə yaz, yeni rəqəm yazma. Hissə anlaşılmırsa (qırıq, səhv eşidilmiş sözlər) onun yerinə "" yaz,
+  «...» yazma. Massivdə element sayı hissələrin sayına bərabər olsun.
 `;
+// Cavabın JSON hissəsi (göstərişin sonunda): tərcümə + ad lüğəti.
+const tercumeJson = segs => `, "tercume": [${segs.map(() => '"..."').join(", ")}], "adlar": [{"o": "...", "az": "..."}]`;
 const tercumeQayda = (y, D) => TERCUME_QAYDA.replace("{kod}", String(y?.dil || "?")).replace("{dil}", D?.ssenari?.dil || "Azərbaycan dilinə");
 const tercumeBlok = segs => `\nDanışığın hissələri (vaxt saniyə ilə, tərcümə üçün):\n${segs.map((h, i) => `[${i + 1}] ${h.b.toFixed(1)}–${h.s.toFixed(1)}: ${h.m}`).join("\n")}\n`;
 const reqemler = s => (String(s || "").match(/\d+(?:[.,]\d+)*/g) || []).map(x => x.replace(/[.,](?=\d{3}\b)/g, "").replace(",", "."));
@@ -96,7 +109,7 @@ async function tercumeYoxla(arr, segs, { dovre = async t => ({ text: t, why: "" 
   let cem = 0, tutulan = 0;
   const out = [];
   for (const [i, h] of segs.entries()) {
-    const az = String(arr[i] ?? "").replace(/\s+/g, " ").trim(), d = h.s - h.b;
+    const az0 = String(arr[i] ?? "").replace(/\s+/g, " ").trim(), az = /\p{L}/u.test(az0) ? az0 : "", d = h.s - h.b;   // «...» — boş
     cem += d;
     if (!az) continue;
     const yeni = reqemler(az).filter(n => !reqemler(h.m).includes(n));
@@ -114,5 +127,132 @@ async function tercumeYoxla(arr, segs, { dovre = async t => ({ text: t, why: "" 
   return { seqmentler: out.map((x, i) => ({ ...x, az: yeniler[i] })), ehate: r2(ehate) };
 }
 
+// --- Tərcümənin mənası (koordinator, 2026-12-02; Ms. Rachel, iş 46897832219) ------------------------------------------------------
+// Dil qapısı sözləri yoxlayır, mənanı yox: «Zoranı xoşlayıb, necə də sərin», «Amma o, səndəndir», «Bəli, körpə var» (mənasız), «çünki
+// onların mədəniyyəti kimi» (yarımçıq), «ona zəng etməzdin» («call him names» — ələ salmaq), «Böyüklər bir-birlərini adla çağırmamalı»
+// (mənası tərsinə), başlıq «… islamofobiyanın yolverilməz» (feilsiz) keçmişdi. İndi tərcümədən sonra:
+//   1) ad lüğəti (adYoxla): hissənin orijinalında lüğətdəki ad varsa altyazıda onun bizim yazılışı olmalıdır (kök — ilk 4 hərf);
+//   2) ikinci sorğu hər sətrə soruşur: «azərbaycanca mənası tam və düzgündürmü» (orijinalla və bütün danışığın konteksti ilə); başlığa:
+//      «tam xəbər cümləsidirmi, feili varmı»;
+//   3) səhv sətirlər (və başlıq) bir dəfə yenidən tərcümə olunur — kontekst, lüğət, səbəb ilə; sonra bütün deterministik yoxlamalar
+//      (rəqəm, dil, qayda, əhatə — çağıranın yoxla()-sı) və məna yoxlaması YENİDƏN;
+//   4) ikinci dəfə də səhv sətir və ya başlıq varsa video getmir. Qapı yumşalmır: Gemini-nin cavabı natamamdırsa da video getmir;
+//      cavab yoxdursa (kvota, şəbəkə) «gec» — namizəd sonra yenidən sınanır. Hər iki yoxlamanın səhvləri jurnalda.
+// Söndürmək: TERCUME_MENA=0.
+const temiz = s => String(s ?? "").replace(/\s+/g, " ").trim();
+function adLugeti(arr) {
+  return (Array.isArray(arr) ? arr : []).map(x => ({ o: temiz(x?.o).slice(0, 60), az: temiz(x?.az).slice(0, 60) }))
+    .filter(x => x.o.length >= 3 && x.az.length >= 2 && /\p{L}/u.test(x.o) && x.o !== "...").slice(0, 20);
+}
+const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// cur: [{ m, az }] → [{ i, sebeb }] — orijinalda adı olan, altyazıda isə lüğətin yazılışı olmayan sətirlər.
+function adYoxla(cur, lugat) {
+  const out = [];
+  for (const { o, az } of lugat) {
+    const ot = o.split(" "), at = az.split(" "), cut = ot.length === at.length ? ot.map((w, k) => [w, at[k]]) : [[ot[0], at[0]]];
+    for (const [i, s] of cur.entries()) {
+      for (const [w, a] of cut) {
+        if (w.length < 3 || !new RegExp(`(?<!\\p{L})${esc(w)}(?!\\p{L})`, "iu").test(s.m || "")) continue;
+        const kok = a.toLocaleLowerCase("az").slice(0, Math.min(4, a.length));
+        if (!String(s.az || "").toLocaleLowerCase("az").includes(kok)) { out.push({ i, sebeb: `ad lüğətdəki kimi yazılmayıb: «${w}» — «${a}»` }); break; }
+      }
+    }
+  }
+  return out;
+}
+const lugatSetri = lugat => (lugat.length ? lugat.map(x => `${x.o} — ${x.az}`).join("; ") : "yoxdur");
+const MENA_PROMPT = `Sən 8ulduz.az xəbər saytının tərcümə redaktorusan. Videodakı xarici danışıq ({kod}) azərbaycanca altyazı ilə verilir. Aşağıda
+videonun başlığı, ad lüğəti və hər hissənin orijinalı ilə altyazısı var. Əvvəl bütün danışığı oxu, sonra hər altyazını öz orijinalı və
+bütün danışığın konteksti ilə tutuşdur. Sual: altyazının azərbaycanca mənası tam və düzgündürmü?
+Altyazı SƏHVDİR ("ok": false), əgər:
+- mənası orijinaldan fərqlidir və ya tərsinə çıxıb;
+- idiom və ya danışıq ifadəsi hərfi tərcümə olunub (məs. «call someone names» — «ələ salmaq, ləqəb qoymaq» deməkdir; «adla çağırmaq»,
+  «zəng etmək» səhvdir);
+- cümlə yarımçıqdır və ya azərbaycanca mənasızdır — tamaşaçı nə deyildiyini başa düşmür (hissə cümlənin ortasında bölünübsə də
+  altyazı öz-özlüyündə anlaşılmalıdır);
+- ad lüğətdəkindən fərqli yazılıb və ya ad səhv eşidilib;
+- altyazı yalnız durğu işarəsidir («...»), orijinalda isə danışıq var.
+Kiçik üslub fərqi səhv deyil. "sebeb" — qısa, azərbaycanca: nə səhvdir.
+Başlığı da yoxla: tam xəbər cümləsidirmi (kim nə edib — sonunda feil var, yarımçıq deyil), mənası aydındırmı.
+Başlıq: «{basliq}»
+Ad lüğəti: {adlar}
+Hissələr:
+{setirler}
+Yalnız JSON qaytar: {"basliq": {"ok": true, "sebeb": ""}, "setirler": [{"n": 1, "ok": true, "sebeb": ""}]} — "setirler"-də hər hissə üçün bir element ({say} element).`;
+const setirBlok = cur => cur.map((s, i) => `[${i + 1}] orijinal: «${s.m}» | altyazı: «${s.az}»`).join("\n");
+const menaPromptOf = (cur, basliq, lugat, kod) => MENA_PROMPT.replace("{kod}", () => kod || "?").replace("{basliq}", () => basliq)
+  .replace("{adlar}", () => lugatSetri(lugat)).replace("{setirler}", () => setirBlok(cur)).replace("{say}", String(cur.length));
+const YENIDEN_PROMPT = `Sən 8ulduz.az xəbər saytının tərcüməçisisən. Videodakı xarici danışığın ({kod}) bəzi azərbaycanca altyazıları redaktordan
+keçmədi. Bütün danışıq kontekst üçün aşağıdadır. Yalnız səhv sətirləri YENİDƏN tərcümə et: orijinala sadiq, mənası tam, azərbaycanca
+anlaşılan; idiomu mənası ilə ver (hərfi yox); adları lüğətdəki kimi yaz; rəqəmi orijinalda necədirsə elə yaz, heç nə əlavə etmə və
+xülasə etmə. Hissə cümlənin ortasında bölünübsə, altyazı öz-özlüyündə anlaşılsın. Orijinal anlaşılmırsa "" yaz.
+{basliq_qayda}Ad lüğəti: {adlar}
+Bütün danışıq (orijinal → indiki altyazı):
+{setirler}
+Səhv sətirlər (nömrə — redaktorun səbəbi):
+{sehvler}
+Yalnız JSON qaytar: {"setirler": [{"n": 1, "az": "..."}]{basliq_json}} — yalnız səhv sətirlər üçün.`;
+const yenidenPromptOf = (cur, r, basliq, lugat, kod) => YENIDEN_PROMPT.replace("{kod}", () => kod || "?")
+  .replace("{basliq_qayda}", () => (r.bp ? `Videonun başlığı da redaktordan keçmədi (${r.bp}): «${basliq}». Onu tam xəbər cümləsi kimi yenidən yaz — kim nə edib, sonunda feil, ən çox 100 simvol, faktları dəyişmə.\n` : ""))
+  .replace("{adlar}", () => lugatSetri(lugat)).replace("{setirler}", () => cur.map((s, i) => `[${i + 1}] «${s.m}» → «${s.az}»`).join("\n"))
+  .replace("{sehvler}", () => [...r.pis].map(([i, s]) => `[${i + 1}] — ${s}`).join("\n")).replace("{basliq_json}", () => (r.bp ? ', "basliq": "..."' : ""));
+// tr: tercumeYoxla-nın nəticəsi { seqmentler: [{ b, s, az }], ehate }; segs: hissələr [{ b, s, m }].
+// yoxla(arr) — çağıranın deterministik yoxlaması (tercumeYoxla eyni dovre ilə): arr hissələrə uyğun massivdir. basliqYoxla(b) → səbəb.
+// gemini(prompt, key, fetch, log, env) → mətn | null (VS.gemini). → { seqmentler, ehate, title, duzelis } | { yox } | { gec }.
+async function tercumeMena(tr, segs, { title = "", lugat = [], kod = "", env = process.env, fetch: f = globalThis.fetch, log = () => {}, gemini, yoxla, basliqYoxla = () => "" } = {}) {
+  if (env.TERCUME_MENA === "0") return { ...tr, title };
+  if (!env.GEMINI_API_KEY || typeof gemini !== "function") return { gec: "tərcümənin mənası yoxlanmadı (GEMINI_API_KEY yoxdur)" };
+  const orij = b => (segs.find(h => r2(h.b) === b) || {}).m || "";
+  let cur = tr.seqmentler.map(s => ({ ...s, m: orij(s.b) })), bas = temiz(title), ehate = tr.ehate;
+  const sor = async p => {
+    const raw = await gemini(p, env.GEMINI_API_KEY, f, log, env);
+    if (raw == null) return null;
+    try { return JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch { return undefined; }
+  };
+  const bax = async () => {
+    const j = await sor(menaPromptOf(cur, bas, lugat, kod));
+    if (j === null) return { gec: "tərcümənin mənası yoxlanmadı (Gemini cavab vermir)" };
+    const arr = Array.isArray(j?.setirler) ? j.setirler : null;
+    if (!arr || arr.length < cur.length) return { yox: `tərcümənin mənası yoxlanmadı: redaktorun cavabı natamamdır (${arr ? arr.length : 0}/${cur.length} sətir) — video getmir` };
+    const pis = new Map();
+    for (const x of arr) { const n = Number(x?.n); if (x?.ok === false && Number.isInteger(n) && n >= 1 && n <= cur.length) pis.set(n - 1, temiz(x?.sebeb) || "mənası tam və düzgün deyil"); }
+    for (const x of adYoxla(cur, lugat)) if (!pis.has(x.i)) pis.set(x.i, x.sebeb);
+    const bp = j?.basliq?.ok === false ? temiz(j.basliq.sebeb) || "başlıq tam xəbər cümləsi deyil" : "";
+    return { pis, bp };
+  };
+  const yaz = (r, nov) => { for (const [i, s] of r.pis) log(`tərcümə (${nov}): [${i + 1}] «${cur[i].az}» — ${s}`); if (r.bp) log(`tərcümə (${nov}): başlıq «${bas}» — ${r.bp}`); };
+  const cix = () => cur.map(({ m, ...s }) => s);
+  let r = await bax();
+  if (r.gec || r.yox) return r;
+  if (!r.pis.size && !r.bp) { log(`tərcümə: ${cur.length} sətrin və başlığın mənası yoxlandı — düzgündür`); return { seqmentler: cix(), ehate, title: bas, duzelis: 0 }; }
+  yaz(r, "birinci yoxlama");
+  const j2 = await sor(yenidenPromptOf(cur, r, bas, lugat, kod));
+  if (j2 === null) return { gec: "səhv sətirlərin yenidən tərcüməsi alınmadı (Gemini cavab vermir)" };
+  const yeni = new Map();
+  for (const x of Array.isArray(j2?.setirler) ? j2.setirler : []) { const n = Number(x?.n); if (r.pis.has(n - 1)) yeni.set(n - 1, temiz(x?.az)); }
+  for (const i of r.pis.keys()) { const az = yeni.get(i) ?? ""; log(`tərcümə (yenidən): [${i + 1}] «${cur[i].az}» → «${az}»`); cur[i] = { ...cur[i], az }; }
+  if (r.bp) {
+    const b2 = temiz(j2?.basliq).replace(/[.…]+$/, ""), why = !b2 ? "yeni başlıq yazılmadı" : basliqYoxla(b2);
+    log(`tərcümə (yenidən): başlıq «${bas}» → «${b2}»${why ? ` — keçmədi: ${why}` : ""}`);
+    if (why) return { yox: `başlıq yarımçıqdır (${r.bp}); yenisi keçmədi: ${why}` };
+    bas = b2;
+  }
+  // Deterministik yoxlamalar yenidən (rəqəm, dil, qayda, əhatə): yeni sətirlər də onlardan keçməlidir.
+  const arr2 = segs.map(h => (cur.find(s => s.b === r2(h.b)) || {}).az || "");
+  const t2 = typeof yoxla === "function" ? await yoxla(arr2) : await tercumeYoxla(arr2, segs);
+  if (t2.yox) return { yox: `yenidən tərcümə: ${t2.yox}` };
+  cur = t2.seqmentler.map(s => ({ ...s, m: orij(s.b) })); ehate = t2.ehate;
+  r = await bax();
+  if (r.gec || r.yox) return r;
+  if (r.pis.size || r.bp) {
+    yaz(r, "ikinci yoxlama");
+    const [i, s] = [...r.pis][0] || [];
+    return { yox: `tərcümə ikinci dəfə də yoxlamadan keçmədi — ${i != null ? `[${i + 1}] «${cur[i].az}»: ${s}` : `başlıq «${bas}»: ${r.bp}`}` };
+  }
+  log(`tərcümə: ${yeni.size} sətir yenidən tərcümə olundu, ikinci yoxlama keçdi`);
+  return { seqmentler: cix(), ehate, title: bas, duzelis: yeni.size };
+}
+
 module.exports = { DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; },
-  IKINCI_REY, ikinciLazim, TERCUME, xariciDanisiq, seqmentler, tercumeQayda, tercumeBlok, tercumeYoxla };
+  IKINCI_REY, ikinciLazim, TERCUME, xariciDanisiq, seqmentler, tercumeQayda, tercumeBlok, tercumeJson, tercumeYoxla,
+  adLugeti, adYoxla, tercumeMena, MENA_PROMPT, YENIDEN_PROMPT, menaPromptOf };
