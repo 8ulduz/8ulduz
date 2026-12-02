@@ -98,7 +98,12 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
   const tried = [];
   for (const model of order) {
     if (say && GS.bitib(model, { env })) { tried.push(`${model}: günlük limit bitib (dəftər)`); continue; }
-    for (let attempt = 0; attempt < 3; attempt++) {
+    // Ehtiyat lite model (əsas lite bu çağırışda cavab vermədi — limit, 429, 5xx): 503-də daha çox təkrar (koordinator, 2026-12-02 — kvota
+    // tədbiri 6). Ölçü (iş 46918387190, 16:00 UTC, gemini-3.1-flash-lite-a 24 sorğu, hədd 300 s): 3 uğurlu (9–49 s), 20 dəfə 503 «high
+    // demand» (0,2–26 s-də), 1 dəfə 300 s-də də cavab yoxdur. Vaxt həddi (120 s) darboğaz deyil — uğurlu cavabların hamısı 50 s-dən tezdir,
+    // ona görə dəyişmir; darboğaz 503-dür: 3 cəhddə uğur ~33%, 5 cəhddə ~49% (hər cəhd ~12,5%). Vaxt aşımı yenə təkrarlanmır.
+    const ehtiyat = /lite/.test(model) && tried.some(t => /lite/.test(t)), cehd = ehtiyat ? Math.max(3, Number(env.GEMINI_EHTIYAT_CEHD) || 5) : 3;
+    for (let attempt = 0; attempt < cehd; attempt++) {
       let r;
       try {
         r = await f(`${GEMINI}/${model}:generateContent`, { method: "POST", body, signal: AbortSignal.timeout(120000),
