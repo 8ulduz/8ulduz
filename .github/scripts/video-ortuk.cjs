@@ -910,9 +910,10 @@ function qapiVaxtlari(meta, bizim) {
 function cerceveSetri(meta, ok, sebeb = "") {
   const c = meta?.cerceve;
   const rejim = !meta?.menbeVideo ? "mənbə videosu yoxdur (şəkil, kart)" : !c ? "bilinmir (video.json-da çərçivə yoxdur)"
-    : c.rejim === "kesim" ? `kəsim 9:16 (${c.sebeb || "səbəb yazılmayıb"})` : c.rejim === "tam_en" ? `tam en (${c.sebeb || "üz sığmır və ya bilinmir"})` : "şaquli mənbə (kəsim lazım deyil)";
+    : c.rejim === "kesim" ? `kəsim 9:16 (${c.sebeb || "səbəb yazılmayıb"})` : c.rejim === "tam_en" ? `tam en (${c.sebeb || "üz sığmır və ya bilinmir"})` : `şaquli mənbə (${c.sebeb || "kadrı doldurur"})`;
   const kadr = Number(meta?.kadr) > 0 ? `; ${Number(meta.kesilen) || 0}/${meta.kadr} kadr kəsilib` : "";
-  return `video: çərçivə və son qapı — rejim: ${rejim}${c?.menbe ? `; mənbə ${c.menbe}` : ""}${kadr}; son qapı: ${ok ? "keçdi" : `getmir — ${String(sebeb || "səbəb yoxdur").slice(0, 200)}`}`;
+  const faiz = Number.isFinite(c?.kesim_faiz) ? `; mənbə kadrının ${c.kesim_faiz}%-i kəsilib` : "";
+  return `video: çərçivə və son qapı — rejim: ${rejim}${c?.menbe ? `; mənbə ${c.menbe}` : ""}${faiz}${kadr}; son qapı: ${ok ? "keçdi" : `getmir — ${String(sebeb || "səbəb yoxdur").slice(0, 200)}`}`;
 }
 
 async function main() {

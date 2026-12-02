@@ -184,6 +184,23 @@ Sahib: «nə heyvan nə təbiət nə kosmos ... eyni məsələni neçə dəfə d
 
 İndi başlıqda yanaşı iki böyük hərfli söz (ad və soyad, `topicOf` `cut`) 4 saat içində iki başlıqda varsa, bu eyni hadisədir. Hər xəbərdə olan adlar (İlham Əliyev, Prezident) sayılmır. Bu qayda xəbər, kanal videoları və sosial paylaşım üçün eynidir.
 
+## Hadisə təkrarı bütün yollarda (koordinator, 2026-12-02)
+
+Sarıyerdə fırtınada sahilə oturan «Alya Beren» gəmisinin (göyərtədə azərbaycanlılar var idi) videosu ~15 dəqiqə arayla iki dəfə getdi:
+- iş 46874390825, «Azərbaycanlıların da olduğu gəmidə təhlükəli anlar» (Axar.az);
+- iş 46876252970, «Azərbaycanlıların olduğu gəmi fırtınaya düşdü» (Day.Az/Konkret.az).
+
+Başlıqlarda yalnız 2 ortaq kök var idi, birincinin xülasəsi isə tək «İstanbul» sözü idi. Başlığa və xülasəyə baxan qayda (`sameTopic`, `eyniHadise`) bu təkrarı tutmadı.
+
+İndi hadisə izini videonun öz mətni verir (`sosial-video.cjs` `hadiseIzi`, `hadiseTekrar`):
+- **İz.** İz başlıqdan və diktor/şərh mətnindən götürülən xüsusi adlardır. Cümlənin ilk sözü ad sayılmır. Ölkə, böyük şəhər, ümumi ad və qurum sözləri (`ZEIF_AD`) də sayılmır.
+- **Yaddaş.** Gedən hər videonun izi (hava videosu xaric) 24 saat yadda qalır (`state.hd`).
+- **Eyni hadisə.** Yeni namizəd köhnə videonun hadisəsi sayılır, əgər ən azı 2 güclü ad ortaqdırsa və namizədin başlığında köhnə videoda olmayan güclü ad yoxdursa. Məsələn, eyni nazirin başqa adamla görüşü başqa hadisədir.
+- **İkinci video.** Eyni hadisədən ikinci video yalnız gerçək yeni inkişafla gedir: başlıqda köhnə videoda olmayan nəticə olmalıdır (xilas edildi, təxliyə edildi, tapıldı, saxlanıldı, həlak oldu, söndürüldü, hökm, istefa). O da ən tezi 3 saat sonra gedir (`HADISE_YENI_H`).
+- **Yoxlamanın yeri.** Yoxlama namizəd dövrəsindədir (`ortukluSec`), bütün yollar üçün: xəbər, dünya, X, kanal, hesab. Klip yoxlanmadan əvvəl namizəd atılır, növbəti namizəd sınanır. Jurnalda səbəb yazılır: «eyni hadisədən video N dəq əvvəl «…» getdi (ortaq adlar: …)».
+- **Söndürmə:** `VIDEO_HADISE=0`.
+- **Test:** iki iş reqressiya testindədir (`tests/hadise-tekrar.test.cjs`).
+
 ## Seçim: bir hadisə, öz görüntü, gecə (sahibin qərarı, 2026-11-27)
 
 Sahib rəqibin Reels-ini göstərdi: Baku.ws, «"Beşiktaş"ın 10-dan çox azarkeşi saxlanılıb», stadionun öz kadrı ilə. Bizdə bu hadisənin videosu olmadı. Düzəliş «A» təsdiqləndi: «A B ni də» (B və Telegram yolu — mənbə videosunun yeni yolları, `video-menbe.cjs`, ayrıca işdir).
@@ -997,6 +1014,9 @@ Qayda (`video-xeber.cjs` `cerceve`; bütün yollar — öz görüntülü xəbər
 - Üfüqi və kvadrat klipin standartı **tam endir**: kadr enində, altı bizim xəbər blokunun yuxarı sərhədinə (`blok().fadeTop`) dirənir, yuxarıda qalan yer onun bulanıq nüsxəsidir. Blok kadrın heç bir hissəsini örtmür (Bahar önizləməsində ortadakı kadrın aşağı üçdə biri — mikrofon, əllər — blokun altında qalmışdı). Kadr blokun üstünə sığmırsa ortada qalır.
 - 9:16 kəsimə yalnız bir halda icazə var: tapmanın üz qutusu (bütün yoxlama kadrlarında üzün tutduğu sahə) pəncərəyə kənar ehtiyatı ilə tam sığır (`uzKesim`). Pəncərənin yeri o zaman hərəkətə görə seçilir (`focusOf`), üz pəncərədən çıxmır.
 - Üz yoxdursa, bilinmirsə (tapma işləməyib, montajın başqa klipi) və ya sığmırsa — kəsim yoxdur, tam en.
+- **Şaquli** yalnız 9:16-ya yaxın klipdir (en/hündürlük ≤ 0,6, `KLIP_SAQULI_HEDD`): kadrı doldurur (kəsim ≤ ~6%). 4:5, 3:4 və kvadrat da tam endir (iş 46874390825: 480×600 klip «şaquli» sayılıb enin 30%-i kəsilmişdi). Kadr enində blokun üstünə sığmırsa blokun üstündəki yerə kiçildilir — bütöv, üfüqi ortada, yanları bulanıq fon.
+- Jurnal sətri real kəsim faizini yazır: «mənbə kadrının N%-i kəsilib».
+- **Plan dəyişən klip** (`planDeyisir`: ffmpeg scene > 0,35): üz sığsa da kəsim yoxdur, tam en — tapmanın üz qutusu bir plana aiddir (Ms. Rachel önizləməsi, iş 46886372461: yaxın plandakı üzə görə pəncərə geniş planda ekrana baxdı, danışanlar kənarda yarıya bölündü).
 - Montajdan əvvəlki yoxlama eyni çərçivəni görür (`sosial-video.cjs` `kadrPlan`).
 - Son qapı: kəsilmiş kadrı olan videoda (`video.json` `kesilen` > 0) eyni OCR sorğusu hər kadr üçün `kesik` soruşur — üz/baş və ya əsas obyekt videonun sol/sağ kənarı ilə yarıya bölünübsə video getmir. Tam en videosunda kənar mənbənin öz kənarıdır, bu hökm yoxdur.
 - Kadrın ortasını tutan böyük yarımşəffaf gerb, emblem və ya rəqəm su nişanıdır (tapma və son qapının OCR tapşırığında adı çəkilir). Belə qutu təmizlənmir (`qerar`: kadrın > 12%-i) — klip getmir.
