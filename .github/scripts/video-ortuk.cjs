@@ -392,14 +392,18 @@ function cixar(sil, m, W, Hh, blokUst, max = CIXAR_MAX) {
   return null;
 }
 // Bulanıq yamaq: delogo-dan sonra qalan zolaqlı izin üstünə (kadrda qalan kiçik qutular). Qaytarır: [{ x, y, w, h, r }] (çıxış pikseli).
+// Vaxtlı örtük (qutuVaxtlari): b.en — klipin bu kadrının yerli vaxtında aralıqlar [[a, b], …] → ffmpeg timeline ifadəsi (filtr qrafında
+// vergül «\,» ilə qaçırılır, yamaqdakı geq kimi).
+const enIfade = en => en.map(([a, e]) => `between(t\\,${a.toFixed(2)}\\,${e.toFixed(2)})`).join("+");
+const enEki = b => (Array.isArray(b.en) && b.en.length ? `:enable='${enIfade(b.en)}'` : "");
 function yamaqlar(sil, m, W, Hh, blokUst) {
   const out = [];
   for (const b of sil || []) {
     const q = cixisQutu(b, m, W, Hh);
-    if (!q || (q.y1 > blokUst - 10 && genis(q, W))) continue;   // kadrdan kənar və ya panelin altında
+    if (!q || (q.y1 > blokUst - 10 && genis(q, W) && !b.en?.length)) continue;   // kadrdan kənar və ya panelin altında
     const e = 6 + YUMSAQ, x = Math.max(0, q.x0 - e), y = Math.max(0, q.y0 - e), w = Math.min(W, q.x1 + e) - x, h = Math.min(Hh, q.y1 + e) - y;   // içi delogo-nu tam örtür, kənarı yumşaq
     const ew = w - (w % 2), eh = h - (h % 2), kic = Math.min(ew, eh);   // boxblur: luma radiusu ≤ ölçünün yarısı, xroma (yuv420) ≤ dörddə biri
-    if (kic > 8) out.push({ x, y, w: ew, h: eh, r: Math.max(1, Math.min(40, Math.floor(kic / 2) - 1)), rc: Math.max(1, Math.min(20, Math.floor(kic / 4) - 1)) });
+    if (kic > 8) out.push({ x, y, w: ew, h: eh, r: Math.max(1, Math.min(40, Math.floor(kic / 2) - 1)), rc: Math.max(1, Math.min(20, Math.floor(kic / 4) - 1)), ...(b.en?.length ? { en: b.en } : {}) });
   }
   return out;
 }
@@ -411,9 +415,9 @@ function filtr(sil, m, W, Hh, blokUst, rengHex) {
   for (const b of sil || []) {
     const q = cixisQutu(b, m, W, Hh);
     if (!q) continue;   // kəsmə pəncərəsindən kənardadır
-    if (q.y1 > blokUst - 10 && genis(q, W)) { ort = Math.min(ort, q.y0 - 12); continue; }   // geniş zolaq blokun zonasında: üstündən kadrın sonuna qədər qeyri-şəffaf
+    if (q.y1 > blokUst - 10 && genis(q, W) && !b.en?.length) { ort = Math.min(ort, q.y0 - 12); continue; }   // geniş zolaq blokun zonasında: üstündən kadrın sonuna qədər qeyri-şəffaf
     const x = Math.max(1, q.x0 - 4), y = Math.max(1, q.y0 - 4), w = Math.min(W - 2, q.x1 + 4) - x, h = Math.min(Hh - 2, q.y1 + 4) - y;
-    if (w > 2 && h > 2) parts.push(`delogo=x=${x}:y=${y}:w=${w}:h=${h}`);
+    if (w > 2 && h > 2) parts.push(`delogo=x=${x}:y=${y}:w=${w}:h=${h}${enEki(b)}`);
   }
   if (Number.isFinite(ort)) { const y = Math.max(0, Math.floor(ort)); parts.push(`drawbox=x=0:y=${y}:w=${W}:h=${Hh - y}:color=0x${rengHex}@1:t=fill`); }
   return parts.join(",");
@@ -714,11 +718,71 @@ function qutuItir(file, q, { dur = 60 } = {}) {
     return frames.length >= 4 && x1 > x0 && y1 > y0 ? sehneItir(frames, fw, x0, y0, x1, y1) : 0;
   } catch { return 0; }
 }
+// --- Vaxtlı örtük (koordinator, 2026-12-02; Ms. Rachel, iş 46867513732 — studiyanın ekranındakı şou başlığı «HASAN MINHAJ DOESN'T KNOW»
+// yalnız geniş planlarda, 14–20 s və 27–29 s-də görünür; yaxın planda həmin yerdə danışanın başıdır). Studiyanın ekranı şou qrafikasıdır,
+// mühit deyil — örtülür, amma yalnız göründüyü anlarda: klipin boz kadrları (VAXT.fps, VAXT.fw), qutunun içi yazının oxunduğu t anının
+// kadrı ilə müqayisə olunur; orta mütləq fərqi ≤ VAXT.ferq olan kadrlarda yazı yerindədir. Gemini sorğusu yoxdur.
+const VAXT = { fps: 2, fw: 64, ferq: 12, pay: 0.6, birles: 1.2 };
+function bozKadrlar(file, { fps = VAXT.fps, fw = VAXT.fw, dur = 60 } = {}) {
+  try {
+    const VA = require("./video-arxiv.cjs"), p = VA.probe(file);
+    const fh = Math.max(8, Math.round(fw * p.h / p.w / 2) * 2), d = Math.min(Number(p.dur) || dur, 130);
+    const r = spawnSync("ffmpeg", ["-v", "error", "-t", String(d), "-i", file, "-vf", `fps=${fps},scale=${fw}:${fh},format=gray`, "-f", "rawvideo", "pipe:1"], { maxBuffer: 64 << 20, timeout: 120000 });
+    if (r.status !== 0 || !r.stdout?.length) return null;
+    const frames = [];
+    for (let o = 0; o + fw * fh <= r.stdout.length; o += fw * fh) frames.push(r.stdout.subarray(o, o + fw * fh));
+    return { frames, fw, fh, fps };
+  } catch { return null; }
+}
+// q (mənbə kəsri), t (yazının oxunduğu an) → [[bas, son], …] (s) — yazının göründüyü aralıqlar; kadrlar oxunmasa [].
+function qutuVaxtlari(file, q, t, { dur = 60, deps = {} } = {}) {
+  const b = (deps.boz || bozKadrlar)(file, { dur });
+  if (!b?.frames?.length) return [];
+  const { frames, fw, fps } = b, fhh = frames[0].length / fw;
+  const x0 = Math.max(0, Math.floor(q.x0 * fw)), x1 = Math.min(fw, Math.ceil(q.x1 * fw)), y0 = Math.max(0, Math.floor(q.y0 * fhh)), y1 = Math.min(fhh, Math.ceil(q.y1 * fhh));
+  if (!(x1 > x0 && y1 > y0)) return [];
+  const ref = frames[Math.max(0, Math.min(frames.length - 1, Math.round(t * fps)))], n = (x1 - x0) * (y1 - y0);
+  const fark = fr => { let s = 0; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) s += Math.abs(fr[y * fw + x] - ref[y * fw + x]); return s / n; };
+  const var_ = frames.map(fr => fark(fr) <= VAXT.ferq), son = Math.min(dur, frames.length / fps), out = [];
+  for (let i = 0; i < var_.length; i++) {
+    if (!var_[i]) continue;
+    let j = i; while (j + 1 < var_.length && var_[j + 1]) j++;
+    const a = Math.max(0, i / fps - VAXT.pay), e = Math.min(son, (j + 1) / fps + VAXT.pay);
+    if (out.length && a - out.at(-1)[1] < VAXT.birles) out.at(-1)[1] = e; else out.push([a, e]);
+    i = j;
+  }
+  return out.map(([a, e]) => [Math.round(a * 100) / 100, Math.round(e * 100) / 100]);
+}
+// Kəsilmiş klipin anı → orijinal klipin anı (vaxtXeritesi-nin tərsi): t-dən əvvəlki kəsimlərin uzunluğu əlavə olunur.
+function vaxtGeri(araliq) {
+  const ks = [...araliq].sort((a, b) => a.bas - b.bas);
+  return t => { let x = t; for (const k of ks) { if (x >= k.bas) x += k.son - k.bas; else break; } return Math.round(x * 100) / 100; };
+}
+// Örtüyün vaxt aralıqları kəsilmiş klipdə (vaxtXeritesi): kəsimin içinə düşən uc kəsimin yerinə çəkilir; boş qalan aralıq düşür.
+function vaxtSurusdur(vaxt, araliq) {
+  const xt = vaxtXeritesi(araliq);
+  const x = t => { const v = xt(t); if (v != null) return v; const k = araliq.find(k => t > k.bas && t < k.son); return xt(k.bas); };
+  return vaxt.map(([a, e]) => [x(a), x(e)]).filter(([a, e]) => e - a > 0.05);
+}
+
 // Yad yazılar → { sil (əlavə qutularla), kes: [{ bas, son, metn }], izah } və ya { redd }.
 async function duzelt({ file, dur, yad, sil = [], uzler = [], planAt, env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {} }) {
-  const yeni = [...sil], kes = [], izah = [];
+  const yeni = [...sil], kes = [], izah = [], vaxtli = [];
   for (const g of yadQruplari(yad)) {
     const qutu = g.items.find(i => i.qutu)?.qutu || null;
+    // Ekran/şou qrafikası: yazı plan dəyişəndən sonra eyni yerdə yenidən görünür (≥ 2 ayrı aralıq) — kəsilmir, göründüyü anlarda örtülür.
+    {
+      const qs0 = g.items.map(i => i.qutu || menbeQutu(i.box, planAt(i.t))).filter(Boolean);
+      if (qs0.length) {
+        const q0 = { x0: Math.min(...qs0.map(b => b.x0)), y0: Math.min(...qs0.map(b => b.y0)), x1: Math.max(...qs0.map(b => b.x1)), y1: Math.max(...qs0.map(b => b.y1)) };
+        const vx = (deps.qutuVaxtlari || qutuVaxtlari)(file, q0, g.kadrlar[0], { dur, deps });
+        if (vx.length >= 2) {
+          vaxtli.push({ ...q0, tip: q0.x1 - q0.x0 >= 0.6 ? "zolaq" : "yazi", yazi: g.metn.slice(0, 60), vaxt: vx });
+          izah.push(`«${g.metn.slice(0, 40)}» plan dəyişəndən sonra yenə görünür (ekran, şou qrafikası) — göründüyü anlarda örtülür: ${vx.map(([a, e]) => `${a.toFixed(1)}–${e.toFixed(1)} s`).join(", ")}`);
+          continue;
+        }
+      }
+    }
     // Statik: ən azı iki kadrda və aralarında KES.maxS-dən çox (sıx yoxlamada yaxın iki kadr keçici kart ola bilər — aralığı yoxlanır).
     let statikdir = g.kadrlar.length >= 2 && !qutu && g.kadrlar.at(-1) - g.kadrlar[0] > KES.maxS;
     if (!statikdir) {
@@ -744,9 +808,13 @@ async function duzelt({ file, dur, yad, sil = [], uzler = [], planAt, env = proc
   }
   const d = qerar(yeni, uzler);
   if (d.redd) return { redd: `örtülə bilmir: ${d.redd}` };
+  // Vaxtlı örtük yalnız yazının göründüyü anlardadır (o anların kadrı yazının oxunduğu kadra bənzəyir — üz orada deyil): üz yoxlaması
+  // tətbiq olunmur, ölçü yoxlaması (kadrın böyük hissəsi, mərkəzdə) qalır.
+  const dv = qerar(vaxtli, []);
+  if (dv.redd) return { redd: `örtülə bilmir: ${dv.redd}` };
   const kesSum = kes.reduce((s, k) => s + (k.son - k.bas), 0);
   if (kesSum > dur * 0.5) return { redd: `kəsiləcək ${kesSum.toFixed(1)} s — klipin yarısından çoxu` };
-  return { sil: d.sil, kes: kes.sort((a, b) => a.bas - b.bas), izah: izah.join("; ") };
+  return { sil: [...d.sil, ...dv.sil], kes: kes.sort((a, b) => a.bas - b.bas), izah: izah.join("; ") };
 }
 // Kəsimin uclarını səs fasiləsinə çəkir (video-serhed.cjs serhed: birinci hissənin sonu, ikinci hissənin başı) — [{ bas, son }] → { araliq, sonme, giris } | { redd }.
 function kesSerhed(file, dur, kes, sozler, { enerjiFn } = {}) {
@@ -932,6 +1000,6 @@ async function main() {
   process.exitCode = 1;
 }
 
-module.exports = { cerceveSetri, kesikKadrlar, KESIK_TAPSIRIQ, sehneItir, qutuItir, onKadr, KES, menbeQutu, eyniYazi, yadQruplari, yaziAraligi, duzelt, kesSerhed, vaxtXeritesi, kesFayl, birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
+module.exports = { VAXT, bozKadrlar, qutuVaxtlari, vaxtSurusdur, vaxtGeri, enIfade, cerceveSetri, kesikKadrlar, KESIK_TAPSIRIQ, sehneItir, qutuItir, onKadr, KES, menbeQutu, eyniYazi, yadQruplari, yaziAraligi, duzelt, kesSerhed, vaxtXeritesi, kesFayl, birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
   OCR_PROMPT, YOXLA_OCR, assYazilar, tutusdur, qapiVaxtlari, qatla, sozler, yaxin, qaraDonmus, qaraHokm, QARA_PAY };
 if (require.main === module) main().catch(e => { console.error(`video-ortuk: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });

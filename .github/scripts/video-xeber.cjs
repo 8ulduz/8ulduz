@@ -850,7 +850,7 @@ function clipFilter(c, i) {
     // Kənar yumşaq (alfa kənardan YUMSAQ piksel içəri 0 → 255): düzbucaqlının sərt kənarı görünmür.
     // Filtr qrafında ifadənin içindəki vergül «\,» ilə qaçırılır.
     const F = require("./video-ortuk.cjs").YUMSAQ, alfa = `255*clip(min(min(X\\,W-1-X)\\,min(Y\\,H-1-Y))/${F}\\,0\\,1)`;
-    out += `;[${a}]split=2[${a}a][${a}b];[${a}b]crop=${q.w}:${q.h}:${q.x}:${q.y},boxblur=lr=${q.r}:lp=2:cr=${q.rc}:cp=2,format=yuva420p,geq=lum='lum(X\\,Y)':cb='cb(X\\,Y)':cr='cr(X\\,Y)':a='${alfa}'[${a}p];[${a}a][${a}p]overlay=${q.x}:${q.y}[y${i}_${k + 1}]`;
+    out += `;[${a}]split=2[${a}a][${a}b];[${a}b]crop=${q.w}:${q.h}:${q.x}:${q.y},boxblur=lr=${q.r}:lp=2:cr=${q.rc}:cp=2,format=yuva420p,geq=lum='lum(X\\,Y)':cb='cb(X\\,Y)':cr='cr(X\\,Y)':a='${alfa}'[${a}p];[${a}a][${a}p]overlay=${q.x}:${q.y}${q.en?.length ? `:enable='${require("./video-ortuk.cjs").enIfade(q.en)}'` : ""}[y${i}_${k + 1}]`;
   });
   return `${out};[y${i}_${c.yamaq.length}]setsar=1[c${i}]`;
 }
@@ -860,6 +860,13 @@ function clipFilter(c, i) {
 function ortukKlip(c, ortuk, p) {
   const VO = require("./video-ortuk.cjs"), blokUst = p ? blok(p).fadeTop : H;
   if (c.tamEn && p && !(c.blokUst > 0)) c = { ...c, blokUst };   // tam en kadrı blokun üstündə (tamEnXerite)
+  // Vaxtlı örtük (video-ortuk.cjs qutuVaxtlari; b.vaxt — mənbə saniyələri): bu kadrın (ss, d) yerli vaxtına çevrilir (en); kadra düşməyən düşür.
+  const ss = Number(c.ss) || 0, dd = Number(c.d) || 0;
+  ortuk = { ...ortuk, sil: (ortuk.sil || []).map(b => {
+    if (!Array.isArray(b.vaxt)) return b;
+    const en = b.vaxt.map(([a, e]) => [Math.max(0, a - ss), e - ss]).filter(([a, e]) => e > 0 && (!dd || a < dd));
+    return en.length ? { ...b, en } : null;
+  }).filter(Boolean) };
   const wide = fitsWide(c);
   // Örtükdən yayınan kəsim yeri (kesmeYeri) üzü kəsirsə üzə görə yer qalır (uzKesim); tam en kadrında yer yoxdur.
   let cx = c.cx;
