@@ -25,7 +25,7 @@ const cavab = (body, { status = 200, etag = "", location = "" } = {}) => ({ ok: 
 function api(isler, asked = []) {
   return async (url, o = {}) => {
     asked.push(`${o.method || "GET"} ${url}`);
-    if (/\/runs\?branch=main&status=in_progress/.test(url)) return cavab({ workflow_runs: Object.keys(isler).map(id => ({ id: Number(id), event: "workflow_dispatch" })) });
+    if (/\/runs\?branch=main&per_page=100$/.test(url)) return cavab({ workflow_runs: Object.keys(isler).map(id => ({ id: Number(id), event: "workflow_dispatch", status: "in_progress" })) });
     const m = url.match(/\/runs\/(\d+)\/jobs/);
     if (m) return cavab({ jobs: [job(...isler[m[1]])] });
     throw new Error(`gözlənilməz ${url}`);
@@ -82,7 +82,7 @@ test("növbə: the waiting run polls only the picker's steps (ETag — an unchan
   assert.equal(res.ok, true);
   assert.equal(res.s, 20, "4 addım × 5 s");
   assert.equal(res.secen, "400", "gözlənən seçən: keşdəki vəziyyət onunku olmalıdır");
-  const picker = asked.filter(s => /runs\/400\/jobs/.test(s)).length, list = asked.filter(s => /status=in_progress/.test(s)).length;
+  const picker = asked.filter(s => /runs\/400\/jobs/.test(s)).length, list = asked.filter(s => /runs\?branch=main&per_page=100$/.test(s)).length;
   assert.equal(list, 2, "bütün növbə yalnız əvvəl və seçən saxlayanda");
   assert.ok(picker >= 4, "aradakı yoxlamalar yalnız seçənin addımlarıdır");
   // Başqa gözləyən öndədirsə (yarış) — bu iş heç nə etmir; seçən vaxtında bitirməsə də.
@@ -100,8 +100,8 @@ test("növbə: the picker starts the next run itself (dispatch on main) unless a
   const asked = [];
   const f = yeni => async (url, o = {}) => {
     asked.push(`${o.method || "GET"} ${url}`);
-    if (/status=queued/.test(url)) return cavab({ workflow_runs: yeni ? [{ id: 501, event: "workflow_dispatch" }] : [] });
-    if (/status=in_progress/.test(url)) return cavab({ workflow_runs: [{ id: 500, event: "schedule" }, { id: 499, event: "workflow_dispatch" }] });
+    if (/runs\?branch=main&per_page=100$/.test(url)) return cavab({ workflow_runs: [...(yeni ? [{ id: 501, event: "workflow_dispatch", status: "queued" }] : []),
+      { id: 500, event: "schedule", status: "in_progress" }, { id: 499, event: "workflow_dispatch", status: "in_progress" }, { id: 498, event: "workflow_dispatch", status: "completed" }] });
     if (/dispatches$/.test(url)) { assert.equal(o.method, "POST"); assert.deepEqual(JSON.parse(o.body), { ref: "main" }); return cavab(null, { status: 204 }); }
     throw new Error(url);
   };

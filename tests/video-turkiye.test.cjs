@@ -74,7 +74,7 @@ test("Türkiyə payı: every path goes through ortukluSec — the check runs bef
   assert.match(sv, /\.\.\.\(x\.turkiye \? \{ tr: 1 \} : \{\}\) \};/, "pn.tr");
   // Sec-in bütün çağırışları ortukluSec-dəndir (main).
   const main = sv.slice(sv.indexOf('if (cmd === "sec") {'), sv.indexOf('if (cmd === "real") {'));
-  assert.ok(main.includes("x = await ortukluSec(args") && !/await sec\(/.test(main));
+  assert.ok(main.includes("x = tq.ok ? await ortukluSec(args") && !/await sec\(/.test(main));
   const wf = read(".github/workflows/sosial-video.yml");
   for (const p of [".github/scripts/video-turkiye.cjs", ".github/video-turkiye.json"]) assert.equal(wf.split(p).length, 3, `${p}: sparse-checkout və PR yolu`);
   assert.match(wf, /VIDEO_TURKIYE_GUNDE: \$\{\{ vars\.VIDEO_TURKIYE_GUNDE \}\}/);
