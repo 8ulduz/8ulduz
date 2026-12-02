@@ -16,7 +16,7 @@ jobs:
       - name: Ölç
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          PUA: https://vod5tv.cdnvideo.ru/shared/files/202612/1_2789691.mp4
+          RACHEL: https://video.twimg.com/amplify_video/2127456784017436672/vid/avc1/640x360/oTJG7KuZ4gNmQZQJ.mp4?tag=29
         run: node .github/olc/gerb.cjs
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         if: always()
