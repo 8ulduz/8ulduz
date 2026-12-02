@@ -23,8 +23,8 @@ test("üz: faces that do not fit (two people, a wide shot) — no crop, the full
   const genis = { file: "k.mp4", w: 1920, h: 1080, cx: 0.5 }, iki = [{ x0: 0.1, y0: 0.2, x1: 0.2, y1: 0.4 }, { x0: 0.8, y0: 0.2, x1: 0.9, y1: 0.4 }];
   const q = V.uzKesim(genis, iki);
   assert.equal(q.tamEn, true, q.uzSebeb);
-  assert.equal(V.uzKesim(genis, []), null, "üz yoxdur — hərəkətə görə (əvvəlki kimi)");
-  assert.equal(V.uzKesim(genis, null), null, "üzlər bilinmir — əvvəlki kimi");
+  assert.equal(V.uzKesim(genis, []), null, "üz yoxdur — uzKesim pəncərə vermir (cerceve: tam en, video-cerceve.test.cjs)");
+  assert.equal(V.uzKesim(genis, null), null, "üzlər bilinmir — uzKesim pəncərə vermir (cerceve: tam en)");
   assert.equal(V.uzKesim({ file: "v.mp4", w: 720, h: 1280 }, iki), null, "şaquli klip kəsilmir");
   const m = V.tamEnXerite(genis);
   assert.deepEqual([m.sx, m.sy, m.ox, m.oy], [1080, 608, 0, -656], "kadr enində, şaquli ortada");

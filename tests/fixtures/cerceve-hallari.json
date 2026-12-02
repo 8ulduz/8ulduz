@@ -1,0 +1,48 @@
+{
+ "qeyd": "Sahibin şikayət etdiyi real kəsim halları (koordinator, 2026-12-02: «bu dəfə elə et təkrarlanmasın düzəltdiyin səhvlər»). ortuk — həmin işin artefaktındakı xeber.json-dan olduğu kimi. Bu dəst yumşaldılmır: gözlənən nəticəni yalnız sahibin açıq qərarı dəyişə bilər.",
+ "hallar": [
+  {
+   "ad": "Dünyanın ən uca qadını (Rümeysa Gelgi)",
+   "tarix": "2026-12-01",
+   "is": 46622276694,
+   "sikayet": "«videoda insanın üzünün yarısı görünür. Belə video olar?»",
+   "menbe": "@bpthaber (X)",
+   "olcu": [[540, 540]],
+   "olcu_qeyd": "mənbənin URL-i: .../vid/avc1/540x540/...",
+   "ortuk": {"sil": [{"x0": 0.29, "y0": 0.72, "x1": 0.51, "y1": 1, "tip": "loqo", "hereketli": false, "yazi": "İHA"}, {"x0": 0.44, "y0": 0.88, "x1": 0.55, "y1": 0.94, "tip": "su_nisani", "hereketli": false, "yazi": "BPT"}], "uzler": [{"x0": 0.35, "y0": 0.55, "x1": 0.77, "y1": 0.65}]},
+   "kohne_fokus": 0.75,
+   "gozle": "kesim_uz_tam",
+   "gozle_izah": "üz (x 0,35–0,77) 9:16 pəncərəyə sığır — kəsimə icazə var, pəncərə üzü kənar ehtiyatı ilə TAM içinə alır; örtük üçün böyütmə üzü kəsmir"
+  },
+  {
+   "ad": "Bahar Muradova",
+   "tarix": "2026-12-02",
+   "is": 46853559973,
+   "reel": "DgcTFGNhybk",
+   "sikayet": "«kadrda hər şey yarım düşür» — pəncərə 40 s boyu boş divara baxdı, danışan 22–26 s-də sağ kənarda yarım üzlə",
+   "menbe": "Bizim.Media",
+   "olcu": [[1920, 1080], [1280, 720], [1440, 1080], [1080, 1080]],
+   "olcu_qeyd": "mənbənin ölçüsü jurnalda yazılmayıb — üfüqi/kvadrat ölçülərin hamısında yoxlanır",
+   "ortuk": {"sil": [{"x0": 0.52, "y0": 0.62, "x1": 0.66, "y1": 0.91, "tip": "loqo", "hereketli": false, "yazi": "BİZİM MEDIA", "kadrlar": [1, 2, 3, 4, 5, 6]}], "uzler": []},
+   "kohne_fokus": 0.8,
+   "gozle": "tam_en",
+   "gozle_izah": "tapma üz tapmadı — əsas obyekt bilinmir, kəsim yoxdur"
+  },
+  {
+   "ad": "PUA (5-tv)",
+   "tarix": "2026-12-02",
+   "is": 46846633403,
+   "reel": "DgcRLRUBRwA",
+   "sikayet": "«kadrda hər şey yarım düşür» — pəncərə ortadakı «50» gerbinə baxdı, dronlar kənarda yarı kəsildi",
+   "menbe": "5-tv.ru",
+   "olcu": [[1920, 1080], [1280, 720], [1440, 1080], [1080, 1080]],
+   "olcu_qeyd": "mənbənin ölçüsü jurnalda yazılmayıb — üfüqi/kvadrat ölçülərin hamısında yoxlanır",
+   "ortuk": {"sil": [{"x0": 0.897, "y0": 0.075, "x1": 0.947, "y1": 0.155, "tip": "loqo", "hereketli": false, "yazi": "5", "kadrlar": [1, 2, 3, 4, 5, 6]}, {"x0": 0.048, "y0": 0.778, "x1": 0.948, "y1": 0.957, "tip": "zolaq", "hereketli": false, "yazi": "РАСЧЕТЫ ВАРЯГА СБИЛИ ДРО", "kadrlar": [2, 3, 4, 5, 6], "zolaq": true}], "uzler": []},
+   "kohne_fokus": 0.5,
+   "gozle": "tam_en",
+   "gozle_izah": "tapma üz tapmadı — kəsim yoxdur; ortadakı böyük gerb tapmada su_nisani kimi gəlsə klip getmir (gerb halı)",
+   "gerb": {"tip": "su_nisani", "x0": 0.3, "y0": 0.15, "x1": 0.7, "y1": 0.85, "hereketli": false, "yazi": "50"},
+   "gerb_gozle": "klip_getmir"
+  }
+ ]
+}

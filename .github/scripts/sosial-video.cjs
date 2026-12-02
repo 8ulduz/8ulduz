@@ -1141,11 +1141,17 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
         // Montajdan əvvəlki yoxlama hər klipdə, tapma «yoxdur» desə də: tapma ərəb altyazısını görməmişdi, son qapı OCR ilə tapdı və
         // pəncərə boş keçdi, namizəd yandı (Misir, iş 46277527771; dil-keyfiyyeti qeydi, 2026-11-29). Qiyməti 3 kadrlıq bir OCR sorğusudur.
         if (olcu && env.VIDEO_ON_YOXLA !== "0") {
+          // Hər yoxlama anının çərçivəsi montajdakı kimi (VX.cerceve; koordinator, 2026-12-02): üz 9:16 pəncərəyə tam sığırsa kəsim (yeri
+          // focusOf — t ətrafındakı 4 s-in hərəkəti; iş 46712808036, TMZ), yoxsa tam en — kadr kəsilmir.
+          const prep = VX.prepare(j, { footage: true }), uzR = Array.isArray(r.uzler) ? r.uzler : null;
+          const kadrPlan = (f, sil, t) => {
+            const c = { file: f, w: olcu.w, h: olcu.h, cx: 0.5, d: 1 };
+            const cx = t != null && VX.uzSigir(c, uzR) ? VX.focusOf({ ...c, ss: Math.max(0, t - 2), d: 4 }) : 0.5;
+            return VX.ortukKlip(VX.cerceve({ ...c, cx }, uzR), { sil }, prep);
+          };
           let plan = null;
-          try { plan = VX.ortukKlip({ file, w: olcu.w, h: olcu.h, cx: 0.5, d: 1 }, { sil: r.sil }, VX.prepare(j, { footage: true })); } catch {}
-          // Hər yoxlama anının kəsimi montajdakı kimi (focusOf — ağıllı kəsim; iş 46712808036, TMZ): ortadan kəsilmiş kadr kənardakı yazını görmür.
-          const prep = VX.prepare(j, { footage: true });
-          const planOf = t => VX.ortukKlip({ file, w: olcu.w, h: olcu.h, cx: VX.focusOf({ file, w: olcu.w, h: olcu.h, ss: Math.max(0, t - 2), d: 4 }), d: 1 }, { sil: r.sil }, prep);
+          try { plan = kadrPlan(file, r.sil); } catch {}
+          const planOf = t => kadrPlan(file, r.sil, t);
           let g = plan ? await onFn(file, plan, olcu.dur, { env, log, tam, planOf }) : { gecmir: "plan qurulmadı — yoxlanmadı" };
           // Örtmək və ya kəsmək (koordinator, 2026-12-01; sahib: yad yazı «ört və ya sil»): statik yazı silinəcəklərə əlavə olunur, keçici
           // kart klipdən kəsilib çıxarılır (video-ortuk.cjs duzelt), sonra yoxlama bir də. Alınmasa klip əvvəlki kimi götürülmür.
@@ -1173,9 +1179,8 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
             if (d.redd) log(`video: yad örtük — örtmək/kəsmək alınmadı: ${d.redd}`);
             else {
               const f2 = araliq ? kesik : file, dur2 = Math.round((olcu.dur - (araliq || []).reduce((s, k) => s + k.son - k.bas, 0)) * 100) / 100;
-              const p2 = VX.ortukKlip({ file: f2, w: olcu.w, h: olcu.h, cx: 0.5, d: 1 }, { sil: d.sil }, prep);
-              const g2 = await onFn(f2, p2, dur2, { env, log, tam,
-                planOf: t => VX.ortukKlip({ file: f2, w: olcu.w, h: olcu.h, cx: VX.focusOf({ file: f2, w: olcu.w, h: olcu.h, ss: Math.max(0, t - 2), d: 4 }), d: 1 }, { sil: d.sil }, prep) });
+              const p2 = kadrPlan(f2, d.sil);
+              const g2 = await onFn(f2, p2, dur2, { env, log, tam, planOf: t => kadrPlan(f2, d.sil, t) });
               if (g2.ok) {
                 const kesilen = araliq ? araliq.map(k => `${k.bas.toFixed(1)}–${k.son.toFixed(1)} s`).join(", ") : "";
                 log(`video: yad örtük — ${d.izah}${kesilen ? `; klipdən kəsildi: ${kesilen} (səs fasiləsində)` : ""}; təkrar yoxlama keçdi`);
@@ -1203,7 +1208,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
             else {
               r.sil = k.sil; j.ortuk = { ...j.ortuk, sil: k.sil }; fs.writeFileSync(xf, JSON.stringify(j, null, 1));
               log(`video: yad örtük — keçici örtük (${kecYad.map(y => `«${y.metn.slice(0, 30)}» ${y.t} s`).join(", ")}) kəsilmədi: klip boyu təmizlənir`);
-              try { plan = VX.ortukKlip({ file, w: olcu.w, h: olcu.h, cx: 0.5, d: 1 }, { sil: r.sil }, prep); } catch {}
+              try { plan = kadrPlan(file, r.sil); } catch {}
               g = plan ? await onFn(file, plan, olcu.dur, { env, log, tam, planOf }) : { gecmir: "plan qurulmadı — yoxlanmadı" };
             }
           }

@@ -985,6 +985,24 @@ Düzəlişlər:
 - «8»-dən sonra öz çəkdiyimiz vektor kompas: ağ halqa, ağ dördbucaqlı ulduz, narıncı şimal ucu (`KOMPAS`, `kompasli`). Kənar şəkil yoxdur.
 - Hava və başqa növlərin vədi dəyişməyib.
 
+## Çərçivə: üfüqi klip tam endə, kəsim yalnız üz sığanda (koordinator, 2026-12-02)
+
+Sahib iki videonu Instagram-dan sildi: «kadrda hər şey yarım düşür… bəs düzəlmişdi bu məsələ?»
+
+- **Bahar Muradova** (iş 46853559973, Bizim.Media). Tapma «üzlər: yoxdur» dedi. Ağıllı kəsim 40 s boyu boş divara və müxbirin telefonuna baxdı, danışan sağ kənarda yarım üzlə göründü.
+- **PUA** (iş 46846633403, 5-tv.ru). Pəncərə ortadakı böyük «50» gerbinə baxdı, dronlar kənarlarda yarı kəsildi.
+
+Qayda (`video-xeber.cjs` `cerceve`; bütün yollar — öz görüntülü xəbər, dünya, X, hesab, sahibin növbəsi — eyni montajdan keçir):
+
+- Üfüqi və kvadrat klipin standartı **tam endir**: kadr enində ortada, yuxarısı və aşağısı onun bulanıq nüsxəsi.
+- 9:16 kəsimə yalnız bir halda icazə var: tapmanın üz qutusu (bütün yoxlama kadrlarında üzün tutduğu sahə) pəncərəyə kənar ehtiyatı ilə tam sığır (`uzKesim`). Pəncərənin yeri o zaman hərəkətə görə seçilir (`focusOf`), üz pəncərədən çıxmır.
+- Üz yoxdursa, bilinmirsə (tapma işləməyib, montajın başqa klipi) və ya sığmırsa — kəsim yoxdur, tam en.
+- Montajdan əvvəlki yoxlama eyni çərçivəni görür (`sosial-video.cjs` `kadrPlan`).
+- Son qapı: kəsilmiş kadrı olan videoda (`video.json` `kesilen` > 0) eyni OCR sorğusu hər kadr üçün `kesik` soruşur — üz/baş və ya əsas obyekt videonun sol/sağ kənarı ilə yarıya bölünübsə video getmir. Tam en videosunda kənar mənbənin öz kənarıdır, bu hökm yoxdur.
+- Kadrın ortasını tutan böyük yarımşəffaf gerb, emblem və ya rəqəm su nişanıdır (tapma və son qapının OCR tapşırığında adı çəkilir). Belə qutu təmizlənmir (`qerar`: kadrın > 12%-i) — klip getmir.
+- Jurnal: «video: çərçivə — kadr kəsilmir, tam en (bulanıq fon): kadrda üz yoxdur — əsas obyekt bilinmir»; yekun sətirdə «N kadr tam en» / «N kadr kəsildi (üz pəncərədə)».
+- Test: `tests/video-cerceve.test.cjs` (hər iki iş tam en ilə çıxır).
+
 ## Düzüm: blok aşağıda, mənbə sətri yoxdur, kompas gülü (sahib, 2026-11-29)
 
 **Mənbə sətri.** Sahibin sözləri: «mənbə sətri lazımdırmı? bizdən başqa heç bir hesabda olmur». Risk soruşulanda (loqosu silinmiş videoda müəllif adı da olmasa, şikayətdə müdafiə zəifdir) cavabı: «şikayət olsa baxarıq. hələ lazım deyil» → «heç harda saxlama». Bu qərar 2026-11-26-nın «mənbə göstərilməklə» qeydini videolar üçün əvəz edir.
