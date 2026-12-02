@@ -101,3 +101,20 @@ test("tam: overlay finding, the pre-montage check and the render are wired to th
   assert.ok(uzun.at(-1) >= 90, "klipin sonuna yaxın");
   assert.equal(VO.qapiVaxtlari({ duration: 56.2, outroAt: 52.6, cover_s: 0.3 }, []).length, 5);
 });
+
+// Son format yoxlaması (sosial-video.yml «Videonu yoxla»): bütöv klip TAM_MAX_S-dək keçir, qalan video 60 s-dək (iş 46858811363,
+// Ms. Rachel — 71,6 s-lik bütöv klip «müddət» ilə dayandı). Yoxlamanın öz kodu iş axınındadır: həmin sətir burada işlədilir.
+test("tam: the final format check lets a whole clip run to TAM_MAX_S; every other video stays ≤ 60 s", () => {
+  const yml = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "sosial-video.yml"), "utf8");
+  const a = yml.match(/^ *const maxS = .*$/m), b = yml.match(/^ *if \(!\(m\.duration >= 8 && m\.duration <= maxS\)\) .*$/m);
+  assert.ok(a && b, "«Videonu yoxla» addımında müddət həddi");
+  const yoxla = new Function("m", "require", `const bad = [];\n${a[0]}\n${b[0]}\nreturn bad;`);
+  const req = p => require(path.join(__dirname, "..", p));
+  assert.equal(V.TAM_MAX_S, 120);
+  assert.deepEqual(yoxla({ tam: true, duration: 71.6 }, req), [], "Rachel: 71,6 s bütöv klip keçir");
+  assert.deepEqual(yoxla({ tam: true, duration: 120 }, req), []);
+  assert.match(yoxla({ tam: true, duration: 120.4 }, req)[0], /müddət 120\.4 \(hədd 120 s\)/);
+  assert.match(yoxla({ duration: 71.6 }, req)[0], /müddət 71\.6 \(hədd 60 s\)/, "bütöv olmayan video 60 s-dən uzun getmir");
+  assert.match(yoxla({ tam: "1", duration: 71.6 }, req)[0], /hədd 60 s/, "yalnız tam: true");
+  assert.match(yoxla({ tam: true, duration: 6 }, req)[0], /müddət 6/);
+});
