@@ -1144,11 +1144,13 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           // Hər yoxlama anının çərçivəsi montajdakı kimi (VX.cerceve; koordinator, 2026-12-02): üz 9:16 pəncərəyə tam sığırsa kəsim (yeri
           // focusOf — t ətrafındakı 4 s-in hərəkəti; iş 46712808036, TMZ), yoxsa tam en — kadr kəsilmir.
           const prep = VX.prepare(j, { footage: true }), uzR = Array.isArray(r.uzler) ? r.uzler : null;
+          // Plan dəyişməsi (VX.planDeyisir): üz varsa və klipdə kəsim varsa montaj kimi tam en.
+          const planN = uzR?.length ? VX.planDeyisir(file) : 0;
           const kadrPlan = (f, sil, t) => {
             // ss: yoxlama anı — vaxtlı örtük (video-ortuk.cjs qutuVaxtlari) o anda aktivdirsə kadrda görünür.
             const c = { file: f, w: olcu.w, h: olcu.h, cx: 0.5, d: 1, ...(t != null ? { ss: t } : {}) };
-            const cx = t != null && VX.uzSigir(c, uzR) ? VX.focusOf({ ...c, ss: Math.max(0, t - 2), d: 4 }) : 0.5;
-            return VX.ortukKlip(VX.cerceve({ ...c, cx }, uzR), { sil }, prep);
+            const cx = t != null && VX.uzSigir(c, uzR, { plan: planN }) ? VX.focusOf({ ...c, ss: Math.max(0, t - 2), d: 4 }) : 0.5;
+            return VX.ortukKlip(VX.cerceve({ ...c, cx }, uzR, { plan: planN }), { sil }, prep);
           };
           let plan = null;
           try { plan = kadrPlan(file, r.sil); } catch {}
