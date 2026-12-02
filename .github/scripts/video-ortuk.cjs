@@ -772,10 +772,10 @@ async function duzelt({ file, dur, yad, sil = [], uzler = [], planAt, env = proc
   for (const g of yadQruplari(yad)) {
     const qutu = g.items.find(i => i.qutu)?.qutu || null;
     // Ekran/şou qrafikası: yazı plan dəyişəndən sonra eyni yerdə yenidən görünür (≥ 2 ayrı aralıq) — kəsilmir, göründüyü anlarda örtülür.
+    const qs0 = g.items.map(i => i.qutu || menbeQutu(i.box, planAt(i.t))).filter(Boolean);
+    const q0 = qs0.length ? { x0: Math.min(...qs0.map(b => b.x0)), y0: Math.min(...qs0.map(b => b.y0)), x1: Math.max(...qs0.map(b => b.x1)), y1: Math.max(...qs0.map(b => b.y1)) } : null;
     {
-      const qs0 = g.items.map(i => i.qutu || menbeQutu(i.box, planAt(i.t))).filter(Boolean);
-      if (qs0.length) {
-        const q0 = { x0: Math.min(...qs0.map(b => b.x0)), y0: Math.min(...qs0.map(b => b.y0)), x1: Math.max(...qs0.map(b => b.x1)), y1: Math.max(...qs0.map(b => b.y1)) };
+      if (q0) {
         const vx = (deps.qutuVaxtlari || qutuVaxtlari)(file, q0, g.kadrlar[0], { dur, deps });
         if (vx.length >= 2) {
           vaxtli.push({ ...q0, tip: q0.x1 - q0.x0 >= 0.6 ? "zolaq" : "yazi", yazi: g.metn.slice(0, 60), vaxt: vx });
@@ -787,7 +787,9 @@ async function duzelt({ file, dur, yad, sil = [], uzler = [], planAt, env = proc
     // Statik: ən azı iki kadrda və aralarında KES.maxS-dən çox (sıx yoxlamada yaxın iki kadr keçici kart ola bilər — aralığı yoxlanır).
     let statikdir = g.kadrlar.length >= 2 && !qutu && g.kadrlar.at(-1) - g.kadrlar[0] > KES.maxS;
     if (!statikdir) {
-      const r = await yaziAraligi(file, g.metn, g.kadrlar[0], dur, { planAt, env, fetch: f, log, deps, qutu });
+      // Sıx OCR yazını mətnlə VƏ YA yerlə tapır (iş 46890121897: OCR kartı «ZO» kimi yarımçıq oxudu, sıx kadrlarda mətn tutmadı): OCR-un
+      // qutusundan gələn yer (q0) da verilir. «Səhnə» hökmü (bos) yalnız tapmanın öz qutusu ilədir — OCR-un yeri ilə boş qalsa rədd qalır.
+      const r = await yaziAraligi(file, g.metn, g.kadrlar[0], dur, { planAt, env, fetch: f, log, deps, qutu: qutu || q0 });
       // Tapmanın keçici qutusu (qutu) sıx kadrlarda yad yazı kimi oxunmur — səhnə yazısıdır (iş 46711079206: studiyanın ekranı «HASAN
       // MINHAJ DOESN'T KNOW» geniş planda, OCR sehne: true), örtük deyil; son qapı yenə yoxlayır.
       if (r.bos && qutu) { izah.push(`«${g.metn.slice(0, 40)}» — yaxın kadrlarda yad yazı kimi oxunmadı (səhnə), örtük sayılmadı`); continue; }

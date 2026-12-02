@@ -126,3 +126,24 @@ test("ekran: the final gate's face geometry ignores a timed cover (only on scree
   assert.equal(butov.status, 1);
   assert.match(butov.stdout, /təmizləmə yaması üzün üstündədir/, "klip boyu yamaq üzün üstündədirsə yenə getmir");
 });
+
+test("ekran: a card read as a fragment («ZO») is still found by its place in the dense OCR and cut (iş 46890121897)", async () => {
+  // Kart (ZOHRAN …) çıxış kadrının aşağı-solunda; OCR birinci dəfə yalnız «ZO» oxudu, sıx kadrlarda tam adını oxuyur.
+  const kart = [820, 60, 880, 420];
+  let soruldu = 0;
+  const kadrSor = async (prompt, jpg) => {
+    soruldu++;
+    // cek x-i bufer kimi qaytarır: 28–29,5 s-də kart var.
+    return { j: { kadrlar: jpg.map((b, i) => { const x = Number(String(b)); return { kadr: i + 1, yazilar: x >= 28 && x <= 29.5 ? [{ metn: "ZOHRAN THE NEW CITY WE NEED TO TALK ABOUT", box: kart, sehne: false }] : [] }; }) } };
+  };
+  const d = await VO.duzelt({ file: "k.mp4", dur: 74.3, yad: [{ metn: "ZO", t: 28.5, kadr: 15, box: kart }], sil: [], uzler: [], planAt: () => plan,
+    deps: { boz: () => null, cek: x => Buffer.from(String(x)), kadrSor } });
+  assert.equal(d.redd, undefined, d.redd);
+  assert.equal(d.kes.length, 1, JSON.stringify(d));
+  assert.ok(d.kes[0].bas <= 28 && d.kes[0].son >= 29.5, JSON.stringify(d.kes));
+  assert.ok(soruldu >= 1);
+  // Yerində də heç nə oxunmursa — rədd qalır (səhnə sayılmır: OCR-un yeri tapmanın qutusu deyil).
+  const bos = await VO.duzelt({ file: "k.mp4", dur: 74.3, yad: [{ metn: "ZO", t: 28.5, kadr: 15, box: kart }], sil: [], uzler: [], planAt: () => plan,
+    deps: { boz: () => null, cek: x => Buffer.from(String(x)), kadrSor: async (p, jpg) => ({ j: { kadrlar: jpg.map((_, i) => ({ kadr: i + 1, yazilar: [] })) } }) } });
+  assert.match(bos.redd, /yazı yaxın kadrlarda oxunmadı/);
+});
