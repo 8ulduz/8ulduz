@@ -739,7 +739,11 @@ function shotPlan(clips, tl) {
     return { ...c, d, ss };
   });
 }
-const fitsWide = c => c.w > 0 && c.h > 0 && c.w / c.h > KLIP_SAQULI;
+// Şaquli klip yalnız 9:16-ya yaxın olanda (koordinator, 2026-12-02; iş 46874390825 — 480×600 (4:5) klip «şaquli» sayıldı, 9:16-ya
+// doldurulanda enin ~30%-i kəsildi, gəminin kənarları kadrdan çıxdı): w/h ≤ KLIP_SAQULI_HEDD — kadrı doldurur (kəsim ən çox ~6%); 4:5, 3:4,
+// kvadrat və üfüqi klip çərçivə qaydasına düşür (cerceve: tam en, kəsim yalnız üz sığanda). Şəkillərin hərəkəti KLIP_SAQULI ilə qalır.
+const KLIP_SAQULI_HEDD = 0.6;
+const fitsWide = c => c.w > 0 && c.h > 0 && c.w / c.h > KLIP_SAQULI_HEDD;
 
 // Ağıllı kəsim (auto-reframe): klipin kiçik boz nüsxəsində (fw×fh, ardıcıl kadrlar) hər sütunun «enerjisi» — iki kadr arasındakı fərq
 // (hərəkət) və qonşu nöqtələrin fərqi (detal: bina, adam, yazı; boş göy və divar azdır). 9:16 pəncərə (eni frac) enerjinin ən çox olduğu
@@ -817,10 +821,24 @@ const uzSigir = (c, uzler) => { if (!fitsWide(c) || !Array.isArray(uzler) || !uz
 // Şaquli yeri (koordinator, 2026-12-02; Bahar Muradova önizləməsi, iş 46864691637 — kadr ortada idi, 656–1264, xəbər bloku aşağı üçdə
 // birini örtdü, mikrofon, əllər və sinə blokun altında qaldı): kadrın altı bizim blokun yuxarı sərhədinə (c.blokUst — blok().fadeTop,
 // tündləşmənin başlanğıcı) dirənir, yuxarıda qalan yer bulanıq fondur. Kadr blokun üstünə sığmırsa (çox hündür) və ya blok yoxdursa — ortada.
+// Kadr enində blokun üstünə sığmırsa (4:5, 3:4 — hündürlüyü blokUst-dən çoxdur) blokun üstündəki yerə kiçildilir: hündürlüyü blokUst,
+// eni nisbətlə, üfüqi ortada; yanları bulanıq fondur — kadr kəsilmir və blokun altında qalmır.
 function tamEnXerite(c) {
   const fh = Math.round(W * c.h / c.w / 2) * 2;
-  const ust = c.blokUst > 0 && fh <= c.blokUst ? c.blokUst - fh : Math.round((H - fh) / 2);
+  if (c.blokUst > 0 && fh > c.blokUst) {
+    const sy = Math.round(c.blokUst / 2) * 2, sx = Math.min(W, Math.round(sy * c.w / c.h / 2) * 2);
+    return { sx, sy, ox: -Math.round((W - sx) / 2), oy: -(c.blokUst - sy) };
+  }
+  const ust = c.blokUst > 0 ? c.blokUst - fh : Math.round((H - fh) / 2);
   return { sx: W, sy: fh, ox: 0, oy: -ust };
+}
+// Real kəsim faizi (jurnal, koordinator): mənbə kadrının çıxışda görünməyən payı — tam en 0; 9:16 pəncərə (enin kəsilən hissəsi); şaquli
+// klipin doldurulması (artıq en və ya hündürlük).
+function kesimFaizi(c) {
+  if (!(c?.w > 0 && c?.h > 0)) return 0;
+  const r = c.w / c.h, R = W / H;
+  if (c.tamEn) return 0;
+  return Math.round((r > R ? 1 - R / r : 1 - r / R) * 100);
 }
 // Üzlər xəritənin (m) kadrında tam görünürmü (kəsim, örtük üçün böyütmə).
 const uzlerGorunur = (m, uzler) => !Array.isArray(uzler) || uzler.every(u => u.x0 * m.sx - m.ox >= -2 && u.x1 * m.sx - m.ox <= W + 2 && u.y0 * m.sy - m.oy >= -2 && u.y1 * m.sy - m.oy <= H + 2);
@@ -835,7 +853,7 @@ function clipFilter(c, i) {
     // Tam en: kadr kəsilmir; fonda onun böyüdülmüş, bulanıq, bir az tünd nüsxəsi.
     const m = tamEnXerite(c);
     body = `${head},split=2[f${i}a][f${i}b];[f${i}b]scale=${W}:${H}:force_original_aspect_ratio=increase:flags=bicubic,crop=${W}:${H},boxblur=30:3,eq=brightness=-0.08[f${i}g];`
-      + `[f${i}a]scale=${W}:${m.sy}:flags=bicubic[f${i}o];[f${i}g][f${i}o]overlay=0:${-m.oy}${ort}`;
+      + `[f${i}a]scale=${m.sx}:${m.sy}:flags=bicubic[f${i}o];[f${i}g][f${i}o]overlay=${-m.ox}:${-m.oy}${ort}`;
   }
   else if (!fitsWide(c)) body = `${head},scale=${W}:${H}:force_original_aspect_ratio=increase:flags=bicubic,crop=${W}:${H}${ort}`;
   else {
@@ -1252,7 +1270,7 @@ async function render(a, out, opt = {}) {
       ...(sekiller.length ? { sekil: sekiller.length } : {}),
       ...(clips.length ? (shots => ({ goruntu: menbe, klip: new Set(shots.map(s => s.file)).size, kadr: shots.length, kesilen: shots.filter(s => fitsWide(s) && !cerceve(s, uzBilgi && s.file === uzBilgi.file ? uzBilgi.uzler : null).tamEn).length, tam_en: shots.filter(s => cerceve(s, uzBilgi && s.file === uzBilgi.file ? uzBilgi.uzler : null).tamEn).length }))(shotPlan(clips, tl)) : {}) };
     // Çərçivə (koordinator, 2026-12-02): rejim, səbəbi və mənbənin ölçüsü — son qapı (video-ortuk.cjs cerceveSetri) hökmü ilə bir sətirdə yazır.
-    if (mv) meta.cerceve = { rejim: !fitsWide(mv) ? "saquli" : meta.kesilen > 0 ? "kesim" : "tam_en", sebeb: fitsWide(mv) ? uzQerar?.uzSebeb || "" : "mənbə şaquli — kəsim lazım deyil", menbe: `${mv.w}×${mv.h}` };
+    if (mv) { const rejim = !fitsWide(mv) ? "saquli" : meta.kesilen > 0 ? "kesim" : "tam_en"; meta.cerceve = { rejim, sebeb: fitsWide(mv) ? uzQerar?.uzSebeb || "" : `mənbə 9:16-ya yaxındır (en/hündürlük ${(mv.w / mv.h).toFixed(2)} ≤ ${KLIP_SAQULI_HEDD}) — kadrı doldurur`, menbe: `${mv.w}×${mv.h}`, kesim_faiz: rejim === "tam_en" ? 0 : kesimFaizi(mv) }; }
     fs.writeFileSync(out.replace(/\.mp4$/i, "") + ".json", JSON.stringify(meta, null, 1));
     if (opt.keepAss) fs.copyFileSync(path.join(dir, "video.ass"), out.replace(/\.mp4$/i, "") + ".ass");
     if (tl.klipSon > 0) log(klipSetri(mv.dur, tl, pencere));
@@ -1263,7 +1281,7 @@ async function render(a, out, opt = {}) {
   }
 }
 
-module.exports = { cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { KLIP_SAQULI_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,
