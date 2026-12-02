@@ -545,7 +545,7 @@ Hər kadrda OXUNAN BÜTÜN yazıları ver — videonun üstünə sonradan qoyulm
 kanal və ya sayt adı, xəbər zolağı, reklam, sonluq yazıları. Bir yazı başqasının arxasında, altında və ya üst-üstədirsə — hər birini
 ayrıca ver. Yazını kadrda gördüyün kimi yaz (düzəltmədən, tərcüməsiz); bir neçə sətirlik altyazı bir yazıdır. Hansı yazının kimin
 olduğunu qərar vermə — hamısını ver. Hadisənin içindəki, kamera ilə çəkilmiş yazılar üçün "sehne": true — küçə lövhəsi, maşın
-nömrəsi, köynək, çəkilən əşyanın, cihazın və qablaşdırmanın üzərindəki marka və yazı, cihazın ekranında və ya divara
+nömrəsi, köynək, divardakı plakat, poster, afişa və rəsm, çəkilən əşyanın, cihazın və qablaşdırmanın üzərindəki marka və yazı, cihazın ekranında və ya divara
 salınan görüntüdə görünən menyu (səhnə yazısı kadrla birlikdə perspektivdə görünür, əşya ilə hərəkət edir). Videonun üstünə montajda
 qoyulan yazı (düz, kadrın kənarına bərkidilmiş) səhnə deyil. Studiyanın arxasındakı ekranda və ya monitorda göstərilən verilişin,
 şounun, kanalın adı və qrafikası da səhnə DEYİL — "sehne": false. Bulanıq sahədə oxunmayan izi yazma, oxunursa yaz. Videonun üstünə qoyulmuş

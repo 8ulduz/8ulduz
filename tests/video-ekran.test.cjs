@@ -169,3 +169,10 @@ test("ekran: the check marks only real tool failures with alet: true (no key, no
   assert.match(yad.gecmir, /^yad örtük qalıb/);
   assert.equal(yad.alet, undefined, "yad yazı alət xətası deyil");
 });
+
+test("ekran: OCR task — wall posters are the physical scene (pass), the studio screen's show graphics are not (iş 46896238736: «JURASSIC PARK» posteri)", () => {
+  for (const p of [VO.ON_PROMPT, VO.YOXLA_OCR]) {
+    assert.match(p, /divardakı plakat, poster, afişa və rəsm/);
+    assert.match(p, /Studiyanın arxasındakı ekranda və ya monitorda göstərilən verilişin,\s+şounun, kanalın adı və qrafikası da səhnə DEYİL/);
+  }
+});
