@@ -477,7 +477,9 @@ const xBasliq = c => S.cut((c.split(/(?<!(?:^|[\s(«"“])(?:Ms|Mr|Mrs|Dr|St|Jr|
 //      paylaşımın mətni + danışığın yazısından qurur. Hədlər eynidir (3 cümlə, rəqəm mənbədə, saytın qaydası, dil qapısı, kadr
 //      yoxlaması); danışıq da yoxdursa video əvvəlki kimi götürülmür. Söndürmək: VIDEO_YAZI=0.
 const FX_STATUS = (a, id) => `https://api.fxtwitter.com/${a}/status/${id}`;
-const X_ESLI_MIN = 25, X_ESLI_MAX = 1500, X_HED = { min: VS.SERH_MIN.simvol, max: 750, sentMin: VS.SERH_MIN.cumle, sentMax: 5 };
+// Cümlələr qapının saydığı kimi (video-ssenari.cjs checkText, serhAzdir).
+const cumleler = t => String(t ?? "").replace(/\s+/g, " ").trim().split(/(?<=[.!?…])\s+(?=[\p{Lu}\d«"])/u).filter(Boolean);
+const X_ESLI_MIN = 25, X_ESLI_MAX = 1500, X_HED ={ min: VS.SERH_MIN.simvol, max: 750, sentMin: VS.SERH_MIN.cumle, sentMax: 5 };
 // Danışıqsız real görüntü, oxunuşsuz qol (koordinator, 2026-12-01): mətn 2 cümlə / 120 simvol, fakt paylaşımın mətnindən, kadr yoxlaması
 // onu təsdiqləyir. Qol montajın səs qrupu kimi seçilir (video_qrup.py: qrup 3 — danışıq yoxdur, paritet(id) 1 → orijinal; VIDEO_SINAQ=0 —
 // hamısı oxunuşla, onda 3 cümlə qaydası). Paylaşımın mətni ən az X_ESLI_GORUNTU (20) simvol olmalıdır.
@@ -591,10 +593,17 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   // Rədd olunan cavab jurnalda (koordinator, 2026-12-01: Ms. Rachel — «elave» boş gəldi, səbəbi görünmürdü).
   // Ehtiyat (koordinator, 2026-12-01 — Ms. Rachel: cavabda dəqiq «basliq» və tam tərcümə var idi, «elave» boş): danışıq tam tərcümə
   // olunubsa (seqmentler) mətnin davamı adamın öz sözləridir — tərcümənin ilk hissələri (2–3 cümlə, ≤ 400 simvol). Yoxlamalar eynidir.
+  // Bütöv cümlələrlə, cümlə sayı izahla birlikdə X_HED.sentMax-ı (5) keçmir: 02.12, iş 46855737527 (Ms. Rachel, sahibin elementi) —
+  // hissələr uzun idi, 200 simvola qədər hissə-hissə yığılan mətn 6 cümlə oldu və qapıdan keçmədi. Qapı dəyişmir; cümlələr tərcümənin
+  // başından, sırası ilə, kəsilmədən götürülür (fakt dəyişmir).
   if (!elave && yazi && seqmentler.length && Array.isArray(jj?.tercume) && clean(jj?.basliq)) {
-    let s = "";
-    for (const t of jj.tercume.map(x => VS.dilLatin(clean(x))).filter(Boolean)) { if (s.length > 200) break; s = `${s} ${/[.!?…]$/.test(t) ? t : `${t}.`}`.trim(); }
-    if (s) { elave = s.replace(/[!?]/g, "."); log("X videosu: «elave» boş idi — mətn adamın danışığının tərcüməsindən (öz sözləri)"); }
+    const izahSay = Math.max(1, cumleler(izah).length), maxS = Math.min(3, Math.max(2, X_HED.sentMax - izahSay));
+    let s = "", n = 0;
+    for (const t of cumleler(jj.tercume.map(x => VS.dilLatin(clean(x))).filter(Boolean).map(t => (/[.!?…]$/.test(t) ? t : `${t}.`)).join(" "))) {
+      if (s.length > 200 || n >= maxS) break;
+      s = `${s} ${t}`.trim(); n++;
+    }
+    if (s) { elave = s.replace(/[!?]/g, "."); log(`X videosu: «elave» boş idi — mətn adamın danışığının tərcüməsindən (öz sözləri, ${n} cümlə)`); }
   }
   if (!elave) log(`X videosu: Gemini cavabı — ${clean(raw).slice(0, 400)}`);
   // Kadr cümləsi (koordinator, 2026-12-01 — çoban iti: paylaşımın mətni 32 simvol, izahdan artıq fakt yoxdur): yalnız oxunuşsuz qolda və

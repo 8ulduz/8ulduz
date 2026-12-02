@@ -918,6 +918,30 @@ test("X: speech fully translated, an exact neutral explanation, but an empty «e
   assert.ok(logs.some(s => /«elave» boş idi — mətn adamın danışığının tərcüməsindən/.test(s)));
 });
 
+// 02.12, iş 46855737527 (Ms. Rachel, sahibin elementi): hissələr uzun və çoxcümləli idi — 200 simvola qədər yığılan mətn izahla 6 cümlə
+// oldu, qapı (3–5) saxladı. Mətn bütöv cümlələrlə, tərcümənin başından, izahla birlikdə ən çox 5 cümlə; qapı dəyişmir.
+test("X: the person's-own-words fallback takes whole sentences from the start of the translation and stays within the 5-sentence gate even when the segments are long", async () => {
+  const D = require("../.github/scripts/video-dil.cjs").dil();
+  const gem = body => async url => (/models\?pageSize/.test(url) ? { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) }
+    : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(body) }] } }] }) });
+  const tercume = [
+    "Bağça müəllimi kimi uşaqlarla hər gün işləyirəm. Bəzi uşaqlara adlarına görə fərqli münasibət göstərildiyini görmüşəm.",
+    "Ərəb adı daşıyan uşaqlar bəzən sinifdə tək qalır. Bu, onların özünə inamına təsir edir.",
+    "Hər uşaq sinifdə özünü xoş qarşılanmış hiss etməlidir. Valideynlər də buna kömək edə bilər.",
+    "Mən bu barədə danışmağa davam edəcəyəm."];
+  const seqmentler = tercume.map((m, i) => ({ b: i * 18, s: i * 18 + 18, m: `segment ${i} in English about children and names in the classroom.` }));
+  const c = { id: VD.xId("2127477400355422401"), c: "Məktəbəqədər təhsil müəllimi Rachel insanların ərəb adlarına və mədəniyyətinə qarşı irqçi münasibətini tənqid edib", x: { id: "2127477400355422401", a: "CollinRugg", n: "Collin Rugg" } };
+  const logs = [];
+  const m = await VD.xMetn(c, { env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: gem({ elave: "", basliq: "Məktəbəqədər təhsil müəllimi Rachel ərəb adlarına qarşı münasibəti tənqid edib.", tercume }),
+    policy: () => false, log: s => logs.push(s), D, esli: "Ms. Rachel speaks about children treated differently because of their Arabic names", yazi: seqmentler.map(s => s.m).join(" "), yaziDil: "en", seqmentler });
+  assert.ok(m.text, JSON.stringify(m) + " | " + logs.join(" | "));
+  const say = m.text.split(/(?<=[.!?…])\s+(?=[\p{Lu}\d«"])/u).length;
+  assert.ok(say >= 3 && say <= 5, `${say} cümlə: ${m.text}`);
+  assert.match(m.text, /Bağça müəllimi kimi uşaqlarla hər gün işləyirəm\. Bəzi uşaqlara adlarına görə fərqli münasibət göstərildiyini görmüşəm\./);
+  assert.ok(!/Mən bu barədə danışmağa davam edəcəyəm/.test(m.text), "sonrakı cümlələr kəsilmədən atılır, yarımçıq cümlə yoxdur");
+  assert.ok(logs.some(s => /«elave» boş idi — mətn adamın danışığının tərcüməsindən \(öz sözləri, [23] cümlə\)/.test(s)), logs.join(" | "));
+});
+
 // Kadr cümləsi (koordinator, 2026-12-01 — çoban iti): yalnız oxunuşsuz qolda və danışıqsız real kadr videosunda ikinci cümlə kadr
 // yoxlamasının gördüyü görünən hərəkətdir; ad, yer, ölkə, tarix, rəqəm, səbəb, qiymət, emosiya yoxdur.
 test("X: a speechless no-voice video with no extra facts gets its second sentence from the frames — only a visible action; names, places, numbers and emotions are refused; never on the voiced arm", async () => {
