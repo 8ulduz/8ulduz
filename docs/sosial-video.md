@@ -1003,6 +1003,22 @@ Qayda (`video-xeber.cjs` `cerceve`; bütün yollar — öz görüntülü xəbər
 - Jurnal: «video: çərçivə — kadr kəsilmir, tam en (bulanıq fon): kadrda üz yoxdur — əsas obyekt bilinmir»; yekun sətirdə «N kadr tam en» / «N kadr kəsildi (üz pəncərədə)».
 - Test: `tests/video-cerceve.test.cjs` (hər iki iş tam en ilə çıxır).
 
+## Studiyanın ekranı: göründüyü anlarda örtülür; təkrar yoxlamadan sonra bir düzəliş də (koordinator, 2026-12-02)
+
+Ms. Rachel (iş 46867513732): tam en kadrında 14-cü saniyədə studiyanın ekranındakı şou başlığı «HASAN MINHAJ DOESN'T KNOW» göründü.
+
+- Yad yazının üç həlli var (`video-ortuk.cjs` `duzelt`):
+  - keçici kart səs fasiləsində kəsilir;
+  - statik yazı örtülür;
+  - fiziki mühit keçir (küçə lövhəsi, bina, geyim).
+- **Studiyanın ekranı və şou qrafikası mühit deyil.** OCR tapşırığında da belə yazılıb.
+- Yazı plan dəyişəndən sonra eyni yerdə yenidən görünürsə (`qutuVaxtlari`: ≥ 2 ayrı aralıq), yalnız göründüyü anlarda örtülür.
+  - Aralıqlar pikselə görə tapılır, Gemini-siz: klipin boz kadrları, qutunun içi yazının oxunduğu kadrla müqayisə olunur.
+  - Montaj delogo və bulanıq yamağı ffmpeg `enable` ilə yalnız o anlarda qoyur.
+  - Kəsimdən sonra aralıqlar sürüşür (`vaxtSurusdur`).
+- **Bir dəfə də düzəliş** (`sosial-video.cjs` `ortukluSec`). Təkrar yoxlama yeni yad yazı tapsa, onun anı orijinal klipə qaytarılır (`vaxtGeri`) və `duzelt` bütün yazılarla bir dəfə də işləyir. Ondan sonra yoxlama və son qapı sərtdir: yad yazı qalsa, klip getmir.
+- Test: `tests/video-ekran.test.cjs`, real fixture `tests/fixtures/rachel-ekran`. Gözlənən nəticə «örtülür» (14–20 s və 27–29 s).
+
 ## Düzüm: blok aşağıda, mənbə sətri yoxdur, kompas gülü (sahib, 2026-11-29)
 
 **Mənbə sətri.** Sahibin sözləri: «mənbə sətri lazımdırmı? bizdən başqa heç bir hesabda olmur». Risk soruşulanda (loqosu silinmiş videoda müəllif adı da olmasa, şikayətdə müdafiə zəifdir) cavabı: «şikayət olsa baxarıq. hələ lazım deyil» → «heç harda saxlama». Bu qərar 2026-11-26-nın «mənbə göstərilməklə» qeydini videolar üçün əvəz edir.

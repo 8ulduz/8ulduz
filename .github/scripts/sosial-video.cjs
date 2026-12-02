@@ -1145,7 +1145,8 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           // focusOf — t ətrafındakı 4 s-in hərəkəti; iş 46712808036, TMZ), yoxsa tam en — kadr kəsilmir.
           const prep = VX.prepare(j, { footage: true }), uzR = Array.isArray(r.uzler) ? r.uzler : null;
           const kadrPlan = (f, sil, t) => {
-            const c = { file: f, w: olcu.w, h: olcu.h, cx: 0.5, d: 1 };
+            // ss: yoxlama anı — vaxtlı örtük (video-ortuk.cjs qutuVaxtlari) o anda aktivdirsə kadrda görünür.
+            const c = { file: f, w: olcu.w, h: olcu.h, cx: 0.5, d: 1, ...(t != null ? { ss: t } : {}) };
             const cx = t != null && VX.uzSigir(c, uzR) ? VX.focusOf({ ...c, ss: Math.max(0, t - 2), d: 4 }) : 0.5;
             return VX.ortukKlip(VX.cerceve({ ...c, cx }, uzR), { sil }, prep);
           };
@@ -1154,36 +1155,41 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           const planOf = t => kadrPlan(file, r.sil, t);
           let g = plan ? await onFn(file, plan, olcu.dur, { env, log, tam, planOf }) : { gecmir: "plan qurulmadı — yoxlanmadı" };
           // Örtmək və ya kəsmək (koordinator, 2026-12-01; sahib: yad yazı «ört və ya sil»): statik yazı silinəcəklərə əlavə olunur, keçici
-          // kart klipdən kəsilib çıxarılır (video-ortuk.cjs duzelt), sonra yoxlama bir də. Alınmasa klip əvvəlki kimi götürülmür.
-          // Tapmanın keçici örtükləri (video-ortuk.cjs tap kecici — yalnız 1–2 kadrda) də buradan kəsilir.
+          // kart klipdən kəsilib çıxarılır, ekran/şou qrafikası göründüyü anlarda örtülür (video-ortuk.cjs duzelt), sonra yoxlama bir də.
+          // Alınmasa klip əvvəlki kimi götürülmür. Tapmanın keçici örtükləri (video-ortuk.cjs tap kecici — yalnız 1–2 kadrda) də buradan kəsilir.
           const kecYad = (r.kecici || []).map(b => ({ metn: b.yazi || b.tip, t: b.t, qutu: { x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 } }));
           const yadlar = [...(!g.ok && /^yad örtük qalıb/.test(g.gecmir || "") && g.yad?.length ? g.yad : []), ...kecYad];
           let duzeldi = false;
           if (yadlar.length && env.VIDEO_DUZELT !== "0") {
             const planAt = t => { try { return planOf(t); } catch { return plan; } };
-            const d = await duzeltFn({ file, dur: olcu.dur, yad: yadlar, sil: r.sil, uzler: r.uzler || [], planAt, env, log });
-            let araliq = null, kesik = "";
-            if (!d.redd && d.kes.length) {
-              let ks;
-              try { ks = kesSerhedFn(file, olcu.dur, d.kes, Array.isArray(j.ses_qrup?.sozler) ? j.ses_qrup.sozler : null); }
-              catch (e) { ks = { redd: `səs oxunmadı (${String(e?.message || e).slice(0, 80)})` }; }
-              if (ks.redd) d.redd = ks.redd;
-              else {
-                let audio = true;
-                try { audio = Boolean(VX.probe(file).acodec); } catch {}
-                kesik = `${file}.kesik.mp4`;
-                const kf = kesFn(file, kesik, ks.araliq, olcu.dur, { hasAudio: audio });
-                if (kf.ok) araliq = ks.araliq; else d.redd = `kəsim alınmadı (${kf.xeta})`;
+            // Bir dəfə də (koordinator, 2026-12-02; Ms. Rachel, iş 46867513732 — kart kəsildi, təkrar yoxlama 14 s-də studiyanın ekranını
+            // yad oxudu): təkrar yoxlama YENİ yad yazı tapsa onun anı orijinal klipə qaytarılır (vaxtGeri) və duzelt bütün yazılarla bir dəfə
+            // də işləyir — kəsimlər orijinal fayldan bir dəfəyə. Ondan sonra yoxlama və son qapı əvvəlki kimi sərtdir.
+            let yad = yadlar;
+            for (let dovr = 1; dovr <= 2; dovr++) {
+              const d = await duzeltFn({ file, dur: olcu.dur, yad, sil: r.sil, uzler: r.uzler || [], planAt, env, log });
+              let araliq = null, kesik = "";
+              if (!d.redd && d.kes.length) {
+                let ks;
+                try { ks = kesSerhedFn(file, olcu.dur, d.kes, Array.isArray(j.ses_qrup?.sozler) ? j.ses_qrup.sozler : null); }
+                catch (e) { ks = { redd: `səs oxunmadı (${String(e?.message || e).slice(0, 80)})` }; }
+                if (ks.redd) d.redd = ks.redd;
+                else {
+                  let audio = true;
+                  try { audio = Boolean(VX.probe(file).acodec); } catch {}
+                  kesik = `${file}.kesik.mp4`;
+                  const kf = kesFn(file, kesik, ks.araliq, olcu.dur, { hasAudio: audio });
+                  if (kf.ok) araliq = ks.araliq; else d.redd = `kəsim alınmadı (${kf.xeta})`;
+                }
               }
-            }
-            if (d.redd) log(`video: yad örtük — örtmək/kəsmək alınmadı: ${d.redd}`);
-            else {
+              if (d.redd) { log(`video: yad örtük — örtmək/kəsmək alınmadı: ${d.redd}`); break; }
               const f2 = araliq ? kesik : file, dur2 = Math.round((olcu.dur - (araliq || []).reduce((s, k) => s + k.son - k.bas, 0)) * 100) / 100;
-              const p2 = kadrPlan(f2, d.sil);
-              const g2 = await onFn(f2, p2, dur2, { env, log, tam, planOf: t => kadrPlan(f2, d.sil, t) });
+              // Vaxtlı örtüyün aralıqları kəsilmiş klipin vaxtına (vaxtSurusdur).
+              const sil2 = araliq ? d.sil.map(b => (Array.isArray(b.vaxt) ? { ...b, vaxt: VO.vaxtSurusdur(b.vaxt, araliq) } : b)).filter(b => !Array.isArray(b.vaxt) || b.vaxt.length) : d.sil;
+              const g2 = await onFn(f2, kadrPlan(f2, sil2), dur2, { env, log, tam, planOf: t => kadrPlan(f2, sil2, t) });
               if (g2.ok) {
                 const kesilen = araliq ? araliq.map(k => `${k.bas.toFixed(1)}–${k.son.toFixed(1)} s`).join(", ") : "";
-                log(`video: yad örtük — ${d.izah}${kesilen ? `; klipdən kəsildi: ${kesilen} (səs fasiləsində)` : ""}; təkrar yoxlama keçdi`);
+                log(`video: yad örtük — ${d.izah}${kesilen ? `; klipdən kəsildi: ${kesilen} (səs fasiləsində)` : ""}; təkrar yoxlama keçdi${dovr > 1 ? " (ikinci düzəlişdən sonra)" : ""}`);
                 if (araliq) {
                   fs.renameSync(f2, file);
                   const xt = VO.vaxtXeritesi(araliq), sq = j.ses_qrup;
@@ -1192,13 +1198,18 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
                   if (Array.isArray(j.tercume?.seqmentler)) j.tercume.seqmentler = j.tercume.seqmentler.map(s => { const b = xt(Number(s.b)), e = xt(Number(s.s)); return b == null || e == null ? null : { ...s, b, s: e }; }).filter(Boolean);
                   j.kesilen = araliq.map(k => ({ bas: k.bas, son: k.son }));
                 }
-                j.ortuk = { ...j.ortuk, sil: d.sil, duzelis: d.izah };
+                j.ortuk = { ...j.ortuk, sil: sil2, duzelis: d.izah };
                 fs.writeFileSync(xf, JSON.stringify(j, null, 1));
                 g = g2; duzeldi = true;
-              } else {
-                log(`video: yad örtük — ${d.izah}; təkrar yoxlama keçmədi: ${g2.gecmir}`);
-                if (araliq) fs.rmSync(f2, { force: true });
+                break;
               }
+              log(`video: yad örtük — ${d.izah}; təkrar yoxlama keçmədi: ${g2.gecmir}`);
+              if (araliq) fs.rmSync(f2, { force: true });
+              const yeni = dovr === 1 && /^yad örtük qalıb/.test(g2.gecmir || "") && g2.yad?.length ? g2.yad : [];
+              if (!yeni.length) break;
+              const geri = VO.vaxtGeri(araliq || []);
+              yad = [...yad, ...yeni.map(y => ({ ...y, t: y.t != null ? geri(y.t) : y.t }))];
+              log(`video: yad örtük — təkrar yoxlama yeni yazı tapdı (${yeni.map(y => `«${String(y.metn).slice(0, 30)}» ${y.t} s`).join(", ")}) — bir dəfə də düzəldilir (bütün yazılarla, orijinal klipdən)`);
             }
           }
           // Keçici örtük kəsilmədisə əvvəlki qayda: qutusu klip boyu təmizlənir və yoxlama bir də (kart qalmasın).

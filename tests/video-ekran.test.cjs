@@ -1,0 +1,112 @@
+// Studiyanın ekranı (koordinator, 2026-12-02; Ms. Rachel, iş 46867513732): tam en kadrında 14-cü saniyədə «HASAN MINHAJ DOESN'T KNOW» —
+// şou qrafikasıdır, mühit deyil: örtülür (yalnız göründüyü anlarda — geniş planlar). Təkrar yoxlama yeni yad yazı tapsa duzelt bir dəfə də
+// işləyir (B); ondan sonra yoxlama sərtdir. Fixture: tests/fixtures/rachel-ekran (real klipin boz kadrları və 14 s kadrı). Yumşaldılmır.
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs"), os = require("os"), path = require("path"), zlib = require("zlib");
+const VO = require("../.github/scripts/video-ortuk.cjs");
+const VX = require("../.github/scripts/video-xeber.cjs");
+const SV = require("../.github/scripts/sosial-video.cjs");
+
+const DIR = path.join(__dirname, "fixtures", "rachel-ekran"), N = require("./fixtures/rachel-ekran/numune.json");
+const xam = zlib.gunzipSync(fs.readFileSync(path.join(DIR, "rachel-boz.bin.gz"))), olcu = N.fw * N.fh;
+const BOZ = { frames: Array.from({ length: xam.length / olcu }, (_, i) => xam.subarray(i * olcu, (i + 1) * olcu)), fw: N.fw, fh: N.fh, fps: N.fps };
+const boz = () => BOZ;
+const RACHEL = { file: "k.mp4", w: 640, h: 360 };
+const P = VX.prepare(require("./fixtures/video-xeber.json"), { footage: true });
+// Montajın tam en planı (üz bilinmir) və OCR-un çıxış kadrındakı qutusu (0–1000) — mənbənin qutusundan.
+const plan = VX.ortukKlip({ ...VX.cerceve({ ...RACHEL, cx: 0.5, d: 1 }, null) }, { sil: [] }, P);
+const m = VX.tamEnXerite(plan), q = N.qutu;
+const box = [(q.y0 * m.sy - m.oy) / 1920 * 1000, (q.x0 * m.sx - m.ox) / 1080 * 1000, (q.y1 * m.sy - m.oy) / 1920 * 1000, (q.x1 * m.sx - m.ox) / 1080 * 1000].map(Math.round);
+
+test("ekran: the fixture is the real clip (14 s wide shot, the screen title is there)", () => {
+  assert.equal(BOZ.frames.length, 80, "40 s × 2 kadr/s");
+  assert.ok(fs.statSync(path.join(DIR, "rachel-14s.jpg")).size > 10000);
+  assert.equal(N.gozle, "ortulur");
+});
+
+test("ekran: the screen title is found only where it is on screen — the wide shots 14–20 s and 27–29 s (pixels, no Gemini)", () => {
+  const vx = VO.qutuVaxtlari("k.mp4", q, 14, { dur: 74.3, deps: { boz } });
+  assert.equal(vx.length, 2, JSON.stringify(vx));
+  const icinde = t => vx.some(([a, e]) => t >= a && t <= e);
+  for (const t of [14, 16, 18, 19.5, 27, 28, 29]) assert.ok(icinde(t), `${t} s örtülməlidir — ${JSON.stringify(vx)}`);
+  for (const t of [0, 5, 10, 12.5, 21.5, 23, 24.5, 31, 35, 39]) assert.ok(!icinde(t), `${t} s-də (yaxın plan) örtük olmamalıdır — ${JSON.stringify(vx)}`);
+});
+
+test("ekran: duzelt covers the studio screen in its moments (not cut, not passed); the face rule does not refuse a timed cover", async () => {
+  const yad = [{ metn: N.yazi, t: 14, kadr: 8, box }];
+  const d = await VO.duzelt({ file: "k.mp4", dur: 74.3, yad, sil: [], uzler: [{ x0: 0.42, y0: 0.12, x1: 0.62, y1: 0.45 }], planAt: () => plan,
+    deps: { boz, qutuItir: () => { throw new Error("çağırılmamalıdır"); }, kadrSor: async () => { throw new Error("Gemini çağırılmamalıdır"); } } });
+  assert.equal(d.redd, undefined, d.redd);
+  assert.deepEqual(d.kes, [], "kəsilmir");
+  const b = d.sil.find(x => Array.isArray(x.vaxt));
+  assert.ok(b, `örtülür — ${JSON.stringify(d)}`);
+  assert.equal(b.vaxt.length, 2);
+  assert.ok(b.x0 <= q.x0 && b.x1 >= q.x1 && b.y0 <= q.y0 && b.y1 >= q.y1, JSON.stringify(b));
+  assert.match(d.izah, /HASAN MINHAJ DOESN'T KNOW» plan dəyişəndən sonra yenə görünür \(ekran, şou qrafikası\) — göründüyü anlarda örtülür/);
+});
+
+test("ekran: the montage blurs the box only inside its moments (ffmpeg enable), shot-local time; a shot without it has no cover", () => {
+  const sil = [{ ...q, tip: "yazi", yazi: N.yazi, vaxt: [[13.4, 20.1], [25.9, 30.1]] }];
+  const k = VX.ortukKlip({ ...VX.cerceve({ ...RACHEL, cx: 0.5 }, null), ss: 10, d: 8 }, { sil }, P);
+  assert.match(k.ortuk, /delogo=x=\d+:y=\d+:w=\d+:h=\d+:enable='between\(t\\,3\.40\\,10\.10\)'/);
+  assert.equal(k.yamaq?.length, 1);
+  assert.deepEqual(k.yamaq[0].en, [[3.4, 10.1]]);
+  assert.match(VX.clipFilter({ ...k, d: 8 }, 0), /overlay=\d+:\d+:enable='between\(t\\,3\.40\\,10\.10\)'/);
+  const yox = VX.ortukKlip({ ...VX.cerceve({ ...RACHEL, cx: 0.5 }, null), ss: 0, d: 5 }, { sil }, P);
+  assert.equal(yox.ortuk, "", "0–5 s kadrında örtük yoxdur");
+  // Montajdan əvvəlki yoxlama: t anının planı (ss = t) — 15 s-də örtük var, 5 s-də yoxdur.
+  assert.match(VX.ortukKlip({ ...RACHEL, tamEn: true, cx: 0.5, d: 1, ss: 15 }, { sil }, P).ortuk, /delogo/);
+  assert.equal(VX.ortukKlip({ ...RACHEL, tamEn: true, cx: 0.5, d: 1, ss: 5 }, { sil }, P).ortuk, "");
+});
+
+test("ekran: timed covers follow a cut, and a moment in the cut clip maps back to the original clip", () => {
+  const araliq = [{ bas: 26.58, son: 32.66 }];
+  assert.deepEqual(VO.vaxtSurusdur([[13.4, 20.1], [25.9, 30.1]], araliq), [[13.4, 20.1], [25.9, 26.58]]);
+  const geri = VO.vaxtGeri(araliq);
+  assert.equal(geri(14), 14);
+  assert.equal(geri(30), 36.08);
+  assert.equal(VO.vaxtXeritesi(araliq)(geri(40)), 40);
+});
+
+test("ekran: when the re-check finds a NEW foreign text, duzelt runs once more with all texts on the original clip — only once", async () => {
+  const run = async onCavab => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ekran-")), now = Date.parse("2026-12-02T12:00:00Z");
+    const x = { id: "rachel".padEnd(16, "0"), tur: "hesab", kind: "hesab", title: "Ms. Rachel", text: "Mətn.", menbeVideo: { file: "klip-menbe.mp4", kredit: "@a (X)" },
+      ses_qrup: { grup: 2, qol: "altyazi", dur: 74.3, sozler: [[10, 10.4], [40, 40.5]] } };
+    let verildi = false;
+    const hesab = async ({ dir: d }) => { if (verildi) return null; verildi = true; fs.writeFileSync(path.join(d, "klip-menbe.mp4"), "köhnə"); return x; };
+    const logs = [], dz = [], on = [];
+    const args = { articles: [], env: { VIDEO_ACAR: "1", VIDEO_TUR: "hesab", GEMINI_API_KEY: "g" }, now, state: SV.readState("/yoxdur", now), dir, log: s => logs.push(s), hesab, dunya: async () => null, maraqli: async () => null };
+    const got = await SV.ortukluSec(args, { log: s => logs.push(s), olcuFn: () => ({ w: 640, h: 360, dur: 74.3 }),
+      tapFn: async () => ({ sil: [], qutular: [], uzler: [], yol: "gemini+statik", ms: 900 }),
+      onFn: async (f, p, dur, o) => { on.push([path.basename(f), dur, o.planOf(15).ortuk]); return onCavab(on.length); },
+      duzeltFn: async a => {
+        dz.push(a.yad.map(y => [y.metn, y.t]));
+        const ekran = a.yad.some(y => /HASAN/.test(y.metn));
+        return { sil: ekran ? [{ ...q, tip: "yazi", yazi: N.yazi, vaxt: [[13.4, 20.1], [25.9, 30.1]] }] : [], kes: [{ bas: 28, son: 31, metn: "ZOHRAN" }],
+          izah: ekran ? "«ZOHRAN» kəsilir; «HASAN MINHAJ DOESN'T KNOW» göründüyü anlarda örtülür" : "«ZOHRAN» kəsilir" };
+      },
+      kesSerhedFn: () => ({ araliq: [{ bas: 26.58, son: 32.66, sonme: 0.5, giris: 0.3 }] }),
+      kesFn: (f, out) => { fs.writeFileSync(out, "yeni"); return { ok: true }; } });
+    return { got, logs, dz, on, dir };
+  };
+  const ZOHRAN = { gecmir: "yad örtük qalıb: bizim olmayan yazı «ZOHRAN»", yad: [{ metn: "ZOHRAN", t: 28, box: [800, 100, 850, 400] }] };
+  const HASAN = { gecmir: "yad örtük qalıb: bizim olmayan yazı «HASAN MINHAJ DOESN'T KNOW»", yad: [{ metn: N.yazi, t: 14, box }] };
+  // 1) yoxlama: kart; 2) kəsimdən sonra: ekran (yeni); 3) ikinci düzəlişdən sonra: keçdi.
+  const a = await run(n => (n === 1 ? ZOHRAN : n === 2 ? HASAN : { ok: true }));
+  assert.ok(a.got, a.logs.join("\n"));
+  assert.equal(a.dz.length, 2, "duzelt iki dəfə");
+  assert.deepEqual(a.dz[1], [["ZOHRAN", 28], [N.yazi, 14]], "ikinci dəfə bütün yazılarla; 14 s kəsimdən əvvəldir — orijinal vaxt");
+  assert.ok(a.logs.some(s => /təkrar yoxlama yeni yazı tapdı \(«HASAN MINHAJ DOESN'T KNOW» 14 s\) — bir dəfə də düzəldilir/.test(s)), a.logs.join("\n"));
+  assert.ok(a.logs.some(s => /təkrar yoxlama keçdi \(ikinci düzəlişdən sonra\)/.test(s)), a.logs.join("\n"));
+  assert.match(a.on[2][2], /delogo=[^,]*enable='between/, "ikinci düzəlişin yoxlamasında 15 s-də ekran örtülüdür");
+  const j = JSON.parse(fs.readFileSync(path.join(a.dir, "xeber.json"), "utf8"));
+  assert.deepEqual(j.ortuk.sil[0].vaxt, [[13.4, 20.1], [25.9, 26.58]], "örtüyün vaxtı kəsilmiş klipə sürüşür");
+  assert.deepEqual(j.kesilen, [{ bas: 26.58, son: 32.66 }]);
+  // İkinci düzəlişdən sonra da yad yazı qalırsa — üçüncü dəfə yoxdur, klip getmir.
+  const b = await run(n => (n === 1 ? ZOHRAN : HASAN));
+  assert.equal(b.dz.length, 2, "duzelt yalnız bir dəfə əlavə");
+  assert.ok(b.logs.some(s => /klip götürülmür \(montajdan əvvəl/.test(s)), b.logs.join("\n"));
+});
