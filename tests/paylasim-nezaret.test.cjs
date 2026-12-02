@@ -226,3 +226,11 @@ test("nəzarətçi (real): the first run after the merge — the owner's already
   assert.equal(g.st.issues.length, 1);
   assert.match(g.st.issues[0].body, /reel\/YENI\//);
 });
+
+test("nəzarətçi: the switch NEZARET is read as (vars.NEZARET || '1') — an unset variable equals '0' in Actions expressions and the job would always be skipped (PR run 46962776775)", () => {
+  for (const f of ["paylasim-nezaret.yml", "watchdog.yml"]) {
+    const wf = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", f), "utf8");
+    assert.match(wf, /\(vars\.NEZARET \|\| '1'\) != '0'/, f);
+    assert.doesNotMatch(wf, /[^(]vars\.NEZARET != /, f);
+  }
+});

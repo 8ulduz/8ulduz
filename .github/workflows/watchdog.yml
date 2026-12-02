@@ -170,7 +170,7 @@ jobs:
       # Paylaşım nəzarətçisi (paylasim-nezaret.yml; koordinator, 2026-12-02) 15 dəqiqədən bir: hesablara çıxan videoları platformadan yoxlayır.
       # Son işi 14 dəqiqədən təzədirsə və ya növbədədirsə başladılmır (sosial-video da hər paylaşımdan sonra çağırır).
       - name: Paylaşım nəzarətçisini başlat (15 dəqiqədə bir)
-        if: ${{ !cancelled() && vars.NEZARET != '0' }}
+        if: ${{ !cancelled() && (vars.NEZARET || '1') != '0' }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

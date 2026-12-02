@@ -34,7 +34,7 @@ concurrency:
 
 jobs:
   yoxla:
-    if: vars.NEZARET != '0' && (github.event_name == 'pull_request' || github.ref == 'refs/heads/main')
+    if: (vars.NEZARET || '1') != '0' && (github.event_name == 'pull_request' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # contents: write — yalnız video-dayan budağına (dayan.json; video-blok.cjs yaz). issues: write — xəbərdarlıq.
