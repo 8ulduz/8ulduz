@@ -537,21 +537,21 @@ test("tam tərcümə: every foreign-speech segment is translated in the same tex
   const c = { ...H.namized(reel("21", { caption: "Как вам такое ребят ?🤓" }), { hesab: "misteralexandross" }), yazi: YAZI, yaziDil: "ru", seqmentler: segs };
   const TR = ["Uşaqlar, Huawei şirkəti belə bir smartfon buraxıb.", "Onun üçün də belə peşəkar obyektiv var.", "Sadəcə yaxınlaşdırırsan, o tanıyır və kamera açılır."];
   const prompts = [];
-  let r = await H.metnYaz(c, { env: GEM_ENV, fetch: gemNet({ ...QADCET, tercume: TR }, prompts), policy: xarici, log: () => {} });
+  let r = await H.metnYaz(c, { env: { ...GEM_ENV, TERCUME_MENA: "0" }, fetch: gemNet({ ...QADCET, tercume: TR }, prompts), policy: xarici, log: () => {} });
   assert.equal(r.yox, undefined, JSON.stringify(r));
   assert.match(prompts[0], /"tercume": videodakı danışıq xarici dildədir \(ru\)\. Aşağıdakı nömrələnmiş hissələrin HƏR BİRİNİ/);
   assert.match(prompts[0], /\[1\] 0\.0–5\.2: Ребята, вот такой смартфон[\s\S]*\[3\] 11\.0–17\.5: Просто прикладываешь/);
-  assert.match(prompts[0], /"tercume": \["\.\.\.", "\.\.\.", "\.\.\."\]\}/);
+  assert.match(prompts[0], /"tercume": \["\.\.\.", "\.\.\.", "\.\.\."\], "adlar": \[\{"o": "\.\.\.", "az": "\.\.\."\}\]\}/);
   assert.deepEqual(r.tercume, { dil: "ru", ehate: 1, seqmentler: [{ b: 0, s: 5.2, az: TR[0] }, { b: 5.2, s: 11, az: TR[1] }, { b: 11, s: 17.5, az: TR[2] }] });
   // Hissənin tərcüməsi boşdur (anlaşılmır): əhatə 63% — video getmir.
-  r = await H.metnYaz(c, { env: GEM_ENV, fetch: gemNet({ ...QADCET, tercume: [TR[0], TR[1], ""] }), policy: xarici, log: () => {} });
+  r = await H.metnYaz(c, { env: { ...GEM_ENV, TERCUME_MENA: "0" }, fetch: gemNet({ ...QADCET, tercume: [TR[0], TR[1], ""] }), policy: xarici, log: () => {} });
   assert.match(r.yox, /tərcümə danışığın 63%-ni əhatə edir \(ən az 90%\) — tərcüməsiz video getmir/);
   // Sayı tutmur, tərcümə yoxdur, mənbədə olmayan rəqəm.
-  assert.match((await H.metnYaz(c, { env: GEM_ENV, fetch: gemNet({ ...QADCET, tercume: [TR[0]] }), policy: xarici, log: () => {} })).yox, /hissələrin sayı tutmur \(1\/3\)/);
-  assert.match((await H.metnYaz(c, { env: GEM_ENV, fetch: gemNet(QADCET), policy: xarici, log: () => {} })).yox, /hissələrin sayı tutmur \(0\/3\)/);
-  assert.match((await H.metnYaz(c, { env: GEM_ENV, fetch: gemNet({ ...QADCET, tercume: [TR[0], "Onun üçün 300 manatlıq obyektiv var.", TR[2]] }), policy: xarici, log: () => {} })).yox, /mənbəsində olmayan rəqəm: 300/);
+  assert.match((await H.metnYaz(c, { env: { ...GEM_ENV, TERCUME_MENA: "0" }, fetch: gemNet({ ...QADCET, tercume: [TR[0]] }), policy: xarici, log: () => {} })).yox, /hissələrin sayı tutmur \(1\/3\)/);
+  assert.match((await H.metnYaz(c, { env: { ...GEM_ENV, TERCUME_MENA: "0" }, fetch: gemNet(QADCET), policy: xarici, log: () => {} })).yox, /hissələrin sayı tutmur \(0\/3\)/);
+  assert.match((await H.metnYaz(c, { env: { ...GEM_ENV, TERCUME_MENA: "0" }, fetch: gemNet({ ...QADCET, tercume: [TR[0], "Onun üçün 300 manatlıq obyektiv var.", TR[2]] }), policy: xarici, log: () => {} })).yox, /mənbəsində olmayan rəqəm: 300/);
   // Tərcümədə kiril qalıb — dil qapısı/qayda saxlayır.
-  assert.match((await H.metnYaz(c, { env: GEM_ENV, fetch: gemNet({ ...QADCET, tercume: [TR[0], "Для него объектив var.", TR[2]] }), policy: xarici, log: () => {} })).yox, /tərcümə yoxlamadan keçmədi/);
+  assert.match((await H.metnYaz(c, { env: { ...GEM_ENV, TERCUME_MENA: "0" }, fetch: gemNet({ ...QADCET, tercume: [TR[0], "Для него объектив var.", TR[2]] }), policy: xarici, log: () => {} })).yox, /tərcümə yoxlamadan keçmədi/);
   // Hissə yoxdursa (danışıq azərbaycancadır və ya yoxdur) tapşırıqda tərcümə yoxdur.
   assert.doesNotMatch(H.promptOf({ ...c, seqmentler: [] }), /"tercume"/);
 });

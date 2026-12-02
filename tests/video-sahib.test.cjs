@@ -291,7 +291,8 @@ test("X frame check: a speech video asks whether the speaker is seen and whether
 test("manual X pick of an owner's item: taken from .github/video-sahib.json when it is not in data/reels.json, with our explanation; «dayan» allows only a preview; a manual post marks the item in the queue", async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sahibel-")), file = path.join(dir, "reels.json"), logs = [];
   fs.writeFileSync(file, JSON.stringify({ items: [] }));
-  const rachel = { ...it("2127477400355422401"), c: "Məktəbəqədər təhsil müəllimi Rachel insanların ərəb adlarına və mədəniyyətinə qarşı irqçi münasibətini tənqid edib.", movzu: "danisiq", dur: 74.3, tr: false, dayan: "koordinator kadr vərəqini görənə qədər" };
+  // İzah 100 simvola sığır (başlıq kəsilmir); faylın 114 simvolluq izahı kadr cümləsi yolunda başlıqsız qalır — aşağıda ayrıca.
+  const rachel = { ...it("2127477400355422401"), c: "Məktəbəqədər təhsil müəllimi Rachel insanların ərəb adlarına qarşı irqçi münasibətini tənqid edib.", movzu: "danisiq", dur: 74.3, tr: false, dayan: "koordinator kadr vərəqini görənə qədər" };
   const gem = async url => (/models\?pageSize/.test(url) ? { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) }
     : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: "{}" }] } }] }) });
   const D = dil();
@@ -303,7 +304,13 @@ test("manual X pick of an owner's item: taken from .github/video-sahib.json when
   assert.ok(x, logs.join(" | "));
   assert.deepEqual([x.sahib, x.turkiyeSahib, x.qol, x.tam], ["2127477400355422401", false, "orijinal", true]);
   assert.match(x.text, /^Məktəbəqədər təhsil müəllimi Rachel/);
+  assert.equal(x.title, "Məktəbəqədər təhsil müəllimi Rachel insanların ərəb adlarına qarşı irqçi münasibətini tənqid edib");
   assert.ok(logs.some(s => /sahibin siyahısındandır .*dayandırılıb — yalnız önizləmə/.test(s)), logs.join(" | "));
+  // Faylın öz izahı (114 simvol): mətn sorğusu olmayan yolda başlıq kəsilməli olur — feili düşərdi, video getmir (2026-12-02).
+  logs.length = 0;
+  const uzun = { ...rachel, c: "Məktəbəqədər təhsil müəllimi Rachel insanların ərəb adlarına və mədəniyyətinə qarşı irqçi münasibətini tənqid edib." };
+  assert.equal(await run("2127477400355422401", { VIDEO_PAYLAS: "0" }, [uzun]), null);
+  assert.ok(logs.some(s => /ötürülür \(başlıq 114 simvoldur \(ən çox 100\) — kəsilsə yarımçıq qalır, qısa başlıq yoxdur\)/.test(s)), logs.join(" | "));
   // Paylaşma ilə: dayanan element getmir (koordinatorun «aç»ı lazımdır).
   logs.length = 0;
   assert.equal(await run("2127477400355422401"), null);

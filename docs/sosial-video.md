@@ -1798,6 +1798,25 @@ Mənşə (jurnal və kod):
 Həll (deterministik, əlavə Gemini sorğusu yoxdur):
 
 - **Tərcümə yolu bağlıdır.** `dilDovresi(…, { qapi: true })`: dil qapısının hökmü çağıranın yoxlamasına qoşulur — keçməyən altyazı Gemini-yə düzəlişə gedir (ən çox 2 dəfə), yenə keçmirsə tərcümə rədd olunur və video getmir («tərcümə yoxlamadan keçmədi: dil: …»). Dörd yol: `video-hesab.cjs`, `video-kanal.cjs`, `video-dunya.cjs` (iki yer), `video-ssenari.cjs`.
+- **Tərcümənin mənası** (koordinator, 2026-12-02; Ms. Rachel önizləməsi, iş 46897832219). Dil qapısı sözlərin yazılışını yoxlayır, mənanı yox. Bu altyazılar ondan keçmişdi:
+  - mənasız: «Zoranı xoşlayıb, necə də sərin», «Amma o, səndəndir», «Bəli, körpə var»;
+  - yarımçıq: «çünki onların mədəniyyəti kimi»;
+  - idiom hərfi tərcümə olunub: «ona zəng etməzdin» («call him names», yəni ələ salmaq);
+  - mənası tərsinə çıxıb: «Böyüklər bir-birlərini adla çağırmamalı»;
+  - 8 saniyəlik «...» sətri.
+
+  Başlıq da feilsiz idi: «… islamofobiyanın yolverilməz». Səbəbi `xBasliq` idi: 100 simvolda kəsilən cümlənin feili düşür.
+
+  İndi bütün tərcüməli yollarda (X, dünya, hesab; `video-yazi.cjs` `tercumeMena`) belədir:
+  1. Tərcümə bir sorğuda gedir: bütün danışıq kontekstdir, idiom mənası ilə verilir, bölünmüş cümlənin hər hissəsi anlaşılmalıdır. Ad lüğəti də yazılır («adlar», məsələn «Zohran Mamdani — Zöhran Məmdani»).
+  2. Ad lüğəti deterministik yoxlanır (`adYoxla`): hissənin orijinalında ad varsa, altyazıda onun bizim yazılışı olmalıdır.
+  3. İkinci sorğu hər sətrə soruşur: «azərbaycanca mənası tam və düzgündürmü». X-də başlığa da soruşur: «tam xəbər cümləsidirmi, feili varmı».
+  4. Səhv sətirlər və başlıq bir dəfə yenidən tərcümə olunur. Sonra deterministik yoxlamalar (rəqəm, dil, qayda, əhatə) və məna yoxlaması yenidən aparılır.
+  5. İkinci dəfə də səhv qalsa, video getmir. Redaktorun cavabı natamamdırsa da video getmir; cavab yoxdursa (kvota) namizəd sonra yenidən sınanır. Hər iki yoxlamanın səhvləri jurnala yazılır: «tərcümə (birinci yoxlama): [n] «…» — səbəb», «tərcümə (yenidən): … → …».
+
+  Hərfsiz hissə («...») danışıq sayılmır. Başlıq kəsilmir: izahın cümləsi 100 simvoldan uzundursa, X mətn sorğusunun `qisa_basliq` sahəsi işlənir (tam cümlə, feili ilə); o yoxdursa video getmir. Sahibin elementinin izahını Gemini-nin `basliq`-ı əvəz etmir.
+
+  Söndürmək: `TERCUME_MENA=0`. Reqressiya testi: `tests/tercume-mena.test.cjs` (koordinatorun 7 sətri və başlıq).
 - **Son qapı altyazını oxuyur.** `dil-yoxla.cjs video video.json xeber.json` `xeber.json`-dan `tercume.seqmentler[].az`-ı götürür (montaj onları sözlərinə görə bölüb vaxta bağlayır, söz dəyişmir — `video.ass`-dakı altyazı sətirləri eyni sözlərdir) və ayrıca yoxlayır: ikisi də keçməlidir. Jurnalda «dil qapısı: altyazı — N seqment: «…»», saxlananda «Dil qapısı: video getmir — altyazıda: …».
 - **Lüğət ahəngi tam yoxlayır.** Şəkilçinin hər saiti əvvəlkinə tabedir («AcAQ» → «acaq», «əcək»), dördvariantlı saitdə dodaq ahəngi də var (a, ı → ı; o, u → u; ö, ü → ü; e, ə, i → i). «-arkən/-ərkən»in «kən»i dəyişmir (gələrkən, alarkən).
 - **Yeni sərt sinif `ahenk`.** Söz lüğətdə yoxdur, amma lüğətdəki kökündən sonrakı şəkilçini kökün ahənginə görə yazanda tanınırsa (a/ə; ı/i/u/ü; q/k, ğ/y) düzgün yazılış yerinə yazılır: «vurarsə» → «vurarsa». Jurnalda «video: say düzəlişi — mətn: «vurarsə» → «vurarsa» (şəkilçi kökün ahənginə uyğunlaşdı)». İki fərqli yazılış mümkündürsə əvəz yoxdur, mətn keçmir. Gemini-yə getmir.

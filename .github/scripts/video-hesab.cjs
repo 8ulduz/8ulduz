@@ -360,7 +360,7 @@ function promptOf(c, D = dil()) {
     .replace("{kadr_json}", () => (c.kadrlar?.length ? KADR_JSON : ""))
     // Tam tərcümə (video-yazi.cjs): xarici danışığın hissələri — hər biri tərcümə olunur (mətn sorğusunun içində).
     .replace("{tercume_qayda}", () => (c.seqmentler?.length ? `${VY.tercumeQayda({ dil: c.yaziDil }, D)}${VY.tercumeBlok(c.seqmentler)}\n` : ""))
-    .replace("{tercume_json}", () => (c.seqmentler?.length ? `, "tercume": [${c.seqmentler.map(() => '"..."').join(", ")}]` : ""))
+    .replace("{tercume_json}", () => (c.seqmentler?.length ? VY.tercumeJson(c.seqmentler) : ""))
     .replace("{metn}", () => c.metn.slice(0, 1500) || "(yoxdur)");
 }
 // Azərbaycanca mətndə yad əlifba (kiril) qalıb: rədd yox, bir dəfə düzəliş (koordinator, 2026-11-29: «mənbənin rusca olması rədd səbəbi
@@ -424,10 +424,17 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
   if (c.seqmentler?.length) {
     const tYox = t => (D.re.yadHerf?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy(aOf(title, t)) ? "xarici mənbə qaydasından keçmir"
       : VK.muxalifetMetn(t) ? "müxalifət" : kenar?.test(t) ? "qan və ya meyit sözü" : QUMAR.test(t) ? "qumar və ya mərc reklamı" : "");
-    const tr = await VY.tercumeYoxla(j.tercume, c.seqmentler, { dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
+    const trYoxla = arr => VY.tercumeYoxla(arr, c.seqmentler, { dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
       kecirmi: t => { const q = VS.dilQapi(title, VS.dilLatin(t), menbe); return !q || (q.kecir === true && !q.xeta); } });
+    const tr = await trYoxla(j.tercume);
     if (tr.yox) return { yox: tr.yox };
-    tercume = { dil: c.yaziDil || "", seqmentler: tr.seqmentler, ehate: tr.ehate };
+    // Tərcümənin mənası (VY.tercumeMena; koordinator, 2026-12-02): sətirlər redaktor sorğusundan keçir, səhvi bir dəfə yenidən tərcümə
+    // olunur, ikinci dəfə də keçməsə video getmir. Başlıq bu mətn sorğusunun öz yoxlamalarından keçib — burada dəyişmir.
+    const mn = await VY.tercumeMena(tr, c.seqmentler, { title, lugat: VY.adLugeti(j.adlar), kod: c.yaziDil || "", env, fetch: f, log: x => log(`hesab videosu: ${x}`), gemini: VS.gemini, yoxla: trYoxla,
+      basliqYoxla: () => "hesab videosunun başlığı bu yoxlamada dəyişmir" });
+    if (mn.gec) return { gec: mn.gec };
+    if (mn.yox) return { yox: mn.yox };
+    tercume = { dil: c.yaziDil || "", seqmentler: mn.seqmentler, ehate: mn.ehate };
   }
   const etiket = VS.hashtags(j.etiket), qisa = VS.qisaDilli(j.qisa, menbe, env, { title, text, log });
   return { title, text, movzu, maraq, ...(tercume ? { tercume } : {}), ...(mSebeb ? { maraqSebeb: mSebeb } : {}), ...(etiket.length ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}), ...(kadr ? { kadr } : {}) };
