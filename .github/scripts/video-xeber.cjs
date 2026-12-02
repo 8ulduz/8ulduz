@@ -251,6 +251,8 @@ function altyaziSonu(tl, i, out) {
 // Tərcümə (sahib, 2026-12-01; seçim yazır — video-material): xeber.json `tercume: { dil, seqmentler: [{ b, s, az }], ehate }`, b/s — klip
 // faylının öz vaxtı (saniyə), az — dil qapısından keçmiş azərbaycanca mətn, ehate — tərcümənin əhatə etdiyi nitq / bütün nitq.
 const TERCUME_EHATE = 0.9, TERCUME_QUYRUQ_S = 1.5;
+// Danışıq faylın sonunda kəsiləndə seqmentin sonu faylın sonundan bir az kənara düşə bilər (kəsimdən sonra sürüşmə; Rachel: 0,1 s).
+const TERCUME_FAYL_ARTIQ_S = 0.5;
 function tercumeOxu(t) {
   const seq = (Array.isArray(t?.seqmentler) ? t.seqmentler : [])
     .map(x => ({ b: Number(x?.b), s: Number(x?.s), az: clean(x?.az) }))
@@ -1155,7 +1157,14 @@ async function render(a, out, opt = {}) {
     if (!tc) throw new Error(`xarici dildə danışıq (${a.ses_qrup.sebeb || a.ses_qrup.dil || "?"}) — tam tərcümə yoxdur: video hazırlanmır`);
     if (tc.ehate < TERCUME_EHATE) throw new Error(`tərcümə danışığın ${Math.round(tc.ehate * 100)}%-ni əhatə edir (ən az ${TERCUME_EHATE * 100}%) — video hazırlanmır`);
     const sonDanisiq = tc.seqmentler.at(-1).s;
-    if (sonDanisiq > (p.klip_s || 0) + 0.1) throw new Error(`danışıq ${sonDanisiq.toFixed(1)} s-ə qədərdir, göstərilən pəncərə ${(p.klip_s || 0).toFixed(1)} s — tərcümə axıradək verilə bilmir, video hazırlanmır`);
+    // Fayl bütöv göstərilirsə (pəncərəyə sığır; klip_s = dur − 0,25 yalnız son kadrın təkrarlanmaması üçündür) danışıq faylın sonunda kəsilə
+    // bilər — mənbədə nitq faylın sonuna qədərdir (audit-sosial, 2026-12-02, Ms. Rachel, iş 46876561262: danışıq 68,4 s, fayl 68,3 s,
+    // pəncərə 68,05 s — qapı həmişə düşürdü). Onda hədd faylın özüdür: faylda olan bütün danışıq göstərilir. Seqment faylın sonundan
+    // TERCUME_FAYL_ARTIQ_S-dən çox kənara çıxırsa vaxtlar faylla uyğun deyil — video hazırlanmır. Fayl pəncərədən uzundursa qayda eynidir.
+    const butov = mv.dur - 0.25 <= pencere;
+    if (butov && sonDanisiq > mv.dur + TERCUME_FAYL_ARTIQ_S) throw new Error(`danışıq ${sonDanisiq.toFixed(1)} s-ə qədərdir, fayl ${mv.dur.toFixed(1)} s — tərcümənin vaxtları faylla uyğun deyil, video hazırlanmır`);
+    if (!butov && sonDanisiq > (p.klip_s || 0) + 0.1) throw new Error(`danışıq ${sonDanisiq.toFixed(1)} s-ə qədərdir, göstərilən pəncərə ${(p.klip_s || 0).toFixed(1)} s — tərcümə axıradək verilə bilmir, video hazırlanmır`);
+    if (butov && sonDanisiq > (p.klip_s || 0) + 0.1) log(`video: danışıq faylın sonunda kəsilir (${sonDanisiq.toFixed(1)} s, fayl ${mv.dur.toFixed(1)} s) — fayl bütöv göstərilir, faylda olan bütün danışıq tərcümə ilə`);
   }
   if (tc && p.klip_s > 0) {
     const parca = tercumeParcala(tc.seqmentler);
