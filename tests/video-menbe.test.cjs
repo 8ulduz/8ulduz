@@ -458,7 +458,7 @@ test("X: the voice reads the caption and 2–3 facts from the post's own text (G
   const c = { id: VD.xId("100001"), x: xi(100001, { c: IZAH, v: 2110507 }), c: IZAH };
   const seen = { asked: [], prompt: "" };
   const opt = (elave, post) => ({ env: X_ENV, fetch: xNet(elave, post, seen), policy: a => /Azərbaycan/.test(`${a.title} ${a.summary}`), log: () => {} });
-  assert.deepEqual(await VD.xMetn(c, opt(X_ELAVE)), { text: `${IZAH} ${X_ELAVE}` });
+  assert.deepEqual(await VD.xMetn(c, opt(X_ELAVE)), { text: `${IZAH} ${X_ELAVE}`, title: "Yenidoğulmuş əkizlərin bir-birinə sarılaraq yatdığı anlar" });   // başlıq həmişə qaytarılır (2026-12-02)
   const prompt = seen.prompt;
   assert.match(prompt, /İzah: Yenidoğulmuş əkizlərin/); assert.match(prompt, /Azərbaycan ədəbi dilində/); assert.match(prompt, /ƏLAVƏ faktlar/);
   assert.match(prompt, /2–3 cümlə/); assert.match(prompt, /Tamaşaçı Azərbaycandadır və mövzunu bilmir/); assert.match(prompt, /yalnız ekran yazısı/);
@@ -758,7 +758,7 @@ test("X: foreign speech segments ride in the same text request and come back as 
   const p = VD.xPromptOf("Stadionda azarkeşlər gözləyir", "Live from the stadium", "F1", undefined, "We are live from the stadium. The crowd has been waiting for 2 hours.", "en", segs);
   assert.match(p, /"tercume": videodakı danışıq xarici dildədir \(en\)/);
   assert.match(p, /\[2\] 4\.0–9\.5: The crowd has been waiting for 2 hours\./);
-  assert.match(p, /Yalnız JSON qaytar: \{"elave": "\.\.\.", "basliq": "", "tercume": \["\.\.\.", "\.\.\."\]\}/);
+  assert.match(p, /Yalnız JSON qaytar: \{"elave": "\.\.\.", "basliq": "", "qisa_basliq": "", "tercume": \["\.\.\.", "\.\.\."\], "adlar": \[\{"o": "\.\.\.", "az": "\.\.\."\}\]\}/);
   assert.doesNotMatch(VD.xPromptOf("İzah", "Mətn", "F1"), /tercume/);
   let r = await VY.tercumeYoxla(["Stadiondan canlı yayımdayıq.", "Azarkeşlər 2 saatdır gözləyir."], segs);
   assert.deepEqual(r, { seqmentler: [{ b: 0, s: 4, az: "Stadiondan canlı yayımdayıq." }, { b: 4, s: 9.5, az: "Azarkeşlər 2 saatdır gözləyir." }], ehate: 1 });
@@ -910,7 +910,7 @@ test("X: speech fully translated, an exact neutral explanation, but an empty «e
   const seqmentler = [{ b: 0, s: 5, m: "Why don't people know about Palestinians?" }, { b: 5, s: 11, m: "As a preschool teacher I have seen children treated differently because of their names." }, { b: 11, s: 18, m: "Every child deserves to feel welcome in the classroom." }];
   const c = { id: VD.xId("2127477400355422401"), c: "Amerikalı xristian fəal Ms. Rachel ABŞ-nin islamlaşmasını dəstəklədiyini deyib", x: { id: "2127477400355422401", a: "CollinRugg", n: "Collin Rugg" } };
   const logs = [];
-  const m = await VD.xMetn(c, { env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: gem({ elave: "", basliq: "Uşaq bloqeri Ms. Rachel adlarına görə uşaqlara fərqli münasibətə qarşı çıxıb.",
+  const m = await VD.xMetn(c, { env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0", TERCUME_MENA: "0" }, fetch: gem({ elave: "", basliq: "Uşaq bloqeri Ms. Rachel adlarına görə uşaqlara fərqli münasibətə qarşı çıxıb.",
     tercume: ["İnsanlar niyə fələstinlilər haqqında bilmir?", "Bağça müəllimi kimi uşaqlara adlarına görə fərqli münasibət göstərildiyini görmüşəm.", "Hər uşaq sinifdə özünü xoş qarşılanmış hiss etməlidir."] }),
     policy: () => false, log: s => logs.push(s), D, esli: "Ms. Rachel speaks about Palestinians and discrimination against children because of their names", yazi: seqmentler.map(s => s.m).join(" "), yaziDil: "en", seqmentler });
   assert.ok(m.text, JSON.stringify(m) + " | " + logs.join(" | "));
@@ -962,7 +962,7 @@ test("X: a translation whose segment count does not match gets one separate tran
     : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(cavablar[Math.min(n++, 1)]) }] } }] }) });
   const c = { id: VD.xId("2127477400355422401"), c: "Uşaq bloqeri Ms. Rachel adlarına görə uşaqlara fərqli münasibətə qarşı çıxıb", x: { id: "2127477400355422401", a: "CollinRugg", n: "Collin Rugg" } };
   const logs = [];
-  const m = await VD.xMetn(c, { env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: f, policy: () => false, log: s => logs.push(s), D, esli: "Ms. Rachel speaks about children and names in the classroom", yazi: seqmentler.map(s => s.m).join(" "), yaziDil: "en", seqmentler });
+  const m = await VD.xMetn(c, { env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0", TERCUME_MENA: "0" }, fetch: f, policy: () => false, log: s => logs.push(s), D, esli: "Ms. Rachel speaks about children and names in the classroom", yazi: seqmentler.map(s => s.m).join(" "), yaziDil: "en", seqmentler });
   assert.ok(m.tercume, JSON.stringify(m) + " | " + logs.join(" | "));
   assert.equal(m.tercume.seqmentler.length, 3);
   assert.ok(n >= 2, "mətn sorğusu + bir ayrıca tərcümə sorğusu (dil düzəlişi ola bilər)");
