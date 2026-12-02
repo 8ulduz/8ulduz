@@ -109,6 +109,12 @@ test("ekran: when the re-check finds a NEW foreign text, duzelt runs once more w
   const b = await run(n => (n === 1 ? ZOHRAN : HASAN));
   assert.equal(b.dz.length, 2, "duzelt yalnız bir dəfə əlavə");
   assert.ok(b.logs.some(s => /klip götürülmür \(montajdan əvvəl/.test(s)), b.logs.join("\n"));
+  // Təkrar yoxlama alət xətası ilə qayıdırsa (iş 46892062673: «cavab JSON deyil — yoxlanmadı») düzəliş tətbiq olunur, son qapı yoxlayır.
+  const c = await run(n => (n === 1 ? ZOHRAN : { gecmir: "cavab JSON deyil — yoxlanmadı" }));
+  assert.ok(c.got, c.logs.join("\n"));
+  assert.equal(c.dz.length, 1);
+  assert.ok(c.logs.some(s => /təkrar yoxlama alınmadı \(cavab JSON deyil — yoxlanmadı\) — düzəliş tətbiq olunur, son qapı yoxlayacaq/.test(s)), c.logs.join("\n"));
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(c.dir, "xeber.json"), "utf8")).kesilen, [{ bas: 26.58, son: 32.66 }]);
 });
 
 test("ekran: the final gate's face geometry ignores a timed cover (only on screen moments) but still stops a whole-clip patch on the face", () => {
