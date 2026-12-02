@@ -57,8 +57,36 @@ async function quota(r) {
 // info: cavab verən modelin adı (info.model) — video arxivinin yoxlama sübutu üçün (video-arxiv.cjs).
 // Kvota dəftəri (gemini-say.cjs; koordinator, 2026-11-29): GEMINI_SAY_FAYL verilibsə hər uğurlu sorğu məqsədi (çağıranın faylı və funksiyası)
 // və modeli ilə sayılır, günlük limiti bitən model bir saat soruşulmur, qeyri-vacib iş (GEMINI_QEYRI_VACIB=1) pay dolanda çağırmır.
+// --- Cavab keşi (koordinator, 2026-12-02 — kvota tədbiri 4: «namizəd üzrə cavab keşi») --------------------------------------------
+// Eyni namizədin eyni sorğusu (mətn + kadrlar — bütün gövdənin heşi) KES_SAAT saat ərzində Gemini-yə ikinci dəfə getmir: namizəd sonrakı
+// qapıda (pay, fasilə, örtük) dayananda növbəti dövrədə eyni sual yenidən verilirdi. Yalnız çağıran açıq istəyəndə (info.kes — ilk sual:
+// seçim/mətn sorğuları və kadr yoxlaması; düzəliş, təkrar və redaktor sorğuları keşlənmir, onlar fərqli cavab üçün təkrarlanır) və yalnız
+// JSON kimi oxunan cavab saxlanır. Keşdən cavab sayılmır (kvotadan yemir), jurnalda «keşdən». Dəftərin yanında (.sosial-video/gemini-kes.json:
+// canlı iş yazır, önizləmə keşdən oxuyur); GEMINI_SAY_FAYL yoxdursa (testlər, yerli iş) keş yoxdur. Söndürmək: GEMINI_KES=0.
+const KES_SAAT = 6, KES_MAX = 300, KES_RAW_MAX = 30000;
+const kesFayl = env => (env.GEMINI_SAY_FAYL && env.GEMINI_KES !== "0" ? path.join(path.dirname(env.GEMINI_SAY_FAYL), "gemini-kes.json") : "");
+const kesAcar = body => require("crypto").createHash("sha1").update(body).digest("hex").slice(0, 24);
+function kesOxu(fayl, now = Date.now()) {
+  let j = {};
+  try { j = JSON.parse(fs.readFileSync(fayl, "utf8")) || {}; } catch {}
+  return Object.fromEntries(Object.entries(j).filter(([, v]) => v && typeof v.raw === "string" && now / 1000 - Number(v.t) < KES_SAAT * 3600));
+}
+function kesYaz(fayl, acar, raw, model, now = Date.now()) {
+  try { JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch { return; }   // JSON deyil — saxlanmır (növbəti dəfə yenidən soruşulsun)
+  if (String(raw).length > KES_RAW_MAX) return;
+  const j = kesOxu(fayl, now);
+  j[acar] = { t: Math.floor(now / 1000), model, raw };
+  const son = Object.entries(j).sort((a, b) => b[1].t - a[1].t).slice(0, KES_MAX);
+  try { fs.mkdirSync(path.dirname(fayl), { recursive: true }); fs.writeFileSync(fayl, JSON.stringify(Object.fromEntries(son))); } catch {}
+}
 async function gemini(prompt, key, f, log, env = process.env, info = {}) {
   const say = Boolean(GS && env.GEMINI_SAY_FAYL), kim = say ? GS.cagiran() : "";   // çağıran: ilk gözləmədən əvvəl (yığın sonra itir)
+  const kf = info?.kes ? kesFayl(env) : "";
+  const kesBody = kf ? JSON.stringify(Array.isArray(prompt) ? prompt : [{ text: prompt }]) : "", acar = kf ? kesAcar(kesBody) : "";
+  if (acar) {
+    const h = kesOxu(kf)[acar];
+    if (h) { log(`video: Gemini cavabı keşdən (${Math.round((Date.now() / 1000 - h.t) / 60)} dəq əvvəlki eyni sorğu, ${h.model}) — kvotadan yemir`); info.model = h.model; info.kes = "hit"; return h.raw; }
+  }
   const listed = await models(key, f);
   const order = [...new Set([env.GEMINI_MODEL, ...(listed.length ? listed : FALLBACK_MODELS)].filter(Boolean))].slice(0, 6);
   if (say && env.GEMINI_QEYRI_VACIB === "1") {
@@ -93,7 +121,9 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
       log(`video: ssenari modeli ${model}${eh ? ` (ehtiyat: ${eh})` : ""}`);
       info.model = model;
       if (say) info.meqsed = GS.qeyd(model, { env, kim, ehtiyat: eh });
-      return parts.filter(p => !p.thought).map(p => p.text || "").join("");
+      const cavab = parts.filter(p => !p.thought).map(p => p.text || "").join("");
+      if (acar) kesYaz(kf, acar, cavab, model);
+      return cavab;
     }
   }
   if (say) GS.alinmadi({ env });
@@ -428,7 +458,7 @@ async function ssenari(a, page, { env = process.env, fetch: f = globalThis.fetch
   const VY = require("./video-yazi.cjs");
   const tq = seqmentler.length ? `\n${VY.tercumeQayda({ dil: yaziDil }, dil())}${VY.tercumeBlok(seqmentler)}\nJSON cavaba "tercume" massivini də əlavə et: [${seqmentler.map(() => '"..."').join(", ")}].\n` : "";
   const prompt = promptOf().replace("{title}", clean(a.title)).replace("{bolme}", clean(a.bolme || a.category || "")).replace("{source}", source) + tq;
-  const raw = await gemini(prompt, key, f, log, env);
+  const raw = await gemini(prompt, key, f, log, env, { kes: true });   // cavab keşi: xəbərin ilk ssenari sualı
   if (raw == null) return null;
   let j = null;
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
@@ -788,4 +818,4 @@ const BANK = ["Pixabay", "Pexels"];
 const kredit = klip => [...new Set((klip || []).map(k => clean(k.kredit || k.p)).filter(Boolean))]
   .sort((a, b) => BANK.includes(a) - BANK.includes(b)).join(", ");
 
-module.exports = { qisaDilli, dilGosteris, dilQapi, dilDovresi, dilDuzelt, dilPromptOf, DIL_PROMPT, DIL_CEHD, qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, SERH_ORIJINAL, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };
+module.exports = { kesFayl, kesAcar, KES_SAAT, qisaDilli, dilGosteris, dilQapi, dilDovresi, dilDuzelt, dilPromptOf, DIL_PROMPT, DIL_CEHD, qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, SERH_ORIJINAL, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };
