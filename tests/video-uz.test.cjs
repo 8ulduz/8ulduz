@@ -27,13 +27,14 @@ test("üz: faces that do not fit (two people, a wide shot) — no crop, the full
   assert.equal(V.uzKesim(genis, null), null, "üzlər bilinmir — uzKesim pəncərə vermir (cerceve: tam en)");
   assert.equal(V.uzKesim({ file: "v.mp4", w: 720, h: 1280 }, iki), null, "şaquli klip kəsilmir");
   const m = V.tamEnXerite(genis);
-  assert.deepEqual([m.sx, m.sy, m.ox, m.oy], [1080, 608, 0, -656], "kadr enində, şaquli ortada");
+  assert.deepEqual([m.sx, m.sy, m.ox, m.oy], [1080, 608, 0, -656], "blok bilinmirsə kadr enində, şaquli ortada");
+  assert.deepEqual(V.tamEnXerite({ ...genis, blokUst: 1104 }).oy, -496, "blok varsa kadrın altı blokun yuxarı sərhədinə (1104) dirənir");
   assert.ok(V.uzlerGorunur(m, iki), "tam en kadrında üzlər görünür");
   // ffmpeg: kadr kəsilmir, fonda bulanıq nüsxə.
   const fixture = require("./fixtures/video-xeber.json"), p = V.prepare(fixture, { footage: true }), tl = V.timeline(p, null);
   const args = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "L.png", out: "o.mp4", clips: [{ ...genis, dur: 20 }], p, uz: { file: "k.mp4", uzler: iki } });
   const fc = args[args.indexOf("-filter_complex") + 1];
-  assert.match(fc, /split=2\[f0a\]\[f0b\];\[f0b\]scale=1080:1920:force_original_aspect_ratio=increase:flags=bicubic,crop=1080:1920,boxblur=30:3,eq=brightness=-0\.08\[f0g\];\[f0a\]scale=1080:608:flags=bicubic\[f0o\];\[f0g\]\[f0o\]overlay=0:656/);
+  assert.match(fc, /split=2\[f0a\]\[f0b\];\[f0b\]scale=1080:1920:force_original_aspect_ratio=increase:flags=bicubic,crop=1080:1920,boxblur=30:3,eq=brightness=-0\.08\[f0g\];\[f0a\]scale=1080:608:flags=bicubic\[f0o\];\[f0g\]\[f0o\]overlay=0:496/);
   assert.doesNotMatch(fc, /\[0:v\][^;]*crop=1080:1920:\d+:0/, "9:16 kəsimi yoxdur");
   // Üzə görə kəsim: pəncərə uzKesim-in yerində.
   const a2 = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "L.png", out: "o.mp4", clips: [{ ...RUMEYSA, dur: 20 }], p, focus: () => 0.75, uz: { file: RUMEYSA.file, uzler: RUZ } });

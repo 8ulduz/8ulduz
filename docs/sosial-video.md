@@ -994,7 +994,7 @@ Sahib iki videonu Instagram-dan sildi: «kadrda hər şey yarım düşür… bə
 
 Qayda (`video-xeber.cjs` `cerceve`; bütün yollar — öz görüntülü xəbər, dünya, X, hesab, sahibin növbəsi — eyni montajdan keçir):
 
-- Üfüqi və kvadrat klipin standartı **tam endir**: kadr enində ortada, yuxarısı və aşağısı onun bulanıq nüsxəsi.
+- Üfüqi və kvadrat klipin standartı **tam endir**: kadr enində, altı bizim xəbər blokunun yuxarı sərhədinə (`blok().fadeTop`) dirənir, yuxarıda qalan yer onun bulanıq nüsxəsidir. Blok kadrın heç bir hissəsini örtmür (Bahar önizləməsində ortadakı kadrın aşağı üçdə biri — mikrofon, əllər — blokun altında qalmışdı). Kadr blokun üstünə sığmırsa ortada qalır.
 - 9:16 kəsimə yalnız bir halda icazə var: tapmanın üz qutusu (bütün yoxlama kadrlarında üzün tutduğu sahə) pəncərəyə kənar ehtiyatı ilə tam sığır (`uzKesim`). Pəncərənin yeri o zaman hərəkətə görə seçilir (`focusOf`), üz pəncərədən çıxmır.
 - Üz yoxdursa, bilinmirsə (tapma işləməyib, montajın başqa klipi) və ya sığmırsa — kəsim yoxdur, tam en.
 - Montajdan əvvəlki yoxlama eyni çərçivəni görür (`sosial-video.cjs` `kadrPlan`).
