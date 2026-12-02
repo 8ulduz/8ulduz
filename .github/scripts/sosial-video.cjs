@@ -215,6 +215,8 @@ function readState(file, now) {
     sx: Object.fromEntries(Object.entries(s.sx && typeof s.sx === "object" ? s.sx : {}).filter(([, o]) => o && sec - Number(o.t) < 21 * 86400)),
     // sq: sahibin növbəsi (video-dunya.cjs sahibNovbe: id → { s, n, t, sebeb, tr, movzu }), 14 gün.
     sq: Object.fromEntries(Object.entries(s.sq && typeof s.sq === "object" ? s.sq : {}).filter(([, o]) => o && sec - Number(o.t) < 14 * 86400)),
+    // hd: gedən videoların hadisə izi (hadiseTekrar: id → { t, title, ad, b, i }), HADISE_H saat.
+    hd: Object.fromEntries(Object.entries(s.hd && typeof s.hd === "object" ? s.hd : {}).filter(([, o]) => o && sec - Number(o.t) < HADISE_H * 3600)),
     qv: Object.fromEntries(Object.entries(s.qv && typeof s.qv === "object" ? s.qv : {}).filter(([, o]) => o && sec - Number(o.t) < KEEP_S)),
     // fq: bütün qolları yığılmayan futbol nəticələri (videosuz qalan matçlar, gündəlik hesabat).
     fq: Object.fromEntries(Object.entries(s.fq && typeof s.fq === "object" ? s.fq : {}).filter(([, o]) => o && sec - Number(o.t) < KEEP_S)),
@@ -587,6 +589,58 @@ function eyniHadise(x, y) {
   const soz = ortaq(x.t.head, y.t.head);
   return ortaq(x.ad, y.ad) >= 1 && soz >= 3 && soz * 2 >= Math.min(x.t.head.length, y.t.head.length);
 }
+// --- Hadisə təkrarı bütün yollarda (koordinator, 2026-12-02) ----------------------------------------------------------------------
+// Sarıyerdə fırtınada sahilə oturan «Alya Beren» gəmisi (göyərtədə azərbaycanlılar) ~15 dəqiqə arayla iki dəfə getdi: iş 46874390825
+// «Azərbaycanlıların da olduğu gəmidə təhlükəli anlar» (Axar.az; IG Dgch5nrh_2M, FB 1725048469209768) və iş 46876252970
+// «Azərbaycanlıların olduğu gəmi fırtınaya düşdü» (Day.Az/Konkret.az; IG Dgci0PdzlDV). Başlıqlarda 2 ortaq kök var idi, birincinin
+// xülasəsi tək «İstanbul» sözü idi — başlığa/xülasəyə baxan qayda (sameTopic, eyniHadise) tutmadı. Burada izi videonun özünün mətni verir
+// (başlıq + diktor/şərh mətni): xüsusi adlar (cümlənin ilk sözü deyil; ölkə, böyük şəhər, ümumi adlar sayılmır — ZEIF_AD). Gedən hər video
+// (hava xaric) izi ilə HADISE_H saat yadda qalır (state.hd). Yeni namizəd eyni hadisədir: ən azı 2 güclü ad ortaqdır və başlığında köhnə
+// videoda olmayan güclü ad yoxdur (eyni nazirin başqa adamla görüşü başqa hadisədir). Eyni hadisədən ikinci video yalnız gerçək yeni
+// inkişafla (başlıqda köhnə videoda olmayan nəticə: xilas edildi, təxliyə edildi, tapıldı, saxlanıldı, həlak oldu …) və ən tezi
+// HADISE_YENI_H saat sonra gedir. Söndürmək: VIDEO_HADISE=0.
+const HADISE_H = 24, HADISE_YENI_H = 3;
+const ZEIF_AD = new Set(("azərb türki türkə rusiy ukray iran gürcü ermən ameri avrop istan ankar izmir bakı gəncə sumqa moskv tehra londo " +
+  "paris berli itali alman frans ispan israi fələs qəzza çin yapon koreya pakis hindi ərəbi səudi misir suriy iraq qazax özbək türkm " +
+  "qırğı belar polşa prezi ilham əliye mehri respu nazir dövlə milli şəhər rayon kənd azərbaycanlı " +
+  // Qurum adlarının sözləri (iki ayrı FHN/DİN hadisəsi «Fövqəladə Hallar», «Daxili İşlər» ilə birləşməsin):
+  "daxil işlər fövqə hallar polis idarə xidmə komit mərkə şirkə məhkə proku təhlü sərhə gömrü müdaf qüvvə xaric parla məcli " +
+  "hökum kabin birlə millə şura assam fond bank akade agent depar baş ali səhiy təhsi nəqli energ iqtis ekolo mədən idman gənclə " +
+  "xəstə unive məktə bələd icra ofis").split(" ").map(w => w.slice(0, 5)));
+const INKISAF = [["xilas", /xilas (edil|olun)|qurtarıl/u], ["təxliyə", /təxliyə (edil|olun)/u], ["tapıldı", /(?<!\p{L})tapıl/u],
+  ["saxlanıldı", /saxlanıl|həbs (edil|olun)|(?<!\p{L})tutul(ub|du)/u], ["ölüm", /həlak|(?<!\p{L})öl(üb|dü|ən)(?!\p{L})|vəfat/u],
+  ["yaralı", /yaralan/u], ["söndürüldü", /söndürül/u], ["hökm", /hökm|məhkum/u], ["istefa", /istefa/u], ["açıldı", /yenidən açıl|bərpa (edil|olun)/u]];
+function hadiseAdlari(metn) {
+  const ad = new Set();
+  for (const c of S.clean(metn).split(/(?<=[.!?…:])\s+/u)) {
+    const sozler = c.match(/[\p{L}\p{N}]+/gu) || [];
+    sozler.forEach((w, i) => { if (i > 0 && /^\p{Lu}\p{Ll}{2,}$/u.test(w)) { const k = w.toLocaleLowerCase("az").slice(0, 5); if (!ZEIF_AD.has(k)) ad.add(k); } });
+  }
+  return [...ad];
+}
+// Videonun izi: { ad: güclü adlar (başlıq + mətn), b: başlığın güclü adları, i: mətndəki inkişaf nişanları }.
+function hadiseIzi(x) {
+  const basliq = S.clean(x?.title), metn = `${basliq}. ${S.clean(x?.text || x?.summary || "")}`.toLocaleLowerCase("az");
+  // Başlığın da ilk sözü sayılmır: başlıq həmişə böyük hərflə başlayır («Gəmi fırtınaya düşdü» — «gəmi» ad deyil).
+  const b = hadiseAdlari(basliq);
+  return { ad: hadiseAdlari(`${basliq}. ${S.clean(x?.text || x?.summary || "")}`).slice(0, 60), b, i: INKISAF.filter(([, re]) => re.test(metn)).map(([k]) => k) };
+}
+// Namizəd son HADISE_H saatda gedən videonun hadisəsidirsə səbəb, deyilsə "".
+function hadiseTekrar(x, state, now, env = process.env) {
+  if (env.VIDEO_HADISE === "0" || !x || x.tur === "hava") return "";
+  const sec = Math.floor(now / 1000), iz = hadiseIzi(x), basliqIz = INKISAF.filter(([, re]) => re.test(S.clean(x.title).toLocaleLowerCase("az"))).map(([k]) => k);
+  for (const [id, o] of Object.entries(state?.hd || {})) {
+    if (!o || id === String(x.id) || sec - Number(o.t) >= HADISE_H * 3600) continue;
+    const kad = Array.isArray(o.ad) ? o.ad : [], ortaq = iz.ad.filter(k => kad.includes(k));
+    if (ortaq.length < 2 || iz.b.some(k => !kad.includes(k))) continue;
+    const deq = Math.round((sec - Number(o.t)) / 60), yeni = basliqIz.filter(k => !(o.i || []).includes(k));
+    const nece = `${deq} dəq əvvəl «${S.clean(o.title).slice(0, 80)}» getdi (ortaq adlar: ${ortaq.slice(0, 5).join(", ")})`;
+    if (!yeni.length) return `eyni hadisədən video ${nece}; yeni inkişaf yoxdur`;
+    if (sec - Number(o.t) < HADISE_YENI_H * 3600) return `eyni hadisədən video ${nece}; yeni inkişaf («${yeni.join(", ")}») var, amma ${HADISE_YENI_H} saat keçməyib`;
+  }
+  return "";
+}
+
 const menbeSayi = a => 1 + (Array.isArray(a?.alts) ? a.alts.length : 0);
 const adi = s => S.clean(s).toLocaleLowerCase("az");
 const adlar = a => [a?.source, ...(a?.alts || []).map(y => y?.source)].map(adi);
@@ -1109,7 +1163,9 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     }
     // Sərt qapı (koordinator, 2026-12-01; Instagram postumuzu sildi — iş 46454436500, İzmir): uşaqlara zorakılıq haqqında xəbərdən video
     // hazırlanmır, kadra baxmadan (video-qayda.cjs usaqZorakiliq; bütün yollar — faylsız şəkilli/kart videosu da).
-    const usq = x && env.QADAGA !== "0" ? VQ.qadaganMetn(x.title, x.text, x.summary, x.esli?.metn, x.izah) : "";
+    let usq = x && env.QADAGA !== "0" ? VQ.qadaganMetn(x.title, x.text, x.summary, x.esli?.metn, x.izah) : "";
+    // Hadisə təkrarı (hadiseTekrar; bütün yollar — xəbər, dünya, X, kanal, hesab): son 24 saatda gedən videonun hadisəsidirsə namizəd atılır.
+    if (x && !usq) { const h = hadiseTekrar(x, args.state, args.now, env); if (h) usq = h; }
     if (!x || (!(trk?.redd || usq) && (!file || !fs.existsSync(file)))) return x;
     const olcu = trk?.redd || usq ? null : olcuFn(file);
     let redd = trk?.redd || usq || (olcu && olcu.dur < KLIP_MIN_S ? `klip ${Math.round(olcu.dur * 10) / 10} s — videonun ən azı ${VX.MIN_S} s-i olmalıdır, klip təkrarlanmır` : "");
@@ -1222,7 +1278,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     }
     if (!redd) return x;
     if (ortukRedd) izYaz(file, redd, { env: x.sahib ? { ...env, VIDEO_IZ: "0" } : env });
-    log(`video: ${trk?.redd ? "namizəd" : "klip"} götürülmür (${redd}) — ${x.title}; növbəti namizəd`);
+    log(`video: ${trk?.redd || usq ? "namizəd" : "klip"} götürülmür (${redd}) — ${x.title}; növbəti namizəd`);
     const skip = { ...(args.state.skip || {}) };   // bu cəhddə ötürülən namizədlər yadda qalsın (bir də yoxlanmasın)
     const hx = { ...(args.state.hx || {}) };       // hesab videosunun rədləri (video-hesab.cjs, 60 gün): geri qaytarmada itməsin
     for (const k of Object.keys(args.state)) delete args.state[k];
@@ -1640,7 +1696,9 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   if (sq && res.posted.length) (state.sx ||= {})[x.id] = { t, grup: sq.grup, qol: sq.qol, dil: sq.dil || "", tur: x.tur || "xeber", title: x.title, ids, ...(xa ? { a: xa } : {}), ...(x.movzu ? { m: x.movzu } : {}), ...(x.istiqamet ? { ist: x.istiqamet } : {}),
     dur: Number(meta.duration) || 0, orijinal: Boolean(meta.orijinal_ses), ...(meta.qisaKlip ? { qisa: true } : {}) };
   if (x.qaynar && res.posted.length) (state.qv ||= {})[x.id] = { t, ilk: x.qaynar.ilk, siqnal: x.qaynar.siqnal, say: x.qaynar.say, title: x.title, nets: res.posted };
-  if (x.tur === "hava") { const d = /^\d{4}-\d{2}-\d{2}$/.test(String(x.gun || "")) ? x.gun : bakuClock(now).day; (state.hava ||= {})[d] = state.hava[d] || t; return res; }
+  // Hadisənin izi (hadiseTekrar): gedən hər video (hava xaric), HADISE_H saat.
+  if (res.posted.length && x.tur !== "hava") (state.hd ||= {})[x.id] = { t, title: S.clean(x.title).slice(0, 160), ...hadiseIzi(x) };
+  if (x.tur === "hava") { const d =/^\d{4}-\d{2}-\d{2}$/.test(String(x.gun || "")) ? x.gun : bakuClock(now).day; (state.hava ||= {})[d] = state.hava[d] || t; return res; }
   // Maraqlı video: gündəlik həddə və fasiləyə sayılır (seçimdə yazılıb), xəbər mövzularının siyahısına düşmür.
   if (x.tur === "x") { state.v[x.id] = state.v[x.id] || t; (state.xv ||= {})[x.id] = state.xv[x.id] || t; if (x.movzu) (state.xm ||= {})[x.movzu] = state.xm[x.movzu] || t; return res; }
   if (x.tur === "hesab") { state.v[x.id] = state.v[x.id] || t; (state.hv ||= {})[x.id] = state.hv[x.id] || t; VHS.ortukSifirla(state, x); return res; }
@@ -1834,7 +1892,7 @@ async function main() {
   process.exitCode = 2;
 }
 
-module.exports = { sahibSec, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
+module.exports = { hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
   yasSetri, turkiyeOptions, turkiyeSay, turkiyeRedd, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, SN_DEQ };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });
