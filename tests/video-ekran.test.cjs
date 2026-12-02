@@ -176,3 +176,32 @@ test("ekran: OCR task — wall posters are the physical scene (pass), the studio
     assert.match(p, /Studiyanın arxasındakı ekranda və ya monitorda göstərilən verilişin,\s+şounun, kanalın adı və qrafikası da səhnə DEYİL/);
   }
 });
+
+test("ekran: static-only boxes Gemini did not see and that are not in a corner are not covered (Rachel's glass and hand, iş 46897832219); corner boxes and a silent Gemini keep the old rule", async () => {
+  const rachel = [
+    { x0: 0.825, y0: 0.5444, x1: 0.8625, y1: 0.6222, tip: "statik" },
+    { x0: 0.21875, y0: 0.6778, x1: 0.275, y1: 0.7333, tip: "statik" },
+    { x0: 0.125, y0: 0.7111, x1: 0.1625, y1: 0.7667, tip: "statik" },
+  ];
+  const tmzKunc = { x0: 0.9125, y0: 0.0667, x1: 0.9625, y1: 0.1667, tip: "statik" };
+  const loqo = { x0: 0.02, y0: 0.02, x1: 0.1, y1: 0.08, tip: "loqo", kadrlar: [1, 2, 3, 4, 5, 6] };
+  const N = [1, 2, 3, 4, 5, 6];
+  const r = await VO.tap("k.mp4", { env: {}, deps: { kadrSay: () => N, statik: () => ({ qutular: [...rachel, tmzKunc] }), gemini: async () => ({ qutular: [loqo], uzler: [] }) } });
+  assert.equal(r.gorulmeyen?.length, 3, JSON.stringify(r.gorulmeyen));
+  assert.ok(!r.sil.some(b => rachel.some(q => q.x0 === b.x0 && q.y0 === b.y0)), "stəkan, əl — örtülmür");
+  assert.ok(r.sil.some(b => b.x0 === tmzKunc.x0), "küncdəki statik qutu örtülür (TMZ loqosu kimi)");
+  assert.ok(r.sil.some(b => b.tip === "loqo"));
+  // Gemini cavab verməyibsə — əvvəlki kimi hamısı örtülür.
+  const x = await VO.tap("k.mp4", { env: {}, deps: { kadrSay: () => N, statik: () => ({ qutular: rachel }), gemini: async () => ({ xeta: "503" }) } });
+  assert.equal(x.gorulmeyen, undefined);
+  assert.equal(x.sil.length, 3);
+});
+
+test("ekran: the full-width background is blurred after the cover (delogo in source pixels) — no yellow smear of the screen text", () => {
+  const sil = [{ ...q, tip: "yazi", yazi: N.yazi, vaxt: [[13.4, 20.1]] }];
+  const k = VX.ortukKlip({ ...RACHEL, tamEn: true, cx: 0.5, ss: 10, d: 8 }, { sil }, P);
+  assert.match(k.ortukFon, /^delogo=x=25\d:y=(6\d|5\d):w=1\d\d:h=\d\d:enable=/);
+  assert.match(VX.clipFilter(k, 0), /\[f0b\]delogo=x=\d+:y=\d+:w=\d+:h=\d+:enable='between\(t\\,3\.40\\,10\.10\)',scale=1080:1920:force_original_aspect_ratio=increase[^;]*boxblur=30:3/);
+  // Kəsilmiş (9:16) kadrda fon yoxdur — ortukFon da yoxdur.
+  assert.equal(VX.ortukKlip({ ...RACHEL, cx: 0.5, ss: 10, d: 8 }, { sil }, P).ortukFon, undefined);
+});

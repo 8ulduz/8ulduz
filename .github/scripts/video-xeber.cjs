@@ -869,7 +869,7 @@ function clipFilter(c, i) {
   else if (c.tamEn) {
     // Tam en: kadr kəsilmir; fonda onun böyüdülmüş, bulanıq, bir az tünd nüsxəsi.
     const m = tamEnXerite(c);
-    body = `${head},split=2[f${i}a][f${i}b];[f${i}b]scale=${W}:${H}:force_original_aspect_ratio=increase:flags=bicubic,crop=${W}:${H},boxblur=30:3,eq=brightness=-0.08[f${i}g];`
+    body = `${head},split=2[f${i}a][f${i}b];[f${i}b]${c.ortukFon ? `${c.ortukFon},` : ""}scale=${W}:${H}:force_original_aspect_ratio=increase:flags=bicubic,crop=${W}:${H},boxblur=30:3,eq=brightness=-0.08[f${i}g];`
       + `[f${i}a]scale=${m.sx}:${m.sy}:flags=bicubic[f${i}o];[f${i}g][f${i}o]overlay=${-m.ox}:${-m.oy}${ort}`;
   }
   else if (!fitsWide(c)) body = `${head},scale=${W}:${H}:force_original_aspect_ratio=increase:flags=bicubic,crop=${W}:${H}${ort}`;
@@ -914,7 +914,10 @@ function ortukKlip(c, ortuk, p) {
   let k = process.env.VIDEO_ZUM !== "0" && !c.tamEn ? (VO.cixar(ortuk.sil, m, W, H, blokUst) || VO.zum(ortuk.sil, m, W, H, blokUst)) : null;   // VIDEO_ZUM=0: həmişə panel
   if (k && !uzlerGorunur(k, c.uzler)) k = null;
   const mm = k || m, yamaq = VO.yamaqlar(ortuk.sil, mm, W, H, blokUst);
-  return { ...d, ...(k ? { kesim: k } : {}), ortuk: VO.filtr(ortuk.sil, mm, W, H, blokUst, COLOR.bg), ...(yamaq.length ? { yamaq } : {}) };
+  // Tam en fonu (koordinator, 2026-12-02; Rachel önizləməsi — bulanıq fonda ekranın sarı yazısı ləkə kimi qaldı): fon mənbənin öz
+  // kadrından bulandırılır — örtük (delogo) fondan əvvəl, mənbə koordinatlarında da qoyulur (ortukFon).
+  const fon = c.tamEn && c.w > 0 && c.h > 0 ? VO.filtr(ortuk.sil, { sx: c.w, sy: c.h, ox: 0, oy: 0 }, c.w, c.h, c.h + 100, COLOR.bg) : "";
+  return { ...d, ...(k ? { kesim: k } : {}), ortuk: VO.filtr(ortuk.sil, mm, W, H, blokUst, COLOR.bg), ...(fon ? { ortukFon: fon } : {}), ...(yamaq.length ? { yamaq } : {}) };
 }
 // Liqatura yoxdur (koordinator, 2026-11-30; iş 46482747508, «Bəlalı sevgi filmi»): Roboto-nun «fi» liqaturası i-nin nöqtəsini udur və
 // başlıq «fılmi», «fıkir», «fıziki» kimi oxunurdu (ASS-də mətn düzgün idi). libass-in sadə formalaşdırması (HarfBuzz-suz, FriBidi) liqatura

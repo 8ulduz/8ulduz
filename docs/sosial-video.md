@@ -1038,6 +1038,8 @@ Ms. Rachel (iş 46867513732): tam en kadrında 14-cü saniyədə studiyanın ekr
   - Kəsimdən sonra aralıqlar sürüşür (`vaxtSurusdur`).
 - **Bir dəfə də düzəliş** (`sosial-video.cjs` `ortukluSec`). Təkrar yoxlama yeni yad yazı tapsa, onun anı orijinal klipə qaytarılır (`vaxtGeri`) və `duzelt` bütün yazılarla bir dəfə də işləyir. Ondan sonra yoxlama və son qapı sərtdir: yad yazı qalsa, klip getmir.
 - Test: `tests/video-ekran.test.cjs`, real fixture `tests/fixtures/rachel-ekran`. Gözlənən nəticə «örtülür» (14–20 s və 27–29 s).
+- **Loqo yoxdursa örtük yoxdur** (`tap` gorulmeyen). Statik tapmanın qutusu örtülmür, əgər Gemini cavab verib orada örtük görməyibsə və qutu kadrın küncündə deyilsə: bu, səhnə əşyasıdır (stəkan, mikrofon). Rachel önizləməsində belə qutular boz ləkə qoymuşdu. Gemini cavab verməyibsə qutu örtülür.
+- **Tam en fonu** örtükdən sonra bulandırılır (`ortukFon`: mənbə koordinatlarında delogo). Fonda yad yazının rəngli ləkəsi qalmır.
 
 ## Düzüm: blok aşağıda, mənbə sətri yoxdur, kompas gülü (sahib, 2026-11-29)
 

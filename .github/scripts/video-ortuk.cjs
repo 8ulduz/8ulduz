@@ -302,11 +302,18 @@ async function tap(file, { env = process.env, fetch: f = globalThis.fetch, log =
   const N = (deps.kadrSay || (() => { try { const M = require("./video-menbe.cjs"), p = require("./video-arxiv.cjs").probe(file); return M.kadrVaxtlari(p.dur, tam ? M.TAM_KADR_SAY : M.KADR_SAY, tam); } catch { return []; } }))();
   const kecici = (gm.qutular || []).filter(b => b.kadrlar?.length && N.length >= 6 && b.kadrlar.length <= KECICI_MAX && b.kadrlar.length * 3 <= N.length && b.kadrlar.every(k => k <= N.length))
     .map(b => ({ ...b, t: N[b.kadrlar[0] - 1], tler: b.kadrlar.map(k => N[k - 1]) }));
-  const qutular = birlesdir((gm.qutular || []).filter(b => !kecici.some(k => k.x0 === b.x0 && k.y0 === b.y0 && k.x1 === b.x1 && k.y1 === b.y1)), st.qutular || []);
+  const hamisi = birlesdir((gm.qutular || []).filter(b => !kecici.some(k => k.x0 === b.x0 && k.y0 === b.y0 && k.x1 === b.x1 && k.y1 === b.y1)), st.qutular || []);
+  // Loqo yoxdursa örtük də yoxdur (koordinator, 2026-12-02; Ms. Rachel önizləməsi, iş 46897832219 — stəkanın, əlin üstündə boz ləkələr):
+  // yalnız statik tapmanın qutusu (Gemini cavab verib, amma orada örtük görməyib) kadrın küncündə deyilsə (loqo, su nişanı adətən
+  // küncdədir — kenarPay) örtülmür: səhnənin hərəkətsiz əşyasıdır (stəkan, mikrofon, masa). Gemini cavab verməyibsə əvvəlki kimi örtülür;
+  // əsl örtük qalsa montajdan əvvəlki yoxlama (OCR) və son qapı tutur.
+  const kunc = b => { const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2, k = H.kenarPay; return (cx < k || cx > 1 - k) && (cy < k || cy > 1 - k); };
+  const gorulmeyen = Array.isArray(gm.qutular) && !gm.xeta ? hamisi.filter(b => b.tip === "statik" && !kunc(b)) : [];
+  const qutular = hamisi.filter(b => !gorulmeyen.includes(b));
   const g = gm.birge ? "gemini (kadr yoxlaması ilə bir sorğuda)" : "gemini";
   const yol = gm.qutular ? (st.xeta ? g : `${g}+statik`) : st.xeta ? "heç biri" : "statik";
   const uzler = gm.uzler || null;
-  return { ...qerar(qutular, uzler), qutular, uzler, yol, ...(kecici.length ? { kecici } : {}), ...(gm.xeta ? { gemXeta: gm.xeta } : {}), ...(st.sehne?.length ? { sehne: st.sehne.length } : {}), ms: Date.now() - t0 };
+  return { ...qerar(qutular, uzler), qutular, uzler, yol, ...(kecici.length ? { kecici } : {}), ...(gm.xeta ? { gemXeta: gm.xeta } : {}), ...(st.sehne?.length ? { sehne: st.sehne.length } : {}), ...(gorulmeyen.length ? { gorulmeyen } : {}), ms: Date.now() - t0 };
 }
 
 // --- Montaj: mənbə qutusu → çıxış kadrının pikselləri və filtr ---------------------------------------------------------------
