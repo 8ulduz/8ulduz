@@ -110,3 +110,19 @@ test("ekran: when the re-check finds a NEW foreign text, duzelt runs once more w
   assert.equal(b.dz.length, 2, "duzelt yalnız bir dəfə əlavə");
   assert.ok(b.logs.some(s => /klip götürülmür \(montajdan əvvəl/.test(s)), b.logs.join("\n"));
 });
+
+test("ekran: the final gate's face geometry ignores a timed cover (only on screen moments) but still stops a whole-clip patch on the face", () => {
+  const { spawnSync } = require("child_process");
+  const UZ = [{ x0: 0.42, y0: 0.12, x1: 0.62, y1: 0.45 }];
+  const yoxla = sil => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ekran-son-"));
+    fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ title: "x", duration: 9, menbeVideo: true }));
+    fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "e", ortuk: { sil, uzler: UZ, yol: "gemini+statik", say: 1 } }));
+    return spawnSync(process.execPath, [path.resolve(".github/scripts/video-ortuk.cjs"), "yoxla", path.join(dir, "video.mp4"), path.join(dir, "video.json")], { env: { ...process.env, GEMINI_API_KEY: "", GITHUB_OUTPUT: "" }, encoding: "utf8" });
+  };
+  const vaxtli = yoxla([{ ...q, tip: "yazi", yazi: N.yazi, vaxt: [[13.4, 20.1], [25.9, 26.58]] }]);
+  assert.doesNotMatch(vaxtli.stdout, /təmizləmə yaması üzün üstündədir/, vaxtli.stdout);
+  const butov = yoxla([{ ...q, tip: "yazi", yazi: N.yazi }]);
+  assert.equal(butov.status, 1);
+  assert.match(butov.stdout, /təmizləmə yaması üzün üstündədir/, "klip boyu yamaq üzün üstündədirsə yenə getmir");
+});

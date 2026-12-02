@@ -951,7 +951,9 @@ async function main() {
   // seçimin yazdığı qutular (xeber.json ortuk.sil, ortuk.uzler) ilə həndəsə. Seçim bunu artıq rədd edir; bu, başqa yoldan gələnə sığortadır.
   try {
     const o = JSON.parse(fs.readFileSync(path.join(path.dirname(path.resolve(a2)), "xeber.json"), "utf8")).ortuk;
-    const b = (o?.sil || []).find(q => uzUstunde(q, o?.uzler || []));
+    // Vaxtlı örtük (qutuVaxtlari — studiyanın ekranı, yalnız göründüyü anlarda; iş 46882360169, Ms. Rachel): o anların kadrı yazının
+    // oxunduğu kadra bənzəyir, üz orada deyil — üz qutusu (bütün kadrların birləşməsi) ilə müqayisə olunmur (duzelt-in qərarı kimi).
+    const b = (o?.sil || []).find(q => !Array.isArray(q.vaxt) && uzUstunde(q, o?.uzler || []));
     if (b) {
       console.log(`::error::video: yad örtük yoxlaması — təmizləmə yaması üzün üstündədir (${b.tip}${b.yazi ? ` «${String(b.yazi).slice(0, 30)}»` : ""}); video heç bir şəbəkəyə getmir`);
       bitir(false, "təmizləmə yaması üzün üstündədir"); process.exitCode = 1; return;
