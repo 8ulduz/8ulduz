@@ -421,7 +421,9 @@ test("youtube: hooked to the video module — main only, real posting runs only,
   const job = wf.slice(wf.indexOf("\n  youtube:"));
   assert.ok(wf.includes("\n  youtube:") && job.length > 20, "sosial-video.yml-də youtube işi var");
   assert.match(job, /needs: video\n/);
-  assert.match(job, /if: \$\{\{ !cancelled\(\) && github\.ref == 'refs\/heads\/main' && needs\.video\.outputs\.paylas == '1' && needs\.video\.outputs\.yoxlandi == '1' \}\}/);
+  assert.match(job, /if: \$\{\{ !cancelled\(\) && github\.ref == 'refs\/heads\/main' && needs\.video\.outputs\.paylas == '1' && needs\.video\.outputs\.yoxlandi == '1' && needs\.video\.outputs\.blok != '1' \}\}/);
+  // Paylaşım nəzarətçisinin bloku (2026-12-02, paylasim-nezaret.yml): bloklanan video bura da getmir.
+  assert.match(fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "sosial-video.yml"), "utf8"), /blok: \$\{\{ steps\.paylas\.outputs\.blok \}\}/);
   assert.match(job, /uses: \.\/\.github\/workflows\/youtube\.yml\n\s+with:\n\s+artifact: video-xeber\n/);
   assert.ok(!/secrets: inherit|FB_PAGE_TOKEN|TIKTOK_/.test(job), "Facebook və TikTok açarı YouTube işinə getmir");
   assert.deepEqual([...job.matchAll(/(YOUTUBE_\w+): \$\{\{ secrets\.(YOUTUBE_\w+) \}\}/g)].map(m => m[1] === m[2] && m[1]), ["YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"]);

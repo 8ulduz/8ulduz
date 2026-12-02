@@ -201,6 +201,30 @@ Başlıqlarda yalnız 2 ortaq kök var idi, birincinin xülasəsi isə tək «İ
 - **Söndürmə:** `VIDEO_HADISE=0`.
 - **Test:** iki iş reqressiya testindədir (`tests/hadise-tekrar.test.cjs`).
 
+## Paylaşım nəzarətçisi: hesablara çıxanı platformanın özündən yoxla (koordinator, 2026-12-02)
+
+Sahib soruşdu: «Bu fərqli fərqli səhvlər nə vaxt bitəcək?» 2 dekabrda ardıcıl üç fərqli qüsur hesablara çıxdı: yarım kadr, eyni hadisədən iki video (Sarıyer gəmisi), dörd eyni hava videosu. Ortaq kök: kod yoxlanırdı, hesablara çıxan nəticəni heç kim yoxlamırdı.
+
+Nəzarətçi (`paylasim-nezaret.yml`, `.github/scripts/paylasim-nezaret.cjs`) paylaşılandan sonra işləyir və sosial-video-dan asılı deyil:
+- **Oxuma.** Son 24 saatın video postları platformanın özündən: Instagram və Facebook (Graph API), YouTube (kanalın uploads siyahısı, 2 vahid). TikTok oxunmur: onun refresh tokeni hər yenilənmədə dəyişir, nəzarətçi yeniləsə yükləyicinin tokeni pozula bilər; TikTok-a Instagram-dakı fayl gedir. Videolar Telegram-a getmir. Gemini işlənmir, pulsuzdur.
+- **Nə vaxt.** Yeniləmə nəzarətçisi zənciri (`watchdog.yml`) 15 dəqiqədən bir dispatch edir, sosial-video hər paylaşımdan sonra çağırır, cədvəl ehtiyatdır.
+- **Qaydalar** (həddlər `HEDD`-dədir, hər şəbəkə ayrıca):
+
+| Qayda | Pozuntu | Blok |
+|---|---|---|
+| hava | Bakı günündə 1-dən çox hava videosu | həmin gün yalnız hava |
+| eyni hadisə | eyni hadisə izi (`hadiseIzi`, postun mətnindən) 3 saat içində | yalnız o iz, 24 saat |
+| eyni başlıq | başlıq kökləri oxşarlığı ≥ `basliqJ`, 24 saat içində | o başlıq, 24 saat |
+| Türkiyə | Bakı günündə 2-dən çox Türkiyə videosu (`video-turkiye.cjs`, mətndən) | həmin gün yalnız Türkiyə |
+| tezlik | bir şəbəkədə 60 dəqiqədə 5-dən çox video | 60 dəqiqəlik fasilə |
+| eyni video | Instagram videosunun 3 kadrının (25/50/75%) dHash-ı başqa videonunku ilə eyni | tam dayanma, yalnız əl ilə açılır |
+
+- **Kadr izi.** dHash yalnız mənbə görüntüsünün sahəsindən hesablanır (kadrın yuxarı 3–54%-i): bizim blok, loqo və sonluq kartı çıxarılır, eyni şablonlu fərqli xəbərlər «təkrar» sayılmır. Hava videosu kadrla müqayisə olunmur (hər gün oxşardır), onun üçün gün qaydası var. İzlər Actions keşindədir, hər video bir dəfə ölçülür (ffmpeg kadrı birbaşa Instagram ünvanından oxuyur).
+- **Bloklar.** `video-dayan` budağında `dayan.json` (`video-blok.cjs`): hər blokun səbəbi və bitmə vaxtı. Sosial-video onu seçimdə (`ortukluSec`, havanın vaxtı) və paylaşmadan dərhal əvvəl (`paylas`) oxuyur. Bloklanan video heç bir şəbəkəyə getmir, TikTok və YouTube da (`blok` çıxışı). Önizləmə və PR blokları oxumur. Fayl oxunmasa paylaşım bloksuz davam edir, jurnalda xəbərdarlıq qalır.
+- **Xəbərdarlıq.** Yeni pozuntu bir dəfə yazılır: «[nəzarətçi] …» başlıqlı GitHub issue (sahibə e-poçt), `SAHIB_TELEGRAM` verilibsə Telegram. Mətndə hər post vaxtı, başlığı və linki ilə. Post silinmir — silmək sahibin qərarıdır.
+- **Açmaq.** Actions → Paylaşım nəzarətçisi → Run workflow → `ac: true`: bütün bloklar silinir, indiki pozuntular «görülən» olur. Söndürmək: `NEZARET=0`.
+- **Test.** `tests/paylasim-nezaret.test.cjs`: real postlar (`tests/fixtures/nezaret-postlar.json`) — 2 dekabrın 4 hava və 2 gəmi videosu tutulur, qalan günlər təmiz keçir.
+
 ## Seçim: bir hadisə, öz görüntü, gecə (sahibin qərarı, 2026-11-27)
 
 Sahib rəqibin Reels-ini göstərdi: Baku.ws, «"Beşiktaş"ın 10-dan çox azarkeşi saxlanılıb», stadionun öz kadrı ilə. Bizdə bu hadisənin videosu olmadı. Düzəliş «A» təsdiqləndi: «A B ni də» (B və Telegram yolu — mənbə videosunun yeni yolları, `video-menbe.cjs`, ayrıca işdir).

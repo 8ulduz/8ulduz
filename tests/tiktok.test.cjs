@@ -532,7 +532,9 @@ test("tiktok: hooked to the video module — main only, real posting runs only, 
   const job = wf.slice(wf.indexOf("\n  tiktok:"));
   assert.ok(job.length > 20, "sosial-video.yml-də tiktok işi var");
   assert.match(job, /needs: video\n/);
-  assert.match(job, /if: \$\{\{ !cancelled\(\) && github\.ref == 'refs\/heads\/main' && needs\.video\.outputs\.paylas == '1' && needs\.video\.outputs\.yoxlandi == '1' \}\}/);
+  assert.match(job, /if: \$\{\{ !cancelled\(\) && github\.ref == 'refs\/heads\/main' && needs\.video\.outputs\.paylas == '1' && needs\.video\.outputs\.yoxlandi == '1' && needs\.video\.outputs\.blok != '1' \}\}/);
+  // Paylaşım nəzarətçisinin bloku (2026-12-02, paylasim-nezaret.yml): bloklanan video bura da getmir.
+  assert.match(fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "sosial-video.yml"), "utf8"), /blok: \$\{\{ steps\.paylas\.outputs\.blok \}\}/);
   assert.match(job, /uses: \.\/\.github\/workflows\/tiktok\.yml\n\s+with:\n\s+artifact: video-xeber\n/);
   assert.ok(!/secrets: inherit|FB_PAGE_TOKEN/.test(job), "Facebook açarı TikTok işinə getmir");
   assert.deepEqual([...job.matchAll(/(TIKTOK_\w+): \$\{\{ secrets\.(TIKTOK_\w+) \}\}/g)].map(m => m[1] === m[2] && m[1]), ["TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN"]);
