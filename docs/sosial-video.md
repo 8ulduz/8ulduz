@@ -2273,6 +2273,14 @@ z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli 
 
 **Görünməyən:** X yazıçısı (Python) və başqa iş fayllarının sorğuları bu dəftərə düşmür — öz jurnallarında «Model: …» sətri var; önizləmə öz xülasəsinə yazır, dəftəri dəyişmir.
 
+**Kvota tempi** (koordinator, 2026-12-02; `sosial-video.cjs` `kvotaTemp`). 02.12-də 3.5-flash-lite-ın 500 sorğusu 14:41 UTC-də (Bakı 18:41) bitdi, axşam saatları videosuz qaldı.
+- Kvota günü Sakit okean vaxtı ilə gecəyarısı başlayır (qışda 08:00 UTC, Bakı 12:00). Video saatlarından (Bakı 8–23) bu günə 16 saat düşür: 08–20 UTC və ertəsi gün 04–08 UTC. Bakının səhər saatları kvota gününün sonudur.
+- Gündəlik pay (`VIDEO_TEMP_GUN`, 440) bu saatlara bərabər bölünür, saatda ~28 sorğu. 440 belə alınır: 500-dən dəftərə düşməyən x-yazıcı və son-dəqiqə (~50) və ehtiyat (~10) çıxılır.
+- Bu ana qədər icazə: pay × (keçən video dəqiqələri + 60) / 960.
+- Dəftərin cəmi icazəni aşanda əvvəlcə dünya/X gözləyir. Sahibin növbəsi gözləmir. Bir saatın payından çox aşanda hesab videosu da gözləyir. Azərbaycan hadisəsi gözləmir.
+- Jurnalda belə sətir yazılır: «video: kvota tempi: … — temp aşılıb: dünya/X … gözləyir».
+- Söndürmək: `VIDEO_TEMP=0`.
+
 ### Gemini qənaəti (koordinator, 2026-11-30; sahib: «Instagrama çalış 4 video getsin saatda»)
 
 Hədəf gündə 64 videodur (08:00–24:00). Əsas modelin pulsuz payı isə gündə 500 sorğudur.
