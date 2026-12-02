@@ -156,6 +156,9 @@ function turkiyeRedd(x, state, now, env = process.env) {
   if (el || n < hedd) return { tr: true, sebeb: t.sebeb, redd: "" };
   return { tr: true, sebeb: t.sebeb, redd: `Türkiyə payı: bu gün ${n} Türkiyə videosu (hədd ${hedd}${guclu ? "" : `; ikincisi yalnız qaynar və ya çox güclü hadisə`}; ${t.sebeb})` };
 }
+// Gemini-dən əvvəl ucuz yoxlama (koordinator, 2026-12-02 — kvota tədbiri 3): dünya və X seçimi namizədi Gemini-yə verməzdən əvvəl
+// Türkiyə payını yoxlayır (eyni turkiyeRedd — mənbənin başlığı və ünvanı ilə). Rədd olunacaq namizədə mətn yazılmır; ortukluSec-in qapısı qalır.
+const evvelReddOf = (state, now, env = process.env) => k => turkiyeRedd(k, state, now, env).redd;
 // Bu pəncərədə növlərin sırası → { sira: ["az" | "dx" | "hesab", …], b, d, izah } və ya null (düstur söndürülüb).
 function dustur(state, now, env = process.env) {
   const d = dusturOptions(env);
@@ -782,7 +785,7 @@ async function pick({ articles, state, now, opt, fetch: f, policy, log, only = "
 const X_URL = "https://8ulduz.az/#/videolent";
 async function xSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla = VD.xHazirla, yalniz = "", sahib = null }) {   // yalniz: əl ilə — qol «orijinal» (xHazirla); sahib: sahibin növbəsinin elementi
   let x = null;
-  try { x = await hazirla({ now, state, env, fetch: f, policy, dir, log, ...(yalniz ? { yalniz } : {}), ...(sahib ? { sahib } : {}) }); }
+  try { x = await hazirla({ now, state, env, fetch: f, policy, dir, log, evvelRedd: evvelReddOf(state, now, env), ...(yalniz ? { yalniz } : {}), ...(sahib ? { sahib } : {}) }); }
   catch (e) { log(`::warning::X videosu alınmadı — ${String(e?.message || e).slice(0, 300)}`); return null; }
   if (!x) return null;
   const out = { ...x, link: X_URL, url: X_URL };
@@ -827,7 +830,7 @@ function sahibXeta(state, id, sebeb, now, log, { tr = false } = {}) {
 const DUNYA_URL = "https://8ulduz.az/bolme/dunya/";
 async function dunyaSec({ now, state, env, fetch: f, policy, cats = [], dir, log, post, hazirla = VD.hazirla }) {
   let x = null;
-  try { x = await hazirla({ now, state, env, fetch: f, policy, dir, log }); }
+  try { x = await hazirla({ now, state, env, fetch: f, policy, dir, log, evvelRedd: evvelReddOf(state, now, env) }); }
   catch (e) { log(`::warning::dünya videosu alınmadı — ${String(e?.message || e).slice(0, 300)}`); return null; }
   if (!x) return null;
   const out = { ...x, bolme: cats.find(c => c.slug === "dunya")?.label || "", link: DUNYA_URL, url: DUNYA_URL };
@@ -1894,7 +1897,7 @@ async function main() {
   process.exitCode = 2;
 }
 
-module.exports = { hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
+module.exports = { evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
   yasSetri, turkiyeOptions, turkiyeSay, turkiyeRedd, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, SN_DEQ };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });

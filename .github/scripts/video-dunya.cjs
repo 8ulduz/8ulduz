@@ -281,12 +281,24 @@ function due(state, now, o) {
 }
 
 // Seçim + tərcümə + fayl → xeber.json-un girişi (sosial-video.cjs dunyaSec yazır) və ya null.
-async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = globalThis.fetch, policy, dir, log = console.log, file = FAYL, deps = {} }) {
+// Gemini-dən əvvəl ucuz yoxlama (koordinator, 2026-12-02 — kvota tədbiri 3: «rədd olunacaq namizədə mətn yazılmasın»). evvelRedd(k) —
+// çağıranın (sosial-video.cjs evvelReddOf) Gemini-siz qərarı: { tur, title, summary, source, sourceUrl, baxis } → səbəb | "". Həmin gün
+// Türkiyə payı dolandan sonra dünya yolu Sabah-ın (tr) Türkiyə videolarını 20 dəfə seçdi, Gemini mətnini yazdı, sonra ortukluSec onu
+// payla atdı. Ötürülən namizəd state.skip-ə düşmür (pay sabah açılır); son qapı (ortukluSec) dəyişmir.
+function evvelSuz(pool, evvelRedd, kOf, log, ad) {
+  if (typeof evvelRedd !== "function" || !pool.length) return pool;
+  const at = [];
+  const qalan = pool.filter(c => { const r = evvelRedd(kOf(c)); if (r) at.push(r); return !r; });
+  if (at.length) log(`${ad}: ${at.length} namizəd Gemini-dən əvvəl ötürülür — mətn yazılmır (${at[0]})`);
+  return qalan;
+}
+async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = globalThis.fetch, policy, dir, log = console.log, file = FAYL, deps = {}, evvelRedd = null }) {
   if (typeof policy !== "function") throw new Error("dünya videosu: saytın qaydası (policyViolation) verilməyib");
   const list = menbeler(file);
   if (!list.length) { log("dünya videosu: mənbə siyahısı boşdur"); return null; }
   const te = S.tezeOptions(env), t0 = te.on && !kohne(env);
   let pool = await namizedler({ list, state, now, fetch: f, policy, log, deps, dxDeq: t0 ? te.dx : 0, oxuS: t0 ? num(env.DUNYA_OXU_S, 120) : 0 });
+  pool = evvelSuz(pool, evvelRedd, c => ({ tur: "dunya", title: c.a.title, summary: c.a.summary || "", source: c.a.source, sourceUrl: c.a.sourceUrl }), log, "dünya videosu");
   // Təzə əvvəl (koordinator, 2026-12-01; 30.11 23:02 — Gemini 155 dəqiqəlik videonu seçdi): DUNYA_TEZE_DEQ (60) dəqiqədən təzə namizəd
   // varsa Gemini yalnız onları görür; köhnələr sona qalır (təzələr rədd olunanda və ya yoxdursa növbəti yoxlamada).
   const tezeDeq = t0 ? num(env.DUNYA_TEZE_DEQ, 60) : 0, teze = tezeDeq ? pool.filter(c => c.at && (now - c.at) / 60e3 <= tezeDeq) : [];
@@ -884,7 +896,7 @@ function sahibRedd(state, id, sebeb, now, { tr = false, gec = SAHIB_GEC.test(Str
 // Növbənin elementi → data/reels.json elementi (xNamizedler onu oxuyur).
 const sahibReels = it => ({ id: String(it.id), a: it.a, n: it.n, u: it.u, t: it.t, v: Number(it.v) || 0, m: it.m, c: it.c });
 
-async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f = globalThis.fetch, policy, dir, log = console.log, file = REELS, deps = {}, yalniz = "", sahib = null }) {
+async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f = globalThis.fetch, policy, dir, log = console.log, file = REELS, deps = {}, yalniz = "", sahib = null, evvelRedd = null }) {
   if (typeof policy !== "function") throw new Error("X videosu: saytın qaydası (policyViolation) verilməyib");
   const D = dil(), o = xOptions(env, D);
   let items = [];
@@ -910,7 +922,9 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
   const tam = Boolean(yid), TAM_S = Number(M.TAM_PENCERE_S) || VY.TERCUME.pencere_s;
   if (yalniz && !yid) { log(`X videosu: əl ilə seçim — nömrə tanınmadı (${String(yalniz).slice(0, 80)})`); return null; }
   if (yid) { items = items.filter(x => String(x?.id) === yid); if (!items.length) { log(`X videosu: əl ilə seçim — ${yid} siyahıda (data/reels.json, isti hesablar) yoxdur`); return null; } }
-  const pool = xNamizedler(items, { state, now, policy, o, D, yalniz: Boolean(yid) });
+  let pool = xNamizedler(items, { state, now, policy, o, D, yalniz: Boolean(yid) });
+  // Gemini-dən əvvəl ucuz yoxlama (evvelSuz; əl ilə seçim və sahibin növbəsi xaric — onların qaydası öz yolundadır).
+  if (!yid) pool = evvelSuz(pool, evvelRedd, c => ({ tur: "x", title: c.c, summary: "", source: c.x.n || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}`, baxis: Number(c.x.v) || 0 }), log, "X videosu");
   if (!pool.length && yid) { log(`X videosu: əl ilə seçim — ${yid} qapıdan keçmədi (mövzu, qadağan hesab, qan sözü, film/klip və ya saytın qaydası)`); return null; }
   if (!pool.length) { log(`X videosu: son ${o.maxAgeH} saatda ${o.minV}+ baxışlı, istiqamətə uyğun yeni video yoxdur`); return null; }
   fs.mkdirSync(dir, { recursive: true });
