@@ -81,6 +81,15 @@ test("oxunuş: foreign speech never goes untranslated — a short clip with no r
   const tc = { dil: "en", ehate: 0.97, seqmentler: [{ b: 0.4, s: 5.2, az: "Biz bu oyunu qazanmaq üçün gəlmişik." }, { b: 6, s: 70, az: "Uzun nitq." }] };
   await assert.rejects(V.render({ ...x, tercume: tc }, path.join(dir, "video.mp4"), opt(80)), /danışıq 70\.0 s-ə qədərdir, göstərilən pəncərə 59\.0 s — tərcümə axıradək verilə bilmir/);
   await assert.rejects(V.render({ ...x, tercume: { ...tc, ehate: 0.6, seqmentler: tc.seqmentler.slice(0, 1) } }, path.join(dir, "video.mp4"), opt(15)), /tərcümə danışığın 60%-ni əhatə edir \(ən az 90%\)/);
+  // Danışıq faylın sonunda kəsilir (audit-sosial, 2026-12-02, Ms. Rachel, iş 46876561262: danışıq 68,4 s, fayl 68,3 s, pəncərə 68,05 s):
+  // fayl bütöv göstərilirsə hədd faylın özüdür — qapı düşmür (bütöv klipdə də, adi klipdə də). Seqment faylın sonundan 0,5 s-dən çox kənara
+  // çıxırsa vaxtlar faylla uyğun deyil — video yoxdur. Fayl pəncərədən uzundursa (yuxarıda 80 s / 59 s) qayda eynidir.
+  const kenar = s => ({ ...tc, seqmentler: [tc.seqmentler[0], { b: 6, s, az: "Uzun nitq." }] }), qapi = /tərcümə axıradək verilə bilmir|faylla uyğun deyil/;
+  const logs = [], optL = d => ({ ...opt(d), log: s => logs.push(s) });
+  await assert.rejects(V.render({ ...x, tercume: kenar(68.4), tam: true }, path.join(dir, "video.mp4"), optL(68.3)), e => !qapi.test(String(e?.message)));
+  assert.ok(logs.some(s => /danışıq faylın sonunda kəsilir \(68\.4 s, fayl 68\.3 s\) — fayl bütöv göstərilir/.test(s)), logs.join(" | "));
+  await assert.rejects(V.render({ ...x, tercume: kenar(30.2) }, path.join(dir, "video.mp4"), opt(30)), e => !qapi.test(String(e?.message)));
+  await assert.rejects(V.render({ ...x, tercume: kenar(31) }, path.join(dir, "video.mp4"), opt(30)), /danışıq 31\.0 s-ə qədərdir, fayl 30\.0 s — tərcümənin vaxtları faylla uyğun deyil/);
   // Qrup 3 (danışıq yoxdur) qısa klipdə əvvəlki kimi gedə bilər.
   await assert.rejects(V.render({ ...x, ses_qrup: { ...qrup2, grup: 3 } }, path.join(dir, "video.mp4"), opt(9.1)), e => !/tərcüməsiz/.test(String(e?.message)));
   // Kodda: qısa klip yolunda xarici danışıqda yazı silinmir.
