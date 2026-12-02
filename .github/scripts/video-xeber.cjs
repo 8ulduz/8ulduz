@@ -811,10 +811,14 @@ function cerceve(c, uzler) {
 }
 // Üz sığanda pəncərə üçün hərəkətin yeri lazımdır (focusOf — ffmpeg); tam en kadrında lazım deyil, ffmpeg işlənmir.
 const uzSigir = (c, uzler) => { if (!fitsWide(c) || !Array.isArray(uzler) || !uzler.length) return false; const u = uzKesim(c, uzler); return Boolean(u && !u.tamEn); };
-// «Tam en» kadrının xəritəsi (video-ortuk.cjs xerite kimi: mənbə kəsri → çıxış pikseli): kadr W enində, şaquli ortada.
+// «Tam en» kadrının xəritəsi (video-ortuk.cjs xerite kimi: mənbə kəsri → çıxış pikseli): kadr W enində.
+// Şaquli yeri (koordinator, 2026-12-02; Bahar Muradova önizləməsi, iş 46864691637 — kadr ortada idi, 656–1264, xəbər bloku aşağı üçdə
+// birini örtdü, mikrofon, əllər və sinə blokun altında qaldı): kadrın altı bizim blokun yuxarı sərhədinə (c.blokUst — blok().fadeTop,
+// tündləşmənin başlanğıcı) dirənir, yuxarıda qalan yer bulanıq fondur. Kadr blokun üstünə sığmırsa (çox hündür) və ya blok yoxdursa — ortada.
 function tamEnXerite(c) {
   const fh = Math.round(W * c.h / c.w / 2) * 2;
-  return { sx: W, sy: fh, ox: 0, oy: -Math.round((H - fh) / 2) };
+  const ust = c.blokUst > 0 && fh <= c.blokUst ? c.blokUst - fh : Math.round((H - fh) / 2);
+  return { sx: W, sy: fh, ox: 0, oy: -ust };
 }
 // Üzlər xəritənin (m) kadrında tam görünürmü (kəsim, örtük üçün böyütmə).
 const uzlerGorunur = (m, uzler) => !Array.isArray(uzler) || uzler.every(u => u.x0 * m.sx - m.ox >= -2 && u.x1 * m.sx - m.ox <= W + 2 && u.y0 * m.sy - m.oy >= -2 && u.y1 * m.sy - m.oy <= H + 2);
@@ -855,6 +859,7 @@ function clipFilter(c, i) {
 // zonasındakı zolaq), qalanına delogo + bulanıq yamaq, zolaq çıxmasa panel. ffmpegArgs və montajdan əvvəlki yoxlama eyni planı işlədir.
 function ortukKlip(c, ortuk, p) {
   const VO = require("./video-ortuk.cjs"), blokUst = p ? blok(p).fadeTop : H;
+  if (c.tamEn && p && !(c.blokUst > 0)) c = { ...c, blokUst };   // tam en kadrı blokun üstündə (tamEnXerite)
   const wide = fitsWide(c);
   // Örtükdən yayınan kəsim yeri (kesmeYeri) üzü kəsirsə üzə görə yer qalır (uzKesim); tam en kadrında yer yoxdur.
   let cx = c.cx;
@@ -890,6 +895,7 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
   // uz: { file, uzler } — mənbə klipinin üz qutuları. Çərçivə (cerceve): üz pəncərəyə tam sığırsa 9:16 kəsim, yoxsa tam en (standart).
   const uzOf = c => (uz && c.file === uz.file && Array.isArray(uz.uzler) ? uz.uzler : null);
   const plan = shotPlan(clips, tl).map(c => (focus && uzSigir(c, uzOf(c)) ? { ...c, cx: focus(c) } : c)).map(c => cerceve(c, uzOf(c)))
+    .map(c => (c.tamEn && p ? { ...c, blokUst: blok(p).fadeTop } : c))
     .map(c => (!temiz || c.file !== ortuk.file || !(c.w > 0 && c.h > 0) ? c : ortukKlip(c, ortuk, p)));
   const args = ["-hide_banner", "-loglevel", "error", "-y"];
   let bg;
