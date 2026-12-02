@@ -74,6 +74,7 @@ on:
       - tests/fixtures/ortuk-aktyor/**
       - tests/fixtures/ortuk-proyektor/**
       - .github/scripts/sosial-video.cjs
+      - .github/scripts/video-blok.cjs
       - .github/scripts/video-tekrar.cjs
       - .github/workflows/sosial-video.yml
       - .github/ses-server/az_text.py
@@ -133,6 +134,8 @@ jobs:
       # Yad örtük (video-ortuk.cjs): hazır videoda başqa kanalın loqosu, su nişanı, altyazısı qalıbsa və ya yoxlanmadısa TikTok/YouTube/veb də getmir.
       # Real kadr (2026-11-30): videoda hadisənin real klipi yoxdursa (xidmət videosu deyil) heç yerə getmir.
       yoxlandi: ${{ steps.yoxla.outcome == 'success' && steps.real.outcome == 'success' && steps.ortuk.outputs.ok == '1' && '1' || '0' }}
+      # Paylaşım nəzarətçisi (paylasim-nezaret.yml) bu videonu bloklayıbsa TikTok və YouTube-a da getmir.
+      blok: ${{ steps.paylas.outputs.blok }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -141,6 +144,7 @@ jobs:
             .github/scripts/social.cjs
             .github/scripts/topics.cjs
             .github/scripts/sosial-video.cjs
+            .github/scripts/video-blok.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-ssenari.cjs
             .github/scripts/video-qayda.cjs
@@ -373,6 +377,8 @@ jobs:
           EVENT: ${{ github.event_name }}
           # Növbə (video-durum.cjs): seçən iş növbəti işi başladır və başqa işlərin paylaşım nəticəsini dəqiqədə bir birləşdirir.
           GH_TOKEN: ${{ github.token }}
+          # Paylaşım nəzarətçisinin blokları (paylasim-nezaret.yml → video-dayan budağı, dayan.json): canlı seçim oxuyur, önizləmə yox.
+          VIDEO_BLOK: '1'
           VIDEO_NOVBE: ${{ vars.VIDEO_NOVBE }}
           VIDEO_IS_BAS: ${{ steps.vaxt.outputs.bas }}
           # Əl ilə seçim (tur + xeber; koordinator, 2026-12-01 — Ms. Rachel: #591-dən əvvəlki yalançı rəddin izi): klipin rədd izi (klip-iz.json)
@@ -749,6 +755,7 @@ jobs:
           pip install -q faster-whisper
           python3 .github/scripts/video_dinle.py video-out/video.mp4 video-out/video.json >> "$GITHUB_STEP_SUMMARY"
       - name: Paylaş
+        id: paylas
         if: steps.sec.outputs.hazir == '1' && steps.ortuk.outputs.ok == '1' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (steps.sec.outputs.tur != 'maraqli' || vars.MARAQLI_VIDEO == '1')
         env:
           MARAQLI_VIDEO: ${{ vars.MARAQLI_VIDEO }}   # paylas maraqlı videonu yalnız 1 olanda göndərir (2026-11-26)
@@ -776,7 +783,17 @@ jobs:
           VIDEO_PAYLAS_PARALEL: ${{ vars.VIDEO_PAYLAS_PARALEL }}   # 0 — Facebook və Instagram ardıcıl (2026-11-30-dan eyni anda)
           VIDEO_IG_POLL_MS: ${{ vars.VIDEO_IG_POLL_MS }}       # Instagram emalının yoxlanma addımı (5 000 ms)
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}   # seçimdəki kimi (yoxsa paylaşma v27.0-da qalır)
+          # Nəzarətçinin blokları paylaşmadan dərhal əvvəl təzə oxunur (video-blok.cjs).
+          VIDEO_BLOK: '1'
+          GH_TOKEN: ${{ github.token }}
         run: node .github/scripts/sosial-video.cjs paylas video-out
+      # Paylaşım nəzarətçisi (paylasim-nezaret.yml) paylaşımdan dərhal sonra: hesablara çıxan postları platformanın özündən yoxlayır.
+      - name: Nəzarətçini çağır
+        if: steps.paylas.outcome == 'success' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run paylasim-nezaret.yml -R "${{ github.repository }}" --ref main || echo "nəzarətçi çağırılmadı — 15 dəqiqəlik zəncir yoxlayacaq"
       # Saytın «Video xəbərlər» zolağı üçün kiçik nüsxə (sahib, 2026-11-25: «gözqırpımı»; veb-video.cjs): 720×1280, ≤ 2,8 MB, moov əvvəldə.
       # Artefaktda veb.mp4 kimi qalır (cütü veb.json yoxdur: TikTok/YouTube yükləyicisi onu götürmür). «veb-video» işi onu YouTube
       # nömrəsi ilə R2-yə yazır. Alınmasa paylaşma dayanmır: zolaq bu videonu YouTube oynadıcısı ilə göstərir. Paylaşımdan SONRA (2026-11-30
@@ -829,7 +846,7 @@ jobs:
   # Yalnız TikTok sirləri verilir (Facebook açarı bu işə getmir).
   tiktok:
     needs: video
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.video.outputs.paylas == '1' && needs.video.outputs.yoxlandi == '1' }}
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.video.outputs.paylas == '1' && needs.video.outputs.yoxlandi == '1' && needs.video.outputs.blok != '1' }}
     uses: ./.github/workflows/tiktok.yml
     with:
       artifact: video-xeber
@@ -842,7 +859,7 @@ jobs:
   # yoxlamadan keçəndə. Facebook/Instagram alınmasa da hazır video YouTube-a gedir. Yalnız YouTube sirləri verilir.
   youtube:
     needs: video
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.video.outputs.paylas == '1' && needs.video.outputs.yoxlandi == '1' }}
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.video.outputs.paylas == '1' && needs.video.outputs.yoxlandi == '1' && needs.video.outputs.blok != '1' }}
     uses: ./.github/workflows/youtube.yml
     with:
       artifact: video-xeber
