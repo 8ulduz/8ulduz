@@ -333,13 +333,15 @@ function resourceOf(m, opt) {
   };
 }
 
-function readVideos(dir) {
+function readVideos(dir, say = {}) {   // say.dayan: dayandırılmış sahib elementi neçə dəfə rədd olundu (CLI işi qırmızı edir)
   let names = [];
   try { names = fs.readdirSync(dir, { recursive: true }).map(String); } catch { return []; }
   return names.filter(n => n.endsWith(".json")).map(n => {
     const file = path.join(dir, n.slice(0, -5) + ".mp4");
     let meta = null;
     try { meta = JSON.parse(fs.readFileSync(path.join(dir, n), "utf8")); } catch {}
+    // Dayandırılmış sahib elementi (video.json «dayan», yalnız önizləmə): yüklənmir (koordinator/audit-sosial, 2026-12-02).
+    if (meta?.dayan && fs.existsSync(file)) { console.log(`::error::youtube: sahibin növbəsində dayandırılıb — yüklənmir (${String(meta.dayan).slice(0, 160)})`); say.dayan = (say.dayan || 0) + 1; return null; }
     return meta && typeof meta === "object" && fs.existsSync(file) ? { meta, file } : null;
   }).filter(Boolean);
 }
@@ -715,14 +717,15 @@ async function main() {
   let reels = new Set();
   try { const r = JSON.parse(fs.readFileSync("data/reels.json", "utf8")); reels = new Set((r.items || []).flatMap(x => [String(x.id), String(x.u || "")]).filter(Boolean)); } catch {}
   const state = readState(stateFile);
+  const oxu = {};
   let res;
-  try { res = await run({ videos: readVideos(arg || "youtube-in"), now, state, log, mask, reels, policy: policyOf(app) }); }
+  try { res = await run({ videos: readVideos(arg || "youtube-in", oxu), now, state, log, mask, reels, policy: policyOf(app) }); }
   finally { fs.mkdirSync(path.dirname(stateFile), { recursive: true }); fs.writeFileSync(stateFile, JSON.stringify(state)); summary(); }
   // Yüklənən videonun nömrəsi: sosial-video.yml «veb-video» işi saytın veb nüsxəsini bu adla yazır (veb-video.cjs).
   const vid = videoIdOf(res);
   if (vid && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `video_id=${vid}\n`);
   // Heç nə alınmayıbsa iş qırmızı olsun (sahib görsün); ötürmə və fasilə yaşıl.
-  if (res.failed.length && !res.posted.length) process.exitCode = 1;
+  if ((res.failed.length && !res.posted.length) || oxu.dayan) process.exitCode = 1;
 }
 
 module.exports = { VED, policyOf, CHANNEL, ATLA, options, novOf, atlaReason, commentOf, comment, guessKind, statsTable, report, mp4Info, shortsReason, foreignReason, policyReason, kindOf, linkOf, titleOf, descriptionOf, tagsOf, resourceOf, readVideos,

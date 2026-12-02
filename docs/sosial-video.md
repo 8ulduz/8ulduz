@@ -777,6 +777,9 @@ Sahib saytın Videolentindəki 14 «Çox baxılan» videonu göstərib yazdı: �
 - **Səssiz atılmır:** alınmayan cəhd jurnala `::warning::sahibin növbəsi: <id> — …` sətri ilə səbəbi ilə yazılır. Element 60 dəqiqə sonra yenidən sınanır, 3 cəhddən sonra rədd sayılır (`state.sq`).
 - **Uzun klip gözləyir:** montaj klipi yalnız 59 s-dək bütöv göstərir (`VX.SAHIB_MAX_S`, yoxdursa `VX.MAX_S`). Ondan uzun klip montaj onu bütöv göstərənə qədər növbədə qalır, çünki epizod sonadək göstərilməlidir.
 - **90 s-dən uzun video (koordinator, 2026-12-01: «kəsmə yoxdur»):** Facebook-a Reels kimi yox, adi səhifə videosu kimi gedir (`POST /{page}/videos`). Instagram, YouTube və TikTok-a öz qaydaları ilə gedir. `VIDEO_FB_UZUN=0` olanda Facebook bu videonu ötürür.
+- **Əl ilə işə salma** (audit-sosial, 2026-12-02): `tur: x` + `xeber` = sahibin siyahısındakı nömrə. Element `data/reels.json`-da olmasa da (isti siyahıdan çıxıb) faylın sahələri və bizim izahımızla, növbədəki kimi hazırlanır. Əl ilə paylaşılanda element növbədə «getdi» sayılır (`state.sq`), növbədən ikinci dəfə getmir. `dayan` avtomatik seçimi saxlayır; dayanan element əl ilə yalnız önizləmədə (`paylas: false`) hazırlanır. İki bağlılıq var (koordinator, audit-sosial, 2026-12-02):
+  - seçimdə paylaşma ilə dayanan element hazırlanmır (`xHazirla` null qaytarır, jurnalda səbəbi yazılır);
+  - önizləmədə hazırlanan videonun `xeber.json` və `video.json` fayllarında `dayan` işarəsi olur. Hər paylaşım addımı (`sosial-video.cjs` `paylas` Facebook/Instagram üçün, `youtube.cjs`, `tiktok.cjs`, `veb-video.cjs`) bu işarəni görüb dayanır, jurnala `::error::` yazır və iş qırmızı olur.
 - **Söndürmə:** `SAHIB_NOVBE=0`.
 
 ## Türkiyə payı: gündə 1, ən çox 2 video (sahib, 2026-12-01)

@@ -733,7 +733,10 @@ async function xSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla
   if (!x) return null;
   const out = { ...x, link: X_URL, url: X_URL };
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(out, null, 1));
-  if (post) { const t = Math.floor(now / 1000); state.v[out.id] = t; state._last = t; (state.xv ||= {})[out.id] = t; if (out.movzu) (state.xm ||= {})[out.movzu] = t; if (sahib) (state.sq ||= {})[String(sahib.id)] = { ...(state.sq[String(sahib.id)] || {}), s: 1, t, movzu: String(sahib.movzu || "") }; }
+  if (post) { const t = Math.floor(now / 1000); state.v[out.id] = t; state._last = t; (state.xv ||= {})[out.id] = t; if (out.movzu) (state.xm ||= {})[out.movzu] = t;
+    // Sahibin elementi əl ilə getdisə də (xHazirla out.sahib) növbədə «getdi» olur — ikinci dəfə növbədən getməsin.
+    const sid = sahib ? String(sahib.id) : out.sahib ? String(out.sahib) : "";
+    if (sid) { const sm = sahib || VD.sahibOxu().find(s => String(s.id) === sid) || {}; (state.sq ||= {})[sid] = { ...(state.sq[sid] || {}), s: 1, t, movzu: String(sm.movzu || "") }; } }
   log(`X videosu: seçildi — ${out.title} (${out.sourceUrl})`);
   output("hazir", "1");
   output("tur", "x");
@@ -1574,6 +1577,8 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   const x = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
   let meta = {};
   try { meta = JSON.parse(fs.readFileSync(path.join(dir, "video.json"), "utf8")); } catch {}
+  // Dayandırılmış sahib elementi (xeber.json/video.json «dayan»): yalnız önizləmədir, heç bir şəbəkəyə getmir (ikinci bağlılıq; birincisi xHazirla).
+  if (x.dayan || meta.dayan) { log(`::error::video: sahibin növbəsində dayandırılıb — paylaşılmır (${String(x.dayan || meta.dayan).slice(0, 160)})`); return { posted: [], failed: [], dayan: true }; }
   // Maraqlı rubrika söndürülüb (2026-11-26): hazır video da şəbəkəyə getmir (yalnız MARAQLI_VIDEO=1 açır).
   if (x.tur === "maraqli" && !maraqliOptions(env).on) { log(`video: ${MARAQLI_SONDU} — paylaşılmır`); return { posted: [], failed: [] }; }
   const video = fs.readFileSync(path.join(dir, "video.mp4"));
@@ -1815,7 +1820,7 @@ async function main() {
   if (cmd === "paylas") {
     const res = await paylas({ dir: a1, state, now });
     writeState(stateFile, state);
-    if (res.failed.length && !res.posted.length) process.exitCode = 1;
+    if ((res.failed.length && !res.posted.length) || res.dayan) process.exitCode = 1;
     return;
   }
   // Kadr yoxlaması (X, kanal, dünya videosu və mənbə videolu xəbər) 2026-11-27-dən seçimin içindədir (sec): əvvəlki ayrıca addımlar

@@ -119,6 +119,10 @@ async function publicCheck(url, f = globalThis.fetch) {
 async function yukle({ file, id, env = process.env, fetch: f = globalThis.fetch, now = Date.now(), log = console.log }) {
   const cfg = config(env);
   if (!cfg) { log("veb-video: R2 açarı yoxdur (R2_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY) — ötürülür, zolaq YouTube oynadıcısı ilə qalır. Qurulum: docs/veb-video.md"); return { skipped: "acar" }; }
+  // Dayandırılmış sahib elementi (yanındakı video.json «dayan», yalnız önizləmə): sayta yazılmır (koordinator/audit-sosial, 2026-12-02).
+  let dayan = "";
+  try { dayan = String(JSON.parse(fs.readFileSync(path.join(path.dirname(file), "video.json"), "utf8")).dayan || ""); } catch {}
+  if (dayan) { log(`::error::veb-video: sahibin növbəsində dayandırılıb — yazılmır (${dayan.slice(0, 160)})`); return { skipped: "dayan" }; }
   if (!ID.test(String(id || ""))) { log(`veb-video: YouTube nömrəsi yanlışdır (${String(id).slice(0, 40)}) — ötürülür`); return { skipped: "id" }; }
   let buf;
   try { buf = fs.readFileSync(file); } catch { log("veb-video: veb nüsxə yoxdur («Veb nüsxə» addımı alınmayıb) — ötürülür"); return { skipped: "fayl" }; }
