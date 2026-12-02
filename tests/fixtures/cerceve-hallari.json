@@ -7,9 +7,43 @@
    "is": 46622276694,
    "sikayet": "«videoda insanın üzünün yarısı görünür. Belə video olar?»",
    "menbe": "@bpthaber (X)",
-   "olcu": [[540, 540]],
+   "olcu": [
+    [
+     540,
+     540
+    ]
+   ],
    "olcu_qeyd": "mənbənin URL-i: .../vid/avc1/540x540/...",
-   "ortuk": {"sil": [{"x0": 0.29, "y0": 0.72, "x1": 0.51, "y1": 1, "tip": "loqo", "hereketli": false, "yazi": "İHA"}, {"x0": 0.44, "y0": 0.88, "x1": 0.55, "y1": 0.94, "tip": "su_nisani", "hereketli": false, "yazi": "BPT"}], "uzler": [{"x0": 0.35, "y0": 0.55, "x1": 0.77, "y1": 0.65}]},
+   "ortuk": {
+    "sil": [
+     {
+      "x0": 0.29,
+      "y0": 0.72,
+      "x1": 0.51,
+      "y1": 1,
+      "tip": "loqo",
+      "hereketli": false,
+      "yazi": "İHA"
+     },
+     {
+      "x0": 0.44,
+      "y0": 0.88,
+      "x1": 0.55,
+      "y1": 0.94,
+      "tip": "su_nisani",
+      "hereketli": false,
+      "yazi": "BPT"
+     }
+    ],
+    "uzler": [
+     {
+      "x0": 0.35,
+      "y0": 0.55,
+      "x1": 0.77,
+      "y1": 0.65
+     }
+    ]
+   },
    "kohne_fokus": 0.75,
    "gozle": "kesim_uz_tam",
    "gozle_izah": "üz (x 0,35–0,77) 9:16 pəncərəyə sığır — kəsimə icazə var, pəncərə üzü kənar ehtiyatı ilə TAM içinə alır; örtük üçün böyütmə üzü kəsmir"
@@ -21,9 +55,47 @@
    "reel": "DgcTFGNhybk",
    "sikayet": "«kadrda hər şey yarım düşür» — pəncərə 40 s boyu boş divara baxdı, danışan 22–26 s-də sağ kənarda yarım üzlə",
    "menbe": "Bizim.Media",
-   "olcu": [[1920, 1080], [1280, 720], [1440, 1080], [1080, 1080]],
+   "olcu": [
+    [
+     1920,
+     1080
+    ],
+    [
+     1280,
+     720
+    ],
+    [
+     1440,
+     1080
+    ],
+    [
+     1080,
+     1080
+    ]
+   ],
    "olcu_qeyd": "mənbənin ölçüsü jurnalda yazılmayıb — üfüqi/kvadrat ölçülərin hamısında yoxlanır",
-   "ortuk": {"sil": [{"x0": 0.52, "y0": 0.62, "x1": 0.66, "y1": 0.91, "tip": "loqo", "hereketli": false, "yazi": "BİZİM MEDIA", "kadrlar": [1, 2, 3, 4, 5, 6]}], "uzler": []},
+   "ortuk": {
+    "sil": [
+     {
+      "x0": 0.52,
+      "y0": 0.62,
+      "x1": 0.66,
+      "y1": 0.91,
+      "tip": "loqo",
+      "hereketli": false,
+      "yazi": "BİZİM MEDIA",
+      "kadrlar": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    ],
+    "uzler": []
+   },
    "kohne_fokus": 0.8,
    "gozle": "tam_en",
    "gozle_izah": "tapma üz tapmadı — əsas obyekt bilinmir, kəsim yoxdur"
@@ -35,14 +107,154 @@
    "reel": "DgcRLRUBRwA",
    "sikayet": "«kadrda hər şey yarım düşür» — pəncərə ortadakı «50» gerbinə baxdı, dronlar kənarda yarı kəsildi",
    "menbe": "5-tv.ru",
-   "olcu": [[1920, 1080], [1280, 720], [1440, 1080], [1080, 1080]],
+   "olcu": [
+    [
+     1920,
+     1080
+    ],
+    [
+     1280,
+     720
+    ],
+    [
+     1440,
+     1080
+    ],
+    [
+     1080,
+     1080
+    ]
+   ],
    "olcu_qeyd": "mənbənin ölçüsü jurnalda yazılmayıb — üfüqi/kvadrat ölçülərin hamısında yoxlanır",
-   "ortuk": {"sil": [{"x0": 0.897, "y0": 0.075, "x1": 0.947, "y1": 0.155, "tip": "loqo", "hereketli": false, "yazi": "5", "kadrlar": [1, 2, 3, 4, 5, 6]}, {"x0": 0.048, "y0": 0.778, "x1": 0.948, "y1": 0.957, "tip": "zolaq", "hereketli": false, "yazi": "РАСЧЕТЫ ВАРЯГА СБИЛИ ДРО", "kadrlar": [2, 3, 4, 5, 6], "zolaq": true}], "uzler": []},
+   "ortuk": {
+    "sil": [
+     {
+      "x0": 0.897,
+      "y0": 0.075,
+      "x1": 0.947,
+      "y1": 0.155,
+      "tip": "loqo",
+      "hereketli": false,
+      "yazi": "5",
+      "kadrlar": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     {
+      "x0": 0.048,
+      "y0": 0.778,
+      "x1": 0.948,
+      "y1": 0.957,
+      "tip": "zolaq",
+      "hereketli": false,
+      "yazi": "РАСЧЕТЫ ВАРЯГА СБИЛИ ДРО",
+      "kadrlar": [
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "zolaq": true
+     }
+    ],
+    "uzler": []
+   },
    "kohne_fokus": 0.5,
    "gozle": "tam_en",
    "gozle_izah": "tapma üz tapmadı — kəsim yoxdur; ortadakı böyük gerb tapmada su_nisani kimi gəlsə klip getmir (gerb halı)",
-   "gerb": {"tip": "su_nisani", "x0": 0.3, "y0": 0.15, "x1": 0.7, "y1": 0.85, "hereketli": false, "yazi": "50"},
+   "gerb": {
+    "tip": "su_nisani",
+    "x0": 0.3,
+    "y0": 0.15,
+    "x1": 0.7,
+    "y1": 0.85,
+    "hereketli": false,
+    "yazi": "50"
+   },
    "gerb_gozle": "klip_getmir"
+  },
+  {
+   "ad": "Gəmidə təhlükəli anlar (4:5)",
+   "tarix": "2026-12-02",
+   "is": 46874390825,
+   "sikayet": "koordinator: 480×600 (4:5) «şaquli» sayıldı, 9:16-ya doldurulanda enin ~30%-i kəsildi, gəminin kənarları kadrdan çıxdı",
+   "menbe": "Axar.az (Telegram)",
+   "olcu": [
+    [
+     480,
+     600
+    ],
+    [
+     1080,
+     1440
+    ],
+    [
+     720,
+     720
+    ]
+   ],
+   "olcu_qeyd": "real ölçü 480×600; 3:4 və kvadrat da eyni qaydadadır",
+   "ortuk": {
+    "sil": [
+     {
+      "x0": 0.77,
+      "y0": 0.03,
+      "x1": 0.96,
+      "y1": 0.09,
+      "tip": "loqo",
+      "hereketli": false,
+      "yazi": "IHA",
+      "kadrlar": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    ],
+    "uzler": []
+   },
+   "kohne_fokus": 0.5,
+   "gozle": "tam_en",
+   "gozle_izah": "şaquli yalnız en/hündürlük ≤ 0,6; 4:5 tam endir — kadr bütöv, blokun üstündə, kəsim 0%"
+  },
+  {
+   "ad": "Ms. Rachel — çox planlı müsahibə",
+   "tarix": "2026-12-02",
+   "is": 46886372461,
+   "sikayet": "koordinatorun önizləmə vərəqi: tapma yaxın plandakı üzü verdi, 9:16 pəncərə geniş planda (15 s) ekrana baxdı, danışanlar kənarda yarıya bölündü",
+   "menbe": "@CollinRugg (X)",
+   "olcu": [
+    [
+     640,
+     360
+    ]
+   ],
+   "olcu_qeyd": "real ölçü (video.twimg.com …/640x360/…)",
+   "ortuk": {
+    "sil": [],
+    "uzler": [
+     {
+      "x0": 0.44,
+      "y0": 0.12,
+      "x1": 0.61,
+      "y1": 0.52
+     }
+    ]
+   },
+   "plan": 6,
+   "plan_qeyd": "klipdə plan dəyişir (kadr vərəqi: ~14, 20, 21, 23, 26, 30 s) — planDeyisir > 0",
+   "kohne_fokus": 0.5,
+   "gozle": "tam_en",
+   "gozle_izah": "üz qutusu yalnız yaxın plana aiddir — plan dəyişən klipdə kəsim yoxdur"
   }
  ]
 }
