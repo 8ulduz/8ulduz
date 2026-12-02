@@ -178,7 +178,7 @@ test("Facebook: a finished video longer than the Reels limit (90 s) goes up as a
   const fb0 = SV.networks({ ...env, VIDEO_FB_UZUN: "0" }).find(n => n.name === "facebook");
   assert.match((await fb0.post(x, Buffer.from("mp4"), f, () => {})).skip, /səhifə videosu söndürülüb/);
   const sv = fs.readFileSync(path.join(root, ".github", "scripts", "sosial-video.cjs"), "utf8");
-  assert.match(sv, /duration: Number\(meta\.duration\) \|\| 0 \}, video, f, log\)/, "paylas uzunluğu video.json-dan verir");
+  assert.match(sv, /duration: Number\(meta\.duration\) \|\| 0 \}, video, f, log, tekrar\)/, "paylas uzunluğu video.json-dan verir");
 });
 
 // Bütöv klip (koordinator, 2026-12-01: «kəsmə yoxdur … axıradək»; audit-sosial #595 — montaj və ortukluSec xeber.json «tam»-ı oxuyur).

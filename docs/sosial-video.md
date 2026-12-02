@@ -695,6 +695,28 @@ Azərbaycan hadisəsində ən böyük hissə aşkarlamadır, onun da səbəbi i�
 - **Gözlənilən təsir:** kor pəncərə ~0 (gözləyən işə keçid ~5–15 s). Azərbaycan hadisəsinin aşkarlaması median ~0,5–1 dəq, cəmi ~4 dəq. Hazırlığın alt həddi (montaj ≥ ~40 s, Instagram ~38 s) qalır.
 - **Söndürmə:** `VIDEO_NOVBE=0` — əvvəlki kimi bir növbə («main»), vəziyyət işin sonunda keşə («Siyahını saxla»).
 
+#### 2026-12-02: 8 paralel seçən, eyni hava videosu (koordinator: «səbəbləri tap, düzəlt»)
+
+- **Nə oldu.** «Hava proqnozu, 3 dekabr: Bakıda yağış, +4°…+8°» Facebook-a 4 dəfə (16:47–16:49 UTC), Instagram-a 8 dəfə (16:48–16:56) getdi. TikTok-a 1 qaralama getdi, YouTube-a heç nə.
+- **Kök.**
+  - GitHub-un Actions insidenti (16:26–19:12 UTC, verilənlər bazası) vaxtı `runs?status=in_progress` süzgəcli siyahısı gedən seçəni göstərmədi. Iş 46924687021 16:34:59-dan «Xəbər seç»-də idi, amma 16:35:18-də başlayan 46926820083 onu görmədi və seçən oldu. Ondan sonra 18:30-dək başlayan hər iş də seçən oldu.
+  - Hamısı eyni keşdən başladı (`sosial-video-46921269087-1`, bu günün hava qeydi yox) və 50 dəqiqəlik isti dövrədə öz vəziyyəti ilə işlədi. 20:45-də hər biri hava videosunu hazırladı.
+  - Fərq artefaktında `hava[gün]` yoxdur, çünki o seçimdə, nüsxədən əvvəl yazılır. Ona görə işlər bir-birinin seçimini görmədi.
+  - Facebook-un növbəsi (`fbNovbe`) 4-ü saxladı, Instagram-da belə növbə yoxdur.
+- **Fırtına.** Hər seçən ilk yoxlamada növbəti işi başlatdı. `novbeYarat`-ın «yeni iş var» yoxlaması da süzgəcli siyahı ilə idi, ona görə ~80 iş yarandı. Runner həddinə görə bir hissəsi 17:38–18:40-a qaldı və yenidən dispatch etdi (17:44–18:15 dalğası).
+- **Düzəliş.**
+  - **Növbənin görünüşü.** Süzgəcsiz siyahı (`runs?branch=main&per_page=100`, status cavabdadır) işlənir. Bu işin özü siyahıda gedən iş kimi görünməlidir, görünmürsə görünüş köhnədir: iş seçmir və növbəti işi başlatmır. Video işi tapılmayan gedən iş sakit ötürülmür, «bilinmir» sayılır və ondan sonra başlayan iş seçmir.
+  - **Seçənin təsdiqi (`tesdiq`).** Isti dövrənin hər yoxlamasından əvvəl yoxlanır ki, məndən əvvəl başlayıb seçən başqa iş yoxdur. Ziddiyyət olan yoxlamada seçim olmur. Ziddiyyət ikinci yoxlamada da qalırsa iş heç nə seçmədən çıxır və keşə yazmır (`novbe=pozuldu`). `novbeYarat` yalnız təsdiqdən sonra çağırılır.
+  - **Gözləyənin `secen` çıxışı.** #553-də şərhin içində qalmışdı, buna görə #551-in «keşdə seçənin vəziyyəti yoxdur» qoruyucusu işləmirdi. İndi yenə yazılır.
+  - **Platformanın öz siyahısı (`platformaTekrar`).** Bu yoxlama vəziyyətdən asılı deyil. Facebook (`video_reels`, `videos`) və Instagram (`media`) postları son 24 saat üçün iki dəfə oxunur: yükləmədən əvvəl və dərcdən dərhal əvvəl. Bu hallarda video ötürülür:
+    - eyni başlıqlı post var;
+    - hava videosunda eyni günün proqnozu var (başlığın «:»-dan əvvəlki hissəsi);
+    - başqa videoda eyni hadisə var (`hadiseTekrar`: ilk sətir başlıq, ikinci abzas mətn).
+
+    Siyahı oxunmasa xəbərdarlıq yazılır və post gedir. Birinci qoruyucu növbədir, Meta-nın nasazlığı bütün videoları dayandırmamalıdır. Söndürmək üçün `VIDEO_PLATFORMA_YOXLA=0` işlədilir.
+  - **Reqressiya testi.** `tests/hava-tekrar.test.cjs`: insidentdəki görünüş, iki paralel iş eyni vəziyyətlə (yalnız biri seçir və paylaşır), yükləmə vaxtı başqa işin dərci, Sarıyer gəmisi platformada.
+- **Artıq postlar silinmir.** Silmək sahibin qərarıdır.
+
 ### Dünya/X aşkarlaması (2026-12-01; hədəf ≤ 10 dəq)
 
 Koordinator: «dünya/X-də aşkarlama median 113 dəq — bu, Azərbaycan hadisəsindən 16 dəfə yavaşdır. Səbəbi ölç». Ölçü, 1 dekabr səhəri:
