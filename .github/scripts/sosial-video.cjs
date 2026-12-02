@@ -46,6 +46,8 @@ const VX = require("./video-xeber.cjs");
 const MV = require("./video-menbe.cjs");
 const VQ = require("./video-qayda.cjs");
 const VD = require("./video-dunya.cjs");
+let GS = null;
+try { GS = require("./gemini-say.cjs"); } catch { /* seyrək checkout: kvota tempi yoxdur */ }
 const VK = require("./video-kanal.cjs");
 const VF = require("./video-futbol.cjs");
 const VHS = require("./video-hesab.cjs");
@@ -159,6 +161,29 @@ function turkiyeRedd(x, state, now, env = process.env) {
 // Gemini-dən əvvəl ucuz yoxlama (koordinator, 2026-12-02 — kvota tədbiri 3): dünya və X seçimi namizədi Gemini-yə verməzdən əvvəl
 // Türkiyə payını yoxlayır (eyni turkiyeRedd — mənbənin başlığı və ünvanı ilə). Rədd olunacaq namizədə mətn yazılmır; ortukluSec-in qapısı qalır.
 const evvelReddOf = (state, now, env = process.env) => k => turkiyeRedd(k, state, now, env).redd;
+// --- Kvota tempi (koordinator, 2026-12-02 — kvota tədbiri 2: «saatlıq temp, pay aşılanda əvvəlcə dünya/X gözləyir») -------------------
+// 02.12-də 3.5-flash-lite-ın 500 sorğusu 14:41 UTC-də (Bakı 18:41) bitdi, axşam saatları videosuz qaldı. Kvota günü Sakit okean vaxtı ilə
+// gecəyarısı (qışda 08:00 UTC, Bakı 12:00) başlayır; video saatları (VIDEO_SAAT, Bakı 8–23) bu günə 16 saat düşür: 08–20 UTC və ertəsi
+// 04–08 UTC (Bakı səhəri — kvota gününün sonu). Gündəlik pay (VIDEO_TEMP_GUN, 440: 3.5-flash-lite-ın 500-ü − dəftərə düşməyən x-yazıcı
+// və son-dəqiqə ~50 − ehtiyat ~10) bu saatlara bərabər bölünür; bu ana qədər icazə =
+// pay × (keçən video dəqiqələri + 60) / bütün video dəqiqələri (cari saatın payı da daxil). Dəftərin cəmi (gemini-say) icazəni aşanda
+// dünya/X (sahibin növbəsi xaric — sahibin açıq tapşırığıdır) gözləyir; bir saatın payından çox aşanda hesab videosu da. Azərbaycan hadisəsi
+// gözləmir (kvotanın özü onu saxlayar). Dəftərsiz işdə (testlər) temp yoxdur; VIDEO_TEMP=0 söndürür.
+function kvotaTemp(now, env = process.env) {
+  if (env.VIDEO_TEMP === "0" || !env.GEMINI_SAY_FAYL || !GS) return null;
+  let d;
+  try { d = GS.oxu(env, now); } catch { return null; }
+  const B = num(env.VIDEO_TEMP_GUN, 440), used = GS.cemi(d);
+  const [from, to] = String(env.VIDEO_SAAT || "8-23").split("-").map(Number);
+  const la = new Date(new Date(now).toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
+  const bas = now - ((la.getHours() * 60 + la.getMinutes()) * 60 + la.getSeconds()) * 1000 - la.getMilliseconds();
+  const acik = (a, b) => { let n = 0; for (let t = a; t < b; t += 60e3) { const h = new Date(t + 4 * 3600e3).getUTCHours(); if (h >= from && h <= to) n++; } return n; };
+  const T = acik(bas, bas + 86400e3);
+  if (!T) return null;
+  const icaze = Math.min(B, Math.round(B * Math.min(T, acik(bas, now) + 60) / T)), saatlik = B * 60 / T, artiq = used - icaze;
+  return { used, icaze, B, saatlik, dx: artiq > 0, hesab: artiq > saatlik,
+    izah: `kvota tempi: kvota günündə ${used} sorğu, bu ana qədər icazə ${icaze}/${B} (saatda ~${Math.round(saatlik)})` };
+}
 // Bu pəncərədə növlərin sırası → { sira: ["az" | "dx" | "hesab", …], b, d, izah } və ya null (düstur söndürülüb).
 function dustur(state, now, env = process.env) {
   const d = dusturOptions(env);
@@ -1401,6 +1426,9 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
     const { b, d } = D, xVarD = Object.keys(dil().x?.movzular || {}).length > 0;
     log(`video: düstur — bu saat Instagram-a ${b.cem} video gedib (Azərbaycan ${b.az}, dünya/X ${b.dx}, hesab ${b.hesab}${b.qaynar ? `; qaynar ${b.qaynar} — saya düşmür` : ""}); ${D.izah}`);
     const dorduncu = D.sira.length === 1;
+    // Kvota tempi (kvotaTemp): pay aşılıb — dünya/X (sahibin növbəsi xaric), çox aşılıbsa hesab da gözləyir.
+    const tp = kvotaTemp(now, env);
+    if (tp?.dx) log(`video: ${tp.izah} — temp aşılıb: dünya/X${tp.hesab ? " və hesab videosu" : ""} gözləyir, Azərbaycan hadisəsi gedir`);
     for (const nov of D.sira) {
       if (nov === "az") {
         // Azərbaycan hadisəsi real kadrla: öz görüntülü sayt xəbəri, sonra yerli xəbər kanalı (platformanın öz arası və gündəlik həddi qalır).
@@ -1411,6 +1439,7 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
       } else if (nov === "dx") {
         // Sahibin növbəsi (sahibSec) dünya/X yerinin birincisidir (payı dolsa da — saatın boş yeri): Azərbaycan hadisəsi ondan əvvəl yoxlanıb.
         { const x = await sahibSec({ now, state, env, fetch: f, policy: xarici, dir, log, post, hazirla: xvideo }); if (x) return x; }
+        if (tp?.dx) continue;
         if (xVarD) {
           const why = VD.xDue(state, now, VD.xOptions(env));
           if (!why) { const x = await xSec({ now, state, env, fetch: f, policy: xarici, dir, log, post, hazirla: xvideo }); if (x) return x; }
@@ -1422,6 +1451,7 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
           else log(`video: ${why}`);
         }
       } else {
+        if (tp?.hesab) continue;
         const x = await hesabSec({ now, state, env, fetch: f, policy: xarici, tur, dir, log, post, hazirla: hesab });
         if (x) return x;
       }
@@ -1434,7 +1464,7 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
       else log(`video: ${mwhy}`);
       const r = await xeberSec(xArgs, false);
       if (r.x || r.dur) return r.x || null;
-      if (xVarD) {
+      if (xVarD && !tp?.dx) {
         const xo = VD.xOptions(env);
         if (VD.xDue(state, now, xo) && !VD.xDue(state, now, { ...xo, gapMin: 0 })) {
           log(`video: pəncərə boşdur, bu saatda hədəfdən (${d.saatda}) az video gedib — X videosu arasını gözləmədən yoxlanır`);
@@ -1897,7 +1927,7 @@ async function main() {
   process.exitCode = 2;
 }
 
-module.exports = { evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
+module.exports = { kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
   yasSetri, turkiyeOptions, turkiyeSay, turkiyeRedd, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, SN_DEQ };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });
