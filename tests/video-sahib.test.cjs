@@ -287,3 +287,40 @@ test("X frame check: a speech video asks whether the speaker is seen and whether
   const vd = fs.readFileSync(path.join(root, ".github", "scripts", "video-dunya.cjs"), "utf8");
   assert.match(vd, /if \(m\.danisiqYazi\) out\.danisiq_yazi = m\.danisiqYazi;[\s\S]{0,200}delete out\.danisiq_yazi;/);
 });
+
+test("manual X pick of an owner's item: taken from .github/video-sahib.json when it is not in data/reels.json, with our explanation; «dayan» allows only a preview; a manual post marks the item in the queue", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sahibel-")), file = path.join(dir, "reels.json"), logs = [];
+  fs.writeFileSync(file, JSON.stringify({ items: [] }));
+  const rachel = { ...it("2127477400355422401"), c: "Məktəbəqədər təhsil müəllimi Rachel insanların ərəb adlarına və mədəniyyətinə qarşı irqçi münasibətini tənqid edib.", movzu: "danisiq", dur: 74.3, tr: false, dayan: "koordinator kadr vərəqini görənə qədər" };
+  const gem = async url => (/models\?pageSize/.test(url) ? { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) }
+    : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: "{}" }] } }] }) });
+  const D = dil();
+  const run = (yalniz, env = {}, sahibItems = [rachel]) => VD.xHazirla({ now: NOW, state: {}, env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0", VIDEO_YAZI: "1", X_ESLI_GOZLE_MS: "0", ...env }, policy: () => false, dir, log: s => logs.push(s), file, yalniz,
+    deps: { sahibItems, xEsli: async () => "", indir: async (u, f) => (fs.writeFileSync(f, "x"), ""), yaz: () => ({ audio: true, soz: 0, nitq_s: 0 }), erkenRedd: () => "", isti: () => [],
+      xMetn: (cc, o) => VD.xMetn(cc, { ...o, fetch: gem, D }), kadrYoxla: async () => ({ ok: true, kadrCumle: "Müəllim kameraya baxaraq danışır." }) } });
+  // Önizləmə (paylas=false): dayanan element də hazırlanır — öz izahı, bütöv, Türkiyə deyil.
+  const x = await run("https://x.com/MsRachel/status/2127477400355422401", { VIDEO_PAYLAS: "0" });
+  assert.ok(x, logs.join(" | "));
+  assert.deepEqual([x.sahib, x.turkiyeSahib, x.qol, x.tam], ["2127477400355422401", false, "orijinal", true]);
+  assert.match(x.text, /^Məktəbəqədər təhsil müəllimi Rachel/);
+  assert.ok(logs.some(s => /sahibin siyahısındandır .*dayandırılıb — yalnız önizləmə/.test(s)), logs.join(" | "));
+  // Paylaşma ilə: dayanan element getmir (koordinatorun «aç»ı lazımdır).
+  logs.length = 0;
+  assert.equal(await run("2127477400355422401"), null);
+  assert.ok(logs.some(s => /sahibin növbəsində dayandırılıb .*yalnız önizləmə \(paylas=false\) olar/.test(s)), logs.join(" | "));
+  // Dayanmayan element paylaşma ilə də gedir.
+  const { dayan, ...acik } = rachel;
+  assert.equal((await run("2127477400355422401", {}, [acik]))?.sahib, "2127477400355422401", logs.join(" | "));
+  // Nə siyahıda, nə sahibin siyahısında: əvvəlki kimi.
+  logs.length = 0;
+  assert.equal(await run("2127477400355422401", { VIDEO_PAYLAS: "0" }, []), null);
+  assert.ok(logs.some(s => /siyahıda \(data\/reels\.json, isti hesablar\) yoxdur/.test(s)), logs.join(" | "));
+  // Əl ilə paylaşılan sahib elementi növbədə «getdi» olur (sq.s, faylın mövzusu ilə) — növbədən ikinci dəfə getmir.
+  const ilk = VD.sahibOxu()[0], st = SV.readState("/yoxdur", NOW);
+  const out = { id: VD.xId(ilk.id), tur: "x", title: "Polis dronu", text: "Polis dronu.", sahib: ilk.id, menbeVideo: { file: "x.mp4" } };
+  const env = { VIDEO_ACAR: "1", VIDEO_TUR: "x", VIDEO_XEBER: ilk.id };
+  const y = await SV.sec({ articles: [], env, now: NOW, state: st, dir, log: () => {}, xvideo: async a => (a.yalniz === ilk.id ? out : null) });
+  assert.equal(y?.sahib, ilk.id);
+  assert.deepEqual([st.sq[ilk.id].s, st.sq[ilk.id].movzu], [1, ilk.movzu]);
+  assert.equal(VD.sahibNovbe(st, NOW + 3600e3, { maxS: 116 }).item?.id === ilk.id, false);
+});

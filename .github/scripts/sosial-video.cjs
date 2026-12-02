@@ -733,7 +733,10 @@ async function xSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla
   if (!x) return null;
   const out = { ...x, link: X_URL, url: X_URL };
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(out, null, 1));
-  if (post) { const t = Math.floor(now / 1000); state.v[out.id] = t; state._last = t; (state.xv ||= {})[out.id] = t; if (out.movzu) (state.xm ||= {})[out.movzu] = t; if (sahib) (state.sq ||= {})[String(sahib.id)] = { ...(state.sq[String(sahib.id)] || {}), s: 1, t, movzu: String(sahib.movzu || "") }; }
+  if (post) { const t = Math.floor(now / 1000); state.v[out.id] = t; state._last = t; (state.xv ||= {})[out.id] = t; if (out.movzu) (state.xm ||= {})[out.movzu] = t;
+    // Sahibin elementi əl ilə getdisə də (xHazirla out.sahib) növbədə «getdi» olur — ikinci dəfə növbədən getməsin.
+    const sid = sahib ? String(sahib.id) : out.sahib ? String(out.sahib) : "";
+    if (sid) { const sm = sahib || VD.sahibOxu().find(s => String(s.id) === sid) || {}; (state.sq ||= {})[sid] = { ...(state.sq[sid] || {}), s: 1, t, movzu: String(sm.movzu || "") }; } }
   log(`X videosu: seçildi — ${out.title} (${out.sourceUrl})`);
   output("hazir", "1");
   output("tur", "x");

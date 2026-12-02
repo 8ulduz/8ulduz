@@ -814,6 +814,17 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
   try { items = JSON.parse(fs.readFileSync(file, "utf8")).items || []; } catch { if (!sahib) { log("X videosu: data/reels.json oxunmadı"); return null; } }
   // İsti hesabların təzə videoları (video-x-isti.cjs; işin qovluğunda): siyahıda olmayanlar əlavə olunur.
   if (env.X_ISTI !== "0") { const var_ = new Set(items.map(x => String(x?.id))); items = [...items, ...(deps.isti || XI.oxu)(deps.istiFayl || XI.FAYL).filter(x => !var_.has(String(x?.id)))]; }
+  // Əl ilə seçilən nömrə sahibin siyahısındadırsa (.github/video-sahib.json) element növbədəki kimi gedir: öz izahı, bütöv, tərcümə, Türkiyə
+  // qeydi (audit-sosial, 2026-12-02 — Ms. Rachel isti siyahıdan çıxmışdı, sınaq «siyahıda yoxdur» ilə dayandı). «dayan» avtomatik seçimi
+  // saxlayır; dayanan element əl ilə yalnız önizləmədə (VIDEO_PAYLAS=0) hazırlanır — paylaşma koordinatorun «aç»ından sonra.
+  if (!sahib && yalniz) {
+    const id = xYalniz(yalniz), it = id && (Array.isArray(deps.sahibItems) ? deps.sahibItems : sahibOxu()).find(s => String(s.id) === id);
+    if (it) {
+      if (it.dayan && env.VIDEO_PAYLAS !== "0") { log(`X videosu: əl ilə seçim — ${id} sahibin növbəsində dayandırılıb (${String(it.dayan).slice(0, 160)}); yalnız önizləmə (paylas=false) olar`); return null; }
+      sahib = it;
+      log(`X videosu: əl ilə seçim — ${id} sahibin siyahısındandır (.github/video-sahib.json): öz izahı ilə${it.dayan ? ", dayandırılıb — yalnız önizləmə" : ""}`);
+    }
+  }
   // Sahibin növbəsi: element öz sahələri və öz izahı ilə (siyahıdakının yerinə); klipin köhnə rədd izi oxunmur — qapılar yenidən qərar verir.
   if (sahib) { items = [sahibReels(sahib), ...items.filter(x => String(x?.id) !== String(sahib.id))]; yalniz = String(sahib.id); env = { ...env, VIDEO_IZ: "0" }; }
   const yid = xYalniz(yalniz);
