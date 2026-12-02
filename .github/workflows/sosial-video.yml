@@ -110,6 +110,9 @@ jobs:
     # xülasəyə bir sətir düşür, gündəlik hesabat (qaynar-hesabat.yml) cədvəl verir.
     env:
       GEMINI_SAY_FAYL: .sosial-video/gemini.json
+      # Önizləmə (əl ilə, paylas=false) qeyri-vacibdir (koordinator, 2026-12-02: həmin gün önizləmələr 118 sorğu etdi, canlı video kvota
+      # bitdiyi üçün 14:41 UTC-dən dayandı): kvota günü (canlı dəftər keşdən oxunur) və ya əsas lite model 80%-ə çatanda Gemini çağırılmır.
+      GEMINI_QEYRI_VACIB: ${{ (github.event_name == 'workflow_dispatch' && !inputs.paylas) && '1' || '' }}
       # Yad örtüyə görə rədd edilən klipin izi (video-ortuk.cjs izYaz/izTap; 2026-11-30): eyni klip başqa mənbədən gəlsə Gemini soruşulmur.
       # Yalnız canlı işdə — PR nümunəsi izi oxumur və yazmır.
       VIDEO_IZ_FAYL: ${{ github.event_name != 'pull_request' && '.sosial-video/klip-iz.json' || '' }}
