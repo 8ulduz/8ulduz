@@ -781,7 +781,7 @@ function focusOf(c, opt = {}) {
 // sorğu yoxdur; qutu bütün kadrlarda üzün tutduğu sahədir — üz kadr boyu yerini dəyişirsə qutu genişdir). Üfüqi/kvadrat klipdə:
 //   üzlər 9:16 pəncərəyə (kənardan UZ_KENAR ehtiyatla) sığırsa pəncərə onları tam içinə alır (hərəkətin yeri sığırsa o qalır);
 //   sığmırsa (iki nəfər, geniş səhnə, üz yerini dəyişir) kəsilmir — «tam en»: kadr enində ortada, yuxarı/aşağı onun bulanıq nüsxəsi.
-// Üzlər bilinmirsə (tapma işləməyib) əvvəlki kimi hərəkətə görə; üz yoxdursa ([]) da.
+// Üzlər bilinmirsə, üz yoxdursa və ya sığmırsa kəsim yoxdur — tam en (cerceve, 2026-12-02).
 const UZ_KENAR = 0.03;
 function uzKesim(c, uzler) {
   if (!fitsWide(c) || !Array.isArray(uzler) || !uzler.length) return null;
@@ -795,6 +795,22 @@ function uzKesim(c, uzler) {
   const cx0 = c.cx >= 0 && c.cx <= 1 ? c.cx : (x0 + x1) / 2, cx = Math.round(Math.min(hi, Math.max(lo, cx0)) * 1000) / 1000;
   return { cx, uzSebeb: cx === cx0 ? "üzlər hərəkətin pəncərəsindədir" : `pəncərə üzlərə görə (${cx0.toFixed(2)} → ${cx.toFixed(2)})` };
 }
+// Çərçivə qaydası (koordinator, 2026-12-02; sahib iki videonu Instagram-dan sildi: «kadrda hər şey yarım düşür… bəs düzəlmişdi bu məsələ?»
+// — iş 46853559973, Bahar Muradova: «üzlər: yoxdur», ağıllı kəsim 40 s boyu boş divara baxdı, danışan sağ kənarda yarım üzlə; iş 46846633403,
+// 5-tv: pəncərə ortadakı gerbə baxdı, dronlar kənarda yarı kəsildi). Üfüqi/kvadrat klipin standartı TAM ENDİR (kadr enində ortada, yuxarı və
+// aşağısı bulanıq nüsxəsi). 9:16 kəsimə yalnız bir halda icazə var: əsas obyekt — üz — klipin yoxlama kadrlarının hamısında (tapmanın üz
+// qutusu bütün kadrlarda tutduğu sahədir) pəncərənin içində tam qalır (uzKesim cx). Üz yoxdursa, bilinmirsə (tapma işləməyib, başqa klip)
+// və ya sığmırsa — kəsim yoxdur, tam en. Hərəkətə görə ağıllı kəsim (focusX) yalnız üz sığanda pəncərənin yerini seçir.
+// uzler: həmin klipin üz qutuları (xeber.json ortuk.uzler) və ya null (bilinmir).
+function cerceve(c, uzler) {
+  if (!fitsWide(c)) return c;
+  const bilinir = Array.isArray(uzler), u = bilinir && uzler.length ? uzKesim(c, uzler) : null;
+  if (u && !u.tamEn && u.cx >= 0 && u.cx <= 1) return { ...c, uzler, cx: u.cx, uzSebeb: u.uzSebeb };
+  const sebeb = u?.uzSebeb || (!bilinir ? "üzlər bilinmir (tapma işləməyib)" : uzler.length ? "üz qutusu oxunmadı" : "kadrda üz yoxdur — əsas obyekt bilinmir");
+  return { ...c, ...(bilinir ? { uzler } : {}), tamEn: true, uzSebeb: sebeb };
+}
+// Üz sığanda pəncərə üçün hərəkətin yeri lazımdır (focusOf — ffmpeg); tam en kadrında lazım deyil, ffmpeg işlənmir.
+const uzSigir = (c, uzler) => { if (!fitsWide(c) || !Array.isArray(uzler) || !uzler.length) return false; const u = uzKesim(c, uzler); return Boolean(u && !u.tamEn); };
 // «Tam en» kadrının xəritəsi (video-ortuk.cjs xerite kimi: mənbə kəsri → çıxış pikseli): kadr W enində, şaquli ortada.
 function tamEnXerite(c) {
   const fh = Math.round(W * c.h / c.w / 2) * 2;
@@ -871,9 +887,9 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
   // Yad örtük (video-ortuk.cjs, sahib 2026-11-29): mənbə klipində kəsmə yeri örtükdən yayınır, qalan loqo/su nişanı delogo ilə silinir,
   // bizim blokun altına düşən zolaq qeyri-şəffaf fonla örtülür.
   const temiz = ortuk?.sil?.length;
-  // uz: { file, uzler } — mənbə klipinin üz qutuları (uzKesim): pəncərə üzü tam içinə alır və ya kadr tam endə qalır.
-  const plan = shotPlan(clips, tl).map(c => (focus && fitsWide(c) ? { ...c, cx: focus(c) } : c))
-    .map(c => (uz && c.file === uz.file && Array.isArray(uz.uzler) ? { ...c, uzler: uz.uzler, ...(uzKesim(c, uz.uzler) || {}) } : c))
+  // uz: { file, uzler } — mənbə klipinin üz qutuları. Çərçivə (cerceve): üz pəncərəyə tam sığırsa 9:16 kəsim, yoxsa tam en (standart).
+  const uzOf = c => (uz && c.file === uz.file && Array.isArray(uz.uzler) ? uz.uzler : null);
+  const plan = shotPlan(clips, tl).map(c => (focus && uzSigir(c, uzOf(c)) ? { ...c, cx: focus(c) } : c)).map(c => cerceve(c, uzOf(c)))
     .map(c => (!temiz || c.file !== ortuk.file || !(c.w > 0 && c.h > 0) ? c : ortukKlip(c, ortuk, p)));
   const args = ["-hide_banner", "-loglevel", "error", "-y"];
   let bg;
@@ -1188,10 +1204,10 @@ async function render(a, out, opt = {}) {
       }
       tl.giris = serhed.girisS; tl.sonme = serhed.sonmeS;
     }
-    // Üz (uzKesim): mənbə klipinin üz qutuları — kəsim üzü tam içinə alır və ya kadr tam endə qalır.
+    // Çərçivə (cerceve): mənbə klipinin üz qutuları — üz 9:16 pəncərəyə tam sığırsa kəsim, yoxsa (üz yoxdur, bilinmir) tam en.
     const uzBilgi = mv && Array.isArray(a.ortuk?.uzler) ? { file: mv.file, uzler: a.ortuk.uzler } : null;
-    const uzQerar = uzBilgi ? uzKesim(mv, uzBilgi.uzler) : null;
-    if (uzQerar) log(`video: üz — ${uzQerar.tamEn ? "kadr kəsilmir, tam en (bulanıq fon)" : "9:16 pəncərə üzü tam içinə alır"}: ${uzQerar.uzSebeb}`);
+    const uzQerar = mv && fitsWide(mv) ? cerceve(mv, uzBilgi ? uzBilgi.uzler : null) : null;
+    if (uzQerar) log(`video: çərçivə — ${uzQerar.tamEn ? "kadr kəsilmir, tam en (bulanıq fon)" : "9:16 pəncərə üzü tam içinə alır"}: ${uzQerar.uzSebeb}`);
     if (sekiller.length) clips = (opt.sekilKlipleri || sekilKlipleri)(sekiller, tl.duration, dir);
     fs.writeFileSync(path.join(dir, "video.ass"), ass(p, tl));
     fs.mkdirSync(path.dirname(out), { recursive: true });
@@ -1219,18 +1235,18 @@ async function render(a, out, opt = {}) {
       ...(uzQerar ? { uz: uzQerar.tamEn ? "tam_en" : "kesim" } : {}),
       ...(serhed ? { serhed: { bas: serhed.bas, son: serhed.son, kesikBas: serhed.kesikBas, kesikSon: serhed.kesikSon, giris: serhed.girisS, sonme: serhed.sonmeS } } : {}), ...(qisaKlip ? { qisaKlip: true } : {}), ...(mv ? { klipDur: Math.round(mv.dur * 10) / 10 } : {}), ...(mv && a.ortuk ? { ortuk: { say: a.ortuk.say, silindi: a.ortuk.sil?.length || 0, yol: a.ortuk.yol } } : {}), ...(orijinal ? { orijinal_ses: Boolean(origAudio) } : {}),
       ...(sekiller.length ? { sekil: sekiller.length } : {}),
-      ...(clips.length ? (shots => ({ goruntu: menbe, klip: new Set(shots.map(s => s.file)).size, kadr: shots.length, kesilen: shots.filter(fitsWide).length }))(shotPlan(clips, tl)) : {}) };
+      ...(clips.length ? (shots => ({ goruntu: menbe, klip: new Set(shots.map(s => s.file)).size, kadr: shots.length, kesilen: shots.filter(s => fitsWide(s) && !cerceve(s, uzBilgi && s.file === uzBilgi.file ? uzBilgi.uzler : null).tamEn).length, tam_en: shots.filter(s => cerceve(s, uzBilgi && s.file === uzBilgi.file ? uzBilgi.uzler : null).tamEn).length }))(shotPlan(clips, tl)) : {}) };
     fs.writeFileSync(out.replace(/\.mp4$/i, "") + ".json", JSON.stringify(meta, null, 1));
     if (opt.keepAss) fs.copyFileSync(path.join(dir, "video.ass"), out.replace(/\.mp4$/i, "") + ".ass");
     if (tl.klipSon > 0) log(klipSetri(mv.dur, tl, pencere));
-    log(`video: ${meta.width}×${meta.height}, ${meta.duration.toFixed(1)} s, ${(meta.bytes / 1e6).toFixed(1)} MB, ${tl.chunks.length} altyazı, ${v ? `səsli (${sesAdi(v.motor)})` : orijinal ? (origAudio ? "orijinal səs, diktorsuz" : "diktorsuz, mənbədə səs yoxdur") : "səssiz"}${a.ses_qrup ? `, səs qrupu ${a.ses_qrup.grup}/${a.ses_qrup.qol}` : ""}, ${sekiller.length ? `${meta.kadr} kadr, xəbərin ${sekiller.length} şəkli (${menbe}; yaxınlaşma/sürüşmə)` : clips.length ? `${meta.kadr} kadr, ${meta.klip} klip (${menbe}; ${meta.kesilen} kadr üfüqi, ağıllı kəsildi)` : "xəbər kartı (görüntüsüz)"} — ${p.title}`);
+    log(`video: ${meta.width}×${meta.height}, ${meta.duration.toFixed(1)} s, ${(meta.bytes / 1e6).toFixed(1)} MB, ${tl.chunks.length} altyazı, ${v ? `səsli (${sesAdi(v.motor)})` : orijinal ? (origAudio ? "orijinal səs, diktorsuz" : "diktorsuz, mənbədə səs yoxdur") : "səssiz"}${a.ses_qrup ? `, səs qrupu ${a.ses_qrup.grup}/${a.ses_qrup.qol}` : ""}, ${sekiller.length ? `${meta.kadr} kadr, xəbərin ${sekiller.length} şəkli (${menbe}; yaxınlaşma/sürüşmə)` : clips.length ? `${meta.kadr} kadr, ${meta.klip} klip (${menbe}; ${meta.tam_en ? `${meta.tam_en} kadr tam en` : ""}${meta.tam_en && meta.kesilen ? ", " : ""}${meta.kesilen ? `${meta.kesilen} kadr kəsildi (üz pəncərədə)` : ""}${!meta.tam_en && !meta.kesilen ? "şaquli" : ""})` : "xəbər kartı (görüntüsüz)"} — ${p.title}`);
     return meta;
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 }
 
-module.exports = { fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,

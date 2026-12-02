@@ -1,0 +1,100 @@
+// Çərçivə qaydası (koordinator, 2026-12-02; sahib iki videonu Instagram-dan sildi: «kadrda hər şey yarım düşür… bəs düzəlmişdi bu məsələ?»).
+// Bahar Muradova (iş 46853559973, Bizim.Media, reel DgcTFGNhybk): tapma «üzlər: yoxdur» dedi, ağıllı kəsim 40 s boyu boş divara və
+// müxbirin telefonuna baxdı, danışan yalnız 22–26 s-də sağ kənarda yarım üzlə göründü. PUA (iş 46846633403, 5-tv.ru, reel DgcRLRUBRwA):
+// «üzlər: yoxdur», pəncərə ortadakı böyük «50» gerbinə baxdı, dronlar kənarlarda yarı kəsildi.
+// Qayda: üfüqi mənbənin standartı tam endir; 9:16 kəsim yalnız üz pəncərəyə tam sığanda. Son qapı kəsilmiş kadrda kəsik obyekti saxlayır.
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs"), os = require("os"), path = require("path");
+const V = require("../.github/scripts/video-xeber.cjs");
+const VO = require("../.github/scripts/video-ortuk.cjs");
+const SV = require("../.github/scripts/sosial-video.cjs");
+
+// Hər iki mənbə 16:9 (xeber.json-dakı tapma: Bahar — loqo «BİZİM MEDIA», uzler []; PUA — loqo «5», zolaq, uzler []).
+const BAHAR = { file: "klip-menbe.mp4", w: 1920, h: 1080, dur: 114.6 };
+const BAHAR_SIL = [{ x0: 0.52, y0: 0.62, x1: 0.66, y1: 0.91, tip: "loqo", hereketli: false, yazi: "BİZİM MEDIA" }];
+const PUA = { file: "klip-menbe.mp4", w: 1920, h: 1080, dur: 62.5 };
+const PUA_SIL = [{ x0: 0.897, y0: 0.075, x1: 0.947, y1: 0.155, tip: "loqo", hereketli: false, yazi: "5" },
+  { x0: 0.048, y0: 0.778, x1: 0.948, y1: 0.957, tip: "zolaq", hereketli: false, yazi: "РАСЧЕТЫ ВАРЯГА СБИЛИ ДРО", zolaq: true }];
+
+const TAM_EN = /split=2\[f0a\]\[f0b\];\[f0b\]scale=1080:1920:force_original_aspect_ratio=increase:flags=bicubic,crop=1080:1920,boxblur=30:3,eq=brightness=-0\.08\[f0g\];\[f0a\]scale=1080:608:flags=bicubic\[f0o\];\[f0g\]\[f0o\]overlay=0:656/;
+const KESIM = /\[0:v\][^;]*crop=1080:1920:\d+:0/;
+const fc = a => a[a.indexOf("-filter_complex") + 1];
+const montaj = (clip, uz, sil) => {
+  const fixture = require("./fixtures/video-xeber.json"), p = V.prepare(fixture, { footage: true }), tl = V.timeline(p, null);
+  let fokus = 0;
+  const args = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "L.png", out: "o.mp4", clips: [clip], p, focus: () => { fokus++; return 0.8; }, uz,
+    ortuk: sil ? { file: clip.file, sil } : null });
+  return { fc: fc(args), fokus };
+};
+
+test("çərçivə: Bahar Muradova and PUA (no faces found) come out full width over a blurred copy — no 9:16 crop, the smart crop is not even computed", () => {
+  for (const [ad, c, sil] of [["Bahar", BAHAR, BAHAR_SIL], ["PUA", PUA, PUA_SIL]]) {
+    const { fc: f, fokus } = montaj(c, { file: c.file, uzler: [] }, sil);
+    assert.match(f, TAM_EN, `${ad}: tam en`);
+    assert.doesNotMatch(f, KESIM, `${ad}: 9:16 kəsimi yoxdur`);
+    assert.equal(fokus, 0, `${ad}: hərəkətə görə pəncərə hesablanmır`);
+  }
+});
+
+test("çərçivə: faces unknown (no tapma, another clip of the montage) — full width too", () => {
+  assert.match(montaj(BAHAR, null).fc, TAM_EN);
+  assert.match(montaj({ ...BAHAR, file: "arxiv-1.mp4" }, { file: BAHAR.file, uzler: [{ x0: 0.45, y0: 0.2, x1: 0.55, y1: 0.4 }] }).fc, TAM_EN, "üz başqa klipindir");
+  const c = V.cerceve(BAHAR, null);
+  assert.equal(c.tamEn, true);
+  assert.match(c.uzSebeb, /bilinmir/);
+  assert.match(V.cerceve(BAHAR, []).uzSebeb, /üz yoxdur/);
+});
+
+test("çərçivə: the crop is allowed only when the face fits the 9:16 window — then the window holds it whole", () => {
+  const uz = [{ x0: 0.42, y0: 0.15, x1: 0.56, y1: 0.45 }];
+  const { fc: f, fokus } = montaj(BAHAR, { file: BAHAR.file, uzler: uz });
+  assert.ok(fokus > 0, "üz sığanda pəncərənin yeri hərəkətə görə seçilir");
+  const x = +f.match(/scale=3414:1920:flags=bicubic,crop=1080:1920:(\d+):0/)[1];
+  assert.ok(x / 3414 <= uz[0].x0 - V.UZ_KENAR + 0.005 && (x + 1080) / 3414 >= uz[0].x1 + V.UZ_KENAR - 0.005, `pəncərə ${x}: üz 0,42–0,56 tam içindədir`);
+  // Üz kənardadır, iki üz pəncərəyə sığmır — tam en.
+  assert.equal(V.cerceve(BAHAR, [{ x0: 0.86, y0: 0.2, x1: 0.99, y1: 0.5 }]).tamEn, true, "üz kadrın kənarındadır");
+  assert.equal(V.cerceve(BAHAR, [{ x0: 0.1, y0: 0.2, x1: 0.2, y1: 0.4 }, { x0: 0.8, y0: 0.2, x1: 0.9, y1: 0.4 }]).tamEn, true, "iki üz sığmır");
+  // Şaquli klip olduğu kimi.
+  assert.deepEqual(V.cerceve({ file: "v.mp4", w: 720, h: 1280 }, []), { file: "v.mp4", w: 720, h: 1280 });
+});
+
+test("çərçivə: the pre-montage check sees the same full-width frame the montage will make (every moment)", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cerceve-")), now = Date.parse("2026-12-02T12:00:00Z");
+  const x = { id: "bahar".padEnd(16, "0"), tur: "menbe", kind: "xeber", title: "Bahar Muradova", text: "Mətn.", menbeVideo: { file: "klip-menbe.mp4", kredit: "Bizim.Media" } };
+  let verildi = false;
+  const hesab = async ({ dir: d }) => { if (verildi) return null; verildi = true; fs.writeFileSync(path.join(d, "klip-menbe.mp4"), "klip"); return x; };
+  const logs = [], planlar = [];
+  const args = { articles: [], env: { VIDEO_ACAR: "1", VIDEO_TUR: "hesab", GEMINI_API_KEY: "g" }, now, state: SV.readState("/yoxdur", now), dir, log: s => logs.push(s), hesab, dunya: async () => null, maraqli: async () => null };
+  const got = await SV.ortukluSec(args, { log: s => logs.push(s), olcuFn: () => ({ w: 1920, h: 1080, dur: 114.6 }),
+    tapFn: async () => ({ sil: BAHAR_SIL, qutular: BAHAR_SIL, uzler: [], yol: "gemini+statik", ms: 900 }),
+    onFn: async (f, p, dur, o) => { planlar.push(p, o.planOf(30)); return { ok: true }; } });
+  assert.equal(got?.id, x.id, logs.join("\n"));
+  assert.equal(planlar.length, 2);
+  for (const p of planlar) {
+    assert.equal(p.tamEn, true, JSON.stringify(p));
+    assert.equal(p.kesim, undefined, "örtük üçün böyütmə də yoxdur");
+  }
+});
+
+test("çərçivə: the final gate stops a cropped video whose frame cuts a face or the main object at the side edge (same OCR request)", async () => {
+  assert.match(VO.YOXLA_OCR, /"kesik": true/);
+  assert.match(VO.YOXLA_OCR, /SOL və ya SAĞ kənarı/);
+  assert.doesNotMatch(VO.ON_PROMPT, /\{kesik\}|"kesik"/, "montajdan əvvəlki yoxlamada sual yoxdur");
+  const bizim = [{ metn: "Bahar Muradova", t0: 0, t1: 40, y0: 0.7, y1: 0.75, stil: "Head" }];
+  const j = { kadrlar: [{ kadr: 1, kesik: false, yazilar: [{ metn: "Bahar Muradova", box: [700, 100, 750, 900] }] },
+    { kadr: 2, kesik: true, kesik_ne: "qadının üzü sağ kənarda yarımdır", yazilar: [{ metn: "Bahar Muradova", box: [700, 100, 750, 900] }] }] };
+  const deps = { kadrlar: () => [Buffer.from("a"), Buffer.from("b")], kadrSor: async () => ({ j }) };
+  const r = await VO.yoxla("v.mp4", { env: { GEMINI_API_KEY: "g" }, vaxtlar: [5, 24], bizim, deps, kesim: true });
+  assert.match(r.gecmir, /kəsik obyekt: kadr 2 24 s — qadının üzü sağ kənarda yarımdır/);
+  // Tam en videosunda kənar mənbənin öz kənarıdır — montaj kəsməyib, hökm yoxdur.
+  assert.equal((await VO.yoxla("v.mp4", { env: { GEMINI_API_KEY: "g" }, vaxtlar: [5, 24], bizim, deps })).ok, true);
+});
+
+test("çərçivə: a big semi-transparent emblem across the middle (5-tv «50») is a watermark — named in the tapma; it cannot be cleaned, so the clip is refused", () => {
+  assert.match(VO.ORTUK_TAPSIRIQ, /kadrın ortasında, böyük, bütün kadrı tutan yarımşəffaf\s+gerb, emblem, rəqəm və ya kanal nişanı da su_nisani/);
+  assert.match(VO.YOXLA_OCR, /ortasındakı\s+böyük yarımşəffaf gerb, emblem və ya rəqəm də nişandır/);
+  const gerb = { tip: "su_nisani", x0: 0.3, y0: 0.15, x1: 0.7, y1: 0.85, hereketli: false, yazi: "50" };
+  assert.ok(VO.qerar([gerb], []).redd, "təmizlənmir — klip getmir");
+});
