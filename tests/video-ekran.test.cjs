@@ -110,11 +110,17 @@ test("ekran: when the re-check finds a NEW foreign text, duzelt runs once more w
   assert.equal(b.dz.length, 2, "duzelt yalnız bir dəfə əlavə");
   assert.ok(b.logs.some(s => /klip götürülmür \(montajdan əvvəl/.test(s)), b.logs.join("\n"));
   // Təkrar yoxlama alət xətası ilə qayıdırsa (iş 46892062673: «cavab JSON deyil — yoxlanmadı») düzəliş tətbiq olunur, son qapı yoxlayır.
-  const c = await run(n => (n === 1 ? ZOHRAN : { gecmir: "cavab JSON deyil — yoxlanmadı" }));
+  const c = await run(n => (n === 1 ? ZOHRAN : { gecmir: "cavab JSON deyil — yoxlanmadı", alet: true }));
   assert.ok(c.got, c.logs.join("\n"));
   assert.equal(c.dz.length, 1);
   assert.ok(c.logs.some(s => /təkrar yoxlama alınmadı \(cavab JSON deyil — yoxlanmadı\) — düzəliş tətbiq olunur, son qapı yoxlayacaq/.test(s)), c.logs.join("\n"));
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(c.dir, "xeber.json"), "utf8")).kesilen, [{ bas: 26.58, son: 32.66 }]);
+  // Yalnız açıq alət bayrağı (alet: true); qalan hər səbəb — rədd (koordinator: mətnə mənfi regex yox). Bayraqsız «yoxlanmadı» da rədd.
+  for (const sebeb of ["su_nisani kadrın 34%-ni tutur", "real kadr deyil — kart", "kəsik obyekt: kadr 2 24 s", "cavab JSON deyil — yoxlanmadı"]) {
+    const x = await run(n => (n === 1 ? ZOHRAN : { gecmir: sebeb }));
+    assert.equal(x.got, null, `${sebeb}: klip getməməli idi — ${x.logs.join(" | ")}`);
+    assert.ok(!x.logs.some(s => /düzəliş tətbiq olunur/.test(s)), sebeb);
+  }
 });
 
 test("ekran: the final gate's face geometry ignores a timed cover (only on screen moments) but still stops a whole-clip patch on the face", () => {
@@ -152,4 +158,14 @@ test("ekran: a card read as a fragment («ZO») is still found by its place in t
   const bos = await VO.duzelt({ file: "k.mp4", dur: 74.3, yad: [{ metn: "ZO", t: 28.5, kadr: 15, box: kart }], sil: [], uzler: [], planAt: () => plan,
     deps: { boz: () => null, cek: x => Buffer.from(String(x)), kadrSor: async (p, jpg) => ({ j: { kadrlar: jpg.map((_, i) => ({ kadr: i + 1, yazilar: [] })) } }) } });
   assert.match(bos.redd, /yazı yaxın kadrlarda oxunmadı/);
+});
+
+test("ekran: the check marks only real tool failures with alet: true (no key, no frames, no/invalid Gemini answer)", async () => {
+  const kadrlar = () => [Buffer.from("a")];
+  assert.equal((await VO.yoxla("v.mp4", { env: {}, vaxtlar: [5], bizim: [], deps: { kadrlar } })).alet, true, "açar yoxdur");
+  assert.equal((await VO.yoxla("v.mp4", { env: { GEMINI_API_KEY: "g" }, vaxtlar: [5], bizim: [], deps: { kadrlar: () => [] } })).alet, true, "kadr yoxdur");
+  assert.equal((await VO.yoxla("v.mp4", { env: { GEMINI_API_KEY: "g" }, vaxtlar: [5], bizim: [], deps: { kadrlar, kadrSor: async () => ({ yox: "Gemini cavab vermir" }) } })).alet, true);
+  const yad = await VO.yoxla("v.mp4", { env: { GEMINI_API_KEY: "g" }, vaxtlar: [5], bizim: [], deps: { kadrlar, kadrSor: async () => ({ j: { kadrlar: [{ kadr: 1, yazilar: [{ metn: "ZOHRAN", box: [800, 100, 850, 400] }] }] } }) } });
+  assert.match(yad.gecmir, /^yad örtük qalıb/);
+  assert.equal(yad.alet, undefined, "yad yazı alət xətası deyil");
 });

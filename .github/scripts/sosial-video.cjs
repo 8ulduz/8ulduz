@@ -1187,9 +1187,9 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
               // Vaxtlı örtüyün aralıqları kəsilmiş klipin vaxtına (vaxtSurusdur).
               const sil2 = araliq ? d.sil.map(b => (Array.isArray(b.vaxt) ? { ...b, vaxt: VO.vaxtSurusdur(b.vaxt, araliq) } : b)).filter(b => !Array.isArray(b.vaxt) || b.vaxt.length) : d.sil;
               const g2 = await onFn(f2, kadrPlan(f2, sil2), dur2, { env, log, tam, planOf: t => kadrPlan(f2, sil2, t) });
-              // Təkrar yoxlama alət xətası ilə qayıtdı (Gemini cavab vermədi, JSON deyil — iş 46892062673): namizədin günahı deyil, düzəliş
-              // tətbiq olunur; montajdan əvvəlki yoxlamanın «yoxlanmadı» qaydası kimi son qapı (sərt) yoxlayır. Yad yazı tapılıbsa — keçmir.
-              const alet = !g2.ok && !/^yad örtük qalıb/.test(g2.gecmir || "");
+              // Təkrar yoxlama açıq alət xətası ilə qayıtdı (g2.alet — Gemini cavab vermədi, JSON deyil, açar, kadr; iş 46892062673): namizədin
+              // günahı deyil, düzəliş tətbiq olunur, son qapı (sərt) yoxlayır. Qalan hər səbəb (yad yazı, su nişanı, real kadr, kəsik) — keçmir.
+              const alet = !g2.ok && g2.alet === true;   // yalnız açıq alət xətası (video-ortuk.cjs yoxla alet); qalan hər səbəb — rədd
               if (g2.ok || alet) {
                 const kesilen = araliq ? araliq.map(k => `${k.bas.toFixed(1)}–${k.son.toFixed(1)} s`).join(", ") : "";
                 log(`video: yad örtük — ${d.izah}${kesilen ? `; klipdən kəsildi: ${kesilen} (səs fasiləsində)` : ""}; ${alet ? `təkrar yoxlama alınmadı (${g2.gecmir}) — düzəliş tətbiq olunur, son qapı yoxlayacaq` : "təkrar yoxlama keçdi"}${dovr > 1 ? " (ikinci düzəlişdən sonra)" : ""}`);

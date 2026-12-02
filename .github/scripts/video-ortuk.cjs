@@ -569,7 +569,8 @@ const kesikKadrlar = (j, vaxtlar) => (Array.isArray(j?.kadrlar) ? j.kadrlar : []
 }).filter(Boolean);
 
 async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {}, vaxtlar = [], prompt, bizim, kesim = false } = {}) {
-  if (!env.GEMINI_API_KEY) return { gecmir: "GEMINI_API_KEY yoxdur — yoxlanmadı" };
+  // alet: true — alət xətası (açar, kadr, Gemini cavabı/JSON): namizədin hökmü deyil (koordinator, 2026-12-02 — seçim yalnız bu bayrağa baxır).
+  if (!env.GEMINI_API_KEY) return { gecmir: "GEMINI_API_KEY yoxdur — yoxlanmadı", alet: true };
   const ocr = Array.isArray(bizim);
   prompt ??= ocr ? YOXLA_OCR : YOXLA_PROMPT;
   const M = require("./video-menbe.cjs");
@@ -578,7 +579,7 @@ async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch
     jpg = deps.kadrlar ? deps.kadrlar(videoFile, vaxtlar) : vaxtlar.map(t => spawnSync("ffmpeg", ["-v", "error", "-ss", String(t), "-i", videoFile, "-frames:v", "1",
       "-vf", "scale=540:-2", "-q:v", "4", "-f", "image2", "-c:v", "mjpeg", "pipe:1"], { maxBuffer: 16 << 20, timeout: 30000 }).stdout).filter(b => b?.length);
   } catch {}
-  if (!jpg.length) return { gecmir: "kadr alınmadı — yoxlanmadı" };
+  if (!jpg.length) return { gecmir: "kadr alınmadı — yoxlanmadı", alet: true };
   if (ocr) {
     let son = "";
     for (let c = 0; c < 2; c++) {   // JSON deyil və ya cavab işə yaramır — bir də
@@ -592,11 +593,11 @@ async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch
       if (!q.yox) return q;
       son = q.yox;
     }
-    return { gecmir: `${son} — yoxlanmadı` };
+    return { gecmir: `${son} — yoxlanmadı`, alet: true };
   }
   let r = await (deps.kadrSor || M.kadrSor)(prompt, jpg, { env, fetch: f, log });
   if (r.yox && r.yox !== "Gemini cavab vermir") r = await (deps.kadrSor || M.kadrSor)(prompt, jpg, { env, fetch: f, log });   // JSON deyil — bir də
-  if (r.yox) return { gecmir: `${r.yox} — yoxlanmadı` };
+  if (r.yox) return { gecmir: `${r.yox} — yoxlanmadı`, alet: true };
   if (r.j?.yad === false) return { ok: true };
   // Səbəb (koordinator, 2026-11-29: «səbəb yazılmayıb olmaz»): nə qalıb, harada, hansı kadrda (vaxtı ilə).
   const k = Number(r.j?.kadr), vaxt = Number.isInteger(k) && k >= 1 && k <= vaxtlar.length ? ` ${vaxtlar[k - 1]} s` : "";
