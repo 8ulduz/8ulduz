@@ -239,6 +239,10 @@ Necə hazırlanır (`tiktok-demo.yml`):
 
 - **Tətik.** Video modulu videonu hazırlayıb bu iş axınını çağırır (`workflow_call`, bölmə «Video modulu ilə qoşulma»). Əl ilə də olar: **Run workflow** (`kod`, `sinaq`). PR-da ayrıca `sinaq-video` işi ffmpeg ilə əsl video hazırlayır və yükləyicini açarsız, saxta TikTok ilə yoxlayır.
 - **Seçim.** Ən təzə video, dövrədə bir dənə. Video 12 saatdan köhnə olmamalıdır. Əvvəl getmiş video getmir: ad, fayl heşi və başlıq yoxlanır.
+- **Hesabın öz siyahısı (koordinator, 2026-12-02).** Göndərişdən əvvəl hesabın son 20 videosu oxunur (`video/list/`, `video.list` icazəsi). Son 24 saatda eyni başlıq, eyni günün hava videosu və ya eyni hadisə varsa video getmir (`.github/scripts/video-tekrar.cjs`).
+  - İndiki tokendə `video.list` yoxdur. Jurnalda «tokendə video.list icazəsi yoxdur …» yazılır və yalnız öz qeydimiz yoxlanır.
+  - Açmaq üçün tətbiqə developers.tiktok.com-da «Display API» → `video.list` əlavə olunur. Sonra qoşulma keçidi bu icazə ilə açılır və hesab yenidən qoşulur (addım 5). Keçid: yuxarıdakı ünvanda `scope=user.info.basic,video.upload,video.list`, və ya `TIKTOK_SCOPES=user.info.basic,video.upload,video.list node .github/scripts/tiktok.cjs link`. Bu sahibin qərarıdır, çünki tətbiqdə yeni icazə yeni yoxlama tələb edə bilər.
+  - Qaralama sahib dərc edənə qədər siyahıda görünmür. Siyahı oxunmasa xəbərdarlıq yazılır və video gedir. Söndürmək: `VIDEO_PLATFORMA_YOXLA=0`.
 - **Mənbə qaydası (qırmızı xətt 2).** Videonun xəbəri (`source`, `sourceUrl`, `items`) saytın öz qaydasından (`policyViolation`) keçir. Xarici mənbədən Azərbaycan mövzusu və müxalifət mənbəyi düşür. Dünya və X videosunun (`kind`) mənbəsi lentin siyahısında deyil: onlar xarici mənbə qaydası ilə yoxlanır (`xariciPozur`, seçimdəki kimi). 2026-11-29-a qadər `kind` qaydaya ötürülmürdü və bütün dünya/X videoları «mənbə qaydası» ilə ötürülürdü. Kanal videosu (Telegram/Instagram postu) əvvəlki kimi getmir.
 - **Yalnız öz videolarımız.** Yükləyici yalnız bu şərtlərin hamısı ödənəndə göndərir:
   - JSON-da `"own": true` var;
