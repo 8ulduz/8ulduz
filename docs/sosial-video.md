@@ -741,6 +741,9 @@ Azərbaycan hadisəsində ən böyük hissə aşkarlamadır, onun da səbəbi i�
     - başqa videoda eyni hadisə var (`hadiseTekrar`: ilk sətir başlıq, ikinci abzas mətn).
 
     Siyahı oxunmasa xəbərdarlıq yazılır və post gedir. Birinci qoruyucu növbədir, Meta-nın nasazlığı bütün videoları dayandırmamalıdır. Söndürmək üçün `VIDEO_PLATFORMA_YOXLA=0` işlədilir.
+  - **YouTube və TikTok (koordinator, 2026-12-02).** Qayda eynidir, kod ayrıca asılılıqsız modulda, `.github/scripts/video-tekrar.cjs`-dədir: hadisənin izi və `platformaTekrar`. YouTube və TikTok işlərinin seyrək checkout-u yalnız bu faylı əlavə edir.
+    - **YouTube.** Kanalın son 50 yükləməsi (`channels` + `playlistItems`, ~2 vahid) əvvəldən oxunurdu, yalnız tam başlıq və keçidlə müqayisə olunurdu. İndi son 24 saatda eyni günün hava videosu və eyni hadisə də yoxlanır. Tapılan təkrar yüklənmir və gündəlik həddə sayılmır.
+    - **TikTok.** Hesabın son 20 videosu `video/list/` ilə oxunur, bunun üçün `video.list` icazəsi lazımdır. İndiki tokendə bu icazə yoxdur: hər göndərişdən əvvəl jurnala «tokendə video.list icazəsi yoxdur …» yazılır və yalnız öz qeydimiz yoxlanır. İcazəni açmaq üçün TikTok tətbiqində `video.list` verilməli, sonra hesab yenidən qoşulmalıdır (docs/tiktok.md «Hesabın öz siyahısı»; sahibin qərarıdır). Qaralama sahib dərc edənə qədər siyahıda görünmür. Siyahı oxunmasa xəbərdarlıq yazılır və video gedir.
   - **Reqressiya testi.** `tests/hava-tekrar.test.cjs`: insidentdəki görünüş, iki paralel iş eyni vəziyyətlə (yalnız biri seçir və paylaşır), yükləmə vaxtı başqa işin dərci, Sarıyer gəmisi platformada.
 - **Artıq postlar silinmir.** Silmək sahibin qərarıdır.
 
