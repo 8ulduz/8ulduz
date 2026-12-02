@@ -245,7 +245,7 @@ const BASLIQ_MIN = 25, BASLIQ_MAX = 110;
 // Seçilmiş video: { c (namizəd), title, text, etiket, istiqamet } | { yox: səbəb } | null (Gemini cavab vermir).
 async function sec(list, { env = process.env, fetch: f = globalThis.fetch, policy = () => false, log = console.log } = {}) {
   if (!env.GEMINI_API_KEY) { log("dünya videosu: GEMINI_API_KEY yoxdur"); return null; }
-  const raw = await VS.gemini(promptOf(list), env.GEMINI_API_KEY, f, log, env);
+  const raw = await VS.gemini(promptOf(list), env.GEMINI_API_KEY, f, log, env, { kes: true });
   if (raw == null) return null;
   let j = null;
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
@@ -366,7 +366,7 @@ async function dunyaTercume(seg, { dilKod = "", title = "", a = {}, env = proces
   if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
   const p = DUNYA_TERCUME_PROMPT.replace("{title}", () => title).replace("{qayda}", () => VY.tercumeQayda({ dil: dilKod }, D)).replace("{blok}", () => VY.tercumeBlok(seg))
     .replace("{json}", () => VY.tercumeJson(seg).replace(/^, /, ""));
-  const raw = await VS.gemini(p, env.GEMINI_API_KEY, f, log, env);
+  const raw = await VS.gemini(p, env.GEMINI_API_KEY, f, log, env, { kes: true });
   if (raw == null) return { gec: "Gemini cavab vermir" };
   let j = null;
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
@@ -616,7 +616,7 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   }
   if (esli.length < (gorunti ? X_ESLI_GORUNTU : X_ESLI_MIN) && !yazi) return { yox: `paylaşımın mətni qısadır (${esli.length} simvol)`, esli };
   const menbe = [esli, izah, yazi].filter(Boolean).join(" ");
-  const raw = await VS.gemini(xPromptOf(izah, esli, c.x.a, D, yazi, yaziDil, seqmentler, gorunti), env.GEMINI_API_KEY, f, log, env);
+  const raw = await VS.gemini(xPromptOf(izah, esli, c.x.a, D, yazi, yaziDil, seqmentler, gorunti), env.GEMINI_API_KEY, f, log, env, { kes: true });
   if (raw == null) return { gec: "Gemini cavab vermir" };
   let elave = "", jj = null;
   try { jj = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); elave = VS.dilLatin(clean(jj?.elave)); } catch {}
@@ -824,7 +824,7 @@ async function xKadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fet
   try { jpg = ((deps.kadrlar || M.kadrlar)(file, ...(x.tam ? [{ tam: true }] : [])) || []).slice(0, x.tam ? (M.TAM_KADR_SAY || X_KADR_SAY) : X_KADR_SAY); }
   catch (e) { return { kecdi: `kadrlar alınmadı: ${String(e?.message || e).slice(0, 120)}` }; }
   if (!jpg.length) return { kecdi: "kadr yoxdur" };
-  const { j, yox } = await M.kadrSor(xKadrPromptOf(clean(x.text), jpg.length, D, Boolean(x.kadrCumle), x.danisiq_yazi || ""), jpg, { env, fetch: f, log, ortuk: file });
+  const { j, yox } = await M.kadrSor(xKadrPromptOf(clean(x.text), jpg.length, D, Boolean(x.kadrCumle), x.danisiq_yazi || ""), jpg, { env, fetch: f, log, ortuk: file, kes: true });
   if (yox) return x.kadrCumle ? { dayan: `kadr cümləsi alınmadı (${yox})` } : { kecdi: yox };
   const sebeb = clean(j.sebeb) ? ` (${clean(j.sebeb).slice(0, 160)})` : "";
   const hokm = VQ.kadrHokmu(j);
