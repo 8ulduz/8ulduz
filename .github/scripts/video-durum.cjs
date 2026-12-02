@@ -61,30 +61,59 @@ function halOf(job) {
   if (sc && (sc.status === "in_progress" || sc.status === "completed")) return "secir";
   return "erken";
 }
-// isler: [{ run, bas (işin başlama anı, ms), hal }]. Məndən əvvəl başlayan (eyni anda — kiçik nömrə) gözləyən/quraşdırılan iş varsa
-// mən artığam; seçən varsa gözləyirəm; yoxsa seçirəm.
+// isler: [{ run, bas (işin başlama anı, ms), hal }]. Məndən əvvəl başlayan (eyni anda — kiçik nömrə) gözləyən/quraşdırılan iş və ya halı
+// bilinməyən iş varsa mən artığam; seçən varsa gözləyirəm; yoxsa seçirəm.
 function qerar(isler, me, menBas = Infinity) {
   const evvel = x => x.bas < menBas || (x.bas === menBas && Number(x.run) < Number(me));
   const diger = isler.filter(x => String(x.run) !== String(me));
-  const erken = diger.find(x => x.hal === "erken" && evvel(x));
-  if (erken) return { rol: "artiq", run: erken.run, sebeb: `iş ${erken.run} növbədədir (seçimə hazırlaşır)` };
+  const erken = diger.find(x => (x.hal === "erken" || x.hal === "bilinmir") && evvel(x));
+  if (erken) return { rol: "artiq", run: erken.run, sebeb: erken.hal === "bilinmir" ? `iş ${erken.run} gedir, halı bilinmir` : `iş ${erken.run} növbədədir (seçimə hazırlaşır)` };
   const secen = diger.find(x => x.hal === "secir");
   if (secen) return { rol: "gozle", run: secen.run, sebeb: `iş ${secen.run} seçir` };
   return { rol: "sec", run: null, sebeb: "növbədə başqa iş yoxdur" };
 }
+// Növbənin görünüşü (2026-12-02, 16:35–18:30 UTC; GitHub-un Actions insidenti 16:26–19:12, «axtarış köhnə ola bilər»): süzgəcli siyahı
+// (runs?status=in_progress) gedən seçəni göstərmədi — 16:34:59-dan «Xəbər seç»-də olan iş 46924687021 16:35:18-də başlayan 46926820083-ə
+// görünmədi, o da seçən oldu; sonra hər yeni iş belə. 20:45-də (hava pəncərəsi) 8 paralel seçən hava videosu hazırladı: Facebook-a 4,
+// Instagram-a 8 dəfə getdi; hər seçən növbəti işi də özü başlatdığından ~80 iş yarandı. İndi: süzgəcsiz siyahı (işin statusu cavabdadır),
+// bu işin özü siyahıda görünməlidir — görünmürsə görünüş köhnədir, iş seçmir; video işi tapılmayan gedən iş «bilinmir» sayılır (sakit ötürülmür).
+const ACIQ = new Set(["queued", "in_progress", "waiting", "requested", "pending"]);
 async function isler(env, f) {
-  const runs = (await api(env, f, `/actions/workflows/${WF}/runs?branch=main&status=in_progress&per_page=20`))?.workflow_runs || [];
+  const me = String(env.GITHUB_RUN_ID || "");
+  const runs = (await api(env, f, `/actions/workflows/${WF}/runs?branch=main&per_page=100`))?.workflow_runs || [];
   const out = [];
+  let gorundu = false;
   for (const r of runs) {
-    if (r.event === "pull_request") continue;
+    if (r.event === "pull_request" || !ACIQ.has(String(r.status || ""))) continue;
+    if (String(r.id) === me) gorundu = true;
+    if (r.status !== "in_progress") continue;   // növbədə gözləyir (runner yoxdur): başlayanda özü növbəyə baxacaq
     const j = videoIsi((await api(env, f, `/actions/runs/${r.id}/jobs?per_page=30`))?.jobs);
     if (j?.started_at) out.push({ run: String(r.id), bas: Date.parse(j.started_at), hal: halOf(j) });
+    else if (!j || j.status !== "completed") out.push({ run: String(r.id), bas: Date.parse(r.run_started_at || r.created_at) || 0, hal: "bilinmir" });
   }
-  return out;
+  return { list: out, gorundu };
 }
+const KOHNE = "növbənin görünüşü köhnədir (bu iş GitHub-un siyahısında gedən iş kimi görünmür)";
 async function novbeHali({ env = process.env, fetch: f = globalThis.fetch } = {}) {
-  const me = String(env.GITHUB_RUN_ID), list = await isler(env, f), men = list.find(x => x.run === me);
+  const me = String(env.GITHUB_RUN_ID), { list, gorundu } = await isler(env, f), men = list.find(x => x.run === me);
+  if (!gorundu) throw new Error(KOHNE);
   return { ...qerar(list, me, men ? men.bas : Infinity), isler: list };
+}
+// Seçənin təsdiqi (sosial-video.cjs sec — isti işin hər yoxlamasından əvvəl): bu iş görünür və məndən əvvəl başlayıb seçən (və ya halı
+// bilinməyən) başqa iş yoxdur. → { ok } | { ok: false, dayan, sebeb }. dayan: ziddiyyət ardıcıl iki yoxlamada (API-nin bir anlıq gecikməsi
+// legitim seçəni dayandırmasın) — iş heç nə seçmədən çıxır. Yoxlanmadısa (API, köhnə görünüş) bu yoxlamada seçim yoxdur, iş davam edir.
+let ziddiyyet = 0;
+async function tesdiq({ env = process.env, fetch: f = globalThis.fetch } = {}) {
+  if (!canli(env) || elIs(env)) return { ok: true };
+  let h;
+  try { h = await isler(env, f); } catch (e) { return { ok: false, dayan: false, sebeb: `növbə yoxlanmadı (${String(e?.message || e).slice(0, 120)})` }; }
+  if (!h.gorundu) return { ok: false, dayan: false, sebeb: KOHNE };
+  const me = String(env.GITHUB_RUN_ID), men = h.list.find(x => x.run === me), menBas = men ? men.bas : Infinity;
+  const evvel = x => x.bas < menBas || (x.bas === menBas && Number(x.run) < Number(me));
+  const diger = h.list.find(x => x.run !== me && (x.hal === "secir" || x.hal === "bilinmir") && evvel(x));
+  if (!diger) { ziddiyyet = 0; return { ok: true }; }
+  ziddiyyet++;
+  return { ok: false, dayan: ziddiyyet >= 2, sebeb: `iş ${diger.run} də ${diger.hal === "secir" ? "seçir" : "gedir (halı bilinmir)"} və məndən əvvəl başlayıb` };
 }
 // «Vaxtdır?» addımı: { rol, sebeb }. Növbədə iştirak etməyən iş (PR, önizləmə, VIDEO_NOVBE=0) — həmişə «sec».
 async function rolTap({ env = process.env, fetch: f = globalThis.fetch, log = console.log, gozleMs = 5000 } = {}) {
@@ -126,10 +155,10 @@ async function novbeYarat({ env = process.env, fetch: f = globalThis.fetch, log 
   if (!canli(env) || env.VIDEO_NOVBE_YARAT === "0") return false;
   try {
     const me = Number(env.GITHUB_RUN_ID);
-    for (const st of ["queued", "in_progress"]) {
-      const runs = (await api(env, f, `/actions/workflows/${WF}/runs?branch=main&status=${st}&per_page=20`))?.workflow_runs || [];
-      if (runs.some(r => Number(r.id) > me && r.event !== "pull_request")) { log("video: növbə — növbəti iş artıq var"); return false; }
-    }
+    // Süzgəcsiz siyahı və bu işin özü siyahıda (isler-ə bax): 2026-12-02-də köhnə görünüş hər paralel seçənə «yeni iş yoxdur» dedi — fırtına.
+    const runs = (await api(env, f, `/actions/workflows/${WF}/runs?branch=main&per_page=100`))?.workflow_runs || [];
+    if (!runs.some(r => Number(r.id) === me && ACIQ.has(String(r.status || "")))) { log(`video: növbə — ${KOHNE}; növbəti iş başladılmır`); return false; }
+    if (runs.some(r => Number(r.id) > me && ACIQ.has(String(r.status || "")) && r.event !== "pull_request")) { log("video: növbə — növbəti iş artıq var"); return false; }
     await api(env, f, `/actions/workflows/${WF}/dispatches`, { method: "POST", body: { ref: "main" } });
     log("video: növbə — növbəti iş başladıldı (quraşdırılıb bu işin seçimini gözləyəcək)");
     return true;
@@ -257,7 +286,7 @@ async function birlesdir({ state, env = process.env, fetch: f = globalThis.fetch
   return say;
 }
 
-module.exports = { WF, ADDIM, ARTEFAKT, FAYL, canli, elIs, api, halOf, qerar, novbeHali, rolTap, gozle, novbeYarat, ferqOps, tetbiq, ferq, bosdur, zipFayl, izBirlesdir, birFerq, birlesdir, _sifirla: () => { etag.clear(); sonBir = 0; } };
+module.exports = { WF, ADDIM, ARTEFAKT, FAYL, canli, elIs, api, halOf, qerar, isler, novbeHali, tesdiq, rolTap, gozle, novbeYarat, ferqOps, tetbiq, ferq, bosdur, zipFayl, izBirlesdir, birFerq, birlesdir, _sifirla: () => { etag.clear(); sonBir = 0; ziddiyyet = 0; } };
 
 async function main() {
   const [cmd, a1, a2, a3] = process.argv.slice(2);
@@ -266,7 +295,9 @@ async function main() {
     console.log("video: növbə — seçən işin seçimini gözləyirəm (quraşdırma bitib; o saxlayan kimi mənbələri bu iş oxuyur)");
     const r = await gozle();
     console.log(`video: növbə — ${r.ok ? `seçən iş seçimini saxladı, ${r.s} s gözlədim — indi bu iş seçir` : `${r.sebeb}; bu iş heç nə etmir`}`);
-    output("ok", r.ok ? "var" : "yox");   // rəqəm yox: Actions boş çıxışı (ötürülən addım) '0'-a bərabər sayır output("s", String(r.s)); output("secen", r.secen || "");
+    output("ok", r.ok ? "var" : "yox");   // rəqəm yox: Actions boş çıxışı (ötürülən addım) '0'-a bərabər sayır
+    // secen: «Xəbər seç»-in VIDEO_SECEN-i — keşdəki vəziyyət gözlənən seçənin olmalıdır (2026-12-02-dək bu iki çıxış şərhin içində qalmışdı).
+    output("s", String(r.s)); output("secen", r.secen || "");
     return;
   }
   if (cmd === "ferq") {
