@@ -105,9 +105,17 @@ function tutum(modeller, d) {
   return (lite.length ? lite : ["gemini-flash-lite"]).reduce((a, m) => a + (Number(d?.limit?.[m]) || LIMIT(m)), 0);
 }
 // Qeyri-vacib iş üçün: kvotanın payı dolubmu → səbəb və ya "".
+// Əsas «lite» model (sıranın birinci lite-ı) də ayrıca: öz limitinin VACIB_PAY-ı dolubsa və ya bitibsə qeyri-vacib iş dayanır — ehtiyat
+// model (3.1-flash-lite: vaxt aşımı verir) canlı xəttə qalır. 2026-12-02: cəm qaydası (iki lite × 500 → 800) əsas model bitəndə də
+// açıq qalırdı; həmin gün önizləmələr 118 sorğu etdi, canlı video 14:41 UTC-dən (Bakı 18:41) dayandı (koordinator: önizləmə qeyri-vacibdir).
 function doludur(modeller, { env = process.env, now = saat() } = {}) {
-  const d = oxu(env, now), t = tutum(modeller, d), c = cemi(d);
-  return c >= t * VACIB_PAY ? `kvota günündə ${c} sorğu (tutum ~${t}, qeyri-vacib iş üçün hədd ${Math.round(VACIB_PAY * 100)}%)` : "";
+  const d = oxu(env, now), t = tutum(modeller, d), c = cemi(d), pay = Math.round(VACIB_PAY * 100);
+  if (c >= t * VACIB_PAY) return `kvota günündə ${c} sorğu (tutum ~${t}, qeyri-vacib iş üçün hədd ${pay}%)`;
+  const esas = (modeller || []).find(m => /lite/.test(m));
+  if (!esas) return "";
+  const n = Number(d.n?.[esas]) || 0, L = Number(d.limit?.[esas]) || LIMIT(esas);
+  if (bitib(esas, { env, now })) return `${esas}: günlük limit bitib — qeyri-vacib iş ehtiyat modeli işlətmir`;
+  return n >= L * VACIB_PAY ? `${esas}: ${n} sorğu (limit ${L}, qeyri-vacib iş üçün hədd ${pay}%)` : "";
 }
 const sirala = o => Object.entries(o || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(", ");
 function xulase(env = process.env, now = saat()) {
