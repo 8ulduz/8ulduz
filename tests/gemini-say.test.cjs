@@ -70,6 +70,9 @@ test("gemini-say: the purpose comes from the whole call chain — the pre-montag
   assert.equal(GS.meqsedOf(["video-ortuk.cjs:yoxla", "video-ortuk.cjs:onYoxla", "sosial-video.cjs:ortukluSec"]), "yad örtük: montajdan əvvəl");
   assert.equal(GS.meqsedOf(["video-ortuk.cjs:yoxla", "video-ortuk.cjs:main"]), "yad örtük: son qapı");
   assert.equal(GS.meqsedOf(["video-ortuk.cjs:gemini", "video-ortuk.cjs:tap", "sosial-video.cjs:ortukluSec"]), "yad örtük: tapma");
+  // Keçici yazının aralığı (2026-12-02: 28 sorğu adsız sayılırdı) — duzelt-in OCR sorğusu, montajdan əvvəlki yoxlamadan ayrı.
+  assert.equal(GS.meqsedOf(["video-ortuk.cjs:yaziAraligi", "video-ortuk.cjs:duzelt", "sosial-video.cjs:ortukluSec"]), "yad örtük: keçici yazının aralığı");
+  assert.equal(GS.meqsedOf(["video-ortuk.cjs:yaziAraligi", "video-ortuk.cjs:duzelt", "video-ortuk.cjs:onYoxla"]), "yad örtük: keçici yazının aralığı");
   assert.equal(GS.meqsedOf(["video-ssenari.cjs:dilDuzelt", "video-ssenari.cjs:dilDovresi", "video-hesab.cjs:metnYaz"]), "dil düzəlişi");
   assert.equal(GS.meqsedOf(["video-hesab.cjs:metnYaz", "video-hesab.cjs:hazirla", "sosial-video.cjs:hesabSec"]), "mətn: hesab");
   assert.equal(GS.meqsedOf(["video-menbe.cjs:kadrYoxla", "video-hesab.cjs:hazirla"]), "kadr yoxlaması: mənbə/hesab");

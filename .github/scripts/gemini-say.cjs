@@ -24,6 +24,9 @@ const faylOf = env => env.GEMINI_SAY_FAYL || path.join(path.dirname(env.VIDEO_ST
 
 // Çağıranın faylı:funksiyası → məqsəd. Tapılmayan çağırış «fayl:funksiya» kimi yazılır (gizli qalmır).
 const MEQSED = [
+  // Keçici yazının aralığı (video-ortuk.cjs yaziAraligi — duzelt-in OCR sorğusu): 02.12-də canlıda 15, önizləmədə 13 sorğu adsız
+  // («video-ortuk.cjs:yaziAraligi») sayılırdı (koordinator, kvota tədbiri 7; ad audit-sosial ilə razılaşdırılıb).
+  [/video-ortuk\.cjs:yaziAraligi$/, "yad örtük: keçici yazının aralığı"],
   [/video-ortuk\.cjs:gemini$/, "yad örtük: tapma"], [/video-ortuk\.cjs:onYoxla$/, "yad örtük: montajdan əvvəl"], [/video-ortuk\.cjs:(yoxla|main)$/, "yad örtük: son qapı"],
   [/video-ssenari\.cjs:dilDuzelt$/, "dil düzəlişi"], [/video-ssenari\.cjs:ssenari$/, "mətn: xəbər"], [/video-ssenari\.cjs:redaktor$/, "görüntü redaktoru"],
   [/video-hesab\.cjs:metnYaz$/, "mətn: hesab"], [/video-hesab\.cjs:yadDuzelt$/, "kiril düzəlişi"], [/video-kanal\.cjs:metnYaz$/, "mətn: kanal"],
