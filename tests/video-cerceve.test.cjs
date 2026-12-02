@@ -98,3 +98,52 @@ test("çərçivə: a big semi-transparent emblem across the middle (5-tv «50»)
   const gerb = { tip: "su_nisani", x0: 0.3, y0: 0.15, x1: 0.7, y1: 0.85, hereketli: false, yazi: "50" };
   assert.ok(VO.qerar([gerb], []).redd, "təmizlənmir — klip getmir");
 });
+
+// --- Reqressiya dəsti (koordinator, 2026-12-02; sahib: «bu dəfə elə et təkrarlanmasın düzəltdiyin səhvlər») ---------------------------
+// Sahibin şikayət etdiyi hər real kəsim halı (tests/fixtures/cerceve-hallari.json — işin xeber.json-undakı tapma olduğu kimi) bütün montaj
+// kadrlarında yoxlanır: gözlənən «tam_en» — heç bir kadr 9:16 kəsilmir; «kesim_uz_tam» — hər kəsilmiş kadrda üz pəncərənin içində tamdır.
+// Bu testlər yumşaldılmır: gözlənəni yalnız sahibin açıq qərarı dəyişə bilər.
+const HALLAR = require("./fixtures/cerceve-hallari.json").hallar;
+const kadrlarOf = f => [...f.matchAll(/\[(\d+):v\]fps=30,trim=duration=[\d.]+,setpts=PTS-STARTPTS,([^;]*)/g)].map(m => ({ i: +m[1], filtr: m[2] }));
+
+for (const h of HALLAR) {
+  test(`reqressiya: ${h.tarix} iş ${h.is} «${h.ad}» — ${h.gozle}`, () => {
+    for (const [w, hh] of h.olcu) {
+      const klip = { file: "klip-menbe.mp4", w, h: hh, dur: 60 };
+      const { fc: f } = montaj(klip, { file: klip.file, uzler: h.ortuk.uzler }, h.ortuk.sil);
+      const kadrlar = kadrlarOf(f);
+      assert.ok(kadrlar.length >= 3, `${w}×${hh}: montajın kadrları oxunmadı`);
+      for (const k of kadrlar) {
+        const kes = k.filtr.match(/^scale=(\d+):(\d+):flags=bicubic,crop=1080:1920:(\d+):(\d+)/);
+        if (h.gozle === "tam_en") {
+          assert.equal(kes, null, `${w}×${hh} kadr ${k.i}: 9:16 kəsim — ${k.filtr.slice(0, 80)}`);
+          assert.match(k.filtr, /^split=2\[f\d+a\]\[f\d+b\]$/, `${w}×${hh} kadr ${k.i}: tam en`);
+          assert.ok(f.includes(`[f${k.i}b]scale=1080:1920:force_original_aspect_ratio=increase:flags=bicubic,crop=1080:1920,boxblur=30:3`), `${w}×${hh} kadr ${k.i}: bulanıq fon`);
+        } else {
+          assert.ok(kes, `${w}×${hh} kadr ${k.i}: kəsim gözlənirdi — ${k.filtr.slice(0, 80)}`);
+          const [sx, sy, ox, oy] = kes.slice(1).map(Number);
+          for (const u of h.ortuk.uzler) {
+            const sol = u.x0 * sx - ox, sag = u.x1 * sx - ox, ust = u.y0 * sy - oy, alt = u.y1 * sy - oy;
+            assert.ok(sol >= 0 && sag <= 1080 && ust >= 0 && alt <= 1920, `${w}×${hh} kadr ${k.i}: üz pəncərədən çıxır (${[sol, sag, ust, alt].map(Math.round)})`);
+          }
+        }
+      }
+      // Montajdan əvvəlki yoxlamanın planı da eyni çərçivədədir.
+      const p = V.ortukKlip(V.cerceve({ ...klip, cx: h.kohne_fokus, d: 1 }, h.ortuk.uzler), { sil: h.ortuk.sil }, null);
+      assert.equal(Boolean(p.tamEn), h.gozle === "tam_en", `${w}×${hh}: montajdan əvvəlki plan`);
+      // Jurnal sətri rejimi düz deyir.
+      const meta = { menbeVideo: true, kadr: kadrlar.length, kesilen: h.gozle === "tam_en" ? 0 : kadrlar.length,
+        cerceve: { rejim: h.gozle === "tam_en" ? "tam_en" : "kesim", sebeb: V.cerceve(klip, h.ortuk.uzler).uzSebeb, menbe: `${w}×${hh}` } };
+      assert.match(VO.cerceveSetri(meta, true), h.gozle === "tam_en" ? /rejim: tam en \(.+\); mənbə \d+×\d+; 0\/\d+ kadr kəsilib; son qapı: keçdi/ : /rejim: kəsim 9:16 \(.+\); mənbə/);
+    }
+    if (h.gerb) assert.ok(VO.qerar([...h.ortuk.sil, h.gerb], h.ortuk.uzler).redd, "ortadakı böyük gerb — klip getmir");
+  });
+}
+
+test("reqressiya: the final-gate log line names the mode, the reason and the verdict", () => {
+  const m = { menbeVideo: true, kadr: 7, kesilen: 0, cerceve: { rejim: "tam_en", sebeb: "kadrda üz yoxdur — əsas obyekt bilinmir", menbe: "1920×1080" } };
+  assert.equal(VO.cerceveSetri(m, true), "video: çərçivə və son qapı — rejim: tam en (kadrda üz yoxdur — əsas obyekt bilinmir); mənbə 1920×1080; 0/7 kadr kəsilib; son qapı: keçdi");
+  assert.match(VO.cerceveSetri({ ...m, kesilen: 7, cerceve: { ...m.cerceve, rejim: "kesim", sebeb: "üzlər hərəkətin pəncərəsindədir" } }, false, "kəsik obyekt: kadr 2 24 s"),
+    /rejim: kəsim 9:16 \(üzlər hərəkətin pəncərəsindədir\); mənbə 1920×1080; 7\/7 kadr kəsilib; son qapı: getmir — kəsik obyekt: kadr 2 24 s/);
+  assert.match(VO.cerceveSetri({}, true), /rejim: mənbə videosu yoxdur/);
+});

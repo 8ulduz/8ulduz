@@ -834,6 +834,15 @@ function qapiVaxtlari(meta, bizim) {
   return [ilk, ...pay.map(k => Math.round(Math.min(son - 0.5, d * k) * 10) / 10)].filter((t, i, a) => t > 0 && a.indexOf(t) === i);
 }
 
+// Hazır videonun çərçivə sətri (koordinator, 2026-12-02): rejim (tam en / kəsim), səbəbi, mənbənin ölçüsü və son qapının hökmü.
+function cerceveSetri(meta, ok, sebeb = "") {
+  const c = meta?.cerceve;
+  const rejim = !meta?.menbeVideo ? "mənbə videosu yoxdur (şəkil, kart)" : !c ? "bilinmir (video.json-da çərçivə yoxdur)"
+    : c.rejim === "kesim" ? `kəsim 9:16 (${c.sebeb || "səbəb yazılmayıb"})` : c.rejim === "tam_en" ? `tam en (${c.sebeb || "üz sığmır və ya bilinmir"})` : "şaquli mənbə (kəsim lazım deyil)";
+  const kadr = Number(meta?.kadr) > 0 ? `; ${Number(meta.kesilen) || 0}/${meta.kadr} kadr kəsilib` : "";
+  return `video: çərçivə və son qapı — rejim: ${rejim}${c?.menbe ? `; mənbə ${c.menbe}` : ""}${kadr}; son qapı: ${ok ? "keçdi" : `getmir — ${String(sebeb || "səbəb yoxdur").slice(0, 200)}`}`;
+}
+
 async function main() {
   const [cmd, a1, a2] = process.argv.slice(2);
   // Daimi nümunə (koordinator, 2026-11-29: «bu klip daimi test nümunəsi olsun»): tests/fixtures/ortuk-aktyor — iş 46280397051-in
@@ -865,8 +874,10 @@ async function main() {
   let meta = {};
   try { meta = JSON.parse(fs.readFileSync(a2, "utf8")); } catch {}
   const out = (k, v) => process.env.GITHUB_OUTPUT && fs.appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
+  // Hər çıxışda bir sətir: çərçivə rejimi, səbəbi və son qapının hökmü (koordinator canlıda bununla yoxlayır).
+  const bitir = (ok, sebeb) => { console.log(cerceveSetri(meta, ok, sebeb)); out("ok", ok ? "1" : "0"); };
   // Yad görüntü yoxdursa (hava, xəbər kartı, şəkil) yoxlanacaq bir şey yoxdur.
-  if (!meta.menbeVideo) { console.log("video: yad örtük yoxlaması — mənbə videosu yoxdur, lazım deyil"); out("ok", "1"); return; }
+  if (!meta.menbeVideo) { console.log("video: yad örtük yoxlaması — mənbə videosu yoxdur, lazım deyil"); bitir(true); return; }
   // Əsas obyekt (koordinator, 2026-11-30; iş 46350760548): təmizləmə yaması üzün üstündədirsə video getmir — Gemini sorğusu yoxdur,
   // seçimin yazdığı qutular (xeber.json ortuk.sil, ortuk.uzler) ilə həndəsə. Seçim bunu artıq rədd edir; bu, başqa yoldan gələnə sığortadır.
   try {
@@ -874,7 +885,7 @@ async function main() {
     const b = (o?.sil || []).find(q => uzUstunde(q, o?.uzler || []));
     if (b) {
       console.log(`::error::video: yad örtük yoxlaması — təmizləmə yaması üzün üstündədir (${b.tip}${b.yazi ? ` «${String(b.yazi).slice(0, 30)}»` : ""}); video heç bir şəbəkəyə getmir`);
-      out("ok", "0"); process.exitCode = 1; return;
+      bitir(false, "təmizləmə yaması üzün üstündədir"); process.exitCode = 1; return;
     }
   } catch {}
   // Bizim yazılar montajın ASS faylından (sosial-video.yml VIDEO_ASS=1: video.ass videonun yanındadır). Fayl yoxdursa köhnə yol (Gemini hökmü).
@@ -889,7 +900,7 @@ async function main() {
   const qd = qaraDonmus(a1, meta);
   if (qd.gecmir) {
     console.log(`::error::video: kadr qapısı — ${qd.gecmir}; video heç bir şəbəkəyə getmir`);
-    out("ok", "0"); process.exitCode = 1; return;
+    bitir(false, `kadr qapısı: ${qd.gecmir}`); process.exitCode = 1; return;
   }
   if (qd.izah) console.log(`video: kadr qapısı — keçdi (${qd.izah})`);
   const vaxtlar = qapiVaxtlari(meta, bizim);
@@ -903,7 +914,7 @@ async function main() {
     if (q.dayan || q.yox) {
       console.log(`::error::video: sərt qapı — ${q.dayan || `yoxlanmadı (${q.yox})`}; video heç bir şəbəkəyə getmir`);
       if (q.yox) try { fs.writeFileSync(path.join(path.dirname(path.resolve(a2)), "dinleme-alet-xetasi"), `sərt qapı: ${q.yox}\n`); } catch {}
-      out("ok", "0"); process.exitCode = 1; return;
+      bitir(false, `sərt qapı: ${q.dayan || `yoxlanmadı (${q.yox})`}`); process.exitCode = 1; return;
     }
     console.log(`video: sərt qapı — keçdi (${jpg.length} kadr; ən yüksək bal: azyaşlıya zorakılıq ${q.max?.usaq?.toFixed(2)}, çılpaqlıq ${q.max?.cilpaq?.toFixed(2)})`);
   }
@@ -911,16 +922,16 @@ async function main() {
   const r = await yoxla(a1, { vaxtlar, bizim, kesim: Number(meta.kesilen) > 0 });
   if (r.ok) {
     console.log(`video: yad örtük yoxlaması — keçdi (${r.say ? `kadrlarda oxunan yazıların hamısı bizimdir: ${r.say.bizim} bizim, ${r.say.sehne} səhnə yazısı; ASS-də ${bizim.length} sətir` : "yad loqo, su nişanı, altyazı yoxdur"})`);
-    out("ok", "1"); return;
+    bitir(true); return;
   }
   console.log(`::error::video: yad örtük yoxlaması — ${r.gecmir}; video heç bir şəbəkəyə getmir`);
   // Alət yoxlaya bilmədi (Gemini cavab vermədi, kadr alınmadı): namizədin günahı yoxdur — «Saxlanan namizəd» addımı (sosial-video.cjs
   // saxlananNamized) bu nişanı görəndə namizədi ötürülənlərə yazmır (dil-keyfiyyeti, 2026-11-29; nişanın adı dil_oxu.py ilə ortaqdır).
   if (/yoxlanmadı/.test(r.gecmir || "")) try { fs.writeFileSync(path.join(path.dirname(path.resolve(a2)), "dinleme-alet-xetasi"), `yad örtük: ${r.gecmir}\n`); } catch {}
-  out("ok", "0");
+  bitir(false, r.gecmir);
   process.exitCode = 1;
 }
 
-module.exports = { kesikKadrlar, KESIK_TAPSIRIQ, sehneItir, qutuItir, onKadr, KES, menbeQutu, eyniYazi, yadQruplari, yaziAraligi, duzelt, kesSerhed, vaxtXeritesi, kesFayl, birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
+module.exports = { cerceveSetri, kesikKadrlar, KESIK_TAPSIRIQ, sehneItir, qutuItir, onKadr, KES, menbeQutu, eyniYazi, yadQruplari, yaziAraligi, duzelt, kesSerhed, vaxtXeritesi, kesFayl, birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
   OCR_PROMPT, YOXLA_OCR, assYazilar, tutusdur, qapiVaxtlari, qatla, sozler, yaxin, qaraDonmus, qaraHokm, QARA_PAY };
 if (require.main === module) main().catch(e => { console.error(`video-ortuk: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });
