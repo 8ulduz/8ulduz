@@ -324,3 +324,35 @@ test("manual X pick of an owner's item: taken from .github/video-sahib.json when
   assert.deepEqual([st.sq[ilk.id].s, st.sq[ilk.id].movzu], [1, ilk.movzu]);
   assert.equal(VD.sahibNovbe(st, NOW + 3600e3, { maxS: 116 }).item?.id === ilk.id, false);
 });
+
+test("a held («dayan») owner's item is locked twice: the pick refuses it when posting, and every posting step (Facebook/Instagram, YouTube, TikTok, site web copy) refuses a video marked «dayan»", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sahibdayan-")), logs = [];
+  // video-xeber.cjs: xeber.json «dayan» → video.json «dayan».
+  const VX = require("../.github/scripts/video-xeber.cjs");
+  const sf = VX.storyFields || null;
+  if (sf) assert.equal(sf({ title: "a", text: "b", kind: "x", dayan: "koordinator" }).dayan, "koordinator");
+  else assert.match(fs.readFileSync(path.join(root, ".github", "scripts", "video-xeber.cjs"), "utf8"), /\.\.\.\(a\.dayan \? \{ dayan: String\(a\.dayan\)/);
+  // Facebook/Instagram (sosial-video paylas): heç bir sorğu getmir.
+  fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "x1", tur: "x", title: "Rachel", text: "Rachel.", sahib: "2127477400355422401", dayan: "koordinator «aç» deyənə qədər" }));
+  fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ title: "Rachel", dayan: "koordinator «aç» deyənə qədər", duration: 74 }));
+  fs.writeFileSync(path.join(dir, "video.mp4"), "x");
+  let sorgu = 0;
+  const r = await SV.paylas({ dir, env: { FB_PAGE_TOKEN: "tok", FB_PAGE_ID: "1", IG_USER_ID: "2" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: async () => { sorgu++; throw new Error("sorğu getməməlidir"); }, log: s => logs.push(s) });
+  assert.deepEqual([r.posted, r.dayan, sorgu], [[], true, 0]);
+  assert.ok(logs.some(s => /^::error::video: sahibin növbəsində dayandırılıb — paylaşılmır/.test(s)), logs.join(" | "));
+  // YouTube və TikTok: video oxunmur (heç nə yüklənmir), sayılır — CLI işi qırmızı edir.
+  for (const U of [require("../.github/scripts/youtube.cjs"), require("../.github/scripts/tiktok.cjs")]) {
+    const say = {};
+    assert.deepEqual(U.readVideos(dir, say), []);
+    assert.equal(say.dayan, 1);
+  }
+  for (const f of ["youtube.cjs", "tiktok.cjs"]) assert.match(fs.readFileSync(path.join(root, ".github", "scripts", f), "utf8"), /\|\| oxu\.dayan\) process\.exitCode = 1;/);
+  // Sayt (veb-video yukle): R2-yə yazılmır.
+  const VV = require("../.github/scripts/veb-video.cjs");
+  fs.writeFileSync(path.join(dir, "veb.mp4"), "x");
+  const v = await VV.yukle({ file: path.join(dir, "veb.mp4"), id: "iy5qB92E53w", env: { R2_ENDPOINT: "https://abc.r2.cloudflarestorage.com", R2_ACCESS_KEY_ID: "k", R2_SECRET_ACCESS_KEY: "s" }, fetch: async () => { throw new Error("sorğu getməməlidir"); }, log: s => logs.push(s) });
+  assert.equal(v.skipped, "dayan");
+  // Dayanmayan video adi yolla oxunur.
+  fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ title: "Rachel", duration: 74 }));
+  assert.equal(require("../.github/scripts/youtube.cjs").readVideos(dir).length, 1);
+});

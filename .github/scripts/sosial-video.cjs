@@ -1577,6 +1577,8 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   const x = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
   let meta = {};
   try { meta = JSON.parse(fs.readFileSync(path.join(dir, "video.json"), "utf8")); } catch {}
+  // Dayandırılmış sahib elementi (xeber.json/video.json «dayan»): yalnız önizləmədir, heç bir şəbəkəyə getmir (ikinci bağlılıq; birincisi xHazirla).
+  if (x.dayan || meta.dayan) { log(`::error::video: sahibin növbəsində dayandırılıb — paylaşılmır (${String(x.dayan || meta.dayan).slice(0, 160)})`); return { posted: [], failed: [], dayan: true }; }
   // Maraqlı rubrika söndürülüb (2026-11-26): hazır video da şəbəkəyə getmir (yalnız MARAQLI_VIDEO=1 açır).
   if (x.tur === "maraqli" && !maraqliOptions(env).on) { log(`video: ${MARAQLI_SONDU} — paylaşılmır`); return { posted: [], failed: [] }; }
   const video = fs.readFileSync(path.join(dir, "video.mp4"));
@@ -1818,7 +1820,7 @@ async function main() {
   if (cmd === "paylas") {
     const res = await paylas({ dir: a1, state, now });
     writeState(stateFile, state);
-    if (res.failed.length && !res.posted.length) process.exitCode = 1;
+    if ((res.failed.length && !res.posted.length) || res.dayan) process.exitCode = 1;
     return;
   }
   // Kadr yoxlaması (X, kanal, dünya videosu və mənbə videolu xəbər) 2026-11-27-dən seçimin içindədir (sec): əvvəlki ayrıca addımlar
