@@ -205,3 +205,34 @@ test("ekran: the full-width background is blurred after the cover (delogo in sou
   // Kəsilmiş (9:16) kadrda fon yoxdur — ortukFon da yoxdur.
   assert.equal(VX.ortukKlip({ ...RACHEL, cx: 0.5, ss: 10, d: 8 }, { sil }, P).ortukFon, undefined);
 });
+
+test("ekran: a small foreign logo in the middle — covered if Gemini sees it; if Gemini misses it (static only, not in a corner) it is not covered and the unchanged final gate stops the video", async () => {
+  const N6 = [1, 2, 3, 4, 5, 6];
+  const merkez = { x0: 0.46, y0: 0.42, x1: 0.54, y1: 0.5 };
+  // Gemini görür — örtülür.
+  const gorur = await VO.tap("k.mp4", { env: {}, deps: { kadrSay: () => N6, statik: () => ({ qutular: [{ ...merkez, tip: "statik" }] }),
+    gemini: async () => ({ qutular: [{ ...merkez, tip: "loqo", yazi: "XTV", kadrlar: N6 }], uzler: [] }) } });
+  assert.ok(gorur.sil.some(b => b.tip === "loqo" && Math.abs(b.x0 - merkez.x0) < 0.02), JSON.stringify(gorur.sil));
+  // Gemini görmür — statik qutu küncdə deyil, örtülmür (stəkan kimi) ...
+  const gormur = await VO.tap("k.mp4", { env: {}, deps: { kadrSay: () => N6, statik: () => ({ qutular: [{ ...merkez, tip: "statik" }] }),
+    gemini: async () => ({ qutular: [], uzler: [] }) } });
+  assert.equal(gormur.sil.length, 0);
+  assert.ok(!gormur.sil.some(b => Math.abs(b.x0 - merkez.x0) < 0.02), "mərkəzdəki statik qutu (kənara yaxın deyil) örtülmür — birlesdir onu onsuz da götürmür");
+  // ... və son qapı (dəyişməyib) hazır videonun kadrında loqonu görəndə videonu saxlayır — yazısız nişan da, yazılı loqo da.
+  const kadrlar = () => [Buffer.from("a")];
+  const bizim = [{ metn: "Başlıq", t0: 0, t1: 30, y0: 0.7, y1: 0.75, stil: "Head" }];
+  const nisan = await VO.yoxla("v.mp4", { env: { GEMINI_API_KEY: "g" }, vaxtlar: [5], bizim, deps: { kadrlar,
+    kadrSor: async () => ({ j: { kadrlar: [{ kadr: 1, yazilar: [{ metn: "Başlıq", box: [700, 100, 750, 900] }], nisanlar: [{ ad: "XTV loqosu", box: [420, 460, 500, 540] }] }] } }) } });
+  assert.match(nisan.gecmir, /^yad örtük qalıb: bizim olmayan yazı «nişan: XTV loqosu»/);
+  const yazi = await VO.yoxla("v.mp4", { env: { GEMINI_API_KEY: "g" }, vaxtlar: [5], bizim, deps: { kadrlar,
+    kadrSor: async () => ({ j: { kadrlar: [{ kadr: 1, yazilar: [{ metn: "Başlıq", box: [700, 100, 750, 900] }, { metn: "XTV", box: [420, 460, 500, 540], sehne: false }] }] } }) } });
+  assert.match(yazi.gecmir, /^yad örtük qalıb: bizim olmayan yazı «XTV»/);
+});
+
+test("ekran: the glass and the hand boxes (Rachel kadr-3) are not covered — the montage filter has no delogo for them", () => {
+  const sil = [];   // tap gorulmeyen-ə düşdü — sil boşdur
+  const k = VX.ortukKlip({ ...RACHEL, tamEn: true, cx: 0.5, ss: 0, d: 5 }, { sil }, P);
+  assert.equal(k.ortuk, "");
+  assert.equal(k.ortukFon, undefined);
+  assert.equal(k.yamaq, undefined);
+});
