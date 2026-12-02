@@ -57,6 +57,10 @@ const VY = require("./video-yazi.cjs");
 const VDR = require("./video-durum.cjs");
 const XI = require("./video-x-isti.cjs");
 const VT = require("./video-turkiye.cjs");
+const VB = require("./video-blok.cjs");
+// Nəzarətçinin blokları (paylasim-nezaret.cjs, video-blok.cjs; koordinator, 2026-12-02): yalnız canlı paylaşımda (iş axını VIDEO_BLOK=1 verir;
+// önizləmə, PR və testlər oxumur).
+const blokCanli = env => env.VIDEO_BLOK === "1" && env.VIDEO_PAYLAS !== "0" && env.GITHUB_EVENT_NAME !== "pull_request";
 
 const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== "" ? Number(v) : d);
 const KEEP_S = 3 * 86400;
@@ -1179,6 +1183,9 @@ const ORTUK_CEHD = 2, KLIP_MIN_S = VX.MIN_S + 0.3;
 // mənbədən yenə gələndə tapma və montajdan əvvəlki yoxlama (2 Gemini sorğusu) soruşulmur. Kadr yoxlaması da izə baxır (video-menbe.cjs izRedd).
 async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX.menbeKlip, onFn = VO.onYoxla, xetaFn = VX.menbeKlipXeta, izTap = VO.izTap, izYaz = VO.izYaz, duzeltFn = VO.duzelt, kesFn = VO.kesFayl, kesSerhedFn = VO.kesSerhed } = {}) {
   const env = args.env || process.env;
+  // Nəzarətçi tam dayandırıb və ya fasilə veribsə heç nə seçilmir; hava, Türkiyə və hadisə blokları aşağıda (namizəd atılır).
+  const dy = blokCanli(env) ? await (args.blokOxu || VB.oxuTez)(env, { log }) : null;
+  if (dy) { const u = VB.umumiBlok(dy, args.now); if (u) { log(`video: ${u} — heç nə seçilmir`); return null; } args.dayan = dy; }
   for (let i = 0; i <= ORTUK_CEHD; i++) {
     const snap = JSON.parse(JSON.stringify(args.state));
     const x = await sec(args);
@@ -1194,6 +1201,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     let usq = x && env.QADAGA !== "0" ? VQ.qadaganMetn(x.title, x.text, x.summary, x.esli?.metn, x.izah) : "";
     // Hadisə təkrarı (hadiseTekrar; bütün yollar — xəbər, dünya, X, kanal, hesab): son 24 saatda gedən videonun hadisəsidirsə namizəd atılır.
     if (x && !usq) { const h = hadiseTekrar(x, args.state, args.now, env); if (h) usq = h; }
+    if (x && !usq && dy) { const b = VB.blokSebebi(x, dy, args.now, { tr: Boolean(trk?.tr), iz: hadiseIzi(x) }); if (b) usq = b; }
     if (!x || (!(trk?.redd || usq) && (!file || !fs.existsSync(file)))) return x;
     const olcu = trk?.redd || usq ? null : olcuFn(file);
     let redd = trk?.redd || usq || (olcu && olcu.dur < KLIP_MIN_S ? `klip ${Math.round(olcu.dur * 10) / 10} s — videonun ən azı ${VX.MIN_S} s-i olmalıdır, klip təkrarlanmır` : "");
@@ -1345,7 +1353,7 @@ function yasSetri(x, now, env = process.env) {
   const hedd = DX_NOV.has(tur) ? te.dx : te.az;
   return `video: yaş — ${tur}${x.qaynar ? " (qaynar)" : ""}, mənbədə ${Math.round((now - at) / 60e3)} dəq əvvəl${te.on ? ` (hədd ${hedd} dəq)` : ""}`;
 }
-async function sec({ articles, env = process.env, now = Date.now(), state, fetch: f = globalThis.fetch, policy = () => false, cats = [], dir, log = console.log, app = null, arxiv = [], maraqli = VM.hazirla, dunya = VD.hazirla, xvideo = VD.xHazirla, menbe = MV.menbeVideo, xarici = policy, kanal = VK.hazirla, kadr = MV.kadrYoxla, sekil = VSK.sekiller, hesab = VHS.hazirla }) {
+async function sec({ articles, env = process.env, now = Date.now(), state, fetch: f = globalThis.fetch, policy = () => false, cats = [], dir, log = console.log, app = null, arxiv = [], maraqli = VM.hazirla, dunya = VD.hazirla, xvideo = VD.xHazirla, menbe = MV.menbeVideo, xarici = policy, kanal = VK.hazirla, kadr = MV.kadrYoxla, sekil = VSK.sekiller, hesab = VHS.hazirla, dayan = null }) {
   const opt = options(env), post = env.VIDEO_PAYLAS !== "0";
   // İş axını seçimə VIDEO_ACAR=1/0 (açar var/yox) verir; açarın özü (FB_PAGE_TOKEN) yalnız Instagram kanal videoları üçündür (video-kanal.cjs).
   const hasKey = env.VIDEO_ACAR ? env.VIDEO_ACAR === "1" : networks(env).length > 0;
@@ -1371,8 +1379,9 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
   }
   // Hava videosunun mətnləri (video-hava.cjs: şəhər adlarının şəkilçiləri, külək, xəbərdarlıq) azərbaycancadır: yalnız profildə hava: true.
   if (!only && tur !== "xeber" && app?.CITIES && dil().hava) {
-    const why = tur === "hava" ? (post && state.hava?.[bakuClock(now).day] ? "bu günün hava videosu artıq paylaşılıb (önizləmə üçün «Paylaş»-ı söndürün)" : "")
-      : havaDue(state, now, havaOptions(env));
+    const why = (post && dayan ? VB.blokSebebi({ tur: "hava" }, dayan, now) : "")
+      || (tur === "hava" ? (post && state.hava?.[bakuClock(now).day] ? "bu günün hava videosu artıq paylaşılıb (önizləmə üçün «Paylaş»-ı söndürün)" : "")
+      : havaDue(state, now, havaOptions(env)));
     if (!why) {
       const x = await havaSec({ app, now, state, env, fetch: f, policy, dir, log, post, arxiv });
       if (x || tur === "hava") return x;
@@ -1669,7 +1678,7 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
 }
 
 // paylas: hazır videonu hər şəbəkəyə yükləyir. Nəticə state-ə yazılır; hamısı alınmasa iş qırmızıdır.
-async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: f = globalThis.fetch, log = console.log }) {
+async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: f = globalThis.fetch, log = console.log, blokOxu = VB.oxu }) {
   const x = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
   let meta = {};
   try { meta = JSON.parse(fs.readFileSync(path.join(dir, "video.json"), "utf8")); } catch {}
@@ -1677,6 +1686,12 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   if (x.dayan || meta.dayan) { log(`::error::video: sahibin növbəsində dayandırılıb — paylaşılmır (${String(x.dayan || meta.dayan).slice(0, 160)})`); return { posted: [], failed: [], dayan: true }; }
   // Maraqlı rubrika söndürülüb (2026-11-26): hazır video da şəbəkəyə getmir (yalnız MARAQLI_VIDEO=1 açır).
   if (x.tur === "maraqli" && !maraqliOptions(env).on) { log(`video: ${MARAQLI_SONDU} — paylaşılmır`); return { posted: [], failed: [] }; }
+  // Nəzarətçinin blokları paylaşmadan dərhal əvvəl təzə oxunur (montaj vaxtı yeni pozuntu tapıla bilər). Bloklanan video heç bir şəbəkəyə
+  // getmir — TikTok və YouTube da (iş axını: «blok» çıxışı).
+  if (blokCanli(env)) {
+    const b = VB.blokSebebi(x, await blokOxu(env, { f, log }), now, { tr: Boolean(x.turkiye), iz: x.tur === "hava" ? null : hadiseIzi(x) });
+    if (b) { log(`::error::video: ${b} — paylaşılmır`); return { posted: [], failed: [], blok: b }; }
+  }
   const video = fs.readFileSync(path.join(dir, "video.mp4"));
   // Mənbənin videosu və ya şəkilləri montajda işlənibsə (video.json menbeVideo, sekil) mətndə «Görüntü: <mənbə>»; işlənməyibsə bank kliplərinin krediti qalır.
   const gorunen = meta.menbeVideo || meta.sekil ? { goruntu: [{ p: "Mənbə" }], goruntuMenbe: meta.goruntu } : {};
@@ -1918,6 +1933,7 @@ async function main() {
   if (cmd === "paylas") {
     const res = await paylas({ dir: a1, state, now });
     writeState(stateFile, state);
+    if (res.blok && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, "blok=1\n");
     if ((res.failed.length && !res.posted.length) || res.dayan) process.exitCode = 1;
     return;
   }

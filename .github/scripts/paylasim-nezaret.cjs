@@ -57,7 +57,14 @@ async function graphSiyahi(f, url, tarix, since, max = 20) {
   }
   return out;
 }
-const basliqOf = metn => clean(String(metn || "").split(/\n/).map(clean).find(Boolean) || "");
+// Postun mətni → başlıq və gövdə. Bizim sabit sətirlər (abunə çağırışı, «Ətraflı: …», səhifə keçidi, kredit, teqlər) çıxarılır: onlar
+// hər postda var və hadisə izinə «ortaq ad» kimi düşərdi.
+const SABIT = /8ulduz\.az|^#|^(Ətraflı|Daha çox|Görüntü|Məlumat|Mənbə)\s*:|https?:\/\//iu;
+function hisseler(metn) {
+  const s = String(metn || "").split(/\n/).map(clean).filter(x => x && !SABIT.test(x));
+  return { basliq: s[0] || "", govde: s.slice(1).join(" ") };
+}
+const basliqOf = metn => hisseler(metn).basliq;
 async function instagram(env, f, since, acar) {
   if (!acar.ig) throw new Error("Instagram hesabının nömrəsi tapılmadı (IG_USER_ID)");
   const u = `${graphRoot(env)}${acar.ig}/media?fields=id,caption,timestamp,permalink,media_type,media_product_type,media_url&limit=50&access_token=${encodeURIComponent(acar.token)}`;
@@ -86,7 +93,7 @@ async function youtube(env, f, since) {
   const j = await json(await f(`https://www.googleapis.com/youtube/v3/playlistItems?${q}`, { headers: { authorization: `Bearer ${tok.access}` }, signal: AbortSignal.timeout(20000) }));
   if (j?.error) throw new Error(`siyahı oxunmadı (${clean(j.error.message).slice(0, 120)})`);
   return (j.items || []).map(x => x.snippet || {}).map(s => ({ net: "youtube", id: String(s.resourceId?.videoId || ""), t: Math.floor(Date.parse(s.publishedAt) / 1000),
-    metn: `${s.title || ""}\n${s.description || ""}`, basliq: clean(s.title), link: s.resourceId?.videoId ? `https://www.youtube.com/shorts/${s.resourceId.videoId}` : "" }))
+    metn: `${s.title || ""}\n${s.description || ""}`, basliq: basliqOf(s.title), link: s.resourceId?.videoId ? `https://www.youtube.com/shorts/${s.resourceId.videoId}` : "" }))
     .filter(p => p.id && p.t >= since);
 }
 // Bütün şəbəkələr; alınmayan şəbəkə xəta kimi qeyd olunur, qalanları yoxlanır.
@@ -152,15 +159,189 @@ function izleriTap(postlar, kes = {}, { max = 40, log = console.log, iz = kadrIz
   return kes;
 }
 
-module.exports = { HEDD, num, clean, basliqOf, graphSiyahi, instagram, facebook, youtube, oxu, dhash, hamming, kadrIzi, izleriTap };
+// Eyni video: b-nin 3 kadrından ən azı hashKadr-ı a-nın hansısa kadrı ilə ≤ hashBit fərqlidir.
+function eyniVideo(a, b, hedd = HEDD) {
+  if (!a?.h?.length || !b?.h?.length) return 0;
+  const n = b.h.filter(x => a.h.some(y => hamming(x, y) <= hedd.hashBit)).length;
+  return n >= hedd.hashKadr ? n : 0;
+}
 
-// Toplama (fixture üçün): node paylasim-nezaret.cjs topla <gün> <fayl>
-if (require.main === module && process.argv[2] === "topla") {
+// --- Növ və qaydalar ---------------------------------------------------------------------------------------------------------------
+// Hava videosu: başlığı video-hava.cjs şablonudur («Hava proqnozu, 2 dekabr: Bakıda …»; havaYoxla eyni şablonu yoxlayır).
+const HAVA_RE = /^hava proqnozu\b/iu;
+const havaMi = p => HAVA_RE.test(p.basliq || "");
+// Postlara növ yazır: hava, tr (Türkiyə — video-turkiye.cjs, mətndən), iz (sosial-video hadiseIzi, mətndən), soz (başlığın kökləri).
+function novler(postlar, { izOf, trOf } = {}) {
+  izOf ||= x => require("./sosial-video.cjs").hadiseIzi(x);
+  trOf ||= x => require("./video-turkiye.cjs").turkiyeHaqqinda(x).tr;
+  for (const p of postlar) {
+    const { basliq, govde } = hisseler(p.metn);
+    p.basliq = basliq || p.basliq || "";
+    p.hava = havaMi(p);
+    const x = { title: p.basliq, text: govde };
+    p.tr = !p.hava && Boolean(trOf(x));
+    p.hiz = p.hava ? null : izOf(x);
+    p.soz = VB.sozler(p.basliq);
+  }
+  return postlar;
+}
+const gunOf = t => VB.bakuGun(t * 1000);
+const qisa = p => ({ net: p.net, id: p.id, t: p.t, basliq: String(p.basliq || "").slice(0, 120), link: p.link });
+// → [{ qayda, acar, net, postlar, sebeb, blok }] — blok: { tip, bitir, gun?, iz?, soz? } və ya null (bitib — yalnız xəbərdarlıq).
+function pozuntular(postlar, now = Date.now(), hedd = HEDD) {
+  const sec = Math.floor(now / 1000), out = [], qr = {};
+  for (const p of postlar) (qr[p.net] ||= []).push(p);
+  for (const [net, list0] of Object.entries(qr)) {
+    const list = [...list0].sort((a, b) => a.t - b.t);
+    const gunluk = (sert, qayda, hedd2, tip, ad) => {
+      const g = {};
+      for (const p of list.filter(sert)) (g[gunOf(p.t)] ||= []).push(p);
+      for (const [gun, ps] of Object.entries(g)) {
+        if (ps.length <= hedd2) continue;
+        const bitir = VB.bakuGunSonu(ps[0].t * 1000);
+        out.push({ qayda, acar: `${qayda}:${net}:${gun}`, net, postlar: ps.map(qisa), sebeb: `${gun} Bakı günündə ${ps.length} ${ad} (hədd ${hedd2})`,
+          blok: bitir > sec ? { tip, gun, bitir } : null });
+      }
+    };
+    gunluk(p => p.hava, "hava", hedd.havaGunde, "hava", "hava videosu");
+    gunluk(p => p.tr && !p.hava, "turkiye", hedd.turkiyeGunde, "turkiye", "Türkiyə videosu");
+    for (let j = 0; j < list.length; j++) {
+      const b = list[j];
+      if (b.hava) continue;
+      for (let i = 0; i < j; i++) {
+        const a = list[i], ara = b.t - a.t;
+        if (a.hava || ara > hedd.pencereS) continue;
+        const bitir = b.t + 24 * 3600, cut = [qisa(a), qisa(b)], deq = Math.round(ara / 60);
+        const ev = eyniVideo(a.iz, b.iz, hedd);
+        if (ev) { out.push({ qayda: "video", acar: `video:${net}:${a.id}:${b.id}`, net, postlar: cut, sebeb: `eyni video ${deq} dəqiqə arayla (${ev}/3 kadr eyni)`, blok: { tip: "tam", bitir: null } }); continue; }
+        const ortaq = ara <= hedd.izS && a.hiz && b.hiz ? VB.izEyni(a.hiz, b.hiz) : null;
+        if (ortaq) {
+          out.push({ qayda: "iz", acar: `iz:${net}:${a.id}:${b.id}`, net, postlar: cut, sebeb: `eyni hadisə ${deq} dəqiqə arayla (ortaq adlar: ${ortaq.slice(0, 5).join(", ")})`,
+            blok: bitir > sec ? { tip: "iz", bitir, iz: { ad: [...new Set([...(a.hiz.ad || []), ...(b.hiz.ad || [])])], b: [...new Set([...(a.hiz.b || []), ...(b.hiz.b || [])])] } } : null });
+          continue;
+        }
+        const j2 = a.soz.length >= hedd.basliqMinSoz && b.soz.length >= hedd.basliqMinSoz ? VB.jaccard(a.soz, b.soz) : 0;
+        if (j2 >= hedd.basliqJ) out.push({ qayda: "basliq", acar: `basliq:${net}:${a.id}:${b.id}`, net, postlar: cut, sebeb: `eyni başlıq ${deq} dəqiqə arayla (oxşarlıq ${j2.toFixed(2)})`,
+          blok: bitir > sec ? { tip: "iz", bitir, soz: b.soz } : null });
+      }
+    }
+    // Tezlik: 60 dəqiqəlik pəncərədə saatda-dan çox. Pəncərə ilk postu ilə tanınır (eyni partlayış bir dəfə).
+    const gorulen = new Set();
+    for (let j = 0; j < list.length; j++) {
+      const w = list.filter(p => p.t > list[j].t - 3600 && p.t <= list[j].t);
+      if (w.length <= hedd.saatda || gorulen.has(w[0].id)) continue;
+      gorulen.add(w[0].id);
+      const son = w[w.length - 1].t;
+      out.push({ qayda: "tezlik", acar: `tezlik:${net}:${w[0].id}`, net, postlar: w.map(qisa), sebeb: `60 dəqiqədə ${w.length} video (hədd ${hedd.saatda})`,
+        blok: son + 3600 > sec ? { tip: "fasile", bitir: sec + 3600 } : null });
+    }
+  }
+  return out;
+}
+
+// --- Bloklar (dayan.json) -----------------------------------------------------------------------------------------------------------
+// Yeni pozuntuları bloklara əlavə edir. Eyni tip/gün (hava, turkiye) və ya eyni açar bir blokdur; tam və fasilə bir blokdur.
+function bloklaraYaz(d, yeni, now = Date.now()) {
+  const sec = Math.floor(now / 1000);
+  d.bloklar = VB.aktiv(d, now);
+  for (const p of yeni) {
+    d.gorulen[p.acar] = sec;
+    if (!p.blok) continue;
+    const b = { acar: p.acar, ...p.blok, sebeb: `${p.net}: ${p.sebeb}`, postlar: p.postlar.map(x => x.link).filter(Boolean).slice(0, 10), t: sec };
+    const eyni = d.bloklar.find(x => x.tip === b.tip && (["tam", "fasile"].includes(b.tip) || (b.gun && x.gun === b.gun) || x.acar === b.acar));
+    if (eyni) {
+      if (b.tip === "fasile") eyni.bitir = Math.max(Number(eyni.bitir) || 0, b.bitir);
+      if (["hava", "turkiye"].includes(b.tip) || b.tip === "tam") eyni.sebeb = `${eyni.sebeb}; ${b.sebeb}`.slice(0, 600);
+      continue;
+    }
+    d.bloklar.push(b);
+  }
+  // Görülən pozuntu açarları 3 gün saxlanır (pəncərə 24 saatdır).
+  for (const [k, t] of Object.entries(d.gorulen)) if (sec - Number(t) > 3 * 86400) delete d.gorulen[k];
+  d.yenilendi = sec;
+  return d;
+}
+const SAAT = t => new Date(t * 1000 + 4 * 3600e3).toISOString().slice(11, 16);
+const BLOK_AD = { hava: "hava videosu bu Bakı günü getmir", turkiye: "Türkiyə videosu bu Bakı günü getmir", iz: "bu hadisənin/başlığın videosu 24 saat getmir",
+  fasile: "bütün paylaşım 60 dəqiqə dayanır", tam: "bütün paylaşım dayanır — yalnız əl ilə açılır (Actions → Paylaşım nəzarətçisi → ac=true)" };
+const QAYDA_AD = { hava: "hava gündə birdən çox", turkiye: "Türkiyə gündə ikidən çox", iz: "eyni hadisə 3 saatda", basliq: "eyni başlıq", video: "eyni video", tezlik: "saatda beşdən çox" };
+function xeberdarliq(yeni) {
+  const basliq = `[nəzarətçi] ${yeni.length} pozuntu: ${[...new Set(yeni.map(p => QAYDA_AD[p.qayda] || p.qayda))].join(", ")}`;
+  const setir = yeni.map((p, i) => [`${i + 1}) ${QAYDA_AD[p.qayda] || p.qayda} — ${p.net}: ${p.sebeb}`,
+    `   Blok: ${p.blok ? BLOK_AD[p.blok.tip] : "yoxdur (vaxtı keçib, yalnız xəbər)"}`,
+    ...p.postlar.map(x => `   - ${SAAT(x.t)} «${x.basliq}» ${x.link}`)].join("\n"));
+  return { basliq, metn: `${setir.join("\n\n")}\n\nPostlar silinmir — silmək sahibin qərarıdır. Bloklar: video-dayan budağında dayan.json.` };
+}
+
+// --- Xəbərdarlıq ---------------------------------------------------------------------------------------------------------------------
+async function issueAc(env, { basliq, metn }, f = globalThis.fetch) {
+  const r = await f(`${env.GITHUB_API_URL || "https://api.github.com"}/repos/${env.GITHUB_REPOSITORY || "8ulduz/8ulduz"}/issues`, { method: "POST",
+    headers: { "user-agent": "8ulduz-video", accept: "application/vnd.github+json", "content-type": "application/json", authorization: `Bearer ${env.GH_TOKEN || env.GITHUB_TOKEN}` },
+    body: JSON.stringify({ title: basliq.slice(0, 250), body: `\`\`\`\n${metn.slice(0, 60000)}\n\`\`\`` }), signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw new Error(`issue açılmadı: GitHub ${r.status}`);
+  return (await r.json()).html_url;
+}
+async function telegramYaz(env, { basliq, metn }, f = globalThis.fetch) {
+  if (!env.SAHIB_TELEGRAM || !env.TELEGRAM_BOT_TOKEN) return false;
+  const r = await f(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ chat_id: env.SAHIB_TELEGRAM, text: `${basliq}\n\n${metn}`.slice(0, 4000), disable_web_page_preview: true }), signal: AbortSignal.timeout(15000) }).catch(() => null);
+  return Boolean(r?.ok);
+}
+
+// --- Bir yoxlama ---------------------------------------------------------------------------------------------------------------------
+// ac: əl ilə açma — bütün aktiv bloklar silinir, indiki pozuntular «görülən» olur (yenidən bloklamır).
+async function isle({ env = process.env, f = globalThis.fetch, now = Date.now(), log = console.log, kes = {}, iz = kadrIzi, izOf, trOf } = {}) {
+  const { postlar, xetalar } = await oxu(env, { f, now, log });
+  izleriTap(postlar, kes, { log, iz });
+  novler(postlar, { izOf, trOf });
+  const poz = pozuntular(postlar, now);
+  const { d, sha } = await VB.oxuXam(env, f);
+  const ac = env.NEZARET_AC === "1";
+  if (ac) d.bloklar = [];
+  const yeni = poz.filter(p => !d.gorulen[p.acar]);
+  const evvel = JSON.stringify(VB.aktiv(normalKopya(d), now));
+  bloklaraYaz(d, ac ? yeni.map(p => ({ ...p, blok: null })) : yeni, now);
+  const deyisdi = ac || yeni.length || evvel !== JSON.stringify(d.bloklar);
+  if (deyisdi) await VB.yaz(env, d, sha, ac ? "Nəzarətçi: paylaşım əl ilə açıldı" : `Nəzarətçi: ${yeni.length} yeni pozuntu`, f);
+  let link = "";
+  if (yeni.length && !ac) {
+    const x = xeberdarliq(yeni);
+    log(`::error::${x.basliq}\n${x.metn}`);
+    link = await issueAc(env, x, f).catch(e => { log(`::warning::nəzarətçi: ${e.message}`); return ""; });
+    if (!(await telegramYaz(env, x, f))) log("nəzarətçi: Telegram xəbərdarlığı getmədi (SAHIB_TELEGRAM verilməyib və ya bot cavab vermədi) — issue var");
+  }
+  for (const b of VB.aktiv(d, now)) log(`nəzarətçi: aktiv blok — ${b.tip}${b.gun ? ` ${b.gun}` : ""}${b.bitir ? ` (bitir ${SAAT(b.bitir)} Bakı)` : " (əl ilə açılır)"}: ${String(b.sebeb).slice(0, 160)}`);
+  log(`nəzarətçi: ${postlar.length} video oxundu (${["instagram", "facebook", "youtube"].map(n => `${n} ${postlar.filter(p => p.net === n).length}`).join(", ")}); pozuntu ${poz.length}, yeni ${yeni.length}${ac ? " — əl ilə açıldı" : ""}${link ? `; ${link}` : ""}`);
+  return { postlar, xetalar, poz, yeni, d, link };
+}
+const normalKopya = d => VB.normal(JSON.parse(JSON.stringify(d)));
+
+module.exports = { HEDD, SABIT, num, clean, hisseler, basliqOf, graphSiyahi, instagram, facebook, youtube, oxu, dhash, hamming, kadrIzi, izleriTap, eyniVideo,
+  HAVA_RE, havaMi, novler, pozuntular, bloklaraYaz, xeberdarliq, issueAc, telegramYaz, isle };
+
+if (require.main === module) {
+  const fs = require("fs"), path = require("path");
+  const cmd = process.argv[2] || "yoxla";
   (async () => {
-    const gun = num(process.argv[3], 7), file = process.argv[4] || "nezaret-postlar.json";
-    const { postlar, xetalar } = await oxu(process.env, { pencereS: gun * 86400 });
-    izleriTap(postlar, {}, { max: 5000 });
-    require("fs").writeFileSync(file, JSON.stringify({ alindi: new Date().toISOString(), gun, xetalar, postlar: postlar.map(({ video, ...p }) => p) }, null, 1));
-    console.log(`nəzarətçi: ${postlar.length} post yazıldı — ${file}`);
-  })().catch(e => { console.error(e); process.exitCode = 1; });
+    if (cmd === "topla") {
+      // Fixture üçün: node paylasim-nezaret.cjs topla <gün> <fayl>
+      const gun = num(process.argv[3], 7), file = process.argv[4] || "nezaret-postlar.json";
+      const { postlar, xetalar } = await oxu(process.env, { pencereS: gun * 86400 });
+      izleriTap(postlar, {}, { max: 5000 });
+      fs.writeFileSync(file, JSON.stringify({ alindi: new Date().toISOString(), gun, xetalar, postlar: postlar.map(({ video, ...p }) => p) }, null, 1));
+      console.log(`nəzarətçi: ${postlar.length} post yazıldı — ${file}`);
+      return;
+    }
+    // Kadr izlərinin keşi (Actions keşi): media nömrəsi → iz; yalnız son 2 günün postları saxlanır.
+    const kf = process.env.NEZARET_KES || ".nezaret/iz.json";
+    let kes = {};
+    try { kes = JSON.parse(fs.readFileSync(kf, "utf8")); } catch {}
+    const r = await isle({ kes });
+    const saxla = Object.fromEntries(r.postlar.filter(p => kes[p.id]).map(p => [p.id, kes[p.id]]));
+    fs.mkdirSync(path.dirname(kf), { recursive: true });
+    fs.writeFileSync(kf, JSON.stringify(saxla));
+    if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Paylaşım nəzarətçisi\n\n${r.postlar.length} video, pozuntu ${r.poz.length}, yeni ${r.yeni.length}${r.link ? ` — ${r.link}` : ""}\n\n${r.poz.map(p => `- ${p.net}: ${p.sebeb}`).join("\n")}\n`);
+    // Heç bir şəbəkə oxunmadısa iş qırmızıdır (nəzarətçi kor qalmasın).
+    if (!r.postlar.length && r.xetalar.length) process.exitCode = 1;
+  })().catch(e => { console.error(`::error::nəzarətçi: ${String(e?.stack || e).slice(0, 600)}`); process.exitCode = 1; });
 }

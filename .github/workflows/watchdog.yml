@@ -167,6 +167,25 @@ jobs:
           [ $(( was / ZUGULBA_EVERY )) -ge $(( $(date -u +%s) / ZUGULBA_EVERY )) ] && exit 0
           gh workflow run zugulba-yoxla.yml --ref main || echo "::warning::Zuğulba gözətçisi başladılmadı (növbəti yoxlamada yenə cəhd olunur)."
 
+      # Paylaşım nəzarətçisi (paylasim-nezaret.yml; koordinator, 2026-12-02) 15 dəqiqədən bir: hesablara çıxan videoları platformadan yoxlayır.
+      # Son işi 14 dəqiqədən təzədirsə və ya növbədədirsə başladılmır (sosial-video da hər paylaşımdan sonra çağırır).
+      - name: Paylaşım nəzarətçisini başlat (15 dəqiqədə bir)
+        if: ${{ !cancelled() && vars.NEZARET != '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NEZARET_ARA: 840
+        run: |
+          set -uo pipefail
+          son="$(gh run list --workflow paylasim-nezaret.yml --branch main --limit 5 --json createdAt,status \
+            --jq '[.[] | select(.status != "completed")] | length as $n | if $n > 0 then "isleyir" else (.[0].createdAt // "yox") end' 2>/dev/null)" || exit 0
+          [ "$son" = isleyir ] && exit 0
+          if [ "$son" != yox ]; then
+            was="$(date -u -d "$son" +%s 2>/dev/null)" || exit 0
+            [ $(( $(date -u +%s) - was )) -lt "$NEZARET_ARA" ] && exit 0
+          fi
+          gh workflow run paylasim-nezaret.yml --ref main || echo "::warning::Paylaşım nəzarətçisi başladılmadı (növbəti yoxlamada yenə cəhd olunur)."
+
       # Zəncir: yuxarıdakı yoxlamalar düşsə də növbəti yoxlama başladılır (yalnız əl ilə ləğv olunan iş zənciri davam etdirmir).
       # Eyni anda bir nəzarətçi işləyir (concurrency), ona görə zəncir təkdir; növbədə artıq nəzarətçi varsa (cədvəl, xəbər işi)
       # ikincisi başladılmır.
