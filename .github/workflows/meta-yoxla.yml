@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   yoxla:
     runs-on: ubuntu-latest
@@ -13,11 +14,12 @@ jobs:
         with:
           fetch-depth: 1
       - run: sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg fonts-roboto-unhinted >/dev/null
-      - name: Ölç
+      - name: Artefakt
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMI: "https://cdn4.telesco.pe/file/ea81e5b640.mp4?token=S15a5N__6s3cDRmsr0zoDPwhb142mwCjldUEceqJUXMG9c0zAQV-zcHxMeJZE92YAP81QFiHlrDEy8wrSfmsF0IGbWeipkmuufE5-eRs0-z-AtrF50Vh-4xXiWumFRFe6pHcBhHruvo9pRLVNOpT5Mo0n0Y85PSxIjA0qLyFiJnF6YXjzwq8wyIdBKDee7TpugGNI6MP3IWA5SMFDG3Lf96yoki3tpNy57aAjfpH-Shd8BjuHnEhx_rQcsDPOwGlw6EcvOcV3uhFNp3BIO3Oacas1Y8WgAHW4yMS5t2JoGZu-4TYtOsyn5EW9_c7BIQxrS3RNm4ORgceqv1hfjMiRg"
-        run: node .github/olc/gemi.cjs
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 46886372461 -R ${{ github.repository }} -n video-xeber -D art
+      - name: Ölç
+        run: node .github/olc/rachel-ass.cjs
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         if: always()
         with:
