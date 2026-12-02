@@ -49,6 +49,7 @@ const MARK = Buffer.from("8ulduz.az");
 // Abunə çağırışı (sahib, 2026-11-25: «baxanlar abunə olsunlar»): vəd videodakı ilə eynidir (eyni profil). Keçid kanalı abunə
 // pəncərəsi ilə açır (Shorts təsvirində keçid basılmır; adi baxış səhifəsində basılır). VED, CHANNEL — az profilininki.
 const { dil, videonunDili, fmt } = require("./video-dil.cjs");
+const VTK = require("./video-tekrar.cjs");
 const VED = Object.fromEntries(Object.entries(dil("az").abune).map(([k, v]) => [k, v.ved]));
 const CHANNEL = dil("az").youtube.kanal;
 // Başqasının videosu: bu ünvanlardan gələn fayl və ya keçid YouTube-a getmir.
@@ -421,7 +422,8 @@ async function channel(f, access, items = true) {
   if (!items || !out.uploads) return out;
   const p = await get(f, access, "playlistItems", { part: "snippet", playlistId: out.uploads, maxResults: "50" });
   if (!p.ok) return { ...out, error: p.reason };
-  out.items = (p.data.items || []).map(x => ({ id: x.snippet?.resourceId?.videoId || "", title: String(x.snippet?.title || ""), description: String(x.snippet?.description || "") }));
+  out.items = (p.data.items || []).map(x => ({ id: x.snippet?.resourceId?.videoId || "", title: String(x.snippet?.title || ""), description: String(x.snippet?.description || ""),
+    t: Date.parse(x.snippet?.publishedAt || "") }));
   return out;
 }
 
@@ -546,6 +548,11 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     const link = linkOf(v.m), key = v.t, ownLink = link !== HOME && ["xeber", "icmal"].includes(kindOf(v.m));
     const dup = v.m.sinaq ? null : ch.items.find(x => titleKey(x.title) === key || (ownLink && x.description.includes(link)));
     if (dup) { remember(dup.id, true); ctx.log(`youtube: kanalda artıq var (https://www.youtube.com/shorts/${dup.id}) — ${v.name}`); return res; }
+    // Kanalın öz siyahısı, son 24 saat (video-tekrar.cjs platformaTekrar; 2026-12-02 — paralel işlər eyni hava videosunu Facebook-a 4,
+    // Instagram-a 8 dəfə göndərdi): eyni günün hava videosu (rəqəmlər fərqli ola bilər) və eyni hadisə. Siyahı oxunmasa yükləmə gedir.
+    const tk = v.m.sinaq || env.VIDEO_PLATFORMA_YOXLA === "0" ? "" : VTK.platformaTekrar({ id: v.m.id, title: v.m.title, text: v.m.text || v.m.summary || "", tur: kindOf(v.m) },
+      ch.items.map(x => ({ t: x.t, metn: `${x.title}\n${x.description}` })), now, env);
+    if (tk) { remember("", true); ctx.log(`youtube: ötürülür (kanalda ${tk.replace(/^platformada /, "")}) — ${v.name}`); res.skipped.push([v.id, tk]); return res; }
   }
 
   const resource = resourceOf(v.m, opt);

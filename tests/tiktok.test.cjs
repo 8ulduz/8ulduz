@@ -627,3 +627,47 @@ test("tiktok: a hesab video is not refused for the source post's age; the daily 
   const d3 = tmp(); video(d3, "n1", { createdAt: undefined, publishedAt: new Date(NOW - 13 * 3600e3).toISOString() });
   assert.match((await go(d3, tiktok(), { env: { TIKTOK_REFRESH_TOKEN: SEED } })).logs.join("\n"), /12 saatdan köhnədir/);
 });
+
+test("tiktok: the account's own list (video.list) stops the same day's weather video and the same event; without video.list the log says so and our own record decides", async () => {
+  // 2026-12-02: paralel işlər eyni hava videosunu Facebook-a 4, Instagram-a 8 dəfə göndərdi (video-tekrar.cjs platformaTekrar).
+  const list = (videos, o = {}) => {
+    const tk = tiktok({ scope: "user.info.basic,video.publish,video.list", ...o }), base = tk.fetch, asked = [];
+    tk.fetch = async (url, init = {}) => {
+      if (url.includes("/v2/video/list/")) { asked.push(url); return tk.json(videos === null ? { error: { code: "scope_not_authorized", message: "x" } } : { data: { videos, has_more: false }, error: { code: "ok" } }, videos === null ? 401 : 200); }
+      return base(url, init);
+    };
+    return Object.assign(tk, { asked });
+  };
+  const hava = { kind: "hava", title: "Hava proqnozu, 22 noyabr: Bakıda yağış, +4°…+8°", summary: "Sabah Bakıda yağış." };
+  const sec = deq => Math.floor((NOW - deq * 60e3) / 1000);
+  const d1 = tmp(); video(d1, "hava-2026-11-23", hava);
+  const tk1 = list([{ id: "7714", title: "", video_description: "Hava proqnozu, 22 noyabr: Bakıda buludlu, +5°…+9°\n\nSabah…", create_time: sec(10) }]), state = {};
+  const r1 = await go(d1, tk1, { env: { TIKTOK_REFRESH_TOKEN: SEED }, state });
+  assert.deepEqual(r1.res.posted, []);
+  assert.ok(tk1.asked.length === 1 && /fields=id,title,video_description,create_time/.test(tk1.asked[0]));
+  assert.ok(!tk1.calls.some(c => c.url.endsWith("/video/init/")), "göndəriş başlamır");
+  assert.match(r1.logs.join("\n"), /tiktok: ötürülür \(hesabda bu günün hava videosu \(«Hava proqnozu, 22 noyabr: Bakıda buludlu, \+5°…\+9°»\) 10 dəq əvvəl paylaşılıb\)/);
+  assert.equal(state.posted["hava-2026-11-23"].s, "FAILED:tekrar", "bir də sınanmır, gündəlik həddə sayılmır");
+  // Sarıyer: eyni hadisə başqa başlıqla.
+  const d2 = tmp(); video(d2, "c193a309525ccd4a", { title: "Azərbaycanlıların olduğu gəmi fırtınaya düşdü",
+    text: "İstanbulun Sarıyer rayonunun Kilyos sahillərində yük gəmisi sahilə oturub. Uzunluğu 78 metr olan Alya Beren adlı quru yük gəmisi taxıl daşıyırmış." });
+  const r2 = await go(d2, list([{ id: "1", video_description: "Azərbaycanlıların da olduğu gəmidə təhlükəli anlar\n\nİstanbulun Sarıyer rayonunda Alya Beren adlı quru yük gəmisi saya oturub.", create_time: sec(15) }]), { env: { TIKTOK_REFRESH_TOKEN: SEED } });
+  assert.deepEqual(r2.res.posted, []);
+  assert.match(r2.logs.join("\n"), /hesabda eyni hadisədən video 15 dəq əvvəl/);
+  // Siyahıda yalnız başqa və köhnə videolar — gedir.
+  const d3 = tmp(); video(d3, "hava-2026-11-23b", hava);
+  const r3 = await go(d3, list([{ id: "2", video_description: "Hava proqnozu, 21 noyabr: Bakıda küləkli", create_time: sec(60) }, { id: "3", video_description: hava.title, create_time: sec(25 * 60) }]), { env: { TIKTOK_REFRESH_TOKEN: SEED } });
+  assert.equal(r3.res.posted.length, 1, r3.logs.join("\n"));
+  // Siyahı oxunmadı — xəbərdarlıq, video gedir.
+  const d4 = tmp(); video(d4, "hava-2026-11-23c", hava);
+  const r4 = await go(d4, list(null), { env: { TIKTOK_REFRESH_TOKEN: SEED } });
+  assert.equal(r4.res.posted.length, 1);
+  assert.match(r4.logs.join("\n"), /::warning::tiktok: hesabın öz videoları oxunmadı \(scope_not_authorized/);
+  // video.list icazəsi yoxdur (indiki token): sorğu getmir, jurnalda yazılır, video öz qeydimizlə gedir.
+  const d5 = tmp(); video(d5, "hava-2026-11-23d", hava);
+  const tk5 = list([{ id: "9", video_description: hava.title, create_time: sec(5) }], { scope: "user.info.basic,video.publish" });
+  const r5 = await go(d5, tk5, { env: { TIKTOK_REFRESH_TOKEN: SEED } });
+  assert.equal(tk5.asked.length, 0);
+  assert.equal(r5.res.posted.length, 1);
+  assert.match(r5.logs.join("\n"), /tiktok: tokendə video\.list icazəsi yoxdur — hesabın öz siyahısında təkrar yoxlanmır, yalnız öz qeydimizlə/);
+});

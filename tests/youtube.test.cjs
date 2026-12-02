@@ -232,6 +232,35 @@ test("youtube: the daily weather video links the same page every day — only it
   assert.deepEqual(r2.res.posted, []);
 });
 
+test("youtube: the channel's own list in the last 24 h (2026-12-02 — the same weather video went 4× to Facebook, 8× to Instagram): the same day's weather with other numbers and the same event are not uploaded", async () => {
+  const hava = { kind: "hava", url: "https://8ulduz.az/bolme/hava/", source: "Open-Meteo", sourceUrl: "https://open-meteo.com/", category: "hava" };
+  const item = (title, description, deqEvvel, videoId) => ({ snippet: { title, description, resourceId: { videoId }, publishedAt: new Date(NOW - deqEvvel * 60e3).toISOString() } });
+  const items = list => () => new Response(JSON.stringify({ items: list }), { status: 200 });
+  // Bu günün hava videosu kanalda var (başqa iş, rəqəmlər bir az fərqli) — ikincisi yüklənmir, gündəlik həddə sayılmır.
+  const dir = tmp(); video(dir, "hava-2026-11-23", { ...hava, title: "Hava proqnozu, 23 noyabr: Bakıda yağış, +4°…+8°" });
+  const yt = youtube({ items: items([item("Hava proqnozu, 23 noyabr: Bakıda buludlu, +5°…+9°", "Ətraflı: https://8ulduz.az/bolme/hava/", 5, "h23")]) }), state = {};
+  const { res, logs } = await go(dir, yt, { state });
+  assert.deepEqual(res.posted, []);
+  assert.ok(!yt.calls.some(c => c.url.startsWith(UPLOAD)), "yükləmə başlamır");
+  assert.match(logs.join("\n"), /youtube: ötürülür \(kanalda bu günün hava videosu \(«Hava proqnozu, 23 noyabr: Bakıda buludlu, \+5°…\+9°»\) 5 dəq əvvəl paylaşılıb\)/);
+  assert.equal(state.posted["hava-2026-11-23"].d, 1);
+  // 24 saatdan köhnə eyni başlıq (dünən) bu qaydaya düşmür — yalnız tam başlıq/keçid yoxlaması qalır.
+  const dir2 = tmp(); video(dir2, "hava-2026-11-23b", { ...hava, title: "Hava proqnozu, 23 noyabr: Bakıda yağış, +4°…+8°" });
+  const r2 = await go(dir2, youtube({ items: items([item("Hava proqnozu, 23 noyabr: Bakıda buludlu, +5°…+9°", "", 25 * 60, "h23")]) }));
+  assert.equal(r2.res.posted.length, 1);
+  // Sarıyer gəmisi: başqa başlıqla eyni hadisə 15 dəq əvvəl kanalda — yüklənmir.
+  const dir3 = tmp(); video(dir3, "c193a309525ccd4a", { title: "Azərbaycanlıların olduğu gəmi fırtınaya düşdü",
+    text: "İstanbulun Sarıyer rayonunun Kilyos sahillərində fırtına səbəbindən yük gəmisi sahilə oturub. Uzunluğu 78 metr olan Alya Beren adlı quru yük gəmisi taxıl daşıyırmış." });
+  const r3 = await go(dir3, youtube({ items: items([item("Azərbaycanlıların da olduğu gəmidə təhlükəli anlar",
+    "İstanbulun Sarıyer rayonunda güclü fırtına səbəbindən hərəkət istiqamətini itirən Alya Beren adlı quru yük gəmisi saya oturub.", 15, "s1")]) }));
+  assert.deepEqual(r3.res.posted, []);
+  assert.match(r3.logs.join("\n"), /kanalda eyni hadisədən video 15 dəq əvvəl/);
+  // VIDEO_PLATFORMA_YOXLA=0 — əvvəlki kimi.
+  const dir4 = tmp(); video(dir4, "hava-2026-11-23c", { ...hava, title: "Hava proqnozu, 23 noyabr: Bakıda yağış, +4°…+8°" });
+  const r4 = await go(dir4, youtube({ items: items([item("Hava proqnozu, 23 noyabr: Bakıda buludlu, +5°…+9°", "", 5, "h23")]) }), { env: { VIDEO_PLATFORMA_YOXLA: "0" } });
+  assert.equal(r4.res.posted.length, 1);
+});
+
 test("youtube: an interrupted upload resumes from the byte YouTube already has", async () => {
   const dir = tmp(); const file = video(dir, "r1");
   const size = fs.statSync(file).size;

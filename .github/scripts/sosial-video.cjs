@@ -617,80 +617,10 @@ function eyniHadise(x, y) {
   const soz = ortaq(x.t.head, y.t.head);
   return ortaq(x.ad, y.ad) >= 1 && soz >= 3 && soz * 2 >= Math.min(x.t.head.length, y.t.head.length);
 }
-// --- Hadisə təkrarı bütün yollarda (koordinator, 2026-12-02) ----------------------------------------------------------------------
-// Sarıyerdə fırtınada sahilə oturan «Alya Beren» gəmisi (göyərtədə azərbaycanlılar) ~15 dəqiqə arayla iki dəfə getdi: iş 46874390825
-// «Azərbaycanlıların da olduğu gəmidə təhlükəli anlar» (Axar.az; IG Dgch5nrh_2M, FB 1725048469209768) və iş 46876252970
-// «Azərbaycanlıların olduğu gəmi fırtınaya düşdü» (Day.Az/Konkret.az; IG Dgci0PdzlDV). Başlıqlarda 2 ortaq kök var idi, birincinin
-// xülasəsi tək «İstanbul» sözü idi — başlığa/xülasəyə baxan qayda (sameTopic, eyniHadise) tutmadı. Burada izi videonun özünün mətni verir
-// (başlıq + diktor/şərh mətni): xüsusi adlar (cümlənin ilk sözü deyil; ölkə, böyük şəhər, ümumi adlar sayılmır — ZEIF_AD). Gedən hər video
-// (hava xaric) izi ilə HADISE_H saat yadda qalır (state.hd). Yeni namizəd eyni hadisədir: ən azı 2 güclü ad ortaqdır və başlığında köhnə
-// videoda olmayan güclü ad yoxdur (eyni nazirin başqa adamla görüşü başqa hadisədir). Eyni hadisədən ikinci video yalnız gerçək yeni
-// inkişafla (başlıqda köhnə videoda olmayan nəticə: xilas edildi, təxliyə edildi, tapıldı, saxlanıldı, həlak oldu …) və ən tezi
-// HADISE_YENI_H saat sonra gedir. Söndürmək: VIDEO_HADISE=0.
-const HADISE_H = 24, HADISE_YENI_H = 3;
-const ZEIF_AD = new Set(("azərb türki türkə rusiy ukray iran gürcü ermən ameri avrop istan ankar izmir bakı gəncə sumqa moskv tehra londo " +
-  "paris berli itali alman frans ispan israi fələs qəzza çin yapon koreya pakis hindi ərəbi səudi misir suriy iraq qazax özbək türkm " +
-  "qırğı belar polşa prezi ilham əliye mehri respu nazir dövlə milli şəhər rayon kənd azərbaycanlı " +
-  // Qurum adlarının sözləri (iki ayrı FHN/DİN hadisəsi «Fövqəladə Hallar», «Daxili İşlər» ilə birləşməsin):
-  "daxil işlər fövqə hallar polis idarə xidmə komit mərkə şirkə məhkə proku təhlü sərhə gömrü müdaf qüvvə xaric parla məcli " +
-  "hökum kabin birlə millə şura assam fond bank akade agent depar baş ali səhiy təhsi nəqli energ iqtis ekolo mədən idman gənclə " +
-  "xəstə unive məktə bələd icra ofis").split(" ").map(w => w.slice(0, 5)));
-const INKISAF = [["xilas", /xilas (edil|olun)|qurtarıl/u], ["təxliyə", /təxliyə (edil|olun)/u], ["tapıldı", /(?<!\p{L})tapıl/u],
-  ["saxlanıldı", /saxlanıl|həbs (edil|olun)|(?<!\p{L})tutul(ub|du)/u], ["ölüm", /həlak|(?<!\p{L})öl(üb|dü|ən)(?!\p{L})|vəfat/u],
-  ["yaralı", /yaralan/u], ["söndürüldü", /söndürül/u], ["hökm", /hökm|məhkum/u], ["istefa", /istefa/u], ["açıldı", /yenidən açıl|bərpa (edil|olun)/u]];
-function hadiseAdlari(metn) {
-  const ad = new Set();
-  for (const c of S.clean(metn).split(/(?<=[.!?…:])\s+/u)) {
-    const sozler = c.match(/[\p{L}\p{N}]+/gu) || [];
-    sozler.forEach((w, i) => { if (i > 0 && /^\p{Lu}\p{Ll}{2,}$/u.test(w)) { const k = w.toLocaleLowerCase("az").slice(0, 5); if (!ZEIF_AD.has(k)) ad.add(k); } });
-  }
-  return [...ad];
-}
-// Videonun izi: { ad: güclü adlar (başlıq + mətn), b: başlığın güclü adları, i: mətndəki inkişaf nişanları }.
-function hadiseIzi(x) {
-  const basliq = S.clean(x?.title), metn = `${basliq}. ${S.clean(x?.text || x?.summary || "")}`.toLocaleLowerCase("az");
-  // Başlığın da ilk sözü sayılmır: başlıq həmişə böyük hərflə başlayır («Gəmi fırtınaya düşdü» — «gəmi» ad deyil).
-  const b = hadiseAdlari(basliq);
-  return { ad: hadiseAdlari(`${basliq}. ${S.clean(x?.text || x?.summary || "")}`).slice(0, 60), b, i: INKISAF.filter(([, re]) => re.test(metn)).map(([k]) => k) };
-}
-// Namizəd son HADISE_H saatda gedən videonun hadisəsidirsə səbəb, deyilsə "".
-function hadiseTekrar(x, state, now, env = process.env) {
-  if (env.VIDEO_HADISE === "0" || !x || x.tur === "hava") return "";
-  const sec = Math.floor(now / 1000), iz = hadiseIzi(x), basliqIz = INKISAF.filter(([, re]) => re.test(S.clean(x.title).toLocaleLowerCase("az"))).map(([k]) => k);
-  for (const [id, o] of Object.entries(state?.hd || {})) {
-    if (!o || id === String(x.id) || sec - Number(o.t) >= HADISE_H * 3600) continue;
-    const kad = Array.isArray(o.ad) ? o.ad : [], ortaq = iz.ad.filter(k => kad.includes(k));
-    if (ortaq.length < 2 || iz.b.some(k => !kad.includes(k))) continue;
-    const deq = Math.round((sec - Number(o.t)) / 60), yeni = basliqIz.filter(k => !(o.i || []).includes(k));
-    const nece = `${deq} dəq əvvəl «${S.clean(o.title).slice(0, 80)}» getdi (ortaq adlar: ${ortaq.slice(0, 5).join(", ")})`;
-    if (!yeni.length) return `eyni hadisədən video ${nece}; yeni inkişaf yoxdur`;
-    if (sec - Number(o.t) < HADISE_YENI_H * 3600) return `eyni hadisədən video ${nece}; yeni inkişaf («${yeni.join(", ")}») var, amma ${HADISE_YENI_H} saat keçməyib`;
-  }
-  return "";
-}
-
-// Platformanın öz siyahısında təkrar (koordinator, 2026-12-02: «bu gün hesablara 4 eyni hava videosu getmişdi» — paralel seçənlərin hər
-// biri öz vəziyyəti ilə hava videosunu hazırladı; vəziyyət yarışından asılı olmayan yoxlama). postlar: platformanın öz son postları
-// [{ t (ms), metn }]. Son HADISE_H saatda: eyni başlıq; hava videosunda eyni günün proqnozu (başlığın «:»-dan əvvəlki hissəsi — rəqəmlər
-// sonrakı yoxlamada dəyişə bilər); başqa videoda eyni hadisə (hadiseTekrar — başlıq və mətnin ilk abzası). → səbəb və ya "".
-function platformaTekrar(x, postlar, now, env = process.env) {
-  if (!x || !Array.isArray(postlar)) return "";
-  const basliq = adi(S.cut(x.title, 300)), hava = x.tur === "hava" ? adi(String(x.title || "").split(":")[0]) : "", cagiris = adi(P().ig_cagiris || "");
-  const hd = {};
-  for (const [i, p] of postlar.entries()) {
-    const t = Number(p?.t);
-    if (!Number.isFinite(t) || now - t >= HADISE_H * 3600e3 || t - now > 600e3) continue;
-    const setir = String(p.metn || "").split("\n").map(s => s.trim()).filter(Boolean).filter(s => !cagiris || adi(s) !== cagiris);
-    const b = adi(setir[0] || "");
-    if (!b) continue;
-    const deq = Math.max(0, Math.round((now - t) / 60e3));
-    if (b === basliq) return `eyni başlıqlı post ${deq} dəq əvvəl paylaşılıb`;
-    if (hava && b.startsWith(hava)) return `bu günün hava videosu («${S.clean(setir[0]).slice(0, 80)}») ${deq} dəq əvvəl paylaşılıb`;
-    hd[`platforma-${i}`] = { t: Math.floor(t / 1000), title: setir[0], ...hadiseIzi({ title: setir[0], text: setir[1] || "" }) };
-  }
-  const h = hadiseTekrar(x, { hd }, now, env);
-  return h ? `platformada ${h}` : "";
-}
+// Hadisə təkrarı (koordinator, 2026-12-02) və platformanın öz siyahısı: video-tekrar.cjs (YouTube və TikTok da işlədir).
+const VTK = require("./video-tekrar.cjs");
+const { HADISE_H, HADISE_YENI_H, hadiseIzi, hadiseTekrar } = VTK;
+const platformaTekrar = (x, postlar, now, env = process.env) => VTK.platformaTekrar(x, postlar, now, env, { cagiris: P().ig_cagiris || "" });
 
 const menbeSayi = a => 1 + (Array.isArray(a?.alts) ? a.alts.length : 0);
 const adi = s => S.clean(s).toLocaleLowerCase("az");
