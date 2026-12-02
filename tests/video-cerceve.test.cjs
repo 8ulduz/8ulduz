@@ -111,7 +111,7 @@ for (const h of HALLAR) {
   test(`reqressiya: ${h.tarix} iş ${h.is} «${h.ad}» — ${h.gozle}`, () => {
     for (const [w, hh] of h.olcu) {
       const klip = { file: "klip-menbe.mp4", w, h: hh, dur: 60 };
-      const { fc: f } = montaj(klip, { file: klip.file, uzler: h.ortuk.uzler }, h.ortuk.sil);
+      const { fc: f } = montaj(klip, { file: klip.file, uzler: h.ortuk.uzler, plan: h.plan || 0 }, h.ortuk.sil);
       const kadrlar = kadrlarOf(f);
       assert.ok(kadrlar.length >= 3, `${w}×${hh}: montajın kadrları oxunmadı`);
       for (const k of kadrlar) {
@@ -140,11 +140,11 @@ for (const h of HALLAR) {
         }
       }
       // Montajdan əvvəlki yoxlamanın planı da eyni çərçivədədir.
-      const p = V.ortukKlip(V.cerceve({ ...klip, cx: h.kohne_fokus, d: 1 }, h.ortuk.uzler), { sil: h.ortuk.sil }, null);
+      const p = V.ortukKlip(V.cerceve({ ...klip, cx: h.kohne_fokus, d: 1 }, h.ortuk.uzler, { plan: h.plan || 0 }), { sil: h.ortuk.sil }, null);
       assert.equal(Boolean(p.tamEn), h.gozle === "tam_en", `${w}×${hh}: montajdan əvvəlki plan`);
       // Jurnal sətri rejimi düz deyir.
       const meta = { menbeVideo: true, kadr: kadrlar.length, kesilen: h.gozle === "tam_en" ? 0 : kadrlar.length,
-        cerceve: { rejim: h.gozle === "tam_en" ? "tam_en" : "kesim", sebeb: V.cerceve(klip, h.ortuk.uzler).uzSebeb, menbe: `${w}×${hh}` } };
+        cerceve: { rejim: h.gozle === "tam_en" ? "tam_en" : "kesim", sebeb: V.cerceve(klip, h.ortuk.uzler, { plan: h.plan || 0 }).uzSebeb, menbe: `${w}×${hh}` } };
       assert.match(VO.cerceveSetri(meta, true), h.gozle === "tam_en" ? /rejim: tam en \(.+\); mənbə \d+×\d+; 0\/\d+ kadr kəsilib; son qapı: keçdi/ : /rejim: kəsim 9:16 \(.+\); mənbə/);
     }
     if (h.gerb) assert.ok(VO.qerar([...h.ortuk.sil, h.gerb], h.ortuk.uzler).redd, "ortadakı böyük gerb — klip getmir");
@@ -165,4 +165,16 @@ test("reqressiya: the final-gate log line names the mode, the reason and the ver
   assert.equal(V.fitsWide({ w: 480, h: 600 }), true, "4:5 şaquli sayılmır");
   assert.equal(V.fitsWide({ w: 720, h: 1200 }), false, "0,6 — şaquli");
   assert.match(VO.cerceveSetri({ ...m, cerceve: { ...m.cerceve, menbe: "480×600", kesim_faiz: 0 } }, true), /mənbə 480×600; mənbə kadrının 0%-i kəsilib; 0\/7 kadr kəsilib/);
+});
+
+test("çərçivə: a fitting face does not allow the crop when the clip changes shots (Rachel — the face box is from one shot)", () => {
+  const c = { file: "k.mp4", w: 640, h: 360 }, uz = [{ x0: 0.44, y0: 0.12, x1: 0.61, y1: 0.52 }];
+  assert.equal(V.cerceve(c, uz).tamEn, undefined, "bir planda üz sığır — kəsimə icazə var");
+  const t = V.cerceve(c, uz, { plan: 6 });
+  assert.equal(t.tamEn, true);
+  assert.match(t.uzSebeb, /klipdə plan dəyişir \(6 kəsim\) — üzün yeri hər planda bilinmir/);
+  assert.equal(V.uzSigir(c, uz, { plan: 6 }), false, "pəncərənin yeri (focusOf) hesablanmır");
+  let args = null;
+  assert.equal(V.planDeyisir("yox-plan.mp4", { run: (cmd, a) => { args = a; return { stderr: "pts_time:14.0 … pts_time:20.1 … pts_time:27.3" }; } }), 3);
+  assert.equal(args[args.indexOf("-vf") + 1], "scale=160:-2,select=gt(scene\\,0.35),showinfo");
 });

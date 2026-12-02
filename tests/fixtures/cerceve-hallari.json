@@ -225,6 +225,36 @@
    "kohne_fokus": 0.5,
    "gozle": "tam_en",
    "gozle_izah": "şaquli yalnız en/hündürlük ≤ 0,6; 4:5 tam endir — kadr bütöv, blokun üstündə, kəsim 0%"
+  },
+  {
+   "ad": "Ms. Rachel — çox planlı müsahibə",
+   "tarix": "2026-12-02",
+   "is": 46886372461,
+   "sikayet": "koordinatorun önizləmə vərəqi: tapma yaxın plandakı üzü verdi, 9:16 pəncərə geniş planda (15 s) ekrana baxdı, danışanlar kənarda yarıya bölündü",
+   "menbe": "@CollinRugg (X)",
+   "olcu": [
+    [
+     640,
+     360
+    ]
+   ],
+   "olcu_qeyd": "real ölçü (video.twimg.com …/640x360/…)",
+   "ortuk": {
+    "sil": [],
+    "uzler": [
+     {
+      "x0": 0.44,
+      "y0": 0.12,
+      "x1": 0.61,
+      "y1": 0.52
+     }
+    ]
+   },
+   "plan": 6,
+   "plan_qeyd": "klipdə plan dəyişir (kadr vərəqi: ~14, 20, 21, 23, 26, 30 s) — planDeyisir > 0",
+   "kohne_fokus": 0.5,
+   "gozle": "tam_en",
+   "gozle_izah": "üz qutusu yalnız yaxın plana aiddir — plan dəyişən klipdə kəsim yoxdur"
   }
  ]
 }

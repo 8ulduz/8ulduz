@@ -999,6 +999,7 @@ Qayda (`video-xeber.cjs` `cerceve`; bütün yollar — öz görüntülü xəbər
 - Üz yoxdursa, bilinmirsə (tapma işləməyib, montajın başqa klipi) və ya sığmırsa — kəsim yoxdur, tam en.
 - **Şaquli** yalnız 9:16-ya yaxın klipdir (en/hündürlük ≤ 0,6, `KLIP_SAQULI_HEDD`): kadrı doldurur (kəsim ≤ ~6%). 4:5, 3:4 və kvadrat da tam endir (iş 46874390825: 480×600 klip «şaquli» sayılıb enin 30%-i kəsilmişdi). Kadr enində blokun üstünə sığmırsa blokun üstündəki yerə kiçildilir — bütöv, üfüqi ortada, yanları bulanıq fon.
 - Jurnal sətri real kəsim faizini yazır: «mənbə kadrının N%-i kəsilib».
+- **Plan dəyişən klip** (`planDeyisir`: ffmpeg scene > 0,35): üz sığsa da kəsim yoxdur, tam en — tapmanın üz qutusu bir plana aiddir (Ms. Rachel önizləməsi, iş 46886372461: yaxın plandakı üzə görə pəncərə geniş planda ekrana baxdı, danışanlar kənarda yarıya bölündü).
 - Montajdan əvvəlki yoxlama eyni çərçivəni görür (`sosial-video.cjs` `kadrPlan`).
 - Son qapı: kəsilmiş kadrı olan videoda (`video.json` `kesilen` > 0) eyni OCR sorğusu hər kadr üçün `kesik` soruşur — üz/baş və ya əsas obyekt videonun sol/sağ kənarı ilə yarıya bölünübsə video getmir. Tam en videosunda kənar mənbənin öz kənarıdır, bu hökm yoxdur.
 - Kadrın ortasını tutan böyük yarımşəffaf gerb, emblem və ya rəqəm su nişanıdır (tapma və son qapının OCR tapşırığında adı çəkilir). Belə qutu təmizlənmir (`qerar`: kadrın > 12%-i) — klip getmir.
