@@ -1013,3 +1013,42 @@ test("X: a manual pick (tur + xeber) does not read or write the clip rejection p
   const VO = require("../.github/scripts/video-ortuk.cjs");
   assert.equal(VO.izTap("yoxdur.mp4", { env: { VIDEO_IZ: "0", VIDEO_IZ_FAYL: "x.json" } }), null, "VIDEO_IZ=0 — iz oxunmur");
 });
+
+// Cümlə sayı (koordinator, 2026-12-02 — Ms. Rachel, iş 46855737527: «cümlə sayı 6 (3–5)»): qapı yumşalmır, kod cümlə kəsmir; Gemini-dən
+// bir dəfə «dəqiq N cümlə, faktları dəyişmə» istənir. İkinci cavab da aralıqdan kənardırsa element rədd olunur. Hər iki cavab jurnalda.
+test("X text: a sentence count outside 3–5 asks Gemini once for exactly N sentences with the same facts — 6 → 5 passes, 6 → 6 is refused, both answers logged, the first sentence must not change", async () => {
+  const D = require("../.github/scripts/video-dil.cjs").dil();
+  const IZAH = "Məktəbəqədər təhsil müəllimi Rachel uşaqlara adlarına görə fərqli münasibəti tənqid edib";
+  const ALTI = ["Müəllim bağçada uşaqlarla hər gün işlədiyini deyib.", "O, bəzi uşaqlara adlarına görə fərqli yanaşıldığını görüb.", "Müəllimin sözlərinə görə, bu uşaqlar sinifdə tək qalır.", "Bu, onların özünə inamına təsir edir.", "Rachel hər uşağın sinifdə xoş qarşılanmalı olduğunu bildirib."];
+  const BES = ["Müəllim bağçada uşaqlarla hər gün işlədiyini və bəzi uşaqlara adlarına görə fərqli yanaşıldığını görüb.", "Müəllimin sözlərinə görə, bu uşaqlar sinifdə tək qalır.", "Bu, onların özünə inamına təsir edir.", "Rachel hər uşağın sinifdə xoş qarşılanmalı olduğunu bildirib."];
+  const run = async ikinci => {
+    const cavab = [JSON.stringify({ elave: ALTI.join(" "), basliq: "" }), ikinci], sorgu = [], logs = [];
+    const f = async (url, o) => {
+      if (/models\?pageSize/.test(url)) return { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) };
+      sorgu.push(JSON.parse(o.body).contents[0].parts.map(p => p.text || "").join(" "));
+      return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: cavab.shift() ?? "{}" }] } }] }) };
+    };
+    const c = { id: VD.xId("2127477400355422401"), c: IZAH, x: { id: "2127477400355422401", a: "CollinRugg", n: "Collin Rugg" } };
+    const m = await VD.xMetn(c, { env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: f, policy: () => false, log: s => logs.push(s), D,
+      esli: "A preschool teacher says some children are treated differently in class because of their names and lose confidence" });
+    return { m, sorgu, logs };
+  };
+  // 6 → 5: keçir; ikinci sorğu dəqiq 5 cümlə istəyir, birinci cümləni və mətni verir.
+  let r = await run(JSON.stringify({ text: `${IZAH}. ${BES.join(" ")}` }));
+  assert.ok(r.m.text, JSON.stringify(r.m) + " | " + r.logs.join(" | "));
+  assert.equal(r.m.text.split(/(?<=[.!?…])\s+(?=[\p{Lu}\d«"])/u).length, 5);
+  assert.equal(r.sorgu.length, 2, r.logs.join(" | "));
+  assert.match(r.sorgu[1], /DƏQİQ 5 cümlə/);
+  assert.ok(r.sorgu[1].includes(`«${IZAH}.»`));
+  assert.ok(r.logs.some(s => s.startsWith("X videosu: cümlə sayı 6 (3–5) — birinci cavab: «") && s.includes(ALTI[4])), r.logs.join(" | "));
+  assert.ok(r.logs.some(s => s.startsWith("X videosu: cümlə sayı — ikinci cavab (5 cümlə istəndi): «") && s.includes(BES[0])), r.logs.join(" | "));
+  // 6 → 6: rədd (qapı yumşalmır, kod kəsmir); üçüncü sorğu yoxdur.
+  r = await run(JSON.stringify({ text: `${IZAH}. ${ALTI.join(" ")}` }));
+  assert.equal(r.m.text, undefined);
+  assert.match(r.m.yox, /^əlavə mətn yoxlamadan keçmədi: cümlə sayı 6 \(3–5\) \(ikinci cavabda\)$/);
+  assert.equal(r.sorgu.length, 2);
+  assert.ok(r.logs.some(s => /ikinci cavab \(5 cümlə istəndi\)/.test(s)));
+  // İkinci cavab birinci cümləni (izahı) dəyişibsə: rədd.
+  r = await run(JSON.stringify({ text: `Rachel uşaqlar haqqında danışıb. ${BES.join(" ")}` }));
+  assert.match(r.m.yox, /ikinci cavabda birinci cümlə \(izah\) dəyişib/);
+});
