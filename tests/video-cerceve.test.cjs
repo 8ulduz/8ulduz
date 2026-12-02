@@ -122,11 +122,14 @@ for (const h of HALLAR) {
           assert.ok(f.includes(`[f${k.i}b]scale=1080:1920:force_original_aspect_ratio=increase:flags=bicubic,crop=1080:1920,boxblur=30:3`), `${w}×${hh} kadr ${k.i}: bulanıq fon`);
           // Tam en kadrı bizim blokla kəsişmir (koordinator, 2026-12-02; Bahar önizləməsi iş 46864691637 — kadr ortada idi, blok aşağı
           // üçdə birini örtdü): kadrın altı blokun yuxarı sərhədinə (blok().fadeTop) dirənir.
-          const yer = f.match(new RegExp(`\\[f${k.i}a\\]scale=1080:(\\d+):flags=bicubic\\[f${k.i}o\\];\\[f${k.i}g\\]\\[f${k.i}o\\]overlay=0:(\\d+)`));
+          const yer = f.match(new RegExp(`\\[f${k.i}a\\]scale=(\\d+):(\\d+):flags=bicubic\\[f${k.i}o\\];\\[f${k.i}g\\]\\[f${k.i}o\\]overlay=(\\d+):(\\d+)`));
           assert.ok(yer, `${w}×${hh} kadr ${k.i}: tam en kadrının yeri oxunmadı`);
-          const [kh, ky] = yer.slice(1).map(Number);
+          const [kw, kh, kx, ky] = yer.slice(1).map(Number);
           assert.ok(ky + kh <= BLOK_UST, `${w}×${hh} kadr ${k.i}: kadr ${ky}–${ky + kh} blokla (${BLOK_UST}-dən) kəsişir`);
           assert.equal(ky + kh, BLOK_UST, `${w}×${hh} kadr ${k.i}: kadrın altı blokun sərhədinə dirənir`);
+          // Kadr bütövdür (nisbəti mənbəninkidir — heç nə kəsilmir), enə sığır, üfüqi ortadadır (4:5, 3:4 — kiçildilir; iş 46874390825).
+          assert.ok(Math.abs(kw / kh - w / hh) < 0.01, `${w}×${hh} kadr ${k.i}: nisbət ${kw}×${kh} — kadr kəsilib`);
+          assert.ok(kx + kw <= 1080 && Math.abs(kx - (1080 - kw - kx)) <= 1, `${w}×${hh} kadr ${k.i}: üfüqi yer ${kx}, en ${kw}`);
         } else {
           assert.ok(kes, `${w}×${hh} kadr ${k.i}: kəsim gözlənirdi — ${k.filtr.slice(0, 80)}`);
           const [sx, sy, ox, oy] = kes.slice(1).map(Number);
@@ -154,4 +157,12 @@ test("reqressiya: the final-gate log line names the mode, the reason and the ver
   assert.match(VO.cerceveSetri({ ...m, kesilen: 7, cerceve: { ...m.cerceve, rejim: "kesim", sebeb: "üzlər hərəkətin pəncərəsindədir" } }, false, "kəsik obyekt: kadr 2 24 s"),
     /rejim: kəsim 9:16 \(üzlər hərəkətin pəncərəsindədir\); mənbə 1920×1080; 7\/7 kadr kəsilib; son qapı: getmir — kəsik obyekt: kadr 2 24 s/);
   assert.match(VO.cerceveSetri({}, true), /rejim: mənbə videosu yoxdur/);
+  // Real kəsim faizi (iş 46874390825: 4:5 «şaquli» doldurulanda enin 30%-i gedirdi): tam en 0%, 9:16 kəsim 68%, 9:16-ya yaxın şaquli ~6%.
+  assert.equal(V.kesimFaizi({ w: 480, h: 600 }), 30, "köhnə doldurma 4:5-in 30%-ni kəsirdi");
+  assert.equal(V.kesimFaizi({ w: 480, h: 600, tamEn: true }), 0);
+  assert.equal(V.kesimFaizi({ w: 1920, h: 1080 }), 68);
+  assert.equal(V.kesimFaizi({ w: 720, h: 1200 }), 6);
+  assert.equal(V.fitsWide({ w: 480, h: 600 }), true, "4:5 şaquli sayılmır");
+  assert.equal(V.fitsWide({ w: 720, h: 1200 }), false, "0,6 — şaquli");
+  assert.match(VO.cerceveSetri({ ...m, cerceve: { ...m.cerceve, menbe: "480×600", kesim_faiz: 0 } }, true), /mənbə 480×600; mənbə kadrının 0%-i kəsilib; 0\/7 kadr kəsilib/);
 });
