@@ -17,7 +17,7 @@ jobs:
       - name: Artefakt
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh run download 46886372461 -R ${{ github.repository }} -n video-xeber -D art
+        run: gh run download 46897832219 -R ${{ github.repository }} -n video-xeber -D art
       - name: Ölç
         run: node .github/olc/rachel-ass.cjs
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5

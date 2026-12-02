@@ -1,4 +1,4 @@
-// Birdəfəlik ölçü (birləşmir): Ms. Rachel önizləməsinin (iş 46886372461) ilk, orta və son altyazısının kadrları ASS vaxtları ilə,
+// Birdəfəlik ölçü (birləşmir): Ms. Rachel önizləməsinin (iş 46897832219) ilk, orta və son altyazısının kadrları ASS vaxtları ilə,
 // və studiyanın ekranının örtüldüyü anlar (15 s, 28 s).
 "use strict";
 const fs = require("fs"), path = require("path"), { spawnSync } = require("child_process");
