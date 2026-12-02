@@ -307,6 +307,7 @@ const BILINEN = {
   "iz:instagram:18107461523570270:18067272830551554": true,
   // Vens görüşü (02.12 08:05 və 10:03, #617-dən əvvəl).
   "iz:instagram:18027300566947387:18131607466860745": false, "iz:facebook:1470033155226565:1501516748551906": false,
+  "iz:youtube:LRaNxu70Kcs:EhoDA3esQEg": false,   // eyni cüt YouTube-da (quru iş 46962461912)
 };
 // ac: əl ilə açma — bütün aktiv bloklar silinir, indiki pozuntular «görülən» olur (yenidən bloklamır).
 // NEZARET_QURU=1: yalnız oxu və yoxla — dayan.json, issue və Telegram yazılmır (önizləmə).
