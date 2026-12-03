@@ -23,7 +23,9 @@ test("fırlanma: 15 minutes with more than 10 video runs (the 02.12 incident had
 
 test("fırlanma: the selector does not start the next run while the chain spins; it does when the pace is normal", async () => {
   const env = { GITHUB_RUN_ID: "500", EVENT: "workflow_dispatch", GH_TOKEN: "t", GITHUB_REPOSITORY: "8ulduz/8ulduz" };
-  const isler = n => [{ id: 500, status: "in_progress", event: "workflow_dispatch", created_at: iso(1) },
+  // Hamısı real saata görə (novbeYarat saatı özü oxuyur): əvvəl bu iş sabit NOW-a görə idi və 03.12 10:14 UTC-dən sonra 15 dəqiqəlik
+  // pəncərədən çıxırdı — 13 əvəzinə 12 iş sayılırdı, main qırmızı oldu.
+  const isler = n => [{ id: 500, status: "in_progress", event: "workflow_dispatch", created_at: new Date(Date.now() - 60e3).toISOString() },
     ...Array.from({ length: n }, (_, i) => ({ id: 400 - i, status: "completed", event: "workflow_dispatch", created_at: new Date(Date.now() - (i + 1) * 60e3).toISOString() }))];
   for (const [n, gozlenen] of [[12, false], [3, true]]) {
     VDR._sifirla();
