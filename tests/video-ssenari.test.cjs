@@ -106,7 +106,8 @@ test("ssenari: a daily-quota 429 moves on to the next model at once; flash-lite 
     "gündəlik limitdə eyni model təkrar soruşulmur; 3 flash, sonra lite");
   calls.length = 0;
   assert.equal(await VS.ssenari(a, page, { env, fetch: fake(false), log: s => logs.push(s) }), null, "heç bir model cavab vermədi");
-  assert.equal(calls.length, 5, "3 flash + 2 lite, hərəsinə bir sorğu");
+  assert.deepEqual(calls.slice(0, 5), ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.8-flash-lite", "gemini-3.6-flash-lite"], "3 flash + 2 lite, hərəsinə bir sorğu");
+  assert.deepEqual(calls.slice(5), ["gemma-4-31b-it", "gemma-4-26b-a4b-it"], "sonra Gemma (mətn sorğusu; siyahıda yoxdursa bilinən adlar) — o da cavab vermədi");
   assert.match(logs.join("\n"), /429 günlük limit 20/);
 });
 
