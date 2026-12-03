@@ -762,7 +762,7 @@ Mətn: {metn}`;
 const X_KADR_CUMLE = `
 - "kadr_cumle": kadrlarda AÇIQ görünən hərəkəti təsvir edən BİR cümlə, {dil} (60–140 simvol, sonda nöqtə; məsələn «İt sürünün ətrafında qaçaraq qoyunları bir-bir
   qapıya doğru sürür.»). Yalnız görünən hərəkət və obyekt: ad, yer, ölkə, tarix, rəqəm, səbəb, qiymət, emosiya YAZMA. Mətndə deyiləni
-  təkrarlama. Görünən aydın hərəkət yoxdursa "".`;
+  təkrarlama. Eyni feili təkrarlama: eyni kökdən iki feil dalbadal yazma («dayanaraq dayanıb» yox, «dayanıb»). Görünən aydın hərəkət yoxdursa "".`;
 // Danışıq videosu (mətn danışığın yazısından — metn_menbe «danisiq»; koordinator, 2026-12-02 — Ms. Rachel: eyni klip iş 46733544924-də
 // keçdi, 46734420741-də «deyilən hadisə kadrlarda görünmür (Videoda yalnız müsahibə verən şəxslər görünür…)» ilə ötürüldü): hadisə
 // danışığın özüdür. Sual kadrda başqa hadisə axtarmır — kadrda danışan görünürmü və başlıqla mətnin dedikləri danışanın sözlərində
@@ -810,6 +810,9 @@ function kadrCumleYoxla(s, menbe, D = dil()) {
   const adlar = t.split(/\s+/).slice(1).map(w => w.replace(/[^\p{L}-]/gu, "")).filter(w => /^\p{Lu}/u.test(w) && !kicikVar(w, menbe));
   if (adlar.length) return `ad/yer: ${adlar.join(", ")}`;
   if (KADR_EMOSIYA.test(t)) return "emosiya, səbəb və ya qiymət";
+  // Eyni kökdən iki feil (dil-yoxla.cjs feilTekrari; koordinator, 2026-12-03 — Muş: «dayanaraq dayanıb» FB və IG-yə getdi).
+  const ft = require("./dil-yoxla.cjs").feilTekrari(t)[0];
+  if (ft) return `eyni kökdən iki feil: «${ft.soz}»`;
   if (D.re.yadHerf?.test(t)) return "yad hərf";
   return "";
 }
@@ -833,7 +836,10 @@ async function xKadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fet
   if (hokm) return { dayan: `${hokm}${sebeb}` };
   if (j.gorunur === false) return { dayan: `deyilən hadisə kadrlarda görünmür${sebeb}` };
   if (x.kadrCumle) {
-    const s = VS.dilLatin(clean(j.kadr_cumle)), q = s ? kadrCumleYoxla(s, `${x.izah || ""} ${x.esli || ""}`, D) : "boşdur";
+    // Eyni kökdən iki feil (dil-yoxla.cjs feilTekrari): bir dəfə düzəlir — ikinci feil qalır («dayanaraq dayanıb» → «dayanıb»; Muş, 2026-12-03).
+    let s = VS.dilLatin(clean(j.kadr_cumle));
+    for (const ft of require("./dil-yoxla.cjs").feilTekrari(s)) { const y = s.replace(ft.soz, ft.teklif); log(`X videosu: kadr cümləsində eyni kökdən iki feil — «${ft.soz}» → «${ft.teklif}»`); s = y; }
+    const q = s ? kadrCumleYoxla(s, `${x.izah || ""} ${x.esli || ""}`, D) : "boşdur";
     if (q) return { dayan: `kadr cümləsi keçmədi (${q}): «${s.slice(0, 140)}»` };
     return { ok: true, kadrCumle: /[.!?…]$/.test(s) ? s.replace(/[!?]$/, ".") : `${s}.` };
   }
