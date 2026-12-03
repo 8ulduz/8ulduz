@@ -54,17 +54,40 @@ function yaz(file, { env = process.env, log = () => {}, run = spawnSync } = {}) 
 // «Dinləmə modelinin keşi»; yoxdursa Hugging Face-dən). Alınmasa (vaxt həddi, yaddaş, dil fərqi) «small» yazısı qalır, jurnalda «turbo
 // alınmadı». Söndürmək: YAZI_TERCUME_TURBO=0.
 const TERCUME_YAZI = { model: "large-v3-turbo" };
-function turboYaz(file, y, { env = process.env, log = () => {}, run = spawnSync } = {}) {
+// Keş (ölçü, 02–03.12: eyni kanal videosu isti işdə dövrə-dövrə yenidən yazılırdı — biri 320 dəfə; small 24 saatda 2039 dəfə, median
+// 6,7 s): turbo yazısı faylın izi (sha1), model və pəncərə (YAZI_SANIYE) ilə yadda qalır — prosesdə (yaddaş) və YAZI_TURBO_KES faylında
+// (video keşinin qovluğu, TURBO_KES.saat saat, TURBO_KES.max yazı). Alınmayan turbo yalnız prosesin yaddaşında qalır (bu iş bir də sınamır).
+const TURBO_KES = { saat: 48, max: 200 };
+const turboMemo = new Map();
+const kesOxu = f => { try { return JSON.parse(fs.readFileSync(f, "utf8")) || {}; } catch { return {}; } };
+function kesYaz(f, acar, y, now = Date.now()) {
+  if (!f) return;
+  const j = kesOxu(f), sec = Math.floor(now / 1000);
+  j[acar] = { t: sec, y };
+  const son = Object.entries(j).filter(([, o]) => o && sec - Number(o.t) < TURBO_KES.saat * 3600).sort((x, z) => z[1].t - x[1].t).slice(0, TURBO_KES.max);
+  try { fs.mkdirSync(require("path").dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(Object.fromEntries(son))); } catch {}
+}
+function turboYaz(file, y, { env = process.env, log = () => {}, run = spawnSync, now = Date.now() } = {}) {
   if (env.YAZI_TERCUME_TURBO === "0" || !y?.audio || y.model === TERCUME_YAZI.model || (env.YAZI_MODEL || "small") === TERCUME_YAZI.model) return y;
   let D = null;
   try { D = require("./video-dil.cjs").dil(); } catch { return y; }
   if (!xariciDanisiq(y, D, env)) return y;
+  let iz = "";
+  try { iz = require("crypto").createHash("sha1").update(fs.readFileSync(file)).digest("hex"); } catch {}
+  const acar = iz ? `${iz}:${TERCUME_YAZI.model}:${env.YAZI_SANIYE || 60}` : "";
+  const netice = tb => ({ ...tb, model: TERCUME_YAZI.model, small: { soz: y.soz, hisse: seqmentler(y).length } });
+  if (acar) {
+    const m = turboMemo.get(acar) ?? kesOxu(env.YAZI_TURBO_KES || "")[acar]?.y ?? null;
+    if (m === false) return y;   // bu prosesdə alınmayıb
+    if (m) { log(`video: danışığın yazısı — tərcümə üçün ${TERCUME_YAZI.model} keşdən (${m.soz} söz, ${seqmentler(m).length} hissə)`); turboMemo.set(acar, m); return netice(m); }
+  }
   const qov = env.VIDEO_DINLE_QOVLUQ && fs.existsSync(env.VIDEO_DINLE_QOVLUQ) ? { YAZI_QOVLUQ: env.VIDEO_DINLE_QOVLUQ } : {};
   const t0 = Date.now(), tb = yazBir(file, { env: { ...env, YAZI_MODEL: TERCUME_YAZI.model, ...qov }, log, run }), s = Math.round((Date.now() - t0) / 100) / 10;
   const yox = !tb?.audio ? "yazı alınmadı" : tb.dil !== y.dil ? `dil fərqlidir (${tb.dil})` : !seqmentler(tb).length ? "hissə yoxdur" : "";
-  if (yox) { log(`video: danışığın yazısı — turbo alınmadı (${yox}, ${s} s) — tərcümə small yazısı ilə`); return y; }
+  if (yox) { if (acar) turboMemo.set(acar, false); log(`video: danışığın yazısı — turbo alınmadı (${yox}, ${s} s) — tərcümə small yazısı ilə`); return y; }
+  if (acar) { turboMemo.set(acar, tb); kesYaz(env.YAZI_TURBO_KES || "", acar, tb, now); }
   log(`video: danışığın yazısı — tərcümə üçün ${TERCUME_YAZI.model}: ${tb.soz} söz, ${seqmentler(tb).length} hissə (small: ${y.soz} söz, ${seqmentler(y).length} hissə; +${s} s)`);
-  return { ...tb, model: TERCUME_YAZI.model, small: { soz: y.soz, hisse: seqmentler(y).length } };
+  return netice(tb);
 }
 function yazBir(file, { env, log, run }) {
   const t0 = Date.now();
@@ -272,6 +295,6 @@ async function tercumeMena(tr, segs, { title = "", lugat = [], kod = "", env = p
   return { seqmentler: cix(), ehate, title: bas, duzelis: yeni.size };
 }
 
-module.exports = { TERCUME_YAZI, turboYaz, DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; },
+module.exports = { TERCUME_YAZI, TURBO_KES, turboYaz, _turboSifirla: () => turboMemo.clear(), DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; },
   IKINCI_REY, ikinciLazim, TERCUME, xariciDanisiq, seqmentler, tercumeQayda, tercumeBlok, tercumeJson, tercumeYoxla,
   adLugeti, adYoxla, tercumeMena, MENA_PROMPT, YENIDEN_PROMPT, menaPromptOf };

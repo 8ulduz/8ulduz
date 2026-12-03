@@ -481,6 +481,8 @@ jobs:
           # İkinci rəy (video-yazi.cjs ikinciLazim): az/tr əmin deyilsə montajın modeli (large-v3-turbo, «Dinləmə modelinin keşi») ilə. YAZI_IKINCI=0 söndürür.
           VIDEO_DINLE_QOVLUQ: /home/runner/.cache/dil-asr
           YAZI_IKINCI: ${{ vars.YAZI_IKINCI }}
+          # Tərcümə olunan danışığın turbo yazısının keşi (video-yazi.cjs turboYaz): eyni klip dövrə-dövrə bir də yazılmır.
+          YAZI_TURBO_KES: .sosial-video/yazi-turbo.json
           VIDEO_SAAT_HEDEF: ${{ vars.VIDEO_SAAT_HEDEF }}
           # Yad örtük (video-ortuk.cjs): seçilən klipdə loqo/su nişanı/altyazı axtarılır; təmizlənməyən klip götürülmür. Söndürmək: VIDEO_ORTUK=0.
           VIDEO_ORTUK: ${{ vars.VIDEO_ORTUK }}

@@ -77,3 +77,28 @@ test("every translation path takes its segments from VY.yaz (source clip, world,
     }
   }
 });
+
+test("cache: the same file is written by turbo once — later cycles (the channel clip seen 320 times on 02–03.12) read it from memory or the cache file; a failure is not retried in the same run", () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "turbo-kes-")), file = path.join(d, "klip.mp4"), kes = path.join(d, "yazi-turbo.json");
+  fs.writeFileSync(file, Buffer.alloc(2048, 3));
+  VY._turboSifirla();
+  const w = whisper(m => (m === "large-v3-turbo" ? TURBO : SMALL)), logs = [];
+  const env = { YAZI_TURBO_KES: kes };
+  assert.equal(VY.yaz(file, { env, log: s => logs.push(s), run: w.run }).model, "large-v3-turbo");
+  assert.equal(VY.yaz(file, { env, log: s => logs.push(s), run: w.run }).model, "large-v3-turbo");
+  assert.deepEqual(w.cagiris.map(c => c.model), ["small", "large-v3-turbo", "small"], "ikinci dövrədə turbo yoxdur");
+  assert.ok(logs.some(s => /^video: danışığın yazısı — tərcümə üçün large-v3-turbo keşdən \(197 söz, 3 hissə\)$/.test(s)), logs.join("\n"));
+  // Yeni iş (yaddaş boş): keş faylından.
+  VY._turboSifirla();
+  const w2 = whisper(m => (m === "large-v3-turbo" ? TURBO : SMALL));
+  assert.equal(VY.seqmentler(VY.yaz(file, { env, log: () => {}, run: w2.run }))[1].m, "Yes, Habibi.");
+  assert.deepEqual(w2.cagiris.map(c => c.model), ["small"]);
+  // Başqa fayl — başqa açar; alınmayan turbo bu işdə bir də sınanmır.
+  const f2 = path.join(d, "b.mp4"); fs.writeFileSync(f2, Buffer.alloc(2048, 4));
+  const w3 = whisper(m => (m === "large-v3-turbo" ? { xeta: "Killed" } : SMALL));
+  VY.yaz(f2, { env, log: () => {}, run: w3.run }); VY.yaz(f2, { env, log: () => {}, run: w3.run });
+  assert.deepEqual(w3.cagiris.map(c => c.model), ["small", "large-v3-turbo", "small"]);
+  assert.deepEqual(Object.keys(JSON.parse(fs.readFileSync(kes, "utf8"))).length, 1, "alınmayan diskə yazılmır");
+  const wf = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "sosial-video.yml"), "utf8"), sec = wf.slice(wf.indexOf("- name: Xəbər seç"), wf.indexOf("\n      - ", wf.indexOf("- name: Xəbər seç") + 10));
+  assert.match(sec, /YAZI_TURBO_KES: \.sosial-video\/yazi-turbo\.json/, "keş video vəziyyətinin qovluğundadır (seçən saxlayır)");
+});
