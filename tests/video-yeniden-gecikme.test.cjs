@@ -14,7 +14,7 @@ test("re-send: the YouTube wait is a job on GitHub (gecikme_deq, 0–240 min); Y
   assert.match(isi("youtube"), /^  youtube:\n    needs: gozle\n/);
   // «hamisi»-də TikTok gözləmir: onun gözləməsi (gozle-tiktok) yalnız sebeke: tiktok olanda işləyir — «sonra göndər» TikTok-u ayrıca
   // planlayır (video-sonra.cjs, 2026-12-03). TikTok YouTube-un gözləməsindən asılı deyil.
-  assert.match(isi("tiktok"), /^  tiktok:\n    needs: gozle-tiktok\n    if: \$\{\{ !cancelled\(\) && github\.ref == 'refs\/heads\/main' && inputs\.sebeke != 'youtube' && needs\.gozle-tiktok\.result != 'failure' \}\}\n/, "TikTok qaralaması «hamisi»-də gözləmir");
+  assert.match(isi("tiktok"), /^  tiktok:\n    needs: gozle-tiktok\n    if: \$\{\{ !cancelled\(\) && github\.ref == 'refs\/heads\/main' && \(inputs\.sebeke == 'hamisi' \|\| inputs\.sebeke == 'tiktok'\) && needs\.gozle-tiktok\.result != 'failure' \}\}\n/, "TikTok qaralaması «hamisi»-də gözləmir");
   assert.match(isi("gozle-tiktok"), /if: github\.ref == 'refs\/heads\/main' && inputs\.sebeke == 'tiktok'\n/);
   assert.doesNotMatch(isi("tiktok"), /needs: gozle\n/);
 });

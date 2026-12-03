@@ -16,7 +16,8 @@ on:
       sebeke:
         description: 'Hara göndərilsin'
         type: choice
-        options: [hamisi, youtube, tiktok]
+        # facebook, instagram — audit-sosial (f): uğursuz şəbəkəyə ikinci cəhd (video-sonra.cjs; FB/IG işi #649-da əlavə olunur).
+        options: [hamisi, youtube, tiktok, facebook, instagram]
         default: hamisi
       gecikme_deq:
         description: "YouTube-a göndərmədən əvvəl gözləmə, dəqiqə (0–240): kanalın ritmi pozulmasın; gözləmə GitHub-dadır, kompüterdən asılı deyil"
@@ -25,6 +26,14 @@ on:
       # «Sonra göndər» (video-sonra.cjs; koordinator, 2026-12-03): youtube.cjs/tiktok.cjs sahibin elementini ritm/ara/hədd səbəbindən
       # ötürəndə bu iş axınını özü dispatch edir. Bu rejimdə ritm və ara gözlənir (əl ilə göndərmədən fərqli); tutulubsa element yenidən
       # planlanır, gedəndə növbədə «göndərildi» yazılır. Gecikmə hər iki şəbəkə üçün işləyir (sebeke birdir).
+      pt:
+        description: "FB/IG ikinci cəhdi: ilk paylaşımın pəncərə jurnalı açarı (pn, saniyə) — video-sonra.cjs verir"
+        type: string
+        default: ""
+      cehd:
+        description: "FB/IG ikinci cəhdi: cəhd nömrəsi (1 və ya 2) — video-sonra.cjs verir"
+        type: string
+        default: ""
       sonra:
         description: "Sonra göndər rejimi (avtomatik: ritm gözlənir, tutulubsa yenidən planlanır) — əl ilə göndərmədə boş qalır"
         type: boolean
@@ -38,7 +47,7 @@ jobs:
   # Gözləmə (koordinator, 2026-12-03 — Dəmiryol və Boru: «heç bir iş bu kompüterin açıq olmasından asılı ola bilməz»): bir neçə video
   # YouTube-a aralıqla getsin deyə gecikmə işin özündədir (runner-də). TikTok qaralaması gözləmir (öz həddi var, sahib tətbiqdə dərc edir).
   gozle:
-    if: github.ref == 'refs/heads/main' && inputs.sebeke != 'tiktok'
+    if: github.ref == 'refs/heads/main' && (inputs.sebeke == 'hamisi' || inputs.sebeke == 'youtube')
     runs-on: ubuntu-latest
     timeout-minutes: 250
     steps:
@@ -70,7 +79,7 @@ jobs:
 
   youtube:
     needs: gozle
-    if: github.ref == 'refs/heads/main' && inputs.sebeke != 'tiktok'
+    if: github.ref == 'refs/heads/main' && (inputs.sebeke == 'hamisi' || inputs.sebeke == 'youtube')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # actions: write — sonra rejimində ritm tutulubsa video-yeniden özünü yenidən planlayır (video-sonra.cjs dispatch).
@@ -140,7 +149,7 @@ jobs:
 
   tiktok:
     needs: gozle-tiktok
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && inputs.sebeke != 'youtube' && needs.gozle-tiktok.result != 'failure' }}
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (inputs.sebeke == 'hamisi' || inputs.sebeke == 'tiktok') && needs.gozle-tiktok.result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

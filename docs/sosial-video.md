@@ -2395,8 +2395,13 @@ z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli 
   - Eyni `iş:şəbəkə` vaxtı keçməmiş ikinci dəfə planlanmır.
   - Göndərilən element bir də planlanmır.
   - Şəbəkənin öz yoxlaması da qalır: `posted[id]`, başlıq, fayl izi, platformanın öz son postları.
-- **Hədlər.** Element ən çox 8 dəfə planlanır və ən çox 60 saat gözləyir — video artefaktı 3 gün saxlanır. Sonra `::warning::` ilə düşür.
-- **Başqa yollar.** audit-sosial-ın (f) mexanizmi (uğursuz şəbəkəyə ikinci cəhd) eyni modulu işlədir: `VSN.planla(state, { run, net, m, sebeb: "xeta", hamisi: true, … })`.
+- **Hədlər.** Element ən çox 8 dəfə planlanır və ən çox 60 saat gözləyir — video artefaktı 3 gün saxlanır. Sonra «::warning:: … düşür — koordinatora bildirilməlidir» sətri ilə düşür, sakit itmir.
+- **Facebook/Instagram (audit-sosial f — uğursuz şəbəkəyə ikinci cəhd).** Eyni modul işlənir:
+  - çağırış: `VSN.planla(state, { run, net: "facebook"|"instagram", m, sebeb: "xeta", hamisi: true, pt, cehd, e, … })`;
+  - ritm yoxdur (fbNovbe göndərişin özündədir), gecikmə 15 dəqiqədir;
+  - `pt` (ilk paylaşımın pəncərə jurnalı açarı) və `cehd` (1 və ya 2) video-yeniden-ə ötürülür, 2-dən sonra yazılmır;
+  - eyni cəhd ikinci dəfə planlanmır, ikinci cəhdi birincinin işi özü planlayır;
+  - `video-yeniden.yml`-də `sebeke: facebook|instagram`, `pt`, `cehd` girişləri var. FB/IG işinin özü (`sosial-video.cjs tekrar`) audit-sosial-ın #649-undadır.
 - **İcazə.** youtube/tiktok işlərinə və onları çağıran sosial-video işlərinə `actions: write` verilib — dispatch üçün.
 - **Söndürmək:** `VIDEO_SONRA=0`.
 

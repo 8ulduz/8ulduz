@@ -51,7 +51,8 @@ test("planla: after 8 plans or 60 hours the item drops with a warning (the video
   let t = NOW;
   for (let i = 0; i < VSN.SONRA_CEHD; i++) { assert.equal((await VSN.planla(st, { run: RUN, net: "youtube", m: { sahib: 1 }, gozle: 30, env: ENV, fetch: g.f, now: t, log: () => {} })).plan, true); t += 70 * 60e3; }
   assert.deepEqual(await VSN.planla(st, { run: RUN, net: "youtube", m: { sahib: 1 }, gozle: 30, env: ENV, fetch: g.f, now: t, log: s => logs.push(s) }), { yox: "cəhd bitdi" });
-  assert.match(logs[0], /^::warning::youtube: sonra göndər — .* 8 dəfə planlandı, ritm boşalmadı; düşür/);
+  // Sakit itmir: jurnala «koordinatora» sətri (koordinator, 2026-12-03).
+  assert.match(logs[0], /^::warning::youtube: sonra göndər — .* 8 dəfə planlandı, ritm boşalmadı; düşür — koordinatora bildirilməlidir$/);
   const kohne = {};
   VSN.yaz(kohne, { run: RUN, net: "tiktok", now: NOW - 61 * 3600e3 });
   assert.deepEqual(await VSN.planla(kohne, { run: RUN, net: "tiktok", m: { sahib: 1 }, env: ENV, fetch: g.f, now: NOW, log: () => {} }), { yox: "köhnədir" });
@@ -146,4 +147,27 @@ test("tiktok: pause, daily cap and gap plan the owner's item the same way; a sen
   assert.match(vy, /sonra:\n\s+description: .*\n\s+type: boolean\n\s+default: false/);
   assert.match(vy, /YOUTUBE_SONRA: \$\{\{ inputs\.sonra && '1' \|\| '' \}\}\n\s+SONRA_RUN: \$\{\{ inputs\.run_id \}\}/);
   assert.match(vy, /TIKTOK_SONRA: \$\{\{ inputs\.sonra && '1' \|\| '' \}\}\n\s+SONRA_RUN: \$\{\{ inputs\.run_id \}\}/);
+});
+
+test("Facebook/Instagram (audit-sosial f): attempt 1 then 2 by the same run, never a 3rd; pt, attempt and error reach the dispatch and the queue; the same attempt is not planned twice", async () => {
+  const g = github(), st = {}, logs = [];
+  const p = o => VSN.planla(st, { run: RUN, net: "instagram", m: { id: "x9", title: "Bakıda …" }, sebeb: "xeta", hamisi: true, pt: "1764742000", env: ENV, fetch: g.f, log: s => logs.push(s), now: NOW, ...o });
+  assert.deepEqual(await p({ cehd: 1, e: "HTTP 500 Request processing failed" }), { plan: true, gecikme: 15 });
+  assert.deepEqual(g.calls[0].body.inputs, { run_id: RUN, sebeke: "instagram", gecikme_deq: "15", sonra: "true", pt: "1764742000", cehd: "1" });
+  const e = st.sg[`${RUN}:instagram`];
+  assert.deepEqual([e.pt, e.c, e.e, e.planC], ["1764742000", 1, "HTTP 500 Request processing failed", 1]);
+  assert.deepEqual(await p({ cehd: 1, now: NOW + 60e3 }), { yox: "FB/IG: 1-ci cəhd artıq planlanıb" });
+  // İkinci cəhdi birincinin işi özü planlayır (15 dəq sonra) — gözləmə pəncərəsi onu saxlamır.
+  assert.deepEqual(await p({ cehd: 2, now: NOW + 16 * 60e3 }), { plan: true, gecikme: 15 });
+  assert.equal(g.calls[1].body.inputs.cehd, "2");
+  assert.deepEqual(await p({ cehd: 3, now: NOW + 40 * 60e3 }), { yox: "FB/IG: 2 cəhddən sonra yazılmır" });
+  assert.deepEqual(await p({ cehd: "" }), { yox: "FB/IG: cehd (1 və ya 2) verilməyib" });
+  assert.equal(g.calls.length, 2);
+  assert.deepEqual(await VSN.planla({}, { run: RUN, net: "telegram", hamisi: true, env: ENV, fetch: g.f, now: NOW }), { yox: "şəbəkə tanınmır: telegram" });
+  // video-yeniden: FB/IG seçimi var, YouTube və TikTok işləri FB/IG-də işləmir.
+  const vy = fs.readFileSync(path.join(__dirname, "../.github/workflows/video-yeniden.yml"), "utf8");
+  assert.match(vy, /options: \[hamisi, youtube, tiktok, facebook, instagram\]/);
+  assert.match(vy, /pt:\n\s+description: .*\n\s+type: string\n\s+default: ""\n\s+cehd:\n\s+description: .*\n\s+type: string\n\s+default: ""/);
+  assert.equal((vy.match(/\(inputs\.sebeke == 'hamisi' \|\| inputs\.sebeke == 'youtube'\)/g) || []).length, 2, "gozle və youtube");
+  assert.match(vy, /\(inputs\.sebeke == 'hamisi' \|\| inputs\.sebeke == 'tiktok'\) && needs\.gozle-tiktok/);
 });
