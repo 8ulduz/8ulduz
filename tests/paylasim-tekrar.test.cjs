@@ -1,5 +1,5 @@
 // Uğursuz paylaşımın avtomatik təkrarı və gündəlik sayğac (koordinator, 2026-12-03):
-//   - xəta ilə getməyən şəbəkə 15 dəqiqə sonra yenidən sınanır (paylasim-tekrar.yml), ən çox 2 dəfə; Facebook növbəsinin ötürməsi
+//   - xəta ilə getməyən şəbəkə 15 dəqiqə sonra yenidən sınanır («sonra göndər» modulu video-sonra.cjs → video-yeniden.yml), ən çox 2 dəfə; Facebook növbəsinin ötürməsi
 //     (fbNovbe) və məhdudiyyət cavabı (GERI_KOD) cəhd sayılmır;
 //   - eyni video iki dəfə getmir: vəziyyətdə şəbəkənin yazısı və platformanın öz siyahısı (platformaTekrar);
 //   - gündəlik hesabat şəbəkə üzrə uğursuz, təkrarla alınan və yenə alınmayan paylaşımları sayır (state.pn x, tk).
@@ -142,16 +142,6 @@ test("the retry's state diff is additive: the selector's copy of the entry keeps
   assert.ok(secen.instagram[X.id] && secen.hd[X.id], "Instagram yazısı və hadisə izi");
 });
 
-test("CLI tekrar: without the first attempt's result in the state it posts nothing and hands the networks to the next attempt", () => {
-  const d = fs.mkdtempSync(path.join(os.tmpdir(), "tekrar-cli-")), out = path.join(d, "out.txt");
-  const r = spawnSync(process.execPath, [path.join(root, ".github/scripts/sosial-video.cjs"), "tekrar", qovluq(), "instagram", String(PT), "1", path.join(d, "ferq.json")],
-    { cwd: root, env: { PATH: process.env.PATH, VIDEO_STATE: path.join(d, "state.json"), GITHUB_OUTPUT: out, ...ENV }, encoding: "utf8" });
-  assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stdout, /::warning::təkrar: ilk işin paylaşım nəticəsi \(pn \d+\) vəziyyətdə hələ yoxdur — bu cəhd keçir/);
-  assert.match(fs.readFileSync(out, "utf8"), /var=0\nugursuz=instagram\n/);
-  assert.ok(!fs.existsSync(path.join(d, "ferq.json")));
-});
-
 test("daily report: failed posts per network — first attempt, recovered by retry, failed again, skipped, not retried", () => {
   const t = Math.floor(NOW / 1000), state = { pn: {
     [t - 3600]: { n: ["facebook", "instagram"], tur: "xeber", x: ["instagram"], xe: { instagram: "server" }, tk: { instagram: { c: 1, ok: 1, t: t - 2700 } } },
@@ -166,20 +156,74 @@ test("daily report: failed posts per network — first attempt, recovered by ret
   assert.match(L, /\| instagram \| 3 \| 1 \| 1 ⚠ \| 1 \| 0 \| media: 500 server \|/);
 });
 
-test("workflow: the posting step hands failed networks to paylasim-tekrar.yml; the retry waits 15 min, runs one at a time per first run, at most twice", () => {
+
+// İkinci cəhdin planı «sonra göndər» modulu ilədir (video-sonra.cjs, #652; koordinator: ikinci mexanizm yoxdur): video-yeniden.yml
+// həmin şəbəkə üçün 15 dəqiqə gecikmə ilə, pt və cehd ilə; ən çox 2 cəhd, eyni cəhd ikinci dəfə dispatch olunmur.
+test("the plan: tekrarPlanla dispatches video-yeniden.yml for the failed network only, 15 min later, with pt and attempt; never the same attempt twice, never a third", async () => {
+  const env = { GITHUB_RUN_ID: "47000000001", GH_TOKEN: "t", GITHUB_REPOSITORY: "8ulduz/8ulduz" }, sorgu = [];
+  const f = async (url, o) => { sorgu.push({ url, body: JSON.parse(o.body) }); return { ok: true, status: 204 }; };
+  const st = SV.readState("/yoxdur", NOW), logs = [];
+  const r = await SV.tekrarPlanla({ state: st, x: X, nets: ["instagram"], pt: PT, cehd: 1, xeta: { instagram: "media: 500 server" }, env, fetch: f, log: s => logs.push(s), now: NOW });
+  assert.deepEqual(r.instagram, { plan: true, gecikme: 15 });
+  assert.equal(sorgu.length, 1);
+  assert.match(sorgu[0].url, /\/repos\/8ulduz\/8ulduz\/actions\/workflows\/video-yeniden\.yml\/dispatches$/);
+  assert.deepEqual(sorgu[0].body, { ref: "main", inputs: { run_id: "47000000001", sebeke: "instagram", gecikme_deq: "15", sonra: "true", pt: String(PT), cehd: "1" } });
+  const e = st.sg["47000000001:instagram"];
+  assert.deepEqual([e.pt, e.c, e.planC, e.e, e.title], [String(PT), 1, 1, "media: 500 server", X.title]);
+  // Eyni cəhd yenidən: dispatch yoxdur.
+  const r2 = await SV.tekrarPlanla({ state: st, x: X, nets: ["instagram"], pt: PT, cehd: 1, env, fetch: f, log: s => logs.push(s), now: NOW + 60e3 });
+  assert.ok(r2.instagram.yox && sorgu.length === 1, JSON.stringify(r2));
+  assert.ok(logs.some(s => /^instagram: 1-ci təkrar cəhd planlanmadı — FB\/IG: 1-ci cəhd artıq planlanıb/.test(s)), logs.join("\n"));
+  // İkinci cəhd (video-yeniden-in FB/IG işi planlayır) — gedir; üçüncü yoxdur.
+  const env2 = { ...env, GITHUB_RUN_ID: "47000000099", SONRA_RUN: "47000000001" };
+  assert.deepEqual((await SV.tekrarPlanla({ state: st, x: X, nets: ["instagram"], pt: PT, cehd: 2, env: env2, fetch: f, log: sus, now: SONRA })).instagram, { plan: true, gecikme: 15 });
+  assert.equal(sorgu[1].body.inputs.run_id, "47000000001", "video-yeniden-də iş — artefaktın işi (SONRA_RUN)");
+  assert.equal(sorgu[1].body.inputs.cehd, "2");
+  assert.ok((await SV.tekrarPlanla({ state: st, x: X, nets: ["instagram"], pt: PT, cehd: 3, env: env2, fetch: f, log: sus, now: SONRA })).instagram.yox);
+  assert.equal(sorgu.length, 2, "2 cəhddən sonra dispatch yoxdur");
+  // Söndürmə: VIDEO_SONRA=0.
+  assert.ok((await SV.tekrarPlanla({ state: SV.readState("/yoxdur", NOW), x: X, nets: ["facebook"], pt: PT, cehd: 1, env: { ...env, VIDEO_SONRA: "0" }, fetch: f, log: sus, now: NOW })).facebook.yox);
+  assert.equal(sorgu.length, 2);
+  // Növbə vəziyyətdə qalır (readState sg — 4 gün): ikinci dispatch-in qarşısını başqa işin vəziyyəti də alır.
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "sg-")), file = path.join(d, "state.json");
+  fs.writeFileSync(file, JSON.stringify(st));
+  assert.deepEqual(SV.readState(file, SONRA).sg, st.sg);
+  assert.deepEqual(SV.readState(file, NOW + 5 * 86400e3).sg, {});
+});
+
+test("CLI tekrar: without the first attempt's result in the state it posts nothing; the next attempt is planned only while attempts remain", () => {
+  const cli = cehd => {
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), "tekrar-cli-")), out = path.join(d, "out.txt");
+    const env = { PATH: process.env.PATH, VIDEO_STATE: path.join(d, "state.json"), GITHUB_OUTPUT: out, ...ENV };
+    const r = spawnSync(process.execPath, [path.join(root, ".github/scripts/sosial-video.cjs"), "tekrar", qovluq(), "instagram", String(PT), cehd, path.join(d, "ferq.json")], { cwd: root, env, encoding: "utf8" });
+    return { r, out: fs.readFileSync(out, "utf8"), ferq: fs.existsSync(path.join(d, "ferq.json")) };
+  };
+  const a = cli("1");
+  assert.equal(a.r.status, 0, a.r.stderr);
+  assert.match(a.r.stdout, /::warning::təkrar: ilk işin paylaşım nəticəsi \(pn \d+\) vəziyyətdə hələ yoxdur — bu cəhd keçir/);
+  assert.match(a.r.stdout, /instagram: 2-ci təkrar cəhd planlanmadı — iş nömrəsi yoxdur/, "iş nömrəsi olmadan (yerli) dispatch yoxdur; işdə — 2-ci cəhd");
+  assert.match(a.out, /^var=0\n$/);
+  assert.equal(a.ferq, false);
+  const b = cli("2");
+  assert.match(b.r.stdout, /::warning::təkrar: instagram — 2 cəhddən sonra da alınmadı/);
+  assert.doesNotMatch(b.r.stdout, /təkrar cəhd planlanmadı/, "üçüncü cəhd planlanmır");
+});
+
+test("workflow: «Paylaş» plans the retry through video-sonra.cjs (no own retry workflow); video-yeniden.yml's FB/IG job waits, runs «tekrar», ships the state diff", () => {
   const wf = fs.readFileSync(path.join(root, ".github/workflows/sosial-video.yml"), "utf8");
-  const plan = wf.slice(wf.indexOf("- name: Təkrar cəhdi planla"), wf.indexOf("- name: Nəzarətçini çağır"));
-  assert.match(plan, /if: \$\{\{ !cancelled\(\) && steps\.paylas\.outputs\.ugursuz != '' && github\.ref == 'refs\/heads\/main' && \(vars\.PAYLASIM_TEKRAR \|\| '1'\) != '0' \}\}/);
-  assert.match(plan, /gh workflow run paylasim-tekrar\.yml .*-f run="\$\{\{ github\.run_id \}\}" -f sebeke="\$UGURSUZ" -f pt="\$PT" -f cehd=1/);
-  assert.ok(wf.indexOf("- name: Təkrar cəhdi planla") > wf.indexOf("run: node .github/scripts/sosial-video.cjs paylas video-out"));
-  const y = fs.readFileSync(path.join(root, ".github/workflows/paylasim-tekrar.yml"), "utf8");
-  assert.match(y, /group: paylasim-tekrar-\$\{\{ inputs\.run \}\}\n  cancel-in-progress: false/);
-  assert.match(y, /if: github\.ref == 'refs\/heads\/main' && \(vars\.PAYLASIM_TEKRAR \|\| '1'\) != '0' && \(inputs\.cehd == '1' \|\| inputs\.cehd == '2'\)/);
-  assert.match(y, /GOZLE_S: \$\{\{ vars\.PAYLASIM_TEKRAR_S \|\| '900' \}\}\n        run: sleep "\$GOZLE_S"/);
-  assert.match(y, /run: node \.github\/scripts\/sosial-video\.cjs tekrar video-out "\$SEBEKE" "\$PT" "\$CEHD" video-durum\/ferq\.json/);
-  assert.match(y, /- name: İkinci cəhd\n        if: \$\{\{ !cancelled\(\) && inputs\.cehd == '1' && steps\.tekrar\.outputs\.ugursuz != '' \}\}/);
-  assert.match(y, /-f cehd=2\n/);
-  assert.match(y, /name: video-durum\n          path: video-durum\/ferq\.json/);
-  assert.match(y, /VIDEO_BLOK: '1'/, "nəzarətçinin blokları təkrarda da oxunur");
-  assert.ok(!/actions\/cache\/save/.test(y), "təkrar keşə yazmır");
+  assert.ok(!/Təkrar cəhdi planla|paylasim-tekrar\.yml/.test(wf), "ikinci mexanizm yoxdur");
+  assert.ok(!fs.existsSync(path.join(root, ".github/workflows/paylasim-tekrar.yml")));
+  assert.match(wf, /VIDEO_SONRA: \$\{\{ vars\.VIDEO_SONRA \}\}\n          GH_TOKEN: \$\{\{ github\.token \}\}\n        run: node \.github\/scripts\/sosial-video\.cjs paylas video-out/);
+  const y = fs.readFileSync(path.join(root, ".github/workflows/video-yeniden.yml"), "utf8"), meta = y.slice(y.indexOf("\n  meta:\n"));
+  assert.match(meta, /if: github\.ref == 'refs\/heads\/main' && \(inputs\.sebeke == 'facebook' \|\| inputs\.sebeke == 'instagram'\) && \(inputs\.cehd == '1' \|\| inputs\.cehd == '2'\)/);
+  assert.match(meta, /actions: write/);
+  assert.match(meta, /group: video-yeniden-meta-\$\{\{ inputs\.run_id \}\}\n      cancel-in-progress: false/);
+  assert.match(meta, /sleep \$\(\(d \* 60\)\)/);
+  assert.match(meta, /            \.github\/scripts\/video-sonra\.cjs\n/);
+  assert.match(meta, /run-id: \$\{\{ inputs\.run_id \}\}/);
+  assert.match(meta, /SONRA_RUN: \$\{\{ inputs\.run_id \}\}/);
+  assert.match(meta, /run: node \.github\/scripts\/sosial-video\.cjs tekrar video-out "\$SEBEKE" "\$PT" "\$CEHD" video-durum\/ferq\.json/);
+  assert.match(meta, /name: video-durum\n          path: video-durum\/ferq\.json/);
+  assert.match(meta, /VIDEO_BLOK: '1'/, "nəzarətçinin blokları təkrarda da oxunur");
+  assert.ok(!/actions\/cache\/save/.test(meta), "təkrar keşə yazmır");
 });

@@ -485,7 +485,7 @@ test("sosial-video: Instagram Reels — resumable upload, waits for FINISHED, ca
   assert.equal(dercId(m7), "558");
   const m6 = meta({ fail: { igUpload: 4 } });
   const r6 = await igRun(m6);
-  assert.deepEqual([r6.posted, r6.failed, r6.tekrarla], [[], ["instagram"], ["instagram"]], "yüklənmədi — 15 dəq sonra təkrar (paylasim-tekrar.yml)");
+  assert.deepEqual([r6.posted, r6.failed, r6.tekrarla], [[], ["instagram"], ["instagram"]], "yüklənmədi — 15 dəq sonra təkrar (video-sonra.cjs → video-yeniden.yml)");
   assert.equal(yukleme(m6), 4, "ən çox dörd cəhd");
   assert.ok(!m6.calls.some(c => /media_publish$/.test(c.url)), "yüklənməmiş konteyner dərc olunmur");
   const m9 = meta({ fail: { igUpload: 2 } });

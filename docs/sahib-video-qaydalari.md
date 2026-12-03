@@ -239,7 +239,7 @@ Sahibin Türkiyə videolarının sırası barədə sözü tapılmadı. Məsələ
 - **Test:** `tests/video-sahib.test.cjs`, `tests/sahib-paylasim.test.cjs`.
 - **Boşluq:**
   - Platformanın həddləri qalır: Facebook 24 saatda 30, TikTok 5 qaralama, YouTube kanal həddi ~10.
-  - Facebook və Instagram-a xəta ilə getməyən video 15 və 30 dəqiqə sonra yenidən göndərilir (`paylasim-tekrar.yml`, test `tests/paylasim-tekrar.test.cjs`). Gündəlik hesabatda şəbəkə üzrə sayğac var. TikTok və YouTube-da avtomatik ikinci cəhd yoxdur.
+  - Facebook və Instagram-a xəta ilə getməyən video 15 və 30 dəqiqə sonra yenidən göndərilir («sonra göndər» modulu `video-sonra.cjs` → `video-yeniden.yml` FB/IG işi, test `tests/paylasim-tekrar.test.cjs`). Gündəlik hesabatda şəbəkə üzrə sayğac var. TikTok və YouTube-da avtomatik ikinci cəhd yoxdur.
   - Nəzarətçi şəbəkələr arasındakı boşluğu yoxlamır.
 
 ### 21. Təzəlik — qismən
@@ -352,5 +352,5 @@ Sahibin Türkiyə videolarının sırası barədə sözü tapılmadı. Məsələ
 | 15a Türkiyə sırası | qayda tapılmadı | koordinatordan qaydanın mətni |
 | 17 AZ/dünya payı | dünya/X üçün tavan yoxdur; nəzarətçi yoxlamır | nəzarətçiyə hesabat sətri (blok yox) |
 | 18 Tempo | «çoxu 4» 5-ci yerlə aşılır; nəzarətçinin həddi 5-dir | koordinatorun qərarı: 5-ci yer qalsınmı |
-| 20 Bütün hesablar | FB/IG-də avtomatik təkrar və sayğac var (`paylasim-tekrar.yml`); TikTok və YouTube-da təkrar yoxdur | nəzarətçiyə şəbəkələr arası boşluq hesabatı |
+| 20 Bütün hesablar | FB/IG-də avtomatik təkrar və sayğac var (`video-sonra.cjs` → `video-yeniden.yml`); TikTok və YouTube-da təkrar yoxdur | nəzarətçiyə şəbəkələr arası boşluq hesabatı |
 | — Söndürmə açarları | beşi ötürülmür, sənəd başqa deyir | sənəd düzəlişi (bu PR) |

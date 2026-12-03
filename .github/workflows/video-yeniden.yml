@@ -213,3 +213,133 @@ jobs:
         with:
           path: .tiktok
           key: tiktok-state-${{ github.run_id }}-${{ github.run_attempt }}
+
+  # Facebook/Instagram: uğursuz şəbəkəyə ikinci cəhd (audit-sosial f; koordinator, 2026-12-03). «Paylaş» xəta ilə getməyən şəbəkəni
+  # video-sonra.cjs planla ilə buraya verir (gecikme_deq 15, pt — ilk paylaşımın pəncərə jurnalı açarı, cehd 1 və ya 2). Video yenidən
+  # hazırlanmır: ilk işin artefaktı. «sosial-video.cjs tekrar» yalnız həmin şəbəkəyə göndərir — vəziyyətdə yazısı varsa, platformanın öz
+  # siyahısında (platformaTekrar) varsa, Facebook növbəsi (fbNovbe) və ya nəzarətçinin bloku saxlayırsa göndərmir; alınmasa ikinci cəhdi
+  # özü planlayır (ən çox 2). Nəticə vəziyyətə «video-durum» fərqi kimi gedir (növbəti video seçən birləşdirir), keşə yazılmır.
+  meta:
+    if: github.ref == 'refs/heads/main' && (inputs.sebeke == 'facebook' || inputs.sebeke == 'instagram') && (inputs.cehd == '1' || inputs.cehd == '2')
+    runs-on: ubuntu-latest
+    timeout-minutes: 270
+    permissions:
+      contents: read
+      actions: write   # ilk işin artefaktı, ikinci cəhdin dispatch-i (video-sonra.cjs)
+    # Eyni ilk işin təkrarları ardıcıldır (eyni video iki dəfə getməsin).
+    concurrency:
+      group: video-yeniden-meta-${{ inputs.run_id }}
+      cancel-in-progress: false
+    steps:
+      - name: Gözlə (${{ inputs.gecikme_deq }} dəq)
+        env:
+          DEQ: ${{ inputs.gecikme_deq }}
+          SEBEKE: ${{ inputs.sebeke }}
+          CEHD: ${{ inputs.cehd }}
+        run: |
+          d="${DEQ:-0}"
+          case "$d" in ""|*[!0-9]*) echo "::error::gecikme_deq tam ədəd olmalıdır: $d"; exit 1;; esac
+          [ "$d" -le 240 ] || { echo "::error::gecikme_deq ən çox 240-dır: $d"; exit 1; }
+          echo "video-yeniden: $SEBEKE — $CEHD-ci təkrar cəhddən əvvəl $d dəqiqə gözləyirəm"
+          sleep $((d * 60))
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/scripts/social.cjs
+            .github/scripts/topics.cjs
+            .github/scripts/sosial-video.cjs
+            .github/scripts/video-blok.cjs
+            .github/scripts/paylasim-nezaret.cjs
+            .github/scripts/youtube.cjs
+            .github/scripts/video-tekrar.cjs
+            .github/scripts/video-ssenari.cjs
+            .github/scripts/video-qayda.cjs
+            .github/scripts/video-dil.cjs
+            .github/video-dil/
+            .github/scripts/video-xeber.cjs
+            .github/scripts/video-serhed.cjs
+            .github/scripts/video-hava.cjs
+            .github/scripts/video-maraqli.cjs
+            .github/scripts/video-arxiv.cjs
+            .github/scripts/video-menbe.cjs
+            .github/scripts/qadaga.cjs
+            .github/scripts/video-sekil.cjs
+            .github/scripts/video-dunya.cjs
+            .github/video-dunya.json
+            .github/scripts/video-kanal.cjs
+            .github/video-kanal.json
+            .github/video-hesablar.json
+            .github/scripts/video-hesab.cjs
+            .github/scripts/video-yazi.cjs
+            .github/scripts/gemini-say.cjs
+            .github/scripts/video-durum.cjs
+            .github/scripts/video-sonra.cjs
+            .github/scripts/video-x-isti.cjs
+            .github/x-isti-hesablar.json
+            .github/scripts/video-turkiye.cjs
+            .github/video-turkiye.json
+            .github/video-sahib.json
+            .github/scripts/video-ortuk.cjs
+            .github/scripts/video-futbol.cjs
+            .github/scripts/dil-yoxla.cjs
+            .github/dil/
+            assets/app.js
+            assets/content-policy.js
+          sparse-checkout-cone-mode: false
+      # Vəziyyət: video işlərinin keşi (yalnız oxunur — keşə seçən yazır). Təkrar əvvəl başqa işlərin fərqlərini birləşdirir.
+      - name: Videoların siyahısı
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .sosial-video
+          key: sosial-video-meta-${{ github.run_id }}
+          restore-keys: sosial-video-
+      - name: Videonu al (iş ${{ inputs.run_id }})
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: video-xeber
+          path: video-out
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Təkrar paylaş
+        id: tekrar
+        env:
+          SEBEKE: ${{ inputs.sebeke }}
+          PT: ${{ inputs.pt }}
+          CEHD: ${{ inputs.cehd }}
+          SONRA_RUN: ${{ inputs.run_id }}
+          EVENT: ${{ github.event_name }}
+          VIDEO_NOVBE: ${{ vars.VIDEO_NOVBE }}
+          VIDEO_SONRA: ${{ vars.VIDEO_SONRA }}
+          MARAQLI_VIDEO: ${{ vars.MARAQLI_VIDEO }}
+          VIDEO_MENBE: ${{ vars.VIDEO_MENBE }}
+          HESAB_FACEBOOK: ${{ vars.HESAB_FACEBOOK }}
+          HESAB_INSTAGRAM: ${{ vars.HESAB_INSTAGRAM }}
+          VIDEO_TEZLIK: ${{ vars.VIDEO_TEZLIK }}
+          FB_GUNDE: ${{ vars.FB_GUNDE }}
+          FB_ARA_MIN: ${{ vars.FB_ARA_MIN }}
+          FB_ZEIF_ARA_MIN: ${{ vars.FB_ZEIF_ARA_MIN }}
+          FB_HESAB_EHTIYAT: ${{ vars.FB_HESAB_EHTIYAT }}
+          IG_KVOTA_PAY: ${{ vars.IG_KVOTA_PAY }}
+          GERI_SAAT: ${{ vars.GERI_SAAT }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          INSTAGRAM: ${{ vars.INSTAGRAM }}
+          VIDEO_FACEBOOK: ${{ vars.VIDEO_FACEBOOK }}
+          VIDEO_INSTAGRAM: ${{ vars.VIDEO_INSTAGRAM }}
+          VIDEO_FB_SERH: ${{ vars.VIDEO_FB_SERH }}
+          VIDEO_IG_POLL_MS: ${{ vars.VIDEO_IG_POLL_MS }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
+          VIDEO_BLOK: '1'
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/sosial-video.cjs tekrar video-out "$SEBEKE" "$PT" "$CEHD" video-durum/ferq.json
+      - name: Vəziyyət fərqi (artefakt)
+        if: always() && steps.tekrar.outputs.var == '1'
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        continue-on-error: true
+        with:
+          name: video-durum
+          path: video-durum/ferq.json
+          retention-days: 2

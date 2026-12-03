@@ -12,7 +12,7 @@ const read = f => fs.readFileSync(path.join(root, f), "utf8");
 // Yalnız sosial-video.yml (bütün video yolları buradadır). ses-lugat.yml və video-arxiv.yml-də video-ssenari.cjs-in şərti require-ları
 // (gemini-say, video-yazi, video-arxiv) siyahıda yoxdur — onlar orada işlənmir; ayrıca yoxlanmalıdır.
 test("sparse checkout: every local require of a Node script shipped by sosial-video.yml is shipped too (transitively)", () => {
-  const wfs = ["sosial-video.yml", "paylasim-tekrar.yml"];
+  const wfs = ["sosial-video.yml", "video-yeniden.yml"];
   let yoxlanan = 0;
   for (const wf of wfs) {
     for (const m of read(`.github/workflows/${wf}`).matchAll(/sparse-checkout: \|\n([\s\S]*?)\n\s*sparse-checkout-cone-mode/g)) {

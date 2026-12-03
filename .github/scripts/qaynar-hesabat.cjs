@@ -201,7 +201,7 @@ function futbolSay(state, now) {
 }
 
 // Uğursuz paylaşım şəbəkə üzrə (koordinator, 2026-12-03), son 24 saat: pəncərə jurnalının x-i (ilk cəhddə xəta ilə alınmayan şəbəkə;
-// Facebook növbəsinin ötürməsi xəta deyil, buraya düşmür) və təkrar cəhdin nəticəsi (tk — paylasim-tekrar.yml, ən çox 2 cəhd).
+// Facebook növbəsinin ötürməsi xəta deyil, buraya düşmür) və təkrar cəhdin nəticəsi (tk — video-yeniden.yml FB/IG işi, video-sonra.cjs planlayır; ən çox 2 cəhd).
 function ugursuzSay(state, now) {
   const sec = now / 1000, by = {};
   for (const [k, o] of Object.entries(state.pn || {})) {

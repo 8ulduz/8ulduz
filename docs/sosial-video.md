@@ -256,8 +256,8 @@ Nəzarətçi (`paylasim-nezaret.yml`, `.github/scripts/paylasim-nezaret.cjs`) pa
 
 Video Facebook və ya Instagram-a xəta ilə getmədisə, həmin şəbəkəyə avtomatik yenidən göndərilir.
 
-- **Kim başladır.** «Paylaş» addımı uğursuz şəbəkələri `ugursuz` çıxışına yazır, ilk paylaşım anını isə `pt` çıxışına (pəncərə jurnalının açarı). «Təkrar cəhdi planla» addımı `paylasim-tekrar.yml`-i dispatch edir. Video işi bunu gözləmir, ona görə TikTok və YouTube gecikmir.
-- **Nə vaxt.** `PAYLASIM_TEKRAR_S` (900 s, yəni 15 dəqiqə) sonra. Alınmasa ikinci cəhd yenə 15 dəqiqə sonradır. Üçüncü cəhd yoxdur.
+- **Kim başladır.** «Paylaş» xəta ilə getməyən şəbəkəni «sonra göndər» moduluna verir (`video-sonra.cjs` `planla`; video-material, #652 — koordinator: ikinci mexanizm yoxdur). Modul `video-yeniden.yml`-i həmin şəbəkə üçün dispatch edir: `sebeke`, `gecikme_deq` 15, `pt` (ilk paylaşım anı, pəncərə jurnalının açarı), `cehd`. Video işi bunu gözləmir, ona görə TikTok və YouTube gecikmir.
+- **Nə vaxt.** 15 dəqiqə sonra `video-yeniden.yml`-in `meta` işi `sosial-video.cjs tekrar` işlədir. Alınmasa ikinci cəhdi özü planlayır, yenə 15 dəqiqə sonra. Üçüncü cəhd yoxdur: `planla` 2-dən sonra yazmır. Eyni cəhd ikinci dəfə dispatch olunmur (`state.sg`, açar «iş:şəbəkə»).
 - **Nə təkrarlanmır.**
   - Facebook növbəsinin ötürməsi (`fbNovbe`: 24 saatda 30 Reels, 25/40 dəqiqə ara). Bu xəta deyil.
   - Məhdudiyyət cavabı (`GERI_KOD`). Bu halda tezliyin sığortası işə düşür.
@@ -267,7 +267,7 @@ Video Facebook və ya Instagram-a xəta ilə getmədisə, həmin şəbəkəyə a
   - Təkrar əvvəlcə başqa işlərin vəziyyət fərqlərini birləşdirir, ilk işinkini də. İlk işin nəticəsi (`pn[pt]`) vəziyyətdə yoxdursa, bu cəhd keçir.
   - Vəziyyətdə şəbəkənin yazısı (`state[şəbəkə][id]`) varsa, göndərilmir.
   - Platformanın öz siyahısı (`platformaTekrar`) yükləmədən və dərcdən əvvəl oxunur. İlk cəhd xətaya baxmayaraq dərc olunubsa, orada görünür.
-  - Eyni ilk işin təkrarları ardıcıldır (`concurrency: paylasim-tekrar-<iş>`).
+  - Eyni ilk işin təkrarları ardıcıldır (`concurrency: video-yeniden-meta-<iş>`).
   - Nəzarətçinin blokları (`VIDEO_BLOK`) təkrarda da oxunur.
 - **Nəticə.** İlk cəhdin pəncərə jurnalı yazısına düşür, yeni yazı açılmır. Saatın sayı, Türkiyə payı və gecikmə videonu bir dəfə sayır.
   - `x`: ilk cəhddə alınmayan şəbəkə. `xe`: onun xətası.
@@ -275,7 +275,7 @@ Video Facebook və ya Instagram-a xəta ilə getmədisə, həmin şəbəkəyə a
   - Alınan şəbəkə `n`-ə əlavə olunur.
   - Nəticə vəziyyətə «video-durum» fərqi kimi gedir. Növbəti seçən onu birləşdirir, təkrar keşə yazmır.
 - **Sayğac.** Gündəlik hesabatda (`qaynar-hesabat.cjs` `ugursuzSay`) son 24 saat üzrə şəbəkə başına bunlar sayılır: ilk cəhddə alınmayan, təkrarla alınan, təkrarla da alınmayan, ötürülən, təkrarsız qalan və əsas səbəb.
-- **Söndürmək:** Variables `PAYLASIM_TEKRAR=0`.
+- **Söndürmək:** Variables `VIDEO_SONRA=0` («sonra göndər» modulu ilə birlikdə).
 - **Test:** `tests/paylasim-tekrar.test.cjs`.
 
 ## Seçim: bir hadisə, öz görüntü, gecə (sahibin qərarı, 2026-11-27)

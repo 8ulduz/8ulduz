@@ -802,18 +802,11 @@ jobs:
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}   # seçimdəki kimi (yoxsa paylaşma v27.0-da qalır)
           # Nəzarətçinin blokları paylaşmadan dərhal əvvəl təzə oxunur (video-blok.cjs).
           VIDEO_BLOK: '1'
+          # Uğursuz şəbəkəyə ikinci cəhd (koordinator, 2026-12-03 — f): «sonra göndər» modulu (video-sonra.cjs) video-yeniden.yml-i həmin
+          # şəbəkə üçün 15 dəqiqə sonra dispatch edir (ən çox 2 cəhd; fbNovbe ötürməsi, məhdudiyyət cavabı, görünməyən dərc — yox). VIDEO_SONRA=0 söndürür.
+          VIDEO_SONRA: ${{ vars.VIDEO_SONRA }}
           GH_TOKEN: ${{ github.token }}
         run: node .github/scripts/sosial-video.cjs paylas video-out
-      # Uğursuz şəbəkəyə avtomatik təkrar (koordinator, 2026-12-03): xəta ilə getməyən şəbəkə (Facebook növbəsinin ötürməsi və məhdudiyyət
-      # cavabı yox) paylasim-tekrar.yml-ə — 15 dəqiqə sonra yalnız ona, ən çox 2 dəfə. Bu iş gözləmir: TikTok və YouTube gecikmir.
-      - name: Təkrar cəhdi planla
-        if: ${{ !cancelled() && steps.paylas.outputs.ugursuz != '' && github.ref == 'refs/heads/main' && (vars.PAYLASIM_TEKRAR || '1') != '0' }}
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          UGURSUZ: ${{ steps.paylas.outputs.ugursuz }}
-          PT: ${{ steps.paylas.outputs.pt }}
-        run: gh workflow run paylasim-tekrar.yml -R "${{ github.repository }}" --ref main -f run="${{ github.run_id }}" -f sebeke="$UGURSUZ" -f pt="$PT" -f cehd=1 || echo "::warning::təkrar cəhd planlanmadı — $UGURSUZ"
       # Paylaşım nəzarətçisi (paylasim-nezaret.yml) paylaşımdan dərhal sonra: hesablara çıxan postları platformanın özündən yoxlayır.
       - name: Nəzarətçini çağır
         if: steps.paylas.outcome == 'success' && github.ref == 'refs/heads/main'
