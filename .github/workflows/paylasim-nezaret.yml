@@ -69,6 +69,16 @@ jobs:
           path: .nezaret
           key: paylasim-nezaret-${{ github.run_id }}
           restore-keys: paylasim-nezaret-
+      # Video işlərinin vəziyyəti (yalnız oxunur, keşə yazılmır): «Video getmir» issue-su yoxlanmayan namizədləri (state.gc) səbəb kimi
+      # göstərsin — Gemini düşəndə namizədlər gözləyir (koordinator, 2026-12-03).
+      - name: Video işlərinin vəziyyəti
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .sosial-video
+          key: sosial-video-nezaret-${{ github.run_id }}
+          restore-keys: sosial-video-
       # Ubuntu güzgüsü bəzən çox yavaşdır (ölçü işi 46953286215: 11 dəqiqə). 4 dəqiqədən çox çəksə iş kadr izisiz davam edir.
       - name: ffmpeg
         if: github.event_name != 'pull_request'
