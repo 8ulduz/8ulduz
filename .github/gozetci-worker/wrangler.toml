@@ -20,6 +20,17 @@ ILISIK_MIN = "75"            # yeniləmə işi bundan çox «gedir»sə ilişib 
 WATCHDOG_ILISIK_MIN = "30"   # nəzarətçi işi üçün eyni (watchdog.yml-in həddi 12 dəq)
 NOVBE_MIN = "15"             # növbədə bundan çox qalan iş ilişib
 TOKEN_GUN = "30"             # tokenin bitməsinə bundan az qalıbsa sahibə xəbərdarlıq
+# DNS keçidi (GitHub tam dayananda sayt ehtiyat serverə; worker.js dnsAddim). Söndürülüb: DNS_KECID = "1" + CF_API_TOKEN + CF_ZONE_ID +
+# EHTIYAT_URL + KV olanda işləyir. Keçid 3 ardıcıl pis yoxlamadan (~15 dəq), qayıdış 6 ardıcıl yaxşı yoxlamadan (~30 dəq), gündə ən çoxu 3.
+DNS_KECID = "0"
+DNS_AD = "8ulduz.az"
+EHTIYAT_IP = "46.225.217.90"
+EHTIYAT_URL = "http://ehtiyat.8ulduz.az"   # ehtiyatın öz status.json-u (Worker IP-yə sorğu göndərə bilmir — ad lazımdır)
+DNS_N_KECID = "3"
+DNS_N_QAYIT = "6"
+DNS_QAYIT_YAS = "5"
+DNS_GUNLUK_MAX = "3"
+# CF_ZONE_ID = "<8ulduz.az zonasının ID-si>"   # panel: 8ulduz.az → Overview → API → Zone ID (sirr deyil)
 
 # Vəziyyət (KV, pulsuz; gündə ~300 yazı, pulsuz hədd 1000): son yoxlamanın vaxtı (GitHub-dakı nəzarətçi onu oxuyur — qarşılıqlı
 # nəzarət), dayanmanın başlanğıcı və bərpanın təsdiqi, tokenin gündəlik yoxlaması. Panel: Storage & Databases → KV → Create «gozetci»;
@@ -33,3 +44,4 @@ TOKEN_GUN = "30"             # tokenin bitməsinə bundan az qalıbsa sahibə x�
 #   GH_DISPATCH_TOKEN  — fine-grained token: yalnız 8ulduz/8ulduz, yalnız «Actions: Read and write». Yoxdursa yalnız xəbərdarlıq.
 #   TELEGRAM_BOT_TOKEN — istəyə bağlı: sahibə mesaj üçün (saytın botu ola bilər).
 #   SAHIB_TELEGRAM     — istəyə bağlı: sahibin Telegram chat nömrəsi (GitHub Variables-dakı SAHIB_TELEGRAM ilə eyni).
+#   CF_API_TOKEN       — DNS keçidi üçün: Cloudflare API tokeni, yalnız 8ulduz.az zonası, yalnız «Zone → DNS → Edit».

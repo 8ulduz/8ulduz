@@ -91,3 +91,27 @@ Worker → **Settings** → **Triggers** → cron-u silin, və ya Worker-i silin
 - Hər iki mənbə 5 dəqiqəyə qədər köhnə məlumat verə bilər. Ona görə hədd 15 dəqiqədir, dayanma ən geci ~20 dəqiqəyə bilinir.
 - GitHub tam dayananda işi başlatmaq mümkün olmaya bilər. Mesaj yenə gedir, bərpa isə təzə nəşr görüləndə təsdiqlənir.
 - İki mənbə də oxunmasa, gözətçi zəncirləri iş siyahısına görə yoxlayır və xəbərdarlıq edir.
+
+## DNS keçidi: GitHub tam dayananda sayt ehtiyat serverə keçir (söndürülüb)
+
+Ehtiyat server (Hetzner, `46.225.217.90`) GitHub-dan asılı deyil. Onun öz yeniləyicisi xəbəri dəqiqədə bir yeniləyir, qırmızı xətt filtri eynidir. DNS keçidi qoşulubsa, gözətçi bunları edir:
+
+- **Keçid.** GitHub-dakı lent (live budağı və sayt) 15 dəqiqədən köhnədirsə və ya oxunmursa, ehtiyatın lenti isə təzədirsə, ardıcıl **3 yoxlamadan** (~15 dəqiqə) sonra 8ulduz.az-ın DNS qeydini ehtiyatın IP-sinə çevirir. Ehtiyat köhnədirsə, keçid olmur.
+- **Qayıdış.** Daha uzun sabitlik lazımdır: GitHub-dakı lent ardıcıl **6 yoxlama** (~30 dəqiqə) ərzində 5 dəqiqədən təzə olmalıdır. Bir pis yoxlama sayğacı sıfırlayır. Əvvəlki qeydlər olduğu kimi qaytarılır.
+- **Gündəlik hədd.** Gündə ən çoxu **3 keçid**. Həddə çatanda keçid olmur, sizə yazılır. Qayıdışa hədd yoxdur.
+- **Hər keçiddə** sizə Telegram mesajı gedir. Sayt ehtiyatdadırsa, GitHub-da «[sağlamlıq] Sayt ehtiyat serverdədir» issue-su açıqdır, qayıdışda özü bağlanır. Issue-nu GitHub-dakı nəzarətçi status ünvanından açır, çünki Worker-in tokeni issue yaza bilmir.
+- **Tələsik geri qaytarmaq.** Cloudflare → 8ulduz.az → DNS → `8ulduz.az` qeydini əvvəlki dəyərinə qaytarın (GitHub Pages: `185.199.108.153`, `.109.153`, `.110.153`, `.111.153`), sonra Worker-də `DNS_KECID`-i `0` edin.
+
+## Sahibin işləri (bir dəfə; hamısı bir siyahıda)
+
+1. **GitHub tokeni:** yuxarıdakı 1-ci addım. Fine-grained, yalnız `8ulduz/8ulduz`, yalnız «Actions: Read and write». Worker-də Secret `GH_DISPATCH_TOKEN`.
+2. **Worker, KV və cədvəl:** 2–5-ci addımlar. KV `gozetci` → bağlama adı `GOZETCI`; cron `*/5 * * * *`.
+3. **GitHub dəyişəni `GOZETCI_URL`:** 6-cı addım, Worker-in workers.dev ünvanı.
+4. **Cloudflare DNS tokeni** (yalnız DNS keçidi üçün): Cloudflare → sağ yuxarıda profil → **API Tokens** → **Create Token** → **Edit zone DNS** şablonu.
+   - **Zone Resources:** Include → Specific zone → `8ulduz.az`.
+   - Yaradın və tokeni Worker-də Secret `CF_API_TOKEN` kimi əlavə edin.
+   - Zone ID: 8ulduz.az → **Overview** → sağda **API** → **Zone ID**. Worker-də Text `CF_ZONE_ID` kimi əlavə edin.
+5. **`ehtiyat.8ulduz.az` qeydi:** Cloudflare → 8ulduz.az → **DNS** → **Add record** → Type `A`, Name `ehtiyat`, IPv4 `46.225.217.90`, **Proxy: DNS only** (boz bulud).
+   - Ehtiyat serverdə Caddy bu adı qəbul etməlidir: `http://ehtiyat.8ulduz.az` yalnız `/data/*`-ı verir. Bu, server dəyişikliyidir, sizin icazənizlə edilir.
+   - Worker IP-yə birbaşa sorğu göndərə bilmir, ona görə ehtiyatın təzəliyi bu addan oxunur.
+6. **DNS keçidini qoşmaq:** yuxarıdakılar hazır olandan sonra Worker-də Text `DNS_KECID` = `1`.

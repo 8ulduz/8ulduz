@@ -9,7 +9,8 @@ const NOW = Date.parse("2026-12-03T10:00:00Z"), DEQ = 60e3, GUN = 24 * 60 * DEQ;
 const cavab = (status, j, h = {}) => ({ ok: status < 300, status, json: async () => j, headers: { get: k => h[k.toLowerCase()] ?? null } });
 const ago = (m, now = NOW) => new Date(now - m * DEQ).toISOString();
 // raw/sayt: { checked, attempted } dəqiqə əvvəl; xeta: HTTP kodu; "atir": şəbəkə xətası.
-function dunya({ raw = { checked: 2 }, sayt = { checked: 2 }, actions = "operational", insident = null, runs = {}, token = { status: 200, bitir: "2027-12-01 00:00:00 UTC" }, now = NOW } = {}) {
+function dunya({ raw = { checked: 2 }, sayt = { checked: 2 }, actions = "operational", insident = null, runs = {}, token = { status: 200, bitir: "2027-12-01 00:00:00 UTC" }, now = NOW, ehtiyat = { checked: 1 }, cf = [] } = {}) {
+  let nid = 0;
   const log = [];
   const st = s => (s === "atir" ? null : typeof s === "number" ? cavab(s, {}) : cavab(200, { checkedAt: s.checked == null ? undefined : ago(s.checked, now), attemptedAt: ago(s.attempted ?? s.checked ?? 0, now) }));
   const f = async (u, o = {}) => {
@@ -23,6 +24,17 @@ function dunya({ raw = { checked: 2 }, sayt = { checked: 2 }, actions = "operati
     if (/\/actions\/runs\/\d+\/cancel$/.test(u)) return cavab(202, null);
     if (u.endsWith("/dispatches")) { assert.deepEqual(JSON.parse(o.body), { ref: "main" }); return cavab(204, null); }
     if (u.endsWith("/actions/workflows?per_page=1")) return cavab(token.status, {}, token.bitir ? { "github-authentication-token-expiration": token.bitir } : {});
+    if (u.startsWith("http://ehtiyat.8ulduz.az/data/status.json?m=")) { const r = st(ehtiyat); if (!r) throw new Error("ehtiyat"); return r; }
+    const z = u.match(/^https:\/\/api\.cloudflare\.com\/client\/v4\/zones\/Z1\/dns_records(\/[a-z0-9]+)?(\?.*)?$/);
+    if (z) {
+      assert.equal(o.headers.authorization, "Bearer CF");
+      if (cf === "xeta") return cavab(500, { success: false, errors: [{ message: "internal" }] });
+      const id = z[1]?.slice(1), m2 = o.method || "GET", ok = cavab(200, { success: true, result: {} });
+      if (m2 === "GET") return cavab(200, { success: true, result: cf.map(x => ({ ...x, name: "8ulduz.az" })).concat([{ id: "mx", type: "MX", name: "8ulduz.az", content: "mail" }]) });
+      if (m2 === "PATCH") { Object.assign(cf.find(x => x.id === id), JSON.parse(o.body)); return ok; }
+      if (m2 === "POST") { cf.push({ id: `n${nid++}`, ...JSON.parse(o.body) }); return ok; }
+      if (m2 === "DELETE") { cf.splice(cf.findIndex(x => x.id === id), 1); return ok; }
+    }
     if (u.startsWith("https://api.telegram.org/botTG/sendMessage")) { log.push(`TG ${JSON.parse(o.body).text}`); return cavab(200, { ok: true }); }
     throw new Error(`gözlənilməz: ${u}`);
   };
@@ -207,4 +219,81 @@ test("gözətçi: wrangler.toml — cron every 5 minutes, no site route, secrets
   assert.match(t, /ILISIK_MIN = "75"/);
   const d = fs.readFileSync(path.join(__dirname, "../docs/gozetci-worker.md"), "utf8");
   for (const s of ["Fine-grained", "Only select repositories", "Actions", "Read and write", "GH_DISPATCH_TOKEN", "*/5 * * * *", "workers.dev", "GOZETCI", "GOZETCI_URL", "checkedAt", "Gözətçi susur"]) assert.ok(d.includes(s), s);
+});
+
+// --- DNS keçidi (koordinator, 2026-12-03): N ardıcıl yoxlama, histerezis, gündəlik hədd, hər keçiddə Telegram ---------------------------
+const DNS_ENV = { ...ENV, DNS_KECID: "1", CF_API_TOKEN: "CF", CF_ZONE_ID: "Z1", EHTIYAT_URL: "http://ehtiyat.8ulduz.az" };
+const GITHUB_IP = ["185.199.108.153", "185.199.109.153", "185.199.110.153", "185.199.111.153"];
+const pagesQeydleri = () => GITHUB_IP.map((ip, i) => ({ id: `a${i}`, type: "A", content: ip, proxied: false, ttl: 1 }));
+
+test("DNS keçidi: off unless configured and backed by KV — no Cloudflare request", async () => {
+  const W = await load();
+  let w = dunya({ raw: { checked: 40 }, sayt: { checked: 40 } });
+  let r = await W.yoxla({ env: { ...ENV, GOZETCI: kv(TOKEN_TEZE) }, f: w.f, now: NOW });
+  assert.equal(r.dns.aktiv, false);
+  w = dunya({ raw: { checked: 40 }, sayt: { checked: 40 } });
+  r = await W.yoxla({ env: DNS_ENV, f: w.f, now: NOW });
+  assert.match(r.dns.sebeb, /KV \(GOZETCI\) yoxdur/);
+  assert.ok(!w.log.some(l => l.includes("cloudflare")));
+});
+
+test("DNS keçidi: three bad checks in a row with a fresh standby move the record to the standby; a stale standby never takes the site", async () => {
+  const W = await load(), K = kv(TOKEN_TEZE), env = { ...DNS_ENV, GOZETCI: K }, cf = pagesQeydleri();
+  const pis = (now, o = {}) => dunya({ raw: { checked: 20 }, sayt: { checked: 20 }, cf, now, ...o });
+  // Ehtiyat köhnədirsə sayğac artmır.
+  let r = await W.yoxla({ env, f: pis(NOW, { ehtiyat: { checked: 30 } }).f, now: NOW });
+  assert.equal(r.dns.pis, 0);
+  for (let i = 1; i <= 2; i++) { r = await W.yoxla({ env, f: pis(NOW + i * 5 * DEQ).f, now: NOW + i * 5 * DEQ }); assert.equal(r.dns.pis, i); }
+  assert.equal(cf.length, 4, "iki yoxlama — hələ keçid yoxdur");
+  const w = pis(NOW + 15 * DEQ);
+  r = await W.yoxla({ env, f: w.f, now: NOW + 15 * DEQ });
+  assert.equal(r.dns.kecid, "ehtiyat");
+  assert.deepEqual(cf.map(x => [x.type, x.content, x.proxied]), [["A", "46.225.217.90", false]], "bir A qeydi, qalanları silinib");
+  assert.deepEqual(K.oxu().dns.orijinal.map(x => x.content), GITHUB_IP, "əvvəlki qeydlər KV-də");
+  assert.match(w.tg(), /^TG 🔁 8ulduz\.az ehtiyat serverə keçirildi \(DNS → 46\.225\.217\.90\): GitHub-dakı lent 20 dəqiqədir yenilənmir, ehtiyatın lenti 1 dəqiqə əvvəl yenilənib\. GitHub 30 dəqiqə sabit olanda/);
+  // Ehtiyatda: «8ulduz.az» ehtiyatın özüdür — GitHub-un dayanması live budağından görünür, zəncir bərpası davam edir.
+  const w2 = dunya({ raw: { checked: 25 }, sayt: { checked: 1 }, cf, now: NOW + 20 * DEQ });
+  r = await W.yoxla({ env, f: w2.f, now: NOW + 20 * DEQ });
+  assert.equal(r.dayanib, true, "sayt (ehtiyat) təzədir, amma GitHub dayanıb");
+  assert.equal(r.dns.hal, "ehtiyat");
+  const j = await (await W.statusCavab(env, { f: dunya({ cf, now: NOW + 21 * DEQ }).f, now: NOW + 21 * DEQ })).json();
+  assert.equal(j.dns.hal, "ehtiyat");
+  assert.equal(j.dns.kecidler24, 1);
+});
+
+test("DNS keçidi: the way back needs a longer calm — six good checks in a row; one bad check starts the count again; the originals return", async () => {
+  const W = await load(), cf = [{ id: "e1", type: "A", content: "46.225.217.90", proxied: false, ttl: 1 }];
+  const K = kv({ ...TOKEN_TEZE, dns: { hal: "ehtiyat", pis: 0, yaxsi: 0, sonKecid: ago(60), kecidler: [ago(60)], orijinal: GITHUB_IP.map(ip => ({ type: "A", content: ip, proxied: false, ttl: 1 })) } });
+  const env = { ...DNS_ENV, GOZETCI: K };
+  let t = NOW, r;
+  const yoxla = async raw => { t += 5 * DEQ; const w = dunya({ raw: { checked: raw }, sayt: { checked: 1 }, cf, now: t }); r = await W.yoxla({ env, f: w.f, now: t }); return w; };
+  for (let i = 1; i <= 5; i++) { await yoxla(2); assert.equal(r.dns.yaxsi, i); }
+  await yoxla(8);
+  assert.equal(r.dns.yaxsi, 0, "5 dəqiqədən köhnə nəşr — sayğac sıfırlanır");
+  for (let i = 1; i <= 5; i++) await yoxla(1);
+  assert.equal(cf.length, 1, "hələ ehtiyatdadır");
+  const w = await yoxla(1);
+  assert.equal(r.dns.kecid, "github");
+  assert.deepEqual(cf.map(x => x.content).sort(), [...GITHUB_IP].sort());
+  assert.match(w.tg(), /🔁 8ulduz\.az GitHub-a qaytarıldı: lent 6 yoxlamadır sabitdir \(son nəşr 1 dəq əvvəl\); sayt 120 dəqiqə ehtiyat serverdə idi/);
+  assert.equal(K.oxu().dns.hal, "github");
+});
+
+test("DNS keçidi: at most three switches a day — the fourth is refused and the owner told once an hour; a Cloudflare error is told, nothing changes", async () => {
+  const W = await load(), cf = pagesQeydleri();
+  const K = kv({ ...TOKEN_TEZE, dns: { hal: "github", pis: 2, yaxsi: 0, kecidler: [ago(600), ago(300), ago(100)] } });
+  const env = { ...DNS_ENV, GOZETCI: K };
+  let w = dunya({ raw: { checked: 20 }, sayt: { checked: 20 }, cf });
+  let r = await W.yoxla({ env, f: w.f, now: NOW });
+  assert.equal(r.dns.hal, "github");
+  assert.equal(cf.length, 4);
+  assert.match(w.tg(), /⛔ 8ulduz\.az: GitHub 3 yoxlamadır dayanıb, amma DNS keçidi son 24 saatda 3 dəfə olub \(hədd 3\)/);
+  w = dunya({ raw: { checked: 25 }, sayt: { checked: 25 }, cf });
+  await W.yoxla({ env, f: w.f, now: NOW + 5 * DEQ });
+  assert.ok(!w.tg().includes("⛔"), "saatda bir");
+  const K2 = kv({ ...TOKEN_TEZE, dns: { hal: "github", pis: 2, yaxsi: 0, kecidler: [] } });
+  w = dunya({ raw: { checked: 20 }, sayt: { checked: 20 }, cf: "xeta" });
+  r = await W.yoxla({ env: { ...DNS_ENV, GOZETCI: K2 }, f: w.f, now: NOW });
+  assert.equal(r.dns.hal, "github");
+  assert.match(w.tg(), /DNS keçidi alınmadı — DNS siyahısı: HTTP 500 \(internal\)/);
 });

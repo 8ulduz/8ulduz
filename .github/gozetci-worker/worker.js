@@ -60,7 +60,7 @@ export async function lent(env, f, now) {
     statusOxu(c, f, `${c.SAYT}/data/status.json?m=${m}`)]);
   const yas = t => (t == null ? null : Math.max(0, Math.floor((now - t) / DEQ)));
   const t = [raw.t, sayt.t].filter(x => x != null).sort((a, b) => b - a)[0] ?? null;
-  return { yas: yas(t), sonNesr: t, raw: { yas: yas(raw.t), sebeb: raw.sebeb || "" }, sayt: { yas: yas(sayt.t), sebeb: sayt.sebeb || "" } };
+  return { yas: yas(t), sonNesr: t, rawT: raw.t, raw: { yas: yas(raw.t), sebeb: raw.sebeb || "" }, sayt: { yas: yas(sayt.t), sebeb: sayt.sebeb || "" } };
 }
 
 // GitHub Actions-ın vəziyyəti (yalnız kontekst): { actions, insident } və ya null.
@@ -153,7 +153,9 @@ async function telegram(c, f, text) {
 export async function yoxla({ env = {}, f = fetch, now = Date.now(), quru = false } = {}) {
   const c = cfg(env), stale = ed(c, "STALE_MIN"), cron = ed(c, "CRON_MIN");
   const v = quru ? null : await oxuV(env);
-  const L = await lent(env, f, now);
+  let L = await lent(env, f, now);
+  // Sayt ehtiyat serverdədirsə (DNS keçidi) «8ulduz.az» ehtiyatın özüdür: GitHub-un lenti yalnız live budağından bilinir.
+  if (v?.dns?.hal === "ehtiyat") L = { ...L, yas: L.raw.yas, sonNesr: L.rawT ?? null };
   const dayanib = L.yas != null && L.yas >= stale, oxunmur = L.yas == null;
   const saytGeri = L.raw.yas != null && L.sayt.yas != null && L.sayt.yas - L.raw.yas >= stale;
   const out = { yas: L.yas, raw: L.raw, sayt: L.sayt, dayanib, oxunmur, saytGeri, github: null, baslat: null, berpa: null, token: null, mesaj: false };
@@ -201,11 +203,94 @@ export async function yoxla({ env = {}, f = fetch, now = Date.now(), quru = fals
     if (v) v.token = { ...t, t: iso(t.t) };
     if (t.sebeb) setirler.push(`⚠️ 8ulduz.az gözətçisi: ${t.sebeb}. Yeni token: docs/gozetci-worker.md, 1-ci addım.`);
   }
+  // DNS keçidi (dnsAddim): yalnız DNS_KECID=1, CF_API_TOKEN, CF_ZONE_ID, EHTIYAT_URL və KV olanda; yoxdursa heç nə etmir.
+  if (!quru) { out.dns = await dnsAddim(env, f, now, v, L); if (out.dns.mesaj) setirler.unshift(out.dns.mesaj); }
   if (!quru && setirler.filter(Boolean).length) {
     out.mesaj = await telegram(c, f, [...setirler, "Worker 5 dəqiqədən bir yoxlayır; xəbərdarlıq saatda bir təkrarlanır."].filter(Boolean).join("\n"));
   }
   if (v) { v.sonYoxlama = iso(now); await yazV(env, v); }
   return out;
+}
+
+// --- DNS keçidi (koordinator, 2026-12-03; Hetzner hesabatı: Load Balancing pullu olduğu üçün o yox) -------------------------------------
+// GitHub tam dayananda sayt ehtiyat serverə (Hetzner, 8ulduz-standby: dəqiqədə bir öz yeniləyicisi) keçir: Cloudflare API ilə 8ulduz.az-ın
+// qeydi ehtiyatın IP-sinə çevrilir, GitHub sabitləşəndə geri qaytarılır. Qaydalar:
+//   - Keçid: GitHub pisdir (live budağı da, sayt da STALE_MIN-dən köhnədir və ya oxunmur) VƏ ehtiyat təzədir (EHTIYAT_URL/data/status.json
+//     checkedAt < STALE_MIN) — DNS_N_KECID (3) ardıcıl yoxlama, yəni ~15 dəqiqə. Ehtiyat köhnədirsə keçid yoxdur (köhnə sayt verməyək).
+//   - Qayıdış (histerezis — daha uzun sabitlik): live budağı DNS_QAYIT_YAS (5) dəqiqədən təzədir — DNS_N_QAYIT (6) ardıcıl yoxlama, ~30 dəq.
+//     Qeyd çevrilmişkən «8ulduz.az» ehtiyatın özüdür, ona görə GitHub-un sağlamlığı yalnız live budağından bilinir.
+//   - Gündə ən çoxu DNS_GUNLUK_MAX (3) keçid ehtiyata (son 24 saat); həddə çatanda keçid yoxdur, sahibə yazılır. Qayıdış həmişə olar.
+//   - Hər keçiddə sahibə Telegram; status ünvanında «dns» — GitHub-dakı nəzarətçi (gozetci-yoxla.cjs) ondan «[sağlamlıq] Sayt ehtiyat
+//     serverdədir» issue-sunu açır və qayıdışda bağlayır (Worker-in tokeni issue yaza bilmir — yalnız Actions).
+//   - Əvvəlki qeydlər KV-də saxlanır (dns.orijinal) və qayıdışda olduğu kimi qaytarılır; KV yoxdursa keçid edilmir.
+const GITHUB_PAGES_A = ["185.199.108.153", "185.199.109.153", "185.199.110.153", "185.199.111.153"];
+const DNS_VARS = { DNS_AD: "8ulduz.az", EHTIYAT_IP: "46.225.217.90", DNS_N_KECID: "3", DNS_N_QAYIT: "6", DNS_QAYIT_YAS: "5", DNS_GUNLUK_MAX: "3" };
+const cf = (c, f, yol, init = {}) => al(c, f, `https://api.cloudflare.com/client/v4/zones/${c.CF_ZONE_ID}/dns_records${yol}`, { ...init,
+  headers: { authorization: `Bearer ${c.CF_API_TOKEN}`, "content-type": "application/json" } });
+async function cfOk(r, ne) {
+  const j = await json(r);
+  if (!r.ok || j?.success === false) throw new Error(`${ne}: HTTP ${r.status}${j?.errors?.[0]?.message ? ` (${String(j.errors[0].message).slice(0, 80)})` : ""}`);
+  return j?.result;
+}
+export async function dnsQeydler(c, f) {
+  const res = await cfOk(await cf(c, f, `?name=${encodeURIComponent(c.DNS_AD)}&per_page=50`), "DNS siyahısı");
+  return (res || []).filter(x => x?.name === c.DNS_AD && ["A", "AAAA", "CNAME"].includes(x.type));
+}
+const ehtiyatdadir = (c, q) => q.length === 1 && q[0].type === "A" && q[0].content === c.EHTIYAT_IP;
+// Qeydləri hedef siyahısına çevirir: birincini PATCH (boşluq olmasın), artıqlarını silir, çatmayanları yaradır.
+async function dnsYaz(c, f, cari, hedef) {
+  const ad = c.DNS_AD;
+  for (let i = 0; i < Math.max(cari.length, hedef.length); i++) {
+    const h = hedef[i], q = cari[i];
+    if (h && q) await cfOk(await cf(c, f, `/${q.id}`, { method: "PATCH", body: JSON.stringify({ type: h.type, name: ad, content: h.content, proxied: h.proxied, ttl: h.ttl || 1 }) }), "DNS dəyişməsi");
+    else if (h) await cfOk(await cf(c, f, "", { method: "POST", body: JSON.stringify({ type: h.type, name: ad, content: h.content, proxied: h.proxied, ttl: h.ttl || 1 }) }), "DNS yaradılması");
+    else await cfOk(await cf(c, f, `/${q.id}`, { method: "DELETE" }), "DNS silinməsi");
+  }
+}
+export async function dnsAddim(env, f, now, v, L) {
+  const c = { ...DNS_VARS, ...cfg(env) }, stale = ed(c, "STALE_MIN");
+  if (c.DNS_KECID !== "1" || !c.CF_API_TOKEN || !c.CF_ZONE_ID || !c.EHTIYAT_URL) return { aktiv: false, sebeb: "DNS keçidi qurulmayıb (DNS_KECID, CF_API_TOKEN, CF_ZONE_ID, EHTIYAT_URL)" };
+  if (!v) return { aktiv: false, sebeb: "KV (GOZETCI) yoxdur — əvvəlki qeydləri saxlamaq olmur, DNS keçidi edilmir" };
+  const d = v.dns = v.dns || { hal: "github", pis: 0, yaxsi: 0, kecidler: [] };
+  d.kecidler = (d.kecidler || []).filter(t => now - Date.parse(t) < GUN);
+  const eh = await statusOxu(c, f, `${c.EHTIYAT_URL}/data/status.json?m=${Math.floor(now / DEQ)}`);
+  const ehYas = eh.t == null ? null : Math.floor((now - eh.t) / DEQ), ehTeze = ehYas != null && ehYas < stale;
+  const out = { aktiv: true, hal: d.hal, ehtiyatYasiDeq: ehYas, ehtiyatQeyd: eh.sebeb || undefined, mesaj: "" };
+  try {
+    if (d.hal !== "ehtiyat") {
+      const pis = (L.raw.yas == null || L.raw.yas >= stale) && (L.sayt.yas == null || L.sayt.yas >= stale);
+      d.pis = pis && ehTeze ? (d.pis || 0) + 1 : 0;
+      out.pis = d.pis;
+      if (d.pis < ed(c, "DNS_N_KECID")) return out;
+      if (d.kecidler.length >= ed(c, "DNS_GUNLUK_MAX")) {
+        out.mesaj = d.hedd === iso(now).slice(0, 13) ? "" : `⛔ 8ulduz.az: GitHub ${d.pis} yoxlamadır dayanıb, amma DNS keçidi son 24 saatda ${d.kecidler.length} dəfə olub (hədd ${c.DNS_GUNLUK_MAX}) — sayt ehtiyata keçirilmir.`;
+        d.hedd = iso(now).slice(0, 13);   // saatda bir xəbərdarlıq
+        return out;
+      }
+      const cari = await dnsQeydler(c, f);
+      if (!ehtiyatdadir(c, cari)) {
+        d.orijinal = cari.map(x => ({ type: x.type, content: x.content, proxied: Boolean(x.proxied), ttl: x.ttl || 1 }));
+        await dnsYaz(c, f, cari, [{ type: "A", content: c.EHTIYAT_IP, proxied: Boolean(cari[0]?.proxied), ttl: cari[0]?.ttl || 1 }]);
+      }
+      Object.assign(d, { hal: "ehtiyat", pis: 0, yaxsi: 0, sonKecid: iso(now) });
+      d.kecidler.push(iso(now));
+      Object.assign(out, { hal: "ehtiyat", kecid: "ehtiyat", mesaj: `🔁 8ulduz.az ehtiyat serverə keçirildi (DNS → ${c.EHTIYAT_IP}): GitHub-dakı lent ${L.raw.yas ?? "?"} dəqiqədir yenilənmir, ehtiyatın lenti ${ehYas} dəqiqə əvvəl yenilənib. GitHub ${ed(c, "DNS_N_QAYIT") * ed(c, "CRON_MIN")} dəqiqə sabit olanda sayt özü geri qayıdacaq.` });
+      return out;
+    }
+    const yaxsi = L.raw.yas != null && L.raw.yas < ed(c, "DNS_QAYIT_YAS");
+    d.yaxsi = yaxsi ? (d.yaxsi || 0) + 1 : 0;
+    out.yaxsi = d.yaxsi;
+    if (d.yaxsi < ed(c, "DNS_N_QAYIT")) return out;
+    const cari = await dnsQeydler(c, f);
+    const hedef = d.orijinal?.length ? d.orijinal : GITHUB_PAGES_A.map(ip => ({ type: "A", content: ip, proxied: Boolean(cari[0]?.proxied), ttl: 1 }));
+    await dnsYaz(c, f, cari, hedef);
+    const deq = d.sonKecid ? Math.floor((now - Date.parse(d.sonKecid)) / DEQ) : null;
+    Object.assign(d, { hal: "github", pis: 0, yaxsi: 0, sonQayit: iso(now) });
+    Object.assign(out, { hal: "github", kecid: "github", mesaj: `🔁 8ulduz.az GitHub-a qaytarıldı: lent ${ed(c, "DNS_N_QAYIT")} yoxlamadır sabitdir (son nəşr ${L.raw.yas} dəq əvvəl)${deq != null ? `; sayt ${deq} dəqiqə ehtiyat serverdə idi` : ""}.` });
+    return out;
+  } catch (e) {
+    return { ...out, xeta: qisa(e), mesaj: `⚠️ 8ulduz.az gözətçisi: DNS keçidi alınmadı — ${qisa(e)}.` };
+  }
 }
 
 // Status ünvanı: GitHub-dakı nəzarətçi (gozetci-yoxla.cjs) «sonYoxlama»-nı oxuyur. «token» yalnız real yoxlamanın nəticəsidir: KV-də son
@@ -223,7 +308,9 @@ export async function statusCavab(env, { f = fetch, now = Date.now() } = {}) {
     raw: r.raw, sayt: r.sayt, github: r.github || undefined, token: tok?.ok === true, tokenBitir: tok?.bitir || undefined,
     tokenGunQalir: tok?.gunQalir ?? undefined, tokenQeyd: tok?.sebeb || undefined, telegram: Boolean(env?.TELEGRAM_BOT_TOKEN && env?.SAHIB_TELEGRAM),
     kv: Boolean(env?.GOZETCI), sonYoxlama: v?.sonYoxlama || null, sonYoxlamaYasiDeq: son ? Math.floor((now - son) / DEQ) : null,
-    dayanma: v?.dayanma || undefined, berpa: v?.berpa || undefined }, null, 1),
+    dayanma: v?.dayanma || undefined, berpa: v?.berpa || undefined,
+    dns: v?.dns ? { aktiv: true, hal: v.dns.hal, sonKecid: v.dns.sonKecid, sonQayit: v.dns.sonQayit, kecidler24: (v.dns.kecidler || []).filter(t => now - Date.parse(t) < GUN).length }
+      : { aktiv: false } }, null, 1),
   { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 }
 
