@@ -2384,6 +2384,17 @@ z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli 
 - **Premyer Liqa — kadr sualı.** X kadr sualına bənd əlavə olundu: qol toplusunda hadisə oyunun özüdür.
 - **Premyer Liqa — danışıq.** Elementdə `"danisiq": false` var: səs şərhçinindir. Danışığın yazısı və tərcüməsi işlənmir, ona görə «danışan görünmür» və «Makkann», «qolur» kimi rədd səbəbləri aradan qalxır. Mətn bizim izahımızdır: kadrdakı 9 qol, oyunçuların klubları ilə. İkinci cümlə kadrdandır, səs orijinal qalır.
 
+**Sahibin icazəsi: Muş və Qarlı küçə** (sahib, 2026-12-03: «uşaq niyə buraxılmır?»). Hər ikisi Decision-un azyaşlı sualında 0,46–0,50 bal alıb rədd olunmuşdu (sərhəd 0,45). Səhnələr zərərsizdir: avtosalonun qarşısında ailə şəkil çəkdirir, insanlar qartopu oynayır.
+- **Sərhəd.** `video-sahib.json`-da `"sahibIcaze": true` olan elementdə Decision-un azyaşlı sərhədi 0,60-dır (`qadaga.cjs SAHIB_USAQ_HEDD`). Bu, kadr yoxlamasında (`xHazirla` → `QADAGA_SAHIB_ICAZE=1`) və son qapıda keçərlidir; son qapı elementi faylın özündən oxuyur (`sahibIcazesi`).
+- **Dəyişməyənlər.** 0,60-dan yuxarı bal yenə rədd olunur. Çılpaqlıq həddi eynidir. Gemini-nin kadr hökmü (`usaq_zorakiliq`, `cilpaq`, `qan`) eynidir. Avtomatik seçimdə qapı əvvəlki kimidir.
+- **Növbə.** Muşun `dayan`-ı silindi, hər ikisi `tekrar` ilə növbəyə qaytarıldı.
+
+**Türkiyənin sırası** (sahib, 2026-12-03: «türkiyə videoları az olmalıdır axı və ilk də olmalı deyil. əsas azərbaycan deyilmi»; `sosial-video.cjs turkiyeSira`).
+- **Qayda.** Bakı gününün ilk videosu Türkiyə ola bilməz. İki Türkiyə videosu arasında ən azı bir Azərbaycan videosu olmalıdır. Yoxlanan budur: bu gün son Türkiyə videosundan sonra (o yoxdursa günün əvvəlindən) paylaşılan və ya seçilib nəticəsi gözlənən videolarda ən azı bir Azərbaycan videosu olmalıdır.
+- **Azərbaycan videosu.** Türkiyə haqqında olmayan xəbər və kanal videosudur. Hava, dünya, X və hesab videoları sayılmır.
+- **Hansı yollar.** Bütün avtomatik yollar `ortukluSec` (turkiyeRedd) və Gemini-dən əvvəlki ucuz yoxlama ilə yoxlanır. Sahibin növbəsi Türkiyə elementini (`tr: true`) sıra gələnə qədər seçmir, başqa elementi götürür. Sonrakı qapıda sıra rəddi gözləmə sayılır, cəhd sayılmır.
+- **Pay.** Gündəlik hədd (2) qalır, Muş Türkiyə payına sayılır. Əl ilə seçim (`VIDEO_XEBER`) əvvəlki kimi paya da, sıraya da düşmür.
+
 ### Gemini qənaəti (koordinator, 2026-11-30; sahib: «Instagrama çalış 4 video getsin saatda»)
 
 Hədəf gündə 64 videodur (08:00–24:00). Əsas modelin pulsuz payı isə gündə 500 sorğudur.

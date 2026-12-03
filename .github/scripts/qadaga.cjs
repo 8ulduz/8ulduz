@@ -19,7 +19,24 @@ const SEBEB = {
   usaq: "kadrda azyaşlıya zorakılıq, istismar və ya alçaldıcı/təhlükəli vəziyyət görünür (Decision)",
   cilpaq: "kadrda çılpaqlıq, alt paltarı, cinsi xarakterli poza/hərəkət və ya intim səhnə görünür (Decision)",
 };
-const hedd = (k, env) => { const v = Number(env?.[k === "usaq" ? "QADAGA_USAQ" : "QADAGA_CILPAQ"]); return v > 0 && v < HEDD[k] ? v : HEDD[k]; };
+// Sahibin icazəsi (sahib, 2026-12-03: «uşaq niyə buraxılmır?» — Muş: ailə avtosalon qarşısında şəkil çəkdirir, Qarlı küçə: qartopu
+// oynayan insanlar; Decision balları 0,46–0,50): yalnız .github/video-sahib.json-da «sahibIcaze»: true olan elementdə azyaşlı sualının
+// sərhədi SAHIB_USAQ_HEDD-dir (QADAGA_SAHIB_ICAZE=1 — xHazirla və son qapı elementin özündən yazır). Bundan yuxarı bal yenə rədd;
+// çılpaqlıq həddi və Gemini-nin kadr hökmü (usaq_zorakiliq, cilpaq, qan) dəyişmir; avtomatik seçimdə qapı eynidir.
+const SAHIB_USAQ_HEDD = 0.6;
+const hedd = (k, env) => {
+  const v = Number(env?.[k === "usaq" ? "QADAGA_USAQ" : "QADAGA_CILPAQ"]);
+  if (v > 0 && v < HEDD[k]) return v;
+  return k === "usaq" && env?.QADAGA_SAHIB_ICAZE === "1" ? SAHIB_USAQ_HEDD : HEDD[k];
+};
+// xeber.json → sahibin icazəsi varmı: element video-sahib.json-da (fayl) «sahibIcaze»: true olmalıdır — xeber.json-un öz sözü yetmir.
+function sahibIcazesi(x, items = null) {
+  const id = String(x?.sahibId || x?.sahib || "");
+  if (!/^\d{5,25}$/.test(id)) return false;
+  let list = items;
+  if (!list) try { list = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", "video-sahib.json"), "utf8")).items || []; } catch { list = []; }
+  return list.some(it => String(it?.id) === id && it.sahibIcaze === true);
+}
 
 // Bir şəkil → { usaq, cilpaq } (bal 0–1) və ya null (cavab yoxdur). b: jpeg (Buffer və ya base64).
 async function bal(b, { env = process.env, fetch: f = globalThis.fetch, cehd = 2 } = {}) {
@@ -52,4 +69,4 @@ async function sekiller(jpgs, { env = process.env, fetch: f = globalThis.fetch, 
   return { ok: true, max, ballar, cavabsiz: ballar.length - cavab.length };
 }
 
-module.exports = { DECISION, SUAL, HEDD, hedd, bal, sekiller };
+module.exports = { DECISION, SUAL, HEDD, SAHIB_USAQ_HEDD, hedd, sahibIcazesi, bal, sekiller };

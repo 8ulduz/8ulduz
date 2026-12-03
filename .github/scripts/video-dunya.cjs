@@ -874,7 +874,8 @@ function sahibOxu(file = SAHIB) {
   try { const j = JSON.parse(fs.readFileSync(file, "utf8")); return (Array.isArray(j?.items) ? j.items : []).filter(x => x && /^\d{5,25}$/.test(String(x.id || ""))); } catch { return []; }
 }
 // Növbəti element → { item, qalan, sebeb } (item yoxdursa sebeb: niyə). maxS — montajın bütöv göstərdiyi ən uzun klip (s).
-function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59 } = {}) {
+// trSira: Türkiyənin sırası deyil (sosial-video.cjs turkiyeSira — səbəb) — Türkiyə elementi (tr: true) bu dəfə seçilmir.
+function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59, trSira = "" } = {}) {
   const sq = state?.sq || {}, sec = now / 1000, gun = bakuGun(now), giris = it => sahibGiris(state, it.id, items);
   // Növbədə qeydi olan element yalnız s ilə «getdi»dir (seçim xv-ni də yazır — o, paylaşım deyil); qeydi yoxdursa — əvvəlki kimi xv.
   const getdi = it => { const e = giris(it); return e.tk || Object.keys(e).length ? Boolean(e.s) : Boolean(state?.xv?.[xId(it.id)]); };
@@ -891,6 +892,7 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59 } = {}) {
     if (it.dayan) { sebebler.push(`${it.id}: dayandırılıb — ${it.dayan}`); continue; }
     if (Number(it.dur) > maxS) { sebebler.push(`${it.id}: klip ${it.dur} s — montaj bütöv ${maxS} s göstərir`); continue; }
     if (e.tr === gun) { sebebler.push(`${it.id}: Türkiyə payı bu gün dolub`); continue; }
+    if (trSira && it.tr === true) { sebebler.push(`${it.id}: Türkiyə sırası — ${trSira}`); continue; }
     if ((e.n || e.gec) && sec - Number(e.t) < SAHIB_ARA_DEQ * 60) { sebebler.push(`${it.id}: ${e.gec && !e.n ? "müvəqqəti xəta" : `${e.n}-ci cəhd`} ${Math.round((sec - e.t) / 60)} dəq əvvəl alınmadı`); continue; }
     if (sonMovzu && String(it.movzu || "") === sonMovzu) { sebebler.push(`${it.id}: mövzu «${sonMovzu}» — dalbadal getmir`); continue; }
     return { item: it, qalan: acik.length, sebeb: "" };
@@ -931,6 +933,9 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
   }
   // Sahibin növbəsi: element öz sahələri və öz izahı ilə (siyahıdakının yerinə); klipin köhnə rədd izi oxunmur — qapılar yenidən qərar verir.
   if (sahib) { items = [sahibReels(sahib), ...items.filter(x => String(x?.id) !== String(sahib.id))]; yalniz = String(sahib.id); env = { ...env, VIDEO_IZ: "0" }; }
+  // Sahibin icazəsi (qadaga.cjs SAHIB_USAQ_HEDD; sahib, 2026-12-03): yalnız faylda «sahibIcaze»: true olan element — Decision-un azyaşlı
+  // sərhədi 0,60; Gemini-nin kadr hökmü və qalan qapılar dəyişmir.
+  if (sahib && require("./qadaga.cjs").sahibIcazesi({ sahibId: sahib.id })) { env = { ...env, QADAGA_SAHIB_ICAZE: "1" }; log(`X videosu: sahibin icazəli elementi (${sahib.id}) — Decision-un azyaşlı sərhədi ${require("./qadaga.cjs").SAHIB_USAQ_HEDD}, qalan qapılar eynidir`); }
   const yid = xYalniz(yalniz);
   // Bütöv klip (koordinator, 2026-12-01: «kəsmə yoxdur, sahibin qaydası «axıradək»dir»): sahibin seçimi — növbə və əl ilə X. Danışığın yazısı,
   // tərcümə və kadr yoxlaması bütün pəncərəyə (M.TAM_PENCERE_S, 120 s) baxır; montaj xeber.json «tam»-ı oxuyur (audit-sosial #595).

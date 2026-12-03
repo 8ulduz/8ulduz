@@ -29,8 +29,8 @@ test("cheap check before Gemini (world): when the Turkey cap is full, the Turkis
   assert.deepEqual(gordu[0], ["https://tv.example/v/oslo"], logs.join(" | "));
   assert.ok(logs.some(s => /^dünya videosu: 1 namizəd Gemini-dən əvvəl ötürülür — mətn yazılmır \(Türkiyə payı: bu gün 1 Türkiyə videosu \(hədd 1; ikincisi yalnız qaynar/.test(s)), logs.join(" | "));
   assert.ok(!Object.keys(st.skip || {}).some(k => /sabah/.test(k)), "ötürülən namizəd skip-ə düşmür — pay sabah açılır");
-  // Pay boşdur: Türkiyə namizədi də Gemini-yə gedir.
-  st = SV.readState("/yoxdur", NOW);
+  // Pay boşdur (bu gün Azərbaycan videosu gedib — Türkiyənin sırası, turkiyeSira): Türkiyə namizədi də Gemini-yə gedir.
+  st = SV.readState("/yoxdur", NOW); st.pn = { [Math.floor(NOW / 1000) - 600]: { n: ["instagram"], tur: "xeber" } };
   await VD.hazirla({ now: NOW, state: st, env, fetch: async () => ({ ok: false }), policy: () => false, dir: tmp(), log: () => {}, file, deps, evvelRedd: SV.evvelReddOf(st, NOW, env) });
   assert.equal(gordu[1].length, 2);
   // Hamısı ötürülürsə Gemini heç soruşulmur.
