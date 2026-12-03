@@ -144,3 +144,39 @@ test("workflows: the posting jobs only read; a secretless job writes the package
   assert.ok(tk.includes("uses: ./.github/workflows/tiktok.yml"));
   for (const f of ["izle.yml", "tiktok.yml", "video-yeniden.yml"]) assert.ok(read(`.github/workflows/${f}`).includes(".github/scripts/veziyyet.cjs\n"), `${f}: sparse-checkout`);
 });
+
+// Açar dəyişəndə (koordinator, 2026-12-03): bot tokeni və ya client secret yenilənib — köhnə paket açılmır. Sakit keçmir: ::warning::,
+// bərpa keşdən (yoxdursa boş), növbəti paket yeni açarla yazılır.
+test("veziyyet CLI: a changed key is said out loud — restore falls back to the cache, export writes with the new key", () => {
+  const { d, work, cli, push } = repo();
+  const fayl = path.join(work, ".izle", "state.json");
+  push("izle-veziyyet", { "izle.json": JSON.stringify(V.paket({ subs: { a: [1], b: [1], c: [1], d: [1] } }, "kohne-token", "izle", Date.now())) });
+  fs.mkdirSync(path.dirname(fayl), { recursive: true });
+  fs.writeFileSync(fayl, JSON.stringify({ subs: { a: [1], b: [1] } }));
+  const env = { ACAR_ENV: "BOT", BOT: "yeni-token" };
+  let out = cli(["berpa", "izle", ".izle/state.json", "izle-veziyyet"], env);
+  assert.match(out, /::warning::veziyyet izle: budaqdakı paket bu açarla açılmır — açar \(BOT\) dəyişib; keşdən bərpa olunur, növbəti paket yeni açarla yazılacaq/);
+  assert.match(out, /veziyyet izle: keş/);
+  assert.equal(Object.keys(JSON.parse(fs.readFileSync(fayl, "utf8")).subs).length, 2, "keşdəki siyahı qalır");
+  out = cli(["ixrac", "izle", ".izle/state.json", "paket", "izle-veziyyet"], env);
+  assert.match(out, /::warning::veziyyet izle: budaqdakı köhnə paket bu açarla açılmır — açar \(BOT\) dəyişib; yeni paket yeni açarla yazılır/);
+  const p = JSON.parse(fs.readFileSync(path.join(work, "paket", "izle.json"), "utf8"));
+  assert.ok(V.ac(p, "yeni-token", "izle") && !V.ac(p, "kohne-token", "izle"), "yeni açarla");
+  fs.rmSync(fayl);
+  out = cli(["berpa", "izle", ".izle/state.json", "izle-veziyyet"], env);
+  assert.match(out, /açar \(BOT\) dəyişib; keş də yoxdur, boş başlayır/);
+  out = cli(["berpa", "izle", ".izle/state.json", "izle-veziyyet"], { ACAR_ENV: "BOT", BOT: "kohne-token" });
+  assert.doesNotMatch(out, /::warning::/, "açar dəyişməyibsə xəbərdarlıq yoxdur");
+  fs.rmSync(d, { recursive: true, force: true });
+});
+
+// «Sonra göndər» (#652, video-sonra.cjs): növbə TikTok/YouTube vəziyyətinin içində (state.sg) saxlanır — paket bütün faylı aparır,
+// budaqdan bərpada növbə itmir (video-yeniden.yml da budaqdan bərpa edir).
+test("veziyyet: the TikTok state goes whole — the «sonra göndər» queue (sg) survives the branch round trip", () => {
+  const state = { auth: "şifrəli-zəncir", posted: { v1: 1 }, sg: { v2: { t: 1, sebeb: "ritm" } }, _x: 1 };
+  const p = V.paket(state, "client-secret", "tiktok", 5);
+  assert.deepEqual(V.ac(p, "client-secret", "tiktok").state, state);
+  assert.equal(V.tesdiq("tiktok", state, { auth: "x" }).ok, true);
+  const yeniden = fs.readFileSync(path.join(root, ".github/workflows/video-yeniden.yml"), "utf8");
+  assert.ok(yeniden.includes("veziyyet.cjs berpa tiktok .tiktok/state.json tiktok-veziyyet"), "video-yeniden budaqdan bərpa edir");
+});
