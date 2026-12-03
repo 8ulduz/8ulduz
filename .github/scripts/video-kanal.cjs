@@ -519,7 +519,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
       const k = await (deps.kadrYoxla || kadrYoxla)(x, { dir, env, fetch: f, log, deps });
       if (k.dayan) {
         fs.rmSync(path.join(dir, M.FAYL), { force: true });
-        if (k.gec) { log(`kanal videosu: ${k.dayan} — bu dövrədə kanal videosu yoxdur`); return null; }
+        if (k.gec) { M.gecYaz(state, c.id, now); log(`kanal videosu: ${k.dayan} — yoxlanmamış video getmir, namizəd ${M.GEC_DEQ} dəq sonra yenidən`); return null; }
         (state.skip ||= {})[c.id] = t; log(`kanal videosu: ötürülür (kadr: ${k.dayan}) — ${c.link}`); continue;
       }
       log(`kanal videosu: ${c.m.ad} (${AD[p]})${el ? " — əl ilə seçim" : ""} — ${c.baxis} baxış${ist ? `, istiqamət ${ist.ad}` : ""} → ${s.title}`);

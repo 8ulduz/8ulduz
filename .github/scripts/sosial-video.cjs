@@ -1632,7 +1632,7 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
         else { sil(mv); mv = null; futbolRedd = q; (state.fq ||= {})[got.a.id] = { t: Math.floor(now / 1000), title: S.clean(got.a.title).slice(0, 120), hesab: mac.yazi, n: q.n, var: q.var, klip: q.klip }; }
       }
       const yoxla = m => kadrYoxla({ title: got.a.title, text: sc?.text || got.text, source: got.a.source, menbeVideo: m, futbol: Boolean(m?.futbol) }, { dir, env, fetch: f, log })
-        .catch(e => ({ kecdi: String(e?.message || e).slice(0, 160) }));
+        .catch(e => ({ gec: String(e?.message || e).slice(0, 160) }));
       let k = mv ? await yoxla(mv) : {};
       // Klip başlığın dediyini göstərmir: eyni hadisənin başqa mənbəsinin klipi (hadisə qrupu — alts); tapılmasa video yoxdur.
       if (k.uygunsuz && !only) {
@@ -1640,14 +1640,16 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
         const diger = await menbe(got.a, got.page, { env, fetch: f, log, dir, hamisi: 4 }).catch(() => []);
         for (const m of (Array.isArray(diger) ? diger : []).filter(m => m?.url !== mv.url)) {
           const k2 = await yoxla(m);
-          if (k2.dayan) { log(`mənbə videosu: ${m.kredit} — ${k2.dayan}`); fs.rmSync(path.join(dir, m.file), { force: true }); continue; }
+          if (k2.dayan || k2.gec) { log(`mənbə videosu: ${m.kredit} — ${k2.dayan || `kadrlar yoxlanmadı (${k2.gec})`}`); fs.rmSync(path.join(dir, m.file), { force: true }); continue; }
           sil(mv); mv = m; k = k2;
           log(`mənbə videosu: başlığa uyğun klip — ${m.kredit}`);
           break;
         }
         for (const m of Array.isArray(diger) ? diger : []) if (m !== mv) fs.rmSync(path.join(dir, m.file), { force: true });
       }
-      if (k.kecdi) log(`mənbə videosu: kadrlar yoxlanmadı (${k.kecdi}) — video gedir`);
+      // Yoxlanmadı (ehtiyat zənciri də cavab vermədi): video getmir, namizəd 45 dəq gözləyir (MV.gecYaz) — cəhd sayılmır, atılmır.
+      if (k.gec && !only) { sil(mv); MV.gecYaz(state, got.a.id, now); log(`mənbə videosu: kadrlar yoxlanmadı (${k.gec}) — yoxlanmamış video getmir, namizəd ${MV.GEC_DEQ} dəq sonra yenidən — ${S.clean(got.a.title)}`); got = null; continue; }
+      if (k.gec) { sil(mv); log(`mənbə videosu: kadrlar yoxlanmadı (${k.gec}) — əl ilə seçimdə də yoxlanmamış video getmir`); return { dur: true }; }
       if (k.dayan) { sil(mv); log(`mənbə videosu: götürülmür — ${k.dayan}`); mv = null; }
       // İdman oyunu (sahib, 2026-11-27: «Beşiktaşın oyunundan … videoda arxada stadion top və s göstərilir — bunun yerinə həmin oyundan
       // kadrlar göstərilməlidir»): oyunun öz kadrı (mənbə videosu, Telegram pəncərəsi də) yoxdursa bank klipi ilə video olmur. Belə

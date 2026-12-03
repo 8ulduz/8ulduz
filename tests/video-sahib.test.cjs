@@ -194,7 +194,7 @@ test("owner's picks are whole clips: tam: true in xeber.json, speech transcribed
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tam-")), arg = [];
   const kadrlar = (f, o) => { arg.push(o); return []; };
   const x = { metn: "paylasim", text: "Bir. İki.", gorunti: true, kadrCumle: true, tam: true, menbeVideo: { file: "menbe.mp4" } };
-  assert.deepEqual(await VD.xKadrYoxla(x, { dir, env: { GEMINI_API_KEY: "g" }, log: () => {}, deps: { kadrlar } }), { kecdi: "kadr yoxdur" });
+  assert.deepEqual(await VD.xKadrYoxla(x, { dir, env: { GEMINI_API_KEY: "g" }, log: () => {}, deps: { kadrlar } }), { gec: "kadr yoxdur" });
   await VD.xKadrYoxla({ ...x, tam: undefined }, { dir, env: { GEMINI_API_KEY: "g" }, log: () => {}, deps: { kadrlar } });
   assert.deepEqual(arg, [{ tam: true }, undefined]);
   // Danışığın yazısı və tərcümə pəncərəsi: yaz YAZI_SANIYE = pəncərə; 59 s-dən sonrakı hissə də tərcüməyə düşür.

@@ -96,12 +96,15 @@ async function withOutput(fn) {
   try { return await fn(dir); } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
 }
 const ENV = { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", MARAQLI_VIDEO: "0", X_VIDEO: "0", DUNYA_VIDEO: "0", TELEGRAM_VIDEO: "0", INSTAGRAM_VIDEO: "0" };
+// Kadr yoxlaması (MV.kadrYoxla) bu testlərin mövzusu deyil (ayrıca: tests/video-qayda.test.cjs): yoxlanmamış video getmədiyi üçün
+// (koordinator, 2026-12-03) mənbə videosunun kadrları burada «təmiz» sayılır.
+const KADR_OK = async () => ({ ok: true });
 
 test("qaynar: in sec a hot event with the source's own file goes 5 minutes after the last video (no gap), with its signal times in xeber.json; without a file it waits", async () => {
   const a = hadise("c1");
   await withOutput(async dir => {
     const st = SV.readState("/yoxdur", NOW), logs = []; st._last = NOW / 1000 - 5 * 60;
-    const x = await SV.sec({ articles: [a], env: ENV, now: NOW, state: st, fetch: net([a], { [a.sourceUrl]: "https://cdn.apa.az/v/c1.mp4" }), cats: [], dir, log: s => logs.push(s) });
+    const x = await SV.sec({ articles: [a], env: ENV, now: NOW, state: st, fetch: net([a], { [a.sourceUrl]: "https://cdn.apa.az/v/c1.mp4" }), kadr: KADR_OK, cats: [], dir, log: s => logs.push(s) });
     assert.equal(x?.id, a.id, logs.join("\n"));
     assert.ok(x.menbeVideo && x.yalnizReal, "yalnız real kadr");
     assert.equal(x.qaynar.ilk, a.publishedAt.replace("+00:00", ".000Z").replace(/\.000\.000Z$/, ".000Z"));

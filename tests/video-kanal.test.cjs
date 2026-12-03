@@ -585,7 +585,7 @@ test("kanal: the frame check stops a video with another outlet's big title block
 
 // İş 45960946624 (2026-11-27, 07:47 UTC): kanal Baku.es-in Reels-ini seçdi, ayrıca «Kanal: kadrları yoxla» addımı onu rədd etdi («başqa saytın
 // başlıq bloku»), iş qırmızı oldu, 30 dəqiqəlik pəncərə boş qaldı. İndi yoxlama seçimin içindədir: rədd olunan video bir də sınanmır, növbəti götürülür.
-test("kanal: the frame check runs inside the pick — a refused reel is skipped for good and the next one is taken; unchecked (Gemini down) gives no kanal video this round and burns nothing", async () => {
+test("kanal: the frame check runs inside the pick — a refused reel is skipped for good and the next one is taken; unchecked (Gemini down) gives no kanal video and the candidate waits 45 minutes (not burnt)", async () => {
   const file = cfgFile({ instagram: [{ ad: "Baku.ws", hesab: "baku.ws_official", fayl: true, yoxlama: "sınaq" }] });
   const ig = { "baku.ws_official": { business_discovery: { username: "baku.ws_official", followers_count: 900000, media: { data: [reel("1801"), reel("1806", { view_count: 1000 })] } } } };
   const env = { ...ENV, TELEGRAM_VIDEO: "0", FB_PAGE_TOKEN: "EAAsinaqTOKEN1234567890", IG_USER_ID: "17841400000000000" };
@@ -606,12 +606,13 @@ test("kanal: the frame check runs inside the pick — a refused reel is skipped 
   const s2 = SV.readState("/yoxdur", NOW);
   assert.equal(await K.hazirla({ now: NOW, state: s2, env, fetch: net({ ig, yaz: yaz(() => ({ yazi: false, qan: false, cilpaq: true })) }), policy, dir: tmp(), log: () => {}, file, deps: { indir: indir([]), kadrlar } }), null);
   assert.equal(Object.keys(s2.skip).filter(k => [reel("1801"), reel("1806")].some(r => K.igNamized(r, { hesab: "baku.ws_official" }).id === k)).length, 2);
-  // Kadrları yoxlamaq olmur (Gemini kadr sorğusuna cavab vermir): kanal videosu yoxdur, heç nə «yanmır», fayl silinir.
+  // Kadrları yoxlamaq olmur (Gemini kadr sorğusuna cavab vermir): yoxlanmamış video getmir, fayl silinir; namizəd atılmır — 45 dəqiqə
+  // gözləyir, cəhd sayılmır (koordinator, 2026-12-03; M.gecYaz).
   const s3 = SV.readState("/yoxdur", NOW), d3 = tmp(), l3 = [];
   assert.equal(await K.hazirla({ now: NOW, state: s3, env, fetch: net({ ig, yaz: p => (/kadrı var/.test(p) ? null : QUTAB) }), policy, dir: d3, log: s => l3.push(s), file, deps: { indir: indir([]), kadrlar } }), null);
-  assert.deepEqual(Object.keys(s3.skip).filter(k => k === K.igNamized(reel("1801"), { hesab: "baku.ws_official" }).id), []);
+  assert.deepEqual(s3.skip, { [K.igNamized(reel("1801"), { hesab: "baku.ws_official" }).id]: Math.floor(NOW / 1000) - 3 * 86400 + 45 * 60 }, "yalnız ilk namizəd, 45 dəqiqəlik");
   assert.ok(!fs.existsSync(path.join(d3, M.FAYL)));
-  assert.ok(l3.some(s => /Gemini cavab vermir — kadrlar yoxlanmadı — bu dövrədə kanal videosu yoxdur/.test(s)), l3.join(" | "));
+  assert.ok(l3.some(s => /kanal videosu: Gemini cavab vermir — kadrlar yoxlanmadı — yoxlanmamış video getmir, namizəd 45 dəq sonra yenidən/.test(s)), l3.join(" | "));
 });
 
 test("kanal: the workflow ships the module and the list, passes the switches and our key to the pick step (documented), and installs ffmpeg before the pick (frames are checked inside it)", () => {
