@@ -75,6 +75,8 @@ on:
       - tests/fixtures/ortuk-proyektor/**
       - .github/scripts/sosial-video.cjs
       - .github/scripts/video-blok.cjs
+      - .github/scripts/paylasim-nezaret.cjs
+      - .github/scripts/youtube.cjs
       - .github/scripts/video-tekrar.cjs
       - .github/workflows/sosial-video.yml
       - .github/ses-server/az_text.py
@@ -145,6 +147,8 @@ jobs:
             .github/scripts/topics.cjs
             .github/scripts/sosial-video.cjs
             .github/scripts/video-blok.cjs
+            .github/scripts/paylasim-nezaret.cjs
+            .github/scripts/youtube.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-ssenari.cjs
             .github/scripts/video-qayda.cjs

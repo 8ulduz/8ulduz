@@ -440,6 +440,18 @@ async function run({ articles, digestIndex = [], env = process.env, now = Date.n
     log(`Açar yoxdur, heç nə göndərilmir. Növbəti seçim: ${list[0] ? `${sources(list[0])} mənbə — ${clean(list[0].title)}` : "yoxdur"}`);
     return result;
   }
+  // Hadisə təkrarı bütün yollar üzrə (koordinator, 2026-12-02: «Nikol Paşinyan Rusiyaya səfər edib» videosundan sonra «Putin Paşinyana bunu
+  // təklif etdi» və «Putin və Paşinyan Kremldə …» şəkilli postları da getdi — sahib: «bezdirdin məni»). Paylaşmadan əvvəl öz Facebook və
+  // Instagram hesablarımızın son 24 saatı (video, şəkilli post, son dəqiqə kartı) platformanın özündən oxunur (dövrədə bir dəfə) və
+  // video-tekrar.cjs platformaTekrar yoxlanır (#617 qaydası: eyni hadisədən ikinci post yalnız gerçək yeni inkişafla, ən tezi 3 saat sonra).
+  // Eyni xəbər başqa şəbəkədə (eyni başlıq) təkrar sayılmır. İş axını SOCIAL_PLATFORMA=1 verir; siyahı oxunmasa yoxlamasız davam edir.
+  let platforma = null;
+  const platformaTekrar = async a => {
+    if (env.SOCIAL_PLATFORMA !== "1" || a.digest) return "";
+    platforma ||= require("./paylasim-nezaret.cjs").sonPostlar(env, { f, now }).catch(e => { log(`::warning::öz son postlarımız oxunmadı (${hide(e).slice(0, 160)}) — hadisə təkrarı bu dəfə platformada yoxlanmır`); return null; });
+    const list = await platforma;
+    return list ? require("./video-tekrar.cjs").platformaTekrar({ id: a.id, title: a.title, text: clean(a.summary) }, list, now, env, { eyniBasliq: false }) : "";
+  };
   const live = new Map();
   const pageLive = async a => {
     if (!live.has(a.id)) live.set(a.id, f(shareUrl(a), { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(15000) }).then(r => r.status === 200, () => false));
@@ -479,6 +491,8 @@ async function run({ articles, digestIndex = [], env = process.env, now = Date.n
         if (qn + sent >= qmax) { log(`telegram: qaynar hadisə — bugünkü hədd dolub (${qn + sent}/${qmax})`); break; }
         const topic = topicOf(a, Date.parse(a.publishedAt) / 1000 || sec);
         if (recent.some(t => sameTopic(t, topic))) { for (const id of h.ids) done[id] = sec; log(`telegram: qaynar hadisə — eyni mövzu artıq paylaşılıb — ${clean(a.title)}`); continue; }
+        const ptq = await platformaTekrar(a);
+        if (ptq) { for (const id of h.ids) done[id] = sec; log(`telegram: qaynar hadisə — ${ptq}, ötürülür — ${clean(a.title)}`); continue; }
         if (!(await pageLive(a))) { log(`telegram: qaynar hadisə — saytdakı səhifə hələ yoxdur, növbəti dövrədə — ${clean(a.title)}`); continue; }
         const sessiz = net.hours ? !inHours(net.hours, bakuHour(now)) : false;
         try {
@@ -522,6 +536,8 @@ async function run({ articles, digestIndex = [], env = process.env, now = Date.n
       if (done[a.id] || (!a.digest && done[titleKey(a)])) continue;
       const topic = !a.digest && topicOf(a, Date.parse(a.publishedAt) / 1000 || sec);
       if (topic && recent.some(t => sameTopic(t, topic))) { done[a.id] = sec; log(`${net.name}: eyni mövzu artıq paylaşılıb, ötürülür — ${clean(a.title)}`); continue; }
+      const pt = topic ? await platformaTekrar(a) : "";
+      if (pt) { done[a.id] = sec; log(`${net.name}: ${pt}, ötürülür — ${clean(a.title)}`); continue; }
       if (!(await pageLive(a))) continue;
       n++;
       let maybe = false;

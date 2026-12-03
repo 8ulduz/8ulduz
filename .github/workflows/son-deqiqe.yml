@@ -105,6 +105,8 @@ jobs:
           IG_USER_ID: ${{ vars.IG_USER_ID }}
           # Gemini kvota dəftəri (koordinator, 2026-12-03): ehtiyat modelin sorğusu video xəttinin dəftərinə düşür — «Gemini dəftəri» addımı.
           GEMINI_SAY_FAYL: ${{ runner.temp }}/gemini-say/gemini.json
+          # Hadisə təkrarı bütün yollar üzrə (son-deqiqe.cjs; koordinator, 2026-12-02): öz Facebook/Instagram postlarımız platformadan oxunur.
+          SON_DEQIQE_PLATFORMA: ${{ (vars.SON_DEQIQE_PLATFORMA || '1') != '0' && '1' || '0' }}
         run: |
           tmp="${RUNNER_TEMP:-/tmp}"
           node .github/scripts/son-deqiqe.cjs gonder "$tmp/lent.json" "$tmp/sd.json" out/son-deqiqe.json "$tmp/tixac.json"

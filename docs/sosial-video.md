@@ -201,19 +201,42 @@ Başlıqlarda yalnız 2 ortaq kök var idi, birincinin xülasəsi isə tək «İ
 - **Söndürmə:** `VIDEO_HADISE=0`.
 - **Test:** iki iş reqressiya testindədir (`tests/hadise-tekrar.test.cjs`).
 
+### Bütün yollar üzrə: video, şəkilli post, son dəqiqə kartı (koordinator, 2026-12-02)
+
+Sahib: «paşinyan ikinci dəfədir verilir… bezdirdin məni». Eyni hadisə üç dəfə getdi:
+- 02.12 11:47 UTC — video «Nikol Paşinyan Rusiyaya səfər edib» (Instagram və Facebook);
+- 17:42 — Facebook şəkilli postu «Putin Paşinyana bunu təklif etdi» (`social.cjs`);
+- 21:01 — Facebook şəkilli postu «Putin və Paşinyan Kremldə ikitərəfli münasibətləri müzakirə edirlər».
+
+Şəkilli post və son dəqiqə yolunda hadisə izi yox idi, video ilə şəkilli post bir-birini görmürdü. İndi:
+- **Bir hadisədən 24 saatda bir şəkilli post və bir video** (koordinatorun qərarı, 2026-12-03: real kadrlı video əsas məhsuldur, şəkilli post köməkçidir). İkinci şəkilli post getmir, ikinci video getmir. Şəkilli postdan sonra video bir dəfə gedə bilər; videodan sonra şəkilli post getmir. Paşinyan: video birinci idi — sonrakı iki şəkilli post bloklanır.
+- **Birgə siyahı.** Hər yol paylaşmadan əvvəl öz hesablarımızın son 24 saatını platformanın özündən oxuyur. `social.cjs` (dövrədə bir dəfə, `SOCIAL_PLATFORMA`) və `son-deqiqe.cjs` (`SON_DEQIQE_PLATFORMA`): Facebook (videolar və lentin postları, keçidin təsviri ilə) və Instagram (bütün media) — hamısı. Video yolu (`platformaTekrar`, `sekilsiz`): şəbəkənin öz videoları. Eyni xəbər başqa şəbəkədə (eyni başlıq) təkrar sayılmır. Siyahı oxunmasa yol yoxlamasız davam edir, jurnalda xəbərdarlıq qalır. Telegram oxunmur (Bot API kanalın tarixçəsini vermir): Telegram-a gedən xəbər Facebook/Instagram siyahısı ilə yoxlanır.
+- **Qayda #617 ilə eynidir** (`video-tekrar.cjs` `hadiseTekrar`): 24 saatda eyni hadisədən ikinci post yalnız başlıqda gerçək yeni inkişafla və ən tezi 3 saat sonra.
+- **Ad kökü.** İlk 5 hərf: Paşinyan, Paşinyana, Paşinyanın → «paşin»; Putin, Putinə, Putindən → «putin». 4 hərfli zəif kök şəkilçili formanı da tutur («Bakıda», «İranın», «Şurası»). «Kreml», «Böyük», «Ştatları», «Ağ Ev», qurum, region və liqa sözləri zəif addır.
+- **Dırnaqdakı ad.** Cümlənin əvvəlində də addır: «"Sabah" - "Barselona" matçının …» — «sabah», «barse». Dırnaqsız «Sabah bu rayonda …» ad deyil.
+- **Ad zənciri.** Yan-yana duran adlar bir adamdır («Vladimir Putin», «Nikol Paşinyan», «Cey Di Vens»). İki izdə də eyni zəncirdədirsə bir sayılır: Putinin Paşinyanla, Mirziyoyevanın qızı ilə və Ərdoğanla görüşü «Vladimir Putin» ilə birləşmir.
+- **Eyni hadisə** — iki yoldan biri:
+  - ən azı 2 ortaq adam/yer, yeni başlıqda köhnədə olmayan güclü ad yoxdur (əvvəlki qayda);
+  - başlıqların güclü adları eynidir və onlardan biri adamdır (mətndə ad-soyad zəncirindədir). Üç Paşinyan postunun başlığında yalnız «paşin», mətnində «Nikol Paşinyan» var. Ölkə adı adam deyil: «Britaniya mətbuatında» ilə «Britaniya polisi» birləşmir.
+- **Cümlə başı.** Başlıqdakı tire də cümlə başıdır: «… qəza - Ölənlər var» — «Ölənlər» ad deyil.
+- **Gövdə.** Platforma postunun gövdəsindən yalnız ilk 300 simvol götürülür: uzun mətnin dərinliyindəki rayon adları başqa xəbərlə birləşməsin.
+- **Günün icmalı** («Səhər icmalı · …») hadisə deyil.
+- **Təsir (8 günün real postları).** Videodan sonra ikinci video: Facebook-da 4, Instagram-da 9 (172 və 209 videodan). Şəkilli postdan sonra gələn video indi də gedir (hərfi qaydada Facebook-da 19, Instagram-da 9 video kəsilərdi). İkinci şəkilli post (videodan və ya şəkilli postdan sonra): Facebook-da 64 (418-dən), Instagram-da 20 (129-dan). «Sabah»–«Barselona» oyunu haqqında Instagram-da 8 şəkilli post getmişdi: 24 saatda 7-dən 1-i qalır, ertəsi gün azarkeşin ölümü (gerçək yeni inkişaf) yeni post olur.
+- **Test:** `tests/hadise-butun-yollar.test.cjs` (üç Paşinyan postu, fərqli Putin görüşləri, ad formaları, yanlış birləşmələr, bir şəkilli post + bir video, «Sabah»–«Barselona» 8 → 1, `social.cjs`-in platforma yoxlaması).
+
 ## Paylaşım nəzarətçisi: hesablara çıxanı platformanın özündən yoxla (koordinator, 2026-12-02)
 
 Sahib soruşdu: «Bu fərqli fərqli səhvlər nə vaxt bitəcək?» 2 dekabrda ardıcıl üç fərqli qüsur hesablara çıxdı: yarım kadr, eyni hadisədən iki video (Sarıyer gəmisi), dörd eyni hava videosu. Ortaq kök: kod yoxlanırdı, hesablara çıxan nəticəni heç kim yoxlamırdı.
 
 Nəzarətçi (`paylasim-nezaret.yml`, `.github/scripts/paylasim-nezaret.cjs`) paylaşılandan sonra işləyir və sosial-video-dan asılı deyil:
-- **Oxuma.** Son 24 saatın video postları platformanın özündən: Instagram və Facebook (Graph API), YouTube (kanalın uploads siyahısı, 2 vahid). TikTok oxunmur: onun refresh tokeni hər yenilənmədə dəyişir, nəzarətçi yeniləsə yükləyicinin tokeni pozula bilər; TikTok-a Instagram-dakı fayl gedir. Videolar Telegram-a getmir. Gemini işlənmir, pulsuzdur.
+- **Oxuma.** Son 24 saatın postları platformanın özündən: Instagram (bütün media — video və şəkilli post) və Facebook (videolar və lentin postları, Graph API), YouTube (kanalın uploads siyahısı, 2 vahid). TikTok oxunmur: onun refresh tokeni hər yenilənmədə dəyişir, nəzarətçi yeniləsə yükləyicinin tokeni pozula bilər; TikTok-a Instagram-dakı fayl gedir. Videolar Telegram-a getmir. Gemini işlənmir, pulsuzdur.
 - **Nə vaxt.** Yeniləmə nəzarətçisi zənciri (`watchdog.yml`) 15 dəqiqədən bir dispatch edir, sosial-video hər paylaşımdan sonra çağırır, cədvəl ehtiyatdır.
-- **Qaydalar** (həddlər `HEDD`-dədir, hər şəbəkə ayrıca):
+- **Qaydalar** (həddlər `HEDD`-dədir, hər şəbəkə ayrıca; hadisə və başlıq qaydası bütün postlara — şəkilli postdan sonra video pozuntu deyil; qalanları yalnız videoya):
 
 | Qayda | Pozuntu | Blok |
 |---|---|---|
 | hava | Bakı günündə 1-dən çox hava videosu | həmin gün yalnız hava |
-| eyni hadisə | eyni hadisə izi (`hadiseIzi`, postun mətnindən) 3 saat içində | yalnız o iz, 24 saat |
+| eyni hadisə | eyni hadisə izi (`hadiseIzi`, postun mətnindən) 24 saat içində — yeni inkişafsız və ya 3 saatdan tez (#617 qaydası) | yalnız o iz, 24 saat |
 | eyni başlıq | başlıq kökləri oxşarlığı ≥ `basliqJ`, 24 saat içində | o başlıq, 24 saat |
 | Türkiyə | Bakı günündə 2-dən çox Türkiyə videosu (`video-turkiye.cjs`, mətndən) | həmin gün yalnız Türkiyə |
 | tezlik | bir şəbəkədə 60 dəqiqədə 5-dən çox video | 60 dəqiqəlik fasilə |
@@ -223,9 +246,10 @@ Nəzarətçi (`paylasim-nezaret.yml`, `.github/scripts/paylasim-nezaret.cjs`) pa
 - **Bloklar.** `video-dayan` budağında `dayan.json` (`video-blok.cjs`): hər blokun səbəbi və bitmə vaxtı. Sosial-video onu seçimdə (`ortukluSec`, havanın vaxtı) və paylaşmadan dərhal əvvəl (`paylas`) oxuyur. Bloklanan video heç bir şəbəkəyə getmir, TikTok və YouTube da (`blok` çıxışı). Önizləmə və PR blokları oxumur. Fayl oxunmasa paylaşım bloksuz davam edir, jurnalda xəbərdarlıq qalır.
 - **Xəbərdarlıq.** Yeni pozuntu bir dəfə yazılır: «[nəzarətçi] …» başlıqlı GitHub issue (sahibə e-poçt), `SAHIB_TELEGRAM` verilibsə Telegram. Mətndə hər post vaxtı, başlığı və linki ilə. Post silinmir — silmək sahibin qərarıdır.
 - **Açmaq.** Actions → Paylaşım nəzarətçisi → Run workflow → `ac: true`: bütün bloklar silinir, indiki pozuntular «görülən» olur. Söndürmək: `NEZARET=0`.
-- **Test.** `tests/paylasim-nezaret.test.cjs`, real postlarla (`tests/fixtures/nezaret-postlar.json`: 24.11–02.12 Instagram və Facebook, sahibin sildiyi nüsxələr iş jurnalından):
+- **Qayda versiyası** (`dayan.json` `qv`). Qayda genişlənəndə yeni versiyanın ilk işi o anda pəncərədə olan pozuntuları «görülmüş» yazır və bloklarını saxlayır, amma issue açmır: qayda olmayanda edilmiş köhnə təkrar üçün sahibə e-poçt getmir. v2 — şəkilli postlar və 24 saatlıq hadisə qaydası (2026-12-03).
+- **Test.** `tests/paylasim-nezaret.test.cjs`, real postlarla (`tests/fixtures/nezaret-postlar.json`: 25.11–03.12 Instagram və Facebook — video və şəkilli postlar, sahibin sildiyi nüsxələr iş jurnalından; Paşinyan postları da):
   - **2 dekabrın hadisələri tutulur.** 20:47–20:56 (Bakı) hava videosu Instagram-a 8, Facebook-a 4 dəfə getmişdi (sahib 7+3 nüsxəni sildi). Sarıyer gəmisi Instagram-a 3 dəfə getmişdi (16:07, 16:14, 16:22). Həmin partlayış tezlik qaydasına da düşür.
-  - **Yanlış həyəcan yoxdur.** Qalan işarələrin hamısı qayda qüvvəyə minməmişdən əvvəlki həqiqi təkrarlardır: Türkiyə payından (#556) əvvəl gündə 3–6 Türkiyə videosu, hadisə izindən (#617) əvvəl Vaşinqton səfərinin iki cütü. Qaydalar qüvvədə olandan sonra yalnız 2 dekabrın hadisələri qalır.
+  - **Yanlış həyəcan yoxdur.** 8 gündə tutulan bütün pozuntular (186) nəzərdən keçirilib və `tests/fixtures/nezaret-gozlenen.json`-dadır: hamısı qayda olmayanda edilmiş həqiqi təkrardır (Türkiyə payından əvvəl gündə 3–6 Türkiyə videosu; hadisə qaydasından əvvəl Vaşinqton səfəri seriyası, «Sabah»–«Barselona», Şabanova, Fira Cəlilova …). Sərhəddə olanlar siyahının qeydindədir. Yolda tapılan yanlış birləşmələr (tire, ölkə adı, mətnin dərinliyi, Naxçıvan, Premyer Liqa, hava xəbərdarlığı, icmal) düzəlib və testdə qalır. Siyahıdan kənar yeni işarə testi düşürür.
   - **Kadr izi.** 8 günün 21 945 fərqli video cütündən heç biri eyni sayılmır: ən yaxını 12/12/16 bitdir, hədd 8 bitdir. «3 kadrdan 2-si ≤ 10 bit» qaydası iki fərqli qəza videosunu (1/9/17) eyni sayırdı. Hava videoları gündən-günə 2/7/7 bit qədər oxşardır, ona görə kadrla müqayisə olunmur.
 
 ## Seçim: bir hadisə, öz görüntü, gecə (sahibin qərarı, 2026-11-27)
