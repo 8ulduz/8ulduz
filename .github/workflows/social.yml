@@ -112,6 +112,8 @@ jobs:
           TELEGRAM_MIN_GAP_MIN: ${{ vars.TELEGRAM_MIN_GAP_MIN }}
           TELEGRAM_HOURS: ${{ vars.TELEGRAM_HOURS }}
           FB_RESCRAPE: ${{ inputs.fb_yenile && '1' || '' }}
+          # Hadisə təkrarı bütün yollar üzrə (social.cjs platformaTekrar): öz Facebook/Instagram postlarımız platformadan oxunur.
+          SOCIAL_PLATFORMA: ${{ (vars.SOCIAL_PLATFORMA || '1') != '0' && '1' || '0' }}
         run: node .github/scripts/social.cjs data/news.json
       # Yeni xeber/<id>/ səhifələri Bing və Yandex-ə (IndexNow). Düşsə də paylaşmaya və siyahının saxlanmasına təsir etmir.
       - name: IndexNow

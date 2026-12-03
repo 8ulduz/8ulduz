@@ -42,6 +42,7 @@ jobs:
       - name: Claude SDK (yalnız Gemini açarı yoxdursa və Claude açarı varsa)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}   # ikinci açar: yalnız birincinin günlük limitindən sonra (gemini-say.cjs acarlar)
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           if [ -z "$GEMINI_API_KEY" ] && [ -n "$ANTHROPIC_API_KEY" ]; then pip install --disable-pip-version-check -q anthropic; fi
@@ -88,13 +89,32 @@ jobs:
       - name: Yaz
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}   # ikinci açar: yalnız birincinin günlük limitindən sonra (gemini-say.cjs acarlar)
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AZ_MARAQ: ${{ vars.AZ_MARAQ }}
           AZ_MARAQ_CEKI: ${{ vars.AZ_MARAQ_CEKI }}
           # Önizləmə şəkli (x_yazici.sekiller) söndürülüb (koordinator, 2026-12-01): flash-lite onu izaha və bala işlətmir, işə 40–45 s
           # əlavə edirdi (3 işin ölçüsü). Variables X_SEKIL=1 — yenidən açır.
           X_SEKIL: ${{ vars.X_SEKIL || '0' }}
+          # Gemini kvota dəftəri (koordinator, 2026-12-03): bu işin sorğuları video xəttinin dəftərinə düşür — aşağıdakı «Gemini dəftəri» addımı.
+          GEMINI_SAY_FAYL: ${{ runner.temp }}/gemini-say/gemini.json
         run: python -u .github/scripts/x_yazici.py
+      # Gemini dəftəri (koordinator, 2026-12-03: dəftər real sərfdən az göstərirdi, Bakı səhərinin ehtiyatı kağız üzərində qalırdı):
+      # bu işin sorğuları və günlük limiti bitən modellər «video-durum» fərqi olur; növbəti video seçən onu dəftərinə toplayır
+      # (video-durum.cjs birlesdir). Video keşinə yazılmır — seçənin vəziyyətini üstələməsin.
+      - name: Gemini dəftəri
+        id: defter
+        if: always()
+        continue-on-error: true
+        run: node .github/scripts/video-durum.cjs defter-ferq "$RUNNER_TEMP/gemini-say/gemini.json" video-durum/ferq.json
+      - name: Gemini dəftəri (artefakt)
+        if: always() && steps.defter.outputs.var == '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: video-durum
+          path: video-durum/ferq.json
+          retention-days: 2
       # Videonun istiqaməti (profilin 15 istiqaməti, sosial seçimlə eyni sözlər: video-dil.cjs) sətrin «ist» sahəsinə. Açarsız, sorğusuz;
       # alınmasa növbə faylı olduğu kimi gedir (istiqamətsiz sətrin çəkisi mövzu və hesabdan ibarətdir).
       - name: İstiqamət

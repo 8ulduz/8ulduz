@@ -37,6 +37,7 @@ jobs:
           fetch-depth: 1
           sparse-checkout: |
             .github/scripts/youtube.cjs
+            .github/scripts/video-tekrar.cjs
             .github/scripts/video-dil.cjs
             .github/video-dil/
             .github/scripts/topics.cjs
@@ -96,6 +97,7 @@ jobs:
           fetch-depth: 1
           sparse-checkout: |
             .github/scripts/tiktok.cjs
+            .github/scripts/video-tekrar.cjs
             .github/scripts/video-dil.cjs
             .github/video-dil/
             .github/scripts/topics.cjs

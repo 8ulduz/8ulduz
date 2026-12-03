@@ -1,0 +1,97 @@
+name: Paylaşım nəzarətçisi
+# Hesablara çıxan videoları platformanın özündən yoxlayır (koordinator, 2026-12-02; .github/scripts/paylasim-nezaret.cjs): son 24 saatın
+# Instagram, Facebook və YouTube videoları — hava gündə birdən çox, eyni hadisə 3 saatda, eyni başlıq, Türkiyə gündə ikidən çox, saatda beşdən
+# çox, eyni video (kadr izi). Pozuntu olanda video-dayan budağına blok yazır (sosial-video seçimdə və paylaşmadan əvvəl oxuyur), «[nəzarətçi]»
+# başlıqlı issue açır (sahibə e-poçt), SAHIB_TELEGRAM verilibsə Telegram-a yazır. Post silmir. Gemini işlətmir.
+#
+# Nə vaxt işləyir: yeniləmə nəzarətçisi zənciri (watchdog.yml, ~5 dəqiqədən bir) bunu 15 dəqiqədən bir dispatch edir; sosial-video hər
+# paylaşımdan sonra çağırır; cədvəl ehtiyatdır (GitHub bu reponun cədvəlini gündə bir neçə dəfə işə salır).
+# Əl ilə açmaq (tam dayanmadan sonra): Actions → Paylaşım nəzarətçisi → Run workflow → ac: true. Bütün bloklar silinir, indiki pozuntular
+# «görülən» olur (yenidən bloklamır). Söndürmək: Variables NEZARET=0.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ac:
+        description: "Paylaşımı aç: nəzarətçinin bütün bloklarını sil (tam dayanmadan sonra)"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  pull_request:
+    paths:
+      - .github/scripts/paylasim-nezaret.cjs
+      - .github/scripts/video-blok.cjs
+      - .github/workflows/paylasim-nezaret.yml
+      - tests/paylasim-nezaret.test.cjs
+      - tests/fixtures/nezaret-postlar.json
+      - tests/fixtures/nezaret-gozlenen.json
+      - .github/scripts/video-tekrar.cjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paylasim-nezaret-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  yoxla:
+    if: (vars.NEZARET || '1') != '0' && (github.event_name == 'pull_request' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # contents: write — yalnız video-dayan budağına (dayan.json; video-blok.cjs yaz). issues: write — xəbərdarlıq.
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tests/paylasim-nezaret.test.cjs
+            tests/fixtures/nezaret-postlar.json
+            tests/fixtures/nezaret-gozlenen.json
+          sparse-checkout-cone-mode: false
+      - name: Test
+        run: node --test tests/paylasim-nezaret.test.cjs
+      # PR-da yalnız test: canlı blokları və issue-ları PR yazmır.
+      - name: Kadr izlərinin keşi
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .nezaret
+          key: paylasim-nezaret-${{ github.run_id }}
+          restore-keys: paylasim-nezaret-
+      # Ubuntu güzgüsü bəzən çox yavaşdır (ölçü işi 46953286215: 11 dəqiqə). 4 dəqiqədən çox çəksə iş kadr izisiz davam edir.
+      - name: ffmpeg
+        if: github.event_name != 'pull_request'
+        timeout-minutes: 4
+        continue-on-error: true
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq -o Acquire::Retries=3 \
+            && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends -o Acquire::Retries=3 ffmpeg >/dev/null; }
+      - name: Yoxla
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEZARET_AC: ${{ inputs.ac && '1' || '' }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
+        run: node .github/scripts/paylasim-nezaret.cjs yoxla
+      - name: Kadr izlərini saxla
+        if: github.event_name != 'pull_request' && hashFiles('.nezaret/iz.json') != ''
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .nezaret
+          key: paylasim-nezaret-${{ github.run_id }}

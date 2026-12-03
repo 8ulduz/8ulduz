@@ -70,6 +70,9 @@ test("gemini-say: the purpose comes from the whole call chain — the pre-montag
   assert.equal(GS.meqsedOf(["video-ortuk.cjs:yoxla", "video-ortuk.cjs:onYoxla", "sosial-video.cjs:ortukluSec"]), "yad örtük: montajdan əvvəl");
   assert.equal(GS.meqsedOf(["video-ortuk.cjs:yoxla", "video-ortuk.cjs:main"]), "yad örtük: son qapı");
   assert.equal(GS.meqsedOf(["video-ortuk.cjs:gemini", "video-ortuk.cjs:tap", "sosial-video.cjs:ortukluSec"]), "yad örtük: tapma");
+  // Keçici yazının aralığı (2026-12-02: 28 sorğu adsız sayılırdı) — duzelt-in OCR sorğusu, montajdan əvvəlki yoxlamadan ayrı.
+  assert.equal(GS.meqsedOf(["video-ortuk.cjs:yaziAraligi", "video-ortuk.cjs:duzelt", "sosial-video.cjs:ortukluSec"]), "yad örtük: keçici yazının aralığı");
+  assert.equal(GS.meqsedOf(["video-ortuk.cjs:yaziAraligi", "video-ortuk.cjs:duzelt", "video-ortuk.cjs:onYoxla"]), "yad örtük: keçici yazının aralığı");
   assert.equal(GS.meqsedOf(["video-ssenari.cjs:dilDuzelt", "video-ssenari.cjs:dilDovresi", "video-hesab.cjs:metnYaz"]), "dil düzəlişi");
   assert.equal(GS.meqsedOf(["video-hesab.cjs:metnYaz", "video-hesab.cjs:hazirla", "sosial-video.cjs:hesabSec"]), "mətn: hesab");
   assert.equal(GS.meqsedOf(["video-menbe.cjs:kadrYoxla", "video-hesab.cjs:hazirla"]), "kadr yoxlaması: mənbə/hesab");
@@ -119,6 +122,20 @@ test("gemini-say: a new quota day moves yesterday's total into history (7 days);
   assert.equal(GS.doludur(lite, { env, now: bugun }), "");
   d.n["gemini-3.5-flash-lite"] = 800;
   assert.match(GS.doludur(lite, { env, now: bugun }), /kvota günündə 800 sorğu \(tutum ~1000, qeyri-vacib iş üçün hədd 80%\)/);
+  // Əsas lite model ayrıca (2026-12-02): cəm 80%-dən aşağı olsa da əsas model öz limitinin 80%-indədirsə və ya bitibsə dayanır —
+  // ehtiyat model (3.1-flash-lite) canlı xəttə qalır.
+  d.n["gemini-3.5-flash-lite"] = 399;
+  assert.equal(GS.doludur(lite, { env, now: bugun }), "");
+  d.n["gemini-3.5-flash-lite"] = 400;
+  assert.equal(GS.doludur(lite, { env, now: bugun }), "gemini-3.5-flash-lite: 400 sorğu (limit 500, qeyri-vacib iş üçün hədd 80%)");
+  d.n["gemini-3.5-flash-lite"] = 120;
+  GS.bitdi("gemini-3.5-flash-lite", 500, { env, now: bugun });
+  assert.equal(GS.doludur(lite, { env, now: bugun }), "gemini-3.5-flash-lite: günlük limit bitib — qeyri-vacib iş ehtiyat modeli işlətmir");
+  delete d.bitib["gemini-3.5-flash-lite"];
+  d.n["gemini-3.5-flash-lite"] = 800;
+  // Önizləmə (əl ilə, paylas=false) qeyri-vacibdir — canlı iş deyil.
+  const yml = require("fs").readFileSync(require("path").join(__dirname, "..", ".github", "workflows", "sosial-video.yml"), "utf8");
+  assert.match(yml, /GEMINI_QEYRI_VACIB: \$\{\{ \(github\.event_name == 'workflow_dispatch' && !inputs\.paylas\) && '1' \|\| '' \}\}/);
   // Gündəlik hesabat: bu gün və keçmiş günlər.
   const h = GS.hesabat(env, bugun).join("\n");
   assert.match(h, /\| 2026-11-30 \(bu gün\) \| 800 \|/);

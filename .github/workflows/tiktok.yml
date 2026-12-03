@@ -33,6 +33,7 @@ on:
   pull_request:
     paths:
       - .github/scripts/tiktok.cjs
+      - .github/scripts/video-tekrar.cjs
       - .github/scripts/video-dil.cjs
       - .github/video-dil/**
       - .github/workflows/tiktok.yml
@@ -81,6 +82,7 @@ jobs:
           fetch-depth: 1
           sparse-checkout: |
             .github/scripts/tiktok.cjs
+            .github/scripts/video-tekrar.cjs
             .github/scripts/video-dil.cjs
             .github/video-dil/
             .github/scripts/topics.cjs

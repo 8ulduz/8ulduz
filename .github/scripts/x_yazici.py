@@ -282,32 +282,44 @@ def ask_gemini(prompt, key, max_tokens=4000, lite=False, images=None):
     order = list(dict.fromkeys(([GEMINI_MODEL] if GEMINI_MODEL else []) + (listed or list(FALLBACK_MODELS))))[:4]
     if lite:   # 2026-11-23: açarın flash kvotası günün ortasında bitdi (başqa işlər də eyni açarı işlədir), qısa videolar izahsız qaldı
         order += [m for m in (_safe_models(key, lite=True) or list(LITE_MODELS)) if m not in order][:2]
-    for model in order:
+    for model, (akey, n_acar) in ((m, k) for m in order for k in acarlar(key)):
+        ad = acar_adi(model, n_acar)
+        if n_acar == 2 and model not in gunluk_bitdi:   # ikinci açar yalnız birincinin bu model üçün günlük limitindən sonra
+            continue
         doc = None
         for attempt in range(3):   # 503 (yüklüdür) və 429 keçicidir: gözləyib təkrar; 404 (model yoxdur) — növbəti model
             req = urllib.request.Request(f"{GEMINI}/{model}:generateContent", data=body, method="POST",
-                                         headers={"x-goog-api-key": key, "Content-Type": "application/json"})
+                                         headers={"x-goog-api-key": akey, "Content-Type": "application/json"})
             try:
                 with urllib.request.urlopen(req, timeout=150) as r:
                     doc = json.loads(r.read().decode("utf-8"))
                 break
             except urllib.error.HTTPError as e:
-                why = _why(e)
-                tried.append(f"{model}: {e.code} {why}")
+                raw = _body(e)
+                why = _why(e, raw)
+                tried.append(f"{ad}: {e.code} {why}")
+                if e.code == 429:
+                    gunluk = _gunluk_limit(raw)
+                    if gunluk is not None:
+                        defter_qeyd(bitdi=ad, limit=gunluk)
+                        if n_acar == 1:
+                            gunluk_bitdi.add(model)
                 # «exceeded your current quota»: gözləmək kömək etmir, növbəti model (əvvəl hər model 3 dəfə, 90 s gözlənilirdi —
                 # 2026-11-23 işi 18 dəqiqəsini belə keçirdi, 30 dəqiqəlik həddə yaxın)
                 if e.code not in (429, 500, 503) or e.code == 429 and "quota" in why.lower():
                     break
                 time.sleep(15 * (attempt + 1))
             except (TimeoutError, OSError, ValueError) as e:   # cavab gecikdi, bağlantı qırıldı, JSON pozuq: növbəti model
-                tried.append(f"{model}: {type(e).__name__}")
+                tried.append(f"{ad}: {type(e).__name__}")
                 break
         if doc is None:
             continue
         cand = (doc.get("candidates") or [{}])[0]
         parts = (cand.get("content") or {}).get("parts") or []
         end = cand.get("finishReason") or ""   # MAX_TOKENS: cavab həddə dəyib kəsilib (düşünmə də həddən yeyir)
-        print(f"Model: {model}" + (f" (cavab sonu: {end})" if end not in ("", "STOP") else ""), flush=True)
+        defter_qeyd(model=ad)
+        print(f"Model: {model}" + (" — AÇAR 2 (birinci açarın bu model üçün günlük limiti bitib)" if n_acar == 2 else "")
+              + (f" (cavab sonu: {end})" if end not in ("", "STOP") else ""), flush=True)
         if images:   # koordinator, 2026-12-01: şəkillər sorğunu nə qədər böyüdür və gecikdirir
             print(f"Gemini sorğusu: {len(body) // 1024} KB, {len(images)} şəkil, {time.monotonic() - t0:.1f} s", flush=True)
         return "".join(p.get("text", "") for p in parts if not p.get("thought"))
@@ -319,13 +331,94 @@ FALLBACK_MODELS = ("gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest"
 LITE_MODELS = ("gemini-flash-lite-latest",)   # siyahı alınmasa «lite» üçün
 
 
-def _why(e):
+def _body(e):
+    """HTTP xətasının gövdəsi (bir dəfə oxunur)."""
+    try:
+        return e.read()
+    except Exception:
+        return b""
+
+
+def _why(e, raw=None):
     """HTTP xətasının qısa səbəbi (Google-un «message» sahəsi; açar başlıqdadır, cavabda olmur)."""
     try:
-        msg = json.loads(e.read().decode("utf-8", "replace")).get("error", {}).get("message", "")
+        msg = json.loads((_body(e) if raw is None else raw).decode("utf-8", "replace")).get("error", {}).get("message", "")
     except Exception:
         msg = ""
     return " ".join(str(msg).split())[:160]
+
+
+def _gunluk_limit(raw):
+    """429-un səbəbi günlük limitdirsə (QuotaFailure, quotaId …PerDay…) limit (quotaValue, yoxdursa 0), deyilsə None.
+    video-ssenari.cjs quota() ilə eyni qayda."""
+    try:
+        det = json.loads(raw.decode("utf-8", "replace")).get("error", {}).get("details") or []
+    except Exception:
+        return None
+    v = [x for d in det if isinstance(d, dict) for x in (d.get("violations") or []) if isinstance(x, dict)]
+    if not any(re.search(r"PerDay", str(x.get("quotaId") or ""), re.I) for x in v):
+        return None
+    for x in v:
+        try:
+            return int(x.get("quotaValue"))
+        except (TypeError, ValueError):
+            continue
+    return 0
+
+
+# Gemini kvota dəftəri (koordinator, 2026-12-03): X yazıçısının sorğuları video xəttinin dəftərinə (gemini-say.cjs) düşmürdü — dəftər
+# real sərfdən az göstərirdi, Bakı səhərinin ehtiyatı (sosial-video.cjs kvotaTemp) kağız üzərində qalırdı. GEMINI_SAY_FAYL verilibsə
+# hər uğurlu sorğu modeli ilə, günlük limiti bitən model (429 PerDay) limiti ilə həmin formatda (kvota günü Sakit okean vaxtı ilə)
+# yazılır; iş axını onu «video-durum» fərqinə çevirir (video-durum.cjs defter-ferq), növbəti video seçən birləşdirir. Video keşinə yazılmır.
+DEFTER_MEQSED = "X yazıçısı"
+
+# İkinci açar (sahib, 2026-12-03, riski bilərək; ayrıca Google layihəsi — gemini-say.cjs acarlar ilə eyni qayda): GEMINI_API_KEY_2 yalnız
+# birinci açar həmin model üçün 429 «günlük limit» verəndən sonra işlənir; dəftərdə modelin adına « (açar 2)» əlavə olunur.
+ACAR2 = " (açar 2)"
+gunluk_bitdi = set()   # bu işdə birinci açarın günlük limiti bitən modellər
+
+
+def acarlar(key):
+    k2 = os.environ.get("GEMINI_API_KEY_2") or ""
+    return [(key, 1)] + ([(k2, 2)] if k2 and k2 != key else [])
+
+
+def acar_adi(model, n):
+    return model + ACAR2 if n == 2 else model
+
+
+def _kvota_gunu(now=None):
+    from zoneinfo import ZoneInfo
+    return (now or datetime.datetime.now(datetime.timezone.utc)).astimezone(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d")
+
+
+def defter_qeyd(model=None, bitdi=None, limit=0, now=None, path=None):
+    path = path or os.environ.get("GEMINI_SAY_FAYL")
+    if not path:
+        return
+    gun = _kvota_gunu(now)
+    try:
+        with open(path, encoding="utf-8") as fh:
+            d = json.load(fh)
+    except (OSError, ValueError):
+        d = {}
+    if not isinstance(d, dict) or d.get("gun") != gun:   # yeni kvota günü: köhnə sayğaclar artıq fərqə getməyib — bu iş qısadır
+        d = {"gun": gun, "n": {}, "m": {}, "bitib": {}, "alinmadi": 0, "limit": {}}
+    for k in ("n", "m", "bitib", "limit"):
+        d.setdefault(k, {})
+    if model:
+        d["n"][model] = d["n"].get(model, 0) + 1
+        d["m"][DEFTER_MEQSED] = d["m"].get(DEFTER_MEQSED, 0) + 1
+    if bitdi:
+        d["bitib"][bitdi] = int(time.time())
+        if limit:
+            d["limit"][bitdi] = int(limit)
+    try:
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(d, fh)
+    except OSError:
+        pass
 
 
 def _safe_models(key, lite=False):

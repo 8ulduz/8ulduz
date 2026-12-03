@@ -401,14 +401,28 @@ async function semantikQapi(post, env = process.env, f = globalThis.fetch, nowFn
     }
   } catch {}
   // Ehtiyat: Gemini modeli bəli/xeyr cavabı ilə (əsas paydan bir sorğu).
+  // İkinci açar (gemini-say.cjs acarlar; sahib, 2026-12-03): yalnız birinci açar 429 «günlük limit» verəndən sonra; dəftərdə « (açar 2)».
+  // Gemini kvota dəftəri (koordinator, 2026-12-03): sorğu video xəttinin dəftərinə düşür (iş axını «video-durum» fərqi edir); 429 «günlük
+  // limit» modeli limiti ilə bitmiş yazır. Dəftər yalnız GEMINI_SAY_FAYL verilibsə.
   const model = env.GEMINI_MODEL || "gemini-flash-lite-latest", t1 = nowFn();
-  try {
-    const prompt = `${text}\nQuestion: Does this news item report a specific event that has just happened (an accident, a fire, an explosion, a natural disaster, a death, an armed attack or fighting, or a sports result)? A court case, an appeal or warning by an agency, a feature story, an interview, an announcement, a forecast, a reminder or a follow-up story is NOT such an event. Answer with exactly one word: YES or NO.`;
-    const r = await f(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: "POST", headers: { "x-goog-api-key": key, "content-type": "application/json" },
-      signal: AbortSignal.timeout(15000), body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0, maxOutputTokens: 5 } }) });
-    const j = await json(r), cav = String(j?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim().toUpperCase();
-    if (/^(YES|NO)/.test(cav)) return { kecir: cav.startsWith("YES"), izah: `Decision cavab vermədi; ehtiyat ${model}: ${cav.slice(0, 3)} (${nowFn() - t1} ms)` };
-  } catch {}
+  const GS = require("./gemini-say.cjs");
+  const prompt = `${text}\nQuestion: Does this news item report a specific event that has just happened (an accident, a fire, an explosion, a natural disaster, a death, an armed attack or fighting, or a sports result)? A court case, an appeal or warning by an agency, a feature story, an interview, an announcement, a forecast, a reminder or a follow-up story is NOT such an event. Answer with exactly one word: YES or NO.`;
+  for (const { key: kAcar, n } of GS.acarlar(key, env)) {
+    const ad = GS.acarAdi(model, n);
+    let gunluk = false;
+    try {
+      const r = await f(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: "POST", headers: { "x-goog-api-key": kAcar, "content-type": "application/json" },
+        signal: AbortSignal.timeout(15000), body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0, maxOutputTokens: 5 } }) });
+      const j = await json(r), cav = String(j?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim().toUpperCase();
+      if (r.status === 429) {
+        const v = (j?.error?.details || []).flatMap(d => d?.violations || []);
+        gunluk = v.some(x => /PerDay/i.test(x?.quotaId || ""));
+        if (gunluk && env.GEMINI_SAY_FAYL) GS.bitdi(ad, v.map(x => x?.quotaValue).find(Boolean) || "", { env });
+      } else if (r.ok && env.GEMINI_SAY_FAYL) GS.qeyd(n === 2 ? GS.acarAdi(String(j?.modelVersion || model), 2) : String(j?.modelVersion || model), { env, kim: ["son-deqiqe.cjs:semantikQapi"] });
+      if (/^(YES|NO)/.test(cav)) return { kecir: cav.startsWith("YES"), izah: `Decision cavab vermədi; ehtiyat ${model}${n === 2 ? " — AÇAR 2" : ""}: ${cav.slice(0, 3)} (${nowFn() - t1} ms)` };
+    } catch {}
+    if (!gunluk) break;   // ikinci açar yalnız birincinin günlük limitindən sonra
+  }
   return { kecir: false, izah: "Decision və ehtiyat model cavab vermədi — kart getmir" };
 }
 
@@ -427,6 +441,14 @@ async function gonder({ articles, now, gordu, state, tixacState = {}, lent = {},
   const post = s.post, g = st.gun[post.day] ||= {}, sec = Math.floor(now / 1000), base = Number.isFinite(gordu) ? gordu : now;
   // Yaddaş paylaşımdan əvvəl: şəbəkə xətası olsa da eyni hadisə təkrar cəhd edilmir.
   for (const x of post.uzv) { st.ids[x.a.id] = now; st.ids[S.titleKey(x.a)] = now; }
+  // Hadisə təkrarı bütün yollar üzrə (koordinator, 2026-12-02 — Paşinyan: video və iki şəkilli post): öz Facebook və Instagram hesablarımızın son
+  // 24 saatı platformanın özündən (paylasim-nezaret.cjs sonPostlar) — eyni hadisənin videosu, şəkilli postu və ya kartı getmişdirsə kart getmir
+  // (#617 qaydası: ikinci yalnız gerçək yeni inkişafla, ən tezi 3 saat sonra). İş axını SON_DEQIQE_PLATFORMA=1 verir; oxunmasa yoxlamasız.
+  if (env.SON_DEQIQE_PLATFORMA === "1") {
+    const list = await require("./paylasim-nezaret.cjs").sonPostlar(env, { f, now }).catch(e => { log(`::warning::son-dəqiqə: öz son postlarımız oxunmadı (${String(e?.message || e).slice(0, 160)}) — platforma yoxlaması yoxdur`); return null; });
+    const tk = list ? require("./video-tekrar.cjs").platformaTekrar({ id: post.a.id, title: post.title, text: post.sum || S.clean(post.a.summary) }, list, now, env, { eyniBasliq: false }) : "";
+    if (tk) { log(`son-dəqiqə: keçmədi — ${tk}: ${post.title}`); return { state: st, sum: [] }; }
+  }
   // Xülasə və ya konkret subyekt yoxdursa: mənbə səhifəsinin təsviri (ehtiyat, dil modeli yox). Subyekt yenə yoxdursa və ya xəbər xaricdən
   // çıxırsa kart getmir (koordinator, 2026-12-01).
   if (!post.sum || !post.subyekt) {

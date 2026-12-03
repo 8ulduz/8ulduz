@@ -121,7 +121,11 @@ test("struktur 6: every Node script that sends or publishes stories applies the 
   // yalnız sahə silir və nişan qoyur; lentə gedən sətir saytda oz_x.reel_check-dən (Azərbaycan mövzusu qaydası) keçir.
   // fb-sil.cjs: sahibin göstərişi ilə adı açıq verilən Facebook videolarını silir (və ya başlığa görə nömrəni yalnız oxuyur) — xəbər yazmır,
   // paylaşmır.
-  const known = new Set([...writers, "indexnow.cjs", "milli.cjs", "serve.cjs", "speed.cjs", "tixac.cjs", "meta-yoxla.cjs", "tiktok-demo.cjs", "video-arxiv.cjs", "ses-lugat.cjs", "veb-video.cjs", "video-dil.cjs", "video-menbe.cjs", "video-qayda.cjs", "video-sekil.cjs", "sekil-isit.cjs", "video-ortuk.cjs", "qaynar-hesabat.cjs", "sinaq-hesabat.cjs", "dil-yoxla.cjs", "dil-lugat.cjs", "video-futbol.cjs", "video-yazi.cjs", "gemini-say.cjs", "tixac-paylas.cjs", "video-serhed.cjs", "video-durum.cjs", "video-x-isti.cjs", "video-turkiye.cjs", "az-maraq.cjs", "ig-artim.cjs", "qadaga.cjs", "fb-sil.cjs", "videolent-yoxla.cjs"]);
+  // paylasim-nezaret.cjs: öz video postlarımızı platformalardan yalnız oxuyur (Graph, YouTube), qaydaları yoxlayır, video-dayan budağına blok,
+  // GitHub-a issue və sahibə Telegram xəbərdarlığı yazır — xəbər yazmır, paylaşmır və lentə yazmır. video-blok.cjs: həmin blokları oxuyur və yazır.
+  // video-tekrar.cjs: hadisənin izi və platformanın öz siyahısında təkrar (2026-12-02) — yalnız mətnləri müqayisə edir, şəbəkə işi yoxdur,
+  // heç nə yazmır və paylaşmır; onu sosial-video.cjs, youtube.cjs və tiktok.cjs çağırır (yuxarıdakı siyahıdadır).
+  const known = new Set([...writers, "paylasim-nezaret.cjs", "video-blok.cjs", "indexnow.cjs", "milli.cjs", "serve.cjs", "speed.cjs", "tixac.cjs", "meta-yoxla.cjs", "tiktok-demo.cjs", "video-arxiv.cjs", "ses-lugat.cjs", "veb-video.cjs", "video-dil.cjs", "video-menbe.cjs", "video-qayda.cjs", "video-sekil.cjs", "sekil-isit.cjs", "video-ortuk.cjs", "qaynar-hesabat.cjs", "sinaq-hesabat.cjs", "dil-yoxla.cjs", "dil-lugat.cjs", "video-futbol.cjs", "video-yazi.cjs", "gemini-say.cjs", "tixac-paylas.cjs", "video-serhed.cjs", "video-durum.cjs", "video-x-isti.cjs", "video-turkiye.cjs", "az-maraq.cjs", "ig-artim.cjs", "qadaga.cjs", "fb-sil.cjs", "videolent-yoxla.cjs", "video-tekrar.cjs"]);
   const all = fs.readdirSync(path.join(root, ".github/scripts")).filter(f => f.endsWith(".cjs"));
   assert.deepEqual(all.filter(f => !known.has(f)), [], "yeni Node skripti: xəbər yazırsa policyViolation işlətsin və bu siyahıya əlavə olunsun");
 });

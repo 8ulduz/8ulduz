@@ -74,6 +74,10 @@ on:
       - tests/fixtures/ortuk-aktyor/**
       - tests/fixtures/ortuk-proyektor/**
       - .github/scripts/sosial-video.cjs
+      - .github/scripts/video-blok.cjs
+      - .github/scripts/paylasim-nezaret.cjs
+      - .github/scripts/youtube.cjs
+      - .github/scripts/video-tekrar.cjs
       - .github/workflows/sosial-video.yml
       - .github/ses-server/az_text.py
       - .github/ses-server/ses-lugat.json
@@ -110,6 +114,9 @@ jobs:
     # xülasəyə bir sətir düşür, gündəlik hesabat (qaynar-hesabat.yml) cədvəl verir.
     env:
       GEMINI_SAY_FAYL: .sosial-video/gemini.json
+      # Önizləmə (əl ilə, paylas=false) qeyri-vacibdir (koordinator, 2026-12-02: həmin gün önizləmələr 118 sorğu etdi, canlı video kvota
+      # bitdiyi üçün 14:41 UTC-dən dayandı): kvota günü (canlı dəftər keşdən oxunur) və ya əsas lite model 80%-ə çatanda Gemini çağırılmır.
+      GEMINI_QEYRI_VACIB: ${{ (github.event_name == 'workflow_dispatch' && !inputs.paylas) && '1' || '' }}
       # Yad örtüyə görə rədd edilən klipin izi (video-ortuk.cjs izYaz/izTap; 2026-11-30): eyni klip başqa mənbədən gəlsə Gemini soruşulmur.
       # Yalnız canlı işdə — PR nümunəsi izi oxumur və yazmır.
       VIDEO_IZ_FAYL: ${{ github.event_name != 'pull_request' && '.sosial-video/klip-iz.json' || '' }}
@@ -129,6 +136,8 @@ jobs:
       # Yad örtük (video-ortuk.cjs): hazır videoda başqa kanalın loqosu, su nişanı, altyazısı qalıbsa və ya yoxlanmadısa TikTok/YouTube/veb də getmir.
       # Real kadr (2026-11-30): videoda hadisənin real klipi yoxdursa (xidmət videosu deyil) heç yerə getmir.
       yoxlandi: ${{ steps.yoxla.outcome == 'success' && steps.real.outcome == 'success' && steps.ortuk.outputs.ok == '1' && '1' || '0' }}
+      # Paylaşım nəzarətçisi (paylasim-nezaret.yml) bu videonu bloklayıbsa TikTok və YouTube-a da getmir.
+      blok: ${{ steps.paylas.outputs.blok }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -137,6 +146,10 @@ jobs:
             .github/scripts/social.cjs
             .github/scripts/topics.cjs
             .github/scripts/sosial-video.cjs
+            .github/scripts/video-blok.cjs
+            .github/scripts/paylasim-nezaret.cjs
+            .github/scripts/youtube.cjs
+            .github/scripts/video-tekrar.cjs
             .github/scripts/video-ssenari.cjs
             .github/scripts/video-qayda.cjs
             .github/scripts/video-dil.cjs
@@ -368,6 +381,8 @@ jobs:
           EVENT: ${{ github.event_name }}
           # Növbə (video-durum.cjs): seçən iş növbəti işi başladır və başqa işlərin paylaşım nəticəsini dəqiqədə bir birləşdirir.
           GH_TOKEN: ${{ github.token }}
+          # Paylaşım nəzarətçisinin blokları (paylasim-nezaret.yml → video-dayan budağı, dayan.json): canlı seçim oxuyur, önizləmə yox.
+          VIDEO_BLOK: '1'
           VIDEO_NOVBE: ${{ vars.VIDEO_NOVBE }}
           VIDEO_IS_BAS: ${{ steps.vaxt.outputs.bas }}
           # Əl ilə seçim (tur + xeber; koordinator, 2026-12-01 — Ms. Rachel: #591-dən əvvəlki yalançı rəddin izi): klipin rədd izi (klip-iz.json)
@@ -396,6 +411,7 @@ jobs:
           # Sahib 2026-11-22: «Xəbər uzun olsun biraz və videogörüntü olsun o xəbərə uyğun» (video-ssenari.cjs). Biri yoxdursa
           # həmin hissə ötürülür: mətn mənbənin öz cümlələrindən, fon tünd göy. Gemini kadrları da seçimin içində yoxlayır (media qaydası).
           GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}   # PR canlı açarın kvotasından yemir
+          GEMINI_API_KEY_2: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY_2 || '' }}   # ikinci açar: yalnız birincinin günlük limitindən sonra (gemini-say.cjs acarlar)
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           # Bank klipləri (Pixabay, Pexels) 2026-11-29-dan söndürülüb: görüntü mənbə videosu, xəbərin şəkilləri, yoxdursa xəbər kartı.
@@ -699,6 +715,7 @@ jobs:
         continue-on-error: ${{ github.event_name == 'pull_request' }}
         env:
           GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}   # PR canlı açarın kvotasından yemir
+          GEMINI_API_KEY_2: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY_2 || '' }}   # ikinci açar: yalnız birincinin günlük limitindən sonra (gemini-say.cjs acarlar)
         run: node .github/scripts/video-ortuk.cjs yoxla video-out/video.mp4 video-out/video.json
       # Daimi nümunə (koordinator, 2026-11-29): aktyor klipi (iş 46280397051) — mənbənin çəhrayı fonlu altyazısı bizim blokun altında idi və
       # paylaşıldı. Son qapı (OCR + bizim ASS sətirləri) onu buraxsa PR qırmızıdır; Gemini cavab verməsə yalnız xəbərdarlıq.
@@ -709,6 +726,7 @@ jobs:
         if: (github.event_name == 'pull_request' && matrix.tur == 'xeber') || (github.event_name == 'workflow_dispatch' && inputs.numune)
         env:
           GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}   # PR canlı açarın kvotasından yemir
+          GEMINI_API_KEY_2: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY_2 || '' }}   # ikinci açar: yalnız birincinin günlük limitindən sonra (gemini-say.cjs acarlar)
           NUMUNE_CANLI: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         run: node .github/scripts/video-ortuk.cjs numune
       # PR: oxunuş qapısının üç halı nümunə videonun öz faylları ilə (2026-11-29, koordinator: diktorsuz video keçməli, oxunuşlu + hesabatsız
@@ -749,6 +767,7 @@ jobs:
           pip install -q faster-whisper
           python3 .github/scripts/video_dinle.py video-out/video.mp4 video-out/video.json >> "$GITHUB_STEP_SUMMARY"
       - name: Paylaş
+        id: paylas
         if: steps.sec.outputs.hazir == '1' && steps.ortuk.outputs.ok == '1' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (steps.sec.outputs.tur != 'maraqli' || vars.MARAQLI_VIDEO == '1')
         env:
           MARAQLI_VIDEO: ${{ vars.MARAQLI_VIDEO }}   # paylas maraqlı videonu yalnız 1 olanda göndərir (2026-11-26)
@@ -776,7 +795,17 @@ jobs:
           VIDEO_PAYLAS_PARALEL: ${{ vars.VIDEO_PAYLAS_PARALEL }}   # 0 — Facebook və Instagram ardıcıl (2026-11-30-dan eyni anda)
           VIDEO_IG_POLL_MS: ${{ vars.VIDEO_IG_POLL_MS }}       # Instagram emalının yoxlanma addımı (5 000 ms)
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}   # seçimdəki kimi (yoxsa paylaşma v27.0-da qalır)
+          # Nəzarətçinin blokları paylaşmadan dərhal əvvəl təzə oxunur (video-blok.cjs).
+          VIDEO_BLOK: '1'
+          GH_TOKEN: ${{ github.token }}
         run: node .github/scripts/sosial-video.cjs paylas video-out
+      # Paylaşım nəzarətçisi (paylasim-nezaret.yml) paylaşımdan dərhal sonra: hesablara çıxan postları platformanın özündən yoxlayır.
+      - name: Nəzarətçini çağır
+        if: steps.paylas.outcome == 'success' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run paylasim-nezaret.yml -R "${{ github.repository }}" --ref main || echo "nəzarətçi çağırılmadı — 15 dəqiqəlik zəncir yoxlayacaq"
       # Saytın «Video xəbərlər» zolağı üçün kiçik nüsxə (sahib, 2026-11-25: «gözqırpımı»; veb-video.cjs): 720×1280, ≤ 2,8 MB, moov əvvəldə.
       # Artefaktda veb.mp4 kimi qalır (cütü veb.json yoxdur: TikTok/YouTube yükləyicisi onu götürmür). «veb-video» işi onu YouTube
       # nömrəsi ilə R2-yə yazır. Alınmasa paylaşma dayanmır: zolaq bu videonu YouTube oynadıcısı ilə göstərir. Paylaşımdan SONRA (2026-11-30
@@ -829,7 +858,7 @@ jobs:
   # Yalnız TikTok sirləri verilir (Facebook açarı bu işə getmir).
   tiktok:
     needs: video
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.video.outputs.paylas == '1' && needs.video.outputs.yoxlandi == '1' }}
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.video.outputs.paylas == '1' && needs.video.outputs.yoxlandi == '1' && needs.video.outputs.blok != '1' }}
     uses: ./.github/workflows/tiktok.yml
     with:
       artifact: video-xeber
@@ -842,7 +871,7 @@ jobs:
   # yoxlamadan keçəndə. Facebook/Instagram alınmasa da hazır video YouTube-a gedir. Yalnız YouTube sirləri verilir.
   youtube:
     needs: video
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.video.outputs.paylas == '1' && needs.video.outputs.yoxlandi == '1' }}
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.video.outputs.paylas == '1' && needs.video.outputs.yoxlandi == '1' && needs.video.outputs.blok != '1' }}
     uses: ./.github/workflows/youtube.yml
     with:
       artifact: video-xeber

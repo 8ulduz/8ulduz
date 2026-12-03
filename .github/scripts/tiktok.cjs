@@ -200,6 +200,7 @@ async function api(f, token, p, body, method = "POST") {
 // 2026-11-26): videonun dili video.json «lang»-dır (profili yoxdursa az), mətnlər .github/video-dil/<dil>.json «tiktok» və «abune»
 // bölmələrindədir. VED — az profilininki.
 const { dil, videonunDili, fmt } = require("./video-dil.cjs");
+const VTK = require("./video-tekrar.cjs");
 const VED = Object.fromEntries(Object.entries(dil("az").abune).map(([k, v]) => [k, v.ved]));
 const abuneLine = meta => { const D = videonunDili(meta); return fmt(D.tiktok.abune, { ved: (D.abune[meta?.kind] || D.abune.xeber).ved }); };
 // Videonun mətni (post_info.title). TikTok-da keçid basılmır: sayt profilin «bio» hissəsindədir.
@@ -450,6 +451,27 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     }
   }
   if (mode === "inbox" && inboxFull()) return res;
+
+  // Hesabın öz siyahısı (video-tekrar.cjs platformaTekrar; 2026-12-02 — paralel işlər eyni hava videosunu Facebook-a 4, Instagram-a 8 dəfə
+  // göndərdi): son 24 saatda eyni başlıq, eyni günün hava videosu, eyni hadisə. video.list icazəsi lazımdır (indiki tokendə yoxdur —
+  // jurnala yazılır, yalnız öz qeydimizlə yoxlanır). Qaralamalar (inbox) sahib dərc edənə qədər siyahıda görünmür. Siyahı oxunmasa gedir.
+  if (!v.m.sinaq && env.VIDEO_PLATFORMA_YOXLA !== "0") {
+    if (!scope.includes("video.list")) ctx.log("tiktok: tokendə video.list icazəsi yoxdur — hesabın öz siyahısında təkrar yoxlanmır, yalnız öz qeydimizlə (icazə: TikTok tətbiqində video.list, sonra yenidən qoşulma — docs/tiktok.md «Qoşulma»)");
+    else {
+      const l = await api(f, auth.access, "video/list/?fields=id,title,video_description,create_time", { max_count: 20 });
+      if (l.code !== "ok") ctx.log(`::warning::tiktok: hesabın öz videoları oxunmadı (${l.code}${l.message ? `: ${l.message}` : ""}) — platforma yoxlaması bu dəfə yoxdur`);
+      else {
+        const postlar = (Array.isArray(l.data.videos) ? l.data.videos : []).map(x => ({ t: Number(x.create_time) * 1000, metn: String(x.video_description || x.title || "") }));
+        const tk = VTK.platformaTekrar({ id: v.m.id, title: v.m.title, text: v.m.text || v.m.summary || "", tur: v.m.kind }, postlar, now, env);
+        if (tk) {
+          posted[v.id] = { t: sec, s: "FAILED:tekrar", n: v.name, a: 2 };
+          ctx.log(`tiktok: ötürülür (hesabda ${tk.replace(/^platformada /, "")}) — ${v.name}`);
+          res.skipped.push([v.id, tk]);
+          return res;
+        }
+      }
+    }
+  }
 
   const plan = chunks(v.buf.length);
   const source_info = { source: "FILE_UPLOAD", video_size: v.buf.length, chunk_size: plan.chunk_size, total_chunk_count: plan.total_chunk_count };
