@@ -44,7 +44,7 @@ const lowerAz = s => String(s).replace(/I/g, "ı").replace(/İ/g, "i").toLowerCa
 const SAIT = "aıoueəiöü", QALIN = "aıou";
 // OZU: qapının özü düzəldən siniflər (DS.doldur) — Gemini-yə düzəlişə getmir: modeldən rəqəm və il istənilmir.
 const OZU = new Set(["say", "il", "idman", "adyaz", "ahenk"]);
-const SERT = new Set(["turk", "herf", "dil", "qisaltma", "yazilis", "say", "il", "idman", "adyaz", "ahenk"]), YUMSAQ = new Set(["yazi", "namelum"]);
+const SERT = new Set(["turk", "herf", "dil", "qisaltma", "yazilis", "say", "il", "idman", "adyaz", "ahenk", "feil"]), YUMSAQ = new Set(["yazi", "namelum"]);
 const YUMSAQ_MAX = 2;
 const sonSait = w => { for (let i = w.length - 1; i >= 0; i--) if (SAIT.includes(w[i])) return w[i]; return ""; };
 const ilkSait = s => { for (const c of s) if (SAIT.includes(c)) return c; return ""; };
@@ -922,6 +922,31 @@ function muracietCinsi(s) {
 //   opt.son     true — son qapı (mənbə əldə yoxdur): böyük hərflə başlayan naməlum söz ad sayılır, seçimdə mənbə ilə yoxlanıb.
 //   opt.istinad videonun başqa yazıları, opt.sayMenbe (yoxdursa opt.menbe), opt.tarix — say qapısı üçün (DS.yoxla).
 //   opt.say     false — say qapısı işləmir.
+// Eyni kökdən iki feil dalbadal (koordinator, 2026-12-03 — Muş, iş 47044873250: kadr cümləsi «Ailə avtosalonun qarşısında maşınların
+// əhatəsində dayanaraq dayanıb şəkil çəkdirir.» FB və IG-yə getdi): feili bağlama (-araq/-ərək, -ıb/-ib/-ub/-üb, -an/-ən, -ınca/-incə)
+// və dərhal ardınca eyni kökdən söz («dayanaraq dayanıb», «gedərək gedib», «baxıb baxır»). Kök ən azı 3 hərfdir; defisli təkrar
+// («yavaş-yavaş»), eyni sözün təkrarı və inkarlı quruluş («qalıb qalmadığı») ayrıca hallardır. → [{ soz: «dayanaraq dayanıb», teklif: «dayanıb», cumle }].
+const FEIL_BAGLAMA = /^(\p{L}{3,}?)(?:y?araq|y?ərək|ıb|ib|ub|üb|yıb|yib|yub|yüb|ınca|incə|unca|üncə|yınca|yincə|yunca|yüncə)$/u;
+const SOYAD = /(?:ov|ova|ev|eva|li|lı|lu|lü|zadə|oğlu|qızı)$/u;
+function feilTekrari(text) {
+  const out = [], t = String(text ?? "");
+  for (const c of t.split(/(?<=[.!?…])\s+/)) {
+    const w = c.match(/\p{L}+(?:-\p{L}+)*/gu) || [];
+    for (let i = 0; i + 1 < w.length; i++) {
+      if (w[i].includes("-") || w[i + 1].includes("-")) continue;
+      // Ad və soyad (koordinator, 2026-12-03): «Həbib Həbibov», «Nəcib Nəcibli», «Rəqib Rəqibli» — kök + ib, soyad eyni kökdən. Hər iki söz
+      // böyük hərflə başlayırsa və ya ikinci söz soyad şəkilçisi ilə bitirsə — feil deyil.
+      if (/^\p{Lu}/u.test(w[i]) && /^\p{Lu}/u.test(w[i + 1])) continue;
+      if (SOYAD.test(lowerAz(w[i + 1]))) continue;
+      const a = lowerAz(w[i]), b = lowerAz(w[i + 1]), m = a.match(FEIL_BAGLAMA);
+      if (!m || a === b) continue;
+      const kok = m[1];
+      // İnkar (-ma/-mə) ayrıca haldır: «qalıb qalmadığı», «gəlib gəlmədiyi» düzgün quruluşdur.
+      if (b.startsWith(kok) && b.length > kok.length && /^(?:y?[ıiuüaə]|d[ıiuü]|r|s|n|ac|əc|aq|ək)/u.test(b.slice(kok.length))) out.push({ soz: `${w[i]} ${w[i + 1]}`, teklif: w[i + 1], cumle: c.length > 140 ? c.slice(0, 140) + "…" : c });
+    }
+  }
+  return out;
+}
 function sozleriYoxla(text, opt = {}) {
   const L = opt.lugat || lugat(opt.dil || "az", opt);
   const adlar = menbeAdlari(opt.menbe);
@@ -937,6 +962,7 @@ function sozleriYoxla(text, opt = {}) {
     subheli.push({ soz, nov, ...(teklif ? { teklif } : {}), cumle: cumle.length > 140 ? cumle.slice(0, 140) + "…" : cumle });
   };
   const t = String(text ?? "").replace(/[’ʼ`]/g, "'").replace(/https?:\/\/\S+/g, " ");
+  for (const x of feilTekrari(t)) elave(x.soz, "feil", x.teklif, x.cumle);
   // Hərfi tərcümə (kalka.txt): ifadə söz başlanğıcında axtarılır.
   const kicik = ` ${lowerAz(t).replace(/[^\p{L}\p{N}-]+/gu, " ")} `;
   for (const [k, v] of L.kalka) if (kicik.includes(` ${k}`)) elave(k, "kalka", `${k}… → ${v}…`, "");
@@ -1138,7 +1164,8 @@ function adQoru(evvel, sonra, opt = {}) {
 const NOV_AD = { turk: "türkcə söz", herf: "hərf səhvi və ya nöqtəsiz yazılış", dil: "mətn Azərbaycan dilində deyil", qisaltma: "oxunuşu bilinməyən qısaltma",
   yazilis: "oxunuşu bilinməyən yazılış", yazi: "yazı səhvi ola bilər", ad: "lüğətdə və mənbədə olmayan ad", xarici: "xarici yazılışlı ad", namelum: "lüğətdə yoxdur", kalka: "hərfi tərcümə (kalka)",
   say: "say tələb edən ifadə rəqəmsizdir", il: "tarixin ili düşüb", sozsay: "sözlə yazılan say mənbədə yoxdur",
-  idman: "idman növünə yad termin", adyaz: "adın yazılışı mənbədəki oxunuşa uyğun deyil", ahenk: "saitlərin ahəngi pozulub" };
+  idman: "idman növünə yad termin", adyaz: "adın yazılışı mənbədəki oxunuşa uyğun deyil", ahenk: "saitlərin ahəngi pozulub",
+  feil: "eyni kökdən iki feil dalbadal" };
 const izah = r => r.subheli.slice(0, 12).map(x => `«${x.soz}» — ${NOV_AD[x.nov]}${x.teklif ? ` (${x.teklif})` : ""}`).join("; ")
   + (r.subheli.length > 12 ? `; və daha ${r.subheli.length - 12}` : "");
 
@@ -1215,4 +1242,4 @@ function main(argv = process.argv.slice(2)) {
 if (require.main === module) process.exitCode = main();
 
 module.exports = { lugat, varmi, ahengDuzelt, ahengle, MECBURI, boyukBasla, duzelir, yol, taniyir, turkdur, oxsar, noqteli, yaziYoxla, metnYoxla, videoYoxla, izah, skelet, sade, menbedeVar, menbeAdlari, adQoru, YAZDIR, MURACIET, muracietCinsi,
-  lowerAz, NOV_AD, SERT, OZU, YUMSAQ, YUMSAQ_MAX, KOK, DS };
+  lowerAz, NOV_AD, SERT, OZU, YUMSAQ, YUMSAQ_MAX, KOK, DS, feilTekrari };

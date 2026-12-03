@@ -45,8 +45,8 @@
     ]
    },
    "kohne_fokus": 0.75,
-   "gozle": "kesim_uz_tam",
-   "gozle_izah": "üz (x 0,35–0,77) 9:16 pəncərəyə sığır — kəsimə icazə var, pəncərə üzü kənar ehtiyatı ilə TAM içinə alır; örtük üçün böyütmə üzü kəsmir"
+   "gozle": "tam_en",
+   "gozle_izah": "üz (x 0,35–0,77) 9:16 pəncərəyə sığır, amma kvadrat mənbədə kəsim kadrın 44%-ni atır — kəsim həddi 15% (koordinator, 2026-12-03), tam en; əvvəl (2026-12-01) kesim_uz_tam idi"
   },
   {
    "ad": "Bahar Muradova",
@@ -255,6 +255,44 @@
    "kohne_fokus": 0.5,
    "gozle": "tam_en",
    "gozle_izah": "üz qutusu yalnız yaxın plana aiddir — plan dəyişən klipdə kəsim yoxdur"
+  },
+  {
+   "ad": "Muş: avtosalon qarşısında xatirə şəkli",
+   "tarix": "2026-12-03",
+   "is": 47063199239,
+   "sikayet": "koordinator: «Kadr yarım düşüb» — 9:16 kəsim (44%), telefon tutan qadın sağ kənarda yarım, uşaqlar kəsik; canlı nüsxədə (iş 47044873250) eyni klip tam en idi; sahib: «hərşey yarım düşür»",
+   "menbe": "@bosunatiklama (X)",
+   "olcu": [
+    [
+     540,
+     540
+    ]
+   ],
+   "olcu_qeyd": "jurnal: «mənbə 540×540; mənbə kadrının 44%-i kəsilib»",
+   "ortuk": {
+    "sil": [
+     {
+      "x0": 0.36,
+      "y0": 0.91,
+      "x1": 0.64,
+      "y1": 0.95,
+      "tip": "kanal_adi",
+      "hereketli": false,
+      "yazi": "Kaynak: IG/akhan.auto"
+     }
+    ],
+    "uzler": [
+     {
+      "x0": 0.54,
+      "y0": 0.24,
+      "x1": 0.61,
+      "y1": 0.33
+     }
+    ]
+   },
+   "kohne_fokus": 0.5,
+   "gozle": "tam_en",
+   "gozle_izah": "bir üz pəncərəyə sığır, amma kvadrat mənbədə kəsim 44% atır — həddi (15%) keçir, üzdən asılı olmayaraq tam en"
   }
  ]
 }

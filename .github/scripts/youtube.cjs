@@ -50,6 +50,7 @@ const MARK = Buffer.from("8ulduz.az");
 // pəncərəsi ilə açır (Shorts təsvirində keçid basılmır; adi baxış səhifəsində basılır). VED, CHANNEL — az profilininki.
 const { dil, videonunDili, fmt } = require("./video-dil.cjs");
 const VTK = require("./video-tekrar.cjs");
+const VSN = require("./video-sonra.cjs");
 const VED = Object.fromEntries(Object.entries(dil("az").abune).map(([k, v]) => [k, v.ved]));
 const CHANNEL = dil("az").youtube.kanal;
 // Başqasının videosu: bu ünvanlardan gələn fayl və ya keçid YouTube-a getmir.
@@ -114,6 +115,9 @@ function options(env = process.env) {
     // hazır video — yaş, növün ötürülməsi (atla), növbə ritmi və ara gözlənmir, Shorts 3 dəqiqəyədək; kanalın 24 saatlıq həddi, gündəlik
     // hədd, təkrar, siqnal dayanması, saytın qaydası və yad video yoxlaması qalır.
     el: env.YOUTUBE_EL === "1",
+    // «Sonra göndər» (video-sonra.cjs; YOUTUBE_SONRA=1 — video-yeniden sonra rejimi): əl ilə göndərmə kimi (yaş, atla), amma növbə ritmi
+    // və ara GÖZLƏNİR; tutulubsa element yenidən planlanır.
+    sonra: env.YOUTUBE_SONRA === "1",
     category: /^\d{1,3}$/.test(env.YOUTUBE_CATEGORY || "") ? env.YOUTUBE_CATEGORY : "25",   // 25 = News & Politics
     notify: env.YOUTUBE_NOTIFY !== "0",
     atla: new Set(String(env.YOUTUBE_ATLA ?? "").trim() === "" ? ATLA.split(",") : String(env.YOUTUBE_ATLA).split(/[\s,]+/).filter(x => x && x !== "-")),
@@ -375,6 +379,11 @@ function kanalHeddi(state, sec, env = {}) {
   if (e > 0) return Math.min(e, 50);
   return state.hedd ? state.hedd + (sec - (state.heddT || 0) > 3 * 86400 ? 1 : 0) : KANAL_HEDD;
 }
+// novbeReason-un gözləməsi (dəqiqə): ritmdirsə ritmin boşalmasına qalan vaxt, həddirsə 60 (bir saatdan sonra yenə baxılır).
+function novbeGozle(v, state, sec, env = {}) {
+  const hedd = kanalHeddi(state, sec, env), ritm = Math.round(AKTIV_DEQ / hedd), ara = v.pille === 1 ? ritm : Math.round(ritm * 1.5), lastAgo = Math.round((sec - (state.last || 0)) / 60);
+  return lastAgo < ara && kanalYuklemeleri(state, sec).length < hedd - (v.pille === 1 ? 1 : 3) ? ara - lastAgo : 60;
+}
 function novbeReason(v, state, sec, env = {}) {
   if (v.prio) return "";
   const hedd = kanalHeddi(state, sec, env), n = kanalYuklemeleri(state, sec).length;
@@ -490,6 +499,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   const missing = KEYS.filter(k => !env[k]);
   if (missing.length) { ctx.log(`youtube: açar yoxdur (${missing.join(", ")}) — ötürülür. Qurulum: docs/youtube.md`); return res; }
   prune(state, now);
+  VSN.temizle(state, now);
   const posted = state.posted;
   hesabAc(state, env, now, ctx.log);
   for (const [k, d] of Object.entries(state.dur || {})) ctx.log(`::warning::youtube: «${k}» dayandırılıb — ${d.sebeb} (https://youtu.be/${d.v}); açmaq: Variables YOUTUBE_ACIQ=${d.t}`);
@@ -511,18 +521,21 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     if (why) { res.skipped.push([id, why]); ctx.log(`youtube: ötürülür (${why}) — ${name}`); continue; }
     const h = "h:" + sha(buf), t = titleKey(m.title);
     if (posted[h] || (!m.sinaq && posted[t])) { ctx.log(`youtube: bu video (və ya bu başlıq) artıq yüklənib — ${name}`); continue; }
-    list.push({ id, m, buf, at, h, t, name, prio: m.sinaq ? 2 : kindOf(m) === "icmal" ? 1 : 0, pille: opt.el ? 0 : pilleOf(m), yer: YERLI.has(novOf(m)) ? 1 : 0 });
+    list.push({ id, m, buf, at, h, t, name, prio: m.sinaq ? 2 : kindOf(m) === "icmal" ? 1 : 0, pille: opt.el && !opt.sonra ? 0 : pilleOf(m), yer: YERLI.has(novOf(m)) ? 1 : 0 });
   }
   if (!list.length) { ctx.log(`youtube: yüklənəcək yeni video yoxdur${videos.length ? ` (${videos.length} fayl baxıldı)` : ""}`); return res; }
   list.sort((x, y) => y.prio - x.prio || x.pille - y.pille || y.yer - x.yer || y.at - x.at);
   const v = list[0];
-  if ((state.pause || 0) > sec) { ctx.log(`youtube: fasilə (${state.why || "YouTube həddi"}), ${Math.ceil((state.pause - sec) / 60)} dəq qalıb`); return res; }
+  // «Sonra göndər» (video-sonra.cjs): sahibin elementi (və sonra rejimi) ritm/ara/hədd səbəbindən ötürüləndə növbəyə yazılır,
+  // video-yeniden ritmin boşalacağı vaxta planlanır.
+  const sonra = (sebeb, gozle) => VSN.planla(state, { run: VSN.isOf(env), net: "youtube", m: { ...v.m, id: v.id }, sebeb, gozle, env, fetch: f, log: ctx.log, now, hamisi: opt.sonra });
+  if ((state.pause || 0) > sec) { ctx.log(`youtube: fasilə (${state.why || "YouTube həddi"}), ${Math.ceil((state.pause - sec) / 60)} dəq qalıb`); await sonra("fasilə", Math.ceil((state.pause - sec) / 60)); return res; }
   const day = uploadsSince(state, sec), lastAgo = Math.round((sec - (state.last || 0)) / 60);
-  if (day >= opt.maxDay) { ctx.log(`youtube: 24 saatda ${day} video yükləndi (hədd ${opt.maxDay}) — növbəti sonra`); return res; }
-  if (!v.prio && v.pille !== 0 && lastAgo < opt.minGapMin) { ctx.log(`youtube: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); return res; }
+  if (day >= opt.maxDay) { ctx.log(`youtube: 24 saatda ${day} video yükləndi (hədd ${opt.maxDay}) — növbəti sonra`); await sonra("gündəlik hədd", 60); return res; }
+  if (!v.prio && v.pille !== 0 && lastAgo < opt.minGapMin) { ctx.log(`youtube: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); await sonra("ara", opt.minGapMin - lastAgo); return res; }
   // Kanalın öz 24 saatlıq həddi içində sıra: qaynar → Azərbaycan → dünya/X/hesab (növbə və ara — novbeReason).
   const nw = novbeReason(v, state, sec, env);
-  if (nw) { res.skipped.push([v.id, nw]); ctx.log(`youtube: ötürülür (${nw}) — ${v.name}`); return res; }
+  if (nw) { res.skipped.push([v.id, nw]); ctx.log(`youtube: ötürülür (${nw}) — ${v.name}`); await sonra(nw, novbeGozle(v, state, sec, env)); return res; }
 
   let tok;
   try { tok = await token(f, env); ctx.mask(tok.access); }
@@ -547,7 +560,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     // onlarda tarixli başlıq yoxlanır, yoxsa ikinci günün hava videosu dünənkinin təkrarı sayılardı.
     const link = linkOf(v.m), key = v.t, ownLink = link !== HOME && ["xeber", "icmal"].includes(kindOf(v.m));
     const dup = v.m.sinaq ? null : ch.items.find(x => titleKey(x.title) === key || (ownLink && x.description.includes(link)));
-    if (dup) { remember(dup.id, true); ctx.log(`youtube: kanalda artıq var (https://www.youtube.com/shorts/${dup.id}) — ${v.name}`); return res; }
+    if (dup) { remember(dup.id, true); VSN.bitdi(state, { run: VSN.isOf(env), net: "youtube", now }); ctx.log(`youtube: kanalda artıq var (https://www.youtube.com/shorts/${dup.id}) — ${v.name}`); return res; }
     // Kanalın öz siyahısı, son 24 saat (video-tekrar.cjs platformaTekrar; 2026-12-02 — paralel işlər eyni hava videosunu Facebook-a 4,
     // Instagram-a 8 dəfə göndərdi): eyni günün hava videosu (rəqəmlər fərqli ola bilər) və eyni hadisə. Siyahı oxunmasa yükləmə gedir.
     const tk = v.m.sinaq || env.VIDEO_PLATFORMA_YOXLA === "0" ? "" : VTK.platformaTekrar({ id: v.m.id, title: v.m.title, text: v.m.text || v.m.summary || "", tur: kindOf(v.m) },
@@ -580,6 +593,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   const vid = clean(sent.video?.id), priv = sent.video?.status?.privacyStatus || resource.status.privacyStatus;
   remember(vid);
   state.last = sec;
+  VSN.bitdi(state, { run: VSN.isOf(env), net: "youtube", now });
   ctx.log(`youtube: yükləndi — https://www.youtube.com/shorts/${vid || "?"} (${priv}) — ${v.name}`);
   if (priv !== resource.status.privacyStatus) ctx.log(`youtube: DİQQƏT — ${resource.status.privacyStatus} istənmişdi, YouTube ${priv} qoydu (kanalın standart ayarı və ya yoxlama). YouTube Studio-da baxın`);
   if (sent.video?.status?.uploadStatus === "rejected") ctx.log(`youtube: DİQQƏT — YouTube videonu rədd etdi (${sent.video.status.rejectionReason || "?"})`);
