@@ -15,6 +15,12 @@ const fs = require("fs"), path = require("path");
 const SAXLA_GUN = 7, VACIB_PAY = 0.8;
 // Məlum pulsuz günlük limitlər (2026-11-29, 429 cavablarından): lite 500, flash 20. Yeni model: 429-un quotaValue-su dəftərə yazılır.
 const LIMIT = m => (/lite/.test(m) ? 500 : 20);
+// İkinci açar (sahib, 2026-12-03: «biz 2 cisini açmalıydıq limitə takılmayaq deyə» — riski bilərək; açar ayrıca Google layihəsindədir,
+// GEMINI_API_KEY_2): yalnız birinci açar həmin model üçün 429 «günlük limit» verəndən sonra işlənir. Dəftərdə ayrıca sayılır — modelin
+// adına « (açar 2)» əlavə olunur (bitib, limit də ayrıdır). acarlar: [{ key, n }] — ikinci açar yoxdursa (və ya birinci ilə eynidirsə) biri.
+const ACAR2 = " (açar 2)";
+const acarAdi = (model, n = 1) => (n === 2 ? `${model}${ACAR2}` : model);
+const acarlar = (key, env = process.env) => [{ key, n: 1 }, ...(env.GEMINI_API_KEY_2 && env.GEMINI_API_KEY_2 !== key ? [{ key: env.GEMINI_API_KEY_2, n: 2 }] : [])];
 // Saat: testlər sabit vaxt verir (_saat) — kvota günü 08:00 UTC-də dəyişir, «indi + 30 dəq» testi 07:30–08:00 UTC arasında yeni günə
 // düşürdü (koordinator, 2026-12-01). Canlıda həmişə Date.now().
 let saat = () => Date.now();
@@ -194,4 +200,4 @@ function ferqTetbiq(f, { env = process.env, now = saat() } = {}) {
   return f.gun === d.gun;
 }
 
-module.exports = { gunOf, faylOf, cagiran, meqsedOf, MEQSED, oxu, qeyd, bitdi, bitib, alinmadi, tutum, doludur, cemi, xulase, hesabat, ferqOf, ferqTetbiq, VACIB_PAY, LIMIT, _sifirla, _saat };
+module.exports = { ACAR2, acarAdi, acarlar, gunOf, faylOf, cagiran, meqsedOf, MEQSED, oxu, qeyd, bitdi, bitib, alinmadi, tutum, doludur, cemi, xulase, hesabat, ferqOf, ferqTetbiq, VACIB_PAY, LIMIT, _sifirla, _saat };

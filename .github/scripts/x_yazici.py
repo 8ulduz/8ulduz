@@ -282,11 +282,14 @@ def ask_gemini(prompt, key, max_tokens=4000, lite=False, images=None):
     order = list(dict.fromkeys(([GEMINI_MODEL] if GEMINI_MODEL else []) + (listed or list(FALLBACK_MODELS))))[:4]
     if lite:   # 2026-11-23: açarın flash kvotası günün ortasında bitdi (başqa işlər də eyni açarı işlədir), qısa videolar izahsız qaldı
         order += [m for m in (_safe_models(key, lite=True) or list(LITE_MODELS)) if m not in order][:2]
-    for model in order:
+    for model, (akey, n_acar) in ((m, k) for m in order for k in acarlar(key)):
+        ad = acar_adi(model, n_acar)
+        if n_acar == 2 and model not in gunluk_bitdi:   # ikinci açar yalnız birincinin bu model üçün günlük limitindən sonra
+            continue
         doc = None
         for attempt in range(3):   # 503 (yüklüdür) və 429 keçicidir: gözləyib təkrar; 404 (model yoxdur) — növbəti model
             req = urllib.request.Request(f"{GEMINI}/{model}:generateContent", data=body, method="POST",
-                                         headers={"x-goog-api-key": key, "Content-Type": "application/json"})
+                                         headers={"x-goog-api-key": akey, "Content-Type": "application/json"})
             try:
                 with urllib.request.urlopen(req, timeout=150) as r:
                     doc = json.loads(r.read().decode("utf-8"))
@@ -294,26 +297,29 @@ def ask_gemini(prompt, key, max_tokens=4000, lite=False, images=None):
             except urllib.error.HTTPError as e:
                 raw = _body(e)
                 why = _why(e, raw)
-                tried.append(f"{model}: {e.code} {why}")
+                tried.append(f"{ad}: {e.code} {why}")
                 if e.code == 429:
                     gunluk = _gunluk_limit(raw)
                     if gunluk is not None:
-                        defter_qeyd(bitdi=model, limit=gunluk)
+                        defter_qeyd(bitdi=ad, limit=gunluk)
+                        if n_acar == 1:
+                            gunluk_bitdi.add(model)
                 # «exceeded your current quota»: gözləmək kömək etmir, növbəti model (əvvəl hər model 3 dəfə, 90 s gözlənilirdi —
                 # 2026-11-23 işi 18 dəqiqəsini belə keçirdi, 30 dəqiqəlik həddə yaxın)
                 if e.code not in (429, 500, 503) or e.code == 429 and "quota" in why.lower():
                     break
                 time.sleep(15 * (attempt + 1))
             except (TimeoutError, OSError, ValueError) as e:   # cavab gecikdi, bağlantı qırıldı, JSON pozuq: növbəti model
-                tried.append(f"{model}: {type(e).__name__}")
+                tried.append(f"{ad}: {type(e).__name__}")
                 break
         if doc is None:
             continue
         cand = (doc.get("candidates") or [{}])[0]
         parts = (cand.get("content") or {}).get("parts") or []
         end = cand.get("finishReason") or ""   # MAX_TOKENS: cavab həddə dəyib kəsilib (düşünmə də həddən yeyir)
-        defter_qeyd(model=model)
-        print(f"Model: {model}" + (f" (cavab sonu: {end})" if end not in ("", "STOP") else ""), flush=True)
+        defter_qeyd(model=ad)
+        print(f"Model: {model}" + (" — AÇAR 2 (birinci açarın bu model üçün günlük limiti bitib)" if n_acar == 2 else "")
+              + (f" (cavab sonu: {end})" if end not in ("", "STOP") else ""), flush=True)
         if images:   # koordinator, 2026-12-01: şəkillər sorğunu nə qədər böyüdür və gecikdirir
             print(f"Gemini sorğusu: {len(body) // 1024} KB, {len(images)} şəkil, {time.monotonic() - t0:.1f} s", flush=True)
         return "".join(p.get("text", "") for p in parts if not p.get("thought"))
@@ -365,6 +371,20 @@ def _gunluk_limit(raw):
 # hər uğurlu sorğu modeli ilə, günlük limiti bitən model (429 PerDay) limiti ilə həmin formatda (kvota günü Sakit okean vaxtı ilə)
 # yazılır; iş axını onu «video-durum» fərqinə çevirir (video-durum.cjs defter-ferq), növbəti video seçən birləşdirir. Video keşinə yazılmır.
 DEFTER_MEQSED = "X yazıçısı"
+
+# İkinci açar (sahib, 2026-12-03, riski bilərək; ayrıca Google layihəsi — gemini-say.cjs acarlar ilə eyni qayda): GEMINI_API_KEY_2 yalnız
+# birinci açar həmin model üçün 429 «günlük limit» verəndən sonra işlənir; dəftərdə modelin adına « (açar 2)» əlavə olunur.
+ACAR2 = " (açar 2)"
+gunluk_bitdi = set()   # bu işdə birinci açarın günlük limiti bitən modellər
+
+
+def acarlar(key):
+    k2 = os.environ.get("GEMINI_API_KEY_2") or ""
+    return [(key, 1)] + ([(k2, 2)] if k2 and k2 != key else [])
+
+
+def acar_adi(model, n):
+    return model + ACAR2 if n == 2 else model
 
 
 def _kvota_gunu(now=None):

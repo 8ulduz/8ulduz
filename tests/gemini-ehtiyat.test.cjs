@@ -42,5 +42,5 @@ test("fallback lite model: after the main lite model fails in the same call, a 5
   // Vaxt aşımı təkrarlanmır və vaxt həddi 120 s qalır (uğurlu cavablar 50 s-dən tezdir).
   const src = fs.readFileSync(path.join(__dirname, "..", ".github", "scripts", "video-ssenari.cjs"), "utf8");
   assert.match(src, /signal: AbortSignal\.timeout\(120000\)/);
-  assert.match(src, /\} catch \(e\) \{ tried\.push\(`\$\{model\}: \$\{e\?\.name \|\| "xəta"\}`\); break; \}/);
+  assert.match(src, /\} catch \(e\) \{ tried\.push\(`\$\{ad\}: \$\{e\?\.name \|\| "xəta"\}`\); break; \}/, "vaxt aşımı təkrarlanmır (ad — açarla, ikinci açar 2026-12-03)");
 });

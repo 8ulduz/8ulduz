@@ -94,6 +94,7 @@ jobs:
           SON_DEQIQE_SEMANTIK: ${{ vars.SON_DEQIQE_SEMANTIK }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}   # ikinci açar: yalnız birincinin günlük limitindən sonra (gemini-say.cjs acarlar)
           SON_DEQIQE_VACIB_BAL: ${{ vars.SON_DEQIQE_VACIB_BAL }}
           SON_DEQIQE_MIN_BAL: ${{ vars.SON_DEQIQE_MIN_BAL }}
           SON_DEQIQE_COK_VACIB: ${{ vars.SON_DEQIQE_COK_VACIB }}

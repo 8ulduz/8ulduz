@@ -1058,3 +1058,38 @@ class DefterTest(unittest.TestCase):
         self.assertIn("GEMINI_SAY_FAYL: ${{ runner.temp }}/gemini-say/gemini.json", wf)
         self.assertIn('node .github/scripts/video-durum.cjs defter-ferq "$RUNNER_TEMP/gemini-say/gemini.json" video-durum/ferq.json', wf)
         self.assertRegex(wf, r"name: video-durum\n\s+path: video-durum/ferq\.json", "növbəti video seçən birləşdirir (video-durum.cjs birlesdir)")
+
+    def test_second_key_only_after_the_first_keys_daily_limit(self):
+        """İkinci açar (sahib, 2026-12-03): açar 1-də 429 «günlük limit» → həmin model açar 2 ilə; dəftərdə « (açar 2)»; 503 açar 2-yə keçirmir."""
+        import contextlib
+        import io
+        import tempfile
+        import urllib.error
+        from unittest import mock
+        gunluk = json.dumps({"error": {"code": 429, "message": "You exceeded your current quota", "details": [
+            {"violations": [{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier", "quotaValue": "20"}]}]}}).encode("utf-8")
+        for k1, k2, gozlenen, acarlar in (("gunluk", "ok", "[]", ["k1", "k2"]), ("503", "ok", "", ["k1", "k1", "k1"]), ("gunluk", "gunluk", "", ["k1", "k2"])):
+            path = pathlib.Path(tempfile.mkdtemp()) / "gemini.json"
+            calls = []
+            def fake_urlopen(req, timeout=None):
+                k = req.get_header("X-goog-api-key")
+                calls.append(k)
+                c = k1 if k == "k1" else k2
+                if c == "gunluk":
+                    raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {}, io.BytesIO(gunluk))
+                if c == "503":
+                    raise urllib.error.HTTPError(req.full_url, 503, "Unavailable", {}, io.BytesIO(b"{}"))
+                return io.BytesIO(json.dumps({"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": "[]"}]}}]}).encode("utf-8"))
+            xy.gunluk_bitdi.clear()
+            with mock.patch.dict(xy.os.environ, {"GEMINI_SAY_FAYL": str(path), "GEMINI_API_KEY_2": "k2"}), \
+                 mock.patch.object(xy, "_safe_models", return_value=["tek-flash"]), mock.patch.object(xy, "GEMINI_MODEL", ""), \
+                 mock.patch.object(xy.time, "sleep", lambda s: None), \
+                 mock.patch.object(xy.urllib.request, "urlopen", fake_urlopen), contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(xy.ask_gemini("p", "k1", 100), gozlenen)
+            self.assertEqual(calls, acarlar, (k1, k2))
+            if gozlenen:
+                d = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(d["n"], {"tek-flash (açar 2)": 1})
+                self.assertIn("tek-flash", d["bitib"])
+                self.assertIn("Model: tek-flash — AÇAR 2", out.getvalue())
+        xy.gunluk_bitdi.clear()

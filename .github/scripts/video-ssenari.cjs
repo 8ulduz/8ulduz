@@ -96,8 +96,14 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
   const body = JSON.stringify({ contents: [{ role: "user", parts: Array.isArray(prompt) ? prompt : [{ text: prompt }] }],
     generationConfig: { temperature: 0.3, maxOutputTokens: 8000, responseMimeType: "application/json" } });
   const tried = [];
-  for (const model of order) {
-    if (say && GS.bitib(model, { env })) { tried.push(`${model}: günlük limit bitib (dəftər)`); continue; }
+  // İkinci açar (gemini-say.cjs acarlar; sahib, 2026-12-03): yalnız birinci açar bu model üçün 429 «günlük limit» veribsə (indi və ya
+  // dəftərdə) — ayrı say, ayrı «bitib». Secret yoxdursa siyahıda bir açar var, davranış əvvəlki kimidir.
+  const acarList = GS ? GS.acarlar(key, env) : [{ key, n: 1 }];
+  const adi = (model, n) => (GS ? GS.acarAdi(model, n) : n === 2 ? `${model} (açar 2)` : model);
+  for (const model of order) for (const { key: kAcar, n: nAcar } of acarList) {
+    const ad = adi(model, nAcar);
+    if (nAcar === 2 && !tried.some(t => t.startsWith(`${model}: 429 günlük limit`) || t === `${model}: günlük limit bitib (dəftər)`)) continue;
+    if (say && GS.bitib(ad, { env })) { tried.push(`${ad}: günlük limit bitib (dəftər)`); continue; }
     // Ehtiyat lite model (əsas lite bu çağırışda cavab vermədi — limit, 429, 5xx): 503-də daha çox təkrar (koordinator, 2026-12-02 — kvota
     // tədbiri 6). Ölçü (iş 46918387190, 16:00 UTC, gemini-3.1-flash-lite-a 24 sorğu, hədd 300 s): 3 uğurlu (9–49 s), 20 dəfə 503 «high
     // demand» (0,2–26 s-də), 1 dəfə 300 s-də də cavab yoxdur. Vaxt həddi (120 s) darboğaz deyil — uğurlu cavabların hamısı 50 s-dən tezdir,
@@ -107,25 +113,25 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
       let r;
       try {
         r = await f(`${GEMINI}/${model}:generateContent`, { method: "POST", body, signal: AbortSignal.timeout(120000),
-          headers: { "x-goog-api-key": key, "content-type": "application/json" } });
-      } catch (e) { tried.push(`${model}: ${e?.name || "xəta"}`); break; }
+          headers: { "x-goog-api-key": kAcar, "content-type": "application/json" } });
+      } catch (e) { tried.push(`${ad}: ${e?.name || "xəta"}`); break; }
       if (r.status === 429) {
         const q = await quota(r);
-        tried.push(`${model}: 429${q.daily ? ` günlük limit${q.limit ? ` ${q.limit}` : ""}` : ""}`);
-        if (q.daily && say) GS.bitdi(model, q.limit, { env });
+        tried.push(`${ad}: 429${q.daily ? ` günlük limit${q.limit ? ` ${q.limit}` : ""}` : ""}`);
+        if (q.daily && say) GS.bitdi(ad, q.limit, { env });
         if (q.daily) break;
         await wait(Number(env.VIDEO_GEMINI_WAIT_MS ?? 10000) * (attempt + 1)); continue;
       }
-      if (r.status >= 500) { tried.push(`${model}: ${r.status}`); await wait(Number(env.VIDEO_GEMINI_WAIT_MS ?? 10000) * (attempt + 1)); continue; }
-      if (!r.ok) { tried.push(`${model}: ${r.status}`); break; }
+      if (r.status >= 500) { tried.push(`${ad}: ${r.status}`); await wait(Number(env.VIDEO_GEMINI_WAIT_MS ?? 10000) * (attempt + 1)); continue; }
+      if (!r.ok) { tried.push(`${ad}: ${r.status}`); break; }
       const j = await r.json().catch(() => ({}));
       const parts = j?.candidates?.[0]?.content?.parts || [];
       // Ehtiyat model: əvvəlki «lite» model cavab vermədi (video xətti lite payına söykənir; flash modellərinin 20/günlük payını X yazıçısı
       // bitirir, onların keçilməsi adi haldır və sayılmır) — jurnalda və addımın xülasəsində görünür.
       const eh = tried.filter(t => /lite/.test(t)).join(", ");
-      log(`video: ssenari modeli ${model}${eh ? ` (ehtiyat: ${eh})` : ""}`);
-      info.model = model;
-      if (say) info.meqsed = GS.qeyd(model, { env, kim, ehtiyat: eh });
+      log(`video: ssenari modeli ${model}${nAcar === 2 ? " — AÇAR 2 (birinci açarın bu model üçün günlük limiti bitib)" : ""}${eh ? ` (ehtiyat: ${eh})` : ""}`);
+      info.model = model; info.acar = nAcar;
+      if (say) info.meqsed = GS.qeyd(ad, { env, kim, ehtiyat: eh });
       const cavab = parts.filter(p => !p.thought).map(p => p.text || "").join("");
       if (acar) kesYaz(kf, acar, cavab, model);
       return cavab;
