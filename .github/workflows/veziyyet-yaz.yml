@@ -1,0 +1,65 @@
+name: Vəziyyəti budağa yaz
+# Prosesin vəziyyət paketini (veziyyet.cjs ixrac — şifrəli) öz tarixçəsiz budağına yazır (2026-12-03 auditi, docs/proses-xeritesi.md
+# boşluq 6): vəziyyət yalnız Actions keşində qalmasın (keş dolanda və ya GitHub insidentində itir). Keş ikinci ehtiyat kimi qalır.
+#
+# Çağıran: izle.yml, tiktok.yml, video-yeniden.yml — paylaşan işdən sonra ayrıca iş kimi. Bu işə heç bir sirr verilmir, PR-ın və
+# saytın koduna toxunmur; yazma icazəsi yalnız buradadır və yalnız inputs.budaq-a yazır. Paket yoxdursa (paylaşan iş düşüb, təsdiqdən
+# keçməyib) heç nə yazılmır. Köhnə paket təzəsinin üstünə yazılmır (veziyyet.cjs yoxla); budağın indiki paketi <ad>.prev.json olur
+# (geri qaytarma). Budaq tarixçəsizdir: hər yazı bir commit, repo şişmir.
+
+on:
+  workflow_call:
+    inputs:
+      ad:
+        description: Vəziyyətin adı (izle, tiktok)
+        type: string
+        required: true
+      budaq:
+        description: Vəziyyət budağı (izle-veziyyet, tiktok-veziyyet)
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  yaz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: veziyyet-yaz-${{ inputs.budaq }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/scripts/veziyyet.cjs
+          sparse-checkout-cone-mode: false
+      - name: Paket
+        id: paket
+        continue-on-error: true
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: veziyyet-${{ inputs.ad }}
+          path: paket
+      - name: Yoxla və yaz
+        if: steps.paket.outcome == 'success'
+        env:
+          AD: ${{ inputs.ad }}
+          BUDAQ: ${{ inputs.budaq }}
+        run: |
+          set -uo pipefail
+          case "$BUDAQ" in *-veziyyet) ;; *) echo "::error::Vəziyyət budağı «-veziyyet» ilə bitməlidir: $BUDAQ"; exit 1 ;; esac
+          node .github/scripts/veziyyet.cjs yoxla "$AD" paket "$BUDAQ" || exit 0
+          # Tarixçəsiz commit (git plumbing): iş qovluğuna və main-ə toxunmur, checkout-un açarı ilə yalnız bu budağa.
+          tree="$(for f in "$AD.json" "$AD.prev.json"; do
+            [ -f "paket/$f" ] && printf '100644 blob %s\t%s\n' "$(git hash-object -w "paket/$f")" "$f"
+          done | git mktree)"
+          commit="$(GIT_AUTHOR_NAME=8ulduz-bot GIT_AUTHOR_EMAIL=bot@8ulduz.az GIT_COMMITTER_NAME=8ulduz-bot GIT_COMMITTER_EMAIL=bot@8ulduz.az \
+            git commit-tree "$tree" -m "Vəziyyət: $AD")"
+          for i in 1 2 3; do
+            git push -q --force origin "$commit:refs/heads/$BUDAQ" && { echo "veziyyet $AD: $BUDAQ budağına yazıldı"; exit 0; }
+            sleep 5
+          done
+          echo "::warning::veziyyet $AD: $BUDAQ budağına yazılmadı (3 cəhd) — keş ehtiyat qalır"

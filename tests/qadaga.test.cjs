@@ -82,3 +82,48 @@ test("qadağa: the blood ban words and a minor's death stop a video on every pat
   await assert.rejects(V.render({ ...fixture, title: "Siyəzəndə kanala düşən 13 yaşlı məktəblinin meyiti tapıldı" }, "/yoxdur/v.mp4", { policy: () => "", cats: [], log: () => {} }), /sərt qapı: xəbər azyaşlının ölümü haqqındadır/);
   assert.match(src("video-sekil.cjs"), /QD\.bal\(jpg\[i\]/, "şəkilli video: hər şəkil");
 });
+
+// Qan sualı (koordinator, 2026-12-03, qərar «a»): son qapıda üçüncü sual, YALNIZ JURNAL — hədd təsdiqlənənə qədər video bloklanmır.
+// Ölçü (iş 47048328641, 45 real video): qanı olmayan videoların ən yüksək balı 0,43 — jurnal həddi 0,5 ondan yuxarıdır.
+const decisionQan = (ballar, bodies = []) => async (url, o) => {
+  const b = JSON.parse(o.body), s = ballar[bodies.length % ballar.length];
+  bodies.push(b);
+  const answers = { usaq: { noul: s.usaq }, cilpaq: { noul: s.cilpaq } };
+  if (b.questions.qan && typeof s.qan === "number") answers.qan = { noul: s.qan };
+  return { json: async () => ({ answers }) };
+};
+test("qan sualı: asked only at the final gate (qan: true); a high score is logged as a warning and never stops the video; a missing answer does not break the gate", async () => {
+  const bodies = [];
+  const r = await QD.sekiller(["a", "b", "c"], { env: ENV, qan: true, fetch: decisionQan([{ usaq: 0.1, cilpaq: 0.1, qan: 0.2 }, { usaq: 0.1, cilpaq: 0.1, qan: 0.91 }, { usaq: 0.1, cilpaq: 0.1, qan: 0.3 }], bodies) });
+  assert.ok(r.ok && !r.dayan, "qan balı videonu saxlamır");
+  assert.deepEqual(Object.keys(bodies[0].questions), ["usaq", "cilpaq", "qan"]);
+  assert.match(bodies[0].questions.qan.instructions, /WITHOUT blood, bodies or wounded people are NOT this/, "müharibə səhnəsi özlüyündə qan deyil");
+  assert.deepEqual(r.qan, { max: 0.91, kadr: 2, hedd: QD.QAN_HEDD, asir: true, cavab: 3 });
+  assert.equal(r.max.qan, 0.91);
+  assert.match(QD.qanSetri(r.qan), /^::warning::video: qan sualı \(yalnız jurnal, video bloklanmır\) — ən yüksək bal 0\.91, kadr 2 ≥ 0\.5 — .*hədd koordinatorun təsdiqini gözləyir$/);
+  // Ölçünün ən yüksək qansız balı (0,43 — meydanda halı pisləşən futbolçu) xəbərdarlıq deyil.
+  const fut = await QD.sekiller(["a"], { env: ENV, qan: true, fetch: decisionQan([{ usaq: 0.26, cilpaq: 0.16, qan: 0.43 }]) });
+  assert.equal(fut.qan.asir, false);
+  assert.match(QD.qanSetri(fut.qan), /^video: qan sualı \(yalnız jurnal, video bloklanmır\) — ən yüksək bal 0\.43, kadr 1 \(jurnal həddi 0\.5\)$/);
+  // Azyaşlı/çılpaqlıq qapısı əvvəlki kimidir; qan sahəsi rədd cavabında da var.
+  const d = await QD.sekiller(["a"], { env: ENV, qan: true, fetch: decisionQan([{ usaq: 0.8, cilpaq: 0.1, qan: 0.6 }]) });
+  assert.equal(d.sahe, "usaq");
+  assert.equal(d.qan.max, 0.6);
+  // Qan cavabı gəlmədi: qapı işləyir, sətir bunu deyir.
+  const yox = await QD.sekiller(["a"], { env: ENV, qan: true, fetch: decisionQan([{ usaq: 0.1, cilpaq: 0.1 }]) });
+  assert.ok(yox.ok);
+  assert.equal(QD.qanSetri(yox.qan), "video: qan sualı (yalnız jurnal) — cavab gəlmədi");
+  // Başqa yollar (son dəqiqə, mənbə kadrları, şəkillər) qan soruşmur; QADAGA_QAN=0 son qapıda da söndürür.
+  const b2 = [], adi = await QD.sekiller(["a"], { env: ENV, fetch: decisionQan([{ usaq: 0.1, cilpaq: 0.1, qan: 0.9 }], b2) });
+  assert.deepEqual(Object.keys(b2[0].questions), ["usaq", "cilpaq"]);
+  assert.equal(adi.qan, undefined);
+  const b3 = [], son = await QD.sekiller(["a"], { env: { ...ENV, QADAGA_QAN: "0" }, qan: true, fetch: decisionQan([{ usaq: 0.1, cilpaq: 0.1, qan: 0.9 }], b3) });
+  assert.deepEqual(Object.keys(b3[0].questions), ["usaq", "cilpaq"]);
+  assert.equal(son.qan, undefined);
+});
+
+test("qan sualı: the final gate in video-ortuk.cjs asks it and only logs it — the stop decision stays with usaq/cilpaq", () => {
+  const s = require("fs").readFileSync(require("path").join(__dirname, "../.github/scripts/video-ortuk.cjs"), "utf8");
+  assert.match(s, /\.sekiller\(jpg, \{ env: icaze \? \{ \.\.\.process\.env, QADAGA_SAHIB_ICAZE: "1" \} : process\.env, qan: true \}\);\n    if \(q\.qan\) console\.log\(QD\.qanSetri\(q\.qan\)\);\n    if \(q\.dayan \|\| q\.yox\) \{/);
+  for (const f of ["son-deqiqe.cjs", "video-menbe.cjs", "video-sekil.cjs"]) assert.ok(!/qan: true/.test(require("fs").readFileSync(require("path").join(__dirname, "../.github/scripts", f), "utf8")), `${f}: qan sualı yalnız son qapıdadır`);
+});

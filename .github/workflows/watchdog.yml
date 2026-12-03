@@ -205,12 +205,59 @@ jobs:
             gh issue close "$open" --comment "Bərpa olundu: canlı kanalda son yoxlama ${channel_try} dəqiqə əvvəl." || true
           fi
 
+      # GitHub API büdcəsi (2026-12-03 auditi, docs/proses-xeritesi.md boşluq 2). Bütün iş axınları reponun bir GITHUB_TOKEN həddini
+      # bölüşür (saatda 5000; adi sərf ~1000–1100). Sinif cədvəli pipeline.sh-dadır (API_FAIZ_1/2/3): pay azaldıqca əvvəl hesabatlar,
+      # sonra X, arxiv, tıxac, sonra video, son dəqiqə və profillər dayanır; xəbər lenti, bu zəncir və sayt yayımı dayanmır.
+      # Qalan pay API_ACIQ faizdən azdırsa «[sağlamlıq] GitHub API həddi» issue-su açılır (sahibə e-poçt), API_BAGLA faizdən çox olanda
+      # özü bağlanır. Aşağıdakı iki dispatch da sinfə görə qapanır: Zuğulba sinif 2, paylaşım nəzarətçisi sinif 1. Ölçü alınmasa
+      # (rate_limit cavab vermir) heç nə qapanmır.
+      - name: GitHub API büdcəsi
+        id: budce
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          API_FAIZ_1: 10
+          API_FAIZ_2: 20
+          API_ACIQ: 20
+          API_BAGLA: 40
+        run: |
+          set -uo pipefail
+          TITLE="[sağlamlıq] GitHub API həddi"
+          read -r q l reset <<<"$(gh api rate_limit --jq '"\(.resources.core.remaining) \(.resources.core.limit) \(.resources.core.reset)"' 2>/dev/null || echo "")"
+          if [ -z "${l:-}" ] || [ "${l:-0}" -le 0 ] 2>/dev/null; then
+            echo "GitHub API büdcəsi ölçülmədi: heç nə qapanmır."
+            printf 'sinif1=1\nsinif2=1\n' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          faiz=$(( q * 100 / l )); deq=$(( (reset - $(date +%s)) / 60 ))
+          echo "GitHub API: qalan $q/$l ($faiz%), sıfırlanmaya $deq dəq."
+          echo "sinif1=$([ $(( q * 100 )) -ge $(( API_FAIZ_1 * l )) ] && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
+          echo "sinif2=$([ $(( q * 100 )) -ge $(( API_FAIZ_2 * l )) ] && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
+          if [ $(( q * 100 )) -ge $(( API_BAGLA * l )) ] || [ $(( q * 100 )) -lt $(( API_ACIQ * l )) ]; then
+            open="$(gh issue list --state open --search "in:title \"$TITLE\"" --json number,title \
+              --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty" 2>/dev/null || echo "")"
+          else
+            open="?"   # aralıq: vəziyyət dəyişmir, sorğu yoxdur
+          fi
+          if [ $(( q * 100 )) -lt $(( API_ACIQ * l )) ]; then
+            echo "::warning::GitHub API büdcəsi azdır: qalan $q/$l ($faiz%), sıfırlanmaya $deq dəq. Az vacib işlər dayandırılır, xəbər lenti davam edir."
+            if [ -z "$open" ]; then
+              gh issue create --title "$TITLE" --body "GitHub API həddinin ${faiz}%-i qalıb ($q/$l), sıfırlanmaya $deq dəqiqə var.
+
+          Avtomatik nə edilir: pay ${API_FAIZ_2}%-dən az olanda X yazıçısı, arxiv, tıxac, Zuğulba gözətçisi və hesabatlar, ${API_FAIZ_1}%-dən az olanda video, son dəqiqə kartı, profillər və paylaşım nəzarətçisi başladılmır. Xəbər lenti, nəzarətçi və sayt yayımı dayanmır.
+          Pay ${API_BAGLA}%-i keçəndə hamısı özü davam edir və bu issue özü bağlanır. Kimin sərf etdiyini nəzarətçinin və xəbər işinin jurnalındakı «GitHub API» sətirləri göstərir." || true
+            fi
+          elif [ -n "$open" ] && [ "$open" != "?" ]; then
+            gh issue close "$open" --comment "Bərpa olundu: qalan $q/$l ($faiz%)." || true
+          fi
+
       # Zuğulba gözətçisi (zugulba-yoxla.yml; sahib 2026-11-29: «Zuğulbaya yad xəbər düşməsin!») 6 saatda bir: bu reponun cədvəli
       # etibarsızdır (yuxarıda), ona görə gözətçini bu zəncir başladır. Bu pəncərədə artıq iş varsa və ya siyahı oxunmasa heç nə etmir.
       # Gözətçinin ilk işini əl ilə başlatmaq lazımdır (və ya cədvəl başladır): heç işləməyibsə zəncir onu özü başlatmır — yeni qayda
       # canlı lenti təmizləməmiş işləsəydi, köhnə qeydlərə görə sahibə yersiz xəbərdarlıq gedərdi.
       - name: Zuğulba gözətçisini başlat (6 saatda bir)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.budce.outputs.sinif2 != '0' }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -226,7 +273,7 @@ jobs:
       # Paylaşım nəzarətçisi (paylasim-nezaret.yml; koordinator, 2026-12-02) 15 dəqiqədən bir: hesablara çıxan videoları platformadan yoxlayır.
       # Son işi 14 dəqiqədən təzədirsə və ya növbədədirsə başladılmır (sosial-video da hər paylaşımdan sonra çağırır).
       - name: Paylaşım nəzarətçisini başlat (15 dəqiqədə bir)
-        if: ${{ !cancelled() && (vars.NEZARET || '1') != '0' }}
+        if: ${{ !cancelled() && (vars.NEZARET || '1') != '0' && steps.budce.outputs.sinif1 != '0' }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -245,9 +292,9 @@ jobs:
       # Telegram botu (izle.yml; 2026-12-03 auditi, boşluq 9): yalnız cron-a bağlı idi, bu reponun cron-u isə 7 gündə 18 dəfə işləmişdi —
       # oxucunun «Başlat»ına saatlarla cavab gəlmirdi, 09:00/19:00 buraxılışı gecikirdi. Bot işi ~50 dəqiqə işləyir; gedən və ya təzə növbədə
       # bot işi yoxdursa nəzarətçi onu başladır (5 dəqiqədən bir yoxlanır: iş bitəndən ən geci ~5 dəqiqə sonra yenisi). 15 dəqiqədən çox
-      # növbədə qalan iş ilişib, sayılmır. Söndürmək: Variables IZLE=0.
+      # növbədə qalan iş ilişib, sayılmır. Söndürmək: Variables IZLE=0. GitHub API büdcəsi azdırsa (sinif 2) başladılmır.
       - name: Telegram botunu başlat
-        if: ${{ !cancelled() && (vars.IZLE || '1') != '0' }}
+        if: ${{ !cancelled() && (vars.IZLE || '1') != '0' && steps.budce.outputs.sinif2 != '0' }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

@@ -128,7 +128,7 @@ test("mənbə videosu: selection keeps bank clips as a fallback, goes ahead on t
     const mv = { file: "klip-menbe.mp4", url: "https://cdn.apa.az/v/1.mp4", sehife: a.sourceUrl, kredit: "APA", bytes: 1 };
     // Bank açarı yoxdur: video mənbənin öz görüntüsü ilə gedir, xeber.json-da menbeVideo var.
     const st = SV.readState("/yoxdur", NOW);
-    const x = await SV.sec({ articles: [a], env: { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", DUNYA_VIDEO: "0", X_VIDEO: "0", MARAQLI_VIDEO: "0", VIDEO_REAL: "0" }, now: NOW, state: st, fetch: f, cats: [{ slug: "gundem", label: "Gündəm" }], dir, log: () => {}, menbe: async () => mv });
+    const x = await SV.sec({ articles: [a], env: { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", DUNYA_VIDEO: "0", X_VIDEO: "0", MARAQLI_VIDEO: "0", VIDEO_REAL: "0" }, now: NOW, state: st, fetch: f, cats: [{ slug: "gundem", label: "Gündəm" }], dir, log: () => {}, menbe: async () => mv, kadr: async () => ({ ok: true }) });
     assert.equal(x.id, a.id);
     assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8")).menbeVideo, mv);
     // Mənbə videosu tapılmayanda əvvəlki kimi (sahə yoxdur).
@@ -238,7 +238,7 @@ test("dünya videosu: one Gemini call picks by direction and translates; the sit
   assert.deepEqual(VD.menbeler(file).map(m => m.ad), ["Sınaq TV"]);
   await assert.rejects(VD.hazirla({ now: NOW, state: st, env: {}, fetch: feeds, dir, log: () => {}, file }), /qaydası/);
   const all = async (url, o) => (/generativelanguage/.test(url) ? gem(good)(url, o) : url === "https://cdn.tv.example/v/1.mp4" ? res.file(mp4()) : feeds(url));
-  const x = await VD.hazirla({ now: NOW, state: st, env: { GEMINI_API_KEY: "g" }, fetch: all, policy: leadership, dir, log: () => {}, file });
+  const x = await VD.hazirla({ now: NOW, state: st, env: { GEMINI_API_KEY: "g" }, fetch: all, policy: leadership, dir, log: () => {}, file, deps: { kadrYoxla: async () => ({ ok: true }) } });
   assert.deepEqual({ tur: x.tur, kind: x.kind, title: x.title, text: x.text, category: x.category, source: x.source, sourceUrl: x.sourceUrl, menbeVideo: x.menbeVideo, esli: x.esli },
     { tur: "dunya", kind: "dunya", title: "Osloda donmuş göldən it xilas edildi", text: AZ, category: "dunya", source: "Sınaq TV", sourceUrl: "https://tv.example/v/1",
       menbeVideo: { file: "klip-menbe.mp4", url: "https://cdn.tv.example/v/1.mp4", sehife: "https://tv.example/v/1", kredit: "Sınaq TV" }, esli: { title: "Dog rescued from frozen lake & reunited", dil: "en" } });
@@ -325,6 +325,9 @@ const xNet = (elave = X_ELAVE, post = X_POST, seen = { asked: [], prompt: "" }) 
 // VIDEO_YAZI=0: bu testlər paylaşımın mətni ilə işləyən yolu yoxlayır (danışığın yazısı — ayrıca testdə, saxta yazı ilə); testdə Python
 // və Whisper işə düşmür. X_ESLI_GOZLE_MS=0: FxTwitter təkrar cəhdinin fasiləsi.
 const X_ENV = { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0", VIDEO_YAZI: "0", X_ESLI_GOZLE_MS: "0" };
+// Kadr yoxlaması bu testlərin mövzusu deyil (ayrıca: tests/video-movzu.test.cjs, video-qayda.test.cjs): yoxlanmamış video getmədiyi üçün
+// (koordinator, 2026-12-03) seçilən namizədin kadrları burada «təmiz» sayılır.
+const KADR_OK = async () => ({ ok: true });
 
 test("X: the most-watched recent videos, weighted by the Instagram directions, league footage included (owner 2026-11-26); big media companies, trailers, blood/death footage and anything the site rule refuses are left out (war itself is not, owner 2026-11-27); no topic twice in a row", () => {
   const items = [xi(100001), xi(100002, { m: "xeber", a: "bpthaber", v: 600000, c: "İstanbulda yanğınsöndürənlər balkonda qalan uşağı xilas ediblər, görüntülər yayılıb." }),
@@ -407,7 +410,7 @@ test("X: the picked video becomes a «Çox baxılan» entry — the clip leads (
   fs.writeFileSync(file, JSON.stringify({ items: [xi(100001), xi(100002, { v: 300000 })] }));
   await assert.rejects(VD.xHazirla({ now: NOW, state: {}, env: {}, dir, log: () => {}, file }), /qaydası/);
   const got = [];
-  const x = await VD.xHazirla({ now: NOW, state: { skip: {} }, env: X_ENV, fetch: xNet(), policy: () => false, dir, log: () => {}, file, deps: { indir: async (u, f, _f, ref) => { got.push([u, ref]); fs.writeFileSync(f, mp4()); return ""; } } });
+  const x = await VD.xHazirla({ now: NOW, state: { skip: {} }, env: X_ENV, fetch: xNet(), policy: () => false, dir, log: () => {}, file, deps: { kadrYoxla: KADR_OK, indir: async (u, f, _f, ref) => { got.push([u, ref]); fs.writeFileSync(f, mp4()); return ""; } } });
   assert.deepEqual({ tur: x.tur, kind: x.kind, title: x.title, bolme: x.bolme, source: x.source, sourceUrl: x.sourceUrl, baxis: x.baxis, klip_boyu: x.klip_boyu, kredit: x.menbeVideo.kredit, category: x.category },
     { tur: "x", kind: "x", title: "Yenidoğulmuş əkizlərin bir-birinə sarılaraq yatdığı anlar", bolme: "Çox baxılan", source: "Figen (X)", sourceUrl: "https://x.com/TheFigen_/status/100001", baxis: 500000, klip_boyu: 30, kredit: "@TheFigen_ (X)", category: "dunya" });
   assert.equal(x.text, `${xi(100001).c} ${X_ELAVE}`, "izah + paylaşımın faktları; baxış sayı deyilmir (sahib, 2026-11-26)");
@@ -415,7 +418,7 @@ test("X: the picked video becomes a «Çox baxılan» entry — the clip leads (
   assert.deepEqual(got, [[xi(100001).u, "https://x.com/"]]);
   // Fayl alınmasa növbəti ən çox baxılan sınanır.
   const st = { skip: {} };
-  const y = await VD.xHazirla({ now: NOW, state: st, env: X_ENV, fetch: xNet(), policy: () => false, dir, log: () => {}, file, deps: { indir: async (u, f) => (/100001/.test(u) ? "HTTP 403" : (fs.writeFileSync(f, mp4()), "")) } });
+  const y = await VD.xHazirla({ now: NOW, state: st, env: X_ENV, fetch: xNet(), policy: () => false, dir, log: () => {}, file, deps: { kadrYoxla: KADR_OK, indir: async (u, f) => (/100001/.test(u) ? "HTTP 403" : (fs.writeFileSync(f, mp4()), "")) } });
   assert.equal(y.sourceUrl, "https://x.com/TheFigen_/status/100002");
   assert.ok(st.skip[VD.xId("100001")]);
   // Montaj: klip_boyu — mətn qısa olsa da video klip boyu davam edir, sonluq sonda qalır.
@@ -487,7 +490,7 @@ test("X: the voice reads the caption and 2–3 facts from the post's own text (G
   const dir = tmp(), file = path.join(dir, "reels.json");
   fs.writeFileSync(file, JSON.stringify({ items: [c.x] }));
   const x = await VD.xHazirla({ now: NOW, state: { skip: {} }, env: X_ENV, fetch: xNet(), policy: () => false, dir, log: () => {}, file,
-    deps: { indir: async (u, f) => (fs.writeFileSync(f, mp4()), "") } });
+    deps: { kadrYoxla: KADR_OK, indir: async (u, f) => (fs.writeFileSync(f, mp4()), "") } });
   assert.equal(x.text, `${IZAH} ${X_ELAVE}`);
   assert.deepEqual([x.izah, x.metn], [IZAH, "paylasim"]);
   assert.equal(x.title, "Yenidoğulmuş əkizlərin bir-birinə sarılaraq yatdığı anlar", "başlıq izahdır");
@@ -503,7 +506,7 @@ test("X: a post with too little to say is skipped for good and the next candidat
   const st = { skip: {} }, got = [], logs = [];
   const elave = p => (/Bears-Lions/.test(p) ? "" : X_ELAVE);
   const x = await VD.xHazirla({ now: NOW, state: st, env: X_ENV, fetch: xNet(elave), policy: () => false, dir, log: s => logs.push(s), file,
-    deps: { indir: async (u, f) => { got.push(u); fs.writeFileSync(f, mp4()); return ""; } } });
+    deps: { kadrYoxla: KADR_OK, indir: async (u, f) => { got.push(u); fs.writeFileSync(f, mp4()); return ""; } } });
   assert.equal(x.sourceUrl, "https://x.com/TheFigen_/status/200002");
   assert.ok(st.skip[VD.xId("200001")], "bir də sınanmır");
   assert.deepEqual(got, [ikinci.u], "ötürülən videonun faylı yüklənmir");
@@ -542,7 +545,7 @@ test("X: speech — when the post's text is not enough the clip's own speech (tr
   const prompts = [], elave = p => { prompts.push(p); return /Videodakı danışığın yazısı/.test(p) ? ELAVE : ""; };
   const st = { skip: {} };
   const x = await VD.xHazirla({ now: NOW, state: st, env: ENV, fetch: xNet(elave, X_POST, seen), policy: () => false, dir, log: s => logs.push(s), file,
-    deps: { indir: async (u, f) => { got.push(u); fs.writeFileSync(f, mp4()); return ""; }, yaz: () => danisiq } });
+    deps: { kadrYoxla: KADR_OK, indir: async (u, f) => { got.push(u); fs.writeFileSync(f, mp4()); return ""; }, yaz: () => danisiq } });
   assert.equal(x.sourceUrl, "https://x.com/Breaking911/status/200001");
   assert.equal(x.text, `${bears.c} ${ELAVE}`, "izah + danışığın faktları");
   assert.deepEqual([x.metn, x.metn_menbe, x.yazi_dil], ["paylasim", "danisiq", "en"], "kadr yoxlaması (xKadrYoxla) dəyişmir");

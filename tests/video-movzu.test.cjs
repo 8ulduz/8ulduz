@@ -226,13 +226,13 @@ test("X kadrlar: Gemini compares the video's own frames with the voice text — 
   assert.match((await VD.xKadrYoxla({ ...X, text: `${X.izah} Sürücü sonda yolu keçə bilir.` }, { ...opt, fetch: g.f })).dayan, /şərh azdır: 2 cümlə/);
   assert.match((await VD.xKadrYoxla({ ...X, metn: "basliq" }, { ...opt, fetch: g.f })).dayan, /paylaşımın faktları yoxdur/);
   assert.equal(g.seen.asked, 0);
-  // Yoxlamaq mümkün deyil — video gedir (mətni seçimdə yoxlanıb).
-  assert.deepEqual(await VD.xKadrYoxla(X, { ...opt, env: {} }), { kecdi: "GEMINI_API_KEY yoxdur" });
-  assert.match((await VD.xKadrYoxla(X, { ...opt, deps: { kadrlar: () => { throw new Error("ffmpeg yoxdur"); } } })).kecdi, /kadrlar alınmadı: ffmpeg yoxdur/);
-  assert.deepEqual(await VD.xKadrYoxla(X, { ...opt, deps: { kadrlar: () => [] } }), { kecdi: "kadr yoxdur" });
-  assert.deepEqual(await VD.xKadrYoxla(X, { ...opt, fetch: gemini("bu JSON deyil").f }), { kecdi: "cavab JSON deyil" });
+  // Yoxlamaq mümkün deyil — gec: yoxlanmamış video getmir, namizəd gözləyir (koordinator, 2026-12-03; xHazirla M.gecYaz).
+  assert.deepEqual(await VD.xKadrYoxla(X, { ...opt, env: {} }), { gec: "GEMINI_API_KEY yoxdur" });
+  assert.match((await VD.xKadrYoxla(X, { ...opt, deps: { kadrlar: () => { throw new Error("ffmpeg yoxdur"); } } })).gec, /kadrlar alınmadı: ffmpeg yoxdur/);
+  assert.deepEqual(await VD.xKadrYoxla(X, { ...opt, deps: { kadrlar: () => [] } }), { gec: "kadr yoxdur" });
+  assert.deepEqual(await VD.xKadrYoxla(X, { ...opt, fetch: gemini("bu JSON deyil").f }), { gec: "cavab JSON deyil" });
   const none = async url => (/models\?pageSize/.test(url) ? { ok: true, json: async () => ({ models: [] }) } : { ok: false, status: 400, json: async () => ({}) });
-  assert.deepEqual(await VD.xKadrYoxla(X, { ...opt, fetch: none }), { kecdi: "Gemini cavab vermir" });
+  assert.deepEqual(await VD.xKadrYoxla(X, { ...opt, fetch: none }), { gec: "Gemini cavab vermir" });
   assert.equal(VD.xKadrMetn, undefined, "kadr təsviri mətnə yazılmır");
   // Kadrlar video arxivinin yolu ilə çıxarılır (ffprobe + ffmpeg).
   const VA = require("../.github/scripts/video-arxiv.cjs");
@@ -241,7 +241,7 @@ test("X kadrlar: Gemini compares the video's own frames with the voice text — 
 
 // 2026-11-27 (iş 45960946624): kadr yoxlaması ayrıca addım idi — rədd olunan video işi qırmızı edirdi, pəncərə boş qalırdı. İndi seçimin
 // içindədir (xHazirla): rədd olunan video bir də sınanmır, növbəti namizəd götürülür; ffmpeg seçimdən əvvəl quraşdırılır.
-test("X kadrlar: the frame check runs inside the pick — a refused video (also nudity or a minor's face, media rule 2026-11-27) is skipped for good and the next one is taken; ffmpeg comes before the pick step", async () => {
+test("X kadrlar: the frame check runs inside the pick — a refused video (also nudity or a minor's face, media rule 2026-11-27) is skipped for good and the next one is taken; can't check → no video, each candidate waits 45 minutes; ffmpeg comes before the pick step", async () => {
   const POST = "Newborn twins in Brazil keep hugging each other after birth, just like they did in the womb. Their mother filmed them in Sao Paulo";
   const ELAVE = "Əkizlər Braziliyada doğulandan sonra da bir-birini qucaqlamağa davam edirlər, ana bətnində olduğu kimi. Onları San-Pauluda anaları çəkib.";
   const xi = (id, o = {}) => ({ id: String(id), a: "TheFigen_", n: "Figen", m: "maraqli", u: `https://video.twimg.com/amplify_video/${id}/vid/avc1/720x1280/a.mp4?tag=21`, w: 720, h: 1280,
@@ -272,12 +272,16 @@ test("X kadrlar: the frame check runs inside the pick — a refused video (also 
   const s2 = { skip: {} };
   assert.equal(await run(net(() => ({ gorunur: true, cilpaq: true })), { state: s2 }), null);
   assert.deepEqual(Object.keys(s2.skip).sort(), [VD.xId("100001"), VD.xId("100002")].sort());
-  // Yoxlamaq olmur (ffmpeg, Gemini): video gedir — mətni seçimdə yoxlanıb.
+  // Yoxlamaq olmur (ffmpeg, Gemini): yoxlanmamış video getmir (koordinator, 2026-12-03) — namizəd atılmır, 45 dəqiqə gözləyir (M.gecYaz).
+  const gec = Math.floor(NOW / 1000) - 3 * 86400 + 45 * 60, ikisi = { [VD.xId("100001")]: gec, [VD.xId("100002")]: gec };
   const s3 = { skip: {} }, l3 = [];
   const y = await run(net(() => null), { state: s3, log: s => l3.push(s), deps: { kadrlar: () => { throw new Error("ffmpeg yoxdur"); } } });
-  assert.equal(y.sourceUrl, "https://x.com/TheFigen_/status/100001");
-  assert.ok(l3.some(s => /kadrlar yoxlanmadı \(kadrlar alınmadı: ffmpeg yoxdur\) — mətn yoxlanıb, video gedir/.test(s)), l3.join(" | "));
-  assert.equal((await run(net(() => null), { state: { skip: {} } })).sourceUrl, "https://x.com/TheFigen_/status/100001", "Gemini kadra cavab vermir — video gedir");
+  assert.equal(y, null);
+  assert.deepEqual(s3.skip, ikisi, "hər namizəd 45 dəqiqə gözləyir, bir də sınanmamaq üçün atılmır");
+  assert.ok(l3.some(s => /X videosu: kadrlar yoxlanmadı \(kadrlar alınmadı: ffmpeg yoxdur\) — yoxlanmamış video getmir, namizəd 45 dəq sonra yenidən — @TheFigen_/.test(s)), l3.join(" | "));
+  const s4 = { skip: {} };
+  assert.equal(await run(net(() => null), { state: s4 }), null, "Gemini kadra cavab vermir — video getmir");
+  assert.deepEqual(s4.skip, ikisi);
   // İş axını: ffmpeg seçimdən əvvəl, hər işdə (PR nümunəsinin montajı da onu işlədir); ayrıca addım və əmr yoxdur.
   const wf = read(".github/workflows/sosial-video.yml");
   const i = { ffmpeg: wf.indexOf("      - name: ffmpeg və şrift"), sec: wf.indexOf("      - name: Xəbər seç"), render: wf.indexOf("      - name: Video hazırla") };

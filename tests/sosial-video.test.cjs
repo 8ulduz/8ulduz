@@ -524,7 +524,7 @@ test("sosial-video: the news job starts the video workflow every 3 minutes (2026
   assert.ok(!loop.includes("1800"), "30 dəqiqəlik pəncərədən rəqəm qalmayıb");
   // Dəqiqədə bir yalnız yerli hesab: sorğu (siyahı, dispatch) yalnız pəncərə dəyişəndə, döngüdə başqa sorğu yoxdur.
   assert.equal(loop.match(/gh_t /g).length, 2, "pəncərədə ən çox iki sorğu: siyahı və dispatch");
-  assert.ok(loop.indexOf('if [ "$slot" != "$last" ]; then') < loop.indexOf("gh_t run list") && loop.includes("sleep 60"), "sorğu yalnız yeni pəncərədə");
+  assert.ok(loop.indexOf('if [ "$slot" != "$last" ] && api_icaze 1; then') >= 0 && loop.indexOf('if [ "$slot" != "$last" ] && api_icaze 1; then') < loop.indexOf("gh_t run list") && loop.includes("sleep 60"), "sorğu yalnız yeni pəncərədə");
   assert.ok(loop.includes("gh_t workflow run sosial-video.yml --ref main") && loop.includes('select(.status != "completed"') && loop.includes("--branch main"),
     "yalnız dispatch, main-də gedən iş varsa yox");
   // Dövrə hər saat yenidən başlayır (yaddaşı sıfır): pəncərədə artıq başlamış iş də sayılır (2026-11-23: 04:17 və 04:36).
@@ -537,7 +537,12 @@ test("sosial-video: the news job starts the video workflow every 3 minutes (2026
 test("sosial-video.yml: separate, read-only workflow; secrets only in the posting step; PR runs render a sample and never post", () => {
   const wf = read(".github/workflows/sosial-video.yml");
   assert.match(wf, /^permissions:\n  contents: read$/m);
-  assert.ok(!/contents: write|git push|pages: write/.test(wf), "repoya və sayta yazmır");
+  // Yeganə istisna (2026-12-03 auditi, boşluq 6): TikTok çağırışı — tiktok.yml-in sirrsiz «veziyyet» işi token zəncirini şifrəli paket kimi
+  // yalnız «tiktok-veziyyet» budağına yazır; icazəni çağıran iş verir. Video işi və digərləri yalnız oxuyur, git push yoxdur.
+  const jobs = wf.slice(wf.indexOf("\njobs:\n")).split(/\n  (?=[a-z_-]+:\n)/).slice(1);
+  const yazan = jobs.filter(j => /contents: write/.test(j));
+  assert.ok(yazan.length === 1 && /^tiktok:\n/.test(yazan[0]) && yazan[0].includes("uses: ./.github/workflows/tiktok.yml"), "yalnız TikTok çağırışı");
+  assert.ok(!/git push|pages: write/.test(wf), "repoya və sayta yazmır");
   // Açar: «Paylaş» addımında; seçimdə əvvəl yalnız var/yox (VIDEO_ACAR). 2026-11-27-dən seçim addımı açarın özünü də alır — Instagram
   // Business Discovery (kanal videoları, video-kanal.cjs) bizim açarsız işləmir; PR-da (nümunə) verilmir, başqa heç bir addıma getmir.
   assert.equal(wf.match(/secrets\.FB_PAGE_TOKEN/g).length, 3, "açar: VIDEO_ACAR (var/yox), «Xəbər seç» (Business Discovery) və «Paylaş»");
