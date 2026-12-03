@@ -24,6 +24,8 @@ const fs = require("fs"), path = require("path"), crypto = require("crypto"), { 
 const SAYGAC = {
   izle: { say: s => (s && typeof s.subs === "object" ? Object.keys(s.subs).length : null), min: 3, nedir: "abunəçi" },
   tiktok: { say: s => (s && typeof s === "object" ? (s.auth ? 1 : 0) : null), min: 1, nedir: "token zənciri" },
+  // Profillərdə paylaşılanlar (social.cjs .social/posted.json): şəbəkə → { nömrə: vaxt }; «_» ilə başlayanlar parametrdir (kanal, fasilə).
+  social: { say: s => (s && typeof s === "object" ? Object.entries(s).filter(([k, v]) => !k.startsWith("_") && v && typeof v === "object").reduce((n, [, v]) => n + Object.keys(v).length, 0) : null), min: 10, nedir: "paylaşılmış qeyd" },
 };
 
 const keyOf = (secret, ad) => Buffer.from(crypto.hkdfSync("sha256", String(secret), "8ulduz-veziyyet", `${ad}-v1`, 32));

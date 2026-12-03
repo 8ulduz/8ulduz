@@ -85,3 +85,57 @@ test("invalid key: other 400s (a model-specific error) are not a key error — t
     assert.equal(await VS.acarXetasi(json(status, body)), want, JSON.stringify(body));
   }
 });
+
+// Gemma-nın mətni (koordinator, 2026-12-03, PR #658): adi dil qapısından və köçürmə yoxlamasından keçir; mənbənin cümləsi çoxdursa mətn
+// rədd olunur (Gemma yalnız hə/yox üçün olur); jurnalda «video: gemma —» sətri ölçü üçündür.
+const MENBE = "Bakının Nəsimi rayonunda 960 şagird yerlik yeni məktəb binası istifadəyə verilib. Binada 32 sinif otağı, idman zalı və kitabxana var. Dərslər gələn həftədən yeni binada keçiriləcək.";
+const KOCURULMUS = "Bakının Nəsimi rayonunda 960 şagird yerlik yeni məktəb binası istifadəyə verilib. Dərslər gələn həftədən yeni binada keçiriləcək.";   // canlı sınağın cavabı
+const OZ_SOZU = "Nəsimi rayonunda 960 şagirdin oxuyacağı təzə məktəb açılıb. Burada 32 sinif otağı, idman zalı və kitabxana yaradılıb, təhsil isə növbəti həftə başlayacaq.";
+const TURKCE = "Nəsimi rayonunda 960 şagirdin oxuyacağı təzə məktəb açılıb. Burada 32 sinif otağı, idman zalı və kitabxana yaradılıb, okul binası hizmete açıldı ve dersler gelecek hafta başlayacak.";
+// Gemini modelləri günlük limitdə, cavabı Gemma yazır (```json çərçivəsində, canlı sınaqdakı kimi); gemmaYox — cavabı Gemini yazır.
+async function yaz(metn, { gemmaYox = false } = {}) {
+  VS._gemSifirla();
+  const a = api({ cavab: m => (/^gemma/.test(m) || gemmaYox ? ok("```json\n" + JSON.stringify({ text: metn }) + "\n```") : json(429, gunluk)) });
+  await VS.gemini("p", "k1", a.f, () => {}, { VIDEO_GEMINI_WAIT_MS: "0" });
+}
+const dovre = async (metn, env = {}) => { const logs = []; const d = await VS.dilDovresi("Nəsimidə yeni məktəb", metn, MENBE, () => "", { env, log: s => logs.push(s), basliq: false, qapi: true }); return { d, logs }; };
+
+test("Gemma text: «the source's sentence» = a sentence of 6+ words whose 4-word runs are at least 80% in the source; more than half such sentences is copying", () => {
+  assert.deepEqual(VS.kocurme(KOCURULMUS, MENBE), { say: 2, cemi: 2, faiz: 100, cox: true }, "canlı sınağın cavabı mənbəni köçürür");
+  assert.deepEqual(VS.kocurme(OZ_SOZU, MENBE), { say: 0, cemi: 2, faiz: 0, cox: false });
+  assert.deepEqual(VS.kocurme(`${KOCURULMUS.split(". ")[0]}. ${OZ_SOZU.split(". ")[1]}`, MENBE), { say: 1, cemi: 2, faiz: 50, cox: false }, "yarısı — hələ köçürmə deyil");
+  assert.equal(VS.kocurme("Məktəb açılıb. Dərs başlayır.", MENBE).cemi, 0, "6 sözdən qısa cümlə sayılmır");
+});
+
+test("Gemma text: copying is refused before the language gate (Gemma stays yes/no only); its own wording goes through the ordinary language gate; one «video: gemma —» line each", async () => {
+  await yaz(KOCURULMUS);
+  let { d, logs } = await dovre(KOCURULMUS);
+  assert.equal(d.why, "gemma: mənbənin cümləsi 2/2 (100%) — mənbəni köçürür");
+  assert.deepEqual(logs, ["video: gemma — gemma-4-31b-it: mətn rədd, mənbənin cümləsi 2/2 (100%) — mənbəni köçürür; Gemma bu xəbərdə yalnız hə/yox üçündür"]);
+  await yaz(OZ_SOZU);
+  ({ d, logs } = await dovre(OZ_SOZU));
+  assert.equal(d.why, "");
+  assert.ok(logs.includes("video: dil qapısı — keçdi, 23 söz"), logs.join("\n"));
+  assert.equal(logs.at(-1), "video: gemma — gemma-4-31b-it: dil qapısı keçdi, mənbənin cümləsi 0/2 (0%)");
+  // Türkcə yazsa adi dil qapısı saxlayır (açar yoxdur — düzəliş də yoxdur).
+  await yaz(TURKCE);
+  ({ d, logs } = await dovre(TURKCE));
+  assert.match(d.why, /^dil: «okul» — türkcə söz/);
+  assert.match(logs.at(-1), /^video: gemma — gemma-4-31b-it: dil qapısı saxladı \(«okul» — türkcə söz.*\), mənbənin cümləsi 0\/2 \(0%\)$/);
+  // VIDEO_GEMMA_METN=0: Gemma-nın heç bir mətni — yalnız hə/yox.
+  await yaz(OZ_SOZU);
+  ({ d } = await dovre(OZ_SOZU, { VIDEO_GEMMA_METN: "0" }));
+  assert.equal(d.why, "gemma: Gemma-ya mətn yazdırılmır (VIDEO_GEMMA_METN=0)");
+});
+
+test("Gemma text: only a text inside Gemma's last answer is marked — Gemini's text and an unrelated text are not", async () => {
+  await yaz(KOCURULMUS, { gemmaYox: true });
+  let { d, logs } = await dovre(KOCURULMUS);
+  assert.equal(d.why, "", "Gemini-nin mətni köçürmə yoxlamasına düşmür (yalnız Gemma üçün)");
+  assert.ok(!logs.some(s => /gemma/.test(s)), logs.join("\n"));
+  await yaz(OZ_SOZU);
+  assert.equal(VS.gemmaYazdi(OZ_SOZU), "gemma-4-31b-it");
+  assert.equal(VS.gemmaYazdi(KOCURULMUS), "", "son Gemma cavabında olmayan mətn (məsələn, X yazıçısının izahı)");
+  ({ logs } = await dovre(KOCURULMUS));
+  assert.ok(!logs.some(s => /^video: gemma/.test(s)), logs.join("\n"));
+});
