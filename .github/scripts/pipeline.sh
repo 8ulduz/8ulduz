@@ -588,9 +588,14 @@ son_deqiqe_loop() {
       for id in $out; do
         gordu="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
         case "$id" in
-          sil:*) if api_icaze 1 && gh_t workflow run son-deqiqe.yml --ref "$BRANCH" -f sil="${id#sil:}" -f gordu="$gordu" >/dev/null 2>&1; then
+          # Silmə sinif 0-dır (API büdcəsindən asılı deyil; koordinator, 2026-12-03): saytdan çıxan xəbərin kartı hesablarda qalmamalıdır,
+          # gündə bir neçə sorğudur. Dispatch alınmasa «göndərilib» işarəsi götürülür — növbəti yoxlamada (20 s) yenə.
+          sil:*) if gh_t workflow run son-deqiqe.yml --ref "$BRANCH" -f sil="${id#sil:}" -f gordu="$gordu" >/dev/null 2>&1; then
                    echo "son-dəqiqə: ${id#sil:} saytdan çıxarılıb — kartı silmək üçün son-deqiqe.yml başladıldı"
-                 else echo "::warning::son-dəqiqə: silmə dispatch-i alınmadı (${id#sil:})"; fi ;;
+                 else
+                   env -u GH_TOKEN -u GITHUB_TOKEN timeout -k 2 10 node "$REPO_DIR/.github/scripts/son-deqiqe.cjs" unut "$mem" "$id" 2>/dev/null
+                   echo "::warning::son-dəqiqə: silmə dispatch-i alınmadı (${id#sil:}) — növbəti yoxlamada yenə"
+                 fi ;;
           *) if api_icaze 1 && gh_t workflow run son-deqiqe.yml --ref "$BRANCH" -f id="$id" -f gordu="$gordu" >/dev/null 2>&1; then
                echo "son-dəqiqə: namizəd $id ($gordu) — son-deqiqe.yml başladıldı"
              else

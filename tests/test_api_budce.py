@@ -114,7 +114,38 @@ class BudgetTest(unittest.TestCase):
             self.assertIn(f"api_icaze {cls}", body, name)
             self.assertEqual(len(re.findall(r"api_icaze \d", body)), body.count(f"api_icaze {cls}"), f"{name}: tək sinif")
         sd = function("son_deqiqe_loop")
-        self.assertEqual(sd.count("if api_icaze 1 && gh_t workflow run son-deqiqe.yml"), 2, "həm namizəd, həm silmə")
+        self.assertEqual(sd.count("if api_icaze 1 && gh_t workflow run son-deqiqe.yml"), 1, "yalnız yeni kart (namizəd) sinif 1-dir")
+        self.assertIn('sil:*) if gh_t workflow run son-deqiqe.yml', sd, "silmə sinif 0: saytdan çıxan xəbərin kartı mütləq silinir")
+
+    def son_deqiqe_dispatch(self, ids, level_q, dispatch_ok=True):
+        """son_deqiqe_loop-un dispatch bloku (for id in $out): büdcə faylı, saxta gh_t və «unut» çağırışı (env … node … unut)."""
+        body = function("son_deqiqe_loop")
+        start = body.index("      for id in $out; do\n")
+        block = textwrap.dedent(body[start:body.index("\n      done\n", start) + len("\n      done\n")])
+        (self.dir / "api").write_text(f"{level_q} 5000 {int(time.time()) + 1800} {int(time.time())}\n", encoding="utf-8")
+        fake = textwrap.dedent(f'''
+            gh_t() {{ echo "$*" >> "$D/gh"; {'return 0' if dispatch_ok else 'return 1'}; }}
+            env() {{ echo "$*" >> "$D/unut"; }}
+        ''')
+        head = f'STATE="$D"\nAPI_FAIZ_1=10\nAPI_FAIZ_2=20\nAPI_FAIZ_3=40\nBRANCH=main\nREPO_DIR=/repo\nmem=/mem.json\nout="{ids}"\n'
+        run = self.sh(head + fake + FUNCS + block)
+        read = lambda n: (self.dir / n).read_text(encoding="utf-8").splitlines() if (self.dir / n).exists() else []
+        out = (read("gh"), read("unut"), run.stdout)
+        for n in ("gh", "unut"):
+            (self.dir / n).unlink(missing_ok=True)
+        return out
+
+    def test_a_card_of_a_removed_story_is_deleted_even_when_the_budget_is_low_and_retried_when_dispatch_fails(self):
+        gh, unut, out = self.son_deqiqe_dispatch("sil:abc123 new456", level_q=100)   # 2%: səviyyə 1
+        self.assertEqual(len(gh), 1, out)
+        self.assertIn("-f sil=abc123", gh[0], "büdcə azdır, amma silmə gedir (sinif 0)")
+        self.assertEqual(len(unut), 1)
+        self.assertTrue(unut[0].endswith("unut /mem.json new456"), "yeni kart (sinif 1) gözləyir: yaddaşdan çıxır, sonra yenə")
+        self.assertIn("GitHub API büdcəsi azdır", out)
+        gh, unut, out = self.son_deqiqe_dispatch("sil:abc123", level_q=4000, dispatch_ok=False)
+        self.assertEqual(len(gh), 1)
+        self.assertTrue(unut and unut[0].endswith("unut /mem.json sil:abc123"), "dispatch alınmadı: «göndərilib» işarəsi götürülür, 20 s sonra yenə")
+        self.assertIn("::warning::son-dəqiqə: silmə dispatch-i alınmadı (abc123) — növbəti yoxlamada yenə", out)
         pub = function("publish_main")
         self.assertIn('( sleep 90; api_icaze 1 && gh_t workflow run social.yml', pub, "profillər sinif 1")
         self.assertIn("gh_t workflow run pages.yml", pub)
