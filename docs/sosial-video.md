@@ -868,7 +868,7 @@ Sahib saytın Videolentindəki 14 «Çox baxılan» videonu göstərib yazdı: �
   - Bütün qapılar qalır: qan, yad örtük, azyaşlı, saytın qaydası, kadr yoxlaması, son qapılar.
 - **Türkiyə:** sahibin seçimi gündə `VIDEO_TURKIYE_GUNDE`-yə (2) qədər gedir. Pay dolubsa, video Bakı vaxtı ilə ertəsi günə qalır.
 - **Səssiz atılmır:** alınmayan cəhd jurnala `::warning::sahibin növbəsi: <id> — …` sətri ilə səbəbi ilə yazılır. Element 60 dəqiqə sonra yenidən sınanır, 3 cəhddən sonra rədd sayılır (`state.sq`).
-- **Uzun klip gözləyir:** montaj klipi yalnız 59 s-dək bütöv göstərir (`VX.SAHIB_MAX_S`, yoxdursa `VX.MAX_S`). Ondan uzun klip montaj onu bütöv göstərənə qədər növbədə qalır, çünki epizod sonadək göstərilməlidir.
+- **Uzun klip gözləyir:** montaj sahibin klipini 116 s-dək bütöv göstərir (`VX.SAHIB_MAX_S`, video ən çox `VX.TAM_MAX_S` 120 s; 2026-12-03-dək 59 s idi). Ondan uzun klip montaj onu bütöv göstərənə qədər növbədə qalır, çünki epizod sonadək göstərilməlidir.
 - **90 s-dən uzun video (koordinator, 2026-12-01: «kəsmə yoxdur»):** Facebook-a Reels kimi yox, adi səhifə videosu kimi gedir (`POST /{page}/videos`). Instagram, YouTube və TikTok-a öz qaydaları ilə gedir. `VIDEO_FB_UZUN=0` olanda Facebook bu videonu ötürür.
 - **Əl ilə işə salma** (audit-sosial, 2026-12-02): `tur: x` + `xeber` = sahibin siyahısındakı nömrə. Element `data/reels.json`-da olmasa da (isti siyahıdan çıxıb) faylın sahələri və bizim izahımızla, növbədəki kimi hazırlanır. Əl ilə paylaşılanda element növbədə «getdi» sayılır (`state.sq`), növbədən ikinci dəfə getmir. `dayan` avtomatik seçimi saxlayır; dayanan element əl ilə yalnız önizləmədə (`paylas: false`) hazırlanır. İki bağlılıq var (koordinator, audit-sosial, 2026-12-02):
   - seçimdə paylaşma ilə dayanan element hazırlanmır (`xHazirla` null qaytarır, jurnalda səbəbi yazılır);
@@ -1293,7 +1293,7 @@ Dəyişməyənlər:
 - **Film, serial, musiqi klipi və treyler kadrı** götürülmür: başlıqdan tanınır (profil `lent.yayim`). Açmaq: Variables `MENBE_YAYIM=1`.
 - **YouTube, Instagram, TikTok pəncərəsi** olan səhifədən video götürülmür: orada fayl yoxdur, platformanın qorumasını aşmırıq. Belə xəbər şəkilləri ilə və ya xəbər kartı ilə gedir (2026-11-29-dək bank klipləri ilə gedirdi).
 - **Telegram pəncərəsi** 2026-11-27-dən götürülür (sahib: «A B ni də.. B tək oxuaz la məhdud qalmasın»): postun ictimai pəncərəsində birbaşa fayl var, qoruma aşılmır. Müxalifət kanalı və mənbəsi istisnadır (aşağıda, «Kanal videoları»).
-- Su nişanı silinmir, mənbənin səsi götürülmür (səs bizim diktor mətnidir), musiqi əlavə olunmur.
+- Mənbənin su nişanı, loqosu və altyazısı örtülür və ya silinir, təmizlənməyən klip getmir (sahib, 2026-11-29; «Yad örtük» bölməsi; əvvəl burada «su nişanı silinmir» yazılırdı). Musiqi əlavə olunmur.
 
 Qalan risk sahibə məlumdur: böyük yayımçıların görüntüsünü platformalar avtomatik tanıya bilər (video silinir, hesaba xəbərdarlıq gəlir). Mənbəni söndürmək bir sətirdir (`.github/video-dunya.json` → `"aktiv": false`), hamısını söndürmək: `MENBE_VIDEO=0`, `DUNYA_VIDEO=0`.
 
