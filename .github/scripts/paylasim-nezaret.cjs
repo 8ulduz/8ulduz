@@ -17,11 +17,11 @@
 "use strict";
 const cp = require("child_process");
 const VB = require("./video-blok.cjs");
+const VTK = require("./video-tekrar.cjs");
 
 const HEDD = {
   pencereS: 24 * 3600,   // oxunan və yoxlanan dövr
   havaGunde: 1,          // Bakı günündə hava videosu
-  izS: 3 * 3600,         // eyni hadisə izi bu aralıqda ikinci dəfə — pozuntu
   turkiyeGunde: 2,       // Bakı günündə Türkiyə videosu
   saatda: 5,             // bir şəbəkədə 60 dəqiqədə video
   // Eyni video: 3 kadrın hamısı o biri videonun hansısa kadrından ≤ 8 bit fərqlidir. Ölçü (8 gün, 210 Instagram videosu, 21 945 fərqli cüt):
@@ -60,30 +60,41 @@ async function graphSiyahi(f, url, tarix, since, max = 20) {
   }
   return out;
 }
-// Postun mətni → başlıq və gövdə. Bizim sabit sətirlər (abunə çağırışı, «Ətraflı: …», səhifə keçidi, kredit, teqlər) çıxarılır: onlar
-// hər postda var və hadisə izinə «ortaq ad» kimi düşərdi.
-const SABIT = /8ulduz\.az|^#|^(Ətraflı|Daha çox|Görüntü|Məlumat|Mənbə)\s*:|https?:\/\//iu;
-function hisseler(metn) {
-  const s = String(metn || "").split(/\n/).map(clean).filter(x => x && !SABIT.test(x));
-  return { basliq: s[0] || "", govde: s.slice(1).join(" ") };
-}
+// Postun mətni → başlıq və gövdə (video-tekrar.cjs postHisseleri: bizim sabit sətirlər — abunə çağırışı, «Ətraflı: …», səhifə keçidi,
+// kredit, teqlər, «🔴 Son dəqiqə» — çıxarılır; onlar hər postda var və hadisə izinə «ortaq ad» kimi düşərdi).
+const SABIT = VTK.SABIT;
+const hisseler = metn => VTK.postHisseleri(metn);
 const basliqOf = metn => hisseler(metn).basliq;
+// Instagram: bütün media — video (Reels) və şəkilli postlar (social.cjs; koordinator, 2026-12-02: Paşinyan üç dəfə — video və iki şəkilli post).
+// tip: "video" | "sekil". Hekayələr /media siyahısında yoxdur.
 async function instagram(env, f, since, acar) {
   if (!acar.ig) throw new Error("Instagram hesabının nömrəsi tapılmadı (IG_USER_ID)");
   const u = `${graphRoot(env)}${acar.ig}/media?fields=id,caption,timestamp,permalink,media_type,media_product_type,media_url&limit=50&access_token=${encodeURIComponent(acar.token)}`;
-  return (await graphSiyahi(f, u, m => m.timestamp, since)).filter(m => m.media_type === "VIDEO" && Date.parse(m.timestamp) / 1000 >= since)
-    .map(m => ({ net: "instagram", id: String(m.id), t: Math.floor(Date.parse(m.timestamp) / 1000), metn: String(m.caption || ""), basliq: basliqOf(m.caption), link: m.permalink || "", video: m.media_url || "" }));
+  return (await graphSiyahi(f, u, m => m.timestamp, since)).filter(m => Date.parse(m.timestamp) / 1000 >= since)
+    .map(m => ({ net: "instagram", id: String(m.id), t: Math.floor(Date.parse(m.timestamp) / 1000), metn: String(m.caption || ""), basliq: basliqOf(m.caption), link: m.permalink || "",
+      tip: m.media_type === "VIDEO" ? "video" : "sekil", video: m.media_type === "VIDEO" ? m.media_url || "" : "" }));
 }
+// Facebook: videolar (Reels, adi səhifə videoları) və səhifənin lentindəki digər postlar (link, şəkil, son dəqiqə kartı). Lentdəki video
+// postu (status_type added_video) ötürülür — o, video siyahısında artıq var (eyni video iki dəfə sayılmasın).
 async function facebook(env, f, since, acar) {
   const fields = "id,description,title,created_time,permalink_url";
   const page = encodeURIComponent(env.FB_PAGE_ID), tok = encodeURIComponent(acar.token), out = new Map();
+  const link = p => (p ? `https://www.facebook.com${String(p).replace(/^https?:\/\/[^/]+/, "")}` : "");
   for (const yol of ["video_reels", "videos"]) {
     const list = await graphSiyahi(f, `${graphRoot(env)}${page}/${yol}?fields=${fields}&limit=50&access_token=${tok}`, v => v.created_time, since).catch(e => { if (yol === "videos") throw e; return []; });
     for (const v of list) {
       const t = Math.floor(Date.parse(v.created_time) / 1000);
       if (!(t >= since) || out.has(String(v.id))) continue;
       const metn = [v.title, v.description].filter(Boolean).join("\n");
-      out.set(String(v.id), { net: "facebook", id: String(v.id), t, metn, basliq: basliqOf(metn), link: v.permalink_url ? `https://www.facebook.com${String(v.permalink_url).replace(/^https?:\/\/[^/]+/, "")}` : "" });
+      out.set(String(v.id), { net: "facebook", id: String(v.id), t, metn, basliq: basliqOf(metn), link: link(v.permalink_url), tip: "video" });
+    }
+  }
+  if (env.NEZARET_SEKIL !== "0") {
+    const list = await graphSiyahi(f, `${graphRoot(env)}${page}/posts?fields=id,message,created_time,permalink_url,status_type&limit=50&access_token=${tok}`, v => v.created_time, since);
+    for (const v of list) {
+      const t = Math.floor(Date.parse(v.created_time) / 1000);
+      if (!(t >= since) || /video/.test(String(v.status_type || "")) || /\/(reel|videos)\//.test(String(v.permalink_url || "")) || !v.message) continue;
+      out.set(String(v.id), { net: "facebook", id: String(v.id), t, metn: String(v.message), basliq: basliqOf(v.message), link: link(v.permalink_url), tip: "sekil" });
     }
   }
   return [...out.values()];
@@ -185,16 +196,19 @@ function novler(postlar, { izOf, trOf } = {}) {
   for (const p of postlar) {
     const { basliq, govde } = hisseler(p.metn);
     p.basliq = basliq || p.basliq || "";
-    p.hava = havaMi(p);
-    const x = { title: p.basliq, text: govde };
-    p.tr = !p.hava && Boolean(trOf(x));
+    p.govde = govde.slice(0, VTK.GOVDE);
+    // Şəkilli post (social.cjs, son dəqiqə kartı): yalnız hadisə və başlıq qaydaları; hava, Türkiyə payı, tezlik və kadr izi videonundur.
+    p.sekil = p.tip === "sekil";
+    p.hava = !p.sekil && havaMi(p);
+    const x = { title: p.basliq, text: p.govde };
+    p.tr = !p.sekil && !p.hava && Boolean(trOf(x));
     p.hiz = p.hava ? null : izOf(x);
     p.soz = VB.sozler(p.basliq);
   }
   return postlar;
 }
 const gunOf = t => VB.bakuGun(t * 1000);
-const qisa = p => ({ net: p.net, id: p.id, t: p.t, basliq: String(p.basliq || "").slice(0, 120), link: p.link });
+const qisa = p => ({ net: p.net, id: p.id, t: p.t, basliq: String(p.basliq || "").slice(0, 120), link: p.link, ...(p.sekil ? { sekil: true } : {}) });
 // → [{ qayda, acar, net, postlar, sebeb, blok }] — blok: { tip, bitir, gun?, iz?, soz? } və ya null (bitib — yalnız xəbərdarlıq).
 function pozuntular(postlar, now = Date.now(), hedd = HEDD) {
   const sec = Math.floor(now / 1000), out = [], qr = {};
@@ -211,8 +225,9 @@ function pozuntular(postlar, now = Date.now(), hedd = HEDD) {
           blok: bitir > sec ? { tip, gun, bitir } : null });
       }
     };
-    gunluk(p => p.hava, "hava", hedd.havaGunde, "hava", "hava videosu");
-    gunluk(p => p.tr && !p.hava, "turkiye", hedd.turkiyeGunde, "turkiye", "Türkiyə videosu");
+    gunluk(p => p.hava && !p.sekil, "hava", hedd.havaGunde, "hava", "hava videosu");
+    gunluk(p => p.tr && !p.hava && !p.sekil, "turkiye", hedd.turkiyeGunde, "turkiye", "Türkiyə videosu");
+    const videolar = list.filter(p => !p.sekil);
     for (let j = 0; j < list.length; j++) {
       const b = list[j];
       if (b.hava) continue;
@@ -222,10 +237,14 @@ function pozuntular(postlar, now = Date.now(), hedd = HEDD) {
         const bitir = b.t + 24 * 3600, cut = [qisa(a), qisa(b)], deq = Math.round(ara / 60);
         const ev = eyniVideo(a.iz, b.iz, hedd);
         if (ev) { out.push({ qayda: "video", acar: `video:${net}:${a.id}:${b.id}`, net, postlar: cut, sebeb: `eyni video ${deq} dəqiqə arayla (${ev}/3 kadr eyni)`, blok: { tip: "tam", bitir: null } }); continue; }
-        const ortaq = ara <= hedd.izS && a.hiz && b.hiz ? VB.izEyni(a.hiz, b.hiz) : null;
+        // Eyni hadisə (#617 qaydası, video-tekrar.cjs hadiseTekrar — video, şəkilli post və son dəqiqə kartı birlikdə): 24 saat içində ikinci
+        // post yalnız başlıqda gerçək yeni inkişafla və ən tezi 3 saat sonra.
+        const ht = a.hiz && b.hiz && ara < VTK.HADISE_H * 3600
+          ? VTK.hadiseTekrar({ id: b.id, title: b.basliq, text: b.govde }, { hd: { [a.id]: { t: a.t, title: a.basliq, ...a.hiz } } }, b.t * 1000, {}) : "";
+        const ortaq = ht ? (VTK.eyniIz(a.hiz, b.hiz)?.ortaq || []) : null;
         if (ortaq) {
-          out.push({ qayda: "iz", acar: `iz:${net}:${a.id}:${b.id}`, net, postlar: cut, sebeb: `eyni hadisə ${deq} dəqiqə arayla (ortaq adlar: ${ortaq.slice(0, 5).join(", ")})`,
-            blok: bitir > sec ? { tip: "iz", bitir, iz: { ad: [...new Set([...(a.hiz.ad || []), ...(b.hiz.ad || [])])], b: [...new Set([...(a.hiz.b || []), ...(b.hiz.b || [])])] } } : null });
+          out.push({ qayda: "iz", acar: `iz:${net}:${a.id}:${b.id}`, net, postlar: cut, sebeb: ht.replace(/^eyni hadisədən video \d+ dəq əvvəl «[^»]*» getdi/, `eyni hadisə ${deq} dəqiqə arayla`),
+            blok: bitir > sec ? { tip: "iz", bitir, iz: { ad: [...new Set([...(a.hiz.ad || []), ...(b.hiz.ad || [])])], b: [...new Set([...(a.hiz.b || []), ...(b.hiz.b || [])])], z: [...(a.hiz.z || []), ...(b.hiz.z || [])].slice(0, 40) } } : null });
           continue;
         }
         const j2 = a.soz.length >= hedd.basliqMinSoz && b.soz.length >= hedd.basliqMinSoz ? VB.jaccard(a.soz, b.soz) : 0;
@@ -235,8 +254,8 @@ function pozuntular(postlar, now = Date.now(), hedd = HEDD) {
     }
     // Tezlik: 60 dəqiqəlik pəncərədə saatda-dan çox. Pəncərə ilk postu ilə tanınır (eyni partlayış bir dəfə).
     const gorulen = new Set();
-    for (let j = 0; j < list.length; j++) {
-      const w = list.filter(p => p.t > list[j].t - 3600 && p.t <= list[j].t);
+    for (let j = 0; j < videolar.length; j++) {
+      const w = videolar.filter(p => p.t > videolar[j].t - 3600 && p.t <= videolar[j].t);
       if (w.length <= hedd.saatda || gorulen.has(w[0].id)) continue;
       gorulen.add(w[0].id);
       const son = w[w.length - 1].t;

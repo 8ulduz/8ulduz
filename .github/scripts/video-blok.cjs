@@ -24,11 +24,8 @@ function normal(d) {
 }
 const aktiv = (d, now = Date.now()) => (d?.bloklar || []).filter(b => b.bitir == null || Number(b.bitir) > now / 1000);
 
-// Eyni hadisə (sosial-video hadiseTekrar ilə eyni qayda): ən azı 2 güclü ad ortaqdır və yeni videonun başlığında köhnədə olmayan güclü ad yoxdur.
-function izEyni(kohne, yeni) {
-  const kad = Array.isArray(kohne?.ad) ? kohne.ad : [], ortaq = (yeni?.ad || []).filter(k => kad.includes(k));
-  return ortaq.length >= 2 && !(yeni?.b || []).some(k => !kad.includes(k)) ? ortaq : null;
-}
+// Eyni hadisə — video-tekrar.cjs eyniIz (sosial-video hadiseTekrar ilə eyni qayda): ortaq adlar və ya null.
+const izEyni = (kohne, yeni) => require("./video-tekrar.cjs").eyniIz(kohne, yeni)?.ortaq || null;
 // Başlığın söz kökləri (4+ hərfli sözlərin ilk 5 hərfi) və Jaccard oxşarlığı.
 const sozler = s => [...new Set((String(s || "").toLocaleLowerCase("az").match(/[\p{L}\p{N}]{4,}/gu) || []).map(w => w.slice(0, 5)))];
 function jaccard(a, b) {

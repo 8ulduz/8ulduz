@@ -22,24 +22,61 @@ const ZEIF_AD = new Set(("azərb türki türkə rusiy ukray iran gürcü ermən 
   // Qurum adlarının sözləri (iki ayrı FHN/DİN hadisəsi «Fövqəladə Hallar», «Daxili İşlər» ilə birləşməsin):
   "daxil işlər fövqə hallar polis idarə xidmə komit mərkə şirkə məhkə proku təhlü sərhə gömrü müdaf qüvvə xaric parla məcli " +
   "hökum kabin birlə millə şura assam fond bank akade agent depar baş ali səhiy təhsi nəqli energ iqtis ekolo mədən idman gənclə " +
-  "xəstə unive məktə bələd icra ofis").split(" ").map(w => w.slice(0, 5)));
+  "xəstə unive məktə bələd icra ofis " +
+  // Görüş yeri (2026-12-02, Paşinyan: «Putin və Paşinyan Kremldə …» — «Kreml» Moskva kimi yerdir, hadisənin adamı deyil):
+  "kreml").split(" ").map(w => w.slice(0, 5)));
 const INKISAF = [["xilas", /xilas (edil|olun)|qurtarıl/u], ["təxliyə", /təxliyə (edil|olun)/u], ["tapıldı", /(?<!\p{L})tapıl/u],
   ["saxlanıldı", /saxlanıl|həbs (edil|olun)|(?<!\p{L})tutul(ub|du)/u], ["ölüm", /həlak|(?<!\p{L})öl(üb|dü|ən)(?!\p{L})|vəfat/u],
   ["yaralı", /yaralan/u], ["söndürüldü", /söndürül/u], ["hökm", /hökm|məhkum/u], ["istefa", /istefa/u], ["açıldı", /yenidən açıl|bərpa (edil|olun)/u]];
-function hadiseAdlari(metn) {
-  const ad = new Set();
-  for (const c of clean(metn).split(/(?<=[.!?…:])\s+/u)) {
-    const sozler = c.match(/[\p{L}\p{N}]+/gu) || [];
-    sozler.forEach((w, i) => { if (i > 0 && /^\p{Lu}\p{Ll}{2,}$/u.test(w)) { const k = w.toLocaleLowerCase("az").slice(0, 5); if (!ZEIF_AD.has(k)) ad.add(k); } });
+// Adın kökü: ilk 5 hərf — şəkilçili formalar bir kökdür (Paşinyan, Paşinyana, Paşinyanın → «paşin»; Putin, Putinə, Putindən → «putin»;
+// Kremldə → «kreml»).
+const kok = w => w.toLocaleLowerCase("az").slice(0, 5);
+// Mətnin adları və ad zəncirləri. Zəncir — yan-yana duran böyük hərfli sözlər: bir adamın adı və soyadı («Vladimir Putin», «Cey Di Vens»,
+// «Alya Beren»). Zəif ad (ZEIF_AD) və kiçik hərfli söz zənciri qırır; 2 hərfli söz («Di») zəncirdə qalır, amma ad deyil. Cümlənin ilk sözü
+// ad sayılmır (başlıq böyük hərflə başlayır).
+function adZenciri(metn) {
+  const ad = new Set(), z = [];
+  // Cümlə başı: nöqtə, sual, nida, iki nöqtə və başlıqdakı tire («… qəza - Ölənlər var»: «Ölənlər» ad deyil).
+  for (const c of clean(metn).split(/(?<=[.!?…:])\s+|\s+[-–—]\s+/u)) {
+    let cari = [];
+    const bagla = () => { if (cari.length) z.push(cari); cari = []; };
+    (c.match(/[\p{L}\p{N}]+/gu) || []).forEach((w, i) => {
+      if (!/^\p{Lu}\p{Ll}*$/u.test(w) || ZEIF_AD.has(kok(w))) return bagla();
+      if (i === 0 || w.length < 3) return;
+      const k = kok(w);
+      ad.add(k);
+      if (!cari.includes(k)) cari.push(k);
+    });
+    bagla();
   }
-  return [...ad];
+  return { ad: [...ad], z };
 }
-// Videonun izi: { ad: güclü adlar (başlıq + mətn), b: başlığın güclü adları, i: mətndəki inkişaf nişanları }.
+const hadiseAdlari = metn => adZenciri(metn).ad;
+// Videonun (postun) izi: { ad: güclü adlar (başlıq + mətn), b: başlığın güclü adları, i: mətndəki inkişaf nişanları, z: ad zəncirləri }.
 function hadiseIzi(x) {
-  const basliq = clean(x?.title), metn = `${basliq}. ${clean(x?.text || x?.summary || "")}`.toLocaleLowerCase("az");
+  const basliq = clean(x?.title), tam = `${basliq}. ${clean(x?.text || x?.summary || "")}`, metn = tam.toLocaleLowerCase("az");
   // Başlığın da ilk sözü sayılmır: başlıq həmişə böyük hərflə başlayır («Gəmi fırtınaya düşdü» — «gəmi» ad deyil).
-  const b = hadiseAdlari(basliq);
-  return { ad: hadiseAdlari(`${basliq}. ${clean(x?.text || x?.summary || "")}`).slice(0, 60), b, i: INKISAF.filter(([, re]) => re.test(metn)).map(([k]) => k) };
+  const b = hadiseAdlari(basliq), { ad, z } = adZenciri(tam);
+  return { ad: ad.slice(0, 60), b, i: INKISAF.filter(([, re]) => re.test(metn)).map(([k]) => k), z: z.filter(c => c.length > 1).slice(0, 30) };
+}
+// İki izin eyni hadisə olub-olmadığı → { ortaq, qrup, niye } və ya null. kohne — əvvəl gedən post (state.hd və ya platformanın siyahısı).
+//   1) Ən azı 2 ortaq adam/yer və yeni başlıqda köhnədə olmayan güclü ad yoxdur. Bir adamın adı və soyadı («Vladimir Putin») iki izdə də
+//      eyni zəncirdədirsə bir sayılır: Putinin Paşinyanla və Mirziyoyevanın qızı ilə görüşü «vladi, putin» ilə birləşmir.
+//   2) Başlıqların güclü adları eynidir (boş deyil): «Nikol Paşinyan Rusiyaya səfər edib», «Putin Paşinyana bunu təklif etdi», «Putin və
+//      Paşinyan Kremldə …» — üçünün də başlığında yalnız «paşin» (2026-12-02: üç dəfə getdi, sahib: «bezdirdin məni»).
+// Köhnə izdə zəncir (z) yoxdursa hər ad ayrıca sayılır (əvvəlki qayda).
+function eyniIz(kohne, yeni) {
+  const kad = Array.isArray(kohne?.ad) ? kohne.ad : [], ortaq = (yeni?.ad || []).filter(k => kad.includes(k));
+  if (!ortaq.length) return null;
+  const kb = Array.isArray(kohne?.b) ? kohne.b : [], yb = Array.isArray(yeni?.b) ? yeni.b : [];
+  if (yb.length && yb.length === kb.length && yb.every(k => kb.includes(k))) return { ortaq, qrup: 1, niye: "başlıqda eyni ad" };
+  if (yb.some(k => !kad.includes(k))) return null;
+  const qosa = (z, a, b) => (z || []).some(c => c.includes(a) && c.includes(b));
+  const ana = new Map(ortaq.map(k => [k, k])), tap = k => (ana.get(k) === k ? k : tap(ana.get(k)));
+  for (let i = 0; i < ortaq.length; i++) for (let j = i + 1; j < ortaq.length; j++)
+    if (qosa(kohne.z, ortaq[i], ortaq[j]) && qosa(yeni.z, ortaq[i], ortaq[j])) ana.set(tap(ortaq[j]), tap(ortaq[i]));
+  const qrup = new Set(ortaq.map(tap)).size;
+  return qrup >= 2 ? { ortaq, qrup, niye: "ortaq adlar" } : null;
 }
 // Namizəd son HADISE_H saatda gedən videonun hadisəsidirsə səbəb, deyilsə "".
 function hadiseTekrar(x, state, now, env = process.env) {
@@ -47,8 +84,9 @@ function hadiseTekrar(x, state, now, env = process.env) {
   const sec = Math.floor(now / 1000), iz = hadiseIzi(x), basliqIz = INKISAF.filter(([, re]) => re.test(clean(x.title).toLocaleLowerCase("az"))).map(([k]) => k);
   for (const [id, o] of Object.entries(state?.hd || {})) {
     if (!o || id === String(x.id) || sec - Number(o.t) >= HADISE_H * 3600) continue;
-    const kad = Array.isArray(o.ad) ? o.ad : [], ortaq = iz.ad.filter(k => kad.includes(k));
-    if (ortaq.length < 2 || iz.b.some(k => !kad.includes(k))) continue;
+    const ey = eyniIz(o, iz);
+    if (!ey) continue;
+    const ortaq = ey.ortaq;
     const deq = Math.round((sec - Number(o.t)) / 60), yeni = basliqIz.filter(k => !(o.i || []).includes(k));
     const nece = `${deq} dəq əvvəl «${clean(o.title).slice(0, 80)}» getdi (ortaq adlar: ${ortaq.slice(0, 5).join(", ")})`;
     if (!yeni.length) return `eyni hadisədən video ${nece}; yeni inkişaf yoxdur`;
@@ -57,27 +95,38 @@ function hadiseTekrar(x, state, now, env = process.env) {
   return "";
 }
 
+// Platforma postunun gövdəsindən iz üçün yalnız əvvəli (lid, 300 simvol): uzun mətnin dərinliyindəki adlar (əmlak siyahısında «Şəki, Göyçay»)
+// başqa xəbərlə birləşməsin.
+const GOVDE = 300;
+// Postun mətni → başlıq və gövdə. Bizim sabit sətirlər (abunə çağırışı, «Ətraflı: …», səhifə keçidi, kredit, teqlər, son dəqiqə kartının
+// «🔴 Son dəqiqə · 16:05» başlığı) çıxarılır: onlar hər postda var, başlıq deyil və hadisə izinə «ortaq ad» kimi düşərdi.
+const SABIT = /8ulduz\.az|^#|^(👉\s*)?(Ətraflı|Daha çox|Görüntü|Məlumat|Mənbə)\s*:|https?:\/\/|^🔴\s*Son dəqiqə|^🔔|^👍/iu;
+function postHisseleri(metn, { cagiris = "" } = {}) {
+  const c = adi(cagiris), s = String(metn || "").split(/\n/).map(clean).filter(x => x && !SABIT.test(x) && (!c || adi(x) !== c));
+  return { basliq: s[0] || "", govde: s.slice(1).join(" ") };
+}
+
 // Platformanın öz siyahısında təkrar (koordinator, 2026-12-02: «bu gün hesablara 4 eyni hava videosu getmişdi» — paralel seçənlərin hər
 // biri öz vəziyyəti ilə hava videosunu hazırladı; vəziyyət yarışından asılı olmayan yoxlama). postlar: platformanın öz son postları
 // [{ t (ms), metn }]. Son HADISE_H saatda: eyni başlıq; hava videosunda eyni günün proqnozu (başlığın «:»-dan əvvəlki hissəsi — rəqəmlər
 // sonrakı yoxlamada dəyişə bilər); başqa videoda eyni hadisə (hadiseTekrar — başlıq və mətnin ilk abzası). → səbəb və ya "".
-function platformaTekrar(x, postlar, now, env = process.env, { cagiris: cg = "" } = {}) {
+// eyniBasliq: false — eyni başlıqlı post təkrar sayılmır, ötürülür (bütün şəbəkələrin birgə siyahısı: eyni xəbər başqa şəbəkədə də gedib).
+function platformaTekrar(x, postlar, now, env = process.env, { cagiris: cg = "", eyniBasliq = true } = {}) {
   if (!x || !Array.isArray(postlar)) return "";
-  const basliq = adi(cut(x.title, 300)), hava = x.tur === "hava" ? adi(String(x.title || "").split(":")[0]) : "", cagiris = adi(cg);
+  const basliq = adi(cut(x.title, 300)), hava = x.tur === "hava" ? adi(String(x.title || "").split(":")[0]) : "";
   const hd = {};
   for (const [i, p] of postlar.entries()) {
     const t = Number(p?.t);
     if (!Number.isFinite(t) || now - t >= HADISE_H * 3600e3 || t - now > 600e3) continue;
-    const setir = String(p.metn || "").split("\n").map(s => s.trim()).filter(Boolean).filter(s => !cagiris || adi(s) !== cagiris);
-    const b = adi(setir[0] || "");
+    const h = postHisseleri(p.metn, { cagiris: cg }), b = adi(h.basliq);
     if (!b) continue;
     const deq = Math.max(0, Math.round((now - t) / 60e3));
-    if (b === basliq) return `eyni başlıqlı post ${deq} dəq əvvəl paylaşılıb`;
-    if (hava && b.startsWith(hava)) return `bu günün hava videosu («${clean(setir[0]).slice(0, 80)}») ${deq} dəq əvvəl paylaşılıb`;
-    hd[`platforma-${i}`] = { t: Math.floor(t / 1000), title: setir[0], ...hadiseIzi({ title: setir[0], text: setir[1] || "" }) };
+    if (b === basliq || adi(cut(h.basliq, 300)) === basliq) { if (eyniBasliq) return `eyni başlıqlı post ${deq} dəq əvvəl paylaşılıb`; continue; }
+    if (hava && b.startsWith(hava)) return `bu günün hava videosu («${h.basliq.slice(0, 80)}») ${deq} dəq əvvəl paylaşılıb`;
+    hd[`platforma-${i}`] = { t: Math.floor(t / 1000), title: h.basliq, ...hadiseIzi({ title: h.basliq, text: h.govde.slice(0, GOVDE) }) };
   }
   const h = hadiseTekrar(x, { hd }, now, env);
   return h ? `platformada ${h}` : "";
 }
 
-module.exports = { HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, hadiseAdlari, hadiseIzi, hadiseTekrar, platformaTekrar, clean, adi };
+module.exports = { HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, platformaTekrar, clean, adi };
