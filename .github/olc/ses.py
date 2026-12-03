@@ -30,7 +30,10 @@ for n in [23, 26]:
     L += [f"## [{n}] {h['b']:.2f}–{h['s']:.2f} s (kontekst {b:.2f}–{s:.2f})", f"small (pipeline): {h['m']}"]
     netice[n] = {"small": h["m"], "b": h["b"], "s": h["s"]}
     for ad_m, m in modeller.items():
-        ss, info = m.transcribe(ad, language="en", beam_size=5, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+        # Səs ffmpeg ilə massivə (video_yazi.py kimi — PyAV versiyası metadata_errors-u tanımır).
+        import numpy as np
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", ad, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+        ss, info = m.transcribe(np.frombuffer(pcm, dtype=np.float32), language="en", beam_size=5, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
         ss = list(ss)
         metn = " ".join(x.text.strip() for x in ss)
         sozler = [(round(b + w.start, 2), round(b + w.end, 2), w.word.strip(), round(w.probability, 2)) for x in ss for w in (x.words or [])]
