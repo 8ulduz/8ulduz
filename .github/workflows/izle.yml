@@ -1,6 +1,9 @@
 name: Telegram-da izlə
 # Oxucu saytda «📩 Telegram-da izlə» basır, bot o mövzunun yeni xəbərlərini ona göndərir (.github/scripts/izle.cjs).
-# Xəbər axınından (update.yml) ayrıdır: bu iş düşsə də lent yenilənir. Repoya yazmır. Abunəçi siyahısı yalnız Actions keşindədir.
+# Xəbər axınından (update.yml) ayrıdır: bu iş düşsə də lent yenilənir. Bot işi repoya yazmır.
+# Abunəçi siyahısı (2026-12-03 auditi, boşluq 6): əsas yer «izle-veziyyet» budağıdır — şifrəli (açar TELEGRAM_BOT_TOKEN-dən; chat
+# nömrələri açıq repoda görünmür), budağa sirrsiz «veziyyet» işi yazır (veziyyet-yaz.yml). Actions keşi ikinci ehtiyatdır: bərpa
+# ikisindən təzəsini götürür (veziyyet.cjs). Əvvəl siyahı yalnız keşdə idi — keş itsə abunəçilər həmişəlik gedirdi.
 # Bir iş ~50 dəqiqə işləyir; növbəti iş (cron, concurrency növbəsi) o bitən kimi başlayır, siyahını keşdən götürür.
 
 on:
@@ -31,6 +34,7 @@ jobs:
           fetch-depth: 1
           sparse-checkout: |
             .github/scripts/izle.cjs
+            .github/scripts/veziyyet.cjs
             .github/scripts/arxiv.cjs
             .github/scripts/topics.cjs
             assets/app.js
@@ -47,6 +51,13 @@ jobs:
           path: .izle
           key: izle-state-${{ github.run_id }}
           restore-keys: izle-state-
+      # Budaq (şifrəli) və keş: təzəsi qalır. Budaq oxunmasa keş qalır; heç biri yoxdursa bot boş siyahı ilə başlayır.
+      - name: İzləyənlərin siyahısı (budaq)
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ACAR_ENV: TELEGRAM_BOT_TOKEN
+        run: node .github/scripts/veziyyet.cjs berpa izle .izle/state.json izle-veziyyet
       - name: Bot
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -59,3 +70,31 @@ jobs:
         with:
           path: .izle
           key: izle-state-${{ github.run_id }}
+      # Paket: təsdiqdən keçməsə (abunəçilər birdən 0 oldu, fayl pozulub) yaranmır — budaqdakı əvvəlki siyahı qalır.
+      - name: Siyahının paketi (şifrəli)
+        if: ${{ always() && hashFiles('.izle/state.json') != '' }}
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ACAR_ENV: TELEGRAM_BOT_TOKEN
+        run: node .github/scripts/veziyyet.cjs ixrac izle .izle/state.json veziyyet-out izle-veziyyet
+      - name: Paketi ötür
+        if: ${{ always() && hashFiles('veziyyet-out/izle.json') != '' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: veziyyet-izle
+          path: veziyyet-out/izle.json
+          retention-days: 1
+          overwrite: true
+
+  # Siyahını «izle-veziyyet» budağına yazır: sirrsiz, yazma icazəsi yalnız bu işdədir (veziyyet-yaz.yml).
+  veziyyet:
+    needs: bot
+    if: ${{ always() && needs.bot.result != 'skipped' }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/veziyyet-yaz.yml
+    with:
+      ad: izle
+      budaq: izle-veziyyet

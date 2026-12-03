@@ -23,8 +23,13 @@ jobs:
     # Yalnız main. Başqa budaqda işə salınsa xəbər commit-i o budağa getməsin.
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    # 60 dəq (MAX_RUN) + son addımın dispatch cəhdləri (ən çoxu ~12 dəq): iş dispatch-in ortasında kəsilməsin.
+    timeout-minutes: 75
     steps:
+      # İşin başlanğıcı: son addım işin əvvəldə düşdüyünü (checkout, GitHub git kəsintisi) tanıyır və növbəti işi dərhal yox,
+      # fasilə ilə başladır — yoxsa hər iş saniyələr içində düşüb yenisini başladır (fasiləsiz dövrə, 2026-12-03 auditi).
+      - name: Başlanğıc vaxtı
+        run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 1
@@ -42,6 +47,7 @@ jobs:
           key: updater-lkg2-${{ hashFiles('updater.py', 'reader_content.py', 'content_policy.py', 'assets/content-policy.js', '.github/scripts/check_outputs.py', 'oz_*.py') }}
           restore-keys: updater-lkg2-
       - name: Hər 60 saniyədən bir yenilə
+        id: axin
         env:
           GH_TOKEN: ${{ github.token }}
           ROLLOUT: ${{ github.event_name == 'workflow_dispatch' && inputs.rollout && '1' || '' }}
@@ -60,17 +66,56 @@ jobs:
           path: .lkg
           key: updater-lkg2-${{ hashFiles('.lkg/updater.py', '.lkg/reader_content.py', '.lkg/content_policy.py', '.lkg/assets/content-policy.js', '.lkg/.github/scripts/check_outputs.py', '.lkg/oz_*.py') }}
       # Skript gözlənilmədən bitsə də zəncir qırılmasın.
+      # Növbədə ilişmiş iş (2026-12-03 auditi): GitHub bəzən işi «queued»da saxlayır və heç başlatmır. Onu «işləyir» saysaq zəncir
+      # dayanır — bu addım da, nəzarətçi də yeni iş başlatmır. QUEUED_MAX saniyədən çox növbədə qalan iş ləğv olunur, sayılmır.
+      # İş əvvəldə düşübsə (EARLY saniyədən tez, lent addımı uğursuz və ya heç başlamayıb) növbəti iş fasilə ilə başladılır:
+      # 30 s, son saatdakı hər uğursuz iş üçün iki qat, ən çoxu 600 s. Tək təsadüfi düşmə 30 s itirir; GitHub kəsintisində isə
+      # iş saniyələr içində düşüb yenisini başlatmır (API həddi, runner-lər).
       - name: Növbəti işi başlat
         if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
+          AXIN: ${{ steps.axin.outcome }}
+          QUEUED_MAX: 600
+          EARLY: 180
         run: |
           set -uo pipefail
-          others="$(gh run list --workflow update.yml --limit 20 --json databaseId,status \
-            --jq "[.[] | select(.databaseId != ${GITHUB_RUN_ID} and .status != \"completed\")] | length" || echo "")"
-          if [ -n "$others" ] && [ "$others" != "0" ]; then
-            echo "Başqa iş var ($others)."
+          # Digər yeniləmə işləri. CANLI: işləyən və ya təzə növbədə olan (siyahı alınmasa boş — dispatch edilir, artıq iş özü
+          # çıxır). FAIL: son saatda uğursuz bitən. İlişmiş növbə ləğv olunur.
+          scan() {
+            local list now id st con created
+            CANLI=""; FAIL=0
+            list="$(gh run list --workflow update.yml --limit 20 --json databaseId,status,conclusion,createdAt \
+              --jq ".[] | select(.databaseId != ${GITHUB_RUN_ID}) | \"\(.databaseId) \(.status) \((.conclusion // \"\") | if . == \"\" then \"-\" else . end) \(.createdAt | fromdateiso8601)\"")" || return 0
+            now="$(date +%s)"; CANLI=0
+            while read -r id st con created; do
+              [ -n "$id" ] || continue
+              if [ "$st" = completed ]; then
+                if [ "$con" = failure ] && [ $((now - created)) -lt 3600 ]; then FAIL=$((FAIL + 1)); fi
+              elif [ "$st" = in_progress ] || [ $((now - created)) -lt "$QUEUED_MAX" ]; then
+                CANLI=$((CANLI + 1))
+              else
+                echo "::warning::İş $id $(( (now - created) / 60 )) dəqiqədir növbədədir ($st): ilişib, ləğv edilir."
+                gh run cancel "$id" || true
+              fi
+            done <<<"$list"
+          }
+          scan
+          if [ -n "$CANLI" ] && [ "$CANLI" != "0" ]; then
+            echo "Başqa iş var ($CANLI)."
             exit 0
+          fi
+          ran=$(( $(date +%s) - ${JOB_START:-0} ))
+          if [ "${AXIN:-}" != success ] && [ "$ran" -lt "$EARLY" ]; then
+            pause=$(( 30 << (FAIL < 5 ? FAIL : 5) ))
+            [ "$pause" -gt 600 ] && pause=600
+            echo "::warning::İş ${ran} s-də düşdü (lent addımı: ${AXIN:-başlamadı}); son saatda $FAIL uğursuz iş. Növbəti iş $pause s sonra."
+            sleep "$pause"
+            scan   # gözləyərkən nəzarətçi və ya cron iş başlada bilər
+            if [ -n "$CANLI" ] && [ "$CANLI" != "0" ]; then
+              echo "Gözləyərkən başqa iş başladı ($CANLI)."
+              exit 0
+            fi
           fi
           # GitHub qısa kəsilibsə dərhal təslim olmuruq: cron gec gələ bilər.
           for i in $(seq 1 20); do

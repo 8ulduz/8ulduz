@@ -34,7 +34,9 @@ jobs:
   post:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # «Paylaş» addımının öz həddi (4 dəq) bundan kiçikdir: paylaşma uzansa da «Siyahını saxla» normal işləyir və gedən postlar
+    # (social.cjs onları hər postdan sonra diskə yazır) keşə düşür — növbəti dövrə təkrar paylaşmır (2026-12-03 auditi, boşluq 8).
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -81,6 +83,7 @@ jobs:
           QAYNAR_DEQ: ${{ vars.QAYNAR_DEQ }}
         run: node .github/scripts/sosial-video.cjs qaynar-siyahi data/news.json qaynar-out/qaynar.json
       - name: Paylaş
+        timeout-minutes: 4
         env:
           SOCIAL_QAYNAR: qaynar-out/qaynar.json
           # Telegram-da qaynar hadisə: söndürmək TELEGRAM_QAYNAR=0, gündəlik hədd TELEGRAM_QAYNAR_MAX (5).

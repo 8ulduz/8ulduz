@@ -248,3 +248,20 @@ test("nəzarətçi: the switch NEZARET is read as (vars.NEZARET || '1') — an u
     assert.doesNotMatch(wf, /[^(]vars\.NEZARET != /, f);
   }
 });
+
+// Hesabatlar (blok yox; docs/sahib-video-qaydalari.md №17, №18, №20): saat üzrə Azərbaycan/dünya və şəbəkələr arası boşluq.
+test("nəzarətçi: reports, no blocks — Instagram videos per Baku hour (Azerbaijan / world) and Instagram videos missing on Facebook or YouTube after 3 hours", () => {
+  const now = Date.parse("2026-12-03T10:00:00Z");   // Bakı 14:00
+  const v = (net, id, t, basliq, o = {}) => ({ net, id, t: Math.floor(Date.parse(t) / 1000), metn: `${basliq}\n\nMətn.`, basliq, link: `https://x/${net}/${id}`, ...o });
+  const ps = N.novler([
+    v("instagram", "1", "2026-12-03T05:05:00Z", "Lənkəranda yol qəzası olub"), v("instagram", "2", "2026-12-03T05:20:00Z", "Kiyevə dron hücumu edilib"),
+    v("instagram", "3", "2026-12-03T05:40:00Z", "Tokioda zəlzələ olub"), v("instagram", "4", "2026-12-03T06:10:00Z", "Bakıda metro stansiyası bağlanıb"),
+    v("instagram", "5", "2026-12-03T09:30:00Z", "Qusarda qar yağıb"), v("instagram", "6", "2026-12-03T05:50:00Z", "Bakıda yeni park açılıb", { tip: "sekil" }),
+    v("facebook", "f1", "2026-12-03T05:06:00Z", "Lənkəranda yol qəzası olub"), v("youtube", "y1", "2026-12-03T05:21:00Z", "Kiyevə dron hücumu edilib")]);
+  const h = N.saatHesabati(ps, now);
+  assert.deepEqual(h.list.map(x => [x.saat, x.cem, x.az, x.dunya]), [["2026-12-03 09:00", 3, 1, 2], ["2026-12-03 10:00", 1, 1, 0], ["2026-12-03 13:00", 1, 1, 0]], "şəkilli post sayılmır");
+  assert.deepEqual([h.azSaat, h.coxSaat, h.dunyaCox, h.azAz], [2, 0, 1, 3]);
+  const b = N.bosluqHesabati(ps, now);
+  assert.deepEqual(b.map(x => [x.id, x.yox]), [["1", ["youtube"]], ["2", ["facebook"]], ["3", ["facebook", "youtube"]], ["4", ["facebook", "youtube"]]], "3 saatdan təzə video (5) hələ gözlənilir");
+  assert.ok(N.azMi({ basliq: "Şəkinin kəndini su basdı", govde: "" }) && !N.azMi({ basliq: "Paşinyan Rusiyaya səfər edib", govde: "" }));
+});

@@ -80,7 +80,7 @@ test("dil qapısı: a word is known only if it is built from a dictionary root w
 });
 
 test("dil qapısı: classes — hard ones stop one word, soft ones allow two, names only note; the title is not read aloud", () => {
-  assert.deepEqual([...DY.SERT].sort(), ["adyaz", "ahenk", "dil", "herf", "idman", "il", "qisaltma", "say", "turk", "yazilis"]);
+  assert.deepEqual([...DY.SERT].sort(), ["adyaz", "ahenk", "dil", "feil", "herf", "idman", "il", "qisaltma", "say", "turk", "yazilis"]);   // feil: eyni kökdən iki feil (2026-12-03)
   assert.equal(DY.YUMSAQ_MAX, 2);
   const T = "Hadisə şəhərin mərkəzində baş verib. Polis araşdırma aparır. Yaralılar xəstəxanaya çatdırılıb. ";
   assert.equal(DY.yaziYoxla(T + "Qonaqlara tosterlərlə hədiyyə verilib.").kecir, true, "bir naməlum söz keçir");

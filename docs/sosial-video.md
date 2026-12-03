@@ -868,7 +868,7 @@ Sahib saytın Videolentindəki 14 «Çox baxılan» videonu göstərib yazdı: �
   - Bütün qapılar qalır: qan, yad örtük, azyaşlı, saytın qaydası, kadr yoxlaması, son qapılar.
 - **Türkiyə:** sahibin seçimi gündə `VIDEO_TURKIYE_GUNDE`-yə (2) qədər gedir. Pay dolubsa, video Bakı vaxtı ilə ertəsi günə qalır.
 - **Səssiz atılmır:** alınmayan cəhd jurnala `::warning::sahibin növbəsi: <id> — …` sətri ilə səbəbi ilə yazılır. Element 60 dəqiqə sonra yenidən sınanır, 3 cəhddən sonra rədd sayılır (`state.sq`).
-- **Uzun klip gözləyir:** montaj klipi yalnız 59 s-dək bütöv göstərir (`VX.SAHIB_MAX_S`, yoxdursa `VX.MAX_S`). Ondan uzun klip montaj onu bütöv göstərənə qədər növbədə qalır, çünki epizod sonadək göstərilməlidir.
+- **Uzun klip gözləyir:** montaj sahibin klipini 116 s-dək bütöv göstərir (`VX.SAHIB_MAX_S`, video ən çox `VX.TAM_MAX_S` 120 s; 2026-12-03-dək 59 s idi). Ondan uzun klip montaj onu bütöv göstərənə qədər növbədə qalır, çünki epizod sonadək göstərilməlidir.
 - **90 s-dən uzun video (koordinator, 2026-12-01: «kəsmə yoxdur»):** Facebook-a Reels kimi yox, adi səhifə videosu kimi gedir (`POST /{page}/videos`). Instagram, YouTube və TikTok-a öz qaydaları ilə gedir. `VIDEO_FB_UZUN=0` olanda Facebook bu videonu ötürür.
 - **Əl ilə işə salma** (audit-sosial, 2026-12-02): `tur: x` + `xeber` = sahibin siyahısındakı nömrə. Element `data/reels.json`-da olmasa da (isti siyahıdan çıxıb) faylın sahələri və bizim izahımızla, növbədəki kimi hazırlanır. Əl ilə paylaşılanda element növbədə «getdi» sayılır (`state.sq`), növbədən ikinci dəfə getmir. `dayan` avtomatik seçimi saxlayır; dayanan element əl ilə yalnız önizləmədə (`paylas: false`) hazırlanır. İki bağlılıq var (koordinator, audit-sosial, 2026-12-02):
   - seçimdə paylaşma ilə dayanan element hazırlanmır (`xHazirla` null qaytarır, jurnalda səbəbi yazılır);
@@ -1090,6 +1090,11 @@ Qayda (`video-xeber.cjs` `cerceve`; bütün yollar — öz görüntülü xəbər
 - Üfüqi və kvadrat klipin standartı **tam endir**: kadr enində, altı bizim xəbər blokunun yuxarı sərhədinə (`blok().fadeTop`) dirənir, yuxarıda qalan yer onun bulanıq nüsxəsidir. Blok kadrın heç bir hissəsini örtmür (Bahar önizləməsində ortadakı kadrın aşağı üçdə biri — mikrofon, əllər — blokun altında qalmışdı). Kadr blokun üstünə sığmırsa ortada qalır.
 - 9:16 kəsimə yalnız bir halda icazə var: tapmanın üz qutusu (bütün yoxlama kadrlarında üzün tutduğu sahə) pəncərəyə kənar ehtiyatı ilə tam sığır (`uzKesim`). Pəncərənin yeri o zaman hərəkətə görə seçilir (`focusOf`), üz pəncərədən çıxmır.
 - Üz yoxdursa, bilinmirsə (tapma işləməyib, montajın başqa klipi) və ya sığmırsa — kəsim yoxdur, tam en.
+- **Kəsim həddi 15%** (`KESIM_HEDD`; koordinator, 2026-12-03). 9:16 kəsim yalnız mənbə kadrının ən çox 15%-i itəndə olar, yəni 9:16-ya yaxın şaquli mənbədə (en/hündürlük ≤ ~0,66).
+  - Kvadrat (44%), 4:5 (~29%), 3:4 (~25%) və üfüqi mənbə üzdən asılı olmayaraq həmişə tam endir.
+  - Səbəb, Muş önizləməsi (iş 47063199239). Mənbə 540×540 idi; tapma bir üz tapdı və «üzlər hərəkətin pəncərəsindədir» dedi, kadrın 44%-i kəsildi. Telefon tutan qadın sağ kənarda yarım qaldı, uşaqlar da kəsildi. Canlı nüsxədə (iş 47044873250) eyni klip «üz yoxdur» ilə tam en getmişdi.
+  - Bir üzün pəncərəyə sığması kadrdakı başqa adamların sığması demək deyil.
+  - Jurnal: «tam en (9:16 kəsim mənbə kadrının 44%-ni atardı (hədd 15%))».
 - **Şaquli** yalnız 9:16-ya yaxın klipdir (en/hündürlük ≤ 0,6, `KLIP_SAQULI_HEDD`): kadrı doldurur (kəsim ≤ ~6%). 4:5, 3:4 və kvadrat da tam endir (iş 46874390825: 480×600 klip «şaquli» sayılıb enin 30%-i kəsilmişdi). Kadr enində blokun üstünə sığmırsa blokun üstündəki yerə kiçildilir — bütöv, üfüqi ortada, yanları bulanıq fon.
 - Jurnal sətri real kəsim faizini yazır: «mənbə kadrının N%-i kəsilib».
 - **Plan dəyişən klip** (`planDeyisir`: ffmpeg scene > 0,35): üz sığsa da kəsim yoxdur, tam en — tapmanın üz qutusu bir plana aiddir (Ms. Rachel önizləməsi, iş 46886372461: yaxın plandakı üzə görə pəncərə geniş planda ekrana baxdı, danışanlar kənarda yarıya bölündü).
@@ -1097,7 +1102,7 @@ Qayda (`video-xeber.cjs` `cerceve`; bütün yollar — öz görüntülü xəbər
 - Son qapı: kəsilmiş kadrı olan videoda (`video.json` `kesilen` > 0) eyni OCR sorğusu hər kadr üçün `kesik` soruşur — üz/baş və ya əsas obyekt videonun sol/sağ kənarı ilə yarıya bölünübsə video getmir. Tam en videosunda kənar mənbənin öz kənarıdır, bu hökm yoxdur.
 - Kadrın ortasını tutan böyük yarımşəffaf gerb, emblem və ya rəqəm su nişanıdır (tapma və son qapının OCR tapşırığında adı çəkilir). Belə qutu təmizlənmir (`qerar`: kadrın > 12%-i) — klip getmir.
 - Jurnal: «video: çərçivə — kadr kəsilmir, tam en (bulanıq fon): kadrda üz yoxdur — əsas obyekt bilinmir»; yekun sətirdə «N kadr tam en» / «N kadr kəsildi (üz pəncərədə)».
-- Test: `tests/video-cerceve.test.cjs` (hər iki iş tam en ilə çıxır).
+- Test: `tests/video-cerceve.test.cjs` (hər iki iş tam en ilə çıxır; reqressiya dəstində Muş 540×540, üz pəncərədə — tam en).
 
 ## Düzüm: blok aşağıda, mənbə sətri yoxdur, kompas gülü (sahib, 2026-11-29)
 
@@ -1293,7 +1298,7 @@ Dəyişməyənlər:
 - **Film, serial, musiqi klipi və treyler kadrı** götürülmür: başlıqdan tanınır (profil `lent.yayim`). Açmaq: Variables `MENBE_YAYIM=1`.
 - **YouTube, Instagram, TikTok pəncərəsi** olan səhifədən video götürülmür: orada fayl yoxdur, platformanın qorumasını aşmırıq. Belə xəbər şəkilləri ilə və ya xəbər kartı ilə gedir (2026-11-29-dək bank klipləri ilə gedirdi).
 - **Telegram pəncərəsi** 2026-11-27-dən götürülür (sahib: «A B ni də.. B tək oxuaz la məhdud qalmasın»): postun ictimai pəncərəsində birbaşa fayl var, qoruma aşılmır. Müxalifət kanalı və mənbəsi istisnadır (aşağıda, «Kanal videoları»).
-- Su nişanı silinmir, mənbənin səsi götürülmür (səs bizim diktor mətnidir), musiqi əlavə olunmur.
+- Mənbənin su nişanı, loqosu və altyazısı örtülür və ya silinir, təmizlənməyən klip getmir (sahib, 2026-11-29; «Yad örtük» bölməsi; əvvəl burada «su nişanı silinmir» yazılırdı). Musiqi əlavə olunmur.
 
 Qalan risk sahibə məlumdur: böyük yayımçıların görüntüsünü platformalar avtomatik tanıya bilər (video silinir, hesaba xəbərdarlıq gəlir). Mənbəni söndürmək bir sətirdir (`.github/video-dunya.json` → `"aktiv": false`), hamısını söndürmək: `MENBE_VIDEO=0`, `DUNYA_VIDEO=0`.
 
@@ -2366,6 +2371,12 @@ z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli 
   - **Temp və qeyri-vacib iş.** Hər ikisi yalnız lite modelləri sayır (`cemi(d, /lite/)`): videonun bağlandığı kvota onlarındır. Flash modellərinin ayrıca limitini X yazıçısı bitirir.
   - **X yazıçısı (`x_yazici.py`) və son dəqiqənin ehtiyat modeli.** Sorğularını və bitən modelləri öz dəftərinə yazırlar (gemini-say formatı, `GEMINI_SAY_FAYL`). İş axını bunu `video-durum.cjs defter-ferq` ilə «video-durum» fərqinə çevirir, növbəti video seçən birləşdirir (`birlesdir`). Video keşinə yazılmır, çünki seçənin vəziyyətini üstələyərdi.
 - **İkinci açarla temp** (koordinator, 2026-12-03 — Bakı 08:00-dan sonra video getmədi). Pay iki açarla 880-dir. Hər açarın lite sərfi öz limitindən (500) çox sayılmır: açar 1-in bitmiş iki lite modeli 1 000 yox, 500 sayılır. Yoxsa açar 2 təzə olsa da dünya/X və hesab videosu səhərə qədər gözləyirdi. İkinci açar yoxdursa qayda əvvəlki kimidir.
+- **Qeyri-vacib iş hər açarın öz tutumu ilə** (koordinator, 2026-12-03; `gemini-say.cjs qeyriVacibAcar`). Muşun önizləməsi «kvota günündə 1047 sorğu (tutum ~1000, hədd 80%)» ilə dayanmışdı: tutum bir açarınkı idi, sayğac isə açar 2-nin sərfini də toplayırdı. İndi:
+  - qeyri-vacib iş (önizləmə, arxiv, lüğət, ölçü) əvvəl açar 1-i tutumunun 80%-inə qədər işlədir;
+  - açar 1-in payı dolubsa açar 2-ni yalnız tutumunun 50%-inə qədər işlədir — açar 2 əsas video yolunun ehtiyatıdır;
+  - çağırış seçilən açardan başqasına keçmir, 429-da da;
+  - əsas (vacib) yol dəyişmir;
+  - ikinci açar yoxdursa qayda və mətn əvvəlki kimidir.
 - Söndürmək: `VIDEO_TEMP=0`.
 
 **Dayandırılan seçən** (koordinator, 2026-12-03). Seçən iş «Xəbər seç» addımında dayandırılıbsa və ya düşübsə, heç nə paylaşmayıb: «Paylaş» seçimin uğurundan asılıdır. «Seçimi saxla» isə əvvəlki vəziyyət faylını saxlayır. Onu gözləyən iş keşdə seçənin vəziyyətini tapmasa belə seçir (`video-durum.cjs secenDusdu`); jurnalda «seçən iş … seçim addımında dayandırılıb, heç nə paylaşmayıb» sətri olur. 03.12-də sahib ilişən 47025898539-u 04:27-də dayandırdı, gözləyən 47032071331 isə «vəziyyəti yoxdur» deyib heç nə etmədi — səhər dövrəsi itdi. Seçən seçibsə (addım uğurlu) köhnə qoruyucu qalır: vəziyyət onunku deyilsə gözləyən heç nə etmir.
@@ -2384,6 +2395,27 @@ z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli 
 - **Premyer Liqa — kadr sualı.** X kadr sualına bənd əlavə olundu: qol toplusunda hadisə oyunun özüdür.
 - **Premyer Liqa — danışıq.** Elementdə `"danisiq": false` var: səs şərhçinindir. Danışığın yazısı və tərcüməsi işlənmir, ona görə «danışan görünmür» və «Makkann», «qolur» kimi rədd səbəbləri aradan qalxır. Mətn bizim izahımızdır: kadrdakı 9 qol, oyunçuların klubları ilə. İkinci cümlə kadrdandır, səs orijinal qalır.
 
+**Sonra göndər** (koordinator, 2026-12-03; `video-sonra.cjs`). Muş FB və IG-yə getdi, amma YouTube «ritm 96 dəq», TikTok «növbəti 35 dəq sonra» ilə ötürdü, ona görə əl ilə göndərilməli oldu. İndi bu avtomatikdir.
+- **Nə vaxt.** `youtube.cjs` / `tiktok.cjs` sahibin elementini (`video.json sahib`) ritm, ara, gündəlik hədd və ya fasilə səbəbindən ötürür.
+- **Növbə.** Element şəbəkənin öz vəziyyətinə (`.youtube`, `.tiktok` keşi, `state.sg`) yazılır, açar `iş:şəbəkə`-dir.
+- **Planlama.** `video-yeniden.yml` GitHub-da dispatch olunur: `run_id`, `sebeke`, `gecikme_deq` (ritmin boşalmasına qalan vaxt + 2 dəq, ən çox 240), `sonra: true`.
+- **Sonra rejimi** (`YOUTUBE_SONRA` / `TIKTOK_SONRA`). Əl ilə göndərmə kimidir: yaş, atla və düstur yoxdur. Fərqi budur ki, ritm və ara gözlənir.
+  - Arada başqa video yeri tutubsa, element özünü yenidən planlayır.
+  - Boşdursa göndərilir və növbədə «göndərildi» yazılır.
+- **Təkrar yoxdur.**
+  - Eyni `iş:şəbəkə` vaxtı keçməmiş ikinci dəfə planlanmır.
+  - Göndərilən element bir də planlanmır.
+  - Şəbəkənin öz yoxlaması da qalır: `posted[id]`, başlıq, fayl izi, platformanın öz son postları.
+- **Hədlər.** Element ən çox 8 dəfə planlanır və ən çox 60 saat gözləyir — video artefaktı 3 gün saxlanır. Sonra «::warning:: … düşür — koordinatora bildirilməlidir» sətri ilə düşür, sakit itmir.
+- **Facebook/Instagram (audit-sosial f — uğursuz şəbəkəyə ikinci cəhd).** Eyni modul işlənir:
+  - çağırış: `VSN.planla(state, { run, net: "facebook"|"instagram", m, sebeb: "xeta", hamisi: true, pt, cehd, e, … })`;
+  - ritm yoxdur (fbNovbe göndərişin özündədir), gecikmə 15 dəqiqədir;
+  - `pt` (ilk paylaşımın pəncərə jurnalı açarı) və `cehd` (1 və ya 2) video-yeniden-ə ötürülür, 2-dən sonra yazılmır;
+  - eyni cəhd ikinci dəfə planlanmır, ikinci cəhdi birincinin işi özü planlayır;
+  - `video-yeniden.yml`-də `sebeke: facebook|instagram`, `pt`, `cehd` girişləri var. FB/IG işinin özü (`sosial-video.cjs tekrar`) audit-sosial-ın #649-undadır.
+- **İcazə.** youtube/tiktok işlərinə və onları çağıran sosial-video işlərinə `actions: write` verilib — dispatch üçün.
+- **Söndürmək:** `VIDEO_SONRA=0`.
+
 **Sahibin icazəsi: Muş və Qarlı küçə** (sahib, 2026-12-03: «uşaq niyə buraxılmır?»). Hər ikisi Decision-un azyaşlı sualında 0,46–0,50 bal alıb rədd olunmuşdu (sərhəd 0,45). Səhnələr zərərsizdir: avtosalonun qarşısında ailə şəkil çəkdirir, insanlar qartopu oynayır.
 - **Sərhəd.** `video-sahib.json`-da `"sahibIcaze": true` olan elementdə Decision-un azyaşlı sərhədi 0,60-dır (`qadaga.cjs SAHIB_USAQ_HEDD`). Bu, kadr yoxlamasında (`xHazirla` → `QADAGA_SAHIB_ICAZE=1`) və son qapıda keçərlidir; son qapı elementi faylın özündən oxuyur (`sahibIcazesi`).
 - **Dəyişməyənlər.** 0,60-dan yuxarı bal yenə rədd olunur. Çılpaqlıq həddi eynidir. Gemini-nin kadr hökmü (`usaq_zorakiliq`, `cilpaq`, `qan`) eynidir. Avtomatik seçimdə qapı əvvəlki kimidir.
@@ -2394,6 +2426,17 @@ z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli 
 - **Azərbaycan videosu.** Türkiyə haqqında olmayan xəbər və kanal videosudur. Hava, dünya, X və hesab videoları sayılmır.
 - **Hansı yollar.** Bütün avtomatik yollar `ortukluSec` (turkiyeRedd) və Gemini-dən əvvəlki ucuz yoxlama ilə yoxlanır. Sahibin növbəsi Türkiyə elementini (`tr: true`) sıra gələnə qədər seçmir, başqa elementi götürür. Sonrakı qapıda sıra rəddi gözləmə sayılır, cəhd sayılmır.
 - **Pay.** Gündəlik hədd (2) qalır, Muş Türkiyə payına sayılır. Əl ilə seçim (`VIDEO_XEBER`) əvvəlki kimi paya da, sıraya da düşmür.
+
+**Eyni kökdən iki feil və örtük tapmasında icazə** (koordinator, 2026-12-03). Muşun ilk paylaşımında (iş 47044873250) iki şey göründü.
+- **Dil səhvi.** Kadr cümləsi «… dayanaraq dayanıb şəkil çəkdirir» FB və IG-yə getdi. Düzəliş:
+  - Dil qapısında yeni sərt sinif `feil` var (`dil-yoxla.cjs feilTekrari`): feili bağlamadan (-araq/-ərək, -ıb, -ınca) dərhal sonra eyni kökdən feil gəlirsə, mətn keçmir. Bir dəfə Gemini-yə düzəlişə gedir.
+  - Kadr cümləsində kod özü bir dəfə düzəldir, ikinci feil qalır («dayanaraq dayanıb» → «dayanıb»). Kadr cümləsinin yoxlaması onu yenə tutur.
+  - Göstərişə «eyni feili təkrarlama» əlavə olundu.
+  - İnkarlı quruluş («qalıb qalmadığı»), defisli təkrar və qısa kök tutulmur. Saytın 4 467 mətnində tutma yoxdur.
+- **Örtük tapması.** Montajdan əvvəlki örtük tapması Decision-dan sahibin icazəsiz keçdi (0,46 ≥ 0,45 — «yoxlanmadı»). İndi `ortukluSec`-in örtük bloku (tapma, montajdan əvvəlki yoxlama, düzəliş) da icazəli elementdə sərhədi elementdən alır. Qapı dəyişmir.
+- **Sahibin təsdiqlənmiş kadr cümləsi** (`video-sahib.json «kadrCumle»`). Elementdə bu sahə varsa, `xKadrYoxla` Gemini-nin cümləsinin yerinə onu götürür. Yoxlaması eynidir (`kadrCumleYoxla`, dil qapısı, kadr hökmü), `xeber.json`-a ayrıca sahə yazılmır.
+  - Muş: «Ailə avtosalonun qarşısında maşınların əhatəsində dayanıb şəkil çəkdirir.»
+  - YouTube/TikTok nüsxəsi belə hazırlanır: əvvəl önizləmə (sosial-video, `paylas: false`, `tur: x`, `xeber: 2127752929318993967`), sonra onun iş nömrəsi ilə `video-yeniden`. FB və IG-yə ikinci dəfə getmir.
 
 ### Gemini qənaəti (koordinator, 2026-11-30; sahib: «Instagrama çalış 4 video getsin saatda»)
 
