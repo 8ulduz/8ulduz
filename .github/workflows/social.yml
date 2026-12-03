@@ -96,6 +96,7 @@ jobs:
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
           LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
           LINKEDIN_AUTHOR: ${{ vars.LINKEDIN_AUTHOR }}
+          LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION || '202610' }}
           SOCIAL_MIN_SOURCES: ${{ vars.SOCIAL_MIN_SOURCES }}
           # Instagram şəkilli postları arası, dəqiqə (boş — 120; docs/sosial-video.md «Rəqib təhlili»). Facebook-un arası ayrıdır (18).
           IG_MIN_GAP_MIN: ${{ vars.IG_MIN_GAP_MIN }}
