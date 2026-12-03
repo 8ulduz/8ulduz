@@ -50,7 +50,7 @@ test("Gemma: an image request (frame checks — blood, foreign overlay) never fa
   assert.ok(!b.calls.some(c => /^gemma/.test(c.model)));
   const c = api({ cavab: m => (/^gemma/.test(m) ? ok("{}") : json(429, gunluk)) });
   await VS.gemini("mətn", "k1", c.f, () => {}, { VIDEO_GEMINI_WAIT_MS: "0" });
-  assert.deepEqual(c.calls.filter(x => /^gemma/.test(x.model)).map(x => x.model).slice(0, 1), ["gemma-3-27b-it"], "siyahıda Gemma yoxdursa bilinən ad");
+  assert.deepEqual(c.calls.filter(x => /^gemma/.test(x.model)).map(x => x.model).slice(0, 1), ["gemma-4-31b-it"], "siyahıda Gemma yoxdursa bilinən ad");
 });
 
 test("invalid key: recognised at once — no more requests with it, key 2 takes over immediately, one ::error:: line and the step summary say so", async () => {

@@ -29,7 +29,8 @@ const FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-l
 // böyük pulsuz kvota. Yalnız MƏTN sorğusu: şəkilli sorğu (kadr yoxlaması — qan qadağası, yad örtük) Gemma-ya getmir — onun hökmü
 // yoxlanmayıb, qapı bağlı qalır (video getmir). Gemma JSON rejimini (responseMimeType) dəstəkləmir: cavab adi mətndir, çağıranlar
 // JSON-u mətndən çıxarır; oxunmasa cavab yoxdur kimidir. Söndürmək: GEMINI_GEMMA=0.
-const FALLBACK_GEMMA = ["gemma-3-27b-it", "gemma-3-12b-it"];
+// Canlı siyahı (2026-12-03, PR #658 sınağı): gemma-4-31b-it, gemma-4-26b-a4b-it — siyahı alınmasa bu adlar.
+const FALLBACK_GEMMA = ["gemma-4-31b-it", "gemma-4-26b-a4b-it"];
 const TEXT_MIN = 350, TEXT_MAX = 750, SOURCE_MAX = 5000, SENT_MIN = 4, SENT_MAX = 8;
 const KLIP_SAY = 8, SPARE_MIN = 3, KLIP_MAX_BYTES = 60e6;   // 8 klip: ~45 s-lik videoda kadr 3–6 s-dən bir dəyişir (video-xeber.cjs shotPlan)
 const wait = ms => new Promise(ok => setTimeout(ok, ms));
