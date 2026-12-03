@@ -137,7 +137,7 @@ async function oxu(env, { f = globalThis.fetch, now = Date.now(), pencereS = HED
 async function sonPostlar(env, { f = globalThis.fetch, now = Date.now() } = {}) {
   const { postlar, xetalar } = await oxu({ ...env, NEZARET_YOUTUBE: "0" }, { f, now, log: () => {} });
   if (xetalar.length && !postlar.length) throw new Error(xetalar.join("; ").slice(0, 240));
-  return postlar.map(p => ({ t: p.t * 1000, metn: p.metn, net: p.net }));
+  return postlar.map(p => ({ t: p.t * 1000, metn: p.metn, net: p.net, tip: p.tip || "video" }));
 }
 
 // --- Kadr izi (dHash) ---------------------------------------------------------------------------------------------------------------
@@ -246,6 +246,8 @@ function pozuntular(postlar, now = Date.now(), hedd = HEDD) {
       for (let i = 0; i < j; i++) {
         const a = list[i], ara = b.t - a.t;
         if (a.hava || a.icmal || ara > hedd.pencereS) continue;
+        // Bir hadisədən bir şəkilli post və bir video (koordinator, 2026-12-03): şəkilli postdan sonra video pozuntu deyil.
+        if (a.sekil && !b.sekil) continue;
         const bitir = b.t + 24 * 3600, cut = [qisa(a), qisa(b)], deq = Math.round(ara / 60);
         const ev = eyniVideo(a.iz, b.iz, hedd);
         if (ev) { out.push({ qayda: "video", acar: `video:${net}:${a.id}:${b.id}`, net, postlar: cut, sebeb: `eyni video ${deq} dəqiqə arayla (${ev}/3 kadr eyni)`, blok: { tip: "tam", bitir: null } }); continue; }

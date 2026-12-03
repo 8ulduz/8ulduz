@@ -124,7 +124,7 @@ test("social.cjs: an image post of an event that already went as our video (Paş
   assert.equal(m2.st.graph.filter(u => /\/media|\/posts/.test(u)).length, 0);
 });
 
-test("son-deqiqe.cjs and the video path read the same joint list: the card checks it before sending, Facebook's own list includes feed posts with their preview", () => {
+test("son-deqiqe.cjs reads the joint list before sending the card; the video path compares a video with our videos only (an image post does not stop the one video)", () => {
   const fs = require("fs"), path = require("path");
   const sd = fs.readFileSync(path.join(__dirname, "..", ".github", "scripts", "son-deqiqe.cjs"), "utf8");
   assert.match(sd, /if \(env\.SON_DEQIQE_PLATFORMA === "1"\) \{\n\s+const list = await require\("\.\/paylasim-nezaret\.cjs"\)\.sonPostlar\(env, \{ f, now \}\)/);
@@ -133,5 +133,38 @@ test("son-deqiqe.cjs and the video path read the same joint list: the card check
   assert.match(wf, /SON_DEQIQE_PLATFORMA: \$\{\{ \(vars\.SON_DEQIQE_PLATFORMA \|\| '1'\) != '0' && '1' \|\| '0' \}\}/);
   assert.match(fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "social.yml"), "utf8"), /SOCIAL_PLATFORMA: \$\{\{ \(vars\.SOCIAL_PLATFORMA \|\| '1'\) != '0' && '1' \|\| '0' \}\}/);
   const sv = fs.readFileSync(path.join(__dirname, "..", ".github", "scripts", "sosial-video.cjs"), "utf8");
-  assert.match(sv, /\["video_reels", "description"\], \["videos", "description"\], \["posts", "message"\]/);
+  assert.match(sv, /VTK\.platformaTekrar\(x, postlar, now, env, \{ cagiris: P\(\)\.ig_cagiris \|\| "", sekilsiz: true \}\)/);
+  assert.match(sv, /tip: m\.media_type && m\.media_type !== "VIDEO" \? "sekil" : "video"/, "Instagram siyahısında şəkilli post seçilir");
+});
+
+// Bir hadisədən 24 saatda ən çox bir şəkilli post və bir video (koordinator, 2026-12-03: real kadrlı video əsas məhsuldur).
+test("one image post and one video per event in 24 h: a video may follow the image post once; a second video, an image post after the video (Paşinyan) and a second image post do not go", () => {
+  const now = PASINYAN[2].t, sekil = { t: PASINYAN[1].t, metn: `${PASINYAN[1].title}\n${PASINYAN[1].text}`, tip: "sekil" };
+  const video = { t: PASINYAN[0].t, metn: `${PASINYAN[0].title}\n\n${PASINYAN[0].text}`, tip: "video" };
+  const yeniVideo = { title: "Nikol Paşinyan Kremldə danışıqlar aparır", text: "Ermənistanın Baş naziri Nikol Paşinyan Kremldə Vladimir Putinlə danışıqlar aparır." };
+  // Video yolu (sekilsiz): şəkilli postdan sonra video gedir, videodan sonra ikinci video getmir.
+  assert.equal(VTK.platformaTekrar(yeniVideo, [sekil], now, {}, { sekilsiz: true }), "");
+  assert.match(VTK.platformaTekrar(yeniVideo, [sekil, video], now, {}, { sekilsiz: true }), /eyni hadisədən/);
+  // Şəkilli post yolu: videodan sonra (Paşinyan — 17:42 və 21:01 postları) və ya şəkilli postdan sonra getmir.
+  assert.match(VTK.platformaTekrar(PASINYAN[1], [video], PASINYAN[1].t, {}, { eyniBasliq: false }), /eyni hadisədən/);
+  assert.match(VTK.platformaTekrar(PASINYAN[2], [sekil], now, {}, { eyniBasliq: false }), /eyni hadisədən/);
+});
+
+test("«Sabah»–«Barselona» (25–26.11, Instagram, 8 image posts about one match): within 24 h only the first goes; the next day's fan death (a real new development, 24 h later) is a new post", () => {
+  const FX = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "fixtures", "nezaret-postlar.json"), "utf8"));
+  const N = require("../.github/scripts/paylasim-nezaret.cjs");
+  const ps = N.novler(FX.postlar.filter(p => p.net === "instagram" && p.tip === "sekil").map(p => ({ ...p })))
+    .filter(p => /"Sabah"|“Sabah”/.test(p.basliq) && /Barselona/.test(p.basliq)).sort((a, b) => a.t - b.t);
+  assert.equal(ps.length, 8);
+  const getdi = [];
+  for (const p of ps) {
+    const tk = VTK.platformaTekrar({ id: p.id, title: p.basliq, text: p.govde }, getdi.map(x => ({ t: x.t * 1000, metn: x.metn, tip: "sekil" })), p.t * 1000, {}, { eyniBasliq: false });
+    if (!tk) getdi.push(p);
+  }
+  const ilk = ps[0].t, gun = getdi.filter(p => p.t - ilk < 86400);
+  assert.deepEqual(gun.map(p => p.basliq), ["“Sabah” bu gün “Barselona”nı sınağa çəkəcək"], "24 saatda 7 postdan 1-i");
+  assert.deepEqual(getdi.filter(p => p.t - ilk >= 86400).map(p => p.basliq.slice(0, 40)), ["\"Sabah\" - \"Barselona\" oyununda faciə: Ru"]);
+  // Dırnaqdakı komanda adı cümlənin əvvəlində də addır.
+  assert.deepEqual(VTK.hadiseIzi({ title: "\"Sabah\" - \"Barselona\" matçının start heyətləri", text: "" }).b, ["sabah", "barse"]);
+  assert.deepEqual(VTK.hadiseIzi({ title: "Sabah bu rayonda işıq olmayacaq", text: "" }).b, [], "dırnaqsız «Sabah» ad deyil");
 });

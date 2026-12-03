@@ -49,9 +49,11 @@ function adZenciri(metn) {
   for (const c of clean(metn).split(/(?<=[.!?…:])\s+|\s+[-–—]\s+/u)) {
     let cari = [];
     const bagla = () => { if (cari.length) z.push(cari); cari = []; };
-    (c.match(/[\p{L}\p{N}]+/gu) || []).forEach((w, i) => {
+    // Dırnaqdakı söz cümlənin əvvəlində də addır: «"Sabah" - "Barselona" matçının …», «“Sabah” bu gün …» (komanda, şirkət).
+    [...c.matchAll(/[\p{L}\p{N}]+/gu)].forEach((m, i) => {
+      const w = m[0];
       if (!/^\p{Lu}\p{Ll}*$/u.test(w) || zeif(kok(w))) return bagla();
-      if (i === 0 || w.length < 3) return;
+      if ((i === 0 && !/[«"“„']$/u.test(c.slice(0, m.index))) || w.length < 3) return;
       const k = kok(w);
       ad.add(k);
       if (!cari.includes(k)) cari.push(k);
@@ -126,13 +128,16 @@ const ICMAL = /^(Səhər|Axşam) icmalı(?!\p{L})/u;
 // [{ t (ms), metn }]. Son HADISE_H saatda: eyni başlıq; hava videosunda eyni günün proqnozu (başlığın «:»-dan əvvəlki hissəsi — rəqəmlər
 // sonrakı yoxlamada dəyişə bilər); başqa videoda eyni hadisə (hadiseTekrar — başlıq və mətnin ilk abzası). → səbəb və ya "".
 // eyniBasliq: false — eyni başlıqlı post təkrar sayılmır, ötürülür (bütün şəbəkələrin birgə siyahısı: eyni xəbər başqa şəbəkədə də gedib).
-function platformaTekrar(x, postlar, now, env = process.env, { cagiris: cg = "", eyniBasliq = true } = {}) {
+// sekilsiz: true — şəkilli postlar (p.tip === "sekil") sayılmır. Bir hadisədən 24 saatda ən çox bir şəkilli post və bir video (koordinator,
+// 2026-12-03 — real kadrlı video əsas məhsuldur): video yolu yalnız videolara baxır (şəkilli postdan sonra video bir dəfə gedə bilər), şəkilli
+// post yolları (social.cjs, son-deqiqe.cjs) hamısına (videodan və ya şəkilli postdan sonra şəkilli post getmir).
+function platformaTekrar(x, postlar, now, env = process.env, { cagiris: cg = "", eyniBasliq = true, sekilsiz = false } = {}) {
   if (!x || !Array.isArray(postlar)) return "";
   const basliq = adi(cut(x.title, 300)), hava = x.tur === "hava" ? adi(String(x.title || "").split(":")[0]) : "";
   const hd = {};
   for (const [i, p] of postlar.entries()) {
     const t = Number(p?.t);
-    if (!Number.isFinite(t) || now - t >= HADISE_H * 3600e3 || t - now > 600e3) continue;
+    if (!Number.isFinite(t) || now - t >= HADISE_H * 3600e3 || t - now > 600e3 || (sekilsiz && p.tip === "sekil")) continue;
     const h = postHisseleri(p.metn, { cagiris: cg }), b = adi(h.basliq);
     if (!b || ICMAL.test(h.basliq)) continue;
     const deq = Math.max(0, Math.round((now - t) / 60e3));

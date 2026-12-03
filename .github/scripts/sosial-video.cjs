@@ -631,7 +631,8 @@ function eyniHadise(x, y) {
 // Hadisə təkrarı (koordinator, 2026-12-02) və platformanın öz siyahısı: video-tekrar.cjs (YouTube və TikTok da işlədir).
 const VTK = require("./video-tekrar.cjs");
 const { HADISE_H, HADISE_YENI_H, hadiseIzi, hadiseTekrar } = VTK;
-const platformaTekrar = (x, postlar, now, env = process.env) => VTK.platformaTekrar(x, postlar, now, env, { cagiris: P().ig_cagiris || "" });
+// Video yalnız videolarla müqayisə olunur: şəkilli postdan sonra eyni hadisənin videosu bir dəfə gedə bilər (koordinator, 2026-12-03).
+const platformaTekrar = (x, postlar, now, env = process.env) => VTK.platformaTekrar(x, postlar, now, env, { cagiris: P().ig_cagiris || "", sekilsiz: true });
 
 const menbeSayi = a => 1 + (Array.isArray(a?.alts) ? a.alts.length : 0);
 const adi = s => S.clean(s).toLocaleLowerCase("az");
@@ -1028,15 +1029,14 @@ function networks(env = process.env) {
   };
   if (env.VIDEO_FACEBOOK !== "0") list.push({ name: "facebook", token: env.FB_PAGE_TOKEN,
     async prepare(f, log) { await pageToken(f, log, this); return true; },
-    // Səhifənin öz son postları (platformaTekrar): Reels, adi səhifə videoları və lentin postları — şəkilli post, son dəqiqə kartı (2026-12-02,
-    // Paşinyan: video və şəkilli postlar bir-birini görmürdü) — [{ t (ms), metn }]. Oxunmasa xəta.
+    // Səhifənin öz son videoları (platformaTekrar): Reels və adi səhifə videoları — [{ t (ms), metn, tip }]. Şəkilli postlar videoya mane olmur
+    // (bir hadisədən bir şəkilli post və bir video; koordinator, 2026-12-03). Oxunmasa xəta.
     async sonlar(f) {
       const out = [];
-      for (const [e, sahe] of [["video_reels", "description"], ["videos", "description"], ["posts", "message"]]) {
-        const r = await f(`${root}${page}/${e}?fields=${sahe},created_time${e === "posts" ? ",attachments{description}" : ""}&limit=25&access_token=${encodeURIComponent(this.token)}`, { signal: AbortSignal.timeout(15000) }).then(json).catch(e2 => ({ error: { message: String(e2?.message || e2) } }));
-        // Lentin postları alınmasa videolarla davam edilir (əvvəlki yoxlama); videolar alınmasa xəta.
-        if (!Array.isArray(r?.data)) { if (e === "posts") continue; throw new Error(`${e}: ${JSON.stringify(r?.error?.message || r).slice(0, 160)}`); }
-        for (const v of r.data) out.push({ t: Date.parse(v.created_time), metn: [v[sahe], v.attachments?.data?.[0]?.description].filter(Boolean).join("\n") });
+      for (const e of ["video_reels", "videos"]) {
+        const r = await f(`${root}${page}/${e}?fields=description,created_time&limit=25&access_token=${encodeURIComponent(this.token)}`, { signal: AbortSignal.timeout(15000) }).then(json).catch(e2 => ({ error: { message: String(e2?.message || e2) } }));
+        if (!Array.isArray(r?.data)) throw new Error(`${e}: ${JSON.stringify(r?.error?.message || r).slice(0, 160)}`);
+        for (const v of r.data) out.push({ t: Date.parse(v.created_time), metn: String(v.description || ""), tip: "video" });
       }
       return out;
     },
@@ -1082,9 +1082,9 @@ function networks(env = process.env) {
     },
     // Hesabın öz son mediaları (platformaTekrar) — [{ t (ms), metn }]. Oxunmasa xəta.
     async sonlar(f) {
-      const r = await f(`${root}${encodeURIComponent(this.ig)}/media?fields=caption,timestamp&limit=25&access_token=${encodeURIComponent(this.token)}`, { signal: AbortSignal.timeout(15000) }).then(json).catch(e => ({ error: { message: String(e?.message || e) } }));
+      const r = await f(`${root}${encodeURIComponent(this.ig)}/media?fields=caption,timestamp,media_type&limit=25&access_token=${encodeURIComponent(this.token)}`, { signal: AbortSignal.timeout(15000) }).then(json).catch(e => ({ error: { message: String(e?.message || e) } }));
       if (!Array.isArray(r?.data)) throw new Error(`media: ${JSON.stringify(r?.error?.message || r).slice(0, 160)}`);
-      return r.data.map(m => ({ t: Date.parse(m.timestamp), metn: String(m.caption || "") }));
+      return r.data.map(m => ({ t: Date.parse(m.timestamp), metn: String(m.caption || ""), tip: m.media_type && m.media_type !== "VIDEO" ? "sekil" : "video" }));
     },
     async post(x, video, f, log, tekrar = async () => "") {
       const q = `access_token=${encodeURIComponent(this.token)}`, get = u => f(u, { signal: AbortSignal.timeout(15000) }).then(json).catch(() => ({}));

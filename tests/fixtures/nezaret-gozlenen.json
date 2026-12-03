@@ -1,5 +1,5 @@
 {
- "qeyd": "Paylaşım nəzarətçisinin 8 günlük real postlarda (nezaret-postlar.json) tutduğu bütün pozuntular — hər biri 2026-12-03-də nəzərdən keçirilib. Hamısı həqiqi təkrardır və qayda olmayanda edilib: Türkiyə payından (#556) əvvəl, hadisə izindən (#617) əvvəl, şəkilli postlar üçün hadisə qaydası isə 03.12-dən. Sərhəddə olanlar (eyni mətbuat konfransı, eyni oyunun anonsu və nəticəsi): Bayramovun Estoniya və ATƏT açıqlamaları; «Qarabağ» turunun anonsu və «Şamaxı»–«Qəbələ» nəticəsi; Litva naziri ilə görüş və yük daşıma videosu. Qayda dəyişəndə bu siyahı yenidən nəzərdən keçirilməlidir.",
+ "qeyd": "Paylaşım nəzarətçisinin 8 günlük real postlarda (nezaret-postlar.json) tutduğu bütün pozuntular — hər biri 2026-12-03-də nəzərdən keçirilib. Qayda: bir hadisədən 24 saatda bir şəkilli post və bir video (şəkilli postdan sonra video pozuntu deyil). Hamısı həqiqi təkrardır və qayda olmayanda edilib: Türkiyə payından (#556) əvvəl, hadisə izindən (#617) əvvəl, şəkilli postlar üçün hadisə qaydası isə 03.12-dən. Sərhəddə olanlar — eyni adam/eyni gün (koordinator qəbul edib): Bayramovun Estoniya və ATƏT açıqlamaları (eyni mətbuat konfransı); «Qarabağ» turunun anonsu və «Şamaxı»–«Qəbələ» nəticəsi; Litva naziri ilə görüş və yük daşıma videosu; «Sabah»–«Barselona» oyununa görə gediş haqqı. Qayda dəyişəndə bu siyahı yenidən nəzərdən keçirilməlidir.",
  "acarlar": [
   {
    "acar": "hava:facebook:2026-12-02",
@@ -76,66 +76,12 @@
    ]
   },
   {
-   "acar": "iz:facebook:1470250006171917_122112992097542134:1710324137375357",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 38 dəqiqə arayla (ortaq adlar: sərfə, cümə); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-25 09:43 şəkil «AZAL \"Sərfəli Cümə\" kampaniyası elan edir»",
-    "2026-11-25 10:21 video «AZAL “Sərfəli Cümə” kampaniyası elan edib»"
-   ]
-  },
-  {
-   "acar": "iz:facebook:1470250006171917_122112996597542134:1710324137375357",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 16 dəqiqə arayla (ortaq adlar: sərfə, cümə, hava, yolla); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-25 10:04 şəkil «AZAL “Sərfəli Cümə” kampaniyası elan edib»",
-    "2026-11-25 10:21 video «AZAL “Sərfəli Cümə” kampaniyası elan edib»"
-   ]
-  },
-  {
-   "acar": "iz:facebook:1470250006171917_122113008567542134:1151307247529435",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 50 dəqiqə arayla (ortaq adlar: özcan, deniz); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-25 10:31 şəkil «Türkiyədə narkotik istintaqı çərçivəsində Özcan Deniz də saxlanılıb»",
-    "2026-11-25 11:21 video «Türkiyədə narkotik istintaqı çərçivəsində Özcan Deniz də saxlanılıb»"
-   ]
-  },
-  {
-   "acar": "basliq:facebook:1470250006171917_122113046991542134:2057056965682334",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 17 dəqiqə arayla (oxşarlıq 1.00)",
-   "postlar": [
-    "2026-11-25 12:07 şəkil «Vasif Talıbovun imzaladığı 47 Fərman ləğv edildi»",
-    "2026-11-25 12:24 video «Vasif Talıbovun imzaladığı 47 fərman ləğv edildi»"
-   ]
-  },
-  {
-   "acar": "iz:facebook:1470250006171917_122113092699542134:4470605853178747",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 110 dəqiqə arayla (ortaq adlar: beynə, meşə, təlim, tingç); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-25 14:31 şəkil «Azərbaycanda yeni Mərkəz yaradıldı – Fərman»",
-    "2026-11-25 16:21 video «Azərbaycanda \"Beynəlxalq Meşə Təlim və Tingçilik Mərkəzi\" yaradılır»"
-   ]
-  },
-  {
    "acar": "iz:facebook:1470250006171917_122113124589542134:1470250006171917_122113137129542134",
    "qayda": "iz",
    "sebeb": "eyni hadisə 48 dəqiqə arayla (ortaq adlar: binəq, sulut); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-25 16:07 şəkil «Bakıda iki azyaşlı bacı vəfat etdi»",
     "2026-11-25 16:55 şəkil «İki azyaşlı bacı ayrı-ayrı günlərdə dünyasını dəyişib»"
-   ]
-  },
-  {
-   "acar": "iz:facebook:1470250006171917_122113130091542134:2378514832886994",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 83 dəqiqə arayla (ortaq adlar: rzaye, islam); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-25 16:28 şəkil «İslam Rzayevin 3 milyon manatlıq əmlakına həbs qoyuldu»",
-    "2026-11-25 17:51 video «İslam Rzayevin üç milyonluq əmlaklarına həbs qoyuldu - Siyahı»"
    ]
   },
   {
@@ -157,12 +103,12 @@
    ]
   },
   {
-   "acar": "basliq:facebook:1470250006171917_122113224603542134:29259360553732648",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 16 dəqiqə arayla (oxşarlıq 1.00)",
+   "acar": "iz:facebook:1470250006171917_122113143513542134:1470250006171917_122113205883542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 243 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
    "postlar": [
-    "2026-11-25 22:06 şəkil «Küləkli hava şəraiti ilə bağlı sarı xəbərdarlıq verildi»",
-    "2026-11-25 22:22 video «Küləkli hava şəraiti ilə bağlı sarı xəbərdarlıq verildi»"
+    "2026-11-25 17:16 şəkil «Gedişhaqqı bu saatlarda 1 qəpik olacaq»",
+    "2026-11-25 21:19 şəkil «UEFA Çempionlar Liqası: \"Sabah\" və \"Barselona\" komandalarının start heyətləri açıqlanıb»"
    ]
   },
   {
@@ -184,30 +130,93 @@
    ]
   },
   {
+   "acar": "iz:facebook:1470250006171917_122113143513542134:1470250006171917_122113239285542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 340 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-25 17:16 şəkil «Gedişhaqqı bu saatlarda 1 qəpik olacaq»",
+    "2026-11-25 22:56 şəkil «\"Sabah\" - \"Barselona\" matçının start heyətləri»"
+   ]
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122113205883542134:1470250006171917_122113239285542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 97 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-25 21:19 şəkil «UEFA Çempionlar Liqası: \"Sabah\" və \"Barselona\" komandalarının start heyətləri açıqlanıb»",
+    "2026-11-25 22:56 şəkil «\"Sabah\" - \"Barselona\" matçının start heyətləri»"
+   ]
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122113143513542134:1470250006171917_122113260753542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 431 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-25 17:16 şəkil «Gedişhaqqı bu saatlarda 1 qəpik olacaq»",
+    "2026-11-26 00:27 şəkil «Flik: \"Sabah\"ın \"Barselona\" ilə matçda itirəcəyi heç nə yox idi»"
+   ]
+  },
+  {
    "acar": "iz:facebook:1470250006171917_122113205883542134:1470250006171917_122113260753542134",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 188 dəqiqə arayla (ortaq adlar: barse, sabah); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 188 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-25 21:19 şəkil «UEFA Çempionlar Liqası: \"Sabah\" və \"Barselona\" komandalarının start heyətləri açıqlanıb»",
     "2026-11-26 00:27 şəkil «Flik: \"Sabah\"ın \"Barselona\" ilə matçda itirəcəyi heç nə yox idi»"
    ]
   },
   {
+   "acar": "iz:facebook:1470250006171917_122113239285542134:1470250006171917_122113260753542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 91 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-25 22:56 şəkil «\"Sabah\" - \"Barselona\" matçının start heyətləri»",
+    "2026-11-26 00:27 şəkil «Flik: \"Sabah\"ın \"Barselona\" ilə matçda itirəcəyi heç nə yox idi»"
+   ]
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122113143513542134:1470250006171917_122113268775542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 459 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-25 17:16 şəkil «Gedişhaqqı bu saatlarda 1 qəpik olacaq»",
+    "2026-11-26 00:55 şəkil «“Sabah” Bakıda “Barselona”ya məğlub olub»"
+   ]
+  },
+  {
    "acar": "iz:facebook:1470250006171917_122113205883542134:1470250006171917_122113268775542134",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 216 dəqiqə arayla (ortaq adlar: barse, sabah); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 216 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-25 21:19 şəkil «UEFA Çempionlar Liqası: \"Sabah\" və \"Barselona\" komandalarının start heyətləri açıqlanıb»",
     "2026-11-26 00:55 şəkil «“Sabah” Bakıda “Barselona”ya məğlub olub»"
    ]
   },
   {
+   "acar": "iz:facebook:1470250006171917_122113239285542134:1470250006171917_122113268775542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 119 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-25 22:56 şəkil «\"Sabah\" - \"Barselona\" matçının start heyətləri»",
+    "2026-11-26 00:55 şəkil «“Sabah” Bakıda “Barselona”ya məğlub olub»"
+   ]
+  },
+  {
    "acar": "iz:facebook:1470250006171917_122113260753542134:1470250006171917_122113268775542134",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 28 dəqiqə arayla (ortaq adlar: barse, sabah); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 28 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-26 00:27 şəkil «Flik: \"Sabah\"ın \"Barselona\" ilə matçda itirəcəyi heç nə yox idi»",
     "2026-11-26 00:55 şəkil «“Sabah” Bakıda “Barselona”ya məğlub olub»"
+   ]
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122113143513542134:1470250006171917_122113287345542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 555 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-25 17:16 şəkil «Gedişhaqqı bu saatlarda 1 qəpik olacaq»",
+    "2026-11-26 02:31 şəkil «\"Sabah\" - \"Barselona\" matçının ən yaxşısı seçildi»"
    ]
   },
   {
@@ -216,6 +225,15 @@
    "sebeb": "eyni hadisə 312 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-25 21:19 şəkil «UEFA Çempionlar Liqası: \"Sabah\" və \"Barselona\" komandalarının start heyətləri açıqlanıb»",
+    "2026-11-26 02:31 şəkil «\"Sabah\" - \"Barselona\" matçının ən yaxşısı seçildi»"
+   ]
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122113239285542134:1470250006171917_122113287345542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 215 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-25 22:56 şəkil «\"Sabah\" - \"Barselona\" matçının start heyətləri»",
     "2026-11-26 02:31 şəkil «\"Sabah\" - \"Barselona\" matçının ən yaxşısı seçildi»"
    ]
   },
@@ -247,39 +265,66 @@
    ]
   },
   {
-   "acar": "iz:facebook:1470250006171917_122113334217542134:2424899391381291",
+   "acar": "iz:facebook:1470250006171917_122113143513542134:1470250006171917_122113353333542134",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 77 dəqiqə arayla (ortaq adlar: deniz, özcan); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 922 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
    "postlar": [
-    "2026-11-26 07:02 şəkil «Türkiyədə məşhurlara qarşı narkotik əməliyyatı: Özcan Deniz və digərlərinin ifadələri alındı»",
-    "2026-11-26 08:20 video «Türkiyədə məşhurlara qarşı narkotik əməliyyatı: Özcan Deniz və digərlərinin ifadələri alındı»"
+    "2026-11-25 17:16 şəkil «Gedişhaqqı bu saatlarda 1 qəpik olacaq»",
+    "2026-11-26 08:38 şəkil «Polis \"Sabah\" – \"Barselona\" oyunu ilə əlaqədar gücləndirilmiş rejimdə xidmət aparıb»"
    ]
   },
   {
-   "acar": "iz:facebook:1470250006171917_122113360353542134:1745620707032672",
+   "acar": "iz:facebook:1470250006171917_122113205883542134:1470250006171917_122113353333542134",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 17 dəqiqə arayla (ortaq adlar: video, yuxar, salah); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 679 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
    "postlar": [
-    "2026-11-26 09:05 şəkil «Qazaxda evdə partlayış: 2 nəfər xəsarət aldı - Foto-Video»",
-    "2026-11-26 09:22 video «Qazaxda evdə partlayış: 2 nəfər xəsarət aldı - Foto-Video»"
+    "2026-11-25 21:19 şəkil «UEFA Çempionlar Liqası: \"Sabah\" və \"Barselona\" komandalarının start heyətləri açıqlanıb»",
+    "2026-11-26 08:38 şəkil «Polis \"Sabah\" – \"Barselona\" oyunu ilə əlaqədar gücləndirilmiş rejimdə xidmət aparıb»"
    ]
   },
   {
-   "acar": "basliq:facebook:1470250006171917_122113373925542134:1631444955330280",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 15 dəqiqə arayla (oxşarlıq 1.00)",
+   "acar": "iz:facebook:1470250006171917_122113239285542134:1470250006171917_122113353333542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 582 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
    "postlar": [
-    "2026-11-26 09:43 şəkil «Qazaxda baş verən partlayışın detalları – Yananlardan biri Bakıya gətirilir»",
-    "2026-11-26 09:58 video «Qazaxda baş verən partlayışın detalları – Yananlardan biri Bakıya gətirilir»"
+    "2026-11-25 22:56 şəkil «\"Sabah\" - \"Barselona\" matçının start heyətləri»",
+    "2026-11-26 08:38 şəkil «Polis \"Sabah\" – \"Barselona\" oyunu ilə əlaqədar gücləndirilmiş rejimdə xidmət aparıb»"
    ]
   },
   {
-   "acar": "basliq:facebook:1470250006171917_122113396653542134:1621172053101488",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 11 dəqiqə arayla (oxşarlıq 1.00)",
+   "acar": "iz:facebook:1470250006171917_122113260753542134:1470250006171917_122113353333542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 491 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
    "postlar": [
-    "2026-11-26 11:40 şəkil «Dağlıq ərazilərə qar yağıb - Faktiki hava»",
-    "2026-11-26 11:50 video «Dağlıq ərazilərə qar yağıb - Faktiki hava»"
+    "2026-11-26 00:27 şəkil «Flik: \"Sabah\"ın \"Barselona\" ilə matçda itirəcəyi heç nə yox idi»",
+    "2026-11-26 08:38 şəkil «Polis \"Sabah\" – \"Barselona\" oyunu ilə əlaqədar gücləndirilmiş rejimdə xidmət aparıb»"
+   ]
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122113268775542134:1470250006171917_122113353333542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 463 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-26 00:55 şəkil «“Sabah” Bakıda “Barselona”ya məğlub olub»",
+    "2026-11-26 08:38 şəkil «Polis \"Sabah\" – \"Barselona\" oyunu ilə əlaqədar gücləndirilmiş rejimdə xidmət aparıb»"
+   ]
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122113287345542134:1470250006171917_122113353333542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 367 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-26 02:31 şəkil «\"Sabah\" - \"Barselona\" matçının ən yaxşısı seçildi»",
+    "2026-11-26 08:38 şəkil «Polis \"Sabah\" – \"Barselona\" oyunu ilə əlaqədar gücləndirilmiş rejimdə xidmət aparıb»"
+   ]
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122113353333542134:1470250006171917_122113377945542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 85 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf («ölüm») var, amma 3 saat keçməyib",
+   "postlar": [
+    "2026-11-26 08:38 şəkil «Polis \"Sabah\" – \"Barselona\" oyunu ilə əlaqədar gücləndirilmiş rejimdə xidmət aparıb»",
+    "2026-11-26 10:03 şəkil «\"Sabah\" - \"Barselona\" oyununda faciə: Rusiyalı azarkeş stadionda öldü - FOTO»"
    ]
   },
   {
@@ -346,33 +391,6 @@
    ]
   },
   {
-   "acar": "basliq:facebook:1470250006171917_122113461321542134:2373452333479104",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 93 dəqiqə arayla (oxşarlıq 1.00)",
-   "postlar": [
-    "2026-11-26 15:19 şəkil «Bağça müəllimlərinin sertifikasiya imtahanının tarixi dəyişdirildi»",
-    "2026-11-26 16:52 video «Bağça müəllimlərinin sertifikasiya imtahanının tarixi dəyişdirildi»"
-   ]
-  },
-  {
-   "acar": "basliq:facebook:1470250006171917_122113506345542134:29088944167463867",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 23 dəqiqə arayla (oxşarlıq 1.00)",
-   "postlar": [
-    "2026-11-26 18:31 şəkil «Tiktokda avtokredit vədi ilə dələduzluq edən şəxs saxlanıldı»",
-    "2026-11-26 18:54 video «Tiktokda avtokredit vədi ilə dələduzluq edən şəxs saxlanıldı»"
-   ]
-  },
-  {
-   "acar": "basliq:facebook:1470250006171917_122113570761542134:29514974211472754",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 20 dəqiqə arayla (oxşarlıq 1.00)",
-   "postlar": [
-    "2026-11-26 22:31 şəkil «Küveytdə strateji obyektə hücum edildi - Ölənlər var»",
-    "2026-11-26 22:51 video «Küveytdə strateji obyektə hücum edildi - Ölənlər var»"
-   ]
-  },
-  {
    "acar": "iz:facebook:1470250006171917_122113682067542134:1470250006171917_122113694637542134",
    "qayda": "iz",
    "sebeb": "eyni hadisə 48 dəqiqə arayla (ortaq adlar: fira, cəlil, novxa, ınsta); yeni inkişaf yoxdur",
@@ -427,60 +445,6 @@
    ]
   },
   {
-   "acar": "iz:facebook:1470250006171917_122113682067542134:1828473261424805",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 121 dəqiqə arayla (ortaq adlar: cəlil, novxa, fira); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-27 07:19 şəkil «ŞOK: Aparıcı Fira Cəlilovanın evinə silahlı basqın edildi - VİDEO»",
-    "2026-11-27 09:20 video «Fira Cəlilovanın bağ evində oğurluq»"
-   ]
-  },
-  {
-   "acar": "iz:facebook:1470250006171917_122113689237542134:1828473261424805",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 101 dəqiqə arayla (ortaq adlar: cəlil, novxa, mətbu, fira); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-27 07:39 şəkil «Bakıda aparıcının evinə silahlı basqın olub? - DİN-dən açıqlama»",
-    "2026-11-27 09:20 video «Fira Cəlilovanın bağ evində oğurluq»"
-   ]
-  },
-  {
-   "acar": "iz:facebook:1470250006171917_122113694637542134:1828473261424805",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 73 dəqiqə arayla (ortaq adlar: cəlil, novxa, fira); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-27 08:07 şəkil «Aparıcı Fira Cəlilovanin evinə basqın edildi»",
-    "2026-11-27 09:20 video «Fira Cəlilovanın bağ evində oğurluq»"
-   ]
-  },
-  {
-   "acar": "iz:facebook:1470250006171917_122113700079542134:1828473261424805",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 53 dəqiqə arayla (ortaq adlar: cəlil, novxa, mətbu, fira); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-27 08:27 şəkil «Aparıcı Fira Cəlilovanın bağ evindən oğurluqla bağlı bir nəfər saxlanıldı - VİDEO - YENİLƏNİB»",
-    "2026-11-27 09:20 video «Fira Cəlilovanın bağ evində oğurluq»"
-   ]
-  },
-  {
-   "acar": "iz:facebook:1470250006171917_122113706619542134:1828473261424805",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 25 dəqiqə arayla (ortaq adlar: cəlil, novxa, mətbu, fira); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-27 08:55 şəkil «Fira Cəlilovanın bağ evində oğurluq»",
-    "2026-11-27 09:20 video «Fira Cəlilovanın bağ evində oğurluq»"
-   ]
-  },
-  {
-   "acar": "iz:facebook:1470250006171917_122113713291542134:1569218688586258",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 24 dəqiqə arayla (ortaq adlar: xocal, xocav); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-27 09:26 şəkil «Ağdərə, Xocalı və Xocavənd rayonlarına növbəti köç karvanları yola salınıb»",
-    "2026-11-27 09:50 video «Ağdərə, Xocalı və Xocavəndə daha 73 ailə köçürülür»"
-   ]
-  },
-  {
    "acar": "basliq:facebook:1470250006171917_122113713291542134:1470250006171917_122113723275542134",
    "qayda": "basliq",
    "sebeb": "eyni başlıq 50 dəqiqə arayla (oxşarlıq 0.80)",
@@ -490,48 +454,12 @@
    ]
   },
   {
-   "acar": "iz:facebook:1470250006171917_122113596993542134:29875430105477646",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 624 dəqiqə arayla (ortaq adlar: beşik, hapoe, beer, şeva); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-27 00:28 şəkil «UEFA Avropa Liqası: davalı oyundan Beşiktaş\" qalib ayrıldı»",
-    "2026-11-27 10:52 video «Batumidə gərgin gecə: \"Beşiktaş\" qalmaqallı qarşılaşmadan qalib ayrıldı - Video»"
-   ]
-  },
-  {
-   "acar": "iz:facebook:1470250006171917_122113706619542134:1403606989512744",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 219 dəqiqə arayla (ortaq adlar: cəlil, fira); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-27 08:55 şəkil «Fira Cəlilovanın bağ evində oğurluq»",
-    "2026-11-27 12:34 video «Fira Cəlilova yeni VİDEOMÜRACİƏT yaydı»"
-   ]
-  },
-  {
    "acar": "iz:facebook:1828473261424805:1403606989512744",
    "qayda": "iz",
    "sebeb": "eyni hadisə 194 dəqiqə arayla (ortaq adlar: cəlil, fira); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-27 09:20 video «Fira Cəlilovanın bağ evində oğurluq»",
     "2026-11-27 12:34 video «Fira Cəlilova yeni VİDEOMÜRACİƏT yaydı»"
-   ]
-  },
-  {
-   "acar": "iz:facebook:1470250006171917_122113733319542134:1431769882360868",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 174 dəqiqə arayla (ortaq adlar: eston, marqu, tsahk); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-27 11:02 şəkil «İlham Əliyev Estoniyanın xarici işlər nazirini qəbul edib»",
-    "2026-11-27 13:56 video «Azərbaycan ATƏT-ə sədrlik edə bilər – Nazir»"
-   ]
-  },
-  {
-   "acar": "iz:facebook:1470250006171917_122113764381542134:1431769882360868",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 39 dəqiqə arayla (ortaq adlar: bayra, eston); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-27 13:17 şəkil «Ceyhun Bayramov: Estoniya ilə münasibətlərdə çox ciddi dinamika müşahidə edirik»",
-    "2026-11-27 13:56 video «Azərbaycan ATƏT-ə sədrlik edə bilər – Nazir»"
    ]
   },
   {
@@ -562,56 +490,11 @@
    ]
   },
   {
-   "acar": "basliq:facebook:1470250006171917_122113791519542134:1207129052264108",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 57 dəqiqə arayla (oxşarlıq 1.00)",
-   "postlar": [
-    "2026-11-27 14:55 şəkil «DTX-nin həbs etdiyi icra başçısı AZADLIĞA BURAXILDI»",
-    "2026-11-27 15:52 video «DTX-nin həbs etdiyi icra başçısı AZADLIĞA BURAXILDI»"
-   ]
-  },
-  {
-   "acar": "basliq:facebook:1470250006171917_122113802463542134:2318344152051272",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 37 dəqiqə arayla (oxşarlıq 1.00)",
-   "postlar": [
-    "2026-11-27 15:43 şəkil «Gürcüstanda saxlanılan “Beşiktaş” azarkeşləri sərbəst buraxıldı»",
-    "2026-11-27 16:20 video «Gürcüstanda saxlanılan \"Beşiktaş\"ın 16 azarkeşi sərbəst buraxılıb»"
-   ]
-  },
-  {
-   "acar": "iz:facebook:1470250006171917_122113843299542134:3457083684498390",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 15 dəqiqə arayla (ortaq adlar: lənkə, lerik, darqu); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-27 18:07 şəkil «Lənkəranda avtomobil 10 yaşlı uşağı vuraraq öldürüb»",
-    "2026-11-27 18:22 video «Lənkəranda avtomobil 10 yaşlı uşağı vuraraq öldürüb»"
-   ]
-  },
-  {
-   "acar": "iz:facebook:1470250006171917_122113713291542134:4663863540557699",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 565 dəqiqə arayla (ortaq adlar: xocal, xocav); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-27 09:26 şəkil «Ağdərə, Xocalı və Xocavənd rayonlarına növbəti köç karvanları yola salınıb»",
-    "2026-11-27 18:51 video «Ağdərə, Xocalı və Xocavənd rayonlarına növbəti köç karvanları yola salınıb»"
-   ]
-  },
-  {
    "acar": "iz:facebook:1569218688586258:4663863540557699",
    "qayda": "iz",
    "sebeb": "eyni hadisə 541 dəqiqə arayla (ortaq adlar: xocal, xocav, ağdər, vəngl, çıldı); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-27 09:50 video «Ağdərə, Xocalı və Xocavəndə daha 73 ailə köçürülür»",
-    "2026-11-27 18:51 video «Ağdərə, Xocalı və Xocavənd rayonlarına növbəti köç karvanları yola salınıb»"
-   ]
-  },
-  {
-   "acar": "iz:facebook:1470250006171917_122113723275542134:4663863540557699",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 515 dəqiqə arayla (ortaq adlar: xocal, xocav, qayıd); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-27 10:16 şəkil «Böyük Qayıdış: Ağdərə, Xocalı və Xocavənd rayonlarına növbəti köç karvanları yola salınıb»",
     "2026-11-27 18:51 video «Ağdərə, Xocalı və Xocavənd rayonlarına növbəti köç karvanları yola salınıb»"
    ]
   },
@@ -636,7 +519,7 @@
   {
    "acar": "iz:facebook:29875430105477646:1470250006171917_122113992627542134",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 1020 dəqiqə arayla (ortaq adlar: beşik, beer, şeva); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 1020 dəqiqə arayla (ortaq adlar: beşik, hapoe, beer, şeva); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-27 10:52 video «Batumidə gərgin gecə: \"Beşiktaş\" qalmaqallı qarşılaşmadan qalib ayrıldı - Video»",
     "2026-11-28 03:52 şəkil «Onları heç azarkeş də adlandırmazdım - Kobaxidze»"
@@ -645,7 +528,7 @@
   {
    "acar": "iz:facebook:2318344152051272:1470250006171917_122113992627542134",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 692 dəqiqə arayla (ortaq adlar: batum, beşik, beer); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 692 dəqiqə arayla (ortaq adlar: batum, beşik, hapoe, beer); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-27 16:20 video «Gürcüstanda saxlanılan \"Beşiktaş\"ın 16 azarkeşi sərbəst buraxılıb»",
     "2026-11-28 03:52 şəkil «Onları heç azarkeş də adlandırmazdım - Kobaxidze»"
@@ -657,15 +540,6 @@
    "sebeb": "eyni hadisə 629 dəqiqə arayla (ortaq adlar: tuq, zavod, metal); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-27 22:21 video «Azərbaycanda zavodda güclü partlayış oldu - Hadisə yerindən görüntülər»",
-    "2026-11-28 08:50 video «Sumqayıtda metal zavodunda partlayışdan sonra yanğın başlayıb»"
-   ]
-  },
-  {
-   "acar": "iz:facebook:1470250006171917_122113933539542134:2656637751432527",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 586 dəqiqə arayla (ortaq adlar: tuq, zavod, metal); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-27 23:04 şəkil «Azərbaycanda zavodda güclü partlayış oldu - Hadisə yerindən görüntülər»",
     "2026-11-28 08:50 video «Sumqayıtda metal zavodunda partlayışdan sonra yanğın başlayıb»"
    ]
   },
@@ -715,15 +589,6 @@
    ]
   },
   {
-   "acar": "iz:facebook:1470250006171917_122114133465542134:1039419888480857",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 17 dəqiqə arayla (ortaq adlar: əliya, kənan, imamə); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-28 13:07 şəkil «18 yaşlı xanımı öldü:»",
-    "2026-11-28 13:24 video «18 yaşlı xanımı öldü - Ərinin vəziyyəti ağırdır»"
-   ]
-  },
-  {
    "acar": "iz:facebook:1470250006171917_122114124927542134:1470250006171917_122114140833542134",
    "qayda": "iz",
    "sebeb": "eyni hadisə 47 dəqiqə arayla (ortaq adlar: əsədo, şərəf); yeni inkişaf yoxdur",
@@ -751,47 +616,20 @@
    ]
   },
   {
-   "acar": "basliq:facebook:1470250006171917_122114161101542134:3779718945512456",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 51 dəqiqə arayla (oxşarlıq 1.00)",
-   "postlar": [
-    "2026-11-28 15:01 şəkil «Əfqanıstanda məktəb yaxınlığında dəhşətli partlayış – 7 ölü, 97 yaralı»",
-    "2026-11-28 15:52 video «Əfqanıstanda məktəb yaxınlığında dəhşətli partlayış – 7 ölü, 97 yaralı»"
-   ]
-  },
-  {
-   "acar": "basliq:facebook:1470250006171917_122114170389542134:1016058010903234",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 32 dəqiqə arayla (oxşarlıq 1.00)",
-   "postlar": [
-    "2026-11-28 15:48 şəkil «Bakıda toyda telefonları oğurlayan şəxs saxlanıldı»",
-    "2026-11-28 16:20 video «Bakıda toyda telefonları oğurlayan şəxs saxlanıldı»"
-   ]
-  },
-  {
-   "acar": "iz:facebook:1470250006171917_122113992627542134:1944041576579743",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 814 dəqiqə arayla (ortaq adlar: batum, beşik, beer, şeva); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-28 03:52 şəkil «Onları heç azarkeş də adlandırmazdım - Kobaxidze»",
-    "2026-11-28 17:26 video «Batumidə futbol azarkeşləri arasında qarşıdurma yaşanıb»"
-   ]
-  },
-  {
    "acar": "iz:facebook:1470250006171917_122114215275542134:1470250006171917_122114228523542134",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 59 dəqiqə arayla (ortaq adlar: tovuz, kəpəz, misli, qərb); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 59 dəqiqə arayla (ortaq adlar: turan, tovuz, kəpəz, misli, qərb); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-28 19:00 şəkil «\"Turan Tovuz\" \"Kəpəz\"i məğlub edib»",
     "2026-11-28 19:59 şəkil «Premyer Liqa: \"Turan Tovuz\" \"Kəpəz\"i məğlub edib»"
    ]
   },
   {
-   "acar": "iz:facebook:1470250006171917_122114210403542134:1470250006171917_122114244429542134",
+   "acar": "iz:facebook:1039419888480857:1470250006171917_122114244429542134",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 154 dəqiqə arayla (ortaq adlar: pərva, hüsey, şəlal, quliy); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 470 dəqiqə arayla (ortaq adlar: kənan, pərva, hüsey); yeni inkişaf yoxdur",
    "postlar": [
-    "2026-11-28 18:40 şəkil «“Ürəyimə dammışdı ki, Pərvanə ölüb” - Bərdədə ölən 18 yaşlı qızın anası»",
+    "2026-11-28 13:24 video «18 yaşlı xanımı öldü - Ərinin vəziyyəti ağırdır»",
     "2026-11-28 21:14 şəkil «“Kənanı yola salandan sonra evə gəlib” – Ölən 18 yaşlı qızın anası danışdı»"
    ]
   },
@@ -814,15 +652,6 @@
    ]
   },
   {
-   "acar": "basliq:facebook:1470250006171917_122114285913542134:1171299861956255",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 12 dəqiqə arayla (oxşarlıq 1.00)",
-   "postlar": [
-    "2026-11-28 23:38 şəkil «Rusiya Kiyevə dronlarla hücum edib»",
-    "2026-11-28 23:50 video «Rusiya Kiyevə dronlarla hücum edib»"
-   ]
-  },
-  {
    "acar": "basliq:facebook:1470250006171917_122114263257542134:1470250006171917_122114347413542134",
    "qayda": "basliq",
    "sebeb": "eyni başlıq 363 dəqiqə arayla (oxşarlıq 0.83)",
@@ -832,39 +661,12 @@
    ]
   },
   {
-   "acar": "basliq:facebook:1470250006171917_122114411157542134:2071900003505865",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 98 dəqiqə arayla (oxşarlıq 1.00)",
-   "postlar": [
-    "2026-11-29 06:43 şəkil «Qazaxda iki avtomobil toqquşdu, dörd nəfər xəsarət aldı»",
-    "2026-11-29 08:21 video «Qazaxda iki avtomobil toqquşdu, dörd nəfər xəsarət aldı»"
-   ]
-  },
-  {
    "acar": "iz:facebook:1470250006171917_122114432679542134:1470250006171917_122114453283542134",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 87 dəqiqə arayla (ortaq adlar: benz, merce); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 87 dəqiqə arayla (ortaq adlar: merce, benz); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-29 08:49 şəkil «\"Mercedes-Benz\" yeni ixtisar proqramına hazırlaşır»",
     "2026-11-29 10:16 şəkil «\"Mercedes-Benz\"dən işçilərinə maraqlı təklif: İşdən çıxana 422 min avroyadək təzminat»"
-   ]
-  },
-  {
-   "acar": "basliq:facebook:1470250006171917_122114263257542134:1156227983691381",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 719 dəqiqə arayla (oxşarlıq 0.83)",
-   "postlar": [
-    "2026-11-28 22:23 şəkil «Ukrayna Rusiyanın neft obyektlərini vurdu»",
-    "2026-11-29 10:22 video «Ukrayna Rusiyanın mühüm neft obyektlərini vurdu»"
-   ]
-  },
-  {
-   "acar": "basliq:facebook:1470250006171917_122114347413542134:1156227983691381",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 356 dəqiqə arayla (oxşarlıq 1.00)",
-   "postlar": [
-    "2026-11-29 04:26 şəkil «Ukrayna Rusiyanın mühüm neft obyektlərini vurdu»",
-    "2026-11-29 10:22 video «Ukrayna Rusiyanın mühüm neft obyektlərini vurdu»"
    ]
   },
   {
@@ -877,30 +679,12 @@
    ]
   },
   {
-   "acar": "basliq:facebook:1470250006171917_122114472837542134:2177214033181590",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 36 dəqiqə arayla (oxşarlıq 1.00)",
-   "postlar": [
-    "2026-11-29 11:52 şəkil «Rusiya Ukraynaya 140 PUA ilə hücum edib, HHM qüvvələri 101 PUA-nı məhv edib»",
-    "2026-11-29 12:27 video «Rusiya Ukraynaya 140 PUA ilə hücum edib, HHM qüvvələri 101 PUA-nı məhv edib»"
-   ]
-  },
-  {
    "acar": "basliq:facebook:1470250006171917_122114483361542134:1470250006171917_122114488743542134",
    "qayda": "basliq",
    "sebeb": "eyni başlıq 21 dəqiqə arayla (oxşarlıq 1.00)",
    "postlar": [
     "2026-11-29 12:39 şəkil «Faktiki hava: Naxçıvanda dörd dərəcə şaxta olub»",
     "2026-11-29 13:00 şəkil «Naxçıvanda dörd dərəcə şaxta olub - Faktiki hava»"
-   ]
-  },
-  {
-   "acar": "iz:facebook:1470250006171917_122114306367542134:1133782755939280",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 759 dəqiqə arayla (ortaq adlar: ancel, los); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-29 01:14 şəkil «Los-Anceles sahillərində 5 maqnitudalı zəlzələ olub»",
-    "2026-11-29 13:53 video «Los-Ancelesdə 5.0 bal gücündə zəlzələ zamanı hava hərəkəti dispetcheri güclü təkanları hiss edib»"
    ]
   },
   {
@@ -922,15 +706,6 @@
    ]
   },
   {
-   "acar": "iz:facebook:1470250006171917_122114457129542134:1500182522213801",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 397 dəqiqə arayla (ortaq adlar: şamax, qəbəl); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-29 10:43 şəkil «\"Qarabağ\" bu gün \"Sumqayıt\"ı sınağa çəkəcək»",
-    "2026-11-29 17:19 video «“Şamaxı” öz meydanında qələbə qazandı»"
-   ]
-  },
-  {
    "acar": "basliq:facebook:1470250006171917_122114563689542134:1470250006171917_122114584791542134",
    "qayda": "basliq",
    "sebeb": "eyni başlıq 47 dəqiqə arayla (oxşarlıq 1.00)",
@@ -949,24 +724,6 @@
    ]
   },
   {
-   "acar": "iz:facebook:1470250006171917_122114594709542134:1464829518491260",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 124 dəqiqə arayla (ortaq adlar: nizam, heydə); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-29 19:42 şəkil «Bakıda qəza Heydər Əliyev prospektində sıxlığa səbəb olub»",
-    "2026-11-29 21:46 video «Paytaxtda yol qəzası səbəbindən hərəkətdə sıxlıq yaranıb»"
-   ]
-  },
-  {
-   "acar": "iz:facebook:1470250006171917_122114601057542134:1464829518491260",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 102 dəqiqə arayla (ortaq adlar: nizam, heydə); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-29 20:04 şəkil «Bakıda Heydər Əliyev prospektində qəza olub, sıxlıq yaranıb»",
-    "2026-11-29 21:46 video «Paytaxtda yol qəzası səbəbindən hərəkətdə sıxlıq yaranıb»"
-   ]
-  },
-  {
    "acar": "iz:facebook:1470250006171917_122114670489542134:1470250006171917_122114713809542134",
    "qayda": "iz",
    "sebeb": "eyni hadisə 239 dəqiqə arayla (ortaq adlar: bəluc, kohlu, dawn); yeni inkişaf yoxdur",
@@ -982,6 +739,15 @@
    "postlar": [
     "2026-11-29 23:14 şəkil «Cüdoçularımız Avropa Açıq Turnirində qızıl qazandılar»",
     "2026-11-30 05:07 şəkil «Bizim qadınlardan Avropa Açıq Turnirində iki qızıl - FOTOLAR»"
+   ]
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122114779887542134:1470250006171917_122114788767542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 47 dəqiqə arayla (ortaq adlar: yol, hazır); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-30 10:16 şəkil «DYP hərəkət iştirakçılarına müraciət etdi»",
+    "2026-11-30 11:03 şəkil «Yol polisindən hava ilə bağlı XƏBƏRDARLIQ»"
    ]
   },
   {
@@ -1458,24 +1224,6 @@
    ]
   },
   {
-   "acar": "iz:instagram:18361026460168041:18399135664164888",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 51 dəqiqə arayla (ortaq adlar: özcan, deniz, çakır, burcu, özber); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-25 10:31 şəkil «Türkiyədə narkotik istintaqı çərçivəsində Özcan Deniz də saxlanılıb»",
-    "2026-11-25 11:23 video «Türkiyədə narkotik istintaqı çərçivəsində Özcan Deniz də saxlanılıb»"
-   ]
-  },
-  {
-   "acar": "basliq:instagram:18121531903797054:18089502164687231",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 18 dəqiqə arayla (oxşarlıq 1.00)",
-   "postlar": [
-    "2026-11-25 12:07 şəkil «Vasif Talıbovun imzaladığı 47 Fərman ləğv edildi»",
-    "2026-11-25 12:26 video «Vasif Talıbovun imzaladığı 47 fərman ləğv edildi»"
-   ]
-  },
-  {
    "acar": "iz:instagram:18338682160275189:18643512544059645",
    "qayda": "iz",
    "sebeb": "eyni hadisə 48 dəqiqə arayla (ortaq adlar: litva, ceyhu, bayra, kestu, budri); yeni inkişaf yoxdur",
@@ -1485,39 +1233,12 @@
    ]
   },
   {
-   "acar": "iz:instagram:18338682160275189:17965108253997460",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 61 dəqiqə arayla (ortaq adlar: litva, kestu, budri); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-25 12:55 şəkil «Azərbaycan və Litva strateji tərəfdaşlıq sənədi imzaladı»",
-    "2026-11-25 13:57 video «Ermənistana Azərbaycandan 100 min tondan çox yük daşınıb»"
-   ]
-  },
-  {
-   "acar": "iz:instagram:18643512544059645:17965108253997460",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 14 dəqiqə arayla (ortaq adlar: litva, kestu, budri); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-25 13:43 şəkil «Azərbaycan və Litva arasında strateji tərəfdaşlığa dair birgə bəyanat imzalanacaq»",
-    "2026-11-25 13:57 video «Ermənistana Azərbaycandan 100 min tondan çox yük daşınıb»"
-   ]
-  },
-  {
    "acar": "iz:instagram:18156573715541276:17887651503527288",
    "qayda": "iz",
    "sebeb": "eyni hadisə 48 dəqiqə arayla (ortaq adlar: binəq, sulut); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-25 16:07 şəkil «Bakıda iki azyaşlı bacı vəfat etdi»",
     "2026-11-25 16:55 şəkil «İki azyaşlı bacı ayrı-ayrı günlərdə dünyasını dəyişib»"
-   ]
-  },
-  {
-   "acar": "iz:instagram:17934077301179442:18128717890700282",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 86 dəqiqə arayla (ortaq adlar: rzaye, islam); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-25 16:28 şəkil «İslam Rzayevin 3 milyon manatlıq əmlakına həbs qoyuldu»",
-    "2026-11-25 17:54 video «İslam Rzayevin üç milyonluq əmlaklarına həbs qoyuldu - Siyahı»"
    ]
   },
   {
@@ -1541,19 +1262,10 @@
   {
    "acar": "iz:instagram:18004077063030356:18083378084716049",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 724 dəqiqə arayla (ortaq adlar: barse, sabah); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 724 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-25 09:15 şəkil «“Sabah” bu gün “Barselona”nı sınağa çəkəcək»",
     "2026-11-25 21:19 şəkil «UEFA Çempionlar Liqası: \"Sabah\" və \"Barselona\" komandalarının start heyətləri açıqlanıb»"
-   ]
-  },
-  {
-   "acar": "iz:instagram:18111862754320240:18162231028573958",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 17 dəqiqə arayla (ortaq adlar: tərtə, bərdə, daşkə, goran, mingə); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-25 22:06 şəkil «Küləkli hava şəraiti ilə bağlı sarı xəbərdarlıq verildi»",
-    "2026-11-25 22:23 video «Küləkli hava şəraiti ilə bağlı sarı xəbərdarlıq verildi»"
    ]
   },
   {
@@ -1575,9 +1287,18 @@
    ]
   },
   {
+   "acar": "iz:instagram:18004077063030356:18026120657927659",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 821 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-25 09:15 şəkil «“Sabah” bu gün “Barselona”nı sınağa çəkəcək»",
+    "2026-11-25 22:56 şəkil «\"Sabah\" - \"Barselona\" matçının start heyətləri»"
+   ]
+  },
+  {
    "acar": "iz:instagram:18083378084716049:18026120657927659",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 97 dəqiqə arayla (ortaq adlar: sabah, pokat); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 97 dəqiqə arayla (ortaq adlar: sabah, barse, pokat); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-25 21:19 şəkil «UEFA Çempionlar Liqası: \"Sabah\" və \"Barselona\" komandalarının start heyətləri açıqlanıb»",
     "2026-11-25 22:56 şəkil «\"Sabah\" - \"Barselona\" matçının start heyətləri»"
@@ -1586,7 +1307,7 @@
   {
    "acar": "iz:instagram:18004077063030356:18171807586478548",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 912 dəqiqə arayla (ortaq adlar: barse, sabah); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 912 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-25 09:15 şəkil «“Sabah” bu gün “Barselona”nı sınağa çəkəcək»",
     "2026-11-26 00:27 şəkil «Flik: \"Sabah\"ın \"Barselona\" ilə matçda itirəcəyi heç nə yox idi»"
@@ -1595,16 +1316,25 @@
   {
    "acar": "iz:instagram:18083378084716049:18171807586478548",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 188 dəqiqə arayla (ortaq adlar: barse, sabah); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 188 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-25 21:19 şəkil «UEFA Çempionlar Liqası: \"Sabah\" və \"Barselona\" komandalarının start heyətləri açıqlanıb»",
     "2026-11-26 00:27 şəkil «Flik: \"Sabah\"ın \"Barselona\" ilə matçda itirəcəyi heç nə yox idi»"
    ]
   },
   {
+   "acar": "iz:instagram:18026120657927659:18171807586478548",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 91 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-25 22:56 şəkil «\"Sabah\" - \"Barselona\" matçının start heyətləri»",
+    "2026-11-26 00:27 şəkil «Flik: \"Sabah\"ın \"Barselona\" ilə matçda itirəcəyi heç nə yox idi»"
+   ]
+  },
+  {
    "acar": "iz:instagram:18004077063030356:18194796187411815",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 940 dəqiqə arayla (ortaq adlar: barse, sabah, olimp, stadi); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 940 dəqiqə arayla (ortaq adlar: sabah, barse, olimp, stadi); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-25 09:15 şəkil «“Sabah” bu gün “Barselona”nı sınağa çəkəcək»",
     "2026-11-26 00:55 şəkil «“Sabah” Bakıda “Barselona”ya məğlub olub»"
@@ -1613,16 +1343,25 @@
   {
    "acar": "iz:instagram:18083378084716049:18194796187411815",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 216 dəqiqə arayla (ortaq adlar: barse, sabah); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 216 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-25 21:19 şəkil «UEFA Çempionlar Liqası: \"Sabah\" və \"Barselona\" komandalarının start heyətləri açıqlanıb»",
     "2026-11-26 00:55 şəkil «“Sabah” Bakıda “Barselona”ya məğlub olub»"
    ]
   },
   {
+   "acar": "iz:instagram:18026120657927659:18194796187411815",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 119 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-25 22:56 şəkil «\"Sabah\" - \"Barselona\" matçının start heyətləri»",
+    "2026-11-26 00:55 şəkil «“Sabah” Bakıda “Barselona”ya məğlub olub»"
+   ]
+  },
+  {
    "acar": "iz:instagram:18171807586478548:18194796187411815",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 28 dəqiqə arayla (ortaq adlar: barse, sabah); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 28 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-26 00:27 şəkil «Flik: \"Sabah\"ın \"Barselona\" ilə matçda itirəcəyi heç nə yox idi»",
     "2026-11-26 00:55 şəkil «“Sabah” Bakıda “Barselona”ya məğlub olub»"
@@ -1647,6 +1386,15 @@
    ]
   },
   {
+   "acar": "iz:instagram:18026120657927659:18100521779654320",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 215 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-25 22:56 şəkil «\"Sabah\" - \"Barselona\" matçının start heyətləri»",
+    "2026-11-26 02:31 şəkil «\"Sabah\" - \"Barselona\" matçının ən yaxşısı seçildi»"
+   ]
+  },
+  {
    "acar": "iz:instagram:18171807586478548:18100521779654320",
    "qayda": "iz",
    "sebeb": "eyni hadisə 124 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
@@ -1665,15 +1413,6 @@
    ]
   },
   {
-   "acar": "iz:instagram:18361026460168041:18123120571749208",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 1312 dəqiqə arayla (ortaq adlar: deniz, özcan, burcu, özber); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-25 10:31 şəkil «Türkiyədə narkotik istintaqı çərçivəsində Özcan Deniz də saxlanılıb»",
-    "2026-11-26 08:23 video «Türkiyədə məşhurlara qarşı narkotik əməliyyatı: Özcan Deniz və digərlərinin ifadələri alındı»"
-   ]
-  },
-  {
    "acar": "iz:instagram:18399135664164888:18123120571749208",
    "qayda": "iz",
    "sebeb": "eyni hadisə 1260 dəqiqə arayla (ortaq adlar: deniz, özcan, burcu, özber); yeni inkişaf yoxdur",
@@ -1683,30 +1422,129 @@
    ]
   },
   {
-   "acar": "iz:instagram:17946590988379654:18123120571749208",
+   "acar": "iz:instagram:18004077063030356:17922089265531672",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 81 dəqiqə arayla (ortaq adlar: deniz, qaçaq, narko, cinay, istin); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 1403 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
    "postlar": [
-    "2026-11-26 07:02 şəkil «Türkiyədə məşhurlara qarşı narkotik əməliyyatı: Özcan Deniz və digərlərinin ifadələri alındı»",
-    "2026-11-26 08:23 video «Türkiyədə məşhurlara qarşı narkotik əməliyyatı: Özcan Deniz və digərlərinin ifadələri alındı»"
+    "2026-11-25 09:15 şəkil «“Sabah” bu gün “Barselona”nı sınağa çəkəcək»",
+    "2026-11-26 08:38 şəkil «Polis \"Sabah\" – \"Barselona\" oyunu ilə əlaqədar gücləndirilmiş rejimdə xidmət aparıb»"
    ]
   },
   {
-   "acar": "iz:instagram:18123945350053952:17898618915614428",
+   "acar": "iz:instagram:18083378084716049:17922089265531672",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 18 dəqiqə arayla (ortaq adlar: video, yuxar, salah, yanğı, mühaf); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 679 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
    "postlar": [
-    "2026-11-26 09:05 şəkil «Qazaxda evdə partlayış: 2 nəfər xəsarət aldı - Foto-Video»",
-    "2026-11-26 09:23 video «Qazaxda evdə partlayış: 2 nəfər xəsarət aldı - Foto-Video»"
+    "2026-11-25 21:19 şəkil «UEFA Çempionlar Liqası: \"Sabah\" və \"Barselona\" komandalarının start heyətləri açıqlanıb»",
+    "2026-11-26 08:38 şəkil «Polis \"Sabah\" – \"Barselona\" oyunu ilə əlaqədar gücləndirilmiş rejimdə xidmət aparıb»"
+   ]
+  },
+  {
+   "acar": "iz:instagram:18026120657927659:17922089265531672",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 582 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-25 22:56 şəkil «\"Sabah\" - \"Barselona\" matçının start heyətləri»",
+    "2026-11-26 08:38 şəkil «Polis \"Sabah\" – \"Barselona\" oyunu ilə əlaqədar gücləndirilmiş rejimdə xidmət aparıb»"
+   ]
+  },
+  {
+   "acar": "iz:instagram:18171807586478548:17922089265531672",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 491 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-26 00:27 şəkil «Flik: \"Sabah\"ın \"Barselona\" ilə matçda itirəcəyi heç nə yox idi»",
+    "2026-11-26 08:38 şəkil «Polis \"Sabah\" – \"Barselona\" oyunu ilə əlaqədar gücləndirilmiş rejimdə xidmət aparıb»"
+   ]
+  },
+  {
+   "acar": "iz:instagram:18194796187411815:17922089265531672",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 463 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-26 00:55 şəkil «“Sabah” Bakıda “Barselona”ya məğlub olub»",
+    "2026-11-26 08:38 şəkil «Polis \"Sabah\" – \"Barselona\" oyunu ilə əlaqədar gücləndirilmiş rejimdə xidmət aparıb»"
+   ]
+  },
+  {
+   "acar": "iz:instagram:18100521779654320:17922089265531672",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 367 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-26 02:31 şəkil «\"Sabah\" - \"Barselona\" matçının ən yaxşısı seçildi»",
+    "2026-11-26 08:38 şəkil «Polis \"Sabah\" – \"Barselona\" oyunu ilə əlaqədar gücləndirilmiş rejimdə xidmət aparıb»"
+   ]
+  },
+  {
+   "acar": "iz:instagram:18083378084716049:18128865271913523",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 727 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-25 21:19 şəkil «UEFA Çempionlar Liqası: \"Sabah\" və \"Barselona\" komandalarının start heyətləri açıqlanıb»",
+    "2026-11-26 09:26 şəkil «Dünənki oyunda polislər - GÖRÜNTÜLƏR»"
+   ]
+  },
+  {
+   "acar": "iz:instagram:18026120657927659:18128865271913523",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 630 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-25 22:56 şəkil «\"Sabah\" - \"Barselona\" matçının start heyətləri»",
+    "2026-11-26 09:26 şəkil «Dünənki oyunda polislər - GÖRÜNTÜLƏR»"
+   ]
+  },
+  {
+   "acar": "iz:instagram:18171807586478548:18128865271913523",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 539 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-26 00:27 şəkil «Flik: \"Sabah\"ın \"Barselona\" ilə matçda itirəcəyi heç nə yox idi»",
+    "2026-11-26 09:26 şəkil «Dünənki oyunda polislər - GÖRÜNTÜLƏR»"
+   ]
+  },
+  {
+   "acar": "iz:instagram:18194796187411815:18128865271913523",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 511 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-26 00:55 şəkil «“Sabah” Bakıda “Barselona”ya məğlub olub»",
+    "2026-11-26 09:26 şəkil «Dünənki oyunda polislər - GÖRÜNTÜLƏR»"
+   ]
+  },
+  {
+   "acar": "iz:instagram:18100521779654320:18128865271913523",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 415 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-26 02:31 şəkil «\"Sabah\" - \"Barselona\" matçının ən yaxşısı seçildi»",
+    "2026-11-26 09:26 şəkil «Dünənki oyunda polislər - GÖRÜNTÜLƏR»"
    ]
   },
   {
    "acar": "iz:instagram:17922089265531672:18128865271913523",
    "qayda": "iz",
-   "sebeb": "eyni hadisə 48 dəqiqə arayla (ortaq adlar: sabah, qoşun); yeni inkişaf yoxdur",
+   "sebeb": "eyni hadisə 48 dəqiqə arayla (ortaq adlar: sabah, barse, qoşun); yeni inkişaf yoxdur",
    "postlar": [
     "2026-11-26 08:38 şəkil «Polis \"Sabah\" – \"Barselona\" oyunu ilə əlaqədar gücləndirilmiş rejimdə xidmət aparıb»",
     "2026-11-26 09:26 şəkil «Dünənki oyunda polislər - GÖRÜNTÜLƏR»"
+   ]
+  },
+  {
+   "acar": "iz:instagram:17922089265531672:18122767085088850",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 75 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf («ölüm») var, amma 3 saat keçməyib",
+   "postlar": [
+    "2026-11-26 08:38 şəkil «Polis \"Sabah\" – \"Barselona\" oyunu ilə əlaqədar gücləndirilmiş rejimdə xidmət aparıb»",
+    "2026-11-26 09:53 şəkil «\"Sabah\" - \"Barselona\" oyununda faciə: Rusiyalı azarkeş stadionda öldü - FOTO»"
+   ]
+  },
+  {
+   "acar": "iz:instagram:18128865271913523:18122767085088850",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 27 dəqiqə arayla (ortaq adlar: sabah, barse); yeni inkişaf («ölüm») var, amma 3 saat keçməyib",
+   "postlar": [
+    "2026-11-26 09:26 şəkil «Dünənki oyunda polislər - GÖRÜNTÜLƏR»",
+    "2026-11-26 09:53 şəkil «\"Sabah\" - \"Barselona\" oyununda faciə: Rusiyalı azarkeş stadionda öldü - FOTO»"
    ]
   },
   {
@@ -1746,15 +1584,6 @@
    ]
   },
   {
-   "acar": "iz:instagram:18081914741757684:17914300350301364",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 189 dəqiqə arayla (ortaq adlar: cəlil, fira); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-27 09:26 şəkil «Fira Cəlilovanın bağ evində oğurluq»",
-    "2026-11-27 12:35 video «Fira Cəlilova yeni VİDEOMÜRACİƏT yaydı»"
-   ]
-  },
-  {
    "acar": "iz:instagram:18148548781518131:17917384989579299",
    "qayda": "iz",
    "sebeb": "eyni hadisə 540 dəqiqə arayla (ortaq adlar: xocal, xocav, ağdər, vəngl, çıldı); yeni inkişaf yoxdur",
@@ -1770,15 +1599,6 @@
    "postlar": [
     "2026-11-27 22:23 video «Azərbaycanda zavodda güclü partlayış oldu - Hadisə yerindən görüntülər»",
     "2026-11-28 08:51 video «Sumqayıtda metal zavodunda partlayışdan sonra yanğın başlayıb»"
-   ]
-  },
-  {
-   "acar": "iz:instagram:18005667990031944:18109599095342917",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 2 dəqiqə arayla (ortaq adlar: köhnə, ələt, astar, lənkə, merce); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-28 09:55 şəkil «Lənkəranda ağır qəza - Avtomobil hasara çırpılıb, ölən və yaralananlar var»",
-    "2026-11-28 09:57 video «Lənkəranda ağır qəza - Avtomobil hasara çırpılıb, ölən və yaralananlar var»"
    ]
   },
   {
@@ -1800,42 +1620,6 @@
    ]
   },
   {
-   "acar": "basliq:instagram:17888539239511182:17969686655982607",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 52 dəqiqə arayla (oxşarlıq 1.00)",
-   "postlar": [
-    "2026-11-29 07:31 şəkil «Qazaxda iki avtomobil toqquşdu, dörd nəfər xəsarət aldı»",
-    "2026-11-29 08:23 video «Qazaxda iki avtomobil toqquşdu, dörd nəfər xəsarət aldı»"
-   ]
-  },
-  {
-   "acar": "iz:instagram:18138397783736106:18118279649031320",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 697 dəqiqə arayla (ortaq adlar: silah, qərar); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-28 22:50 şəkil «Ukrayna Rusiyanın neft obyektlərini vurdu»",
-    "2026-11-29 10:27 video «Ukrayna Rusiyanın mühüm neft obyektlərini vurdu»"
-   ]
-  },
-  {
-   "acar": "iz:instagram:17988055323066440:18118279649031320",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 310 dəqiqə arayla (ortaq adlar: silah, qərar, prosv, samar); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-11-29 05:17 şəkil «Ukrayna Rusiyanın mühüm neft obyektlərini vurdu»",
-    "2026-11-29 10:27 video «Ukrayna Rusiyanın mühüm neft obyektlərini vurdu»"
-   ]
-  },
-  {
-   "acar": "basliq:instagram:17891341287485385:18035655695857530",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 48 dəqiqə arayla (oxşarlıq 1.00)",
-   "postlar": [
-    "2026-11-29 11:41 şəkil «Rusiya Ukraynaya 140 PUA ilə hücum edib, HHM qüvvələri 101 PUA-nı məhv edib»",
-    "2026-11-29 12:29 video «Rusiya Ukraynaya 140 PUA ilə hücum edib, HHM qüvvələri 101 PUA-nı məhv edib»"
-   ]
-  },
-  {
    "acar": "iz:instagram:18088148234331105:17958262632037447",
    "qayda": "iz",
    "sebeb": "eyni hadisə 256 dəqiqə arayla (ortaq adlar: açıq, turni, şəfəq, həmid, aydan); yeni inkişaf yoxdur",
@@ -1854,30 +1638,12 @@
    ]
   },
   {
-   "acar": "basliq:instagram:18109869656342720:18063005867592032",
-   "qayda": "basliq",
-   "sebeb": "eyni başlıq 353 dəqiqə arayla (oxşarlıq 0.83)",
-   "postlar": [
-    "2026-12-01 02:27 şəkil «Laçının işğaldan azad edilməsindən 6 il ötür»",
-    "2026-12-01 08:20 video «Laçın rayonunun işğaldan azad edilməsindən 6 il ötür»"
-   ]
-  },
-  {
    "acar": "iz:instagram:18191432401424104:18193659364418008",
    "qayda": "iz",
    "sebeb": "eyni hadisə 134 dəqiqə arayla (ortaq adlar: vaqif, şıxəl); yeni inkişaf yoxdur",
    "postlar": [
     "2026-12-01 09:17 şəkil «Müğənni Vaqif Şıxəliyev vəfat etdi»",
     "2026-12-01 11:31 şəkil «48 yaşda vəfat edən Vaqif Şıxəliyev kim idi? – DOSYE»"
-   ]
-  },
-  {
-   "acar": "iz:instagram:18112425880947445:18009903854792062",
-   "qayda": "iz",
-   "sebeb": "eyni hadisə 385 dəqiqə arayla (ortaq adlar: şıxəl, vaqif); yeni inkişaf yoxdur",
-   "postlar": [
-    "2026-12-01 09:06 video «Vaqif Şıxəliyev dünyasını dəyişdi»",
-    "2026-12-01 15:31 video «\"Yoldaşı telefonu açdı dedi ki, özündə deyil\" - Vaqif Şıxəliyevin son sözləri bu oldu»"
    ]
   },
   {
