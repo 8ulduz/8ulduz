@@ -58,6 +58,7 @@ test("gözətçi-yoxla: watchdog.yml runs it only when GOZETCI_URL is set, never
   assert.match(blok, /sparse-checkout: \|\n\s+\.github\/scripts\/gozetci-yoxla\.cjs\n\s+\.github\/scripts\/saglamliq\.cjs\n/);
   assert.match(blok, /GOZETCI_URL: \$\{\{ vars\.GOZETCI_URL \}\}/);
   assert.match(blok, /run: node \.github\/scripts\/gozetci-yoxla\.cjs/);
+  assert.match(blok, /sparse-checkout-cone-mode: false\n\s+persist-credentials: false/, "checkout açarı diskdə saxlamır");
 });
 
 test("gözətçi-yoxla: while the site is on the standby (DNS switch) «[sağlamlıq] Sayt ehtiyat serverdədir» stays open; it closes when the site is back", async () => {

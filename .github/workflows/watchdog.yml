@@ -338,6 +338,7 @@ jobs:
             .github/scripts/gozetci-yoxla.cjs
             .github/scripts/saglamliq.cjs
           sparse-checkout-cone-mode: false
+          persist-credentials: false   # skript yalnız oxuyur və GitHub API-yə GH_TOKEN ilə gedir — açar diskdə qalmasın
       - name: Gözətçini yoxla (qarşılıqlı nəzarət)
         if: ${{ !cancelled() && vars.GOZETCI_URL != '' }}
         continue-on-error: true
