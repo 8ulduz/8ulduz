@@ -96,12 +96,15 @@ async function withOutput(fn) {
   try { return await fn(dir); } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
 }
 const ENV = { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", MARAQLI_VIDEO: "0", X_VIDEO: "0", DUNYA_VIDEO: "0", TELEGRAM_VIDEO: "0", INSTAGRAM_VIDEO: "0" };
+// Kadr yoxlaması (MV.kadrYoxla) bu testlərin mövzusu deyil (ayrıca: tests/video-qayda.test.cjs): yoxlanmamış video getmədiyi üçün
+// (koordinator, 2026-12-03) mənbə videosunun kadrları burada «təmiz» sayılır.
+const KADR_OK = async () => ({ ok: true });
 
 test("qaynar: in sec a hot event with the source's own file goes 5 minutes after the last video (no gap), with its signal times in xeber.json; without a file it waits", async () => {
   const a = hadise("c1");
   await withOutput(async dir => {
     const st = SV.readState("/yoxdur", NOW), logs = []; st._last = NOW / 1000 - 5 * 60;
-    const x = await SV.sec({ articles: [a], env: ENV, now: NOW, state: st, fetch: net([a], { [a.sourceUrl]: "https://cdn.apa.az/v/c1.mp4" }), cats: [], dir, log: s => logs.push(s) });
+    const x = await SV.sec({ articles: [a], env: ENV, now: NOW, state: st, fetch: net([a], { [a.sourceUrl]: "https://cdn.apa.az/v/c1.mp4" }), kadr: KADR_OK, cats: [], dir, log: s => logs.push(s) });
     assert.equal(x?.id, a.id, logs.join("\n"));
     assert.ok(x.menbeVideo && x.yalnizReal, "yalnız real kadr");
     assert.equal(x.qaynar.ilk, a.publishedAt.replace("+00:00", ".000Z").replace(/\.000\.000Z$/, ".000Z"));
@@ -116,6 +119,19 @@ test("qaynar: in sec a hot event with the source's own file goes 5 minutes after
     assert.ok(st.qy?.[a.id], "faylı tapılmadı — 30 dəqiqə yenidən sınanmır");
     assert.ok(logs.some(s => /qaynar hadisədən video alınmadı .* — adi seçim/.test(s)) && logs.some(s => /son video 5 dəq əvvəl/.test(s)), logs.join("\n"));
     assert.ok(!fs.existsSync(path.join(dir, "xeber.json")));
+  });
+});
+
+// Saatda ən çox 4 (koordinator, 2026-12-03): qaynar hadisə 5-ci yer açmır — saat doludursa gələn saatın ilk yerini gözləyir.
+test("qaynar: a hot event does not open a 5th slot — when the hour already has 4 Instagram videos it waits for the next hour", async () => {
+  const a = hadise("c2");
+  await withOutput(async dir => {
+    const st = SV.readState("/yoxdur", NOW), logs = []; st._last = NOW / 1000 - 5 * 60;
+    const bas = Math.floor(NOW / 3600e3) * 3600;
+    for (let i = 0; i < 4; i++) st.pn[bas + 60 + i * 600] = { n: ["instagram"], tur: i === 2 ? "x" : "xeber" };
+    const x = await SV.sec({ articles: [a], env: ENV, now: NOW, state: st, fetch: net([a], { [a.sourceUrl]: "https://cdn.apa.az/v/c2.mp4" }), cats: [], dir, log: s => logs.push(s) });
+    assert.equal(x, null, logs.join("\n"));
+    assert.ok(logs.some(s => /qaynar hadisə var, amma saatın 4 yeri dolub — növbəti video gələn saatda/.test(s)), logs.join("\n"));
   });
 });
 

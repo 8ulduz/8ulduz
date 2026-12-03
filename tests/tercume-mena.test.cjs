@@ -143,7 +143,8 @@ test("title: a sentence longer than 100 characters is never cut (the verb is at 
   let m = await VD.xMetn(c, opt({ elave: ELAVE, basliq: "", qisa_basliq: `${QISA}.` }));
   assert.equal(m.title, QISA, JSON.stringify(m));
   m = await VD.xMetn(c, opt({ elave: ELAVE, basliq: "", qisa_basliq: "" }));
-  assert.match(m.yox, /^başlıq 109 simvoldur \(ən çox 100\) — kəsilsə yarımçıq qalır; qısa başlıq yazılmayıb$/);
+  // Əsas cavabda qısa başlıq yoxdur → ayrıca sorğu (VD.xQisaBasliq; 2026-12-03) — saxta Gemini onda da yazmır: video getmir.
+  assert.match(m.yox, /^başlıq 109 simvoldur \(ən çox 100\) — kəsilsə yarımçıq qalır; qısa başlıq yazılmayıb; ayrıca sorğu: cavabda qisa_basliq yoxdur$/);
   m = await VD.xMetn(c, opt({ elave: ELAVE, basliq: "", qisa_basliq: "Müəllim Reyçel adların ələ salınmasının və islamofobiyanın yolverilməz olduğunu bildirib, uşaqlara qürur öyrədilsin…" }));
   assert.match(m.yox, /uzunluq|kəsilmiş başlıq/);
   // Sahibin elementi: Gemini-nin «basliq»-ı bizim izahı əvəz etmir.

@@ -119,11 +119,12 @@ test("hesab: selection — official file only, author credited on screen, blood 
   assert.equal(x.menbeVideo.kredit, "@misteralexandross (Instagram)");
   assert.equal(x.menbeVideo.url, "https://cdn.ig.example/11.mp4", "ən çox baxılan; fayl Business Discovery-nin media_url-udur");
   assert.equal(x.muellif, "@misteralexandross");
-  // Kadr yoxlanmadı (Gemini, ffmpeg) — başqa müəllifin videosu getmir.
+  // Kadr yoxlanmadı (Gemini, ffmpeg) — başqa müəllifin videosu getmir; namizəd atılmır, 45 dəqiqə gözləyir (koordinator, 2026-12-03).
   const st2 = SV.readState("/yoxdur", NOW);
-  x = await H.hazirla({ now: NOW, state: st2, env: { FB_PAGE_TOKEN: "t" }, policy: xarici, dir, log: s => logs.push(s), deps: deps(async () => ({ kecdi: "Gemini cavab vermir" })) });
+  x = await H.hazirla({ now: NOW, state: st2, env: { FB_PAGE_TOKEN: "t" }, policy: xarici, dir, log: s => logs.push(s), deps: deps(async () => ({ gec: "Gemini cavab vermir" })) });
   assert.equal(x, null);
-  assert.ok(logs.some(s => /kadrlar yoxlanmadı .* hesab videosu yoxdur/.test(s)));
+  assert.deepEqual(Object.values(st2.skip), [Math.floor(NOW / 1000) - 3 * 86400 + 45 * 60], "yalnız ilk namizəd, 45 dəqiqəlik");
+  assert.ok(logs.some(s => /hesab videosu: kadrlar yoxlanmadı \(Gemini cavab vermir\) — yoxlanmamış video getmir, namizəd 45 dəq sonra yenidən/.test(s)), logs.join(" | "));
   // Qan/meyit: rədd olunan bir də sınanmır, növbəti namizəd.
   const st3 = SV.readState("/yoxdur", NOW); let n = 0;
   x = await H.hazirla({ now: NOW, state: st3, env: { FB_PAGE_TOKEN: "t" }, policy: xarici, dir, log: () => {}, deps: deps(async () => (n++ ? { ok: true } : { dayan: "qan" })) });
@@ -180,7 +181,7 @@ test("hesab: Telegram second path (extremestars) — only posts with a direct mp
   const l2 = [];
   assert.equal(await H.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: {}, policy: xarici, dir, log: s => l2.push(s), file: f, deps: deps(tgSehife("baskakanal")) }), null);
   assert.ok(l2.some(l => /kanalın adı fərqlidir/.test(l)));
-  assert.equal(await H.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: {}, policy: xarici, dir, log: () => {}, file: f, deps: deps(tgSehife(), async () => ({ kecdi: "Gemini cavab vermir" })) }), null);
+  assert.equal(await H.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: {}, policy: xarici, dir, log: () => {}, file: f, deps: deps(tgSehife(), async () => ({ gec: "Gemini cavab vermir" })) }), null);
   // Gemini-yə gedən tapşırıq platformanı düz deyir.
   assert.match(H.promptOf({ m, metn: UZUN }), /Telegram-da bir müəllifin paylaşımıdır[\s\S]*Paylaşımın mətni \(Telegram\)/);
   assert.match(H.promptOf({ m: { hesab: "lebedkoss" }, metn: UZUN }), /Instagram-da bir müəllifin[\s\S]*Paylaşımın mətni \(Instagram\)/);
@@ -344,9 +345,10 @@ test("hesab: quota — the frame check rides in the text request (one Gemini cal
   assert.ok(o.logs.some(s => /kadrlar mətnlə bir sorğuda yoxlandı/.test(s)));
   q = qur(() => ({ ...yazildi, kadr: { kecdi: "cavabda kadr sahələri yoxdur" } }), () => ({ ok: true })); o = await cagir(q);
   assert.deepEqual([Boolean(o.x), q.say.metn, q.say.kadr], [true, 1, 1], "kadr sahələri yoxdur — ayrıca yoxlama");
-  q = qur(() => ({ ...yazildi, kadr: { kecdi: "cavabda kadr sahələri yoxdur" } }), () => ({ kecdi: "Gemini cavab vermir" })); o = await cagir(q);
+  q = qur(() => ({ ...yazildi, kadr: { kecdi: "cavabda kadr sahələri yoxdur" } }), () => ({ gec: "Gemini cavab vermir" })); o = await cagir(q);
   assert.equal(o.x, null, "kadrlar yoxlanmadı — video getmir (bağlı qapı)");
-  assert.ok(o.logs.some(s => /kadrlar yoxlanmadı .* hesab videosu yoxdur/.test(s)));
+  assert.ok(o.logs.some(s => /hesab videosu: kadrlar yoxlanmadı \(Gemini cavab vermir\) — yoxlanmamış video getmir, namizəd 45 dəq sonra yenidən/.test(s)), o.logs.join(" | "));
+  assert.deepEqual(Object.values(o.state.skip), [Math.floor(NOW / 1000) - 3 * 86400 + 45 * 60], "namizəd 45 dəqiqə gözləyir");
   // Susmaya görə söndürülüb (HESAB_KADR_BIR verilməyib): mətn sorğusuna kadr getmir, qan yoxlaması əvvəlki kimi ayrıca sorğudur.
   q = qur(() => yazildi, () => ({ ok: true })); q.env = { HESAB_KADR_BIR: "" }; o = await cagir(q);
   assert.deepEqual([Boolean(o.x), q.say.metn, q.say.kadr, q.say.kadrlar], [true, 1, 1, [0]], "ölçüdən əvvəl: iki sorğu, qapı dəyişməyib");

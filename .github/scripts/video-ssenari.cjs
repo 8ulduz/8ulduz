@@ -65,6 +65,8 @@ async function acarXetasi(r) {
     ? String(err.status || `HTTP ${r.status}`) : "";
 }
 const pisAcar = new Map();   // bu prosesdə işləməyən açarlar: n → səbəb
+// Son cavab (model, xam mətn) — dil qapısı (dilDovresi) mətni Gemma-nın yazdığını buradan tanıyır (gemmaYazdi).
+let sonCavab = null;
 
 // 429-un səbəbi: gündəlik limit (o model bu gün daha cavab verməz — dərhal növbəti model) və ya dəqiqəlik (gözləyib təkrar).
 async function quota(r) {
@@ -107,7 +109,7 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
   const kesBody = kf ? JSON.stringify(Array.isArray(prompt) ? prompt : [{ text: prompt }]) : "", acar = kf ? kesAcar(kesBody) : "";
   if (acar) {
     const h = kesOxu(kf)[acar];
-    if (h) { log(`video: Gemini cavabı keşdən (${Math.round((Date.now() / 1000 - h.t) / 60)} dəq əvvəlki eyni sorğu, ${h.model}) — kvotadan yemir`); info.model = h.model; info.kes = "hit"; return h.raw; }
+    if (h) { log(`video: Gemini cavabı keşdən (${Math.round((Date.now() / 1000 - h.t) / 60)} dəq əvvəlki eyni sorğu, ${h.model}) — kvotadan yemir`); info.model = h.model; info.kes = "hit"; sonCavab = { model: h.model, raw: h.raw }; return h.raw; }
   }
   const ms = await modelSiyahisi(key, f), listed = ms.flash;
   const order = [...new Set([env.GEMINI_MODEL, ...(listed.length ? listed : FALLBACK_MODELS)].filter(Boolean))].slice(0, 6);
@@ -176,6 +178,7 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
       info.model = model; info.acar = nAcar; if (gemma) info.gemma = true;
       if (say) info.meqsed = GS.qeyd(ad, { env, kim, ehtiyat: eh });
       const cavab = parts.filter(p => !p.thought).map(p => p.text || "").join("");
+      sonCavab = { model, raw: cavab };
       if (acar) kesYaz(kf, acar, cavab, model);
       return cavab;
     }
@@ -388,7 +391,45 @@ const sayQalir = r => Boolean(r?.subheli?.some(x => DY.OZU.has(x.nov)));
 // qapi: true — dil qapısının hökmü bağlayıcıdır (çağıranın yoxla()-sı onu özü yoxlamır). Tərcümə altyazıları üçün: 2026-12-01, iş
 // 46621986757 — altyazının yoxla()-sı yalnız qaydaları (yad hərf, qan, müxalifət) yoxlayırdı, dil qapısı «vurarsə»ni (və daha üç
 // naməlum sözü) tapıb düzəlişə göndərdi, model «mətn dəyişmədi» dedi və altyazı qapıdan keçməmiş halda videoya getdi.
-async function dilDovresi(title, text, source, yoxla, { env = process.env, fetch: f = globalThis.fetch, log = console.log, basliq = true, tarix, baglam = "", qapi = false } = {}) {
+// --- Gemma-nın mətni (koordinator, 2026-12-03, PR #658: «ehtiyat kimi həm mətn, həm hə/yox üçün qalsın, şərtlə: Gemma-nın yazdığı mətn
+// adi dil qapısından keçsin, mənbəni sözbəsöz köçürmə yoxlamasından da; mətndə "mənbənin cümləsi" çoxdursa yalnız hə/yox üçün işlət;
+// jurnalda ölçmək üçün "gemma" işarəsi»). Canlı sınaq (iş 47065858170): Gemma düzgün azərbaycanca yazır, amma cümləni çox vaxt
+// mənbədən götürür. Hər mətn yolu (ssenari, dünya, hesab, kanal, mənbə, yazı) dilDovresi-dən keçir — yoxlama burada, bir yerdədir:
+//   - mətn son Gemma cavabının içindədirsə (gemmaYazdi) əvvəl köçürmə ölçülür (kocurme): mənbənin cümləsi — 6 və daha çox sözlü
+//     cümlənin 4 sözlük ardıcıllıqlarının ən az 80%-i mənbədə var. Belə cümlə yarıdan çoxdursa (VIDEO_GEMMA_KOCURME, 0,5) mətn rədd
+//     olunur: Gemma bu xəbərdə yalnız hə/yox cavabı vermiş olur, video bu mətnlə olmur. VIDEO_GEMMA_METN=0 — Gemma-nın heç bir mətni.
+//   - qalan mətn adi dil qapısından keçir (dəyişməyib), sonda bir sətir: «video: gemma — <model>: dil qapısı keçdi/saxladı, mənbənin
+//     cümləsi a/b (p%)». Hə/yox cavabı mətn deyil, bu yoldan keçmir; onu modelin sətri göstərir («EHTİYAT GEMMA»).
+const KOCURME = { n: 4, cumle: 0.8, max: 0.5, minSoz: 6 };
+function kocurme(text, source, { max = KOCURME.max } = {}) {
+  const loc = dil().locale || "az";
+  const sozler = s => String(s ?? "").toLocaleLowerCase(loc).replace(/[^\p{L}\p{N}]+/gu, " ").trim().split(" ").filter(Boolean);
+  const m = sozler(source), var_ = new Set(), ard = w => Array.from({ length: Math.max(0, w.length - KOCURME.n + 1) }, (_, i) => w.slice(i, i + KOCURME.n).join(" "));
+  for (const x of ard(m)) var_.add(x);
+  const cumleler = String(text ?? "").split(/(?<=[.!?…])\s+/u).map(sozler).filter(w => w.length >= KOCURME.minSoz);
+  const say = cumleler.filter(w => { const a = ard(w); return a.filter(x => var_.has(x)).length / a.length >= KOCURME.cumle; }).length;
+  return { say, cemi: cumleler.length, faiz: cumleler.length ? Math.round((100 * say) / cumleler.length) : 0, cox: cumleler.length > 0 && say / cumleler.length > max };
+}
+// Mətn son cavabın (Gemma) içindədirsə modelin adı, yoxsa "". Müqayisə hərf və rəqəmlə (JSON qaçışı, boşluq, çərçivə fərq etmir).
+const herfli = s => String(s ?? "").toLocaleLowerCase("az").replace(/[^\p{L}\p{N}]+/gu, "");
+function gemmaYazdi(text) {
+  if (!sonCavab || !/^gemma-/.test(sonCavab.model)) return "";
+  const t = herfli(text).slice(0, 60);
+  return t.length >= 20 && herfli(sonCavab.raw).includes(t) ? sonCavab.model : "";
+}
+async function dilDovresi(title, text, source, yoxla, o = {}) {
+  const gm = gemmaYazdi(text);
+  if (!gm) return dilDovresiIc(title, text, source, yoxla, o);
+  const env = o.env || process.env, log = o.log || console.log;
+  const k = kocurme(text, source, { max: Number(env.VIDEO_GEMMA_KOCURME) > 0 ? Number(env.VIDEO_GEMMA_KOCURME) : KOCURME.max });
+  const olcu = `mənbənin cümləsi ${k.say}/${k.cemi} (${k.faiz}%)`;
+  const yox = env.VIDEO_GEMMA_METN === "0" ? "Gemma-ya mətn yazdırılmır (VIDEO_GEMMA_METN=0)" : k.cox ? `${olcu} — mənbəni köçürür` : "";
+  if (yox) { log(`video: gemma — ${gm}: mətn rədd, ${yox}; Gemma bu xəbərdə yalnız hə/yox üçündür`); return { title, text, why: `gemma: ${yox}`, duzeldi: false }; }
+  const d = await dilDovresiIc(title, text, source, yoxla, o);
+  log(`video: gemma — ${gm}: dil qapısı ${d.why ? `saxladı (${String(d.why).replace(/^dil: /, "").slice(0, 160)})` : `keçdi${d.duzeldi ? " (düzəlişlə)" : ""}`}, ${olcu}`);
+  return d;
+}
+async function dilDovresiIc(title, text, source, yoxla, { env = process.env, fetch: f = globalThis.fetch, log = console.log, basliq = true, tarix, baglam = "", qapi = false } = {}) {
   if (qapi) {
     const oz = yoxla;
     yoxla = (b, t) => { const w = oz(b, t); if (w) return w; const q = dilQapi(b, t, source, env, baglam); return q && !q.kecir ? `dil: ${q.sebeb}` : ""; };
@@ -881,4 +922,4 @@ const BANK = ["Pixabay", "Pexels"];
 const kredit = klip => [...new Set((klip || []).map(k => clean(k.kredit || k.p)).filter(Boolean))]
   .sort((a, b) => BANK.includes(a) - BANK.includes(b)).join(", ");
 
-module.exports = { modelSiyahisi, acarXetasi, FALLBACK_GEMMA, _gemSifirla: () => pisAcar.clear(), kesFayl, kesAcar, KES_SAAT, qisaDilli, dilGosteris, dilQapi, dilDovresi, dilDuzelt, dilPromptOf, DIL_PROMPT, DIL_CEHD, qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, SERH_ORIJINAL, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };
+module.exports = { modelSiyahisi, acarXetasi, FALLBACK_GEMMA, _gemSifirla: () => { pisAcar.clear(); sonCavab = null; }, KOCURME, kocurme, gemmaYazdi, kesFayl, kesAcar, KES_SAAT, qisaDilli, dilGosteris, dilQapi, dilDovresi, dilDuzelt, dilPromptOf, DIL_PROMPT, DIL_CEHD, qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, SERH_ORIJINAL, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };

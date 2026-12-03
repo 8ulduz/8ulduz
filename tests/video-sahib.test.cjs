@@ -194,7 +194,7 @@ test("owner's picks are whole clips: tam: true in xeber.json, speech transcribed
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tam-")), arg = [];
   const kadrlar = (f, o) => { arg.push(o); return []; };
   const x = { metn: "paylasim", text: "Bir. İki.", gorunti: true, kadrCumle: true, tam: true, menbeVideo: { file: "menbe.mp4" } };
-  assert.deepEqual(await VD.xKadrYoxla(x, { dir, env: { GEMINI_API_KEY: "g" }, log: () => {}, deps: { kadrlar } }), { kecdi: "kadr yoxdur" });
+  assert.deepEqual(await VD.xKadrYoxla(x, { dir, env: { GEMINI_API_KEY: "g" }, log: () => {}, deps: { kadrlar } }), { gec: "kadr yoxdur" });
   await VD.xKadrYoxla({ ...x, tam: undefined }, { dir, env: { GEMINI_API_KEY: "g" }, log: () => {}, deps: { kadrlar } });
   assert.deepEqual(arg, [{ tam: true }, undefined]);
   // Danışığın yazısı və tərcümə pəncərəsi: yaz YAZI_SANIYE = pəncərə; 59 s-dən sonrakı hissə də tərcüməyə düşür.
@@ -265,7 +265,7 @@ test("re-post: video-yeniden.yml takes another run's finished video; YOUTUBE_EL/
   const wf = fs.readFileSync(path.join(root, ".github", "workflows", "video-yeniden.yml"), "utf8");
   assert.match(wf, /workflow_dispatch:/); assert.doesNotMatch(wf, /schedule:|pull_request:/, "yalnız əl ilə");
   assert.match(wf, /actions: read/);
-  assert.equal(wf.split("run-id: ${{ inputs.run_id }}").length, 3);
+  assert.equal(wf.split("run-id: ${{ inputs.run_id }}").length, 4, "youtube, tiktok və FB/IG (meta — uğursuz şəbəkəyə ikinci cəhd) işləri");
   assert.match(wf, /YOUTUBE_EL: '1'/); assert.match(wf, /TIKTOK_EL: '1'/);
   assert.match(wf, /group: youtube\n/); assert.match(wf, /group: tiktok\n/);
 });
@@ -304,8 +304,9 @@ test("manual X pick of an owner's item: taken from .github/video-sahib.json when
   const gem = async url => (/models\?pageSize/.test(url) ? { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) }
     : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: "{}" }] } }] }) });
   const D = dil();
-  const run = (yalniz, env = {}, sahibItems = [rachel]) => VD.xHazirla({ now: NOW, state: {}, env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0", VIDEO_YAZI: "1", X_ESLI_GOZLE_MS: "0", ...env }, policy: () => false, dir, log: s => logs.push(s), file, yalniz,
-    deps: { sahibItems, xEsli: async () => "", indir: async (u, f) => (fs.writeFileSync(f, "x"), ""), yaz: () => ({ audio: true, soz: 0, nitq_s: 0 }), erkenRedd: () => "", isti: () => [],
+  // qisaSor: qısa başlığın ayrıca sorğusu (VD.xQisaBasliq; 2026-12-03) — saxta, şəbəkə yoxdur.
+  const run = (yalniz, env = {}, sahibItems = [rachel], qisaSor = async () => ({ yox: "sınaq: cavab yoxdur" })) => VD.xHazirla({ now: NOW, state: {}, env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0", VIDEO_YAZI: "1", X_ESLI_GOZLE_MS: "0", ...env }, policy: () => false, dir, log: s => logs.push(s), file, yalniz,
+    deps: { sahibItems, qisaSor, xEsli: async () => "", indir: async (u, f) => (fs.writeFileSync(f, "x"), ""), yaz: () => ({ audio: true, soz: 0, nitq_s: 0 }), erkenRedd: () => "", isti: () => [],
       xMetn: (cc, o) => VD.xMetn(cc, { ...o, fetch: gem, D }), kadrYoxla: async () => ({ ok: true, kadrCumle: "Müəllim kameraya baxaraq danışır." }) } });
   // Önizləmə (paylas=false): dayanan element də hazırlanır — öz izahı, bütöv, Türkiyə deyil.
   const x = await run("https://x.com/MsRachel/status/2127477400355422401", { VIDEO_PAYLAS: "0" });
@@ -318,7 +319,15 @@ test("manual X pick of an owner's item: taken from .github/video-sahib.json when
   logs.length = 0;
   const uzun = { ...rachel, c: "Məktəbəqədər təhsil müəllimi Rachel insanların ərəb adlarına və mədəniyyətinə qarşı irqçi münasibətini tənqid edib." };
   assert.equal(await run("2127477400355422401", { VIDEO_PAYLAS: "0" }, [uzun]), null);
-  assert.ok(logs.some(s => /ötürülür \(başlıq 114 simvoldur \(ən çox 100\) — kəsilsə yarımçıq qalır, qısa başlıq yoxdur\)/.test(s)), logs.join(" | "));
+  assert.ok(logs.some(s => /ötürülür \(başlıq 114 simvoldur \(ən çox 100\) — kəsilsə yarımçıq qalır, qısa başlıq yoxdur; ayrıca sorğu: sınaq: cavab yoxdur\)/.test(s)), logs.join(" | "));
+  // Ayrıca sorğu qısa başlıq yazdı (və yoxlamadan keçdi): video həmin başlıqla hazırlanır, izah dəyişmir.
+  logs.length = 0;
+  const QISA = "Müəllim Rachel ərəb adlarına qarşı irqçi münasibəti tənqid edib";
+  const sorulan = [], xq = await run("2127477400355422401", { VIDEO_PAYLAS: "0" }, [uzun], async (cumle, o) => { sorulan.push([cumle, typeof o.yoxla]); return { basliq: QISA }; });
+  assert.ok(xq, logs.join(" | "));
+  assert.equal(xq.title, QISA);
+  assert.deepEqual(sorulan, [["Məktəbəqədər təhsil müəllimi Rachel insanların ərəb adlarına və mədəniyyətinə qarşı irqçi münasibətini tənqid edib", "function"]]);
+  assert.ok(logs.some(s => s === `X videosu: başlıq 114 simvoldur — qısa başlıq ayrıca sorğu ilə: «${QISA}»`), logs.join(" | "));
   // Paylaşma ilə: dayanan element getmir (koordinatorun «aç»ı lazımdır).
   logs.length = 0;
   assert.equal(await run("2127477400355422401"), null);

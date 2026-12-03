@@ -78,7 +78,7 @@ Mənbələr: kodun şərhləri, `docs/`, PR təsvirləri. Sitat yoxdursa, bu aç
 - **Test:** `tests/qadaga.test.cjs`, `tests/video-qayda.test.cjs`.
 - **Boşluq:**
   - Kadr yoxlaması cavab verməyəndə (açar yoxdur, Gemini cavab vermir) X, dünya və mənbə yolunda video keçir.
-  - Hazır videonun son qapısı (`qadaga.cjs`, Decision API) yalnız uşaq və çılpaqlıq barədə soruşur, qan barədə yox.
+  - Hazır videonun son qapısı (`qadaga.cjs`, Decision API) qan barədə də soruşur (`SUAL_QAN`, koordinator, 2026-12-03). Hələlik bu yalnız jurnala yazılır, video bloklanmır: `QAN_HEDD` 0,5-dən yuxarı bal `::warning::` verir. Həddi koordinator təsdiqləməlidir. Ölçü: 45 real videoda qansız ən yüksək bal 0,43 idi.
 
 ### 3. Yad loqo və su nişanı — tətbiq olunub
 - **Sahib, 2026-11-29:** «Maraqlı TV-də BUS videosu — onun öz alt yazısı və loqoları görünməməlidir. Heç bir videoda belə olmasın! Su işarə və logoları altyazıları ya ört ya sil.» (VO başlığı, `docs/sosial-video.md`).
@@ -238,7 +238,8 @@ Sahibin Türkiyə videolarının sırası barədə sözü tapılmadı. Məsələ
   - Sonradan göndərmək üçün: `video-yeniden.yml`.
 - **Test:** `tests/video-sahib.test.cjs`, `tests/sahib-paylasim.test.cjs`.
 - **Boşluq:**
-  - Platformanın həddləri qalır: Facebook 24 saatda 30, TikTok 5 qaralama, YouTube kanal həddi ~10. Video hansısa hesaba getməyəndə avtomatik ikinci cəhd yoxdur.
+  - Platformanın həddləri qalır: Facebook 24 saatda 30, TikTok 5 qaralama, YouTube kanal həddi ~10.
+  - Facebook və Instagram-a xəta ilə getməyən video 15 və 30 dəqiqə sonra yenidən göndərilir («sonra göndər» modulu `video-sonra.cjs` → `video-yeniden.yml` FB/IG işi, test `tests/paylasim-tekrar.test.cjs`). Gündəlik hesabatda şəbəkə üzrə sayğac var. TikTok və YouTube-da avtomatik ikinci cəhd yoxdur.
   - Nəzarətçi şəbəkələr arasındakı boşluğu yoxlamır.
 
 ### 21. Təzəlik — qismən
@@ -344,12 +345,12 @@ Sahibin Türkiyə videolarının sırası barədə sözü tapılmadı. Məsələ
 
 | Qayda | Boşluq | Plan |
 |---|---|---|
-| 2 Qan | son qapıda qan yoxlaması yoxdur; kadr yoxlaması cavab verməyəndə video keçir | ayrıca PR: son qapıya qan sualı (Decision API), reqressiya testi |
+| 2 Qan | son qapıda qan sualı var, amma yalnız jurnaldır; kadr yoxlaması cavab verməyəndə video keçir | koordinator həddi təsdiqləyəndən sonra blok (ayrıca kiçik PR) |
 | 6 Tərcümə | kanal və sayt xəbəri yolunda məna yoxlaması yoxdur | ayrıca PR: `tercumeMena` iki yolda, test |
 | 7 Film/qollar | «bütün qollar» yalnız sayt xəbəri yolunda | koordinatorun qərarı: kanal və X yolunda da lazımdırmı |
 | 8 Klip–başlıq | yoxlama cavab verməyəndə video keçir | koordinatorun qərarı: bağlamaq videoların sayını azalda bilər |
 | 15a Türkiyə sırası | qayda tapılmadı | koordinatordan qaydanın mətni |
 | 17 AZ/dünya payı | dünya/X üçün tavan yoxdur; nəzarətçi yoxlamır | nəzarətçiyə hesabat sətri (blok yox) |
 | 18 Tempo | «çoxu 4» 5-ci yerlə aşılır; nəzarətçinin həddi 5-dir | koordinatorun qərarı: 5-ci yer qalsınmı |
-| 20 Bütün hesablar | video hansısa hesaba getmir, avtomatik ikinci cəhd yoxdur | nəzarətçiyə şəbəkələr arası boşluq hesabatı |
+| 20 Bütün hesablar | FB/IG-də avtomatik təkrar və sayğac var (`video-sonra.cjs` → `video-yeniden.yml`); TikTok və YouTube-da təkrar yoxdur | nəzarətçiyə şəbəkələr arası boşluq hesabatı |
 | — Söndürmə açarları | beşi ötürülmür, sənəd başqa deyir | sənəd düzəlişi (bu PR) |

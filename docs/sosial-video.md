@@ -252,6 +252,32 @@ Nəzarətçi (`paylasim-nezaret.yml`, `.github/scripts/paylasim-nezaret.cjs`) pa
   - **Yanlış həyəcan yoxdur.** 8 gündə tutulan bütün pozuntular (186) nəzərdən keçirilib və `tests/fixtures/nezaret-gozlenen.json`-dadır: hamısı qayda olmayanda edilmiş həqiqi təkrardır (Türkiyə payından əvvəl gündə 3–6 Türkiyə videosu; hadisə qaydasından əvvəl Vaşinqton səfəri seriyası, «Sabah»–«Barselona», Şabanova, Fira Cəlilova …). Sərhəddə olanlar siyahının qeydindədir. Yolda tapılan yanlış birləşmələr (tire, ölkə adı, mətnin dərinliyi, Naxçıvan, Premyer Liqa, hava xəbərdarlığı, icmal) düzəlib və testdə qalır. Siyahıdan kənar yeni işarə testi düşürür.
   - **Kadr izi.** 8 günün 21 945 fərqli video cütündən heç biri eyni sayılmır: ən yaxını 12/12/16 bitdir, hədd 8 bitdir. «3 kadrdan 2-si ≤ 10 bit» qaydası iki fərqli qəza videosunu (1/9/17) eyni sayırdı. Hava videoları gündən-günə 2/7/7 bit qədər oxşardır, ona görə kadrla müqayisə olunmur.
 
+## Uğursuz paylaşımın təkrarı və sayğacı (koordinator, 2026-12-03)
+
+Video Facebook və ya Instagram-a xəta ilə getmədisə, həmin şəbəkəyə avtomatik yenidən göndərilir.
+
+- **Kim başladır.** «Paylaş» xəta ilə getməyən şəbəkəni «sonra göndər» moduluna verir (`video-sonra.cjs` `planla`; video-material, #652 — koordinator: ikinci mexanizm yoxdur). Modul `video-yeniden.yml`-i həmin şəbəkə üçün dispatch edir: `sebeke`, `gecikme_deq` 15, `pt` (ilk paylaşım anı, pəncərə jurnalının açarı), `cehd`. Video işi bunu gözləmir, ona görə TikTok və YouTube gecikmir.
+- **Nə vaxt.** 15 dəqiqə sonra `video-yeniden.yml`-in `meta` işi `sosial-video.cjs tekrar` işlədir. Alınmasa ikinci cəhdi özü planlayır, yenə 15 dəqiqə sonra. Üçüncü cəhd yoxdur: `planla` 2-dən sonra yazmır. Eyni cəhd ikinci dəfə dispatch olunmur (`state.sg`, açar «iş:şəbəkə»).
+- **Nə təkrarlanmır.**
+  - Facebook növbəsinin ötürməsi (`fbNovbe`: 24 saatda 30 Reels, 25/40 dəqiqə ara). Bu xəta deyil.
+  - Məhdudiyyət cavabı (`GERI_KOD`). Bu halda tezliyin sığortası işə düşür.
+  - Hesab videosunun söndürülmüş şəbəkəsi, platformada artıq olan video.
+  - Instagram dərci qəbul edib (media nömrəsi və ya `PUBLISHED`), post isə son medialarda görünmür (`DERC_OLUB`). Gec görünə bilər, təkrar ikinci nüsxə olardı.
+- **Eyni video iki dəfə getmir.**
+  - Təkrar əvvəlcə başqa işlərin vəziyyət fərqlərini birləşdirir, ilk işinkini də. İlk işin nəticəsi (`pn[pt]`) vəziyyətdə yoxdursa, bu cəhd keçir.
+  - Vəziyyətdə şəbəkənin yazısı (`state[şəbəkə][id]`) varsa, göndərilmir.
+  - Platformanın öz siyahısı (`platformaTekrar`) yükləmədən və dərcdən əvvəl oxunur. İlk cəhd xətaya baxmayaraq dərc olunubsa, orada görünür.
+  - Eyni ilk işin təkrarları ardıcıldır (`concurrency: video-yeniden-meta-<iş>`).
+  - Nəzarətçinin blokları (`VIDEO_BLOK`) təkrarda da oxunur.
+- **Nəticə.** İlk cəhdin pəncərə jurnalı yazısına düşür, yeni yazı açılmır. Saatın sayı, Türkiyə payı və gecikmə videonu bir dəfə sayır.
+  - `x`: ilk cəhddə alınmayan şəbəkə. `xe`: onun xətası.
+  - `tk[şəbəkə]`: `{ c: cəhd, ok, t, e }` və ya `s: 1` (ötürüldü).
+  - Alınan şəbəkə `n`-ə əlavə olunur.
+  - Nəticə vəziyyətə «video-durum» fərqi kimi gedir. Növbəti seçən onu birləşdirir, təkrar keşə yazmır.
+- **Sayğac.** Gündəlik hesabatda (`qaynar-hesabat.cjs` `ugursuzSay`) son 24 saat üzrə şəbəkə başına bunlar sayılır: ilk cəhddə alınmayan, təkrarla alınan, təkrarla da alınmayan, ötürülən, təkrarsız qalan və əsas səbəb.
+- **Söndürmək:** Variables `VIDEO_SONRA=0` («sonra göndər» modulu ilə birlikdə).
+- **Test:** `tests/paylasim-tekrar.test.cjs`.
+
 ## Seçim: bir hadisə, öz görüntü, gecə (sahibin qərarı, 2026-11-27)
 
 Sahib rəqibin Reels-ini göstərdi: Baku.ws, «"Beşiktaş"ın 10-dan çox azarkeşi saxlanılıb», stadionun öz kadrı ilə. Bizdə bu hadisənin videosu olmadı. Düzəliş «A» təsdiqləndi: «A B ni də» (B və Telegram yolu — mənbə videosunun yeni yolları, `video-menbe.cjs`, ayrıca işdir).
@@ -571,7 +597,7 @@ Pəncərə 08:00–24:00 (Bakı), yoxlama 15 dəqiqədən bir. Instagram-da həd
 
 | Sıra | Növ | Pay | Dəyişən |
 |---|---|---|---|
-| 1 | Qaynar hadisə | həmişə birinci, istənilən saat, saya düşmür | `QAYNAR_*` |
+| 1 | Qaynar hadisə | birinci, istənilən saat, fasiləni gözləmir; saatın yerini tutur, əvvəlcə dünya/X-in yerini alır; saat doludursa (4) gələn saatı gözləyir (koordinator, 2026-12-03) | `QAYNAR_*` |
 | 2 | Azərbaycan hadisəsi real kadrla: sayt xəbəri öz görüntüsü ilə, yerli xəbər kanalları; gündəlik hava videosu bu payın içindədir | saatda 2–3 | `AZ_SAATDA` (2) |
 | 3 | Dünya / X çox baxılan | saatda 1–2 | `DUNYA_X_SAATDA` (1) |
 | 4 | Hesab videosu | 3 saatda ən çox 1, gündə ≤ 5, dalbadal iki dənə yox («arabir») | `HESAB_ARA_MIN`, `HESAB_GUNDE` |

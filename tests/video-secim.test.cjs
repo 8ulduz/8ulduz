@@ -48,6 +48,9 @@ async function withOutput(fn) {
   try { return await fn(dir); } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
 }
 const out = dir => (fs.existsSync(path.join(dir, "out.txt")) ? fs.readFileSync(path.join(dir, "out.txt"), "utf8") : "");
+// Kadr yoxlaması (MV.kadrYoxla) bu testlərin mövzusu deyil (ayrıca: tests/video-qayda.test.cjs): yoxlanmamış video getmədiyi üçün
+// (koordinator, 2026-12-03) mənbə videosunun kadrları burada «təmiz» sayılır.
+const KADR_OK = async () => ({ ok: true });
 
 test("seçim: the Beşiktaş fight (2026-11-26) — 7 small clusters are one event, its own Bizim.Media footage is found and it goes ahead of a due world/X video", async () => {
   const now = Date.parse(FX.now), opt = SV.options({}), arts = FX.articles;
@@ -65,7 +68,7 @@ test("seçim: the Beşiktaş fight (2026-11-26) — 7 small clusters are one eve
   await withOutput(async dir => {
     const state = SV.readState("/yoxdur", now), logs = [], { f } = net(arts, { fayl: { [bizim.sourceUrl]: FX.mp4 } });
     let dunya = 0, xv = 0;
-    const args = (t, env = {}) => ({ articles: arts, env: { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", MARAQLI_VIDEO: "0", ...env }, now: t, state, fetch: f, cats: [{ slug: "idman", label: "İdman" }], dir, log: s => logs.push(s),
+    const args = (t, env = {}) => ({ articles: arts, env: { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", MARAQLI_VIDEO: "0", ...env }, now: t, state, fetch: f, kadr: KADR_OK, cats: [{ slug: "idman", label: "İdman" }], dir, log: s => logs.push(s),
       dunya: async () => { dunya++; return { id: "d1".padEnd(16, "0"), tur: "dunya", title: "Dünya", text: "Mətn." }; },
       xvideo: async () => { xv++; return { id: "x1".padEnd(16, "0"), tur: "x", title: "X", text: "Mətn." }; } });
     // X və dünya videosunun vaxtıdır (siyahı boşdur) — amma öz görüntülü yerli xəbər əvvəl gedir.
@@ -112,7 +115,7 @@ test("seçim: own footage lowers the bar to 2 sources; without a file 4 are stil
   assert.equal(SV.cekisi(art("c2", { alts: [{ source: "Oxu.az", title: "Qəza anı - VİDEO" }] })), 1.3);
   const run = async (articles, menbe) => withOutput(async dir => {
     const state = SV.readState("/yoxdur", now), logs = [], probed = [];
-    const x = await SV.sec({ articles, env: ENV, now, state, fetch: net(articles).f, cats: [], dir, log: s => logs.push(s), menbe: async a => { probed.push(a.id); return menbe(a); } });
+    const x = await SV.sec({ articles, env: ENV, now, state, fetch: net(articles).f, kadr: KADR_OK, cats: [], dir, log: s => logs.push(s), menbe: async a => { probed.push(a.id); return menbe(a); } });
     return { x, probed, logs, state };
   });
   const v = (id, n, o = {}) => art(id, { title: `Gəncədə avtobus aşıb, ${id} - Video`, video: true, alts: alts(...["Report", "Oxu.az", "Trend", "Qafqazinfo", "Milli.az"].slice(0, n - 1)), ...o });
@@ -215,7 +218,7 @@ test("seçim: a sports match story without the game's own footage is not made wi
   const oyun = (id, o = {}) => art(id, { category: "idman", title: 'Batumidə gərgin gecə: "Beşiktaş" qalmaqallı qarşılaşmadan qalib ayrıldı - Video', alts: alts("Report", "Oxu.az", "Trend", "Qafqazinfo"), ...o });
   const run = async (articles, menbe) => withOutput(async dir => {
     const state = SV.readState("/yoxdur", now), logs = [];
-    const x = await SV.sec({ articles, env: ENV, now, state, fetch: net(articles).f, cats: [], dir, log: s => logs.push(s), menbe: async a => menbe(a) });
+    const x = await SV.sec({ articles, env: ENV, now, state, fetch: net(articles).f, kadr: KADR_OK, cats: [], dir, log: s => logs.push(s), menbe: async a => menbe(a) });
     return { x, logs, state };
   });
   let r = await run([oyun("e1")], () => null);
@@ -255,7 +258,7 @@ test("seçim: only the event's real footage (owner, 2026-11-29) — a story with
   // Eyni lentdə mənbəsinin öz faylı olan xəbər (başlığında «Video» yoxdur — adi seçimdə səhifədən tapılır): o gedir, şəkil/kart yoxdur.
   await withOutput(async dir => {
     const { f } = net([a, b], { fayl: { [b.sourceUrl]: "https://cdn.apa.az/v/r2.mp4" } }), state = SV.readState("/yoxdur", now), logs = [];
-    const x = await SV.sec({ articles: [a, b], env: E, now, state, fetch: f, cats: [], dir, log: s => logs.push(s) });
+    const x = await SV.sec({ articles: [a, b], env: E, now, state, fetch: f, kadr: KADR_OK, cats: [], dir, log: s => logs.push(s) });
     assert.equal(x?.id, b.id, logs.join("\n"));
     assert.equal(x.menbeVideo.url, "https://cdn.apa.az/v/r2.mp4");
     assert.ok(!x.sekiller && !x.klipler, "yalnız mənbənin videosu");
@@ -377,7 +380,7 @@ test("xidmət: no video from exchange-rate or forecast stories; a traffic-jam st
 
   const run = async (articles, { env = {}, kanal = null, fayl = {} } = {}) => withOutput(async dir => {
     const state = SV.readState("/yoxdur", now), logs = [], n = net(articles, { fayl }), cagir = [];
-    const x = await SV.sec({ articles, env: { ...ENV, ...env }, now, state, fetch: n.f, cats: [], dir, log: s => logs.push(s), kanal: async () => { cagir.push("kanal"); return kanal; } });
+    const x = await SV.sec({ articles, env: { ...ENV, ...env }, now, state, fetch: n.f, kadr: KADR_OK, cats: [], dir, log: s => logs.push(s), kanal: async () => { cagir.push("kanal"); return kanal; } });
     return { x, logs: logs.join(" | "), state, cagir, calls: n.calls };
   });
   // Məzənnə: 4 mənbə olsa da, köhnə pillələr açıq olsa da (ENV-də VIDEO_REAL=0) video yoxdur.
