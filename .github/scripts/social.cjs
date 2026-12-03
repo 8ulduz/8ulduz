@@ -429,8 +429,21 @@ function readState(file, now) {
   return out;
 }
 
+// Siyahı diskə atomik yazılır: əvvəl müvəqqəti fayl, sonra ad dəyişməsi — iş yazının ortasında kəsilsə köhnə və ya yeni bütöv fayl qalır,
+// yarımçıq JSON (readState onu boş siyahı sayardı, seedCold isə bütün lenti «paylaşılıb» yazardı) qalmır.
+function writeState(file, state) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const tmp = `${file}.${process.pid}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(state));
+  fs.renameSync(tmp, file);
+}
+
 // Bir dövrə: hər şəbəkəyə ən vacib, hələ paylaşılmamış xəbər(lər). Paylaşma səhifəsi saytda yoxdursa (main hələ yayımlanmayıb) növbəti.
-async function run({ articles, digestIndex = [], env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, qaynar = [] }) {
+// save: hər postdan (və «çıxmış ola bilər» cavabından) dərhal sonra çağırılır — siyahı diskə yazılır (main, writeState). Təkrar postun
+// səbəbi (2026-12-03 auditi, boşluq 8): siyahı yalnız işin sonunda yazılırdı; iş vaxt həddinə düşsə və ya skript yarıda çöksə keşə
+// köhnə siyahı gedirdi və növbəti dövrə həmin postları yenidən paylaşırdı. Yazı alınmasa paylaşma dayanmır (save xətanı udur).
+async function run({ articles, digestIndex = [], env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, qaynar = [], save = () => {} }) {
+  const saveNow = () => { try { save(); } catch (e) { log(`::warning::siyahı diskə yazılmadı — ${String(e?.message || e).slice(0, 160)}`); } };
   const opt = options(env), nets = networks(env), eds = digests(digestIndex, now, articles), list = [...eds, ...candidates(articles, now, opt)];
   const result = { posted: [], failed: [] };
   // X açarları natamamdırsa şəbəkə sakitcə düşürdü (2026-11-10: «X-də xəbər yoxdur»): hansı sirrin çatmadığını jurnala yaz.
@@ -505,6 +518,7 @@ async function run({ articles, digestIndex = [], env = process.env, now = Date.n
           sent++;
           state._daily.telegram_qaynar = { d: today, n: qn + sent };
           result.posted.push([net.name, a.id]);
+          saveNow();
           log(`telegram: QAYNAR hadisə paylaşıldı${sessiz ? " (gecə, səssiz)" : ""} — ${clean(a.title)} (qaynar bu gün ${qn + sent}/${qmax}; ilk xəbər ${h.ilk || "?"}, siqnal ${h.siqnal || "?"})`);
         } catch (e) {
           result.failed.push([net.name, a.id]);
@@ -556,6 +570,7 @@ async function run({ articles, digestIndex = [], env = process.env, now = Date.n
           count(a);
           if (!a.digest) { done[titleKey(a)] = sec; recent.push(topic); }
           if (net.name === "instagram") igRemember(state, a, sec);
+          saveNow();
         }
         if (!r.ok) throw new Error(`HTTP ${r.status} ${String(await r.text().catch(() => "")).slice(0, 300)}`);
         done[a.id] = last[net.name] = Math.floor(now / 1000);
@@ -563,6 +578,7 @@ async function run({ articles, digestIndex = [], env = process.env, now = Date.n
         result.posted.push([net.name, a.id]);
         if (net.name === "instagram") igRemember(state, a, done[a.id]);
         count(a);
+        saveNow();
         log(`${net.name}: paylaşıldı — ${clean(a.title)}${!a.digest && net.dailyMax != null ? ` (bu gün ${state._daily[net.name].n}/${net.dailyMax}, ${sources(a)} mənbə)` : ""}`);
       } catch (e) {
         const msg = hide(e);
@@ -649,11 +665,12 @@ async function main() {
   const state = readState(stateFile, now);
   let digestIndex = [];
   try { digestIndex = JSON.parse(fs.readFileSync("icmal/index.json", "utf8")); } catch {}
-  if (seedCold(state, { articles, digestIndex, now })) { fs.mkdirSync(path.dirname(stateFile), { recursive: true }); fs.writeFileSync(stateFile, JSON.stringify(state)); return; }
+  if (seedCold(state, { articles, digestIndex, now })) { writeState(stateFile, state); return; }
   // Qaynar hadisələr (social.yml «Qaynar hadisə» addımı, sosial-video.cjs qaynar-siyahi): fayl yoxdursa boş.
   let qaynar = [];
   try { qaynar = process.env.SOCIAL_QAYNAR ? JSON.parse(fs.readFileSync(process.env.SOCIAL_QAYNAR, "utf8")) || [] : []; } catch {}
-  const res = await run({ articles, digestIndex, now, state, policy: a => app.policyViolation(a), qaynar: Array.isArray(qaynar) ? qaynar : [] });
+  const res = await run({ articles, digestIndex, now, state, policy: a => app.policyViolation(a), qaynar: Array.isArray(qaynar) ? qaynar : [],
+    save: () => writeState(stateFile, state) });
   // /ig/ səhifəsinin siyahısı (social.yml «ig» işi budağa yazır). Instagram qoşulu deyilsə və ya siyahı boşdursa fayl yazılmır.
   // 2026-12-01: sahib Instagram profilindəki keçidi 8ulduz.az/ig/-dən saytın ana səhifəsinə dəyişdi; postların mətnində /ig/ ünvanı heç vaxt
   // olmayıb — səhifəyə yeni gələn yol yoxdur. Siyahı yenilənmir (saatda bir Graph sorğusu və «ig» budağına push dayanır), səhifə son
@@ -667,13 +684,12 @@ async function main() {
     const grid = igGrid(await igMedia(res.ig, globalThis.fetch), state, articles, archive);
     if (grid.length) { fs.mkdirSync("ig-out", { recursive: true }); fs.writeFileSync("ig-out/ig.json", JSON.stringify({ at: Math.floor(now / 1000), items: grid })); }
   } catch (e) { console.log(`ig: siyahı yazılmadı — ${String(e?.message || e).slice(0, 120)}`); }
-  fs.mkdirSync(path.dirname(stateFile), { recursive: true });
-  fs.writeFileSync(stateFile, JSON.stringify(state));
+  writeState(stateFile, state);
   // Hamısı alınmayıbsa iş qırmızı olsun (sahib görsün); qismən uğur yaşıl.
   if (res.failed.length && !res.posted.length) process.exitCode = 1;
 }
 
-module.exports = { digests, seedCold, candidates, networks, oauthHeader, readState, run, options, cut, sentences, describe, pageDescriptions, pageParagraphs, topicOf, sameTopic, igGrid, igRemember, igMedia, noLinks,
+module.exports = { digests, seedCold, candidates, networks, oauthHeader, readState, writeState, run, options, cut, sentences, describe, pageDescriptions, pageParagraphs, topicOf, sameTopic, igGrid, igRemember, igMedia, noLinks,
   titleKey, shareUrl, clean, TOPIC_H,
   tezeOptions, yasBasi, yasDeq, tezlik };   // sosial-video.cjs eyni seçim və mövzu qaydasını işlədir
 if (require.main === module) main().catch(e => { console.error(String(e?.message || e)); process.exitCode = 1; });
