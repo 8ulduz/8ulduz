@@ -37,6 +37,7 @@ on:
     paths:
       - .github/scripts/youtube.cjs
       - .github/scripts/video-tekrar.cjs
+      - .github/scripts/video-sonra.cjs
       - .github/scripts/video-dil.cjs
       - .github/video-dil/**
       - .github/workflows/youtube.yml
@@ -69,6 +70,10 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # actions: write — sahibin elementi ritm/ara səbəbindən ötürüləndə «sonra göndər» (video-sonra.cjs) video-yeniden-i dispatch edir.
+    permissions:
+      contents: read
+      actions: write
     # Eyni video iki dəfə getməsin: iki iş eyni anda siyahını oxuyub yazmasın.
     concurrency:
       group: youtube
@@ -82,6 +87,7 @@ jobs:
           sparse-checkout: |
             .github/scripts/youtube.cjs
             .github/scripts/video-tekrar.cjs
+            .github/scripts/video-sonra.cjs
             .github/scripts/video-dil.cjs
             .github/video-dil/
             .github/scripts/topics.cjs
@@ -127,6 +133,7 @@ jobs:
         # Çağıran iş (video modulu) əl ilə başladılsa da github.event_name workflow_dispatch olur: ayırd edən inputs-dur.
         if: ${{ !cancelled() && (inputs.artifact != '' || inputs.emr == 'sinaq') }}
         env:
+          GH_TOKEN: ${{ github.token }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}

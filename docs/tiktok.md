@@ -280,7 +280,7 @@ Necə hazırlanır (`tiktok-demo.yml`):
 - **Mətn:** başlıq, izah, «Ətraflı: 8ulduz.az (keçid profildədir)», abunə çağırışı («Ən vacib xəbərlər hər gün — abunə olun: @8ulduz.az», vəd video növünə görə), haşteqlər (#8ulduz #xəbərlər #Azərbaycan və modulun verdikləri). TikTok-da keçid basılmır, sayt bio-dadır: bio-ya «8ulduz.az» yazın.
 - **Token.**
   - Ömür: TikTok sənədində access token 24 saat, refresh token 365 gün; başqa səhifədə 2 saat və 180 gün yazılıb. Kod TikTok-un cavabındakı rəqəmi işlədir.
-  - Yeniləmə: TikTok hər yeniləmədə yeni refresh token qaytarır, yeniləmə avtomatikdir. Zəncir `actions/cache`-də AES-256-GCM ilə şifrəli saxlanır. Açar `TIKTOK_CLIENT_SECRET`-dən alınır, PR işləri onu oxuya bilmir.
+  - Yeniləmə: TikTok hər yeniləmədə yeni refresh token qaytarır, yeniləmə avtomatikdir. Zəncir AES-256-GCM ilə şifrəli saxlanır, açar `TIKTOK_CLIENT_SECRET`-dən alınır, PR işləri onu oxuya bilmir. 2026-12-03-dən əsas yer `tiktok-veziyyet` budağıdır (şifrəli paket, `veziyyet.cjs`; budağa sirrsiz `veziyyet-yaz.yml` yazır), `actions/cache` ikinci ehtiyatdır: bərpa ikisindən təzəsini götürür. Keş itsə də sahib TikTok-u yenidən qoşmalı olmur.
   - Bitmə: tokenin bitməsinə 14 gün qalanda jurnalda «DİQQƏT» yazılır. TikTok refresh tokenin ömrünü uzatmırsa, ildə bir dəfə addım 5-in 2–3-cü bəndini təkrarlayın.
   - Ehtiyat (istəyə bağlı): refresh tokeni özünüz alıbsınızsa, `gh secret set TIKTOK_REFRESH_TOKEN --repo 8ulduz/8ulduz` ilə yazın. İş axını keşdəki token itəndə ona keçir.
 - **Hədlər.** Hesaba gündə təxminən 15 API postu (bütün tətbiqlər birlikdə). Bizdə gündə ən çox 10 (qaralama 5), aralarında ən az 60 dəqiqə. TikTok «çox post» desə, 6 saat fasilə verilir.
