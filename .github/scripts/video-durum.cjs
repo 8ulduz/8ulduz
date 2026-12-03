@@ -150,6 +150,14 @@ async function gozle({ env = process.env, fetch: f = globalThis.fetch, log = con
     await yat(addim);
   }
 }
+// Seçən işin seçim addımı dayandırılıb/düşübsə → "cancelled" | "failure", yoxsa "" (sorğu alınmasa da ""): belə iş paylaşmır — «Paylaş»
+// seçimin uğurundan asılıdır (sosial-video.yml), «Seçimi saxla» isə yaddaşdakı vəziyyəti yox, əvvəlki faylı saxlayır.
+async function secenDusdu({ env = process.env, fetch: f = globalThis.fetch, secen } = {}) {
+  try {
+    const sc = (videoIsi((await api(env, f, `/actions/runs/${secen}/jobs?per_page=30`))?.jobs)?.steps || []).find(s => s.name === ADDIM.sec);
+    return sc?.status === "completed" && (sc.conclusion === "cancelled" || sc.conclusion === "failure") ? sc.conclusion : "";
+  } catch { return ""; }
+}
 // Seçən iş başlayanda növbəti işi özü dispatch edir: o, montaj gedərkən quraşdırılıb gözləyəcək. Gedən daha yeni iş varsa — yox.
 async function novbeYarat({ env = process.env, fetch: f = globalThis.fetch, log = console.log } = {}) {
   if (!canli(env) || env.VIDEO_NOVBE_YARAT === "0") return false;
@@ -291,7 +299,7 @@ async function birlesdir({ state, env = process.env, fetch: f = globalThis.fetch
   return say;
 }
 
-module.exports = { WF, ADDIM, ARTEFAKT, FAYL, canli, elIs, api, halOf, qerar, isler, novbeHali, tesdiq, rolTap, gozle, novbeYarat, ferqOps, tetbiq, ferq, bosdur, defterFerq, zipFayl, izBirlesdir, birFerq, birlesdir, _sifirla: () => { etag.clear(); sonBir = 0; ziddiyyet = 0; } };
+module.exports = { WF, ADDIM, ARTEFAKT, FAYL, canli, elIs, api, halOf, qerar, isler, novbeHali, tesdiq, rolTap, gozle, secenDusdu, novbeYarat, ferqOps, tetbiq, ferq, bosdur, defterFerq, zipFayl, izBirlesdir, birFerq, birlesdir, _sifirla: () => { etag.clear(); sonBir = 0; ziddiyyet = 0; } };
 
 async function main() {
   const [cmd, a1, a2, a3] = process.argv.slice(2);

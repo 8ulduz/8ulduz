@@ -177,7 +177,11 @@ function kvotaTemp(now, env = process.env) {
   if (env.VIDEO_TEMP === "0" || !env.GEMINI_SAY_FAYL || !GS) return null;
   let d;
   try { d = GS.oxu(env, now); } catch { return null; }
-  const B = num(env.VIDEO_TEMP_GUN, env.GEMINI_API_KEY_2 ? 880 : 440), used = GS.cemi(d, /lite/);   // bağlayan kvota lite modellərinindir (flash-ları X yazıçısı bitirir — ayrı limit)
+  // Bağlayan kvota lite modellərinindir (flash-ları X yazıçısı bitirir — ayrı limit). Hər açar öz lite limitindən (500) çox sayılmır
+  // (koordinator, 2026-12-03 — Bakı 08:00-dan sonra video getmədi: açar 1-in bitmiş iki lite modeli limitlə 1 000 sayılırdı, pay 880 idi —
+  // dünya/X və hesab videosu açar 2 təzə olsa da gözləyirdi). Bitmiş açar payını tam yeyib, artığını yox.
+  const B = num(env.VIDEO_TEMP_GUN, env.GEMINI_API_KEY_2 ? 880 : 440), L = GS.LIMIT("lite");
+  const used = Math.min(L, GS.cemi(d, /^(?!.*\(açar 2\)).*lite/)) + (env.GEMINI_API_KEY_2 ? Math.min(L, GS.cemi(d, /lite.*\(açar 2\)/)) : 0);
   const [from, to] = String(env.VIDEO_SAAT || "8-23").split("-").map(Number);
   const la = new Date(new Date(now).toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
   const bas = now - ((la.getHours() * 60 + la.getMinutes()) * 60 + la.getSeconds()) * 1000 - la.getMilliseconds();
@@ -1857,7 +1861,12 @@ async function main() {
     // Gözləyən iş keşdən seçənin yazdığı vəziyyəti oxumalıdır (sv). Başqasıdırsa (keşə yazılmadı, oxunmadı) seçənin seçimini bilmir — eyni
     // video iki dəfə getməsin deyə heç nə etmir; növbəni xəbər axınının döngüsü bərpa edir.
     const secen = String(process.env.VIDEO_SECEN || "");
-    if (canli && secen && String(state.sv?.run || "") !== secen) {
+    // Seçən iş seçim addımında dayandırılıb və ya düşübsə (koordinator, 2026-12-03 — sahib ilişən 47025898539-u 04:27-də dayandırdı;
+    // gözləyən 47032071331 «vəziyyəti yoxdur» deyib heç nə etmədi, səhər dövrəsi itdi): o heç nə paylaşmayıb (Paylaş seçimin uğurundan
+    // asılıdır), keşdəki vəziyyət ondan əvvəlkinindir — gözləyən seçir.
+    const dusdu = canli && secen && String(state.sv?.run || "") !== secen ? await VDR.secenDusdu({ secen }) : "";
+    if (dusdu) console.log(`::warning::video: növbə — seçən iş ${secen} seçim addımında ${dusdu === "cancelled" ? "dayandırılıb" : "düşüb"}, heç nə paylaşmayıb; keşdəki vəziyyət (${state.sv?.run || "yoxdur"}) ilə bu iş seçir`);
+    if (canli && secen && !dusdu && String(state.sv?.run || "") !== secen) {
       console.log(`::warning::video: növbə — keşdə seçən işin (${secen}) vəziyyəti yoxdur (${state.sv?.run || "yoxdur"}); iki dəfə seçməmək üçün bu iş heç nə etmir`);
       output("novbe", "pozuldu");
       return;
