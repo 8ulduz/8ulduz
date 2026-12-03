@@ -18,13 +18,35 @@ on:
         type: choice
         options: [hamisi, youtube, tiktok]
         default: hamisi
+      gecikme_deq:
+        description: "YouTube-a göndərmədən əvvəl gözləmə, dəqiqə (0–240): kanalın ritmi pozulmasın; gözləmə GitHub-dadır, kompüterdən asılı deyil"
+        type: string
+        default: "0"
 
 permissions:
   contents: read
   actions: read   # başqa işin artefaktını endirmək üçün
 
 jobs:
+  # Gözləmə (koordinator, 2026-12-03 — Dəmiryol və Boru: «heç bir iş bu kompüterin açıq olmasından asılı ola bilməz»): bir neçə video
+  # YouTube-a aralıqla getsin deyə gecikmə işin özündədir (runner-də). TikTok qaralaması gözləmir (öz həddi var, sahib tətbiqdə dərc edir).
+  gozle:
+    if: github.ref == 'refs/heads/main' && inputs.sebeke != 'tiktok'
+    runs-on: ubuntu-latest
+    timeout-minutes: 250
+    steps:
+      - name: Gözlə (${{ inputs.gecikme_deq }} dəq)
+        env:
+          DEQ: ${{ inputs.gecikme_deq }}
+        run: |
+          d="${DEQ:-0}"
+          case "$d" in ""|*[!0-9]*) echo "::error::gecikme_deq tam ədəd olmalıdır: $d"; exit 1;; esac
+          [ "$d" -le 240 ] || { echo "::error::gecikme_deq ən çox 240-dır: $d"; exit 1; }
+          echo "video-yeniden: YouTube-dan əvvəl $d dəqiqə gözləyirəm (kanalın ritmi)"
+          sleep $((d * 60))
+
   youtube:
+    needs: gozle
     if: github.ref == 'refs/heads/main' && inputs.sebeke != 'tiktok'
     runs-on: ubuntu-latest
     timeout-minutes: 15
