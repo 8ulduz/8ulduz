@@ -31,13 +31,13 @@ function temizle(state, now = Date.now()) {
   for (const [k, e] of Object.entries(state.sg || {})) if (!e || (e.gonderildi ? sec - e.gonderildi > 3 * 86400 : sec - Number(e.t) > SONRA_SAAT * 3600 + 86400)) delete state.sg[k];
 }
 // Dispatch: video-yeniden (həmin şəbəkə, gecikmə ilə, «sonra» rejimi). → "" və ya xəta.
-async function dispatch({ env = process.env, fetch: f = globalThis.fetch, run, net, gecikme, pt = "", cehd = "" }) {
+async function dispatch({ env = process.env, fetch: f = globalThis.fetch, run, net, gecikme, pt = "", cehd = "", girisler = {} }) {
   const token = env.GH_TOKEN || env.GITHUB_TOKEN || "";
   if (!token) return "GH_TOKEN yoxdur";
   const url = `${env.GITHUB_API_URL || "https://api.github.com"}/repos/${env.GITHUB_REPOSITORY || "8ulduz/8ulduz"}/actions/workflows/${WF}/dispatches`;
   try {
     const r = await f(url, { method: "POST", headers: { accept: "application/vnd.github+json", authorization: `Bearer ${token}`, "content-type": "application/json", "user-agent": "8ulduz-video" },
-      body: JSON.stringify({ ref: "main", inputs: { run_id: String(run), sebeke: net, gecikme_deq: String(gecikme), sonra: "true", ...(pt ? { pt: String(pt) } : {}), ...(cehd ? { cehd: String(cehd) } : {}) } }), signal: AbortSignal.timeout(20000) });
+      body: JSON.stringify({ ref: "main", inputs: { run_id: String(run), sebeke: net, gecikme_deq: String(gecikme), sonra: "true", ...Object.fromEntries(Object.entries(girisler || {}).filter(([, v]) => v != null && v !== "").map(([k, v]) => [k, String(v)])), ...(pt ? { pt: String(pt) } : {}), ...(cehd ? { cehd: String(cehd) } : {}) } }), signal: AbortSignal.timeout(20000) });
     return r.status === 204 || r.ok ? "" : `GitHub ${r.status}`;
   } catch (e) { return String(e?.message || e).slice(0, 120); }
 }
@@ -47,14 +47,17 @@ async function dispatch({ env = process.env, fetch: f = globalThis.fetch, run, n
 // pəncərə jurnalı açarı, cehd — 1 və ya 2 (2-dən sonra yazılmır), e — xəta; gecikmə FB_IG_DEQ. Hansı xətanın növbəyə düşdüyünü
 // (fbNovbe, məhdudiyyət, «dərc olunub, görünmür» xaric) paylas seçir; ikinci cəhdi video-yeniden-in FB/IG işi özü planlayır.
 const FB_IG = new Set(["facebook", "instagram"]), NETS = new Set(["youtube", "tiktok", ...FB_IG]), FB_IG_DEQ = 15, FB_IG_CEHD = 2;
-async function planla(state, { run, net, m = {}, sebeb = "", gozle, env = process.env, fetch: f, log = console.log, now = Date.now(), hamisi = false, pt = "", cehd = "", e: xeta = "" } = {}) {
+async function planla(state, { run, net, m = {}, sebeb = "", gozle, env = process.env, fetch: f, log = console.log, now = Date.now(), hamisi = false, pt = "", cehd = "", e: xeta = "", girisler = {}, maxCehd } = {}) {
+  // audit-sosial (f) çağırış forması: girisler { pt, cehd } və maxCehd (FB/IG üçün 2) — pt/cehd ilə eynidir.
+  pt = pt || girisler?.pt || ""; cehd = cehd || girisler?.cehd || "";
   if (!acik(env)) return { yox: "VIDEO_SONRA=0" };
   if (!NETS.has(net)) return { yox: `şəbəkə tanınmır: ${net}` };
   const fbig = FB_IG.has(net);
   if (fbig && !(Number(cehd) >= 1)) return { yox: "FB/IG: cehd (1 və ya 2) verilməyib" };
-  if (fbig && Number(cehd) > FB_IG_CEHD) return { yox: `FB/IG: ${FB_IG_CEHD} cəhddən sonra yazılmır` };
+  const fbMax = Math.min(FB_IG_CEHD, Number(maxCehd) || FB_IG_CEHD), max = fbig ? fbMax : Number(maxCehd) || SONRA_CEHD;
+  if (fbig && Number(cehd) > fbMax) return { yox: `FB/IG: ${fbMax} cəhddən sonra yazılmır` };
   if (gozle == null) gozle = fbig ? FB_IG_DEQ - PAY_DEQ : 60;
-  if (!hamisi && !m.sahib) return { yox: "sahibin elementi deyil" };
+  if (!hamisi && !fbig && !m.sahib) return { yox: "sahibin elementi deyil" };   // FB/IG xətası (f) — hər element
   if (!/^\d{5,25}$/.test(String(run || ""))) return { yox: "iş nömrəsi yoxdur" };
   const sec = now / 1000, e = yaz(state, { run, net, id: m.id, title: m.title, sebeb, now });
   if (fbig) Object.assign(e, { pt: String(pt), c: Number(cehd), ...(xeta ? { e: String(xeta).slice(0, 120) } : {}) });
@@ -65,9 +68,9 @@ async function planla(state, { run, net, m = {}, sebeb = "", gozle, env = proces
   if (fbig && !yeniCehd) return { yox: `FB/IG: ${cehd}-ci cəhd artıq planlanıb` };
   if (!fbig && Number(e.planT) > 0 && sec < Number(e.planT) + (Number(e.gecikme) + 30) * 60) return { yox: `artıq planlanıb (${Math.round((Number(e.planT) + Number(e.gecikme) * 60 - sec) / 60)} dəq sonra)` };
   // Sakit itmir (koordinator, 2026-12-03): jurnala «koordinatora» sətri.
-  if (Number(e.cehd) >= SONRA_CEHD) { log(`::warning::${net}: sonra göndər — ${e.title || e.id} (iş ${run}) ${SONRA_CEHD} dəfə planlandı, ritm boşalmadı; düşür — koordinatora bildirilməlidir`); return { yox: "cəhd bitdi" }; }
+  if (Number(e.cehd) >= max) { log(`::warning::${net}: sonra göndər — ${e.title || e.id} (iş ${run}) ${max} dəfə planlandı, ritm boşalmadı; düşür — koordinatora bildirilməlidir`); return { yox: "cəhd bitdi" }; }
   const gecikme = Math.max(0, Math.min(MAX_GECIKME, Math.ceil(num(gozle, 60)) + PAY_DEQ));
-  const x = await dispatch({ env, fetch: f, run, net, gecikme, ...(fbig ? { pt, cehd } : {}) });
+  const x = await dispatch({ env, fetch: f, run, net, gecikme, girisler: fbig ? {} : girisler, ...(fbig ? { pt, cehd } : {}) });
   if (x) { log(`::warning::${net}: sonra göndər — dispatch alınmadı (${x}); növbəti dövrədə yenidən`); return { yox: x }; }
   Object.assign(e, { planT: Math.floor(sec), gecikme, cehd: (Number(e.cehd) || 0) + 1, sebeb: String(sebeb || e.sebeb).slice(0, 200), ...(fbig ? { planC: Number(cehd) } : {}) });
   log(`${net}: sonra göndər — ${e.title || e.id} (iş ${run}) ${gecikme} dəq sonra (video-yeniden, ${e.cehd}-ci plan; səbəb: ${String(sebeb).slice(0, 120)})`);
