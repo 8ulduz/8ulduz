@@ -199,7 +199,7 @@ test("social: the workflow is separate from the news pipeline, reads only the fe
   // Qırmızı xətt 1: yalnız main yayımı uğurlu olanda, arxa planda və vaxt limiti ilə; sürətli dövrəyə toxunmur.
   assert.equal(pipe.split("social.yml").length - 1, 1, "bir yerdən başladılır");
   const pub = pipe.slice(pipe.indexOf("publish_main() {"), pipe.indexOf("\nslow_loop() {"));
-  assert.ok(pub.includes('( sleep 90; gh_t workflow run social.yml --ref "$BRANCH" >/dev/null 2>&1 ) &'), "main yayımından sonra, arxa planda, gh_t (15 s limit)");
+  assert.ok(pub.includes('( sleep 90; api_icaze 1 && gh_t workflow run social.yml --ref "$BRANCH" >/dev/null 2>&1 ) &'), "main yayımından sonra, arxa planda, gh_t (15 s limit); API büdcəsi azdırsa (sinif 1) başladılmır");
 });
 
 test("social: the site's Telegram buttons lead to the channel the bot posts to, not to a personal account", () => {

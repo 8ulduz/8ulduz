@@ -78,7 +78,7 @@ Mənbələr: kodun şərhləri, `docs/`, PR təsvirləri. Sitat yoxdursa, bu aç
 - **Test:** `tests/qadaga.test.cjs`, `tests/video-qayda.test.cjs`.
 - **Boşluq:**
   - Kadr yoxlaması cavab verməyəndə (açar yoxdur, Gemini cavab vermir) X, dünya və mənbə yolunda video keçir.
-  - Hazır videonun son qapısı (`qadaga.cjs`, Decision API) yalnız uşaq və çılpaqlıq barədə soruşur, qan barədə yox.
+  - Hazır videonun son qapısı (`qadaga.cjs`, Decision API) qan barədə də soruşur (`SUAL_QAN`, koordinator, 2026-12-03). Hələlik bu yalnız jurnala yazılır, video bloklanmır: `QAN_HEDD` 0,5-dən yuxarı bal `::warning::` verir. Həddi koordinator təsdiqləməlidir. Ölçü: 45 real videoda qansız ən yüksək bal 0,43 idi.
 
 ### 3. Yad loqo və su nişanı — tətbiq olunub
 - **Sahib, 2026-11-29:** «Maraqlı TV-də BUS videosu — onun öz alt yazısı və loqoları görünməməlidir. Heç bir videoda belə olmasın! Su işarə və logoları altyazıları ya ört ya sil.» (VO başlığı, `docs/sosial-video.md`).
@@ -345,7 +345,7 @@ Sahibin Türkiyə videolarının sırası barədə sözü tapılmadı. Məsələ
 
 | Qayda | Boşluq | Plan |
 |---|---|---|
-| 2 Qan | son qapıda qan yoxlaması yoxdur; kadr yoxlaması cavab verməyəndə video keçir | ayrıca PR: son qapıya qan sualı (Decision API), reqressiya testi |
+| 2 Qan | son qapıda qan sualı var, amma yalnız jurnaldır; kadr yoxlaması cavab verməyəndə video keçir | koordinator həddi təsdiqləyəndən sonra blok (ayrıca kiçik PR) |
 | 6 Tərcümə | kanal və sayt xəbəri yolunda məna yoxlaması yoxdur | ayrıca PR: `tercumeMena` iki yolda, test |
 | 7 Film/qollar | «bütün qollar» yalnız sayt xəbəri yolunda | koordinatorun qərarı: kanal və X yolunda da lazımdırmı |
 | 8 Klip–başlıq | yoxlama cavab verməyəndə video keçir | koordinatorun qərarı: bağlamaq videoların sayını azalda bilər |

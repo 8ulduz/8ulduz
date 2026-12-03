@@ -597,7 +597,7 @@ Pəncərə 08:00–24:00 (Bakı), yoxlama 15 dəqiqədən bir. Instagram-da həd
 
 | Sıra | Növ | Pay | Dəyişən |
 |---|---|---|---|
-| 1 | Qaynar hadisə | həmişə birinci, istənilən saat, saya düşmür | `QAYNAR_*` |
+| 1 | Qaynar hadisə | birinci, istənilən saat, fasiləni gözləmir; saatın yerini tutur, əvvəlcə dünya/X-in yerini alır; saat doludursa (4) gələn saatı gözləyir (koordinator, 2026-12-03) | `QAYNAR_*` |
 | 2 | Azərbaycan hadisəsi real kadrla: sayt xəbəri öz görüntüsü ilə, yerli xəbər kanalları; gündəlik hava videosu bu payın içindədir | saatda 2–3 | `AZ_SAATDA` (2) |
 | 3 | Dünya / X çox baxılan | saatda 1–2 | `DUNYA_X_SAATDA` (1) |
 | 4 | Hesab videosu | 3 saatda ən çox 1, gündə ≤ 5, dalbadal iki dənə yox («arabir») | `HESAB_ARA_MIN`, `HESAB_GUNDE` |
@@ -1116,6 +1116,11 @@ Qayda (`video-xeber.cjs` `cerceve`; bütün yollar — öz görüntülü xəbər
 - Üfüqi və kvadrat klipin standartı **tam endir**: kadr enində, altı bizim xəbər blokunun yuxarı sərhədinə (`blok().fadeTop`) dirənir, yuxarıda qalan yer onun bulanıq nüsxəsidir. Blok kadrın heç bir hissəsini örtmür (Bahar önizləməsində ortadakı kadrın aşağı üçdə biri — mikrofon, əllər — blokun altında qalmışdı). Kadr blokun üstünə sığmırsa ortada qalır.
 - 9:16 kəsimə yalnız bir halda icazə var: tapmanın üz qutusu (bütün yoxlama kadrlarında üzün tutduğu sahə) pəncərəyə kənar ehtiyatı ilə tam sığır (`uzKesim`). Pəncərənin yeri o zaman hərəkətə görə seçilir (`focusOf`), üz pəncərədən çıxmır.
 - Üz yoxdursa, bilinmirsə (tapma işləməyib, montajın başqa klipi) və ya sığmırsa — kəsim yoxdur, tam en.
+- **Kəsim həddi 15%** (`KESIM_HEDD`; koordinator, 2026-12-03). 9:16 kəsim yalnız mənbə kadrının ən çox 15%-i itəndə olar, yəni 9:16-ya yaxın şaquli mənbədə (en/hündürlük ≤ ~0,66).
+  - Kvadrat (44%), 4:5 (~29%), 3:4 (~25%) və üfüqi mənbə üzdən asılı olmayaraq həmişə tam endir.
+  - Səbəb, Muş önizləməsi (iş 47063199239). Mənbə 540×540 idi; tapma bir üz tapdı və «üzlər hərəkətin pəncərəsindədir» dedi, kadrın 44%-i kəsildi. Telefon tutan qadın sağ kənarda yarım qaldı, uşaqlar da kəsildi. Canlı nüsxədə (iş 47044873250) eyni klip «üz yoxdur» ilə tam en getmişdi.
+  - Bir üzün pəncərəyə sığması kadrdakı başqa adamların sığması demək deyil.
+  - Jurnal: «tam en (9:16 kəsim mənbə kadrının 44%-ni atardı (hədd 15%))».
 - **Şaquli** yalnız 9:16-ya yaxın klipdir (en/hündürlük ≤ 0,6, `KLIP_SAQULI_HEDD`): kadrı doldurur (kəsim ≤ ~6%). 4:5, 3:4 və kvadrat da tam endir (iş 46874390825: 480×600 klip «şaquli» sayılıb enin 30%-i kəsilmişdi). Kadr enində blokun üstünə sığmırsa blokun üstündəki yerə kiçildilir — bütöv, üfüqi ortada, yanları bulanıq fon.
 - Jurnal sətri real kəsim faizini yazır: «mənbə kadrının N%-i kəsilib».
 - **Plan dəyişən klip** (`planDeyisir`: ffmpeg scene > 0,35): üz sığsa da kəsim yoxdur, tam en — tapmanın üz qutusu bir plana aiddir (Ms. Rachel önizləməsi, iş 46886372461: yaxın plandakı üzə görə pəncərə geniş planda ekrana baxdı, danışanlar kənarda yarıya bölündü).
@@ -1123,7 +1128,7 @@ Qayda (`video-xeber.cjs` `cerceve`; bütün yollar — öz görüntülü xəbər
 - Son qapı: kəsilmiş kadrı olan videoda (`video.json` `kesilen` > 0) eyni OCR sorğusu hər kadr üçün `kesik` soruşur — üz/baş və ya əsas obyekt videonun sol/sağ kənarı ilə yarıya bölünübsə video getmir. Tam en videosunda kənar mənbənin öz kənarıdır, bu hökm yoxdur.
 - Kadrın ortasını tutan böyük yarımşəffaf gerb, emblem və ya rəqəm su nişanıdır (tapma və son qapının OCR tapşırığında adı çəkilir). Belə qutu təmizlənmir (`qerar`: kadrın > 12%-i) — klip getmir.
 - Jurnal: «video: çərçivə — kadr kəsilmir, tam en (bulanıq fon): kadrda üz yoxdur — əsas obyekt bilinmir»; yekun sətirdə «N kadr tam en» / «N kadr kəsildi (üz pəncərədə)».
-- Test: `tests/video-cerceve.test.cjs` (hər iki iş tam en ilə çıxır).
+- Test: `tests/video-cerceve.test.cjs` (hər iki iş tam en ilə çıxır; reqressiya dəstində Muş 540×540, üz pəncərədə — tam en).
 
 ## Düzüm: blok aşağıda, mənbə sətri yoxdur, kompas gülü (sahib, 2026-11-29)
 
@@ -2392,6 +2397,12 @@ z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli 
   - **Temp və qeyri-vacib iş.** Hər ikisi yalnız lite modelləri sayır (`cemi(d, /lite/)`): videonun bağlandığı kvota onlarındır. Flash modellərinin ayrıca limitini X yazıçısı bitirir.
   - **X yazıçısı (`x_yazici.py`) və son dəqiqənin ehtiyat modeli.** Sorğularını və bitən modelləri öz dəftərinə yazırlar (gemini-say formatı, `GEMINI_SAY_FAYL`). İş axını bunu `video-durum.cjs defter-ferq` ilə «video-durum» fərqinə çevirir, növbəti video seçən birləşdirir (`birlesdir`). Video keşinə yazılmır, çünki seçənin vəziyyətini üstələyərdi.
 - **İkinci açarla temp** (koordinator, 2026-12-03 — Bakı 08:00-dan sonra video getmədi). Pay iki açarla 880-dir. Hər açarın lite sərfi öz limitindən (500) çox sayılmır: açar 1-in bitmiş iki lite modeli 1 000 yox, 500 sayılır. Yoxsa açar 2 təzə olsa da dünya/X və hesab videosu səhərə qədər gözləyirdi. İkinci açar yoxdursa qayda əvvəlki kimidir.
+- **Qeyri-vacib iş hər açarın öz tutumu ilə** (koordinator, 2026-12-03; `gemini-say.cjs qeyriVacibAcar`). Muşun önizləməsi «kvota günündə 1047 sorğu (tutum ~1000, hədd 80%)» ilə dayanmışdı: tutum bir açarınkı idi, sayğac isə açar 2-nin sərfini də toplayırdı. İndi:
+  - qeyri-vacib iş (önizləmə, arxiv, lüğət, ölçü) əvvəl açar 1-i tutumunun 80%-inə qədər işlədir;
+  - açar 1-in payı dolubsa açar 2-ni yalnız tutumunun 50%-inə qədər işlədir — açar 2 əsas video yolunun ehtiyatıdır;
+  - çağırış seçilən açardan başqasına keçmir, 429-da da;
+  - əsas (vacib) yol dəyişmir;
+  - ikinci açar yoxdursa qayda və mətn əvvəlki kimidir.
 - Söndürmək: `VIDEO_TEMP=0`.
 
 **Dayandırılan seçən** (koordinator, 2026-12-03). Seçən iş «Xəbər seç» addımında dayandırılıbsa və ya düşübsə, heç nə paylaşmayıb: «Paylaş» seçimin uğurundan asılıdır. «Seçimi saxla» isə əvvəlki vəziyyət faylını saxlayır. Onu gözləyən iş keşdə seçənin vəziyyətini tapmasa belə seçir (`video-durum.cjs secenDusdu`); jurnalda «seçən iş … seçim addımında dayandırılıb, heç nə paylaşmayıb» sətri olur. 03.12-də sahib ilişən 47025898539-u 04:27-də dayandırdı, gözləyən 47032071331 isə «vəziyyəti yoxdur» deyib heç nə etmədi — səhər dövrəsi itdi. Seçən seçibsə (addım uğurlu) köhnə qoruyucu qalır: vəziyyət onunku deyilsə gözləyən heç nə etmir.

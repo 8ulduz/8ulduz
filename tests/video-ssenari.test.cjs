@@ -106,7 +106,8 @@ test("ssenari: a daily-quota 429 moves on to the next model at once; flash-lite 
     "gündəlik limitdə eyni model təkrar soruşulmur; 3 flash, sonra lite");
   calls.length = 0;
   assert.equal(await VS.ssenari(a, page, { env, fetch: fake(false), log: s => logs.push(s) }), null, "heç bir model cavab vermədi");
-  assert.equal(calls.length, 5, "3 flash + 2 lite, hərəsinə bir sorğu");
+  assert.deepEqual(calls.slice(0, 5), ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.8-flash-lite", "gemini-3.6-flash-lite"], "3 flash + 2 lite, hərəsinə bir sorğu");
+  assert.deepEqual(calls.slice(5), ["gemma-4-31b-it", "gemma-4-26b-a4b-it"], "sonra Gemma (mətn sorğusu; siyahıda yoxdursa bilinən adlar) — o da cavab vermədi");
   assert.match(logs.join("\n"), /429 günlük limit 20/);
 });
 
@@ -303,12 +304,16 @@ test("video: footage mode — clips fill 9:16 with the top clear; the lower bloc
   // Çərçivə (koordinator, 2026-12-02, sahibin iradı: «kadrda hər şey yarım düşür»; 2026-11-24-in «video tam kart boyu» qaydasını əvəz
   // edir): üfüqi klipin standartı tam endir (kadr enində, bulanıq fon); 9:16 pəncərə (ağıllı kəsimin yeri, cx) yalnız üz pəncərəyə tam
   // sığanda (uz — tapmanın üz qutuları). Ətraflı: video-cerceve.test.cjs.
+  // Kəsim həddi 15% (koordinator, 2026-12-03; Muş, iş 47063199239): 16:9 klip üz sığsa da tam endir; pəncərə yalnız 9:16-ya yaxın şaquli
+  // mənbədə (burada 700×1080 — 13% atır).
   const ORTA_UZ = { file: "a.mp4", uzler: [{ x0: 0.45, y0: 0.2, x1: 0.55, y1: 0.5 }] };
+  const genis = V.ffmpegArgs({ tl: t, assFile: "v.ass", logo: "L.png", voiceFile: null, out: "o.mp4", clips: [{ file: "a.mp4", w: 1920, h: 1080 }], uz: ORTA_UZ });
+  assert.match(genis[genis.indexOf("-filter_complex") + 1], /\[0:v\][^;]*split=2[^;]*;\[f0b\][^;]*boxblur=30:3/, "16:9 klip üz sığsa da tam en (kəsim 68% atardı)");
   const mixed = V.ffmpegArgs({ tl: t, assFile: "v.ass", logo: "L.png", voiceFile: null, out: "o.mp4",
-    clips: [{ file: "a.mp4", w: 1920, h: 1080 }, { file: "b.mp4", w: 1080, h: 1920 }, "c.mp4"], uz: ORTA_UZ });
+    clips: [{ file: "a.mp4", w: 700, h: 1080 }, { file: "b.mp4", w: 1080, h: 1920 }, "c.mp4"], uz: ORTA_UZ });
   const mf = mixed[mixed.indexOf("-filter_complex") + 1];
   assert.deepEqual(mixed.filter((x, i) => mixed[i - 1] === "-i").slice(0, 3), ["a.mp4", "b.mp4", "c.mp4"]);
-  assert.match(mf, /\[0:v\][^;]*scale=3414:1920:flags=bicubic,crop=1080:1920:1167:0,setsar=1\[c0\]/, "üz ortadadır, fokus bilinmir — pəncərə ortadan");
+  assert.match(mf, /\[0:v\][^;]*scale=1244:1920:flags=bicubic,crop=1080:1920:82:0,setsar=1\[c0\]/, "üz ortadadır, fokus bilinmir — pəncərə ortadan");
   assert.ok(!/boxblur|overlay=0:/.test(mf), "üz sığanda bulanıq fon yoxdur");
   const tamEn = V.ffmpegArgs({ tl: t, assFile: "v.ass", logo: "L.png", voiceFile: null, out: "o.mp4", clips: [{ file: "a.mp4", w: 1920, h: 1080 }], focus: () => 0.8 });
   assert.match(tamEn[tamEn.indexOf("-filter_complex") + 1], /\[0:v\][^;]*split=2[^;]*;\[f0b\][^;]*boxblur=30:3[^;]*;\[f0a\]scale=1080:608[^;]*;\[f0g\]\[f0o\]overlay=0:656/, "üz bilinmirsə tam en, fokus olsa da");
@@ -316,13 +321,13 @@ test("video: footage mode — clips fill 9:16 with the top clear; the lower bloc
   assert.match(mf, /\[2:v\][^;]*crop=1080:1920,setsar=1\[c2\]/, "ölçü bilinmirsə əvvəlki kimi doldurulur");
   const seen = [];
   const left = V.ffmpegArgs({ tl: t, assFile: "v.ass", logo: "L.png", voiceFile: null, out: "o.mp4",
-    clips: [{ file: "a.mp4", w: 1920, h: 1080 }, { file: "b.mp4", w: 1080, h: 1920 }], focus: c => (seen.push(c.file), 0.1),
+    clips: [{ file: "a.mp4", w: 700, h: 1080 }, { file: "b.mp4", w: 1080, h: 1920 }], focus: c => (seen.push(c.file), 0.1),
     uz: { file: "a.mp4", uzler: [{ x0: 0.1, y0: 0.2, x1: 0.2, y1: 0.5 }] } });
   assert.match(left[left.indexOf("-filter_complex") + 1], /\[0:v\][^;]*crop=1080:1920:0:0,setsar=1\[c0\]/, "fokus solda: pəncərə kənara dirənir");
   assert.ok(seen.length && seen.every(f => f === "a.mp4"), "fokus yalnız üfüqi kliplər üçün ölçülür");
-  assert.match(V.ffmpegArgs({ tl: t, assFile: "v.ass", logo: "L.png", voiceFile: null, out: "o.mp4", clips: [{ file: "a.mp4", w: 1920, h: 1080 }], focus: () => 0.8,
+  assert.match(V.ffmpegArgs({ tl: t, assFile: "v.ass", logo: "L.png", voiceFile: null, out: "o.mp4", clips: [{ file: "a.mp4", w: 700, h: 1080 }], focus: () => 0.8,
     uz: { file: "a.mp4", uzler: [{ x0: 0.7, y0: 0.2, x1: 0.85, y1: 0.5 }] } })
-    .find(x => /\[c0\]/.test(x)), /crop=1080:1920:2191:0/, "fokus sağda (üz də sağda, pəncərəyə sığır)");
+    .find(x => /\[c0\]/.test(x)), /crop=1080:1920:164:0/, "fokus sağda (üz də sağda, pəncərəyə sığır)");
   // Ağıllı kəsim: hərəkət və detal olan sütunlar seçilir, boş kadrda orta.
   const fw = 32, fh = 4, frame = fill => Buffer.from(Array.from({ length: fw * fh }, (_, i) => fill(i % fw)));
   const moving = Buffer.concat([frame(x => (x >= 24 && x < 28 ? 200 : 20)), frame(x => (x >= 25 && x < 29 ? 200 : 20)), frame(x => (x >= 26 && x < 30 ? 200 : 20))]);

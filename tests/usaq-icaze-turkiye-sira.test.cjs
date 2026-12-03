@@ -75,7 +75,7 @@ test("the X path raises the limit only for a permitted item (frame check and the
   assert.deepEqual(seen, ["1", undefined]);
   const vo = fs.readFileSync(path.join(__dirname, "../.github/scripts/video-ortuk.cjs"), "utf8");
   assert.match(vo, /const icaze = QD\.sahibIcazesi\(xj\);/);
-  assert.match(vo, /sekiller\(jpg, \{ env: icaze \? \{ \.\.\.process\.env, QADAGA_SAHIB_ICAZE: "1" \} : process\.env \}\)/);
+  assert.match(vo, /sekiller\(jpg, \{ env: icaze \? \{ \.\.\.process\.env, QADAGA_SAHIB_ICAZE: "1" \} : process\.env, qan: true \}\)/);
 });
 
 test("Türkiye order: not the first video of the Baku day; at least one Azerbaijan video since the last Türkiye video; weather, world, X and account videos do not count as Azerbaijan", () => {

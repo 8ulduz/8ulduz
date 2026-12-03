@@ -208,12 +208,23 @@ class ChainTest(unittest.TestCase):
         self.watch()
         self.assertEqual(self.lines("dispatched"), [], "işləyən nəzarətçi yaşından asılı olmayaraq canlıdır (vaxt həddini GitHub kəsir)")
 
-    def alive_updates(self):
-        _, script = step("Yeniləmə zəncirini yoxla")
+    def alive_updates(self, **env):
+        head, script = step("Yeniləmə zəncirini yoxla")
         self.assertEqual(script.count('active="$(alive_updates)"'), 2, "ilişmiş işlər ləğv olunandan sonra da eyni sayğac")
         self.assertNotIn('select(.status != "completed")] | length', script, "köhnə sayğac (növbədəki ölü işi də sayırdı) qalmayıb")
-        body = re.search(r"(?ms)^QUEUED_MAX=\d+\nalive_updates\(\) \{\n.*?^\}\n", script).group(0)
-        return self.sh("set -uo pipefail\n" + body + 'echo "say=$(alive_updates)"\n')
+        # GitHub insidentində (nəzarətçinin «GitHub vəziyyəti» addımı) növbə 60 dəqiqəyə qədər adi sayılır, adi vaxt 10 dəqiqə.
+        self.assertIn("QUEUED_MAX: ${{ steps.github.outputs.insident == '1' && '3600' || '600' }}", head)
+        body = re.search(r'(?ms)^QUEUED_MAX="\$\{QUEUED_MAX:-600\}"[^\n]*\nalive_updates\(\) \{\n.*?^\}\n', script).group(0)
+        return self.sh("set -uo pipefail\n" + body + 'echo "say=$(alive_updates)"\n', **env)
+
+    def test_during_a_github_incident_a_queued_news_job_is_not_cancelled(self):
+        self.world([row(700, "queued", createdAt=ago(25 * 60))])
+        code, out = self.alive_updates(QUEUED_MAX="3600")
+        self.assertIn("say=1", out, "insident: 25 dəqiqəlik növbə gözlənilir, ləğv edib təzəsini başlatmaq növbəni uzadardı")
+        self.assertEqual(self.lines("cancelled"), [])
+        self.world([row(700, "queued", createdAt=ago(70 * 60))])
+        code, out = self.alive_updates(QUEUED_MAX="3600")
+        self.assertEqual(self.lines("cancelled"), ["run cancel 700"], "60 dəqiqədən çox — insidentdə də ilişib")
 
     def test_the_watchdog_cancels_a_news_job_stuck_in_the_queue(self):
         self.world([row(700, "queued", createdAt=ago(25 * 60)), row(650, "queued", createdAt=ago(2 * 60)),

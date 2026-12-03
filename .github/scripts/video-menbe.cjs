@@ -255,8 +255,23 @@ Mətn: {metn}`;
 const clean = s => String(s ?? "").replace(/\s+/g, " ").trim();
 const kadrPromptOf = (x, n, D = dil()) => KADR_PROMPT.replace("{menbe}", () => clean(x?.menbeVideo?.kredit || x?.source) || "mənbə").replace("{n}", String(n))
   .replace(/\{dil\}/g, D.ssenari.dil).replace("{basliq}", () => clean(x?.title)).replace("{metn}", () => clean(x?.text));
-// x: { title, text, source, menbeVideo? } → { dayan: səbəb } (bu video götürülmür), { ok: true } və ya { kecdi: səbəb } (yoxlanmadı:
-// açar, ffmpeg, kadr, Gemini — video gedir).
+// x: { title, text, source, menbeVideo? } → { dayan: səbəb } (bu video götürülmür), { ok: true } və ya { gec: səbəb } (yoxlanmadı: açar,
+// ffmpeg, kadr, Gemini — video GETMİR, namizəd GEC_DEQ dəqiqə sonra yenidən yoxlanır; gecYaz).
+// «Yoxlanmadı → gec» (koordinator, 2026-12-03; sahibin qaydaları №2 qan, №7 film/klip, №8 klip başlığa uyğun — docs/sahib-video-qaydalari.md):
+// əvvəl yoxlama cavab verməyəndə video gedirdi. İndi ortaq Gemini çağırışının ehtiyat zənciri (VS.gemini — ehtiyat-berpa sessiyası qurur) də cavab
+// verməsə video gözləyir:
+// cəhd sayılmır, namizəd atılmır, 45 dəqiqə sonra yenidən yoxlanır; yoxlanmamış video getmir. Problem düzələndə iş əsas yola qayıdır.
+const GEC_DEQ = 45;
+// Namizəd GEC_DEQ dəqiqə gözləyir: state.skip-in vaxtı elə yazılır ki, sosial-video.cjs readState onu (KEEP_S — 3 gün) deq dəqiqə sonra
+// atsın. Bu dövrədə (eyni iş) namizəd bir də soruşulmur.
+const SKIP_KEEP_S = 3 * 86400;
+// gc: yoxlanmayan namizədlər (id → { t, s: səbəb }, 24 saat) — nəzarətçinin «[sağlamlıq] Video getmir» issue-su səbəbi göstərsin
+// (koordinator, 2026-12-03: «Gemini cavab vermir, namizədlər gözləyir»).
+function gecYaz(state, id, now = Date.now(), deq = GEC_DEQ, sebeb = "") {
+  if (!state || !id) return;
+  (state.skip ||= {})[id] = Math.floor(now / 1000) - SKIP_KEEP_S + deq * 60;
+  (state.gc ||= {})[id] = { t: Math.floor(now / 1000), s: String(sebeb || "yoxlanmadı").slice(0, 120) };
+}
 // Klip əvvəl yad örtüyə görə rədd edilibsə (video-ortuk.cjs izTap: başqa mənbədən gələn eyni klip) — səbəb, Gemini soruşulmur.
 function izRedd(file, { env = process.env, deps = {} } = {}) {
   const t = (deps.izTap || require("./video-ortuk.cjs").izTap)(file, { env });
@@ -276,15 +291,15 @@ function erkenRedd(file, { env = process.env, deps = {}, minS = ERKEN_MIN_S } = 
   return dur > 0 && dur < minS ? `klip ${Math.round(dur * 10) / 10} s — videonun ən azı ${Math.round(minS - 0.3)} s-i olmalıdır, klip təkrarlanmır (mətn yazılmadı)` : "";
 }
 async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, log = console.log, D = dil(), deps = {} } = {}) {
-  if (!env.GEMINI_API_KEY) return { kecdi: "GEMINI_API_KEY yoxdur" };
+  if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
   const file = path.join(dir, x?.menbeVideo?.file || FAYL), iz = izRedd(file, { env, deps });
   if (iz) return { dayan: iz };
   let jpg = [];
   try { jpg = ((deps.kadrlar || kadrlar)(file) || []).slice(0, KADR_SAY); }
-  catch (e) { return { kecdi: `kadrlar alınmadı: ${String(e?.message || e).slice(0, 120)}` }; }
-  if (!jpg.length) return { kecdi: "kadr yoxdur" };
+  catch (e) { return { gec: `kadrlar alınmadı: ${String(e?.message || e).slice(0, 120)}` }; }
+  if (!jpg.length) return { gec: "kadr yoxdur" };
   const r = await kadrSor(kadrPromptOf(x, jpg.length, D), jpg, { env, fetch: f, log, ortuk: file, kes: true });
-  if (r.yox) return { kecdi: r.yox };
+  if (r.yox) return { gec: r.yox };
   const why = VQ.kadrHokmu(r.j);
   if (why) return { dayan: `${why}${clean(r.j.sebeb) ? ` (${clean(r.j.sebeb).slice(0, 160)})` : ""}` };
   // Klip başlığın dediyini göstərmir (sahib, 2026-11-29): başlıq klipə uyğunlaşdırılmır — xəbər seçimi eyni hadisənin başqa klipinə
@@ -293,4 +308,4 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
   return { ok: true };
 }
 
-module.exports = { kadrlar, kadrPencere, KADR_SAY, TAM_PENCERE_S, TAM_KADR_SAY, tamKlip, kadrSor, kadrYoxla, izRedd, erkenRedd, ERKEN_MIN_S, kadrVaxtlari, KADR_ILK_S, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };
+module.exports = { GEC_DEQ, gecYaz, kadrlar, kadrPencere, KADR_SAY, TAM_PENCERE_S, TAM_KADR_SAY, tamKlip, kadrSor, kadrYoxla, izRedd, erkenRedd, ERKEN_MIN_S, kadrVaxtlari, KADR_ILK_S, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };
