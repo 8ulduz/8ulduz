@@ -1,0 +1,59 @@
+name: PR keşlərini sil
+# Bağlanan PR-ın Actions keşləri dərhal silinir (2026-12-03 auditi, docs/proses-xeritesi.md boşluq 6). Reponun keşi 10 GB-dır və 9,35 GB
+# dolu idi: 5,9 GB-ı PR-ların Whisper nüsxələri (refs/pull/<N>/merge, hər biri 1,5 GB). Keş dolanda GitHub köhnə keşləri silir — əsas
+# yolun vəziyyət keşləri (paylaşılanlar siyahısı, Telegram abunəçiləri, TikTok tokeni) də gedə bilər. PR bağlanandan sonra onun
+# keşi heç kimə lazım deyil: PR yenidən açılsa main-in keşini oxuyur. Model keşini PR artıq saxlamır (sosial-video.yml «Saxla: …»).
+#
+# pull_request_target: dependabot PR-ı bağlananda da (onun öz işinin açarı yalnız oxuyur) keşi silmək olsun. PR-ın kodu yüklənmir —
+# checkout yoxdur, sirr yoxdur, yalnız GitHub API. Əl ilə (workflow_dispatch): bütün bağlı PR-ların qalmış keşləri.
+
+on:
+  pull_request_target:
+    types: [closed]
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: kes-temizle-${{ github.event.pull_request.number || 'hamisi' }}
+  cancel-in-progress: false
+
+jobs:
+  sil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Keşləri sil
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -uo pipefail
+          if [ -n "$PR" ]; then
+            refs="refs/pull/$PR/merge refs/pull/$PR/head"
+          else
+            refs="$(gh api --paginate "repos/$GH_REPO/actions/caches?per_page=100" --jq '.actions_caches[].ref' | grep -E '^refs/pull/[0-9]+/' | sort -u)" || refs=""
+          fi
+          n=0; mb=0
+          for ref in $refs; do
+            num="$(echo "$ref" | cut -d/ -f3)"
+            if [ -z "$PR" ]; then
+              # Əl ilə rejim: yalnız bağlı PR-lar (açıq PR-ın keşi onun növbəti işinə lazımdır; vəziyyət bilinməsə toxunulmur).
+              st="$(gh pr view "$num" --json state --jq .state 2>/dev/null || echo "")"
+              case "$st" in CLOSED|MERGED) ;; *) continue ;; esac
+            fi
+            while read -r id size key; do
+              [ -n "$id" ] || continue
+              if gh api -X DELETE "repos/$GH_REPO/actions/caches/$id" >/dev/null; then
+                n=$((n + 1)); mb=$((mb + size / 1000000))
+                echo "silindi: $ref $key ($((size / 1000000)) MB)"
+              fi
+            done < <(gh api --paginate "repos/$GH_REPO/actions/caches?ref=$ref&per_page=100" \
+              --jq '.actions_caches[] | "\(.id) \(.size_in_bytes) \(.key)"' 2>/dev/null)
+          done
+          echo "Cəmi silindi: $n keş, $mb MB."
+          echo "PR keşləri: $n keş, $mb MB silindi." >> "$GITHUB_STEP_SUMMARY"

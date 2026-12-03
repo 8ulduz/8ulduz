@@ -927,12 +927,17 @@ function muracietCinsi(s) {
 // və dərhal ardınca eyni kökdən söz («dayanaraq dayanıb», «gedərək gedib», «baxıb baxır»). Kök ən azı 3 hərfdir; defisli təkrar
 // («yavaş-yavaş»), eyni sözün təkrarı və inkarlı quruluş («qalıb qalmadığı») ayrıca hallardır. → [{ soz: «dayanaraq dayanıb», teklif: «dayanıb», cumle }].
 const FEIL_BAGLAMA = /^(\p{L}{3,}?)(?:y?araq|y?ərək|ıb|ib|ub|üb|yıb|yib|yub|yüb|ınca|incə|unca|üncə|yınca|yincə|yunca|yüncə)$/u;
+const SOYAD = /(?:ov|ova|ev|eva|li|lı|lu|lü|zadə|oğlu|qızı)$/u;
 function feilTekrari(text) {
   const out = [], t = String(text ?? "");
   for (const c of t.split(/(?<=[.!?…])\s+/)) {
     const w = c.match(/\p{L}+(?:-\p{L}+)*/gu) || [];
     for (let i = 0; i + 1 < w.length; i++) {
       if (w[i].includes("-") || w[i + 1].includes("-")) continue;
+      // Ad və soyad (koordinator, 2026-12-03): «Həbib Həbibov», «Nəcib Nəcibli», «Rəqib Rəqibli» — kök + ib, soyad eyni kökdən. Hər iki söz
+      // böyük hərflə başlayırsa və ya ikinci söz soyad şəkilçisi ilə bitirsə — feil deyil.
+      if (/^\p{Lu}/u.test(w[i]) && /^\p{Lu}/u.test(w[i + 1])) continue;
+      if (SOYAD.test(lowerAz(w[i + 1]))) continue;
       const a = lowerAz(w[i]), b = lowerAz(w[i + 1]), m = a.match(FEIL_BAGLAMA);
       if (!m || a === b) continue;
       const kok = m[1];

@@ -137,6 +137,55 @@ test("social: state keeps posted ids for 3 days and survives a broken file", () 
   assert.deepEqual(S.readState(f, NOW), {});
 });
 
+// 2026-12-03 auditi (docs/proses-xeritesi.md, boşluq 8): siyahı yalnız işin sonunda yazılırdı. İş vaxt həddinə düşəndə və ya skript yarıda
+// çökəndə keşə köhnə siyahı gedirdi, növbəti dövrə gedən postları yenidən paylaşırdı. İndi hər postdan dərhal sonra diskə yazılır.
+test("social: the list is saved right after every post — a run killed after the post does not repost it next time", async () => {
+  const env = { ...TG_OLD, TELEGRAM_BOT_TOKEN: "123:SECRET", TELEGRAM_CHAT: "-1002" };
+  const fetch = async (url, init) => init?.method === "HEAD" ? { status: 200 } : { ok: true, status: 200, text: async () => "" };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "social-")), file = path.join(dir, ".social", "posted.json");
+  const articles = [art("e1", { alts: Array(9).fill({}) }), art("e2")];
+  let state = S.readState(file, NOW);
+  // İş postdan dərhal sonra ölür (vaxt həddi, gözlənilməz xəta): o an diskdə nə varsa, keşə o gedir («Siyahını saxla», always()).
+  let atKill = null;
+  await S.run({ articles, env, now: NOW, fetch, state, save: () => S.writeState(file, state),
+    log: s => { if (s.includes("paylaşıldı") && !atKill) atKill = fs.readFileSync(file, "utf8"); } });
+  assert.ok(atKill, "post anında fayl artıq yazılıb");
+  fs.writeFileSync(file, atKill);
+  state = S.readState(file, NOW);
+  assert.ok(state.telegram?.["e100000000000000"], "post diskdədir");
+  assert.equal(state._last.telegram, NOW / 1000, "fasilə də yazılıb");
+  const sent = [];
+  const fetch2 = async (url, init) => { if (init?.method !== "HEAD") sent.push(JSON.parse(init.body).text); return init?.method === "HEAD" ? { status: 200 } : { ok: true, status: 200, text: async () => "" }; };
+  await S.run({ articles, env, now: NOW + 20 * 60e3, fetch: fetch2, state, save: () => S.writeState(file, state), log: () => {} });
+  assert.equal(sent.length, 1);
+  assert.ok(!sent[0].includes("/e100000000000000") && sent[0].includes("/e200000000000000"), "növbəti dövrə təkrar yox, növbəti xəbər");
+  assert.deepEqual(fs.readdirSync(path.dirname(file)), ["posted.json"], "atomik yazı: müvəqqəti fayl qalmır");
+});
+
+test("social: a failing disk write does not stop posting; a failed post is not saved as posted", async () => {
+  const env = { ...TG_OLD, TELEGRAM_BOT_TOKEN: "123:SECRET", TELEGRAM_CHAT: "-1002" };
+  const logs = [], saved = [];
+  const state = {};
+  const ok = async (url, init) => init?.method === "HEAD" ? { status: 200 } : { ok: true, status: 200, text: async () => "" };
+  const res = await S.run({ articles: [art("f1")], env, now: NOW, fetch: ok, state, log: s => logs.push(s), save: () => { throw new Error("ENOSPC"); } });
+  assert.deepEqual(res.posted.map(x => x[0]), ["telegram"], "yazı alınmasa da post gedir");
+  assert.ok(logs.some(s => s.startsWith("::warning::siyahı diskə yazılmadı — ENOSPC")));
+  const bad = async (url, init) => init?.method === "HEAD" ? { status: 200 } : { ok: false, status: 500, text: async () => "xəta" };
+  const st2 = {};
+  await S.run({ articles: [art("f2")], env, now: NOW, fetch: bad, state: st2, log: () => {}, save: () => saved.push(JSON.stringify(st2)) });
+  assert.deepEqual(saved, [], "alınmayan post saxlanmır (növbəti dövrə yenə cəhd edir)");
+});
+
+test("social: the posting step has its own time limit below the job's, and the list is saved even when the step fails", () => {
+  const wf = fs.readFileSync(path.join(__dirname, "../.github/workflows/social.yml"), "utf8");
+  const post = wf.split(/\n  ig:\n/)[0];
+  const job = Number(post.match(/\n    timeout-minutes: (\d+)\n/)[1]);
+  const step = Number(post.split("- name: Paylaş\n")[1].match(/^        timeout-minutes: (\d+)\n/)[1]);
+  assert.ok(step + 2 <= job, `addım ${step} dəq, iş ${job} dəq: saxlamağa vaxt qalır`);
+  assert.match(post, /- name: Siyahını saxla\n        if: always\(\)\n/);
+  assert.ok(post.indexOf("- name: Paylaş") < post.indexOf("- name: Siyahını saxla"));
+});
+
 test("social: the workflow is separate from the news pipeline, reads only the feed and passes secrets by name", () => {
   const wf = fs.readFileSync(path.join(__dirname, "../.github/workflows/social.yml"), "utf8");
   assert.ok(wf.includes("node .github/scripts/social.cjs data/news.json"));
@@ -808,5 +857,5 @@ test("social: an empty state (cache lost) posts nothing this run and marks the f
   assert.equal(S.seedCold({}, { articles, env: { ...env, SOCIAL_COLD: "1" }, now: NOW }), false, "SOCIAL_COLD=1 — məqsədli sıfırlama");
   assert.equal(S.seedCold({}, { articles, env: {}, now: NOW }), false, "şəbəkə yoxdursa heç nə");
   const src = fs.readFileSync(path.join(__dirname, "..", ".github/scripts/social.cjs"), "utf8");
-  assert.match(src, /if \(seedCold\(state, \{ articles, digestIndex, now \}\)\) \{[^\n]*writeFileSync\(stateFile/);
+  assert.match(src, /if \(seedCold\(state, \{ articles, digestIndex, now \}\)\) \{[^\n]*(?:writeFileSync|writeState)\(stateFile/, "toxum siyahısı diskə yazılır");
 });
