@@ -91,6 +91,9 @@ function options(env = process.env) {
     // Əl ilə sonradan göndərmə (video-yeniden.yml, TIKTOK_EL=1; koordinator, 2026-12-01 — sahib: «bütün hesablarda»): yaş, düstur və ara
     // gözlənmir; gündəlik hədd, təkrar, saytın qaydası və yad video yoxlaması qalır.
     el: env.TIKTOK_EL === "1",
+    // «Sonra göndər» (video-sonra.cjs; TIKTOK_SONRA=1 — video-yeniden sonra rejimi): əl ilə göndərmə kimi (yaş, düstur), amma ara
+    // GÖZLƏNİR; tutulubsa element yenidən planlanır.
+    sonra: env.TIKTOK_SONRA === "1",
     // Kommersiya məzmunu açıqlaması: «Your brand» (öz biznesinin reklamı) və «Branded content» (pullu əməkdaşlıq). Videonun
     // JSON-u da verə bilər: brandOrganic / brandedContent: true.
     brandOrganic: env.TIKTOK_BRAND_ORGANIC === "1",
@@ -201,6 +204,7 @@ async function api(f, token, p, body, method = "POST") {
 // bölmələrindədir. VED — az profilininki.
 const { dil, videonunDili, fmt } = require("./video-dil.cjs");
 const VTK = require("./video-tekrar.cjs");
+const VSN = require("./video-sonra.cjs");
 const VED = Object.fromEntries(Object.entries(dil("az").abune).map(([k, v]) => [k, v.ved]));
 const abuneLine = meta => { const D = videonunDili(meta); return fmt(D.tiktok.abune, { ved: (D.abune[meta?.kind] || D.abune.xeber).ved }); };
 // Videonun mətni (post_info.title). TikTok-da keçid basılmır: sayt profilin «bio» hissəsindədir.
@@ -317,6 +321,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   if (env.TIKTOK === "0") { ctx.log("tiktok: söndürülüb (Variables TIKTOK=0)"); return res; }
   if (!env.TIKTOK_CLIENT_KEY || !env.TIKTOK_CLIENT_SECRET) { ctx.log("tiktok: açar yoxdur (TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET) — ötürülür. Qurulum: docs/tiktok.md"); return res; }
   prune(state, now);
+  VSN.temizle(state, now);
   const posted = state.posted;
 
   // Namizədlər (şəbəkəsiz yoxlama).
@@ -361,10 +366,13 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   if (!list.length) return res;
   const pause = state.pause || 0;
   // Əl ilə sınaq (sinaq) fasiləni gözləmir: hesabı gizli edəndən sonra dərhal yoxlamaq olur; adi videolar gözləyir.
-  if (pause > sec && !list[0].m.sinaq) { ctx.log(`tiktok: TikTok həddinə görə fasilə, ${Math.ceil((pause - sec) / 60)} dəq qalıb`); return res; }
+  // «Sonra göndər» (video-sonra.cjs): sahibin elementi (və sonra rejimi) fasilə/hədd/ara səbəbindən ötürüləndə növbəyə yazılır,
+  // video-yeniden aranın boşalacağı vaxta planlanır.
+  const sonra = (sebeb, gozle) => VSN.planla(state, { run: VSN.isOf(env), net: "tiktok", m: { ...list[0].m, id: list[0].id }, sebeb, gozle, env, fetch: f, log: ctx.log, now, hamisi: opt.sonra });
+  if (pause > sec && !list[0].m.sinaq) { ctx.log(`tiktok: TikTok həddinə görə fasilə, ${Math.ceil((pause - sec) / 60)} dəq qalıb`); await sonra("fasilə", Math.ceil((pause - sec) / 60)); return res; }
   const day = live(state, sec), lastAgo = Math.round((sec - (state.last || 0)) / 60), v = list[0];
-  if (day.length >= opt.maxDay) { ctx.log(`tiktok: 24 saatda ${day.length} video getdi (hədd ${opt.maxDay}) — növbəti sonra`); return res; }
-  if (!v.m.sinaq && !opt.el && lastAgo < opt.minGapMin) { ctx.log(`tiktok: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); return res; }
+  if (day.length >= opt.maxDay) { ctx.log(`tiktok: 24 saatda ${day.length} video getdi (hədd ${opt.maxDay}) — növbəti sonra`); await sonra("gündəlik hədd", 60); return res; }
+  if (!v.m.sinaq && (!opt.el || opt.sonra) && lastAgo < opt.minGapMin) { ctx.log(`tiktok: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); await sonra("ara", opt.minGapMin - lastAgo); return res; }
   const scope = String(auth.scope), canPublish = scope.includes("video.publish"), canUpload = scope.includes("video.upload");
   if (opt.mode === "direct" && !canPublish) { ctx.log("tiktok: tokendə video.publish icazəsi yoxdur — yenidən qoşulun (docs/tiktok.md)"); res.failed.push([v.id, "scope"]); return res; }
   if (opt.mode === "inbox" && !canUpload) { ctx.log("tiktok: tokendə video.upload icazəsi yoxdur — yenidən qoşulun (docs/tiktok.md)"); res.failed.push([v.id, "scope"]); return res; }
@@ -519,6 +527,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     res.failed.push([v.id, reason]);
   } else {
     res.posted.push([mode, v.id, st]);
+    VSN.bitdi(state, { run: VSN.isOf(env), net: "tiktok", now });
     // Qaralamada mətn TikTok-a getmir (Upload API-də sahə yoxdur): iş xülasəsində verilir, sahib tətbiqdə yapışdırır.
     if (mode === "inbox") res.caption = caption(v.m);
   }
