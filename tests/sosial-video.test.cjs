@@ -524,7 +524,7 @@ test("sosial-video: the news job starts the video workflow every 3 minutes (2026
   assert.ok(!loop.includes("1800"), "30 dəqiqəlik pəncərədən rəqəm qalmayıb");
   // Dəqiqədə bir yalnız yerli hesab: sorğu (siyahı, dispatch) yalnız pəncərə dəyişəndə, döngüdə başqa sorğu yoxdur.
   assert.equal(loop.match(/gh_t /g).length, 2, "pəncərədə ən çox iki sorğu: siyahı və dispatch");
-  assert.ok(loop.indexOf('if [ "$slot" != "$last" ]; then') < loop.indexOf("gh_t run list") && loop.includes("sleep 60"), "sorğu yalnız yeni pəncərədə");
+  assert.ok(loop.indexOf('if [ "$slot" != "$last" ] && api_icaze 1; then') >= 0 && loop.indexOf('if [ "$slot" != "$last" ] && api_icaze 1; then') < loop.indexOf("gh_t run list") && loop.includes("sleep 60"), "sorğu yalnız yeni pəncərədə");
   assert.ok(loop.includes("gh_t workflow run sosial-video.yml --ref main") && loop.includes('select(.status != "completed"') && loop.includes("--branch main"),
     "yalnız dispatch, main-də gedən iş varsa yox");
   // Dövrə hər saat yenidən başlayır (yaddaşı sıfır): pəncərədə artıq başlamış iş də sayılır (2026-11-23: 04:17 və 04:36).
