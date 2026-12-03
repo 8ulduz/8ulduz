@@ -578,7 +578,8 @@ test("danışığın yazısı: an unsure az/tr answer gets the montage model's s
   assert.ok(logs.some(s => /az 0\.6 əmin deyil, ikinci rəy large-v3-turbo: tr 0\.95, 21 söz/.test(s)), logs.join(" | "));
   assert.equal(VY.xariciDanisiq(y, require("../.github/scripts/video-dil.cjs").dil(), {}), true, "indi tərcümə hazırlanır");
   // Əmin az, xarici dil, keş yoxdur, söndürülüb — ikinci rəy yoxdur.
-  for (const [ad, c, e] of [["əmin az", { ...small, dil_p: 0.9 }, env], ["ingiliscə", { ...small, dil: "en" }, env], ["keş yoxdur", small, {}], ["söndürülüb", small, { ...env, YAZI_IKINCI: "0" }], ["az söz", { ...small, soz: 2 }, env]]) {
+  // (Xarici dil tərcüməyə gedəndə turbo ilə bir də yazılır — tests/tercume-turbo.test.cjs; burada yalnız ikinci rəy ölçülür.)
+  for (const [ad, c, e] of [["əmin az", { ...small, dil_p: 0.9 }, env], ["ingiliscə", { ...small, dil: "en" }, { ...env, YAZI_TERCUME_TURBO: "0" }], ["keş yoxdur", small, {}], ["söndürülüb", small, { ...env, YAZI_IKINCI: "0" }], ["az söz", { ...small, soz: 2 }, env]]) {
     cavablar.length = 0;
     VY.yaz("v.mp4", { env: e, log: () => {}, run: run(() => c) });
     assert.equal(cavablar.length, 1, ad);

@@ -41,11 +41,30 @@ function yaz(file, { env = process.env, log = () => {}, run = spawnSync } = {}) 
   if (env.VIDEO_YAZI === "0") return null;
   if (!qur(log, run)) return null;
   const y = yazBir(file, { env, log, run });
-  if (!ikinciLazim(y, env)) return y;
+  if (!ikinciLazim(y, env)) return turboYaz(file, y, { env, log, run });
   const ik = yazBir(file, { env: { ...env, YAZI_MODEL: IKINCI_REY.model, YAZI_QOVLUQ: env.VIDEO_DINLE_QOVLUQ }, log, run });
-  if (!ik?.audio || !ik.dil) { log(`video: danışığın yazısı — ikinci rəy alınmadı, birinci ilə (${y.dil} ${y.dil_p})`); return y; }
+  if (!ik?.audio || !ik.dil) { log(`video: danışığın yazısı — ikinci rəy alınmadı, birinci ilə (${y.dil} ${y.dil_p})`); return turboYaz(file, y, { env, log, run }); }
   log(`video: danışığın yazısı — ${y.dil} ${y.dil_p} əmin deyil, ikinci rəy ${IKINCI_REY.model}: ${ik.dil} ${ik.dil_p}, ${ik.soz} söz`);
-  return { ...ik, ikinci: { dil: y.dil, dil_p: y.dil_p } };
+  return { ...ik, ikinci: { dil: y.dil, dil_p: y.dil_p }, model: IKINCI_REY.model };
+}
+// Tərcümə olunan danışıq large-v3-turbo ilə (koordinator, 2026-12-03 — Ms. Rachel [26]: «small» «Yes, have a baby» yazdı, large-v3 və
+// large-v3-turbo səsdə «Yes, Habibi» eşidir (0,8); tərcümənin məna qapısı haqlı olaraq rədd etdi, video getmədi). Seçimin yazısı «small»
+// qalır (dil, danışıq var/yox — ucuz); danışıq tərcüməyə gedəcəksə (xariciDanisiq — sahib, kanal, dünya, X, hesab, mənbə klipi) fayl
+// TERCUME_YAZI.model ilə bir də yazılır və hissələr ondan götürülür. Model montajın geri dinləməsinin keşindədir (VIDEO_DINLE_QOVLUQ —
+// «Dinləmə modelinin keşi»; yoxdursa Hugging Face-dən). Alınmasa (vaxt həddi, yaddaş, dil fərqi) «small» yazısı qalır, jurnalda «turbo
+// alınmadı». Söndürmək: YAZI_TERCUME_TURBO=0.
+const TERCUME_YAZI = { model: "large-v3-turbo" };
+function turboYaz(file, y, { env = process.env, log = () => {}, run = spawnSync } = {}) {
+  if (env.YAZI_TERCUME_TURBO === "0" || !y?.audio || y.model === TERCUME_YAZI.model || (env.YAZI_MODEL || "small") === TERCUME_YAZI.model) return y;
+  let D = null;
+  try { D = require("./video-dil.cjs").dil(); } catch { return y; }
+  if (!xariciDanisiq(y, D, env)) return y;
+  const qov = env.VIDEO_DINLE_QOVLUQ && fs.existsSync(env.VIDEO_DINLE_QOVLUQ) ? { YAZI_QOVLUQ: env.VIDEO_DINLE_QOVLUQ } : {};
+  const t0 = Date.now(), tb = yazBir(file, { env: { ...env, YAZI_MODEL: TERCUME_YAZI.model, ...qov }, log, run }), s = Math.round((Date.now() - t0) / 100) / 10;
+  const yox = !tb?.audio ? "yazı alınmadı" : tb.dil !== y.dil ? `dil fərqlidir (${tb.dil})` : !seqmentler(tb).length ? "hissə yoxdur" : "";
+  if (yox) { log(`video: danışığın yazısı — turbo alınmadı (${yox}, ${s} s) — tərcümə small yazısı ilə`); return y; }
+  log(`video: danışığın yazısı — tərcümə üçün ${TERCUME_YAZI.model}: ${tb.soz} söz, ${seqmentler(tb).length} hissə (small: ${y.soz} söz, ${seqmentler(y).length} hissə; +${s} s)`);
+  return { ...tb, model: TERCUME_YAZI.model, small: { soz: y.soz, hisse: seqmentler(y).length } };
 }
 function yazBir(file, { env, log, run }) {
   const t0 = Date.now();
@@ -253,6 +272,6 @@ async function tercumeMena(tr, segs, { title = "", lugat = [], kod = "", env = p
   return { seqmentler: cix(), ehate, title: bas, duzelis: yeni.size };
 }
 
-module.exports = { DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; },
+module.exports = { TERCUME_YAZI, turboYaz, DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; },
   IKINCI_REY, ikinciLazim, TERCUME, xariciDanisiq, seqmentler, tercumeQayda, tercumeBlok, tercumeJson, tercumeYoxla,
   adLugeti, adYoxla, tercumeMena, MENA_PROMPT, YENIDEN_PROMPT, menaPromptOf };
