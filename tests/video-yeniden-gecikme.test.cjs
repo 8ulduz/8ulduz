@@ -12,7 +12,11 @@ test("re-send: the YouTube wait is a job on GitHub (gecikme_deq, 0–240 min); Y
   assert.match(yml, /gecikme_deq:\n\s+description: .*\n\s+type: string\n\s+default: "0"/);
   assert.match(isi("gozle"), /timeout-minutes: 250/);
   assert.match(isi("youtube"), /^  youtube:\n    needs: gozle\n/);
-  assert.doesNotMatch(isi("tiktok"), /needs:/, "TikTok qaralaması gözləmir");
+  // «hamisi»-də TikTok gözləmir: onun gözləməsi (gozle-tiktok) yalnız sebeke: tiktok olanda işləyir — «sonra göndər» TikTok-u ayrıca
+  // planlayır (video-sonra.cjs, 2026-12-03). TikTok YouTube-un gözləməsindən asılı deyil.
+  assert.match(isi("tiktok"), /^  tiktok:\n    needs: gozle-tiktok\n    if: \$\{\{ !cancelled\(\) && github\.ref == 'refs\/heads\/main' && inputs\.sebeke != 'youtube' && needs\.gozle-tiktok\.result != 'failure' \}\}\n/, "TikTok qaralaması «hamisi»-də gözləmir");
+  assert.match(isi("gozle-tiktok"), /if: github\.ref == 'refs\/heads\/main' && inputs\.sebeke == 'tiktok'\n/);
+  assert.doesNotMatch(isi("tiktok"), /needs: gozle\n/);
 });
 
 test("re-send: the wait step accepts only a whole number of minutes up to 240", { skip: spawnSync("bash", ["-c", "true"]).status !== 0 && "bash yoxdur" }, () => {
