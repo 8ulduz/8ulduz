@@ -55,6 +55,7 @@ const VO = require("./video-ortuk.cjs");
 const VSK = require("./video-sekil.cjs");
 const VY = require("./video-yazi.cjs");
 const VDR = require("./video-durum.cjs");
+const VQR = require("./video-qoruyucu.cjs");   // fırlanma, Facebook açarı, köhnə keş (2026-12-03 auditi, boşluq 4)
 const XI = require("./video-x-isti.cjs");
 const VT = require("./video-turkiye.cjs");
 const VB = require("./video-blok.cjs");
@@ -1850,7 +1851,14 @@ async function main() {
     if (r.rol === "artiq") { console.log(`video: növbə — ${r.sebeb}; bu iş heç nə etmir`); output("lazim", "yox"); return; }
     if (r.rol === "el") console.log("video: növbə — əl ilə seçim: növbəni gözləmir, keşə yazmır (nəticə vəziyyət fərqi ilə birləşir)");
     if (r.rol === "gozle") { console.log(`video: növbə — ${r.sebeb}; bu iş quraşdırılır və onun seçimini gözləyir (kor pəncərə yoxdur)`); output("lazim", "var"); return; }
-    if (VDR.canli()) { await VDR.birlesdir({ state, ilk: true }); state.sv = { run: String(process.env.GITHUB_RUN_ID), t: Math.floor(Date.now() / 1000) }; writeState(stateFile, state); }
+    if (VDR.canli()) {
+      await VDR.birlesdir({ state, ilk: true });
+      // Köhnə keş (video-qoruyucu.cjs kohneKes): əvvəlki seçənin keşi yazılmayıbsa bu iş köhnə vəziyyətlə seçmir. rol=artiq — «Xəbər seç»
+      // və «Seçimi saxla» işləmir: köhnə vəziyyət ən təzə keş kimi yazılıb əvvəlki seçənin gecikən keşini örtməsin.
+      const kk = await VQR.kohneKesYoxla({ state });
+      if (kk.kohne) { console.log(`::warning::video: ${kk.sebeb} — bu iş seçmir, xəbər axınının döngüsü az sonra yenə başladır`); output("rol", "artiq"); output("lazim", "yox"); return; }
+      state.sv = { run: String(process.env.GITHUB_RUN_ID), t: Math.floor(Date.now() / 1000) }; writeState(stateFile, state);
+    }
     const { articles } = a1 ? await lent(a1) : { articles: [] };
     output("lazim", vaxtLazim(state, now, process.env, console.log, articles) ? "var" : "yox");
     return;
@@ -1898,6 +1906,13 @@ async function main() {
     // qədərdir — montaj və paylaşım işin vaxt həddinə (90 dəq) sığır.
     const io = istiBudce(istiOptions(process.env), process.env), bas = Date.now(), arxiv = VA.kitabxana(process.env, console.log), MARAQLI = /ötürülür|rədd|Gemini|::warning|::error|seçildi|alınmadı|qəbul olunmadı|QAYNAR|hazırlanır|növbə/;
     const canli = VDR.canli();
+    // Facebook açarı (video-qoruyucu.cjs fbAcar): ölübsə seçim yoxdur — Gemini sərf olunmur, namizəd «getdi» sayılıb itmir. novbe=pozuldu:
+    // «Seçimi saxla» bu işin dəyişməmiş vəziyyətini yazmır. Limit və şəbəkə xətası açarın ölümü deyil — seçim davam edir.
+    if (canli) {
+      const fb = await VQR.fbAcar(process.env);
+      if (fb.hal === "olu") { console.log(`::error::video: ${fb.sebeb} — seçim dayandırıldı (Gemini sərf olunmur, namizəd itmir); açar yenilənəndə özü davam edir`); output("fb", "olu"); output("novbe", "pozuldu"); return; }
+      if (fb.hal === "limit" || fb.hal === "bilinmir") console.log(`video: ${fb.sebeb} — seçim davam edir`);
+    }
     // Gözləyən iş keşdən seçənin yazdığı vəziyyəti oxumalıdır (sv). Başqasıdırsa (keşə yazılmadı, oxunmadı) seçənin seçimini bilmir — eyni
     // video iki dəfə getməsin deyə heç nə etmir; növbəni xəbər axınının döngüsü bərpa edir.
     const secen = String(process.env.VIDEO_SECEN || "");
