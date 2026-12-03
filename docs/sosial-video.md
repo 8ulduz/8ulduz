@@ -2395,6 +2395,14 @@ z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli 
 - **Hansı yollar.** Bütün avtomatik yollar `ortukluSec` (turkiyeRedd) və Gemini-dən əvvəlki ucuz yoxlama ilə yoxlanır. Sahibin növbəsi Türkiyə elementini (`tr: true`) sıra gələnə qədər seçmir, başqa elementi götürür. Sonrakı qapıda sıra rəddi gözləmə sayılır, cəhd sayılmır.
 - **Pay.** Gündəlik hədd (2) qalır, Muş Türkiyə payına sayılır. Əl ilə seçim (`VIDEO_XEBER`) əvvəlki kimi paya da, sıraya da düşmür.
 
+**Eyni kökdən iki feil və örtük tapmasında icazə** (koordinator, 2026-12-03). Muşun ilk paylaşımında (iş 47044873250) iki şey göründü.
+- **Dil səhvi.** Kadr cümləsi «… dayanaraq dayanıb şəkil çəkdirir» FB və IG-yə getdi. Düzəliş:
+  - Dil qapısında yeni sərt sinif `feil` var (`dil-yoxla.cjs feilTekrari`): feili bağlamadan (-araq/-ərək, -ıb, -ınca) dərhal sonra eyni kökdən feil gəlirsə, mətn keçmir. Bir dəfə Gemini-yə düzəlişə gedir.
+  - Kadr cümləsində kod özü bir dəfə düzəldir, ikinci feil qalır («dayanaraq dayanıb» → «dayanıb»). Kadr cümləsinin yoxlaması onu yenə tutur.
+  - Göstərişə «eyni feili təkrarlama» əlavə olundu.
+  - İnkarlı quruluş («qalıb qalmadığı»), defisli təkrar və qısa kök tutulmur. Saytın 4 467 mətnində tutma yoxdur.
+- **Örtük tapması.** Montajdan əvvəlki örtük tapması Decision-dan sahibin icazəsiz keçdi (0,46 ≥ 0,45 — «yoxlanmadı»). İndi `ortukluSec`-in örtük bloku (tapma, montajdan əvvəlki yoxlama, düzəliş) da icazəli elementdə sərhədi elementdən alır. Qapı dəyişmir.
+
 ### Gemini qənaəti (koordinator, 2026-11-30; sahib: «Instagrama çalış 4 video getsin saatda»)
 
 Hədəf gündə 64 videodur (08:00–24:00). Əsas modelin pulsuz payı isə gündə 500 sorğudur.

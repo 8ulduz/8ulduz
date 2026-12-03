@@ -1234,7 +1234,12 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
       const iz = izTap(file, { env: x.sahib ? { ...env, VIDEO_IZ: "0" } : env });
       if (iz) redd = `eyni klip əvvəl rədd edilib (${String(iz.sebeb || "").slice(0, 120)}; iz fərqi ${iz.mesafe} bit) — Gemini soruşulmadı`;
     }
+    // Sahibin icazəli elementi (qadaga.cjs sahibIcazesi; koordinator, 2026-12-03 — Muş, iş 47044873250: örtük tapması Decision-dan
+    // icazəsiz keçdi, 0,46 ≥ 0,45 — «montajdan əvvəl yoxlanmadı»): tapma və montajdan əvvəlki yoxlama da kadr yoxlaması və son qapı kimi
+    // azyaşlı sualının sərhədini elementin özündən alır. Qapı dəyişmir.
+    const oenv = x.sahib && require("./qadaga.cjs").sahibIcazesi(x) ? { ...env, QADAGA_SAHIB_ICAZE: "1" } : env;
     if (!redd && env.VIDEO_ORTUK !== "0") {
+      const env = oenv;   // bu blokda (tapma, montajdan əvvəlki yoxlama, düzəliş) — sahibin icazəsi ilə
       ortukRedd = true;
       // Bütöv klip (sahib/tam, ≤ 90 s — video-menbe.cjs tamKlip): tapma və montajdan əvvəlki yoxlama bütün pəncərəyə baxır.
       let tam = false;
