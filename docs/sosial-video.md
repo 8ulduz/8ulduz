@@ -2384,6 +2384,27 @@ z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli 
 - **Premyer Liqa — kadr sualı.** X kadr sualına bənd əlavə olundu: qol toplusunda hadisə oyunun özüdür.
 - **Premyer Liqa — danışıq.** Elementdə `"danisiq": false` var: səs şərhçinindir. Danışığın yazısı və tərcüməsi işlənmir, ona görə «danışan görünmür» və «Makkann», «qolur» kimi rədd səbəbləri aradan qalxır. Mətn bizim izahımızdır: kadrdakı 9 qol, oyunçuların klubları ilə. İkinci cümlə kadrdandır, səs orijinal qalır.
 
+**Sonra göndər** (koordinator, 2026-12-03; `video-sonra.cjs`). Muş FB və IG-yə getdi, amma YouTube «ritm 96 dəq», TikTok «növbəti 35 dəq sonra» ilə ötürdü, ona görə əl ilə göndərilməli oldu. İndi bu avtomatikdir.
+- **Nə vaxt.** `youtube.cjs` / `tiktok.cjs` sahibin elementini (`video.json sahib`) ritm, ara, gündəlik hədd və ya fasilə səbəbindən ötürür.
+- **Növbə.** Element şəbəkənin öz vəziyyətinə (`.youtube`, `.tiktok` keşi, `state.sg`) yazılır, açar `iş:şəbəkə`-dir.
+- **Planlama.** `video-yeniden.yml` GitHub-da dispatch olunur: `run_id`, `sebeke`, `gecikme_deq` (ritmin boşalmasına qalan vaxt + 2 dəq, ən çox 240), `sonra: true`.
+- **Sonra rejimi** (`YOUTUBE_SONRA` / `TIKTOK_SONRA`). Əl ilə göndərmə kimidir: yaş, atla və düstur yoxdur. Fərqi budur ki, ritm və ara gözlənir.
+  - Arada başqa video yeri tutubsa, element özünü yenidən planlayır.
+  - Boşdursa göndərilir və növbədə «göndərildi» yazılır.
+- **Təkrar yoxdur.**
+  - Eyni `iş:şəbəkə` vaxtı keçməmiş ikinci dəfə planlanmır.
+  - Göndərilən element bir də planlanmır.
+  - Şəbəkənin öz yoxlaması da qalır: `posted[id]`, başlıq, fayl izi, platformanın öz son postları.
+- **Hədlər.** Element ən çox 8 dəfə planlanır və ən çox 60 saat gözləyir — video artefaktı 3 gün saxlanır. Sonra «::warning:: … düşür — koordinatora bildirilməlidir» sətri ilə düşür, sakit itmir.
+- **Facebook/Instagram (audit-sosial f — uğursuz şəbəkəyə ikinci cəhd).** Eyni modul işlənir:
+  - çağırış: `VSN.planla(state, { run, net: "facebook"|"instagram", m, sebeb: "xeta", hamisi: true, pt, cehd, e, … })`;
+  - ritm yoxdur (fbNovbe göndərişin özündədir), gecikmə 15 dəqiqədir;
+  - `pt` (ilk paylaşımın pəncərə jurnalı açarı) və `cehd` (1 və ya 2) video-yeniden-ə ötürülür, 2-dən sonra yazılmır;
+  - eyni cəhd ikinci dəfə planlanmır, ikinci cəhdi birincinin işi özü planlayır;
+  - `video-yeniden.yml`-də `sebeke: facebook|instagram`, `pt`, `cehd` girişləri var. FB/IG işinin özü (`sosial-video.cjs tekrar`) audit-sosial-ın #649-undadır.
+- **İcazə.** youtube/tiktok işlərinə və onları çağıran sosial-video işlərinə `actions: write` verilib — dispatch üçün.
+- **Söndürmək:** `VIDEO_SONRA=0`.
+
 **Sahibin icazəsi: Muş və Qarlı küçə** (sahib, 2026-12-03: «uşaq niyə buraxılmır?»). Hər ikisi Decision-un azyaşlı sualında 0,46–0,50 bal alıb rədd olunmuşdu (sərhəd 0,45). Səhnələr zərərsizdir: avtosalonun qarşısında ailə şəkil çəkdirir, insanlar qartopu oynayır.
 - **Sərhəd.** `video-sahib.json`-da `"sahibIcaze": true` olan elementdə Decision-un azyaşlı sərhədi 0,60-dır (`qadaga.cjs SAHIB_USAQ_HEDD`). Bu, kadr yoxlamasında (`xHazirla` → `QADAGA_SAHIB_ICAZE=1`) və son qapıda keçərlidir; son qapı elementi faylın özündən oxuyur (`sahibIcazesi`).
 - **Dəyişməyənlər.** 0,60-dan yuxarı bal yenə rədd olunur. Çılpaqlıq həddi eynidir. Gemini-nin kadr hökmü (`usaq_zorakiliq`, `cilpaq`, `qan`) eynidir. Avtomatik seçimdə qapı əvvəlki kimidir.
