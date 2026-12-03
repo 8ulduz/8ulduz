@@ -89,20 +89,25 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
   }
   const listed = await models(key, f);
   const order = [...new Set([env.GEMINI_MODEL, ...(listed.length ? listed : FALLBACK_MODELS)].filter(Boolean))].slice(0, 6);
+  // Qeyri-vacib iş (gemini-say.cjs qeyriVacibAcar; koordinator, 2026-12-03): hər açar öz tutumu ilə — açar 1-in 80%-i, açar 2-nin 50%-i.
+  // Seçilən açardan başqasına keçmir (429-da da): payı yalnız öz açarındandır.
+  let qAcar = 0;
   if (say && env.GEMINI_QEYRI_VACIB === "1") {
-    const dolu = GS.doludur(order, { env });
-    if (dolu) { log(`video: Gemini çağırılmır (qeyri-vacib iş) — ${dolu}`); return null; }
+    const q = GS.qeyriVacibAcar(order, { env });
+    if (q.yox) { log(`video: Gemini çağırılmır (qeyri-vacib iş) — ${q.yox}`); return null; }
+    qAcar = q.acar;
+    if (qAcar === 2) log("video: qeyri-vacib iş — açar 1-in payı dolub, açar 2 ilə (onun ən çox 50%-i)");
   }
   const body = JSON.stringify({ contents: [{ role: "user", parts: Array.isArray(prompt) ? prompt : [{ text: prompt }] }],
     generationConfig: { temperature: 0.3, maxOutputTokens: 8000, responseMimeType: "application/json" } });
   const tried = [];
   // İkinci açar (gemini-say.cjs acarlar; sahib, 2026-12-03): yalnız birinci açar bu model üçün 429 «günlük limit» veribsə (indi və ya
   // dəftərdə) — ayrı say, ayrı «bitib». Secret yoxdursa siyahıda bir açar var, davranış əvvəlki kimidir.
-  const acarList = GS ? GS.acarlar(key, env) : [{ key, n: 1 }];
+  const acarList = (GS ? GS.acarlar(key, env) : [{ key, n: 1 }]).filter(a => !qAcar || a.n === qAcar);
   const adi = (model, n) => (GS ? GS.acarAdi(model, n) : n === 2 ? `${model} (açar 2)` : model);
   for (const model of order) for (const { key: kAcar, n: nAcar } of acarList) {
     const ad = adi(model, nAcar);
-    if (nAcar === 2 && !tried.some(t => t.startsWith(`${model}: 429 günlük limit`) || t === `${model}: günlük limit bitib (dəftər)`)) continue;
+    if (nAcar === 2 && qAcar !== 2 && !tried.some(t => t.startsWith(`${model}: 429 günlük limit`) || t === `${model}: günlük limit bitib (dəftər)`)) continue;
     if (say && GS.bitib(ad, { env })) { tried.push(`${ad}: günlük limit bitib (dəftər)`); continue; }
     // Ehtiyat lite model (əsas lite bu çağırışda cavab vermədi — limit, 429, 5xx): 503-də daha çox təkrar (koordinator, 2026-12-02 — kvota
     // tədbiri 6). Ölçü (iş 46918387190, 16:00 UTC, gemini-3.1-flash-lite-a 24 sorğu, hədd 300 s): 3 uğurlu (9–49 s), 20 dəfə 503 «high

@@ -2366,6 +2366,12 @@ z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli 
   - **Temp və qeyri-vacib iş.** Hər ikisi yalnız lite modelləri sayır (`cemi(d, /lite/)`): videonun bağlandığı kvota onlarındır. Flash modellərinin ayrıca limitini X yazıçısı bitirir.
   - **X yazıçısı (`x_yazici.py`) və son dəqiqənin ehtiyat modeli.** Sorğularını və bitən modelləri öz dəftərinə yazırlar (gemini-say formatı, `GEMINI_SAY_FAYL`). İş axını bunu `video-durum.cjs defter-ferq` ilə «video-durum» fərqinə çevirir, növbəti video seçən birləşdirir (`birlesdir`). Video keşinə yazılmır, çünki seçənin vəziyyətini üstələyərdi.
 - **İkinci açarla temp** (koordinator, 2026-12-03 — Bakı 08:00-dan sonra video getmədi). Pay iki açarla 880-dir. Hər açarın lite sərfi öz limitindən (500) çox sayılmır: açar 1-in bitmiş iki lite modeli 1 000 yox, 500 sayılır. Yoxsa açar 2 təzə olsa da dünya/X və hesab videosu səhərə qədər gözləyirdi. İkinci açar yoxdursa qayda əvvəlki kimidir.
+- **Qeyri-vacib iş hər açarın öz tutumu ilə** (koordinator, 2026-12-03; `gemini-say.cjs qeyriVacibAcar`). Muşun önizləməsi «kvota günündə 1047 sorğu (tutum ~1000, hədd 80%)» ilə dayanmışdı: tutum bir açarınkı idi, sayğac isə açar 2-nin sərfini də toplayırdı. İndi:
+  - qeyri-vacib iş (önizləmə, arxiv, lüğət, ölçü) əvvəl açar 1-i tutumunun 80%-inə qədər işlədir;
+  - açar 1-in payı dolubsa açar 2-ni yalnız tutumunun 50%-inə qədər işlədir — açar 2 əsas video yolunun ehtiyatıdır;
+  - çağırış seçilən açardan başqasına keçmir, 429-da da;
+  - əsas (vacib) yol dəyişmir;
+  - ikinci açar yoxdursa qayda və mətn əvvəlki kimidir.
 - Söndürmək: `VIDEO_TEMP=0`.
 
 **Dayandırılan seçən** (koordinator, 2026-12-03). Seçən iş «Xəbər seç» addımında dayandırılıbsa və ya düşübsə, heç nə paylaşmayıb: «Paylaş» seçimin uğurundan asılıdır. «Seçimi saxla» isə əvvəlki vəziyyət faylını saxlayır. Onu gözləyən iş keşdə seçənin vəziyyətini tapmasa belə seçir (`video-durum.cjs secenDusdu`); jurnalda «seçən iş … seçim addımında dayandırılıb, heç nə paylaşmayıb» sətri olur. 03.12-də sahib ilişən 47025898539-u 04:27-də dayandırdı, gözləyən 47032071331 isə «vəziyyəti yoxdur» deyib heç nə etmədi — səhər dövrəsi itdi. Seçən seçibsə (addım uğurlu) köhnə qoruyucu qalır: vəziyyət onunku deyilsə gözləyən heç nə etmir.
