@@ -2402,6 +2402,9 @@ z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli 
   - Göstərişə «eyni feili təkrarlama» əlavə olundu.
   - İnkarlı quruluş («qalıb qalmadığı»), defisli təkrar və qısa kök tutulmur. Saytın 4 467 mətnində tutma yoxdur.
 - **Örtük tapması.** Montajdan əvvəlki örtük tapması Decision-dan sahibin icazəsiz keçdi (0,46 ≥ 0,45 — «yoxlanmadı»). İndi `ortukluSec`-in örtük bloku (tapma, montajdan əvvəlki yoxlama, düzəliş) da icazəli elementdə sərhədi elementdən alır. Qapı dəyişmir.
+- **Sahibin təsdiqlənmiş kadr cümləsi** (`video-sahib.json «kadrCumle»`). Elementdə bu sahə varsa, `xKadrYoxla` Gemini-nin cümləsinin yerinə onu götürür. Yoxlaması eynidir (`kadrCumleYoxla`, dil qapısı, kadr hökmü), `xeber.json`-a ayrıca sahə yazılmır.
+  - Muş: «Ailə avtosalonun qarşısında maşınların əhatəsində dayanıb şəkil çəkdirir.»
+  - YouTube/TikTok nüsxəsi belə hazırlanır: əvvəl önizləmə (sosial-video, `paylas: false`, `tur: x`, `xeber: 2127752929318993967`), sonra onun iş nömrəsi ilə `video-yeniden`. FB və IG-yə ikinci dəfə getmir.
 
 ### Gemini qənaəti (koordinator, 2026-11-30; sahib: «Instagrama çalış 4 video getsin saatda»)
 
