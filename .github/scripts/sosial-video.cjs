@@ -177,7 +177,7 @@ function kvotaTemp(now, env = process.env) {
   if (env.VIDEO_TEMP === "0" || !env.GEMINI_SAY_FAYL || !GS) return null;
   let d;
   try { d = GS.oxu(env, now); } catch { return null; }
-  const B = num(env.VIDEO_TEMP_GUN, 440), used = GS.cemi(d);
+  const B = num(env.VIDEO_TEMP_GUN, env.GEMINI_API_KEY_2 ? 880 : 440), used = GS.cemi(d, /lite/);   // bağlayan kvota lite modellərinindir (flash-ları X yazıçısı bitirir — ayrı limit)
   const [from, to] = String(env.VIDEO_SAAT || "8-23").split("-").map(Number);
   const la = new Date(new Date(now).toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
   const bas = now - ((la.getHours() * 60 + la.getMinutes()) * 60 + la.getSeconds()) * 1000 - la.getMilliseconds();
