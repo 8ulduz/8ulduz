@@ -567,6 +567,9 @@ async function main() {
   if (cmd === "unut") {
     // Döngü: dispatch alınmayan namizəd yaddaşdan çıxır (növbəti yoxlama yenə cəhd edir).
     const mem = readJson(a, {});
+    // «sil:<nömrə>» (2026-12-03): silmə dispatch-i alınmayıbsa «göndərilib» işarəsi (mem.x) götürülür — saytdan çıxan xəbərin kartı növbəti
+    // yoxlamada yenə silinməyə göndərilir (əvvəl bir dəfə idi: dispatch düşsə kart hesablarda qalırdı).
+    if (String(b).startsWith("sil:")) { if (mem.x) { delete mem.x[String(b).slice(4)]; fs.writeFileSync(a, JSON.stringify(mem)); } return; }
     if (mem.s) { for (const id of mem.d?.[b]?.ids || [b]) delete mem.s[id]; delete mem.d?.[b]; fs.writeFileSync(a, JSON.stringify(mem)); }
     return;
   }

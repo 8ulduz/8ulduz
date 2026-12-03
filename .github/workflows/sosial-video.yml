@@ -74,8 +74,10 @@ on:
       - tests/fixtures/ortuk-aktyor/**
       - tests/fixtures/ortuk-proyektor/**
       - .github/scripts/sosial-video.cjs
+      - .github/scripts/video-qoruyucu.cjs
       - .github/scripts/video-blok.cjs
       - .github/scripts/paylasim-nezaret.cjs
+      - .github/scripts/saglamliq.cjs
       - .github/scripts/youtube.cjs
       - .github/scripts/video-tekrar.cjs
       - .github/scripts/video-sonra.cjs
@@ -149,6 +151,7 @@ jobs:
             .github/scripts/sosial-video.cjs
             .github/scripts/video-blok.cjs
             .github/scripts/paylasim-nezaret.cjs
+            .github/scripts/saglamliq.cjs
             .github/scripts/youtube.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-sonra.cjs
@@ -174,6 +177,7 @@ jobs:
             .github/scripts/video_yazi.py
             .github/scripts/gemini-say.cjs
             .github/scripts/video-durum.cjs
+            .github/scripts/video-qoruyucu.cjs
             .github/scripts/video-x-isti.cjs
             .github/x-isti-hesablar.json
             .github/scripts/video-turkiye.cjs
@@ -802,6 +806,9 @@ jobs:
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}   # seçimdəki kimi (yoxsa paylaşma v27.0-da qalır)
           # Nəzarətçinin blokları paylaşmadan dərhal əvvəl təzə oxunur (video-blok.cjs).
           VIDEO_BLOK: '1'
+          # Uğursuz şəbəkəyə ikinci cəhd (koordinator, 2026-12-03 — f): «sonra göndər» modulu (video-sonra.cjs) video-yeniden.yml-i həmin
+          # şəbəkə üçün 15 dəqiqə sonra dispatch edir (ən çox 2 cəhd; fbNovbe ötürməsi, məhdudiyyət cavabı, görünməyən dərc — yox). VIDEO_SONRA=0 söndürür.
+          VIDEO_SONRA: ${{ vars.VIDEO_SONRA }}
           GH_TOKEN: ${{ github.token }}
         run: node .github/scripts/sosial-video.cjs paylas video-out
       # Paylaşım nəzarətçisi (paylasim-nezaret.yml) paylaşımdan dərhal sonra: hesablara çıxan postları platformanın özündən yoxlayır.
@@ -885,7 +892,7 @@ jobs:
     needs: video
     # actions: write — tiktok.yml «sonra göndər» (video-sonra.cjs): sahibin elementi ritm/ara səbəbindən ötürüləndə video-yeniden dispatch olunur.
     permissions:
-      contents: read
+      contents: write   # yalnız tiktok.yml-in sirrsiz «veziyyet» işi üçün: token zənciri «tiktok-veziyyet» budağına (boşluq 6); paylaşan iş oxuyur
       actions: write
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.video.outputs.paylas == '1' && needs.video.outputs.yoxlandi == '1' && needs.video.outputs.blok != '1' }}
     uses: ./.github/workflows/tiktok.yml

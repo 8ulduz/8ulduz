@@ -167,6 +167,9 @@ async function novbeYarat({ env = process.env, fetch: f = globalThis.fetch, log 
     const runs = (await api(env, f, `/actions/workflows/${WF}/runs?branch=main&per_page=100`))?.workflow_runs || [];
     if (!runs.some(r => Number(r.id) === me && ACIQ.has(String(r.status || "")))) { log(`video: növbə — ${KOHNE}; növbəti iş başladılmır`); return false; }
     if (runs.some(r => Number(r.id) > me && ACIQ.has(String(r.status || "")) && r.event !== "pull_request")) { log("video: növbə — növbəti iş artıq var"); return false; }
+    // Fırlanma (video-qoruyucu.cjs; 2026-12-02 insidenti: 15 dəqiqədə 28 iş): çox iş yaranıbsa zənciri xəbər axınının döngüsü bərpa edir.
+    const fr = require("./video-qoruyucu.cjs").firlanma(runs, Date.now(), { max: num(env.VIDEO_FIRLANMA, require("./video-qoruyucu.cjs").FIRLANMA.max) });
+    if (fr.coxdur) { log(`::warning::video: növbə — son ${fr.pencereS / 60} dəqiqədə ${fr.say} video işi yaranıb (hədd ${fr.max}): fırlanma, növbəti iş başladılmır — xəbər axınının döngüsü yoxlayacaq`); return false; }
     await api(env, f, `/actions/workflows/${WF}/dispatches`, { method: "POST", body: { ref: "main" } });
     log("video: növbə — növbəti iş başladıldı (quraşdırılıb bu işin seçimini gözləyəcək)");
     return true;
@@ -283,7 +286,17 @@ async function birlesdir({ state, env = process.env, fetch: f = globalThis.fetch
   let say = 0;
   try {
     const me = String(env.GITHUB_RUN_ID), fr = (state.fr ||= {});
-    const list = ((await api(env, f, `/actions/artifacts?name=${ARTEFAKT}&per_page=30`))?.artifacts || [])
+    // Səhifələrlə (2026-12-03 auditi, boşluq 4): əvvəl yalnız son 30 artefakt oxunurdu. Video, X yazıçısı (20 dəqiqədən bir) və son dəqiqə
+    // eyni adla yazır — gecə seçən olmayanda 30-dan çox birləşdirilməmiş fərq yığılır, köhnələri heç oxunmurdu (gedən video unudulurdu).
+    // Siyahı yenidən köhnəyədir: səhifələr artıq birləşdirilmiş fərqə (fr) və ya 2 gündən köhnəyə çatanda dayanır, ən çoxu 5. Adi halda
+    // (seçən dəqiqədə bir birləşdirir) bu bir sorğudur, dəyişməyibsə ETag ilə pulsuz; yalnız uzun boşluqdan sonra bir neçə səhifə.
+    const hamisi = [];
+    for (let s = 1; s <= 5; s++) {
+      const page = (await api(env, f, `/actions/artifacts?name=${ARTEFAKT}&per_page=100${s > 1 ? `&page=${s}` : ""}`))?.artifacts || [];
+      hamisi.push(...page);
+      if (page.length < 100 || page.some(a => fr[a.workflow_run?.id] || now - Date.parse(a.created_at) >= 2 * 86400e3)) break;
+    }
+    const list = hamisi
       .filter(a => !a.expired && a.workflow_run?.id && String(a.workflow_run.id) !== me && !fr[a.workflow_run.id] && now - Date.parse(a.created_at) < 2 * 86400e3)
       .sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
     for (const a of list) {

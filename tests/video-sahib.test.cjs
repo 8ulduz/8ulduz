@@ -194,7 +194,7 @@ test("owner's picks are whole clips: tam: true in xeber.json, speech transcribed
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tam-")), arg = [];
   const kadrlar = (f, o) => { arg.push(o); return []; };
   const x = { metn: "paylasim", text: "Bir. İki.", gorunti: true, kadrCumle: true, tam: true, menbeVideo: { file: "menbe.mp4" } };
-  assert.deepEqual(await VD.xKadrYoxla(x, { dir, env: { GEMINI_API_KEY: "g" }, log: () => {}, deps: { kadrlar } }), { kecdi: "kadr yoxdur" });
+  assert.deepEqual(await VD.xKadrYoxla(x, { dir, env: { GEMINI_API_KEY: "g" }, log: () => {}, deps: { kadrlar } }), { gec: "kadr yoxdur" });
   await VD.xKadrYoxla({ ...x, tam: undefined }, { dir, env: { GEMINI_API_KEY: "g" }, log: () => {}, deps: { kadrlar } });
   assert.deepEqual(arg, [{ tam: true }, undefined]);
   // Danışığın yazısı və tərcümə pəncərəsi: yaz YAZI_SANIYE = pəncərə; 59 s-dən sonrakı hissə də tərcüməyə düşür.
@@ -265,7 +265,7 @@ test("re-post: video-yeniden.yml takes another run's finished video; YOUTUBE_EL/
   const wf = fs.readFileSync(path.join(root, ".github", "workflows", "video-yeniden.yml"), "utf8");
   assert.match(wf, /workflow_dispatch:/); assert.doesNotMatch(wf, /schedule:|pull_request:/, "yalnız əl ilə");
   assert.match(wf, /actions: read/);
-  assert.equal(wf.split("run-id: ${{ inputs.run_id }}").length, 3);
+  assert.equal(wf.split("run-id: ${{ inputs.run_id }}").length, 4, "youtube, tiktok və FB/IG (meta — uğursuz şəbəkəyə ikinci cəhd) işləri");
   assert.match(wf, /YOUTUBE_EL: '1'/); assert.match(wf, /TIKTOK_EL: '1'/);
   assert.match(wf, /group: youtube\n/); assert.match(wf, /group: tiktok\n/);
 });

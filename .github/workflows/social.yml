@@ -65,6 +65,15 @@ jobs:
           restore-keys: social-state-
       # «Son dəqiqə» kartı (son-deqiqe.yml) ilə paylaşılmış hadisə link postu kimi ikinci dəfə getməsin: kartın xəbərləri (24 saat)
       # Facebook, Telegram, Instagram siyahısına «paylaşılıb» yazılır. Düşsə də paylaşma davam edir.
+      # Siyahı keşdən kənarda da (2026-12-03 auditi, boşluq 6): «social-veziyyet» budağı — şifrəli paket (açar TELEGRAM_BOT_TOKEN-dən;
+      # Telegram kanalının nömrəsi açıq repoda görünmür), budağa sirrsiz «veziyyet» işi yazır (veziyyet-yaz.yml). Bərpa budaqla keşdən
+      # təzəsini götürür: keş itsə (dolub silinib, GitHub insidenti) siyahı itmir — seedCold-a (bu dövrədə heç nə paylaşılmır) düşülmür.
+      - name: Paylaşılanların siyahısı (budaq)
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ACAR_ENV: TELEGRAM_BOT_TOKEN
+        run: node .github/scripts/veziyyet.cjs berpa social .social/posted.json social-veziyyet
       - name: Son dəqiqə kartları (təkrar olmasın)
         continue-on-error: true
         run: |
@@ -131,6 +140,23 @@ jobs:
           path: .social
           key: social-state-${{ github.run_id }}
       # 8ulduz.az/ig/ səhifəsinin siyahısı (social.cjs igGrid): yalnız Instagram qoşulu olanda yaranır; açar faylda yoxdur.
+      # Paket: təsdiqdən keçməsə (siyahı birdən boşaldı, fayl pozulub) yaranmır — budaqdakı əvvəlki siyahı qalır.
+      - name: Siyahının paketi (şifrəli)
+        if: ${{ always() && hashFiles('.social/posted.json') != '' }}
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ACAR_ENV: TELEGRAM_BOT_TOKEN
+        run: node .github/scripts/veziyyet.cjs ixrac social .social/posted.json veziyyet-out social-veziyyet
+      - name: Paketi ötür
+        if: ${{ always() && hashFiles('veziyyet-out/social.json') != '' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: veziyyet-social
+          path: veziyyet-out/social.json
+          retention-days: 1
+          overwrite: true
       - name: Instagram siyahısı
         if: ${{ !cancelled() && hashFiles('ig-out/ig.json') != '' }}
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
@@ -209,3 +235,14 @@ jobs:
           VIDEO_SAAT: ${{ vars.VIDEO_SAAT }}
           VIDEO_GUNDE: ${{ vars.VIDEO_GUNDE }}
         run: node .github/scripts/sosial-video.cjs qaynar data/news.json
+
+  # Siyahını «social-veziyyet» budağına yazır: sirrsiz, yazma icazəsi yalnız bu işdədir (veziyyet-yaz.yml; boşluq 6).
+  veziyyet:
+    needs: post
+    if: ${{ always() && needs.post.result != 'skipped' }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/veziyyet-yaz.yml
+    with:
+      ad: social
+      budaq: social-veziyyet

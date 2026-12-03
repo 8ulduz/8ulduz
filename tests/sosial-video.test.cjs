@@ -484,11 +484,13 @@ test("sosial-video: Instagram Reels — resumable upload, waits for FINISHED, ca
   assert.equal(konteyner(m7), 4);
   assert.equal(dercId(m7), "558");
   const m6 = meta({ fail: { igUpload: 4 } });
-  assert.deepEqual(await igRun(m6), { posted: [], failed: ["instagram"] });
+  const r6 = await igRun(m6);
+  assert.deepEqual([r6.posted, r6.failed, r6.tekrarla], [[], ["instagram"], ["instagram"]], "yüklənmədi — 15 dəq sonra təkrar (video-sonra.cjs → video-yeniden.yml)");
   assert.equal(yukleme(m6), 4, "ən çox dörd cəhd");
   assert.ok(!m6.calls.some(c => /media_publish$/.test(c.url)), "yüklənməmiş konteyner dərc olunmur");
   const m9 = meta({ fail: { igUpload: 2 } });
-  assert.deepEqual(await igRun(m9, [], { VIDEO_IG_CEHD: "2" }), { posted: [], failed: ["instagram"] });
+  const r9 = await igRun(m9, [], { VIDEO_IG_CEHD: "2" });
+  assert.deepEqual([r9.posted, r9.failed, r9.tekrarla], [[], ["instagram"], ["instagram"]]);
   assert.equal(yukleme(m9), 2, "VIDEO_IG_CEHD cəhd sayını dəyişir");
   // Server vaxt həddindən sonra emalı bitirib: köhnə konteyner FINISHED — yenidən yüklənmir, o dərc olunur.
   const m8 = meta({ fail: { igUpload: 1, igGec: true } }), logs8 = [];
@@ -504,7 +506,7 @@ test("sosial-video: Instagram Reels — resumable upload, waits for FINISHED, ca
 test("sosial-video: one network failing does not stop the other; tokens never reach the log; no key — no network", async () => {
   const { dir } = readyDir(), { f } = meta({ fail: { fbStart: true } }), logs = [];
   const r = await SV.paylas({ dir, env: ENV, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: f, log: s => logs.push(s) });
-  assert.deepEqual(r, { posted: ["instagram"], failed: ["facebook"] });
+  assert.deepEqual([r.posted, r.failed, r.tekrarla], [["instagram"], ["facebook"], ["facebook"]]);
   assert.ok(logs.some(s => /facebook: video alınmadı — başlanğıc: .*no permission \*\*\*/.test(s)), logs.join("\n"));
   assert.ok(!logs.join("\n").includes("PAGEtoken123456") && !logs.join("\n").includes("EAAuserTOKEN123456"));
   assert.deepEqual(SV.networks({}), []);
@@ -524,7 +526,7 @@ test("sosial-video: the news job starts the video workflow every 3 minutes (2026
   assert.ok(!loop.includes("1800"), "30 dəqiqəlik pəncərədən rəqəm qalmayıb");
   // Dəqiqədə bir yalnız yerli hesab: sorğu (siyahı, dispatch) yalnız pəncərə dəyişəndə, döngüdə başqa sorğu yoxdur.
   assert.equal(loop.match(/gh_t /g).length, 2, "pəncərədə ən çox iki sorğu: siyahı və dispatch");
-  assert.ok(loop.indexOf('if [ "$slot" != "$last" ]; then') < loop.indexOf("gh_t run list") && loop.includes("sleep 60"), "sorğu yalnız yeni pəncərədə");
+  assert.ok(loop.indexOf('if [ "$slot" != "$last" ] && api_icaze 1; then') >= 0 && loop.indexOf('if [ "$slot" != "$last" ] && api_icaze 1; then') < loop.indexOf("gh_t run list") && loop.includes("sleep 60"), "sorğu yalnız yeni pəncərədə");
   assert.ok(loop.includes("gh_t workflow run sosial-video.yml --ref main") && loop.includes('select(.status != "completed"') && loop.includes("--branch main"),
     "yalnız dispatch, main-də gedən iş varsa yox");
   // Dövrə hər saat yenidən başlayır (yaddaşı sıfır): pəncərədə artıq başlamış iş də sayılır (2026-11-23: 04:17 və 04:36).
@@ -537,7 +539,12 @@ test("sosial-video: the news job starts the video workflow every 3 minutes (2026
 test("sosial-video.yml: separate, read-only workflow; secrets only in the posting step; PR runs render a sample and never post", () => {
   const wf = read(".github/workflows/sosial-video.yml");
   assert.match(wf, /^permissions:\n  contents: read$/m);
-  assert.ok(!/contents: write|git push|pages: write/.test(wf), "repoya və sayta yazmır");
+  // Yeganə istisna (2026-12-03 auditi, boşluq 6): TikTok çağırışı — tiktok.yml-in sirrsiz «veziyyet» işi token zəncirini şifrəli paket kimi
+  // yalnız «tiktok-veziyyet» budağına yazır; icazəni çağıran iş verir. Video işi və digərləri yalnız oxuyur, git push yoxdur.
+  const jobs = wf.slice(wf.indexOf("\njobs:\n")).split(/\n  (?=[a-z_-]+:\n)/).slice(1);
+  const yazan = jobs.filter(j => /contents: write/.test(j));
+  assert.ok(yazan.length === 1 && /^tiktok:\n/.test(yazan[0]) && yazan[0].includes("uses: ./.github/workflows/tiktok.yml"), "yalnız TikTok çağırışı");
+  assert.ok(!/git push|pages: write/.test(wf), "repoya və sayta yazmır");
   // Açar: «Paylaş» addımında; seçimdə əvvəl yalnız var/yox (VIDEO_ACAR). 2026-11-27-dən seçim addımı açarın özünü də alır — Instagram
   // Business Discovery (kanal videoları, video-kanal.cjs) bizim açarsız işləmir; PR-da (nümunə) verilmir, başqa heç bir addıma getmir.
   assert.equal(wf.match(/secrets\.FB_PAGE_TOKEN/g).length, 3, "açar: VIDEO_ACAR (var/yox), «Xəbər seç» (Business Discovery) və «Paylaş»");
@@ -930,7 +937,8 @@ test("sosial-video: the posted line carries the platform id and link; video.json
   // Görünmür: dərc cavabı nömrə verdi, amma son medialarda yoxdur — alınmadı, saatlıq saya düşmür.
   const { dir: d2 } = readyDir(), logs2 = [], st2 = SV.readState("/yoxdur", NOW);
   const r2 = await SV.paylas({ dir: d2, env: { ...ENV, VIDEO_FACEBOOK: "0", VIDEO_IG_GORUN_S: "0", VIDEO_IG_GORUN_MS: "1" }, now: NOW, state: st2, fetch: meta({ fail: { igGorunmur: true } }).f, log: s => logs2.push(s) });
-  assert.deepEqual(r2, { posted: [], failed: ["instagram"] });
+  // Dərc qəbul olunub, post görünmür: avtomatik təkrar yoxdur (gec görünsə ikinci nüsxə olardı).
+  assert.deepEqual([r2.posted, r2.failed, r2.tekrarla], [[], ["instagram"], undefined]);
   assert.ok(logs2.some(s => /^instagram: video alınmadı — dərc cavabı media nömrəsi verdi \(IG1\), amma post hesabın son mediaları arasında görünmür/.test(s)), logs2.join("\n"));
   assert.ok(!st2.instagram?.[x.id]);
 });

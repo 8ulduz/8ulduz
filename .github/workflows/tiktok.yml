@@ -87,6 +87,7 @@ jobs:
           fetch-depth: 1
           sparse-checkout: |
             .github/scripts/tiktok.cjs
+            .github/scripts/veziyyet.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-sonra.cjs
             .github/scripts/video-dil.cjs
@@ -103,6 +104,15 @@ jobs:
           path: .tiktok
           key: tiktok-state-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: tiktok-state-
+      # Token zənciri keşdən kənarda da (2026-12-03 auditi, boşluq 6): «tiktok-veziyyet» budağı, şifrəli (açar TIKTOK_CLIENT_SECRET-dən).
+      # Yeniləmə hər dəfə yeni refresh token verir: keş itsəydi köhnə token işləməz, sahib TikTok-u yenidən qoşmalı olardı. Bərpa
+      # budaqla keşdən təzəsini götürür (veziyyet.cjs); budaq oxunmasa keş qalır.
+      - name: Token və paylaşılanlar (budaq)
+        continue-on-error: true
+        env:
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          ACAR_ENV: TIKTOK_CLIENT_SECRET
+        run: node .github/scripts/veziyyet.cjs berpa tiktok .tiktok/state.json tiktok-veziyyet
       # Kod env-ə qoyulmur (addımın env siyahısı jurnalda görünür): skript onu hadisə faylından oxuyur və gizlədir.
       - name: Qoşul
         if: github.event_name == 'workflow_dispatch' && inputs.kod != ''
@@ -151,3 +161,32 @@ jobs:
         with:
           path: .tiktok
           key: tiktok-state-${{ github.run_id }}-${{ github.run_attempt }}
+      # Paket: təsdiqdən keçməsə (budaqda token var idi, indi yoxdur; fayl pozulub) yaranmır — budaqdakı əvvəlki zəncir qalır.
+      - name: Tokenin paketi (şifrəli)
+        if: ${{ always() && hashFiles('.tiktok/state.json') != '' }}
+        continue-on-error: true
+        env:
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          ACAR_ENV: TIKTOK_CLIENT_SECRET
+        run: node .github/scripts/veziyyet.cjs ixrac tiktok .tiktok/state.json veziyyet-out tiktok-veziyyet
+      - name: Paketi ötür
+        if: ${{ always() && hashFiles('veziyyet-out/tiktok.json') != '' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: veziyyet-tiktok
+          path: veziyyet-out/tiktok.json
+          retention-days: 1
+          overwrite: true
+
+  # Token zəncirini «tiktok-veziyyet» budağına yazır: sirrsiz, yazma icazəsi yalnız bu işdədir (veziyyet-yaz.yml). sosial-video.yml-dən
+  # çağırılanda icazəni oradakı «tiktok» işi verir.
+  veziyyet:
+    needs: post
+    if: ${{ always() && needs.post.result != 'skipped' }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/veziyyet-yaz.yml
+    with:
+      ad: tiktok
+      budaq: tiktok-veziyyet

@@ -200,6 +200,30 @@ function futbolSay(state, now) {
   return L;
 }
 
+// Uğursuz paylaşım şəbəkə üzrə (koordinator, 2026-12-03), son 24 saat: pəncərə jurnalının x-i (ilk cəhddə xəta ilə alınmayan şəbəkə;
+// Facebook növbəsinin ötürməsi xəta deyil, buraya düşmür) və təkrar cəhdin nəticəsi (tk — video-yeniden.yml FB/IG işi, video-sonra.cjs planlayır; ən çox 2 cəhd).
+function ugursuzSay(state, now) {
+  const sec = now / 1000, by = {};
+  for (const [k, o] of Object.entries(state.pn || {})) {
+    if (sec - Number(k) >= 86400 || !Array.isArray(o?.x)) continue;
+    for (const net of o.x) {
+      const b = (by[net] ||= { x: 0, ok: 0, yox: 0, otur: 0, cehdsiz: 0, sebeb: {} }), tk = o.tk?.[net];
+      b.x++;
+      if (!tk) b.cehdsiz++; else if (tk.ok) b.ok++; else if (tk.s) b.otur++; else b.yox++;
+      const e = String(tk?.e || o.xe?.[net] || "səbəb yazılmayıb").replace(/\|/g, "/").replace(/\s+/g, " ").slice(0, 70);
+      if (!tk?.ok && !tk?.s) b.sebeb[e] = (b.sebeb[e] || 0) + 1;   // alınan və ötürülən səbəbə düşmür
+    }
+  }
+  const L = ["### Uğursuz paylaşım şəbəkə üzrə (son 24 saat)", "", "İlk cəhddə xəta ilə alınmayan şəbəkə; 15 dəqiqə sonra avtomatik təkrar (ən çox 2 dəfə). Facebook növbəsinin ötürməsi və məhdudiyyət cavabı təkrarlanmır.", "",
+    "| Şəbəkə | Alınmadı (ilk cəhd) | Təkrarla alındı | Təkrarla da alınmadı | Ötürüldü (artıq var, növbə) | Təkrarsız | Əsas səbəb |", "|---|---|---|---|---|---|---|"];
+  for (const net of ["facebook", "instagram", ...Object.keys(by).filter(n => !["facebook", "instagram"].includes(n))]) {
+    const b = by[net] || { x: 0, ok: 0, yox: 0, otur: 0, cehdsiz: 0, sebeb: {} };
+    const sebeb = Object.entries(b.sebeb).sort((a, c) => c[1] - a[1]).slice(0, 2).map(([s, n]) => `${s}${n > 1 ? ` ×${n}` : ""}`).join("; ");
+    L.push(`| ${net} | ${b.x} | ${b.ok} | ${b.yox}${b.yox ? " ⚠" : ""} | ${b.otur} | ${b.cehdsiz} | ${sebeb || "—"} |`);
+  }
+  return L;
+}
+
 async function main() {
   const env = process.env;
   let state = {};
@@ -233,7 +257,7 @@ async function main() {
     await sahibeYaz(env, `8ulduz.az — YouTube: «${k}» videoları avtomatik DAYANDIRILDI.\nSəbəb: ${dur.sebeb}\nVideo: https://youtu.be/${dur.v}\nYenidən açmaq: Variables YOUTUBE_ACIQ=${dur.t}`);
     process.exitCode = 1;   // iş qırmızı: GitHub sahibə bildiriş göndərir (dayanma qalanadək hər gün)
   }
-  L.push("", ...saatbasaat(state, Date.now()), "", ...futbolSay(state, Date.now()));
+  L.push("", ...saatbasaat(state, Date.now()), "", ...ugursuzSay(state, Date.now()), "", ...futbolSay(state, Date.now()));
   L.push("", ...lentPayi(state, Date.now(), await lentSay(env).catch(() => null)), "", ...gecikme(state, Date.now()));
   // Gemini kvotası (gemini-say.cjs): canlı video xəttinin sorğuları məqsədi ilə — bu gün və son 7 kvota günü.
   try { L.push("", ...require("./gemini-say.cjs").hesabat(process.env, Date.now())); } catch (e) { L.push("", `Gemini kvota dəftəri oxunmadı: ${String(e?.message || e).slice(0, 120)}`); }
@@ -243,5 +267,5 @@ async function main() {
   fs.writeFileSync("qaynar-hesabat.json", JSON.stringify({ at: new Date().toISOString(), rows, hesab: hs }, null, 1));
 }
 
-module.exports = { HESABLAR, eyni, muqayise, cedvel, siqnalHokmu, sahibeYaz, saatbasaat, futbolSay, lentPayi, gecikme, lentSay };
+module.exports = { HESABLAR, eyni, muqayise, cedvel, siqnalHokmu, sahibeYaz, saatbasaat, ugursuzSay, futbolSay, lentPayi, gecikme, lentSay };
 if (require.main === module) main().catch(e => { console.error(`qaynar-hesabat: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });

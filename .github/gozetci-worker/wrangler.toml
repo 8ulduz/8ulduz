@@ -1,0 +1,22 @@
+# GitHub-dan kənar gözətçi (worker.js) — Cloudflare Workers, pulsuz plan. Qurulum sahibin panelindəndir (docs/gozetci-worker.md):
+# Workers & Pages → Create → Worker «gozetci» → kodu yapışdır → Settings → Variables and Secrets (GH_DISPATCH_TOKEN və s.) → Triggers → Cron.
+# Bu fayl eyni ayarları saxlayır (wrangler ilə yükləyənə). Deploy bu PR-ın işi deyil.
+name = "gozetci"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+# HTTP ünvanı yalnız yoxlamanın nəticəsini göstərir (dispatch və mesaj yoxdur): *.workers.dev kifayətdir, sayt domeni lazım deyil.
+workers_dev = true
+preview_urls = false
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+REPO = "8ulduz/8ulduz"
+STALE_MIN = "15"   # lent bu qədər dəqiqə yenilənməsə dayanmış sayılır (raw keşi 5 dəqiqəyə qədər köhnə verir)
+CRON_MIN = "5"     # cron aralığı (mesajın vaxtı üçün)
+
+# Sirlər (panel: Settings → Variables and Secrets → Secret; və ya «npx wrangler secret put <AD>»):
+#   GH_DISPATCH_TOKEN  — fine-grained token: yalnız 8ulduz/8ulduz, yalnız «Actions: Read and write». Yoxdursa yalnız xəbərdarlıq.
+#   TELEGRAM_BOT_TOKEN — istəyə bağlı: sahibə mesaj üçün (saytın botu ola bilər).
+#   SAHIB_TELEGRAM     — istəyə bağlı: sahibin Telegram chat nömrəsi (GitHub Variables-dakı SAHIB_TELEGRAM ilə eyni).

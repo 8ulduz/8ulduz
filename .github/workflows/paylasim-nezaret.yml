@@ -21,6 +21,7 @@ on:
   pull_request:
     paths:
       - .github/scripts/paylasim-nezaret.cjs
+      - .github/scripts/saglamliq.cjs
       - .github/scripts/video-blok.cjs
       - .github/workflows/paylasim-nezaret.yml
       - tests/paylasim-nezaret.test.cjs
@@ -66,6 +67,16 @@ jobs:
           path: .nezaret
           key: paylasim-nezaret-${{ github.run_id }}
           restore-keys: paylasim-nezaret-
+      # Video işlərinin vəziyyəti (yalnız oxunur, keşə yazılmır): «Video getmir» issue-su yoxlanmayan namizədləri (state.gc) səbəb kimi
+      # göstərsin — Gemini düşəndə namizədlər gözləyir (koordinator, 2026-12-03).
+      - name: Video işlərinin vəziyyəti
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .sosial-video
+          key: sosial-video-nezaret-${{ github.run_id }}
+          restore-keys: sosial-video-
       # Ubuntu güzgüsü bəzən çox yavaşdır (ölçü işi 46953286215: 11 dəqiqə). 4 dəqiqədən çox çəksə iş kadr izisiz davam edir.
       - name: ffmpeg
         if: github.event_name != 'pull_request'
@@ -88,6 +99,8 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
+          # «[sağlamlıq] Video getmir»: Bakı 10–23 arası son video bu qədər dəqiqədən köhnədirsə (boş — 120, 0 — söndür)
+          VIDEO_FASILE_DEQ: ${{ vars.VIDEO_FASILE_DEQ }}
         run: node .github/scripts/paylasim-nezaret.cjs yoxla
       - name: Kadr izlərini saxla
         if: github.event_name != 'pull_request' && hashFiles('.nezaret/iz.json') != ''

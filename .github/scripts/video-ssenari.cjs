@@ -24,25 +24,49 @@ const GEMINI = "https://generativelanguage.googleapis.com/v1beta/models";
 let GS = null;
 try { GS = require("./gemini-say.cjs"); } catch { /* seyrək checkout-da fayl yoxdur: sayğacsız işləyir */ }
 const FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-flash-lite-latest"];   // siyahı alınmasa
+// Son ehtiyat — Gemma (2026-12-03 auditi, boşluq 7; koordinator: «Gemini açar və model ehtiyatı Gemma-ya qədər getsin»). Flash və lite
+// modellərinin hamısı cavab verməyəndə (günlük limit, 429, 5xx) mətn sorğusu açıq Gemma modelinə gedir: eyni API və açar, ayrıca və
+// böyük pulsuz kvota. Yalnız MƏTN sorğusu: şəkilli sorğu (kadr yoxlaması — qan qadağası, yad örtük) Gemma-ya getmir — onun hökmü
+// yoxlanmayıb, qapı bağlı qalır (video getmir). Gemma JSON rejimini (responseMimeType) dəstəkləmir: cavab adi mətndir, çağıranlar
+// JSON-u mətndən çıxarır; oxunmasa cavab yoxdur kimidir. Söndürmək: GEMINI_GEMMA=0.
+// Canlı siyahı (2026-12-03, PR #658 sınağı): gemma-4-31b-it, gemma-4-26b-a4b-it — siyahı alınmasa bu adlar.
+const FALLBACK_GEMMA = ["gemma-4-31b-it", "gemma-4-26b-a4b-it"];
 const TEXT_MIN = 350, TEXT_MAX = 750, SOURCE_MAX = 5000, SENT_MIN = 4, SENT_MAX = 8;
 const KLIP_SAY = 8, SPARE_MIN = 3, KLIP_MAX_BYTES = 60e6;   // 8 klip: ~45 s-lik videoda kadr 3–6 s-dən bir dəyişir (video-xeber.cjs shotPlan)
 const wait = ms => new Promise(ok => setTimeout(ok, ms));
 const clean = s => String(s ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
 // --- Gemini ------------------------------------------------------------------------------------------------------------------
-async function models(key, f) {
+// Açarın gördüyü modellər: { flash: [ən yeni 3 flash, sonra 2 flash-lite], gemma: [ən böyük 2 Gemma] }. Alınmasa boş siyahılar.
+const nomreSira = (a, b) => { const n = s => (s.match(/\d+/g) || []).map(Number), x = n(a), y = n(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (y[i] || 0) - (x[i] || 0); if (d) return d; } return 0; };
+async function modelSiyahisi(key, f) {
   try {
     const r = await f(`${GEMINI}?pageSize=200`, { headers: { "x-goog-api-key": key }, signal: AbortSignal.timeout(20000) });
     const j = r?.ok ? await r.json() : {};
-    const nums = s => (s.match(/\d+/g) || []).map(Number);
-    const names = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes("generateContent") && /flash/.test(m.name || "")
-      && !/image|tts|audio|live|exp|preview|thinking/.test(m.name)).map(m => m.name.split("/").pop())
-      .sort((a, b) => { const x = nums(a), y = nums(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (y[i] || 0) - (x[i] || 0); if (d) return d; } return 0; });
+    const gen = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes("generateContent")).map(m => String(m.name || "").split("/").pop());
+    const names = gen.filter(n => /flash/.test(n) && !/image|tts|audio|live|exp|preview|thinking/.test(n)).sort(nomreSira);
     // Əvvəl ən yeni 3 flash, sonra 2 flash-lite. 2026-11-22: pulsuz səviyyənin gündəlik limitini X yazıcısı (hər 20 dəqiqə, lite
     // işlətmir) axşama qədər bitirir — lite modellərin limiti ayrıdır, video üçün qalır.
-    return [...names.filter(n => !/lite/.test(n)).slice(0, 3), ...names.filter(n => /lite/.test(n)).slice(0, 2)];
-  } catch { return []; }
+    const gemma = gen.filter(n => /^gemma-/.test(n) && !/embed|tts|audio|vision-only/.test(n)).sort(nomreSira).slice(0, 2);
+    return { flash: [...names.filter(n => !/lite/.test(n)).slice(0, 3), ...names.filter(n => /lite/.test(n)).slice(0, 2)], gemma };
+  } catch { return { flash: [], gemma: [] }; }
 }
+async function models(key, f) { return (await modelSiyahisi(key, f)).flash; }
+
+// Açar işləmir (etibarsız, müddəti bitib, layihədə API söndürülüb, sızma kimi bağlanıb): bu açarla başqa model də cavab verməyəcək —
+// qalan modellər o açarla sınanmır (əvvəl hər model «növbəti model» sayılırdı: 5–6 boş sorğu və heç bir siqnal). → səbəb və ya "".
+async function acarXetasi(r) {
+  if (![400, 401, 403].includes(r.status)) return "";
+  const e = await r.json().catch(() => ({}));
+  const err = e?.error || {}, reasons = (err.details || []).map(d => d?.reason).filter(Boolean);
+  const reason = reasons.find(x => /API_KEY_INVALID|API_KEY_EXPIRED|SERVICE_DISABLED|CONSUMER_SUSPENDED|API_KEY_SERVICE_BLOCKED/.test(x));
+  if (reason) return reason;
+  return /API key (not valid|expired)|reported as leaked|has not been used in project|is disabled|suspended|UNAUTHENTICATED/i.test(`${err.message || ""} ${err.status || ""}`)
+    ? String(err.status || `HTTP ${r.status}`) : "";
+}
+const pisAcar = new Map();   // bu prosesdə işləməyən açarlar: n → səbəb
+// Son cavab (model, xam mətn) — dil qapısı (dilDovresi) mətni Gemma-nın yazdığını buradan tanıyır (gemmaYazdi).
+let sonCavab = null;
 
 // 429-un səbəbi: gündəlik limit (o model bu gün daha cavab verməz — dərhal növbəti model) və ya dəqiqəlik (gözləyib təkrar).
 async function quota(r) {
@@ -85,10 +109,13 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
   const kesBody = kf ? JSON.stringify(Array.isArray(prompt) ? prompt : [{ text: prompt }]) : "", acar = kf ? kesAcar(kesBody) : "";
   if (acar) {
     const h = kesOxu(kf)[acar];
-    if (h) { log(`video: Gemini cavabı keşdən (${Math.round((Date.now() / 1000 - h.t) / 60)} dəq əvvəlki eyni sorğu, ${h.model}) — kvotadan yemir`); info.model = h.model; info.kes = "hit"; return h.raw; }
+    if (h) { log(`video: Gemini cavabı keşdən (${Math.round((Date.now() / 1000 - h.t) / 60)} dəq əvvəlki eyni sorğu, ${h.model}) — kvotadan yemir`); info.model = h.model; info.kes = "hit"; sonCavab = { model: h.model, raw: h.raw }; return h.raw; }
   }
-  const listed = await models(key, f);
+  const ms = await modelSiyahisi(key, f), listed = ms.flash;
   const order = [...new Set([env.GEMINI_MODEL, ...(listed.length ? listed : FALLBACK_MODELS)].filter(Boolean))].slice(0, 6);
+  // Gemma — yalnız mətn sorğusu üçün son ehtiyat (FALLBACK_GEMMA-ya bax).
+  const sekilli = Array.isArray(prompt) && prompt.some(p => p && (p.inline_data || p.inlineData));
+  const gemmaOrder = env.GEMINI_GEMMA === "0" || sekilli ? [] : (ms.gemma.length ? ms.gemma : FALLBACK_GEMMA);
   // Qeyri-vacib iş (gemini-say.cjs qeyriVacibAcar; koordinator, 2026-12-03): hər açar öz tutumu ilə — açar 1-in 80%-i, açar 2-nin 50%-i.
   // Seçilən açardan başqasına keçmir (429-da da): payı yalnız öz açarındandır.
   let qAcar = 0;
@@ -100,24 +127,28 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
   }
   const body = JSON.stringify({ contents: [{ role: "user", parts: Array.isArray(prompt) ? prompt : [{ text: prompt }] }],
     generationConfig: { temperature: 0.3, maxOutputTokens: 8000, responseMimeType: "application/json" } });
+  const bodyGemma = JSON.stringify({ contents: [{ role: "user", parts: Array.isArray(prompt) ? prompt : [{ text: prompt }] }],
+    generationConfig: { temperature: 0.3, maxOutputTokens: 8000 } });   // JSON rejimi yoxdur
   const tried = [];
   // İkinci açar (gemini-say.cjs acarlar; sahib, 2026-12-03): yalnız birinci açar bu model üçün 429 «günlük limit» veribsə (indi və ya
   // dəftərdə) — ayrı say, ayrı «bitib». Secret yoxdursa siyahıda bir açar var, davranış əvvəlki kimidir.
   const acarList = (GS ? GS.acarlar(key, env) : [{ key, n: 1 }]).filter(a => !qAcar || a.n === qAcar);
   const adi = (model, n) => (GS ? GS.acarAdi(model, n) : n === 2 ? `${model} (açar 2)` : model);
-  for (const model of order) for (const { key: kAcar, n: nAcar } of acarList) {
-    const ad = adi(model, nAcar);
-    if (nAcar === 2 && qAcar !== 2 && !tried.some(t => t.startsWith(`${model}: 429 günlük limit`) || t === `${model}: günlük limit bitib (dəftər)`)) continue;
+  for (const model of [...order, ...gemmaOrder]) for (const { key: kAcar, n: nAcar } of acarList) {
+    const ad = adi(model, nAcar), gemma = /^gemma-/.test(model);
+    if (pisAcar.has(nAcar)) continue;   // bu açar bu prosesdə işləmir (etibarsız və s.)
+    // Açar 2: birinci açarın bu model üçün günlük limiti bitəndə — və ya birinci açar ümumiyyətlə işləmirsə.
+    if (nAcar === 2 && qAcar !== 2 && !pisAcar.has(1) && !tried.some(t => t.startsWith(`${model}: 429 günlük limit`) || t === `${model}: günlük limit bitib (dəftər)`)) continue;
     if (say && GS.bitib(ad, { env })) { tried.push(`${ad}: günlük limit bitib (dəftər)`); continue; }
     // Ehtiyat lite model (əsas lite bu çağırışda cavab vermədi — limit, 429, 5xx): 503-də daha çox təkrar (koordinator, 2026-12-02 — kvota
     // tədbiri 6). Ölçü (iş 46918387190, 16:00 UTC, gemini-3.1-flash-lite-a 24 sorğu, hədd 300 s): 3 uğurlu (9–49 s), 20 dəfə 503 «high
     // demand» (0,2–26 s-də), 1 dəfə 300 s-də də cavab yoxdur. Vaxt həddi (120 s) darboğaz deyil — uğurlu cavabların hamısı 50 s-dən tezdir,
     // ona görə dəyişmir; darboğaz 503-dür: 3 cəhddə uğur ~33%, 5 cəhddə ~49% (hər cəhd ~12,5%). Vaxt aşımı yenə təkrarlanmır.
-    const ehtiyat = /lite/.test(model) && tried.some(t => /lite/.test(t)), cehd = ehtiyat ? Math.max(3, Number(env.GEMINI_EHTIYAT_CEHD) || 5) : 3;
+    const ehtiyat = /lite/.test(model) && tried.some(t => /lite/.test(t)), cehd = gemma ? 2 : ehtiyat ? Math.max(3, Number(env.GEMINI_EHTIYAT_CEHD) || 5) : 3;
     for (let attempt = 0; attempt < cehd; attempt++) {
       let r;
       try {
-        r = await f(`${GEMINI}/${model}:generateContent`, { method: "POST", body, signal: AbortSignal.timeout(120000),
+        r = await f(`${GEMINI}/${model}:generateContent`, { method: "POST", body: gemma ? bodyGemma : body, signal: AbortSignal.timeout(120000),
           headers: { "x-goog-api-key": kAcar, "content-type": "application/json" } });
       } catch (e) { tried.push(`${ad}: ${e?.name || "xəta"}`); break; }
       if (r.status === 429) {
@@ -128,16 +159,26 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
         await wait(Number(env.VIDEO_GEMINI_WAIT_MS ?? 10000) * (attempt + 1)); continue;
       }
       if (r.status >= 500) { tried.push(`${ad}: ${r.status}`); await wait(Number(env.VIDEO_GEMINI_WAIT_MS ?? 10000) * (attempt + 1)); continue; }
-      if (!r.ok) { tried.push(`${ad}: ${r.status}`); break; }
+      if (!r.ok) {
+        const ax = await acarXetasi(r);
+        if (ax) {
+          pisAcar.set(nAcar, ax);
+          tried.push(`${ad}: açar işləmir (${ax})`);
+          log(`::error::Gemini açarı ${nAcar} işləmir (${ax}) — bu işdə o açarla sorğu yoxdur${nAcar === 1 && env.GEMINI_API_KEY_2 ? ", açar 2 işlənir" : ""}; açarı yeniləyin (GEMINI_API_KEY${nAcar === 2 ? "_2" : ""})`);
+          if (say) GS.acarXeta?.(nAcar, ax, { env });
+        } else tried.push(`${ad}: ${r.status}`);
+        break;
+      }
       const j = await r.json().catch(() => ({}));
       const parts = j?.candidates?.[0]?.content?.parts || [];
       // Ehtiyat model: əvvəlki «lite» model cavab vermədi (video xətti lite payına söykənir; flash modellərinin 20/günlük payını X yazıçısı
-      // bitirir, onların keçilməsi adi haldır və sayılmır) — jurnalda və addımın xülasəsində görünür.
-      const eh = tried.filter(t => /lite/.test(t)).join(", ");
-      log(`video: ssenari modeli ${model}${nAcar === 2 ? " — AÇAR 2 (birinci açarın bu model üçün günlük limiti bitib)" : ""}${eh ? ` (ehtiyat: ${eh})` : ""}`);
-      info.model = model; info.acar = nAcar;
+      // bitirir, onların keçilməsi adi haldır və sayılmır) — jurnalda və addımın xülasəsində görünür. Gemma: Gemini modellərinin hamısı.
+      const eh = (gemma ? tried : tried.filter(t => /lite/.test(t))).join(", ");
+      log(`video: ssenari modeli ${model}${gemma ? " — EHTİYAT GEMMA (Gemini modelləri cavab vermədi)" : ""}${nAcar === 2 ? (pisAcar.has(1) ? " — AÇAR 2 (birinci açar işləmir)" : " — AÇAR 2 (birinci açarın bu model üçün günlük limiti bitib)") : ""}${eh ? ` (ehtiyat: ${eh})` : ""}`);
+      info.model = model; info.acar = nAcar; if (gemma) info.gemma = true;
       if (say) info.meqsed = GS.qeyd(ad, { env, kim, ehtiyat: eh });
       const cavab = parts.filter(p => !p.thought).map(p => p.text || "").join("");
+      sonCavab = { model, raw: cavab };
       if (acar) kesYaz(kf, acar, cavab, model);
       return cavab;
     }
@@ -350,7 +391,45 @@ const sayQalir = r => Boolean(r?.subheli?.some(x => DY.OZU.has(x.nov)));
 // qapi: true — dil qapısının hökmü bağlayıcıdır (çağıranın yoxla()-sı onu özü yoxlamır). Tərcümə altyazıları üçün: 2026-12-01, iş
 // 46621986757 — altyazının yoxla()-sı yalnız qaydaları (yad hərf, qan, müxalifət) yoxlayırdı, dil qapısı «vurarsə»ni (və daha üç
 // naməlum sözü) tapıb düzəlişə göndərdi, model «mətn dəyişmədi» dedi və altyazı qapıdan keçməmiş halda videoya getdi.
-async function dilDovresi(title, text, source, yoxla, { env = process.env, fetch: f = globalThis.fetch, log = console.log, basliq = true, tarix, baglam = "", qapi = false } = {}) {
+// --- Gemma-nın mətni (koordinator, 2026-12-03, PR #658: «ehtiyat kimi həm mətn, həm hə/yox üçün qalsın, şərtlə: Gemma-nın yazdığı mətn
+// adi dil qapısından keçsin, mənbəni sözbəsöz köçürmə yoxlamasından da; mətndə "mənbənin cümləsi" çoxdursa yalnız hə/yox üçün işlət;
+// jurnalda ölçmək üçün "gemma" işarəsi»). Canlı sınaq (iş 47065858170): Gemma düzgün azərbaycanca yazır, amma cümləni çox vaxt
+// mənbədən götürür. Hər mətn yolu (ssenari, dünya, hesab, kanal, mənbə, yazı) dilDovresi-dən keçir — yoxlama burada, bir yerdədir:
+//   - mətn son Gemma cavabının içindədirsə (gemmaYazdi) əvvəl köçürmə ölçülür (kocurme): mənbənin cümləsi — 6 və daha çox sözlü
+//     cümlənin 4 sözlük ardıcıllıqlarının ən az 80%-i mənbədə var. Belə cümlə yarıdan çoxdursa (VIDEO_GEMMA_KOCURME, 0,5) mətn rədd
+//     olunur: Gemma bu xəbərdə yalnız hə/yox cavabı vermiş olur, video bu mətnlə olmur. VIDEO_GEMMA_METN=0 — Gemma-nın heç bir mətni.
+//   - qalan mətn adi dil qapısından keçir (dəyişməyib), sonda bir sətir: «video: gemma — <model>: dil qapısı keçdi/saxladı, mənbənin
+//     cümləsi a/b (p%)». Hə/yox cavabı mətn deyil, bu yoldan keçmir; onu modelin sətri göstərir («EHTİYAT GEMMA»).
+const KOCURME = { n: 4, cumle: 0.8, max: 0.5, minSoz: 6 };
+function kocurme(text, source, { max = KOCURME.max } = {}) {
+  const loc = dil().locale || "az";
+  const sozler = s => String(s ?? "").toLocaleLowerCase(loc).replace(/[^\p{L}\p{N}]+/gu, " ").trim().split(" ").filter(Boolean);
+  const m = sozler(source), var_ = new Set(), ard = w => Array.from({ length: Math.max(0, w.length - KOCURME.n + 1) }, (_, i) => w.slice(i, i + KOCURME.n).join(" "));
+  for (const x of ard(m)) var_.add(x);
+  const cumleler = String(text ?? "").split(/(?<=[.!?…])\s+/u).map(sozler).filter(w => w.length >= KOCURME.minSoz);
+  const say = cumleler.filter(w => { const a = ard(w); return a.filter(x => var_.has(x)).length / a.length >= KOCURME.cumle; }).length;
+  return { say, cemi: cumleler.length, faiz: cumleler.length ? Math.round((100 * say) / cumleler.length) : 0, cox: cumleler.length > 0 && say / cumleler.length > max };
+}
+// Mətn son cavabın (Gemma) içindədirsə modelin adı, yoxsa "". Müqayisə hərf və rəqəmlə (JSON qaçışı, boşluq, çərçivə fərq etmir).
+const herfli = s => String(s ?? "").toLocaleLowerCase("az").replace(/[^\p{L}\p{N}]+/gu, "");
+function gemmaYazdi(text) {
+  if (!sonCavab || !/^gemma-/.test(sonCavab.model)) return "";
+  const t = herfli(text).slice(0, 60);
+  return t.length >= 20 && herfli(sonCavab.raw).includes(t) ? sonCavab.model : "";
+}
+async function dilDovresi(title, text, source, yoxla, o = {}) {
+  const gm = gemmaYazdi(text);
+  if (!gm) return dilDovresiIc(title, text, source, yoxla, o);
+  const env = o.env || process.env, log = o.log || console.log;
+  const k = kocurme(text, source, { max: Number(env.VIDEO_GEMMA_KOCURME) > 0 ? Number(env.VIDEO_GEMMA_KOCURME) : KOCURME.max });
+  const olcu = `mənbənin cümləsi ${k.say}/${k.cemi} (${k.faiz}%)`;
+  const yox = env.VIDEO_GEMMA_METN === "0" ? "Gemma-ya mətn yazdırılmır (VIDEO_GEMMA_METN=0)" : k.cox ? `${olcu} — mənbəni köçürür` : "";
+  if (yox) { log(`video: gemma — ${gm}: mətn rədd, ${yox}; Gemma bu xəbərdə yalnız hə/yox üçündür`); return { title, text, why: `gemma: ${yox}`, duzeldi: false }; }
+  const d = await dilDovresiIc(title, text, source, yoxla, o);
+  log(`video: gemma — ${gm}: dil qapısı ${d.why ? `saxladı (${String(d.why).replace(/^dil: /, "").slice(0, 160)})` : `keçdi${d.duzeldi ? " (düzəlişlə)" : ""}`}, ${olcu}`);
+  return d;
+}
+async function dilDovresiIc(title, text, source, yoxla, { env = process.env, fetch: f = globalThis.fetch, log = console.log, basliq = true, tarix, baglam = "", qapi = false } = {}) {
   if (qapi) {
     const oz = yoxla;
     yoxla = (b, t) => { const w = oz(b, t); if (w) return w; const q = dilQapi(b, t, source, env, baglam); return q && !q.kecir ? `dil: ${q.sebeb}` : ""; };
@@ -843,4 +922,4 @@ const BANK = ["Pixabay", "Pexels"];
 const kredit = klip => [...new Set((klip || []).map(k => clean(k.kredit || k.p)).filter(Boolean))]
   .sort((a, b) => BANK.includes(a) - BANK.includes(b)).join(", ");
 
-module.exports = { kesFayl, kesAcar, KES_SAAT, qisaDilli, dilGosteris, dilQapi, dilDovresi, dilDuzelt, dilPromptOf, DIL_PROMPT, DIL_CEHD, qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, SERH_ORIJINAL, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };
+module.exports = { modelSiyahisi, acarXetasi, FALLBACK_GEMMA, _gemSifirla: () => { pisAcar.clear(); sonCavab = null; }, KOCURME, kocurme, gemmaYazdi, kesFayl, kesAcar, KES_SAAT, qisaDilli, dilGosteris, dilQapi, dilDovresi, dilDuzelt, dilPromptOf, DIL_PROMPT, DIL_CEHD, qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, SERH_ORIJINAL, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };

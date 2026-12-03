@@ -415,7 +415,8 @@ class WatcherTest(unittest.TestCase):
         found = re.search(rf"(?m)^      - name: {re.escape(START)}\n((?:(?!      - ).*\n)*?)        run: \|\n((?:(?:          .*)?\n)+)", WATCHDOG)
         self.assertIsNotNone(found)
         head, script = found.group(1), textwrap.dedent(found.group(2))
-        self.assertIn("if: ${{ !cancelled() }}", head)
+        # Yoxlamalar düşsə də addım işləyir; yeganə əlavə şərt GitHub API büdcəsidir (sinif 2, tests/test_api_budce.py).
+        self.assertRegex(head, r"if: \$\{\{ !cancelled\(\)(?: && steps\.budce\.outputs\.sinif2 != '0')? \}\}")
         every = re.search(r"ZUGULBA_EVERY: (\d+)", head).group(1)
         fake = textwrap.dedent('''
             gh() {

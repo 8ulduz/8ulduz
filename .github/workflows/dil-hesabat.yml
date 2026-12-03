@@ -65,7 +65,9 @@ jobs:
       - name: Ölç
         env:
           DINLE_MODELLER: ${{ matrix.model }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # PR-da canlı Gemini açarı verilmir (koordinator, 2026-12-03: PR yoxlaması ortaq kvotadan yeməsin). Standart dəst yalnız Whisper-dir
+          # (Gemini çağırılmır); gemini-* modeli yalnız əl ilə (workflow_dispatch, «modeller») ölçülür.
+          GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}
         run: python3 .github/scripts/dil_oxu.py olc tests/fixtures/dil-dinle-korpus.json olcu-out >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         if: always()
@@ -95,13 +97,36 @@ jobs:
       - name: Video işlərinin jurnalı
         env:
           GH_TOKEN: ${{ github.token }}
+          DIL_JURNAL_MAX: ${{ vars.DIL_JURNAL_MAX || '200' }}
+          API_FAIZ_3: 40
         run: |
           mkdir -p jurnal
           bas=$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          # GitHub API büdcəsi (2026-12-03 auditi, boşluq 2; pipeline.sh API_FAIZ_3 — sinif 3, hesabatlar). Bütün iş axınları reponun bir
+          # GITHUB_TOKEN həddini bölüşür. Əvvəl həftənin bütün video işlərinin jurnalı 6 paralel çəkilirdi: hər jurnal bir neçə sorğudur,
+          # həftədə yüzlərlə iş — xəbər lentinin dispatch-larını sıxışdıra bilərdi. İndi:
+          # - yalnız video hazırlayan işlər (ən azı 3 dəqiqə: «vaxtı deyil», «artıq» işləri ~20–60 s-dir, qapı sətri yoxdur), ən yenisi birinci,
+          #   ən çoxu DIL_JURNAL_MAX;
+          # - 30-luq hissələrlə, 3 paralel; hər hissədən əvvəl büdcə: qalan pay API_FAIZ_3 faizdən azdırsa qalanı çəkilmir, hesabat
+          #   əldəkilərlə qurulur və jurnalda aydın sətir qalır.
           gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/sosial-video.yml/runs?per_page=100&created=>$bas" \
-            -q '.workflow_runs[] | select(.event != "pull_request" and .status == "completed") | .id' > isler.txt
-          echo "iş: $(wc -l < isler.txt)"
-          xargs -P 6 -I{} sh -c 'gh run view {} -R "$GITHUB_REPOSITORY" --log 2>/dev/null | grep -a -E "dil qapısı|dil düzəlişi|Dil qapısı|oxunuş qapısı|Oxunuş qapısı" > jurnal/{}.log || true' < isler.txt
+            -q '.workflow_runs[] | select(.event != "pull_request" and .status == "completed")
+                | select(((.updated_at | fromdateiso8601) - (.run_started_at // .created_at | fromdateiso8601)) >= 180) | .id' > hamisi.txt
+          head -n "$DIL_JURNAL_MAX" hamisi.txt > isler.txt   # boru ilə yox: head erkən bağlansa (pipefail) addım düşərdi
+          echo "iş: $(wc -l < isler.txt) (ən çoxu $DIL_JURNAL_MAX)"
+          budce() {
+            read -r q l <<<"$(gh api rate_limit --jq '"\(.resources.core.remaining) \(.resources.core.limit)"' 2>/dev/null || echo "")"
+            [ -z "${l:-}" ] || [ $(( q * 100 )) -ge $(( API_FAIZ_3 * l )) ]
+          }
+          split -l 30 isler.txt hisse.
+          for h in hisse.*; do
+            [ -e "$h" ] || break
+            if ! budce; then
+              echo "::warning::GitHub API büdcəsi azdır (qalan $q/$l): qalan jurnallar çəkilmir, hesabat $(ls jurnal | wc -l) işlə qurulur."
+              break
+            fi
+            xargs -P 3 -I{} sh -c 'gh run view {} -R "$GITHUB_REPOSITORY" --log 2>/dev/null | grep -a -E "dil qapısı|dil düzəlişi|Dil qapısı|oxunuş qapısı|Oxunuş qapısı" > jurnal/{}.log || true' < "$h"
+          done
           find jurnal -size 0 -delete
       - name: Hesabat
         run: mkdir -p budaq && node .github/scripts/dil-lugat.cjs hesabat jurnal budaq/hesabat.md >> "$GITHUB_STEP_SUMMARY"

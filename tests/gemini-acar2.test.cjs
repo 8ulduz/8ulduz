@@ -27,7 +27,8 @@ function api(cavab) {
   return { f, calls };
 }
 const defter = () => { const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "acar2-")), "gemini.json"); GS._sifirla(); return f; };
-const ENV = x => ({ VIDEO_GEMINI_WAIT_MS: "0", GEMINI_MODEL: LITE, ...x });
+// Bu fayl açar qaydalarını bir lite modeldə yoxlayır: Gemma (son ehtiyat, tests/gemini-gemma.test.cjs) burada söndürülür.
+const ENV = x => ({ VIDEO_GEMINI_WAIT_MS: "0", GEMINI_MODEL: LITE, GEMINI_GEMMA: "0", ...x });
 
 test("no second secret: the old behaviour — key 1 only, its daily 429 ends the call", async () => {
   const a = api({ k1: "gunluk" }), logs = [], f = defter();
