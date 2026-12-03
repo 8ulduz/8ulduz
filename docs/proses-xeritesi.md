@@ -30,8 +30,9 @@ Audit 8ulduz hesabının API limitindən ~270 sorğu işlətdi.
    | IG izləyici | 2 saatdan bir | ~20 | 1 |
 
    Ona görə «cron ehtiyatdır» yazılan hər yerdə faktiki ehtiyat yoxdur. Yalnız cron-a bağlı işlər isə faktiki işləmir.
-2. **Bütün iş axınları bir API limitini bölüşür.** Hamısı `GITHUB_TOKEN` işlədir. GitHub sənədinə görə onun həddi repo üçün saatda 1000 sorğudur.
-   - Bu hədd heç yerdə ölçülmür.
+2. **Bütün iş axınları bir API limitini bölüşür.** Hamısı `GITHUB_TOKEN` işlədir. GitHub sənədində bu hədd repo üçün saatda 1000 sorğu yazılıb, amma ölçü başqa rəqəm göstərir.
+   - **Düzəliş (2026-12-03, ölçü):** nəzarətçinin jurnalında `rate_limit` həddi saatda **5000** göstərir. Adi sərf saatda ~1000–1100 sorğudur, partlayışda 5 dəqiqədə ~340.
+   - Bu hədd əvvəl heç yerdə idarə olunmurdu (PR «GitHub API büdcəsi», boşluq 2).
    - Bitəndə dispatch-lar və nəzarətçinin bütün yoxlamaları səssiz düşür, issue da açılmır.
    - Sessiyaların tokeni (saatda 5000, 2026-12-03 05:12-də bitən) ayrı limitdir, iş axınlarına toxunmur.
 3. **GitHub Actions dayananda heç kim xəbər tutmur.** Xəbər işi, sayt yayımı və nəzarətçi eyni platformadadır, `githubstatus.com` yoxlanmır. GitHub-dan kənar gözətçi yoxdur.
@@ -46,7 +47,7 @@ Audit 8ulduz hesabının API limitindən ~270 sorğu işlətdi.
 
 | Resurs | Kim işlədir | Hədd | İzlənirmi |
 |---|---|---|---|
-| `GITHUB_TOKEN` REST API | bütün iş axınları | saatda 1000 / repo | Yox. Saatlıq sərf (ehtimal): xəbər işi 250–350, nəzarətçi ~250, video seçən 150–400, X dövrəsi 30–60. `dil-hesabat` bazar ertəsi yüzlərlə jurnal çəkir (6 paralel `gh run view --log`). |
+| `GITHUB_TOKEN` REST API | bütün iş axınları | saatda 5000 / repo (ölçü; sənəddə 1000) | Ölçülən sərf: saatda ~1000–1100. Koddan təxmin: xəbər işi 250–350, nəzarətçi ~250, video seçən 150–400, X dövrəsi 30–60. `dil-hesabat` bazar ertəsi yüzlərlə jurnal çəkir (6 paralel `gh run view --log`). İdarə: boşluq 2-nin PR-ı (siniflər, «[sağlamlıq]» issue). |
 | Sessiyaların tokeni (8ulduz) | Claude sessiyaları | saatda 5000 | Yox; iş axınlarından ayrıdır |
 | Gemini (2 açar) | video, X yazıçısı, son dəqiqə, video arxivi, səs lüğəti, dil hesabatı | model başına gündəlik | Dəftərə yalnız video, X və son dəqiqə yazır. Pay qapısını yalnız video oxuyur. |
 | Meta Graph tətbiq limiti (#4) | profillər, video, son dəqiqə, tıxac, paylaşım nəzarətçisi, hesabatlar, meta yoxlaması | Meta-nın tətbiq həddi | Yox. 12-01 və 12-02-də (#4) görünüb. |
