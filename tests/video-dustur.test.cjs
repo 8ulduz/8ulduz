@@ -2,7 +2,8 @@
 // maraqlı olan və mənim şəkillərini bundan əvvəl göndərdiyim videoları daha sonra isə bənzər maraqlı videoları hazırlayın. Arabir
 // paylaşın. Ümumiyyətlə qayda müəyyən et: gündə paylaşılan videolar hansı düsturla hazırlanacaq?»). Paylar koordinatorundur:
 // Instagram saatda 4 (sahib, 2026-11-30: «Instagrama çalış 4 video getsin saatda»), Azərbaycan hadisəsi saatda 2–3, dünya/X saatda 1–2,
-// hesab gündə ≤ 5 və 3 saatda ən çox 1; hədəfdən sonrakı yer yalnız Azərbaycan/qaynar; boş yer əvvəl Azərbaycan, sonra dünya/X.
+// hesab gündə ≤ 5 və 3 saatda ən çox 1; boş yer əvvəl Azərbaycan, sonra dünya/X. Saatda ən çox 4 (koordinator, 2026-12-03 — sahib, 2026-11-29:
+// «saatda instaqram azı 3 çoxu 4 video»): 5-ci yer yoxdur; qaynar Azərbaycan hadisəsi saatın yerini tutur və əvvəlcə dünya/X-in yerini alır.
 // Xidmət videoları (sahib, 2026-11-30: «Valyuta lazımsızdır, tıxac real vaxtda dəyərlidir. Hava gündə 1 dəfə sabahın havası»).
 // Şəbəkə, Gemini və ffmpeg burada işləmir.
 "use strict";
@@ -23,16 +24,16 @@ const NOW = Date.parse("2026-11-30T10:40:00Z"), BAS = Math.floor(NOW / 3600e3) *
 // Bu saatda Instagram-a gedən videolar (növ sırası ilə) → pəncərə jurnalı.
 const saat = (novler, o = {}) => ({ pn: Object.fromEntries(novler.map((tur, i) => [BAS + 60 + i * 900, { n: ["facebook", "instagram"], tur, ...(o[i] || {}) }])) });
 
-test("düstur: the hour's split decides the order — Azerbaijan first until 2, then the hesab video (when due) and world/X, the slot past the target is Azerbaijan only", () => {
+test("düstur: the hour's split decides the order — Azerbaijan first until 2, then the hesab video (when due) and world/X; at most 4 an hour, a hot story takes a slot and world/X's share first", () => {
   assert.deepEqual(SV.dusturOptions({}), { on: true, saatda: 4, az: 2, dx: 1 });
   assert.deepEqual(SV.dusturOptions({ VIDEO_SAAT_HEDEF: "3", AZ_SAATDA: "3", DUNYA_X_SAATDA: "2" }), { on: true, saatda: 3, az: 3, dx: 2 }, "rəqəmlər Variables ilə dəyişir");
   for (const env of [{ VIDEO_DUSTUR: "0" }, { VIDEO_TEZLIK: "kohne" }, { VIDEO_SAAT_HEDEF: "0" }]) assert.equal(SV.dustur(saat([]), NOW, env), null, JSON.stringify(env));
-  // Sayğac: yalnız bu saat, yalnız Instagram-a gedən; xəbər, kanal, hava — Azərbaycan; X, dünya — dünya/X; qaynar saya düşmür.
+  // Sayğac: yalnız bu saat, yalnız Instagram-a gedən; xəbər, kanal, hava, qaynar — Azərbaycan; X, dünya — dünya/X.
   const st = saat(["kanal", "x", "hesab", "hava", "xeber", "dunya"], { 4: { q: 1 } });
   st.pn[BAS - 30] = { n: ["instagram"], tur: "kanal" };          // əvvəlki saat
   st.pn[BAS + 3000] = { n: ["facebook"], tur: "kanal" };         // Instagram-a getməyib
   st.pn[BAS + 3100] = { n: [], s: "namizəd yoxdur" };            // boş pəncərə
-  assert.deepEqual(SV.saatBolgu(st, NOW), { cem: 5, az: 2, dx: 2, hesab: 1, qaynar: 1 });
+  assert.deepEqual(SV.saatBolgu(st, NOW), { cem: 6, az: 3, dx: 2, hesab: 1, qaynar: 1 });
   assert.deepEqual(SV.saatBolgu({}, NOW), { cem: 0, az: 0, dx: 0, hesab: 0, qaynar: 0 });
   const sira = novler => SV.dustur(saat(novler), NOW, {}).sira.join(" ");
   assert.equal(sira([]), "az dx hesab", "saatın əvvəli: Azərbaycan hadisəsi; boş qalsa dünya/X, sonra hesab");
@@ -50,16 +51,23 @@ test("düstur: the hour's split decides the order — Azerbaijan first until 2, 
   // Azərbaycan (2) və dünya/X (1) payı dolub, hədəfə (4) bir yer qalıb: növbə yenə Azərbaycandadır (saatda 2–3), boş qalsa dünya/X (1–2).
   assert.equal(sira(["kanal", "xeber", "x"]), "az hesab dx");
   assert.equal(sira(["kanal", "xeber", "hesab"]), "az dx hesab", "dünya/X payı hələ dolmayıb");
-  // Hədəf dolub (4): sonrakı yer yalnız Azərbaycan hadisəsi — nə hesab, nə dünya/X.
-  for (const n of [["kanal", "xeber", "x", "kanal"], ["kanal", "xeber", "hesab", "x"], ["x", "dunya", "x", "x"]]) assert.equal(sira(n), "az", n.join(","));
-  assert.match(SV.dustur(saat(["kanal", "xeber", "x", "kanal"]), NOW, {}).izah, /saatın 5-ci yeri — yalnız Azərbaycan hadisəsi/);
-  // Hədəf 3 (Variables): 4-cü yer yalnız Azərbaycan.
-  assert.equal(SV.dustur(saat(["kanal", "xeber", "x"]), NOW, { VIDEO_SAAT_HEDEF: "3" }).sira.join(" "), "az");
-  // Qaynar hadisə saya düşmür: iki adi video + bir qaynar — Azərbaycan payı dolub, cəmi 2.
-  assert.equal(SV.dustur(saat(["kanal", "xeber", "xeber"], { 2: { q: 1 } }), NOW, {}).sira.join(" "), "az dx hesab");
+  // Saat dolub (4): 5-ci yer yoxdur — heç bir növ soruşulmur (əvvəl 5-ci yer Azərbaycan hadisəsinə açıq idi).
+  for (const n of [["kanal", "xeber", "x", "kanal"], ["kanal", "xeber", "hesab", "x"], ["x", "dunya", "x", "x"]]) {
+    const D = SV.dustur(saat(n), NOW, {});
+    assert.deepEqual([D.sira.join(" "), D.dolu], ["", true], n.join(","));
+  }
+  assert.match(SV.dustur(saat(["kanal", "xeber", "x", "kanal"]), NOW, {}).izah, /^saatın 4 yeri dolub — növbəti video gələn saatda$/);
+  // Hədəf 3 (Variables): 4-cü yer yoxdur.
+  assert.equal(SV.dustur(saat(["kanal", "xeber", "x"]), NOW, { VIDEO_SAAT_HEDEF: "3" }).dolu, true);
+  // Qaynar hadisə saya düşür və dünya/X-in yerini alır: iki adi + bir qaynar — 3 video, dünya/X payı 1 − 1 = 0 (təzə Azərbaycan, hesab, sonra dünya/X).
+  const q = SV.dustur(saat(["kanal", "xeber", "xeber"], { 2: { q: 1 } }), NOW, {});
+  assert.deepEqual([q.b.cem, q.b.az, q.b.qaynar, q.sira.join(" ")], [3, 3, 1, "az hesab dx"]);
+  assert.match(q.izah, /dünya\/X \(0\/0\) payı dolub/);
+  // Qaynar + 3 adi video — saat dolub, 5-ci yer yoxdur.
+  assert.equal(SV.dustur(saat(["kanal", "xeber", "x", "kanal"], { 3: { q: 1 } }), NOW, {}).dolu, true);
 });
 
-test("düstur: the pick follows it — channel before X/world, the hesab video takes the third slot, the fourth slot asks only for Azerbaijan; VIDEO_DUSTUR=0 keeps the old order", async () => {
+test("düstur: the pick follows it — channel before X/world, the hesab video takes the third slot, a full hour (4) asks for nothing; VIDEO_DUSTUR=0 keeps the old order", async () => {
   const dir = tmp(), old = process.env.GITHUB_OUTPUT;
   process.env.GITHUB_OUTPUT = path.join(dir, "out.txt");
   try {
@@ -81,8 +89,8 @@ test("düstur: the pick follows it — channel before X/world, the hesab video t
     r = await calis(["kanal", "xeber"], { VIDEO_TEZE: "0" });
     assert.equal(r.sira, "hesab x dunya kanal", "VIDEO_TEZE=0: əvvəlki sıra — pay dolanda hesab əvvəl");
     r = await calis(["kanal", "xeber", "x", "kanal"]);
-    assert.equal(r.sira, "kanal", "hədəf (4) dolub: yalnız Azərbaycan hadisəsi soruşulur");
-    assert.match(r.logs, /saatın hədəfi dolub, əlavə Azərbaycan hadisəsi yoxdur — bu pəncərədə video yoxdur/);
+    assert.equal(r.sira, "", "saat dolub (4): heç bir növ soruşulmur — 5-ci yer yoxdur");
+    assert.match(r.logs, /video: saatın 4 yeri dolub — bu saat video yoxdur, növbəti gələn saatda/);
     // Seçilən növ qaytarılır, sonrakılar soruşulmur.
     const kanalV = { id: "k1".padEnd(16, "0"), tur: "kanal", kind: "kanal", platforma: "telegram", title: "Bakıda yol qəzası olub", text: "Mətn.", source: "Oxu.az", sourceUrl: "https://t.me/oxuaze/1", publishedAt: new Date(NOW).toISOString(), menbeVideo: { file: "klip-menbe.mp4" } };
     r = await calis([], {}, { kanal: kanalV });

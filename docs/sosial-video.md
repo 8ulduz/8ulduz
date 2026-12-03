@@ -571,7 +571,7 @@ Pəncərə 08:00–24:00 (Bakı), yoxlama 15 dəqiqədən bir. Instagram-da həd
 
 | Sıra | Növ | Pay | Dəyişən |
 |---|---|---|---|
-| 1 | Qaynar hadisə | həmişə birinci, istənilən saat, saya düşmür | `QAYNAR_*` |
+| 1 | Qaynar hadisə | birinci, istənilən saat, fasiləni gözləmir; saatın yerini tutur, əvvəlcə dünya/X-in yerini alır; saat doludursa (4) gələn saatı gözləyir (koordinator, 2026-12-03) | `QAYNAR_*` |
 | 2 | Azərbaycan hadisəsi real kadrla: sayt xəbəri öz görüntüsü ilə, yerli xəbər kanalları; gündəlik hava videosu bu payın içindədir | saatda 2–3 | `AZ_SAATDA` (2) |
 | 3 | Dünya / X çox baxılan | saatda 1–2 | `DUNYA_X_SAATDA` (1) |
 | 4 | Hesab videosu | 3 saatda ən çox 1, gündə ≤ 5, dalbadal iki dənə yox («arabir») | `HESAB_ARA_MIN`, `HESAB_GUNDE` |
