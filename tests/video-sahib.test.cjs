@@ -255,9 +255,12 @@ test("re-post: video-yeniden.yml takes another run's finished video; YOUTUBE_EL/
   const yt = fs.readFileSync(path.join(root, ".github", "scripts", "youtube.cjs"), "utf8"), tk = fs.readFileSync(path.join(root, ".github", "scripts", "tiktok.cjs"), "utf8");
   assert.match(yt, /if \(!m\.sinaq && !opt\.el && now - at > opt\.maxAgeH \* 3600e3\)/);
   assert.match(yt, /\(opt\.el \? "" : atlaReason\(m, opt\)\) \|\| hesabReason\(m, env, state\.dur\)/, "siqnal dayanması qalır");
-  assert.match(yt, /pille: opt\.el \? 0 : pilleOf\(m\)/, "pillə 0: ritm yox, kanalın həddi qalır");
+  // Sonra göndər (video-sonra.cjs, YOUTUBE_SONRA=1): əl ilə rejimin üstündə, amma ritm gözlənir — pillə öz pilləsidir (2026-12-03).
+  assert.match(yt, /pille: opt\.el && !opt\.sonra \? 0 : pilleOf\(m\)/, "pillə 0: ritm yox, kanalın həddi qalır (sonra rejimi xaric)");
   assert.match(tk, /if \(!m\.sinaq && !opt\.el && \(now - at > opt\.maxAgeH \* 3600e3\)\)/);
-  assert.match(tk, /if \(!v\.m\.sinaq && !opt\.el && lastAgo < opt\.minGapMin\)/);
+  // TikTok-un arası: əl ilə göndərmədə yox, sonra göndərmədə (TIKTOK_SONRA=1) gözlənir.
+  assert.match(tk, /if \(!v\.m\.sinaq && \(!opt\.el \|\| opt\.sonra\) && lastAgo < opt\.minGapMin\)/);
+  assert.deepEqual([Y.options({ YOUTUBE_EL: "1", YOUTUBE_SONRA: "1" }).sonra, Y.options({ YOUTUBE_EL: "1" }).sonra, T.options({ TIKTOK_SONRA: "1" }).sonra], [true, false, true]);
   assert.match(tk, /if \(day\.length >= opt\.maxDay\)/, "gündəlik hədd qalır");
   const wf = fs.readFileSync(path.join(root, ".github", "workflows", "video-yeniden.yml"), "utf8");
   assert.match(wf, /workflow_dispatch:/); assert.doesNotMatch(wf, /schedule:|pull_request:/, "yalnız əl ilə");

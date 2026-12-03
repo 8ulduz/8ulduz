@@ -2366,6 +2366,12 @@ z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli 
   - **Temp və qeyri-vacib iş.** Hər ikisi yalnız lite modelləri sayır (`cemi(d, /lite/)`): videonun bağlandığı kvota onlarındır. Flash modellərinin ayrıca limitini X yazıçısı bitirir.
   - **X yazıçısı (`x_yazici.py`) və son dəqiqənin ehtiyat modeli.** Sorğularını və bitən modelləri öz dəftərinə yazırlar (gemini-say formatı, `GEMINI_SAY_FAYL`). İş axını bunu `video-durum.cjs defter-ferq` ilə «video-durum» fərqinə çevirir, növbəti video seçən birləşdirir (`birlesdir`). Video keşinə yazılmır, çünki seçənin vəziyyətini üstələyərdi.
 - **İkinci açarla temp** (koordinator, 2026-12-03 — Bakı 08:00-dan sonra video getmədi). Pay iki açarla 880-dir. Hər açarın lite sərfi öz limitindən (500) çox sayılmır: açar 1-in bitmiş iki lite modeli 1 000 yox, 500 sayılır. Yoxsa açar 2 təzə olsa da dünya/X və hesab videosu səhərə qədər gözləyirdi. İkinci açar yoxdursa qayda əvvəlki kimidir.
+- **Qeyri-vacib iş hər açarın öz tutumu ilə** (koordinator, 2026-12-03; `gemini-say.cjs qeyriVacibAcar`). Muşun önizləməsi «kvota günündə 1047 sorğu (tutum ~1000, hədd 80%)» ilə dayanmışdı: tutum bir açarınkı idi, sayğac isə açar 2-nin sərfini də toplayırdı. İndi:
+  - qeyri-vacib iş (önizləmə, arxiv, lüğət, ölçü) əvvəl açar 1-i tutumunun 80%-inə qədər işlədir;
+  - açar 1-in payı dolubsa açar 2-ni yalnız tutumunun 50%-inə qədər işlədir — açar 2 əsas video yolunun ehtiyatıdır;
+  - çağırış seçilən açardan başqasına keçmir, 429-da da;
+  - əsas (vacib) yol dəyişmir;
+  - ikinci açar yoxdursa qayda və mətn əvvəlki kimidir.
 - Söndürmək: `VIDEO_TEMP=0`.
 
 **Dayandırılan seçən** (koordinator, 2026-12-03). Seçən iş «Xəbər seç» addımında dayandırılıbsa və ya düşübsə, heç nə paylaşmayıb: «Paylaş» seçimin uğurundan asılıdır. «Seçimi saxla» isə əvvəlki vəziyyət faylını saxlayır. Onu gözləyən iş keşdə seçənin vəziyyətini tapmasa belə seçir (`video-durum.cjs secenDusdu`); jurnalda «seçən iş … seçim addımında dayandırılıb, heç nə paylaşmayıb» sətri olur. 03.12-də sahib ilişən 47025898539-u 04:27-də dayandırdı, gözləyən 47032071331 isə «vəziyyəti yoxdur» deyib heç nə etmədi — səhər dövrəsi itdi. Seçən seçibsə (addım uğurlu) köhnə qoruyucu qalır: vəziyyət onunku deyilsə gözləyən heç nə etmir.
@@ -2383,6 +2389,27 @@ z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli 
 - **Premyer Liqa — film/klip rəddi.** Sahibin 2026-11-26 qərarı ilə liqaların oyun kadrı götürülür, buna baxmayaraq kadr «film/klip» sayılmışdı. Kadr qapısına bənd əlavə olundu (`video-qayda.cjs KADR_SETIRLER`): rəsmi oyun yayımının kadrı real kadrdır. Buraya qol toplusu, təkrar, şərhçi səsi, hesab, ad lövhəsi və liqanın qrafikası daxildir. Film, serial, klip və treyler isə yenə rədd olunur.
 - **Premyer Liqa — kadr sualı.** X kadr sualına bənd əlavə olundu: qol toplusunda hadisə oyunun özüdür.
 - **Premyer Liqa — danışıq.** Elementdə `"danisiq": false` var: səs şərhçinindir. Danışığın yazısı və tərcüməsi işlənmir, ona görə «danışan görünmür» və «Makkann», «qolur» kimi rədd səbəbləri aradan qalxır. Mətn bizim izahımızdır: kadrdakı 9 qol, oyunçuların klubları ilə. İkinci cümlə kadrdandır, səs orijinal qalır.
+
+**Sonra göndər** (koordinator, 2026-12-03; `video-sonra.cjs`). Muş FB və IG-yə getdi, amma YouTube «ritm 96 dəq», TikTok «növbəti 35 dəq sonra» ilə ötürdü, ona görə əl ilə göndərilməli oldu. İndi bu avtomatikdir.
+- **Nə vaxt.** `youtube.cjs` / `tiktok.cjs` sahibin elementini (`video.json sahib`) ritm, ara, gündəlik hədd və ya fasilə səbəbindən ötürür.
+- **Növbə.** Element şəbəkənin öz vəziyyətinə (`.youtube`, `.tiktok` keşi, `state.sg`) yazılır, açar `iş:şəbəkə`-dir.
+- **Planlama.** `video-yeniden.yml` GitHub-da dispatch olunur: `run_id`, `sebeke`, `gecikme_deq` (ritmin boşalmasına qalan vaxt + 2 dəq, ən çox 240), `sonra: true`.
+- **Sonra rejimi** (`YOUTUBE_SONRA` / `TIKTOK_SONRA`). Əl ilə göndərmə kimidir: yaş, atla və düstur yoxdur. Fərqi budur ki, ritm və ara gözlənir.
+  - Arada başqa video yeri tutubsa, element özünü yenidən planlayır.
+  - Boşdursa göndərilir və növbədə «göndərildi» yazılır.
+- **Təkrar yoxdur.**
+  - Eyni `iş:şəbəkə` vaxtı keçməmiş ikinci dəfə planlanmır.
+  - Göndərilən element bir də planlanmır.
+  - Şəbəkənin öz yoxlaması da qalır: `posted[id]`, başlıq, fayl izi, platformanın öz son postları.
+- **Hədlər.** Element ən çox 8 dəfə planlanır və ən çox 60 saat gözləyir — video artefaktı 3 gün saxlanır. Sonra «::warning:: … düşür — koordinatora bildirilməlidir» sətri ilə düşür, sakit itmir.
+- **Facebook/Instagram (audit-sosial f — uğursuz şəbəkəyə ikinci cəhd).** Eyni modul işlənir:
+  - çağırış: `VSN.planla(state, { run, net: "facebook"|"instagram", m, sebeb: "xeta", hamisi: true, pt, cehd, e, … })`;
+  - ritm yoxdur (fbNovbe göndərişin özündədir), gecikmə 15 dəqiqədir;
+  - `pt` (ilk paylaşımın pəncərə jurnalı açarı) və `cehd` (1 və ya 2) video-yeniden-ə ötürülür, 2-dən sonra yazılmır;
+  - eyni cəhd ikinci dəfə planlanmır, ikinci cəhdi birincinin işi özü planlayır;
+  - `video-yeniden.yml`-də `sebeke: facebook|instagram`, `pt`, `cehd` girişləri var. FB/IG işinin özü (`sosial-video.cjs tekrar`) audit-sosial-ın #649-undadır.
+- **İcazə.** youtube/tiktok işlərinə və onları çağıran sosial-video işlərinə `actions: write` verilib — dispatch üçün.
+- **Söndürmək:** `VIDEO_SONRA=0`.
 
 **Sahibin icazəsi: Muş və Qarlı küçə** (sahib, 2026-12-03: «uşaq niyə buraxılmır?»). Hər ikisi Decision-un azyaşlı sualında 0,46–0,50 bal alıb rədd olunmuşdu (sərhəd 0,45). Səhnələr zərərsizdir: avtosalonun qarşısında ailə şəkil çəkdirir, insanlar qartopu oynayır.
 - **Sərhəd.** `video-sahib.json`-da `"sahibIcaze": true` olan elementdə Decision-un azyaşlı sərhədi 0,60-dır (`qadaga.cjs SAHIB_USAQ_HEDD`). Bu, kadr yoxlamasında (`xHazirla` → `QADAGA_SAHIB_ICAZE=1`) və son qapıda keçərlidir; son qapı elementi faylın özündən oxuyur (`sahibIcazesi`).

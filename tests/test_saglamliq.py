@@ -146,10 +146,9 @@ class HealthTest(unittest.TestCase):
         self.run_step("Telegram botunu başlat")
         self.assertEqual(self.lines("dispatched"), [], "siyahı alınmasa heç nə (növbəti yoxlamada)")
 
-    def test_the_bot_step_has_a_switch_and_follows_the_api_budget(self):
+    def test_the_bot_step_has_a_switch_and_runs_even_when_the_checks_fail(self):
         head, _ = step("Telegram botunu başlat")
         self.assertIn("(vars.IZLE || '1') != '0'", head)
-        self.assertIn("steps.budce.outputs.sinif2 != '0'", head, "API büdcəsi azdırsa (sinif 2) başladılmır")
         self.assertIn("!cancelled()", head)
         steps = re.findall(r"(?m)^      - name: (.+)$", WD)
         self.assertEqual(steps[-1], "Növbəti yoxlamanı başlat", "zəncirin son addımı yerində qalır")

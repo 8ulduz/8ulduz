@@ -245,9 +245,9 @@ jobs:
       # Telegram botu (izle.yml; 2026-12-03 auditi, boşluq 9): yalnız cron-a bağlı idi, bu reponun cron-u isə 7 gündə 18 dəfə işləmişdi —
       # oxucunun «Başlat»ına saatlarla cavab gəlmirdi, 09:00/19:00 buraxılışı gecikirdi. Bot işi ~50 dəqiqə işləyir; gedən və ya təzə növbədə
       # bot işi yoxdursa nəzarətçi onu başladır (5 dəqiqədən bir yoxlanır: iş bitəndən ən geci ~5 dəqiqə sonra yenisi). 15 dəqiqədən çox
-      # növbədə qalan iş ilişib, sayılmır. Söndürmək: Variables IZLE=0. GitHub API büdcəsi azdırsa (sinif 2) başladılmır.
+      # növbədə qalan iş ilişib, sayılmır. Söndürmək: Variables IZLE=0.
       - name: Telegram botunu başlat
-        if: ${{ !cancelled() && (vars.IZLE || '1') != '0' && steps.budce.outputs.sinif2 != '0' }}
+        if: ${{ !cancelled() && (vars.IZLE || '1') != '0' }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
