@@ -340,6 +340,10 @@ const BILINEN = {
   "iz:instagram:18027300566947387:18131607466860745": false, "iz:facebook:1470033155226565:1501516748551906": false,
   "iz:youtube:LRaNxu70Kcs:EhoDA3esQEg": false,   // eyni cüt YouTube-da (quru iş 46962461912)
 };
+// Qaydaların versiyası (dayan.json qv). Qayda genişlənəndə (2: şəkilli postlar və 24 saatlıq hadisə qaydası, 2026-12-03) ilk iş o anda
+// pəncərədə olan pozuntuları «görülmüş» yazır və bloklarını saxlayır, amma issue açmır: qayda olmayanda edilmiş köhnə təkrar üçün sahibə
+// e-poçt getmir (koordinator, 2026-12-02).
+const QAYDA_V = 2;
 // ac: əl ilə açma — bütün aktiv bloklar silinir, indiki pozuntular «görülən» olur (yenidən bloklamır).
 // NEZARET_QURU=1: yalnız oxu və yoxla — dayan.json, issue və Telegram yazılmır (önizləmə).
 async function isle({ env = process.env, f = globalThis.fetch, now = Date.now(), log = console.log, kes = {}, iz = kadrIzi, izOf, trOf, bilinen = BILINEN } = {}) {
@@ -351,12 +355,14 @@ async function isle({ env = process.env, f = globalThis.fetch, now = Date.now(),
   const ac = env.NEZARET_AC === "1", quru = env.NEZARET_QURU === "1";
   if (ac) d.bloklar = [];
   const evvel = JSON.stringify(VB.aktiv(normalKopya(d), now));
-  const bil = poz.filter(p => !d.gorulen[p.acar] && p.acar in bilinen);
-  bloklaraYaz(d, bil.map(p => (bilinen[p.acar] && !ac ? p : { ...p, blok: null })), now);
-  for (const p of bil) log(`nəzarətçi: məlum pozuntu (nəzarətçidən əvvəl) — xəbərdarlıq yoxdur${bilinen[p.acar] ? ", blok qalır" : ""}: ${p.net}: ${p.sebeb}`);
+  const ilk = (Number(d.qv) || 1) < QAYDA_V, saxla = p => (p.acar in bilinen ? bilinen[p.acar] : true);
+  const bil = poz.filter(p => !d.gorulen[p.acar] && (p.acar in bilinen || ilk));
+  bloklaraYaz(d, bil.map(p => (saxla(p) && !ac ? p : { ...p, blok: null })), now);
+  for (const p of bil) log(`nəzarətçi: məlum pozuntu (${p.acar in bilinen ? "nəzarətçidən əvvəl" : `qayda v${QAYDA_V}-dən əvvəl`}) — xəbərdarlıq yoxdur${saxla(p) ? ", blok qalır" : ""}: ${p.net}: ${p.sebeb}`);
+  if (ilk) d.qv = QAYDA_V;
   const yeni = poz.filter(p => !d.gorulen[p.acar]);
   bloklaraYaz(d, ac ? yeni.map(p => ({ ...p, blok: null })) : yeni, now);
-  const deyisdi = ac || yeni.length || bil.length || evvel !== JSON.stringify(d.bloklar);
+  const deyisdi = ac || yeni.length || bil.length || ilk || evvel !== JSON.stringify(d.bloklar);
   if (deyisdi && !quru) await VB.yaz(env, d, sha, ac ? "Nəzarətçi: paylaşım əl ilə açıldı" : `Nəzarətçi: ${yeni.length} yeni pozuntu`, f);
   let link = "";
   if (yeni.length && !ac) {
@@ -376,7 +382,7 @@ async function isle({ env = process.env, f = globalThis.fetch, now = Date.now(),
 const normalKopya = d => VB.normal(JSON.parse(JSON.stringify(d)));
 
 module.exports = { HEDD, SABIT, num, clean, hisseler, basliqOf, graphSiyahi, instagram, facebook, youtube, oxu, dhash, hamming, kadrIzi, izleriTap, eyniVideo,
-  sonPostlar, HAVA_RE, havaMi, novler, pozuntular, bloklaraYaz, xeberdarliq, issueAc, telegramYaz, BILINEN, isle };
+  sonPostlar, QAYDA_V, HAVA_RE, havaMi, novler, pozuntular, bloklaraYaz, xeberdarliq, issueAc, telegramYaz, BILINEN, isle };
 
 if (require.main === module) {
   const fs = require("fs"), path = require("path");

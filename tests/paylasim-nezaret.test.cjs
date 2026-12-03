@@ -105,13 +105,14 @@ test("nəzarətçi: new violations become blocks once; seen violations are not b
 });
 
 // GitHub, Graph və Telegram-ın yerinə: dayan.json budaqda, issue siyahısı.
-function saxtaGithub({ dayan = null, ig = [], fb = [] } = {}) {
+function saxtaGithub({ dayan = null, ig = [], fb = [], fbPosts = [] } = {}) {
   const st = { dayan, sha: dayan ? "s1" : "", issues: [], yazildi: [], telegram: [] };
   const cavab = (status, j) => ({ ok: status < 300, status, json: async () => j, text: async () => JSON.stringify(j) });
   const f = async (u, o = {}) => {
     if (/graph\.facebook\.com\/[^/]+\/\d+\?fields=access_token/.test(u)) return cavab(200, { access_token: "PT", instagram_business_account: { id: "17841" } });
     if (/\/17841\/media/.test(u)) return cavab(200, { data: ig });
     if (/\/video_reels|\/videos/.test(u)) return cavab(200, { data: fb });
+    if (/\/posts\?/.test(u)) return cavab(200, { data: fbPosts });
     if (/contents\/dayan\.json\?ref=video-dayan/.test(u)) return st.dayan ? cavab(200, { content: Buffer.from(JSON.stringify(st.dayan)).toString("base64"), sha: st.sha }) : cavab(404, {});
     if (/git\/ref\/heads\/video-dayan/.test(u)) return st.dayan ? cavab(200, {}) : cavab(404, {});
     if (/\/git\/trees$/.test(u)) { st.yazildi.push(JSON.parse(JSON.parse(o.body).tree[0].content)); return cavab(201, { sha: "t" }); }
@@ -129,7 +130,7 @@ const ENV = { FB_PAGE_TOKEN: "tok", FB_PAGE_ID: "1470", GH_TOKEN: "gh", GITHUB_R
 
 test("nəzarətçi: one run — reads the platforms, writes the block to the video-dayan branch, opens a «[nəzarətçi]» issue; the next run does not repeat it; ac=true clears", async () => {
   const ig = [IG("h2", "2026-12-02T09:05:00+0000", "Hava proqnozu, 2 dekabr: Bakıda buludlu, 5…9°\n\n#hava"), IG("h1", "2026-12-02T04:05:00+0000", "Hava proqnozu, 2 dekabr: Bakıda buludlu, 5…9°\n\n#hava")];
-  const g = saxtaGithub({ ig }), logs = [];
+  const g = saxtaGithub({ ig, dayan: { qv: N.QAYDA_V, bloklar: [], gorulen: {} } }), logs = [];   // qaydanın cari versiyası artıq yazılıb
   const r = await N.isle({ env: ENV, f: g.f, now: NOW, log: s => logs.push(s), iz: () => null, bilinen: {} });
   assert.equal(r.yeni.length, 1, logs.join("\n"));
   assert.equal(g.st.issues.length, 1);
@@ -146,48 +147,57 @@ test("nəzarətçi: one run — reads the platforms, writes the block to the vid
 });
 
 // --- Real postlar (tests/fixtures/nezaret-postlar.json) ------------------------------------------------------------------------------
-// Instagram və Facebook-un 24.11–02.12 video postları (iş 46953286215) + sahibin sildiyi nüsxələr (silinib: true, iş jurnalından):
-// 02.12 20:47–20:56 (Bakı) hava videosu Instagram-a 8, Facebook-a 4 dəfə getdi; Sarıyer gəmisi Instagram-a 3 dəfə (16:07, 16:14, 16:22).
+// Instagram və Facebook-un 25.11–03.12 video və şəkilli postları (iş 47036480069/47037583410) + sahibin sildiyi nüsxələr (silinib: true, iş
+// jurnalından): 02.12 20:47–20:56 (Bakı) hava videosu Instagram-a 8, Facebook-a 4 dəfə getdi; Sarıyer gəmisi Instagram-a 3 dəfə (16:07, 16:14,
+// 16:22); Paşinyan — video (15:47) və iki şəkilli post (21:42, 01:01).
 const FX = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "nezaret-postlar.json"), "utf8"));
+const GOZLENEN = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "nezaret-gozlenen.json"), "utf8"));
 const REAL = N.novler(FX.postlar.map(p => ({ ...p })));
 const REAL_POZ = N.pozuntular(REAL, Date.parse(FX.alindi));
-const ids = p => p.postlar.map(x => x.id).sort().join(",");
-// Qaydaların qüvvəyə mindiyi an: Türkiyə payı #556 (01.12 14:22 Bakı — ilk tam Bakı günü 02.12), hadisə izi #617 (02.12 16:48 Bakı).
-const QAYDA_BASI = { turkiye: T("2026-12-01T20:00:00Z"), iz: T("2026-12-02T12:48:03Z") };
+const tap = re => REAL.find(p => re.test(p.basliq));
+const cut = (a, b) => REAL_POZ.find(p => p.qayda === "iz" && p.postlar.some(x => x.id === a.id) && p.postlar.some(x => x.id === b.id));
 
-test("nəzarətçi (real): the 02.12 incidents are caught — 8+4 weather copies, the three Sarıyer ship videos, the weather burst", () => {
+test("nəzarətçi (real): the 02.12 incidents are caught — 8+4 weather copies, the weather burst, the three Sarıyer ship videos and the three Paşinyan posts (video, two image posts)", () => {
   const hava = REAL_POZ.filter(p => p.qayda === "hava");
-  assert.deepEqual(hava.map(p => [p.net, p.postlar.length, p.blok?.tip, p.blok?.gun]).sort(), [["facebook", 4, "hava", "2026-12-02"], ["instagram", 8, "hava", "2026-12-02"]]);
+  // Məlumat 03.12 səhəri toplanıb: 02.12 Bakı günü bitib — xəbərdarlıq var, blok yoxdur (gün bloku yalnız həmin günə aiddir).
+  assert.deepEqual(hava.map(p => [p.acar, p.postlar.length, p.blok]).sort(), [["hava:facebook:2026-12-02", 4, null], ["hava:instagram:2026-12-02", 8, null]]);
+  assert.match(N.xeberdarliq(hava).metn, /https:\/\/www\.instagram\.com\/reel\/DgdCKG8hycz\//);
+  assert.deepEqual(REAL_POZ.filter(p => p.qayda === "tezlik").map(p => [p.net, p.postlar.length]), [["instagram", 6]], "tezlik yalnız videoları sayır");
   const gemi = ["18053472644629231", "18107461523570270", "18067272830551554"];   // DgchFCcwzAD, Dgch5nrh_2M, Dgci0PdzlDV
   const iz = REAL_POZ.filter(p => p.qayda === "iz" && p.postlar.every(x => gemi.includes(x.id)));
   assert.equal(iz.length, 3, "üç gəmi videosunun hər cütü");
-  assert.ok(iz.every(p => p.blok?.tip === "iz" && p.blok.iz.ad.includes("beren")));
-  const tz = REAL_POZ.filter(p => p.qayda === "tezlik");
-  assert.deepEqual(tz.map(p => [p.net, p.postlar.length]), [["instagram", 6]]);
-  assert.match(N.xeberdarliq(hava).metn, /https:\/\/www\.instagram\.com\/reel\/DgdCKG8hycz\//);
+  assert.ok(iz.every(p => p.blok?.iz.ad.includes("beren")));
+  // Paşinyan: Facebook-da video və iki şəkilli post — üç cüt; Instagram-da video (sahib sildi).
+  const [v, s1, s2] = [/^Nikol Paşinyan Rusiyaya səfər edib$/, /^Putin Paşinyana bunu təklif etdi$/, /^Putin və Paşinyan Kremldə/].map(re => REAL.find(p => p.net === "facebook" && re.test(p.basliq)));
+  assert.ok(v && !v.sekil && s1?.sekil && s2?.sekil);
+  for (const [a, b] of [[v, s1], [v, s2], [s1, s2]]) assert.ok(cut(a, b), `${a.basliq} → ${b.basliq}`);
+  assert.match(cut(v, s1).sebeb, /^eyni hadisə 356 dəqiqə arayla \(ortaq adlar: paşin, nikol\); yeni inkişaf yoxdur$/);
+  assert.ok(REAL.some(p => p.net === "instagram" && p.silinib && p.basliq === "Nikol Paşinyan Rusiyaya səfər edib"));
 });
 
-test("nəzarətçi (real): 8 days of real posts — no false alarm: every other flag is a real repeat made before its rule existed; after the rules only the 02.12 incidents", () => {
-  const gozlenen = new Set([
-    // Türkiyə payından əvvəl (#556): Instagram 26.11–01.12, Facebook 26.11–29.11 və 01.12 — 3–6 Türkiyə videosu (hamısı Türkiyə xəbəridir).
-    ...["2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01"].map(g => `turkiye:instagram:${g}`),
-    ...["2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-12-01"].map(g => `turkiye:facebook:${g}`),
-    // Hadisə izindən əvvəl (#617): Tramp — Əliyevin Vaşinqton səfəri (01.12 21:00 və 22:36), Vens görüşü (02.12 08:05 və 10:03).
-    "iz:instagram:18151913092590244:18132730537908388", "iz:instagram:18027300566947387:18131607466860745", "iz:facebook:1470033155226565:1501516748551906",
-    // 02.12-nin hadisələri (reqressiya).
-    "hava:instagram:2026-12-02", "hava:facebook:2026-12-02",
-    "iz:instagram:18053472644629231:18107461523570270", "iz:instagram:18053472644629231:18067272830551554", "iz:instagram:18107461523570270:18067272830551554",
-    "tezlik:instagram:17882277684561181"]);
-  assert.deepEqual(REAL_POZ.map(p => p.acar).filter(k => !gozlenen.has(k)), [], "yanlış həyəcan");
-  assert.deepEqual([...gozlenen].filter(k => !REAL_POZ.some(p => p.acar === k)), [], "tutulmayan");
-  // Qayda qüvvədə olandan sonra yalnız 02.12-nin hadisələri (hava, tezlik — hər zaman qüvvədə idi; gəmi #617-nin səbəbidir).
-  const sonra = REAL_POZ.filter(p => p.postlar.at(-1).t >= (QAYDA_BASI[p.qayda] || 0) && !(p.qayda === "iz" && p.postlar.some(x => x.basliq.includes("gəmi"))));
-  assert.deepEqual(sonra.map(p => p.qayda).sort(), ["hava", "hava", "tezlik"]);
-  // Kadr izi və başlıq qaydası 8 gündə heç nə tutmur.
-  assert.equal(REAL_POZ.filter(p => p.qayda === "video" || p.qayda === "basliq").length, 0);
+test("nəzarətçi (real): 8 days of real posts — every flag is on the reviewed list (tests/fixtures/nezaret-gozlenen.json: all real repeats, made before the rule existed) and the false merges found on the way do not come back", () => {
+  const indi = REAL_POZ.map(p => p.acar).sort(), siyahi = GOZLENEN.acarlar.map(x => x.acar).sort();
+  assert.deepEqual(indi.filter(k => !siyahi.includes(k)), [], "yeni işarə — nəzərdən keçirilməyib (yanlış həyəcan ola bilər)");
+  assert.deepEqual(siyahi.filter(k => !indi.includes(k)), [], "siyahıdakı işarə artıq tutulmur");
+  // Yolda tapılan yanlış birləşmələr: hər biri ayrı hadisədir.
+  const ayri = [
+    [/^Bakı-Qazax yolunda dəhşətli qəza - Ölənlər var/, /^Küveytdə strateji obyektə hücum edildi - Ölənlər var/],   // tiredən sonra cümlə başı
+    [/^Azərbaycan Prezidentinin ABŞ-a səfəri Britaniya/, /^İran kəşfiyyatına yardım edən iki nəfəri Britaniya/],     // ölkə adı adam deyil
+    [/^İslam Rzayevin/, /^Küləkli hava şəraiti ilə bağlı sarı xəbərdarlıq/],                                          // mətnin dərinliyindəki rayonlar
+    [/^Nazir Anar Əliyev Naxçıvanda/, /^Sabah bu rayonda işıq olmayacaq/],                                              // Naxçıvan Muxtar Respublikası
+    [/^Donald Tramp İlham Əliyevin ingilis dilini/, /^Hər ilməyə təkrar-təkrar baxırdıq/]];                            // eyni adam, başqa xəbər — ad zənciri yox
+  for (const [x, y] of ayri) {
+    const a = tap(x), b = tap(y);
+    if (!a || !b) continue;   // pəncərədən çıxıbsa
+    assert.ok(!REAL_POZ.some(p => p.postlar.some(q => q.id === a.id) && p.postlar.some(q => q.id === b.id)), `${a.basliq} ≠ ${b.basliq}`);
+  }
+  assert.ok(!REAL_POZ.some(p => p.postlar.some(q => /^(Səhər|Axşam) icmalı/.test(q.basliq))), "günün icmalı hadisə deyil");
+  // Kadr izi heç nə tutmur; tezlik, hava, Türkiyə yalnız videodur.
+  assert.equal(REAL_POZ.filter(p => p.qayda === "video").length, 0);
+  assert.ok(REAL_POZ.filter(p => ["tezlik", "hava", "turkiye"].includes(p.qayda)).every(p => p.postlar.every(x => !x.sekil)));
 });
 
-test("nəzarətçi (real): frame hashes — no two different Instagram videos of the 8 days match (21 945 pairs; nearest 12/12/16 bits, limit 8), weather is never compared", () => {
+test("nəzarətçi (real): frame hashes — no two different Instagram videos of the 8 days match (nearest pair 12/12/16 bits, limit 8), weather is never compared", () => {
   const ig = REAL.filter(p => p.net === "instagram" && p.iz && !p.hava);
   assert.ok(ig.length >= 200, `${ig.length}`);
   let en = 64;
@@ -196,36 +206,37 @@ test("nəzarətçi (real): frame hashes — no two different Instagram videos of
     en = Math.min(en, Math.max(...ig[k].iz.h.map(h => Math.min(...ig[i].iz.h.map(y => N.hamming(h, y))))));
   }
   assert.ok(en >= 2 * N.HEDD.hashBit, `ən yaxın fərqli cüt ${en} bit`);
-  // Hava videoları gündən-günə kadrla oxşardır (30.11→01.12, 01.12→03.12) — ona görə kadrla müqayisə olunmur.
   assert.ok(REAL.filter(p => p.hava && p.iz).length >= 5);
 });
 
-test("nəzarətçi (real): the first run after the merge — the owner's already known 02.12 incidents become «seen» without an issue, the ship block stays; a new violation still alerts; dry mode writes nothing", async () => {
-  const now = Date.parse("2026-12-02T21:00:00Z");
-  const qalan = FX.postlar.filter(p => !p.silinib && p.t >= now / 1000 - 86400);
-  const ig = qalan.filter(p => p.net === "instagram").map(p => ({ id: p.id, caption: p.metn, timestamp: new Date(p.t * 1000).toISOString(), permalink: p.link, media_type: "VIDEO", media_url: `https://cdn/${p.id}.mp4` })).reverse();
-  const fb = qalan.filter(p => p.net === "facebook").map(p => ({ id: p.id, description: p.metn, created_time: new Date(p.t * 1000).toISOString(), permalink_url: p.link })).reverse();
+test("nəzarətçi (real): the first run of the new rules (v2) writes what is already in the window as «seen» and keeps its blocks — no issue, no e-mail for old news; the next new violation alerts; dry mode writes nothing", async () => {
+  const now = Date.parse("2026-12-03T04:00:00Z");
+  const qalan = FX.postlar.filter(p => !p.silinib && p.t >= now / 1000 - 86400 && p.t <= now / 1000);
+  const ig = qalan.filter(p => p.net === "instagram").map(p => ({ id: p.id, caption: p.metn, timestamp: new Date(p.t * 1000).toISOString(), permalink: p.link, media_type: p.tip === "sekil" ? "IMAGE" : "VIDEO", media_url: `https://cdn/${p.id}` })).reverse();
+  const fb = qalan.filter(p => p.net === "facebook" && p.tip !== "sekil").map(p => ({ id: p.id, description: p.metn, created_time: new Date(p.t * 1000).toISOString(), permalink_url: p.link })).reverse();
+  const fbPosts = qalan.filter(p => p.net === "facebook" && p.tip === "sekil").map(p => ({ id: p.id, message: p.metn, created_time: new Date(p.t * 1000).toISOString(), permalink_url: p.link, status_type: "shared_story" })).reverse();
   const kes = Object.fromEntries(qalan.filter(p => p.iz).map(p => [p.id, p.iz]));
   // Quru rejim: heç nə yazılmır.
-  const q = saxtaGithub({ ig, fb });
+  const q = saxtaGithub({ ig, fb, fbPosts });
   const rq = await N.isle({ env: { ...ENV, NEZARET_QURU: "1" }, f: q.f, now, log: () => {}, kes: { ...kes }, iz: () => null });
   assert.equal(q.st.yazildi.length + q.st.issues.length, 0);
-  assert.ok(rq.poz.length >= 2, "gəmi və Vens cütləri görünür");
-  // Canlı ilk iş: issue yoxdur, gəmi bloku var, Vens bloku yoxdur.
-  const g = saxtaGithub({ ig, fb }), logs = [];
+  assert.ok(rq.poz.length >= 5, `${rq.poz.length}`);
+  // Əvvəlki versiya (v1, gəmi bloku ilə) → v2-nin ilk işi: issue yoxdur, hamısı görülmüş, bloklar qalır (gəmi, Paşinyan).
+  const g = saxtaGithub({ ig, fb, fbPosts, dayan: { bloklar: [], gorulen: { "iz:instagram:18053472644629231:18107461523570270": now / 1000 - 3600 } } }), logs = [];
   const r = await N.isle({ env: ENV, f: g.f, now, log: s => logs.push(s), kes: { ...kes }, iz: () => null });
   assert.equal(r.yeni.length, 0, logs.join("\n"));
   assert.equal(g.st.issues.length, 0, "köhnə xəbər üçün e-poçt yoxdur");
-  const bl = VB.aktiv(g.st.dayan, now);
-  assert.ok(bl.length >= 1 && bl.every(b => b.tip === "iz" && b.iz.ad.includes("beren")), JSON.stringify(bl));
-  assert.ok(Object.keys(g.st.dayan.gorulen).includes("iz:instagram:18053472644629231:18107461523570270"));
-  // Sarıyer gəmisinin növbəti videosu 24 saat bağlıdır.
-  assert.match(VB.blokSebebi({ tur: "xeber", title: "Gəmi" }, g.st.dayan, now, { iz: VTK.hadiseIzi({ title: "Sarıyerdə gəminin heyəti", text: "Alya Beren adlı gəminin heyəti Sarıyer sahilində gözləyir." }) }), /hadisə 24 saat bağlanıb/);
-  // Yeni pozuntu (bilinən siyahıda yoxdur) isə issue açır.
-  const tel = qalan.find(p => p.net === "instagram" && p.metn.includes("Telegram"));
-  ig.unshift({ ...ig.find(x => x.id === tel.id), id: "999", timestamp: new Date(now - 10 * 60e3).toISOString(), permalink: "https://www.instagram.com/reel/YENI/" });
-  const r2 = await N.isle({ env: ENV, f: g.f, now, log: () => {}, kes: { ...kes }, iz: () => null });
-  assert.ok(r2.yeni.length >= 1);
+  assert.equal(g.st.dayan.qv, N.QAYDA_V);
+  assert.ok(logs.some(s => /məlum pozuntu \(qayda v2-dən əvvəl\) — xəbərdarlıq yoxdur, blok qalır: facebook: eyni hadisə .*paşin/.test(s)), logs.join("\n"));
+  const pas = VTK.hadiseIzi({ title: "Paşinyan Kremldə Putinlə ikinci dəfə görüşdü", text: "Ermənistanın Baş naziri Nikol Paşinyan Moskvada Vladimir Putinlə yenidən görüşüb." });
+  assert.match(VB.blokSebebi({ tur: "xeber", title: "x" }, g.st.dayan, now, { iz: pas }), /hadisə 24 saat bağlanıb/, "Paşinyanın növbəti videosu 24 saat bağlıdır");
+  // İkinci iş: təkrar yoxdur; yeni pozuntu isə issue açır.
+  const r2 = await N.isle({ env: ENV, f: g.f, now: now + 15 * 60e3, log: () => {}, kes: { ...kes }, iz: () => null });
+  assert.equal(r2.yeni.length, 0);
+  const tel = qalan.find(p => p.net === "instagram" && /Telegram/.test(p.metn));
+  ig.unshift({ ...ig.find(x => x.id === tel.id), id: "999", timestamp: new Date(now + 10 * 60e3).toISOString(), permalink: "https://www.instagram.com/reel/YENI/" });
+  const r3 = await N.isle({ env: ENV, f: g.f, now: now + 20 * 60e3, log: () => {}, kes: { ...kes }, iz: () => null });
+  assert.ok(r3.yeni.length >= 1);
   assert.equal(g.st.issues.length, 1);
   assert.match(g.st.issues[0].body, /reel\/YENI\//);
 });

@@ -24,7 +24,16 @@ const ZEIF_AD = new Set(("azərb türki türkə rusiy ukray iran gürcü ermən 
   "hökum kabin birlə millə şura assam fond bank akade agent depar baş ali səhiy təhsi nəqli energ iqtis ekolo mədən idman gənclə " +
   "xəstə unive məktə bələd icra ofis " +
   // Görüş yeri (2026-12-02, Paşinyan: «Putin və Paşinyan Kremldə …» — «Kreml» Moskva kimi yerdir, hadisənin adamı deyil):
-  "kreml").split(" ").map(w => w.slice(0, 5)));
+  "kreml " +
+  // Adın içindəki ümumi söz və yer (2026-12-03, 8 günün şəkilli postları): «Böyük Britaniya», «Amerika Birləşmiş Ştatları», «Ağ Evdə»,
+  // «Vitse-prezident» adam deyil.
+  "böyük ştatl vitse evdə evin evi " +
+  // Qurum, region və liqa sözləri (8 günün postları: iki fərqli hava xəbərdarlığı «Milli Hidrometeorologiya Xidməti» ilə, Naxçıvan nazirinin
+  // qəbulu işıq kəsilməsi ilə, Premyer Liqanın fərqli oyunları «Premyer Liqa» ilə birləşirdi):
+  "ölkə hidro meteo media yayım muxta naxçı premy liqa çempi").split(" ").map(w => w.slice(0, 5)));
+// 4 hərfli zəif kök şəkilçili formanı da tutur: «Bakıda» (bakıd), «İranın» (iranı), «Şurası» (şuras), «İraqda».
+const ZEIF4 = [...ZEIF_AD].filter(w => w.length === 4);
+const zeif = k => ZEIF_AD.has(k) || ZEIF4.some(z => k.startsWith(z));
 const INKISAF = [["xilas", /xilas (edil|olun)|qurtarıl/u], ["təxliyə", /təxliyə (edil|olun)/u], ["tapıldı", /(?<!\p{L})tapıl/u],
   ["saxlanıldı", /saxlanıl|həbs (edil|olun)|(?<!\p{L})tutul(ub|du)/u], ["ölüm", /həlak|(?<!\p{L})öl(üb|dü|ən)(?!\p{L})|vəfat/u],
   ["yaralı", /yaralan/u], ["söndürüldü", /söndürül/u], ["hökm", /hökm|məhkum/u], ["istefa", /istefa/u], ["açıldı", /yenidən açıl|bərpa (edil|olun)/u]];
@@ -41,7 +50,7 @@ function adZenciri(metn) {
     let cari = [];
     const bagla = () => { if (cari.length) z.push(cari); cari = []; };
     (c.match(/[\p{L}\p{N}]+/gu) || []).forEach((w, i) => {
-      if (!/^\p{Lu}\p{Ll}*$/u.test(w) || ZEIF_AD.has(kok(w))) return bagla();
+      if (!/^\p{Lu}\p{Ll}*$/u.test(w) || zeif(kok(w))) return bagla();
       if (i === 0 || w.length < 3) return;
       const k = kok(w);
       ad.add(k);

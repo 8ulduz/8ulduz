@@ -19,7 +19,7 @@ const bakuGunSonu = ms => (Math.floor((ms + BAKU) / 86400e3) + 1) * 86400 - BAKU
 const bos = () => ({ v: 1, yenilendi: 0, bloklar: [], gorulen: {} });
 function normal(d) {
   const o = d && typeof d === "object" ? d : {};
-  return { v: 1, yenilendi: Number(o.yenilendi) || 0, bloklar: Array.isArray(o.bloklar) ? o.bloklar.filter(b => b && b.tip) : [],
+  return { v: 1, yenilendi: Number(o.yenilendi) || 0, ...(Number(o.qv) ? { qv: Number(o.qv) } : {}), bloklar: Array.isArray(o.bloklar) ? o.bloklar.filter(b => b && b.tip) : [],
     gorulen: o.gorulen && typeof o.gorulen === "object" ? o.gorulen : {} };
 }
 const aktiv = (d, now = Date.now()) => (d?.bloklar || []).filter(b => b.bitir == null || Number(b.bitir) > now / 1000);
