@@ -84,8 +84,8 @@ class QuotaTest(unittest.TestCase):
 
         def models(key, lite=False):
             return ["new-flash-lite"] if lite else ["b-flash", "a-flash"]
-        # Əvvəlki qayda (X_LITE=0): flash, lite yalnız qısa videolar üçün. 2026-12-03-dən susmaya görə lite əvvəldir — GeminiPayTest.
-        with mock.patch.object(xy, "_safe_models", models), mock.patch.object(xy, "GEMINI_MODEL", ""), mock.patch.object(xy, "X_LITE", False), \
+        # Flash və lite qaydası (Gemma-sız; flash → Gemma → lite sırası: tests/test_x_gemini_pay.py).
+        with mock.patch.object(xy, "_safe_models", models), mock.patch.object(xy, "GEMINI_MODEL", ""), mock.patch.object(xy, "X_GEMMA", False), \
              mock.patch.object(xy.urllib.request, "urlopen", fake_urlopen), mock.patch.object(xy.time, "sleep", sleeps.append):
             self.assertEqual(xy.ask_gemini("p", "k"), "", "xəbər yazısı «lite» işlətmir")
             self.assertEqual(calls, ["b-flash", "a-flash"], "kvota xətasında hər model bir dəfə")
@@ -643,9 +643,7 @@ class GeminiDownTest(unittest.TestCase):
              mock.patch.object(xy.urllib.request, "urlopen", fake):
             self.assertEqual(xy.ask_gemini("x", "k"), "")
         self.assertTrue(asked, "siyahı boş olsa da Gemini çağırılır")
-        # 2026-12-03-dən lite əvvəldir (X_LITE; tests/test_x_gemini_pay.py): bilinən lite, sonra bilinən flash.
-        self.assertIn(xy.LITE_MODELS[0] + ":generateContent", asked[0])
-        self.assertTrue(any(xy.FALLBACK_MODELS[0] + ":generateContent" in u for u in asked), asked)
+        self.assertIn(xy.FALLBACK_MODELS[0] + ":generateContent", asked[0])
 
     def test_news_videos_never_go_without_gemini(self):
         from unittest import mock
@@ -1086,7 +1084,7 @@ class DefterTest(unittest.TestCase):
             xy.gunluk_bitdi.clear()
             with mock.patch.dict(xy.os.environ, {"GEMINI_SAY_FAYL": str(path), "GEMINI_API_KEY_2": "k2"}), \
                  mock.patch.object(xy, "_safe_models", return_value=["tek-flash"]), mock.patch.object(xy, "GEMINI_MODEL", ""), \
-                 mock.patch.object(xy.time, "sleep", lambda s: None), \
+                 mock.patch.object(xy, "X_GEMMA", False), mock.patch.object(xy.time, "sleep", lambda s: None), \
                  mock.patch.object(xy.urllib.request, "urlopen", fake_urlopen), contextlib.redirect_stdout(io.StringIO()) as out:
                 self.assertEqual(xy.ask_gemini("p", "k1", 100), gozlenen)
             self.assertEqual(calls, acarlar, (k1, k2))
