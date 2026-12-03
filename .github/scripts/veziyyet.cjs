@@ -86,6 +86,9 @@ function tesdiq(ad, yeni, evvelki) {
 }
 
 const acar = () => process.env[process.env.ACAR_ENV || ""] || "";
+// Açar dəyişib (koordinator, 2026-12-03): budaqda bu vəziyyətin formada paketi var, amma heç biri bu açarla açılmır — bot tokeni və ya
+// client secret yenilənib. Sakit keçmir: jurnalda ::warning::, bərpa keşdən (yoxdursa boş), növbəti paket yeni açarla yazılır.
+const acarDeyisib = (ad, secret, ...paketler) => paketler.some(p => forma(p) && p.ad === ad) && !paketler.some(p => ac(p, secret, ad));
 
 function berpa(ad, fayl, budaq) {
   const secret = acar();
@@ -93,7 +96,9 @@ function berpa(ad, fayl, budaq) {
   const b = budaqdan(budaq, [`${ad}.json`, `${ad}.prev.json`]);
   let kes = null, kesAt = 0;
   if (fs.existsSync(fayl)) { kes = parse(fs.readFileSync(fayl, "utf8")); kesAt = fs.statSync(fayl).mtimeMs; }
-  const q = sec({ ad, secret, son: parse(b?.[`${ad}.json`]), evvel: parse(b?.[`${ad}.prev.json`]), kes, kesAt });
+  const son = parse(b?.[`${ad}.json`]), evvel = parse(b?.[`${ad}.prev.json`]);
+  if (acarDeyisib(ad, secret, son, evvel)) console.log(`::warning::veziyyet ${ad}: budaqdakı paket bu açarla açılmır — açar (${process.env.ACAR_ENV}) dəyişib; ${kes ? "keşdən bərpa olunur" : "keş də yoxdur, boş başlayır"}, növbəti paket yeni açarla yazılacaq`);
+  const q = sec({ ad, secret, son, evvel, kes, kesAt });
   if (!q) { console.log(`veziyyet ${ad}: ${b ? "budaqda" : "budaq yoxdur,"} keşdə də vəziyyət yoxdur — boş başlayır`); return; }
   const say = SAYGAC[ad]?.say(q.state);
   console.log(`veziyyet ${ad}: ${q.menbe} (${new Date(q.at).toISOString().slice(0, 16)}Z${say != null ? `, ${SAYGAC[ad].nedir}: ${say}` : ""})${q.qeyd ? ` — ${q.qeyd}` : ""}`);
@@ -107,7 +112,8 @@ function ixrac(ad, fayl, qovluq, budaq) {
   const yeni = fs.existsSync(fayl) ? parse(fs.readFileSync(fayl, "utf8")) : null;
   if (!yeni) { console.log(`veziyyet ${ad}: fayl yoxdur və ya pozulub — paket yaranmır`); return; }
   const b = budaqdan(budaq, [`${ad}.json`]);
-  const evvel = ac(parse(b?.[`${ad}.json`]), secret, ad);
+  const evvelP = parse(b?.[`${ad}.json`]), evvel = ac(evvelP, secret, ad);
+  if (acarDeyisib(ad, secret, evvelP)) console.log(`::warning::veziyyet ${ad}: budaqdakı köhnə paket bu açarla açılmır — açar (${process.env.ACAR_ENV}) dəyişib; yeni paket yeni açarla yazılır (təsdiq köhnə vəziyyətsiz)`);
   const t = tesdiq(ad, yeni, evvel?.state);
   if (!t.ok) { console.log(`::warning::veziyyet ${ad}: ${t.sebeb}`); return; }
   fs.mkdirSync(qovluq, { recursive: true });
@@ -125,7 +131,7 @@ function yoxla(ad, qovluq, budaq) {
   return 0;
 }
 
-module.exports = { seal, unseal, paket, ac, forma, sec, tesdiq, SAYGAC, keyOf };
+module.exports = { seal, unseal, paket, ac, forma, sec, tesdiq, acarDeyisib, SAYGAC, keyOf };
 
 if (require.main === module) {
   const [cmd, ...a] = process.argv.slice(2);

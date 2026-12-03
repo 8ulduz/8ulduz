@@ -10,6 +10,11 @@ const VS = require("../.github/scripts/video-ssenari.cjs");
 
 const LITE = "gemini-3.5-flash-lite", LITE2 = "gemini-3.1-flash-lite", ORDER = [LITE, LITE2];
 const NOW = Date.parse("2026-12-03T07:00:00Z");
+// Saat (gemini-say.cjs _saat): dəftər NOW ilə yazılır (kvota günü, «bitib» vaxtı NOW − 10 dəq), VS.gemini() isə saatı özü oxuyur.
+// Bitən model YOXLA_DEQ (60) dəqiqədən sonra yenidən sınanır: test yalnız 03.12 06:50–07:50 UTC arasında keçirdi, sonra açar 1 «təzədən
+// açıq» görünürdü (2026-12-03 07:51-dən main-də qırmızı). Bütün fayl NOW-da işləyir; sonda real saat qaytarılır.
+GS._saat(() => NOW);
+test.after(() => GS._saat());
 const defter = d => { const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "qv-")), "gemini.json"); fs.writeFileSync(f, JSON.stringify({ gun: GS.gunOf(NOW), m: {}, bitib: {}, ...d })); GS._sifirla(); return f; };
 const t0 = Math.floor(NOW / 1000) - 600;
 // Açar 1 dolu (Muşun səhəri): iki lite model günlük limitdə.
