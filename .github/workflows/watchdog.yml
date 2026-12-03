@@ -305,6 +305,24 @@ jobs:
           [ "$n" = 0 ] || exit 0
           gh workflow run izle.yml --ref main && echo "Telegram botu başladıldı." || echo "::warning::Telegram botu başladılmadı (növbəti yoxlamada yenə cəhd olunur)."
 
+      # Tokenlərin yoxlaması (token-yoxla.yml; 2026-12-03 auditi, boşluq 5) 6 saatda bir: Facebook, YouTube, TikTok, Telegram — ölü və ya
+      # bitməyə yaxın token «[sağlamlıq] Token: …» issue-su açır, düzələndə özü bağlanır. Bu reponun cədvəli etibarsızdır: onu zəncir başladır
+      # (heç işləməyibsə də). Bu pəncərədə artıq iş varsa və ya siyahı oxunmasa heç nə etmir. Söndürmək: Variables TOKEN_YOXLA=0.
+      - name: Token yoxlamasını başlat (6 saatda bir)
+        if: ${{ !cancelled() && (vars.TOKEN_YOXLA || '1') != '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TOKEN_EVERY: 21600
+        run: |
+          set -uo pipefail
+          last="$(gh run list --workflow token-yoxla.yml --branch main --limit 1 --json createdAt --jq '.[0].createdAt // "yox"' 2>/dev/null)" || exit 0
+          if [ "$last" != yox ]; then
+            was="$(date -u -d "$last" +%s 2>/dev/null)" || exit 0
+            [ $(( was / TOKEN_EVERY )) -ge $(( $(date -u +%s) / TOKEN_EVERY )) ] && exit 0
+          fi
+          gh workflow run token-yoxla.yml --ref main || echo "::warning::Token yoxlaması başladılmadı (növbəti yoxlamada yenə cəhd olunur)."
+
       # Qarşılıqlı nəzarət (koordinator, 2026-12-03, Codex rəyi): GitHub-dan kənar gözətçi (Cloudflare Worker «gozetci»,
       # docs/gozetci-worker.md) hər cron-da öz son vaxtını status ünvanında verir. Burada oxunur: 30 dəqiqədən çox susubsa
       # «[sağlamlıq] Gözətçi susur» issue-su açılır, yenidən işləyəndə özü bağlanır (.github/scripts/gozetci-yoxla.cjs). Variables →

@@ -1,0 +1,75 @@
+name: Tokenlərin yoxlaması
+# Platforma tokenləri (Facebook, YouTube, TikTok, Telegram) 6 saatda bir yoxlanır (2026-12-03 auditi, docs/proses-xeritesi.md boşluq 5):
+# token ölüb və ya 14 gündən az qalıbsa «[sağlamlıq] Token: <platforma>» issue-su açılır (sahibə e-poçt), düzələndə özü bağlanır.
+# Əvvəl tokenlər yalnız istifadə anında yoxlanırdı: Facebook-un 403 xətası 4 gündə 15 qırmızı işdə təkrarlandı, issue açılmadı.
+# Yoxlama ucuzdur (platforma başına bir sorğu) və heç nə dəyişmir: TikTok-un zənciri yenilənmir (yalnız müddətinə baxılır), vəziyyətin
+# keşi yalnız oxunur. Ətraflı: .github/scripts/token-yoxla.cjs.
+#
+# Başladan: nəzarətçi zənciri (watchdog.yml «Token yoxlamasını başlat», 6 saatda bir) — bu reponun cədvəli etibarsızdır, cron ehtiyatdır.
+# Söndürmək: Variables TOKEN_YOXLA=0 (nəzarətçi başlatmır).
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 1,7,13,19 * * *"
+  pull_request:
+    paths:
+      - .github/scripts/token-yoxla.cjs
+      - .github/scripts/saglamliq.cjs
+      - .github/workflows/token-yoxla.yml
+      - tests/token-yoxla.test.cjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: token-yoxla-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  yoxla:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # issues: write — yalnız «[sağlamlıq] Token: …» issue-ları.
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts/
+            .github/video-dil/
+            .github/workflows/watchdog.yml
+            .github/workflows/token-yoxla.yml
+            tests/token-yoxla.test.cjs
+          sparse-checkout-cone-mode: false
+      # PR-da yalnız test: canlı tokenlər və issue-lar yoxdur.
+      - name: Test
+        if: github.event_name == 'pull_request'
+        run: node --test tests/token-yoxla.test.cjs
+      - name: TikTok-un vəziyyəti (yalnız oxu)
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .tiktok
+          key: tiktok-state-yoxla-${{ github.run_id }}
+          restore-keys: tiktok-state-
+      - name: Yoxla
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: node .github/scripts/token-yoxla.cjs

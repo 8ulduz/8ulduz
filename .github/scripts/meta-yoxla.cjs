@@ -70,6 +70,10 @@ async function check({ env = process.env, f = fetch, now = Date.now() } = {}) {
 
   // 1. Açar
   const dbg = await get("debug_token", { input_token: T });
+  // Meta-nın sorğu həddi (#4, #17, #32, #613) açarın xətası deyil (2026-12-03 auditi: 12-01-də iki iş «açar etibarsızdır: (#4) Application
+  // request limit reached» yazıb qırmızı oldu): xəbərdarlıq, iş qırmızı olmur, açar növbəti dəfə yoxlanır.
+  const limitKod = Number(dbg?.error?.code ?? dbg?.data?.error?.code);
+  if ([4, 17, 32, 613].includes(limitKod)) { out.warn.push(`Meta-nın sorğu həddi (#${limitKod}) — açar bu dəfə yoxlanmadı (açarın xətası deyil)`); out.limit = true; return out; }
   const d = dbg?.data || {};
   const scopes = new Set(d.scopes || []);
   out.token = { valid: d.is_valid === true, type: d.type || "?", app: d.application || "", appId: d.app_id || "",
