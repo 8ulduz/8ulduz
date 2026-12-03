@@ -788,11 +788,17 @@ function focusOf(c, opt = {}) {
 //   üzlər 9:16 pəncərəyə (kənardan UZ_KENAR ehtiyatla) sığırsa pəncərə onları tam içinə alır (hərəkətin yeri sığırsa o qalır);
 //   sığmırsa (iki nəfər, geniş səhnə, üz yerini dəyişir) kəsilmir — «tam en»: kadr enində ortada, yuxarı/aşağı onun bulanıq nüsxəsi.
 // Üzlər bilinmirsə, üz yoxdursa və ya sığmırsa kəsim yoxdur — tam en (cerceve, 2026-12-02).
-const UZ_KENAR = 0.03;
+// Kəsim həddi (koordinator, 2026-12-03; Muş önizləməsi, iş 47063199239 — 540×540, tapma bir üz tapdı, «üzlər hərəkətin pəncərəsindədir»,
+// mənbə kadrının 44%-i kəsildi: telefon tutan qadın sağ kənarda yarım, uşaqlar kəsik; canlı nüsxədə (iş 47044873250) eyni klip «üz yoxdur»
+// ilə tam en getmişdi; sahib: «hərşey yarım düşür»). 9:16 kəsim yalnız mənbə kadrının ən çox KESIM_HEDD payı itəndə olar — 9:16-ya yaxın
+// şaquli mənbə. Kvadrat (44%), 4:5 (~29%), 3:4 (~25%) və üfüqi mənbə üzdən asılı olmayaraq həmişə tam endir: bir üzün pəncərəyə sığması
+// kadrdakı başqa adamların və obyektlərin sığması demək deyil.
+const UZ_KENAR = 0.03, KESIM_HEDD = 0.15;
 function uzKesim(c, uzler) {
   if (!fitsWide(c) || !Array.isArray(uzler) || !uzler.length) return null;
   const frac = (c.h * W / H) / c.w;
   if (!(frac > 0 && frac < 1)) return null;
+  if (1 - frac > KESIM_HEDD + 1e-9) return { tamEn: true, uzSebeb: `9:16 kəsim mənbə kadrının ${Math.round((1 - frac) * 100)}%-ni atardı (hədd ${Math.round(KESIM_HEDD * 100)}%)` };
   const x0 = Math.min(...uzler.map(u => u.x0)), x1 = Math.max(...uzler.map(u => u.x1));
   if (!(x1 > x0)) return null;
   if (x1 - x0 + 2 * UZ_KENAR > frac) return { tamEn: true, uzSebeb: `üzlər (${x0.toFixed(2)}–${x1.toFixed(2)}) 9:16 pəncərəyə (${frac.toFixed(2)}) sığmır` };
@@ -1301,7 +1307,7 @@ async function render(a, out, opt = {}) {
   }
 }
 
-module.exports = { planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,

@@ -142,7 +142,10 @@ test("tiktok: pause, daily cap and gap plan the owner's item the same way; a sen
   const wf = n => fs.readFileSync(path.join(__dirname, "../.github/workflows", n), "utf8");
   for (const n of ["youtube.yml", "tiktok.yml"]) { assert.match(wf(n), /\n  post:\n[\s\S]*?permissions:\n      contents: read\n      actions: write\n/, n); assert.match(wf(n), /GH_TOKEN: \$\{\{ github\.token \}\}/, n); assert.match(wf(n), /\.github\/scripts\/video-sonra\.cjs/, n); }
   const sv = wf("sosial-video.yml");
-  for (const n of ["tiktok", "youtube"]) assert.match(sv, new RegExp(`\n  ${n}:\n    needs: video\n    # actions: write[^\n]*\n    permissions:\n      contents: read\n      actions: write\n`), n);
+  // tiktok: contents: write yalnız tiktok.yml-in sirrsiz «veziyyet» işi üçündür (token zənciri «tiktok-veziyyet» budağına; boşluq 6,
+  // tests/veziyyet.test.cjs) — sətrin şərhi bunu deyir; youtube yalnız oxuyur.
+  for (const [n, c] of [["tiktok", "write   # yalnız tiktok\\.yml-in sirrsiz «veziyyet» işi üçün[^\n]*"], ["youtube", "read"]])
+    assert.match(sv, new RegExp(`\n  ${n}:\n    needs: video\n    # actions: write[^\n]*\n    permissions:\n      contents: ${c}\n      actions: write\n`), n);
   const vy = wf("video-yeniden.yml");
   assert.match(vy, /sonra:\n\s+description: .*\n\s+type: boolean\n\s+default: false/);
   assert.match(vy, /YOUTUBE_SONRA: \$\{\{ inputs\.sonra && '1' \|\| '' \}\}\n\s+SONRA_RUN: \$\{\{ inputs\.run_id \}\}/);

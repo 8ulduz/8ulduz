@@ -514,7 +514,13 @@ test("tiktok: caption fits TikTok (≤2200), ends with the site and hashtags", (
 
 test("tiktok: workflow — own job, no write access, the code never sits in env, state cache survives re-runs", () => {
   const wf = fs.readFileSync(path.join(__dirname, "../.github/workflows/tiktok.yml"), "utf8");
-  assert.ok(!/contents: write/.test(wf) && !/git push/.test(wf), "main-ə və budaqlara yazmır");
+  // Yazma icazəsi yalnız sirrsiz «veziyyet» işindədir: token zəncirini şifrəli paket kimi «tiktok-veziyyet» budağına yazır
+  // (veziyyet-yaz.yml; 2026-12-03 auditi, boşluq 6). Paylaşan iş (post, sirlər) yazmır; main-ə və başqa budaqlara heç nə yazılmır.
+  const jobs = wf.slice(wf.indexOf("\njobs:\n")).split(/\n  (?=[a-z_-]+:\n)/).slice(1);
+  const yazan = jobs.filter(j => /contents: write/.test(j));
+  assert.ok(yazan.length === 1 && /^veziyyet:\n/.test(yazan[0]) && !/secrets\./.test(yazan[0]) && yazan[0].includes("uses: ./.github/workflows/veziyyet-yaz.yml")
+    && yazan[0].includes("budaq: tiktok-veziyyet"), "yalnız sirrsiz vəziyyət işi yazır, yalnız öz budağına");
+  assert.ok(!/contents: write/.test(jobs.find(j => /^post:\n/.test(j))) && !/git push/.test(wf), "paylaşan iş yazmır; main-ə və budaqlara git push yoxdur");
   assert.ok(!/inputs\.kod\s*}}/.test(wf.split("\n").filter(l => /^\s+[A-Z_]+:/.test(l)).join("\n")), "kod env-ə qoyulmur");
   assert.match(wf, /group: tiktok\n\s+cancel-in-progress: false/);
   assert.match(wf, /key: tiktok-state-\$\{\{ github\.run_id \}\}-\$\{\{ github\.run_attempt \}\}/);
