@@ -348,12 +348,22 @@ function videoFasile(postlar, xetalar, now = Date.now(), { deq = FASILE.deq, saa
   const kohne = deqOnce == null || deqOnce >= deq;
   return { problem: kohne && pencerede, yaxsi: !kohne, son, deqOnce, pencerede };
 }
-function videoFasileMetn(v, aktivBloklar = [], deq = FASILE.deq) {
+// Video işlərinin vəziyyəti (sosial-video keşi, iş axını yalnız oxuyur): son deq dəqiqədə kadr yoxlamasından keçə bilməyən namizədlər
+// (state.gc — MV.gecYaz). Yoxlanmamış video getmir (koordinator, 2026-12-03): Gemini tam düşəndə bütün namizədlər gözləyir — issue bunu
+// səbəb kimi göstərir. Fayl yoxdursa və ya oxunmursa null.
+function gecOxu(file, now = Date.now(), deq = FASILE.deq) {
+  let st;
+  try { st = JSON.parse(require("fs").readFileSync(file, "utf8")); } catch { return null; }
+  const sec = now / 1000, list = Object.values(st?.gc && typeof st.gc === "object" ? st.gc : {}).filter(o => o && sec - Number(o.t) < deq * 60).sort((a, b) => b.t - a.t);
+  return { say: list.length, son: list[0] || null };
+}
+function videoFasileMetn(v, aktivBloklar = [], deq = FASILE.deq, gec = null) {
   const vaxt = t => (t ? `${SAAT(t)} (Bakı)` : "son 24 saatda yoxdur");
   return [`Instagram və Facebook-a ${v.deqOnce == null ? "son 24 saatda" : `${v.deqOnce} dəqiqədir`} video getməyib (hədd ${deq} dəqiqə, Bakı ${FASILE.saat[0]}:00–${FASILE.saat[1]}:00).`,
     `Son video: Instagram ${vaxt(v.son.instagram)}, Facebook ${vaxt(v.son.facebook)}.`,
     aktivBloklar.length ? `Aktiv bloklar (nəzarətçi): ${aktivBloklar.map(b => `${b.tip}${b.gun ? ` ${b.gun}` : ""}`).join(", ")}.` : "Aktiv blok yoxdur.",
-    "Ehtimal olunan səbəblər: Gemini kvotası, Facebook tokeni, video növbəsinin ilişməsi, GitHub insidenti. Video işlərinin jurnalı: Actions → «Video xəbər».",
+    gec?.say ? `Səbəb: Gemini cavab vermir, namizədlər gözləyir — son ${deq} dəqiqədə ${gec.say} namizəd kadr yoxlamasından keçə bilmədi (yoxlanmamış video getmir; namizəd 45 dəqiqə sonra yenidən yoxlanır). Son: ${SAAT(gec.son.t)} (Bakı) — ${gec.son.s}.`
+      : "Ehtimal olunan səbəblər: Gemini kvotası, Facebook tokeni, video növbəsinin ilişməsi, GitHub insidenti. Video işlərinin jurnalı: Actions → «Video xəbər».",
     "Video gedəndə bu issue özü bağlanacaq."].join("\n\n");
 }
 
@@ -414,7 +424,7 @@ async function isle({ env = process.env, f = globalThis.fetch, now = Date.now(),
   if (vf.qerar) log(`nəzarətçi: «video getmir» yoxlanmadı — ${vf.qerar}`);
   else if (quru) log(`nəzarətçi: quru rejim — «video getmir» issue-su ${vf.problem ? "açılardı" : "yoxdur"}`);
   else if (vf.problem || vf.yaxsi) {
-    saglam = await SQ.bildir(env, { ad: "Video getmir", problem: vf.problem ? videoFasileMetn(vf, VB.aktiv(d, now), deq) : "",
+    saglam = await SQ.bildir(env, { ad: "Video getmir", problem: vf.problem ? videoFasileMetn(vf, VB.aktiv(d, now), deq, gecOxu(env.VIDEO_STATE || ".sosial-video/state.json", now, deq)) : "",
       berpa: `Bərpa olundu: son video ${vf.deqOnce} dəqiqə əvvəl getdi.` }, f).catch(e => { log(`::warning::nəzarətçi: «video getmir» issue-su — ${e.message}`); return null; });
     if (vf.problem) log(`::warning::nəzarətçi: ${vf.deqOnce == null ? "24 saatdan çoxdur" : `${vf.deqOnce} dəqiqədir`} Instagram və Facebook-a video getmir${saglam ? ` (issue: ${saglam.hal})` : ""}`);
     else if (saglam?.hal === "baglandi") log(`nəzarətçi: «video getmir» issue-su bağlandı — son video ${vf.deqOnce} dəqiqə əvvəl`);
@@ -461,7 +471,7 @@ function bosluqHesabati(postlar, now = Date.now(), { gecikmeS = 3 * 3600 } = {})
   return out;
 }
 
-module.exports = { FASILE, videoFasile, videoFasileMetn, HEDD, SABIT, num, clean, hisseler, basliqOf, graphSiyahi, instagram, facebook, youtube, oxu, dhash, hamming, kadrIzi, izleriTap, eyniVideo,
+module.exports = { gecOxu, FASILE, videoFasile, videoFasileMetn, HEDD, SABIT, num, clean, hisseler, basliqOf, graphSiyahi, instagram, facebook, youtube, oxu, dhash, hamming, kadrIzi, izleriTap, eyniVideo,
   sonPostlar, QAYDA_V, AZ_YER, azMi, saatHesabati, bosluqHesabati, HAVA_RE, havaMi, novler, pozuntular, bloklaraYaz, xeberdarliq, issueAc, telegramYaz, BILINEN, isle };
 
 if (require.main === module) {

@@ -917,7 +917,9 @@ async function main() {
     try { xj = JSON.parse(fs.readFileSync(path.join(path.dirname(path.resolve(a2)), "xeber.json"), "utf8")); } catch {}
     const icaze = QD.sahibIcazesi(xj);
     if (icaze) console.log(`video: sərt qapı — sahibin icazəli elementi (${xj.sahibId || xj.sahib}): azyaşlı sualının sərhədi ${QD.SAHIB_USAQ_HEDD}`);
-    const q = await require("./qadaga.cjs").sekiller(jpg, { env: icaze ? { ...process.env, QADAGA_SAHIB_ICAZE: "1" } : process.env });
+    // Qan sualı (qadaga.cjs SUAL_QAN; koordinator, 2026-12-03): yalnız jurnal — dayan-a təsir etmir, hədd təsdiq gözləyir.
+    const q = await require("./qadaga.cjs").sekiller(jpg, { env: icaze ? { ...process.env, QADAGA_SAHIB_ICAZE: "1" } : process.env, qan: true });
+    if (q.qan) console.log(QD.qanSetri(q.qan));
     if (q.dayan || q.yox) {
       console.log(`::error::video: sərt qapı — ${q.dayan || `yoxlanmadı (${q.yox})`}; video heç bir şəbəkəyə getmir`);
       if (q.yox) try { fs.writeFileSync(path.join(path.dirname(path.resolve(a2)), "dinleme-alet-xetasi"), `sərt qapı: ${q.yox}\n`); } catch {}
