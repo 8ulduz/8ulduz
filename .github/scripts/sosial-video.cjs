@@ -93,13 +93,14 @@ const geriAktiv = (state, now, env = process.env) => {
 };
 // --- Gündəlik düstur (sahib, 2026-11-30: «Ümumiyyətlə qayda müəyyən et: gündə paylaşılan videolar hansı düsturla hazırlanacaq?»;
 // koordinatorun müəyyən etdiyi paylar) -----------------------------------------------------------------------------------------------
-// Pəncərə 08:00–24:00 (Bakı), 15 dəqiqədən bir; Instagram-da saatda VIDEO_SAAT_HEDEF (3), material varsa 4-cü.
-//   1) Qaynar hadisə — həmişə birinci, istənilən saat, saya düşmür (sec: qaynarlar; pəncərə jurnalında q: 1).
+// Pəncərə 08:00–24:00 (Bakı), 15 dəqiqədən bir; Instagram-da saatda ən çox VIDEO_SAAT_HEDEF (4) — sahib, 2026-11-29: «azı 3 çoxu 4».
+//   1) Qaynar hadisə — birinci, istənilən saat, fasiləni gözləmir; saatın yerini tutur (Azərbaycan payı) və əvvəlcə dünya/X-in yerini alır;
+//      saat doludursa (4) gələn saatı gözləyir (koordinator, 2026-12-03; sec: qaynarlar; pəncərə jurnalında q: 1).
 //   2) Azərbaycan hadisəsi real kadrla (sayt xəbəri öz görüntüsü ilə + yerli xəbər kanalları; hava və xidmət videoları bu payın
 //      içindədir) — saatda AZ_SAATDA (2).
 //   3) Dünya / X çox baxılan — saatda DUNYA_X_SAATDA (1): saatın Azərbaycan payı dolandan sonra; ondan əvvəl yalnız boş yeri tutur.
 //   4) Hesab videosu — arabir: HESAB_ARA_MIN (180) dəqiqədə ən çox 1, gündə HESAB_GUNDE (5), dalbadal iki dənə yox (video-hesab.cjs due).
-//   5) Saatın hədəfdən sonrakı (4-cü) yeri yalnız Azərbaycan hadisəsi və ya qaynar hadisə ilə dolur — hesabla və dünya/X ilə yox.
+//   5) Saatda 4 video olandan sonra 5-ci yer yoxdur — nə Azərbaycan, nə qaynar hadisə üçün (koordinator, 2026-12-03).
 //   6) Boş qalan yer: əvvəl Azərbaycan, sonra dünya/X; hesab öz payını aşmır.
 // Say Instagram-a gedən videodandır (pəncərə jurnalı state.pn — paylas yazır). Söndürmək: VIDEO_DUSTUR=0 (və ya VIDEO_TEZLIK=kohne) —
 // əvvəlki sıra: öz görüntülü xəbər, X, kanal, dünya, xəbər, hesab. Əl ilə seçilən növ (VIDEO_TUR) və xəbər (VIDEO_XEBER) düstura düşmür.
@@ -108,15 +109,16 @@ function dusturOptions(env = process.env) {
   const saatda = num(env.VIDEO_SAAT_HEDEF, 4);   // 0 — saatın hədəfi yoxdur: düstur da yoxdur
   return { on: env.VIDEO_DUSTUR !== "0" && !kohne(env) && saatda > 0, saatda, az: num(env.AZ_SAATDA, 2), dx: num(env.DUNYA_X_SAATDA, 1) };
 }
-// Bu saatda (Bakı və UTC saat sərhədi eynidir) Instagram-a gedənlər, növ üzrə. Qaynar hadisə saya düşmür.
+// Bu saatda (Bakı və UTC saat sərhədi eynidir) Instagram-a gedənlər, növ üzrə. Qaynar hadisə saya düşür (Azərbaycan).
 // Seçilib hələ nəticəsi gəlməyən video da sayılır (state.sn: seçim anı → növ; 2026-12-01, video-durum.cjs): növbəti iş montaj gedərkən
 // seçir, paylaşımın nəticəsi (pn) isə ~3 dəqiqə sonra gəlir — saatın hədəfi aşılmasın. Nəticəsi (pn.sc — seçim anı) gələn və ya
 // SN_DEQ (15) dəqiqədən köhnə seçim sayılmır.
 const SN_DEQ = 15;
 function saatBolgu(state, now) {
   const bas = Math.floor(now / 3600e3) * 3600, b = { cem: 0, az: 0, dx: 0, hesab: 0, qaynar: 0 };
+  // Qaynar hadisə (q) saatın yerini tutur və Azərbaycan payına düşür (koordinator, 2026-12-03: saatda ən çox 4; qaynar 5-ci yer açmır).
   const say = e => {
-    if (e.q) { b.qaynar++; return; }
+    if (e.q) { b.qaynar++; b.cem++; b.az++; return; }
     const tur = String(e.tur || "xeber");
     b.cem++;
     if (tur === "hesab") b.hesab++; else if (DX_NOV.has(tur)) b.dx++; else b.az++;
@@ -225,16 +227,19 @@ function dustur(state, now, env = process.env) {
   const d = dusturOptions(env);
   if (!d.on) return null;
   const b = saatBolgu(state, now);
-  if (b.cem >= d.saatda) return { sira: ["az"], b, d, izah: `saatın ${b.cem + 1}-ci yeri — yalnız Azərbaycan hadisəsi (hədəf ${d.saatda} dolub)` };
+  // Saatda ən çox d.saatda (4) video (sahib, 2026-11-29: «saatda instaqram azı 3 çoxu 4 video»; koordinator, 2026-12-03): 5-ci yer yoxdur —
+  // nə adi, nə qaynar Azərbaycan hadisəsi üçün. Qaynar hadisə saatın növbəti yerini tutur və əvvəlcə dünya/X-in yerini alır (dx payı − qaynar).
+  if (b.cem >= d.saatda) return { sira: [], dolu: true, b, d, izah: `saatın ${d.saatda} yeri dolub — növbəti video gələn saatda` };
+  const dxPay = Math.max(0, d.dx - b.qaynar);
   if (b.az < d.az) return { sira: ["az", "dx", "hesab"], b, d, izah: `Azərbaycan payı ${b.az}/${d.az} — əvvəl Azərbaycan hadisəsi, boş qalsa dünya/X, sonra hesab` };
   // Azərbaycan payı dolub: dünya/X payı da dolubsa (dx ≥ hədd) növbə yenə Azərbaycandadır, dünya/X yalnız boş yeri tutur.
   // Təzəlik (koordinator, 2026-11-30): təzə Azərbaycan hadisəsi növbədəki başqa namizədi qabaqlayır — onun namizədləri artıq AZ_YAS_DEQ-dən
   // təzədir (social.cjs tezeOptions), ona görə pay dolanda da birinci yoxlanır. VIDEO_TEZE=0 — əvvəlki sıra (pay dolanda hesab əvvəl).
   const teze = S.tezeOptions(env).on;
-  if (b.dx >= d.dx) return teze ? { sira: ["az", "hesab", "dx"], b, d, izah: `Azərbaycan (${b.az}/${d.az}) və dünya/X (${b.dx}/${d.dx}) payı dolub — təzə Azərbaycan hadisəsi varsa o, sonra hesab videosu (vaxtıdırsa), boş qalsa dünya/X` }
-    : { sira: ["hesab", "az", "dx"], b, d, izah: `Azərbaycan (${b.az}/${d.az}) və dünya/X (${b.dx}/${d.dx}) payı dolub — hesab videosu (vaxtıdırsa), sonra Azərbaycan, boş qalsa dünya/X` };
-  return teze ? { sira: ["az", "dx", "hesab"], b, d, izah: `Azərbaycan payı dolub (${b.az}/${d.az}) — təzə Azərbaycan hadisəsi varsa o, sonra dünya/X (bu saat ${b.dx}/${d.dx}), sonra hesab` }
-    : { sira: ["hesab", "dx", "az"], b, d, izah: `Azərbaycan payı dolub (${b.az}/${d.az}) — hesab videosu (vaxtıdırsa), sonra dünya/X (bu saat ${b.dx}/${d.dx}), boş qalsa Azərbaycan` };
+  if (b.dx >= dxPay) return teze ? { sira: ["az", "hesab", "dx"], b, d, izah: `Azərbaycan (${b.az}/${d.az}) və dünya/X (${b.dx}/${dxPay}) payı dolub — təzə Azərbaycan hadisəsi varsa o, sonra hesab videosu (vaxtıdırsa), boş qalsa dünya/X` }
+    : { sira: ["hesab", "az", "dx"], b, d, izah: `Azərbaycan (${b.az}/${d.az}) və dünya/X (${b.dx}/${dxPay}) payı dolub — hesab videosu (vaxtıdırsa), sonra Azərbaycan, boş qalsa dünya/X` };
+  return teze ? { sira: ["az", "dx", "hesab"], b, d, izah: `Azərbaycan payı dolub (${b.az}/${d.az}) — təzə Azərbaycan hadisəsi varsa o, sonra dünya/X (bu saat ${b.dx}/${dxPay}), sonra hesab` }
+    : { sira: ["hesab", "dx", "az"], b, d, izah: `Azərbaycan payı dolub (${b.az}/${d.az}) — hesab videosu (vaxtıdırsa), sonra dünya/X (bu saat ${b.dx}/${dxPay}), boş qalsa Azərbaycan` };
 }
 
 // Facebook növbəsi: 24 saatda FB_GUNDE (30, rəsmi Reels API həddi) — saatda ~2. Güclü video (qaynar, xəbər, kanal, hava) son FB
@@ -1420,7 +1425,9 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
   // QAYNAR_TEKRAR_DEQ dəqiqə yenidən sınanmır (state.qy), adi seçim davam edir.
   const qo = qaynarOptions(env);
   if (!only && post && qo.on && ["", "avtomatik", "xeber"].includes(tur) && env.MENBE_VIDEO !== "0") {
-    const hot = qaynarlar(articles, now, state, opt, qo), why = hot.length ? qaynarDue(state, now, opt, qo) : "";
+    // Saatda ən çox 4 (dustur): saat doludursa qaynar hadisə də gələn saatın ilk yerini gözləyir.
+    const qD = dustur(state, now, env), dolu = qD?.dolu ? qD.izah : "";
+    const hot = qaynarlar(articles, now, state, opt, qo), why = hot.length ? qaynarDue(state, now, opt, qo) || dolu : "";
     if (hot.length && why) log(`video: qaynar hadisə var, amma ${why} — ${hot[0].title}`);
     if (hot.length && !why) {
       const h = hot[0];
@@ -1461,8 +1468,8 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
   const D = !only && ["", "avtomatik"].includes(tur) ? dustur(state, now, env) : null;
   if (D) {
     const { b, d } = D, xVarD = Object.keys(dil().x?.movzular || {}).length > 0;
-    log(`video: düstur — bu saat Instagram-a ${b.cem} video gedib (Azərbaycan ${b.az}, dünya/X ${b.dx}, hesab ${b.hesab}${b.qaynar ? `; qaynar ${b.qaynar} — saya düşmür` : ""}); ${D.izah}`);
-    const dorduncu = D.sira.length === 1;
+    log(`video: düstur — bu saat Instagram-a ${b.cem} video gedib (Azərbaycan ${b.az}, dünya/X ${b.dx}, hesab ${b.hesab}${b.qaynar ? `; qaynar ${b.qaynar} — Azərbaycan payında, dünya/X-in yerini alır` : ""}); ${D.izah}`);
+    const dolu = Boolean(D.dolu);
     // Kvota tempi (kvotaTemp): pay aşılıb — dünya/X (sahibin növbəsi xaric), çox aşılıbsa hesab da gözləyir.
     const tp = kvotaTemp(now, env);
     if (tp?.az) log(`video: ${tp.izah} — Bakı səhərinin ehtiyatına çatılıb: Gemini-li yeni video (Azərbaycan hadisəsi, dünya/X, hesab) Bakı gecəyarısınadək gözləyir; qaynar hadisə gedir`);
@@ -1495,7 +1502,7 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
         if (x) return x;
       }
     }
-    if (!dorduncu) {
+    if (!dolu) {
       // Boş qalan yer: maraqlı rubrika (söndürülüb — yalnız MARAQLI_VIDEO=1 açır), xəbər (öz görüntüsü olmayan — real klip və ya xidmət
       // videosu), sonra X arasını gözləmədən (saat hədəfdən geridədir).
       const mwhy = maraqliDue(state, now, maraqliOptions(env));
@@ -1512,8 +1519,8 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
         }
       }
     }
-    log(dorduncu ? "video: saatın hədəfi dolub, əlavə Azərbaycan hadisəsi yoxdur — bu pəncərədə video yoxdur" : "video: uyğun xəbər yoxdur");
-    if (!dorduncu && !maraqliDue(state, now, maraqliOptions(env), true)) return await maraqliSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla: maraqli });
+    log(dolu ? `video: saatın ${D.d.saatda} yeri dolub — bu saat video yoxdur, növbəti gələn saatda` : "video: uyğun xəbər yoxdur");
+    if (!dolu && !maraqliDue(state, now, maraqliOptions(env), true)) return await maraqliSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla: maraqli });
     return null;
   }
   if (!only && ["", "avtomatik", "xeber"].includes(tur) && env.MENBE_VIDEO !== "0") {

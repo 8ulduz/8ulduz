@@ -119,6 +119,19 @@ test("qaynar: in sec a hot event with the source's own file goes 5 minutes after
   });
 });
 
+// Saatda ən çox 4 (koordinator, 2026-12-03): qaynar hadisə 5-ci yer açmır — saat doludursa gələn saatın ilk yerini gözləyir.
+test("qaynar: a hot event does not open a 5th slot — when the hour already has 4 Instagram videos it waits for the next hour", async () => {
+  const a = hadise("c2");
+  await withOutput(async dir => {
+    const st = SV.readState("/yoxdur", NOW), logs = []; st._last = NOW / 1000 - 5 * 60;
+    const bas = Math.floor(NOW / 3600e3) * 3600;
+    for (let i = 0; i < 4; i++) st.pn[bas + 60 + i * 600] = { n: ["instagram"], tur: i === 2 ? "x" : "xeber" };
+    const x = await SV.sec({ articles: [a], env: ENV, now: NOW, state: st, fetch: net([a], { [a.sourceUrl]: "https://cdn.apa.az/v/c2.mp4" }), cats: [], dir, log: s => logs.push(s) });
+    assert.equal(x, null, logs.join("\n"));
+    assert.ok(logs.some(s => /qaynar hadisə var, amma saatın 4 yeri dolub — növbəti video gələn saatda/.test(s)), logs.join("\n"));
+  });
+});
+
 test("qaynar: social.yml's trigger dispatches sosial-video.yml once — not when the night is closed (QAYNAR_GECE=0), not when a run is already queued; the live feed is merged by id", async () => {
   const a = hadise("d1"), calls = [];
   const gh = queued => async (url, o = {}) => {
