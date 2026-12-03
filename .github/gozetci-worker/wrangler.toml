@@ -1,10 +1,10 @@
 # GitHub-dan kənar gözətçi (worker.js) — Cloudflare Workers, pulsuz plan. Qurulum sahibin panelindəndir (docs/gozetci-worker.md):
-# Workers & Pages → Create → Worker «gozetci» → kodu yapışdır → Settings → Variables and Secrets (GH_DISPATCH_TOKEN və s.) → Triggers → Cron.
-# Bu fayl eyni ayarları saxlayır (wrangler ilə yükləyənə). Deploy bu PR-ın işi deyil.
+# Workers & Pages → Create → Worker «gozetci» → kodu yapışdır → Settings → Variables and Secrets (GH_DISPATCH_TOKEN və s.) → Bindings (KV)
+# → Triggers → Cron. Bu fayl eyni ayarları saxlayır (wrangler ilə yükləyənə). Deploy bu PR-ın işi deyil.
 name = "gozetci"
 main = "worker.js"
 compatibility_date = "2026-11-01"
-# HTTP ünvanı yalnız yoxlamanın nəticəsini göstərir (dispatch və mesaj yoxdur): *.workers.dev kifayətdir, sayt domeni lazım deyil.
+# HTTP ünvanı yalnız yoxlamanın nəticəsini göstərir (dispatch, ləğv və mesaj yoxdur): *.workers.dev kifayətdir, sayt domeni lazım deyil.
 workers_dev = true
 preview_urls = false
 
@@ -13,8 +13,21 @@ crons = ["*/5 * * * *"]
 
 [vars]
 REPO = "8ulduz/8ulduz"
-STALE_MIN = "15"   # lent bu qədər dəqiqə yenilənməsə dayanmış sayılır (raw keşi 5 dəqiqəyə qədər köhnə verir)
-CRON_MIN = "5"     # cron aralığı (mesajın vaxtı üçün)
+SAYT = "https://8ulduz.az"   # ikinci mənbə: saytın öz status.json-u (live budağı oxunmasa da yoxlanır)
+STALE_MIN = "15"             # son uğurlu nəşr (checkedAt) bu qədər dəqiqədən köhnədirsə lent dayanmış sayılır
+CRON_MIN = "5"               # cron aralığı (mesajın vaxtı üçün)
+ILISIK_MIN = "75"            # yeniləmə işi bundan çox «gedir»sə ilişib (update.yml-in vaxt həddi) — Worker ləğv edir
+WATCHDOG_ILISIK_MIN = "30"   # nəzarətçi işi üçün eyni (watchdog.yml-in həddi 12 dəq)
+NOVBE_MIN = "15"             # növbədə bundan çox qalan iş ilişib
+TOKEN_GUN = "30"             # tokenin bitməsinə bundan az qalıbsa sahibə xəbərdarlıq
+
+# Vəziyyət (KV, pulsuz; gündə ~300 yazı, pulsuz hədd 1000): son yoxlamanın vaxtı (GitHub-dakı nəzarətçi onu oxuyur — qarşılıqlı
+# nəzarət), dayanmanın başlanğıcı və bərpanın təsdiqi, tokenin gündəlik yoxlaması. Panel: Storage & Databases → KV → Create «gozetci»;
+# Worker → Settings → Bindings → Add → KV namespace → Variable name «GOZETCI». wrangler ilə: «npx wrangler kv namespace create gozetci»,
+# sonra aşağıdakı sətirləri açıb id-ni yazın. KV olmasa Worker yenə işləyir (bərpanın təsdiqi və «sonYoxlama» olmur).
+# [[kv_namespaces]]
+# binding = "GOZETCI"
+# id = "<kv namespace id>"
 
 # Sirlər (panel: Settings → Variables and Secrets → Secret; və ya «npx wrangler secret put <AD>»):
 #   GH_DISPATCH_TOKEN  — fine-grained token: yalnız 8ulduz/8ulduz, yalnız «Actions: Read and write». Yoxdursa yalnız xəbərdarlıq.

@@ -305,6 +305,31 @@ jobs:
           [ "$n" = 0 ] || exit 0
           gh workflow run izle.yml --ref main && echo "Telegram botu başladıldı." || echo "::warning::Telegram botu başladılmadı (növbəti yoxlamada yenə cəhd olunur)."
 
+      # Qarşılıqlı nəzarət (koordinator, 2026-12-03, Codex rəyi): GitHub-dan kənar gözətçi (Cloudflare Worker «gozetci»,
+      # docs/gozetci-worker.md) hər cron-da öz son vaxtını status ünvanında verir. Burada oxunur: 30 dəqiqədən çox susubsa
+      # «[sağlamlıq] Gözətçi susur» issue-su açılır, yenidən işləyəndə özü bağlanır (.github/scripts/gozetci-yoxla.cjs). Variables →
+      # GOZETCI_URL (Worker-in workers.dev ünvanı) yoxdursa Worker hələ yüklənməyib — iki addım da ötürülür (checkout da olmur).
+      # Ünvan açılmasa issue dəyişmir; addımın xətası zənciri dayandırmır.
+      - name: Gözətçinin skripti
+        if: ${{ !cancelled() && vars.GOZETCI_URL != '' }}
+        continue-on-error: true
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/scripts/gozetci-yoxla.cjs
+            .github/scripts/saglamliq.cjs
+          sparse-checkout-cone-mode: false
+      - name: Gözətçini yoxla (qarşılıqlı nəzarət)
+        if: ${{ !cancelled() && vars.GOZETCI_URL != '' }}
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GOZETCI_URL: ${{ vars.GOZETCI_URL }}
+        run: node .github/scripts/gozetci-yoxla.cjs
+
       # Zəncir: yuxarıdakı yoxlamalar düşsə də növbəti yoxlama başladılır (yalnız əl ilə ləğv olunan iş zənciri davam etdirmir).
       # Eyni anda bir nəzarətçi işləyir (concurrency), ona görə zəncir təkdir; növbədə artıq nəzarətçi varsa (cədvəl, xəbər işi)
       # ikincisi başladılmır.
