@@ -265,9 +265,12 @@ const GEC_DEQ = 45;
 // Namizəd GEC_DEQ dəqiqə gözləyir: state.skip-in vaxtı elə yazılır ki, sosial-video.cjs readState onu (KEEP_S — 3 gün) deq dəqiqə sonra
 // atsın. Bu dövrədə (eyni iş) namizəd bir də soruşulmur.
 const SKIP_KEEP_S = 3 * 86400;
-function gecYaz(state, id, now = Date.now(), deq = GEC_DEQ) {
+// gc: yoxlanmayan namizədlər (id → { t, s: səbəb }, 24 saat) — nəzarətçinin «[sağlamlıq] Video getmir» issue-su səbəbi göstərsin
+// (koordinator, 2026-12-03: «Gemini cavab vermir, namizədlər gözləyir»).
+function gecYaz(state, id, now = Date.now(), deq = GEC_DEQ, sebeb = "") {
   if (!state || !id) return;
   (state.skip ||= {})[id] = Math.floor(now / 1000) - SKIP_KEEP_S + deq * 60;
+  (state.gc ||= {})[id] = { t: Math.floor(now / 1000), s: String(sebeb || "yoxlanmadı").slice(0, 120) };
 }
 // Klip əvvəl yad örtüyə görə rədd edilibsə (video-ortuk.cjs izTap: başqa mənbədən gələn eyni klip) — səbəb, Gemini soruşulmur.
 function izRedd(file, { env = process.env, deps = {} } = {}) {

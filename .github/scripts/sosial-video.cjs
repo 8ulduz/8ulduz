@@ -291,7 +291,9 @@ function readState(file, now) {
     // fr: birləşdirilən vəziyyət fərqləri (iş nömrəsi → vaxt; video-durum.cjs), sv: vəziyyəti son yazan seçən iş, sn: seçilib nəticəsi gözlənən
     // video (seçim anı → növ; saatBolgu).
     // xi: isti X hesablarının oxunması (video-x-isti.cjs: hesab → son oxunma, son saatın sorğuları, geri çəkilmə).
-    ...(s.xi && typeof s.xi === "object" && !Array.isArray(s.xi) ? { xi: s.xi } : {}), fr: keep(s.fr), ...(s.sv && typeof s.sv === "object" ? { sv: s.sv } : {}), sn: Object.fromEntries(Object.entries(s.sn && typeof s.sn === "object" ? s.sn : {}).filter(([k, o]) => o && sec - Number(k) < 7200)),
+    ...(s.xi && typeof s.xi === "object" && !Array.isArray(s.xi) ? { xi: s.xi } : {}), fr: keep(s.fr),
+    // gc: yoxlanmayan namizədlər (MV.gecYaz: id → { t, s }), 24 saat — nəzarətçinin «Video getmir» səbəbi.
+    gc: Object.fromEntries(Object.entries(s.gc && typeof s.gc === "object" ? s.gc : {}).filter(([, o]) => o && sec - Number(o.t) < 86400)), ...(s.sv && typeof s.sv === "object" ? { sv: s.sv } : {}), sn: Object.fromEntries(Object.entries(s.sn && typeof s.sn === "object" ? s.sn : {}).filter(([k, o]) => o && sec - Number(k) < 7200)),
     topics: (Array.isArray(s.topics) ? s.topics : []).filter(x => x && sec - (x.posted || 0) < S.TOPIC_H * 3600), _last: s._last || 0 };
 }
 const writeState = (file, state) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(state)); };
@@ -1653,7 +1655,7 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
         for (const m of Array.isArray(diger) ? diger : []) if (m !== mv) fs.rmSync(path.join(dir, m.file), { force: true });
       }
       // Yoxlanmadı (ehtiyat zənciri də cavab vermədi): video getmir, namizəd 45 dəq gözləyir (MV.gecYaz) — cəhd sayılmır, atılmır.
-      if (k.gec && !only) { sil(mv); MV.gecYaz(state, got.a.id, now); log(`mənbə videosu: kadrlar yoxlanmadı (${k.gec}) — yoxlanmamış video getmir, namizəd ${MV.GEC_DEQ} dəq sonra yenidən — ${S.clean(got.a.title)}`); got = null; continue; }
+      if (k.gec && !only) { sil(mv); MV.gecYaz(state, got.a.id, now, MV.GEC_DEQ, k.gec); log(`mənbə videosu: kadrlar yoxlanmadı (${k.gec}) — yoxlanmamış video getmir, namizəd ${MV.GEC_DEQ} dəq sonra yenidən — ${S.clean(got.a.title)}`); got = null; continue; }
       if (k.gec) { sil(mv); log(`mənbə videosu: kadrlar yoxlanmadı (${k.gec}) — əl ilə seçimdə də yoxlanmamış video getmir`); return { dur: true }; }
       if (k.dayan) { sil(mv); log(`mənbə videosu: götürülmür — ${k.dayan}`); mv = null; }
       // İdman oyunu (sahib, 2026-11-27: «Beşiktaşın oyunundan … videoda arxada stadion top və s göstərilir — bunun yerinə həmin oyundan

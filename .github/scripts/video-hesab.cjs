@@ -514,7 +514,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     const k = s.kadr?.ok ? { ok: true } : await (deps.kadrYoxla || M.kadrYoxla)(x, { dir, env, fetch: f, log });
     if (s.kadr?.ok) log("hesab videosu: kadrlar mətnlə bir sorğuda yoxlandı (qan, çılpaqlıq, azyaşlı)");
     if (!k.ok) {
-      if (!k.dayan) { fs.rmSync(yer, { force: true }); M.gecYaz(state, c.id, now); log(`hesab videosu: kadrlar yoxlanmadı (${k.gec || k.kecdi}) — yoxlanmamış video getmir, namizəd ${M.GEC_DEQ} dəq sonra yenidən`); return null; }
+      if (!k.dayan) { fs.rmSync(yer, { force: true }); M.gecYaz(state, c.id, now, M.GEC_DEQ, k.gec || k.kecdi); log(`hesab videosu: kadrlar yoxlanmadı (${k.gec || k.kecdi}) — yoxlanmamış video getmir, namizəd ${M.GEC_DEQ} dəq sonra yenidən`); return null; }
       at(c, `kadr: ${k.dayan}`); continue;
     }
     (state.hs ||= {})[c.m.hesab] = t;

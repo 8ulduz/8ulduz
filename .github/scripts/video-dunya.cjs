@@ -350,7 +350,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   // Yoxlamaq mümkün olmasa (açar, ffmpeg, Gemini — ehtiyat zənciri də cavab vermədi) video getmir, namizəd 45 dəq gözləyir (M.gecYaz).
   const k = await (deps.kadrYoxla || M.kadrYoxla)({ title: s.title, text: s.text, source: c.a.source }, { dir, env, fetch: f, log, deps });
   if (k.dayan) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); (state.skip ||= {})[c.a.id] = t; log(`dünya videosu: ötürülür (${k.dayan}) — ${c.a.source}: ${s.title}`); return null; }
-  if (k.gec) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); M.gecYaz(state, c.a.id, now); log(`dünya videosu: kadrlar yoxlanmadı (${k.gec}) — yoxlanmamış video getmir, namizəd ${M.GEC_DEQ} dəq sonra yenidən — ${c.a.source}: ${s.title}`); return null; }
+  if (k.gec) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); M.gecYaz(state, c.a.id, now, M.GEC_DEQ, k.gec); log(`dünya videosu: kadrlar yoxlanmadı (${k.gec}) — yoxlanmamış video getmir, namizəd ${M.GEC_DEQ} dəq sonra yenidən — ${c.a.source}: ${s.title}`); return null; }
   log(`dünya videosu: ${c.a.source} (${c.m.dil}) → ${s.title}`);
   return { id: c.a.id, tur: "dunya", kind: "dunya", title: s.title, summary: "", text: s.text, category: "dunya", source: c.a.source, sourceUrl: c.a.sourceUrl,
     publishedAt: new Date(c.at || now).toISOString(), alts: [], esli: { title: c.a.title, dil: c.m.dil }, istiqamet: s.istiqamet, ssenari: "gemini",
@@ -1041,7 +1041,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
       else { log(`X videosu: kadr cümləsi: «${k.kadrCumle}»`); out.text = text; out.kadr_cumle = k.kadrCumle; delete out.kadrCumle; delete out.esli; }
     }
     if (k.dayan) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: ötürülür (kadr: ${k.dayan}) — @${x.a}: ${xBasliq(c.c)}`); continue; }
-    if (k.gec) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); M.gecYaz(state, c.id, now); log(`X videosu: kadrlar yoxlanmadı (${k.gec}) — yoxlanmamış video getmir, namizəd ${M.GEC_DEQ} dəq sonra yenidən — @${x.a}`); continue; }
+    if (k.gec) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); M.gecYaz(state, c.id, now, M.GEC_DEQ, k.gec); log(`X videosu: kadrlar yoxlanmadı (${k.gec}) — yoxlanmamış video getmir, namizəd ${M.GEC_DEQ} dəq sonra yenidən — @${x.a}`); continue; }
     log("X videosu: kadrlar mətnə uyğundur");
     log(`X videosu: @${x.a} — ${x.v} baxış, mövzu ${x.m}${c.ist ? `, istiqamət ${c.ist}` : ""}${c.gundem ? `, gündəm (${Math.round((now - c.at) / 3600e3)} saat əvvəl)` : ""}, hesabın medianına ${c.nisbi}×${sahib ? ", sahibin növbəsi" : yid ? ", əl ilə" : ""} → ${xBasliq(c.c)}`);
     return out;
