@@ -992,7 +992,13 @@ async function main() {
   // Açar yoxdursa (PR) bu qapı da, aşağıdakı OCR qapısı da yoxlaya bilmir — OCR qapısının öz mesajı ilə dayanır.
   if (process.env.QADAGA !== "0" && process.env.GEMINI_API_KEY) {
     const jpg = vaxtlar.map(t => spawnSync("ffmpeg", ["-v", "error", "-ss", String(t), "-i", a1, "-frames:v", "1", "-vf", "scale=512:-2", "-q:v", "5", "-f", "image2pipe", "-c:v", "mjpeg", "pipe:1"], { maxBuffer: 16 << 20 }).stdout).filter(b => b?.length);
-    const q = await require("./qadaga.cjs").sekiller(jpg, {});
+    // Sahibin icazəli elementi (qadaga.cjs sahibIcazesi — video-sahib.json-un özündən): yalnız azyaşlı sualının sərhədi.
+    const QD = require("./qadaga.cjs");
+    let xj = {};
+    try { xj = JSON.parse(fs.readFileSync(path.join(path.dirname(path.resolve(a2)), "xeber.json"), "utf8")); } catch {}
+    const icaze = QD.sahibIcazesi(xj);
+    if (icaze) console.log(`video: sərt qapı — sahibin icazəli elementi (${xj.sahibId || xj.sahib}): azyaşlı sualının sərhədi ${QD.SAHIB_USAQ_HEDD}`);
+    const q = await require("./qadaga.cjs").sekiller(jpg, { env: icaze ? { ...process.env, QADAGA_SAHIB_ICAZE: "1" } : process.env });
     if (q.dayan || q.yox) {
       console.log(`::error::video: sərt qapı — ${q.dayan || `yoxlanmadı (${q.yox})`}; video heç bir şəbəkəyə getmir`);
       if (q.yox) try { fs.writeFileSync(path.join(path.dirname(path.resolve(a2)), "dinleme-alet-xetasi"), `sərt qapı: ${q.yox}\n`); } catch {}

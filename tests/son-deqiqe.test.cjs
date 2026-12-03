@@ -331,3 +331,15 @@ test("son-dəqiqə: hard gate (coordinator 2026-12-01, Instagram removal): child
   assert.deepEqual(body.input, [{ type: "image", mime_type: "image/jpeg", data: Buffer.from("j").toString("base64") }]);
   assert.ok(!k.log.includes("GKEY"));
 });
+
+// Silmə dispatch-i alınmayanda (2026-12-03, koordinator): «göndərilib» işarəsi (mem.x) götürülür — kart növbəti yoxlamada yenə silinməyə
+// göndərilir. Hadisənin qeydi (mem.d) və başqa işarələr qalır; adi namizədin «unut»-u dəyişməyib.
+test("son-dəqiqə: «unut sil:<id>» returns a removed story's card to the deletion queue; the event record stays", () => {
+  const { execFileSync } = require("node:child_process"), os = require("node:os");
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "sd-sil-")), "mem.json");
+  fs.writeFileSync(f, JSON.stringify({ s: { a1: 1 }, d: { ev1: { ids: ["a1"] } }, x: { ev1: 100, ev2: 200 } }));
+  execFileSync(process.execPath, [path.join(root, ".github/scripts/son-deqiqe.cjs"), "unut", f, "sil:ev1"]);
+  assert.deepEqual(JSON.parse(fs.readFileSync(f, "utf8")), { s: { a1: 1 }, d: { ev1: { ids: ["a1"] } }, x: { ev2: 200 } });
+  execFileSync(process.execPath, [path.join(root, ".github/scripts/son-deqiqe.cjs"), "unut", f, "ev1"]);
+  assert.deepEqual(JSON.parse(fs.readFileSync(f, "utf8")), { s: {}, d: {}, x: { ev2: 200 } }, "adi «unut» əvvəlki kimi");
+});

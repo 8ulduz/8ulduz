@@ -37,6 +37,7 @@ HANDOFF_SETTLE="${HANDOFF_SETTLE:-75}"   # növbə dəyişəndə: yeni işin dö
 PENDING_WAIT="${PENDING_WAIT:-300}"      # başladılmış iş bu qədər gözlənilir, sonra yenisi başladılır
 YIELD_EVERY="${YIELD_EVERY:-180}"        # paralel qalmış iş bu qədərdən bir yoxlanır (arxa planda)
 YIELD_AFTER="${YIELD_AFTER:-240}"        # yeni işin dövrəsi bu qədər gedirsə köhnə iş yerini verir
+API_EVERY="${API_EVERY:-60}"            # GitHub API büdcəsi bu qədərdən bir ölçülür (arxa planda; rate_limit sorğusu həddə sayılmır)
 WATCHDOG_EVERY="${WATCHDOG_EVERY:-300}"  # nəzarətçi zəncirinin (watchdog.yml) sağ olduğu bu qədərdən bir yoxlanır (arxa planda)
 FEED_STEP="${FEED_STEP:-Hər 60 saniyədən bir yenilə}"   # update.yml-da bu skripti işlədən addımın adı
 BRANCH="${BRANCH:-main}"
@@ -81,12 +82,14 @@ ISIT_PID=""
 SONDEQIQE_PID=""
 YIELD_PID=""
 NEZARET_PID=""
+BUDCE_PID=""
 RUNS=""                  # update_runs-ın son çıxışı (newer_runs oxuyur)
 
 cleanup() {
   [ -n "$WATCH_PID" ] && kill "$WATCH_PID" 2>/dev/null
   [ -n "$YIELD_PID" ] && kill "$YIELD_PID" 2>/dev/null
   [ -n "$NEZARET_PID" ] && kill "$NEZARET_PID" 2>/dev/null
+  [ -n "$BUDCE_PID" ] && kill "$BUDCE_PID" 2>/dev/null
   [ -n "$SLOW_PID" ] && kill "$SLOW_PID" 2>/dev/null
   [ -n "$LINKS_PID" ] && kill "$LINKS_PID" 2>/dev/null
   [ -n "$SOCIAL_PID" ] && kill "$SOCIAL_PID" 2>/dev/null
@@ -203,10 +206,72 @@ yield_watch() {
 watchdog_watch() {
   local n
   while sleep "$WATCHDOG_EVERY"; do
-    n="$(gh_t run list --workflow watchdog.yml --limit 10 --json status --jq '[.[] | select(.status != "completed")] | length' 2>/dev/null)" || continue
+    # 15 dəqiqədən çox növbədə qalan nəzarətçi ilişib (növbədəki iş ən çox gedən işin 12 dəqiqəsini gözləyir): zəncir sayılmır.
+    n="$(gh_t run list --workflow watchdog.yml --limit 10 --json status,createdAt --jq '[.[] | select(.status != "completed") | select(.status == "in_progress" or .createdAt == null or (now - (.createdAt | fromdateiso8601)) < 900)] | length' 2>/dev/null)" || continue
     [ "$n" = 0 ] || continue
     if gh_t workflow run watchdog.yml --ref "$BRANCH" >/dev/null 2>&1; then echo "Nəzarətçi zənciri dayanmışdı — yenidən başladıldı."; fi
   done
+}
+
+# GitHub API büdcəsi (2026-12-03 auditi, docs/proses-xeritesi.md boşluq 2). Bütün iş axınları reponun bir GITHUB_TOKEN həddini
+# bölüşür; ölçü (2026-12-03, nəzarətçinin jurnalı): hədd saatda 5000, adi sərf ~1000–1100, partlayışda 5 dəqiqədə ~340. Hədd bitəndə
+# bütün dispatch-lar səssiz düşürdü. İndi həddə yaxınlaşanda əvvəl az vacib işlər dayanır; xəbər lenti, nəzarətçi və sayt yayımı
+# (sinif 0) heç vaxt dayanmır. Sinif → qalan payın ən az faizi (watchdog.yml «GitHub API büdcəsi» eyni cədvəli işlədir):
+#   0 — xəbər lenti, nəzarətçi zənciri, sayt yayımı: həmişə
+#   1 — video növbəsi, son dəqiqə kartı, profillərdə paylaş: 10%
+#   2 — X yazıçısı, arxiv, tıxac: 20%
+#   3 — hesabatlar (dil hesabatının jurnalları və s.): 40%
+API_FAIZ_1=10
+API_FAIZ_2=20
+API_FAIZ_3=40
+
+# Ölçü arxa plandadır: dəqiqədə bir rate_limit (sorğu həddə sayılmır), nəticə $STATE/api-yə («qalan hədd sıfırlanma»). Sinif dəyişəndə
+# jurnalda aydın sətir, saatda bir ölçü sətri. Ölçü alınmasa fayl qalır (köhnə ölçü) — 5 dəqiqədən köhnə ölçü icazə verir.
+budce_watch() {
+  local line q l reset seviyye old="" last_log=-99999
+  while :; do
+    line="$(gh_t api rate_limit --jq '"\(.resources.core.remaining) \(.resources.core.limit) \(.resources.core.reset)"' 2>/dev/null)"
+    if [ -n "$line" ]; then
+      printf '%s %s\n' "$line" "$(date +%s)" > "$STATE/api.yeni" && mv -f "$STATE/api.yeni" "$STATE/api"
+      read -r q l reset <<<"$line"
+      seviyye="$(api_seviyye)"
+      if [ "$seviyye" != "$old" ]; then
+        if [ "$seviyye" = 0 ]; then
+          [ -n "$old" ] && echo "::notice::GitHub API büdcəsi bərpa olundu: qalan $q/$l — bütün işlər yenə başladılır."
+        else
+          echo "::warning::GitHub API büdcəsi azdır: qalan $q/$l ($(( q * 100 / l ))%), sıfırlanmaya $(( (reset - $(date +%s)) / 60 )) dəq — $(api_dayanan "$seviyye") dayandırılıb; xəbər lenti və nəzarətçi davam edir."
+        fi
+        old="$seviyye"
+      fi
+      if [ $((SECONDS - last_log)) -ge 3600 ]; then echo "GitHub API: qalan $q/$l, sıfırlanmaya $(( (reset - $(date +%s)) / 60 )) dəq"; last_log=$SECONDS; fi
+    fi
+    sleep "$API_EVERY"
+  done
+}
+
+# Ən yüksək dayanan sinif (0 — heç biri). Ölçü yoxdursa və ya 5 dəqiqədən köhnədirsə 0: ölçüsüz iş dayandırılmır.
+api_seviyye() {
+  local q l reset at
+  read -r q l reset at 2>/dev/null < "$STATE/api" || { echo 0; return; }
+  [ -n "$at" ] && [ "${l:-0}" -gt 0 ] 2>/dev/null && [ $(( $(date +%s) - at )) -lt 300 ] || { echo 0; return; }
+  if [ $(( q * 100 )) -lt $(( API_FAIZ_1 * l )) ]; then echo 1
+  elif [ $(( q * 100 )) -lt $(( API_FAIZ_2 * l )) ]; then echo 2
+  elif [ $(( q * 100 )) -lt $(( API_FAIZ_3 * l )) ]; then echo 3
+  else echo 0; fi
+}
+# Səviyyə N olanda N və ondan yuxarı siniflər dayanır.
+api_dayanan() {
+  case "$1" in
+    1) echo "video növbəsi, son dəqiqə, profillər, X yazıçısı, arxiv, tıxac və hesabatlar" ;;
+    2) echo "X yazıçısı, arxiv, tıxac və hesabatlar" ;;
+    *) echo "hesabatlar" ;;
+  esac
+}
+# api_icaze <sinif>: 0 — bu sinfin işi indi GitHub API-yə müraciət edə bilər (yerli fayl, şəbəkə yoxdur).
+api_icaze() {
+  local s
+  s="$(api_seviyye)"
+  [ "$s" = 0 ] || [ "$1" -lt "$s" ]
 }
 
 # Cari kod işləməsə son işlək kodla davam edir. Cari kod updater və yoxlayıcı işləyəndən sonra yeni «işlək» olur (promote_code).
@@ -402,7 +467,7 @@ publish_main() {
       ( for _ in 1 2 3; do gh_t workflow run pages.yml --ref "$BRANCH" >/dev/null 2>&1 && break; sleep 5; done ) &
       # «Profillərdə paylaş» işi: GitHub cron-u saatlarla gecikir, Pages yayımı isə workflow_run başlatmır.
       # Pages yeni /x/ səhifələrini yayımlasın deyə 90 s sonra, arxa planda; xəta nəzərə alınmır, dövrə gözləmir.
-      ( sleep 90; gh_t workflow run social.yml --ref "$BRANCH" >/dev/null 2>&1 ) &
+      ( sleep 90; api_icaze 1 && gh_t workflow run social.yml --ref "$BRANCH" >/dev/null 2>&1 ) &
       own_rows_live 90   # öz xəbərlərin təzə səhifələri də həmin yayımla sayta çatır: sətirləri lentə ondan sonra
       return 0
     fi
@@ -494,7 +559,7 @@ tixac_loop() {
   while :; do
     h=$((10#$(date -u +%H)))
     case "$h" in 3|4|5|13|14|15) every=360 ;; 6|7|8|9|10|11|12|16|17) every=1800 ;; *) every=0 ;; esac
-    if [ "$every" -gt 0 ] && [ $((SECONDS - last)) -ge "$every" ]; then
+    if [ "$every" -gt 0 ] && [ $((SECONDS - last)) -ge "$every" ] && api_icaze 2; then
       gh_t workflow run tixac.yml --ref "$BRANCH" >/dev/null 2>&1 && last=$SECONDS
     fi
     sleep 30
@@ -523,15 +588,21 @@ son_deqiqe_loop() {
       for id in $out; do
         gordu="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
         case "$id" in
+          # Silmə sinif 0-dır (API büdcəsindən asılı deyil; koordinator, 2026-12-03): saytdan çıxan xəbərin kartı hesablarda qalmamalıdır,
+          # gündə bir neçə sorğudur. Dispatch alınmasa «göndərilib» işarəsi götürülür — növbəti yoxlamada (20 s) yenə.
           sil:*) if gh_t workflow run son-deqiqe.yml --ref "$BRANCH" -f sil="${id#sil:}" -f gordu="$gordu" >/dev/null 2>&1; then
                    echo "son-dəqiqə: ${id#sil:} saytdan çıxarılıb — kartı silmək üçün son-deqiqe.yml başladıldı"
-                 else echo "::warning::son-dəqiqə: silmə dispatch-i alınmadı (${id#sil:})"; fi ;;
-          *) if gh_t workflow run son-deqiqe.yml --ref "$BRANCH" -f id="$id" -f gordu="$gordu" >/dev/null 2>&1; then
+                 else
+                   env -u GH_TOKEN -u GITHUB_TOKEN timeout -k 2 10 node "$REPO_DIR/.github/scripts/son-deqiqe.cjs" unut "$mem" "$id" 2>/dev/null
+                   echo "::warning::son-dəqiqə: silmə dispatch-i alınmadı (${id#sil:}) — növbəti yoxlamada yenə"
+                 fi ;;
+          *) if api_icaze 1 && gh_t workflow run son-deqiqe.yml --ref "$BRANCH" -f id="$id" -f gordu="$gordu" >/dev/null 2>&1; then
                echo "son-dəqiqə: namizəd $id ($gordu) — son-deqiqe.yml başladıldı"
              else
                # dispatch alınmadı: namizəd yaddaşdan çıxır, növbəti yoxlama yenə cəhd edir (iş təkrarı özü buraxır)
                env -u GH_TOKEN -u GITHUB_TOKEN timeout -k 2 10 node "$REPO_DIR/.github/scripts/son-deqiqe.cjs" unut "$mem" "$id" 2>/dev/null
-               echo "::warning::son-dəqiqə: namizəd $id — dispatch alınmadı, növbəti yoxlamada yenə"
+               if api_icaze 1; then echo "::warning::son-dəqiqə: namizəd $id — dispatch alınmadı, növbəti yoxlamada yenə"
+               else echo "son-dəqiqə: namizəd $id — GitHub API büdcəsi azdır, növbəti yoxlamada yenə"; fi
              fi ;;
         esac
       done
@@ -592,7 +663,7 @@ xyazici_loop() {
   while :; do
     slot=$(( ($(date +%s) - 300) / 1200 ))
     # yeni pəncərə gəlibsə və ya iş gedirsə (bitəndə növbə faylı dərhal götürülsün) dəqiqədə bir soruşulur
-    if [ "$slot" != "$last" ] || [ "$was" = 1 ]; then
+    if { [ "$slot" != "$last" ] || [ "$was" = 1 ]; } && api_icaze 2; then
       busy="$(gh_t run list --workflow x-yazici.yml --limit 5 --json status --jq '[.[] | select(.status != "completed")] | length' 2>/dev/null || echo "")"
       if [ "$busy" = 0 ]; then
         # növbə alınmasa (şəbəkə) was=1 qalır: növbəti dəqiqə yenə
@@ -621,7 +692,7 @@ video_loop() {
   local last=-1 slot start busy step="${VIDEO_LOOP_S:-180}"
   while :; do
     slot=$(( ($(date +%s) - 120) / step ))
-    if [ "$slot" != "$last" ]; then
+    if [ "$slot" != "$last" ] && api_icaze 1; then
       start=$(( slot * step + 120 ))   # pəncərənin başlanğıcı (epoch)
       busy="$(gh_t run list --workflow sosial-video.yml --branch main --limit 5 --json status,createdAt --jq '[.[] | select(.status != "completed" or (.createdAt | fromdateiso8601) >= '"$start"')] | length' 2>/dev/null || echo "")"
       if [ "$busy" = 0 ]; then
@@ -643,7 +714,7 @@ arxiv_loop() {
   local last=-1 slot start busy
   while :; do
     slot=$(( ($(date +%s) - 420) / 900 ))
-    if [ "$slot" != "$last" ]; then
+    if [ "$slot" != "$last" ] && api_icaze 2; then
       start=$(( slot * 900 + 420 ))   # pəncərənin başlanğıcı (epoch)
       busy="$(gh_t run list --workflow arxiv.yml --branch main --limit 5 --json status,createdAt --jq '[.[] | select(.status != "completed" or (.createdAt | fromdateiso8601) >= '"$start"')] | length' 2>/dev/null || echo "")"
       if [ "$busy" = 0 ]; then
@@ -731,6 +802,8 @@ yield_watch &
 YIELD_PID=$!
 watchdog_watch &
 NEZARET_PID=$!
+budce_watch &
+BUDCE_PID=$!
 
 START=$SECONDS
 last_main=$SECONDS
