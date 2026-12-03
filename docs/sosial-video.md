@@ -2331,6 +2331,12 @@ z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli 
 - Bu ana qədər icazə: pay × (keçən video dəqiqələri + 60) / 960.
 - Dəftərin cəmi icazəni aşanda əvvəlcə dünya/X gözləyir. Sahibin növbəsi gözləmir. Bir saatın payından çox aşanda hesab videosu da gözləyir. Azərbaycan hadisəsi gözləmir.
 - Jurnalda belə sətir yazılır: «video: kvota tempi: … — temp aşılıb: dünya/X … gözləyir».
+- **Bakı səhərinin ehtiyatı** (koordinator, 2026-12-03: «instagrama video getməyib?»). 02.12-nin kvotası axşam bitdi, ona görə 03.12-də Bakı 08:00–12:00 videosuz qalardı: kvota Bakı vaxtı ilə 12:00-da yenilənir.
+  - Bakı gecəyarısından kvota gününün sonuna qədərki video saatlarının payı ayrıca saxlanır. Qışda bu 4 saat × ~27,5 = 110 sorğudur.
+  - Gecəyarısından əvvəl dəftər `pay − ehtiyat`-a (330) çatanda Gemini işlədən bütün yeni videolar gözləyir. Buraya Azərbaycan hadisəsi, fasiləni keçən təzə hadisə, dünya/X və hesab daxildir.
+  - Gözləmə Bakı gecəyarısına qədərdir. Qaynar hadisə, hava videosu və sahibin növbəsi (#622) gözləmir.
+  - Gecəyarısından sonra ehtiyat səhərin özünə işlənir.
+  - Jurnalda belə sətir yazılır: «… Bakı səhəri üçün ehtiyat 110) — Bakı səhərinin ehtiyatına çatılıb …».
 - Söndürmək: `VIDEO_TEMP=0`.
 
 ### Gemini qənaəti (koordinator, 2026-11-30; sahib: «Instagrama çalış 4 video getsin saatda»)
