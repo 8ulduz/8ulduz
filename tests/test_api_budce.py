@@ -180,6 +180,7 @@ class BudgetTest(unittest.TestCase):
         conds = dict(steps)
         self.assertIn("steps.budce.outputs.sinif2 != '0'", conds["Zuğulba gözətçisini başlat (6 saatda bir)"])
         self.assertIn("steps.budce.outputs.sinif1 != '0'", conds["Paylaşım nəzarətçisini başlat (15 dəqiqədə bir)"])
+        self.assertIn("steps.budce.outputs.sinif2 != '0'", conds["Telegram botunu başlat"], "Telegram botu sinif 2")
         self.assertNotIn("budce", conds["Növbəti yoxlamanı başlat"], "nəzarətçinin zənciri büdcədən asılı deyil")
         names = [n for n, _ in steps]
         self.assertLess(names.index("GitHub API büdcəsi"), names.index("Zuğulba gözətçisini başlat (6 saatda bir)"))
