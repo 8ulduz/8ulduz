@@ -84,7 +84,8 @@ class QuotaTest(unittest.TestCase):
 
         def models(key, lite=False):
             return ["new-flash-lite"] if lite else ["b-flash", "a-flash"]
-        with mock.patch.object(xy, "_safe_models", models), mock.patch.object(xy, "GEMINI_MODEL", ""), \
+        # Əvvəlki qayda (X_LITE=0): flash, lite yalnız qısa videolar üçün. 2026-12-03-dən susmaya görə lite əvvəldir — GeminiPayTest.
+        with mock.patch.object(xy, "_safe_models", models), mock.patch.object(xy, "GEMINI_MODEL", ""), mock.patch.object(xy, "X_LITE", False), \
              mock.patch.object(xy.urllib.request, "urlopen", fake_urlopen), mock.patch.object(xy.time, "sleep", sleeps.append):
             self.assertEqual(xy.ask_gemini("p", "k"), "", "xəbər yazısı «lite» işlətmir")
             self.assertEqual(calls, ["b-flash", "a-flash"], "kvota xətasında hər model bir dəfə")
@@ -642,7 +643,9 @@ class GeminiDownTest(unittest.TestCase):
              mock.patch.object(xy.urllib.request, "urlopen", fake):
             self.assertEqual(xy.ask_gemini("x", "k"), "")
         self.assertTrue(asked, "siyahı boş olsa da Gemini çağırılır")
-        self.assertIn(xy.FALLBACK_MODELS[0] + ":generateContent", asked[0])
+        # 2026-12-03-dən lite əvvəldir (X_LITE; tests/test_x_gemini_pay.py): bilinən lite, sonra bilinən flash.
+        self.assertIn(xy.LITE_MODELS[0] + ":generateContent", asked[0])
+        self.assertTrue(any(xy.FALLBACK_MODELS[0] + ":generateContent" in u for u in asked), asked)
 
     def test_news_videos_never_go_without_gemini(self):
         from unittest import mock

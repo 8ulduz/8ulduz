@@ -326,7 +326,11 @@ async function main() {
     // Başqa iş axınının Gemini sorğuları (koordinator, 2026-12-03: X yazıçısı və son dəqiqə dəftərə düşmürdü — dəftər real sərfdən
     // ~160 az göstərirdi): onların dəftəri (gemini-say formatı, boş başlanğıc) «video-durum» fərqi olur; növbəti video seçən onu
     // birləşdirir (birlesdir — sayğaclar toplanır, limiti bitən model «bitib» ilə). Video keşinə yazılmır: seçənin vəziyyətini üstələməsin.
-    const d = defterFerq(oxu(a1), { run: process.env.GITHUB_RUN_ID || "" });
+    // Baza (üçüncü arqument; 2026-12-03 auditi, boşluq 7): iş dəftəri canlı dəftərin nüsxəsi ilə başladıbsa (pay qapısı ortaq sərfi görsün
+    // — video-arxiv, ses-lugat, X yazıçısı), fərq yalnız bu işin artımıdır: canlı sayğaclar ikinci dəfə toplanmır.
+    const baza = a3 ? oxu(a3) : null;
+    const d = baza ? (g => (g ? { v: 1, run: String(process.env.GITHUB_RUN_ID || ""), t: Math.floor(Date.now() / 1000), state: [], gemini: g, iz: [] } : null))(GS.ferqOf(baza, oxu(a1)))
+      : defterFerq(oxu(a1), { run: process.env.GITHUB_RUN_ID || "" });
     if (!d) { console.log("gemini: bu işdə dəftərə düşən sorğu yoxdur — fərq yazılmır"); output("var", "0"); return; }
     fs.mkdirSync(path.dirname(path.resolve(a2)), { recursive: true });
     fs.writeFileSync(a2, JSON.stringify(d));

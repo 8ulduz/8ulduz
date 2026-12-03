@@ -280,11 +280,25 @@ def ask_gemini(prompt, key, max_tokens=4000, lite=False, images=None):
     # 2026-11-22: 04:25 UTC-dən model siyahısı HTTP xətası verirdi, siyahı boş qalırdı və Gemini heç çağırılmırdı (videolar izahsız,
     # sinifsiz, X xəbəri yazılmırdı). Siyahı alınmasa son işlək modellər birbaşa sınanır.
     order = list(dict.fromkeys(([GEMINI_MODEL] if GEMINI_MODEL else []) + (listed or list(FALLBACK_MODELS))))[:4]
-    if lite:   # 2026-11-23: açarın flash kvotası günün ortasında bitdi (başqa işlər də eyni açarı işlədir), qısa videolar izahsız qaldı
+    if X_LITE:
+        # Lite əvvəl (2026-12-03 auditi, boşluq 7; koordinator: «X yazıçısı lite modelə keçsin»): flash modellərinin günlük payı 20-dir və
+        # gündə ~72 X işi onu (iki açarda) bitirirdi — video xətti flash-dan başlayır. Lite-ın payı 500-dür; onun sərfini pay qapısı
+        # (pay_acar) video üçün saxlayır. Flash ehtiyat qalır. X_LITE=0 — əvvəlki qayda (flash, lite yalnız qısa videolar üçün).
+        lite_list = [m for m in (_safe_models(key, lite=True) or list(LITE_MODELS)) if m != GEMINI_MODEL][:2]
+        order = list(dict.fromkeys(([GEMINI_MODEL] if GEMINI_MODEL else []) + lite_list + order))
+    elif lite:   # 2026-11-23: açarın flash kvotası günün ortasında bitdi (başqa işlər də eyni açarı işlədir), qısa videolar izahsız qaldı
         order += [m for m in (_safe_models(key, lite=True) or list(LITE_MODELS)) if m not in order][:2]
+    acar_sec, pay_sebeb = pay_acar(order)
+    if acar_sec is None:
+        print(f"Gemini çağırılmır (pay qapısı): {pay_sebeb} — kvota video xəttinə qalır", flush=True)
+        return ""
+    if acar_sec == 2:
+        print("Pay qapısı: açar 1-in payı dolub — açar 2 ilə (onun ən çox 50%-i)", flush=True)
     for model, (akey, n_acar) in ((m, k) for m in order for k in acarlar(key)):
         ad = acar_adi(model, n_acar)
-        if n_acar == 2 and model not in gunluk_bitdi:   # ikinci açar yalnız birincinin bu model üçün günlük limitindən sonra
+        if acar_sec == 2 and n_acar == 1:   # pay qapısı: açar 1-in payı dolub
+            continue
+        if acar_sec == 1 and n_acar == 2 and model not in gunluk_bitdi:   # ikinci açar yalnız birincinin bu model üçün günlük limitindən sonra
             continue
         doc = None
         for attempt in range(3):   # 503 (yüklüdür) və 429 keçicidir: gözləyib təkrar; 404 (model yoxdur) — növbəti model
@@ -329,6 +343,49 @@ def ask_gemini(prompt, key, max_tokens=4000, lite=False, images=None):
 
 FALLBACK_MODELS = ("gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest")   # 2026-11-21-də işləyən modellər
 LITE_MODELS = ("gemini-flash-lite-latest",)   # siyahı alınmasa «lite» üçün
+X_LITE = os.environ.get("X_LITE", "1") != "0"   # lite əvvəl (ask_gemini)
+
+# Pay qapısı (2026-12-03 auditi, boşluq 7; koordinator: X yazıçısı «pay qapısına qoşulsun»). Yazıçı ortaq kvotanın ən böyük istehlakçısı idi
+# və video xəttinin payını görmürdü. İndi iş axını canlı dəftəri (video keşindən, yalnız oxu) GEMINI_SAY_FAYL-a başlanğıc nüsxə kimi qoyur;
+# yazıçı qeyri-vacib iş kimi davranır (gemini-say.cjs qeyriVacibAcar ilə eyni qayda): lite modellərin günlük tutumunun açar 1-də 80%-i,
+# açar 2-də 50%-i dolubsa Gemini çağırılmır — qısa videolar onsuz da Gemini-siz gedir (ən çox baxılan, izahsız). Sayğac: günlük limiti
+# bitən model limitinə bərabər. Dəftər yoxdursa (yerli iş) və ya köhnə kvota günüdürsə qapı açıqdır. X_PAY=0 — söndür.
+VACIB_PAY, ACAR2_PAY = 0.8, 0.5
+
+
+def _limit(model):
+    return 14400 if "gemma" in model else 500 if "lite" in model else 20
+
+
+def pay_acar(order, path=None, now=None):
+    """→ (açar, səbəb): 1 və ya 2 — bu açarla çağırmaq olar; None — pay dolub (səbəb)."""
+    path = path or os.environ.get("GEMINI_SAY_FAYL")
+    if not path or os.environ.get("X_PAY") == "0":
+        return 1, ""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            d = json.load(fh)
+    except (OSError, ValueError):
+        return 1, ""
+    if not isinstance(d, dict) or d.get("gun") != _kvota_gunu(now):
+        return 1, ""
+    n, bitib, lim = d.get("n") or {}, d.get("bitib") or {}, d.get("limit") or {}
+    lite = [m for m in order if "lite" in m] or ["gemini-flash-lite"]
+
+    def yoxla(acar):
+        pay = ACAR2_PAY if acar == 2 else VACIB_PAY
+        tutum = sum(int(lim.get(acar_adi(m, acar)) or lim.get(m) or 0) or _limit(m) for m in lite)
+        modeller = {m for m in list(n) + list(bitib) if "lite" in m and m.endswith(ACAR2) == (acar == 2)}
+        c = sum(max(int(n.get(m) or 0), (int(lim.get(m) or 0) or _limit(m)) if m in bitib else 0) for m in modeller)
+        return "" if c < tutum * pay else f"açar {acar}: kvota günündə {c} lite sorğusu (tutum ~{tutum}, X yazıçısı üçün hədd {round(pay * 100)}%)"
+
+    s1 = yoxla(1)
+    if not s1:
+        return 1, ""
+    if not os.environ.get("GEMINI_API_KEY_2"):
+        return None, s1
+    s2 = yoxla(2)
+    return (None, f"{s1}; {s2}") if s2 else (2, "")
 
 
 def _body(e):

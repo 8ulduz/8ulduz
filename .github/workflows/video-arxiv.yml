@@ -64,6 +64,8 @@ jobs:
           sparse-checkout: |
             .github/scripts/video-arxiv.cjs
             .github/scripts/video-ssenari.cjs
+            .github/scripts/gemini-say.cjs
+            .github/scripts/video-durum.cjs
             .github/scripts/dil-yoxla.cjs
             .github/scripts/video-qayda.cjs
             .github/scripts/video-dil.cjs
@@ -71,6 +73,25 @@ jobs:
             .github/scripts/social.cjs
             data/video-arxiv.json
           sparse-checkout-cone-mode: false
+      # Gemini dəftəri (2026-12-03 auditi, boşluq 7): bu iş əvvəl dəftərsiz idi — sərfi ortaq kvotada görünmürdü, pay qapısı yox idi.
+      # İndi canlı dəftər (video keşindən, yalnız oxu) işin dəftərinə başlanğıc nüsxə və baza kimi qoyulur; iş qeyri-vacibdir
+      # (GEMINI_QEYRI_VACIB=1 — gemini-say.cjs qeyriVacibAcar: lite payının açar 1-də 80%-i, açar 2-də 50%-i dolubsa Gemini çağırılmır);
+      # sonda yalnız bu işin artımı «video-durum» fərqi olur, video seçən onu birləşdirir. Keş yoxdursa dəftər boş başlayır.
+      - name: Gemini dəftəri (canlı, yalnız oxu)
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .sosial-video
+          key: sosial-video-arxiv-${{ github.run_id }}
+          restore-keys: sosial-video-
+      - name: Gemini dəftərinin bazası
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/gemini-say"
+          if [ -s .sosial-video/gemini.json ]; then
+            cp .sosial-video/gemini.json "$RUNNER_TEMP/gemini-say/gemini.json"
+            cp .sosial-video/gemini.json "$RUNNER_TEMP/gemini-say/baza.json"
+          fi
       # Budağın son nüsxəsi. Budaq yoxdursa (ls-remote çıxış kodu 2) başlanğıc nüsxədən başlanır; başqa xəta olanda iş dayanır,
       # budağa toxunulmur (arxiv.yml-in dərsi: klon alınmayanda boş başlanğıc kitabxananı silərdi).
       # Budaq tam adı ilə (refs/heads/): eyni adlı «video-arxiv» buraxılışının teqi (2026-11-24, ARXIV_RELEASE_YARAT) qısa adda
@@ -111,6 +132,8 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_SAY_FAYL: ${{ runner.temp }}/gemini-say/gemini.json
+          GEMINI_QEYRI_VACIB: '1'
           # PR-da (etiketlə) ilk doldurma: 40 yoxlama, 60 axtarış; nəticə başlanğıc nüsxə kimi PR-a əlavə olunur, növbəti iş ondan davam edir.
           SAY: ${{ inputs.say || (github.event_name == 'pull_request' && '40') || '20' }}
           SORGU: ${{ github.event_name == 'pull_request' && '60' || '25' }}
@@ -120,6 +143,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_SAY_FAYL: ${{ runner.temp }}/gemini-say/gemini.json
+          GEMINI_QEYRI_VACIB: '1'
           # Release yoxdursa main-də bir dəfə yaradılır (sahib faylı ora yükləyir); PR-da yaradılmır.
           ARXIV_RELEASE_YARAT: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '1' || '0' }}
         run: node .github/scripts/video-arxiv.cjs sahib "$LIB" --kadr arxiv-kadr
@@ -137,6 +162,19 @@ jobs:
           commit=$(git -c user.name=8ulduz-bot -c user.email=bot@8ulduz.az commit-tree "$tree" -m "Video arxivi")
           git push -q --force origin "$commit:refs/heads/video-arxiv"
           echo "video-arxiv budağı yeniləndi: $(node -p 'JSON.parse(require("fs").readFileSync(process.env.LIB,"utf8")).klipler.length') klip" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Gemini dəftəri
+        id: defter
+        if: always()
+        continue-on-error: true
+        run: node .github/scripts/video-durum.cjs defter-ferq "$RUNNER_TEMP/gemini-say/gemini.json" video-durum/ferq.json "$RUNNER_TEMP/gemini-say/baza.json"
+      - name: Gemini dəftəri (artefakt)
+        if: always() && steps.defter.outputs.var == '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: video-durum
+          path: video-durum/ferq.json
+          retention-days: 2
       - name: Nəticə və kadrlar (artefakt, 7 gün)
         if: always() && env.ESL == 'true'
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
