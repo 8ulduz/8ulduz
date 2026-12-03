@@ -65,7 +65,9 @@ jobs:
       - name: Ölç
         env:
           DINLE_MODELLER: ${{ matrix.model }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # PR-da canlı Gemini açarı verilmir (koordinator, 2026-12-03: PR yoxlaması ortaq kvotadan yeməsin). Standart dəst yalnız Whisper-dir
+          # (Gemini çağırılmır); gemini-* modeli yalnız əl ilə (workflow_dispatch, «modeller») ölçülür.
+          GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}
         run: python3 .github/scripts/dil_oxu.py olc tests/fixtures/dil-dinle-korpus.json olcu-out >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         if: always()
