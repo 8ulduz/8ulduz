@@ -43,6 +43,8 @@ jobs:
           sparse-checkout: |
             .github/scripts/
             .github/video-dil/
+            .github/workflows/watchdog.yml
+            .github/workflows/token-yoxla.yml
             tests/token-yoxla.test.cjs
           sparse-checkout-cone-mode: false
       # PR-da yalnız test: canlı tokenlər və issue-lar yoxdur.
