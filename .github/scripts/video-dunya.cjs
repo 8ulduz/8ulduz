@@ -837,7 +837,10 @@ async function xKadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fet
   if (j.gorunur === false) return { dayan: `deyilən hadisə kadrlarda görünmür${sebeb}` };
   if (x.kadrCumle) {
     // Eyni kökdən iki feil (dil-yoxla.cjs feilTekrari): bir dəfə düzəlir — ikinci feil qalır («dayanaraq dayanıb» → «dayanıb»; Muş, 2026-12-03).
-    let s = VS.dilLatin(clean(j.kadr_cumle));
+    // Sahibin elementinin təsdiqlənmiş kadr cümləsi (video-sahib.json «kadrCumle»; koordinator, 2026-12-03 — Muş: canlı gedən cümlədə dil
+    // səhvi vardı, YouTube/TikTok nüsxəsi koordinatorun yazdığı cümlə ilə): Gemini-nin cümləsinin yerinə; yoxlaması (kadrCumleYoxla) eynidir.
+    let s = x.kadr_cumle_sahib ? x.kadr_cumle_sahib : VS.dilLatin(clean(j.kadr_cumle));
+    if (x.kadr_cumle_sahib) log(`X videosu: kadr cümləsi sahibin elementindən — «${s}»`);
     for (const ft of require("./dil-yoxla.cjs").feilTekrari(s)) { const y = s.replace(ft.soz, ft.teklif); log(`X videosu: kadr cümləsində eyni kökdən iki feil — «${ft.soz}» → «${ft.teklif}»`); s = y; }
     const q = s ? kadrCumleYoxla(s, `${x.izah || ""} ${x.esli || ""}`, D) : "boşdur";
     if (q) return { dayan: `kadr cümləsi keçmədi (${q}): «${s.slice(0, 140)}»` };
@@ -1027,9 +1030,10 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
       bolme: clean(D.x.bolme), source: `${ad} (X)`, sourceUrl: sehife, publishedAt: new Date(c.at).toISOString(), alts: [], baxis: Number(x.v), movzu: x.m,
       ...(c.ist ? { istiqamet: c.ist } : {}), ...(m.tercume ? { tercume: m.tercume } : {}), klip_boyu: X_KLIP_BOYU, menbeVideo: { file: M.FAYL, url: x.u, sehife, kredit: `@${x.a} (X)` } };
     if (m.kadrCumle) Object.assign(out, { kadrCumle: true, esli: x.src || "" });
+    if (out.kadrCumle && sahib && clean(sahib.kadrCumle)) out.kadr_cumle_sahib = clean(sahib.kadrCumle);   // xKadrYoxla; xeber.json-a yazılmır
     if (m.danisiqYazi) out.danisiq_yazi = m.danisiqYazi;   // kadr yoxlamasının sualı üçün (xKadrPromptOf), xeber.json-a yazılmır
     const k = await (deps.kadrYoxla || xKadrYoxla)(out, { dir, env, fetch: f, log, D, deps });
-    delete out.danisiq_yazi;
+    delete out.danisiq_yazi; delete out.kadr_cumle_sahib;
     if (!k.dayan && m.kadrCumle) {
       // Kadr cümləsi (yalnız oxunuşsuz qol): mətn = izah + kadrda görünən hərəkət; son yoxlama 2 cümlə / 120 və saytın qaydası.
       const text = `${out.text} ${k.kadrCumle || ""}`.trim(), az = VS.serhAzdir(text, VS.SERH_ORIJINAL) || (policy({ id: c.id, kind: "x", title: out.title, summary: text, category: "dunya", lang: D.lent.dil, source: out.source, sourceUrl: sehife }) ? "saytın qaydası" : "");

@@ -78,6 +78,7 @@ on:
       - .github/scripts/paylasim-nezaret.cjs
       - .github/scripts/youtube.cjs
       - .github/scripts/video-tekrar.cjs
+      - .github/scripts/video-sonra.cjs
       - .github/workflows/sosial-video.yml
       - .github/ses-server/az_text.py
       - .github/ses-server/ses-lugat.json
@@ -150,6 +151,7 @@ jobs:
             .github/scripts/paylasim-nezaret.cjs
             .github/scripts/youtube.cjs
             .github/scripts/video-tekrar.cjs
+            .github/scripts/video-sonra.cjs
             .github/scripts/video-ssenari.cjs
             .github/scripts/video-qayda.cjs
             .github/scripts/video-dil.cjs
@@ -328,9 +330,11 @@ jobs:
         with:
           python-version: '3.12'
       # SARA modeli (~1 GB torch + model) hər dəfə yüklənməsin: pip və Hugging Face keşi.
+      # Model keşləri burada yalnız bərpa olunur; yalnız əsas yolda (PR-da yox) işin sonunda saxlanır — «Saxla: …» addımları.
       - name: Səs modelinin keşi
+        id: sarakes
         if: steps.vaxt.outputs.lazim != 'yox' && (vars.VIDEO_SES || '1') != '0'
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         continue-on-error: true
         with:
           path: |
@@ -339,8 +343,9 @@ jobs:
           key: video-ses-sara-v1
       # Geri dinləmənin modeli (dil_oxu.py; Whisper large-v3-turbo, ~1,6 GB): öz keşində — Hugging Face cavab verməsə də dinləmə işləsin.
       - name: Dinləmə modelinin keşi
+        id: asrkes
         if: steps.vaxt.outputs.lazim != 'yox' && (vars.VIDEO_SES || '1') != '0' && (vars.VIDEO_DINLE || '1') != '0'
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         continue-on-error: true
         with:
           path: ~/.cache/dil-asr
@@ -852,12 +857,36 @@ jobs:
           name: ${{ matrix.tur == 'avto' && 'video-xeber' || format('video-{0}', matrix.tur) }}
           path: video-out/
           retention-days: 3
+      # Model keşləri yalnız əsas yoldan saxlanır (2026-12-03 auditi, boşluq 6): reponun 10 GB-lıq keşinin 9,35 GB-ı dolu idi, 5,9 GB-ı
+      # PR-ların Whisper nüsxələri (hər biri 1,5 GB; açıq dependabot PR-ları hər yenilənəndə bir nüsxə). PR işi main-in keşini oxuyur,
+      # öz nüsxəsini yaratmır; dolu keş əsas yolun vəziyyət keşlərini sıxışdırmır. Əvvəlki actions/cache kimi yalnız uğurlu işdən sonra
+      # və keş tapılmayanda — yarımçıq endirilmiş model keşə düşmür.
+      - name: "Saxla: səs modeli (yalnız əsas yol)"
+        if: success() && github.event_name != 'pull_request' && steps.sarakes.outcome != 'skipped' && steps.sarakes.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/huggingface
+          key: video-ses-sara-v1
+      - name: "Saxla: dinləmə modeli (yalnız əsas yol)"
+        if: success() && github.event_name != 'pull_request' && steps.asrkes.outcome != 'skipped' && steps.asrkes.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: ~/.cache/dil-asr
+          key: dil-asr-large-v3-turbo-v1
 
   # TikTok (tiktok.yml, docs/tiktok.md §7): yalnız main-də, əsl paylaşım dövrəsində (paylas == '1': PR nümunəsi və paylas=false
   # önizləməsi getmir) və video yoxlamadan keçəndə. Facebook/Instagram alınmasa da (video işi qırmızı) hazır video TikTok-a gedir.
   # Yalnız TikTok sirləri verilir (Facebook açarı bu işə getmir).
   tiktok:
     needs: video
+    # actions: write — tiktok.yml «sonra göndər» (video-sonra.cjs): sahibin elementi ritm/ara səbəbindən ötürüləndə video-yeniden dispatch olunur.
+    permissions:
+      contents: read
+      actions: write
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.video.outputs.paylas == '1' && needs.video.outputs.yoxlandi == '1' && needs.video.outputs.blok != '1' }}
     # tiktok.yml-in «veziyyet» işi token zəncirini «tiktok-veziyyet» budağına yazır (sirrsiz, yalnız o budağa; boşluq 6): çağırılan iş
     # axınına icazəni çağıran iş verir. Paylaşan iş (post) özü yenə yalnız oxuyur.
@@ -875,6 +904,10 @@ jobs:
   # yoxlamadan keçəndə. Facebook/Instagram alınmasa da hazır video YouTube-a gedir. Yalnız YouTube sirləri verilir.
   youtube:
     needs: video
+    # actions: write — youtube.yml «sonra göndər» (video-sonra.cjs): sahibin elementi ritm/ara səbəbindən ötürüləndə video-yeniden dispatch olunur.
+    permissions:
+      contents: read
+      actions: write
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.video.outputs.paylas == '1' && needs.video.outputs.yoxlandi == '1' && needs.video.outputs.blok != '1' }}
     uses: ./.github/workflows/youtube.yml
     with:

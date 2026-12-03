@@ -130,15 +130,31 @@ function tutum(modeller, d) {
 // Əsas «lite» model (sıranın birinci lite-ı) də ayrıca: öz limitinin VACIB_PAY-ı dolubsa və ya bitibsə qeyri-vacib iş dayanır — ehtiyat
 // model (3.1-flash-lite: vaxt aşımı verir) canlı xəttə qalır. 2026-12-02: cəm qaydası (iki lite × 500 → 800) əsas model bitəndə də
 // açıq qalırdı; həmin gün önizləmələr 118 sorğu etdi, canlı video 14:41 UTC-dən (Bakı 18:41) dayandı (koordinator: önizləmə qeyri-vacibdir).
-function doludur(modeller, { env = process.env, now = saat() } = {}) {
-  const d = oxu(env, now), t = tutum(modeller, d), c = cemi(d, /lite/), pay = Math.round(VACIB_PAY * 100);
-  if (c >= t * VACIB_PAY) return `kvota günündə ${c} sorğu (tutum ~${t}, qeyri-vacib iş üçün hədd ${pay}%)`;
-  const esas = (modeller || []).find(m => /lite/.test(m));
-  if (!esas) return "";
-  const n = Number(d.n?.[esas]) || 0, L = Number(d.limit?.[esas]) || LIMIT(esas);
-  if (bitib(esas, { env, now })) return `${esas}: günlük limit bitib — qeyri-vacib iş ehtiyat modeli işlətmir`;
-  return n >= L * VACIB_PAY ? `${esas}: ${n} sorğu (limit ${L}, qeyri-vacib iş üçün hədd ${pay}%)` : "";
+// Hər açar öz tutumu ilə (koordinator, 2026-12-03 — Muşun önizləməsi «kvota günündə 1047 sorğu (tutum ~1000, hədd 80%)» ilə dayandı:
+// tutum bir açarınkı idi, sayğac açar 2-nin sərfini də toplayırdı; kvotaTemp-dəki #631 səhvinin eynisi). Qeyri-vacib iş hansı açarı
+// işlədəcəksə yalnız onun payını yeyir: açar 1 — tutumunun VACIB_PAY-ı (80%), açar 2 — QEYRI_ACAR2_PAY-ı (50%; açar 2 əsas video yolunun
+// ehtiyatıdır). Əvvəl açar 1, dolubsa açar 2. → { acar: 1|2 } və ya { yox: səbəb } (hər iki açarın səbəbi ilə).
+const QEYRI_ACAR2_PAY = 0.5;
+function qeyriVacibAcar(modeller, { env = process.env, now = saat() } = {}) {
+  const d = oxu(env, now), lite = (modeller || []).filter(m => /lite/.test(m)), esas = lite[0];
+  const yoxla = n => {
+    const pay = n === 2 ? QEYRI_ACAR2_PAY : VACIB_PAY, p = Math.round(pay * 100), ad = m => acarAdi(m, n);
+    const t = (lite.length ? lite : ["gemini-flash-lite"]).reduce((a, m) => a + (Number(d?.limit?.[ad(m)]) || Number(d?.limit?.[m]) || LIMIT(m)), 0);
+    const re = n === 2 ? /lite.*\(açar 2\)$/ : /^(?!.*\(açar 2\)).*lite/, c = cemi(d, re);
+    if (c >= t * pay) return `kvota günündə ${c} sorğu (tutum ~${t}, qeyri-vacib iş üçün hədd ${p}%)`;
+    if (!esas) return "";
+    const n0 = Number(d.n?.[ad(esas)]) || 0, L = Number(d.limit?.[ad(esas)]) || Number(d.limit?.[esas]) || LIMIT(esas);
+    if (bitib(ad(esas), { env, now })) return `${esas}: günlük limit bitib — qeyri-vacib iş ehtiyat modeli işlətmir`;
+    return n0 >= L * pay ? `${esas}: ${n0} sorğu (limit ${L}, qeyri-vacib iş üçün hədd ${p}%)` : "";
+  };
+  const s1 = yoxla(1);
+  if (!s1) return { acar: 1 };
+  if (!env.GEMINI_API_KEY_2) return { yox: s1 };
+  const s2 = yoxla(2);
+  return s2 ? { yox: `açar 1 — ${s1}; açar 2 — ${s2}` } : { acar: 2 };
 }
+// Köhnə imza: səbəb və ya "" (keçir).
+function doludur(modeller, o = {}) { return qeyriVacibAcar(modeller, o).yox || ""; }
 const sirala = o => Object.entries(o || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(", ");
 function xulase(env = process.env, now = saat()) {
   const d = oxu(env, now), bit = Object.keys(d.bitib || {});
@@ -200,4 +216,4 @@ function ferqTetbiq(f, { env = process.env, now = saat() } = {}) {
   return f.gun === d.gun;
 }
 
-module.exports = { ACAR2, acarAdi, acarlar, gunOf, faylOf, cagiran, meqsedOf, MEQSED, oxu, qeyd, bitdi, bitib, alinmadi, tutum, doludur, cemi, xulase, hesabat, ferqOf, ferqTetbiq, VACIB_PAY, LIMIT, _sifirla, _saat };
+module.exports = { ACAR2, acarAdi, acarlar, gunOf, faylOf, cagiran, meqsedOf, MEQSED, oxu, qeyd, bitdi, bitib, alinmadi, tutum, doludur, qeyriVacibAcar, QEYRI_ACAR2_PAY, cemi, xulase, hesabat, ferqOf, ferqTetbiq, VACIB_PAY, LIMIT, _sifirla, _saat };

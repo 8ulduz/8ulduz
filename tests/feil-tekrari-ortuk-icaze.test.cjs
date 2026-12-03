@@ -51,3 +51,13 @@ test("overlay finding and the pre-montage check get the owner's permission for a
   assert.match(blok, /await onFn\(file, plan, olcu\.dur, \{ env, log, tam, planOf \}\)/);
   assert.equal(require("../.github/scripts/qadaga.cjs").sahibIcazesi({ sahib: "2127752929318993967" }), true, "Muş (xeber.json sahib)");
 });
+
+test("names are not verbs: a capitalised pair or a surname suffix on the second word is skipped (koordinator, 2026-12-03 — «Həbib Həbibov»)", () => {
+  for (const s of ["Həbib Həbibov iclasda çıxış edib.", "Nəcib Nəcibli bildirib.", "Rəqib Rəqibli yarışda qalib gəlib.", "Müdir Həbib həbibova müraciət edib.",
+    "Səbib Səbibzadə gəlib.", "Nəcib Nəciboğlu danışıb.", "Rəqib Rəqibqızı danışıb.", "Həbib Həbibeva ilə görüşüb.", "Nəcib Nəciblu qeyd edib."])
+    assert.deepEqual(DY.feilTekrari(s), [], s);
+  assert.equal(DY.metnYoxla({ metn: "Həbib Həbibov iclasda çıxış edib. Komissiya qərarı təsdiqləyib." }).subheli.some(x => x.nov === "feil"), false);
+  // Feil cütü cümlə başında da tutulur (birinci söz böyük, ikinci kiçik hərflə).
+  assert.deepEqual(DY.feilTekrari("Dayanaraq dayanıb gözlədi.").map(x => x.soz), ["Dayanaraq dayanıb"]);
+  assert.deepEqual(DY.feilTekrari(MUS).map(x => x.soz), ["dayanaraq dayanıb"]);
+});

@@ -34,6 +34,7 @@ on:
     paths:
       - .github/scripts/tiktok.cjs
       - .github/scripts/video-tekrar.cjs
+      - .github/scripts/video-sonra.cjs
       - .github/scripts/video-dil.cjs
       - .github/video-dil/**
       - .github/workflows/tiktok.yml
@@ -72,6 +73,10 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # actions: write — sahibin elementi ritm/ara səbəbindən ötürüləndə «sonra göndər» (video-sonra.cjs) video-yeniden-i dispatch edir.
+    permissions:
+      contents: read
+      actions: write
     # Token yeniləməsi yeni refresh token qaytarır: iki iş eyni anda yeniləməsin.
     concurrency:
       group: tiktok
@@ -84,6 +89,7 @@ jobs:
             .github/scripts/tiktok.cjs
             .github/scripts/veziyyet.cjs
             .github/scripts/video-tekrar.cjs
+            .github/scripts/video-sonra.cjs
             .github/scripts/video-dil.cjs
             .github/video-dil/
             .github/scripts/topics.cjs
@@ -132,6 +138,7 @@ jobs:
       - name: Paylaş
         if: ${{ !cancelled() }}
         env:
+          GH_TOKEN: ${{ github.token }}
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
