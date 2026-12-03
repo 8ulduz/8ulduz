@@ -101,3 +101,30 @@ test("nəzarətçi: two silent hours open «[sağlamlıq] Video getmir»; the ne
   await N.isle({ env: { ...env, VIDEO_FASILE_DEQ: "0" }, f: z.f, now: NOW, log: () => {}, iz: () => null, bilinen: {} });
   assert.equal(z.st.sorgu, 0, "VIDEO_FASILE_DEQ=0 — söndürülüb");
 });
+
+// Yoxlanmamış video getmir (#643): Gemini tam düşəndə namizədlər «gec»ə keçir (MV.gecYaz → state.gc). «Video getmir» issue-su bunu səbəb
+// kimi göstərir (koordinator, 2026-12-03: «Gemini cavab vermir, namizədlər gözləyir»).
+test("video getmir: the issue names the cause when candidates wait because the frame check (Gemini) did not answer", () => {
+  const fs = require("fs"), os = require("os"), path = require("path");
+  const MV = require("../.github/scripts/video-menbe.cjs"), SV = require("../.github/scripts/sosial-video.cjs");
+  const st = {};
+  MV.gecYaz(st, "x-1", NOW - 50 * 60e3, MV.GEC_DEQ, "Gemini cavab vermədi (flash: 503, lite: 429)");
+  MV.gecYaz(st, "x-2", NOW - 10 * 60e3, MV.GEC_DEQ, "Gemini cavab vermədi (flash: 503)");
+  MV.gecYaz(st, "x-3", NOW - 200 * 60e3, MV.GEC_DEQ, "köhnə");
+  assert.deepEqual(st.gc["x-2"], { t: Math.floor((NOW - 10 * 60e3) / 1000), s: "Gemini cavab vermədi (flash: 503)" });
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "gc-")), file = path.join(d, "state.json");
+  fs.writeFileSync(file, JSON.stringify(st));
+  assert.deepEqual(SV.readState(file, NOW).gc, st.gc, "vəziyyətdə 24 saat qalır");
+  assert.deepEqual(SV.readState(file, NOW + 86400e3).gc, {});
+  const gec = N.gecOxu(file, NOW, 120);
+  assert.equal(gec.say, 2, "yalnız son 120 dəqiqə");
+  const m = N.videoFasileMetn(N.videoFasile([video("instagram", 130)], [], NOW), [], 120, gec);
+  assert.match(m, /Səbəb: Gemini cavab vermir, namizədlər gözləyir — son 120 dəqiqədə 2 namizəd kadr yoxlamasından keçə bilmədi \(yoxlanmamış video getmir; namizəd 45 dəqiqə sonra yenidən yoxlanır\)\. Son: \d\d:\d\d \(Bakı\) — Gemini cavab vermədi \(flash: 503\)\./);
+  assert.doesNotMatch(m, /Ehtimal olunan səbəblər/);
+  // gc yoxdur (və ya fayl yoxdur): əvvəlki ümumi mətn.
+  assert.equal(N.gecOxu(path.join(d, "yoxdur.json"), NOW), null);
+  assert.match(N.videoFasileMetn(N.videoFasile([video("instagram", 130)], [], NOW), [], 120, null), /Ehtimal olunan səbəblər: Gemini kvotası/);
+  const wf = fs.readFileSync(path.join(__dirname, "../.github/workflows/paylasim-nezaret.yml"), "utf8");
+  assert.match(wf, /- name: Video işlərinin vəziyyəti\n        if: github\.event_name != 'pull_request'\n        uses: actions\/cache\/restore@/, "video keşi yalnız oxunur");
+  assert.doesNotMatch(wf, /path: \.sosial-video[\s\S]*actions\/cache\/save@[\s\S]*path: \.sosial-video/);
+});

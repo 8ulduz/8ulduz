@@ -151,7 +151,7 @@ test("kadr qaydası: one verdict for X, kanal and source-video checks — blood/
   for (const p of [VD.X_KADR_PROMPT, K.KADR_PROMPT, M.KADR_PROMPT]) assert.ok(p.includes(VQ.KADR_SETIRLER) && p.includes(VQ.KADR_JSON));
 });
 
-test("mənbə videosu kadrı: the generic check for world videos and site news with the source's own video — refuses blood, nudity, a minor's face; can't check → the video goes", async () => {
+test("mənbə videosu kadrı: the generic check for world videos and site news with the source's own video — refuses blood, nudity, a minor's face; can't check → no video, the candidate waits (gec)", async () => {
   const x = { title: "Bakıda yanğın olub", text: "Bakının Xətai rayonunda yaşayış binasında yanğın baş verib. Yanğınsöndürənlər sakinləri təxliyə ediblər.", source: "APA",
     menbeVideo: { file: "klip-menbe.mp4", kredit: "APA" } };
   const seen = {}, files = [];
@@ -163,15 +163,15 @@ test("mənbə videosu kadrı: the generic check for world videos and site news w
   assert.deepEqual(await M.kadrYoxla(x, opt({ qan: true })), { dayan: "kadrda ölüm anı, qan və ya meyit görünür" });
   assert.match((await M.kadrYoxla(x, opt({ cilpaq: true, sebeb: "Çimərlikdə çılpaq adam" }))).dayan, /çılpaqlıq .*\(Çimərlikdə çılpaq adam\)/);
   assert.match((await M.kadrYoxla(x, opt({ usaq: true }))).dayan, /azyaşlı/);
-  assert.deepEqual(await M.kadrYoxla(x, opt({}, { env: {} })), { kecdi: "GEMINI_API_KEY yoxdur" });
+  assert.deepEqual(await M.kadrYoxla(x, opt({}, { env: {} })), { gec: "GEMINI_API_KEY yoxdur" });
   // Klip başlığın dediyini göstərmir (sahib, 2026-11-29; «Qarabağ» qələbəsi — kadrda «Sumqayıt»ın qolu): rədd, seçim başqa klipə baxır.
   assert.deepEqual(await M.kadrYoxla(x, opt({ uygunsuz: true, sebeb: "kadrda rəqibin qolu" })), { dayan: "klip başlığın dediyini göstərmir (kadrda rəqibin qolu)", uygunsuz: true });
   assert.deepEqual(await M.kadrYoxla({ ...x, futbol: true }, opt({ uygunsuz: true })), { ok: true }, "futbol montajı bütün qollardır — rəqibinki də");
   assert.ok(M.KADR_PROMPT.includes('"uygunsuz": true') && M.KADR_PROMPT.includes("Əmin olmayanda false"));
-  assert.match((await M.kadrYoxla(x, opt({}, { deps: { kadrlar: () => { throw new Error("ffmpeg yoxdur"); } } }))).kecdi, /kadrlar alınmadı: ffmpeg yoxdur/);
-  assert.deepEqual(await M.kadrYoxla(x, opt({}, { deps: { kadrlar: () => [] } })), { kecdi: "kadr yoxdur" });
-  assert.deepEqual(await M.kadrYoxla(x, opt(null)), { kecdi: "Gemini cavab vermir" });
-  assert.deepEqual(await M.kadrYoxla(x, opt("bu JSON deyil")), { kecdi: "cavab JSON deyil" });
+  assert.match((await M.kadrYoxla(x, opt({}, { deps: { kadrlar: () => { throw new Error("ffmpeg yoxdur"); } } }))).gec, /kadrlar alınmadı: ffmpeg yoxdur/);
+  assert.deepEqual(await M.kadrYoxla(x, opt({}, { deps: { kadrlar: () => [] } })), { gec: "kadr yoxdur" });
+  assert.deepEqual(await M.kadrYoxla(x, opt(null)), { gec: "Gemini cavab vermir" });
+  assert.deepEqual(await M.kadrYoxla(x, opt("bu JSON deyil")), { gec: "cavab JSON deyil" });
   // X və kanal videosu da eyni qərarı verir (yeni sahələr).
   const X = { text: "Yük maşını dar dağ yolunda dönməyə çalışır. Hadisə Peru dağlarında, uçurumun kənarındakı dar yolda baş verib. Sürücü maşını bir neçə cəhddən sonra döndərə bilib və yola davam edib.", metn: "paylasim" };
   assert.match((await VD.xKadrYoxla(X, opt({ gorunur: true, cilpaq: true }))).dayan, /çılpaqlıq/);
@@ -184,7 +184,7 @@ const M1 = { ad: "Sınaq TV", dil: "en", lent: "https://tv.example/rss", nov: "m
 const RSS = `<rss><channel><item><title>Dog rescued from frozen lake</title><link>https://tv.example/v/1</link><pubDate>Fri, 27 Nov 2026 08:00:00 GMT</pubDate>
 <description>Firefighters pulled a dog from a frozen lake in Oslo after hours on the ice. The dog was returned to its owner who had searched all night. Crews used a ladder and ropes to reach the animal, officials said.</description>
 <media:content url="https://cdn.tv.example/v/1.mp4" type="video/mp4"/></item></channel></rss>`;
-test("dünya videosu: the frames are checked inside the pick, after the download — refused → skipped for good, file removed, the pick falls through to the next kind; can't check → goes", async () => {
+test("dünya videosu: the frames are checked inside the pick, after the download — refused → skipped for good, file removed, the pick falls through to the next kind; can't check → no video, the candidate waits 45 minutes", async () => {
   const file = path.join(tmp(), "menbeler.json");
   fs.writeFileSync(file, JSON.stringify({ menbeler: [M1] }));
   const TEXT = "Osloda yanğınsöndürənlər donmuş göldə qalan iti xilas ediblər. Heyvan buzun üstündə saatlarla qalıb. Xilasedicilər itə nərdivan və kəndirlərin köməyi ilə çatıblar. İt sahibinə qaytarılıb.";
@@ -199,11 +199,19 @@ test("dünya videosu: the frames are checked inside the pick, after the download
   assert.equal(Object.keys(st.skip).length, 1, "bir də sınanmır");
   assert.ok(!fs.existsSync(path.join(dir, M.FAYL)), "fayl silinir");
   assert.ok(logs.some(s => /dünya videosu: ötürülür \(kadrda ölüm anı, qan və ya meyit görünür\) — Sınaq TV/.test(s)), logs.join(" | "));
-  // Yoxlanmadı — video gedir.
-  const s2 = SV.readState("/yoxdur", NOW), l2 = [];
-  const y = await VD.hazirla({ now: NOW, state: s2, env: ENV, fetch: async () => ({ ok: false }), policy, dir: tmp(), log: s => l2.push(s), file, deps: deps(async () => ({ kecdi: "kadr yoxdur" })) });
-  assert.equal(y.tur, "dunya");
-  assert.ok(l2.some(s => /kadrlar yoxlanmadı \(kadr yoxdur\) — video gedir/.test(s)));
+  // Yoxlanmadı (koordinator, 2026-12-03) — yoxlanmamış video getmir: fayl silinir, namizəd atılmır, 45 dəqiqə gözləyir (M.gecYaz).
+  const s2 = SV.readState("/yoxdur", NOW), l2 = [], d2 = tmp();
+  const y = await VD.hazirla({ now: NOW, state: s2, env: ENV, fetch: async () => ({ ok: false }), policy, dir: d2, log: s => l2.push(s), file, deps: deps(async () => ({ gec: "kadr yoxdur" })) });
+  assert.equal(y, null);
+  const id = Object.keys(st.skip)[0];
+  assert.deepEqual(Object.keys(s2.skip), [id]);
+  assert.equal(s2.skip[id], Math.floor(NOW / 1000) - 3 * 86400 + 45 * 60, "45 dəqiqə sonra readState onu atır");
+  const sf = path.join(tmp(), "state.json");
+  fs.writeFileSync(sf, JSON.stringify(s2));
+  assert.ok(id in SV.readState(sf, NOW + 44 * 60e3).skip, "44 dəqiqədə hələ gözləyir");
+  assert.ok(!(id in SV.readState(sf, NOW + 46 * 60e3).skip), "46 dəqiqədə yenidən namizəddir");
+  assert.ok(!fs.existsSync(path.join(d2, M.FAYL)), "fayl silinir");
+  assert.ok(l2.some(s => /dünya videosu: kadrlar yoxlanmadı \(kadr yoxdur\) — yoxlanmamış video getmir, namizəd 45 dəq sonra yenidən — Sınaq TV: /.test(s)), l2.join(" | "));
   // Rədd olunanda seçim növbəti növə keçir (dünya → xəbər): pəncərə boş qalmır, iş qırmızı olmur.
   await withOutput(async () => {
     let dunya = 0;
