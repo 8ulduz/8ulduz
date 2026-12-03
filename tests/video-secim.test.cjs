@@ -490,14 +490,19 @@ test("təzəlik: a story with no report younger than AZ_YAS_DEQ gives no video; 
 
 // Tam tərcümə (sahib, 2026-12-01: «Axıra qədər bütün tərcümə verilməlidir»): sayt xəbərinin mənbə klipində xarici danışıq varsa hissələri
 // ssenari sorğusunun içində tərcümə olunur (video-yazi.cjs); alınmasa xəbər videosu olmur. Ölçüdə 23 videodan 2-si sayt xəbəri idi.
-test("tam tərcümə: foreign speech in a story's own clip is translated segment by segment inside the script request; without a full translation there is no video", async () => {
+test("tam tərcümə: foreign speech in a story's own clip is translated segment by segment inside the script request and its meaning is checked; without a full and meaningful translation there is no video", async () => {
   const VS = require("../.github/scripts/video-ssenari.cjs");
   const a = art("t1", { title: "Türkiyədə körpü çöküb, yaralılar var", alts: alts("Report", "Oxu.az", "Trend", "Qafqazinfo") });
   const segs = [{ b: 0, s: 5, m: "Köprü bu sabah çöktü." }, { b: 5, s: 9, m: "Yaralılar hastaneye kaldırıldı." }];
   const TR = ["Körpü bu səhər çöküb.", "Yaralılar xəstəxanaya aparılıb."];
-  const cavab = tercume => async (url, o = {}) => {
+  const menaSorgu = [];
+  const cavab = (tercume, pis = []) => async (url, o = {}) => {
     if (/models\?pageSize/.test(url)) return { ok: true, json: async () => ({ models: [] }) };
     const p = JSON.parse(o.body).contents[0].parts[0].text, src = ((p.split("Mənbə mətni:\n")[1] || "").split('\n- "tercume"')[0] || "").trim();
+    // Tərcümənin mənası (2026-12-03-dən sayt xəbəri yolunda da): redaktor sorğusu və bir dəfə yenidən tərcümə.
+    const ok = j => ({ ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(j) }] } }] }) });
+    if (/tərcümə redaktorusan/.test(p)) { menaSorgu.push(p); return ok({ basliq: { ok: true, sebeb: "" }, setirler: TR.map((_, i) => ({ n: i + 1, ok: !pis.includes(i + 1), sebeb: pis.includes(i + 1) ? "mənası tərsinə çıxıb" : "" })) }); }
+    if (/YENİDƏN tərcümə et/.test(p)) return ok({ setirler: pis.map(n => ({ n, az: TR[n - 1] })) });
     const j = { uygun: true, text: `${FILLER} ${src.split(/(?<=\.)\s+/).filter(Boolean).pop()}`, axtar: [], ...(/"tercume"/.test(p) && tercume ? { tercume } : {}) };
     return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(j) }] } }] }) };
   };
@@ -506,6 +511,13 @@ test("tam tərcümə: foreign speech in a story's own clip is translated segment
   let sc = await VS.ssenari(a, sayfa, { env, fetch: cavab(TR), log: s => logs.push(s), seqmentler: segs, yaziDil: "tr" });
   assert.equal(sc.uygun, true, logs.join(" | "));
   assert.deepEqual(sc.tercume, { dil: "tr", ehate: 1, seqmentler: [{ b: 0, s: 5, az: TR[0] }, { b: 5, s: 9, az: TR[1] }] });
+  assert.equal(menaSorgu.length, 1, "məna yoxlaması sayt xəbəri yolunda da soruşulur");
+  assert.match(menaSorgu[0], /\[2\] orijinal: «Yaralılar hastaneye kaldırıldı\.» \| altyazı: «Yaralılar xəstəxanaya aparılıb\.»/);
+  // Mənası səhv sətir iki dəfə keçmir — video yoxdur (qapı yumşalmır).
+  const l2 = [];
+  sc = await VS.ssenari(a, sayfa, { env, fetch: cavab(TR, [2]), log: s => l2.push(s), seqmentler: segs, yaziDil: "tr" });
+  assert.equal(sc.uygun, false, l2.join(" | "));
+  assert.match(sc.sebeb, /^tərcümə ikinci dəfə də yoxlamadan keçmədi — \[2\]/);
   sc = await VS.ssenari(a, sayfa, { env, fetch: cavab([TR[0]]), log: () => {}, seqmentler: segs, yaziDil: "tr" });
   assert.deepEqual([sc.uygun, /hissələrin sayı tutmur \(1\/2\)/.test(sc.sebeb)], [false, true]);
   // Xarici danışıq yoxdursa tərcümə istənmir.

@@ -694,18 +694,28 @@ test("kanal: the frame check refuses film, serial, teleplay, music-video and tra
 });
 
 // Tam tərcümə (sahib, 2026-12-01): kanal videosunda xarici danışıq varsa hər hissə mətn sorğusunda tərcümə olunur (video-yazi.cjs).
-test("kanal: foreign speech in the reel — the transcript segments go into the text request and come back translated; an untranslated reel is not taken", async () => {
+test("kanal: foreign speech in the reel — the transcript segments go into the text request and come back translated, and the meaning check passes; an untranslated or meaningless reel is not taken", async () => {
   const file = cfgFile(), segs = [{ b: 0, s: 6, m: "Today we are protesting in front of the parliament." }, { b: 6, s: 12, m: "The police closed the main square." }];
   const yaz = () => ({ audio: true, dil: "en", dil_p: 0.98, soz: 18, nitq_s: 12, metn: segs.map(h => h.m).join(" "), hisseler: segs });
   const TR = ["Bu gün parlamentin qarşısında etiraz edirik.", "Polis əsas meydanı bağlayıb."];
   const prompts = [], logs = [];
-  const yazGem = p => { prompts.push(p); return /kadrı var/.test(p) ? { yazi: false, qan: false } : { uygun: true, basliq: BESIKTAS.basliq, qisa: "", text: BESIKTAS.text, etiket: [], tercume: TR }; };
+  // Tərcümənin mənası (video-yazi.cjs tercumeMena, 2026-12-03-dən kanal yolunda da): redaktor sorğusu hər sətrə «ok» deyir.
+  const mena = (pis = []) => ({ basliq: { ok: true, sebeb: "" }, setirler: TR.map((_, i) => ({ n: i + 1, ok: !pis.includes(i + 1), sebeb: pis.includes(i + 1) ? "idiom hərfi tərcümə olunub" : "" })) });
+  const yazGem = p => { prompts.push(p); return /tərcümə redaktorusan/.test(p) ? mena() : /kadrı var/.test(p) ? { yazi: false, qan: false } : { uygun: true, basliq: BESIKTAS.basliq, qisa: "", text: BESIKTAS.text, etiket: [], tercume: TR }; };
   const env = { ...ENV, INSTAGRAM_VIDEO: "0", VIDEO_YAZI: "" };
   const x = await K.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env, fetch: net({ yaz: yazGem }), policy, dir: tmp(), log: s => logs.push(s), file, deps: { indir: indir([]), kadrlar, yaz } });
   assert.ok(x, logs.join(" | "));
   assert.deepEqual(x.tercume, { dil: "en", ehate: 1, seqmentler: [{ b: 0, s: 6, az: TR[0] }, { b: 6, s: 12, az: TR[1] }] });
   assert.ok(prompts.some(p => /\[1\] 0\.0–6\.0: Today we are protesting/.test(p)), "hissələr mətn sorğusundadır");
   assert.ok(logs.some(s => /xarici danışıq \(en, 18 söz\) — 2 hissə tərcüməyə gedir/.test(s)));
+  assert.ok(prompts.some(p => /tərcümə redaktorusan/.test(p)), "məna yoxlaması kanal yolunda da soruşulur");
+  assert.ok(logs.some(s => /kanal videosu: tərcümə: 2 sətrin və başlığın mənası yoxlandı — düzgündür/.test(s)), logs.join(" | "));
+  // Mənası səhv (2-ci sətir iki dəfə keçmir): paylaşım götürülmür.
+  const l3 = [];
+  const sehv = p => (/tərcümə redaktorusan/.test(p) ? mena([2]) : /YENİDƏN tərcümə et/.test(p) ? { setirler: [{ n: 2, az: "Polis meydanı bağlayıb." }] } : yazGem(p));
+  const y3 = await K.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env, fetch: net({ yaz: sehv }), policy, dir: tmp(), log: s => l3.push(s), file, deps: { indir: indir([]), kadrlar, yaz } });
+  assert.ok(!y3 || !y3.tercume, "mənası yoxlamadan keçməyən tərcümə ilə video yoxdur");
+  assert.ok(l3.some(s => /tərcümə ikinci dəfə də yoxlamadan keçmədi/.test(s)), l3.join(" | "));
   // Tərcümə yarımçıqdır (bir hissə boş): paylaşım götürülmür.
   const st2 = SV.readState("/yoxdur", NOW), l2 = [];
   const yarim = p => (/kadrı var/.test(p) ? { yazi: false, qan: false } : { uygun: true, basliq: BESIKTAS.basliq, qisa: "", text: BESIKTAS.text, etiket: [], tercume: [TR[0], ""] });

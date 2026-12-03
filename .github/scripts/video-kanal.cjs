@@ -447,10 +447,17 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
     const tYox = t => (D.re.yadHerf?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy(aOf(title, t)) ? "saytın qaydasından keçmir"
       : muxalifetMetn(t) ? "müxalifət mənbəsi" : kenar?.test(t) ? "qan və ya meyit sözü" : "");
     const menbe = c.seqmentler.map(h => h.m).join(" ");
-    const tr = await VY.tercumeYoxla(j.tercume, c.seqmentler, { dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
+    const trYoxla = arr => VY.tercumeYoxla(arr, c.seqmentler, { dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
       kecirmi: t => { const q = VS.dilQapi(title, VS.dilLatin(t), menbe); return !q || (q.kecir === true && !q.xeta); } });
+    const tr = await trYoxla(j.tercume);
     if (tr.yox) return { yox: tr.yox };
-    tercume = { dil: c.yaziDil || "", seqmentler: tr.seqmentler, ehate: tr.ehate };
+    // Tərcümənin mənası (VY.tercumeMena; koordinator, 2026-12-02; sahib, 2026-12-01 — «… ki, mənası olsun videonun»): 2026-12-03-ə qədər
+    // kanal yolunda yox idi (docs/sahib-video-qaydalari.md №6). Başlıq bu mətn sorğusunun öz yoxlamalarından keçib — burada dəyişmir.
+    const mn = await VY.tercumeMena(tr, c.seqmentler, { title, lugat: VY.adLugeti(j.adlar), kod: c.yaziDil || "", env, fetch: f, log: x => log(`kanal videosu: ${x}`), gemini: VS.gemini, yoxla: trYoxla,
+      basliqYoxla: () => "kanal videosunun başlığı bu yoxlamada dəyişmir" });
+    if (mn.gec) return { gec: mn.gec };
+    if (mn.yox) return { yox: mn.yox };
+    tercume = { dil: c.yaziDil || "", seqmentler: mn.seqmentler, ehate: mn.ehate };
   }
   return { title, text, ...(tercume ? { tercume } : {}), ...(etiket.length && !policy({ ...a, summary: etiket.join(" ") }) ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}) };
 }
