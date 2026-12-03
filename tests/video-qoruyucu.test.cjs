@@ -67,17 +67,30 @@ test("köhnə keş: candidates are finished runs after the state's writer, at le
 test("köhnə keş: blocked only on positive evidence — the step «Seçimi saxla» succeeded and the run's cache does not exist", async () => {
   const svT = Math.floor((NOW - 60 * 60e3) / 1000), state = { sv: { run: "100", t: svT } };
   const run = { id: 200, event: "workflow_dispatch", status: "completed", conclusion: "success", run_started_at: iso(40), created_at: iso(41), updated_at: iso(10) };
-  const api = ({ saxla = "success", kes = 0, xeta = false } = {}) => {
+  // enKohne: repoda ən az işlənmiş keşin son toxunuşu (dəqiqə əvvəl); null — siyahı boş; "xeta" — həcm sorğusu alınmır.
+  const api = ({ saxla = "success", kes = 0, xeta = false, enKohne = 4 * 24 * 60, hecm = 3410158312 } = {}) => {
     const calls = [];
     return { calls, f: async yol => { calls.push(yol); if (xeta) throw new Error("GitHub API 502");
       if (yol.includes("/jobs")) return { jobs: [{ name: "video (avto)", steps: [{ name: "Xəbər seç", conclusion: "success" }, { name: "Seçimi saxla", conclusion: saxla }] }] };
+      if (yol === "/actions/cache/usage") { if (enKohne === "xeta") throw new Error("GitHub API 502"); return { active_caches_size_in_bytes: hecm, active_caches_count: 1689 }; }
+      if (yol.startsWith("/actions/caches?sort=")) return { total_count: 1689, actions_caches: enKohne == null ? [] : [{ key: "social-state-46276280218", last_accessed_at: iso(enKohne) }] };
       return { total_count: kes, actions_caches: Array.from({ length: kes }, (_, i) => ({ key: `sosial-video-200-${i + 1}` })) }; } };
   };
   let a = api();
   let k = await VQ.kohneKes(state, [run], { api: a.f, now: NOW });
   assert.equal(k.kohne, true);
   assert.match(k.sebeb, /iş 200 .* seçimini saxladı, amma keşi yoxdur/);
-  assert.deepEqual(a.calls, ["/actions/runs/200/jobs?per_page=30", "/actions/caches?key=sosial-video-200-&per_page=5"]);
+  assert.deepEqual(a.calls, ["/actions/runs/200/jobs?per_page=30", "/actions/caches?key=sosial-video-200-&per_page=5",
+    "/actions/cache/usage", "/actions/caches?sort=last_accessed_at&direction=asc&per_page=1"]);
+  // Keşin olmamağının səbəbi sətirdədir (koordinator: keş tükənəndə GitHub silə bilər — yalançı «köhnə»; sonra ölçülür).
+  assert.match(k.sebeb, /\(səbəb: yazılmayıb — keş 3,2 GB \/ 10 GB, 1689 keş; bu işdən əvvəl toxunulmuş keş yerindədir \(social-state-46276280218, 11-29 10:00 UTC\), hədd onu silməzdi\)/);
+  k = await VQ.kohneKes(state, [run], { api: api({ enKohne: 20, hecm: 10.6e9 }).f, now: NOW });
+  assert.equal(k.kohne, true, "hökm dəyişmir — yalnız səbəb yazılır");
+  assert.match(k.niye, /^səbəb: həddə görə silinmiş ola bilər \(yalançı «köhnə» ehtimalı\) — keş 9,9 GB \/ 10 GB, 1689 keş; bu işdən əvvəl toxunulmuş keş qalmayıb$/);
+  assert.match((await VQ.kohneKes(state, [run], { api: api({ enKohne: null }).f, now: NOW })).niye, /^səbəb: həddə görə silinmiş ola bilər/);
+  k = await VQ.kohneKes(state, [run], { api: api({ enKohne: "xeta" }).f, now: NOW });
+  assert.equal(k.kohne, true, "səbəb soruşulmasa da hökm qalır");
+  assert.match(k.niye, /^səbəb: bilinmir — keş həcmi soruşulmadı \(GitHub API 502\)$/);
   a = api({ kes: 1 });
   assert.equal((await VQ.kohneKes(state, [run], { api: a.f, now: NOW })).kohne, false, "keş var: adi hal (24 saatda 78 iş)");
   a = api({ saxla: "skipped" });

@@ -15,7 +15,8 @@
 //    Ölçü (02.12 08:00 – 03.12 08:00, uzun uğurlu 118 iş): «saxla uğurlu, keş var» 78, «saxla ötürülüb, keş yox» 40 (seçən deyildi),
 //    «saxla uğurlu, keş yox» 0 — adi gündə yalnış həyəcan yoxdur. Belə iş tapılarsa seçən seçmir; xəbər axınının döngüsü az sonra yenə
 //    başladır. Bitəndən 2 dəqiqə keçməyibsə (keş siyahısı bir an gecikə bilər) və yeniS-dən köhnədirsə (keşi heç gəlməyəcək — seçim
-//    fərqlər və platformanın öz siyahısı ilə davam edir) iş sayılmır. Sorğu: namizəd iş başına 2 (addımlar, keş), adətən 0–2 namizəd.
+//    fərqlər və platformanın öz siyahısı ilə davam edir) iş sayılmır. Sorğu: namizəd iş başına 2 (addımlar, keş), adətən 0–2 namizəd;
+//    «köhnə» hökmündə +2 — keşin niyə olmadığı (kesSebebi: yazılmayıb və ya həddə görə silinib) sətrə yazılır.
 "use strict";
 
 const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== "" ? Number(v) : d);
@@ -56,6 +57,21 @@ function kohneNamizedler(state, runs, now = Date.now(), { yeniS = KOHNE.yeniS, g
   }).slice(0, max);
 }
 const videoIsi = jobs => (jobs || []).find(j => /^video\b/.test(String(j?.name || "")));   // video-durum.cjs ilə eyni
+// Keşin olmamağının səbəbi (koordinator, 2026-12-03: «keş tükənəndə GitHub keşi silə bilər — yalançı köhnə; səbəbi sətrə yaz, sonra
+// ölçək»). Həcm həddi (10 GB) aşılanda GitHub ən az işlənmiş keşləri silir (son toxunuşa görə). Repoda bu iş başlamazdan əvvəl toxunulmuş
+// keş hələ yerindədirsə hədd bu işin keşini silməzdi — keş yazılmayıb (saxlama alınmayıb). Belə keş qalmayıbsa — həddə görə silinmiş ola
+// bilər (yalançı «köhnə» ehtimalı). Sorğu: 2, yalnız «köhnə» hökmündə. Ölçü (03.12 09:00): 3,4 GB, 1689 keş, ən az işlənmişi 29.11-dən.
+const KES_HEDD_GB = 10;
+async function kesSebebi(api, r) {
+  try {
+    const [u, k] = await Promise.all([api("/actions/cache/usage"), api("/actions/caches?sort=last_accessed_at&direction=asc&per_page=1")]);
+    const b = Number(u?.active_caches_size_in_bytes);
+    const gb = Number.isFinite(b) && u?.active_caches_size_in_bytes != null ? `keş ${(b / 1024 ** 3).toFixed(1).replace(".", ",")} GB / ${KES_HEDD_GB} GB, ${Number(u?.active_caches_count) || 0} keş` : "keş həcmi bilinmir";
+    const en = (k?.actions_caches || [])[0], enT = Date.parse(en?.last_accessed_at || ""), bas = Date.parse(r.run_started_at || r.created_at);
+    if (enT && bas && enT < bas) return `səbəb: yazılmayıb — ${gb}; bu işdən əvvəl toxunulmuş keş yerindədir (${String(en.key).slice(0, 60)}, ${new Date(enT).toISOString().slice(5, 16).replace("T", " ")} UTC), hədd onu silməzdi`;
+    return `səbəb: həddə görə silinmiş ola bilər (yalançı «köhnə» ehtimalı) — ${gb}; bu işdən əvvəl toxunulmuş keş qalmayıb`;
+  } catch (e) { return `səbəb: bilinmir — keş həcmi soruşulmadı (${String(e?.message || e).slice(0, 80)})`; }
+}
 // Bir namizədin hökmü: «Seçimi saxla» uğurlu + keşi yox → köhnə. api: video-durum.cjs api (ETag). Sorğu alınmasa — köhnə deyil.
 async function kohneKes(state, runs, { api, now = Date.now(), yeniS, me = "" } = {}) {
   const VDR = require("./video-durum.cjs");
@@ -65,7 +81,8 @@ async function kohneKes(state, runs, { api, now = Date.now(), yeniS, me = "" } =
       if (saxla?.conclusion !== "success") continue;
       const kes = await api(`/actions/caches?key=sosial-video-${r.id}-&per_page=5`);
       if ((kes?.actions_caches || []).length || Number(kes?.total_count) > 0) continue;
-      return { kohne: true, run: String(r.id), sebeb: `keşdəki vəziyyət köhnədir: iş ${r.id} (${String(r.updated_at).slice(11, 16)} UTC bitib) seçimini saxladı, amma keşi yoxdur (yazılmayıb) — vəziyyəti son yazan iş ${state.sv.run}` };
+      const niye = await kesSebebi(api, r);
+      return { kohne: true, run: String(r.id), niye, sebeb: `keşdəki vəziyyət köhnədir: iş ${r.id} (${String(r.updated_at).slice(11, 16)} UTC bitib) seçimini saxladı, amma keşi yoxdur (${niye}) — vəziyyəti son yazan iş ${state.sv.run}` };
     } catch { /* sorğu alınmadı: bu namizəd üçün hökm yoxdur */ }
   }
   return { kohne: false };
@@ -79,4 +96,4 @@ async function kohneKesYoxla({ state, env = process.env, fetch: f = globalThis.f
   } catch { return { kohne: false }; }
 }
 
-module.exports = { FIRLANMA, KOHNE, firlanma, fbAcar, kohneNamizedler, kohneKes, kohneKesYoxla };
+module.exports = { FIRLANMA, KOHNE, firlanma, fbAcar, kohneNamizedler, kesSebebi, kohneKes, kohneKesYoxla };
