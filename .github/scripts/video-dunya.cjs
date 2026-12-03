@@ -502,6 +502,48 @@ const FX_STATUS = (a, id) => `https://api.fxtwitter.com/${a}/status/${id}`;
 // Cümlələr qapının saydığı kimi (video-ssenari.cjs checkText, serhAzdir).
 const cumleler = t => String(t ?? "").replace(/\s+/g, " ").trim().split(/(?<=[.!?…])\s+(?=[\p{Lu}\d«"])/u).filter(Boolean);
 // Cümlə sayının yenidən sorğusu (xMetn; koordinator, 2026-12-02): eyni faktlar, dəqiq N cümlə, birinci cümlə dəyişmir.
+// Başlığın yoxlaması (qısa başlıq, ayrıca sorğunun başlığı, tərcümə redaktorunun yeni başlığı): uzunluq, saytın qaydası, qan sözü, dil qapısı.
+// a0 — xəbərin sahələri (saytın qaydası üçün), menbe — dil qapısının xarici mətni (paylaşım + danışıq).
+const basliqYoxOf = ({ policy = () => "", a0 = {}, kenar = null, menbe = "", env = process.env }) => b => {
+  if (b.length < 12 || b.length > X_BASLIQ_MAX) return `uzunluq ${b.length} (12–${X_BASLIQ_MAX})`;
+  if (/…|\.\.\./.test(b)) return "kəsilmiş başlıq";
+  if (policy({ ...a0, title: b, summary: b })) return "saytın qaydasından keçmir";
+  if (kenar?.test(b)) return "qan və ya meyit sözü";
+  const q = VS.dilQapi(b, b, menbe, env);
+  return q && !q.kecir ? `dil: ${q.sebeb}` : "";
+};
+// Qısa başlıq üçün ayrıca kiçik sorğu (koordinator, 2026-12-03): flash kvotası bitəndə lite əsas cavabda «qisa_basliq»-ı boş qaytarır —
+// izahın cümləsi X_BASLIQ_MAX-dan (100) uzun olan hər X videosu düşürdü (Ms. Rachel iki önizləmədə). Yalnız bir cümlə istənir (≤ X_QISA_HEDEF
+// 90 simvol); zəncir VS.gemini-dir (flash → lite → Gemma). Cavab adi başlıq yoxlamasından keçir (yoxla — basliqYoxOf); Gemma yazıbsa (#666)
+// əvvəl köçürmə ölçülür (VS.kocurme) və VIDEO_GEMMA_METN=0 qəbul etmir. Alınmasa video əvvəlki kimi getmir (başlıq kəsilmir).
+const X_QISA_HEDEF = 90;
+const X_QISA_PROMPT = `Aşağıdakı cümlə 8ulduz.az qısa videosunun başlığı olmalıdır, amma ${X_BASLIQ_MAX} simvoldan uzundur. Onun qısa variantını yaz:
+- tam xəbər cümləsi — kim nə edib, sonunda feil; ən çox {hedef} simvol; sonda nöqtə yoxdur;
+- faktları dəyişmə: yeni ad, yer, rəqəm, tarix, səbəb və ya qiymətləndirmə əlavə etmə; adları olduğu kimi saxla; heç bir faktı uydurma;
+- cümləni kəsmə, üç nöqtə qoyma.
+{dilqayda}
+Yalnız JSON qaytar: {"qisa_basliq": "..."}
+
+Cümlə: {cumle}`;
+async function xQisaBasliq(cumle, { env = process.env, fetch: f = globalThis.fetch, log = console.log, D = dil(), yoxla = () => "", menbe = "" } = {}) {
+  if (!env.GEMINI_API_KEY) return { yox: "açar yoxdur" };
+  const raw = await VS.gemini(X_QISA_PROMPT.replace("{hedef}", String(X_QISA_HEDEF)).replace("{dilqayda}", () => VS.dilGosteris(D)).replace("{cumle}", () => cumle), env.GEMINI_API_KEY, f, log, env);
+  let q = "";
+  try { q = VS.dilLatin(clean(JSON.parse(String(raw).match(/\{[\s\S]*\}/)?.[0] || "null")?.qisa_basliq)); } catch {}
+  if (!q) return { yox: raw == null ? "cavab yoxdur" : "cavabda qisa_basliq yoxdur" };
+  // Kəsilmiş cavab (sonda «…» və ya «...») qəbul olunmur — yalnız sondakı bir nöqtə atılır.
+  if (/(?:…|\.\.\.)$/.test(q)) return { yox: "kəsilmiş başlıq", q };
+  q = q.replace(/\.$/, "");
+  const gm = VS.gemmaYazdi(q);
+  if (gm) {
+    if (env.VIDEO_GEMMA_METN === "0") return { yox: `gemma (${gm}): mətn yazdırılmır (VIDEO_GEMMA_METN=0)`, q };
+    const k = menbe ? VS.kocurme(q, menbe) : { cox: false, faiz: 0 };
+    if (k.cox) return { yox: `gemma (${gm}): mənbəni köçürür (${k.faiz}%)`, q };
+  }
+  const why = yoxla(q);
+  if (gm) log(`video: gemma — ${gm}: qısa başlıq — ${why ? `saxladı (${why})` : "keçdi"}`);
+  return why ? { yox: why, q } : { basliq: q, ...(gm ? { gemma: gm } : {}) };
+}
 const X_SAY_PROMPT = `Aşağıdakı mətn 8ulduz.az-ın qısa videosunun mətnidir. Onu DƏQİQ {n} cümlə ilə yenidən yaz.
 - Faktları dəyişmə: yeni fakt, ad, yer, rəqəm, tarix, səbəb və ya qiymətləndirmə əlavə etmə; mətndəki heç bir faktı atma. Cümlələri
   birləşdirə və ya bölə bilərsən, sözləri yalnız buna lazım olan qədər dəyişə bilərsən.
@@ -661,21 +703,20 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   const kenar = D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null;
   const a0 = { id: c.id, kind: "x", category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` };
   // Başlığın yoxlaması (qısa başlıq və tərcümə redaktorunun yeni başlığı üçün): uzunluq, saytın qaydası, qan sözü, dil qapısı.
-  const basliqYox = b => {
-    if (b.length < 12 || b.length > X_BASLIQ_MAX) return `uzunluq ${b.length} (12–${X_BASLIQ_MAX})`;
-    if (/…|\.\.\./.test(b)) return "kəsilmiş başlıq";
-    if (policy({ ...a0, title: b, summary: b })) return "saytın qaydasından keçmir";
-    if (kenar?.test(b)) return "qan və ya meyit sözü";
-    const q = VS.dilQapi(b, b, [esli, yazi].filter(Boolean).join(" "), env);
-    return q && !q.kecir ? `dil: ${q.sebeb}` : "";
-  };
+  const basliqYox = basliqYoxOf({ policy, a0, kenar, menbe: [esli, yazi].filter(Boolean).join(" "), env });
   // Başlıq kəsilmir (koordinator, 2026-12-02 — Ms. Rachel: «… adların ələ salınmasının və islamofobiyanın yolverilməz» — 100 simvolda
   // kəsilən cümlənin feili düşmüşdü): izahın cümləsi X_BASLIQ_MAX-dan uzundursa başlıq Gemini-nin «qisa_basliq»-ıdır (tam cümlə, feili
   // ilə); o yoxdursa və ya keçmirsə video getmir.
   const izahBas = yeniIzah || c.c;
   let basliq0 = xBasliq(izahBas);
   if (xKesilir(izahBas)) {
-    const q = VS.dilLatin(clean(jj?.qisa_basliq)).replace(/[.…]+$/, ""), why = q ? basliqYox(q) : "qısa başlıq yazılmayıb";
+    let q = VS.dilLatin(clean(jj?.qisa_basliq)).replace(/[.…]+$/, ""), why = q ? basliqYox(q) : "qısa başlıq yazılmayıb";
+    // Əsas cavabda yoxdursa və ya keçmirsə — ayrıca kiçik sorğu (xQisaBasliq).
+    if (why) {
+      const r = await xQisaBasliq(xIlkCumle(izahBas), { env, fetch: f, log, D, yoxla: basliqYox, menbe: [esli, yazi].filter(Boolean).join(" ") });
+      log(`X videosu: qısa başlıq əsas cavabda ${q ? `keçmədi (${why})` : "yox idi"} — ayrıca sorğu: ${r.basliq ? `«${r.basliq}»` : `alınmadı (${r.yox})`}`);
+      if (r.basliq) { q = r.basliq; why = ""; } else why = `${why}; ayrıca sorğu: ${r.yox}`;
+    }
     if (why) return { yox: `başlıq ${xIlkCumle(izahBas).length} simvoldur (ən çox ${X_BASLIQ_MAX}) — kəsilsə yarımçıq qalır; ${why}`, esli };
     log(`X videosu: izahın cümləsi ${X_BASLIQ_MAX} simvola sığmır — qısa başlıq: «${q}»`);
     basliq0 = q;
@@ -1020,7 +1061,12 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
     if (m.izah) c.c = m.izah;   // izahı xMetn yazdı (isti hesabın videosu) və ya danışığa/kadra görə düzəltdi
     if (m.gec) { fs.rmSync(yer, { force: true }); log(`X videosu: indi yoxlanmır (${m.gec}) — @${x.a}: ${xBasliq(c.c)}`); if (/GEMINI|Gemini/.test(m.gec)) break; continue; }
     // Mətn sorğusu olmayan yolda (kadr cümləsi) başlıq izahdan kəsilməli olursa video getmir: kəsilən cümlənin feili düşür (2026-12-02).
-    if (!m.yox && !m.title && xKesilir(c.c)) m = { yox: `başlıq ${xIlkCumle(c.c).length} simvoldur (ən çox ${X_BASLIQ_MAX}) — kəsilsə yarımçıq qalır, qısa başlıq yoxdur` };
+    if (!m.yox && !m.title && xKesilir(c.c)) {
+      const a0 = { id: c.id, kind: "x", category: "dunya", lang: D.lent.dil, source: clean(x.n) || x.a, sourceUrl: sehife };
+      const r = await (deps.qisaSor || xQisaBasliq)(xIlkCumle(c.c), { env, fetch: f, log, D, yoxla: basliqYoxOf({ policy, a0, kenar: D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null, menbe: "", env }) });
+      log(`X videosu: başlıq ${xIlkCumle(c.c).length} simvoldur — qısa başlıq ayrıca sorğu ilə: ${r.basliq ? `«${r.basliq}»` : `alınmadı (${r.yox})`}`);
+      m = r.basliq ? { ...m, title: r.basliq } : { yox: `başlıq ${xIlkCumle(c.c).length} simvoldur (ən çox ${X_BASLIQ_MAX}) — kəsilsə yarımçıq qalır, qısa başlıq yoxdur; ayrıca sorğu: ${r.yox}` };
+    }
     if (m.yox) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: ötürülür (${m.yox}) — @${x.a}: ${xBasliq(c.c)}`); continue; }
     const err = endirildi ? "" : await indir();
     if (err) { (state.skip ||= {})[c.id] = t; log(`X videosu: fayl alınmadı (${err}) — @${x.a}`); continue; }
@@ -1050,5 +1096,5 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
   return null;
 }
 
-module.exports = { FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
+module.exports = { xQisaBasliq, basliqYoxOf, X_QISA_HEDEF, X_QISA_PROMPT, FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
   MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, SAHIB, SAHIB_CEHD, SAHIB_ARA_DEQ, SAHIB_GEC, SAHIB_GEDIR_DEQ, sahibOxu, sahibGiris, sahibNovbe, sahibRedd, sahibReels, paritet, oxunussuz, kadrCumleYoxla, elaveYer, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS, xIlkCumle, xKesilir, X_BASLIQ_MAX, xSayPromptOf, X_SAY_PROMPT };
