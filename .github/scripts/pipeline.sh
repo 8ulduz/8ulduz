@@ -206,7 +206,8 @@ yield_watch() {
 watchdog_watch() {
   local n
   while sleep "$WATCHDOG_EVERY"; do
-    n="$(gh_t run list --workflow watchdog.yml --limit 10 --json status --jq '[.[] | select(.status != "completed")] | length' 2>/dev/null)" || continue
+    # 15 dəqiqədən çox növbədə qalan nəzarətçi ilişib (növbədəki iş ən çox gedən işin 12 dəqiqəsini gözləyir): zəncir sayılmır.
+    n="$(gh_t run list --workflow watchdog.yml --limit 10 --json status,createdAt --jq '[.[] | select(.status != "completed") | select(.status == "in_progress" or .createdAt == null or (now - (.createdAt | fromdateiso8601)) < 900)] | length' 2>/dev/null)" || continue
     [ "$n" = 0 ] || continue
     if gh_t workflow run watchdog.yml --ref "$BRANCH" >/dev/null 2>&1; then echo "Nəzarətçi zənciri dayanmışdı — yenidən başladıldı."; fi
   done

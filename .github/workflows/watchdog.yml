@@ -45,8 +45,27 @@ jobs:
             echo "::warning::update.yml vəziyyəti: $state — yenidən aktiv edilir"
             gh api -X PUT "repos/$GH_REPO/actions/workflows/update.yml/enable" || true
           fi
-          active="$(gh run list --workflow update.yml --branch main --limit 20 --json status \
-            --jq '[.[] | select(.status != "completed")] | length' || echo "")"
+          # İşləyən və ya təzə növbədə olan yeniləmə işlərinin sayı (siyahı alınmasa boş). QUEUED_MAX saniyədən çox növbədə qalan iş
+          # ilişib (2026-12-03 auditi: GitHub bəzən işi «queued»da saxlayır və heç başlatmır; onu «işləyir» saysaq zəncir dayanır):
+          # ləğv olunur və sayılmır. Süzgəc skriptdədir: serverin status süzgəci təzə işi gizlədir (pipeline.sh update_runs).
+          QUEUED_MAX=600
+          alive_updates() {
+            local list now id st created n=0
+            list="$(gh run list --workflow update.yml --branch main --limit 20 --json databaseId,status,createdAt \
+              --jq '.[] | select(.status != "completed") | "\(.databaseId) \(.status) \(.createdAt | fromdateiso8601)"')" || return 0
+            now="$(date +%s)"
+            while read -r id st created; do
+              [ -n "$id" ] || continue
+              if [ "$st" = in_progress ] || [ $((now - created)) -lt "$QUEUED_MAX" ]; then
+                n=$((n + 1))
+              else
+                echo "::warning::Yeniləmə işi $id $(( (now - created) / 60 )) dəqiqədir növbədədir ($st): ilişib, ləğv edilir." >&2
+                gh run cancel "$id" >&2 || true
+              fi
+            done <<<"$list"
+            echo "$n"
+          }
+          active="$(alive_updates)"
           echo "İşləyən/gözləyən yeniləmə: ${active:-bilinmir}"
           # QIRMIZI XƏTT 1: iş "işləyir" görünür, amma live budağı 6 dəqiqədir yazılmır: iş ilişib, dayandırılır.
           # API istifadə olunur: raw budaq adı ilə 5 dəqiqə köhnə fayl verə bilər.
@@ -68,8 +87,7 @@ jobs:
               [ "$left" = "0" ] && break
               sleep 5
             done
-            active="$(gh run list --workflow update.yml --branch main --limit 20 --json status \
-              --jq '[.[] | select(.status != "completed")] | length' || echo "")"
+            active="$(alive_updates)"
           fi
           if [ "$active" = "0" ]; then
             for i in 1 2 3 4 5; do
@@ -246,8 +264,9 @@ jobs:
           set -uo pipefail
           echo "API həddi (qalan/saatlıq): $(gh api rate_limit --jq '"\(.resources.core.remaining)/\(.resources.core.limit)"' 2>/dev/null || echo bilinmir)"
           sleep "$NEXT_AFTER"
-          waiting="$(gh run list --workflow watchdog.yml --limit 10 --json databaseId,status \
-            --jq "[.[] | select(.databaseId != ${GITHUB_RUN_ID} and .status != \"completed\")] | length" || echo "")"
+          # 15 dəqiqədən çox növbədə qalan nəzarətçi ilişib (növbədəki iş ən çox gedən işin 12 dəqiqəsini gözləyir): sayılmır.
+          waiting="$(gh run list --workflow watchdog.yml --limit 10 --json databaseId,status,createdAt \
+            --jq "[.[] | select(.databaseId != ${GITHUB_RUN_ID} and .status != \"completed\") | select(.status == \"in_progress\" or .createdAt == null or (now - (.createdAt | fromdateiso8601)) < 900)] | length" || echo "")"
           if [ -n "$waiting" ] && [ "$waiting" != "0" ]; then
             echo "Növbədə nəzarətçi var ($waiting): o davam etdirir."
             exit 0
