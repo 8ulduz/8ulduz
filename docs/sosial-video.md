@@ -1090,6 +1090,11 @@ Qayda (`video-xeber.cjs` `cerceve`; bütün yollar — öz görüntülü xəbər
 - Üfüqi və kvadrat klipin standartı **tam endir**: kadr enində, altı bizim xəbər blokunun yuxarı sərhədinə (`blok().fadeTop`) dirənir, yuxarıda qalan yer onun bulanıq nüsxəsidir. Blok kadrın heç bir hissəsini örtmür (Bahar önizləməsində ortadakı kadrın aşağı üçdə biri — mikrofon, əllər — blokun altında qalmışdı). Kadr blokun üstünə sığmırsa ortada qalır.
 - 9:16 kəsimə yalnız bir halda icazə var: tapmanın üz qutusu (bütün yoxlama kadrlarında üzün tutduğu sahə) pəncərəyə kənar ehtiyatı ilə tam sığır (`uzKesim`). Pəncərənin yeri o zaman hərəkətə görə seçilir (`focusOf`), üz pəncərədən çıxmır.
 - Üz yoxdursa, bilinmirsə (tapma işləməyib, montajın başqa klipi) və ya sığmırsa — kəsim yoxdur, tam en.
+- **Kəsim həddi 15%** (`KESIM_HEDD`; koordinator, 2026-12-03). 9:16 kəsim yalnız mənbə kadrının ən çox 15%-i itəndə olar, yəni 9:16-ya yaxın şaquli mənbədə (en/hündürlük ≤ ~0,66).
+  - Kvadrat (44%), 4:5 (~29%), 3:4 (~25%) və üfüqi mənbə üzdən asılı olmayaraq həmişə tam endir.
+  - Səbəb, Muş önizləməsi (iş 47063199239). Mənbə 540×540 idi; tapma bir üz tapdı və «üzlər hərəkətin pəncərəsindədir» dedi, kadrın 44%-i kəsildi. Telefon tutan qadın sağ kənarda yarım qaldı, uşaqlar da kəsildi. Canlı nüsxədə (iş 47044873250) eyni klip «üz yoxdur» ilə tam en getmişdi.
+  - Bir üzün pəncərəyə sığması kadrdakı başqa adamların sığması demək deyil.
+  - Jurnal: «tam en (9:16 kəsim mənbə kadrının 44%-ni atardı (hədd 15%))».
 - **Şaquli** yalnız 9:16-ya yaxın klipdir (en/hündürlük ≤ 0,6, `KLIP_SAQULI_HEDD`): kadrı doldurur (kəsim ≤ ~6%). 4:5, 3:4 və kvadrat da tam endir (iş 46874390825: 480×600 klip «şaquli» sayılıb enin 30%-i kəsilmişdi). Kadr enində blokun üstünə sığmırsa blokun üstündəki yerə kiçildilir — bütöv, üfüqi ortada, yanları bulanıq fon.
 - Jurnal sətri real kəsim faizini yazır: «mənbə kadrının N%-i kəsilib».
 - **Plan dəyişən klip** (`planDeyisir`: ffmpeg scene > 0,35): üz sığsa da kəsim yoxdur, tam en — tapmanın üz qutusu bir plana aiddir (Ms. Rachel önizləməsi, iş 46886372461: yaxın plandakı üzə görə pəncərə geniş planda ekrana baxdı, danışanlar kənarda yarıya bölündü).
@@ -1097,7 +1102,7 @@ Qayda (`video-xeber.cjs` `cerceve`; bütün yollar — öz görüntülü xəbər
 - Son qapı: kəsilmiş kadrı olan videoda (`video.json` `kesilen` > 0) eyni OCR sorğusu hər kadr üçün `kesik` soruşur — üz/baş və ya əsas obyekt videonun sol/sağ kənarı ilə yarıya bölünübsə video getmir. Tam en videosunda kənar mənbənin öz kənarıdır, bu hökm yoxdur.
 - Kadrın ortasını tutan böyük yarımşəffaf gerb, emblem və ya rəqəm su nişanıdır (tapma və son qapının OCR tapşırığında adı çəkilir). Belə qutu təmizlənmir (`qerar`: kadrın > 12%-i) — klip getmir.
 - Jurnal: «video: çərçivə — kadr kəsilmir, tam en (bulanıq fon): kadrda üz yoxdur — əsas obyekt bilinmir»; yekun sətirdə «N kadr tam en» / «N kadr kəsildi (üz pəncərədə)».
-- Test: `tests/video-cerceve.test.cjs` (hər iki iş tam en ilə çıxır).
+- Test: `tests/video-cerceve.test.cjs` (hər iki iş tam en ilə çıxır; reqressiya dəstində Muş 540×540, üz pəncərədə — tam en).
 
 ## Düzüm: blok aşağıda, mənbə sətri yoxdur, kompas gülü (sahib, 2026-11-29)
 
