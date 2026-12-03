@@ -24,6 +24,9 @@ on:
       - .github/scripts/video-blok.cjs
       - .github/workflows/paylasim-nezaret.yml
       - tests/paylasim-nezaret.test.cjs
+      - tests/fixtures/nezaret-postlar.json
+      - tests/fixtures/nezaret-gozlenen.json
+      - .github/scripts/video-tekrar.cjs
 
 permissions:
   contents: read
@@ -50,6 +53,7 @@ jobs:
             .github
             tests/paylasim-nezaret.test.cjs
             tests/fixtures/nezaret-postlar.json
+            tests/fixtures/nezaret-gozlenen.json
           sparse-checkout-cone-mode: false
       - name: Test
         run: node --test tests/paylasim-nezaret.test.cjs
