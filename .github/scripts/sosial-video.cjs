@@ -185,8 +185,15 @@ function kvotaTemp(now, env = process.env) {
   const T = acik(bas, bas + 86400e3);
   if (!T) return null;
   const icaze = Math.min(B, Math.round(B * Math.min(T, acik(bas, now) + 60) / T)), saatlik = B * 60 / T, artiq = used - icaze;
-  return { used, icaze, B, saatlik, dx: artiq > 0, hesab: artiq > saatlik,
-    izah: `kvota tempi: kvota günündə ${used} sorğu, bu ana qədər icazə ${icaze}/${B} (saatda ~${Math.round(saatlik)})` };
+  // Bakı səhərinin ehtiyatı (koordinator, 2026-12-03: «instagrama video getməyib?» — 02.12-nin kvotası axşam bitdi, 03.12-də Bakı 08:00–12:00
+  // videosuz qaldı; kvota 12:00-da yenilənir). Bakı gecəyarısından kvota gününün sonuna qədərki video dəqiqələrinin payı (qışda 4 saat ×
+  // saatlıq pay = 110) gecəyarısından əvvəl xərclənmir: dəftər B − ehtiyat-a çatanda Azərbaycan hadisəsi də gözləyir (qaynar hadisə və hava
+  // videosu gözləmir). Gecəyarısından sonra ehtiyat səhərin özünündür.
+  const gece = Math.floor((bas + 4 * 3600e3) / 86400e3) * 86400e3 - 4 * 3600e3 + 86400e3;   // kvota günündəki Bakı gecəyarısı
+  const ehtiyat = now < gece ? Math.round(B * acik(gece, bas + 86400e3) / T) : 0;
+  const az = ehtiyat > 0 && used >= B - ehtiyat;
+  return { used, icaze, B, saatlik, ehtiyat, dx: artiq > 0 || az, hesab: artiq > saatlik || az, az,
+    izah: `kvota tempi: kvota günündə ${used} sorğu, bu ana qədər icazə ${icaze}/${B} (saatda ~${Math.round(saatlik)}${az ? `; Bakı səhəri üçün ehtiyat ${ehtiyat}` : ""})` };
 }
 // Bu pəncərədə növlərin sırası → { sira: ["az" | "dx" | "hesab", …], b, d, izah } və ya null (düstur söndürülüb).
 function dustur(state, now, env = process.env) {
@@ -1390,6 +1397,8 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
       log(`video: ${why}`);
       // Təzə Azərbaycan hadisəsi fasiləni gözləmir (teziKecid): yalnız mənbədə TEZE_KECID_DEQ-dən təzə namizəd (təzəlik həddi daralır).
       const tk = ["", "avtomatik"].includes(tur) ? teziKecid(state, now, env, opt) : "əl ilə";
+      // Bakı səhərinin ehtiyatı (kvotaTemp az): fasiləni keçən təzə hadisə də Gemini işlədir — ehtiyata toxunmur.
+      if (!tk && kvotaTemp(now, env)?.az) { log("video: Bakı səhərinin Gemini ehtiyatına çatılıb — fasiləni keçən təzə hadisə də gözləyir"); return null; }
       if (!tk) {
         const deq = num(env.TEZE_KECID_DEQ, 10), env2 = { ...env, AZ_YAS_DEQ: String(Math.min(deq, S.tezeOptions(env).az || deq)) };
         const a2 = { articles, env: env2, now, state, f, policy, cats, dir, log, arxiv, only, opt, post, menbe, kadr, sekil, memo: new Map() };
@@ -1414,8 +1423,10 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
     const dorduncu = D.sira.length === 1;
     // Kvota tempi (kvotaTemp): pay aşılıb — dünya/X (sahibin növbəsi xaric), çox aşılıbsa hesab da gözləyir.
     const tp = kvotaTemp(now, env);
-    if (tp?.dx) log(`video: ${tp.izah} — temp aşılıb: dünya/X${tp.hesab ? " və hesab videosu" : ""} gözləyir, Azərbaycan hadisəsi gedir`);
+    if (tp?.az) log(`video: ${tp.izah} — Bakı səhərinin ehtiyatına çatılıb: Gemini-li yeni video (Azərbaycan hadisəsi, dünya/X, hesab) Bakı gecəyarısınadək gözləyir; qaynar hadisə gedir`);
+    else if (tp?.dx) log(`video: ${tp.izah} — temp aşılıb: dünya/X${tp.hesab ? " və hesab videosu" : ""} gözləyir, Azərbaycan hadisəsi gedir`);
     for (const nov of D.sira) {
+      if (nov === "az" && tp?.az) continue;
       if (nov === "az") {
         // Azərbaycan hadisəsi real kadrla: öz görüntülü sayt xəbəri, sonra yerli xəbər kanalı (platformanın öz arası və gündəlik həddi qalır).
         if (env.MENBE_VIDEO !== "0") { const r = await xeberSec(xArgs, true); if (r.x || r.dur) return r.x || null; }
@@ -1448,7 +1459,7 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
       const mwhy = maraqliDue(state, now, maraqliOptions(env));
       if (!mwhy) { const x = await maraqliSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla: maraqli }); if (x) return x; }
       else log(`video: ${mwhy}`);
-      const r = await xeberSec(xArgs, false);
+      const r = tp?.az ? {} : await xeberSec(xArgs, false);
       if (r.x || r.dur) return r.x || null;
       if (xVarD && !tp?.dx) {
         const xo = VD.xOptions(env);
