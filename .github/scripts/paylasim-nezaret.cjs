@@ -378,13 +378,53 @@ async function isle({ env = process.env, f = globalThis.fetch, now = Date.now(),
   }
   if (quru) log(`nəzarətçi: quru rejim — dayan.json yazılmadı${deyisdi ? " (yazılacaqdı)" : ""}`);
   for (const b of VB.aktiv(d, now)) log(`nəzarətçi: aktiv blok — ${b.tip}${b.gun ? ` ${b.gun}` : ""}${b.bitir ? ` (bitir ${SAAT(b.bitir)} Bakı)` : " (əl ilə açılır)"}: ${String(b.sebeb).slice(0, 160)}`);
+  const saatH = saatHesabati(postlar, now), bosluq = bosluqHesabati(postlar, now);
+  log(`nəzarətçi: hesabat (blok yox) — Instagram, son 24 saat ${saatH.list.length} saat: 3-dən az video ${saatH.azSaat}, 4-dən çox ${saatH.coxSaat}; dünya/X 1-dən çox ${saatH.dunyaCox}, Azərbaycan 2-dən az ${saatH.azAz}; başqa şəbəkədə olmayan video ${bosluq.length}`);
+  for (const b of bosluq.slice(0, 10)) log(`nəzarətçi: boşluq — ${SAAT(b.t)} «${String(b.basliq).slice(0, 80)}» ${b.yox.join(", ")}-da yoxdur ${b.link}`);
   log(`nəzarətçi: ${postlar.length} video oxundu (${["instagram", "facebook", "youtube"].map(n => `${n} ${postlar.filter(p => p.net === n).length}`).join(", ")}); pozuntu ${poz.length}, yeni ${yeni.length}${ac ? " — əl ilə açıldı" : ""}${link ? `; ${link}` : ""}`);
-  return { postlar, xetalar, poz, yeni, d, link };
+  return { postlar, xetalar, poz, yeni, d, link, saatH, bosluq };
 }
 const normalKopya = d => VB.normal(JSON.parse(JSON.stringify(d)));
 
+// --- Hesabatlar (blok və issue yoxdur; docs/sahib-video-qaydalari.md №17, №18, №20) -------------------------------------------------
+// Bu qaydaları seçim sırası kimi tətbiq edir, tavan kimi yox (Azərbaycan namizədi yoxdursa boş yeri dünya/X tutur; platformanın öz həddləri
+// videonun hər şəbəkəyə getməsinə mane ola bilər). Nəzarətçi onları ölçür və işin xülasəsinə yazır — pozuntu sayılmır.
+// Azərbaycan videosu — mətndə Azərbaycan, onun şəhər və rayon adı (təxmini; seçimdə növü mənbə verir, platformada yalnız mətn var).
+const AZ_YER = new RegExp("(?<![\\p{L}])(?:azərbaycan|azerbaycan|bakı|baku|abşeron|xırdalan|sumqayıt|gəncə|mingəçevir|şirvan|naxçıvan|lənkəran|şəki|quba|qusar|xaçmaz|" +
+  "şamaxı|qəbələ|şabran|siyəzən|xızı|qobustan|ismayıllı|ağsu|kürdəmir|göyçay|ucar|zərdab|ağdaş|yevlax|bərdə|tərtər|ağdam|ağcabədi|beyləqan|füzuli|" +
+  "cəbrayıl|zəngilan|qubadlı|laçın|kəlbəcər|şuşa|xankəndi|xocalı|xocavənd|ağdərə|goranboy|samux|şəmkir|tovuz|qazax|ağstafa|daşkəsən|gədəbəy|göygöl|" +
+  "zaqatala|balakən|qax|oğuz|salyan|neftçala|biləsuvar|saatlı|sabirabad|hacıqabul|imişli|cəlilabad|masallı|yardımlı|lerik|astara|naftalan|qarabağ)", "iu");
+const azMi = p => AZ_YER.test(`${p.basliq} ${p.govde || ""}`);
+// Instagram videoları Bakı saatı üzrə: Azərbaycan / dünya. Hədəf: saatda 3–4 (sahib, 2026-11-29), Azərbaycandan 2, dünya/X ≤ 1.
+function saatHesabati(postlar, now = Date.now(), { saatda = [3, 4], az = 2, dunya = 1 } = {}) {
+  const sec = Math.floor(now / 1000), saat = {};
+  for (const p of postlar) {
+    if (p.net !== "instagram" || p.sekil || p.hava || sec - p.t >= 86400) continue;
+    const k = new Date(p.t * 1000 + 4 * 3600e3).toISOString().slice(0, 13).replace("T", " ") + ":00";
+    const s = saat[k] ||= { saat: k, cem: 0, az: 0, dunya: 0 };
+    s.cem++; if (azMi(p)) s.az++; else s.dunya++;
+  }
+  const list = Object.values(saat).sort((a, b) => a.saat.localeCompare(b.saat));
+  return { list, azSaat: list.filter(s => s.cem < saatda[0]).length, coxSaat: list.filter(s => s.cem > saatda[1]).length,
+    dunyaCox: list.filter(s => s.dunya > dunya).length, azAz: list.filter(s => s.az < az).length };
+}
+// Şəbəkələr arası boşluq (sahib, 2026-12-01: «Növbə ilə bütün hesablarda paylaşılar»): Instagram videosu ≥ 3 saat sonra da Facebook-da
+// (və YouTube oxunubsa YouTube-da) yoxdursa siyahıya düşür. Eyni video başlığın ilk 40 hərfi ilə tanınır.
+const baslKey = s => VTK.adi(s).replace(/[^\p{L}\p{N}]+/gu, "").slice(0, 40);
+function bosluqHesabati(postlar, now = Date.now(), { gecikmeS = 3 * 3600 } = {}) {
+  const sec = Math.floor(now / 1000), var_ = net => new Set(postlar.filter(p => p.net === net && !p.sekil).map(p => baslKey(p.basliq)));
+  const fb = var_("facebook"), yt = var_("youtube"), ytOxunub = postlar.some(p => p.net === "youtube");
+  const out = [];
+  for (const p of postlar) {
+    if (p.net !== "instagram" || p.sekil || sec - p.t < gecikmeS || sec - p.t >= 86400) continue;
+    const k = baslKey(p.basliq), yox = [!fb.has(k) && "facebook", ytOxunub && !yt.has(k) && "youtube"].filter(Boolean);
+    if (yox.length) out.push({ id: p.id, t: p.t, basliq: p.basliq, link: p.link, yox });
+  }
+  return out;
+}
+
 module.exports = { HEDD, SABIT, num, clean, hisseler, basliqOf, graphSiyahi, instagram, facebook, youtube, oxu, dhash, hamming, kadrIzi, izleriTap, eyniVideo,
-  sonPostlar, QAYDA_V, HAVA_RE, havaMi, novler, pozuntular, bloklaraYaz, xeberdarliq, issueAc, telegramYaz, BILINEN, isle };
+  sonPostlar, QAYDA_V, AZ_YER, azMi, saatHesabati, bosluqHesabati, HAVA_RE, havaMi, novler, pozuntular, bloklaraYaz, xeberdarliq, issueAc, telegramYaz, BILINEN, isle };
 
 if (require.main === module) {
   const fs = require("fs"), path = require("path");
@@ -407,7 +447,7 @@ if (require.main === module) {
     const saxla = Object.fromEntries(r.postlar.filter(p => kes[p.id]).map(p => [p.id, kes[p.id]]));
     fs.mkdirSync(path.dirname(kf), { recursive: true });
     fs.writeFileSync(kf, JSON.stringify(saxla));
-    if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Paylaşım nəzarətçisi\n\n${r.postlar.length} video, pozuntu ${r.poz.length}, yeni ${r.yeni.length}${r.link ? ` — ${r.link}` : ""}\n\n${r.poz.map(p => `- ${p.net}: ${p.sebeb}`).join("\n")}\n`);
+    if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Paylaşım nəzarətçisi\n\n${r.postlar.length} video, pozuntu ${r.poz.length}, yeni ${r.yeni.length}${r.link ? ` — ${r.link}` : ""}\n\n${r.poz.map(p => `- ${p.net}: ${p.sebeb}`).join("\n")}\n\n#### Hesabat (blok yox)\n\n| Bakı saatı | Instagram video | Azərbaycan | dünya/X |\n|---|---:|---:|---:|\n${r.saatH.list.map(s => `| ${s.saat} | ${s.cem} | ${s.az} | ${s.dunya} |`).join("\n")}\n\nBaşqa şəbəkədə olmayan video (≥ 3 saat): ${r.bosluq.length}\n${r.bosluq.map(b => `- ${SAAT(b.t)} «${b.basliq}» — ${b.yox.join(", ")} yoxdur ${b.link}`).join("\n")}\n`);
     // Heç bir şəbəkə oxunmadısa iş qırmızıdır (nəzarətçi kor qalmasın).
     if (!r.postlar.length && r.xetalar.length) process.exitCode = 1;
   })().catch(e => { console.error(`::error::nəzarətçi: ${String(e?.stack || e).slice(0, 600)}`); process.exitCode = 1; });
