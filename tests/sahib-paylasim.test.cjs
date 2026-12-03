@@ -99,6 +99,6 @@ test("posting: the item becomes «gone» (s: 1) only when Facebook or Instagram 
 
 test("video-sahib.json: the five items lost on 02.12 carry «tekrar» (the coordinator's decision), the others do not", () => {
   const items = VD.sahibOxu(), geri = ["2127722725783540045", "2127704271181455542", "2127738985334337857", "2127560812919443522", "2127724137548329003"];
-  assert.deepEqual(items.filter(x => x.tekrar).map(x => x.id).sort(), [...geri].sort());
-  for (const x of items.filter(x => x.tekrar)) assert.ok(Date.parse(x.tekrar) > Date.parse("2026-12-02T09:00:00Z") && /Videonu yoxla/.test(x.tekrarQeyd), x.id);
+  assert.deepEqual(items.filter(x => x.tekrar && /Videonu yoxla/.test(x.tekrarQeyd)).map(x => x.id).sort(), [...geri].sort());
+  for (const x of items.filter(x => geri.includes(x.id))) assert.ok(Date.parse(x.tekrar) > Date.parse("2026-12-02T09:00:00Z") && /Videonu yoxla/.test(x.tekrarQeyd), x.id);
 });

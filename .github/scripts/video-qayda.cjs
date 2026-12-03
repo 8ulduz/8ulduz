@@ -61,6 +61,8 @@ const KADR_SETIRLER = `- "qan": true — yalnız kadrda ölüm anı, qan, meyit 
 - "yayim": true — kadr bədii filmin, serialın, teletamaşanın, musiqi klipinin, treylerin və ya animasiya filminin parçasıdırsa (aktyor
   oyunu, kino montajı və işığı, köhnə kino lenti, ekrandan çəkilmiş film səhnəsi, klipin səhnələşdirilmiş çəkilişi). Hadisənin şahid və
   ya kamera görüntüsü, xəbər çəkilişi, müsahibə, xəbər studiyası, idman yarışının yayımı, canlı tədbir sayılmır.
+  Rəsmi oyun yayımının kadrı real kadrdır — "yayim": false: liqanın, klubun və ya yarışın oyun görüntüsü, qol toplusu, qolun təkrarı,
+  şərhçinin səsi, ekrandakı hesab, oyunçunun ad lövhəsi və liqanın qrafikası. Film, serial, klip və treyler kadrı isə "yayim": true qalır.
 - "qan", "usaq", "yayim": əmin deyilsənsə false yaz. "cilpaq" və "usaq_zorakiliq": şübhədə true yaz (sərt qapı).`;
 const KADR_JSON = `"qan": false, "cilpaq": false, "usaq": false, "usaq_zorakiliq": false, "yayim": false`;
 // Gemini-nin cavabı → səbəb və ya "" (keçdi).

@@ -2354,6 +2354,12 @@ z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli 
 - **Növbəyə qaytarma.** `video-sahib.json` elementindəki `tekrar` (ISO vaxt) ondan köhnə qeydi sıfırlayır. İtən 5 element bununla qaytarıldı.
 - **Müddət.** «Videonu yoxla» bütöv klipə (`video.json tam: true`) 120 s-ə qədər, göstərilən hissəyə `SAHIB_MAX_S` (116 s) qədər icazə verir. Qalan videolar üçün hədd 60 s-dir. Bu hissə #613-ün eynisidir.
 
+**Puma və Premyer Liqa** (koordinator, 2026-12-03). İkisi də 02.12-də 3 cəhddən sonra rədd olmuşdu, `tekrar` ilə növbəyə qaytarıldı.
+- **Puma.** «Şərh azdır: 107 simvol (ən az 120)» ilə rədd olmuşdu. İzah kadrlardan və paylaşımdan genişləndirildi (iki cümlə, 164 simvol). Qaydalar dəyişmədi.
+- **Premyer Liqa — film/klip rəddi.** Sahibin 2026-11-26 qərarı ilə liqaların oyun kadrı götürülür, buna baxmayaraq kadr «film/klip» sayılmışdı. Kadr qapısına bənd əlavə olundu (`video-qayda.cjs KADR_SETIRLER`): rəsmi oyun yayımının kadrı real kadrdır. Buraya qol toplusu, təkrar, şərhçi səsi, hesab, ad lövhəsi və liqanın qrafikası daxildir. Film, serial, klip və treyler isə yenə rədd olunur.
+- **Premyer Liqa — kadr sualı.** X kadr sualına bənd əlavə olundu: qol toplusunda hadisə oyunun özüdür.
+- **Premyer Liqa — danışıq.** Elementdə `"danisiq": false` var: səs şərhçinindir. Danışığın yazısı və tərcüməsi işlənmir, ona görə «danışan görünmür» və «Makkann», «qolur» kimi rədd səbəbləri aradan qalxır. Mətn bizim izahımızdır: kadrdakı 9 qol, oyunçuların klubları ilə. İkinci cümlə kadrdandır, səs orijinal qalır.
+
 ### Gemini qənaəti (koordinator, 2026-11-30; sahib: «Instagrama çalış 4 video getsin saatda»)
 
 Hədəf gündə 64 videodur (08:00–24:00). Əsas modelin pulsuz payı isə gündə 500 sorğudur.
