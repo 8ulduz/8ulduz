@@ -20,6 +20,7 @@ import math
 import os
 import pathlib
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -272,6 +273,8 @@ def ask_gemini(prompt, key, max_tokens=4000, lite=False, images=None):
     lite: qısa videonun sinfi və izahı üçün (pick_reels); xəbər yazısı lite işlətmir (2026-11-23-dən — lite video xəttinindir).
     images: [(nişan, jpeg baytları)] — mətndən sonra eyni sorğuda «Şəkil <nişan>:» ilə (sekiller); sorğu sayı artmır. Şəkilli sorğu
     Gemma-ya getmir: flash → lite."""
+    global SON_MODEL
+    SON_MODEL = ""
     parts = [{"text": prompt}]
     for label, data in images or ():
         parts += [{"text": f"Şəkil {label}:"}, {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(data).decode("ascii")}}]
@@ -286,11 +289,12 @@ def ask_gemini(prompt, key, max_tokens=4000, lite=False, images=None):
     order = list(dict.fromkeys(([GEMINI_MODEL] if GEMINI_MODEL else []) + (listed or list(FALLBACK_MODELS))))[:4]
     lite_list = []
     if lite:   # 2026-11-23: açarın flash kvotası günün ortasında bitdi (başqa işlər də eyni açarı işlədir), qısa videolar izahsız qaldı
-        lite_list = [m for m in (_safe_models(key, lite=True) or list(LITE_MODELS)) if m not in order][:2]
-        yox = lite_pay(lite_list)
+        lite_hamisi = [m for m in (_safe_models(key, lite=True) or list(LITE_MODELS)) if m not in order][:2]
+        yox = lite_pay(lite_hamisi)
+        # X yalnız əsas lite modeli (sıranın birincisi) işlədir; ehtiyat lite (məs. 3.1-flash-lite) video xəttinindir (koordinator, 2026-12-03).
+        lite_list = [] if yox else lite_hamisi[:1]
         if yox:
             print(f"Lite: pay qapısı bağlıdır — {yox}; X yazıçısı lite işlətmir (qalanı video xəttinindir)", flush=True)
-            lite_list = []
 
     def sira():
         """Model və açar cütləri, sıra ilə. Gemma siyahısı yalnız flash-lar cavab verməyəndə soruşulur (əvvəl sorğu yoxdur)."""
@@ -353,6 +357,7 @@ def ask_gemini(prompt, key, max_tokens=4000, lite=False, images=None):
         if images:   # koordinator, 2026-12-01: şəkillər sorğunu nə qədər böyüdür və gecikdirir
             print(f"Gemini sorğusu: {len(body) // 1024} KB, {len(images)} şəkil, {time.monotonic() - t0:.1f} s", flush=True)
         text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+        SON_MODEL = model
         return re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", text) if gemma else text   # Gemma JSON-u ```json çərçivəsində verir
     print("Gemini cavab vermədi: " + ", ".join(tried), flush=True)
     return ""
@@ -370,12 +375,62 @@ LITE_MODELS = ("gemini-flash-lite-latest",)   # siyahı alınmasa «lite» üç�
 GEMMA_MODELS = ("gemma-4-31b-it", "gemma-4-26b-a4b-it")   # siyahı alınmasa (canlı siyahı, 2026-12-03, PR #658 sınağı)
 X_GEMMA = os.environ.get("X_GEMMA", "1") != "0"
 GEMMA_BUTCE_S = 240   # bir sorğuda Gemma-ya ən çox (iş 30 dəqiqədir, sorğular iki: xəbər və qısa video)
+SON_MODEL = ""   # son cavabı verən model (ask_gemini yazır): dil_suzgec Gemma-nın mətnini tanıyır
 
-# Lite payı (lite_pay). İş axını canlı dəftəri (video keşindən, yalnız oxu) GEMINI_SAY_FAYL-a başlanğıc nüsxə kimi qoyur. X-in öz lite
-# sərfi dəftərdə ayrıca məqsəddir («X yazıçısı (lite)»): açar 1-in lite tutumunun LITE_PAY-i (20%) dolubsa və ya açar 1-in lite sərfi
-# (hamısı) LITE_UMUMI-ni (80%) keçibsə X lite işlətmir — qalanı video xəttinindir. Dəftər yoxdursa (yerli iş) və ya köhnə kvota
-# günüdürsə qapı açıqdır. X_PAY=0 — söndür.
-LITE_PAY, LITE_UMUMI = 0.2, 0.8
+# Dil süzgəci (koordinator, 2026-12-03, PR #659): Gemma-nın yazdığı mətn dil qapısından keçmədən sayta düşməməlidir. oz_x.turkce yalnız
+# qısa videonun izahına (c) baxırdı, X xəbərinin title/lead/body sahələri heç bir dil yoxlamasından keçmirdi; Gemma-nın azərbaycancası
+# flash-dan zəifdir, türk sözünün sızma riski artır. Hər sətir (xəbər + izah) .github/scripts/x-dil.cjs-dən keçir (dil-yoxla.cjs: türk
+# sözü, sərt siniflər, feil təkrarı; video-ssenari.cjs kimi mənbəni köçürmə). Gemma-nın keçməyən sətri atılır və jurnala yazılır
+# (xəbər — bütövlükdə, izah — video izahsız qalır); yoxlama işləməsə Gemma-nın sətirləri atılır. Flash/lite sətirləri X_DIL_FLASH ilə:
+# «jurnal» (susmaya görə; 24 saat ölçü — koordinator rəqəmlə qərar verəcək) — yalnız «keçməzdi» yazılır; «sert» — Gemma kimi; «0» — yoxlanmır.
+X_DIL_FLASH = os.environ.get("X_DIL_FLASH", "jurnal")
+
+
+def dil_yoxla(setirler):
+    """[{acar, metn, menbe}] → {acar: {kecir, sert, qeyd, kocurme}} və ya None (yoxlama alınmadı)."""
+    if not setirler:
+        return {}
+    try:
+        r = subprocess.run(["node", str(ROOT / ".github" / "scripts" / "x-dil.cjs")], input=json.dumps(setirler, ensure_ascii=False),
+                           capture_output=True, text=True, encoding="utf-8", timeout=120)
+        return json.loads(r.stdout) if r.returncode == 0 else None
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+
+
+def dil_suzgec(setirler, model):
+    """→ atılacaq açarlar. Gemma: keçməyən sətir atılır; flash/lite: X_DIL_FLASH=jurnal — yalnız jurnal (heç nə atılmır)."""
+    gemma = str(model or "").startswith("gemma")
+    rejim = "sert" if gemma else X_DIL_FLASH
+    if rejim == "0" or not setirler:
+        return set()
+    ad = f"{model}, Gemma" if gemma else f"{model or 'model'}, {'yalnız jurnal' if rejim == 'jurnal' else 'sərt'}"
+    r = dil_yoxla(setirler)
+    if r is None:
+        print(f"Dil qapısı ({ad}): yoxlama alınmadı — {'Gemma-nın sətirləri atılır' if rejim == 'sert' else 'heç nə atılmır'}", flush=True)
+        return {s["acar"] for s in setirler} if rejim == "sert" else set()
+    pis = set()
+    for s in setirler:
+        x = r.get(s["acar"]) or {}
+        if x.get("kecir"):
+            continue
+        k = x.get("kocurme") or {}
+        sebeb = "; ".join((x.get("sert") or []) + ([f"mənbəni köçürür ({k.get('say')}/{k.get('cemi')} cümlə)"] if k.get("cox") else [])) or "?"
+        print(f"Dil qapısı ({ad}): {s['acar']} {'atıldı' if rejim == 'sert' else 'keçməzdi'} — {sebeb}: {str(s['metn'])[:120]}", flush=True)
+        pis.add(s["acar"])
+    print(f"Dil qapısı ({ad}): {len(setirler)} sətir, keçmədi {len(pis)}", flush=True)
+    return pis if rejim == "sert" else set()
+
+# Lite payı (lite_pay). İş axını canlı dəftəri (video keşindən, yalnız oxu) GEMINI_SAY_FAYL-a başlanğıc nüsxə kimi qoyur. Qayda
+# gemini-say.cjs qeyriVacibAcar-ın açar 1 hökmü ilə eynidir (koordinator, 2026-12-03 — 2 dekabrın səhvi təkrarlanmasın: iki lite × 500
+# cəmi 800-ə çatmamış əsas model 500-də bitmişdi, qapı açıq qalmışdı, canlı video 14:41 UTC-dən dayanmışdı):
+#   - açar 1-in lite sərfi (hamısı) tutumun LITE_UMUMI-ni (80%) keçib;
+#   - əsas lite model (sıranın birincisi) son BITIB_DEQ dəqiqədə günlük limitə düşüb (sonra Node kimi yenidən sınanır);
+#   - əsas modelin sərfi öz limitinin LITE_UMUMI-nə çatıb;
+# üstəlik X-in öz payı: X-in lite sərfi (dəftərdə ayrıca məqsəd «X yazıçısı (lite)») əsas modelin limitinin LITE_PAY-ı (500 → 100) —
+# siyahının cəmindən yox: «gemini-flash-lite-latest» ləqəbi eyni kvotanı ikiqat saya bilər. Bunlardan biri varsa X lite işlətmir.
+# Dəftər yoxdursa (yerli iş) və ya köhnə kvota günüdürsə qapı açıqdır. X_PAY=0 — söndür.
+LITE_PAY, LITE_UMUMI, BITIB_DEQ = 0.2, 0.8, 60
 
 
 def _limit(model):
@@ -383,7 +438,7 @@ def _limit(model):
 
 
 def lite_pay(lite, path=None, now=None):
-    """→ "" — X yazıçısı lite-ı açar 1 ilə işlədə bilər; əks halda səbəb."""
+    """lite: lite modellər, əsas birinci. → "" — X yazıçısı əsas lite-ı açar 1 ilə işlədə bilər; əks halda səbəb."""
     path = path or os.environ.get("GEMINI_SAY_FAYL")
     if not path or os.environ.get("X_PAY") == "0":
         return ""
@@ -395,14 +450,23 @@ def lite_pay(lite, path=None, now=None):
     if not isinstance(d, dict) or d.get("gun") != _kvota_gunu(now):
         return ""
     n, bitib, lim, m = d.get("n") or {}, d.get("bitib") or {}, d.get("limit") or {}, d.get("m") or {}
-    tutum = sum(int(lim.get(x) or 0) or _limit(x) for x in (lite or ["gemini-flash-lite"]))
+    lite = list(lite or ["gemini-flash-lite"])
+    esas, umumi = lite[0], round(LITE_UMUMI * 100)
+    L = int(lim.get(esas) or 0) or _limit(esas)
     oz = int(m.get(LITE_MEQSED) or 0)
-    if oz >= tutum * LITE_PAY:
-        return f"X yazıçısının bu gün {oz} lite sorğusu (açar 1-in lite tutumu ~{tutum}, X üçün hədd {round(LITE_PAY * 100)}%)"
+    if oz >= L * LITE_PAY:
+        return f"X yazıçısının bu gün {oz} lite sorğusu ({esas} limiti {L}, X üçün hədd {round(LITE_PAY * 100)}%)"
+    tutum = sum(int(lim.get(x) or 0) or _limit(x) for x in lite)
     modeller = {x for x in list(n) + list(bitib) if "lite" in x and not x.endswith(ACAR2)}
     c = sum(max(int(n.get(x) or 0), (int(lim.get(x) or 0) or _limit(x)) if x in bitib else 0) for x in modeller)
     if c >= tutum * LITE_UMUMI:
-        return f"açar 1-də kvota günündə {c} lite sorğusu (tutum ~{tutum}; {round(LITE_UMUMI * 100)}%-dən sonrası video xəttinindir)"
+        return f"açar 1-də kvota günündə {c} lite sorğusu (tutum ~{tutum}; {umumi}%-dən sonrası video xəttinindir)"
+    t = int(bitib.get(esas) or 0)
+    if t and (now or datetime.datetime.now(datetime.timezone.utc)).timestamp() - t < BITIB_DEQ * 60:
+        return f"{esas}: günlük limit bitib — X ehtiyat lite modelini işlətmir (o, video xəttinindir)"
+    n0 = int(n.get(esas) or 0)
+    if n0 >= L * LITE_UMUMI:
+        return f"{esas}: {n0} sorğu (limit {L}; {umumi}%-dən sonrası video xəttinindir)"
     return ""
 
 
@@ -527,6 +591,8 @@ def _safe_models(key, lite=False):
 
 
 def write(cands, n, template=None):
+    global SON_MODEL
+    SON_MODEL = ""   # bu çağırışın modeli (ask_gemini yazır); köhnə dəyər süzgəci aldatmasın
     items = "\n".join(f"- id {c['id']}, hesab {xm.ADLAR[c['handle']]} (@{c['handle']}): {c['src'][0]}" for c in cands)
     prompt = (template or PROMPT).format(n=n, items=items)
     if os.environ.get("GEMINI_API_KEY"):
@@ -543,7 +609,21 @@ def write(cands, n, template=None):
         rows = json.loads(text[start:end + 1])
     except ValueError:
         return []
-    return [r for r in rows if isinstance(r, dict)]
+    rows = [r for r in rows if isinstance(r, dict)]
+    # Dil süzgəci: Gemma-nın xəbəri dil qapısından keçmədən növbəyə düşmür (flash/lite — yalnız jurnal; Anthropic yolu yoxlanmır).
+    model = SON_MODEL if os.environ.get("GEMINI_API_KEY") else ""
+    menbe = {str(c["id"]): c["src"][0] for c in cands}
+    setirler = []
+    for r in rows:
+        rid = str(r.get("id") or "")
+        body = r.get("body")
+        for k, t in [("title", r.get("title")), ("lead", r.get("lead"))] + [(f"body{i}", p) for i, p in enumerate(body if isinstance(body, list) else [body])]:
+            if isinstance(t, str) and t.strip():
+                setirler.append({"acar": f"{rid}:{k}", "metn": t, "menbe": menbe.get(rid, "")})
+    atilan = {a.split(":")[0] for a in dil_suzgec(setirler, model)} if model else set()
+    for rid in sorted(atilan):
+        print(f"Rədd: {rid} — dil qapısı (Gemma-nın mətni)", flush=True)
+    return [r for r in rows if str(r.get("id") or "") not in atilan]
 
 
 TRANSFER_PROMPT = """Sən 8ulduz.az xəbər saytının idman redaktorusan. Aşağıda futbol transfer jurnalistlərinin X paylaşımları var.
@@ -912,6 +992,8 @@ def pick_reels(cands, n):
     (REEL_META). Açar yoxdursa və ya cavab gəlmirsə seçim Gemini-siz qalır: namizəd süzgəcindən keçənlər, izahsız, sinfi guess-dən."""
     if not cands:
         return []
+    global SON_MODEL
+    SON_MODEL = ""
     text = ""
     if os.environ.get("GEMINI_API_KEY"):
         items = "\n".join(f"- id {c['id']}, hesab {xm.ADLAR[c['handle']]} (@{c['handle']}{', seçilmiş mənbə' if xm.onde(c['handle']) else ''}), "
@@ -960,6 +1042,18 @@ def pick_reels(cands, n):
                 ids.append(pid)
             elif isinstance(g, (str, int)):
                 ids.append(str(g))
+        # Dil süzgəci: Gemma-nın izahı (c) dil qapısından keçməsə atılır — video izahsız qalır (flash/lite — yalnız jurnal).
+        model = SON_MODEL
+        src = {str(c["id"]): c["src"][0] for c in cands}
+        src.update({str(r.get("id")): str((r.get("src") or [""])[0]) for r in IZAH_NOVBE})
+        setirler = [{"acar": f"{pid}:c", "metn": m["c"], "menbe": src.get(pid, "")} for pid, m in REEL_META.items() if pid in ids and m.get("c")]
+        setirler += [{"acar": f"{pid}:yeni", "metn": y["c"], "menbe": src.get(pid, "")} for pid, y in IZAH_YENI.items() if y.get("c")]
+        for a in (dil_suzgec(setirler, model) if model else set()):
+            pid, k = a.rsplit(":", 1)
+            if k == "c":
+                REEL_META.get(pid, {}).pop("c", None)
+            else:
+                IZAH_YENI.pop(pid, None)
     if ids is None:
         told = f" (cavab oxunmadı: {len(text)} simvol, sonu {' '.join(text[-80:].split())!r})" if text else ""
         print(f"Qısa video: Gemini seçmədi{told} — Gemini-siz: ən çox baxılanlar, izahsız", flush=True)

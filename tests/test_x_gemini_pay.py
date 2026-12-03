@@ -3,11 +3,14 @@ flash (öz 20/gün payı, iki açar) → Gemma (yalnız mətn sorğusu) → lite
 0%). Şəkilli sorğu Gemma-ya getmir. «Lite əvvəl» variantı rədd edildi: X-ə açar 1-in lite tutumunun 80%-ni verirdi, video isə lite-a
 söykənir (02.12-də lite bitdiyi üçün dayandı). Ölçü (24 saat, 88 iş): 64 uğurlu sorğu — 57 lite, 7 flash, şəkilli 0."""
 import contextlib
+import datetime
 import io
 import importlib.util
 import json
 import os
 import pathlib
+import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest import mock
@@ -35,17 +38,62 @@ def kvota(req):
 
 
 class LitePayTest(unittest.TestCase):
-    def test_x_may_use_at_most_20_percent_of_key_1_lite_and_never_past_80_percent_of_it(self):
+    """Qayda gemini-say.cjs qeyriVacibAcar-ın açar 1 hökmü ilə eynidir (koordinator: 2 dekabrın səhvi — cəm 800-ə çatmamış əsas model
+    500-də bitmişdi, qapı açıq qalmışdı); üstəlik X-in öz payı əsas modelin limitinin 20%-i."""
+    NOW = datetime.datetime(2026, 12, 3, 10, 0, tzinfo=datetime.timezone.utc)
+    LITE2 = "gemini-3.1-flash-lite"
+
+    def defter_now(self, **d):
+        f = pathlib.Path(tempfile.mkdtemp()) / "gemini.json"
+        f.write_text(json.dumps({"gun": xy._kvota_gunu(self.NOW), "n": {}, "m": {}, "bitib": {}, "limit": {}, "alinmadi": 0, **d}), encoding="utf-8")
+        return str(f)
+
+    def test_x_share_is_20_percent_of_the_main_lite_model_not_of_the_list(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("X_PAY", None)
-            self.assertEqual(xy.lite_pay([LITE], defter(m={"X yazıçısı (lite)": 99})), "")
-            self.assertEqual(xy.lite_pay([LITE], defter(m={"X yazıçısı (lite)": 100})),
-                             "X yazıçısının bu gün 100 lite sorğusu (açar 1-in lite tutumu ~500, X üçün hədd 20%)")
-            self.assertEqual(xy.lite_pay([LITE], defter(m={"X yazıçısı": 300})), "", "X-in flash/Gemma sərfi lite payına sayılmır")
-            self.assertEqual(xy.lite_pay([LITE], defter(n={LITE: 400})),
-                             "açar 1-də kvota günündə 400 lite sorğusu (tutum ~500; 80%-dən sonrası video xəttinindir)")
-            self.assertTrue(xy.lite_pay([LITE], defter(n={LITE: 10}, bitib={LITE: 1})), "günlük limiti bitən model limitinə bərabər sayılır")
-            self.assertEqual(xy.lite_pay([LITE], defter(n={f"{LITE} (açar 2)": 500})), "", "açar 2-nin sərfi açar 1-in payına sayılmır")
+            lite = [LITE, self.LITE2]
+            self.assertEqual(xy.lite_pay(lite, self.defter_now(m={"X yazıçısı (lite)": 99}), self.NOW), "")
+            self.assertEqual(xy.lite_pay(lite, self.defter_now(m={"X yazıçısı (lite)": 100}), self.NOW),
+                             "X yazıçısının bu gün 100 lite sorğusu (gemini-3.5-flash-lite limiti 500, X üçün hədd 20%)",
+                             "iki lite-ın cəmindən (1000 → 200) yox, əsas modeldən (500 → 100)")
+            self.assertEqual(xy.lite_pay(lite, self.defter_now(m={"X yazıçısı": 300}), self.NOW), "", "X-in flash/Gemma sərfi lite payına sayılmır")
+            self.assertEqual(xy.lite_pay(lite, self.defter_now(n={f"{LITE} (açar 2)": 500}), self.NOW), "", "açar 2-nin sərfi açar 1-ə sayılmır")
+
+    def test_the_2_december_case_main_model_out_while_the_sum_is_under_80_percent_closes_the_gate(self):
+        t = int(self.NOW.timestamp()) - 600
+        f = self.defter_now(n={LITE: 500, self.LITE2: 20}, bitib={LITE: t}, limit={LITE: 500})
+        self.assertEqual(xy.lite_pay([LITE, self.LITE2], f, self.NOW),
+                         "gemini-3.5-flash-lite: günlük limit bitib — X ehtiyat lite modelini işlətmir (o, video xəttinindir)",
+                         "cəm 520 < 800, amma əsas model bitib")
+        self.assertEqual(xy.lite_pay([LITE, self.LITE2], self.defter_now(n={LITE: 400}), self.NOW),
+                         "gemini-3.5-flash-lite: 400 sorğu (limit 500; 80%-dən sonrası video xəttinindir)")
+        self.assertEqual(xy.lite_pay([LITE, self.LITE2], self.defter_now(n={LITE: 300, self.LITE2: 10}, bitib={self.LITE2: t}), self.NOW),
+                         "açar 1-də kvota günündə 800 lite sorğusu (tutum ~1000; 80%-dən sonrası video xəttinindir)")
+
+    def test_same_verdict_as_node_qeyriVacibAcar_for_key_1(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node yoxdur")
+        t = int(self.NOW.timestamp())
+        hallar = {
+            "boş": {},
+            "12-02: əsas bitib, cəm 520": {"n": {LITE: 500, self.LITE2: 20}, "bitib": {LITE: t - 600}, "limit": {LITE: 500}},
+            "əsas 399": {"n": {LITE: 399}},
+            "əsas 400": {"n": {LITE: 400}},
+            "cəm 800 (ehtiyat bitib)": {"n": {LITE: 300}, "bitib": {self.LITE2: t - 600}},
+            "əsas 2 saat əvvəl bitib (yenidən sınanır)": {"n": {LITE: 10}, "bitib": {LITE: t - 7200}},
+            "yalnız açar 2": {"n": {f"{LITE} (açar 2)": 499}},
+        }
+        gs = str(ROOT / ".github" / "scripts" / "gemini-say.cjs")
+        kod = ("const GS=require(process.argv[1]);const r=GS.qeyriVacibAcar(JSON.parse(process.argv[2]),"
+               "{env:{GEMINI_SAY_FAYL:process.argv[3]},now:Number(process.argv[4])});process.stdout.write(r.acar===1?'aciq':'bagli')")
+        for ad, d in hallar.items():
+            f = self.defter_now(**d)
+            n = subprocess.run([node, "-e", kod, gs, json.dumps(["gemini-3.6-flash", LITE, self.LITE2]), f, str(t * 1000)],
+                               capture_output=True, text=True, encoding="utf-8", timeout=60).stdout
+            f2 = self.defter_now(**d)   # Node dəftəri yaza bilər — Python təzə nüsxə oxusun
+            p = "aciq" if xy.lite_pay([LITE, self.LITE2], f2, self.NOW) == "" else "bagli"
+            self.assertEqual(p, n, f"{ad}: Python {p}, Node {n}")
 
     def test_no_ledger_an_old_day_or_the_switch_keep_the_gate_open(self):
         self.assertEqual(xy.lite_pay([LITE], "/yoxdur.json"), "")
@@ -56,6 +104,61 @@ class LitePayTest(unittest.TestCase):
         self.assertEqual(xy.lite_pay([LITE], str(old)), "", "köhnə kvota günü: sayğac yenidir")
         with mock.patch.dict(os.environ, {"X_PAY": "0"}):
             self.assertEqual(xy.lite_pay([LITE], defter(m={"X yazıçısı (lite)": 499})), "")
+
+
+class DilSuzgecTest(unittest.TestCase):
+    """Gemma-nın yazdığı sətir dil qapısından keçmədən sayta düşmür (x-dil.cjs: dil-yoxla.cjs + köçürmə); flash — yalnız jurnal."""
+    TURK = [{"id": "1", "title": "Real Madrid Çuameni ile sözleşmeyi uzattı", "lead": "Oyuncu çok mutlu ve yeni sözleşme imzaladı.", "body": ["Detaylar yakında."]}]
+    TEMIZ = [{"id": "2", "title": "Transfer: Real Madrid Çuameni ilə müqaviləni uzadıb", "lead": "Fabrizio Romano-nun məlumatına görə, müqavilə uzadılıb.",
+              "body": ["Tərəflər razılaşma əldə ediblər."]}]
+
+    def setUp(self):
+        if not shutil.which("node"):
+            self.skipTest("node yoxdur")
+
+    def yaz(self, rows, model):
+        cands = [{"id": r["id"], "handle": "FabrizioRomano", "src": ["Real Madrid extend Tchouameni contract until 2030."]} for r in rows]
+
+        def fake(prompt, key, *a, **k):
+            xy.SON_MODEL = model
+            return json.dumps(rows, ensure_ascii=False)
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "k"}), mock.patch.object(xy, "ask_gemini", fake), \
+             mock.patch.dict(xy.xm.ADLAR, {"FabrizioRomano": "Fabrizio Romano"}), contextlib.redirect_stdout(out):
+            got = xy.write(cands, 3)
+        return [r["id"] for r in got], out.getvalue()
+
+    def test_a_gemma_answer_with_turkish_words_is_dropped_a_clean_one_passes(self):
+        ids, out = self.yaz(self.TURK + self.TEMIZ, "gemma-4-31b-it")
+        self.assertEqual(ids, ["2"])
+        self.assertIn("Rədd: 1 — dil qapısı (Gemma-nın mətni)", out)
+        self.assertRegex(out, r"Dil qapısı \(gemma-4-31b-it, Gemma\): 1:title atıldı — turk: ile")
+
+    def test_flash_lines_are_only_logged_for_now(self):
+        ids, out = self.yaz(self.TURK + self.TEMIZ, "gemini-3.6-flash")
+        self.assertEqual(ids, ["1", "2"], "flash: yalnız jurnal (X_DIL_FLASH=jurnal)")
+        self.assertRegex(out, r"Dil qapısı \(gemini-3\.6-flash, yalnız jurnal\): 1:title keçməzdi — turk: ile")
+
+    def test_if_the_check_cannot_run_gemma_lines_are_dropped(self):
+        with mock.patch.object(xy, "dil_yoxla", return_value=None):
+            ids, out = self.yaz(self.TEMIZ, "gemma-4-31b-it")
+        self.assertEqual(ids, [])
+        self.assertIn("yoxlama alınmadı — Gemma-nın sətirləri atılır", out)
+
+    def test_a_gemma_caption_with_turkish_words_leaves_the_video_without_a_caption(self):
+        cands = [{"id": "7", "handle": "FabrizioRomano", "src": ["Amazing goal from 40 yards"], "_views": 9000},
+                 {"id": "8", "handle": "FabrizioRomano", "src": ["Stadium lights up at night"], "_views": 8000}]
+        cavab = [{"id": "7", "s": "hadise", "c": "Futbolçu 40 metreden harika bir gol attı"}, {"id": "8", "s": "hadise", "c": "Stadionun işıqları gecə yandırılıb"}]
+
+        def fake(prompt, key, *a, **k):
+            xy.SON_MODEL = "gemma-4-31b-it"
+            return json.dumps(cavab, ensure_ascii=False)
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "k", "X_SEKIL": "0"}), mock.patch.object(xy, "ask_gemini", fake), \
+             mock.patch.dict(xy.xm.ADLAR, {"FabrizioRomano": "Fabrizio Romano"}), contextlib.redirect_stdout(io.StringIO()):
+            xy.REEL_META.clear()
+            xy.pick_reels(cands, 2)
+        self.assertNotIn("c", xy.REEL_META["7"], "türkcə izah atıldı, video qalır")
+        self.assertEqual(xy.REEL_META["8"].get("c"), "Stadionun işıqları gecə yandırılıb")
 
 
 class SiraTest(unittest.TestCase):
