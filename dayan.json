@@ -1,6 +1,7 @@
 {
  "v": 1,
- "yenilendi": 1796275684,
+ "yenilendi": 1796279018,
+ "qv": 2,
  "bloklar": [
   {
    "acar": "iz:instagram:18053472644629231:18107461523570270",
@@ -665,6 +666,21 @@
     "https://www.instagram.com/p/Dgdlce0DZK6/"
    ],
    "t": 1796275684
+  },
+  {
+   "acar": "tezlik:instagram:17959533453270464",
+   "tip": "fasile",
+   "bitir": 1796282618,
+   "sebeb": "instagram: 60 dəqiqədə 6 video (hədd 5)",
+   "postlar": [
+    "https://www.instagram.com/reel/DgeX4Z4KEac/",
+    "https://www.instagram.com/reel/DgeZUEcC2Tw/",
+    "https://www.instagram.com/reel/Dgeac9SOjEg/",
+    "https://www.instagram.com/reel/DgecWqZO4kV/",
+    "https://www.instagram.com/reel/DgedN7hpmBr/",
+    "https://www.instagram.com/reel/DgeebaFhc6C/"
+   ],
+   "t": 1796279018
   }
  ],
  "gorulen": {
@@ -685,7 +701,7 @@
   "iz:facebook:1470250006171917_122115629961542134:1470250006171917_122115675651542134": 1796275684,
   "iz:facebook:1470250006171917_122115665475542134:1470250006171917_122115765513542134": 1796275684,
   "iz:instagram:18137600348493219:18033884699856155": 1796275684,
-  "iz:instagram:18122532998048812:17988910500129915": 1796275684
- },
- "qv": 2
+  "iz:instagram:18122532998048812:17988910500129915": 1796275684,
+  "tezlik:instagram:17959533453270464": 1796279018
+ }
 }
