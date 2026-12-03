@@ -123,7 +123,7 @@ test("workflows: the posting jobs only read; a secretless job writes the package
   assert.ok(yaz.includes("node .github/scripts/veziyyet.cjs yoxla") && yaz.indexOf("veziyyet.cjs yoxla") < yaz.indexOf("git push"), "əvvəl yoxla");
   assert.match(yaz, /group: veziyyet-yaz-\$\{\{ inputs\.budaq \}\}\n\s+cancel-in-progress: false/);
   for (const [f, ad, budaq, acar, job] of [["izle.yml", "izle", "izle-veziyyet", "TELEGRAM_BOT_TOKEN", "bot"], ["tiktok.yml", "tiktok", "tiktok-veziyyet", "TIKTOK_CLIENT_SECRET", "post"],
-    ["video-yeniden.yml", "tiktok", "tiktok-veziyyet", "TIKTOK_CLIENT_SECRET", "tiktok"]]) {
+    ["video-yeniden.yml", "tiktok", "tiktok-veziyyet", "TIKTOK_CLIENT_SECRET", "tiktok"], ["social.yml", "social", "social-veziyyet", "TELEGRAM_BOT_TOKEN", "post"]]) {
     const wf = read(`.github/workflows/${f}`);
     const jobs = wf.slice(wf.indexOf("\njobs:\n")).split(/\n  (?=[a-z_-]+:\n)/).slice(1);
     const is = jobs.find(j => j.startsWith(`${job}:\n`));
@@ -132,8 +132,10 @@ test("workflows: the posting jobs only read; a secretless job writes the package
     assert.ok(c > 0 && r > c, `${f}: keşdən sonra budaq (təzəsi seçilir)`);
     assert.ok(x > is.indexOf("actions/cache/save@"), `${f}: paket işin sonunda`);
     assert.ok(is.includes(`ACAR_ENV: ${acar}`) && is.includes(`name: veziyyet-${ad}\n`) && is.includes("overwrite: true"), f);
-    const writer = jobs.filter(j => /contents: write/.test(j));
-    assert.equal(writer.length, 1, `${f}: bir yazan iş`);
+    // Yazan işlərin hamısı sirrsizdir; vəziyyəti yazan biri (social.yml-in «ig» işi öz «ig» budağına yazır — tests/social.test.cjs).
+    assert.ok(jobs.filter(j => /contents: write/.test(j)).every(j => !/secrets\./.test(j)), `${f}: yazan iş sirr almır`);
+    const writer = jobs.filter(j => /contents: write/.test(j) && j.includes("veziyyet-yaz.yml"));
+    assert.equal(writer.length, 1, `${f}: bir vəziyyət yazan iş`);
     assert.ok(writer[0].includes(`needs: ${job}`) && writer[0].includes("uses: ./.github/workflows/veziyyet-yaz.yml") && writer[0].includes(`budaq: ${budaq}`)
       && writer[0].includes(`ad: ${ad}`) && !/secrets\./.test(writer[0]), `${f}: sirrsiz yazan iş`);
     assert.ok(writer[0].includes(`needs.${job}.result != 'skipped'`) && writer[0].includes("always()"), `${f}: paylaşma düşsə də vəziyyət yazılır`);
@@ -143,4 +145,13 @@ test("workflows: the posting jobs only read; a secretless job writes the package
   assert.equal((tk.match(/\n    permissions:\n/g) || []).length, 1, "bir icazə bloku (actionlint: təkrarlanan açar)");
   assert.ok(tk.includes("uses: ./.github/workflows/tiktok.yml"));
   for (const f of ["izle.yml", "tiktok.yml", "video-yeniden.yml"]) assert.ok(read(`.github/workflows/${f}`).includes(".github/scripts/veziyyet.cjs\n"), `${f}: sparse-checkout`);
+});
+
+test("veziyyet: the social list — counted entries (not parameters), a sudden empty list is refused", () => {
+  const list = n => ({ _telegram: { chat: -100 }, _last: { telegram: 1 }, telegram: Object.fromEntries(Array.from({ length: n }, (_, i) => [`id${i}`, 1])), facebook: { a: 1 } });
+  assert.equal(V.SAYGAC.social.say(list(5)), 6, "parametrlər (_telegram, _last) sayılmır");
+  assert.equal(V.tesdiq("social", { _telegram: { chat: -100 } }, list(20)).ok, false, "21 qeyd → 0: yazılmır");
+  assert.equal(V.tesdiq("social", list(3), list(20)).ok, true);
+  const p = V.paket(list(2), "tg", "social");
+  assert.ok(!JSON.stringify(p).includes("-100"), "kanal nömrəsi açıq görünmür");
 });
