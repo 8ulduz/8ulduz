@@ -751,6 +751,8 @@ diktorun mətni və videonun {n} kadrı var (əvvəlindən sonuna). Videonu yoxl
 - "gorunur": true — mətndə deyilən hadisə kadrlarda açıq görünür, tamaşaçı mətni dinləyib görüntüyə baxanda nə baş verdiyini anlayır.
 - "gorunur": false — hadisə kadrlarda görünmür: yalnız ekran yazısı, teleyayımın xəbərdarlıq zolağı, hadisəsiz adi oyun, küçə və ya
   studiya görüntüsüdür, ya da görüntü mətnlə uyğun deyil. Əmin deyilsənsə true yaz.
+- Qol toplusu, oyunun epizodları: hadisə oyunun özüdür — mətndə deyilən qollar və ya epizodlar kadrlarda görünürsə "gorunur": true.
+  Şərhçinin səsi və ya danışan şəxsin görünməməsi bunu dəyişmir.
 ${VQ.KADR_SETIRLER}
 - "sebeb": gorunur false və ya başqa sahə true olanda bir qısa cümlə, {dil}.
 
@@ -965,6 +967,10 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
         if (err) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: fayl alınmadı (${err}) — @${x.a}`); continue; }
         endirildi = true;
         y = (deps.yaz || VY.yaz)(yer, { env: tam ? { ...env, YAZI_SANIYE: String(TAM_S) } : env, log });
+        // Sahibin elementində «danisiq»: false — səs hadisə deyil, şərhçinindir (idman yayımı, qol toplusu; koordinator, 2026-12-03 —
+        // Premyer Liqa: şərhçinin sözləri danışıq sayıldı, kadr «danışan görünmür» ilə, tərcümə «Makkann», «qolur» ilə rədd oldu). Danışığın
+        // yazısı və tərcüməsi işlənmir: mətn bizim izahımızdır (c), ikinci cümlə kadrdandır, səs orijinal qalır. Qapılar dəyişmir.
+        if (sahib?.danisiq === false && y) { log(`X videosu: sahibin elementi — səs şərhçinindir (danisiq: false): danışığın yazısı və tərcümə işlənmir`); y = { audio: y.audio, soz: 0, nitq_s: 0 }; }
         if (VY.danisiq(y)) {
           yazi = VY.metn(y);
           if (/söyüş/.test(VQ.yoxla(yazi, D))) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: ötürülür (danışıqda söyüş var) — @${x.a}: ${xBasliq(c.c)}`); continue; }
