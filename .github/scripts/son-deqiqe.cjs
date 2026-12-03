@@ -441,6 +441,14 @@ async function gonder({ articles, now, gordu, state, tixacState = {}, lent = {},
   const post = s.post, g = st.gun[post.day] ||= {}, sec = Math.floor(now / 1000), base = Number.isFinite(gordu) ? gordu : now;
   // Yaddaş paylaşımdan əvvəl: şəbəkə xətası olsa da eyni hadisə təkrar cəhd edilmir.
   for (const x of post.uzv) { st.ids[x.a.id] = now; st.ids[S.titleKey(x.a)] = now; }
+  // Hadisə təkrarı bütün yollar üzrə (koordinator, 2026-12-02 — Paşinyan: video və iki şəkilli post): öz Facebook və Instagram hesablarımızın son
+  // 24 saatı platformanın özündən (paylasim-nezaret.cjs sonPostlar) — eyni hadisənin videosu, şəkilli postu və ya kartı getmişdirsə kart getmir
+  // (#617 qaydası: ikinci yalnız gerçək yeni inkişafla, ən tezi 3 saat sonra). İş axını SON_DEQIQE_PLATFORMA=1 verir; oxunmasa yoxlamasız.
+  if (env.SON_DEQIQE_PLATFORMA === "1") {
+    const list = await require("./paylasim-nezaret.cjs").sonPostlar(env, { f, now }).catch(e => { log(`::warning::son-dəqiqə: öz son postlarımız oxunmadı (${String(e?.message || e).slice(0, 160)}) — platforma yoxlaması yoxdur`); return null; });
+    const tk = list ? require("./video-tekrar.cjs").platformaTekrar({ id: post.a.id, title: post.title, text: post.sum || S.clean(post.a.summary) }, list, now, env, { eyniBasliq: false }) : "";
+    if (tk) { log(`son-dəqiqə: keçmədi — ${tk}: ${post.title}`); return { state: st, sum: [] }; }
+  }
   // Xülasə və ya konkret subyekt yoxdursa: mənbə səhifəsinin təsviri (ehtiyat, dil modeli yox). Subyekt yenə yoxdursa və ya xəbər xaricdən
   // çıxırsa kart getmir (koordinator, 2026-12-01).
   if (!post.sum || !post.subyekt) {

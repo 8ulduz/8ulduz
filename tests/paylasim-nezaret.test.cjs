@@ -42,8 +42,11 @@ test("nəzarətçi: rules on synthetic posts — weather twice a day, the same e
   // Eyni hadisə: 2 güclü ad ortaq, yeni başlıqda köhnədə olmayan ad yoxdur.
   const iz = yoxla([post("a", "2026-12-02T10:00:00Z", ...GEMI1), post("b", "2026-12-02T10:15:00Z", ...GEMI2)]);
   assert.ok(iz.some(p => p.qayda === "iz" && p.blok?.tip === "iz"), JSON.stringify(iz));
-  // 3 saatdan sonra eyni ad — iz qaydası deyil.
-  assert.ok(!yoxla([post("a", "2026-12-02T06:00:00Z", ...GEMI1), post("b", "2026-12-02T10:20:00Z", ...GEMI2)]).some(p => p.qayda === "iz"));
+  // #617 qaydası (24 saat): yeni inkişafsız ikinci post 4 saat sonra da pozuntudur; başlıqda yeni inkişaf («xilas edildi») 3 saatdan sonra — deyil.
+  assert.ok(yoxla([post("a", "2026-12-02T06:00:00Z", ...GEMI1), post("b", "2026-12-02T10:20:00Z", ...GEMI2)]).some(p => p.qayda === "iz"));
+  const xilas = ["Alya Beren gəmisinin heyəti xilas edildi", { govde: "İstanbulun Sarıyer rayonunda sahilə oturan Alya Beren gəmisinin heyəti xilas edilib." }];
+  assert.ok(!yoxla([post("a", "2026-12-02T06:00:00Z", ...GEMI1), post("b", "2026-12-02T10:20:00Z", ...xilas)]).some(p => p.qayda === "iz"));
+  assert.ok(yoxla([post("a", "2026-12-02T09:00:00Z", ...GEMI1), post("b", "2026-12-02T10:20:00Z", ...xilas)]).some(p => p.qayda === "iz"), "yeni inkişaf, amma 3 saat keçməyib");
   const tr = yoxla(["2026-12-02T05:00:00Z", "2026-12-02T08:00:00Z", "2026-12-02T11:00:00Z"].map((t, i) => post(`t${i}`, t, ["İstanbulda zəlzələ", "Ankarada yanğın", "İzmirdə daşqın"][i])));
   assert.deepEqual(tr.filter(p => p.qayda === "turkiye").map(p => [p.blok?.tip, p.postlar.length]), [["turkiye", 3]]);
   const saat = yoxla(Array.from({ length: 6 }, (_, i) => post(`s${i}`, new Date(NOW - (50 - i * 9) * 60e3).toISOString(), ["Metro", "Yanğın", "Futbol", "Neft", "Qar", "Məktəb"][i] + " xəbəri bu gün")));

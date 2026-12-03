@@ -62,14 +62,17 @@ function hadiseIzi(x) {
 // İki izin eyni hadisə olub-olmadığı → { ortaq, qrup, niye } və ya null. kohne — əvvəl gedən post (state.hd və ya platformanın siyahısı).
 //   1) Ən azı 2 ortaq adam/yer və yeni başlıqda köhnədə olmayan güclü ad yoxdur. Bir adamın adı və soyadı («Vladimir Putin») iki izdə də
 //      eyni zəncirdədirsə bir sayılır: Putinin Paşinyanla və Mirziyoyevanın qızı ilə görüşü «vladi, putin» ilə birləşmir.
-//   2) Başlıqların güclü adları eynidir (boş deyil): «Nikol Paşinyan Rusiyaya səfər edib», «Putin Paşinyana bunu təklif etdi», «Putin və
-//      Paşinyan Kremldə …» — üçünün də başlığında yalnız «paşin» (2026-12-02: üç dəfə getdi, sahib: «bezdirdin məni»).
+//   2) Başlıqların güclü adları eynidir (boş deyil) və onlardan biri adamdır — mətnlərdən birində ad-soyad zəncirindədir: «Nikol Paşinyan
+//      Rusiyaya səfər edib», «Putin Paşinyana bunu təklif etdi», «Putin və Paşinyan Kremldə …» — üçünün də başlığında yalnız «paşin», mətndə
+//      «Nikol Paşinyan» (2026-12-02: üç dəfə getdi, sahib: «bezdirdin məni»). Ölkə adı adam deyil: «Prezidentin səfəri Britaniya mətbuatında»
+//      və «Britaniya polisi …» birləşmir (8 günün real postları).
 // Köhnə izdə zəncir (z) yoxdursa hər ad ayrıca sayılır (əvvəlki qayda).
 function eyniIz(kohne, yeni) {
   const kad = Array.isArray(kohne?.ad) ? kohne.ad : [], ortaq = (yeni?.ad || []).filter(k => kad.includes(k));
   if (!ortaq.length) return null;
   const kb = Array.isArray(kohne?.b) ? kohne.b : [], yb = Array.isArray(yeni?.b) ? yeni.b : [];
-  if (yb.length && yb.length === kb.length && yb.every(k => kb.includes(k))) return { ortaq, qrup: 1, niye: "başlıqda eyni ad" };
+  const adam = k => [kohne?.z, yeni?.z].some(z => (z || []).some(c => c.length > 1 && c.includes(k)));
+  if (yb.length && yb.length === kb.length && yb.every(k => kb.includes(k)) && yb.some(adam)) return { ortaq, qrup: 1, niye: "başlıqda eyni adam" };
   if (yb.some(k => !kad.includes(k))) return null;
   const qosa = (z, a, b) => (z || []).some(c => c.includes(a) && c.includes(b));
   const ana = new Map(ortaq.map(k => [k, k])), tap = k => (ana.get(k) === k ? k : tap(ana.get(k)));
@@ -106,6 +109,9 @@ function postHisseleri(metn, { cagiris = "" } = {}) {
   return { basliq: s[0] || "", govde: s.slice(1).join(" ") };
 }
 
+// Günün icmalı (social.cjs: «Səhər icmalı · 26 noyabr 2026») hadisə deyil: hər gün eyni başlıqla gedir, içində günün bütün adları var.
+const ICMAL = /^(Səhər|Axşam) icmalı(?!\p{L})/u;
+
 // Platformanın öz siyahısında təkrar (koordinator, 2026-12-02: «bu gün hesablara 4 eyni hava videosu getmişdi» — paralel seçənlərin hər
 // biri öz vəziyyəti ilə hava videosunu hazırladı; vəziyyət yarışından asılı olmayan yoxlama). postlar: platformanın öz son postları
 // [{ t (ms), metn }]. Son HADISE_H saatda: eyni başlıq; hava videosunda eyni günün proqnozu (başlığın «:»-dan əvvəlki hissəsi — rəqəmlər
@@ -119,7 +125,7 @@ function platformaTekrar(x, postlar, now, env = process.env, { cagiris: cg = "",
     const t = Number(p?.t);
     if (!Number.isFinite(t) || now - t >= HADISE_H * 3600e3 || t - now > 600e3) continue;
     const h = postHisseleri(p.metn, { cagiris: cg }), b = adi(h.basliq);
-    if (!b) continue;
+    if (!b || ICMAL.test(h.basliq)) continue;
     const deq = Math.max(0, Math.round((now - t) / 60e3));
     if (b === basliq || adi(cut(h.basliq, 300)) === basliq) { if (eyniBasliq) return `eyni başlıqlı post ${deq} dəq əvvəl paylaşılıb`; continue; }
     if (hava && b.startsWith(hava)) return `bu günün hava videosu («${h.basliq.slice(0, 80)}») ${deq} dəq əvvəl paylaşılıb`;
@@ -129,4 +135,4 @@ function platformaTekrar(x, postlar, now, env = process.env, { cagiris: cg = "",
   return h ? `platformada ${h}` : "";
 }
 
-module.exports = { HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, platformaTekrar, clean, adi };
+module.exports = { HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, ICMAL, platformaTekrar, clean, adi };

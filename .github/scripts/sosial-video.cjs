@@ -1028,13 +1028,15 @@ function networks(env = process.env) {
   };
   if (env.VIDEO_FACEBOOK !== "0") list.push({ name: "facebook", token: env.FB_PAGE_TOKEN,
     async prepare(f, log) { await pageToken(f, log, this); return true; },
-    // Səhifənin öz son videoları (platformaTekrar): Reels və adi səhifə videoları — [{ t (ms), metn }]. Oxunmasa xəta.
+    // Səhifənin öz son postları (platformaTekrar): Reels, adi səhifə videoları və lentin postları — şəkilli post, son dəqiqə kartı (2026-12-02,
+    // Paşinyan: video və şəkilli postlar bir-birini görmürdü) — [{ t (ms), metn }]. Oxunmasa xəta.
     async sonlar(f) {
       const out = [];
-      for (const e of ["video_reels", "videos"]) {
-        const r = await f(`${root}${page}/${e}?fields=description,created_time&limit=25&access_token=${encodeURIComponent(this.token)}`, { signal: AbortSignal.timeout(15000) }).then(json).catch(e2 => ({ error: { message: String(e2?.message || e2) } }));
-        if (!Array.isArray(r?.data)) throw new Error(`${e}: ${JSON.stringify(r?.error?.message || r).slice(0, 160)}`);
-        for (const v of r.data) out.push({ t: Date.parse(v.created_time), metn: String(v.description || "") });
+      for (const [e, sahe] of [["video_reels", "description"], ["videos", "description"], ["posts", "message"]]) {
+        const r = await f(`${root}${page}/${e}?fields=${sahe},created_time${e === "posts" ? ",attachments{description}" : ""}&limit=25&access_token=${encodeURIComponent(this.token)}`, { signal: AbortSignal.timeout(15000) }).then(json).catch(e2 => ({ error: { message: String(e2?.message || e2) } }));
+        // Lentin postları alınmasa videolarla davam edilir (əvvəlki yoxlama); videolar alınmasa xəta.
+        if (!Array.isArray(r?.data)) { if (e === "posts") continue; throw new Error(`${e}: ${JSON.stringify(r?.error?.message || r).slice(0, 160)}`); }
+        for (const v of r.data) out.push({ t: Date.parse(v.created_time), metn: [v[sahe], v.attachments?.data?.[0]?.description].filter(Boolean).join("\n") });
       }
       return out;
     },
