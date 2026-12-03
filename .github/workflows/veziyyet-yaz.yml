@@ -53,8 +53,10 @@ jobs:
           case "$BUDAQ" in *-veziyyet) ;; *) echo "::error::Vəziyyət budağı «-veziyyet» ilə bitməlidir: $BUDAQ"; exit 1 ;; esac
           node .github/scripts/veziyyet.cjs yoxla "$AD" paket "$BUDAQ" || exit 0
           # Tarixçəsiz commit (git plumbing): iş qovluğuna və main-ə toxunmur, checkout-un açarı ilə yalnız bu budağa.
+          # «if», «[ -f ] &&» yox (2026-12-03): $AD.prev.json adətən yoxdur — «&&» dövrənin sonunda 1 qaytarırdı, pipefail və GitHub-un
+          # «bash -e»-si addımı mesajsız dayandırırdı (social, izle, tiktok-un heç biri yazılmırdı). Test: tests/veziyyet.test.cjs.
           tree="$(for f in "$AD.json" "$AD.prev.json"; do
-            [ -f "paket/$f" ] && printf '100644 blob %s\t%s\n' "$(git hash-object -w "paket/$f")" "$f"
+            if [ -f "paket/$f" ]; then printf '100644 blob %s\t%s\n' "$(git hash-object -w "paket/$f")" "$f"; fi
           done | git mktree)"
           commit="$(GIT_AUTHOR_NAME=8ulduz-bot GIT_AUTHOR_EMAIL=bot@8ulduz.az GIT_COMMITTER_NAME=8ulduz-bot GIT_COMMITTER_EMAIL=bot@8ulduz.az \
             git commit-tree "$tree" -m "Vəziyyət: $AD")"

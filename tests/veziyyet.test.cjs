@@ -191,3 +191,26 @@ test("veziyyet: the TikTok state goes whole — the «sonra göndər» queue (sg
   const yeniden = fs.readFileSync(path.join(root, ".github/workflows/video-yeniden.yml"), "utf8");
   assert.ok(yeniden.includes("veziyyet.cjs berpa tiktok .tiktok/state.json tiktok-veziyyet"), "video-yeniden budaqdan bərpa edir");
 });
+
+// «Yoxla və yaz» addımı GitHub-dakı kimi «bash -e» ilə (2026-12-03, #653-dən sonra: social, izle, tiktok-un yazan işi «exit code 1» ilə
+// mesajsız düşürdü — $AD.prev.json olmayanda «[ -f ] && printf» dövrənin sonunda 1 qaytarırdı, pipefail + -e addımı dayandırırdı).
+test("veziyyet-yaz.yml: the write step runs under bash -e like on GitHub — the branch is written with and without the previous copy", () => {
+  const wf = fs.readFileSync(path.join(root, ".github/workflows/veziyyet-yaz.yml"), "utf8");
+  const i = wf.indexOf("- name: Yoxla və yaz"), setirler = wf.slice(wf.indexOf("run: |\n", i) + 7).split("\n");
+  const ic = setirler[0].match(/^ */)[0].length, skript = [];
+  for (const l of setirler) { if (l.trim() && l.match(/^ */)[0].length < ic) break; skript.push(l.slice(ic)); }
+  const list = n => ({ telegram: Object.fromEntries(Array.from({ length: n }, (_, k) => [`id${k}`, 1])) });
+  for (const prev of [false, true]) {
+    const { d, work } = repo();
+    fs.mkdirSync(path.join(work, ".github/scripts"), { recursive: true });
+    fs.copyFileSync(path.join(root, ".github/scripts/veziyyet.cjs"), path.join(work, ".github/scripts/veziyyet.cjs"));
+    fs.mkdirSync(path.join(work, "paket"));
+    fs.writeFileSync(path.join(work, "paket", "social.json"), JSON.stringify(V.paket(list(12), "tg", "social")));
+    if (prev) fs.writeFileSync(path.join(work, "paket", "social.prev.json"), JSON.stringify(V.paket(list(11), "tg", "social")));
+    const out = execFileSync("bash", ["-e", "-c", skript.join("\n")], { cwd: work, encoding: "utf8", env: { ...process.env, AD: "social", BUDAQ: "social-veziyyet" } });
+    assert.match(out, /veziyyet social: social-veziyyet budağına yazıldı/);
+    const fayllar = execFileSync("git", ["ls-tree", "--name-only", "social-veziyyet"], { cwd: path.join(d, "origin.git"), encoding: "utf8" }).trim().split("\n");
+    assert.deepEqual(fayllar, prev ? ["social.json", "social.prev.json"] : ["social.json"]);
+    fs.rmSync(d, { recursive: true, force: true });
+  }
+});
