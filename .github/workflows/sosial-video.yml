@@ -77,6 +77,7 @@ on:
       - .github/scripts/video-qoruyucu.cjs
       - .github/scripts/video-blok.cjs
       - .github/scripts/paylasim-nezaret.cjs
+      - .github/scripts/saglamliq.cjs
       - .github/scripts/youtube.cjs
       - .github/scripts/video-tekrar.cjs
       - .github/scripts/video-sonra.cjs
@@ -150,6 +151,7 @@ jobs:
             .github/scripts/sosial-video.cjs
             .github/scripts/video-blok.cjs
             .github/scripts/paylasim-nezaret.cjs
+            .github/scripts/saglamliq.cjs
             .github/scripts/youtube.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-sonra.cjs
