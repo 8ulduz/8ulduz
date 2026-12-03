@@ -486,10 +486,19 @@ async function ssenari(a, page, { env = process.env, fetch: f = globalThis.fetch
     const yad = dil().re?.yadHerf;
     const tYox = t => (yad?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy({ ...a, summary: t }) ? "saytın qaydasından keçmir" : "");
     const menbe = seqmentler.map(h => h.m).join(" ");
-    const tr = await VY.tercumeYoxla(j?.tercume, seqmentler, { dovre: t => dilDovresi(clean(a.title), dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
+    const trYoxla = arr => VY.tercumeYoxla(arr, seqmentler, { dovre: t => dilDovresi(clean(a.title), dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
       kecirmi: t => { const q = dilQapi(clean(a.title), dilLatin(t), menbe); return !q || (q.kecir === true && !q.xeta); } });
+    const tr = await trYoxla(j?.tercume);
     if (tr.yox) { log(`video: ${tr.yox} — başqa xəbər`); return { uygun: false, sebeb: tr.yox }; }
-    tercume = { dil: yaziDil, seqmentler: tr.seqmentler, ehate: tr.ehate };
+    // Tərcümənin mənası (VY.tercumeMena; koordinator, 2026-12-02 — sahibin qaydası «Axıra qədər bütün tərcümə verilməlidir ki, mənası olsun
+    // videonun», 2026-12-01): 2026-12-03-ə qədər yalnız X, dünya və hesab yolunda idi (docs/sahib-video-qaydalari.md №6). Sətirlər redaktor
+    // sorğusundan keçir, səhvi bir dəfə yenidən tərcümə olunur, ikinci dəfə də keçməsə video yoxdur. Başlıq sayt xəbərinindir — dəyişmir.
+    // Gemini cavab vermirsə (gec) mətn yoxdur — bu dövrədə video hazırlanmır, növbəti dövrədə yenidən (çağıranın «Gemini mətni yoxdur» yolu).
+    const mn = await VY.tercumeMena(tr, seqmentler, { title: clean(a.title), kod: yaziDil, env, fetch: f, log: x => log(`video: ${x}`), gemini, yoxla: trYoxla,
+      basliqYoxla: () => "sayt xəbərinin başlığı bu yoxlamada dəyişmir" });
+    if (mn.gec) { log(`video: ${mn.gec} — növbəti dövrədə`); return null; }
+    if (mn.yox) { log(`video: ${mn.yox} — başqa xəbər`); return { uygun: false, sebeb: mn.yox }; }
+    tercume = { dil: yaziDil, seqmentler: mn.seqmentler, ehate: mn.ehate };
   }
   const etiket = hashtags(j?.etiket), qisa = qisaDilli(j?.qisa, src, env, { title: clean(a.title), text, log });
   return { text, axtar: queries(j?.axtar), yer: places(j?.yer), uygun: true, ...(tercume ? { tercume } : {}), ...(etiket.length && !policy({ ...a, summary: etiket.join(" ") }) ? { etiket } : {}),
