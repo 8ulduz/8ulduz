@@ -311,6 +311,7 @@ jobs:
             .github/scripts/gemini-say.cjs
             .github/scripts/video-durum.cjs
             .github/scripts/video-sonra.cjs
+            .github/scripts/video-qoruyucu.cjs
             .github/scripts/video-x-isti.cjs
             .github/x-isti-hesablar.json
             .github/scripts/video-turkiye.cjs
