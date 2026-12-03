@@ -115,7 +115,9 @@
    "m": "elm",
    "c": "Praqada yemək və içkilərin masaya qatarla çatdırıldığı restoran.",
    "movzu": "yemek",
-   "dur": 60.1
+   "dur": 60.1,
+   "tekrar": "2026-12-03T05:30:00Z",
+   "tekrarQeyd": "02.12-də hazırlandı, «Videonu yoxla» 60 s həddi ilə düşdü (iş 46812110211, 63,4 s), növbədən itdi — koordinatorun qərarı ilə yenidən (2026-12-03)"
   },
   {
    "id": "2127704271181455542",
@@ -127,7 +129,9 @@
    "m": "yemek",
    "c": "Laminat parketin təmir prosesi və tətbiq olunan üsullar.",
    "movzu": "temir",
-   "dur": 60.5
+   "dur": 60.5,
+   "tekrar": "2026-12-03T05:30:00Z",
+   "tekrarQeyd": "02.12-də hazırlandı, «Videonu yoxla» 60 s həddi ilə düşdü (iş 46823817406, 63,8 s), növbədən itdi — koordinatorun qərarı ilə yenidən (2026-12-03)"
   },
   {
    "id": "2127738985334337857",
@@ -139,7 +143,9 @@
    "m": "maraqli",
    "c": "Smartfon ekranının mikroskop altında necə göründüyü maraqlı kadrlarda əks olunub.",
    "movzu": "texnika",
-   "dur": 60.5
+   "dur": 60.5,
+   "tekrar": "2026-12-03T05:30:00Z",
+   "tekrarQeyd": "02.12-də hazırlandı, «Videonu yoxla» 60 s həddi ilə düşdü (iş 46825019561, 63,9 s), növbədən itdi — koordinatorun qərarı ilə yenidən (2026-12-03)"
   },
   {
    "id": "2127734469616418995",
@@ -165,7 +171,9 @@
    "c": "Ağ-qara pişik hündür divara dəfələrlə dırmaşmağa çalışır və sonunda divarın üstünə çıxır.",
    "movzu": "heyvan",
    "dur": 97.7,
-   "qeyd": "Saytdakı başlıq qeyri-müəyyən idi — izah kadrlardan yazılıb; nəticə ~89-cu saniyədədir."
+   "qeyd": "Saytdakı başlıq qeyri-müəyyən idi — izah kadrlardan yazılıb; nəticə ~89-cu saniyədədir.",
+   "tekrar": "2026-12-03T05:30:00Z",
+   "tekrarQeyd": "02.12-də hazırlandı, «Videonu yoxla» 60 s həddi ilə düşdü (iş 46821294593, 101,1 s), növbədən itdi — koordinatorun qərarı ilə yenidən (2026-12-03)"
   },
   {
    "id": "2127724137548329003",
@@ -179,7 +187,9 @@
    "movzu": "usta",
    "dur": 103.1,
    "tr": false,
-   "qeyd": "Türkiyə mövzusu deyil — usta özbəkdir (türk hesabı paylaşıb)."
+   "qeyd": "Türkiyə mövzusu deyil — usta özbəkdir (türk hesabı paylaşıb).",
+   "tekrar": "2026-12-03T05:30:00Z",
+   "tekrarQeyd": "02.12-də hazırlandı, «Videonu yoxla» 60 s həddi ilə düşdü (iş 46833557616, 106,5 s), növbədən itdi — koordinatorun qərarı ilə yenidən (2026-12-03)"
   },
   {
    "id": "2127477400355422401",

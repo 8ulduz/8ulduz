@@ -781,12 +781,13 @@ async function xSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla
   try { x = await hazirla({ now, state, env, fetch: f, policy, dir, log, evvelRedd: evvelReddOf(state, now, env), ...(yalniz ? { yalniz } : {}), ...(sahib ? { sahib } : {}) }); }
   catch (e) { log(`::warning::X videosu alınmadı — ${String(e?.message || e).slice(0, 300)}`); return null; }
   if (!x) return null;
-  const out = { ...x, link: X_URL, url: X_URL };
+  // Sahibin elementi (növbədən və ya əl ilə — xHazirla out.sahib): xeber.json sahibId daşıyır; paylas uğurlu olanda növbədə «getdi» (s: 1).
+  // Seçimdə yalnız p (paylaşılır): iş montajda və ya yoxlamada düşsə element növbədən itmir (koordinator, 2026-12-03).
+  const sid = sahib ? String(sahib.id) : x.sahib ? String(x.sahib) : "";
+  const out = { ...x, link: X_URL, url: X_URL, ...(sid ? { sahibId: sid } : {}) };
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(out, null, 1));
   if (post) { const t = Math.floor(now / 1000); state.v[out.id] = t; state._last = t; (state.xv ||= {})[out.id] = t; if (out.movzu) (state.xm ||= {})[out.movzu] = t;
-    // Sahibin elementi əl ilə getdisə də (xHazirla out.sahib) növbədə «getdi» olur — ikinci dəfə növbədən getməsin.
-    const sid = sahib ? String(sahib.id) : out.sahib ? String(out.sahib) : "";
-    if (sid) { const sm = sahib || VD.sahibOxu().find(s => String(s.id) === sid) || {}; (state.sq ||= {})[sid] = { ...(state.sq[sid] || {}), s: 1, t, movzu: String(sm.movzu || "") }; } }
+    if (sid) { const sm = sahib || VD.sahibOxu().find(s => String(s.id) === sid) || {}; (state.sq ||= {})[sid] = { ...VD.sahibGiris(state, sid), p: t, t, movzu: String(sm.movzu || ""), ...(env.GITHUB_RUN_ID ? { run: String(env.GITHUB_RUN_ID) } : {}) }; } }
   log(`X videosu: seçildi — ${out.title} (${out.sourceUrl})`);
   output("hazir", "1");
   output("tur", "x");
@@ -803,6 +804,13 @@ const sahibMaxS = () => Number(VX.SAHIB_MAX_S) || Number(VX.MAX_S) || 59;
 const SAHIB_SEBEB = /X videosu: (ötürülür|indi yoxlanmır|əl ilə seçim|fayl alınmadı)|::warning::X videosu/, SAHIB_SEBEB_UMUMI = /X videosu: (bu dövrədə|bu dövrənin)/;
 async function sahibSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla = VD.xHazirla, novbe = VD.sahibNovbe }) {
   if (env.SAHIB_NOVBE === "0") return null;
+  // Seçilib paylaşılmayan element (p, SAHIB_GEDIR_DEQ keçib, s yoxdur): iş montajda, yoxlamada və ya paylaşımda düşüb — uğursuz cəhd,
+  // jurnala ::warning:: ilə (səssiz itmir); p silinir ki, bir də sayılmasın.
+  if (post) for (const [id, e] of Object.entries(state.sq || {})) {
+    if (!(Number(e?.p) > 0) || e.s || now / 1000 - Number(e.p) < VD.SAHIB_GEDIR_DEQ * 60) continue;
+    sahibXeta(state, id, `iş ${e.run || "?"} seçdi, amma paylaşmadan bitdi (montaj, yoxlama və ya paylaşım)`, now, log);
+    state.sq[id].p = 0;
+  }
   const n = novbe(state, now, { maxS: sahibMaxS() });
   if (!n.item) { if (n.sebeb) log(`video: sahibin növbəsi — ${n.sebeb}`); return null; }
   const it = n.item, setir = [];
@@ -1746,6 +1754,8 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   if (sq && res.posted.length) (state.sx ||= {})[x.id] = { t, grup: sq.grup, qol: sq.qol, dil: sq.dil || "", tur: x.tur || "xeber", title: x.title, ids, ...(xa ? { a: xa } : {}), ...(x.movzu ? { m: x.movzu } : {}), ...(x.istiqamet ? { ist: x.istiqamet } : {}),
     dur: Number(meta.duration) || 0, orijinal: Boolean(meta.orijinal_ses), ...(meta.qisaKlip ? { qisa: true } : {}) };
   if (x.qaynar && res.posted.length) (state.qv ||= {})[x.id] = { t, ilk: x.qaynar.ilk, siqnal: x.qaynar.siqnal, say: x.qaynar.say, title: x.title, nets: res.posted };
+  // Sahibin elementi növbədə yalnız indi «getdi» olur: FB və ya IG-yə getdi (koordinator, 2026-12-03 — seçimdə s: 1 yazılırdı, düşən iş elementi itirirdi).
+  if (x.sahibId && res.posted.length) { const sid = String(x.sahibId); (state.sq ||= {})[sid] = { ...VD.sahibGiris(state, sid), s: 1, p: 0, t, nets: res.posted.join("+") }; }
   // Hadisənin izi (hadiseTekrar): gedən hər video (hava xaric), HADISE_H saat.
   if (res.posted.length && x.tur !== "hava") (state.hd ||= {})[x.id] = { t, title: S.clean(x.title).slice(0, 160), ...hadiseIzi(x) };
   if (x.tur === "hava") { const d =/^\d{4}-\d{2}-\d{2}$/.test(String(x.gun || "")) ? x.gun : bakuClock(now).day; (state.hava ||= {})[d] = state.hava[d] || t; return res; }

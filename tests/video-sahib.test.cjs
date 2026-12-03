@@ -137,12 +137,12 @@ test("sahib queue: in the automatic pick the item takes the world/X place after 
   assert.equal(calls[0], ilk.id, logs.join(" | "));
   assert.equal(state.sq[ilk.id].n, 1);
   assert.ok(logs.some(s => s.startsWith(`::warning::sahibin növbəsi: ${ilk.id} — alınmadı (1/3), 60 dəq sonra yenidən: X videosu: ötürülür (kadr: yad örtük təmizlənmir)`)), logs.join(" | "));
-  // Uğur: element seçildi (sq.s), mövzusu yadda qalır.
+  // Uğur: element seçildi — «paylaşılır» (sq.p; «getdi» — sq.s — yalnız paylas uğurlu olanda, 2026-12-03), mövzusu yadda qalır.
   state = SV.readState("/yoxdur", NOW); calls.length = 0;
   const out = { id: VD.xId(ilk.id), tur: "x", title: "Polis dronu", text: "Polis dronu.", sahib: ilk.id, menbeVideo: { file: "x.mp4" } };
   x = await SV.sec({ articles: [], env, now: NOW, state, dir, log: () => {}, xvideo: xvideo(out), kanal: async () => null, hesab: async () => null, dunya: yox("dünya"), maraqli: async () => null });
   assert.equal(x.sahib, ilk.id);
-  assert.deepEqual([state.sq[ilk.id].s, state.sq[ilk.id].movzu], [1, ilk.movzu]);
+  assert.deepEqual([state.sq[ilk.id].s, state.sq[ilk.id].p, state.sq[ilk.id].movzu], [undefined, Math.floor(NOW / 1000), ilk.movzu]);
   assert.ok(state.xv[VD.xId(ilk.id)]);
   // Söndürülüb: SAHIB_NOVBE=0.
   state = SV.readState("/yoxdur", NOW); calls.length = 0;
@@ -322,13 +322,13 @@ test("manual X pick of an owner's item: taken from .github/video-sahib.json when
   logs.length = 0;
   assert.equal(await run("2127477400355422401", { VIDEO_PAYLAS: "0" }, []), null);
   assert.ok(logs.some(s => /siyahıda \(data\/reels\.json, isti hesablar\) yoxdur/.test(s)), logs.join(" | "));
-  // Əl ilə paylaşılan sahib elementi növbədə «getdi» olur (sq.s, faylın mövzusu ilə) — növbədən ikinci dəfə getmir.
+  // Əl ilə seçilən sahib elementi növbədə «paylaşılır» olur (sq.p, faylın mövzusu ilə; «getdi» — paylas uğurlu olanda) — növbədən ikinci dəfə getmir.
   const ilk = VD.sahibOxu()[0], st = SV.readState("/yoxdur", NOW);
   const out = { id: VD.xId(ilk.id), tur: "x", title: "Polis dronu", text: "Polis dronu.", sahib: ilk.id, menbeVideo: { file: "x.mp4" } };
   const env = { VIDEO_ACAR: "1", VIDEO_TUR: "x", VIDEO_XEBER: ilk.id };
   const y = await SV.sec({ articles: [], env, now: NOW, state: st, dir, log: () => {}, xvideo: async a => (a.yalniz === ilk.id ? out : null) });
   assert.equal(y?.sahib, ilk.id);
-  assert.deepEqual([st.sq[ilk.id].s, st.sq[ilk.id].movzu], [1, ilk.movzu]);
+  assert.deepEqual([st.sq[ilk.id].p, st.sq[ilk.id].movzu], [Math.floor(NOW / 1000), ilk.movzu]);
   assert.equal(VD.sahibNovbe(st, NOW + 3600e3, { maxS: 116 }).item?.id === ilk.id, false);
 });
 

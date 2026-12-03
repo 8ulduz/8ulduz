@@ -856,22 +856,35 @@ const xYalniz = s => (String(s || "").match(/status\/(\d{5,25})/) || String(s ||
 // ::warning:: səbəbi ilə — səssiz atılmır). Klip montajın bütöv göstərə bildiyindən (maxS) uzundursa gözləyir: epizod sonadək göstərilməlidir.
 const SAHIB = path.join(__dirname, "..", "video-sahib.json");
 const SAHIB_CEHD = 3, SAHIB_ARA_DEQ = 60;
+// «Getdi» yalnız uğurlu paylaşımdan sonra (koordinator, 2026-12-03 — 02.12-də 5 element seçimdə s: 1 aldı, «Videonu yoxla» müddətə görə
+// düşdü, element növbədən itdi): seçim p (paylaşılır) yazır, paylas FB/IG-dən biri gedəndə s: 1. SAHIB_GEDIR_DEQ ərzində p olan element
+// gözləyir (iş montajda/paylaşımda, növbəti seçən onu ikinci dəfə götürməsin); vaxt keçib s yoxdursa iş paylaşmadan bitib — uğursuz cəhd.
+const SAHIB_GEDIR_DEQ = 100;
+// Elementin növbədəki qeydi. Siyahıdakı «tekrar» (ISO vaxt) ondan köhnə qeydi sıfırlayır — itən və ya rədd olunan element koordinatorun
+// qərarı ilə növbəyə qayıdır ({ tk }: sıfırlanma anı; sonrakı yazılar onu saxlayır).
+function sahibGiris(state, id, items = null) {
+  const e = state?.sq?.[id] || {};
+  const it = (items || sahibOxu()).find(s => String(s.id) === String(id)), tk = Math.floor(Date.parse(it?.tekrar || "") / 1000);
+  return tk > 0 && !(Number(e.tk) >= tk) && (Object.keys(e).length ? Number(e.t) < tk : true) ? { tk } : e;
+}
 const bakuGun = now => new Date(now + 4 * 3600e3).toISOString().slice(0, 10);
 function sahibOxu(file = SAHIB) {
   try { const j = JSON.parse(fs.readFileSync(file, "utf8")); return (Array.isArray(j?.items) ? j.items : []).filter(x => x && /^\d{5,25}$/.test(String(x.id || ""))); } catch { return []; }
 }
 // Növbəti element → { item, qalan, sebeb } (item yoxdursa sebeb: niyə). maxS — montajın bütöv göstərdiyi ən uzun klip (s).
 function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59 } = {}) {
-  const sq = state?.sq || {}, sec = now / 1000, gun = bakuGun(now);
-  const getdi = it => Boolean(sq[it.id]?.s || state?.xv?.[xId(it.id)]);
-  const redd = it => Number(sq[it.id]?.n) >= SAHIB_CEHD;
+  const sq = state?.sq || {}, sec = now / 1000, gun = bakuGun(now), giris = it => sahibGiris(state, it.id, items);
+  // Növbədə qeydi olan element yalnız s ilə «getdi»dir (seçim xv-ni də yazır — o, paylaşım deyil); qeydi yoxdursa — əvvəlki kimi xv.
+  const getdi = it => { const e = giris(it); return e.tk || Object.keys(e).length ? Boolean(e.s) : Boolean(state?.xv?.[xId(it.id)]); };
+  const redd = it => Number(giris(it).n) >= SAHIB_CEHD;
   const acik = items.filter(it => !getdi(it) && !redd(it));
   if (!acik.length) return { item: null, qalan: 0, sebeb: "" };
-  const son = Object.entries(sq).filter(([, e]) => e?.s).sort((a, b) => b[1].t - a[1].t)[0];
+  const son = Object.keys(sq).map(id => [id, sahibGiris(state, id, items)]).filter(([, e]) => e?.s || e?.p).sort((a, b) => Math.max(b[1].t, b[1].p || 0) - Math.max(a[1].t, a[1].p || 0))[0];
   const sonMovzu = son ? String(son[1].movzu || "") : "";
   const sebebler = [];
   for (const it of acik) {
-    const e = sq[it.id] || {};
+    const e = giris(it);
+    if (Number(e.p) > 0 && sec - Number(e.p) < SAHIB_GEDIR_DEQ * 60) { sebebler.push(`${it.id}: ${Math.round((sec - e.p) / 60)} dəq əvvəl seçilib — paylaşılır`); continue; }
     // dayan: element növbədə qalır, sınanmır (koordinator, 2026-12-01 — Muş: azyaşlı qapısı 0,47/0,45, sahibin cavabı gözlənilir).
     if (it.dayan) { sebebler.push(`${it.id}: dayandırılıb — ${it.dayan}`); continue; }
     if (Number(it.dur) > maxS) { sebebler.push(`${it.id}: klip ${it.dur} s — montaj bütöv ${maxS} s göstərir`); continue; }
@@ -887,7 +900,7 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59 } = {}) {
 // artır. Qaytarır: son cəhd idimi.
 const SAHIB_GEC = /Gemini|GEMINI|kvota|limit|fayl alınmadı|indi yoxlanmır|bu dövrənin|TimeoutError|ENOTFOUND|ECONNRESET/;
 function sahibRedd(state, id, sebeb, now, { tr = false, gec = SAHIB_GEC.test(String(sebeb || "")) } = {}) {
-  const sq = (state.sq ||= {}), e = sq[id] || {}, t = Math.floor(now / 1000);
+  const sq = (state.sq ||= {}), e = sahibGiris(state, id), t = Math.floor(now / 1000);
   if (tr) { sq[id] = { ...e, tr: bakuGun(now), t }; return false; }
   if (gec) { sq[id] = { ...e, gec: String(sebeb || "").slice(0, 240), t }; return false; }
   sq[id] = { ...e, n: (Number(e.n) || 0) + 1, t, sebeb: String(sebeb || "").slice(0, 240) };
@@ -1016,4 +1029,4 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
 }
 
 module.exports = { FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
-  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, SAHIB, SAHIB_CEHD, SAHIB_ARA_DEQ, SAHIB_GEC, sahibOxu, sahibNovbe, sahibRedd, sahibReels, paritet, oxunussuz, kadrCumleYoxla, elaveYer, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS, xIlkCumle, xKesilir, X_BASLIQ_MAX, xSayPromptOf, X_SAY_PROMPT };
+  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, SAHIB, SAHIB_CEHD, SAHIB_ARA_DEQ, SAHIB_GEC, SAHIB_GEDIR_DEQ, sahibOxu, sahibGiris, sahibNovbe, sahibRedd, sahibReels, paritet, oxunussuz, kadrCumleYoxla, elaveYer, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS, xIlkCumle, xKesilir, X_BASLIQ_MAX, xSayPromptOf, X_SAY_PROMPT };

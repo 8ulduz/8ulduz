@@ -2346,6 +2346,14 @@ z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli 
 
 **Dayandırılan seçən** (koordinator, 2026-12-03). Seçən iş «Xəbər seç» addımında dayandırılıbsa və ya düşübsə, heç nə paylaşmayıb: «Paylaş» seçimin uğurundan asılıdır. «Seçimi saxla» isə əvvəlki vəziyyət faylını saxlayır. Onu gözləyən iş keşdə seçənin vəziyyətini tapmasa belə seçir (`video-durum.cjs secenDusdu`); jurnalda «seçən iş … seçim addımında dayandırılıb, heç nə paylaşmayıb» sətri olur. 03.12-də sahib ilişən 47025898539-u 04:27-də dayandırdı, gözləyən 47032071331 isə «vəziyyəti yoxdur» deyib heç nə etmədi — səhər dövrəsi itdi. Seçən seçibsə (addım uğurlu) köhnə qoruyucu qalır: vəziyyət onunku deyilsə gözləyən heç nə etmir.
 
+**Sahibin növbəsi: «getdi» yalnız paylaşımdan sonra** (koordinator, 2026-12-03). 02.12-də 5 element seçimdə «getdi» (`sq.s`) yazıldı. Bunlar Praqa, Laminat, Mikroskop, Pişik və Bacadır, hamısı 63–106 s-lik bütöv klipdir. «Videonu yoxla» 60 s həddi ilə onları saxladı, elementlər növbədən itdi, xəbərdarlıq da çıxmadı.
+- **Seçim.** `p` (paylaşılır, iş nömrəsi ilə) yazılır. `xeber.json` `sahibId` daşıyır.
+- **Uğurlu paylaşım.** `paylas` Facebook və ya Instagram-a göndərəndə element `s: 1` olur.
+- **Gözləmə.** `p` olan element `SAHIB_GEDIR_DEQ` (100 dəq) gözləyir, çünki iş hələ montajda və ya paylaşımda ola bilər.
+- **Uğursuz cəhd.** Vaxt keçib `s` yoxdursa, bu uğursuz cəhd sayılır. Jurnala «::warning::sahibin növbəsi: … iş … seçdi, amma paylaşmadan bitdi» yazılır.
+- **Növbəyə qaytarma.** `video-sahib.json` elementindəki `tekrar` (ISO vaxt) ondan köhnə qeydi sıfırlayır. İtən 5 element bununla qaytarıldı.
+- **Müddət.** «Videonu yoxla» bütöv klipə (`video.json tam: true`) 120 s-ə qədər, göstərilən hissəyə `SAHIB_MAX_S` (116 s) qədər icazə verir. Qalan videolar üçün hədd 60 s-dir. Bu hissə #613-ün eynisidir.
+
 ### Gemini qənaəti (koordinator, 2026-11-30; sahib: «Instagrama çalış 4 video getsin saatda»)
 
 Hədəf gündə 64 videodur (08:00–24:00). Əsas modelin pulsuz payı isə gündə 500 sorğudur.
