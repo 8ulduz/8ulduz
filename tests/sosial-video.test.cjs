@@ -537,7 +537,12 @@ test("sosial-video: the news job starts the video workflow every 3 minutes (2026
 test("sosial-video.yml: separate, read-only workflow; secrets only in the posting step; PR runs render a sample and never post", () => {
   const wf = read(".github/workflows/sosial-video.yml");
   assert.match(wf, /^permissions:\n  contents: read$/m);
-  assert.ok(!/contents: write|git push|pages: write/.test(wf), "repoya və sayta yazmır");
+  // Yeganə istisna (2026-12-03 auditi, boşluq 6): TikTok çağırışı — tiktok.yml-in sirrsiz «veziyyet» işi token zəncirini şifrəli paket kimi
+  // yalnız «tiktok-veziyyet» budağına yazır; icazəni çağıran iş verir. Video işi və digərləri yalnız oxuyur, git push yoxdur.
+  const jobs = wf.slice(wf.indexOf("\njobs:\n")).split(/\n  (?=[a-z_-]+:\n)/).slice(1);
+  const yazan = jobs.filter(j => /contents: write/.test(j));
+  assert.ok(yazan.length === 1 && /^tiktok:\n/.test(yazan[0]) && yazan[0].includes("uses: ./.github/workflows/tiktok.yml"), "yalnız TikTok çağırışı");
+  assert.ok(!/git push|pages: write/.test(wf), "repoya və sayta yazmır");
   // Açar: «Paylaş» addımında; seçimdə əvvəl yalnız var/yox (VIDEO_ACAR). 2026-11-27-dən seçim addımı açarın özünü də alır — Instagram
   // Business Discovery (kanal videoları, video-kanal.cjs) bizim açarsız işləmir; PR-da (nümunə) verilmir, başqa heç bir addıma getmir.
   assert.equal(wf.match(/secrets\.FB_PAGE_TOKEN/g).length, 3, "açar: VIDEO_ACAR (var/yox), «Xəbər seç» (Business Discovery) və «Paylaş»");

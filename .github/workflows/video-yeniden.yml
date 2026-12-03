@@ -119,6 +119,7 @@ jobs:
           fetch-depth: 1
           sparse-checkout: |
             .github/scripts/tiktok.cjs
+            .github/scripts/veziyyet.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-dil.cjs
             .github/video-dil/
@@ -134,6 +135,12 @@ jobs:
           path: .tiktok
           key: tiktok-state-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: tiktok-state-
+      - name: Token və paylaşılanlar (budaq)
+        continue-on-error: true
+        env:
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          ACAR_ENV: TIKTOK_CLIENT_SECRET
+        run: node .github/scripts/veziyyet.cjs berpa tiktok .tiktok/state.json tiktok-veziyyet
       - name: Videonu al (iş ${{ inputs.run_id }})
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
         with:
@@ -163,3 +170,31 @@ jobs:
         with:
           path: .tiktok
           key: tiktok-state-${{ github.run_id }}-${{ github.run_attempt }}
+      # Token zənciri «tiktok-veziyyet» budağına da (tiktok.yml ilə eyni; 2026-12-03 auditi, boşluq 6).
+      - name: Tokenin paketi (şifrəli)
+        if: ${{ always() && hashFiles('.tiktok/state.json') != '' }}
+        continue-on-error: true
+        env:
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          ACAR_ENV: TIKTOK_CLIENT_SECRET
+        run: node .github/scripts/veziyyet.cjs ixrac tiktok .tiktok/state.json veziyyet-out tiktok-veziyyet
+      - name: Paketi ötür
+        if: ${{ always() && hashFiles('veziyyet-out/tiktok.json') != '' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: veziyyet-tiktok
+          path: veziyyet-out/tiktok.json
+          retention-days: 1
+          overwrite: true
+
+  # Sirrsiz: yalnız «tiktok-veziyyet» budağına (veziyyet-yaz.yml).
+  tiktok-veziyyet:
+    needs: tiktok
+    if: ${{ always() && needs.tiktok.result != 'skipped' }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/veziyyet-yaz.yml
+    with:
+      ad: tiktok
+      budaq: tiktok-veziyyet
