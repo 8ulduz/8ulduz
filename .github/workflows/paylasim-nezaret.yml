@@ -21,6 +21,7 @@ on:
   pull_request:
     paths:
       - .github/scripts/paylasim-nezaret.cjs
+      - .github/scripts/video-xeta.cjs
       - .github/scripts/saglamliq.cjs
       - .github/scripts/video-blok.cjs
       - .github/workflows/paylasim-nezaret.yml
@@ -45,6 +46,7 @@ jobs:
     permissions:
       contents: write
       issues: write
+      actions: read   # video-xeta.cjs: video işlərinin addımları (qapı rəddi / real xəta)
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -92,6 +94,16 @@ jobs:
           # «[sağlamlıq] Video getmir»: Bakı 10–23 arası son video bu qədər dəqiqədən köhnədirsə (boş — 120, 0 — söndür)
           VIDEO_FASILE_DEQ: ${{ vars.VIDEO_FASILE_DEQ }}
         run: node .github/scripts/paylasim-nezaret.cjs yoxla
+      # Video işlərinin uğursuzluqları (video-xeta.cjs; 2026-12-03 auditi, boşluq 10): qırmızı işin hansı addımda düşdüyünə görə qapı rəddi
+      # (nasazlıq deyil) və ya real xəta; son saatda ≥2 real xəta — «[sağlamlıq] Video işlərində xəta», qalmayanda özü bağlanır. İş axınına
+      # toxunmur. Söndürmək: Variables VIDEO_XETA=0.
+      - name: Video xətaları
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VIDEO_XETA: ${{ vars.VIDEO_XETA }}
+        run: node .github/scripts/video-xeta.cjs
       - name: Kadr izlərini saxla
         if: github.event_name != 'pull_request' && hashFiles('.nezaret/iz.json') != ''
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
