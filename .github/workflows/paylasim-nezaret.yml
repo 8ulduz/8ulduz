@@ -21,6 +21,7 @@ on:
   pull_request:
     paths:
       - .github/scripts/paylasim-nezaret.cjs
+      - .github/scripts/saglamliq.cjs
       - .github/scripts/video-blok.cjs
       - .github/workflows/paylasim-nezaret.yml
       - tests/paylasim-nezaret.test.cjs
@@ -88,6 +89,8 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
+          # «[sağlamlıq] Video getmir»: Bakı 10–23 arası son video bu qədər dəqiqədən köhnədirsə (boş — 120, 0 — söndür)
+          VIDEO_FASILE_DEQ: ${{ vars.VIDEO_FASILE_DEQ }}
         run: node .github/scripts/paylasim-nezaret.cjs yoxla
       - name: Kadr izlərini saxla
         if: github.event_name != 'pull_request' && hashFiles('.nezaret/iz.json') != ''
