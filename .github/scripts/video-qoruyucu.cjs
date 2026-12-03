@@ -9,14 +9,18 @@
 //    seçimdən əvvəl bir Graph sorğusu ilə yoxlayır; açar ölübsə seçmir. Limit (#4, #17, #32, #613) və şəbəkə xətası açarın ölümü deyil.
 // 3. Köhnə keş (kohneKes). Seçən vəziyyəti keşdən götürür (sosial-video-<iş>), keşin yaşına baxılmırdı. Seçənin keşi yazılmayıbsa (GitHub
 //    insidenti: «Cache save failed») növbəti seçən köhnə vəziyyətlə seçir: arada gedən videoları bilmir (2026-12-02: hava videosu 4+8 dəfə).
-//    Yeni seçən görür: vəziyyəti son yazan işdən (state.sv) sonra başlamış, uğurla bitmiş, video hazırlamaq qədər uzun (≥ minS) iş var,
-//    onun nəticəsi (video-durum fərqi) birləşdirilməyib və o, yeniS saniyədən təzədir → seçmir; xəbər axınının döngüsü az sonra yenə
-//    başladır. yeniS-dən köhnə iş artıq gözlənilmir (keşi heç gəlməyəcək): seçim fərqlər və platformanın öz siyahısı ilə davam edir.
+//    Sübut müsbətdir (koordinator, 2026-12-03: «fərqi birləşdirilməyib» şərti işləmir — 24 saatda uğurlu ≥5 dəq 119 işdən 82-si fərq
+//    artefaktı yükləməmişdi, hər birindən sonra seçim 30 dəqiqə dayanardı): vəziyyəti son yazan işdən (state.sv) sonra başlamış, bitmiş iş
+//    var, onun «Seçimi saxla» addımı uğurla işləyib, amma keşi (sosial-video-<iş>-*) YOXDUR — yəni seçən öz vəziyyətini yazmayıb.
+//    Ölçü (02.12 08:00 – 03.12 08:00, uzun uğurlu 118 iş): «saxla uğurlu, keş var» 78, «saxla ötürülüb, keş yox» 40 (seçən deyildi),
+//    «saxla uğurlu, keş yox» 0 — adi gündə yalnış həyəcan yoxdur. Belə iş tapılarsa seçən seçmir; xəbər axınının döngüsü az sonra yenə
+//    başladır. Bitəndən 2 dəqiqə keçməyibsə (keş siyahısı bir an gecikə bilər) və yeniS-dən köhnədirsə (keşi heç gəlməyəcək — seçim
+//    fərqlər və platformanın öz siyahısı ilə davam edir) iş sayılmır. Sorğu: namizəd iş başına 2 (addımlar, keş), adətən 0–2 namizəd.
 "use strict";
 
 const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== "" ? Number(v) : d);
 const FIRLANMA = { pencereS: 900, max: 10 };
-const KOHNE = { yeniS: 1800, minS: 300 };
+const KOHNE = { yeniS: 1800, gecikmeS: 120, maxNamized: 5 };
 
 // runs: GitHub-un iş siyahısı (workflow_runs). PR işləri sayılmır.
 function firlanma(runs, now = Date.now(), { pencereS = FIRLANMA.pencereS, max = FIRLANMA.max } = {}) {
@@ -40,16 +44,29 @@ async function fbAcar(env = process.env, f = globalThis.fetch) {
   } catch (e) { return { hal: "bilinmir", sebeb: `Facebook açarı yoxlanmadı (${String(e?.message || e).slice(0, 120)})` }; }
 }
 
-// state: keşdən gələn vəziyyət (sv — onu son yazan seçən; fr — birləşdirilmiş fərqlərin iş nömrələri). runs: iş siyahısı.
-function kohneKes(state, runs, now = Date.now(), { yeniS = KOHNE.yeniS, minS = KOHNE.minS, me = "" } = {}) {
-  const svT = Number(state?.sv?.t) || 0, fr = state?.fr || {};
-  if (!svT) return { kohne: false };
-  for (const r of runs || []) {
-    if (!r || r.event === "pull_request" || r.status !== "completed" || r.conclusion !== "success" || String(r.id) === String(me)) continue;
-    if (String(r.id) === String(state.sv.run) || fr[r.id]) continue;
+// Namizədlər (testlənir): vəziyyəti son yazan işdən (state.sv) sonra başlamış, bitmiş (istənilən nəticə — seçib sonra qapıda düşən iş də
+// vəziyyəti dəyişib), bitəndən gecikmeS keçmiş və yeniS-dən təzə işlər. state.sv yoxdursa (ilk iş) — heç biri.
+function kohneNamizedler(state, runs, now = Date.now(), { yeniS = KOHNE.yeniS, gecikmeS = KOHNE.gecikmeS, me = "", max = KOHNE.maxNamized } = {}) {
+  const svT = Number(state?.sv?.t) || 0;
+  if (!svT) return [];
+  return (runs || []).filter(r => {
+    if (!r || r.event === "pull_request" || r.status !== "completed" || String(r.id) === String(me) || String(r.id) === String(state.sv.run)) return false;
     const bas = Date.parse(r.run_started_at || r.created_at), son = Date.parse(r.updated_at);
-    if (!(bas > svT * 1000) || son - bas < minS * 1000 || now - son > yeniS * 1000) continue;
-    return { kohne: true, run: String(r.id), sebeb: `keşdəki vəziyyət köhnədir: iş ${r.id} (${new Date(son).toISOString().slice(11, 16)} UTC bitib) vəziyyəti son yazan işdən (${state.sv.run}) sonra işləyib, nəticəsi bu vəziyyətdə yoxdur` };
+    return bas > svT * 1000 && now - son >= gecikmeS * 1000 && now - son <= yeniS * 1000;
+  }).slice(0, max);
+}
+const videoIsi = jobs => (jobs || []).find(j => /^video\b/.test(String(j?.name || "")));   // video-durum.cjs ilə eyni
+// Bir namizədin hökmü: «Seçimi saxla» uğurlu + keşi yox → köhnə. api: video-durum.cjs api (ETag). Sorğu alınmasa — köhnə deyil.
+async function kohneKes(state, runs, { api, now = Date.now(), yeniS, me = "" } = {}) {
+  const VDR = require("./video-durum.cjs");
+  for (const r of kohneNamizedler(state, runs, now, { yeniS, me })) {
+    try {
+      const saxla = (videoIsi((await api(`/actions/runs/${r.id}/jobs?per_page=30`))?.jobs)?.steps || []).find(x => x.name === VDR.ADDIM.saxla);
+      if (saxla?.conclusion !== "success") continue;
+      const kes = await api(`/actions/caches?key=sosial-video-${r.id}-&per_page=5`);
+      if ((kes?.actions_caches || []).length || Number(kes?.total_count) > 0) continue;
+      return { kohne: true, run: String(r.id), sebeb: `keşdəki vəziyyət köhnədir: iş ${r.id} (${String(r.updated_at).slice(11, 16)} UTC bitib) seçimini saxladı, amma keşi yoxdur (yazılmayıb) — vəziyyəti son yazan iş ${state.sv.run}` };
+    } catch { /* sorğu alınmadı: bu namizəd üçün hökm yoxdur */ }
   }
   return { kohne: false };
 }
@@ -58,8 +75,8 @@ async function kohneKesYoxla({ state, env = process.env, fetch: f = globalThis.f
   try {
     const VDR = require("./video-durum.cjs");
     const runs = (await VDR.api(env, f, `/actions/workflows/${VDR.WF}/runs?branch=main&per_page=100`))?.workflow_runs || [];
-    return kohneKes(state, runs, now, { yeniS: num(env.VIDEO_KOHNE_S, KOHNE.yeniS), me: env.GITHUB_RUN_ID });
+    return await kohneKes(state, runs, { api: yol => VDR.api(env, f, yol), now, yeniS: num(env.VIDEO_KOHNE_S, KOHNE.yeniS), me: env.GITHUB_RUN_ID });
   } catch { return { kohne: false }; }
 }
 
-module.exports = { FIRLANMA, KOHNE, firlanma, fbAcar, kohneKes, kohneKesYoxla };
+module.exports = { FIRLANMA, KOHNE, firlanma, fbAcar, kohneNamizedler, kohneKes, kohneKesYoxla };

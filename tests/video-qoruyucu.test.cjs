@@ -49,22 +49,42 @@ test("Facebook açarı: a dead token (OAuth 190) stops selection; rate limits an
   assert.equal((await VQ.fbAcar({}, async () => assert.fail("sorğu yoxdur"))).hal, "yox");
 });
 
-test("köhnə keş: a newer successful selector whose result is not in the restored state blocks selection for 30 minutes", () => {
-  const svT = Math.floor((NOW - 60 * 60e3) / 1000), state = { sv: { run: "100", t: svT }, fr: { 150: 1 } };
+// Köhnə keş (koordinator, 2026-12-03): «fərqi birləşdirilməyib» şərti işləmirdi — 24 saatda uğurlu ≥5 dəq 119 işdən 82-si fərq
+// artefaktı yükləməmişdi. İndi müsbət sübut: «Seçimi saxla» uğurlu, keşi yoxdur. Ölçü: 118 uzun işdə belə hal 0 (yalnış həyəcan yoxdur).
+test("köhnə keş: candidates are finished runs after the state's writer, at least 2 and at most 30 minutes old", () => {
+  const svT = Math.floor((NOW - 60 * 60e3) / 1000), state = { sv: { run: "100", t: svT } };
   const r = (id, o = {}) => ({ id, event: "workflow_dispatch", status: "completed", conclusion: "success", run_started_at: iso(40), created_at: iso(41), updated_at: iso(10), ...o });
-  const k = VQ.kohneKes(state, [r(200)], NOW);
+  const ids = runs => VQ.kohneNamizedler(state, runs, NOW).map(x => x.id);
+  assert.deepEqual(ids([r(200), r(201, { conclusion: "failure" })]), [200, 201], "seçib sonra qapıda düşən iş də vəziyyəti dəyişib");
+  assert.deepEqual(ids([r(100), r(200, { event: "pull_request" }), r(200, { status: "in_progress" })]), [], "vəziyyəti yazan iş, PR, gedən iş");
+  assert.deepEqual(ids([r(200, { updated_at: iso(1) })]), [], "1 dəqiqə əvvəl bitib: keş siyahısı gecikə bilər");
+  assert.deepEqual(ids([r(200, { updated_at: iso(40), run_started_at: iso(45) })]), [], "30 dəqiqədən köhnə: keşi gəlməyəcək");
+  assert.deepEqual(ids([r(200, { run_started_at: iso(70), created_at: iso(71) })]), [], "vəziyyətdən əvvəl başlamış");
+  assert.deepEqual(VQ.kohneNamizedler({}, [r(200)], NOW), [], "vəziyyət yoxdur (ilk iş)");
+  assert.deepEqual(VQ.kohneNamizedler(state, [r(200)], NOW, { me: "200" }), [], "bu işin özü");
+});
+
+test("köhnə keş: blocked only on positive evidence — the step «Seçimi saxla» succeeded and the run's cache does not exist", async () => {
+  const svT = Math.floor((NOW - 60 * 60e3) / 1000), state = { sv: { run: "100", t: svT } };
+  const run = { id: 200, event: "workflow_dispatch", status: "completed", conclusion: "success", run_started_at: iso(40), created_at: iso(41), updated_at: iso(10) };
+  const api = ({ saxla = "success", kes = 0, xeta = false } = {}) => {
+    const calls = [];
+    return { calls, f: async yol => { calls.push(yol); if (xeta) throw new Error("GitHub API 502");
+      if (yol.includes("/jobs")) return { jobs: [{ name: "video (avto)", steps: [{ name: "Xəbər seç", conclusion: "success" }, { name: "Seçimi saxla", conclusion: saxla }] }] };
+      return { total_count: kes, actions_caches: Array.from({ length: kes }, (_, i) => ({ key: `sosial-video-200-${i + 1}` })) }; } };
+  };
+  let a = api();
+  let k = await VQ.kohneKes(state, [run], { api: a.f, now: NOW });
   assert.equal(k.kohne, true);
-  assert.match(k.sebeb, /iş 200 .* vəziyyəti son yazan işdən \(100\) sonra işləyib/);
-  assert.equal(VQ.kohneKes(state, [r(150)], NOW).kohne, false, "nəticəsi (fərq) birləşdirilib");
-  assert.equal(VQ.kohneKes(state, [r(100)], NOW).kohne, false, "vəziyyəti yazan işin özü");
-  assert.equal(VQ.kohneKes(state, [r(200, { updated_at: iso(40), run_started_at: iso(45) })], NOW).kohne, false, "30 dəqiqədən köhnə: keşi gəlməyəcək, seçim fərqlərlə davam edir");
-  assert.equal(VQ.kohneKes(state, [r(200, { run_started_at: iso(12) })], NOW).kohne, false, "2 dəqiqəlik iş video hazırlamayıb");
-  assert.equal(VQ.kohneKes(state, [r(200, { conclusion: "failure" })], NOW).kohne, false);
-  assert.equal(VQ.kohneKes(state, [r(200, { event: "pull_request" })], NOW).kohne, false);
-  assert.equal(VQ.kohneKes(state, [r(200, { status: "in_progress" })], NOW).kohne, false, "gedən iş: növbə onu idarə edir");
-  assert.equal(VQ.kohneKes(state, [r(200, { run_started_at: iso(70), created_at: iso(71) })], NOW).kohne, false, "vəziyyətdən əvvəl başlamış iş");
-  assert.equal(VQ.kohneKes({}, [r(200)], NOW).kohne, false, "vəziyyət yoxdur (ilk iş)");
-  assert.equal(VQ.kohneKes(state, [r(200)], NOW, { me: "200" }).kohne, false, "bu işin özü");
+  assert.match(k.sebeb, /iş 200 .* seçimini saxladı, amma keşi yoxdur/);
+  assert.deepEqual(a.calls, ["/actions/runs/200/jobs?per_page=30", "/actions/caches?key=sosial-video-200-&per_page=5"]);
+  a = api({ kes: 1 });
+  assert.equal((await VQ.kohneKes(state, [run], { api: a.f, now: NOW })).kohne, false, "keş var: adi hal (24 saatda 78 iş)");
+  a = api({ saxla: "skipped" });
+  assert.equal((await VQ.kohneKes(state, [run], { api: a.f, now: NOW })).kohne, false, "seçən deyildi (24 saatda 40 iş): keş gözlənilmir");
+  assert.equal(a.calls.length, 1, "keş soruşulmur");
+  a = api({ xeta: true });
+  assert.equal((await VQ.kohneKes(state, [run], { api: a.f, now: NOW })).kohne, false, "sorğu alınmasa seçim dayanmır");
 });
 
 test("birləşdirmə: artifacts are read page by page until an already merged one — not only the newest 30", async () => {
