@@ -139,6 +139,8 @@ test("workflows: the posting jobs only read; a secretless job writes the package
     assert.ok(writer[0].includes(`needs.${job}.result != 'skipped'`) && writer[0].includes("always()"), `${f}: paylaşma düşsə də vəziyyət yazılır`);
   }
   const sv = read(".github/workflows/sosial-video.yml"), tk = sv.slice(sv.indexOf("\n  tiktok:\n"), sv.indexOf("\n  youtube:\n"));
-  assert.match(tk, /permissions:\n      contents: write\n    uses: \.\/\.github\/workflows\/tiktok\.yml/, "çağırılan iş axınına icazəni çağıran verir");
+  assert.match(tk, /\n    permissions:\n      contents: write\n(?:      [a-z-]+: (?:read|write)\n)*/, "çağırılan iş axınına icazəni çağıran verir");
+  assert.equal((tk.match(/\n    permissions:\n/g) || []).length, 1, "bir icazə bloku (actionlint: təkrarlanan açar)");
+  assert.ok(tk.includes("uses: ./.github/workflows/tiktok.yml"));
   for (const f of ["izle.yml", "tiktok.yml", "video-yeniden.yml"]) assert.ok(read(`.github/workflows/${f}`).includes(".github/scripts/veziyyet.cjs\n"), `${f}: sparse-checkout`);
 });
