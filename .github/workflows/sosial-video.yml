@@ -79,6 +79,7 @@ on:
       - .github/scripts/paylasim-nezaret.cjs
       - .github/scripts/youtube.cjs
       - .github/scripts/video-tekrar.cjs
+      - .github/scripts/video-sonra.cjs
       - .github/workflows/sosial-video.yml
       - .github/ses-server/az_text.py
       - .github/ses-server/ses-lugat.json
@@ -151,6 +152,7 @@ jobs:
             .github/scripts/paylasim-nezaret.cjs
             .github/scripts/youtube.cjs
             .github/scripts/video-tekrar.cjs
+            .github/scripts/video-sonra.cjs
             .github/scripts/video-ssenari.cjs
             .github/scripts/video-qayda.cjs
             .github/scripts/video-dil.cjs
@@ -883,6 +885,10 @@ jobs:
   # Yalnız TikTok sirləri verilir (Facebook açarı bu işə getmir).
   tiktok:
     needs: video
+    # actions: write — tiktok.yml «sonra göndər» (video-sonra.cjs): sahibin elementi ritm/ara səbəbindən ötürüləndə video-yeniden dispatch olunur.
+    permissions:
+      contents: read
+      actions: write
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.video.outputs.paylas == '1' && needs.video.outputs.yoxlandi == '1' && needs.video.outputs.blok != '1' }}
     uses: ./.github/workflows/tiktok.yml
     with:
@@ -896,6 +902,10 @@ jobs:
   # yoxlamadan keçəndə. Facebook/Instagram alınmasa da hazır video YouTube-a gedir. Yalnız YouTube sirləri verilir.
   youtube:
     needs: video
+    # actions: write — youtube.yml «sonra göndər» (video-sonra.cjs): sahibin elementi ritm/ara səbəbindən ötürüləndə video-yeniden dispatch olunur.
+    permissions:
+      contents: read
+      actions: write
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.video.outputs.paylas == '1' && needs.video.outputs.yoxlandi == '1' && needs.video.outputs.blok != '1' }}
     uses: ./.github/workflows/youtube.yml
     with:
