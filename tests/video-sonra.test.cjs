@@ -171,3 +171,16 @@ test("Facebook/Instagram (audit-sosial f): attempt 1 then 2 by the same run, nev
   assert.equal((vy.match(/\(inputs\.sebeke == 'hamisi' \|\| inputs\.sebeke == 'youtube'\)/g) || []).length, 2, "gozle və youtube");
   assert.match(vy, /\(inputs\.sebeke == 'hamisi' \|\| inputs\.sebeke == 'tiktok'\) && needs\.gozle-tiktok/);
 });
+
+test("audit-sosial (f) call shape: girisler { pt, cehd } and maxCehd 2, no owner flag needed for Facebook/Instagram; maxCehd also caps YouTube/TikTok plans", async () => {
+  const g = github(), st = {};
+  const p = (cehd, now = NOW) => VSN.planla(st, { run: RUN, net: "facebook", sebeb: "xeta: HTTP 500", gozle: 15, maxCehd: 2, girisler: { pt: "1764742000", cehd }, env: ENV, fetch: g.f, log: () => {}, now });
+  assert.deepEqual(await p(1), { plan: true, gecikme: 17 });
+  assert.deepEqual(g.calls[0].body.inputs, { run_id: RUN, sebeke: "facebook", gecikme_deq: "17", sonra: "true", pt: "1764742000", cehd: "1" });
+  assert.equal((await p(2, NOW + 17 * 60e3)).plan, true);
+  assert.deepEqual(await p(3, NOW + 40 * 60e3), { yox: "FB/IG: 2 cəhddən sonra yazılmır" });
+  const logs = [], s2 = {};
+  for (let i = 0; i < 2; i++) await VSN.planla(s2, { run: RUN, net: "tiktok", m: { sahib: 1 }, gozle: 5, maxCehd: 2, env: ENV, fetch: g.f, log: () => {}, now: NOW + i * 60 * 60e3 });
+  assert.deepEqual(await VSN.planla(s2, { run: RUN, net: "tiktok", m: { sahib: 1 }, gozle: 5, maxCehd: 2, env: ENV, fetch: g.f, log: s => logs.push(s), now: NOW + 3 * 3600e3 }), { yox: "cəhd bitdi" });
+  assert.match(logs[0], /2 dəfə planlandı, ritm boşalmadı; düşür — koordinatora bildirilməlidir$/);
+});
