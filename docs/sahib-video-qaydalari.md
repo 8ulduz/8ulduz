@@ -18,7 +18,7 @@ Mənbələr: kodun şərhləri, `docs/`, PR təsvirləri. Sitat yoxdursa, bu aç
 
 **Qısaltmalar:** SV — `.github/scripts/sosial-video.cjs`, VX — `video-xeber.cjs`, VO — `video-ortuk.cjs`, YML — `.github/workflows/sosial-video.yml`.
 
-**Söndürmə açarları.** Repoda video açarı qurulmayıb (Variables-də yalnız `IMG_HOST` var), ona görə bütün qaydalar standart dəyərləri ilə işləyir. Beş açar skriptdə oxunur, amma iş axınına ötürülmür: `QADAGA`, `TERCUME_TAM`, `TERCUME_MENA`, `FUTBOL_QOLLAR`, `SAHIB_NOVBE`. Deməli onları Variables-dən söndürmək olmur. Bu sərtlik tərəfidir: qayda söndürülə bilmir. Sənədlərdə onlar söndürülə bilən kimi yazılıb.
+**Söndürmə açarları.** Repoda video açarı qurulmayıb (Variables-də yalnız `IMG_HOST` var), ona görə bütün qaydalar standart dəyərləri ilə işləyir. Beş açar skriptdə oxunur, amma iş axınına ötürülmür: `QADAGA`, `TERCUME_TAM`, `TERCUME_MENA`, `FUTBOL_QOLLAR`, `SAHIB_NOVBE`. Deməli onları repo Variables-dən söndürmək olmur, qayda həmişə işləyir. Koordinatorun qərarı (2026-12-03): belə də qalsın (sərt). Bu açarlar yalnız skriptin özündə — testdə və ya əl ilə işə salınanda — işləyir. `docs/sosial-video.md`-də onların «Variables» kimi adlandırıldığı yerlər buna uyğun oxunmalıdır.
 
 ## Cədvəl
 
@@ -39,7 +39,7 @@ Mənbələr: kodun şərhləri, `docs/`, PR təsvirləri. Sitat yoxdursa, bu aç
 | 13 | Xidmət videoları: valyuta yox, hava gündə bir | 2026-11-30 | tətbiq olunub |
 | 14 | Gündə bir hava videosu | 2026-11-23 / 11-30 | tətbiq olunub |
 | 15 | Türkiyə: gündə 1, ən çox 2 | 2026-12-01 | tətbiq olunub |
-| 15a | Türkiyə videolarının sırası | — | **yoxdur** (sahibin sözü tapılmadı) |
+| 15a | Türkiyə videolarının sırası: günün ilk videosu Türkiyə olmur, iki Türkiyə videosu arasında Azərbaycan videosu | 2026-12-03 | tətbiq olunub (#635) |
 | 16 | Eyni hadisə: 24 saatda 1 şəkilli post və 1 video | 2026-12-02 / 12-03 | tətbiq olunub |
 | 17 | Azərbaycandan saatda 2, dünya/X ≤ 1 | 2026-11-30 | **qismən** |
 | 18 | Tempo: Instagram saatda 3–4, Facebook 2 | 2026-11-29 / 11-30 | **qismən** |
@@ -182,8 +182,10 @@ Mənbələr: kodun şərhləri, `docs/`, PR təsvirləri. Sitat yoxdursa, bu aç
   - Nəzarətçi: Türkiyə günü bağlanır.
 - **Test:** `tests/video-turkiye.test.cjs`, `tests/video-sahib.test.cjs`, `tests/paylasim-nezaret.test.cjs`.
 
-### 15a. Türkiyə videolarının sırası — yoxdur
-Sahibin Türkiyə videolarının sırası barədə sözü tapılmadı. Məsələn, ardıcıl getməsin, günün müəyyən vaxtında olsun kimi qayda yoxdur. Kodda yalnız «ikincisi güclü olsun» şərti var. Sahibin növbəsində ümumi «eyni mövzu dalbadal yox» qaydası da var (`video-dunya.cjs`), amma o Türkiyəyə xas deyil. Koordinatordan qaydanın mətni gözlənilir.
+### 15a. Türkiyə videolarının sırası — tətbiq olunub
+- **Sahib, 2026-12-03:** «türkiyə videoları az olmalıdır axı və ilk də olmalı deyil. əsas azərbaycan deyilmi».
+- **Kod:** SV `turkiyeSira`. Bakı gününün ilk videosu Türkiyə olmur. Son Türkiyə videosundan sonra ən azı bir Azərbaycan videosu (xəbər, kanal) getməlidir. Sıra deyilsə namizəd gözləyir. Sahibin növbəsində Türkiyə elementi seçilmir və Gemini sərf olunmur. Tətbiq: `turkiyeRedd` («Türkiyə sırası: …»), `evvelReddOf`, `sahibNovbe`.
+- **Test:** `tests/usaq-icaze-turkiye-sira.test.cjs`, `tests/evvel-redd.test.cjs`.
 
 ### 16. Eyni hadisə: 24 saatda 1 şəkilli post və 1 video — tətbiq olunub
 - **Sahib, 2026-12-02:** «paşinyan ikinci dəfədir verilir… bezdirdin məni».
@@ -196,7 +198,11 @@ Sahibin Türkiyə videolarının sırası barədə sözü tapılmadı. Məsələ
 - **Test:** `tests/hadise-butun-yollar.test.cjs`, `tests/hadise-tekrar.test.cjs`, `tests/paylasim-nezaret.test.cjs`.
 
 ### 17. Azərbaycandan saatda 2, dünya/X ≤ 1 — qismən
-- **Sahib, 2026-11-30:** «Ümumiyyətlə qayda müəyyən et: gündə paylaşılan videolar hansı düsturla hazırlanacaq?» Paylar (2 və 1) koordinatorundur.
+- **Sahib:**
+  - 2026-11-30: «Ümumiyyətlə qayda müəyyən et: gündə paylaşılan videolar hansı düsturla hazırlanacaq?»;
+  - 2026-12-03: «… əsas azərbaycan deyilmi» (№15a) — Azərbaycan əsas paydır.
+
+  Rəqəmlər (2 və 1) koordinatorundur.
 - **Kod:** SV `dustur`, `saatBolgu` (`AZ_SAATDA` 2, `DUNYA_X_SAATDA` 1).
 - **Test:** `tests/video-dustur.test.cjs`.
 - **Boşluq:**
@@ -344,12 +350,10 @@ Sahibin Türkiyə videolarının sırası barədə sözü tapılmadı. Məsələ
 
 | Qayda | Boşluq | Plan |
 |---|---|---|
-| 2 Qan | son qapıda qan yoxlaması yoxdur; kadr yoxlaması cavab verməyəndə video keçir | ayrıca PR: son qapıya qan sualı (Decision API), reqressiya testi |
+| 2 Qan | son qapıda qan yoxlaması yoxdur; kadr yoxlaması cavab verməyəndə video keçir | koordinatorun qərarı (2026-12-03): son qapıya Decision sualı «qan, meyit, ağır yaralı, ölüm anı»; əvvəl ≥ 20 real videoda ölçü (müharibə də), ölçü bitənə qədər yalnız jurnal; kadr yoxlaması — aşağıdakı «gec» qaydası |
 | 6 Tərcümə | kanal və sayt xəbəri yolunda məna yoxlaması yoxdur | ayrıca PR: `tercumeMena` iki yolda, test |
-| 7 Film/qollar | «bütün qollar» yalnız sayt xəbəri yolunda | koordinatorun qərarı: kanal və X yolunda da lazımdırmı |
-| 8 Klip–başlıq | yoxlama cavab verməyəndə video keçir | koordinatorun qərarı: bağlamaq videoların sayını azalda bilər |
-| 15a Türkiyə sırası | qayda tapılmadı | koordinatordan qaydanın mətni |
+| 7, 8 Yoxlanmadı → gedir | kadr, uyğunluq və «bütün qollar» yoxlaması cavab verməyəndə video keçir | koordinatorun qərarı (2026-12-03): ehtiyat zənciri (açar 2, lite, Gemma); heç biri cavab verməsə video gözləyir («gec»: cəhd sayılmır, 30–60 dəq sonra yenidən), yoxlanmamış video getmir |
 | 17 AZ/dünya payı | dünya/X üçün tavan yoxdur; nəzarətçi yoxlamır | nəzarətçiyə hesabat sətri (blok yox) |
-| 18 Tempo | «çoxu 4» 5-ci yerlə aşılır; nəzarətçinin həddi 5-dir | koordinatorun qərarı: 5-ci yer qalsınmı |
-| 20 Bütün hesablar | video hansısa hesaba getmir, avtomatik ikinci cəhd yoxdur | nəzarətçiyə şəbəkələr arası boşluq hesabatı |
-| — Söndürmə açarları | beşi ötürülmür, sənəd başqa deyir | sənəd düzəlişi (bu PR) |
+| 18 Tempo | «çoxu 4» 5-ci yerlə aşılır | koordinatorun qərarı (2026-12-03): saatda ən çox 4; qaynar Azərbaycan hadisəsi 5-ci yer açmır, növbəti yeri tutur və əvvəlcə dünya videosunu sıxışdırır; nəzarətçinin «> 5» həddi qəza siqnalı kimi qalır — ayrıca PR |
+| 20 Bütün hesablar | video hansısa hesaba getmir, avtomatik ikinci cəhd yoxdur | #639 boşluğu ölçür; səbəb ayrılır (Facebook ritmi, yoxsa nasazlıq); nasazlıqdırsa uğursuz şəbəkəyə 15–30 dəq sonra ən çox 2 avtomatik cəhd |
+| — Söndürmə açarları | beşi ötürülmür | koordinatorun qərarı: sərt qalsın; sənəd düzəldi (yuxarıda) |
