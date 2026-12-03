@@ -1006,3 +1006,55 @@ class OxsarliqTest(unittest.TestCase):
         self.assertIn("Maraq 9–10: pəncərədə 0/41 video (yalnız model)", out.getvalue())
         self.assertIn(f"Sahibin seçimləri (yalnız model): ilk 30-da 0/1; {pick[-6:]} 41→1", out.getvalue(),
                       "model onu 41-ci qoyur (bal 7 < 8), siyahı ilə 1-ci")
+
+
+class DefterTest(unittest.TestCase):
+    """Gemini kvota dəftəri (koordinator, 2026-12-03): X yazıçısının sorğuları video xəttinin dəftərinə düşür (gemini-say formatı);
+    429 «günlük limit» modeli limiti ilə bitmiş yazır. Dəftər yalnız GEMINI_SAY_FAYL verilibsə yazılır."""
+
+    def test_successful_calls_and_a_daily_429_go_to_the_ledger_file(self):
+        import contextlib
+        import io
+        import tempfile
+        import urllib.error
+        from unittest import mock
+        path = pathlib.Path(tempfile.mkdtemp()) / "gemini.json"
+        gunluk = json.dumps({"error": {"code": 429, "message": "You exceeded your current quota", "details": [
+            {"@type": "type.googleapis.com/google.rpc.QuotaFailure", "violations": [
+                {"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier", "quotaValue": "20"}]}]}}).encode("utf-8")
+        def fake_urlopen(req, timeout=None):
+            if "/limitli-flash:" in req.full_url:
+                raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {}, io.BytesIO(gunluk))
+            return io.BytesIO(json.dumps({"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": "[]"}]}}]}).encode("utf-8"))
+        with mock.patch.dict(xy.os.environ, {"GEMINI_SAY_FAYL": str(path)}), \
+             mock.patch.object(xy, "_safe_models", return_value=["limitli-flash", "ok-flash"]), mock.patch.object(xy, "GEMINI_MODEL", ""), \
+             mock.patch.object(xy.urllib.request, "urlopen", fake_urlopen), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(xy.ask_gemini("p", "k", 100), "[]")
+            self.assertEqual(xy.ask_gemini("p", "k", 100), "[]")
+        d = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(d["gun"], xy._kvota_gunu())
+        self.assertEqual(d["n"], {"ok-flash": 2})
+        self.assertEqual(d["m"], {"X yazıçısı": 2})
+        self.assertIn("limitli-flash", d["bitib"], "günlük limit — model bitib")
+        self.assertEqual(d["limit"], {"limitli-flash": 20})
+
+    def test_quota_day_is_pacific_and_only_daily_429_counts(self):
+        self.assertEqual(xy._kvota_gunu(datetime.datetime(2026, 12, 3, 7, 59, tzinfo=datetime.timezone.utc)), "2026-12-02")
+        self.assertEqual(xy._kvota_gunu(datetime.datetime(2026, 12, 3, 8, 0, tzinfo=datetime.timezone.utc)), "2026-12-03", "Bakı 12:00")
+        dakika = json.dumps({"error": {"details": [{"violations": [{"quotaId": "GenerateRequestsPerMinutePerProjectPerModel", "quotaValue": "15"}]}]}}).encode()
+        self.assertIsNone(xy._gunluk_limit(dakika), "dəqiqəlik limit gün bitmir")
+        self.assertIsNone(xy._gunluk_limit(b"not json"))
+        self.assertEqual(xy._gunluk_limit(json.dumps({"error": {"details": [{"violations": [{"quotaId": "X-PerDay"}]}]}}).encode()), 0)
+
+    def test_without_the_variable_nothing_is_written_and_the_workflow_ships_the_ledger_as_a_video_durum_artifact(self):
+        import tempfile
+        from unittest import mock
+        path = pathlib.Path(tempfile.mkdtemp()) / "yox.json"
+        with mock.patch.dict(xy.os.environ, {}, clear=False):
+            xy.os.environ.pop("GEMINI_SAY_FAYL", None)
+            xy.defter_qeyd(model="m")
+        self.assertFalse(path.exists())
+        wf = (ROOT / ".github" / "workflows" / "x-yazici.yml").read_text(encoding="utf-8")
+        self.assertIn("GEMINI_SAY_FAYL: ${{ runner.temp }}/gemini-say/gemini.json", wf)
+        self.assertIn('node .github/scripts/video-durum.cjs defter-ferq "$RUNNER_TEMP/gemini-say/gemini.json" video-durum/ferq.json', wf)
+        self.assertRegex(wf, r"name: video-durum\n\s+path: video-durum/ferq\.json", "növbəti video seçən birləşdirir (video-durum.cjs birlesdir)")

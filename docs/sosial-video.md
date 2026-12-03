@@ -2337,6 +2337,10 @@ z   = mövzunun çəkisi × hesabın çəkisi × istiqamətin çəkisi × yerli 
   - Gözləmə Bakı gecəyarısına qədərdir. Qaynar hadisə, hava videosu və sahibin növbəsi (#622) gözləmir.
   - Gecəyarısından sonra ehtiyat səhərin özünə işlənir.
   - Jurnalda belə sətir yazılır: «… Bakı səhəri üçün ehtiyat 110) — Bakı səhərinin ehtiyatına çatılıb …».
+- **Dəftər real sərfə yaxın** (koordinator, 2026-12-03). 02.12-də dəftər 340 göstərirdi, Google isə 3.5-flash-lite-ın 500-ünü bitmiş sayırdı.
+  - **429 «günlük limit».** Bundan sonra həmin model kvota gününün sonunadək limitinə bərabər sayılır (`gemini-say.cjs cemi`, effektiv). Sayğacın özü dəyişmir, ona görə fərq artefaktı iki işin «limitə qaldırmasını» iki dəfə toplamır.
+  - **Temp və qeyri-vacib iş.** Hər ikisi yalnız lite modelləri sayır (`cemi(d, /lite/)`): videonun bağlandığı kvota onlarındır. Flash modellərinin ayrıca limitini X yazıçısı bitirir.
+  - **X yazıçısı (`x_yazici.py`) və son dəqiqənin ehtiyat modeli.** Sorğularını və bitən modelləri öz dəftərinə yazırlar (gemini-say formatı, `GEMINI_SAY_FAYL`). İş axını bunu `video-durum.cjs defter-ferq` ilə «video-durum» fərqinə çevirir, növbəti video seçən birləşdirir (`birlesdir`). Video keşinə yazılmır, çünki seçənin vəziyyətini üstələyərdi.
 - Söndürmək: `VIDEO_TEMP=0`.
 
 ### Gemini qənaəti (koordinator, 2026-11-30; sahib: «Instagrama çalış 4 video getsin saatda»)

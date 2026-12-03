@@ -33,6 +33,9 @@ const MEQSED = [
   [/video-dunya\.cjs:xMetn$/, "mətn: X"], [/video-dunya\.cjs:sec$/, "mətn: dünya"], [/video-dunya\.cjs:dunyaTercume$/, "tərcümə: dünya"], [/video-maraqli\.cjs:/, "mətn: maraqlı"],
   [/video-menbe\.cjs:kadrYoxla$/, "kadr yoxlaması: mənbə/hesab"], [/video-dunya\.cjs:xKadrYoxla$/, "kadr yoxlaması: X"], [/video-kanal\.cjs:kadrYoxla$/, "kadr yoxlaması: kanal"],
   [/video-sekil\.cjs:/, "kadr yoxlaması: şəkil"], [/video-futbol\.cjs:/, "futbol: qol sayı"], [/video-arxiv\.cjs:/, "arxiv yoxlaması"], [/ses-lugat\.cjs:/, "səs lüğəti"],
+  // Başqa iş axınları (koordinator, 2026-12-03): son dəqiqə kartının ehtiyat modeli (Decision API cavab verməyəndə). X yazıçısı Python-dadır —
+  // öz dəftərini «X yazıçısı» məqsədi ilə yazır (x_yazici.py defter_qeyd).
+  [/son-deqiqe\.cjs:/, "son dəqiqə: ehtiyat model"],
 ];
 // Yığından çağıran: video-ssenari.cjs gemini() və video-menbe.cjs kadrSor() özləri sayılmır (onlar boru xəttidir).
 // Bütün zəncir lazımdır (yaxından uzağa): yad örtüyün montajdan əvvəlki yoxlaması (onYoxla) son qapının funksiyasını (yoxla) çağırır — yalnız
@@ -69,7 +72,7 @@ function oxu(env = process.env, now = saat()) {
   if (!d || typeof d !== "object") d = bos(gun);
   if (d.gun !== gun) {   // yeni kvota günü: dünənki cəm keçmişə
     const kecmis = { ...(d.kecmis || {}) };
-    if (d.gun) kecmis[d.gun] = { cem: cemi(d), m: d.m || {}, bitib: Object.keys(d.bitib || {}) };
+    if (d.gun) kecmis[d.gun] = { cem: sayi(d), m: d.m || {}, bitib: Object.keys(d.bitib || {}) };   // tarixçə: sayılan sorğular (limitlər «bitib»-dədir)
     d = { ...bos(gun), kecmis: Object.fromEntries(Object.entries(kecmis).sort().slice(-SAXLA_GUN)), limit: d.limit || {} };
   }
   for (const k of ["n", "m", "bitib"]) if (!d[k] || typeof d[k] !== "object") d[k] = {};
@@ -79,7 +82,17 @@ function oxu(env = process.env, now = saat()) {
 function yaz(d, env = process.env) {
   try { fs.mkdirSync(path.dirname(faylOf(env)), { recursive: true }); fs.writeFileSync(faylOf(env), JSON.stringify(d)); } catch {}
 }
-const cemi = d => Object.values(d?.n || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+// Cəm (effektiv): günlük limiti bitən model (bu kvota günü 429 PerDay — bitib) limitinə bərabər sayılır, dəftərdə az görünsə də
+// (koordinator, 2026-12-03: 02.12-də dəftər 340 göstərirdi, Google 3.5-flash-lite-ın 500-ünü bitmiş sayırdı — sonrakı işlər də bilsin).
+// Sayğac (n) dəyişmir: fərq artefaktı yalnız artımı daşıyır, iki işin «limitə qaldırması» iki dəfə toplanmır. re: yalnız bu modellər.
+// sayi: yalnız sayılan sorğular (tarixçə və hesabat üçün).
+const sayi = d => Object.values(d?.n || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+const cemi = (d, re = null) => {
+  const modeller = new Set([...Object.keys(d?.n || {}), ...Object.keys(d?.bitib || {})].filter(m => !re || re.test(m)));
+  let c = 0;
+  for (const m of modeller) c += Math.max(Number(d?.n?.[m]) || 0, d?.bitib?.[m] ? Number(d?.limit?.[m]) || LIMIT(m) : 0);
+  return c;
+};
 // Uğurlu sorğu: model və məqsəd üzrə.
 // ehtiyat: əvvəlki modellər cavab vermədi (günlük limit, 429, 5xx) — sorğu ehtiyat modelə getdi; səbəb addımın xülasəsində görünür
 // (koordinator, 2026-11-30: «ehtiyat modelə keçid jurnalda görünsün»). Qapılar modeldən asılı deyil: eyni sorğu, eyni hökm qaydası.
@@ -112,7 +125,7 @@ function tutum(modeller, d) {
 // model (3.1-flash-lite: vaxt aşımı verir) canlı xəttə qalır. 2026-12-02: cəm qaydası (iki lite × 500 → 800) əsas model bitəndə də
 // açıq qalırdı; həmin gün önizləmələr 118 sorğu etdi, canlı video 14:41 UTC-dən (Bakı 18:41) dayandı (koordinator: önizləmə qeyri-vacibdir).
 function doludur(modeller, { env = process.env, now = saat() } = {}) {
-  const d = oxu(env, now), t = tutum(modeller, d), c = cemi(d), pay = Math.round(VACIB_PAY * 100);
+  const d = oxu(env, now), t = tutum(modeller, d), c = cemi(d, /lite/), pay = Math.round(VACIB_PAY * 100);
   if (c >= t * VACIB_PAY) return `kvota günündə ${c} sorğu (tutum ~${t}, qeyri-vacib iş üçün hədd ${pay}%)`;
   const esas = (modeller || []).find(m => /lite/.test(m));
   if (!esas) return "";

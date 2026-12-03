@@ -292,8 +292,13 @@ def ask_gemini(prompt, key, max_tokens=4000, lite=False, images=None):
                     doc = json.loads(r.read().decode("utf-8"))
                 break
             except urllib.error.HTTPError as e:
-                why = _why(e)
+                raw = _body(e)
+                why = _why(e, raw)
                 tried.append(f"{model}: {e.code} {why}")
+                if e.code == 429:
+                    gunluk = _gunluk_limit(raw)
+                    if gunluk is not None:
+                        defter_qeyd(bitdi=model, limit=gunluk)
                 # «exceeded your current quota»: gözləmək kömək etmir, növbəti model (əvvəl hər model 3 dəfə, 90 s gözlənilirdi —
                 # 2026-11-23 işi 18 dəqiqəsini belə keçirdi, 30 dəqiqəlik həddə yaxın)
                 if e.code not in (429, 500, 503) or e.code == 429 and "quota" in why.lower():
@@ -307,6 +312,7 @@ def ask_gemini(prompt, key, max_tokens=4000, lite=False, images=None):
         cand = (doc.get("candidates") or [{}])[0]
         parts = (cand.get("content") or {}).get("parts") or []
         end = cand.get("finishReason") or ""   # MAX_TOKENS: cavab həddə dəyib kəsilib (düşünmə də həddən yeyir)
+        defter_qeyd(model=model)
         print(f"Model: {model}" + (f" (cavab sonu: {end})" if end not in ("", "STOP") else ""), flush=True)
         if images:   # koordinator, 2026-12-01: şəkillər sorğunu nə qədər böyüdür və gecikdirir
             print(f"Gemini sorğusu: {len(body) // 1024} KB, {len(images)} şəkil, {time.monotonic() - t0:.1f} s", flush=True)
@@ -319,13 +325,80 @@ FALLBACK_MODELS = ("gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest"
 LITE_MODELS = ("gemini-flash-lite-latest",)   # siyahı alınmasa «lite» üçün
 
 
-def _why(e):
+def _body(e):
+    """HTTP xətasının gövdəsi (bir dəfə oxunur)."""
+    try:
+        return e.read()
+    except Exception:
+        return b""
+
+
+def _why(e, raw=None):
     """HTTP xətasının qısa səbəbi (Google-un «message» sahəsi; açar başlıqdadır, cavabda olmur)."""
     try:
-        msg = json.loads(e.read().decode("utf-8", "replace")).get("error", {}).get("message", "")
+        msg = json.loads((_body(e) if raw is None else raw).decode("utf-8", "replace")).get("error", {}).get("message", "")
     except Exception:
         msg = ""
     return " ".join(str(msg).split())[:160]
+
+
+def _gunluk_limit(raw):
+    """429-un səbəbi günlük limitdirsə (QuotaFailure, quotaId …PerDay…) limit (quotaValue, yoxdursa 0), deyilsə None.
+    video-ssenari.cjs quota() ilə eyni qayda."""
+    try:
+        det = json.loads(raw.decode("utf-8", "replace")).get("error", {}).get("details") or []
+    except Exception:
+        return None
+    v = [x for d in det if isinstance(d, dict) for x in (d.get("violations") or []) if isinstance(x, dict)]
+    if not any(re.search(r"PerDay", str(x.get("quotaId") or ""), re.I) for x in v):
+        return None
+    for x in v:
+        try:
+            return int(x.get("quotaValue"))
+        except (TypeError, ValueError):
+            continue
+    return 0
+
+
+# Gemini kvota dəftəri (koordinator, 2026-12-03): X yazıçısının sorğuları video xəttinin dəftərinə (gemini-say.cjs) düşmürdü — dəftər
+# real sərfdən az göstərirdi, Bakı səhərinin ehtiyatı (sosial-video.cjs kvotaTemp) kağız üzərində qalırdı. GEMINI_SAY_FAYL verilibsə
+# hər uğurlu sorğu modeli ilə, günlük limiti bitən model (429 PerDay) limiti ilə həmin formatda (kvota günü Sakit okean vaxtı ilə)
+# yazılır; iş axını onu «video-durum» fərqinə çevirir (video-durum.cjs defter-ferq), növbəti video seçən birləşdirir. Video keşinə yazılmır.
+DEFTER_MEQSED = "X yazıçısı"
+
+
+def _kvota_gunu(now=None):
+    from zoneinfo import ZoneInfo
+    return (now or datetime.datetime.now(datetime.timezone.utc)).astimezone(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d")
+
+
+def defter_qeyd(model=None, bitdi=None, limit=0, now=None, path=None):
+    path = path or os.environ.get("GEMINI_SAY_FAYL")
+    if not path:
+        return
+    gun = _kvota_gunu(now)
+    try:
+        with open(path, encoding="utf-8") as fh:
+            d = json.load(fh)
+    except (OSError, ValueError):
+        d = {}
+    if not isinstance(d, dict) or d.get("gun") != gun:   # yeni kvota günü: köhnə sayğaclar artıq fərqə getməyib — bu iş qısadır
+        d = {"gun": gun, "n": {}, "m": {}, "bitib": {}, "alinmadi": 0, "limit": {}}
+    for k in ("n", "m", "bitib", "limit"):
+        d.setdefault(k, {})
+    if model:
+        d["n"][model] = d["n"].get(model, 0) + 1
+        d["m"][DEFTER_MEQSED] = d["m"].get(DEFTER_MEQSED, 0) + 1
+    if bitdi:
+        d["bitib"][bitdi] = int(time.time())
+        if limit:
+            d["limit"][bitdi] = int(limit)
+    try:
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(d, fh)
+    except OSError:
+        pass
 
 
 def _safe_models(key, lite=False):

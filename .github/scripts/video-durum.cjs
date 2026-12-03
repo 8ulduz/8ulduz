@@ -213,6 +213,11 @@ function ferq(evvelDir, sonraDir, { run = "", t = Math.floor(Date.now() / 1000) 
   return { v: 1, run: String(run), t, state, gemini, iz };
 }
 const bosdur = d => !d || (!d.state?.length && !d.gemini && !d.iz?.length);
+// Başqa iş axınının dəftəri (X yazıçısı, son dəqiqə) → yalnız Gemini fərqi olan «video-durum» fərqi; sorğu və limit yoxdursa null.
+const defterFerq = (defter, { run = "", t = Math.floor(Date.now() / 1000) } = {}) => {
+  const gemini = GS.ferqOf(null, defter);
+  return gemini ? { v: 1, run: String(run), t, state: [], gemini, iz: [] } : null;
+};
 
 // --- Artefaktdan birləşdirmə -------------------------------------------------------------------------------------------------
 // Zip-dən bir fayl (artefakt kiçikdir: bütövlükdə yüklənir; mərkəzi kataloqdan oxunur — yerli başlıqda ölçü olmaya bilər).
@@ -286,7 +291,7 @@ async function birlesdir({ state, env = process.env, fetch: f = globalThis.fetch
   return say;
 }
 
-module.exports = { WF, ADDIM, ARTEFAKT, FAYL, canli, elIs, api, halOf, qerar, isler, novbeHali, tesdiq, rolTap, gozle, novbeYarat, ferqOps, tetbiq, ferq, bosdur, zipFayl, izBirlesdir, birFerq, birlesdir, _sifirla: () => { etag.clear(); sonBir = 0; ziddiyyet = 0; } };
+module.exports = { WF, ADDIM, ARTEFAKT, FAYL, canli, elIs, api, halOf, qerar, isler, novbeHali, tesdiq, rolTap, gozle, novbeYarat, ferqOps, tetbiq, ferq, bosdur, defterFerq, zipFayl, izBirlesdir, birFerq, birlesdir, _sifirla: () => { etag.clear(); sonBir = 0; ziddiyyet = 0; } };
 
 async function main() {
   const [cmd, a1, a2, a3] = process.argv.slice(2);
@@ -309,7 +314,19 @@ async function main() {
     output("var", bosdur(d) ? "0" : "1");
     return;
   }
-  console.error("İşlədilmə: video-durum.cjs gozle | ferq <seçimin nüsxəsi> <.sosial-video> <çıxış.json>");
+  if (cmd === "defter-ferq") {
+    // Başqa iş axınının Gemini sorğuları (koordinator, 2026-12-03: X yazıçısı və son dəqiqə dəftərə düşmürdü — dəftər real sərfdən
+    // ~160 az göstərirdi): onların dəftəri (gemini-say formatı, boş başlanğıc) «video-durum» fərqi olur; növbəti video seçən onu
+    // birləşdirir (birlesdir — sayğaclar toplanır, limiti bitən model «bitib» ilə). Video keşinə yazılmır: seçənin vəziyyətini üstələməsin.
+    const d = defterFerq(oxu(a1), { run: process.env.GITHUB_RUN_ID || "" });
+    if (!d) { console.log("gemini: bu işdə dəftərə düşən sorğu yoxdur — fərq yazılmır"); output("var", "0"); return; }
+    fs.mkdirSync(path.dirname(path.resolve(a2)), { recursive: true });
+    fs.writeFileSync(a2, JSON.stringify(d));
+    console.log(`gemini: dəftər fərqi — ${Object.entries(d.gemini.n).map(([m, n]) => `${m} ${n}`).join(", ") || "sorğu yoxdur"}${Object.keys(d.gemini.bitib).length ? `; günlük limiti bitən: ${Object.keys(d.gemini.bitib).join(", ")}` : ""}`);
+    output("var", "1");
+    return;
+  }
+  console.error("İşlədilmə: video-durum.cjs gozle | ferq <seçimin nüsxəsi> <.sosial-video> <çıxış.json> | defter-ferq <gemini.json> <çıxış.json>");
   process.exitCode = 2;
 }
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });

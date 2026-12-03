@@ -407,6 +407,16 @@ async function semantikQapi(post, env = process.env, f = globalThis.fetch, nowFn
     const r = await f(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: "POST", headers: { "x-goog-api-key": key, "content-type": "application/json" },
       signal: AbortSignal.timeout(15000), body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0, maxOutputTokens: 5 } }) });
     const j = await json(r), cav = String(j?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim().toUpperCase();
+    // Gemini kvota dəftəri (koordinator, 2026-12-03): bu sorğu da video xəttinin dəftərinə düşür (iş axını «video-durum» fərqi edir);
+    // 429 «günlük limit» modeli limiti ilə bitmiş yazır. Dəftər yalnız GEMINI_SAY_FAYL verilibsə.
+    if (env.GEMINI_SAY_FAYL) {
+      const GS = require("./gemini-say.cjs");
+      if (r.ok) GS.qeyd(String(j?.modelVersion || model), { env, kim: ["son-deqiqe.cjs:semantikQapi"] });
+      else if (r.status === 429) {
+        const v = (j?.error?.details || []).flatMap(d => d?.violations || []);
+        if (v.some(x => /PerDay/i.test(x?.quotaId || ""))) GS.bitdi(model, v.map(x => x?.quotaValue).find(Boolean) || "", { env });
+      }
+    }
     if (/^(YES|NO)/.test(cav)) return { kecir: cav.startsWith("YES"), izah: `Decision cavab vermədi; ehtiyat ${model}: ${cav.slice(0, 3)} (${nowFn() - t1} ms)` };
   } catch {}
   return { kecir: false, izah: "Decision və ehtiyat model cavab vermədi — kart getmir" };

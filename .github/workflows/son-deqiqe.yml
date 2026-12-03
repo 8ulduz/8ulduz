@@ -102,9 +102,26 @@ jobs:
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
+          # Gemini kvota dəftəri (koordinator, 2026-12-03): ehtiyat modelin sorğusu video xəttinin dəftərinə düşür — «Gemini dəftəri» addımı.
+          GEMINI_SAY_FAYL: ${{ runner.temp }}/gemini-say/gemini.json
         run: |
           tmp="${RUNNER_TEMP:-/tmp}"
           node .github/scripts/son-deqiqe.cjs gonder "$tmp/lent.json" "$tmp/sd.json" out/son-deqiqe.json "$tmp/tixac.json"
+      # Gemini dəftəri: ehtiyat model işlədibsə sorğu (və ya günlük limiti bitən model) «video-durum» fərqi olur, növbəti video seçən
+      # onu dəftərinə toplayır (video-durum.cjs birlesdir). Decision API ayrıca paydır — sayılmır.
+      - name: Gemini dəftəri
+        id: defter
+        if: always()
+        continue-on-error: true
+        run: node .github/scripts/video-durum.cjs defter-ferq "$RUNNER_TEMP/gemini-say/gemini.json" video-durum/ferq.json
+      - name: Gemini dəftəri (artefakt)
+        if: always() && steps.defter.outputs.var == '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: video-durum
+          path: video-durum/ferq.json
+          retention-days: 2
       - name: «son-deqiqe» budağına yaz
         env:
           URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
