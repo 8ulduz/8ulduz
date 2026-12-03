@@ -43,15 +43,17 @@ test("Türkiyə haqqında: Azerbaijan–Turkey news is Azerbaijani news; ambiguo
 test("Türkiyə payı: one a Baku day, the second only for a hot or very strong story; posted and pending picks count; yesterday does not; manual picks pass", () => {
   const now = Date.parse("2026-12-01T10:00:00Z"), s = now / 1000, gb = Date.parse("2026-11-30T20:00:00Z") / 1000;   // Bakı günü 00:00
   const x = { id: "a", tur: "dunya", title: "İstanbulda yanğın baş verib" };
-  assert.equal(SV.turkiyeRedd(x, {}, now, {}).redd, "");
-  const bir = { pn: { [s - 600]: { n: ["instagram"], tr: 1 }, [gb - 60]: { n: ["instagram"], tr: 1 } } };   // dünənki sayılmır
+  // Sıra (turkiyeSira; sahib, 2026-12-03) bu testdə keçir: hər Türkiyə videosundan sonra Azərbaycan videosu (az) gedib — burada yalnız pay yoxlanır.
+  const az = t => ({ [t]: { n: ["instagram"], tur: "xeber" } });
+  assert.equal(SV.turkiyeRedd(x, { pn: az(s - 900) }, now, {}).redd, "");
+  const bir = { pn: { [s - 600]: { n: ["instagram"], tr: 1 }, ...az(s - 300), [gb - 60]: { n: ["instagram"], tr: 1 } } };   // dünənki sayılmır
   assert.equal(SV.turkiyeSay(bir, now), 1);
   assert.match(SV.turkiyeRedd(x, bir, now, {}).redd, /^Türkiyə payı: bu gün 1 Türkiyə videosu \(hədd 1; ikincisi yalnız qaynar və ya çox güclü hadisə; mətndə «istanbul»\)$/);
   assert.equal(SV.turkiyeRedd({ ...x, qaynar: { say: 6 } }, bir, now, {}).redd, "", "qaynar hadisə — ikinci yer");
   assert.equal(SV.turkiyeRedd({ ...x, tur: "xeber", menbeSay: 9 }, bir, now, {}).redd, "", "çox güclü: 8+ mənbə");
   assert.equal(SV.turkiyeRedd({ ...x, tur: "x", baxis: 2e6 }, bir, now, {}).redd, "", "çox güclü: 1 000 000 baxış");
   // Seçilib nəticəsi gözlənən (sn) da sayılır; nəticəsi gələn iki dəfə sayılmır.
-  const iki = { pn: { ...bir.pn, [s - 30]: { n: ["instagram"], tr: 1, sc: s - 200 } }, sn: { [s - 200]: { tr: 1 }, [s - 100]: { tr: 1 } } };
+  const iki = { pn: { ...bir.pn, [s - 30]: { n: ["instagram"], tr: 1, sc: s - 200 }, ...az(s - 10) }, sn: { [s - 200]: { tr: 1 }, [s - 100]: { tr: 1 } } };
   assert.equal(SV.turkiyeSay(iki, now), 3);
   assert.match(SV.turkiyeRedd({ ...x, qaynar: { say: 6 } }, iki, now, {}).redd, /hədd 2;/);
   // Paylaşılmayan (n: []) sayılmır; əl ilə seçim keçir; dəyişənlər; söndürmə; hava videosu deyil.

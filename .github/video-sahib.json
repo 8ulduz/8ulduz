@@ -64,7 +64,9 @@
    "dur": 14,
    "tr": true,
    "qeyd": "«Kaynak: IG/akhan.auto» yazısı örtülməlidir. Kadrda azyaşlı var — öz qaydamız.",
-   "dayan": "sahibin cavabı gözlənilir: azyaşlı qapısı 0,47 ≥ 0,45 (iş 46721145018), koordinator 2026-12-01"
+   "sahibIcaze": true,
+   "tekrar": "2026-12-03T05:45:00Z",
+   "tekrarQeyd": "dayan idi (Decision azyaşlı balı 0,47 ≥ 0,45, iş 46721145018) — sahib, 2026-12-03: «uşaq niyə buraxılmır?»; sahibIcaze: Decision sərhədi 0,60, Gemini-nin kadr hökmü qalır"
   },
   {
    "id": "2127422874570874967",
@@ -77,7 +79,10 @@
    "c": "Qarlı küçədə yolun kənarında insanlar qartopu oynayır, yanlarından avtobuslar keçir.",
    "movzu": "qis",
    "dur": 33.6,
-   "qeyd": "Saytdakı başlıq qeyri-müəyyən idi — izah kadrlardan yazılıb."
+   "qeyd": "Saytdakı başlıq qeyri-müəyyən idi — izah kadrlardan yazılıb.",
+   "sahibIcaze": true,
+   "tekrar": "2026-12-03T05:45:00Z",
+   "tekrarQeyd": "02.12-də 3 dəfə Decision azyaşlı qapısı ilə rədd oldu (bal 0,47 ≥ 0,45; qartopu oynayan insanlar) — sahib, 2026-12-03: buraxılsın; sahibIcaze: Decision sərhədi 0,60, Gemini-nin kadr hökmü qalır"
   },
   {
    "id": "2127628762195886092",
