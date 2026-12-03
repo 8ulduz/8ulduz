@@ -252,6 +252,32 @@ Nəzarətçi (`paylasim-nezaret.yml`, `.github/scripts/paylasim-nezaret.cjs`) pa
   - **Yanlış həyəcan yoxdur.** 8 gündə tutulan bütün pozuntular (186) nəzərdən keçirilib və `tests/fixtures/nezaret-gozlenen.json`-dadır: hamısı qayda olmayanda edilmiş həqiqi təkrardır (Türkiyə payından əvvəl gündə 3–6 Türkiyə videosu; hadisə qaydasından əvvəl Vaşinqton səfəri seriyası, «Sabah»–«Barselona», Şabanova, Fira Cəlilova …). Sərhəddə olanlar siyahının qeydindədir. Yolda tapılan yanlış birləşmələr (tire, ölkə adı, mətnin dərinliyi, Naxçıvan, Premyer Liqa, hava xəbərdarlığı, icmal) düzəlib və testdə qalır. Siyahıdan kənar yeni işarə testi düşürür.
   - **Kadr izi.** 8 günün 21 945 fərqli video cütündən heç biri eyni sayılmır: ən yaxını 12/12/16 bitdir, hədd 8 bitdir. «3 kadrdan 2-si ≤ 10 bit» qaydası iki fərqli qəza videosunu (1/9/17) eyni sayırdı. Hava videoları gündən-günə 2/7/7 bit qədər oxşardır, ona görə kadrla müqayisə olunmur.
 
+## Uğursuz paylaşımın təkrarı və sayğacı (koordinator, 2026-12-03)
+
+Video Facebook və ya Instagram-a xəta ilə getmədisə, həmin şəbəkəyə avtomatik yenidən göndərilir.
+
+- **Kim başladır.** «Paylaş» addımı uğursuz şəbəkələri `ugursuz` çıxışına yazır, ilk paylaşım anını isə `pt` çıxışına (pəncərə jurnalının açarı). «Təkrar cəhdi planla» addımı `paylasim-tekrar.yml`-i dispatch edir. Video işi bunu gözləmir, ona görə TikTok və YouTube gecikmir.
+- **Nə vaxt.** `PAYLASIM_TEKRAR_S` (900 s, yəni 15 dəqiqə) sonra. Alınmasa ikinci cəhd yenə 15 dəqiqə sonradır. Üçüncü cəhd yoxdur.
+- **Nə təkrarlanmır.**
+  - Facebook növbəsinin ötürməsi (`fbNovbe`: 24 saatda 30 Reels, 25/40 dəqiqə ara). Bu xəta deyil.
+  - Məhdudiyyət cavabı (`GERI_KOD`). Bu halda tezliyin sığortası işə düşür.
+  - Hesab videosunun söndürülmüş şəbəkəsi, platformada artıq olan video.
+  - Instagram dərci qəbul edib (media nömrəsi və ya `PUBLISHED`), post isə son medialarda görünmür (`DERC_OLUB`). Gec görünə bilər, təkrar ikinci nüsxə olardı.
+- **Eyni video iki dəfə getmir.**
+  - Təkrar əvvəlcə başqa işlərin vəziyyət fərqlərini birləşdirir, ilk işinkini də. İlk işin nəticəsi (`pn[pt]`) vəziyyətdə yoxdursa, bu cəhd keçir.
+  - Vəziyyətdə şəbəkənin yazısı (`state[şəbəkə][id]`) varsa, göndərilmir.
+  - Platformanın öz siyahısı (`platformaTekrar`) yükləmədən və dərcdən əvvəl oxunur. İlk cəhd xətaya baxmayaraq dərc olunubsa, orada görünür.
+  - Eyni ilk işin təkrarları ardıcıldır (`concurrency: paylasim-tekrar-<iş>`).
+  - Nəzarətçinin blokları (`VIDEO_BLOK`) təkrarda da oxunur.
+- **Nəticə.** İlk cəhdin pəncərə jurnalı yazısına düşür, yeni yazı açılmır. Saatın sayı, Türkiyə payı və gecikmə videonu bir dəfə sayır.
+  - `x`: ilk cəhddə alınmayan şəbəkə. `xe`: onun xətası.
+  - `tk[şəbəkə]`: `{ c: cəhd, ok, t, e }` və ya `s: 1` (ötürüldü).
+  - Alınan şəbəkə `n`-ə əlavə olunur.
+  - Nəticə vəziyyətə «video-durum» fərqi kimi gedir. Növbəti seçən onu birləşdirir, təkrar keşə yazmır.
+- **Sayğac.** Gündəlik hesabatda (`qaynar-hesabat.cjs` `ugursuzSay`) son 24 saat üzrə şəbəkə başına bunlar sayılır: ilk cəhddə alınmayan, təkrarla alınan, təkrarla da alınmayan, ötürülən, təkrarsız qalan və əsas səbəb.
+- **Söndürmək:** Variables `PAYLASIM_TEKRAR=0`.
+- **Test:** `tests/paylasim-tekrar.test.cjs`.
+
 ## Seçim: bir hadisə, öz görüntü, gecə (sahibin qərarı, 2026-11-27)
 
 Sahib rəqibin Reels-ini göstərdi: Baku.ws, «"Beşiktaş"ın 10-dan çox azarkeşi saxlanılıb», stadionun öz kadrı ilə. Bizdə bu hadisənin videosu olmadı. Düzəliş «A» təsdiqləndi: «A B ni də» (B və Telegram yolu — mənbə videosunun yeni yolları, `video-menbe.cjs`, ayrıca işdir).

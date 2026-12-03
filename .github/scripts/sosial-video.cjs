@@ -86,6 +86,8 @@ function options(env = process.env) {
 // Sığorta (koordinator, 2026-11-29): Instagram/Facebook məhdudiyyət cavabı verəndə (2207051 — 2026-11-13-də Instagram bizə qoymuşdu, spam,
 // «too many», kod 4/32/368/613) tezlik GERI_SAAT (24) saat əvvəlki səviyyəyə enir: ara 30 dəqiqə, gündə 30. state.geri-yə yazılır,
 // gündəlik hesabatda görünür; vaxtı bitəndə özü qalxır.
+// Instagram dərci qəbul edib (media nömrəsi və ya PUBLISHED), post isə son medialarda görünmür: avtomatik təkrar olmur (paylas).
+const DERC_OLUB = /amma post hesabın son mediaları arasında görünmür/;
 const GERI_KOD = /2207051|spam|too many|rate limit|limit(?:i)? (?:reached|exceeded)|\(#(?:4|32|368|613)\)|"code":\s*(?:4|32|368|613)\b/i;
 const geriAktiv = (state, now, env = process.env) => {
   const g = state?.geri;
@@ -1702,8 +1704,30 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
   return { x };
 }
 
+// Təkrar cəhdin nəticəsi ilk cəhdin pəncərə jurnalı yazısına (pn[pt]) düşür — yeni yazı açılmır: saatın sayı, Türkiyə payı, gecikmə və
+// gündəlik hesabat videonu bir dəfə sayır. n-ə alınan şəbəkə, tk-ya şəbəkə üzrə { c: cəhd, ok, t, e: xəta } və ya s: 1 (ötürüldü —
+// növbə, platformada artıq var, vəziyyətdə paylaşılıb). Fərq (video-durum.cjs ferqOps) əlavədir: siyahıya element, xəritəyə açar.
+// İlk cəhdin yazısı (fərqi birləşdirilməyibsə) yoxdursa, yenisi həmin açarla açılır.
+function tekrarYaz({ state, x, tk, res, t, ids }) {
+  const pn = (state.pn ||= {}), e = pn[tk.pt] || (pn[tk.pt] = { n: [], tur: x.tur || "xeber", ...(x.qaynar ? { q: 1 } : {}), ...(x.turkiye ? { tr: 1 } : {}) });
+  for (const net of tk.nets) {
+    const ok = res.posted.includes(net), xeta = res.failed.includes(net);
+    (e.tk ||= {})[net] = ok || xeta ? { c: tk.cehd, ok: ok ? 1 : 0, t, ...(xeta && res.xeta?.[net] ? { e: res.xeta[net] } : {}) } : { c: tk.cehd, s: 1, t };
+  }
+  if (!res.posted.length) return;
+  e.n = [...new Set([...(Array.isArray(e.n) ? e.n : []), ...res.posted])];
+  if (Object.keys(ids).length) e.i = { ...(e.i || {}), ...ids };
+  if (x.tur !== "hava" && !state.hd?.[x.id]) (state.hd ||= {})[x.id] = { t, title: S.clean(x.title).slice(0, 160), ...hadiseIzi(x) };
+  if (x.qaynar) { const q = (state.qv ||= {})[x.id]; if (q) q.nets = [...new Set([...(q.nets || []), ...res.posted])]; else state.qv[x.id] = { t, ilk: x.qaynar.ilk, siqnal: x.qaynar.siqnal, say: x.qaynar.say, title: x.title, nets: res.posted }; }
+  if (x.sahibId && !state.sq?.[String(x.sahibId)]?.s) { const sid = String(x.sahibId); (state.sq ||= {})[sid] = { ...VD.sahibGiris(state, sid), s: 1, p: 0, t, nets: res.posted.join("+") }; }
+}
+
 // paylas: hazır videonu hər şəbəkəyə yükləyir. Nəticə state-ə yazılır; hamısı alınmasa iş qırmızıdır.
-async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: f = globalThis.fetch, log = console.log, blokOxu = VB.oxu }) {
+// Uğursuz şəbəkə (xəta ilə; Facebook növbəsinin ötürməsi və məhdudiyyət cavabı — GERI_KOD — yox) res.tekrarla-dadır: «Paylaş» onu
+// paylasim-tekrar.yml-ə verir, o, 15 dəqiqə sonra yalnız həmin şəbəkəyə yenidən cəhd edir (tekrar: { nets, pt, cehd }; ən çox 2 dəfə —
+// koordinator, 2026-12-03). Təkrarda eyni video iki dəfə getmir: vəziyyətdə şəbəkənin yazısı varsa (state[şəbəkə][id]) ötürülür,
+// platformanın öz siyahısı (platformaTekrar) yükləmədən və dərcdən əvvəl yoxlanır — ilk cəhd əslində dərc olunubsa, orada görünür.
+async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: f = globalThis.fetch, log = console.log, blokOxu = VB.oxu, tekrar: tc = null }) {
   const x = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
   let meta = {};
   try { meta = JSON.parse(fs.readFileSync(path.join(dir, "video.json"), "utf8")); } catch {}
@@ -1720,12 +1744,13 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   const video = fs.readFileSync(path.join(dir, "video.mp4"));
   // Mənbənin videosu və ya şəkilləri montajda işlənibsə (video.json menbeVideo, sekil) mətndə «Görüntü: <mənbə>»; işlənməyibsə bank kliplərinin krediti qalır.
   const gorunen = meta.menbeVideo || meta.sekil ? { goruntu: [{ p: "Mənbə" }], goruntuMenbe: meta.goruntu } : {};
-  const nets = networks(env), t = Math.floor(now / 1000), res = { posted: [], failed: [] }, ids = {}, links = {};   // ids: şəbəkənin media nömrəsi (sınaq ölçüsü)
+  const nets = networks(env).filter(n => !tc || tc.nets.includes(n.name)), t = Math.floor(now / 1000), res = { posted: [], failed: [] }, ids = {}, links = {};   // ids: şəbəkənin media nömrəsi (sınaq ölçüsü)
   const hide = s => [env.FB_PAGE_TOKEN, ...nets.map(n => n.token)].filter(k => k && k.length > 8).reduce((m, k) => m.split(k).join("***"), String(s?.message || s));
   // Şəbəkələr eyni anda (2026-11-30 ölçüsü, 104 video: Facebook ~37 s — yükləmə, emal, keçidli şərh — bitməmiş Instagram başlamırdı;
   // «Paylaş» median 89 s idi). Hər şəbəkə öz işini görür, nəticə siyahıya şəbəkələrin sırası ilə düşür. VIDEO_PAYLAS_PARALEL=0 — ardıcıl.
   const bir = async net => {
     try {
+      if (tc && state?.[net.name]?.[x.id]) { log(`${net.name}: təkrar cəhd lazım deyil — video artıq paylaşılıb (vəziyyət)`); return null; }
       if (x.tur === "hesab" && VHS.sebekeSondu(net.name, env)) { log(`${net.name}: hesab videosu bu şəbəkədə söndürülüb (HESAB_${net.name.toUpperCase()}=0)`); return null; }
       if (net.name === "facebook") { const n = fbNovbe(state, now, x, env); if (n) { log(`facebook: video ötürülür (${n})`); res.novbe = n; return null; } }
       if (!(await net.prepare(f, log))) return null;
@@ -1754,11 +1779,16 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
     if (!r) continue;
     if (r.ok) { state[net.name][x.id] = t; res.posted.push(net.name); if (r.id) ids[net.name] = String(r.id); if (r.link) links[net.name] = r.link; continue; }
     res.failed.push(net.name);
+    (res.xeta ||= {})[net.name] = String(r.e).slice(0, 120);
+    // Təkrar yoxdur: məhdudiyyət cavabı (sığorta işə düşür) və platformanın dərci qəbul etdiyi, amma postun görünmədiyi hal (DERC_OLUB —
+    // gec görünə bilər, təkrar ikinci nüsxə olardı).
+    if (!GERI_KOD.test(r.e) && !DERC_OLUB.test(r.e)) (res.tekrarla ||= []).push(net.name);
     if (GERI_KOD.test(r.e)) {
       state.geri = { t, net: net.name, sebeb: r.e.slice(0, 200) };
       log(`::warning::${net.name}: məhdudiyyət cavabı — tezlik ${num(env.GERI_SAAT, 24)} saat əvvəlki səviyyəyə enir (ara 30 dəq, gündə 30)`);
     }
   }
+  if (tc) { tekrarYaz({ state, x, tk: tc, res, t, ids }); return res; }
   // Hava videosu ayrıca qaydadır: xəbər videosunun siyahısına (fasilə, gündəlik hədd, mövzu) düşmür.
   // Seçim günü (x.gun): 23:47-də seçilən video 00:00-dan sonra paylaşılanda növbəti günün hava videosu ötürülürdü (2026-11-29 auditi).
   // Qaynar hadisənin videosu (sosial-video.cjs qaynarlar): rəqiblərlə gündəlik müqayisə üçün (qaynar-hesabat.cjs) — ilk xəbər, siqnal,
@@ -1772,7 +1802,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   // ga: aşkarlama (dərc → ilk görünmə), gn: gözləmə (ilk görünmə → seçim), gh: hazırlıq (seçim → platforma), saniyə.
   const ilk = Number(x.ilk) || null, secildi = Number(x.secildi) || null;
   const hisse = g == null ? {} : { ...(ilk && ilk * 1000 >= src ? { ga: Math.round(ilk - src / 1000) } : {}), ...(ilk && secildi && secildi >= ilk ? { gn: secildi - ilk } : {}), ...(secildi && t >= secildi ? { gh: t - secildi } : {}) };
-  (state.pn ||= {})[t] = { n: res.posted, tur: x.tur || "xeber", ...(x.qaynar ? { q: 1 } : {}), ...(res.failed.length ? { x: res.failed } : {}), ...(g != null ? { g } : {}), ...hisse, ...(secildi ? { sc: secildi } : {}), ...(meta.cagiris != null ? { cg: meta.cagiris ? 1 : 0 } : {}), ...(Object.keys(ids).length ? { i: ids } : {}), ...(x.turkiye ? { tr: 1 } : {}) };
+  (state.pn ||= {})[t] = { n: res.posted, tur: x.tur || "xeber", ...(x.qaynar ? { q: 1 } : {}), ...(res.failed.length ? { x: res.failed } : {}), ...(res.xeta ? { xe: res.xeta } : {}), ...(g != null ? { g } : {}), ...hisse, ...(secildi ? { sc: secildi } : {}), ...(meta.cagiris != null ? { cg: meta.cagiris ? 1 : 0 } : {}), ...(Object.keys(ids).length ? { i: ids } : {}), ...(x.turkiye ? { tr: 1 } : {}) };
   const sq = meta.ses_qrup || x.ses_qrup;
   // a, m, ist (audit-axin, 2026-12-01): Azərbaycan maraq balının ölçüsü (az-maraq.yml) mövzu, hesab və istiqamət üzrə bölünür.
   const xa = x.tur === "x" ? String(x.sourceUrl || "").match(/^https:\/\/x\.com\/([A-Za-z0-9_]{1,20})\//)?.[1] || "" : x.esli?.hesab || "";
@@ -1980,7 +2010,32 @@ async function main() {
     const res = await paylas({ dir: a1, state, now });
     writeState(stateFile, state);
     if (res.blok && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, "blok=1\n");
+    // Təkrar cəhd (paylasim-tekrar.yml): uğursuz şəbəkələr və pəncərə jurnalının açarı (pn — paylaşım anı).
+    if (res.tekrarla?.length) { output("ugursuz", res.tekrarla.join(",")); output("pt", String(Math.floor(now / 1000))); }
     if ((res.failed.length && !res.posted.length) || res.dayan) process.exitCode = 1;
+    return;
+  }
+  // Uğursuz şəbəkəyə təkrar cəhd (paylasim-tekrar.yml): tekrar <qovluq> <şəbəkələr> <pn açarı> <cəhd> <fərq.json>. Vəziyyət keşdən oxunur,
+  // əvvəl başqa işlərin fərqləri birləşdirilir (ilk cəhdin özününkü də), nəticə yalnız fərq kimi yazılır (video-durum artefaktı) — növbəti
+  // seçən onu birləşdirir; keşə yazılmır (seçənin vəziyyətini üstələməsin).
+  if (cmd === "tekrar") {
+    const [pt, cehd, cixis] = process.argv.slice(5);
+    await VDR.birlesdir({ state, now, ilk: true });
+    // İlk işin nəticəsi (pn[pt]) vəziyyətdə olmalıdır: yoxdursa fərqi hələ birləşməyib — vəziyyətə güvənmək olmur (şəbəkənin yazısı) və
+    // təkrarın fərqi bütöv yazı kimi gedib ilk işinkini üstələyərdi. Bu cəhd keçir, şəbəkələr növbəti cəhdə (ikincidən sonra — heç).
+    if (!state.pn?.[pt]) {
+      console.log(`::warning::təkrar: ilk işin paylaşım nəticəsi (pn ${pt}) vəziyyətdə hələ yoxdur — bu cəhd keçir`);
+      output("var", "0"); output("ugursuz", String(a2 || "").split(/[\s,]+/).filter(Boolean).join(","));
+      return;
+    }
+    const evvel = JSON.parse(JSON.stringify(state));
+    const res = await paylas({ dir: a1, state, now, tekrar: { nets: String(a2 || "").split(/[\s,]+/).filter(Boolean), pt: Number(pt), cehd: Number(cehd) || 1 } });
+    const d = { v: 1, run: String(process.env.GITHUB_RUN_ID || ""), t: Math.floor(now / 1000), state: VDR.ferqOps(evvel, state).filter(op => !["fr", "sn", "sv", "xi"].includes(op.p[0])), gemini: null, iz: [] };
+    if (cixis) { fs.mkdirSync(path.dirname(path.resolve(cixis)), { recursive: true }); fs.writeFileSync(cixis, JSON.stringify(d)); }
+    output("var", d.state.length ? "1" : "0");
+    output("ugursuz", (res.tekrarla || []).join(","));
+    if (res.blok && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, "blok=1\n");
+    if (res.failed.length && !res.posted.length) process.exitCode = 1;
     return;
   }
   // Kadr yoxlaması (X, kanal, dünya videosu və mənbə videolu xəbər) 2026-11-27-dən seçimin içindədir (sec): əvvəlki ayrıca addımlar
@@ -1989,7 +2044,7 @@ async function main() {
   process.exitCode = 2;
 }
 
-module.exports = { platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
+module.exports = { tekrarYaz, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
   yasSetri, turkiyeOptions, turkiyeSay, turkiyeSira, turkiyeRedd, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, SN_DEQ };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });

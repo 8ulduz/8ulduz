@@ -484,11 +484,13 @@ test("sosial-video: Instagram Reels — resumable upload, waits for FINISHED, ca
   assert.equal(konteyner(m7), 4);
   assert.equal(dercId(m7), "558");
   const m6 = meta({ fail: { igUpload: 4 } });
-  assert.deepEqual(await igRun(m6), { posted: [], failed: ["instagram"] });
+  const r6 = await igRun(m6);
+  assert.deepEqual([r6.posted, r6.failed, r6.tekrarla], [[], ["instagram"], ["instagram"]], "yüklənmədi — 15 dəq sonra təkrar (paylasim-tekrar.yml)");
   assert.equal(yukleme(m6), 4, "ən çox dörd cəhd");
   assert.ok(!m6.calls.some(c => /media_publish$/.test(c.url)), "yüklənməmiş konteyner dərc olunmur");
   const m9 = meta({ fail: { igUpload: 2 } });
-  assert.deepEqual(await igRun(m9, [], { VIDEO_IG_CEHD: "2" }), { posted: [], failed: ["instagram"] });
+  const r9 = await igRun(m9, [], { VIDEO_IG_CEHD: "2" });
+  assert.deepEqual([r9.posted, r9.failed, r9.tekrarla], [[], ["instagram"], ["instagram"]]);
   assert.equal(yukleme(m9), 2, "VIDEO_IG_CEHD cəhd sayını dəyişir");
   // Server vaxt həddindən sonra emalı bitirib: köhnə konteyner FINISHED — yenidən yüklənmir, o dərc olunur.
   const m8 = meta({ fail: { igUpload: 1, igGec: true } }), logs8 = [];
@@ -504,7 +506,7 @@ test("sosial-video: Instagram Reels — resumable upload, waits for FINISHED, ca
 test("sosial-video: one network failing does not stop the other; tokens never reach the log; no key — no network", async () => {
   const { dir } = readyDir(), { f } = meta({ fail: { fbStart: true } }), logs = [];
   const r = await SV.paylas({ dir, env: ENV, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: f, log: s => logs.push(s) });
-  assert.deepEqual(r, { posted: ["instagram"], failed: ["facebook"] });
+  assert.deepEqual([r.posted, r.failed, r.tekrarla], [["instagram"], ["facebook"], ["facebook"]]);
   assert.ok(logs.some(s => /facebook: video alınmadı — başlanğıc: .*no permission \*\*\*/.test(s)), logs.join("\n"));
   assert.ok(!logs.join("\n").includes("PAGEtoken123456") && !logs.join("\n").includes("EAAuserTOKEN123456"));
   assert.deepEqual(SV.networks({}), []);
@@ -930,7 +932,8 @@ test("sosial-video: the posted line carries the platform id and link; video.json
   // Görünmür: dərc cavabı nömrə verdi, amma son medialarda yoxdur — alınmadı, saatlıq saya düşmür.
   const { dir: d2 } = readyDir(), logs2 = [], st2 = SV.readState("/yoxdur", NOW);
   const r2 = await SV.paylas({ dir: d2, env: { ...ENV, VIDEO_FACEBOOK: "0", VIDEO_IG_GORUN_S: "0", VIDEO_IG_GORUN_MS: "1" }, now: NOW, state: st2, fetch: meta({ fail: { igGorunmur: true } }).f, log: s => logs2.push(s) });
-  assert.deepEqual(r2, { posted: [], failed: ["instagram"] });
+  // Dərc qəbul olunub, post görünmür: avtomatik təkrar yoxdur (gec görünsə ikinci nüsxə olardı).
+  assert.deepEqual([r2.posted, r2.failed, r2.tekrarla], [[], ["instagram"], undefined]);
   assert.ok(logs2.some(s => /^instagram: video alınmadı — dərc cavabı media nömrəsi verdi \(IG1\), amma post hesabın son mediaları arasında görünmür/.test(s)), logs2.join("\n"));
   assert.ok(!st2.instagram?.[x.id]);
 });
