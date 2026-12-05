@@ -875,7 +875,7 @@ function clipFilter(c, i) {
   else if (c.tamEn) {
     // Tam en: kadr kəsilmir; fonda onun böyüdülmüş, bulanıq, bir az tünd nüsxəsi.
     const m = tamEnXerite(c);
-    body = `${head},split=2[f${i}a][f${i}b];[f${i}b]scale=${W}:${H}:force_original_aspect_ratio=increase:flags=bicubic,crop=${W}:${H},boxblur=30:3,eq=brightness=-0.08[f${i}g];`
+    body = `${head},split=2[f${i}a][f${i}b];[f${i}b]${c.ortukFon ? `${c.ortukFon},` : ""}scale=${W}:${H}:force_original_aspect_ratio=increase:flags=bicubic,crop=${W}:${H},boxblur=30:3,eq=brightness=-0.08[f${i}g];`
       + `[f${i}a]scale=${m.sx}:${m.sy}:flags=bicubic[f${i}o];[f${i}g][f${i}o]overlay=${-m.ox}:${-m.oy}${ort}`;
   }
   else if (!fitsWide(c)) body = `${head},scale=${W}:${H}:force_original_aspect_ratio=increase:flags=bicubic,crop=${W}:${H}${ort}`;
@@ -893,7 +893,7 @@ function clipFilter(c, i) {
     // Kənar yumşaq (alfa kənardan YUMSAQ piksel içəri 0 → 255): düzbucaqlının sərt kənarı görünmür.
     // Filtr qrafında ifadənin içindəki vergül «\,» ilə qaçırılır.
     const F = require("./video-ortuk.cjs").YUMSAQ, alfa = `255*clip(min(min(X\\,W-1-X)\\,min(Y\\,H-1-Y))/${F}\\,0\\,1)`;
-    out += `;[${a}]split=2[${a}a][${a}b];[${a}b]crop=${q.w}:${q.h}:${q.x}:${q.y},boxblur=lr=${q.r}:lp=2:cr=${q.rc}:cp=2,format=yuva420p,geq=lum='lum(X\\,Y)':cb='cb(X\\,Y)':cr='cr(X\\,Y)':a='${alfa}'[${a}p];[${a}a][${a}p]overlay=${q.x}:${q.y}[y${i}_${k + 1}]`;
+    out += `;[${a}]split=2[${a}a][${a}b];[${a}b]crop=${q.w}:${q.h}:${q.x}:${q.y},boxblur=lr=${q.r}:lp=2:cr=${q.rc}:cp=2,format=yuva420p,geq=lum='lum(X\\,Y)':cb='cb(X\\,Y)':cr='cr(X\\,Y)':a='${alfa}'[${a}p];[${a}a][${a}p]overlay=${q.x}:${q.y}${q.en?.length ? `:enable='${require("./video-ortuk.cjs").enIfade(q.en)}'` : ""}[y${i}_${k + 1}]`;
   });
   return `${out};[y${i}_${c.yamaq.length}]setsar=1[c${i}]`;
 }
@@ -903,6 +903,13 @@ function clipFilter(c, i) {
 function ortukKlip(c, ortuk, p) {
   const VO = require("./video-ortuk.cjs"), blokUst = p ? blok(p).fadeTop : H;
   if (c.tamEn && p && !(c.blokUst > 0)) c = { ...c, blokUst };   // tam en kadrı blokun üstündə (tamEnXerite)
+  // Vaxtlı örtük (video-ortuk.cjs qutuVaxtlari; b.vaxt — mənbə saniyələri): bu kadrın (ss, d) yerli vaxtına çevrilir (en); kadra düşməyən düşür.
+  const ss = Number(c.ss) || 0, dd = Number(c.d) || 0;
+  ortuk = { ...ortuk, sil: (ortuk.sil || []).map(b => {
+    if (!Array.isArray(b.vaxt)) return b;
+    const r2 = v => Math.round(v * 100) / 100, en = b.vaxt.map(([a, e]) => [r2(Math.max(0, a - ss)), r2(e - ss)]).filter(([a, e]) => e > 0 && (!dd || a < dd));
+    return en.length ? { ...b, en } : null;
+  }).filter(Boolean) };
   const wide = fitsWide(c);
   // Örtükdən yayınan kəsim yeri (kesmeYeri) üzü kəsirsə üzə görə yer qalır (uzKesim); tam en kadrında yer yoxdur.
   let cx = c.cx;
@@ -913,7 +920,10 @@ function ortukKlip(c, ortuk, p) {
   let k = process.env.VIDEO_ZUM !== "0" && !c.tamEn ? (VO.cixar(ortuk.sil, m, W, H, blokUst) || VO.zum(ortuk.sil, m, W, H, blokUst)) : null;   // VIDEO_ZUM=0: həmişə panel
   if (k && !uzlerGorunur(k, c.uzler)) k = null;
   const mm = k || m, yamaq = VO.yamaqlar(ortuk.sil, mm, W, H, blokUst);
-  return { ...d, ...(k ? { kesim: k } : {}), ortuk: VO.filtr(ortuk.sil, mm, W, H, blokUst, COLOR.bg), ...(yamaq.length ? { yamaq } : {}) };
+  // Tam en fonu (koordinator, 2026-12-02; Rachel önizləməsi — bulanıq fonda ekranın sarı yazısı ləkə kimi qaldı): fon mənbənin öz
+  // kadrından bulandırılır — örtük (delogo) fondan əvvəl, mənbə koordinatlarında da qoyulur (ortukFon).
+  const fon = c.tamEn && c.w > 0 && c.h > 0 ? VO.filtr(ortuk.sil, { sx: c.w, sy: c.h, ox: 0, oy: 0 }, c.w, c.h, c.h + 100, COLOR.bg) : "";
+  return { ...d, ...(k ? { kesim: k } : {}), ortuk: VO.filtr(ortuk.sil, mm, W, H, blokUst, COLOR.bg), ...(fon ? { ortukFon: fon } : {}), ...(yamaq.length ? { yamaq } : {}) };
 }
 // Liqatura yoxdur (koordinator, 2026-11-30; iş 46482747508, «Bəlalı sevgi filmi»): Roboto-nun «fi» liqaturası i-nin nöqtəsini udur və
 // başlıq «fılmi», «fıkir», «fıziki» kimi oxunurdu (ASS-də mətn düzgün idi). libass-in sadə formalaşdırması (HarfBuzz-suz, FriBidi) liqatura
