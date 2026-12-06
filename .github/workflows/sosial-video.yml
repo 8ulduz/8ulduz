@@ -624,16 +624,37 @@ jobs:
               node .github/scripts/video-xeber.cjs video-out/xeber.json video-out/video.mp4
             fi
           }
-          montaj
+          # Qəsdən rədd (kod 3: tərcümə, səs sərhədi, sərt qapı, saytın qaydası; koordinator, 2026-12-06) — addım uğurla bitir, «Montaj
+          # qapısı (bağlı qapı)» düşür. Bu addımın düşməsi həmişə həqiqi xətadır (ffmpeg, çöküş) — paylaşım nəzarətçisi onu belə sayır.
+          yigim() {
+            local rc=0
+            "$@" || rc=$?
+            if [ "$rc" = 3 ]; then
+              echo "redd=1" >> "$GITHUB_OUTPUT"
+              echo "montaj qapısı: $(head -c 300 video-out/redd.txt 2>/dev/null)"
+              exit 0
+            fi
+            [ "$rc" = 0 ] || exit "$rc"
+          }
+          yigim montaj
           # Oxunuş qapısı (dil_oxu.py): dinləmə hesabatı gözlənilir (montajla eyni vaxtda işləyib). Səsdə söz itibsə (kod 4) səs başqa
           # yazılışla bir dəfə də hazırlanır (VIDEO_SES_ALT=1: qısaltmanın hərfləri tire ilə) — kliplər hələ buradadır. Hökm «Videonu yoxla»dadır.
           kod=0; python3 .github/scripts/dil_oxu.py yoxla video-out/video.json "$VIDEO_DINLE_FAYL" 240 || kod=$?
           if [ "$kod" = 4 ]; then
             echo "oxunuş qapısı: səs başqa yazılışla yenidən hazırlanır"
-            VIDEO_SES_ALT=1 montaj
+            VIDEO_SES_ALT=1 yigim montaj
           fi
           # Kliplər və şəkillər artefakta getmir (ölçü; TikTok/YouTube yalnız video.mp4 + video.json götürür).
           rm -f video-out/klip-*.mp4 video-out/sekil-*.jpg
+      # Montajın qəsdən rəddi (koordinator, 2026-12-06; #664-ün davamı): video-xeber.cjs/video-hava.cjs-in qapısı «Video hazırla»nı uğurla
+      # bitirir (redd=1), bağlı qapı bu addımdır — sonrakı addımlar əvvəlki kimi ötürülür, namizəd «Saxlanan namizəd»ə yazılır. Ölçü
+      # (29.11–06.12, 7 gün): «Video hazırla»da 15 düşmə, 15-i qəsdən rədd (tərcümə), çöküş 0.
+      - name: Montaj qapısı (bağlı qapı)
+        id: montajqapi
+        if: steps.montaj.outputs.redd == '1'
+        run: |
+          echo "::error::Montaj qapısı: video hazırlanmadı — $(head -c 300 video-out/redd.txt 2>/dev/null || echo 'səbəb «Video hazırla» jurnalında')"
+          exit 1
       # Şəbəkələrin tələbi: 9:16, H.264 yuv420p, AAC 48 kHz, 3–90 s, moov əvvəldə (Instagram yükləməni oxuyarkən emal edir).
       - name: Videonu yoxla
         id: yoxla
@@ -830,7 +851,7 @@ jobs:
       # seçilib növbəni tutmasın (2026-11-29: eyni dünya videosu üç iş dalbadal seçildi və hər dəfə saxlandı). Yalnız əsl paylaşım dövrəsində;
       # «Paylaş» alınmayanda yazılmır (o, öz vəziyyətini özü saxlayır). Siyahı növbəti addımda keşə yazılır.
       - name: Saxlanan namizəd (bir də seçilməsin)
-        if: failure() && steps.sec.outputs.hazir == '1' && (steps.montaj.outcome == 'failure' || steps.yoxla.outcome == 'failure' || steps.real.outcome == 'failure' || steps.ortuk.outcome == 'failure') && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas)
+        if: failure() && steps.sec.outputs.hazir == '1' && (steps.montaj.outcome == 'failure' || steps.yoxla.outcome == 'failure' || steps.real.outcome == 'failure' || steps.ortuk.outcome == 'failure' || steps.montajqapi.outcome == 'failure') && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas)
         run: node .github/scripts/sosial-video.cjs saxla video-out
       - name: Siyahını saxla
         # Önizləmə siyahını dəyişmir: onun köhnə nüsxəsi paralel paylaşmanın yazdığını üstələməsin (eyni xəbər iki dəfə getməsin).
