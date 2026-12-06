@@ -112,3 +112,15 @@ test("diktor: render takes the translation path with the narrator (no caption), 
     assert.ok(!logs.some(s => /altyazı/.test(s) && /tərcümə/.test(s)), "tərcümə altyazısı yoxdur");
   } finally { mock.timers.reset(); fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+// Danışıqdan qısa (koordinator, 2026-12-06, #720-dən sonra): tərcüməni diktor seqmentin öz vaxtında oxuyur — uzun tərcümə sürətlənir
+// (DUBLAJ.tempoMax) və ya videonu saxlayır. Sorğu Gemini-dən hər hissənin orijinaldan qısa tərcüməsini istəyir; məna tam qalır.
+test("diktor: the translation prompt asks for a version shorter than the speech (the narrator reads it in the segment's own time), meaning kept whole, no on-screen subtitle", () => {
+  const q = require("../.github/scripts/video-yazi.cjs").tercumeQayda({ dil: "en" });
+  assert.match(q, /diktor öz vaxtında/);
+  assert.match(q, /hər hissənin tərcüməsi danışıqdan qısa olsun/);
+  assert.match(q, /hissənin vaxtından qısa sürsün/);
+  assert.match(q, /mənanı tam ver, xülasə etmə, mənadan heç nə atma/);
+  assert.doesNotMatch(q, /ekranda altyazı/, "tərcümə ekranda yazı deyil");
+  assert.doesNotMatch(q, /qısaltma,/, "«qısaltma» qadağası «danışıqdan qısa» ilə toqquşmasın");
+});
