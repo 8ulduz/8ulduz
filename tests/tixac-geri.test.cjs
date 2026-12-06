@@ -3,7 +3,9 @@
 //  • lent hələ qismən (first.json) olanda #/tixac tam lenti gözləyirdi və ana səhifənin skeletini göstərirdi (keçid 1,6–2,1 s);
 //  • Tıxac modulu gələnə qədər (bir RTT) də yenə həmin skelet çıxırdı (hər dəfə);
 //  • qismən lentdə ana səhifə saxlanmırdı: geri qayıdanda yenidən qurulurdu (0,7–1,0 s, sürüşmə yeri itirdi);
-//  • Tıxac səhifəsi hər çəkilişdə bütün lenti roadKind-dan keçirirdi (~80 ms), Videolent zolağı qayıdış anında siyahını yoxlayırdı (~150 ms).
+//  • Tıxac səhifəsi hər çəkilişdə bütün lenti roadKind-dan keçirirdi (~80 ms), Videolent zolağı qayıdış anında siyahını yoxlayırdı (~150 ms);
+//  • Waze iframe-i səhifə ilə birlikdə yüklənirdi (Android-də əsas axında): indi səhifə boyandıqdan sonra boş anda (2026-11-14 qərarı
+//    «düyməsiz, dərhal» qüvvədədir — tests/browser-logic.test.cjs dəyişmir; koordinator 2026-12-06: «B olsun»).
 // Bu test həmin geriləmələri tutur. Ana səhifənin saxlanması tests/kecid.test.cjs-dədir.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
@@ -69,6 +71,38 @@ test("tıxac → geri: the Tıxac page filters the feed for road news once per f
   let fresh = 0; const spy2 = { ...h, roadItems: l => { if (l === h.S.data.articles) fresh++; return roadItems(l); } };
   h.S.data = { articles: [...rows] }; view(spy2);
   assert.equal(fresh, 1, "yeni lent bir dəfə süzülür");
+});
+
+test("tıxac → geri: the Waze map has no button but loads after the page is painted, in idle time, into a same-size frame", async () => {
+  const mod = await import(url.pathToFileURL(path.join(root, "assets/tixac-sehife.js")).href);
+  const ctx = app(), h = run(ctx, "tixHelpers")();
+  h.S.lang = "az"; h.S.data = { articles: [] };
+  const calls = [];
+  globalThis.requestAnimationFrame = f => { calls.push("raf"); f(); return 1; };
+  const realST = globalThis.setTimeout;
+  globalThis.setTimeout = f => { calls.push("timeout"); f(); return 1; };
+  let idle = null;
+  globalThis.requestIdleCallback = (f, o) => { calls.push("idle " + o.timeout); idle = f; return 1; };
+  const tpl = { swapped: null, previousElementSibling: { removed: false, matches: s => s === ".tix-ph", remove() { this.removed = true; } }, content: "IFRAME", replaceWith(x) { this.swapped = x; } };
+  let asked = null;
+  globalThis.document = { querySelector: s => { asked = s; return tpl; } };
+  try {
+    const html = mod.view(h);
+    const at = html.indexOf('<div class="tix-map" id="tix-map">');
+    const box = html.slice(at, html.indexOf('<div class="tix-bar">', at));
+    assert.ok(box.startsWith('<div class="tix-map" id="tix-map"><iframe class="tix-ph" title="Xəritə yüklənir" tabindex="-1" aria-hidden="true"></iframe><template class="tix-tpl"><iframe title="Waze canlı xəritə" src="https://embed.waze.com/iframe?'), "əvvəl src-siz eyni ölçülü yer, Waze xəritəsi şablonda (düymə yoxdur)");
+    assert.ok(!/<button[^>]*tix-(map|open)/.test(html), "xəritə üçün düymə yoxdur");
+    assert.deepEqual(calls, ["raf", "timeout", "idle 1500"], "kadrdan sonra, boş anda (ən gec 1,5 s)");
+    assert.equal(tpl.swapped, null, "view() özü heç nə yükləmir");
+    mod.view(h);
+    assert.equal(calls.length, 3, "gözləyən yükləmə varsa ikinci dəfə planlanmır");
+    idle();
+    assert.equal(asked, "#tix-map template.tix-tpl");
+    assert.ok(tpl.previousElementSibling.removed && tpl.swapped === "IFRAME", "boş yer gedir, xəritə yerinə qoyulur");
+    globalThis.document = { querySelector: () => null };
+    mod.view(h); idle();
+    assert.equal(calls.length, 6, "növbəti çəkiliş yenidən planlayır; oxucu çıxıbsa (şablon yoxdur) heç nə yüklənmir");
+  } finally { delete globalThis.requestAnimationFrame; delete globalThis.requestIdleCallback; delete globalThis.document; globalThis.setTimeout = realST; }
 });
 
 test("tıxac → geri: the video strip checks its list in idle time, not in the frame the home page comes back", () => {

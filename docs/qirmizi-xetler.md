@@ -345,15 +345,16 @@ Qoruyucular: `tests/speed-guard.test.cjs` — real lentdə dilimli nəticə köh
 - Yoxlama: `tests/browser-logic.test.cjs` («a just-published shared story is drawn from the opening minute feed»).
 
 2026-12-06 (SÜRƏT: Tıxac → geri; sahib, telefon, Android Chrome: «sayt ümumiyyətlə gec işləyir. bu tıxacı basanda oldu. geri də çox çətin qayıdır»; ekranda Tıxac əvəzinə ana səhifənin boz skeleti). Yeni ölçü: `speed.cjs` «tixac» hissəsi (`SPEED_PART=tixac`). Ssenari belədir: soyuq açılış, sonra aşağı paneldə «Tıxac» (həqiqi toxunuş), 3 s gözləmə, sonra brauzerin geri düyməsi. İki hal ölçülür: lent hələ qismən (sahibin halı) və tam lent, ana səhifə 1600 px aşağıda. Ölçü 4× prosessorla, ayrıca Chrome-da, Android proses modeli ilə gedir (`--disable-site-isolation-trials`: Android-də xarici iframe saytla eyni prosesdə, əsas axında işləyir). Bu PC-də main (A) ilə bu dəyişiklik (B) növbə ilə ölçülüb, hər biri 6 dəfə, median:
-- qismən lent: Tıxac 1 880 ms skeletdən sonra → başlıq 130 ms, xəritə yeri 560 ms (modul şəbəkədən); geri 941 → 118 ms; qayıdandan sonra uzun işlər 976 → 75 ms; Tıxacda uzun işlər 550 → 61 ms;
-- tam lent: Tıxac 259 ms skeletdən sonra → 131 ms, skeletsiz; geri 451 → 235 ms; sürüşmə yeri 1600 → 0 idi, indi 1600 qalır.
+- qismən lent (sahibin halı): Tıxac 1 358 ms skeletdən sonra → başlıq 214 ms, xəritə yeri 376 ms, skeletsiz; geri 576 → 219 ms;
+- tam lent: Tıxac 301 ms skeletdən sonra → 305 ms, skeletsiz; sürüşmə yeri 1600 → 0 idi, indi 1600 qalır; geri 524 → 618 ms (səs-küylü: 539–1 300). Profil: geri basılanda Waze-in öz JS-i (`vendor-*.js`, xəritə ~1,5 s-də yüklənib, hələ başlanğıc işindədir) əsas axında işləyir, qayıdış onun tapşırığının bitməsini gözləyir. Xəritə toxunuşla açılsaydı (ölçülüb, sonra imtina edilib), tam lentdə geri 235 ms olurdu;
+- 2026-12-06 tam ölçüdə: əvvəl (xəritə toxunuşla) ana səhifənin A/B-si qırmızı deyildi, bfcache restored idi.
 
 Səbəblər və düzəlişlər:
 - qismən lentdə `#/tixac` tam lenti gözləyirdi (`partialOk`), skelet çəkirdi. İndi Tıxac qismən lentlə də açılır;
 - modul gələnə qədər də ana səhifənin skeleti çıxırdı. İndi Tıxacın başlığı çıxır;
 - qismən lentdə ana səhifə saxlanmırdı (`keepHome`). İndi saxlanır. Tıxacda olarkən gələn məlumat faylları (og, video, futbol, idman, sosial, hava, reklam) açarı «sərt» fərqləndirirdi və DOM atılırdı. İndi onlar yumşaqdır: DOM dərhal qayıdır, boş anda yamanır;
 - `moved()`-in `scrollTo(0, 0)`-ı brauzerin öz sürüşmə bərpası ilə yarışırdı. Geri düyməsi ilə qayıdanda indi saxlanmış yer bərpa olunur;
-- Waze iframe-i səhifə açılan kimi yüklənirdi (~3 s şəbəkə, Android-də əsas axında JS). İndi yerində «Canlı xəritəni aç» düyməsi var, iframe yalnız toxunanda yüklənir. Bu, 2026-11-14 «düyməsiz, dərhal» qərarını dəyişir (koordinatorun tapşırığı); təsdiq sahibindir;
+- Waze iframe-i səhifə ilə birlikdə yüklənirdi (~3 s şəbəkə, Android-də JS əsas axında işləyir) və Tıxac keçidinin kadrı ilə yarışırdı. İndi əvvəl eyni ölçülü boş yer çəkilir (src-siz iframe). Xəritə `<template>`-dədir və kadrdan sonra boş anda (ən gec 1,5 s) yerinə qoyulur. Oxucu arada çıxıbsa, xəritə yüklənmir. 2026-11-14 qərarı («düyməsiz, dərhal») qüvvədədir (koordinator 2026-12-06: «B olsun»);
 - Tıxac səhifəsi hər çəkilişdə ~1 100 başlığı `roadKind`-dan keçirirdi (4×-də ~80 ms). İndi lent başına bir dəfə keçirir. Videolent zolağı qayıdış anında siyahını yoxlayırdı (~150 ms). İndi bu boş anda edilir;
 - yer: Waze/Yandex ünvanları `app.js`-dən modula köçdü (`app.min.js` 169 957 → 169 642).
 

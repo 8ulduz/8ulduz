@@ -1,16 +1,19 @@
 // Tıxac-İndi səhifəsi (#/tixac): tənbəl modul — yalnız səhifə açılanda yüklənir, ilk açılışa gəlmir
 // (sahib 2026-11-19: «kodu tam incələyib artıqları təmizləyib yer açmaq lazımdır … saytın hazırki işləyişinə qəti mənfi təsir etmədən»).
 // Kod app.js-dən olduğu kimi köçürülüb; əsas koddakı köməkçilər app.js-in tixHelpers() funksiyası ilə verilir.
-// Xəritə toxunuşla açılır (sahib 2026-12-06, telefon: «sayt ümumiyyətlə gec işləyir. bu tıxacı basanda oldu. geri də çox çətin qayıdır»).
-// Waze iframe-i səhifə açılan kimi yüklənirdi: ~3 s şəbəkə və ağır JS; Android-də iframe saytla eyni prosesdə, əsas axındadır. Indi yerində
-// statik düymə var, iframe yalnız toxunanda (və ya «Yandex xəritəsi» seçiləndə) yüklənir. Seçim səhifədə qalır (5 dəqiqəlik təzələnmə,
-// ərazi düymələri), səhifədən çıxanda unudulur: növbəti açılış yenə yüngüldür. tests/tixac-xerite.test.cjs.
-let mapOn = false, H = null;
-export function openMap(draw = true) { mapOn = true; if (draw) H?.renderView(); }
-globalThis.document?.addEventListener("click", e => {
-  const b = e.target.closest?.('[data-act="tix-map"],[data-act="tix-yandex"]');
-  if (b) openMap(b.dataset.act === "tix-map"); // capture: «tix-yandex»-i app.js özü çəkir, ondan əvvəl
-}, true);
+// Xəritə səhifə boyandıqdan sonra, boş anda (sahib 2026-12-06, telefon: «sayt ümumiyyətlə gec işləyir. bu tıxacı basanda oldu. geri də çox
+// çətin qayıdır»; 2026-11-14 qərarı qüvvədədir: Waze xəritəsi düyməsiz, dərhal). Waze iframe-i səhifə ilə birlikdə yüklənirdi: ~3 s şəbəkə
+// və ağır JS, Android-də saytla eyni prosesdə, əsas axında — Tıxac keçidinin kadrı ilə yarışırdı. İndi səhifədə əvvəl eyni ölçülü boş yer
+// (src-siz iframe, CSS-i eynidir, sürüşmə yoxdur) çəkilir, xəritə <template>-dədir; kadrdan sonra boş anda (ən gec 1,5 s) yerinə qoyulur.
+// Oxucu arada səhifədən çıxıbsa heç nə yüklənmir. tests/tixac-geri.test.cjs.
+let pend = 0;
+function loadMap() {
+  pend = 0;
+  const t = document.querySelector("#tix-map template.tix-tpl");
+  if (!t) return;
+  t.previousElementSibling?.matches(".tix-ph") && t.previousElementSibling.remove();
+  t.replaceWith(t.content);
+}
 // Lentin yol xəbərləri bir dəfə süzülür (lent və dil dəyişənə qədər): hər çəkilişdə ~1 100 başlığın hamısı roadKind-dan keçirdi
 // (4×-də ~80 ms: Tıxac basılanda və 5 dəqiqəlik təzələnmədə). Süzülmüş sətirlər yenə roadItems/localRoadItems-dən keçir (az sətir).
 const ROADS = new WeakMap();
@@ -20,8 +23,7 @@ function wazeLive(a) { return `https://www.waze.com/live-map?ll=${a.lat},${a.lon
 function wazeApp(a) { return `https://www.waze.com/ul?ll=${a.lat}%2C${a.lon}&zoom=${a.zoom}`; }
 function yandexSrc(a) { return `https://yandex.com/map-widget/v1/?ll=${a.lon}%2C${a.lat}&z=${a.zoom}&l=map%2Ctrf&lang=en_US`; }
 export function view(h) {
-  H = h;
-  if (!globalThis.document?.getElementById?.("tix-map")) mapOn = false; // təzə açılış (səhifə ekranda deyil)
+  if (!pend && globalThis.requestAnimationFrame) pend = requestAnimationFrame(() => setTimeout(() => (globalThis.requestIdleCallback || setTimeout)(loadMap, { timeout: 1500 })));
   const { S, tixArea, geoArea, localRoadItems, roadItems, TRAFFIC_AREAS, esc, txt, safeHref, OUT, sourceName, shownSource, ago, bakuRush, TOUCH_UI, HOUR, loadTixac } = h;
   function roads() {
     const list = S.data?.articles || [], c = ROADS.get(list);
@@ -39,10 +41,8 @@ export function view(h) {
     // Sahib 2026-11-14: «Waze-in mobil tətbiq xəritəsi açılsın bizdə». Telefonda da Waze-in öz xəritəsi (embed.waze.com: axtarış, tıxac
     // rəngləri, «yerim» düyməsi), səhifə açılan kimi və ekran boyu. 2026-11-04-də telefonda Waze xəritə əvəzinə «tətbiqi yüklə» göstərirdi və
     // Yandex-ə keçilmişdi; 2026-11-14-də telefon brauzerində (375 px, Android) xəritə açılır. Ehtiyat: oxucu bir toxunuşla Yandex-ə keçə bilər.
-    // Xəritə yalnız bu səhifədə və yalnız toxunuşla yüklənir (yuxarıya bax).
-    const map = !mapOn
-      ? `<button type="button" class="tix-ph" data-act="tix-map" style="display:grid;place-items:center;gap:4px;width:100%;height:150px;border:0;background:#0b1220;color:#fff;font:inherit;font-weight:700;cursor:pointer"><span>🗺️ Canlı xəritəni aç</span><small style="font-weight:400;opacity:.75">${TOUCH_UI && S.tixYandex ? "Yandex" : "Waze"} · tıxac rəngləri, axtarış, yerim</small></button>`
-      : TOUCH_UI && S.tixYandex
+    // Xəritə yalnız bu səhifədə yüklənir, səhifə boyandıqdan sonra (yuxarıya bax).
+    const map = TOUCH_UI && S.tixYandex
       ? `<iframe title="Canlı tıxac xəritəsi (Yandex)" src="${esc(yandexSrc(area))}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`
       : `<iframe title="Waze canlı xəritə" src="${esc(wazeSrc(area))}" allow="geolocation" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
     const rows = items.length
@@ -51,7 +51,7 @@ export function view(h) {
     return `<div class="page-h"><div><h1>Tıxac-İndi</h1><p class="sec-desc">Bakı və Abşeronun canlı yol vəziyyəti.</p></div><span class="cnt">${items.length} xəbər</span></div>
       ${rush}
       <div class="tix-jumps">${jumps}</div>
-      <div class="tix-map" id="tix-map">${map}<div class="tix-bar">${TOUCH_UI ? `<button type="button" class="tix-alt" data-act="tix-yandex">${S.tixYandex ? "Waze xəritəsinə qayıt" : "Xəritə görünmür? Yandex xəritəsi"}</button><a href="${esc(wazeApp(area))}" ${OUT}>Waze tətbiqində aç</a>` : `<a href="${esc(wazeLive(area))}" ${OUT}>Xəritəni tam ekranda aç</a>`}</div></div>
+      <div class="tix-map" id="tix-map"><iframe class="tix-ph" title="Xəritə yüklənir" tabindex="-1" aria-hidden="true"></iframe><template class="tix-tpl">${map}</template><div class="tix-bar">${TOUCH_UI ? `<button type="button" class="tix-alt" data-act="tix-yandex">${S.tixYandex ? "Waze xəritəsinə qayıt" : "Xəritə görünmür? Yandex xəritəsi"}</button><a href="${esc(wazeApp(area))}" ${OUT}>Waze tətbiqində aç</a>` : `<a href="${esc(wazeLive(area))}" ${OUT}>Xəritəni tam ekranda aç</a>`}</div></div>
       ${tixMeasure()}
       ${officialRoad()}
       <p class="tix-note">${TOUCH_UI && S.tixYandex ? "Xəritə Yandex Xəritələrdəndir." : "Xəritə Waze-dəndir."} Aşağıda son 2 saatın Bakı və Abşeron üzrə yol xəbərləri.</p>

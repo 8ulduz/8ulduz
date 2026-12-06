@@ -2578,7 +2578,7 @@ function teamView(r) {
   return S.teamFailedAt ? netErr("Komanda səhifəsi açılmadı") : skeleton();
 }
 // Tıxac-İndi səhifəsi tənbəl modulda (tixac-sehife.js): əsas kod ~4,5 KB yüngülləşir (sahib 2026-11-19: «yer açmaq lazımdır»)
-const tixHelpers = () => ({ S, tixArea, geoArea, localRoadItems, roadItems, TRAFFIC_AREAS, esc, txt, safeHref, OUT, sourceName, shownSource, ago, bakuRush, TOUCH_UI, HOUR, loadTixac, renderView }); // xəritə ünvanları (Waze, Yandex) modulun özündədir
+const tixHelpers = () => ({ S, tixArea, geoArea, localRoadItems, roadItems, TRAFFIC_AREAS, esc, txt, safeHref, OUT, sourceName, shownSource, ago, bakuRush, TOUCH_UI, HOUR, loadTixac }); // xəritə ünvanları (Waze, Yandex) modulun özündədir
 const tixLoad = () => S.tixMod ||= import("./tixac-sehife.js").then(m => { S.tixView = m.view; if (route().name === "traffic") renderView(); }).catch(() => { S.tixMod = null; });
 function trafficView() {
   if (S.tixView) return S.tixView(tixHelpers());
