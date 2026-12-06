@@ -1077,6 +1077,11 @@ Düzəlişlər:
   - silinəcək qutunun ≥ 20%-i üzün üstündədirsə klip götürülmür, seçim növbəti namizədə keçir (`qerar`, `UZ_PAY`). Kəsim də kömək etmir, çünki üzü kəsərdi;
   - üzlər bilinmirsə (Gemini cavab vermədi), kadrın orta-yuxarı hissəsinə (x 0,25–0,75, y 0,08–0,6) düşən və kadrın ≥ 1%-ni tutan yama rədd olunur;
   - son qapı eyni həndəsəni `xeber.json` `ortuk.sil` və `ortuk.uzler` ilə Gemini-siz bir də yoxlayır.
+- **Kanal klipində erkən örtük** (koordinator, 2026-12-06, C2 «b2»). Seçimdən sonrakı qapının tapması (`VO.tap`, eyni funksiya) kanal seçimində (`video-kanal.cjs` `erkenOrtuk`) kadr yoxlamasından dərhal sonra da işləyir. Gemini-yə sorğu getmir: kadr yoxlamasının birgə cavabı oxunur, o yoxdursa erkən yoxlama keçilir.
+  - Qərarı «klip götürülmür» olan klip seçilmir, jurnalda «kanal videosu: erkən örtük: atıldı (…)». Eyni dövrədə növbəti kanal namizədi sınanır.
+  - Qapı (`ortukluSec`: tapma, düzəliş, montajdan əvvəlki yoxlama) dəyişmir — klip iki dəfə yoxlanır.
+  - Kanal klipi örtüyə görə atılanda (erkən və ya qapıda) həmin dövrədə yalnız Azərbaycan namizədi (sayt xəbəri, kanal) sınanır: yer X-ə, dünyaya, hesaba düşmür. Bir dövrədə ən çox 2 əvəz (`evez`, `ORTUK_CEHD`).
+  - Ölçü (26 saat, iş 47653937833): 24 kanal videosundan 7-si qapıda atılıb; tapmanın qərarı ilə 1-i (iş 47526461150, «zolaq üzün üstündədir»), 5-i montajdan əvvəlki yoxlamada, 1-i keçici yazı kəsilmədiyi üçün. Tapma kanal klipində median 0,9 s, ən çox 2,7 s. Söndürmək: `VIDEO_ERKEN_ORTUK=0`.
 - **Gemini sərfi** (koordinator, 2026-11-30: pulsuz günlük hədd 18:17 UTC-də bitdi). Sorğuları kvota dəftəri (`gemini-say.cjs`) mərhələ ilə sayır: «yad örtük: tapma / montajdan əvvəl / son qapı».
   - Bir video adətən 3 sorğu xərcləyir: tapma 1, montajdan əvvəl 1, son qapı 1. Cavab JSON deyilsə və ya boşdursa, hər mərhələ bir dəfə təkrarlanır, ən çox 6 olur. Seçimdə rədd olunan hər namizəd üçün +2 (tapma və montajdan əvvəl).
   - PR-dakı nümunə addımı artıq sorğu xərcləmir (yuxarıda).

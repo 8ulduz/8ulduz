@@ -739,3 +739,43 @@ test("kanal sources: the two dead Instagram accounts (Invalid user id #110) are 
   }
   assert.ok(!/"hesab":"(publikaaz|milli\.az)"/.test(JSON.stringify(fayl)), "təsdiqlənməmiş yeni ad əlavə olunmayıb");
 });
+
+// Erkən örtük (koordinator, 2026-12-06, C2 «b2»): seçimdən sonrakı qapının tapması (video-ortuk.cjs tap) kanal seçimində də işləyir — 0 sorğu
+// (kadr yoxlamasının birgə cavabı). İş 47526461150 (05.12 13:57 UTC): «Dünyanın ən əsilzadə at cinsləri» klipi seçildi, mətni yazıldı, sonra
+// qapıda «zolaq … üzün üstündədir» ilə atıldı. İndi o, seçimdə atılır və eyni dövrədə növbəti kanal namizədi gedir.
+const ATLAR = "zolaq «Dünyanın ən əsilzadə atları» üzün üstündədir — təmizləmə əsas obyekti (üzü) korlayır";
+test("kanal: early overlay — the gate's own finder drops the clip in the pick (run 47526461150, a caption strip over the face) and the next kanal candidate goes; no Gemini call; at most 2 replacements", async () => {
+  const file = cfgFile(), state = SV.readState("/yoxdur", NOW), got = [], logs = [], seen = { asked: [], prompts: [] };
+  const taplar = [];
+  const tap = async f => { taplar.push(f); return taplar.length === 1 ? { redd: ATLAR, qutular: [] } : { sil: [], qutular: [], yol: "gemini+statik", ms: 900 }; };
+  // Telegram (Modern.az) və Instagram (Baku.ws) — iki kanal namizədi.
+  const env = { ...ENV, FB_PAGE_TOKEN: "EAAsinaqTOKEN1234567890", IG_USER_ID: "17841400000000000" };
+  const x = await K.hazirla({ now: NOW, state, env, fetch: net({ seen }), policy, dir: tmp(), log: s => logs.push(s), file,
+    deps: { indir: indir(got), kadrlar, tap, birgeVar: () => true } });
+  assert.ok(x, logs.join("\n"));
+  assert.equal(taplar.length, 2);
+  const atilan = logs.find(s => s.startsWith("kanal videosu: erkən örtük: atıldı ("));
+  assert.ok(atilan && atilan.includes(ATLAR), logs.join("\n"));
+  const link = atilan.split(" — ").pop();
+  assert.notEqual(x.sourceUrl, link, "növbəti namizəd");
+  assert.equal(got.length, 2, "iki namizədin faylı");
+  assert.ok(Object.keys(state.skip).length >= 1);
+  const gem = seen.asked.filter(u => /generativelanguage/.test(u)).length;
+  // Birgə cavab yoxdursa erkən yoxlama keçilir (sorğu getmir) — qapı onsuz da yoxlayır.
+  assert.equal(await K.erkenOrtuk("yox.mp4", { env: {}, deps: { birgeVar: () => false, tap: async () => { throw new Error("çağırılmamalı"); } } }), "");
+  assert.equal(await K.erkenOrtuk("v.mp4", { env: { VIDEO_ERKEN_ORTUK: "0" }, deps: { birgeVar: () => true, tap: async () => ({ redd: "x" }) } }), "");
+  assert.equal(await K.erkenOrtuk("v.mp4", { env: {}, deps: { birgeVar: () => true, tap: async () => ({ redd: ATLAR }) } }), ATLAR);
+  // Tapma Gemini soruşmur: hər namizədin sorğuları (mətn, kadr) əvvəlki kimidir — erkən yoxlama say artırmır.
+  const logs2 = [], seen2 = { asked: [], prompts: [] };
+  await K.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: { ...ENV, INSTAGRAM_VIDEO: "0", VIDEO_ERKEN_ORTUK: "0" }, fetch: net({ seen: seen2 }), policy, dir: tmp(), log: s => logs2.push(s), file,
+    deps: { indir: indir([]), kadrlar } });
+  assert.ok(gem >= seen2.asked.filter(u => /generativelanguage/.test(u)).length);
+  // Ən çox 2 əvəz: bu dövrədə 2 klip artıq atılıb (qapıda) — 3-cü atılandan sonra kanal videosu yoxdur, növbəti namizəd sınanmır.
+  const logs3 = [], ev = { n: 2, max: 2 }, g3 = [];
+  const y = await K.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: { ...ENV, INSTAGRAM_VIDEO: "0" }, fetch: net(), policy, dir: tmp(), log: s => logs3.push(s), file, evez: ev,
+    deps: { indir: indir(g3), kadrlar, tap: async () => ({ redd: ATLAR }), birgeVar: () => true } });
+  assert.equal(y, null);
+  assert.equal(ev.n, 3);
+  assert.equal(g3.length, 1, "3-cü atılandan sonra başqa fayl yüklənmir");
+  assert.ok(logs3.some(s => /bu dövrədə 3 klip örtüyə görə atıldı — 2 əvəz namizəd sınandı/.test(s)), logs3.join("\n"));
+});
