@@ -153,11 +153,12 @@ test("sahib queue: in the automatic pick the item takes the world/X place after 
   state = SV.readState("/yoxdur", NOW); calls.length = 0;
   await SV.sec({ articles: [], env: { ...env, SAHIB_NOVBE: "0" }, now: NOW, state, dir, log: () => {}, xvideo: xvideo(null), kanal: async () => null, hesab: async () => null, dunya: yox("dünya"), maraqli: async () => null });
   assert.ok(!calls.includes(ilk.id));
-  // Montaj bütöv klipi (tam: true) 120 s-dək göstərir (#595, video-xeber.cjs SAHIB_MAX_S — sonluqla birlikdə TAM_MAX_S-ə sığan klip):
-  // sahibin 88,8, 97,7 və 103,1 s-lik klipləri növbədə gözləmir.
+  // Ümumi hədd 90 s (sahib, 2026-12-06): montaj 90-a sığmayan klipi də göstərir — sonu saxlanır, başı fasiləyə çəkilir. Sahibin 88,8, 97,7
+  // və 103,1 s-lik klipləri növbədə gözləmir; növbə yalnız 180 s-dən (YouTube-un sahib həddi) uzun mənbəni gözlədir.
   const VX = require("../.github/scripts/video-xeber.cjs");
-  assert.equal(SV.sahibMaxS(), VX.SAHIB_MAX_S);
-  assert.equal(SV.sahibMaxS(), 116);
+  assert.equal(VX.SAHIB_MAX_S, 116);
+  assert.equal(SV.sahibMaxS(), 180);
+  for (const d of [88.8, 97.7, 103.1]) assert.ok(d <= SV.sahibMaxS(), String(d));
 });
 
 // Koordinator, 2026-12-01: «#1 (97,7 s) və #12 (103,1 s) … kəsmə yoxdur … Facebook-a bu iki klip Reels kimi yox, adi səhifə videosu kimi getsin».

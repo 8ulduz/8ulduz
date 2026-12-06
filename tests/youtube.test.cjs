@@ -463,8 +463,10 @@ test("youtube: hooked to the video module — main only, real posting runs only,
   const yt = fs.readFileSync(path.join(root, ".github/workflows/youtube.yml"), "utf8").replace(/\r\n/g, "\n");
   const call = yt.slice(yt.indexOf("workflow_call:"), yt.indexOf("workflow_dispatch:"));
   for (const s of ["YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"]) assert.match(call, new RegExp(`${s}:\\n\\s+required: false`), `${s} workflow_call-da elan olunub`);
-  // Video modulu 60 saniyədən uzun video hazırlamır (Content ID qaydası).
-  assert.ok(require("../.github/scripts/video-xeber.cjs").MAX_S <= 60);
+  // Video modulu 90 s-dək hazırlayır (sahib, 2026-12-06); YouTube-un öz qoruyucusu sahibdən olmayan 60 s-dən uzun Shorts-u ötürür
+  // (Content ID qaydası — kəsilmir, yüklənmir).
+  assert.ok(require("../.github/scripts/video-xeber.cjs").MAX_S <= 90);   // sahibin/tam klipi 120 s — YouTube sahib həddi 180 s
+  assert.match(fs.readFileSync(path.join(root, ".github/scripts/youtube.cjs"), "utf8"), /maxS: Math\.max\(1, Math\.min\(num\(env\.YOUTUBE_MAX_S, 60\), 60\)\)/);
 });
 
 test("youtube: the video module's artifact (video.mp4 + video.json, next to xeber.json) goes up with the story's share link", async () => {

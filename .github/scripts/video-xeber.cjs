@@ -44,7 +44,10 @@ const ROOT = path.resolve(__dirname, "../..");
 const W = 1080, H = 1920, FPS = 30;
 const X0 = 72, TEXT_W = W - 2 * X0;            // sağda Reels düymələri, aşağıda Reels izahı: mətn bu sahədə qalır
 const ALTYAZI_MAX_S = 8, ALTYAZI_QAL_S = 1;   // altyazı ekranda ən çox 8 s; oxunuşlu videoda sözlər bitəndən 1 s sonra çəkilir (altyaziSonu)
-const MIN_S = 8, MAX_S = 59;                   // Facebook Reels API 3–90 s; qısa video daha çox sona qədər baxılır
+// Ümumi hədd 90 s, bütün növlər (sahib, 2026-12-06: «Videolar biraz uzun olsa da tam verilsin ki, anlaşılsın»; Facebook Reels API-nin həddi 90 s; IG, YouTube sahib, TikTok qəbul edir). Klip sonluqla 90-a sığırsa bütöv göstərilir; uzun klipdə
+// sonu saxlanır, başı danışığın fasiləsinə (video-serhed.cjs klip_bas) çəkilir. Kadr yoxlamasının, yazının və tərcümənin pəncərəsi də
+// 90 s-dir (video-menbe.cjs KADR_PENCERE_S, video-yazi.cjs TERCUME.pencere_s) — tests/tam-90.test.cjs bunları bağlayır.
+const MIN_S = 8, MAX_S = 90;
 const BODY_MAX = 750;                          // izahın ekranda/səsdə ən çox simvolu (≈ 5–7 cümlə, 35–45 s; sahib 2026-11-22: «4-7 cümlədə olsun. uzun da olsun»)
 const LEAD_S = 0.35, GAP_S = 0.25, OUTRO_S = 2.8;
 // Bütöv klip (video-material, 2026-12-01; sahib: «epizod sonadək göstərilir», «Toplunun bütün qolları axıradək olsun»): xeber.json-da
@@ -52,6 +55,8 @@ const LEAD_S = 0.35, GAP_S = 0.25, OUTRO_S = 2.8;
 // (koordinator, 2026-12-01: kəsmə yoxdur; 90 s-dən uzun video Facebook-a Reels yox, səhifə videosu kimi gedir — paylaşım, video-material).
 // SAHIB_MAX_S — bütöv sığan ən uzun klip (sonluq 3,3 s + 0,3 s; klip_s = dur − 0,25): seçim növbəsi bunu oxuyur (dur ≤ SAHIB_MAX_S).
 // Daha uzun tam klipdə də sonu saxlanır, başı düşür. YouTube Shorts 60 s-də qalır.
+// Sahibin və tam klipi (xeber.json sahib/tam) ümumi 90 s həddindən kənardır: 120 s-dək (SAHIB_MAX_S 116 s bütöv; koordinator, 2026-12-06 —
+// «epizod sonadək» geriləməsin). 90 s-dən uzun video Facebook-a Reels yox, səhifə videosu kimi gedir (sosial-video.cjs sehifeVideo).
 const TAM_MAX_S = 120, SAHIB_MAX_S = Math.floor(TAM_MAX_S - (OUTRO_S + 0.5) - 0.3 + 0.25);
 // Başlıq oxunmur (sahib, 2026-11-24: «Başlıqları oxumasın»; 2026-11-25: «8ulduz videolarında başlıq oxunmamalı idi»): başlıq ekranda
 // başdan sonluğa qədər yazılıb qalır, səs birinci cümlə ilə başlayır. Başlıq üçün ayrıca səssiz an yoxdur: səs LEAD_S-də başlayır
@@ -258,6 +263,17 @@ function altyaziSonu(tl, i, out) {
 const TERCUME_EHATE = 0.9, TERCUME_QUYRUQ_S = 1.5;
 // Danışıq faylın sonunda kəsiləndə seqmentin sonu faylın sonundan bir az kənara düşə bilər (kəsimdən sonra sürüşmə; Rachel: 0,1 s).
 const TERCUME_FAYL_ARTIQ_S = 0.5;
+// Tərcüməli klip həddən uzundursa (koordinator, 2026-12-06 — ümumi hədd 90 s): kəsim cümlənin sonundadır. Hədd (TERCUME_HEDD_S: sonluqla
+// 90 s-ə sığan klip) daxilində tərcüməsi cümlə ilə bitən ([.!?…]) son seqment götürülür, klip onun sonundan TERCUME_SON_S (0,4 s; söz
+// kəsilməsin) sonra bitir, sonrakı seqmentlər atılır — altyazı yarımçıq qalmır, sonra sonluq kartı (≥ 2,8 s) gəlir. Tapılmasa null:
+// video hazırlanmır (cümlənin ortasında kəsim heç vaxt olmur).
+const TERCUME_SON_S = 0.4, TERCUME_HEDD_S = Math.round((MAX_S - (OUTRO_S + 0.5) - 0.3) * 100) / 100;
+function tercumeKes(seq, hedd = TERCUME_HEDD_S) {
+  for (let i = seq.length - 1; i >= 0; i--) {
+    if (seq[i].s + TERCUME_SON_S <= hedd && /[.!?…]["»”')]?$/.test(String(seq[i].az).trim())) return { seq: seq.slice(0, i + 1), son: Math.round((seq[i].s + TERCUME_SON_S) * 100) / 100 };
+  }
+  return null;
+}
 function tercumeOxu(t) {
   const seq = (Array.isArray(t?.seqmentler) ? t.seqmentler : [])
     .map(x => ({ b: Number(x?.b), s: Number(x?.s), az: clean(x?.az) }))
@@ -290,10 +306,13 @@ function tercumeParcala(seqmentler, { maxS = ALTYAZI_MAX_S, size = CAPF.size, w 
   return out;
 }
 // Jurnal: klipin hansı hissəsi göstərildi və niyə (koordinator, 2026-11-30: nəticənin daxil olduğu necə bilinir).
+// 90 s-dən uzun klip (koordinator, 2026-12-06, qərar «a»): yoxlamalar faylın ilk pəncərəsinə baxır — klip başdan göstərilir, sonu səs və ya
+// səhnə sərhədində kəsilir; düşən saniyələr jurnalda görünür («mənbənin son N s-i göstərilmir»).
 function klipSetri(dur, tl, pencere = KLIP_PENCERE_S) {
-  const a = tl.klipBas, b = r2(tl.klipBas + tl.klipSon), f = x => x.toFixed(1);
+  const a = tl.klipBas, b = r2(tl.klipBas + tl.klipSon), f = x => x.toFixed(1), son = r2(dur - b);
   const kesik = dur - 0.25 > pencere + 0.01 ? `; klipin ${f(pencere)} s-dən sonrası kadr yoxlamasının pəncərəsindən kənardadır, göstərilmir` : "";
-  return `video: klip ${f(dur)} s — göstərilən ${f(a)}–${f(b)} s (${a > 0 ? `başından ${f(a)} s düşdü, sonu saxlandı` : "başdan"}${kesik}); `
+  const sonDusdu = son > 0.3 ? `, mənbənin son ${f(son)} s-i göstərilmir` : ", sonu saxlandı";
+  return `video: klip ${f(dur)} s — göstərilən ${f(a)}–${f(b)} s (${a > 0 ? `başından ${f(a)} s düşdü${sonDusdu}` : `başdan${son > 0.3 ? sonDusdu : ""}`}${kesik}); `
     + `sonluq klipdən sonra, donmuş son kadrda (${f(tl.duration - tl.klipSon)} s)`;
 }
 
@@ -1196,7 +1215,7 @@ function storyFields(a) {
 
 // Mənbənin öz videosu (video-menbe.cjs, sahib 2026-11-26): fayl oxunursa, videodursa və kifayət qədər uzun və iridirsə fon odur.
 // Telefon çəkilişinin fırlanma nişanı nəzərə alınır (ffmpeg kadrı özü çevirir: ölçü də çevrilmiş olmalıdır).
-const MENBE_MIN_S = 4, MENBE_MIN_PX = 240, KLIP_PENCERE_S = 59;
+const MENBE_MIN_S = 4, MENBE_MIN_PX = 240, KLIP_PENCERE_S = MAX_S;   // mənbə klipinin işlənən pəncərəsi = ümumi hədd (90 s; 2026-12-06-dək 59)
 function menbeKlip(file) {
   try {
     const j = JSON.parse(run("ffprobe", ["-v", "error", "-show_entries", "format=duration:stream=codec_type,width,height:stream_tags=rotate:stream_side_data=rotation", "-of", "json", file]));
@@ -1349,7 +1368,14 @@ async function render(a, out, opt = {}) {
     // TERCUME_FAYL_ARTIQ_S-dən çox kənara çıxırsa vaxtlar faylla uyğun deyil — video hazırlanmır. Fayl pəncərədən uzundursa qayda eynidir.
     const butov = mv.dur - 0.25 <= pencere;
     if (butov && sonDanisiq > mv.dur + TERCUME_FAYL_ARTIQ_S) throw qapiXeta(`danışıq ${sonDanisiq.toFixed(1)} s-ə qədərdir, fayl ${mv.dur.toFixed(1)} s — tərcümənin vaxtları faylla uyğun deyil, video hazırlanmır`);
-    if (!butov && sonDanisiq > (p.klip_s || 0) + 0.1) throw qapiXeta(`danışıq ${sonDanisiq.toFixed(1)} s-ə qədərdir, göstərilən pəncərə ${(p.klip_s || 0).toFixed(1)} s — tərcümə axıradək verilə bilmir, video hazırlanmır`);
+    // Danışıq göstərilə bilən hissədən (pəncərə və 90 s-lik hədd) uzundursa — cümlənin sonunda kəsim (tercumeKes), tapılmasa video yoxdur.
+    const hedd = Math.min(butov ? Math.max(Number(p.klip_s) || 0, mv.dur + TERCUME_FAYL_ARTIQ_S) : Number(p.klip_s) || 0, tamK ? Math.round((TAM_MAX_S - (OUTRO_S + 0.5) - 0.3) * 100) / 100 : TERCUME_HEDD_S);
+    if (sonDanisiq > hedd + 0.1) {
+      const k = tercumeKes(tc.seqmentler, hedd);
+      if (!k) throw qapiXeta(`danışıq ${sonDanisiq.toFixed(1)} s-ə qədərdir, göstərilə bilən hissə ${hedd.toFixed(1)} s — həddən əvvəl cümlə sonu yoxdur, cümlənin ortasında kəsilmir: video hazırlanmır`);
+      log(`video: tərcümə — danışıq ${sonDanisiq.toFixed(1)} s-ə qədərdir, hədd ${hedd.toFixed(1)} s: klip ${k.seq.length}-ci seqmentin cümlə sonunda (${k.son.toFixed(1)} s) bitir, ${tc.seqmentler.length - k.seq.length} seqment düşür`);
+      tc.seqmentler = k.seq; p.klip_s = Math.min(Number(p.klip_s) || k.son, k.son); p.tercumeKesim = true;
+    }
     if (butov && sonDanisiq > (p.klip_s || 0) + 0.1) log(`video: danışıq faylın sonunda kəsilir (${sonDanisiq.toFixed(1)} s, fayl ${mv.dur.toFixed(1)} s) — fayl bütöv göstərilir, faylda olan bütün danışıq tərcümə ilə`);
   }
   if (tc && p.klip_s > 0) {
@@ -1405,6 +1431,17 @@ async function render(a, out, opt = {}) {
       }
       tl.giris = serhed.girisS; tl.sonme = serhed.sonmeS;
     }
+    // Səhnə sərhədi (video-serhed.cjs sahneSerhedi; 2026-12-06): başı düşən klipin başı səs sərhədi ilə tərpənməyibsə (danışıq yoxdur və ya
+    // səs sərhədi yoxlanmayıb) ilk SAHNE.irəli saniyədəki səhnə dəyişikliyinə çəkilir — sonu dəyişmir. VIDEO_SAHNE=0 söndürür.
+    if (mv?.file && !butov && tl.klipSon > 0 && tl.klipBas > 0.05 && !p.serhedli && (opt.env || process.env).VIDEO_SAHNE !== "0") {
+      const bas0 = tl.klipBas, t = (opt.sahneFn || (b => SR.sahneSerhedi(mv.file, b)))(bas0);
+      if (t != null && t > bas0) {
+        const son0 = r2(bas0 + tl.klipSon);
+        p.klip_bas = t; p.klip_s = son0; p.min_s = r2(son0 - t);
+        tl = timeline(p, null);
+        log(`video: səhnə sərhədi — klipin başı ${bas0.toFixed(1)} s-dən səhnə dəyişikliyinə (${t.toFixed(1)} s) çəkildi, sonu ${son0.toFixed(1)} s qalır`);
+      } else log(`video: səhnə sərhədi — başdan sonrakı ${SR.SAHNE.irəli} s-də səhnə dəyişikliyi yoxdur, klip ${bas0.toFixed(1)} s-dən başlayır`);
+    }
     // Çərçivə (cerceve): mənbə klipinin üz qutuları — üz 9:16 pəncərəyə tam sığırsa kəsim, yoxsa (üz yoxdur, bilinmir) tam en.
     // Plan dəyişməsi yalnız üz varsa yoxlanır (üz yoxdursa onsuz da tam en).
     const planN = mv && fitsWide(mv) && a.ortuk?.uzler?.length ? (opt.planDeyisir || planDeyisir)(mv.file) : 0;
@@ -1451,7 +1488,7 @@ async function render(a, out, opt = {}) {
   }
 }
 
-module.exports = { ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { tercumeKes, TERCUME_SON_S, TERCUME_HEDD_S, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,

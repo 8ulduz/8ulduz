@@ -833,7 +833,11 @@ async function xSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla
 // və saatın boş yerində, növbəti element X yolu ilə (əl ilə seçim kimi). Alınmasa səbəb jurnala ::warning:: ilə yazılır (səssiz atılmır),
 // element SAHIB_ARA_DEQ sonra yenidən, SAHIB_CEHD cəhddən sonra rədd. Klip montajın bütöv göstərdiyindən (VX.SAHIB_MAX_S, yoxdursa VX.MAX_S)
 // uzundursa gözləyir. SAHIB_NOVBE=0 — söndürülür.
-const sahibMaxS = () => Number(VX.SAHIB_MAX_S) || Number(VX.MAX_S) || 59;
+// Ümumi hədd 90 s (sahib, 2026-12-06: «Videolar biraz uzun olsa da tam verilsin ki, anlaşılsın»): 90-a sığmayan element də gedir — montaj
+// onu 90 s-ə kəsir (sonu saxlanır, başı danışığın fasiləsinə çəkilir). Növbə yalnız SAHIB_MENBE_MAX_S-dən (180 s — YouTube-un sahib həddi)
+// uzun mənbəni gözlədir.
+const SAHIB_MENBE_MAX_S = 180;
+const sahibMaxS = () => SAHIB_MENBE_MAX_S;
 // Səbəb: əvvəl konkret sətir (ötürülür, indi yoxlanmır …), yoxdursa ümumi («bu dövrədə …»). 01.12, 19:22 (iş 46721145018): «kadr cümləsi alınmadı
 // (Gemini cavab vermir)» yerinə ümumi sətir yazılırdı — müvəqqəti xəta tanınmırdı, cəhd sayılırdı.
 const SAHIB_SEBEB = /X videosu: (ötürülür|indi yoxlanmır|əl ilə seçim|fayl alınmadı)|::warning::X videosu/, SAHIB_SEBEB_UMUMI = /X videosu: (bu dövrədə|bu dövrənin)/;

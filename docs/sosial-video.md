@@ -134,6 +134,27 @@ Bəyənmənin mövzu üzrə medianı ümumi medianın 0,8–0,9 qatıdır: dövl
 - **Hava videosu.** Yalnız hadisəli günlərdə (qar, güclü külək, xəbərdarlıq) hazırlana bilər.
 - **Bir həftədən sonra ölçü.** Eyni üsulla öz Reels baxışlarımız müqayisə olunacaq: bölmə əmsalları baku.ws-in auditoriyasından götürülüb, bizimkini öz rəqəmlərimiz təsdiqləməlidir.
 
+## Videonun uzunluğu: ümumi hədd 90 s (sahib, 2026-12-06)
+
+Sahib: «Videolar biraz uzun olsa da tam verilsin ki, anlaşılsın». Hədd Facebook Reels API-nin 90 s-idir. IG, TikTok və sahibin YouTube videoları onu qəbul edir.
+
+- **Bir hədd.** `video-xeber.cjs` `MAX_S` = 90 s, adi növlərin hamısı üçün: mənbə klipi, dünya, X, kanal, hesab, futbol toplusu. Sahibin və tam klipi bu həddən kənardır: `TAM_MAX_S` 120 s, `SAHIB_MAX_S` 116 s bütöv göstərilir (koordinator, 2026-12-06 — «epizod sonadək» geriləməsin), yoxlama pəncərəsi `TAM_PENCERE_S` 120 s, 12 kadr. Adi videoda bu pəncərələr də eyni 90 s-dir:
+  - kadr yoxlaması (`video-menbe.cjs` `KADR_PENCERE_S`, 9 kadr);
+  - danışığın yazısı (`YAZI_SANIYE` 90);
+  - tərcümə (`TERCUME.pencere_s`);
+  - yad örtük yoxlaması.
+
+  Bu dəyərlər bir-birindən ayrılmasın deyə `tests/tam-90.test.cjs` onları bağlayır.
+- **Mənbə sığırsa** (sonluqla 90 s-ə, klip ≤ ~86 s), bütöv göstərilir.
+- **Uzundursa**, sonu saxlanır, başı düşür. Kəsim sərhəddə olur:
+  - danışıq və ya oxuma varsa, səs sərhədi (`video-serhed.cjs` — cümlə sonu, sözlər arası fasilə);
+  - yoxdursa, başdan sonrakı 8 s-dəki ilk səhnə dəyişikliyi (`sahneSerhedi`, ffmpeg scene ≥ 0,35). Tapılmasa, baş yerində qalır.
+  - `VIDEO_SAHNE=0` səhnə sərhədini söndürür.
+- **Sahibin növbəsi** 180 s-dək mənbəni götürür: ≤ 116 s bütöv, daha uzunu sərhəddə kəsilir (sonu saxlanır, başı səs və ya səhnə sərhədinə çəkilir).
+- **Facebook.** Adi video 90 s-dən uzun olmur. Sahibin 90 s-dən uzun tam videosu Reels yox, səhifə videosu kimi gedir (`sehifeVideo`; `VIDEO_FB_UZUN=0` — ötür).
+- **YouTube.** Sahibdən olmayan 60 s-dən uzun Shorts ötürülür (Content ID qaydası), yəni 60–90 s-lik videolar YouTube-a getmir. Bu siyasəti sahib dəyişə bilər.
+- **Ölçü** (iş 47622471307, 24 saat, 31 video): X kliplərinin 6-sı 65–135 s idi və 55 s-ə kəsilirdi, sonundan 32–76 s atılırdı. Putin klipi 93 s idi, 32 s göstərilmişdi. Montaj («Video hazırla») median 115 s, ən çox 248 s; 90 s-lik videoda təxminən +50%.
+
 ## Video mövzuları (sahibin qərarı, 2026-11-26)
 
 > YouTube-da əlavə süzgəc var (2026-11-29, [youtube.md](youtube.md) «9a»). Ora maraqlı fakt, valyuta, bazar və icmal videosu getmir; 2026-11-30-dan dünya, X, kanal və hesab gedir, kanalın həddi içində sıra ilə ([youtube.md](youtube.md) «9b»). Seçim videonun özünə toxunmur: TikTok, Instagram və saytın seçimi aşağıdakı kimidir.

@@ -213,7 +213,7 @@ test("X kadrlar: Gemini compares the video's own frames with the voice text — 
   const opt = { dir: tmp(), env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: f, log: () => {}, deps: { kadrlar: () => JPG } };
   assert.deepEqual(await VD.xKadrYoxla(X, opt), { ok: true });
   // Sorğu: göstəriş + 6 kadr (şəkil, video-menbe.cjs KADR_SAY); diktorun bütün mətni.
-  assert.equal(seen.parts.filter(p => p.inline_data).length, 6);
+  assert.equal(seen.parts.filter(p => p.inline_data).length, 7, "7 kadrın hamısı (KADR_SAY 9 — 90 s, 2026-12-06; əvvəl 6-ya kəsilirdi)");
   assert.ok(seen.parts.every(p => !p.inline_data || p.inline_data.mime_type === "image/jpeg"));
   const prompt = seen.parts[0].text;
   for (const w of ["\"gorunur\": false", "yalnız ekran yazısı", "teleyayımın xəbərdarlıq zolağı", "Əmin deyilsənsə true yaz", "\"qan\": true", `Mətn: ${METN}`, "Azərbaycan ədəbi dilində"]) assert.ok(prompt.includes(w), w);

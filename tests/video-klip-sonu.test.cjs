@@ -53,11 +53,11 @@ test("klip sonu: a clip longer than the video keeps its END (the result), within
   assert.equal(x.klipSon, 30);
   assert.equal(x.klipBas, 14.75);
   assert.equal(Math.round((x.klipBas + x.klipSon) * 100) / 100, 44.75, "klipin sonu daxildir");
-  // 3 dəqiqəlik klip: kadr yoxlaması ilk 59 s-ə baxıb (render KLIP_PENCERE_S) — göstərilən hissə onun sonudur, yoxlanmamış hissə yox.
-  const uzun = V.timeline({ ...p, klip_s: 59, min_s: 59 }, null);
-  assert.ok(uzun.klipBas + uzun.klipSon <= 59 + 1e-6 && uzun.duration <= V.MAX_S, JSON.stringify({ bas: uzun.klipBas, son: uzun.klipSon, d: uzun.duration }));
+  // 3 dəqiqəlik klip: kadr yoxlaması ilk 90 s-ə baxıb (render KLIP_PENCERE_S = MAX_S; 2026-12-06-dək 59) — göstərilən hissə onun sonudur, yoxlanmamış hissə yox.
+  const uzun = V.timeline({ ...p, klip_s: 90, min_s: 90 }, null);
+  assert.ok(uzun.klipBas + uzun.klipSon <= 90 + 1e-6 && uzun.duration <= V.MAX_S, JSON.stringify({ bas: uzun.klipBas, son: uzun.klipSon, d: uzun.duration }));
   const vx = read(".github/scripts/video-xeber.cjs");
-  assert.match(vx, /KLIP_PENCERE_S = 59/);
+  assert.match(vx, /KLIP_PENCERE_S = MAX_S;/);
   assert.match(vx, /if \(mv && mv\.dur > 0 && !a\.xidmet && a\.tur !== "hava"\) p\.klip_s = Math\.max\(1, Math\.min\(mv\.dur - 0\.25, pencere\)\);/);
   // Pəncərə KLIP_PENCERE_S-dir; yalnız bütöv klipdə (sahib/tam — tests/video-tam.test.cjs) kadr yoxlamasının bütöv pəncərəsi.
   assert.match(vx, /const pencere = tamK \? require\("\.\/video-menbe\.cjs"\)\.TAM_PENCERE_S : KLIP_PENCERE_S;/);
