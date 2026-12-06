@@ -17,17 +17,16 @@ const plan = ({ voice = true, min_s = 30 } = {}) => {
 };
 const caps = (p, tl) => V.ass(p, tl).split("\n").filter(l => l.startsWith("Dialogue: 4,")).map(l => l.split(",").slice(1, 3).map(t => { const [h, m, s] = t.split(":"); return +h * 3600 + +m * 60 + +s; }));
 
-test("altyazı: a caption stays at most 8 s; with narration it leaves 1 s after its words — not frozen until the outro", () => {
+// Altyazı yoxdur (sahib, 2026-12-06, Instagram-da Paris reeli: «Qayda: başlığa 2 sətir (şrift ona uyğunlaşsın) altyazı ümumiyyətlə
+// olmasın. onda yazılar aşağı düşər. üstüstə minmək də olmaz.»): oxunuşlu da, oxunuşsuz da videoda ekranda altyazı (Cap) çəkilmir;
+// hissələrin vaxtı (tl.chunks) səs üçün qalır. Əvvəlki «ən çox 8 s» qaydası (altyaziSonu) ekranda yazı olmadığı üçün işlənmir.
+test("altyazı: no caption is drawn at all — with or without narration; the parts keep their timing for the voice", () => {
   const { p, tl } = plan();
-  const c = caps(p, tl);
-  assert.equal(c.length, 3);
-  for (const [a, b] of c) assert.ok(b - a <= 8.01, `altyazı ${a}–${b}`);
-  const son = c.at(-1), sonSoz = tl.chunks.at(-1).at[1];
-  assert.ok(son[1] <= sonSoz + 1.01 && son[1] >= sonSoz, `son altyazı sözlərdən 1 s sonra çəkilir: ${son[1]} (sözlər ${sonSoz})`);
-  assert.ok(tl.outro[0] - son[1] > 15, "əvvəl sonluğa qədər (~30 s) qalırdı");
-  // Oxunuşsuz (orijinal səs + yazı): növbəti yazıya qədər, amma ən çox 8 s.
+  assert.equal(caps(p, tl).length, 0);
+  assert.equal(tl.chunks.length, 3, "səs hissələri qalır");
+  assert.ok(!/^Style: Cap,/m.test(V.ass(p, tl)), "altyazı üslubu yoxdur");
   const o = plan({ voice: false, min_s: 51 });
-  for (const [a, b] of caps(o.p, o.tl)) assert.ok(b - a <= 8.01, `oxunuşsuz altyazı ${a}–${b}`);
+  assert.equal(caps(o.p, o.tl).length, 0);
 });
 
 // Xarici danışığın tam tərcüməsi (sahib, 2026-12-01: «Axıra qədər bütün tərcümə verilməlidir ki, mənası olsun videonun»): seçim

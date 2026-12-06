@@ -8,6 +8,7 @@ const VB = require("../.github/scripts/video-blok.cjs");
 const N = require("../.github/scripts/paylasim-nezaret.cjs");
 const VX = require("../.github/scripts/video-xeber.cjs");
 const VS = require("../.github/scripts/video-ssenari.cjs");
+const FX = require("./fixtures/video-xeber.json");
 const SV = require("../.github/scripts/sosial-video.cjs");
 
 const NOW = Date.parse("2026-12-06T12:00:00Z"), SEC = NOW / 1000;
@@ -463,19 +464,23 @@ test("kino: the title must end in a verb — «…müzakirə etməsi» is reject
   for (const t of ["«Arşın mal alan» filmində iki dost söhbət edir", "«Ulduz» filmində kolxoz sədri qonaqlarla zarafatlaşır",
     "«Ulduz» filmində qonaqlar gəldi", "«Ulduz» filmində qız qaçır", "«Ulduz» filmində qonaqlar evə gəlib"]) assert.equal(K.basliqFeil(t), "", t);
   const r = await yaz({ basliq: "\"Ulduz\" filmində kolxoz sədrinin qonaqlarla zarafatlaşması" });
-  assert.equal(r.title, "\"Ulduz\" filmində kolxoz sədri qonaqlarla zarafatlaşır və onları çaya dəvət edir", "feilsiz başlıq kadrda təsdiqlənmiş cümlədən qurulur");
+  assert.equal(r.title, "\"Ulduz\" filmində qonaqlar həyətdə stolun arxasında oturub gülürlər", "feilsiz başlıq kadrda təsdiqlənmiş cümlədən qurulur");
   const r2 = await yaz({ basliq: "\"Ulduz\" filmində kolxoz sədrinin qonaqlarla zarafatlaşması", text: "Kolxoz sədrinin qonaqlarla zarafatlaşması." });
   assert.match(r2.yox, /^mətn: başlıq feillə bitmir/, "cümlədən də düzgün başlıq çıxmırsa səhnə getmir");
 });
 
 // Başlıq ən çox 2 sətir (sahib, 2026-12-06): görüntülü blokun ölçülərindən birində (VX.LF, VX.wrap) 2 sətirə sığır — «…» ilə kəsilmir.
 test("kino: the title fits in at most 2 lines on screen (the footage block's own sizes); a longer one is rejected", async () => {
-  const VXL = VX.LF, uzun = "\"O qızı tapın\" filmində gənc qız və kişi gecə vaxtı küçədə dayanaraq ətrafdakı insanlarla söhbət edirlər";
-  const iki = t => [...VXL.sizes, ...VXL.ehtiyatSizes].some(z => VX.wrap(t, z, "black", VX.FOOT_W).length <= 2 && VX.wrap(t, z, "black", VX.FOOT_W).length * z <= VXL.headMaxH);
+  const uzun = "\"O qızı tapın\" filmində gənc qız və kişi gecə vaxtı küçədə dayanaraq ətrafdakı insanlarla söhbət edirlər";
+  // Blokun öz ölçüsü (#720: VX.iriBasliq, BASLIQ.setir = 2, BASLIQ.min–max): montaj başlığı nə cür qurursa, qapı da elə yoxlayır.
+  const iki = t => { let h; try { h = VX.prepare({ ...FX, title: t, qisa: "" }, { footage: true }).head; } catch { return false; } return h.lines.length <= 2 && !h.lines.some(l => /…$/.test(l)) && !!VX.iriBasliq(t); };
   assert.equal(iki(uzun), false, "nümunə həqiqətən 2 sətirə sığmır");
+  assert.equal(VX.BASLIQ.setir, 2);
+  // Real hal: A-nın başlığı (iş 47675134568, 74 simvol) köhnə blokda 3 sətir idi — yeni blokda da sığmır, qapı onu tutur.
+  assert.match(K.basliqSetir("\"O qızı tapın\" filmində qadın və kişi gecə vaxtı küçədə dayanıb danışırlar"), /2 sətirə sığmır/);
   assert.match(K.basliqSetir(uzun), /başlıq ekranda 2 sətirə sığmır \(\d+ simvol\)/);
   for (const t of ["«Arşın mal alan» filmində iki dost söhbət edir", "\"Qaraca qız\" filmində qız və kişi söhbət edir"]) assert.equal(K.basliqSetir(t), "", t);
-  assert.equal((await yaz({ basliq: uzun })).title, "\"Ulduz\" filmində kolxoz sədri qonaqlarla zarafatlaşır və onları çaya dəvət edir", "uzun başlıq təsdiqlənmiş cümlədən qurulur");
+  assert.equal((await yaz({ basliq: uzun })).title, "\"Ulduz\" filmində qonaqlar həyətdə stolun arxasında oturub gülürlər", "uzun başlıq təsdiqlənmiş cümlədən qurulur");
   assert.match((await yaz({ basliq: uzun, text: `${uzun.replace(/^.*filmində /, "")}.` })).yox, /^mətn: başlıq ekranda 2 sətirə sığmır/, "cümlə də sığmırsa səhnə getmir");
   assert.equal(K.basliqCumleden({ ad: "O qızı tapın" }, uzun.replace(/^.*filmində /, "")), "", "kadr cümləsindən qurulan başlıq da 2 sətir");
   assert.match(K.promptOf(C, ULDUZ, SEG, 1), /"basliq": 25–55 simvol \(ekranda ən çox 2 sətir\)/);
@@ -719,4 +724,31 @@ test("kino: kinship words are frame claims — «ata ilə qız» is not provable
   assert.match(logs.join("\n"), /qohumluq sözü «ata» kadrdan sübut olunmur — görünüşlə yazılır \(kişi, qadın, qız, oğlan\) — cümlə mətnə düşmür/);
   assert.match(K.promptOf(C, ULDUZ, SEG, 1), /Qohumluq \(ata, ana, oğul/);
   assert.match(K.KADR_YOXLA, /Qohumluq \(ata, ana/);
+});
+
+// Kino istinadı yeni blokda (koordinator, 2026-12-06; #720 — başlıq ≤ 2 sətir, altyazı yox, blok təhlükəsiz zonanın altında, heç nə
+// üst-üstə minmir): «Film: "…" (il)» və «rejissor …» sətirləri xəttin altında, platformaların təhlükəsiz zonasının içindədir
+// (y ≤ PLATFORMA.zona.alt, x ≤ zona.sag) və başlıqla üst-üstə minmir. Real istinadlar: A, B (iki rejissor — ən uzun) və «Ulduz».
+test("kino credit sits inside the platform safe zone under the line and never overlaps the 2-line title (A, B and a short credit)", () => {
+  const zona = VX.PLATFORMA.zona;
+  const filmler = [[{ ad: "O qızı tapın", il: 1970, rejissor: ["Həsən Seyidbəyli"] }, "\"O qızı tapın\" filmində qadın küçədə danışır"],
+    [{ ad: "Qaraca qız", il: 1966, rejissor: ["Şamil Mahmudbəyov", "Rüfət Şabanov"] }, "\"Qaraca qız\" filmində qız pəncərədən çölə baxır"],
+    [ULDUZ, "\"Ulduz\" filmində kolxoz sədri qonaqlarla zarafatlaşır"]];
+  for (const [film, title] of filmler) {
+    const fk = K.kredit(film);
+    const p = VX.prepare({ ...FX, title, qisa: "", film_kredit: fk }, { footage: true, menbe: false }), b = VX.blok(p);
+    assert.ok(p.film, `${film.ad}: istinad VIDEO_MENBE-siz də var`);
+    assert.deepEqual(p.film.lines.join(", "), fk, `${film.ad}: iki sətir istinadın özüdür`);
+    assert.ok(p.head.lines.length <= 2, `${film.ad}: başlıq ${p.head.lines.length} sətir`);
+    const headAlt = b.headTop + (p.head.lines.length - 1) * Math.round(p.head.size * VX.HEAD_LH) + Math.round(p.head.size * 1.17);
+    const ilk = b.lineY + VX.LF.srcGap, son = ilk + (p.film.lines.length - 1) * VX.FILM_LH + Math.round(p.film.fs * 1.17);
+    assert.ok(headAlt <= b.lineY, `${film.ad}: başlıq ${headAlt} xəttə (${b.lineY}) minir`);
+    assert.ok(ilk >= b.lineY + VX.LF.thick, `${film.ad}: istinad ${ilk} xəttin üstündədir`);
+    assert.ok(son <= zona.alt, `${film.ad}: istinadın altı ${son} > zona ${zona.alt}`);
+    for (const l of p.film.lines) assert.ok(VX.LF.textX + VX.textWidth(l, p.film.fs, "medium") <= zona.sag, `${film.ad}: «${l}» sağ zonaya girir`);
+    // Montajın özü də eyni yerə yazır (ass): istinad sətirləri hesablanan y-dədir, altyazı sətri yoxdur.
+    const a = VX.ass(p, VX.timeline(p, null)).split("\n");
+    p.film.lines.forEach((l, i) => assert.ok(a.some(x => x.includes(`\\pos(${VX.LF.textX},${ilk + i * VX.FILM_LH})`) && x.includes(l.slice(0, 12))), `${film.ad}: ass-da «${l}» yoxdur`));
+    assert.equal(a.filter(x => /,Cap,/.test(x)).length, 0, "altyazı yoxdur");
+  }
 });

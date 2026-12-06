@@ -316,7 +316,10 @@ const xNet = (elave = X_ELAVE, post = X_POST, seen = { asked: [], prompt: "" }) 
   if (url.startsWith("https://api.fxtwitter.com/")) return post == null ? { ok: false, status: 404 } : { ok: true, status: 200, json: async () => ({ tweet: { text: post } }) };
   if (/models\?pageSize/.test(url)) return { ok: true, json: async () => ({ models: [] }) };
   if (/generativelanguage/.test(url)) {
-    seen.prompt = JSON.parse(o.body).contents[0].parts[0].text;
+    // Ekran başlığının ikinci sorğusu (VS.qisaSigan; sahib, 2026-12-06 — başlıq 2 sətrə sığmır): bu testin mövzusu deyil, ayrıca sayılır.
+    const pr = JSON.parse(o.body).contents[0].parts[0].text;
+    if (/Əvvəlki variant qəbul olunmadı/.test(pr)) { (seen.ekran ||= []).push(pr); return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: "{}" }] } }] }) }; }
+    seen.prompt = pr;
     const e = typeof elave === "function" ? elave(seen.prompt) : elave;
     return e == null ? { ok: false, status: 400, json: async () => ({}) } : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify({ elave: e }) }] } }] }) };
   }
@@ -1028,7 +1031,10 @@ test("X text: a sentence count outside 3–5 asks Gemini once for exactly N sent
     const cavab = [JSON.stringify({ elave: ALTI.join(" "), basliq: "" }), ikinci], sorgu = [], logs = [];
     const f = async (url, o) => {
       if (/models\?pageSize/.test(url)) return { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) };
-      sorgu.push(JSON.parse(o.body).contents[0].parts.map(p => p.text || "").join(" "));
+      const pr = JSON.parse(o.body).contents[0].parts.map(p => p.text || "").join(" ");
+      // Ekran başlığının ikinci sorğusu (VS.qisaSigan; sahib, 2026-12-06 — başlıq 2 sətrə sığmır): bu testin mövzusu deyil, ayrıca sayılır.
+      if (/Əvvəlki variant qəbul olunmadı/.test(pr)) return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: "{}" }] } }] }) };
+      sorgu.push(pr);
       return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: cavab.shift() ?? "{}" }] } }] }) };
     };
     const c = { id: VD.xId("2127477400355422401"), c: IZAH, x: { id: "2127477400355422401", a: "CollinRugg", n: "Collin Rugg" } };

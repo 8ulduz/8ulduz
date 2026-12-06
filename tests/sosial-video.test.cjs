@@ -31,16 +31,15 @@ test("video: the plan — big headline that fits, full sentences only, captions 
   assert.equal(fact.say.at(-1), "Abunə olun. Hər gün yeni maraqlı faktlar burada.");
   for (const k of Object.keys(V.ABUNE)) assert.match(V.ABUNE[k].say, /^Abunə olun\. \p{Lu}.*\.$/u, `${k}: çağırış ayrıca cümlədir — səs ondan sonra fasilə verir`);
   assert.equal(fact.label, "BİLİRDİNİZMİ?", "maraqlı videonun nişanı rubrikanın adıdır");
-  assert.equal(p.head.lines.join(" "), fixture.title, "başlıq kəsilmir");
-  for (const l of p.head.lines) assert.ok(V.textWidth(l, p.head.size, "black") <= V.W - 2 * 72, `sətir sığır: ${l}`);
-  assert.ok(p.head.lines.length * p.head.size <= V.L.headMaxH);
+  // Başlıq ən çox 2 sətirdir (sahib, 2026-12-06): tam başlıq iri ölçüdə sığmırsa qısa başlıq; heç biri kəsilmir, ölçü hədlərin içindədir.
+  assert.ok([fixture.title, fixture.qisa].includes(p.head.lines.join(" ")), "başlıq kəsilmir");
+  assert.ok(p.head.lines.length <= V.BASLIQ.setir && p.head.size >= V.BASLIQ.min && p.head.size <= V.BASLIQ.max, JSON.stringify(p.head));
+  for (const l of p.head.lines) assert.ok(V.textWidth(l, p.head.size, "black") <= V.FOOT_W, `sətir sığır: ${l}`);
   assert.equal(p.chunks.join(" "), fixture.summary, "izahın hamısı altyazıdadır, söz itmir");
   for (const c of p.chunks) assert.ok(V.wrap(c, 62, "medium", V.W - 2 * 72 - 32).length <= 3, `altyazı ≤ 3 sətir: ${c}`);
   assert.ok(!p.chunks.some(c => /Ərçivan$/.test(c)), "ad birləşməsi («Ərçivan qəsəbəsindən») bölünmür");
-  // Çox uzun başlıq: ən kiçik ölçü, son sətir «…».
-  const long = V.prepare({ ...fixture, title: "Söz ".repeat(120).trim() }, { cats });
-  assert.equal(long.head.size, 60);
-  assert.ok(long.head.lines.at(-1).endsWith("…") && long.head.lines.length * 60 <= V.L.headMaxH);
+  // Çox uzun başlıq, qısa başlıq yoxdur: kəsilmir, «…» qoyulmur — video hazırlanmır (montaj qapısı, qapiXeta).
+  assert.throws(() => V.prepare({ ...fixture, title: "Söz ".repeat(120).trim(), qisa: "" }, { cats }), e => e.qapi === true && /2 sətrə sığmır/.test(e.message));
   assert.throws(() => V.prepare({ ...fixture, title: " " }), /başlıq yoxdur/);
 });
 
@@ -96,14 +95,8 @@ test("video: timing — reading speed without voice, the voice's own timing with
   assert.ok(slow.duration <= V.MAX_S && slow.chunks.length < p.chunks.length && slow.chunks.length > 0);
   assert.ok(slow.outro[0] < slow.voiceCut.outroFrom, "sonluq səsi sonluğun başlanğıcına sürüşür");
   assert.equal(V.timeline(p, { parts: [[0, 1]] }).voiceCut, null, "hissə sayı uyğun deyilsə səs işlənmir (səssiz plan)");
-  // ASS-də altyazılar heç vaxt eyni anda görünmür (2026-11-22, CI kadrı: səsli videoda 0,25 s iki altyazı üst-üstə idi).
-  const sec = s => { const [h, m, x] = s.split(":"); return +h * 3600 + +m * 60 + +x; };
-  for (const plan of [t, tv]) {
-    const caps = V.ass(p, plan).split("\n").filter(l => /^Dialogue: 4,/.test(l)).map(l => l.split(",").slice(1, 3).map(sec));
-    assert.equal(caps.length, p.chunks.length);
-    for (let i = 1; i < caps.length; i++) assert.ok(caps[i][0] >= caps[i - 1][1], `altyazı ${i}: ${caps[i - 1]} / ${caps[i]}`);
-    assert.ok(caps.at(-1)[1] <= plan.outro[0] + 0.01, "sonuncu altyazı sonluqdan əvvəl çəkilir");
-  }
+  // Altyazı ekranda yoxdur (sahib, 2026-12-06: «altyazı ümumiyyətlə olmasın»): hissələrin vaxtı yalnız səs üçündür.
+  for (const plan of [t, tv]) assert.equal(V.ass(p, plan).split("\n").filter(l => /^Dialogue: 4,|,Cap,/.test(l)).length, 0, "altyazı yoxdur");
 });
 
 test("video: «8ulduz.az» is burned in at the top from the first to the last frame, inside the feed's 4:5 crop", () => {
@@ -184,7 +177,7 @@ test("video: «8ulduz.az» is burned in at the top from the first to the last fr
 });
 
 test("video: text cannot break the ASS script, and only our own material goes into the video (no third-party media)", () => {
-  const p = V.prepare({ ...fixture, title: "Başlıq {\\an8\\pos(0,0)} və C:\\yol", text: "İzah {\\fs200}x\\Ny." }, { cats });
+  const p = V.prepare({ ...fixture, title: "Başlıq {\\an8\\pos(0,0)} və C:\\yol", qisa: "", text: "İzah {\\fs200}x\\Ny." }, { cats });
   const ev = V.ass(p, V.timeline(p, null)).split("\n").filter(l => l.startsWith("Dialogue:"));
   const texts = ev.map(l => l.replace(/\{[^}]*\}/g, ""));
   assert.ok(!texts.some(x => /\\an8|\\fs200|\\pos\(0,0\)/.test(x)), "mətndəki { } \\ etiket kimi işləmir");
@@ -726,7 +719,7 @@ test("video: the headline is shown, never voiced; the weather video's spoken int
   const tl = V.timeline(p, { parts });
   assert.equal(tl.chunks.length, p.chunks.length, "hər altyazının öz səsi var, başlığa səs hissəsi ayrılmır");
   const a = V.ass(p, tl);
-  assert.ok(a.split("\n").some(l => /^Dialogue: 3,0:00:00\.00,/.test(l) && l.includes(p.head.lines[0])), "başlıq birinci kadrdan ekrandadır");
+  assert.ok(a.split("\n").some(l => /^Dialogue: 3,0:00:00\.00,/.test(l) && l.replace(/\{[^}]*\}/g, "").includes(p.head.lines[0])), "başlıq birinci kadrdan ekrandadır");
   const hava = { say: ["Sabah, 26 noyabr, cümə axşamı, hava belə olacaq.", "Bakıda hava buludlu olacaq.", "Ətraflı."], chunks: ["Bakıda hava buludlu olacaq."] };
   const th = V.timeline(hava, { parts: [[0, 3], [3, 5], [5, 7]] });
   assert.deepEqual(th.head, [0.35, 3.35], "hava videosu: giriş cümləsi oxunur (başlıq deyil)");

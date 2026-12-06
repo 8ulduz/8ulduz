@@ -45,8 +45,9 @@ test("çağırışın anları: qısa videoda biri və ya heç biri", () => {
 
 test("çağırışın yeri: Instagram düymələrinin zonasından solda, 4:5 lent kəsiyində, başlığı örtmür (uzun və qısa bölmə adı)", () => {
   for (const label of ["Xəbər", "Azərbaycan və dünya iqtisadiyyatı"]) {
-    for (const lines of [1, 3]) {
-      const title = lines === 1 ? "Bakıda yeni metro stansiyası açıldı" : "Bakıda yeni metro stansiyası açıldı və sərnişinlər ilk gün stansiyanın bütün çıxışlarından istifadə etdilər, nəqliyyat axını dəyişdi";
+    // Başlıq ən çox 2 sətirdir (sahib, 2026-12-06): iri (120) və ən kiçik ölçüyə yaxın (64) başlıq.
+    for (const lines of [1, 2]) {
+      const title = lines === 1 ? "Bakıda yeni metro stansiyası açıldı" : "Astarada qəza nəticəsində 5 kəndin qaz təchizatı dayandırılıb";
       const p = V.prepare({ ...fixture, title, qisa: "" }, { cats: [], footage: true });
       p.label = label; p.cagiris = true;
       const b = V.blok(p), { ev } = cagirislar(p), h = V.CAGIRIS.h;

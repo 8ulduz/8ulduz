@@ -504,12 +504,11 @@ async function kadrYoxla(title, kc, jpg, { gemini, env, f, log }) {
   for (const x of hokm.filter(x => !x.ok)) log(`kino: kadr yoxlayıcısı — ${x.b ? "başlıq" : "cümlə"} kadrda görünmür: «${x.c.slice(0, 120)}» (${x.sebeb || "səbəb yoxdur"})`);
   return { basliq: hokm[0].ok, basliqSebeb: hokm[0].sebeb, cumleler: hokm.slice(1).filter(x => x.ok) };
 }
-// Başlıq ekranda ən çox 2 sətir (sahib, 2026-12-06): görüntülü videonun blokundakı ölçülərdən (VX.LF) birində VX.wrap ilə ≤ 2 sətir və
-// sahəyə sığır — «…» ilə kəsilmir. Blokun tərtibatı video-xeber.cjs-dədir; qapı onun ölçülərini işlədir.
+// Başlıq ekranda ən çox 2 sətir (sahib, 2026-12-06): görüntülü videonun başlığı (VX.iriBasliq — #720-nin BASLIQ ölçüləri, BASLIQ.setir
+// sətir, eni FOOT_W) sığmalıdır — «…» ilə kəsilmir. Blokun tərtibatı video-xeber.cjs-dədir; qapı onun öz ölçüsünü işlədir.
 function basliqSetir(title) {
   const VX = require("./video-xeber.cjs");
-  const ok = [...VX.LF.sizes, ...VX.LF.ehtiyatSizes].some(z => { const n = VX.wrap(title, z, "black", VX.FOOT_W).length; return n <= 2 && n * z <= VX.LF.headMaxH; });
-  return ok ? "" : `başlıq ekranda 2 sətirə sığmır (${title.length} simvol) — qısa yazılmalıdır`;
+  return VX.iriBasliq(title) ? "" : `başlıq ekranda ${VX.BASLIQ.setir} sətirə sığmır (${title.length} simvol) — qısa yazılmalıdır`;
 }
 // Qohumluq kadr iddiasıdır (koordinator, 2026-12-06 — «Qaraca qız»: «ata ilə qız söhbət edir», kadrdan sübut olunmur): ata, ana, oğul,
 // qardaş, bacı, ər, arvad, nənə, baba, valideyn, övlad … kadrda görünmür — başlıq və mətn görünüşlə yazılır (kişi, qadın, qız, oğlan).

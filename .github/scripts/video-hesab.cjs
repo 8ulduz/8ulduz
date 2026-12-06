@@ -298,7 +298,7 @@ Qaydalar:
 {yazi_qayda}${VQ.GOSTERIS}
 {dilqayda}
 - basliq: 30–100 simvol, sadə cümlə; sonda nöqtə olmasın, «video» sözü olmasın.
-- qisa: ekranda iri hərflə yazılan qısa başlıq, 20–40 simvol, tam sözlərlə, «…» və sonda nöqtə yoxdur.
+- qisa: ekranda iri hərflə yazılan qısa başlıq (ən çox 2 sətir), 20–34 simvol, tam sözlərlə, «…» və sonda nöqtə yoxdur.
 - etiket: 3 mövzu etiketi ({etiket_dili}, «#»-siz, boşluqsuz).
 - movzu: biri — avto, texnika, qadcet, tikinti, izah, yumor, qeyri_adi, diger; video əsasən heyvan, təbiət və ya kosmos haqqındadırsa
   heyvan, tebiet, kosmos; siyasətdirsə siyaset; qumar və ya mərc reklamıdırsa qumar; film, serial, musiqi klipi kadrıdırsa film;
@@ -437,7 +437,7 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
     if (mn.yox) return { yox: mn.yox };
     tercume = { dil: c.yaziDil || "", seqmentler: mn.seqmentler, ehate: mn.ehate };
   }
-  const etiket = VS.hashtags(j.etiket), qisa = VS.qisaDilli(j.qisa, menbe, env, { title, text, log });
+  const etiket = VS.hashtags(j.etiket), qisa = await VS.qisaSigan(j.qisa, menbe, env, { title, text, log }, f);
   return { title, text, movzu, maraq, ...(tercume ? { tercume } : {}), ...(mSebeb ? { maraqSebeb: mSebeb } : {}), ...(etiket.length ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}), ...(kadr ? { kadr } : {}) };
 }
 // Faylın müddəti (ffprobe); oxunmasa null — müddət yoxlanmır, montajın öz həddi (sosial-video.cjs ortukluSec) qalır.
