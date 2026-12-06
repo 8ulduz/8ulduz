@@ -131,9 +131,15 @@ const ICMAL = /^(Səhər|Axşam) icmalı(?!\p{L})/u;
 // sekilsiz: true — şəkilli postlar (p.tip === "sekil") sayılmır. Bir hadisədən 24 saatda ən çox bir şəkilli post və bir video (koordinator,
 // 2026-12-03 — real kadrlı video əsas məhsuldur): video yolu yalnız videolara baxır (şəkilli postdan sonra video bir dəfə gedə bilər), şəkilli
 // post yolları (social.cjs, son-deqiqe.cjs) hamısına (videodan və ya şəkilli postdan sonra şəkilli post getmir).
-function platformaTekrar(x, postlar, now, env = process.env, { cagiris: cg = "", eyniBasliq = true, sekilsiz = false } = {}) {
+// net: postun gedəcəyi şəbəkə (social.cjs, son-deqiqe.cjs; koordinator, 2026-12-06 — nəzarətçinin #675, #679, #681 issue-ları: Facebook-a eyni
+// başlıq iki dəfə getdi). eyniBasliq: false yalnız BAŞQA şəbəkədəki eyni başlığı ötürür (eyni xəbər Instagram-da da gedib); eyni şəbəkədə
+// eyni başlıq — təkrardır (#679: reel 09:36, link postu 10:04). Eyni şəbəkədə oxşar başlıq da (nəzarətçinin ölçüsü: söz köklərinin Jaccard-ı
+// ≥ BASLIQ_J, hər başlıqda ən az BASLIQ_MIN_SOZ kök; #681: «… yağacaq» → «… yağacaq - Xəbərdarlıq», 0,83; #675: «TƏBİB: …» → «… - TƏBİB», 1,00).
+const BASLIQ_J = 0.8, BASLIQ_MIN_SOZ = 3;   // paylasim-nezaret.cjs hedd.basliqJ, hedd.basliqMinSoz
+function platformaTekrar(x, postlar, now, env = process.env, { cagiris: cg = "", eyniBasliq = true, sekilsiz = false, net = "" } = {}) {
   if (!x || !Array.isArray(postlar)) return "";
   const basliq = adi(cut(x.title, 300)), hava = x.tur === "hava" ? adi(String(x.title || "").split(":")[0]) : "";
+  const VB = net ? require("./video-blok.cjs") : null, soz = VB ? VB.sozler(x.title) : [];
   const hd = {};
   for (const [i, p] of postlar.entries()) {
     const t = Number(p?.t);
@@ -141,7 +147,16 @@ function platformaTekrar(x, postlar, now, env = process.env, { cagiris: cg = "",
     const h = postHisseleri(p.metn, { cagiris: cg }), b = adi(h.basliq);
     if (!b || ICMAL.test(h.basliq)) continue;
     const deq = Math.max(0, Math.round((now - t) / 60e3));
-    if (b === basliq || adi(cut(h.basliq, 300)) === basliq) { if (eyniBasliq) return `eyni başlıqlı post ${deq} dəq əvvəl paylaşılıb`; continue; }
+    const bu = net && p.net === net;
+    if (b === basliq || adi(cut(h.basliq, 300)) === basliq) {
+      if (eyniBasliq) return `eyni başlıqlı post ${deq} dəq əvvəl paylaşılıb`;
+      if (bu) return `eyni başlıqlı ${p.tip === "video" ? "video" : "post"} ${deq} dəq əvvəl bu şəbəkədə (${net}) paylaşılıb`;
+      continue;
+    }
+    if (bu && soz.length >= BASLIQ_MIN_SOZ) {
+      const ps = VB.sozler(h.basliq), j = ps.length >= BASLIQ_MIN_SOZ ? VB.jaccard(soz, ps) : 0;
+      if (j >= BASLIQ_J) return `oxşar başlıqlı ${p.tip === "video" ? "video" : "post"} («${h.basliq.slice(0, 80)}», oxşarlıq ${j.toFixed(2)}) ${deq} dəq əvvəl bu şəbəkədə (${net}) paylaşılıb`;
+    }
     if (hava && b.startsWith(hava)) return `bu günün hava videosu («${h.basliq.slice(0, 80)}») ${deq} dəq əvvəl paylaşılıb`;
     hd[`platforma-${i}`] = { t: Math.floor(t / 1000), title: h.basliq, ...hadiseIzi({ title: h.basliq, text: h.govde.slice(0, GOVDE) }) };
   }
@@ -149,4 +164,4 @@ function platformaTekrar(x, postlar, now, env = process.env, { cagiris: cg = "",
   return h ? `platformada ${h}` : "";
 }
 
-module.exports = { HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, ICMAL, platformaTekrar, clean, adi };
+module.exports = { HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, ICMAL, platformaTekrar, BASLIQ_J, BASLIQ_MIN_SOZ, clean, adi };
