@@ -143,3 +143,23 @@ test("upper-case leader name: «İLHAM ƏLİYEV» is Azerbaijan like «İlham Ə
   assert.equal(AM.azMovzu({ tur: "kanal", title: "BELQRADDA MƏSCİDİN AÇILIŞINDA İLHAM ƏLİYEVİN ADI ÇƏKİLİB" }), true);
   assert.equal(AM.azMovzu({ tur: "x", title: "ILHAM ALIYEV MEETS THE SERBIAN PRESIDENT IN BELGRADE" }), true, "ingiliscə böyük hərf: xam mətn");
 });
+
+// Sahib, 2026-12-06: «Sumqayıtda 34 yaşlı kişinin meyiti tapıldı» saytda Dünya bölməsində idi. Sayt bölməsini updater.py verir: yerli mənbənin
+// başlığında Azərbaycan yer adı varsa xəbər Dünyaya düşmür (categorize, AZ_YER_NAMES). Adlar bu faylın AZ_YER siyahısı ilə eyni olmalıdır:
+// birinə ad əlavə olunub o birinə yazılmasa video payı ilə saytın bölməsi ayrı qayda ilə işləyər.
+test("updater.py AZ_YER_NAMES and az-movzu.cjs AZ_YER list the same Azerbaijani place names", () => {
+  const py = require("fs").readFileSync(require("path").join(__dirname, "..", "updater.py"), "utf8");
+  const block = py.match(/^AZ_YER_NAMES = \(([\s\S]*?)\)\n/m);
+  assert.ok(block, "updater.py-də AZ_YER_NAMES var");
+  const pyNames = [...block[1].matchAll(/"([^"]+)"/g)].map(m => m[1]).sort();
+  const js = AM.AZ_YER.source
+    .replace(/^\(\?<!\[\\p\{L\}\]\)\(\?:/, "").replace(/\)$/, "")
+    .replace(/\(\?<!iran\(\?:ın\)\?\[\\s-\]\+\)/g, "")
+    .replace(/\(\?!.*?\)/g, "");
+  const jsNames = js.split("|").sort();
+  assert.ok(jsNames.includes("sumqayıt") && jsNames.includes("astara") && jsNames.includes("qazax"), js.slice(0, 80));
+  assert.deepEqual(pyNames, jsNames);
+  // Hər iki tərəf eyni başlıqları Azərbaycan sayır (Python tərəfi sonluğa da baxır: «şəkil» Şəki deyil — tests/test_sumqayit_kart.py).
+  for (const t of ["Sumqayıtda 34 yaşlı kişinin meyiti tapıldı", "BAKIDA güclü külək", "Masazır qəsəbəsində"]) assert.equal(AM.azYer(t), true, t);
+  for (const t of ["İranın Astara şəhərində zəlzələ", "Qazaxıstanda seçki", "Oğuzhan Özyakup"]) assert.equal(AM.azYer(t), false, t);
+});
