@@ -343,3 +343,51 @@ test("son-dəqiqə: «unut sil:<id>» returns a removed story's card to the dele
   execFileSync(process.execPath, [path.join(root, ".github/scripts/son-deqiqe.cjs"), "unut", f, "ev1"]);
   assert.deepEqual(JSON.parse(fs.readFileSync(f, "utf8")), { s: {}, d: {}, x: { ev2: 200 } }, "adi «unut» əvvəlki kimi");
 });
+
+// Gemma ehtiyatı (koordinator, 2026-12-06): Decision və lite cavab verməyəndə bəli/xeyr açıq Gemma modelinə gedir; vaxt büdcəsi var.
+test("son-dəqiqə: when Decision and the lite model are out, the yes/no goes to Gemma (own large quota) within a time budget", async () => {
+  const a = xeber("Bakıda binada yanğın baş verib, bir nəfər xəsarət alıb", { n: 3 });
+  const post = { t: NOW, a, title: a.title, sum: "Yanğın söndürülüb.", say: 3 };
+  const gunluk = { error: { code: 429, details: [{ violations: [{ quotaId: "GenerateRequestsPerDayPerProjectPerModel-FreeTier", quotaValue: "500" }] }] } };
+  const dunya = cavab => {
+    const calls = [];
+    const f = async (u, o = {}) => {
+      if (String(u).includes("/v1beta/decisions")) return { ok: false, status: 429, json: async () => ({}) };
+      const m = String(u).match(/models\/([^:]+):/)[1]; calls.push({ m, tok: JSON.parse(o.body).generationConfig.maxOutputTokens });
+      if (!/^gemma/.test(m)) return { ok: false, status: 429, json: async () => gunluk };
+      const c = cavab(m);
+      return c == null ? { ok: false, status: 503, json: async () => ({}) } : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: c }] } }] }) };
+    };
+    return { f, calls };
+  };
+  let w = dunya(() => "YES");
+  let r = await SD.semantikQapi(post, { GEMINI_API_KEY: "k" }, w.f);
+  assert.ok(r.kecir);
+  assert.match(r.izah, /^Decision cavab vermədi; ehtiyat gemma-4-31b-it — GEMMA: YES/);
+  assert.deepEqual(w.calls, [{ m: "gemini-flash-lite-latest", tok: 5 }, { m: "gemma-4-31b-it", tok: 20 }]);
+  w = dunya(m => (m === "gemma-4-31b-it" ? null : "**NO**"));
+  r = await SD.semantikQapi(post, { GEMINI_API_KEY: "k" }, w.f);
+  assert.equal(r.kecir, false, "birinci Gemma 503, ikincisi «**NO**» — xeyr");
+  assert.match(r.izah, /ehtiyat gemma-4-26b-a4b-it — GEMMA: NO/);
+  // Büdcə: birinci Gemma 70 s çəkdi — ikincisi soruşulmur, kart getmir.
+  let saat = NOW;
+  w = dunya(() => null);
+  const f2 = async (u, o) => { const x = await w.f(u, o); if (/gemma-4-31b/.test(String(u))) saat += 70e3; return x; };
+  r = await SD.semantikQapi(post, { GEMINI_API_KEY: "k" }, f2, () => saat);
+  assert.equal(r.kecir, false);
+  assert.deepEqual(w.calls.map(c => c.m), ["gemini-flash-lite-latest", "gemma-4-31b-it"], "büdcə (60 s) bitib — ikinci Gemma yoxdur");
+  w = dunya(() => "YES");
+  assert.equal((await SD.semantikQapi(post, { GEMINI_API_KEY: "k", GEMINI_GEMMA: "0" }, w.f)).kecir, false, "GEMINI_GEMMA=0");
+});
+
+test("son-dəqiqə: the fallback summary from the source page passes the language gate (ehtiyat → xulase → dil-yoxla) — a Turkish description is not used", async () => {
+  const baslig = () => ({ ...xeber("İkiqat olimpiya çempionu öldü", { n: 1 }), summary: "" });
+  const sehife = d => async (u, i) => (String(u).startsWith("https://report.az/") ? { ok: true, text: async () => `<meta property="og:description" content="${d}">` } : fakeNet().f(u, i));
+  const logs = [];
+  const r = await SD.gonder({ articles: [baslig()], now: NOW, state: {}, env: ENV, f: sehife("Olimpiyat şampiyonu Vaqif Məmmədov Bakü'de uzun süren hastalıktan sonra hayatını kaybetti. Cenaze töreni yarın yapılacak."),
+    log: s => logs.push(s), renderFn: async p => p.map(() => Buffer.from("j")), nowFn: () => NOW });
+  const log = logs.join("\n");
+  assert.match(log, /ehtiyat xülasə mənbə səhifəsindən — yoxdur/, "türkcə təsvir xulase()-nin dil qapısından keçmir");
+  assert.match(log, /keçmədi — konkret subyekt \(ad, yer, qurum\) yoxdur/, "türkcə təsvirdən nə xülasə, nə subyekt götürülür");
+  assert.equal(r.state.posts.length, 0);
+});

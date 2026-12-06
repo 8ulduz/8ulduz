@@ -407,23 +407,37 @@ async function semantikQapi(post, env = process.env, f = globalThis.fetch, nowFn
   const model = env.GEMINI_MODEL || "gemini-flash-lite-latest", t1 = nowFn();
   const GS = require("./gemini-say.cjs");
   const prompt = `${text}\nQuestion: Does this news item report a specific event that has just happened (an accident, a fire, an explosion, a natural disaster, a death, an armed attack or fighting, or a sports result)? A court case, an appeal or warning by an agency, a feature story, an interview, an announcement, a forecast, a reminder or a follow-up story is NOT such an event. Answer with exactly one word: YES or NO.`;
-  for (const { key: kAcar, n } of GS.acarlar(key, env)) {
-    const ad = GS.acarAdi(model, n);
-    let gunluk = false;
-    try {
-      const r = await f(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: "POST", headers: { "x-goog-api-key": kAcar, "content-type": "application/json" },
-        signal: AbortSignal.timeout(15000), body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0, maxOutputTokens: 5 } }) });
-      const j = await json(r), cav = String(j?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim().toUpperCase();
-      if (r.status === 429) {
-        const v = (j?.error?.details || []).flatMap(d => d?.violations || []);
-        gunluk = v.some(x => /PerDay/i.test(x?.quotaId || ""));
-        if (gunluk && env.GEMINI_SAY_FAYL) GS.bitdi(ad, v.map(x => x?.quotaValue).find(Boolean) || "", { env });
-      } else if (r.ok && env.GEMINI_SAY_FAYL) GS.qeyd(n === 2 ? GS.acarAdi(String(j?.modelVersion || model), 2) : String(j?.modelVersion || model), { env, kim: ["son-deqiqe.cjs:semantikQapi"] });
-      if (/^(YES|NO)/.test(cav)) return { kecir: cav.startsWith("YES"), izah: `Decision cavab vermədi; ehtiyat ${model}${n === 2 ? " — AÇAR 2" : ""}: ${cav.slice(0, 3)} (${nowFn() - t1} ms)` };
-    } catch {}
-    if (!gunluk) break;   // ikinci açar yalnız birincinin günlük limitindən sonra
+  // Gemma ehtiyatı (koordinator, 2026-12-06): lite cavab verməsə (günlük limit, 5xx, vaxt aşımı) bəli/xeyr açıq Gemma modelinə gedir —
+  // ayrıca böyük pay (gündə ~14 400), eyni açar. 2026-12-02 axşamı Gemini bitəndə kartın semantik qapısının ehtiyatı da bitirdi. Yalnız
+  // bəli/xeyr sualıdır (kartın mətnini model yazmır — o saytın xəbəridir və dil qapısından keçib: hadiseQiymeti, ehtiyat xülasə). Gemma
+  // yavaşdır: bir sorğuya SD_GEMMA_MS (40 s), hamısına SD_GEMMA_BUTCE_MS (60 s) — kart 1–2 dəqiqəyə getməlidir. Söndürmək: GEMINI_GEMMA=0.
+  // Ortaq VS.gemini işlənmir: JSON rejimi, model siyahısı sorğusu və 10 s-lik təkrarları bu bir sözlük sual üçün yavaşdır.
+  const gemmalar = env.GEMINI_GEMMA === "0" ? [] : require("./video-ssenari.cjs").FALLBACK_GEMMA;
+  let gemmaT0 = null;
+  for (const mdl of [model, ...gemmalar]) {
+    const gemma = /^gemma-/.test(mdl);
+    if (gemma) {
+      gemmaT0 ??= nowFn();
+      if (nowFn() - gemmaT0 > num(env.SD_GEMMA_BUTCE_MS, 60000)) break;
+    }
+    for (const { key: kAcar, n } of GS.acarlar(key, env)) {
+      const ad = GS.acarAdi(mdl, n);
+      let gunluk = false;
+      try {
+        const r = await f(`https://generativelanguage.googleapis.com/v1beta/models/${mdl}:generateContent`, { method: "POST", headers: { "x-goog-api-key": kAcar, "content-type": "application/json" },
+          signal: AbortSignal.timeout(gemma ? num(env.SD_GEMMA_MS, 40000) : 15000), body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0, maxOutputTokens: gemma ? 20 : 5 } }) });
+        const j = await json(r), cav = String(j?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim().toUpperCase().replace(/^[^A-Z]+/, "");
+        if (r.status === 429) {
+          const v = (j?.error?.details || []).flatMap(d => d?.violations || []);
+          gunluk = v.some(x => /PerDay/i.test(x?.quotaId || ""));
+          if (gunluk && env.GEMINI_SAY_FAYL) GS.bitdi(ad, v.map(x => x?.quotaValue).find(Boolean) || "", { env });
+        } else if (r.ok && env.GEMINI_SAY_FAYL) GS.qeyd(n === 2 ? GS.acarAdi(String(j?.modelVersion || mdl), 2) : String(j?.modelVersion || mdl), { env, kim: ["son-deqiqe.cjs:semantikQapi"] });
+        if (/^(YES|NO)/.test(cav)) return { kecir: cav.startsWith("YES"), izah: `Decision cavab vermədi; ehtiyat ${mdl}${gemma ? " — GEMMA" : ""}${n === 2 ? " — AÇAR 2" : ""}: ${cav.slice(0, 3)} (${nowFn() - t1} ms)` };
+      } catch {}
+      if (!gunluk) break;   // ikinci açar yalnız birincinin günlük limitindən sonra
+    }
   }
-  return { kecir: false, izah: "Decision və ehtiyat model cavab vermədi — kart getmir" };
+  return { kecir: false, izah: "Decision və ehtiyat model (Gemma daxil) cavab vermədi — kart getmir" };
 }
 
 // Bir dövrə: seçim, kart, paylaşım. Heç vaxt atmır; vəziyyəti qaytarır. gordu: hadisənin saytın canlı lentində görüldüyü an (dispatch-in
