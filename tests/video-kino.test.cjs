@@ -170,13 +170,14 @@ test("kino: the scene is whole — speech cut mid-sentence at the file's end is 
 // Mətn kadr cümlələrindən qurulur: j.text verilibsə hər cümləsi 1-ci kadrda görünən cümlə kimi gəlir (j.kadr_cumleleri onu əvəz edir).
 const kadrCumle = t => String(t).split(/(?<=[.!?…])\s+/u).filter(Boolean).map(c => ({ c, kadr: [1] }));
 // Kadr yoxlayıcısı (kadrYoxla) da buradan cavab alır: kadr(iddia, n) → ok (true/false) və ya null (cavab yoxdur); yoxdursa hər iddia ok.
-const iddialar = s => [...s.matchAll(/^\[(\d+)\] [^«\n]*«(.*)»$/gm)].map(m => ({ n: Number(m[1]), c: m[2] }));
+const iddialar = s => [...s.matchAll(/^\[(\d+)\] [^;\n]*; kadrlar ([\d, ]+): «(.*)»$/gm)].map(m => ({ n: Number(m[1]), k: m[2].split(/,\s*/).map(Number), c: m[3] }));
 const cavab = (j = {}, kadr = null) => async p => {
   const s = typeof p === "string" ? p : Array.isArray(p) ? String(p[0]?.text || "") : "";
   if (s.includes("kadr yoxlayıcısısan")) {
     const idd = iddialar(s);
     if (kadr && idd.some(x => kadr(x.c, x.n) === null)) return null;
-    return JSON.stringify({ iddialar: idd.map(x => ({ n: x.n, ok: kadr ? kadr(x.c, x.n) === true : true, sebeb: "kadrda dayanırlar" })) });
+    return JSON.stringify({ kadrlar: [{ k: 1, tesvir: "iki adam üz-üzə dayanıb" }],
+      iddialar: idd.map(x => ({ n: x.n, ok: kadr ? kadr(x.c, x.n) === true : true, kadr: x.k.slice(0, 1), sebeb: "kadrda dayanırlar" })) });
   }
   const { text = "Kolxoz sədri qonaqlarla zarafatlaşır və onları çaya dəvət edir.", ...q } = j;
   return JSON.stringify({ uygun: true, siyasi: false, muharibe: false, yumor: true, butov: true, sebeb: "",
@@ -534,6 +535,31 @@ test("kino: the frame checker removes a sentence the frames do not show («…qa
   const hec = await kadrYaz([{ c: "İnsanlar gecə vaxtı küçədə qaçırlar.", kadr: [3, 4] }], c => !/qaçırlar/.test(c));
   assert.equal(hec.yox, undefined);
   assert.equal(hec.text, "");
+});
+
+// İş 47673992358: «İnsanlar binanın qarşısında qaçırlar» yoxlayıcıdan sübutsuz keçdi (kadr 3–4-də adamlar dayanıb). Yoxlayıcı əvvəl hər kadrı
+// təsvir edir, sonra iddianın göründüyü kadrı (sübut) göstərir; sübut yoxdursa və ya iddianın öz kadrı deyilsə cümlə silinir.
+test("kino: the frame checker must describe each frame and name the proof frame; «ok» without a proof frame does not pass", async () => {
+  const logs = [];
+  const kc = [{ c: "Qadın və kişi gecə vaxtı küçədə dayanıb danışırlar.", kadr: [1, 2, 5] }, { c: "İnsanlar binanın qarşısında qaçırlar.", kadr: [3, 4] }];
+  const r = await K.metnYaz(C, { ad: "O qızı tapın", il: 1970, rejissor: ["Həsən Seyidbəyli"] }, SEG, J4, { env: { GEMINI_API_KEY: "x" }, policy, log: x => logs.push(x), kat: KAT,
+    gemini: async p => {
+      const t = String(p?.[0]?.text || "");
+      if (!t.includes("kadr yoxlayıcısısan")) return cavab({ basliq: "\"O qızı tapın\" filmində qadın və kişi küçədə danışır", kadr_cumleleri: kc })(p);
+      assert.match(t, /Əvvəl HƏR kadrı ayrıca təsvir et/);
+      return JSON.stringify({ kadrlar: [{ k: 3, tesvir: "binanın qarşısında adamlar dayanıb" }], iddialar: [{ n: 1, ok: true, kadr: [1] }, { n: 2, ok: true, kadr: [1] },
+        { n: 3, ok: true, sebeb: "qaçırlar" }] });
+    } });
+  assert.equal(r.yox, undefined, logs.join("\n"));
+  assert.equal(r.text, "Qadın və kişi gecə vaxtı küçədə dayanıb danışırlar.");
+  assert.match(logs.join("\n"), /cümlə kadrda görünmür: «İnsanlar binanın qarşısında qaçırlar\.» \(sübut kadrı göstərilməyib\)/);
+  assert.match(logs.join("\n"), /kadr yoxlayıcısı — kadrlar: 3: binanın qarşısında adamlar dayanıb/);
+  // Sübut iddianın öz kadrı deyil (kadr 1 — «qaçırlar» kadr 3–4-ə bağlıdır) — yenə silinir.
+  const r2 = await K.metnYaz(C, { ad: "O qızı tapın", il: 1970, rejissor: ["Həsən Seyidbəyli"] }, SEG, J4, { env: { GEMINI_API_KEY: "x" }, policy, log: () => {}, kat: KAT,
+    gemini: async p => (String(p?.[0]?.text || "").includes("kadr yoxlayıcısısan")
+      ? JSON.stringify({ iddialar: [{ n: 1, ok: true, kadr: [1] }, { n: 2, ok: true, kadr: [2] }, { n: 3, ok: true, kadr: [1] }] })
+      : cavab({ basliq: "\"O qızı tapın\" filmində qadın və kişi küçədə danışır", kadr_cumleleri: kc })(p)) });
+  assert.equal(r2.text, "Qadın və kişi gecə vaxtı küçədə dayanıb danışırlar.");
 });
 
 test("kino: the frame checker gives no answer (quota) → no share text at all: only the title and the film credit", async () => {

@@ -460,10 +460,14 @@ const KADR_YOXLA = `Sən 8ulduz.az saytının kadr yoxlayıcısısan. Köhnə fi
   yalnız kadrda aydın görünəndə ok: qaçan adam qaçış pozasındadır, danışan adamlar üz-üzədir və yaxından görünür. Dayanan adamlar
   «qaçır» deyil. Uzaqdan görünən kiçik fiqurlar üçün hərəkət və danışıq təsdiqlənmir.
 - Səs, danışığın məzmunu, hiss, niyyət, səbəb kadrdan bilinmir — belə iddia ok deyil.
+- Qrup haqqında iddia («insanlar qaçırlar») — kadrdakı adamların çoxu o vəziyyətdədirsə ok; biri yeriyir, qalanı dayanırsa ok deyil.
 - Şübhədə ok: false.
+Əvvəl HƏR kadrı ayrıca təsvir et ("kadrlar"): kadrda kim var, nə qədər yaxındır, hər biri nə vəziyyətdədir (dayanır, oturur, yeriyir,
+qaçır, üz-üzə danışır …). Sonra hər iddianı yalnız bu təsvirlərə görə yoxla: "kadr" — iddianın AÇIQ göründüyü kadrların nömrələri
+(sübut); sübut kadrı yoxdursa ok: false.
 İddialar:
 {iddialar}
-Yalnız JSON qaytar: {"iddialar": [{"n": 1, "ok": true, "sebeb": "qısa səbəb"}]}`;
+Yalnız JSON qaytar: {"kadrlar": [{"k": 1, "tesvir": "..."}], "iddialar": [{"n": 1, "ok": true, "kadr": [1], "sebeb": "qısa səbəb"}]}`;
 async function kadrYoxla(title, kc, jpg, { gemini, env, f, log }) {
   const hamisi = [...Array(jpg.length).keys()].map(i => i + 1);
   const idd = [{ c: title, k: hamisi, b: true }, ...kc];
@@ -474,7 +478,13 @@ async function kadrYoxla(title, kc, jpg, { gemini, env, f, log }) {
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
   const ok = new Map((Array.isArray(j?.iddialar) ? j.iddialar : []).map(x => [Number(x?.n), x]));
   if (!ok.size) return { gec: "kadr yoxlayıcısının cavabı JSON deyil" };
-  const hokm = idd.map((x, i) => ({ ...x, ok: ok.get(i + 1)?.ok === true, sebeb: clean(ok.get(i + 1)?.sebeb).slice(0, 120) }));
+  // Hökm yalnız sübutla: cavabdakı "kadr" iddianın öz kadrlarından birini göstərməlidir (iş 47673992358: «İnsanlar binanın qarşısında
+  // qaçırlar» sübutsuz təsdiqləndi, kadr 3–4-də adamlar dayanıb).
+  const subut = (x, r) => (Array.isArray(r?.kadr) ? r.kadr : []).map(Number).some(n => x.k.includes(n));
+  const hokm = idd.map((x, i) => { const r = ok.get(i + 1), sb = subut(x, r);
+    return { ...x, ok: r?.ok === true && sb, sebeb: r?.ok === true && !sb ? "sübut kadrı göstərilməyib" : clean(r?.sebeb).slice(0, 120) }; });
+  const tesvir = (Array.isArray(j?.kadrlar) ? j.kadrlar : []).map(x => `${Number(x?.k)}: ${clean(x?.tesvir).slice(0, 140)}`).join(" | ");
+  if (tesvir) log(`kino: kadr yoxlayıcısı — kadrlar: ${tesvir}`);
   for (const x of hokm.filter(x => !x.ok)) log(`kino: kadr yoxlayıcısı — ${x.b ? "başlıq" : "cümlə"} kadrda görünmür: «${x.c.slice(0, 120)}» (${x.sebeb || "səbəb yoxdur"})`);
   return { basliq: hokm[0].ok, basliqSebeb: hokm[0].sebeb, cumleler: hokm.slice(1).filter(x => x.ok) };
 }
