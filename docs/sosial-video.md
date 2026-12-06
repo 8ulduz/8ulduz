@@ -673,7 +673,11 @@ Bir pəncərədə növlərin sırası saatın o ana qədərki bölgüsünə gör
 - Jurnalda hər pəncərə: `video: düstur — bu saat Instagram-a N video gedib (Azərbaycan …, dünya/X …, hesab …); …`.
 
 **Platformalar.**
-- Facebook (24 saatda 30 Reels — dəyişmir): qaynar → Azərbaycan (ara 25 dəq) → ən çox baxılan dünya/X (ara 40 dəq); hesab videosu yalnız hədd artıq qalanda — 24 saatda 24-dən (`FB_GUNDE` − `FB_HESAB_EHTIYAT` (6)) az Reels gedibsə.
+- Facebook (24 saatda 30 Reels — dəyişmir): qaynar → Azərbaycan (ara 25 dəq) → ən çox baxılan dünya/X (ara 40 dəq).
+  - **Son yerlər saxlanır** (sahib, 2026-12-03: «FB və YT-də sahib → AZ → qalanı»; koordinator, 2026-12-06, «E»; `fbSinif`). Əvvəl 30-luq hədd ilk gələnə gedirdi: gündüz dünya/X dolduranda axşam Azərbaycan hadisəsinə və sahibin videosuna yer qalmırdı.
+  - Hədlər: qaynar 30-a qədər, sahibin videosu 29-a qədər, Azərbaycan hadisəsi (mövzusu `az-movzu.cjs` ilə, düsturla eyni funksiya) 28-ə qədər, dünya/X və hesab `FB_DX_HEDD` (18)-ə qədər. Hesab üçün əlavə şərt qalır: `FB_GUNDE` − `FB_HESAB_EHTIYAT` (6).
+  - Niyə 18: Ölçüdə (05.12 13:00 – 06.12 13:00 UTC, iş 47656856237) Facebook-a 24 Reels getdi, 30-luq hədd heç vaxt dolmadı (növbəni 14 dəfə ara saxladı); Azərbaycan və qaynar ~11, dünya/X/hesab ~13 idi. 18 bu günün dünya/X axınını kəsmir, 12 yeri isə (bir günlük Azərbaycan axını + sahib + qaynar) axşama saxlayır.
+  - Test: `tests/fb-yt-ehtiyat.test.cjs` — gündüz dünya/X 18-də dayanır, axşam Azərbaycan 28-ə, sahib 29-a, qaynar 30-a qədər gedir.
 - TikTok (gündə 5 qaralama): yalnız qaynar və Azərbaycan hadisəsi; dünya, X və hesab videosu getmir (`TIKTOK_DUSTUR=0` söndürür). Kanal videosu əvvəlki kimi mənbə qaydası ilə ötürülür.
 - YouTube: mövcud qayda (Azərbaycan + hesab).
 
@@ -2621,6 +2625,7 @@ Açar `FB_PAGE_TOKEN` artıq var (social.yml ilə eyni sirr). Açar yoxdursa iş
 | `VIDEO_SAAT_HEDEF`, `AZ_SAATDA`, `DUNYA_X_SAATDA` | 4, 2, 1 | Düstur: Instagram-da saatın hədəfi (ondan sonrakı yer yalnız Azərbaycan hadisəsi), Azərbaycan hadisəsinin və dünya/X-in saatlıq payı |
 | `HESAB_GUNDE`, `HESAB_ARA_MIN`, `HESAB_MARAQ_MIN` | 5, 180, 4 | Hesab videosu: gündə ən çox, iki video arasında dəqiqə, oxşar hesabın videosu üçün maraq balının həddi (1–5) |
 | `FB_HESAB_EHTIYAT` | 6 | Hesab videosu Facebook-a yalnız 24 saatda (`FB_GUNDE` − bu qədər) Reels-dən az gedibsə düşür |
+| `FB_DX_HEDD` | 18 | Dünya/X və hesab videosu Facebook-a 24 saatda bu qədər Reels-ə qədər gedir; qalan yerlər (30 − 18) sahib, qaynar və Azərbaycan videosuna saxlanır (2026-12-06, «E»). Azərbaycan 28-ə, sahib 29-a qədər |
 | `TIKTOK_DUSTUR` | (açıq) | TikTok-a yalnız qaynar və Azərbaycan hadisəsi gedir; `0` — dünya, X və hesab videosu da (tiktok.yml) |
 | `IG_KVOTA_PAY` | 10 | Instagram `content_publishing_limit` kvotasının (100) son neçə yeri şəkilli postlara qalır — video 90-da dayanır |
 | `GERI_SAAT` | 24 | sığorta: Instagram/Facebook məhdudiyyət cavabından (2207051, spam, «too many», #4/#32/#368/#613) sonra neçə saat ara 30 dəq, gündə 30 |

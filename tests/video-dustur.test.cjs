@@ -221,11 +221,13 @@ test("maraq: in the pick the owner's accounts come first, then similar ones; a l
 
 test("düstur: Facebook takes the hesab video only while the daily limit has room to spare; TikTok takes only hot and Azerbaijan videos", async () => {
   const sec = NOW / 1000, n = k => ({ facebook: Object.fromEntries(Array.from({ length: k }, (_, i) => [`f${i}`, sec - 3600 - i * 1800])) });
-  assert.equal(SV.fbNovbe(n(23), NOW, { tur: "hesab" }, {}), "", "24 saatda 23 Reels — yer var");
-  assert.match(SV.fbNovbe(n(24), NOW, { tur: "hesab" }, {}), /hesab videosu yalnız hədd artıq qalanda gedir \(24 saatda 24 Reels, hesab üçün hədd 24\)/);
-  assert.equal(SV.fbNovbe(n(24), NOW, { tur: "kanal" }, {}), "", "Azərbaycan hadisəsi həddə qədər gedir");
-  assert.equal(SV.fbNovbe(n(24), NOW, { tur: "x" }, {}), "", "dünya/X hesabdan öndədir");
-  assert.equal(SV.fbNovbe(n(24), NOW, { tur: "hesab" }, { FB_HESAB_EHTIYAT: "0" }), "", "ehtiyat Variables ilə dəyişir");
+  // Yer sırası (koordinator, 2026-12-06, «E»): hesab və dünya/X FB_DX_HEDD (18)-ə qədər; hesab üçün əlavə hədd − FB_HESAB_EHTIYAT (6) qalır.
+  assert.equal(SV.fbNovbe(n(17), NOW, { tur: "hesab" }, {}), "", "24 saatda 17 Reels — yer var");
+  assert.match(SV.fbNovbe(n(18), NOW, { tur: "hesab" }, {}), /hesab videosu — 24 saatda 18 Reels, qalan 12 yer sahib, qaynar və Azərbaycan videosuna saxlanır \(dünya\/X\/hesab həddi 18\)/);
+  assert.match(SV.fbNovbe(n(24), NOW, { tur: "hesab" }, { FB_DX_HEDD: "28" }), /hesab videosu yalnız hədd artıq qalanda gedir \(24 saatda 24 Reels, hesab üçün hədd 24\)/);
+  assert.equal(SV.fbNovbe(n(24), NOW, { tur: "kanal", title: "Gəncədə avtomobil aşıb" }, {}), "", "Azərbaycan hadisəsi hədd − 2-yə qədər gedir");
+  assert.match(SV.fbNovbe(n(24), NOW, { tur: "x" }, {}), /dünya\/X videosu — 24 saatda 24 Reels/, "dünya/X 18-dən sonra dayanır");
+  assert.equal(SV.fbNovbe(n(24), NOW, { tur: "hesab" }, { FB_DX_HEDD: "28", FB_HESAB_EHTIYAT: "0" }), "", "hədlər Variables ilə dəyişir");
   // TikTok: gündə 5 qaralama — yerini qaynar və Azərbaycan hadisəsi tutur; dünya, X və hesab videosu getmir (TIKTOK_DUSTUR=0 söndürür).
   const dir = tmp(), f = path.join(dir, "v.mp4");
   const mp4 = Buffer.alloc(4000); mp4.write("ftypisom", 4, "latin1"); mp4.write("8ulduz.az", 100, "latin1");   // öz faylımızın nişanı
