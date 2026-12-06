@@ -227,7 +227,7 @@ function foreignReason(meta, buf, reels = new Set()) {
   // TikTok üçün: «Bəli, hamısına»): montaj, səs və mətn bizimdir (own və fayldakı «8ulduz.az» nişanı aşağıda yoxlanır), görüntünün
   // mənbəyi X-dir. X-in xam videosu (data/reels.json-dakı nömrə və ya ünvan) əvvəlki kimi qəbul edilmir.
   // Kanal videosu (2026-11-30, youtube.cjs ilə eyni): siyahıdakı saytın öz Telegram/Instagram paylaşımı, montaj bizimdir.
-  if (!["x", "hesab", "kanal"].includes(meta.kind) && [meta.sourceUrl, ...(meta.items || []).map(x => x?.sourceUrl)].some(u => FOREIGN_VIDEO.test(hostOf(u)))) return "xəbər video/sosial şəbəkədəndir";
+  if (!["x", "hesab", "kanal", "kino"].includes(meta.kind) && [meta.sourceUrl, ...(meta.items || []).map(x => x?.sourceUrl)].some(u => FOREIGN_VIDEO.test(hostOf(u)))) return "xəbər video/sosial şəbəkədəndir";
   if (reels.has(String(meta.id)) || urls.some(u => reels.has(u))) return "X videosudur (data/reels.json)";
   if (buf.length < 12 || buf.subarray(4, 8).toString("latin1") !== "ftyp") return "mp4 deyil";
   const head = buf.subarray(0, 2 * MB), tail = buf.subarray(Math.max(0, buf.length - 2 * MB));
@@ -237,7 +237,7 @@ function foreignReason(meta, buf, reels = new Set()) {
 // Qırmızı xətt 2: videonun aid olduğu hər xəbər saytın qaydasından keçir. Xəbəri olmayan (öz) video, məs. sınaq, qaydaya düşmür.
 // Saytın qaydası: dünya və X videosu (kind) xarici mənbə qaydası ilə (topics.cjs xariciPozur), qalanı lentin qaydası ilə. Kanal videosu
 // (sourceUrl Telegram/Instagram postudur) lentin qaydası ilə ötürülür (video-xeber.cjs storyFields).
-const policyOf = app => a => (a?.kind === "dunya" || a?.kind === "x" || a?.kind === "hesab" ? app.xariciPozur(a) : app.policyViolation(a));
+const policyOf = app => a => (a?.kind === "dunya" || a?.kind === "x" || a?.kind === "hesab" || a?.kind === "kino" ? app.xariciPozur(a) : app.policyViolation(a));
 function policyReason(meta, policy) {
   const stories = [...(meta.source || meta.sourceUrl ? [meta] : []), ...(Array.isArray(meta.items) ? meta.items : [])];
   for (const s of stories) {
@@ -331,7 +331,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     if (!id || !clean(m.title)) { res.skipped.push([id, "id/başlıq yoxdur"]); continue; }
     // Yaş: videonun hazırlandığı vaxt (createdAt) və ya xəbərin öz vaxtı. Hesab, kanal, X və dünya videosunda publishedAt mənbədəki
     // paylaşımın vaxtıdır — video bu dövrədə hazırlanıb, yaşa düşmür (youtube.cjs ilə eyni; 2026-12-01, iş 46590117336).
-    const at = Date.parse(m.createdAt || "") || (["hesab", "kanal", "x", "dunya"].includes(m.kind) ? 0 : Date.parse(m.publishedAt || "")) || now;
+    const at = Date.parse(m.createdAt || "") || (["hesab", "kanal", "x", "dunya", "kino"].includes(m.kind) ? 0 : Date.parse(m.publishedAt || "")) || now;
     const prev = posted[id];
     if (prev && !(RETRY.has(String(prev.s).replace(/^FAILED:/, "")) && (prev.a || 1) < 2)) continue;   // eyni video iki dəfə getmir
     if (!m.sinaq && !opt.el && (now - at > opt.maxAgeH * 3600e3)) { res.skipped.push([id, "köhnədir"]); ctx.log(`tiktok: ötürülür (${opt.maxAgeH} saatdan köhnədir) — ${name}`); continue; }

@@ -305,14 +305,65 @@ function bloklaraYaz(d, yeni, now = Date.now()) {
 }
 const SAAT = t => new Date(t * 1000 + 4 * 3600e3).toISOString().slice(11, 16);
 const BLOK_AD = { hava: "hava videosu bu Bakı günü getmir", turkiye: "Türkiyə videosu bu Bakı günü getmir", iz: "bu hadisənin/başlığın videosu 24 saat getmir",
-  fasile: "bütün paylaşım 60 dəqiqə dayanır", tam: "bütün paylaşım dayanır — yalnız əl ilə açılır (Actions → Paylaşım nəzarətçisi → ac=true)" };
-const QAYDA_AD = { hava: "hava gündə birdən çox", turkiye: "Türkiyə gündə ikidən çox", iz: "eyni hadisə 3 saatda", basliq: "eyni başlıq", video: "eyni video", tezlik: "saatda beşdən çox" };
+  fasile: "bütün paylaşım 60 dəqiqə dayanır", kino: "kino videosu bu şəbəkədə dayanır — yalnız sahibin qərarı ilə açılır (ac=true)", tam: "bütün paylaşım dayanır — yalnız əl ilə açılır (Actions → Paylaşım nəzarətçisi → ac=true)" };
+const QAYDA_AD = { hava: "hava gündə birdən çox", turkiye: "Türkiyə gündə ikidən çox", iz: "eyni hadisə 3 saatda", basliq: "eyni başlıq", video: "eyni video", tezlik: "saatda beşdən çox", kino: "kino: platformanın hüquq siqnalı" };
 function xeberdarliq(yeni) {
   const basliq = `[nəzarətçi] ${yeni.length} pozuntu: ${[...new Set(yeni.map(p => QAYDA_AD[p.qayda] || p.qayda))].join(", ")}`;
   const setir = yeni.map((p, i) => [`${i + 1}) ${QAYDA_AD[p.qayda] || p.qayda} — ${p.net}: ${p.sebeb}`,
     `   Blok: ${p.blok ? BLOK_AD[p.blok.tip] : "yoxdur (vaxtı keçib, yalnız xəbər)"}`,
     ...p.postlar.map(x => `   - ${SAAT(x.t)} «${x.basliq}» ${x.link}`)].join("\n"));
   return { basliq, metn: `${setir.join("\n\n")}\n\nPostlar silinmir — silmək sahibin qərarıdır. Bloklar: video-dayan budağında dayan.json.` };
+}
+
+// --- Kino: hüquq xəbərdarlığı (video-kino.cjs; koordinator, 2026-12-06) --------------------------------------------------------------
+// Kino postu mətnindəki istinadla tanınır («Film: "…" (il), rejissor …»). Platformanın siqnalı (API-dən oxunan): Instagram
+// copyright_check_information.matches_found (Meta Rights Manager), Facebook video status (hazır deyil), YouTube uploadStatus
+// rejected/failed və ya ölkələrdə blok (Content ID). Siqnal gələndə kino həmin şəbəkədə dayanır (video-blok.cjs «kino» bloku, bitir: null —
+// yalnız sahibin qərarı ilə açılır: ac=true) və «[nəzarətçi]» issue açılır. TikTok oxunmur (yuxarıda): TikTok-un silməsi API-dən görünmür.
+const KINO_RE = /^Film: ".+" \((?:19|20)\d{2}\), rejissor/mu, KINO_MIN_YAS_S = 30 * 60;
+const kinoMu = post => KINO_RE.test(String(post?.metn || ""));
+// API cavabı → siqnal və ya "".
+function kinoHokmu(net, r) {
+  if (!r || r.error) return "";
+  if (net === "instagram") return r.copyright_check_information?.status?.matches_found === true ? "müəllif hüququ uyğunluğu tapılıb (Rights Manager)" : "";
+  if (net === "facebook") { const v = String(r.status?.video_status || ""); return v && !/^(ready|processing)$/.test(v) ? `video_status «${v}»` : ""; }
+  if (net === "youtube") {
+    const st = r.status || {}, up = String(st.uploadStatus || ""), blok = r.contentDetails?.regionRestriction?.blocked;
+    if (/^(rejected|failed|deleted)$/.test(up)) return `yükləmə «${up}»${st.rejectionReason ? ` — ${st.rejectionReason}` : ""}`;
+    return Array.isArray(blok) && blok.length ? `${blok.length} ölkədə bloklanıb (Content ID)` : "";
+  }
+  return "";
+}
+// Kino postlarının siqnalları → pozuntular (qayda: kino, blok: { tip: "kino", sebeke, bitir: null }). Bloku olan şəbəkə yoxlanmır.
+async function kinoPozuntular(env, postlar, d, { f = globalThis.fetch, now = Date.now(), log = console.log, oxuApi } = {}) {
+  const sec = Math.floor(now / 1000), out = [];
+  const list = postlar.filter(p => kinoMu(p) && sec - p.t >= KINO_MIN_YAS_S && !VB.kinoBlok(d, p.net, now));
+  if (!list.length) return out;
+  let acar = null, yt = null;
+  oxuApi ||= async p => {
+    if (p.net === "youtube") {
+      const YT = require("./youtube.cjs");
+      yt ||= await YT.token(f, env);
+      const q = new URLSearchParams({ part: "status,contentDetails", id: p.id });
+      const j = await json(await f(`https://www.googleapis.com/youtube/v3/videos?${q}`, { headers: { authorization: `Bearer ${yt.access}` }, signal: AbortSignal.timeout(20000) }));
+      return j?.error ? { error: j.error } : (j.items || [])[0] || { error: { message: "video tapılmadı" } };
+    }
+    acar ||= await sehifeAcari(env, f);
+    const fields = p.net === "instagram" ? "copyright_check_information" : "status";
+    return json(await f(`${graphRoot(env)}${encodeURIComponent(p.id)}?fields=${fields}&access_token=${encodeURIComponent(acar.token)}`, { signal: AbortSignal.timeout(20000) }));
+  };
+  const gorulen = new Set();
+  for (const p of list) {
+    if (gorulen.has(p.net)) continue;
+    let r = null;
+    try { r = await oxuApi(p); } catch (e) { log(`::warning::nəzarətçi: kino siqnalı oxunmadı (${p.net} ${p.id}: ${clean(e?.message).slice(0, 100)})`); continue; }
+    const sebeb = kinoHokmu(p.net, r);
+    if (!sebeb) continue;
+    gorulen.add(p.net);
+    out.push({ acar: `kino:${p.net}`, qayda: "kino", net: p.net, sebeb: `kino videosu — ${sebeb}`, postlar: [p], blok: { tip: "kino", sebeke: p.net, bitir: null } });
+  }
+  log(`nəzarətçi: kino — ${list.length} post yoxlandı, siqnal ${out.length}${out.length ? ` (${out.map(x => x.net).join(", ")})` : ""}`);
+  return out;
 }
 
 // --- Xəbərdarlıq ---------------------------------------------------------------------------------------------------------------------
@@ -386,12 +437,12 @@ const BILINEN = {
 const QAYDA_V = 2;
 // ac: əl ilə açma — bütün aktiv bloklar silinir, indiki pozuntular «görülən» olur (yenidən bloklamır).
 // NEZARET_QURU=1: yalnız oxu və yoxla — dayan.json, issue və Telegram yazılmır (önizləmə).
-async function isle({ env = process.env, f = globalThis.fetch, now = Date.now(), log = console.log, kes = {}, iz = kadrIzi, izOf, trOf, bilinen = BILINEN } = {}) {
+async function isle({ env = process.env, f = globalThis.fetch, now = Date.now(), log = console.log, kes = {}, iz = kadrIzi, izOf, trOf, bilinen = BILINEN, kinoApi } = {}) {
   const { postlar, xetalar } = await oxu(env, { f, now, log });
   izleriTap(postlar, kes, { log, iz });
   novler(postlar, { izOf, trOf });
-  const poz = pozuntular(postlar, now);
   const { d, sha } = await VB.oxuXam(env, f);
+  const poz = [...pozuntular(postlar, now), ...(env.NEZARET_KINO === "0" ? [] : await kinoPozuntular(env, postlar, d, { f, now, log, oxuApi: kinoApi }).catch(e => { log(`::warning::nəzarətçi: kino yoxlanmadı — ${clean(e?.message).slice(0, 160)}`); return []; }))];
   const ac = env.NEZARET_AC === "1", quru = env.NEZARET_QURU === "1";
   if (ac) d.bloklar = [];
   const evvel = JSON.stringify(VB.aktiv(normalKopya(d), now));
@@ -471,7 +522,7 @@ function bosluqHesabati(postlar, now = Date.now(), { gecikmeS = 3 * 3600 } = {})
   return out;
 }
 
-module.exports = { gecOxu, FASILE, videoFasile, videoFasileMetn, HEDD, SABIT, num, clean, hisseler, basliqOf, graphSiyahi, instagram, facebook, youtube, oxu, dhash, hamming, kadrIzi, izleriTap, eyniVideo,
+module.exports = { KINO_RE, kinoMu, kinoHokmu, kinoPozuntular, gecOxu, FASILE, videoFasile, videoFasileMetn, HEDD, SABIT, num, clean, hisseler, basliqOf, graphSiyahi, instagram, facebook, youtube, oxu, dhash, hamming, kadrIzi, izleriTap, eyniVideo,
   sonPostlar, QAYDA_V, AZ_YER, azMi, saatHesabati, bosluqHesabati, HAVA_RE, havaMi, novler, pozuntular, bloklaraYaz, xeberdarliq, issueAc, telegramYaz, BILINEN, isle };
 
 if (require.main === module) {

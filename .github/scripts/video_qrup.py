@@ -109,6 +109,9 @@ def qrup(x, olcu, env=None):
     xid = x.get("id") or ""
     if env.get("VIDEO_SES_QRUP") == "0":
         return {"grup": 4, "qol": "oxunus", "sebeb": "VIDEO_SES_QRUP=0"}
+    if tur == "kino":
+        # Kino (video-kino.cjs; koordinator, 2026-12-06): diktor yoxdur — filmin öz səsi, altyazı seçimdə yazılıb (xeber.json tercume).
+        return {"grup": 1, "qol": "orijinal", "sebeb": "kino: filmin öz səsi, diktor yoxdur"}
     if tur == "hava" or x.get("xidmet"):
         return {"grup": 4, "qol": "oxunus", "sebeb": "xidmət videosu (hava, tıxac, valyuta)"}
     if not (x.get("menbeVideo") or {}).get("file"):

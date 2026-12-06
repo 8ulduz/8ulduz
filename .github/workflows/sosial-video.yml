@@ -28,9 +28,9 @@ on:
         required: false
         default: ''
       tur:
-        description: 'Video: avtomatik (cədvəl üzrə), hava (gündəlik hava proqnozu, dərhal), xeber (yalnız xəbər), maraqli (söndürülüb: yalnız önizləmə, «Paylaş»-ı götürün), dunya (dünya videosu tərcümə ilə, dərhal), x (X-in ən çox baxılan videosu, dərhal) və ya kanal (xəbər saytının Telegram/Instagram videosu, dərhal)'
+        description: 'Video: avtomatik (cədvəl üzrə), hava (gündəlik hava proqnozu, dərhal), xeber (yalnız xəbər), maraqli (söndürülüb: yalnız önizləmə, «Paylaş»-ı götürün), dunya (dünya videosu tərcümə ilə, dərhal), x (X-in ən çox baxılan videosu, dərhal), kanal (xəbər saytının Telegram/Instagram videosu, dərhal) və ya kino (köhnə Azərbaycan filmindən səhnə; KINO_VIDEO=1 olmayana qədər yalnız önizləmə)'
         type: choice
-        options: [avtomatik, hava, xeber, maraqli, dunya, x, kanal, hesab]
+        options: [avtomatik, hava, xeber, maraqli, dunya, x, kanal, hesab, kino]
         default: avtomatik
       numune:
         description: 'Yad örtük nümunələrini real Gemini ilə yoxla (kvota işlədir; adətən lazım deyil)'
@@ -56,6 +56,8 @@ on:
       - .github/video-kanal.json
       - .github/video-hesablar.json
       - .github/scripts/video-hesab.cjs
+      - .github/scripts/video-kino.cjs
+      - .github/video-kino.json
       - .github/scripts/video-yazi.cjs
       - .github/scripts/video-x-isti.cjs
       - .github/x-isti-hesablar.json
@@ -135,7 +137,7 @@ jobs:
     outputs:
       hazir: ${{ steps.sec.outputs.hazir }}
       # Maraqlı video (söndürülüb, 2026-11-26) TikTok və YouTube-a da getmir: yalnız MARAQLI_VIDEO=1 açır.
-      paylas: ${{ steps.sec.outputs.hazir == '1' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (steps.sec.outputs.tur != 'maraqli' || vars.MARAQLI_VIDEO == '1') && '1' || '0' }}
+      paylas: ${{ steps.sec.outputs.hazir == '1' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (steps.sec.outputs.tur != 'maraqli' || vars.MARAQLI_VIDEO == '1') && (steps.sec.outputs.tur != 'kino' || vars.KINO_VIDEO == '1') && '1' || '0' }}
       # Yad örtük (video-ortuk.cjs): hazır videoda başqa kanalın loqosu, su nişanı, altyazısı qalıbsa və ya yoxlanmadısa TikTok/YouTube/veb də getmir.
       # Real kadr (2026-11-30): videoda hadisənin real klipi yoxdursa (xidmət videosu deyil) heç yerə getmir.
       yoxlandi: ${{ steps.yoxla.outcome == 'success' && steps.real.outcome == 'success' && steps.ortuk.outputs.ok == '1' && '1' || '0' }}
@@ -173,6 +175,8 @@ jobs:
             .github/video-kanal.json
             .github/video-hesablar.json
             .github/scripts/video-hesab.cjs
+            .github/scripts/video-kino.cjs
+            .github/video-kino.json
             .github/scripts/video-yazi.cjs
             .github/scripts/video_yazi.py
             .github/scripts/gemini-say.cjs
@@ -434,6 +438,10 @@ jobs:
           QAYNAR_GECE: ${{ vars.QAYNAR_GECE }}
           # Hesab videosu (video-hesab.cjs; sahib, 2026-11-29: «istənilən hesabdan götürək»): .github/video-hesablar.json, gündə 32, ara 30 dəq (boş pəncərədə arasız).
           HESAB_VIDEO: ${{ vars.HESAB_VIDEO }}
+          # Kino videosu (video-kino.cjs; sahib, 2026-12-06): .github/video-kino.json, gündə KINO_GUNDE (2), ara KINO_ARA_MIN (360). Avtomatik seçimdə yalnız KINO_VIDEO=1.
+          KINO_VIDEO: ${{ vars.KINO_VIDEO }}
+          KINO_GUNDE: ${{ vars.KINO_GUNDE }}
+          KINO_ARA_MIN: ${{ vars.KINO_ARA_MIN }}
           HESAB_GUNDE: ${{ vars.HESAB_GUNDE }}
           HESAB_ARA_MIN: ${{ vars.HESAB_ARA_MIN }}
           # Maraq qapısı (2026-11-30): oxşar hesabın videosu Azərbaycan tamaşaçısı üçün bal HESAB_MARAQ_MIN-dən (4) aşağıdırsa getmir.
@@ -798,9 +806,13 @@ jobs:
           python3 .github/scripts/video_dinle.py video-out/video.mp4 video-out/video.json >> "$GITHUB_STEP_SUMMARY"
       - name: Paylaş
         id: paylas
-        if: steps.sec.outputs.hazir == '1' && steps.ortuk.outputs.ok == '1' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (steps.sec.outputs.tur != 'maraqli' || vars.MARAQLI_VIDEO == '1')
+        if: steps.sec.outputs.hazir == '1' && steps.ortuk.outputs.ok == '1' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (steps.sec.outputs.tur != 'maraqli' || vars.MARAQLI_VIDEO == '1') && (steps.sec.outputs.tur != 'kino' || vars.KINO_VIDEO == '1')
         env:
           MARAQLI_VIDEO: ${{ vars.MARAQLI_VIDEO }}   # paylas maraqlı videonu yalnız 1 olanda göndərir (2026-11-26)
+          # Kino (video-kino.cjs): canlı paylaşım yalnız KINO_VIDEO=1 ilə (sahib iki nümunəni bəyənənə qədər bağlıdır); şəbəkə üzrə KINO_FACEBOOK=0 və s.
+          KINO_VIDEO: ${{ vars.KINO_VIDEO }}
+          KINO_FACEBOOK: ${{ vars.KINO_FACEBOOK }}
+          KINO_INSTAGRAM: ${{ vars.KINO_INSTAGRAM }}
           VIDEO_MENBE: ${{ vars.VIDEO_MENBE }}   # 1 — paylaşım mətnində «Görüntü: …» qayıdır
           # Hesab videosu şəbəkə üzrə söndürülür: HESAB_FACEBOOK=0, HESAB_INSTAGRAM=0 (TikTok — tiktok.yml HESAB_TIKTOK, YouTube — YOUTUBE_ATLA).
           HESAB_FACEBOOK: ${{ vars.HESAB_FACEBOOK }}

@@ -592,6 +592,70 @@ Xəbərdarlıq jurnalda `::warning::` kimi, xülasədə cədvəldə görünür. 
 - FB açarı olmasa da Telegram oxunur. Instagram hesabları üçün açar lazımdır.
 - Ölçü (2026-11-29): kanal səhifəsindəki 6 videodan 2-si birbaşa mp4 verdi (4,7 MB endirildi).
 
+## Köhnə Azərbaycan kinosu (sahib, 2026-12-06)
+
+Sahib: «keçmiş Azərbaycan kinolarından maraqlı kadrlar olan gündə 1-2 klip hazırlanıb verilsin. daima». İcazə məsələsi sahibin qərarıdır: «icazə lazım deyil». Modul: `.github/scripts/video-kino.cjs`, siyahı: `.github/video-kino.json`, testlər: `tests/video-kino.test.cjs`.
+
+**Canlı paylaşım bağlıdır.** Sahib iki canlı nümunəni (paylas=false) görüb bəyənənə qədər kino heç yerə getmir. Avtomatik seçim, `paylas()` və iş axınının «Paylaş» addımı, həmçinin TikTok və YouTube çıxışı `KINO_VIDEO=1` gözləyir. Önizləmə: `VIDEO_TUR=kino`, «Paylaş» söndürülü.
+
+### Mənbə
+
+Business Discovery ölçüsü (iş 47638458339, hər hesabın son 150 mediası):
+
+| Hesab | Video | Film klipi | ≤ 3 dəq | 30–90 s | Ayrı film | 30 gündə video |
+|---|---:|---:|---:|---:|---:|---:|
+| @millikinolarimiz | 150 | 88 | 84 | 59 | 66 | 17 |
+| @azerbaijanfilmstudio | 79 | 8 | 7 | 1 | 8 | 7 |
+| @film_fond | 29 | 0 | 0 | 0 | 0 | 4 |
+| @culture.gov.az | 39 | 0 | 0 | 0 | 0 | 29 |
+
+- Əsas mənbə @millikinolarimiz-dir. Caption sabit formatdadır: «"İstintaq"filmi(1979)». Kadrlarda yad loqo görünmədi. Ümumi media sayı 3583-dür, arxiv il boyu çatır.
+- Studiyanın hesabı ehtiyatdır.
+- Fayl yalnız Business Discovery `media_url`-dan alınır. YouTube, Instagram pleyeri, VK/OK pleyerləri və qorumalı pleyerlər yoxdur.
+- Hər dövrədə hər hesabdan bir səhifə (25 media) oxunur. Namizəd qalmayıbsa arxivə bir səhifə gedilir (`state.kc`). Graph API istifadəsi 60%-i keçəndə hesablar 20 dəqiqə oxunmur.
+
+### Film və istinad
+
+- Film caption-dan tanınır (ad və il). Teletamaşa, cizgi filmi və nekroloq film sayılmır.
+- İstinad: `Film: "Ad" (il), rejissor …, Azərbaycanfilm`. Videoda iki sətirdir (film; rejissor və studiya), `VIDEO_MENBE`-dən asılı deyil. Paylaşım mətninin sonunda da yazılır.
+- Rejissor və studiya `video-kino.json` `filmler`-dən gəlir: Wikidata-dan, 312 film. Siyahıda olmayan film işləmə zamanı Wikidata-da axtarılır və `state.kk`-da saxlanılır.
+- Rejissoru bilinməyən film getmir. Studiyası bilinməyən filmdə studiya yazılmır, uydurulmur.
+
+### Qapılar
+
+- Qadağan filmlər (`qadagan`) getmir, Wikidata janrı müharibə və ya təbliğat olan film də getmir.
+- «Bizim Cəbiş müəllim»dən yalnız yumorlu səhnə gedir (`yalniz_yumor`).
+- Gemini siyasi, müharibə və ya döyüş səhnəsini rədd edir.
+- Səhnə bütövdür, kəsilmir:
+  - uzunluq 20–176 s-dir, 30–90 s üstündür;
+  - danışıq faylın sonunda cümlənin ortasında kəsilirsə klip getmir;
+  - Gemini səhnəni yarımçıq sayırsa da getmir.
+- Səs filmin özünündür, Babək oxumur (`video_qrup.py`: `tur == "kino"`). Altyazı azərbaycancadır: Whisper-in hissələrini Gemini düzəldir, rusca danışığı tərcümə edir. Danışığın ≥ 90%-i altyazılı olmalıdır.
+- Mətnə və hər altyazı sətrinə eyni qaydalar tətbiq olunur: qan sözü, xarici mənbə qaydası (qırmızı xətt 2), müxalifət, qumar, media qaydası.
+- Kadrlar yoxlanır: qan, çılpaqlıq, azyaşlı (`VQ.kadrHokmu`). Film kadrı qaydası («yayim») bu növə aid deyil. Kadr yoxlanmayıbsa klip getmir.
+- Yad loqo və su nişanı yad örtük qapısı ilə örtülür (`ortukluSec`). Örtülməyən klip getmir.
+
+### Tezlik, sıra və təkrar
+
+- Gündə 2 (`KINO_GUNDE`), ara 360 dəqiqə (`KINO_ARA_MIN`).
+- Facebook sırası: sahib → Azərbaycan hadisəsi → kino → qalanı. Seçimdə kino sahibin növbəsindən sonra, dünya/X-dən əvvəl gəlir. Facebook arası güclü növün arası kimidir.
+- YouTube: yalnız ≤ 60 s (sahibin seçimi deyil). TikTok: gedir.
+- Təkrar yoxdur:
+  - gedən klip 400 gün yadda qalır (`kv`);
+  - rədd olunan 60 gün (`kx`);
+  - eyni film 14 gündə bir dəfə (`kf`).
+
+### Hüquq xəbərdarlığı
+
+- Nəzarətçi (`paylasim-nezaret.cjs` `kinoPozuntular`) kino postlarını istinad sətrindən tanıyır.
+- Oxuduğu siqnallar:
+  - Instagram `copyright_check_information.matches_found` (Rights Manager);
+  - Facebook `video_status`;
+  - YouTube `uploadStatus` rejected və ya ölkələrdə blok (Content ID).
+- Siqnal gələndə kino yalnız həmin şəbəkədə dayanır (`video-blok.cjs` «kino» bloku, `bitir: null`) və «[nəzarətçi]» issue açılır. Bloku yalnız sahibin qərarı açır (`ac=true`).
+- YouTube-un öz avtomatik dayanması da kinoya aiddir (`DUR_NOV`).
+- TikTok oxunmur: onun silməsi API-dən görünmür. Əl ilə söndürmək: `KINO_FACEBOOK=0`, `KINO_INSTAGRAM=0`.
+
 ## Klip başlığın dediyini göstərməlidir; futbolda bütün qollar (sahib, 2026-11-29)
 
 Sahib: «qarabağ 5 oyun sonra qələbə qazandı videosunda sumqayıtın qolu göstərilir. Məntiqsizdir axı». Sonra: «tapılmasa, başlıq klipin göstərdiyinə uyğunlaşdırılır … — bunu etmək olmaz! futbolda nəticə haqqında videolarda bütün qollar verilsin». Və: «OLMAZ — tapşırmışam axı yalnız real görüntülər olsun». Hal: iş 46283197337 — 4:2, klip Bizim.Media-nın tək faylı (11,6 s), kadrda «Sumqayıt»ın qolu.

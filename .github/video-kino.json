@@ -1,0 +1,2848 @@
+{
+ "_izah": "Köhnə Azərbaycan kinosu (video-kino.cjs). hesablar — Business Discovery ilə oxunan Instagram hesabları (ölçü: iş 47638458339). qadagan — siyasi, müharibə və qan səhnəli filmlər (koordinator, 2026-12-06). yalniz_yumor — yalnız yumorlu səhnəsi gedən film. filmler — Wikidata-dan (ad, il, rejissor, studiya, janr, Q-nömrə; 2026-12-06): istinad «Film: \"…\" (il), rejissor …, studiya» buradan yazılır; siyahıda olmayan film işləmə zamanı Wikidata-da axtarılır.",
+ "hesablar": [
+  {
+   "hesab": "millikinolarimiz",
+   "ad": "Azərbaycan milli kinosu"
+  },
+  {
+   "hesab": "azerbaijanfilmstudio",
+   "ad": "Azərbaycanfilm"
+  }
+ ],
+ "qadagan": [
+  "Yeddi oğul istərəm",
+  "Dədə Qorqud",
+  "Babək",
+  "Qatır Məmməd",
+  "Axırıncı aşırım",
+  "Yenilməz batalyon",
+  "Qanlı Yanvar",
+  "Qanlı zəmi",
+  "Fəryad",
+  "Nəsimi",
+  "Uzaq sahillərdə",
+  "Dağlarda döyüş"
+ ],
+ "yalniz_yumor": [
+  "Bizim Cəbiş müəllim"
+ ],
+ "filmler": [
+  {
+   "ad": "Bakı bazarlarının tipləri",
+   "il": 1907,
+   "rejissor": [
+    "Vasili Amaşukeli"
+   ],
+   "q": "Q7860936"
+  },
+  {
+   "ad": "Daş-kömür daşınması",
+   "il": 1907,
+   "rejissor": [
+    "Vasili Amaşukeli"
+   ],
+   "q": "Q7835295"
+  },
+  {
+   "ad": "Neft buruqlarında iş",
+   "il": 1907,
+   "rejissor": [
+    "Vasili Amaşukeli"
+   ],
+   "q": "Q8034610"
+  },
+  {
+   "ad": "Neftin çıxarılması",
+   "il": 1907,
+   "rejissor": [
+    "Vasili Amaşukeli"
+   ],
+   "q": "Q7081341"
+  },
+  {
+   "ad": "Ağ və qara şəhər",
+   "il": 1908,
+   "rejissor": [
+    "Miron Qrossman"
+   ],
+   "q": "Q12836939"
+  },
+  {
+   "ad": "Balaxanı",
+   "il": 1908,
+   "rejissor": [
+    "Miron Qrossman"
+   ],
+   "q": "Q16414144"
+  },
+  {
+   "ad": "Nobelin zavodları",
+   "il": 1908,
+   "rejissor": [
+    "Miron Qrossman"
+   ],
+   "q": "Q16413891"
+  },
+  {
+   "ad": "Arşın mal alan",
+   "il": 1917,
+   "rejissor": [
+    "Boris Svetlov"
+   ],
+   "q": "Q7723481"
+  },
+  {
+   "ad": "Şaxsey-vaxsey",
+   "il": 1925,
+   "rejissor": [
+    "Abbas Mirzə Şərifzadə"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12849511"
+  },
+  {
+   "ad": "Müxtəlif sahillərdə",
+   "il": 1926,
+   "rejissor": [
+    "Aleksandr Litvinov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12842496"
+  },
+  {
+   "ad": "Hacı Qara",
+   "il": 1929,
+   "rejissor": [
+    "Abbas Mirzə Şərifzadə"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16417033"
+  },
+  {
+   "ad": "Sevil",
+   "il": 1929,
+   "rejissor": [
+    "А. Bek-Nazarov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q6577803"
+  },
+  {
+   "ad": "Lətif",
+   "il": 1930,
+   "rejissor": [
+    "Mikayıl Mikayılov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16417776"
+  },
+  {
+   "ad": "Dostlar",
+   "il": 1934,
+   "rejissor": [
+    "Ağarza Quliyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12838658"
+  },
+  {
+   "ad": "Məhəbbət oyunu",
+   "il": 1935,
+   "rejissor": [
+    "Abbas Mirzə Şərifzadə"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16418594"
+  },
+  {
+   "ad": "Yeni horizont",
+   "il": 1940,
+   "rejissor": [
+    "Qriqori Braginski",
+    "Ağarza Quliyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12847990"
+  },
+  {
+   "ad": "Quba bağlarında",
+   "il": 1953,
+   "rejissor": [
+    "Lətif Səfərov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12844499"
+  },
+  {
+   "ad": "Görüş",
+   "il": 1955,
+   "rejissor": [
+    "Tofiq Tağızadə"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q4127685"
+  },
+  {
+   "ad": "Qızmar günəş altında",
+   "il": 1957,
+   "rejissor": [
+    "Lətif Səfərov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16415671"
+  },
+  {
+   "ad": "Ögey ana",
+   "il": 1958,
+   "rejissor": [
+    "Həbib İsmayılov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "dram filmi",
+    "macəra filmi",
+    "uşaq filmi"
+   ],
+   "q": "Q4286008"
+  },
+  {
+   "ad": "Yeni il gecəsində",
+   "il": 1958,
+   "rejissor": [
+    "Mirzə Mustafayev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12847992"
+  },
+  {
+   "ad": "Onu bağışlamaq olarmı?",
+   "il": 1959,
+   "rejissor": [
+    "Rza Təhmasib"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12843659"
+  },
+  {
+   "ad": "Matteo Falkone",
+   "il": 1960,
+   "rejissor": [
+    "Tofiq Tağızadə"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "dram filmi"
+   ],
+   "q": "Q4285031"
+  },
+  {
+   "ad": "Böyük dayaq",
+   "il": 1962,
+   "rejissor": [
+    "Həbib İsmayılov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "dram filmi"
+   ],
+   "q": "Q12837880"
+  },
+  {
+   "ad": "Dağlarda zavod",
+   "il": 1962,
+   "rejissor": [
+    "Seyfulla Bədəlov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q20576884"
+  },
+  {
+   "ad": "Möhtəşəm tikintinin adamları",
+   "il": 1962,
+   "rejissor": [
+    "Seyfulla Bədəlov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12842392"
+  },
+  {
+   "ad": "Paltar fabriki",
+   "il": 1962,
+   "rejissor": [
+    "Şüa Şeyxov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12843782"
+  },
+  {
+   "ad": "Telefonçu qız",
+   "il": 1962,
+   "rejissor": [
+    "Həsən Seyidbəyli"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q4454138"
+  },
+  {
+   "ad": "Əhməd haradadır?",
+   "il": 1963,
+   "rejissor": [
+    "Adil İsgəndərov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "komediya filmi",
+    "musiqili film"
+   ],
+   "q": "Q4134602"
+  },
+  {
+   "ad": "Sehrli xalat",
+   "il": 1964,
+   "rejissor": [
+    "Əlisəttar Atakişiyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "komediya filmi",
+    "macəra filmi",
+    "fantastika filmi",
+    "uşaq filmi"
+   ],
+   "q": "Q1198175"
+  },
+  {
+   "ad": "Ulduz",
+   "il": 1964,
+   "rejissor": [
+    "Ağarza Quliyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12846974"
+  },
+  {
+   "ad": "Cəlil Məmmədquluzadə",
+   "il": 1966,
+   "rejissor": [
+    "Əli Musayev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12838329"
+  },
+  {
+   "ad": "Sən niyə susursan?",
+   "il": 1966,
+   "rejissor": [
+    "Həsən Seyidbəyli"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12846241"
+  },
+  {
+   "ad": "Dağlarda döyüş",
+   "il": 1967,
+   "rejissor": [
+    "Kamil Rüstəmbəyov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "dram filmi",
+    "döyüş filmi",
+    "macəra filmi",
+    "detektiv filmi",
+    "cinayət filmi"
+   ],
+   "q": "Q16415448"
+  },
+  {
+   "ad": "Qanun naminə",
+   "il": 1968,
+   "rejissor": [
+    "Muxtar Dadaşov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q4200181"
+  },
+  {
+   "ad": "Mən ki gözəl deyildim",
+   "il": 1968,
+   "rejissor": [
+    "Tofiq Tağızadə",
+    "Ağarza Quliyev",
+    "Ramiz Əsgərov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "dram filmi"
+   ],
+   "q": "Q16371185"
+  },
+  {
+   "ad": "Dəli Kür",
+   "il": 1969,
+   "rejissor": [
+    "Hüseyn Seyidzadə"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "dram filmi"
+   ],
+   "q": "Q4247687"
+  },
+  {
+   "ad": "Şərikli çörək",
+   "il": 1969,
+   "rejissor": [
+    "Şamil Mahmudbəyov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "dram filmi"
+   ],
+   "q": "Q12849788"
+  },
+  {
+   "ad": "O qızı tapın",
+   "il": 1970,
+   "rejissor": [
+    "Həsən Seyidbəyli"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q4205752"
+  },
+  {
+   "ad": "Yeddi oğul istərəm",
+   "il": 1970,
+   "rejissor": [
+    "Tofiq Tağızadə"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "propaganda film",
+    "dram filmi",
+    "döyüş filmi",
+    "Vestern filmi"
+   ],
+   "q": "Q8051068"
+  },
+  {
+   "ad": "Axırıncı aşırım",
+   "il": 1971,
+   "rejissor": [
+    "Kamil Rüstəmbəyov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "propaganda film"
+   ],
+   "q": "Q4373816"
+  },
+  {
+   "ad": "Ən vacib müsahibə",
+   "il": 1971,
+   "rejissor": [
+    "Eldar Quliyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12850237"
+  },
+  {
+   "ad": "Gün keçdi",
+   "il": 1971,
+   "rejissor": [
+    "Arif Babayev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "romantik film",
+    "dram filmi"
+   ],
+   "q": "Q16416687"
+  },
+  {
+   "ad": "Xatirələr sahili",
+   "il": 1972,
+   "rejissor": [
+    "Yalçın Əfəndiyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16418501"
+  },
+  {
+   "ad": "Cırtdanın yeni sərgüzəşti",
+   "il": 1973,
+   "rejissor": [
+    "Nazim Məmmədov",
+    "Bəhmən Əliyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16415122"
+  },
+  {
+   "ad": "Dənizə çıxmaq qorxuludur",
+   "il": 1973,
+   "rejissor": [
+    "Ənvər Əbluc"
+   ],
+   "q": "Q4335136"
+  },
+  {
+   "ad": "Səmt küləyi",
+   "il": 1973,
+   "rejissor": [
+    "Eldar Quliyev"
+   ],
+   "studiya": "Barrandov studiosu",
+   "q": "Q12846221"
+  },
+  {
+   "ad": "Dərviş Parisi partladır",
+   "il": 1976,
+   "rejissor": [
+    "Kamil Rüstəmbəyov",
+    "Şamil Mahmudbəyov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "musiqili film",
+    "komediya filmi"
+   ],
+   "q": "Q4158709"
+  },
+  {
+   "ad": "Xoşbəxtlik qayğıları",
+   "il": 1976,
+   "rejissor": [
+    "Həsən Seyidbəyli"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12847618"
+  },
+  {
+   "ad": "Sevinc buxtası",
+   "il": 1976,
+   "rejissor": [
+    "Eldar Quliyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q23900053"
+  },
+  {
+   "ad": "Ad günü",
+   "il": 1977,
+   "rejissor": [
+    "Rasim Ocaqov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "musiqili film"
+   ],
+   "q": "Q2079826"
+  },
+  {
+   "ad": "Sevinc buxtası",
+   "il": 1977,
+   "rejissor": [
+    "Eldar Quliyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q23900053"
+  },
+  {
+   "ad": "Dantenin yubileyi",
+   "il": 1978,
+   "rejissor": [
+    "Gülbəniz Əzimzadə",
+    "Anar"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "dram filmi"
+   ],
+   "q": "Q12838453"
+  },
+  {
+   "ad": "Gözlə məni",
+   "il": 1980,
+   "rejissor": [
+    "Kamil Rüstəmbəyov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "dram filmi"
+   ],
+   "q": "Q4535686"
+  },
+  {
+   "ad": "Onun bəlalı sevgisi",
+   "il": 1980,
+   "rejissor": [
+    "Ziyafət Abbasov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12843657"
+  },
+  {
+   "ad": "Səni axtarıram",
+   "il": 1981,
+   "rejissor": [
+    "Tariyel Vəliyev"
+   ],
+   "q": "Q12846254"
+  },
+  {
+   "ad": "Evləri köndələn yar",
+   "il": 1982,
+   "rejissor": [
+    "Ramiz Həsənoğlu",
+    "Tariyel Vəliyev"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q61121663"
+  },
+  {
+   "ad": "Atları yəhərləyin",
+   "il": 1983,
+   "rejissor": [
+    "Həsənağa Turabov",
+    "Əbdül Mahmudov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q20571530"
+  },
+  {
+   "ad": "Evlənmək istəyirəm",
+   "il": 1983,
+   "rejissor": [
+    "Cahangir Mehdiyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "musiqili film",
+    "komediya filmi"
+   ],
+   "q": "Q4500624"
+  },
+  {
+   "ad": "Topal Teymur",
+   "il": 1983,
+   "rejissor": [
+    "Ramiz Həsənoğlu"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q16417625"
+  },
+  {
+   "ad": "Zireh qalalar",
+   "il": 1983,
+   "rejissor": [
+    "Xamiz Muradov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q20586295"
+  },
+  {
+   "ad": "Musiqili xaş",
+   "il": 1984,
+   "rejissor": [
+    "Vaqif Mustafayev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q4496773"
+  },
+  {
+   "ad": "Tənha narın nağılı",
+   "il": 1984,
+   "rejissor": [
+    "Həsənağa Turabov",
+    "Şamil Mahmudbəyov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q20585222"
+  },
+  {
+   "ad": "Vətəndaş, həkim, alim",
+   "il": 1984,
+   "rejissor": [
+    "Miri Rzayev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12847408"
+  },
+  {
+   "ad": "Bəyin oğurlanması",
+   "il": 1985,
+   "rejissor": [
+    "Ceyhun Mirzəyev",
+    "Vaqif Mustafayev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "musiqili film"
+   ],
+   "q": "Q4470687"
+  },
+  {
+   "ad": "Cin mikrorayonda",
+   "il": 1985,
+   "rejissor": [
+    "Oqtay Mirqasımov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "musiqili film"
+   ],
+   "q": "Q12838191"
+  },
+  {
+   "ad": "Mənim günahım",
+   "il": 1985,
+   "rejissor": [
+    "Amaliya Pənahova"
+   ],
+   "q": "Q16418685"
+  },
+  {
+   "ad": "İşarəni dənizdən gözləyin",
+   "il": 1986,
+   "rejissor": [
+    "Ceyhun Mirzəyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "dram filmi"
+   ],
+   "q": "Q6446246"
+  },
+  {
+   "ad": "Yaşıl eynəkli adam",
+   "il": 1987,
+   "rejissor": [
+    "Ramiz Həsənoğlu",
+    "Tariyel Vəliyev"
+   ],
+   "q": "Q61121729"
+  },
+  {
+   "ad": "Yaramaz",
+   "il": 1988,
+   "rejissor": [
+    "Vaqif Mustafayev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "dram filmi",
+    "faciəvi komediya"
+   ],
+   "q": "Q2079913"
+  },
+  {
+   "ad": "Ağ pambığı becərəndə, yığanda",
+   "il": 1989,
+   "rejissor": [
+    "Aydın Dadaşov",
+    "Valeri Kərimov"
+   ],
+   "q": "Q135335164"
+  },
+  {
+   "ad": "Yubiley",
+   "il": 1989,
+   "rejissor": [
+    "Nicat Əliyev"
+   ],
+   "studiya": "Azərbaycantelefilm",
+   "q": "Q135391479"
+  },
+  {
+   "ad": "Bir dəfə",
+   "il": 1990,
+   "rejissor": [
+    "Vahid Talıbov"
+   ],
+   "q": "Q4331673"
+  },
+  {
+   "ad": "Gecə qatarında qətl",
+   "il": 1990,
+   "rejissor": [
+    "Əbdül Mahmudov"
+   ],
+   "janr": [
+    "dram filmi"
+   ],
+   "q": "Q16416410"
+  },
+  {
+   "ad": "Bəxt üzüyü",
+   "il": 1991,
+   "rejissor": [
+    "Ramiz Əzizbəyli"
+   ],
+   "q": "Q7732207"
+  },
+  {
+   "ad": "Qara daşların sakinləri",
+   "il": 1991,
+   "rejissor": [
+    "Miri Rzayev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12844214"
+  },
+  {
+   "ad": "Qətldən yeddi gün sonra",
+   "il": 1991,
+   "rejissor": [
+    "Rasim Ocaqov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12844793"
+  },
+  {
+   "ad": "Qəzəlxan",
+   "il": 1991,
+   "rejissor": [
+    "Şahmar Ələkbərov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "dram filmi",
+    "bioqrafik film"
+   ],
+   "q": "Q4131655"
+  },
+  {
+   "ad": "O dünyadan salam",
+   "il": 1991,
+   "rejissor": [
+    "Tofiq Tağızadə"
+   ],
+   "janr": [
+    "dram filmi"
+   ],
+   "q": "Q16372126"
+  },
+  {
+   "ad": "Özüm və zaman haqqında",
+   "il": 1991,
+   "rejissor": [
+    "Tofiq İsmayılov"
+   ],
+   "q": "Q12848726"
+  },
+  {
+   "ad": "Pəncərə",
+   "il": 1991,
+   "rejissor": [
+    "Həsən Əbluc"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q6581182"
+  },
+  {
+   "ad": "Şahzadə qız",
+   "il": 1991,
+   "rejissor": [
+    "Firəngiz Qurbanova"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16414527"
+  },
+  {
+   "ad": "Şirbalanın məhəbbəti",
+   "il": 1991,
+   "rejissor": [
+    "Cəmil Quliyev"
+   ],
+   "q": "Q12849569"
+  },
+  {
+   "ad": "100 ilin astanasında (film, 1992)(I)",
+   "il": 1992,
+   "rejissor": [
+    "Teymur Bəkirzadə"
+   ],
+   "studiya": "\"Salnamə\" sənədli filmlər studiyası",
+   "q": "Q12835027"
+  },
+  {
+   "ad": "777 №-li iş",
+   "il": 1992,
+   "rejissor": [
+    "Ceyhun Mirzəyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12835218"
+  },
+  {
+   "ad": "Ad günü",
+   "il": 1992,
+   "rejissor": [
+    "Firəngiz Qurbanova"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q31309394"
+  },
+  {
+   "ad": "Ağstafa şərabçıları",
+   "il": 1992,
+   "rejissor": [
+    "Şamil Mahmudbəyov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16417423"
+  },
+  {
+   "ad": "Azərbaycan və Nobel qardaşları",
+   "il": 1992,
+   "rejissor": [
+    "Miri Rzayev",
+    "Cəmil Fərəcov"
+   ],
+   "q": "Q12836821"
+  },
+  {
+   "ad": "Banqladeş qonaqları",
+   "il": 1992,
+   "rejissor": [
+    "Cəmil Quliyev"
+   ],
+   "q": "Q12837409"
+  },
+  {
+   "ad": "Dostuma məktub",
+   "il": 1992,
+   "rejissor": [
+    "Eldar Quliyev",
+    "Hüseyn Mehdiyev"
+   ],
+   "q": "Q12838673"
+  },
+  {
+   "ad": "Kənar adamlar",
+   "il": 1992,
+   "rejissor": [
+    "Fərid Hümbətov"
+   ],
+   "q": "Q12841200"
+  },
+  {
+   "ad": "Qayıdış",
+   "il": 1992,
+   "rejissor": [
+    "Zəyyar Ağayev"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q16372574"
+  },
+  {
+   "ad": "Lal",
+   "il": 1992,
+   "rejissor": [
+    "Bəhram Osmanov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12841286"
+  },
+  {
+   "ad": "Prima",
+   "il": 1992,
+   "rejissor": [
+    "Tofiq İsmayılov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12844001"
+  },
+  {
+   "ad": "Ac həriflər",
+   "il": 1993,
+   "rejissor": [
+    "Ramiz Həsənoğlu"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q12835381"
+  },
+  {
+   "ad": "Ağa, cəddinə qurban",
+   "il": 1993,
+   "rejissor": [
+    "Şamil Nəcəfzadə"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16365144"
+  },
+  {
+   "ad": "Anam Kür",
+   "il": 1993,
+   "rejissor": [
+    "Şərif Şərifov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16415971"
+  },
+  {
+   "ad": "Fəryad",
+   "il": 1993,
+   "rejissor": [
+    "Ceyhun Mirzəyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q4241005"
+  },
+  {
+   "ad": "Haray",
+   "il": 1993,
+   "rejissor": [
+    "Oruc Qurbanov"
+   ],
+   "q": "Q84006"
+  },
+  {
+   "ad": "Təhminə",
+   "il": 1993,
+   "rejissor": [
+    "Rasim Ocaqov"
+   ],
+   "studiya": "\"Ocaq\" Müstəqil Studiyası",
+   "q": "Q2030424"
+  },
+  {
+   "ad": "Azərbaycan vətənimdir. Nisim Nisimov",
+   "il": 1994,
+   "rejissor": [
+    "Nazim Abbas"
+   ],
+   "studiya": "Azərbaycantelefilm",
+   "q": "Q16417005"
+  },
+  {
+   "ad": "Köpək",
+   "il": 1994,
+   "rejissor": [
+    "Tofiq Tağızadə"
+   ],
+   "q": "Q12841127"
+  },
+  {
+   "ad": "Qara \"Volqa\"",
+   "il": 1994,
+   "rejissor": [
+    "Elşən Məmmədov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q20582593"
+  },
+  {
+   "ad": "Ağ atlı oğlan",
+   "il": 1995,
+   "rejissor": [
+    "Ənvər Əbluc"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12836937"
+  },
+  {
+   "ad": "Ağrılı yaddaş",
+   "il": 1995,
+   "rejissor": [
+    "Yalçın Əfəndiyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q55705956"
+  },
+  {
+   "ad": "Ayrılıq",
+   "il": 1995,
+   "rejissor": [
+    "Elçin Məmiyev"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q55705015"
+  },
+  {
+   "ad": "Bala-başa bəla!",
+   "il": 1995,
+   "rejissor": [
+    "Şərif Qurbanəliyev"
+   ],
+   "q": "Q61121676"
+  },
+  {
+   "ad": "Fransız",
+   "il": 1995,
+   "rejissor": [
+    "Vaqif Mustafayev"
+   ],
+   "q": "Q20577806"
+  },
+  {
+   "ad": "Göylər sonsuz bir dənizdir. İkinci film. Züleyxa",
+   "il": 1995,
+   "rejissor": [
+    "Nazim Rza"
+   ],
+   "studiya": "Azərbaycantelefilm",
+   "q": "Q119071788"
+  },
+  {
+   "ad": "Həm ziyarət, həm ticarət",
+   "il": 1995,
+   "rejissor": [
+    "Rasim Ocaqov"
+   ],
+   "studiya": "\"Ocaq\" Müstəqil Studiyası",
+   "q": "Q6664981"
+  },
+  {
+   "ad": "Karvan",
+   "il": 1995,
+   "rejissor": [
+    "Nazim Məmmədov"
+   ],
+   "studiya": "Azanfilm",
+   "q": "Q12840819"
+  },
+  {
+   "ad": "Ümid",
+   "il": 1995,
+   "rejissor": [
+    "Gülbəniz Əzimzadə"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q6459104"
+  },
+  {
+   "ad": "Yarasa",
+   "il": 1995,
+   "rejissor": [
+    "Ayaz Salayev"
+   ],
+   "q": "Q20585875"
+  },
+  {
+   "ad": "Yük",
+   "il": 1995,
+   "rejissor": [
+    "Rövşən Almuradlı"
+   ],
+   "q": "Q12848191"
+  },
+  {
+   "ad": "Zəng",
+   "il": 1995,
+   "rejissor": [
+    "Aydın Dadaşov"
+   ],
+   "q": "Q12848434"
+  },
+  {
+   "ad": "36 kadr",
+   "il": 1996,
+   "rejissor": [
+    "Rövşən İsgəndərov"
+   ],
+   "studiya": "\"Sabah\" yaradıcılıq birliyi",
+   "q": "Q12835141"
+  },
+  {
+   "ad": "Avşarlar",
+   "il": 1996,
+   "rejissor": [
+    "Nazim Abbas"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q16364767"
+  },
+  {
+   "ad": "Azərbaycan kinosu-80",
+   "il": 1996,
+   "rejissor": [
+    "Cəmil Fərəcov"
+   ],
+   "studiya": "\"Salnamə\" sənədli filmlər studiyası",
+   "q": "Q12836670"
+  },
+  {
+   "ad": "Beşmərtəbəli evin altıncı mərtəbəsi",
+   "il": 1996,
+   "rejissor": [
+    "Ülviyyə Könül"
+   ],
+   "studiya": "\"Sabah\" yaradıcılıq birliyi",
+   "q": "Q12837560"
+  },
+  {
+   "ad": "Çalışan adam",
+   "il": 1996,
+   "rejissor": [
+    "Rüstəm İbrahimbəyov",
+    "Oleq Səfərəliyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12848470"
+  },
+  {
+   "ad": "Ömürdən uzun gecə",
+   "il": 1996,
+   "rejissor": [
+    "Vaqif Əsədov"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q12848699"
+  },
+  {
+   "ad": "Özgə vaxt",
+   "il": 1996,
+   "rejissor": [
+    "Hüseyn Mehdiyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16413843"
+  },
+  {
+   "ad": "Parlament",
+   "il": 1996,
+   "rejissor": [
+    "Tofiq Məmmədov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12843826"
+  },
+  {
+   "ad": "Suya səyahət",
+   "il": 1996,
+   "rejissor": [
+    "Cəmil Fərəcov",
+    "Valeri Kərimov"
+   ],
+   "q": "Q16417081"
+  },
+  {
+   "ad": "Zəka yatarsa",
+   "il": 1996,
+   "rejissor": [
+    "Firəngiz Qurbanova"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12848414"
+  },
+  {
+   "ad": "Bakı metrosu-30",
+   "il": 1997,
+   "rejissor": [
+    "Süleyman Əhmədov"
+   ],
+   "q": "Q16413722"
+  },
+  {
+   "ad": "Bakı oğrusu",
+   "il": 1997,
+   "rejissor": [
+    "Anar Nağılbaz"
+   ],
+   "q": "Q12837293"
+  },
+  {
+   "ad": "Bir həsrətin nəğməsi",
+   "il": 1997,
+   "rejissor": [
+    "Ziya Şıxlinski"
+   ],
+   "studiya": "Azanfilm",
+   "q": "Q12837626"
+  },
+  {
+   "ad": "Fatehlərin divanı",
+   "il": 1997,
+   "rejissor": [
+    "Ramiz Həsənoğlu"
+   ],
+   "q": "Q12839450"
+  },
+  {
+   "ad": "Hər şey yaxşılığa doğru",
+   "il": 1997,
+   "rejissor": [
+    "Vaqif Mustafayev"
+   ],
+   "q": "Q7291027"
+  },
+  {
+   "ad": "Kənddən gələn var",
+   "il": 1997,
+   "rejissor": [
+    "Ələkbər Kazımovski"
+   ],
+   "q": "Q12841211"
+  },
+  {
+   "ad": "Ləqəbi \"İKA\"dır",
+   "il": 1997,
+   "rejissor": [
+    "Teymur Bəkirzadə",
+    "Amin Novruzov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12841507"
+  },
+  {
+   "ad": "Şeytanbazar",
+   "il": 1997,
+   "rejissor": [
+    "Nizami Abbas"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16414592"
+  },
+  {
+   "ad": "Yurd yeri-2",
+   "il": 1997,
+   "rejissor": [
+    "Vüqar Vəliyev",
+    "Bəhram Osmanov"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q12848104"
+  },
+  {
+   "ad": "Adam cinsi arasında cins adam",
+   "il": 1998,
+   "rejissor": [
+    "Vahid Mustafayev"
+   ],
+   "studiya": "ANS TV",
+   "q": "Q55707266"
+  },
+  {
+   "ad": "Ailə",
+   "il": 1998,
+   "rejissor": [
+    "Rüstəm İbrahimbəyov",
+    "Ramiz Həsənoğlu"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12835514"
+  },
+  {
+   "ad": "Kədərimiz... Vüqarımız",
+   "il": 1998,
+   "rejissor": [
+    "Cəmil Quliyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16369411"
+  },
+  {
+   "ad": "Otel otağı",
+   "il": 1998,
+   "rejissor": [
+    "Rasim Ocaqov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12843732"
+  },
+  {
+   "ad": "Sarı gəlin",
+   "il": 1998,
+   "rejissor": [
+    "Yavər Rzayev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16416538"
+  },
+  {
+   "ad": "Sən həmişə bizimləsən",
+   "il": 1998,
+   "rejissor": [
+    "Cəmil Fərəcov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12846236"
+  },
+  {
+   "ad": "Tənha ruh",
+   "il": 1998,
+   "rejissor": [
+    "Miri Rzayev"
+   ],
+   "q": "Q16417937"
+  },
+  {
+   "ad": "Ümid çıraqları",
+   "il": 1998,
+   "rejissor": [
+    "Vəli Səyyadi"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q20586617"
+  },
+  {
+   "ad": "Vahimə",
+   "il": 1998,
+   "rejissor": [
+    "Rüfət Əsədov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12847099"
+  },
+  {
+   "ad": "Qırmızı Terror və ya Mircəfər Bağırov",
+   "il": 1999,
+   "rejissor": [
+    "Mehriban Ələkbərzadə"
+   ],
+   "q": "Q12844628"
+  },
+  {
+   "ad": "Nə gözəldir bu dünya",
+   "il": 1999,
+   "rejissor": [
+    "Eldar Quliyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12843477"
+  },
+  {
+   "ad": "Təsadüfi görüş",
+   "il": 1999,
+   "rejissor": [
+    "Şamil Əliyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12846900"
+  },
+  {
+   "ad": "Yaşıl eynəkli adam-2",
+   "il": 1999,
+   "rejissor": [
+    "Ramiz Həsənoğlu"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q16417993"
+  },
+  {
+   "ad": "Yerlə göy arasında",
+   "il": 1999,
+   "rejissor": [
+    "Vaqif Mustafayev"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q12848022"
+  },
+  {
+   "ad": "9 dəqiqə",
+   "il": 2000,
+   "rejissor": [
+    "Xamiz Muradov",
+    "Tofiq Məmmədov"
+   ],
+   "q": "Q12835260"
+  },
+  {
+   "ad": "Abbas və Gülgəz",
+   "il": 2000,
+   "rejissor": [
+    "Rövşən Almuradlı"
+   ],
+   "studiya": "Azərbaycantelefilm",
+   "q": "Q16364082"
+  },
+  {
+   "ad": "Ağ kətandakı adam",
+   "il": 2000,
+   "rejissor": [
+    "Şamil Nəcəfzadə"
+   ],
+   "q": "Q55702974"
+  },
+  {
+   "ad": "Çalalar",
+   "il": 2000,
+   "rejissor": [
+    "Tahir Piriyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16413505"
+  },
+  {
+   "ad": "Qız qalası",
+   "il": 2000,
+   "rejissor": [
+    "Vaqif Azəryar"
+   ],
+   "q": "Q12844658"
+  },
+  {
+   "ad": "Aləmdə qalan səs",
+   "il": 2001,
+   "rejissor": [
+    "Mirsadıq Ağazadə"
+   ],
+   "studiya": "Lider Televiziyası",
+   "q": "Q12835737"
+  },
+  {
+   "ad": "Aşıq Veysəl",
+   "il": 2001,
+   "rejissor": [
+    "Nazim Abbas"
+   ],
+   "q": "Q12837136"
+  },
+  {
+   "ad": "Etimad telefonu",
+   "il": 2001,
+   "rejissor": [
+    "Rüstəm İbrahimbəyov"
+   ],
+   "q": "Q12839318"
+  },
+  {
+   "ad": "Yaşar Nuri olduğu kimi",
+   "il": 2001,
+   "rejissor": [
+    "Ələkbər Muradov"
+   ],
+   "studiya": "Lider Televiziyası",
+   "q": "Q135391493"
+  },
+  {
+   "ad": "Yuxu",
+   "il": 2001,
+   "rejissor": [
+    "Fikrət Əliyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "komediya filmi"
+   ],
+   "q": "Q16418372"
+  },
+  {
+   "ad": "130-cu mövsüm",
+   "il": 2002,
+   "rejissor": [
+    "Şahmar Qəribli"
+   ],
+   "studiya": "Lider Televiziyası",
+   "q": "Q12835058"
+  },
+  {
+   "ad": "Adi iş günü",
+   "il": 2002,
+   "rejissor": [
+    "Şahmar Qəribli"
+   ],
+   "studiya": "Lider Televiziyası",
+   "q": "Q55702867"
+  },
+  {
+   "ad": "Altay Məmmədov",
+   "il": 2002,
+   "rejissor": [
+    "Əli İsa Cabbarov"
+   ],
+   "q": "Q12835702"
+  },
+  {
+   "ad": "Kinorejissor Həsən Seyidbəyli",
+   "il": 2002,
+   "rejissor": [
+    "Cəmil Quliyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16369317"
+  },
+  {
+   "ad": "Odla qol-boyun",
+   "il": 2002,
+   "rejissor": [
+    "Mirbala Səlimli"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12843605"
+  },
+  {
+   "ad": "Yaşıl eynəkli adam-3",
+   "il": 2002,
+   "rejissor": [
+    "Ramiz Həsənoğlu"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q16417999"
+  },
+  {
+   "ad": "Ağ rəngin musiqisi",
+   "il": 2003,
+   "rejissor": [
+    "Elşən Zeynallı"
+   ],
+   "studiya": "Azərbaycantelefilm",
+   "q": "Q12836940"
+  },
+  {
+   "ad": "Aşıq Məhəmməd Sadaxlı",
+   "il": 2003,
+   "rejissor": [
+    "Miri Rzayev"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q16365293"
+  },
+  {
+   "ad": "Azərbaycan çayı",
+   "il": 2003,
+   "rejissor": [
+    "Oqtay Əlizadə"
+   ],
+   "studiya": "Azərbaycantelefilm",
+   "q": "Q12836834"
+  },
+  {
+   "ad": "Bir anın həqiqəti",
+   "il": 2003,
+   "rejissor": [
+    "Ramiz Fətəliyev"
+   ],
+   "studiya": "Rusiya",
+   "q": "Q12837618"
+  },
+  {
+   "ad": "Durnalar qayıtdı",
+   "il": 2003,
+   "rejissor": [
+    "Elçin Musaoğlu"
+   ],
+   "q": "Q16415722"
+  },
+  {
+   "ad": "Güllələnmə təxirə salınır!",
+   "il": 2003,
+   "rejissor": [
+    "Ələkbər Muradov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16416626"
+  },
+  {
+   "ad": "Heydər Əliyev",
+   "il": 2003,
+   "rejissor": [
+    "Vaqif Mustafayev"
+   ],
+   "studiya": "Azpetrol",
+   "q": "Q4518665"
+  },
+  {
+   "ad": "İnanc yerlərimiz",
+   "il": 2003,
+   "rejissor": [
+    "Şahmar Qəribli"
+   ],
+   "studiya": "Lider Televiziyası",
+   "q": "Q105849978"
+  },
+  {
+   "ad": "Məhəllə",
+   "il": 2003,
+   "rejissor": [
+    "Ramiz Fətəliyev"
+   ],
+   "studiya": "Planet Parni İz Baku Studiya",
+   "q": "Q12842573"
+  },
+  {
+   "ad": "Mənim ömür nəğmələrim",
+   "il": 2003,
+   "rejissor": [
+    "Tariyel Vəliyev"
+   ],
+   "q": "Q16418696"
+  },
+  {
+   "ad": "Neft",
+   "il": 2003,
+   "rejissor": [
+    "Murad İbrahimbəyov"
+   ],
+   "q": "Q12843235"
+  },
+  {
+   "ad": "Yanmış körpülər",
+   "il": 2003,
+   "rejissor": [
+    "Elçin Məmiyev"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q16417870"
+  },
+  {
+   "ad": "Dağıdılmış körpülər",
+   "il": 2004,
+   "rejissor": [
+    "Rafiq Puyya"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16415432"
+  },
+  {
+   "ad": "İnanc yerlərimiz. Üçüncü film. Piri-Mərdəkan",
+   "il": 2004,
+   "rejissor": [
+    "Şahmar Qəribli"
+   ],
+   "studiya": "Lider Televiziyası",
+   "q": "Q20586847"
+  },
+  {
+   "ad": "Küçələrə su səpmişəm",
+   "il": 2004,
+   "rejissor": [
+    "Nicat Feyzullayev"
+   ],
+   "janr": [
+    "dram filmi"
+   ],
+   "q": "Q16418286"
+  },
+  {
+   "ad": "Məkanın melodiyası",
+   "il": 2004,
+   "rejissor": [
+    "Hüseyn Mehdiyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12842653"
+  },
+  {
+   "ad": "Adam ol!",
+   "il": 2005,
+   "rejissor": [
+    "Vaqif Şərifov"
+   ],
+   "q": "Q12835386"
+  },
+  {
+   "ad": "Ana qaz",
+   "il": 2005,
+   "rejissor": [
+    "Vasif Məmmədzadə"
+   ],
+   "studiya": "Azərbaycantelefilm",
+   "q": "Q55704983"
+  },
+  {
+   "ad": "Arxada qalmış gələcək",
+   "il": 2005,
+   "rejissor": [
+    "Rüfət Əsədov"
+   ],
+   "q": "Q4110373"
+  },
+  {
+   "ad": "Bakı Xoreoqrafiya Məktəbi 2005",
+   "il": 2005,
+   "rejissor": [
+    "Leyla Səfərova"
+   ],
+   "studiya": "Lider Televiziyası",
+   "q": "Q12837272"
+  },
+  {
+   "ad": "Girov",
+   "il": 2005,
+   "rejissor": [
+    "Eldar Quliyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q20577995"
+  },
+  {
+   "ad": "Məşədi İbad 94",
+   "il": 2005,
+   "rejissor": [
+    "Emin Mirabdullayev"
+   ],
+   "studiya": "Planet Parni İz Baku Studiya",
+   "q": "Q16418730"
+  },
+  {
+   "ad": "Unudulmuş qəhrəman",
+   "il": 2005,
+   "rejissor": [
+    "Eldar Quliyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12847007"
+  },
+  {
+   "ad": "Adam ol! 2",
+   "il": 2006,
+   "rejissor": [
+    "Sərxan Kərəmoğlu"
+   ],
+   "q": "Q12835389"
+  },
+  {
+   "ad": "Azərbaycanda rus icmaları",
+   "il": 2006,
+   "rejissor": [
+    "Rafiq Dadaşov"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q12836862"
+  },
+  {
+   "ad": "Babadağ",
+   "il": 2006,
+   "rejissor": [
+    "Nadir Diridağlı"
+   ],
+   "studiya": "İctimai Televiziya",
+   "q": "Q12837169"
+  },
+  {
+   "ad": "Çalış, nəfəs alma",
+   "il": 2006,
+   "rejissor": [
+    "Alina Abdullayeva"
+   ],
+   "q": "Q15885935"
+  },
+  {
+   "ad": "Əlvida, cənub şəhəri",
+   "il": 2006,
+   "rejissor": [
+    "Oleq Səfərəliyev"
+   ],
+   "q": "Q16415560"
+  },
+  {
+   "ad": "Heydər Əliyev. Dünyaya pəncərə",
+   "il": 2006,
+   "rejissor": [
+    "Eldar Quliyev"
+   ],
+   "q": "Q12840301"
+  },
+  {
+   "ad": "Hərənin öz payı+tayı",
+   "il": 2006,
+   "rejissor": [
+    "İzzət Əzizov"
+   ],
+   "q": "Q12840561"
+  },
+  {
+   "ad": "İnterpapa",
+   "il": 2006,
+   "rejissor": [
+    "Namiq Ağayev"
+   ],
+   "q": "Q12849080"
+  },
+  {
+   "ad": "Qonşular",
+   "il": 2006,
+   "rejissor": [
+    "Ramin Hacıyev"
+   ],
+   "q": "Q12844448"
+  },
+  {
+   "ad": "Milçək",
+   "il": 2006,
+   "rejissor": [
+    "Asif Abramov"
+   ],
+   "q": "Q12811861"
+  },
+  {
+   "ad": "O uzaq qonşu kənddə",
+   "il": 2006,
+   "rejissor": [
+    "Ayaz Salayev"
+   ],
+   "q": "Q6010902"
+  },
+  {
+   "ad": "Rəssam ömrünün palitrası",
+   "il": 2006,
+   "rejissor": [
+    "Mübariz Nağıyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12845274"
+  },
+  {
+   "ad": "Yalan",
+   "il": 2006,
+   "rejissor": [
+    "Ramiz Əzizbəyli"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12847792"
+  },
+  {
+   "ad": "Yoxlama",
+   "il": 2006,
+   "rejissor": [
+    "Vaqif Mustafayev"
+   ],
+   "q": "Q12848062"
+  },
+  {
+   "ad": "Abbas Səhhət",
+   "il": 2007,
+   "rejissor": [
+    "Şahəddin Elxan Mayıloğlu"
+   ],
+   "studiya": "Azərbaycantelefilm",
+   "q": "Q12835309"
+  },
+  {
+   "ad": "Adam ol! 3",
+   "il": 2007,
+   "rejissor": [
+    "Vaqif Şərifov",
+    "Sərxan Kərəmoğlu"
+   ],
+   "studiya": "Lider Televiziyası",
+   "q": "Q25545506"
+  },
+  {
+   "ad": "Alim",
+   "il": 2007,
+   "rejissor": [
+    "Oqtay Babazadə"
+   ],
+   "q": "Q16415841"
+  },
+  {
+   "ad": "Anamın duaları",
+   "il": 2007,
+   "rejissor": [
+    "Ələkbər Muradov"
+   ],
+   "studiya": "Lider Televiziyası",
+   "q": "Q12835780"
+  },
+  {
+   "ad": "Azərbaycanın mədəni irsinə qarşı müharibə",
+   "il": 2007,
+   "rejissor": [
+    "İqbal Məmmədəliyev"
+   ],
+   "q": "Q55705055"
+  },
+  {
+   "ad": "Bağ yerində",
+   "il": 2007,
+   "rejissor": [
+    "Oqtay Əlizadə"
+   ],
+   "studiya": "Azərbaycantelefilm",
+   "q": "Q12837482"
+  },
+  {
+   "ad": "Balqabaq",
+   "il": 2007,
+   "rejissor": [
+    "Yusif Əkbərov"
+   ],
+   "q": "Q12837377"
+  },
+  {
+   "ad": "Bir dəfə Qafqazda",
+   "il": 2007,
+   "rejissor": [
+    "Cavid İmamverdiyev"
+   ],
+   "q": "Q4331666"
+  },
+  {
+   "ad": "Biz qayıdacağıq",
+   "il": 2007,
+   "rejissor": [
+    "Elxan Qasımov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12837683"
+  },
+  {
+   "ad": "Cavid ömrü",
+   "il": 2007,
+   "rejissor": [
+    "Ramiz Həsənoğlu"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12838143"
+  },
+  {
+   "ad": "Qafqaz",
+   "il": 2007,
+   "rejissor": [
+    "Fərid Hümbətov"
+   ],
+   "studiya": "\"Metropol\" Kinoşirkəti",
+   "q": "Q4206973"
+  },
+  {
+   "ad": "Qüdsi",
+   "il": 2007,
+   "rejissor": [
+    "Cahangir Mehdiyev"
+   ],
+   "studiya": "Azərbaycantelefilm",
+   "q": "Q136028364"
+  },
+  {
+   "ad": "Məhkumlar",
+   "il": 2007,
+   "rejissor": [
+    "Mehriban Ələkbərzadə"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16418574"
+  },
+  {
+   "ad": "Pəri-Qala",
+   "il": 2007,
+   "rejissor": [
+    "Mikayıl Mikayılov",
+    "İlqar Safat"
+   ],
+   "q": "Q16414629"
+  },
+  {
+   "ad": "Üç qız",
+   "il": 2007,
+   "rejissor": [
+    "Murad İbrahimbəyov"
+   ],
+   "q": "Q4462832"
+  },
+  {
+   "ad": "Yorulmamışam. Rövşən Behcət",
+   "il": 2007,
+   "rejissor": [
+    "Miri Rzayev"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q55700798"
+  },
+  {
+   "ad": "Abşeron gizlinləri",
+   "il": 2008,
+   "rejissor": [
+    "Ömür Nağıyev"
+   ],
+   "studiya": "Azərbaycantelefilm",
+   "q": "Q16415719"
+  },
+  {
+   "ad": "Aktyor təbəssümü",
+   "il": 2008,
+   "rejissor": [
+    "Emil Babayev"
+   ],
+   "q": "Q55700626"
+  },
+  {
+   "ad": "Aşiqlər",
+   "il": 2008,
+   "rejissor": [
+    "Rafiq Dadaşov"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q12837095"
+  },
+  {
+   "ad": "Cavad xan",
+   "il": 2008,
+   "rejissor": [
+    "Rövşən Almuradlı"
+   ],
+   "q": "Q6814510"
+  },
+  {
+   "ad": "Düyün",
+   "il": 2008,
+   "rejissor": [
+    "Əli İsa Cabbarov"
+   ],
+   "studiya": "Butafilm",
+   "q": "Q12838763"
+  },
+  {
+   "ad": "Hökmdarın taleyi",
+   "il": 2008,
+   "rejissor": [
+    "Dilşad Fatxulin",
+    "Ramiz Fətəliyev"
+   ],
+   "q": "Q4445546"
+  },
+  {
+   "ad": "Qala",
+   "il": 2008,
+   "rejissor": [
+    "Şamil Nəcəfzadə"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12844137"
+  },
+  {
+   "ad": "Yalançılar",
+   "il": 2008,
+   "rejissor": [
+    "Əbdülqəni Əliyev"
+   ],
+   "studiya": "Butafilm",
+   "q": "Q20585816"
+  },
+  {
+   "ad": "1915-ci il erməni saxtakarlığının başlanğıcı",
+   "il": 2009,
+   "rejissor": [
+    "Nazim Rza"
+   ],
+   "q": "Q55703871"
+  },
+  {
+   "ad": "40-cı qapı",
+   "il": 2009,
+   "rejissor": [
+    "Elçin Musaoğlu"
+   ],
+   "q": "Q7711910"
+  },
+  {
+   "ad": "Abşeron abidəsi",
+   "il": 2009,
+   "rejissor": [
+    "Emin Əfəndiyev"
+   ],
+   "q": "Q55707265"
+  },
+  {
+   "ad": "Acılar bitməz",
+   "il": 2009,
+   "rejissor": [
+    "Sərxan Kərəmoğlu"
+   ],
+   "q": "Q55706430"
+  },
+  {
+   "ad": "Ağ-qara gecələr",
+   "il": 2009,
+   "rejissor": [
+    "Ayaz Salayev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12838977"
+  },
+  {
+   "ad": "Adam",
+   "il": 2010,
+   "rejissor": [
+    "Şamil Mahmudbəyov"
+   ],
+   "q": "Q55702866"
+  },
+  {
+   "ad": "Akademik Ziyad Səmədzadə",
+   "il": 2010,
+   "rejissor": [
+    "Miri Rzayev"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q55700622"
+  },
+  {
+   "ad": "Evləri göydələn yar",
+   "il": 2010,
+   "rejissor": [
+    "Vüqar Vəliyev",
+    "Ramiz Həsənoğlu"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q12839361"
+  },
+  {
+   "ad": "Əzizim Fellini",
+   "il": 2010,
+   "rejissor": [
+    "Cavid Təvəkkül"
+   ],
+   "q": "Q12850444"
+  },
+  {
+   "ad": "Sahə",
+   "il": 2010,
+   "rejissor": [
+    "İlqar Safat"
+   ],
+   "q": "Q4479315"
+  },
+  {
+   "ad": "21-ci ilin payızı",
+   "il": 2011,
+   "rejissor": [
+    "Tahir Əliyev"
+   ],
+   "q": "Q31311215"
+  },
+  {
+   "ad": "Aktrisa",
+   "il": 2011,
+   "rejissor": [
+    "Rövşən Məmmədov"
+   ],
+   "q": "Q12835565"
+  },
+  {
+   "ad": "Aqşin Əlizadə",
+   "il": 2011,
+   "rejissor": [
+    "Miri Rzayev"
+   ],
+   "q": "Q12835930"
+  },
+  {
+   "ad": "Buta",
+   "il": 2011,
+   "rejissor": [
+    "İlqar Nəcəf"
+   ],
+   "q": "Q4100138"
+  },
+  {
+   "ad": "Çölçü",
+   "il": 2011,
+   "rejissor": [
+    "Şamil Əliyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q15055934"
+  },
+  {
+   "ad": "İlahi məxluq",
+   "il": 2011,
+   "rejissor": [
+    "Yavər Rzayev"
+   ],
+   "q": "Q20586794"
+  },
+  {
+   "ad": "Küləklər şəhəri",
+   "il": 2011,
+   "rejissor": [
+    "Samir Qulamov"
+   ],
+   "q": "Q12841151"
+  },
+  {
+   "ad": "Qayınana",
+   "il": 2011,
+   "rejissor": [
+    "Rüfət Şahbazov"
+   ],
+   "studiya": "Xəzər Televiziyası",
+   "q": "Q16415307"
+  },
+  {
+   "ad": "Qorxma, mən səninləyəm! 1919",
+   "il": 2011,
+   "rejissor": [
+    "Yuli Qusman"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q16514608"
+  },
+  {
+   "ad": "Maestro",
+   "il": 2011,
+   "rejissor": [
+    "Tofiq İsmayılov"
+   ],
+   "q": "Q12841561"
+  },
+  {
+   "ad": "Üfüqü ötənlər",
+   "il": 2011,
+   "rejissor": [
+    "Şamil Nəcəfzadə"
+   ],
+   "studiya": "\"Yaddaş\" Sənədli Filmlər Studiyası",
+   "q": "Q16413857"
+  },
+  {
+   "ad": "Abşeron incisi",
+   "il": 2012,
+   "rejissor": [
+    "Elşən Zeynallı"
+   ],
+   "studiya": "Azad Azərbaycan Televiziyası",
+   "q": "Q55702864"
+  },
+  {
+   "ad": "Ağ qan",
+   "il": 2012,
+   "rejissor": [
+    "Xəyyam Abdullayev",
+    "Elməddin Alıyev"
+   ],
+   "q": "Q58354"
+  },
+  {
+   "ad": "Babam və mən",
+   "il": 2012,
+   "rejissor": [
+    "Aydın Dadaşov"
+   ],
+   "q": "Q55700895"
+  },
+  {
+   "ad": "Bir gün olmasam",
+   "il": 2012,
+   "rejissor": [
+    "Lətafət Məmmədova"
+   ],
+   "q": "Q12837629"
+  },
+  {
+   "ad": "Cırtdan və Təpəgöz",
+   "il": 2012,
+   "rejissor": [
+    "Arif Məhərrəmov"
+   ],
+   "q": "Q132194922"
+  },
+  {
+   "ad": "Daşların sirdaşı",
+   "il": 2012,
+   "rejissor": [
+    "Vasif Məmmədzadə"
+   ],
+   "studiya": "Azad Azərbaycan Televiziyası",
+   "q": "Q12838522"
+  },
+  {
+   "ad": "Dolu",
+   "il": 2012,
+   "rejissor": [
+    "Elxan Cəfərov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "müharibə filmi",
+    "dram filmi",
+    "döyüş filmi"
+   ],
+   "q": "Q112461"
+  },
+  {
+   "ad": "Xoca",
+   "il": 2012,
+   "rejissor": [
+    "Vahid Mustafayev"
+   ],
+   "studiya": "Bakıfilm",
+   "q": "Q4498708"
+  },
+  {
+   "ad": "Xurşidbanu Natəvan",
+   "il": 2012,
+   "rejissor": [
+    "Vasif Məmmədzadə"
+   ],
+   "q": "Q16376130"
+  },
+  {
+   "ad": "İrəvan xanlığı",
+   "il": 2012,
+   "rejissor": [
+    "Namiq Ağayev"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q65280559"
+  },
+  {
+   "ad": "Kinolentdə imzası... Həbib İsmayılov",
+   "il": 2012,
+   "rejissor": [
+    "Sənan Sultanov"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q31312322"
+  },
+  {
+   "ad": "Mayak",
+   "il": 2012,
+   "rejissor": [
+    "Fariz Əhmədov"
+   ],
+   "studiya": "Ümum-Rusiya Dövlət Kinematoqrafiya İnstitutu",
+   "q": "Q133700"
+  },
+  {
+   "ad": "Sübhün səfiri",
+   "il": 2012,
+   "rejissor": [
+    "Ramiz Həsənoğlu"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q12846041"
+  },
+  {
+   "ad": "Zəngəzur qartalı",
+   "il": 2012,
+   "rejissor": [
+    "Əlinasir İmanlı"
+   ],
+   "q": "Q25547144"
+  },
+  {
+   "ad": "Ana üçün ağla",
+   "il": 2013,
+   "rejissor": [
+    "Emil Quliyev"
+   ],
+   "q": "Q55704984"
+  },
+  {
+   "ad": "Qəribə taleli aktyorun sənət dünyası. Əfrasiyab Məmmədov",
+   "il": 2013,
+   "rejissor": [
+    "Sənan Sultanov"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q31312535"
+  },
+  {
+   "ad": "Muxtar Avşarov xatirələrdə",
+   "il": 2013,
+   "rejissor": [
+    "Sənan Sultanov"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q51884384"
+  },
+  {
+   "ad": "Axınla aşağı",
+   "il": 2014,
+   "rejissor": [
+    "Asif Rüstəmov"
+   ],
+   "q": "Q25546793"
+  },
+  {
+   "ad": "Aləmdə səsim var mənim. Seyid Əzim Şirvani",
+   "il": 2014,
+   "rejissor": [
+    "Vasif Məmmədzadə"
+   ],
+   "q": "Q55700639"
+  },
+  {
+   "ad": "Qız atası",
+   "il": 2014,
+   "rejissor": [
+    "Ramin Hacıyev"
+   ],
+   "studiya": "Azad Azərbaycan Televiziyası",
+   "q": "Q25546577"
+  },
+  {
+   "ad": "Qisas almadan ölmə. Keçmişdən məktublar",
+   "il": 2014,
+   "rejissor": [
+    "Oqtay Mirqasımov"
+   ],
+   "q": "Q25546714"
+  },
+  {
+   "ad": "Nabat",
+   "il": 2014,
+   "rejissor": [
+    "Elçin Musaoğlu"
+   ],
+   "q": "Q18378901"
+  },
+  {
+   "ad": "Sənətin sönməyən ulduzu. İsmayıl Osmanlı",
+   "il": 2014,
+   "rejissor": [
+    "Sənan Sultanov"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q31312287"
+  },
+  {
+   "ad": "Ürəklərdə yaşayan sənətkar Lütfəli Abdullayev",
+   "il": 2014,
+   "rejissor": [
+    "Sənan Sultanov"
+   ],
+   "q": "Q31310494"
+  },
+  {
+   "ad": "100 Kağız",
+   "il": 2015,
+   "rejissor": [
+    "Şahin Zəkizadə"
+   ],
+   "q": "Q25547931"
+  },
+  {
+   "ad": "Arzuların ardınca",
+   "il": 2015,
+   "rejissor": [
+    "Ramil Ağasıyev"
+   ],
+   "q": "Q55705002"
+  },
+  {
+   "ad": "Ay brilliant",
+   "il": 2015,
+   "rejissor": [
+    "Kənan MM"
+   ],
+   "studiya": "Azad Azərbaycan Televiziyası",
+   "q": "Q55704168"
+  },
+  {
+   "ad": "Azərbaycan mətbəxi: Dadsonrası dad",
+   "il": 2015,
+   "rejissor": [
+    "Şamil Nəcəfzadə"
+   ],
+   "q": "Q55700875"
+  },
+  {
+   "ad": "Fədakar",
+   "il": 2015,
+   "rejissor": [
+    "Vasif Məmmədzadə"
+   ],
+   "studiya": "Azərbaycan Respublikasının Dövlət Neft Şirkəti",
+   "q": "Q25546958"
+  },
+  {
+   "ad": "Gecə qonağı",
+   "il": 2015,
+   "rejissor": [
+    "Kənan MM"
+   ],
+   "q": "Q25547096"
+  },
+  {
+   "ad": "Xalqın aktrisası. Nəcibə Məlikova",
+   "il": 2015,
+   "rejissor": [
+    "Sənan Sultanov"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q31312415"
+  },
+  {
+   "ad": "Qanlı Yanvar",
+   "il": 2015,
+   "rejissor": [
+    "Vahid Mustafayev"
+   ],
+   "janr": [
+    "dram filmi"
+   ],
+   "q": "Q18818914"
+  },
+  {
+   "ad": "Qisas almadan ölmə. Keçmişdən məktublar",
+   "il": 2015,
+   "rejissor": [
+    "Oqtay Mirqasımov"
+   ],
+   "q": "Q25546714"
+  },
+  {
+   "ad": "Torpağımız... Tariximiz... Taleyimiz",
+   "il": 2015,
+   "rejissor": [
+    "Füzuli Sabiroğlu"
+   ],
+   "q": "Q55706426"
+  },
+  {
+   "ad": "Yarımçıq xatirələr",
+   "il": 2015,
+   "rejissor": [
+    "Elxan Cəfərov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q25547040"
+  },
+  {
+   "ad": "Axırıncı yol",
+   "il": 2016,
+   "rejissor": [
+    "Emil Abdullayev"
+   ],
+   "studiya": "Azad Azərbaycan Televiziyası",
+   "q": "Q25547321"
+  },
+  {
+   "ad": "Ayaqqabı əməliyyatı",
+   "il": 2016,
+   "rejissor": [
+    "Pərviz Həsənov"
+   ],
+   "studiya": "\"Debüt\" Studiyası",
+   "q": "Q55705140"
+  },
+  {
+   "ad": "Batalyon",
+   "il": 2016,
+   "rejissor": [
+    "Nizami Abbas"
+   ],
+   "q": "Q55705161"
+  },
+  {
+   "ad": "Əbədi ezamiyyət",
+   "il": 2016,
+   "rejissor": [
+    "Fariz Əhmədov"
+   ],
+   "q": "Q25547045"
+  },
+  {
+   "ad": "Həddən artıq uyğunluq",
+   "il": 2016,
+   "rejissor": [
+    "Ülviyyə Könül"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q31310038"
+  },
+  {
+   "ad": "Xeyirlə şərin rəqsi",
+   "il": 2016,
+   "rejissor": [
+    "Yavər Rzayev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "q": "Q31310913"
+  },
+  {
+   "ad": "Pərdə",
+   "il": 2016,
+   "rejissor": [
+    "Emil Quliyev"
+   ],
+   "q": "Q97302107"
+  },
+  {
+   "ad": "3 badam 1 qoz",
+   "il": 2017,
+   "rejissor": [
+    "Rafael Bağıroğlu"
+   ],
+   "q": "Q31310176"
+  },
+  {
+   "ad": "Ağanatiq",
+   "il": 2017,
+   "rejissor": [
+    "Cabir İmanov"
+   ],
+   "q": "Q31310297"
+  },
+  {
+   "ad": "Bayram axşamı",
+   "il": 2017,
+   "rejissor": [
+    "Toğrul Məmmədov"
+   ],
+   "q": "Q31310562"
+  },
+  {
+   "ad": "Bəxt üzüyü 2",
+   "il": 2017,
+   "rejissor": [
+    "Ənvər Mansurov"
+   ],
+   "studiya": "Planet Parni İz Baku Studiya",
+   "q": "Q55700332"
+  },
+  {
+   "ad": "Bir zamanlar Şəkidə",
+   "il": 2017,
+   "rejissor": [
+    "Orxan Bayramov"
+   ],
+   "q": "Q141926710"
+  },
+  {
+   "ad": "Cəbiş müəllim onu yaşadır. Süleyman Ələsgərov",
+   "il": 2017,
+   "rejissor": [
+    "Sənan Sultanov"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "q": "Q31312158"
+  },
+  {
+   "ad": "Dəmir Qazan",
+   "il": 2017,
+   "rejissor": [
+    "Kənan MM"
+   ],
+   "q": "Q55700342"
+  },
+  {
+   "ad": "Hoqqa",
+   "il": 2017,
+   "rejissor": [
+    "Səyavuş Hüseynli",
+    "Cavid Təvəkkül"
+   ],
+   "q": "Q65279133"
+  },
+  {
+   "ad": "İkinci pərdə",
+   "il": 2017,
+   "rejissor": [
+    "Emil Quliyev"
+   ],
+   "q": "Q97224184"
+  },
+  {
+   "ad": "Nar bağı",
+   "il": 2017,
+   "rejissor": [
+    "İlqar Nəcəf"
+   ],
+   "q": "Q37164784"
+  },
+  {
+   "ad": "Stalinin başı",
+   "il": 2017,
+   "rejissor": [
+    "Emil Abdullayev"
+   ],
+   "studiya": "Azad Azərbaycan Televiziyası",
+   "q": "Q31310470"
+  },
+  {
+   "ad": "Bir xalanın sirri",
+   "il": 2018,
+   "rejissor": [
+    "Emil Quliyev"
+   ],
+   "studiya": "Azad Azərbaycan Televiziyası",
+   "q": "Q124621511"
+  },
+  {
+   "ad": "Dönüş",
+   "il": 2018,
+   "rejissor": [
+    "Rüfət Əsədov"
+   ],
+   "q": "Q51954579"
+  },
+  {
+   "ad": "İşıqla yazılan tarix",
+   "il": 2020,
+   "rejissor": [
+    "Rəfael Hüseynov"
+   ],
+   "q": "Q110108710"
+  },
+  {
+   "ad": "Səpələnmiş ölümlər arasında",
+   "il": 2020,
+   "rejissor": [
+    "Hilal Baydarov"
+   ],
+   "q": "Q97832282"
+  },
+  {
+   "ad": "Kloun",
+   "il": 2021,
+   "rejissor": [
+    "Vüsal Əhmədzadə"
+   ],
+   "q": "Q142326040"
+  },
+  {
+   "ad": "Zəhər tuluğu",
+   "il": 2021,
+   "rejissor": [
+    "Taleh Yüzbəyov",
+    "Orxan Mərdan"
+   ],
+   "q": "Q110489285"
+  },
+  {
+   "ad": "Haqq aşığı",
+   "il": 2022,
+   "rejissor": [
+    "Nizami Abbas"
+   ],
+   "studiya": "\"Salnamə\" sənədli filmlər studiyası",
+   "q": "Q110160483"
+  },
+  {
+   "ad": "Qanun naminə - Heydər Əliyev salnaməsi",
+   "il": 2022,
+   "rejissor": [
+    "Bəhruz Əliyev",
+    "Kamran Əliyev"
+   ],
+   "q": "Q115726307"
+  },
+  {
+   "ad": "\"Sarı gəlin\"in sorağında",
+   "il": 2023,
+   "rejissor": [
+    "Mübariz Nağıyev"
+   ],
+   "q": "Q123398906"
+  },
+  {
+   "ad": "Apatiya",
+   "il": 2024,
+   "rejissor": [
+    "Hikmət Rəhimov"
+   ],
+   "q": "Q125525975"
+  },
+  {
+   "ad": "Boşluğa xütbə",
+   "il": 2025,
+   "rejissor": [
+    "Hilal Baydarov"
+   ],
+   "q": "Q136121274"
+  },
+  {
+   "ad": "Əsirlikdə 8 gün",
+   "il": 2025,
+   "rejissor": [
+    "Vüsal Əhmədzadə"
+   ],
+   "q": "Q132775214"
+  },
+  {
+   "ad": "Narqız",
+   "il": 2025,
+   "rejissor": [
+    "Məsud Pənahi"
+   ],
+   "q": "Q131762761"
+  }
+ ]
+}
