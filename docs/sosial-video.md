@@ -1241,6 +1241,7 @@ Sahibin sözü: «Videolar tam olaraq biabırçılıqdır. Belə video olmaz. X�
   - Baku WS-dən fərqi: rəng (onlarda qara və qızılı), dolan künc xətti, bölmə nişanı, sözbəsöz altyazı və səs.
   - Sonluqda blok (loqo da) 0,3 s-də söner. Tündləşən ekranın ortasında böyük loqo (100 px, `outroLogo`) yavaşca görünür, yanında «.az», altında qısa narıncı xətt. Sonra vəd, abunə ipucu və «Ətraflı: 8ulduz.az». Loqo şəkli bunun üçün ffmpeg-ə kadr axını kimi verilir (`-loop 1`, `fade`).
   - Altyazı cümləsi blokda 2 sətirlik hissələrə bölünür (`CAPF`); 3-cü sətir künc xəttinin üstünə düşmür.
+  - Yazıların ölçüsü (sahib, 2026-12-06, Çekmeköy videosu: «altda gedən yazı çox kiçikdir. oxunmur. şriftləri 2 dəfə böyüt»): altyazı 84 px (əvvəl 42), iki sətir. Blok altyazının artımı qədər (99 px) yuxarı qalxır, tam en kadrı onun üstündə qalır. Başlıq iri ölçüdədir (112/104/96) — uzun başlıq üçün qısa başlıq (`qisa`, 20–40 simvol) lazımdır: xəbər, kanal və hesab videosundan əlavə dünya və X videosunun sorğusu da onu yazır (eyni sorğuda). Qısa başlıq dil və say qapısından keçməsə ekranda tam başlıq kiçik ölçüdə gedir.
   - Əvvəlki dizaynlar: 2026-11-24-dən görüntü bütün kadrda idi, üstündə yuxarı brend zolağı, yarımşəffaf başlıq zolağı və qutulu altyazı vardı. Bu yazılar videonun ortasını örtürdü.
 
 ### Montaj, altyazı və etiketlər (sahib, 2026-11-23: «tam professional kimi işlə»)

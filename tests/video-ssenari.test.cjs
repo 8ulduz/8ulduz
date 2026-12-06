@@ -233,7 +233,7 @@ test("video: footage mode — clips fill 9:16 with the top clear; the lower bloc
   // Ölçülər (sahib, 2026-11-26: başlıq ≤ 56; 2026-11-29: «əsas qısa yazının şrifti indikindən 2 dəfə böyük olsun» — 112/104/96, ehtiyat 88–72),
   // altyazı 42, loqo 44; mətn və xətt düymə sütununa (x ≈ 950-dən) dəymir; blok kadrın ≤ 33%-i (3 sətir 96-lıq başlıqla).
   assert.deepEqual(V.LF.sizes, [112, 104, 96]);
-  assert.ok(p.head.size <= 112 && V.CAPF.size === 42 && V.LF.logoH === 44 && V.LF.right <= 900 && V.CAPF.w === V.FOOT_W && V.LF.textX + V.FOOT_W === V.LF.right);
+  assert.ok(p.head.size <= 112 && V.CAPF.size === 84 && V.LF.logoH === 44 && V.LF.right <= 900 && V.CAPF.w === V.FOOT_W && V.LF.textX + V.FOOT_W === V.LF.right);
   assert.ok((b.lineY + V.LF.thick - b.logoY) / 1920 <= 0.33, `blok ${Math.round((b.lineY + V.LF.thick - b.logoY) / 19.2)}% (2026-11-26: 21%, başlıq 2 dəfə böyüyəndən sonra ≤ 33%)`);
   const longHead = V.prepare({ ...fixture, title: "Bakıda sosial şəbəkələrdə avtomobillərin sərfəli şərtlərlə satışı adı ilə vətəndaşları aldadan şəxs polis tərəfindən saxlanılıb" }, { cats, footage: true });
   assert.ok(longHead.head.lines.length <= 3 && longHead.head.lines.every(l => V.textWidth(l, longHead.head.size, "black") <= V.FOOT_W) && !longHead.head.lines.at(-1).endsWith("…"), "uzun başlıq 3 sətrə qədər kiçilir, kəsilmir");
@@ -294,13 +294,15 @@ test("video: footage mode — clips fill 9:16 with the top clear; the lower bloc
   assert.ok(!plainFc.includes("-loop") && !plainFc[plainFc.indexOf("-filter_complex") + 1].includes("split=2"), "p verilməyəndə (hava) loqo əvvəlki kimi");
   const args = V.ffmpegArgs({ tl: t, assFile: "v.ass", logo: "L.png", voiceFile: "ses.wav", out: "o.mp4", clips: ["a.mp4", "b.mp4", "c.mp4"] });
   const inputs = args.filter((x, i) => args[i - 1] === "-i");
-  // 21 s-lik nümunədə 4 kadr, 3 klip: sıra ilə, sonra təkrar. Başlıq oxunmur (sahib, 2026-11-24/25): onun 1 s-lik səssiz anı
-  // birinci altyazının kadrına birləşir (əvvəl başlıq oxunanda ayrıca kadr idi, 25 s-də 5 kadr).
-  assert.deepEqual(inputs, ["a.mp4", "b.mp4", "c.mp4", "a.mp4", "L.png", "ses.wav"]);
-  assert.equal(args.filter(x => x === "-stream_loop").length, 4, "qısa klip dövrə vurur");
+  // 22 s-lik nümunədə hər altyazıya bir kadr, 3 klip: sıra ilə, sonra təkrar. Başlıq oxunmur (sahib, 2026-11-24/25): onun 1 s-lik
+  // səssiz anı birinci altyazının kadrına birləşir (əvvəl başlıq oxunanda ayrıca kadr idi). Altyazı 84 ilə (sahib, 2026-12-06: «şriftləri
+  // 2 dəfə böyüt») bir altyazıya ~2 dəfə az söz sığır: 3 altyazı → 6, kadr 4 → 7 (klipin kadrı ~3 s qalır).
+  assert.equal(t.chunks.length, 6);
+  assert.deepEqual(inputs, ["a.mp4", "b.mp4", "c.mp4", "a.mp4", "b.mp4", "c.mp4", "a.mp4", "L.png", "ses.wav"]);
+  assert.equal(args.filter(x => x === "-stream_loop").length, 7, "qısa klip dövrə vurur");
   const fc = args[args.indexOf("-filter_complex") + 1];
   assert.match(fc, /\[0:v\][^;]*scale=1080:1920:force_original_aspect_ratio=increase[^;]*crop=1080:1920/);
-  assert.match(fc, /\[c0\]\[c1\]\[c2\]\[c3\]concat=n=4:v=1:a=0/);
+  assert.match(fc, /\[c0\]\[c1\]\[c2\]\[c3\]\[c4\]\[c5\]\[c6\]concat=n=7:v=1:a=0/);
   // Çərçivə (koordinator, 2026-12-02, sahibin iradı: «kadrda hər şey yarım düşür»; 2026-11-24-in «video tam kart boyu» qaydasını əvəz
   // edir): üfüqi klipin standartı tam endir (kadr enində, bulanıq fon); 9:16 pəncərə (ağıllı kəsimin yeri, cx) yalnız üz pəncərəyə tam
   // sığanda (uz — tapmanın üz qutuları). Ətraflı: video-cerceve.test.cjs.
@@ -336,8 +338,8 @@ test("video: footage mode — clips fill 9:16 with the top clear; the lower bloc
   assert.equal(V.focusX(Buffer.alloc(fw * fh * 3, 90), fw, fh, 0.316), 0.5, "boş (yeknəsəq) kadr: orta");
   assert.equal(V.focusX(Buffer.alloc(0), fw, fh, 0.316), 0.5);
   assert.equal(V.focusOf({ file: "x.mp4" }), 0.5, "ölçü yoxdursa ffmpeg çağırılmır");
-  assert.match(fc, /\[4:v\]scale=-1:80/, "loqo kadrlardan sonrakı girişdir");
-  assert.match(fc, /\[5:a\]/, "səs loqodan sonrakı girişdir");
+  assert.match(fc, /\[7:v\]scale=-1:80/, "loqo kadrlardan sonrakı girişdir (7 kadr — altyazı 84, sahib 2026-12-06)");
+  assert.match(fc, /\[8:a\]/, "səs loqodan sonrakı girişdir");
   // Kliplər olmadan əvvəlki kimi: rəngli fon, loqo [1], səs [2].
   const plain = V.ffmpegArgs({ tl: t, assFile: "v.ass", logo: "L.png", voiceFile: null, out: "o.mp4" });
   assert.match(plain[plain.indexOf("-filter_complex") + 1], /^\[0:v\]format=rgb24,ass=v\.ass:shaping=simple\[t\];\[1:v\]scale[\s\S]*\[2:a\]aformat/);

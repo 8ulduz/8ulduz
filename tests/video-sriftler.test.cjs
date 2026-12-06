@@ -1,0 +1,107 @@
+// Videonun yazıları 2 dəfə böyük (sahib, 2026-12-06, Instagram ekran şəkli — Çekmeköy videosu, iş 47614860755): «altda gedən yazı çox
+// kiçikdir. oxunmur. şriftləri 2 dəfə böyüt. nümunə göstər».
+// Ölçü (həmin video): altyazı 42 px idi (CAPF); dünya videosunda qısa başlıq («qisa») yox idi — 79 simvolluq başlıq iri ölçüyə (96–112)
+// sığmırdı və ehtiyat ölçüyə (64) enirdi. İndi: altyazı 84; dünya və X videosunun seçim sorğusu qısa başlığı da yazır (yeni sorğu yoxdur),
+// o, dil və say qapısından keçəndə başlıq iri ölçüdədir. Blok altyazının artımı qədər (99 px) qalxır, tam en kadrı onun üstündə qalır.
+// Bu testlər yumşaldılmır: ölçünü yalnız sahibin açıq qərarı dəyişə bilər.
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const V = require("../.github/scripts/video-xeber.cjs");
+const VD = require("../.github/scripts/video-dunya.cjs");
+const VS = require("../.github/scripts/video-ssenari.cjs");
+const D = require("../.github/scripts/video-dil.cjs").dil();
+const fixture = require("./fixtures/video-xeber.json");
+
+const CEK = "Çekmeköydə avtomobilin motosikleti vurduğu anlar kameraya düşərək qeydə alınıb";
+const CEK_QISA = "Çekmeköydə avtomobil motosikleti vurdu";
+const CEK_METN = "İstanbulun Çekmeköy rayonunda avtomobil ani manevr edərək motosikleti vurub. Hadisə anı təhlükəsizlik kamerası tərəfindən qeydə alınıb. "
+  + "Zərbədən sonra motosiklet sürücüsü yola yıxılıb və bir neçə metr sürüklənib. Ətrafdakılar dərhal ona kömək edib, təcili yardım çağırılıb. "
+  + "Sürücü xəstəxanaya aparılıb. Polis hadisə ilə bağlı araşdırma aparır və avtomobilin sürücüsünü dindirir.";
+const CEK_MENBE = "Çekmeköy’de otomobilin motosiklete çarptığı kaza kamerada. İstanbul Çekmeköy’de bir otomobil ani manevra yaparak motosiklete çarptı. "
+  + "Kaza anı güvenlik kamerasına yansıdı. Çarpmanın etkisiyle motosiklet sürücüsü yola savruldu ve birkaç metre sürüklendi. Çevredekiler hemen yardım etti, "
+  + "ambulans çağrıldı. Sürücü hastaneye kaldırıldı. Polis olayla ilgili inceleme başlattı ve otomobil sürücüsünün ifadesini aldı.";
+
+test("altyazı 84 (2 × 42): iki sətrə sığır, blok Instagram-ın sətrinin və lentin 4:5 kəsiyinin içində, kadrın ≤ 33%-i", () => {
+  assert.equal(V.CAPF.size, 84);
+  assert.equal(V.CAPF.lines, 2);
+  const p = V.prepare(fixture, { footage: true }), t = V.timeline(p, null), b = V.blok(p);
+  assert.ok(t.chunks.length >= 4 && t.chunks.every(c => V.wrap(c.text, V.CAPF.size, "medium", V.CAPF.w).length <= 2), t.chunks.map(c => c.text).join(" | "));
+  const cap = V.ass(p, t).split("\n").find(l => l.startsWith("Style: Cap,"));
+  assert.match(cap, /^Style: Cap,Roboto Medium,84,/);
+  assert.equal(b.lineY, 1645);
+  assert.ok(b.capBottom <= V.PLATFORMA.lent45.alt && b.lineY + V.LF.thick <= V.PLATFORMA.instagram.alt - 40, JSON.stringify(b));
+  assert.ok((b.lineY + V.LF.thick - b.logoY) / 1920 <= 0.33, `blok ${Math.round((b.lineY + V.LF.thick - b.logoY) / 19.2)}%`);
+});
+
+test("tam en kadrı blokun üstündədir: blokun sərhədi tək ədəd olanda (1005) kadr blokun içinə 1 px də düşmür, overlay mənfi deyil", () => {
+  for (const [w, h] of [[540, 540], [1080, 1080], [480, 600], [1920, 1080], [1280, 720]]) {
+    for (const blokUst of [1005, 1004, 940, 1043]) {
+      const m = V.tamEnXerite({ w, h, blokUst });
+      assert.ok(-m.oy >= 0 && -m.oy + m.sy <= blokUst, `${w}×${h}, blok ${blokUst}: ${JSON.stringify(m)}`);
+      assert.ok(m.sx % 2 === 0 && m.sy % 2 === 0, "cüt ölçü (yuv420)");
+    }
+  }
+  // Üfüqi kadrın altı blokun sərhədinə dirənir (boşluq yoxdur).
+  const m = V.tamEnXerite({ w: 1920, h: 1080, blokUst: 1005 });
+  assert.equal(-m.oy + m.sy, 1005);
+});
+
+test("Çekmeköy: qısa başlıqla başlıq iri ölçüdədir (≥ 96); qısa başlıq olmasa uzun başlıq kiçilir — buna görə dünya və X sorğusu onu yazır", () => {
+  const qisasiz = V.prepare({ ...fixture, title: CEK, qisa: "" }, { footage: true });
+  const qisali = V.prepare({ ...fixture, title: CEK, qisa: CEK_QISA }, { footage: true });
+  assert.ok(qisasiz.head.size < 96, `qısa başlıqsız ${qisasiz.head.size}`);
+  assert.ok(qisali.head.size >= 96 && qisali.head.lines.length <= 3, `${qisali.head.size}: ${qisali.head.lines.join(" / ")}`);
+  assert.ok(qisali.head.lines.every(l => V.textWidth(l, qisali.head.size, "black") <= V.FOOT_W));
+});
+
+// Saxta Gemini (şəbəkə yoxdur): bütün sorğulara eyni JSON cavab.
+function gem(cavab) {
+  const sorgu = [];
+  const f = async (url, o = {}) => {
+    if (/models\?pageSize/.test(url)) return { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) };
+    sorgu.push(JSON.parse(o.body).contents[0].parts.map(x => x.text || "").join(""));
+    return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(cavab) }] } }] }) };
+  };
+  return { f, sorgu };
+}
+
+test("dünya videosu: seçim sorğusu qısa başlığı da yazır (eyni sorğu); dil qapısından keçən qısa başlıq xeber.json-a gedir", async () => {
+  VS._gemSifirla();
+  const c = { a: { id: "cek1", title: "Çekmeköy’de otomobilin motosiklete çarptığı kaza kamerada", source: "Sabah", sourceUrl: "https://www.sabah.com.tr/video/yasam/cekmekoyde" },
+    m: { dil: "tr" }, source: CEK_MENBE };
+  const g = gem({ sec: 1, istiqamet: 3, basliq: CEK, qisa: CEK_QISA, text: CEK_METN, etiket: ["qəza", "İstanbul", "motosiklet"] }), logs = [];
+  const r = await VD.sec([c], { env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: g.f, policy: () => false, log: s => logs.push(s) });
+  assert.equal(g.sorgu.length >= 1 && /"qisa": "\.\.\."/.test(g.sorgu[0]) && /- qisa: ekranda iri hərflə yazılan qısa başlıq, 20–40 simvol/.test(g.sorgu[0]), true, "sorğu qısa başlığı istəyir");
+  assert.equal(r.yox, undefined, `${r.yox} ${logs.join("\n")}`);
+  assert.equal(r.title, CEK);
+  assert.equal(r.qisa, CEK_QISA, logs.join("\n"));
+  // Qısa başlıq qapıdan keçmirsə (mənbədə olmayan rəqəm) atılır — video tam başlıqla gedir.
+  VS._gemSifirla();
+  const g2 = gem({ sec: 1, istiqamet: 3, basliq: CEK, qisa: "Çekmeköydə 5 avtomobil motosikleti vurdu", text: CEK_METN, etiket: [] });
+  const r2 = await VD.sec([c], { env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: g2.f, policy: () => false, log: () => {} });
+  assert.equal(r2.title, CEK);
+  assert.equal(r2.qisa, undefined);
+});
+
+test("X videosu: mətn sorğusu qısa başlığı da yazır; o, ekranda iri başlıq üçündür, paylaşımın başlığını dəyişmir", async () => {
+  VS._gemSifirla();
+  const IZAH = "İstanbulun Çekmeköy rayonunda avtomobil ani manevr edərək motosikleti vurub.";
+  const ELAVE = "Hadisə anı təhlükəsizlik kamerası tərəfindən qeydə alınıb. Motosiklet sürücüsü yola yıxılıb, ətrafdakılar ona kömək edib.";
+  const c = { id: VD.xId("2127477400355422999"), c: IZAH, x: { id: "2127477400355422999", a: "haber", n: "Haber" } };
+  const esli = "Çekmeköy’de bir otomobil ani manevra yaparak motosiklete çarptı. Kaza anı güvenlik kamerasına yansıdı. Motosiklet sürücüsü yola savruldu, çevredekiler yardım etti.";
+  // Qısa başlığın adı mənbədə və ya başlıqda eyni şəkildə olmalıdır (dil qapısı: «Çekmeköydə» bu başlıqda yoxdur — atılardı).
+  const QISA = "İstanbulda avtomobil motosikleti vurub";
+  const g = gem({ elave: ELAVE, basliq: "", qisa_basliq: "", qisa: QISA }), logs = [];
+  const m = await VD.xMetn(c, { env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0", TERCUME_MENA: "0" }, fetch: g.f, policy: () => false, log: s => logs.push(s), D, sahib: false, esli });
+  assert.ok(/"qisa": ""/.test(g.sorgu[0]) && /- "qisa": ekranda iri hərflə yazılan qısa başlıq, 20–40 simvol/.test(g.sorgu[0]), "sorğu qısa başlığı istəyir");
+  assert.equal(m.yox, undefined, `${m.yox} ${logs.join("\n")}`);
+  assert.equal(m.qisa, QISA, logs.join("\n"));
+  assert.notEqual(m.title, QISA, "paylaşımın başlığı qısa başlıq deyil");
+  // Qapıdan keçməyən qısa başlıq atılır (jurnalda səbəbi ilə), video tam başlıqla gedir.
+  VS._gemSifirla();
+  const logs2 = [], m2 = await VD.xMetn(c, { env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0", TERCUME_MENA: "0" }, fetch: gem({ elave: ELAVE, basliq: "", qisa_basliq: "", qisa: CEK_QISA }).f,
+    policy: () => false, log: s => logs2.push(s), D, sahib: false, esli });
+  assert.equal(m2.qisa, undefined);
+  assert.ok(m2.title && logs2.some(x => /^video: qısa başlıq atıldı — «Çekmeköydə avtomobil motosikleti vurdu»/.test(x)), logs2.join("\n"));
+});

@@ -18,10 +18,12 @@ const PUA = { file: "klip-menbe.mp4", w: 1920, h: 1080, dur: 62.5 };
 const PUA_SIL = [{ x0: 0.897, y0: 0.075, x1: 0.947, y1: 0.155, tip: "loqo", hereketli: false, yazi: "5" },
   { x0: 0.048, y0: 0.778, x1: 0.948, y1: 0.957, tip: "zolaq", hereketli: false, yazi: "РАСЧЕТЫ ВАРЯГА СБИЛИ ДРО", zolaq: true }];
 
-const TAM_EN = /split=2\[f0a\]\[f0b\];\[f0b\]scale=1080:1920:force_original_aspect_ratio=increase:flags=bicubic,crop=1080:1920,boxblur=30:3,eq=brightness=-0\.08\[f0g\];\[f0a\]scale=1080:608:flags=bicubic\[f0o\];\[f0g\]\[f0o\]overlay=0:496/;
 const KESIM = /\[0:v\][^;]*crop=1080:1920:\d+:0/;
 const fc = a => a[a.indexOf("-filter_complex") + 1];
 const BLOK_UST = V.blok(V.prepare(require("./fixtures/video-xeber.json"), { footage: true })).fadeTop;
+// Tam en kadrının (1920×1080 → 1080×608) altı blokun yuxarı sərhədinə dirənir; blokun yeri altyazının ölçüsündən asılıdır (sahib, 2026-12-06:
+// altyazı 42 → 84 — blok ~100 px hündür, kadr 496-dan 397-yə qalxdı), ona görə rəqəm blokdan hesablanır.
+const TAM_EN = new RegExp(String.raw`split=2\[f0a\]\[f0b\];\[f0b\]scale=1080:1920:force_original_aspect_ratio=increase:flags=bicubic,crop=1080:1920,boxblur=30:3,eq=brightness=-0\.08\[f0g\];\[f0a\]scale=1080:608:flags=bicubic\[f0o\];\[f0g\]\[f0o\]overlay=0:${BLOK_UST - 608}(?![0-9])`);
 const montaj = (clip, uz, sil) => {
   const fixture = require("./fixtures/video-xeber.json"), p = V.prepare(fixture, { footage: true }), tl = V.timeline(p, null);
   let fokus = 0;

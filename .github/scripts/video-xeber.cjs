@@ -127,7 +127,8 @@ function iriBasliq(title, qisa = "") {
 const CAP_SIZE = 62, CAP_LINES = 3, CAP_PAD = 16, CAP_W = TEXT_W - 2 * CAP_PAD;
 // Altyazının ölçüsü: tünd fonda qutuda 3 sətir (CAP), görüntülü videonun aşağı blokunda qutusuz 2 sətir (CAPF; eni FOOT_W = 780:
 // mətn x 100…880 — sağda Instagram, TikTok və YouTube-un düymə sütunu təxminən x 950-dən başlayır).
-const CAP = { size: CAP_SIZE, lines: CAP_LINES, w: CAP_W }, CAPF = { size: 42, lines: 2, w: 780 };
+// Sahib, 2026-12-06 (Instagram ekran şəkli, Çekmeköy videosu): «altda gedən yazı çox kiçikdir. oxunmur. şriftləri 2 dəfə böyüt» — 42 → 84.
+const CAP = { size: CAP_SIZE, lines: CAP_LINES, w: CAP_W }, CAPF = { size: 84, lines: 2, w: 780 };
 const SENT_SPLIT = /(?<!(?:^|[\s(])\p{Lu}\.)(?<=[.!?…]["»”)]?)\s+(?=["«“(]?[\p{Lu}\d])/u;   // «İ. Əliyev» inisialı cümlə sonu deyil
 // Bağlayıcılar (və, amma, …) profildədir: video.bagliyicilar → D.re.bagliyici.
 const capLines = (s, c = CAP) => wrap(s, c.size, "medium", c.w).length;
@@ -849,7 +850,8 @@ const uzSigir = (c, uzler, o = {}) => { if (o.plan > 0 || !fitsWide(c) || !Array
 function tamEnXerite(c) {
   const fh = Math.round(W * c.h / c.w / 2) * 2;
   if (c.blokUst > 0 && fh > c.blokUst) {
-    const sy = Math.round(c.blokUst / 2) * 2, sx = Math.min(W, Math.round(sy * c.w / c.h / 2) * 2);
+    // Cüt ölçü aşağı yuvarlanır (koordinator, 2026-12-06): blokUst tək olanda (1005) yuxarı yuvarlaq kadrı blokun 1 px içinə salırdı (overlay y −1).
+    const sy = Math.floor(c.blokUst / 2) * 2, sx = Math.min(W, Math.round(sy * c.w / c.h / 2) * 2);
     return { sx, sy, ox: -Math.round((W - sx) / 2), oy: -(c.blokUst - sy) };
   }
   const ust = c.blokUst > 0 ? c.blokUst - fh : Math.round((H - fh) / 2);
