@@ -156,8 +156,8 @@ test("sahib queue: in the automatic pick the item takes the world/X place after 
   // Ümumi hədd 90 s (sahib, 2026-12-06): montaj 90-a sığmayan klipi də göstərir — sonu saxlanır, başı fasiləyə çəkilir. Sahibin 88,8, 97,7
   // və 103,1 s-lik klipləri növbədə gözləmir; növbə yalnız 180 s-dən (YouTube-un sahib həddi) uzun mənbəni gözlədir.
   const VX = require("../.github/scripts/video-xeber.cjs");
-  assert.equal(VX.SAHIB_MAX_S, 116);
-  assert.equal(SV.sahibMaxS(), 180);
+  assert.equal(VX.SAHIB_MAX_S, 176, "3 dəqiqə qaydası: sonluqla 180 s");
+  assert.equal(SV.sahibMaxS(), 176);
   for (const d of [88.8, 97.7, 103.1]) assert.ok(d <= SV.sahibMaxS(), String(d));
 });
 
