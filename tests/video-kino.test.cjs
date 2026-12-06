@@ -568,7 +568,7 @@ test("kino: the frame checker must describe each frame and name the proof frame;
     gemini: async p => {
       const t = String(p?.[0]?.text || "");
       if (!t.includes("kadr yoxlayıcısısan")) return cavab({ basliq: "\"O qızı tapın\" filmində qadın və kişi küçədə danışır", kadr_cumleleri: kc })(p);
-      assert.match(t, /Əvvəl HƏR kadrı ayrıca təsvir et/);
+      assert.match(t, /Əvvəl HƏR kadrı ayrıca, qısa \(ən çox 15 söz\) təsvir et/);
       return JSON.stringify({ kadrlar: [{ k: 3, tesvir: "binanın qarşısında adamlar dayanıb" }], iddialar: [{ n: 1, ok: true, kadr: [1], subyektler: [{ s: "qadın və kişi", hal: "danışır", gorunur: true, kadr: [1] }] }, { n: 2, ok: true, kadr: [1], subyektler: [{ s: "qadın və kişi", hal: "danışır", gorunur: true, kadr: [1] }] },
         { n: 3, ok: true, sebeb: "qaçırlar", subyektler: [{ s: "qadın və kişi", hal: "danışır", gorunur: true, kadr: [3] }] }] });
     } });
@@ -751,4 +751,26 @@ test("kino credit sits inside the platform safe zone under the line and never ov
     p.film.lines.forEach((l, i) => assert.ok(a.some(x => x.includes(`\\pos(${VX.LF.textX},${ilk + i * VX.FILM_LH})`) && x.includes(l.slice(0, 12))), `${film.ad}: ass-da «${l}» yoxdur`));
     assert.equal(a.filter(x => /,Cap,/.test(x)).length, 0, "altyazı yoxdur");
   }
+});
+
+// Yoxlayıcının cavabı JSON deyil (iş 47690858873, «Qaraca qız»: lite modelin cavabı oxunmadı, səhnə mətnsiz qaldı): bir dəfə də soruşulur;
+// jurnala cavabın başı və sonu yazılır. İkinci cavab da pozuqdursa — «cavab vermədi» kimi (mətnə yoxlanmamış cümlə düşmür).
+test("kino: a non-JSON checker answer is asked once more; two broken answers → no unchecked text", async () => {
+  const say = { n: 0 }, logs = [];
+  const yaxsi = cavab();
+  const gem = pis => async p => {
+    const t = String(p?.[0]?.text || "");
+    if (t.includes("kadr yoxlayıcısısan") && say.n++ < pis) return '{"kadrlar": [{"k": 1, "tesvir": "qız "Qaraca qız" deyir"}], "iddialar": [';
+    return yaxsi(p);
+  };
+  const r = await K.metnYaz(C, ULDUZ, SEG, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy, log: x => logs.push(x), kat: KAT, gemini: gem(1) });
+  assert.equal(say.n, 2, "yoxlayıcıya iki dəfə müraciət");
+  assert.equal(r.text, "Kolxoz sədri qonaqlarla zarafatlaşır və onları çaya dəvət edir. Qonaqlar həyətdə stolun arxasında oturub gülürlər.");
+  assert.match(logs.join("\n"), /kadr yoxlayıcısının cavabı JSON deyil \(1-ci cəhd, \d+ simvol\): «\{"kadrlar"/);
+  say.n = 0;
+  const r2 = await K.metnYaz(C, ULDUZ, SEG, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy, log: () => {}, kat: KAT, gemini: gem(2) });
+  assert.equal(say.n, 2, "üçüncü dəfə soruşulmur");
+  assert.equal(r2.text, "", "yoxlanmamış cümlə mətnə düşmür");
+  assert.equal(r2.yoxlanmadi, "kadr yoxlayıcısının cavabı JSON deyil");
+  assert.match(K.KADR_YOXLA, /Yalnız cümlədə\s+YAZILAN hal yoxlanır/);
 });

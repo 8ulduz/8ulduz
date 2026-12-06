@@ -465,10 +465,11 @@ const KADR_YOXLA = `Sən 8ulduz.az saytının kadr yoxlayıcısısan. Köhnə fi
 - Qrup haqqında iddia («insanlar qaçırlar») — kadrdakı adamların çoxu o vəziyyətdədirsə ok; biri yeriyir, qalanı dayanırsa ok deyil.
 - Duruş və hərəkət feli (oturub, dayanıb, ayaq üstədir, uzanıb, qaçır, gəzir, yeriyir, danışır …) cümlədəki HƏR subyekt üçün ayrıca
   yoxlanır: «kişi ilə qız oturub danışır» — kişi oturub VƏ qız oturub. Kişi oturub, qız ayaq üstədirsə ok: false. "subyektler" — iddiadakı
-  hər subyekt (kim), cümlənin ona aid etdiyi hal, bu halın kadrda görünüb-görünmədiyi ("gorunur") və sübut kadrları.
+  hər subyekt (kim), cümlənin ona aid etdiyi hal, bu halın kadrda görünüb-görünmədiyi ("gorunur") və sübut kadrları. Yalnız cümlədə
+  YAZILAN hal yoxlanır: «kişi ilə qız söhbət edir» — duruş yazılmayıb, oturub-durmaları fərq etmir; üz-üzə danışırlarsa ok.
 - Qohumluq (ata, ana, oğul, qardaş, bacı, ər, arvad, nənə, baba, valideyn, övlad …) kadrdan bilinmir — belə iddia ok deyil.
 - Şübhədə ok: false.
-Əvvəl HƏR kadrı ayrıca təsvir et ("kadrlar"): kadrda kim var, nə qədər yaxındır, hər biri nə vəziyyətdədir (dayanır, oturur, yeriyir,
+Əvvəl HƏR kadrı ayrıca, qısa (ən çox 15 söz) təsvir et ("kadrlar"): kadrda kim var, nə qədər yaxındır, hər biri nə vəziyyətdədir (dayanır, oturur, yeriyir,
 qaçır, üz-üzə danışır …). Sonra hər iddianı yalnız bu təsvirlərə görə yoxla: "kadr" — iddianın AÇIQ göründüyü kadrların nömrələri
 (sübut); sübut kadrı yoxdursa ok: false.
 İddialar:
@@ -479,11 +480,20 @@ async function kadrYoxla(title, kc, jpg, { gemini, env, f, log }) {
   const hamisi = [...Array(jpg.length).keys()].map(i => i + 1);
   const idd = [{ c: title, k: hamisi, b: true }, ...kc];
   const metn = idd.map((x, i) => `[${i + 1}] ${x.b ? "başlıq (filmin adı dırnaqda — onu yoxlama)" : "cümlə"}; kadrlar ${x.k.join(", ")}: «${x.c}»`).join("\n");
-  const raw = await gemini(kadrParts(KADR_YOXLA.replace("{iddialar}", () => metn), jpg), env.GEMINI_API_KEY, f, log, env);
-  if (raw == null) return { gec: "kadr yoxlayıcısı cavab vermədi" };
+  // Cavab JSON deyilsə (iş 47690858873: lite modelin cavabı oxunmadı, səhnə mətnsiz qaldı) bir dəfə də soruşulur; jurnala cavabın başı
+  // və sonu yazılır ki, səbəb (kəsilmə, dırnaq) görünsün.
   let j = null;
-  try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
-  const ok = new Map((Array.isArray(j?.iddialar) ? j.iddialar : []).map(x => [Number(x?.n), x]));
+  for (let cehd = 1; cehd <= 2 && !j; cehd++) {
+    const raw = await gemini(kadrParts(KADR_YOXLA.replace("{iddialar}", () => metn), jpg), env.GEMINI_API_KEY, f, log, env);
+    if (raw == null) return { gec: "kadr yoxlayıcısı cavab vermədi" };
+    const t = String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "");
+    try { j = JSON.parse(t); } catch { try { j = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); } catch {} }
+    if (!Array.isArray(j?.iddialar) || !j.iddialar.length) {
+      j = null;
+      log(`kino: kadr yoxlayıcısının cavabı JSON deyil (${cehd}-ci cəhd, ${t.length} simvol): «${t.slice(0, 80)}» … «${t.slice(-80)}»`);
+    }
+  }
+  const ok = new Map((j ? j.iddialar : []).map(x => [Number(x?.n), x]));
   if (!ok.size) return { gec: "kadr yoxlayıcısının cavabı JSON deyil" };
   // Hökm yalnız sübutla: cavabdakı "kadr" iddianın öz kadrlarından birini göstərməlidir (iş 47673992358: «İnsanlar binanın qarşısında
   // qaçırlar» sübutsuz təsdiqləndi, kadr 3–4-də adamlar dayanıb).
