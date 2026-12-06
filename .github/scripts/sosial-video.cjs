@@ -59,6 +59,7 @@ const VQR = require("./video-qoruyucu.cjs");   // fırlanma, Facebook açarı, k
 const XI = require("./video-x-isti.cjs");
 const VT = require("./video-turkiye.cjs");
 const VB = require("./video-blok.cjs");
+const AM = require("./az-movzu.cjs");
 const VSN = require("./video-sonra.cjs");
 // Nəzarətçinin blokları (paylasim-nezaret.cjs, video-blok.cjs; koordinator, 2026-12-02): yalnız canlı paylaşımda (iş axını VIDEO_BLOK=1 verir;
 // önizləmə, PR və testlər oxumur).
@@ -122,6 +123,8 @@ function dusturOptions(env = process.env) {
 // İndi istənilən 60 dəqiqədə ən çox d.saatda (4); nəzarətçinin >5 həddi təhlükəsizlik toru kimi qalır. Növ payları (az, dx, hesab,
 // qaynar) saatın özündədir — saat başında Azərbaycan payı yenə birincidir. SAAT_SURUSEN=0 — əvvəlki say (cəm də saat sərhədindən).
 const SN_DEQ = 15, SAAT_S = 3600;
+// Pəncərə jurnalının az sahəsi: 1 — Azərbaycan payı, 0 — dünya/X payı. Nəzarətçi (paylasim-nezaret.cjs saatHesabati) eyni funksiyanı işlədir.
+const azPay = x => (AM.azMovzu(x) ? 1 : 0);
 function saatBolgu(state, now, env = process.env) {
   const bas = Math.floor(now / 3600e3) * 3600, b = { cem: 0, az: 0, dx: 0, hesab: 0, qaynar: 0 };
   const cemBas = env.SAAT_SURUSEN === "0" ? bas : now / 1000 - SAAT_S;   // sürüşən pəncərə: (now − 60 dəq, now]
@@ -130,8 +133,10 @@ function saatBolgu(state, now, env = process.env) {
     if (t > cemBas || (env.SAAT_SURUSEN === "0" && t >= bas)) b.cem++;
     if (t < bas) return;
     if (e.q) { b.qaynar++; b.az++; return; }
+    // Pay mövzudan (az-movzu.cjs azMovzu; koordinator, 2026-12-06, «D»): seçimdə yazılan az (1 — Azərbaycan, 0 — dünya); köhnə yazıda
+    // (az yoxdur) əvvəlki qayda — növdən. Hesab videosu öz payındadır.
     const tur = String(e.tur || "xeber");
-    if (tur === "hesab") b.hesab++; else if (DX_NOV.has(tur)) b.dx++; else b.az++;
+    if (tur === "hesab") b.hesab++; else if (e.az === 0 || (e.az !== 1 && DX_NOV.has(tur))) b.dx++; else b.az++;
   };
   const alt = Math.min(bas, cemBas), netice = new Set();
   for (const [t, e] of Object.entries(state?.pn || {})) {
@@ -168,7 +173,8 @@ function turkiyeSay(state, now) {
 const AZ_NOV = new Set(["xeber", "kanal"]);
 function turkiyeSira(state, now) {
   const gb = Math.floor((now + 4 * 3600e3) / 86400e3) * 86400 - 4 * 3600, netice = new Set(), list = [];
-  const az = e => !e.tr && AZ_NOV.has(String(e.tur || "xeber"));
+  // Mövzusu dünya olan xəbər və kanal videosu (az: 0 — az-movzu.cjs, «D») Azərbaycan videosu sayılmır.
+  const az = e => !e.tr && AZ_NOV.has(String(e.tur || "xeber")) && e.az !== 0;
   for (const [t, e] of Object.entries(state?.pn || {})) {
     if (e?.sc) netice.add(Number(e.sc));
     if (Number(t) >= gb && Array.isArray(e?.n) && e.n.length) list.push({ t: Number(t), tr: Boolean(e.tr), az: az(e) });
@@ -1750,7 +1756,7 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
 // növbə, platformada artıq var, vəziyyətdə paylaşılıb). Fərq (video-durum.cjs ferqOps) əlavədir: siyahıya element, xəritəyə açar.
 // İlk cəhdin yazısı (fərqi birləşdirilməyibsə) yoxdursa, yenisi həmin açarla açılır.
 function tekrarYaz({ state, x, tk, res, t, ids }) {
-  const pn = (state.pn ||= {}), e = pn[tk.pt] || (pn[tk.pt] = { n: [], tur: x.tur || "xeber", ...(x.qaynar ? { q: 1 } : {}), ...(x.turkiye ? { tr: 1 } : {}) });
+  const pn = (state.pn ||= {}), e = pn[tk.pt] || (pn[tk.pt] = { n: [], tur: x.tur || "xeber", az: azPay(x), ...(x.qaynar ? { q: 1 } : {}), ...(x.turkiye ? { tr: 1 } : {}) });
   for (const net of tk.nets) {
     const ok = res.posted.includes(net), xeta = res.failed.includes(net);
     (e.tk ||= {})[net] = ok || xeta ? { c: tk.cehd, ok: ok ? 1 : 0, t, ...(xeta && res.xeta?.[net] ? { e: res.xeta[net] } : {}) } : { c: tk.cehd, s: 1, t };
@@ -1859,7 +1865,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   // ga: aşkarlama (dərc → ilk görünmə), gn: gözləmə (ilk görünmə → seçim), gh: hazırlıq (seçim → platforma), saniyə.
   const ilk = Number(x.ilk) || null, secildi = Number(x.secildi) || null;
   const hisse = g == null ? {} : { ...(ilk && ilk * 1000 >= src ? { ga: Math.round(ilk - src / 1000) } : {}), ...(ilk && secildi && secildi >= ilk ? { gn: secildi - ilk } : {}), ...(secildi && t >= secildi ? { gh: t - secildi } : {}) };
-  (state.pn ||= {})[t] = { n: res.posted, tur: x.tur || "xeber", ...(x.qaynar ? { q: 1 } : {}), ...(res.failed.length ? { x: res.failed } : {}), ...(res.xeta ? { xe: res.xeta } : {}), ...(g != null ? { g } : {}), ...hisse, ...(secildi ? { sc: secildi } : {}), ...(meta.cagiris != null ? { cg: meta.cagiris ? 1 : 0 } : {}), ...(Object.keys(ids).length ? { i: ids } : {}), ...(x.turkiye ? { tr: 1 } : {}) };
+  (state.pn ||= {})[t] = { n: res.posted, tur: x.tur || "xeber", az: azPay(x), ...(x.qaynar ? { q: 1 } : {}), ...(res.failed.length ? { x: res.failed } : {}), ...(res.xeta ? { xe: res.xeta } : {}), ...(g != null ? { g } : {}), ...hisse, ...(secildi ? { sc: secildi } : {}), ...(meta.cagiris != null ? { cg: meta.cagiris ? 1 : 0 } : {}), ...(Object.keys(ids).length ? { i: ids } : {}), ...(x.turkiye ? { tr: 1 } : {}) };
   const sq = meta.ses_qrup || x.ses_qrup;
   // a, m, ist (audit-axin, 2026-12-01): Azərbaycan maraq balının ölçüsü (az-maraq.yml) mövzu, hesab və istiqamət üzrə bölünür.
   const xa = x.tur === "x" ? String(x.sourceUrl || "").match(/^https:\/\/x\.com\/([A-Za-z0-9_]{1,20})\//)?.[1] || "" : x.esli?.hesab || "";
@@ -2048,7 +2054,7 @@ async function main() {
         const f = path.join(a2, "xeber.json"), j = JSON.parse(fs.readFileSync(f, "utf8"));
         const secildi = Math.floor(Date.now() / 1000), ilk = Number(state.gs?.[j.id]) || null;
         fs.writeFileSync(f, JSON.stringify({ ...j, secildi, ...(ilk ? { ilk } : {}) }, null, 1));
-        (state.sn ||= {})[secildi] = { tur: j.tur || "xeber", ...(j.qaynar ? { q: 1 } : {}), ...(j.turkiye ? { tr: 1 } : {}) };
+        (state.sn ||= {})[secildi] = { tur: j.tur || "xeber", az: azPay(j), ...(j.qaynar ? { q: 1 } : {}), ...(j.turkiye ? { tr: 1 } : {}) };
       } catch {}
     }
     // Pəncərə jurnalı: video seçilmədisə səbəbi (son «video:» sətri) — saatbasaat hesabatda «hədəfə niyə çatmadı».

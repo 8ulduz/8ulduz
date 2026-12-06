@@ -242,7 +242,7 @@ test("düstur: Facebook takes the hesab video only while the daily limit has roo
   assert.doesNotMatch(await sebeb(""), /düstur/, "sayt xəbəri (Azərbaycan hadisəsi)");
   assert.ok(read(".github/workflows/tiktok.yml").includes("TIKTOK_DUSTUR: ${{ vars.TIKTOK_DUSTUR }}"));
   // Pəncərə jurnalı qaynar hadisəni nişanlayır (saya düşməsin).
-  assert.match(read(".github/scripts/sosial-video.cjs"), /\(state\.pn \|\|= \{\}\)\[t\] = \{ n: res\.posted, tur: x\.tur \|\| "xeber", \.\.\.\(x\.qaynar \? \{ q: 1 \} : \{\}\)/);
+  assert.match(read(".github/scripts/sosial-video.cjs"), /\(state\.pn \|\|= \{\}\)\[t\] = \{ n: res\.posted, tur: x\.tur \|\| "xeber", az: azPay\(x\), \.\.\.\(x\.qaynar \? \{ q: 1 \} : \{\}\)/);
 });
 
 // Sürüşən 60 dəqiqə (koordinator, 2026-12-06, «A»): düstur saat sərhədini sayırdı — saatın sonunda 3 video + gələn saatın əvvəlində 3

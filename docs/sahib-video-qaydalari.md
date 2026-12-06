@@ -197,8 +197,9 @@ Sahibin Türkiyə videolarının sırası barədə sözü tapılmadı. Məsələ
 
 ### 17. Azərbaycandan saatda 2, dünya/X ≤ 1 — qismən
 - **Sahib, 2026-11-30:** «Ümumiyyətlə qayda müəyyən et: gündə paylaşılan videolar hansı düsturla hazırlanacaq?» Paylar (2 və 1) koordinatorundur.
-- **Kod:** SV `dustur`, `saatBolgu` (`AZ_SAATDA` 2, `DUNYA_X_SAATDA` 1).
-- **Test:** `tests/video-dustur.test.cjs`.
+- **Koordinator, 2026-12-06 («D»):** «Kim Çen İn Azərbaycan payına düşməməlidir». Pay mövzudan sayılır, mənbənin növündən yox: qaynar, hava, sahibin seçimi; mətndə Azərbaycan, şəhər, rayon, Bakı qəsəbəsi adı; rəhbərliyin adı (`assets/content-policy.js` leaderTerms); saytın yerli bölməsi. Qalanı dünya/X payıdır. Düstur və nəzarətçi eyni funksiyanı işlədir. 05–06.12-nin 24 saatında 8 video Azərbaycandan dünyaya keçərdi (Mançester, Putin, Hörmüz, Panetta, Zelenski, Ağ Ev–Ukrayna, Elon Mask, Polşada boks).
+- **Kod:** SV `dustur`, `saatBolgu` (`AZ_SAATDA` 2, `DUNYA_X_SAATDA` 1; pəncərə jurnalında `az`), `turkiyeSira`; `az-movzu.cjs` `azMovzu`; nəzarətçi `azMi`, `saatHesabati`.
+- **Test:** `tests/video-dustur.test.cjs`, `tests/az-movzu.test.cjs`.
 - **Boşluq:**
   - Azərbaycanın 2 videosu yalnız sıra üstünlüyüdür, minimum deyil.
   - Dünya/X üçün 1 tavan deyil: Azərbaycan namizədi olmayanda boş yeri dünya/X tutur (`sira ["az","dx","hesab"]`).

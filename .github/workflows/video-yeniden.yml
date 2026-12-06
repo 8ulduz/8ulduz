@@ -96,6 +96,7 @@ jobs:
           sparse-checkout: |
             .github/scripts/youtube.cjs
             .github/scripts/video-blok.cjs
+            .github/scripts/az-movzu.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-sonra.cjs
             .github/scripts/video-dil.cjs
@@ -167,6 +168,7 @@ jobs:
             .github/scripts/tiktok.cjs
             .github/scripts/veziyyet.cjs
             .github/scripts/video-blok.cjs
+            .github/scripts/az-movzu.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-sonra.cjs
             .github/scripts/video-dil.cjs
@@ -287,6 +289,7 @@ jobs:
             .github/scripts/topics.cjs
             .github/scripts/sosial-video.cjs
             .github/scripts/video-blok.cjs
+            .github/scripts/az-movzu.cjs
             .github/scripts/paylasim-nezaret.cjs
             .github/scripts/saglamliq.cjs
             .github/scripts/youtube.cjs
