@@ -92,10 +92,13 @@ test("son dəqiqə: the fallback model takes key 2 only after key 1's daily 429;
   const d = JSON.parse(fs.readFileSync(f, "utf8"));
   assert.deepEqual(d.n, { "gemini-flash-lite-latest (açar 2)": 1 });
   assert.ok(d.bitib["gemini-flash-lite-latest"]);
-  // İkinci açar yoxdursa — əvvəlki kimi, bir sorğu.
+  // İkinci açar yoxdursa lite bir dəfə, sonra Gemma ehtiyatı (2026-12-06; burada o da 429 verir) — kart getmir.
   calls.length = 0; GS._sifirla();
   assert.equal((await SD.semantikQapi(post, { GEMINI_API_KEY: "k1" }, fetch)).kecir, false);
-  assert.deepEqual(calls, ["k1"]);
+  assert.deepEqual(calls, ["k1", "k1", "k1"], "lite, sonra iki Gemma — hər biri bir dəfə");
+  calls.length = 0; GS._sifirla();
+  await SD.semantikQapi(post, { GEMINI_API_KEY: "k1", GEMINI_GEMMA: "0" }, fetch);
+  assert.deepEqual(calls, ["k1"], "GEMINI_GEMMA=0 — əvvəlki kimi bir sorğu");
 });
 
 test("workflows pass the second key only next to the first (video, X writer, son dəqiqə); PR runs do not get it", () => {
