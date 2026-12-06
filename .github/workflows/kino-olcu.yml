@@ -1,0 +1,47 @@
+# MÜVƏQQƏTİ — köhnə Azərbaycan kinosu üçün Instagram mənbələrinin ölçüsü (koordinator, 2026-12-06). Birləşdirilmir; heç nə
+# paylaşmır, heç nə yazmır. Business Discovery ilə hər hesabın son ~150 mediası, videoların müddəti (ffprobe), 3 klipin kadrları.
+name: Kino mənbələrinin ölçüsü (müvəqqəti)
+on:
+  pull_request:
+    paths:
+      - .github/kino-olcu/**
+      - .github/workflows/kino-olcu.yml
+permissions:
+  contents: read
+concurrency:
+  group: kino-olcu-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  olc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: ffmpeg
+        run: command -v ffprobe >/dev/null || { sudo apt-get update -qq; sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
+      - name: Ölç
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
+          # Rəsmi: studiya, Film Fondu, Mədəniyyət Nazirliyi, Kino Mərkəzi. Kataloq/fanat: axtarışda tapılan səhifələr.
+          HESABLAR: >-
+            azerbaijanfilmstudio film_fond culture.gov.az azerbaijancinemacenter
+            millikinolarimiz retro__filmler classic_azerbaijan azerbaycanfilmleri azerbaycancadublajfilm kinobox.az
+        run: node .github/kino-olcu/olc.cjs | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        if: always()
+        with:
+          name: kino-olcu
+          path: |
+            olcu.json
+            kadr/
+          if-no-files-found: ignore
+          retention-days: 7
