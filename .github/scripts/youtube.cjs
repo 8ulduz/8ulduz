@@ -167,6 +167,9 @@ function mp4Info(buf) {
   return out;
 }
 
+// Shorts həddi: sahibin videosu (video.json sahib — yalnız sahibin elementi, bütöv klip yox) və əl ilə göndərmə — sahibMaxS (180 s);
+// qalan bütün növlər (X, dünya, kanal, hesab, bütöv klip) — maxS (60 s, Content ID).
+const shortsOpt = (m, opt) => (m?.sahib || opt.el ? { ...opt, maxS: opt.sahibMaxS } : opt);
 // Shorts şərti: şaquli və ya kvadrat, ən çox maxS saniyə. Boş sətir = olar.
 function shortsReason(info, opt) {
   if (!info.width || !info.height) return "videonun ölçüsü oxunmadı (mp4 deyil və ya moov yoxdur)";
@@ -517,7 +520,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     if (!m.sinaq && !opt.el && now - at > opt.maxAgeH * 3600e3) { res.skipped.push([id, "köhnədir"]); ctx.log(`youtube: ötürülür (${opt.maxAgeH} saatdan köhnədir) — ${name}`); continue; }
     let buf;
     try { buf = fs.readFileSync(v.file); } catch { res.skipped.push([id, "fayl oxunmadı"]); continue; }
-    const why = foreignReason(m, buf, reels) || policyReason(m, policy) || (opt.el ? "" : atlaReason(m, opt)) || hesabReason(m, env, state.dur) || shortsReason(mp4Info(buf), m.sahib || opt.el ? { ...opt, maxS: opt.sahibMaxS } : opt);
+    const why = foreignReason(m, buf, reels) || policyReason(m, policy) || (opt.el ? "" : atlaReason(m, opt)) || hesabReason(m, env, state.dur) || shortsReason(mp4Info(buf), shortsOpt(m, opt));
     if (why) { res.skipped.push([id, why]); ctx.log(`youtube: ötürülür (${why}) — ${name}`); continue; }
     const h = "h:" + sha(buf), t = titleKey(m.title);
     if (posted[h] || (!m.sinaq && posted[t])) { ctx.log(`youtube: bu video (və ya bu başlıq) artıq yüklənib — ${name}`); continue; }
@@ -749,6 +752,6 @@ async function main() {
   if ((res.failed.length && !res.posted.length) || oxu.dayan) process.exitCode = 1;
 }
 
-module.exports = { VED, policyOf, CHANNEL, ATLA, options, novOf, atlaReason, commentOf, comment, guessKind, statsTable, report, mp4Info, shortsReason, foreignReason, policyReason, kindOf, linkOf, titleOf, descriptionOf, tagsOf, resourceOf, readVideos,
+module.exports = { VED, policyOf, CHANNEL, ATLA, options, novOf, atlaReason, shortsOpt, commentOf, comment, guessKind, statsTable, report, mp4Info, shortsReason, foreignReason, policyReason, kindOf, linkOf, titleOf, descriptionOf, tagsOf, resourceOf, readVideos,
   quotaReset, token, channel, hesabSiqnali, hesabAc, hesabDurum, hesabReason, durKey, durKeyOf, pilleOf, kanalHeddi, kanalYuklemeleri, novbeReason, startUpload, sendFile, run, check, makeTestVideo, videoIdOf, TITLE_MAX, DESC_MAX, TAGS_MAX };
 if (require.main === module) main().catch(e => { console.error(String(e?.message || e).slice(0, 300)); process.exitCode = 1; });

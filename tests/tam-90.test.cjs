@@ -139,6 +139,23 @@ test("platforms: Facebook Reels 3–90 s, longer as a page video; YouTube non-ow
   assert.match(yt, /sahibMaxS: Math\.max\(1, Math\.min\(num\(env\.YOUTUBE_SAHIB_MAX_S, 180\), 180\)\)/);
 });
 
+// Sahibin qaydası (koordinator, 2026-12-06): sahibdən olmayan, 60 s-dən uzun klip YouTube-a getmir (Content ID). Bütöv klip (tam) sahib
+// deyil — ölçü işlərində (47643280714 ABC 129,9 s, 47642680932 XB-70 175,8 s) video.json sahib: 1 daşıyırdı və YouTube 180 s buraxırdı.
+test("YouTube: a 61–120 s X «tam» clip does not go, the owner's 170 s video goes, a 175 s channel clip does not go", () => {
+  const V = require("../.github/scripts/video-xeber.cjs"), YT = require("../.github/scripts/youtube.cjs"), opt = YT.options({});
+  const qerar = (a, duration) => YT.shortsReason({ duration, width: 1080, height: 1920 }, YT.shortsOpt(V.storyFields(a), opt));
+  const xTam = { title: "ABC", kind: "x", tam: true, qol: "orijinal" };
+  assert.equal(V.storyFields(xTam).sahib, undefined, "bütöv klip sahib deyil");
+  for (const d of [61, 90, 120, 129.9]) assert.match(qerar(xTam, d), /60 saniyədən uzundur/, `X tam ${d} s`);
+  assert.equal(qerar(xTam, 59), "");
+  for (const sahib of ["2127", true]) assert.equal(qerar({ title: "Sahib", kind: "x", tam: true, sahib }, 170), "", `sahib ${sahib}`);
+  assert.match(qerar({ title: "Sahib", sahib: "2127" }, 181), /180 saniyədən uzundur/);
+  assert.match(qerar({ title: "Kanal", kind: "kanal", tam: true }, 175), /60 saniyədən uzundur/);
+  for (const sahib of ["", false, 1, undefined]) assert.equal(V.storyFields({ title: "x", sahib }).sahib, undefined, String(sahib));
+  assert.equal(YT.shortsOpt({}, { ...opt, el: true }).maxS, 180, "əl ilə göndərmə — sahibin özü");
+  assert.match(read(".github/scripts/youtube.cjs"), /shortsReason\(mp4Info\(buf\), shortsOpt\(m, opt\)\)/);
+});
+
 test("transcription cache: the same file (sha1 + model + seconds) is not transcribed twice; only with YAZI_KES_FAYL (live run)", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "yazi-kes-")), f = path.join(dir, "k.mp4"), kes = path.join(dir, "kes.json");
   fs.writeFileSync(f, "eyni bayt");
