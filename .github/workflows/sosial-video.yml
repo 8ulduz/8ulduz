@@ -352,6 +352,27 @@ jobs:
             const px = spawnSync("ffmpeg", ["-v", "error", "-i", j, "-vf", "scale=1:1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]).stdout;
             if (!(px[0] > 150 && px[2] < 100)) throw new Error(`kadr ${i + 1} pəncərədən kənardandır (${[...px]})`); });
           console.log(`kadr pəncərəsi: ${jpg.length} kadrın hamısı ilk 180 s-dən`);'
+      # Instagram bitreyt ehtiyatı (koordinator, 2026-12-06; sosial-video.cjs igKodla): real ffmpeg ilə yüksək bitreytli 1080×1920
+      # sınaq klipi hədəf ölçüyə endirilir — ölçü hədəfdən ≤10% böyük, 1080×1920 qalır, edit list yox, moov əvvəldə (yalnız PR, ~10 s).
+      - name: Instagram bitreyt ehtiyatı (ffmpeg, PR)
+        if: github.event_name == 'pull_request' && matrix.tur == 'xeber'
+        run: |
+          node -e '
+          const { spawnSync } = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
+          const SV = require("./.github/scripts/sosial-video.cjs"), VX = require("./.github/scripts/video-xeber.cjs");
+          const d = fs.mkdtempSync(path.join(os.tmpdir(), "igk-")), f = path.join(d, "v.mp4"), dur = 8;
+          const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", `testsrc2=s=1080x1920:r=30:d=${dur}`, "-f", "lavfi", "-i", `sine=frequency=440:duration=${dur}`,
+            "-c:v", "libx264", "-preset", "ultrafast", "-qp", "8", "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "48000", "-shortest", f]);
+          if (r.status) throw new Error(String(r.stderr));
+          const g = fs.readFileSync(f), hedef = 2e6;
+          (async () => {
+            const c = await SV.igKodla(g, hedef, dur, console.log);
+            if (!c) throw new Error("igKodla null qaytardı");
+            const q = VX.mp4Qutu(c), o = spawnSync("ffmpeg", ["-hide_banner", "-i", "pipe:0"], { input: c }).stderr.toString();
+            const ok = c.length <= hedef * 1.1 && c.length < g.length && /1080x1920/.test(o) && /yuv420p/.test(o) && q.faststart && !q.elst && /Audio: aac/.test(o);
+            console.log(`bitreyt ehtiyatı: ${(g.length / 1e6).toFixed(1)} MB → ${(c.length / 1e6).toFixed(2)} MB (hədəf ${hedef / 1e6} MB); faststart ${q.faststart}, elst ${q.elst}`);
+            if (!ok) { console.log(o); process.exit(1); }
+          })().catch(e => { console.error(e); process.exit(1); });'
       # İsti iş (2026-11-30; sosial-video.cjs istiOptions): Python, səs və dinləmə modelləri SEÇİMDƏN ƏVVƏL qurulur — namizəd çıxan anda
       # montaj quraşdırma gözləmir (ölçü, 104 video: bu mərhələ median 50 s idi). Vaxtı deyilsə («Vaxtdır?» yox) qurulmur.
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -812,6 +833,34 @@ jobs:
           [ -f qapi-sinaq/dinleme-alet-xetasi ] || { echo "::error::alət nişanı yazılmadı"; exit 1; }
           echo "3) oxunuşlu video, öz hesabatı ilə — hesabata görə"
           python3 .github/scripts/dil_oxu.py yoxla qapi-sinaq/oxunuslu.json video-out/dinleme.json 0 son
+      # Səs sonu ölçüsü (PR; sahib, 2026-12-06: «səs qəfil kəsilir» — Marksofon, iş 47668535145): Marksofon ölçülü orijinal səsli bütöv
+      # klip (11,9 s, pink noise, sonluq 3,6 s) real ffmpeg ilə video-xeber.cjs-in arqumentləri ilə yığılır; klipin son 1,5 s-i və sonluğa
+      # keçid 0,25 s-lik pəncərələrdə ölçülür (astats RMS), yanında sönməsiz zəncir (köhnə). PR nümunəsinin (diktorlu) son 1,5 s-i də.
+      - name: Səs sonu ölçüsü (PR)
+        if: github.event_name == 'pull_request' && matrix.tur == 'xeber' && steps.yoxla.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          mkdir -p /tmp/ses
+          ffmpeg -hide_banner -loglevel error -y -f lavfi -i "color=c=gray:s=720x1280:r=30:d=11.9" -f lavfi -i "anoisesrc=d=11.9:c=pink:a=0.25" \
+            -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -ar 48000 -shortest /tmp/ses/src.mp4
+          node - <<'JS' | tee -a "$GITHUB_STEP_SUMMARY"
+          const V = require("./.github/scripts/video-xeber.cjs"), { spawnSync } = require("child_process"), path = require("path");
+          const tl = { duration: 15.27, klipSon: 11.65, klipBas: 0, outro: [11.65, 14.97], chunks: [], parts: [] };
+          const yeni = V.ffmpegArgs({ tl, assFile: "video.ass", logo: path.resolve("assets/logo-kicik.png"), out: "/tmp/ses/yeni.mp4", p: { tam: true }, origAudio: "/tmp/ses/src.mp4" });
+          const kohne = yeni.map(x => String(x).replace(/,aresample=48000,atrim=0:[\d.]+,areverse,afade=t=in:st=0:d=[\d.]+,areverse/, "")).map(x => (x === "/tmp/ses/yeni.mp4" ? "/tmp/ses/kohne.mp4" : x));
+          for (const a of [yeni, kohne]) { const r = spawnSync("ffmpeg", a, { cwd: "video-out", encoding: "utf8" }); if (r.status) { console.log(`ölçü montajı alınmadı: ${String(r.stderr).slice(-300)}`); process.exit(0); } }
+          const af = (f, s, e, x) => spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", f, "-vn", "-af", `atrim=start=${s}:end=${e},${x}`, "-f", "null", "-"], { encoding: "utf8" }).stderr || "";
+          const rms = (f, s, e) => (af(f, s, e, "astats=measure_perchannel=none").match(/RMS level dB: (\S+)/) || [, "?"])[1];
+          const vd = (f, s, e) => { const o = af(f, s, e, "volumedetect"); return `orta ${(o.match(/mean_volume: (\S+) dB/) || [, "?"])[1]} dB, pik ${(o.match(/max_volume: (\S+) dB/) || [, "?"])[1]} dB`; };
+          console.log("### Səs sonu ölçüsü (Marksofon ölçüsü: klip 11,9 s, görüntü 11,65 s-də donur, sonluq 3,6 s)\n");
+          console.log("| pəncərə (s) | yeni: RMS dB | köhnə (sönməsiz): RMS dB |\n|---|---|---|");
+          for (let s = 10.4; s < 12.6; s += 0.25) console.log(`| ${s.toFixed(2)}–${(s + 0.25).toFixed(2)} | ${rms("/tmp/ses/yeni.mp4", s, s + 0.25)} | ${rms("/tmp/ses/kohne.mp4", s, s + 0.25)} |`);
+          console.log(`\nKlipin son 1,5 s-i (10,4–11,9 s): yeni ${vd("/tmp/ses/yeni.mp4", 10.4, 11.9)}; köhnə ${vd("/tmp/ses/kohne.mp4", 10.4, 11.9)}`);
+          console.log(`Videonun son 1,5 s-i (13,77–15,27 s, sonluq): yeni ${vd("/tmp/ses/yeni.mp4", 13.77, 15.27)}`);
+          const m = require("./video-out/video.json"), d = Number(m.duration) || 0;
+          console.log(`PR nümunəsi (diktorlu, ${d.toFixed(1)} s): son 1,5 s — ${vd("video-out/video.mp4", Math.max(0, d - 1.5), d)}${m.klipSon ? `; klipin son 1,5 s-i — ${vd("video-out/video.mp4", Math.max(0, m.klipSon - 1.5), m.klipSon)}` : ""}`);
+          JS
       - name: Səs qrupu sınağı (Whisper, PR)
         if: github.event_name == 'pull_request' && matrix.tur == 'xeber' && steps.yoxla.outcome == 'success'
         continue-on-error: true
@@ -867,6 +916,8 @@ jobs:
           VIDEO_FB_SERH: ${{ vars.VIDEO_FB_SERH }}
           VIDEO_PAYLAS_PARALEL: ${{ vars.VIDEO_PAYLAS_PARALEL }}   # 0 — Facebook və Instagram ardıcıl (2026-11-30-dan eyni anda)
           VIDEO_IG_POLL_MS: ${{ vars.VIDEO_IG_POLL_MS }}       # Instagram emalının yoxlanma addımı (5 000 ms)
+          VIDEO_IG_HISSELI: ${{ vars.VIDEO_IG_HISSELI }}       # «0» — hissəli yükləmə yox, yalnız tək sorğu (2026-12-06)
+          VIDEO_IG_EHTIYAT: ${{ vars.VIDEO_IG_EHTIYAT }}       # «0» — Instagram bitreyt ehtiyatı yox
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}   # seçimdəki kimi (yoxsa paylaşma v27.0-da qalır)
           # Nəzarətçinin blokları paylaşmadan dərhal əvvəl təzə oxunur (video-blok.cjs).
           VIDEO_BLOK: '1'
