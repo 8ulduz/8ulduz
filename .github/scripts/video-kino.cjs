@@ -295,6 +295,22 @@ function sahneSerhed(seg, bas, son, dur) {
   if (s >= dur - 0.3 && !/[.!?…]["»”')]?$/u.test(seg[son - 1].m)) return { yox: "səhnə parçanın sonunda cümlənin ortasında kəsilir" };
   return { b: Math.round(b * 100) / 100, s: Math.round(s * 100) / 100 };
 }
+// Qısa səhnə (< MIN_S) fasiləsiz dialoqun içindədirsə: qonşu hissə (aradakı fasilə ≤ GEN_FASILE s) əlavə olunur — yaxın tərəf öndə —
+// səhnə USTUN_MIN-ə çatana və ya fasiləsiz qonşu qalmayana qədər. → { bas, son } (hissə nömrələri) və ya null.
+const GEN_FASILE = 3;
+function sahneGenislet(seg, bas, son, dur) {
+  if (!(Number.isInteger(bas) && Number.isInteger(son) && bas >= 1 && son >= bas && son <= seg.length)) return null;
+  let a = bas, b = son;
+  const uz = () => seg[b - 1].s - seg[a - 1].b;
+  if (uz() >= MIN_S) return null;
+  while (uz() < USTUN_MIN) {
+    const ev = a > 1 ? seg[a - 1].b - seg[a - 2].s : Infinity, so = b < seg.length ? seg[b].b - seg[b - 1].s : Infinity;
+    if (Math.min(ev, so) > GEN_FASILE) break;
+    if (so <= ev) b++; else a--;
+    if (seg[b - 1].s - seg[a - 1].b > MAX_S) return null;
+  }
+  return uz() + 1 >= MIN_S && (a !== bas || b !== son) ? { bas: a, son: b } : null;
+}
 async function sahneSec(film, seg, bas, dur, { env = process.env, fetch: f = globalThis.fetch, log = console.log, gemini = VS.gemini } = {}) {
   if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
   if (seg.length < 2) return { yox: "pəncərədə danışıq və ya mahnı azdır" };
@@ -315,6 +331,13 @@ async function sahneSec(film, seg, bas, dur, { env = process.env, fetch: f = glo
     if (!r.yox) return { ...r, bas: Number(x.bas), son: Number(x.son), sebeb: clean(x.sebeb).slice(0, 160) };
     redd.push(`${x.bas}–${x.son}: ${r.yox}`);
   }
+  // Hamısı qısadırsa: namizəd fasiləsiz dialoqun qonşu sətirləri ilə böyüdülür (sahneGenislet); bütövlüyü metnYaz kadrlarla yoxlayır.
+  for (const x of nz) {
+    const g = sahneGenislet(seg, Number(x.bas), Number(x.son), dur);
+    if (!g) continue;
+    const r = sahneSerhed(seg, g.bas, g.son, dur);
+    if (!r.yox) return { ...r, bas: g.bas, son: g.son, sebeb: `${clean(x.sebeb).slice(0, 120)} (qonşu sətirlərlə ${x.bas}–${x.son} → ${g.bas}–${g.son})` };
+  }
   return { yox: `${nz.length} namizədin heç biri keçmədi (${redd.join("; ")})` };
 }
 
@@ -331,7 +354,8 @@ Tapşırıq:
 - "butov": false — səhnə yarımçıqdır: dialoq və ya hadisə ortada başlayır və ya ortada qırılır. Əmin deyilsənsə true.
 - "basliq": 25–90 simvol, azərbaycanca, səhnəni təsvir edən cəlbedici başlıq; filmin adını dırnaqda yaz. Uydurma yox.
 - "text": 2–4 cümlə, azərbaycanca: səhnədə nə baş verir, filmin adı və ili. Aktyorun adını yazma (səhv ola bilər).
-  Başlıqda və mətndə ölkə, şəhər, rayon və dövlət adamı adı yazma — yalnız səhnəni təsvir et (saytın xarici mənbə qaydası).
+  Başlıqda və mətndə ölkə, şəhər, rayon və dövlət adamı adı yazma, «Azərbaycan» sözünü və studiyanın adını yazma (istinad ayrıca
+  əlavə olunur) — yalnız səhnəni təsvir et (saytın xarici mənbə qaydası).
   Rəqəm yalnız ilin özüdür. Söyüş, @hesab, heşteq, keçid yox.
 - "altyazi": HƏR nömrəli hissə üçün {"n": nömrə, "az": "..."} — deyilən sözlərin düzgün azərbaycan orfoqrafiyası ilə yazılışı
   (Whisper-in səhvini düzəlt, mənanı dəyişmə, yeni söz əlavə etmə); hissə rusca və ya başqa dildədirsə azərbaycancaya tərcümə et;
@@ -510,4 +534,4 @@ function yazGeden(state, x, t) {
 
 module.exports = { FAYL, SEBEKE, MIN_S, MAX_S, USTUN_MIN, USTUN_MAX, FILM_GUN, options, due, normal, siyahi, filmAcar, kataloqdan, qadaganmi, wikidata, filmBil,
   kredit, SAYT, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik, ehateOf,
-  sahneSerhed, sahneSec, nusxeAcar, nusxeler, dilHokmu, DIL_TR_P, DIL_MIN_SOZ, qutuOf, ortukVf, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };
+  sahneSerhed, sahneGenislet, sahneSec, nusxeAcar, nusxeler, dilHokmu, DIL_TR_P, DIL_MIN_SOZ, qutuOf, ortukVf, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };

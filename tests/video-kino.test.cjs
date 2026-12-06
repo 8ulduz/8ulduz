@@ -131,8 +131,17 @@ test("kino: Gemini picks one whole scene from the window; bounds sit on speech e
   // Bir sorğuda bir neçə namizəd: qısa (19,5 s) və səhv nömrəli atılır, sərhədi keçən ilk namizəd götürülür.
   const s2 = await K.sahneSec(ULDUZ, W, 1380, 200, o({ sahneler: [{ bas: 1, son: 2, sebeb: "qısa salam" }, { bas: 3, son: 9 }, { bas: 2, son: 4, sebeb: "bazar söhbəti" }] }));
   assert.deepEqual([s2.b, s2.s, s2.bas, s2.son, s2.sebeb], [7.5, 71, 2, 4, "bazar söhbəti"]);
-  assert.match((await K.sahneSec(ULDUZ, W, 1380, 200, o({ sahneler: [{ bas: 1, son: 2 }] }))).yox, /1 namizədin heç biri keçmədi \(1–2: səhnə 19\.5 s/);
   assert.match((await K.sahneSec(ULDUZ, W, 1380, 200, o({ sahneler: [], sebeb: "yalnız titr" }))).yox, /uyğun səhnə yoxdur \(yalnız titr\)/);
+  // Qısa namizəd fasiləsiz dialoqun içindədir: qonşu sətirlərlə böyüyür (fasilə ≤ 3 s); uzun fasilədən o yana keçmir.
+  const D = [{ b: 0, s: 4, m: "a." }, { b: 10, s: 14, m: "b." }, { b: 15, s: 20, m: "c." }, { b: 21.5, s: 27, m: "d." }, { b: 28, s: 33, m: "e." },
+    { b: 35, s: 46, m: "f." }, { b: 60, s: 70, m: "g." }];
+  assert.deepEqual(K.sahneGenislet(D, 3, 4, 100), { bas: 2, son: 6 }, "30 s-ə qədər, yaxın tərəf öndə");
+  assert.equal(K.sahneGenislet(D, 2, 6, 100), null, "artıq ≥ 20 s");
+  assert.equal(K.sahneGenislet(D, 7, 7, 100), null, "qonşular uzaqdadır");
+  const s3 = await K.sahneSec(ULDUZ, D, 600, 100, o({ sahneler: [{ bas: 3, son: 4, sebeb: "zarafat" }] }));
+  assert.deepEqual([s3.bas, s3.son, s3.b, s3.s], [2, 6, 9.5, 47]);
+  assert.match(s3.sebeb, /qonşu sətirlərlə 3–4 → 2–6/);
+  assert.match((await K.sahneSec(ULDUZ, D, 600, 100, o({ sahneler: [{ bas: 7, son: 7 }] }))).yox, /1 namizədin heç biri keçmədi \(7–7: səhnə 11\.5 s/);
   let pr = "";
   await K.sahneSec(ULDUZ, W, 1380, 200, { env: { GEMINI_API_KEY: "x" }, log: () => {}, gemini: async p => { pr = p; return "{}"; } });
   assert.match(pr, /ən az 20 saniyə/, "ən qısa hədd sorğuda açıq yazılıb");
@@ -265,8 +274,8 @@ test("kino: preview of one film (VIDEO_XEBER) — copy forced by sayt:id; no sce
       fayl: async z => { fay.push(z.id); return { url: `https://vd403.okcdn.ru/${z.id}.m3u8`, referer: "https://ok.ru/" }; },
       uzunluq: () => ({ dur: 4500, h: 480 }), parcaYukle: (u, r, bas, s, f) => { yuk.push(bas); fs.writeFileSync(f, "mkv"); return ""; },
       olc: f => ({ dur: f.endsWith(".mkv") ? 200 : 33.5 }), yaz: () => ({ audio: true, dil: "az", dil_p: 0.95, soz: 30, hisseler: W }),
-      // Birinci pəncərədə yalnız qısa səhnə var; ikincidə uyğun səhnə.
-      sahneSec: (film, seg, bas, dur, o) => K.sahneSec(film, seg, bas, dur, { ...o, gemini: async () => JSON.stringify(n++ ? { sahneler: [{ bas: 2, son: 3 }] } : { sahneler: [{ bas: 1, son: 1 }] }) }),
+      // Birinci pəncərədə namizəd səhvdir; ikincidə uyğun səhnə.
+      sahneSec: (film, seg, bas, dur, o) => K.sahneSec(film, seg, bas, dur, { ...o, gemini: async () => JSON.stringify(n++ ? { sahneler: [{ bas: 2, son: 3 }] } : { sahneler: [{ bas: 5, son: 9 }] }) }),
       sahneKes: (p, b, s, f) => { fs.writeFileSync(f, "mp4"); return ""; },
       kadrlar: () => [Buffer.from("j")],
       metnYaz: (c, film, seg, jpg, o) => K.metnYaz(c, film, seg, jpg, { ...o, gemini: cavab() }) } });
