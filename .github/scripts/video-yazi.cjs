@@ -200,10 +200,31 @@ const yenidenPromptOf = (cur, r, basliq, lugat, kod) => YENIDEN_PROMPT.replace("
 // tr: tercumeYoxla-nın nəticəsi { seqmentler: [{ b, s, az }], ehate }; segs: hissələr [{ b, s, m }].
 // yoxla(arr) — çağıranın deterministik yoxlaması (tercumeYoxla eyni dovre ilə): arr hissələrə uyğun massivdir. basliqYoxla(b) → səbəb.
 // gemini(prompt, key, fetch, log, env) → mətn | null (VS.gemini). → { seqmentler, ehate, title, duzelis } | { yox } | { gec }.
-async function tercumeMena(tr, segs, { title = "", lugat = [], kod = "", env = process.env, fetch: f = globalThis.fetch, log = () => {}, gemini, yoxla, basliqYoxla = () => "" } = {}) {
+// Hədəfli yenidən dinləmə (koordinator, 2026-12-06 — Ms. Rachel [26]: small «Yes, have a baby» yazdı, large-v3 və large-v3-turbo səsdə
+// «Yes, Habibi» eşidir (iş 47089142128); bütöv faylı turbo ilə yazmaq hissə bölgüsünü pozurdu, «Mayor Mamdani» → «their mom donnie»).
+// Bölgü small-ındır və dəyişmir. Məna qapısı hissəni rədd edəndə yalnız onun səsi (±1,5 s kontekst, söz vaxtları — video_yazi.py dinle)
+// DINLE.model ilə bir də dinlənir; mətn fərqlidirsə orijinal düzəlir və yenidən tərcümə onunla soruşulur — qapı yenə iki dəfə yoxlayır,
+// yumşalmır. Vaxt yalnız problemli videoda artır. Söndürmək: TERCUME_DINLE=0.
+const DINLE = { model: "large-v3-turbo" };
+const sozNormal = s => String(s ?? "").toLocaleLowerCase("en").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+function dinleOf(file, { env = process.env, log = () => {}, run = spawnSync, dil = "" } = {}) {
+  if (!file || env.TERCUME_DINLE === "0" || env.VIDEO_YAZI === "0") return null;
+  return seg => {
+    if (!qur(log, run)) return null;
+    const qov = env.VIDEO_DINLE_QOVLUQ && fs.existsSync(env.VIDEO_DINLE_QOVLUQ) ? { YAZI_QOVLUQ: env.VIDEO_DINLE_QOVLUQ } : {};
+    const t0 = Date.now(), r = run("python3", [PY, "dinle", file, String(seg.b), String(seg.s), dil || ""], { encoding: "utf8", maxBuffer: 4 << 20, timeout: 180000, env: { ...env, YAZI_MODEL: DINLE.model, ...qov } });
+    let j = null;
+    try { j = JSON.parse(String(r.stdout || "").trim().split("\n").filter(Boolean).pop()); } catch {}
+    const s = Math.round((Date.now() - t0) / 100) / 10;
+    if (!j || j.xeta || !String(j.metn || "").trim()) { log(`tərcümə (yenidən dinləmə): ${seg.b}–${seg.s} s alınmadı (${String(j?.xeta || r.stderr || "cavab yoxdur").trim().slice(-120)}, ${s} s)`); return null; }
+    return { metn: String(j.metn).trim(), s };
+  };
+}
+async function tercumeMena(tr, segs, { title = "", lugat = [], kod = "", env = process.env, fetch: f = globalThis.fetch, log = () => {}, gemini, yoxla, basliqYoxla = () => "", dinle = null } = {}) {
   if (env.TERCUME_MENA === "0") return { ...tr, title };
   if (!env.GEMINI_API_KEY || typeof gemini !== "function") return { gec: "tərcümənin mənası yoxlanmadı (GEMINI_API_KEY yoxdur)" };
-  const orij = b => (segs.find(h => r2(h.b) === b) || {}).m || "";
+  const dinlenen = new Map();   // hissənin başlanğıcı → yenidən dinlənmiş orijinal
+  const orij = b => dinlenen.get(b) ?? ((segs.find(h => r2(h.b) === b) || {}).m || "");
   let cur = tr.seqmentler.map(s => ({ ...s, m: orij(s.b) })), bas = temiz(title), ehate = tr.ehate;
   const sor = async p => {
     const raw = await gemini(p, env.GEMINI_API_KEY, f, log, env);
@@ -227,6 +248,16 @@ async function tercumeMena(tr, segs, { title = "", lugat = [], kod = "", env = p
   if (r.gec || r.yox) return r;
   if (!r.pis.size && !r.bp) { log(`tərcümə: ${cur.length} sətrin və başlığın mənası yoxlandı — düzgündür`); return { seqmentler: cix(), ehate, title: bas, duzelis: 0 }; }
   yaz(r, "birinci yoxlama");
+  if (typeof dinle === "function") {
+    for (const i of r.pis.keys()) {
+      const d = await dinle(cur[i]);
+      if (!d) continue;
+      if (sozNormal(d.metn) === sozNormal(cur[i].m)) { log(`tərcümə (yenidən dinləmə): [${i + 1}] ${DINLE.model} eyni eşidir — «${cur[i].m}» (+${d.s} s)`); continue; }
+      log(`tərcümə (yenidən dinləmə): [${i + 1}] small «${cur[i].m}» → ${DINLE.model} «${d.metn}» (+${d.s} s)`);
+      dinlenen.set(cur[i].b, d.metn);
+      cur[i] = { ...cur[i], m: d.metn };
+    }
+  }
   const j2 = await sor(yenidenPromptOf(cur, r, bas, lugat, kod));
   if (j2 === null) return { gec: "səhv sətirlərin yenidən tərcüməsi alınmadı (Gemini cavab vermir)" };
   const yeni = new Map();
@@ -240,7 +271,8 @@ async function tercumeMena(tr, segs, { title = "", lugat = [], kod = "", env = p
   }
   // Deterministik yoxlamalar yenidən (rəqəm, dil, qayda, əhatə): yeni sətirlər də onlardan keçməlidir.
   const arr2 = segs.map(h => (cur.find(s => s.b === r2(h.b)) || {}).az || "");
-  const t2 = typeof yoxla === "function" ? await yoxla(arr2) : await tercumeYoxla(arr2, segs);
+  const segs2 = dinlenen.size ? segs.map(h => (dinlenen.has(r2(h.b)) ? { ...h, m: dinlenen.get(r2(h.b)) } : h)) : segs;
+  const t2 = typeof yoxla === "function" ? await yoxla(arr2, segs2) : await tercumeYoxla(arr2, segs2);
   if (t2.yox) return { yox: `yenidən tərcümə: ${t2.yox}` };
   cur = t2.seqmentler.map(s => ({ ...s, m: orij(s.b) })); ehate = t2.ehate;
   r = await bax();
@@ -251,9 +283,9 @@ async function tercumeMena(tr, segs, { title = "", lugat = [], kod = "", env = p
     return { yox: `tərcümə ikinci dəfə də yoxlamadan keçmədi — ${i != null ? `[${i + 1}] «${cur[i].az}»: ${s}` : `başlıq «${bas}»: ${r.bp}`}` };
   }
   log(`tərcümə: ${yeni.size} sətir yenidən tərcümə olundu, ikinci yoxlama keçdi`);
-  return { seqmentler: cix(), ehate, title: bas, duzelis: yeni.size };
+  return { seqmentler: cix(), ehate, title: bas, duzelis: yeni.size, ...(dinlenen.size ? { dinlenen: dinlenen.size } : {}) };
 }
 
 module.exports = { DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; },
   IKINCI_REY, ikinciLazim, TERCUME, xariciDanisiq, seqmentler, tercumeQayda, tercumeBlok, tercumeJson, tercumeYoxla,
-  adLugeti, adYoxla, tercumeMena, MENA_PROMPT, YENIDEN_PROMPT, menaPromptOf };
+  adLugeti, adYoxla, tercumeMena, DINLE, dinleOf, sozNormal, MENA_PROMPT, YENIDEN_PROMPT, menaPromptOf };

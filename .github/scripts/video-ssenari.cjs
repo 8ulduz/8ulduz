@@ -545,7 +545,7 @@ const protokol = a => a?.category === "prezident" || dil().re.protokol.test(clea
 // Sahib, 2026-11-22: mənbənin öz cümlələri və ümumi kadrla video «biabırçılıqdır» — Gemini-siz video paylaşılmır.
 // seqmentler, yaziDil: mənbə klipində xarici danışıq (video-yazi.cjs) — hər hissəsi bu sorğunun içində tərcümə olunur (sahib, 2026-12-01:
 // «Axıra qədər bütün tərcümə verilməlidir»); tərcümə alınmasa (əhatə < 90%, rəqəm, dil, qayda) xəbər videosu olmur.
-async function ssenari(a, page, { env = process.env, fetch: f = globalThis.fetch, policy = () => false, log = console.log, fallback = "", seqmentler = [], yaziDil = "" } = {}) {
+async function ssenari(a, page, { env = process.env, fetch: f = globalThis.fetch, policy = () => false, log = console.log, fallback = "", seqmentler = [], yaziDil = "", fayl = "" } = {}) {
   const key = env.GEMINI_API_KEY;
   if (!key) { log("video: GEMINI_API_KEY yoxdur — ssenari yazılmır"); return null; }
   const source = sourceText(a, page, fallback);
@@ -570,7 +570,7 @@ async function ssenari(a, page, { env = process.env, fetch: f = globalThis.fetch
     const yad = dil().re?.yadHerf;
     const tYox = t => (yad?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy({ ...a, summary: t }) ? "saytın qaydasından keçmir" : "");
     const menbe = seqmentler.map(h => h.m).join(" ");
-    const trYoxla = arr => VY.tercumeYoxla(arr, seqmentler, { dovre: t => dilDovresi(clean(a.title), dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
+    const trYoxla = (arr, sg = seqmentler) => VY.tercumeYoxla(arr, sg, { dovre: t => dilDovresi(clean(a.title), dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
       kecirmi: t => { const q = dilQapi(clean(a.title), dilLatin(t), menbe); return !q || (q.kecir === true && !q.xeta); } });
     const tr = await trYoxla(j?.tercume);
     if (tr.yox) { log(`video: ${tr.yox} — başqa xəbər`); return { uygun: false, sebeb: tr.yox }; }
@@ -578,7 +578,7 @@ async function ssenari(a, page, { env = process.env, fetch: f = globalThis.fetch
     // videonun», 2026-12-01): 2026-12-03-ə qədər yalnız X, dünya və hesab yolunda idi (docs/sahib-video-qaydalari.md №6). Sətirlər redaktor
     // sorğusundan keçir, səhvi bir dəfə yenidən tərcümə olunur, ikinci dəfə də keçməsə video yoxdur. Başlıq sayt xəbərinindir — dəyişmir.
     // Gemini cavab vermirsə (gec) mətn yoxdur — bu dövrədə video hazırlanmır, növbəti dövrədə yenidən (çağıranın «Gemini mətni yoxdur» yolu).
-    const mn = await VY.tercumeMena(tr, seqmentler, { title: clean(a.title), kod: yaziDil, env, fetch: f, log: x => log(`video: ${x}`), gemini, yoxla: trYoxla,
+    const mn = await VY.tercumeMena(tr, seqmentler, { title: clean(a.title), kod: yaziDil, env, fetch: f, log: x => log(`video: ${x}`), gemini, yoxla: trYoxla, dinle: VY.dinleOf(fayl, { env, log: x => log(`video: ${x}`), dil: yaziDil }),
       basliqYoxla: () => "sayt xəbərinin başlığı bu yoxlamada dəyişmir" });
     if (mn.gec) { log(`video: ${mn.gec} — növbəti dövrədə`); return null; }
     if (mn.yox) { log(`video: ${mn.yox} — başqa xəbər`); return { uygun: false, sebeb: mn.yox }; }

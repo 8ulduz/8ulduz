@@ -424,13 +424,13 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
   if (c.seqmentler?.length) {
     const tYox = t => (D.re.yadHerf?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy(aOf(title, t)) ? "xarici mənbə qaydasından keçmir"
       : VK.muxalifetMetn(t) ? "müxalifət" : kenar?.test(t) ? "qan və ya meyit sözü" : QUMAR.test(t) ? "qumar və ya mərc reklamı" : "");
-    const trYoxla = arr => VY.tercumeYoxla(arr, c.seqmentler, { dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
+    const trYoxla = (arr, sg = c.seqmentler) => VY.tercumeYoxla(arr, sg, { dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
       kecirmi: t => { const q = VS.dilQapi(title, VS.dilLatin(t), menbe); return !q || (q.kecir === true && !q.xeta); } });
     const tr = await trYoxla(j.tercume);
     if (tr.yox) return { yox: tr.yox };
     // Tərcümənin mənası (VY.tercumeMena; koordinator, 2026-12-02): sətirlər redaktor sorğusundan keçir, səhvi bir dəfə yenidən tərcümə
     // olunur, ikinci dəfə də keçməsə video getmir. Başlıq bu mətn sorğusunun öz yoxlamalarından keçib — burada dəyişmir.
-    const mn = await VY.tercumeMena(tr, c.seqmentler, { title, lugat: VY.adLugeti(j.adlar), kod: c.yaziDil || "", env, fetch: f, log: x => log(`hesab videosu: ${x}`), gemini: VS.gemini, yoxla: trYoxla,
+    const mn = await VY.tercumeMena(tr, c.seqmentler, { title, lugat: VY.adLugeti(j.adlar), kod: c.yaziDil || "", env, fetch: f, log: x => log(`hesab videosu: ${x}`), gemini: VS.gemini, yoxla: trYoxla, dinle: VY.dinleOf(c.fayl, { env, log: x => log(`hesab videosu: ${x}`), dil: c.yaziDil }),
       basliqYoxla: () => "hesab videosunun başlığı bu yoxlamada dəyişmir" });
     if (mn.gec) return { gec: mn.gec };
     if (mn.yox) return { yox: mn.yox };
@@ -497,7 +497,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     if (env.HESAB_KADR_BIR === "1") { try { jpg = ((deps.kadrlar || M.kadrlar)(yer) || []).slice(0, M.KADR_SAY); } catch { jpg = []; } }
     // Tam tərcümə: xarici danışığın hissələri (video-yazi.cjs). Danışıq yazılmayıbsa montaj qrup 2-ni (səs qrupu) tərcüməsiz hazırlamır.
     const seqmentler = VY.xariciDanisiq(y, dil(), env) ? VY.seqmentler(y) : [];
-    const s = await (deps.metnYaz || metnYaz)({ ...c, yazi, yaziDil: y?.dil || "", kadrlar: jpg, seqmentler }, { env, fetch: f, policy, log });
+    const s = await (deps.metnYaz || metnYaz)({ ...c, yazi, yaziDil: y?.dil || "", kadrlar: jpg, seqmentler, fayl: yer }, { env, fetch: f, policy, log });
     if (s.gec) { fs.rmSync(yer, { force: true }); log(`hesab videosu: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
     if (s.yox) { if (s.maraq) maraqReddi(state, c.m.hesab, now); at(c, s.yox); continue; }
     maraqSifirla(state, c.m.hesab);

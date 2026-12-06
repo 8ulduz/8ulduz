@@ -1637,7 +1637,7 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
       const y = VY.yaz(path.join(dir, got.mv.file), { env, log });
       if (VY.xariciDanisiq(y, dil(), env)) { seqmentler = VY.seqmentler(y); yaziDil = y.dil; log(`video: mənbə klipində xarici danışıq (${y.dil}, ${y.soz} söz) — ${seqmentler.length} hissə tərcüməyə gedir`); }
     }
-    sc = await VS.ssenari({ ...got.a, bolme }, got.page, { env, fetch: f, policy, log, fallback: got.text, seqmentler, yaziDil });
+    sc = await VS.ssenari({ ...got.a, bolme }, got.page, { env, fetch: f, policy, log, fallback: got.text, seqmentler, yaziDil, ...(seqmentler.length ? { fayl: path.join(dir, got.mv.file) } : {}) });
     // Gemini işləmir (gündəlik limit və s.): mənbənin cümlələri və ümumi kadrla video olmur — növbəti dövrədə yenidən.
     if (!only && !sc) { sil(got.mv); log("video: Gemini mətni yoxdur — bu dövrədə video hazırlanmır, növbəti dövrədə yenidən"); return { dur: true }; }
     if (only || sc.uygun !== false) {
