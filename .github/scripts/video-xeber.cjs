@@ -256,6 +256,17 @@ function altyaziSonu(tl, i, out) {
 const TERCUME_EHATE = 0.9, TERCUME_QUYRUQ_S = 1.5;
 // Danışıq faylın sonunda kəsiləndə seqmentin sonu faylın sonundan bir az kənara düşə bilər (kəsimdən sonra sürüşmə; Rachel: 0,1 s).
 const TERCUME_FAYL_ARTIQ_S = 0.5;
+// Tərcüməli klip həddən uzundursa (koordinator, 2026-12-06 — ümumi hədd 90 s): kəsim cümlənin sonundadır. Hədd (TERCUME_HEDD_S: sonluqla
+// 90 s-ə sığan klip) daxilində tərcüməsi cümlə ilə bitən ([.!?…]) son seqment götürülür, klip onun sonundan TERCUME_SON_S (0,4 s; söz
+// kəsilməsin) sonra bitir, sonrakı seqmentlər atılır — altyazı yarımçıq qalmır, sonra sonluq kartı (≥ 2,8 s) gəlir. Tapılmasa null:
+// video hazırlanmır (cümlənin ortasında kəsim heç vaxt olmur).
+const TERCUME_SON_S = 0.4, TERCUME_HEDD_S = Math.round((MAX_S - (OUTRO_S + 0.5) - 0.3) * 100) / 100;
+function tercumeKes(seq, hedd = TERCUME_HEDD_S) {
+  for (let i = seq.length - 1; i >= 0; i--) {
+    if (seq[i].s + TERCUME_SON_S <= hedd && /[.!?…]["»”')]?$/.test(String(seq[i].az).trim())) return { seq: seq.slice(0, i + 1), son: Math.round((seq[i].s + TERCUME_SON_S) * 100) / 100 };
+  }
+  return null;
+}
 function tercumeOxu(t) {
   const seq = (Array.isArray(t?.seqmentler) ? t.seqmentler : [])
     .map(x => ({ b: Number(x?.b), s: Number(x?.s), az: clean(x?.az) }))
@@ -1064,7 +1075,7 @@ function storyFields(a) {
 
 // Mənbənin öz videosu (video-menbe.cjs, sahib 2026-11-26): fayl oxunursa, videodursa və kifayət qədər uzun və iridirsə fon odur.
 // Telefon çəkilişinin fırlanma nişanı nəzərə alınır (ffmpeg kadrı özü çevirir: ölçü də çevrilmiş olmalıdır).
-const MENBE_MIN_S = 4, MENBE_MIN_PX = 240, KLIP_PENCERE_S = 59;
+const MENBE_MIN_S = 4, MENBE_MIN_PX = 240, KLIP_PENCERE_S = MAX_S;   // mənbə klipinin işlənən pəncərəsi = ümumi hədd (90 s; 2026-12-06-dək 59)
 function menbeKlip(file) {
   try {
     const j = JSON.parse(run("ffprobe", ["-v", "error", "-show_entries", "format=duration:stream=codec_type,width,height:stream_tags=rotate:stream_side_data=rotation", "-of", "json", file]));
@@ -1208,7 +1219,15 @@ async function render(a, out, opt = {}) {
     // TERCUME_FAYL_ARTIQ_S-dən çox kənara çıxırsa vaxtlar faylla uyğun deyil — video hazırlanmır. Fayl pəncərədən uzundursa qayda eynidir.
     const butov = mv.dur - 0.25 <= pencere;
     if (butov && sonDanisiq > mv.dur + TERCUME_FAYL_ARTIQ_S) throw new Error(`danışıq ${sonDanisiq.toFixed(1)} s-ə qədərdir, fayl ${mv.dur.toFixed(1)} s — tərcümənin vaxtları faylla uyğun deyil, video hazırlanmır`);
-    if (!butov && sonDanisiq > (p.klip_s || 0) + 0.1) throw new Error(`danışıq ${sonDanisiq.toFixed(1)} s-ə qədərdir, göstərilən pəncərə ${(p.klip_s || 0).toFixed(1)} s — tərcümə axıradək verilə bilmir, video hazırlanmır`);
+    // Danışıq göstərilə bilən hissədən (pəncərə və 90 s-lik hədd) uzundursa — cümlənin sonunda kəsim (tercumeKes), tapılmasa video yoxdur.
+    const hedd = Math.min(butov ? Math.max(Number(p.klip_s) || 0, mv.dur + TERCUME_FAYL_ARTIQ_S) : Number(p.klip_s) || 0, TERCUME_HEDD_S);
+    if (sonDanisiq > hedd + 0.1) {
+      const k = tercumeKes(tc.seqmentler, hedd);
+      if (!k) throw new Error(`danışıq ${sonDanisiq.toFixed(1)} s-ə qədərdir, göstərilə bilən hissə ${hedd.toFixed(1)} s — həddən əvvəl cümlə sonu yoxdur, cümlənin ortasında kəsilmir: video hazırlanmır`);
+      log(`video: tərcümə — danışıq ${sonDanisiq.toFixed(1)} s-ə qədərdir, hədd ${hedd.toFixed(1)} s: klip ${k.seq.length}-ci seqmentin cümlə sonunda (${k.son.toFixed(1)} s) bitir, ${tc.seqmentler.length - k.seq.length} seqment düşür`);
+      tc.seqmentler = k.seq; p.klip_s = Math.min(Number(p.klip_s) || k.son, k.son); p.tercumeKesim = true;
+    }
+
     if (butov && sonDanisiq > (p.klip_s || 0) + 0.1) log(`video: danışıq faylın sonunda kəsilir (${sonDanisiq.toFixed(1)} s, fayl ${mv.dur.toFixed(1)} s) — fayl bütöv göstərilir, faylda olan bütün danışıq tərcümə ilə`);
   }
   if (tc && p.klip_s > 0) {
@@ -1321,7 +1340,7 @@ async function render(a, out, opt = {}) {
   }
 }
 
-module.exports = { planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { tercumeKes, TERCUME_SON_S, TERCUME_HEDD_S, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,

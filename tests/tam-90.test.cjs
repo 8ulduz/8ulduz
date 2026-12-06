@@ -22,6 +22,7 @@ test("one limit for every kind: video 90 s; frame check, speech and translation 
   assert.equal(F.MAX_S, V.MAX_S, "futbol qollarının toplusu");
   assert.match(read(".github/scripts/video-yazi.cjs"), /YAZI_SANIYE: String\(env\.YAZI_SANIYE \|\| 90\)/, "danışığın yazısı 90 s");
   assert.equal(M.KADR_SAY, 9, "~10 s-dən bir kadr");
+  assert.match(read(".github/scripts/video-xeber.cjs"), /KLIP_PENCERE_S = MAX_S;/, "montajın klip pəncərəsi (əvvəl 59 — X kliplərini 55 s-ə kəsən əsas yer)");
   assert.match(read(".github/workflows/sosial-video.yml"), /maxS = VXM\.MAX_S;/, "«Videonu yoxla» hər videoya 90 s");
   const vo = read(".github/scripts/video-ortuk.cjs");
   assert.ok(!/: 59\);|: 60\);|tam \? M\.TAM_PENCERE_S : 59/.test(vo) && /M\.KADR_PENCERE_S/.test(vo), "yad örtük yoxlaması da eyni pəncərə");
@@ -63,4 +64,29 @@ test("the owner's queue no longer waits for clips longer than 86 s — they are 
   assert.match(sv, /if \(Number\(x\.duration\) > FB_REELS_MAX_S\) return this\.sehifeVideo\(x, video, f, log\);/);
   // YouTube: sahibdən olmayan 60 s-dən uzun Shorts ötürülür (Content ID qaydası — dəyişmir; 60–90 s-lik video YouTube-a getmir).
   assert.match(read(".github/scripts/youtube.cjs"), /maxS: Math\.max\(1, Math\.min\(num\(env\.YOUTUBE_MAX_S, 60\), 60\)\)/);
+});
+
+test("translated clip longer than the limit: cut at the end of the last whole sentence (+0.4 s), the rest dropped — no subtitle is cut short; no sentence end → no video", () => {
+  assert.equal(V.TERCUME_HEDD_S, 86.4, "sonluqla 90 s-ə sığan klip");
+  const seq = [{ b: 0.5, s: 30, az: "Birinci cümlə." }, { b: 30, s: 60, az: "İkinci cümlə!" }, { b: 60, s: 84, az: "Üçüncü cümlə budur." }, { b: 84, s: 99, az: "Dördüncü cümlənin ortası" }];
+  const k = V.tercumeKes(seq, V.TERCUME_HEDD_S);
+  assert.equal(k.seq.length, 3, "dördüncü (həddi keçən) atılır");
+  assert.equal(k.son, 84.4, "cümlədən sonra 0,4 s — söz kəsilmir");
+  // Cümlə həddi keçirsə — əvvəlki cümlənin sonu.
+  assert.equal(V.tercumeKes([{ b: 0, s: 40, az: "Bir." }, { b: 40, s: 88, az: "Uzun cümlə." }], 86.4).son, 40.4);
+  // Həddən əvvəl cümlə sonu yoxdur — null (video hazırlanmır, ortada kəsim olmur).
+  assert.equal(V.tercumeKes([{ b: 0, s: 50, az: "durğusuz hissə" }, { b: 50, s: 95, az: "Son." }], 86.4), null);
+  // Plan: bütün altyazılar öz vaxtında bitir (sıxılmır), klip cümlə sonunda, sonra sonluq (≥ 2,8 s), video ≤ 90 s.
+  const p = V.prepare(JSON.parse(read("tests/fixtures/video-xeber.json")), { cats: [], footage: true });
+  const chunks = k.seq.map(x => x.az);
+  const tl = V.timeline({ ...p, chunks, say: [...chunks, p.say.at(-1)], davam: chunks.map(() => false), tercumeVaxt: k.seq.map(x => [x.b, x.s]), klip_bas: 0, klip_s: k.son, min_s: k.son }, null);
+  assert.equal(tl.chunks.length, 3);
+  tl.chunks.forEach((c, i) => assert.equal(c.at[1], k.seq[i].s, `altyazı ${i + 1} sıxılmayıb`));
+  assert.equal(tl.klipSon, 84.4);
+  assert.ok(tl.chunks.every(c => c.at[1] <= tl.klipSon), "altyazı videonun sonunadək, ondan kənara çıxmır");
+  assert.ok(tl.duration <= 90 && tl.duration - tl.klipSon >= 2.8, JSON.stringify({ d: tl.duration, son: tl.klipSon }));
+  // Montaj: kəsim seqmentləri qısaldır, köhnə «video hazırlanmır» yalnız cümlə sonu tapılmayanda.
+  const vx = read(".github/scripts/video-xeber.cjs");
+  assert.match(vx, /const k = tercumeKes\(tc\.seqmentler, hedd\);\n\s+if \(!k\) throw new Error\(`danışıq .*cümlənin ortasında kəsilmir: video hazırlanmır`\);/);
+  assert.match(vx, /tc\.seqmentler = k\.seq; p\.klip_s = Math\.min\(Number\(p\.klip_s\) \|\| k\.son, k\.son\);/);
 });
