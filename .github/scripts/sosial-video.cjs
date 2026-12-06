@@ -263,16 +263,28 @@ function dustur(state, now, env = process.env) {
 // təsadüfi olmur. Boş sətir — gedir; yoxsa səbəb. Əl ilə seçilən kanal paylaşımı (x.elIle; koordinator, 2026-11-30 — silinmiş videonun
 // yenidən paylaşılması) aranı gözləmir: Facebook ötürülsə video yalnız Instagram-a gedər və Facebook-a ayrıca göndərmək yolu yoxdur.
 // 24 saatlıq hədd (Meta-nın öz həddi) ona da aiddir.
+// Facebook yer sırasının sinfi: qaynar → sahib → Azərbaycan → dünya/X, hesab (fbNovbe).
+const fbSinif = x => (x?.qaynar ? "qaynar" : x?.sahib || x?.tam || x?.elIle ? "sahib" : String(x?.tur || "") === "hesab" ? "hesab" : AM.azMovzu(x) ? "az" : "dx");
 const fbGuclu = x => Boolean(x?.qaynar) || ["", "xeber", "kanal", "hava"].includes(String(x?.tur || ""));
 function fbNovbe(state, now, x, env = process.env) {
   if (kohne(env)) return "";
   const sec = now / 1000, ts = Object.values(state?.facebook || {}).map(Number).filter(t => sec - t < 86400);
   const hedd = num(env.FB_GUNDE, 30);
   if (ts.length >= hedd) return `Facebook: 24 saatda ${ts.length} Reels (hədd ${hedd})`;
-  // Düstur (2026-11-30): Facebook-un payı qaynar → Azərbaycan → dünya/X sırası ilədir; hesab videosu yalnız hədd artıq qalanda gedir —
-  // 24 saatda (hədd − FB_HESAB_EHTIYAT (6)) Reels-dən az olanda.
+  // Yer sırası (sahib, 2026-12-03: «FB və YT-də sahib → AZ → qalanı»; koordinator, 2026-12-06, «E»): 30-luq hədd ilk gələnə getmir —
+  // gündüz dünya/X dolduranda axşamın Azərbaycan və sahib videosu Facebook-a getmirdi. YouTube-dakı kimi son yerlər saxlanır:
+  //   qaynar — həddə qədər; sahibin seçimi (sahib, tam, əl ilə) — hədd − 1-ə qədər (1 yer qaynara); Azərbaycan (az-movzu.cjs azMovzu —
+  //   düsturun payı ilə eyni funksiya) — hədd − 2-yə qədər (qaynar + sahib); dünya/X və hesab — FB_DX_HEDD (18)-ə qədər: son 12 yer sahib,
+  //   qaynar və Azərbaycana qalır. Ölçü (05.12 13:00 – 06.12 13:00 UTC, iş 47656856237): Facebook-a 24 Reels getdi (hədd dolmadı, növbəni
+  //   ara saxladı — 14 dəfə); Azərbaycan + qaynar ~11, dünya/X/hesab ~13. 18 bu günün dünya/X-ini kəsmir, 12 yer isə bir günün Azərbaycan
+  //   və qaynar videolarına və sahibin ən azı 1 videosuna çatır. Hesab videosu əlavə olaraq hədd − FB_HESAB_EHTIYAT (6)-dan sonra getmir.
+  const sinif = fbSinif(x);
+  if (sinif === "sahib" && ts.length >= hedd - 1) return `Facebook: sahibin videosu — 24 saatda ${ts.length} Reels, son yer qaynar hadisəyə saxlanır (hədd ${hedd})`;
+  if (sinif === "az" && ts.length >= hedd - 2) return `Facebook: Azərbaycan videosu — 24 saatda ${ts.length} Reels, son 2 yer qaynar hadisəyə və sahibin videosuna saxlanır (hədd ${hedd})`;
+  const dxHedd = Math.min(num(env.FB_DX_HEDD, 18), hedd - 2);
+  if ((sinif === "dx" || sinif === "hesab") && ts.length >= dxHedd) return `Facebook: ${sinif === "hesab" ? "hesab" : "dünya/X"} videosu — 24 saatda ${ts.length} Reels, qalan ${hedd - ts.length} yer sahib, qaynar və Azərbaycan videosuna saxlanır (dünya/X/hesab həddi ${dxHedd})`;
   const ehtiyat = num(env.FB_HESAB_EHTIYAT, 6);
-  if (String(x?.tur || "") === "hesab" && ts.length >= hedd - ehtiyat) return `Facebook: hesab videosu yalnız hədd artıq qalanda gedir (24 saatda ${ts.length} Reels, hesab üçün hədd ${hedd - ehtiyat})`;
+  if (sinif === "hesab" && ts.length >= hedd - ehtiyat) return `Facebook: hesab videosu yalnız hədd artıq qalanda gedir (24 saatda ${ts.length} Reels, hesab üçün hədd ${hedd - ehtiyat})`;
   // Sahibin seçimi (x.sahib — növbə, x.tam — növbə və əl ilə X; sahib, 2026-12-01: «Növbə ilə bütün hesablarda paylaşılar») da aranı
   // gözləmir — 24 saatlıq hədd qalır (01.12, çiyələk: Instagram-a getdi, Facebook «zəif növ — ara 40 dəq» ilə ötürüldü).
   const ara = x?.elIle || x?.sahib || x?.tam ? 0 : fbGuclu(x) ? num(env.FB_ARA_MIN, 25) : num(env.FB_ZEIF_ARA_MIN, 40), son = ts.length ? Math.round((sec - Math.max(...ts)) / 60) : Infinity;
@@ -2120,7 +2132,7 @@ async function main() {
   process.exitCode = 2;
 }
 
-module.exports = { tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
+module.exports = { fbSinif, tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
   yasSetri, turkiyeOptions, turkiyeSay, turkiyeSira, turkiyeRedd, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, SN_DEQ };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });

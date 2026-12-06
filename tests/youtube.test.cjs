@@ -362,7 +362,9 @@ test("youtube: daily limit and spacing — but the digest and the test video ski
   const news7 = Object.fromEntries(Array.from({ length: 7 }, (_, i) => [`old${i}`, { t: sec - 600 * (i + 1), v: `v${i}` }]));
   for (const hava of [{ "hava-2026-11-22": { t: sec - 3600, v: "h1" } }, { "x-hava": { t: sec - 3600, v: "h2", k: "hava" } }]) {
     const d5 = tmp(); video(d5, "g5");
-    const r5 = await go8(d5, youtube(), { state: { posted: { ...news7, ...hava } } });
+    // Kanalın öz həddi (kanalHeddi, hava da sayılır) bu sınaqda 12-dir: 8 yükləmə Azərbaycanın yer ehtiyatına (hədd − 2; «E») dəyməsin —
+    // burada yalnız gündəlik 8-in hava istisnası yoxlanır.
+    const r5 = await go8(d5, youtube(), { state: { posted: { ...news7, ...hava }, hedd: 12, heddT: sec } });
     assert.equal(r5.res.posted.length, 1, `hava videosu YouTube həddinə sayılmır: ${r5.logs.join("\n")}`);
   }
   const d6 = tmp(); video(d6, "g6");
@@ -655,13 +657,15 @@ test("youtube: inside the channel's own 24 h limit — hot first, then Azerbaija
   assert.equal(Y.pilleOf({ kind: "kanal" }), 1);
   assert.equal(Y.pilleOf({ kind: "hava" }), 1);
   for (const m of [{ kind: "x" }, { kind: "dunya" }, { kind: "hesab" }, { category: "dunya" }]) assert.equal(Y.pilleOf(m), 2, JSON.stringify(m));
-  // Hədd 10: Azərbaycan 9-a qədər, dünya/X/hesab 7-yə qədər, qaynar 10-a qədər.
-  assert.equal(Y.novbeReason(V({ category: "gundem" }), st(8), sec), "");
-  assert.match(Y.novbeReason(V({ category: "gundem" }), st(9), sec), /qalan yer qaynar hadisəyə/);
+  // Hədd 10 (koordinator, 2026-12-06, «E»: sahib → AZ → qalanı): qaynar 10-a, sahib 9-a, Azərbaycan 8-ə, dünya/X/hesab 6-ya qədər.
+  assert.equal(Y.novbeReason(V({ category: "gundem" }), st(7), sec), "");
+  assert.match(Y.novbeReason(V({ category: "gundem" }), st(8), sec), /qalan yer qaynar hadisəyə və sahibin videosuna saxlanır/);
+  assert.equal(Y.novbeReason(V({ kind: "x", sahib: 1 }), st(8), sec), "", "sahibin videosu (dünya/X olsa da) Azərbaycan pilləsindədir, 9-cu yer onundur");
+  assert.match(Y.novbeReason(V({ kind: "x", sahib: 1 }), st(9), sec), /— qalan yer qaynar hadisəyə saxlanır/);
   assert.equal(Y.novbeReason(V({ qaynar: 1 }), st(9, 1), sec), "", "qaynar ara gözləmir");
   assert.match(Y.novbeReason(V({ qaynar: 1 }), st(10), sec), /həddi \(10\/10\)/);
-  assert.equal(Y.novbeReason(V({ kind: "x" }), st(6), sec), "");
-  assert.match(Y.novbeReason(V({ kind: "x" }), st(7), sec), /qaynar və Azərbaycan/);
+  assert.equal(Y.novbeReason(V({ kind: "x" }), st(5), sec), "");
+  assert.match(Y.novbeReason(V({ kind: "x" }), st(6), sec), /qaynar hadisəyə, sahibin videosuna və Azərbaycan hadisəsinə/);
   // Ritm: 16 saat / 10 = 96 dəq (Azərbaycan), 144 dəq (dünya/X/hesab).
   assert.match(Y.novbeReason(V({ category: "gundem" }), st(2, 60), sec), /son video 60 dəq əvvəl, ritm 96 dəq/);
   assert.equal(Y.novbeReason(V({ category: "gundem" }), st(2, 100), sec), "");

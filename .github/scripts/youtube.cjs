@@ -374,9 +374,15 @@ const uploadsSince = (state, sec) => Object.entries(state.posted || {}).filter((
 //   1 — Azərbaycan (xəbər, hava, kanal): 1 yer qaynara saxlanır, ritm gözlənir — aktiv 16 saat həddə bölünür (10 → 96 dəq): hədd səhər
 //       dolub axşam xəbərləri qalmasın (əvvəl hədd dolanda 24 saat fasilə olurdu);
 //   2 — dünya/X/hesab: daha 2 yer Azərbaycana saxlanır, ritmin 1,5 qatı gözlənir — Azərbaycan videosu gəlməyəndə boş qalan yeri tutur.
+// Sahibin videosu üçün də 1 yer (sahib, 2026-12-03: «FB və YT-də sahib → AZ → qalanı»; koordinator, 2026-12-06, «E» — sahibin növbəsi
+// gündə 20 video ilə dolacaq, hədd dolanda onun videosu getmirdi): qaynar həddə qədər, sahib hədd − 1-ə qədər, Azərbaycan hədd − 2-yə
+// qədər, dünya/X/hesab hədd − 4-ə qədər (hədd 10: 10, 9, 8, 6). Ölçü (05.12 13:00 – 06.12 13:00 UTC, iş 47656856237): 9 yükləmə, hədd
+// 10; dünya/X 8 dəfə «qalan yer saxlanır» ilə ötürüldü.
 const KANAL_HEDD = 10, AKTIV_DEQ = 16 * 60;
 const YAS_NOV = new Set(["xeber", "icmal", "hava", "valyuta", "bazar", "maraqli"]);
 // Sahibin seçimi (video.json sahib: 1; sahib, 2026-12-01: «Növbə ilə bütün hesablarda paylaşılar») — Azərbaycan pilləsində (1).
+// Saxlanan yer (ytEhtiyat): pillə 0 — 0, sahib — 1 (qaynar), pillə 1 — 2 (qaynar, sahib), pillə 2 — 4 (qaynar, sahib, 2 Azərbaycan).
+const ytEhtiyat = v => (v.pille === 0 ? 0 : v.m?.sahib ? 1 : v.pille === 1 ? 2 : 4);
 const pilleOf = m => (m?.sinaq || m?.qaynar || kindOf(m) === "icmal" ? 0 : m?.sahib ? 1 : ["dunya", "x", "hesab"].includes(novOf(m)) ? 2 : 1);
 const kanalYuklemeleri = (state, sec) => Object.entries(state.posted || {}).filter(([k, v]) => !/^[th]:/.test(k) && v?.v && !v.d && sec - v.t < 86400).map(([, v]) => v.t).sort((a, b) => a - b);
 function kanalHeddi(state, sec, env = {}) {
@@ -387,14 +393,14 @@ function kanalHeddi(state, sec, env = {}) {
 // novbeReason-un gözləməsi (dəqiqə): ritmdirsə ritmin boşalmasına qalan vaxt, həddirsə 60 (bir saatdan sonra yenə baxılır).
 function novbeGozle(v, state, sec, env = {}) {
   const hedd = kanalHeddi(state, sec, env), ritm = Math.round(AKTIV_DEQ / hedd), ara = v.pille === 1 ? ritm : Math.round(ritm * 1.5), lastAgo = Math.round((sec - (state.last || 0)) / 60);
-  return lastAgo < ara && kanalYuklemeleri(state, sec).length < hedd - (v.pille === 1 ? 1 : 3) ? ara - lastAgo : 60;
+  return lastAgo < ara && kanalYuklemeleri(state, sec).length < hedd - ytEhtiyat(v) ? ara - lastAgo : 60;
 }
 function novbeReason(v, state, sec, env = {}) {
   if (v.prio) return "";
   const hedd = kanalHeddi(state, sec, env), n = kanalYuklemeleri(state, sec).length;
   if (v.pille === 0) return n >= hedd ? `kanalın 24 saatlıq həddi (${n}/${hedd})` : "";
   const ritm = Math.round(AKTIV_DEQ / hedd), ara = v.pille === 1 ? ritm : Math.round(ritm * 1.5), lastAgo = Math.round((sec - (state.last || 0)) / 60);
-  if (n >= hedd - (v.pille === 1 ? 1 : 3)) return `növbə: kanalın həddi ${hedd}/24 saat, ${n} yükləmə — qalan yer qaynar${v.pille === 2 ? " və Azərbaycan" : ""} hadisəyə saxlanır`;
+  if (n >= hedd - ytEhtiyat(v)) return `növbə: kanalın həddi ${hedd}/24 saat, ${n} yükləmə — qalan yer qaynar hadisəyə${v.m?.sahib ? "" : v.pille === 1 ? " və sahibin videosuna" : ", sahibin videosuna və Azərbaycan hadisəsinə"} saxlanır`;
   if (lastAgo < ara) return `növbə (${v.pille === 1 ? "Azərbaycan" : "dünya/X/hesab"}): son video ${lastAgo} dəq əvvəl, ritm ${ara} dəq (kanalın həddi ${hedd}/24 saat)`;
   return "";
 }
@@ -754,6 +760,6 @@ async function main() {
   if ((res.failed.length && !res.posted.length) || oxu.dayan) process.exitCode = 1;
 }
 
-module.exports = { VED, policyOf, CHANNEL, ATLA, options, novOf, atlaReason, shortsOpt, commentOf, comment, guessKind, statsTable, report, mp4Info, shortsReason, foreignReason, policyReason, kindOf, linkOf, titleOf, descriptionOf, tagsOf, resourceOf, readVideos,
+module.exports = { ytEhtiyat, VED, policyOf, CHANNEL, ATLA, options, novOf, atlaReason, shortsOpt, commentOf, comment, guessKind, statsTable, report, mp4Info, shortsReason, foreignReason, policyReason, kindOf, linkOf, titleOf, descriptionOf, tagsOf, resourceOf, readVideos,
   quotaReset, token, channel, hesabSiqnali, hesabAc, hesabDurum, hesabReason, durKey, durKeyOf, pilleOf, kanalHeddi, kanalYuklemeleri, novbeReason, startUpload, sendFile, run, check, makeTestVideo, videoIdOf, TITLE_MAX, DESC_MAX, TAGS_MAX };
 if (require.main === module) main().catch(e => { console.error(String(e?.message || e).slice(0, 300)); process.exitCode = 1; });

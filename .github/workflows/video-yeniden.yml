@@ -364,6 +364,7 @@ jobs:
           FB_ARA_MIN: ${{ vars.FB_ARA_MIN }}
           FB_ZEIF_ARA_MIN: ${{ vars.FB_ZEIF_ARA_MIN }}
           FB_HESAB_EHTIYAT: ${{ vars.FB_HESAB_EHTIYAT }}
+          FB_DX_HEDD: ${{ vars.FB_DX_HEDD }}
           IG_KVOTA_PAY: ${{ vars.IG_KVOTA_PAY }}
           GERI_SAAT: ${{ vars.GERI_SAAT }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
