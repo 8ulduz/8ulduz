@@ -22,7 +22,8 @@ const HISSE = 8 * 1048576;
 const MB = n => Math.round(n * 1e6);   // video-xeber.cjs jurnalı: bytes / 1e6
 
 // vsYox: Graph video_status sahəsini tanımır (#100) — diaqnostika status-u ayrıca soruşur.
-function server({ k = 2, alinan = null, xeta = new Set(), donmus = false, vsYox = false, hisseYox = false, dusen = new Set(), silinir = new Set() } = {}) {
+function server({ k = 2, alinan = null, xeta = new Set(), donmus = false, vsYox = false, hisseYox = false, dusen = new Set(), silinir = new Set(), atir = new Set(), vsSonra = 0, yigmir = false, sifirla = null } = {}) {
+  let vsSorgu = 0;
   let t = 0, n = 0;
   const saat = { gozle: async ms => { t += ms; }, indi: () => t };
   const kont = {}, calls = [], res = (status, body) => ({ ok: status < 400, status, json: async () => body, text: async () => JSON.stringify(body) });
@@ -41,8 +42,12 @@ function server({ k = 2, alinan = null, xeta = new Set(), donmus = false, vsYox 
       const silindi = () => { c.err = true; c.alindi = 0; t += 5000; return res(400, { debug_info: { retriable: false, type: "ProcessingFailedError", message: "OIL Error[FILE_DELETED: 7]: File deleted" } }); };
       if (off + gelen < total) {   // hissə
         t += 2000;
+        // atir — «konteyner:offset» bir dəfə fetch istisnası (ECONNRESET): server baytları almır.
+        if (atir.delete(`${up[1]}:${off}`)) throw Object.assign(new TypeError("fetch failed"), { cause: { code: "ECONNRESET" } });
         if (hisseYox || silinir.has(up[1])) return silindi();
         if (dusen.delete(`${up[1]}:${off}`)) return res(500, { debug_info: { retriable: true, type: "TransientError", message: "Connection reset" } });
+        if (sifirla != null && off >= sifirla) { c.alindi = 0; c.sifir = true; }
+        if (yigmir || c.sifir) return res(200, { success: true, message: "Chunk received." });
         if (off !== c.alindi) return res(400, { debug_info: { message: `offset ${off} ≠ alınan ${c.alindi}` } });
         c.alindi = off + gelen;
         return res(200, { success: true, message: "Chunk received." });
@@ -67,7 +72,8 @@ function server({ k = 2, alinan = null, xeta = new Set(), donmus = false, vsYox 
       const code = c.bitir < 0 ? "ERROR" : c.alindi && t >= c.bitir ? "FINISHED" : "IN_PROGRESS";
       if (fl.includes("status_code")) o.status_code = code;
       if (fl.includes("status")) o.status = c.bitir < 0 ? "Error: Media upload has failed with error code 2207026" : code === "FINISHED" ? "Finished: Media has been uploaded and it is ready to be published." : "In Progress: Media is still being processed.";
-      if (fl.includes("video_status")) o.video_status = { uploading_phase: { status: c.err ? "error" : c.alindi && c.alindi >= c.total ? "complete" : "in_progress", bytes_transferred: c.alindi }, processing_phase: { status: code === "FINISHED" ? "complete" : c.alindi >= c.total ? "in_progress" : "not_started" } };
+      if (fl.includes("video_status") && ++vsSorgu <= vsSonra) o.video_status = { processing_phase: { status: "not_started" } };
+      else if (fl.includes("video_status")) o.video_status = { uploading_phase: { status: c.err ? "error" : c.alindi && c.alindi >= c.total ? "complete" : "in_progress", bytes_transferred: c.alindi }, processing_phase: { status: code === "FINISHED" ? "complete" : c.alindi >= c.total ? "in_progress" : "not_started" } };
       return res(200, o);
     }
     return res(404, { error: { message: "gözlənilməz " + url } });
@@ -185,7 +191,8 @@ test("ig hissəli: dovşan (61,4 MB) 8 MB-lıq hissələrlə — offset-lər ard
   assert.equal(off, 61400000, "hissələrin cəmi file_size-a bərabərdir");
   // Hər hissədən sonra (sonuncudan başqa) bytes_transferred soruşulur.
   assert.equal(s.calls.filter(c => /\?fields=video_status&/.test(c.url)).length, N - 1);
-  assert.ok(logs.includes(`instagram: yükləmə yol=hisseli, hissə ${N}/${N} — tam (61400000 bayt)`), logs.join("\n"));
+  const iz = Array.from({ length: N - 1 }, (_, k) => (k + 1) * HISSE).join(",");
+  assert.ok(logs.includes(`instagram: yükləmə yol=hisseli, hissə ${N}/${N} — tam (61400000 bayt) [bayt: ${iz}]`), logs.join("\n"));
   assert.equal(kodlaCagir.length, 0);
 });
 
@@ -207,7 +214,7 @@ test("ig hissəli: hissəli yol tutmayanda (ilk hissədən sonra bayt artmır) t
   assert.equal(r.ok, true, logs.join("\n"));
   assert.deepEqual([konteyner, derc], [2, "556"], "tək sorğu yeni konteynerlə");
   assert.deepEqual(yukleme.map(c => [c.url.split("/").pop(), c.headers.offset, c.bytes]), [["555", "0", HISSE], ["556", "0", 53800000]]);
-  assert.ok(logs.some(l => /^instagram: yükləmə yol=hisseli, hissə 1\/7 — tutmadı \(HTTP 400 .*FILE_DELETED.*bytes_transferred 0 \(error\)\) → tək sorğu \(yeni konteynerlə\)$/.test(l)), logs.join("\n"));
+  assert.ok(logs.some(l => /^instagram: yükləmə yol=hisseli, hissə 1\/7 — tutmadı \(HTTP 400 .*FILE_DELETED.*bytes_transferred 0 \(error\) \[bayt: 0\]\) → tək sorğu \(yeni konteynerlə\)$/.test(l)), logs.join("\n"));
   assert.ok(logs.includes("instagram: yükləmə yol=tek, hissə 1/1 — tam (53800000 bayt)"), logs.join("\n"));
 });
 
@@ -243,4 +250,177 @@ test("ig hissəli: bitreyt ehtiyatının ffmpeg arqumentləri — 1080p qalır, 
   assert.ok(v * 90 / 8 + 130000 * 90 / 8 <= 25e6, `görüntü+səs ≤ 25 MB: ${v}`);
   for (const [k, val] of [["-c:v", "libx264"], ["-pix_fmt", "yuv420p"], ["-r", "30"], ["-c:a", "copy"], ["-use_editlist", "0"], ["-movflags", "+faststart+negative_cts_offsets"]]) assert.equal(a[a.indexOf(k) + 1], val, k);
   assert.equal(a.at(-1), "c.mp4");
+});
+
+// ——— Hissənin fetch istisnası və asinxron kodlayıcı (koordinator, 2026-12-06) ———
+
+test("ig hissəli: 2-ci hissədə fetch istisna atsa (ECONNRESET) paylaşım ölmür — eyni offset-dən təkrar, yükləmə tamamlanır", async () => {
+  const s = server({ k: 0.3, atir: new Set([`555:${HISSE}`]) });
+  const { r, logs, yukleme, konteyner } = await gonder(s, { dur: 90, mb: 61.4, env: HISSELI });
+  assert.equal(r.ok, true, logs.join("\n"));
+  assert.equal(konteyner, 1);
+  assert.deepEqual(yukleme.slice(0, 3).map(c => Number(c.headers.offset)), [0, HISSE, HISSE], "2-ci hissə eyni offset-dən");
+  assert.equal(yukleme.length, Math.ceil(61400000 / HISSE) + 1);
+  assert.ok(logs.some(l => l.startsWith("instagram: hissə 2/8 düşdü (HTTP 0 ") && l.includes("ECONNRESET") && l.endsWith(`— eyni offset-dən (${HISSE}) təkrar 1/2`)), logs.join("\n"));
+});
+
+test("ig hissəli: ilk hissədə fetch istisnası — hissəli yol tutmadı, tək sorğuya düşür", async () => {
+  const s = server({ k: 0.3, atir: new Set(["555:0"]) });
+  const { r, logs, konteyner, derc } = await gonder(s, { dur: 57.8, mb: 53.8, env: HISSELI });
+  assert.equal(r.ok, true, logs.join("\n"));
+  assert.deepEqual([konteyner, derc], [2, "556"]);
+  assert.ok(logs.some(l => /^instagram: yükləmə yol=hisseli, hissə 1\/7 — tutmadı \(HTTP 0 .*ECONNRESET.*\) → tək sorğu/.test(l)), logs.join("\n"));
+});
+
+test("ig hissəli: hissə 3 dəfə ardıcıl istisna atsa təkrar 2-də dayanır, hissəli yol tutmadı — tək sorğuya düşür", async () => {
+  const s = server({ k: 0.3 });
+  let n = 0;
+  const f = async (url, o) => { if (/ig-api-upload\/v27\.0\/555$/.test(url) && o.headers.offset === String(HISSE)) { n++; throw new Error("The operation was aborted due to timeout"); } return s.f(url, o); };
+  s.dur = 90;
+  const ig = SV.networks({ ...ENV, ...HISSELI, VIDEO_IG_CEHD: "1" }, { ...s.saat, kodla: async () => null }).find(x => x.name === "instagram");
+  const logs = [], x = { id: "fb01".padEnd(16, "0"), title: "Qaçan dovşan", link: "https://8ulduz.az/x", text: "Dovşan.", duration: 90 };
+  const r = await ig.post(x, Buffer.alloc(MB(61.4)), f, l => logs.push(l));
+  assert.equal(r.ok, true, logs.join("\n"));
+  assert.equal(n, 3, "ilk + 2 təkrar, sonra dayanır");
+  assert.ok(logs.some(l => l.includes("təkrar 2/2")) && !logs.some(l => l.includes("təkrar 3/2")), logs.join("\n"));
+  assert.ok(logs.some(l => /^instagram: yükləmə yol=hisseli, hissə 2\/8 — tutmadı \(HTTP 0 .*timeout.*\[bayt: 8388608,8388608,8388608,8388608\]\) → tək sorğu/.test(l)), logs.join("\n"));
+  assert.ok(logs.includes("instagram: yükləmə yol=tek, hissə 1/1 — tam (61400000 bayt)"), logs.join("\n"));
+});
+
+test("ig bitreyt ehtiyatı: kodlayıcı asinxron işləyir — kodlama gedərkən hadisə dövrəsi bağlanmır (paralel Facebook fetch-i)", async () => {
+  let tik = 0;
+  const iv = setInterval(() => tik++, 20);
+  try {
+    const argsOf = (inp, out) => ["-e", `setTimeout(() => require("fs").writeFileSync(${JSON.stringify(out)}, Buffer.alloc(1234)), 400)`];
+    const c = await SV.igKodla(Buffer.alloc(10), 25e6, 90, () => {}, { cmd: process.execPath, argsOf });
+    assert.equal(c?.length, 1234);
+    assert.ok(tik >= 5, `kodlama gedərkən taymer ${tik} dəfə işlədi`);
+  } finally { clearInterval(iv); }
+});
+
+test("ig bitreyt ehtiyatı: kodlayıcının vaxtı bitsə proses öldürülür, null qaytarılır, jurnala bir sətir", async () => {
+  const logs = [];
+  const c = await SV.igKodla(Buffer.alloc(10), 25e6, 90, l => logs.push(l), { cmd: process.execPath, argsOf: () => ["-e", "setTimeout(() => {}, 20000)"], timeoutMs: 200 });
+  assert.equal(c, null);
+  assert.deepEqual(logs, ["instagram: bitreyt ehtiyatı kodlanmadı (0.2 s-də bitmədi)"]);
+  const yox = [];
+  assert.equal(await SV.igKodla(Buffer.alloc(10), 25e6, 90, l => yox.push(l), { cmd: "ffmpeg-yoxdur-8ulduz" }), null);
+  assert.match(yox[0], /^instagram: bitreyt ehtiyatı kodlanmadı \(spawn ffmpeg-yoxdur-8ulduz ENOENT\)$/);
+});
+
+// Dovşan (iş 47679203521, 2026-12-06): hissələr HTTP 200 alırdı, video_status-da bayt sayı əvvəl yox idi — 1–5-ci hissə «keçdi», 6-cıda bayt 0,
+// 2 təkrardan sonra yükləmə «tam» yazıldı, 300 s IN_PROGRESS (bayt 0), bitreyt ehtiyatı işə düşmədi.
+test("ig hissəli: dovşan 47679203521 — bayt sayı bilinmirsə hissə keçmiş sayılmır, «tam» yazılmır, tək sorğuya düşür", async () => {
+  const s = server({ k: 0.3, vsSonra: 99, yigmir: true });
+  const { r, logs, yukleme, konteyner } = await gonder(s, { dur: 90, mb: 61.4, env: HISSELI });
+  assert.equal(r.ok, true, logs.join("\n"));
+  assert.equal(konteyner, 2);
+  assert.deepEqual(yukleme.map(c => [c.url.split("/").pop(), c.headers.offset]), [["555", "0"], ["556", "0"]], "bilinməyən bayt — ilk hissədə tutmadı");
+  assert.ok(logs.some(l => l.startsWith("instagram: yükləmə yol=hisseli, hissə 1/8 — tutmadı (HTTP 200; bytes_transferred ? [bayt: ?]) → tək sorğu")), logs.join("\n"));
+  assert.ok(!logs.some(l => /yol=hisseli.*— tam/.test(l)));
+});
+
+test("ig hissəli: server hissələrə 200 verib baytları yığmırsa (bayt 0) — tutmadı, tək sorğu; emaldan sonra bayt 0 olsa ehtiyat işə düşür", async () => {
+  const s = server({ k: 0.3, yigmir: true });
+  const a = await gonder(s, { dur: 90, mb: 61.4, env: HISSELI });
+  assert.equal(a.r.ok, true, a.logs.join("\n"));
+  assert.ok(a.logs.some(l => l.startsWith("instagram: yükləmə yol=hisseli, hissə 1/8 — tutmadı (HTTP 200; bytes_transferred 0 (in_progress) [bayt: 0])")), a.logs.join("\n"));
+  // Tək sorğu «HTTP 200», amma konteyner heç bitmir və bayt 0: bu, yükləmə xətasıdır — bitreyt ehtiyatı.
+  const s2 = server({ k: 0.3, donmus: true });
+  const kicik = Buffer.alloc(MB(22.5));
+  const f2 = async (url, o) => {
+    const m = url.match(/ig-api-upload\/v27\.0\/(\d+)$/);
+    if (m && m[1] === "555") { s2.calls.push({ url, headers: o.headers, bytes: o.body.length }); return { ok: true, status: 200, json: async () => ({ success: true }) }; }
+    const cv = await s2.f(url, o);
+    if (m) s2.kont[m[1]].bitir = 0;   // ehtiyat konteyneri: yükləmədən sonra emal bitir
+    return cv;
+  };
+  s2.dur = 90;
+  const ig = SV.networks({ ...ENV, VIDEO_IG_CEHD: "1" }, { ...s2.saat, kodla: async () => kicik }).find(x => x.name === "instagram");
+  const logs = [], x = { id: "fb01".padEnd(16, "0"), title: "Qaçan dovşan", link: "https://8ulduz.az/x", text: "Dovşan.", duration: 90 };
+  const r = await ig.post(x, Buffer.alloc(MB(61.4)), f2, l => logs.push(l));
+  assert.ok(logs.includes("instagram: yükləmə yol=tek, hissə 1/1 — tam (61400000 bayt)"), logs.join("\n"));
+  assert.ok(logs.some(l => l.startsWith("instagram: bitreyt ehtiyatı — 61.4 MB → 22.5 MB")), logs.join("\n"));
+  assert.equal(r.ok, true, logs.join("\n"));
+});
+
+// ——— Dovşanın real cavabları, tez aşkar və büdcə (koordinator, 2026-12-06, #724) ———
+
+test("ig hissəli (real cavab): 1–5-ci hissə keçir, 6-cıda bayt 0, iki təkrar da HTTP 200 / 0 — «tam» yazılmır, tək sorğuya düşür", async () => {
+  const s = server({ k: 0.3, sifirla: 5 * HISSE });
+  const { r, logs, yukleme, konteyner } = await gonder(s, { dur: 90, mb: 61.4, env: HISSELI });
+  assert.equal(r.ok, true, logs.join("\n"));
+  assert.equal(konteyner, 2);
+  const iz5 = [1, 2, 3, 4, 5].map(k => k * HISSE).join(",");
+  assert.deepEqual(yukleme.filter(c => c.url.endsWith("/555")).map(c => Number(c.headers.offset)), [0, 1, 2, 3, 4, 5, 5, 5].map(k => k * HISSE));
+  assert.ok(logs.includes(`instagram: hissə 6/8 düşdü (HTTP 200; bytes_transferred 0 (in_progress) [bayt: ${iz5},0]) — eyni offset-dən (${5 * HISSE}) təkrar 1/2`), logs.join("\n"));
+  assert.ok(logs.includes(`instagram: yükləmə yol=hisseli, hissə 6/8 — tutmadı (HTTP 200; bytes_transferred 0 (in_progress) [bayt: ${iz5},0,0,0]) → tək sorğu (yeni konteynerlə)`), logs.join("\n"));
+  assert.ok(!logs.some(l => /yol=hisseli.*— tam/.test(l)), "təkrar bitəndən sonra HTTP 200 uğur sayılmır");
+  assert.ok(logs.includes("instagram: yükləmə yol=tek, hissə 1/1 — tam (61400000 bayt)"));
+});
+
+// Tək sorğu «HTTP 200 success» alır, amma server faylı yığmır (bytes_transferred 0) — saxta f bu konteynerlərin yükləməsini serverə ötürmür.
+const yigmayan = (s, idler, { xetaFaza = false } = {}) => async (url, o) => {
+  const m = url.match(/ig-api-upload\/v27\.0\/(\d+)$/), st = url.match(/\/(\d+)\?fields=video_status&/);
+  if (m && idler.has(m[1])) { s.calls.push({ url, t: s.t, headers: o.headers, bytes: o.body.length }); return { ok: true, status: 200, json: async () => ({ success: true, message: "Upload successful." }) }; }
+  if (st && idler.has(st[1]) && xetaFaza) return { ok: true, status: 200, json: async () => ({ video_status: { uploading_phase: { status: "error", bytes_transferred: 0, errors: [{ code: 1363008, message: "OIL Error[FILE_DELETED: 7]: File deleted" }] } } }) };
+  return s.f(url, o);
+};
+
+test("ig tez aşkar: yükləmədən 40 s sonra bytes_transferred 0 — emal 300 s gözlənmir", async () => {
+  const s = server({ k: 0.3 });
+  s.dur = 57.8;
+  const ig = SV.networks({ ...ENV, VIDEO_IG_CEHD: "1" }, { ...s.saat, kodla: async () => { throw new Error("ehtiyat gözlənilmirdi"); } }).find(x => x.name === "instagram");
+  const logs = [], x = { id: "fb01".padEnd(16, "0"), title: "Qaçan dovşan", link: "https://8ulduz.az/x", text: "Dovşan.", duration: 57.8 };
+  const r = await ig.post(x, Buffer.alloc(MB(20)), yigmayan(s, new Set(["555"])), l => logs.push(l));
+  assert.equal(r.ok, false);
+  assert.ok(s.t >= 40000 && s.t <= 50000, `dayanma ${s.t / 1000} s-də (300 s yox)`);
+  assert.ok(logs.some(l => l.startsWith("instagram: konteyner 555 (tez aşkar: 40 s sonra bytes_transferred 0)")), logs.join("\n"));
+  assert.match(r.error, /^yükləmə \(1 cəhd\): HTTP 200; 40 s sonra bytes_transferred 0$/);
+});
+
+test("ig tez aşkar: emal gözləməsində uploading_phase «error» (FILE_DELETED) — dərhal dayanır", async () => {
+  const s = server({ k: 0.3 });
+  s.dur = 57.8;
+  const ig = SV.networks({ ...ENV, VIDEO_IG_CEHD: "1" }, { ...s.saat, kodla: async () => null }).find(x => x.name === "instagram");
+  const logs = [], x = { id: "fb01".padEnd(16, "0"), title: "Qaçan dovşan", link: "https://8ulduz.az/x", text: "Dovşan.", duration: 57.8 };
+  const r = await ig.post(x, Buffer.alloc(MB(20)), yigmayan(s, new Set(["555"]), { xetaFaza: true }), l => logs.push(l));
+  assert.equal(r.ok, false);
+  assert.ok(s.t <= 50000, `dayanma ${s.t / 1000} s-də`);
+  assert.match(r.error, /uploading_phase error .*FILE_DELETED/);
+});
+
+test("ig büdcə: dovşan (61,4 MB, 90 s) — hissəli FILE_DELETED, tək sorğu FILE_DELETED → ehtiyat 600 s-ə sığır və dərc olunur", async () => {
+  const s = server({ k: 0.3, silinir: new Set(["555", "556"]) });
+  const kicik = Buffer.alloc(MB(22.5));
+  const { r, logs, konteyner, derc, kodlaCagir } = await gonder(s, { dur: 90, mb: 61.4, env: HISSELI, kodla: async () => kicik });
+  assert.equal(r.ok, true, logs.join("\n"));
+  assert.deepEqual([konteyner, derc, kodlaCagir.length], [3, "557", 1]);
+  assert.ok(s.t < 600000, `iş ${s.t / 1000} s`);
+  const i = k => logs.findIndex(l => l.startsWith(k));
+  const sira = [i("instagram: yükləmə yol=hisseli, hissə 1/8 — tutmadı"), i("instagram: yükləmə yol=tek, hissə 1/1 — HTTP 400"), i("instagram: yükləmə xətası ("), i("instagram: bitreyt ehtiyatı — 61.4 MB → 22.5 MB")];
+  assert.ok(sira.every((v, k) => v >= 0 && (k === 0 || v > sira[k - 1])), `ardıcıllıq: ${sira}\n${logs.join("\n")}`);
+});
+
+test("ig büdcə: dovşan — hissəli bayt 0, tək sorğu HTTP 200 / bayt 0 (tez aşkar) → ehtiyat 600 s-ə sığır və dərc olunur", async () => {
+  const s = server({ k: 0.3, sifirla: 0 });
+  const kicik = Buffer.alloc(MB(22.5));
+  s.dur = 90;
+  const kod = [];
+  const ig = SV.networks({ ...ENV, ...HISSELI }, { ...s.saat, kodla: async v => { kod.push(v.length); return kicik; } }).find(x => x.name === "instagram");
+  const logs = [], x = { id: "fb01".padEnd(16, "0"), title: "Qaçan dovşan", link: "https://8ulduz.az/x", text: "Dovşan.", duration: 90 };
+  const r = await ig.post(x, Buffer.alloc(MB(61.4)), yigmayan(s, new Set(["556"])), l => logs.push(l));
+  assert.equal(r.ok, true, logs.join("\n"));
+  assert.deepEqual(kod, [61400000]);
+  assert.ok(s.t < 600000, `iş ${s.t / 1000} s`);
+  assert.ok(logs.some(l => l.startsWith("instagram: yükləmə yol=hisseli, hissə 1/8 — tutmadı (HTTP 200; bytes_transferred 0")), logs.join("\n"));
+  assert.ok(logs.some(l => l.startsWith("instagram: yükləmə xətası (HTTP 200; 40 s sonra bytes_transferred 0)")), logs.join("\n"));
+  assert.ok(logs.some(l => l.startsWith("instagram: bitreyt ehtiyatı — 61.4 MB → 22.5 MB")), logs.join("\n"));
+});
+
+test("ig hissəli: susmaya görə sönükdür — VIDEO_IG_HISSELI verilməyibsə tək sorğu", async () => {
+  const s = server({ k: 0.3 });
+  const { r, yukleme } = await gonder(s, { dur: 90, mb: 61.4, env: { VIDEO_IG_HISSELI: undefined } });
+  assert.equal(r.ok, true);
+  assert.deepEqual(yukleme.map(c => [c.headers.offset, c.bytes]), [["0", 61400000]]);
 });
