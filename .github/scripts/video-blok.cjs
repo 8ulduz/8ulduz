@@ -7,6 +7,8 @@
 //         iz      — bu hadisə izinə (iz: { ad, b }, sosial-video hadiseIzi) və ya başlığa (soz — söz kökləri) uyğun video 24 saat getmir
 //         fasile  — heç bir video getmir (60 dəqiqə)
 //         tam     — heç bir video getmir; bitir: null — yalnız əl ilə açılır (paylasim-nezaret.yml, ac=true)
+//         kino    — kino videosu (video-kino.cjs) bu şəbəkədə (sebeke: facebook, instagram, youtube, tiktok) getmir — hüquq xəbərdarlığı
+//                   (koordinator, 2026-12-06); bitir: null — yalnız sahibin qərarı ilə açılır
 //   bitir — Unix saniyə; keçmiş bloklar nəzərə alınmır.
 // Önizləmə (VIDEO_PAYLAS=0) bloklara baxmır. Fayl oxunmasa (GitHub cavab vermədi) paylaşım bloksuz davam edir, jurnalda xəbərdarlıq qalır.
 "use strict";
@@ -42,6 +44,11 @@ function umumiBlok(d, now = Date.now()) {
   if (!b) return "";
   const nece = b.bitir == null ? "əl ilə açılana qədər" : `${Math.max(1, Math.ceil((Number(b.bitir) - now / 1000) / 60))} dəqiqə`;
   return `nəzarətçi paylaşımı dayandırıb (${b.tip === "tam" ? "tam" : "fasilə"}, ${nece}): ${String(b.sebeb || "").slice(0, 200)}`;
+}
+// Kino bu şəbəkədə dayandırılıbmı → səbəb və ya "" (video-kino.cjs; paylaşımda hər şəbəkə üçün ayrıca).
+function kinoBlok(d, sebeke, now = Date.now()) {
+  const b = aktiv(d, now).find(x => x.tip === "kino" && x.sebeke === sebeke);
+  return b ? `nəzarətçi: kino ${sebeke}-da dayandırılıb — ${String(b.sebeb || "").slice(0, 160)}` : "";
 }
 // Bu video bloklanıbmı → səbəb və ya "". x: namizəd (tur, title); o.tr — Türkiyə videosudur; o.iz — hadiseIzi(x); o.basliqJ — başlıq həddi.
 function blokSebebi(x, d, now = Date.now(), { tr = false, iz = null, basliqJ = 0.8 } = {}) {
@@ -100,5 +107,5 @@ async function yaz(env, d, sha, mesaj, f = globalThis.fetch) {
   await req(`/contents/${FAYL}`, "PUT", { message: mesaj, content, branch: BUDAQ, ...(sha ? { sha } : {}) });
 }
 
-module.exports = { BUDAQ, FAYL, bakuGun, bakuGunSonu, bos, normal, aktiv, izEyni, sozler, jaccard, umumiBlok, blokSebebi, oxuXam, oxu, oxuTez, yaz,
+module.exports = { BUDAQ, FAYL, bakuGun, bakuGunSonu, bos, normal, aktiv, izEyni, sozler, jaccard, umumiBlok, blokSebebi, kinoBlok, oxuXam, oxu, oxuTez, yaz,
   _sifirla: () => { yaddas = null; } };

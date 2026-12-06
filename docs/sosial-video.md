@@ -630,6 +630,98 @@ Xəbərdarlıq jurnalda `::warning::` kimi, xülasədə cədvəldə görünür. 
 - FB açarı olmasa da Telegram oxunur. Instagram hesabları üçün açar lazımdır.
 - Ölçü (2026-11-29): kanal səhifəsindəki 6 videodan 2-si birbaşa mp4 verdi (4,7 MB endirildi).
 
+## Köhnə Azərbaycan kinosu (sahib, 2026-12-06)
+
+Sahib: «keçmiş Azərbaycan kinolarından maraqlı kadrlar olan gündə 1-2 klip hazırlanıb verilsin. daima». Modul: `.github/scripts/video-kino.cjs`, siyahı: `.github/video-kino.json`, testlər: `tests/video-kino.test.cjs`.
+
+**Canlı paylaşım bağlıdır.** Sahib iki canlı nümunəni (paylas=false) görüb bəyənənə qədər kino heç yerə getmir. Avtomatik seçim, `paylas()` və iş axınının «Paylaş» addımı, həmçinin TikTok və YouTube çıxışı `KINO_VIDEO=1` gözləyir. Önizləmə: `VIDEO_TUR=kino`, «Paylaş» söndürülü.
+
+### Mənbə: film saytları
+
+Sahib və koordinator (2026-12-06): mənbə filmi öz serverində saxlayan saytlardır. Instagram kino üçün mənbə deyil. X-də köhnə film klipi paylaşan aktiv hesab tapılmadı (@AzerbaijanRetro — musiqi, @Filmaccc — səsli şərhli montaj, studiyanın hesabı 2023-dən susur).
+
+Meyar hər sayt üçün eynidir: fayl açıq gəlir (mp4 və ya HLS), DRM, giriş və CAPTCHA yoxdur, imza və ya token hesablanmır — ünvanı saytın özü verir. YouTube və Instagram pleyeri yoxdur.
+
+Ölçü (iş 47641999418, GitHub Actions-dan ilk 30 s):
+
+| Sayt | Fayl | Actions-dan | Keyfiyyət | Yad loqo |
+|---|---|---|---|---|
+| rutube.ru | açarsız API → imzalı m3u8 (HLS) | yükləndi | 360–1080p | yükləyəndən asılı (VOSTOK TV künc loqosu) |
+| ok.ru (kino-ussr.ru kataloqu) | pleyerin `data-options` → HLS, IP-yə bağlı | yükləndi | 360–480p | «Культура» künc loqosu |
+| archive.org | birbaşa mp4 | yükləndi | 480p | yox |
+| my.mail.ru | meta + kuki → mp4 | yükləndi | 240p (zəif, işlənmir) | yox |
+| dailymotion.com | HLS | açılmadı | — | — |
+
+- `menbeler`: film → fayllar (`rutube` video nömrəsi, `ok` video nömrəsi, `archive` element/fayl), sıra ilə. Açılmayan fayldan növbətiyə keçir.
+- Rutube HLS-dən ≤ 720p variant götürülür (`hlsSec`). OK.ru ünvanı sorğunun IP-sinə bağlıdır və vaxtı keçir: ünvan və yükləmə eyni işdədir.
+
+Nüsxə şərtləri (koordinator, 2026-12-06):
+
+- **Səs azərbaycancadır.** Rutube və OK-dakı nüsxələrin çoxu rusca dublyajdır. Whisper pəncərənin dilini tanıyır (`video_yazi.py` `dil`, `dil_p`): `az` keçir; `tr` əminlik 0,85-dən azdırsa az sayılır (Whisper ikisini qarışdırır); rus və başqa dil — nüsxə atılır, həmin filmin növbəti nüsxəsi yoxlanır (`dilHokmu`). Nəticə `state.kd`-də (60 gün) və siyahıda nüsxənin `dil` sahəsindədir.
+- **Keyfiyyət ən az 480p-dir** (`KINO_MIN_H`). Hündürlük ffprobe ilə oxunur, aşağısı atılır.
+- **Sıra:** loqosuz (`loqo: false`), sonra bilinməyən, sonra loqolu; içində yüksək keyfiyyət öndədir (`nusxeler`).
+- **Yad künc loqosu** (VOSTOK TV, «Культура» və s.) mənbə loqosu qaydası ilə örtülür: `ortukluSec` mənbə klipində tapır, montaj silir, son qapı (`video-ortuk.cjs yoxla`) yoxlayır. Örtülə bilmirsə klip getmir.
+- **Loqonun yeri məlumdursa** (siyahıda nüsxənin `qutu` sahəsi, `[x0, y0, x1, y1]`, yalnız küncdə və kiçik) o qutu (`loqo_ortuk`) montajın örtük addımına (`ortukluSec`) tapmanın qutuları ilə birlikdə verilir: eyni qərar (`qerar`), eyni təmizləmə və yoxlamalar. Öz bulanıq yamağımız da yoxlandı (iş 47648814292): tapma yamağın özünü «nişan: logo» kimi tutdu. Səbəb: iş 47644906764-də Qaraca qızın Azərbaycanfilm nişanını ümumi tapma bir kadrda gördü, yaxın kadrlarda görmədi — klip getmədi.
+- **Dil hökmü üçün ən az 20 söz** (`DIL_MIN_SOZ`): az danışıqlı pəncərə nüsxəni atmır.
+- Önizləmədə film seçmək: `xeber` girişinə filmin adı və ya nüsxə (`rutube:<nömrə>`) yazılır.
+
+### Səhnə seçimi
+
+- Saytda film bütövdür, səhnəni özümüz seçirik. Filmin içindən 200 s-lik pəncərə yüklənir (`PENCERE_S`, `-c copy`). Başda 3, sonda 5 dəqiqə titrə görə atlanır.
+- Whisper pəncərənin danışığını yazır. Gemini (yalnız mətn, `sahneSec`) bir sorğuda ən çox 3 bütöv səhnə namizədi verir (yaxşıdan pisə): dialoq və ya mahnı əvvəlindən sonuna, ≥ 20 s, 30–90 s üstündür, ≤ 176 s. Sərhədi keçən ilk namizəd götürülür; qısa namizəd atılır və növbətisi yoxlanır. Hamısı qısadırsa namizəd fasiləsiz dialoqun qonşu sətirləri ilə (fasilə ≤ 3 s) 30 s-ə qədər böyüdülür (`sahneGenislet`); bütövlüyü mətn sorğusu kadrlarla yoxlayır. Mətn sorğusu başlıqda və mətndə «Azərbaycan» sözünü və studiyanın adını yazmır: istinad ayrıca əlavə olunur, mətn isə xarici mənbə qaydasından keçir. Siyasi, müharibə və qan səhnəsi seçilmir.
+- Sərhəd danışıq hissəsinin kənarındadır: başdan 0,5 s əvvəl, sondan 1 s sonra, qonşu hissəyə girmədən (`sahneSerhed`). Səhnə dəqiq kəsilir (`sahneKes`, yenidən kodlanır).
+- Hər pəncərə bir dəfə yoxlanır (`state.kp`, 400 gün). Eyni səhnə təkrar gəlmir. Filmin pəncərələri bitəndə film siyahıdan düşür.
+- Bir dövrədə Gemini-yə ən çox 4 sorğu gedir: iki cəhd (səhnə seçimi + mətn).
+- Önizləmə (`xeber` = filmin adı və ya `sayt:nömrə`): yalnız o film (və ya o nüsxə) yoxlanır; pəncərədə uyğun səhnə yoxdursa, həmin filmin növbəti pəncərəsi götürülür.
+
+### Film və istinad
+
+- İstinad: `Film: "Ad" (il), rejissor …`. Studiyanın adı yazılmır (koordinator, 2026-12-06): «Azərbaycanfilm» sözü qırmızı xətt 2-nin xarici mənbə qaydasına düşür, qayda dəyişmir. Gemini-nin mətni və ya altyazısı «Azərbaycan» sözünə görə qaydaya düşsə, səhnə atılır və növbəti səhnə seçilir. Videoda iki sətirdir (film; rejissor), `VIDEO_MENBE`-dən asılı deyil. Paylaşım mətninin sonunda da yazılır.
+- Rejissor və studiya `video-kino.json` `filmler`-dən gəlir: Wikidata-dan, 316 film. Siyahıda olmayan film işləmə zamanı Wikidata-da axtarılır və `state.kk`-da saxlanılır.
+- Rejissoru bilinməyən film getmir. Studiyası bilinməyən filmdə studiya yazılmır, uydurulmur.
+
+### Qapılar
+
+- Qadağan filmlər (`qadagan`) getmir, Wikidata janrı müharibə və ya təbliğat olan film də getmir.
+- «Bizim Cəbiş müəllim»dən yalnız yumorlu səhnə gedir (`yalniz_yumor`).
+- Gemini siyasi, müharibə və ya döyüş səhnəsini rədd edir.
+- Səhnə bütövdür, kəsilmir:
+  - uzunluq 20–176 s-dir, 30–90 s üstündür;
+  - danışıq səhnənin sonunda cümlənin ortasında kəsilirsə klip getmir;
+  - Gemini səhnəni yarımçıq sayırsa da getmir.
+- Səs filmin özünündür, Babək oxumur (`video_qrup.py`: `tur == "kino"`). Ekran altyazısı yoxdur (sahib, 2026-12-06). Whisper-in yazısı yalnız səhnəni seçmək üçündür. Azərbaycanca səsli nüsxə öndədir; yoxdursa (rus dublyajı) film öz səsi ilə gedir.
+- Başlıq ekranda ən çox 2 sətirdir və feillə bitir. Başlıqda və mətndə janr və qiymətləndirmə sözü, lüğətdə olmayan söz olmur.
+- Başlığa və mətnə eyni qaydalar tətbiq olunur: qan sözü, xarici mənbə qaydası (qırmızı xətt 2), müxalifət, qumar, media qaydası.
+- Kadr yoxlayıcısı (ayrıca Gemini sorğusu) başlığı və mətnin hər cümləsini öz kadrları ilə yoxlayır:
+  - kadrda görünməyən cümlə silinir;
+  - başlıq təsdiqlənməsə, təsdiqlənmiş cümlədən qurulur;
+  - sorğu alınmasa, mətn getmir, yalnız başlıq və film istinadı qalır.
+- Kadrlar yoxlanır: qan, çılpaqlıq, uşağa zorakılıq (`VQ.kadrHokmu`). Kadr yoxlanmayıbsa klip getmir. Bu növə aid olmayan qaydalar:
+  - film kadrı qaydası («yayim»): növün özü filmdir;
+  - azyaşlı zərərçəkənin və ya şübhəlinin üzü («usaq», Media haqqında Qanun 15.1.5): bu qayda real hadisəyə aiddir, uşaq aktyorun filmdəki rolu real hadisə deyil.
+- Yad loqo və su nişanı yad örtük qapısı ilə örtülür (`ortukluSec`). Örtülməyən klip getmir.
+
+### Tezlik, sıra və təkrar
+
+- Gündə 2 (`KINO_GUNDE`), ara 360 dəqiqə (`KINO_ARA_MIN`).
+- Facebook sırası: sahib → Azərbaycan hadisəsi → kino → qalanı. Seçimdə kino sahibin növbəsindən sonra, dünya/X-dən əvvəl gəlir. Facebook arası güclü növün arası kimidir.
+- YouTube: yalnız ≤ 60 s (sahibin seçimi deyil). TikTok: gedir.
+- Təkrar yoxdur:
+  - gedən klip 400 gün yadda qalır (`kv`);
+  - rədd olunan 60 gün (`kx`);
+  - eyni film 14 gündə bir dəfə (`kf`).
+
+### Platforma xəbərdarlığında avtomatik dayanma
+
+- Nəzarətçi (`paylasim-nezaret.cjs` `kinoPozuntular`) kino postlarını istinad sətrindən tanıyır.
+- Oxuduğu siqnallar:
+  - Instagram `copyright_check_information.matches_found` (Rights Manager);
+  - Facebook `video_status`;
+  - YouTube `uploadStatus` rejected və ya ölkələrdə blok (Content ID).
+- Siqnal gələndə kino yalnız həmin şəbəkədə dayanır (`video-blok.cjs` «kino» bloku, `bitir: null`) və «[nəzarətçi]» issue açılır. Bloku yalnız sahibin qərarı açır (`ac=true`).
+- YouTube-un öz avtomatik dayanması da kinoya aiddir (`DUR_NOV`).
+- TikTok oxunmur: onun silməsi API-dən görünmür. Əl ilə söndürmək: `KINO_FACEBOOK=0`, `KINO_INSTAGRAM=0`.
+
 ## Klip başlığın dediyini göstərməlidir; futbolda bütün qollar (sahib, 2026-11-29)
 
 Sahib: «qarabağ 5 oyun sonra qələbə qazandı videosunda sumqayıtın qolu göstərilir. Məntiqsizdir axı». Sonra: «tapılmasa, başlıq klipin göstərdiyinə uyğunlaşdırılır … — bunu etmək olmaz! futbolda nəticə haqqında videolarda bütün qollar verilsin». Və: «OLMAZ — tapşırmışam axı yalnız real görüntülər olsun». Hal: iş 46283197337 — 4:2, klip Bizim.Media-nın tək faylı (11,6 s), kadrda «Sumqayıt»ın qolu.

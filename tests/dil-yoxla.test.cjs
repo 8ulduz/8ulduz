@@ -891,3 +891,12 @@ test("müraciət: «Ms. Rachel» stays as written — Ms./Mrs./Miss mean xanım,
   // 4) Göstəriş də bunu deyir (qapı göstərişə güvənmir).
   assert.match(read(".github/dil/az/gosteris.txt"), /«Ms\. Rachel» \(«Mister Rachel» yox\)/);
 });
+
+test("dil: a bare verb root is the imperative and a word («Otur, qızım, otur.», «Dur!») — dotless spellings and Turkish words still stop", () => {
+  // İş 47651025240 (kino altyazısı): «otur» lüğətdə yalnız fel kökü idi, «ötür»ün nöqtəsiz yazılışı sayılırdı.
+  for (const t of ["Otur, qızım, otur.", "Dur!", "Sən get, mən bu saat qayıdıram."]) assert.equal(DY.yaziYoxla(t, {}).kecir, true, t);
+  assert.ok(DY.taniyir(L, "otur") && DY.taniyir(L, "dur"));
+  assert.match(DY.yaziYoxla("Onun heyatini dəyişdi.", {}).sebeb, /heyatini/);
+  assert.match(DY.yaziYoxla("Bu gün yükselen qiymətlər.", {}).sebeb, /türkcə/);
+  assert.match(DY.yaziYoxla("Istanbulun küçələri.", {}).sebeb, /Istanbulun/);
+});

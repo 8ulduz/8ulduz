@@ -304,6 +304,7 @@ jobs:
             .github/scripts/social.cjs
             .github/scripts/topics.cjs
             .github/scripts/sosial-video.cjs
+            .github/scripts/video-kino.cjs
             .github/scripts/video-blok.cjs
             .github/scripts/az-movzu.cjs
             .github/scripts/paylasim-nezaret.cjs

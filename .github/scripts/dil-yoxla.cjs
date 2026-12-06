@@ -242,7 +242,9 @@ function noqteli(L, w, addir = false) {
 
 // Sözün tanınması: lüğət + şəkilçi, arxiv; tireli sözün hər hissəsi; apostrofdan əvvəlki hissə.
 function taniyir(L, w) {
-  if (L.korpus.has(w) || duzelir(L, w, "ad")) return true;
+  // Felin çılpaq kökü əmr formasıdır («Otur!», «Dur!»): iş 47651025240 — kino altyazısında «Otur, qızım, otur.» «ötür»ün nöqtəsiz
+  // yazılışı sayıldı, çünki «otur» lüğətdə yalnız fel kökü kimi var (az.dic otur/V3), ad kimi yox.
+  if (L.korpus.has(w) || L.fel.has(w) || duzelir(L, w, "ad")) return true;
   if (w.includes("-")) return w.split("-").every(p => p.length < 2 || /^\d+$/.test(p) || L.korpus.has(p) || duzelir(L, p, "ad"));
   if (w.includes("'")) return taniyir(L, w.replace(/'.*/, ""));
   // «-arası» mürəkkəb sözləri: qadınlararası, ölkələrarası, şəhərlərarası.
