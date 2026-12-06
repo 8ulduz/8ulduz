@@ -723,3 +723,19 @@ test("kanal: foreign speech in the reel — the transcript segments go into the 
   assert.ok(!y2 || !y2.tercume, "yarımçıq tərcümə ilə video yoxdur");
   assert.ok(l2.some(s => /tərcümə danışığın 50%-ni əhatə edir/.test(s)), l2.join(" | "));
 });
+
+// C1 (koordinator, 2026-12-06): @milli.az.resmi və @publika.az_ Business Discovery-də «Invalid user id (#110)» verirdi — Instagram-da hər iki
+// profil «əlçatan deyil» (hesab yoxdur; saytlar hələ ona keçid verir). Hər dövrədə boş çağırış Business Discovery həddini yeyirdi («#4
+// Application request limit reached» da jurnalda idi). Söndürülür; təsdiqlənməmiş ad (yeni mənbə) əlavə olunmur, Telegram kanalları qalır.
+test("kanal sources: the two dead Instagram accounts (Invalid user id #110) are switched off with the reason; their Telegram channels stay", () => {
+  const l = JSON.stringify(K.menbeler());
+  assert.ok(!l.includes("milli.az.resmi") && !l.includes("publika.az_"), "ölü hesablar oxunmur");
+  assert.ok(l.includes("\"publika_az1\"") && l.includes("\"milli_az\""), "Telegram kanalları qalır");
+  const fayl = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", ".github", "video-kanal.json"), "utf8"));
+  for (const h of ["milli.az.resmi", "publika.az_"]) {
+    const m = JSON.stringify(fayl).match(new RegExp(`\{[^{}]*"hesab":"${h.replace(/\./g, "\.")}"[^{}]*\}`))?.[0] || "";
+    assert.match(m, /"aktiv":false/, h);
+    assert.match(m, /Invalid user id \(#110\)/, h);
+  }
+  assert.ok(!/"hesab":"(publikaaz|milli\.az)"/.test(JSON.stringify(fayl)), "təsdiqlənməmiş yeni ad əlavə olunmayıb");
+});
