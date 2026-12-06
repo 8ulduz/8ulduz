@@ -271,6 +271,12 @@ Sahib: «paşinyan ikinci dəfədir verilir… bezdirdin məni». Eyni hadisə �
 - **Təsir (8 günün real postları).** Videodan sonra ikinci video: Facebook-da 4, Instagram-da 9 (172 və 209 videodan). Şəkilli postdan sonra gələn video indi də gedir (hərfi qaydada Facebook-da 19, Instagram-da 9 video kəsilərdi). İkinci şəkilli post (videodan və ya şəkilli postdan sonra): Facebook-da 64 (418-dən), Instagram-da 20 (129-dan). «Sabah»–«Barselona» oyunu haqqında Instagram-da 8 şəkilli post getmişdi: 24 saatda 7-dən 1-i qalır, ertəsi gün azarkeşin ölümü (gerçək yeni inkişaf) yeni post olur.
 - **Test:** `tests/hadise-butun-yollar.test.cjs` (üç Paşinyan postu, fərqli Putin görüşləri, ad formaları, yanlış birləşmələr, bir şəkilli post + bir video, «Sabah»–«Barselona» 8 → 1, `social.cjs`-in platforma yoxlaması).
 
+- **Eyni şəbəkədə eyni və ya oxşar başlıq** (koordinator, 2026-12-06; nəzarətçinin issue-ları #675, #679, #681).
+  - Səbəb: üç təkrarın üçünü də `social.yml`-in link postu göndərib, kart yox. `social.cjs` platforma yoxlamasını `eyniBasliq: false` ilə çağırırdı. Ona görə eyni başlıqlı post eyni şəbəkədə də ötürülürdü: #679-da reel getmişdi, 28 dəqiqə sonra eyni başlıqlı link postu da getdi. Oxşar başlıq isə heç yoxlanmırdı: #681-də «… - Xəbərdarlıq» (0,83, 49 dəq sonra), #675-də «TƏBİB: …» / «… - TƏBİB» (1,00, 460 dəq sonra).
+  - Düzəliş (`video-tekrar.cjs` `platformaTekrar`, `net` seçimi): eyni şəbəkədə eyni başlıq — video olsun, post olsun — təkrardır. Oxşar başlıq da təkrardır; ölçü nəzarətçinin ölçüsüdür: söz köklərinin Jaccard-ı ≥ 0,8, hər başlıqda ən az 3 kök. Başqa şəbəkədəki eyni başlıq təkrar sayılmır, çünki eyni xəbər Instagram-a da gedib.
+  - Hansı yollar: `social.cjs` şəbəkənin adını verir, `son-deqiqe.cjs` kartı üçün `facebook`. Video yolu dəyişmir.
+  - Test: `tests/fb-tekrar.test.cjs`.
+
 ## Paylaşım nəzarətçisi: hesablara çıxanı platformanın özündən yoxla (koordinator, 2026-12-02)
 
 Sahib soruşdu: «Bu fərqli fərqli səhvlər nə vaxt bitəcək?» 2 dekabrda ardıcıl üç fərqli qüsur hesablara çıxdı: yarım kadr, eyni hadisədən iki video (Sarıyer gəmisi), dörd eyni hava videosu. Ortaq kök: kod yoxlanırdı, hesablara çıxan nəticəni heç kim yoxlamırdı.
