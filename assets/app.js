@@ -677,10 +677,6 @@ function tixArea() {
   if (konum && (S.tixArea === "konum" || !S.tixUser)) return konum;
   return TRAFFIC_AREAS.find(a => a.id === S.tixArea) || TRAFFIC_AREAS[0];
 }
-function wazeSrc(a) { return `https://embed.waze.com/iframe?zoom=${a.zoom}&lat=${a.lat}&lon=${a.lon}`; }
-function wazeLive(a) { return `https://www.waze.com/live-map?ll=${a.lat},${a.lon}&zoom=${a.zoom}`; }
-function wazeApp(a) { return `https://www.waze.com/ul?ll=${a.lat}%2C${a.lon}&zoom=${a.zoom}`; }
-function yandexSrc(a) { return `https://yandex.com/map-widget/v1/?ll=${a.lon}%2C${a.lat}&z=${a.zoom}&l=map%2Ctrf&lang=en_US`; }
 function bakuClock(date = new Date()) {
   const b = new Date(date.getTime() + 4 * HOUR);
   return { wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][b.getUTCDay()], hour: b.getUTCHours() };
@@ -952,8 +948,9 @@ async function loadNews(force = false) {
 
 // İlk ekran (data/first.json): baş səhifə və bölmə, azərbaycanca.
 const firstScreen = () => route().name === "home" && !S.q && S.lang === "az";
-// Bölmə keçidi: tam lenti (223 KB) gözləmək telefonda 3–6 s idi.
-const partialOk = () => firstScreen() || route().name === "section" && S.lang === "az";
+// Bölmə keçidi: tam lenti (223 KB) gözləmək telefonda 3–6 s idi. Tıxac da (sahib 2026-12-06, telefon: «bu tıxacı basanda oldu»): xəritə
+// və ölçü lent istəmir, amma qismən lentdə səhifə əvəzinə ana səhifənin skeleti tam lentə qədər (4×-də 1,6–2,1 s) qalırdı.
+const partialOk = () => firstScreen() || /^(section|traffic)$/.test(route().name) && S.lang === "az";
 // İlk çəkiliş slayder şəklini gözləyir (LCP), ən çox 1,5 s.
 function heroPainted() {
   const im = route().name === "home" && $("#view .pre-skel[data-prerender] .hero-main img[src]");
@@ -1437,13 +1434,15 @@ function shell() {
     const r = route(), kept = S.keepClub || r.name === "team" || (S.prevRoute?.name === "team" && r.name === "section" && r.slug === S.clubSlug);
     S.prevRoute = r;
     S.langOpen = false; S.keepClub = false; S.shown = PAGE; S.lateDone = 0; S.svcOpen = false; if (!kept) { S.club = null; S.sportTab = null; S.clubUrl = ""; }
-    S.renderPending = false; S.pendingNew = 0; syncNewPill(); syncQuery(); render(); window.scrollTo(0, 0); $("#view")?.focus({ preventScroll: true });
+    // Geri düyməsi ilə saxlanmış ana səhifəyə qayıdanda oxucu qaldığı yerə düşür (sahib 2026-12-06: «geri də çox çətin qayıdır»); brauzerin
+    // öz bərpası scrollTo(0, 0) ilə yarışırdı və Tıxacdan qayıdan oxucu bəzən ən yuxarıda qalırdı. Keçid (Əsas düyməsi) yenə yuxarıdan.
+    S.renderPending = false; S.pendingNew = 0; syncNewPill(); syncQuery(); render(); window.scrollTo(0, S.pop && S.keptY || 0); S.pop = S.keptY = 0; $("#view")?.focus({ preventScroll: true });
     if ($("#navpop")) $("#navpop").hidden = true;
     if (kept) scrollToClub();
   };
   window.addEventListener("hashchange", moved);
   // Geri/irəli statik səhifənin öz ünvanı ilə kök #/… arasında: ünvan yolu dəyişəndə brauzer hashchange vermir.
-  window.addEventListener("popstate", () => setTimeout(() => { if (at !== location.href) moved(); }));
+  window.addEventListener("popstate", () => { S.pop = 1; setTimeout(() => { if (at !== location.href) moved(); S.pop = 0; }); });
   addEventListener("pagehide", () => { try { sessionStorage.setItem("8y:" + here(), scrollY | 0); } catch {} });
   window.addEventListener("scroll", () => { S.sy = scrollY; closeSharePop(); $("#totop").classList.toggle("show", scrollY > 600); }, { passive: true });
   $("#totop").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
@@ -2579,12 +2578,12 @@ function teamView(r) {
   return S.teamFailedAt ? netErr("Komanda səhifəsi açılmadı") : skeleton();
 }
 // Tıxac-İndi səhifəsi tənbəl modulda (tixac-sehife.js): əsas kod ~4,5 KB yüngülləşir (sahib 2026-11-19: «yer açmaq lazımdır»)
-const tixHelpers = () => ({ S, tixArea, geoArea, localRoadItems, roadItems, TRAFFIC_AREAS, esc, txt, safeHref, OUT, sourceName, shownSource, ago, bakuRush, TOUCH_UI, yandexSrc, wazeSrc, wazeApp, wazeLive, HOUR, loadTixac });
+const tixHelpers = () => ({ S, tixArea, geoArea, localRoadItems, roadItems, TRAFFIC_AREAS, esc, txt, safeHref, OUT, sourceName, shownSource, ago, bakuRush, TOUCH_UI, HOUR, loadTixac, renderView }); // xəritə ünvanları (Waze, Yandex) modulun özündədir
 const tixLoad = () => S.tixMod ||= import("./tixac-sehife.js").then(m => { S.tixView = m.view; if (route().name === "traffic") renderView(); }).catch(() => { S.tixMod = null; });
 function trafficView() {
   if (S.tixView) return S.tixView(tixHelpers());
   tixLoad();
-  return skeleton();
+  return `<div class="page-h"><h1>Tıxac-İndi</h1></div>`; // modul gələnə qədər (bir RTT) səhifənin başlığı, ana səhifənin skeleti yox (2026-12-06)
 }
 // Basmaq niyyəti: barmaq ekrana toxunan an (click-dən 50–150 ms əvvəl, siçanda düymə basılan an) tənbəl modul soruşulur — ilk basışda
 // modulun şəbəkədən gəlişi gözlənmir (sahib 2026-11-24: «gözqırpımı … ən peşəkar və innovativ üsullarla»). Yalnız basılan düymənin
@@ -2706,24 +2705,29 @@ const idle = (fn, ms = 200, max = 1500) => (globalThis.requestIdleCallback || (f
 // Ana səhifənin DOM-u kənara çıxanda saxlanır, qayıdışda geri qoyulur (2026-11-09). Hər qayıdış homeView()-u yenidən qururdu: ~150 KB
 // sətir, şablon təhlili, rememberSrc, telefonda (4×) görünən kadr 336–576 ms. Açarın ilk üç sahəsi (lent, arxiv, dəqiqə) yumşaqdır:
 // saxlanan DOM dərhal qayıdır, boş anda adi çəkiliş onu təzələyir; başqa sahə (dil, sıra, seçilmişlər…) fərqlənirsə atılır, köhnə yol.
-const homeKey = () => [S.data, S.arxV, Date.now() / 6e4 | 0, S.og, S.lang, S.latestCount, S.prezOpen, S.fbTab, S.fbLeague, S.video, S.football, S.sports, S.social, S.warn, S.ads, S.dinOn, S.error, storage.getItem(SAVE_KEY), storage.getItem(SECT_KEY)];
-const keyDiff = (a, b) => a.reduce((d, x, i) => x === b[i] ? d : i < 3 ? d || 1 : 2, 0); // 0 eyni, 1 yumşaq, 2 atılır
+// Qismən lentdə (first.json) də saxlanır (2026-12-06): oxucu tam lentdən əvvəl Tıxaca keçib qayıdanda ana səhifə yenidən qurulurdu
+// (4×-də 0,7–1,0 s uzun iş, sürüşmə yeri itirdi); tam lent arada gəlibsə açar yumşaq fərqlənir (S.data) və çəkiliş onu təzələyir.
+// Yumşaq sahələr (ilk 10): lent, arxiv, dəqiqə və sonradan gələn məlumat faylları (og, video, futbol, idman, sosial, hava xəbərdarlığı, reklam).
+// Onlar ana səhifədə də gələn kimi yerində yamanır (requestRender → patchView); qismən lentdə Tıxaca keçən oxucu qayıdanda bunlardan biri
+// mütləq gəlmiş olurdu və DOM atılırdı (2026-12-06 ölçüsü: 3/3 dəfə, geri 0,7–1,4 s).
+const homeKey = () => [S.data, S.arxV, Date.now() / 6e4 | 0, S.og, S.video, S.football, S.sports, S.social, S.warn, S.ads, S.lang, S.latestCount, S.prezOpen, S.fbTab, S.fbLeague, S.dinOn, S.error, storage.getItem(SAVE_KEY), storage.getItem(SECT_KEY)];
+const keyDiff = (a, b) => a.reduce((d, x, i) => x === b[i] ? d : i < 10 ? d || 1 : 2, 0); // 0 eyni, 1 yumşaq, 2 atılır
 function keepHome(v) {
   S.homeKeep = null;
-  if (!S.data || S.partial || !S.viewPage || !v.firstChild) return;
+  if (!S.data || !S.viewPage || !v.firstChild) return;
   const frag = document.createDocumentFragment();
   frag.append(...v.childNodes);
-  S.homeKeep = { frag, page: S.viewPage, key: homeKey(), at: Date.now() };
+  S.homeKeep = { frag, page: S.viewPage, key: homeKey(), at: Date.now(), y: S.sy };
   S.viewPage = null;
 }
 function restoreHome(v) {
   const k = S.homeKeep;
   if (!k) return false;
   S.homeKeep = null;
-  const d = S.data && !S.partial && Date.now() - k.at < NEWS_FULL_MS ? keyDiff(homeKey(), k.key) : 2;
+  const d = S.data && Date.now() - k.at < NEWS_FULL_MS ? keyDiff(homeKey(), k.key) : 2;
   if (d === 2) return false;
   v.replaceChildren(k.frag);
-  S.viewPage = k.page;
+  S.viewPage = k.page; S.keptY = k.y;
   shut("details.altpop[open], details.social-details[open]" + (S.svcOpen ? "" : ", details.service-panel[open]")); // təzə qurulan səhifədəki kimi bağlı
   S.lateDone = v.querySelector("template[data-late]") ? 0 : lateKey(); // dolmuş siyahı yenidən şablona düşməsin
   wire([...v.children]);
@@ -2773,7 +2777,7 @@ function renderView() {
       const page = err + body;
       if (page !== S.viewPage) { S.viewPage = page; patchView(v, page); }
     }
-    S.viewHome = home && !S.partial;
+    S.viewHome = home;
     const tab = r.name === "saved" ? "saved" : r.name === "traffic" ? "traffic" : r.name === "section" && r.slug === "video" ? "video" : r.name === "home" && !S.q ? "home" : "";
     document.querySelectorAll(".tabbar [data-tab]").forEach(el => el.classList.toggle("on", el.dataset.tab === tab));
     document.documentElement.classList.toggle("r-tix", r.name === "traffic"); // sahib 2026-11-16: Tıxac-İndi-də son dəqiqə zolağı və valyuta sətri gizlidir (app.css .r-tix)

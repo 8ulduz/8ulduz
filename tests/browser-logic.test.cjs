@@ -3451,23 +3451,34 @@ test('owner 2026-11-07: «N yeni xəbər» counts only the news of the page you 
   ctx.location.hash = '#/xeber/1'; sync();
   assert.equal(pill.hidden, true, 'xəbəri oxuyanda düymə yoxdur');
 });
-test('owner 2026-11-14: «Tıxac» stays our page and shows the Waze map at once — on a phone too, with Yandex only as a fallback', async () => {
-  const { view: tixView } = await import(require('url').pathToFileURL(path.join(root, 'assets/tixac-sehife.js')).href); // tənbəl modul (2026-11-19)
+// 2026-12-06 (sahib, telefon: «sayt ümumiyyətlə gec işləyir. bu tıxacı basanda oldu. geri də çox çətin qayıdır»; koordinatorun tapşırığı):
+// Waze xəritəsi səhifə açılan kimi yox, bir toxunuşla açılır — iframe ~3 s şəbəkə və Android-də əsas axında ağır JS idi. Xəritə yenə
+// bizim səhifədədir (Waze, ehtiyat Yandex, «Waze tətbiqində aç»); toxunuş səhifədə qalır, səhifədən çıxanda unudulur. tests/tixac-geri.test.cjs.
+test('owner 2026-11-14 + 2026-12-06: «Tıxac» stays our page with the Waze map one tap away — on a phone too, with Yandex only as a fallback', async () => {
+  const { view: tixView, openMap: tixOpen } = await import(require('url').pathToFileURL(path.join(root, 'assets/tixac-sehife.js')).href); // tənbəl modul (2026-11-19)
   for (const touch of [true, false]) {
+    delete globalThis.document; // təzə açılış: modul xəritəni unudur
     const tab = { href: '#/tixac', classList: { toggle() {} }, setAttribute() {}, closest: () => ({}) };
     const ctx = app({ matchMedia: q => ({ matches: touch && q === '(hover:none)' }), document: { documentElement: { dataset: {} }, addEventListener() {}, querySelector() { return null; }, querySelectorAll: s => (s === '.tix-btn' ? [tab] : []), createElement() { return {}; } } });
     vm.runInContext('syncTixDot', ctx)();
     assert.equal(tab.href, '#/tixac', 'alt düymə saytın tıxac səhifəsidir (oxucu saytdan çıxmır)');
     const view = () => tixView(vm.runInContext('tixHelpers', ctx)()), S = ctx.api.S;
-    assert.ok(vm.runInContext('trafficView', ctx)().length > 0, 'modul yüklənənə qədər skelet');
+    assert.ok(vm.runInContext('trafficView', ctx)().includes('<h1>Tıxac-İndi</h1>'), 'modul yüklənənə qədər Tıxacın başlığı (skelet yox, 2026-12-06)');
     let html = view();
-    assert.ok(html.includes('src="https://embed.waze.com/iframe?zoom=12&amp;lat=40.4093&amp;lon=49.8671"') || html.includes('src="https://embed.waze.com/iframe?zoom=12&lat=40.4093&lon=49.8671"'), 'Waze xəritəsi düyməsiz, dərhal');
-    assert.ok(!html.includes('data-act="tix-open"') && !html.includes('yandex.com'), 'əvvəlki «Xəritəni aç» addımı və Yandex yoxdur');
+    assert.ok(!html.includes('<iframe') && html.includes('data-act="tix-map"') && html.includes('Canlı xəritəni aç') && html.includes('id="tix-map"'), 'səhifə açılanda iframe yoxdur, yerində «Canlı xəritəni aç» (2026-12-06)');
+    globalThis.document = { getElementById: id => id === 'tix-map' ? {} : null }; // səhifə ekrandadır (modul Node-un öz globalThis-ini görür)
+    html = view();
+    assert.ok(!html.includes('<iframe'), 'toxunmadan yüklənmir (təzələnmədə də)');
+    tixOpen(false); // oxucu «Canlı xəritəni aç»-a toxundu (çəkilişsiz; app.js-in çəkilişi testdə yoxdur)
+    html = view();
+    assert.ok(html.includes('src="https://embed.waze.com/iframe?zoom=12&amp;lat=40.4093&amp;lon=49.8671"') || html.includes('src="https://embed.waze.com/iframe?zoom=12&lat=40.4093&lon=49.8671"'), 'toxunanda Waze xəritəsi bizim səhifədə');
+    assert.ok(!html.includes('yandex.com'), 'əvvəlcə Waze, Yandex yox');
     if (touch) {
       assert.ok(html.includes('data-act="tix-yandex"') && html.includes('Waze tətbiqində aç'), 'telefonda ehtiyat Yandex və tətbiq düyməsi');
       S.tixYandex = true; html = view();
       assert.ok(html.includes('yandex.com/map-widget') && !html.includes('embed.waze.com') && html.includes('Waze xəritəsinə qayıt'), 'oxucu istəsə Yandex, geri qayıtmaq olur');
     } else assert.ok(!html.includes('data-act="tix-yandex"'), 'kompüterdə Yandex düyməsi yoxdur');
+    delete globalThis.document;
   }
   const css = fs.readFileSync(path.join(root, 'assets/app.css'), 'utf8');
   assert.ok(css.includes('.tix-map iframe{height:max(120px,calc(100svh - 545px))}'), 'telefonda xəritə ilk ekrana sığır, altdakı yol məlumatı görünür (sahib 2026-11-16: hündürlüyü bütün telefonlarda azalt, hər ölçüdə eyni), ən azı 120 px');

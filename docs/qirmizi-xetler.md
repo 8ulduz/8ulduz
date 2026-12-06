@@ -396,6 +396,10 @@ Qoruyucular: `tests/speed-guard.test.cjs` — real lentdə dilimli nəticə köh
 | `klik.sebeke` | 1 000 | ilk dəfə modul və məlumat yükləyən toxunuş (Videolent, Tıxac): görünmə (ms) | 2026-11-24 |
 | `giris.sehife` | 1 200 | tətbiqsiz ayrıca səhifə (hava, namaz, məzənnə, icmal, rayon, komanda, haqqında): soyuq açılışda LCP (ms) | 2026-11-24 |
 | `yeni.sert2` | 2026-11-27T08:00:00Z | 2026-11-24 ölçüləri (giriş qapıları, toxunuşlar) bu tarixədək yalnız xəbərdarlıqdır, sonra sərt | 2026-11-24 |
+| `tixac.kecid` | 300 | ana səhifə → aşağı paneldə «Tıxac» (toxunuş) → Tıxac səhifəsi ekranda (ms; 4×, Android proses modeli; skelet görünsə qırmızı) | 2026-12-06 |
+| `tixac.geri` | 300 | Tıxacdan brauzerin geri düyməsi → ana səhifənin kartları skeletsiz ekranda (ms; bir basışla, sürüşmə yeri qorunur) | 2026-12-06 |
+| `tixac.uzun` | 300 | Tıxac səhifəsində və qayıdandan sonrakı 3 saniyədə uzun tapşırıqların cəmi (ms) | 2026-12-06 |
+| `yeni.sert3` | 2026-12-13T08:00:00Z | 2026-12-06 ölçüləri (Tıxac → geri) bu tarixədək yalnız xəbərdarlıqdır, sonra sərt | 2026-12-06 |
 
 Məlum risk (2026-11-07, qərar sahibindir): repo tarixçəsi gündə ~20 MB böyüyür (dəqiqəlik lent `live` budağındadır və tarixçəsizdir, amma `main`-ə 10 dəqiqədən bir yazılan tam lent və saatlıq paylaşma siyahısı tarixçədə qalır). 2026-11-07-də repo 308 MB idi. Sayta və xəbər axınına təsiri yoxdur: pipeline `fetch-depth: 1` ilə işləyir, Pages yalnız son vəziyyəti yayımlayır. GitHub-ın tövsiyəsi isə repo üçün 1 GB-dan az, mütləq 5 GB-dan az ölçüdür; bu sürətlə ~2 aya 1 GB-a çatacaq. Qərar (sahib işi tapşırdı, 2026-11-07): (a) tarixçəni silmək işə yaramır — kod PR-ları (`refs/pull/*`, silinmir) köhnə tarixçəni GitHub-da onsuz da saxlayır, yer azalmır, risk isə böyükdür; ona görə edilmir. (b) yeni böyük və ya tez dəyişən fayllar main-ə yazılmır, tarixçəsiz budağa gedir (`live`, `arxiv`, `ses`) — struktur 5 bunu yoxlayır. Ölçü həftədə bir ölçülür (`.github/workflows/repo-olcu.yml`); 2 GB-ı keçəndə yoxlama qırmızı olur və sahibə e-poçt gəlir. O vaxt (bu sürətlə ~2027-nin fevralı, 5 GB-a hələ aylar qalarkən) sayt data fayllarını main-dən tarixçəsiz budağa köçürmək planlı edilir.
 
