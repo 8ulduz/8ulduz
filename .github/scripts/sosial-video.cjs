@@ -1233,15 +1233,28 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
       const cehd = Math.max(1, Math.floor(num(env.VIDEO_IG_CEHD, 4))), dur = Number(x.duration) || 0;
       const emalS = num(env.VIDEO_IG_WAIT_S, Math.max(300, Math.ceil(3 * dur))), igPoll = num(env.VIDEO_IG_POLL_MS, num(env.VIDEO_POLL_MS, 5000));
       const budce = num(env.VIDEO_IG_BUDCE_S, 600) * 1000, bas = indi(), xetaOf = (up, upj) => `HTTP ${up.status} ${JSON.stringify(upj?.error || upj).slice(0, 200)}`;
-      // Emal: FINISHED → { ok }; ERROR/EXPIRED → { xeta }; vaxt bitdi → { vaxt: son status }.
-      const emal = async id => {
-        let st = "";
+      // Emal: FINISHED → { ok }; ERROR/EXPIRED → { xeta }; vaxt bitdi → { vaxt: son status }; yükləmə xətası → { yukXeta }.
+      // Tez aşkar (koordinator, 2026-12-06; dovşan, iş 47679203521: bayt 0 olan konteynerdə 300 s gözlənildi, büdcə ehtiyata çatmadı):
+      // gözləmədə video_status.uploading_phase «error» (FILE_DELETED) olsa və ya yükləmədən VIDEO_IG_BAYT0_S (40) s sonra
+      // bytes_transferred hələ 0-dırsa dərhal dayanılır — bu, emal deyil, yükləmə xətasıdır. Yükləmə cavabı uğurlu idisə video_status
+      // yalnız 40 s-dən sonra soruşulur (kiçik video onsuz da tez hazır olur); bayt sayı bir dəfə görünəndən sonra soruşulmur.
+      const tezS = num(env.VIDEO_IG_BAYT0_S, 40) * 1000;
+      const emal = async (id, yukOk = false) => {
+        let st = "", baytVar = false, vsYox = false;
+        const yukBas = indi();
         for (let i = 0, n = Math.ceil(emalS * 1000 / Math.max(1, igPoll)); i < n; i++) {
           await gozle(igPoll);
           const s = await get(`${root}${id}?fields=status_code,status&${q}`);
           st = s?.status_code || "";
           if (st === "FINISHED") return { ok: true };
           if (st === "ERROR" || st === "EXPIRED") return { xeta: `${st} ${String(s?.status || "").slice(0, 200)}` };
+          if (baytVar || vsYox || (yukOk && indi() - yukBas < tezS)) continue;
+          const v = await get(`${root}${id}?fields=video_status&${q}`), u = v?.video_status?.uploading_phase, b = Number(u?.bytes_transferred);
+          if (v?.error) { vsYox = true; continue; }
+          const kec = Math.round((indi() - yukBas) / 1000);
+          if (u?.status === "error") return { yukXeta: `uploading_phase error ${JSON.stringify(u.errors || u).slice(0, 200)} (${kec} s)` };
+          if (b > 0) baytVar = true;
+          else if (b === 0 && indi() - yukBas >= tezS) return { yukXeta: `${kec} s sonra bytes_transferred 0` };
         }
         return { vaxt: st || "?" };
       };
@@ -1259,9 +1272,12 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
       // Fayl VIDEO_IG_HISSE_MB (8) MB-lıq hissələrlə offset/file_size başlıqları ilə gedir; hər hissədən sonra video_status.uploading_phase.
       // bytes_transferred yoxlanır, düşən hissə eyni offset-dən təkrarlanır (ən çox 2 dəfə). Hissəli yol tutmursa (ilk hissədən sonra bayt
       // artmır və ya xəta) bu işdə tək sorğuya düşür (yeni konteynerlə). Hər nəticə bir sətir: «yol=hisseli|tek, hissə n/N».
-      // VIDEO_IG_HISSELI=0 — yalnız tək sorğu.
+      // VIDEO_IG_HISSELI=1 — hissəli yol (susmaya görə tək sorğu, aşağıda).
       const HISSE = Math.max(1, num(env.VIDEO_IG_HISSE_MB, 8)) * 1048576;
-      let yol = env.VIDEO_IG_HISSELI === "0" ? "tek" : "hisseli";
+      // Hissəli yol susmaya görə SÖNÜKDÜR (koordinator, 2026-12-06): Meta-nın sənədi rupload-a bir fayl göndərir, `offset` «generally 0»;
+      // ayrı offset-li hissələrlə yükləmə təsvir olunmur. Canlı sınaq (iş 47679203521): hissələr HTTP 200 aldı, bytes_transferred 0 qaldı.
+      // Kod qalır: VIDEO_IG_HISSELI=1 yandırır.
+      let yol = env.VIDEO_IG_HISSELI === "1" ? "hisseli" : "tek";
       const alinan = async id => { const u = (await get(`${root}${id}?fields=video_status&${q}`))?.video_status?.uploading_phase; return { b: Number(u?.bytes_transferred), st: String(u?.status || "") }; };
       const hisse = (url, buf, off, end) => f(url, { method: "POST", signal: AbortSignal.timeout(120000), body: buf.subarray(off, end),
         headers: { authorization: `OAuth ${this.token}`, offset: String(off), file_size: String(buf.length), "content-type": "application/octet-stream" } });
@@ -1298,8 +1314,11 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
         thumb_offset: String(Math.round((x.cover_s || 1.5) * 1000)) }, this.token).then(json);
       const tekSorgu = async (url, buf) => ({ ...(await cavab(() => upload(f, url, this.token, buf))), n: 1, N: 1 });
       // Bir yükləmə dövrü (cehdSay konteynerə qədər): { hazir, init } | { son, t } | { xeta } (son xəta — təkrar yoxdur).
-      const yuklemeDovru = async (buf, cehdSay) => {
+      // tezKecid — yükləmə xətasında (server faylı almayıb) eyni faylla təkrar edilmir, dərhal bitreyt ehtiyatına keçilir (koordinator,
+      // 2026-12-06: ardıcıllıq hissəli → tək sorğu → ehtiyat, ehtiyat 600 s büdcəyə sığmalıdır).
+      const yuklemeDovru = async (buf, cehdSay, tezKecid = false) => {
         let son = "", t = 0;
+        const yukXetasi = sebeb => { son = sebeb; if (tezKecid) { log(`instagram: yükləmə xətası (${sebeb.slice(0, 200)}) — eyni fayl təkrarlanmır, bitreyt ehtiyatına keçid`); return true; } return false; };
         for (; t < cehdSay; t++) {
           if (t) {
             if (indi() - bas >= budce) { log(`instagram: ${Math.round((indi() - bas) / 1000)} s keçdi (VIDEO_IG_BUDCE_S ${budce / 1000}) — bu işdə yeni konteyner yoxdur`); break; }
@@ -1331,26 +1350,28 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
           }
           const ok = alindi();
           // Server bir bayt da almayıbsa (FILE_DELETED, açar xətası) emal gözlənmir.
-          if (!ok && b === 0) { son = `${xetaOf(up, upj)}; server faylı almayıb`; continue; }
+          if (!ok && b === 0) { if (yukXetasi(`${xetaOf(up, upj)}; server faylı almayıb`)) return { son, t: t + 1 }; continue; }
           if (!ok) log(`instagram: yükləmə cavabı xəta idi (${xetaOf(up, upj)}) — konteynerin emalı gözlənilir (ən çox ${emalS} s)`);
-          const e = await emal(id);
-          const vs = e.ok ? null : await diaq(id, e.xeta ? `emal ${e.xeta.split(" ")[0]}` : `gözləmə bitdi, ${emalS} s`);
+          const e = await emal(id, ok);
+          const vs = e.ok ? null : await diaq(id, e.yukXeta ? `tez aşkar: ${e.yukXeta}` : e.xeta ? `emal ${e.xeta.split(" ")[0]}` : `gözləmə bitdi, ${emalS} s`);
+          if (e.yukXeta) { if (yukXetasi(`${ok ? "HTTP 200" : xetaOf(up, upj)}; ${e.yukXeta}`)) return { son, t: t + 1 }; continue; }
           // Gözləmədən sonra server bir bayt da almayıbsa (bytes_transferred 0) bu emal deyil, yükləmə xətasıdır: növbəti cəhd və ya
           // bitreyt ehtiyatı (dovşan, iş 47679203521: «tam» sayılan yükləmədən sonra 300 s IN_PROGRESS, bayt 0, ehtiyat işə düşmədi).
-          if (!e.ok && Number(vs?.uploading_phase?.bytes_transferred) === 0) { son = `${ok ? "HTTP 200" : xetaOf(up, upj)}; konteyner: ${e.xeta || e.vaxt}; server faylı almayıb (bytes_transferred 0)`; continue; }
+          if (!e.ok && Number(vs?.uploading_phase?.bytes_transferred) === 0) { if (yukXetasi(`${ok ? "HTTP 200" : xetaOf(up, upj)}; konteyner: ${e.xeta || e.vaxt}; server faylı almayıb (bytes_transferred 0)`)) return { son, t: t + 1 }; continue; }
           if (e.ok) { if (!ok) log("instagram: yükləmə cavabı xəta idi, amma konteyner hazırdır — yenidən yüklənmir"); return { hazir: true, init }; }
           if (ok) return { xeta: e.xeta ? `emal: ${e.xeta}` : `emal ${emalS} s-də bitmədi (${e.vaxt})` };
           son = `${xetaOf(up, upj)}; konteyner: ${e.xeta || e.vaxt}`;
         }
         return { son, t };
       };
-      let yd = await yuklemeDovru(video, cehd);
+      const ehtiyatOlar = video.length > num(env.VIDEO_IG_EHTIYAT_MB, 30) * 1e6 && env.VIDEO_IG_EHTIYAT !== "0";
+      let yd = await yuklemeDovru(video, cehd, ehtiyatOlar);
       if (yd.xeta) return { ok: false, error: yd.xeta };
       // Bitreyt ehtiyatı (koordinator, 2026-12-06): yükləmə alınmayıbsa və fayl VIDEO_IG_EHTIYAT_MB (30) MB-dan böyükdürsə, Instagram üçün
       // eyni video aşağı bitreytlə yenidən kodlanır (1080p qalır, hədəf ≤ VIDEO_IG_EHTIYAT_HEDEF_MB, 25 MB) və bir konteynerlə bir dəfə də
       // yüklənir. Keyfiyyət düşür, amma video itmir. Facebook orijinal faylı alıb (bu, yalnız Instagram-ın nüsxəsidir).
       // İşin büdcəsi (VIDEO_IG_BUDCE_S) bitibsə ehtiyat bu işdə yoxdur: iş vaxtı məhdud qalır, video video-yeniden-ə qalır.
-      const ehtiyat = !yd.hazir && video.length > num(env.VIDEO_IG_EHTIYAT_MB, 30) * 1e6 && env.VIDEO_IG_EHTIYAT !== "0";
+      const ehtiyat = !yd.hazir && ehtiyatOlar;
       if (ehtiyat && indi() - bas >= budce) log(`instagram: bitreyt ehtiyatı yoxdur — ${Math.round((indi() - bas) / 1000)} s keçdi (VIDEO_IG_BUDCE_S ${budce / 1000})`);
       else if (ehtiyat) {
         const hedef = num(env.VIDEO_IG_EHTIYAT_HEDEF_MB, 25) * 1e6, kicik = await kodla(video, hedef, dur, log);

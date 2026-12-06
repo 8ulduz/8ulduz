@@ -876,7 +876,7 @@ jobs:
           VIDEO_FB_SERH: ${{ vars.VIDEO_FB_SERH }}
           VIDEO_PAYLAS_PARALEL: ${{ vars.VIDEO_PAYLAS_PARALEL }}   # 0 — Facebook və Instagram ardıcıl (2026-11-30-dan eyni anda)
           VIDEO_IG_POLL_MS: ${{ vars.VIDEO_IG_POLL_MS }}       # Instagram emalının yoxlanma addımı (5 000 ms)
-          VIDEO_IG_HISSELI: ${{ vars.VIDEO_IG_HISSELI }}       # «0» — hissəli yükləmə yox, yalnız tək sorğu (2026-12-06)
+          VIDEO_IG_HISSELI: ${{ vars.VIDEO_IG_HISSELI }}       # «1» — hissəli yükləmə (susmaya görə sönük, 2026-12-06: IG rupload hissələri yığmır)
           VIDEO_IG_EHTIYAT: ${{ vars.VIDEO_IG_EHTIYAT }}       # «0» — Instagram bitreyt ehtiyatı yox
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}   # seçimdəki kimi (yoxsa paylaşma v27.0-da qalır)
           # Nəzarətçinin blokları paylaşmadan dərhal əvvəl təzə oxunur (video-blok.cjs).
