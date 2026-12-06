@@ -13,15 +13,19 @@ const fs = require("fs"), path = require("path");
 
 const AZ_YER = new RegExp("(?<![\\p{L}])(?:azərbaycan|azerbaycan|bakı|baku|abşeron|xırdalan|sumqayıt|gəncə|mingəçevir|şirvan|naxçıvan|lənkəran|şəki|quba|qusar|xaçmaz|" +
   "şamaxı|qəbələ|şabran|siyəzən|xızı|qobustan|ismayıllı|ağsu|kürdəmir|göyçay|ucar|zərdab|ağdaş|yevlax|bərdə|tərtər|ağdam|ağcabədi|beyləqan|füzuli|" +
-  // Başqa sözün başı olan adlara mənfi baxış (koordinator, 2026-12-06): Qazax — Qazaxıstan, qazaxlar (xalq) yox; Qax — qaxac, qaxınc yox;
-  // Oğuz — Oğuzhan, oğuzlar yox; Astara — İranın Astarası yox. Bakı-Qazax, Qazaxda, Qaxda, Oğuzda, Astarada qalır.
-  "cəbrayıl|zəngilan|qubadlı|laçın|kəlbəcər|şuşa|xankəndi|xocalı|xocavənd|ağdərə|goranboy|samux|şəmkir|tovuz|qazax(?![ıI]stan|[ıI]st|stan|lar)|ağstafa|" +
-  "daşkəsən|gədəbəy|göygöl|zaqatala|balakən|qax(?!ac|[ıI]nc)|oğuz(?!han|lar)|salyan|neftçala|biləsuvar|saatlı|sabirabad|hacıqabul|imişli|cəlilabad|" +
-  "masallı|yardımlı|lerik|(?<![iİ]ran(?:[ıI]n)?[\\s-]+)astara|naftalan|qarabağ|" +
+  // Başqa sözün başı olan adlara mənfi baxış (koordinator, 2026-12-06; mətn azYer-də kiçik hərfə çevrilir, ona görə yalnız kiçik hərf):
+  // Qazax — Qazaxıstan, qazaxlar (xalq) yox; Qax — qaxac, qaxınc yox; Oğuz — Oğuzhan, oğuzlar yox; Astara — İranın Astarası yox.
+  // Bakı-Qazax, Qazaxda, Qaxda, Oğuzda, Astarada qalır.
+  "cəbrayıl|zəngilan|qubadlı|laçın|kəlbəcər|şuşa|xankəndi|xocalı|xocavənd|ağdərə|goranboy|samux|şəmkir|tovuz|qazax(?!ıstan|ıst|stan|lar)|ağstafa|" +
+  "daşkəsən|gədəbəy|göygöl|zaqatala|balakən|qax(?!ac|ınc)|oğuz(?!han|lar)|salyan|neftçala|biləsuvar|saatlı|sabirabad|hacıqabul|imişli|cəlilabad|" +
+  "masallı|yardımlı|lerik|(?<!iran(?:ın)?[\\s-]+)astara|naftalan|qarabağ|" +
   // Bakının rayon və qəsəbələri (Biləcəri, Məhəmmədli — 24 saatın səhv sayılan iki videosu); ümumi söz olanlar (qala, Xəzər, Qaradağ —
   // həm də Monteneqro) yoxdur.
   "biləcəri|məhəmmədli|masazır|zabrat|sabunçu|suraxanı|binəqədi|xətai|nəsimi|nərimanov|yasamal|səbail|pirallahı|mərdəkan|buzovna|bilgəh|" +
   "maştağa|hövsan|lökbatan|şağan|nardaran|novxanı|ramana|bülbülə|əhmədli|günəşli|badamdar|qaraçuxur|keşlə|binə|şüvəlan|hökməli)", "iu");
+// Mətn regex-dən əvvəl Azərbaycan qaydası ilə kiçik hərfə çevrilir (koordinator, 2026-12-06): JS-in «iu» bayrağında I ı ilə, İ i ilə
+// üst-üstə düşmür — «BAKIDA», «QAZAXISTANDA» kimi böyük hərfli başlıq tutulmurdu. Bütün siyahı üçün bir yer: AZ_YER yalnız bununla işlədilir.
+const azYer = s => AZ_YER.test(String(s || "").toLocaleLowerCase("az"));
 const AZ_KAT = new Set(["gundem", "cemiyyet", "siyaset", "prezident", "bolgeler", "tehsil", "iqtisadiyyat", "sosial"]);
 
 let lider;
@@ -39,10 +43,10 @@ function azMovzu(p = {}) {
   if (!p) return false;
   if (p.qaynar || p.q || p.sahib || p.hava === true || String(p.tur || "") === "hava") return true;
   const metn = [p.title, p.basliq, p.summary, p.text, p.govde, p.esli?.metn].filter(s => typeof s === "string" && s).join(" \n ");
-  if (AZ_YER.test(metn)) return true;
+  if (azYer(metn)) return true;
   const re = liderRe();
-  if (re && re.test(metn)) return true;
+  if (re && (re.test(metn) || re.test(metn.toLocaleLowerCase("az")))) return true;   // «İLHAM ƏLİYEV» də; xam mətn ingiliscə «ILHAM ALIYEV» üçün
   return AZ_KAT.has(String(p.category || ""));
 }
 
-module.exports = { AZ_YER, AZ_KAT, azMovzu, liderRe };
+module.exports = { AZ_YER, AZ_KAT, azYer, azMovzu, liderRe };

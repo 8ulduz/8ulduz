@@ -42,9 +42,14 @@ const INKISAF = [["xilas", /xilas (edil|olun)|qurtarıl/u], ["təxliyə", /təxl
 const kok = w => w.toLocaleLowerCase("az").slice(0, 5);
 // Mətnin adları və ad zəncirləri. Zəncir — yan-yana duran böyük hərfli sözlər: bir adamın adı və soyadı («Vladimir Putin», «Cey Di Vens»,
 // «Alya Beren»). Zəif ad (ZEIF_AD) və kiçik hərfli söz zənciri qırır; 2 hərfli söz («Di») zəncirdə qalır, amma ad deyil. Cümlənin ilk sözü
-// ad sayılmır (başlıq böyük hərflə başlayır).
+// ad sayılmır (başlıq böyük hərflə başlayır) — Azərbaycanın yer adından başqa (aşağıda).
+// Cümlənin ilk sözü Azərbaycan yer adıdırsa (az-movzu.cjs azYer — düsturla eyni siyahı; zəif adlar — Bakı, Gəncə, Sumqayıt — yenə sayılmır)
+// addır (koordinator, 2026-12-06, sahib: «masallı yanğını 2 video var niyə?»): iş 47653574176 «Masallıda mebel sexində yanğın olub» və
+// 4 dəqiqə sonra iş 47657005426 «Masallı rayonunda mebel sexi yanub» — hər iki başlıq və gövdə «Masallı…» ilə başlayırdı, izdə yalnız
+// «Kosagül» qalırdı (1 ortaq ad < 2), paylaşımdan əvvəlki platforma yoxlaması keçirdi. Nəzarətçi postun başqa yerində «Masallı»nı görüb tutdu.
+const yerAdi = w => require("./az-movzu.cjs").azYer(w);
 function adZenciri(metn) {
-  const ad = new Set(), z = [];
+  const ad = new Set(), z = [], yer = new Set();
   // Cümlə başı: nöqtə, sual, nida, iki nöqtə və başlıqdakı tire («… qəza - Ölənlər var»: «Ölənlər» ad deyil).
   for (const c of clean(metn).split(/(?<=[.!?…:])\s+|\s+[-–—]\s+/u)) {
     let cari = [];
@@ -53,22 +58,24 @@ function adZenciri(metn) {
     [...c.matchAll(/[\p{L}\p{N}]+/gu)].forEach((m, i) => {
       const w = m[0];
       if (!/^\p{Lu}\p{Ll}*$/u.test(w) || zeif(kok(w))) return bagla();
-      if ((i === 0 && !/[«"“„']$/u.test(c.slice(0, m.index))) || w.length < 3) return;
+      if ((i === 0 && !/[«"“„']$/u.test(c.slice(0, m.index)) && !yerAdi(w)) || w.length < 3) return;
       const k = kok(w);
       ad.add(k);
+      if (yerAdi(w)) yer.add(k);
       if (!cari.includes(k)) cari.push(k);
     });
     bagla();
   }
-  return { ad: [...ad], z };
+  return { ad: [...ad], z, yer: [...yer] };
 }
 const hadiseAdlari = metn => adZenciri(metn).ad;
-// Videonun (postun) izi: { ad: güclü adlar (başlıq + mətn), b: başlığın güclü adları, i: mətndəki inkişaf nişanları, z: ad zəncirləri }.
+// Videonun (postun) izi: { ad: güclü adlar (başlıq + mətn), b: başlığın güclü adları, i: mətndəki inkişaf nişanları, z: ad zəncirləri,
+// y: Azərbaycan yer adlarının kökləri (adam deyil — eyniIz 2-ci qayda) }.
 function hadiseIzi(x) {
   const basliq = clean(x?.title), tam = `${basliq}. ${clean(x?.text || x?.summary || "")}`, metn = tam.toLocaleLowerCase("az");
   // Başlığın da ilk sözü sayılmır: başlıq həmişə böyük hərflə başlayır («Gəmi fırtınaya düşdü» — «gəmi» ad deyil).
-  const b = hadiseAdlari(basliq), { ad, z } = adZenciri(tam);
-  return { ad: ad.slice(0, 60), b, i: INKISAF.filter(([, re]) => re.test(metn)).map(([k]) => k), z: z.filter(c => c.length > 1).slice(0, 30) };
+  const b = hadiseAdlari(basliq), { ad, z, yer } = adZenciri(tam);
+  return { ad: ad.slice(0, 60), b, i: INKISAF.filter(([, re]) => re.test(metn)).map(([k]) => k), z: z.filter(c => c.length > 1).slice(0, 30), y: yer.slice(0, 20) };
 }
 // İki izin eyni hadisə olub-olmadığı → { ortaq, qrup, niye } və ya null. kohne — əvvəl gedən post (state.hd və ya platformanın siyahısı).
 //   1) Ən azı 2 ortaq adam/yer və yeni başlıqda köhnədə olmayan güclü ad yoxdur. Bir adamın adı və soyadı («Vladimir Putin») iki izdə də
@@ -82,7 +89,10 @@ function eyniIz(kohne, yeni) {
   const kad = Array.isArray(kohne?.ad) ? kohne.ad : [], ortaq = (yeni?.ad || []).filter(k => kad.includes(k));
   if (!ortaq.length) return null;
   const kb = Array.isArray(kohne?.b) ? kohne.b : [], yb = Array.isArray(yeni?.b) ? yeni.b : [];
-  const adam = k => [kohne?.z, yeni?.z].some(z => (z || []).some(c => c.length > 1 && c.includes(k)));
+  // Yer adı adam deyil (2026-12-06): «Lənkəranda avtomobil 10 yaşlı uşağı vuraraq öldürüb» və «Lənkəranda maşın hasara çırpıldı» —
+  // başlıqda yalnız «Lənkəran», mətndə «Lənkəran-Astara» zənciri; ayrı hadisələrdir (8 günün real postları).
+  const yer = new Set([...(kohne?.y || []), ...(yeni?.y || [])]);
+  const adam = k => !yer.has(k) && [kohne?.z, yeni?.z].some(z => (z || []).some(c => c.length > 1 && c.includes(k)));
   if (yb.length && yb.length === kb.length && yb.every(k => kb.includes(k)) && yb.some(adam)) return { ortaq, qrup: 1, niye: "başlıqda eyni adam" };
   if (yb.some(k => !kad.includes(k))) return null;
   const qosa = (z, a, b) => (z || []).some(c => c.includes(a) && c.includes(b));

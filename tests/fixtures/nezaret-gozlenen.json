@@ -1,5 +1,5 @@
 {
- "qeyd": "Paylaşım nəzarətçisinin 8 günlük real postlarda (nezaret-postlar.json) tutduğu bütün pozuntular — hər biri 2026-12-03-də nəzərdən keçirilib. Qayda: bir hadisədən 24 saatda bir şəkilli post və bir video (şəkilli postdan sonra video pozuntu deyil). Hamısı həqiqi təkrardır və qayda olmayanda edilib: Türkiyə payından (#556) əvvəl, hadisə izindən (#617) əvvəl, şəkilli postlar üçün hadisə qaydası isə 03.12-dən. Sərhəddə olanlar — eyni adam/eyni gün (koordinator qəbul edib): Bayramovun Estoniya və ATƏT açıqlamaları (eyni mətbuat konfransı); «Qarabağ» turunun anonsu və «Şamaxı»–«Qəbələ» nəticəsi; Litva naziri ilə görüş və yük daşıma videosu; «Sabah»–«Barselona» oyununa görə gediş haqqı. Qayda dəyişəndə bu siyahı yenidən nəzərdən keçirilməlidir.",
+ "qeyd": "Paylaşım nəzarətçisinin 8 günlük real postlarda (nezaret-postlar.json) tutduğu bütün pozuntular — hər biri 2026-12-03-də nəzərdən keçirilib. Qayda: bir hadisədən 24 saatda bir şəkilli post və bir video (şəkilli postdan sonra video pozuntu deyil). Hamısı həqiqi təkrardır və qayda olmayanda edilib: Türkiyə payından (#556) əvvəl, hadisə izindən (#617) əvvəl, şəkilli postlar üçün hadisə qaydası isə 03.12-dən. Sərhəddə olanlar — eyni adam/eyni gün (koordinator qəbul edib): Bayramovun Estoniya və ATƏT açıqlamaları (eyni mətbuat konfransı); «Qarabağ» turunun anonsu və «Şamaxı»–«Qəbələ» nəticəsi; Litva naziri ilə görüş və yük daşıma videosu; «Sabah»–«Barselona» oyununa görə gediş haqqı. Qayda dəyişəndə bu siyahı yenidən nəzərdən keçirilməlidir. 2026-12-06 (Masallı: «Masallıda…» və «Masallı rayonunda…» — cümlənin ilk sözü olan Azərbaycan yer adı da addır) əlavə olunan 10 işarə nəzərdən keçirilib, hamısı eyni hadisədir: Astara qəzası (Təngərüd), Lənkəranda «Mercedes» qəzası, Bərdədə 18 yaşlı qızın ölümü (3), Ağcabədidə tarixi binanın yanğını (2), Göygöl hərbi komissarının saxlanılması (2), Xızı/Qaraheybət helikopter qəzasının ildönümü. Yer adı «başlıqda eyni adam» qaydasına düşmür: Lənkəranda uşağın vurulması və maşının hasara çırpılması ayrı hadisədir.",
  "acarlar": [
   {
    "acar": "hava:facebook:2026-12-02",
@@ -1711,6 +1711,96 @@
     "2026-12-02 20:49 video «Hava proqnozu, 3 dekabr: Bakıda yağış, +4°…+8°»",
     "2026-12-02 20:50 video «Hava proqnozu, 3 dekabr: Bakıda yağış, +4°…+8°»",
     "2026-12-02 20:52 video «Hava proqnozu, 3 dekabr: Bakıda yağış, +4°…+8°»"
+   ]
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122113888083542134:1470250006171917_122113943049542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 192 dəqiqə arayla (ortaq adlar: astar, təngə); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-27 20:40 şəkil «Astarada maşınlar toqquşdu - 7 yaşlı uşaq xəsarət aldı»",
+    "2026-11-27 23:52 şəkil «Astarada iki avtomobil toqquşub, xəsarət alan var»"
+   ]
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122113975281542134:1470250006171917_122114094423542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 486 dəqiqə arayla (ortaq adlar: lənkə, merce); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-28 02:37 şəkil «Lənkəranda “Mercedes” hasara çırpılıb, ölən və yaralananlar var»",
+    "2026-11-28 10:43 şəkil «Lənkəranda qəzaya uğrayan maşın yanıb - Ölən və xəsarət alanlar var»"
+   ]
+  },
+  {
+   "acar": "iz:facebook:1039419888480857:1470250006171917_122114191695542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 242 dəqiqə arayla (ortaq adlar: bərdə, hüsey); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-28 13:24 video «18 yaşlı xanımı öldü - Ərinin vəziyyəti ağırdır»",
+    "2026-11-28 17:26 şəkil «Gəlinin telefonunda şübhəli mənzərə - Bərdədə dəm qazı faciəsinin arxasında nə dayanır?»"
+   ]
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122114133465542134:1470250006171917_122114244429542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 487 dəqiqə arayla (ortaq adlar: kənan, bərdə); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-28 13:07 şəkil «18 yaşlı xanımı öldü:»",
+    "2026-11-28 21:14 şəkil «“Kənanı yola salandan sonra evə gəlib” – Ölən 18 yaşlı qızın anası danışdı»"
+   ]
+  },
+  {
+   "acar": "iz:facebook:1039419888480857:1470250006171917_122114268075542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 566 dəqiqə arayla (ortaq adlar: bərdə, pərva, hüsey); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-28 13:24 video «18 yaşlı xanımı öldü - Ərinin vəziyyəti ağırdır»",
+    "2026-11-28 22:50 şəkil «Bərdədə 18 yaşlı Pərvanənin müəmmalı ölümü: Anası bəzi məqamları açıqladı - Foto»"
+   ]
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122114468763542134:1470250006171917_122114539635542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 309 dəqiqə arayla (ortaq adlar: ağcab, minax); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-29 11:31 şəkil «Ağcabədidə 100 illik tarixi olan bina yandı - FOTOLAR»",
+    "2026-11-29 16:40 şəkil «Ağcabədidə fəaliyyət göstərməyən köhnə məktəb binasında yanğın olub»"
+   ]
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122114478315542134:1470250006171917_122114539635542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 261 dəqiqə arayla (ortaq adlar: ağcab, minax); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-29 12:19 şəkil «Ağcabədidə 100-dən çox yaşı olan bina yandı - Foto»",
+    "2026-11-29 16:40 şəkil «Ağcabədidə fəaliyyət göstərməyən köhnə məktəb binasında yanğın olub»"
+   ]
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122115518361542134:1470250006171917_122115617379542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 393 dəqiqə arayla (ortaq adlar: göygö, trend); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-12-02 14:17 şəkil «Göygöldə əməliyyat - Vəzifəli şəxs saxlanıldı»",
+    "2026-12-02 20:50 şəkil «Göygölün “voenkomu” həbs edildi»"
+   ]
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122115577167542134:1470250006171917_122115617379542134",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 153 dəqiqə arayla (ortaq adlar: göygö, hərbi); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-12-02 18:17 şəkil «Vəzifəli şəxs rüşvət ittihamı ilə saxlanıldı»",
+    "2026-12-02 20:50 şəkil «Göygölün “voenkomu” həbs edildi»"
+   ]
+  },
+  {
+   "acar": "iz:instagram:18109983005325688:17915040600588977",
+   "qayda": "iz",
+   "sebeb": "eyni hadisə 548 dəqiqə arayla (ortaq adlar: xızı, qarah); yeni inkişaf yoxdur",
+   "postlar": [
+    "2026-11-30 08:22 video «Xızı rayonunda Dövlət Sərhəd Xidmətinin hərbi helikopterinin qəzaya uğramasından beş il ötür»",
+    "2026-11-30 17:30 video «Qaraheybət poliqonunda hərbi helikopterin qəzaya uğramasından 5 il ötür»"
    ]
   }
  ]
