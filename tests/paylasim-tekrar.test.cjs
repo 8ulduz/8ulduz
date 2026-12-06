@@ -107,7 +107,7 @@ test("the retry posts only to the failed network, writes into the first attempt'
 
 test("the first attempt was in fact published (the error came after publishing): the platform's own list stops the retry", async () => {
   const { st } = await ilkCehd();
-  const igList = [{ caption: `${X.title}\n\n${X.text}`, timestamp: new Date(Date.now() - 12 * 60e3).toISOString(), media_type: "VIDEO" }];
+  const igList = [{ caption: `${X.title}\n\n${X.text}`, timestamp: new Date(SONRA - 12 * 60e3).toISOString(), media_type: "VIDEO" }];
   const p = platforma({ igList }), logs = [];
   const r = await SV.paylas({ dir: qovluq(), env: ENV, now: SONRA, state: st, fetch: p.f, log: s => logs.push(s), tekrar: { nets: ["instagram"], pt: PT, cehd: 1 } });
   assert.deepEqual([r.posted, r.failed, p.say.ig], [[], [], 0]);
