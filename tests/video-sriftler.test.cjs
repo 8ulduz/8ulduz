@@ -43,9 +43,9 @@ test("tam en kadrı blokun üstündədir: blokun sərhədi tək ədəd olanda (1
       assert.ok(m.sx % 2 === 0 && m.sy % 2 === 0, "cüt ölçü (yuv420)");
     }
   }
-  // Üfüqi kadrın altı blokun sərhədinə dirənir (boşluq yoxdur).
+  // Üfüqi kadrın altı blokun sərhədinə dirənir (boşluq yoxdur; sahib, 2026-12-06): tək sərhəd (1005) cütə aşağı — 1004.
   const m = V.tamEnXerite({ w: 1920, h: 1080, blokUst: 1005 });
-  assert.equal(-m.oy + m.sy, 1005);
+  assert.equal(-m.oy + m.sy, 1004);
 });
 
 // Nümunə işi 47625145566 (Məhəmmədi, mənbə 720×900, tam en): altyazı 84 olanda blok 99 px qalxdı və kadr 752×940 oldu — yazıdan əvvəlkindən
@@ -67,9 +67,9 @@ test("yazı böyüyəndə video kiçilmir: hündür kadr (4:5, 3:4, 720×1088) t
     assert.ok(k.kw % 2 === 0 && k.kh % 2 === 0 && Math.abs(k.kw / k.sh - w / h) < 0.01, `${w}×${h}: böyütmədə nisbət saxlanır (${k.kw}×${k.sh})`);
     if (min === 1080) assert.ok(k.kesik && k.kx === 0 && k.ky === 0 && k.ky + k.kh === Math.floor(b.lineTop / 2) * 2, `${w}×${h}: tam en, artığı kəsilir — ${JSON.stringify(k)}`);
   }
-  // Üfüqi kadr (16:9) tündləşmədən yuxarıda qalır — altı fadeTop-a dirənir (Bahar Muradova qaydası, 2026-12-02).
+  // Üfüqi kadr (16:9) blokun dərhal üstündə bitir — altı lineTop-dadır (sahib, 2026-12-06: «2 sətir olanda altda xeyli boş yer qalır. qalmasın»; əvvəl fadeTop idi).
   const u = kadr(1920, 1080);
-  assert.deepEqual([u.kw, u.kh, u.ky + u.kh], [1080, 608, b.fadeTop]);
+  assert.deepEqual([u.kw, u.kh, u.ky + u.kh], [1080, 608, Math.floor(b.lineTop / 2) * 2]);
 });
 
 test("Çekmeköy: qısa başlıqla başlıq iri ölçüdədir (≥ 96); qısa başlıq olmasa uzun başlıq kiçilir — buna görə dünya və X sorğusu onu yazır", () => {

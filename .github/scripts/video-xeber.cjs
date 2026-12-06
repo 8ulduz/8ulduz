@@ -1003,15 +1003,18 @@ const uzSigir = (c, uzler, o = {}) => { if (o.plan > 0 || !fitsWide(c) || !Array
 // bilinmirsə) mərkəz, c.cy (0–1, şaquli fokus) verilibsə onun ətrafı. Üzlər pəncərəyə sığmırsa yuxarıdakı üzün başı saxlanır.
 function tamEnXerite(c) {
   const fh = Math.round(W * c.h / c.w / 2) * 2;
-  if (c.blokUst > 0 && fh > c.blokUst) {
+  // Kadr blokun dərhal üstündə bitir (sahib, 2026-12-06, canlı IG: «üstüstə minmə var. 2 sətir olanda altda xeyli boş yer qalır.
+  // qalmasın.»): kadrın altı kadrAlt-dır (blok().lineTop — loqo sətrinin üstü), üfüqi kadr da (əvvəl fadeTop-da bitirdi, blokla arasında
+  // ~110 px tünd zolaq qalırdı). Blok aşağıya yapışıqdır (blok: başlığın altı xəttin, xətt təhlükəsiz zonanın sərhədindədir) — 1 sətirli
+  // başlıqda blok kiçilir, kadr aşağı enir. Qalan yer yalnız yuxarıdadır (bulanıq fon). kadrAlt yoxdursa sərhəd blokUst-dür.
+  if (c.blokUst > 0) {
     // Cüt ölçü aşağı yuvarlanır (koordinator, 2026-12-06): sərhəd tək olanda (1005) yuxarı yuvarlaq kadrı blokun 1 px içinə salırdı (overlay y −1).
     const alt = Math.floor(Math.max(c.blokUst, c.kadrAlt > 0 ? c.kadrAlt : 0) / 2) * 2;
-    if (fh <= alt) return { sx: W, sy: fh, ox: 0, oy: 0 };   // tam en sığır: yuxarıdan başlayır, altı keçidin zonasındadır
+    if (fh <= alt) return { sx: W, sy: fh, ox: 0, oy: -(alt - fh) };   // tam en sığır: altı blokun üstünə dirənir
     const oy = Number.isFinite(c.tamOy) && c.tamOy >= 0 && c.tamOy <= fh - alt ? c.tamOy : tamEnKesimYeri(c, fh, alt);   // tamOy — ortukKlip (yad zolaq)
     return { sx: W, sy: fh, ox: 0, oy, kh: alt };
   }
-  const ust = c.blokUst > 0 ? c.blokUst - fh : Math.round((H - fh) / 2);
-  return { sx: W, sy: fh, ox: 0, oy: -ust };
+  return { sx: W, sy: fh, ox: 0, oy: -Math.round((H - fh) / 2) };
 }
 // Hündür tam en kadrında görünən pəncərənin (hündürlüyü kh) böyüdülmüş klipdəki yuxarı yeri (cüt piksel).
 function tamEnKesimYeri(c, fh, kh) {
