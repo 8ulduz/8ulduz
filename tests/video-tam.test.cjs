@@ -20,22 +20,24 @@ test("tam: only sahib: true or tam: true makes a whole clip; the owner's longest
   assert.equal(V.storyFields({ title: "Çiyələk", tam: true, sahib: "2127" }).sahib, 1);
   assert.equal(V.storyFields({ title: "Adi" }).sahib, undefined);
   for (const a of [{}, { sahib: "true" }, { tam: 1 }, null]) assert.equal(M.tamKlip(a), false, JSON.stringify(a));
-  assert.equal(V.TAM_MAX_S, 120);
-  assert.equal(V.SAHIB_MAX_S, 116, "bütöv sığan ən uzun klip (sonluq 3,3 s + 0,3 s)");
+  assert.equal(V.TAM_MAX_S, 180, "3 dəqiqə qaydası (sahib, 2026-12-06)");
+  assert.equal(V.SAHIB_MAX_S, 176, "bütöv sığan ən uzun klip (sonluq 3,3 s + 0,3 s)");
   for (const d of [88.8, 97.7, 103.1]) assert.ok(d <= V.SAHIB_MAX_S, String(d));
   assert.equal(M.TAM_PENCERE_S, V.TAM_MAX_S, "yoxlamaların pəncərəsi videonun həddi qədərdir");
-  assert.equal(V.MAX_S, 90, "adi videolar — ümumi hədd 90 s (sahib, 2026-12-06); tam klip 120 s-də qalır");
+  assert.equal(V.MAX_S, 180, "bütün videolar — 3 dəqiqə (sahib, 2026-12-06)");
 });
 
-test("tam: the frame check samples the whole 120 s window at the same density; ordinary clips use the common 90 s window", () => {
+test("tam: the frame check samples the whole 180 s window at ~10 s density (one request)", () => {
   const adi = M.kadrVaxtlari(97.7);
   assert.equal(adi.length, M.KADR_SAY);
-  assert.ok(adi.at(-1) <= 90, JSON.stringify(adi));
+  assert.ok(adi.at(-1) <= 180, JSON.stringify(adi));
   const tam = M.kadrVaxtlari(150, M.TAM_KADR_SAY, true);
-  assert.equal(tam.length, 12);
+  assert.equal(tam.length, 18);
   assert.equal(tam[0], 0.3);
-  assert.equal(tam.at(-1), 119.7, "pəncərənin sonu da (120 − 0,3)");
-  assert.ok(tam.every((t, i) => !i || t - tam[i - 1] <= 11), "kadrlar arası ~11 s");
+  assert.equal(tam.at(-1), 149.7, "klipin öz sonuna qədər (150 − 0,3)");
+  assert.ok(tam.every((t, i) => !i || t - tam[i - 1] <= 10), "kadrlar arası ≤ 10 s");
+  const uc = M.kadrVaxtlari(180, M.TAM_KADR_SAY, true);
+  assert.ok(uc.length === 18 && uc.at(-1) === 179.7 && uc.every((t, i) => !i || t - uc[i - 1] <= 10.6), JSON.stringify(uc));
   assert.equal(M.kadrVaxtlari(103.1, M.TAM_KADR_SAY, true).at(-1), 102.8, "baca (103,1 s): öz sonuna qədər");
 });
 
@@ -58,12 +60,12 @@ test("tam: the montage plan shows the clip from its first to its last frame, the
     assert.equal(b.klipSon, Math.round((d - 0.25) * 100) / 100);
     assert.ok(b.duration <= V.TAM_MAX_S, String(b.duration));
   }
-  // Həddən uzun tam klip (125 s): sonu saxlanır, başı düşür, video 120 s-dən uzun deyil.
-  const u = V.timeline({ ...p, klip_s: 120, min_s: 120, tam: true, tamMax: V.TAM_MAX_S }, null);
-  assert.equal(Math.round((u.klipBas + u.klipSon) * 100) / 100, 120, "sonu daxildir");
-  assert.ok(u.klipBas > 0 && u.klipBas < 4, String(u.klipBas));
+  // Həddən uzun klip (180 s — render onu qapiXeta ilə saxlayır, tests/tam-90): plan yenə sonu saxlayır, video 180 s-dən uzun deyil.
+  const u = V.timeline({ ...p, klip_s: 179.75, min_s: 179.75, tam: true, tamMax: V.TAM_MAX_S }, null);
+  assert.equal(Math.round((u.klipBas + u.klipSon) * 100) / 100, 179.75, "sonu daxildir");
+  assert.ok(u.klipBas > 0 && u.klipBas < 5, String(u.klipBas));
   assert.ok(u.duration <= V.TAM_MAX_S, String(u.duration));
-  // Eyni klip tam olmadan: 90 s-lik video (ümumi hədd).
+  // Eyni klip tam olmadan: ≤ 180 s (ümumi hədd).
   const adi = V.timeline({ ...p, klip_s: 90, min_s: 90 }, null);
   assert.ok(adi.duration <= V.MAX_S);
   // Tərcüməli tam klip: danışıqdan sonrakı səssiz hissə də göstərilir (adi klipdə TERCUME_QUYRUQ_S sonra kəsilir).
@@ -108,36 +110,33 @@ test("tam: overlay finding, the pre-montage check and the render are wired to th
 
 // Son format yoxlaması (sosial-video.yml «Videonu yoxla»): bütöv klip TAM_MAX_S-dək keçir, qalan video 60 s-dək (iş 46858811363,
 // Ms. Rachel — 71,6 s-lik bütöv klip «müddət» ilə dayandı). Yoxlamanın öz kodu iş axınındadır: həmin sətir burada işlədilir.
-test("tam: the final format check lets a whole clip show up to SAHIB_MAX_S (video ≤ TAM_MAX_S with the outro); every other video stays ≤ 90 s", () => {
+test("tam: the final format check lets a whole clip show up to SAHIB_MAX_S (video ≤ TAM_MAX_S with the outro); every video stays ≤ 180 s", () => {
   const yml = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "sosial-video.yml"), "utf8");
   const setir = bas => yml.split("\n").find(l => l.trim().startsWith(bas));
   const a = setir("const VXM = "), b = setir("if (!(m.duration >= 8 && m.duration <= maxS))"), c = setir("if (m.tam === true && !(Number(m.klipSon) > 0");
   assert.ok(a && b && c, "«Videonu yoxla» addımında müddət həddi və bütöv klipin SAHIB_MAX_S həddi");
   const yoxla = new Function("m", "require", ["const bad = [];", a, b, c, "return bad;"].join("\n"));
   const req = p => require(path.join(__dirname, "..", p));
-  assert.equal(V.TAM_MAX_S, 120);
-  assert.equal(V.SAHIB_MAX_S, 116);
+  assert.equal(V.TAM_MAX_S, 180);
+  assert.equal(V.SAHIB_MAX_S, 176);
   assert.deepEqual(yoxla({ tam: true, duration: 71.6, klipSon: 68 }, req), [], "Rachel: 71,6 s bütöv klip (68 s göstərilir) keçir");
-  assert.deepEqual(yoxla({ tam: true, duration: 119.6, klipSon: 116 }, req), [], "SAHIB_MAX_S-lik klip sonluqla keçir");
-  assert.match(yoxla({ tam: true, duration: 119.9, klipSon: 117 }, req).join(" | "), /göstərilən hissəsi 117 s \(hədd SAHIB_MAX_S 116 s\)/);
-  assert.match(yoxla({ tam: true, duration: 120.4, klipSon: 116 }, req)[0], /müddət 120\.4 \(hədd 120 s\)/);
+  assert.deepEqual(yoxla({ tam: true, duration: 179.6, klipSon: 176 }, req), [], "SAHIB_MAX_S-lik klip sonluqla keçir");
+  assert.match(yoxla({ tam: true, duration: 179.9, klipSon: 177 }, req).join(" | "), /göstərilən hissəsi 177 s \(hədd SAHIB_MAX_S 176 s\)/);
+  assert.match(yoxla({ tam: true, duration: 180.4, klipSon: 176 }, req)[0], /müddət 180\.4 \(hədd 180 s\)/);
   assert.match(yoxla({ tam: true, duration: 71.6 }, req)[0], /göstərilən hissəsi undefined/, "klipSon yoxdursa bütöv klip getmir");
-  assert.deepEqual(yoxla({ duration: 71.6, klipSon: 68 }, req), [], "adi video 90 s-dək keçir (ümumi hədd, 2026-12-06)");
-  assert.match(yoxla({ duration: 91.2, klipSon: 87 }, req)[0], /müddət 91\.2 \(hədd 90 s\)/, "bütöv olmayan video 90 s-dən uzun getmir");
-  assert.match(yoxla({ tam: "1", duration: 91.2 }, req)[0], /hədd 90 s/, "yalnız tam: true");
+  assert.deepEqual(yoxla({ duration: 171.6, klipSon: 168 }, req), [], "istənilən video 3 dəqiqədək keçir (2026-12-06)");
+  assert.match(yoxla({ duration: 181.2, klipSon: 177 }, req)[0], /müddət 181\.2 \(hədd 180 s\)/, "heç bir video 3 dəqiqədən uzun getmir");
   assert.match(yoxla({ tam: true, duration: 6, klipSon: 3 }, req)[0], /müddət 6/);
 });
 
-// Reqressiya (koordinator, 2026-12-06): #684-ün ilk variantı sahibin tam klipini 90 s-ə endirmişdi — 97,7 s-lik pişik klipinin başından 4,1 s,
-// sonundan 7,7 s düşdü (iş 47626204032). Sahibin «tam verilsin», «epizod sonadək» qaydası: tam klip 120 s-dək, ≤ SAHIB_MAX_S (116) bütöv.
-test("regression: the owner's 97.7 s whole clip is shown whole (not cut to 90); a 118 s whole clip is cut to fit 120 with its end kept", () => {
+// Reqressiya (sahib, 2026-12-06: «Heç bir video yarımçıq kəsilməsin. qayda budur. 3 dəq razıyam-istənilən video.»): 97,7, 128 və
+// 175 s-lik klip bütöv göstərilir (klipBas 0, göstərilən = dur − 0,25, video ≤ 180 s). 190 s-lik klipdən video yoxdur (tests/tam-90.test.cjs).
+test("regression: 97.7, 128 and 175 s clips are shown whole — first frame to last, video ≤ 180 s", () => {
   const p = V.prepare(fixture, { cats: [], footage: true });
-  const b = V.timeline({ ...p, klip_s: 97.45, min_s: 97.45, tam: true, tamMax: V.TAM_MAX_S }, null);
-  assert.equal(b.klipBas, 0, "başı düşmür");
-  assert.equal(b.klipSon, 97.45, "göstərilən hissə = dur − 0,25");
-  assert.ok(b.duration <= 120 && b.duration > 90, String(b.duration));
-  const u = V.timeline({ ...p, klip_s: 117.75, min_s: 117.75, tam: true, tamMax: V.TAM_MAX_S }, null);
-  assert.ok(u.klipBas > 0, "118 s: başı düşür");
-  assert.equal(Math.round((u.klipBas + u.klipSon) * 100) / 100, 117.75, "sonu saxlanır");
-  assert.ok(u.klipSon <= V.SAHIB_MAX_S + 0.5 && u.duration <= 120, JSON.stringify({ son: u.klipSon, d: u.duration }));
+  for (const dur of [97.7, 128, 175]) {
+    const k = Math.round((dur - 0.25) * 100) / 100, b = V.timeline({ ...p, klip_s: k, min_s: k, tam: true, tamMax: V.TAM_MAX_S }, null);
+    assert.equal(b.klipBas, 0, `${dur}: başı düşmür`);
+    assert.equal(b.klipSon, k, `${dur}: göstərilən hissə = dur − 0,25`);
+    assert.ok(b.duration <= 180, String(b.duration));
+  }
 });

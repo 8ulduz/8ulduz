@@ -465,7 +465,7 @@ test("youtube: hooked to the video module — main only, real posting runs only,
   for (const s of ["YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"]) assert.match(call, new RegExp(`${s}:\\n\\s+required: false`), `${s} workflow_call-da elan olunub`);
   // Video modulu 90 s-dək hazırlayır (sahib, 2026-12-06); YouTube-un öz qoruyucusu sahibdən olmayan 60 s-dən uzun Shorts-u ötürür
   // (Content ID qaydası — kəsilmir, yüklənmir).
-  assert.ok(require("../.github/scripts/video-xeber.cjs").MAX_S <= 90);   // sahibin/tam klipi 120 s — YouTube sahib həddi 180 s
+  assert.ok(require("../.github/scripts/video-xeber.cjs").MAX_S <= 180);   // 3 dəqiqə qaydası — YouTube sahib həddi 180 s, qalanı 60 s
   assert.match(fs.readFileSync(path.join(root, ".github/scripts/youtube.cjs"), "utf8"), /maxS: Math\.max\(1, Math\.min\(num\(env\.YOUTUBE_MAX_S, 60\), 60\)\)/);
 });
 
@@ -735,7 +735,8 @@ test("youtube: the owner's pick goes up to 3 minutes; its block is logged withou
   assert.match(Y.shortsReason(info, o), /60 saniyədən uzundur/);
   assert.equal(Y.shortsReason(info, { ...o, maxS: o.sahibMaxS }), "");
   const yt = require("fs").readFileSync(require("path").join(__dirname, "..", ".github", "scripts", "youtube.cjs"), "utf8");
-  assert.match(yt, /shortsReason\(mp4Info\(buf\), m\.sahib \|\| opt\.el \? \{ \.\.\.opt, maxS: opt\.sahibMaxS \} : opt\)/);
+  assert.match(yt, /shortsReason\(mp4Info\(buf\), shortsOpt\(m, opt\)\)/);
+  assert.match(yt, /const shortsOpt = \(m, opt\) => \(m\?\.sahib \|\| opt\.el \? \{ \.\.\.opt, maxS: opt\.sahibMaxS \} : opt\);/);
   assert.equal(Y.durKeyOf({ kind: "x", sahib: 1, source: "Massimo (X)" }), "sahib");
   const sec = NOW / 1000, logs = [];
   const state = { posted: { a: { t: sec - 3600, v: "SaHiBvIdEo1", k: "x", s: "Massimo (X)", sh: 1 }, b: { t: sec - 3600, v: "SaHiBvIdEo2", k: "x", s: "TMZ (X)", sh: 1 } } };

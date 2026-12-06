@@ -72,16 +72,16 @@ test("futbol: the same match's pages in the feed (outside the event group) are s
   assert.deepEqual(F.macSehifeleri({ ...a, title: "Qarabağ qalib gəldi", summary: "" }, lent), []);
 });
 
-test("futbol: each goal's moment fits 90 s — 5 s before, 2 after; shortened (never dropped) when the goals don't fit", () => {
+test("futbol: each goal's moment fits 180 s — 5 s before, 2 after; shortened (never dropped) when the goals don't fit", () => {
   const plan = Array.from({ length: 6 }, (_, i) => ({ klip: 0, t: 10 + i * 20 }));
   const p = F.parcalar(plan, () => 200);
   assert.deepEqual(p.map(q => [q.ss, q.to]).slice(0, 2), [[5, 12], [25, 32]]);
-  // 15 qol (7 s-lik an 105 s edər) 90 s-ə sığmır: an qısalır, qol atılmır.
-  const on = F.parcalar(Array.from({ length: 15 }, (_, i) => ({ klip: 0, t: 10 + i * 20 })), () => 400);
-  assert.equal(on.length, 15, "qol atılmır");
-  assert.ok(on.reduce((s, q) => s + q.to - q.ss, 0) <= 90 && on[0].ss < 10 && on[0].to > 10 && on[0].to - on[0].ss < 7, JSON.stringify(on.slice(0, 2)));
-  assert.equal(F.parcalar(Array.from({ length: 50 }, (_, i) => ({ klip: 0, t: 10 + i * 20 })), () => 1500), null, "50 qol sığmır");
-  assert.equal(F.MAX_S, 90);
+  // 30 qol (7 s-lik an 210 s edər) 180 s-ə sığmır: an qısalır, qol atılmır.
+  const on = F.parcalar(Array.from({ length: 30 }, (_, i) => ({ klip: 0, t: 10 + i * 20 })), () => 700);
+  assert.equal(on.length, 30, "qol atılmır");
+  assert.ok(on.reduce((s, q) => s + q.to - q.ss, 0) <= 180 && on[0].ss < 10 && on[0].to > 10 && on[0].to - on[0].ss < 7, JSON.stringify(on.slice(0, 2)));
+  assert.equal(F.parcalar(Array.from({ length: 80 }, (_, i) => ({ klip: 0, t: 10 + i * 20 })), () => 2000), null, "80 qol (ən qısası 2,5 s — 200 s) sığmır");
+  assert.equal(F.MAX_S, 180);
 });
 
 test("futbol: the real case (run 46283197337) — one clip with only the opponent's goal → no video, the reason is logged; all 6 goals from the event's pages → a chronological cut", async () => {

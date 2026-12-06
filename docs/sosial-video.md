@@ -134,26 +134,37 @@ Bəyənmənin mövzu üzrə medianı ümumi medianın 0,8–0,9 qatıdır: dövl
 - **Hava videosu.** Yalnız hadisəli günlərdə (qar, güclü külək, xəbərdarlıq) hazırlana bilər.
 - **Bir həftədən sonra ölçü.** Eyni üsulla öz Reels baxışlarımız müqayisə olunacaq: bölmə əmsalları baku.ws-in auditoriyasından götürülüb, bizimkini öz rəqəmlərimiz təsdiqləməlidir.
 
-## Videonun uzunluğu: ümumi hədd 90 s (sahib, 2026-12-06)
+## Videonun uzunluğu: 3 dəqiqə, heç bir video yarımçıq kəsilmir (sahib, 2026-12-06)
 
-Sahib: «Videolar biraz uzun olsa da tam verilsin ki, anlaşılsın». Hədd Facebook Reels API-nin 90 s-idir. IG, TikTok və sahibin YouTube videoları onu qəbul edir.
+Sahibin qaydası: «Heç bir video yarımçıq kəsilməsin. qayda budur. 3 dəq razıyam-istənilən video.» Bu, eyni gün qoyulan 90 s-lik ümumi həddi («Videolar biraz uzun olsa da tam verilsin ki, anlaşılsın», #684) əvəz edir.
 
-- **Bir hədd.** `video-xeber.cjs` `MAX_S` = 90 s, adi növlərin hamısı üçün: mənbə klipi, dünya, X, kanal, hesab, futbol toplusu. Sahibin və tam klipi bu həddən kənardır: `TAM_MAX_S` 120 s, `SAHIB_MAX_S` 116 s bütöv göstərilir (koordinator, 2026-12-06 — «epizod sonadək» geriləməsin), yoxlama pəncərəsi `TAM_PENCERE_S` 120 s, 12 kadr. Adi videoda bu pəncərələr də eyni 90 s-dir:
-  - kadr yoxlaması (`video-menbe.cjs` `KADR_PENCERE_S`, 9 kadr);
-  - danışığın yazısı (`YAZI_SANIYE` 90);
-  - tərcümə (`TERCUME.pencere_s`);
-  - yad örtük yoxlaması.
+- **Bir hədd — 180 s, bütün növlər üçün:** X, kanal, mənbə klipi, dünya, hesab, sahib/tam, futbol toplusu. Video sonluqla ≤ 180 s. Hər yerdə eyni dəyər:
+  - `video-xeber.cjs` `MAX_S` = `TAM_MAX_S` = `KLIP_PENCERE_S` = 180, `SAHIB_MAX_S` 176 (sonluqla bütöv sığan ən uzun klip);
+  - kadr yoxlaması (`video-menbe.cjs` `KADR_PENCERE_S` = `TAM_PENCERE_S` 180, 18 kadr);
+  - danışığın yazısı (`YAZI_SANIYE` 180), tərcümə (`TERCUME.pencere_s` 180), yad örtük yoxlaması;
+  - futbol `MAX_S` 180; kanal namizədi ≤ 176 s (uzunu seçimdə ötürülür).
 
-  Bu dəyərlər bir-birindən ayrılmasın deyə `tests/tam-90.test.cjs` onları bağlayır.
-- **Mənbə sığırsa** (sonluqla 90 s-ə, klip ≤ ~86 s), bütöv göstərilir.
-- **Uzundursa**, sonu saxlanır, başı düşür. Kəsim sərhəddə olur:
-  - danışıq və ya oxuma varsa, səs sərhədi (`video-serhed.cjs` — cümlə sonu, sözlər arası fasilə);
-  - yoxdursa, başdan sonrakı 8 s-dəki ilk səhnə dəyişikliyi (`sahneSerhedi`, ffmpeg scene ≥ 0,35). Tapılmasa, baş yerində qalır.
-  - `VIDEO_SAHNE=0` səhnə sərhədini söndürür.
-- **Sahibin növbəsi** 180 s-dək mənbəni götürür: ≤ 116 s bütöv, daha uzunu sərhəddə kəsilir (sonu saxlanır, başı səs və ya səhnə sərhədinə çəkilir).
-- **Facebook.** Adi video 90 s-dən uzun olmur. Sahibin 90 s-dən uzun tam videosu Reels yox, səhifə videosu kimi gedir (`sehifeVideo`; `VIDEO_FB_UZUN=0` — ötür).
-- **YouTube.** Sahibdən olmayan 60 s-dən uzun Shorts ötürülür (Content ID qaydası), yəni 60–90 s-lik videolar YouTube-a getmir. Bu siyasəti sahib dəyişə bilər.
-- **Ölçü** (iş 47622471307, 24 saat, 31 video): X kliplərinin 6-sı 65–135 s idi və 55 s-ə kəsilirdi, sonundan 32–76 s atılırdı. Putin klipi 93 s idi, 32 s göstərilmişdi. Montaj («Video hazırla») median 115 s, ən çox 248 s; 90 s-lik videoda təxminən +50%.
+  Bu dəyərləri `tests/tam-90.test.cjs` bağlayır.
+- **Klip bütövdür.** Göstərilən hissə 0 s-dən `dur − 0,25` s-ədək (son kadr təkrarlanmasın). Səs və səhnə sərhədi bütöv klipə toxunmur. 3 dəqiqəyə sığmayan klipdən video hazırlanmır (`qapiXeta` — növbəti namizəd), jurnalda: «klip N s — 3 dəqiqədən uzundur, yarımçıq kəsilmir». Plan klipin başını atmalı və ya sonunu `dur − 0,5` s-dən çox kəsməli olsa (məs. sonluq oxunuşu uzundur), video yenə hazırlanmır: «bütöv sığmır». Yeganə istisna — klipin içinə sonradan qoyulmuş reklam kartı (Ms. Rachel): o örtülür, vaxt kəsilmir.
+- **Oxunuşlu video (Babək).** Oxunuş bitəndən sonra klip dayanmır, axıradək gedir. Oxunuşdan sonra klipin öz səsi 0,6 s-lik yumşaq girişlə açılır (`klipSesAraligi`, `ffmpegArgs` `klipSes`; klipin səsi yoxdursa əvvəlki kimi). Oxunuşun sığmayan cümlələri düşür, klip yox.
+- **Tərcümə.** Danışıq kəsilmir: köhnə `tercumeKes` (cümlə sonunda kəsim) çıxarılıb. Altyazılar öz vaxtında, klipin sonunadək. `TERCUME_EHATE` (90%) qalır.
+- **Sahibin növbəsi.** 176 s-dən uzun element gözləmir — rədd sayılır, səbəbi jurnala bir dəfə yazılır (`VD.sahibUzunlar`).
+- **Kadr yoxlaması.** Əlavə Gemini sorğusu yoxdur: kadr yoxlaması bir sorğuda 18 kadr göndərir (~10 s-dən bir; 180 s-lik klipdə 0,3 … 179,7 s). Montajdan əvvəlki yoxlama (`onYoxla`) və son qapı da əvvəlki kimi bir sorğudur.
+- **Platformalar.**
+
+  | Platforma | ≤ 60 s | 61–90 s | 91–180 s | Kod |
+  |---|---|---|---|---|
+  | Instagram | Reels | Reels | Reels (API: 3 s – 15 dəq, ≤ 300 MB) | `sosial-video.cjs` instagram |
+  | Facebook | Reels | Reels (3–90 s) | səhifə videosu (`sehifeVideo`, `POST /{page}/videos`); `VIDEO_FB_UZUN=0` — ötür | `FB_REELS_MAX_S` 90 |
+  | YouTube | Shorts | yalnız sahibin videosu | yalnız sahibin videosu (≤ 180 s) | `youtube.cjs` `shortsOpt`: `maxS` 60, `sahibMaxS` 180 |
+  | TikTok | düstur | düstur | düstur; ən uzun müddəti hesab üçün API verir | `creator_info` → `max_video_post_duration_sec` |
+
+  - **YouTube-da «sahib»** — yalnız sahibin elementi: video.json-da `sahib: 1` yalnız xeber.json-da `sahib` (növbə — elementin id-si; hesab siyahısı — `true`) olanda yazılır. Əl ilə göndərmə (`YOUTUBE_EL=1`) də sahibin hərəkətidir. Bütöv klip (`tam`) sahib **deyil**, ayrıca işarədir (koordinator, 2026-12-06: «sahibdən olmayan, 60 s-dən uzun klip YouTube-a getmir» — Content ID). 2026-12-01-dən (#595) canlı X-in danışıqlı klipi (`tam: true`) video.json-da `sahib: 1` alırdı, 61–120 s-lik yad klip YouTube-a gedirdi; 3 dəqiqə qaydası ilə 176 s-ə qədər olardı (ölçü işləri 47643280714 — ABC 129,9 s, 47642680932 — XB-70 175,8 s). Bunu `tests/tam-90.test.cjs` bağlayır: 61–120 s-lik X `tam` klipi getmir, sahibin 170 s-lik videosu gedir, 175 s-lik kanal klipi getmir.
+  - Facebook səhifə videosu canlı işdə keçib: iş 47073822335 (101 s, 51,5 MB), iş 47076143486 (107 s, 35,5 MB). Ölçü işlərində (129,9 s, 175,8 s) qərar `sehifeVideo`-dur.
+  - TikTok düsturu: dünya/X/hesab videosundan yalnız qaynar və sahibin elementi gedir. Bütöv X klipi də artıq sahib sayılmır.
+- **Faylın ölçüsü.** «Videonu yoxla» 100 MB-dan böyük faylı saxlayır. Video bitreytinin tavanı uzunluğa görədir (`maxrateOf`, hədəf 68 MB): 180 s-də ~2,9 Mbit/s (bufsize 2×), qısa videoda əvvəlki 8 Mbit/s, ən az 2,5 Mbit/s. CRF 21 qalır.
+- **Vaxt.** Montaj və yazı uzanır (180 s-lik klip). Yazının keşi: eyni fayl (sha1 + model + saniyə) təkrar yazılmır — `video-yazi.cjs` `yazBir`, `YAZI_KES_FAYL` = `.sosial-video/yazi-kes.json` (yalnız canlı iş; 400 element, 48 saat). Ölçü (24 saat): kiçik yazı 2039 dəfə, median 6,7 s.
+- **Əvvəlki ölçü** (iş 47622471307, 24 saat, 31 video): X kliplərinin 6-sı 65–135 s idi və 55 s-ə kəsilirdi, sonundan 32–76 s atılırdı. Putin klipi 93 s idi, 32 s göstərilmişdi. Montaj («Video hazırla») median 115 s, ən çox 248 s.
 
 ## Video mövzuları (sahibin qərarı, 2026-11-26)
 
