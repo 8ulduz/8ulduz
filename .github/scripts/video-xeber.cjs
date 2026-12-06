@@ -1100,6 +1100,8 @@ function sonKadr(tl) {
 // oxunuşu bitəndən (voiceCut.keepUntil) klipin sonunadək (klipSon) klipin səsi yumşaq girişlə açılır və sonluqdan əvvəl sönür; oxunuş
 // zamanı və sonluqda klip səssizdir (əvvəlki kimi). → [başlanğıc, son] və ya null (ara 1,5 s-dən azdır).
 const KLIP_SES_GIRIS_S = 0.6;
+// Orijinal səsli klipin sonunda sönmə (s) və bütöv klipdə görüntünün mənbə sonundan əvvəl donduğu pay (p.klip_s = mv.dur − 0,25).
+const SES_SONME_S = 0.8, KLIP_SON_PAY_S = 0.25;
 function klipSesAraligi(tl) {
   const ku = Number(tl?.voiceCut?.keepUntil), ks = Number(tl?.klipSon);
   return Number.isFinite(ku) && Number.isFinite(ks) && ks - ku >= 1.5 ? [Math.round(ku * 100) / 100, Math.round(ks * 100) / 100] : null;
@@ -1152,7 +1154,13 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
     // klip bitəndən sonra (və sonluqda) sükut.
     args.push(...(tl.klipBas > 0 ? ["-ss", tl.klipBas.toFixed(2)] : []), "-i", origAudio);
     // Səs sərhədi (video-serhed.cjs): fasilədən qısa yumşaq giriş, klipin sonunda yumşaq sönmə — sonluq kartından əvvəl bitir.
-    const sonme = tl.sonme > 0 && tl.klipSon > 0 ? `,afade=t=out:st=${Math.max(0, tl.klipSon - tl.sonme).toFixed(2)}:d=${tl.sonme.toFixed(2)}` : "";
+    // Sərhədsiz klip (sahib, 2026-12-06: «səs qəfil kəsilir, elə bildim yarımçıqdır» — Marksofon, iş 47668535145: səs mənbənin sonunda,
+    // 11,74 s-də birdən susurdu, ardınca 3,5 s sükut): səs klipin sonunda SES_SONME_S ərzində sönür. Bütöv klipdə (başdan, p.tam) səs
+    // mənbənin sonunadək gedir — görüntü klip_s = dur − KLIP_SON_PAY_S-də donur, səs isə son 0,25 s-i də çalır. Səs izi bəzən faylın
+    // müddətindən qısadır: sönmə tərsinə çevrilmiş izin başına qoyulur (areverse, afade in, areverse) — həmişə izin öz sonunda bitir.
+    const sesSon = tl.klipSon > 0 ? tl.klipSon + (p?.tam && !(tl.klipBas > 0.05) ? KLIP_SON_PAY_S : 0) : 0;
+    const sonme = tl.sonme > 0 && tl.klipSon > 0 ? `,afade=t=out:st=${Math.max(0, tl.klipSon - tl.sonme).toFixed(2)}:d=${tl.sonme.toFixed(2)}`
+      : sesSon > 0 ? `,aresample=48000,atrim=0:${sesSon.toFixed(2)},areverse,afade=t=in:st=0:d=${SES_SONME_S},areverse` : "";   // loudnorm 192 kHz verir: areverse 48 kHz-də yaddaşı 4 dəfə az tutur
     const giris = tl.giris > 0 ? `,afade=t=in:st=0:d=${tl.giris.toFixed(2)}` : "";
     audio = `[${ai}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11${giris}${sonme},apad,atrim=0:${D},aresample=48000[a]`;
   } else {
@@ -1542,7 +1550,7 @@ function mp4Qutu(buf) {
   return { moov: !!moov, faststart: !!moov && (!mdat || moov.o < mdat.o), elst };
 }
 
-module.exports = { mp4Qutu, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { mp4Qutu, SES_SONME_S, KLIP_SON_PAY_S, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,

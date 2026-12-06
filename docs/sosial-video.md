@@ -1187,6 +1187,11 @@ Düzəlişlər:
 - Jurnal (Flora klipi, yeni montaj): «video: sərhəd — göstərilən 0.0–25.4 s → 0.0–23.7 s: son səs ortasında idi → 23.7 s (sakit an); başdan; sönmə 0.56 s (15 söz)». Son misra 23,8 s-də başlayıb mənbədə 25,35 s-də kəsilirdi — düşür.
 - Ölçü (29–30.11, 86 video): 49-u oxunuşlu (mənbənin səsi getmir), 1-ində səs yoxdur. Orijinal səsli 37 klipdən 20-si söz və ya səs ortasında bitirdi: 16-sı fasiləyə çəkilir, 4-ündə fasilə yoxdur və söz təsdiqlənmir — 1 s sönmə. Rədd 0. 16 klip təbii bitir.
 - `video.json` `serhed`: `bas`, `son`, `kesikBas`, `kesikSon`, `giris`, `sonme`. Söndürmək: `VIDEO_SERHED=0`.
+- **Sərhədsiz klipin sonu** (sahib, 2026-12-06: «səs qəfil kəsilir, elə bildim yarımçıqdır» — Marksofon, iş 47668535145, IG DgnTJOwOwkq). Bütöv klipdə sərhəd işləmir (başı və sonu mənbənindir), sönmə də yox idi. Görüntü `klip_s = dur − 0,25`-də (11,65 s) donur, səs isə kəsilmədən faylın sonunadək gedirdi: `fasileler.txt` — `silence_start: 11.74`, ardınca 3,5 s sükut. Səs birdən susub sonluğa sıçrayırdı.
+  - İndi səs klipin sonunda 0,8 s (`SES_SONME_S`) sönür. Bütöv klipdə (başdan, `p.tam`) səs mənbənin sonunadək gedir (`klipSon + 0,25`), başı düşən klipdə isə görüntünün kəsildiyi yerdə bitir. Sönmə izin öz sonuna qoyulur (`areverse,afade=t=in,areverse`), çünki səs izi faylın müddətindən qısa ola bilər. Sərhədli klipin öz sönməsi (`serhed.sonme`) dəyişmir.
+  - Sonluq qısaldılmır (3,3 s kart, tərtibat başqa işdədir): sönmüş səsdən sonra sükut sıçrayış kimi eşidilmir.
+  - Diktorlu yolda klipin öz səsi (`klipSesAraligi`) onsuz da 0,6 s girir və sonluqdan əvvəl 0,6 s sönür.
+  - Ölçü: PR-da «Səs sonu ölçüsü (PR)» addımı Marksofon ölçülü klipi real ffmpeg ilə yığır, son 1,5 s-i 0,25 s-lik pəncərələrdə (astats RMS) köhnə zəncirlə yanaşı göstərir.
 
 **1c. Altyazı donub qalmır** (koordinator, 2026-11-30; video-material ölçüsü).
 - İş 46590117336 (@misteralexandross, proyektor): klip 51,5 s, qrup 2 «oxunus», Babəkin 3 cümləsi 0–10,7 s. Son altyazı 10,70–51,28 s səssiz kadrda donub qaldı.
