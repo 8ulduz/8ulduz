@@ -13,8 +13,11 @@ const fs = require("fs"), path = require("path");
 
 const AZ_YER = new RegExp("(?<![\\p{L}])(?:azərbaycan|azerbaycan|bakı|baku|abşeron|xırdalan|sumqayıt|gəncə|mingəçevir|şirvan|naxçıvan|lənkəran|şəki|quba|qusar|xaçmaz|" +
   "şamaxı|qəbələ|şabran|siyəzən|xızı|qobustan|ismayıllı|ağsu|kürdəmir|göyçay|ucar|zərdab|ağdaş|yevlax|bərdə|tərtər|ağdam|ağcabədi|beyləqan|füzuli|" +
-  "cəbrayıl|zəngilan|qubadlı|laçın|kəlbəcər|şuşa|xankəndi|xocalı|xocavənd|ağdərə|goranboy|samux|şəmkir|tovuz|qazax|ağstafa|daşkəsən|gədəbəy|göygöl|" +
-  "zaqatala|balakən|qax|oğuz|salyan|neftçala|biləsuvar|saatlı|sabirabad|hacıqabul|imişli|cəlilabad|masallı|yardımlı|lerik|astara|naftalan|qarabağ|" +
+  // Başqa sözün başı olan adlara mənfi baxış (koordinator, 2026-12-06): Qazax — Qazaxıstan, qazaxlar (xalq) yox; Qax — qaxac, qaxınc yox;
+  // Oğuz — Oğuzhan, oğuzlar yox; Astara — İranın Astarası yox. Bakı-Qazax, Qazaxda, Qaxda, Oğuzda, Astarada qalır.
+  "cəbrayıl|zəngilan|qubadlı|laçın|kəlbəcər|şuşa|xankəndi|xocalı|xocavənd|ağdərə|goranboy|samux|şəmkir|tovuz|qazax(?![ıI]stan|[ıI]st|stan|lar)|ağstafa|" +
+  "daşkəsən|gədəbəy|göygöl|zaqatala|balakən|qax(?!ac|[ıI]nc)|oğuz(?!han|lar)|salyan|neftçala|biləsuvar|saatlı|sabirabad|hacıqabul|imişli|cəlilabad|" +
+  "masallı|yardımlı|lerik|(?<![iİ]ran(?:[ıI]n)?[\\s-]+)astara|naftalan|qarabağ|" +
   // Bakının rayon və qəsəbələri (Biləcəri, Məhəmmədli — 24 saatın səhv sayılan iki videosu); ümumi söz olanlar (qala, Xəzər, Qaradağ —
   // həm də Monteneqro) yoxdur.
   "biləcəri|məhəmmədli|masazır|zabrat|sabunçu|suraxanı|binəqədi|xətai|nəsimi|nərimanov|yasamal|səbail|pirallahı|mərdəkan|buzovna|bilgəh|" +

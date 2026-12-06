@@ -86,3 +86,33 @@ test("the window log writes az from the same function at selection (sn) and at s
   assert.equal((src.match(/az: azPay\(x\)/g) || []).length, 2, "pn: ilk paylaşım və təkrar cəhd");
   assert.match(src, /e\.az === 0 \|\| \(e\.az !== 1 && DX_NOV\.has\(tur\)\)/);
 });
+
+// Başqa sözün başı olan yer adları (koordinator, 2026-12-06): «qazax» «Qazaxıstan»ı da tuturdu, səhv əvvəl də nəzarətçidə vardı, D-dən sonra
+// düstura da keçdi. Real mətnlər: «Qazaxıstanda yanğınsöndürən…» (.github/video-sahib.json), «Qazaxıstan Milli…», «Qazaxda…», «Bakı-Qazax…»,
+// «Astarada…», «Oğuzda…» (sayt xəbərləri); qalanları (böyük hərf, İranın Astarası, Oğuzhan, qaxac, qazaxlar, Qax) sərhəd halı üçün qurulub.
+test("place names that start other words: Kazakhstan, Iran's Astara, Oğuzhan, qaxac are world; Qazax, Qax, Oğuz, Astara districts stay Azerbaijan", () => {
+  for (const title of [
+    "Qazaxıstanda yanğınsöndürən alovun içində qalsa da binadakı insanları xilas etməyə davam edib",
+    "Qazaxıstan Milli Təhlükəsizlik Komitəsi sədrinin müavini vəzifəsindən azad edilib",
+    "QAZAXISTANDA YANĞINSÖNDÜRƏN ALOVUN İÇİNDƏN İNSANLARI ÇIXARIB",
+    "Qazaxlar Novruzu Nauruz adı ilə qeyd edir",
+    "İranın Astara şəhərində zəlzələ olub",
+    "Oğuzhan Özyakup karyerasını başa vurub",
+    "Qaxac hazırlamağın üç üsulu",
+  ]) {
+    assert.equal(AM.AZ_YER.test(title), false, title);
+    assert.equal(AM.azMovzu({ tur: "kanal", title }), false, title);
+    assert.equal(N.azMi({ basliq: title }), false, `nəzarətçi: ${title}`);
+  }
+  for (const title of [
+    "Qazaxda Vətən müharibəsi şəhidinin xatirəsi yad edilib",
+    "Qazax rayonunda yol təmiri başa çatıb",
+    "Bakı-Qazax yolunda TIR aşdı - Video",
+    "Astarada qəza nəticəsində 5 kəndin qaz təchizatı dayandırılıb",
+    "3 Dekabr – Beynəlxalq Əlillər Günü münasibətilə Oğuzda ziyarətlər həyata keçirilib",
+    "Qaxda yol təmiri aparılır",
+  ]) {
+    assert.equal(AM.azMovzu({ tur: "kanal", title }), true, title);
+    assert.equal(N.azMi({ basliq: title }), true, `nəzarətçi: ${title}`);
+  }
+});
