@@ -5,6 +5,10 @@ name: Telegram-da izlə
 # nömrələri açıq repoda görünmür), budağa sirrsiz «veziyyet» işi yazır (veziyyet-yaz.yml). Actions keşi ikinci ehtiyatdır: bərpa
 # ikisindən təzəsini götürür (veziyyet.cjs). Əvvəl siyahı yalnız keşdə idi — keş itsə abunəçilər həmişəlik gedirdi.
 # Bir iş ~50 dəqiqə işləyir; növbəti iş (cron, concurrency növbəsi) o bitən kimi başlayır, siyahını keşdən götürür.
+# Sahibin Telegram əmrləri (sahib-bot.cjs; koordinator, 2026-12-06; docs/sosial-video.md «Sahibin Telegram əmrləri»): getUpdates-in yeganə
+# istehlakçısı bu işdir — sahibin (Variables SAHIB_TELEGRAM) linki və ekran şəkli tarixçəsiz «sahib-novbe» budağına (yalnız video-sahib.json,
+# --force-with-lease; main-ə heç nə), sərbəst mətni «[sahib] …» issue-suna düşür. Bot işi özü yazmır (tokeni var — 2026-12-03 auditi): budağı
+# oxuyur və sirrsiz sahib-novbe.yml-i dispatch edir (actions: write); yazanı o işdir. SAHIB_TELEGRAM boşdursa sahib rejimi bağlıdır (yalnız /men).
 
 on:
   schedule:
@@ -15,6 +19,7 @@ on:
     paths:
       - .github/workflows/izle.yml
       - .github/scripts/izle.cjs
+      - .github/scripts/sahib-bot.cjs
 
 permissions:
   contents: read
@@ -28,13 +33,22 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 58
+    # Repoya yazmır (contents: read). actions: write — yalnız sahibin tapşırığını sirrsiz sahib-novbe.yml-ə dispatch etmək üçün (sahib-bot.cjs gonder).
+    permissions:
+      contents: read
+      actions: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 1
           sparse-checkout: |
             .github/scripts/izle.cjs
+            .github/scripts/sahib-bot.cjs
             .github/scripts/veziyyet.cjs
+            .github/video-sahib.json
+            .github/video-kanal.json
+            .github/video-dil/az.json
+            .github/x-isti-hesablar.json
             .github/scripts/arxiv.cjs
             .github/scripts/topics.cjs
             assets/app.js
@@ -58,10 +72,26 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           ACAR_ENV: TELEGRAM_BOT_TOKEN
         run: node .github/scripts/veziyyet.cjs berpa izle .izle/state.json izle-veziyyet
+      # Sahibin növbəsindəki yer (sahib-bot.cjs gozleyenler): video işinin növbə qeydləri (state.sq) — yalnız oxunur, bu iş o keşə yazmır.
+      - name: Video növbəsinin vəziyyəti (yalnız oxu)
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .sosial-video
+          key: sosial-video-izle-${{ github.run_id }}
+          restore-keys: sosial-video-
       - name: Bot
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           IZLE_RUN_MS: "3000000"
+          # Sahibin Telegram əmrləri (sahib-bot.cjs): chat nömrəsi Variables-dadır (repoda yox). Boşdursa sahib rejimi bağlıdır.
+          SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
+          GH_TOKEN: ${{ github.token }}
+          # Ekran şəkli: bir şəklə ən çox 2 Gemini sorğusu, işdə (~50 dəq) ən çox SAHIB_GEMINI_MAX (12).
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          SAHIB_GEMINI_MAX: ${{ vars.SAHIB_GEMINI_MAX }}
+          SAHIB_GEMINI_MODEL: ${{ vars.SAHIB_GEMINI_MODEL }}
         run: node .github/scripts/izle.cjs .
       - name: Siyahını saxla
         if: ${{ always() && hashFiles('.izle/state.json') != '' }}
