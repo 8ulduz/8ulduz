@@ -46,7 +46,7 @@ const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== 
 const idOf = s => crypto.createHash("sha1").update(String(s)).digest("hex").slice(0, 16);
 // Səhnənin uzunluğu: ≥ MIN_S, ≤ MAX_S (sonluqla 3 dəqiqəyə bütöv sığan — video-xeber.cjs SAHIB_MAX_S); USTUN_* aralığı öndədir.
 const MIN_S = 20, MAX_S = 176, USTUN_MIN = 30, USTUN_MAX = 90;
-const FILM_GUN = 14, CEHD = 3, GEMINI_CEHD = 2, VAXT_S = 240, KK_GUN = 30, KK_YOX_GUN = 3;
+const FILM_GUN = 14, CEHD = 3, GEMINI_CEHD = 3, VAXT_S = 240, KK_GUN = 30, KK_YOX_GUN = 3;
 const SEBEKE = ["facebook", "instagram", "tiktok", "youtube"];
 
 function options(env = process.env) {
@@ -372,11 +372,13 @@ function promptOf(c, film, seg, n) {
     .replace("{kadr_json}", () => (n ? `, ${VQ.KADR_JSON}` : ""));
 }
 const kadrParts = (prompt, jpg) => [{ text: prompt }, ...jpg.flatMap((b, i) => [{ text: `Kadr ${i + 1}:` }, { inline_data: { mime_type: "image/jpeg", data: Buffer.from(b).toString("base64") } }])];
+// Qaydanı pozan ilk cümlə (jurnal üçün: hansı söz düşdüyü görünsün).
+const pozanCumle = (t, a, policy) => { const c = t.split(/(?<=[.!?…:])\s+/u).find(x => policy({ ...a, title: x, summary: x })); return c ? ` («${c.slice(0, 100)}»)` : ""; };
 // Mətn və altyazı sətrinin qaydası → səbəb və ya "".
 function metnQaydasi(t, { policy, film, D = dil() }) {
   const kenar = D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null;
   const a = { id: "kino", kind: "kino", title: t.slice(0, 160), summary: t, source: "kino", sourceUrl: "", category: "" };
-  return D.re.yadHerf?.test(t) ? "yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy(a) ? "xarici mənbə qaydasından keçmir"
+  return D.re.yadHerf?.test(t) ? "yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy(a) ? `xarici mənbə qaydasından keçmir${pozanCumle(t, a, policy)}`
     : VK.muxalifetMetn(t) ? "müxalifət" : kenar?.test(t) ? "qan və ya meyit sözü" : VHS.QUMAR.test(t) ? "qumar və ya mərc" : VQ.yoxla(t, D) || "";
 }
 // Gemini: başlıq, mətn, altyazı, səhnənin hökmü və kadrlar — bir sorğu. → { title, text, tercume, etiket, yumor } | { yox } | { gec }.
