@@ -292,8 +292,11 @@ function networks(env = process.env) {
     list.push({ name: "facebook", token: env.FB_PAGE_TOKEN,
       // Sirrə istifadəçi açarı da yazıla bilər (2026-11-05 belə oldu: #200 «requires ... with page token»): ondan səhifə açarı alınır.
       // Səhifə açarı ilə bu sorğu access_token qaytarmır, onda açar olduğu kimi qalır.
+      // Sorğu alınmasa (şəbəkə xətası, Graph xətası) Facebook bu dövrədə ötürülür, ::warning:: ilə (koordinator, 2026-12-06): əvvəl səssizcə
+      // davam edirdi, post istifadəçi açarı ilə gedib 403 #200 ilə işi qırmızıya salırdı (iş 47653056571, #699-dan sonra).
       async prepare(f, state, log) {
-        const r = await f(`${graph}?fields=access_token&access_token=${encodeURIComponent(env.FB_PAGE_TOKEN)}`, { signal: AbortSignal.timeout(15000) }).then(x => x.json()).catch(() => ({}));
+        const r = await fbAcarSorgu(f, `${graph}?fields=access_token&access_token=${encodeURIComponent(env.FB_PAGE_TOKEN)}`);
+        if (r._xeta) { log(`::warning::facebook: səhifə açarı yoxlanmadı (${r._xeta}) — bu dövrədə Facebook ötürülür`); return false; }
         if (r?.access_token && r.access_token !== env.FB_PAGE_TOKEN) { this.token = r.access_token; log("facebook: istifadəçi açarından səhifə açarı alındı (sirrə səhifə açarını yazmaq daha yaxşıdır)"); }
         return true;
       },
@@ -442,6 +445,18 @@ function writeState(file, state) {
 // save: hər postdan (və «çıxmış ola bilər» cavabından) dərhal sonra çağırılır — siyahı diskə yazılır (main, writeState). Təkrar postun
 // səbəbi (2026-12-03 auditi, boşluq 8): siyahı yalnız işin sonunda yazılırdı; iş vaxt həddinə düşsə və ya skript yarıda çöksə keşə
 // köhnə siyahı gedirdi və növbəti dövrə həmin postları yenidən paylaşırdı. Yazı alınmasa paylaşma dayanmır (save xətanı udur).
+// Facebook səhifə açarının sorğusu (prepare): cavab və ya { _xeta } — şəbəkə xətası, oxunmayan cavab, Graph xətası. Açar jurnala düşmür:
+// şəbəkə xətasından yalnız adı və kodu, Graph xətasından kodu və qısa mətni götürülür.
+async function fbAcarSorgu(f, url) {
+  let r;
+  try { r = await f(url, { signal: AbortSignal.timeout(15000) }).then(x => x.json()); } catch (e) {
+    return { _xeta: `sorğu alınmadı: ${String(e?.name || "xəta")}${e?.cause?.code ? ` ${e.cause.code}` : ""}` };
+  }
+  if (!r || typeof r !== "object") return { _xeta: "cavab boşdur" };
+  if (r.error) { const e = r.error; return { _xeta: `Graph #${e.code ?? "?"}${e.error_subcode ? `/${e.error_subcode}` : ""}: ${String(e.message || "").slice(0, 120)}` }; }
+  return r;
+}
+
 async function run({ articles, digestIndex = [], env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, qaynar = [], save = () => {} }) {
   const saveNow = () => { try { save(); } catch (e) { log(`::warning::siyahı diskə yazılmadı — ${String(e?.message || e).slice(0, 160)}`); } };
   const opt = options(env), nets = networks(env), eds = digests(digestIndex, now, articles), list = [...eds, ...candidates(articles, now, opt)];
@@ -689,7 +704,7 @@ async function main() {
   if (res.failed.length && !res.posted.length) process.exitCode = 1;
 }
 
-module.exports = { digests, seedCold, candidates, networks, oauthHeader, readState, writeState, run, options, cut, sentences, describe, pageDescriptions, pageParagraphs, topicOf, sameTopic, igGrid, igRemember, igMedia, noLinks,
+module.exports = { fbAcarSorgu, digests, seedCold, candidates, networks, oauthHeader, readState, writeState, run, options, cut, sentences, describe, pageDescriptions, pageParagraphs, topicOf, sameTopic, igGrid, igRemember, igMedia, noLinks,
   titleKey, shareUrl, clean, TOPIC_H,
   tezeOptions, yasBasi, yasDeq, tezlik };   // sosial-video.cjs eyni seçim və mövzu qaydasını işlədir
 if (require.main === module) main().catch(e => { console.error(String(e?.message || e)); process.exitCode = 1; });
