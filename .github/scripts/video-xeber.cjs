@@ -33,6 +33,10 @@
 // aylar, bağlayıcılar) .github/video-dil/<VIDEO_DIL>.json-dandır (video-dil.cjs); boş — az. Burada dilə bağlı mətn yoxdur.
 "use strict";
 const fs = require("fs"), path = require("path"), os = require("os"), { spawnSync } = require("child_process");
+// Qəsdən rədd (montaj qapısı; koordinator, 2026-12-06): sərt qapı, saytın qaydası, real video işlənmir, tərcümə, səs sərhədi — skript 3
+// kodu ilə çıxır, səbəb çıxış qovluğundakı redd.txt-ə yazılır; «Video hazırla» uğurla bitir və «Montaj qapısı (bağlı qapı)» düşür. Qalan hər
+// xəta (ffmpeg, çöküş, məlumat) — kod 1: «Video hazırla»nın düşməsi həmişə həqiqi xətadır. Ölçü (29.11–06.12): 15 düşmənin 15-i qəsdən rədd idi.
+const qapiXeta = m => Object.assign(new Error(m), { qapi: true });
 const { dil, fmt } = require("./video-dil.cjs");
 const SR = require("./video-serhed.cjs");
 
@@ -1134,7 +1138,7 @@ async function render(a, out, opt = {}) {
   // Sərt qapı (koordinator, 2026-12-01; video-qayda.cjs usaqZorakiliq): uşaqlara zorakılıq haqqında xəbərdən video hazırlanmır — hansı
   // yoldan gəlsə də (seçim onu artıq ötürür; bu, montajın sığortasıdır).
   const usq = process.env.QADAGA !== "0" ? require("./video-qayda.cjs").qadaganMetn(a.title, a.text, a.summary, a.esli?.metn, a.izah) : "";
-  if (usq) throw new Error(`sərt qapı: ${usq}`);
+  if (usq) throw qapiXeta(`sərt qapı: ${usq}`);
   let policy = opt.policy, cats = opt.cats;
   if (!policy || !cats) {
     const app = require("./topics.cjs").loadApp(ROOT);    // qayda faylı oxunmasa xəta: video olmur
@@ -1143,9 +1147,9 @@ async function render(a, out, opt = {}) {
     policy ||= x => (x?.kind === "kanal" ? app.policyViolation({ ...x, sourceUrl: x.sayt || "" }) : x?.kind === "dunya" || x?.kind === "x" || x?.kind === "hesab" ? app.xariciPozur(x) : app.policyViolation(x));
     cats ||= app.CATS;
   }
-  if (policy(a)) throw new Error(`xəbər saytın qaydasından keçmir: ${clean(a.title)}`);
+  if (policy(a)) throw qapiXeta(`xəbər saytın qaydasından keçmir: ${clean(a.title)}`);
   if (a.qisa && policy({ ...a, title: a.qisa })) a = { ...a, qisa: "" };   // qısa başlıq da qaydadan keçir (qırmızı xətt 2)
-  if (a.text && policy({ ...a, summary: a.text })) throw new Error("izah saytın qaydasından keçmir");
+  if (a.text && policy({ ...a, summary: a.text })) throw qapiXeta("izah saytın qaydasından keçmir");
   out = path.resolve(out);
   // Fon klipləri (video-ssenari.cjs goruntu()): çıxış qovluğuna görə yol; olmayan fayl atılır.
   // Ölçü ffprobe ilə oxunur (üfüqi klip ağıllı kəsimlə doldurur, clipFilter); oxunmasa klip ortadan doldurulur.
@@ -1164,7 +1168,7 @@ async function render(a, out, opt = {}) {
   const realNov = ["kanal", "x", "dunya", "hesab"].includes(a.kind) || ["kanal", "x", "dunya", "hesab"].includes(a.tur);
   if (!mv && (a.yalnizReal || ((mvFile || realNov) && !a.xidmet && process.env.VIDEO_REAL !== "0"))) {
     const sebeb = mvFile ? (fs.existsSync(mvFile) ? menbeKlipXeta(mvFile) : "fayl yoxdur") : "mənbə videosu yoxdur";
-    throw new Error(`hadisənin real videosu montajda işlənmir (${sebeb}) — şəkil, kart və bank klipi ilə video hazırlanmır (VIDEO_REAL=0 açır)`);
+    throw qapiXeta(`hadisənin real videosu montajda işlənmir (${sebeb}) — şəkil, kart və bank klipi ilə video hazırlanmır (VIDEO_REAL=0 açır)`);
   }
   if (!mv && mvFile) log(`video: mənbənin videosu oxunmadı və ya qısadır — ${clips.length ? "saytın öz görüntüsü ilə" : "xəbərin şəkli və ya xəbər kartı ilə"} (VIDEO_REAL=0 və ya xidmət xəbəri)`);
   // Xəbərin real şəkilləri (video-sekil.cjs): mənbə videosu və klip yoxdursa görüntü onlardır (yavaş yaxınlaşma/sürüşmə, sekilKlipleri);
@@ -1196,16 +1200,16 @@ async function render(a, out, opt = {}) {
   // TERCUME_EHATE-dən azdırsa və ya danışıq göstərilən pəncərədən uzundursa video hazırlanmır. VIDEO_TERCUME=0 qapını söndürür.
   const tc = mv ? tercumeOxu(a.tercume) : null;
   if (mv && a.ses_qrup?.grup === 2 && process.env.VIDEO_TERCUME !== "0" && process.env.VIDEO_SES_QRUP !== "0") {
-    if (!tc) throw new Error(`xarici dildə danışıq (${a.ses_qrup.sebeb || a.ses_qrup.dil || "?"}) — tam tərcümə yoxdur: video hazırlanmır`);
-    if (tc.ehate < TERCUME_EHATE) throw new Error(`tərcümə danışığın ${Math.round(tc.ehate * 100)}%-ni əhatə edir (ən az ${TERCUME_EHATE * 100}%) — video hazırlanmır`);
+    if (!tc) throw qapiXeta(`xarici dildə danışıq (${a.ses_qrup.sebeb || a.ses_qrup.dil || "?"}) — tam tərcümə yoxdur: video hazırlanmır`);
+    if (tc.ehate < TERCUME_EHATE) throw qapiXeta(`tərcümə danışığın ${Math.round(tc.ehate * 100)}%-ni əhatə edir (ən az ${TERCUME_EHATE * 100}%) — video hazırlanmır`);
     const sonDanisiq = tc.seqmentler.at(-1).s;
     // Fayl bütöv göstərilirsə (pəncərəyə sığır; klip_s = dur − 0,25 yalnız son kadrın təkrarlanmaması üçündür) danışıq faylın sonunda kəsilə
     // bilər — mənbədə nitq faylın sonuna qədərdir (audit-sosial, 2026-12-02, Ms. Rachel, iş 46876561262: danışıq 68,4 s, fayl 68,3 s,
     // pəncərə 68,05 s — qapı həmişə düşürdü). Onda hədd faylın özüdür: faylda olan bütün danışıq göstərilir. Seqment faylın sonundan
     // TERCUME_FAYL_ARTIQ_S-dən çox kənara çıxırsa vaxtlar faylla uyğun deyil — video hazırlanmır. Fayl pəncərədən uzundursa qayda eynidir.
     const butov = mv.dur - 0.25 <= pencere;
-    if (butov && sonDanisiq > mv.dur + TERCUME_FAYL_ARTIQ_S) throw new Error(`danışıq ${sonDanisiq.toFixed(1)} s-ə qədərdir, fayl ${mv.dur.toFixed(1)} s — tərcümənin vaxtları faylla uyğun deyil, video hazırlanmır`);
-    if (!butov && sonDanisiq > (p.klip_s || 0) + 0.1) throw new Error(`danışıq ${sonDanisiq.toFixed(1)} s-ə qədərdir, göstərilən pəncərə ${(p.klip_s || 0).toFixed(1)} s — tərcümə axıradək verilə bilmir, video hazırlanmır`);
+    if (butov && sonDanisiq > mv.dur + TERCUME_FAYL_ARTIQ_S) throw qapiXeta(`danışıq ${sonDanisiq.toFixed(1)} s-ə qədərdir, fayl ${mv.dur.toFixed(1)} s — tərcümənin vaxtları faylla uyğun deyil, video hazırlanmır`);
+    if (!butov && sonDanisiq > (p.klip_s || 0) + 0.1) throw qapiXeta(`danışıq ${sonDanisiq.toFixed(1)} s-ə qədərdir, göstərilən pəncərə ${(p.klip_s || 0).toFixed(1)} s — tərcümə axıradək verilə bilmir, video hazırlanmır`);
     if (butov && sonDanisiq > (p.klip_s || 0) + 0.1) log(`video: danışıq faylın sonunda kəsilir (${sonDanisiq.toFixed(1)} s, fayl ${mv.dur.toFixed(1)} s) — fayl bütöv göstərilir, faylda olan bütün danışıq tərcümə ilə`);
   }
   if (tc && p.klip_s > 0) {
@@ -1242,7 +1246,7 @@ async function render(a, out, opt = {}) {
       tl = timeline(p, null);
     }
     if (xarici && !v && !tl.chunks.length && process.env.VIDEO_SES_QRUP !== "0")
-      throw new Error(`xarici dildə danışıq (${a.ses_qrup.sebeb || a.ses_qrup.dil || "?"}) — klipə nə oxunuş, nə azərbaycanca yazı sığır: tərcüməsiz video hazırlanmır`);
+      throw qapiXeta(`xarici dildə danışıq (${a.ses_qrup.sebeb || a.ses_qrup.dil || "?"}) — klipə nə oxunuş, nə azərbaycanca yazı sığır: tərcüməsiz video hazırlanmır`);
     // Səs sərhədi (video-serhed.cjs; sahib, 2026-11-30, Flora Kərimova: «söz yarıyarımçıq qalmasın»): mənbənin səsi eşidiləndə klipin başı
     // və sonu söz/misra ortasındadırsa ən yaxın fasiləyə çəkilir, səs yumşaq sönür; fasilə yoxdursa video hazırlanmır. VIDEO_SERHED=0 söndürür.
     let serhed = null;
@@ -1254,7 +1258,7 @@ async function render(a, out, opt = {}) {
       const w = [tl.klipBas, r2(tl.klipBas + tl.klipSon)], sozler = Array.isArray(a.ses_qrup?.sozler) ? a.ses_qrup.sozler : null;
       serhed = (opt.serhedFn || (win => SR.serhed(SR.enerji(mv.file, win[0], win[1]), sozler, win)))(w);
       log(SR.setir(serhed, w, { sozSay: sozler ? sozler.length : null }));
-      if (serhed.redd) throw new Error(`səs sərhədi: ${serhed.sebeb} — video hazırlanmır`);
+      if (serhed.redd) throw qapiXeta(`səs sərhədi: ${serhed.sebeb} — video hazırlanmır`);
       if (serhed.deyisdi) {
         p.klip_s = serhed.son; p.klip_bas = serhed.bas; p.serhedli = true; p.min_s = r2(serhed.son - serhed.bas);
         tl = timeline(p, null);
@@ -1312,11 +1316,19 @@ module.exports = { planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimF
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,
   // Abunə çağırışı: üç video növündə eyni sonluq (vəd, ipucu), hər növün öz vədi.
-  ABUNE, abune, SUB_TEXT, subOutro };
+  ABUNE, abune, SUB_TEXT, subOutro, qapiXeta, bitir };
+
+// Montajın xətası: qəsdən rədd — kod 3 və redd.txt (səbəb), qalanı — kod 1. → çıxış kodu.
+function bitir(e, out, onsoz) {
+  const m = String(e?.message || e);
+  console.error(`${onsoz} — ${m}`);
+  if (e?.qapi) { try { fs.writeFileSync(path.join(path.dirname(out), "redd.txt"), m); } catch {} }
+  return (process.exitCode = e?.qapi ? 3 : 1);
+}
 
 if (require.main === module) {
   const [src, out] = process.argv.slice(2);
   if (!src || !out) { console.error("İşlədilmə: node .github/scripts/video-xeber.cjs <giriş.json> <çıxış.mp4>"); process.exit(2); }
   render(JSON.parse(fs.readFileSync(src, "utf8")), out, { keepAss: process.env.VIDEO_ASS === "1" })
-    .catch(e => { console.error(`video: alınmadı — ${String(e?.message || e)}`); process.exitCode = 1; });
+    .catch(e => bitir(e, out, "video: alınmadı"));
 }
