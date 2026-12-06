@@ -46,8 +46,13 @@ test("sahib queue file: every item carries what the X path needs, an Azerbaijani
     assert.ok(!VD.xKesilir(x.c), `${x.id}: başlıq kəsilir`);
   }
   for (let i = 1; i < yeni.length; i++) assert.ok(!(yeni[i].tr && yeni[i - 1].tr), `${yeni[i].id}: Türkiyə dalbadal`);
-  // 34 (sürücüsüz taksi): içində başqa şirkətin reklam hissəsi var — kəsilmir, koordinator/sahib açana qədər dayandırılıb.
-  assert.match(by["2128752881151131809"].dayan, /reklam/);
+  // 34 (sürücüsüz taksi): içində başqa şirkətin reklam hissəsi var — sahib, 2026-12-06: «getsin». Növbədədir, dayandırılmayıb,
+  // bütöv gedir (kəsilmir); qapılar qalır.
+  const taksi = by["2128752881151131809"];
+  assert.ok(taksi, "34 növbədədir");
+  assert.equal(taksi.dayan, undefined, "34 dayandırılmayıb");
+  assert.ok(Number(taksi.dur) <= 176, "34 bütöv sığır");
+  assert.equal(VD.sahibNovbe({}, NOW, { items: [taksi], maxS: 176 }).item?.id, taksi.id, "34 seçilə bilir");
   // Növbəyə düşməyənlər: 29 (qan), 35 (döyüş — yaralanma/ölüm anı istisna olunmur), 36 (real görüntü deyil); 31 tapılmadı.
   for (const id of ["2128693273665642773", "2126622854632661149", "2126677540186271991"]) assert.equal(by[id], undefined, id);
   // Dalbadal eyni mövzu yoxdur (faylın sırası).
