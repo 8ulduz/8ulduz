@@ -40,7 +40,7 @@ səs səviyyəsi) və «qisaldilan_herf» əlavə olunub.
 
 Dil profili (2026-11-26, yol xəritəsinin 2-ci addımı; .github/video-dil/<dil>.json «ses», video-dil.cjs): Edge səsi, temp, mətnin
 hazırlanması və ehtiyat profildəndir. Dil hissələr.json-un «dil» sahəsidir (video-xeber.cjs yazır), yoxdursa VIDEO_DIL, o da yoxdursa az.
-  ses.edge    Edge səsi (az: az-AZ-BabekNeural)        ses.temp    temp pillələri, səs max_s-dən uzundursa növbəti (az: −10%, −5%, 0)
+  ses.edge    Edge səsi (az: az-AZ-BabekNeural)        ses.temp    temp pillələri, səs max_s-dən uzundursa növbəti (az: 0, +5%, +10%)
   ses.motor   vaxtlar.json «motor» (az: babek)          ses.metn    «az_text» — rəqəm, tarix, qısaltma sözə (for_voice); başqa
                                                                     dəyər — mətn olduğu kimi (Edge-in həmin dildəki səsi rəqəmi özü oxuyur)
   ses.ehtiyat «sara» — Edge alınmasa SARA (yalnız azərbaycanca); boş — səs alınmır, video səssiz hazırlanır
@@ -64,11 +64,12 @@ import dil_oxu  # noqa: E402
 
 # Babək. Temp: Edge-in öz sürəti cümlənin içində 154 söz/dəq (2026-11-25, 5 mətn, 79 söz) — SARA-nın düzəldilməmiş tempi kimi
 # tez (sahib: «oxunuş sürətlidir»); −10% → 138, cümlə fasilələri ilə ~125–130 söz/dəq (SARA-nın indiki tempi ilə eyni).
+# Sahib, 2026-12-06: «babəkin oxunuşu sürəti artırılsın» — Edge-in öz sürəti (0, ~154 söz/dəq cümlənin içində; −10%-dən ~11% tez).
 BABEK_VOICE = "az-AZ-BabekNeural"
-BABEK_RATE = "-10%"
-# Video ≤ 59 s-dir (video-xeber.cjs MAX_S): səs uzun olsa timeline sondakı altyazıları atır. Babək −10%-lə SARA-dan bir az uzun
+BABEK_RATE = "+0%"
+# Video ≤ 59 s-dir (video-xeber.cjs MAX_S): səs uzun olsa timeline sondakı altyazıları atır. Babək (əvvəl −10%-lə) SARA-dan bir az uzun
 # oxuyur (hava nümunəsi 56,4 s — sığır). Qoruyucu: hissələr.json-da max_s verilibsə və səs ondan uzundursa, səs bir az tez oxunur.
-BABEK_RATES = (BABEK_RATE, "-5%", "+0%")
+BABEK_RATES = (BABEK_RATE, "+5%", "+10%")
 BABEK_SR = 24000          # Edge mp3-ü 24 kHz-dir; ffmpeg ilə 16 bit PCM-ə açılır
 BABEK_HEAD = 0.05         # birinci sözdən əvvəl saxlanan səs (s): nəfəs və hücum kəsilməsin
 BABEK_TAIL = 0.12         # sonuncu sözdən sonra saxlanan səs (s): sözün sönməsi (Edge-in söz müddəti onu tam əhatə etmir)
