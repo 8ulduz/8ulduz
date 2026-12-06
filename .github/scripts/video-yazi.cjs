@@ -111,8 +111,10 @@ function seqmentler(y, pencere = TERCUME.pencere_s) {
 // çağırmamalı» — mənası tərsinə, «çünki onların mədəniyyəti kimi» — yarımçıq): tərcümə bütün danışığın konteksti ilə, ad lüğəti ilə
 // («adlar»: hər ad bir yazılışla), idiom mənası ilə; bölünmüş cümlənin hər hissəsi öz-özlüyündə anlaşılmalıdır.
 const TERCUME_QAYDA = `- "tercume": videodakı danışıq xarici dildədir ({kod}). Aşağıdakı nömrələnmiş hissələrin HƏR BİRİNİ {dil} tam tərcümə et: tamaşaçı
-  danışığın hamısını başa düşməlidir — mənanı tam ver, xülasə etmə, qısaltma, heç nə əlavə etmə. Hər hissə öz vaxtında ekranda altyazı
-  olacaq. Əvvəl BÜTÜN danışığı oxu və kimin nə dediyini anla, sonra hər hissəni bu kontekstlə tərcümə et:
+  danışığın hamısını başa düşməlidir — mənanı tam ver, xülasə etmə, mənadan heç nə atma, heç nə əlavə etmə. Hər hissəni diktor öz vaxtında
+  (yuxarıdakı saniyələr) səsləndirəcək, orijinal səs altda zəif qalacaq. Ona görə hər hissənin tərcüməsi danışıqdan qısa olsun: orijinaldan
+  az sözlə, sıx və sadə cümlə ilə de — təkrarı, «yəni», «bilirsiniz», «like» kimi doldurma sözləri, nidaları at; adi tempdə oxunanda
+  hissənin vaxtından qısa sürsün. Əvvəl BÜTÜN danışığı oxu və kimin nə dediyini anla, sonra hər hissəni bu kontekstlə tərcümə et:
   - idiomu və danışıq ifadəsini mənası ilə ver, hərfi yox (məs. «call someone names» — «ələ salmaq, ləqəb qoymaq», «adla çağırmaq» və ya
     «zəng etmək» yox);
   - cümlə iki hissəyə bölünübsə, hər hissənin altyazısı azərbaycanca anlaşılsın: sözləri qonşu hissələr arasında yerdəyişə bilərsən,
