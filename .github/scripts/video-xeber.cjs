@@ -1154,13 +1154,14 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
     // klip bitəndən sonra (və sonluqda) sükut.
     args.push(...(tl.klipBas > 0 ? ["-ss", tl.klipBas.toFixed(2)] : []), "-i", origAudio);
     // Səs sərhədi (video-serhed.cjs): fasilədən qısa yumşaq giriş, klipin sonunda yumşaq sönmə — sonluq kartından əvvəl bitir.
-    // Sərhədsiz klip (sahib, 2026-12-06: «səs qəfil kəsilir, elə bildim yarımçıqdır» — Marksofon, iş 47668535145: səs mənbənin sonunda,
+    // Sərhədi yoxlanmamış klip (sahib, 2026-12-06: «səs qəfil kəsilir, elə bildim yarımçıqdır» — Marksofon, iş 47668535145: səs mənbənin sonunda,
     // 11,74 s-də birdən susurdu, ardınca 3,5 s sükut): səs klipin sonunda SES_SONME_S ərzində sönür. Bütöv klipdə (başdan, p.tam) səs
     // mənbənin sonunadək gedir — görüntü klip_s = dur − KLIP_SON_PAY_S-də donur, səs isə son 0,25 s-i də çalır. Səs izi bəzən faylın
     // müddətindən qısadır: sönmə tərsinə çevrilmiş izin başına qoyulur (areverse, afade in, areverse) — həmişə izin öz sonunda bitir.
+    // Səs sərhədi sonu yoxlayıbsa (tl.sonme təyin olunub) onun qərarı qalır: «son təbii» — sərhəddə səs sakitdir, səs dəyişmir.
     const sesSon = tl.klipSon > 0 ? tl.klipSon + (p?.tam && !(tl.klipBas > 0.05) ? KLIP_SON_PAY_S : 0) : 0;
     const sonme = tl.sonme > 0 && tl.klipSon > 0 ? `,afade=t=out:st=${Math.max(0, tl.klipSon - tl.sonme).toFixed(2)}:d=${tl.sonme.toFixed(2)}`
-      : sesSon > 0 ? `,aresample=48000,atrim=0:${sesSon.toFixed(2)},areverse,afade=t=in:st=0:d=${SES_SONME_S},areverse` : "";   // loudnorm 192 kHz verir: areverse 48 kHz-də yaddaşı 4 dəfə az tutur
+      : sesSon > 0 && tl.sonme == null ? `,aresample=48000,atrim=0:${sesSon.toFixed(2)},areverse,afade=t=in:st=0:d=${SES_SONME_S},areverse` : "";   // loudnorm 192 kHz verir: areverse 48 kHz-də yaddaşı 4 dəfə az tutur
     const giris = tl.giris > 0 ? `,afade=t=in:st=0:d=${tl.giris.toFixed(2)}` : "";
     audio = `[${ai}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11${giris}${sonme},apad,atrim=0:${D},aresample=48000[a]`;
   } else {

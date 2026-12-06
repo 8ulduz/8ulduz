@@ -35,6 +35,9 @@ test("səs sərhədi (video-serhed.cjs) öz sönməsini saxlayır", () => {
   const s = sesOf({ ...MARKS, sonme: 0.4, giris: 0.2 }, { p: {} });
   assert.match(s, /afade=t=in:st=0:d=0\.20,afade=t=out:st=11\.25:d=0\.40,apad/);
   assert.ok(!/areverse/.test(s));
+  // «Son təbii» (sərhəddə səs sakitdir, sonmeS 0): səs sərhədinin qərarı qalır — səs dəyişmir (video-serhed.test.cjs montaj sınağı).
+  const t = sesOf({ ...MARKS, klipBas: 0.8, sonme: 0, giris: 0 }, { p: {} });
+  assert.ok(!/afade|areverse|atrim=0:11/.test(t), t);
 });
 
 test("diktorlu yol: klipin öz səsi də yumşaq girir və sonluqdan əvvəl sönür (0,6 s)", () => {
