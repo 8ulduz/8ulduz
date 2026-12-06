@@ -28,6 +28,12 @@ class Temiz(unittest.TestCase):
         out = Y.temiz([h("Спасибо за просмотр."), h("Спасибо за просмотр."), h("До встречи.")])
         self.assertEqual([x["m"] for x in out], ["Спасибо за просмотр.", "До встречи."])
 
+    def test_segment_end_is_clamped_to_the_decoded_audio(self):
+        # ABC klipi (2026-12-06): Whisper son hissəni 127,3 s-ə qədər yazdı, fayl 126,5 s — bütöv klipdə montaj qapısı düşürdü.
+        out = Y.temiz([h("First.", 0.0, 120.0), h("Last words.", 124.2, 127.34), h("Ghost.", 126.9, 128.0)], uzun=126.52)
+        self.assertEqual(out, [{"b": 0.0, "s": 120.0, "m": "First."}, {"b": 124.2, "s": 126.5, "m": "Last words."}])
+        self.assertEqual(Y.temiz([h("x", 1.0, 3.0)]), [{"b": 1.0, "s": 3.0, "m": "x"}])
+
     def test_missing_fields_do_not_break(self):
         self.assertEqual(Y.temiz([{"m": "Salam"}]), [{"b": 0.0, "s": 0.0, "m": "Salam"}])
 

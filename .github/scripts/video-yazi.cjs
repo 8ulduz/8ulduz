@@ -1,11 +1,11 @@
 // Videodakı danışığın yazısı seçimin içində (koordinator, 2026-11-29; sahib: «səsini kəsib tərcüməsini Az dilində verə bilərikmi (yazı
 // ilə də olarmı təkcə — oxunuşsuz)»; «Material çatmır — … Qəbul etmirəm»). Ölçü: sahibin hesablarında və X hovuzunda video çoxdur, amma
 // mətn paylaşımın izahından götürülürdü — izah bir-iki sözdür, dəyər videonun danışığındadır («mətn qısadır», «şərhə yetən fakt yoxdur»).
-// Burada: video_yazi.py (faster-whisper, pulsuz) faylın ilk 60 saniyəsini yazır; azərbaycanca mətn o yazının faktlarından qurulur
+// Burada: video_yazi.py (faster-whisper, pulsuz) faylın ilk 180 saniyəsini (3 dəqiqə qaydası, 2026-12-06) yazır; azərbaycanca mətn o yazının faktlarından qurulur
 // (video-hesab.cjs, video-dunya.cjs xMetn). Python və model yalnız lazım olanda qurulur (seçim addımı ondan əvvəldir); alınmasa null —
 // çağıran əvvəlki yolla (yalnız paylaşımın mətni) davam edir. Söndürmək: VIDEO_YAZI=0.
 "use strict";
-const { spawnSync } = require("child_process"), path = require("path"), fs = require("fs");
+const { spawnSync } = require("child_process"), path = require("path"), fs = require("fs"), crypto = require("crypto");
 const PY = path.join(__dirname, "video_yazi.py");
 // Danışıq sayılır: ən azı 12 söz, 4 saniyə nitq, dilin əminliyi 0,5 (video_qrup.py-da qrup üçün 4 söz bəs edir; burada mətn faktı
 // daşımalıdır). Yazının mətni METN_MIN-dən (60 simvol — video-hesab.cjs-in izah həddi) qısa olmamalıdır.
@@ -47,13 +47,40 @@ function yaz(file, { env = process.env, log = () => {}, run = spawnSync } = {}) 
   log(`video: danışığın yazısı — ${y.dil} ${y.dil_p} əmin deyil, ikinci rəy ${IKINCI_REY.model}: ${ik.dil} ${ik.dil_p}, ${ik.soz} söz`);
   return { ...ik, ikinci: { dil: y.dil, dil_p: y.dil_p } };
 }
+// Yazının keşi (3 dəqiqə qaydası, 2026-12-06: yazı 180 s-ə uzandı). Ölçü (24 saat): kiçik yazı 2039 dəfə işləyib, median 6,7 s — eyni
+// klip hər işdə təzədən yazılırdı. Açar: faylın sha1-i + model + saniyə (eyni bayt — eyni yazı). Yalnız YAZI_KES_FAYL verilibsə (canlı iş:
+// .sosial-video/yazi-kes.json — vəziyyət keşi ilə növbəti işə keçir; PR nümunəsi keşsizdir): prosesdə yaddaş + fayl. Ən çox YAZI_KES.say
+// element, YAZI_KES.saat saatdan köhnəsi atılır. Yalnız uğurlu yazı saxlanır (xəta və «cavab yoxdur» keşlənmir).
+const YAZI_KES = { say: 400, saat: 48 };
+const yaziKes = new Map();
+function yaziAcar(file, env) {
+  try { return `${crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex")}|${env.YAZI_MODEL || "small"}|${env.YAZI_SANIYE || 180}`; } catch { return ""; }
+}
+function kesOxu(fayl) { try { const j = JSON.parse(fs.readFileSync(fayl, "utf8")); return j && typeof j === "object" ? j : {}; } catch { return {}; } }
+function kesTap(fayl, acar) {
+  if (yaziKes.has(acar)) return yaziKes.get(acar);
+  const e = kesOxu(fayl)[acar];
+  return e && e.j && Date.now() - Number(e.t) < YAZI_KES.saat * 3600e3 ? e.j : null;
+}
+function kesYaz(fayl, acar, j, t = Date.now()) {
+  const now = Date.now();
+  yaziKes.set(acar, j);
+  const k = kesOxu(fayl);
+  k[acar] = { t, j };
+  const qalan = Object.entries(k).filter(([, e]) => e && now - Number(e.t) < YAZI_KES.saat * 3600e3).sort((a, b) => b[1].t - a[1].t).slice(0, YAZI_KES.say);
+  try { fs.mkdirSync(path.dirname(fayl), { recursive: true }); fs.writeFileSync(fayl, JSON.stringify(Object.fromEntries(qalan))); } catch {}
+}
 function yazBir(file, { env, log, run }) {
   const t0 = Date.now();
-  const r = run("python3", [PY, file], { encoding: "utf8", maxBuffer: 16 << 20, timeout: 300000, env: { ...env, YAZI_SANIYE: String(env.YAZI_SANIYE || 90) } });
+  const kesF = env.YAZI_KES_FAYL || "", acar = kesF ? yaziAcar(file, { ...env, YAZI_SANIYE: String(env.YAZI_SANIYE || 180) }) : "";
+  const kesde = acar ? kesTap(kesF, acar) : null;
+  if (kesde) { log(`video: danışığın yazısı — keşdən (eyni fayl, ${kesde.audio ? `dil ${kesde.dil || "?"}, ${kesde.soz ?? 0} söz` : "səs yoxdur"}; ${Math.round((Date.now() - t0) / 100) / 10} s)`); return kesde; }
+  const r = run("python3", [PY, file], { encoding: "utf8", maxBuffer: 16 << 20, timeout: 300000, env: { ...env, YAZI_SANIYE: String(env.YAZI_SANIYE || 180) } });
   let j = null;
   try { j = JSON.parse(String(r.stdout || "").trim().split("\n").filter(Boolean).pop()); } catch {}
   if (!j || j.xeta) { log(`video: danışığın yazısı alınmadı — ${String(j?.xeta || r.stderr || r.error?.message || "cavab yoxdur").trim().slice(-160)}`); return null; }
   log(`video: danışığın yazısı — ${j.audio ? `dil ${j.dil || "?"} ${j.dil_p ?? ""}, nitq ${j.nitq_s ?? 0} s, ${j.soz ?? 0} söz${j.atilan ? `, ${j.atilan} hissə atıldı` : ""}` : "səs yoxdur"} (${Math.round((Date.now() - t0) / 100) / 10} s)`);
+  if (acar) kesYaz(kesF, acar, j);
   return j;
 }
 const metn = y => String(y?.metn || "").replace(/\s+/g, " ").trim().slice(0, YAZI_MAX);
@@ -68,7 +95,7 @@ const danisiq = y => Boolean(y?.audio) && (y.soz || 0) >= DANISIQ.soz && (y.nitq
 // (video-hesab.cjs metnYaz, video-dunya.cjs xMetn: ayrıca Gemini sorğusu yoxdur). Tərcümə dil, rəqəm və qayda yoxlamasından keçir,
 // danışığın ən azı TERCUME.ehate-sini (90%) əhatə etməlidir — yoxsa video getmir. Montaj (video-xeber.cjs) xeber.json «tercume»-ni
 // danışığın vaxtına bağlı altyazı kimi göstərir. Söndürmək: TERCUME_TAM=0.
-const TERCUME = { pencere_s: 90,   // video-xeber.cjs MAX_S (ümumi hədd 90 s, 2026-12-06)
+const TERCUME = { pencere_s: 180,   // video-xeber.cjs MAX_S (ümumi hədd 90 s, 2026-12-06)
   ehate: 0.9, max: 40, soz: 3, dil_p: 0.5 };
 // Tərcümə lazımdır: səs var, xarici dildə ən azı 3 söz (qısa danışıq da tərcüməsiz qalmasın), dilin əminliyi 0,5.
 const xariciDanisiq = (y, D, env = process.env) => env.TERCUME_TAM !== "0" && Boolean(y?.audio) && Boolean(y?.dil) && y.dil !== (D?.lent?.dil || "az")
@@ -349,6 +376,6 @@ async function tercumeMena(tr, segs, { title = "", lugat = [], kod = "", env = p
   return { seqmentler: cix(), ehate, title: bas, duzelis: yeni.size, ...(dinlenen.size ? { dinlenen: dinlenen.size } : {}) };
 }
 
-module.exports = { DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; },
+module.exports = { DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; yaziKes.clear(); }, YAZI_KES, yaziAcar, kesYaz,
   IKINCI_REY, ikinciLazim, TERCUME, xariciDanisiq, seqmentler, tercumeQayda, tercumeBlok, tercumeJson, tercumeYoxla,
   adLugeti, adYoxla, tercumeMena, DINLE, dinleOf, sozNormal, kenarKes, MENA_PROMPT, YENIDEN_PROMPT, menaPromptOf };

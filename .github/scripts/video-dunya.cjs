@@ -940,7 +940,8 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59, trSira = "" } =
   const sq = state?.sq || {}, sec = now / 1000, gun = bakuGun(now), giris = it => sahibGiris(state, it.id, items);
   // Növbədə qeydi olan element yalnız s ilə «getdi»dir (seçim xv-ni də yazır — o, paylaşım deyil); qeydi yoxdursa — əvvəlki kimi xv.
   const getdi = it => { const e = giris(it); return e.tk || Object.keys(e).length ? Boolean(e.s) : Boolean(state?.xv?.[xId(it.id)]); };
-  const redd = it => Number(giris(it).n) >= SAHIB_CEHD;
+  // 3 dəqiqə qaydası (2026-12-06): bütöv sığmayan klip gözləmir — rədd (yarımçıq kəsilmir); səbəb sahibSec jurnalında.
+  const redd = it => Number(giris(it).n) >= SAHIB_CEHD || Number(it.dur) > maxS;
   const acik = items.filter(it => !getdi(it) && !redd(it));
   if (!acik.length) return { item: null, qalan: 0, sebeb: "" };
   const son = Object.keys(sq).map(id => [id, sahibGiris(state, id, items)]).filter(([, e]) => e?.s || e?.p).sort((a, b) => Math.max(b[1].t, b[1].p || 0) - Math.max(a[1].t, a[1].p || 0))[0];
@@ -951,7 +952,6 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59, trSira = "" } =
     if (Number(e.p) > 0 && sec - Number(e.p) < SAHIB_GEDIR_DEQ * 60) { sebebler.push(`${it.id}: ${Math.round((sec - e.p) / 60)} dəq əvvəl seçilib — paylaşılır`); continue; }
     // dayan: element növbədə qalır, sınanmır (koordinator, 2026-12-01 — Muş: azyaşlı qapısı 0,47/0,45, sahibin cavabı gözlənilir).
     if (it.dayan) { sebebler.push(`${it.id}: dayandırılıb — ${it.dayan}`); continue; }
-    if (Number(it.dur) > maxS) { sebebler.push(`${it.id}: klip ${it.dur} s — montaj bütöv ${maxS} s göstərir`); continue; }
     if (e.tr === gun) { sebebler.push(`${it.id}: Türkiyə payı bu gün dolub`); continue; }
     if (trSira && it.tr === true) { sebebler.push(`${it.id}: Türkiyə sırası — ${trSira}`); continue; }
     if ((e.n || e.gec) && sec - Number(e.t) < SAHIB_ARA_DEQ * 60) { sebebler.push(`${it.id}: ${e.gec && !e.n ? "müvəqqəti xəta" : `${e.n}-ci cəhd`} ${Math.round((sec - e.t) / 60)} dəq əvvəl alınmadı`); continue; }
@@ -959,6 +959,10 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59, trSira = "" } =
     return { item: it, qalan: acik.length, sebeb: "" };
   }
   return { item: null, qalan: acik.length, sebeb: `${acik.length} video gözləyir — ${sebebler.slice(0, 4).join("; ")}` };
+}
+// Növbədən rədd olunan uzun elementlər (3 dəqiqə qaydası) — sahibSec bir dəfə jurnala yazır.
+function sahibUzunlar(state, { items = sahibOxu(), maxS = 176 } = {}) {
+  return items.filter(it => Number(it.dur) > maxS && !Number(sahibGiris(state, it.id, items).s)).map(it => `${it.id}: klip ${it.dur} s — 3 dəqiqədən uzundur, yarımçıq kəsilmir (rədd)`);
 }
 // Uğursuz cəhd: tr — Türkiyə payına görə (cəhd sayılmır, sabah); gec — müvəqqəti (Gemini cavab vermir / kvota, fayl alınmadı: cəhd
 // sayılmır, SAHIB_ARA_DEQ sonra yenidən — 01.12 axşamı Gemini-nin günlük limiti bitmişdi, kvota Bakı vaxtı ~12:00-da yenilənir); yoxsa n
@@ -1107,5 +1111,5 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
   return null;
 }
 
-module.exports = { xQisaBasliq, basliqYoxOf, X_QISA_HEDEF, X_QISA_PROMPT, FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
+module.exports = { sahibUzunlar, xQisaBasliq, basliqYoxOf, X_QISA_HEDEF, X_QISA_PROMPT, FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
   MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, SAHIB, SAHIB_CEHD, SAHIB_ARA_DEQ, SAHIB_GEC, SAHIB_GEDIR_DEQ, sahibOxu, sahibGiris, sahibNovbe, sahibRedd, sahibReels, paritet, oxunussuz, kadrCumleYoxla, elaveYer, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS, xIlkCumle, xKesilir, X_BASLIQ_MAX, xSayPromptOf, X_SAY_PROMPT };

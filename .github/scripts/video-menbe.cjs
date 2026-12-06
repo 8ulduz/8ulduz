@@ -192,12 +192,12 @@ async function menbeVideo(a, page, { env = process.env, fetch: f = globalThis.fe
 // bunu işlədir. Montaj mənbə videosunu 0-cı saniyədən götürür (video-xeber.cjs shotPlan; video ≤ 59 s), ona görə kadrlar yalnız oxucunun
 // görəcəyi hissədən (kadrPencere) alınır. Əvvəl bütün faylın 10–74%-i yoxlanırdı: 300 s-lik mənbədə görünən ilk 30 s heç yoxlanmırdı,
 // qan/meyit qaydası işlənən hissəyə baxmırdı (2026-11-29 auditi).
-const KADR_PENCERE_S = 90;   // video-xeber.cjs MAX_S (sahib, 2026-12-06: «Videolar biraz uzun olsa da tam verilsin ki, anlaşılsın»; Facebook Reels API-nin həddi 90 s)
+const KADR_PENCERE_S = 180;   // video-xeber.cjs MAX_S (sahib, 2026-12-06: «Videolar biraz uzun olsa da tam verilsin ki, anlaşılsın»; Facebook Reels API-nin həddi 90 s)
 // Bütöv klip (video-material, 2026-12-01; sahib: «epizod sonadək göstərilir», «Toplunun bütün qolları axıradək olsun»): xeber.json-da
 // sahib: true və ya tam: true olan klip 120 s-dək bütöv göstərilir (video-xeber.cjs TAM_MAX_S; koordinator, 2026-12-01: kəsmə yoxdur,
 // «axıradək»; 90 s-dən uzun video Facebook-a Reels yox, səhifə videosu kimi gedir) — kadr yoxlaması, yad örtük tapması və montajdan
 // əvvəlki yoxlama da bütün pəncərəyə (TAM_PENCERE_S) baxır, kadrların sıxlığı eyni qalır (~10 s-dən bir: TAM_KADR_SAY).
-const TAM_PENCERE_S = 120, TAM_KADR_SAY = 12;   // sahibin/tam klipi 120 s-dək (video-xeber.cjs TAM_MAX_S)
+const TAM_PENCERE_S = KADR_PENCERE_S, TAM_KADR_SAY = 18;   // 3 dəqiqə qaydası (2026-12-06): hər klip bütöv — bir pəncərə   // sahibin/tam klipi 120 s-dək (video-xeber.cjs TAM_MAX_S)
 const tamKlip = a => a?.sahib === true || a?.tam === true;
 const kadrPencere = (dur, tam = false) => { const P = tam ? TAM_PENCERE_S : KADR_PENCERE_S; return Math.min(Number(dur) > 0 ? Number(dur) : P, P); };
 // Kadrların vaxtları: ilk və son saniyə mütləq (koordinator, 2026-12-01; iş 46622276694, @bpthaber — «İHA» loqosu yalnız klipin ilk
@@ -239,7 +239,7 @@ async function kadrSor(prompt, jpg, { env = process.env, fetch: f = globalThis.f
 }
 // Mənbənin öz videosu (xəbər videosunun menbeVideo-su, dünya videosu): media qaydasının kadr sahələri (video-qayda.cjs KADR_SETIRLER).
 // Göstəriş sərtdir: əmin olmayanda false. Bank klipi (Pixabay, Pexels) yoxlanmır — onlar xəbərin kadrı deyil.
-const KADR_SAY = 9;   // ~10 s-dən bir kadr: 90 s-lik videonun hamısı (kadrPencere; 2026-12-06-dək 6 kadr / 59 s)
+const KADR_SAY = 18;   // ~10 s-dən bir kadr: 90 s-lik videonun hamısı (kadrPencere; 2026-12-06-dək 6 kadr / 59 s)
 const KADR_PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Qısa şaquli videonun (Reels, Shorts) görüntüsü xəbər mənbəyinin
 öz videosundandır ({menbe}); üstünə öz başlığımızı, altyazımızı və səsimizi qoyuruq. Aşağıda başlıq, diktorun mətni və videonun {n}
 kadrı var (əvvəlindən sonuna). Videonu media qaydası ilə yoxla:

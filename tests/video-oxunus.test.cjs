@@ -80,7 +80,8 @@ test("oxunuş: foreign speech never goes untranslated — a short clip with no r
   // Tərcümə var, amma danışıq göstərilə bilən hissədən (90 s-lik hədd, sonluqla 86,4 s) uzundur və həddən əvvəl cümlə sonu yoxdur — video
   // yoxdur (cümlənin ortasında kəsim olmur; cümlə sonu olanda klip orada kəsilir — tests/tam-90.test.cjs). Və ya əhatəsi azdır.
   const tc = { dil: "en", ehate: 0.97, seqmentler: [{ b: 0.4, s: 5.2, az: "Biz bu oyunu qazanmaq üçün gəlmişik" }, { b: 6, s: 100, az: "Uzun nitq." }] };
-  await assert.rejects(V.render({ ...x, tercume: tc }, path.join(dir, "video.mp4"), opt(120)), /danışıq 100\.0 s-ə qədərdir, göstərilə bilən hissə 86\.4 s — həddən əvvəl cümlə sonu yoxdur, cümlənin ortasında kəsilmir: video hazırlanmır/);
+  // 3 dəqiqə qaydası (2026-12-06): 3 dəqiqəyə sığmayan klipdən video hazırlanmır — yarımçıq kəsilmir.
+  await assert.rejects(V.render({ ...x, tercume: tc }, path.join(dir, "video.mp4"), opt(200)), /klip 200\.0 s — 3 dəqiqədən uzundur, yarımçıq kəsilmir/);
   await assert.rejects(V.render({ ...x, tercume: { ...tc, ehate: 0.6, seqmentler: tc.seqmentler.slice(0, 1) } }, path.join(dir, "video.mp4"), opt(15)), /tərcümə danışığın 60%-ni əhatə edir \(ən az 90%\)/);
   // Danışıq faylın sonunda kəsilir (audit-sosial, 2026-12-02, Ms. Rachel, iş 46876561262: danışıq 68,4 s, fayl 68,3 s, pəncərə 68,05 s):
   // fayl bütöv göstərilirsə hədd faylın özüdür — qapı düşmür (bütöv klipdə də, adi klipdə də). Seqment faylın sonundan 0,5 s-dən çox kənara
