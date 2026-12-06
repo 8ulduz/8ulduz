@@ -684,11 +684,11 @@ test("dünya videosu: per-source rules found in the live check — JSON-LD file,
 
 // Qan/meyit qaydası işlənən hissəyə baxmalıdır (2026-11-29 auditi): montaj mənbə videosunu 0-cı saniyədən götürür (video ≤ 59 s),
 // əvvəl isə kadrlar bütün faylın 10–74%-indən alınırdı — 300 s-lik mənbədə görünən ilk 30 s heç yoxlanmırdı.
-test("mənbə videosu: frames are checked only in the part the montage uses (first 60 s), across all of it", () => {
-  assert.equal(M.kadrPencere(300), 60);
+test("mənbə videosu: frames are checked only in the part the montage uses (first 90 s — the common limit since 2026-12-06), across all of it", () => {
+  assert.equal(M.kadrPencere(300), 90);
   assert.equal(M.kadrPencere(25), 25);
-  assert.equal(M.kadrPencere(0), 60, "müddət bilinmirsə — ən çox 60 s");
-  assert.ok(M.KADR_SAY >= 6, "59 s-lik videoda ~9 s-dən bir kadr");
+  assert.equal(M.kadrPencere(0), 90, "müddət bilinmirsə — ən çox 90 s");
+  assert.ok(M.KADR_SAY >= 9, "90 s-lik videoda ~10 s-dən bir kadr");
   const src = read(".github/scripts/video-menbe.cjs");
   // Adi klip (tam = false): 60 s pəncərə, KADR_SAY kadr; bütöv klip (sahib/tam) — tests/video-tam.test.cjs.
   assert.match(src, /kadrVaxtlari\(p\.dur, tam \? TAM_KADR_SAY : KADR_SAY, tam\)/);
@@ -698,7 +698,7 @@ test("mənbə videosu: frames are checked only in the part the montage uses (fir
   assert.equal(v.length, M.KADR_SAY);
   assert.equal(v[0], M.KADR_ILK_S);
   assert.ok(v.at(-1) >= 58.6 && v.at(-1) <= 59, String(v.at(-1)));
-  assert.equal(M.kadrVaxtlari(300).at(-1), 59.7, "60 s-lik pəncərənin sonu");
+  assert.equal(M.kadrVaxtlari(300).at(-1), 89.7, "90 s-lik pəncərənin sonu");
 });
 
 const { spawnSync } = require("child_process");

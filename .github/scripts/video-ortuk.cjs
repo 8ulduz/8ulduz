@@ -91,7 +91,7 @@ const sahe = b => Math.max(0, b.x1 - b.x0) * Math.max(0, b.y1 - b.y0);
 function statik(file, { probe, tam = false } = {}) {
   const VA = require("./video-arxiv.cjs"), p = probe || VA.probe(file);
   if (!(p.w > 0 && p.h > 0)) return { qutular: [], hereket: 0, xeta: "ölçü oxunmadı" };
-  const fw = H.fw, fh = Math.max(16, Math.round(fw * p.h / p.w / 2) * 2), d = Math.min(Number(p.dur) || 30, tam ? require("./video-menbe.cjs").TAM_PENCERE_S : 60);
+  const fw = H.fw, fh = Math.max(16, Math.round(fw * p.h / p.w / 2) * 2), d = Math.min(Number(p.dur) || 30, tam ? require("./video-menbe.cjs").TAM_PENCERE_S : require("./video-menbe.cjs").KADR_PENCERE_S);
   const r = spawnSync("ffmpeg", ["-v", "error", "-t", String(d), "-i", file, "-vf", `fps=${(H.say / d).toFixed(4)},scale=${fw}:${fh},format=gray`, "-frames:v", String(H.say),
     "-f", "rawvideo", "pipe:1"], { maxBuffer: 64 << 20, timeout: 60000 });
   if (r.status !== 0 || !r.stdout?.length) return { qutular: [], hereket: 0, xeta: "ffmpeg" };
@@ -615,7 +615,7 @@ və yazılar silinib (bulanıq yamaq) və ya kadrdan kəsilib. Kadrın aşağıs
 const ON_TAM_ADDIM = 2;
 async function onYoxla(file, plan, dur, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {}, tam = false, planOf = null } = {}) {
   const VX = require("./video-xeber.cjs"), M = require("./video-menbe.cjs");
-  const P = tam ? M.TAM_PENCERE_S : 59;
+  const P = tam ? M.TAM_PENCERE_S : M.KADR_PENCERE_S;
   const pd = Math.min(dur, P), sik = [];
   if (tam) for (let t = ON_TAM_ADDIM; t < pd - 0.3; t += ON_TAM_ADDIM) sik.push(t);
   const vaxtlar = [Math.min(M.KADR_ILK_S, dur / 4), ...(tam ? sik : [0.2, 0.5, 0.8].map(k => pd * k))].map(t => Math.round(t * 10) / 10);

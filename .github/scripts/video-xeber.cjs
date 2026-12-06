@@ -40,7 +40,10 @@ const ROOT = path.resolve(__dirname, "../..");
 const W = 1080, H = 1920, FPS = 30;
 const X0 = 72, TEXT_W = W - 2 * X0;            // sağda Reels düymələri, aşağıda Reels izahı: mətn bu sahədə qalır
 const ALTYAZI_MAX_S = 8, ALTYAZI_QAL_S = 1;   // altyazı ekranda ən çox 8 s; oxunuşlu videoda sözlər bitəndən 1 s sonra çəkilir (altyaziSonu)
-const MIN_S = 8, MAX_S = 59;                   // Facebook Reels API 3–90 s; qısa video daha çox sona qədər baxılır
+// Ümumi hədd 90 s, bütün növlər (sahib, 2026-12-06: «Videolar biraz uzun olsa da tam verilsin ki, anlaşılsın»; Facebook Reels API-nin həddi 90 s; IG, YouTube sahib, TikTok qəbul edir). Klip sonluqla 90-a sığırsa bütöv göstərilir; uzun klipdə
+// sonu saxlanır, başı danışığın fasiləsinə (video-serhed.cjs klip_bas) çəkilir. Kadr yoxlamasının, yazının və tərcümənin pəncərəsi də
+// 90 s-dir (video-menbe.cjs KADR_PENCERE_S, video-yazi.cjs TERCUME.pencere_s) — tests/tam-90.test.cjs bunları bağlayır.
+const MIN_S = 8, MAX_S = 90;
 const BODY_MAX = 750;                          // izahın ekranda/səsdə ən çox simvolu (≈ 5–7 cümlə, 35–45 s; sahib 2026-11-22: «4-7 cümlədə olsun. uzun da olsun»)
 const LEAD_S = 0.35, GAP_S = 0.25, OUTRO_S = 2.8;
 // Bütöv klip (video-material, 2026-12-01; sahib: «epizod sonadək göstərilir», «Toplunun bütün qolları axıradək olsun»): xeber.json-da
@@ -48,7 +51,7 @@ const LEAD_S = 0.35, GAP_S = 0.25, OUTRO_S = 2.8;
 // (koordinator, 2026-12-01: kəsmə yoxdur; 90 s-dən uzun video Facebook-a Reels yox, səhifə videosu kimi gedir — paylaşım, video-material).
 // SAHIB_MAX_S — bütöv sığan ən uzun klip (sonluq 3,3 s + 0,3 s; klip_s = dur − 0,25): seçim növbəsi bunu oxuyur (dur ≤ SAHIB_MAX_S).
 // Daha uzun tam klipdə də sonu saxlanır, başı düşür. YouTube Shorts 60 s-də qalır.
-const TAM_MAX_S = 120, SAHIB_MAX_S = Math.floor(TAM_MAX_S - (OUTRO_S + 0.5) - 0.3 + 0.25);
+const TAM_MAX_S = MAX_S, SAHIB_MAX_S = Math.floor(TAM_MAX_S - (OUTRO_S + 0.5) - 0.3 + 0.25);
 // Başlıq oxunmur (sahib, 2026-11-24: «Başlıqları oxumasın»; 2026-11-25: «8ulduz videolarında başlıq oxunmamalı idi»): başlıq ekranda
 // başdan sonluğa qədər yazılıb qalır, səs birinci cümlə ilə başlayır. Başlıq üçün ayrıca səssiz an yoxdur: səs LEAD_S-də başlayır
 // (2026-11-25, YouTube Studio: baxanların 60,6%-i videonu ilk saniyələrdə ötürür, orta baxış ~7 s — ilk saniyə sükutla getməsin).
@@ -1260,6 +1263,17 @@ async function render(a, out, opt = {}) {
         tl = timeline(p, null);
       }
       tl.giris = serhed.girisS; tl.sonme = serhed.sonmeS;
+    }
+    // Səhnə sərhədi (video-serhed.cjs sahneSerhedi; 2026-12-06): başı düşən klipin başı səs sərhədi ilə tərpənməyibsə (danışıq yoxdur və ya
+    // səs sərhədi yoxlanmayıb) ilk SAHNE.irəli saniyədəki səhnə dəyişikliyinə çəkilir — sonu dəyişmir. VIDEO_SAHNE=0 söndürür.
+    if (mv?.file && !butov && tl.klipSon > 0 && tl.klipBas > 0.05 && !p.serhedli && (opt.env || process.env).VIDEO_SAHNE !== "0") {
+      const bas0 = tl.klipBas, t = (opt.sahneFn || (b => SR.sahneSerhedi(mv.file, b)))(bas0);
+      if (t != null && t > bas0) {
+        const son0 = r2(bas0 + tl.klipSon);
+        p.klip_bas = t; p.klip_s = son0; p.min_s = r2(son0 - t);
+        tl = timeline(p, null);
+        log(`video: səhnə sərhədi — klipin başı ${bas0.toFixed(1)} s-dən səhnə dəyişikliyinə (${t.toFixed(1)} s) çəkildi, sonu ${son0.toFixed(1)} s qalır`);
+      } else log(`video: səhnə sərhədi — başdan sonrakı ${SR.SAHNE.irəli} s-də səhnə dəyişikliyi yoxdur, klip ${bas0.toFixed(1)} s-dən başlayır`);
     }
     // Çərçivə (cerceve): mənbə klipinin üz qutuları — üz 9:16 pəncərəyə tam sığırsa kəsim, yoxsa (üz yoxdur, bilinmir) tam en.
     // Plan dəyişməsi yalnız üz varsa yoxlanır (üz yoxdursa onsuz da tam en).

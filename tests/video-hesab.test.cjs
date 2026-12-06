@@ -529,13 +529,13 @@ test("tam tərcümə: every foreign-speech segment is translated in the same tex
   const VY = require("../.github/scripts/video-yazi.cjs"), D = require("../.github/scripts/video-dil.cjs").dil();
   const y = { audio: true, dil: "ru", dil_p: 0.99, soz: 40, nitq_s: 20, metn: YAZI, hisseler: [
     { b: 0, s: 5.2, m: "Ребята, вот такой смартфон выпустила компания Huawei." }, { b: 5.2, s: 11, m: "И для него вот такой профессиональный объектив." },
-    { b: 11, s: 17.5, m: "Просто прикладываешь, он распознал, и камера открывается." }, { b: 61, s: 66, m: "Это уже за окном кадра." }] };
+    { b: 11, s: 17.5, m: "Просто прикладываешь, он распознал, и камера открывается." }, { b: 91, s: 96, m: "Это уже за окном кадра." }] };
   assert.equal(VY.xariciDanisiq(y, D, {}), true);
   assert.equal(VY.xariciDanisiq({ ...y, dil: "az" }, D, {}), false, "azərbaycanca danışıq tərcümə olunmur");
   assert.equal(VY.xariciDanisiq(y, D, { TERCUME_TAM: "0" }), false);
   assert.equal(VY.xariciDanisiq({ ...y, soz: 2 }, D, {}), false, "2 söz — danışıq deyil");
   const segs = VY.seqmentler(y);
-  assert.equal(segs.length, 3, "klipin göstərilən pəncərəsindən (59 s) kənar hissə yoxdur");
+  assert.equal(segs.length, 3, "klipin göstərilən pəncərəsindən (90 s) kənar hissə yoxdur");
   const c = { ...H.namized(reel("21", { caption: "Как вам такое ребят ?🤓" }), { hesab: "misteralexandross" }), yazi: YAZI, yaziDil: "ru", seqmentler: segs };
   const TR = ["Uşaqlar, Huawei şirkəti belə bir smartfon buraxıb.", "Onun üçün də belə peşəkar obyektiv var.", "Sadəcə yaxınlaşdırırsan, o tanıyır və kamera açılır."];
   const prompts = [];

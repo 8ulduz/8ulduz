@@ -11,7 +11,8 @@
 "use strict";
 const fs = require("fs"), path = require("path"), { spawnSync } = require("child_process");
 
-const MAX_S = 59, KLIP_MAX = 5, FAYL = "klip-futbol.mp4";
+const MAX_S = 90,   // ümumi hədd 90 s (video-xeber.cjs MAX_S; 2026-12-06)
+  KLIP_MAX = 5, FAYL = "klip-futbol.mp4";
 const clean = s => String(s ?? "").replace(/\s+/g, " ").trim();
 const FUTBOL = /futbol|matç|qol(?:u|lar|la)?\b|liqa|turu(?:nda)?\b|kubok|premyer|çempionat|UEFA|FIFA|Konfrans|Avropa Liqası|Çempionlar Liqası|Superliqa|Topaz/iu;
 const BASQA_IDMAN = /basketbol|voleybol|həndbol|tennis|güləş|boks|cüdo|şahmat|futzal|hokkey|formula|atletika|gimnastika/iu;

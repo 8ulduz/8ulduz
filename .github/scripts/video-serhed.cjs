@@ -134,4 +134,19 @@ function setir(s, [a, b], { sozSay = null } = {}) {
     + `${s.girisS ? `; giriş ${s.girisS} s` : ""}${s.sonmeS ? `; sönmə ${s.sonmeS} s` : ""} (${neden})`;
 }
 
-module.exports = { S, enerji, hamarla, serhed, setir };
+// Səhnə sərhədi (sahib, 2026-12-06: «Videolar biraz uzun olsa da tam verilsin ki, anlaşılsın»; koordinator: kəsim səhnə və ya cümlə
+// sərhədində). 90 s-ə sığmayan klipin başı düşür (sonu saxlanır); danışıq/oxuma yoxdursa səs sərhədi başı yerindən tərpətmir — baş
+// istənilən kadrda, hərəkətin ortasında ola bilərdi. Burada başdan sonrakı SAHNE.irəli saniyədə ilk səhnə dəyişikliyi (ffmpeg scene ≥
+// SAHNE.hedd) axtarılır; tapılsa klip oradan başlayır (bir az qısalır, sonu dəyişmir), tapılmasa baş olduğu kimi qalır. → saniyə və ya null.
+const SAHNE = { irəli: 8, hedd: 0.35 };
+function sahneSerhedi(file, bas, { exec = execFileSync, irəli = SAHNE.irəli, hedd = SAHNE.hedd } = {}) {
+  let out = "";
+  try {
+    out = String(exec("ffmpeg", ["-hide_banner", "-nostats", "-ss", String(bas), "-t", String(irəli), "-i", file, "-an", "-vf", `select='gt(scene,${hedd})',showinfo`, "-f", "null", "-"],
+      { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 60000 }) || "");
+  } catch (e) { out = String(e?.stderr || e?.stdout || ""); }
+  const t = [...out.matchAll(/pts_time:([\d.]+)/g)].map(m => Number(m[1])).find(x => x > 0.2 && x < irəli);
+  return t == null ? null : r2(bas + t);
+}
+
+module.exports = { S, SAHNE, enerji, hamarla, serhed, sahneSerhedi, setir };
