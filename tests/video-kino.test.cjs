@@ -172,8 +172,15 @@ test("kino: the scene is whole — speech cut mid-sentence at the file's end is 
 const menaOk = n => ({ basliq: { ok: true, sebeb: "" }, setirler: Array.from({ length: n }, (_, i) => ({ n: i + 1, ok: true, sebeb: "" })) });
 // Mətn kadr cümlələrindən qurulur: j.text verilibsə hər cümləsi 1-ci kadrda görünən cümlə kimi gəlir (j.kadr_cumleleri onu əvəz edir).
 const kadrCumle = t => String(t).split(/(?<=[.!?…])\s+/u).filter(Boolean).map(c => ({ c, kadr: [1] }));
-const cavab = (j = {}, mena = null) => async p => {
-  const s = typeof p === "string" ? p : "";
+// Kadr yoxlayıcısı (kadrYoxla) da buradan cavab alır: kadr(iddia, n) → ok (true/false) və ya null (cavab yoxdur); yoxdursa hər iddia ok.
+const iddialar = s => [...s.matchAll(/^\[(\d+)\] [^«\n]*«(.*)»$/gm)].map(m => ({ n: Number(m[1]), c: m[2] }));
+const cavab = (j = {}, mena = null, kadr = null) => async p => {
+  const s = typeof p === "string" ? p : Array.isArray(p) ? String(p[0]?.text || "") : "";
+  if (s.includes("kadr yoxlayıcısısan")) {
+    const idd = iddialar(s);
+    if (kadr && idd.some(x => kadr(x.c, x.n) === null)) return null;
+    return JSON.stringify({ iddialar: idd.map(x => ({ n: x.n, ok: kadr ? kadr(x.c, x.n) === true : true, sebeb: "kadrda dayanırlar" })) });
+  }
   if (s.includes("tərcümə redaktorusan") || s.includes("tərcüməçisisən")) { const n = (s.match(/^\[\d+\] orijinal:/gm) || []).length; return JSON.stringify(mena ? mena(s, n) : menaOk(n)); }
   const { text = "Kolxoz sədri qonaqlarla zarafatlaşır və onları çaya dəvət edir.", ...q } = j;
   return JSON.stringify({ uygun: true, siyasi: false, muharibe: false, yumor: true, butov: true, sebeb: "",
@@ -490,6 +497,62 @@ test("kino: the share text is built only from sentences tied to a frame; «siqar
   assert.match(logs.join("\n"), /kadrda görünməyən cümlə mətnə düşmür — «Qonaqlar çay içirlər\.»/, "olmayan kadr nömrəsi");
   assert.match((await yaz({ kadr_cumleleri: undefined })).yox, /kadr cümləsindən qurulmayıb/);
   assert.match((await yaz({ kadr_cumleleri: [{ c: "Onlar siqaret çəkirlər.", kadr: [] }] })).yox, /mətn/, "kadra bağlı cümlə yoxdursa səhnə getmir");
+});
+
+// Kadr yoxlayıcısı (koordinator, 2026-12-06; real nümunələr — «O qızı tapın» iş 47668694337: «İnsanlar gecə vaxtı küçədə qaçırlar», kadr
+// 3–4-də adamlar dayanıb; «Qaraca qız» iş 47669862433: «İnsanlar ağaclıqda və çöldə dayanıb söhbət edir», kadr 4–5-də uzaq fiqurlar).
+const J4 = [Buffer.from("1"), Buffer.from("2"), Buffer.from("3"), Buffer.from("4"), Buffer.from("5")];
+const kadrYaz = (kc, kadr, basliq = "\"O qızı tapın\" filmində gənc qız plaşını çıxararaq danışır", logs = [], sorgu = []) =>
+  K.metnYaz(C, { ad: "O qızı tapın", il: 1970, rejissor: ["Həsən Seyidbəyli"] }, SEG, J4, { env: { GEMINI_API_KEY: "x" }, policy, log: x => logs.push(x), kat: KAT,
+    gemini: async (p, ...r) => { if (String(p?.[0]?.text || "").includes("kadr yoxlayıcısısan")) sorgu.push(p); return cavab({ basliq, kadr_cumleleri: kc }, null, kadr)(p, ...r); } });
+test("kino: the frame checker removes a sentence the frames do not show («…qaçırlar», «…söhbət edir» of far figures); the title is checked too", async () => {
+  const logs = [], sorgu = [];
+  const A = await kadrYaz([{ c: "Gənc qız və kişi gecə vaxtı küçədə dayanaraq söhbət edirlər.", kadr: [1, 2, 5] }, { c: "İnsanlar gecə vaxtı küçədə qaçırlar.", kadr: [3, 4] }],
+    c => !/qaçırlar/.test(c), undefined, logs, sorgu);
+  assert.equal(A.yox, undefined, logs.join("\n"));
+  assert.equal(A.text, "Gənc qız və kişi gecə vaxtı küçədə dayanaraq söhbət edirlər.");
+  assert.match(logs.join("\n"), /kadr yoxlayıcısı — cümlə kadrda görünmür: «İnsanlar gecə vaxtı küçədə qaçırlar\.»/);
+  const t = sorgu[0][0].text;
+  assert.equal(sorgu.length, 1, "bir sorğu (+1 Gemini)");
+  assert.equal(sorgu[0].filter(x => x.inline_data).length, J4.length, "kadrların özü göndərilir");
+  assert.match(t, /\[1\] başlıq.*kadrlar 1, 2, 3, 4, 5/);
+  assert.match(t, /\[3\] cümlə; kadrlar 3, 4: «İnsanlar gecə vaxtı küçədə qaçırlar\.»/, "hər cümlə öz kadrı ilə");
+  assert.match(t, /Hərəkət feli \(qaçır, yeriyir, döyür, vurur, mübahisə edir, söhbət edir/);
+  const B = await K.metnYaz(C, { ad: "Qaraca qız", il: 1966, rejissor: ["Şamil Mahmudbəyov", "Rüfət Şabanov"] }, SEG, J4, { env: { GEMINI_API_KEY: "x" }, policy, log: () => {}, kat: KAT,
+    gemini: cavab({ basliq: "\"Qaraca qız\" filmində qız və kişi söhbət edir", kadr_cumleleri: [{ c: "Qız və kişi otaqda oturub danışır.", kadr: [1, 2, 3] },
+      { c: "İnsanlar ağaclıqda və çöldə dayanıb söhbət edir.", kadr: [4, 5] }] }, null, c => !/ağaclıqda/.test(c)) });
+  assert.equal(B.yox, undefined);
+  assert.equal(B.text, "Qız və kişi otaqda oturub danışır.");
+  // Başlıq təsdiqlənməsə səhnə getmir.
+  const bas = await kadrYaz([{ c: "Gənc qız və kişi küçədə dayanır.", kadr: [1] }], c => !/plaşını/.test(c));
+  assert.match(bas.yox, /^başlıq kadrda təsdiqlənmədi/);
+  // Heç bir cümlə təsdiqlənmirsə — mətnsiz (yalnız başlıq və istinad).
+  const hec = await kadrYaz([{ c: "İnsanlar gecə vaxtı küçədə qaçırlar.", kadr: [3, 4] }], c => !/qaçırlar/.test(c));
+  assert.equal(hec.yox, undefined);
+  assert.equal(hec.text, "");
+});
+
+test("kino: the frame checker gives no answer (quota) → no share text at all: only the title and the film credit", async () => {
+  const logs = [];
+  const r = await kadrYaz([{ c: "Gənc qız və kişi gecə vaxtı küçədə dayanaraq söhbət edirlər.", kadr: [1, 2] }], () => null, undefined, logs);
+  assert.equal(r.yox, undefined, logs.join("\n"));
+  assert.equal(r.gec, undefined, "səhnə atılmır, gözləmir");
+  assert.equal(r.text, "", "mətn getmir");
+  assert.equal(r.title, "\"O qızı tapın\" filmində gənc qız plaşını çıxararaq danışır");
+  assert.match(logs.join("\n"), /kino: mətn getmir — kadr yoxlayıcısı cavab vermədi; yalnız başlıq və film istinadı/);
+});
+
+// Azyaşlı qaydası kinoda (koordinator, 2026-12-06): «O qızı tapın» 4:52 «usaq» ilə atılmışdı, «Qaraca qız»da qız səhnənin əsas üzüdür və
+// keçmişdi. Qayda hər filmə eynidir: uşaq aktyorun rolu real hadisə deyil — «usaq» (15.1.5) kinoda qadağa deyil; uşağa zorakılıq qadağadır.
+test("kino: a child actor's role is not banned (same for «Qaraca qız» and «O qızı tapın»); violence against a child in the frame is", async () => {
+  for (const film of [{ ad: "Qaraca qız", il: 1966, rejissor: ["Şamil Mahmudbəyov"] }, { ad: "O qızı tapın", il: 1970, rejissor: ["Həsən Seyidbəyli"] }]) {
+    const az = (j) => K.metnYaz(C, film, SEG, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy, log: () => {}, kat: KAT,
+      gemini: cavab({ basliq: `"${film.ad}" filmində qız və kişi söhbət edir`, ...j }) });
+    assert.equal((await az({ usaq: true })).yox, undefined, `${film.ad}: uşaq aktyorun üzü`);
+    assert.match((await az({ usaq_zorakiliq: true })).yox, /^kadr: kadrda azyaşlıya zorakılıq/, `${film.ad}: uşağa zorakılıq`);
+    assert.match((await az({ usaq_zorakiliq: undefined })).gec, /kadr sahələri yoxdur/, "zorakılıq sahəsi yoxdursa — bağlı qapı");
+  }
+  assert.match(K.promptOf(C, ULDUZ, SEG, 3), /Uşaq aktyorun\s+filmdəki rolu real hadisə deyil — "usaq" sahəsini false yaz; "usaq_zorakiliq" isə filmdə də yoxlanır/);
 });
 
 test("kino: metnYaz — text with a typo goes through the language loop; if it is not fixed the scene is dropped", async () => {

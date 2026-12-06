@@ -19,7 +19,8 @@
 //     danışığın ən azı 90%-i altyazılı olmalıdır. Altyazı alınmırsa (səs azərbaycanca deyil, əhatə azdır, dil qapısından və ya məna
 //     yoxlamasından keçmir) səhnə atılmır, film öz səsi ilə altyazısız gedir (sahib, 2026-12-06: «yazısız olduğu kimi verilsin»);
 //     jurnalda hər film üçün «altyazılı» və ya «altyazısız (səbəb)»;
-//   - qan qadağası, çılpaqlıq, azyaşlı (VQ.kadrHokmu — film kadrı qaydası «yayim» bu növə aid deyil, növün özü filmdir), siyasət və
+//   - qan qadağası, çılpaqlıq, uşağa zorakılıq (VQ.kadrHokmu — «yayim» və «usaq» bu növə aid deyil: növün özü filmdir, uşaq aktyorun
+//     rolu real hadisə deyil), başlıq və mətn kadr yoxlayıcısından keçir (kadrYoxla), siyasət və
 //     müharibə səhnəsi (Gemini), xarici mənbə qaydası (qırmızı xətt 2), müxalifət, qumar, söyüş — mətndə də, altyazıda da;
 //   - istinad videoda (mənbə sətri, video-xeber.cjs film_kredit) və paylaşım mətnindədir; yad loqo və su nişanı yad örtük qapısı ilə
 //     örtülür, örtülməyən klip getmir (sosial-video.cjs ortukluSec);
@@ -378,7 +379,8 @@ Tapşırıq:
 - "etiket": 2–3 azərbaycanca heşteq (# işarəsiz), məsələn kino, azərbaycankinosu.
 Yalnız JSON qaytar: {"uygun": true, "siyasi": false, "muharibe": false, "yumor": false, "butov": true, "sebeb": "", "basliq": "...",
 "kadr_cumleleri": [{"c": "...", "kadr": [1, 2]}], "altyazi": [{"n": 1, "az": "..."}], "etiket": []{kadr_json}}`;
-const KADR_QAYDA = `Aşağıda səhnənin {n} kadrı var (əvvəlindən sonuna). Bu film kadrıdır — "yayim" sahəsini false yaz. Qalan sahələr:
+const KADR_QAYDA = `Aşağıda səhnənin {n} kadrı var (əvvəlindən sonuna). Bu film kadrıdır — "yayim" sahəsini false yaz. Uşaq aktyorun
+filmdəki rolu real hadisə deyil — "usaq" sahəsini false yaz; "usaq_zorakiliq" isə filmdə də yoxlanır. Qalan sahələr:
 ${VQ.KADR_SETIRLER}`;
 function promptOf(c, film, seg, n) {
   return PROMPT.replace("{ad}", () => film.ad).replace("{il}", String(film.il)).replace("{rejissor}", () => (film.rejissor || []).join(", "))
@@ -464,6 +466,36 @@ const menaGemini = (gemini, log) => async (p, key, f, lg, env = process.env) => 
   }
   return null;
 };
+// Kadr yoxlayıcısı (koordinator, 2026-12-06 — «O qızı tapın»: «İnsanlar gecə vaxtı küçədə qaçırlar», kadr 3–4-də adamlar dayanıb;
+// «Qaraca qız»: «İnsanlar ağaclıqda söhbət edir», kadr 4–5-də uzaq fiqurlar): mətni yazan sorğu cümlənin kadrını özü göstərir, bu isə
+// təsdiq deyil. Ayrıca bir sorğu (+1 Gemini) başlığı və hər cümləni öz kadrları ilə yoxlayır; hərəkət feli (qaçır, döyür, mübahisə edir,
+// söhbət edir …) yalnız kadrda aydın görünəndə qalır. Təsdiqlənməyən cümlə silinir; başlıq təsdiqlənməsə səhnə getmir. Sorğu alınmasa
+// (pay bitib, cavab yoxdur, JSON deyil) mətn getmir — yalnız başlıq və film istinadı qalır ({ gec }).
+const KADR_YOXLA = `Sən 8ulduz.az saytının kadr yoxlayıcısısan. Köhnə filmin səhnəsindən kadrlar və onlar haqqında iddialar verilir. Hər iddia
+üçün yalnız göstərilən kadrlara bax və qərar ver: iddia bu kadrlarda AÇIQ GÖRÜNÜRMÜ?
+- Kim (qız, kişi, iki qadın …), harada (otaq, küçə, bağ …) — kadrda aydın görünürsə ok.
+- Hərəkət feli (qaçır, yeriyir, döyür, vurur, mübahisə edir, söhbət edir, danışır, gülür, ağlayır, rəqs edir, siqaret çəkir, yeyir …) —
+  yalnız kadrda aydın görünəndə ok: qaçan adam qaçış pozasındadır, danışan adamlar üz-üzədir və yaxından görünür. Dayanan adamlar
+  «qaçır» deyil. Uzaqdan görünən kiçik fiqurlar üçün hərəkət və danışıq təsdiqlənmir.
+- Səs, danışığın məzmunu, hiss, niyyət, səbəb kadrdan bilinmir — belə iddia ok deyil.
+- Şübhədə ok: false.
+İddialar:
+{iddialar}
+Yalnız JSON qaytar: {"iddialar": [{"n": 1, "ok": true, "sebeb": "qısa səbəb"}]}`;
+async function kadrYoxla(title, kc, jpg, { gemini, env, f, log }) {
+  const hamisi = [...Array(jpg.length).keys()].map(i => i + 1);
+  const idd = [{ c: title, k: hamisi, b: true }, ...kc];
+  const metn = idd.map((x, i) => `[${i + 1}] ${x.b ? "başlıq (filmin adı dırnaqda — onu yoxlama)" : "cümlə"}; kadrlar ${x.k.join(", ")}: «${x.c}»`).join("\n");
+  const raw = await gemini(kadrParts(KADR_YOXLA.replace("{iddialar}", () => metn), jpg), env.GEMINI_API_KEY, f, log, env);
+  if (raw == null) return { gec: "kadr yoxlayıcısı cavab vermədi" };
+  let j = null;
+  try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
+  const ok = new Map((Array.isArray(j?.iddialar) ? j.iddialar : []).map(x => [Number(x?.n), x]));
+  if (!ok.size) return { gec: "kadr yoxlayıcısının cavabı JSON deyil" };
+  const hokm = idd.map((x, i) => ({ ...x, ok: ok.get(i + 1)?.ok === true, sebeb: clean(ok.get(i + 1)?.sebeb).slice(0, 120) }));
+  for (const x of hokm.filter(x => !x.ok)) log(`kino: kadr yoxlayıcısı — ${x.b ? "başlıq" : "cümlə"} kadrda görünmür: «${x.c.slice(0, 120)}» (${x.sebeb || "səbəb yoxdur"})`);
+  return { basliq: hokm[0].ok, basliqSebeb: hokm[0].sebeb, cumleler: hokm.slice(1).filter(x => x.ok) };
+}
 // Gemini: başlıq, mətn, altyazı, səhnənin hökmü və kadrlar — bir sorğu. → { title, text, tercume, etiket, yumor } | { yox } | { gec }.
 async function metnYaz(c, film, seg, jpg, { env = process.env, fetch: f = globalThis.fetch, policy, log = console.log, kat, gemini = VS.gemini, dinle = null, altyazisiz = "" } = {}) {
   if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
@@ -473,10 +505,14 @@ async function metnYaz(c, film, seg, jpg, { env = process.env, fetch: f = global
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
   if (!j || typeof j !== "object") return { yox: "cavab JSON deyil" };
   const sebeb = clean(j.sebeb) ? ` (${clean(j.sebeb).slice(0, 160)})` : "";
-  // Kadr: qan, çılpaqlıq, azyaşlı — sahələr cavabda olmalıdır (bağlı qapı). «yayim» bu növdə yoxlanmır: növün özü filmdir.
+  // Kadr: qan, çılpaqlıq, azyaşlıya zorakılıq — sahələr cavabda olmalıdır (bağlı qapı). «yayim» bu növdə yoxlanmır: növün özü filmdir.
+  // Azyaşlı qaydası (koordinator, 2026-12-06 — «O qızı tapın» 4:52 «usaq» ilə atıldı, «Qaraca qız»da qız bütün səhnənin üzüdür və keçdi):
+  // «usaq» (Media haqqında Qanun 15.1.5) real hadisənin azyaşlı zərərçəkəninin və ya şübhəlisinin üzüdür; bədii filmdə uşaq aktyorun
+  // rolu (Qaraca qız, film personajı) real hadisə deyil — qadağa sayılmır, «usaq» kinoda yoxlanmır (hər filmə eyni). Qalır və sərtdir:
+  // «usaq_zorakiliq» (kadrda uşağa zorakılıq, istismar, alçaldıcı/təhlükəli vəziyyət — səhnələşdirilmiş olsa da) və «cilpaq».
   if (jpg.length) {
-    if (!["qan", "cilpaq", "usaq"].every(k => typeof j[k] === "boolean")) return { gec: "cavabda kadr sahələri yoxdur — yoxlanmamış klip getmir" };
-    const h = VQ.kadrHokmu({ ...j, yayim: false });
+    if (!["qan", "cilpaq", "usaq_zorakiliq"].every(k => typeof j[k] === "boolean")) return { gec: "cavabda kadr sahələri yoxdur — yoxlanmamış klip getmir" };
+    const h = VQ.kadrHokmu({ ...j, yayim: false, usaq: false });
     if (h) return { yox: `kadr: ${h}${sebeb}` };
   }
   if (j.siyasi === true) return { yox: `siyasi səhnə${sebeb}` };
@@ -491,9 +527,15 @@ async function metnYaz(c, film, seg, jpg, { env = process.env, fetch: f = global
   if (!Array.isArray(j.kadr_cumleleri)) return { yox: "mətn kadr cümləsindən qurulmayıb (kadr_cumleleri yoxdur)" };
   const kc = j.kadr_cumleleri.map(x => ({ c: VS.dilLatin(clean(x?.c)), k: (Array.isArray(x?.kadr) ? x.kadr : []).map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= jpg.length) })).filter(x => x.c);
   for (const x of kc.filter(x => !x.k.length)) log(`kino: kadrda görünməyən cümlə mətnə düşmür — «${x.c.slice(0, 120)}»`);
-  let text = kc.filter(x => x.k.length).map(x => (/[.!?…]$/.test(x.c) ? x.c : `${x.c}.`)).join(" ");
   if (title.length < 20 || title.length > 110) return { yox: `başlıq ${title.length} simvol` };
-  if (!text || text.length > 700) return { yox: `mətn ${text.length} simvol` };
+  if (!kc.some(x => x.k.length)) return { yox: "mətn: kadra bağlı cümlə yoxdur" };
+  // Kadr yoxlayıcısı: başlıq və hər cümlə öz kadrları ilə (kadrsız klipdə yoxlanacaq şey yoxdur — mətn getmir).
+  const ky = jpg.length ? await kadrYoxla(title, kc.filter(x => x.k.length), jpg, { gemini, env, f, log }) : { gec: "kadr yoxdur" };
+  if (ky.gec) log(`kino: mətn getmir — ${ky.gec}; yalnız başlıq və film istinadı`);
+  else if (!ky.basliq) return { yox: `başlıq kadrda təsdiqlənmədi — «${title.slice(0, 80)}»${ky.basliqSebeb ? ` (${ky.basliqSebeb})` : ""}` };
+  let text = (ky.gec ? [] : ky.cumleler).map(x => (/[.!?…]$/.test(x.c) ? x.c : `${x.c}.`)).join(" ");
+  if (!text && !ky.gec) log("kino: kadr yoxlayıcısı heç bir cümləni təsdiqləmədi — mətn getmir; yalnız başlıq və film istinadı");
+  if (text.length > 700) return { yox: `mətn ${text.length} simvol` };
   const mq = metnQaydasi(`${title}. ${text}`, { policy, film, D });
   if (mq) return { yox: `mətn: ${mq} — «${title.slice(0, 80)}»` };
   // Mətnin dili (koordinator, 2026-12-06 — «tamaçılara» paylaşıldı): kino mətni başqa video yolları kimi VS.dilDovresi-dən keçir (əvvəl
@@ -652,7 +694,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     if (s.yox) { sil(); isle(c, pn.i); redd(state, id, t); at(s.yox); continue; }
     isle(c, pn.i);
     const fk = kredit(film), bas = Math.round((pn.bas + sc.b) * 10) / 10;
-    const x = { id, tur: "kino", kind: "kino", title: s.title, summary: "", text: `${s.text}\n\n${fk}`, category: "", bolme: "Kino",
+    const x = { id, tur: "kino", kind: "kino", title: s.title, summary: "", text: s.text ? `${s.text}\n\n${fk}` : fk, category: "", bolme: "Kino",
       source: fk, sourceUrl: sehife, publishedAt: new Date(now).toISOString(), alts: [],
       film: { ad: film.ad, il: film.il, rejissor: film.rejissor, ...(film.studiya ? { studiya: film.studiya } : {}), ...(film.q ? { q: film.q } : {}) }, film_kredit: fk,
       esli: { sayt: mf.sayt, sehife, bas, son: Math.round((pn.bas + sc.s) * 10) / 10 }, klip_boyu: Math.round(p.dur * 100) / 100,
@@ -672,5 +714,5 @@ function yazGeden(state, x, t) {
 }
 
 module.exports = { FAYL, SEBEKE, MIN_S, MAX_S, USTUN_MIN, USTUN_MAX, FILM_GUN, options, due, normal, siyahi, filmAcar, kataloqdan, qadaganmi, wikidata, filmBil,
-  kredit, SAYT, sablonPozur, yaziSehvi, basliqFeil, menaGemini, pencereAt, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik, ehateOf,
+  kredit, SAYT, sablonPozur, yaziSehvi, basliqFeil, menaGemini, pencereAt, kadrYoxla, KADR_YOXLA, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik, ehateOf,
   sahneSerhed, sahneGenislet, sahneSec, nusxeAcar, nusxeler, dilHokmu, DIL_TR_P, DIL_MIN_SOZ, qutuOf, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };
