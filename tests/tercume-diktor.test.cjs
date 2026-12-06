@@ -41,6 +41,31 @@ test("diktor: every segment is placed at its own moment; a long one is sped up a
   } finally { mock.timers.reset(); }
 });
 
+test("diktor: a narrator part is measured without its trailing pause (and leading silence) — the live Rachel check failed a 1.6 s window on the pause alone", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "diktor-wav-"));
+  try {
+    // 24 kHz, mono: 0–0,3 s sükut, 0,3–1,5 s ton, 1,5–2,2 s sükut (hissə 1); 2,2–3,0 s ton, 3,0–3,4 s sükut (hissə 2).
+    const sr = 24000, n = Math.round(3.4 * sr), pcm = Buffer.alloc(n * 2);
+    const ton = (a, b) => { for (let i = Math.round(a * sr); i < Math.round(b * sr); i++) pcm.writeInt16LE(Math.round(8000 * Math.sin(i / 10)), i * 2); };
+    ton(0.3, 1.5); ton(2.2, 3.0);
+    const h = Buffer.alloc(44);
+    h.write("RIFF", 0, "latin1"); h.writeUInt32LE(36 + pcm.length, 4); h.write("WAVE", 8, "latin1"); h.write("fmt ", 12, "latin1"); h.writeUInt32LE(16, 16);
+    h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(sr, 24); h.writeUInt32LE(sr * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34);
+    h.write("data", 36, "latin1"); h.writeUInt32LE(pcm.length, 40);
+    const f = path.join(dir, "d.wav");
+    fs.writeFileSync(f, Buffer.concat([h, pcm]));
+    const [p1, p2] = V.nitqAraligi(f, [[0, 2.2], [2.2, 3.4]]);
+    assert.ok(Math.abs(p1[0] - 0.28) <= 0.03 && Math.abs(p1[1] - 1.58) <= 0.03, `hissə 1: ${p1}`);
+    assert.ok(Math.abs(p2[0] - 2.2) <= 0.03 && Math.abs(p2[1] - 3.08) <= 0.03, `hissə 2: ${p2}`);
+    // Pəncərə 1,6 s: fasilə ilə (2,2 s) 1,25×-ə sığmazdı, danışıq (1,3 s) sığır.
+    const seg = [{ b: 0, s: 1.5, az: "Bir." }, { b: 1.65, s: 3, az: "İki." }];
+    assert.ok(V.dublajPlan(seg, [[0, 2.2], [2.2, 3.4]], { son: 3.4 }).xeta);
+    assert.ok(V.dublajPlan(seg, [p1, p2], { son: 3.4 }).plan);
+    // Oxunmayan fayl — hissələr olduğu kimi.
+    assert.deepEqual(V.nitqAraligi(path.join(dir, "yoxdur.wav"), [[0, 1]]), [[0, 1]]);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
 test("diktor: the audio graph — the source sound ducks under each segment, every segment is trimmed from the narrator file and delayed to its moment; the screen has no caption", () => {
   saat();
   try {
