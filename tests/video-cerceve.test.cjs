@@ -234,7 +234,7 @@ test("tam en, artığı kəsilir: 720×1088 (Stratolaunch) və 4:5 (720×900) �
       assert.equal(faiz, Math.round((1 - kadrAlt / fh) * 100));
       assert.ok(faiz > 0);
     }
-    assert.equal(V.kesimFaizi({ w: 720, h: 1088, tamEn: true, blokUst: BLOK_UST, kadrAlt: BLOK.lineTop }), 32, "Stratolaunch: hündürlüyün 32%-i kəsilir");
+    assert.equal(V.kesimFaizi({ w: 720, h: 1088, tamEn: true, blokUst: BLOK_UST, kadrAlt: BLOK.lineTop }), 30, "Stratolaunch: hündürlüyün 30%-i kəsilir (#716-da 32% idi — altyazısız blok aşağıdadır, kadr bloka qədər uzanır)");
     // Mövcud şaquli fokus (c.cy) verilibsə kəsim onun ətrafındadır.
     const m = V.tamEnXerite({ w: 720, h: 1088, blokUst: BLOK_UST, kadrAlt: BLOK.lineTop, cy: 0 });
     assert.equal(m.oy, 0);

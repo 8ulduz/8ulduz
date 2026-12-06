@@ -153,7 +153,7 @@ function events(a) {
   });
 }
 
-test("hava: the screen — brand from first to last frame, every text inside y 300…1480, word-by-word captions equal the voice, credits", () => {
+test("hava: the screen — brand from first to last frame, every text inside y 300…1480, no captions (2026-12-06), credits", () => {
   const rows = rowsOf(FX.response), p = { ...VH.plan(rows, "2026-11-25", { label }), goruntuMenbe: "Pixabay" };
   const pr = VH.prepare(p), tl = V.timeline(pr, null);
   assert.ok(tl.duration >= 20 && tl.duration <= V.MAX_S, String(tl.duration));
@@ -161,10 +161,9 @@ test("hava: the screen — brand from first to last frame, every text inside y 3
   const ev = events(VH.ass(p, tl, { footage: true }));
   const brand = ev.find(e => e.style === "Brand" && /8ulduz\.az$/.test(e.text));
   assert.ok(brand && brand.start === 0 && Math.abs(brand.end - tl.duration) < 0.02, "«8ulduz.az» başdan sona");
-  // Altyazılar: hər hissə bir dəfə, sözləri səsin mətni ilə eynidir (sözbəsöz), hər söz öz vaxtında narıncı.
-  const caps = ev.filter(e => e.style === "Cap");
-  assert.deepEqual(caps.map(e => e.text.replace(/\\N/g, " ")), pr.say.slice(0, -1));
-  assert.ok(caps.every(e => (e.raw.match(/\\t\(/g) || []).length === 2 * e.text.replace(/\\N/g, " ").split(" ").length));
+  // Altyazı yoxdur (sahib, 2026-12-06: «altyazı ümumiyyətlə olmasın»): səs qalır, ekranda Cap üslubu və sətri yoxdur.
+  assert.ok(!ev.some(e => e.style === "Cap") && !/^Style: Cap,/m.test(VH.ass(p, tl, { footage: true })), "hava videosunda altyazı yoxdur");
+  assert.ok(tl.chunks.length > 0, "səs hissələri qalır");
   // Yazılar y 300…1480 arasında (lentdə 4:5 kəsik və Reels düymələri); fon və sonluq istisna.
   // Abunə çağırışı xəbər videosundakı ilə eynidir (video-xeber.cjs subOutro): sonluqda vəd və şəbəkənin öz düyməsini göstərən ipucu;
   // basılmayan «ABUNƏ OL» düyməsi və nişanı yoxdur (sahib, 2026-11-26).

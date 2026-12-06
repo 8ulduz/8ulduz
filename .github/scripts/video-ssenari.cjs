@@ -222,7 +222,7 @@ məsələn ["Ganja City Stadium", "Ganja", "Azerbaijan"], ["Qardabani", "Georgia
 Yer yoxdursa []. Video əvvəlcə bu yerlərin əsl görüntüsü ilə axtarılır, başqa ölkənin və şəhərin tanınan görüntüsü götürülmür.
 "etiket": postun 3 mövzu etiketi (hashtag), {etiket_dili} və ya xəbərdəki xüsusi adla, boşluqsuz, məsələn "futbol", "PremyerLiqa",
 "Qarabağ", "neft", "hava". Partiya, siyasi şüar və təhqir yoxdur.
-"qisa": ekranda iri hərflə yazılan qısa başlıq (sahib, 2026-11-29: başlıq 2 dəfə böyük) — {dil}, 20–40 simvol, xəbərin əsası, tam sözlərlə, «…» və sonda nöqtə yoxdur.
+"qisa": ekranda iri hərflə yazılan qısa başlıq (sahib, 2026-11-29: başlıq 2 dəfə böyük; 2026-12-06: ən çox 2 sətir) — {dil}, 20–34 simvol, xəbərin əsası, tam sözlərlə, «…» və sonda nöqtə yoxdur.
 Yalnız JSON qaytar, başqa heç nə: {"uygun": true, "text": "<diktor mətni>", "qisa": "<qısa başlıq>", "axtar": ["...", "..."], "yer": ["...", "..."], "etiket": ["...", "...", "..."]}
 
 Başlıq: {title}
@@ -237,7 +237,9 @@ const yadQeyd = s => (s.yad_herf ? `, ${s.yad_herf_adi}` : "");
 // Qısa başlıq (montaj iri başlığa sığmayanda işlədir; video-xeber.cjs prepare): 12–44 simvol, «…» yoxdur, sonda nöqtə yoxdur.
 function qisaBasliq(s) {
   const t = dilLatin(clean(s)).replace(/[.!?;:,–—-]+$/u, "").trim();
-  return t.length >= 12 && t.length <= 44 && !/…|\.\.\./.test(t) ? t : "";
+  // Ekrana sığma (sahib, 2026-12-06: «başlığa 2 sətir (şrift ona uyğunlaşsın)»): video-xeber.cjs basliqSigir ilə 2 sətrə (ən kiçik ölçü
+  // BASLIQ.min) sığmayan atılır (kəsilmir, «…» yoxdur) — qisaSigan yenisini istəyir.
+  return t.length >= 12 && t.length <= 44 && !/…|\.\.\./.test(t) && require("./video-xeber.cjs").basliqSigir(t) ? t : "";
 }
 // Qısa başlıq ekranda iri yazılır — dil qapısından keçməlidir (sahib, 2026-11-29: «Düzgün yazan … həll tap»). Böyük hərflə başlayır;
 // sərt sinifdən söz, yazı səhvinə oxşayan və ya naməlum söz varsa qısa başlıq atılır: montaj tam başlığı (o, qapıdan keçib) yazır.
@@ -264,6 +266,29 @@ function qisaDilli(s, menbe = "", env = process.env, { title = "", text = "", lo
     log(`video: qısa başlıq atıldı — «${b}»: ${why}`);
   } catch (e) { log(`video: qısa başlıq atıldı — «${b}»: yoxlama alınmadı (${String(e?.message || e).slice(0, 100)})`); }
   return "";
+}
+// Qısa başlığın ikinci cəhdi (sahib, 2026-12-06): cavabın «qisa»-sı atılıbsa (2 sətrə sığmır, dil qapısı, uzunluq) və tam başlıq da
+// ən kiçik ölçüdə 2 sətrə sığmırsa — Gemini-dən bir dəfə daha qısa başlıq istənir, o da eyni qapılardan keçir (qisaDilli). Alınmasa "":
+// seçim namizədi atır (sosial-video.cjs basliqXeta), montaj sığmayan başlıqla video hazırlamır.
+const QISA_YENI = `Videonun ekranında iri hərflə yazılan qısa başlıq lazımdır. Əvvəlki variant qəbul olunmadı ({sebeb}).
+Qayda: {dil}, 16–34 simvol, ekranda ən çox 2 sətir, xəbərin əsası, tam sözlərlə, yalnız aşağıdakı başlıq və mətndəki faktlar,
+«…» və sonda nöqtə yoxdur. Yalnız JSON qaytar: {"qisa": "..."}
+
+Başlıq: {title}
+Mətn: {text}`;
+async function qisaSigan(s, menbe = "", env = process.env, ctx = {}, f = globalThis.fetch) {
+  const log = ctx.log || (() => {}), q = qisaDilli(s, menbe, env, ctx), XV = require("./video-xeber.cjs");
+  if (q) return q;
+  if (XV.basliqSigir(ctx.title || "") || !env.GEMINI_API_KEY || !clean(ctx.title)) return "";   // tam başlıq sığırsa sorğu yoxdur (kvota)
+  const evvel = clean(s), sebeb = !evvel ? "boş idi" : !qisaBasliq(evvel) ? `«${evvel}» ekranda 2 sətrə sığmır və ya uzunluğu uyğun deyil` : `«${evvel}» yoxlamadan keçmədi`;
+  const prompt = QISA_YENI.replace("{sebeb}", sebeb).replace("{dil}", dil().ssenari.dil).replace("{title}", clean(ctx.title)).replace("{text}", clean(ctx.text).slice(0, 600));
+  let raw = null;
+  try { raw = await gemini(prompt, env.GEMINI_API_KEY, f, log, env); } catch {}
+  let j = null;
+  try { j = JSON.parse(String(raw ?? "").replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
+  const yeni = qisaDilli(j?.qisa, menbe, env, ctx);
+  log(yeni ? `video: qısa başlıq yenidən istənildi — «${yeni}»` : `video: qısa başlıq yenidən istənildi, alınmadı (${clean(j?.qisa) || "cavab yoxdur"})`);
+  return yeni;
 }
 const promptOf = (D = dil()) => fmt(PROMPT_SABLON, { dilqayda: dilGosteris(D), dil: D.ssenari.dil, yad: yadQeyd(D.ssenari), nisbi: D.ssenari.nisbi_gun_misal, etiket_dili: D.ssenari.etiket_dili });
 const PROMPT = promptOf(dil("az"));
@@ -583,7 +608,7 @@ async function ssenari(a, page, { env = process.env, fetch: f = globalThis.fetch
     if (mn.yox) { log(`video: ${mn.yox} — başqa xəbər`); return { uygun: false, sebeb: mn.yox }; }
     tercume = { dil: yaziDil, seqmentler: mn.seqmentler, ehate: mn.ehate };
   }
-  const etiket = hashtags(j?.etiket), qisa = qisaDilli(j?.qisa, src, env, { title: clean(a.title), text, log });
+  const etiket = hashtags(j?.etiket), qisa = await qisaSigan(j?.qisa, src, env, { title: clean(a.title), text, log }, f);
   return { text, axtar: queries(j?.axtar), yer: places(j?.yer), uygun: true, ...(tercume ? { tercume } : {}), ...(etiket.length && !policy({ ...a, summary: etiket.join(" ") }) ? { etiket } : {}),
     ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}) };
 }
@@ -921,4 +946,4 @@ const BANK = ["Pixabay", "Pexels"];
 const kredit = klip => [...new Set((klip || []).map(k => clean(k.kredit || k.p)).filter(Boolean))]
   .sort((a, b) => BANK.includes(a) - BANK.includes(b)).join(", ");
 
-module.exports = { modelSiyahisi, acarXetasi, FALLBACK_GEMMA, _gemSifirla: () => { pisAcar.clear(); sonCavab = null; }, KOCURME, kocurme, gemmaYazdi, kesFayl, kesAcar, KES_SAAT, qisaDilli, dilGosteris, dilQapi, dilDovresi, dilDuzelt, dilPromptOf, DIL_PROMPT, DIL_CEHD, qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, SERH_ORIJINAL, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };
+module.exports = { qisaSigan, QISA_YENI, modelSiyahisi, acarXetasi, FALLBACK_GEMMA, _gemSifirla: () => { pisAcar.clear(); sonCavab = null; }, KOCURME, kocurme, gemmaYazdi, kesFayl, kesAcar, KES_SAAT, qisaDilli, dilGosteris, dilQapi, dilDovresi, dilDuzelt, dilPromptOf, DIL_PROMPT, DIL_CEHD, qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, SERH_ORIJINAL, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };

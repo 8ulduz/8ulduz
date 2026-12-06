@@ -39,8 +39,11 @@ function qutular(p) {
   return out;
 }
 // Maska pozuntuları: Instagram (ölçü: sahibin ekran şəkli) — alt yazı zonası, sağda düymə sütunu, hündür telefonda yan kəsilmə; lentin 4:5 kəsiyi.
+// Təhlükəsiz zona (sahib, 2026-12-06; PLATFORMA.zona — Meta Reels alt 420 px, TikTok/Shorts sağ düymə sütunu): mətn y ≤ zona.alt, x ≤ zona.sag.
 function pozuntular(q) {
-  const I = V.PLATFORMA.instagram, K = V.PLATFORMA.lent45, bad = [];
+  const I = V.PLATFORMA.instagram, K = V.PLATFORMA.lent45, Z = V.PLATFORMA.zona, bad = [];
+  if (q.y1 > Z.alt) bad.push(`təhlükəsiz zonanın altı (y ${Math.round(q.y1)} > ${Z.alt})`);
+  if (q.x1 > Z.sag) bad.push(`təhlükəsiz zonanın sağı (x ${Math.round(q.x1)} > ${Z.sag})`);
   if (q.y1 > I.alt - PAY) bad.push(`Instagram-ın hesab/izah zonası (y ${Math.round(q.y1)} > ${I.alt - PAY})`);
   if (q.y1 > I.sag.y && q.x1 > I.sag.x - PAY) bad.push(`düymə sütunu (x ${Math.round(q.x1)} > ${I.sag.x - PAY})`);
   if (q.x0 < I.yan + PAY || q.x1 > W - I.yan - PAY) bad.push(`yan kəsilmə (x ${Math.round(q.x0)}–${Math.round(q.x1)})`);
@@ -52,29 +55,31 @@ const BASLIQLAR = ["Gəncədə avtobus aşıb", "“Şamaxı” öz meydanında 
 
 test("düzüm: every text in the frame stays clear of Instagram's own overlay (measured), the side crop of tall phones and the feed's 4:5 crop", () => {
   for (const title of BASLIQLAR) for (const menbe of [false, true]) {
+    // 2 sətrə sığmayan başlıq (qısa başlıq yoxdur): video hazırlanmır (sahib, 2026-12-06).
+    if (!V.basliqSigir(title)) { assert.throws(() => V.prepare({ ...fixture, title, qisa: "" }, { cats: [], footage: true, menbe }), e => e.qapi === true); continue; }
     const p = V.prepare({ ...fixture, title, qisa: "" }, { cats: [], footage: true, menbe });
     const qs = qutular(p);
-    assert.ok(qs.some(q => q.stil === "Head") && qs.some(q => q.stil === "Cap"), "başlıq və altyazı yoxlanır");
+    assert.ok(qs.some(q => q.stil === "Head") && !qs.some(q => q.stil === "Cap"), "başlıq var, altyazı yoxdur");
     for (const q of qs) assert.deepEqual(pozuntular(q), [], `${title.slice(0, 24)} (mənbə ${menbe}): ${q.stil} «${q.metn}»`);
   }
 });
 
-test("düzüm: the block sits low — the line 1645 (was 1560), ≥ 40 px above Instagram's account row; no source/credit line unless VIDEO_MENBE=1", () => {
+// Blok (sahib, 2026-12-06: «altyazı ümumiyyətlə olmasın. onda yazılar aşağı düşər. üstüstə minmək də olmaz»): xətt təhlükəsiz zonanın
+// alt sərhədindədir (1494 + 6 = 1500), başlıq xəttin üstündə (altyazı yeri yoxdur), blok altyazılı düzümdən (2 sətir 84 + aralar) aşağıdadır.
+test("düzüm: the block sits low on the safe zone's edge — the line ends at y 1500, the headline right above it; no caption slot, no source/credit line unless VIDEO_MENBE=1", () => {
   const p = V.prepare({ ...fixture, title: BASLIQLAR[1] }, { cats: [], footage: true }), b = V.blok(p);
-  assert.equal(b.lineY, 1645);
+  assert.equal(b.lineY, 1494);
+  assert.equal(b.lineY + V.LF.thick, V.PLATFORMA.zona.alt);
   assert.ok(V.PLATFORMA.instagram.alt - (b.lineY + V.LF.thick) >= 40);
-  // Sahibin işarələdiyi üç yer: başlıqla altyazı arası sıxdır, kredit sətri yoxdur, kreditdən Instagram-a qədər boş zolaq yoxdur.
-  assert.ok(b.capTop - b.headBottom <= 12 && p.menbe === false && !qutular(p).some(q => q.stil === "Small"));
-  // 3 sətirlik 96 başlıqda blokun yuxarısı köhnə düzümdən (loqo y 1037) ≥ 100 px aşağıdadır — altyazının böyüməsi çıxılmaqla (sahib,
-  // 2026-12-06: «altda gedən yazı çox kiçikdir. oxunmur. şriftləri 2 dəfə böyüt» — 42 → 84, iki sətir 98 → 197 px). Blok yalnız
-  // altyazının artımı qədər qalxır, başqa heç nə qalxmır.
-  const capArtim = Math.round(2 * V.CAPF.size * 1.17) - Math.round(2 * 42 * 1.17);
-  assert.ok(p.head.lines.length === 3 && capArtim === 99 && b.logoY >= 1037 + 100 - capArtim, `loqo y ${b.logoY}`);
+  assert.ok(b.headBottom === b.lineY - V.LF.headGap && !("capTop" in b) && p.menbe === false && !qutular(p).some(q => q.stil === "Small"));
+  // Köhnə düzümdə (altyazı 2 × 84, xətt 1645) eyni 2 sətirlik başlığın altı 1428-də idi; indi xəttə qədər enir.
+  assert.ok(b.headBottom > 1428, `başlığın altı ${b.headBottom}`);
   // Mənbə açarı: VIDEO_MENBE=1 — sətir qayıdır, xətt onun üçün qalxır.
   assert.equal(V.menbeAcik({ VIDEO_MENBE: "1" }), true);
   assert.equal(V.menbeAcik({}), false);
   // Rəsmi reklam zonası (Meta Reels: alt 35%) yalnız müqayisə üçündür: adi post üçün rəsmi rəqəm yoxdur, blok ona sığmır (bilərəkdən).
-  assert.ok(V.PLATFORMA.reklam.alt < b.capTop && /reklam/.test(V.PLATFORMA.reklam.olcu));
+  assert.ok(V.PLATFORMA.reklam.alt < b.lineY && /reklam/.test(V.PLATFORMA.reklam.olcu));
+  assert.match(V.PLATFORMA.zona.olcu, /Meta Reels/);
 });
 
 test("yad örtük: a burned-in band low in the clip is pushed out of the frame by a small zoom (≤ 1.35, top kept) instead of a dark panel", () => {
@@ -100,4 +105,38 @@ test("yad örtük: a burned-in band low in the clip is pushed out of the frame b
     const fc0 = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "l.png", voiceFile: null, out: "o.mp4", clips, p, ortuk: { file: "m.mp4", sil } });
     assert.match(fc0[fc0.indexOf("-filter_complex") + 1], /drawbox=x=0:y=\d+/);
   } finally { if (o === undefined) delete process.env.VIDEO_ZUM; else process.env.VIDEO_ZUM = o; }
+});
+
+// Sahibin 2026-12-06 qaydası bir yerdə («başlığa 2 sətir (şrift ona uyğunlaşsın) altyazı ümumiyyətlə olmasın. onda yazılar aşağı düşər.
+// üstüstə minmək də olmaz»), saat dondurulub: uzun başlıq 2 sətrə sığır, şrift hədlərdədir, altyazı yoxdur, hər yazı təhlükəsiz zonadadır,
+// sətirlər üst-üstə minmir, yazı kadrla kəsişmir (tam en kadrın altı ≤ blokun yuxarısı ≤ hər yazının yuxarısı).
+test("2026-12-06: long headline in ≤ 2 lines, size within 64…120, no caption, every text in the safe zone, lines never overlap, text never on the frame", () => {
+  const { mock } = require("node:test");
+  mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-06T10:00:00Z") });
+  try {
+    const uzun = "Astarada qəza nəticəsində 5 kəndin qaz təchizatı dayandırılıb";
+    for (const [title, qisa] of [[BASLIQLAR[0], ""], [BASLIQLAR[1], ""], [uzun, ""], [BASLIQLAR[3], "Avtomobil satışı adı ilə dələduzluq"]]) {
+      const p = V.prepare({ ...fixture, title, qisa }, { cats: [], footage: true }), b = V.blok(p);
+      assert.ok(p.head.lines.length >= 1 && p.head.lines.length <= V.BASLIQ.setir, `${title}: ${p.head.lines.length} sətir`);
+      assert.ok(p.head.size >= V.BASLIQ.min && p.head.size <= V.BASLIQ.max, `${title}: ölçü ${p.head.size}`);
+      assert.ok(!p.head.lines.join(" ").includes("…"), "başlıq kəsilmir");
+      assert.ok(p.head.lines.every(l => V.textWidth(l, p.head.size, "black") <= V.FOOT_W), "hər sətir enə sığır");
+      const ass = V.ass(p, V.timeline(p, null));
+      assert.ok(!/^Style: Cap,/m.test(ass) && !/,Cap,/.test(ass), "altyazı üslubu və sətri yoxdur");
+      const qs = qutular(p);
+      for (const q of qs) assert.deepEqual(pozuntular(q), [], `${q.stil} «${q.metn}»`);
+      // Sətirlər üst-üstə minmir: başlıq sətirlərinin addımı ölçüdən az deyil; blokun hissələri bir-birinə girmir.
+      const head = qs.filter(q => q.stil === "Head").sort((a, c) => a.y0 - c.y0);
+      assert.equal(head.length, p.head.lines.length);
+      for (let i = 1; i < head.length; i++) assert.ok(head[i].y0 - head[i - 1].y0 >= p.head.size, `sətir addımı ${head[i].y0 - head[i - 1].y0} < ${p.head.size}`);
+      const loqo = qs.find(q => q.stil === "loqo");
+      assert.ok(loqo.y1 <= b.headTop && b.headBottom < b.lineY && head.at(-1).y0 + p.head.size <= b.lineY, `loqo ${loqo.y1}, başlıq ${b.headTop}–${b.headBottom}, xətt ${b.lineY}`);
+      // Yazı kadrla kəsişmir: tam en kadrı (720×1088, 720×900) blokun yuxarısına (lineTop) qədərdir, hər yazı ondan aşağıdadır.
+      for (const [w, h] of [[720, 1088], [720, 900]]) {
+        const m = V.tamEnXerite({ w, h, blokUst: b.fadeTop, kadrAlt: b.lineTop });
+        assert.ok(m.kh <= b.lineTop, `${w}×${h}: kadrın altı ${m.kh} > ${b.lineTop}`);
+      }
+      for (const q of qs) assert.ok(q.y0 >= b.lineTop, `${q.stil} «${q.metn}» kadrın üstündədir (y ${Math.round(q.y0)} < ${b.lineTop})`);
+    }
+  } finally { mock.timers.reset(); }
 });

@@ -226,7 +226,7 @@ Mətn qaydaları:
 ${VQ.GOSTERIS}
 {dilqayda}
 - basliq: 40–90 simvol, hadisəni deyən sadə cümlə; sonda nöqtə olmasın, «video» sözü olmasın.
-- qisa: ekranda iri hərflə yazılan qısa başlıq, 20–40 simvol, tam sözlərlə, «…» və sonda nöqtə yoxdur.
+- qisa: ekranda iri hərflə yazılan qısa başlıq (ən çox 2 sətir), 20–34 simvol, tam sözlərlə, «…» və sonda nöqtə yoxdur.
 - etiket: 3 mövzu etiketi ({etiket_dili}, «#»-siz, boşluqsuz).
 
 Yalnız JSON qaytar: {"sec": <videonun nömrəsi və ya 0>, "istiqamet": <yuxarıdakı istiqamətin nömrəsi>, "basliq": "...", "qisa": "...", "text": "...", "etiket": ["...", "...", "..."]}
@@ -265,7 +265,7 @@ async function sec(list, { env = process.env, fetch: f = globalThis.fetch, polic
   const etiket = VS.hashtags(j.etiket), ist = Number(j.istiqamet);
   // Qısa başlıq (sahib, 2026-12-06, Çekmeköy videosu: «şriftləri 2 dəfə böyüt»): dünya videosunda «qisa» yox idi — 79 simvolluq başlıq
   // iri ölçüyə sığmırdı və 48-ə enirdi. İndi seçim sorğusu onu da yazır; dil və say qapısından keçməsə montaj tam başlığı yazır.
-  const qisa = VS.qisaDilli(j.qisa, c.source, env, { title, text, log });
+  const qisa = await VS.qisaSigan(j.qisa, c.source, env, { title, text, log }, f);
   return { c, title, text, istiqamet: DUNYA_ISTIQAMET.includes(ist) ? ist : 0, ...(etiket.length && !policy({ ...az, summary: etiket.join(" ") }) ? { etiket } : {}),
     ...(qisa && !policy({ ...az, title: qisa }) ? { qisa } : {}) };
 }
@@ -630,7 +630,7 @@ ${VQ.GOSTERIS}
 
 - "qisa_basliq": izah (və ya sənin yazdığın dəqiq izah) 100 simvoldan uzundursa, onun qısa variantını yaz: tam xəbər cümləsi — kim nə
   edib, sonunda feil, ən çox 100 simvol, faktları dəyişmə, nöqtəsiz. İzah 100 simvola sığırsa "" yaz.
-- "qisa": ekranda iri hərflə yazılan qısa başlıq, 20–40 simvol, tam sözlərlə, yalnız izahdakı və paylaşımdakı faktlar, «…» və sonda nöqtə yoxdur.
+- "qisa": ekranda iri hərflə yazılan qısa başlıq (ən çox 2 sətir), 20–34 simvol, tam sözlərlə, yalnız izahdakı və paylaşımdakı faktlar, «…» və sonda nöqtə yoxdur.
 {tercume_qayda}Yalnız JSON qaytar: {"elave": "...", "basliq": "", "qisa_basliq": "", "qisa": ""{izah_json}{tercume_json}}
 
 İzah: {izah}
@@ -727,7 +727,7 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
     const iz = VS.dilLatin(clean(jj?.basliq)).replace(/[.…]+$/, "") || clean(c.c).replace(/[.…]+$/, "") || (sahib && !clean(c.c) ? VS.dilLatin(clean(jj?.izah)).replace(/[.…]+$/, "") : "");
     if (iz.length >= X_IZAH_MIN && iz.length <= 160 && !policy({ id: c.id, kind: "x", title: iz, summary: iz, category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` })) {
       log(`X videosu: «elave» boşdur — ikinci cümlə kadrdan (kadr yoxlaması)`);
-      const qisa = VS.qisaDilli(jj?.qisa, [esli, yazi].filter(Boolean).join(" "), env, { title: iz, text: xIzah(iz), log });
+      const qisa = await VS.qisaSigan(jj?.qisa, [esli, yazi].filter(Boolean).join(" "), env, { title: iz, text: xIzah(iz), log }, f);
       return { text: xIzah(iz), izah: iz, gorunti: true, kadrCumle: true, esli, ...(qisa && !policy({ id: c.id, kind: "x", title: qisa, summary: qisa, category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` }) ? { qisa } : {}) };
     }
   }
@@ -828,7 +828,7 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   }
   // Başlıq həmişə qaytarılır: xHazirla-nın ehtiyatı (xBasliq(c.c)) uzun izahı kəsərdi.
   // Qısa başlıq (sahib, 2026-12-06: «şriftləri 2 dəfə böyüt»): X videosunda ekrandakı iri başlıq üçün (dünya videosu kimi).
-  const qisa = VS.qisaDilli(jj?.qisa, dilMenbe, env, { title: d.title, text: d.text, log });
+  const qisa = await VS.qisaSigan(jj?.qisa, dilMenbe, env, { title: d.title, text: d.text, log }, f);
   return { text: d.text, title: d.title, ...(tercume ? { tercume } : {}), ...(yeniIzah ? { izah: yeniIzah } : {}), ...(gorunti ? { gorunti: true } : {}),
     ...(qisa && !policy({ ...a0, title: qisa }) ? { qisa } : {}) };
 }
