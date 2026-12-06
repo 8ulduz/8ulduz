@@ -694,6 +694,8 @@ Nüsxə şərtləri (koordinator, 2026-12-06):
 - Başlığa və mətnə eyni qaydalar tətbiq olunur: qan sözü, xarici mənbə qaydası (qırmızı xətt 2), müxalifət, qumar, media qaydası.
 - Kadr yoxlayıcısı (ayrıca Gemini sorğusu) başlığı və mətnin hər cümləsini öz kadrları ilə yoxlayır:
   - kadrda görünməyən cümlə silinir;
+  - duruş və hərəkət feli (oturub, dayanıb, qaçır, gəzir …) cümlədəki hər subyekt üçün ayrıca yoxlanır: yoxlayıcı hər subyekti öz sübut kadrı ilə qaytarır, biri görünmürsə cümlə silinir (kişi oturub, qız ayaq üstədir → «oturub danışırlar» keçmir);
+  - qohumluq (ata, ana, oğul, qardaş, bacı, ər, arvad, nənə, baba, valideyn, övlad …) kadr iddiasıdır və kadrdan sübut olunmur: belə cümlə mətnə düşmür, başlıq görünüşlə yazılır (kişi, qadın, qız, oğlan);
   - başlıq təsdiqlənməsə və ya öz qaydasını pozsa (feilsiz, qiymətləndirmə sözü, 2 sətirə sığmır), təsdiqlənmiş cümlədən qurulur;
   - mətnə təsdiqlənən ilk 2 cümlə düşür;
   - sorğu alınmasa, mətnə yoxlanmamış cümlə düşmür.

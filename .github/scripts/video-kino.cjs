@@ -365,7 +365,9 @@ Tapşırıq:
 - "kadr_cumleleri": 3 cümlə, azərbaycanca (hər biri ayrıca yoxlanır, mətnə təsdiqlənən ilk 2-si düşür) — paylaşım mətni YALNIZ bunlardan qurulur. Hər cümlə kadrlarda AÇIQ GÖRÜNƏN şeyi təsvir
   edir (kim var, harada, nə edir); "kadr" — bu cümlənin göründüyü kadrların nömrələri. Kadrda görünməyən hərəkət (məs. «siqaret
   çəkirlər», «yemək yeyirlər» — kadrda yoxdursa) və danışığın məzmunu yazılmır. Filmin adını, ilini, janrını, süjetini, aktyorun və
-  personajın adını yazma — istinad (film, il, rejissor) ayrıca əlavə olunur.
+  personajın adını yazma — istinad (film, il, rejissor) ayrıca əlavə olunur. Qohumluq (ata, ana, oğul, qardaş, bacı, ər, arvad, nənə,
+  baba, valideyn, övlad …) kadrda görünmür — başlıqda və mətndə yazma, görünüşlə yaz: kişi, qadın, qız, oğlan, uşaq. Duruş və hərəkət
+  feli («oturub», «dayanıb», «qaçır» …) cümlədəki HƏR adama aid olmalıdır: biri oturub, biri ayaq üstədirsə, belə yaz.
   Qiymətləndirmə və janr sözü yazma: «klassik», «unudulmaz», «şedevr», «parodiya», «komediya», «maraqlı», «təsirli», «səmimi»,
   «həyəcanlı», «gərgin», «yumorlu», «komik», «gülməli», «məşhur», «sevimli», «tamaşaçı», «izləyici» kimi sözlər mətndə və başlıqda
   olmur. Hər sözü düzgün orfoqrafiya ilə, lüğətdə olan sözlərlə yaz.
@@ -461,13 +463,18 @@ const KADR_YOXLA = `Sən 8ulduz.az saytının kadr yoxlayıcısısan. Köhnə fi
   «qaçır» deyil. Uzaqdan görünən kiçik fiqurlar üçün hərəkət və danışıq təsdiqlənmir.
 - Səs, danışığın məzmunu, hiss, niyyət, səbəb kadrdan bilinmir — belə iddia ok deyil.
 - Qrup haqqında iddia («insanlar qaçırlar») — kadrdakı adamların çoxu o vəziyyətdədirsə ok; biri yeriyir, qalanı dayanırsa ok deyil.
+- Duruş və hərəkət feli (oturub, dayanıb, ayaq üstədir, uzanıb, qaçır, gəzir, yeriyir, danışır …) cümlədəki HƏR subyekt üçün ayrıca
+  yoxlanır: «kişi ilə qız oturub danışır» — kişi oturub VƏ qız oturub. Kişi oturub, qız ayaq üstədirsə ok: false. "subyektler" — iddiadakı
+  hər subyekt (kim), cümlənin ona aid etdiyi hal, bu halın kadrda görünüb-görünmədiyi ("gorunur") və sübut kadrları.
+- Qohumluq (ata, ana, oğul, qardaş, bacı, ər, arvad, nənə, baba, valideyn, övlad …) kadrdan bilinmir — belə iddia ok deyil.
 - Şübhədə ok: false.
 Əvvəl HƏR kadrı ayrıca təsvir et ("kadrlar"): kadrda kim var, nə qədər yaxındır, hər biri nə vəziyyətdədir (dayanır, oturur, yeriyir,
 qaçır, üz-üzə danışır …). Sonra hər iddianı yalnız bu təsvirlərə görə yoxla: "kadr" — iddianın AÇIQ göründüyü kadrların nömrələri
 (sübut); sübut kadrı yoxdursa ok: false.
 İddialar:
 {iddialar}
-Yalnız JSON qaytar: {"kadrlar": [{"k": 1, "tesvir": "..."}], "iddialar": [{"n": 1, "ok": true, "kadr": [1], "sebeb": "qısa səbəb"}]}`;
+Yalnız JSON qaytar: {"kadrlar": [{"k": 1, "tesvir": "..."}], "iddialar": [{"n": 1, "ok": true, "kadr": [1], "sebeb": "qısa səbəb",
+"subyektler": [{"s": "kişi", "hal": "oturub danışır", "gorunur": true, "kadr": [1]}]}]}`;
 async function kadrYoxla(title, kc, jpg, { gemini, env, f, log }) {
   const hamisi = [...Array(jpg.length).keys()].map(i => i + 1);
   const idd = [{ c: title, k: hamisi, b: true }, ...kc];
@@ -481,8 +488,17 @@ async function kadrYoxla(title, kc, jpg, { gemini, env, f, log }) {
   // Hökm yalnız sübutla: cavabdakı "kadr" iddianın öz kadrlarından birini göstərməlidir (iş 47673992358: «İnsanlar binanın qarşısında
   // qaçırlar» sübutsuz təsdiqləndi, kadr 3–4-də adamlar dayanıb).
   const subut = (x, r) => (Array.isArray(r?.kadr) ? r.kadr : []).map(Number).some(n => x.k.includes(n));
-  const hokm = idd.map((x, i) => { const r = ok.get(i + 1), sb = subut(x, r);
-    return { ...x, ok: r?.ok === true && sb, sebeb: r?.ok === true && !sb ? "sübut kadrı göstərilməyib" : clean(r?.sebeb).slice(0, 120) }; });
+  // Subyekt-subyekt (koordinator, 2026-12-06 — «Qaraca qız» 31:35: «Otaqda ata ilə qız oturub danışır», kadr 25–36 s-də kişi oturub,
+  // qız masanın yanında ayaq üstədir): hər subyektin halı öz sübut kadrı ilə görünməlidir; biri görünmürsə və ya subyektlər
+  // göstərilməyibsə iddia keçmir — model ümumi «ok» yazsa da.
+  const subyekt = (x, r) => {
+    const sy = Array.isArray(r?.subyektler) ? r.subyektler : [];
+    if (!sy.length) return "subyektlər göstərilməyib";
+    const pis = sy.find(y => y?.gorunur !== true || !subut(x, y));
+    return pis ? `«${clean(pis?.s).slice(0, 30) || "?"}» üçün «${clean(pis?.hal).slice(0, 40) || "?"}» kadrda görünmür` : "";
+  };
+  const hokm = idd.map((x, i) => { const r = ok.get(i + 1), sb = subut(x, r), sy = r?.ok === true && sb ? subyekt(x, r) : "";
+    return { ...x, ok: r?.ok === true && sb && !sy, sebeb: r?.ok === true && !sb ? "sübut kadrı göstərilməyib" : sy || clean(r?.sebeb).slice(0, 120) }; });
   const tesvir = (Array.isArray(j?.kadrlar) ? j.kadrlar : []).map(x => `${Number(x?.k)}: ${clean(x?.tesvir).slice(0, 140)}`).join(" | ");
   if (tesvir) log(`kino: kadr yoxlayıcısı — kadrlar: ${tesvir}`);
   for (const x of hokm.filter(x => !x.ok)) log(`kino: kadr yoxlayıcısı — ${x.b ? "başlıq" : "cümlə"} kadrda görünmür: «${x.c.slice(0, 120)}» (${x.sebeb || "səbəb yoxdur"})`);
@@ -495,8 +511,18 @@ function basliqSetir(title) {
   const ok = [...VX.LF.sizes, ...VX.LF.ehtiyatSizes].some(z => { const n = VX.wrap(title, z, "black", VX.FOOT_W).length; return n <= 2 && n * z <= VX.LF.headMaxH; });
   return ok ? "" : `başlıq ekranda 2 sətirə sığmır (${title.length} simvol) — qısa yazılmalıdır`;
 }
-// Başlığın öz qaydaları (Gemini-siz): şablon (janr, qiymətləndirmə), feil, 2 sətir → səbəb və ya "".
-const basliqPis = t => sablonPozur(t, "") || basliqFeil(t) || basliqSetir(t);
+// Qohumluq kadr iddiasıdır (koordinator, 2026-12-06 — «Qaraca qız»: «ata ilə qız söhbət edir», kadrdan sübut olunmur): ata, ana, oğul,
+// qardaş, bacı, ər, arvad, nənə, baba, valideyn, övlad … kadrda görünmür — başlıq və mətn görünüşlə yazılır (kişi, qadın, qız, oğlan).
+// Şəkilçilər açıq sadalanır ki «atacaq», «analiz», «əmin», «xalat», «ərazi» tutulmasın; dırnaqdakı film adı («Ögey ana») sayılmır.
+const QOHUM_SEK = "(?:s?[ıiuü](?:n[ıiuü]n|n[ıiuü]|n[aə]|nd[aə]n?|yl[aə])?|y[aə]|n[ıiuü]n?|d[aə]n?|l[aə]r\\p{L}*|m[ıiuü]z|m)?";
+const KINO_QOHUM = new RegExp(`(?<!\\p{L})(?:(?:ata|ana|nənə|baba|bacı|əmi|dayı|xala|bibi|ailə|nəvə|kürəkən|gəlin|qayınata|qaynata|qayınana|qaynana)${QOHUM_SEK}`
+  + `|(?:qardaş|arvad|oğul|valideyn|övlad|ögey|əmioğlu|əmiqızı|dayıoğlu|dayıqızı|xalaoğlu|xalaqızı|həyat yoldaş)\\p{L}*|oğlu\\p{L}*|ər(?:[ıiə]|in[ıi]|in[əa]|il[əa])?)(?!\\p{L})`, "iu");
+function qohum(t) {
+  const m = KINO_QOHUM.exec(String(t ?? "").replace(/«[^»]*»|"[^"]*"|“[^”]*”/gu, " "));
+  return m ? `qohumluq sözü «${m[0]}» kadrdan sübut olunmur — görünüşlə yazılır (kişi, qadın, qız, oğlan)` : "";
+}
+// Başlığın öz qaydaları (Gemini-siz): şablon (janr, qiymətləndirmə), qohumluq, feil, 2 sətir → səbəb və ya "".
+const basliqPis = t => sablonPozur(t, "") || qohum(t) || basliqFeil(t) || basliqSetir(t);
 // Kadrda təsdiqlənmiş cümlədən başlıq: «"O qızı tapın" filmində gənc qız və kişi küçədə dayanır». Uzunluq və ya feil tutmursa "".
 function basliqCumleden(film, c) {
   const s = String(c || "").trim().replace(/[.!?…]+$/u, "").replace(/^kadrda\s+/iu, "");
@@ -536,6 +562,7 @@ async function metnYaz(c, film, seg, jpg, { env = process.env, fetch: f = global
   if (!Array.isArray(j.kadr_cumleleri)) return { yox: "mətn kadr cümləsindən qurulmayıb (kadr_cumleleri yoxdur)" };
   const kc = j.kadr_cumleleri.map(x => ({ c: VS.dilLatin(clean(x?.c)), k: (Array.isArray(x?.kadr) ? x.kadr : []).map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= jpg.length) })).filter(x => x.c);
   for (const x of kc.filter(x => !x.k.length)) log(`kino: kadrda görünməyən cümlə mətnə düşmür — «${x.c.slice(0, 120)}»`);
+  for (const x of kc.filter(x => x.k.length && qohum(x.c))) { log(`kino: ${qohum(x.c)} — cümlə mətnə düşmür: «${x.c.slice(0, 120)}»`); x.k = []; }
   if (title.length < 20 || title.length > 110) return { yox: `başlıq ${title.length} simvol` };
   if (!kc.some(x => x.k.length)) return { yox: "mətn: kadra bağlı cümlə yoxdur" };
   // Kadr yoxlayıcısı: başlıq və hər cümlə öz kadrları ilə (kadrsız klipdə yoxlanacaq şey yoxdur — mətn getmir).
@@ -561,7 +588,7 @@ async function metnYaz(c, film, seg, jpg, { env = process.env, fetch: f = global
   // keçmirdi; iş axınının dil qapısı naməlum sözü YUMSAQ_MAX-a qədər buraxır, düzəlişi isə bu dövrə edir). Şübhəli söz yoxdursa Gemini-yə
   // sorğu getmir. Şablon (sablonPozur) və kiçik hərfli naməlum söz (yaziSehvi) də burada: düzəlməsə səhnə atılır, növbəti götürülür.
   const menbe = [film.ad, ...seg.map(h => h.m)].filter(Boolean).join("\n");
-  const basYox = (b, t) => (b.length < 20 || b.length > 110 ? `başlıq ${b.length} simvol` : "") || metnQaydasi(`${b}. ${t}`, { policy, film, D }) || sablonPozur(b, t) || basliqFeil(b) || basliqSetir(b) || yaziSehvi(b, t, film);
+  const basYox = (b, t) => (b.length < 20 || b.length > 110 ? `başlıq ${b.length} simvol` : "") || metnQaydasi(`${b}. ${t}`, { policy, film, D }) || sablonPozur(b, t) || qohum(`${b} ${t}`) || basliqFeil(b) || basliqSetir(b) || yaziSehvi(b, t, film);
   const d = await VS.dilDovresi(title, text, menbe, basYox, { env, fetch: f, log });
   if (d.why) return { yox: `mətn: ${d.why} — «${d.title.slice(0, 80)}»` };
   ({ title, text } = d);
@@ -701,5 +728,5 @@ function yazGeden(state, x, t) {
 }
 
 module.exports = { FAYL, SEBEKE, MIN_S, MAX_S, USTUN_MIN, USTUN_MAX, FILM_GUN, options, due, normal, siyahi, filmAcar, kataloqdan, qadaganmi, wikidata, filmBil,
-  kredit, SAYT, sablonPozur, yaziSehvi, basliqFeil, basliqSetir, pencereAt, kadrYoxla, KADR_YOXLA, basliqCumleden, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik,
+  kredit, SAYT, sablonPozur, yaziSehvi, basliqFeil, basliqSetir, qohum, pencereAt, kadrYoxla, KADR_YOXLA, basliqCumleden, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik,
   sahneSerhed, sahneGenislet, sahneSec, nusxeAcar, nusxeler, dilHokmu, DIL_TR_P, DIL_MIN_SOZ, qutuOf, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };

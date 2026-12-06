@@ -172,13 +172,14 @@ test("kino: the scene is whole — speech cut mid-sentence at the file's end is 
 const kadrCumle = t => String(t).split(/(?<=[.!?…])\s+/u).filter(Boolean).map(c => ({ c, kadr: [1] }));
 // Kadr yoxlayıcısı (kadrYoxla) da buradan cavab alır: kadr(iddia, n) → ok (true/false) və ya null (cavab yoxdur); yoxdursa hər iddia ok.
 const iddialar = s => [...s.matchAll(/^\[(\d+)\] [^;\n]*; kadrlar ([\d, ]+): «(.*)»$/gm)].map(m => ({ n: Number(m[1]), k: m[2].split(/,\s*/).map(Number), c: m[3] }));
-const cavab = (j = {}, kadr = null) => async p => {
+const cavab = (j = {}, kadr = null, sy = null) => async p => {
   const s = typeof p === "string" ? p : Array.isArray(p) ? String(p[0]?.text || "") : "";
   if (s.includes("kadr yoxlayıcısısan")) {
     const idd = iddialar(s);
     if (kadr && idd.some(x => kadr(x.c, x.n) === null)) return null;
     return JSON.stringify({ kadrlar: [{ k: 1, tesvir: "iki adam üz-üzə dayanıb" }],
-      iddialar: idd.map(x => ({ n: x.n, ok: kadr ? kadr(x.c, x.n) === true : true, kadr: x.k.slice(0, 1), sebeb: "kadrda dayanırlar" })) });
+      iddialar: idd.map(x => ({ n: x.n, ok: kadr ? kadr(x.c, x.n) === true : true, kadr: x.k.slice(0, 1), sebeb: "kadrda dayanırlar",
+        ...(sy ? sy(x.c, x.n, x.k) : { subyektler: [{ s: "hamı", hal: "cümlədəki hal", gorunur: true, kadr: x.k.slice(0, 1) }] }) })) });
   }
   const { text = "Kolxoz sədri qonaqlarla zarafatlaşır və onları çaya dəvət edir. Qonaqlar həyətdə stolun arxasında oturub gülürlər.", ...q } = j;
   return JSON.stringify({ uygun: true, siyasi: false, muharibe: false, yumor: true, butov: true, sebeb: "",
@@ -485,10 +486,10 @@ test("kino: the title fits in at most 2 lines on screen (the footage block's own
 test("kino: a title that breaks its own rules («səmimi») is rebuilt from a frame-verified sentence; the scene is not lost", async () => {
   const b = "\"Qaraca qız\" filmində uşaqla valideyn səmimi söhbət edir";
   assert.match(K.sablonPozur(b, ""), /«səmimi»/);
-  const r = await yaz({ basliq: b, text: "Qız atası ilə stolun arxasında oturub danışır." });
-  assert.equal(r.title, "\"Ulduz\" filmində qız atası ilə stolun arxasında oturub danışır");
-  assert.equal(r.text, "Qız atası ilə stolun arxasında oturub danışır.");
-  const r2 = await yaz({ basliq: b, text: "Qız atası ilə səmimi danışır." });
+  const r = await yaz({ basliq: b, text: "Qız kişi ilə stolun arxasında oturub danışır." });
+  assert.equal(r.title, "\"Ulduz\" filmində qız kişi ilə stolun arxasında oturub danışır");
+  assert.equal(r.text, "Qız kişi ilə stolun arxasında oturub danışır.");
+  const r2 = await yaz({ basliq: b, text: "Qız kişi ilə səmimi danışır." });
   assert.match(r2.yox, /^mətn: qiymətləndirmə sözü «səmimi»/, "cümlədə də qiymətləndirmə sözü varsa başlıq qurulmur");
 });
 
@@ -563,8 +564,8 @@ test("kino: the frame checker must describe each frame and name the proof frame;
       const t = String(p?.[0]?.text || "");
       if (!t.includes("kadr yoxlayıcısısan")) return cavab({ basliq: "\"O qızı tapın\" filmində qadın və kişi küçədə danışır", kadr_cumleleri: kc })(p);
       assert.match(t, /Əvvəl HƏR kadrı ayrıca təsvir et/);
-      return JSON.stringify({ kadrlar: [{ k: 3, tesvir: "binanın qarşısında adamlar dayanıb" }], iddialar: [{ n: 1, ok: true, kadr: [1] }, { n: 2, ok: true, kadr: [1] },
-        { n: 3, ok: true, sebeb: "qaçırlar" }] });
+      return JSON.stringify({ kadrlar: [{ k: 3, tesvir: "binanın qarşısında adamlar dayanıb" }], iddialar: [{ n: 1, ok: true, kadr: [1], subyektler: [{ s: "qadın və kişi", hal: "danışır", gorunur: true, kadr: [1] }] }, { n: 2, ok: true, kadr: [1], subyektler: [{ s: "qadın və kişi", hal: "danışır", gorunur: true, kadr: [1] }] },
+        { n: 3, ok: true, sebeb: "qaçırlar", subyektler: [{ s: "qadın və kişi", hal: "danışır", gorunur: true, kadr: [3] }] }] });
     } });
   assert.equal(r.yox, undefined, logs.join("\n"));
   assert.equal(r.text, "Qadın və kişi gecə vaxtı küçədə dayanıb danışırlar.");
@@ -573,7 +574,7 @@ test("kino: the frame checker must describe each frame and name the proof frame;
   // Sübut iddianın öz kadrı deyil (kadr 1 — «qaçırlar» kadr 3–4-ə bağlıdır) — yenə silinir.
   const r2 = await K.metnYaz(C, { ad: "O qızı tapın", il: 1970, rejissor: ["Həsən Seyidbəyli"] }, SEG, J4, { env: { GEMINI_API_KEY: "x" }, policy, log: () => {}, kat: KAT,
     gemini: async p => (String(p?.[0]?.text || "").includes("kadr yoxlayıcısısan")
-      ? JSON.stringify({ iddialar: [{ n: 1, ok: true, kadr: [1] }, { n: 2, ok: true, kadr: [2] }, { n: 3, ok: true, kadr: [1] }] })
+      ? JSON.stringify({ iddialar: [{ n: 1, ok: true, kadr: [1], subyektler: [{ s: "qadın və kişi", hal: "danışır", gorunur: true, kadr: [1] }] }, { n: 2, ok: true, kadr: [2], subyektler: [{ s: "qadın və kişi", hal: "danışır", gorunur: true, kadr: [2] }] }, { n: 3, ok: true, kadr: [1], subyektler: [{ s: "qadın və kişi", hal: "danışır", gorunur: true, kadr: [1] }] }] })
       : cavab({ basliq: "\"O qızı tapın\" filmində qadın və kişi küçədə danışır", kadr_cumleleri: kc })(p)) });
   assert.equal(r2.text, "Qadın və kişi gecə vaxtı küçədə dayanıb danışırlar.");
 });
@@ -659,7 +660,7 @@ test("kino altyazı çəkmir: Russian sound → the film goes in its own sound; 
 // 107 simvol qaldı, video render-dən sonra «Videonu yoxla»da düşdü. İndi qısa mətnli səhnə render-dən əvvəl atılır; yoxlayıcı cavab
 // verməyibsə (pay bitib) mətnsiz klip getmir və səhnə yanmır — növbəti dövrədə yenidən yoxlanır.
 test("kino: the comment minimum (2 sentences, 120 chars with the credit) is checked before render; quota → the scene waits, not burned", async () => {
-  const B = "Otaqda ata və qız oturub danışır. Həyətdə insanlar ağac altında gəzir.";
+  const B = "Otaqda kişi və qız oturub danışır. Həyətdə insanlar ağac altında gəzir.";
   const yandi = st => Object.values(st.kp || {}).some(r => r.p.length);
   const qisa = await kinoHazirla({ gem: cavab({ text: B }, c => !/gəzir/.test(c)) });
   assert.equal(qisa.x, null, qisa.log);
@@ -674,4 +675,48 @@ test("kino: the comment minimum (2 sentences, 120 chars with the credit) is chec
   assert.ok(tam.x, tam.log);
   assert.equal(VS.serhAzdir(tam.x.text, VS.SERH_ORIJINAL), "", "gedən kino mətni «Videonu yoxla» həddindən keçir");
   assert.match(K.promptOf(C, ULDUZ, SEG, 1), /"kadr_cumleleri": 3 cümlə/);
+});
+
+// Subyekt-subyekt (koordinator, 2026-12-06 — B «Qaraca qız» 31:35, iş 47679681079: «Otaqda ata ilə qız oturub danışır» keçdi; kadr 25–36 s-də
+// kişi oturub, qız masanın yanında ayaq üstədir). Duruş və hərəkət feli cümlədəki HƏR subyekt üçün öz kadrında görünməlidir; model
+// ümumi «ok» yazsa da, subyektlərdən biri görünmürsə və ya subyektlər göstərilməyibsə cümlə silinir.
+test("kino: posture is checked per subject — man sits, girl stands → «oturub danışırlar» is rejected even if the checker says ok", async () => {
+  const C2 = "Otaqda kişi ilə qız oturub danışırlar.", D2 = "Qız pəncərədən çölə baxır.";
+  const sy = c => (c === C2 ? { subyektler: [{ s: "kişi", hal: "oturub danışır", gorunur: true, kadr: [1] }, { s: "qız", hal: "oturub", gorunur: false, kadr: [] }] }
+    : { subyektler: [{ s: "qız", hal: c, gorunur: true, kadr: [1] }] });
+  const logs = [];
+  const r = await K.metnYaz(C, ULDUZ, SEG, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy, log: x => logs.push(x), kat: KAT,
+    gemini: cavab({ basliq: "\"Ulduz\" filmində qız pəncərədən çölə baxır", text: `${C2} ${D2}` }, null, sy) });
+  assert.equal(r.text, D2, logs.join("\n"));
+  assert.match(logs.join("\n"), /cümlə kadrda görünmür: «Otaqda kişi ilə qız oturub danışırlar\.» \(«qız» üçün «oturub» kadrda görünmür\)/);
+  // Subyektlər yoxdursa iddia sübutsuz sayılır.
+  const logs2 = [];
+  const r2 = await K.metnYaz(C, ULDUZ, SEG, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy, log: x => logs2.push(x), kat: KAT,
+    gemini: cavab({ text: `${C2} ${D2}` }, null, () => ({})) });
+  assert.match(logs2.join("\n"), /subyektlər göstərilməyib/);
+  assert.match(r2.yox, /^başlıq kadrda təsdiqlənmədi — .*\(subyektlər göstərilməyib\)/, "heç bir iddia subyektsiz keçmir");
+  // Subyektin sübut kadrı iddianın öz kadrlarından olmalıdır.
+  const r3 = await K.metnYaz(C, ULDUZ, SEG, [Buffer.from("j"), Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy, log: () => {}, kat: KAT,
+    gemini: cavab({ kadr_cumleleri: [{ c: D2, kadr: [1] }, { c: C2, kadr: [1] }], basliq: "\"Ulduz\" filmində qız pəncərədən çölə baxır" }, null,
+      (c, n, k) => ({ subyektler: [{ s: "qız", hal: c, gorunur: true, kadr: c === C2 ? [2] : k }] })) });
+  assert.equal(r3.text, D2, "başqa kadrdakı sübut sayılmır");
+  assert.match(K.KADR_YOXLA, /HƏR subyekt üçün ayrıca/);
+  assert.match(K.KADR_YOXLA, /"subyektler": \[\{"s": "kişi", "hal": "oturub danışır", "gorunur": true/);
+});
+
+// Qohumluq (koordinator, 2026-12-06: «Qərarım "bəli"dir»): ata, ana, oğul, qız (övlad), qardaş, bacı, ər, arvad, nənə, baba … kadr
+// iddiasıdır; kadrdan sübut olunmur — görünüşlə yazılır: kişi, qadın, qız, oğlan. Real hal: B-nin «ata ilə qız».
+test("kino: kinship words are frame claims — «ata ilə qız» is not provable; title and text are written by appearance", async () => {
+  for (const t of ["Otaqda ata ilə qız oturub danışır.", "Qız atası ilə danışır.", "Qadın oğlunu qucaqlayır.", "Ər və arvad mübahisə edir.",
+    "Ana qızını çağırır.", "Qardaşlar oturub.", "Valideynlər gəlir.", "Uşaqla valideyn söhbət edir."]) assert.match(K.qohum(t), /^qohumluq sözü «/, t);
+  for (const t of ["\"Ögey ana\" filmində qadın danışır", "Kişi daşı atacaq.", "Oğlan qaçır.", "Kişi əmin danışır.", "Qadın xalat geyinib.",
+    "Ərazidə adamlar var.", "Qız və oğlan oturub.", "Kişi analiz edir."]) assert.equal(K.qohum(t), "", t);
+  const logs = [];
+  const r = await K.metnYaz(C, ULDUZ, SEG, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy, log: x => logs.push(x), kat: KAT,
+    gemini: cavab({ basliq: "\"Ulduz\" filmində ata ilə qız söhbət edir", text: "Otaqda ata ilə qız oturub danışır. Kişi qəlyan çəkir. Qız pəncərədən çölə baxır." }) });
+  assert.equal(r.title, "\"Ulduz\" filmində kişi qəlyan çəkir", "başlıq görünüşlə yazılmış cümlədən qurulur");
+  assert.equal(r.text, "Kişi qəlyan çəkir. Qız pəncərədən çölə baxır.");
+  assert.match(logs.join("\n"), /qohumluq sözü «ata» kadrdan sübut olunmur — görünüşlə yazılır \(kişi, qadın, qız, oğlan\) — cümlə mətnə düşmür/);
+  assert.match(K.promptOf(C, ULDUZ, SEG, 1), /Qohumluq \(ata, ana, oğul/);
+  assert.match(K.KADR_YOXLA, /Qohumluq \(ata, ana/);
 });
