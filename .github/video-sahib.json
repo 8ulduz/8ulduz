@@ -1,5 +1,5 @@
 {
- "qeyd": "Sahibin seçimi (2026-12-01, Videolentin «Çox baxılan» videoları): hamısı keyfiyyətli video ilə, növbə ilə bütün hesablarda. Seçim: video-dunya.cjs sahibNovbe, sosial-video.cjs sahibSec. Maraq balı və heyvan profili tətbiq olunmur; qapılar qalır. 2026-12-06: sahibin 20 ekran şəklindən 16 video əlavə olundu (29 — qan, 31 — tapılmadı, 35 — döyüş, 36 — real görüntü deyil: növbəyə düşmür; koordinatora hesabat).",
+ "qeyd": "Sahibin seçimi (2026-12-01, Videolentin «Çox baxılan» videoları): hamısı keyfiyyətli video ilə, növbə ilə bütün hesablarda. Seçim: video-dunya.cjs sahibNovbe, sosial-video.cjs sahibSec. Maraq balı və heyvan profili tətbiq olunmur; qapılar qalır. 2026-12-06: sahibin 20 ekran şəklindən 16 video əlavə olundu (29 — qan, 31 — tapılmadı, 35 — döyüş, 36 — real görüntü deyil: növbəyə düşmür; koordinatora hesabat). 34 (sürücüsüz taksi, içində reklam) sahibin qərarı ilə çıxarıldı: «Getməsin».",
  "items": [
   {
    "id": "2127796112144978232",
@@ -427,21 +427,6 @@
    "dur": 64.1,
    "tr": false,
    "qeyd": "Sahibin 2026-12-06 ekran şəkli 32. Ortada ingiliscə iri yazılar, emoji və bayraq stikeri var — örtülməlidir; təmizlənməsə getmir. Türkiyə mövzusu deyil (türk hesabı paylaşıb)."
-  },
-  {
-   "id": "2128752881151131809",
-   "a": "0zcAy",
-   "n": "İzafiyet",
-   "u": "https://video.twimg.com/amplify_video/2128752770521911296/vid/avc1/720x1280/xa9XcUgN8o6hrTDh.mp4?tag=29",
-   "t": "2026-12-04T07:26:51+00:00",
-   "v": 142510,
-   "m": "texnika",
-   "c": "ABŞ-da sürücüsüz taksi sərnişini özü götürür və şəhər küçələri ilə ünvana aparır. Sərnişin yol boyu ekranda marşrutu izləyir, maşın tıxacda da özü hərəkət edir.",
-   "movzu": "avtomobil",
-   "dur": 171.5,
-   "tr": false,
-   "qeyd": "Sahibin 2026-12-06 ekran şəkli 34. Klip 171,5 s — 176 s həddinə sığır, bütöv gedir. Türkiyə mövzusu deyil.",
-   "dayan": "videonun 1:11–1:30 hissəsi başqa şirkətin reklamıdır («#tərəfdaşlıq», investisiya tətbiqi) — klip kəsilmir; koordinator/sahib açsın"
   }
  ]
 }
