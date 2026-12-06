@@ -362,7 +362,7 @@ Tapşırıq:
 - "butov": false — səhnə yarımçıqdır: dialoq və ya hadisə ortada başlayır və ya ortada qırılır. Əmin deyilsənsə true.
 - "basliq": 25–55 simvol (ekranda ən çox 2 sətir), azərbaycanca: filmin adı dırnaqda və kadrda kim nə edir — başlıq FEİLLƏ bitir («… söhbət edir», «… qaçır»;
   «… söhbəti», «… müzakirə etməsi» kimi feilsiz başlıq olmaz). Uydurma yox.
-- "kadr_cumleleri": 1–2 cümlə, azərbaycanca — paylaşım mətni YALNIZ bunlardan qurulur. Hər cümlə kadrlarda AÇIQ GÖRÜNƏN şeyi təsvir
+- "kadr_cumleleri": 3 cümlə, azərbaycanca (hər biri ayrıca yoxlanır, mətnə təsdiqlənən ilk 2-si düşür) — paylaşım mətni YALNIZ bunlardan qurulur. Hər cümlə kadrlarda AÇIQ GÖRÜNƏN şeyi təsvir
   edir (kim var, harada, nə edir); "kadr" — bu cümlənin göründüyü kadrların nömrələri. Kadrda görünməyən hərəkət (məs. «siqaret
   çəkirlər», «yemək yeyirlər» — kadrda yoxdursa) və danışığın məzmunu yazılmır. Filmin adını, ilini, janrını, süjetini, aktyorun və
   personajın adını yazma — istinad (film, il, rejissor) ayrıca əlavə olunur.
@@ -552,7 +552,7 @@ async function metnYaz(c, film, seg, jpg, { env = process.env, fetch: f = global
     log(`kino: ${redd0}; başlıq təsdiqlənmiş cümlədən — «${yeni}»`);
     title = yeni;
   }
-  let text = (ky.gec ? [] : ky.cumleler).map(x => (/[.!?…]$/.test(x.c) ? x.c : `${x.c}.`)).join(" ");
+  let text = (ky.gec ? [] : ky.cumleler.slice(0, KINO_CUMLE)).map(x => (/[.!?…]$/.test(x.c) ? x.c : `${x.c}.`)).join(" ");
   if (!text && !ky.gec) log("kino: kadr yoxlayıcısı heç bir cümləni təsdiqləmədi — mətn getmir; yalnız başlıq və film istinadı");
   if (text.length > 700) return { yox: `mətn ${text.length} simvol` };
   const mq = metnQaydasi(`${title}. ${text}`, { policy, film, D });
@@ -565,7 +565,7 @@ async function metnYaz(c, film, seg, jpg, { env = process.env, fetch: f = global
   const d = await VS.dilDovresi(title, text, menbe, basYox, { env, fetch: f, log });
   if (d.why) return { yox: `mətn: ${d.why} — «${d.title.slice(0, 80)}»` };
   ({ title, text } = d);
-  return { title, text, yumor: j.yumor === true, etiket: VS.hashtags(j.etiket) };}
+  return { title, text, yumor: j.yumor === true, etiket: VS.hashtags(j.etiket), ...(ky.gec ? { yoxlanmadi: ky.gec } : {}) };}
 function olc(file) {
   try { const p = require("./video-arxiv.cjs").probe(file); return p.dur > 0 ? p : null; } catch { return null; }
 }
@@ -673,16 +673,22 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     const s = await (deps.metnYaz || metnYaz)({ metn: yerMetn }, film, seg, jpg, { env, fetch: f, policy, log, kat });
     if (s.gec) { sil(); log(`kino: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
     if (s.yox) { sil(); isle(c, pn.i); redd(state, id, t); at(s.yox); continue; }
+    // Şərh həddi (sahib, 2026-11-27; VS.serhAzdir — «Videonu yoxla» addımı orijinal səsli videoda 2 cümlə / 120 simvol istəyir, istinad
+    // daxil): qısa mətnli klip render-dən əvvəl saxlanır. Kadr yoxlayıcısı cavab verməyibsə (pay bitib) səhnə yanmır — növbəti dövrədə
+    // yenidən yoxlanır; yoxlayıcı cavab verib, amma az cümlə təsdiqləyibsə səhnə atılır, növbəti götürülür (iş 47678372390: 1 cümlə, 107 simvol).
+    const fk = kredit(film), metn = s.text ? `${s.text}\n\n${fk}` : fk, az = VS.serhAzdir(metn, VS.SERH_ORIJINAL);
+    if (az && s.yoxlanmadi) { sil(); log(`kino: indi yazılmır (${s.yoxlanmadi}; mətnsiz klip ${az}) — növbəti dövrədə`); return null; }
+    if (az) { sil(); isle(c, pn.i); redd(state, id, t); at(`kadrda təsdiqlənən mətn: ${az}`); continue; }
     isle(c, pn.i);
-    const fk = kredit(film), bas = Math.round((pn.bas + sc.b) * 10) / 10;
-    const x = { id, tur: "kino", kind: "kino", title: s.title, summary: "", text: s.text ? `${s.text}\n\n${fk}` : fk, category: "", bolme: "Kino",
+    const bas = Math.round((pn.bas + sc.b) * 10) / 10;
+    const x = { id, tur: "kino", kind: "kino", title: s.title, summary: "", text: metn, category: "", bolme: "Kino",
       source: fk, sourceUrl: sehife, publishedAt: new Date(now).toISOString(), alts: [],
       film: { ad: film.ad, il: film.il, rejissor: film.rejissor, ...(film.studiya ? { studiya: film.studiya } : {}), ...(film.q ? { q: film.q } : {}) }, film_kredit: fk,
       esli: { sayt: mf.sayt, sehife, bas, son: Math.round((pn.bas + sc.s) * 10) / 10 }, klip_boyu: Math.round(p.dur * 100) / 100,
       ssenari: "gemini", ses: false, orijinal_ses: true, qol: "orijinal", yalniz_basliq: true,
       ...(s.yumor ? { yumor: true } : {}), ...(s.etiket?.length ? { hashtags: s.etiket } : {}),
       menbeVideo: { file: M.FAYL, url: sehife, sehife, kredit: fk }, ...(mf.qutu ? { loqo_ortuk: mf.qutu } : {}) };
-    log(`kino: ${mf.sayt} — ${fk}; ${Math.floor(bas / 60)}:${String(Math.floor(bas % 60)).padStart(2, "0")}-dən ${Math.round(p.dur)} s, ${seg.length} danışıq hissəsi, səs ${ses}, altyazı yoxdur${s.text ? "" : ", mətnsiz (yalnız başlıq və istinad)"}${s.yumor ? ", yumor" : ""}${mf.qutu ? "; künc loqosunun yeri montaja verilir" : ""} → ${s.title}`);
+    log(`kino: ${mf.sayt} — ${fk}; ${Math.floor(bas / 60)}:${String(Math.floor(bas % 60)).padStart(2, "0")}-dən ${Math.round(p.dur)} s, ${seg.length} danışıq hissəsi, səs ${ses}, altyazı yoxdur${s.yumor ? ", yumor" : ""}${mf.qutu ? "; künc loqosunun yeri montaja verilir" : ""} → ${s.title}`);
     return x;
   }
   log(`kino: bu dövrədə ${new Set(hovuz.slice(0, CEHD).map(c => c.acar)).size} filmdən video alınmadı (siyahıda ${pool.length})`);

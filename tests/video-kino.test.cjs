@@ -7,6 +7,7 @@ const K = require("../.github/scripts/video-kino.cjs");
 const VB = require("../.github/scripts/video-blok.cjs");
 const N = require("../.github/scripts/paylasim-nezaret.cjs");
 const VX = require("../.github/scripts/video-xeber.cjs");
+const VS = require("../.github/scripts/video-ssenari.cjs");
 const SV = require("../.github/scripts/sosial-video.cjs");
 
 const NOW = Date.parse("2026-12-06T12:00:00Z"), SEC = NOW / 1000;
@@ -179,7 +180,7 @@ const cavab = (j = {}, kadr = null) => async p => {
     return JSON.stringify({ kadrlar: [{ k: 1, tesvir: "iki adam üz-üzə dayanıb" }],
       iddialar: idd.map(x => ({ n: x.n, ok: kadr ? kadr(x.c, x.n) === true : true, kadr: x.k.slice(0, 1), sebeb: "kadrda dayanırlar" })) });
   }
-  const { text = "Kolxoz sədri qonaqlarla zarafatlaşır və onları çaya dəvət edir.", ...q } = j;
+  const { text = "Kolxoz sədri qonaqlarla zarafatlaşır və onları çaya dəvət edir. Qonaqlar həyətdə stolun arxasında oturub gülürlər.", ...q } = j;
   return JSON.stringify({ uygun: true, siyasi: false, muharibe: false, yumor: true, butov: true, sebeb: "",
   basliq: "«Ulduz» filmində kolxoz sədri qonaqlarla zarafatlaşır", kadr_cumleleri: kadrCumle(text),
   etiket: ["kino"], qan: false, cilpaq: false, usaq: false, usaq_zorakiliq: false, yayim: true, ...q });
@@ -609,7 +610,7 @@ test("kino: metnYaz — text with a typo goes through the language loop; if it i
   assert.match((await yaz({ text: "Kolxoz sədri qonaqları güldürür. Klassik komediyanın parodiyası." })).yox, /^mətn: janr sözü/);
 });
 // Səs (sahib, 2026-12-06): azərbaycanca səsli nüsxə öndədir; yoxdursa (rus dublyajı) film öz səsi ilə gedir. Altyazı heç vaxt yoxdur.
-async function kinoHazirla({ dil = "az", nusxeler = [{ sayt: "ok", id: "5810029988" }], vermir = "" }) {
+async function kinoHazirla({ dil = "az", nusxeler = [{ sayt: "ok", id: "5810029988" }], vermir = "", gem = cavab() }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kino-y-"));
   try {
     const kat = { ...KAT, menbeler: [{ ad: "Ulduz", il: 1964, fayllar: nusxeler }] };
@@ -623,7 +624,7 @@ async function kinoHazirla({ dil = "az", nusxeler = [{ sayt: "ok", id: "58100299
       yaz: () => ({ audio: true, dil: typeof dil === "function" ? dil(son) : dil, dil_p: 0.97, soz: 30, hisseler: W }),
       sahneSec: (film, seg, bas, dur, o) => K.sahneSec(film, seg, bas, dur, { ...o, gemini: async () => JSON.stringify({ var: true, bas: 1, son: 3, sebeb: "qonaq" }) }),
       sahneKes: (p, b, s, f) => { fs.writeFileSync(f, "mp4"); return ""; }, kadrlar: () => [Buffer.from("j")],
-      metnYaz: (c, film, seg, jpg, o) => K.metnYaz(c, film, seg, jpg, { ...o, gemini: cavab() }) } });
+      metnYaz: (c, film, seg, jpg, o) => K.metnYaz(c, film, seg, jpg, { ...o, gemini: gem }) } });
     return { x, log: log.join("\n"), state };
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
@@ -651,4 +652,26 @@ test("kino altyazı çəkmir: Russian sound → the film goes in its own sound; 
   assert.match(sir.log, /817215244828 — səs rusca \(0\.97\); başqa nüsxə axtarılır\n.*817215310364 — fayl ünvanı alınmadı: HTTP \?\n.*817215244828 — səs rusca \(0\.97\), azərbaycanca nüsxə yoxdur — öz səsi ilə/);
   assert.match(sir.x.sourceUrl, /817215244828/);
   assert.equal(sir.x.tercume, undefined);
+});
+
+// Şərh həddi (sahib, 2026-11-27: «şərhi çox az … olmasın»; «Videonu yoxla» orijinal səsli videoda 2 cümlə / 120 simvol, istinad daxil).
+// Real hal (iş 47678372390, «Qaraca qız» 31:35): yoxlayıcı «Həyətdə insanlar ağac altında gəzir»i təsdiqləmədi, mətn 1 cümlə + istinad =
+// 107 simvol qaldı, video render-dən sonra «Videonu yoxla»da düşdü. İndi qısa mətnli səhnə render-dən əvvəl atılır; yoxlayıcı cavab
+// verməyibsə (pay bitib) mətnsiz klip getmir və səhnə yanmır — növbəti dövrədə yenidən yoxlanır.
+test("kino: the comment minimum (2 sentences, 120 chars with the credit) is checked before render; quota → the scene waits, not burned", async () => {
+  const B = "Otaqda ata və qız oturub danışır. Həyətdə insanlar ağac altında gəzir.";
+  const yandi = st => Object.values(st.kp || {}).some(r => r.p.length);
+  const qisa = await kinoHazirla({ gem: cavab({ text: B }, c => !/gəzir/.test(c)) });
+  assert.equal(qisa.x, null, qisa.log);
+  assert.match(qisa.log, /kadr yoxlayıcısı — cümlə kadrda görünmür: «Həyətdə insanlar ağac altında gəzir\.»/);
+  assert.match(qisa.log, /kadrda təsdiqlənən mətn: şərh azdır: 2 cümlə, \d+ simvol \(ən az 2 cümlə, 120 simvol\)/);
+  assert.ok(yandi(qisa.state), "səhnə yandı — növbəti götürülür");
+  const pay = await kinoHazirla({ gem: cavab({}, () => null) });
+  assert.equal(pay.x, null, pay.log);
+  assert.match(pay.log, /kino: indi yazılmır \(kadr yoxlayıcısı cavab vermədi; mətnsiz klip şərh azdır: 1 cümlə/);
+  assert.equal(yandi(pay.state), false, "pay bitəndə səhnə yanmır");
+  const tam = await kinoHazirla({});
+  assert.ok(tam.x, tam.log);
+  assert.equal(VS.serhAzdir(tam.x.text, VS.SERH_ORIJINAL), "", "gedən kino mətni «Videonu yoxla» həddindən keçir");
+  assert.match(K.promptOf(C, ULDUZ, SEG, 1), /"kadr_cumleleri": 3 cümlə/);
 });

@@ -694,8 +694,12 @@ Nüsxə şərtləri (koordinator, 2026-12-06):
 - Başlığa və mətnə eyni qaydalar tətbiq olunur: qan sözü, xarici mənbə qaydası (qırmızı xətt 2), müxalifət, qumar, media qaydası.
 - Kadr yoxlayıcısı (ayrıca Gemini sorğusu) başlığı və mətnin hər cümləsini öz kadrları ilə yoxlayır:
   - kadrda görünməyən cümlə silinir;
-  - başlıq təsdiqlənməsə, təsdiqlənmiş cümlədən qurulur;
-  - sorğu alınmasa, mətn getmir, yalnız başlıq və film istinadı qalır.
+  - başlıq təsdiqlənməsə və ya öz qaydasını pozsa (feilsiz, qiymətləndirmə sözü, 2 sətirə sığmır), təsdiqlənmiş cümlədən qurulur;
+  - mətnə təsdiqlənən ilk 2 cümlə düşür;
+  - sorğu alınmasa, mətnə yoxlanmamış cümlə düşmür.
+- Şərh həddi (sahib, 2026-11-27) kinoya da aiddir: mətn istinadla birlikdə ən az 2 cümlə və 120 simvol olmalıdır («Videonu yoxla», `VS.SERH_ORIJINAL`). Hazırlıqda render-dən əvvəl yoxlanır:
+  - yoxlayıcı az cümlə təsdiqləyibsə səhnə atılır, növbəti götürülür;
+  - yoxlayıcı cavab verməyibsə (pay bitib) səhnə yanmır, növbəti dövrədə yenidən yoxlanır. Mətnsiz klip getmir.
 - Kadrlar yoxlanır: qan, çılpaqlıq, uşağa zorakılıq (`VQ.kadrHokmu`). Kadr yoxlanmayıbsa klip getmir. Bu növə aid olmayan qaydalar:
   - film kadrı qaydası («yayim»): növün özü filmdir;
   - azyaşlı zərərçəkənin və ya şübhəlinin üzü («usaq», Media haqqında Qanun 15.1.5): bu qayda real hadisəyə aiddir, uşaq aktyorun filmdəki rolu real hadisə deyil.
