@@ -1,0 +1,123 @@
+// Instagram yükləməsi real ölçülərlə (koordinator, 2026-12-06, «B»: «Qaçan dovşan» Instagram-a getmədi). İş 47644201959: 90,0 s,
+// 61,4 MB, 1080×1920 — Facebook getdi, Instagram 4 cəhddə, video-yeniden 47648679671 və 47650783096-da daha 8 cəhddə
+// «HTTP 400 ProcessingFailedError; konteyner: IN_PROGRESS». İki günün 43 videosu: 30 s-dən qısa / 10 MB-dan kiçik videolar ilk
+// cəhddə keçirdi, 60 s-dən uzunların heç biri keçmədi. Rədddən 60–90 s sonra köhnə konteyner 8 dəfə hazır çıxdı (hamısı ≤ 57 s
+// video): rupload faylı alıb emalı ~30 s gözləyir, bitməsə 400 verir, konteyner isə emalı davam etdirir. Köhnə kod 60–120 s sonra
+// IN_PROGRESS konteyneri atıb yenisində emala sıfırdan başlayırdı — uzun video heç vaxt çatmırdı.
+//
+// Server modeli: yükləmə sorğusu emalı 30 s gözləyir; emal videonun müddətinin k qatı çəkir (yükləmə başlayandan). Saat dondurulub
+// (igSaat): gözləmələr real vaxt yemir, sınaq saatdan asılı deyil.
+const test = require("node:test");
+const assert = require("node:assert");
+const SV = require("../.github/scripts/sosial-video.cjs");
+
+const ENV = { FB_PAGE_ID: "1470", FB_PAGE_TOKEN: "EAAuserTOKEN123456", IG_USER_ID: "1784", VIDEO_FACEBOOK: "0", VIDEO_IG_POLL_MS: "5000" };
+const MB = n => Math.round(n * 1e6);   // video-xeber.cjs jurnalı: bytes / 1e6
+
+function server({ k = 2, alinan = null, xeta = new Set(), donmus = false } = {}) {
+  let t = 0, n = 0;
+  const saat = { gozle: async ms => { t += ms; }, indi: () => t };
+  const kont = {}, calls = [], res = (status, body) => ({ ok: status < 400, status, json: async () => body, text: async () => JSON.stringify(body) });
+  const f = async (url, o = {}) => {
+    const body = typeof o.body === "string" ? Object.fromEntries(new URLSearchParams(o.body)) : o.body;
+    calls.push({ url, t, headers: o.headers || {}, bytes: Buffer.isBuffer(body) || body instanceof Uint8Array ? body.length : 0, body });
+    if (/\/1784\/content_publishing_limit/.test(url)) return res(200, { data: [{ quota_usage: 5, config: { quota_total: 100 } }] });
+    if (/\/1784\/media\?fields=id,permalink/.test(url)) return res(200, { data: [{ id: "IG1", permalink: "https://www.instagram.com/reel/IG1/", caption: "", timestamp: new Date().toISOString() }] });
+    if (/\/1784\/media$/.test(url)) { const id = String(555 + n++); kont[id] = { alindi: 0, bitir: Infinity }; return res(200, { id, uri: `https://rupload.facebook.com/ig-api-upload/v27.0/${id}` }); }
+    if (/\/1784\/media_publish$/.test(url)) return res(200, { id: "IG1" });
+    const up = url.match(/ig-api-upload\/v27\.0\/(\d+)$/);
+    if (up) {
+      const c = kont[up[1]], off = Number(o.headers.offset), total = Number(o.headers.file_size), gelen = o.body.length;
+      assert.equal(off + gelen, total, "offset + göndərilən = file_size");
+      // Birinci konteynerin ilk sorğusunda server alinan bayt alıb kəsilir (alinan verilibsə); sonra qalanı.
+      c.alindi = alinan != null && up[1] === "555" && off === 0 ? alinan : total;
+      if (c.alindi < total) { t += 30000; return res(400, { debug_info: { retriable: false, type: "ProcessingFailedError", message: "Request processing failed" } }); }
+      if (c.bas == null) c.bas = t;
+      c.bitir = donmus ? Infinity : c.bas + k * dur * 1000;
+      if (xeta.has(up[1])) c.bitir = -1;
+      if (c.bitir > t + 30000 || c.bitir < 0) { t += 30000; return res(400, { debug_info: { retriable: false, type: "ProcessingFailedError", message: "Request processing failed" } }); }
+      t = Math.max(t, c.bitir);
+      return res(200, { success: true, message: "Upload successful." });
+    }
+    const vs = url.match(/\/(\d+)\?fields=video_status&/);
+    if (vs) return res(200, { video_status: { uploading_phase: { status: "in_progress", bytes_transferred: kont[vs[1]].alindi } } });
+    const st = url.match(/\/(\d+)\?fields=status_code/);
+    if (st) { const c = kont[st[1]]; return res(200, { status_code: c.bitir < 0 ? "ERROR" : c.alindi && t >= c.bitir ? "FINISHED" : "IN_PROGRESS", status: c.bitir < 0 ? "Error: Media upload has failed with error code 2207026" : "" }); }
+    return res(404, { error: { message: "gözlənilməz " + url } });
+  };
+  let dur = 0;
+  return { f, calls, saat, kont, set dur(v) { dur = v; }, get t() { return t; } };
+}
+
+async function gonder(s, { dur, mb, env = {} }) {
+  s.dur = dur;
+  const ig = SV.networks({ ...ENV, ...env }, s.saat).find(n => n.name === "instagram");
+  const logs = [], x = { id: "fb01".padEnd(16, "0"), title: "Qaçan dovşan kəskin dönərək təqibçi itlərdən son anda xilas olur", link: "https://8ulduz.az/x", text: "Dovşan itlərdən qaçır.", duration: dur };
+  const r = await ig.post(x, Buffer.alloc(MB(mb)), s.f, l => logs.push(l));
+  return { r, logs, yukleme: s.calls.filter(c => c.url.includes("/ig-api-upload/")), konteyner: s.calls.filter(c => /\/1784\/media$/.test(c.url)).length, derc: s.calls.find(c => /media_publish$/.test(c.url))?.body.creation_id };
+}
+
+test("ig yükləmə: dovşan (90 s, 61,4 MB) — rədd olunan konteyner atılmır, emalı gözlənir, bir yükləmə ilə dərc olunur", async () => {
+  const s = server({ k: 2.5 });   // emal 225 s: köhnə kodun 60/90/120 s yoxlamalarının heç birində bitməzdi
+  const { r, logs, yukleme, konteyner, derc } = await gonder(s, { dur: 90, mb: 61.4 });
+  assert.equal(r.ok, true, JSON.stringify(r) + "\n" + logs.join("\n"));
+  assert.deepEqual([konteyner, yukleme.length, derc], [1, 1, "555"], "yeni konteyner yox, yenidən yükləmə yox");
+  assert.equal(yukleme[0].bytes, 61400000);
+  assert.deepEqual([yukleme[0].headers.offset, yukleme[0].headers.file_size], ["0", "61400000"]);
+  assert.ok(logs.some(l => /yükləmə cavabı xəta idi \(HTTP 400 .*ProcessingFailedError.*\) — konteynerin emalı gözlənilir \(ən çox 300 s\)/.test(l)), logs.join("\n"));
+  assert.ok(logs.some(l => /konteyner hazırdır — yenidən yüklənmir/.test(l)));
+  const hazir = s.calls.find(c => /fields=status_code,status/.test(c.url) && c.t >= 225000);
+  assert.ok(hazir && hazir.t - 30000 > 120000, "konteyner rədddən 120 s-dən çox sonra hazır oldu — köhnə kod onu atırdı");
+});
+
+test("ig yükləmə: 166,3 s / 56,3 MB — gözləmə videonun 3 qatıdır (499 s)", async () => {
+  const s = server({ k: 2.5 });   // emal 416 s > 300 s
+  const { r, logs, konteyner, yukleme } = await gonder(s, { dur: 166.3, mb: 56.3 });
+  assert.equal(r.ok, true, logs.join("\n"));
+  assert.deepEqual([konteyner, yukleme.length], [1, 1]);
+  assert.ok(logs.some(l => /ən çox 499 s/.test(l)), logs.join("\n"));
+});
+
+test("ig yükləmə: server faylın bir hissəsini alıb — qalanı eyni konteynerə offset-dən gedir", async () => {
+  const s = server({ k: 0.2, alinan: MB(20) });   // 57,8 s / 53,8 MB (İstanbul, iş 47627486929)
+  const { r, logs, konteyner, yukleme } = await gonder(s, { dur: 57.8, mb: 53.8 });
+  assert.equal(r.ok, true, logs.join("\n"));
+  assert.equal(konteyner, 1);
+  assert.deepEqual(yukleme.map(c => [c.headers.offset, c.headers.file_size, c.bytes]), [["0", "53800000", 53800000], ["20000000", "53800000", 33800000]]);
+  assert.ok(logs.some(l => /server faylın 20000000\/53800000 baytını alıb .* qalanı eyni konteynerə/.test(l)), logs.join("\n"));
+});
+
+test("ig yükləmə: kiçik video (37,2 s / 7,4 MB) ilk cəhddə keçir, artıq sorğu yoxdur", async () => {
+  const s = server({ k: 0.5 });
+  const { r, konteyner, yukleme } = await gonder(s, { dur: 37.2, mb: 7.4 });
+  assert.equal(r.ok, true);
+  assert.deepEqual([konteyner, yukleme.length], [1, 1]);
+  assert.ok(!s.calls.some(c => /fields=video_status/.test(c.url)), "uğurlu yükləmədə video_status soruşulmur");
+});
+
+test("ig yükləmə: rədd olunan konteyner ERROR olsa yeni konteynerlə təkrar", async () => {
+  const s = server({ k: 0.5, xeta: new Set(["555"]) });
+  const { r, logs, konteyner, derc } = await gonder(s, { dur: 44.9, mb: 7.6, env: { VIDEO_IG_RETRY_MS: "60000" } });
+  assert.equal(r.ok, true, logs.join("\n"));
+  assert.deepEqual([konteyner, derc], [2, "556"]);
+  assert.ok(logs.some(l => /konteyner: ERROR .* yeni konteynerlə təkrar \(2\/4\)/.test(l)), logs.join("\n"));
+});
+
+test("ig yükləmə: konteyner heç bitmirsə iş VIDEO_IG_BUDCE_S (600 s) ilə məhdudlaşır — video-yeniden-ə qalır", async () => {
+  const s = server({ donmus: true });
+  const { r, logs, konteyner } = await gonder(s, { dur: 90, mb: 61.4, env: { VIDEO_IG_RETRY_MS: "60000" } });
+  assert.equal(r.ok, false);
+  assert.match(r.error, /^yükləmə \(2 cəhd\): HTTP 400 .*ProcessingFailedError.*; konteyner: IN_PROGRESS$/);
+  assert.equal(konteyner, 2, "330 s-də ikinci konteyner, 720 s-də büdcə bitib");
+  assert.ok(s.t <= 15 * 60000, `iş ${s.t / 1000} s`);
+  assert.ok(logs.some(l => /VIDEO_IG_BUDCE_S 600\) — bu işdə yeni konteyner yoxdur/.test(l)), logs.join("\n"));
+  assert.ok(!s.calls.some(c => /media_publish$/.test(c.url)), "hazır olmayan konteyner dərc olunmur");
+});
+
+test("ig yükləmə: server bir bayt da almayıbsa emal gözlənmir", async () => {
+  const s = server({ alinan: 0, k: 0.5 });
+  const { r, logs, konteyner } = await gonder(s, { dur: 30, mb: 5, env: { VIDEO_IG_CEHD: "2", VIDEO_IG_RETRY_MS: "0" } });
+  assert.equal(konteyner, 2, logs.join("\n"));
+  assert.ok(!s.calls.some(c => /fields=status_code,status&/.test(c.url) && c.url.includes("/555?")), "boş konteynerin emalı gözlənmədi");
+  assert.equal(r.ok, true);
+});

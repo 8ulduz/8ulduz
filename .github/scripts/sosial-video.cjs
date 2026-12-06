@@ -1084,15 +1084,17 @@ const json = r => (r?.json ? r.json().catch(() => ({})) : {});
 
 // Hər şəbəkə: { name, prepare(f, log), post(x, video, f, log) → { ok, id } | { skip } }. Açar yoxdursa siyahı boşdur.
 const FB_REELS_MAX_S = 90;   // Facebook Reels API: 3–90 s
-function networks(env = process.env) {
+// gozle/indi — Instagram yükləməsinin saatı (testdə dondurulur: real ölçülü videoların dəqiqələrlə emalı saniyədə yoxlanır).
+function networks(env = process.env, { gozle = wait, indi = Date.now } = {}) {
   const list = [];
   if (!env.FB_PAGE_ID || !env.FB_PAGE_TOKEN) return list;
   const ver = env.FB_GRAPH_VERSION || "v27.0", root = `https://graph.facebook.com/${ver}/`, page = encodeURIComponent(env.FB_PAGE_ID);
   const form = (f, u, body, token, ms = 30000) => f(u, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ ...body, access_token: token }).toString(), signal: AbortSignal.timeout(ms) });
-  // Fayl Meta-nın yükləmə serverinə birbaşa gedir (ictimai ünvan lazım deyil): bir hissədə, offset 0.
-  const upload = (f, url, token, video) => f(url, { method: "POST", signal: AbortSignal.timeout(180000), body: video,
-    headers: { authorization: `OAuth ${token}`, offset: "0", file_size: String(video.length), "content-type": "application/octet-stream" } });
+  // Fayl Meta-nın yükləmə serverinə birbaşa gedir (ictimai ünvan lazım deyil): offset-dən sona qədər bir sorğuda (adətən offset 0;
+  // Instagram yarımçıq qalan yükləməni eyni konteynerdə serverin aldığı baytdan davam etdirir).
+  const upload = (f, url, token, video, offset = 0) => f(url, { method: "POST", signal: AbortSignal.timeout(180000), body: offset ? video.subarray(offset) : video,
+    headers: { authorization: `OAuth ${token}`, offset: String(offset), file_size: String(video.length), "content-type": "application/octet-stream" } });
   // Sorğu alınmasa (S.fbAcarSorgu: şəbəkə və ya Graph xətası) Facebook bu dövrədə ötürülür, ::warning:: ilə (koordinator, 2026-12-06).
   const pageToken = async (f, log, self) => {
     const r = await S.fbAcarSorgu(f, `${root}${page}?fields=access_token,instagram_business_account&access_token=${encodeURIComponent(env.FB_PAGE_TOKEN)}`);
@@ -1185,40 +1187,65 @@ function networks(env = process.env) {
       // Kvotanın son IG_KVOTA_PAY (10) yeri şəkilli postlara (social.cjs, 2 saatdan bir) qalır: video onları sıxışdırmasın.
       const kvota = Number(lim?.config?.quota_total) || 100, pay = kohne(env) ? 0 : num(env.IG_KVOTA_PAY, 10);
       if (lim?.quota_usage != null && Number(lim.quota_usage) >= kvota - pay) return { skip: `24 saatlıq hədd dolub: ${lim.quota_usage}/${kvota}${pay ? ` (son ${pay} yer şəkilli postlarındır)` : ""}` };
-      // rupload «ProcessingFailedError» (retriable: false) — 2026-11-26 ölçüsü, 25–26 noyabrın 39 cəhdi: fayldan asılı deyil. Hər rədd
-      // faylın ölçüsündən asılı olmayaraq (4,7–46 MB) yükləmə sorğusundan ~30 s sonra gəlir (serverin öz vaxt həddi); eyni fayl yeni
-      // konteynerlə 60 s sonra 22 dəfədən 13-ündə keçdi, iki cəhdlə 9 video (23%) getmədi. Ona görə VIDEO_IG_CEHD (4) cəhd, hər dəfə yeni
-      // konteyner, aralar VIDEO_IG_RETRY_MS × 1; 1,5; 2 (cəmi 4,5 dəq). Təkrardan əvvəl köhnə konteynerin statusu yoxlanır: server vaxt
-      // həddindən sonra emalı bitiribsə (FINISHED) yenidən yüklənmir. Yüklənməmiş konteyner dərc olunmur.
-      const cehd = Math.max(1, Math.floor(num(env.VIDEO_IG_CEHD, 4)));
-      let init, up, upj, hazir = false;
-      for (let t = 0; t < cehd; t++) {
+      // rupload «ProcessingFailedError» (retriable: false). Yükləmə sorğusu faylı alıb emalı ~30 s gözləyir; emal o vaxtda bitməsə 400
+      // qaytarır, amma konteyner emalı davam etdirir (IN_PROGRESS). 2026-12-06 ölçüsü (iki günün 43 videosu, koordinator «B»): 30 s-dən
+      // qısa və 10 MB-dan kiçik videolar ilk cəhddə keçirdi; 60 s-dən uzunların heç biri ilk cəhddə keçmədi. Rədddən 60–90 s sonra
+      // 8 dəfə köhnə konteyner hazır (FINISHED) çıxdı — hamısı ≤ 57 s video; 60 s-dən uzunlar (dovşan 90 s/61,4 MB, 166 s/56,3 MB,
+      // 87,5 s/22,9 MB) 60–120 s-də hələ IN_PROGRESS idi, köhnə kod onu atıb yeni konteynerlə emala sıfırdan başlayırdı — 4 cəhdin dördü
+      // də eyni yerdə düşürdü. İndi rədd olunan konteyner atılmır: (1) server faylın hamısını almayıbsa (video_status.uploading_phase.
+      // bytes_transferred) qalan baytlar eyni konteynerə offset-dən göndərilir; (2) emalı gözlənilir — ən çox VIDEO_IG_WAIT_S, susqunluqda
+      // 300 s və ya videonun 3 qatı (166 s → 498 s). Yeni konteyner yalnız köhnə ERROR/EXPIRED olanda və ya gözləmə bitəndə, ən çox
+      // VIDEO_IG_CEHD (4) cəhd, aralar VIDEO_IG_RETRY_MS × 1; 1,5; 2 və ilk yükləmədən VIDEO_IG_BUDCE_S (600) s-dən sonra yeni cəhd yoxdur
+      // (video-yeniden 15 dəq sonra). Yüklənməmiş konteyner dərc olunmur.
+      // Emal (qısa video adətən 20–60 s): status VIDEO_IG_POLL_MS (5 000) ms-dən bir soruşulur. 2026-11-30 ölçüsü (104 video): 15 s-lik
+      // addımla hazır video ortalama ~7 s gözləyirdi; 5 s ilə ~2,5 s.
+      const cehd = Math.max(1, Math.floor(num(env.VIDEO_IG_CEHD, 4))), dur = Number(x.duration) || 0;
+      const emalS = num(env.VIDEO_IG_WAIT_S, Math.max(300, Math.ceil(3 * dur))), igPoll = num(env.VIDEO_IG_POLL_MS, num(env.VIDEO_POLL_MS, 5000));
+      const budce = num(env.VIDEO_IG_BUDCE_S, 600) * 1000, bas = indi(), xetaOf = (up, upj) => `HTTP ${up.status} ${JSON.stringify(upj?.error || upj).slice(0, 200)}`;
+      // Emal: FINISHED → { ok }; ERROR/EXPIRED → { xeta }; vaxt bitdi → { vaxt: son status }.
+      const emal = async id => {
+        let st = "";
+        for (let i = 0, n = Math.ceil(emalS * 1000 / Math.max(1, igPoll)); i < n; i++) {
+          await gozle(igPoll);
+          const s = await get(`${root}${id}?fields=status_code,status&${q}`);
+          st = s?.status_code || "";
+          if (st === "FINISHED") return { ok: true };
+          if (st === "ERROR" || st === "EXPIRED") return { xeta: `${st} ${String(s?.status || "").slice(0, 200)}` };
+        }
+        return { vaxt: st || "?" };
+      };
+      let init, son = "", t = 0, hazir = false;
+      for (; t < cehd; t++) {
         if (t) {
-          await wait(num(env.VIDEO_IG_RETRY_MS, 60000) * (t + 1) / 2);
-          const xeta = `HTTP ${up.status} ${JSON.stringify(upj?.error || upj).slice(0, 200)}`;
-          const kohne = (await get(`${root}${encodeURIComponent(init.id)}?fields=status_code&${q}`))?.status_code || "?";
-          if (kohne === "FINISHED") { log(`instagram: yükləmə cavabı xəta idi (${xeta}), amma konteyner hazırdır — yenidən yüklənmir`); hazir = true; break; }
-          log(`instagram: yükləmə alınmadı (${xeta}; konteyner: ${kohne}) — yeni konteynerlə təkrar (${t + 1}/${cehd})`);
+          if (indi() - bas >= budce) { log(`instagram: ${Math.round((indi() - bas) / 1000)} s keçdi (VIDEO_IG_BUDCE_S ${budce / 1000}) — bu işdə yeni konteyner yoxdur`); break; }
+          await gozle(num(env.VIDEO_IG_RETRY_MS, 60000) * (t + 1) / 2);
+          log(`instagram: yükləmə alınmadı (${son}) — yeni konteynerlə təkrar (${t + 1}/${cehd})`);
         }
         init = await form(f, `${root}${encodeURIComponent(this.ig)}/media`, { media_type: "REELS", upload_type: "resumable", caption: igText(x),
           thumb_offset: String(Math.round((x.cover_s || 1.5) * 1000)) }, this.token).then(json);
         if (!init?.id) return { ok: false, error: `konteyner: ${JSON.stringify(init?.error || init).slice(0, 300)}` };
-        up = await upload(f, init.uri || `https://rupload.facebook.com/ig-api-upload/${ver}/${init.id}`, this.token, video);
-        upj = await json(up);
-        if (up.ok && upj?.success !== false) break;
+        const id = encodeURIComponent(init.id), url = init.uri || `https://rupload.facebook.com/ig-api-upload/${ver}/${init.id}`;
+        let up = await upload(f, url, this.token, video), upj = await json(up);
+        const alindi = () => up.ok && upj?.success !== false;
+        // Server faylın hamısını almayıbsa qalanı eyni konteynerə (ən çox 2 dəfə). video_status ayrıca soruşulur: sahə tanınmasa
+        // status_code sorğusu pozulmasın.
+        let b = NaN;
+        for (let k = 0; k < 2 && !alindi(); k++) {
+          b = Number((await get(`${root}${id}?fields=video_status&${q}`))?.video_status?.uploading_phase?.bytes_transferred);
+          if (!(b > 0 && b < video.length)) break;
+          log(`instagram: server faylın ${b}/${video.length} baytını alıb (${xetaOf(up, upj)}) — qalanı eyni konteynerə`);
+          up = await upload(f, url, this.token, video, b); upj = await json(up);
+        }
+        const ok = alindi();
+        // Server bir bayt da almayıbsa (məs. açar xətası) emal gözlənmir.
+        if (!ok && b === 0) { son = `${xetaOf(up, upj)}; server faylı almayıb`; continue; }
+        if (!ok) log(`instagram: yükləmə cavabı xəta idi (${xetaOf(up, upj)}) — konteynerin emalı gözlənilir (ən çox ${emalS} s)`);
+        const e = await emal(id);
+        if (e.ok) { if (!ok) log("instagram: yükləmə cavabı xəta idi, amma konteyner hazırdır — yenidən yüklənmir"); hazir = true; break; }
+        if (ok) return { ok: false, error: e.xeta ? `emal: ${e.xeta}` : `emal ${emalS} s-də bitmədi (${e.vaxt})` };
+        son = `${xetaOf(up, upj)}; konteyner: ${e.xeta || e.vaxt}`;
       }
-      if (!hazir && (!up.ok || upj?.success === false)) return { ok: false, error: `yükləmə (${cehd} cəhd): HTTP ${up.status} ${JSON.stringify(upj?.error || upj).slice(0, 300)}` };
-      // Emal (qısa video adətən 20–60 s): status VIDEO_IG_POLL_MS (5 000) ms-dən bir soruşulur, ən çox VIDEO_IG_WAIT_S (300) s. 2026-11-30
-      // ölçüsü (104 video): 15 s-lik addımla hazır video ortalama ~7 s gözləyirdi; 5 s ilə ~2,5 s. Bir video üçün ən çox 60 sorğu.
-      let st = "";
-      const igPoll = num(env.VIDEO_IG_POLL_MS, num(env.VIDEO_POLL_MS, 5000));
-      for (let i = 0, n = Math.ceil(num(env.VIDEO_IG_WAIT_S, 300) * 1000 / Math.max(1, igPoll)); i < n && st !== "FINISHED"; i++) {
-        await wait(igPoll);
-        const s = await get(`${root}${encodeURIComponent(init.id)}?fields=status_code,status&${q}`);
-        st = s?.status_code || "";
-        if (st === "ERROR" || st === "EXPIRED") return { ok: false, error: `emal: ${st} ${String(s?.status || "").slice(0, 200)}` };
-      }
-      if (st !== "FINISHED") return { ok: false, error: `emal ${num(env.VIDEO_IG_WAIT_S, 300)} s-də bitmədi (${st || "?"})` };
+      if (!hazir) return { ok: false, error: `yükləmə (${t} cəhd): ${son}` };
       // Dərcdən dərhal əvvəl hesabın öz siyahısı bir də (emal vaxtında başqa iş eyni videonu dərc edə bilərdi). Dərc olunmayan konteyner
       // 24 saatda özü silinir.
       const tk = await tekrar();
@@ -1817,7 +1844,7 @@ const xeberOxu = dir => { try { return JSON.parse(fs.readFileSync(path.join(dir,
 // res.tekrarla-dadır: «Paylaş» onu tekrarPlanla ilə video-yeniden.yml-ə verir, o, 15 dəqiqə sonra yalnız həmin şəbəkəyə yenidən cəhd edir
 // (tekrar: { nets, pt, cehd }; ən çox 2 dəfə — koordinator, 2026-12-03). Təkrarda eyni video iki dəfə getmir: vəziyyətdə şəbəkənin yazısı varsa (state[şəbəkə][id]) ötürülür,
 // platformanın öz siyahısı (platformaTekrar) yükləmədən və dərcdən əvvəl yoxlanır — ilk cəhd əslində dərc olunubsa, orada görünür.
-async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: f = globalThis.fetch, log = console.log, blokOxu = VB.oxu, tekrar: tc = null }) {
+async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: f = globalThis.fetch, log = console.log, blokOxu = VB.oxu, tekrar: tc = null, igSaat = {} }) {
   // İşin saatı: now + keçən vaxt (canlıda now ≈ Date.now(), deməli real saat; testdə verilən now — 2026-12-06: hava-tekrar testi real
   // saatı oxuyan dərcdən əvvəlki yoxlama ucbatından 03.12 16:47 UTC-dən sonra düşürdü).
   const t0 = Date.now(), saat = () => now + (Date.now() - t0);
@@ -1837,7 +1864,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   const video = fs.readFileSync(path.join(dir, "video.mp4"));
   // Mənbənin videosu və ya şəkilləri montajda işlənibsə (video.json menbeVideo, sekil) mətndə «Görüntü: <mənbə>»; işlənməyibsə bank kliplərinin krediti qalır.
   const gorunen = meta.menbeVideo || meta.sekil ? { goruntu: [{ p: "Mənbə" }], goruntuMenbe: meta.goruntu } : {};
-  const nets = networks(env).filter(n => !tc || tc.nets.includes(n.name)), t = Math.floor(now / 1000), res = { posted: [], failed: [] }, ids = {}, links = {};   // ids: şəbəkənin media nömrəsi (sınaq ölçüsü)
+  const nets = networks(env, igSaat).filter(n => !tc || tc.nets.includes(n.name)), t = Math.floor(now / 1000), res = { posted: [], failed: [] }, ids = {}, links = {};   // ids: şəbəkənin media nömrəsi (sınaq ölçüsü)
   const hide = s => [env.FB_PAGE_TOKEN, ...nets.map(n => n.token)].filter(k => k && k.length > 8).reduce((m, k) => m.split(k).join("***"), String(s?.message || s));
   // Şəbəkələr eyni anda (2026-11-30 ölçüsü, 104 video: Facebook ~37 s — yükləmə, emal, keçidli şərh — bitməmiş Instagram başlamırdı;
   // «Paylaş» median 89 s idi). Hər şəbəkə öz işini görür, nəticə siyahıya şəbəkələrin sırası ilə düşür. VIDEO_PAYLAS_PARALEL=0 — ardıcıl.
