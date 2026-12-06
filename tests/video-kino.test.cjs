@@ -4,7 +4,6 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs"), os = require("os"), path = require("path");
 const K = require("../.github/scripts/video-kino.cjs");
-const VS = require("../.github/scripts/video-ssenari.cjs");
 const VB = require("../.github/scripts/video-blok.cjs");
 const N = require("../.github/scripts/paylasim-nezaret.cjs");
 const VX = require("../.github/scripts/video-xeber.cjs");
@@ -168,48 +167,45 @@ test("kino: the scene is whole — speech cut mid-sentence at the file's end is 
 });
 
 // Gemini-nin cavabı (saxta) → metnYaz.
-// Altyazının məna redaktoru (VY.tercumeMena) da eyni saxta Gemini-dən soruşur: mena(prompt, n) → cavab; yoxdursa hər sətir düzgündür.
-const menaOk = n => ({ basliq: { ok: true, sebeb: "" }, setirler: Array.from({ length: n }, (_, i) => ({ n: i + 1, ok: true, sebeb: "" })) });
 // Mətn kadr cümlələrindən qurulur: j.text verilibsə hər cümləsi 1-ci kadrda görünən cümlə kimi gəlir (j.kadr_cumleleri onu əvəz edir).
 const kadrCumle = t => String(t).split(/(?<=[.!?…])\s+/u).filter(Boolean).map(c => ({ c, kadr: [1] }));
 // Kadr yoxlayıcısı (kadrYoxla) da buradan cavab alır: kadr(iddia, n) → ok (true/false) və ya null (cavab yoxdur); yoxdursa hər iddia ok.
 const iddialar = s => [...s.matchAll(/^\[(\d+)\] [^«\n]*«(.*)»$/gm)].map(m => ({ n: Number(m[1]), c: m[2] }));
-const cavab = (j = {}, mena = null, kadr = null) => async p => {
+const cavab = (j = {}, kadr = null) => async p => {
   const s = typeof p === "string" ? p : Array.isArray(p) ? String(p[0]?.text || "") : "";
   if (s.includes("kadr yoxlayıcısısan")) {
     const idd = iddialar(s);
     if (kadr && idd.some(x => kadr(x.c, x.n) === null)) return null;
     return JSON.stringify({ iddialar: idd.map(x => ({ n: x.n, ok: kadr ? kadr(x.c, x.n) === true : true, sebeb: "kadrda dayanırlar" })) });
   }
-  if (s.includes("tərcümə redaktorusan") || s.includes("tərcüməçisisən")) { const n = (s.match(/^\[\d+\] orijinal:/gm) || []).length; return JSON.stringify(mena ? mena(s, n) : menaOk(n)); }
   const { text = "Kolxoz sədri qonaqlarla zarafatlaşır və onları çaya dəvət edir.", ...q } = j;
   return JSON.stringify({ uygun: true, siyasi: false, muharibe: false, yumor: true, butov: true, sebeb: "",
   basliq: "«Ulduz» filmində kolxoz sədri qonaqlarla zarafatlaşır", kadr_cumleleri: kadrCumle(text),
-  altyazi: [{ n: 1, az: "Salam, ay qonaqlar!" }, { n: 2, az: "Buyurun, çaya buyurun." }], etiket: ["kino"], qan: false, cilpaq: false, usaq: false, usaq_zorakiliq: false, yayim: true, ...q });
+  etiket: ["kino"], qan: false, cilpaq: false, usaq: false, usaq_zorakiliq: false, yayim: true, ...q });
 };
 const SEG = [{ b: 0.5, s: 3, m: "salam ay qonaqlar" }, { b: 4, s: 8, m: "buyurun çay için" }];
 const C = { metn: "filmin 24-cü dəqiqəsi; seçimin səbəbi: qonaq söhbəti" };
 const yaz = (j, o = {}) => K.metnYaz(C, ULDUZ, o.seg || SEG, [Buffer.from("jpg")], { env: { GEMINI_API_KEY: "x" }, policy, log: () => {}, kat: KAT, gemini: cavab(j) });
 
-test("kino: a clean scene → title, text, Azerbaijani subtitles timed to the speech; the film-frame rule (yayim) does not apply", async () => {
-  const s = await yaz({});
+// Ekran altyazısı yoxdur (sahib, 2026-12-06: videolarda altyazı olmur) — kino da altyazı çəkmir.
+test("kino altyazı çəkmir: a clean scene → title and text only; Gemini is not asked for subtitles; the film-frame rule (yayim) does not apply", async () => {
+  const s = await yaz({ altyazi: [{ n: 1, az: "Salam, ay qonaqlar!" }] });
   assert.equal(s.yox, undefined, s.yox);
-  assert.equal(s.tercume.dil, "az");
-  assert.deepEqual(s.tercume.seqmentler, [{ b: 0.5, s: 3, az: "Salam, ay qonaqlar!" }, { b: 4, s: 8, az: "Buyurun, çaya buyurun." }]);
-  assert.equal(s.tercume.ehate, 1);
+  assert.deepEqual(Object.keys(s).sort(), ["etiket", "text", "title", "yumor"], "tercume və altyazisiz yoxdur");
   assert.equal(s.yumor, true);
+  const p = K.promptOf(C, ULDUZ, SEG, 1);
+  assert.match(p, /ekranda altyazı yoxdur/);
+  assert.doesNotMatch(p, /"altyazi"/, "altyazı soruşulmur");
+  assert.doesNotMatch(fs.readFileSync(path.join(__dirname, "../.github/scripts/video-kino.cjs"), "utf8"), /tercumeMena|tercumeYoxla|dinleOf|liteYox/, "altyazı yolları kinoda yoxdur");
 });
 
-test("kino: blood word, political or war scene, blood frame, half scene, missing subtitles — rejected", async () => {
+test("kino: blood word, political or war scene, blood frame, half scene — rejected", async () => {
   assert.match((await yaz({ text: "Səhnədə qanlı döyüş var. Film 1964-cü ildəndir." })).yox, /qan və ya meyit sözü/);
-  assert.match((await yaz({ altyazi: [{ n: 1, az: "Meyit burada idi." }, { n: 2, az: "Buyurun." }] })).yox, /altyazı 1: qan və ya meyit sözü/);
   assert.match((await yaz({ siyasi: true, sebeb: "partiya iclası" })).yox, /siyasi səhnə/);
   assert.match((await yaz({ muharibe: true })).yox, /müharibə və ya döyüş/);
   assert.match((await yaz({ qan: true })).yox, /kadr: kadrda ölüm anı, qan/);
   assert.match((await yaz({ butov: false })).yox, /yarımçıqdır/);
-  { const az = await yaz({ altyazi: [{ n: 1, az: "Salam." }] });   // əhatə azdır — səhnə atılmır, altyazısız gedir (sahib, 2026-12-06)
-    assert.equal(az.yox, undefined); assert.equal(az.tercume, null); assert.match(az.altyazisiz, /altyazı danışığın 38%-ni əhatə edir/); }
-  const kadrsiz = await yaz({ qan: undefined, cilpaq: undefined, usaq: undefined });
+  const kadrsiz = await yaz({ qan: undefined, cilpaq: undefined, usaq_zorakiliq: undefined });
   assert.match(kadrsiz.gec, /kadr sahələri yoxdur/, "kadr yoxlanmayıbsa klip getmir (bağlı qapı)");
   const cebis = await K.metnYaz(C, { ad: "Bizim Cəbiş müəllim", il: 1969, rejissor: ["R"] }, SEG, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy, log: () => {}, kat: KAT, gemini: cavab({ yumor: false }) });
   assert.match(cebis.yox, /yalnız yumorlu səhnə/);
@@ -230,7 +226,7 @@ test("kino: copies — Azerbaijani sound first (a Russian dub is remembered and 
   assert.deepEqual(K.nusxeler(F, {}, K.options({ KINO_MIN_H: "300" })).map(z => z.id), ["b".repeat(32), "111111", "333333", "a".repeat(32), "222222"], "hədd dəyişəndə 360p qayıdır, keyfiyyəti bilinəndən sonra bilinməyən, rusca sonda");
 });
 
-test("kino: hazirla — film site file (next copy when one fails or is dubbed in Russian), window, Gemini scene, exact cut, original sound with subtitles, credit", async () => {
+test("kino: hazirla — film site file (next copy when one fails or is dubbed in Russian), window, Gemini scene, exact cut, original sound without subtitles, credit", async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kino-"));
   try {
     const kat = { ...KAT, menbeler: [{ ad: "Yeddi oğul istərəm", il: 1970, fayllar: [{ sayt: "ok", id: "999999" }] },
@@ -272,7 +268,9 @@ test("kino: hazirla — film site file (next copy when one fails or is dubbed in
     assert.equal(x.orijinal_ses, true, "filmin öz səsi");
     assert.equal(x.tam, undefined, "sahibin seçimi deyil: YouTube-a yalnız ≤ 60 s");
     assert.equal(x.sahib, undefined);
-    assert.equal(x.tercume.seqmentler.length, 2);
+    assert.equal(x.tercume, undefined, "altyazı yoxdur");
+    assert.equal(x.yalniz_basliq, true);
+    assert.match(log.join("\n"), /2 danışıq hissəsi, səs az, altyazı yoxdur/);
     assert.equal(x.menbeVideo.url, "https://ok.ru/video/5810029988", "mənbə — saytın səhifəsi (imzalı fayl ünvanı yox)");
     // Montaj: istinad videoda iki sətir (film; rejissor və studiya), VIDEO_MENBE-dən asılı deyil; video.json-da növ.
     const p = VX.prepare(x, { footage: true, menbe: false });
@@ -361,8 +359,6 @@ test("kino: red line 2 — no studio name in the credit; an ordinary kino post p
   assert.equal(xarici({ kind: "kino", title: "Səhnə", summary: "Film: \"Ulduz\" (1964), rejissor Ağarza Quliyev, Azərbaycanfilm" }), true, "studiya adı qaydaya düşür — ona görə yazılmır");
   const s = await K.metnYaz(C, ULDUZ, SEG, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy: xarici, log: () => {}, kat: KAT, gemini: cavab({ text: pis }) });
   assert.match(s.yox, /mətn: xarici mənbə qaydasından keçmir \(«Klassik Azərbaycan kinosunun incisi\.»\)/);
-  const alt = await K.metnYaz(C, ULDUZ, SEG, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy: xarici, log: () => {}, kat: KAT, gemini: cavab({ altyazi: [{ n: 1, az: "Bakıya gedirəm." }, { n: 2, az: "Buyurun." }] }) });
-  assert.match(alt.yox, /altyazı 1: xarici mənbə qaydasından keçmir/);
   assert.equal((await K.metnYaz(C, ULDUZ, SEG, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy: xarici, log: () => {}, kat: KAT, gemini: cavab() })).yox, undefined, "adi səhnə keçir");
 });
 
@@ -455,16 +451,6 @@ test("kino: a typo like «tamaçılara» and an unknown word — even capitalise
   assert.match(K.yaziSehvi("", "Arşını gətir!", OQ), /^dil: «Arşını»/, "başqa filmdə istisna deyil");
 });
 
-test("kino: a subtitle line with one unknown word («Qızılərdən döndü, volqa da durmuşdu!») is not shown — the film goes without subtitles", async () => {
-  const seg = [{ b: 0.5, s: 3, m: "salam ay qonaqlar" }, { b: 4, s: 8, m: "qızılərdən döndü volqa da durmuşdu" }];
-  const logs = [];
-  const r = await K.metnYaz(C, ULDUZ, seg, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy, log: x => logs.push(x), kat: KAT,
-    gemini: cavab({ altyazi: [{ n: 1, az: "Salam, ay qonaqlar!" }, { n: 2, az: "Qızılərdən döndü, volqa da durmuşdu!" }] }) });
-  assert.equal(r.yox, undefined, logs.join("\n"));
-  assert.equal(r.tercume, null, "naməlum sözlü sətir ekrana çıxmır");
-  assert.match(r.altyazisiz, /Qızılərdən|volqa/, r.altyazisiz);
-});
-
 // Başlıqda feil (koordinator, 2026-12-06; real nümunələr — «O qızı tapın» və «Şir evdən getdi» başlıqları).
 test("kino: the title must end in a verb — «…müzakirə etməsi» is rejected, «…söhbət edir» passes", async () => {
   assert.match(K.basliqFeil("\"O qızı tapın\" filmində şahidlərin hadisəni müzakirə etməsi"), /başlıq feillə bitmir \(«etməsi»/);
@@ -475,6 +461,18 @@ test("kino: the title must end in a verb — «…müzakirə etməsi» is reject
     "«Ulduz» filmində qonaqlar gəldi", "«Ulduz» filmində qız qaçır", "«Ulduz» filmində qonaqlar evə gəlib"]) assert.equal(K.basliqFeil(t), "", t);
   const r = await yaz({ basliq: "\"Ulduz\" filmində kolxoz sədrinin qonaqlarla zarafatlaşması" });
   assert.match(r.yox, /^mətn: başlıq feillə bitmir/, "düzəlmədisə səhnə getmir");
+});
+
+// Başlıq ən çox 2 sətir (sahib, 2026-12-06): görüntülü blokun ölçülərindən birində (VX.LF, VX.wrap) 2 sətirə sığır — «…» ilə kəsilmir.
+test("kino: the title fits in at most 2 lines on screen (the footage block's own sizes); a longer one is rejected", async () => {
+  const VXL = VX.LF, uzun = "\"O qızı tapın\" filmində gənc qız və kişi gecə vaxtı küçədə dayanaraq ətrafdakı insanlarla söhbət edirlər";
+  const iki = t => [...VXL.sizes, ...VXL.ehtiyatSizes].some(z => VX.wrap(t, z, "black", VX.FOOT_W).length <= 2 && VX.wrap(t, z, "black", VX.FOOT_W).length * z <= VXL.headMaxH);
+  assert.equal(iki(uzun), false, "nümunə həqiqətən 2 sətirə sığmır");
+  assert.match(K.basliqSetir(uzun), /başlıq ekranda 2 sətirə sığmır \(\d+ simvol\)/);
+  for (const t of ["«Arşın mal alan» filmində iki dost söhbət edir", "\"Qaraca qız\" filmində qız və kişi söhbət edir"]) assert.equal(K.basliqSetir(t), "", t);
+  assert.match((await yaz({ basliq: uzun })).yox, /^mətn: başlıq ekranda 2 sətirə sığmır/);
+  assert.equal(K.basliqCumleden({ ad: "O qızı tapın" }, uzun.replace(/^.*filmində /, "")), "", "kadr cümləsindən qurulan başlıq da 2 sətir");
+  assert.match(K.promptOf(C, ULDUZ, SEG, 1), /"basliq": 25–55 simvol \(ekranda ən çox 2 sətir\)/);
 });
 
 // Qiymətləndirmə sözləri (koordinator, 2026-12-06; real nümunə — «O qızı tapın» mətni «…yumorlu dialoqla təsvir edirlər»).
@@ -504,7 +502,7 @@ test("kino: the share text is built only from sentences tied to a frame; «siqar
 const J4 = [Buffer.from("1"), Buffer.from("2"), Buffer.from("3"), Buffer.from("4"), Buffer.from("5")];
 const kadrYaz = (kc, kadr, basliq = "\"O qızı tapın\" filmində gənc qız plaşını çıxararaq danışır", logs = [], sorgu = []) =>
   K.metnYaz(C, { ad: "O qızı tapın", il: 1970, rejissor: ["Həsən Seyidbəyli"] }, SEG, J4, { env: { GEMINI_API_KEY: "x" }, policy, log: x => logs.push(x), kat: KAT,
-    gemini: async (p, ...r) => { if (String(p?.[0]?.text || "").includes("kadr yoxlayıcısısan")) sorgu.push(p); return cavab({ basliq, kadr_cumleleri: kc }, null, kadr)(p, ...r); } });
+    gemini: async (p, ...r) => { if (String(p?.[0]?.text || "").includes("kadr yoxlayıcısısan")) sorgu.push(p); return cavab({ basliq, kadr_cumleleri: kc }, kadr)(p, ...r); } });
 test("kino: the frame checker removes a sentence the frames do not show («…qaçırlar», «…söhbət edir» of far figures); the title is checked too", async () => {
   const logs = [], sorgu = [];
   const A = await kadrYaz([{ c: "Gənc qız və kişi gecə vaxtı küçədə dayanaraq söhbət edirlər.", kadr: [1, 2, 5] }, { c: "İnsanlar gecə vaxtı küçədə qaçırlar.", kadr: [3, 4] }],
@@ -520,7 +518,7 @@ test("kino: the frame checker removes a sentence the frames do not show («…qa
   assert.match(t, /Hərəkət feli \(qaçır, yeriyir, döyür, vurur, mübahisə edir, söhbət edir/);
   const B = await K.metnYaz(C, { ad: "Qaraca qız", il: 1966, rejissor: ["Şamil Mahmudbəyov", "Rüfət Şabanov"] }, SEG, J4, { env: { GEMINI_API_KEY: "x" }, policy, log: () => {}, kat: KAT,
     gemini: cavab({ basliq: "\"Qaraca qız\" filmində qız və kişi söhbət edir", kadr_cumleleri: [{ c: "Qız və kişi otaqda oturub danışır.", kadr: [1, 2, 3] },
-      { c: "İnsanlar ağaclıqda və çöldə dayanıb söhbət edir.", kadr: [4, 5] }] }, null, c => !/ağaclıqda/.test(c)) });
+      { c: "İnsanlar ağaclıqda və çöldə dayanıb söhbət edir.", kadr: [4, 5] }] }, c => !/ağaclıqda/.test(c)) });
   assert.equal(B.yox, undefined);
   assert.equal(B.text, "Qız və kişi otaqda oturub danışır.");
   // Başlıq təsdiqlənməsə (iş 47671690678: «…qadınlar həyətdə söhbət edir») təsdiqlənmiş cümlədən qurulur; belə cümlə yoxdursa səhnə getmir.
@@ -569,63 +567,8 @@ test("kino: metnYaz — text with a typo goes through the language loop; if it i
   assert.match(logs.join("\n"), /dil qapısı — şübhəli: .*tamaçılara/, "düzəliş dövrəsi işə düşdü");
   assert.match((await yaz({ text: "Kolxoz sədri qonaqları güldürür. Klassik komediyanın parodiyası." })).yox, /^mətn: janr sözü/);
 });
-
-// Səs tanıma xətası (real nümunələr: «Ata, heç gizli deməzsən ki?», «Qiyamətə qədər baş alırsan!»): altyazı məna redaktorundan keçir,
-// mənasız sətir bir dəfə yenidən yazılır; ikinci dəfə də mənasızdırsa altyazı göstərilmir — səhnə atılmır, altyazısız gedir (sahib, 2026-12-06).
-test("kino: a meaningless subtitle line is rewritten once; if it is still meaningless the scene goes without subtitles (no bad line is shown)", async () => {
-  const seg = [{ b: 0.5, s: 3, m: "ata heç gizli deməzsən ki" }, { b: 4, s: 8, m: "qiyamətə qədər baş alırsan" }];
-  const alt = [{ n: 1, az: "Ata, heç gizli deməzsən ki?" }, { n: 2, az: "Qiyamətə qədər baş alırsan!" }];
-  const pis = (s, n) => (s.includes("tərcüməçisisən") ? { setirler: [{ n: 1, az: "Ata, heç demirsən ki?" }, { n: 2, az: "Qiyamətə qədər baş alırsan!" }] }
-    : { basliq: { ok: true, sebeb: "" }, setirler: Array.from({ length: n }, (_, i) => ({ n: i + 1, ok: false, sebeb: "azərbaycanca mənasızdır" })) });
-  const logs = [];
-  const r = await K.metnYaz(C, ULDUZ, seg, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy, log: x => logs.push(x), kat: KAT, gemini: cavab({ altyazi: alt }, pis) });
-  assert.equal(r.yox, undefined, logs.join("\n"));
-  assert.equal(r.tercume, null, "yoxlamadan keçməyən altyazı ekrana çıxmır");
-  assert.match(r.altyazisiz, /^altyazı: tərcümə ikinci dəfə də yoxlamadan keçmədi/);
-  assert.match(logs.join("\n"), /kino: altyazısız — altyazı: tərcümə ikinci dəfə/);
-  assert.match(logs.join("\n"), /kino: tərcümə \(birinci yoxlama\): \[2\] «Qiyamətə qədər baş alırsan!» — azərbaycanca mənasızdır/);
-  // Yenidən yazılan sətir mənalıdırsa səhnə yeni sətirlə gedir; düzgün sətrə toxunulmur.
-  let bax = 0;
-  const duz = (s, n) => (s.includes("tərcüməçisisən") ? { setirler: [{ n: 2, az: "Qiyamətə qədər yaşayarsan!" }] }
-    : { basliq: { ok: true, sebeb: "" }, setirler: Array.from({ length: n }, (_, i) => ({ n: i + 1, ok: !(i === 1 && bax++ === 0), sebeb: "mənasızdır" })) });
-  const ok = await K.metnYaz(C, ULDUZ, seg, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy, log: () => {}, kat: KAT, gemini: cavab({ altyazi: alt }, duz) });
-  assert.equal(ok.yox, undefined, ok.yox);
-  assert.deepEqual(ok.tercume.seqmentler.map(x => x.az), ["Ata, heç gizli deməzsən ki?", "Qiyamətə qədər yaşayarsan!"]);
-});
-
-// Məna redaktoru ehtiyat flash-lite ilə işləmir (koordinator, 2026-12-06; real nümunə — «O qızı tapın»: «Qiymətini çaş-baş alırsan!»
-// flash-lite redaktordan keçdi): redaktor yalnız əsas modeldən soruşur; cavab yoxdursa bir də soruşur; yenə yoxdursa altyazı göstərilmir.
-test("kino: the subtitle meaning editor never uses flash-lite or Gemma; no answer twice → the film goes without subtitles", async () => {
-  const seg = [{ b: 0.5, s: 3, m: "salam ay qonaqlar" }, { b: 4, s: 8, m: "qiymətini çaş baş alırsan" }];
-  const alt = [{ n: 1, az: "Salam, ay qonaqlar!" }, { n: 2, az: "Qiymətini çaş-baş alırsan!" }];
-  const info = [], logs = [];
-  const r = await K.metnYaz(C, ULDUZ, seg, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x", KINO_MENA_GOZLE_MS: "0" }, policy, log: x => logs.push(x), kat: KAT,
-    gemini: async (p, k, f, lg, env, i) => (String(p).includes("tərcümə redaktorusan") ? (info.push(i), null) : cavab({ altyazi: alt })(p)) });
-  assert.equal(r.yox, undefined, logs.join("\n"));
-  assert.equal(r.gec, undefined, "film gözləmir, atılmır");
-  assert.equal(r.tercume, null, "yoxlanmamış sətir ekrana çıxmır");
-  assert.match(r.altyazisiz, /altyazının mənası yoxlanmadı/);
-  assert.deepEqual(info, [{ liteYox: true }, { liteYox: true }], "iki dəfə, hər dəfə lite-siz");
-  assert.match(logs.join("\n"), /əsas model cavab vermədi, yenidən soruşulur/);
-  // VS.gemini liteYox: əsas model 503 verirsə lite və Gemma soruşulmur — null.
-  VS._gemSifirla();   // başqa testin «işləməyən açar» qeydi bu prosesdə qalmasın
-  const urls = [];
-  const f = async (url, o = {}) => {
-    if (/models\?pageSize/.test(url)) return { ok: true, status: 200, json: async () => ({ models: ["gemini-9-flash", "gemini-9-flash-lite", "gemma-9-27b-it"]
-      .map(m => ({ name: `models/${m}`, supportedGenerationMethods: ["generateContent"] })) }) };
-    urls.push(url);
-    if (/lite|gemma/.test(url)) return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: "{\"ok\":true}" }] } }] }) };
-    return { ok: false, status: 503, json: async () => ({}) };
-  };
-  assert.equal(await VS.gemini("p", "kino-mena-test", f, () => {}, { VIDEO_GEMINI_WAIT_MS: "0" }, { liteYox: true }), null);
-  assert.ok(urls.length > 0 && urls.every(u => !/lite|gemma/.test(u)), urls.join("\n"));
-  assert.equal(await VS.gemini("p", "kino-mena-test", f, () => {}, { VIDEO_GEMINI_WAIT_MS: "0" }), "{\"ok\":true}", "başqa işlərdə ehtiyat əvvəlki kimi");
-});
-
-// Altyazısız qayda (sahib, 2026-12-06: «yazısız olduğu kimi verilsin»; «bu qayda əvvəlki qayda alınmayanların hamısına tətbiq olsun»):
-// altyazısı alınmayan film — səs tanıma dil qapısından keçmir və ya səs azərbaycanca deyil — atılmır, öz səsi ilə altyazısız gedir;
-// altyazı alınırsa altyazılı gedir. Jurnalda hər film üçün «altyazılı» və ya «altyazısız (səbəb)».
-async function kinoHazirla({ dil = "az", altyazi, nusxeler = [{ sayt: "ok", id: "5810029988" }], mena = null, vermir = "" }) {
+// Səs (sahib, 2026-12-06): azərbaycanca səsli nüsxə öndədir; yoxdursa (rus dublyajı) film öz səsi ilə gedir. Altyazı heç vaxt yoxdur.
+async function kinoHazirla({ dil = "az", nusxeler = [{ sayt: "ok", id: "5810029988" }], vermir = "" }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kino-y-"));
   try {
     const kat = { ...KAT, menbeler: [{ ad: "Ulduz", il: 1964, fayllar: nusxeler }] };
@@ -638,61 +581,33 @@ async function kinoHazirla({ dil = "az", altyazi, nusxeler = [{ sayt: "ok", id: 
       olc: f => ({ dur: f.endsWith(".mkv") ? 200 : 33.5 }),
       yaz: () => ({ audio: true, dil: typeof dil === "function" ? dil(son) : dil, dil_p: 0.97, soz: 30, hisseler: W }),
       sahneSec: (film, seg, bas, dur, o) => K.sahneSec(film, seg, bas, dur, { ...o, gemini: async () => JSON.stringify({ var: true, bas: 1, son: 3, sebeb: "qonaq" }) }),
-      sahneKes: (p, b, s, f) => { fs.writeFileSync(f, "mp4"); return ""; }, kadrlar: () => [Buffer.from("j")], dinleOf: () => null,
-      metnYaz: (c, film, seg, jpg, o) => K.metnYaz(c, film, seg, jpg, { ...o, gemini: cavab({ altyazi }, mena) }) } });
+      sahneKes: (p, b, s, f) => { fs.writeFileSync(f, "mp4"); return ""; }, kadrlar: () => [Buffer.from("j")],
+      metnYaz: (c, film, seg, jpg, o) => K.metnYaz(c, film, seg, jpg, { ...o, gemini: cavab() }) } });
     return { x, log: log.join("\n"), state };
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
-const YAXSI = [{ n: 1, az: "Salam, ay qonaqlar!" }, { n: 2, az: "Buyurun, çaya." }, { n: 3, az: "Sağ olun." }];
-
-test("kino altyazısız: speech that fails the language gate → the scene is NOT dropped, it goes without subtitles in its own sound", async () => {
-  // «için» dil qapısında türkcə sözdür; düzəliş (Gemini) alınmır — altyazı göstərilmir.
-  const { x, log } = await kinoHazirla({ altyazi: [{ n: 1, az: "Salam, ay qonaqlar!" }, { n: 2, az: "Buyurun, çay için." }, { n: 3, az: "Sağ olun." }] });
+test("kino altyazı çəkmir: Russian sound → the film goes in its own sound; an Azerbaijani copy is tried first", async () => {
+  const { x, log, state } = await kinoHazirla({ dil: "ru" });
   assert.ok(x, log);
-  assert.equal(x.tercume, undefined, "altyazı yandırılmır");
+  assert.equal(x.tercume, undefined);
   assert.equal(x.yalniz_basliq, true);
+  assert.equal(x.altyazisiz, undefined);
   assert.equal(x.orijinal_ses, true, "filmin öz səsi");
-  assert.match(x.altyazisiz, /altyazı dil qapısından keçmədi: .*için/);
-  assert.match(log, /altyazısız \(altyazı dil qapısından keçmədi/, "jurnalda «altyazısız (səbəb)»");
   assert.ok(x.text.endsWith(x.film_kredit), "paylaşım mətni istinadı daşıyır");
-  // Mənasız sətir ikinci dəfə də düzəlmir — yenə altyazısız, atılmır.
-  const pis = (s, n) => (s.includes("tərcüməçisisən") ? { setirler: [{ n: 2, az: "Buyurun, çaya." }] }
-    : { basliq: { ok: true, sebeb: "" }, setirler: Array.from({ length: n }, (_, i) => ({ n: i + 1, ok: i !== 1, sebeb: "mənasızdır" })) });
-  const m = await kinoHazirla({ altyazi: YAXSI, mena: pis });
-  assert.ok(m.x, m.log);
-  assert.equal(m.x.tercume, undefined);
-  assert.match(m.log, /altyazısız \(altyazı: tərcümə ikinci dəfə də yoxlamadan keçmədi/);
-});
-
-test("kino altyazısız: Russian sound → no subtitles, the film goes in its own sound; an Azerbaijani copy is tried first", async () => {
-  const { x, log, state } = await kinoHazirla({ dil: "ru", altyazi: YAXSI });
-  assert.ok(x, log);
-  assert.equal(x.tercume, undefined, "rus səsinə altyazı yandırılmır");
-  assert.equal(x.yalniz_basliq, true);
-  assert.equal(x.altyazisiz, "səs rusca (0.97)");
-  assert.match(log, /ok\/5810029988 — səs rusca \(0\.97\), azərbaycanca nüsxə yoxdur — altyazısız, öz səsi ilə/);
-  assert.match(log, /altyazısız \(səs rusca \(0\.97\)\)/);
+  assert.match(log, /ok\/5810029988 — səs rusca \(0\.97\), azərbaycanca nüsxə yoxdur — öz səsi ilə/);
+  assert.match(log, /səs rusca \(0\.97\), altyazı yoxdur/);
   assert.equal(state.kd["ok:5810029988"].dil, "ru");
-  // İki nüsxə: birincisi rusca, ikincisi azərbaycanca — azərbaycanca nüsxə altyazılı gedir.
-  const iki = await kinoHazirla({ dil: id => (id === "111111" ? "ru" : "az"), altyazi: YAXSI, nusxeler: [{ sayt: "ok", id: "111111" }, { sayt: "ok", id: "222222" }] });
+  // İki nüsxə: birincisi rusca, ikincisi azərbaycanca — azərbaycanca nüsxə gedir.
+  const iki = await kinoHazirla({ dil: id => (id === "111111" ? "ru" : "az"), nusxeler: [{ sayt: "ok", id: "111111" }, { sayt: "ok", id: "222222" }] });
   assert.ok(iki.x, iki.log);
   assert.match(iki.log, /ok\/111111 — səs rusca \(0\.97\); başqa nüsxə axtarılır/);
   assert.equal(iki.x.esli.sayt, "ok");
   assert.match(iki.x.sourceUrl, /222222/);
-  assert.ok(iki.x.tercume, "azərbaycanca nüsxə altyazılı");
-  // Real hal (iş 47662087123, «Şir evdən getdi»): birinci nüsxə rusca, ikincisi açılmır — rusca nüsxəyə qayıdılır, altyazısız gedir.
-  const sir = await kinoHazirla({ dil: "ru", altyazi: YAXSI, nusxeler: [{ sayt: "ok", id: "817215244828" }, { sayt: "ok", id: "817215310364" }], vermir: "817215310364" });
+  assert.match(iki.log, /səs az, altyazı yoxdur/);
+  // Real hal (iş 47662087123, «Şir evdən getdi»): birinci nüsxə rusca, ikincisi açılmır — rusca nüsxəyə qayıdılır, öz səsi ilə gedir.
+  const sir = await kinoHazirla({ dil: "ru", nusxeler: [{ sayt: "ok", id: "817215244828" }, { sayt: "ok", id: "817215310364" }], vermir: "817215310364" });
   assert.ok(sir.x, sir.log);
-  assert.match(sir.log, /817215244828 — səs rusca \(0\.97\); başqa nüsxə axtarılır\n.*817215310364 — fayl ünvanı alınmadı: HTTP \?\n.*817215244828 — səs rusca \(0\.97\), azərbaycanca nüsxə yoxdur — altyazısız/);
+  assert.match(sir.log, /817215244828 — səs rusca \(0\.97\); başqa nüsxə axtarılır\n.*817215310364 — fayl ünvanı alınmadı: HTTP \?\n.*817215244828 — səs rusca \(0\.97\), azərbaycanca nüsxə yoxdur — öz səsi ilə/);
   assert.match(sir.x.sourceUrl, /817215244828/);
   assert.equal(sir.x.tercume, undefined);
-});
-
-test("kino altyazılı: good Azerbaijani sound → subtitles burned in as before; the log says «altyazılı»", async () => {
-  const { x, log } = await kinoHazirla({ altyazi: YAXSI });
-  assert.ok(x, log);
-  assert.equal(x.altyazisiz, undefined);
-  assert.equal(x.yalniz_basliq, undefined);
-  assert.deepEqual(x.tercume.seqmentler.map(s => s.az), ["Salam, ay qonaqlar!", "Buyurun, çaya.", "Sağ olun."]);
-  assert.match(log, /altyazılı \(əhatə 100%\)/);
 });

@@ -112,12 +112,10 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
     if (h) { log(`video: Gemini cavabı keşdən (${Math.round((Date.now() / 1000 - h.t) / 60)} dəq əvvəlki eyni sorğu, ${h.model}) — kvotadan yemir`); info.model = h.model; info.kes = "hit"; sonCavab = { model: h.model, raw: h.raw }; return h.raw; }
   }
   const ms = await modelSiyahisi(key, f), listed = ms.flash;
-  // info.liteYox (koordinator, 2026-12-06 — kino altyazısının məna redaktoru): lite modellər və Gemma işlənmir; əsas model cavab verməsə
-  // null qayıdır (çağıran özü qərar verir — kino: şübhəli sətir ekrana çıxmır).
-  const order = [...new Set([env.GEMINI_MODEL, ...(listed.length ? listed : FALLBACK_MODELS)].filter(Boolean))].filter(m => !(info?.liteYox && /lite/.test(m))).slice(0, 6);
+  const order = [...new Set([env.GEMINI_MODEL, ...(listed.length ? listed : FALLBACK_MODELS)].filter(Boolean))].slice(0, 6);
   // Gemma — yalnız mətn sorğusu üçün son ehtiyat (FALLBACK_GEMMA-ya bax).
   const sekilli = Array.isArray(prompt) && prompt.some(p => p && (p.inline_data || p.inlineData));
-  const gemmaOrder = env.GEMINI_GEMMA === "0" || sekilli || info?.liteYox ? [] : (ms.gemma.length ? ms.gemma : FALLBACK_GEMMA);
+  const gemmaOrder = env.GEMINI_GEMMA === "0" || sekilli ? [] : (ms.gemma.length ? ms.gemma : FALLBACK_GEMMA);
   // Qeyri-vacib iş (gemini-say.cjs qeyriVacibAcar; koordinator, 2026-12-03): hər açar öz tutumu ilə — açar 1-in 80%-i, açar 2-nin 50%-i.
   // Seçilən açardan başqasına keçmir (429-da da): payı yalnız öz açarındandır.
   let qAcar = 0;

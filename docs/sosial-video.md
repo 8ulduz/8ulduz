@@ -689,9 +689,16 @@ Nüsxə şərtləri (koordinator, 2026-12-06):
   - uzunluq 20–176 s-dir, 30–90 s üstündür;
   - danışıq səhnənin sonunda cümlənin ortasında kəsilirsə klip getmir;
   - Gemini səhnəni yarımçıq sayırsa da getmir.
-- Səs filmin özünündür, Babək oxumur (`video_qrup.py`: `tur == "kino"`). Altyazı azərbaycancadır: Whisper-in hissələrini Gemini düzəldir, rusca danışığı tərcümə edir. Danışığın ≥ 90%-i altyazılı olmalıdır.
-- Mətnə və hər altyazı sətrinə eyni qaydalar tətbiq olunur: qan sözü, xarici mənbə qaydası (qırmızı xətt 2), müxalifət, qumar, media qaydası.
-- Kadrlar yoxlanır: qan, çılpaqlıq, azyaşlı (`VQ.kadrHokmu`). Film kadrı qaydası («yayim») bu növə aid deyil. Kadr yoxlanmayıbsa klip getmir.
+- Səs filmin özünündür, Babək oxumur (`video_qrup.py`: `tur == "kino"`). Ekran altyazısı yoxdur (sahib, 2026-12-06). Whisper-in yazısı yalnız səhnəni seçmək üçündür. Azərbaycanca səsli nüsxə öndədir; yoxdursa (rus dublyajı) film öz səsi ilə gedir.
+- Başlıq ekranda ən çox 2 sətirdir və feillə bitir. Başlıqda və mətndə janr və qiymətləndirmə sözü, lüğətdə olmayan söz olmur.
+- Başlığa və mətnə eyni qaydalar tətbiq olunur: qan sözü, xarici mənbə qaydası (qırmızı xətt 2), müxalifət, qumar, media qaydası.
+- Kadr yoxlayıcısı (ayrıca Gemini sorğusu) başlığı və mətnin hər cümləsini öz kadrları ilə yoxlayır:
+  - kadrda görünməyən cümlə silinir;
+  - başlıq təsdiqlənməsə, təsdiqlənmiş cümlədən qurulur;
+  - sorğu alınmasa, mətn getmir, yalnız başlıq və film istinadı qalır.
+- Kadrlar yoxlanır: qan, çılpaqlıq, uşağa zorakılıq (`VQ.kadrHokmu`). Kadr yoxlanmayıbsa klip getmir. Bu növə aid olmayan qaydalar:
+  - film kadrı qaydası («yayim»): növün özü filmdir;
+  - azyaşlı zərərçəkənin və ya şübhəlinin üzü («usaq», Media haqqında Qanun 15.1.5): bu qayda real hadisəyə aiddir, uşaq aktyorun filmdəki rolu real hadisə deyil.
 - Yad loqo və su nişanı yad örtük qapısı ilə örtülür (`ortukluSec`). Örtülməyən klip getmir.
 
 ### Tezlik, sıra və təkrar
