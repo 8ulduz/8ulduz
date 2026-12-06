@@ -233,7 +233,7 @@ class FakeBabek:
     kimi). say() Babek.say ilə eyni: (PCM, [(söz, başlanğıc s, müddət s)])."""
 
     sr = 1000
-    SLOW = {"-10%": 3, "-5%": 1}     # sürət azdırsa söz bir neçə dəfə uzun (yalnız ehtiyat sürətlərinin sınağı üçün)
+    SLOW = {"+0%": 3, "+5%": 1}     # sürət azdırsa söz bir neçə dəfə uzun (yalnız ehtiyat sürətlərinin sınağı üçün)
 
     def __init__(self, fail=False, scaled=False):
         self.texts, self.fail, self.calls, self.rate, self.scaled = [], fail, 0, vs.BABEK_RATE, scaled
@@ -318,12 +318,12 @@ class BabekTest(unittest.TestCase):
 
         slow = FakeBabek(scaled=True)
         _, _, p10 = vs.render_babek(SAY, slow, [False, False, True, False, False])
-        slow.rate = "-5%"
+        slow.rate = "+5%"
         _, _, p5 = vs.render_babek(SAY, slow, [False, False, True, False, False])
         self.assertLess(p5, p10)
         real_b, motor = vs.Babek, os.environ.pop("VIDEO_SES_MOTOR", None)
         try:
-            for max_s, want in ((None, "-10%"), ((p5 + p10) / 2 / 1000, "-5%")):
+            for max_s, want in ((None, "+0%"), ((p5 + p10) / 2 / 1000, "+5%")):
                 made = []
                 vs.Babek = lambda: made.append(FakeBabek(scaled=True)) or made[-1]
                 with tempfile.TemporaryDirectory() as d:
@@ -390,7 +390,10 @@ class BabekTest(unittest.TestCase):
 
     def test_babek_settings(self):
         self.assertEqual(vs.BABEK_VOICE, "az-AZ-BabekNeural", "saytın «Dinlə» səsi ilə eyni")
-        self.assertTrue(vs.BABEK_RATE.startswith("-"), "Edge-in öz sürəti tezdir (154 söz/dəq) — video yavaş oxuyur")
+        # Sahib, 2026-12-06: «babəkin oxunuşu sürəti artırılsın» (əvvəl −10%, 2026-11-25-dən). Ölçü yoxlaması (dil_oxu) eyni sürətlə oxuyur.
+        self.assertEqual(vs.BABEK_RATE, "+0%")
+        self.assertEqual(vs.BABEK_RATES, ("+0%", "+5%", "+10%"))
+        self.assertEqual(vs.dil_oxu.BABEK_RATE, vs.BABEK_RATE)
         src = (ROOT / ".github" / "workflows" / "sosial-video.yml").read_text(encoding="utf-8")
         self.assertIn('pip install -q "edge-tts>=7,<8"', src, "video işi edge-tts quraşdırır")
 

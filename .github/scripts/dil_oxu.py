@@ -35,6 +35,7 @@ import az_text  # noqa: E402
 
 UP, LO = az_text.UP, az_text.LO
 DINLE_MODEL = "large-v3-turbo"
+BABEK_RATE = "+0%"   # video səsi ilə eyni sürət (video_ses.BABEK_RATE; sahib, 2026-12-06: «babəkin oxunuşu sürəti artırılsın»)
 DINLE_SUA = 5
 # Söz «itib» sayılır: hərflərinin bu paydan azı eşidilənlə üst-üstə düşür (ölçü: dil-olcu işi, docs/sosial-video.md «Dil qapısı»).
 ITEN_PAY = 0.5
@@ -444,7 +445,7 @@ def _babek(text, sr=16000, tries=3):
         mp3 = os.path.join(d, "s.mp3")
         for attempt in range(tries):
             try:
-                asyncio.run(edge_tts.Communicate(text, "az-AZ-BabekNeural", rate="-10%").save(mp3))
+                asyncio.run(edge_tts.Communicate(text, "az-AZ-BabekNeural", rate=BABEK_RATE).save(mp3))
                 break
             except Exception:  # noqa: BLE001
                 if attempt == tries - 1:
