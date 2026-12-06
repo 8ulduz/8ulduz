@@ -287,7 +287,72 @@ const TERCUME_EHATE = 0.9, TERCUME_QUYRUQ_S = 1.5;
 // Danışıq faylın sonunda kəsiləndə seqmentin sonu faylın sonundan bir az kənara düşə bilər (kəsimdən sonra sürüşmə; Rachel: 0,1 s).
 const TERCUME_FAYL_ARTIQ_S = 0.5;
 // 3 dəqiqə qaydası (2026-12-06): tərcüməli klip də bütöv gedir — danışıq kəsilmir (köhnə tercumeKes çıxarılıb; klip ≤ SAHIB_MAX_S).
-const TERCUME_GOZLE = "xarici danışığın tərcüməsi: altyazı yoxdur (2026-12-06), diktorlu tərcümə yolu hələ hazır deyil — video hazırlanmır";
+// Diktorlu tərcümə (koordinator, 2026-12-06 — sahibin iki qaydası birlikdə: «altyazı ümumiyyətlə olmasın» və «Axıra qədər bütün tərcümə
+// verilməlidir»): tərcümənin hər seqmenti diktorla (voice — Babək, edge-tts, açarsız) danışığın öz anında oxunur, orijinal səs həmin
+// vaxt altda zəifləyir (duck). Seqmentin səsi öz pəncərəsinə (seqmentin başından növbətinin başına, sonuncuda klipin sonuna) sığmırsa
+// bir az sürətlənir — ən çox tempoMax; ondan da sığmırsa video hazırlanmır (mətn kəsilmir, rədd səbəbi jurnala). Ekranda yazı yoxdur.
+// Gecikmə (canlı yoxlama, Rachel, 2026-12-06: «Ona mer Məmdani deməliyəm…» 4,0 s, pəncərəsi 3,2 s): seqment növbətinin başından ən çox
+// gecikme qədər sonra bitə bilər, növbəti də ən çox bu qədər gec başlayır (dublajda diktor danışandan bir az geri qalır) — sürüşmə yığılmır.
+const DUBLAJ = { tempoMax: 1.25, duck: 0.22, ara: 0.05, gecikme: 0.5 };
+// segs — tercumeOxu seqmentləri (klip faylının vaxtı), spans — diktor faylındakı hissələr ([başlanğıc, son], nitqAraligi), bas/son —
+// göstərilən hissə (tl.klipBas, tl.klipSon: çıxışda klip 0-dan başlayır). → { plan: [{ at, a, b, tempo, son }] } və ya { xeta }.
+function dublajPlan(segs, spans, { bas = 0, son = Infinity, tempoMax = DUBLAJ.tempoMax, gecikme = DUBLAJ.gecikme } = {}) {
+  if (!Array.isArray(segs) || !segs.length) return { xeta: "tərcümə seqmenti yoxdur" };
+  if (!Array.isArray(spans) || spans.length !== segs.length) return { xeta: `diktorun hissələri tərcümə ilə uyğun deyil (${spans?.length ?? 0} / ${segs.length})` };
+  const plan = [], r = x => Math.round(x * 1000) / 1000;
+  let evvelSon = -Infinity;
+  for (let i = 0; i < segs.length; i++) {
+    const t = segs[i].b - bas;
+    if (t < -0.05 || segs[i].s - bas > son + TERCUME_FAYL_ARTIQ_S)
+      return { xeta: `tərcümənin ${i + 1}-ci seqmenti (${segs[i].b.toFixed(1)}–${segs[i].s.toFixed(1)} s) göstərilən hissədən (${bas.toFixed(1)}–${(bas + son).toFixed(1)} s) kənardadır — tərcümə axıradək verilə bilmir` };
+    const at = Math.max(0, t, evvelSon + DUBLAJ.ara);
+    const hedd = i + 1 < segs.length ? Math.min(son, segs[i + 1].b - bas + gecikme - DUBLAJ.ara) : son;
+    const pen = hedd - at, [a, b] = spans[i], d = b - a;
+    if (!(d > 0)) return { xeta: `diktorun ${i + 1}-ci hissəsi boşdur` };
+    const tempo = pen > 0 ? Math.max(1, d / pen) : Infinity;
+    if (tempo > tempoMax + 1e-9)
+      return { xeta: `diktorun ${i + 1}-ci seqmenti (${d.toFixed(1)} s) öz vaxtına (${Math.max(0, pen).toFixed(1)} s, ${gecikme} s gecikmə ilə) ${tempoMax}× sürətlə də sığmır — mətn kəsilmir, video hazırlanmır` };
+    evvelSon = at + d / tempo;
+    plan.push({ at: r(at), a: r(a), b: r(b), tempo: Math.round(tempo * 1000) / 1000, son: r(evvelSon) });
+  }
+  return { plan };
+}
+// Diktor faylındakı hissənin (video_ses.py «parts» — hissə sonrakı fasiləsi ilə) real danışığı: başdakı və sondakı sükut atılır (16 bit
+// PCM WAV; 10 ms pəncərələr, səviyyə −40 dBFS-dən yuxarı, sonda 80 ms quyruq). Canlı yoxlama (Rachel, 2026-12-06): fasilə ilə 2,2 s olan
+// «Niyə ərəb düşməniyik?» 1,6 s-lik pəncərəyə sığmırdı. Fayl oxunmasa hissələr olduğu kimi qalır.
+function nitqAraligi(file, spans, { esik = 0.01, quyruq = 0.08 } = {}) {
+  try {
+    const buf = fs.readFileSync(file);
+    if (buf.toString("latin1", 0, 4) !== "RIFF" || buf.toString("latin1", 8, 12) !== "WAVE") return spans;
+    let o = 12, sr = 0, ch = 1, bits = 16, data = null;
+    while (o + 8 <= buf.length) {
+      const id = buf.toString("latin1", o, o + 4), n = buf.readUInt32LE(o + 4);
+      if (id === "fmt ") { ch = buf.readUInt16LE(o + 10); sr = buf.readUInt32LE(o + 12); bits = buf.readUInt16LE(o + 22); }
+      if (id === "data") { data = [o + 8, Math.min(buf.length, o + 8 + n)]; break; }
+      o += 8 + n + (n % 2);
+    }
+    if (!data || !sr || bits !== 16) return spans;
+    const step = ch * 2, win = Math.max(1, Math.round(sr / 100)), total = Math.floor((data[1] - data[0]) / step);
+    const ucadir = k => { let s = 0; const e = Math.min(total, k + win); for (let i = k; i < e; i++) { const v = buf.readInt16LE(data[0] + i * step) / 32768; s += v * v; } return Math.sqrt(s / Math.max(1, e - k)) > esik; };
+    return spans.map(([a, b]) => {
+      const s0 = Math.max(0, Math.round(a * sr)), s1 = Math.min(total, Math.round(b * sr));
+      let i = s0, j = s1 - win;
+      while (i < s1 && !ucadir(i)) i += win;
+      while (j > i && !ucadir(j)) j -= win;
+      if (i >= s1) return [a, b];
+      return [Math.round(Math.max(a, i / sr - 0.02) * 1000) / 1000, Math.round(Math.min(b, (j + win) / sr + quyruq) * 1000) / 1000];
+    });
+  } catch { return spans; }
+}
+// Diktorun səs zənciri (ffmpegArgs): orijinal səs (oa) seqmentlərin vaxtında zəifləyir, hər seqment öz yerinə (adelay) və tempi ilə qoyulur.
+function dublajAudio(di, plan, D) {
+  const n = plan.length, en = plan.map(q => `between(t,${q.at.toFixed(3)},${q.son.toFixed(3)})`).join("+");
+  let f = `[oa]volume=${DUBLAJ.duck}:enable='${en}'[od];[${di}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11,asplit=${n}${plan.map((_, i) => `[d${i}]`).join("")}`;
+  plan.forEach((q, i) => {
+    f += `;[d${i}]atrim=${q.a.toFixed(3)}:${q.b.toFixed(3)},asetpts=PTS-STARTPTS${q.tempo > 1 ? `,atempo=${q.tempo.toFixed(3)}` : ""},adelay=${Math.round(q.at * 1000)}:all=1[e${i}]`;
+  });
+  return `${f};[od]${plan.map((_, i) => `[e${i}]`).join("")}amix=inputs=${n + 1}:duration=first:normalize=0,alimiter=limit=0.95,atrim=0:${D},aresample=48000[a]`;
+}
 function tercumeOxu(t) {
   const seq = (Array.isArray(t?.seqmentler) ? t.seqmentler : [])
     .map(x => ({ b: Number(x?.b), s: Number(x?.s), az: clean(x?.az) }))
@@ -1127,7 +1192,7 @@ function klipSesAraligi(tl) {
   const ku = Number(tl?.voiceCut?.keepUntil), ks = Number(tl?.klipSon);
   return Number.isFinite(ku) && Number.isFinite(ks) && ks - ku >= 1.5 ? [Math.round(ku * 100) / 100, Math.round(ks * 100) / 100] : null;
 }
-function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = null, p = null, origAudio = "", ortuk = null, uz = null, klipSes = "" }) {
+function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = null, p = null, origAudio = "", ortuk = null, uz = null, klipSes = "", dublaj = null }) {
   const D = tl.duration.toFixed(2);
   // Yad örtük (video-ortuk.cjs, sahib 2026-11-29): mənbə klipində kəsmə yeri örtükdən yayınır, qalan loqo/su nişanı delogo ilə silinir,
   // bizim blokun altına düşən zolaq qeyri-şəffaf fonla örtülür.
@@ -1184,7 +1249,9 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
     const sonme = tl.sonme > 0 && tl.klipSon > 0 ? `,afade=t=out:st=${Math.max(0, tl.klipSon - tl.sonme).toFixed(2)}:d=${tl.sonme.toFixed(2)}`
       : sesSon > 0 && tl.sonme == null ? `,aresample=48000,atrim=0:${sesSon.toFixed(2)},areverse,afade=t=in:st=0:d=${SES_SONME_S},areverse` : "";   // loudnorm 192 kHz verir: areverse 48 kHz-də yaddaşı 4 dəfə az tutur
     const giris = tl.giris > 0 ? `,afade=t=in:st=0:d=${tl.giris.toFixed(2)}` : "";
-    audio = `[${ai}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11${giris}${sonme},apad,atrim=0:${D},aresample=48000[a]`;
+    audio = `[${ai}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11${giris}${sonme},apad,atrim=0:${D},aresample=48000[${dublaj ? "oa" : "a"}]`;
+    // Diktorlu tərcümə (dublajPlan): diktorun faylı ayrıca giriş, orijinal səs onun altında zəifləyir.
+    if (dublaj) { args.push("-i", dublaj.file); audio += `;${dublajAudio(ai + 1, dublaj.plan, D)}`; }
   } else {
     args.push("-f", "lavfi", "-t", D, "-i", "anullsrc=channel_layout=stereo:sample_rate=48000");
     audio = `[${ai}:a]aformat=sample_fmts=fltp:channel_layouts=stereo[a]`;
@@ -1437,23 +1504,20 @@ async function render(a, out, opt = {}) {
     if (butov && sonDanisiq > mv.dur + TERCUME_FAYL_ARTIQ_S) throw qapiXeta(`danışıq ${sonDanisiq.toFixed(1)} s-ə qədərdir, fayl ${mv.dur.toFixed(1)} s — tərcümənin vaxtları faylla uyğun deyil, video hazırlanmır`);
     if (butov && sonDanisiq > (p.klip_s || 0) + 0.1) log(`video: danışıq faylın sonunda kəsilir (${sonDanisiq.toFixed(1)} s, fayl ${mv.dur.toFixed(1)} s) — fayl bütöv göstərilir, faylda olan bütün danışıq tərcümə ilə`);
   }
-  // Altyazı yoxdur (sahib, 2026-12-06): tərcümə ekranda yazı ilə verilə bilməz, diktorlu tərcümə yolu (ayrıca PR) hazır olana qədər
-  // orijinal səsli tərcümə klipi götürülmür — tərcüməsiz xarici danışıq paylaşıma getmir (sahib, 2026-12-01: «Axıra qədər bütün tərcümə»).
-  if (tc && p.klip_s > 0 && process.env.VIDEO_TERCUME !== "0") throw qapiXeta(TERCUME_GOZLE);
+  // Altyazı yoxdur (sahib, 2026-12-06): tərcümə diktorla oxunur (DUBLAJ, dublajPlan) — orijinal səs altda, ekranda yazı yoxdur.
   if (tc && p.klip_s > 0) {
-    const parca = tercumeParcala(tc.seqmentler);
-    p.chunks = parca.map(x => x.az); p.say = [...p.chunks, p.say.at(-1)]; p.davam = p.say.map(() => false);
-    p.tercumeVaxt = parca.map(x => [x.b, x.s]); p.klip_bas = 0;
+    p.chunks = []; p.say = [p.say.at(-1)]; p.davam = [false]; p.klip_bas = 0;
+    p.dublaj = tc.seqmentler;
     a = { ...a, orijinal_ses: true, ses: false };
     delete a.yalniz_basliq;
-    log(`video: tərcümə (${tc.dil || "?"}) — ${tc.seqmentler.length} seqment → ${parca.length} altyazı, əhatə ${Math.round(tc.ehate * 100)}%, danışıq ${tc.seqmentler[0].b.toFixed(1)}–${tc.seqmentler.at(-1).s.toFixed(1)} s`);
+    log(`video: tərcümə (${tc.dil || "?"}) — ${tc.seqmentler.length} seqment diktorla, əhatə ${Math.round(tc.ehate * 100)}%, danışıq ${tc.seqmentler[0].b.toFixed(1)}–${tc.seqmentler.at(-1).s.toFixed(1)} s`);
   }
   let orijinal = Boolean(a.orijinal_ses && mv);
   let origAudio = "", qisaKlip = false;
   if (orijinal) {
     p.min_s = Math.min(mv.dur, p.tamMax || MAX_S);
     if (a.yalniz_basliq) p.chunks = [];
-    try { if (probe(mv.file).acodec) origAudio = mv.file; } catch {}
+    try { if ((opt.probe || probe)(mv.file).acodec) origAudio = mv.file; } catch {}
   }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "video-xeber-"));
   try {
@@ -1473,8 +1537,8 @@ async function render(a, out, opt = {}) {
       p.min_s = p.klip_s || p.max_s;
       tl = timeline(p, null);
     }
-    // Altyazı yoxdur (2026-12-06): oxunuşsuz xarici danışıq ekranda yazısız qalardı — video hazırlanmır.
-    if (xarici && !v && process.env.VIDEO_SES_QRUP !== "0")
+    // Altyazı yoxdur (2026-12-06): oxunuşsuz və diktorsuz xarici danışıq tərcüməsiz qalardı — video hazırlanmır.
+    if (xarici && !v && !p.dublaj && process.env.VIDEO_SES_QRUP !== "0")
       throw qapiXeta(`xarici dildə danışıq (${a.ses_qrup.sebeb || a.ses_qrup.dil || "?"}) — klipə nə oxunuş, nə azərbaycanca yazı sığır: tərcüməsiz video hazırlanmır`);
     // Real klip ən az 20 s — X, dünya, hesab (sahib, 2026-12-06; video-menbe.cjs realMinS): klip uzadılmır, qısa kliplər birləşdirilmir.
     // Son qapıdır (X və dünya yolu erkən, hesab siyahıda ötürür); xarici danışığın tərcümə qapılarından sonradır — onların səbəbi öndədir.
@@ -1521,6 +1585,19 @@ async function render(a, out, opt = {}) {
     const uzFaiz = uzQerar?.tamEn ? kesimFaizi({ ...uzQerar, blokUst: blok(p).fadeTop, kadrAlt: blok(p).lineTop }) : 0;
     if (uzQerar) log(`video: çərçivə — ${uzQerar.tamEn ? (uzFaiz ? `tam en, artıq hündürlüyün ${uzFaiz}%-i kəsilir` : "kadr kəsilmir, tam en (bulanıq fon)") : "9:16 pəncərə üzü tam içinə alır"}: ${uzQerar.uzSebeb}`);
     if (sekiller.length) clips = (opt.sekilKlipleri || sekilKlipleri)(sekiller, tl.duration, dir);
+    // Diktorlu tərcümə (DUBLAJ): bütün seqmentlər bir faylda (video_ses.py — hissələrin vaxtı ilə), sonra hər biri öz anına; səs alınmasa və
+    // ya sığmasa video hazırlanmır (tərcüməsiz xarici danışıq getmir).
+    let dublaj = null;
+    if (p.dublaj) {
+      if (!origAudio) throw qapiXeta("diktorlu tərcümə: klipin səsi yoxdur — video hazırlanmır");
+      const dv = (opt.dublajSes || (segs => voice({ say: segs.map(s => s.az) }, dir, log)))(p.dublaj);
+      if (!dv?.file || !Array.isArray(dv.parts)) throw qapiXeta("diktorlu tərcümə: diktorun səsi alınmadı — tərcüməsiz video hazırlanmır");
+      const pl = dublajPlan(p.dublaj, nitqAraligi(dv.file, dv.parts), { bas: tl.klipBas || 0, son: tl.klipSon > 0 ? tl.klipSon : tl.duration });
+      if (pl.xeta) throw qapiXeta(`diktorlu tərcümə: ${pl.xeta}`);
+      dublaj = { file: dv.file, plan: pl.plan };
+      const sur = pl.plan.filter(q => q.tempo > 1);
+      log(`video: diktorlu tərcümə — ${pl.plan.length} seqment öz anında, orijinal səs altda (${DUBLAJ.duck})${sur.length ? `; ${sur.length} seqment sürətləndi (ən çox ${Math.max(...sur.map(q => q.tempo)).toFixed(2)}×)` : ""}`);
+    }
     fs.writeFileSync(path.join(dir, "video.ass"), ass(p, tl));
     fs.mkdirSync(path.dirname(out), { recursive: true });
     // Oxunuşlu videoda klipin öz səsi oxunuşdan sonra (klipSesAraligi): klipin səs axını varsa.
@@ -1528,7 +1605,7 @@ async function render(a, out, opt = {}) {
     if (v && mv?.file && klipSesAraligi(tl)) { try { if (probe(mv.file).acodec) klipSes = mv.file; } catch {} }
     if (klipSes) { const ka = klipSesAraligi(tl); log(`video: oxunuşdan sonra klipin öz səsi — ${ka[0].toFixed(1)}–${ka[1].toFixed(1)} s (klip axıradək gedir)`); }
     run("ffmpeg", ffmpegArgs({ tl, assFile: "video.ass", logo: path.join(ROOT, LOGO.file), voiceFile: v?.file, out, clips, p, focus: c => focusOf(c, { cwd: dir }), origAudio, klipSes,
-      ortuk: mv && a.ortuk?.sil?.length ? { file: mv.file, sil: a.ortuk.sil } : null, uz: uzBilgi }), { cwd: dir, timeout: 900000 });
+      ortuk: mv && a.ortuk?.sil?.length ? { file: mv.file, sil: a.ortuk.sil } : null, uz: uzBilgi, dublaj }), { cwd: dir, timeout: 900000 });
     // Örtük: başlıq yerinə oturub (hərəkəti 0,3 s), birinci altyazı hələ yoxdur — səs və altyazı tl.head[1]-də (LEAD_S) başlayır.
     const cover_s = Math.round(Math.min(1.5, Math.max(0.3, tl.head[1] - 0.05)) * 100) / 100;
     const jpg = out.replace(/\.mp4$/i, "") + ".jpg";
@@ -1544,7 +1621,7 @@ async function render(a, out, opt = {}) {
     // Abunə çağırışının oturduğu an (ilk görünmədən 1 s sonra) önizləmədə də olsun.
     const cagAn = p.cagiris ? cagirisAnlari(tl.outro[0])[0] : null;
     if (cagAn != null) { kadrlar.push(Math.round((cagAn + 1) * 100) / 100); kadrlar.sort((x, y) => x - y); }
-    const meta = { ...storyFields(a), ...probe(out), cover_s, kadrlar, cagiris: p.cagiris ? 1 : 0, ...(p.cagiris ? { cagirisAn: cagirisAnlari(tl.outro[0]) } : {}), voice: Boolean(v), ...(v?.motor ? { ses: v.motor } : {}), ...(v ? { oxunan: p.say } : {}), ...(v?.nefes ? { nefes: v.nefes } : {}), parts: 2 + tl.chunks.length, title: p.title,
+    const meta = { ...storyFields(a), ...probe(out), cover_s, kadrlar, cagiris: p.cagiris ? 1 : 0, ...(p.cagiris ? { cagirisAn: cagirisAnlari(tl.outro[0]) } : {}), voice: Boolean(v), ...(dublaj ? { dublaj: { seqment: dublaj.plan.length, tempo: Math.max(...dublaj.plan.map(q => q.tempo)), oxunan: p.dublaj.map(s => s.az) } } : {}), ...(v?.motor ? { ses: v.motor } : {}), ...(v ? { oxunan: p.say } : {}), ...(v?.nefes ? { nefes: v.nefes } : {}), parts: 2 + tl.chunks.length, title: p.title,
       ...(mv ? { menbeVideo: true } : {}), ...(p.tam ? { tam: true } : {}), ...(tl.klipSon > 0 ? { klipSon: tl.klipSon, klipBas: tl.klipBas } : {}),
       ...(a.ses_qrup ? { ses_qrup: (({ sozler, ...q }) => ({ ...q, ...(sozler ? { soz: sozler.length } : {}) }))(a.ses_qrup) } : {}),
       ...(tc && p.tercumeVaxt ? { tercume: { dil: tc.dil, seqment: tc.seqmentler.length, altyazi: tl.chunks.length, ehate: tc.ehate } } : {}),
@@ -1557,7 +1634,7 @@ async function render(a, out, opt = {}) {
     fs.writeFileSync(out.replace(/\.mp4$/i, "") + ".json", JSON.stringify(meta, null, 1));
     if (opt.keepAss) fs.copyFileSync(path.join(dir, "video.ass"), out.replace(/\.mp4$/i, "") + ".ass");
     if (tl.klipSon > 0) log(klipSetri(mv.dur, tl, pencere));
-    log(`video: ${meta.width}×${meta.height}, ${meta.duration.toFixed(1)} s, ${(meta.bytes / 1e6).toFixed(1)} MB, ${tl.chunks.length} altyazı, ${v ? `səsli (${sesAdi(v.motor)})` : orijinal ? (origAudio ? "orijinal səs, diktorsuz" : "diktorsuz, mənbədə səs yoxdur") : "səssiz"}${a.ses_qrup ? `, səs qrupu ${a.ses_qrup.grup}/${a.ses_qrup.qol}` : ""}, ${sekiller.length ? `${meta.kadr} kadr, xəbərin ${sekiller.length} şəkli (${menbe}; yaxınlaşma/sürüşmə)` : clips.length ? `${meta.kadr} kadr, ${meta.klip} klip (${menbe}; ${meta.tam_en ? `${meta.tam_en} kadr tam en` : ""}${meta.tam_en && meta.kesilen ? ", " : ""}${meta.kesilen ? `${meta.kesilen} kadr kəsildi (üz pəncərədə)` : ""}${!meta.tam_en && !meta.kesilen ? "şaquli" : ""})` : "xəbər kartı (görüntüsüz)"} — ${p.title}`);
+    log(`video: ${meta.width}×${meta.height}, ${meta.duration.toFixed(1)} s, ${(meta.bytes / 1e6).toFixed(1)} MB, ${tl.chunks.length} altyazı, ${v ? `səsli (${sesAdi(v.motor)})` : orijinal ? (dublaj ? `orijinal səs altda + diktorlu tərcümə (${dublaj.plan.length} seqment)` : origAudio ? "orijinal səs, diktorsuz" : "diktorsuz, mənbədə səs yoxdur") : "səssiz"}${a.ses_qrup ? `, səs qrupu ${a.ses_qrup.grup}/${a.ses_qrup.qol}` : ""}, ${sekiller.length ? `${meta.kadr} kadr, xəbərin ${sekiller.length} şəkli (${menbe}; yaxınlaşma/sürüşmə)` : clips.length ? `${meta.kadr} kadr, ${meta.klip} klip (${menbe}; ${meta.tam_en ? `${meta.tam_en} kadr tam en` : ""}${meta.tam_en && meta.kesilen ? ", " : ""}${meta.kesilen ? `${meta.kesilen} kadr kəsildi (üz pəncərədə)` : ""}${!meta.tam_en && !meta.kesilen ? "şaquli" : ""})` : "xəbər kartı (görüntüsüz)"} — ${p.title}`);
     return meta;
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
@@ -1576,7 +1653,7 @@ function mp4Qutu(buf) {
   return { moov: !!moov, faststart: !!moov && (!mdat || moov.o < mdat.o), elst };
 }
 
-module.exports = { mp4Qutu, SES_SONME_S, KLIP_SON_PAY_S, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { mp4Qutu, SES_SONME_S, KLIP_SON_PAY_S, DUBLAJ, dublajPlan, dublajAudio, nitqAraligi, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,
