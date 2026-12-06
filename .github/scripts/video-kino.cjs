@@ -531,8 +531,11 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     // yoxdursa film bu nüsxə ilə altyazısız gedir (sahib, 2026-12-06).
     const kd = (state.kd ||= {});
     let fy = null, mf = null, dur = 0, pn = null, pp = null, y = null, altyazisiz = "";
-    const nlar = nusxeler(c.m.fayllar, kd, o), yadDil = z => { const d = z.dil || kd[nusxeAcar(z)]?.dil; return Boolean(d) && d !== "az"; };
-    for (const [k, z] of nlar.entries()) {
+    // Yad səsli nüsxə ötürüləndə sıranın sonuna qayıdır (son: true): sonrakı nüsxələr alınmasa (fayl verilmir, keyfiyyət azdır) film bu
+    // nüsxə ilə altyazısız gedir (iş 47662087123: «Şir evdən getdi» — rusca nüsxə ötürüldü, ikinci nüsxə açılmadı, video alınmadı).
+    const sira = nusxeler(c.m.fayllar, kd, o).map(z => ({ z, son: false })), yadDil = z => { const d = z.dil || kd[nusxeAcar(z)]?.dil; return Boolean(d) && d !== "az"; };
+    for (let k = 0; k < sira.length; k++) {
+      const { z, son: sonCehd } = sira[k];
       const ak = nusxeAcar(z), nu = `${z.sayt}/${z.id}`;
       try { fy = await (deps.fayl || ((m, ff) => SAYT[m.sayt].fayl(m.id, ff)))(z, f); } catch (e) { log(`kino: «${film.ad}» ${nu} — fayl ünvanı alınmadı: ${String(e?.message || e).slice(0, 120)}`); continue; }
       const u = (deps.uzunluq || uzunluq)(fy.url, fy.referer);
@@ -553,7 +556,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
       // qalmayıbsa bu nüsxə altyazısız gedir.
       const dh = dilHokmu(y0);
       if (dh.dil) kd[ak] = { ...kd[ak], dil: dh.dil, p: dh.p, t };
-      if (dh.yad && nlar.slice(k + 1).some(z2 => !yadDil(z2))) { sil(); log(`kino: «${film.ad}» ${nu} — səs ${dh.yad}; başqa nüsxə axtarılır`); continue; }
+      if (dh.yad && !sonCehd && sira.slice(k + 1).some(e => !e.son && !yadDil(e.z))) { sil(); sira.push({ z, son: true }); log(`kino: «${film.ad}» ${nu} — səs ${dh.yad}; başqa nüsxə axtarılır`); continue; }
       if (dh.yad) { altyazisiz = `səs ${dh.yad}`; log(`kino: «${film.ad}» ${nu} — səs ${dh.yad}, azərbaycanca nüsxə yoxdur — altyazısız, öz səsi ilə`); }
       fy = { ...fy }; mf = z; dur = u.dur; pn = p0; pp = q0; y = y0;
       break;

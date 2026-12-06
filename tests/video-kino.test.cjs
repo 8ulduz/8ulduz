@@ -468,7 +468,7 @@ test("kino: a meaningless subtitle line is rewritten once; if it is still meanin
 // Altyazısız qayda (sahib, 2026-12-06: «yazısız olduğu kimi verilsin»; «bu qayda əvvəlki qayda alınmayanların hamısına tətbiq olsun»):
 // altyazısı alınmayan film — səs tanıma dil qapısından keçmir və ya səs azərbaycanca deyil — atılmır, öz səsi ilə altyazısız gedir;
 // altyazı alınırsa altyazılı gedir. Jurnalda hər film üçün «altyazılı» və ya «altyazısız (səbəb)».
-async function kinoHazirla({ dil = "az", altyazi, nusxeler = [{ sayt: "ok", id: "5810029988" }], mena = null }) {
+async function kinoHazirla({ dil = "az", altyazi, nusxeler = [{ sayt: "ok", id: "5810029988" }], mena = null, vermir = "" }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kino-y-"));
   try {
     const kat = { ...KAT, menbeler: [{ ad: "Ulduz", il: 1964, fayllar: nusxeler }] };
@@ -476,7 +476,7 @@ async function kinoHazirla({ dil = "az", altyazi, nusxeler = [{ sayt: "ok", id: 
     const state = {}, log = [];
     let son = "";
     const x = await K.hazirla({ now: NOW, state, env: { GEMINI_API_KEY: "g", VIDEO_XEBER: "Ulduz" }, policy, dir, log: s => log.push(s), zorla: true, deps: {
-      siyahi: () => kat, fayl: async z => { son = z.id; return { url: `https://vd403.okcdn.ru/${z.id}.m3u8`, referer: "https://ok.ru/" }; },
+      siyahi: () => kat, fayl: async z => { if (z.id === vermir) throw new Error("HTTP ?"); son = z.id; return { url: `https://vd403.okcdn.ru/${z.id}.m3u8`, referer: "https://ok.ru/" }; },
       uzunluq: () => ({ dur: 4500, h: 480 }), parcaYukle: (u, r, bas, s, f) => { fs.writeFileSync(f, "mkv"); return ""; },
       olc: f => ({ dur: f.endsWith(".mkv") ? 200 : 33.5 }),
       yaz: () => ({ audio: true, dil: typeof dil === "function" ? dil(son) : dil, dil_p: 0.97, soz: 30, hisseler: W }),
@@ -523,6 +523,12 @@ test("kino altyazısız: Russian sound → no subtitles, the film goes in its ow
   assert.equal(iki.x.esli.sayt, "ok");
   assert.match(iki.x.sourceUrl, /222222/);
   assert.ok(iki.x.tercume, "azərbaycanca nüsxə altyazılı");
+  // Real hal (iş 47662087123, «Şir evdən getdi»): birinci nüsxə rusca, ikincisi açılmır — rusca nüsxəyə qayıdılır, altyazısız gedir.
+  const sir = await kinoHazirla({ dil: "ru", altyazi: YAXSI, nusxeler: [{ sayt: "ok", id: "817215244828" }, { sayt: "ok", id: "817215310364" }], vermir: "817215310364" });
+  assert.ok(sir.x, sir.log);
+  assert.match(sir.log, /817215244828 — səs rusca \(0\.97\); başqa nüsxə axtarılır\n.*817215310364 — fayl ünvanı alınmadı: HTTP \?\n.*817215244828 — səs rusca \(0\.97\), azərbaycanca nüsxə yoxdur — altyazısız/);
+  assert.match(sir.x.sourceUrl, /817215244828/);
+  assert.equal(sir.x.tercume, undefined);
 });
 
 test("kino altyazılı: good Azerbaijani sound → subtitles burned in as before; the log says «altyazılı»", async () => {
