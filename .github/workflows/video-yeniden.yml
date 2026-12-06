@@ -38,6 +38,12 @@ on:
         description: "Sonra göndər rejimi (avtomatik: ritm gözlənir, tutulubsa yenidən planlanır) — əl ilə göndərmədə boş qalır"
         type: boolean
         default: false
+      # Tək açarın sıfırlanması (koordinator, 2026-12-06; docs/sosial-video.md «Vəziyyəti sıfırla»): yalnız FB/IG təkrarında. Yarımçıq və ya
+      # səhv dərc olunan post platformadan ƏVVƏLCƏ silinməlidir — platformanın öz siyahısı (eyni başlıq, 24 saat) bu seçimlə keçilmir.
+      sifirla:
+        description: "FB/IG: vəziyyətdəki «artıq paylaşılıb» yazısını sıfırla (post platformadan əvvəlcə silinməlidir)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -394,6 +400,7 @@ jobs:
           SEBEKE: ${{ inputs.sebeke }}
           PT: ${{ inputs.pt }}
           CEHD: ${{ inputs.cehd }}
+          VIDEO_SIFIRLA: ${{ inputs.sifirla && '1' || '' }}
           SONRA_RUN: ${{ inputs.run_id }}
           EVENT: ${{ github.event_name }}
           VIDEO_NOVBE: ${{ vars.VIDEO_NOVBE }}

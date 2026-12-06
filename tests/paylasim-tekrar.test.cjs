@@ -229,3 +229,80 @@ test("workflow: «Paylaş» plans the retry through video-sonra.cjs (no own retr
   assert.match(meta, /VIDEO_BLOK: '1'/, "nəzarətçinin blokları təkrarda da oxunur");
   assert.ok(!/actions\/cache\/save/.test(meta), "təkrar keşə yazmır");
 });
+
+// Tək açarın sıfırlanması (koordinator, 2026-12-06; video-yeniden.yml «sifirla»): dovşanın 15 s-lik sınaq parçası Instagram-da dərc olundu,
+// vəziyyət tam videonu «artıq paylaşılıb» sayır. Post platformadan silinəndən sonra açar null fərqi ilə təmizlənir.
+test("sifirla: the null diff removes only that key when merged; other keys and networks stay", () => {
+  const st = SV.readState("/yoxdur", NOW);
+  st.instagram = { [X.id]: PT - 60, diger: PT - 120 };
+  st.facebook = { [X.id]: PT - 60 };
+  st.pn = { [PT]: { n: ["facebook", "instagram"], tur: "xeber" } };
+  const evvel = JSON.parse(JSON.stringify(st)), logs = [];
+  assert.deepEqual(SV.vezSifirla(st, ["instagram"], X.id, s => logs.push(s)), ["instagram"]);
+  assert.match(logs.join("\n"), /^instagram: vəziyyətdəki yazı sıfırlandı \(sifirla\)/);
+  const ops = VDR.ferqOps(evvel, st);
+  assert.deepEqual(ops, [{ p: ["instagram", X.id], v: null }], "fərqdə yalnız bu açar");
+  // Seçən birləşdirir (tetbiq), sonra vəziyyəti oxuyan hər iş (readState) null açarı atır.
+  const baza = VDR.tetbiq(JSON.parse(JSON.stringify(evvel)), ops);
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "sifirla-")), file = path.join(d, "state.json");
+  fs.writeFileSync(file, JSON.stringify(baza));
+  const s2 = SV.readState(file, NOW);
+  assert.deepEqual(s2.instagram, { diger: PT - 120 });
+  assert.deepEqual(s2.facebook, { [X.id]: PT - 60 }, "başqa şəbəkəyə toxunulmur");
+  assert.deepEqual(s2.pn, evvel.pn);
+  // Yazısı olmayan şəbəkə, boş id — heç nə.
+  assert.deepEqual(SV.vezSifirla(st, ["instagram", "tiktok"], "yoxdur", sus), []);
+  assert.deepEqual(SV.vezSifirla(st, ["facebook"], "", sus), []);
+  assert.equal(st.facebook[X.id], PT - 60);
+});
+
+// CLI: real «tekrar» əmri, saxta Graph API ilə (--require; şəbəkəyə çıxış yoxdur). Saat — real saatdan (CLI Date.now() oxuyur): pn açarı
+// və postun vaxtı ona nisbətən qurulur, sabit tarix yoxdur.
+function saxtaGraph(iz, igList) {
+  const fs = require("fs");
+  const res = (status, body) => ({ ok: status < 400, status, json: async () => body, text: async () => JSON.stringify(body), headers: { get: () => null } });
+  globalThis.fetch = async (url, init = {}) => {
+    fs.appendFileSync(iz, `${init.method || "GET"} ${url}\n`);
+    if (/\/1470\?fields=access_token,instagram_business_account/.test(url)) return res(200, { access_token: "PAGEtoken123456", instagram_business_account: { id: "1784" } });
+    if (/\/1784\/media\?fields=caption,/.test(url)) return res(200, { data: igList });
+    return res(404, { error: { message: `gözlənilməz ${url}` } });
+  };
+}
+function tekrarCli({ sifirla, igList }) {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "sifirla-cli-")), out = path.join(d, "out.txt"), iz = path.join(d, "iz.txt");
+  const pt = Math.floor(Date.now() / 1000) - 600, st = { pn: { [pt]: { n: ["facebook", "instagram"], tur: "xeber" } }, instagram: { [X.id]: pt, diger: pt }, facebook: { [X.id]: pt } };
+  fs.writeFileSync(path.join(d, "state.json"), JSON.stringify(st));
+  fs.writeFileSync(path.join(d, "graph.cjs"), `(${saxtaGraph})(${JSON.stringify(iz)}, ${JSON.stringify(igList)});`);
+  const env = { PATH: process.env.PATH, VIDEO_STATE: path.join(d, "state.json"), GITHUB_OUTPUT: out, ...ENV, ...(sifirla ? { VIDEO_SIFIRLA: "1" } : {}) };
+  const r = spawnSync(process.execPath, ["--require", path.join(d, "graph.cjs"), path.join(root, ".github/scripts/sosial-video.cjs"), "tekrar", qovluq(), "instagram", String(pt), "2", path.join(d, "ferq.json")], { cwd: root, env, encoding: "utf8" });
+  const fq = path.join(d, "ferq.json");
+  return { r, iz: fs.existsSync(iz) ? fs.readFileSync(iz, "utf8") : "", ferq: fs.existsSync(fq) ? JSON.parse(fs.readFileSync(fq, "utf8")) : null };
+}
+
+test("CLI tekrar without sifirla: unchanged — the state's entry stops it, no Graph call, no null in the diff", () => {
+  const a = tekrarCli({ sifirla: false, igList: [] });
+  assert.equal(a.r.status, 0, a.r.stderr);
+  assert.match(a.r.stdout, /instagram: təkrar cəhd lazım deyil — video artıq paylaşılıb \(vəziyyət\)/);
+  assert.doesNotMatch(a.r.stdout, /sıfırlandı/);
+  assert.equal(a.iz, "", "Graph API-yə sorğu yoxdur");
+  assert.ok(!(a.ferq?.state || []).some(op => op.v === null), JSON.stringify(a.ferq));
+});
+
+test("CLI tekrar with sifirla: the key is reset in the diff, but the platform's own list still stops the same title (post not deleted)", () => {
+  const igList = [{ caption: `${X.title}\n\n${X.text}`, timestamp: new Date(Date.now() - 12 * 60e3).toISOString(), media_type: "VIDEO" }];
+  const a = tekrarCli({ sifirla: true, igList });
+  assert.equal(a.r.status, 0, a.r.stderr);
+  assert.match(a.r.stdout, /instagram: vəziyyətdəki yazı sıfırlandı \(sifirla\)/);
+  assert.doesNotMatch(a.r.stdout, /artıq paylaşılıb \(vəziyyət\)/, "vəziyyət yoxlaması keçilir");
+  assert.match(a.r.stdout, /instagram: video ötürülür \(eyni başlıqlı post 12 dəq əvvəl paylaşılıb\)/);
+  assert.ok(!/POST /.test(a.iz) && !/\/1784\/media(\?access|$)/m.test(a.iz), `yükləmə yoxdur:\n${a.iz}`);
+  assert.deepEqual(a.ferq.state.filter(op => op.v === null), [{ p: ["instagram", X.id], v: null }]);
+  assert.ok(!a.ferq.state.some(op => op.p[0] === "facebook"), "Facebook-a toxunulmur");
+});
+
+test("workflow: video-yeniden «sifirla» is a boolean (default false) that reaches only the FB/IG «tekrar» step", () => {
+  const y = fs.readFileSync(path.join(root, ".github/workflows/video-yeniden.yml"), "utf8");
+  assert.match(y, /\n      sifirla:\n        description: "[^"]+"\n        type: boolean\n        default: false\n/);
+  assert.equal(y.match(/VIDEO_SIFIRLA/g).length, 1);
+  assert.match(y, /CEHD: \$\{\{ inputs\.cehd \}\}\n          VIDEO_SIFIRLA: \$\{\{ inputs\.sifirla && '1' \|\| '' \}\}\n          SONRA_RUN:/);
+});

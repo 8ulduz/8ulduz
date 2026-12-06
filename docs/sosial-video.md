@@ -328,6 +328,12 @@ Video Facebook və ya Instagram-a xəta ilə getmədisə, həmin şəbəkəyə a
   - Platformanın öz siyahısı (`platformaTekrar`) yükləmədən və dərcdən əvvəl oxunur. İlk cəhd xətaya baxmayaraq dərc olunubsa, orada görünür.
   - Eyni ilk işin təkrarları ardıcıldır (`concurrency: video-yeniden-meta-<iş>`).
   - Nəzarətçinin blokları (`VIDEO_BLOK`) təkrarda da oxunur.
+- **Vəziyyəti sıfırla** (`video-yeniden.yml` `sifirla: true`; koordinator, 2026-12-06 — dovşanın 15 s-lik sınaq parçası Instagram-da dərc olundu, vəziyyət tam videonu «artıq paylaşılıb» sayır). Yarımçıq və ya səhv dərc olunan postdan sonra eyni videonu düzgün nüsxə ilə göndərmək üçündür:
+  1. **Post əvvəlcə platformadan silinməlidir** — bu sahibin qərarıdır. Silinməsə `platformaTekrar` (son 24 saatda eyni başlıq) videonu yenə saxlayır: `sifirla` bu yoxlamanı keçmir.
+  2. `video-yeniden.yml`: `run_id` — videonun işi, `sebeke` — facebook və ya instagram, `pt` və `cehd` (əl ilə bir dəfəlik: `cehd=2`), `sifirla: true`. Artefakt 3 gün qalır.
+  3. İş həmin şəbəkənin `state[şəbəkə][id]` yazısını null edir (jurnalda «vəziyyətdəki yazı sıfırlandı (sifirla)»), bu işdə «artıq paylaşılıb» yoxlaması keçilir, video göndərilir. Fərqdə `{p: [şəbəkə, id], v: null}` gedir; seçən birləşdirəndə `readState` açarı atır, başqa açarlara və şəbəkələrə toxunulmur. Video getsə, açar yenidən yazılır.
+  - `gh cache delete` ilə vəziyyəti silmək olmaz: keş əvvəlki nüsxəyə qayıdır, başqa videoların yazıları itir.
+  - Susmaya görə `sifirla: false` — davranış dəyişmir.
 - **Nəticə.** İlk cəhdin pəncərə jurnalı yazısına düşür, yeni yazı açılmır. Saatın sayı, Türkiyə payı və gecikmə videonu bir dəfə sayır.
   - `x`: ilk cəhddə alınmayan şəbəkə. `xe`: onun xətası.
   - `tk[şəbəkə]`: `{ c: cəhd, ok, t, e }` və ya `s: 1` (ötürüldü).
