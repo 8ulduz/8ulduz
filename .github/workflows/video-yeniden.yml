@@ -377,12 +377,12 @@ jobs:
             echo "::warning::video-yeniden: edit list-siz qablaşdırma alınmadı — köhnə fayl göndərilir"
           fi
       # Instagram bitreyt ehtiyatı (koordinator, 2026-12-06; sosial-video.cjs igKodla) ffmpeg istəyir: yalnız Instagram-a gedən və
-      # VIDEO_IG_EHTIYAT_MB-dan (30 MB) böyük faylda quraşdırılır. Quraşdırılmasa yükləmə yenə gedir, yalnız ehtiyat olmur (::warning::).
+      # VIDEO_IG_EHTIYAT_MB-dan (15 MB) böyük faylda quraşdırılır. Quraşdırılmasa yükləmə yenə gedir, yalnız ehtiyat olmur (::warning::).
       - name: ffmpeg (Instagram bitreyt ehtiyatı)
         if: inputs.sebeke == 'instagram'
         run: |
           b=$(stat -c %s video-out/video.mp4)
-          [ "$b" -gt $(( ${VIDEO_IG_EHTIYAT_MB:-30} * 1000000 )) ] || { echo "fayl $b bayt — ehtiyat lazım deyil"; exit 0; }
+          [ "$b" -gt $(( ${VIDEO_IG_EHTIYAT_MB:-15} * 1000000 )) ] || { echo "fayl $b bayt — ehtiyat lazım deyil"; exit 0; }
           command -v ffmpeg >/dev/null && { echo "ffmpeg var"; exit 0; }
           sudo apt-get update -qq -o Acquire::Retries=3 && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends -o Acquire::Retries=3 ffmpeg >/dev/null \
             || echo "::warning::ffmpeg quraşdırılmadı — Instagram bitreyt ehtiyatı bu işdə yoxdur"
