@@ -15,7 +15,7 @@ const it = (id, o = {}) => ({ id: String(id), a: "Rainmaker1973", n: "Massimo", 
 
 test("sahib queue file: every item carries what the X path needs, an Azerbaijani neutral explanation, a topic and a length; shipped by the sparse checkout", () => {
   const j = JSON.parse(fs.readFileSync(path.join(root, ".github", "video-sahib.json"), "utf8")), D = dil();
-  assert.equal(j.items.length, 15, "14 video + Ms. Rachel (sahibin əvvəlki seçimi, 2026-12-02)");
+  assert.equal(j.items.length, 31, "14 video + Ms. Rachel (sahibin əvvəlki seçimi, 2026-12-02) + sahibin 2026-12-06 siyahısından 16 video");
   // Ms. Rachel: koordinator altyazılı kadr vərəqini görənə qədər dayandırılıb; başlıqda paylaşımçının çərçivəsi yoxdur.
   const rachel = j.items.find(x => x.id === "2127477400355422401");
   assert.match(rachel.dayan, /kadr vərəqi/);
@@ -35,6 +35,21 @@ test("sahib queue file: every item carries what the X path needs, an Azerbaijani
   // Koordinator: 8 (balıq) və 13 (Muş) Türkiyədir, 12 (baca, özbək usta) deyil.
   const by = Object.fromEntries(j.items.map(x => [x.id, x]));
   assert.equal(by["2127628762195886092"].tr, true); assert.equal(by["2127752929318993967"].tr, true); assert.equal(by["2127724137548329003"].tr, false);
+  // Sahibin 2026-12-06 siyahısı (ekran şəkilləri 19–38; koordinator): 19, 20, 22, 25 Türkiyədir, qalanı deyil (türk hesabı paylaşsa da).
+  // Türkiyə elementləri dalbadal deyil — gündəlik pay (VIDEO_TURKIYE_GUNDE) onları günlərə paylayır. Hamısı 176 s-ə bütöv sığır (kəsim yox).
+  const yeni = j.items.filter(x => /ekran şəkli \d+\./.test(x.qeyd || ""));
+  assert.equal(yeni.length, 16);
+  const trYeni = new Set(["2129156311875223951", "2128834729830977882", "2128790076159103419", "2128757856010654034"]);
+  for (const x of yeni) {
+    assert.equal(x.tr, trYeni.has(x.id), `${x.id}: Türkiyə bayrağı`);
+    assert.ok(Number(x.dur) <= 176, `${x.id}: ${x.dur} s`);
+    assert.ok(!VD.xKesilir(x.c), `${x.id}: başlıq kəsilir`);
+  }
+  for (let i = 1; i < yeni.length; i++) assert.ok(!(yeni[i].tr && yeni[i - 1].tr), `${yeni[i].id}: Türkiyə dalbadal`);
+  // 34 (sürücüsüz taksi): içində başqa şirkətin reklam hissəsi var — kəsilmir, koordinator/sahib açana qədər dayandırılıb.
+  assert.match(by["2128752881151131809"].dayan, /reklam/);
+  // Növbəyə düşməyənlər: 29 (qan), 35 (döyüş — yaralanma/ölüm anı istisna olunmur), 36 (real görüntü deyil); 31 tapılmadı.
+  for (const id of ["2128693273665642773", "2126622854632661149", "2126677540186271991"]) assert.equal(by[id], undefined, id);
   // Dalbadal eyni mövzu yoxdur (faylın sırası).
   for (let i = 1; i < j.items.length; i++) assert.notEqual(j.items[i].movzu, j.items[i - 1].movzu, `${j.items[i].id}: mövzu təkrarı`);
   const yml = fs.readFileSync(path.join(root, ".github", "workflows", "sosial-video.yml"), "utf8");
