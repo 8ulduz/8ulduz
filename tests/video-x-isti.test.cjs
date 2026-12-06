@@ -115,8 +115,10 @@ test("isti hesablar: the X candidate list takes the hot-account video without an
 
 test("isti hesablar: xMetn writes the explanation in the same request for a hot-account video; no explanation in the answer — the video is not taken", async () => {
   const D = require("../.github/scripts/video-dil.cjs").dil(), asked = [];
-  const gem = body => async url => {
+  const gem = body => async (url, o = {}) => {
     if (/models\?pageSize/.test(url)) return { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) };
+    // Ekran başlığının ikinci sorğusu (VS.qisaSigan; sahib, 2026-12-06 — başlıq 2 sətrə sığmır): bu testin mövzusu deyil, ayrıca sayılır.
+    if (/Əvvəlki variant qəbul olunmadı/.test(o.body || "")) return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: "{}" }] } }] }) };
     asked.push(url);
     return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(body) }] } }] }) };
   };

@@ -405,7 +405,7 @@ Qaydalar:
 ${VQ.GOSTERIS}
 {dilqayda}
 - basliq: 30–100 simvol, hadisəni deyən sadə cümlə; sonda nöqtə olmasın, «video» sözü olmasın.
-- qisa: ekranda iri hərflə yazılan qısa başlıq, 20–40 simvol, tam sözlərlə, «…» və sonda nöqtə yoxdur.
+- qisa: ekranda iri hərflə yazılan qısa başlıq (ən çox 2 sətir), 20–34 simvol, tam sözlərlə, «…» və sonda nöqtə yoxdur.
 - etiket: 3 mövzu etiketi ({etiket_dili}, «#»-siz, boşluqsuz).
 - "uygun": false — paylaşım reklam, müsabiqə, abunə çağırışı, rəsmi görüş, qəbul, təbrik, başsağlığı, siyasi bəyanatdırsa; mətndə üç
   cümləyə yetən aydın fakt yoxdursa; videoda ölüm anı, qan, meyit, ağır yaralı və ya işgəncə varsa (müharibə xəbəri özü qadağan deyil); videoda
@@ -441,7 +441,7 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
   const d = await VS.dilDovresi(VS.dilLatin(clean(j.basliq)).replace(/[.!?…]+$/, ""), VS.dilLatin(clean(j.text)), `${c.metn}\n${c.esli}`, yoxla, { env, fetch: f, log });
   const { title, text, why } = d, a = aOf(title, text);
   if (why) return { yox: `mətn yoxlamadan keçmədi: ${why}` };
-  const etiket = VS.hashtags(j.etiket), qisa = VS.qisaDilli(j.qisa, `${c.metn}\n${c.esli}`, env, { title, text, log });
+  const etiket = VS.hashtags(j.etiket), qisa = await VS.qisaSigan(j.qisa, `${c.metn}\n${c.esli}`, env, { title, text, log }, f);
   // Tam tərcümə: xarici danışığın hər hissəsi — dil qapısı və qayda (yad hərf, saytın qaydası, müxalifət, qan).
   let tercume = null;
   if (c.seqmentler?.length) {

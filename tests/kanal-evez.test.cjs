@@ -11,7 +11,8 @@ const NOW = Date.parse("2026-12-06T08:13:00Z");
 const XETAI = "Xətai rayonunda obyektdə qanunsuz tikinti işlərinin aparıldığı iddia olunur";
 const BILECERI = "Biləcəridə güclü yağışdan sonra küçəni su basıb";
 const LOGO = "yad örtük qalıb: bizim olmayan yazı «nişan: logo»; yer: sol ortada; kadr 1 0.3 s; cəmi 4 yad yazı";
-const kx = (id, title, sehife) => ({ id: id.padEnd(16, "0"), tur: "kanal", kind: "kanal", platforma: "instagram", title, text: `${title}. Hadisə yerindən görüntü yayılıb.`,
+// qisa: ekranın 2 sətirlik başlığı (sahib, 2026-12-06; video-xeber.cjs basliqXeta) — kanal yolunda Gemini yazır.
+const kx = (id, title, sehife) => ({ id: id.padEnd(16, "0"), tur: "kanal", kind: "kanal", platforma: "instagram", title, qisa: title.split(" ").slice(0, 4).join(" "), text: `${title}. Hadisə yerindən görüntü yayılıb.`,
   source: "Patrul.az", sourceUrl: sehife, publishedAt: new Date(NOW - 20 * 60e3).toISOString(), alts: [], klip_boyu: 30,
   menbeVideo: { file: "klip-menbe.mp4", url: "https://scontent.cdninstagram.com/v/x.mp4", sehife, kredit: "Patrul.az (Instagram)" } });
 
