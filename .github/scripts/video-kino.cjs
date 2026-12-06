@@ -15,8 +15,10 @@
 //     «yalniz_yumor» siyahısındakı filmdən («Bizim Cəbiş müəllim») yalnız yumorlu səhnə;
 //   - səhnə bütövdür: MIN_S–MAX_S (≤ 3 dəqiqə), 30–90 s üstündür; danışıq səhnənin sonunda cümlənin ortasında kəsilirsə və ya Gemini
 //     səhnəni yarımçıq sayırsa klip getmir (klip kəsilmir — video-xeber.cjs bütöv göstərir);
-//   - Babək oxumur: filmin öz səsi, altyazı azərbaycanca (Whisper-in hissələri → Gemini düzəldir; rusca danışıq tərcümə olunur);
-//     danışığın ən azı 90%-i altyazılı olmalıdır;
+//   - Babək oxumur: filmin öz səsi, altyazı azərbaycanca (Whisper-in hissələri → Gemini düzəldir, dil qapısı və məna redaktoru);
+//     danışığın ən azı 90%-i altyazılı olmalıdır. Altyazı alınmırsa (səs azərbaycanca deyil, əhatə azdır, dil qapısından və ya məna
+//     yoxlamasından keçmir) səhnə atılmır, film öz səsi ilə altyazısız gedir (sahib, 2026-12-06: «yazısız olduğu kimi verilsin»);
+//     jurnalda hər film üçün «altyazılı» və ya «altyazısız (səbəb)»;
 //   - qan qadağası, çılpaqlıq, azyaşlı (VQ.kadrHokmu — film kadrı qaydası «yayim» bu növə aid deyil, növün özü filmdir), siyasət və
 //     müharibə səhnəsi (Gemini), xarici mənbə qaydası (qırmızı xətt 2), müxalifət, qumar, söyüş — mətndə də, altyazıda da;
 //   - istinad videoda (mənbə sətri, video-xeber.cjs film_kredit) və paylaşım mətnindədir; yad loqo və su nişanı yad örtük qapısı ilə
@@ -214,16 +216,18 @@ function namizedler({ kat, state, now, o = options() }) {
   }
   return out.sort((a, b) => a.son - b.son || a.q - b.q);
 }
-// Nüsxənin açarı və sırası: dili (siyahıda və ya state.kd-də) azərbaycanca olmayan və keyfiyyəti < minH olan atılır; loqosuz öndə
-// (siyahıda loqo: false), sonra bilinməyən, sonra loqolu; içində yüksək keyfiyyət öndə.
+// Nüsxənin açarı və sırası: keyfiyyəti < minH olan atılır; dili (siyahıda və ya state.kd-də) azərbaycanca olmayan sona düşür (sahib,
+// 2026-12-06: altyazısı alınmayan film — rus səsi də — altyazısız, öz səsi ilə gedir; azərbaycanca nüsxə varsa o öndədir); içində loqosuz
+// öndə (siyahıda loqo: false), sonra bilinməyən, sonra loqolu; içində yüksək keyfiyyət öndə.
 const nusxeAcar = z => `${z.sayt}:${z.id}`;
 function nusxeler(fayllar, kd = {}, o = options()) {
   const bil = z => ({ ...(kd[nusxeAcar(z)] || {}), ...Object.fromEntries(Object.entries(z).filter(([k]) => ["dil", "h", "loqo"].includes(k))) });
-  const yax = z => { const b = bil(z); return !(b.dil && b.dil !== "az") && !(b.h && b.h < o.minH); };
-  const ld = z => (bil(z).loqo === false ? 0 : bil(z).loqo === true ? 2 : 1);
-  return fayllar.filter(yax).map((z, i) => ({ z, i })).sort((a, b) => ld(a.z) - ld(b.z) || (bil(b.z).h || 0) - (bil(a.z).h || 0) || a.i - b.i).map(x => x.z);
+  const yax = z => { const b = bil(z); return !(b.h && b.h < o.minH); };
+  const ld = z => (bil(z).loqo === false ? 0 : bil(z).loqo === true ? 2 : 1), yad = z => (bil(z).dil && bil(z).dil !== "az" ? 1 : 0);
+  return fayllar.filter(yax).map((z, i) => ({ z, i })).sort((a, b) => yad(a.z) - yad(b.z) || ld(a.z) - ld(b.z) || (bil(b.z).h || 0) - (bil(a.z).h || 0) || a.i - b.i).map(x => x.z);
 }
-// Səsin dili (Whisper): az — keçir; tr az ilə qarışır — əminlik DIL_TR_P-dən azdırsa az sayılır; başqa dil (ru …) — rədd.
+// Səsin dili (Whisper): az — altyazılı; tr az ilə qarışır — əminlik DIL_TR_P-dən azdırsa az sayılır; başqa dil (ru …) — yad: başqa
+// (azərbaycanca ola bilən) nüsxə qalmırsa film altyazısız, öz səsi ilə gedir (sahib, 2026-12-06: «yazısız olduğu kimi verilsin»).
 // Danışıq yoxdursa (musiqi, səssiz) dil bilinmir — hökm yoxdur.
 // Pəncərədə DIL_MIN_SOZ-dan az söz varsa (musiqi, bir-iki söz) dil bilinmir — nüsxə atılmır (iş 47644906764: 3 sözə «hu» deyildi).
 const DIL_TR_P = 0.85, DIL_MIN_SOZ = 20;
@@ -231,7 +235,7 @@ function dilHokmu(y) {
   const d = String(y?.dil || ""), p = Number(y?.dil_p) || 0;
   if (!y?.audio || !d || !(Number(y?.soz) >= DIL_MIN_SOZ)) return {};
   if (d === "az" || (d === "tr" && p < DIL_TR_P)) return { dil: "az", p };
-  return { dil: d, p, yox: `${d === "ru" ? "rusca" : d} (${p})` };
+  return { dil: d, p, yad: `${d === "ru" ? "rusca" : d} (${p})` };
 }
 const execFileSync = (...a) => require("child_process").execFileSync(...a);
 // Faylın uzunluğu və hündürlüyü (ffprobe, HLS də) → { dur, h } (oxunmayan 0).
@@ -411,7 +415,7 @@ function metnQaydasi(t, { policy, film, D = dil() }) {
     : VK.muxalifetMetn(t) ? "müxalifət" : kenar?.test(t) ? "qan və ya meyit sözü" : VHS.QUMAR.test(t) ? "qumar və ya mərc" : VQ.yoxla(t, D) || "";
 }
 // Gemini: başlıq, mətn, altyazı, səhnənin hökmü və kadrlar — bir sorğu. → { title, text, tercume, etiket, yumor } | { yox } | { gec }.
-async function metnYaz(c, film, seg, jpg, { env = process.env, fetch: f = globalThis.fetch, policy, log = console.log, kat, gemini = VS.gemini, dinle = null } = {}) {
+async function metnYaz(c, film, seg, jpg, { env = process.env, fetch: f = globalThis.fetch, policy, log = console.log, kat, gemini = VS.gemini, dinle = null, altyazisiz = "" } = {}) {
   if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
   const raw = await gemini(jpg.length ? kadrParts(promptOf(c, film, seg, jpg.length), jpg) : promptOf(c, film, seg, 0), env.GEMINI_API_KEY, f, log, env, { kes: true });
   if (raw == null) return { gec: "Gemini cavab vermir" };
@@ -444,32 +448,43 @@ async function metnYaz(c, film, seg, jpg, { env = process.env, fetch: f = global
   const d = await VS.dilDovresi(title, text, menbe, basYox, { env, fetch: f, log });
   if (d.why) return { yox: `mətn: ${d.why} — «${d.title.slice(0, 80)}»` };
   ({ title, text } = d);
-  // Altyazı: hər hissə; əhatə ≥ 90% (VY.TERCUME.ehate), hər sətir qaydadan keçir — bir sətir keçməsə səhnə getmir (kəsilmir).
-  let tercume = null;
+  // Altyazı: hər hissə; əhatə ≥ 90% (VY.TERCUME.ehate). Hər sətrin məzmunu qaydadan keçir — keçməsə səhnə getmir (kəsilmir): bu, danışığın
+  // özüdür, altyazısız da səslənir.
+  // Altyazısız (sahib, 2026-12-06: «yazısız olduğu kimi verilsin»; «bu qayda əvvəlki qayda alınmayanların hamısına tətbiq olsun»): altyazı
+  // alınmırsa — səs yad dildədir (altyazisiz, hazirla), danışığın əhatəsi azdır, dil qapısından və ya məna yoxlamasından keçmir — səhnə
+  // atılmır, film öz səsi ilə altyazısız gedir ({ altyazisiz: səbəb }). Mətn, başlıq və qalan qapılar dəyişmir.
+  let tercume = null, yazisiz = altyazisiz;
+  const yazisizOl = sebeb => { yazisiz = sebeb; log(`kino: altyazısız — ${sebeb}`); };
   if (seg.length) {
     const az = seg.map(() => "");
     for (const x of Array.isArray(j.altyazi) ? j.altyazi : []) { const n = Number(x?.n); if (n >= 1 && n <= seg.length) az[n - 1] = VS.dilLatin(clean(x?.az)); }
-    const eh = ehateOf(seg, az);
-    if (eh < VY.TERCUME.ehate) return { yox: `altyazı danışığın ${Math.round(eh * 100)}%-ni əhatə edir (ən az ${VY.TERCUME.ehate * 100}%)` };
     for (const [i, t] of az.entries()) { const q = t && metnQaydasi(t, { policy, film, D }); if (q) return { yox: `altyazı ${i + 1}: ${q} — «${t.slice(0, 60)}»` }; }
-    // Səs tanıma xətası (koordinator, 2026-12-06: «çörəklədin», «heç gizli deməzsən», «baş alırsan»): altyazı sətirləri hesab videosunun
-    // tərcüməsi ilə eyni yoldan keçir — VY.tercumeYoxla (dil qapısı bağlayıcı, şübhəli söz olanda VS.dilDovresi düzəldir; təmiz sətirdə
-    // Gemini sorğusu yoxdur), sonra VY.tercumeMena (bir redaktor sorğusu: hər sətrin mənası; mənasız sətrin səsi böyük modellə bir də
-    // dinlənir, sətir bir dəfə yenidən yazılır, ikinci yoxlamadan da keçməsə səhnə atılır). Qapı yumşalmır.
-    const altQayda = tt => String(tt).split("‖").map(x => x.trim()).filter(Boolean).map(x => metnQaydasi(VS.dilLatin(x), { policy, film, D })).find(Boolean) || "";
-    const trYoxla = (arr, sg = seg, o = {}) => VY.tercumeYoxla(arr, sg, { qayda: altQayda, ...o,
-      dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => altQayda(tt), { env, fetch: f, log, basliq: false, qapi: true }),
-      kecirmi: t => { const q = VS.dilQapi(title, VS.dilLatin(t), menbe, env); return !q || (q.kecir === true && !q.xeta); } });
-    const tr = await trYoxla(az);
-    if (tr.yox) return { yox: `altyazı: ${tr.yox}` };
-    const mn = await VY.tercumeMena(tr, seg, { title, kod: "az", env, fetch: f, log: x => log(`kino: ${x}`), gemini, yoxla: trYoxla, dinle,
-      basliqYoxla: b => basYox(b, text) });
-    if (mn.gec) return { gec: mn.gec };
-    if (mn.yox) return { yox: `altyazı: ${mn.yox}` };
-    title = mn.title || title;
-    tercume = { dil: "az", seqmentler: mn.seqmentler, ehate: mn.ehate };
+    const eh = ehateOf(seg, az);
+    if (!yazisiz && eh < VY.TERCUME.ehate) yazisizOl(`altyazı danışığın ${Math.round(eh * 100)}%-ni əhatə edir (ən az ${VY.TERCUME.ehate * 100}%)`);
+    if (!yazisiz) {
+      // Səs tanıma xətası (koordinator, 2026-12-06: «çörəklədin», «heç gizli deməzsən», «baş alırsan»): altyazı sətirləri hesab videosunun
+      // tərcüməsi ilə eyni yoldan keçir — VY.tercumeYoxla (dil qapısı bağlayıcı, şübhəli söz olanda VS.dilDovresi düzəldir; təmiz sətirdə
+      // Gemini sorğusu yoxdur), sonra VY.tercumeMena (bir redaktor sorğusu: hər sətrin mənası; mənasız sətrin səsi böyük modellə bir də
+      // dinlənir, sətir bir dəfə yenidən yazılır). İkinci dəfə də keçməyən altyazı göstərilmir — film altyazısız gedir. Qapı yumşalmır:
+      // yoxlamadan keçməyən sətir ekrana çıxmır.
+      const altQayda = tt => String(tt).split("‖").map(x => x.trim()).filter(Boolean).map(x => metnQaydasi(VS.dilLatin(x), { policy, film, D })).find(Boolean) || "";
+      const trYoxla = (arr, sg = seg, o = {}) => VY.tercumeYoxla(arr, sg, { qayda: altQayda, ...o,
+        dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => altQayda(tt), { env, fetch: f, log, basliq: false, qapi: true }),
+        kecirmi: t => { const q = VS.dilQapi(title, VS.dilLatin(t), menbe, env); return !q || (q.kecir === true && !q.xeta); } });
+      const tr = await trYoxla(az);
+      // Düzəlişdən sonra sətrin məzmunu qaydaya düşübsə (dil səbəbi deyil) — danışığın özü: səhnə getmir.
+      if (tr.yox && /yoxlamadan keçmədi: (?!dil:)/.test(tr.yox)) return { yox: `altyazı: ${tr.yox}` };
+      if (tr.yox) yazisizOl(`altyazı dil qapısından keçmədi: ${tr.yox}`);
+      else {
+        const mn = await VY.tercumeMena(tr, seg, { title, kod: "az", env, fetch: f, log: x => log(`kino: ${x}`), gemini, yoxla: trYoxla, dinle,
+          basliqYoxla: b => basYox(b, text) });
+        if (mn.gec) return { gec: mn.gec };
+        if (mn.yox) yazisizOl(`altyazı: ${mn.yox}`);
+        else { title = mn.title || title; tercume = { dil: "az", seqmentler: mn.seqmentler, ehate: mn.ehate }; }
+      }
+    }
   }
-  return { title, text, tercume, yumor: j.yumor === true, etiket: VS.hashtags(j.etiket) };
+  return { title, text, tercume, ...(yazisiz ? { altyazisiz: yazisiz } : {}), yumor: j.yumor === true, etiket: VS.hashtags(j.etiket) };
 }
 function olc(file) {
   try { const p = require("./video-arxiv.cjs").probe(file); return p.dur > 0 ? p : null; } catch { return null; }
@@ -511,11 +526,13 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     if (!(film.rejissor || []).length) { at("rejissoru bilinmir — istinad yazıla bilmir"); (kp[c.acar] ||= { p: [] }).bitdi = t; continue; }
     const q = qadaganmi(kat, film);
     if (q) { at(q); (kp[c.acar] ||= { p: [] }).bitdi = t; continue; }
-    // Nüsxələr (koordinator, 2026-12-06): səs azərbaycanca, ≥ KINO_MIN_H (480p), loqosuz və yüksək keyfiyyətli öndə. Dili və ya
-    // keyfiyyəti keçməyən nüsxə atılır (state.kd) — həmin filmin növbəti nüsxəsi yoxlanır.
+    // Nüsxələr (koordinator, 2026-12-06): ≥ KINO_MIN_H (480p), səsi azərbaycanca, loqosuz və yüksək keyfiyyətli öndə. Keyfiyyəti keçməyən
+    // nüsxə atılır (state.kd). Səsi yad dildə olan nüsxə yadda qalır: sonra (dili bilinməyən və ya azərbaycanca) nüsxə varsa o yoxlanır,
+    // yoxdursa film bu nüsxə ilə altyazısız gedir (sahib, 2026-12-06).
     const kd = (state.kd ||= {});
-    let fy = null, mf = null, dur = 0, pn = null, pp = null, y = null;
-    for (const z of nusxeler(c.m.fayllar, kd, o)) {
+    let fy = null, mf = null, dur = 0, pn = null, pp = null, y = null, altyazisiz = "";
+    const nlar = nusxeler(c.m.fayllar, kd, o), yadDil = z => { const d = z.dil || kd[nusxeAcar(z)]?.dil; return Boolean(d) && d !== "az"; };
+    for (const [k, z] of nlar.entries()) {
       const ak = nusxeAcar(z), nu = `${z.sayt}/${z.id}`;
       try { fy = await (deps.fayl || ((m, ff) => SAYT[m.sayt].fayl(m.id, ff)))(z, f); } catch (e) { log(`kino: «${film.ad}» ${nu} — fayl ünvanı alınmadı: ${String(e?.message || e).slice(0, 120)}`); continue; }
       const u = (deps.uzunluq || uzunluq)(fy.url, fy.referer);
@@ -532,14 +549,16 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
       if (!q0 || q0.dur < MIN_S) { sil(); isle(c, p0.i); at(`pəncərə ${p0.i + 1}/${p0.n} qısadır`); continue filmler; }
       const y0 = (deps.yaz || VY.yaz)(parca, { env: { ...env, YAZI_SANIYE: String(Math.ceil(q0.dur) + 1) }, log });
       if (!y0 && env.VIDEO_YAZI !== "0") { sil(); log(`kino: danışığın yazısı alınmadı — altyazısız kino getmir, növbəti dövrədə («${film.ad}»)`); continue filmler; }
-      // Dil: Whisper-in tanıdığı dil (video_yazi.py dil, dil_p). Rusca dublyaj və başqa dil — nüsxə atılır.
+      // Dil: Whisper-in tanıdığı dil (video_yazi.py dil, dil_p). Rusca dublyaj və başqa dil: azərbaycanca ola bilən nüsxə qalıbsa o yoxlanır,
+      // qalmayıbsa bu nüsxə altyazısız gedir.
       const dh = dilHokmu(y0);
       if (dh.dil) kd[ak] = { ...kd[ak], dil: dh.dil, p: dh.p, t };
-      if (dh.yox) { sil(); log(`kino: «${film.ad}» ${nu} — səs ${dh.yox}, nüsxə atılır; başqa nüsxə axtarılır`); continue; }
+      if (dh.yad && nlar.slice(k + 1).some(z2 => !yadDil(z2))) { sil(); log(`kino: «${film.ad}» ${nu} — səs ${dh.yad}; başqa nüsxə axtarılır`); continue; }
+      if (dh.yad) { altyazisiz = `səs ${dh.yad}`; log(`kino: «${film.ad}» ${nu} — səs ${dh.yad}, azərbaycanca nüsxə yoxdur — altyazısız, öz səsi ilə`); }
       fy = { ...fy }; mf = z; dur = u.dur; pn = p0; pp = q0; y = y0;
       break;
     }
-    if (!mf) { at("azərbaycanca səsli, ≥ 480p açıq nüsxə yoxdur"); if (sec0) break; continue; }
+    if (!mf) { at("≥ 480p açıq nüsxə yoxdur"); if (sec0) break; continue; }
     const sehife = SAYT[mf.sayt].sehife(mf.id), id = idOf(`kino:${mf.sayt}:${mf.id}:${pn.i}`);
     const hep = y ? hisseler(y, pp.dur) : [];
     if (sorulan >= GEMINI_CEHD) { sil(); log(`kino: bu dövrənin Gemini payı (${GEMINI_CEHD}) bitdi`); break; }
@@ -563,7 +582,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     try { jpg = (deps.kadrlar || M.kadrlar)(yer, { tam: true }) || []; } catch { jpg = []; }
     if (!jpg.length) { sil(); log(`kino: kadrlar alınmadı — yoxlanmamış klip getmir («${film.ad}»)`); return null; }
     const yerMetn = `filmin ${Math.floor((pn.bas + sc.b) / 60) + 1}-ci dəqiqəsi; seçimin səbəbi: ${sc.sebeb || "—"}`;
-    const s = await (deps.metnYaz || metnYaz)({ metn: yerMetn }, film, seg, jpg, { env, fetch: f, policy, log, kat, dinle: (deps.dinleOf || VY.dinleOf)(yer, { env, log: x => log(`kino: ${x}`) }) });
+    const s = await (deps.metnYaz || metnYaz)({ metn: yerMetn }, film, seg, jpg, { env, fetch: f, policy, log, kat, altyazisiz, dinle: altyazisiz ? null : (deps.dinleOf || VY.dinleOf)(yer, { env, log: x => log(`kino: ${x}`) }) });
     if (s.gec) { sil(); log(`kino: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
     if (s.yox) { sil(); isle(c, pn.i); redd(state, id, t); at(s.yox); continue; }
     isle(c, pn.i);
@@ -572,10 +591,10 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
       source: fk, sourceUrl: sehife, publishedAt: new Date(now).toISOString(), alts: [],
       film: { ad: film.ad, il: film.il, rejissor: film.rejissor, ...(film.studiya ? { studiya: film.studiya } : {}), ...(film.q ? { q: film.q } : {}) }, film_kredit: fk,
       esli: { sayt: mf.sayt, sehife, bas, son: Math.round((pn.bas + sc.s) * 10) / 10 }, klip_boyu: Math.round(p.dur * 100) / 100,
-      ssenari: "gemini", ses: false, orijinal_ses: true, qol: "orijinal", ...(s.tercume ? { tercume: s.tercume } : { yalniz_basliq: true }),
+      ssenari: "gemini", ses: false, orijinal_ses: true, qol: "orijinal", ...(s.tercume ? { tercume: s.tercume } : { yalniz_basliq: true }), ...(s.altyazisiz ? { altyazisiz: s.altyazisiz } : {}),
       ...(s.yumor ? { yumor: true } : {}), ...(s.etiket?.length ? { hashtags: s.etiket } : {}),
       menbeVideo: { file: M.FAYL, url: sehife, sehife, kredit: fk }, ...(mf.qutu ? { loqo_ortuk: mf.qutu } : {}) };
-    log(`kino: ${mf.sayt} — ${fk}; ${Math.floor(bas / 60)}:${String(Math.floor(bas % 60)).padStart(2, "0")}-dən ${Math.round(p.dur)} s, ${seg.length} danışıq hissəsi${s.tercume ? `, altyazı əhatəsi ${Math.round(s.tercume.ehate * 100)}%` : " (danışıq yoxdur)"}${s.yumor ? ", yumor" : ""}${mf.qutu ? "; künc loqosunun yeri montaja verilir" : ""} → ${s.title}`);
+    log(`kino: ${mf.sayt} — ${fk}; ${Math.floor(bas / 60)}:${String(Math.floor(bas % 60)).padStart(2, "0")}-dən ${Math.round(p.dur)} s, ${seg.length} danışıq hissəsi, ${s.tercume ? `altyazılı (əhatə ${Math.round(s.tercume.ehate * 100)}%)` : s.altyazisiz ? `altyazısız (${s.altyazisiz})` : "altyazısız (danışıq yoxdur)"}${s.yumor ? ", yumor" : ""}${mf.qutu ? "; künc loqosunun yeri montaja verilir" : ""} → ${s.title}`);
     return x;
   }
   log(`kino: bu dövrədə ${new Set(hovuz.slice(0, CEHD).map(c => c.acar)).size} filmdən video alınmadı (siyahıda ${pool.length})`);
