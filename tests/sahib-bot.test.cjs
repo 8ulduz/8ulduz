@@ -276,7 +276,10 @@ test("sahib-bot: the queue branch is historyless and written with --force-with-l
   assert.match(r.tip, /^[0-9a-f]{40}$/); assert.equal(r.data.items[0].id, "2129999999999999999");
   assert.equal(execFileSync("git", ["-C", bare, "rev-list", "--count", SB.BUDAQ], { encoding: "utf8" }).trim(), "1", "valideynsiz commit");
   assert.equal(execFileSync("git", ["-C", bare, "ls-tree", "--name-only", SB.BUDAQ], { encoding: "utf8" }).trim(), "video-sahib.json", "budaqda yalnız növbə faylı");
-  assert.equal(nv.yaz(d, ""), false, "köhnə uc — yazılmır");
+  // Fərqli məzmun: eyni məzmun eyni saniyədə eyni commit verir və push «up-to-date» olur (lease yoxlanmır).
+  const d2 = { ...d, items: [...d.items, { id: "2129999999999999996", a: "D", u: MP4, bot: 1 }] };
+  assert.equal(nv.yaz(d2, ""), false, "köhnə uc — yazılmır");
+  assert.equal(nv.oxu().tip, r.tip, "budaq dəyişmədi");
   assert.equal(nv.yaz(d, r.tip), true);
   // Yazan işin yolu (novbeYaz): təkrar element yazılmır, ağ siyahıdan keçməyən element atılır, 14 gündən köhnə bot elementi düşür.
   assert.equal(SB.novbeYaz(nv, { id: "2129999999999999999", a: "A", u: MP4 }, NOW), "var");
