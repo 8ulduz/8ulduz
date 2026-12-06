@@ -323,6 +323,24 @@ jobs:
           fi
           gh workflow run token-yoxla.yml --ref main || echo "::warning::Token yoxlaması başladılmadı (növbəti yoxlamada yenə cəhd olunur)."
 
+      # Xəbər gecikməsi (gecikme.yml; sahib 2026-12-06: «yeni xəbərlər 3-5 dəq olur») gündə bir: son 24 saatın aşkarlama gecikməsi,
+      # hədd aşılanda «[sağlamlıq] Xəbər gecikir» issue-su. Bu reponun cədvəli etibarsızdır: onu zəncir başladır (heç işləməyibsə də).
+      # Bu gündə artıq iş varsa və ya siyahı oxunmasa heç nə etmir. Söndürmək: Variables GECIKME=0. API büdcəsi azdırsa (sinif 2) başladılmır.
+      - name: Gecikmə yoxlamasını başlat (gündə bir)
+        if: ${{ !cancelled() && (vars.GECIKME || '1') != '0' && steps.budce.outputs.sinif2 != '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          GECIKME_EVERY: 86400
+        run: |
+          set -uo pipefail
+          last="$(gh run list --workflow gecikme.yml --branch main --limit 1 --json createdAt --jq '.[0].createdAt // "yox"' 2>/dev/null)" || exit 0
+          if [ "$last" != yox ]; then
+            was="$(date -u -d "$last" +%s 2>/dev/null)" || exit 0
+            [ $(( was / GECIKME_EVERY )) -ge $(( $(date -u +%s) / GECIKME_EVERY )) ] && exit 0
+          fi
+          gh workflow run gecikme.yml --ref main || echo "::warning::Gecikmə yoxlaması başladılmadı (növbəti yoxlamada yenə cəhd olunur)."
+
       # Qarşılıqlı nəzarət (koordinator, 2026-12-03, Codex rəyi): GitHub-dan kənar gözətçi (Cloudflare Worker «gozetci»,
       # docs/gozetci-worker.md) hər cron-da öz son vaxtını status ünvanında verir. Burada oxunur: 30 dəqiqədən çox susubsa
       # «[sağlamlıq] Gözətçi susur» issue-su açılır, yenidən işləyəndə özü bağlanır (.github/scripts/gozetci-yoxla.cjs). Variables →
