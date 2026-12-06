@@ -992,28 +992,44 @@ const uzSigir = (c, uzler, o = {}) => { if (o.plan > 0 || !fitsWide(c) || !Array
 // böyüt» — altyazı 42 → 84 olanda blok 99 px qalxdı və 4:5 kadr (iş 47625145566, Məhəmmədi, mənbə 720×900) 831-dən 752 px enə kiçildi):
 // c.kadrAlt — blok().lineTop, blokun xəttinin və loqonun başlanğıcı. fadeTop–lineTop arasında yazı yoxdur, yalnız tündləşmə var — kadrın
 // altı ona qarışır, yazının altında qalmır. Üfüqi kadr (blokUst-ə sığan) əvvəlki kimi tündləşmədən yuxarıda qalır.
+// Tam en, artığı kəsilir (sahib, 2026-12-06: «Tam en, artığı kəsilsin»; Stratolaunch, mənbə 720×1088 — kiçildilmiş kadr Instagramda enin ~60%-ni
+// tutdu, yanlar bulanıq, altı boş: «videonun sağı solu aşağısı niyə görünmür?»). Hündür kadr (tam endəki hündürlüyü lineTop-u keçir; 4:5,
+// 3:4, 9:16-dan enli şaquli) kiçildilmir: eni W, görünən hissəsi yuxarıdan kadrAlt-a qədərdir (kh), artıq hündürlük kəsilir (oy — kəsimin
+// yuxarı yeri, böyüdülmüş klipdə). Kəsimin yeri: üzlər (c.uzler — cerceve) varsa hamısı UZ_KENAR ehtiyatla görünür; üz yoxdursa (və ya
+// bilinmirsə) mərkəz, c.cy (0–1, şaquli fokus) verilibsə onun ətrafı. Üzlər pəncərəyə sığmırsa yuxarıdakı üzün başı saxlanır.
 function tamEnXerite(c) {
   const fh = Math.round(W * c.h / c.w / 2) * 2;
   if (c.blokUst > 0 && fh > c.blokUst) {
-    const alt = Math.max(c.blokUst, c.kadrAlt > 0 ? c.kadrAlt : 0);
-    if (fh <= alt) return { sx: W, sy: fh, ox: 0, oy: 0 };   // tam en sığır: yuxarıdan başlayır, altı keçidin zonasındadır
     // Cüt ölçü aşağı yuvarlanır (koordinator, 2026-12-06): sərhəd tək olanda (1005) yuxarı yuvarlaq kadrı blokun 1 px içinə salırdı (overlay y −1).
-    const sy = Math.floor(alt / 2) * 2, sx = Math.min(W, Math.round(sy * c.w / c.h / 2) * 2);
-    return { sx, sy, ox: -Math.round((W - sx) / 2), oy: -(alt - sy) };
+    const alt = Math.floor(Math.max(c.blokUst, c.kadrAlt > 0 ? c.kadrAlt : 0) / 2) * 2;
+    if (fh <= alt) return { sx: W, sy: fh, ox: 0, oy: 0 };   // tam en sığır: yuxarıdan başlayır, altı keçidin zonasındadır
+    return { sx: W, sy: fh, ox: 0, oy: tamEnKesimYeri(c, fh, alt), kh: alt };
   }
   const ust = c.blokUst > 0 ? c.blokUst - fh : Math.round((H - fh) / 2);
   return { sx: W, sy: fh, ox: 0, oy: -ust };
 }
-// Real kəsim faizi (jurnal, koordinator): mənbə kadrının çıxışda görünməyən payı — tam en 0; 9:16 pəncərə (enin kəsilən hissəsi); şaquli
-// klipin doldurulması (artıq en və ya hündürlük).
+// Hündür tam en kadrında görünən pəncərənin (hündürlüyü kh) böyüdülmüş klipdəki yuxarı yeri (cüt piksel).
+function tamEnKesimYeri(c, fh, kh) {
+  const art = fh - kh, cut = v => Math.max(0, Math.min(art, Math.round(v / 2) * 2));
+  const fokus = Number.isFinite(c.cy) && c.cy >= 0 && c.cy <= 1 ? c.cy * fh - kh / 2 : art / 2;
+  const uz = Array.isArray(c.uzler) ? c.uzler.filter(u => Number.isFinite(u?.y0) && Number.isFinite(u?.y1) && u.y1 > u.y0) : [];
+  if (!uz.length) return cut(fokus);
+  const e = UZ_KENAR * fh, a = Math.min(...uz.map(u => u.y0)) * fh - e, b = Math.max(...uz.map(u => u.y1)) * fh + e;
+  if (b - a > kh) return cut(a);   // üzlər pəncərədən hündürdür: yuxarıdakının başı görünür
+  // Pəncərə üzləri tam içinə alan [b − kh, a] aralığındadır; cüt yuvarlaq bu aralıqdan çıxmasın.
+  const lo = Math.ceil((b - kh) / 2) * 2, hi = Math.floor(a / 2) * 2;
+  return cut(Math.min(Math.max(fokus, lo), Math.max(lo, hi)));
+}
+// Real kəsim faizi (jurnal, koordinator): mənbə kadrının çıxışda görünməyən payı — tam en 0 (hündür kadrda kəsilən hündürlük payı:
+// blokUst/kadrAlt verilibsə, tamEnXerite kh); 9:16 pəncərə (enin kəsilən hissəsi); şaquli klipin doldurulması (artıq en və ya hündürlük).
 function kesimFaizi(c) {
   if (!(c?.w > 0 && c?.h > 0)) return 0;
   const r = c.w / c.h, R = W / H;
-  if (c.tamEn) return 0;
+  if (c.tamEn) { const m = tamEnXerite(c); return m.kh ? Math.round((1 - m.kh / m.sy) * 100) : 0; }
   return Math.round((r > R ? 1 - R / r : 1 - r / R) * 100);
 }
-// Üzlər xəritənin (m) kadrında tam görünürmü (kəsim, örtük üçün böyütmə).
-const uzlerGorunur = (m, uzler) => !Array.isArray(uzler) || uzler.every(u => u.x0 * m.sx - m.ox >= -2 && u.x1 * m.sx - m.ox <= W + 2 && u.y0 * m.sy - m.oy >= -2 && u.y1 * m.sy - m.oy <= H + 2);
+// Üzlər xəritənin (m) kadrında tam görünürmü (kəsim, örtük üçün böyütmə). m.kh — hündür tam en kadrının görünən hündürlüyü.
+const uzlerGorunur = (m, uzler) => !Array.isArray(uzler) || uzler.every(u => u.x0 * m.sx - m.ox >= -2 && u.x1 * m.sx - m.ox <= W + 2 && u.y0 * m.sy - m.oy >= -2 && u.y1 * m.sy - m.oy <= (m.kh || H) + 2);
 
 function clipFilter(c, i) {
   const head = `[${i}:v]fps=${FPS},trim=duration=${c.d.toFixed(2)},setpts=PTS-STARTPTS${c.ic ? `,${icCrop(c).slice(0, -1)}` : ""}`;
@@ -1022,10 +1038,11 @@ function clipFilter(c, i) {
   // Yad örtük üçün böyüdüb kəsmə (video-ortuk.cjs cixar, zum): hazır xəritə ilə.
   if (c.kesim) body = `${head},scale=${c.kesim.sx}:${c.kesim.sy}:flags=bicubic,crop=${W}:${H}:${c.kesim.ox}:${c.kesim.oy}${ort}`;
   else if (c.tamEn) {
-    // Tam en: kadr kəsilmir; fonda onun böyüdülmüş, bulanıq, bir az tünd nüsxəsi.
-    const m = tamEnXerite(c);
+    // Tam en: kadr enində; fonda onun böyüdülmüş, bulanıq, bir az tünd nüsxəsi (kadrın altından blokun zonasına qədər). Hündür kadrın
+    // artıq hündürlüyü kəsilir (m.kh): görünən hissə kadrAlt-a qədərdir, kadr yazının altına düşmür.
+    const m = tamEnXerite(c), kes = m.kh ? `,crop=${W}:${m.kh}:0:${m.oy}` : "";
     body = `${head},split=2[f${i}a][f${i}b];[f${i}b]scale=${W}:${H}:force_original_aspect_ratio=increase:flags=bicubic,crop=${W}:${H},boxblur=30:3,eq=brightness=-0.08[f${i}g];`
-      + `[f${i}a]scale=${m.sx}:${m.sy}:flags=bicubic[f${i}o];[f${i}g][f${i}o]overlay=${-m.ox}:${-m.oy}${ort}`;
+      + `[f${i}a]scale=${m.sx}:${m.sy}:flags=bicubic${kes}[f${i}o];[f${i}g][f${i}o]overlay=${-m.ox}:${m.kh ? 0 : -m.oy}${ort}`;
   }
   else if (!fitsWide(c)) body = `${head},scale=${W}:${H}:force_original_aspect_ratio=increase:flags=bicubic,crop=${W}:${H}${ort}`;
   else {
@@ -1464,7 +1481,8 @@ async function render(a, out, opt = {}) {
     const planN = mv && fitsWide(mv) && a.ortuk?.uzler?.length ? (opt.planDeyisir || planDeyisir)(mv.file) : 0;
     const uzBilgi = mv && Array.isArray(a.ortuk?.uzler) ? { file: mv.file, uzler: a.ortuk.uzler, plan: planN } : null;
     const uzQerar = mv && fitsWide(mv) ? cerceve(mv, uzBilgi ? uzBilgi.uzler : null, { plan: planN }) : null;
-    if (uzQerar) log(`video: çərçivə — ${uzQerar.tamEn ? "kadr kəsilmir, tam en (bulanıq fon)" : "9:16 pəncərə üzü tam içinə alır"}: ${uzQerar.uzSebeb}`);
+    const uzFaiz = uzQerar?.tamEn ? kesimFaizi({ ...uzQerar, blokUst: blok(p).fadeTop, kadrAlt: blok(p).lineTop }) : 0;
+    if (uzQerar) log(`video: çərçivə — ${uzQerar.tamEn ? (uzFaiz ? `tam en, artıq hündürlüyün ${uzFaiz}%-i kəsilir` : "kadr kəsilmir, tam en (bulanıq fon)") : "9:16 pəncərə üzü tam içinə alır"}: ${uzQerar.uzSebeb}`);
     if (sekiller.length) clips = (opt.sekilKlipleri || sekilKlipleri)(sekiller, tl.duration, dir);
     fs.writeFileSync(path.join(dir, "video.ass"), ass(p, tl));
     fs.mkdirSync(path.dirname(out), { recursive: true });
@@ -1498,7 +1516,7 @@ async function render(a, out, opt = {}) {
       ...(sekiller.length ? { sekil: sekiller.length } : {}),
       ...(clips.length ? (shots => ({ goruntu: menbe, klip: new Set(shots.map(s => s.file)).size, kadr: shots.length, kesilen: shots.filter(s => fitsWide(s) && !cerceve(s, uzBilgi && s.file === uzBilgi.file ? uzBilgi.uzler : null, { plan: uzBilgi && s.file === uzBilgi.file ? planN : 0 }).tamEn).length, tam_en: shots.filter(s => cerceve(s, uzBilgi && s.file === uzBilgi.file ? uzBilgi.uzler : null, { plan: uzBilgi && s.file === uzBilgi.file ? planN : 0 }).tamEn).length }))(shotPlan(clips, tl)) : {}) };
     // Çərçivə (koordinator, 2026-12-02): rejim, səbəbi və mənbənin ölçüsü — son qapı (video-ortuk.cjs cerceveSetri) hökmü ilə bir sətirdə yazır.
-    if (mv) { const rejim = !fitsWide(mv) ? "saquli" : meta.kesilen > 0 ? "kesim" : "tam_en"; meta.cerceve = { rejim, sebeb: fitsWide(mv) ? uzQerar?.uzSebeb || "" : `mənbə 9:16-ya yaxındır (en/hündürlük ${(mv.w / mv.h).toFixed(2)} ≤ ${KLIP_SAQULI_HEDD}) — kadrı doldurur`, menbe: `${mv.w}×${mv.h}`, kesim_faiz: rejim === "tam_en" ? 0 : kesimFaizi(mv) }; }
+    if (mv) { const rejim = !fitsWide(mv) ? "saquli" : meta.kesilen > 0 ? "kesim" : "tam_en"; meta.cerceve = { rejim, sebeb: fitsWide(mv) ? uzQerar?.uzSebeb || "" : `mənbə 9:16-ya yaxındır (en/hündürlük ${(mv.w / mv.h).toFixed(2)} ≤ ${KLIP_SAQULI_HEDD}) — kadrı doldurur`, menbe: `${mv.w}×${mv.h}`, kesim_faiz: rejim === "tam_en" ? uzFaiz : kesimFaizi(mv) }; }
     fs.writeFileSync(out.replace(/\.mp4$/i, "") + ".json", JSON.stringify(meta, null, 1));
     if (opt.keepAss) fs.copyFileSync(path.join(dir, "video.ass"), out.replace(/\.mp4$/i, "") + ".ass");
     if (tl.klipSon > 0) log(klipSetri(mv.dur, tl, pencere));
