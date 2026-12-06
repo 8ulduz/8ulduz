@@ -736,7 +736,7 @@ test("youtube: the owner's pick goes up to 3 minutes; its block is logged withou
   assert.equal(Y.shortsReason(info, { ...o, maxS: o.sahibMaxS }), "");
   const yt = require("fs").readFileSync(require("path").join(__dirname, "..", ".github", "scripts", "youtube.cjs"), "utf8");
   assert.match(yt, /shortsReason\(mp4Info\(buf\), shortsOpt\(m, opt\)\)/);
-  assert.match(yt, /const shortsOpt = \(m, opt\) => \(m\?\.sahib \|\| opt\.el \? \{ \.\.\.opt, maxS: opt\.sahibMaxS \} : opt\);/);
+  assert.match(yt, /const shortsOpt = \(m, opt\) => \(\(m\?\.sahib && m\?\.kind !== "hesab"\) \|\| opt\.el \? \{ \.\.\.opt, maxS: opt\.sahibMaxS \} : opt\);/);
   assert.equal(Y.durKeyOf({ kind: "x", sahib: 1, source: "Massimo (X)" }), "sahib");
   const sec = NOW / 1000, logs = [];
   const state = { posted: { a: { t: sec - 3600, v: "SaHiBvIdEo1", k: "x", s: "Massimo (X)", sh: 1 }, b: { t: sec - 3600, v: "SaHiBvIdEo2", k: "x", s: "TMZ (X)", sh: 1 } } };
