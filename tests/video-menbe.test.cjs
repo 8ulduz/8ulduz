@@ -761,7 +761,7 @@ test("X: foreign speech segments ride in the same text request and come back as 
   const p = VD.xPromptOf("Stadionda azarkeşlər gözləyir", "Live from the stadium", "F1", undefined, "We are live from the stadium. The crowd has been waiting for 2 hours.", "en", segs);
   assert.match(p, /"tercume": videodakı danışıq xarici dildədir \(en\)/);
   assert.match(p, /\[2\] 4\.0–9\.5: The crowd has been waiting for 2 hours\./);
-  assert.match(p, /Yalnız JSON qaytar: \{"elave": "\.\.\.", "basliq": "", "qisa_basliq": "", "tercume": \["\.\.\.", "\.\.\."\], "adlar": \[\{"o": "\.\.\.", "az": "\.\.\."\}\]\}/);
+  assert.match(p, /Yalnız JSON qaytar: \{"elave": "\.\.\.", "basliq": "", "qisa_basliq": "", "qisa": "", "tercume": \["\.\.\.", "\.\.\."\], "adlar": \[\{"o": "\.\.\.", "az": "\.\.\."\}\]\}/);
   assert.doesNotMatch(VD.xPromptOf("İzah", "Mətn", "F1"), /tercume/);
   let r = await VY.tercumeYoxla(["Stadiondan canlı yayımdayıq.", "Azarkeşlər 2 saatdır gözləyir."], segs);
   assert.deepEqual(r, { seqmentler: [{ b: 0, s: 4, az: "Stadiondan canlı yayımdayıq." }, { b: 4, s: 9.5, az: "Azarkeşlər 2 saatdır gözləyir." }], ehate: 1 });
