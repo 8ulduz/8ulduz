@@ -1,0 +1,33 @@
+name: Kino sayt ölçüsü (müvəqqəti)
+# Müvəqqəti ölçü (koordinator, 2026-12-06): film saytlarının faylı Actions-dan açıq gəlirmi — ilk 30 s, hündürlük, kadr.
+# PR birləşmir, ölçüdən sonra bağlanır. Repoya və şəbəkələrə yazmır.
+on:
+  pull_request:
+    paths:
+      - .github/workflows/kino-sayt-olcu.yml
+      - .github/scripts/kino-sayt-olcu.cjs
+      - .github/kino-sayt-olcu.json
+permissions:
+  contents: read
+jobs:
+  olc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/scripts/kino-sayt-olcu.cjs
+            .github/kino-sayt-olcu.json
+          sparse-checkout-cone-mode: false
+      - name: ffmpeg
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
+      - name: Ölç
+        run: node .github/scripts/kino-sayt-olcu.cjs .github/kino-sayt-olcu.json kino-olcu
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        if: always()
+        with:
+          name: kino-sayt-olcu
+          path: kino-olcu
+          retention-days: 3
