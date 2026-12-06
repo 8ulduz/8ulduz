@@ -226,9 +226,10 @@ Mətn qaydaları:
 ${VQ.GOSTERIS}
 {dilqayda}
 - basliq: 40–90 simvol, hadisəni deyən sadə cümlə; sonda nöqtə olmasın, «video» sözü olmasın.
+- qisa: ekranda iri hərflə yazılan qısa başlıq, 20–40 simvol, tam sözlərlə, «…» və sonda nöqtə yoxdur.
 - etiket: 3 mövzu etiketi ({etiket_dili}, «#»-siz, boşluqsuz).
 
-Yalnız JSON qaytar: {"sec": <videonun nömrəsi və ya 0>, "istiqamet": <yuxarıdakı istiqamətin nömrəsi>, "basliq": "...", "text": "...", "etiket": ["...", "...", "..."]}
+Yalnız JSON qaytar: {"sec": <videonun nömrəsi və ya 0>, "istiqamet": <yuxarıdakı istiqamətin nömrəsi>, "basliq": "...", "qisa": "...", "text": "...", "etiket": ["...", "...", "..."]}
 
 Videolar:
 {videolar}`;
@@ -262,7 +263,11 @@ async function sec(list, { env = process.env, fetch: f = globalThis.fetch, polic
   const { title, text, why } = d, az = azOf(title, text);
   if (why) return { yox: why, c };
   const etiket = VS.hashtags(j.etiket), ist = Number(j.istiqamet);
-  return { c, title, text, istiqamet: DUNYA_ISTIQAMET.includes(ist) ? ist : 0, ...(etiket.length && !policy({ ...az, summary: etiket.join(" ") }) ? { etiket } : {}) };
+  // Qısa başlıq (sahib, 2026-12-06, Çekmeköy videosu: «şriftləri 2 dəfə böyüt»): dünya videosunda «qisa» yox idi — 79 simvolluq başlıq
+  // iri ölçüyə sığmırdı və 48-ə enirdi. İndi seçim sorğusu onu da yazır; dil və say qapısından keçməsə montaj tam başlığı yazır.
+  const qisa = VS.qisaDilli(j.qisa, c.source, env, { title, text, log });
+  return { c, title, text, istiqamet: DUNYA_ISTIQAMET.includes(ist) ? ist : 0, ...(etiket.length && !policy({ ...az, summary: etiket.join(" ") }) ? { etiket } : {}),
+    ...(qisa && !policy({ ...az, title: qisa }) ? { qisa } : {}) };
 }
 
 // --- Tezlik ---------------------------------------------------------------------------------------------------------------------
@@ -354,7 +359,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   log(`dünya videosu: ${c.a.source} (${c.m.dil}) → ${s.title}`);
   return { id: c.a.id, tur: "dunya", kind: "dunya", title: s.title, summary: "", text: s.text, category: "dunya", source: c.a.source, sourceUrl: c.a.sourceUrl,
     publishedAt: new Date(c.at || now).toISOString(), alts: [], esli: { title: c.a.title, dil: c.m.dil }, istiqamet: s.istiqamet, ssenari: "gemini",
-    ...(s.etiket ? { hashtags: s.etiket } : {}), ...(tercume ? { tercume } : {}), menbeVideo: { file: M.FAYL, url: fayl, sehife: c.a.sourceUrl, kredit: c.a.source } };
+    ...(s.etiket ? { hashtags: s.etiket } : {}), ...(s.qisa ? { qisa: s.qisa } : {}), ...(tercume ? { tercume } : {}), menbeVideo: { file: M.FAYL, url: fayl, sehife: c.a.sourceUrl, kredit: c.a.source } };
 }
 // Dünya klipinin xarici danışığının tərcüməsi — ayrıca, şəkilsiz mətn sorğusu (gemini-say: «tərcümə: dünya»).
 // → { seqmentler, ehate } | { yox: səbəb } | { gec: səbəb }.
@@ -589,7 +594,8 @@ ${VQ.GOSTERIS}
 
 - "qisa_basliq": izah (və ya sənin yazdığın dəqiq izah) 100 simvoldan uzundursa, onun qısa variantını yaz: tam xəbər cümləsi — kim nə
   edib, sonunda feil, ən çox 100 simvol, faktları dəyişmə, nöqtəsiz. İzah 100 simvola sığırsa "" yaz.
-{tercume_qayda}Yalnız JSON qaytar: {"elave": "...", "basliq": "", "qisa_basliq": ""{izah_json}{tercume_json}}
+- "qisa": ekranda iri hərflə yazılan qısa başlıq, 20–40 simvol, tam sözlərlə, yalnız izahdakı və paylaşımdakı faktlar, «…» və sonda nöqtə yoxdur.
+{tercume_qayda}Yalnız JSON qaytar: {"elave": "...", "basliq": "", "qisa_basliq": "", "qisa": ""{izah_json}{tercume_json}}
 
 İzah: {izah}
 Paylaşım (@{hesab}): {esli}{yazi}`;
@@ -683,7 +689,8 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
     const iz = VS.dilLatin(clean(jj?.basliq)).replace(/[.…]+$/, "") || clean(c.c).replace(/[.…]+$/, "");
     if (iz.length >= X_IZAH_MIN && iz.length <= 160 && !policy({ id: c.id, kind: "x", title: iz, summary: iz, category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` })) {
       log(`X videosu: «elave» boşdur — ikinci cümlə kadrdan (kadr yoxlaması)`);
-      return { text: xIzah(iz), izah: iz, gorunti: true, kadrCumle: true, esli };
+      const qisa = VS.qisaDilli(jj?.qisa, [esli, yazi].filter(Boolean).join(" "), env, { title: iz, text: xIzah(iz), log });
+      return { text: xIzah(iz), izah: iz, gorunti: true, kadrCumle: true, esli, ...(qisa && !policy({ id: c.id, kind: "x", title: qisa, summary: qisa, category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` }) ? { qisa } : {}) };
     }
   }
   if (!elave) return { yox: yazi ? "paylaşımda və danışıqda şərhə yetən aydın fakt yoxdur" : "paylaşımda şərhə yetən aydın fakt yoxdur", esli };
@@ -774,7 +781,10 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
     tercume = { dil: yaziDil || "", seqmentler: mn.seqmentler, ehate: mn.ehate };
   }
   // Başlıq həmişə qaytarılır: xHazirla-nın ehtiyatı (xBasliq(c.c)) uzun izahı kəsərdi.
-  return { text: d.text, title: d.title, ...(tercume ? { tercume } : {}), ...(yeniIzah ? { izah: yeniIzah } : {}), ...(gorunti ? { gorunti: true } : {}) };
+  // Qısa başlıq (sahib, 2026-12-06: «şriftləri 2 dəfə böyüt»): X videosunda ekrandakı iri başlıq üçün (dünya videosu kimi).
+  const qisa = VS.qisaDilli(jj?.qisa, dilMenbe, env, { title: d.title, text: d.text, log });
+  return { text: d.text, title: d.title, ...(tercume ? { tercume } : {}), ...(yeniIzah ? { izah: yeniIzah } : {}), ...(gorunti ? { gorunti: true } : {}),
+    ...(qisa && !policy({ ...a0, title: qisa }) ? { qisa } : {}) };
 }
 
 // Kadr yoxlaması (sahib, 2026-11-26 və 2026-11-27: «başa düşülməyən olmasın»). Kadrları montaj redaktoru və video arxivi kimi Gemini
@@ -1072,7 +1082,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
     if (err) { (state.skip ||= {})[c.id] = t; log(`X videosu: fayl alınmadı (${err}) — @${x.a}`); continue; }
     const ad = clean(x.n) || x.a;
     // izah, metn: kadr yoxlaması (xKadrYoxla) bunlara baxır.
-    const out = { id: c.id, tur: "x", kind: "x", title: m.title || xBasliq(c.c), summary: "", text: m.text, izah: xIzah(c.c), metn: "paylasim", ...(m.gorunti ? { gorunti: true } : {}), ...(yid ? { qol: "orijinal", tam: true } : {}), ...(sahib ? { sahib: String(sahib.id), ...(typeof sahib.tr === "boolean" ? { turkiyeSahib: sahib.tr } : {}), ...(sahib.qeyd ? { sahib_qeyd: String(sahib.qeyd) } : {}), ...(sahib.dayan ? { dayan: String(sahib.dayan).slice(0, 240) } : {}) } : {}), ...(m.danisiq ? { metn_menbe: "danisiq", yazi_dil: m.danisiq } : {}), category: "dunya",
+    const out = { id: c.id, tur: "x", kind: "x", title: m.title || xBasliq(c.c), summary: "", text: m.text, izah: xIzah(c.c), metn: "paylasim", ...(m.gorunti ? { gorunti: true } : {}), ...(m.qisa ? { qisa: m.qisa } : {}), ...(yid ? { qol: "orijinal", tam: true } : {}), ...(sahib ? { sahib: String(sahib.id), ...(typeof sahib.tr === "boolean" ? { turkiyeSahib: sahib.tr } : {}), ...(sahib.qeyd ? { sahib_qeyd: String(sahib.qeyd) } : {}), ...(sahib.dayan ? { dayan: String(sahib.dayan).slice(0, 240) } : {}) } : {}), ...(m.danisiq ? { metn_menbe: "danisiq", yazi_dil: m.danisiq } : {}), category: "dunya",
       bolme: clean(D.x.bolme), source: `${ad} (X)`, sourceUrl: sehife, publishedAt: new Date(c.at).toISOString(), alts: [], baxis: Number(x.v), movzu: x.m,
       ...(c.ist ? { istiqamet: c.ist } : {}), ...(m.tercume ? { tercume: m.tercume } : {}), klip_boyu: X_KLIP_BOYU, menbeVideo: { file: M.FAYL, url: x.u, sehife, kredit: `@${x.a} (X)` } };
     if (m.kadrCumle) Object.assign(out, { kadrCumle: true, esli: x.src || "" });

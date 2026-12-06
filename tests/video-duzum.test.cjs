@@ -65,8 +65,11 @@ test("düzüm: the block sits low — the line 1645 (was 1560), ≥ 40 px above 
   assert.ok(V.PLATFORMA.instagram.alt - (b.lineY + V.LF.thick) >= 40);
   // Sahibin işarələdiyi üç yer: başlıqla altyazı arası sıxdır, kredit sətri yoxdur, kreditdən Instagram-a qədər boş zolaq yoxdur.
   assert.ok(b.capTop - b.headBottom <= 12 && p.menbe === false && !qutular(p).some(q => q.stil === "Small"));
-  // 3 sətirlik 96 başlıqda blokun yuxarısı köhnə düzümdən (loqo y 1037) ≥ 100 px aşağıdadır.
-  assert.ok(p.head.lines.length === 3 && b.logoY >= 1037 + 100, `loqo y ${b.logoY}`);
+  // 3 sətirlik 96 başlıqda blokun yuxarısı köhnə düzümdən (loqo y 1037) ≥ 100 px aşağıdadır — altyazının böyüməsi çıxılmaqla (sahib,
+  // 2026-12-06: «altda gedən yazı çox kiçikdir. oxunmur. şriftləri 2 dəfə böyüt» — 42 → 84, iki sətir 98 → 197 px). Blok yalnız
+  // altyazının artımı qədər qalxır, başqa heç nə qalxmır.
+  const capArtim = Math.round(2 * V.CAPF.size * 1.17) - Math.round(2 * 42 * 1.17);
+  assert.ok(p.head.lines.length === 3 && capArtim === 99 && b.logoY >= 1037 + 100 - capArtim, `loqo y ${b.logoY}`);
   // Mənbə açarı: VIDEO_MENBE=1 — sətir qayıdır, xətt onun üçün qalxır.
   assert.equal(V.menbeAcik({ VIDEO_MENBE: "1" }), true);
   assert.equal(V.menbeAcik({}), false);

@@ -9,8 +9,9 @@ const VX = require("../.github/scripts/video-xeta.cjs");
 const job = (name, addim, conclusion = "failure") => ({ name, conclusion, steps: [{ name: "ffmpeg və şrift", conclusion: "success" }, ...(addim ? [{ name: addim, conclusion: "failure" }] : [])] });
 
 test("video xətaları: the failed step decides — gates are rejections, posting/setup/upload failures are real errors", () => {
-  for (const a of ["Videonu yoxla", "Real kadr (bağlı qapı)", "Yad örtük (bağlı qapı)", "Video hazırla"]) assert.equal(VX.tesnif([job("video (avto)", a)]).nov, "qapi", a);
-  for (const a of ["Paylaş", "ffmpeg və şrift", "Xəbər seç", "Səs modeli"]) assert.equal(VX.tesnif([job("video (avto)", a)]).nov, "xeta", a);
+  for (const a of ["Videonu yoxla", "Real kadr (bağlı qapı)", "Yad örtük (bağlı qapı)", "Montaj qapısı (bağlı qapı)"]) assert.equal(VX.tesnif([job("video (avto)", a)]).nov, "qapi", a);
+  // «Video hazırla» 2026-12-06-dan qapı deyil: qəsdən rədd «Montaj qapısı»dadır, montajın düşməsi həqiqi xətadır (ffmpeg, çöküş).
+  for (const a of ["Video hazırla", "Paylaş", "ffmpeg və şrift", "Xəbər seç", "Səs modeli"]) assert.equal(VX.tesnif([job("video (avto)", a)]).nov, "xeta", a);
   assert.deepEqual(VX.tesnif([job("video (avto)", null, "success"), job("tiktok / post", "Paylaş")]), { nov: "xeta", addim: "Paylaş", is: "tiktok / post" }, "TikTok/YouTube yükləməsi də real xətadır");
   assert.equal(VX.tesnif([job("video (avto)", null)]).nov, "bilinmir", "düşən addım yoxdur (vaxt həddi) — real sayılır");
 });
@@ -24,8 +25,8 @@ test("video xətaları: two real errors in the hour open the health issue; gate 
   assert.equal(h.xeta, 2);
   assert.match(h.problem, /^Son 60 dəqiqədə 2 video işi real xəta ilə düşüb \(qapı rəddi sayılmır\):\n- 10:19 UTC — video \(avto\): Paylaş — https:\/\/github\.com\/8ulduz\/8ulduz\/actions\/runs\/109/);
   assert.match(h.problem, /Qapı rəddi \(video tələbə uyğun deyil — nasazlıq deyil\): 5/);
-  const eyni = Array.from({ length: 6 }, (_, i) => x("qapi", "Video hazırla", i));
-  assert.match(VX.hokm(eyni).problem, /Eyni qapı 60 dəqiqədə 6 və ya çox dəfə rədd edib — qapının özü yoxlanmalıdır: Video hazırla \(6\)/);
+  const eyni = Array.from({ length: 6 }, (_, i) => x("qapi", "Montaj qapısı (bağlı qapı)", i));
+  assert.match(VX.hokm(eyni).problem, /Eyni qapı 60 dəqiqədə 6 və ya çox dəfə rədd edib — qapının özü yoxlanmalıdır: Montaj qapısı \(bağlı qapı\) \(6\)/);
 });
 
 test("video xətaları: one run — only the window's failed main runs are read, the health issue opens and later closes itself", async () => {
