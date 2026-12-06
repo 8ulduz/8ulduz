@@ -722,7 +722,9 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   // Kadr cümləsi (koordinator, 2026-12-01 — çoban iti: paylaşımın mətni 32 simvol, izahdan artıq fakt yoxdur): yalnız oxunuşsuz qolda və
   // danışıqsız real kadr videosunda ikinci cümlə kadr yoxlamasının gördüyü və təsdiqlədiyi görünən hərəkətdir (xKadrYoxla, eyni sorğu).
   if (!elave && gorunti && !yazi) {
-    const iz = VS.dilLatin(clean(jj?.basliq)).replace(/[.…]+$/, "") || clean(c.c).replace(/[.…]+$/, "");
+    // Sahibin izahsız bot elementi (sahib-bot.cjs, fx: 1): izahı bu sorğunun «izah» sahəsi yazır (isti hesab kimi) — sahibin elementində
+    // danışıqsız videoda yalnizKadr həmişə doğrudur və «elave» atılır, izah başqa yerdən gəlmir. Yoxlamalar (uzunluq, saytın qaydası, kadr) eynidir.
+    const iz = VS.dilLatin(clean(jj?.basliq)).replace(/[.…]+$/, "") || clean(c.c).replace(/[.…]+$/, "") || (sahib && !clean(c.c) ? VS.dilLatin(clean(jj?.izah)).replace(/[.…]+$/, "") : "");
     if (iz.length >= X_IZAH_MIN && iz.length <= 160 && !policy({ id: c.id, kind: "x", title: iz, summary: iz, category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` })) {
       log(`X videosu: «elave» boşdur — ikinci cümlə kadrdan (kadr yoxlaması)`);
       const qisa = VS.qisaDilli(jj?.qisa, [esli, yazi].filter(Boolean).join(" "), env, { title: iz, text: xIzah(iz), log });
@@ -974,8 +976,22 @@ function sahibGiris(state, id, items = null) {
   return tk > 0 && !(Number(e.tk) >= tk) && (Object.keys(e).length ? Number(e.t) < tk : true) ? { tk } : e;
 }
 const bakuGun = now => new Date(now + 4 * 3600e3).toISOString().slice(0, 10);
-function sahibOxu(file = SAHIB) {
-  try { const j = JSON.parse(fs.readFileSync(file, "utf8")); return (Array.isArray(j?.items) ? j.items : []).filter(x => x && /^\d{5,25}$/.test(String(x.id || ""))); } catch { return []; }
+// Sahibin bot növbəsi (sahib-bot.cjs; koordinator, 2026-12-06): sahib Telegram botuna link və ya ekran şəkli göndərir, element tarixçəsiz
+// «sahib-novbe» budağına düşür; iş axını onu SAHIB_BOT_FAYL-a qoyur və burada repodakı siyahıdan SONRA gəlir (eyni nömrə — repodakı qalır).
+// Bot elementi yalnız ağ siyahıdakı sahələri daşıyır (sahib-bot.cjs elementTemiz): sahibIcaze, dayan, tekrar, danisiq, kadrCumle, tr bot
+// yolu ilə yazılmır — qapılar yumşalmır. Kanal elementi (tur: "kanal", t.me / instagram.com linki) sosial-video.cjs sahibSec-də kanal yolu ilədir.
+const sahibId = x => x && (/^\d{5,25}$/.test(String(x.id || "")) || (x.tur === "kanal" && /^(tg|ig)-[A-Za-z0-9_.-]{2,80}$/.test(String(x.id || "")) && /^https:\/\/(t\.me|www\.instagram\.com)\//.test(String(x.link || ""))));
+function sahibOxu(file = SAHIB, { env = process.env } = {}) {
+  let items = [];
+  try { const j = JSON.parse(fs.readFileSync(file, "utf8")); items = (Array.isArray(j?.items) ? j.items : []).filter(sahibId); } catch { items = []; }
+  if (file === SAHIB && env.SAHIB_BOT_FAYL && env.SAHIB_BOT !== "0") {   // söndürmək: SAHIB_BOT=0
+    try {
+      const SB = require("./sahib-bot.cjs"), var_ = new Set(items.map(x => String(x.id)));
+      const bot = SB.novbeTemiz(JSON.parse(fs.readFileSync(env.SAHIB_BOT_FAYL, "utf8"))).items.filter(x => sahibId(x) && !var_.has(String(x.id)));
+      items = [...items, ...bot];
+    } catch { /* budaq yoxdur və ya oxunmadı — yalnız repodakı siyahı */ }
+  }
+  return items;
 }
 // Növbəti element → { item, qalan, sebeb } (item yoxdursa sebeb: niyə). maxS — montajın bütöv göstərdiyi ən uzun klip (s).
 // trSira: Türkiyənin sırası deyil (sosial-video.cjs turkiyeSira — səbəb) — Türkiyə elementi (tr: true) bu dəfə seçilmir.
@@ -1019,7 +1035,8 @@ function sahibRedd(state, id, sebeb, now, { tr = false, gec = SAHIB_GEC.test(Str
   return sq[id].n >= SAHIB_CEHD;
 }
 // Növbənin elementi → data/reels.json elementi (xNamizedler onu oxuyur).
-const sahibReels = it => ({ id: String(it.id), a: it.a, n: it.n, u: it.u, t: it.t, v: Number(it.v) || 0, m: it.m, c: it.c });
+// Bot elementi izahsız ola bilər (fx: 1, src — paylaşımın mətni; isti hesab kimi): izahı X mətn sorğusu yazır (xMetn), qapılar eynidir.
+const sahibReels = it => ({ id: String(it.id), a: it.a, n: it.n, u: it.u, t: it.t, v: Number(it.v) || 0, m: it.m, c: it.c, ...(it.fx === 1 && !clean(it.c) && clean(it.src) ? { fx: 1, src: String(it.src) } : {}) });
 
 async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f = globalThis.fetch, policy, dir, log = console.log, file = REELS, deps = {}, yalniz = "", sahib = null, evvelRedd = null }) {
   if (typeof policy !== "function") throw new Error("X videosu: saytın qaydası (policyViolation) verilməyib");

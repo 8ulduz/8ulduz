@@ -249,7 +249,8 @@ test("sosial-video: frequency safety — a platform limit answer (2207051, spam,
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "g".repeat(16), title: "Sınaq", text: "Mətn.", link: "https://8ulduz.az/", tur: "kanal" }));
   fs.writeFileSync(path.join(dir, "video.mp4"), "v");
   const state = SV.readState("/yoxdur", NOW), logs = [];
-  const fetch = async u => ({ ok: false, status: 400, json: async () => ({ error: { message: "spam", code: 368 } }), text: async () => "" });
+  const fetch = async u => (String(u).includes("?fields=access_token") ? { ok: true, status: 200, json: async () => ({ id: "1" }) }   // prepare: səhifə açarı
+    : { ok: false, status: 400, json: async () => ({ error: { message: "spam", code: 368 } }), text: async () => "" });
   await SV.paylas({ dir, env: { FB_PAGE_TOKEN: "tok", FB_PAGE_ID: "1", INSTAGRAM: "0" }, now: NOW, state, fetch, log: s => logs.push(s) });
   assert.equal(state.geri?.net, "facebook", logs.join("\n"));
   const f = path.join(dir, "state.json");
@@ -259,14 +260,15 @@ test("sosial-video: frequency safety — a platform limit answer (2207051, spam,
 
 test("sosial-video: Facebook queue — at most 30 Reels in 24 h (official API limit), strong videos (hot, news, channel, weather) 25 minutes after the last Reels, the rest 40", () => {
   const sec = NOW / 1000, st = { facebook: { a: sec - 30 * 60 } };
-  assert.equal(SV.fbNovbe(st, NOW, { tur: "kanal" }, {}), "");
+  const AZK = { tur: "kanal", title: "Bakıda yağış yolları su altında qoyub" };   // Azərbaycan mövzusu (az-movzu.cjs)
+  assert.equal(SV.fbNovbe(st, NOW, AZK, {}), "");
   assert.match(SV.fbNovbe(st, NOW, { tur: "x" }, {}), /son Reels 30 dəq əvvəl, zəif növ — ara 40 dəq/);
   assert.equal(SV.fbNovbe(st, NOW, { tur: "x", qaynar: { say: 6 } }, {}), "", "qaynar hadisə güclüdür");
   assert.match(SV.fbNovbe({ facebook: { a: sec - 10 * 60 } }, NOW, {}, {}), /ara 25 dəq/);
   const dolu = { facebook: Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`f${i}`, sec - 3600 - i * 1800])) };
-  assert.match(SV.fbNovbe(dolu, NOW, { tur: "kanal" }, {}), /24 saatda 30 Reels \(hədd 30\)/);
-  assert.equal(SV.fbNovbe(dolu, NOW, { tur: "kanal" }, { VIDEO_TEZLIK: "kohne" }), "", "köhnə qayda: növbə yoxdur");
-  assert.equal(SV.fbNovbe(dolu, NOW, { tur: "kanal" }, { FB_GUNDE: "40" }), "");
+  assert.match(SV.fbNovbe(dolu, NOW, AZK, {}), /24 saatda 30 Reels \(hədd 30\)/);
+  assert.equal(SV.fbNovbe(dolu, NOW, AZK, { VIDEO_TEZLIK: "kohne" }), "", "köhnə qayda: növbə yoxdur");
+  assert.equal(SV.fbNovbe(dolu, NOW, AZK, { FB_GUNDE: "40" }), "");
 });
 
 test("sosial-video: when a video goes — Baku day hours, 2 hours apart, at most 8 a day (all owner-tunable)", () => {

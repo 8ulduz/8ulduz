@@ -1,0 +1,66 @@
+name: Sahibin bot növbəsi
+# Sahibin Telegram əmrlərinin yazan işi (sahib-bot.cjs; koordinator, 2026-12-06; docs/sosial-video.md «Sahibin Telegram əmrləri»).
+# Botu işlədən iş (izle.yml) Telegram tokenini saxlayır və repoya yazmır (2026-12-03 auditi: sirri olan iş yalnız oxuyur). O, sahibin
+# tapşırığını bu işə dispatch edir:
+#   tur: novbe — element (JSON) yenidən ağ siyahıdan keçir (sahib-bot.cjs elementTemiz: qapı sahələri — sahibIcaze, dayan, tekrar,
+#                danisiq, kadrCumle, tr — yazılmır) və tarixçəsiz «sahib-novbe» budağına əlavə olunur (yalnız video-sahib.json,
+#                valideynsiz commit, --force-with-lease; main-ə heç nə yazılmır, Pages yığımı başlamır);
+#   tur: issue — sahibin sərbəst mətni «[sahib] …» başlıqlı GitHub issue-su olur.
+# Bu işə heç bir sirr verilmir. Dispatch-ı yalnız yazma icazəsi olan (bot işinin GITHUB_TOKEN-i, repo sahibi) başlada bilər.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tur:
+        description: 'novbe (element budağa) və ya issue (sahibin qeydi)'
+        type: choice
+        options: [novbe, issue]
+        required: true
+      element:
+        description: 'tur: novbe — növbə elementi (JSON, sahib-bot.cjs SAHELER)'
+        required: false
+        default: ''
+      basliq:
+        description: 'tur: issue — başlıq («[sahib] …»)'
+        required: false
+        default: ''
+      metn:
+        description: 'tur: issue — mətn'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+# Yazılar bir-bir: eyni anda iki element gəlsə ikincisi birincini gözləyir (lease yenə qoruyur).
+concurrency:
+  group: sahib-novbe
+  cancel-in-progress: false
+
+jobs:
+  yaz:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write   # yalnız «sahib-novbe» budağına (sahib-bot.cjs budaqNovbe)
+      issues: write     # yalnız «[sahib] …» issue-su
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/scripts/sahib-bot.cjs
+          sparse-checkout-cone-mode: false
+      - name: Növbəyə yaz
+        if: inputs.tur == 'novbe'
+        env:
+          SAHIB_ELEMENT: ${{ inputs.element }}
+        run: node .github/scripts/sahib-bot.cjs novbe
+      - name: Issue
+        if: inputs.tur == 'issue'
+        env:
+          SAHIB_BASLIQ: ${{ inputs.basliq }}
+          SAHIB_METN: ${{ inputs.metn }}
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/sahib-bot.cjs issue

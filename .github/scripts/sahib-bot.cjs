@@ -1,0 +1,516 @@
+#!/usr/bin/env node
+// Sahibin Telegram əmrləri (koordinator, 2026-12-06: «sahib Claude sessiyası açıq olmayanda da video tapşırığı verə bilsin»).
+// Sahib saytın botuna yazır; bot (izle.cjs-in getUpdates dövrəsi — tokenin yeganə istehlakçısı) onun mesajını bu modula ötürür:
+//   1. Link (x.com/…/status/…, t.me/<kanal>/<nömrə>, instagram.com/reel/…) → sahibin bot növbəsi («sahib-novbe» budağı). sosial-video
+//      onu .github/video-sahib.json ilə birləşdirib oxuyur (video-dunya.cjs sahibOxu, SAHIB_BOT_FAYL) — bütün qapılar və növbə qaydası ilə.
+//   2. Ekran şəkli (Videolentin «Çox baxılan»ı və ya X tətbiqi) → Gemini (bir sorğu, alınmasa ikinci model) hesabı, izahı, baxış sayını
+//      oxuyur; video Videolentin siyahılarında (canlı «live», saytın data/reels.json-u, sahibin siyahısı, main-in köhnə nüsxələri) axtarılır.
+//   3. Sərbəst mətn (şikayət, yeni qayda) → GitHub issue «[sahib] …». Kod dəyişikliyini bot etmir — koordinator baxır.
+//   /men — hər istifadəçiyə öz chat nömrəsi (sahib onu koordinatora deyir, koordinator Variables-a SAHIB_TELEGRAM yazır).
+//   /novbe — sahibə növbədəki tapşırıqları göstərir.
+// SAHIB_TELEGRAM boşdursa sahib rejimi bağlıdır: heç bir chat növbəyə və issue-ya yaza bilmir, mesajlar oxucu axını kimi işlənir.
+// Qapılar bot yolu ilə yumşalmır: element yalnız ağ siyahıdakı sahələri daşıyır (sahibIcaze, dayan, tekrar, danisiq kimi sahələr yoxdur),
+// qan qadağası, yad örtük, azyaşlı qapısı, 3 dəqiqə (176 s), Türkiyə payı, saatda 4 video, saytın qaydası (qırmızı xətt 2) qalır.
+// X faylı X yazıçısının yolu ilədir (api.fxtwitter.com, açarsız, girişsiz — x_yazici.py best_mp4). YouTube/TikTok/Facebook pleyerindən fayl
+// çıxarılmır; Instagram yalnız siyahıdakı hesablardan Business Discovery ilə (video-kanal.cjs). X-də girişsiz axtarış, CAPTCHA yoxdur.
+// Bot işi (Telegram tokeni olan izle.yml) repoya yazmır (2026-12-03 auditi): budağı yalnız oxuyur, elementi və issue-nu sirrsiz
+// .github/workflows/sahib-novbe.yml işinə dispatch edir; o iş elementi yenidən ağ siyahıdan keçirib budağa yazır və ya issue açır.
+// Chat nömrələri açıq repoya düşmür: növbə faylında və issue-da yoxdur (yalnız izle-nin şifrəli vəziyyətində və Variables-da).
+// Bu modul yerli modul yükləmir (sosial-video.yml-in seyrək yükləməsi üçün yüngüldür): saytın qaydası çağırandan (izle.cjs loadApp) gəlir.
+"use strict";
+const fs = require("node:fs"), path = require("node:path");
+
+const ROOT = path.join(__dirname, "..", "..");
+const BUDAQ = "sahib-novbe", FAYL_AD = "video-sahib.json";
+const MAX_S = 176;              // 3 dəqiqə qaydası (sahib, 2026-12-06; sosial-video.cjs sahibMaxS)
+const SAHIB_CEHD = 3;           // video-dunya.cjs SAHIB_CEHD
+const SAXLA_GUN = 14;
+const LINK_MAX = 3;             // bir mesajda ən çox 3 link
+const GEMINI_MESAJ = 2;         // bir ekran şəklinə ən çox 2 sorğu (birinci model cavab verməsə ikincisi)
+const MAX_BITRATE = 1_000_000;
+const UA = "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)";
+const LIVE = "https://raw.githubusercontent.com/8ulduz/8ulduz/live/m/";
+const SAYT_REELS = "https://8ulduz.az/data/reels.json";
+const GEMINI = "https://generativelanguage.googleapis.com/v1beta/models";
+const LINK_YOX = "Linkini göndərin (X-də: Paylaş → Linki kopyala).";
+
+const clean = s => String(s ?? "").replace(/\s+/g, " ").trim();
+const qisa = (s, n = 90) => { const t = clean(s); return t.length > n ? `${t.slice(0, n - 1)}…` : t; };
+const FOLD = { "ə": "e", "ı": "i", "ö": "o", "ü": "u", "ğ": "g", "ş": "s", "ç": "c" };
+const katla = s => String(s || "").toLocaleLowerCase("az").replace(/[əıöüğşç]/g, ch => FOLD[ch]).normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^\p{L}\p{N}]+/gu, "");
+const kokler = s => new Set(String(s || "").toLocaleLowerCase("az").replace(/[əıöüğşç]/g, ch => FOLD[ch]).normalize("NFKD").replace(/[̀-ͯ]/g, "")
+  .split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 3).map(w => w.slice(0, 5)));
+const bakuVaxt = now => new Date(now + 4 * 3600e3).toISOString().slice(0, 16).replace("T", " ");
+const readJson = f => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return null; } };
+
+// --- Sahib kimdir --------------------------------------------------------------------------------------------------------------------
+const sahibChat = (env = process.env) => { const s = String(env.SAHIB_TELEGRAM || "").trim(); return /^-?\d{3,20}$/.test(s) ? s : ""; };
+const sahibdir = (msg, env = process.env) => Boolean(msg?.chat?.type === "private" && sahibChat(env) && String(msg.chat.id) === sahibChat(env));
+const sekilDoc = msg => /^image\/(jpeg|png|webp)$/.test(String(msg?.document?.mime_type || ""));
+const emr = text => (/^\/([A-Za-z]+)(?:@\w+)?(?:\s|$)/.exec(String(text || "").trim()) || [])[1]?.toLowerCase() || "";
+
+// Yeniləmə kimə gedir: "men" (hər kəs), "sahib" (yalnız SAHIB_TELEGRAM-ın şəxsi söhbəti) və ya null (izle.cjs handle — oxucu axını).
+// Sahibin «/start», «/izlediklerim», «/dayandir» kimi əmrləri və düymələri (callback) oxucu axınında qalır.
+function ayir(u, env = process.env) {
+  const msg = u?.message;
+  if (!msg || msg.chat?.type !== "private") return null;
+  if (emr(msg.text) === "men") return "men";
+  if (!sahibdir(msg, env)) return null;
+  if (Array.isArray(msg.photo) && msg.photo.length || sekilDoc(msg)) return "sahib";
+  if (typeof msg.text !== "string" || !clean(msg.text)) return null;
+  if (msg.text.trim().startsWith("/")) return emr(msg.text) === "novbe" ? "sahib" : null;
+  return "sahib";
+}
+
+// --- Linklər --------------------------------------------------------------------------------------------------------------------------
+function linkler(text) {
+  const out = [], s = String(text || "");
+  for (const m of s.matchAll(/(?:https?:\/\/)?(?:www\.|mobile\.|m\.)?(?:x|twitter|fxtwitter|vxtwitter|fixupx)\.com\/([A-Za-z0-9_]{1,20})\/status(?:es)?\/(\d{5,25})/gi))
+    out.push({ tur: "x", a: m[1].toLowerCase() === "i" ? "" : m[1], id: m[2] });
+  for (const m of s.matchAll(/(?:https?:\/\/)?(?:www\.)?(?:x|twitter)\.com\/i\/(?:web\/)?status\/(\d{5,25})/gi)) if (!out.some(o => o.id === m[1])) out.push({ tur: "x", a: "", id: m[1] });
+  for (const m of s.matchAll(/(?:https?:\/\/)?t\.me\/(?:s\/)?([A-Za-z][A-Za-z0-9_]{3,31})\/(\d{1,10})/gi)) out.push({ tur: "tg", kanal: m[1], post: m[2] });
+  for (const m of s.matchAll(/(?:https?:\/\/)?(?:www\.)?instagram\.com\/(?:([A-Za-z0-9_.]{1,30})\/)?(?:reels?|p|tv)\/([A-Za-z0-9_-]{5,40})/gi)) out.push({ tur: "ig", hesab: m[1] || "", kod: m[2] });
+  for (const m of s.matchAll(/(?:https?:\/\/)?(?:www\.|m\.)?(youtube\.com|youtu\.be|tiktok\.com|vm\.tiktok\.com|facebook\.com|fb\.watch)\/\S+/gi)) out.push({ tur: "yox", host: m[1].toLowerCase() });
+  return out;
+}
+
+// X yazıçısının mp4 seçimi (x_yazici.py best_mp4, video-x-isti.cjs mp4): bitrate ≤ 1 Mbit/s olanların ən yaxşısı.
+function mp4(video) {
+  let best = null;
+  for (const f of video?.formats || []) {
+    const u = String(f?.url || ""), r = f?.bitrate;
+    if (f?.container === "mp4" && Number.isInteger(r) && r > 0 && r <= MAX_BITRATE && /^https:\/\/video\.twimg\.com\/[^\s]+\.mp4(\?[^\s]*)?$/.test(u) && (!best || r > best[0])) best = [r, u];
+  }
+  if (best) return best[1];
+  const u = String(video?.url || "");   // formats yoxdursa FxTwitter-in öz seçimi (yalnız video.twimg.com mp4)
+  return /^https:\/\/video\.twimg\.com\/[^\s]+\.mp4(\?[^\s]*)?$/.test(u) ? u : "";
+}
+
+// --- Növbə faylı ---------------------------------------------------------------------------------------------------------------------
+// Bot elementinin sahələri (ağ siyahı). sahibIcaze, dayan, tekrar, danisiq, kadrCumle, tr kimi qapı sahələri bot yolu ilə yazılmır.
+const SAHELER = ["id", "a", "n", "u", "t", "v", "m", "c", "src", "fx", "dur", "link", "tur", "gelib", "qeyd"];
+function elementTemiz(it) {
+  if (!it || typeof it !== "object") return null;
+  const o = {};
+  for (const k of SAHELER) if (it[k] != null && it[k] !== "") o[k] = typeof it[k] === "string" ? String(it[k]).slice(0, k === "src" ? 600 : 420) : it[k];
+  o.bot = 1;
+  const x = /^\d{5,25}$/.test(String(o.id || "")) && !o.tur;
+  const k = o.tur === "kanal" && /^(tg|ig)-[A-Za-z0-9_.-]{2,80}$/.test(String(o.id || "")) && /^https:\/\/(t\.me|www\.instagram\.com)\//.test(String(o.link || ""));
+  return x || k ? o : null;
+}
+const bosNovbe = () => ({ qeyd: "Sahibin Telegram botu ilə verdiyi tapşırıqlar (sahib-bot.cjs). sosial-video .github/video-sahib.json ilə birləşdirib oxuyur; qapılar eynidir.", items: [] });
+const novbeTemiz = j => ({ ...bosNovbe(), items: (Array.isArray(j?.items) ? j.items : []).map(elementTemiz).filter(Boolean) });
+
+const GIT_ENV = { GIT_AUTHOR_NAME: "8ulduz-bot", GIT_AUTHOR_EMAIL: "bot@8ulduz.az", GIT_COMMITTER_NAME: "8ulduz-bot", GIT_COMMITTER_EMAIL: "bot@8ulduz.az" };
+function gitRunner(cwd = ROOT) {
+  const { execFileSync } = require("node:child_process");
+  return (args, input) => String(execFileSync("git", args, { cwd, input, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, ...GIT_ENV }, timeout: 60000 })).trim();
+}
+// Budaq tarixçəsizdir (x-novbe kimi): hər yazı içində yalnız video-sahib.json olan valideynsiz commit, --force-with-lease ilə.
+function budaqNovbe(git, budaq = BUDAQ) {
+  return {
+    oxu() {
+      const tip = (git(["ls-remote", "--heads", "origin", `refs/heads/${budaq}`]) || "").split(/\s+/)[0] || "";
+      if (!tip) return { tip: "", data: bosNovbe() };
+      git(["fetch", "-q", "--depth", "1", "origin", `+refs/heads/${budaq}:refs/remotes/origin/${budaq}`]);
+      return { tip, data: novbeTemiz(JSON.parse(git(["show", `refs/remotes/origin/${budaq}:${FAYL_AD}`]))) };
+    },
+    yaz(data, tip) {
+      const blob = git(["hash-object", "-w", "--stdin"], `${JSON.stringify(data, null, 1)}\n`);
+      const tree = git(["mktree"], `100644 blob ${blob}\t${FAYL_AD}\n`);
+      const commit = git(["commit-tree", tree, "-m", "Sahibin bot növbəsi"]);
+      try { git(["push", "-q", `--force-with-lease=refs/heads/${budaq}:${tip}`, "origin", `${commit}:refs/heads/${budaq}`]); return true; } catch { return false; }
+    },
+  };
+}
+
+// Sahibin repodakı siyahısı (.github/video-sahib.json) və sosial-video-nun növbə qeydləri (state.sq; keşdən, yalnız oxunur).
+const repoSiyahi = ctx => (readJson(path.join(ctx.root, ".github", FAYL_AD))?.items || []).filter(x => x && x.id);
+const sqOf = ctx => readJson(ctx.env.SAHIB_SV_STATE || path.join(ctx.root, ".sosial-video", "state.json"))?.sq || {};
+function gozleyir(it, sq) {
+  const e = sq?.[String(it.id)] || {};
+  return !e.s && !(Number(e.n) >= SAHIB_CEHD) && !(Number(it.dur) > MAX_S) && !it.dayan;
+}
+// Bütün növbə (repo + bot) gözləyənləri, sosial-video-nun sırası ilə (video-dunya.cjs sahibOxu: əvvəl repo, sonra bot).
+function gozleyenler(ctx, data) {
+  const sq = sqOf(ctx), repo = repoSiyahi(ctx), ids = new Set(repo.map(x => String(x.id)));
+  return [...repo, ...data.items.filter(x => !ids.has(String(x.id)))].filter(x => gozleyir(x, sq));
+}
+// Yazı (2026-12-03 auditi: sirri olan iş repoya yazmır — tests/veziyyet.test.cjs): bot işi (izle.yml, Telegram tokeni) budağı yalnız
+// oxuyur, elementi və issue-nu sirrsiz «sahib-novbe.yml» işinə dispatch ilə ötürür (actions: write). O iş elementi yenidən ağ siyahıdan
+// keçirir və budağa yazır. Bot dispatch-dan sonra budağı dəqiqədə bir yoxlayır (tesdiq): element 10 dəqiqədə görünməsə sahibə yazır.
+const TESDIQ_DEQ = 10;
+async function gonder(ctx, inputs) {
+  const r = await ghApi(ctx, "POST", "/actions/workflows/sahib-novbe.yml/dispatches", { ref: ctx.env.SAHIB_REF || "main", inputs });
+  return r.ok;
+}
+// → { n: növbədəki yeri, var: artıq var idimi } və ya { xeta }.
+async function elaveEt(ctx, item, chat) {
+  let r;
+  try { r = ctx.novbe.oxu(); } catch (e) { return { xeta: `növbə budağı oxunmadı (${qisa(e?.message || e, 80)}) — bir az sonra yenidən göndərin` }; }
+  // Bu işdə göndərilib, budaqda hələ görünməyən elementlər də sayılır (ikinci dəfə göndərilmir).
+  const data = { ...r.data, items: [...r.data.items, ...ctx.gonderilen.filter(x => !r.data.items.some(y => String(y.id) === String(x.id)))] };
+  const yer = d => { const g = gozleyenler(ctx, d), k = g.findIndex(x => String(x.id) === String(item.id)); return k >= 0 ? k + 1 : 0; };
+  if (data.items.some(x => String(x.id) === String(item.id)) || repoSiyahi(ctx).some(x => String(x.id) === String(item.id))) return { n: yer(data), var: true };
+  const temiz = elementTemiz(item);
+  if (!temiz) return { xeta: "element qurulmadı" };
+  if (!(await ctx.gonder({ tur: "novbe", element: JSON.stringify(temiz) }))) return { xeta: "növbəyə yazılmadı (GitHub yazan işi başlatmadı) — bir az sonra yenidən göndərin" };
+  ctx.gonderilen.push(temiz);
+  ctx.gozle.push({ id: String(temiz.id), chat: String(chat), t: ctx.now(), link: linkOf(temiz) });
+  return { n: yer({ ...data, items: [...data.items, temiz] }) };
+}
+// Dispatch olunan elementlər budağa düşdümü (izle.cjs dövrəsi, dəqiqədə ən çox bir oxu). → sahibə xəbərdarlıqlar (yalnız alınmayanda).
+async function tesdiq(ctx) {
+  if (!ctx.gozle.length || ctx.now() - ctx.sonTesdiq < 60e3) return [];
+  ctx.sonTesdiq = ctx.now();
+  let items;
+  try { items = ctx.novbe.oxu().data.items; } catch { return []; }
+  const out = [], sil = id => { ctx.gonderilen = ctx.gonderilen.filter(x => String(x.id) !== id); };
+  ctx.gozle = ctx.gozle.filter(g => {
+    if (items.some(x => String(x.id) === g.id)) { sil(g.id); return false; }
+    if (ctx.now() - g.t < TESDIQ_DEQ * 60e3) return true;
+    sil(g.id);
+    out.push(cavab(g.chat, `⚠️ Növbəyə yazılmadı: ${g.link} — yazan iş (sahib-novbe.yml) ${TESDIQ_DEQ} dəqiqədə yazmadı. Linki yenidən göndərin.`));
+    return false;
+  });
+  return out;
+}
+// Yazan iş (sahib-novbe.yml, sirrsiz): elementi yenidən ağ siyahıdan keçirir, budağa əlavə edir; 14 gündən köhnə bot elementləri düşür.
+// nv: budaqNovbe. → "yazıldı" | "var" | "" (alınmadı).
+function novbeYaz(nv, element, now = Date.now()) {
+  const it = elementTemiz(element);
+  if (!it) throw new Error("element ağ siyahıdan keçmir");
+  for (let i = 0; i < 3; i++) {
+    const r = nv.oxu();
+    if (r.data.items.some(x => String(x.id) === String(it.id))) return "var";
+    const items = [...r.data.items.filter(x => now - (Date.parse(x.gelib || "") || now) <= SAXLA_GUN * 86400e3), it];
+    if (nv.yaz({ ...r.data, items }, r.tip)) return "yazıldı";
+  }
+  return "";
+}
+
+// --- Şəbəkə --------------------------------------------------------------------------------------------------------------------------
+async function getJson(ctx, url, headers = {}) {
+  try {
+    const r = await ctx.fetch(url, { headers: { "user-agent": UA, accept: "application/json", ...headers }, signal: AbortSignal.timeout(20000) });
+    return r?.ok ? await r.json() : null;
+  } catch { return null; }
+}
+async function fxStatus(ctx, a, id) {
+  for (let i = 0; i < 2; i++) {
+    const j = await getJson(ctx, `https://api.fxtwitter.com/${a || "i"}/status/${id}`);
+    if (j?.tweet) return j.tweet;
+  }
+  return null;
+}
+async function canliReels(ctx) {
+  const slot = Math.floor((ctx.now() / 1000 - 45) / 60);
+  for (const m of [slot, slot - 1]) { const j = await getJson(ctx, `${LIVE}${m}/reels.json`); if (Array.isArray(j?.items) && j.items.length) return j.items; }
+  return [];
+}
+const saytReels = async ctx => (await getJson(ctx, `${SAYT_REELS}?t=${Math.floor(ctx.now() / 6e4)}`))?.items || [];
+async function ghApi(ctx, method, p, body) {
+  const tok = ctx.env.GH_TOKEN || ctx.env.GITHUB_TOKEN, repo = ctx.env.GITHUB_REPOSITORY || "8ulduz/8ulduz";
+  if (!tok) return { ok: false, status: 0, j: null };
+  try {
+    const r = await ctx.fetch(`https://api.github.com/repos/${repo}${p}`, { method, headers: { authorization: `Bearer ${tok}`, accept: "application/vnd.github+json", "user-agent": "8ulduz-sahib-bot", ...(body ? { "content-type": "application/json" } : {}) },
+      ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(20000) });
+    return { ok: r.ok, status: r.status, j: await r.json().catch(() => null) };
+  } catch { return { ok: false, status: 0, j: null }; }
+}
+// main-in köhnə data/reels.json nüsxələri (git log): 12 saatdan bir, ən çox SAHIB_TARIXCE (10) nüsxə — yalnız əvvəlki siyahılarda tapılmayanda.
+async function* tarixce(ctx) {
+  const say = Math.min(20, Math.max(0, Number(ctx.env.SAHIB_TARIXCE ?? 10) || 0)), repo = ctx.env.GITHUB_REPOSITORY || "8ulduz/8ulduz", gorulen = new Set();
+  for (let k = 1; k <= say; k++) {
+    const until = new Date(ctx.now() - k * 12 * 3600e3).toISOString();
+    const r = await ghApi(ctx, "GET", `/commits?path=data/reels.json&per_page=1&until=${encodeURIComponent(until)}`);
+    const sha = Array.isArray(r.j) ? r.j[0]?.sha : "";
+    if (!/^[0-9a-f]{40}$/.test(sha || "") || gorulen.has(sha)) continue;
+    gorulen.add(sha);
+    const j = await getJson(ctx, `https://raw.githubusercontent.com/${repo}/${sha}/data/reels.json`);
+    if (Array.isArray(j?.items)) yield [`main-in ${bakuVaxt(Date.parse(until))} nüsxəsi`, j.items];
+  }
+}
+
+// --- Telegram ------------------------------------------------------------------------------------------------------------------------
+const cavab = (chat_id, text) => ({ method: "sendMessage", chat_id: String(chat_id), text: String(text).slice(0, 4000), link_preview_options: { is_disabled: true } });
+// Sahibə xəbər (sosial-video: paylaşıldı / getmədi). Heç vaxt atmır; göndərildimi qaytarır.
+async function bildir(env, text, f = globalThis.fetch) {
+  const chat = sahibChat(env);
+  if (!chat || !env.TELEGRAM_BOT_TOKEN || typeof f !== "function") return false;
+  try {
+    const r = await f(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ chat_id: chat, text: String(text).slice(0, 4000), link_preview_options: { is_disabled: true } }), signal: AbortSignal.timeout(15000) });
+    return Boolean((await r.json().catch(() => ({})))?.ok);
+  } catch { return false; }
+}
+// Qapının səbəbi sahibin dilində (jurnaldakı texniki səbəb mötərizədə qalır).
+const DOST = [
+  [/qan və ya meyit|(?<![\p{L}])qan(?![\p{L}])|qanlı|meyit|cəsəd|ölüm anı/iu, "qan qaydasına görə getmədi"],
+  [/azyaşlı|uşaq/iu, "azyaşlı qaydasına görə getmədi"],
+  [/çılpaq/iu, "çılpaqlıq qaydasına görə getmədi"],
+  [/örtük|loqo|su nişan|altyazı/iu, "yad loqo və ya yazı örtülə bilmədi"],
+  [/3 dəqiqə|dəqiqədən uzun/iu, "3 dəqiqədən uzundur — yarımçıq kəsilmir"],
+  [/saytın qaydası|mənbə qaydası|qırmızı xətt/iu, "saytın mənbə qaydasına görə (qırmızı xətt 2) getmədi"],
+  [/siyahıda yoxdur|tapılmadı|oxunmur/iu, "paylaşım siyahıdakı mənbələrdə tapılmadı"],
+  [/fakt yoxdur|mətni qısadır|izah yazılmadı/iu, "izah üçün aydın fakt tapılmadı"],
+];
+function sebebDost(sebeb) {
+  const s = clean(sebeb), d = DOST.find(([re]) => re.test(s));
+  return d ? `${d[1]} (${qisa(s, 220)})` : `getmədi: ${qisa(s, 260)}`;
+}
+const linkOf = it => it?.link || (/^\d{5,25}$/.test(String(it?.id || "")) ? `https://x.com/${it.a || "i"}/status/${it.id}` : String(it?.id || ""));
+// sosial-video paylas: sahibin bot elementi FB və ya IG-yə getdi.
+async function paylasildi(env, x, links = {}, f = globalThis.fetch) {
+  const s = [["Instagram", links.instagram], ["Facebook", links.facebook]].filter(([, l]) => l).map(([ad, l]) => `${ad}: ${l}`);
+  return bildir(env, `✅ Paylaşıldı: ${qisa(x?.title, 160)}${s.length ? `\n${s.join("\n")}` : ""}\nMənbə: ${x?.sourceUrl || ""}`, f);
+}
+// sosial-video sahibXeta: element son cəhddə də keçmədi.
+const getmedi = (env, it, sebeb, f = globalThis.fetch) => bildir(env, `❌ Getmədi: ${linkOf(it)}\n${sebebDost(sebeb)}`, f);
+
+// --- Gemini (ekran şəkli) ------------------------------------------------------------------------------------------------------------
+const EKRAN_PROMPT = `Bu ekran şəklini 8ulduz.az saytının sahibi video tapşırığı kimi göndərib. Şəkildə nə olduğunu müəyyən et və yalnız JSON qaytar:
+{"ekran": "videolent", "hesab": "", "istifadeci": "", "izah": "", "baxis": "", "metn": "", "izah_az": "", "tesvir": ""}
+- "ekran": "videolent" — 8ulduz.az saytının Videolent ekranı (şaquli video, aşağıda «Hesab · N min baxış» sətri, altında azərbaycanca izah,
+  «X-də bax ↗» və ya «Xəbəri oxu», «Paylaş» düymələri); "x" — X (Twitter) tətbiqinin və ya saytının videolu paylaşımı; "diger" — başqa hər şey.
+- "hesab": ekrandakı hesab adı olduğu kimi (Videolentdə «·»-dan əvvəlki ad; X-də göstərilən ad).
+- "istifadeci": @ ilə yazılan istifadəçi adı görünürsə, @ işarəsiz; yoxdursa "".
+- "izah": Videolentdə hesab sətrinin altındakı mətn, olduğu kimi; yoxdursa "".
+- "baxis": baxış sayı ekranda necə yazılıbsa («94 min baxış», «2,1 mln baxış», «1.2M views»); yoxdursa "".
+- "metn": X paylaşımının mətni olduğu kimi (ilk 300 simvol); yoxdursa "".
+- "izah_az": videonun nə haqqında olduğu — bir neytral cümlə, azərbaycanca.
+- "tesvir": şəkildə nə göründüyü — bir cümlə, azərbaycanca.
+Görünməyən sahəni uydurma, "" yaz.`;
+async function geminiSekil(ctx, b64, mime) {
+  const keys = [...new Set([ctx.env.GEMINI_API_KEY, ctx.env.GEMINI_API_KEY_2].filter(Boolean))];
+  const models = String(ctx.env.SAHIB_GEMINI_MODEL || "gemini-flash-lite-latest,gemini-flash-latest").split(",").map(clean).filter(Boolean);
+  const body = JSON.stringify({ contents: [{ role: "user", parts: [{ text: EKRAN_PROMPT }, { inline_data: { mime_type: mime, data: b64 } }] }],
+    generationConfig: { temperature: 0.1, maxOutputTokens: 1500, responseMimeType: "application/json" } });
+  let sorgu = 0;
+  for (const model of models) for (const key of keys) {
+    if (sorgu >= GEMINI_MESAJ) return null;
+    sorgu++; ctx.say.gemini++;
+    try {
+      const r = await ctx.fetch(`${GEMINI}/${model}:generateContent`, { method: "POST", body, headers: { "x-goog-api-key": key, "content-type": "application/json" }, signal: AbortSignal.timeout(90000) });
+      if (!r?.ok) { ctx.log(`sahib-bot: Gemini ${model} — ${r?.status}`); continue; }
+      const j = await r.json().catch(() => ({}));
+      const raw = (j?.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("");
+      const o = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, ""));
+      if (o && typeof o === "object") return o;
+    } catch (e) { ctx.log(`sahib-bot: Gemini ${model} — ${qisa(e?.message || e, 80)}`); }
+  }
+  return null;
+}
+
+// «94 min baxış» → [94 000, 95 000): sayt aşağı yuvarlaqlaşdırır (lent.js baxis); «2,1 mln» → [2,1 mln, 2,2 mln).
+function baxisAraligi(s) {
+  const m = /(\d+(?:[.,]\d+)?)\s*(mln|milyon|million|m(?![a-z])|min|bin|k(?![a-z]))?/i.exec(String(s || "").replace(/\s(?=\d{3}\b)/g, ""));
+  if (!m) return null;
+  const say = Number(m[1].replace(",", ".")), b = String(m[2] || "").toLowerCase(), vahid = /^(mln|milyon|million|m)$/.test(b) ? 1e6 : b ? 1e3 : 1;
+  if (!(say > 0)) return null;
+  const add = /[.,]/.test(m[1]) ? 0.1 : 1;
+  return [Math.round(say * vahid), Math.round((say + add) * vahid)];
+}
+// Siyahıda ekrandakı videonu tapır → { item } və ya { yox: səbəb }.
+function tap(items, ek) {
+  const hes = [ek.hesab, ek.istifadeci].map(katla).filter(Boolean);
+  const A = kokler(ek.ekran === "videolent" ? ek.izah || ek.izah_az : ek.izah_az || ek.izah), ar = baxisAraligi(ek.baxis);
+  const sira = [];
+  for (const it of Array.isArray(items) ? items : []) {
+    if (!/^\d{5,25}$/.test(String(it?.id || ""))) continue;
+    const adlar = [it.n, it.a].map(katla).filter(Boolean);
+    const hesab = hes.some(h => adlar.some(a => a === h || (h.length >= 4 && a.length >= 4 && (a.includes(h) || h.includes(a)))));
+    const B = kokler(it.c), ortaq = [...A].filter(w => B.has(w)).length, sim = A.size >= 3 ? ortaq / A.size : 0;
+    const v = Number(it.v) || 0, bx = ar ? (v >= ar[0] && v < ar[1] ? 1 : v >= ar[0] * 0.7 && v < ar[1] * 4 ? 0.3 : 0) : 0;
+    const kecer = (hesab && sim >= 0.45) || sim >= 0.75 || (hesab && bx === 1 && ek.ekran === "x" && sim >= 0.2);
+    if (kecer) sira.push({ it, bal: (hesab ? 2 : 0) + sim * 4 + bx });
+  }
+  const tek = new Map();
+  for (const s of sira.sort((a, b) => b.bal - a.bal)) if (!tek.has(String(s.it.id))) tek.set(String(s.it.id), s);
+  const l = [...tek.values()];
+  if (!l.length) return { yox: "uyğun video yoxdur" };
+  if (l.length > 1 && l[0].bal - l[1].bal < 0.5) return { yox: `bir neçə oxşar video var (${l.slice(0, 3).map(s => `@${s.it.a}`).join(", ")})` };
+  return { item: l[0].it };
+}
+async function axtar(ctx, ek) {
+  const siyahilar = [["Videolentin canlı siyahısı", () => canliReels(ctx)], ["saytın data/reels.json-u", () => saytReels(ctx)],
+    ["sahibin siyahısı", () => { let b = []; try { b = ctx.novbe.oxu().data.items; } catch {} return [...repoSiyahi(ctx), ...b]; }]];
+  let son = "";
+  for (const [ad, al] of siyahilar) { const r = tap(await al(), ek); if (r.item) return { item: r.item, menbe: ad }; son = r.yox; }
+  for await (const [ad, items] of tarixce(ctx)) { const r = tap(items, ek); if (r.item) return { item: r.item, menbe: ad }; if (/bir neçə/.test(r.yox)) son = r.yox; }
+  return { yox: son || "uyğun video yoxdur" };
+}
+
+// --- Saytın qaydası -------------------------------------------------------------------------------------------------------------------
+let KENAR = null;
+function kenarRe(ctx) {
+  if (KENAR === null) { const k = readJson(path.join(ctx.root, ".github", "video-dil", "az.json"))?.x?.kenar; try { KENAR = k ? new RegExp(k, "iu") : false; } catch { KENAR = false; } }
+  return KENAR || null;
+}
+// → "" (keçir) və ya sahibə yazılan səbəb. Yalnız ilkin, ucuz yoxlama — əsas qapılar sosial-video-dadır.
+function qaydaYox(ctx, { id, title, n, link }) {
+  const pozur = ctx.app?.xariciPozur || ctx.app?.policyViolation;
+  if (typeof pozur !== "function") return "saytın qaydası yüklənmədi — növbəyə yazılmır";
+  if (pozur({ id, kind: "x", title, summary: title, category: "dunya", lang: "az", source: n, sourceUrl: link })) return "saytın mənbə qaydasına görə (qırmızı xətt 2: xarici mənbədə Azərbaycan və rəhbərliyi, müxalifət mənbəyi) — növbəyə düşmür";
+  if (kenarRe(ctx)?.test(title)) return "qan qaydasına görə (mətndə qan, meyit və ya ölüm anı var) — növbəyə düşmür";
+  return "";
+}
+const istiM = (ctx, a) => (readJson(path.join(ctx.root, ".github", "x-isti-hesablar.json"))?.hesablar || []).find(h => String(h.a).toLowerCase() === String(a).toLowerCase())?.m || "";
+const M_IZINLI = new Set(["maraqli", "kino", "idman", "xeber", "texnika", "elm", "yemek"]);   // .github/video-dil/az.json x.movzular
+
+// X paylaşımı → növbə elementi və ya { yox }. r: Videolentdəki sətir (varsa: izahı «c» və mövzusu oradan).
+async function xElement(ctx, { a, id, r = null }) {
+  const tw = await fxStatus(ctx, a || r?.a, id);
+  if (!tw && !r) return { yox: "X paylaşımı oxunmadı (silinib, gizlidir və ya FxTwitter cavab vermir) — bir az sonra yenidən göndərin" };
+  const video = (tw?.media?.videos || [])[0];
+  if (tw && !video) return { yox: "bu X paylaşımında video yoxdur" };
+  const u = tw ? mp4(video) : String(r.u || "");
+  if (!/^https:\/\/video\.twimg\.com\/[^\s]+\.mp4(\?[^\s]*)?$/.test(u)) return { yox: "videonun faylı alınmadı (X açıq mp4 vermir)" };
+  const dur = Number(video?.duration) || 0;
+  if (dur > MAX_S) return { yox: `klip ${Math.round(dur)} s-dir — 3 dəqiqə qaydası (bütöv, ${MAX_S} s-dək; yarımçıq kəsilmir) — növbəyə düşmür` };
+  const hesab = clean(tw?.author?.screen_name) || a || r?.a || "";
+  if (!/^[A-Za-z0-9_]{1,20}$/.test(hesab)) return { yox: "X hesabı oxunmadı" };
+  const c = clean(r?.c), src = clean(tw?.text).replace(/https?:\/\/\S+/g, " ").replace(/\s+/g, " ").trim(), link = `https://x.com/${hesab}/status/${id}`;
+  const n = clean(r?.n) || clean(tw?.author?.name) || hesab;
+  if (!c && src.length < 20) return { yox: "paylaşımın mətni çox qısadır, izah yazmağa fakt yoxdur — video Videolentdədirsə ekran şəklini göndərin" };
+  const yox = qaydaYox(ctx, { id, title: c || src, n, link });
+  if (yox) return { yox };
+  const m = [r?.m, istiM(ctx, hesab)].find(x => M_IZINLI.has(String(x || ""))) || "maraqli";
+  const ts = Number(tw?.created_timestamp) * 1000, t = Number.isFinite(ts) && ts > 0 ? new Date(ts).toISOString() : clean(r?.t) || new Date(ctx.now()).toISOString();
+  return { item: { id: String(id), a: hesab, n, u, t, v: Number(tw?.views ?? r?.v) || 0, m, ...(c ? { c } : { fx: 1, src: src.slice(0, 600) }), ...(dur ? { dur: Math.round(dur * 10) / 10 } : {}), link,
+    gelib: new Date(ctx.now()).toISOString(), qeyd: `sahibin Telegram tapşırığı (bot)${tw?.possibly_sensitive ? "; X: possibly_sensitive" : ""}${c ? "" : "; izahı sosial-video yazır (X mətn sorğusu)"}` } };
+}
+
+// Kanal paylaşımı (video-kanal.cjs elIle): yalnız siyahıdakı mənbələrin öz kanalı/hesabı (qırmızı xətt 2).
+function kanalElement(ctx, l) {
+  const j = readJson(path.join(ctx.root, ".github", "video-kanal.json")) || {}, mux = (j.muxalifet || []).map(katla).filter(Boolean);
+  const gelib = new Date(ctx.now()).toISOString();
+  if (l.tur === "tg") {
+    const k = (j.telegram || []).find(x => x?.aktiv !== false && String(x.kanal).toLowerCase() === l.kanal.toLowerCase());
+    if (!k || mux.some(m => katla(l.kanal).includes(m))) return { yox: `t.me/${l.kanal} siyahıda yoxdur — yalnız siyahıdakı xəbər saytlarının öz kanalı götürülür (qırmızı xətt 2; yeni mənbə koordinator vasitəsilə əlavə olunur)` };
+    return { item: { id: `tg-${k.kanal.toLowerCase()}-${l.post}`, tur: "kanal", a: k.kanal, n: k.ad || k.kanal, link: `https://t.me/${k.kanal}/${l.post}`, gelib, qeyd: "sahibin Telegram tapşırığı (bot)" } };
+  }
+  if (l.hesab && !(j.instagram || []).some(x => x?.aktiv !== false && String(x.hesab).toLowerCase() === l.hesab.toLowerCase()))
+    return { yox: `instagram.com/${l.hesab} siyahıda yoxdur — Instagram videosu yalnız siyahıdakı hesablardan Business Discovery ilə alınır (pleyerdən fayl çıxarılmır)` };
+  return { item: { id: `ig-${l.kod}`, tur: "kanal", ...(l.hesab ? { a: l.hesab } : {}), link: `https://www.instagram.com/reel/${l.kod}/`, gelib, qeyd: "sahibin Telegram tapşırığı (bot); Instagram — yalnız siyahıdakı hesablardan (Business Discovery)" } };
+}
+
+const novbeyeDusdu = (r, it) => r.var ? `ℹ️ Artıq növbədədir${r.n ? ` (${r.n}-ci)` : ""}: ${linkOf(it)}` :
+  `✅ Növbəyə düşdü${r.n ? ` (${r.n}-ci)` : ""}: ${it.tur === "kanal" ? it.link : `@${it.a} — ${qisa(it.c || it.src, 120)}`}\n` +
+  `Qapılardan (qan, yad loqo, azyaşlı, saytın qaydası, 3 dəqiqə, Türkiyə payı, saatda ən çox 4 video) keçəndə paylaşılacaq; nəticəni buraya yazacağam.` +
+  (it.tur === "kanal" && /^ig-/.test(it.id) ? "\nInstagram linki yalnız siyahıdakı hesablarda (Business Discovery) tapılsa gedir; tapılmasa səbəbini yazacağam." : "");
+
+async function linkIsle(ctx, l, chat) {
+  if (l.tur === "yox") return `❌ ${l.host} — YouTube, TikTok və Facebook pleyerindən fayl çıxarılmır, növbəyə düşmür. X linki və ya siyahıdakı xəbər saytının t.me linkini göndərin.`;
+  const e = l.tur === "x" ? await (async () => { const r = (await canliReels(ctx)).find(x => String(x?.id) === l.id) || (await saytReels(ctx)).find(x => String(x?.id) === l.id) || null; return xElement(ctx, { a: l.a, id: l.id, r }); })() : kanalElement(ctx, l);
+  if (e.yox) return `❌ Tapılmadı / növbəyə düşmədi: ${e.yox}`;
+  const r = await elaveEt(ctx, e.item, chat);
+  return r.xeta ? `⚠️ ${r.xeta}` : novbeyeDusdu(r, e.item);
+}
+async function linklerIsle(ctx, ll, chat) {
+  const out = [];
+  for (const l of ll) out.push(await linkIsle(ctx, l, chat));   // ardıcıl: növbədəki yer düz sayılsın
+  return out.join("\n\n");
+}
+
+// Telegram şəkli → { b64, mime } və ya null. Ən böyük ölçü (≤ 4 MB).
+async function sekilAl(ctx, msg) {
+  const ph = Array.isArray(msg.photo) ? [...msg.photo].filter(p => !(Number(p.file_size) > 4e6)).sort((a, b) => (b.width * b.height) - (a.width * a.height))[0] : null;
+  const fileId = ph?.file_id || (sekilDoc(msg) && !(Number(msg.document.file_size) > 4e6) ? msg.document.file_id : "");
+  if (!fileId || !ctx.token) return null;
+  const g = await ctx.tg({ method: "getFile", file_id: fileId }).catch(() => null);
+  const fp = g?.result?.file_path;
+  if (!fp) return null;
+  try {
+    const r = await ctx.fetch(`https://api.telegram.org/file/bot${ctx.token}/${fp}`, { signal: AbortSignal.timeout(30000) });
+    if (!r?.ok) return null;
+    const buf = Buffer.from(await r.arrayBuffer());
+    return { b64: buf.toString("base64"), mime: /\.png$/i.test(fp) ? "image/png" : /\.webp$/i.test(fp) ? "image/webp" : "image/jpeg" };
+  } catch { return null; }
+}
+
+// Sahibin sərbəst mətni → issue (sirrsiz yazan iş açır). Chat nömrəsi mətnə düşmür.
+const ISSUE_MAX = 20000;
+async function issueYaz(ctx, text, sekil = "") {
+  const ilk = clean(String(text || "").split(/\n/).find(s => clean(s)) || sekil || "sahibin qeydi");
+  const metn = `${String(text || "").trim().slice(0, ISSUE_MAX) || "(mətn yoxdur)"}\n\n---\nSahibin Telegram mesajı (bot, ${bakuVaxt(ctx.now())} Bakı).${sekil ? ` Mesajda şəkil var: ${sekil} (şəkil Telegram söhbətindədir, repoya yüklənmir).` : ""}\nBot kod dəyişikliyi etmir — koordinator baxacaq.`;
+  return ctx.gonder({ tur: "issue", basliq: `[sahib] ${qisa(ilk, 80)}`, metn });
+}
+// Yazan işin issue-su: başlıq həmişə «[sahib] » ilə.
+async function issueYarat(env, basliq, metn, f = globalThis.fetch) {
+  const title = `[sahib] ${qisa(String(basliq || "").replace(/^\s*\[sahib\]\s*/i, ""), 80) || "sahibin qeydi"}`;
+  const r = await ghApi({ env, fetch: f }, "POST", "/issues", { title, body: String(metn || "").slice(0, ISSUE_MAX + 1000) });
+  return r.ok ? r.j?.number || 0 : null;
+}
+
+// Sahibin növbəsi: gözləyən tapşırıqlar.
+function novbeMetn(ctx) {
+  let data;
+  try { data = ctx.novbe.oxu().data; } catch (e) { return `⚠️ Növbə budağı oxunmadı (${qisa(e?.message || e, 80)})`; }
+  data = { ...data, items: [...data.items, ...ctx.gonderilen.filter(x => !data.items.some(y => String(y.id) === String(x.id)))] };
+  const g = gozleyenler(ctx, data), sq = sqOf(ctx);
+  const bot = data.items.slice(-10).map(it => { const e = sq[String(it.id)] || {}; return `• ${it.tur === "kanal" ? it.link : `@${it.a} — ${qisa(it.c || it.src, 70)}`} — ${e.s ? "paylaşılıb" : Number(e.n) >= SAHIB_CEHD ? "rədd" : `gözləyir (${g.findIndex(x => String(x.id) === String(it.id)) + 1}-ci)`}`; });
+  return `Növbədə ${g.length} video gözləyir.${bot.length ? `\nBotla verilən son tapşırıqlar:\n${bot.join("\n")}` : ""}\n(Vəziyyət sosial-video-nun son yaddaşındandır, ~1 saat gecikə bilər.)`;
+}
+
+const QEYD = "📝 Qeyd edildi, koordinator baxacaq.", QEYD_YOX = "⚠️ Qeyd yazılmadı (GitHub yazan işi başlatmadı) — bir az sonra yenidən göndərin.";
+// Bir yeniləmə → cavablar (sendMessage). ctx: kontekst().
+async function isle(u, ctx) {
+  const msg = u?.message, kim = ayir(u, ctx.env);
+  if (!kim) return [];
+  const id = String(msg.chat.id);
+  if (kim === "men") return [cavab(id, `Sizin chat nömrəniz: ${id}${sahibdir(msg, ctx.env) ? "\nSahib rejimi açıqdır." : ""}`)];
+  // Təkrar emal yoxdur (bot düşüb eyni yeniləməni yenidən alsa): son 300 mesaj nömrəsi.
+  const st = (ctx.state.sahib ||= {}), mid = Number(msg.message_id) || 0;
+  if (mid && (st.mid ||= []).includes(mid)) return [];
+  if (mid) st.mid = [...st.mid, mid].slice(-300);
+  if (++ctx.say.mesaj > Number(ctx.env.SAHIB_MESAJ_MAX || 40)) return [cavab(id, "⚠️ Bu dövrədə çox mesaj gəldi — bir az sonra yenidən göndərin.")];
+  if (emr(msg.text) === "novbe") return [cavab(id, novbeMetn(ctx))];
+  // Ekran şəkli.
+  if (Array.isArray(msg.photo) && msg.photo.length || sekilDoc(msg)) {
+    const yazi = clean(msg.caption), ll = linkler(yazi).slice(0, LINK_MAX);
+    if (ll.length) return [cavab(id, await linklerIsle(ctx, ll, id))];
+    if (!ctx.env.GEMINI_API_KEY) return [cavab(id, `⚠️ Ekran şəkli oxunmur (Gemini açarı yoxdur). ${LINK_YOX}`)];
+    if (ctx.say.gemini + GEMINI_MESAJ > Number(ctx.env.SAHIB_GEMINI_MAX || 12)) return [cavab(id, `⚠️ Botun bu dövrədəki Gemini payı (SAHIB_GEMINI_MAX) doldu — ekran şəklini bir saat sonra yenidən göndərin. ${LINK_YOX}`)];
+    const sk = await sekilAl(ctx, msg);
+    if (!sk) return [cavab(id, `⚠️ Şəkil Telegram-dan alınmadı. ${LINK_YOX}`)];
+    const ek = await geminiSekil(ctx, sk.b64, sk.mime);
+    if (!ek) return [cavab(id, `⚠️ Ekran şəkli oxunmadı (Gemini cavab vermədi). ${LINK_YOX}`)];
+    if (ek.ekran !== "videolent" && ek.ekran !== "x") return [cavab(id, (await issueYaz(ctx, yazi, clean(ek.tesvir) || "ekran şəkli")) ? QEYD : QEYD_YOX)];
+    const t = await axtar(ctx, ek);
+    const kim2 = [ek.hesab || ek.istifadeci, qisa(ek.izah || ek.metn, 80), ek.baxis].filter(Boolean).join(" · ");
+    if (!t.item) return [cavab(id, `❌ Tapılmadı (${kim2 || "ekranda hesab və izah oxunmadı"}): ${t.yox}. ${LINK_YOX}`)];
+    const e = await xElement(ctx, { a: t.item.a, id: String(t.item.id), r: t.item });
+    if (e.yox) return [cavab(id, `❌ Tapıldı (@${t.item.a}, ${t.menbe}), amma növbəyə düşmədi: ${e.yox}`)];
+    const r = await elaveEt(ctx, e.item, id);
+    return [cavab(id, r.xeta ? `⚠️ ${r.xeta}` : `${novbeyeDusdu(r, e.item)}\n(Ekran şəklindən tapıldı: ${t.menbe}.)`)];
+  }
+  const text = String(msg.text || "");
+  const ll = linkler(text).slice(0, LINK_MAX);
+  if (ll.length) return [cavab(id, await linklerIsle(ctx, ll, id))];
+  return [cavab(id, (await issueYaz(ctx, text)) ? QEYD : QEYD_YOX)];
+}
+
+// izle.cjs-in kontekst qurucusu. tg: Telegram çağırışı (izle.cjs call). Testlər novbe, gonder, fetch, now verir.
+function kontekst({ env = process.env, state, app, root = ROOT, token = env.TELEGRAM_BOT_TOKEN, tg = async () => null, fetch: f = globalThis.fetch, now = () => Date.now(), novbe = null, gonder: g = null, log = console.log } = {}) {
+  const ctx = { env, state, app, root, token, tg, fetch: f, now, novbe: novbe || budaqNovbe(gitRunner(root)), log, say: { gemini: 0, mesaj: 0 }, gonderilen: [], gozle: [], sonTesdiq: 0 };
+  ctx.gonder = g || (inputs => gonder(ctx, inputs));
+  return ctx;
+}
+
+// Yazan iş (sahib-novbe.yml, sirrsiz): node sahib-bot.cjs novbe — SAHIB_ELEMENT; node sahib-bot.cjs issue — SAHIB_BASLIQ, SAHIB_METN, GH_TOKEN.
+async function main(cmd, env = process.env) {
+  if (cmd === "novbe") {
+    const n = novbeYaz(budaqNovbe(gitRunner(process.cwd())), JSON.parse(env.SAHIB_ELEMENT || "null"));
+    console.log(n ? `sahib-novbe: ${n}` : "::error::sahib-novbe budağına yazılmadı (3 cəhd)");
+    if (!n) process.exitCode = 1;
+  } else if (cmd === "issue") {
+    const no = await issueYarat(env, env.SAHIB_BASLIQ, env.SAHIB_METN);
+    console.log(no != null ? `sahib: issue #${no}` : "::error::sahibin issue-su açılmadı");
+    if (no == null) process.exitCode = 1;
+  } else { console.log("istifadə: sahib-bot.cjs novbe|issue"); process.exitCode = 2; }
+}
+
+module.exports = { BUDAQ, FAYL_AD, MAX_S, SAHELER, TESDIQ_DEQ, ayir, isle, kontekst, tesdiq, novbeYaz, issueYarat, sahibChat, sahibdir, linkler, mp4, elementTemiz, novbeTemiz, bosNovbe, budaqNovbe, gitRunner,
+  baxisAraligi, tap, axtar, sebebDost, bildir, paylasildi, getmedi, linkOf, qaydaYox, xElement, kanalElement, gozleyenler, EKRAN_PROMPT };
+if (require.main === module) main(process.argv[2]).catch(e => { console.error(`sahib-bot: ${e?.message || e}`); process.exitCode = 1; });

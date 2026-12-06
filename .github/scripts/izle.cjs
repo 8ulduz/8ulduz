@@ -8,6 +8,7 @@
 "use strict";
 const fs = require("node:fs"), path = require("node:path");
 const { loadApp, topics } = require("./topics.cjs");
+const SB = require("./sahib-bot.cjs");
 
 const SITE = "https://8ulduz.az/";
 const MAX_TOPICS = 30, SEEN_KEEP = 10000, FEED_EVERY_MS = 60e3, FULL_EVERY_MS = 10 * 60e3, SAVE_EVERY_MS = 5 * 60e3;
@@ -221,7 +222,8 @@ function mergeLangFeeds(state, langs, fetched) {
 function newState(s) {
   s = s && typeof s === "object" ? s : {};
   return { offset: Number(s.offset) || 0, subs: s.subs && typeof s.subs === "object" ? s.subs : {}, seen: Array.isArray(s.seen) ? s.seen : null, dg: s.dg && typeof s.dg === "object" ? s.dg : {},
-    lang: s.lang && typeof s.lang === "object" ? s.lang : {}, primed: Array.isArray(s.primed) ? s.primed : [] };
+    lang: s.lang && typeof s.lang === "object" ? s.lang : {}, primed: Array.isArray(s.primed) ? s.primed : [],
+    sahib: s.sahib && typeof s.sahib === "object" ? s.sahib : {} };   // sahib-bot.cjs: emal olunmuş mesaj nömrələri (təkrar emal yoxdur)
 }
 
 // Telegram yeniləməsi -> cavablar (testlənir; şəbəkə yoxdur). state.subs: { chatId: [açar, ...] }.
@@ -333,13 +335,24 @@ async function main(root) {
   if (hook?.result?.url) { console.log("izlə: botda webhook var, getUpdates işləməz — dayanıram"); return; }
   if (!state.seen) { state.seen = []; deliveries(state, await feed(true), cat, app); } // ilk dəfə: köhnə xəbərlər göndərilmir
   let lastFeed = 0, lastFull = Date.now(), lastSave = Date.now(), lastDigest = 0, sent = 0;
+  // Sahibin Telegram əmrləri (sahib-bot.cjs): getUpdates-in yeganə istehlakçısı bu dövrədir — sahibin mesajı (SAHIB_TELEGRAM) və /men
+  // ora ötürülür, qalanı oxucu axınıdır (handle). SAHIB_TELEGRAM boşdursa sahib rejimi bağlıdır (yalnız /men cavab alır).
+  const sb = SB.kontekst({ env: process.env, state, app, root, token, tg: m => call(token, m) });
   while (Date.now() < until) {
     const up = await call(token, { method: "getUpdates", offset: state.offset, timeout: 25, allowed_updates: ["message", "callback_query"] }).catch(() => ({}));
     if (!up?.ok) await new Promise(r => setTimeout(r, 5000)); // şəbəkə və ya başqa getUpdates: dövr boş fırlanmasın
     for (const u of up?.result || []) {
       state.offset = u.update_id + 1;
+      if (SB.ayir(u, process.env)) {
+        const out = await SB.isle(u, sb).catch(e => { console.log(`izlə: sahib-bot — ${String(e?.message || e).slice(0, 200)}`); return u.message?.chat?.id ? [{ method: "sendMessage", chat_id: String(u.message.chat.id), text: "⚠️ Mesaj işlənmədi (botda xəta) — bir az sonra yenidən göndərin." }] : []; });
+        for (const m of out) await call(token, m).catch(() => {});
+        save(file, state); lastSave = Date.now();   // sahibin mesajı iki dəfə işlənməsin (növbə, issue)
+        continue;
+      }
       for (const m of handle(state, u, cat, trs)) await call(token, m).catch(() => {});
     }
+    // Sahibin növbəyə göndərilən elementləri budağa düşdümü (dəqiqədə ən çox bir oxu; yalnız gözləyən varsa).
+    for (const m of await SB.tesdiq(sb).catch(() => [])) await call(token, m).catch(() => {});
     if (Date.now() - lastFeed >= FEED_EVERY_MS) {
       const full = Date.now() - lastFull >= FULL_EVERY_MS;
       lastFeed = Date.now(); if (full) lastFull = lastFeed;

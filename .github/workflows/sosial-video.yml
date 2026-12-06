@@ -65,6 +65,7 @@ on:
       - .github/scripts/video-turkiye.cjs
       - .github/video-turkiye.json
       - .github/video-sahib.json
+      - .github/scripts/sahib-bot.cjs
       - .github/scripts/video_yazi.py
       - .github/scripts/gemini-say.cjs
       - .github/scripts/video_ses.py
@@ -193,6 +194,7 @@ jobs:
             .github/scripts/video-turkiye.cjs
             .github/video-turkiye.json
             .github/video-sahib.json
+            .github/scripts/sahib-bot.cjs
             .github/scripts/veb-video.cjs
             .github/scripts/video_ses.py
             .github/scripts/video_qrup.py
@@ -250,6 +252,19 @@ jobs:
             echo "dil lüğəti: dil-lugat budağından əlavə ($(cat .github/dil/az/korpus-elave.txt .github/dil/az/tr-elave.txt 2>/dev/null | grep -vc '^#') söz)"
           else
             echo "dil lüğəti: yalnız repodakı baza"
+          fi
+      # Sahibin bot növbəsi (sahib-bot.cjs; koordinator, 2026-12-06): sahibin Telegram botuna göndərdiyi linklər tarixçəsiz «sahib-novbe»
+      # budağındadır (izle.yml yazır, main-ə yox). video-dunya.cjs sahibOxu onu .github/video-sahib.json-dan sonra oxuyur (SAHIB_BOT_FAYL);
+      # qapılar eynidir. Budaq yoxdursa və ya oxunmasa yalnız repodakı siyahı. Söndürmək: SAHIB_BOT=0.
+      - name: Sahibin bot növbəsi (sahib-novbe budağı)
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        run: |
+          if git fetch -q --depth 1 origin refs/heads/sahib-novbe 2>/dev/null && git show FETCH_HEAD:video-sahib.json > "$RUNNER_TEMP/sahib-novbe.json" 2>/dev/null; then
+            echo "SAHIB_BOT_FAYL=$RUNNER_TEMP/sahib-novbe.json" >> "$GITHUB_ENV"
+            echo "sahibin bot növbəsi: $(node -e 'try{console.log(require(process.argv[1]).items.length)}catch{console.log("?")}' "$RUNNER_TEMP/sahib-novbe.json") element"
+          else
+            echo "sahibin bot növbəsi: budaq yoxdur — yalnız .github/video-sahib.json"
           fi
       - name: Videoların siyahısı
         if: github.event_name != 'pull_request'
@@ -408,6 +423,9 @@ jobs:
           # oxunmur və yazılmır — qapılar klipə bu gün yenidən qərar verir. Avtomatik seçimdə iz qalır.
           VIDEO_IZ: ${{ (github.event_name == 'workflow_dispatch' && inputs.xeber != '') && '0' || '' }}
           VIDEO_SECEN: ${{ steps.gozle.outputs.secen }}   # gözlənən seçən iş: keşdəki vəziyyət onunku olmalıdır
+          # Sahibin bot tapşırığı son cəhddə də keçməyəndə səbəbi sahibə yazılır (sahib-bot.cjs getmedi). Boşdursa yazılmır.
+          SAHIB_TELEGRAM: ${{ github.event_name != 'pull_request' && vars.SAHIB_TELEGRAM || '' }}
+          TELEGRAM_BOT_TOKEN: ${{ github.event_name != 'pull_request' && secrets.TELEGRAM_BOT_TOKEN || '' }}
           VIDEO_ISTI_SON_S: ${{ vars.VIDEO_ISTI_SON_S }}
           VIDEO_LAZIM: ${{ steps.vaxt.outputs.lazim }}   # «yox» — ffmpeg qurulmayıb, seçim işləmir (sosial-video.cjs sec)
           # Seçim paylaşmır; VIDEO_ACAR — açarın olub-olmadığı (yoxdursa heç nə hazırlanmır; açarın özü yalnız Instagram kanal videoları
@@ -833,6 +851,8 @@ jobs:
           FB_ZEIF_ARA_MIN: ${{ vars.FB_ZEIF_ARA_MIN }}
           # Düstur: hesab videosu Facebook-a yalnız 24 saatda (FB_GUNDE − FB_HESAB_EHTIYAT (6)) Reels-dən az olanda gedir.
           FB_HESAB_EHTIYAT: ${{ vars.FB_HESAB_EHTIYAT }}
+          # Yer sırası (2026-12-06, «E»): dünya/X və hesab Facebook-a 24 saatda FB_DX_HEDD (18) Reels-ə qədər; qalanı sahib, qaynar, Azərbaycan.
+          FB_DX_HEDD: ${{ vars.FB_DX_HEDD }}
           IG_KVOTA_PAY: ${{ vars.IG_KVOTA_PAY }}
           GERI_SAAT: ${{ vars.GERI_SAAT }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
@@ -847,6 +867,9 @@ jobs:
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}   # seçimdəki kimi (yoxsa paylaşma v27.0-da qalır)
           # Nəzarətçinin blokları paylaşmadan dərhal əvvəl təzə oxunur (video-blok.cjs).
           VIDEO_BLOK: '1'
+          # Sahibin bot tapşırığı paylaşılanda IG/FB linki sahibə yazılır (sahib-bot.cjs paylasildi). Boşdursa yazılmır.
+          SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           # Uğursuz şəbəkəyə ikinci cəhd (koordinator, 2026-12-03 — f): «sonra göndər» modulu (video-sonra.cjs) video-yeniden.yml-i həmin
           # şəbəkə üçün 15 dəqiqə sonra dispatch edir (ən çox 2 cəhd; fbNovbe ötürməsi, məhdudiyyət cavabı, görünməyən dərc — yox). VIDEO_SONRA=0 söndürür.
           VIDEO_SONRA: ${{ vars.VIDEO_SONRA }}

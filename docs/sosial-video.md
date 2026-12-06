@@ -758,7 +758,11 @@ Bir pəncərədə növlərin sırası saatın o ana qədərki bölgüsünə gör
 - Jurnalda hər pəncərə: `video: düstur — bu saat Instagram-a N video gedib (Azərbaycan …, dünya/X …, hesab …); …`.
 
 **Platformalar.**
-- Facebook (24 saatda 30 Reels — dəyişmir): qaynar → Azərbaycan (ara 25 dəq) → ən çox baxılan dünya/X (ara 40 dəq); hesab videosu yalnız hədd artıq qalanda — 24 saatda 24-dən (`FB_GUNDE` − `FB_HESAB_EHTIYAT` (6)) az Reels gedibsə.
+- Facebook (24 saatda 30 Reels — dəyişmir): qaynar → Azərbaycan (ara 25 dəq) → ən çox baxılan dünya/X (ara 40 dəq).
+  - **Son yerlər saxlanır** (sahib, 2026-12-03: «FB və YT-də sahib → AZ → qalanı»; koordinator, 2026-12-06, «E»; `fbSinif`). Əvvəl 30-luq hədd ilk gələnə gedirdi: gündüz dünya/X dolduranda axşam Azərbaycan hadisəsinə və sahibin videosuna yer qalmırdı.
+  - Hədlər: qaynar 30-a qədər, sahibin videosu 29-a qədər, Azərbaycan hadisəsi (mövzusu `az-movzu.cjs` ilə, düsturla eyni funksiya) 28-ə qədər, dünya/X və hesab `FB_DX_HEDD` (18)-ə qədər. Hesab üçün əlavə şərt qalır: `FB_GUNDE` − `FB_HESAB_EHTIYAT` (6).
+  - Niyə 18: Ölçüdə (05.12 13:00 – 06.12 13:00 UTC, iş 47656856237) Facebook-a 24 Reels getdi, 30-luq hədd heç vaxt dolmadı (növbəni 14 dəfə ara saxladı); Azərbaycan və qaynar ~11, dünya/X/hesab ~13 idi. 18 bu günün dünya/X axınını kəsmir, 12 yeri isə (bir günlük Azərbaycan axını + sahib + qaynar) axşama saxlayır.
+  - Test: `tests/fb-yt-ehtiyat.test.cjs` — gündüz dünya/X 18-də dayanır, axşam Azərbaycan 28-ə, sahib 29-a, qaynar 30-a qədər gedir.
 - TikTok (gündə 5 qaralama): yalnız qaynar və Azərbaycan hadisəsi; dünya, X və hesab videosu getmir (`TIKTOK_DUSTUR=0` söndürür). Kanal videosu əvvəlki kimi mənbə qaydası ilə ötürülür.
 - YouTube: mövcud qayda (Azərbaycan + hesab).
 
@@ -1039,6 +1043,46 @@ Sahib saytın Videolentindəki 14 «Çox baxılan» videonu göstərib yazdı: �
   - seçimdə paylaşma ilə dayanan element hazırlanmır (`xHazirla` null qaytarır, jurnalda səbəbi yazılır);
   - önizləmədə hazırlanan videonun `xeber.json` və `video.json` fayllarında `dayan` işarəsi olur. Hər paylaşım addımı (`sosial-video.cjs` `paylas` Facebook/Instagram üçün, `youtube.cjs`, `tiktok.cjs`, `veb-video.cjs`) bu işarəni görüb dayanır, jurnala `::error::` yazır və iş qırmızı olur.
 - **Söndürmə:** `SAHIB_NOVBE=0`.
+
+## Sahibin Telegram əmrləri (koordinator, 2026-12-06)
+
+Məqsəd: sahib Claude sessiyası açıq olmayanda da video tapşırığı versin. Sahib saytın Telegram botuna («Telegram-da izlə» botu) yazır. Kod: `.github/scripts/sahib-bot.cjs`, testlər: `tests/sahib-bot.test.cjs`.
+
+**Kim.** Sahib Variables-dakı `SAHIB_TELEGRAM` (sahibin bota yazdığı şəxsi söhbətin nömrəsi) ilə tanınır. Dəyişən boşdursa sahib rejimi bağlıdır: heç bir chat növbəyə və issue-ya yaza bilmir, mesajlar oxucu axını kimi işlənir. Başqa chat-ın linki və şəkli növbəyə düşmür. Chat nömrəsi açıq repoya, növbə faylına və issue-ya düşmür.
+
+**Əmrlər.**
+
+| Sahib nə göndərir | Bot nə edir | Cavab |
+|---|---|---|
+| `/men` (hər istifadəçi) | öz chat nömrəsini yazır — sahib onu koordinatora deyir, koordinator Variables-a `SAHIB_TELEGRAM` yazır | «Sizin chat nömrəniz: …» |
+| X linki (`x.com/<hesab>/status/<nömrə>`, `twitter.com`, `mobile.twitter.com`, `x.com/i/status/…`) | FxTwitter-dən (X yazıçısının açıq, girişsiz yolu) paylaşımı oxuyur, mp4 (≤ 1 Mbit/s, `x_yazici.py` best_mp4), uzunluq, mətn; Videolentdə varsa izahı (`c`) və mövzusu oradan; elementi növbəyə yazır | «✅ Növbəyə düşdü (N-ci)» və ya «❌ … səbəb» |
+| `t.me/<kanal>/<nömrə>` | yalnız `.github/video-kanal.json`-dakı xəbər saytının öz kanalı; kanal elementi (`tur: "kanal"`) — sosial-video onu kanal yolunun əl ilə seçimi ilə hazırlayır | eyni |
+| `instagram.com/reel/<kod>` | yalnız siyahıdakı hesabdan Business Discovery ilə (sosial-video-da `FB_PAGE_TOKEN`); linkdə başqa hesab görünürsə dərhal rədd. Pleyerdən fayl çıxarılmır | eyni; tapılmasa nəticədə yazılır |
+| YouTube, TikTok, Facebook linki | qəbul olunmur — pleyerdən fayl çıxarılmır | «❌ … fayl çıxarılmır» |
+| Ekran şəkli (Videolentin «Çox baxılan»ı və ya X tətbiqi) | Gemini (bir sorğu; cavab verməsə ikinci model, ən çox 2) ekranı, hesabı, izahı, baxış sayını oxuyur; video Videolentin canlı siyahısında (`live/m/<dəqiqə>/reels.json`), saytın `data/reels.json`-unda, sahibin siyahısında, sonra main-in köhnə `data/reels.json` nüsxələrində (12 saatdan bir, `SAHIB_TARIXCE` = 10) axtarılır | tapıldısa «Növbəyə düşdü», tapılmadısa «Linkini göndərin (X-də: Paylaş → Linki kopyala)» |
+| Sərbəst mətn (şikayət, yeni qayda) | GitHub issue: başlıq «[sahib] …», mətn tam. Şəkil video ekranı deyilsə o da issue olur: şəklin altındakı mətn və Gemini-nin bir cümləlik təsviri (şəkil Telegram-da qalır). Kod dəyişikliyini bot etmir | «📝 Qeyd edildi, koordinator baxacaq.» |
+| `/novbe` | növbədə neçə video gözləyir, botla verilən son 10 tapşırıq və vəziyyəti | siyahı |
+
+Sahibin `/start`, `/izlediklerim`, `/dayandir` əmrləri və düymələri oxucu axınında qalır. Sahibin sözlə yazdığı mətn (məs. «pensiya») issue olur, mövzu izləməsi olmur — mövzunu saytdakı «📩 Telegram-da izlə» düyməsi ilə izləmək olar.
+
+**Növbə budağı `sahib-novbe`.** Bot main-ə yazmır (lent axını və Pages qorunur). Element tarixçəsiz `sahib-novbe` budağına düşür: hər yazı içində yalnız `video-sahib.json` olan valideynsiz commitdir, `--force-with-lease` ilə (`x-novbe` kimi). Botu işlədən `izle.yml` işi Telegram tokenini saxlayır, ona görə repoya yazmır (2026-12-03 auditi: sirri olan iş yalnız oxuyur; `contents: read`, `actions: write`). O, budağı oxuyur və tapşırığı sirrsiz `sahib-novbe.yml` işinə dispatch edir (`tur: novbe` — element JSON, `tur: issue` — başlıq və mətn). Yazan yalnız odur (`contents: write`, `issues: write`, sirr yoxdur): elementi yenidən ağ siyahıdan keçirir (`novbeYaz`), eyni nömrəni ikinci dəfə yazmır, issue başlığına «[sahib] » qoyur. Element 14 gün sonra (`gelib`) fayldan düşür. Dispatch-dan 10 dəqiqə sonra element budaqda yoxdursa bot sahibə «⚠️ Növbəyə yazılmadı: <link> …» yazır (`tesdiq`, dəqiqədə ən çox bir budaq oxunuşu). `sahib-novbe.yml` main-də olmalıdır (dispatch `ref: main`). Video işi (`sosial-video.yml`, «Sahibin bot növbəsi» addımı) budağı `SAHIB_BOT_FAYL`-a qoyur. `video-dunya.cjs` `sahibOxu` onu `.github/video-sahib.json`-dan sonra oxuyur, eyni nömrə olarsa repodakı element qalır.
+
+**Qapılar yumşalmır.** Bot elementi yalnız bu sahələri daşıyır: `id, a, n, u, t, v, m, c, src, fx, dur, link, tur, gelib, qeyd` və `bot: 1` (`sahib-bot.cjs` `elementTemiz`; oxuyanda da süzülür). `sahibIcaze`, `dayan`, `tekrar`, `danisiq`, `kadrCumle`, `tr` bot yolu ilə yazılmır. Element sahibin növbəsinin qalan elementləri kimi gedir: qan qadağası, yad loqo örtüyü, azyaşlı qapısı, saytın qaydası (qırmızı xətt 2, `xariciPozur`/`policyViolation`), kadr yoxlaması, 3 dəqiqəyədək bütöv video (176 s), Türkiyə payı (`VIDEO_TURKIYE_GUNDE`), saatda ən çox 4 video. Bot ucuz ilkin yoxlama da edir: klip 176 s-dən uzundursa, mətn saytın qaydasından keçmirsə və ya qan sözü varsa element növbəyə yazılmır və səbəb dərhal cavab verilir.
+
+**İzah (`c`).** Videolentdə olan videonun izahı oradan götürülür (X yazıçısının yoxlanmış izahı). Videolentdə olmayan X videosu izahsız (`fx: 1`, `src` — paylaşımın mətni) yazılır. İzahı sosial-video-nun mövcud X mətn sorğusu yazır (`xMetn`, isti hesab yolu), kadrlar yoxlanır (`xKadrYoxla`). Yeni Gemini yolu yoxdur. Danışıqsız videoda ikinci cümlə kadrdan yazılır. Paylaşımın mətni 20 simvoldan qısadırsa link qəbul olunmur: bot ekran şəklini istəyir.
+
+**Gemini kvotası.** Ekran şəklinə ən çox 2 sorğu düşür. Botun bir işində (~50 dəq) ən çox `SAHIB_GEMINI_MAX` (12) sorğu olur. Link Gemini istəmir. Model `SAHIB_GEMINI_MODEL`-dir, susmaya görə `gemini-flash-lite-latest,gemini-flash-latest`. Botun sorğuları video xəttinin Gemini dəftərinə (`gemini.json`) yazılmır. Say gündə ~bir neçə sorğudur, bot işinin jurnalında görünür.
+
+**Nəticə sahibə.**
+- «növbəyə düşdü (N-ci)»: N sosial-video-nun son yaddaşına (`state.sq`) görə hesablanır. Yaddaş keşdən yalnız oxunur, ~1 saat gecikə bilər.
+- «✅ Paylaşıldı: <başlıq> / Instagram: <link> / Facebook: <link>»: `sosial-video.cjs paylas` göndərir, element FB və ya IG-yə gedəndə (`sahib-bot.cjs paylasildi`).
+- «❌ Getmədi: <link> / <səbəb>»: element son (3-cü) cəhddə də keçməyəndə `sahibXeta` göndərir. Səbəb sahibin dilindədir, məs. «qan qaydasına görə getmədi», «azyaşlı qaydasına görə», «yad loqo və ya yazı örtülə bilmədi». Texniki səbəb mötərizədə qalır.
+- Türkiyə payına görə gözləmə, müvəqqəti xəta və 1–2-ci uğursuz cəhd üçün xəbər yoxdur.
+- Göndərmə üçün `SAHIB_TELEGRAM` və `TELEGRAM_BOT_TOKEN` lazımdır. Biri yoxdursa xəbər getmir, video axınına təsir etmir.
+
+**Bot necə işləyir.** Bot tokeninin getUpdates istehlakçısı yalnız `izle.yml` işidir. `izle.cjs` hər yeniləməni `sahib-bot.cjs ayir`-dan keçirir: `/men` və sahibin mesajı `isle`-yə gedir, qalanı əvvəlki kimi oxucu axınıdır (`handle`). Sahibin mesajından sonra izle-nin vəziyyəti dərhal saxlanır, işlənmiş mesaj nömrələri `state.sahib.mid`-dədir: bot düşüb eyni yeniləməni yenidən alsa, növbə yazısı və issue təkrarlanmır. Bot işi ~50 dəqiqəlik daimi dövrdədir, cron-a bağlı deyil.
+
+**Söndürmə:** `SAHIB_TELEGRAM`-ı silmək — sahib rejimi bağlanır. `SAHIB_BOT=0` — sosial-video bot növbəsini oxumur. `SAHIB_NOVBE=0` — bütün sahib növbəsi.
 
 ## Türkiyə payı: gündə 1, ən çox 2 video (sahib, 2026-12-01)
 
@@ -2706,6 +2750,7 @@ Açar `FB_PAGE_TOKEN` artıq var (social.yml ilə eyni sirr). Açar yoxdursa iş
 | `VIDEO_SAAT_HEDEF`, `AZ_SAATDA`, `DUNYA_X_SAATDA` | 4, 2, 1 | Düstur: Instagram-da saatın hədəfi (ondan sonrakı yer yalnız Azərbaycan hadisəsi), Azərbaycan hadisəsinin və dünya/X-in saatlıq payı |
 | `HESAB_GUNDE`, `HESAB_ARA_MIN`, `HESAB_MARAQ_MIN` | 5, 180, 4 | Hesab videosu: gündə ən çox, iki video arasında dəqiqə, oxşar hesabın videosu üçün maraq balının həddi (1–5) |
 | `FB_HESAB_EHTIYAT` | 6 | Hesab videosu Facebook-a yalnız 24 saatda (`FB_GUNDE` − bu qədər) Reels-dən az gedibsə düşür |
+| `FB_DX_HEDD` | 18 | Dünya/X və hesab videosu Facebook-a 24 saatda bu qədər Reels-ə qədər gedir; qalan yerlər (30 − 18) sahib, qaynar və Azərbaycan videosuna saxlanır (2026-12-06, «E»). Azərbaycan 28-ə, sahib 29-a qədər |
 | `TIKTOK_DUSTUR` | (açıq) | TikTok-a yalnız qaynar və Azərbaycan hadisəsi gedir; `0` — dünya, X və hesab videosu da (tiktok.yml) |
 | `IG_KVOTA_PAY` | 10 | Instagram `content_publishing_limit` kvotasının (100) son neçə yeri şəkilli postlara qalır — video 90-da dayanır |
 | `GERI_SAAT` | 24 | sığorta: Instagram/Facebook məhdudiyyət cavabından (2207051, spam, «too many», #4/#32/#368/#613) sonra neçə saat ara 30 dəq, gündə 30 |

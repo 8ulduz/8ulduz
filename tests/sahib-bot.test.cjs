@@ -1,0 +1,322 @@
+// Sahibin Telegram əmrləri (.github/scripts/sahib-bot.cjs; koordinator, 2026-12-06): link → sahibin bot növbəsi, ekran şəkli → Gemini +
+// Videolentin siyahıları, sərbəst mətn → «[sahib] …» issue, /men → chat nömrəsi. Saat dondurulub (NOW), şəbəkə saxtadır.
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
+const root = path.join(__dirname, "..");
+const SB = require("../.github/scripts/sahib-bot.cjs");
+const I = require("../.github/scripts/izle.cjs");
+const VD = require("../.github/scripts/video-dunya.cjs");
+const { loadApp } = require("../.github/scripts/topics.cjs");
+const app = loadApp(root);
+
+const NOW = Date.parse("2026-12-06T10:00:00Z");
+const SAHIB = "111";
+const ENV = { SAHIB_TELEGRAM: SAHIB, GH_TOKEN: "gh-test", GITHUB_REPOSITORY: "8ulduz/8ulduz", GEMINI_API_KEY: "g-test", SAHIB_TARIXCE: "0" };
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "sahib-bot-"));
+// Video işinin növbə qeydləri: repodakı siyahının hamısı paylaşılıb — botun elementi 1-ci olur.
+const SV = path.join(tmp, "state.json");
+fs.writeFileSync(SV, JSON.stringify({ sq: Object.fromEntries(JSON.parse(fs.readFileSync(path.join(root, ".github/video-sahib.json"), "utf8")).items.map(x => [x.id, { s: 1, t: NOW / 1000 - 3600 }])) }));
+
+const msg = (chat, text, extra = {}) => ({ update_id: 1, message: { message_id: Math.floor(Math.random() * 1e9), chat: { id: Number(chat), type: "private" }, text, ...extra } });
+const res = (body, status = 200) => ({ ok: status < 300, status, json: async () => body, arrayBuffer: async () => Buffer.from("şəkil") });
+const MP4 = "https://video.twimg.com/amplify_video/1/vid/avc1/480x852/aaaa.mp4?tag=21";
+const tweet = (o = {}) => ({ tweet: { author: { screen_name: "SomeUser", name: "Some User" }, text: "A firefighter rescues a cat from a burning building in Ohio while neighbours applaud the rescue", created_timestamp: NOW / 1000 - 7200, views: 50000,
+  media: { videos: [{ duration: 42, formats: [{ container: "mp4", bitrate: 832000, url: MP4 }, { container: "mp4", bitrate: 2176000, url: "https://video.twimg.com/amplify_video/1/vid/avc1/720x1280/bbbb.mp4" }] }] }, ...o } });
+const F1 = { id: "2129557720051187738", a: "F1", n: "Formula 1", m: "idman", u: "https://video.twimg.com/amplify_video/2129551614235017216/vid/avc1/640x360/qya0NfHt3FGOKrYa.mp4?tag=29", t: "2026-12-06T08:45:00+00:00", v: 39649, c: "Formula 1 pilotlarının Abu Dabi Qran-prisində çəkilmiş xatirə fotosu." };
+const DIGER = { id: "2129557720051180000", a: "NBA", n: "NBA", m: "idman", u: MP4, t: "2026-12-06T08:00:00+00:00", v: 120000, c: "Basketbolçu son saniyədə meydançanın ortasından atışla qalibiyyət qazandırıb." };
+
+// Saxta şəbəkə: { url → cavab } qaydaları; çağırışlar yazılır.
+function saxta(rules) {
+  const calls = [];
+  const f = async (url, opt = {}) => {
+    calls.push({ url: String(url), opt });
+    for (const [re, fn] of rules) if (re.test(String(url))) return fn(url, opt);
+    return res({}, 404);
+  };
+  return { f, calls };
+}
+function saxtaNovbe() {
+  return { data: SB.bosNovbe(), tip: "", yazi: 0,
+    oxu() { return { tip: this.tip, data: JSON.parse(JSON.stringify(this.data)) }; },
+    yaz(d, tip) { if (tip !== this.tip) return false; this.data = d; this.tip = `t${++this.yazi}`; return true; } };
+}
+// gonder: bot işinin dispatch-ı; saxtası sirrsiz yazan işi (sahib-novbe.yml → novbeYaz) eyni anda təqlid edir (yazici: false — yazmır).
+const ctxOf = (o = {}) => {
+  const nv = o.novbe || saxtaNovbe(), d = o.dispatch || [];
+  return SB.kontekst({ env: { ...ENV, SAHIB_SV_STATE: SV, ...(o.env || {}) }, state: o.state || I.newState(), app, root, token: "tg-test", tg: o.tg || (async () => null),
+    fetch: o.fetch, now: o.now || (() => NOW), novbe: nv, log: () => {},
+    gonder: async inputs => { d.push(inputs); if (inputs.tur === "novbe" && o.yazici !== false) SB.novbeYaz(nv, JSON.parse(inputs.element), NOW); return true; } });
+};
+
+test("sahib-bot: a chat that is not the owner's cannot write to the queue — its link goes to the reader flow; empty SAHIB_TELEGRAM closes owner mode", async () => {
+  const link = "https://x.com/SomeUser/status/2129999999999999999";
+  assert.equal(SB.ayir(msg(222, link), ENV), null, "başqa chat — oxucu axını");
+  assert.equal(SB.ayir(msg(SAHIB, link), { ...ENV, SAHIB_TELEGRAM: "" }), null, "SAHIB_TELEGRAM boşdur — sahib rejimi bağlıdır");
+  assert.equal(SB.ayir({ update_id: 1, message: { chat: { id: Number(SAHIB), type: "group" }, text: link } }, ENV), null, "yalnız şəxsi söhbət");
+  const nv = saxtaNovbe(), s = saxta([]);
+  assert.deepEqual(await SB.isle(msg(222, link), ctxOf({ fetch: s.f, novbe: nv })), []);
+  assert.deepEqual(await SB.isle(msg(SAHIB, link), ctxOf({ fetch: s.f, novbe: nv, env: { SAHIB_TELEGRAM: "" } })), []);
+  assert.equal(nv.yazi, 0, "növbəyə heç nə yazılmadı");
+  assert.equal(s.calls.length, 0, "şəbəkə sorğusu yoxdur");
+  // Başqa chat-ın şəkli də sahib yolu deyil.
+  assert.equal(SB.ayir({ update_id: 2, message: { chat: { id: 222, type: "private" }, photo: [{ file_id: "F" }] } }, ENV), null);
+});
+
+test("sahib-bot: an X link from the owner goes into the queue with the X writer's mp4 (≤ 1 Mbit/s) and only white-listed fields", async () => {
+  const nv = saxtaNovbe(), s = saxta([[/api\.fxtwitter\.com\/SomeUser\/status\/2129999999999999999/, () => res(tweet())], [/reels\.json/, () => res({ items: [] })]]);
+  const ctx = ctxOf({ fetch: s.f, novbe: nv });
+  let out = await SB.isle(msg(SAHIB, "bunu paylaş https://x.com/SomeUser/status/2129999999999999999?s=20"), ctx);
+  assert.equal(out.length, 1); assert.equal(out[0].chat_id, SAHIB);
+  assert.match(out[0].text, /^✅ Növbəyə düşdü \(1-ci\): @SomeUser/);
+  const it = nv.data.items[0];
+  assert.equal(nv.data.items.length, 1);
+  assert.deepEqual({ id: it.id, a: it.a, u: it.u, dur: it.dur, fx: it.fx, bot: it.bot, m: it.m, link: it.link, gelib: it.gelib },
+    { id: "2129999999999999999", a: "SomeUser", u: MP4, dur: 42, fx: 1, bot: 1, m: "maraqli", link: "https://x.com/SomeUser/status/2129999999999999999", gelib: new Date(NOW).toISOString() });
+  assert.match(it.src, /firefighter rescues a cat/);
+  for (const k of Object.keys(it)) assert.ok([...SB.SAHELER, "bot"].includes(k), `ağ siyahıda olmayan sahə: ${k}`);
+  assert.ok(!JSON.stringify(nv.data).includes(SAHIB), "chat nömrəsi növbə faylında yoxdur");
+  // Eyni link ikinci dəfə — təkrar yazılmır.
+  out = await SB.isle(msg(SAHIB, "https://twitter.com/SomeUser/status/2129999999999999999"), ctx);
+  assert.match(out[0].text, /^ℹ️ Artıq növbədədir \(1-ci\)/); assert.equal(nv.yazi, 1);
+});
+
+test("sahib-bot: the gates do not soften — 3-minute rule, red line 2, blood words, YouTube/TikTok players and unlisted Telegram channels are refused", async () => {
+  const nv = saxtaNovbe();
+  const fx = t => saxta([[/api\.fxtwitter\.com/, () => res(t)], [/reels\.json/, () => res({ items: [] })]]).f;
+  let out = await SB.isle(msg(SAHIB, "https://x.com/SomeUser/status/2129999999999999991"), ctxOf({ fetch: fx(tweet({ media: { videos: [{ duration: 200, formats: [{ container: "mp4", bitrate: 832000, url: MP4 }] }] } })), novbe: nv }));
+  assert.match(out[0].text, /3 dəqiqə qaydası/);
+  out = await SB.isle(msg(SAHIB, "https://x.com/SomeUser/status/2129999999999999992"), ctxOf({ fetch: fx(tweet({ text: "Azerbaijan president Ilham Aliyev met the delegation in Baku today, the ministry said" })), novbe: nv }));
+  assert.match(out[0].text, /qırmızı xətt 2/);
+  out = await SB.isle(msg(SAHIB, "https://x.com/SomeUser/status/2129999999999999993"), ctxOf({ fetch: fx(tweet({ text: "Qəzadan sonra yolda cəsəd və qanlı maşın görünür, polis ərazini bağlayıb" })), novbe: nv }));
+  assert.match(out[0].text, /qan qaydasına görə/);
+  out = await SB.isle(msg(SAHIB, "https://www.youtube.com/watch?v=abc https://vm.tiktok.com/xyz"), ctxOf({ fetch: fx({}), novbe: nv }));
+  assert.match(out[0].text, /pleyerindən fayl çıxarılmır/);
+  out = await SB.isle(msg(SAHIB, "https://t.me/namelumkanal1/55"), ctxOf({ fetch: fx({}), novbe: nv }));
+  assert.match(out[0].text, /siyahıda yoxdur/);
+  out = await SB.isle(msg(SAHIB, "https://www.instagram.com/someoneelse/reel/C0dEfGhIjK/"), ctxOf({ fetch: fx({}), novbe: nv }));
+  assert.match(out[0].text, /Business Discovery/);
+  assert.equal(nv.yazi, 0, "heç biri növbəyə düşmədi");
+  // Siyahıdakı kanal — kanal elementi (sosial-video kanal yolu ilə, bütün qapılarla).
+  out = await SB.isle(msg(SAHIB, "https://t.me/oxuaze/201842"), ctxOf({ fetch: fx({}), novbe: nv }));
+  assert.match(out[0].text, /Növbəyə düşdü/);
+  assert.deepEqual(nv.data.items.map(x => [x.id, x.tur, x.link]), [["tg-oxuaze-201842", "kanal", "https://t.me/oxuaze/201842"]]);
+  // Fayldakı qapı sahələri (bot yolu ilə) atılır.
+  const t = SB.elementTemiz({ id: "2129999999999999999", a: "A", u: MP4, sahibIcaze: true, dayan: "x", tekrar: "2026-12-06T00:00:00Z", danisiq: false, kadrCumle: "x", tr: false });
+  assert.deepEqual(Object.keys(t).sort(), ["a", "bot", "id", "u"]);
+});
+
+test("sahib-bot: a Videolent screenshot — Gemini reads account, caption and views (one request), the video is found in the live list and queued", async () => {
+  const nv = saxtaNovbe(), tgCalls = [];
+  const s = saxta([
+    [/api\.telegram\.org\/file\/bottg-test\/photos\/f\.jpg/, () => res({})],
+    [/generativelanguage/, () => res({ candidates: [{ content: { parts: [{ text: JSON.stringify({ ekran: "videolent", hesab: "Formula 1", istifadeci: "", izah: "Formula 1 pilotlarının Abu Dabi Qran-prisində çəkilmiş xatirə…", baxis: "39 min baxış", metn: "", izah_az: "", tesvir: "" }) }] } }] })],
+    [/raw\.githubusercontent\.com\/8ulduz\/8ulduz\/live\/m\//, () => res({ items: [DIGER, F1] })],
+    [/api\.fxtwitter\.com\/F1\/status\/2129557720051187738/, () => res(tweet({ author: { screen_name: "F1", name: "Formula 1" }, text: "Class photo in Abu Dhabi", media: { videos: [{ duration: 31, formats: [{ container: "mp4", bitrate: 950000, url: F1.u }] }] } }))],
+  ]);
+  const tg = async m => { tgCalls.push(m); return m.method === "getFile" ? { ok: true, result: { file_path: "photos/f.jpg" } } : null; };
+  const photo = { photo: [{ file_id: "small", width: 90, height: 160, file_size: 2000 }, { file_id: "big", width: 1080, height: 1920, file_size: 210000 }] };
+  assert.equal(SB.ayir(msg(SAHIB, undefined, photo), ENV), "sahib");
+  const ctx = ctxOf({ fetch: s.f, novbe: nv, tg });
+  const out = await SB.isle(msg(SAHIB, undefined, photo), ctx);
+  assert.equal(tgCalls[0].file_id, "big", "ən böyük ölçü");
+  assert.equal(s.calls.filter(c => /generativelanguage/.test(c.url)).length, 1, "bir Gemini sorğusu");
+  assert.match(out[0].text, /^✅ Növbəyə düşdü \(1-ci\): @F1 — Formula 1 pilotlarının/);
+  assert.match(out[0].text, /Ekran şəklindən tapıldı: Videolentin canlı siyahısı/);
+  const it = nv.data.items[0];
+  assert.equal(it.id, F1.id); assert.equal(it.c, F1.c, "izah Videolentdən (bizim yoxladığımız)"); assert.equal(it.fx, undefined); assert.equal(it.dur, 31);
+});
+
+test("sahib-bot: a screenshot that is not in any list asks for the link; Gemini makes at most 2 requests per screenshot", async () => {
+  const s = saxta([
+    [/api\.telegram\.org\/file\//, () => res({})],
+    [/generativelanguage/, () => res({}, 503)],
+  ]);
+  const tg = async m => (m.method === "getFile" ? { ok: true, result: { file_path: "photos/f.jpg" } } : null);
+  let out = await SB.isle(msg(SAHIB, undefined, { photo: [{ file_id: "big", width: 1080, height: 1920 }] }), ctxOf({ fetch: s.f, tg }));
+  assert.equal(s.calls.filter(c => /generativelanguage/.test(c.url)).length, 2, "ən çox 2 sorğu");
+  assert.match(out[0].text, /Linkini göndərin \(X-də: Paylaş → Linki kopyala\)/);
+  const s2 = saxta([
+    [/api\.telegram\.org\/file\//, () => res({})],
+    [/generativelanguage/, () => res({ candidates: [{ content: { parts: [{ text: JSON.stringify({ ekran: "x", hesab: "Bilinməyən Hesab", istifadeci: "bilinmeyen", metn: "Something happened somewhere", izah_az: "Haradasa nəsə baş verib", baxis: "1.2M views" }) }] } }] })],
+    [/reels\.json/, () => res({ items: [DIGER, F1] })],
+  ]);
+  out = await SB.isle(msg(SAHIB, undefined, { photo: [{ file_id: "big", width: 1080, height: 1920 }] }), ctxOf({ fetch: s2.f, tg }));
+  assert.match(out[0].text, /^❌ Tapılmadı .*Linkini göndərin \(X-də: Paylaş → Linki kopyala\)\./s);
+});
+
+test("sahib-bot: the owner's free text becomes a «[sahib] …» GitHub issue with the full text and no chat number (via the secretless writer)", async () => {
+  const d = [], s = saxta([]);
+  const text = "Videolarda səs çox zəifdir.\nAxşam xəbərlərində də belə idi, düzəldin.";
+  const out = await SB.isle(msg(SAHIB, text), ctxOf({ fetch: s.f, dispatch: d }));
+  assert.equal(out[0].text, "📝 Qeyd edildi, koordinator baxacaq.");
+  assert.equal(s.calls.length, 0, "bot işi özü issue açmır");
+  assert.equal(d.length, 1); assert.equal(d[0].tur, "issue");
+  assert.equal(d[0].basliq, "[sahib] Videolarda səs çox zəifdir.");
+  assert.ok(d[0].metn.startsWith(text), "mətn tam");
+  assert.ok(!d[0].metn.includes(SAHIB) && !d[0].basliq.includes(SAHIB), "chat nömrəsi issue-da yoxdur");
+  // Yazan iş: başlıq həmişə «[sahib] » ilə, mətn olduğu kimi.
+  const g = saxta([[/api\.github\.com\/repos\/8ulduz\/8ulduz\/issues$/, () => res({ number: 77 }, 201)]]);
+  assert.equal(await SB.issueYarat({ GH_TOKEN: "gh", GITHUB_REPOSITORY: "8ulduz/8ulduz" }, d[0].basliq, d[0].metn, g.f), 77);
+  assert.equal(await SB.issueYarat({ GH_TOKEN: "gh" }, "başqa başlıq", "x", g.f), 77);
+  const b = g.calls.map(c => JSON.parse(c.opt.body));
+  assert.deepEqual(b.map(x => x.title), ["[sahib] Videolarda səs çox zəifdir.", "[sahib] başqa başlıq"]);
+  assert.equal(b[0].body, d[0].metn); assert.equal(g.calls[0].opt.method, "POST");
+  // Eyni mesaj ikinci dəfə gəlsə (bot düşüb yenidən alsa) issue təkrarlanmır.
+  const ctx = ctxOf({ fetch: s.f, dispatch: d }), m = msg(SAHIB, "Başlıqlar çox uzundur");
+  await SB.isle(m, ctx); assert.deepEqual(await SB.isle(m, ctx), []);
+  assert.equal(d.length, 2);
+});
+
+test("sahib-bot: a dispatched item that does not reach the branch in 10 minutes is reported to the owner; one that does is not", async () => {
+  let t = NOW;
+  const nv = saxtaNovbe(), s = saxta([[/api\.fxtwitter\.com/, () => res(tweet())], [/reels\.json/, () => res({ items: [] })]]);
+  const ctx = ctxOf({ fetch: s.f, novbe: nv, yazici: false, now: () => t });
+  let out = await SB.isle(msg(SAHIB, "https://x.com/SomeUser/status/2129999999999999999"), ctx);
+  assert.match(out[0].text, /^✅ Növbəyə düşdü \(1-ci\)/);
+  out = await SB.isle(msg(SAHIB, "https://x.com/SomeUser/status/2129999999999999999"), ctx);
+  assert.match(out[0].text, /Artıq növbədədir \(1-ci\)/, "göndərilib, budaqda hələ yoxdur — ikinci dəfə göndərilmir");
+  t += 61e3; assert.deepEqual(await SB.tesdiq(ctx), [], "hələ gözlənir");
+  t += 10 * 60e3;
+  out = await SB.tesdiq(ctx);
+  assert.equal(out.length, 1); assert.equal(out[0].chat_id, SAHIB);
+  assert.match(out[0].text, /^⚠️ Növbəyə yazılmadı: https:\/\/x\.com\/SomeUser\/status\/2129999999999999999/);
+  // Yazan iş yazdı — xəbərdarlıq yoxdur.
+  const ctx2 = ctxOf({ fetch: s.f, now: () => t });
+  await SB.isle(msg(SAHIB, "https://x.com/SomeUser/status/2129999999999999999"), ctx2);
+  t += 11 * 60e3;
+  assert.deepEqual(await SB.tesdiq(ctx2), []); assert.equal(ctx2.gozle.length, 0);
+});
+
+test("sahib-bot: /men answers every user with their own chat number and changes no subscription", async () => {
+  const st = I.newState(); st.subs = { 555: ["b_idman"] };
+  for (const env of [ENV, { ...ENV, SAHIB_TELEGRAM: "" }]) {
+    const u = msg(555, "/men");
+    assert.equal(SB.ayir(u, env), "men");
+    const out = await SB.isle(u, SB.kontekst({ env, state: st, app, root, fetch: async () => { throw new Error("şəbəkə yoxdur"); }, now: () => NOW, novbe: saxtaNovbe(), log: () => {} }));
+    assert.deepEqual(out.map(m => [m.chat_id, m.text]), [["555", "Sizin chat nömrəniz: 555"]]);
+  }
+  const out = await SB.isle(msg(SAHIB, "/men"), ctxOf({ fetch: async () => res({}) }));
+  assert.match(out[0].text, /^Sizin chat nömrəniz: 111\nSahib rejimi açıqdır\.$/);
+  assert.deepEqual(I.handle(st, msg(555, "/men"), I.catalog(app)), [], "oxucu axını /men-ə cavab vermir (sahib-bot verir)");
+  assert.deepEqual(st.subs, { 555: ["b_idman"] });
+});
+
+test("sahib-bot: readers' subscriptions do not change — the owner's messages do not touch them, readers still subscribe by word, owner commands stay in the reader flow", async () => {
+  const st = I.newState(), cat = I.catalog(app);
+  st.subs = { 7: ["i_fenerbahce"], [SAHIB]: ["b_dunya"] };
+  const once = JSON.stringify(st.subs);
+  const s = saxta([[/issues$/, () => res({ number: 5 }, 201)], [/api\.fxtwitter\.com/, () => res(tweet())], [/reels\.json/, () => res({ items: [] })]]);
+  const ctx = ctxOf({ fetch: s.f, state: st });
+  for (const t of ["Pensiya", "https://x.com/SomeUser/status/2129999999999999999"]) { assert.equal(SB.ayir(msg(SAHIB, t), ENV), "sahib"); await SB.isle(msg(SAHIB, t), ctx); }
+  assert.equal(JSON.stringify(st.subs), once, "sahibin mesajları abunəyə toxunmur");
+  // Oxucu: söz yazır — izle.cjs əvvəlki kimi izləməyə başlayır.
+  assert.equal(SB.ayir(msg(9, "Pensiya"), ENV), null);
+  assert.match(I.handle(st, msg(9, "Pensiya"), cat)[0].text, /^✅ «Pensiya» izlənir/);
+  // Sahibin əmrləri (/izlediklerim, /dayandir) və düymələri oxucu axınındadır.
+  assert.equal(SB.ayir(msg(SAHIB, "/izlediklerim"), ENV), null);
+  assert.equal(SB.ayir({ update_id: 3, callback_query: { id: "q", data: "stop:b_dunya", message: { chat: { id: Number(SAHIB) } } } }, ENV), null);
+  assert.equal(SB.ayir(msg(SAHIB, "/novbe"), ENV), "sahib");
+  // İzle-nin vəziyyəti sahib qeydini saxlayır (təkrar emal yoxdur), abunəçiləri dəyişmir.
+  const s2 = I.newState(JSON.parse(JSON.stringify(st)));
+  assert.deepEqual(s2.subs, st.subs); assert.ok(Array.isArray(s2.sahib.mid) && s2.sahib.mid.length === 2);
+});
+
+test("sahib-bot: sosial-video reads the bot queue after the repo list, without gate fields; SAHIB_BOT=0 turns it off", () => {
+  const f = path.join(tmp, "bot.json");
+  const repo = VD.sahibOxu();
+  fs.writeFileSync(f, JSON.stringify({ items: [
+    { id: "2129999999999999999", a: "SomeUser", n: "Some User", u: MP4, t: "2026-12-06T08:00:00Z", v: 5, m: "maraqli", fx: 1, src: "A firefighter rescues a cat from a burning building", dur: 42, sahibIcaze: true, dayan: "", danisiq: false, tr: false },
+    { ...repo[0], c: "başqa izah", sahibIcaze: true },
+    { id: "tg-oxuaze-201842", tur: "kanal", link: "https://t.me/oxuaze/201842" },
+    { id: "pis", u: "x" },
+  ] }));
+  const items = VD.sahibOxu(VD.SAHIB, { env: { SAHIB_BOT_FAYL: f } });
+  assert.equal(items.length, repo.length + 2);
+  assert.deepEqual(items.slice(0, repo.length), repo, "repodakı siyahı əvvəldə, dəyişməz");
+  const bot = items.find(x => x.id === "2129999999999999999");
+  assert.equal(bot.bot, 1);
+  for (const k of ["sahibIcaze", "dayan", "danisiq", "tr"]) assert.equal(bot[k], undefined, `${k} bot yolu ilə yazılmır`);
+  assert.equal(items.find(x => x.id === repo[0].id).c, repo[0].c, "eyni nömrə — repodakı qalır");
+  assert.deepEqual(VD.sahibOxu(VD.SAHIB, { env: { SAHIB_BOT_FAYL: f, SAHIB_BOT: "0" } }), repo);
+  assert.deepEqual(VD.sahibOxu(VD.SAHIB, { env: {} }), repo);
+  // İzahsız element X yoluna paylaşımın mətni ilə gedir (izahı xMetn yazır).
+  assert.deepEqual(VD.sahibReels(bot), { id: bot.id, a: "SomeUser", n: "Some User", u: MP4, t: bot.t, v: 5, m: "maraqli", c: undefined, fx: 1, src: bot.src });
+  assert.equal(VD.sahibReels(repo[0]).fx, undefined);
+});
+
+test("sahib-bot: results go back to the owner — shared with IG/FB links, refused with the reason in plain words; nothing is sent without SAHIB_TELEGRAM", async () => {
+  assert.match(SB.sebebDost("X videosu: ötürülür (kadr: qan və ya meyit görünür)"), /^qan qaydasına görə getmədi/);
+  assert.match(SB.sebebDost("kadr: azyaşlının üzü"), /^azyaşlı qaydasına görə/);
+  assert.match(SB.sebebDost("Qanun layihəsi haqqında"), /^getmədi:/, "«qanun» qan deyil");
+  const s = saxta([[/api\.telegram\.org\/bottg\/sendMessage/, () => res({ ok: true })]]);
+  const env = { SAHIB_TELEGRAM: SAHIB, TELEGRAM_BOT_TOKEN: "tg" };
+  assert.equal(await SB.paylasildi(env, { title: "Yanğınsöndürən pişiyi xilas edib", sourceUrl: "https://x.com/SomeUser/status/1" }, { instagram: "https://www.instagram.com/reel/ABC/", facebook: "https://www.facebook.com/reel/1" }, s.f), true);
+  const b = JSON.parse(s.calls[0].opt.body);
+  assert.equal(b.chat_id, SAHIB);
+  assert.match(b.text, /^✅ Paylaşıldı: Yanğınsöndürən[\s\S]*Instagram: https:\/\/www\.instagram\.com\/reel\/ABC\/\nFacebook: /);
+  assert.equal(await SB.getmedi(env, { id: "2129999999999999999", a: "SomeUser" }, "kadr: qan və ya meyit", s.f), true);
+  assert.match(JSON.parse(s.calls[1].opt.body).text, /^❌ Getmədi: https:\/\/x\.com\/SomeUser\/status\/2129999999999999999\nqan qaydasına görə getmədi/);
+  assert.equal(await SB.bildir({ TELEGRAM_BOT_TOKEN: "tg" }, "x", s.f), false);
+  assert.equal(s.calls.length, 2);
+});
+
+test("sahib-bot: the queue branch is historyless and written with --force-with-lease (local bare repo)", { skip: !(() => { try { require("node:child_process").execFileSync("git", ["--version"]); return true; } catch { return false; } })() }, () => {
+  const { execFileSync } = require("node:child_process");
+  const bare = path.join(tmp, "origin.git"), work = path.join(tmp, "work");
+  execFileSync("git", ["init", "-q", "--bare", bare]); execFileSync("git", ["init", "-q", work]);
+  execFileSync("git", ["-C", work, "remote", "add", "origin", bare]);
+  const nv = SB.budaqNovbe(SB.gitRunner(work));
+  let r = nv.oxu();
+  assert.equal(r.tip, ""); assert.deepEqual(r.data.items, []);
+  const d = { ...r.data, items: [{ id: "2129999999999999999", a: "A", u: MP4, bot: 1 }] };
+  assert.equal(nv.yaz(d, ""), true);
+  r = nv.oxu();
+  assert.match(r.tip, /^[0-9a-f]{40}$/); assert.equal(r.data.items[0].id, "2129999999999999999");
+  assert.equal(execFileSync("git", ["-C", bare, "rev-list", "--count", SB.BUDAQ], { encoding: "utf8" }).trim(), "1", "valideynsiz commit");
+  assert.equal(execFileSync("git", ["-C", bare, "ls-tree", "--name-only", SB.BUDAQ], { encoding: "utf8" }).trim(), "video-sahib.json", "budaqda yalnız növbə faylı");
+  // Fərqli məzmun: eyni məzmun eyni saniyədə eyni commit verir və push «up-to-date» olur (lease yoxlanmır).
+  const d2 = { ...d, items: [...d.items, { id: "2129999999999999996", a: "D", u: MP4, bot: 1 }] };
+  assert.equal(nv.yaz(d2, ""), false, "köhnə uc — yazılmır");
+  assert.equal(nv.oxu().tip, r.tip, "budaq dəyişmədi");
+  assert.equal(nv.yaz(d, r.tip), true);
+  // Yazan işin yolu (novbeYaz): təkrar element yazılmır, ağ siyahıdan keçməyən element atılır, 14 gündən köhnə bot elementi düşür.
+  assert.equal(SB.novbeYaz(nv, { id: "2129999999999999999", a: "A", u: MP4 }, NOW), "var");
+  assert.equal(SB.novbeYaz(nv, { id: "2129999999999999998", a: "B", u: MP4, gelib: new Date(NOW).toISOString(), sahibIcaze: true }, NOW + 15 * 86400e3), "yazıldı");
+  r = nv.oxu();
+  assert.deepEqual(r.data.items.map(x => x.id), ["2129999999999999999", "2129999999999999998"], "gelib-siz köhnə element qalır");
+  assert.equal(r.data.items[1].sahibIcaze, undefined);
+  assert.equal(SB.novbeYaz(nv, { id: "2129999999999999997", a: "C", u: MP4 }, NOW + 30 * 86400e3), "yazıldı");
+  assert.deepEqual(nv.oxu().data.items.map(x => x.id), ["2129999999999999999", "2129999999999999997"], "14 gündən köhnə (gelib) bot elementi düşür");
+  assert.throws(() => SB.novbeYaz(nv, { id: "pis" }, NOW), /ağ siyahıdan keçmir/);
+});
+
+test("sahib-bot: workflows — the bot job (token) only reads and dispatches; the secretless writer owns the branch and the issue", () => {
+  const read = f => fs.readFileSync(path.join(root, f), "utf8");
+  const iz = read(".github/workflows/izle.yml");
+  for (const s of [".github/scripts/sahib-bot.cjs\n", ".github/video-kanal.json\n", ".github/video-dil/az.json\n", "SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}", "actions: write", "path: .sosial-video"])
+    assert.ok(iz.includes(s), `izle.yml: ${s.trim()}`);
+  const bot = iz.slice(iz.indexOf("\n  bot:\n"), iz.indexOf("\n  veziyyet:\n"));
+  assert.ok(!/contents: write|issues: write/.test(bot), "tokenli bot işi repoya və issue-ya yazmır");
+  assert.ok(!/key: sosial-video-\$\{\{ github\.run_id/.test(iz) && !/cache\/save[\s\S]*path: \.sosial-video/.test(iz), "izle video keşinə yazmır");
+  const yaz = read(".github/workflows/sahib-novbe.yml");
+  assert.ok(!/secrets\./.test(yaz), "yazan işə sirr verilmir");
+  assert.ok(/workflow_dispatch:/.test(yaz) && /contents: write/.test(yaz) && /issues: write/.test(yaz) && yaz.includes("node .github/scripts/sahib-bot.cjs novbe") && yaz.includes("node .github/scripts/sahib-bot.cjs issue"));
+  assert.ok(yaz.includes("SAHIB_ELEMENT: ${{ inputs.element }}") && !/run:[^\n]*\$\{\{ inputs\./.test(yaz), "giriş qabığa yox, mühitə (inyeksiya yoxdur)");
+  assert.ok(read(".github/scripts/sahib-bot.cjs").includes('"/actions/workflows/sahib-novbe.yml/dispatches"'));
+  const sv = read(".github/workflows/sosial-video.yml");
+  assert.ok(sv.includes("refs/heads/sahib-novbe") && sv.includes("SAHIB_BOT_FAYL=") && sv.includes(".github/scripts/sahib-bot.cjs\n"));
+  assert.equal((sv.match(/SAHIB_TELEGRAM: /g) || []).length, 2, "seçim (getmədi) və paylaş (paylaşıldı)");
+  assert.ok(read(".github/workflows/video-yeniden.yml").includes(".github/scripts/sahib-bot.cjs\n"));
+  assert.ok(read("docs/sosial-video.md").includes("## Sahibin Telegram əmrləri"));
+});
+
+test("sahib-bot: link parsing — X (mobile, i/status), Telegram, Instagram; views text → range", () => {
+  assert.deepEqual(SB.linkler("https://mobile.twitter.com/NBA/status/123456789 və x.com/i/status/987654321"), [{ tur: "x", a: "NBA", id: "123456789" }, { tur: "x", a: "", id: "987654321" }]);
+  assert.deepEqual(SB.linkler("t.me/s/oxuaze/12 https://www.instagram.com/reel/C0dEfGhIjK/?igsh=1"), [{ tur: "tg", kanal: "oxuaze", post: "12" }, { tur: "ig", hesab: "", kod: "C0dEfGhIjK" }]);
+  assert.deepEqual(SB.baxisAraligi("94 min baxış"), [94000, 95000]);
+  assert.deepEqual(SB.baxisAraligi("2,1 mln baxış"), [2100000, 2200000]);
+  assert.deepEqual(SB.baxisAraligi("1.2M views"), [1200000, 1300000]);
+  assert.equal(SB.baxisAraligi(""), null);
+});
