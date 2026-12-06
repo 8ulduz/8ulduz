@@ -79,7 +79,7 @@
     "motor": "babek",
     "ad": "Babək",
     "edge": "az-AZ-BabekNeural",
-    "temp": ["-10%", "-5%", "+0%"],
+    "temp": ["+0%", "+5%", "+10%"],
     "metn": "az_text",
     "ehtiyat": "sara"
   },
