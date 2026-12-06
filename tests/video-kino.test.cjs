@@ -59,6 +59,11 @@ test("kino: the scene window — credits skipped, each window once, order mixed 
   assert.notEqual(K.pencereSec("ulduz|1964", 4500, [p.i], NOW).i, p.i, "yoxlanmış pəncərə bir də götürülmür");
   assert.equal(K.pencereSec("ulduz|1964", 4500, [...Array(p.n).keys()], NOW), null);
   assert.equal(K.pencereSec("ulduz|1964", 600, [], NOW), null, "qısa fayl (titrsiz pəncərə yoxdur)");
+  // Önizləmə «Qaraca qız@31:35»: o an olan pəncərə (31:35 = 1895 s → 29:40-dan başlayan pəncərə).
+  assert.deepEqual(K.pencereAt(4500, 1895, []), { i: 8, bas: 1780, n: p.n });
+  assert.equal(K.pencereAt(4500, 1895, [8]), null, "işlənibsə — adi sıra");
+  assert.equal(K.pencereAt(4500, 100, []), null, "titrdə");
+  assert.equal(K.pencereAt(4500, null, []), null);
 });
 
 test("kino: the catalog (Wikidata) gives the credit — film, year, director; no studio name (red line 2)", () => {

@@ -203,6 +203,13 @@ function pencereSec(acar, dur, isl = [], now = Date.now()) {
   const i = bos[hash(`${acar}|${Math.floor(now / 86400e3)}`) % bos.length];
   return { i, bas: BAS_ATLA + i * PENCERE_S, n };
 }
+// Önizləmə: verilən an (saniyə) olan pəncərə; yoxdursa, işlənibsə və ya an verilməyibsə null.
+function pencereAt(dur, at, isl = []) {
+  const n = Math.floor((Number(dur) - BAS_ATLA - SON_ATLA) / PENCERE_S);
+  if (!(n >= 1) || !Number.isFinite(at)) return null;
+  const i = Math.floor((at - BAS_ATLA) / PENCERE_S);
+  return i >= 0 && i < n && !isl.includes(i) ? { i, bas: BAS_ATLA + i * PENCERE_S, n } : null;
+}
 // Siyahının mənbələri → namizəd filmlər: qadağan, 14 gün, bütün pəncərələri işlənmiş film yox. Sıra: ən çoxdan getməyən, sonra günün qarışığı.
 function namizedler({ kat, state, now, o = options() }) {
   const out = [], sec = now / 1000, gun = Math.floor(now / 86400e3);
@@ -559,7 +566,12 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   let sorulan = 0;
   // Önizləmə (əl ilə): VIDEO_XEBER — filmin adı və ya nüsxə (sayt:nömrə; yalnız o nüsxə); yalnız o film, 14 gün qaydası olmadan
   // (önizləmə yazmır). Film CEHD dəfə təkrarlanır: bir pəncərədə uyğun səhnə yoxdursa, həmin filmin növbəti pəncərəsi yoxlanır.
-  const sec0 = zorla ? clean(env.VIDEO_XEBER) : "";
+  // «…@mm:ss» (və ya @s): önizləmədə bu an olan pəncərə birinci yoxlanır (eyni gündə pəncərə sırası dəyişmir — başqa səhnəyə baxmaq üçün).
+  const [sec0, vaxt0] = (() => {
+    const s = zorla ? clean(env.VIDEO_XEBER) : "", m = s.match(/^(.*?)\s*@\s*(?:(\d+):)?(\d+):(\d{2})$|^(.*?)\s*@\s*(\d+)$/);
+    if (!m) return [s, null];
+    return m[1] !== undefined ? [m[1], Number(m[2] || 0) * 3600 + Number(m[3]) * 60 + Number(m[4])] : [m[5], Number(m[6])];
+  })();
   let hovuz = pool;
   if (sec0) {
     const c0 = namizedler({ kat, state: { ...state, kf: {} }, now, o }).find(c => normal(c.film.ad) === normal(sec0) || c.m.fayllar.some(z => `${z.sayt}:${z.id}` === sec0));
@@ -592,7 +604,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
       if (!u?.dur) { log(`kino: «${film.ad}» ${nu} — filmin uzunluğu oxunmadı`); continue; }
       if (u.h) kd[ak] = { ...kd[ak], h: u.h, t };
       if (u.h && u.h < o.minH) { log(`kino: «${film.ad}» ${nu} — keyfiyyət ${u.h}p (ən az ${o.minH}p), nüsxə atılır`); continue; }
-      const p0 = pencereSec(c.acar, u.dur, kp[c.acar]?.p || [], now);
+      const p0 = pencereAt(u.dur, vaxt0, kp[c.acar]?.p || []) || pencereSec(c.acar, u.dur, kp[c.acar]?.p || [], now);
       if (!p0) { at("bütün pəncərələr işlənib"); (kp[c.acar] ||= { p: [] }).bitdi = t; continue filmler; }
       const id0 = idOf(`kino:${z.sayt}:${z.id}:${p0.i}`);
       if (state?.kv?.[id0] || state?.v?.[id0] || state?.kx?.[id0]) { isle(c, p0.i); continue filmler; }
@@ -660,5 +672,5 @@ function yazGeden(state, x, t) {
 }
 
 module.exports = { FAYL, SEBEKE, MIN_S, MAX_S, USTUN_MIN, USTUN_MAX, FILM_GUN, options, due, normal, siyahi, filmAcar, kataloqdan, qadaganmi, wikidata, filmBil,
-  kredit, SAYT, sablonPozur, yaziSehvi, basliqFeil, menaGemini, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik, ehateOf,
+  kredit, SAYT, sablonPozur, yaziSehvi, basliqFeil, menaGemini, pencereAt, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik, ehateOf,
   sahneSerhed, sahneGenislet, sahneSec, nusxeAcar, nusxeler, dilHokmu, DIL_TR_P, DIL_MIN_SOZ, qutuOf, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };
