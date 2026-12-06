@@ -474,7 +474,7 @@ function xeberTap(articles, c, now = Date.now()) {
 
 // Seçim + şərh + fayl → xeber.json-un girişi (sosial-video.cjs kanalSec yazır) və ya null. Gemini olmayanda heç nə «yanmır» (növbəti dövrə).
 // yalniz: əl ilə seçilən paylaşımın ünvanı və ya nömrəsi (elIle) — yalnız o, cədvəl blokları olmadan, bütün qapılarla.
-async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = globalThis.fetch, policy, dir, log = console.log, articles = [], zorla = false, file = FAYL, deps = {}, yalniz = "" }) {
+async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = globalThis.fetch, policy, dir, log = console.log, articles = [], zorla = false, file = FAYL, deps = {}, yalniz = "", evez = { n: 0, max: EVEZ_MAX } }) {
   if (typeof policy !== "function") throw new Error("kanal videosu: saytın qaydası (policyViolation) verilməyib");
   const y = yalniz ? elIle(yalniz) : null;
   if (yalniz && !y) { log("kanal videosu: əl ilə — verilən dəyər paylaşım ünvanı və ya nömrəsi deyil (t.me/<kanal>/<nömrə>, instagram.com/reel/<kod> və ya 16 simvol)"); return null; }
@@ -530,6 +530,19 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
         if (k.gec) { M.gecYaz(state, c.id, now, M.GEC_DEQ, k.dayan); log(`kanal videosu: ${k.dayan} — yoxlanmamış video getmir, namizəd ${M.GEC_DEQ} dəq sonra yenidən`); return null; }
         (state.skip ||= {})[c.id] = t; log(`kanal videosu: ötürülür (kadr: ${k.dayan}) — ${c.link}`); continue;
       }
+      // Erkən örtük (koordinator, 2026-12-06, C2 «b2»): seçimdən sonrakı qapının tapması (video-ortuk.cjs tap — eyni funksiya) burada da
+      // işləyir: qərarı «klip götürülmür» olan klip (zolaq/loqo üzün üstündə, kadrın mərkəzində) seçilmir, eyni dövrədə növbəti kanal
+      // (Azərbaycan) namizədi sınanır. Gemini-yə sorğu getmir — kadr yoxlamasının birgə cavabı oxunur; o yoxdursa erkən yoxlama keçilir.
+      // Seçimdən sonrakı qapı (sosial-video.cjs ortukluSec: tapma, düzəliş, montajdan əvvəlki yoxlama) dəyişmir. Ölçü (26 saat, iş
+      // 47653937833): 24 kanal videosundan 7-si qapıda atılıb, tapmanın qərarı ilə 1-i (iş 47526461150, «zolaq üzün üstündədir»).
+      // Bir dövrədə ən çox evez.max (2) əvəz namizəd — örtüyə görə atılan hər klip (erkən və ya qapıda) sayılır.
+      const eo = await erkenOrtuk(path.join(dir, M.FAYL), { env, deps });
+      if (eo) {
+        fs.rmSync(path.join(dir, M.FAYL), { force: true }); (state.skip ||= {})[c.id] = t; evez.n++;
+        log(`kanal videosu: erkən örtük: atıldı (${eo}) — ${c.link}`);
+        if (evez.n > evez.max) { log(`kanal videosu: bu dövrədə ${evez.n} klip örtüyə görə atıldı — ${evez.max} əvəz namizəd sınandı, kanal videosu yoxdur`); return null; }
+        continue;
+      }
       log(`kanal videosu: ${c.m.ad} (${AD[p]})${el ? " — əl ilə seçim" : ""} — ${c.baxis} baxış${ist ? `, istiqamət ${ist.ad}` : ""} → ${s.title}`);
       return x;
     }
@@ -579,6 +592,16 @@ const kadrPromptOf = (x, n, D = dil()) => KADR_PROMPT.replace("{menbe}", () => c
   .replace("{n}", String(n)).replace(/\{dil\}/g, D.ssenari.dil).replace("{metn}", () => clean(x.text));
 // Kanal girişi → { dayan: səbəb } (video götürülmür) və ya { ok: true }. gec: true — videonun özü yox, yoxlama alınmadı (açar, Gemini):
 // hazirla onu siyahıya (skip) yazmır, bu dövrədə kanal videosu vermir.
+// Erkən örtük: tapmanın qərarı (rədd səbəbi) və ya "". Yalnız birgə cavab varsa (0 sorğu); VIDEO_ERKEN_ORTUK=0 və ya VIDEO_ORTUK=0 — söndürülür.
+const EVEZ_MAX = 2;
+async function erkenOrtuk(file, { env = process.env, deps = {} } = {}) {
+  if (env.VIDEO_ORTUK === "0" || env.VIDEO_ERKEN_ORTUK === "0") return "";
+  const VO = require("./video-ortuk.cjs");
+  const birge = deps.birgeVar || (fl => VO.birgeAcik(env) && Boolean(VO.birgeOxu(fl)));
+  if (!birge(file)) return "";
+  try { const r = await (deps.tap || VO.tap)(file, { env, log: () => {} }); return r?.redd ? String(r.redd) : ""; } catch { return ""; }
+}
+
 async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, log = console.log, D = dil(), deps = {} } = {}) {
   const az = VS.serhAzdir(x?.text);
   if (az) return { dayan: az };
@@ -605,4 +628,4 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
 
 module.exports = { oxu, FAYL, AD, ACAR, TG_SAY, IG_SINAQ, CEHD, METN_MIN, HED, qayda, norm, kokler, muxalifet, muxalifetMetn, kecerli, menbeler, TG_FAYL, sayi, muddet,
   tgMetn, tgPostlar, tgKanal, bizimdir, igHesab, igMedia, gizle, metnTemiz, muellifOf, kredit, options, dueBir, sira, due, novbe, suz, bal, tgNamized, igNamized,
-  namizedler, elIle, elNamized, PROMPT, promptOf, metnYaz, xeberTap, hazirla, tgEmbed, KADR_PROMPT, kadrPromptOf, kadrYoxla };
+  namizedler, elIle, elNamized, PROMPT, promptOf, metnYaz, xeberTap, hazirla, erkenOrtuk, EVEZ_MAX, tgEmbed, KADR_PROMPT, kadrPromptOf, kadrYoxla };

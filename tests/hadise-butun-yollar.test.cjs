@@ -128,7 +128,7 @@ test("son-deqiqe.cjs reads the joint list before sending the card; the video pat
   const fs = require("fs"), path = require("path");
   const sd = fs.readFileSync(path.join(__dirname, "..", ".github", "scripts", "son-deqiqe.cjs"), "utf8");
   assert.match(sd, /if \(env\.SON_DEQIQE_PLATFORMA === "1"\) \{\n\s+const list = await require\("\.\/paylasim-nezaret\.cjs"\)\.sonPostlar\(env, \{ f, now \}\)/);
-  assert.match(sd, /platformaTekrar\(\{ id: post\.a\.id, title: post\.title, text: post\.sum \|\| S\.clean\(post\.a\.summary\) \}, list, now, env, \{ eyniBasliq: false \}\)/);
+  assert.match(sd, /platformaTekrar\(\{ id: post\.a\.id, title: post\.title, text: post\.sum \|\| S\.clean\(post\.a\.summary\) \}, list, now, env, \{ eyniBasliq: false, net: "facebook" \}\)/);   // eyni şəbəkədə eyni/oxşar başlıq (2026-12-06, #675/#679/#681)
   const wf = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "son-deqiqe.yml"), "utf8");
   assert.match(wf, /SON_DEQIQE_PLATFORMA: \$\{\{ \(vars\.SON_DEQIQE_PLATFORMA \|\| '1'\) != '0' && '1' \|\| '0' \}\}/);
   assert.match(fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "social.yml"), "utf8"), /SOCIAL_PLATFORMA: \$\{\{ \(vars\.SOCIAL_PLATFORMA \|\| '1'\) != '0' && '1' \|\| '0' \}\}/);

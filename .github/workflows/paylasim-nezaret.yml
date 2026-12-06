@@ -24,6 +24,8 @@ on:
       - .github/scripts/video-xeta.cjs
       - .github/scripts/saglamliq.cjs
       - .github/scripts/video-blok.cjs
+      - .github/scripts/az-movzu.cjs
+      - assets/content-policy.js
       - .github/workflows/paylasim-nezaret.yml
       - tests/paylasim-nezaret.test.cjs
       - tests/fixtures/nezaret-postlar.json
@@ -55,6 +57,7 @@ jobs:
           sparse-checkout: |
             .github
             tests/paylasim-nezaret.test.cjs
+            assets/content-policy.js
             tests/fixtures/nezaret-postlar.json
             tests/fixtures/nezaret-gozlenen.json
           sparse-checkout-cone-mode: false

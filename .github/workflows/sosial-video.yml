@@ -79,6 +79,7 @@ on:
       - .github/scripts/sosial-video.cjs
       - .github/scripts/video-qoruyucu.cjs
       - .github/scripts/video-blok.cjs
+      - .github/scripts/az-movzu.cjs
       - .github/scripts/paylasim-nezaret.cjs
       - .github/scripts/saglamliq.cjs
       - .github/scripts/youtube.cjs
@@ -155,6 +156,7 @@ jobs:
             .github/scripts/topics.cjs
             .github/scripts/sosial-video.cjs
             .github/scripts/video-blok.cjs
+            .github/scripts/az-movzu.cjs
             .github/scripts/paylasim-nezaret.cjs
             .github/scripts/saglamliq.cjs
             .github/scripts/youtube.cjs
@@ -494,6 +496,8 @@ jobs:
           VIDEO_DINLE_QOVLUQ: /home/runner/.cache/dil-asr
           YAZI_IKINCI: ${{ vars.YAZI_IKINCI }}
           VIDEO_SAAT_HEDEF: ${{ vars.VIDEO_SAAT_HEDEF }}
+          # SAAT_SURUSEN=0: cəm saat sərhədindən (əvvəlki say); boş — sürüşən 60 dəqiqə (2026-12-06, «A»).
+          SAAT_SURUSEN: ${{ vars.SAAT_SURUSEN }}
           # Yad örtük (video-ortuk.cjs): seçilən klipdə loqo/su nişanı/altyazı axtarılır; təmizlənməyən klip götürülmür. Söndürmək: VIDEO_ORTUK=0.
           VIDEO_ORTUK: ${{ vars.VIDEO_ORTUK }}
           VIDEO_ON_YOXLA: ${{ vars.VIDEO_ON_YOXLA }}   # 0 — montajdan əvvəlki örtük yoxlaması söndürülür (yalnız son qapı)

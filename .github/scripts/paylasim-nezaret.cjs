@@ -488,12 +488,10 @@ const normalKopya = d => VB.normal(JSON.parse(JSON.stringify(d)));
 // --- Hesabatlar (blok və issue yoxdur; docs/sahib-video-qaydalari.md №17, №18, №20) -------------------------------------------------
 // Bu qaydaları seçim sırası kimi tətbiq edir, tavan kimi yox (Azərbaycan namizədi yoxdursa boş yeri dünya/X tutur; platformanın öz həddləri
 // videonun hər şəbəkəyə getməsinə mane ola bilər). Nəzarətçi onları ölçür və işin xülasəsinə yazır — pozuntu sayılmır.
-// Azərbaycan videosu — mətndə Azərbaycan, onun şəhər və rayon adı (təxmini; seçimdə növü mənbə verir, platformada yalnız mətn var).
-const AZ_YER = new RegExp("(?<![\\p{L}])(?:azərbaycan|azerbaycan|bakı|baku|abşeron|xırdalan|sumqayıt|gəncə|mingəçevir|şirvan|naxçıvan|lənkəran|şəki|quba|qusar|xaçmaz|" +
-  "şamaxı|qəbələ|şabran|siyəzən|xızı|qobustan|ismayıllı|ağsu|kürdəmir|göyçay|ucar|zərdab|ağdaş|yevlax|bərdə|tərtər|ağdam|ağcabədi|beyləqan|füzuli|" +
-  "cəbrayıl|zəngilan|qubadlı|laçın|kəlbəcər|şuşa|xankəndi|xocalı|xocavənd|ağdərə|goranboy|samux|şəmkir|tovuz|qazax|ağstafa|daşkəsən|gədəbəy|göygöl|" +
-  "zaqatala|balakən|qax|oğuz|salyan|neftçala|biləsuvar|saatlı|sabirabad|hacıqabul|imişli|cəlilabad|masallı|yardımlı|lerik|astara|naftalan|qarabağ)", "iu");
-const azMi = p => AZ_YER.test(`${p.basliq} ${p.govde || ""}`);
+// Azərbaycan videosu — düsturla eyni funksiya (az-movzu.cjs azMovzu; koordinator, 2026-12-06, «D»): mətndə Azərbaycan, onun şəhər, rayon
+// və Bakı qəsəbəsi adı və ya rəhbərliyin adı (platformada yalnız mətn var: başlıq və gövdə).
+const { AZ_YER, azMovzu } = require("./az-movzu.cjs");
+const azMi = p => azMovzu({ basliq: p.basliq, govde: p.govde });
 // Instagram videoları Bakı saatı üzrə: Azərbaycan / dünya. Hədəf: saatda 3–4 (sahib, 2026-11-29), Azərbaycandan 2, dünya/X ≤ 1.
 function saatHesabati(postlar, now = Date.now(), { saatda = [3, 4], az = 2, dunya = 1 } = {}) {
   const sec = Math.floor(now / 1000), saat = {};

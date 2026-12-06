@@ -271,6 +271,12 @@ Sahib: «paşinyan ikinci dəfədir verilir… bezdirdin məni». Eyni hadisə �
 - **Təsir (8 günün real postları).** Videodan sonra ikinci video: Facebook-da 4, Instagram-da 9 (172 və 209 videodan). Şəkilli postdan sonra gələn video indi də gedir (hərfi qaydada Facebook-da 19, Instagram-da 9 video kəsilərdi). İkinci şəkilli post (videodan və ya şəkilli postdan sonra): Facebook-da 64 (418-dən), Instagram-da 20 (129-dan). «Sabah»–«Barselona» oyunu haqqında Instagram-da 8 şəkilli post getmişdi: 24 saatda 7-dən 1-i qalır, ertəsi gün azarkeşin ölümü (gerçək yeni inkişaf) yeni post olur.
 - **Test:** `tests/hadise-butun-yollar.test.cjs` (üç Paşinyan postu, fərqli Putin görüşləri, ad formaları, yanlış birləşmələr, bir şəkilli post + bir video, «Sabah»–«Barselona» 8 → 1, `social.cjs`-in platforma yoxlaması).
 
+- **Eyni şəbəkədə eyni və ya oxşar başlıq** (koordinator, 2026-12-06; nəzarətçinin issue-ları #675, #679, #681).
+  - Səbəb: üç təkrarın üçünü də `social.yml`-in link postu göndərib, kart yox. `social.cjs` platforma yoxlamasını `eyniBasliq: false` ilə çağırırdı. Ona görə eyni başlıqlı post eyni şəbəkədə də ötürülürdü: #679-da reel getmişdi, 28 dəqiqə sonra eyni başlıqlı link postu da getdi. Oxşar başlıq isə heç yoxlanmırdı: #681-də «… - Xəbərdarlıq» (0,83, 49 dəq sonra), #675-də «TƏBİB: …» / «… - TƏBİB» (1,00, 460 dəq sonra).
+  - Düzəliş (`video-tekrar.cjs` `platformaTekrar`, `net` seçimi): eyni şəbəkədə eyni başlıq — video olsun, post olsun — təkrardır. Oxşar başlıq da təkrardır; ölçü nəzarətçinin ölçüsüdür: söz köklərinin Jaccard-ı ≥ 0,8, hər başlıqda ən az 3 kök. Başqa şəbəkədəki eyni başlıq təkrar sayılmır, çünki eyni xəbər Instagram-a da gedib.
+  - Hansı yollar: `social.cjs` şəbəkənin adını verir, `son-deqiqe.cjs` kartı üçün `facebook`. Video yolu dəyişmir.
+  - Test: `tests/fb-tekrar.test.cjs`.
+
 ## Paylaşım nəzarətçisi: hesablara çıxanı platformanın özündən yoxla (koordinator, 2026-12-02)
 
 Sahib soruşdu: «Bu fərqli fərqli səhvlər nə vaxt bitəcək?» 2 dekabrda ardıcıl üç fərqli qüsur hesablara çıxdı: yarım kadr, eyni hadisədən iki video (Sarıyer gəmisi), dörd eyni hava videosu. Ortaq kök: kod yoxlanırdı, hesablara çıxan nəticəni heç kim yoxlamırdı.
@@ -741,9 +747,10 @@ Bir pəncərədə növlərin sırası saatın o ana qədərki bölgüsünə gör
 | Azərbaycan payı dolmayıb (< 2) | Azərbaycan → boş qalsa dünya/X → hesab (vaxtıdırsa) |
 | Azərbaycan payı dolub, dünya/X payı dolmayıb (< 1) | hesab (vaxtıdırsa) → dünya/X → boş qalsa Azərbaycan |
 | hər iki pay dolub, cəmi < 4 | hesab (vaxtıdırsa) → Azərbaycan (3-cü) → boş qalsa dünya/X (2-ci) |
-| cəmi ≥ 4 (hədəf dolub) | **yalnız** Azərbaycan hadisəsi; yoxdursa pəncərə boş qalır |
+| son 60 dəqiqədə ≥ 4 (hədəf dolub) | heç nə — 5-ci yer yoxdur, qaynar hadisə üçün də (koordinator, 2026-12-03) |
 
 - Boş qalan yer əvvəl Azərbaycan hadisəsi, sonra dünya/X ilə dolur; hesab öz payını aşmır.
+- **Cəm sürüşən 60 dəqiqədir** (koordinator, 2026-12-06, «A»; `saatBolgu` `cem`). Əvvəl düstur saat sərhədini sayırdı. Saatın sonunda 3 video, gələn saatın əvvəlində də 3 video düsturdan keçirdi. Nəzarətçi (`paylasim-nezaret.cjs` «tezlik»: bir şəbəkədə 60 dəqiqədə 5-dən çox) isə bu halda 60 dəqiqəlik fasilə qoyurdu. İndi istənilən 60 dəqiqədə ən çox 4 video gedir. Nəzarətçinin >5 həddi təhlükəsizlik toru kimi qalır. Növ payları (Azərbaycan, dünya/X, hesab, qaynar) saatın özündədir — saat başında Azərbaycan payı yenə birincidir. `SAAT_SURUSEN=0` əvvəlki sayı qaytarır. Test: `tests/video-dustur.test.cjs` («3 + 3»).
 - **«Ən maraqla baxılan» sırası** (boş yer və hər növün içi): namizədlər mənbədəki baxış göstəricisi ilə sıralanır — kanal: baxış ÷ paylaşımın yaşı (saatda baxış) × istiqamətin əmsalı (`video-kanal.cjs` `bal`); X: «Çox baxılan» hovuzunun balı (`video-dunya.cjs`); hesab: baxış sayı, son 7 günün videosu 1,5 qat (`video-hesab.cjs` `bal`); sayt xəbəri: mənbə sayı × mövzu çəkisi (`cekisi`). Dünya videosunun mənbəyində (RSS) baxış sayı yoxdur — ən təzəsi öndədir. Sıralama heç bir qapını keçmir.
 - Hər növün öz arası və gündəlik həddi qalır (kanal: Telegram 16/gün, ara 30; Instagram 16/gün, ara 45 — düsturla böyüdü, əvvəl 10/45 və 10/60 idi; X 12/gün, ara 60; dünya 16/gün, ara 45) — hamısı Variables-dadır. Hədlərin cəmi: kanal 32 + sayt xəbəri (həddi yoxdur, gündə ~10) + X 12 + dünya 16 + hesab 5 + hava 1 ≈ 76 ≥ 64.
 - Əl ilə seçilən növ (`tur`) və xəbər (`xeber`) düstura düşmür.
@@ -1155,6 +1162,11 @@ Düzəlişlər:
   - silinəcək qutunun ≥ 20%-i üzün üstündədirsə klip götürülmür, seçim növbəti namizədə keçir (`qerar`, `UZ_PAY`). Kəsim də kömək etmir, çünki üzü kəsərdi;
   - üzlər bilinmirsə (Gemini cavab vermədi), kadrın orta-yuxarı hissəsinə (x 0,25–0,75, y 0,08–0,6) düşən və kadrın ≥ 1%-ni tutan yama rədd olunur;
   - son qapı eyni həndəsəni `xeber.json` `ortuk.sil` və `ortuk.uzler` ilə Gemini-siz bir də yoxlayır.
+- **Kanal klipində erkən örtük** (koordinator, 2026-12-06, C2 «b2»). Seçimdən sonrakı qapının tapması (`VO.tap`, eyni funksiya) kanal seçimində (`video-kanal.cjs` `erkenOrtuk`) kadr yoxlamasından dərhal sonra da işləyir. Gemini-yə sorğu getmir: kadr yoxlamasının birgə cavabı oxunur, o yoxdursa erkən yoxlama keçilir.
+  - Qərarı «klip götürülmür» olan klip seçilmir, jurnalda «kanal videosu: erkən örtük: atıldı (…)». Eyni dövrədə növbəti kanal namizədi sınanır.
+  - Qapı (`ortukluSec`: tapma, düzəliş, montajdan əvvəlki yoxlama) dəyişmir — klip iki dəfə yoxlanır.
+  - Kanal klipi örtüyə görə atılanda (erkən və ya qapıda) həmin dövrədə yalnız Azərbaycan namizədi (sayt xəbəri, kanal) sınanır: yer X-ə, dünyaya, hesaba düşmür. Bir dövrədə ən çox 2 əvəz (`evez`, `ORTUK_CEHD`).
+  - Ölçü (26 saat, iş 47653937833): 24 kanal videosundan 7-si qapıda atılıb; tapmanın qərarı ilə 1-i (iş 47526461150, «zolaq üzün üstündədir»), 5-i montajdan əvvəlki yoxlamada, 1-i keçici yazı kəsilmədiyi üçün. Tapma kanal klipində median 0,9 s, ən çox 2,7 s. Söndürmək: `VIDEO_ERKEN_ORTUK=0`.
 - **Gemini sərfi** (koordinator, 2026-11-30: pulsuz günlük hədd 18:17 UTC-də bitdi). Sorğuları kvota dəftəri (`gemini-say.cjs`) mərhələ ilə sayır: «yad örtük: tapma / montajdan əvvəl / son qapı».
   - Bir video adətən 3 sorğu xərcləyir: tapma 1, montajdan əvvəl 1, son qapı 1. Cavab JSON deyilsə və ya boşdursa, hər mərhələ bir dəfə təkrarlanır, ən çox 6 olur. Seçimdə rədd olunan hər namizəd üçün +2 (tapma və montajdan əvvəl).
   - PR-dakı nümunə addımı artıq sorğu xərcləmir (yuxarıda).

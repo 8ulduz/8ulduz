@@ -460,7 +460,7 @@ async function gonder({ articles, now, gordu, state, tixacState = {}, lent = {},
   // (#617 qaydası: ikinci yalnız gerçək yeni inkişafla, ən tezi 3 saat sonra). İş axını SON_DEQIQE_PLATFORMA=1 verir; oxunmasa yoxlamasız.
   if (env.SON_DEQIQE_PLATFORMA === "1") {
     const list = await require("./paylasim-nezaret.cjs").sonPostlar(env, { f, now }).catch(e => { log(`::warning::son-dəqiqə: öz son postlarımız oxunmadı (${String(e?.message || e).slice(0, 160)}) — platforma yoxlaması yoxdur`); return null; });
-    const tk = list ? require("./video-tekrar.cjs").platformaTekrar({ id: post.a.id, title: post.title, text: post.sum || S.clean(post.a.summary) }, list, now, env, { eyniBasliq: false }) : "";
+    const tk = list ? require("./video-tekrar.cjs").platformaTekrar({ id: post.a.id, title: post.title, text: post.sum || S.clean(post.a.summary) }, list, now, env, { eyniBasliq: false, net: "facebook" }) : "";   // kart Facebook-a gedir: orada eyni/oxşar başlıq — təkrar
     if (tk) { log(`son-dəqiqə: keçmədi — ${tk}: ${post.title}`); return { state: st, sum: [] }; }
   }
   // Xülasə və ya konkret subyekt yoxdursa: mənbə səhifəsinin təsviri (ehtiyat, dil modeli yox). Subyekt yenə yoxdursa və ya xəbər xaricdən

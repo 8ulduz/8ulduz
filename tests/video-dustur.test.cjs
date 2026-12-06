@@ -33,7 +33,9 @@ test("düstur: the hour's split decides the order — Azerbaijan first until 2, 
   st.pn[BAS - 30] = { n: ["instagram"], tur: "kanal" };          // əvvəlki saat
   st.pn[BAS + 3000] = { n: ["facebook"], tur: "kanal" };         // Instagram-a getməyib
   st.pn[BAS + 3100] = { n: [], s: "namizəd yoxdur" };            // boş pəncərə
-  assert.deepEqual(SV.saatBolgu(st, NOW), { cem: 6, az: 3, dx: 2, hesab: 1, qaynar: 1 });
+  // Cəm sürüşən 60 dəqiqədir (koordinator, 2026-12-06, «A»): əvvəlki saatın son yarım dəqiqəsindəki video da sayılır, növ payına düşmür.
+  assert.deepEqual(SV.saatBolgu(st, NOW), { cem: 7, az: 3, dx: 2, hesab: 1, qaynar: 1 });
+  assert.deepEqual(SV.saatBolgu(st, NOW, { SAAT_SURUSEN: "0" }), { cem: 6, az: 3, dx: 2, hesab: 1, qaynar: 1 }, "SAAT_SURUSEN=0 — əvvəlki say");
   assert.deepEqual(SV.saatBolgu({}, NOW), { cem: 0, az: 0, dx: 0, hesab: 0, qaynar: 0 });
   const sira = novler => SV.dustur(saat(novler), NOW, {}).sira.join(" ");
   assert.equal(sira([]), "az dx hesab", "saatın əvvəli: Azərbaycan hadisəsi; boş qalsa dünya/X, sonra hesab");
@@ -240,5 +242,34 @@ test("düstur: Facebook takes the hesab video only while the daily limit has roo
   assert.doesNotMatch(await sebeb(""), /düstur/, "sayt xəbəri (Azərbaycan hadisəsi)");
   assert.ok(read(".github/workflows/tiktok.yml").includes("TIKTOK_DUSTUR: ${{ vars.TIKTOK_DUSTUR }}"));
   // Pəncərə jurnalı qaynar hadisəni nişanlayır (saya düşməsin).
-  assert.match(read(".github/scripts/sosial-video.cjs"), /\(state\.pn \|\|= \{\}\)\[t\] = \{ n: res\.posted, tur: x\.tur \|\| "xeber", \.\.\.\(x\.qaynar \? \{ q: 1 \} : \{\}\)/);
+  assert.match(read(".github/scripts/sosial-video.cjs"), /\(state\.pn \|\|= \{\}\)\[t\] = \{ n: res\.posted, tur: x\.tur \|\| "xeber", az: azPay\(x\), \.\.\.\(x\.qaynar \? \{ q: 1 \} : \{\}\)/);
+});
+
+// Sürüşən 60 dəqiqə (koordinator, 2026-12-06, «A»): düstur saat sərhədini sayırdı — saatın sonunda 3 video + gələn saatın əvvəlində 3
+// video düsturdan keçirdi, nəzarətçi (paylasim-nezaret.cjs «tezlik»: bir şəbəkədə 60 dəqiqədə 5-dən çox) isə 60 dəqiqəlik fasilə qoyurdu.
+test("düstur: any 60 minutes hold at most 4 — 3 at the end of an hour and 3 at the start of the next no longer pass; the controller's >5 stays the safety net", () => {
+  const H11 = Date.parse("2026-12-06T11:00:00Z") / 1000;
+  // 10:45, 10:50, 10:55 — üç video; saat 11:00-dan sonra.
+  const pn = { [H11 - 900]: { n: ["instagram"], tur: "kanal" }, [H11 - 600]: { n: ["instagram"], tur: "xeber" }, [H11 - 300]: { n: ["instagram"], tur: "x" } };
+  const at = m => (H11 + m * 60) * 1000;
+  // 11:02 — son 60 dəqiqədə 3: dördüncü yer açıqdır, Azərbaycan payı saatın özündə 0/2 (saat başında Azərbaycan yenə birincidir).
+  let D = SV.dustur({ pn }, at(2), {});
+  assert.deepEqual([D.b.cem, D.b.az, D.dolu || false, D.sira[0]], [3, 0, false, "az"]);
+  pn[H11 + 180] = { n: ["instagram"], tur: "kanal" };   // 11:03 — dördüncü
+  // 11:05 — son 60 dəqiqədə 4: beşinci yox (əvvəl saatın sayı 1 idi, 11:05-də 5-ci, 11:10-da 6-cı gedirdi).
+  D = SV.dustur({ pn }, at(5), {});
+  assert.deepEqual([D.b.cem, D.dolu, D.sira.join(" ")], [4, true, ""]);
+  assert.match(SV.teziKecid({ pn, _last: H11 + 180, v: {} }, at(10), {}), /saatın hədəfi dolub \(4\)/);
+  // 11:45:01 — 10:45-dəki çıxdı: 3, yer açılır; 11:50:01 — 10:50-dəki də çıxdı.
+  assert.equal(SV.dustur({ pn }, at(45) + 1000, {}).b.cem, 3);
+  assert.equal(SV.dustur({ pn }, at(50) + 1000, {}).b.cem, 2);
+  // İstənilən 60 dəqiqəlik pəncərədə ≤ 4: hər dəqiqə düstur yer verəndə video gedir — nəzarətçinin pəncərəsi ilə yoxla.
+  const p = { ...pn };
+  for (let m = 0; m < 180; m++) { const t = at(m); if (!SV.dustur({ pn: p }, t, {}).dolu) p[t / 1000] = { n: ["instagram"], tur: "kanal" }; }
+  const ts = Object.keys(p).map(Number).sort((a, b) => a - b);
+  for (const t of ts) assert.ok(ts.filter(u => u > t - 3600 && u <= t).length <= 4, new Date(t * 1000).toISOString());
+  // SAAT_SURUSEN=0 — əvvəlki say: 11:05-də saatın özündə 1 video, yer açıqdır (3 + 3 halı).
+  assert.equal(SV.dustur({ pn }, at(5), { SAAT_SURUSEN: "0" }).b.cem, 1);
+  // Nəzarətçinin həddi dəyişmir: 60 dəqiqədə 5-dən çox — təhlükəsizlik toru.
+  assert.match(read(".github/scripts/paylasim-nezaret.cjs"), /saatda: 5,/);
 });
