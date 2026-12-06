@@ -1422,6 +1422,10 @@ async function render(a, out, opt = {}) {
     }
     if (xarici && !v && !tl.chunks.length && process.env.VIDEO_SES_QRUP !== "0")
       throw qapiXeta(`xarici dildə danışıq (${a.ses_qrup.sebeb || a.ses_qrup.dil || "?"}) — klipə nə oxunuş, nə azərbaycanca yazı sığır: tərcüməsiz video hazırlanmır`);
+    // Real klip ən az 20 s — X, dünya, hesab (sahib, 2026-12-06; video-menbe.cjs realMinS): klip uzadılmır, qısa kliplər birləşdirilmir.
+    // Son qapıdır (X və dünya yolu erkən, hesab siyahıda ötürür); xarici danışığın tərcümə qapılarından sonradır — onların səbəbi öndədir.
+    const realMin = require("./video-menbe.cjs").realMinS(a);
+    if (mv && mv.dur > 0 && realMin && mv.dur < realMin) throw qapiXeta(require("./video-menbe.cjs").qisaKlip(mv.dur, realMin));
     // Səs sərhədi (video-serhed.cjs; sahib, 2026-11-30, Flora Kərimova: «söz yarıyarımçıq qalmasın»): mənbənin səsi eşidiləndə klipin başı
     // və sonu söz/misra ortasındadırsa ən yaxın fasiləyə çəkilir, səs yumşaq sönür; fasilə yoxdursa video hazırlanmır. VIDEO_SERHED=0 söndürür.
     let serhed = null;

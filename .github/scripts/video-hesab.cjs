@@ -153,6 +153,7 @@ function suz(c, { now, o, state, policy, D = dil() }) {
   if (!c.video) return { bos: "fayl bağlıdır" };
   if (state?.hv?.[c.id] || state?.v?.[c.id] || state?.skip?.[c.id] || state?.hx?.[c.id]) return { bos: "işlənib" };
   if (c.fwd) return { bos: "başqa kanaldan yönləndirilib (müəllifin özünün deyil)" };
+  if (c.dur && c.dur < M.REAL_MIN_S && c.dur >= MIN_S) return { yox: M.qisaKlip(c.dur, M.REAL_MIN_S) };   // sahib, 2026-12-06: real klip ≥ 20 s
   if (c.dur && (c.dur < MIN_S || c.dur > MAX_S)) return { yox: `video ${c.dur} s (${MIN_S}–${MAX_S} s olmalıdır)` };
   if (!c.at || (o.maxAgeH > 0 && now - c.at > o.maxAgeH * 3600e3)) return { bos: "köhnədir" };
   // Mətnin uzunluğu burada yoxlanmır: mətn danışığın yazısından gələ bilər (hazirla — danışıq yoxdursa izah ≥ METN_MIN olmalıdır).
@@ -424,7 +425,7 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
   if (c.seqmentler?.length) {
     const tYox = t => (D.re.yadHerf?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy(aOf(title, t)) ? "xarici mənbə qaydasından keçmir"
       : VK.muxalifetMetn(t) ? "müxalifət" : kenar?.test(t) ? "qan və ya meyit sözü" : QUMAR.test(t) ? "qumar və ya mərc reklamı" : "");
-    const trYoxla = (arr, sg = c.seqmentler, o = {}) => VY.tercumeYoxla(arr, sg, { qayda: t => tYox(VS.dilLatin(t)), ...o, dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
+    const trYoxla = (arr, sg = c.seqmentler, o = {}) => VY.tercumeYoxla(arr, sg, { qayda: t => tYox(VS.dilLatin(t)), ...o, dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }), kontekst: `${c.metn || ""} ${c.esli || ""}`,
       kecirmi: t => { const q = VS.dilQapi(title, VS.dilLatin(t), menbe); return !q || (q.kecir === true && !q.xeta); } });
     const tr = await trYoxla(j.tercume);
     if (tr.yox) return { yox: tr.yox };
@@ -476,6 +477,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     if (err) { fs.rmSync(yer, { force: true }); redd(state, c.id, t); log(`hesab videosu: fayl alınmadı (${err}) — ${c.link}`); continue; }
     const p = (deps.olc || olc)(yer);
     if (p && (p.dur < MIN_S || p.dur > MAX_S)) { at(c, `video ${Math.round(p.dur)} s (${MIN_S}–${MAX_S} s olmalıdır)`); continue; }
+    if (p && p.dur < M.REAL_MIN_S) { at(c, M.qisaKlip(p.dur, M.REAL_MIN_S)); continue; }   // sahib, 2026-12-06: real klip ≥ 20 s
     // Mətn videonun özündən: danışığın yazısı (video-yazi.cjs). Danışıq yoxdursa mənbə paylaşımın izahıdır və o, şərhə yetməlidir.
     const y = env.VIDEO_YAZI === "0" ? null : (deps.yaz || VY.yaz)(yer, { env, log }), yazi = VY.danisiq(y) ? VY.metn(y) : "";
     if (yazi && /söyüş/.test(VQ.yoxla(yazi))) { at(c, "danışıqda söyüş var (orijinal səs gedə bilər)"); continue; }
