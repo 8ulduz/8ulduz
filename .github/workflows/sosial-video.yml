@@ -663,7 +663,7 @@ jobs:
             // Bütöv klip (video.json tam: true — sahibin seçdiyi, «axıradək»; koordinator, 2026-12-02): göstərilən klip hissəsi (klipSon)
             // ən çox SAHIB_MAX_S (116 s), bütün video sonluqla ən çox TAM_MAX_S (120 s); qalan video 60 s (iş 46858811363, Ms. Rachel:
             // 71,6 s-lik bütöv klip burada «müddət» ilə dayandı).
-            const VXM = require("./.github/scripts/video-xeber.cjs"), maxS = VXM.MAX_S;   // ümumi hədd 90 s (sahib, 2026-12-06), bütöv klip də
+            const VXM = require("./.github/scripts/video-xeber.cjs"), maxS = m.tam === true ? VXM.TAM_MAX_S : VXM.MAX_S;   // adi video 90 s (sahib, 2026-12-06), sahibin/tam klipi 120 s
             if (!(m.duration >= 8 && m.duration <= maxS)) bad.push(`müddət ${m.duration} (hədd ${maxS} s)`);
             if (m.tam === true && !(Number(m.klipSon) > 0 && m.klipSon <= VXM.SAHIB_MAX_S + 0.5)) bad.push(`bütöv klipin göstərilən hissəsi ${m.klipSon} s (hədd SAHIB_MAX_S ${VXM.SAHIB_MAX_S} s)`);
             if (!(m.bytes > 100000 && m.bytes < 100e6)) bad.push(`fayl ${m.bytes}`);

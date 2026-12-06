@@ -197,7 +197,7 @@ const KADR_PENCERE_S = 90;   // video-xeber.cjs MAX_S (sahib, 2026-12-06: «Vide
 // sahib: true və ya tam: true olan klip 120 s-dək bütöv göstərilir (video-xeber.cjs TAM_MAX_S; koordinator, 2026-12-01: kəsmə yoxdur,
 // «axıradək»; 90 s-dən uzun video Facebook-a Reels yox, səhifə videosu kimi gedir) — kadr yoxlaması, yad örtük tapması və montajdan
 // əvvəlki yoxlama da bütün pəncərəyə (TAM_PENCERE_S) baxır, kadrların sıxlığı eyni qalır (~10 s-dən bir: TAM_KADR_SAY).
-const TAM_PENCERE_S = KADR_PENCERE_S, TAM_KADR_SAY = 9;   // ümumi hədd 90 s (2026-12-06): bütöv klip də 90 s
+const TAM_PENCERE_S = 120, TAM_KADR_SAY = 12;   // sahibin/tam klipi 120 s-dək (video-xeber.cjs TAM_MAX_S)
 const tamKlip = a => a?.sahib === true || a?.tam === true;
 const kadrPencere = (dur, tam = false) => { const P = tam ? TAM_PENCERE_S : KADR_PENCERE_S; return Math.min(Number(dur) > 0 ? Number(dur) : P, P); };
 // Kadrların vaxtları: ilk və son saniyə mütləq (koordinator, 2026-12-01; iş 46622276694, @bpthaber — «İHA» loqosu yalnız klipin ilk

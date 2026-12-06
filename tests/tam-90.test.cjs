@@ -13,17 +13,19 @@ const F = require("../.github/scripts/video-futbol.cjs");
 const SV = require("../.github/scripts/sosial-video.cjs");
 const read = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 
-test("one limit for every kind: video 90 s; frame check, speech and translation windows are the same 90 s (they must never drift apart)", () => {
+test("one limit for every ordinary kind: video 90 s; frame check, speech and translation windows are the same 90 s (they must never drift apart); the owner's whole clip keeps 120 s", () => {
   assert.equal(V.MAX_S, 90);
-  assert.equal(V.TAM_MAX_S, V.MAX_S, "bütöv klip də 90 s");
+  assert.equal(V.TAM_MAX_S, 120, "sahibin/tam klipi 120 s-də qalır (koordinator, 2026-12-06 — geriləmə olmasın)");
+  assert.equal(V.SAHIB_MAX_S, 116);
   assert.equal(M.KADR_PENCERE_S, V.MAX_S, "kadr yoxlaması göstərilən hissənin hamısına baxır");
-  assert.equal(M.TAM_PENCERE_S, V.MAX_S);
+  assert.equal(M.TAM_PENCERE_S, V.TAM_MAX_S, "tam klipin yoxlama pəncərəsi onun həddi qədərdir");
+  assert.equal(M.TAM_KADR_SAY, 12);
   assert.equal(VY.TERCUME.pencere_s, V.MAX_S, "tərcümə olunan hissələr göstərilən pəncərədədir");
   assert.equal(F.MAX_S, V.MAX_S, "futbol qollarının toplusu");
   assert.match(read(".github/scripts/video-yazi.cjs"), /YAZI_SANIYE: String\(env\.YAZI_SANIYE \|\| 90\)/, "danışığın yazısı 90 s");
   assert.equal(M.KADR_SAY, 9, "~10 s-dən bir kadr");
   assert.match(read(".github/scripts/video-xeber.cjs"), /KLIP_PENCERE_S = MAX_S;/, "montajın klip pəncərəsi (əvvəl 59 — X kliplərini 55 s-ə kəsən əsas yer)");
-  assert.match(read(".github/workflows/sosial-video.yml"), /maxS = VXM\.MAX_S;/, "«Videonu yoxla» hər videoya 90 s");
+  assert.match(read(".github/workflows/sosial-video.yml"), /maxS = m\.tam === true \? VXM\.TAM_MAX_S : VXM\.MAX_S;/, "«Videonu yoxla»: adi video 90 s, tam 120 s");
   const vo = read(".github/scripts/video-ortuk.cjs");
   assert.ok(!/: 59\);|: 60\);|tam \? M\.TAM_PENCERE_S : 59/.test(vo) && /M\.KADR_PENCERE_S/.test(vo), "yad örtük yoxlaması da eyni pəncərə");
 });
@@ -56,7 +58,7 @@ test("scene boundary: the start of a cut clip moves to the first scene change in
   assert.ok(vx.indexOf("Səhnə sərhədi (video-serhed.cjs sahneSerhedi") > vx.indexOf("serhed = (opt.serhedFn ||"));
 });
 
-test("the owner's queue no longer waits for clips longer than 86 s — they are cut like the rest; Facebook: nothing over 90 s is made, the page-video path stays as a guard", () => {
+test("the owner's queue takes sources up to 180 s (≤ 116 s whole, longer cut at a boundary); a whole clip over 90 s goes to Facebook as a page video, not a Reel (behaviour: tests/video-sahib.test.cjs)", () => {
   assert.equal(SV.sahibMaxS(), 180);
   // Facebook-un 90 s-dən uzun yolu (səhifə videosu, VIDEO_FB_UZUN=0 — ötür): tests/video-sahib.test.cjs-də yoxlanır, burada yalnız varlığı.
   const sv = read(".github/scripts/sosial-video.cjs");

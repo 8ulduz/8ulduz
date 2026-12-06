@@ -51,7 +51,9 @@ const LEAD_S = 0.35, GAP_S = 0.25, OUTRO_S = 2.8;
 // (koordinator, 2026-12-01: kəsmə yoxdur; 90 s-dən uzun video Facebook-a Reels yox, səhifə videosu kimi gedir — paylaşım, video-material).
 // SAHIB_MAX_S — bütöv sığan ən uzun klip (sonluq 3,3 s + 0,3 s; klip_s = dur − 0,25): seçim növbəsi bunu oxuyur (dur ≤ SAHIB_MAX_S).
 // Daha uzun tam klipdə də sonu saxlanır, başı düşür. YouTube Shorts 60 s-də qalır.
-const TAM_MAX_S = MAX_S, SAHIB_MAX_S = Math.floor(TAM_MAX_S - (OUTRO_S + 0.5) - 0.3 + 0.25);
+// Sahibin və tam klipi (xeber.json sahib/tam) ümumi 90 s həddindən kənardır: 120 s-dək (SAHIB_MAX_S 116 s bütöv; koordinator, 2026-12-06 —
+// «epizod sonadək» geriləməsin). 90 s-dən uzun video Facebook-a Reels yox, səhifə videosu kimi gedir (sosial-video.cjs sehifeVideo).
+const TAM_MAX_S = 120, SAHIB_MAX_S = Math.floor(TAM_MAX_S - (OUTRO_S + 0.5) - 0.3 + 0.25);
 // Başlıq oxunmur (sahib, 2026-11-24: «Başlıqları oxumasın»; 2026-11-25: «8ulduz videolarında başlıq oxunmamalı idi»): başlıq ekranda
 // başdan sonluğa qədər yazılıb qalır, səs birinci cümlə ilə başlayır. Başlıq üçün ayrıca səssiz an yoxdur: səs LEAD_S-də başlayır
 // (2026-11-25, YouTube Studio: baxanların 60,6%-i videonu ilk saniyələrdə ötürür, orta baxış ~7 s — ilk saniyə sükutla getməsin).
@@ -1363,7 +1365,7 @@ async function render(a, out, opt = {}) {
     const butov = mv.dur - 0.25 <= pencere;
     if (butov && sonDanisiq > mv.dur + TERCUME_FAYL_ARTIQ_S) throw new Error(`danışıq ${sonDanisiq.toFixed(1)} s-ə qədərdir, fayl ${mv.dur.toFixed(1)} s — tərcümənin vaxtları faylla uyğun deyil, video hazırlanmır`);
     // Danışıq göstərilə bilən hissədən (pəncərə və 90 s-lik hədd) uzundursa — cümlənin sonunda kəsim (tercumeKes), tapılmasa video yoxdur.
-    const hedd = Math.min(butov ? Math.max(Number(p.klip_s) || 0, mv.dur + TERCUME_FAYL_ARTIQ_S) : Number(p.klip_s) || 0, TERCUME_HEDD_S);
+    const hedd = Math.min(butov ? Math.max(Number(p.klip_s) || 0, mv.dur + TERCUME_FAYL_ARTIQ_S) : Number(p.klip_s) || 0, tamK ? Math.round((TAM_MAX_S - (OUTRO_S + 0.5) - 0.3) * 100) / 100 : TERCUME_HEDD_S);
     if (sonDanisiq > hedd + 0.1) {
       const k = tercumeKes(tc.seqmentler, hedd);
       if (!k) throw new Error(`danışıq ${sonDanisiq.toFixed(1)} s-ə qədərdir, göstərilə bilən hissə ${hedd.toFixed(1)} s — həddən əvvəl cümlə sonu yoxdur, cümlənin ortasında kəsilmir: video hazırlanmır`);

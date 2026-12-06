@@ -138,7 +138,7 @@ Bəyənmənin mövzu üzrə medianı ümumi medianın 0,8–0,9 qatıdır: dövl
 
 Sahib: «Videolar biraz uzun olsa da tam verilsin ki, anlaşılsın». Hədd Facebook Reels API-nin 90 s-idir. IG, TikTok və sahibin YouTube videoları onu qəbul edir.
 
-- **Bir hədd.** `video-xeber.cjs` `MAX_S` = `TAM_MAX_S` = 90 s, bütün növlər üçün: mənbə klipi, dünya, X, kanal, hesab, sahib, futbol toplusu. Bu pəncərələr də eyni 90 s-dir:
+- **Bir hədd.** `video-xeber.cjs` `MAX_S` = 90 s, adi növlərin hamısı üçün: mənbə klipi, dünya, X, kanal, hesab, futbol toplusu. Sahibin və tam klipi bu həddən kənardır: `TAM_MAX_S` 120 s, `SAHIB_MAX_S` 116 s bütöv göstərilir (koordinator, 2026-12-06 — «epizod sonadək» geriləməsin), yoxlama pəncərəsi `TAM_PENCERE_S` 120 s, 12 kadr. Adi videoda bu pəncərələr də eyni 90 s-dir:
   - kadr yoxlaması (`video-menbe.cjs` `KADR_PENCERE_S`, 9 kadr);
   - danışığın yazısı (`YAZI_SANIYE` 90);
   - tərcümə (`TERCUME.pencere_s`);
@@ -150,8 +150,8 @@ Sahib: «Videolar biraz uzun olsa da tam verilsin ki, anlaşılsın». Hədd Fac
   - danışıq və ya oxuma varsa, səs sərhədi (`video-serhed.cjs` — cümlə sonu, sözlər arası fasilə);
   - yoxdursa, başdan sonrakı 8 s-dəki ilk səhnə dəyişikliyi (`sahneSerhedi`, ffmpeg scene ≥ 0,35). Tapılmasa, baş yerində qalır.
   - `VIDEO_SAHNE=0` səhnə sərhədini söndürür.
-- **Sahibin növbəsi** 86 s-dən uzun elementi artıq gözlətmir. Növbə yalnız 180 s-dən uzun mənbəni gözlədir.
-- **Facebook.** 90 s-dən uzun video hazırlanmır. Köhnə qoruyucu qalır: belə video Reels yox, səhifə videosu kimi gedir (`VIDEO_FB_UZUN=0` — ötür).
+- **Sahibin növbəsi** 180 s-dək mənbəni götürür: ≤ 116 s bütöv, daha uzunu sərhəddə kəsilir (sonu saxlanır, başı səs və ya səhnə sərhədinə çəkilir).
+- **Facebook.** Adi video 90 s-dən uzun olmur. Sahibin 90 s-dən uzun tam videosu Reels yox, səhifə videosu kimi gedir (`sehifeVideo`; `VIDEO_FB_UZUN=0` — ötür).
 - **YouTube.** Sahibdən olmayan 60 s-dən uzun Shorts ötürülür (Content ID qaydası), yəni 60–90 s-lik videolar YouTube-a getmir. Bu siyasəti sahib dəyişə bilər.
 - **Ölçü** (iş 47622471307, 24 saat, 31 video): X kliplərinin 6-sı 65–135 s idi və 55 s-ə kəsilirdi, sonundan 32–76 s atılırdı. Putin klipi 93 s idi, 32 s göstərilmişdi. Montaj («Video hazırla») median 115 s, ən çox 248 s; 90 s-lik videoda təxminən +50%.
 
