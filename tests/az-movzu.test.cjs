@@ -137,3 +137,9 @@ test("upper-case titles: BAKIDA, GƏNCƏDƏ, QAZAXDA are Azerbaijan, QAZAXISTAND
   }
   assert.equal(AM.azYer("Bakıda yağış"), true, "kiçik hərf əvvəlki kimi");
 });
+
+test("upper-case leader name: «İLHAM ƏLİYEV» is Azerbaijan like «İlham Əliyev» (same Azerbaijani lowercasing)", () => {
+  assert.equal(AM.azMovzu({ tur: "kanal", title: "Belqradda məscidin açılışında İlham Əliyevin adı çəkilib" }), true);
+  assert.equal(AM.azMovzu({ tur: "kanal", title: "BELQRADDA MƏSCİDİN AÇILIŞINDA İLHAM ƏLİYEVİN ADI ÇƏKİLİB" }), true);
+  assert.equal(AM.azMovzu({ tur: "x", title: "ILHAM ALIYEV MEETS THE SERBIAN PRESIDENT IN BELGRADE" }), true, "ingiliscə böyük hərf: xam mətn");
+});

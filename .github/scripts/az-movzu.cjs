@@ -45,7 +45,7 @@ function azMovzu(p = {}) {
   const metn = [p.title, p.basliq, p.summary, p.text, p.govde, p.esli?.metn].filter(s => typeof s === "string" && s).join(" \n ");
   if (azYer(metn)) return true;
   const re = liderRe();
-  if (re && re.test(metn)) return true;
+  if (re && (re.test(metn) || re.test(metn.toLocaleLowerCase("az")))) return true;   // «İLHAM ƏLİYEV» də; xam mətn ingiliscə «ILHAM ALIYEV» üçün
   return AZ_KAT.has(String(p.category || ""));
 }
 
