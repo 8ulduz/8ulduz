@@ -21,9 +21,11 @@ const PUA_SIL = [{ x0: 0.897, y0: 0.075, x1: 0.947, y1: 0.155, tip: "loqo", here
 const KESIM = /\[0:v\][^;]*crop=1080:1920:\d+:0/;
 const fc = a => a[a.indexOf("-filter_complex") + 1];
 const BLOK = V.blok(V.prepare(require("./fixtures/video-xeber.json"), { footage: true })), BLOK_UST = BLOK.fadeTop;
+// Kadrın altı blokun yuxarısıdır — loqo sətrinin üstü, lineTop (sahib, 2026-12-06: «2 sətir olanda altda xeyli boş yer qalır. qalmasın»; əvvəl fadeTop idi).
+const KADR_ALT = Math.floor(BLOK.lineTop / 2) * 2;
 // Tam en kadrının (1920×1080 → 1080×608) altı blokun yuxarı sərhədinə dirənir; blokun yeri altyazının ölçüsündən asılıdır (sahib, 2026-12-06:
 // altyazı 42 → 84 — blok ~100 px hündür, kadr 496-dan 397-yə qalxdı), ona görə rəqəm blokdan hesablanır.
-const TAM_EN = new RegExp(String.raw`split=2\[f0a\]\[f0b\];\[f0b\]scale=1080:1920:force_original_aspect_ratio=increase:flags=bicubic,crop=1080:1920,boxblur=30:3,eq=brightness=-0\.08\[f0g\];\[f0a\]scale=1080:608:flags=bicubic\[f0o\];\[f0g\]\[f0o\]overlay=0:${BLOK_UST - 608}(?![0-9])`);
+const TAM_EN = new RegExp(String.raw`split=2\[f0a\]\[f0b\];\[f0b\]scale=1080:1920:force_original_aspect_ratio=increase:flags=bicubic,crop=1080:1920,boxblur=30:3,eq=brightness=-0\.08\[f0g\];\[f0a\]scale=1080:608:flags=bicubic\[f0o\];\[f0g\]\[f0o\]overlay=0:${KADR_ALT - 608}(?![0-9])`);
 const montaj = (clip, uz, sil) => {
   const fixture = require("./fixtures/video-xeber.json"), p = V.prepare(fixture, { footage: true }), tl = V.timeline(p, null);
   let fokus = 0;
@@ -144,7 +146,7 @@ for (const h of HALLAR) {
           const yer = f.match(new RegExp(`\\[f${k.i}a\\]scale=(\\d+):(\\d+):flags=bicubic(?:,crop=1080:(\\d+):0:(\\d+))?\\[f${k.i}o\\];\\[f${k.i}g\\]\\[f${k.i}o\\]overlay=(\\d+):(\\d+)`));
           assert.ok(yer, `${w}×${hh} kadr ${k.i}: tam en kadrının yeri oxunmadı`);
           const [kw, kh, ch, cy, kx, ky] = yer.slice(1).map(v => (v === undefined ? null : Number(v)));
-          const fh = Math.round(1080 * hh / w / 2) * 2, alt = fh <= BLOK_UST ? BLOK_UST : Math.min(fh, Math.floor(BLOK.lineTop / 2) * 2), gor = ch ?? kh;   // cüt ölçü (yuv420)
+          const fh = Math.round(1080 * hh / w / 2) * 2, alt = KADR_ALT, gor = ch ?? kh;   // cüt ölçü (yuv420)
           assert.ok(ky >= 0 && ky + gor <= BLOK.lineTop, `${w}×${hh} kadr ${k.i}: kadr ${ky}–${ky + gor} blokun yazısı ilə (${BLOK.lineTop}-dən) kəsişir`);
           assert.equal(ky + gor, alt, `${w}×${hh} kadr ${k.i}: kadrın altı blokun sərhədinə dirənir`);
           assert.equal(Math.abs(kw / kh - w / hh) < 0.01, true, `${w}×${hh} kadr ${k.i}: böyütmədə nisbət ${kw}×${kh}`);
@@ -289,14 +291,14 @@ test("tam en, artığı kəsilir: üzlü hündür klipdə üz kəsilmir (aşağ�
   } finally { mock.timers.reset(); }
 });
 
-test("tam en, artığı kəsilir: üfüqi klipin davranışı dəyişmir — bütöv, altı fadeTop-a dirənir, kəsim yoxdur, kəsim faizi 0", () => {
+test("tam en: üfüqi və kvadrat klip bütövdür, altı blokun yuxarısına (lineTop) dirənir — arada boş zolaq yoxdur (sahib, 2026-12-06), kəsim faizi 0", () => {
   for (const [w, h] of [[1920, 1080], [1280, 720], [540, 540]]) {
     const { fc: f } = montaj({ file: "k.mp4", w, h, dur: 20 }, { file: "k.mp4", uzler: [] });
     const k = tamEnKadr(f), fh = Math.round(1080 * h / w / 2) * 2;
     assert.equal(k.ch, null, `${w}×${h}: kəsim olmamalıdır`);
     assert.deepEqual([k.sx, k.sy, k.x], [1080, fh, 0]);
-    assert.equal(k.alt, fh <= BLOK_UST ? BLOK_UST : fh, `${w}×${h}: altı ${k.alt}`);
+    assert.equal(k.alt, KADR_ALT, `${w}×${h}: altı ${k.alt} — blokun yuxarısına dirənir, arada boş zolaq yoxdur`);
     assert.equal(V.kesimFaizi({ w, h, tamEn: true, blokUst: BLOK_UST, kadrAlt: BLOK.lineTop }), 0);
   }
-  assert.deepEqual(V.tamEnXerite({ w: 1920, h: 1080, blokUst: BLOK_UST, kadrAlt: BLOK.lineTop }), { sx: 1080, sy: 608, ox: 0, oy: -(BLOK_UST - 608) });
+  assert.deepEqual(V.tamEnXerite({ w: 1920, h: 1080, blokUst: BLOK_UST, kadrAlt: BLOK.lineTop }), { sx: 1080, sy: 608, ox: 0, oy: -(KADR_ALT - 608) });
 });

@@ -1068,15 +1068,18 @@ const uzSigir = (c, uzler, o = {}) => { if (o.plan > 0 || !fitsWide(c) || !Array
 // bilinmirsə) mərkəz, c.cy (0–1, şaquli fokus) verilibsə onun ətrafı. Üzlər pəncərəyə sığmırsa yuxarıdakı üzün başı saxlanır.
 function tamEnXerite(c) {
   const fh = Math.round(W * c.h / c.w / 2) * 2;
-  if (c.blokUst > 0 && fh > c.blokUst) {
+  // Kadr blokun dərhal üstündə bitir (sahib, 2026-12-06, canlı IG: «üstüstə minmə var. 2 sətir olanda altda xeyli boş yer qalır.
+  // qalmasın.»): kadrın altı kadrAlt-dır (blok().lineTop — loqo sətrinin üstü), üfüqi kadr da (əvvəl fadeTop-da bitirdi, blokla arasında
+  // ~110 px tünd zolaq qalırdı). Blok aşağıya yapışıqdır (blok: başlığın altı xəttin, xətt təhlükəsiz zonanın sərhədindədir) — 1 sətirli
+  // başlıqda blok kiçilir, kadr aşağı enir. Qalan yer yalnız yuxarıdadır (bulanıq fon). kadrAlt yoxdursa sərhəd blokUst-dür.
+  if (c.blokUst > 0) {
     // Cüt ölçü aşağı yuvarlanır (koordinator, 2026-12-06): sərhəd tək olanda (1005) yuxarı yuvarlaq kadrı blokun 1 px içinə salırdı (overlay y −1).
     const alt = Math.floor(Math.max(c.blokUst, c.kadrAlt > 0 ? c.kadrAlt : 0) / 2) * 2;
-    if (fh <= alt) return { sx: W, sy: fh, ox: 0, oy: 0 };   // tam en sığır: yuxarıdan başlayır, altı keçidin zonasındadır
+    if (fh <= alt) return { sx: W, sy: fh, ox: 0, oy: -(alt - fh) };   // tam en sığır: altı blokun üstünə dirənir
     const oy = Number.isFinite(c.tamOy) && c.tamOy >= 0 && c.tamOy <= fh - alt ? c.tamOy : tamEnKesimYeri(c, fh, alt);   // tamOy — ortukKlip (yad zolaq)
     return { sx: W, sy: fh, ox: 0, oy, kh: alt };
   }
-  const ust = c.blokUst > 0 ? c.blokUst - fh : Math.round((H - fh) / 2);
-  return { sx: W, sy: fh, ox: 0, oy: -ust };
+  return { sx: W, sy: fh, ox: 0, oy: -Math.round((H - fh) / 2) };
 }
 // Hündür tam en kadrında görünən pəncərənin (hündürlüyü kh) böyüdülmüş klipdəki yuxarı yeri (cüt piksel).
 function tamEnKesimYeri(c, fh, kh) {
@@ -1183,6 +1186,8 @@ function sonKadr(tl) {
 // oxunuşu bitəndən (voiceCut.keepUntil) klipin sonunadək (klipSon) klipin səsi yumşaq girişlə açılır və sonluqdan əvvəl sönür; oxunuş
 // zamanı və sonluqda klip səssizdir (əvvəlki kimi). → [başlanğıc, son] və ya null (ara 1,5 s-dən azdır).
 const KLIP_SES_GIRIS_S = 0.6;
+// Orijinal səsli klipin sonunda sönmə (s) və bütöv klipdə görüntünün mənbə sonundan əvvəl donduğu pay (p.klip_s = mv.dur − 0,25).
+const SES_SONME_S = 0.8, KLIP_SON_PAY_S = 0.25;
 function klipSesAraligi(tl) {
   const ku = Number(tl?.voiceCut?.keepUntil), ks = Number(tl?.klipSon);
   return Number.isFinite(ku) && Number.isFinite(ks) && ks - ku >= 1.5 ? [Math.round(ku * 100) / 100, Math.round(ks * 100) / 100] : null;
@@ -1235,7 +1240,14 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
     // klip bitəndən sonra (və sonluqda) sükut.
     args.push(...(tl.klipBas > 0 ? ["-ss", tl.klipBas.toFixed(2)] : []), "-i", origAudio);
     // Səs sərhədi (video-serhed.cjs): fasilədən qısa yumşaq giriş, klipin sonunda yumşaq sönmə — sonluq kartından əvvəl bitir.
-    const sonme = tl.sonme > 0 && tl.klipSon > 0 ? `,afade=t=out:st=${Math.max(0, tl.klipSon - tl.sonme).toFixed(2)}:d=${tl.sonme.toFixed(2)}` : "";
+    // Sərhədi yoxlanmamış klip (sahib, 2026-12-06: «səs qəfil kəsilir, elə bildim yarımçıqdır» — Marksofon, iş 47668535145: səs mənbənin sonunda,
+    // 11,74 s-də birdən susurdu, ardınca 3,5 s sükut): səs klipin sonunda SES_SONME_S ərzində sönür. Bütöv klipdə (başdan, p.tam) səs
+    // mənbənin sonunadək gedir — görüntü klip_s = dur − KLIP_SON_PAY_S-də donur, səs isə son 0,25 s-i də çalır. Səs izi bəzən faylın
+    // müddətindən qısadır: sönmə tərsinə çevrilmiş izin başına qoyulur (areverse, afade in, areverse) — həmişə izin öz sonunda bitir.
+    // Səs sərhədi sonu yoxlayıbsa (tl.sonme təyin olunub) onun qərarı qalır: «son təbii» — sərhəddə səs sakitdir, səs dəyişmir.
+    const sesSon = tl.klipSon > 0 ? tl.klipSon + (p?.tam && !(tl.klipBas > 0.05) ? KLIP_SON_PAY_S : 0) : 0;
+    const sonme = tl.sonme > 0 && tl.klipSon > 0 ? `,afade=t=out:st=${Math.max(0, tl.klipSon - tl.sonme).toFixed(2)}:d=${tl.sonme.toFixed(2)}`
+      : sesSon > 0 && tl.sonme == null ? `,aresample=48000,atrim=0:${sesSon.toFixed(2)},areverse,afade=t=in:st=0:d=${SES_SONME_S},areverse` : "";   // loudnorm 192 kHz verir: areverse 48 kHz-də yaddaşı 4 dəfə az tutur
     const giris = tl.giris > 0 ? `,afade=t=in:st=0:d=${tl.giris.toFixed(2)}` : "";
     audio = `[${ai}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11${giris}${sonme},apad,atrim=0:${D},aresample=48000[${dublaj ? "oa" : "a"}]`;
     // Diktorlu tərcümə (dublajPlan): diktorun faylı ayrıca giriş, orijinal səs onun altında zəifləyir.
@@ -1641,7 +1653,7 @@ function mp4Qutu(buf) {
   return { moov: !!moov, faststart: !!moov && (!mdat || moov.o < mdat.o), elst };
 }
 
-module.exports = { mp4Qutu, DUBLAJ, dublajPlan, dublajAudio, nitqAraligi, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { mp4Qutu, SES_SONME_S, KLIP_SON_PAY_S, DUBLAJ, dublajPlan, dublajAudio, nitqAraligi, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,

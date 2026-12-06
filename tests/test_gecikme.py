@@ -80,6 +80,15 @@ class FeedDelaysTest(unittest.TestCase):
         self.assertLess(abs(total - 30), 2, "düzəlişsiz 3630 s olardı")
 
 
+class FeedUrlTest(unittest.TestCase):
+    def test_anews_feed_is_not_behind_redirects(self):
+        # 2026-12-06: https://anews.az/rss → 308 /rss/ → 308 /az/rss/ — hər dəqiqəlik sorğuya iki yönləndirmə (~0.9 s, 8 s həddində xəta).
+        urls = [f[1] for f in updater.FEEDS if f[0] == "Anews.az"]
+        self.assertEqual(urls, ["https://anews.az/az/rss/"])
+        for f in updater.FEEDS:
+            self.assertNotRegex(f[1], r"^https?://(www\.)?anews\.az/rss/?$", f"{f[0]}: yönləndirən köhnə ünvan")
+
+
 class FastCycleDelayLogTest(unittest.TestCase):
     """Sürətli dövrə gecikməni jurnala yazır, şəbəkə sorğusu etmir (qırmızı xətt 1)."""
 
