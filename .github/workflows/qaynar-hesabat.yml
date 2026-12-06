@@ -60,6 +60,16 @@ jobs:
           path: .youtube
           key: youtube-state-hesabat-${{ github.run_id }}
           restore-keys: youtube-state-
+      # Sahibə xəbər verilmiş YouTube dayanmalarının nömrələri (qaynar-hesabat.cjs DAYANMA_FAYL; 2026-12-06): xəbər verilməmiş dayanma
+      # işi qırmızı edir, xəbər verilmiş — ::warning. Keş itərsə 72 saatdan köhnə dayanma xəbər verilmiş sayılır.
+      - name: Dayanma yaddaşı (keş)
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .qaynar-hesabat
+          key: qaynar-hesabat-dayanma-${{ github.run_id }}
+          restore-keys: qaynar-hesabat-dayanma-
       - name: Müqayisə
         if: github.event_name != 'pull_request'
         env:
@@ -73,6 +83,14 @@ jobs:
           SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: node .github/scripts/qaynar-hesabat.cjs
+      # Qırmızı işdə də (yeni dayanma) saxlanır: növbəti iş həmin dayanma üçün ::warning verir.
+      - name: Dayanma yaddaşını saxla
+        if: github.event_name != 'pull_request' && !cancelled() && hashFiles('.qaynar-hesabat/dayanma.json') != ''
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .qaynar-hesabat
+          key: qaynar-hesabat-dayanma-${{ github.run_id }}
       # Sahib (2026-12-01): «Bugün Instagramda abunə olan yoxdur. Hər gün var idi. Səbəb?» — gündəlik və PR-da tam cədvəl (ig-artim.cjs).
       # Ölçü xətası işi qırmızı etmir: cədvəldə yazılır.
       # İzləyici sayının öz tarixçəsi (yalnız oxu; ig-izleyici.yml hər 2 saatdan bir yazır): Meta gündəlik artımı (follower_count)

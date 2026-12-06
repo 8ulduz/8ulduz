@@ -520,7 +520,10 @@ test("hesab: the owner's Telegram alert goes only to SAHIB_TELEGRAM (never the n
   assert.equal(await QH.sahibeYaz({ TELEGRAM_BOT_TOKEN: "1:a", SAHIB_TELEGRAM: "12345" }, "dayandı", f), true);
   assert.equal(sent[0][1].chat_id, "12345");
   const wf = read(".github/workflows/qaynar-hesabat.yml");
-  assert.ok(wf.includes("restore-keys: youtube-state-") && !/actions\/cache\/save@/.test(wf), "YouTube siyahısı yalnız oxunur");
+  // YouTube və video siyahısı yalnız oxunur. Yeganə saxlanan keş hesabatın öz dayanma yaddaşıdır (.qaynar-hesabat, 2026-12-06).
+  const saxla = wf.split(/\n(?=\s*- name:)/).filter(b => /actions\/cache\/save@/.test(b));
+  assert.ok(wf.includes("restore-keys: youtube-state-"), "YouTube siyahısı oxunur");
+  assert.ok(saxla.length <= 1 && saxla.every(b => /^\s+path: \.qaynar-hesabat\s*$/m.test(b) && !/\.youtube|\.sosial-video/.test(b)), "YouTube siyahısı yalnız oxunur");
 });
 
 // Tam tərcümə (sahib, 2026-12-01, proyektor videosu iş 46590117336: «Axıra qədər bütün tərcümə verilməlidir ki, mənası olsun videonun»).

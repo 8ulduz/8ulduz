@@ -100,7 +100,7 @@ test("place names that start other words: Kazakhstan, Iran's Astara, Oğuzhan, q
     "Oğuzhan Özyakup karyerasını başa vurub",
     "Qaxac hazırlamağın üç üsulu",
   ]) {
-    assert.equal(AM.AZ_YER.test(title), false, title);
+    assert.equal(AM.azYer(title), false, title);
     assert.equal(AM.azMovzu({ tur: "kanal", title }), false, title);
     assert.equal(N.azMi({ basliq: title }), false, `nəzarətçi: ${title}`);
   }
@@ -115,4 +115,31 @@ test("place names that start other words: Kazakhstan, Iran's Astara, Oğuzhan, q
     assert.equal(AM.azMovzu({ tur: "kanal", title }), true, title);
     assert.equal(N.azMi({ basliq: title }), true, `nəzarətçi: ${title}`);
   }
+});
+
+// Böyük hərfli başlıq (koordinator, 2026-12-06): JS-in «iu» bayrağında I ı ilə, İ i ilə üst-üstə düşmür — «BAKIDA» tutulmurdu. Mətn bir
+// yerdə (azYer) Azərbaycan qaydası ilə kiçik hərfə çevrilir. Real başlıq: «BAKIDA SİLAHLI ŞƏXS…» (sayt xəbəri); qalanları sərhəd halıdır.
+test("upper-case titles: BAKIDA, GƏNCƏDƏ, QAZAXDA are Azerbaijan, QAZAXISTANDA and İRANIN ASTARA stay world — one lowercasing for the whole list", () => {
+  for (const title of [
+    "BAKIDA SİLAHLI ŞƏXS ALİ MƏKTƏBƏ HÜCUM EDİB",
+    "GƏNCƏDƏ YAŞAYIŞ BİNASINDA YANĞIN OLUB",
+    "QAZAXDA YOL QƏZASI: YARALILAR VAR",
+    "SUMQAYITDA SU KƏSİLƏCƏK",
+    "İSMAYILLIDA GÜCLÜ QAR YAĞIB",
+  ]) {
+    assert.equal(AM.azYer(title), true, title);
+    assert.equal(AM.azMovzu({ tur: "kanal", title }), true, title);
+    assert.equal(N.azMi({ basliq: title }), true, `nəzarətçi: ${title}`);
+  }
+  for (const title of ["QAZAXISTANDA YANĞINSÖNDÜRƏN ALOVUN İÇİNDƏN İNSANLARI ÇIXARIB", "İRANIN ASTARA ŞƏHƏRİNDƏ ZƏLZƏLƏ", "OĞUZHAN ÖZYAKUP KARYERASINI BİTİRİB"]) {
+    assert.equal(AM.azYer(title), false, title);
+    assert.equal(AM.azMovzu({ tur: "kanal", title }), false, title);
+  }
+  assert.equal(AM.azYer("Bakıda yağış"), true, "kiçik hərf əvvəlki kimi");
+});
+
+test("upper-case leader name: «İLHAM ƏLİYEV» is Azerbaijan like «İlham Əliyev» (same Azerbaijani lowercasing)", () => {
+  assert.equal(AM.azMovzu({ tur: "kanal", title: "Belqradda məscidin açılışında İlham Əliyevin adı çəkilib" }), true);
+  assert.equal(AM.azMovzu({ tur: "kanal", title: "BELQRADDA MƏSCİDİN AÇILIŞINDA İLHAM ƏLİYEVİN ADI ÇƏKİLİB" }), true);
+  assert.equal(AM.azMovzu({ tur: "x", title: "ILHAM ALIYEV MEETS THE SERBIAN PRESIDENT IN BELGRADE" }), true, "ingiliscə böyük hərf: xam mətn");
 });
