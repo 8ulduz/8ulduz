@@ -82,7 +82,7 @@ test("düzüm: the block sits low on the safe zone's edge — the line ends at y
   assert.match(V.PLATFORMA.zona.olcu, /Meta Reels/);
 });
 
-test("yad örtük: a burned-in band low in the clip is pushed out of the frame by a small zoom (≤ 1.35, top kept) instead of a dark panel", () => {
+test("yad örtük: a burned-in band low in the clip is pushed out of the frame — by a small zoom (≤ 1.35) in a 9:16 window crop, by moving the full-width window up in a tall clip — instead of a dark panel", () => {
   const p = V.prepare({ ...fixture, title: BASLIQLAR[1] }, { cats: [], footage: true }), blokUst = V.blok(p).fadeTop;
   // Avtobus klipi (Maraqlı TV, 2026-11-29): şaquli 720×1280, zolaq y 0,755–0,885.
   const c = { w: 720, h: 1280, cx: 0.5 }, m = VO.xerite(c, W, H, false);
@@ -95,16 +95,18 @@ test("yad örtük: a burned-in band low in the clip is pushed out of the frame b
   // Zolaq ortadadırsa (y 0,5) böyütmə kadrın yarısını aparardı — panel qalır.
   assert.equal(VO.zum([{ ...sil[0], y0: 0.5, y1: 0.62 }], m, W, H, blokUst), null);
   assert.match(VO.filtr([{ ...sil[0], y0: 0.5, y1: 0.95 }], m, W, H, blokUst, "0B1426"), /drawbox/);
-  // ffmpeg: böyüdülmüş klip öz xəritəsi ilə kəsilir; VIDEO_ZUM=0 — həmişə panel.
+  // ffmpeg (koordinator, 2026-12-06 — Marksofon): 9:16 klip artıq ekranı doldurmur, tam endədir; böyütmənin (zum — 9:16 pəncərə kəsimi
+  // olan kliplərdə qalır) əvəzi: görünən pəncərə (blokun yuxarısına qədər) zolağın üstünə çəkilir — zolaq kəsimlə çıxır, panel yoxdur,
+  // yuxarıdakı loqo da pəncərədən kənardadır. Zolaq ortadadırsa (pəncərənin içində, blokun üstündə) delogo və bulanıq yamaqla silinir.
   const tl = V.timeline(p, null), clips = [{ file: "m.mp4", w: 720, h: 1280, dur: 30 }];
   const args = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "l.png", voiceFile: null, out: "o.mp4", clips, p, ortuk: { file: "m.mp4", sil } });
   const fc = args[args.indexOf("-filter_complex") + 1];
-  assert.match(fc, new RegExp(`scale=${k.sx}:${k.sy}:flags=bicubic,crop=1080:1920:${k.ox}:0,delogo`));
-  const o = process.env.VIDEO_ZUM; process.env.VIDEO_ZUM = "0";
-  try {
-    const fc0 = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "l.png", voiceFile: null, out: "o.mp4", clips, p, ortuk: { file: "m.mp4", sil } });
-    assert.match(fc0[fc0.indexOf("-filter_complex") + 1], /drawbox=x=0:y=\d+/);
-  } finally { if (o === undefined) delete process.env.VIDEO_ZUM; else process.env.VIDEO_ZUM = o; }
+  const kh = Math.floor(V.blok(p).lineTop / 2) * 2, oy = Math.floor((0.755 * H - kh) / 2) * 2;
+  assert.ok(fc.includes(`[f0a]scale=1080:1920:flags=bicubic,crop=1080:${kh}:0:${oy}[f0o];[f0g][f0o]overlay=0:0,setsar=1[c0]`), fc.slice(0, 500));
+  assert.ok(oy + kh <= 0.755 * H && 0.12 * H < oy && !/drawbox|delogo/.test(fc), "zolaq və loqo pəncərədən kənardadır, panel yoxdur");
+  const orta = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "l.png", voiceFile: null, out: "o.mp4", clips, p, ortuk: { file: "m.mp4", sil: [{ ...sil[0], y0: 0.5, y1: 0.62 }] } });
+  const of = orta[orta.indexOf("-filter_complex") + 1];
+  assert.ok(/delogo=x=\d+:y=\d+/.test(of) && /\[y0_0b\]crop=/.test(of) && !/drawbox/.test(of), "ortadakı zolaq delogo + bulanıq yamaqla silinir");
 });
 
 // Sahibin 2026-12-06 qaydası bir yerdə («başlığa 2 sətir (şrift ona uyğunlaşsın) altyazı ümumiyyətlə olmasın. onda yazılar aşağı düşər.

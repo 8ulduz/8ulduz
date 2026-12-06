@@ -61,7 +61,7 @@ test("oxunuş: workflow — the group step runs before the montage, never for th
 
 // Xarici danışıq tərcüməsiz getmir (koordinator, 2026-11-30; iş 46350760548): Mareskanın ingiliscə mətbuat konfransı, 9,1 s klip — oxunuş
 // sığmadı, video 0 altyazı, orijinal ingilis səsi ilə getdi. İndi qrup 2-də oxunuş sığmırsa azərbaycanca yazı qalır; o da sığmırsa video yoxdur.
-test("oxunuş: foreign speech never goes untranslated — a short clip with no room for narration or Azerbaijani captions is not made; a longer one keeps the captions", async () => {
+test("oxunuş: foreign speech never goes untranslated — a short clip with no room for narration or Azerbaijani captions is not made; since 2026-12-06 (no captions) a longer one is not made either, and a translated clip waits for the dubbed path", async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "xarici-"));
   fs.writeFileSync(path.join(dir, "klip-menbe.mp4"), "x");
   const qrup2 = { grup: 2, qol: "altyazi", sebeb: "xarici dildə danışıq (en 0.37; 7.8 s nitq, 25 söz — dil əminliyi aşağı, nitq güclü)", dil: "en" };
@@ -74,8 +74,8 @@ test("oxunuş: foreign speech never goes untranslated — a short clip with no r
   process.env.VIDEO_TERCUME = "0";
   try {
     await assert.rejects(V.render(x, path.join(dir, "video.mp4"), opt(9.1)), /xarici dildə danışıq .* klipə nə oxunuş, nə azərbaycanca yazı sığır: tərcüməsiz video hazırlanmır/);
-    // 15 s klip: yazı sığır — bu qayda saxlamır (montaj ffmpeg-ə çatır; burada ffmpeg yoxdursa başqa xəta ilə düşür).
-    await assert.rejects(V.render(x, path.join(dir, "video.mp4"), opt(15)), e => !/tərcüməsiz video hazırlanmır/.test(String(e?.message)));
+    // 15 s klip: əvvəl azərbaycanca yazı ilə gedirdi; altyazı yoxdur (sahib, 2026-12-06) — oxunuşsuz xarici danışıq da hazırlanmır.
+    await assert.rejects(V.render(x, path.join(dir, "video.mp4"), opt(15)), /tərcüməsiz video hazırlanmır/);
   } finally { if (kohne == null) delete process.env.VIDEO_TERCUME; else process.env.VIDEO_TERCUME = kohne; }
   // Tərcümə var, amma danışıq göstərilə bilən hissədən (90 s-lik hədd, sonluqla 86,4 s) uzundur və həddən əvvəl cümlə sonu yoxdur — video
   // yoxdur (cümlənin ortasında kəsim olmur; cümlə sonu olanda klip orada kəsilir — tests/tam-90.test.cjs). Və ya əhatəsi azdır.
@@ -92,6 +92,8 @@ test("oxunuş: foreign speech never goes untranslated — a short clip with no r
   assert.ok(logs.some(s => /danışıq faylın sonunda kəsilir \(68\.4 s, fayl 68\.3 s\) — fayl bütöv göstərilir/.test(s)), logs.join(" | "));
   await assert.rejects(V.render({ ...x, tercume: kenar(30.2) }, path.join(dir, "video.mp4"), opt(30)), e => !qapi.test(String(e?.message)));
   await assert.rejects(V.render({ ...x, tercume: kenar(31) }, path.join(dir, "video.mp4"), opt(30)), /danışıq 31\.0 s-ə qədərdir, fayl 30\.0 s — tərcümənin vaxtları faylla uyğun deyil/);
+  // Tərcümə yolu (orijinal səs + tərcümə) altyazısız qala bilməz: diktorlu tərcümə hazır olana qədər klip götürülmür (koordinator, 2026-12-06).
+  await assert.rejects(V.render({ ...x, tercume: kenar(30.2) }, path.join(dir, "video.mp4"), opt(30)), /diktorlu tərcümə yolu hələ hazır deyil — video hazırlanmır/);
   // Qrup 3 (danışıq yoxdur) qısa klipdə əvvəlki kimi gedə bilər.
   await assert.rejects(V.render({ ...x, ses_qrup: { ...qrup2, grup: 3 } }, path.join(dir, "video.mp4"), opt(9.1)), e => !/tərcüməsiz/.test(String(e?.message)));
   // Kodda: qısa klip yolunda xarici danışıqda yazı silinmir.

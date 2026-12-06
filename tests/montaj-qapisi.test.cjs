@@ -21,7 +21,7 @@ test("montaj qapısı: a deliberate rejection exits with 3 and leaves its reason
     assert.ok(!fs.existsSync(path.join(d, "redd.txt")), "çöküşdə redd.txt yoxdur");
   } finally { console.error = err; process.exitCode = kod; fs.rmSync(d, { recursive: true, force: true }); }
   // Qəsdən atılan bütün xətalar işarəlidir: video-xeber (sərt qapı, qayda, real video, tərcümə, səs sərhədi) və video-hava (rəqəm, qayda).
-  assert.equal((fs.readFileSync(path.join(root, ".github/scripts/video-xeber.cjs"), "utf8").match(/throw qapiXeta\(/g) || []).length, 13);   // 3 dəqiqə qaydası (2026-12-06): +2 «klip 3 dəqiqədən uzundur», «bütöv sığmır»; −1 tercumeKes; +1 real klip < 20 s (basliq-qisa); +1 başlıq 2 sətrə sığmır (sahib, 2026-12-06)
+  assert.equal((fs.readFileSync(path.join(root, ".github/scripts/video-xeber.cjs"), "utf8").match(/throw qapiXeta\(/g) || []).length, 14);   // +1 tərcümə klipi diktorlu yol hazır olana qədər (TERCUME_GOZLE, 2026-12-06); 3 dəqiqə qaydası (2026-12-06): +2 «klip 3 dəqiqədən uzundur», «bütöv sığmır»; −1 tercumeKes; +1 real klip < 20 s (basliq-qisa); +1 başlıq 2 sətrə sığmır (sahib, 2026-12-06)
   assert.equal((fs.readFileSync(path.join(root, ".github/scripts/video-hava.cjs"), "utf8").match(/throw V\.qapiXeta\(/g) || []).length, 2);
 });
 

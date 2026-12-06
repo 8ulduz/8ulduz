@@ -313,10 +313,13 @@ test("video: footage mode — clips fill 9:16 with the top clear; the lower bloc
   const mf = mixed[mixed.indexOf("-filter_complex") + 1];
   assert.deepEqual(mixed.filter((x, i) => mixed[i - 1] === "-i").slice(0, 3), ["a.mp4", "b.mp4", "c.mp4"]);
   assert.match(mf, /\[0:v\][^;]*scale=1244:1920:flags=bicubic,crop=1080:1920:82:0,setsar=1\[c0\]/, "üz ortadadır, fokus bilinmir — pəncərə ortadan");
-  assert.ok(!/boxblur|overlay=0:/.test(mf), "üz sığanda bulanıq fon yoxdur");
+  const c0 = mf.slice(mf.indexOf("[0:v]"), mf.indexOf("[c0]"));
+  assert.ok(!/boxblur|overlay=0:/.test(c0), "üz sığanda bulanıq fon yoxdur");
+  // 9:16 klip (1080×1920; koordinator, 2026-12-06 — Marksofon): tam en yolu (blok varsa görünən hissə onun yuxarısına qədərdir —
+  // video-cerceve.test.cjs; burada p yoxdur, aşağı blok yoxdur — kadr bütövdür).
+  assert.match(mf, /\[1:v\][^;]*split=2\[f1a\]\[f1b\];\[f1b\][^;]*boxblur=30:3[^;]*;\[f1a\]scale=1080:1920:flags=bicubic\[f1o\];\[f1g\]\[f1o\]overlay=0:0,setsar=1\[c1\]/, "9:16 klip tam en yolundadır");
   const tamEn = V.ffmpegArgs({ tl: t, assFile: "v.ass", logo: "L.png", voiceFile: null, out: "o.mp4", clips: [{ file: "a.mp4", w: 1920, h: 1080 }], focus: () => 0.8 });
   assert.match(tamEn[tamEn.indexOf("-filter_complex") + 1], /\[0:v\][^;]*split=2[^;]*;\[f0b\][^;]*boxblur=30:3[^;]*;\[f0a\]scale=1080:608[^;]*;\[f0g\]\[f0o\]overlay=0:656/, "üz bilinmirsə tam en, fokus olsa da");
-  assert.match(mf, /\[1:v\][^;]*crop=1080:1920,setsar=1\[c1\]/);
   assert.match(mf, /\[2:v\][^;]*crop=1080:1920,setsar=1\[c2\]/, "ölçü bilinmirsə əvvəlki kimi doldurulur");
   const seen = [];
   const left = V.ffmpegArgs({ tl: t, assFile: "v.ass", logo: "L.png", voiceFile: null, out: "o.mp4",
