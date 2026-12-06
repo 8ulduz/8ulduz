@@ -44,6 +44,7 @@ on:
       - .github/scripts/video-hava.cjs
       - .github/scripts/video-maraqli.cjs
       - .github/scripts/video-ssenari.cjs
+      - .github/scripts/reqem.cjs
       - .github/scripts/video-qayda.cjs
       - .github/scripts/video-dil.cjs
       - .github/video-dil/**
@@ -158,6 +159,7 @@ jobs:
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-sonra.cjs
             .github/scripts/video-ssenari.cjs
+            .github/scripts/reqem.cjs
             .github/scripts/video-qayda.cjs
             .github/scripts/video-dil.cjs
             .github/video-dil/

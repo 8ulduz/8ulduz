@@ -156,6 +156,20 @@ test("YouTube: a 61–120 s X «tam» clip does not go, the owner's 170 s video 
   assert.match(read(".github/scripts/youtube.cjs"), /shortsReason\(mp4Info\(buf\), shortsOpt\(m, opt\)\)/);
 });
 
+// Sahibin siyahısındakı hesab (video-hesab: sahib: true) sahibin öz videosu deyil — YouTube-da 60 s (koordinator, 2026-12-06). Sıra dəyişmir.
+test("YouTube: a 75 s video from an owner-listed account does not go, a 55 s one goes; the owner's accounts keep their place in the order", () => {
+  const V = require("../.github/scripts/video-xeber.cjs"), YT = require("../.github/scripts/youtube.cjs"), opt = YT.options({});
+  const hesab = { title: "Hesab", kind: "hesab", sahib: true, tam: true }, m = V.storyFields(hesab);
+  assert.equal(m.sahib, 1, "sahib işarəsi qalır — sıra üçün");
+  assert.equal(m.kind, "hesab");
+  const qerar = d => YT.shortsReason({ duration: d, width: 1080, height: 1920 }, YT.shortsOpt(m, opt));
+  assert.match(qerar(75), /75\.0 s — 60 saniyədən uzundur/);
+  assert.equal(qerar(55), "");
+  assert.equal(YT.pilleOf(m), 1, "YouTube sırasında sahibin hesabı əvvəlki pillədə");
+  assert.equal(YT.pilleOf({ kind: "hesab" }), 2);
+  assert.equal(YT.shortsReason({ duration: 170, width: 1080, height: 1920 }, YT.shortsOpt(V.storyFields({ title: "Sahib", kind: "x", sahib: "2127" }), opt)), "", "sahibin növbəsi 180 s-dək");
+});
+
 test("transcription cache: the same file (sha1 + model + seconds) is not transcribed twice; only with YAZI_KES_FAYL (live run)", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "yazi-kes-")), f = path.join(dir, "k.mp4"), kes = path.join(dir, "kes.json");
   fs.writeFileSync(f, "eyni bayt");

@@ -424,7 +424,7 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
   if (c.seqmentler?.length) {
     const tYox = t => (D.re.yadHerf?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy(aOf(title, t)) ? "xarici mənbə qaydasından keçmir"
       : VK.muxalifetMetn(t) ? "müxalifət" : kenar?.test(t) ? "qan və ya meyit sözü" : QUMAR.test(t) ? "qumar və ya mərc reklamı" : "");
-    const trYoxla = (arr, sg = c.seqmentler) => VY.tercumeYoxla(arr, sg, { dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
+    const trYoxla = (arr, sg = c.seqmentler, o = {}) => VY.tercumeYoxla(arr, sg, { qayda: t => tYox(VS.dilLatin(t)), ...o, dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
       kecirmi: t => { const q = VS.dilQapi(title, VS.dilLatin(t), menbe); return !q || (q.kecir === true && !q.xeta); } });
     const tr = await trYoxla(j.tercume);
     if (tr.yox) return { yox: tr.yox };

@@ -169,7 +169,9 @@ function mp4Info(buf) {
 
 // Shorts həddi: sahibin videosu (video.json sahib — yalnız sahibin elementi, bütöv klip yox) və əl ilə göndərmə — sahibMaxS (180 s);
 // qalan bütün növlər (X, dünya, kanal, hesab, bütöv klip) — maxS (60 s, Content ID).
-const shortsOpt = (m, opt) => (m?.sahib || opt.el ? { ...opt, maxS: opt.sahibMaxS } : opt);
+// Hesab videosu (kind «hesab») sahibin siyahısındakı hesabdan olsa da (video.json sahib: 1) yad məzmundur — 60 s (koordinator, 2026-12-06).
+// sahib işarəsi sırada qalır (pilleOf, durKeyOf): sahibin hesabları əvvəlki yerindədir, yalnız uzunluq həddi dəyişir.
+const shortsOpt = (m, opt) => ((m?.sahib && m?.kind !== "hesab") || opt.el ? { ...opt, maxS: opt.sahibMaxS } : opt);
 // Shorts şərti: şaquli və ya kvadrat, ən çox maxS saniyə. Boş sətir = olar.
 function shortsReason(info, opt) {
   if (!info.width || !info.height) return "videonun ölçüsü oxunmadı (mp4 deyil və ya moov yoxdur)";
