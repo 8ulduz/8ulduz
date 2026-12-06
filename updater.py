@@ -728,6 +728,48 @@ def image_of(item, link, raw_desc):
                 return _abs_img(m.group(1), link)
     return None
 
+
+_SECOND_LEVEL = {"com", "net", "org", "gov", "edu", "co", "ac", "info"}
+
+
+def _site(url):
+    """Ünvanın saytı (images.oxu.az → oxu.az, iaaspr.tmgrup.com.tr → tmgrup.com.tr)."""
+    try:
+        host = (urllib.parse.urlparse(url or "").hostname or "").lower().removeprefix("www.")
+    except ValueError:
+        return ""
+    parts = host.split(".")
+    return ".".join(parts[-3:] if len(parts) >= 3 and parts[-2] in _SECOND_LEVEL else parts[-2:])
+
+
+def _feed_image(image):
+    """Lent elementinin şəkli make_article-dakı kimi təmizlənmiş; yoxdursa None."""
+    image = image if isinstance(image, str) else ""
+    if not image or image.endswith("/") or image.rstrip("/").endswith("/resize"):
+        return None
+    return fix_image_url(image)
+
+
+def own_feed_image(row, image, replace=False):
+    """Lentin xəbərə verdiyi öz şəkli sətrə yazılır: sətirdə şəkil yoxdursa, sətrin şəkli başqa saytındırsa və ya replace (eyni nömrəyə
+    yeni başlıq) verilibsə. Şəkilsiz kart qrupdakı başqa mənbənin şəklini alır (main, «img_count»), sonra o şəkil sətrin öz şəkli kimi
+    qalırdı: Teleqrafın «Sumqayıtda kişi meyiti tapıldı» xəbəri səhv qrupdakı Tia.az-ın «tava ilə öldürdü» fotosu ilə idi, lent isə
+    sonradan öz fotosunu (teleqraf.az/storage/…/img_2247.jpg) verirdi (2026-12-06). Şəbəkə sorğusu yoxdur. Lentdə şəkil varsa onu qaytarır."""
+    image = _feed_image(image)
+    if not image:
+        return None
+    cur = row.get("imageUrl")
+    if cur != image and (replace or not cur or _site(cur) not in (_site(row.get("sourceUrl")), _site(image))):
+        row["imageUrl"] = image
+    return image
+
+
+def _related_titles(a, b):
+    """Yenilənmiş başlıq eyni xəbərindir: ortaq məzmun sözü var («…yanğın başlayıb» / «…yanğın söndürülüb»). Ortaq söz yoxdursa
+    («Tramp o dəhşətli gündən yazdı» / «Sumqayıtda 34 yaşlı kişinin meyiti tapıldı») sayt nömrəni başqa xəbərə verib."""
+    pre = lambda t: {w[:5] for w in _title_tokens(t)}
+    return bool(pre(a) & pre(b))
+
 def _local(tag):
     return tag.rsplit("}", 1)[-1]
 
@@ -1042,8 +1084,37 @@ _NOT_SPORT_TRANSFER = re.compile(r"(?<!\w)((?:ses|səs|veri|data|bilgi|dosya|fay
 def _sport_free(text):
     return _NOT_SPORT_TRANSFER.sub(r"\1trans-fer", text)
 
+# Azərbaycan, onun şəhər, rayon və Bakı qəsəbələrinin adları — .github/scripts/az-movzu.cjs AZ_YER ilə eyni siyahı (adlar eynidir,
+# tests/az-movzu.test.cjs tutuşdurur; birinə ad əlavə edəndə o birinə də yazın). Fərq yalnız sonluqdadır: burada ad sözün sonunda və ya
+# hal şəkilçisi ilə bitməlidir (Bakıda, Sumqayıtdakı, Şəkinin, Azərbaycanla) — «şəkil» Şəki, «24 saatlıq» Saatlı, «Qazaxıstan» Qazax sayılmır.
+AZ_YER_NAMES = (
+    "azərbaycan", "azerbaycan", "bakı", "baku", "abşeron", "xırdalan", "sumqayıt", "gəncə", "mingəçevir", "şirvan", "naxçıvan", "lənkəran", "şəki",
+    "quba", "qusar", "xaçmaz", "şamaxı", "qəbələ", "şabran", "siyəzən", "xızı", "qobustan", "ismayıllı", "ağsu", "kürdəmir", "göyçay", "ucar",
+    "zərdab", "ağdaş", "yevlax", "bərdə", "tərtər", "ağdam", "ağcabədi", "beyləqan", "füzuli", "cəbrayıl", "zəngilan", "qubadlı", "laçın",
+    "kəlbəcər", "şuşa", "xankəndi", "xocalı", "xocavənd", "ağdərə", "goranboy", "samux", "şəmkir", "tovuz", "qazax", "ağstafa", "daşkəsən",
+    "gədəbəy", "göygöl", "zaqatala", "balakən", "qax", "oğuz", "salyan", "neftçala", "biləsuvar", "saatlı", "sabirabad", "hacıqabul", "imişli",
+    "cəlilabad", "masallı", "yardımlı", "lerik", "astara", "naftalan", "qarabağ", "biləcəri", "məhəmmədli", "masazır", "zabrat", "sabunçu",
+    "suraxanı", "binəqədi", "xətai", "nəsimi", "nərimanov", "yasamal", "səbail", "pirallahı", "mərdəkan", "buzovna", "bilgəh", "maştağa",
+    "hövsan", "lökbatan", "şağan", "nardaran", "novxanı", "ramana", "bülbülə", "əhmədli", "günəşli", "badamdar", "qaraçuxur", "keşlə", "binə",
+    "şüvəlan", "hökməli")
+_AZ_YER_RX = re.compile(r"(?<!\w)(?<!iran\s)(?<!iran-)(?<!iranın\s)(?<!iranın-)(?:" + "|".join(sorted(map(re.escape, AZ_YER_NAMES), key=len, reverse=True))
+                        + r")(?:n?[ıiuü]n|n?[ıiuü]|[dt][aə](?:n|k[ıi])?|y?[aə]|y?l[aə]|l[ıiuü](?:l[aə]r)?(?:n?[ıiuü]n|[ıiuü]|y?[aə]|d[aə]n?)?|s[ıiuü])?(?=$|[^\w])")
+_AZ_YER_BRANDS = re.compile(r"baku\s*tv|baku\.ws|baku\s+network")  # mənbənin adıdır, yer deyil («… - Baku TV CANLI»)
+
+
+def _az_lower(text):
+    """Azərbaycan qaydası ilə kiçik hərf: I → ı, İ → i (Python-un lower() «BAKIDA»nı «bakida» edir)."""
+    return (text or "").replace("I", "ı").replace("İ", "i").lower().replace("i̇", "i")
+
+
+def az_yer(text):
+    """Mətndə Azərbaycanın və ya onun şəhər, rayon, Bakı qəsəbəsinin adı var."""
+    return bool(_AZ_YER_RX.search(_AZ_YER_BRANDS.sub(" ", _az_lower(text))))
+
+
 def categorize(title, desc, lang="az", hint=None, world=False, proof=False):
     """proof: yavaş dövrə bu xəbərin bizim Prezident haqqında olduğunu artıq sübut edib (qrup və ya mətnin girişi, update_chronicle_proofs)."""
+    raw_title = title or ""
     title, desc = _sport_free(norm_az(title)), _sport_free(norm_az(desc))
     # A clear title topic takes precedence over incidental location words.
     title_text = norm_az(title)
@@ -1107,6 +1178,11 @@ def categorize(title, desc, lang="az", hint=None, world=False, proof=False):
     if hint and scores.get("Prezident", 0) < 6:
         return hint
     best = max(scores, key=lambda cat: (scores[cat], in_title.get(cat, 0)))  # bərabərlikdə başlıqdakı söz üstündür
+    # Yerli mənbənin başlığında Azərbaycanın və ya onun şəhər, rayon adı varsa xəbər Dünya bölməsinə düşmür (sahib, 2026-12-06:
+    # «Sumqayıtda 34 yaşlı kişinin meyiti tapıldı» Dünyada idi). Bölmə məzmundan gəlir: növbəti uyğun bölmə, yoxdursa Gündəm.
+    if best == "Dünya" and not world and az_yer(raw_title):
+        rest = [cat for cat in scores if cat != "Dünya" and scores[cat] > 0]
+        return max(rest, key=lambda cat: (scores[cat], in_title.get(cat, 0))) if rest else FALLBACK
     if scores[best] <= 0:
         if soft and soft != "İdman":  # idman sözü yoxdursa idman deyil; siyasət saytının adi yazısı isə siyasətdir
             return soft
@@ -3629,7 +3705,7 @@ def slow_cycle():
     social = [] if os.environ.get("SOCIAL_LOOP") else [update_social]
     # update_own_news: yalnız OZ_DERC=1 ilə işləyir (yuxarıda); məzənnədən sonra, çünki təzə data/markets.json-u oxuyur.
     steps = [update_official_leads, compute_groups, update_chronicle_proofs, update_markets, update_own_news, resolve_undated, record_time_origins, verify_source_times, *social, update_video, update_football, update_live_scores, update_sports,
-             lambda: fill_og_images(drop_dead_images(articles)), retire_reader, refresh_slow_feeds, update_city_data, write_public, update_archive, update_team_pages]
+             lambda: fill_og_images(drop_dead_images(articles)), verify_images, retire_reader, refresh_slow_feeds, update_city_data, write_public, update_archive, update_team_pages]
     for step in steps:
         try:
             step()
@@ -6455,6 +6531,13 @@ def _anchors(text):
                 out.add(st)
     return out
 
+# Zəif uyğunluqda (_same_event = 1): adamı ümumi sözlə adlandıran köklər («34 yaşlı kişi», «yaşlı qadın», «sakin») xüsusi detal
+# sayılmır; Azərbaycanın şəhər, rayon, qəsəbə adı lövbər sayılmır (cümlə ortasındakı «…Sumqayıtda öldürüldü» xüsusi ad kimi tutulur).
+# «gənc» yoxdur: kökü Gəncə ilə eynidir.
+_PERSON_STEMS = frozenset({"yasl", "yasin", "yasind", "kisi", "qadin", "oglan", "qiz", "sakin", "sexs"})
+_PLACE_STEMS = frozenset({_stem(_norm_title(w)) for w in PLACE_WORDS | set(AZ_YER_NAMES)})
+
+
 def _places(text):
     """Yerlik halında böyük hərfli sözlər (Bakıda, Göygöldə, İspaniyada) — cümlə başında da sayılır; anlayış sözləri (Məktəbdə) yox."""
     out = set()
@@ -6519,10 +6602,35 @@ def _event_sig(a):
         sig = _SIG_CACHE[key] = (classes, persons, orgs, stems, _anchors(text), _places(text))
     return sig
 
+_AGE_RX = re.compile(r"(?<!\d)(\d{1,3})\s*[-–]?\s*(?:yaş(?:l[ıi]|[ıi]nda)|летн|year[- ]old)", re.I)
+_AGE_CACHE = {}
+
+
+def _title_ages(title):
+    """Başlıqdakı yaşlar: «34 yaşlı», «16 yaşında», «34-летний», «34-year-old»."""
+    hit = _AGE_CACHE.get(title)
+    if hit is None:
+        if len(_AGE_CACHE) > 20000:
+            _AGE_CACHE.clear()
+        hit = _AGE_CACHE[title] = frozenset(int(m) for m in _AGE_RX.findall(title or ""))
+    return hit
+
+
+def _age_conflict(a, b):
+    """Hər iki başlıq yaş çəkir, ortaq yaş isə yoxdur: ayrı adamlardır, ayrı hadisədir (2026-12-06, sahib: «Sumqayıtda 34 yaşlı kişinin
+    meyiti tapıldı» kartında «79 yaşlı kişi 87 yaşlı qayınanasını tava ilə öldürdü» xəbərinin 9 mənbəsi var idi). Mənbələr yaşı bir il
+    fərqlə yaza bilər (34 / 35): bir illik fərq eyni adam sayılır."""
+    ages_a, ages_b = _title_ages(a.get("title")), _title_ages(b.get("title"))
+    return bool(ages_a and ages_b) and not any(abs(x - y) <= 1 for x in ages_a for y in ages_b)
+
+
 def _event_conflict(a, b, counterpart=True):
-    """Təməlqoyma və açılış, yaxud açıq fərqli məkanlar ayrı hadisədir — ümumi səfər xülasəsi onları birləşdirmir."""
+    """Təməlqoyma və açılış, yaxud açıq fərqli məkanlar ayrı hadisədir — ümumi səfər xülasəsi onları birləşdirmir.
+    Başlıqlardakı fərqli yaşlar da (_age_conflict)."""
     phase_a, phase_b = _opening_phase(a), _opening_phase(b)
     if phase_a and phase_b and phase_a != phase_b:
+        return True
+    if _age_conflict(a, b):
         return True
     # Sürətli dövrəyə tam hadisə təhlili (şəxs, qurum, bütün köklər) gətirilmir.
     def places(row):
@@ -6731,9 +6839,15 @@ def _same_event(a, b):
     if ("reaksi" in sa) != ("reaksi" in sb):
         return 0
     loose = bool(shared - _STRICT_CLASSES)             # nadir hadisə növü (istefa, təyinat, zorakılıq, partlayış)
-    specific = sum(1 for w in common if w not in _EVENT_KEYS and w not in _GENERIC_ANCHOR)
+    # «Yaşlı», «kişi», «qadın» xüsusi detal deyil, şəhər adı lövbər deyil: eyni gün eyni şəhərdə iki ayrı ölüm olur. «Sumqayıtda 34 yaşlı
+    # kişinin meyiti tapıldı» / «Sumqayıtda 87 yaşlı qadın tava ilə öldürüldü» yalnız «Sumqayıt + yaşlı + ölüm» ilə bir kartda idi
+    # (2026-12-06). Şəhərdən başqa hadisənin öz detalı (tava, tövlə, piyada) ortaq olmalıdır. Başlıqlardakı eyni yaş isə detaldır:
+    # «…87 yaşlı qadın tava ilə öldürüldü» / «…79 yaşlı kişi 87 yaşlı qayınanasını…».
+    specific = sum(1 for w in common if w not in _EVENT_KEYS and w not in _GENERIC_ANCHOR and w not in _PERSON_STEMS) + \
+        len(_title_ages(ta) & _title_ages(tb))
+    weak_anchors = len((na & nb) - _PLACE_STEMS)
     # gündəlik növlərdə (ölüm, qəza, həbs, yanğın) ümumi sözlər kifayət deyil: lövbər və ya 2+ xüsusi anlayış
-    if inter >= 3 and cont >= 0.4 and (loose or anchors or specific >= 2):
+    if inter >= 3 and cont >= 0.4 and (loose or weak_anchors or specific >= 2):
         return 1
     if inter >= 5 and cont >= 0.5:
         return 1
@@ -8291,6 +8405,148 @@ def fill_fresh_og(now=None, limit=FRESH_OG_LIMIT):
         print(f"og:image (təzə): {len(new)}/{len(todo)}")
     return len(new)
 
+# Səhifənin öz şəkli lentdəkindən üstündür (2026-12-06, sahib: «Sumqayıtda 34 yaşlı kişinin meyiti tapıldı» kartında Tramp şəkli idi;
+# səhifənin og:image-i meyit.jpg idi). Yavaş dövrə yerli mənbələrin son IMG_VERIFY_AGE_S içindəki şəkilli xəbərlərinin səhifəsini oxuyur,
+# cavabı IMG_VERIFY_FILE-a yazır (başlığın izi ilə: başlıq dəyişəndə yenidən oxunur); sürətli dövrə yalnız faylı tətbiq edir
+# (apply_verified_images, şəbəkə sorğusu yoxdur — qırmızı xətt 1). Xarici mənbələr yoxlanmır: onların og:image-i çox vaxt mətnli və ya
+# loqolu paylaşım kartıdır (Guardian, Sport-Express, BBC radio), lentin fotosundan pisdir. 2026-12-06 ölçüsü (son 500 sətir): yerli
+# mənbələrdə ölçü fərqi çıxılandan sonra 8 fərq, hamısında səhifənin şəkli doğru və ya eyni fotonun başqa kəsimi idi.
+IMG_VERIFY_FILE = CACHE_DIR / "img_verify.json"
+IMG_VERIFY_LIMIT, IMG_VERIFY_AGE_S, IMG_VERIFY_RETRY_S, IMG_VERIFY_KEEP = 40, 6 * 3600, 900, 3000
+# Ucuz uyğunsuzluq siqnalı: şəklin fayl adında tanınmış adam var, başlıqda və xülasədə yoxdur («tramp-2026.jpg»). Belə xəbər növbədə
+# birincidir.
+_IMG_PEOPLE = {
+    ("tramp", "trump"): ("tramp", "trump", "трамп"),
+    ("putin",): ("putin", "путин"),
+    ("erdogan", "erdoqan"): ("ərdoğan", "erdoğan", "erdogan", "эрдоган"),
+    ("zelenski", "zelensky", "zelenskiy", "zelenskyy"): ("zelenski", "zelensky", "зеленск"),
+    ("makron", "macron"): ("makron", "macron", "макрон"),
+    ("netanyahu", "netanyaxu"): ("netanyahu", "netanyaxu", "нетаньях"),
+    ("pasinyan", "pashinyan", "pasinian"): ("paşinyan", "pashinyan", "pasinyan", "пашинян"),
+    ("bayden", "biden"): ("bayden", "biden", "байден"),
+    ("xamenei", "khamenei"): ("xamenei", "khamenei", "хамене"),
+    ("lavrov",): ("lavrov", "лавров"),
+}
+_IMG_SIZE_HEAD = re.compile(r"^\d{2,4}(?:x\d{2,4})?[_-]")
+_IMG_SIZE_TAIL = re.compile(r"(?::\d+|[_-]\d{2,4}(?:x\d{2,4})?|[_-](?:b|s|m|l|o|t|y|xl|thumb|small|medium|large|big|orig|original|crop|resized))$")
+
+
+def _photo_stem(url):
+    """Şəkil faylının ölçüdən asılı olmayan adı: «…/photo/1200x675/…/1796566380_photo_y.jpg» və «…/file/articles/…/1796566380_photo_y.jpg»,
+    «…-tppbrf_t.webp» və «…-tppbrf_o.webp», «og-image.jpg?src=…/abc.jpg» eyni ad verir."""
+    s = urllib.parse.unquote(url or "").lower()
+    m = re.search(r"[?&](?:src|url|image|img|u)=([^&]+)", s)
+    if m:
+        s = m.group(1)
+    parts = [p for p in re.split(r"[?#]", s, maxsplit=1)[0].split("/") if p]
+    while len(parts) > 1 and re.fullmatch(r"\d{2,4}(?:x\d{2,4})?|jpe?g|png|webp", parts[-1]):
+        parts.pop()  # «…/3932776/jpg/1920x1080»: son seqment ölçüdür
+    s = re.sub(r"\.(?:jpe?g|png|webp|gif|avif)$", "", parts[-1] if parts else "")
+    for _ in range(3):
+        s = _IMG_SIZE_TAIL.sub("", _IMG_SIZE_HEAD.sub("", s))
+    return s
+
+
+def _same_photo(a, b):
+    """Eyni foto (ölçüsü, kəsimi, ünvanın qovluğu fərqli ola bilər)."""
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    x, y = _photo_stem(a), _photo_stem(b)
+    if not x or not y:
+        return False
+    short, long_ = sorted((x, y), key=len)
+    return x == y or (len(short) >= 8 and short in long_)
+
+
+def image_suspect(a):
+    """Şəklin fayl adında tanınmış adam var, başlıqda və xülasədə isə yoxdur."""
+    words = set(re.split(r"[^a-z]+", urllib.parse.unquote(a.get("imageUrl") or "").lower().rsplit("/", 1)[-1]))
+    if not words:
+        return False
+    text = norm_az((a.get("title") or "") + " " + (a.get("summary") or ""))
+    return any(words.intersection(keys) and not any(v in text for v in variants) for keys, variants in _IMG_PEOPLE.items())
+
+
+def _verify_age(a, now_ts):
+    try:
+        return now_ts - datetime.datetime.fromisoformat(str(a.get("publishedAt")).replace("Z", "+00:00")).timestamp()
+    except (ValueError, TypeError, OverflowError):
+        return IMG_VERIFY_AGE_S + 1
+
+
+def verify_images(articles=None, now=None, limit=IMG_VERIFY_LIMIT, fetch=None):
+    """Yavaş dövrə: yerli mənbələrin təzə şəkilli xəbərlərinin səhifəsindəki og:image (keşlə, hər başlıq bir dəfə)."""
+    now_ts = now or time.time()
+    rows = read_feed() if articles is None else articles
+    cache = _read_json(IMG_VERIFY_FILE, {})
+    cache = cache if isinstance(cache, dict) else {}
+    meta = cache.pop("_meta", None)
+    og_cache = _read_json(OG_FILE, {})
+    freq = {}
+    for v in [e.get("og") for e in cache.values() if isinstance(e, dict)] + \
+             [v for k, v in (og_cache.items() if isinstance(og_cache, dict) else ()) if k != "_meta"] + [a.get("imageUrl") for a in rows]:
+        if isinstance(v, str) and v:
+            freq[v] = freq.get(v, 0) + 1
+    logos = {v for v, n in freq.items() if _is_logo(v, n)}
+    todo = []
+    for a in rows:
+        url = a.get("sourceUrl") or ""
+        if (not url or not a.get("imageUrl") or a.get("source") in WORLD_SOURCES or a.get("source") == OWN_SOURCE
+                or not 0 <= _verify_age(a, now_ts) <= IMG_VERIFY_AGE_S):
+            continue
+        e = cache.get(url)
+        if isinstance(e, dict) and e.get("m") == _chronicle_mark(a.get("title")) and (e.get("og") is not None or e.get("retry", 0) > now_ts):
+            continue
+        todo.append(a)
+    todo.sort(key=lambda a: (not image_suspect(a), _verify_age(a, now_ts)))
+    todo = todo[:max(0, limit)]
+    fetch = fetch or (lambda url: _fetch_og(url, logos))
+    found = []
+    if todo:
+        with ThreadPoolExecutor(max_workers=12) as ex:
+            found = list(ex.map(lambda a: fetch(a["sourceUrl"]), todo))
+    changed = []
+    for a, og in zip(todo, found):
+        mark = _chronicle_mark(a.get("title"))
+        if og is None:  # şəbəkə xətası: 15 dəqiqədən sonra yenə
+            cache[a["sourceUrl"]] = {"m": mark, "og": None, "retry": now_ts + IMG_VERIFY_RETRY_S, "at": now_ts}
+            continue
+        if og and (_is_generic_img(og) or _is_logo(og, freq.get(og, 0) + 1)):
+            og = ""  # saytın ümumi şəkli xəbərin şəkli deyil
+        cache[a["sourceUrl"]] = {"m": mark, "og": og, "at": now_ts}
+        if og and not _same_photo(og, a.get("imageUrl")):
+            changed.append(a["sourceUrl"])
+            print(f"  şəkil səhifədən: {a.get('source')} {a.get('imageUrl')} → {og}", flush=True)
+    present = {a.get("sourceUrl") for a in rows}
+    old = sorted((k for k in cache if k not in present), key=lambda k: (cache[k] or {}).get("at", 0) if isinstance(cache[k], dict) else 0)
+    for k in old[:max(0, len(old) - IMG_VERIFY_KEEP)]:
+        cache.pop(k, None)
+    cache["_meta"] = {"at": datetime.datetime.fromtimestamp(now_ts, datetime.timezone.utc).isoformat(timespec="seconds"),
+                      "batch": len(todo), "suspect": sum(1 for a in todo if image_suspect(a)), "changed": len(changed),
+                      "errors": sum(1 for f in found if f is None), "previous": (meta or {}).get("at") if isinstance(meta, dict) else None}
+    _save_cache(IMG_VERIFY_FILE, cache)
+    return changed
+
+
+def apply_verified_images(articles):
+    """Sürətli dövrə: verify_images-in cavabı tətbiq olunur (yalnız fayl oxunur). Səhifənin şəkli fərqli fotodursa o yazılır;
+    eyni fotonun başqa ölçüsü dəyişdirilmir. Başlıq yoxlamadan sonra dəyişibsə cavab köhnədir, işlədilmir."""
+    ver = _read_json(IMG_VERIFY_FILE, {})
+    if not isinstance(ver, dict) or not ver:
+        return 0
+    n = 0
+    for a in articles:
+        e = ver.get(a.get("sourceUrl") or "")
+        og = e.get("og") if isinstance(e, dict) else None
+        if (og and og != a.get("imageUrl") and e.get("m") == _chronicle_mark(a.get("title"))
+                and not _same_photo(og, a.get("imageUrl")) and not _is_generic_img(og)):
+            a["imageUrl"] = og
+            n += 1
+    return n
+
+
 def write_status(ok=True, successful=0, total=0, stats=None):
     """Son cəhd və son uğur ayrıdır; uğursuz cəhd köhnə xəbəri təzə göstərmir. stats: seçim sayları (diaqnostika)."""
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
@@ -8521,9 +8777,10 @@ def main(fast=False):
                     it["pubDate"] = fix_feed_date(source, it.get("pubDate"))
                 if it["link"] in seen or is_junk(it["link"]):
                     # Match TV şəkli lentə sonra əlavə edir: artıq görülmüş xəbər şəkilsiz qalmasın (şəbəkə sorğusu yoxdur).
+                    # Sətrin başqa saytdan götürülmüş şəkli də lentin öz şəkli ilə əvəzlənir (own_feed_image).
                     known = old_by_url.get(it["link"])
-                    if known is not None and not known.get("imageUrl") and it.get("image"):
-                        known["imageUrl"] = it["image"]
+                    if known is not None:
+                        own_feed_image(known, it.get("image"))
                     # Düzəlişdən əvvəl səhv qurşaqla yazılmış sətir də düzəlsin (sətir hesabıdır, sorğu yoxdur).
                     if known is not None and source in FEED_BAKU_CLOCK and known.get("source") == source and _pub_dt(it.get("pubDate")):
                         known["publishedAt"] = to_iso(it["pubDate"])
@@ -8538,8 +8795,8 @@ def main(fast=False):
                     mine = story_key(known.get("sourceUrl")) == key
                     row = known if mine else next((alt for alt in known.get("alts") or [] if story_key(alt.get("sourceUrl")) == key), None)
                     if row is None or not title or title == row.get("title"):
-                        if mine and not known.get("imageUrl") and it.get("image"):
-                            known["imageUrl"] = it["image"]
+                        if mine:
+                            own_feed_image(known, it.get("image"))
                         continue
                     # QIRMIZI XƏTT 2: yeni başlıq da təzə xəbərin keçdiyi süzgəclərdən keçir (əvvəl bu budaq onlardan yan keçirdi və
                     # sətir bir dövrə lentdə qalırdı). Keçməyən əsas qeyd lentdən çıxır, əlavə mənbə qeyddən çıxır.
@@ -8551,10 +8808,16 @@ def main(fast=False):
                             known["alts"] = [alt for alt in known["alts"] if alt is not row]
                         continue
                     if mine:
+                        # Sayt eyni nömrəyə başqa xəbər yaza bilər (Axar.az 1155833, 2026-12-06: «Tramp o dəhşətli gündən yazdı» →
+                        # «Sumqayıtda 34 yaşlı kişinin meyiti tapıldı»). Əvvəl yalnız başlıq yenilənirdi: kartda Tramp şəkli və Dünya
+                        # bölməsi qalmışdı. İndi şəkil lentin indiki şəklidir, bölmə yeni başlıqla yenidən hesablanır.
+                        old_title = known.get("title") or ""
                         known["title"] = title
                         known["summary"] = _short(_plain(it["description"])) or known.get("summary", "")
-                        if not known.get("imageUrl") and it.get("image"):
-                            known["imageUrl"] = it["image"]
+                        if not own_feed_image(known, it.get("image"), replace=True) and not _related_titles(old_title, title):
+                            known["imageUrl"] = None  # başqa xəbərin şəkli qalmasın; səhifənin şəklini yavaş dövrə tapır
+                        ok = proven(known)
+                        known["category"] = relabeled(known, known.get("category") == "prezident" if ok is None else ok)
                     else:  # yeni siyahı: prev_articles köhnə alts siyahısını saxlayır, yerində dəyişsə «dəyişiklik yoxdur» sayılıb yazılmazdı
                         known["alts"] = [dict(alt, title=title) if alt is row else alt for alt in known["alts"]]
                     continue
@@ -8680,6 +8943,10 @@ def main(fast=False):
                 print(f"og:image sorğusu: {n_og}")
         except Exception as e:
             print("  ! og:image:", type(e).__name__)
+    try:
+        apply_verified_images(articles)  # səhifənin öz şəkli (yavaş dövrənin yoxlaması, yalnız fayl)
+    except Exception as e:  # qırmızı xətt 1: şəkil yoxlaması lenti dayandırmır
+        print("  ! şəkil yoxlaması:", type(e).__name__)
     # QIRMIZI XƏTT 2: yazılan hər şey bu qapıdan keçir.
     if fast:  # kəsilən xəbərlər görünsün: səhvən kəsilən mənbə loglardan dərhal tapılır
         for a in articles:
