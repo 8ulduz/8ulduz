@@ -41,6 +41,8 @@ API yalnız Facebook **səhifəsinə** yazır, şəxsi profilə yazmır. Botun y
 
 2026-11-05-də qurulub: səhifə «8ulduz», Meta tətbiqi «8ulduz paylasma» (1000332509080909). Səhifə açarı uzadılmış (60 günlük) istifadəçi açarından alındığı üçün müddətsizdir; Facebook parolu dəyişsə və ya tətbiqin icazəsi götürülsə, yenidən alınmalıdır.
 
+**Açar yoxlanmayanda Facebook ötürülür** (koordinator, 2026-12-06). Hər dövrədə əvvəl səhifənin açarı soruşulur (`prepare`; sirrdə istifadəçi açarı olsa, ondan səhifə açarı alınır). Əvvəl bu sorğu xəta qaytaranda iş səssizcə davam edirdi və post istifadəçi açarı ilə gedirdi. İş 47653056571 («Profillərdə paylaş», #699-dan sonra) belə 403 #200 ilə qırmızı oldu. İndi şəbəkə xətasında, oxunmayan cavabda və ya Graph xətasında Facebook həmin dövrədə ötürülür. Jurnala `::warning::facebook: səhifə açarı yoxlanmadı (…) — bu dövrədə Facebook ötürülür` yazılır, iş qırmızı olmur. Video Reels-də (`sosial-video.cjs`) də eyni qayda var, funksiya ortaqdır: `social.cjs` `fbAcarSorgu`. Xəta mətnində açar olmur: şəbəkə xətasından yalnız ad və kod, Graph xətasından kod və qısa mətn götürülür. Test: `tests/fb-prepare.test.cjs`.
+
 ## Instagram
 
 Sahibin göstərişi (2026-11-06). Ayrıca açar lazım deyil, Facebook açarı ilə işləyir. Hesab bağlanana qədər iş axını Instagram-ı sakitcə ötürür.

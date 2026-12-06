@@ -1081,8 +1081,10 @@ function networks(env = process.env) {
   // Fayl Meta-nın yükləmə serverinə birbaşa gedir (ictimai ünvan lazım deyil): bir hissədə, offset 0.
   const upload = (f, url, token, video) => f(url, { method: "POST", signal: AbortSignal.timeout(180000), body: video,
     headers: { authorization: `OAuth ${token}`, offset: "0", file_size: String(video.length), "content-type": "application/octet-stream" } });
+  // Sorğu alınmasa (S.fbAcarSorgu: şəbəkə və ya Graph xətası) Facebook bu dövrədə ötürülür, ::warning:: ilə (koordinator, 2026-12-06).
   const pageToken = async (f, log, self) => {
-    const r = await f(`${root}${page}?fields=access_token,instagram_business_account&access_token=${encodeURIComponent(env.FB_PAGE_TOKEN)}`, { signal: AbortSignal.timeout(15000) }).then(json).catch(() => ({}));
+    const r = await S.fbAcarSorgu(f, `${root}${page}?fields=access_token,instagram_business_account&access_token=${encodeURIComponent(env.FB_PAGE_TOKEN)}`);
+    if (r._xeta) return r;
     if (r?.access_token && r.access_token !== env.FB_PAGE_TOKEN) { self.token = r.access_token; log(`${self.name}: istifadəçi açarından səhifə açarı alındı`); }
     return r || {};
   };
@@ -1103,7 +1105,11 @@ function networks(env = process.env) {
     return { st };
   };
   if (env.VIDEO_FACEBOOK !== "0") list.push({ name: "facebook", token: env.FB_PAGE_TOKEN,
-    async prepare(f, log) { await pageToken(f, log, this); return true; },
+    async prepare(f, log) {
+      const r = await pageToken(f, log, this);
+      if (r._xeta) { log(`::warning::facebook: səhifə açarı yoxlanmadı (${r._xeta}) — bu dövrədə Facebook ötürülür`); return false; }
+      return true;
+    },
     // Səhifənin öz son videoları (platformaTekrar): Reels və adi səhifə videoları — [{ t (ms), metn, tip }]. Şəkilli postlar videoya mane olmur
     // (bir hadisədən bir şəkilli post və bir video; koordinator, 2026-12-03). Oxunmasa xəta.
     async sonlar(f) {
@@ -1152,7 +1158,7 @@ function networks(env = process.env) {
     async prepare(f, log) {
       const r = await pageToken(f, () => {}, this);
       this.ig ||= r?.instagram_business_account?.id || "";
-      if (!this.ig) { log(`instagram: səhifəyə bağlı Instagram peşəkar hesabı və ya açarda instagram_basic yoxdur${r?.error?.message ? ` (${r.error.message})` : ""} — ötürülür`); return false; }
+      if (!this.ig) { log(`instagram: səhifəyə bağlı Instagram peşəkar hesabı və ya açarda instagram_basic yoxdur${r?._xeta || r?.error?.message ? ` (${r._xeta || r.error.message})` : ""} — ötürülür`); return false; }
       return true;
     },
     // Hesabın öz son mediaları (platformaTekrar) — [{ t (ms), metn }]. Oxunmasa xəta.

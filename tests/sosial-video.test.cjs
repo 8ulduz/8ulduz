@@ -249,7 +249,8 @@ test("sosial-video: frequency safety — a platform limit answer (2207051, spam,
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "g".repeat(16), title: "Sınaq", text: "Mətn.", link: "https://8ulduz.az/", tur: "kanal" }));
   fs.writeFileSync(path.join(dir, "video.mp4"), "v");
   const state = SV.readState("/yoxdur", NOW), logs = [];
-  const fetch = async u => ({ ok: false, status: 400, json: async () => ({ error: { message: "spam", code: 368 } }), text: async () => "" });
+  const fetch = async u => (String(u).includes("?fields=access_token") ? { ok: true, status: 200, json: async () => ({ id: "1" }) }   // prepare: səhifə açarı
+    : { ok: false, status: 400, json: async () => ({ error: { message: "spam", code: 368 } }), text: async () => "" });
   await SV.paylas({ dir, env: { FB_PAGE_TOKEN: "tok", FB_PAGE_ID: "1", INSTAGRAM: "0" }, now: NOW, state, fetch, log: s => logs.push(s) });
   assert.equal(state.geri?.net, "facebook", logs.join("\n"));
   const f = path.join(dir, "state.json");

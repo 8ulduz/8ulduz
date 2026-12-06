@@ -321,6 +321,7 @@ test("social: Instagram posts a picture story to the Instagram account linked to
     if (init.method === "HEAD") return { status: 200 };
     calls.push([url, init.body ? Object.fromEntries(new URLSearchParams(init.body)) : null]);
     if (url.includes("fields=instagram_business_account")) return { json: async () => linked ? { access_token: "PAGEtok12345", instagram_business_account: { id: "1784" } } : { access_token: "PAGEtok12345" } };
+    if (url.includes("?fields=access_token&")) return { json: async () => ({ access_token: "PAGEtok12345", id: "1470250006171917" }) };   // Facebook-un prepare-i
     if (url.endsWith("/feed")) return { ok: true, status: 200, text: async () => "" };
     if (url.endsWith("/1784/media")) return { ok: true, status: 200, json: async () => ({ id: "C9" }), text: async () => "" };
     if (url.endsWith("/1784/media_publish")) return ready-- > 0 ? { ok: false, status: 400, text: async () => '{"error":{"code":9007,"message":"Media ID is not available"}}' } : { ok: true, status: 200, text: async () => "" };
