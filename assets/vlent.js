@@ -384,7 +384,9 @@ export async function mount(sec, S, still = () => false, given = null) {
     es.forEach(e => seen.set(Number(e.target.dataset.n), e.isIntersecting ? e.intersectionRatio : 0));
     if (!was && visible()) shownAt = Date.now();   // zolaq yenicə göründü (səhifə sürüşdü, ana səhifəyə qayıdış)
     if (swap()) return;
-    fresh();
+    // Siyahının yoxlanması (pick → lent.list, 4×-də ~150 ms) boş anda: ana səhifəyə qayıdanda (restoreHome) zolaq görünən kimi əsas
+    // axını tuturdu, kartlar gec çıxırdı (2026-12-06, «geri də çox çətin qayıdır»).
+    (globalThis.requestIdleCallback || setTimeout)(fresh, { timeout: 2000 });
     clearTimeout(hold); hold = setTimeout(pickVisible, 120);
   }, { threshold: [0, 0.6, 0.9] });
   cards.forEach(c => io.observe(c));
