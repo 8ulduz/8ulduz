@@ -24,9 +24,11 @@ function gem({ esas, qisa, gemma = null }) {
   const f = async (url, o = {}) => {
     if (/models\?pageSize/.test(url)) return { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }, { name: "models/gemma-4-31b-it", supportedGenerationMethods: ["generateContent"] }] }) };
     const model = /models\/([^:]+):generateContent/.exec(url)?.[1] || "", p = JSON.parse(o.body).contents[0].parts.map(x => x.text || "").join("");
-    const nov = /Onun qısa variantını yaz/.test(p) ? "qisa" : "esas";
+    // ekran — ekranın 2 sətirlik başlığı (VS.qisaSigan; sahib, 2026-12-06): paylaşımın başlığı (69 simvol) 2 sətrə sığmır, bir dəfə istənir.
+    const nov = /Onun qısa variantını yaz/.test(p) ? "qisa" : /Əvvəlki variant qəbul olunmadı/.test(p) ? "ekran" : "esas";
     sorgu.push(`${model}:${nov}`);
     if (nov === "esas") return ok(JSON.stringify(esas));
+    if (nov === "ekran") return ok("{}");
     if (/^gemma-/.test(model)) return gemma == null ? { ok: false, status: 400, json: async () => ({}), text: async () => "" } : ok(gemma);
     return qisa == null ? { ok: false, status: 400, json: async () => ({ error: { message: "bad request" } }), text: async () => "bad request" } : ok(JSON.stringify(qisa));
   };
@@ -39,7 +41,7 @@ test("the main answer has no short title (flash quota gone, lite left it empty):
   const g = gem({ esas: { elave: ELAVE, basliq: "", qisa_basliq: "" }, qisa: { qisa_basliq: `${QISA}.` } }), logs = [];
   const m = await VD.xMetn(c, opt(g, {}, logs));
   assert.equal(m.title, QISA, JSON.stringify(m));
-  assert.deepEqual(g.sorgu, ["gemini-3.5-flash-lite:esas", "gemini-3.5-flash-lite:qisa"]);
+  assert.deepEqual(g.sorgu, ["gemini-3.5-flash-lite:esas", "gemini-3.5-flash-lite:qisa", "gemini-3.5-flash-lite:ekran"]);
   assert.ok(logs.some(s => s === `X videosu: qısa başlıq əsas cavabda yox idi — ayrıca sorğu: «${QISA}»`), logs.join("\n"));
   assert.match(VD.X_QISA_PROMPT, /ən çox \{hedef\} simvol/);
   assert.equal(VD.X_QISA_HEDEF, 90);
@@ -65,7 +67,7 @@ test("Gemma writes the short title when lite cannot: it passes the language gate
   const g = gem({ esas: { elave: ELAVE, basliq: "", qisa_basliq: "" }, qisa: null, gemma: `Cavab:\n{"qisa_basliq": "${QISA}"}` }), logs = [];
   const m = await VD.xMetn(c, opt(g, {}, logs));
   assert.equal(m.title, QISA, logs.join("\n"));
-  assert.deepEqual(g.sorgu.slice(-2), ["gemini-3.5-flash-lite:qisa", "gemma-4-31b-it:qisa"]);
+  assert.deepEqual(g.sorgu.slice(-3), ["gemini-3.5-flash-lite:qisa", "gemma-4-31b-it:qisa", "gemini-3.5-flash-lite:ekran"]);
   assert.ok(logs.some(s => /^video: gemma — gemma-4-31b-it: qısa başlıq — keçdi$/.test(s)), logs.join("\n"));
   VS._gemSifirla();
   const m2 = await VD.xMetn(c, opt(gem({ esas: { elave: ELAVE, basliq: "", qisa_basliq: "" }, qisa: null, gemma: `{"qisa_basliq": "${QISA}"}` }), { VIDEO_GEMMA_METN: "0" }));

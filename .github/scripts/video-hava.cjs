@@ -340,7 +340,7 @@ const { W, H, X0, TEXT_W, COLOR } = V;
 const C = { ...COLOR, sun: "F5A30A", cloud: "F2F5FA", cloud2: "B9C5D6", cloud3: "8E9CB2", drop: "4DA3FF", fog: "C9D3E0", bolt: "FFC531", warn: "F5A30A" };
 // Yerləşmə: brend və bütün yazılar y 300…1480 (video-xeber.cjs ilə eyni: lentdə 4:5 kəsik, Reels düymələri). Kartlar 720…1110,
 // altyazı 1150-dən, kredit 1420.
-const Y = { chip: 466, head: 548, headMaxH: 160, body: 720, bodyEnd: 1110, cap: 1150, credit: 1420, outro: 900 };
+const Y = { chip: 466, head: 548, headMaxH: 160, body: 720, bodyEnd: 1110, credit: 1420, outro: 900 };
 const HEAD_SIZES = [84, 78, 72, 66, 60];
 const ms = x => Math.max(0, Math.round(x * 1000));
 const f1 = x => Math.round(x * 10) / 10;
@@ -426,7 +426,6 @@ function ass(p, tl, { footage = false } = {}) {
   const styles = [st("Shape", F, 10, C.white), st("Brand", `${F} Black`, 96, C.white, { bold: -1 }),
     st("Chip", `${F} Black`, 40, C.bg, { bold: -1, border: 3, outline: 12, outlineColor: C.orange }),
     st("Txt", `${F} Medium`, 44, C.white), st("Num", `${F} Black`, 88, C.white, { bold: -1 }), st("Reg", F, 36, C.gray),
-    st("Cap", `${F} Medium`, V.CAP_SIZE, C.white, { border: 3, outline: V.CAP_PAD, outlineColor: C.box }),
     st("Outro", `${F} Medium`, 60, C.gray, { align: 5 })];
   const dlg = (layer, from, to, style, text) => { if (to - from > 0.02) ev.push(`Dialogue: ${layer},${T(from)},${T(to)},${style},,0,0,0,,${text}`); };
   const shade = "\\bord3\\3c&H000000&\\shad2\\4a&H40&";   // görüntü üstündə yazı: kənar və kölgə
@@ -525,18 +524,7 @@ function ass(p, tl, { footage = false } = {}) {
       });
     }
   }
-  // Altyazılar: deyilən söz narıncı yanır (video-xeber.cjs ilə eyni üsul, wordTimes), hissə növbətisi başlayanda çəkilir.
-  const white = col(C.white), lit = col(C.orange);
-  const caps = [{ text: p.parts[0].text, at: tl.head }, ...tl.chunks];
-  caps.forEach((c, i) => {
-    const until = i + 1 < caps.length ? caps[i + 1].at[0] : out, times = V.wordTimes(c.text, c.at[0], c.at[1]);
-    let k = 0;
-    const lines = V.wrap(c.text, V.CAP_SIZE, "medium", V.CAP_W).map(line => line.split(" ").filter(Boolean).map(w => {
-      const [, a, b] = times[k++] || [w, c.at[0], c.at[1]], t1 = ms(a - c.at[0]), t2 = ms(b - c.at[0]);
-      return `{\\1c${white}\\t(${t1},${t1 + 60},\\1c${lit})\\t(${t2},${t2 + 60},\\1c${white})}${txt(w)}`;
-    }).join(" "));
-    dlg(4, c.at[0], until, "Cap", `{\\an7\\pos(${X0 + V.CAP_PAD},${Y.cap + V.CAP_PAD})\\fad(180,120)}${lines.join("\\N")}`);
-  });
+  // Altyazı yoxdur (sahib, 2026-12-06: «altyazı ümumiyyətlə olmasın»): hissələrin vaxtı (tl.chunks) yalnız səs üçündür.
   // Sonluq: vəd və abunə ipucu (video-xeber.cjs subOutro; videoda basılmayan düymə yoxdur), hava səhifəsinin ünvanı, kreditlər.
   V.subOutro(dlg, out, D, Y.outro, "hava", "Bütün şəhərlər: 8ulduz.az/bolme/hava");
   dlg(3, out, D, "Outro", `{\\pos(540,${Y.outro + 260})\\fad(300,0)\\fs34}${txt(`Hava: Open-Meteo.com (CC BY 4.0)${footage ? ` · Görüntü: ${clean(p.goruntuMenbe) || "Pixabay"}` : ""}`)}`);

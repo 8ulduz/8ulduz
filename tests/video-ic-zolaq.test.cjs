@@ -76,7 +76,7 @@ test("iç zolaq: montajda real görüntü kəsilir (crop), tam en kadrı onun ö
   const m = fc.match(/\[f0a\]scale=(\d+):(\d+):flags=bicubic\[f0o\];\[f0g\]\[f0o\]overlay=(\d+):(\d+)/);
   assert.ok(m, fc.slice(0, 500));
   const [kw, kh, , ky] = m.slice(1).map(Number);
-  assert.ok(kw >= 900 && ky + kh <= V.blok(p).fadeTop, `kadr ${kw}×${kh}, y ${ky}`);
+  assert.ok(kw >= 900 && ky + kh === Math.floor(V.blok(p).lineTop / 2) * 2, `kadr ${kw}×${kh}, y ${ky} — altı blokun yuxarısındadır (2026-12-06)`);
   // Sağ zolaqdakı loqo kəsilmiş kadrda yoxdur — delogo/yamaq qoyulmur.
   assert.doesNotMatch(fc, /delogo/);
   // İç zolaq yoxdursa süzgəc əvvəlki kimidir (crop yoxdur).

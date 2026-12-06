@@ -1450,6 +1450,9 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     // Hadisə təkrarı (hadiseTekrar; bütün yollar — xəbər, dünya, X, kanal, hesab): son 24 saatda gedən videonun hadisəsidirsə namizəd atılır.
     if (x && !usq) { const h = hadiseTekrar(x, args.state, args.now, env); if (h) usq = h; }
     if (x && !usq && dy) { const b = VB.blokSebebi(x, dy, args.now, { tr: Boolean(trk?.tr), iz: hadiseIzi(x) }); if (b) usq = b; }
+    // Başlıq 2 sətir (sahib, 2026-12-06; video-xeber.cjs BASLIQ): başlıq da, qısa başlıq da sığmırsa montaj videonu hazırlamaz — klipə
+    // baxmadan (Gemini sorğusu yoxdur) namizəd atılır, eyni dövrədə növbəti. Hava videosunun öz başlıq qaydası var.
+    if (x && !usq && x.tur !== "hava") { const b = VX.basliqXeta(x); if (b) usq = b; }
     if (!x || (!(trk?.redd || usq) && (!file || !fs.existsSync(file)))) return x;
     const olcu = trk?.redd || usq ? null : olcuFn(file);
     let redd = trk?.redd || usq || (olcu && olcu.dur < KLIP_MIN_S ? `klip ${Math.round(olcu.dur * 10) / 10} s — videonun ən azı ${VX.MIN_S} s-i olmalıdır, klip təkrarlanmır` : "");

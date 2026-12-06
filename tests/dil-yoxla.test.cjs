@@ -220,7 +220,8 @@ test("dil qapısı: every text path asks it, and a refused text goes back to Gem
   assert.equal(VS.qisaDilli("Çatalcada dere daşıb", S, { VIDEO_DIL_QAPI: "0" }), "Çatalcada dere daşıb");
   for (const ad of ["video-ssenari.cjs", "video-kanal.cjs", "video-hesab.cjs"]) {
     const src = read(".github/scripts/" + ad);
-    assert.ok(/qisa = (?:VS\.)?qisaDilli\(/.test(src) && !/qisa = (?:VS\.)?qisaBasliq\(/.test(src), ad + ": qısa başlıq dil qapısından keçmir");
+    // qisaSigan (sahib, 2026-12-06: 2 sətir) qisaDilli-dən keçir, sığmayanı bir dəfə yenidən istəyir.
+    assert.ok(/qisa = (?:await )?(?:VS\.)?(?:qisaDilli|qisaSigan)\(/.test(src) && !/qisa = (?:VS\.)?qisaBasliq\(/.test(src), ad + ": qısa başlıq dil qapısından keçmir");
   }
   // 6c) Canlıda tutulan yazı səhvləri (2026-11-29, işlər 46277527771 və 46283197337): tək naməlum söz saxlamır, amma Gemini-yə qayıdır.
   for (const w of ["şoses", "qarşılaşlaşıb"]) {

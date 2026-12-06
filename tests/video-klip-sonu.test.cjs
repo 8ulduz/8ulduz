@@ -11,7 +11,7 @@ const V = require("../.github/scripts/video-xeber.cjs");
 const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "video-xeber.json"), "utf8"));
 const read = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 const F1 = {
-  id: "94055162c58723a1", title: "Formula 1 Katar Qran Prisində Lyuis Hemilton və Şarl Lekler arasında gərgin anlar",
+  id: "94055162c58723a1", title: "Formula 1 Katar Qran Prisində Lyuis Hemilton və Şarl Lekler arasında gərgin anlar", qisa: "Katarda Hemilton və Lekler mübarizəsi",   // qisa: 2 sətirlik ekran başlığı (2026-12-06)
   text: "Formula 1 Katar Qran Prisində Lyuis Hemilton və Şarl Lekler arasında gərgin anlar. Virtual təhlükəsizlik maşını rejiminin bərpasından sonra Şarl Lekler Lyuis Hemiltonu üstələyib. Lyuis Hemilton sükanın rejimini dəyişərkən rəqibi fürsətdən istifadə edərək irəli keçib.",
   tur: "x", kind: "x", source: "X", publishedAt: "2026-11-30T10:40:00Z",
 };
