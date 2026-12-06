@@ -20,7 +20,7 @@ const PUA_SIL = [{ x0: 0.897, y0: 0.075, x1: 0.947, y1: 0.155, tip: "loqo", here
 
 const KESIM = /\[0:v\][^;]*crop=1080:1920:\d+:0/;
 const fc = a => a[a.indexOf("-filter_complex") + 1];
-const BLOK_UST = V.blok(V.prepare(require("./fixtures/video-xeber.json"), { footage: true })).fadeTop;
+const BLOK = V.blok(V.prepare(require("./fixtures/video-xeber.json"), { footage: true })), BLOK_UST = BLOK.fadeTop;
 // Tam en kadrının (1920×1080 → 1080×608) altı blokun yuxarı sərhədinə dirənir; blokun yeri altyazının ölçüsündən asılıdır (sahib, 2026-12-06:
 // altyazı 42 → 84 — blok ~100 px hündür, kadr 496-dan 397-yə qalxdı), ona görə rəqəm blokdan hesablanır.
 const TAM_EN = new RegExp(String.raw`split=2\[f0a\]\[f0b\];\[f0b\]scale=1080:1920:force_original_aspect_ratio=increase:flags=bicubic,crop=1080:1920,boxblur=30:3,eq=brightness=-0\.08\[f0g\];\[f0a\]scale=1080:608:flags=bicubic\[f0o\];\[f0g\]\[f0o\]overlay=0:${BLOK_UST - 608}(?![0-9])`);
@@ -135,12 +135,15 @@ for (const h of HALLAR) {
           assert.match(k.filtr, /^split=2\[f\d+a\]\[f\d+b\]$/, `${w}×${hh} kadr ${k.i}: tam en`);
           assert.ok(f.includes(`[f${k.i}b]scale=1080:1920:force_original_aspect_ratio=increase:flags=bicubic,crop=1080:1920,boxblur=30:3`), `${w}×${hh} kadr ${k.i}: bulanıq fon`);
           // Tam en kadrı bizim blokla kəsişmir (koordinator, 2026-12-02; Bahar önizləməsi iş 46864691637 — kadr ortada idi, blok aşağı
-          // üçdə birini örtdü): kadrın altı blokun yuxarı sərhədinə (blok().fadeTop) dirənir.
+          // üçdə birini örtdü): enə sığan kadrın altı blokun yuxarı sərhədinə (blok().fadeTop) dirənir. Hündür kadr (kvadrat, 4:5, 3:4) yazısız
+          // keçid zonasına düşür, yazının və xəttin başlanğıcından (blok().lineTop) aşağı düşmür (sahib, 2026-12-06: «bəzi videolar çox kiçik
+          // olur. belə olmasın» — altyazı 84 olanda kadr fadeTop-a qədər kiçilirdi).
           const yer = f.match(new RegExp(`\\[f${k.i}a\\]scale=(\\d+):(\\d+):flags=bicubic\\[f${k.i}o\\];\\[f${k.i}g\\]\\[f${k.i}o\\]overlay=(\\d+):(\\d+)`));
           assert.ok(yer, `${w}×${hh} kadr ${k.i}: tam en kadrının yeri oxunmadı`);
           const [kw, kh, kx, ky] = yer.slice(1).map(Number);
-          assert.ok(ky + kh <= BLOK_UST, `${w}×${hh} kadr ${k.i}: kadr ${ky}–${ky + kh} blokla (${BLOK_UST}-dən) kəsişir`);
-          assert.equal(ky + kh, BLOK_UST, `${w}×${hh} kadr ${k.i}: kadrın altı blokun sərhədinə dirənir`);
+          const fh = Math.round(1080 * hh / w / 2) * 2, alt = fh <= BLOK_UST ? BLOK_UST : Math.min(fh, BLOK.lineTop);
+          assert.ok(ky >= 0 && ky + kh <= BLOK.lineTop, `${w}×${hh} kadr ${k.i}: kadr ${ky}–${ky + kh} blokun yazısı ilə (${BLOK.lineTop}-dən) kəsişir`);
+          assert.equal(ky + kh, alt, `${w}×${hh} kadr ${k.i}: kadrın altı blokun sərhədinə dirənir`);
           // Kadr bütövdür (nisbəti mənbəninkidir — heç nə kəsilmir), enə sığır, üfüqi ortadadır (4:5, 3:4 — kiçildilir; iş 46874390825).
           assert.ok(Math.abs(kw / kh - w / hh) < 0.01, `${w}×${hh} kadr ${k.i}: nisbət ${kw}×${kh} — kadr kəsilib`);
           assert.ok(kx + kw <= 1080 && Math.abs(kx - (1080 - kw - kx)) <= 1, `${w}×${hh} kadr ${k.i}: üfüqi yer ${kx}, en ${kw}`);

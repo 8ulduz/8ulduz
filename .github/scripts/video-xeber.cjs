@@ -968,12 +968,18 @@ const uzSigir = (c, uzler, o = {}) => { if (o.plan > 0 || !fitsWide(c) || !Array
 // tündləşmənin başlanğıcı) dirənir, yuxarıda qalan yer bulanıq fondur. Kadr blokun üstünə sığmırsa (çox hündür) və ya blok yoxdursa — ortada.
 // Kadr enində blokun üstünə sığmırsa (4:5, 3:4 — hündürlüyü blokUst-dən çoxdur) blokun üstündəki yerə kiçildilir: hündürlüyü blokUst,
 // eni nisbətlə, üfüqi ortada; yanları bulanıq fondur — kadr kəsilmir və blokun altında qalmır.
+// Hündür kadr keçidin zonasına da düşür (koordinator, 2026-12-06; sahib: «bəzi videolar çox kiçik olur. belə olmasın» və «şriftləri 2 dəfə
+// böyüt» — altyazı 42 → 84 olanda blok 99 px qalxdı və 4:5 kadr (iş 47625145566, Məhəmmədi, mənbə 720×900) 831-dən 752 px enə kiçildi):
+// c.kadrAlt — blok().lineTop, blokun xəttinin və loqonun başlanğıcı. fadeTop–lineTop arasında yazı yoxdur, yalnız tündləşmə var — kadrın
+// altı ona qarışır, yazının altında qalmır. Üfüqi kadr (blokUst-ə sığan) əvvəlki kimi tündləşmədən yuxarıda qalır.
 function tamEnXerite(c) {
   const fh = Math.round(W * c.h / c.w / 2) * 2;
   if (c.blokUst > 0 && fh > c.blokUst) {
-    // Cüt ölçü aşağı yuvarlanır (koordinator, 2026-12-06): blokUst tək olanda (1005) yuxarı yuvarlaq kadrı blokun 1 px içinə salırdı (overlay y −1).
-    const sy = Math.floor(c.blokUst / 2) * 2, sx = Math.min(W, Math.round(sy * c.w / c.h / 2) * 2);
-    return { sx, sy, ox: -Math.round((W - sx) / 2), oy: -(c.blokUst - sy) };
+    const alt = Math.max(c.blokUst, c.kadrAlt > 0 ? c.kadrAlt : 0);
+    if (fh <= alt) return { sx: W, sy: fh, ox: 0, oy: 0 };   // tam en sığır: yuxarıdan başlayır, altı keçidin zonasındadır
+    // Cüt ölçü aşağı yuvarlanır (koordinator, 2026-12-06): sərhəd tək olanda (1005) yuxarı yuvarlaq kadrı blokun 1 px içinə salırdı (overlay y −1).
+    const sy = Math.floor(alt / 2) * 2, sx = Math.min(W, Math.round(sy * c.w / c.h / 2) * 2);
+    return { sx, sy, ox: -Math.round((W - sx) / 2), oy: -(alt - sy) };
   }
   const ust = c.blokUst > 0 ? c.blokUst - fh : Math.round((H - fh) / 2);
   return { sx: W, sy: fh, ox: 0, oy: -ust };
@@ -1025,7 +1031,7 @@ function clipFilter(c, i) {
 // zonasındakı zolaq), qalanına delogo + bulanıq yamaq, zolaq çıxmasa panel. ffmpegArgs və montajdan əvvəlki yoxlama eyni planı işlədir.
 function ortukKlip(c, ortuk, p) {
   const VO = require("./video-ortuk.cjs"), blokUst = p ? blok(p).fadeTop : H;
-  if (c.tamEn && p && !(c.blokUst > 0)) c = { ...c, blokUst };   // tam en kadrı blokun üstündə (tamEnXerite)
+  if (c.tamEn && p && !(c.blokUst > 0)) c = { ...c, blokUst, kadrAlt: blok(p).lineTop };   // tam en kadrı blokun üstündə (tamEnXerite)
   const wide = fitsWide(c);
   // Örtükdən yayınan kəsim yeri (kesmeYeri) üzü kəsirsə üzə görə yer qalır (uzKesim); tam en kadrında yer yoxdur.
   let cx = c.cx;
@@ -1064,7 +1070,7 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
   const planOf = c => ({ plan: uz && c.file === uz.file ? uz.plan || 0 : 0 });
   const silOf = c => (temiz && c.file === ortuk.file ? icQutular(ortuk.sil, c.ic) : []);
   const plan = shotPlan(clips, tl).map(c => (focus && uzSigir(c, uzOf(c), planOf(c)) ? { ...c, cx: focus(c) } : c)).map(c => cerceve(c, uzOf(c), planOf(c)))
-    .map(c => (c.tamEn && p ? { ...c, blokUst: blok(p).fadeTop } : c))
+    .map(c => (c.tamEn && p ? { ...c, blokUst: blok(p).fadeTop, kadrAlt: blok(p).lineTop } : c))
     .map(c => (!silOf(c).length || !(c.w > 0 && c.h > 0) ? c : ortukKlip(c, { ...ortuk, sil: silOf(c) }, p)));
   const args = ["-hide_banner", "-loglevel", "error", "-y"];
   let bg;

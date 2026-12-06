@@ -47,6 +47,28 @@ test("tam en kadrı blokun üstündədir: blokun sərhədi tək ədəd olanda (1
   assert.equal(-m.oy + m.sy, 1005);
 });
 
+// Nümunə işi 47625145566 (Məhəmmədi, mənbə 720×900, tam en): altyazı 84 olanda blok 99 px qalxdı və kadr 752×940 oldu — yazıdan əvvəlkindən
+// (831×1039) kiçik. Sahib həm yazının, həm videonun böyük olmasını istəyir: hündür kadr keçidin yazısız zonasına (lineTop-a qədər) düşür.
+test("yazı böyüyəndə video kiçilmir: 4:5 kadr ≥ 831 px en (altyazı 42 olanda), kvadrat ≥ 1040; kadr yazının altına düşmür; üfüqi kadr yerindədir", () => {
+  const p = V.prepare({ ...fixture, title: "Məhəmmədi kəndində yolları və əraziləri su basıb", qisa: "" }, { footage: true }), b = V.blok(p), tl = V.timeline(p, null);
+  const kadr = (w, h) => {
+    const a = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "L.png", out: "o.mp4", clips: [{ file: "k.mp4", w, h, dur: 18 }], p });
+    const m = a[a.indexOf("-filter_complex") + 1].match(/\[f0a\]scale=(\d+):(\d+):flags=bicubic\[f0o\];\[f0g\]\[f0o\]overlay=(\d+):(\d+)/);
+    assert.ok(m, `${w}×${h}: tam en kadrı yoxdur`);
+    const [kw, kh, kx, ky] = m.slice(1).map(Number);
+    return { kw, kh, kx, ky };
+  };
+  for (const [w, h, min] of [[720, 900, 831], [480, 600, 831], [540, 540, 1040], [600, 800, 780]]) {
+    const k = kadr(w, h);
+    assert.ok(k.kw >= min, `${w}×${h}: kadr ${k.kw}×${k.kh} (en ≥ ${min} olmalıdır)`);
+    assert.ok(k.ky >= 0 && k.ky + k.kh <= b.lineTop && k.ky + k.kh <= b.logoY, `${w}×${h}: kadrın altı ${k.ky + k.kh}, blokun xətti ${b.lineTop}`);
+    assert.ok(k.kw % 2 === 0 && k.kh % 2 === 0 && Math.abs(k.kw / k.kh - w / h) < 0.01, `${w}×${h}: nisbət saxlanır (${k.kw}×${k.kh})`);
+  }
+  // Üfüqi kadr (16:9) tündləşmədən yuxarıda qalır — altı fadeTop-a dirənir (Bahar Muradova qaydası, 2026-12-02).
+  const u = kadr(1920, 1080);
+  assert.deepEqual([u.kw, u.kh, u.ky + u.kh], [1080, 608, b.fadeTop]);
+});
+
 test("Çekmeköy: qısa başlıqla başlıq iri ölçüdədir (≥ 96); qısa başlıq olmasa uzun başlıq kiçilir — buna görə dünya və X sorğusu onu yazır", () => {
   const qisasiz = V.prepare({ ...fixture, title: CEK, qisa: "" }, { footage: true });
   const qisali = V.prepare({ ...fixture, title: CEK, qisa: CEK_QISA }, { footage: true });
