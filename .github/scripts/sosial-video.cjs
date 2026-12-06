@@ -1765,6 +1765,9 @@ const xeberOxu = dir => { try { return JSON.parse(fs.readFileSync(path.join(dir,
 // (tekrar: { nets, pt, cehd }; ən çox 2 dəfə — koordinator, 2026-12-03). Təkrarda eyni video iki dəfə getmir: vəziyyətdə şəbəkənin yazısı varsa (state[şəbəkə][id]) ötürülür,
 // platformanın öz siyahısı (platformaTekrar) yükləmədən və dərcdən əvvəl yoxlanır — ilk cəhd əslində dərc olunubsa, orada görünür.
 async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: f = globalThis.fetch, log = console.log, blokOxu = VB.oxu, tekrar: tc = null }) {
+  // İşin saatı: now + keçən vaxt (canlıda now ≈ Date.now(), deməli real saat; testdə verilən now — 2026-12-06: hava-tekrar testi real
+  // saatı oxuyan dərcdən əvvəlki yoxlama ucbatından 03.12 16:47 UTC-dən sonra düşürdü).
+  const t0 = Date.now(), saat = () => now + (Date.now() - t0);
   const x = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
   let meta = {};
   try { meta = JSON.parse(fs.readFileSync(path.join(dir, "video.json"), "utf8")); } catch {}
@@ -1794,7 +1797,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
       // Platformanın öz siyahısı (vəziyyətdən asılı deyil; 2026-12-02): yükləmədən əvvəl və dərcdən dərhal əvvəl.
       const tekrar = async () => {
         if (env.VIDEO_PLATFORMA_YOXLA === "0" || typeof net.sonlar !== "function") return "";
-        try { return platformaTekrar(x, await net.sonlar(f), Date.now(), env); }
+        try { return platformaTekrar(x, await net.sonlar(f), saat(), env); }
         catch (e) { log(`::warning::${net.name}: öz son postları oxunmadı (${hide(e).slice(0, 160)}) — platforma yoxlaması bu dəfə yoxdur`); return ""; }
       };
       const tk = await tekrar();
