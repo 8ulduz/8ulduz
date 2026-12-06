@@ -1,0 +1,43 @@
+# MÜVƏQQƏTİ — rəqibin video uzunluğu (sahib, 2026-12-06: «Baku WS də necədir araşdır de sonra qərar»). Birləşdirilmir; heç nə
+# paylaşmır, heç nə yazmır. Instagram Business Discovery ilə @baku.ws_official-ın son ~150 mediası, videoların müddəti (ffprobe).
+name: Rəqibin video uzunluğu (müvəqqəti)
+on:
+  pull_request:
+    paths:
+      - .github/reqib-uzunluq/**
+      - .github/workflows/reqib-uzunluq.yml
+permissions:
+  contents: read
+concurrency:
+  group: reqib-uzunluq-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  olc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: ffmpeg
+        run: command -v ffprobe >/dev/null || { sudo apt-get update -qq; sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
+      - name: Ölç
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
+        run: node .github/reqib-uzunluq/olc.cjs | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        if: always()
+        with:
+          name: reqib-uzunluq
+          path: |
+            olcu.json
+            kadr/
+          if-no-files-found: ignore
+          retention-days: 7
