@@ -1,0 +1,51 @@
+# MÜVƏQQƏTİ — Gemma görmə ölçüsü (koordinator, 2026-12-06). Birləşmədən əvvəl silinir; canlıda heç nə dəyişmir, heç nə paylaşılmır.
+# Son 3 günün video artefaktları (hazır video.mp4) üzərində şəkilli qapılar Gemma ilə: yad örtük (istehsalın son qapısı) və kadr
+# yoxlaması (qan/meyit). İstinad: yad örtük — istehsalın öz Gemini hökmü, kadr — lite (açar 2, ən çox 25 şəkilli sorğu — kodda sərt hədd).
+name: Gemma görmə ölçüsü (müvəqqəti)
+on:
+  pull_request:
+    paths:
+      - .github/gemma-gorme/**
+      - .github/workflows/gemma-gorme.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gemma-gorme-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  olc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: ffmpeg
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
+      - name: Artefaktlar (video-xeber)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p art
+          while read -r run _; do
+            [ -n "$run" ] || continue
+            gh run download "$run" -R "${{ github.repository }}" -n video-xeber -D "art/$run" >/dev/null 2>&1 || echo "::warning::$run: artefakt yoxdur"
+          done < .github/gemma-gorme/isler.txt
+          ls art | wc -l
+      - name: Ölç
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_2 }}   # koordinator: istehsalın açar 1 kvotasına toxunulmur
+          GG_HEDD: 25
+        run: node .github/gemma-gorme/olc.cjs art .github/gemma-gorme/isler.txt | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        if: always()
+        with:
+          name: gemma-gorme
+          path: olcu.json
+          if-no-files-found: ignore
+          retention-days: 7
