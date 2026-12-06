@@ -1,6 +1,6 @@
 {
  "v": 1,
- "yenilendi": 1796567134,
+ "yenilendi": 1796570930,
  "qv": 2,
  "bloklar": [
   {
@@ -65,6 +65,106 @@
     "https://www.facebook.com/reel/4501090440131995/"
    ],
    "t": 1796567134
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122116609773542134:1470250006171917_122116619115542134",
+   "tip": "iz",
+   "bitir": 1796587885,
+   "iz": {
+    "ad": [
+     "astar",
+     "maşxa",
+     "ilqar",
+     "həsən"
+    ],
+    "b": [
+     "astar"
+    ],
+    "z": [
+     [
+      "ilqar",
+      "həsən"
+     ]
+    ]
+   },
+   "sebeb": "facebook: eyni hadisə 48 dəqiqə arayla (ortaq adlar: astar, maşxa); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.facebook.com/122115190077542134/posts/122116609773542134",
+    "https://www.facebook.com/122115190077542134/posts/122116619115542134"
+   ],
+   "t": 1796570930
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122116811613542134:1470250006171917_122116819437542134",
+   "tip": "iz",
+   "bitir": 1796643672,
+   "iz": {
+    "ad": [
+     "astar",
+     "şiyək",
+     "chevr",
+     "hüsey"
+    ],
+    "b": [
+     "astar"
+    ],
+    "z": []
+   },
+   "sebeb": "facebook: eyni hadisə 28 dəqiqə arayla (ortaq adlar: astar, şiyək); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.facebook.com/122115190077542134/posts/122116811613542134",
+    "https://www.facebook.com/122115190077542134/posts/122116819437542134"
+   ],
+   "t": 1796570930
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122116858839542134:1470250006171917_122116864395542134",
+   "tip": "iz",
+   "bitir": 1796654129,
+   "iz": {
+    "ad": [
+     "masal",
+     "kosag"
+    ],
+    "b": [
+     "masal"
+    ],
+    "z": []
+   },
+   "sebeb": "facebook: eyni hadisə 21 dəqiqə arayla (ortaq adlar: masal, kosag); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.facebook.com/122115190077542134/posts/122116858839542134",
+    "https://www.facebook.com/122115190077542134/posts/122116864395542134"
+   ],
+   "t": 1796570930
+  },
+  {
+   "acar": "iz:facebook:1891565875536604:1470250006171917_122116864395542134",
+   "tip": "iz",
+   "bitir": 1796654129,
+   "iz": {
+    "ad": [
+     "masal",
+     "kosag",
+     "yanğı",
+     "mühaf"
+    ],
+    "b": [
+     "masal"
+    ],
+    "z": [
+     [
+      "yanğı",
+      "mühaf"
+     ]
+    ]
+   },
+   "sebeb": "facebook: eyni hadisə 19 dəqiqə arayla (ortaq adlar: masal, kosag); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.facebook.com/reel/1891565875536604/",
+    "https://www.facebook.com/122115190077542134/posts/122116864395542134"
+   ],
+   "t": 1796570930
   }
  ],
  "gorulen": {
@@ -74,6 +174,10 @@
   "tezlik:instagram:18136661221774185": 1796473660,
   "basliq:facebook:1470250006171917_122116521819542134:1470250006171917_122116535289542134": 1796478155,
   "iz:facebook:1170191322176049:1470250006171917_122116792587542134": 1796551544,
-  "iz:facebook:1891565875536604:4501090440131995": 1796567134
+  "iz:facebook:1891565875536604:4501090440131995": 1796567134,
+  "iz:facebook:1470250006171917_122116609773542134:1470250006171917_122116619115542134": 1796570930,
+  "iz:facebook:1470250006171917_122116811613542134:1470250006171917_122116819437542134": 1796570930,
+  "iz:facebook:1470250006171917_122116858839542134:1470250006171917_122116864395542134": 1796570930,
+  "iz:facebook:1891565875536604:1470250006171917_122116864395542134": 1796570930
  }
 }
