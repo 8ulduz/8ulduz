@@ -166,6 +166,21 @@ Sahibin qaydası: «Heç bir video yarımçıq kəsilməsin. qayda budur. 3 dəq
 - **Vaxt.** Montaj və yazı uzanır (180 s-lik klip). Yazının keşi: eyni fayl (sha1 + model + saniyə) təkrar yazılmır — `video-yazi.cjs` `yazBir`, `YAZI_KES_FAYL` = `.sosial-video/yazi-kes.json` (yalnız canlı iş; 400 element, 48 saat). Ölçü (24 saat): kiçik yazı 2039 dəfə, median 6,7 s.
 - **Əvvəlki ölçü** (iş 47622471307, 24 saat, 31 video): X kliplərinin 6-sı 65–135 s idi və 55 s-ə kəsilirdi, sonundan 32–76 s atılırdı. Putin klipi 93 s idi, 32 s göstərilmişdi. Montaj («Video hazırla») median 115 s, ən çox 248 s.
 
+## Real klip ən az 20 s; idmanda istiqamət yalnız paylaşımdan (sahib, 2026-12-06)
+
+Sahib: «Mançestr videosunun adı səhvdir. sürətli qatar videosu çox qısadır.» Reqressiya testi: `tests/basliq-qisa.test.cjs`.
+
+- **Real klip ≥ 20 s** (`video-menbe.cjs` `REAL_MIN_S`, `realMinS`). X, dünya və hesab klipi 20 s-dən qısadırsa namizəd ötürülür. Klip uzadılmır, qısa kliplər birləşdirilmir. Qapılar:
+  - X yolu: erkən rədd (`erkenRedd` `minReal`), mətn yazılmadan;
+  - dünya yolu: yükləmədən sonra, tərcümədən əvvəl;
+  - hesab: siyahıda (`suz`) və ffprobe-dan sonra;
+  - montajın son qapısı: `video-xeber.cjs` `qapiXeta`.
+  Azad olanlar: qaynar xəbər, Azərbaycan hadisəsi (xəbər yolu, kanal, istiqamət `yerli_*`), sahibin növbəsi və əl ilə seçim. Hesab növündə `sahib` yalnız sıradır və azad etmir. Səbəb: iş 47634037513, @Rainmaker1973 — real klip 10,9 s, video 14,3 s. Ölçü (12-02 03:11 — 12-06 11:19, 161 paylaşılmış video; runs API 1000 iş həddi ilə ~4,3 gün): X 12/38, hesab 3/10, dünya ~2/8 — cəmi ~17/56 (~30%) 20 s-dən qısa idi.
+- **İdmanda komanda istiqaməti** (`video-dunya.cjs` `istiqametYox`). Kimin xeyrinə və ya kimin qapısına qol vurulduğu yalnız paylaşımın mətnindən götürülür. Mətndə komanda adı, @hesab və ya emoji varsa qol həmin komandanın xeyrinədir («X üçün»). «X qapısına» yalnız mətn bunu açıq deyirsə yazılır (against, qarşı …). Yoxlananlar: X yazıçısının izahı, Gemini-nin başlığı (`basliqYoxOf`), məna yoxlamasından sonrakı son başlıq. Səbəb: iş 47632016600 — paylaşım «The Cunha slip ⚽️ 🔴 @ManUtd», başlıq isə «Kunya sürüşərək Mançester Yunayted qapısına qol vurub» idi.
+- **Məna yoxlaması paylaşımın mətnini görür** (`video-yazi.cjs` `PAYLASIM_MENA`, `PAYLASIM_YENIDEN`). Əvvəl ikinci yoxlama yenidən tərcüməni yalnız Whisper-in orijinalı ilə tutuşdururdu. Orijinalda «Daesh» olduğuna görə «… indi isə Daeş və Kunya mübarizə aparır!» sətri keçdi. İndi kontekstə yad ad orijinalın səhvi sayılır və tərcüməyə daşınmır.
+- **Kontekstə yad ad** (`tercumeYoxla` `kontekst`, `kontekstYad`). Terror təşkilatının adı (Daeş, İŞİD, Əl-Qaidə …) mövzu terror və ya müharibə deyilsə sətrin sərt rəddidir. Video getmir. Kontekst paylaşımın mətni və izahdır (X), hesab və kanalda isə mətndir.
+- **İdman klipində naməlum adlar** (`adSayRedd`, `ADLAR_MAX` = 2). Dil qapısının «lüğətdə və mənbədə olmayan ad» şübhəlisi 2-dən çoxdursa həmin sətirlər birinci məna yoxlamasında rədd sayılır. Sonra onlar turbo ilə yenidən dinlənir (#690) və yenidən tərcümə olunur. Son sözü ikinci yoxlama paylaşımın mətni ilə deyir. Keçməsə video getmir.
+
 ## Video mövzuları (sahibin qərarı, 2026-11-26)
 
 > YouTube-da əlavə süzgəc var (2026-11-29, [youtube.md](youtube.md) «9a»). Ora maraqlı fakt, valyuta, bazar və icmal videosu getmir; 2026-11-30-dan dünya, X, kanal və hesab gedir, kanalın həddi içində sıra ilə ([youtube.md](youtube.md) «9b»). Seçim videonun özünə toxunmur: TikTok, Instagram və saytın seçimi aşağıdakı kimidir.
@@ -539,7 +554,7 @@ Sahib: «Material çatmır — bu sözə gülməyim tutur. təkcə mən 10-larla
 - **Gemini** mətni danışığın yazısı + paylaşımın izahından yazır (3–5 cümlə, 27.11 qaydası). Yazı avtomatikdir: yalnız aydın anlaşılan fikir götürülür. Rəqəm yalnız mənbədə rəqəmlə yazılıbsa rəqəmlə yazılır — `checkText` hər rəqəmi mənbədə axtarır (dəyişməyib).
 - **Kiril:** azərbaycanca mətndə kiril qalıbsa mətn bir dəfə düzəlişə qayıdır (`yadDuzelt`); düzəlişdən sonra da qalırsa video olmur. Mənbənin rusca olması rədd səbəbi deyil.
 - **Arxiv:** hesabın son 25 mediası; orada namizəd qalmayıbsa bir səhifə dərinə (`state.hc` — kursor; boş çıxan səhifədən sonra irəliləyir). Telegram: `t.me/s/<kanal>?before=<nömrə>`. Yaş həddi yoxdur. Sıra baxışa görədir (son 7 gün 1,5 qat), hesablar növbə ilə; son videosu gedən hesab axıra keçir (`state.hs`).
-- **Müddət:** 8–180 s (ffprobe; 8 saniyədən qısa klip təkrarlanmır — montaj qaydası).
+- **Müddət:** 20–180 s (ffprobe). 2026-12-06-dan real klip ən az 20 s-dir («Real klip ən az 20 s» bölməsi); 8 s montaj qaydası ayrıca qalır.
 - **Danışıq yoxdur və izah qısadır** → video əvvəlki kimi götürülmür («kadr təsviri şərh sayılmır», 27.11). Yazı alınmayıbsa (Whisper qurulmadı) namizəd itmir, növbəti dövrəyə qalır.
 
 **Klipi dalbadal rədd olunan hesab** (önizləmə, iş 46295070697). stellan.lab-ın üç animasiyası dalbadal seçildi və üçü də yad örtükdən rədd olundu: rus yazısı altyazı deyil, kadrın özündədir («1 СЕКУНДА 0,8 с», «мотор отдельно от колёс»), təmizlənmir. Pəncərə boş qaldı. İndi:

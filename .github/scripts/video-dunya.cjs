@@ -325,6 +325,9 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     log(`dünya videosu: fayl alınmadı (${err}) — ${c.a.source}: ${u}`);
   }
   if (err) { (state.skip ||= {})[c.a.id] = t; return null; }
+  // Real klip ən az 20 s (sahib, 2026-12-06; video-menbe.cjs REAL_MIN_S): qısa dünya klipi yazı və tərcümədən əvvəl ötürülür.
+  const qisa = (deps.erkenRedd || M.erkenRedd)(path.join(dir, M.FAYL), { env, deps, minReal: M.REAL_MIN_S });
+  if (qisa) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); (state.skip ||= {})[c.a.id] = t; log(`dünya videosu: ötürülür (${qisa}) — ${c.a.source}: ${c.a.title}`); return null; }
   // Tam tərcümə (sahib, 2026-12-01: «Axıra qədər bütün tərcümə verilməlidir»). Dünya videosunun mətni fayl yüklənməmişdən yazılır
   // (Gemini ~10 namizəd arasından seçir), ona görə xarici danışığın hissələri yükləmədən sonra AYRICA mətn sorğusunda tərcümə olunur
   // (dunyaTercume; şəkilsiz). Kadr yoxlamasına qoşulmur: o, bağlı qapıdır və hökmü ölçülüb (audit-sosial, #500) — uzun tərcümə tapşırığı
@@ -509,8 +512,21 @@ const cumleler = t => String(t ?? "").replace(/\s+/g, " ").trim().split(/(?<=[.!
 // Cümlə sayının yenidən sorğusu (xMetn; koordinator, 2026-12-02): eyni faktlar, dəqiq N cümlə, birinci cümlə dəyişmir.
 // Başlığın yoxlaması (qısa başlıq, ayrıca sorğunun başlığı, tərcümə redaktorunun yeni başlığı): uzunluq, saytın qaydası, qan sözü, dil qapısı.
 // a0 — xəbərin sahələri (saytın qaydası üçün), menbe — dil qapısının xarici mətni (paylaşım + danışıq).
-const basliqYoxOf = ({ policy = () => "", a0 = {}, kenar = null, menbe = "", env = process.env }) => b => {
+// İdmanda komanda istiqaməti (sahib, 2026-12-06: «Mançestr videosunun adı səhvdir»; iş 47632016600 — paylaşım «The Cunha slip ⚽️ 🔴
+// @ManUtd», Kunya Mançester Yunaytedin oyunçusudur, başlıq «Kunya sürüşərək Mançester Yunayted qapısına qol vurub» — mənası tərsinə):
+// kimin xeyrinə / kimin qapısına yalnız paylaşımın mətnindən. Mətndə komanda adı, @hesab və ya emoji varsa qol həmin komandanın xeyrinədir
+// («X üçün»); «X qapısına» yalnız paylaşımın mətni bunu açıq deyirsə (against, qarşı, karşı …). Rəqib qapısı (adsız) qaydaya düşmür.
+const QAPISINA = /(\p{Lu}[\p{L}'’-]*(?:[ -]\p{Lu}[\p{L}'’-]*)*)(?:\s+komandasının)?\s+(?:qapısına|qapısını|qapısında)(?![\p{L}])/u;
+const QARSI = /(?<![\p{L}])(?:against|qarşı|karşı|contre|gegen|contra|против|vs\.?|v\.?)(?![\p{L}])/iu;
+const istiqametYox = (metn, esli) => {
+  const m = QAPISINA.exec(String(metn || ""));
+  if (!m || /^Rəqib/u.test(m[1]) || QARSI.test(String(esli || ""))) return "";
+  return `komanda istiqaməti paylaşımın mətnində yoxdur: «${m[0]}» yazılmır (idmanda kimin xeyrinə — yalnız paylaşımın mətnindən; mətn komandanı adlandırırsa qol onun xeyrinədir)`;
+};
+const basliqYoxOf = ({ policy = () => "", a0 = {}, kenar = null, menbe = "", env = process.env, paylasim = null }) => b => {
   if (b.length < 12 || b.length > X_BASLIQ_MAX) return `uzunluq ${b.length} (12–${X_BASLIQ_MAX})`;
+  const ist = paylasim == null ? "" : istiqametYox(b, paylasim);
+  if (ist) return ist;
   if (/…|\.\.\./.test(b)) return "kəsilmiş başlıq";
   if (policy({ ...a0, title: b, summary: b })) return "saytın qaydasından keçmir";
   if (kenar?.test(b)) return "qan və ya meyit sözü";
@@ -521,6 +537,23 @@ const basliqYoxOf = ({ policy = () => "", a0 = {}, kenar = null, menbe = "", env
 // izahın cümləsi X_BASLIQ_MAX-dan (100) uzun olan hər X videosu düşürdü (Ms. Rachel iki önizləmədə). Yalnız bir cümlə istənir (≤ X_QISA_HEDEF
 // 90 simvol); zəncir VS.gemini-dir (flash → lite → Gemma). Cavab adi başlıq yoxlamasından keçir (yoxla — basliqYoxOf); Gemma yazıbsa (#666)
 // əvvəl köçürmə ölçülür (VS.kocurme) və VIDEO_GEMMA_METN=0 qəbul etmir. Alınmasa video əvvəlki kimi getmir (başlıq kəsilmir).
+// İdman klipində naməlum adlar (koordinator, 2026-12-06; Mançester: «Daeş», «Miro», «Qonsalo Qedeş» — 8 ad «lüğətdə və mənbədə olmayan ad»
+// kimi yalnız qeyd edildi, video getdi): altyazılarda dil qapısının «ad» növlü şübhəlisi ADLAR_MAX-dan çoxdursa həmin sətirlər məna
+// yoxlamasının birinci keçidində rədd sayılır — turbo ilə yenidən dinlənir (#690), yenidən tərcümə olunur və ikinci məna yoxlaması
+// (paylaşımın mətni ilə) son sözü deyir. → Map(i → səbəb).
+const ADLAR_MAX = 2;
+function adSayRedd(cur, menbe, env = process.env) {
+  const setir = new Map(), hamisi = new Set();
+  for (const [i, s] of cur.entries()) {
+    const q = VS.dilQapi("", VS.dilLatin(String(s.az || "")), menbe, env);
+    const adlar = (q?.subheli || []).filter(x => x.nov === "ad").map(x => x.soz);
+    if (adlar.length) { setir.set(i, adlar); adlar.forEach(a => hamisi.add(a)); }
+  }
+  const out = new Map();
+  if (hamisi.size <= ADLAR_MAX) return out;
+  for (const [i, adlar] of setir) out.set(i, `lüğətdə və mənbədə olmayan ad: ${adlar.map(a => `«${a}»`).join(", ")} (idman klipində cəmi ${hamisi.size} belə ad, ən çox ${ADLAR_MAX}) — yenidən dinlənir`);
+  return out;
+}
 const X_QISA_HEDEF = 90;
 const X_QISA_PROMPT = `Aşağıdakı cümlə 8ulduz.az qısa videosunun başlığı olmalıdır, amma ${X_BASLIQ_MAX} simvoldan uzundur. Onun qısa variantını yaz:
 - tam xəbər cümləsi — kim nə edib, sonunda feil; ən çox {hedef} simvol; sonda nöqtə yoxdur;
@@ -588,6 +621,9 @@ ${VQ.GOSTERIS}
   (40–120 simvol, sonda nöqtə: adam nə deyib və ya nə edib — o); izah düzgündürsə "" yaz. Real adam haqqında mübahisəli iddia heç nə ilə
   təsdiqlənmirsə, adamın videoda NƏ DEDİYİNİ neytral, onun öz sözləri ilə yazan izah ver — video yalnız onun nə dediyi anlaşılmırsa
   getmir ({"elave": ""}).
+- İdmanda komanda istiqaməti (kimin xeyrinə qol vurulub, kimin qapısına) yalnız paylaşımın mətnindəndir: mətndə komanda adı, @hesab və ya
+  emoji varsa qol həmin komandanın xeyrinədir — «X üçün qol vurub» yaz. Paylaşımın mətni istiqaməti açıq demirsə «X qapısına» yazma. İzah
+  bunun əksini deyirsə, "basliq"-da düzgün izah ver.
 {izah_qayda}{gorunti_qayda}- Paylaşımda izahdan artıq ən az {elave_hedd} cümləyə yetən fakt yoxdursa, mətn reklam, çağırış, sual və ya mənası bilinməyən sözlərdirsə, hadisə
   yalnız ekran yazısı və ya teleyayımın bir anıdırsa, Azərbaycanda tanınmayan komanda, veriliş və ya adam adı izahsız qalırsa
   {"elave": ""} qaytar.
@@ -710,7 +746,11 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   const kenar = D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null;
   const a0 = { id: c.id, kind: "x", category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` };
   // Başlığın yoxlaması (qısa başlıq və tərcümə redaktorunun yeni başlığı üçün): uzunluq, saytın qaydası, qan sözü, dil qapısı.
-  const basliqYox = basliqYoxOf({ policy, a0, kenar, menbe: [esli, yazi].filter(Boolean).join(" "), env });
+  const basliqYox = basliqYoxOf({ policy, a0, kenar, menbe: [esli, yazi].filter(Boolean).join(" "), env, paylasim: esli });
+  // İzahın (başlığın mənbəyi) istiqaməti (Mançester): X yazıçısının izahı «… Mançester Yunayted qapısına qol anı» idi, Gemini-nin «basliq»-ı
+  // onu təkrarladı. Düzgün izah gəlməyibsə video getmir — Gemini sorğusu artıq getmədən əvvəl yox, mətn yazılandan sonra, tərcümədən əvvəl.
+  const izahIst = istiqametYox(izah, esli);
+  if (izahIst) return { yox: `izah: ${izahIst}`, esli };
   // Başlıq kəsilmir (koordinator, 2026-12-02 — Ms. Rachel: «… adların ələ salınmasının və islamofobiyanın yolverilməz» — 100 simvolda
   // kəsilən cümlənin feili düşmüşdü): izahın cümləsi X_BASLIQ_MAX-dan uzundursa başlıq Gemini-nin «qisa_basliq»-ıdır (tam cümlə, feili
   // ilə); o yoxdursa və ya keçmirsə video getmir.
@@ -760,7 +800,7 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   let tercume = null;
   if (seqmentler.length) {
     const tYox = t => (D.re.yadHerf?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy({ ...a, summary: t }) ? "xarici mənbə qaydasından keçmir" : kenar?.test(t) ? "qan və ya meyit sözü" : "");
-    const trYoxla = (arr, sg = seqmentler, o = {}) => VY.tercumeYoxla(arr, sg, { qayda: t => tYox(VS.dilLatin(t)), ...o, dovre: t => VS.dilDovresi(d.title, VS.dilLatin(t), dilMenbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
+    const trYoxla = (arr, sg = seqmentler, o = {}) => VY.tercumeYoxla(arr, sg, { qayda: t => tYox(VS.dilLatin(t)), ...o, dovre: t => VS.dilDovresi(d.title, VS.dilLatin(t), dilMenbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }), kontekst: `${esli} ${izah}`,
       kecirmi: t => { const q = VS.dilQapi(d.title, VS.dilLatin(t), dilMenbe); return !q || (q.kecir === true && !q.xeta); } });
     let tr = await trYoxla(jj?.tercume), lugat = VY.adLugeti(jj?.adlar);
     // Say tutmur (2026-12-01, Ms. Rachel, iş 46660769576: 23 hissəyə 22 tərcümə): hissələr yerinə düşmür — tərcümə ayrıca sorğu ilə bir dəfə
@@ -774,11 +814,14 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
     if (tr.yox) return { yox: tr.yox, esli };
     // Tərcümənin mənası (video-yazi.cjs tercumeMena; koordinator, 2026-12-02): hər sətir və başlıq redaktor sorğusundan keçir, səhvi bir
     // dəfə yenidən tərcümə olunur, ikinci dəfə də keçməsə video getmir.
+    const idman = c.x?.m === "idman" || ["xarici_futbol", "yerli_idman"].includes(c.ist);
     const mn = await VY.tercumeMena(tr, seqmentler, { title: d.title, lugat, kod: yaziDil, env, fetch: f, log: s => log(`X videosu: ${s}`), gemini: VS.gemini, yoxla: trYoxla, basliqYoxla: basliqYox,
-      dinle: VY.dinleOf(fayl, { env, log: s => log(`X videosu: ${s}`), dil: yaziDil }) });
+      dinle: VY.dinleOf(fayl, { env, log: s => log(`X videosu: ${s}`), dil: yaziDil }), paylasim: esli, ...(idman ? { elavePis: cur => adSayRedd(cur, dilMenbe, env) } : {}) });
     if (mn.gec) return { gec: mn.gec, esli };
     if (mn.yox) return { yox: mn.yox, esli };
     if (mn.title && mn.title !== d.title) d = { ...d, title: mn.title };
+    const sonIst = istiqametYox(d.title, esli);
+    if (sonIst) return { yox: `başlıq: ${sonIst}`, esli };
     tercume = { dil: yaziDil || "", seqmentler: mn.seqmentler, ehate: mn.ehate };
   }
   // Başlıq həmişə qaytarılır: xHazirla-nın ehtiyatı (xBasliq(c.c)) uzun izahı kəsərdi.
@@ -1064,7 +1107,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
         if (err) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: fayl alınmadı (${err}) — @${x.a}`); continue; }
         endirildi = true;
       }
-      const erken = (deps.erkenRedd || M.erkenRedd)(yer, { env, deps });
+      const erken = (deps.erkenRedd || M.erkenRedd)(yer, { env, deps, minReal: sahib || yid || /^yerli/.test(c.ist || "") ? 0 : M.REAL_MIN_S });   // sahibin növbəsi, əl ilə seçim və Azərbaycan hadisəsi (yerli_*) azaddır
       if (erken) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: ötürülür (${erken}) — @${x.a}: ${xBasliq(c.c)}`); continue; }
       sorulan++;
       // Tam tərcümə: xarici danışığın hissələri (video-yazi.cjs); yazılmayıbsa montaj qrup 2-ni tərcüməsiz hazırlamır.
@@ -1111,5 +1154,5 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
   return null;
 }
 
-module.exports = { sahibUzunlar, xQisaBasliq, basliqYoxOf, X_QISA_HEDEF, X_QISA_PROMPT, FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
+module.exports = { istiqametYox, adSayRedd, ADLAR_MAX, sahibUzunlar, xQisaBasliq, basliqYoxOf, X_QISA_HEDEF, X_QISA_PROMPT, FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
   MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, SAHIB, SAHIB_CEHD, SAHIB_ARA_DEQ, SAHIB_GEC, SAHIB_GEDIR_DEQ, sahibOxu, sahibGiris, sahibNovbe, sahibRedd, sahibReels, paritet, oxunussuz, kadrCumleYoxla, elaveYer, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS, xIlkCumle, xKesilir, X_BASLIQ_MAX, xSayPromptOf, X_SAY_PROMPT };

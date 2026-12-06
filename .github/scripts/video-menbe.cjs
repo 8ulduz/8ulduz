@@ -283,11 +283,19 @@ function izRedd(file, { env = process.env, deps = {} } = {}) {
 // pulsuzdur (dHash, ffprobe) və montajdakı qaydanın eynisidir (sosial-video.cjs ortukluSec: KLIP_MIN_S, izTap) — qapı dəyişmir, yalnız
 // tez işə düşür. Qaytarır səbəb və ya "".
 const ERKEN_MIN_S = 8.3;   // sosial-video.cjs KLIP_MIN_S (VX.MIN_S + 0,3)
-function erkenRedd(file, { env = process.env, deps = {}, minS = ERKEN_MIN_S } = {}) {
+// Real klipin ən az uzunluğu (sahib, 2026-12-06: «sürətli qatar videosu çox qısadır» — iş 47634037513, @Rainmaker1973, klip 10,9 s, video
+// 14,3 s): X, dünya və hesab klipi ən az REAL_MIN_S. Qaynar xəbər və Azərbaycan hadisəsi (xəbər yolu, kanal) azaddır. Klip uzadılmır,
+// qısa kliplər birləşdirilmir — namizəd ötürülür. Ölçü (12-02…12-06, 161 paylaşılmış video): X 12/38, dünya 2/8, hesab 3/10 — < 20 s.
+const REAL_MIN_S = 20;
+// Azad: qaynar, sahibin seçimi (növbə — sahib; hesab növündə sahib yalnız hesabın sırasıdır, azad etmir), əl ilə seçim (elIle, qol: orijinal) və Azərbaycan hadisəsi (istiqamət yerli_*).
+const realMinS = a => (["x", "dunya", "hesab"].includes(a?.kind) && !a?.qaynar && !(a?.sahib && a?.kind !== "hesab") && !a?.elIle && a?.qol !== "orijinal" && !/^yerli/.test(String(a?.istiqamet || "")) ? REAL_MIN_S : 0);
+const qisaKlip = (dur, minReal) => `klip ${Math.round(dur * 10) / 10} s — X, dünya və hesab videosunun real klipi ən az ${minReal} s olmalıdır (sahib: «çox qısadır»; klip uzadılmır, qısa kliplər birləşdirilmir)`;
+function erkenRedd(file, { env = process.env, deps = {}, minS = ERKEN_MIN_S, minReal = 0 } = {}) {
   const iz = izRedd(file, { env, deps });
   if (iz) return iz;
   let dur = 0;
   try { dur = Number((deps.muddet || (f => execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], { encoding: "utf8", timeout: 30000 })))(file)) || 0; } catch { return ""; }
+  if (dur > 0 && minReal > 0 && dur < minReal) return `${qisaKlip(dur, minReal)} (mətn yazılmadı)`;
   return dur > 0 && dur < minS ? `klip ${Math.round(dur * 10) / 10} s — videonun ən azı ${Math.round(minS - 0.3)} s-i olmalıdır, klip təkrarlanmır (mətn yazılmadı)` : "";
 }
 async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, log = console.log, D = dil(), deps = {} } = {}) {
@@ -308,4 +316,4 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
   return { ok: true };
 }
 
-module.exports = { KADR_PENCERE_S, GEC_DEQ, gecYaz, kadrlar, kadrPencere, KADR_SAY, TAM_PENCERE_S, TAM_KADR_SAY, tamKlip, kadrSor, kadrYoxla, izRedd, erkenRedd, ERKEN_MIN_S, kadrVaxtlari, KADR_ILK_S, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };
+module.exports = { KADR_PENCERE_S, GEC_DEQ, gecYaz, kadrlar, kadrPencere, KADR_SAY, TAM_PENCERE_S, TAM_KADR_SAY, tamKlip, kadrSor, kadrYoxla, izRedd, erkenRedd, ERKEN_MIN_S, REAL_MIN_S, realMinS, qisaKlip, kadrVaxtlari, KADR_ILK_S, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };
