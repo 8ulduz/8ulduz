@@ -193,7 +193,8 @@ test("goruntu: negative stories get people-free fallback scenes; the prompt forb
 
 test("video: footage mode — clips fill 9:16 with the top clear; the lower block (Baku WS format, our colours: fade, logo and section chip, highlighted headline, captions, corner line that is also the progress bar, date and credit) inside the feed's 4:5 crop", () => {
   const p = V.prepare(fixture, { cats, footage: true }), t = V.timeline(p, null), b = V.blok(p);
-  assert.ok(p.footage && p.head.size >= 72 && p.head.size <= 112 && p.head.lines.length * p.head.size <= V.LF.headMaxH, "başlıq bloka sığır (2026-11-29: 2 dəfə böyük)");
+  // Başlıq ən çox 2 sətirdir, ölçüsü BASLIQ hədlərində (sahib, 2026-12-06: «başlığa 2 sətir (şrift ona uyğunlaşsın)»).
+  assert.ok(p.footage && p.head.size >= V.BASLIQ.min && p.head.size <= V.BASLIQ.max && p.head.lines.length <= 2, "başlıq bloka sığır");
   assert.ok(p.head.lines.every(l => V.textWidth(l, p.head.size, "black") <= V.FOOT_W), "başlıq blokun enindədir (sağda Reels düymələri)");
   assert.match(p.source, / · Görüntü: Pexels$/);
   const ev = V.ass(p, t).split("\n").filter(l => l.startsWith("Dialogue:"));
@@ -215,28 +216,25 @@ test("video: footage mode — clips fill 9:16 with the top clear; the lower bloc
   const span = fades.map(l => { const y = +l.match(/\\pos\(0,(\d+)\)/)[1], h = +l.match(/l 1080 0 1080 (\d+)/)[1]; return [y, y + h]; });
   const over = y => span.filter(([a, e]) => a <= y && y <= e).length;
   assert.ok(fades.length === V.LF.fadeLayers && fades[0].includes(`\\pos(0,${b.fadeTop})`), "keçid blokun üstündən başlayır");
-  assert.ok([b.headTop, b.capTop, b.capBottom, b.lineY].every(y => over(y) === V.LF.fadeLayers), "başlıq, altyazı və xətt ən tünd yerdədir");
+  assert.ok([b.headTop, b.headBottom, b.lineY].every(y => over(y) === V.LF.fadeLayers), "başlıq və xətt ən tünd yerdədir");
   assert.ok(over(b.logoY) >= V.LF.fadeLayers - 4 && over(b.fadeTop - 1) === 0, "loqonun arxası tünd, blokun üstü açıq");
   // Xətdən aşağı keçid ən çox 170 px davam edir (Instagram-ın öz yazısı onun üstündədir, sonra video açıqdır).
   assert.ok(Math.max(...span.map(s => s[1])) <= V.LF.fadeEnd && over(V.LF.fadeEnd + 1) === 0 && V.LF.fadeEnd <= b.lineY + 170, "xətdən 170 px aşağıdan video açıqdır");
   // 2026-11-29: başlıq 2 dəfə böyüyəndə blok yuxarı qalxır — tündləşən hissə ~41%; yenə yarıdan azdır («ekranın yarısı» şikayəti, 2026-11-26).
   assert.ok((V.LF.fadeEnd - b.fadeTop) / 1920 < 0.45, `tündləşən hissə ${Math.round((V.LF.fadeEnd - b.fadeTop) / 19.2)}% (əvvəl 55%, 2026-11-26-dan 33%)`);
-  // Altyazı blokda ən çox 2 sətirdir (CAPF): 3-cü sətir künc xəttinin üstünə düşməsin (sınaq videosunda düşmüşdü).
+  // Altyazı ekranda yoxdur (sahib, 2026-12-06: «altyazı ümumiyyətlə olmasın»): uzun izah da yalnız səsə gedir.
   const long = V.prepare({ ...fixture, text: "Dələduzluq etməkdə təqsirləndirilən hüquqşünas Namizəd Səfərovun cinayət işi üzrə məhkəmə prosesi yekunlaşıb. Bakı Ağır Cinayətlər Məhkəməsində keçirilən prosesdə hökm oxunub." }, { cats, footage: true });
-  assert.ok(long.chunks.length >= 3 && long.chunks.every(c => V.wrap(c, V.CAPF.size, "medium", V.CAPF.w).length <= V.CAPF.lines), "altyazı 2 sətrə bölünür");
-  assert.ok(V.ass(long, V.timeline(long, null)).split("\n").filter(l => /^Dialogue: 4,/.test(l)).every(l => (l.match(/\\N/g) || []).length <= 1));
-  // Blokun sırası yuxarıdan: loqo (ffmpeg) → başlıq → altyazı → künc xəttinin üfüqi hissəsi. Sahib, 2026-11-29 (Instagram ekran şəkli):
-  // «işarələdiyim hissələrdən istifadə edib aşağı çəkə bilərikmi yazıları?» — xətt 1560 → 1645, Instagram-ın yazısına (1697) ≥ 40 px qalır;
-  // mətn lentin 4:5 kəsiyində (≤ 1635). Platforma maskaları ilə tam yoxlama: tests/video-duzum.test.cjs.
-  assert.ok(b.logoY + V.LF.logoH < b.headTop && b.headBottom < b.capTop && b.capBottom <= b.lineY - V.LF.capGap + 1);
-  assert.ok(b.lineY >= 1640 && b.lineY + V.LF.thick <= V.PLATFORMA.instagram.alt - 40 && b.capBottom <= V.PLATFORMA.lent45.alt, JSON.stringify(b));
-  // Ölçülər (sahib, 2026-11-26: başlıq ≤ 56; 2026-11-29: «əsas qısa yazının şrifti indikindən 2 dəfə böyük olsun» — 112/104/96, ehtiyat 88–72),
-  // altyazı 42, loqo 44; mətn və xətt düymə sütununa (x ≈ 950-dən) dəymir; blok kadrın ≤ 33%-i (3 sətir 96-lıq başlıqla).
-  assert.deepEqual(V.LF.sizes, [112, 104, 96]);
-  assert.ok(p.head.size <= 112 && V.CAPF.size === 84 && V.LF.logoH === 44 && V.LF.right <= 900 && V.CAPF.w === V.FOOT_W && V.LF.textX + V.FOOT_W === V.LF.right);
-  assert.ok((b.lineY + V.LF.thick - b.logoY) / 1920 <= 0.33, `blok ${Math.round((b.lineY + V.LF.thick - b.logoY) / 19.2)}% (2026-11-26: 21%, başlıq 2 dəfə böyüyəndən sonra ≤ 33%)`);
-  const longHead = V.prepare({ ...fixture, title: "Bakıda sosial şəbəkələrdə avtomobillərin sərfəli şərtlərlə satışı adı ilə vətəndaşları aldadan şəxs polis tərəfindən saxlanılıb" }, { cats, footage: true });
-  assert.ok(longHead.head.lines.length <= 3 && longHead.head.lines.every(l => V.textWidth(l, longHead.head.size, "black") <= V.FOOT_W) && !longHead.head.lines.at(-1).endsWith("…"), "uzun başlıq 3 sətrə qədər kiçilir, kəsilmir");
+  assert.ok(long.chunks.length >= 3 && V.ass(long, V.timeline(long, null)).split("\n").filter(l => /^Dialogue: 4,|,Cap,/.test(l)).length === 0, "altyazı yoxdur");
+  // Blokun sırası yuxarıdan: loqo (ffmpeg) → başlıq → künc xəttinin üfüqi hissəsi. Xətt təhlükəsiz zonanın altındadır (1494 + 6 = 1500;
+  // PLATFORMA.zona), Instagram-ın ölçülən yazısına (1697) ≥ 40 px qalır, mətn lentin 4:5 kəsiyindədir (≤ 1635). Tam yoxlama: tests/video-duzum.test.cjs.
+  assert.ok(b.logoY + V.LF.logoH < b.headTop && b.headBottom === b.lineY - V.LF.headGap);
+  assert.ok(b.lineY + V.LF.thick === V.PLATFORMA.zona.alt && b.lineY + V.LF.thick <= V.PLATFORMA.instagram.alt - 40 && b.lineY <= V.PLATFORMA.lent45.alt, JSON.stringify(b));
+  // Ölçülər: başlıq BASLIQ.max–BASLIQ.min (120–64), loqo 44; mətn və xətt düymə sütununa dəymir (x ≤ 880); blok kadrın ≤ 25%-i.
+  assert.ok(V.BASLIQ.max === 120 && V.BASLIQ.min === 64 && V.BASLIQ.setir === 2);
+  assert.ok(p.head.size <= V.BASLIQ.max && V.LF.logoH === 44 && V.LF.right <= 900 && V.LF.textX + V.FOOT_W === V.LF.right && V.LF.right <= V.PLATFORMA.zona.sag);
+  assert.ok((b.lineY + V.LF.thick - b.logoY) / 1920 <= 0.25, `blok ${Math.round((b.lineY + V.LF.thick - b.logoY) / 19.2)}%`);
+  const longHead = { title: "Bakıda sosial şəbəkələrdə avtomobillərin sərfəli şərtlərlə satışı adı ilə vətəndaşları aldadan şəxs polis tərəfindən saxlanılıb" };
+  assert.throws(() => V.prepare({ ...fixture, title: longHead.title, qisa: "" }, { cats, footage: true }), e => e.qapi === true, "uzun başlıq 2 sətrə sığmır — kəsilmir, video hazırlanmır");
   // Qısa başlıq (ssenarinin «qisa»-sı, 2026-11-29): tam başlıq iri ölçüyə sığmırsa ekranda o, iri ölçüdə; söz ortasından kəsilmir.
   const qisa = V.prepare({ ...fixture, title: longHead.title, qisa: "Avtomobil satışı adı ilə dələduzluq" }, { cats, footage: true });
   assert.ok(qisa.head.size >= 96 && qisa.head.lines.join(" ") === "Avtomobil satışı adı ilə dələduzluq", JSON.stringify(qisa.head));
@@ -246,8 +244,7 @@ test("video: footage mode — clips fill 9:16 with the top clear; the lower bloc
   assert.equal(heads.length, p.head.lines.length);
   heads.forEach((h, i) => assert.ok(h.includes(`\\move(100,${b.headTop + i * step + 20},100,${b.headTop + i * step}`) && /\\shad2/.test(h) && !h.includes("\\N"), `başlıq sətri ${i}`));
   assert.ok(V.HEAD_LH < 1.1);
-  assert.ok(ev.filter(l => /^Dialogue: 4,/.test(l)).every(l => l.includes(`\\pos(100,${b.capTop})`)), "altyazılar başlığın altında");
-  assert.ok(!/BorderStyle|,3,16,0,7/.test(V.ass(p, t).split("\n").find(l => l.startsWith("Style: Cap,"))), "altyazı qutusuz");
+  assert.ok(!ev.some(l => /^Dialogue: 4,/.test(l)) && !V.ass(p, t).split("\n").some(l => l.startsWith("Style: Cap,")), "altyazı yoxdur");
   const chip = ev.find(l => style(l) === "Chip"), az = ev.find(l => l.endsWith(V.BRAND_ASS) && sec(start(l)) < t.outro[0] - 0.01);
   assert.ok(/\\an4\\pos\(\d+,\d+\)/.test(chip) && +chip.match(/\\pos\((\d+),(\d+)/)[2] === b.logoY + V.LF.logoH / 2, "bölmə nişanı loqonun yanında");
   assert.ok(az && +az.match(/\\pos\(\d+,(\d+)/)[1] === b.logoY + V.LF.logoH, "loqonun (görünməz) ASS sətri loqo şəklinin yerində — son qapı onu bizim sayır");
@@ -316,10 +313,13 @@ test("video: footage mode — clips fill 9:16 with the top clear; the lower bloc
   const mf = mixed[mixed.indexOf("-filter_complex") + 1];
   assert.deepEqual(mixed.filter((x, i) => mixed[i - 1] === "-i").slice(0, 3), ["a.mp4", "b.mp4", "c.mp4"]);
   assert.match(mf, /\[0:v\][^;]*scale=1244:1920:flags=bicubic,crop=1080:1920:82:0,setsar=1\[c0\]/, "üz ortadadır, fokus bilinmir — pəncərə ortadan");
-  assert.ok(!/boxblur|overlay=0:/.test(mf), "üz sığanda bulanıq fon yoxdur");
+  const c0 = mf.slice(mf.indexOf("[0:v]"), mf.indexOf("[c0]"));
+  assert.ok(!/boxblur|overlay=0:/.test(c0), "üz sığanda bulanıq fon yoxdur");
+  // 9:16 klip (1080×1920; koordinator, 2026-12-06 — Marksofon): tam en yolu (blok varsa görünən hissə onun yuxarısına qədərdir —
+  // video-cerceve.test.cjs; burada p yoxdur, aşağı blok yoxdur — kadr bütövdür).
+  assert.match(mf, /\[1:v\][^;]*split=2\[f1a\]\[f1b\];\[f1b\][^;]*boxblur=30:3[^;]*;\[f1a\]scale=1080:1920:flags=bicubic\[f1o\];\[f1g\]\[f1o\]overlay=0:0,setsar=1\[c1\]/, "9:16 klip tam en yolundadır");
   const tamEn = V.ffmpegArgs({ tl: t, assFile: "v.ass", logo: "L.png", voiceFile: null, out: "o.mp4", clips: [{ file: "a.mp4", w: 1920, h: 1080 }], focus: () => 0.8 });
   assert.match(tamEn[tamEn.indexOf("-filter_complex") + 1], /\[0:v\][^;]*split=2[^;]*;\[f0b\][^;]*boxblur=30:3[^;]*;\[f0a\]scale=1080:608[^;]*;\[f0g\]\[f0o\]overlay=0:656/, "üz bilinmirsə tam en, fokus olsa da");
-  assert.match(mf, /\[1:v\][^;]*crop=1080:1920,setsar=1\[c1\]/);
   assert.match(mf, /\[2:v\][^;]*crop=1080:1920,setsar=1\[c2\]/, "ölçü bilinmirsə əvvəlki kimi doldurulur");
   const seen = [];
   const left = V.ffmpegArgs({ tl: t, assFile: "v.ass", logo: "L.png", voiceFile: null, out: "o.mp4",
@@ -576,14 +576,9 @@ test("video: the spoken word lights up orange in the caption, then turns white a
   assert.ok(len(1) > len(3), "rəqəm sözlə oxunur, uzun çəkir");
   assert.ok(len(0) > len(2) * 0.8, "qısaltma hərf-hərf oxunur");
   const p = V.prepare(fixture, { cats, footage: true }), t = V.timeline(p, null);
-  const caps = V.ass(p, t).split("\n").filter(l => l.startsWith("Dialogue: 4,"));
-  assert.equal(caps.length, t.chunks.length);
-  for (const [i, l] of caps.entries()) {
-    const words = t.chunks[i].text.split(" ").filter(Boolean).length;
-    assert.equal((l.match(/\\t\(\d+,\d+,\\1c&H0AA3F5&\)/g) || []).length, words, "hər söz bir dəfə narıncı olur");
-    assert.equal((l.match(/\\t\(\d+,\d+,\\1c&HFFFFFF&\)/g) || []).length, words, "və yenə ağ olur");
-  }
-  assert.equal(caps[0].match(/\\t\((\d+),/)[1], "0", "ilk söz hissə başlayanda yanır");
+  // Altyazı ekranda yoxdur (sahib, 2026-12-06): sözlərin vaxtı (wordTimes) qalır, ekranda karaoke yazısı çəkilmir.
+  assert.equal(V.ass(p, t).split("\n").filter(l => l.startsWith("Dialogue: 4,")).length, 0);
+  assert.ok(t.chunks.length > 0, "səs hissələri qalır");
 });
 
 test("sosial-video: the chosen story gets the Gemini script and Pexels clips in xeber.json; post texts credit Pexels", async () => {

@@ -22,16 +22,15 @@ const CEK_MENBE = "Çekmeköy’de otomobilin motosiklete çarptığı kaza kame
   + "Kaza anı güvenlik kamerasına yansıdı. Çarpmanın etkisiyle motosiklet sürücüsü yola savruldu ve birkaç metre sürüklendi. Çevredekiler hemen yardım etti, "
   + "ambulans çağrıldı. Sürücü hastaneye kaldırıldı. Polis olayla ilgili inceleme başlattı ve otomobil sürücüsünün ifadesini aldı.";
 
-test("altyazı 84 (2 × 42): iki sətrə sığır, blok Instagram-ın sətrinin və lentin 4:5 kəsiyinin içində, kadrın ≤ 33%-i", () => {
-  assert.equal(V.CAPF.size, 84);
-  assert.equal(V.CAPF.lines, 2);
+// Altyazı 84 (2026-12-06 səhər) eyni gün sahibin yeni qaydası ilə getdi: «altyazı ümumiyyətlə olmasın» — ekranda yalnız başlıq (2 sətir).
+test("altyazı yoxdur: ekranda yalnız 2 sətirlik başlıq; blok təhlükəsiz zonada (xətt y 1500-də bitir), lentin 4:5 kəsiyində, kadrın ≤ 25%-i", () => {
   const p = V.prepare(fixture, { footage: true }), t = V.timeline(p, null), b = V.blok(p);
-  assert.ok(t.chunks.length >= 4 && t.chunks.every(c => V.wrap(c.text, V.CAPF.size, "medium", V.CAPF.w).length <= 2), t.chunks.map(c => c.text).join(" | "));
-  const cap = V.ass(p, t).split("\n").find(l => l.startsWith("Style: Cap,"));
-  assert.match(cap, /^Style: Cap,Roboto Medium,84,/);
-  assert.equal(b.lineY, 1645);
-  assert.ok(b.capBottom <= V.PLATFORMA.lent45.alt && b.lineY + V.LF.thick <= V.PLATFORMA.instagram.alt - 40, JSON.stringify(b));
-  assert.ok((b.lineY + V.LF.thick - b.logoY) / 1920 <= 0.33, `blok ${Math.round((b.lineY + V.LF.thick - b.logoY) / 19.2)}%`);
+  assert.ok(t.chunks.length >= 4, "səs hissələri qalır");
+  assert.ok(!V.ass(p, t).split("\n").some(l => l.startsWith("Style: Cap,") || l.startsWith("Dialogue: 4,")), "altyazı yoxdur");
+  assert.ok(p.head.lines.length <= 2);
+  assert.equal(b.lineY + V.LF.thick, V.PLATFORMA.zona.alt);
+  assert.ok(b.lineY <= V.PLATFORMA.lent45.alt && b.lineY + V.LF.thick <= V.PLATFORMA.instagram.alt - 40, JSON.stringify(b));
+  assert.ok((b.lineY + V.LF.thick - b.logoY) / 1920 <= 0.25, `blok ${Math.round((b.lineY + V.LF.thick - b.logoY) / 19.2)}%`);
 });
 
 test("tam en kadrı blokun üstündədir: blokun sərhədi tək ədəd olanda (1005) kadr blokun içinə 1 px də düşmür, overlay mənfi deyil", () => {
@@ -74,10 +73,10 @@ test("yazı böyüyəndə video kiçilmir: hündür kadr (4:5, 3:4, 720×1088) t
 });
 
 test("Çekmeköy: qısa başlıqla başlıq iri ölçüdədir (≥ 96); qısa başlıq olmasa uzun başlıq kiçilir — buna görə dünya və X sorğusu onu yazır", () => {
-  const qisasiz = V.prepare({ ...fixture, title: CEK, qisa: "" }, { footage: true });
+  // 2026-12-06 (sahib: «başlığa 2 sətir»): qısa başlıqsız 79 simvolluq başlıq 2 sətrə sığmır — kəsilmir, video hazırlanmır.
+  assert.throws(() => V.prepare({ ...fixture, title: CEK, qisa: "" }, { footage: true }), e => e.qapi === true);
   const qisali = V.prepare({ ...fixture, title: CEK, qisa: CEK_QISA }, { footage: true });
-  assert.ok(qisasiz.head.size < 96, `qısa başlıqsız ${qisasiz.head.size}`);
-  assert.ok(qisali.head.size >= 96 && qisali.head.lines.length <= 3, `${qisali.head.size}: ${qisali.head.lines.join(" / ")}`);
+  assert.ok(qisali.head.size >= 88 && qisali.head.lines.length <= 2, `${qisali.head.size}: ${qisali.head.lines.join(" / ")}`);
   assert.ok(qisali.head.lines.every(l => V.textWidth(l, qisali.head.size, "black") <= V.FOOT_W));
 });
 
@@ -98,7 +97,7 @@ test("dünya videosu: seçim sorğusu qısa başlığı da yazır (eyni sorğu);
     m: { dil: "tr" }, source: CEK_MENBE };
   const g = gem({ sec: 1, istiqamet: 3, basliq: CEK, qisa: CEK_QISA, text: CEK_METN, etiket: ["qəza", "İstanbul", "motosiklet"] }), logs = [];
   const r = await VD.sec([c], { env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: g.f, policy: () => false, log: s => logs.push(s) });
-  assert.equal(g.sorgu.length >= 1 && /"qisa": "\.\.\."/.test(g.sorgu[0]) && /- qisa: ekranda iri hərflə yazılan qısa başlıq, 20–40 simvol/.test(g.sorgu[0]), true, "sorğu qısa başlığı istəyir");
+  assert.equal(g.sorgu.length >= 1 && /"qisa": "\.\.\."/.test(g.sorgu[0]) && /- qisa: ekranda iri hərflə yazılan qısa başlıq \(ən çox 2 sətir\), 20–34 simvol/.test(g.sorgu[0]), true, "sorğu qısa başlığı istəyir");
   assert.equal(r.yox, undefined, `${r.yox} ${logs.join("\n")}`);
   assert.equal(r.title, CEK);
   assert.equal(r.qisa, CEK_QISA, logs.join("\n"));
@@ -120,7 +119,7 @@ test("X videosu: mətn sorğusu qısa başlığı da yazır; o, ekranda iri baş
   const QISA = "İstanbulda avtomobil motosikleti vurub";
   const g = gem({ elave: ELAVE, basliq: "", qisa_basliq: "", qisa: QISA }), logs = [];
   const m = await VD.xMetn(c, { env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0", TERCUME_MENA: "0" }, fetch: g.f, policy: () => false, log: s => logs.push(s), D, sahib: false, esli });
-  assert.ok(/"qisa": ""/.test(g.sorgu[0]) && /- "qisa": ekranda iri hərflə yazılan qısa başlıq, 20–40 simvol/.test(g.sorgu[0]), "sorğu qısa başlığı istəyir");
+  assert.ok(/"qisa": ""/.test(g.sorgu[0]) && /- "qisa": ekranda iri hərflə yazılan qısa başlıq \(ən çox 2 sətir\), 20–34 simvol/.test(g.sorgu[0]), "sorğu qısa başlığı istəyir");
   assert.equal(m.yox, undefined, `${m.yox} ${logs.join("\n")}`);
   assert.equal(m.qisa, QISA, logs.join("\n"));
   assert.notEqual(m.title, QISA, "paylaşımın başlığı qısa başlıq deyil");

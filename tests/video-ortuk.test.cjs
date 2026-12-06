@@ -101,18 +101,20 @@ test("ortuk: the montage filter for the bus clip — delogo on both logos, an op
   const p = V.prepare(JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "video-xeber.json"), "utf8")), { cats: [], footage: true }), tl = V.timeline(p, null);
   const args = V.ffmpegArgs({ tl, assFile: "a.ass", logo: "l.png", out: "o.mp4", clips: [{ file: "/k/klip-menbe.mp4", dur: 40, w: 1080, h: 1920 }], p, ortuk: { file: "/k/klip-menbe.mp4", sil: VO.qerar(AVTOBUS).sil } });
   const fc = args[args.indexOf("-filter_complex") + 1];
-  // Zolaq aşağıdadır (1450-dən): klip 1,34 dəfə böyüdülüb yuxarıdan tutulur (video-ortuk.cjs zum) — panel yoxdur, loqolar və nişan
-  // yeni xəritədə silinir. Zolaq çıxmasa (VIDEO_ZUM=0) panel: tests/video-duzum.test.cjs.
-  assert.match(fc, /scale=1442:2564:flags=bicubic,crop=1080:1920:181:0,delogo=x=1:y=82:w=110:h=223,delogo=x=956:y=897:w=122:h=229,delogo=x=322:y=1545:w=436:h=62\[y0_0\]/);
-  assert.ok(!/drawbox/.test(fc), "panel yoxdur");
+  // 9:16 klip tam endədir (koordinator, 2026-12-06 — Marksofon; əvvəl böyüdülüb ekranı doldururdu): görünən pəncərə (hündürlüyü blokun
+  // yuxarısına qədər) zolağın (1450-dən) üstünə çəkilir — zolaq kəsimlə çıxır, panel yoxdur; yuxarı loqo pəncərədən kənardadır, sağ loqo
+  // və su nişanı pəncərənin xəritəsində silinir.
+  const kh = Math.floor(V.blok(p).lineTop / 2) * 2, oy = Math.floor((1450 - kh) / 2) * 2;
+  assert.ok(fc.includes(`[f0a]scale=1080:1920:flags=bicubic,crop=1080:${kh}:0:${oy}[f0o];[f0g][f0o]overlay=0:0,delogo=x=851:y=${671 - oy}:w=173:h=173,delogo=x=376:y=${1156 - oy}:w=328:h=48[y0_0]`), fc.slice(0, 600));
+  assert.ok(oy + kh <= 1450 && !/drawbox/.test(fc), "zolaq pəncərədən kənarda, panel yoxdur");
   // Bulanıq yamaq (koordinator, 2026-11-29: delogo zolaqlı iz qoyurdu, yük maşını videosu): hər delogo-nun yeri kəsilib bulandırılır və
   // üstünə qoyulur; boxblur radiusu ölçüyə sığır (luma ≤ yarı, xroma ≤ dörddə bir).
   const yam = [...fc.matchAll(/\[(y0_\d)b\]crop=(\d+):(\d+):(\d+):(\d+),boxblur=lr=(\d+):lp=2:cr=(\d+):cp=2,format=yuva420p,geq=[^[]*\[\1p\];\[\1a\]\[\1p\]overlay=(\d+):(\d+)/g)];
-  assert.equal(yam.length, 3);
+  assert.equal(yam.length, 2);
   for (const [, , w, h, x, y, r, rc, ox, oy] of yam) {
     assert.ok(+r <= Math.min(+w, +h) / 2 && +rc <= Math.min(+w, +h) / 4 && ox === x && oy === y, `${w}×${h} r ${r}/${rc}`);
   }
-  assert.match(fc, /\[y0_3\]setsar=1\[c0\]/);
+  assert.match(fc, /\[y0_2\]setsar=1\[c0\]/);
   const temiz = V.ffmpegArgs({ tl, assFile: "a.ass", logo: "l.png", out: "o.mp4", clips: [{ file: "/k/klip-menbe.mp4", dur: 40, w: 1080, h: 1920 }], p });
   assert.ok(!/delogo|drawbox/.test(temiz[temiz.indexOf("-filter_complex") + 1]), "örtük yoxdursa filtr dəyişmir");
 });
@@ -311,7 +313,8 @@ test("ortuk: early refusal in the pick — a clip shorter than the shortest vide
     assert.equal(r.got?.id, x("t2").id);
     assert.ok(r.logs.some(s => /klip götürülmür \(montajdan əvvəl: təmizlənmiş kadrda yad örtük qalıb: TV loqosu; yer: ortada; kadr 1 4 s\)/.test(s)), r.logs.join("\n"));
     assert.ok(r.logs.some(s => /montajdan əvvəl yoxlandı: təmizlənmiş kadrlarda yad örtük yoxdur/.test(s)));
-    assert.ok(r.onCalls.every(([plan, dur]) => dur === 20 && (plan.kesim || plan.ortuk)), "montajın təmizləmə planı");
+    // 9:16 klip tam endədir (2026-12-06): kəsimdən kənarda qalan örtük üçün filtr yoxdur — plan tam en kadrının özüdür.
+    assert.ok(r.onCalls.every(([plan, dur]) => dur === 20 && (plan.kesim || plan.ortuk || plan.tamEn)), "montajın təmizləmə planı");
     // Tapma «yoxdur» desə də yoxlanır (Misir, iş 46277527771: ərəb altyazısını tapma görməmişdi, son qapı saxladı, pəncərə boş keçdi).
     {
       const state = SV.readState("/yoxdur", now), logs = [], onCalls = [], verilen = [x("m1"), x("m2")];
