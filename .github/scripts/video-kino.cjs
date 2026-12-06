@@ -495,6 +495,8 @@ function basliqSetir(title) {
   const ok = [...VX.LF.sizes, ...VX.LF.ehtiyatSizes].some(z => { const n = VX.wrap(title, z, "black", VX.FOOT_W).length; return n <= 2 && n * z <= VX.LF.headMaxH; });
   return ok ? "" : `başlıq ekranda 2 sətirə sığmır (${title.length} simvol) — qısa yazılmalıdır`;
 }
+// Başlığın öz qaydaları (Gemini-siz): şablon (janr, qiymətləndirmə), feil, 2 sətir → səbəb və ya "".
+const basliqPis = t => sablonPozur(t, "") || basliqFeil(t) || basliqSetir(t);
 // Kadrda təsdiqlənmiş cümlədən başlıq: «"O qızı tapın" filmində gənc qız və kişi küçədə dayanır». Uzunluq və ya feil tutmursa "".
 function basliqCumleden(film, c) {
   const s = String(c || "").trim().replace(/[.!?…]+$/u, "").replace(/^kadrda\s+/iu, "");
@@ -539,11 +541,13 @@ async function metnYaz(c, film, seg, jpg, { env = process.env, fetch: f = global
   // Kadr yoxlayıcısı: başlıq və hər cümlə öz kadrları ilə (kadrsız klipdə yoxlanacaq şey yoxdur — mətn getmir).
   const ky = jpg.length ? await kadrYoxla(title, kc.filter(x => x.k.length), jpg, { gemini, env, f, log }) : { gec: "kadr yoxdur" };
   if (ky.gec) log(`kino: mətn getmir — ${ky.gec}; yalnız başlıq və film istinadı`);
-  else if (!ky.basliq) {
-    // Başlıq təsdiqlənmədi (iş 47671690678: «…qadınlar həyətdə söhbət edir» — iki səhnə belə atıldı, dövrənin Gemini payı bitdi):
+  else if (!ky.basliq || basliqPis(title)) {
+    // Başlıq təsdiqlənmədi (iş 47671690678: «…qadınlar həyətdə söhbət edir» — iki səhnə belə atıldı, dövrənin Gemini payı bitdi) və ya
+    // başlığın öz qaydası pozulub (iş 47676099580: «…uşaqla valideyn səmimi söhbət edir» — qiymətləndirmə sözü, səhnə atıldı):
     // təsdiqlənmiş ilk cümlədən qurulur («"Film" filmində …»); belə cümlə yoxdursa səhnə getmir.
-    const yeni = ky.cumleler.map(x => basliqCumleden(film, x.c)).find(Boolean);
-    const redd0 = `başlıq kadrda təsdiqlənmədi — «${title.slice(0, 80)}»${ky.basliqSebeb ? ` (${ky.basliqSebeb})` : ""}`;
+    const yeni = ky.cumleler.map(x => basliqCumleden(film, x.c)).find(x => x && !basliqPis(x));
+    const redd0 = !ky.basliq ? `başlıq kadrda təsdiqlənmədi — «${title.slice(0, 80)}»${ky.basliqSebeb ? ` (${ky.basliqSebeb})` : ""}`
+      : `mətn: ${basliqPis(title)} — «${title.slice(0, 80)}»`;
     if (!yeni) return { yox: redd0 };
     log(`kino: ${redd0}; başlıq təsdiqlənmiş cümlədən — «${yeni}»`);
     title = yeni;

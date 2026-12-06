@@ -461,7 +461,9 @@ test("kino: the title must end in a verb — «…müzakirə etməsi» is reject
   for (const t of ["«Arşın mal alan» filmində iki dost söhbət edir", "«Ulduz» filmində kolxoz sədri qonaqlarla zarafatlaşır",
     "«Ulduz» filmində qonaqlar gəldi", "«Ulduz» filmində qız qaçır", "«Ulduz» filmində qonaqlar evə gəlib"]) assert.equal(K.basliqFeil(t), "", t);
   const r = await yaz({ basliq: "\"Ulduz\" filmində kolxoz sədrinin qonaqlarla zarafatlaşması" });
-  assert.match(r.yox, /^mətn: başlıq feillə bitmir/, "düzəlmədisə səhnə getmir");
+  assert.equal(r.title, "\"Ulduz\" filmində kolxoz sədri qonaqlarla zarafatlaşır və onları çaya dəvət edir", "feilsiz başlıq kadrda təsdiqlənmiş cümlədən qurulur");
+  const r2 = await yaz({ basliq: "\"Ulduz\" filmində kolxoz sədrinin qonaqlarla zarafatlaşması", text: "Kolxoz sədrinin qonaqlarla zarafatlaşması." });
+  assert.match(r2.yox, /^mətn: başlıq feillə bitmir/, "cümlədən də düzgün başlıq çıxmırsa səhnə getmir");
 });
 
 // Başlıq ən çox 2 sətir (sahib, 2026-12-06): görüntülü blokun ölçülərindən birində (VX.LF, VX.wrap) 2 sətirə sığır — «…» ilə kəsilmir.
@@ -471,9 +473,22 @@ test("kino: the title fits in at most 2 lines on screen (the footage block's own
   assert.equal(iki(uzun), false, "nümunə həqiqətən 2 sətirə sığmır");
   assert.match(K.basliqSetir(uzun), /başlıq ekranda 2 sətirə sığmır \(\d+ simvol\)/);
   for (const t of ["«Arşın mal alan» filmində iki dost söhbət edir", "\"Qaraca qız\" filmində qız və kişi söhbət edir"]) assert.equal(K.basliqSetir(t), "", t);
-  assert.match((await yaz({ basliq: uzun })).yox, /^mətn: başlıq ekranda 2 sətirə sığmır/);
+  assert.equal((await yaz({ basliq: uzun })).title, "\"Ulduz\" filmində kolxoz sədri qonaqlarla zarafatlaşır və onları çaya dəvət edir", "uzun başlıq təsdiqlənmiş cümlədən qurulur");
+  assert.match((await yaz({ basliq: uzun, text: `${uzun.replace(/^.*filmində /, "")}.` })).yox, /^mətn: başlıq ekranda 2 sətirə sığmır/, "cümlə də sığmırsa səhnə getmir");
   assert.equal(K.basliqCumleden({ ad: "O qızı tapın" }, uzun.replace(/^.*filmində /, "")), "", "kadr cümləsindən qurulan başlıq da 2 sətir");
   assert.match(K.promptOf(C, ULDUZ, SEG, 1), /"basliq": 25–55 simvol \(ekranda ən çox 2 sətir\)/);
+});
+
+// Öz qaydasını pozan başlıq (iş 47676099580, «Qaraca qız» 31:35): «…səmimi söhbət edir» yaxşı səhnəni öldürdü —
+// indi başlıq kadrda təsdiqlənmiş cümlədən qurulur; cümlənin özü də qaydalardan keçməlidir.
+test("kino: a title that breaks its own rules («səmimi») is rebuilt from a frame-verified sentence; the scene is not lost", async () => {
+  const b = "\"Qaraca qız\" filmində uşaqla valideyn səmimi söhbət edir";
+  assert.match(K.sablonPozur(b, ""), /«səmimi»/);
+  const r = await yaz({ basliq: b, text: "Qız atası ilə stolun arxasında oturub danışır." });
+  assert.equal(r.title, "\"Ulduz\" filmində qız atası ilə stolun arxasında oturub danışır");
+  assert.equal(r.text, "Qız atası ilə stolun arxasında oturub danışır.");
+  const r2 = await yaz({ basliq: b, text: "Qız atası ilə səmimi danışır." });
+  assert.match(r2.yox, /^mətn: qiymətləndirmə sözü «səmimi»/, "cümlədə də qiymətləndirmə sözü varsa başlıq qurulmur");
 });
 
 // Qiymətləndirmə sözləri (koordinator, 2026-12-06; real nümunə — «O qızı tapın» mətni «…yumorlu dialoqla təsvir edirlər»).
