@@ -224,6 +224,38 @@ function ugursuzSay(state, now) {
   return L;
 }
 
+// YouTube dayanması (sahib, 2026-12-06: «Dayansın» — «kanal:Axar.az» 01.12-dən, «dunya» 05.12-dən dayanıb və açılmayacaq; koordinator):
+// sahibə xəbər verilməmiş dayanma yeni problemdir — ::error, sahibə Telegram, iş qırmızı. Xəbər verilmiş dayanma bilinən haldır — ::warning,
+// hesabatda sətir qalır, iş qırmızı olmur. Əvvəl iş dayanma qalanadək hər gün qırmızı idi və yeni problem onun altında görünmürdü.
+// «Yeni» saatla yox, yaddaşla (koordinator): hesabatın vaxtı sabit deyil (12-04 05:34, 12-05 13:44 — 32 saat), 24 saatlıq hədd iki işin
+// arasında düşən dayanmanı ötürərdi. Xəbər verilmiş dayanmaların nömrələri (dur.t) keşdədir (DAYANMA_FAYL, qaynar-hesabat.yml);
+// keş itərsə 72 saatdan köhnə dayanma da xəbər verilmiş sayılır.
+const DAYANMA_FAYL = ".qaynar-hesabat/dayanma.json";
+const KOHNE_DAYANMA_S = 72 * 3600;
+// Sahibin bildiyi və «Dayansın» dediyi dayanmalar (2026-12-06): «kanal:Axar.az» (01.12) və «dunya» (05.12).
+const BILINEN_DAYANMA = new Set(["1796150226", "1796484908"]);
+function dayanmaOxu(fayl = DAYANMA_FAYL) {
+  try { const j = JSON.parse(fs.readFileSync(fayl, "utf8")); return new Set((Array.isArray(j?.bildirilib) ? j.bildirilib : []).map(String)); } catch { return new Set(); }
+}
+function dayanmaYaz(bildirilib, fayl = DAYANMA_FAYL) {
+  fs.mkdirSync(require("path").dirname(fayl), { recursive: true });
+  fs.writeFileSync(fayl, JSON.stringify({ bildirilib: [...bildirilib].slice(-200) }));
+}
+function ytDayanma(durlar, now, bildirilib = new Set()) {
+  const L = [], log = [], sahibe = [], yaddas = new Set(bildirilib);
+  let qirmizi = false;
+  for (const [k, dur] of durlar) {
+    const t = String(dur.t), yeni = !bildirilib.has(t) && !BILINEN_DAYANMA.has(t) && now / 1000 - Number(dur.t) < KOHNE_DAYANMA_S;
+    yaddas.add(t);
+    L.push("", `**YouTube: «${k}» DAYANDIRILIB** (${baku(Number(dur.t) * 1000)}): ${dur.sebeb} — https://youtu.be/${dur.v}. Yenidən açmaq sahibin qərarıdır: Variables \`YOUTUBE_ACIQ=${dur.t}\`.${yeni ? "" : " Sahibə əvvəl xəbər verilib: iş qırmızı olmur, təkrar yazılmır."}`);
+    log.push(`::${yeni ? "error" : "warning"}::YouTube: «${k}» dayandırılıb — ${dur.sebeb} (https://youtu.be/${dur.v}); açmaq: YOUTUBE_ACIQ=${dur.t}`);
+    if (!yeni) continue;
+    sahibe.push(`8ulduz.az — YouTube: «${k}» videoları avtomatik DAYANDIRILDI.\nSəbəb: ${dur.sebeb}\nVideo: https://youtu.be/${dur.v}\nYenidən açmaq: Variables YOUTUBE_ACIQ=${dur.t}`);
+    qirmizi = true;
+  }
+  return { L, log, sahibe, qirmizi, yaddas };
+}
+
 async function main() {
   const env = process.env;
   let state = {};
@@ -251,12 +283,13 @@ async function main() {
   const say = k => Object.values(yt.posted || {}).filter(x => x?.v && !x.d && Date.now() / 1000 - Number(x.t) < 86400 && (!k || x.k === k)).length;
   L.push("", `YouTube (son 24 saat): ${say()} yükləmə — Azərbaycan/xəbər ${say("xeber") + say("kanal") + say("hava")}, dünya ${say("dunya")}, X ${say("x")}, hesab ${say("hesab")}; kanalın həddi ${yt.hedd ? `${yt.hedd} (öyrənilib)` : "10 (standart)"}${(yt.pause || 0) > Date.now() / 1000 && yt.why ? `; fasilə — ${yt.why}` : ""}.`);
   if (!durlar.length) L.push("", "YouTube: dayanma yoxdur (siqnal gəlməyib). Strike və Content ID iddiası API-də görünmür — YouTube Studio.");
-  for (const [k, dur] of durlar) {
-    L.push("", `**YouTube: «${k}» DAYANDIRILIB** (${baku(Number(dur.t) * 1000)}): ${dur.sebeb} — https://youtu.be/${dur.v}. Yenidən açmaq sahibin qərarıdır: Variables \`YOUTUBE_ACIQ=${dur.t}\`.`);
-    console.log(`::error::YouTube: «${k}» dayandırılıb — ${dur.sebeb} (https://youtu.be/${dur.v}); açmaq: YOUTUBE_ACIQ=${dur.t}`);
-    await sahibeYaz(env, `8ulduz.az — YouTube: «${k}» videoları avtomatik DAYANDIRILDI.\nSəbəb: ${dur.sebeb}\nVideo: https://youtu.be/${dur.v}\nYenidən açmaq: Variables YOUTUBE_ACIQ=${dur.t}`);
-    process.exitCode = 1;   // iş qırmızı: GitHub sahibə bildiriş göndərir (dayanma qalanadək hər gün)
-  }
+  const fayl = env.DAYANMA_FAYL || DAYANMA_FAYL, yd = ytDayanma(durlar, Date.now(), dayanmaOxu(fayl));
+  L.push(...yd.L);
+  for (const s of yd.log) console.log(s);
+  for (const m of yd.sahibe) await sahibeYaz(env, m);
+  // Qırmızı iş və ::error özü xəbərdir (GitHub sahibə bildiriş göndərir): yaddaşa həmin işdə yazılır, növbəti iş ::warning verir.
+  try { dayanmaYaz(yd.yaddas, fayl); } catch (e) { console.log(`::warning::dayanma yaddaşı yazılmadı — ${String(e?.message || e).slice(0, 120)}`); }
+  if (yd.qirmizi) process.exitCode = 1;   // yalnız sahibə xəbər verilməmiş dayanma: iş qırmızı
   L.push("", ...saatbasaat(state, Date.now()), "", ...ugursuzSay(state, Date.now()), "", ...futbolSay(state, Date.now()));
   L.push("", ...lentPayi(state, Date.now(), await lentSay(env).catch(() => null)), "", ...gecikme(state, Date.now()));
   // Gemini kvotası (gemini-say.cjs): canlı video xəttinin sorğuları məqsədi ilə — bu gün və son 7 kvota günü.
@@ -267,5 +300,5 @@ async function main() {
   fs.writeFileSync("qaynar-hesabat.json", JSON.stringify({ at: new Date().toISOString(), rows, hesab: hs }, null, 1));
 }
 
-module.exports = { HESABLAR, eyni, muqayise, cedvel, siqnalHokmu, sahibeYaz, saatbasaat, ugursuzSay, futbolSay, lentPayi, gecikme, lentSay };
+module.exports = { ytDayanma, dayanmaOxu, dayanmaYaz, KOHNE_DAYANMA_S, BILINEN_DAYANMA, DAYANMA_FAYL, HESABLAR, eyni, muqayise, cedvel, siqnalHokmu, sahibeYaz, saatbasaat, ugursuzSay, futbolSay, lentPayi, gecikme, lentSay };
 if (require.main === module) main().catch(e => { console.error(`qaynar-hesabat: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });
