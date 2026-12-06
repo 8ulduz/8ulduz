@@ -1,18 +1,47 @@
 // Tıxac-İndi səhifəsi (#/tixac): tənbəl modul — yalnız səhifə açılanda yüklənir, ilk açılışa gəlmir
 // (sahib 2026-11-19: «kodu tam incələyib artıqları təmizləyib yer açmaq lazımdır … saytın hazırki işləyişinə qəti mənfi təsir etmədən»).
 // Kod app.js-dən olduğu kimi köçürülüb; əsas koddakı köməkçilər app.js-in tixHelpers() funksiyası ilə verilir.
+// Xəritə səhifə boyandıqdan sonra, boş anda (sahib 2026-12-06, telefon: «sayt ümumiyyətlə gec işləyir. bu tıxacı basanda oldu. geri də çox
+// çətin qayıdır»; 2026-11-14 qərarı qüvvədədir: Waze xəritəsi düyməsiz, dərhal). Waze iframe-i səhifə ilə birlikdə yüklənirdi: ~3 s şəbəkə
+// və ağır JS, Android-də saytla eyni prosesdə, əsas axında — Tıxac keçidinin kadrı ilə yarışırdı. İndi səhifədə əvvəl eyni ölçülü boş yer
+// (src-siz iframe, CSS-i eynidir, sürüşmə yoxdur) çəkilir, xəritə <template>-dədir; kadrdan sonra boş anda (ən gec 1,5 s) yerinə qoyulur.
+// Oxucu arada səhifədən çıxıbsa heç nə yüklənmir. tests/tixac-geri.test.cjs.
+let pend = 0;
+function loadMap() {
+  pend = 0;
+  const t = document.querySelector("#tix-map template.tix-tpl");
+  if (!t) return;
+  t.previousElementSibling?.matches(".tix-ph") && t.previousElementSibling.remove();
+  t.replaceWith(t.content);
+}
+// Lentin yol xəbərləri bir dəfə süzülür (lent və dil dəyişənə qədər): hər çəkilişdə ~1 100 başlığın hamısı roadKind-dan keçirdi
+// (4×-də ~80 ms: Tıxac basılanda və 5 dəqiqəlik təzələnmədə). Süzülmüş sətirlər yenə roadItems/localRoadItems-dən keçir (az sətir).
+const ROADS = new WeakMap();
+// Xəritə ünvanları yalnız bu səhifədədir (app.js-dən köçürülüb, 2026-12-06).
+function wazeSrc(a) { return `https://embed.waze.com/iframe?zoom=${a.zoom}&lat=${a.lat}&lon=${a.lon}`; }
+function wazeLive(a) { return `https://www.waze.com/live-map?ll=${a.lat},${a.lon}&zoom=${a.zoom}`; }
+function wazeApp(a) { return `https://www.waze.com/ul?ll=${a.lat}%2C${a.lon}&zoom=${a.zoom}`; }
+function yandexSrc(a) { return `https://yandex.com/map-widget/v1/?ll=${a.lon}%2C${a.lat}&z=${a.zoom}&l=map%2Ctrf&lang=en_US`; }
 export function view(h) {
-  const { S, tixArea, geoArea, localRoadItems, roadItems, TRAFFIC_AREAS, esc, txt, safeHref, OUT, sourceName, shownSource, ago, bakuRush, TOUCH_UI, yandexSrc, wazeSrc, wazeApp, wazeLive, HOUR, loadTixac } = h;
+  if (!pend && globalThis.requestAnimationFrame) pend = requestAnimationFrame(() => setTimeout(() => (globalThis.requestIdleCallback || setTimeout)(loadMap, { timeout: 1500 })));
+  const { S, tixArea, geoArea, localRoadItems, roadItems, TRAFFIC_AREAS, esc, txt, safeHref, OUT, sourceName, shownSource, ago, bakuRush, TOUCH_UI, HOUR, loadTixac } = h;
+  function roads() {
+    const list = S.data?.articles || [], c = ROADS.get(list);
+    if (c && c[0] === S.lang) return c[1];
+    const rows = roadItems(list);
+    ROADS.set(list, [S.lang, rows]);
+    return rows;
+  }
   function trafficView() {
     const area = tixArea(), konum = geoArea();
-    const items = localRoadItems(S.data?.articles || []).slice(0, 40);
+    const items = localRoadItems(roads()).slice(0, 40);
     const jump = a => `<button type="button" class="pill${a.id === area.id ? " on" : ""}" data-act="tix-area" data-area="${a.id}" aria-pressed="${a.id === area.id ? "true" : "false"}">${esc(a.label)}</button>`;
     const jumps = (konum ? jump(konum) : `<button type="button" class="pill" data-act="geo"${S.geoBusy ? " disabled" : ""}>${S.geoBusy ? "Konum axtarılır…" : "📍 Konumum"}</button>`) + TRAFFIC_AREAS.map(jump).join("") + (S.geoErr && !konum ? `<span class="geo-err">${esc(S.geoErr)}</span>` : "");
     const rush = bakuRush() ? `<a class="rush" href="#/tixac">Pik saat — xəritəyə baxın</a>` : "";
     // Sahib 2026-11-14: «Waze-in mobil tətbiq xəritəsi açılsın bizdə». Telefonda da Waze-in öz xəritəsi (embed.waze.com: axtarış, tıxac
     // rəngləri, «yerim» düyməsi), səhifə açılan kimi və ekran boyu. 2026-11-04-də telefonda Waze xəritə əvəzinə «tətbiqi yüklə» göstərirdi və
     // Yandex-ə keçilmişdi; 2026-11-14-də telefon brauzerində (375 px, Android) xəritə açılır. Ehtiyat: oxucu bir toxunuşla Yandex-ə keçə bilər.
-    // Xəritə yalnız bu səhifədə yüklənir (sürət: başqa səhifələrdə yoxdur).
+    // Xəritə yalnız bu səhifədə yüklənir, səhifə boyandıqdan sonra (yuxarıya bax).
     const map = TOUCH_UI && S.tixYandex
       ? `<iframe title="Canlı tıxac xəritəsi (Yandex)" src="${esc(yandexSrc(area))}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`
       : `<iframe title="Waze canlı xəritə" src="${esc(wazeSrc(area))}" allow="geolocation" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
@@ -22,7 +51,7 @@ export function view(h) {
     return `<div class="page-h"><div><h1>Tıxac-İndi</h1><p class="sec-desc">Bakı və Abşeronun canlı yol vəziyyəti.</p></div><span class="cnt">${items.length} xəbər</span></div>
       ${rush}
       <div class="tix-jumps">${jumps}</div>
-      <div class="tix-map" id="tix-map">${map}<div class="tix-bar">${TOUCH_UI ? `<button type="button" class="tix-alt" data-act="tix-yandex">${S.tixYandex ? "Waze xəritəsinə qayıt" : "Xəritə görünmür? Yandex xəritəsi"}</button><a href="${esc(wazeApp(area))}" ${OUT}>Waze tətbiqində aç</a>` : `<a href="${esc(wazeLive(area))}" ${OUT}>Xəritəni tam ekranda aç</a>`}</div></div>
+      <div class="tix-map" id="tix-map"><iframe class="tix-ph" title="Xəritə yüklənir" tabindex="-1" aria-hidden="true"></iframe><template class="tix-tpl">${map}</template><div class="tix-bar">${TOUCH_UI ? `<button type="button" class="tix-alt" data-act="tix-yandex">${S.tixYandex ? "Waze xəritəsinə qayıt" : "Xəritə görünmür? Yandex xəritəsi"}</button><a href="${esc(wazeApp(area))}" ${OUT}>Waze tətbiqində aç</a>` : `<a href="${esc(wazeLive(area))}" ${OUT}>Xəritəni tam ekranda aç</a>`}</div></div>
       ${tixMeasure()}
       ${officialRoad()}
       <p class="tix-note">${TOUCH_UI && S.tixYandex ? "Xəritə Yandex Xəritələrdəndir." : "Xəritə Waze-dəndir."} Aşağıda son 2 saatın Bakı və Abşeron üzrə yol xəbərləri.</p>
@@ -32,7 +61,7 @@ export function view(h) {
   // DYP/Yol polisi və nazirliklərin elanları — mənbə qaydasından keçmiş lentdən, ayrıca sorğu yoxdur.
   const OFFICIAL_ROAD = /NİİM|İntellektual İdarəetmə|Nəqliyyat Agentliyi|\bBNA\b|\bDYP\b|yol polisi|Daxili İşlər Nazirliyi|Avtomobil Yolları/iu;
   function officialRoad() {
-    const rows = roadItems(S.data?.articles || []).filter(a => Date.now() - new Date(a.publishedAt) < 12 * HOUR && OFFICIAL_ROAD.test(`${a.title} ${a.summary || ""}`)).slice(0, 6);
+    const rows = roads().filter(a => Date.now() - new Date(a.publishedAt) < 12 * HOUR && OFFICIAL_ROAD.test(`${a.title} ${a.summary || ""}`)).slice(0, 6);
     if (!rows.length) return "";
     return `<section class="tix-olcu" aria-label="Rəsmi elanlar"><h2>Rəsmi elanlar</h2><ul>${rows.map(a => `<li><a href="${safeHref(a.sourceUrl || "#")}" ${OUT}>${txt(a.title)}</a> <span class="muted">${sourceName(shownSource(a))} · ${ago(a.publishedAt)}</span></li>`).join("")}</ul></section>`;
   }

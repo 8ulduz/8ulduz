@@ -55,7 +55,11 @@
     "klik.gorunme": 300,
     "klik.sebeke": 1000,
     "giris.sehife": 1200,
-    "yeni.sert2": "2026-11-27T08:00:00Z"
+    "yeni.sert2": "2026-11-27T08:00:00Z",
+    "tixac.kecid": 300,
+    "tixac.geri": 300,
+    "tixac.uzun": 300,
+    "yeni.sert3": "2026-12-13T08:00:00Z"
   },
   "cpu": {
     "publishNews": 200,

@@ -20,7 +20,10 @@
 //    302 → sayt), tətbiqsiz ayrıca səhifələr (hava, namaz, məzənnə, icmal, rayon, komanda, haqqında; görünmə = LCP);
 //  • toxunuşlar (INP): CDP ilə həqiqi toxunuş və klaviatura — menyu, hava, namaz, məzənnə, dil, tema, izlə, İdman cərgəsi, «daha çox»,
 //    ulduz, kart → xəbər, paylaş, geri, Videolent, Tıxac, idman alt düyməsi, axtarışa yazmaq (hər hərf). el.click() Event Timing yazmır.
-//  SPEED_PART=giris,klik (yalnız bu hissələr), SPEED_KLIK=menyu,tema (yalnız bu basışlar) — yerli ölçü üçün.
+// v4 (2026-12-06; sahib, telefon: «sayt ümumiyyətlə gec işləyir. bu tıxacı basanda oldu. geri də çox çətin qayıdır»):
+//  • «tixac» hissəsi: soyuq açılış → aşağı paneldə «Tıxac» (həqiqi toxunuş) → 3 s → brauzerin geri düyməsi; lent qismən və tam halda.
+//    Ayrıca Chrome-da, Android proses modeli ilə (ANDROID_FLAGS: xarici iframe əsas axında). Büdcələr tixac.kecid/geri/uzun.
+//  SPEED_PART=giris,klik,tixac (yalnız bu hissələr), SPEED_KLIK=menyu,tema (yalnız bu basışlar) — yerli ölçü üçün.
 // Bütün büdcələr tests/budce.json «speed» qrupundadır (sahib: bir yerdə; docs/qirmizi-xetler.md §3 «Büdcə cədvəli» ilə test tutuşdurur).
 // Yeni ölçülər (fcp, cls, bfcache …) ilk 10 planlı dövrədə (yeni.sert tarixinədək) yalnız xəbərdarlıqdır — runner-in səs-küyü görülsün.
 //
@@ -63,7 +66,8 @@ const ANALYTICS = ["*gc.zgo.at*", "*goatcounter.com*", "*google-analytics.com*"]
 // Gecə yoxlamaları (--third-party, --pages, --data) səs-küysüzdür və öz qaydası ilə dərhal qırmızıdır (--pages: versiya artımından 24 saat).
 const NEW = ["fcp", "fcpAfterCss", "preFcpLongTaskMax", "preFcpLongTaskSum", "cls", "heroLoads", "bfcache", "storyCold", "requests"];
 const NEW2 = ["inp", "klik.gorunme", "klik.sebeke", "giris.sehife"]; // 2026-11-24: giriş qapıları və toxunuşlar — yeni.sert2-dək yalnız xəbərdarlıq
-const WARN_ONLY = new Set([...(Date.now() < Date.parse(LIMITS["yeni.sert"]) ? NEW : []), ...(Date.now() < Date.parse(LIMITS["yeni.sert2"]) ? NEW2 : [])]);
+const NEW3 = ["tixac.kecid", "tixac.geri", "tixac.uzun"]; // 2026-12-06: Tıxac → geri (sahibin telefonu) — yeni.sert3-dək yalnız xəbərdarlıq, rəqəmlər sahibin qərarıdır
+const WARN_ONLY = new Set([...(Date.now() < Date.parse(LIMITS["yeni.sert"]) ? NEW : []), ...(Date.now() < Date.parse(LIMITS["yeni.sert2"]) ? NEW2 : []), ...(Date.now() < Date.parse(LIMITS["yeni.sert3"]) ? NEW3 : [])]);
 // A/B-də tutuşdurulan ölçülər (ana səhifənin soyuq açılışı).
 const AB_KEYS = { fcp: "ilk boya", first: "görünmə", preFcpLongTaskSum: "boyadan əvvəl uzun işlər", lcp: "LCP", lt: "uzun işlər (5 s)" };
 
@@ -92,6 +96,7 @@ function line(r) {
   if (r.kind === "klik") return `${head} INP ${p(r.inp, 4)} görünmə ${p(r.vis, 5)} uzun ${p(r.ltMax, 4)}${r.median != null ? ` median ${r.median}` : ""}${tail}`;
   if (r.kind === "ab") return `${head} ${Object.entries(r.cmp).map(([k, c]) => `${AB_KEYS[k]} ${c.A}→${c.B} (hədd +${c.tol})`).join("  ")}${tail}`;
   if (r.kind === "bfcache") return `${head} ${r.value}${r.ilk ? ` (yavaşlatma ilə: ${r.ilk})` : ""}${num(r.back) ? `  geri ${r.back} ms` : ""}${tail}`;
+  if (r.kind === "tixac") return `${head} keçid ${p(r.kecid, 5)}/${p(r.tam, 5)}${r.kecidSkel ? " skelet" : ""} INP ${p(r.inp, 4)} səhifədə uzun ${p(r.tixLt, 5)}/${p(r.tixLtMax, 4)} iframe ${r.iframe}  geri ${p(r.geri, 5)}${r.geriSkel ? " skelet" : ""} basış ${r.backs} uzun ${p(r.geriLt, 5)}/${p(r.geriLtMax, 4)} y ${r.y0}→${r.y}${tail}`;
   if (r.kind === "ucuncu") return `${head} ${r.status}${r.location ? " → " + r.location : ""}${tail}`;
   if (r.kind === "sehife") return `${head} v${r.ver}: köhnə ${r.old}/${r.total} (${(r.share * 100).toFixed(1)}%)  nümunə ${(r.sample || []).length}: app.min.js ${(r.sample || []).filter(s => s.min).length}, app.js ${(r.sample || []).filter(s => s.src).length}${r.bump && r.bump.at ? `  versiya artımı ${r.bump.at}` : ""}${tail}`;
   if (r.kind === "data") return `${head} ${p(r.bytes, 7)} B gzip / ${r.limit} (${r.file || "-"}, ${r.wire || "-"})${tail}`;
@@ -106,14 +111,18 @@ function chromePath() {
 }
 // Chrome yavaş runner-də (GitHub qəzasından sonra, 2026-11-09) 10 s-də açılmadı: xəta atıldı, amma açıq qalan proses işi 40 dəqiqə
 // asılı saxladı. İndi 30 s gözləyir, alınmasa prosesi öldürüb bir dəfə yenidən cəhd edir; main xətası prosesi dərhal bitirir.
-async function launch(attempt = 1) {
+// flags: əlavə Chrome bayraqları. Tıxac → geri ssenarisi Android-in proses modeli ilə gedir (--disable-site-isolation-trials): Android
+// Chrome-da sayt izolyasiyası yalnız giriş edilən saytlara şamildir, Waze iframe-i 8ulduz.az ilə EYNİ prosesdə və əsas axında işləyir.
+// Kompüterin başsız Chrome-u onu ayrı prosesə çıxarır və telefonun gördüyü uzun işləri görmür.
+const ANDROID_FLAGS = ["--disable-site-isolation-trials", "--disable-features=IsolateOrigins,site-per-process"];
+async function launch(attempt = 1, flags = []) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "speed-"));
-  const proc = spawn(chromePath(), ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--mute-audio", "--no-sandbox", "--enable-features=BackForwardCache", "about:blank"], { stdio: "ignore" });
+  const proc = spawn(chromePath(), ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--mute-audio", "--no-sandbox", "--enable-features=BackForwardCache", ...flags, "about:blank"], { stdio: "ignore" });
   const portFile = path.join(dir, "DevToolsActivePort");
   for (let i = 0; i < 300 && !fs.existsSync(portFile) && proc.exitCode === null; i++) await sleep(100);
   if (!fs.existsSync(portFile)) {
     try { proc.kill("SIGKILL"); } catch {}
-    if (attempt < 2) { console.log("Chrome 30 s-də açılmadı, yenidən cəhd…"); return launch(attempt + 1); }
+    if (attempt < 2) { console.log("Chrome 30 s-də açılmadı, yenidən cəhd…"); return launch(attempt + 1, flags); }
     throw new Error("Chrome açılmadı (DevToolsActivePort yoxdur)");
   }
   const [port, wsPath] = fs.readFileSync(portFile, "utf8").split("\n");
@@ -353,8 +362,8 @@ async function dataCheck() {
 }
 
 // ---- brauzer ölçüləri ---------------------------------------------------------------------------------------------------------------
-async function browser() {
-  const { proc, dir, ws } = await launch();
+async function browser(o = {}) {
+  const { proc, dir, ws } = await launch(1, o.android ? ANDROID_FLAGS : []);
   const c = await cdp(ws);
   try {
     const { targetId } = await c.send("Target.createTarget", { url: "about:blank" });
@@ -649,6 +658,89 @@ async function browser() {
       add("klik", "axtarışa yazmaq (hər hərf)", yr, num(LIMITS.inp) && yr.inp > LIMITS.inp && !WARN_ONLY.has("inp") ? [`INP ${yr.inp} > ${LIMITS.inp}`] : [], num(LIMITS.inp) && yr.inp > LIMITS.inp && WARN_ONLY.has("inp") ? [`INP ${yr.inp} > ${LIMITS.inp}`] : []);
       await evaluate(`(() => { const q = document.querySelector("#q"); q.value = ""; q.dispatchEvent(new Event("input", { bubbles: true })); q.blur(); })()`);
     };
+    // 9) Tıxac → geri (sahib 2026-12-06, telefon: «sayt ümumiyyətlə gec işləyir. bu tıxacı basanda oldu. geri də çox çətin qayıdır»;
+    // ekranda Tıxac əvəzinə ana səhifənin boz skeleti). Ayrıca Chrome-da, Android proses modeli ilə (ANDROID_FLAGS): xarici xəritənin
+    // iframe-i əsas axındadır. Oxucunun yolu: soyuq açılış → aşağı paneldə «Tıxac» (həqiqi toxunuş) → səhifədə 3 s → geri (brauzerin geri
+    // düyməsi: Page.navigateToHistoryEntry, ana səhifəyə çatana qədər, ən çox 4 dəfə). Iki hal: «erkən» — ilk ekran görünən kimi (lent hələ
+    // qismən, first.json; sahibin halı), «tam lent» — tam lent gələndən sonra, ana səhifə 1600 px aşağı sürüşdürülüb.
+    // Ölçülər: keçid (toxunuş → Tıxac səhifəsinin xəritə yeri + kadr), skelet görünürmü, səhifədə 3 s-in uzun işləri, geri (ilk geri →
+    // ana səhifənin kartları skeletsiz + kadr), geri basış sayı, qayıdandan sonrakı 3 s-in uzun işləri, sürüşmə yeri.
+    const TIXG = `(() => {
+      const g = window.__tg = { lt: [], ev: [] };
+      try { new PerformanceObserver(l => l.getEntries().forEach(e => g.lt.push([e.startTime, e.duration]))).observe({ type: "longtask", buffered: true }); } catch (e) {}
+      try { new PerformanceObserver(l => l.getEntries().forEach(e => { if (e.interactionId) g.ev.push([e.startTime, e.duration]); })).observe({ type: "event", durationThreshold: 16, buffered: true }); } catch (e) {}
+      g.watch = (want, bad, full = want) => {
+        const w = g.w = { t0: performance.now(), hit: null, vis: null, full: null, skel: false };
+        const seen = (k, sel) => { if (w[k] === null && document.querySelector(sel)) { w[k] = 0; requestAnimationFrame(() => setTimeout(() => { w[k] = performance.now(); })); } };
+        const look = () => { if (document.querySelector(bad)) w.skel = true; else { seen("vis", want); seen("full", full); } };
+        w.mo = new MutationObserver(look); w.mo.observe(document.documentElement, { childList: true, subtree: true }); look();
+        return true;
+      };
+      g.read = ms => {
+        const w = g.w; w.mo.disconnect();
+        const lt = g.lt.filter(e => e[0] >= w.t0 - 1 && e[0] < w.t0 + ms), ev = g.ev.filter(e => e[0] >= w.t0 - 1);
+        const at = k => w[k] ? Math.round(w[k] - w.t0) : null;
+        return { vis: at("vis"), full: at("full"), skel: w.skel, lt: Math.round(lt.reduce((s, e) => s + e[1], 0)), ltMax: Math.round(Math.max(0, ...lt.map(e => e[1]))),
+          inp: ev.length ? Math.round(Math.max(...ev.map(e => e[1]))) : 0, y: Math.round(scrollY), hash: location.hash, frames: document.querySelectorAll("#view iframe").length };
+      };
+    })()`;
+    const TIX_WANT = "#view .page-h h1", TIX_FULL = "#view .tix-map", HOME_WANT = "#view .hero-main, #view article.card", SKEL = "#view .skel";
+    const tixOnce = async early => {
+      await park(BASE);
+      await send("Network.clearBrowserCache"); await send("Storage.clearDataForOrigin", { origin: new URL(BASE).origin, storageTypes: "all" }).catch(() => {});
+      await send("Page.navigate", { url: BASE });
+      for (let i = 0; i < 150; i++) { await sleep(100); if (num(await evaluate("window.__m && __m.visible").catch(() => null))) break; }
+      await sleep(early ? 300 : 8000);
+      await evaluate(TIXG);
+      if (!early) { await evaluate("scrollTo(0, 1600)"); await sleep(500); }
+      const y0 = await evaluate("Math.round(scrollY)");
+      const xy = await evaluate(`(() => { const r = document.querySelector('.tabbar [data-tab="traffic"]').getBoundingClientRect(); return [Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)]; })()`);
+      await evaluate(`__tg.watch(${JSON.stringify(TIX_WANT)}, ${JSON.stringify(SKEL)}, ${JSON.stringify(TIX_FULL)})`);
+      const t0 = Date.now();
+      await touch(xy);
+      for (let i = 0; i < 160 && !(await evaluate("__tg.w.full").catch(() => false)); i++) await sleep(50);
+      await sleep(Math.max(0, t0 + 3000 - Date.now()));
+      const go = await evaluate("__tg.read(3000)");
+      // Geri: brauzerin geri düyməsi, ana səhifəyə çatana qədər (xəritənin iframe-i öz tarixçəsini yazırsa bir basış kifayət etmir).
+      await evaluate(`__tg.watch(${JSON.stringify(HOME_WANT)}, ${JSON.stringify(SKEL)})`);
+      const t1 = Date.now(); let backs = 0;
+      for (; backs < 4; ) {
+        const { currentIndex, entries } = await send("Page.getNavigationHistory");
+        if (!entries[currentIndex - 1]) break;
+        backs++;
+        await send("Page.navigateToHistoryEntry", { entryId: entries[currentIndex - 1].id });
+        await sleep(800);
+        if (/^(#\/?)?$/.test(await evaluate("location.hash"))) break;
+      }
+      for (let i = 0; i < 160 && !(await evaluate("__tg.w.full").catch(() => false)); i++) await sleep(50);
+      await sleep(Math.max(0, t1 + 3000 - Date.now()));
+      const back = await evaluate("__tg.read(3000)");
+      return { kecid: go.vis, tam: go.full, kecidSkel: go.skel, inp: go.inp, tixLt: go.lt, tixLtMax: go.ltMax, iframe: go.frames, geri: back.vis, geriSkel: back.skel, backs, home: /^(#\/?)?$/.test(back.hash), geriLt: back.lt, geriLtMax: back.ltMax, y0, y: back.y };
+    };
+    const tixacGeri = async () => {
+      for (const [early, name] of [[true, "erkən (lent qismən)"], [false, "tam lent, 1600 px aşağıda"]]) {
+        const runs = [];
+        for (let i = 0; i < REPS; i++) runs.push(await tixOnce(early));
+        const r = { ...runs[runs.length - 1] };
+        for (const k of ["kecid", "tam", "inp", "tixLt", "tixLtMax", "geri", "geriLt", "geriLtMax", "backs", "y"]) r[k] = median(runs.map(x => x[k]));
+        r.kecidSkel = runs.some(x => x.kecidSkel); r.geriSkel = runs.some(x => x.geriSkel); r.home = runs.every(x => x.home);
+        if (runs.length > 1) r.runs = runs.map(x => [x.kecid, x.tam, x.tixLt, x.geri, x.geriLt, x.backs]);
+        const over = [], soft = [], lim = (k, v, label) => { if (num(v) && num(LIMITS[k]) && v > LIMITS[k]) (WARN_ONLY.has(k) ? soft : over).push(`${label} ${v} > ${LIMITS[k]}`); };
+        const must = (k, ok, label) => { if (!ok) (WARN_ONLY.has(k) ? soft : over).push(label); };
+        must("tixac.kecid", r.kecid != null && r.tam != null, "Tıxac səhifəsi 8 s-də görünmədi");
+        must("tixac.kecid", !r.kecidSkel, "Tıxac basılanda skelet göründü");
+        lim("tixac.kecid", r.kecid, "keçid (səhifə dəyişdi)");
+        if (num(r.tam) && num(LIMITS["klik.sebeke"]) && r.tam > LIMITS["klik.sebeke"]) (WARN_ONLY.has("tixac.kecid") ? soft : over).push(`keçid (modul və xəritə yeri) ${r.tam} > ${LIMITS["klik.sebeke"]}`);
+        lim("tixac.uzun", r.tixLt, "Tıxac səhifəsində uzun işlər (3 s)");
+        must("tixac.geri", r.home && r.backs <= 1, `ana səhifəyə ${r.backs} geri basışı ilə${r.home ? "" : " çatmadı"}`);
+        must("tixac.geri", r.geri != null && !r.geriSkel, r.geri == null ? "geri qayıdanda kartlar görünmədi" : "geri qayıdanda skelet göründü");
+        lim("tixac.geri", r.geri, "geri");
+        lim("tixac.uzun", r.geriLt, "qayıdandan sonra uzun işlər (3 s)");
+        if (!early) must("tixac.geri", Math.abs(r.y - r.y0) <= 50, `sürüşmə yeri itdi (${r.y0} → ${r.y} px)`);
+        add("tixac", name, r, over, soft);
+      }
+    };
+    if (o.tixac) return await tixacGeri();
     if (PART.size) { if (PART.has("giris")) await giris(); if (PART.has("klik")) await klik(); return; }
     // A/B: baza nüsxəsi eyni anda, növbə ilə A, B, A, B, A, B (hər biri REPS dəfə) — dəqiqənin səs-küyü hər ikisinə eyni düşür.
     // Qırmızı: median(B) − median(A) > max(spread(A), ab.pay × median(A), ab.min); spread = A ölçülərinin max − min.
@@ -778,6 +870,11 @@ function summary() {
     md.push("", "| Toxunuş | INP | görünmə | uzun iş |", "|---|---|---|---|");
     for (const r of klik) md.push(`| ${r.name} | ${fmt(r.inp)} | ${fmt(r.vis)} | ${fmt(r.ltMax)} |`);
   }
+  const tix = rows.filter(r => r.kind === "tixac");
+  if (tix.length) {
+    md.push("", "| Tıxac → geri (4×, Android) | keçid / tam | skelet | INP | səhifədə uzun (3 s) | geri | geri basışı | qayıdandan sonra uzun (3 s) | sürüşmə |", "|---|---|---|---|---|---|---|---|---|");
+    for (const r of tix) md.push(`| ${r.name} | ${fmt(r.kecid)} / ${fmt(r.tam)} | ${r.kecidSkel || r.geriSkel ? "var" : "yox"} | ${fmt(r.inp)} | ${fmt(r.tixLt)} | ${fmt(r.geri)} | ${fmt(r.backs)} | ${fmt(r.geriLt)} | ${r.y0} → ${r.y} |`);
+  }
   for (const r of rows.filter(r => ["ab", "bfcache", "sehife"].includes(r.kind))) md.push("", "- " + line(r).replace(/\s+/g, " "));
   if (fail.length) md.push("", `**Büdcəni keçənlər (${fail.length})**`, ...fail.map(f => "- ✗ " + f));
   if (warn.length) md.push("", `**Xəbərdarlıqlar (${warn.length}; yeni büdcələr ${String(LIMITS["yeni.sert"]).slice(0, 10)}-dən sərt)**`, ...warn.map(w => "- ⚠ " + w));
@@ -789,7 +886,8 @@ async function main() {
   if (NIGHT.third) await thirdParty();
   if (NIGHT.pages) await pagesCheck();
   if (NIGHT.data) await dataCheck();
-  if (!process.env.SPEED_NO_BROWSER) await browser();
+  if (!process.env.SPEED_NO_BROWSER && (!PART.size || PART.has("giris") || PART.has("klik"))) await browser();
+  if (!process.env.SPEED_NO_BROWSER && !COLD_ONLY && (!PART.size || PART.has("tixac"))) await browser({ android: true, tixac: true }); // ayrıca Chrome, Android proses modeli
   if (imgStat.asked) console.log(`\nŞəkil keşi (img.8ulduz.az): brauzer ${imgStat.asked} dəfə istədi, Worker-dən ${imgStat.live} (yaddaşdan ${imgStat.asked - imgStat.live}${IMG_DIR ? `, o cümlədən əvvəlki ölçülərdən ${imgStat.disk}` : ""}${imgStat.failed ? `, alınmayıb canlıya ${imgStat.failed}` : ""}).`);
   else if (imgStat.net) console.log(`\nŞəkil keşi (img.8ulduz.az, SPEED_IMG_LIVE): Worker-ə ${imgStat.net} sorğu.`);
   const worst = rows.filter(r => !["cold", "ab", "bfcache", "ucuncu", "sehife", "data"].includes(r.kind) && num(r.first)).sort((a, b) => b.first - a.first).slice(0, 8);
