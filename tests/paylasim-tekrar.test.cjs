@@ -168,6 +168,8 @@ test("the plan: tekrarPlanla dispatches video-yeniden.yml for the failed network
   assert.equal(sorgu.length, 1);
   assert.match(sorgu[0].url, /\/repos\/8ulduz\/8ulduz\/actions\/workflows\/video-yeniden\.yml\/dispatches$/);
   assert.deepEqual(sorgu[0].body, { ref: "main", inputs: { run_id: "47000000001", sebeke: "instagram", gecikme_deq: "15", sonra: "true", pt: String(PT), cehd: "1" } });
+  // pt və cehd jurnalda: video-yeniden-i əl ilə işlətmək üçün (koordinator, 2026-12-06 — dovşan, iş 47672080204 «skipped» oldu).
+  assert.ok(logs.some(l => l.startsWith("instagram: sonra göndər — ") && l.includes(`(video-yeniden, 1-ci plan, pt ${PT}, cehd 1; səbəb: `)), logs.join("\n"));
   const e = st.sg["47000000001:instagram"];
   assert.deepEqual([e.pt, e.c, e.planC, e.e, e.title], [String(PT), 1, 1, "media: 500 server", X.title]);
   // Eyni cəhd yenidən: dispatch yoxdur.

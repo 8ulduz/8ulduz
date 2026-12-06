@@ -898,6 +898,24 @@ def fixed_source_date(link, now=None):
     except (ValueError, OverflowError, OSError):
         return ""
 
+# Lentdəki saat Bakı vaxtıdır, yanına yazılan qurşaq isə səhvdir (gecikmə ölçüsü, 2026-12-06; sahibin şikayəti «yeni xəbərlər 3-5 dəq
+# olur»). Qol.az və 525.az «+0500» yazır: main tarixçəsində 24 saatda bütün xəbərləri sabit ~60 dəqiqə «gec» görünürdü, kartda «1 saat
+# əvvəl» yazılır, xəbər lentin dibinə düşürdü. AzVision.az Bakı saatını «+0000» ilə yazır: təzə xəbər 4 saat gələcəkdə görünür, to_iso onu
+# «indi»yə endirir, köhnəsi isə təzə kimi qalxır. Bu mənbələrdə saat Bakı vaxtı kimi oxunur. Başqa mənbədə qurşaq dəyişmir: «+0300»
+# yazan sayt saatı düzgün çevirmiş də ola bilər, onu ancaq ölçü sübut edəndə buraya əlavə edin.
+FEED_BAKU_CLOCK = {"Qol.az", "525.az", "AzVision.az"}
+
+
+def fix_feed_date(source, pub):
+    """Lentin tarix sətri; FEED_BAKU_CLOCK mənbəsində saat Bakı vaxtı kimi oxunur (+04:00 ilə). Təkrar çağırış eyni nəticəni verir."""
+    if source not in FEED_BAKU_CLOCK:
+        return pub
+    dt = _pub_dt(pub)
+    if dt is None:
+        return pub
+    return dt.replace(tzinfo=BAKU).isoformat(timespec="seconds")
+
+
 def _pub_dt(pub):
     """Lentin tarix sətri -> datetime; oxunmursa None (RFC 822 və ISO 8601)."""
     if not pub or not isinstance(pub, str):
@@ -1596,6 +1614,40 @@ def live_sources(rows):
     dəyişmir; dəyişən yalnız dövrənin «ok» işarəsidir."""
     return sum(1 for row in rows if not row.get("error") and row.get("count", 0) > 0 and row.get("name") not in SLOW_ONLY_FEEDS)
 
+# ---- Aşkarlama gecikməsi (sahib 2026-12-06: «yeni xəbərlər 3-5 dəq olur») ----
+# Lentdə ilk dəfə görünən hər Azərbaycan xəbəri üçün: ümumi gecikmə (bu sorğu − xəbərin tarixi), onun mənbəyə aid hissəsi (əvvəlki
+# sorğuda xəbər tarixi keçmişdi, amma lentdə hələ yox idi) və iki sorğu arasındakı boşluq (alınmayan, dayandırılan, gec qalan lent).
+# Yalnız artıq oxunmuş lentlərdən hesablanır: şəbəkə sorğusu yoxdur, dövrəyə yük ~1 ms (qırmızı xətt 1). Nəticə jurnala bir sətirdir
+# («⏱ gecikmə {...}»); gündəlik yoxlama (.github/workflows/gecikme.yml, .github/scripts/gecikme.cjs) son 24 saatın sətirlərini yığır.
+DELAY_TAG = "⏱ gecikmə "
+DELAY_TRACK_S = 900      # əvvəlki sorğu bundan köhnədirsə (işin ilk dövrəsi, uzun fasilə) «yeni» elementlər yeni deyil: sayılmır
+DELAY_MAX_S = 86400      # bir gündən köhnə tarix: tarix xətası və ya köhnə xəbər, ölçüyə düşmür
+
+
+def feed_delays(source, old, entry):
+    """Bu sorğuda lentdə ilk dəfə görünən elementlər: [[ümumi, mənbə hissəsi, sorğu boşluğu], ...] saniyə ilə.
+    Ünvan dəyişibsə (birbaşa lent ↔ Telegram/Google News) müqayisə olunmur: ehtiyat lentin bütün elementləri «yeni» görünərdi."""
+    prev_at, at = old.get("at") or 0, entry.get("at") or 0
+    if not prev_at or at <= prev_at or at - prev_at > DELAY_TRACK_S or not old.get("items") or entry.get("items") is old.get("items") \
+            or (entry.get("url") or "") != (old.get("url") or ""):
+        return []
+    known = {it.get("link") for it in old["items"]}
+    out = []
+    for it in entry.get("items") or []:
+        if it.get("link") in known:
+            continue
+        dt = _pub_dt(fix_feed_date(source, it.get("pubDate")))
+        if dt is None:
+            continue
+        p = dt.timestamp()
+        total = at - p
+        if total < -300 or total > DELAY_MAX_S:
+            continue
+        total = max(0.0, total)
+        out.append([round(total), round(min(total, max(0.0, prev_at - p))), round(at - prev_at)])
+    return out
+
+
 def collect_fast():
     """(results, official items, official errors). Heç bir lent dövrəni FAST_BUDGET_S-dən çox saxlamır."""
     cache = _read_json(FEED_CACHE, {})
@@ -1613,7 +1665,7 @@ def collect_fast():
     wait([future for _, future in futures] + [official], timeout=FAST_BUDGET_S)
     pool.shutdown(wait=False, cancel_futures=True)
     off_pool.shutdown(wait=False, cancel_futures=True)
-    now, results = time.time(), []
+    now, results, delays = time.time(), [], {}
     LATE_FEEDS.clear()
     for feed, future in futures:
         old = cache.get(feed[0]) or {}
@@ -1621,12 +1673,21 @@ def collect_fast():
             entry = dict(future.result())
             if entry.pop("late", False):
                 LATE_FEEDS.add(feed[0])
+            elif feed[2] == "az":
+                try:
+                    found = feed_delays(feed[0], old, entry)
+                    if found:
+                        delays[feed[0]] = found
+                except Exception:
+                    pass
         else:
             usable = old.get("items") and now - old.get("at", 0) < STALE_FEED_S
             fails = old.get("fails", 0) + 1
             entry = {**old, "err": None if usable else "vaxt bitdi", "fails": fails, "pausedAt": now if fails >= FEED_FAILS_BEFORE_PAUSE else 0}
             LATE_FEEDS.add(feed[0])
         cache[feed[0]] = entry
+    if delays:
+        print("  " + DELAY_TAG + json.dumps(delays, ensure_ascii=False, separators=(",", ":")), flush=True)
     # Hamısı birdən alınmırsa səbəb bizdədir (DNS, şəbəkə): növbəti dövrə hamısını yenidən oxumalıdır.
     paused = [name for name, entry in cache.items() if now - entry.get("pausedAt", 0) < FEED_RETRY_S]
     if len(paused) > len(FEEDS) * FEED_PAUSE_MAX_SHARE:
@@ -8456,11 +8517,16 @@ def main(fast=False):
             empty.append(source)
         for it in items if source not in bulk else []:
             try:
+                if source in FEED_BAKU_CLOCK:
+                    it["pubDate"] = fix_feed_date(source, it.get("pubDate"))
                 if it["link"] in seen or is_junk(it["link"]):
                     # Match TV şəkli lentə sonra əlavə edir: artıq görülmüş xəbər şəkilsiz qalmasın (şəbəkə sorğusu yoxdur).
                     known = old_by_url.get(it["link"])
                     if known is not None and not known.get("imageUrl") and it.get("image"):
                         known["imageUrl"] = it["image"]
+                    # Düzəlişdən əvvəl səhv qurşaqla yazılmış sətir də düzəlsin (sətir hesabıdır, sorğu yoxdur).
+                    if known is not None and source in FEED_BAKU_CLOCK and known.get("source") == source and _pub_dt(it.get("pubDate")):
+                        known["publishedAt"] = to_iso(it["pubDate"])
                     continue
                 key = story_key(it["link"])
                 if key and key in old_by_key:

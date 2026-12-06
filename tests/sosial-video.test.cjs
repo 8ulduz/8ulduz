@@ -197,7 +197,14 @@ test("video: encoder settings match Facebook/Instagram Reels and TikTok (9:16, H
   const p = V.prepare(fixture, { cats }), t = V.timeline(p, null);
   const a = V.ffmpegArgs({ tl: t, assFile: "v.ass", logo: "L.png", voiceFile: "ses.wav", out: "o.mp4" }), at = k => a[a.indexOf(k) + 1];
   assert.equal(at("-c:v"), "libx264"); assert.equal(at("-pix_fmt"), "yuv420p"); assert.equal(at("-r"), "30"); assert.equal(at("-g"), "60");
-  assert.equal(at("-c:a"), "aac"); assert.equal(at("-ar"), "48000"); assert.equal(at("-ac"), "2"); assert.equal(at("-movflags"), "+faststart");
+  assert.equal(at("-c:a"), "aac"); assert.equal(at("-ar"), "48000"); assert.equal(at("-ac"), "2");
+  // Meta Reels spesifikasiyası (developers.facebook.com … ig-user/media, «Reel Specifications»): «MOV or MP4, no edit lists, moov atom
+  // at the front», «closed GOP, 4:2:0», 23–60 FPS, AAC 48 kHz. Dovşan videosu (iş 47644201959) hər iki izdə elst daşıyırdı (2026-12-06).
+  assert.equal(at("-movflags"), "+faststart+negative_cts_offsets", "moov əvvəldə; ilk kadr edit list-siz 0-da");
+  assert.equal(at("-use_editlist"), "0", "edit list yazılmır");
+  assert.equal(at("-keyint_min"), "60"); assert.equal(at("-sc_threshold"), "0", "keyframe düz 2 s-dən bir (sabit GOP)");
+  assert.equal(at("-profile:v"), "high"); assert.equal(at("-b:a"), "128k");
+  assert.ok(a.indexOf("-use_editlist") > a.indexOf("-filter_complex") && a.indexOf("-use_editlist") < a.indexOf("o.mp4"), "çıxış seçimidir (girişdən sonra)");
   assert.equal(at("-t"), t.duration.toFixed(2));
   assert.match(a[a.indexOf("-filter_complex") + 1], /adelay=350:all=1/, "səs dərhal (0,35 s) başlayır: başlıq oxunmur, ilk saniyə sükutla getmir");
   assert.match(a[a.indexOf("-filter_complex") + 1], /loudnorm=I=-16/, "səs səviyyəsi sosial şəbəkə normasında");

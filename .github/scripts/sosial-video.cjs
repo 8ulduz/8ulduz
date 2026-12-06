@@ -1214,6 +1214,15 @@ function networks(env = process.env, { gozle = wait, indi = Date.now } = {}) {
         }
         return { vaxt: st || "?" };
       };
+      // Diaqnostika (koordinator, 2026-12-06: dovşan yeni kodla da 2×300 s IN_PROGRESS qaldı, səbəb görünmürdü): rədd anında və emal
+      // gözləməsi bitəndə konteynerin xam vəziyyəti jurnala — status_code, status mətni, video_status (uploading/processing/publishing
+      // phase). Sahə tanınmasa (Graph xətası) xəta mətni yazılır və status ayrıca soruşulur. Qaytarır: video_status (və ya null).
+      const diaq = async (id, an) => {
+        let r = await get(`${root}${id}?fields=status_code,status,video_status&${q}`), xam = "";
+        if (r?.error) { xam = `video_status sorğusu: ${JSON.stringify(r.error).slice(0, 200)}; `; r = await get(`${root}${id}?fields=status_code,status&${q}`); }
+        log(`instagram: konteyner ${decodeURIComponent(id)} (${an}): status_code=${r?.status_code ?? "?"}; status=«${String(r?.status ?? "?").slice(0, 200)}»; ${xam}video_status=${JSON.stringify(r?.video_status ?? null).slice(0, 500)}`);
+        return r?.video_status || null;
+      };
       let init, son = "", t = 0, hazir = false;
       for (; t < cehd; t++) {
         if (t) {
@@ -1227,11 +1236,10 @@ function networks(env = process.env, { gozle = wait, indi = Date.now } = {}) {
         const id = encodeURIComponent(init.id), url = init.uri || `https://rupload.facebook.com/ig-api-upload/${ver}/${init.id}`;
         let up = await upload(f, url, this.token, video), upj = await json(up);
         const alindi = () => up.ok && upj?.success !== false;
-        // Server faylın hamısını almayıbsa qalanı eyni konteynerə (ən çox 2 dəfə). video_status ayrıca soruşulur: sahə tanınmasa
-        // status_code sorğusu pozulmasın.
+        // Server faylın hamısını almayıbsa qalanı eyni konteynerə (ən çox 2 dəfə); bayt sayı diaqnostikanın video_status-undan.
         let b = NaN;
         for (let k = 0; k < 2 && !alindi(); k++) {
-          b = Number((await get(`${root}${id}?fields=video_status&${q}`))?.video_status?.uploading_phase?.bytes_transferred);
+          b = Number((await diaq(id, `rədd: ${xetaOf(up, upj).slice(0, 120)}`))?.uploading_phase?.bytes_transferred);
           if (!(b > 0 && b < video.length)) break;
           log(`instagram: server faylın ${b}/${video.length} baytını alıb (${xetaOf(up, upj)}) — qalanı eyni konteynerə`);
           up = await upload(f, url, this.token, video, b); upj = await json(up);
@@ -1241,6 +1249,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now } = {}) {
         if (!ok && b === 0) { son = `${xetaOf(up, upj)}; server faylı almayıb`; continue; }
         if (!ok) log(`instagram: yükləmə cavabı xəta idi (${xetaOf(up, upj)}) — konteynerin emalı gözlənilir (ən çox ${emalS} s)`);
         const e = await emal(id);
+        if (!e.ok) await diaq(id, e.xeta ? `emal ${e.xeta.split(" ")[0]}` : `gözləmə bitdi, ${emalS} s`);
         if (e.ok) { if (!ok) log("instagram: yükləmə cavabı xəta idi, amma konteyner hazırdır — yenidən yüklənmir"); hazir = true; break; }
         if (ok) return { ok: false, error: e.xeta ? `emal: ${e.xeta}` : `emal ${emalS} s-də bitmədi (${e.vaxt})` };
         son = `${xetaOf(up, upj)}; konteyner: ${e.xeta || e.vaxt}`;

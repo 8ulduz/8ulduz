@@ -18,7 +18,7 @@
 //            menbeVideo  { file, kredit } — mənbə saytının öz videosu (video-menbe.cjs): oxunursa fon odur, «Görüntü: <kredit>»
 //            sekiller  [{ file, w, h }] — xəbərin şəkilləri (video-sekil.cjs): video və klip yoxdursa fon onlardır, «Görüntü: <goruntuMenbe>»
 //            ses   false → səssiz (boş səs izi)
-//   çıxış  — <çıxış>.mp4: MP4 (moov əvvəldə), H.264 High 4.1, yuv420p, 1080×1920 (9:16), 30 kadr/s, GOP 2 s, CRF 21 (≤8 Mbit/s),
+//   çıxış  — <çıxış>.mp4: MP4 (moov əvvəldə, edit list yoxdur), H.264 High 4.1, yuv420p, 1080×1920 (9:16), 30 kadr/s, GOP 2 s, CRF 21 (≤8 Mbit/s),
 //            AAC-LC 48 kHz stereo 128 kbit/s; MIN_S…MAX_S saniyə. Facebook Reels (3–90 s), Instagram Reels və TikTok qəbul edir.
 //            <çıxış>.json: xəbərin sahələri (id, own: true, title, summary, text, source, sourceUrl, category, lang, publishedAt) +
 //            { duration, width, height, bytes, …, cover_s, kadrlar, voice, parts }; mp4-də nişan comment=8ulduz.az (TikTok yükləyicisi)
@@ -1195,7 +1195,10 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
     "-c:v", "libx264", "-preset", preset, "-profile:v", "high", "-level:v", "4.1", "-crf", "21", "-maxrate", maxrateOf(D), "-bufsize", maxrateOf(D, 2),
     "-r", String(FPS), "-g", String(2 * FPS), "-keyint_min", String(2 * FPS), "-sc_threshold", "0", "-pix_fmt", "yuv420p",
     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
-    "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart",
+    // Edit list yoxdur (Meta Reels spesifikasiyası: «MOV or MP4, no edit lists, moov atom at the front»; koordinator, 2026-12-06,
+    // dovşan videosu: hər iki izdə elst var idi — B-kadr gecikməsi 2 kadr, AAC priming 1024 nümunə). negative_cts_offsets ilk kadrı
+    // edit list-siz 0-da başladır (ctts v1); səs 21 ms priming ilə başlayır (dodaq sinxronu həddindən çox aşağı).
+    "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-use_editlist", "0", "-movflags", "+faststart+negative_cts_offsets",
     // Öz videomuzun nişanı: TikTok yükləyicisi (tiktok.cjs) yalnız bu nişanlı faylı göndərir — X/reels videoları getməsin.
     "-metadata", "comment=8ulduz.az", out);
   return args;
@@ -1549,7 +1552,19 @@ async function render(a, out, opt = {}) {
   }
 }
 
-module.exports = { klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+// MP4 qutuları (ffprobe-suz): moov-un yeri və izlərdəki edit list (elst) girişləri. «Videonu yoxla» və video-yeniden (köhnə artefakt)
+// Meta Reels spesifikasiyasını yoxlayır: «no edit lists, moov atom at the front» (koordinator, 2026-12-06).
+function mp4Qutu(buf) {
+  const qutular = (s, e) => { const out = []; for (let o = s; o + 8 <= e;) { let n = buf.readUInt32BE(o), h = 8; if (n === 1) { n = Number(buf.readBigUInt64BE(o + 8)); h = 16; } else if (n === 0) n = e - o; if (n < h) break; out.push({ t: buf.toString("latin1", o + 4, o + 8), o, d: o + h, e: Math.min(e, o + n) }); o += n; } return out; };
+  const ust = qutular(0, buf.length), moov = ust.find(b => b.t === "moov"), mdat = ust.find(b => b.t === "mdat");
+  let elst = 0;
+  for (const trak of moov ? qutular(moov.d, moov.e).filter(b => b.t === "trak") : [])
+    for (const edts of qutular(trak.d, trak.e).filter(b => b.t === "edts"))
+      for (const el of qutular(edts.d, edts.e).filter(b => b.t === "elst")) elst += buf.readUInt32BE(el.d + 4);
+  return { moov: !!moov, faststart: !!moov && (!mdat || moov.o < mdat.o), elst };
+}
+
+module.exports = { mp4Qutu, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,

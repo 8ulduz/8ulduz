@@ -1,0 +1,61 @@
+name: Xəbər gecikməsi — gündəlik yoxlama
+# Sahib (2026-12-06): «yeni xəbərlər 3-5 dəq olur». Sürətli dövrə hər yeni Azərbaycan xəbərinin aşkarlama gecikməsini jurnala yazır
+# (updater.feed_delays, «⏱ gecikmə» sətri; şəbəkə sorğusu yoxdur). Bu iş son 24 saatın «Xəbərləri yenilə» jurnallarını oxuyur, hər mənbə
+# üçün median və p90-ı işin xülasəsinə yazır. Hədd aşılanda «[sağlamlıq] Xəbər gecikir» issue-su açılır, düzələndə özü bağlanır.
+# Hədd: bütün xəbərlərin aşkarlama medianı ≤ 2 dəq; mənbə üzrə bizim hissə median ≤ 2 dəq, p90 ≤ 4 dəq (.github/scripts/gecikme.cjs).
+# YALNIZ OXUYUR: main-ə yazmır, lentə toxunmur.
+#
+# Nə vaxt işləyir: yeniləmə nəzarətçisi zənciri (watchdog.yml) gündə bir dəfə dispatch edir — bu reponun cədvəli etibarsızdır;
+# cədvəl ehtiyatdır. Söndürmək: Variables GECIKME=0.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 5 * * *"
+  pull_request:
+    paths:
+      - .github/scripts/gecikme.cjs
+      - .github/scripts/saglamliq.cjs
+      - .github/workflows/gecikme.yml
+      - .github/workflows/watchdog.yml
+      - updater.py
+      - tests/gecikme.test.cjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gecikme-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  yoxla:
+    if: (vars.GECIKME || '1') != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read    # update.yml işlərinin jurnalı
+      issues: write    # «[sağlamlıq] Xəbər gecikir»
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts/gecikme.cjs
+            .github/scripts/saglamliq.cjs
+            .github/workflows/gecikme.yml
+            .github/workflows/watchdog.yml
+            updater.py
+            tests/gecikme.test.cjs
+          sparse-checkout-cone-mode: false
+      - name: Test
+        run: node --test tests/gecikme.test.cjs
+      # PR-da yalnız test: jurnal main-in işlərindədir, issue-nu PR yazmır.
+      - name: Son 24 saatın gecikməsi
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: node .github/scripts/gecikme.cjs

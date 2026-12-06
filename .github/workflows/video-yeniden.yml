@@ -258,8 +258,24 @@ jobs:
   # hazırlanmır: ilk işin artefaktı. «sosial-video.cjs tekrar» yalnız həmin şəbəkəyə göndərir — vəziyyətdə yazısı varsa, platformanın öz
   # siyahısında (platformaTekrar) varsa, Facebook növbəsi (fbNovbe) və ya nəzarətçinin bloku saxlayırsa göndərmir; alınmasa ikinci cəhdi
   # özü planlayır (ən çox 2). Nəticə vəziyyətə «video-durum» fərqi kimi gedir (növbəti video seçən birləşdirir), keşə yazılmır.
+  # Əl ilə FB/IG təkrarı: pt və ya cehd verilməyibsə meta işi ötürülürdü və bütün iş «skipped» görünürdü (koordinator, 2026-12-06,
+  # iş 47672080204). İndi aydın xəta: nə verilməlidir və haradan götürülür.
+  meta-giris:
+    if: github.ref == 'refs/heads/main' && (inputs.sebeke == 'facebook' || inputs.sebeke == 'instagram') && (!(inputs.cehd == '1' || inputs.cehd == '2') || inputs.pt == '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: pt və cehd lazımdır
+        env:
+          SEBEKE: ${{ inputs.sebeke }}
+          PT: ${{ inputs.pt }}
+          CEHD: ${{ inputs.cehd }}
+        run: |
+          echo "::error::$SEBEKE təkrarı üçün pt və cehd lazımdır (verilən: pt='$PT', cehd='$CEHD'). pt — ilk paylaşımın pəncərə jurnalı açarı: ilk işin «Paylaş» jurnalında «$SEBEKE: sonra göndər — … pt <ədəd>, cehd 1» sətrində və ya əvvəlki təkrarın «PT:» sətrində. Əl ilə bir dəfəlik göndərmə üçün cehd=2 verin: alınmasa növbəti cəhd planlanmır."
+          exit 1
   meta:
-    if: github.ref == 'refs/heads/main' && (inputs.sebeke == 'facebook' || inputs.sebeke == 'instagram') && (inputs.cehd == '1' || inputs.cehd == '2')
+    if: github.ref == 'refs/heads/main' && (inputs.sebeke == 'facebook' || inputs.sebeke == 'instagram') && (inputs.cehd == '1' || inputs.cehd == '2') && inputs.pt != ''
     runs-on: ubuntu-latest
     timeout-minutes: 270
     permissions:
@@ -346,6 +362,20 @@ jobs:
           path: video-out
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
+      # Köhnə artefakt (2026-12-06-dan əvvəlki montaj) edit list daşıyır — Meta Reels spesifikasiyası «no edit lists». Fayl yenidən
+      # kodlanmır, yalnız qablaşdırılır (-c copy): keyfiyyət dəyişmir. Alınmasa köhnə fayl qalır (::warning::).
+      - name: Edit list-siz nüsxə (köhnə artefakt)
+        run: |
+          elst() { node -p 'require("./.github/scripts/video-xeber.cjs").mp4Qutu(require("fs").readFileSync(process.argv[1])).elst' "$1"; }
+          n=$(elst video-out/video.mp4)
+          [ "$n" = "0" ] && { echo "edit list yoxdur — fayl olduğu kimi gedir"; exit 0; }
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq -o Acquire::Retries=3 && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends -o Acquire::Retries=3 ffmpeg >/dev/null; }
+          if ffmpeg -hide_banner -loglevel error -y -i video-out/video.mp4 -map 0 -c copy -use_editlist 0 -movflags +faststart+negative_cts_offsets video-out/video-yeni.mp4             && [ "$(elst video-out/video-yeni.mp4)" = "0" ]; then
+            echo "video-yeniden: köhnə artefaktda $n edit list girişi var idi — edit list-siz qablaşdırıldı ($(stat -c %s video-out/video.mp4) → $(stat -c %s video-out/video-yeni.mp4) bayt)"
+            mv video-out/video-yeni.mp4 video-out/video.mp4
+          else
+            echo "::warning::video-yeniden: edit list-siz qablaşdırma alınmadı — köhnə fayl göndərilir"
+          fi
       - name: Təkrar paylaş
         id: tekrar
         env:
