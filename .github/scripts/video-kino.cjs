@@ -10,7 +10,7 @@
 //     Gemini ondan bir bütöv səhnə seçir (sahneSec: dialoq/mahnı əvvəlindən sonuna), səhnə danışıq sərhədində kəsilir (sahneKes);
 //     hər pəncərə bir dəfə (state.kp) — eyni səhnə təkrar gəlmir;
 //   - filmi tanınır: kataloq (video-kino.json filmler — Wikidata-dan) və ya Wikidata (bir dəfə, state.kk-da saxlanır). Rejissoru
-//     bilinməyən film getmir: istinad «Film: "…" (il), rejissor …, Azərbaycanfilm» səhv ola bilməz;
+//     bilinməyən film getmir: istinad «Film: "…" (il), rejissor …» səhv ola bilməz;
 //   - qadağan filmlər (siyasi, müharibə, qan — «Yeddi oğul istərəm», «Qanlı zəmi» …) və janrı müharibə/təbliğat olan film getmir;
 //     «yalniz_yumor» siyahısındakı filmdən («Bizim Cəbiş müəllim») yalnız yumorlu səhnə;
 //   - səhnə bütövdür: MIN_S–MAX_S (≤ 3 dəqiqə), 30–90 s üstündür; danışıq səhnənin sonunda cümlənin ortasında kəsilirsə və ya Gemini
@@ -128,11 +128,12 @@ async function filmBil(kat, f, state, { now, fetch: ff, log, deps = {} }) {
   kk[acar] = { t: sec, ...(r ? { f: r } : {}) };
   return r;
 }
-// İstinad: «Film: "Arşın mal alan" (1945), rejissor Rza Təhmasib, Azərbaycanfilm». Studiya bilinmirsə yazılmır (uydurulmur).
+// İstinad: «Film: "Arşın mal alan" (1945), rejissorlar Rza Təhmasib və Nikolay Leşşenko». Studiyanın adı yazılmır (koordinator,
+// 2026-12-06): «Azərbaycanfilm» qırmızı xətt 2-nin xarici mənbə qaydasına (azTerms) düşür, qayda isə dəyişmir. Studiya film sahəsində qalır.
 function kredit(film) {
   const rej = (film.rejissor || []).slice(0, 3);
   const r = rej.length > 1 ? `${rej.slice(0, -1).join(", ")} və ${rej.at(-1)}` : rej[0] || "";
-  return `Film: "${film.ad}" (${film.il}), rejissor${rej.length > 1 ? "lar" : ""} ${r}${film.studiya ? `, ${film.studiya}` : ""}`;
+  return `Film: "${film.ad}" (${film.il}), rejissor${rej.length > 1 ? "lar" : ""} ${r}`;
 }
 
 // --- Film saytları (mənbə) -----------------------------------------------------------------------------------------------------------

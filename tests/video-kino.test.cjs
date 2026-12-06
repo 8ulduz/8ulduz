@@ -60,14 +60,14 @@ test("kino: the scene window — credits skipped, each window once, order mixed 
   assert.equal(K.pencereSec("ulduz|1964", 600, [], NOW), null, "qısa fayl (titrsiz pəncərə yoxdur)");
 });
 
-test("kino: the catalog (Wikidata) gives the credit — film, year, director, studio; unknown studio is not invented", () => {
+test("kino: the catalog (Wikidata) gives the credit — film, year, director; no studio name (red line 2)", () => {
   assert.ok(KAT.filmler.length >= 200);
   for (const m of KAT.menbeler.filter(m => ["Qayınana", "O olmasın, bu olsun", "Romeo mənim qonşumdur"].includes(m.ad))) assert.ok(K.kataloqdan(KAT, m), `${m.ad}: istinad kataloqdadır`);
-  assert.equal(K.kredit(K.kataloqdan(KAT, { ad: "Arşın mal alan", il: 1945 })), "Film: \"Arşın mal alan\" (1945), rejissorlar Rza Təhmasib və Nikolay Leşşenko, Azərbaycanfilm");
+  assert.equal(K.kredit(K.kataloqdan(KAT, { ad: "Arşın mal alan", il: 1945 })), "Film: \"Arşın mal alan\" (1945), rejissorlar Rza Təhmasib və Nikolay Leşşenko");
   for (const f of KAT.filmler) assert.ok(f.ad && f.il > 1900 && f.rejissor.length, JSON.stringify(f));
-  assert.equal(K.kredit(K.kataloqdan(KAT, { ad: "Ulduz", il: 1964 })), "Film: \"Ulduz\" (1964), rejissor Ağarza Quliyev, Azərbaycanfilm");
+  assert.equal(K.kredit(K.kataloqdan(KAT, { ad: "Ulduz", il: 1964 })), "Film: \"Ulduz\" (1964), rejissor Ağarza Quliyev");
   assert.equal(K.kredit({ ad: "Bəxt üzüyü", il: 1991, rejissor: ["Ramiz Əzizbəyli"] }), "Film: \"Bəxt üzüyü\" (1991), rejissor Ramiz Əzizbəyli");
-  assert.equal(K.kredit({ ad: "A", il: 1985, rejissor: ["X Y", "Z W"], studiya: "Azərbaycanfilm" }), "Film: \"A\" (1985), rejissorlar X Y və Z W, Azərbaycanfilm");
+  assert.equal(K.kredit({ ad: "A", il: 1985, rejissor: ["X Y", "Z W"], studiya: "Azərbaycanfilm" }), "Film: \"A\" (1985), rejissorlar X Y və Z W", "studiya bilinsə də yazılmır");
 });
 
 test("kino: banned films (war, politics, blood) and war/propaganda genres never go", () => {
@@ -243,7 +243,7 @@ test("kino: hazirla — film site file (next copy when one fails or is dubbed in
     assert.equal(x.esli.sayt, "ok");
     assert.equal(x.klip_boyu, 33.5);
     assert.ok(state.kp["ulduz|1964"].p.length === 1, "pəncərə yadda qalır — təkrar gəlmir");
-    assert.equal(x.film_kredit, "Film: \"Ulduz\" (1964), rejissor Ağarza Quliyev, Azərbaycanfilm");
+    assert.equal(x.film_kredit, "Film: \"Ulduz\" (1964), rejissor Ağarza Quliyev");
     assert.ok(x.text.endsWith(`\n\n${x.film_kredit}`), "istinad paylaşım mətnindədir (FB, IG, YouTube, TikTok)");
     assert.equal(x.ses, false, "Babək oxumur");
     assert.equal(x.orijinal_ses, true, "filmin öz səsi");
@@ -254,7 +254,7 @@ test("kino: hazirla — film site file (next copy when one fails or is dubbed in
     // Montaj: istinad videoda iki sətir (film; rejissor və studiya), VIDEO_MENBE-dən asılı deyil; video.json-da növ.
     const p = VX.prepare(x, { footage: true, menbe: false });
     assert.equal(p.menbe, true);
-    assert.deepEqual(p.film.lines, ["Film: \"Ulduz\" (1964)", "rejissor Ağarza Quliyev, Azərbaycanfilm"]);
+    assert.deepEqual(p.film.lines, ["Film: \"Ulduz\" (1964)", "rejissor Ağarza Quliyev"]);
     assert.deepEqual(VX.storyFields(x).kind, "kino");
     assert.equal(VX.storyFields(x).sahib, undefined);
     // Siyasi film namizəd deyil — onun faylı heç soruşulmur.
@@ -317,8 +317,56 @@ test("kino: a corner logo whose place is in the list goes to the cover step (sam
   assert.match(K.dilHokmu({ audio: true, dil: "ru", dil_p: 0.9, soz: K.DIL_MIN_SOZ }).yox, /rusca/);
 });
 
+// Qırmızı xətt 2 (koordinator, 2026-12-06): istinadda studiya adı yoxdur; adi kino mətni xarici mənbə qaydasından keçir; «Azərbaycan»
+// sözü olan izah yenə dayanır — qayda yumşalmayıb. Qayda burada həqiqidir (topics.cjs xariciPozur, assets/content-policy.js).
+const APP = require("../.github/scripts/topics.cjs").loadApp(path.join(__dirname, ".."));
+const xarici = a => APP.xariciPozur(a);
+test("kino: red line 2 — no studio name in the credit; an ordinary kino post passes the foreign-source rule; a text with «Azərbaycan» still stops", async () => {
+  for (const m of KAT.menbeler) {
+    const f = K.kataloqdan(KAT, m);
+    if (!f) continue;
+    const k = K.kredit(f);
+    assert.doesNotMatch(k, /azərbaycan|azerbaijan|azerbaycan/iu, `${m.ad}: istinadda studiya adı yoxdur`);
+    // Adi paylaşım mətni (izah + istinad) — montajın qapısı kimi (video-xeber.cjs render: policy({ ...a, summary: a.text })).
+    const a = { id: "k", kind: "kino", title: `"${f.ad}" filmindən gülməli səhnə`, summary: "", text: `Qonaqlar çay süfrəsində zarafatlaşır. Film ${f.il}-ci ildəndir.\n\n${k}`, sourceUrl: "https://rutube.ru/video/x/" };
+    assert.equal(xarici(a), false, `${m.ad}: başlıq keçir`);
+    assert.equal(xarici({ ...a, summary: a.text }), false, `${m.ad}: paylaşım mətni keçir — «${a.text}»`);
+  }
+  // «Azərbaycan» sözü: qapı dayanır (mətn yazılarkən də, montajda da).
+  const pis = "Klassik Azərbaycan kinosunun incisi. Qonaqlar zarafatlaşır.";
+  assert.equal(xarici({ kind: "kino", title: "Səhnə", summary: pis, sourceUrl: "https://rutube.ru/video/x/" }), true, "qapı yumşalmayıb");
+  assert.equal(xarici({ kind: "kino", title: "Səhnə", summary: "Film: \"Ulduz\" (1964), rejissor Ağarza Quliyev, Azərbaycanfilm" }), true, "studiya adı qaydaya düşür — ona görə yazılmır");
+  const s = await K.metnYaz(C, ULDUZ, SEG, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy: xarici, log: () => {}, kat: KAT, gemini: cavab({ text: pis }) });
+  assert.match(s.yox, /mətn: xarici mənbə qaydasından keçmir \(«Klassik Azərbaycan kinosunun incisi\.»\)/);
+  const alt = await K.metnYaz(C, ULDUZ, SEG, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy: xarici, log: () => {}, kat: KAT, gemini: cavab({ altyazi: [{ n: 1, az: "Bakıya gedirəm." }, { n: 2, az: "Buyurun." }] }) });
+  assert.match(alt.yox, /altyazı 1: xarici mənbə qaydasından keçmir/);
+  assert.equal((await K.metnYaz(C, ULDUZ, SEG, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy: xarici, log: () => {}, kat: KAT, gemini: cavab() })).yox, undefined, "adi səhnə keçir");
+});
+
+test("kino: a text that stops at the rule drops that scene and the next window is taken — the video does not stop", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kino-"));
+  try {
+    const kat = { ...KAT, menbeler: [{ ad: "Ulduz", il: 1964, fayllar: [{ sayt: "ok", id: "5810029988" }] }] };
+    const W = [{ b: 1, s: 6, m: "salam ay qonaqlar." }, { b: 8, s: 20, m: "buyurun çay için." }, { b: 22, s: 40, m: "sağ olun." }];
+    const log = [];
+    let n = 0;
+    const x = await K.hazirla({ now: NOW, state: {}, env: { GEMINI_API_KEY: "g", VIDEO_XEBER: "Ulduz" }, policy: xarici, dir, log: s => log.push(s), zorla: true, deps: {
+      siyahi: () => kat, fayl: async z => ({ url: `https://vd403.okcdn.ru/${z.id}.m3u8`, referer: "https://ok.ru/" }),
+      uzunluq: () => ({ dur: 4500, h: 480 }), parcaYukle: (u, r, bas, s, f) => { fs.writeFileSync(f, "mkv"); return ""; },
+      olc: f => ({ dur: f.endsWith(".mkv") ? 200 : 33.5 }), yaz: () => ({ audio: true, dil: "az", dil_p: 0.95, soz: 30, hisseler: W }),
+      sahneSec: (film, seg, bas, dur, o) => K.sahneSec(film, seg, bas, dur, { ...o, gemini: async () => JSON.stringify({ sahneler: [{ bas: 1, son: 3 }] }) }),
+      sahneKes: (p, b, s, f) => { fs.writeFileSync(f, "mp4"); return ""; }, kadrlar: () => [Buffer.from("j")],
+      metnYaz: (c, film, seg, jpg, o) => K.metnYaz(c, film, seg, jpg, { ...o, gemini: cavab(n++ ? { altyazi: [{ n: 1, az: "Salam." }, { n: 2, az: "Buyurun." }, { n: 3, az: "Sağ olun." }] }
+        : { text: "Azərbaycan kinosunun incisi. Qonaqlar zarafatlaşır.", altyazi: [{ n: 1, az: "Salam." }, { n: 2, az: "Buyurun." }, { n: 3, az: "Sağ olun." }] }) }) } });
+    assert.ok(x, log.join("\n"));
+    assert.match(log.join("\n"), /xarici mənbə qaydasından keçmir \(«Azərbaycan kinosunun incisi\.»\)/);
+    assert.doesNotMatch(`${x.title} ${x.text}`, /azərbaycan/iu);
+    assert.equal(xarici({ ...x, summary: x.text }), false, "montajın qapısından keçir");
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
 test("kino: a rights warning stops kino on that platform only, with a «[nəzarətçi]» issue; other types and platforms go on", async () => {
-  const post = (net, id) => ({ net, id, t: SEC - 3600, metn: "Başlıq\n\nMətn.\n\nFilm: \"Ulduz\" (1964), rejissor Ağarza Quliyev, Azərbaycanfilm", basliq: "Başlıq", link: `https://${net}/${id}` });
+  const post = (net, id) => ({ net, id, t: SEC - 3600, metn: "Başlıq\n\nMətn.\n\nFilm: \"Ulduz\" (1964), rejissor Ağarza Quliyev", basliq: "Başlıq", link: `https://${net}/${id}` });
   const adi = { net: "instagram", id: "9", t: SEC - 3600, metn: "Xəbər başlığı\n\nMətn.", basliq: "Xəbər", link: "" };
   const api = async p => (p.net === "instagram" ? { copyright_check_information: { status: { matches_found: true } } } : p.net === "youtube" ? { status: { uploadStatus: "processed" } } : { status: { video_status: "ready" } });
   const d = VB.bos(), yox = [];

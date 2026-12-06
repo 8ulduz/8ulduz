@@ -585,7 +585,7 @@ function vurgu(lines, on = assColor(COLOR.orange), off = assColor(COLOR.white)) 
     return out;
   });
 }
-// Kino istinadı (xeber.json film_kredit: «Film: "Ad" (il), rejissor …, Azərbaycanfilm») → iki sətir: film və il; rejissor və studiya.
+// Kino istinadı (xeber.json film_kredit: «Film: "Ad" (il), rejissor …») → iki sətir: film və il; rejissor.
 // Sətir blokun enindən (FOOT_W) genişdirsə şrift 30-dan 24-ə qədər kiçilir. Yoxdursa null.
 const FILM_FS = [30, 28, 26, 24], FILM_LH = 38;
 function filmSetirleri(a) {

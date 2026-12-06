@@ -1282,9 +1282,11 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
       const env = oenv;   // bu blokda (tapma, montajdan əvvəlki yoxlama, düzəliş) — sahibin icazəsi ilə
       ortukRedd = true;
       // Bütöv klip (sahib/tam, ≤ 90 s — video-menbe.cjs tamKlip): tapma və montajdan əvvəlki yoxlama bütün pəncərəyə baxır.
-      let tam = false, x0 = null;
-      try { x0 = JSON.parse(fs.readFileSync(path.join(args.dir, "xeber.json"), "utf8")); tam = MV.tamKlip(x0); } catch {}
+      let tam = false;
+      try { tam = MV.tamKlip(JSON.parse(fs.readFileSync(path.join(args.dir, "xeber.json"), "utf8"))); } catch {}
       const r = await tapFn(file, { env, log, tam });
+      let x0 = null;
+      try { x0 = JSON.parse(fs.readFileSync(path.join(args.dir, "xeber.json"), "utf8")); } catch {}
       // Kino: siyahıda yeri bilinən künc loqosu (video-kino.json qutu → loqo_ortuk; iş 47644906764 — tapma Azərbaycanfilm nişanını bir
       // kadrda gördü, qutusu yazını tutmadı) tapmanın qutularına əlavə olunur; qərar (qerar) və bütün yoxlamalar eynidir.
       const lq = x0?.kind === "kino" ? VKN.qutuOf(Array.isArray(x0.loqo_ortuk) ? x0.loqo_ortuk : [x0.loqo_ortuk?.x0, x0.loqo_ortuk?.y0, x0.loqo_ortuk?.x1, x0.loqo_ortuk?.y1]) : null;

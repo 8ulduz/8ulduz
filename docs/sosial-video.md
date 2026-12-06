@@ -638,7 +638,7 @@ Nüsxə şərtləri (koordinator, 2026-12-06):
 
 ### Film və istinad
 
-- İstinad: `Film: "Ad" (il), rejissor …, Azərbaycanfilm`. Videoda iki sətirdir (film; rejissor və studiya), `VIDEO_MENBE`-dən asılı deyil. Paylaşım mətninin sonunda da yazılır.
+- İstinad: `Film: "Ad" (il), rejissor …`. Studiyanın adı yazılmır (koordinator, 2026-12-06): «Azərbaycanfilm» sözü qırmızı xətt 2-nin xarici mənbə qaydasına düşür, qayda dəyişmir. Gemini-nin mətni və ya altyazısı «Azərbaycan» sözünə görə qaydaya düşsə, səhnə atılır və növbəti səhnə seçilir. Videoda iki sətirdir (film; rejissor), `VIDEO_MENBE`-dən asılı deyil. Paylaşım mətninin sonunda da yazılır.
 - Rejissor və studiya `video-kino.json` `filmler`-dən gəlir: Wikidata-dan, 316 film. Siyahıda olmayan film işləmə zamanı Wikidata-da axtarılır və `state.kk`-da saxlanılır.
 - Rejissoru bilinməyən film getmir. Studiyası bilinməyən filmdə studiya yazılmır, uydurulmur.
 
