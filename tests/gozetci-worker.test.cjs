@@ -9,8 +9,8 @@ const NOW = Date.parse("2026-12-03T10:00:00Z"), DEQ = 60e3, GUN = 24 * 60 * DEQ;
 const cavab = (status, j, h = {}) => ({ ok: status < 300, status, json: async () => j, headers: { get: k => h[k.toLowerCase()] ?? null } });
 const ago = (m, now = NOW) => new Date(now - m * DEQ).toISOString();
 // raw/sayt: { checked, attempted } dəqiqə əvvəl; xeta: HTTP kodu; "atir": şəbəkə xətası.
-function dunya({ raw = { checked: 2 }, sayt = { checked: 2 }, actions = "operational", insident = null, runs = {}, token = { status: 200, bitir: "2027-12-01 00:00:00 UTC" }, now = NOW, ehtiyat = { checked: 1 }, cf = [] } = {}) {
-  let nid = 0;
+function dunya({ raw = { checked: 2 }, sayt = { checked: 2 }, actions = "operational", insident = null, runs = {}, token = { status: 200, bitir: "2027-12-01 00:00:00 UTC" }, now = NOW, ehtiyat = { checked: 1 }, cf = [], cfXeta = null } = {}) {
+  let nid = 0, silSay = 0;   // cfXeta: { DELETE: [n] } — n-ci DELETE 500 verir (yarımçıq keçid)
   const log = [];
   const st = s => (s === "atir" ? null : typeof s === "number" ? cavab(s, {}) : cavab(200, { checkedAt: s.checked == null ? undefined : ago(s.checked, now), attemptedAt: ago(s.attempted ?? s.checked ?? 0, now) }));
   const f = async (u, o = {}) => {
@@ -33,7 +33,7 @@ function dunya({ raw = { checked: 2 }, sayt = { checked: 2 }, actions = "operati
       if (m2 === "GET") return cavab(200, { success: true, result: cf.map(x => ({ ...x, name: "8ulduz.az" })).concat([{ id: "mx", type: "MX", name: "8ulduz.az", content: "mail" }]) });
       if (m2 === "PATCH") { Object.assign(cf.find(x => x.id === id), JSON.parse(o.body)); return ok; }
       if (m2 === "POST") { cf.push({ id: `n${nid++}`, ...JSON.parse(o.body) }); return ok; }
-      if (m2 === "DELETE") { cf.splice(cf.findIndex(x => x.id === id), 1); return ok; }
+      if (m2 === "DELETE") { if (cfXeta?.DELETE?.includes(++silSay)) return cavab(500, { success: false, errors: [{ message: "internal" }] }); cf.splice(cf.findIndex(x => x.id === id), 1); return ok; }
     }
     if (u.startsWith("https://api.telegram.org/botTG/sendMessage")) { log.push(`TG ${JSON.parse(o.body).text}`); return cavab(200, { ok: true }); }
     throw new Error(`gözlənilməz: ${u}`);
@@ -296,4 +296,36 @@ test("DNS keçidi: at most three switches a day — the fourth is refused and th
   r = await W.yoxla({ env: { ...DNS_ENV, GOZETCI: K2 }, f: w.f, now: NOW });
   assert.equal(r.dns.hal, "github");
   assert.match(w.tg(), /DNS keçidi alınmadı — DNS siyahısı: HTTP 500 \(internal\)/);
+});
+
+// Yarımçıq keçid (koordinator, 2026-12-06): birinci qeyd ehtiyata PATCH olunub, ikinci DELETE 5xx verib — qeydlər qarışıq qalıb. Növbəti
+// yoxlama orijinalı (GitHub qeydləri) pozmur, keçidi tamamlayır; qayıdış dörd GitHub A qeydini qaytarır.
+test("DNS keçidi: a half-done switch (2nd DELETE fails) never writes the standby IP into the originals; the next check completes it, the way back restores all four", async () => {
+  const W = await load(), K = kv({ ...TOKEN_TEZE, dns: { hal: "github", pis: 2, yaxsi: 0, kecidler: [] } }), env = { ...DNS_ENV, GOZETCI: K }, cf = pagesQeydleri();
+  let t = NOW;
+  let w = dunya({ raw: { checked: 20 }, sayt: { checked: 20 }, cf, cfXeta: { DELETE: [2] }, now: t });
+  let r = await W.yoxla({ env, f: w.f, now: t });
+  assert.equal(r.dns.hal, "github", "keçid tamamlanmayıb");
+  assert.match(r.dns.mesaj, /DNS keçidi alınmadı — DNS silinməsi: HTTP 500/);
+  assert.deepEqual(cf.map(x => x.content), ["46.225.217.90", "185.199.110.153", "185.199.111.153"], "qarışıq: ehtiyat + iki GitHub");
+  assert.deepEqual(K.oxu().dns.orijinal.map(x => x.content), GITHUB_IP, "orijinal birinci cəhddən — dörd GitHub");
+  // Növbəti yoxlama: qeydlər qarışıqdır — orijinal üstələnmir (ehtiyat IP-ni saxlamır), keçid tamamlanır.
+  t += 5 * DEQ;
+  w = dunya({ raw: { checked: 25 }, sayt: { checked: 25 }, cf, now: t });
+  r = await W.yoxla({ env, f: w.f, now: t });
+  assert.equal(r.dns.kecid, "ehtiyat");
+  assert.deepEqual(cf.map(x => [x.type, x.content]), [["A", "46.225.217.90"]]);
+  assert.deepEqual(K.oxu().dns.orijinal.map(x => x.content), GITHUB_IP, "orijinal pozulmayıb");
+  assert.ok(!K.oxu().dns.orijinal.some(x => x.content === "46.225.217.90"));
+  // Qayıdış: 6 sabit yoxlama — dörd GitHub A qeydi.
+  for (let i = 0; i < 6; i++) { t += 5 * DEQ; w = dunya({ raw: { checked: 1 }, sayt: { checked: 1 }, cf, now: t }); r = await W.yoxla({ env, f: w.f, now: t }); }
+  assert.equal(r.dns.kecid, "github");
+  assert.deepEqual(cf.map(x => x.content).sort(), [...GITHUB_IP].sort());
+  // Orijinal heç olmasa (və ya yalnız ehtiyat IP-dən ibarət olsa) — GitHub Pages-in dörd A qeydi.
+  const cf2 = [{ id: "e1", type: "A", content: "46.225.217.90", proxied: false, ttl: 1 }];
+  const K2 = kv({ ...TOKEN_TEZE, dns: { hal: "ehtiyat", pis: 0, yaxsi: 5, kecidler: [ago(60)], orijinal: [{ type: "A", content: "46.225.217.90", proxied: false, ttl: 1 }] } });
+  w = dunya({ raw: { checked: 1 }, sayt: { checked: 1 }, cf: cf2 });
+  r = await W.yoxla({ env: { ...DNS_ENV, GOZETCI: K2 }, f: w.f, now: NOW });
+  assert.equal(r.dns.kecid, "github");
+  assert.deepEqual(cf2.map(x => x.content).sort(), [...GITHUB_IP].sort());
 });

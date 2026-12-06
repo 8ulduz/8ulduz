@@ -236,7 +236,8 @@ export async function dnsQeydler(c, f) {
   const res = await cfOk(await cf(c, f, `?name=${encodeURIComponent(c.DNS_AD)}&per_page=50`), "DNS siyahısı");
   return (res || []).filter(x => x?.name === c.DNS_AD && ["A", "AAAA", "CNAME"].includes(x.type));
 }
-const ehtiyatdadir = (c, q) => q.length === 1 && q[0].type === "A" && q[0].content === c.EHTIYAT_IP;
+const ehtiyatQeydi = (c, x) => x?.type === "A" && x?.content === c.EHTIYAT_IP;
+const ehtiyatdadir = (c, q) => q.length === 1 && ehtiyatQeydi(c, q[0]);
 // Qeydləri hedef siyahısına çevirir: birincini PATCH (boşluq olmasın), artıqlarını silir, çatmayanları yaradır.
 async function dnsYaz(c, f, cari, hedef) {
   const ad = c.DNS_AD;
@@ -269,7 +270,12 @@ export async function dnsAddim(env, f, now, v, L) {
       }
       const cari = await dnsQeydler(c, f);
       if (!ehtiyatdadir(c, cari)) {
-        d.orijinal = cari.map(x => ({ type: x.type, content: x.content, proxied: Boolean(x.proxied), ttl: x.ttl || 1 }));
+        // Yarımçıq keçid (koordinator, 2026-12-06): dnsYaz birincini PATCH edib (ehtiyat IP), qalanlarının silinməsində düşə bilər — qeydlər
+        // qarışıq qalır (ehtiyat IP + GitHub IP-ləri). Orijinal yalnız boşdursa və ya cari qeydlərdə ehtiyat IP yoxdursa yazılır və heç vaxt
+        // ehtiyat IP-ni saxlamır; qarışıq halda da hədəfə (tək A → ehtiyat) yazmaq davam edir.
+        if (!d.orijinal?.length || !cari.some(x => ehtiyatQeydi(c, x))) {
+          d.orijinal = cari.filter(x => !ehtiyatQeydi(c, x)).map(x => ({ type: x.type, content: x.content, proxied: Boolean(x.proxied), ttl: x.ttl || 1 }));
+        }
         await dnsYaz(c, f, cari, [{ type: "A", content: c.EHTIYAT_IP, proxied: Boolean(cari[0]?.proxied), ttl: cari[0]?.ttl || 1 }]);
       }
       Object.assign(d, { hal: "ehtiyat", pis: 0, yaxsi: 0, sonKecid: iso(now) });
@@ -282,7 +288,8 @@ export async function dnsAddim(env, f, now, v, L) {
     out.yaxsi = d.yaxsi;
     if (d.yaxsi < ed(c, "DNS_N_QAYIT")) return out;
     const cari = await dnsQeydler(c, f);
-    const hedef = d.orijinal?.length ? d.orijinal : GITHUB_PAGES_A.map(ip => ({ type: "A", content: ip, proxied: Boolean(cari[0]?.proxied), ttl: 1 }));
+    const orijinal = (d.orijinal || []).filter(x => !ehtiyatQeydi(c, x));   // ehtiyat IP heç vaxt «orijinal» deyil
+    const hedef = orijinal.length ? orijinal : GITHUB_PAGES_A.map(ip => ({ type: "A", content: ip, proxied: Boolean(cari[0]?.proxied), ttl: 1 }));
     await dnsYaz(c, f, cari, hedef);
     const deq = d.sonKecid ? Math.floor((now - Date.parse(d.sonKecid)) / DEQ) : null;
     Object.assign(d, { hal: "github", pis: 0, yaxsi: 0, sonQayit: iso(now) });
