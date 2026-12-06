@@ -49,7 +49,7 @@ AZ_FEEDS = [
     ("Bizim.Media",  "https://bizim.media/rss"),
     ("Reyting.az",   "https://reyting.az/rss.xml"),
     ("News24.az",    "https://news24.az/feed/rss"),
-    ("Anews.az",     "https://anews.az/rss"),
+    ("Anews.az",     "https://anews.az/az/rss/"),  # /rss → /rss/ → /az/rss/: iki 308, hər sorğuya ~0.9 s
     ("Aznews.az",    "https://aznews.az/rss/"),
     ("Zim.az",       "https://zim.az/rss.xml"),
     ("Konkret.az",   "https://konkret.az/rss"),

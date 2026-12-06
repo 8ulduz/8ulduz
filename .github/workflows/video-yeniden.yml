@@ -376,6 +376,18 @@ jobs:
           else
             echo "::warning::video-yeniden: edit list-siz qablaşdırma alınmadı — köhnə fayl göndərilir"
           fi
+      # Instagram bitreyt ehtiyatı (koordinator, 2026-12-06; sosial-video.cjs igKodla) ffmpeg istəyir: yalnız Instagram-a gedən və
+      # VIDEO_IG_EHTIYAT_MB-dan (30 MB) böyük faylda quraşdırılır. Quraşdırılmasa yükləmə yenə gedir, yalnız ehtiyat olmur (::warning::).
+      - name: ffmpeg (Instagram bitreyt ehtiyatı)
+        if: inputs.sebeke == 'instagram'
+        run: |
+          b=$(stat -c %s video-out/video.mp4)
+          [ "$b" -gt $(( ${VIDEO_IG_EHTIYAT_MB:-30} * 1000000 )) ] || { echo "fayl $b bayt — ehtiyat lazım deyil"; exit 0; }
+          command -v ffmpeg >/dev/null && { echo "ffmpeg var"; exit 0; }
+          sudo apt-get update -qq -o Acquire::Retries=3 && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends -o Acquire::Retries=3 ffmpeg >/dev/null \
+            || echo "::warning::ffmpeg quraşdırılmadı — Instagram bitreyt ehtiyatı bu işdə yoxdur"
+        env:
+          VIDEO_IG_EHTIYAT_MB: ${{ vars.VIDEO_IG_EHTIYAT_MB }}
       - name: Təkrar paylaş
         id: tekrar
         env:
@@ -406,6 +418,9 @@ jobs:
           VIDEO_INSTAGRAM: ${{ vars.VIDEO_INSTAGRAM }}
           VIDEO_FB_SERH: ${{ vars.VIDEO_FB_SERH }}
           VIDEO_IG_POLL_MS: ${{ vars.VIDEO_IG_POLL_MS }}
+          VIDEO_IG_HISSELI: ${{ vars.VIDEO_IG_HISSELI }}
+          VIDEO_IG_EHTIYAT: ${{ vars.VIDEO_IG_EHTIYAT }}
+          VIDEO_IG_EHTIYAT_MB: ${{ vars.VIDEO_IG_EHTIYAT_MB }}
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
           VIDEO_BLOK: '1'
           GH_TOKEN: ${{ github.token }}
