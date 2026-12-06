@@ -523,9 +523,15 @@ test("kino: the frame checker removes a sentence the frames do not show («…qa
       { c: "İnsanlar ağaclıqda və çöldə dayanıb söhbət edir.", kadr: [4, 5] }] }, null, c => !/ağaclıqda/.test(c)) });
   assert.equal(B.yox, undefined);
   assert.equal(B.text, "Qız və kişi otaqda oturub danışır.");
-  // Başlıq təsdiqlənməsə səhnə getmir.
-  const bas = await kadrYaz([{ c: "Gənc qız və kişi küçədə dayanır.", kadr: [1] }], c => !/plaşını/.test(c));
-  assert.match(bas.yox, /^başlıq kadrda təsdiqlənmədi/);
+  // Başlıq təsdiqlənməsə (iş 47671690678: «…qadınlar həyətdə söhbət edir») təsdiqlənmiş cümlədən qurulur; belə cümlə yoxdursa səhnə getmir.
+  const bl = [];
+  const bas = await kadrYaz([{ c: "Gənc qız və kişi küçədə dayanır.", kadr: [1] }], c => !/plaşını/.test(c), undefined, bl);
+  assert.equal(bas.yox, undefined, bl.join("\n"));
+  assert.equal(bas.title, "\"O qızı tapın\" filmində gənc qız və kişi küçədə dayanır");
+  assert.equal(bas.text, "Gənc qız və kişi küçədə dayanır.");
+  assert.match(bl.join("\n"), /başlıq kadrda təsdiqlənmədi — «"O qızı tapın" filmində gənc qız plaşını çıxararaq danışır».*başlıq təsdiqlənmiş cümlədən/);
+  const bas2 = await kadrYaz([{ c: "İnsanlar gecə vaxtı küçədə qaçırlar.", kadr: [3, 4] }], c => !/plaşını|qaçırlar/.test(c));
+  assert.match(bas2.yox, /^başlıq kadrda təsdiqlənmədi/);
   // Heç bir cümlə təsdiqlənmirsə — mətnsiz (yalnız başlıq və istinad).
   const hec = await kadrYaz([{ c: "İnsanlar gecə vaxtı küçədə qaçırlar.", kadr: [3, 4] }], c => !/qaçırlar/.test(c));
   assert.equal(hec.yox, undefined);

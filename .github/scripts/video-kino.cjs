@@ -496,6 +496,13 @@ async function kadrYoxla(title, kc, jpg, { gemini, env, f, log }) {
   for (const x of hokm.filter(x => !x.ok)) log(`kino: kadr yoxlayıcısı — ${x.b ? "başlıq" : "cümlə"} kadrda görünmür: «${x.c.slice(0, 120)}» (${x.sebeb || "səbəb yoxdur"})`);
   return { basliq: hokm[0].ok, basliqSebeb: hokm[0].sebeb, cumleler: hokm.slice(1).filter(x => x.ok) };
 }
+// Kadrda təsdiqlənmiş cümlədən başlıq: «"O qızı tapın" filmində gənc qız və kişi küçədə dayanır». Uzunluq və ya feil tutmursa "".
+function basliqCumleden(film, c) {
+  const s = String(c || "").trim().replace(/[.!?…]+$/u, "").replace(/^kadrda\s+/iu, "");
+  if (!s) return "";
+  const t = `"${film.ad}" filmində ${s[0].toLocaleLowerCase("az")}${s.slice(1)}`;
+  return t.length >= 20 && t.length <= 110 && !basliqFeil(t) ? t : "";
+}
 // Gemini: başlıq, mətn, altyazı, səhnənin hökmü və kadrlar — bir sorğu. → { title, text, tercume, etiket, yumor } | { yox } | { gec }.
 async function metnYaz(c, film, seg, jpg, { env = process.env, fetch: f = globalThis.fetch, policy, log = console.log, kat, gemini = VS.gemini, dinle = null, altyazisiz = "" } = {}) {
   if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
@@ -532,7 +539,15 @@ async function metnYaz(c, film, seg, jpg, { env = process.env, fetch: f = global
   // Kadr yoxlayıcısı: başlıq və hər cümlə öz kadrları ilə (kadrsız klipdə yoxlanacaq şey yoxdur — mətn getmir).
   const ky = jpg.length ? await kadrYoxla(title, kc.filter(x => x.k.length), jpg, { gemini, env, f, log }) : { gec: "kadr yoxdur" };
   if (ky.gec) log(`kino: mətn getmir — ${ky.gec}; yalnız başlıq və film istinadı`);
-  else if (!ky.basliq) return { yox: `başlıq kadrda təsdiqlənmədi — «${title.slice(0, 80)}»${ky.basliqSebeb ? ` (${ky.basliqSebeb})` : ""}` };
+  else if (!ky.basliq) {
+    // Başlıq təsdiqlənmədi (iş 47671690678: «…qadınlar həyətdə söhbət edir» — iki səhnə belə atıldı, dövrənin Gemini payı bitdi):
+    // təsdiqlənmiş ilk cümlədən qurulur («"Film" filmində …»); belə cümlə yoxdursa səhnə getmir.
+    const yeni = ky.cumleler.map(x => basliqCumleden(film, x.c)).find(Boolean);
+    const redd0 = `başlıq kadrda təsdiqlənmədi — «${title.slice(0, 80)}»${ky.basliqSebeb ? ` (${ky.basliqSebeb})` : ""}`;
+    if (!yeni) return { yox: redd0 };
+    log(`kino: ${redd0}; başlıq təsdiqlənmiş cümlədən — «${yeni}»`);
+    title = yeni;
+  }
   let text = (ky.gec ? [] : ky.cumleler).map(x => (/[.!?…]$/.test(x.c) ? x.c : `${x.c}.`)).join(" ");
   if (!text && !ky.gec) log("kino: kadr yoxlayıcısı heç bir cümləni təsdiqləmədi — mətn getmir; yalnız başlıq və film istinadı");
   if (text.length > 700) return { yox: `mətn ${text.length} simvol` };
@@ -714,5 +729,5 @@ function yazGeden(state, x, t) {
 }
 
 module.exports = { FAYL, SEBEKE, MIN_S, MAX_S, USTUN_MIN, USTUN_MAX, FILM_GUN, options, due, normal, siyahi, filmAcar, kataloqdan, qadaganmi, wikidata, filmBil,
-  kredit, SAYT, sablonPozur, yaziSehvi, basliqFeil, menaGemini, pencereAt, kadrYoxla, KADR_YOXLA, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik, ehateOf,
+  kredit, SAYT, sablonPozur, yaziSehvi, basliqFeil, menaGemini, pencereAt, kadrYoxla, KADR_YOXLA, basliqCumleden, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik, ehateOf,
   sahneSerhed, sahneGenislet, sahneSec, nusxeAcar, nusxeler, dilHokmu, DIL_TR_P, DIL_MIN_SOZ, qutuOf, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };
