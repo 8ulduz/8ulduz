@@ -68,12 +68,19 @@ function due(state, now, o = options()) {
 const normal = s => String(s || "").toLocaleLowerCase("az").replace(/\((?:film|kinofilm)[^)]*\)/gu, " ").replace(/[^\p{L}\p{N} ]/gu, " ").replace(/\s+/g, " ").trim();
 // Siyahı: { menbeler: [{ ad, il, fayllar: [{ sayt: rutube|ok|archive, id }] }], filmler: [{ ad, il, rejissor: [..], studiya, janr: [..], q }],
 // qadagan: [ad], yalniz_yumor: [ad] }. Fayl sətri yalnız tanınan saytın düzgün nömrəsi ilə; faylı qalmayan film düşür.
+// Künc loqosunun yeri (kadrın kəsri, [x0, y0, x1, y1]) — yalnız küncdə və kiçik (kadrın ≤ 6%-i); səhnə kəsilərkən bulanıqlaşdırılır.
+function qutuOf(v) {
+  if (!Array.isArray(v) || v.length !== 4 || !v.every(x => Number.isFinite(x) && x >= 0 && x <= 1)) return null;
+  const [x0, y0, x1, y1] = v;
+  if (!(x1 > x0 && y1 > y0) || (x1 - x0) * (y1 - y0) > 0.06 || !((x1 <= 0.35 || x0 >= 0.65) && (y1 <= 0.3 || y0 >= 0.7))) return null;
+  return { x0, y0, x1, y1 };
+}
 function siyahi(file = FAYL) {
   let j = {};
   try { j = JSON.parse(fs.readFileSync(file, "utf8")); } catch {}
   const arr = v => (Array.isArray(v) ? v : []);
   return { menbeler: arr(j.menbeler).filter(m => m?.ad && Number(m.il) > 1900 && m.aktiv !== false)
-      .map(m => ({ ad: String(m.ad), il: Number(m.il), fayllar: arr(m.fayllar).filter(z => SAYT[z?.sayt]?.re.test(String(z.id || ""))).map(z => ({ sayt: z.sayt, id: String(z.id), ...(z.dil ? { dil: String(z.dil) } : {}), ...(Number(z.h) > 0 ? { h: Number(z.h) } : {}), ...(typeof z.loqo === "boolean" ? { loqo: z.loqo } : {}) })) }))
+      .map(m => ({ ad: String(m.ad), il: Number(m.il), fayllar: arr(m.fayllar).filter(z => SAYT[z?.sayt]?.re.test(String(z.id || ""))).map(z => ({ sayt: z.sayt, id: String(z.id), ...(z.dil ? { dil: String(z.dil) } : {}), ...(Number(z.h) > 0 ? { h: Number(z.h) } : {}), ...(typeof z.loqo === "boolean" ? { loqo: z.loqo } : {}), ...(qutuOf(z.qutu) ? { qutu: qutuOf(z.qutu) } : {}) })) }))
       .filter(m => m.fayllar.length),
     filmler: arr(j.filmler).filter(f => f?.ad && Number(f.il) > 1900), qadagan: new Set(arr(j.qadagan).map(normal)), yumor: new Set(arr(j.yalniz_yumor).map(normal)) };
 }
@@ -216,10 +223,11 @@ function nusxeler(fayllar, kd = {}, o = options()) {
 }
 // Səsin dili (Whisper): az — keçir; tr az ilə qarışır — əminlik DIL_TR_P-dən azdırsa az sayılır; başqa dil (ru …) — rədd.
 // Danışıq yoxdursa (musiqi, səssiz) dil bilinmir — hökm yoxdur.
-const DIL_TR_P = 0.85;
+// Pəncərədə DIL_MIN_SOZ-dan az söz varsa (musiqi, bir-iki söz) dil bilinmir — nüsxə atılmır (iş 47644906764: 3 sözə «hu» deyildi).
+const DIL_TR_P = 0.85, DIL_MIN_SOZ = 20;
 function dilHokmu(y) {
   const d = String(y?.dil || ""), p = Number(y?.dil_p) || 0;
-  if (!y?.audio || !d || !(Number(y?.soz) > 0 || (y?.hisseler || []).length)) return {};
+  if (!y?.audio || !d || !(Number(y?.soz) >= DIL_MIN_SOZ)) return {};
   if (d === "az" || (d === "tr" && p < DIL_TR_P)) return { dil: "az", p };
   return { dil: d, p, yox: `${d === "ru" ? "rusca" : d} (${p})` };
 }
@@ -241,9 +249,13 @@ function parcaYukle(url, referer, bas, s, file, { run = execFileSync } = {}) {
   } catch (e) { return String(e?.stderr || e?.message || e).replace(/\s+/g, " ").slice(0, 160); }
 }
 // Səhnəni parçadan kəs (dəqiq, yenidən kodlanır) → "" və ya xəta.
-function sahneKes(parca, b, s, file, { run = execFileSync } = {}) {
+// Künc loqosunun örtüyü (menbe-loqosu qaydası): qutu güclü bulanıq yamaqla örtülür — yazı oxunmur, örtük görünür.
+const ortukVf = q => { const n = v => v.toFixed(4), W = q.x1 - q.x0, H = q.y1 - q.y0;
+  return `split[a][b];[b]crop=trunc(iw*${n(W)}/2)*2:trunc(ih*${n(H)}/2)*2:trunc(iw*${n(q.x0)}):trunc(ih*${n(q.y0)}),`
+    + `boxblur=lr=min(w\\,h)/2-1:lp=4:cr=min(cw\\,ch)/2-1:cp=4[c];[a][c]overlay=trunc(W*${n(q.x0)}):trunc(H*${n(q.y0)})`; };
+function sahneKes(parca, b, s, file, { run = execFileSync, qutu = null } = {}) {
   try {
-    run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-ss", b.toFixed(2), "-i", parca, "-t", (s - b).toFixed(2), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+    run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-ss", b.toFixed(2), "-i", parca, "-t", (s - b).toFixed(2), ...(qutu ? ["-vf", ortukVf(qutu)] : []), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
       "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", file], { timeout: 300000, stdio: ["ignore", "ignore", "pipe"] });
     return fs.existsSync(file) && fs.statSync(file).size > 50e3 ? "" : "səhnə faylı boşdur";
   } catch (e) { return String(e?.stderr || e?.message || e).replace(/\s+/g, " ").slice(0, 160); }
@@ -319,6 +331,7 @@ Tapşırıq:
 - "butov": false — səhnə yarımçıqdır: dialoq və ya hadisə ortada başlayır və ya ortada qırılır. Əmin deyilsənsə true.
 - "basliq": 25–90 simvol, azərbaycanca, səhnəni təsvir edən cəlbedici başlıq; filmin adını dırnaqda yaz. Uydurma yox.
 - "text": 2–4 cümlə, azərbaycanca: səhnədə nə baş verir, filmin adı və ili. Aktyorun adını yazma (səhv ola bilər).
+  Başlıqda və mətndə ölkə, şəhər, rayon və dövlət adamı adı yazma — yalnız səhnəni təsvir et (saytın xarici mənbə qaydası).
   Rəqəm yalnız ilin özüdür. Söyüş, @hesab, heşteq, keçid yox.
 - "altyazi": HƏR nömrəli hissə üçün {"n": nömrə, "az": "..."} — deyilən sözlərin düzgün azərbaycan orfoqrafiyası ilə yazılışı
   (Whisper-in səhvini düzəlt, mənanı dəyişmə, yeni söz əlavə etmə); hissə rusca və ya başqa dildədirsə azərbaycancaya tərcümə et;
@@ -366,7 +379,7 @@ async function metnYaz(c, film, seg, jpg, { env = process.env, fetch: f = global
   if (title.length < 20 || title.length > 110) return { yox: `başlıq ${title.length} simvol` };
   if (!text || text.length > 700) return { yox: `mətn ${text.length} simvol` };
   const mq = metnQaydasi(`${title}. ${text}`, { policy, film, D });
-  if (mq) return { yox: `mətn: ${mq}` };
+  if (mq) return { yox: `mətn: ${mq} — «${title.slice(0, 80)}»` };
   // Altyazı: hər hissə; əhatə ≥ 90% (VY.TERCUME.ehate), hər sətir qaydadan keçir — bir sətir keçməsə səhnə getmir (kəsilmir).
   let tercume = null;
   if (seg.length) {
@@ -455,7 +468,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     const sc = await (deps.sahneSec || sahneSec)(film, hep, pn.bas, pp.dur, { env, fetch: f, log });
     if (sc.gec) { sil(); log(`kino: səhnə indi seçilmir (${sc.gec}) — növbəti dövrədə`); return null; }
     if (sc.yox) { sil(); isle(c, pn.i); at(`pəncərə ${pn.i + 1}/${pn.n} (${Math.floor(pn.bas / 60)}-cü dəq): ${sc.yox}`); continue; }
-    const kErr = (deps.sahneKes || sahneKes)(parca, sc.b, sc.s, yer);
+    const kErr = (deps.sahneKes || sahneKes)(parca, sc.b, sc.s, yer, { qutu: mf.qutu || null });
     fs.rmSync(parca, { force: true });
     if (kErr) { sil(); at(`səhnə kəsilmədi: ${kErr}`); continue; }
     const p = (deps.olc || olc)(yer);
@@ -482,11 +495,11 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
       esli: { sayt: mf.sayt, sehife, bas, son: Math.round((pn.bas + sc.s) * 10) / 10 }, klip_boyu: Math.round(p.dur * 100) / 100,
       ssenari: "gemini", ses: false, orijinal_ses: true, qol: "orijinal", ...(s.tercume ? { tercume: s.tercume } : { yalniz_basliq: true }),
       ...(s.yumor ? { yumor: true } : {}), ...(s.etiket?.length ? { hashtags: s.etiket } : {}),
-      menbeVideo: { file: M.FAYL, url: sehife, sehife, kredit: fk } };
-    log(`kino: ${mf.sayt} — ${fk}; ${Math.floor(bas / 60)}:${String(Math.floor(bas % 60)).padStart(2, "0")}-dən ${Math.round(p.dur)} s, ${seg.length} danışıq hissəsi${s.tercume ? `, altyazı əhatəsi ${Math.round(s.tercume.ehate * 100)}%` : " (danışıq yoxdur)"}${s.yumor ? ", yumor" : ""} → ${s.title}`);
+      menbeVideo: { file: M.FAYL, url: sehife, sehife, kredit: fk }, ...(mf.qutu ? { loqo_ortuk: mf.qutu } : {}) };
+    log(`kino: ${mf.sayt} — ${fk}; ${Math.floor(bas / 60)}:${String(Math.floor(bas % 60)).padStart(2, "0")}-dən ${Math.round(p.dur)} s, ${seg.length} danışıq hissəsi${s.tercume ? `, altyazı əhatəsi ${Math.round(s.tercume.ehate * 100)}%` : " (danışıq yoxdur)"}${s.yumor ? ", yumor" : ""}${mf.qutu ? "; künc loqosu örtüldü" : ""} → ${s.title}`);
     return x;
   }
-  log(`kino: bu dövrədə ${Math.min(hovuz.length, CEHD)} filmdən video alınmadı (siyahıda ${pool.length})`);
+  log(`kino: bu dövrədə ${new Set(hovuz.slice(0, CEHD).map(c => c.acar)).size} filmdən video alınmadı (siyahıda ${pool.length})`);
   return null;
 }
 // Paylaşımdan sonra (sosial-video.cjs): gedən klip və filmi.
@@ -497,4 +510,4 @@ function yazGeden(state, x, t) {
 
 module.exports = { FAYL, SEBEKE, MIN_S, MAX_S, USTUN_MIN, USTUN_MAX, FILM_GUN, options, due, normal, siyahi, filmAcar, kataloqdan, qadaganmi, wikidata, filmBil,
   kredit, SAYT, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik, ehateOf,
-  sahneSerhed, sahneSec, nusxeAcar, nusxeler, dilHokmu, DIL_TR_P, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };
+  sahneSerhed, sahneSec, nusxeAcar, nusxeler, dilHokmu, DIL_TR_P, DIL_MIN_SOZ, qutuOf, ortukVf, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };

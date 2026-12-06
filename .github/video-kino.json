@@ -1,5 +1,5 @@
 {
- "_izah": "Köhnə Azərbaycan kinosu (video-kino.cjs). menbeler — filmi öz serverində açıq saxlayan saytlardakı fayllar (sahib və koordinator, 2026-12-06: film saytları; Instagram kino üçün mənbə deyil): rutube (video nömrəsi), ok (OK.ru video nömrəsi, kino-ussr.ru kataloqundan), archive (element/fayl). Bir film — bir neçə nüsxə; nüsxədə dil (Whisper-in yoxlaması: az — keçir, ru və başqa dil — atılır), h (hündürlük, ən az 480p) və loqo (yad künc loqosu var/yox) yazılır — ölçü və işləmə zamanı tapılan (state.kd). Loqosuz, yüksək keyfiyyətli, azərbaycanca nüsxə öndədir; açılmayan növbətiyə keçir. Ölçü: iş 47641999418. Nüsxənin «dil» sahəsi — Whisper-in yoxlaması (az keçir, ru və başqa dil atılır; iş 47643522918: Qayınana rutube nüsxəsi rusca); «h» — hündürlük, «loqo» — künc loqosu (örtülür). qadagan — siyasi, müharibə və qan səhnəli filmlər (koordinator, 2026-12-06). yalniz_yumor — yalnız yumorlu səhnəsi gedən film. filmler — Wikidata-dan (ad, il, rejissor, studiya, janr, Q-nömrə; 2026-12-06): istinad «Film: \"…\" (il), rejissor …, studiya» buradan yazılır; siyahıda olmayan film işləmə zamanı Wikidata-da axtarılır, tapılmasa getmir.",
+ "_izah": "Köhnə Azərbaycan kinosu (video-kino.cjs). menbeler — filmi öz serverində açıq saxlayan saytlardakı fayllar (sahib və koordinator, 2026-12-06: film saytları; Instagram kino üçün mənbə deyil): rutube (video nömrəsi), ok (OK.ru video nömrəsi, kino-ussr.ru kataloqundan), archive (element/fayl). Bir film — bir neçə nüsxə; nüsxədə dil (Whisper-in yoxlaması: az — keçir, ru və başqa dil — atılır), h (hündürlük, ən az 480p) və loqo (yad künc loqosu var/yox) yazılır — ölçü və işləmə zamanı tapılan (state.kd). Loqosuz, yüksək keyfiyyətli, azərbaycanca nüsxə öndədir; açılmayan növbətiyə keçir. Ölçü: iş 47641999418. Nüsxənin «dil» sahəsi — Whisper-in yoxlaması (az keçir, ru və başqa dil atılır; iş 47643522918: Qayınana rutube nüsxəsi rusca); «h» — hündürlük, «loqo» — künc loqosu; «qutu» — loqonun yeri ([x0, y0, x1, y1], kadrın kəsri), səhnə kəsilərkən bulanıq yamaqla örtülür (Qaraca qız: Azərbaycanfilm nişanı sol yuxarıda). qadagan — siyasi, müharibə və qan səhnəli filmlər (koordinator, 2026-12-06). yalniz_yumor — yalnız yumorlu səhnəsi gedən film. filmler — Wikidata-dan (ad, il, rejissor, studiya, janr, Q-nömrə; 2026-12-06): istinad «Film: \"…\" (il), rejissor …, studiya» buradan yazılır; siyahıda olmayan film işləmə zamanı Wikidata-da axtarılır, tapılmasa getmir.",
  "menbeler": [
   {
    "ad": "Arşın mal alan",
@@ -85,7 +85,13 @@
     {
      "sayt": "rutube",
      "id": "6733d63b00c4d669b62afe03eb1fb9f6",
-     "loqo": true
+     "loqo": true,
+     "qutu": [
+      0.125,
+      0.025,
+      0.25,
+      0.16
+     ]
     }
    ]
   },

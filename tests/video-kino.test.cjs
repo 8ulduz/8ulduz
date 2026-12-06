@@ -279,6 +279,40 @@ test("kino: preview of one film (VIDEO_XEBER) — copy forced by sayt:id; no sce
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
+test("kino: a corner logo given in the list is blurred while cutting; only a small box in a corner is accepted", () => {
+  assert.deepEqual(K.qutuOf([0.125, 0.025, 0.25, 0.16]), { x0: 0.125, y0: 0.025, x1: 0.25, y1: 0.16 });
+  assert.equal(K.qutuOf([0.4, 0.4, 0.6, 0.6]), null, "mərkəz — loqo deyil");
+  assert.equal(K.qutuOf([0, 0, 0.5, 0.5]), null, "çox böyük");
+  assert.equal(K.qutuOf([0.3, 0.1, 0.2, 0.2]), null);
+  const kat = (() => { const f = path.join(os.tmpdir(), `kino-q-${process.pid}.json`); fs.writeFileSync(f, JSON.stringify({ menbeler: [{ ad: "Qaraca qız", il: 1966,
+    fayllar: [{ sayt: "rutube", id: "6".repeat(32), loqo: true, qutu: [0.125, 0.025, 0.25, 0.16] }, { sayt: "rutube", id: "7".repeat(32), qutu: [0.4, 0.4, 0.6, 0.6] }] }] }));
+    try { return K.siyahi(f); } finally { fs.rmSync(f, { force: true }); } })();
+  assert.deepEqual(kat.menbeler[0].fayllar[0].qutu, { x0: 0.125, y0: 0.025, x1: 0.25, y1: 0.16 });
+  assert.equal(kat.menbeler[0].fayllar[1].qutu, undefined);
+  const arg = [];
+  K.sahneKes("p.mkv", 1, 30, path.join(os.tmpdir(), "yox.mp4"), { qutu: kat.menbeler[0].fayllar[0].qutu, run: (c, a) => arg.push(...a) });
+  const vf = arg[arg.indexOf("-vf") + 1];
+  assert.match(vf, /crop=trunc\(iw\*0\.1250\/2\)\*2:trunc\(ih\*0\.1350\/2\)\*2:trunc\(iw\*0\.1250\):trunc\(ih\*0\.0250\),boxblur=lr=min\(w\\,h\)/);
+  assert.match(vf, /overlay=trunc\(W\*0\.1250\):trunc\(H\*0\.0250\)$/);
+  const arg2 = [];
+  K.sahneKes("p.mkv", 1, 30, path.join(os.tmpdir(), "yox.mp4"), { run: (c, a) => arg2.push(...a) });
+  assert.ok(!arg2.includes("-vf"), "loqosuz nüsxə — filtr yoxdur");
+  // Az danışıq: dil bilinmir, nüsxə atılmır.
+  assert.deepEqual(K.dilHokmu({ audio: true, dil: "hu", dil_p: 0.7, soz: 3 }), {});
+  assert.match(K.dilHokmu({ audio: true, dil: "ru", dil_p: 0.9, soz: K.DIL_MIN_SOZ }).yox, /rusca/);
+});
+
+const ffm = require("child_process").spawnSync("ffmpeg", ["-version"]).status === 0;
+test("kino: with real ffmpeg the logo blur filter runs and the scene file is written", { skip: !ffm && "ffmpeg yoxdur" }, () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kino-ff-"));
+  try {
+    const src = path.join(dir, "p.mkv"), out = path.join(dir, "s.mp4");
+    require("child_process").execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=s=640x360:d=4:r=25", "-f", "lavfi", "-i", "sine=d=4", "-c:v", "libx264", "-c:a", "aac", "-shortest", src]);
+    assert.equal(K.sahneKes(src, 0.5, 3.5, out, { qutu: K.qutuOf([0.125, 0.025, 0.25, 0.16]) }), "");
+    assert.ok(fs.statSync(out).size > 10e3);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
 test("kino: a rights warning stops kino on that platform only, with a «[nəzarətçi]» issue; other types and platforms go on", async () => {
   const post = (net, id) => ({ net, id, t: SEC - 3600, metn: "Başlıq\n\nMətn.\n\nFilm: \"Ulduz\" (1964), rejissor Ağarza Quliyev, Azərbaycanfilm", basliq: "Başlıq", link: `https://${net}/${id}` });
   const adi = { net: "instagram", id: "9", t: SEC - 3600, metn: "Xəbər başlığı\n\nMətn.", basliq: "Xəbər", link: "" };
