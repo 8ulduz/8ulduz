@@ -712,6 +712,9 @@ jobs:
             // 71,6 s-lik bütöv klip burada «müddət» ilə dayandı).
             const VXM = require("./.github/scripts/video-xeber.cjs"), maxS = VXM.MAX_S;   // 3 dəqiqə qaydası (sahib, 2026-12-06): hər video ≤ 180 s
             if (!(m.duration >= 8 && m.duration <= maxS)) bad.push(`müddət ${m.duration} (hədd ${maxS} s)`);
+            // Meta Reels: «no edit lists» (koordinator, 2026-12-06; video-xeber.cjs -use_editlist 0). PR nümunəsi də yoxlanır — real ffmpeg.
+            const qt = VXM.mp4Qutu(fs.readFileSync("video-out/video.mp4"));
+            if (qt.elst) bad.push(`edit list var (${qt.elst} giriş; Meta Reels: «no edit lists»)`);
             if (m.tam === true && !(Number(m.klipSon) > 0 && m.klipSon <= VXM.SAHIB_MAX_S + 0.5)) bad.push(`bütöv klipin göstərilən hissəsi ${m.klipSon} s (hədd SAHIB_MAX_S ${VXM.SAHIB_MAX_S} s)`);
             if (!(m.bytes > 100000 && m.bytes < 100e6)) bad.push(`fayl ${m.bytes}`);
             const moov = head.indexOf("moov"), mdat = head.indexOf("mdat");
