@@ -111,7 +111,7 @@ test("re-listening: all rejected lines in one python call, at most 8 lines and ~
   await VY.tercumeMena({ seqmentler: uzun.map(s => ({ b: s.b, s: s.s, az: "Səhv." })), ehate: 1 }, uzun, { title: "Başlıq", kod: "en", env: ENV, log: () => {}, dinle: async g => { c2.push(g.map(x => x.b)); return []; },
     gemini: async p => (/tərcümə redaktorusan/.test(p) ? JSON.stringify({ basliq: { ok: true }, setirler: uzun.map((_, i) => ({ n: i + 1, ok: false, sebeb: "səhv" })) }) : "{}") });
   assert.deepEqual(c2, [[0, 25]]);
-  assert.deepEqual(VY.DINLE, { model: "large-v3-turbo", say: 8, saniye: 60 });
+  assert.deepEqual(VY.DINLE, { model: "large-v3-turbo", say: 8, saniye: 60, kenar_s: 0.6 });
 });
 
 test("dinleOf: one python process, the model loaded once, one JSON line per range in order; a failed range does not lose the others", async () => {
@@ -132,4 +132,57 @@ test("dinleOf: one python process, the model loaded once, one JSON line per rang
   const py = fs.readFileSync(path.join(__dirname, "..", ".github", "scripts", "video_yazi.py"), "utf8");
   assert.match(py, /for i in range\(0, len\(ara\) - 1, 2\):/, "bir prosesdə bütün aralıqlar");
   assert.equal((py.match(/WhisperModel\(/g) || []).length, 2, "dinle rejimində model bir dəfə yüklənir (dövrədən kənarda)");
+});
+
+// Sərhəd sözü (koordinator, 2026-12-06; Rachel, iş 47638575884): turbo qonşu hissənin sözünü də eşidir. Söz small-ın mətnində yoxdursa və
+// sərhədə ≤ 0,6 s yaxındırsa atılır. Söz vaxtları uydurmadır (jurnalda yalnız mətn var), mətnlər Rachel-in üç nümunəsidir.
+test("turbo edge words: a word missing from small's text within 0.6 s of the boundary is dropped — Rachel's three examples", () => {
+  const cases = [
+    [[[10.1, 10.3, "You"], [10.3, 10.6, "call"], [10.6, 10.8, "him"], [12.2, 12.4, "his"], [12.4, 12.7, "name"], [12.85, 13.05, "or"]],
+      { b: 10, s: 13.2, m: "You call him by his name." }, "You call him his name", ["or"]],
+    [[[20.1, 20.4, "That"], [20.4, 20.6, "is"], [20.6, 21.0, "wrong."], [21.3, 21.5, "And"]], { b: 20, s: 21.8, m: "That is wrong." }, "That is wrong.", ["And"]],
+    [[[64.2, 64.5, "Yes,"], [64.68, 65.52, "Habibi."], [66.3, 66.6, "Like,"]], { b: 64.4, s: 66.8, m: "Yes, have a baby." }, "Yes, Habibi.", ["Like,"]],
+  ];
+  for (const [soz, g, metn, atilan] of cases) assert.deepEqual(VY.kenarKes(soz, g), { metn, atilan }, metn);
+  // Uzaqdakı yeni söz qalır (yenidən dinləmənin mənası budur: «Habibi» small-da yoxdur, sərhəddən 1,3 s uzaqdır); small-da olan kənar söz qalır.
+  assert.deepEqual(VY.kenarKes([[1, 1.2, "so"], [1.3, 2, "hello"], [2.7, 2.9, "there"]], { b: 1, s: 3, m: "So hello there" }), { metn: "so hello there", atilan: [] });
+  assert.deepEqual(VY.kenarKes([[1.1, 1.4, "Uh"]], { b: 1, s: 1.5, m: "Hi." }), { metn: null, atilan: ["Uh"] });
+  assert.equal(VY.DINLE.kenar_s, 0.6);
+});
+
+test("dinleOf trims edge words with the word timestamps and logs them; an empty result counts as not heard", async () => {
+  const logs = [];
+  const run = (cmd, args) => (args[0] === "-c" ? { status: 0 } : { stdout: [
+    { b: 64.4, s: 66.8, metn: "Yes, Habibi. Like,", soz: [[64.5, 64.6, "Yes,"], [64.68, 65.52, "Habibi."], [66.3, 66.6, "Like,"]] },
+    { b: 70, s: 70.5, metn: "And", soz: [[70.1, 70.3, "And"]] },
+  ].map(x => JSON.stringify(x)).join("\n") + "\n" });
+  VY._sifirla();
+  const r = await VY.dinleOf("k.mp4", { env: {}, log: s => logs.push(s), run, dil: "en" })([{ b: 64.4, s: 66.8, m: "Yes, have a baby." }, { b: 70, s: 70.5, m: "Okay." }]);
+  VY._sifirla();
+  assert.deepEqual(r.map(x => x && x.metn), ["Yes, Habibi.", null]);
+  assert.ok(logs.includes("tərcümə (yenidən dinləmə): 64.4–66.8 s sərhəd sözü atıldı (small-da yox, ≤0.6 s): «Like,»"), logs.join("\n"));
+  assert.ok(logs.includes("tərcümə (yenidən dinləmə): 70–70.5 s — sərhəd sözlərindən sonra mətn qalmadı"), logs.join("\n"));
+});
+
+// Rəqəm qapısı (koordinator, 2026-12-06; XB-70, Rainmaker1973: tərcümədə «70, 000» → «70» və «000» mənbədə yox sayıldı).
+test("number gate: 70,000 = 70 000 = 70.000 = 70, 000 = 70 min; number words in the source count; a new number still fails", async () => {
+  const RQ = require("../.github/scripts/reqem.cjs");
+  for (const t of ["70,000", "70 000", "70.000", "70, 000", "70 min", "70 000", "70k"]) assert.deepEqual(RQ.reqemler(`${t} fut`), ["70000"], t);
+  assert.deepEqual(RQ.reqemler("1,5 milyon və 2,5 faiz, XB-70, 2026-cı il"), ["1500000", "2.5", "70", "2026"]);
+  for (const [m, n] of [["seventy thousand feet", "70000"], ["nine years later", "9"], ["twenty-five people", "25"], ["one hundred and five", "105"],
+    ["yetmiş min", "70000"], ["on iki gün", "12"], ["девять лет", "9"], ["семьдесят тысяч", "70000"], ["1.5 million", "1500000"]]) assert.ok(RQ.menbeReqem(m).includes(n), `${m} → ${n}`);
+  assert.deepEqual(RQ.menbeReqem("he sat on the plane"), [], "ingiliscə «on» 10 deyil");
+  // Tərcümə qapısı: XB-70 nümunəsi keçir, uydurma rəqəm yenə düşür.
+  const seg = [{ b: 0, s: 4, m: "to cruise at 70,000 feet with terrifying efficiency." }];
+  for (const az of ["70, 000 fut hündürlükdə qorxulu səmərəliliklə uçmaq üçün.", "70 000 fut hündürlükdə uçmaq üçün.", "70 min fut hündürlükdə uçmaq üçün."]) {
+    const r = await VY.tercumeYoxla([az], seg);
+    assert.ok(!r.yox, `${az}: ${r.yox}`);
+  }
+  assert.match((await VY.tercumeYoxla(["75 000 fut hündürlükdə uçmaq üçün."], seg)).yox, /mənbəsində olmayan rəqəm: 75000/);
+  assert.match((await VY.tercumeYoxla(["70 fut hündürlükdə uçmaq üçün."], seg)).yox, /mənbəsində olmayan rəqəm: 70 /);
+  // Mətn qapısı (checkText) eyni qaydanı işlədir; sözlə «nine» mənbədədirsə «9» rədd deyil.
+  const VS = require("../.github/scripts/video-ssenari.cjs"), h = { min: 1, max: 2000, sentMin: 1, sentMax: 10 };
+  assert.equal(VS.checkText("Təyyarə 70 000 fut hündürlükdə uçurdu.", "The plane was built to cruise at 70,000 feet.", { title: "x" }, () => false, h), "");
+  assert.equal(VS.checkText("Qadın 9 il sonra həmin xəstəxanada həkim oldu.", "Nine years later she became a doctor at the same hospital.", { title: "x" }, () => false, h), "");
+  assert.equal(VS.checkText("Təyyarə 80 000 fut hündürlükdə uçurdu.", "The plane was built to cruise at 70,000 feet.", { title: "x" }, () => false, h), "mənbədə olmayan rəqəm: 80000");
 });

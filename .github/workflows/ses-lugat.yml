@@ -41,6 +41,7 @@ jobs:
           sparse-checkout: |
             .github/scripts/ses-lugat.cjs
             .github/scripts/video-ssenari.cjs
+            .github/scripts/reqem.cjs
             .github/scripts/gemini-say.cjs
             .github/scripts/video-durum.cjs
             .github/scripts/dil-yoxla.cjs
