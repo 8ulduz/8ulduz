@@ -291,24 +291,29 @@ const TERCUME_FAYL_ARTIQ_S = 0.5;
 // verilməlidir»): tərcümənin hər seqmenti diktorla (voice — Babək, edge-tts, açarsız) danışığın öz anında oxunur, orijinal səs həmin
 // vaxt altda zəifləyir (duck). Seqmentin səsi öz pəncərəsinə (seqmentin başından növbətinin başına, sonuncuda klipin sonuna) sığmırsa
 // bir az sürətlənir — ən çox tempoMax; ondan da sığmırsa video hazırlanmır (mətn kəsilmir, rədd səbəbi jurnala). Ekranda yazı yoxdur.
-const DUBLAJ = { tempoMax: 1.25, duck: 0.22, ara: 0.05 };
-// segs — tercumeOxu seqmentləri (klip faylının vaxtı), spans — diktor faylındakı hissələr ([başlanğıc, son], video_ses.py), bas/son —
+// Gecikmə (canlı yoxlama, Rachel, 2026-12-06: «Ona mer Məmdani deməliyəm…» 4,0 s, pəncərəsi 3,2 s): seqment növbətinin başından ən çox
+// gecikme qədər sonra bitə bilər, növbəti də ən çox bu qədər gec başlayır (dublajda diktor danışandan bir az geri qalır) — sürüşmə yığılmır.
+const DUBLAJ = { tempoMax: 1.25, duck: 0.22, ara: 0.05, gecikme: 0.5 };
+// segs — tercumeOxu seqmentləri (klip faylının vaxtı), spans — diktor faylındakı hissələr ([başlanğıc, son], nitqAraligi), bas/son —
 // göstərilən hissə (tl.klipBas, tl.klipSon: çıxışda klip 0-dan başlayır). → { plan: [{ at, a, b, tempo, son }] } və ya { xeta }.
-function dublajPlan(segs, spans, { bas = 0, son = Infinity, tempoMax = DUBLAJ.tempoMax } = {}) {
+function dublajPlan(segs, spans, { bas = 0, son = Infinity, tempoMax = DUBLAJ.tempoMax, gecikme = DUBLAJ.gecikme } = {}) {
   if (!Array.isArray(segs) || !segs.length) return { xeta: "tərcümə seqmenti yoxdur" };
   if (!Array.isArray(spans) || spans.length !== segs.length) return { xeta: `diktorun hissələri tərcümə ilə uyğun deyil (${spans?.length ?? 0} / ${segs.length})` };
   const plan = [], r = x => Math.round(x * 1000) / 1000;
+  let evvelSon = -Infinity;
   for (let i = 0; i < segs.length; i++) {
     const t = segs[i].b - bas;
     if (t < -0.05 || segs[i].s - bas > son + TERCUME_FAYL_ARTIQ_S)
       return { xeta: `tərcümənin ${i + 1}-ci seqmenti (${segs[i].b.toFixed(1)}–${segs[i].s.toFixed(1)} s) göstərilən hissədən (${bas.toFixed(1)}–${(bas + son).toFixed(1)} s) kənardadır — tərcümə axıradək verilə bilmir` };
-    const at = Math.max(0, t), sonra = i + 1 < segs.length ? Math.max(at, segs[i + 1].b - bas) : son;
-    const pen = sonra - at - (i + 1 < segs.length ? DUBLAJ.ara : 0), [a, b] = spans[i], d = b - a;
+    const at = Math.max(0, t, evvelSon + DUBLAJ.ara);
+    const hedd = i + 1 < segs.length ? Math.min(son, segs[i + 1].b - bas + gecikme - DUBLAJ.ara) : son;
+    const pen = hedd - at, [a, b] = spans[i], d = b - a;
     if (!(d > 0)) return { xeta: `diktorun ${i + 1}-ci hissəsi boşdur` };
     const tempo = pen > 0 ? Math.max(1, d / pen) : Infinity;
     if (tempo > tempoMax + 1e-9)
-      return { xeta: `diktorun ${i + 1}-ci seqmenti (${d.toFixed(1)} s) öz vaxtına (${Math.max(0, pen).toFixed(1)} s) ${tempoMax}× sürətlə də sığmır — mətn kəsilmir, video hazırlanmır` };
-    plan.push({ at: r(at), a: r(a), b: r(b), tempo: Math.round(tempo * 1000) / 1000, son: r(at + d / tempo) });
+      return { xeta: `diktorun ${i + 1}-ci seqmenti (${d.toFixed(1)} s) öz vaxtına (${Math.max(0, pen).toFixed(1)} s, ${gecikme} s gecikmə ilə) ${tempoMax}× sürətlə də sığmır — mətn kəsilmir, video hazırlanmır` };
+    evvelSon = at + d / tempo;
+    plan.push({ at: r(at), a: r(a), b: r(b), tempo: Math.round(tempo * 1000) / 1000, son: r(evvelSon) });
   }
   return { plan };
 }
