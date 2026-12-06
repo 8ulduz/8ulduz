@@ -1,0 +1,85 @@
+// Diktorlu tərcümə (koordinator, 2026-12-06 — sahibin iki qaydası birlikdə: «altyazı ümumiyyətlə olmasın» (12-06) və «Axıra qədər bütün
+// tərcümə verilməlidir ki, mənası olsun videonun» (12-01)): xarici danışıqlı klipdə tərcümə ekranda yazı deyil, diktorun səsidir — hər
+// seqment danışığın öz anında, orijinal səs altda zəifləyir; sığmayan seqment bir az sürətlənir (≤ DUBLAJ.tempoMax), ondan da sığmırsa
+// video hazırlanmır (mətn kəsilmir). ffmpeg burada işləmir: plan, filtr qrafı və render-in qapıları yoxlanır. Saat dondurulub.
+"use strict";
+const test = require("node:test");
+const { mock } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs"), path = require("path"), os = require("os");
+const V = require("../.github/scripts/video-xeber.cjs");
+
+const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "video-xeber.json"), "utf8"));
+const cats = [{ slug: "cemiyyet", label: "Cəmiyyət" }, { slug: "gundem", label: "Gündəm" }];
+const SEG = [{ b: 0.4, s: 5.2, az: "Biz bu oyunu qazanmaq üçün gəlmişik." }, { b: 6, s: 12.5, az: "Komanda çox yaxşı hazırlaşıb, hamı hazırdır." },
+  { b: 13, s: 21, az: "Azarkeşlərə təşəkkür edirik." }];
+const saat = () => mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-06T12:00:00Z") });
+
+test("diktor: every segment is placed at its own moment; a long one is sped up at most 1.25×; one that still does not fit rejects the clip with the reason — the text is never cut", () => {
+  saat();
+  try {
+    assert.deepEqual([V.DUBLAJ.tempoMax, V.DUBLAJ.duck], [1.25, 0.22]);
+    // Sığır: tempo 1, hər seqment öz başlanğıcında.
+    const ok = V.dublajPlan(SEG, [[0, 3.5], [3.5, 8.9], [8.9, 11]], { bas: 0, son: 22 });
+    assert.ok(ok.plan, ok.xeta);
+    assert.deepEqual(ok.plan.map(q => [q.at, q.tempo]), [[0.4, 1], [6, 1], [13, 1]]);
+    assert.equal(ok.plan.length, SEG.length, "bütün seqmentlər səsdədir");
+    for (let i = 0; i + 1 < ok.plan.length; i++) assert.ok(ok.plan[i].son <= ok.plan[i + 1].at, `seqment ${i + 1} növbətinin üstünə minmir`);
+    // Klip başdan bir az kəsilibsə (bas) vaxt çıxışa köçür.
+    assert.deepEqual(V.dublajPlan(SEG, [[0, 3.5], [3.5, 8.9], [8.9, 11]], { bas: 0.3, son: 22 }).plan.map(q => q.at), [0.1, 5.7, 12.7]);
+    // 2-ci seqment 7 s, pəncərəsi 6,95 s (6 → 13, ara 0,05): bir az sürətlənir.
+    const tez = V.dublajPlan(SEG, [[0, 3.5], [3.5, 10.5], [10.5, 12]], { bas: 0, son: 22 });
+    assert.ok(tez.plan[1].tempo > 1 && tez.plan[1].tempo <= 1.25 && tez.plan[1].son <= 13 + 1e-6, JSON.stringify(tez.plan[1]));
+    // 1,25×-dən çox lazımdır: rədd, səbəb ilə; mətn kəsilmir (plan yoxdur).
+    const redd = V.dublajPlan(SEG, [[0, 3.5], [3.5, 13], [13, 15]], { bas: 0, son: 22 });
+    assert.ok(!redd.plan && /diktorun 2-ci seqmenti \(9\.5 s\) öz vaxtına \(7\.0 s\) 1\.25× sürətlə də sığmır — mətn kəsilmir, video hazırlanmır/.test(redd.xeta), redd.xeta);
+    // Son seqment klipin sonuna qədərdir (son).
+    assert.match(V.dublajPlan(SEG, [[0, 3.5], [3.5, 8.9], [8.9, 20]], { bas: 0, son: 18 }).xeta, /3-cü seqmenti|göstərilən hissədən/);
+    // Göstərilən hissədən kənarda qalan seqment (başı kəsilib): tərcümə axıradək verilə bilmir.
+    assert.match(V.dublajPlan(SEG, [[0, 3.5], [3.5, 8.9], [8.9, 11]], { bas: 2, son: 22 }).xeta, /1-ci seqmenti .* kənardadır — tərcümə axıradək verilə bilmir/);
+    assert.match(V.dublajPlan(SEG, [[0, 1]], {}).xeta, /hissələri tərcümə ilə uyğun deyil/);
+  } finally { mock.timers.reset(); }
+});
+
+test("diktor: the audio graph — the source sound ducks under each segment, every segment is trimmed from the narrator file and delayed to its moment; the screen has no caption", () => {
+  saat();
+  try {
+    const p = V.prepare(fixture, { cats, footage: true });
+    p.chunks = []; p.say = [p.say.at(-1)]; p.davam = [false];
+    const tl = V.timeline({ ...p, min_s: 22 }, null);
+    const plan = V.dublajPlan(SEG, [[0, 3.5], [3.5, 10.5], [10.5, 12]], { bas: 0, son: 22 }).plan;
+    const args = V.ffmpegArgs({ tl, assFile: "video.ass", logo: "logo.png", out: "o.mp4", clips: [{ file: "k.mp4", dur: 22, w: 1080, h: 1920 }], p, origAudio: "k.mp4", dublaj: { file: "diktor.wav", plan } });
+    const fc = args[args.indexOf("-filter_complex") + 1], inputs = args.flatMap((a, i) => (a === "-i" ? [args[i + 1]] : []));
+    assert.deepEqual(inputs.slice(-2), ["k.mp4", "diktor.wav"], "orijinal səs və diktorun faylı");
+    assert.match(fc, /\[oa\]volume=0\.22:enable='between\(t,0\.400,[\d.]+\)\+between\(t,6\.000,[\d.]+\)\+between\(t,13\.000,[\d.]+\)'\[od\]/, "orijinal səs seqmentlərin vaxtında altda");
+    const seg = [...fc.matchAll(/\[d(\d)\]atrim=([\d.]+):([\d.]+),asetpts=PTS-STARTPTS(?:,atempo=([\d.]+))?,adelay=(\d+):all=1\[e\1\]/g)];
+    assert.equal(seg.length, SEG.length, "bütün tərcümə seqmentləri səsdədir");
+    assert.deepEqual(seg.map(m => +m[5]), [400, 6000, 13000]);
+    assert.ok(seg[1][4] && +seg[1][4] > 1 && +seg[1][4] <= 1.25, "uzun seqment sürətlənir");
+    assert.match(fc, /\[od\]\[e0\]\[e1\]\[e2\]amix=inputs=4:duration=first:normalize=0,alimiter=limit=0\.95,atrim=0:[\d.]+,aresample=48000\[a\]/);
+    const ass = V.ass(p, tl);
+    assert.ok(!/^Style: Cap,/m.test(ass) && !/,Cap,/.test(ass), "ekranda altyazı yoxdur");
+  } finally { mock.timers.reset(); }
+});
+
+test("diktor: render takes the translation path with the narrator (no caption), and a segment that does not fit rejects the clip before the montage with its reason in the log", async () => {
+  saat();
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "diktor-"));
+  try {
+    fs.writeFileSync(path.join(dir, "klip-menbe.mp4"), "x");
+    const x = { ...fixture, id: "dikt".padEnd(16, "0"), kind: "x", tur: "x", qisa: "Komanda oyuna hazırdır", menbeVideo: { file: "klip-menbe.mp4", kredit: "@a (X)" },
+      ses_qrup: { grup: 2, qol: "altyazi", sebeb: "xarici dildə danışıq (en 0.99)", dil: "en" }, ses: false, orijinal_ses: true, tercume: { dil: "en", ehate: 0.97, seqmentler: SEG } };
+    const logs = [], ses = [];
+    const opt = spans => ({ policy: () => "", cats, log: s => logs.push(s), base: dir, voice: false, env: { VIDEO_SERHED: "0", VIDEO_SAHNE: "0" },
+      menbeKlip: f => ({ file: f, w: 720, h: 1280, dur: 22 }), probe: () => ({ acodec: "aac" }),
+      dublajSes: segs => { ses.push(segs.map(s => s.az)); return { file: path.join(dir, "diktor.wav"), parts: spans }; } });
+    // Sığmır: montajdan əvvəl qapı, səbəb jurnalda.
+    await assert.rejects(V.render(x, path.join(dir, "video.mp4"), opt([[0, 3.5], [3.5, 13], [13, 15]])), e => e.qapi === true && /diktorlu tərcümə: diktorun 2-ci seqmenti .* sığmır — mətn kəsilmir/.test(e.message));
+    assert.deepEqual(ses[0], SEG.map(s => s.az), "diktor bütün tərcüməni oxuyur");
+    // Sığır: diktorlu yol (ffmpeg burada yoxdur — montaj addımında düşür, qapı deyil).
+    logs.length = 0;
+    await assert.rejects(V.render(x, path.join(dir, "video.mp4"), opt([[0, 3.5], [3.5, 8.9], [8.9, 11]])), e => e.qapi !== true);
+    assert.ok(logs.some(s => /tərcümə \(en\) — 3 seqment diktorla/.test(s)) && logs.some(s => /diktorlu tərcümə — 3 seqment öz anında, orijinal səs altda/.test(s)), logs.join("\n"));
+    assert.ok(!logs.some(s => /altyazı/.test(s) && /tərcümə/.test(s)), "tərcümə altyazısı yoxdur");
+  } finally { mock.timers.reset(); fs.rmSync(dir, { recursive: true, force: true }); }
+});
