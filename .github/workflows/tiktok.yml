@@ -34,6 +34,7 @@ on:
     paths:
       - .github/scripts/tiktok.cjs
       - .github/scripts/video-tekrar.cjs
+      - .github/scripts/az-movzu.cjs
       - .github/scripts/video-sonra.cjs
       - .github/scripts/video-dil.cjs
       - .github/video-dil/**
@@ -90,6 +91,7 @@ jobs:
             .github/scripts/veziyyet.cjs
             .github/scripts/video-blok.cjs
             .github/scripts/video-tekrar.cjs
+            .github/scripts/az-movzu.cjs
             .github/scripts/video-sonra.cjs
             .github/scripts/video-dil.cjs
             .github/video-dil/
