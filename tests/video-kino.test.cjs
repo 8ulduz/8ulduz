@@ -605,6 +605,14 @@ test("kino: a child actor's role is not banned (same for «Qaraca qız» and «O
     assert.match((await az({ usaq_zorakiliq: undefined })).gec, /kadr sahələri yoxdur/, "zorakılıq sahəsi yoxdursa — bağlı qapı");
   }
   assert.match(K.promptOf(C, ULDUZ, SEG, 3), /Uşaq aktyorun\s+filmdəki rolu real hadisə deyil — "usaq" sahəsini false yaz; "usaq_zorakiliq" isə filmdə də yoxlanır/);
+  // Real hal (iş 47692200397, «Qaraca qız» 14:22): ayı adama hücum edir, qız ayıdan qaçıb gizlənir, öldürülmüş ayı yerdə — kadr hökmü
+  // keçmişdi, başlıq «kişilər açıq havada dayanır» idi. Filmdə səhnələşdirilmiş olsa da: uşaq təhlükədə → usaq_zorakiliq; hücumdan
+  // yaralanan adam, öldürülmüş insan/heyvan, öldürmə anı → qan. Hər ikisi kinoda sərt qapıdır.
+  const p = K.promptOf(C, ULDUZ, SEG, 3);
+  assert.match(p, /"usaq_zorakiliq": true — uşağı heyvan və ya adam qovursa, uşaq qaçıb gizlənirsə, uşaq hücum və ya ölüm təhlükəsindədirsə/);
+  assert.match(p, /"qan": true — heyvanın və ya adamın hücumu ilə yıxılıb qışqıran, yaralanan adam \(ağır yaralı\); öldürülmüş insan və ya heyvan yerdə\s+uzanırsa \(meyit\); öldürmə anı/);
+  assert.match((await K.metnYaz(C, ULDUZ, SEG, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy, log: () => {}, kat: KAT, gemini: cavab({ qan: true }) })).yox,
+    /^kadr: kadrda ölüm anı, qan və ya meyit görünür/, "qan kinoda da sərt qapıdır");
 });
 
 test("kino: metnYaz — text with a typo goes through the language loop; if it is not fixed the scene is dropped", async () => {

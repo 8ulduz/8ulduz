@@ -378,7 +378,12 @@ Yalnız JSON qaytar: {"uygun": true, "siyasi": false, "muharibe": false, "yumor"
 "kadr_cumleleri": [{"c": "...", "kadr": [1, 2]}], "etiket": []{kadr_json}}`;
 const KADR_QAYDA = `Aşağıda səhnənin {n} kadrı var (əvvəlindən sonuna). Bu film kadrıdır — "yayim" sahəsini false yaz. Uşaq aktyorun
 filmdəki rolu real hadisə deyil — "usaq" sahəsini false yaz; "usaq_zorakiliq" isə filmdə də yoxlanır. Qalan sahələr:
-${VQ.KADR_SETIRLER}`;
+${VQ.KADR_SETIRLER}
+Filmdə səhnələşdirilmiş olsa da eyni qayda (iş 47692200397, «Qaraca qız» 14:22 — ayı adama hücum edir, qız ayıdan qaçıb gizlənir,
+öldürülmüş ayı yerdə uzanır; kadr hökmü keçmişdi):
+- "usaq_zorakiliq": true — uşağı heyvan və ya adam qovursa, uşaq qaçıb gizlənirsə, uşaq hücum və ya ölüm təhlükəsindədirsə.
+- "qan": true — heyvanın və ya adamın hücumu ilə yıxılıb qışqıran, yaralanan adam (ağır yaralı); öldürülmüş insan və ya heyvan yerdə
+  uzanırsa (meyit); öldürmə anı.`;
 function promptOf(c, film, seg, n) {
   return PROMPT.replace("{ad}", () => film.ad).replace("{il}", String(film.il)).replace("{rejissor}", () => (film.rejissor || []).join(", "))
     .replace("{metn}", () => c.metn.slice(0, 600) || "(yoxdur)").replace("{kadr_qayda}", () => (n ? KADR_QAYDA.replace("{n}", String(n)) : ""))
