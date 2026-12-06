@@ -311,14 +311,14 @@ jobs:
           ffmpeg -hide_banner -filters | grep -qw ass
           fc-list : family style | grep -i roboto | sort | head -12
       # Qan/meyit kadr yoxlaması montajın işlətdiyi hissəyə baxır (video-menbe.cjs kadrPencere, 2026-11-29): 150 s-lik sınaq videosu,
-      # 0–60 s qırmızı, sonra mavi — bütün kadrlar qırmızı olmalıdır. check.yml-də ffmpeg yoxdur, ona görə burada (yalnız PR, ~3 s).
+      # 0–90 s qırmızı (pəncərə — ümumi hədd 90 s, 2026-12-06), sonra mavi — bütün kadrlar qırmızı olmalıdır. check.yml-də ffmpeg yoxdur, ona görə burada (yalnız PR, ~3 s).
       - name: Kadr pəncərəsi (ffmpeg)
         if: github.event_name == 'pull_request' && matrix.tur == 'xeber'
         run: |
           node -e '
           const { spawnSync } = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
           const M = require("./.github/scripts/video-menbe.cjs"), d = fs.mkdtempSync(path.join(os.tmpdir(), "kp-")), f = path.join(d, "v.mp4");
-          const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "color=c=red:s=320x568:r=5:d=60", "-f", "lavfi", "-i", "color=c=blue:s=320x568:r=5:d=90",
+          const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "color=c=red:s=320x568:r=5:d=90", "-f", "lavfi", "-i", "color=c=blue:s=320x568:r=5:d=60",
             "-filter_complex", "[0:v][1:v]concat=n=2:v=1[v]", "-map", "[v]", "-c:v", "libx264", "-pix_fmt", "yuv420p", f]);
           if (r.status) throw new Error(String(r.stderr));
           const jpg = M.kadrlar(f);
@@ -326,7 +326,7 @@ jobs:
           jpg.forEach((b, i) => { const j = path.join(d, `k${i}.jpg`); fs.writeFileSync(j, b);
             const px = spawnSync("ffmpeg", ["-v", "error", "-i", j, "-vf", "scale=1:1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]).stdout;
             if (!(px[0] > 150 && px[2] < 100)) throw new Error(`kadr ${i + 1} pəncərədən kənardandır (${[...px]})`); });
-          console.log(`kadr pəncərəsi: ${jpg.length} kadrın hamısı ilk 60 s-dən`);'
+          console.log(`kadr pəncərəsi: ${jpg.length} kadrın hamısı ilk 90 s-dən`);'
       # İsti iş (2026-11-30; sosial-video.cjs istiOptions): Python, səs və dinləmə modelləri SEÇİMDƏN ƏVVƏL qurulur — namizəd çıxan anda
       # montaj quraşdırma gözləmir (ölçü, 104 video: bu mərhələ median 50 s idi). Vaxtı deyilsə («Vaxtdır?» yox) qurulmur.
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
