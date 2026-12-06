@@ -1272,21 +1272,25 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
       };
       const hisseli = async (url, id, buf) => {
         const N = Math.ceil(buf.length / HISSE);
+        // iz — hər hissədən sonra serverin bytes_transferred-i (jurnalın bir sətrinə; dovşan, iş 47679203521: 1–5-ci hissə 3 s-də «keçdi»,
+        // 6-cıda bayt 0 idi — sahə görünməyəndə kod HTTP 200-ə inanırdı).
         let off = 0, tekrar = 0, up, upj;
+        const iz = [], izOf = () => ` [bayt: ${iz.join(",")}]`;
         for (;;) {
           const end = Math.min(off + HISSE, buf.length), i = Math.floor(off / HISSE) + 1, sonuncu = end >= buf.length;
           // Atılan xəta (timeout, ECONNRESET) da düşən hissədir (koordinator, 2026-12-06): server neçə bayt aldığını deyir, eyni offset-dən
           // təkrar (ən çox 2), ilk hissədə isə «tutmadı» — paylaşım istisna ilə ölmür.
           ({ up, upj } = await cavab(() => hisse(url, buf, off, end)));
-          if (sonuncu && up.ok && upj?.success !== false) return { up, upj, n: N, N };
+          if (sonuncu && up.ok && upj?.success !== false) return { up, upj, n: N, N, iz: izOf() };
           const { b, st } = await alinan(id), bilinir = Number.isFinite(b);
+          iz.push(bilinir ? b : "?");
           // Son hissənin cavabı xəta olsa da fayl tamdırsa: emal (aşağıda) gözlənilir.
-          if (sonuncu && bilinir && b >= buf.length) return { up, upj, n: N, N };
-          const irəli = bilinir ? b > off : up.ok && upj?.success !== false;
-          if (irəli && st !== "error") { off = bilinir ? Math.min(b, end) : end; tekrar = 0; continue; }
-          const sebeb = `${up.ok ? "HTTP 200" : xetaOf(up, upj)}; bytes_transferred ${bilinir ? b : "?"}${st ? ` (${st})` : ""}`;
-          if (off === 0) return { tutmadi: true, sebeb, up, upj, n: i, N };
-          if (++tekrar > 2) return { up, upj, n: i, N, sebeb };
+          if (sonuncu && bilinir && b >= buf.length) return { up, upj, n: N, N, iz: izOf() };
+          // Hissə yalnız server baytları saydıqda keçmiş sayılır: bayt sayı bilinmirsə HTTP 200-ə inanılmır.
+          if (bilinir && b > off && st !== "error") { off = Math.min(b, end); tekrar = 0; continue; }
+          const sebeb = `${up.ok ? "HTTP 200" : xetaOf(up, upj)}; bytes_transferred ${bilinir ? b : "?"}${st ? ` (${st})` : ""}${izOf()}`;
+          // İlk hissə tutmadı və ya təkrarlar bitdi — hissəli yol bu konteynerdə alınmadı: tək sorğuya düşmə (yuxarıda).
+          if (off === 0 || ++tekrar > 2) return { tutmadi: true, sebeb, up, upj, n: i, N };
           log(`instagram: hissə ${i}/${N} düşdü (${sebeb}) — eyni offset-dən (${off}) təkrar ${tekrar}/2`);
         }
       };
@@ -1316,7 +1320,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
           }
           let { up, upj } = r;
           const alindi = () => up.ok && upj?.success !== false;
-          log(`instagram: yükləmə yol=${r.N > 1 ? "hisseli" : "tek"}, hissə ${r.n}/${r.N} — ${alindi() ? `tam (${buf.length} bayt)` : xetaOf(up, upj)}`);
+          log(`instagram: yükləmə yol=${r.N > 1 ? "hisseli" : "tek"}, hissə ${r.n}/${r.N} — ${alindi() ? `tam (${buf.length} bayt)` : xetaOf(up, upj)}${r.iz || ""}`);
           // Server faylın hamısını almayıbsa qalanı eyni konteynerə (ən çox 2 dəfə); bayt sayı diaqnostikanın video_status-undan.
           let b = NaN;
           for (let k = 0; k < 2 && !alindi(); k++) {
@@ -1330,7 +1334,10 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
           if (!ok && b === 0) { son = `${xetaOf(up, upj)}; server faylı almayıb`; continue; }
           if (!ok) log(`instagram: yükləmə cavabı xəta idi (${xetaOf(up, upj)}) — konteynerin emalı gözlənilir (ən çox ${emalS} s)`);
           const e = await emal(id);
-          if (!e.ok) await diaq(id, e.xeta ? `emal ${e.xeta.split(" ")[0]}` : `gözləmə bitdi, ${emalS} s`);
+          const vs = e.ok ? null : await diaq(id, e.xeta ? `emal ${e.xeta.split(" ")[0]}` : `gözləmə bitdi, ${emalS} s`);
+          // Gözləmədən sonra server bir bayt da almayıbsa (bytes_transferred 0) bu emal deyil, yükləmə xətasıdır: növbəti cəhd və ya
+          // bitreyt ehtiyatı (dovşan, iş 47679203521: «tam» sayılan yükləmədən sonra 300 s IN_PROGRESS, bayt 0, ehtiyat işə düşmədi).
+          if (!e.ok && Number(vs?.uploading_phase?.bytes_transferred) === 0) { son = `${ok ? "HTTP 200" : xetaOf(up, upj)}; konteyner: ${e.xeta || e.vaxt}; server faylı almayıb (bytes_transferred 0)`; continue; }
           if (e.ok) { if (!ok) log("instagram: yükləmə cavabı xəta idi, amma konteyner hazırdır — yenidən yüklənmir"); return { hazir: true, init }; }
           if (ok) return { xeta: e.xeta ? `emal: ${e.xeta}` : `emal ${emalS} s-də bitmədi (${e.vaxt})` };
           son = `${xetaOf(up, upj)}; konteyner: ${e.xeta || e.vaxt}`;
