@@ -7,6 +7,11 @@ bir-iki sözdür. faster-whisper (pulsuz, GitHub Actions-da) ilk N saniyəni yaz
   {"fayl", "audio", "db", "dil", "dil_p", "nitq_s", "soz", "metn", "hisseler": [{"b", "s", "m"}], "xeta"?}
 Dəyişənlər: YAZI_MODEL (small), YAZI_SANIYE (60).
 
+Hədəfli yenidən dinləmə (koordinator, 2026-12-06 — Ms. Rachel [26]: small «Yes, have a baby», large-v3 və turbo «Yes, Habibi»):
+  python3 video_yazi.py dinle <fayl> <b> <s> <dil>   → {"metn", "soz": [[b, s, söz], …]} və ya {"xeta"}
+Hissənin səsi ±DINLE_PAY saniyə kontekstlə YAZI_MODEL ilə (video-yazi.cjs: large-v3-turbo) söz vaxtları ilə yazılır; mətnə yalnız
+ortası [b, s] aralığına düşən sözlər daxildir (qonşu hissənin sözləri yox).
+
 Uydurma yazıdan qorunma (Whisper musiqidə və səs-küydə cümlə uydurur): VAD, əvvəlki mətnə söykənmə yoxdur, hissə atılır — nitq olmama
 ehtimalı > 0,6, orta log-ehtimal < −1,0 və ya sıxılma nisbəti > 2,4 (təkrarlanan söz). Qalan hissələrin mətni «metn»dir.
 """
@@ -63,7 +68,40 @@ def olc(fayl, model, saniye):
     return o
 
 
+DINLE_PAY = 1.5
+
+
+def dinle(fayl, b, s, dil, model):
+    """Hissənin [b, s] səsini ±DINLE_PAY kontekstlə söz vaxtları ilə yazır; aralığa düşən sözlər."""
+    bas = max(0.0, b - DINLE_PAY)
+    pcm = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-ss", f"{bas:.2f}", "-t", f"{(s + DINLE_PAY) - bas:.2f}", "-i", fayl,
+                          "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, timeout=120).stdout
+    import numpy as np
+    audio = np.frombuffer(pcm, dtype=np.float32)
+    if not audio.size:
+        return {"xeta": "səs yoxdur"}
+    segs, _ = model.transcribe(audio, language=dil or None, beam_size=5, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+    sozler = []
+    for sg in segs:
+        for w in sg.words or []:
+            wb, ws = bas + float(w.start), bas + float(w.end)
+            if b <= (wb + ws) / 2 <= s:
+                sozler.append([round(wb, 2), round(ws, 2), w.word.strip()])
+    return {"metn": re.sub(r"\s+", " ", " ".join(x[2] for x in sozler)).strip(), "soz": sozler}
+
+
 def main():
+    if sys.argv[1:2] == ["dinle"]:
+        from faster_whisper import WhisperModel
+        model = WhisperModel(os.environ.get("YAZI_MODEL") or "large-v3-turbo", device="cpu", compute_type="int8",
+                             download_root=os.environ.get("YAZI_QOVLUQ") or None)
+        try:
+            _, f, b, s, dil = (sys.argv[1:] + [""] * 5)[:5]
+            o = dinle(f, float(b), float(s), dil, model)
+        except Exception as e:  # noqa: BLE001
+            o = {"xeta": str(e)[:200]}
+        print(json.dumps(o, ensure_ascii=False), flush=True)
+        return 0
     fayllar = sys.argv[1:]
     if not fayllar:
         print("işlədilmə: video_yazi.py <fayl> …", file=sys.stderr)

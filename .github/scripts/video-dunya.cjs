@@ -645,7 +645,7 @@ async function xEsli(x, f, gozle = 1500) {
 // { gec: səbəb } (indi yoxlamaq olmur: açar yoxdur, Gemini və ya paylaşımın mətni alınmadı — növbəti dövrədə yenidən).
 // yazi: danışığın yazısı (video-yazi.cjs) — verilibsə mənbə paylaşımın mətni + yazıdır, mətnin qısalığı rədd səbəbi deyil.
 // esli: əvvəlki çağırışda alınmış mətn (bir də soruşulmasın).
-async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy, log = console.log, D = dil(), yazi = "", yaziDil = "", esli: hazir = null, seqmentler = [], gorunti = false, sahib = false } = {}) {
+async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy, log = console.log, D = dil(), yazi = "", yaziDil = "", fayl = "", esli: hazir = null, seqmentler = [], gorunti = false, sahib = false } = {}) {
   let izah = clean(c.c) ? xIzah(c.c) : "";
   if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
   const esli = hazir != null ? hazir : await xEsli(c.x, f, num(env.X_ESLI_GOZLE_MS, 1500));
@@ -760,7 +760,7 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   let tercume = null;
   if (seqmentler.length) {
     const tYox = t => (D.re.yadHerf?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy({ ...a, summary: t }) ? "xarici mənbə qaydasından keçmir" : kenar?.test(t) ? "qan və ya meyit sözü" : "");
-    const trYoxla = arr => VY.tercumeYoxla(arr, seqmentler, { dovre: t => VS.dilDovresi(d.title, VS.dilLatin(t), dilMenbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
+    const trYoxla = (arr, sg = seqmentler) => VY.tercumeYoxla(arr, sg, { dovre: t => VS.dilDovresi(d.title, VS.dilLatin(t), dilMenbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
       kecirmi: t => { const q = VS.dilQapi(d.title, VS.dilLatin(t), dilMenbe); return !q || (q.kecir === true && !q.xeta); } });
     let tr = await trYoxla(jj?.tercume), lugat = VY.adLugeti(jj?.adlar);
     // Say tutmur (2026-12-01, Ms. Rachel, iş 46660769576: 23 hissəyə 22 tərcümə): hissələr yerinə düşmür — tərcümə ayrıca sorğu ilə bir dəfə
@@ -774,7 +774,8 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
     if (tr.yox) return { yox: tr.yox, esli };
     // Tərcümənin mənası (video-yazi.cjs tercumeMena; koordinator, 2026-12-02): hər sətir və başlıq redaktor sorğusundan keçir, səhvi bir
     // dəfə yenidən tərcümə olunur, ikinci dəfə də keçməsə video getmir.
-    const mn = await VY.tercumeMena(tr, seqmentler, { title: d.title, lugat, kod: yaziDil, env, fetch: f, log: s => log(`X videosu: ${s}`), gemini: VS.gemini, yoxla: trYoxla, basliqYoxla: basliqYox });
+    const mn = await VY.tercumeMena(tr, seqmentler, { title: d.title, lugat, kod: yaziDil, env, fetch: f, log: s => log(`X videosu: ${s}`), gemini: VS.gemini, yoxla: trYoxla, basliqYoxla: basliqYox,
+      dinle: VY.dinleOf(fayl, { env, log: s => log(`X videosu: ${s}`), dil: yaziDil }) });
     if (mn.gec) return { gec: mn.gec, esli };
     if (mn.yox) return { yox: mn.yox, esli };
     if (mn.title && mn.title !== d.title) d = { ...d, title: mn.title };
@@ -1064,7 +1065,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
       sorulan++;
       // Tam tərcümə: xarici danışığın hissələri (video-yazi.cjs); yazılmayıbsa montaj qrup 2-ni tərcüməsiz hazırlamır.
       const seqmentler = VY.xariciDanisiq(y, D, env) ? VY.seqmentler(y, tam ? TAM_S : undefined) : [];
-      m = await (deps.xMetn || xMetn)(c, { env, fetch: f, policy, log, D, yazi, yaziDil: y?.dil || "", esli, seqmentler, gorunti: !yazi && Boolean(yid || oxunussuz(c.id, env)), sahib: Boolean(sahib) });
+      m = await (deps.xMetn || xMetn)(c, { env, fetch: f, policy, log, D, yazi, yaziDil: y?.dil || "", fayl: yer, esli, seqmentler, gorunti: !yazi && Boolean(yid || oxunussuz(c.id, env)), sahib: Boolean(sahib) });
       if (m.text && yazi) { m = { ...m, danisiq: y.dil || "?", danisiqYazi: yazi }; log(`X videosu: mətn paylaşım və danışıqdan (${y.dil || "?"}, ${y.soz || 0} söz)`); }
       else if (m.yox && !yazi && endirildi) m = { yox: `${m.yox}; danışıq yoxdur${y ? ` (${y.nitq_s || 0} s nitq, ${y.soz || 0} söz)` : " (yazı alınmadı)"}` };
     }
