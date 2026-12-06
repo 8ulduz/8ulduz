@@ -224,6 +224,24 @@ function ugursuzSay(state, now) {
   return L;
 }
 
+// YouTube dayanması (sahib, 2026-12-06: «Dayansın» — «kanal:Axar.az» 01.12-dən, «dunya» 05.12-dən dayanıb və açılmayacaq; koordinator):
+// dayanmanın ilk 24 saatı yeni problemdir — ::error, sahibə Telegram, iş qırmızı. Sonra bilinən haldır — ::warning, hesabatda sətir qalır,
+// iş qırmızı olmur. Əvvəl iş dayanma qalanadək hər gün qırmızı idi və yeni problem onun altında görünmürdü.
+const YENI_DAYANMA_S = 86400;
+function ytDayanma(durlar, now) {
+  const L = [], log = [], sahibe = [];
+  let qirmizi = false;
+  for (const [k, dur] of durlar) {
+    const yeni = now / 1000 - Number(dur.t) < YENI_DAYANMA_S;
+    L.push("", `**YouTube: «${k}» DAYANDIRILIB** (${baku(Number(dur.t) * 1000)}): ${dur.sebeb} — https://youtu.be/${dur.v}. Yenidən açmaq sahibin qərarıdır: Variables \`YOUTUBE_ACIQ=${dur.t}\`.${yeni ? "" : " 24 saatdan köhnədir: iş qırmızı olmur, sahibə təkrar yazılmır."}`);
+    log.push(`::${yeni ? "error" : "warning"}::YouTube: «${k}» dayandırılıb — ${dur.sebeb} (https://youtu.be/${dur.v}); açmaq: YOUTUBE_ACIQ=${dur.t}`);
+    if (!yeni) continue;
+    sahibe.push(`8ulduz.az — YouTube: «${k}» videoları avtomatik DAYANDIRILDI.\nSəbəb: ${dur.sebeb}\nVideo: https://youtu.be/${dur.v}\nYenidən açmaq: Variables YOUTUBE_ACIQ=${dur.t}`);
+    qirmizi = true;
+  }
+  return { L, log, sahibe, qirmizi };
+}
+
 async function main() {
   const env = process.env;
   let state = {};
@@ -251,12 +269,11 @@ async function main() {
   const say = k => Object.values(yt.posted || {}).filter(x => x?.v && !x.d && Date.now() / 1000 - Number(x.t) < 86400 && (!k || x.k === k)).length;
   L.push("", `YouTube (son 24 saat): ${say()} yükləmə — Azərbaycan/xəbər ${say("xeber") + say("kanal") + say("hava")}, dünya ${say("dunya")}, X ${say("x")}, hesab ${say("hesab")}; kanalın həddi ${yt.hedd ? `${yt.hedd} (öyrənilib)` : "10 (standart)"}${(yt.pause || 0) > Date.now() / 1000 && yt.why ? `; fasilə — ${yt.why}` : ""}.`);
   if (!durlar.length) L.push("", "YouTube: dayanma yoxdur (siqnal gəlməyib). Strike və Content ID iddiası API-də görünmür — YouTube Studio.");
-  for (const [k, dur] of durlar) {
-    L.push("", `**YouTube: «${k}» DAYANDIRILIB** (${baku(Number(dur.t) * 1000)}): ${dur.sebeb} — https://youtu.be/${dur.v}. Yenidən açmaq sahibin qərarıdır: Variables \`YOUTUBE_ACIQ=${dur.t}\`.`);
-    console.log(`::error::YouTube: «${k}» dayandırılıb — ${dur.sebeb} (https://youtu.be/${dur.v}); açmaq: YOUTUBE_ACIQ=${dur.t}`);
-    await sahibeYaz(env, `8ulduz.az — YouTube: «${k}» videoları avtomatik DAYANDIRILDI.\nSəbəb: ${dur.sebeb}\nVideo: https://youtu.be/${dur.v}\nYenidən açmaq: Variables YOUTUBE_ACIQ=${dur.t}`);
-    process.exitCode = 1;   // iş qırmızı: GitHub sahibə bildiriş göndərir (dayanma qalanadək hər gün)
-  }
+  const yd = ytDayanma(durlar, Date.now());
+  L.push(...yd.L);
+  for (const s of yd.log) console.log(s);
+  for (const m of yd.sahibe) await sahibeYaz(env, m);
+  if (yd.qirmizi) process.exitCode = 1;   // yalnız yeni (24 saatdan təzə) dayanma: iş qırmızı, GitHub sahibə bildiriş göndərir
   L.push("", ...saatbasaat(state, Date.now()), "", ...ugursuzSay(state, Date.now()), "", ...futbolSay(state, Date.now()));
   L.push("", ...lentPayi(state, Date.now(), await lentSay(env).catch(() => null)), "", ...gecikme(state, Date.now()));
   // Gemini kvotası (gemini-say.cjs): canlı video xəttinin sorğuları məqsədi ilə — bu gün və son 7 kvota günü.
@@ -267,5 +284,5 @@ async function main() {
   fs.writeFileSync("qaynar-hesabat.json", JSON.stringify({ at: new Date().toISOString(), rows, hesab: hs }, null, 1));
 }
 
-module.exports = { HESABLAR, eyni, muqayise, cedvel, siqnalHokmu, sahibeYaz, saatbasaat, ugursuzSay, futbolSay, lentPayi, gecikme, lentSay };
+module.exports = { ytDayanma, YENI_DAYANMA_S, HESABLAR, eyni, muqayise, cedvel, siqnalHokmu, sahibeYaz, saatbasaat, ugursuzSay, futbolSay, lentPayi, gecikme, lentSay };
 if (require.main === module) main().catch(e => { console.error(`qaynar-hesabat: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });

@@ -601,7 +601,7 @@ Sahib: «Material çatmır — bu sözə gülməyim tutur. təkcə mən 10-larla
 - `regionRestriction.blocked` (ölkələrdə bloklanıb);
 - video cavabda yoxdur (silinib).
 
-Siqnal gələn kimi hesab videoları YouTube-a getmir (`state.dur`; 2026-11-30-dan X, dünya və hər kanal/xəbər mənbəyi də ayrıca dayanır, açmaq — `YOUTUBE_ACIQ`). Jurnalda `::error::` yazılır. Gündəlik `qaynar-hesabat` işi cədvələ yazır və qırmızı olur (GitHub sahibə bildiriş göndərir). `SAHIB_TELEGRAM` verilibsə sahibin şəxsi Telegram söhbətinə də yazır; xəbər kanalına yazmır.
+Siqnal gələn kimi hesab videoları YouTube-a getmir (`state.dur`; 2026-11-30-dan X, dünya və hər kanal/xəbər mənbəyi də ayrıca dayanır, açmaq — `YOUTUBE_ACIQ`). Jurnalda `::error::` yazılır. Gündəlik `qaynar-hesabat` işi cədvələ yazır. Dayanmanın ilk 24 saatında iş qırmızı olur (GitHub sahibə bildiriş göndərir). `SAHIB_TELEGRAM` verilibsə sahibin şəxsi Telegram söhbətinə də yazılır; xəbər kanalına yazılmır. 24 saatdan sonra dayanma `::warning::` olur, hesabatda görünməyə davam edir, iş qırmızı olmur və sahibə təkrar yazılmır (`ytDayanma`). Səbəb: sahib 2026-12-06-da «kanal:Axar.az» (01.12-dən) və «dunya» (05.12-dən) dayanmaları barədə «Dayansın» dedi, onlar açılmayacaq. İş 3 gün qırmızı qalmışdı və yeni problem onun altında görünmürdü. Test: `tests/qaynar-hesabat-dayanma.test.cjs`.
 
 Yenidən açmaq yalnız sahibin qərarıdır: Variables `HESAB_YOUTUBE_ACIQ` = dayanmanın nömrəsi (hesabatda yazılır).
 
