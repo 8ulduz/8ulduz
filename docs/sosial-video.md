@@ -1112,6 +1112,11 @@ Düzəlişlər:
   - klip başdan göstərilir və qısaldılmır, yalnız son danışıqdan 1,5 s sonrakı səssiz quyruq kəsilir (səs sərhədi qaydası ilə).
 - **Qapı:** qrup 2-də `tercume` yoxdursa, əhatə 90%-dən azdırsa və ya danışıq göstərilən pəncərədən (59 s) uzundursa video hazırlanmır. `VIDEO_TERCUME=0` qapını söndürür (əvvəlki oxunuş/altyazı sınağı).
 - `video.json` `tercume`: `dil`, `seqment`, `altyazi`, `ehate`. Jurnal: «video: tərcümə (ru) — 3 seqment → 6 altyazı, əhatə 97%, danışıq 0.5–27.5 s».
+- **Məna yoxlamasının ikinci keçidində dil kilidi** (koordinator, 2026-12-06; Rachel, iş 47634905677). Yenidən tərcümə «Niyə biz islamofobuq?» və «mer Məmdani» yazmışdı, amma ikinci keçidin dil dövrəsi bütün mətni yenidən yazıb köhnə «irqçiyik», «mer Zöhran»-ı qaytardı və video düşdü. İndi (`video-yazi.cjs` `tercumeYoxla` `kilid`):
+  - birinci məna yoxlamasından keçmiş sətirlər hərfbəhərf qalır, dil dövrəsinə getmir;
+  - yenidən tərcümə olunmuş sətirlər yalnız yoxlanır (`qayda` — yad hərf, qayda, qan; `kecirmi` — dil qapısı) və keçirsə Gemini-nin yazdığı kimi qalır;
+  - dil qapısı onlarda həqiqi səhv tapsa, dövrə yalnız onları düzəldir; son sözü ikinci məna yoxlaması deyir. Keçmirsə video yoxdur, üçüncü cəhd olmur. Jurnal: «tərcümə (ikinci keçid): …».
+- **Yenidən dinləmə bir çağırışda.** Rədd olunan hissələrin hamısı bir `video_yazi.py dinle <fayl> <dil> <b> <s> …` çağırışında dinlənir, model bir dəfə yüklənir (əvvəl hər hissəyə ayrıca ~11 s). Hədd: ən çox 8 hissə və cəmi 60 s (`DINLE.say`, `DINLE.saniye`). Artığı dinlənmədən yenidən tərcüməyə gedir, jurnalda görünür.
 
 **2. Başlıq 2 dəfə böyük.** Sahib: «digər hesablardakı kimi əsas qısa yazının şrifti indikindən 2 dəfə böyük olsun».
 - Ölçü 56/52/48 → 112/104/96, 3 sətrə qədər.

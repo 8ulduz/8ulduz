@@ -570,7 +570,7 @@ async function ssenari(a, page, { env = process.env, fetch: f = globalThis.fetch
     const yad = dil().re?.yadHerf;
     const tYox = t => (yad?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy({ ...a, summary: t }) ? "saytın qaydasından keçmir" : "");
     const menbe = seqmentler.map(h => h.m).join(" ");
-    const trYoxla = (arr, sg = seqmentler) => VY.tercumeYoxla(arr, sg, { dovre: t => dilDovresi(clean(a.title), dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
+    const trYoxla = (arr, sg = seqmentler, o = {}) => VY.tercumeYoxla(arr, sg, { qayda: t => tYox(dilLatin(t)), ...o, dovre: t => dilDovresi(clean(a.title), dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
       kecirmi: t => { const q = dilQapi(clean(a.title), dilLatin(t), menbe); return !q || (q.kecir === true && !q.xeta); } });
     const tr = await trYoxla(j?.tercume);
     if (tr.yox) { log(`video: ${tr.yox} — başqa xəbər`); return { uygun: false, sebeb: tr.yox }; }
