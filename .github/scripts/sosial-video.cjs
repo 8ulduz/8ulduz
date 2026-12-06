@@ -2044,6 +2044,21 @@ async function tekrarPlanla({ state, x, nets, pt, cehd, xeta = {}, env = process
   }
   return out;
 }
+// Tək açarın sıfırlanması (koordinator, 2026-12-06; video-yeniden.yml «sifirla»): yarımçıq və ya səhv dərc olunan post platformadan
+// silinəndən sonra vəziyyət hələ «paylaşılıb» deyir (state[şəbəkə][id]) və təkrar «artıq paylaşılıb» deyib dayanır. Açar null olur:
+// fərqdə {p: [şəbəkə, id], v: null} gedir, seçən birləşdirəndə readState onu atır (KEEP_S süzgəci), başqa açarlara toxunulmur. Bu işdə
+// «artıq paylaşılıb» yoxlaması keçilir; platformanın öz siyahısı (platformaTekrar) dəyişmir — post silinməyibsə video yenə getmir.
+function vezSifirla(state, nets, id, log = console.log) {
+  const out = [];
+  if (!state || !id) return out;
+  for (const n of nets || []) {
+    if (state[n]?.[id] == null) continue;
+    state[n][id] = null;
+    out.push(n);
+    log(`${n}: vəziyyətdəki yazı sıfırlandı (sifirla) — «artıq paylaşılıb» yoxlaması bu işdə keçilir, platformanın öz siyahısı yenə yoxlanır`);
+  }
+  return out;
+}
 const xeberOxu = dir => { try { return JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8")); } catch { return {}; } };
 
 // paylas: hazır videonu hər şəbəkəyə yükləyir. Nəticə state-ə yazılır; hamısı alınmasa iş qırmızıdır.
@@ -2373,6 +2388,7 @@ async function main() {
     const [pt, cehdS, cixis] = process.argv.slice(5), cehd = Number(cehdS) || 1, nets = String(a2 || "").split(/[\s,]+/).filter(Boolean), x = xeberOxu(a1);
     await VDR.birlesdir({ state, now, ilk: true });
     const evvel = JSON.parse(JSON.stringify(state));
+    if (process.env.VIDEO_SIFIRLA === "1") vezSifirla(state, nets, x?.id);
     let res = { posted: [], failed: [], tekrarla: nets, xeta: {} };
     // İlk işin nəticəsi (pn[pt]) vəziyyətdə olmalıdır: yoxdursa fərqi hələ birləşməyib — vəziyyətə güvənmək olmur (şəbəkənin yazısı) və
     // təkrarın fərqi bütöv yazı kimi gedib ilk işinkini üstələyərdi. Bu cəhd keçir, şəbəkələr növbəti cəhdə (ikincidən sonra — heç).
@@ -2393,7 +2409,7 @@ async function main() {
   process.exitCode = 2;
 }
 
-module.exports = { kinoSec, igKodla, igKodlaArgs, IG_720_BPS, fbSinif, tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
+module.exports = { kinoSec, igKodla, igKodlaArgs, IG_720_BPS, vezSifirla, fbSinif, tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
   yasSetri, turkiyeOptions, turkiyeSay, turkiyeSira, turkiyeRedd, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, SN_DEQ };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });
