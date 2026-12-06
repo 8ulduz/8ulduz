@@ -17,8 +17,8 @@ Telekanalların YouTube videoları (ARB 24, Real TV və s.) YouTube oynadıcıs�
 ## Necə işləyir
 
 1. `sosial-video.yml` «video» işi videonu hazırlayıb yoxlayandan sonra «Veb nüsxə» addımı ffmpeg ilə kiçik nüsxə qurur (`veb-video.cjs hazirla`):
-   - 720×1280, H.264, AAC 64 kb/s;
-   - ≤ 2,8 MB (bitreyt müddətə görə hesablanır);
+   - 720×1280, H.264, AAC 64 kb/s; bitreyt 300 kb/s-dən az olanda (uzun video) 540×960, 24 kadr/s;
+   - ≤ 2,8 MB (bitreyt müddətə görə hesablanır); 60 s-dən uzun videoda hədəf müddətlə böyüyür (video ən az 150 kb/s), ən çox 4,8 MB, sərt hədd 5 MB. İlk nüsxə həddi aşsa bitreyt azaldılıb bir dəfə yenidən qurulur.
    - moov faylın əvvəlindədir (`+faststart`).
 
    Fayl artefaktda `veb.mp4` adı ilə qalır. TikTok və YouTube yükləyicisi onu götürmür, çünki cütü olan `.json` yoxdur.

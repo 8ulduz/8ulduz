@@ -162,9 +162,15 @@ test("kino: the scene is whole — speech cut mid-sentence at the file's end is 
 });
 
 // Gemini-nin cavabı (saxta) → metnYaz.
-const cavab = (j = {}) => async () => JSON.stringify({ uygun: true, siyasi: false, muharibe: false, yumor: true, butov: true, sebeb: "",
-  basliq: "«Ulduz» filmindən kolxoz sədrinin gülməli söhbəti", text: "Kolxoz sədri qonaqlarla zarafatlaşır. Səhnə 1964-cü il filmindəndir.",
-  altyazi: [{ n: 1, az: "Salam, ay qonaqlar!" }, { n: 2, az: "Buyurun, çay için." }], etiket: ["kino"], qan: false, cilpaq: false, usaq: false, usaq_zorakiliq: false, yayim: true, ...j });
+// Altyazının məna redaktoru (VY.tercumeMena) da eyni saxta Gemini-dən soruşur: mena(prompt, n) → cavab; yoxdursa hər sətir düzgündür.
+const menaOk = n => ({ basliq: { ok: true, sebeb: "" }, setirler: Array.from({ length: n }, (_, i) => ({ n: i + 1, ok: true, sebeb: "" })) });
+const cavab = (j = {}, mena = null) => async p => {
+  const s = typeof p === "string" ? p : "";
+  if (s.includes("tərcümə redaktorusan") || s.includes("tərcüməçisisən")) { const n = (s.match(/^\[\d+\] orijinal:/gm) || []).length; return JSON.stringify(mena ? mena(s, n) : menaOk(n)); }
+  return JSON.stringify({ uygun: true, siyasi: false, muharibe: false, yumor: true, butov: true, sebeb: "",
+  basliq: "«Ulduz» filmində kolxoz sədri qonaqlarla zarafatlaşır", text: "Kolxoz sədri qonaqlarla zarafatlaşır və onları çaya dəvət edir.",
+  altyazi: [{ n: 1, az: "Salam, ay qonaqlar!" }, { n: 2, az: "Buyurun, çaya buyurun." }], etiket: ["kino"], qan: false, cilpaq: false, usaq: false, usaq_zorakiliq: false, yayim: true, ...j });
+};
 const SEG = [{ b: 0.5, s: 3, m: "salam ay qonaqlar" }, { b: 4, s: 8, m: "buyurun çay için" }];
 const C = { metn: "filmin 24-cü dəqiqəsi; seçimin səbəbi: qonaq söhbəti" };
 const yaz = (j, o = {}) => K.metnYaz(C, ULDUZ, o.seg || SEG, [Buffer.from("jpg")], { env: { GEMINI_API_KEY: "x" }, policy, log: () => {}, kat: KAT, gemini: cavab(j) });
@@ -173,7 +179,7 @@ test("kino: a clean scene → title, text, Azerbaijani subtitles timed to the sp
   const s = await yaz({});
   assert.equal(s.yox, undefined, s.yox);
   assert.equal(s.tercume.dil, "az");
-  assert.deepEqual(s.tercume.seqmentler, [{ b: 0.5, s: 3, az: "Salam, ay qonaqlar!" }, { b: 4, s: 8, az: "Buyurun, çay için." }]);
+  assert.deepEqual(s.tercume.seqmentler, [{ b: 0.5, s: 3, az: "Salam, ay qonaqlar!" }, { b: 4, s: 8, az: "Buyurun, çaya buyurun." }]);
   assert.equal(s.tercume.ehate, 1);
   assert.equal(s.yumor, true);
 });
@@ -401,4 +407,56 @@ test("kino: the workflow ships the module and its list, and keeps live posting b
   assert.equal((yml.match(/^\s*(?:- )?\.github\/video-kino\.json$/gm) || []).length, 2);
   assert.equal((yml.match(/\(steps\.sec\.outputs\.tur != 'kino' \|\| vars\.KINO_VIDEO == '1'\)/g) || []).length, 2, "paylaş addımı və TikTok/YouTube çıxışı");
   assert.match(yml, /options: \[[^\]]*\bkino\]/);
+});
+
+// Paylaşım mətninin şablonu (koordinator, 2026-12-06): real nümunələrin mətni — «O qızı tapın» (janr iddiası «parodiya», mənbədə yoxdur)
+// və «Qaraca qız» («tamaçılara» yazı səhvi, qiymətləndirmə). Mətn = səhnənin təsviri + istinad; janr və qiymətləndirmə sözü olmur.
+test("kino: share text template — genre claim «parodiya», evaluation words and film/year in the description are rejected", () => {
+  const oqizi = "Yağışlı gecədə avtomobil təqibi zamanı qəhrəmanların həyəcanlı müzakirəsi və şahidlərin mübahisəsi dinamik səhnə yaradır. 1970-ci il istehsalı olan \"O qızı tapın\" filmində maraqlı hadisələr cərəyan edir. Klassik ekran əsərinin bu parodiyası izləyicilərə gərgin anlar bəxş edir.";
+  const qaraca = "\"Qaraca qız\" (1966) filmində ata ilə balaca qızın səmimi və maraqlı dialoqu ekrana gəlir. Klassik ekran əsərinin bu duyğulu anı tamaçılara unudulmaz təəssürat bağışlayır.";
+  assert.match(K.sablonPozur("\"O qızı tapın\" filmində avtomobil təqibi gedir", oqizi), /janr sözü «parodiyası»/);
+  assert.match(K.sablonPozur("\"Qaraca qız\" filmində ata qızı ilə danışır", qaraca), /qiymətləndirmə sözü/);
+  assert.match(K.sablonPozur("\"O qızı tapın\": klassik təqib səhnəsi gedir", "Maşın gecə yolda başqa maşını izləyir."), /qiymətləndirmə sözü «klassik»/, "başlıqda da");
+  assert.match(K.sablonPozur("\"Qaraca qız\" filmində ata qızı ilə danışır", "Ata qızı ilə danışır. Bu, 1966-cı ilin filmidir."), /film, il və rəqəm yalnız istinaddadır/);
+  assert.match(K.sablonPozur("\"Qaraca qız\" filmində ata qızı ilə danışır", "Ata gəlir. Qız qaçır. Ata gülür."), /mətn 3 cümlə/);
+  assert.equal(K.sablonPozur("\"Qaraca qız\" filmində ata qızı ilə danışır", "Ata balaca qızına çörək verir və onunla zarafatlaşır."), "", "təsvir keçir");
+});
+
+test("kino: a typo like «tamaçılara» stops the text (the workflow gate lets ≤2 unknown words pass); a capitalised character name still passes", () => {
+  assert.match(K.yaziSehvi("Ata qızı ilə danışır", "Ata qızına gülür, tamaçılara baxır."), /^dil: «tamaçılara»/);
+  assert.equal(K.yaziSehvi("Ata qızı ilə danışır", "Zərnigarxan qızına gülür, Səlimxan baxır."), "", "personaj adı (böyük hərf, cümlənin başında da) əvvəlki kimi");
+  assert.equal(K.yaziSehvi("Ata qızı ilə danışır", "Ata qızına gülür, tamaşaçılara baxır."), "");
+});
+
+test("kino: metnYaz — text with a typo goes through the language loop; if it is not fixed the scene is dropped", async () => {
+  const logs = [];
+  const s = await K.metnYaz(C, ULDUZ, SEG, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy, log: x => logs.push(x), kat: KAT,
+    gemini: cavab({ text: "Kolxoz sədri qonaqlarla zarafatlaşır, tamaçılara gülür." }) });
+  assert.match(s.yox, /^mətn: dil: «tamaçılara»/, logs.join("\n"));
+  assert.match(logs.join("\n"), /dil qapısı — şübhəli: .*tamaçılara/, "düzəliş dövrəsi işə düşdü");
+  assert.match((await yaz({ text: "Kolxoz sədri qonaqları güldürür. Klassik komediyanın parodiyası." })).yox, /^mətn: janr sözü/);
+});
+
+// Səs tanıma xətası (real nümunələr: «Ata, heç gizli deməzsən ki?», «Qiyamətə qədər baş alırsan!»): altyazı məna redaktorundan keçir,
+// mənasız sətir bir dəfə yenidən yazılır; ikinci dəfə də mənasızdırsa səhnə atılır.
+test("kino: a meaningless subtitle line is rewritten once; if it is still meaningless the scene is dropped (the gate is not softened)", async () => {
+  const seg = [{ b: 0.5, s: 3, m: "ata heç gizli deməzsən ki" }, { b: 4, s: 8, m: "qiyamətə qədər baş alırsan" }];
+  const alt = [{ n: 1, az: "Ata, heç gizli deməzsən ki?" }, { n: 2, az: "Qiyamətə qədər baş alırsan!" }];
+  const pis = (s, n) => (s.includes("tərcüməçisisən") ? { setirler: [{ n: 1, az: "Ata, heç demirsən ki?" }, { n: 2, az: "Qiyamətə qədər baş alırsan!" }] }
+    : { basliq: { ok: true, sebeb: "" }, setirler: Array.from({ length: n }, (_, i) => ({ n: i + 1, ok: false, sebeb: "azərbaycanca mənasızdır" })) });
+  const logs = [];
+  const r = await K.metnYaz(C, ULDUZ, seg, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy, log: x => logs.push(x), kat: KAT, gemini: cavab({ altyazi: alt }, pis) });
+  assert.match(r.yox, /^altyazı: tərcümə ikinci dəfə də yoxlamadan keçmədi/, logs.join("\n"));
+  assert.match(logs.join("\n"), /kino: tərcümə \(birinci yoxlama\): \[2\] «Qiyamətə qədər baş alırsan!» — azərbaycanca mənasızdır/);
+  // Yenidən yazılan sətir mənalıdırsa səhnə yeni sətirlə gedir; düzgün sətrə toxunulmur.
+  let bax = 0;
+  const duz = (s, n) => (s.includes("tərcüməçisisən") ? { setirler: [{ n: 2, az: "Qiyamətə qədər yaşayarsan!" }] }
+    : { basliq: { ok: true, sebeb: "" }, setirler: Array.from({ length: n }, (_, i) => ({ n: i + 1, ok: !(i === 1 && bax++ === 0), sebeb: "mənasızdır" })) });
+  const ok = await K.metnYaz(C, ULDUZ, seg, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy, log: () => {}, kat: KAT, gemini: cavab({ altyazi: alt }, duz) });
+  assert.equal(ok.yox, undefined, ok.yox);
+  assert.deepEqual(ok.tercume.seqmentler.map(x => x.az), ["Ata, heç gizli deməzsən ki?", "Qiyamətə qədər yaşayarsan!"]);
+  // Redaktor cavab vermirsə (kvota) — «gec», yoxlanmamış altyazı getmir.
+  const gec = await K.metnYaz(C, ULDUZ, seg, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy, log: () => {}, kat: KAT,
+    gemini: async p => (String(p).includes("tərcümə redaktorusan") ? null : cavab({ altyazi: alt })(p)) });
+  assert.match(gec.gec, /mənası yoxlanmadı/);
 });

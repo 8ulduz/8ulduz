@@ -39,6 +39,7 @@ const VK = require("./video-kanal.cjs");
 const VQ = require("./video-qayda.cjs");
 const VY = require("./video-yazi.cjs");
 const VHS = require("./video-hesab.cjs");
+const DY = require("./dil-yoxla.cjs");
 
 const FAYL = path.join(__dirname, "..", "video-kino.json");
 const clean = S.clean;
@@ -349,11 +350,13 @@ Tapşırıq:
   qan, ölüm, işgəncə, dini mübahisə, milli ədavət, ədəbsiz zarafat haqqındadırsa. "siyasi" və "muharibe" sahələrini ayrıca da ver.
 - "yumor": true — səhnə gülməli, yumorludur.
 - "butov": false — səhnə yarımçıqdır: dialoq və ya hadisə ortada başlayır və ya ortada qırılır. Əmin deyilsənsə true.
-- "basliq": 25–90 simvol, azərbaycanca, səhnəni təsvir edən cəlbedici başlıq; filmin adını dırnaqda yaz. Uydurma yox.
-- "text": 2–4 cümlə, azərbaycanca: səhnədə nə baş verir, filmin adı və ili. Aktyorun adını yazma (səhv ola bilər).
-  Başlıqda və mətndə ölkə, şəhər, rayon və dövlət adamı adı yazma, «Azərbaycan» sözünü və studiyanın adını yazma (istinad ayrıca
-  əlavə olunur) — yalnız səhnəni təsvir et (saytın xarici mənbə qaydası).
-  Rəqəm yalnız ilin özüdür. Söyüş, @hesab, heşteq, keçid yox.
+- "basliq": 25–90 simvol, azərbaycanca: filmin adı dırnaqda və səhnədə kim nə edir (sonunda feil). Uydurma yox.
+- "text": 1–2 cümlə, azərbaycanca, YALNIZ səhnənin təsviri: kadrda nə görünür, danışıqda nə deyilir. Filmin adını, ilini, janrını,
+  süjetini (səhnədən kənarda olanı), aktyorun adını yazma — istinad (film, il, rejissor) ayrıca əlavə olunur.
+  Qiymətləndirmə və janr sözü yazma: «klassik», «unudulmaz», «şedevr», «parodiya», «komediya», «maraqlı», «təsirli», «səmimi»,
+  «həyəcanlı», «gərgin», «tamaşaçı», «izləyici» kimi sözlər mətndə və başlıqda olmur. Hər sözü düzgün orfoqrafiya ilə yaz.
+  Başlıqda və mətndə ölkə, şəhər, rayon və dövlət adamı adı yazma, «Azərbaycan» sözünü və studiyanın adını yazma (saytın xarici
+  mənbə qaydası). Rəqəm yazma. Söyüş, @hesab, heşteq, keçid yox.
 - "altyazi": HƏR nömrəli hissə üçün {"n": nömrə, "az": "..."} — deyilən sözlərin düzgün azərbaycan orfoqrafiyası ilə yazılışı
   (Whisper-in səhvini düzəlt, mənanı dəyişmə, yeni söz əlavə etmə); hissə rusca və ya başqa dildədirsə azərbaycancaya tərcümə et;
   anlaşılmırsa "". Mahnı sözləri də yazılır.
@@ -371,6 +374,35 @@ function promptOf(c, film, seg, n) {
 const kadrParts = (prompt, jpg) => [{ text: prompt }, ...jpg.flatMap((b, i) => [{ text: `Kadr ${i + 1}:` }, { inline_data: { mime_type: "image/jpeg", data: Buffer.from(b).toString("base64") } }])];
 // Qaydanı pozan ilk cümlə (jurnal üçün: hansı söz düşdüyü görünsün).
 const pozanCumle = (t, a, policy) => { const c = t.split(/(?<=[.!?…:])\s+/u).find(x => policy({ ...a, title: x, summary: x })); return c ? ` («${c.slice(0, 100)}»)` : ""; };
+// Paylaşım mətninin şablonu (koordinator, 2026-12-06; «O qızı tapın»: «Klassik ekran əsərinin bu parodiyası…», «Qaraca qız»: «…tamaçılara
+// unudulmaz təəssürat bağışlayır» — mənbədə olmayan janr iddiası, qiymətləndirmə, yazı səhvi): mətn = səhnənin təsviri (1–2 cümlə) +
+// istinad (kredit, kodla). Janr, qiymətləndirmə və tamaşaçıya müraciət sözü başlıqda da, mətndə də olmur; mətndə film, il, rəqəm olmur —
+// filmin adı və ili yalnız istinaddadır (mənbənin məlumatı). Pozan səhnə atılır, növbəti götürülür.
+const KINO_JANR = /(?<!\p{L})(parodiya|komediya|melodram|dram|triller|faciə|vodevil|operetta|satira|epopeya|janr)\p{L}*/iu;
+const KINO_DEYER = /(?<!\p{L})(klassik|unudulmaz|şedevr|incisi|inciləri|əfsanəvi|möhtəşəm|maraqlı|təsirli|duyğulu|həyəcanl|dinamik|unikal|sevimli|məşhur|ölməz|bənzərsiz|heyranedici|valehedici|mükəmməl|möcüz|təəssürat|bəxş|izləyici|tamaşaçı|gözəl|səmimi|gərgin|ən yaxşı)\p{L}*/iu;
+const KINO_ISTINAD = /(?<!\p{L})(film|kino|ekran əsər|rejissor|studiya)\p{L}*|\d/iu;
+const KINO_CUMLE = 2, KINO_METN_MAX = 400;
+const cumleler = t => String(t ?? "").split(/(?<=[.!?…])\s+/u).filter(x => /\p{L}/u.test(x));
+function sablonPozur(title, text) {
+  const j = KINO_JANR.exec(`${title} ${text}`), d = KINO_DEYER.exec(`${title} ${text}`), i = KINO_ISTINAD.exec(text);
+  const cumle = cumleler(text).length;
+  return j ? `janr sözü «${j[0]}» (janr yalnız mənbədən; şablon: səhnənin təsviri + istinad)` : d ? `qiymətləndirmə sözü «${d[0]}» (şablon: səhnənin təsviri + istinad)`
+    : i ? `mətndə «${i[0]}» — film, il və rəqəm yalnız istinaddadır` : cumle > KINO_CUMLE ? `mətn ${cumle} cümlə (şablon: təsvir ən çox ${KINO_CUMLE} cümlə)`
+    : text.length > KINO_METN_MAX ? `mətn ${text.length} simvol` : "";
+}
+// Kino mətnində yazı səhvi qalmır («tamaçılara», 2026-12-06): dil qapısı naməlum sözü (YUMSAQ_MAX-a qədər) buraxır — adlar üçün; bu
+// yol isə adları kiçik hərflə yazmır. Kiçik hərfli naməlum söz, yazı səhvinə oxşayan söz — «dil:» səbəbi: VS.dilDovresi onu bir dəfə
+// düzəlişə göndərir, düzəlməsə səhnə getmir. Böyük hərfli söz (personajın adı, təsvir çox vaxt onunla başlayır) əvvəlki kimi YUMSAQ_MAX-a
+// qədər keçir.
+function yaziSehvi(title, text, menbe = "") {
+  const D = dil();
+  if (process.env.VIDEO_DIL_QAPI === "0" || !DY.varmi(D.kod)) return "";
+  let r;
+  try { r = DY.metnYoxla({ basliq: title, metn: text, menbe }, { dil: D.kod }); } catch (e) { return `dil: yoxlama alınmadı (${String(e?.message || e).slice(0, 80)})`; }
+  const loc = D.locale || "az";
+  const x = r.subheli.find(q => (q.nov === "namelum" || q.nov === "yazi") && q.soz === q.soz.toLocaleLowerCase(loc));
+  return !r.kecir ? `dil: ${r.sebeb}` : x ? `dil: «${x.soz}» — ${DY.NOV_AD?.[x.nov] || "lüğətdə yoxdur"} (kino mətnində yazı səhvi qalmır)` : "";
+}
 // Mətn və altyazı sətrinin qaydası → səbəb və ya "".
 function metnQaydasi(t, { policy, film, D = dil() }) {
   const kenar = D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null;
@@ -379,7 +411,7 @@ function metnQaydasi(t, { policy, film, D = dil() }) {
     : VK.muxalifetMetn(t) ? "müxalifət" : kenar?.test(t) ? "qan və ya meyit sözü" : VHS.QUMAR.test(t) ? "qumar və ya mərc" : VQ.yoxla(t, D) || "";
 }
 // Gemini: başlıq, mətn, altyazı, səhnənin hökmü və kadrlar — bir sorğu. → { title, text, tercume, etiket, yumor } | { yox } | { gec }.
-async function metnYaz(c, film, seg, jpg, { env = process.env, fetch: f = globalThis.fetch, policy, log = console.log, kat, gemini = VS.gemini } = {}) {
+async function metnYaz(c, film, seg, jpg, { env = process.env, fetch: f = globalThis.fetch, policy, log = console.log, kat, gemini = VS.gemini, dinle = null } = {}) {
   if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
   const raw = await gemini(jpg.length ? kadrParts(promptOf(c, film, seg, jpg.length), jpg) : promptOf(c, film, seg, 0), env.GEMINI_API_KEY, f, log, env, { kes: true });
   if (raw == null) return { gec: "Gemini cavab vermir" };
@@ -398,11 +430,20 @@ async function metnYaz(c, film, seg, jpg, { env = process.env, fetch: f = global
   if (j.uygun === false) return { yox: `Gemini: səhnə uyğun deyil${sebeb}` };
   if (j.butov === false) return { yox: `səhnə yarımçıqdır${sebeb}` };
   if (kat?.yumor.has(normal(film.ad)) && j.yumor !== true) return { yox: `«${film.ad}» filmindən yalnız yumorlu səhnə gedir` };
-  const D = dil(), title = VS.dilLatin(clean(j.basliq)).replace(/[.!?…]+$/, ""), text = VS.dilLatin(clean(j.text));
+  const D = dil();
+  let title = VS.dilLatin(clean(j.basliq)).replace(/[.!?…]+$/, ""), text = VS.dilLatin(clean(j.text));
   if (title.length < 20 || title.length > 110) return { yox: `başlıq ${title.length} simvol` };
   if (!text || text.length > 700) return { yox: `mətn ${text.length} simvol` };
   const mq = metnQaydasi(`${title}. ${text}`, { policy, film, D });
   if (mq) return { yox: `mətn: ${mq} — «${title.slice(0, 80)}»` };
+  // Mətnin dili (koordinator, 2026-12-06 — «tamaçılara» paylaşıldı): kino mətni başqa video yolları kimi VS.dilDovresi-dən keçir (əvvəl
+  // keçmirdi; iş axınının dil qapısı naməlum sözü YUMSAQ_MAX-a qədər buraxır, düzəlişi isə bu dövrə edir). Şübhəli söz yoxdursa Gemini-yə
+  // sorğu getmir. Şablon (sablonPozur) və kiçik hərfli naməlum söz (yaziSehvi) də burada: düzəlməsə səhnə atılır, növbəti götürülür.
+  const menbe = [film.ad, ...seg.map(h => h.m)].filter(Boolean).join("\n");
+  const basYox = (b, t) => (b.length < 20 || b.length > 110 ? `başlıq ${b.length} simvol` : "") || metnQaydasi(`${b}. ${t}`, { policy, film, D }) || sablonPozur(b, t) || yaziSehvi(b, t, menbe);
+  const d = await VS.dilDovresi(title, text, menbe, basYox, { env, fetch: f, log });
+  if (d.why) return { yox: `mətn: ${d.why} — «${d.title.slice(0, 80)}»` };
+  ({ title, text } = d);
   // Altyazı: hər hissə; əhatə ≥ 90% (VY.TERCUME.ehate), hər sətir qaydadan keçir — bir sətir keçməsə səhnə getmir (kəsilmir).
   let tercume = null;
   if (seg.length) {
@@ -411,7 +452,22 @@ async function metnYaz(c, film, seg, jpg, { env = process.env, fetch: f = global
     const eh = ehateOf(seg, az);
     if (eh < VY.TERCUME.ehate) return { yox: `altyazı danışığın ${Math.round(eh * 100)}%-ni əhatə edir (ən az ${VY.TERCUME.ehate * 100}%)` };
     for (const [i, t] of az.entries()) { const q = t && metnQaydasi(t, { policy, film, D }); if (q) return { yox: `altyazı ${i + 1}: ${q} — «${t.slice(0, 60)}»` }; }
-    tercume = { dil: "az", seqmentler: seg.map((h, i) => ({ b: h.b, s: h.s, az: az[i] })).filter(x => x.az), ehate: Math.round(eh * 1000) / 1000 };
+    // Səs tanıma xətası (koordinator, 2026-12-06: «çörəklədin», «heç gizli deməzsən», «baş alırsan»): altyazı sətirləri hesab videosunun
+    // tərcüməsi ilə eyni yoldan keçir — VY.tercumeYoxla (dil qapısı bağlayıcı, şübhəli söz olanda VS.dilDovresi düzəldir; təmiz sətirdə
+    // Gemini sorğusu yoxdur), sonra VY.tercumeMena (bir redaktor sorğusu: hər sətrin mənası; mənasız sətrin səsi böyük modellə bir də
+    // dinlənir, sətir bir dəfə yenidən yazılır, ikinci yoxlamadan da keçməsə səhnə atılır). Qapı yumşalmır.
+    const altQayda = tt => String(tt).split("‖").map(x => x.trim()).filter(Boolean).map(x => metnQaydasi(VS.dilLatin(x), { policy, film, D })).find(Boolean) || "";
+    const trYoxla = (arr, sg = seg, o = {}) => VY.tercumeYoxla(arr, sg, { qayda: altQayda, ...o,
+      dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => altQayda(tt), { env, fetch: f, log, basliq: false, qapi: true }),
+      kecirmi: t => { const q = VS.dilQapi(title, VS.dilLatin(t), menbe, env); return !q || (q.kecir === true && !q.xeta); } });
+    const tr = await trYoxla(az);
+    if (tr.yox) return { yox: `altyazı: ${tr.yox}` };
+    const mn = await VY.tercumeMena(tr, seg, { title, kod: "az", env, fetch: f, log: x => log(`kino: ${x}`), gemini, yoxla: trYoxla, dinle,
+      basliqYoxla: b => basYox(b, text) });
+    if (mn.gec) return { gec: mn.gec };
+    if (mn.yox) return { yox: `altyazı: ${mn.yox}` };
+    title = mn.title || title;
+    tercume = { dil: "az", seqmentler: mn.seqmentler, ehate: mn.ehate };
   }
   return { title, text, tercume, yumor: j.yumor === true, etiket: VS.hashtags(j.etiket) };
 }
@@ -507,7 +563,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     try { jpg = (deps.kadrlar || M.kadrlar)(yer, { tam: true }) || []; } catch { jpg = []; }
     if (!jpg.length) { sil(); log(`kino: kadrlar alınmadı — yoxlanmamış klip getmir («${film.ad}»)`); return null; }
     const yerMetn = `filmin ${Math.floor((pn.bas + sc.b) / 60) + 1}-ci dəqiqəsi; seçimin səbəbi: ${sc.sebeb || "—"}`;
-    const s = await (deps.metnYaz || metnYaz)({ metn: yerMetn }, film, seg, jpg, { env, fetch: f, policy, log, kat });
+    const s = await (deps.metnYaz || metnYaz)({ metn: yerMetn }, film, seg, jpg, { env, fetch: f, policy, log, kat, dinle: (deps.dinleOf || VY.dinleOf)(yer, { env, log: x => log(`kino: ${x}`) }) });
     if (s.gec) { sil(); log(`kino: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
     if (s.yox) { sil(); isle(c, pn.i); redd(state, id, t); at(s.yox); continue; }
     isle(c, pn.i);
@@ -532,5 +588,5 @@ function yazGeden(state, x, t) {
 }
 
 module.exports = { FAYL, SEBEKE, MIN_S, MAX_S, USTUN_MIN, USTUN_MAX, FILM_GUN, options, due, normal, siyahi, filmAcar, kataloqdan, qadaganmi, wikidata, filmBil,
-  kredit, SAYT, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik, ehateOf,
+  kredit, SAYT, sablonPozur, yaziSehvi, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik, ehateOf,
   sahneSerhed, sahneGenislet, sahneSec, nusxeAcar, nusxeler, dilHokmu, DIL_TR_P, DIL_MIN_SOZ, qutuOf, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };

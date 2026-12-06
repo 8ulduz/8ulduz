@@ -261,11 +261,17 @@ function prepare(a, opt = {}) {
 // Altyazının ekrandan çəkildiyi an (koordinator, 2026-11-30; iş 46590117336: son altyazı 40 s donub qalmışdı). Növbəti altyazıya (və ya
 // sonluğa) qədər, amma ən çox ALTYAZI_MAX_S; oxunuşlu videoda (tl.voiceCut) sözlər bitəndən ALTYAZI_QAL_S sonra (ən az 2,4 s görünür).
 // Uzun deyilən hissə öz sonuna qədər qalır.
+// Tərcümə altyazısı (tl.tercume; koordinator, 2026-12-06, kino «O qızı tapın»: tək söz «əskik-artıq?» 22,7–61,1 s ekranda qalmışdı —
+// Whisper seqmentinin sonu danışığın sonu deyil): oxunma müddəti ALTYAZI_SOZ_S × söz + ALTYAZI_OXU_S, ən çox ALTYAZI_OXU_MAX_S; danışıq
+// ondan tez bitirsə altyazı sözlər bitəndən ALTYAZI_TERCUME_QAL_S sonra gedir (ən az ALTYAZI_OXU_S görünür).
+const ALTYAZI_SOZ_S = 0.4, ALTYAZI_OXU_S = 1.5, ALTYAZI_OXU_MAX_S = 7, ALTYAZI_TERCUME_QAL_S = 0.3;
+const oxuMuddeti = text => Math.min(ALTYAZI_OXU_MAX_S, ALTYAZI_SOZ_S * String(text || "").split(/\s+/).filter(Boolean).length + ALTYAZI_OXU_S);
 function altyaziSonu(tl, i, out) {
   const c = tl.chunks[i], next = i + 1 < tl.chunks.length ? tl.chunks[i + 1].at[0] : out;
   const hedd = Math.max(c.at[1] + 0.3, c.at[0] + ALTYAZI_MAX_S);
   const sesli = tl.voiceCut ? Math.max(c.at[1] + ALTYAZI_QAL_S, c.at[0] + 2.4) : Infinity;
-  return Math.round(Math.min(next, hedd, sesli) * 100) / 100;
+  const oxu = tl.tercume ? Math.min(c.at[0] + oxuMuddeti(c.text), Math.max(c.at[1] + ALTYAZI_TERCUME_QAL_S, c.at[0] + ALTYAZI_OXU_S)) : Infinity;
+  return Math.round(Math.min(next, hedd, sesli, oxu) * 100) / 100;
 }
 // Tərcümə (sahib, 2026-12-01; seçim yazır — video-material): xeber.json `tercume: { dil, seqmentler: [{ b, s, az }], ehate }`, b/s — klip
 // faylının öz vaxtı (saniyə), az — dil qapısından keçmiş azərbaycanca mətn, ehate — tərcümənin əhatə etdiyi nitq / bütün nitq.
@@ -328,7 +334,7 @@ function klipPlani(p, { spans, n, head, lead, chunks, parts, used, outroD, h }) 
     const klipSon = r(p.serhedli || p.tam ? cap : Math.min(cap, sonDanisiq + TERCUME_QUYRUQ_S));   // bütöv klip: səssiz quyruq da qalır
     const outro = [klipSon, Math.max(klipSon + outroD, MIN_S - 0.3)];
     return { duration: r(Math.min(MX, outro[1] + 0.3)), head, lead, chunks: items.map(c => ({ ...c, at: [c.at[0], Math.min(c.at[1], klipSon)] })), outro,
-      cumle: items.length, klipSon, klipBas: r(bas), voiceCut: null };
+      cumle: items.length, klipSon, klipBas: r(bas), voiceCut: null, tercume: true };
   }
   while (chunks.length && parts[parts.length - 1][1] + GAP_S > cap) { chunks.pop(); parts.pop(); }
   if (chunks.length < tam) while (chunks.length && p.davam?.[h ? chunks.length + 1 : chunks.length]) { chunks.pop(); parts.pop(); }
@@ -1524,7 +1530,7 @@ async function render(a, out, opt = {}) {
   }
 }
 
-module.exports = { filmSetirleri, FILM_LH, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { filmSetirleri, FILM_LH, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, oxuMuddeti, ALTYAZI_OXU_MAX_S, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,
