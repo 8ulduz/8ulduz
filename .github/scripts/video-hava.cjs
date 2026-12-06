@@ -562,10 +562,10 @@ async function render(p, out, opt = {}) {
   const log = opt.log || console.log;
   if (p?.tur !== "hava" || !Array.isArray(p.parts) || !p.parts.length || !p.baki) throw new Error("hava planı deyil");
   const why = yoxla(p);
-  if (why) throw new Error(`hava: rəqəm yoxlaması — ${why}`);
+  if (why) throw V.qapiXeta(`hava: rəqəm yoxlaması — ${why}`);
   // Qırmızı xətt 2 (forma üçün): öz mətnimiz də saytın qaydasından keçir.
   const policy = opt.policy || (app => x => app.policyViolation(x))(require("./topics.cjs").loadApp(ROOT));
-  if (policy(policyRow(p))) throw new Error("hava mətni saytın qaydasından keçmir");
+  if (policy(policyRow(p))) throw V.qapiXeta("hava mətni saytın qaydasından keçmir");
   out = path.resolve(out);
   const clips = (Array.isArray(p.klipler) ? p.klipler : []).map(f => path.resolve(opt.base || path.dirname(out), String(f))).filter(f => fs.existsSync(f))
     .map(file => { try { const m = V.probe(file); return { file, w: m.width || 0, h: m.height || 0, dur: m.duration || 0 }; } catch { return { file }; } });
@@ -603,5 +603,5 @@ if (require.main === module) {
   const [src, out] = process.argv.slice(2);
   if (!src || !out) { console.error("İşlədilmə: node .github/scripts/video-hava.cjs <giriş.json> <çıxış.mp4>"); process.exit(2); }
   render(JSON.parse(fs.readFileSync(src, "utf8")), out, { keepAss: process.env.VIDEO_ASS === "1" })
-    .catch(e => { console.error(`video: hava alınmadı — ${String(e?.message || e)}`); process.exitCode = 1; });
+    .catch(e => V.bitir(e, out, "video: hava alınmadı"));   // qəsdən rədd (rəqəm yoxlaması, saytın qaydası) — kod 3 (video-xeber.cjs bitir)
 }

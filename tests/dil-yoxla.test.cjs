@@ -687,7 +687,7 @@ test("dil qapısı: the workflow gate is closed — refused video is not shared,
   // Geri dinləmə montajı gözlətmir (arxa planda), səs başqa yazılışla yalnız kliplər silinməzdən əvvəl yenidən hazırlana bilər.
   const hazirla = addim("Video hazırla");
   assert.match(hazirla, /VIDEO_DINLE_FAYL: \$\{\{ github\.workspace \}\}\/video-out\/dinleme\.json/);
-  assert.ok(hazirla.indexOf("VIDEO_SES_ALT=1 montaj") > 0 && hazirla.indexOf("VIDEO_SES_ALT=1 montaj") < hazirla.indexOf("rm -f video-out/klip-"));
+  assert.ok(hazirla.indexOf("VIDEO_SES_ALT=1 yigim montaj") > 0 && hazirla.indexOf("VIDEO_SES_ALT=1 yigim montaj") < hazirla.indexOf("rm -f video-out/klip-"));   // yigim: qəsdən rədd — kod 3 (montaj qapısı)
   assert.match(wf, /key: dil-asr-large-v3-turbo-v1/);
   // video-ssenari.cjs dil-yoxla.cjs-i yükləyir: onu qismən yükləyən hər iş axını modulu da yükləməlidir; video işi lüğəti və oxunuş modulunu da.
   for (const f of fs.readdirSync(path.join(root, ".github/workflows")).filter(f => f.endsWith(".yml"))) {
@@ -697,7 +697,7 @@ test("dil qapısı: the workflow gate is closed — refused video is not shared,
   for (const p of [".github/dil/\n", ".github/scripts/dil_oxu.py\n", ".github/ses-server/ses-lugat.json\n"]) assert.ok(wf.includes("            " + p), `sosial-video.yml: ${p.trim()} yüklənmir`);
   // Son qapıda saxlanan videonun namizədi ötürülənlərə yazılır: növbəti dövrədə yenidən seçilib növbəni tutmasın.
   const saxla = addim("Saxlanan namizəd (bir də seçilməsin)");
-  assert.match(saxla, /if: failure\(\) && steps\.sec\.outputs\.hazir == '1' && \(steps\.montaj\.outcome == 'failure' \|\| steps\.yoxla\.outcome == 'failure' \|\| steps\.real\.outcome == 'failure' \|\| steps\.ortuk\.outcome == 'failure'\) && github\.event_name != 'pull_request'/);
+  assert.match(saxla, /if: failure\(\) && steps\.sec\.outputs\.hazir == '1' && \(steps\.montaj\.outcome == 'failure' \|\| steps\.yoxla\.outcome == 'failure' \|\| steps\.real\.outcome == 'failure' \|\| steps\.ortuk\.outcome == 'failure' \|\| steps\.montajqapi\.outcome == 'failure'\) && github\.event_name != 'pull_request'/);
   assert.match(saxla, /node \.github\/scripts\/sosial-video\.cjs saxla video-out/);
   assert.ok(wf.indexOf("- name: Saxlanan namizəd") < wf.indexOf("- name: Siyahını saxla") && wf.indexOf("- name: Saxlanan namizəd") > wf.indexOf("- name: Paylaş"));
   const SV = require("../.github/scripts/sosial-video.cjs");

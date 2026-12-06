@@ -13,7 +13,9 @@
 "use strict";
 const SQ = require("./saglamliq.cjs");
 
-const QAPI = new Set(["Videonu yoxla", "Real kadr (bağlı qapı)", "Yad örtük (bağlı qapı)", "Video hazırla", "Kanal: kadrları yoxla"]);
+// «Video hazırla» qapı deyil (koordinator, 2026-12-06): montajın qəsdən rəddi «Montaj qapısı (bağlı qapı)» addımındadır (video-xeber.cjs
+// qapiXeta, kod 3), «Video hazırla»nın düşməsi həmişə həqiqi xətadır (ffmpeg, çöküş) — əvvəl qapı sayılıb gizlənirdi.
+const QAPI = new Set(["Videonu yoxla", "Real kadr (bağlı qapı)", "Yad örtük (bağlı qapı)", "Montaj qapısı (bağlı qapı)", "Kanal: kadrları yoxla"]);
 const PENCERE_DEQ = 60, XETA_HEDD = 2, QAPI_ARDICIL = 6;
 const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== "" ? Number(v) : d);
 

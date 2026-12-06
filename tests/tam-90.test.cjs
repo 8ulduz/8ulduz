@@ -89,6 +89,6 @@ test("translated clip longer than the limit: cut at the end of the last whole se
   assert.ok(tl.duration <= 90 && tl.duration - tl.klipSon >= 2.8, JSON.stringify({ d: tl.duration, son: tl.klipSon }));
   // Montaj: kəsim seqmentləri qısaldır, köhnə «video hazırlanmır» yalnız cümlə sonu tapılmayanda.
   const vx = read(".github/scripts/video-xeber.cjs");
-  assert.match(vx, /const k = tercumeKes\(tc\.seqmentler, hedd\);\n\s+if \(!k\) throw new Error\(`danışıq .*cümlənin ortasında kəsilmir: video hazırlanmır`\);/);
+  assert.match(vx, /const k = tercumeKes\(tc\.seqmentler, hedd\);\n\s+if \(!k\) throw qapiXeta\(`danışıq .*cümlənin ortasında kəsilmir: video hazırlanmır`\);/);
   assert.match(vx, /tc\.seqmentler = k\.seq; p\.klip_s = Math\.min\(Number\(p\.klip_s\) \|\| k\.son, k\.son\);/);
 });
