@@ -44,6 +44,7 @@ on:
       - .github/scripts/video-hava.cjs
       - .github/scripts/video-maraqli.cjs
       - .github/scripts/video-ssenari.cjs
+      - .github/scripts/reqem.cjs
       - .github/scripts/video-qayda.cjs
       - .github/scripts/video-dil.cjs
       - .github/video-dil/**
@@ -125,6 +126,8 @@ jobs:
       # Yad örtüyə görə rədd edilən klipin izi (video-ortuk.cjs izYaz/izTap; 2026-11-30): eyni klip başqa mənbədən gəlsə Gemini soruşulmur.
       # Yalnız canlı işdə — PR nümunəsi izi oxumur və yazmır.
       VIDEO_IZ_FAYL: ${{ github.event_name != 'pull_request' && '.sosial-video/klip-iz.json' || '' }}
+      # Danışığın yazısının keşi (video-yazi.cjs yazBir; 3 dəqiqə qaydası, 2026-12-06): eyni fayl (sha1) təkrar yazılmır. Yalnız canlı işdə.
+      YAZI_KES_FAYL: ${{ github.event_name != 'pull_request' && '.sosial-video/yazi-kes.json' || '' }}
     # PR-da iki nümunə: xəbər (tests/fixtures/video-xeber.json) və hava (tests/fixtures/video-hava.json). Qalan hallarda bir iş (avto):
     # seçim özü qərar verir — hava vaxtıdırsa hava, yoxsa xəbər (bir pəncərədə bir video, pipeline.sh video_loop).
     strategy:
@@ -158,6 +161,7 @@ jobs:
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-sonra.cjs
             .github/scripts/video-ssenari.cjs
+            .github/scripts/reqem.cjs
             .github/scripts/video-qayda.cjs
             .github/scripts/video-dil.cjs
             .github/video-dil/
@@ -322,7 +326,7 @@ jobs:
           node -e '
           const { spawnSync } = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
           const M = require("./.github/scripts/video-menbe.cjs"), d = fs.mkdtempSync(path.join(os.tmpdir(), "kp-")), f = path.join(d, "v.mp4");
-          const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "color=c=red:s=320x568:r=5:d=90", "-f", "lavfi", "-i", "color=c=blue:s=320x568:r=5:d=60",
+          const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "color=c=red:s=320x568:r=5:d=180", "-f", "lavfi", "-i", "color=c=blue:s=320x568:r=5:d=60",
             "-filter_complex", "[0:v][1:v]concat=n=2:v=1[v]", "-map", "[v]", "-c:v", "libx264", "-pix_fmt", "yuv420p", f]);
           if (r.status) throw new Error(String(r.stderr));
           const jpg = M.kadrlar(f);
@@ -330,7 +334,7 @@ jobs:
           jpg.forEach((b, i) => { const j = path.join(d, `k${i}.jpg`); fs.writeFileSync(j, b);
             const px = spawnSync("ffmpeg", ["-v", "error", "-i", j, "-vf", "scale=1:1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]).stdout;
             if (!(px[0] > 150 && px[2] < 100)) throw new Error(`kadr ${i + 1} pəncərədən kənardandır (${[...px]})`); });
-          console.log(`kadr pəncərəsi: ${jpg.length} kadrın hamısı ilk 90 s-dən`);'
+          console.log(`kadr pəncərəsi: ${jpg.length} kadrın hamısı ilk 180 s-dən`);'
       # İsti iş (2026-11-30; sosial-video.cjs istiOptions): Python, səs və dinləmə modelləri SEÇİMDƏN ƏVVƏL qurulur — namizəd çıxan anda
       # montaj quraşdırma gözləmir (ölçü, 104 video: bu mərhələ median 50 s idi). Vaxtı deyilsə («Vaxtdır?» yox) qurulmur.
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -690,9 +694,9 @@ jobs:
             if (m.fps !== "30/1") bad.push(`kadr ${m.fps}`);
             if (m.acodec !== "aac" || m.rate !== 48000 || m.channels !== 2) bad.push(`səs ${m.acodec} ${m.rate} ${m.channels}`);
             // Bütöv klip (video.json tam: true — sahibin seçdiyi, «axıradək»; koordinator, 2026-12-02): göstərilən klip hissəsi (klipSon)
-            // ən çox SAHIB_MAX_S (116 s), bütün video sonluqla ən çox TAM_MAX_S (120 s); qalan video 60 s (iş 46858811363, Ms. Rachel:
+            // ən çox SAHIB_MAX_S (176 s), bütün video sonluqla ən çox 180 s — 3 dəqiqə qaydası, 2026-12-06 (iş 46858811363, Ms. Rachel:
             // 71,6 s-lik bütöv klip burada «müddət» ilə dayandı).
-            const VXM = require("./.github/scripts/video-xeber.cjs"), maxS = m.tam === true ? VXM.TAM_MAX_S : VXM.MAX_S;   // adi video 90 s (sahib, 2026-12-06), sahibin/tam klipi 120 s
+            const VXM = require("./.github/scripts/video-xeber.cjs"), maxS = VXM.MAX_S;   // 3 dəqiqə qaydası (sahib, 2026-12-06): hər video ≤ 180 s
             if (!(m.duration >= 8 && m.duration <= maxS)) bad.push(`müddət ${m.duration} (hədd ${maxS} s)`);
             if (m.tam === true && !(Number(m.klipSon) > 0 && m.klipSon <= VXM.SAHIB_MAX_S + 0.5)) bad.push(`bütöv klipin göstərilən hissəsi ${m.klipSon} s (hədd SAHIB_MAX_S ${VXM.SAHIB_MAX_S} s)`);
             if (!(m.bytes > 100000 && m.bytes < 100e6)) bad.push(`fayl ${m.bytes}`);

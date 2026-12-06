@@ -1,11 +1,11 @@
 // Videodakı danışığın yazısı seçimin içində (koordinator, 2026-11-29; sahib: «səsini kəsib tərcüməsini Az dilində verə bilərikmi (yazı
 // ilə də olarmı təkcə — oxunuşsuz)»; «Material çatmır — … Qəbul etmirəm»). Ölçü: sahibin hesablarında və X hovuzunda video çoxdur, amma
 // mətn paylaşımın izahından götürülürdü — izah bir-iki sözdür, dəyər videonun danışığındadır («mətn qısadır», «şərhə yetən fakt yoxdur»).
-// Burada: video_yazi.py (faster-whisper, pulsuz) faylın ilk 60 saniyəsini yazır; azərbaycanca mətn o yazının faktlarından qurulur
+// Burada: video_yazi.py (faster-whisper, pulsuz) faylın ilk 180 saniyəsini (3 dəqiqə qaydası, 2026-12-06) yazır; azərbaycanca mətn o yazının faktlarından qurulur
 // (video-hesab.cjs, video-dunya.cjs xMetn). Python və model yalnız lazım olanda qurulur (seçim addımı ondan əvvəldir); alınmasa null —
 // çağıran əvvəlki yolla (yalnız paylaşımın mətni) davam edir. Söndürmək: VIDEO_YAZI=0.
 "use strict";
-const { spawnSync } = require("child_process"), path = require("path"), fs = require("fs");
+const { spawnSync } = require("child_process"), path = require("path"), fs = require("fs"), crypto = require("crypto");
 const PY = path.join(__dirname, "video_yazi.py");
 // Danışıq sayılır: ən azı 12 söz, 4 saniyə nitq, dilin əminliyi 0,5 (video_qrup.py-da qrup üçün 4 söz bəs edir; burada mətn faktı
 // daşımalıdır). Yazının mətni METN_MIN-dən (60 simvol — video-hesab.cjs-in izah həddi) qısa olmamalıdır.
@@ -47,13 +47,40 @@ function yaz(file, { env = process.env, log = () => {}, run = spawnSync } = {}) 
   log(`video: danışığın yazısı — ${y.dil} ${y.dil_p} əmin deyil, ikinci rəy ${IKINCI_REY.model}: ${ik.dil} ${ik.dil_p}, ${ik.soz} söz`);
   return { ...ik, ikinci: { dil: y.dil, dil_p: y.dil_p } };
 }
+// Yazının keşi (3 dəqiqə qaydası, 2026-12-06: yazı 180 s-ə uzandı). Ölçü (24 saat): kiçik yazı 2039 dəfə işləyib, median 6,7 s — eyni
+// klip hər işdə təzədən yazılırdı. Açar: faylın sha1-i + model + saniyə (eyni bayt — eyni yazı). Yalnız YAZI_KES_FAYL verilibsə (canlı iş:
+// .sosial-video/yazi-kes.json — vəziyyət keşi ilə növbəti işə keçir; PR nümunəsi keşsizdir): prosesdə yaddaş + fayl. Ən çox YAZI_KES.say
+// element, YAZI_KES.saat saatdan köhnəsi atılır. Yalnız uğurlu yazı saxlanır (xəta və «cavab yoxdur» keşlənmir).
+const YAZI_KES = { say: 400, saat: 48 };
+const yaziKes = new Map();
+function yaziAcar(file, env) {
+  try { return `${crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex")}|${env.YAZI_MODEL || "small"}|${env.YAZI_SANIYE || 180}`; } catch { return ""; }
+}
+function kesOxu(fayl) { try { const j = JSON.parse(fs.readFileSync(fayl, "utf8")); return j && typeof j === "object" ? j : {}; } catch { return {}; } }
+function kesTap(fayl, acar) {
+  if (yaziKes.has(acar)) return yaziKes.get(acar);
+  const e = kesOxu(fayl)[acar];
+  return e && e.j && Date.now() - Number(e.t) < YAZI_KES.saat * 3600e3 ? e.j : null;
+}
+function kesYaz(fayl, acar, j, t = Date.now()) {
+  const now = Date.now();
+  yaziKes.set(acar, j);
+  const k = kesOxu(fayl);
+  k[acar] = { t, j };
+  const qalan = Object.entries(k).filter(([, e]) => e && now - Number(e.t) < YAZI_KES.saat * 3600e3).sort((a, b) => b[1].t - a[1].t).slice(0, YAZI_KES.say);
+  try { fs.mkdirSync(path.dirname(fayl), { recursive: true }); fs.writeFileSync(fayl, JSON.stringify(Object.fromEntries(qalan))); } catch {}
+}
 function yazBir(file, { env, log, run }) {
   const t0 = Date.now();
-  const r = run("python3", [PY, file], { encoding: "utf8", maxBuffer: 16 << 20, timeout: 300000, env: { ...env, YAZI_SANIYE: String(env.YAZI_SANIYE || 90) } });
+  const kesF = env.YAZI_KES_FAYL || "", acar = kesF ? yaziAcar(file, { ...env, YAZI_SANIYE: String(env.YAZI_SANIYE || 180) }) : "";
+  const kesde = acar ? kesTap(kesF, acar) : null;
+  if (kesde) { log(`video: danışığın yazısı — keşdən (eyni fayl, ${kesde.audio ? `dil ${kesde.dil || "?"}, ${kesde.soz ?? 0} söz` : "səs yoxdur"}; ${Math.round((Date.now() - t0) / 100) / 10} s)`); return kesde; }
+  const r = run("python3", [PY, file], { encoding: "utf8", maxBuffer: 16 << 20, timeout: 300000, env: { ...env, YAZI_SANIYE: String(env.YAZI_SANIYE || 180) } });
   let j = null;
   try { j = JSON.parse(String(r.stdout || "").trim().split("\n").filter(Boolean).pop()); } catch {}
   if (!j || j.xeta) { log(`video: danışığın yazısı alınmadı — ${String(j?.xeta || r.stderr || r.error?.message || "cavab yoxdur").trim().slice(-160)}`); return null; }
   log(`video: danışığın yazısı — ${j.audio ? `dil ${j.dil || "?"} ${j.dil_p ?? ""}, nitq ${j.nitq_s ?? 0} s, ${j.soz ?? 0} söz${j.atilan ? `, ${j.atilan} hissə atıldı` : ""}` : "səs yoxdur"} (${Math.round((Date.now() - t0) / 100) / 10} s)`);
+  if (acar) kesYaz(kesF, acar, j);
   return j;
 }
 const metn = y => String(y?.metn || "").replace(/\s+/g, " ").trim().slice(0, YAZI_MAX);
@@ -68,7 +95,7 @@ const danisiq = y => Boolean(y?.audio) && (y.soz || 0) >= DANISIQ.soz && (y.nitq
 // (video-hesab.cjs metnYaz, video-dunya.cjs xMetn: ayrıca Gemini sorğusu yoxdur). Tərcümə dil, rəqəm və qayda yoxlamasından keçir,
 // danışığın ən azı TERCUME.ehate-sini (90%) əhatə etməlidir — yoxsa video getmir. Montaj (video-xeber.cjs) xeber.json «tercume»-ni
 // danışığın vaxtına bağlı altyazı kimi göstərir. Söndürmək: TERCUME_TAM=0.
-const TERCUME = { pencere_s: 90,   // video-xeber.cjs MAX_S (ümumi hədd 90 s, 2026-12-06)
+const TERCUME = { pencere_s: 180,   // video-xeber.cjs MAX_S (ümumi hədd 90 s, 2026-12-06)
   ehate: 0.9, max: 40, soz: 3, dil_p: 0.5 };
 // Tərcümə lazımdır: səs var, xarici dildə ən azı 3 söz (qısa danışıq da tərcüməsiz qalmasın), dilin əminliyi 0,5.
 const xariciDanisiq = (y, D, env = process.env) => env.TERCUME_TAM !== "0" && Boolean(y?.audio) && Boolean(y?.dil) && y.dil !== (D?.lent?.dil || "az")
@@ -99,13 +126,27 @@ const TERCUME_QAYDA = `- "tercume": videodakı danışıq xarici dildədir ({kod
 const tercumeJson = segs => `, "tercume": [${segs.map(() => '"..."').join(", ")}], "adlar": [{"o": "...", "az": "..."}]`;
 const tercumeQayda = (y, D) => TERCUME_QAYDA.replace("{kod}", String(y?.dil || "?")).replace("{dil}", D?.ssenari?.dil || "Azərbaycan dilinə");
 const tercumeBlok = segs => `\nDanışığın hissələri (vaxt saniyə ilə, tərcümə üçün):\n${segs.map((h, i) => `[${i + 1}] ${h.b.toFixed(1)}–${h.s.toFixed(1)}: ${h.m}`).join("\n")}\n`;
-const reqemler = s => (String(s || "").match(/\d+(?:[.,]\d+)*/g) || []).map(x => x.replace(/[.,](?=\d{3}\b)/g, "").replace(",", "."));
+const RQ = require("./reqem.cjs");   // rəqəm qapısı: min ayırıcısı, miqyas sözü, sözlə yazılan rəqəm (checkText ilə eyni)
 const r2 = n => Math.round(n * 100) / 100;
 // Cavabın «tercume» massivi → { seqmentler: [{ b, s, az }], ehate } və ya { yox: səbəb }. dovre(text) → { text, why } — dil qapısı və
 // qayda yoxlaması (çağıran VS.dilDovresi ilə verir; hissələr «‖» ilə birləşir — dil qapısı sətir sonunu boşluğa çevirir —
 // düzəlişdən sonra yenə bölünür; say tutmursa video getmir).
 // kecirmi(text): dil qapısının yalnız yumşaq qeydi varmı (VS.dilQapi kecir) — düzəliş hissələri birləşdirəndə əvvəlki tərcümə qalır.
-async function tercumeYoxla(arr, segs, { dovre = async t => ({ text: t, why: "" }), kecirmi = () => false } = {}) {
+// Kilid (koordinator, 2026-12-06; Rachel, iş 47634905677: ikinci keçiddə dil dövrəsi yenidən tərcümə olunmuş «Niyə biz islamofobuq?» və
+// «mer Məmdani» sətirlərini köhnə «irqçiyik», «mer Zöhran»-a qaytardı, ikinci məna yoxlaması videonu saxladı): kilid — tercumeMena-nın
+// ikinci keçidi, birinci məna yoxlamasından keçmiş sətirlərin başlanğıcları (b). Onda dil dövrəsi sətirləri yenidən yazmır, yalnız yoxlayır:
+//   - kilidli sətir hərfbəhərf qalır, dövrəyə getmir;
+//   - açıq (yenidən tərcümə olunmuş) sətirlər qayda(text) (yad hərf, qayda, qan — çağıranın deterministik yoxlaması) və kecirmi(text)
+//     (dil qapısı) ilə yoxlanır; keçirsə Gemini-nin yazdığı kimi qalır;
+//   - dil qapısı açıq sətirlərdə həqiqi səhv tapsa, dovre yalnız onları düzəldir; düzəlmirsə və ya say tutmursa — { yox } (üçüncü cəhd yox).
+// Son sözü çağıranın ikinci məna yoxlaması deyir. Nəticədə acik (açıq sətir sayı) və duzelen ([{ evvel, sonra }]).
+// Kontekstə yad ad (koordinator, 2026-12-06; Mançester, iş 47632016600: futbol şərhində Whisper «Dalot»-u «Daesh» eşitdi, altyazıya «Daeş»
+// düşdü, video getdi): terror təşkilatının adı mövzu terror və ya müharibə deyilsə sətrin sərt rəddidir — səsin səhv yazılışıdır.
+// kontekst — paylaşımın mətni + izah (danışığın yazısı yox: səhv elə ordadır). kontekst verilməyibsə yoxlama yoxdur.
+const TERROR = /(?<![\p{L}])(?:Daeş|DAEŞ|İŞİD|IŞİD|İŞİD-[\p{L}]*|ISIS|ISIL|İŞİL|Əl-Qaidə|Əl-Qaida|Əl Qaidə|əl-Qaidə|Boko Haram|Əş-Şəbab|Taliban|Həmas|HƏMAS|Hizbullah|PKK)(?:[\p{L}'’-]*)/u;
+const TERROR_KONTEKST = /terror|teror|terör|müharib|savaş|war\b|attack|hücum|partlay|bomb|silahlı|militan|militant|yaraqlı|döyüş|cihad|jihad|isis|isil|daesh|daeş|işid|qaid|qaeda|taliban|hamas|həmas|hizb|pkk|qəzza|gaza|israil|israel|suriya|syria|iraq|əfqan|afghan|ukrayn|ukrain|rusiya|russia/iu;
+const kontekstYad = (az, kontekst) => { if (kontekst == null) return ""; const m = TERROR.exec(az); return m && !TERROR_KONTEKST.test(String(kontekst)) ? m[0] : ""; };
+async function tercumeYoxla(arr, segs, { dovre = async t => ({ text: t, why: "" }), kecirmi = () => false, kilid = null, qayda = () => "", kontekst = null } = {}) {
   if (!Array.isArray(arr) || arr.length !== segs.length) return { yox: `tərcümə hissələrin sayı tutmur (${Array.isArray(arr) ? arr.length : 0}/${segs.length})` };
   let cem = 0, tutulan = 0;
   const out = [];
@@ -113,13 +154,29 @@ async function tercumeYoxla(arr, segs, { dovre = async t => ({ text: t, why: "" 
     const az0 = String(arr[i] ?? "").replace(/\s+/g, " ").trim(), az = /\p{L}/u.test(az0) ? az0 : "", d = h.s - h.b;   // «...» — boş
     cem += d;
     if (!az) continue;
-    const yeni = reqemler(az).filter(n => !reqemler(h.m).includes(n));
+    const yad = kontekstYad(az, kontekst);
+    if (yad) return { yox: `kontekstə yad ad «${yad}» ([${i + 1}] «${az.slice(0, 80)}») — mövzu terror və ya müharibə deyil, səsin səhv yazılışıdır: video getmir` };
+    const menbe = RQ.menbeReqem(h.m), yeni = RQ.reqemler(az).filter(n => !menbe.includes(n));
     if (yeni.length) return { yox: `tərcümədə hissənin mənbəsində olmayan rəqəm: ${yeni.slice(0, 3).join(", ")} ([${i + 1}] ${h.m.slice(0, 60)})` };
     tutulan += d;
     out.push({ b: r2(h.b), s: r2(h.s), az });
   }
   const ehate = cem ? tutulan / cem : 0;
   if (ehate < TERCUME.ehate) return { yox: `tərcümə danışığın ${Math.round(ehate * 100)}%-ni əhatə edir (ən az ${Math.round(TERCUME.ehate * 100)}%) — tərcüməsiz video getmir`, ehate: r2(ehate) };
+  if (kilid) {
+    const acik = out.map((x, i) => (kilid.has(x.b) ? -1 : i)).filter(i => i >= 0), ad = acik.map(i => `«${out[i].az}»`).join(", ");
+    if (!acik.length) return { seqmentler: out, ehate: r2(ehate), acik: 0, duzelen: [] };
+    const ab = acik.map(i => out[i].az).join(" ‖ "), q = qayda(ab);
+    if (q) return { yox: `tərcümə yoxlamadan keçmədi: ${q} (yenidən tərcümə olunmuş sətirlər: ${ad})` };
+    if (kecirmi(ab)) return { seqmentler: out, ehate: r2(ehate), acik: acik.length, duzelen: [] };
+    const d = await dovre(ab);
+    if (d?.why) return { yox: `tərcümə yoxlamadan keçmədi: ${d.why} (yenidən tərcümə olunmuş sətirlər: ${ad})` };
+    const yeniler = String(d?.text ?? "").split("‖").map(x => x.trim()).filter(Boolean);
+    if (yeniler.length !== acik.length) return { yox: `dil düzəlişindən sonra yenidən tərcümə olunmuş sətirlər tutmur (${yeniler.length}/${acik.length}: ${ad}) — təsdiqlənmiş sətirlərə toxunulmur` };
+    const duzelen = [], s2 = out.slice();
+    acik.forEach((i, k) => { if (yeniler[k] !== out[i].az) duzelen.push({ evvel: out[i].az, sonra: yeniler[k] }); s2[i] = { ...out[i], az: yeniler[k] }; });
+    return { seqmentler: s2, ehate: r2(ehate), acik: acik.length, duzelen };
+  }
   const birge = out.map(x => x.az).join(" ‖ "), d = await dovre(birge);
   if (d?.why) return { yox: `tərcümə yoxlamadan keçmədi: ${d.why}` };
   const yeniler = String(d?.text ?? "").split("‖").map(x => x.trim()).filter(Boolean);
@@ -176,24 +233,38 @@ Altyazı SƏHVDİR ("ok": false), əgər:
 Kiçik üslub fərqi səhv deyil. "sebeb" — qısa, azərbaycanca: nə səhvdir.
 Başlığı da yoxla: tam xəbər cümləsidirmi (kim nə edib — sonunda feil var, yarımçıq deyil), mənası aydındırmı.
 Başlıq: «{basliq}»
-Ad lüğəti: {adlar}
+{paylasim}Ad lüğəti: {adlar}
 Hissələr:
 {setirler}
 Yalnız JSON qaytar: {"basliq": {"ok": true, "sebeb": ""}, "setirler": [{"n": 1, "ok": true, "sebeb": ""}]} — "setirler"-də hər hissə üçün bir element ({say} element).`;
 const setirBlok = cur => cur.map((s, i) => `[${i + 1}] orijinal: «${s.m}» | altyazı: «${s.az}»`).join("\n");
-const menaPromptOf = (cur, basliq, lugat, kod) => MENA_PROMPT.replace("{kod}", () => kod || "?").replace("{basliq}", () => basliq)
+// Paylaşımın mətni (koordinator, 2026-12-06; Mançester: başlıq «Mançester Yunayted qapısına» — paylaşım «The Cunha slip ⚽️ 🔴 @ManUtd»;
+// birinci yoxlama «Daesh altyazıda əks olunmayıb» dedi, yenidən tərcümə «Daeş» yazdı, ikinci yoxlama onu buraxdı): redaktor başlığı və
+// sətirləri paylaşımın mətni ilə tutuşdurur — idmanda istiqamət yalnız ondandır, kontekstə yad ad səsin səhvidir, tərcüməyə daşınmır.
+const PAYLASIM_MENA = `Paylaşımın mətni (videonun konteksti — mövzu, adlar, komanda): «{p}»
+- Başlıq paylaşımın mətninə zidd olmamalıdır. İdmanda kimin xeyrinə qol vurulduğunu yalnız paylaşımın mətni deyir: mətndə komanda adı,
+  @hesab və ya emoji varsa qol həmin komandanın xeyrinədir («X üçün»); «X qapısına» yalnız mətn bunu açıq deyirsə yazıla bilər. Zidd
+  başlıq SƏHVDİR ("basliq": {"ok": false}).
+- Orijinalda kontekstə yad ad varsa (məs. futbol şərhində terror təşkilatının adı — bu, səsin səhv yazılışıdır) sətir SƏHVDİR: "sebeb" —
+  «orijinalda səhv eşidilmiş ad: …». Belə adın tərcüməyə əlavə olunmasını tələb etmə.
+`;
+const PAYLASIM_YENIDEN = `Paylaşımın mətni (kontekst): «{p}». Orijinalda kontekstə yad ad varsa (səs səhv yazılıb — məs. futbol şərhində terror təşkilatının
+adı) onu tərcüməyə daşıma; başlıqda idman istiqaməti yalnız paylaşımın mətnindən («X üçün»; «X qapısına» — yalnız mətn bunu deyirsə).
+`;
+const paylasimBlok = (sablon, p) => (String(p || "").trim() ? sablon.replace("{p}", () => String(p).replace(/\s+/g, " ").trim().slice(0, 400)) : "");
+const menaPromptOf = (cur, basliq, lugat, kod, paylasim = "") => MENA_PROMPT.replace("{kod}", () => kod || "?").replace("{basliq}", () => basliq).replace("{paylasim}", () => paylasimBlok(PAYLASIM_MENA, paylasim))
   .replace("{adlar}", () => lugatSetri(lugat)).replace("{setirler}", () => setirBlok(cur)).replace("{say}", String(cur.length));
 const YENIDEN_PROMPT = `Sən 8ulduz.az xəbər saytının tərcüməçisisən. Videodakı xarici danışığın ({kod}) bəzi azərbaycanca altyazıları redaktordan
 keçmədi. Bütün danışıq kontekst üçün aşağıdadır. Yalnız səhv sətirləri YENİDƏN tərcümə et: orijinala sadiq, mənası tam, azərbaycanca
 anlaşılan; idiomu mənası ilə ver (hərfi yox); adları lüğətdəki kimi yaz; rəqəmi orijinalda necədirsə elə yaz, heç nə əlavə etmə və
 xülasə etmə. Hissə cümlənin ortasında bölünübsə, altyazı öz-özlüyündə anlaşılsın. Orijinal anlaşılmırsa "" yaz.
-{basliq_qayda}Ad lüğəti: {adlar}
+{basliq_qayda}{paylasim}Ad lüğəti: {adlar}
 Bütün danışıq (orijinal → indiki altyazı):
 {setirler}
 Səhv sətirlər (nömrə — redaktorun səbəbi):
 {sehvler}
 Yalnız JSON qaytar: {"setirler": [{"n": 1, "az": "..."}]{basliq_json}} — yalnız səhv sətirlər üçün.`;
-const yenidenPromptOf = (cur, r, basliq, lugat, kod) => YENIDEN_PROMPT.replace("{kod}", () => kod || "?")
+const yenidenPromptOf = (cur, r, basliq, lugat, kod, paylasim = "") => YENIDEN_PROMPT.replace("{kod}", () => kod || "?").replace("{paylasim}", () => paylasimBlok(PAYLASIM_YENIDEN, paylasim))
   .replace("{basliq_qayda}", () => (r.bp ? `Videonun başlığı da redaktordan keçmədi (${r.bp}): «${basliq}». Onu tam xəbər cümləsi kimi yenidən yaz — kim nə edib, sonunda feil, ən çox 100 simvol, faktları dəyişmə.\n` : ""))
   .replace("{adlar}", () => lugatSetri(lugat)).replace("{setirler}", () => cur.map((s, i) => `[${i + 1}] «${s.m}» → «${s.az}»`).join("\n"))
   .replace("{sehvler}", () => [...r.pis].map(([i, s]) => `[${i + 1}] — ${s}`).join("\n")).replace("{basliq_json}", () => (r.bp ? ', "basliq": "..."' : ""));
@@ -205,22 +276,50 @@ const yenidenPromptOf = (cur, r, basliq, lugat, kod) => YENIDEN_PROMPT.replace("
 // Bölgü small-ındır və dəyişmir. Məna qapısı hissəni rədd edəndə yalnız onun səsi (±1,5 s kontekst, söz vaxtları — video_yazi.py dinle)
 // DINLE.model ilə bir də dinlənir; mətn fərqlidirsə orijinal düzəlir və yenidən tərcümə onunla soruşulur — qapı yenə iki dəfə yoxlayır,
 // yumşalmır. Vaxt yalnız problemli videoda artır. Söndürmək: TERCUME_DINLE=0.
-const DINLE = { model: "large-v3-turbo" };
+// Xərc (koordinator, 2026-12-06): rədd olunan hissələrin hamısı BİR python çağırışında dinlənir (model bir dəfə yüklənir; əvvəl hər hissəyə
+// ayrıca ~11 s). Hədd: ən çox DINLE.say (8) hissə və cəmi DINLE.saniye (60 s) — artığı əvvəlki kimi dinlənmədən yenidən tərcüməyə gedir
+// (jurnalda görünür).
+const DINLE = { model: "large-v3-turbo", say: 8, saniye: 60, kenar_s: 0.6 };
 const sozNormal = s => String(s ?? "").toLocaleLowerCase("en").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+// Sərhəd sözü (koordinator, 2026-12-06; Rachel, iş 47638575884: turbo qonşu hissənin sözünü də eşitdi — «…his name or», «…wrong. And»,
+// «Yes, Habibi. Like,»; tərcüməyə artıq «Və» düşdü): hissənin kənarından içəri doğru — söz small-ın mətnində yoxdursa və sərhədə
+// DINLE.kenar_s-dən yaxındırsa (sonda: s − başlanğıc; başda: son − b) atılır; ilk uyğun və ya uzaq sözdə dayanır. Hamısı atılırsa — null.
+function kenarKes(soz, g) {
+  const var_ = new Set(sozNormal(g.m).split(" ").filter(Boolean));
+  const yad = w => sozNormal(w[2]).split(" ").filter(Boolean).some(x => !var_.has(x));
+  const w = (Array.isArray(soz) ? soz : []).filter(x => Array.isArray(x) && sozNormal(x[2]));
+  let i = 0, j = w.length;
+  const atilan = [];
+  while (i < j && yad(w[i]) && Number(w[i][1]) - g.b <= DINLE.kenar_s) atilan.push(w[i++][2]);
+  const son = [];
+  while (j > i && yad(w[j - 1]) && g.s - Number(w[j - 1][0]) <= DINLE.kenar_s) son.unshift(w[--j][2]);
+  const metn = w.slice(i, j).map(x => String(x[2]).trim()).join(" ").replace(/\s+/g, " ").trim();
+  return { metn: metn || null, atilan: [...atilan, ...son] };
+}
+// → segs => [{ metn, s } | null] (sıra ilə; s — bütün çağırışın müddəti) və ya null (söndürülüb, fayl yoxdur).
 function dinleOf(file, { env = process.env, log = () => {}, run = spawnSync, dil = "" } = {}) {
   if (!file || env.TERCUME_DINLE === "0" || env.VIDEO_YAZI === "0") return null;
-  return seg => {
-    if (!qur(log, run)) return null;
+  return segs => {
+    if (!segs.length || !qur(log, run)) return segs.map(() => null);
     const qov = env.VIDEO_DINLE_QOVLUQ && fs.existsSync(env.VIDEO_DINLE_QOVLUQ) ? { YAZI_QOVLUQ: env.VIDEO_DINLE_QOVLUQ } : {};
-    const t0 = Date.now(), r = run("python3", [PY, "dinle", file, String(seg.b), String(seg.s), dil || ""], { encoding: "utf8", maxBuffer: 4 << 20, timeout: 180000, env: { ...env, YAZI_MODEL: DINLE.model, ...qov } });
-    let j = null;
-    try { j = JSON.parse(String(r.stdout || "").trim().split("\n").filter(Boolean).pop()); } catch {}
-    const s = Math.round((Date.now() - t0) / 100) / 10;
-    if (!j || j.xeta || !String(j.metn || "").trim()) { log(`tərcümə (yenidən dinləmə): ${seg.b}–${seg.s} s alınmadı (${String(j?.xeta || r.stderr || "cavab yoxdur").trim().slice(-120)}, ${s} s)`); return null; }
-    return { metn: String(j.metn).trim(), s };
+    const t0 = Date.now(), r = run("python3", [PY, "dinle", file, dil || "", ...segs.flatMap(g => [String(g.b), String(g.s)])],
+      { encoding: "utf8", maxBuffer: 8 << 20, timeout: 60000 + 30000 * segs.length, env: { ...env, YAZI_MODEL: DINLE.model, ...qov } });
+    const s = Math.round((Date.now() - t0) / 100) / 10, cav = [];
+    for (const l of String(r.stdout || "").trim().split("\n").filter(Boolean)) { try { cav.push(JSON.parse(l)); } catch {} }
+    log(`tərcümə (yenidən dinləmə): ${segs.length} hissə bir çağırışda, ${s} s`);
+    return segs.map((g, i) => {
+      const j = cav[i];
+      if (!j || j.xeta || !String(j.metn || "").trim()) { log(`tərcümə (yenidən dinləmə): ${g.b}–${g.s} s alınmadı (${String(j?.xeta || r.stderr || "cavab yoxdur").trim().slice(-120)})`); return null; }
+      if (!Array.isArray(j.soz) || !j.soz.length) return { metn: String(j.metn).trim(), s };
+      const k = kenarKes(j.soz, g);
+      if (!k.atilan.length) return { metn: String(j.metn).trim(), s };   // atılan yoxdursa python-un mətni olduğu kimi
+      log(`tərcümə (yenidən dinləmə): ${g.b}–${g.s} s sərhəd sözü atıldı (small-da yox, ≤${DINLE.kenar_s} s): ${k.atilan.map(x => `«${x}»`).join(", ")}`);
+      if (!k.metn) { log(`tərcümə (yenidən dinləmə): ${g.b}–${g.s} s — sərhəd sözlərindən sonra mətn qalmadı`); return null; }
+      return { metn: k.metn, s };
+    });
   };
 }
-async function tercumeMena(tr, segs, { title = "", lugat = [], kod = "", env = process.env, fetch: f = globalThis.fetch, log = () => {}, gemini, yoxla, basliqYoxla = () => "", dinle = null } = {}) {
+async function tercumeMena(tr, segs, { title = "", lugat = [], kod = "", env = process.env, fetch: f = globalThis.fetch, log = () => {}, gemini, yoxla, basliqYoxla = () => "", dinle = null, paylasim = "", elavePis = null } = {}) {
   if (env.TERCUME_MENA === "0") return { ...tr, title };
   if (!env.GEMINI_API_KEY || typeof gemini !== "function") return { gec: "tərcümənin mənası yoxlanmadı (GEMINI_API_KEY yoxdur)" };
   const dinlenen = new Map();   // hissənin başlanğıcı → yenidən dinlənmiş orijinal
@@ -231,26 +330,37 @@ async function tercumeMena(tr, segs, { title = "", lugat = [], kod = "", env = p
     if (raw == null) return null;
     try { return JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch { return undefined; }
   };
-  const bax = async () => {
-    const j = await sor(menaPromptOf(cur, bas, lugat, kod));
+  // elavePis(cur) → Map(i → səbəb): çağıranın deterministik rəddi (idman klipində 2-dən çox naməlum ad — video-dunya.cjs adSayRedd).
+  // Yalnız birinci yoxlamada: həmin sətirlər yenidən dinlənir və tərcümə olunur, son sözü ikinci məna yoxlaması (paylaşımın mətni ilə) deyir.
+  const bax = async (ilk = false) => {
+    const j = await sor(menaPromptOf(cur, bas, lugat, kod, paylasim));
     if (j === null) return { gec: "tərcümənin mənası yoxlanmadı (Gemini cavab vermir)" };
     const arr = Array.isArray(j?.setirler) ? j.setirler : null;
     if (!arr || arr.length < cur.length) return { yox: `tərcümənin mənası yoxlanmadı: redaktorun cavabı natamamdır (${arr ? arr.length : 0}/${cur.length} sətir) — video getmir` };
     const pis = new Map();
     for (const x of arr) { const n = Number(x?.n); if (x?.ok === false && Number.isInteger(n) && n >= 1 && n <= cur.length) pis.set(n - 1, temiz(x?.sebeb) || "mənası tam və düzgün deyil"); }
     for (const x of adYoxla(cur, lugat)) if (!pis.has(x.i)) pis.set(x.i, x.sebeb);
+    if (ilk && typeof elavePis === "function") for (const [i, s] of elavePis(cur) || []) if (!pis.has(i)) pis.set(i, s);
     const bp = j?.basliq?.ok === false ? temiz(j.basliq.sebeb) || "başlıq tam xəbər cümləsi deyil" : "";
     return { pis, bp };
   };
   const yaz = (r, nov) => { for (const [i, s] of r.pis) log(`tərcümə (${nov}): [${i + 1}] «${cur[i].az}» — ${s}`); if (r.bp) log(`tərcümə (${nov}): başlıq «${bas}» — ${r.bp}`); };
   const cix = () => cur.map(({ m, ...s }) => s);
-  let r = await bax();
+  let r = await bax(true);
   if (r.gec || r.yox) return r;
   if (!r.pis.size && !r.bp) { log(`tərcümə: ${cur.length} sətrin və başlığın mənası yoxlandı — düzgündür`); return { seqmentler: cix(), ehate, title: bas, duzelis: 0 }; }
   yaz(r, "birinci yoxlama");
   if (typeof dinle === "function") {
+    const sec = [], artiq = [];
+    let cem = 0;
     for (const i of r.pis.keys()) {
-      const d = await dinle(cur[i]);
+      const d = Math.max(0, cur[i].s - cur[i].b);
+      if (sec.length < DINLE.say && cem + d <= DINLE.saniye) { sec.push(i); cem += d; } else artiq.push(i);
+    }
+    if (artiq.length) log(`tərcümə (yenidən dinləmə): ${artiq.map(i => `[${i + 1}]`).join(", ")} — həddən artıq (${DINLE.say} hissə / ${DINLE.saniye} s), dinlənmədən yenidən tərcüməyə`);
+    const cav = sec.length ? (await dinle(sec.map(i => cur[i]))) || [] : [];
+    for (const [k, i] of sec.entries()) {
+      const d = cav[k];
       if (!d) continue;
       if (sozNormal(d.metn) === sozNormal(cur[i].m)) { log(`tərcümə (yenidən dinləmə): [${i + 1}] ${DINLE.model} eyni eşidir — «${cur[i].m}» (+${d.s} s)`); continue; }
       log(`tərcümə (yenidən dinləmə): [${i + 1}] small «${cur[i].m}» → ${DINLE.model} «${d.metn}» (+${d.s} s)`);
@@ -258,7 +368,7 @@ async function tercumeMena(tr, segs, { title = "", lugat = [], kod = "", env = p
       cur[i] = { ...cur[i], m: d.metn };
     }
   }
-  const j2 = await sor(yenidenPromptOf(cur, r, bas, lugat, kod));
+  const j2 = await sor(yenidenPromptOf(cur, r, bas, lugat, kod, paylasim));
   if (j2 === null) return { gec: "səhv sətirlərin yenidən tərcüməsi alınmadı (Gemini cavab vermir)" };
   const yeni = new Map();
   for (const x of Array.isArray(j2?.setirler) ? j2.setirler : []) { const n = Number(x?.n); if (r.pis.has(n - 1)) yeni.set(n - 1, temiz(x?.az)); }
@@ -272,8 +382,13 @@ async function tercumeMena(tr, segs, { title = "", lugat = [], kod = "", env = p
   // Deterministik yoxlamalar yenidən (rəqəm, dil, qayda, əhatə): yeni sətirlər də onlardan keçməlidir.
   const arr2 = segs.map(h => (cur.find(s => s.b === r2(h.b)) || {}).az || "");
   const segs2 = dinlenen.size ? segs.map(h => (dinlenen.has(r2(h.b)) ? { ...h, m: dinlenen.get(r2(h.b)) } : h)) : segs;
-  const t2 = typeof yoxla === "function" ? await yoxla(arr2, segs2) : await tercumeYoxla(arr2, segs2);
-  if (t2.yox) return { yox: `yenidən tərcümə: ${t2.yox}` };
+  // Kilid (tercumeYoxla kilid): birinci yoxlamadan keçmiş sətirlər toxunulmazdır; dil dövrəsi yalnız yoxlayır, düzəlişi yalnız yenidən
+  // tərcümə olunmuş sətirlərə (dil qapısı orada həqiqi səhv tapanda).
+  const kilid = new Set(cur.filter((_, i) => !r.pis.has(i)).map(s => s.b));
+  const t2 = typeof yoxla === "function" ? await yoxla(arr2, segs2, { kilid }) : await tercumeYoxla(arr2, segs2, { kilid });
+  if (t2.yox) { log(`tərcümə (ikinci keçid): düşdü — ${t2.yox}`); return { yox: `yenidən tərcümə: ${t2.yox}` }; }
+  for (const x of t2.duzelen || []) log(`tərcümə (ikinci keçid): dil düzəlişi «${x.evvel}» → «${x.sonra}»`);
+  log(`tərcümə (ikinci keçid): ${kilid.size} təsdiqlənmiş sətir kilidli, ${t2.acik ?? r.pis.size} yenidən tərcümə olunmuş sətir — ${t2.duzelen?.length ? `dil qapısı ${t2.duzelen.length} sətri düzəltdi` : "dil qapısı keçdi, dəyişmədi"}`);
   cur = t2.seqmentler.map(s => ({ ...s, m: orij(s.b) })); ehate = t2.ehate;
   r = await bax();
   if (r.gec || r.yox) return r;
@@ -286,6 +401,6 @@ async function tercumeMena(tr, segs, { title = "", lugat = [], kod = "", env = p
   return { seqmentler: cix(), ehate, title: bas, duzelis: yeni.size, ...(dinlenen.size ? { dinlenen: dinlenen.size } : {}) };
 }
 
-module.exports = { DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; },
+module.exports = { DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; yaziKes.clear(); }, YAZI_KES, yaziAcar, kesYaz,
   IKINCI_REY, ikinciLazim, TERCUME, xariciDanisiq, seqmentler, tercumeQayda, tercumeBlok, tercumeJson, tercumeYoxla,
-  adLugeti, adYoxla, tercumeMena, DINLE, dinleOf, sozNormal, MENA_PROMPT, YENIDEN_PROMPT, menaPromptOf };
+  adLugeti, adYoxla, tercumeMena, kontekstYad, TERROR, DINLE, dinleOf, sozNormal, kenarKes, MENA_PROMPT, YENIDEN_PROMPT, menaPromptOf };

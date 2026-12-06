@@ -90,9 +90,9 @@ test("video: timing — reading speed without voice, the voice's own timing with
   assert.equal(tv.voiceCut.outroFrom, 0.35 + (p.say.length - 1) * 3);
   assert.deepEqual(t.head, [0, 0.35], "səssiz planda da birinci altyazı 0,35 s-də başlayır");
   assert.equal(t.chunks[0].at[0], 0.35);
-  // Çox uzun səs: sondakı altyazılar düşür, sonluq qalır, video ≤ MAX_S (90 s).
-  // (başlıq səsdə yoxdur — hissə bir azdır: 30 s-lik hissələr 90 s-i keçir)
-  const slow = V.timeline(p, { parts: p.say.map((_, i) => [i * 30, i * 30 + 29]) });
+  // Çox uzun səs: sondakı altyazılar düşür, sonluq qalır, video ≤ MAX_S (180 s).
+  // (başlıq səsdə yoxdur — hissə bir azdır: 60 s-lik hissələr 180 s-i keçir)
+  const slow = V.timeline(p, { parts: p.say.map((_, i) => [i * 60, i * 60 + 59]) });
   assert.ok(slow.duration <= V.MAX_S && slow.chunks.length < p.chunks.length && slow.chunks.length > 0);
   assert.ok(slow.outro[0] < slow.voiceCut.outroFrom, "sonluq səsi sonluğun başlanğıcına sürüşür");
   assert.equal(V.timeline(p, { parts: [[0, 1]] }).voiceCut, null, "hissə sayı uyğun deyilsə səs işlənmir (səssiz plan)");

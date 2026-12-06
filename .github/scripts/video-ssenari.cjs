@@ -277,8 +277,7 @@ const latin = s => String(s).replace(/[әӘөӨүҮһҺғҒаеорсухіјА�
 const dilLatin = s => (dil().ssenari.latin ? latin(s) : String(s));
 
 // Diktor mətninin yoxlanması. Səbəb (sətir) və ya "" — keçdi.
-const NUM = /\d+(?:[.,]\d+)*/g;
-const normNum = s => s.replace(/[.,](?=\d{3}\b)/g, "").replace(",", ".");
+const RQ = require("./reqem.cjs");   // 70,000 = 70 000 = 70 min; mənbədə sözlə yazılan rəqəm də sayılır (reqem.cjs)
 // Rum rəqəmi (I–LXXXIX) → ədəd; düzgün yazılmayıbsa 0.
 function roman(s) {
   const v = { I: 1, V: 5, X: 10, L: 50 };
@@ -312,8 +311,8 @@ function checkText(text, source, a, policy = () => false, hed = {}) {
   if (D.re.nisbiGun.test(text)) return "nisbi gün sözü";
   if (!D.re.herf.test(text)) return D.ssenari.dil_xetasi;
   // Mənbədəki rum rəqəmi də rəqəmdir: «XII turunda» → «12-ci tur» (2026-11-23: lite model belə yazdı, mətn rədd olunmuşdu).
-  const have = new Set([...(source.match(NUM) || []).map(normNum), ...(source.match(/\b[IVXL]{1,7}\b/g) || []).map(roman).filter(Boolean).map(String)]);
-  const extra = (text.match(NUM) || []).map(normNum).filter(n => !have.has(n));
+  const have = new Set([...RQ.menbeReqem(source), ...(source.match(/\b[IVXL]{1,7}\b/g) || []).map(roman).filter(Boolean).map(String)]);
+  const extra = RQ.reqemler(text).filter(n => !have.has(n));
   if (extra.length) return `mənbədə olmayan rəqəm: ${extra.slice(0, 3).join(", ")}`;
   // Media qaydası (sahib, 2026-11-27: «Hamısını əlavə et»; video-qayda.cjs): diktor mətni və videonun başlığı birlikdə. Xəbər videosunun
   // başlığı mənbədəndir — qaydanı pozan başlıqla video olmur.
@@ -570,7 +569,7 @@ async function ssenari(a, page, { env = process.env, fetch: f = globalThis.fetch
     const yad = dil().re?.yadHerf;
     const tYox = t => (yad?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy({ ...a, summary: t }) ? "saytın qaydasından keçmir" : "");
     const menbe = seqmentler.map(h => h.m).join(" ");
-    const trYoxla = (arr, sg = seqmentler) => VY.tercumeYoxla(arr, sg, { dovre: t => dilDovresi(clean(a.title), dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
+    const trYoxla = (arr, sg = seqmentler, o = {}) => VY.tercumeYoxla(arr, sg, { qayda: t => tYox(dilLatin(t)), ...o, dovre: t => dilDovresi(clean(a.title), dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
       kecirmi: t => { const q = dilQapi(clean(a.title), dilLatin(t), menbe); return !q || (q.kecir === true && !q.xeta); } });
     const tr = await trYoxla(j?.tercume);
     if (tr.yox) { log(`video: ${tr.yox} — başqa xəbər`); return { uygun: false, sebeb: tr.yox }; }

@@ -8,9 +8,11 @@ bir-iki sözdür. faster-whisper (pulsuz, GitHub Actions-da) ilk N saniyəni yaz
 Dəyişənlər: YAZI_MODEL (small), YAZI_SANIYE (60).
 
 Hədəfli yenidən dinləmə (koordinator, 2026-12-06 — Ms. Rachel [26]: small «Yes, have a baby», large-v3 və turbo «Yes, Habibi»):
-  python3 video_yazi.py dinle <fayl> <b> <s> <dil>   → {"metn", "soz": [[b, s, söz], …]} və ya {"xeta"}
+  python3 video_yazi.py dinle <fayl> <dil> <b> <s> [<b> <s> …]   → hər aralığa bir JSON sətri (sıra ilə):
+  {"b", "s", "metn", "soz": [[b, s, söz], …]} və ya {"b", "s", "xeta"}
 Hissənin səsi ±DINLE_PAY saniyə kontekstlə YAZI_MODEL ilə (video-yazi.cjs: large-v3-turbo) söz vaxtları ilə yazılır; mətnə yalnız
-ortası [b, s] aralığına düşən sözlər daxildir (qonşu hissənin sözləri yox).
+ortası [b, s] aralığına düşən sözlər daxildir (qonşu hissənin sözləri yox). Bütün aralıqlar bir çağırışdadır — model bir dəfə yüklənir
+(koordinator, 2026-12-06: əvvəl hər hissəyə ayrıca python və model, ~11 s/hissə).
 
 Uydurma yazıdan qorunma (Whisper musiqidə və səs-küydə cümlə uydurur): VAD, əvvəlki mətnə söykənmə yoxdur, hissə atılır — nitq olmama
 ehtimalı > 0,6, orta log-ehtimal < −1,0 və ya sıxılma nisbəti > 2,4 (təkrarlanan söz). Qalan hissələrin mətni «metn»dir.
@@ -26,18 +28,24 @@ LOGP_MIN = -1.0
 SIXILMA_MAX = 2.4
 
 
-def temiz(hisseler):
-    """Etibarlı hissələr: [{b, s, m}] (başlanğıc, son, mətn)."""
+def temiz(hisseler, uzun=None):
+    """Etibarlı hissələr: [{b, s, m}] (başlanğıc, son, mətn). uzun: deşifrə olunmuş səsin saniyəsi — Whisper son hissənin sonunu səsin
+    sonundan uzaq yazır (audit-sosial, 2026-12-06, ABC klipi: danışıq 127,3 s, fayl 126,5 s; 3 dəqiqə qaydasında klip bütöv göstərilir və
+    video-xeber.cjs-in «tərcümənin vaxtları faylla uyğun deyil» qapısı bu ölçü xətasına düşürdü). Son səsin sonuna çəkilir; səsdən sonra
+    başlayan hissə ola bilməz — atılır. Qapı dəyişmir: başqa faylın tərcüməsi yenə düşür."""
     out = []
     for h in hisseler:
         m = re.sub(r"\s+", " ", str(h.get("m") or "")).strip()
         if not m:
             continue
+        if uzun is not None and float(h.get("b") or 0) >= uzun:
+            continue
         if (h.get("sessiz") or 0) > SESSIZ or (h.get("logp") if h.get("logp") is not None else 0) < LOGP_MIN or (h.get("sixilma") or 0) > SIXILMA_MAX:
             continue
         if out and out[-1]["m"] == m:   # eyni cümlənin təkrarı — uydurmanın əlaməti
             continue
-        out.append({"b": round(float(h.get("b") or 0), 1), "s": round(float(h.get("s") or 0), 1), "m": m})
+        s = float(h.get("s") or 0)
+        out.append({"b": round(float(h.get("b") or 0), 1), "s": round(min(s, uzun) if uzun is not None else s, 1), "m": m})
     return out
 
 
@@ -61,7 +69,7 @@ def olc(fayl, model, saniye):
         return o
     segs, info = model.transcribe(audio, language=None, beam_size=5, vad_filter=True, condition_on_previous_text=False)
     xam = [{"b": s.start, "s": s.end, "m": s.text, "sessiz": s.no_speech_prob, "logp": s.avg_logprob, "sixilma": s.compression_ratio} for s in segs]
-    his = temiz(xam)
+    his = temiz(xam, audio.size / 16000)
     o.update({"dil": info.language, "dil_p": round(float(info.language_probability or 0), 3),
               "nitq_s": round(sum(max(0.0, h["s"] - h["b"]) for h in his), 1), "soz": sum(len(h["m"].split()) for h in his),
               "metn": " ".join(h["m"] for h in his), "hisseler": his, "atilan": len(xam) - len(his)})
@@ -95,12 +103,14 @@ def main():
         from faster_whisper import WhisperModel
         model = WhisperModel(os.environ.get("YAZI_MODEL") or "large-v3-turbo", device="cpu", compute_type="int8",
                              download_root=os.environ.get("YAZI_QOVLUQ") or None)
-        try:
-            _, f, b, s, dil = (sys.argv[1:] + [""] * 5)[:5]
-            o = dinle(f, float(b), float(s), dil, model)
-        except Exception as e:  # noqa: BLE001
-            o = {"xeta": str(e)[:200]}
-        print(json.dumps(o, ensure_ascii=False), flush=True)
+        f, dil, ara = (sys.argv[2:] + ["", ""])[0], (sys.argv[2:] + ["", ""])[1], sys.argv[4:]
+        for i in range(0, len(ara) - 1, 2):
+            try:
+                b, s = float(ara[i]), float(ara[i + 1])
+                o = {"b": b, "s": s, **dinle(f, b, s, dil, model)}
+            except Exception as e:  # noqa: BLE001 — bir aralıq alınmasa qalanları dinlənsin
+                o = {"b": ara[i], "s": ara[i + 1], "xeta": str(e)[:200]}
+            print(json.dumps(o, ensure_ascii=False), flush=True)
         return 0
     fayllar = sys.argv[1:]
     if not fayllar:

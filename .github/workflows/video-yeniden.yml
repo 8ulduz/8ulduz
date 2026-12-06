@@ -291,6 +291,7 @@ jobs:
             .github/scripts/youtube.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-ssenari.cjs
+            .github/scripts/reqem.cjs
             .github/scripts/video-qayda.cjs
             .github/scripts/video-dil.cjs
             .github/video-dil/

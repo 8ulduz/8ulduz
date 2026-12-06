@@ -37,7 +37,8 @@ const ACAR = { telegram: "tv", instagram: "iv" };
 const REFERER = { telegram: "https://t.me/", instagram: "https://www.instagram.com/" };
 // TG_SAY: bir dövrədə oxunan Telegram kanalı (önizləmə ~100 KB, açarsız). Instagram: faylı yoxlanmış hesablar (fayl: true) hər dəfə,
 // yoxlanmayanlardan IG_SINAQ — sorğu həddi saatda 200-dür, bir dövrədə ən çox 4 sorğu (+1 hesab nömrəsi).
-const TG_SAY = 8, IG_SINAQ = 1, CEHD = 3, METN_MIN = VS.SERH_MIN.simvol, METN_MAX = 1500, MIN_S = 4, MAX_S = 900, KLIP_BOYU = 30, KADR_SAY = M.KADR_SAY;
+const TG_SAY = 8, IG_SINAQ = 1, CEHD = 3, METN_MIN = VS.SERH_MIN.simvol, METN_MAX = 1500, MIN_S = 4, MAX_S = 176,   // 3 dəqiqə qaydası: sonluqla 180 s (video-xeber.cjs SAHIB_MAX_S)
+  KLIP_BOYU = 30, KADR_SAY = M.KADR_SAY;
 const HED = { min: VS.SERH_MIN.simvol, max: 650, sentMin: VS.SERH_MIN.cumle, sentMax: 6 };
 const BASLIQ_MIN = 25, BASLIQ_MAX = 110;
 const clean = S.clean;
@@ -447,7 +448,7 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
     const tYox = t => (D.re.yadHerf?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy(aOf(title, t)) ? "saytın qaydasından keçmir"
       : muxalifetMetn(t) ? "müxalifət mənbəsi" : kenar?.test(t) ? "qan və ya meyit sözü" : "");
     const menbe = c.seqmentler.map(h => h.m).join(" ");
-    const trYoxla = (arr, sg = c.seqmentler) => VY.tercumeYoxla(arr, sg, { dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }),
+    const trYoxla = (arr, sg = c.seqmentler, o = {}) => VY.tercumeYoxla(arr, sg, { qayda: t => tYox(VS.dilLatin(t)), ...o, dovre: t => VS.dilDovresi(title, VS.dilLatin(t), menbe, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }), kontekst: `${c.metn || ""} ${c.esli || ""}`,
       kecirmi: t => { const q = VS.dilQapi(title, VS.dilLatin(t), menbe); return !q || (q.kecir === true && !q.xeta); } });
     const tr = await trYoxla(j.tercume);
     if (tr.yox) return { yox: tr.yox };

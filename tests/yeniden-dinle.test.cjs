@@ -39,7 +39,7 @@ function model() {
 
 test("Rachel [26]: the rejected segment is re-listened with turbo, the original becomes «Yes, Habibi.», the re-translation uses it and the second check passes", async () => {
   const m = model(), logs = [], dinlenen = [];
-  const dinle = async seg => { dinlenen.push([seg.b, seg.s, seg.m]); return { metn: "Yes, Habibi.", s: 7.4 }; };
+  const dinle = async segs => { for (const seg of segs) dinlenen.push([seg.b, seg.s, seg.m]); return segs.map(() => ({ metn: "Yes, Habibi.", s: 7.4 })); };
   const r = await VY.tercumeMena(TR, SEGS, { title: "Rachel ərəb adlarına qarşı irqçiliyi tənqid edib", kod: "en", env: ENV, gemini: m.gemini, log: s => logs.push(s), dinle });
   assert.deepEqual(dinlenen, [[64.4, 66.8, "Yes, have a baby."]], "yalnız rədd olunan hissə dinlənir, bölgü small-ındır");
   assert.ok(logs.includes("tərcümə (yenidən dinləmə): [2] small «Yes, have a baby.» → large-v3-turbo «Yes, Habibi.» (+7.4 s)"), logs.join("\n"));
@@ -53,7 +53,7 @@ test("Rachel [26]: the rejected segment is re-listened with turbo, the original 
 });
 
 test("turbo hears the same, or re-listening fails or is off: nothing changes — the gate decides exactly as before (no softening)", async () => {
-  for (const [ad, dinle] of [["eyni", async () => ({ metn: "yes, have a baby", s: 5 })], ["alınmadı", async () => null], ["yoxdur", null]]) {
+  for (const [ad, dinle] of [["eyni", async g => g.map(() => ({ metn: "yes, have a baby", s: 5 }))], ["alınmadı", async g => g.map(() => null)], ["boş cavab", async () => null], ["yoxdur", null]]) {
     const m = model(), logs = [];
     const r = await VY.tercumeMena(TR, SEGS, { title: "Başlıq tam cümlədir", kod: "en", env: ENV, gemini: m.gemini, log: s => logs.push(s), dinle });
     assert.match(String(r.yox), /tərcümə ikinci dəfə də yoxlamadan keçmədi — \[2\]/, ad);
@@ -63,20 +63,20 @@ test("turbo hears the same, or re-listening fails or is off: nothing changes —
   assert.equal(VY.dinleOf("", { env: {} }), null, "fayl yoxdur");
 });
 
-test("dinleOf: runs «video_yazi.py dinle <file> <b> <s> <lang>» with large-v3-turbo from the listening cache; a failure is logged, not thrown", async () => {
+test("dinleOf: runs «video_yazi.py dinle <file> <lang> <b> <s> …» once for all ranges with large-v3-turbo from the listening cache; a failure is logged, not thrown", async () => {
   const qov = fs.mkdtempSync(path.join(require("os").tmpdir(), "asr-")), cagiris = [], logs = [];
   const run = (cmd, args, o) => {
     if (args[0] === "-c") return { status: 0 };
     cagiris.push({ args: args.slice(1), model: o.env.YAZI_MODEL, qov: o.env.YAZI_QOVLUQ });
-    return { stdout: JSON.stringify({ metn: "Yes, Habibi.", soz: [[64.68, 65.52, "Habibi."]] }) + "\n" };
+    return { stdout: JSON.stringify({ b: 64.4, s: 66.8, metn: "Yes, Habibi.", soz: [[64.68, 65.52, "Habibi."]] }) + "\n" };
   };
   VY._sifirla();
   const d = VY.dinleOf("klip.mp4", { env: { VIDEO_DINLE_QOVLUQ: qov }, log: s => logs.push(s), run, dil: "en" });
-  assert.equal((await d({ b: 64.4, s: 66.8 })).metn, "Yes, Habibi.");
-  assert.deepEqual(cagiris, [{ args: ["dinle", "klip.mp4", "64.4", "66.8", "en"], model: "large-v3-turbo", qov }]);
+  assert.equal((await d([{ b: 64.4, s: 66.8 }]))[0].metn, "Yes, Habibi.");
+  assert.deepEqual(cagiris, [{ args: ["dinle", "klip.mp4", "en", "64.4", "66.8"], model: "large-v3-turbo", qov }]);
   const xeta = VY.dinleOf("klip.mp4", { env: {}, log: s => logs.push(s), run: (c, a) => (a[0] === "-c" ? { status: 0 } : { stdout: '{"xeta":"səs yoxdur"}\n' }), dil: "en" });
-  assert.equal(await xeta({ b: 1, s: 2 }), null);
-  assert.ok(logs.some(s => /^tərcümə \(yenidən dinləmə\): 1–2 s alınmadı \(səs yoxdur, [\d.]+ s\)$/.test(s)), logs.join("\n"));
+  assert.deepEqual(await xeta([{ b: 1, s: 2 }]), [null]);
+  assert.ok(logs.includes("tərcümə (yenidən dinləmə): 1–2 s alınmadı (səs yoxdur)"), logs.join("\n"));
   // Python: ±1,5 s kontekst, söz vaxtları, yalnız ortası [b, s]-ə düşən sözlər.
   const py = fs.readFileSync(path.join(__dirname, "..", ".github", "scripts", "video_yazi.py"), "utf8");
   assert.match(py, /DINLE_PAY = 1\.5/);
@@ -89,7 +89,7 @@ test("every translation path passes its own audio file and lets the deterministi
   for (const [f, fayl] of [["video-dunya.cjs", "fayl"], ["video-hesab.cjs", "c.fayl"], ["video-kanal.cjs", "c.fayl"], ["video-ssenari.cjs", "fayl"]]) {
     const s = src(f);
     assert.ok(s.includes(`dinle: VY.dinleOf(${fayl}, { env, log:`), `${f}: dinle`);
-    assert.match(s, /const trYoxla = \(arr, sg = (c\.)?seqmentler\) => VY\.tercumeYoxla\(arr, sg,/, `${f}: düzəlmiş orijinal`);
+    assert.match(s, /const trYoxla = \(arr, sg = (c\.)?seqmentler, o = \{\}\) => VY\.tercumeYoxla\(arr, sg, \{ qayda: t => tYox\((VS\.)?dilLatin\(t\)\), \.\.\.o, dovre:/, `${f}: düzəlmiş orijinal, kilid və qayda`);
   }
   assert.match(src("video-dunya.cjs"), /yaziDil: y\?\.dil \|\| "", fayl: yer,/);
   assert.match(src("video-hesab.cjs"), /kadrlar: jpg, seqmentler, fayl: yer \}/);

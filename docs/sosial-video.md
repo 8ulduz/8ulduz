@@ -134,26 +134,52 @@ Bəyənmənin mövzu üzrə medianı ümumi medianın 0,8–0,9 qatıdır: dövl
 - **Hava videosu.** Yalnız hadisəli günlərdə (qar, güclü külək, xəbərdarlıq) hazırlana bilər.
 - **Bir həftədən sonra ölçü.** Eyni üsulla öz Reels baxışlarımız müqayisə olunacaq: bölmə əmsalları baku.ws-in auditoriyasından götürülüb, bizimkini öz rəqəmlərimiz təsdiqləməlidir.
 
-## Videonun uzunluğu: ümumi hədd 90 s (sahib, 2026-12-06)
+## Videonun uzunluğu: 3 dəqiqə, heç bir video yarımçıq kəsilmir (sahib, 2026-12-06)
 
-Sahib: «Videolar biraz uzun olsa da tam verilsin ki, anlaşılsın». Hədd Facebook Reels API-nin 90 s-idir. IG, TikTok və sahibin YouTube videoları onu qəbul edir.
+Sahibin qaydası: «Heç bir video yarımçıq kəsilməsin. qayda budur. 3 dəq razıyam-istənilən video.» Bu, eyni gün qoyulan 90 s-lik ümumi həddi («Videolar biraz uzun olsa da tam verilsin ki, anlaşılsın», #684) əvəz edir.
 
-- **Bir hədd.** `video-xeber.cjs` `MAX_S` = 90 s, adi növlərin hamısı üçün: mənbə klipi, dünya, X, kanal, hesab, futbol toplusu. Sahibin və tam klipi bu həddən kənardır: `TAM_MAX_S` 120 s, `SAHIB_MAX_S` 116 s bütöv göstərilir (koordinator, 2026-12-06 — «epizod sonadək» geriləməsin), yoxlama pəncərəsi `TAM_PENCERE_S` 120 s, 12 kadr. Adi videoda bu pəncərələr də eyni 90 s-dir:
-  - kadr yoxlaması (`video-menbe.cjs` `KADR_PENCERE_S`, 9 kadr);
-  - danışığın yazısı (`YAZI_SANIYE` 90);
-  - tərcümə (`TERCUME.pencere_s`);
-  - yad örtük yoxlaması.
+- **Bir hədd — 180 s, bütün növlər üçün:** X, kanal, mənbə klipi, dünya, hesab, sahib/tam, futbol toplusu. Video sonluqla ≤ 180 s. Hər yerdə eyni dəyər:
+  - `video-xeber.cjs` `MAX_S` = `TAM_MAX_S` = `KLIP_PENCERE_S` = 180, `SAHIB_MAX_S` 176 (sonluqla bütöv sığan ən uzun klip);
+  - kadr yoxlaması (`video-menbe.cjs` `KADR_PENCERE_S` = `TAM_PENCERE_S` 180, 18 kadr);
+  - danışığın yazısı (`YAZI_SANIYE` 180), tərcümə (`TERCUME.pencere_s` 180), yad örtük yoxlaması;
+  - futbol `MAX_S` 180; kanal namizədi ≤ 176 s (uzunu seçimdə ötürülür).
 
-  Bu dəyərlər bir-birindən ayrılmasın deyə `tests/tam-90.test.cjs` onları bağlayır.
-- **Mənbə sığırsa** (sonluqla 90 s-ə, klip ≤ ~86 s), bütöv göstərilir.
-- **Uzundursa**, sonu saxlanır, başı düşür. Kəsim sərhəddə olur:
-  - danışıq və ya oxuma varsa, səs sərhədi (`video-serhed.cjs` — cümlə sonu, sözlər arası fasilə);
-  - yoxdursa, başdan sonrakı 8 s-dəki ilk səhnə dəyişikliyi (`sahneSerhedi`, ffmpeg scene ≥ 0,35). Tapılmasa, baş yerində qalır.
-  - `VIDEO_SAHNE=0` səhnə sərhədini söndürür.
-- **Sahibin növbəsi** 180 s-dək mənbəni götürür: ≤ 116 s bütöv, daha uzunu sərhəddə kəsilir (sonu saxlanır, başı səs və ya səhnə sərhədinə çəkilir).
-- **Facebook.** Adi video 90 s-dən uzun olmur. Sahibin 90 s-dən uzun tam videosu Reels yox, səhifə videosu kimi gedir (`sehifeVideo`; `VIDEO_FB_UZUN=0` — ötür).
-- **YouTube.** Sahibdən olmayan 60 s-dən uzun Shorts ötürülür (Content ID qaydası), yəni 60–90 s-lik videolar YouTube-a getmir. Bu siyasəti sahib dəyişə bilər.
-- **Ölçü** (iş 47622471307, 24 saat, 31 video): X kliplərinin 6-sı 65–135 s idi və 55 s-ə kəsilirdi, sonundan 32–76 s atılırdı. Putin klipi 93 s idi, 32 s göstərilmişdi. Montaj («Video hazırla») median 115 s, ən çox 248 s; 90 s-lik videoda təxminən +50%.
+  Bu dəyərləri `tests/tam-90.test.cjs` bağlayır.
+- **Klip bütövdür.** Göstərilən hissə 0 s-dən `dur − 0,25` s-ədək (son kadr təkrarlanmasın). Səs və səhnə sərhədi bütöv klipə toxunmur. 3 dəqiqəyə sığmayan klipdən video hazırlanmır (`qapiXeta` — növbəti namizəd), jurnalda: «klip N s — 3 dəqiqədən uzundur, yarımçıq kəsilmir». Plan klipin başını atmalı və ya sonunu `dur − 0,5` s-dən çox kəsməli olsa (məs. sonluq oxunuşu uzundur), video yenə hazırlanmır: «bütöv sığmır». Yeganə istisna — klipin içinə sonradan qoyulmuş reklam kartı (Ms. Rachel): o örtülür, vaxt kəsilmir.
+- **Oxunuşlu video (Babək).** Oxunuş bitəndən sonra klip dayanmır, axıradək gedir. Oxunuşdan sonra klipin öz səsi 0,6 s-lik yumşaq girişlə açılır (`klipSesAraligi`, `ffmpegArgs` `klipSes`; klipin səsi yoxdursa əvvəlki kimi). Oxunuşun sığmayan cümlələri düşür, klip yox.
+- **Tərcümə.** Danışıq kəsilmir: köhnə `tercumeKes` (cümlə sonunda kəsim) çıxarılıb. Altyazılar öz vaxtında, klipin sonunadək. `TERCUME_EHATE` (90%) qalır.
+- **Sahibin növbəsi.** 176 s-dən uzun element gözləmir — rədd sayılır, səbəbi jurnala bir dəfə yazılır (`VD.sahibUzunlar`).
+- **Kadr yoxlaması.** Əlavə Gemini sorğusu yoxdur: kadr yoxlaması bir sorğuda 18 kadr göndərir (~10 s-dən bir; 180 s-lik klipdə 0,3 … 179,7 s). Montajdan əvvəlki yoxlama (`onYoxla`) və son qapı da əvvəlki kimi bir sorğudur.
+- **Platformalar.**
+
+  | Platforma | ≤ 60 s | 61–90 s | 91–180 s | Kod |
+  |---|---|---|---|---|
+  | Instagram | Reels | Reels | Reels (API: 3 s – 15 dəq, ≤ 300 MB) | `sosial-video.cjs` instagram |
+  | Facebook | Reels | Reels (3–90 s) | səhifə videosu (`sehifeVideo`, `POST /{page}/videos`); `VIDEO_FB_UZUN=0` — ötür | `FB_REELS_MAX_S` 90 |
+  | YouTube | Shorts | yalnız sahibin videosu | yalnız sahibin videosu (≤ 180 s) | `youtube.cjs` `shortsOpt`: `maxS` 60, `sahibMaxS` 180 |
+  | TikTok | düstur | düstur | düstur; ən uzun müddəti hesab üçün API verir | `creator_info` → `max_video_post_duration_sec` |
+
+  - **YouTube-da «sahib»** — yalnız sahibin elementi: video.json-da `sahib: 1` yalnız xeber.json-da `sahib` (növbə — elementin id-si; hesab siyahısı — `true`) olanda yazılır. Əl ilə göndərmə (`YOUTUBE_EL=1`) də sahibin hərəkətidir. Sahibin siyahısındakı hesabın videosu (`kind: "hesab"`, `sahib: true`) sahibin öz videosu deyil, yad məzmundur — YouTube-da 60 s (koordinator, 2026-12-06; `shortsOpt`); sahib işarəsi yalnız sıra üçün qalır (`pilleOf`, FB aralığı), sahibin hesabları əvvəlki yerindədir. Bütöv klip (`tam`) sahib **deyil**, ayrıca işarədir (koordinator, 2026-12-06: «sahibdən olmayan, 60 s-dən uzun klip YouTube-a getmir» — Content ID). 2026-12-01-dən (#595) canlı X-in danışıqlı klipi (`tam: true`) video.json-da `sahib: 1` alırdı, 61–120 s-lik yad klip YouTube-a gedirdi; 3 dəqiqə qaydası ilə 176 s-ə qədər olardı (ölçü işləri 47643280714 — ABC 129,9 s, 47642680932 — XB-70 175,8 s). Bunu `tests/tam-90.test.cjs` bağlayır: 61–120 s-lik X `tam` klipi getmir, sahibin 170 s-lik videosu gedir, 175 s-lik kanal klipi getmir.
+  - Facebook səhifə videosu canlı işdə keçib: iş 47073822335 (101 s, 51,5 MB), iş 47076143486 (107 s, 35,5 MB). Ölçü işlərində (129,9 s, 175,8 s) qərar `sehifeVideo`-dur.
+  - TikTok düsturu: dünya/X/hesab videosundan yalnız qaynar və sahibin elementi gedir. Bütöv X klipi də artıq sahib sayılmır.
+- **Faylın ölçüsü.** «Videonu yoxla» 100 MB-dan böyük faylı saxlayır. Video bitreytinin tavanı uzunluğa görədir (`maxrateOf`, hədəf 68 MB): 180 s-də ~2,9 Mbit/s (bufsize 2×), qısa videoda əvvəlki 8 Mbit/s, ən az 2,5 Mbit/s. CRF 21 qalır.
+- **Vaxt.** Montaj və yazı uzanır (180 s-lik klip). Yazının keşi: eyni fayl (sha1 + model + saniyə) təkrar yazılmır — `video-yazi.cjs` `yazBir`, `YAZI_KES_FAYL` = `.sosial-video/yazi-kes.json` (yalnız canlı iş; 400 element, 48 saat). Ölçü (24 saat): kiçik yazı 2039 dəfə, median 6,7 s.
+- **Əvvəlki ölçü** (iş 47622471307, 24 saat, 31 video): X kliplərinin 6-sı 65–135 s idi və 55 s-ə kəsilirdi, sonundan 32–76 s atılırdı. Putin klipi 93 s idi, 32 s göstərilmişdi. Montaj («Video hazırla») median 115 s, ən çox 248 s.
+
+## Real klip ən az 20 s; idmanda istiqamət yalnız paylaşımdan (sahib, 2026-12-06)
+
+Sahib: «Mançestr videosunun adı səhvdir. sürətli qatar videosu çox qısadır.» Reqressiya testi: `tests/basliq-qisa.test.cjs`.
+
+- **Real klip ≥ 20 s** (`video-menbe.cjs` `REAL_MIN_S`, `realMinS`). X, dünya və hesab klipi 20 s-dən qısadırsa namizəd ötürülür. Klip uzadılmır, qısa kliplər birləşdirilmir. Qapılar:
+  - X yolu: erkən rədd (`erkenRedd` `minReal`), mətn yazılmadan;
+  - dünya yolu: yükləmədən sonra, tərcümədən əvvəl;
+  - hesab: siyahıda (`suz`) və ffprobe-dan sonra;
+  - montajın son qapısı: `video-xeber.cjs` `qapiXeta`.
+  Azad olanlar: qaynar xəbər, Azərbaycan hadisəsi (xəbər yolu, kanal, istiqamət `yerli_*`), sahibin növbəsi və əl ilə seçim. Hesab növündə `sahib` yalnız sıradır və azad etmir. Səbəb: iş 47634037513, @Rainmaker1973 — real klip 10,9 s, video 14,3 s. Ölçü (12-02 03:11 — 12-06 11:19, 161 paylaşılmış video; runs API 1000 iş həddi ilə ~4,3 gün): X 12/38, hesab 3/10, dünya ~2/8 — cəmi ~17/56 (~30%) 20 s-dən qısa idi.
+- **İdmanda komanda istiqaməti** (`video-dunya.cjs` `istiqametYox`). Kimin xeyrinə və ya kimin qapısına qol vurulduğu yalnız paylaşımın mətnindən götürülür. Mətndə komanda adı, @hesab və ya emoji varsa qol həmin komandanın xeyrinədir («X üçün»). «X qapısına» yalnız mətn bunu açıq deyirsə yazılır (against, qarşı …). Yoxlananlar: X yazıçısının izahı, Gemini-nin başlığı (`basliqYoxOf`), məna yoxlamasından sonrakı son başlıq. Səbəb: iş 47632016600 — paylaşım «The Cunha slip ⚽️ 🔴 @ManUtd», başlıq isə «Kunya sürüşərək Mançester Yunayted qapısına qol vurub» idi.
+- **Məna yoxlaması paylaşımın mətnini görür** (`video-yazi.cjs` `PAYLASIM_MENA`, `PAYLASIM_YENIDEN`). Əvvəl ikinci yoxlama yenidən tərcüməni yalnız Whisper-in orijinalı ilə tutuşdururdu. Orijinalda «Daesh» olduğuna görə «… indi isə Daeş və Kunya mübarizə aparır!» sətri keçdi. İndi kontekstə yad ad orijinalın səhvi sayılır və tərcüməyə daşınmır.
+- **Kontekstə yad ad** (`tercumeYoxla` `kontekst`, `kontekstYad`). Terror təşkilatının adı (Daeş, İŞİD, Əl-Qaidə …) mövzu terror və ya müharibə deyilsə sətrin sərt rəddidir. Video getmir. Kontekst paylaşımın mətni və izahdır (X), hesab və kanalda isə mətndir.
+- **İdman klipində naməlum adlar** (`adSayRedd`, `ADLAR_MAX` = 2). Dil qapısının «lüğətdə və mənbədə olmayan ad» şübhəlisi 2-dən çoxdursa həmin sətirlər birinci məna yoxlamasında rədd sayılır. Sonra onlar turbo ilə yenidən dinlənir (#690) və yenidən tərcümə olunur. Son sözü ikinci yoxlama paylaşımın mətni ilə deyir. Keçməsə video getmir.
 
 ## Video mövzuları (sahibin qərarı, 2026-11-26)
 
@@ -528,7 +554,7 @@ Sahib: «Material çatmır — bu sözə gülməyim tutur. təkcə mən 10-larla
 - **Gemini** mətni danışığın yazısı + paylaşımın izahından yazır (3–5 cümlə, 27.11 qaydası). Yazı avtomatikdir: yalnız aydın anlaşılan fikir götürülür. Rəqəm yalnız mənbədə rəqəmlə yazılıbsa rəqəmlə yazılır — `checkText` hər rəqəmi mənbədə axtarır (dəyişməyib).
 - **Kiril:** azərbaycanca mətndə kiril qalıbsa mətn bir dəfə düzəlişə qayıdır (`yadDuzelt`); düzəlişdən sonra da qalırsa video olmur. Mənbənin rusca olması rədd səbəbi deyil.
 - **Arxiv:** hesabın son 25 mediası; orada namizəd qalmayıbsa bir səhifə dərinə (`state.hc` — kursor; boş çıxan səhifədən sonra irəliləyir). Telegram: `t.me/s/<kanal>?before=<nömrə>`. Yaş həddi yoxdur. Sıra baxışa görədir (son 7 gün 1,5 qat), hesablar növbə ilə; son videosu gedən hesab axıra keçir (`state.hs`).
-- **Müddət:** 8–180 s (ffprobe; 8 saniyədən qısa klip təkrarlanmır — montaj qaydası).
+- **Müddət:** 20–180 s (ffprobe). 2026-12-06-dan real klip ən az 20 s-dir («Real klip ən az 20 s» bölməsi); 8 s montaj qaydası ayrıca qalır.
 - **Danışıq yoxdur və izah qısadır** → video əvvəlki kimi götürülmür («kadr təsviri şərh sayılmır», 27.11). Yazı alınmayıbsa (Whisper qurulmadı) namizəd itmir, növbəti dövrəyə qalır.
 
 **Klipi dalbadal rədd olunan hesab** (önizləmə, iş 46295070697). stellan.lab-ın üç animasiyası dalbadal seçildi və üçü də yad örtükdən rədd olundu: rus yazısı altyazı deyil, kadrın özündədir («1 СЕКУНДА 0,8 с», «мотор отдельно от колёс»), təmizlənmir. Pəncərə boş qaldı. İndi:
@@ -1197,6 +1223,13 @@ Düzəlişlər:
   - klip başdan göstərilir və qısaldılmır, yalnız son danışıqdan 1,5 s sonrakı səssiz quyruq kəsilir (səs sərhədi qaydası ilə).
 - **Qapı:** qrup 2-də `tercume` yoxdursa, əhatə 90%-dən azdırsa və ya danışıq göstərilən pəncərədən (59 s) uzundursa video hazırlanmır. `VIDEO_TERCUME=0` qapını söndürür (əvvəlki oxunuş/altyazı sınağı).
 - `video.json` `tercume`: `dil`, `seqment`, `altyazi`, `ehate`. Jurnal: «video: tərcümə (ru) — 3 seqment → 6 altyazı, əhatə 97%, danışıq 0.5–27.5 s».
+- **Məna yoxlamasının ikinci keçidində dil kilidi** (koordinator, 2026-12-06; Rachel, iş 47634905677). Yenidən tərcümə «Niyə biz islamofobuq?» və «mer Məmdani» yazmışdı, amma ikinci keçidin dil dövrəsi bütün mətni yenidən yazıb köhnə «irqçiyik», «mer Zöhran»-ı qaytardı və video düşdü. İndi (`video-yazi.cjs` `tercumeYoxla` `kilid`):
+  - birinci məna yoxlamasından keçmiş sətirlər hərfbəhərf qalır, dil dövrəsinə getmir;
+  - yenidən tərcümə olunmuş sətirlər yalnız yoxlanır (`qayda` — yad hərf, qayda, qan; `kecirmi` — dil qapısı) və keçirsə Gemini-nin yazdığı kimi qalır;
+  - dil qapısı onlarda həqiqi səhv tapsa, dövrə yalnız onları düzəldir; son sözü ikinci məna yoxlaması deyir. Keçmirsə video yoxdur, üçüncü cəhd olmur. Jurnal: «tərcümə (ikinci keçid): …».
+- **Yenidən dinləmə bir çağırışda.** Rədd olunan hissələrin hamısı bir `video_yazi.py dinle <fayl> <dil> <b> <s> …` çağırışında dinlənir, model bir dəfə yüklənir (əvvəl hər hissəyə ayrıca ~11 s). Hədd: ən çox 8 hissə və cəmi 60 s (`DINLE.say`, `DINLE.saniye`). Artığı dinlənmədən yenidən tərcüməyə gedir, jurnalda görünür.
+- **Sərhəd sözü atılır** (koordinator, 2026-12-06; Rachel, iş 47638575884: turbo «…his name or», «…wrong. And», «Yes, Habibi. Like,» eşitdi, tərcüməyə artıq «Və» düşdü). Turbo-nun söz vaxtları ilə hissənin kənarından içəri: söz small-ın mətnində yoxdursa və sərhədə ≤ 0,6 s yaxındırsa (`DINLE.kenar_s`) atılır, jurnalda «sərhəd sözü atıldı». Uzaqdakı yeni söz qalır (yenidən dinləmənin mənası budur). Hamısı atılırsa hissə eşidilməmiş sayılır.
+- **Rəqəm qapısı: eyni rəqəmin yazılışları** (`reqem.cjs`; XB-70: tərcümədəki «70, 000» «70» və «000» kimi oxunur, mənbədə yox sayılırdı). Tərcümə qapısı (`tercumeYoxla`) və mətn qapısı (`checkText`) eyni qaydayla sayır: 70,000 = 70 000 = 70.000 = 70, 000 = 70 min = 70k; 1,5 milyon = 1.5 million. Mənbədə sözlə yazılan rəqəm də sayılır (nine, seventy thousand, doqquz, yetmiş min, девять); ingiliscə «on» tək başına 10 deyil. Qapı yumşalmır: mənbədə olmayan rəqəm (75 000, mənbədə yalnız «70» olanda «70 min») yenə rədd edilir.
 
 **2. Başlıq 2 dəfə böyük.** Sahib: «digər hesablardakı kimi əsas qısa yazının şrifti indikindən 2 dəfə böyük olsun».
 - Ölçü 56/52/48 → 112/104/96, 3 sətrə qədər.
