@@ -14,7 +14,8 @@ const SV = require("../.github/scripts/sosial-video.cjs");
 const ENV = { FB_PAGE_ID: "1470", FB_PAGE_TOKEN: "EAAuserTOKEN123456", IG_USER_ID: "1784", VIDEO_FACEBOOK: "0", VIDEO_IG_POLL_MS: "5000" };
 const MB = n => Math.round(n * 1e6);   // video-xeber.cjs jurnalı: bytes / 1e6
 
-function server({ k = 2, alinan = null, xeta = new Set(), donmus = false } = {}) {
+// vsYox: Graph video_status sahəsini tanımır (#100) — diaqnostika status-u ayrıca soruşur.
+function server({ k = 2, alinan = null, xeta = new Set(), donmus = false, vsYox = false } = {}) {
   let t = 0, n = 0;
   const saat = { gozle: async ms => { t += ms; }, indi: () => t };
   const kont = {}, calls = [], res = (status, body) => ({ ok: status < 400, status, json: async () => body, text: async () => JSON.stringify(body) });
@@ -30,6 +31,7 @@ function server({ k = 2, alinan = null, xeta = new Set(), donmus = false } = {})
       const c = kont[up[1]], off = Number(o.headers.offset), total = Number(o.headers.file_size), gelen = o.body.length;
       assert.equal(off + gelen, total, "offset + göndərilən = file_size");
       // Birinci konteynerin ilk sorğusunda server alinan bayt alıb kəsilir (alinan verilibsə); sonra qalanı.
+      c.total = total;
       c.alindi = alinan != null && up[1] === "555" && off === 0 ? alinan : total;
       if (c.alindi < total) { t += 30000; return res(400, { debug_info: { retriable: false, type: "ProcessingFailedError", message: "Request processing failed" } }); }
       if (c.bas == null) c.bas = t;
@@ -39,10 +41,17 @@ function server({ k = 2, alinan = null, xeta = new Set(), donmus = false } = {})
       t = Math.max(t, c.bitir);
       return res(200, { success: true, message: "Upload successful." });
     }
-    const vs = url.match(/\/(\d+)\?fields=video_status&/);
-    if (vs) return res(200, { video_status: { uploading_phase: { status: "in_progress", bytes_transferred: kont[vs[1]].alindi } } });
-    const st = url.match(/\/(\d+)\?fields=status_code/);
-    if (st) { const c = kont[st[1]]; return res(200, { status_code: c.bitir < 0 ? "ERROR" : c.alindi && t >= c.bitir ? "FINISHED" : "IN_PROGRESS", status: c.bitir < 0 ? "Error: Media upload has failed with error code 2207026" : "" }); }
+    // Konteynerin vəziyyəti: istənən sahələr (Meta: GET /<konteyner>?fields=id,status,status_code,video_status).
+    const st = url.match(/\/(\d+)\?fields=([a-z_,]+)&/);
+    if (st) {
+      const c = kont[st[1]], fl = st[2].split(","), o = {};
+      if (fl.includes("video_status") && vsYox) return res(400, { error: { code: 100, message: "(#100) Tried accessing nonexisting field (video_status)" } });
+      const code = c.bitir < 0 ? "ERROR" : c.alindi && t >= c.bitir ? "FINISHED" : "IN_PROGRESS";
+      if (fl.includes("status_code")) o.status_code = code;
+      if (fl.includes("status")) o.status = c.bitir < 0 ? "Error: Media upload has failed with error code 2207026" : code === "FINISHED" ? "Finished: Media has been uploaded and it is ready to be published." : "In Progress: Media is still being processed.";
+      if (fl.includes("video_status")) o.video_status = { uploading_phase: { status: c.alindi && c.alindi >= c.total ? "complete" : "in_progress", bytes_transferred: c.alindi }, processing_phase: { status: code === "FINISHED" ? "complete" : c.alindi >= c.total ? "in_progress" : "not_started" } };
+      return res(200, o);
+    }
     return res(404, { error: { message: "gözlənilməz " + url } });
   };
   let dur = 0;
@@ -66,6 +75,8 @@ test("ig yükləmə: dovşan (90 s, 61,4 MB) — rədd olunan konteyner atılmı
   assert.deepEqual([yukleme[0].headers.offset, yukleme[0].headers.file_size], ["0", "61400000"]);
   assert.ok(logs.some(l => /yükləmə cavabı xəta idi \(HTTP 400 .*ProcessingFailedError.*\) — konteynerin emalı gözlənilir \(ən çox 300 s\)/.test(l)), logs.join("\n"));
   assert.ok(logs.some(l => /konteyner hazırdır — yenidən yüklənmir/.test(l)));
+  // Diaqnostika: rədd anında konteynerin xam vəziyyəti (status_code, status mətni, video_status fazaları).
+  assert.ok(logs.some(l => /^instagram: konteyner 555 \(rədd: HTTP 400 .*\): status_code=IN_PROGRESS; status=«In Progress: Media is still being processed\.»; video_status=\{"uploading_phase":\{"status":"complete","bytes_transferred":61400000\},"processing_phase":\{"status":"in_progress"\}\}$/.test(l)), logs.join("\n"));
   const hazir = s.calls.find(c => /fields=status_code,status/.test(c.url) && c.t >= 225000);
   assert.ok(hazir && hazir.t - 30000 > 120000, "konteyner rədddən 120 s-dən çox sonra hazır oldu — köhnə kod onu atırdı");
 });
@@ -111,6 +122,8 @@ test("ig yükləmə: konteyner heç bitmirsə iş VIDEO_IG_BUDCE_S (600 s) ilə 
   assert.equal(konteyner, 2, "330 s-də ikinci konteyner, 720 s-də büdcə bitib");
   assert.ok(s.t <= 15 * 60000, `iş ${s.t / 1000} s`);
   assert.ok(logs.some(l => /VIDEO_IG_BUDCE_S 600\) — bu işdə yeni konteyner yoxdur/.test(l)), logs.join("\n"));
+  // Gözləmə bitəndə də xam vəziyyət — hər konteyner üçün.
+  for (const k of ["555", "556"]) assert.ok(logs.some(l => l.startsWith(`instagram: konteyner ${k} (gözləmə bitdi, 300 s): status_code=IN_PROGRESS; status=«In Progress`)), logs.join("\n"));
   assert.ok(!s.calls.some(c => /media_publish$/.test(c.url)), "hazır olmayan konteyner dərc olunmur");
 });
 
@@ -120,4 +133,14 @@ test("ig yükləmə: server bir bayt da almayıbsa emal gözlənmir", async () =
   assert.equal(konteyner, 2, logs.join("\n"));
   assert.ok(!s.calls.some(c => /fields=status_code,status&/.test(c.url) && c.url.includes("/555?")), "boş konteynerin emalı gözlənmədi");
   assert.equal(r.ok, true);
+});
+
+test("ig yükləmə: video_status sahəsi tanınmasa diaqnostika xətanı yazır, status ayrıca soruşulur, emal yenə gözlənilir", async () => {
+  const s = server({ k: 2.5, vsYox: true });
+  const { r, logs, konteyner } = await gonder(s, { dur: 90, mb: 61.4 });
+  assert.equal(r.ok, true, logs.join("\n"));
+  assert.equal(konteyner, 1);
+  const l = logs.find(l => l.startsWith("instagram: konteyner 555 (rədd: HTTP 400")) || "";
+  assert.ok(l.includes("status_code=IN_PROGRESS; status=«In Progress: Media is still being processed.»; video_status sorğusu: {\"code\":100,"), l);
+  assert.ok(l.includes("nonexisting field (video_status)") && l.endsWith("video_status=null"), l);
 });
