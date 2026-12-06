@@ -349,7 +349,7 @@ jobs:
             if (!(px[0] > 150 && px[2] < 100)) throw new Error(`kadr ${i + 1} pəncərədən kənardandır (${[...px]})`); });
           console.log(`kadr pəncərəsi: ${jpg.length} kadrın hamısı ilk 180 s-dən`);'
       # Instagram bitreyt ehtiyatı (koordinator, 2026-12-06; sosial-video.cjs igKodla): real ffmpeg ilə yüksək bitreytli 1080×1920
-      # sınaq klipi hədəf ölçüyə endirilir — ölçü hədəfdən ≤10% böyük, 1080×1920 qalır, edit list yox, moov əvvəldə (yalnız PR, ~10 s).
+      # sınaq klipi hədəf ölçüyə endirilir — ölçü hədəfdən ≤10% böyük, 2 Mbit/s-dən aşağı 720×1280, müddət eyni, edit list yox, moov əvvəldə (yalnız PR, ~15 s).
       - name: Instagram bitreyt ehtiyatı (ffmpeg, PR)
         if: github.event_name == 'pull_request' && matrix.tur == 'xeber'
         run: |
@@ -360,14 +360,21 @@ jobs:
           const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", `testsrc2=s=1080x1920:r=30:d=${dur}`, "-f", "lavfi", "-i", `sine=frequency=440:duration=${dur}`,
             "-c:v", "libx264", "-preset", "ultrafast", "-qp", "8", "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "48000", "-shortest", f]);
           if (r.status) throw new Error(String(r.stderr));
-          const g = fs.readFileSync(f), hedef = 2e6;
+          const g = fs.readFileSync(f), info = b => spawnSync("ffmpeg", ["-hide_banner", "-i", "pipe:0"], { input: b }).stderr.toString();
+          const mud = o => { const m = o.match(/Duration: (\d+):(\d+):([\d.]+)/); return m ? m[1] * 3600 + m[2] * 60 + Number(m[3]) : NaN; }, d0 = mud(info(g));
+          // 2 Mbit/s-dən yuxarı — 1080p qalır; aşağı — 720×1280; 8 MB pilləsi (zorla720) — 720×1280. Müddət heç vaxt kəsilmir.
+          const hallar = [{ hedef: 4e6, olcu: "1080x1920" }, { hedef: 1.5e6, olcu: "720x1280" }, { hedef: 4e6, zorla720: true, olcu: "720x1280" }];
           (async () => {
-            const c = await SV.igKodla(g, hedef, dur, console.log);
-            if (!c) throw new Error("igKodla null qaytardı");
-            const q = VX.mp4Qutu(c), o = spawnSync("ffmpeg", ["-hide_banner", "-i", "pipe:0"], { input: c }).stderr.toString();
-            const ok = c.length <= hedef * 1.1 && c.length < g.length && /1080x1920/.test(o) && /yuv420p/.test(o) && q.faststart && !q.elst && /Audio: aac/.test(o);
-            console.log(`bitreyt ehtiyatı: ${(g.length / 1e6).toFixed(1)} MB → ${(c.length / 1e6).toFixed(2)} MB (hədəf ${hedef / 1e6} MB); faststart ${q.faststart}, elst ${q.elst}`);
-            if (!ok) { console.log(o); process.exit(1); }
+            let pis = 0;
+            for (const h of hallar) {
+              const c = await SV.igKodla(g, h.hedef, dur, console.log, { zorla720: !!h.zorla720 });
+              if (!c) throw new Error("igKodla null qaytardı");
+              const q = VX.mp4Qutu(c), o = info(c), d1 = mud(o);
+              const ok = c.length <= h.hedef * 1.1 && c.length < g.length && o.includes(h.olcu) && /yuv420p/.test(o) && q.faststart && !q.elst && /Audio: aac/.test(o) && Math.abs(d1 - d0) < 0.1;
+              console.log(`bitreyt ehtiyatı${h.zorla720 ? " (8 MB pilləsi)" : ""}: ${(g.length / 1e6).toFixed(1)} MB → ${(c.length / 1e6).toFixed(2)} MB (hədəf ${h.hedef / 1e6} MB), ${(o.match(/\d{3,4}x\d{3,4}/) || ["?"])[0]}, müddət ${d0} → ${d1} s; faststart ${q.faststart}, elst ${q.elst}${ok ? "" : " — UYĞUN DEYİL"}`);
+              if (!ok) { console.log(o); pis++; }
+            }
+            if (pis) process.exit(1);
           })().catch(e => { console.error(e); process.exit(1); });'
       # İsti iş (2026-11-30; sosial-video.cjs istiOptions): Python, səs və dinləmə modelləri SEÇİMDƏN ƏVVƏL qurulur — namizəd çıxan anda
       # montaj quraşdırma gözləmir (ölçü, 104 video: bu mərhələ median 50 s idi). Vaxtı deyilsə («Vaxtdır?» yox) qurulmur.
