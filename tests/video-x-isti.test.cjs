@@ -109,7 +109,7 @@ test("isti hesablar: the X candidate list takes the hot-account video without an
   // Sorğu: izah yoxdur → «izah» sahəsi istənir.
   const p = VD.xPromptOf("", "Stephen Curry hits a game-winner", "NBA", D);
   assert.match(p, /İzah verilməyib: "izah" sahəsinə/);
-  assert.match(p, /\{"elave": "\.\.\.", "basliq": "", "qisa_basliq": "", "izah": "\.\.\."\}/);
+  assert.match(p, /\{"elave": "\.\.\.", "basliq": "", "qisa_basliq": "", "qisa": "", "izah": "\.\.\."\}/);
   assert.doesNotMatch(VD.xPromptOf("Bizim izahımız.", "mətn", "NBA", D), /"izah"/);
 });
 

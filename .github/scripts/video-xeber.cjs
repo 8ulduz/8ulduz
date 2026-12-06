@@ -127,7 +127,8 @@ function iriBasliq(title, qisa = "") {
 const CAP_SIZE = 62, CAP_LINES = 3, CAP_PAD = 16, CAP_W = TEXT_W - 2 * CAP_PAD;
 // Altyazının ölçüsü: tünd fonda qutuda 3 sətir (CAP), görüntülü videonun aşağı blokunda qutusuz 2 sətir (CAPF; eni FOOT_W = 780:
 // mətn x 100…880 — sağda Instagram, TikTok və YouTube-un düymə sütunu təxminən x 950-dən başlayır).
-const CAP = { size: CAP_SIZE, lines: CAP_LINES, w: CAP_W }, CAPF = { size: 42, lines: 2, w: 780 };
+// Sahib, 2026-12-06 (Instagram ekran şəkli, Çekmeköy videosu): «altda gedən yazı çox kiçikdir. oxunmur. şriftləri 2 dəfə böyüt» — 42 → 84.
+const CAP = { size: CAP_SIZE, lines: CAP_LINES, w: CAP_W }, CAPF = { size: 84, lines: 2, w: 780 };
 const SENT_SPLIT = /(?<!(?:^|[\s(])\p{Lu}\.)(?<=[.!?…]["»”)]?)\s+(?=["«“(]?[\p{Lu}\d])/u;   // «İ. Əliyev» inisialı cümlə sonu deyil
 // Bağlayıcılar (və, amma, …) profildədir: video.bagliyicilar → D.re.bagliyici.
 const capLines = (s, c = CAP) => wrap(s, c.size, "medium", c.w).length;
@@ -776,10 +777,131 @@ function focusOf(c, opt = {}) {
   const fw = 160, fh = Math.max(2, Math.round(fw * c.h / c.w / 2) * 2), frac = (c.h * W / H) / c.w;
   try {
     const r = spawnSync("ffmpeg", ["-v", "error", ...(c.ss > 0 ? ["-ss", c.ss.toFixed(2)] : []), "-t", String(Math.min(c.d || 4, 6)), "-i", c.file,
-      "-vf", `fps=4,scale=${fw}:${fh},format=gray`, "-f", "rawvideo", "pipe:1"], { maxBuffer: 32 << 20, timeout: opt.timeout || 60000, cwd: opt.cwd });
+      "-vf", `${icCrop(c)}fps=4,scale=${fw}:${fh},format=gray`, "-f", "rawvideo", "pipe:1"], { maxBuffer: 32 << 20, timeout: opt.timeout || 60000, cwd: opt.cwd });
     return r.status === 0 && r.stdout?.length ? focusX(r.stdout, fw, fh, frac) : 0.5;
   } catch { return 0.5; }
 }
+
+// İç zolaq (sahib, 2026-12-06, Instagram ekran şəkli: «bəzi videolar çox kiçik olur. belə olmasın»; iş 47614860755, Çekmeköy — Sabah-ın
+// 1920×1080 faylında real görüntü ortada idi (enin ~61%-i), yanlarda onun öz bulanıq nüsxəsi faylın içinə «bişmişdi»; biz faylı bütöv
+// tam en verdik, real görüntü 1080×1920 kadrın 662×608-i oldu). Mənbə faylının içindəki zolaq (qara və ya bulanıq) faylın kadrlarında
+// tapılır və montajda kəsilir: kadra real görüntünün özü yerləşir (cerceve, tamEnXerite). Kəsim yalnız bu şərtlər birlikdə olanda —
+// yoxsa fayl olduğu kimi qalır (səhv kəsim real görüntünü yarıya bölərdi):
+//   - sərhəd sabit düz xətdir: klip boyu eyni sütunda (sətirdə) kəskin keçid — zolaq tərəfindəki qonşulardan ≥ ICZ.tepe dəfə güclü
+//     (görüntü tərəfindəkilərin yarısından az deyil), sətirlərin ≥ ICZ.xett payında. Ölçü (Çekmeköy, 9 kadr, en 320): sərhəd
+//     sütunlarında keçid 11,8 və 46,4, zolaq tərəfində 0,3 və 2; sətirlərin 87%-ində. Çiyin, dirək kimi təbii kənar əyridir, kadr boyu
+//     yerini dəyişir və ya sətirlərin azını tutur;
+//   - zolaq iki tərəfdədir (sol və sağ və ya üst və alt), hər biri ≥ ICZ.min, eni bir-birinə yaxındır (fərq ≤ ICZ.simmetriya);
+//   - zolaqda detal (Laplas — bulanıqda və qarada ~0) ortadakı görüntünün ≤ ICZ.duz payıdır. Ölçü: zolaqlar birlikdə 0,29
+//     (sağ zolağın bulanıq nüsxəsində parlaq yolun izi var; gecə kadrı özü də az detallıdır).
+const ICZ = { fw: 320, kadr: 24, tepe: 4, tepeMin: 3, duz: 0.6, min: 0.06, simmetriya: 0.04, xett: 0.7, xettMin: 3, icMin: 0.3 };
+// Bir ox üzrə: G — qonşu sütunların (sətirlərin) fərqi, Lp — Laplas, hər ikisi kadrlar və o biri ox üzrə orta.
+// → real görüntünün aralığı { a, b } (a — ilk real sütun, b — ilk sağ zolaq sütunu) və ya null.
+function icEksen(G, Lp, len, ic = ICZ) {
+  const med = (lo, hi) => {
+    const v = [];
+    for (let j = Math.max(1, lo); j <= Math.min(len - 1, hi); j++) v.push(G[j]);
+    v.sort((x, y) => x - y);
+    return v[v.length >> 1] || 0;
+  };
+  // zolaqSolda: sol sərhəd (zolaq solda, görüntü sağda); yoxsa sağ sərhəd.
+  const tepe = (i, zolaqSolda) => {
+    // Sərhəd ilk kəskin keçiddir: zolaq tərəfindəki iki bitişik sütun hamardır (görüntünün içindəki sütun tepe sayılmır).
+    const zol = zolaqSolda ? Math.max(G[i - 1] || 0, G[i - 2] || 0) : Math.max(G[i + 1] || 0, G[i + 2] || 0), gor = zolaqSolda ? med(i + 2, i + 8) : med(i - 8, i - 2);
+    return G[i] >= Math.max(ic.tepeMin, ic.tepe * zol, 0.5 * gor) ? G[i] : 0;
+  };
+  const sol = [], sag = [];
+  for (let i = Math.ceil(ic.min * len); i <= Math.floor(0.45 * len); i++) { const t = tepe(i, true); if (t) sol.push([i, t]); }
+  for (let i = Math.ceil(0.55 * len); i <= Math.floor((1 - ic.min) * len); i++) { const t = tepe(i, false); if (t) sag.push([i, t]); }
+  let best = null;
+  for (const [a, ta] of sol) for (const [b, tb] of sag) {
+    if (Math.abs(a - (len - b)) > ic.simmetriya * len || b - a < ic.icMin * len) continue;
+    if (!best || Math.min(ta, tb) > best.tepe) best = { a, b, tepe: Math.min(ta, tb) };
+  }
+  if (!best) return null;
+  const orta = Array.from(Lp).slice(best.a + 2, best.b - 1).sort((x, y) => x - y), ref = orta[orta.length >> 1] || 0;
+  let cem = 0, say = 0;
+  for (let i = 1; i < best.a - 1; i++) { cem += Lp[i]; say++; }
+  for (let i = best.b + 2; i < len - 1; i++) { cem += Lp[i]; say++; }
+  const zolaq = say ? cem / say : 0;
+  return ref >= 1 && zolaq <= ic.duz * ref ? { ...best, ref, zolaq } : null;
+}
+// buf: ardıcıl boz kadrlar (fw×fh). → { x0, x1, y0, y1 } (real görüntü, kadrın kəsri) və ya null.
+function icZolaqOxu(buf, fw, fh, ic = ICZ) {
+  const n = Math.floor(buf.length / (fw * fh));
+  if (!(n > 0) || fw < 16 || fh < 16) return null;
+  const gX = new Float64Array(fw), gY = new Float64Array(fh), lX = new Float64Array(fw), lY = new Float64Array(fh);
+  for (let k = 0; k < n; k++) {
+    const o = k * fw * fh;
+    for (let y = 1; y < fh - 1; y++) for (let x = 1; x < fw - 1; x++) {
+      const i = o + y * fw + x, l = Math.abs(4 * buf[i] - buf[i - 1] - buf[i + 1] - buf[i - fw] - buf[i + fw]);
+      gX[x] += Math.abs(buf[i] - buf[i - 1]); gY[y] += Math.abs(buf[i] - buf[i - fw]); lX[x] += l; lY[y] += l;
+    }
+  }
+  for (let x = 0; x < fw; x++) { gX[x] /= n * (fh - 2); lX[x] /= n * (fh - 2); }
+  for (let y = 0; y < fh; y++) { gY[y] /= n * (fw - 2); lY[y] /= n * (fw - 2); }
+  // Sərhəd düz xəttir: at (və qonşu iki) sütunda/sətirdə keçid ≥ eşik olan sətirlərin/sütunların payı, bütün kadrlarda.
+  const xett = (ox, at) => {
+    const M = ox === "x" ? fw : fh, L = ox === "x" ? fh : fw;
+    let say = 0;
+    for (let k = 0; k < n; k++) {
+      const o = k * fw * fh;
+      for (let j = 0; j < L; j++) {
+        let g = 0;
+        for (let t = Math.max(1, at - 1); t <= Math.min(M - 1, at + 1); t++) {
+          const i = ox === "x" ? o + j * fw + t : o + t * fw + j, p = ox === "x" ? i - 1 : i - fw;
+          g = Math.max(g, Math.abs(buf[i] - buf[p]));
+        }
+        if (g >= ic.xettMin) say++;
+      }
+    }
+    return say / (n * L);
+  };
+  const yoxla = (ox, G, Lp, len) => {
+    const e = icEksen(G, Lp, len, ic);
+    if (!e) return null;
+    const p = Math.min(xett(ox, e.a), xett(ox, e.b));
+    return p >= ic.xett ? { ...e, xett: Math.round(p * 100) / 100 } : null;
+  };
+  const x = yoxla("x", gX, lX, fw), y = yoxla("y", gY, lY, fh);
+  if (!x && !y) return null;
+  return { x0: x ? x.a / fw : 0, x1: x ? x.b / fw : 1, y0: y ? y.a / fh : 0, y1: y ? y.b / fh : 1, xett: Math.min(x?.xett ?? 1, y?.xett ?? 1) };
+}
+// Kəsrdən mənbənin pikselinə: sərhəddən 1 kiçik piksel içəri (zolağın kənarı qalmasın), cüt ölçü (yuv420).
+function icPiksel(z, c, fw, fh) {
+  const ic = (v0, v1, n, N) => {
+    if (v0 <= 0 && v1 >= 1) return [0, N];
+    const i0 = Math.round(v0 * n), i1 = Math.round(v1 * n);   // kiçik kadrın sütunu (tam ədəd — kəsrin yuvarlaq xətası olmasın)
+    const a = v0 > 0 ? Math.ceil((i0 + 1) * N / n / 2) * 2 : 0, b = v1 < 1 ? Math.floor((i1 - 1) * N / n / 2) * 2 : N;
+    return [a, b - a];
+  };
+  const [x, w] = ic(z.x0, z.x1, fw, c.w), [y, h] = ic(z.y0, z.y1, fh, c.h);
+  return w >= 2 && h >= 2 ? { x, y, w, h, W0: c.w, H0: c.h, pay: Math.round(w * h / (c.w * c.h) * 100) } : null;
+}
+// Mənbə klipində iç zolaq (ffmpeg: klip boyu ən çox ICZ.kadr boz kadr, en ICZ.fw). VIDEO_IC_ZOLAQ=0 — yoxlanmır. Alınmasa null (fayl olduğu kimi).
+function icZolaqOf(c, opt = {}) {
+  if (!(c?.w > 0 && c?.h > 0) || process.env.VIDEO_IC_ZOLAQ === "0") return null;
+  const fw = ICZ.fw, fh = Math.max(16, Math.round(fw * c.h / c.w / 2) * 2), dur = Number(c.dur) || 0;
+  const ss = dur > 3 ? 0.5 : 0, fps = dur > 0 ? Math.max(0.2, Math.min(2, ICZ.kadr / Math.max(1, dur - ss))) : 1;
+  try {
+    const r = (opt.run || spawnSync)("ffmpeg", ["-v", "error", ...(ss ? ["-ss", String(ss)] : []), "-i", c.file, "-vf", `fps=${fps.toFixed(3)},scale=${fw}:${fh},format=gray`,
+      "-frames:v", String(ICZ.kadr), "-f", "rawvideo", "pipe:1"], { maxBuffer: 64 << 20, timeout: opt.timeout || 120000, cwd: opt.cwd });
+    if (r.status !== 0 || !r.stdout?.length) return null;
+    const z = icZolaqOxu(r.stdout, fw, fh);
+    return z ? { ...icPiksel(z, c, fw, fh), xett: z.xett } : null;
+  } catch { return null; }
+}
+// Mənbə kadrının kəsri ilə verilən qutu (yad örtük, üz) iç zolaq kəsiləndən sonrakı kadrın kəsrinə; kəsilən zolaqdakı qutu düşür.
+function icQutu(q, ic) {
+  if (!ic) return q;
+  const fx = v => (v * ic.W0 - ic.x) / ic.w, fy = v => (v * ic.H0 - ic.y) / ic.h, k = v => Math.min(1, Math.max(0, v));
+  const r = { x0: fx(q.x0), x1: fx(q.x1), y0: fy(q.y0), y1: fy(q.y1) };
+  if (!(r.x1 > 0 && r.x0 < 1 && r.y1 > 0 && r.y0 < 1)) return null;
+  return { ...q, x0: k(r.x0), x1: k(r.x1), y0: k(r.y0), y1: k(r.y1) };
+}
+const icQutular = (list, ic) => (ic && Array.isArray(list) ? list.map(q => icQutu(q, ic)).filter(Boolean) : list);
+// ffmpeg süzgəcinin başı: iç zolaq varsa real görüntü kəsilir (c.w, c.h artıq onun ölçüsüdür).
+const icCrop = c => (c?.ic ? `crop=${c.ic.w}:${c.ic.h}:${c.ic.x}:${c.ic.y},` : "");
 
 // Üz kəsilmir (sahib, 2026-12-01: «Dünyanın ən uca qadını videoda insanın üzünün yarısı görünür. Belə video olar?»; iş 46622276694 —
 // @bpthaber, 540×540 müsahibə, ağıllı kəsim hərəkətə görə pəncərəni sağa qoydu, danışanın üzü kadrın sol kənarında yarıya bölündü).
@@ -846,11 +968,18 @@ const uzSigir = (c, uzler, o = {}) => { if (o.plan > 0 || !fitsWide(c) || !Array
 // tündləşmənin başlanğıcı) dirənir, yuxarıda qalan yer bulanıq fondur. Kadr blokun üstünə sığmırsa (çox hündür) və ya blok yoxdursa — ortada.
 // Kadr enində blokun üstünə sığmırsa (4:5, 3:4 — hündürlüyü blokUst-dən çoxdur) blokun üstündəki yerə kiçildilir: hündürlüyü blokUst,
 // eni nisbətlə, üfüqi ortada; yanları bulanıq fondur — kadr kəsilmir və blokun altında qalmır.
+// Hündür kadr keçidin zonasına da düşür (koordinator, 2026-12-06; sahib: «bəzi videolar çox kiçik olur. belə olmasın» və «şriftləri 2 dəfə
+// böyüt» — altyazı 42 → 84 olanda blok 99 px qalxdı və 4:5 kadr (iş 47625145566, Məhəmmədi, mənbə 720×900) 831-dən 752 px enə kiçildi):
+// c.kadrAlt — blok().lineTop, blokun xəttinin və loqonun başlanğıcı. fadeTop–lineTop arasında yazı yoxdur, yalnız tündləşmə var — kadrın
+// altı ona qarışır, yazının altında qalmır. Üfüqi kadr (blokUst-ə sığan) əvvəlki kimi tündləşmədən yuxarıda qalır.
 function tamEnXerite(c) {
   const fh = Math.round(W * c.h / c.w / 2) * 2;
   if (c.blokUst > 0 && fh > c.blokUst) {
-    const sy = Math.round(c.blokUst / 2) * 2, sx = Math.min(W, Math.round(sy * c.w / c.h / 2) * 2);
-    return { sx, sy, ox: -Math.round((W - sx) / 2), oy: -(c.blokUst - sy) };
+    const alt = Math.max(c.blokUst, c.kadrAlt > 0 ? c.kadrAlt : 0);
+    if (fh <= alt) return { sx: W, sy: fh, ox: 0, oy: 0 };   // tam en sığır: yuxarıdan başlayır, altı keçidin zonasındadır
+    // Cüt ölçü aşağı yuvarlanır (koordinator, 2026-12-06): sərhəd tək olanda (1005) yuxarı yuvarlaq kadrı blokun 1 px içinə salırdı (overlay y −1).
+    const sy = Math.floor(alt / 2) * 2, sx = Math.min(W, Math.round(sy * c.w / c.h / 2) * 2);
+    return { sx, sy, ox: -Math.round((W - sx) / 2), oy: -(alt - sy) };
   }
   const ust = c.blokUst > 0 ? c.blokUst - fh : Math.round((H - fh) / 2);
   return { sx: W, sy: fh, ox: 0, oy: -ust };
@@ -867,7 +996,7 @@ function kesimFaizi(c) {
 const uzlerGorunur = (m, uzler) => !Array.isArray(uzler) || uzler.every(u => u.x0 * m.sx - m.ox >= -2 && u.x1 * m.sx - m.ox <= W + 2 && u.y0 * m.sy - m.oy >= -2 && u.y1 * m.sy - m.oy <= H + 2);
 
 function clipFilter(c, i) {
-  const head = `[${i}:v]fps=${FPS},trim=duration=${c.d.toFixed(2)},setpts=PTS-STARTPTS`;
+  const head = `[${i}:v]fps=${FPS},trim=duration=${c.d.toFixed(2)},setpts=PTS-STARTPTS${c.ic ? `,${icCrop(c).slice(0, -1)}` : ""}`;
   const ort = c.ortuk ? `,${c.ortuk}` : "";
   let body;
   // Yad örtük üçün böyüdüb kəsmə (video-ortuk.cjs cixar, zum): hazır xəritə ilə.
@@ -902,7 +1031,7 @@ function clipFilter(c, i) {
 // zonasındakı zolaq), qalanına delogo + bulanıq yamaq, zolaq çıxmasa panel. ffmpegArgs və montajdan əvvəlki yoxlama eyni planı işlədir.
 function ortukKlip(c, ortuk, p) {
   const VO = require("./video-ortuk.cjs"), blokUst = p ? blok(p).fadeTop : H;
-  if (c.tamEn && p && !(c.blokUst > 0)) c = { ...c, blokUst };   // tam en kadrı blokun üstündə (tamEnXerite)
+  if (c.tamEn && p && !(c.blokUst > 0)) c = { ...c, blokUst, kadrAlt: blok(p).lineTop };   // tam en kadrı blokun üstündə (tamEnXerite)
   const wide = fitsWide(c);
   // Örtükdən yayınan kəsim yeri (kesmeYeri) üzü kəsirsə üzə görə yer qalır (uzKesim); tam en kadrında yer yoxdur.
   let cx = c.cx;
@@ -936,11 +1065,13 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
   // bizim blokun altına düşən zolaq qeyri-şəffaf fonla örtülür.
   const temiz = ortuk?.sil?.length;
   // uz: { file, uzler } — mənbə klipinin üz qutuları. Çərçivə (cerceve): üz pəncərəyə tam sığırsa 9:16 kəsim, yoxsa tam en (standart).
-  const uzOf = c => (uz && c.file === uz.file && Array.isArray(uz.uzler) ? uz.uzler : null);
+  // İç zolaq kəsilibsə (c.ic, icZolaqOf) qutular mənbə kadrının kəsridir — kəsilmiş kadrın kəsrinə çevrilir, zolaqdakı qutu düşür.
+  const uzOf = c => (uz && c.file === uz.file && Array.isArray(uz.uzler) ? icQutular(uz.uzler, c.ic) : null);
   const planOf = c => ({ plan: uz && c.file === uz.file ? uz.plan || 0 : 0 });
+  const silOf = c => (temiz && c.file === ortuk.file ? icQutular(ortuk.sil, c.ic) : []);
   const plan = shotPlan(clips, tl).map(c => (focus && uzSigir(c, uzOf(c), planOf(c)) ? { ...c, cx: focus(c) } : c)).map(c => cerceve(c, uzOf(c), planOf(c)))
-    .map(c => (c.tamEn && p ? { ...c, blokUst: blok(p).fadeTop } : c))
-    .map(c => (!temiz || c.file !== ortuk.file || !(c.w > 0 && c.h > 0) ? c : ortukKlip(c, ortuk, p)));
+    .map(c => (c.tamEn && p ? { ...c, blokUst: blok(p).fadeTop, kadrAlt: blok(p).lineTop } : c))
+    .map(c => (!silOf(c).length || !(c.w > 0 && c.h > 0) ? c : ortukKlip(c, { ...ortuk, sil: silOf(c) }, p)));
   const args = ["-hide_banner", "-loglevel", "error", "-y"];
   let bg;
   if (plan.length) {
@@ -1157,6 +1288,15 @@ async function render(a, out, opt = {}) {
   const mvFile = a.menbeVideo?.file ? path.resolve(base, String(a.menbeVideo.file)) : "";
   const mv = mvFile && fs.existsSync(mvFile) ? (opt.menbeKlip || menbeKlip)(mvFile) : null;
   if (mv) { clips = [mv]; menbe = clean(a.menbeVideo.kredit) || clean(a.source) || menbe; a = { ...a, goruntuMenbe: menbe }; }
+  // İç zolaq (sahib, 2026-12-06: «bəzi videolar çox kiçik olur»): mənbə faylının içindəki qara/bulanıq zolaq kəsilir — kadra real görüntü
+  // yerləşir. Klipin ölçüsü (w, h) real görüntününkü olur; c.ic — ffmpeg-in kəsimi (clipFilter, focusOf) və qutuların çevrilməsi üçün.
+  if (mv) {
+    const ic = (opt.icZolaq || icZolaqOf)(mv, { cwd: path.dirname(out) });
+    if (ic) {
+      log(`video: iç zolaq — mənbə ${mv.w}×${mv.h}, real görüntü ${ic.w}×${ic.h} (x ${ic.x}, y ${ic.y}; faylın ${ic.pay}%-i, sərhəd ${Math.round(ic.xett * 100)}% düz) — zolaq kəsilir`);
+      Object.assign(mv, { w: ic.w, h: ic.h, ic });
+    }
+  }
   // Yalnız real kadr (sahib, 2026-11-29; sosial-video.cjs realKadr): hadisə videosu şəkil, kart və ya bank klipi ilə hazırlanmır.
   // Ehtiyat pilləsi mənbədə bağlıdır (koordinator, 2026-11-30; iş 46302890178 — kanal videosunun Telegram faylı 204×360 idi, montaj onu
   // atıb xəbər kartı ilə hazırladı): mənbə videosu gəlibsə və ya video real kadr növüdürsə (kanal, X, dünya, hesab), klip oxunmayanda,
@@ -1292,7 +1432,7 @@ async function render(a, out, opt = {}) {
       ...(a.ses_qrup ? { ses_qrup: (({ sozler, ...q }) => ({ ...q, ...(sozler ? { soz: sozler.length } : {}) }))(a.ses_qrup) } : {}),
       ...(tc && p.tercumeVaxt ? { tercume: { dil: tc.dil, seqment: tc.seqmentler.length, altyazi: tl.chunks.length, ehate: tc.ehate } } : {}),
       ...(uzQerar ? { uz: uzQerar.tamEn ? "tam_en" : "kesim" } : {}),
-      ...(serhed ? { serhed: { bas: serhed.bas, son: serhed.son, kesikBas: serhed.kesikBas, kesikSon: serhed.kesikSon, giris: serhed.girisS, sonme: serhed.sonmeS } } : {}), ...(qisaKlip ? { qisaKlip: true } : {}), ...(mv ? { klipDur: Math.round(mv.dur * 10) / 10 } : {}), ...(mv && a.ortuk ? { ortuk: { say: a.ortuk.say, silindi: a.ortuk.sil?.length || 0, yol: a.ortuk.yol } } : {}), ...(orijinal ? { orijinal_ses: Boolean(origAudio) } : {}),
+      ...(serhed ? { serhed: { bas: serhed.bas, son: serhed.son, kesikBas: serhed.kesikBas, kesikSon: serhed.kesikSon, giris: serhed.girisS, sonme: serhed.sonmeS } } : {}), ...(qisaKlip ? { qisaKlip: true } : {}), ...(mv ? { klipDur: Math.round(mv.dur * 10) / 10 } : {}), ...(mv?.ic ? { icZolaq: { x: mv.ic.x, y: mv.ic.y, w: mv.ic.w, h: mv.ic.h, W0: mv.ic.W0, H0: mv.ic.H0, pay: mv.ic.pay } } : {}), ...(mv && a.ortuk ? { ortuk: { say: a.ortuk.say, silindi: a.ortuk.sil?.length || 0, yol: a.ortuk.yol } } : {}), ...(orijinal ? { orijinal_ses: Boolean(origAudio) } : {}),
       ...(sekiller.length ? { sekil: sekiller.length } : {}),
       ...(clips.length ? (shots => ({ goruntu: menbe, klip: new Set(shots.map(s => s.file)).size, kadr: shots.length, kesilen: shots.filter(s => fitsWide(s) && !cerceve(s, uzBilgi && s.file === uzBilgi.file ? uzBilgi.uzler : null, { plan: uzBilgi && s.file === uzBilgi.file ? planN : 0 }).tamEn).length, tam_en: shots.filter(s => cerceve(s, uzBilgi && s.file === uzBilgi.file ? uzBilgi.uzler : null, { plan: uzBilgi && s.file === uzBilgi.file ? planN : 0 }).tamEn).length }))(shotPlan(clips, tl)) : {}) };
     // Çərçivə (koordinator, 2026-12-02): rejim, səbəbi və mənbənin ölçüsü — son qapı (video-ortuk.cjs cerceveSetri) hökmü ilə bir sətirdə yazır.
@@ -1307,7 +1447,7 @@ async function render(a, out, opt = {}) {
   }
 }
 
-module.exports = { planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,
