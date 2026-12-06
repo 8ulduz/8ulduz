@@ -41,6 +41,8 @@ jobs:
           sparse-checkout: |
             .github/scripts/ses-lugat.cjs
             .github/scripts/video-ssenari.cjs
+            .github/scripts/gemini-say.cjs
+            .github/scripts/video-durum.cjs
             .github/scripts/dil-yoxla.cjs
             .github/scripts/video-qayda.cjs
             .github/scripts/video-dil.cjs
@@ -51,6 +53,25 @@ jobs:
             data/arxiv/
             data/oz/
           sparse-checkout-cone-mode: false
+      # Gemini dəftəri (2026-12-03 auditi, boşluq 7): bu iş əvvəl dəftərsiz idi — sərfi ortaq kvotada görünmürdü, pay qapısı yox idi.
+      # İndi canlı dəftər (video keşindən, yalnız oxu) işin dəftərinə başlanğıc nüsxə və baza kimi qoyulur; iş qeyri-vacibdir
+      # (GEMINI_QEYRI_VACIB=1 — gemini-say.cjs qeyriVacibAcar: lite payının açar 1-də 80%-i, açar 2-də 50%-i dolubsa Gemini çağırılmır);
+      # sonda yalnız bu işin artımı «video-durum» fərqi olur, video seçən onu birləşdirir. Keş yoxdursa dəftər boş başlayır.
+      - name: Gemini dəftəri (canlı, yalnız oxu)
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: .sosial-video
+          key: sosial-video-lugat-${{ github.run_id }}
+          restore-keys: sosial-video-
+      - name: Gemini dəftərinin bazası
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/gemini-say"
+          if [ -s .sosial-video/gemini.json ]; then
+            cp .sosial-video/gemini.json "$RUNNER_TEMP/gemini-say/gemini.json"
+            cp .sosial-video/gemini.json "$RUNNER_TEMP/gemini-say/baza.json"
+          fi
       # Budaq yoxdursa (ls-remote çıxış kodu 2) boş lüğətdən başlanır; başqa xəta olanda iş dayanır, budağa toxunulmur.
       - name: Budağın son nüsxəsi (ses-lugat)
         if: env.REJIM == 'yenile'
@@ -71,6 +92,8 @@ jobs:
         if: env.REJIM == 'qur'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_SAY_FAYL: ${{ runner.temp }}/gemini-say/gemini.json
+          GEMINI_QEYRI_VACIB: '1'
         run: |
           mkdir -p out
           node .github/scripts/ses-lugat.cjs qur out/ses-lugat.json
@@ -84,6 +107,8 @@ jobs:
         if: env.REJIM == 'yenile'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_SAY_FAYL: ${{ runner.temp }}/gemini-say/gemini.json
+          GEMINI_QEYRI_VACIB: '1'
         run: node .github/scripts/ses-lugat.cjs yenile .github/ses-server/ses-lugat.json "$BUDAQ_FAYL"
       # Tarixçəsiz yazı (video-arxiv.yml kimi): bir fayllı ağac, valideynsiz commit. Dəyişiklik yoxdursa yazılmır.
       - name: ses-lugat budağına yaz
@@ -96,6 +121,19 @@ jobs:
           commit=$(git -c user.name=8ulduz-bot -c user.email=bot@8ulduz.az commit-tree "$tree" -m "Səs lüğəti")
           git push -q --force origin "$commit:refs/heads/ses-lugat"
           echo "ses-lugat budağı yeniləndi: $(node -p 'Object.keys(JSON.parse(require("fs").readFileSync(process.env.BUDAQ_FAYL,"utf8")).sozler).length') söz" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Gemini dəftəri
+        id: defter
+        if: always()
+        continue-on-error: true
+        run: node .github/scripts/video-durum.cjs defter-ferq "$RUNNER_TEMP/gemini-say/gemini.json" video-durum/ferq.json "$RUNNER_TEMP/gemini-say/baza.json"
+      - name: Gemini dəftəri (artefakt)
+        if: always() && steps.defter.outputs.var == '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: video-durum
+          path: video-durum/ferq.json
+          retention-days: 2
       - name: Nəticə (artefakt, 7 gün)
         if: always()
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
