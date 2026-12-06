@@ -1,13 +1,120 @@
 {
- "_izah": "Köhnə Azərbaycan kinosu (video-kino.cjs). hesablar — Business Discovery ilə oxunan Instagram hesabları (ölçü: iş 47638458339). qadagan — siyasi, müharibə və qan səhnəli filmlər (koordinator, 2026-12-06). yalniz_yumor — yalnız yumorlu səhnəsi gedən film. filmler — Wikidata-dan (ad, il, rejissor, studiya, janr, Q-nömrə; 2026-12-06): istinad «Film: \"…\" (il), rejissor …, studiya» buradan yazılır; siyahıda olmayan film işləmə zamanı Wikidata-da axtarılır.",
- "hesablar": [
+ "_izah": "Köhnə Azərbaycan kinosu (video-kino.cjs). menbeler — filmi öz serverində açıq saxlayan saytlardakı fayllar (sahib və koordinator, 2026-12-06: film saytları; Instagram kino üçün mənbə deyil): rutube (video nömrəsi), ok (OK.ru video nömrəsi, kino-ussr.ru kataloqundan), archive (element/fayl). Bir film — bir neçə nüsxə; nüsxədə dil (Whisper-in yoxlaması: az — keçir, ru və başqa dil — atılır), h (hündürlük, ən az 480p) və loqo (yad künc loqosu var/yox) yazılır — ölçü və işləmə zamanı tapılan (state.kd). Loqosuz, yüksək keyfiyyətli, azərbaycanca nüsxə öndədir; açılmayan növbətiyə keçir. Ölçü: iş 47641999418. qadagan — siyasi, müharibə və qan səhnəli filmlər (koordinator, 2026-12-06). yalniz_yumor — yalnız yumorlu səhnəsi gedən film. filmler — Wikidata-dan (ad, il, rejissor, studiya, janr, Q-nömrə; 2026-12-06): istinad «Film: \"…\" (il), rejissor …, studiya» buradan yazılır; siyahıda olmayan film işləmə zamanı Wikidata-da axtarılır, tapılmasa getmir.",
+ "menbeler": [
   {
-   "hesab": "millikinolarimiz",
-   "ad": "Azərbaycan milli kinosu"
+   "ad": "Arşın mal alan",
+   "il": 1945,
+   "fayllar": [
+    {
+     "sayt": "rutube",
+     "id": "c475e80bf3dc6adfeeb614794b20ffde"
+    },
+    {
+     "sayt": "rutube",
+     "id": "85345e8da7480b0ec88b6634712ebb83"
+    },
+    {
+     "sayt": "archive",
+     "id": "arshin-takes-a-wife-1945-azerbaijani/Arshin Takes a Wife (1945) PAL DVD.mp4",
+     "h": 480,
+     "loqo": false
+    }
+   ]
   },
   {
-   "hesab": "azerbaijanfilmstudio",
-   "ad": "Azərbaycanfilm"
+   "ad": "O olmasın, bu olsun",
+   "il": 1956,
+   "fayllar": [
+    {
+     "sayt": "ok",
+     "id": "5810029988",
+     "h": 360,
+     "loqo": true
+    }
+   ]
+  },
+  {
+   "ad": "Qayınana",
+   "il": 1978,
+   "fayllar": [
+    {
+     "sayt": "rutube",
+     "id": "653526bc17971d6d199770665ff45a73",
+     "h": 1080,
+     "loqo": true
+    }
+   ]
+  },
+  {
+   "ad": "Sehrli xalat",
+   "il": 1964,
+   "fayllar": [
+    {
+     "sayt": "rutube",
+     "id": "03c94dfde04cbfc99bdb8ef992db3a3e",
+     "h": 360,
+     "loqo": false
+    },
+    {
+     "sayt": "rutube",
+     "id": "4c00d6f7af4a3fc5a63ba7df522b5cf4",
+     "loqo": true
+    }
+   ]
+  },
+  {
+   "ad": "Romeo mənim qonşumdur",
+   "il": 1963,
+   "fayllar": [
+    {
+     "sayt": "ok",
+     "id": "23457958642"
+    }
+   ]
+  },
+  {
+   "ad": "Məhəbbət oyunu",
+   "il": 1935,
+   "fayllar": [
+    {
+     "sayt": "rutube",
+     "id": "16783c4fdb99cc30b2f28428362c517c"
+    }
+   ]
+  },
+  {
+   "ad": "Şir evdən getdi",
+   "il": 1977,
+   "fayllar": [
+    {
+     "sayt": "ok",
+     "id": "817215244828"
+    },
+    {
+     "sayt": "ok",
+     "id": "817215310364"
+    }
+   ]
+  },
+  {
+   "ad": "Qorxma, mən səninləyəm",
+   "il": 1981,
+   "fayllar": [
+    {
+     "sayt": "ok",
+     "id": "86314715845"
+    }
+   ]
+  },
+  {
+   "ad": "Səbuhi",
+   "il": 1941,
+   "fayllar": [
+    {
+     "sayt": "rutube",
+     "id": "67df14af68b7b73c0e2b3653024a3b42"
+    }
+   ]
   }
  ],
  "qadagan": [
@@ -166,6 +273,19 @@
    "q": "Q12847990"
   },
   {
+   "ad": "Arşın mal alan",
+   "il": 1945,
+   "rejissor": [
+    "Rza Təhmasib",
+    "Nikolay Leşşenko"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "komediya filmi"
+   ],
+   "q": "Q4071040"
+  },
+  {
    "ad": "Quba bağlarında",
    "il": 1953,
    "rejissor": [
@@ -182,6 +302,19 @@
    ],
    "studiya": "Azərbaycanfilm",
    "q": "Q4127685"
+  },
+  {
+   "ad": "O olmasın, bu olsun",
+   "il": 1956,
+   "rejissor": [
+    "Hüseyn Seyidzadə"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "komediya filmi",
+    "musiqili film"
+   ],
+   "q": "Q4315455"
   },
   {
    "ad": "Qızmar günəş altında",
@@ -296,6 +429,19 @@
     "musiqili film"
    ],
    "q": "Q4134602"
+  },
+  {
+   "ad": "Romeo mənim qonşumdur",
+   "il": 1963,
+   "rejissor": [
+    "Şamil Mahmudbəyov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "komediya filmi",
+    "musiqili film"
+   ],
+   "q": "Q12845069"
   },
   {
    "ad": "Sehrli xalat",
@@ -561,6 +707,19 @@
     "dram filmi"
    ],
    "q": "Q12838453"
+  },
+  {
+   "ad": "Qayınana",
+   "il": 1978,
+   "rejissor": [
+    "Hüseyn Seyidzadə"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "komediya filmi",
+    "musiqili film"
+   ],
+   "q": "Q4410065"
   },
   {
    "ad": "Gözlə məni",

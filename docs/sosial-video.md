@@ -594,31 +594,49 @@ Xəbərdarlıq jurnalda `::warning::` kimi, xülasədə cədvəldə görünür. 
 
 ## Köhnə Azərbaycan kinosu (sahib, 2026-12-06)
 
-Sahib: «keçmiş Azərbaycan kinolarından maraqlı kadrlar olan gündə 1-2 klip hazırlanıb verilsin. daima». İcazə məsələsi sahibin qərarıdır: «icazə lazım deyil». Modul: `.github/scripts/video-kino.cjs`, siyahı: `.github/video-kino.json`, testlər: `tests/video-kino.test.cjs`.
+Sahib: «keçmiş Azərbaycan kinolarından maraqlı kadrlar olan gündə 1-2 klip hazırlanıb verilsin. daima». Modul: `.github/scripts/video-kino.cjs`, siyahı: `.github/video-kino.json`, testlər: `tests/video-kino.test.cjs`.
 
 **Canlı paylaşım bağlıdır.** Sahib iki canlı nümunəni (paylas=false) görüb bəyənənə qədər kino heç yerə getmir. Avtomatik seçim, `paylas()` və iş axınının «Paylaş» addımı, həmçinin TikTok və YouTube çıxışı `KINO_VIDEO=1` gözləyir. Önizləmə: `VIDEO_TUR=kino`, «Paylaş» söndürülü.
 
-### Mənbə
+### Mənbə: film saytları
 
-Business Discovery ölçüsü (iş 47638458339, hər hesabın son 150 mediası):
+Sahib və koordinator (2026-12-06): mənbə filmi öz serverində saxlayan saytlardır. Instagram kino üçün mənbə deyil. X-də köhnə film klipi paylaşan aktiv hesab tapılmadı (@AzerbaijanRetro — musiqi, @Filmaccc — səsli şərhli montaj, studiyanın hesabı 2023-dən susur).
 
-| Hesab | Video | Film klipi | ≤ 3 dəq | 30–90 s | Ayrı film | 30 gündə video |
-|---|---:|---:|---:|---:|---:|---:|
-| @millikinolarimiz | 150 | 88 | 84 | 59 | 66 | 17 |
-| @azerbaijanfilmstudio | 79 | 8 | 7 | 1 | 8 | 7 |
-| @film_fond | 29 | 0 | 0 | 0 | 0 | 4 |
-| @culture.gov.az | 39 | 0 | 0 | 0 | 0 | 29 |
+Meyar hər sayt üçün eynidir: fayl açıq gəlir (mp4 və ya HLS), DRM, giriş və CAPTCHA yoxdur, imza və ya token hesablanmır — ünvanı saytın özü verir. YouTube və Instagram pleyeri yoxdur.
 
-- Əsas mənbə @millikinolarimiz-dir. Caption sabit formatdadır: «"İstintaq"filmi(1979)». Kadrlarda yad loqo görünmədi. Ümumi media sayı 3583-dür, arxiv il boyu çatır.
-- Studiyanın hesabı ehtiyatdır.
-- Fayl yalnız Business Discovery `media_url`-dan alınır. YouTube, Instagram pleyeri, VK/OK pleyerləri və qorumalı pleyerlər yoxdur.
-- Hər dövrədə hər hesabdan bir səhifə (25 media) oxunur. Namizəd qalmayıbsa arxivə bir səhifə gedilir (`state.kc`). Graph API istifadəsi 60%-i keçəndə hesablar 20 dəqiqə oxunmur.
+Ölçü (iş 47641999418, GitHub Actions-dan ilk 30 s):
+
+| Sayt | Fayl | Actions-dan | Keyfiyyət | Yad loqo |
+|---|---|---|---|---|
+| rutube.ru | açarsız API → imzalı m3u8 (HLS) | yükləndi | 360–1080p | yükləyəndən asılı (VOSTOK TV künc loqosu) |
+| ok.ru (kino-ussr.ru kataloqu) | pleyerin `data-options` → HLS, IP-yə bağlı | yükləndi | 360–480p | «Культура» künc loqosu |
+| archive.org | birbaşa mp4 | yükləndi | 480p | yox |
+| my.mail.ru | meta + kuki → mp4 | yükləndi | 240p (zəif, işlənmir) | yox |
+| dailymotion.com | HLS | açılmadı | — | — |
+
+- `menbeler`: film → fayllar (`rutube` video nömrəsi, `ok` video nömrəsi, `archive` element/fayl), sıra ilə. Açılmayan fayldan növbətiyə keçir.
+- Rutube HLS-dən ≤ 720p variant götürülür (`hlsSec`). OK.ru ünvanı sorğunun IP-sinə bağlıdır və vaxtı keçir: ünvan və yükləmə eyni işdədir.
+
+Nüsxə şərtləri (koordinator, 2026-12-06):
+
+- **Səs azərbaycancadır.** Rutube və OK-dakı nüsxələrin çoxu rusca dublyajdır. Whisper pəncərənin dilini tanıyır (`video_yazi.py` `dil`, `dil_p`): `az` keçir; `tr` əminlik 0,85-dən azdırsa az sayılır (Whisper ikisini qarışdırır); rus və başqa dil — nüsxə atılır, həmin filmin növbəti nüsxəsi yoxlanır (`dilHokmu`). Nəticə `state.kd`-də (60 gün) və siyahıda nüsxənin `dil` sahəsindədir.
+- **Keyfiyyət ən az 480p-dir** (`KINO_MIN_H`). Hündürlük ffprobe ilə oxunur, aşağısı atılır.
+- **Sıra:** loqosuz (`loqo: false`), sonra bilinməyən, sonra loqolu; içində yüksək keyfiyyət öndədir (`nusxeler`).
+- **Yad künc loqosu** (VOSTOK TV, «Культура» və s.) mənbə loqosu qaydası ilə örtülür: `ortukluSec` mənbə klipində tapır, montaj silir, son qapı (`video-ortuk.cjs yoxla`) yoxlayır. Örtülə bilmirsə klip getmir.
+- Önizləmədə film seçmək: `xeber` girişinə filmin adı və ya nüsxə (`rutube:<nömrə>`) yazılır.
+
+### Səhnə seçimi
+
+- Saytda film bütövdür, səhnəni özümüz seçirik. Filmin içindən 200 s-lik pəncərə yüklənir (`PENCERE_S`, `-c copy`). Başda 3, sonda 5 dəqiqə titrə görə atlanır.
+- Whisper pəncərənin danışığını yazır. Gemini (yalnız mətn, `sahneSec`) ondan bir bütöv səhnə seçir: dialoq və ya mahnı əvvəlindən sonuna, 30–90 s üstündür, ≤ 176 s. Siyasi, müharibə və qan səhnəsi seçilmir.
+- Sərhəd danışıq hissəsinin kənarındadır: başdan 0,5 s əvvəl, sondan 1 s sonra, qonşu hissəyə girmədən (`sahneSerhed`). Səhnə dəqiq kəsilir (`sahneKes`, yenidən kodlanır).
+- Hər pəncərə bir dəfə yoxlanır (`state.kp`, 400 gün). Eyni səhnə təkrar gəlmir. Filmin pəncərələri bitəndə film siyahıdan düşür.
+- Bir dövrədə Gemini-yə ən çox 3 sorğu gedir (səhnə seçimi + mətn).
 
 ### Film və istinad
 
-- Film caption-dan tanınır (ad və il). Teletamaşa, cizgi filmi və nekroloq film sayılmır.
 - İstinad: `Film: "Ad" (il), rejissor …, Azərbaycanfilm`. Videoda iki sətirdir (film; rejissor və studiya), `VIDEO_MENBE`-dən asılı deyil. Paylaşım mətninin sonunda da yazılır.
-- Rejissor və studiya `video-kino.json` `filmler`-dən gəlir: Wikidata-dan, 312 film. Siyahıda olmayan film işləmə zamanı Wikidata-da axtarılır və `state.kk`-da saxlanılır.
+- Rejissor və studiya `video-kino.json` `filmler`-dən gəlir: Wikidata-dan, 316 film. Siyahıda olmayan film işləmə zamanı Wikidata-da axtarılır və `state.kk`-da saxlanılır.
 - Rejissoru bilinməyən film getmir. Studiyası bilinməyən filmdə studiya yazılmır, uydurulmur.
 
 ### Qapılar
@@ -628,7 +646,7 @@ Business Discovery ölçüsü (iş 47638458339, hər hesabın son 150 mediası):
 - Gemini siyasi, müharibə və ya döyüş səhnəsini rədd edir.
 - Səhnə bütövdür, kəsilmir:
   - uzunluq 20–176 s-dir, 30–90 s üstündür;
-  - danışıq faylın sonunda cümlənin ortasında kəsilirsə klip getmir;
+  - danışıq səhnənin sonunda cümlənin ortasında kəsilirsə klip getmir;
   - Gemini səhnəni yarımçıq sayırsa da getmir.
 - Səs filmin özünündür, Babək oxumur (`video_qrup.py`: `tur == "kino"`). Altyazı azərbaycancadır: Whisper-in hissələrini Gemini düzəldir, rusca danışığı tərcümə edir. Danışığın ≥ 90%-i altyazılı olmalıdır.
 - Mətnə və hər altyazı sətrinə eyni qaydalar tətbiq olunur: qan sözü, xarici mənbə qaydası (qırmızı xətt 2), müxalifət, qumar, media qaydası.
@@ -645,7 +663,7 @@ Business Discovery ölçüsü (iş 47638458339, hər hesabın son 150 mediası):
   - rədd olunan 60 gün (`kx`);
   - eyni film 14 gündə bir dəfə (`kf`).
 
-### Hüquq xəbərdarlığı
+### Platforma xəbərdarlığında avtomatik dayanma
 
 - Nəzarətçi (`paylasim-nezaret.cjs` `kinoPozuntular`) kino postlarını istinad sətrindən tanıyır.
 - Oxuduğu siqnallar:

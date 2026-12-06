@@ -14,18 +14,56 @@ const KAT = K.siyahi();
 const ULDUZ = { ad: "Ulduz", il: 1964, rejissor: ["Ağarza Quliyev"], studiya: "Azərbaycanfilm" };
 const policy = () => false;
 
-test("kino: film name and year come from the fan page caption; TV plays, cartoons and obituaries are not films", () => {
-  assert.deepEqual(K.filmTap("\"İstintaq\"filmi(1979)"), { ad: "İstintaq", il: 1979 });
-  assert.deepEqual(K.filmTap("\"Aygün#filmi(1960)"), { ad: "Aygün", il: 1960 });
-  assert.deepEqual(K.filmTap("\"Od içində\"filmi1978)"), { ad: "Od içində", il: 1978 });
-  assert.deepEqual(K.filmTap("“Ad günü” filmi (1977)"), { ad: "Ad günü", il: 1977 });
-  assert.equal(K.filmTap("\"Qonşu qonşu olsa\"televizya tamaşası(1989)"), null);
-  assert.equal(K.filmTap("Xalq artisti Elmira Şabanova. Allah rəhmət etsin."), null);
+test("kino: sources are film sites with open files only (Rutube, OK.ru, archive.org) — no Instagram, YouTube or other players", () => {
+  assert.ok(KAT.menbeler.length >= 8, "siyahıda film mənbələri var (ölçü, iş 47641999418)");
+  for (const m of KAT.menbeler) for (const z of m.fayllar) assert.ok(["rutube", "ok", "archive"].includes(z.sayt), JSON.stringify(z));
+  assert.deepEqual(Object.keys(K.SAYT).sort(), ["archive", "ok", "rutube"]);
+  const j = JSON.parse(fs.readFileSync(K.FAYL, "utf8"));
+  assert.equal(j.hesablar, undefined, "Instagram kino üçün mənbə deyil (sahib, 2026-12-06)");
+  assert.doesNotMatch(JSON.stringify(j.menbeler), /instagram|youtube|youtu\.be|vk\.com/i);
+  // Səhv nömrə və tanınmayan sayt süzülür; faylı qalmayan film düşür.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kino-s-")), f = path.join(dir, "k.json");
+  fs.writeFileSync(f, JSON.stringify({ menbeler: [{ ad: "A", il: 1960, fayllar: [{ sayt: "youtube", id: "abc" }, { sayt: "rutube", id: "x" }] },
+    { ad: "B", il: 1961, fayllar: [{ sayt: "ok", id: "5810029988" }, { sayt: "instagram", id: "1" }] }] }));
+  try { assert.deepEqual(K.siyahi(f).menbeler, [{ ad: "B", il: 1961, fayllar: [{ sayt: "ok", id: "5810029988" }] }]); }
+  finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+// Saxta fetch: ünvan → mətn.
+const fetchOf = map => async u => { const k = Object.keys(map).find(x => u.startsWith(x)); return k ? { ok: true, status: 200, text: async () => map[k] } : { ok: false, status: 404, text: async () => "" }; };
+const MASTER = "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=5000000,RESOLUTION=1920x1080\nhttps://river.rutube.ru/1080.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720\nhttps://river.rutube.ru/720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nhttps://river.rutube.ru/360.m3u8\n";
+
+test("kino: the site gives the file itself — Rutube API m3u8 (≤ 720p variant), OK.ru player data-options HLS, archive.org direct mp4", async () => {
+  const f = fetchOf({
+    "https://rutube.ru/api/play/options/653526bc17971d6d199770665ff45a73/": JSON.stringify({ video_balancer: { m3u8: "https://bl.rutube.ru/route/653526bc.m3u8?guids=1&sign=s&expire=9" } }),
+    "https://bl.rutube.ru/route/653526bc.m3u8": MASTER,
+    "https://ok.ru/videoembed/5810029988": `<div data-options="${JSON.stringify({ flashvars: { metadata: JSON.stringify({ hlsManifestUrl: "https://vd403.okcdn.ru/video.m3u8?cmd=videoPlayerCdn&expires=1&sig=a" }) } }).replace(/"/g, "&quot;").replace(/&(?!quot;)/g, "&amp;")}"></div>`,
+  });
+  assert.deepEqual(await K.SAYT.rutube.fayl("653526bc17971d6d199770665ff45a73", f), { url: "https://river.rutube.ru/720.m3u8", referer: "https://rutube.ru/" });
+  assert.deepEqual(await K.SAYT.ok.fayl("5810029988", f), { url: "https://vd403.okcdn.ru/video.m3u8?cmd=videoPlayerCdn&expires=1&sig=a", referer: "https://ok.ru/" });
+  assert.deepEqual(await K.SAYT.archive.fayl("arshin-takes-a-wife-1945-azerbaijani/Arshin Takes a Wife (1945) PAL DVD.mp4"),
+    { url: "https://archive.org/download/arshin-takes-a-wife-1945-azerbaijani/Arshin%20Takes%20a%20Wife%20(1945)%20PAL%20DVD.mp4", referer: "https://archive.org/" });
+  // Fayl verməyən (silinib, gizli, giriş istəyir) — xəta; heç nə sındırılmır.
+  await assert.rejects(K.SAYT.rutube.fayl("00000000000000000000000000000000", fetchOf({ "https://rutube.ru/api/play/options/": JSON.stringify({ detail: "private" }) })), /Rutube faylı vermədi/);
+  await assert.rejects(K.SAYT.ok.fayl("123456", fetchOf({ "https://ok.ru/videoembed/": "<html>Войти</html>" })), /OK.ru pleyeri faylı vermədi/);
+  assert.equal(K.SAYT.rutube.sehife("653526bc17971d6d199770665ff45a73"), "https://rutube.ru/video/653526bc17971d6d199770665ff45a73/");
+  assert.equal(await K.hlsSec("https://bl.rutube.ru/route/x.m3u8", fetchOf({ "https://bl.rutube.ru/route/x.m3u8": "#EXTM3U\n#EXTINF:10,\nseg1.ts\n" })), "https://bl.rutube.ru/route/x.m3u8", "variant yoxdur — ünvan özü");
+});
+
+test("kino: the scene window — credits skipped, each window once, order mixed by day; a film with all windows used drops out", () => {
+  const p = K.pencereSec("ulduz|1964", 4500, [], NOW);
+  assert.ok(p.bas >= K.BAS_ATLA && p.bas + K.PENCERE_S <= 4500 - K.SON_ATLA, JSON.stringify(p));
+  assert.equal(p.n, Math.floor((4500 - K.BAS_ATLA - K.SON_ATLA) / K.PENCERE_S));
+  assert.deepEqual(K.pencereSec("ulduz|1964", 4500, [], NOW), p, "eyni gün — eyni pəncərə (saat dondurulub)");
+  assert.notEqual(K.pencereSec("ulduz|1964", 4500, [p.i], NOW).i, p.i, "yoxlanmış pəncərə bir də götürülmür");
+  assert.equal(K.pencereSec("ulduz|1964", 4500, [...Array(p.n).keys()], NOW), null);
+  assert.equal(K.pencereSec("ulduz|1964", 600, [], NOW), null, "qısa fayl (titrsiz pəncərə yoxdur)");
 });
 
 test("kino: the catalog (Wikidata) gives the credit — film, year, director, studio; unknown studio is not invented", () => {
-  assert.ok(KAT.hesablar.some(h => h.hesab === "millikinolarimiz"), "əsas mənbə siyahıdadır (ölçü, iş 47638458339)");
   assert.ok(KAT.filmler.length >= 200);
+  for (const m of KAT.menbeler.filter(m => ["Qayınana", "O olmasın, bu olsun", "Romeo mənim qonşumdur"].includes(m.ad))) assert.ok(K.kataloqdan(KAT, m), `${m.ad}: istinad kataloqdadır`);
+  assert.equal(K.kredit(K.kataloqdan(KAT, { ad: "Arşın mal alan", il: 1945 })), "Film: \"Arşın mal alan\" (1945), rejissorlar Rza Təhmasib və Nikolay Leşşenko, Azərbaycanfilm");
   for (const f of KAT.filmler) assert.ok(f.ad && f.il > 1900 && f.rejissor.length, JSON.stringify(f));
   assert.equal(K.kredit(K.kataloqdan(KAT, { ad: "Ulduz", il: 1964 })), "Film: \"Ulduz\" (1964), rejissor Ağarza Quliyev, Azərbaycanfilm");
   assert.equal(K.kredit({ ad: "Bəxt üzüyü", il: 1991, rejissor: ["Ramiz Əzizbəyli"] }), "Film: \"Bəxt üzüyü\" (1991), rejissor Ramiz Əzizbəyli");
@@ -41,15 +79,16 @@ test("kino: banned films (war, politics, blood) and war/propaganda genres never 
   assert.ok(KAT.yumor.has(K.normal("Bizim Cəbiş müəllim")), "«Bizim Cəbiş müəllim» — yalnız yumor");
 });
 
-test("kino: the same film at most once in 14 days; a clip that went or was rejected is not taken again", () => {
-  const c = { id: "k1", video: "https://x/v.mp4", film: { ad: "Ulduz", il: 1964 }, m: { hesab: "millikinolarimiz" } };
-  const o = K.options({ KINO_VIDEO: "1" });
-  assert.equal(K.suz(c, KAT, {}, NOW, o), "");
-  assert.match(K.suz(c, KAT, { kf: { [K.filmAcar(c.film)]: SEC - 13 * 86400 } }, NOW, o), /13 gün əvvəl gedib \(14 gündə bir\)/);
-  assert.equal(K.suz(c, KAT, { kf: { [K.filmAcar(c.film)]: SEC - 15 * 86400 } }, NOW, o), "");
-  assert.equal(K.suz(c, KAT, { kv: { k1: SEC - 300 * 86400 } }, NOW, o), "işlənib");
-  assert.equal(K.suz(c, KAT, { kx: { k1: SEC - 86400 } }, NOW, o), "işlənib");
-  assert.match(K.suz({ ...c, film: { ad: "Yeddi oğul istərəm", il: 1970 } }, KAT, {}, NOW, o), /qadağandır/);
+test("kino: the same film at most once in 14 days; a banned film or one with every window used is not a candidate", () => {
+  const kat = { ...KAT, menbeler: [{ ad: "Ulduz", il: 1964, fayllar: [{ sayt: "ok", id: "123456" }] }, { ad: "Yeddi oğul istərəm", il: 1970, fayllar: [{ sayt: "ok", id: "654321" }] }] };
+  const o = K.options({ KINO_VIDEO: "1" }), ad = st => K.namizedler({ kat, state: st, now: NOW, o }).map(c => c.film.ad);
+  assert.deepEqual(ad({}), ["Ulduz"], "siyasi film siyahıda olsa da namizəd deyil");
+  assert.deepEqual(ad({ kf: { "ulduz|1964": SEC - 13 * 86400 } }), [], "13 gün əvvəl gedib (14 gündə bir)");
+  assert.deepEqual(ad({ kf: { "ulduz|1964": SEC - 15 * 86400 } }), ["Ulduz"]);
+  assert.deepEqual(ad({ kp: { "ulduz|1964": { p: [1, 2], bitdi: SEC } } }), [], "bütün pəncərələr işlənib");
+  // Sıra: ən çoxdan getməyən öndədir.
+  const iki = { ...KAT, menbeler: [{ ad: "Ulduz", il: 1964, fayllar: [{ sayt: "ok", id: "123456" }] }, { ad: "Sehrli xalat", il: 1964, fayllar: [{ sayt: "ok", id: "223456" }] }] };
+  assert.deepEqual(K.namizedler({ kat: iki, state: { kf: { "ulduz|1964": SEC - 20 * 86400 } }, now: NOW, o }).map(c => c.film.ad), ["Sehrli xalat", "Ulduz"]);
   // Gedən klip: kv və filmin vaxtı (kf) yazılır.
   const st = {};
   K.yazGeden(st, { id: "k1", film: { ad: "Ulduz", il: 1964 } }, SEC);
@@ -76,6 +115,24 @@ test("kino: paylas does not post a kino video while live posting is closed — e
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
+test("kino: Gemini picks one whole scene from the window; bounds sit on speech edges; war, politics or no scene — rejected", async () => {
+  const W = [{ b: 2, s: 6, m: "Ay Məşədi, haradasan?" }, { b: 8, s: 20, m: "Burdayam, gəlirəm." }, { b: 22, s: 50, m: "Bu gün bazara gedəcəyik." },
+    { b: 55, s: 70, m: "Yaxşı, gedək." }, { b: 75, s: 190, m: "Sonra görüşərik" }];
+  // Sərhəd: başdan 0,5 s əvvəl (əvvəlki hissəyə girmir), sondan 1 s sonra (sonrakına girmir).
+  assert.deepEqual(K.sahneSerhed(W, 2, 4, 200), { b: 7.5, s: 71 });
+  assert.deepEqual(K.sahneSerhed(W, 1, 2, 200), { yox: "səhnə 19.5 s (20–176 s olmalıdır)" });
+  assert.deepEqual(K.sahneSerhed(W, 4, 5, 200), { b: 54.5, s: 191 });
+  assert.deepEqual(K.sahneSerhed([{ b: 0, s: 5, m: "a." }, { b: 6, s: 190, m: "b." }], 1, 2, 200), { yox: "səhnə 191 s (20–176 s olmalıdır)" }, "3 dəqiqədən uzun — getmir");
+  assert.match(K.sahneSerhed(W, 3, 9, 200).yox, /hissə nömrəsi səhvdir/);
+  assert.match(K.sahneSerhed([{ b: 10, s: 45, m: "a" }, { b: 50, s: 199.9, m: "Mən deyirəm ki" }], 2, 2, 200).yox, /cümlənin ortasında/);
+  const g = j => async () => JSON.stringify(j), o = j => ({ env: { GEMINI_API_KEY: "x" }, log: () => {}, gemini: g(j) });
+  const s = await K.sahneSec(ULDUZ, W, 1380, 200, o({ var: true, bas: 2, son: 4, sebeb: "bazar söhbəti, yumor" }));
+  assert.deepEqual([s.b, s.s, s.bas, s.son], [7.5, 71, 2, 4]);
+  assert.match((await K.sahneSec(ULDUZ, W, 1380, 200, o({ var: false, sebeb: "döyüş səhnəsi" }))).yox, /uyğun səhnə yoxdur \(döyüş səhnəsi\)/);
+  assert.match((await K.sahneSec(ULDUZ, W.slice(0, 1), 1380, 200, o({ var: true }))).yox, /danışıq və ya mahnı azdır/);
+  assert.match((await K.sahneSec(ULDUZ, W, 1380, 200, { env: {}, log: () => {} })).gec, /GEMINI_API_KEY/);
+});
+
 test("kino: the scene is whole — speech cut mid-sentence at the file's end is rejected; ≤ 3 minutes", () => {
   const seg = [{ b: 0.5, s: 4, m: "Salam, Məşədi." }, { b: 5, s: 41.9, m: "Mən sənə deyirəm ki" }];
   assert.match(K.sonKesik(seg, 42), /cümlənin ortasında kəsilir/);
@@ -91,7 +148,7 @@ const cavab = (j = {}) => async () => JSON.stringify({ uygun: true, siyasi: fals
   basliq: "«Ulduz» filmindən kolxoz sədrinin gülməli söhbəti", text: "Kolxoz sədri qonaqlarla zarafatlaşır. Səhnə 1964-cü il filmindəndir.",
   altyazi: [{ n: 1, az: "Salam, ay qonaqlar!" }, { n: 2, az: "Buyurun, çay için." }], etiket: ["kino"], qan: false, cilpaq: false, usaq: false, usaq_zorakiliq: false, yayim: true, ...j });
 const SEG = [{ b: 0.5, s: 3, m: "salam ay qonaqlar" }, { b: 4, s: 8, m: "buyurun çay için" }];
-const C = { id: "k1", metn: "\"Ulduz\"filmi(1964)", m: { hesab: "millikinolarimiz" } };
+const C = { metn: "filmin 24-cü dəqiqəsi; seçimin səbəbi: qonaq söhbəti" };
 const yaz = (j, o = {}) => K.metnYaz(C, ULDUZ, o.seg || SEG, [Buffer.from("jpg")], { env: { GEMINI_API_KEY: "x" }, policy, log: () => {}, kat: KAT, gemini: cavab(j) });
 
 test("kino: a clean scene → title, text, Azerbaijani subtitles timed to the speech; the film-frame rule (yayim) does not apply", async () => {
@@ -119,23 +176,55 @@ test("kino: blood word, political or war scene, blood frame, half scene, missing
     "qırmızı xətt 2: xarici mənbə qaydası");
 });
 
-test("kino: hazirla — Business Discovery file, whole scene, original sound with subtitles, credit in the text and the video", async () => {
+test("kino: copies — Azerbaijani sound only (a Russian dub is rejected and remembered), ≥ 480p, clean high-quality copy first", () => {
+  assert.deepEqual(K.dilHokmu({ audio: true, dil: "az", dil_p: 0.93, soz: 40 }), { dil: "az", p: 0.93 });
+  assert.deepEqual(K.dilHokmu({ audio: true, dil: "tr", dil_p: 0.6, soz: 40 }), { dil: "az", p: 0.6 }, "Whisper az ilə tr-ni qarışdırır");
+  assert.match(K.dilHokmu({ audio: true, dil: "ru", dil_p: 0.97, soz: 40 }).yox, /rusca/);
+  assert.match(K.dilHokmu({ audio: true, dil: "tr", dil_p: 0.95, soz: 40 }).yox, /tr/, "əminliklə türkcə — dublyaj");
+  assert.deepEqual(K.dilHokmu({ audio: true, dil: "ru", dil_p: 0.4, soz: 0, hisseler: [] }), {}, "danışıq yoxdur — hökm yoxdur");
+  const F = [{ sayt: "ok", id: "111111", h: 360 }, { sayt: "rutube", id: "a".repeat(32), loqo: true, h: 1080 }, { sayt: "rutube", id: "b".repeat(32), loqo: false, h: 720 },
+    { sayt: "ok", id: "222222", dil: "ru" }, { sayt: "ok", id: "333333" }];
+  assert.deepEqual(K.nusxeler(F, {}).map(z => z.id), ["b".repeat(32), "333333", "a".repeat(32)], "loqosuz öndə, < 480p və rusca atılır");
+  assert.deepEqual(K.nusxeler(F, { "ok:333333": { dil: "ru", t: SEC } }).map(z => z.id), ["b".repeat(32), "a".repeat(32)], "işləmədə rusca tapılan nüsxə yadda qalır");
+  assert.deepEqual(K.nusxeler(F, {}, K.options({ KINO_MIN_H: "300" })).map(z => z.id), ["b".repeat(32), "111111", "333333", "a".repeat(32)], "hədd dəyişəndə 360p qayıdır, keyfiyyəti bilinəndən sonra bilinməyən");
+});
+
+test("kino: hazirla — film site file (next copy when one fails or is dubbed in Russian), window, Gemini scene, exact cut, original sound with subtitles, credit", async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kino-"));
   try {
-    const media = [
-      { id: "1", caption: "Allah rəhmət etsin.", media_type: "VIDEO", media_url: "https://cdn/1.mp4", permalink: "https://www.instagram.com/reel/A/", timestamp: "2026-12-01T10:00:00+0000", view_count: 9000 },
-      { id: "2", caption: "\"Yeddi oğul istərəm\"filmi(1970)", media_type: "VIDEO", media_url: "https://cdn/2.mp4", permalink: "https://www.instagram.com/reel/B/", timestamp: "2026-12-01T10:00:00+0000", view_count: 8000 },
-      { id: "3", caption: "\"Ulduz\"filmi(1964)", media_type: "VIDEO", media_url: "https://cdn/3.mp4", permalink: "https://www.instagram.com/reel/C/", timestamp: "2026-12-02T10:00:00+0000", view_count: 3000 },
-    ];
-    const state = {}, log = [];
-    const x = await K.hazirla({ now: NOW, state, env: { FB_PAGE_TOKEN: "t", GEMINI_API_KEY: "g" }, policy, dir, log: s => log.push(s), zorla: true, deps: {
-      siyahi: () => ({ ...KAT, hesablar: [{ hesab: "millikinolarimiz" }] }), igHesab: async () => "ig", igMedia: async () => ({ media, after: "" }),
-      indir: async (u, f) => { fs.writeFileSync(f, "mp4"); return ""; }, olc: () => ({ dur: 42 }), yaz: () => ({ audio: true, hisseler: SEG.map(h => ({ ...h, m: h.m + "." })) }),
-      kadrlar: () => [Buffer.from("j")], metnYaz: (c, film, seg, jpg, o) => K.metnYaz(c, film, seg, jpg, { ...o, gemini: cavab() }) } });
+    const kat = { ...KAT, menbeler: [{ ad: "Yeddi oğul istərəm", il: 1970, fayllar: [{ sayt: "ok", id: "999999" }] },
+      { ad: "Ulduz", il: 1964, fayllar: [{ sayt: "rutube", id: "0".repeat(32) }, { sayt: "ok", id: "444444" }, { sayt: "ok", id: "555555" }, { sayt: "ok", id: "5810029988" }] }] };
+    // Pəncərənin danışığı (vaxt pəncərənin başından); Gemini 2–3-cü hissəni seçir: 7,5–41 s.
+    const W = [{ b: 1, s: 6, m: "salam ay qonaqlar." }, { b: 8, s: 20, m: "buyurun çay için." }, { b: 22, s: 40, m: "sağ olun." }, { b: 45, s: 60, m: "gedək." }];
+    const state = {}, log = [], kes = [], yuk = [];
+    let son = "";
+    const x = await K.hazirla({ now: NOW, state, env: { GEMINI_API_KEY: "g" }, policy, dir, log: s => log.push(s), zorla: true, deps: {
+      siyahi: () => kat,
+      fayl: async z => { if (z.sayt === "rutube") throw new Error("Rutube faylı vermədi"); son = z.id; return { url: `https://vd403.okcdn.ru/${z.id}.m3u8?sig=a`, referer: "https://ok.ru/" }; },
+      // 444444 — 360p; 555555 — rusca dublyaj; 5810029988 — azərbaycanca, 480p.
+      uzunluq: u => ({ dur: 4500, h: u.includes("444444") ? 360 : 480 }), parcaYukle: (u, r, bas, s, f) => { yuk.push([u, bas, s]); fs.writeFileSync(f, "mkv"); return ""; },
+      olc: f => ({ dur: f.endsWith(".mkv") ? 200 : 33.5 }), yaz: () => ({ audio: true, dil: son === "555555" ? "ru" : "az", dil_p: 0.95, soz: 30, hisseler: W }),
+      sahneSec: (film, seg, bas, dur, o) => K.sahneSec(film, seg, bas, dur, { ...o, gemini: async () => JSON.stringify({ var: true, bas: 2, son: 3, sebeb: "çay süfrəsi" }) }),
+      sahneKes: (p, b, s, f) => { kes.push([b, s]); fs.writeFileSync(f, "mp4"); return ""; },
+      kadrlar: () => [Buffer.from("j")],
+      metnYaz: (c, film, seg, jpg, o) => { assert.deepEqual(seg.map(h => [h.b, h.s]), [[0.5, 12.5], [14.5, 32.5]], "səhnənin hissələri səhnənin başından"); return K.metnYaz(c, film, seg, jpg, { ...o, gemini: cavab() }); } } });
     assert.ok(x, log.join("\n"));
+    assert.match(log.join("\n"), /rutube\/0{32} — fayl ünvanı alınmadı/);
+    assert.match(log.join("\n"), /ok\/444444 — keyfiyyət 360p \(ən az 480p\), nüsxə atılır/);
+    assert.match(log.join("\n"), /ok\/555555 — səs rusca \(0\.95\), nüsxə atılır; başqa nüsxə axtarılır/);
+    assert.deepEqual(state.kd["ok:555555"], { h: 480, dil: "ru", p: 0.95, t: SEC }, "nüsxənin dil yoxlaması yadda qalır");
+    assert.equal(state.kd["ok:444444"].h, 360);
+    assert.equal(yuk.length, 2, "rusca nüsxənin pəncərəsi yükləndi, dil yoxlandı, sonra azərbaycanca nüsxə");
+    assert.match(yuk[1][0], /5810029988/);
+    assert.equal(yuk[0][2], K.PENCERE_S);
+    assert.ok(yuk[0][1] >= K.BAS_ATLA, "titr atlanır");
+    assert.deepEqual(kes, [[7.5, 41]], "səhnə danışığın kənarında, dəqiq kəsilir");
     assert.equal(x.tur, "kino");
     assert.equal(x.kind, "kino");
-    assert.equal(x.sourceUrl, "https://www.instagram.com/reel/C/");
+    assert.equal(x.sourceUrl, "https://ok.ru/video/5810029988");
+    assert.equal(x.esli.sayt, "ok");
+    assert.equal(x.klip_boyu, 33.5);
+    assert.ok(state.kp["ulduz|1964"].p.length === 1, "pəncərə yadda qalır — təkrar gəlmir");
     assert.equal(x.film_kredit, "Film: \"Ulduz\" (1964), rejissor Ağarza Quliyev, Azərbaycanfilm");
     assert.ok(x.text.endsWith(`\n\n${x.film_kredit}`), "istinad paylaşım mətnindədir (FB, IG, YouTube, TikTok)");
     assert.equal(x.ses, false, "Babək oxumur");
@@ -143,15 +232,15 @@ test("kino: hazirla — Business Discovery file, whole scene, original sound wit
     assert.equal(x.tam, undefined, "sahibin seçimi deyil: YouTube-a yalnız ≤ 60 s");
     assert.equal(x.sahib, undefined);
     assert.equal(x.tercume.seqmentler.length, 2);
-    assert.equal(x.menbeVideo.url, "https://cdn/3.mp4", "fayl yalnız Business Discovery media_url-dan");
+    assert.equal(x.menbeVideo.url, "https://ok.ru/video/5810029988", "mənbə — saytın səhifəsi (imzalı fayl ünvanı yox)");
     // Montaj: istinad videoda iki sətir (film; rejissor və studiya), VIDEO_MENBE-dən asılı deyil; video.json-da növ.
     const p = VX.prepare(x, { footage: true, menbe: false });
     assert.equal(p.menbe, true);
     assert.deepEqual(p.film.lines, ["Film: \"Ulduz\" (1964)", "rejissor Ağarza Quliyev, Azərbaycanfilm"]);
     assert.deepEqual(VX.storyFields(x).kind, "kino");
     assert.equal(VX.storyFields(x).sahib, undefined);
-    // Siyasi film klipi və film olmayan paylaşım namizəd deyil.
-    assert.match(log.join("\n"), /@millikinolarimiz — 3 video, 2-i film klipi, 1 namizəd/);
+    // Siyasi film namizəd deyil — onun faylı heç soruşulmur.
+    assert.doesNotMatch(log.join("\n"), /999999|Yeddi oğul/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 

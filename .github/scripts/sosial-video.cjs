@@ -287,8 +287,9 @@ function readState(file, now) {
     // arxiv kursoru, hs: hesab → son videosunun vaxtı (eyni hesab dalbadal getmir), hu: Graph API istifadəsinin son ölçüsü,
     // ho: hesab → { n, t } — klipi dalbadal yad örtükdən rədd olunan hesab (VHS.ortukReddi; paylaşılanda sıfırlanır).
     // Kino videosu (video-kino.cjs): gedən klip 400 gün (kv), rədd olunan 60 gün (kx), film → son vaxt 30 gün (kf; 14 günlük qayda),
-    // kc: hesabın arxiv kursoru, kk: Wikidata-nın film yaddaşı (30 gün; tapılmayan 3 gün).
-    kv: uzun(s.kv, 400), kx: uzun(s.kx, 60), kf: uzun(s.kf, 30), kc: s.kc && typeof s.kc === "object" && !Array.isArray(s.kc) ? s.kc : {},
+    // kd: nüsxənin dili və keyfiyyəti (60 gün; rusca dublyaj, < 480p atılır), kp: filmin yoxlanmış pəncərələri (400 gün; eyni səhnə təkrar gəlmir), kk: Wikidata-nın film yaddaşı (30 gün; tapılmayan 3 gün).
+    kv: uzun(s.kv, 400), kx: uzun(s.kx, 60), kf: uzun(s.kf, 30), kd: Object.fromEntries(Object.entries(s.kd && typeof s.kd === "object" && !Array.isArray(s.kd) ? s.kd : {}).filter(([, o]) => o && sec - Number(o.t) < 60 * 86400)),
+    kp: Object.fromEntries(Object.entries(s.kp && typeof s.kp === "object" && !Array.isArray(s.kp) ? s.kp : {}).filter(([, o]) => o && Array.isArray(o.p) && sec - Number(o.t || o.bitdi || 0) < 400 * 86400)),
     kk: Object.fromEntries(Object.entries(s.kk && typeof s.kk === "object" ? s.kk : {}).filter(([, o]) => o && sec - Number(o.t) < 30 * 86400)),
     hv: uzun(s.hv, 400), hx: uzun(s.hx, 60), hs: keep(s.hs), hm: s.hm && typeof s.hm === "object" && !Array.isArray(s.hm) ? Object.fromEntries(Object.entries(s.hm).filter(([, o]) => o && sec - Number(o.t) < 8 * 86400)) : {}, ho: s.ho && typeof s.ho === "object" && !Array.isArray(s.ho) ? Object.fromEntries(Object.entries(s.ho).filter(([, o]) => o && sec - Number(o.t) < KEEP_S)) : {}, hc: s.hc && typeof s.hc === "object" && !Array.isArray(s.hc) ? s.hc : {}, ...(s.hu && typeof s.hu === "object" ? { hu: s.hu } : {}),
     sx: Object.fromEntries(Object.entries(s.sx && typeof s.sx === "object" ? s.sx : {}).filter(([, o]) => o && sec - Number(o.t) < 21 * 86400)),
@@ -1384,9 +1385,9 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     log(`video: ${trk?.redd || usq ? "namizəd" : "klip"} götürülmür (${redd}) — ${x.title}; növbəti namizəd`);
     const skip = { ...(args.state.skip || {}) };   // bu cəhddə ötürülən namizədlər yadda qalsın (bir də yoxlanmasın)
     const hx = { ...(args.state.hx || {}) };       // hesab videosunun rədləri (video-hesab.cjs, 60 gün): geri qaytarmada itməsin
-    const kx = { ...(args.state.kx || {}), ...(x.tur === "kino" ? { [x.id]: Math.floor(args.now / 1000) } : {}) }, kk = { ...(args.state.kk || {}) }, kc = { ...(args.state.kc || {}) };   // kino (video-kino.cjs)
+    const kx = { ...(args.state.kx || {}), ...(x.tur === "kino" ? { [x.id]: Math.floor(args.now / 1000) } : {}) }, kk = { ...(args.state.kk || {}) }, kp = { ...(args.state.kp || {}) }, kd = { ...(args.state.kd || {}) };   // kino (video-kino.cjs)
     for (const k of Object.keys(args.state)) delete args.state[k];
-    Object.assign(args.state, snap, { skip: { ...(snap.skip || {}), ...skip, [x.id]: Math.floor(args.now / 1000) }, hx: { ...(snap.hx || {}), ...hx }, kx: { ...(snap.kx || {}), ...kx }, kk: { ...(snap.kk || {}), ...kk }, kc: { ...(snap.kc || {}), ...kc } });
+    Object.assign(args.state, snap, { skip: { ...(snap.skip || {}), ...skip, [x.id]: Math.floor(args.now / 1000) }, hx: { ...(snap.hx || {}), ...hx }, kx: { ...(snap.kx || {}), ...kx }, kk: { ...(snap.kk || {}), ...kk }, kp: { ...(snap.kp || {}), ...kp }, kd: { ...(snap.kd || {}), ...kd } });
     if (x.tur === "hesab") VHS.ortukReddi(args.state, x, args.now);
     // Sahibin növbəsi: səbəb jurnala, Türkiyə payı cəhd sayılmır (sabah).
     if (x.sahib && env.VIDEO_PAYLAS !== "0") sahibXeta(args.state, x.sahib, redd, args.now, log, { tr: Boolean(trk?.redd) && !trk.sira, sira: Boolean(trk?.sira) });
@@ -1830,7 +1831,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   const bir = async net => {
     try {
       if (tc && state?.[net.name]?.[x.id]) { log(`${net.name}: təkrar cəhd lazım deyil — video artıq paylaşılıb (vəziyyət)`); return null; }
-      // Kino: hüquq xəbərdarlığından sonra həmin platformada dayanır (nəzarətçinin «kino» bloku, video-blok.cjs) və ya KINO_<ŞƏBƏKƏ>=0.
+      // Kino: platforma xəbərdarlığından sonra həmin platformada dayanır (nəzarətçinin «kino» bloku, video-blok.cjs) və ya KINO_<ŞƏBƏKƏ>=0.
       if (x.tur === "kino") { const k = VB.kinoBlok(dyP, net.name, now) || (env[`KINO_${net.name.toUpperCase()}`] === "0" ? `KINO_${net.name.toUpperCase()}=0` : ""); if (k) { log(`${net.name}: kino videosu bu şəbəkədə dayandırılıb (${k})`); return null; } }
       if (x.tur === "hesab" && VHS.sebekeSondu(net.name, env)) { log(`${net.name}: hesab videosu bu şəbəkədə söndürülüb (HESAB_${net.name.toUpperCase()}=0)`); return null; }
       if (net.name === "facebook") { const n = fbNovbe(state, now, x, env); if (n) { log(`facebook: video ötürülür (${n})`); res.novbe = n; return null; } }

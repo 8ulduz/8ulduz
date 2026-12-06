@@ -1,16 +1,19 @@
 // Köhnə Azərbaycan kinosu (sahib, 2026-12-06: «keçmiş Azərbaycan kinolarından maraqlı kadrlar olan gündə 1-2 klip hazırlanıb verilsin.
 // daima»; koordinatorun şərtləri, mərhələ 2). Siyahı: .github/video-kino.json.
 //
-// Mənbə (ölçü, iş 47638458339 — Business Discovery, hər hesabın son 150 mediası):
-//   - @millikinolarimiz: 150 videonun 88-i film klipi (66 film), caption sabitdir: «"İstintaq"filmi(1979)»; kadrda yad loqo görünmədi;
-//   - @azerbaijanfilmstudio (ehtiyat): öz montajları çoxdur, film klipi azdır — yalnız caption-da film adı və ili olan;
-//   - fayl yalnız rəsmi yolla: Business Discovery media_url. YouTube, Instagram pleyeri, VK/OK və qorumalı pleyerlər yoxdur.
+// Mənbə (sahib və koordinator, 2026-12-06: film saytları; Instagram kino üçün mənbə deyil, X-də uyğun hesab tapılmadı): filmi öz
+// serverində saxlayan saytlar — Rutube (açarsız API imzalı m3u8 verir, 1080p-dək), OK.ru (pleyerin data-options-u, HLS, 360–480p;
+// kino-ussr.ru kataloqundan), archive.org (birbaşa mp4). Ölçü: iş 47641999418 (Actions-dan ilk 30 s yükləndi). Fayl yalnız açıq gəlir —
+// DRM, giriş, CAPTCHA yoxdur, imza/token hesablanmır; YouTube və Instagram pleyeri yoxdur. Siyahı: video-kino.json menbeler (film → fayllar).
 // Hər klip:
-//   - filmi tanınır: caption-dan ad və il, sonra kataloq (video-kino.json filmler — Wikidata-dan) və ya Wikidata (bir dəfə, state.kk-da
-//     saxlanır). Rejissoru bilinməyən film getmir: istinad «Film: "…" (il), rejissor …, Azərbaycanfilm» səhv ola bilməz;
+//   - film bütövdür, səhnəni özümüz seçirik: filmin içindən PENCERE_S (200 s) pəncərə yüklənir (titrlər atlanır), Whisper danışığı yazır,
+//     Gemini ondan bir bütöv səhnə seçir (sahneSec: dialoq/mahnı əvvəlindən sonuna), səhnə danışıq sərhədində kəsilir (sahneKes);
+//     hər pəncərə bir dəfə (state.kp) — eyni səhnə təkrar gəlmir;
+//   - filmi tanınır: kataloq (video-kino.json filmler — Wikidata-dan) və ya Wikidata (bir dəfə, state.kk-da saxlanır). Rejissoru
+//     bilinməyən film getmir: istinad «Film: "…" (il), rejissor …, Azərbaycanfilm» səhv ola bilməz;
 //   - qadağan filmlər (siyasi, müharibə, qan — «Yeddi oğul istərəm», «Qanlı zəmi» …) və janrı müharibə/təbliğat olan film getmir;
 //     «yalniz_yumor» siyahısındakı filmdən («Bizim Cəbiş müəllim») yalnız yumorlu səhnə;
-//   - səhnə bütövdür: KINO_MIN_S–MAX_S (≤ 3 dəqiqə), 30–90 s üstündür; danışıq faylın sonunda cümlənin ortasında kəsilirsə və ya Gemini
+//   - səhnə bütövdür: MIN_S–MAX_S (≤ 3 dəqiqə), 30–90 s üstündür; danışıq səhnənin sonunda cümlənin ortasında kəsilirsə və ya Gemini
 //     səhnəni yarımçıq sayırsa klip getmir (klip kəsilmir — video-xeber.cjs bütöv göstərir);
 //   - Babək oxumur: filmin öz səsi, altyazı azərbaycanca (Whisper-in hissələri → Gemini düzəldir; rusca danışıq tərcümə olunur);
 //     danışığın ən azı 90%-i altyazılı olmalıdır;
@@ -47,7 +50,7 @@ const FILM_GUN = 14, CEHD = 3, GEMINI_CEHD = 2, VAXT_S = 240, KK_GUN = 30, KK_YO
 const SEBEKE = ["facebook", "instagram", "tiktok", "youtube"];
 
 function options(env = process.env) {
-  return { on: env.KINO_VIDEO === "1", perDay: num(env.KINO_GUNDE, 2), gapMin: num(env.KINO_ARA_MIN, 360), filmGun: num(env.KINO_FILM_GUN, FILM_GUN) };
+  return { on: env.KINO_VIDEO === "1", perDay: num(env.KINO_GUNDE, 2), gapMin: num(env.KINO_ARA_MIN, 360), filmGun: num(env.KINO_FILM_GUN, FILM_GUN), minH: num(env.KINO_MIN_H, 480) };
 }
 // Vaxtıdırmı (avtomatik seçim): boş sətir — bəli; yoxsa səbəb.
 function due(state, now, o = options()) {
@@ -63,22 +66,15 @@ function due(state, now, o = options()) {
 // --- Film adı və kataloq ----------------------------------------------------------------------------------------------------------
 // Adın açarı: kiçik hərf, «(film, 1979)» və durğu işarələri atılır.
 const normal = s => String(s || "").toLocaleLowerCase("az").replace(/\((?:film|kinofilm)[^)]*\)/gu, " ").replace(/[^\p{L}\p{N} ]/gu, " ").replace(/\s+/g, " ").trim();
-// Caption-dan film: «"İstintaq"filmi(1979)», «"Aygün#filmi(1960)», «“Ad günü” filmi (1977)». Teletamaşa, cizgi filmi — yox.
-const FILM_RE = /["“«#]\s*([^"”»#\n]{2,60}?)\s*["”»#]?\s*(?:bədii\s+)?(film(?:i)?|kinofilm(?:i)?)\s*\(?\s*((?:19|20)\d{2})\s*\)?/iu;
-function filmTap(caption) {
-  const s = String(caption || "");
-  if (/teletamaşa|televiziya tamaşa|televizya tamaşa|cizgi film|sənədli film/iu.test(s)) return null;
-  const m = s.match(FILM_RE);
-  if (!m) return null;
-  const ad = clean(m[1]).replace(/[\s.,:;!-]+$/u, "");
-  return ad && /\p{L}/u.test(ad) ? { ad, il: Number(m[3]) } : null;
-}
-// Siyahı: { hesablar: [{ hesab, ad? }], filmler: [{ ad, il, rejissor: [..], studiya, janr: [..], q }], qadagan: [ad], yalniz_yumor: [ad] }.
+// Siyahı: { menbeler: [{ ad, il, fayllar: [{ sayt: rutube|ok|archive, id }] }], filmler: [{ ad, il, rejissor: [..], studiya, janr: [..], q }],
+// qadagan: [ad], yalniz_yumor: [ad] }. Fayl sətri yalnız tanınan saytın düzgün nömrəsi ilə; faylı qalmayan film düşür.
 function siyahi(file = FAYL) {
   let j = {};
   try { j = JSON.parse(fs.readFileSync(file, "utf8")); } catch {}
   const arr = v => (Array.isArray(v) ? v : []);
-  return { hesablar: arr(j.hesablar).filter(h => /^[\w.]{2,40}$/.test(String(h?.hesab || "")) && h.aktiv !== false),
+  return { menbeler: arr(j.menbeler).filter(m => m?.ad && Number(m.il) > 1900 && m.aktiv !== false)
+      .map(m => ({ ad: String(m.ad), il: Number(m.il), fayllar: arr(m.fayllar).filter(z => SAYT[z?.sayt]?.re.test(String(z.id || ""))).map(z => ({ sayt: z.sayt, id: String(z.id), ...(z.dil ? { dil: String(z.dil) } : {}), ...(Number(z.h) > 0 ? { h: Number(z.h) } : {}), ...(typeof z.loqo === "boolean" ? { loqo: z.loqo } : {}) })) }))
+      .filter(m => m.fayllar.length),
     filmler: arr(j.filmler).filter(f => f?.ad && Number(f.il) > 1900), qadagan: new Set(arr(j.qadagan).map(normal)), yumor: new Set(arr(j.yalniz_yumor).map(normal)) };
 }
 const filmAcar = f => `${normal(f.ad)}|${f.il}`;
@@ -132,57 +128,125 @@ function kredit(film) {
   return `Film: "${film.ad}" (${film.il}), rejissor${rej.length > 1 ? "lar" : ""} ${r}${film.studiya ? `, ${film.studiya}` : ""}`;
 }
 
-// --- Namizədlər ----------------------------------------------------------------------------------------------------------------------
-const IG_KECID = /^https:\/\/(www\.)?instagram\.com\//;
-function namized(x, m) {
-  const text = String(x?.caption || ""), film = filmTap(text);
-  return { id: idOf(`kino:${x?.id}`), m, film, link: IG_KECID.test(x?.permalink || "") ? x.permalink : `https://www.instagram.com/${m.hesab}/`,
-    video: /^https:\/\//.test(x?.media_url || "") ? x.media_url : "", at: Date.parse(x?.timestamp || "") || 0,
-    baxis: Number(x?.view_count ?? x?.like_count ?? 0) || 0, esli: text, metn: VK.metnTemiz(text) };
+// --- Film saytları (mənbə) -----------------------------------------------------------------------------------------------------------
+// Fayl yalnız açıq gəlir (koordinator, 2026-12-06): mp4 və ya HLS, DRM, giriş, CAPTCHA yoxdur; ünvanı saytın özü verir (Rutube API-nin
+// imzalı m3u8-i, OK.ru pleyerinin data-options-u) — heç nə hesablanmır və sındırılmır. Mənbə xəbər saytının videosu kimidir (video-menbe.cjs).
+// YouTube və Instagram pleyeri yoxdur. OK.ru ünvanı sorğunun IP-sinə bağlıdır və vaxtı keçir — ünvan və yükləmə eyni işdə, ardıcıl.
+const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
+const unesc = s => String(s || "").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+async function oxuMetn(u, f, referer = "") {
+  const r = await f(u, { headers: { "user-agent": UA, ...(referer ? { referer } : {}) }, signal: AbortSignal.timeout(20000) }).catch(() => null);
+  if (!r?.ok) throw new Error(`HTTP ${r?.status || "?"}`);
+  return String(await r.text());
 }
-// → "" (uyğun) və ya səbəb. Sakit süzgəc: film klipi deyil, işlənib, film 14 gün içində gedib.
-function suz(c, kat, state, now, o = options()) {
-  if (!c.video) return "fayl bağlıdır";
-  if (!c.film) return "caption-da film adı və ili yoxdur";
-  if (state?.kv?.[c.id] || state?.v?.[c.id] || state?.kx?.[c.id] || state?.skip?.[c.id]) return "işlənib";
-  const q = qadaganmi(kat, c.film);
-  if (q) return q;
-  const son = Number(state?.kf?.[filmAcar(c.film)]) || 0;
-  if (son && now / 1000 - son < o.filmGun * 86400) return `«${c.film.ad}» ${Math.floor((now / 1000 - son) / 86400)} gün əvvəl gedib (${o.filmGun} gündə bir)`;
-  return "";
-}
-// Sıra: baxış; eyni filmin ikinci klipi bu dövrədə arxaya.
-function sirala(pool) {
-  const gor = new Set(), on = [], arxa = [];
-  for (const c of [...pool].sort((a, b) => b.baxis - a.baxis)) { const k = filmAcar(c.film); (gor.has(k) ? arxa : on).push(c); gor.add(k); }
-  return [...on, ...arxa];
-}
-// Hər dövrədə hər hesabın bir səhifəsi (25 media): əvvəl ən təzəsi, namizəd qalmayıbsa arxivə bir səhifə (state.kc: kursor).
-async function namizedler({ kat, state, now, o, env, fetch: f, log, deps = {} }) {
-  const out = [], kc = (state.kc ||= {}), sec = Math.floor(now / 1000);
-  if (!env.FB_PAGE_TOKEN) { log("kino: FB_PAGE_TOKEN yoxdur — Business Discovery oxunmur"); return out; }
-  const hu = state.hu;
-  if (hu && Number(hu.p) >= VHS.YUK_HEDD && sec - Number(hu.t) < 20 * 60) { log(`kino: Graph API istifadəsi ${hu.p}% — hesablar 20 dəqiqə oxunmur`); return out; }
-  const ig = await (deps.igHesab || VK.igHesab)(env, f);
-  if (!ig) { log("kino: bizim Instagram hesabının nömrəsi tapılmadı"); return out; }
-  const al = (list, m) => { let n = 0; for (const x of list) { const c = namized(x, m); if (!suz(c, kat, state, now, o)) { out.push(c); n++; } } return n; };
-  for (const m of kat.hesablar) {
-    const oxu = async after => { const r = await (deps.igMedia || VHS.igSehife)(m.hesab, { ig, env, fetch: f, after }); if (r.yuk > 0) state.hu = { t: sec, p: r.yuk }; return r; };
-    const r = await oxu("");
-    if (r.error) { log(`kino: @${m.hesab} oxunmadı — ${r.error}`); if (r.limit) break; continue; }
-    const vid = (r.media || []).filter(x => x?.media_type === "VIDEO" || x?.media_product_type === "REELS");
-    const n = al(vid, m);
-    log(`kino: @${m.hesab} — ${vid.length} video, ${vid.filter(x => filmTap(x.caption)).length}-i film klipi, ${n} namizəd`);
-    if (n || kc[m.hesab] === "-") continue;
-    const kursor = kc[m.hesab] || r.after;
-    if (!kursor) continue;
-    const r2 = await oxu(kursor);
-    if (r2.error) { delete kc[m.hesab]; log(`kino: @${m.hesab} arxivi oxunmadı — ${r2.error}`); if (r2.limit) break; continue; }
-    const v2 = (r2.media || []).filter(x => x?.media_type === "VIDEO" || x?.media_product_type === "REELS"), n2 = al(v2, m);
-    kc[m.hesab] = n2 ? kursor : r2.after || "-";
-    log(`kino: @${m.hesab} arxivi — ${v2.length} video, ${n2} namizəd${kc[m.hesab] === "-" ? " (arxiv bitdi)" : ""}`);
+// HLS master-i: hündürlüyü ≤ KINO_HUNDURLUK (720) olan ən yaxşı variant (montaj 1080×1920 şaquli; 1080p yükləmək vaxt yeyir).
+async function hlsSec(u, f, referer, maxH = 720) {
+  let t = "";
+  try { t = await oxuMetn(u, f, referer); } catch { return u; }
+  if (!/#EXT-X-STREAM-INF/.test(t)) return u;
+  const v = [], L = t.split(/\r?\n/);
+  for (let i = 0; i < L.length; i++) {
+    if (!L[i].startsWith("#EXT-X-STREAM-INF")) continue;
+    const h = Number((L[i].match(/RESOLUTION=\d+x(\d+)/) || [])[1]) || 0, uri = (L.slice(i + 1).find(x => x && !x.startsWith("#")) || "").trim();
+    if (uri) v.push({ h, url: new URL(uri, u).href });
   }
-  return sirala(out);
+  const ok = v.filter(x => x.h && x.h <= maxH).sort((a, b) => b.h - a.h)[0] || v.filter(x => x.h).sort((a, b) => a.h - b.h)[0] || v[0];
+  return ok ? ok.url : u;
+}
+const SAYT = {
+  rutube: {
+    re: /^[0-9a-f]{32}$/, sehife: id => `https://rutube.ru/video/${id}/`,
+    async fayl(id, f) {
+      const j = JSON.parse(await oxuMetn(`https://rutube.ru/api/play/options/${id}/?no_404=true`, f, "https://rutube.ru/"));
+      const u = j?.video_balancer?.m3u8;
+      if (!/^https:\/\/[\w.-]+\.rutube\.ru\//.test(String(u || ""))) throw new Error("Rutube faylı vermədi (silinib, gizli və ya qorumalıdır)");
+      return { url: await hlsSec(u, f, "https://rutube.ru/"), referer: "https://rutube.ru/" };
+    },
+  },
+  ok: {
+    re: /^\d{6,20}$/, sehife: id => `https://ok.ru/video/${id}`,
+    async fayl(id, f) {
+      const html = await oxuMetn(`https://ok.ru/videoembed/${id}`, f, "https://ok.ru/");
+      const m = html.match(/data-options="([^"]+)"/);
+      if (!m) throw new Error("OK.ru pleyeri faylı vermədi (giriş və ya qoruma)");
+      const o = JSON.parse(unesc(m[1])), md = typeof o?.flashvars?.metadata === "string" ? JSON.parse(o.flashvars.metadata) : o?.flashvars?.metadata;
+      const u = md?.hlsManifestUrl || "";
+      if (!/^https:\/\/[\w.-]+\.(?:okcdn|mycdn)\.ru\//.test(u)) throw new Error("OK.ru-da açıq HLS yoxdur");
+      return { url: await hlsSec(u, f, "https://ok.ru/"), referer: "https://ok.ru/" };
+    },
+  },
+  archive: {
+    re: /^[\w.-]{3,100}\/[^?#\n]{3,200}\.(?:mp4|mpeg4|m4v)$/, sehife: id => `https://archive.org/details/${id.split("/")[0]}`,
+    async fayl(id) { const [item, ...p] = id.split("/"); return { url: `https://archive.org/download/${item}/${p.map(encodeURIComponent).join("/")}`, referer: "https://archive.org/" }; },
+  },
+};
+// Pəncərə: filmin içindən PENCERE_S saniyəlik parça (titrlər — başda BAS_ATLA, sonda SON_ATLA — atlanır). Hər pəncərə bir dəfə
+// (state.kp[film]: yoxlanmış pəncərələr), sıra günə görə qarışıqdır — eyni filmin eyni səhnəsi təkrar gəlmir.
+const PENCERE_S = 200, BAS_ATLA = 180, SON_ATLA = 300;
+const hash = s => parseInt(crypto.createHash("sha1").update(String(s)).digest("hex").slice(0, 8), 16);
+function pencereSec(acar, dur, isl = [], now = Date.now()) {
+  const n = Math.floor((Number(dur) - BAS_ATLA - SON_ATLA) / PENCERE_S);
+  if (!(n >= 1)) return null;
+  const bos = [...Array(n).keys()].filter(i => !isl.includes(i));
+  if (!bos.length) return null;
+  const i = bos[hash(`${acar}|${Math.floor(now / 86400e3)}`) % bos.length];
+  return { i, bas: BAS_ATLA + i * PENCERE_S, n };
+}
+// Siyahının mənbələri → namizəd filmlər: qadağan, 14 gün, bütün pəncərələri işlənmiş film yox. Sıra: ən çoxdan getməyən, sonra günün qarışığı.
+function namizedler({ kat, state, now, o = options() }) {
+  const out = [], sec = now / 1000, gun = Math.floor(now / 86400e3);
+  for (const m of kat.menbeler) {
+    const film = { ad: m.ad, il: Number(m.il) }, acar = filmAcar(film);
+    if (qadaganmi(kat, film)) continue;
+    const son = Number(state?.kf?.[acar]) || 0;
+    if (son && sec - son < o.filmGun * 86400) continue;
+    if (state?.kp?.[acar]?.bitdi) continue;
+    out.push({ m, film, acar, son, q: hash(`${acar}|${gun}`) });
+  }
+  return out.sort((a, b) => a.son - b.son || a.q - b.q);
+}
+// Nüsxənin açarı və sırası: dili (siyahıda və ya state.kd-də) azərbaycanca olmayan və keyfiyyəti < minH olan atılır; loqosuz öndə
+// (siyahıda loqo: false), sonra bilinməyən, sonra loqolu; içində yüksək keyfiyyət öndə.
+const nusxeAcar = z => `${z.sayt}:${z.id}`;
+function nusxeler(fayllar, kd = {}, o = options()) {
+  const bil = z => ({ ...(kd[nusxeAcar(z)] || {}), ...Object.fromEntries(Object.entries(z).filter(([k]) => ["dil", "h", "loqo"].includes(k))) });
+  const yax = z => { const b = bil(z); return !(b.dil && b.dil !== "az") && !(b.h && b.h < o.minH); };
+  const ld = z => (bil(z).loqo === false ? 0 : bil(z).loqo === true ? 2 : 1);
+  return fayllar.filter(yax).map((z, i) => ({ z, i })).sort((a, b) => ld(a.z) - ld(b.z) || (bil(b.z).h || 0) - (bil(a.z).h || 0) || a.i - b.i).map(x => x.z);
+}
+// Səsin dili (Whisper): az — keçir; tr az ilə qarışır — əminlik DIL_TR_P-dən azdırsa az sayılır; başqa dil (ru …) — rədd.
+// Danışıq yoxdursa (musiqi, səssiz) dil bilinmir — hökm yoxdur.
+const DIL_TR_P = 0.85;
+function dilHokmu(y) {
+  const d = String(y?.dil || ""), p = Number(y?.dil_p) || 0;
+  if (!y?.audio || !d || !(Number(y?.soz) > 0 || (y?.hisseler || []).length)) return {};
+  if (d === "az" || (d === "tr" && p < DIL_TR_P)) return { dil: "az", p };
+  return { dil: d, p, yox: `${d === "ru" ? "rusca" : d} (${p})` };
+}
+const execFileSync = (...a) => require("child_process").execFileSync(...a);
+// Faylın uzunluğu və hündürlüyü (ffprobe, HLS də) → { dur, h } (oxunmayan 0).
+function uzunluq(url, referer, { run = execFileSync } = {}) {
+  try {
+    const j = JSON.parse(String(run("ffprobe", ["-v", "error", "-headers", `User-Agent: ${UA}\r\nReferer: ${referer}\r\n`, "-rw_timeout", "30000000", "-select_streams", "v:0",
+      "-show_entries", "format=duration:stream=height", "-of", "json", url], { encoding: "utf8", timeout: 90000 }) || "{}"));
+    return { dur: Number(j?.format?.duration) || 0, h: Number(j?.streams?.[0]?.height) || 0 };
+  } catch { return { dur: 0, h: 0 }; }
+}
+// Pəncərəni yüklə (kəsmədən, -c copy) → "" və ya xəta.
+function parcaYukle(url, referer, bas, s, file, { run = execFileSync } = {}) {
+  try {
+    run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-headers", `User-Agent: ${UA}\r\nReferer: ${referer}\r\n`, "-rw_timeout", "30000000",
+      "-ss", String(bas), "-i", url, "-t", String(s), "-map", "0:v:0", "-map", "0:a:0?", "-c", "copy", file], { timeout: 300000, stdio: ["ignore", "ignore", "pipe"] });
+    return fs.existsSync(file) && fs.statSync(file).size > 100e3 ? "" : "parça boşdur";
+  } catch (e) { return String(e?.stderr || e?.message || e).replace(/\s+/g, " ").slice(0, 160); }
+}
+// Səhnəni parçadan kəs (dəqiq, yenidən kodlanır) → "" və ya xəta.
+function sahneKes(parca, b, s, file, { run = execFileSync } = {}) {
+  try {
+    run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-ss", b.toFixed(2), "-i", parca, "-t", (s - b).toFixed(2), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+      "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", file], { timeout: 300000, stdio: ["ignore", "ignore", "pipe"] });
+    return fs.existsSync(file) && fs.statSync(file).size > 50e3 ? "" : "səhnə faylı boşdur";
+  } catch (e) { return String(e?.stderr || e?.message || e).replace(/\s+/g, " ").slice(0, 160); }
 }
 
 // --- Səhnə: bütövlük və altyazı ------------------------------------------------------------------------------------------------------
@@ -198,9 +262,42 @@ function sonKesik(seg, dur) {
 // Altyazının danışığı əhatəsi: altyazısı olan hissələrin müddəti / bütün danışıq.
 const ehateOf = (seg, az) => { const cem = seg.reduce((n, h) => n + (h.s - h.b), 0); return cem > 0 ? seg.reduce((n, h, i) => n + (az[i] ? h.s - h.b : 0), 0) / cem : 1; };
 
+// Səhnə seçimi (Gemini, yalnız mətn): pəncərənin danışıq hissələrindən bütöv bir səhnə → { bas, son } (hissə nömrələri) və ya səbəb.
+const SAHNE_PROMPT = `Köhnə Azərbaycan filmi "{ad}" ({il}), rejissor {rejissor}. Filmin {deq}-ci dəqiqəsindən {s} saniyəlik parçanın danışığı
+(Whisper, səhv eşidilmiş söz ola bilər), nömrələnmiş hissələr, vaxtı parçanın başından saniyə ilə:
+{hisseler}
+Bu parçadan sosial şəbəkə üçün BİR bütöv səhnə seç: dialoq və ya mahnı əvvəlindən sonuna qədər, ortada başlamır və qırılmır, təkbaşına
+anlaşılır, maraqlıdır (yumor, məşhur replika, mahnı, gözəl an). Uzunluğu {min}–{max} saniyə ola bilər, ən yaxşısı 30–90 saniyədir.
+Siyasi (dövlət, partiya, inqilab, rəhbər, təbliğat), müharibə, döyüş, qan, ölüm, işgəncə, dini və milli ədavət səhnəsi seçmə.
+Belə səhnə yoxdursa "var": false.
+Yalnız JSON qaytar: {"var": true, "bas": ilk hissənin nömrəsi, "son": son hissənin nömrəsi, "sebeb": "qısa izah"}`;
+// Hissə nömrələri → sərhəd: başdan 0,5 s əvvəl, sondan 1 s sonra (qonşu hissəyə girmədən) → { b, s } (saniyə) və ya səbəb.
+function sahneSerhed(seg, bas, son, dur) {
+  if (!(Number.isInteger(bas) && Number.isInteger(son) && bas >= 1 && son >= bas && son <= seg.length)) return { yox: `hissə nömrəsi səhvdir (${bas}–${son})` };
+  const ev = seg[bas - 2], so = seg[son], b = Math.max(ev ? ev.s : 0, seg[bas - 1].b - 0.5, 0), s = Math.min(so ? so.b : dur, seg[son - 1].s + 1, dur);
+  if (s - b < MIN_S || s - b > MAX_S) return { yox: `səhnə ${Math.round((s - b) * 10) / 10} s (${MIN_S}–${MAX_S} s olmalıdır)` };
+  if (s >= dur - 0.3 && !/[.!?…]["»”')]?$/u.test(seg[son - 1].m)) return { yox: "səhnə parçanın sonunda cümlənin ortasında kəsilir" };
+  return { b: Math.round(b * 100) / 100, s: Math.round(s * 100) / 100 };
+}
+async function sahneSec(film, seg, bas, dur, { env = process.env, fetch: f = globalThis.fetch, log = console.log, gemini = VS.gemini } = {}) {
+  if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
+  if (seg.length < 2) return { yox: "pəncərədə danışıq və ya mahnı azdır" };
+  const p = SAHNE_PROMPT.replace("{ad}", () => film.ad).replace("{il}", String(film.il)).replace("{rejissor}", () => (film.rejissor || []).join(", "))
+    .replace("{deq}", String(Math.floor(bas / 60) + 1)).replace("{s}", String(Math.round(dur))).replace("{min}", String(MIN_S)).replace("{max}", String(MAX_S))
+    .replace("{hisseler}", () => seg.map((h, i) => `${i + 1}. [${h.b.toFixed(1)}–${h.s.toFixed(1)}] ${h.m}`).join("\n"));
+  const raw = await gemini(p, env.GEMINI_API_KEY, f, log, env, { kes: true });
+  if (raw == null) return { gec: "Gemini cavab vermir" };
+  let j = null;
+  try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
+  if (!j || typeof j !== "object") return { yox: "səhnə seçimi: cavab JSON deyil" };
+  if (j.var !== true) return { yox: `pəncərədə uyğun səhnə yoxdur${clean(j.sebeb) ? ` (${clean(j.sebeb).slice(0, 120)})` : ""}` };
+  const r = sahneSerhed(seg, Number(j.bas), Number(j.son), dur);
+  return r.yox ? r : { ...r, bas: Number(j.bas), son: Number(j.son), sebeb: clean(j.sebeb).slice(0, 160) };
+}
+
 const PROMPT = `Sən 8ulduz.az saytının video redaktorusan. Köhnə Azərbaycan filmindən bir səhnəni Instagram, Facebook, YouTube və TikTok üçün
 hazırlayırıq: filmin öz səsi gedir, diktor yoxdur, altda azərbaycanca altyazı. Film: "{ad}" ({il}), rejissor {rejissor}.
-Paylaşımın mətni (fanat səhifəsi): {metn}
+Səhnənin yeri: {metn}
 {kadr_qayda}
 Danışığın avtomatik yazısı (Whisper, səhv eşidilmiş söz ola bilər), nömrələnmiş hissələr, vaxtı saniyə ilə:
 {hisseler}
@@ -210,7 +307,7 @@ Tapşırıq:
 - "yumor": true — səhnə gülməli, yumorludur.
 - "butov": false — səhnə yarımçıqdır: dialoq və ya hadisə ortada başlayır və ya ortada qırılır. Əmin deyilsənsə true.
 - "basliq": 25–90 simvol, azərbaycanca, səhnəni təsvir edən cəlbedici başlıq; filmin adını dırnaqda yaz. Uydurma yox.
-- "text": 2–4 cümlə, azərbaycanca: səhnədə nə baş verir, filmin adı və ili. Aktyorun adını yalnız paylaşımın mətnində varsa yaz.
+- "text": 2–4 cümlə, azərbaycanca: səhnədə nə baş verir, filmin adı və ili. Aktyorun adını yazma (səhv ola bilər).
   Rəqəm yalnız ilin özüdür. Söyüş, @hesab, heşteq, keçid yox.
 - "altyazi": HƏR nömrəli hissə üçün {"n": nömrə, "az": "..."} — deyilən sözlərin düzgün azərbaycan orfoqrafiyası ilə yazılışı
   (Whisper-in səhvini düzəlt, mənanı dəyişmə, yeni söz əlavə etmə); hissə rusca və ya başqa dildədirsə azərbaycancaya tərcümə et;
@@ -282,53 +379,97 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   const o = options(env), why = zorla ? "" : due(state, now, o);
   if (why) { log(`video: ${why}`); return null; }
   const kat = (deps.siyahi || siyahi)(file);
-  if (!kat.hesablar.length) { log("kino: siyahıda hesab yoxdur"); return null; }
-  const pool = await namizedler({ kat, state, now, o, env, fetch: f, log, deps });
-  if (!pool.length) { log("kino: faylı açıq yeni film klipi yoxdur"); return null; }
-  const t = Math.floor(now / 1000), yer = path.join(dir, M.FAYL), bitis = Date.now() + num(env.KINO_VAXT_S, VAXT_S) * 1000;
+  if (!kat.menbeler.length) { log("kino: siyahıda film mənbəyi yoxdur"); return null; }
+  const pool = namizedler({ kat, state, now, o });
+  if (!pool.length) { log("kino: bu gün verilə bilən film yoxdur (qadağan, 14 gün qaydası və ya bütün pəncərələr işlənib)"); return null; }
+  const t = Math.floor(now / 1000), yer = path.join(dir, M.FAYL), parca = path.join(dir, "kino-parca.mkv"), bitis = Date.now() + num(env.KINO_VAXT_S, VAXT_S) * 1000;
   fs.mkdirSync(dir, { recursive: true });
-  const at = (c, sebeb) => { fs.rmSync(yer, { force: true }); redd(state, c.id, t); log(`kino: ötürülür (${sebeb}) — ${c.link}`); };
-  // Uzunluq bilinəndə 30–90 s-lik səhnə öndədir: əvvəl CEHD namizəd yüklənir, uzunluğu ölçülür, sonra sıra.
+  const sil = () => { fs.rmSync(yer, { force: true }); fs.rmSync(parca, { force: true }); };
+  const kp = (state.kp ||= {});
+  // Pəncərə işləndi (alındı və ya rədd): bir də yoxlanmır; filmin hamısı bitəndə film siyahıdan düşür.
+  const isle = (c, i) => { const r = (kp[c.acar] ||= { p: [] }); if (!r.p.includes(i)) r.p.push(i); r.t = t; };
   let sorulan = 0;
-  for (const c of pool.slice(0, CEHD)) {
+  // Önizləmə (əl ilə): VIDEO_XEBER — filmin adı və ya nüsxə (sayt:nömrə); yalnız o film, 14 gün qaydası olmadan (önizləmə yazmır).
+  const sec0 = zorla ? clean(env.VIDEO_XEBER) : "";
+  const hovuz = sec0 ? namizedler({ kat, state: { ...state, kf: {} }, now, o }).filter(c => normal(c.film.ad) === normal(sec0) || c.m.fayllar.some(z => `${z.sayt}:${z.id}` === sec0)) : pool;
+  if (sec0 && !hovuz.length) { log(`kino: «${sec0}» siyahıda yoxdur və ya qadağandır`); return null; }
+  filmler: for (const c of hovuz.slice(0, CEHD)) {
     if (Date.now() > bitis) { log("kino: bu dövrənin vaxt büdcəsi bitdi"); break; }
     const film = await filmBil(kat, c.film, state, { now, fetch: f, log, deps });
     if (film === undefined) continue;
-    if (!film) { at(c, `«${c.film.ad}» (${c.film.il}) kataloqda və Wikidata-da tapılmadı — istinad yazıla bilmir`); continue; }
-    if (!(film.rejissor || []).length) { at(c, `«${film.ad}» filminin rejissoru bilinmir — istinad yazıla bilmir`); continue; }
+    const at = sebeb => log(`kino: «${c.film.ad}» (${c.film.il}) ötürülür — ${sebeb}`);
+    if (!film) { at("kataloqda və Wikidata-da tapılmadı — istinad yazıla bilmir"); (kp[c.acar] ||= { p: [] }).bitdi = t; continue; }
+    if (!(film.rejissor || []).length) { at("rejissoru bilinmir — istinad yazıla bilmir"); (kp[c.acar] ||= { p: [] }).bitdi = t; continue; }
     const q = qadaganmi(kat, film);
-    if (q) { at(c, q); continue; }
-    const err = await (deps.indir || M.indir)(c.video, yer, f, "https://www.instagram.com/").catch(e => String(e?.message || e).slice(0, 120));
-    if (err) { at(c, `fayl alınmadı: ${err}`); continue; }
+    if (q) { at(q); (kp[c.acar] ||= { p: [] }).bitdi = t; continue; }
+    // Nüsxələr (koordinator, 2026-12-06): səs azərbaycanca, ≥ KINO_MIN_H (480p), loqosuz və yüksək keyfiyyətli öndə. Dili və ya
+    // keyfiyyəti keçməyən nüsxə atılır (state.kd) — həmin filmin növbəti nüsxəsi yoxlanır.
+    const kd = (state.kd ||= {});
+    let fy = null, mf = null, dur = 0, pn = null, pp = null, y = null;
+    for (const z of nusxeler(c.m.fayllar, kd, o)) {
+      const ak = nusxeAcar(z), nu = `${z.sayt}/${z.id}`;
+      try { fy = await (deps.fayl || ((m, ff) => SAYT[m.sayt].fayl(m.id, ff)))(z, f); } catch (e) { log(`kino: «${film.ad}» ${nu} — fayl ünvanı alınmadı: ${String(e?.message || e).slice(0, 120)}`); continue; }
+      const u = (deps.uzunluq || uzunluq)(fy.url, fy.referer);
+      if (!u?.dur) { log(`kino: «${film.ad}» ${nu} — filmin uzunluğu oxunmadı`); continue; }
+      if (u.h) kd[ak] = { ...kd[ak], h: u.h, t };
+      if (u.h && u.h < o.minH) { log(`kino: «${film.ad}» ${nu} — keyfiyyət ${u.h}p (ən az ${o.minH}p), nüsxə atılır`); continue; }
+      const p0 = pencereSec(c.acar, u.dur, kp[c.acar]?.p || [], now);
+      if (!p0) { at("bütün pəncərələr işlənib"); (kp[c.acar] ||= { p: [] }).bitdi = t; continue filmler; }
+      const id0 = idOf(`kino:${z.sayt}:${z.id}:${p0.i}`);
+      if (state?.kv?.[id0] || state?.v?.[id0] || state?.kx?.[id0]) { isle(c, p0.i); continue filmler; }
+      const yErr = (deps.parcaYukle || parcaYukle)(fy.url, fy.referer, p0.bas, PENCERE_S, parca);
+      if (yErr) { sil(); log(`kino: «${film.ad}» ${nu} — pəncərə ${p0.i + 1}/${p0.n} yüklənmədi: ${yErr}`); continue; }
+      const q0 = (deps.olc || olc)(parca);
+      if (!q0 || q0.dur < MIN_S) { sil(); isle(c, p0.i); at(`pəncərə ${p0.i + 1}/${p0.n} qısadır`); continue filmler; }
+      const y0 = (deps.yaz || VY.yaz)(parca, { env: { ...env, YAZI_SANIYE: String(Math.ceil(q0.dur) + 1) }, log });
+      if (!y0 && env.VIDEO_YAZI !== "0") { sil(); log(`kino: danışığın yazısı alınmadı — altyazısız kino getmir, növbəti dövrədə («${film.ad}»)`); continue filmler; }
+      // Dil: Whisper-in tanıdığı dil (video_yazi.py dil, dil_p). Rusca dublyaj və başqa dil — nüsxə atılır.
+      const dh = dilHokmu(y0);
+      if (dh.dil) kd[ak] = { ...kd[ak], dil: dh.dil, p: dh.p, t };
+      if (dh.yox) { sil(); log(`kino: «${film.ad}» ${nu} — səs ${dh.yox}, nüsxə atılır; başqa nüsxə axtarılır`); continue; }
+      fy = { ...fy }; mf = z; dur = u.dur; pn = p0; pp = q0; y = y0;
+      break;
+    }
+    if (!mf) { at("azərbaycanca səsli, ≥ 480p açıq nüsxə yoxdur"); continue; }
+    const sehife = SAYT[mf.sayt].sehife(mf.id), id = idOf(`kino:${mf.sayt}:${mf.id}:${pn.i}`);
+    const hep = y ? hisseler(y, pp.dur) : [];
+    if (sorulan >= GEMINI_CEHD) { sil(); log(`kino: bu dövrənin Gemini payı (${GEMINI_CEHD}) bitdi`); break; }
+    sorulan++;
+    const sc = await (deps.sahneSec || sahneSec)(film, hep, pn.bas, pp.dur, { env, fetch: f, log });
+    if (sc.gec) { sil(); log(`kino: səhnə indi seçilmir (${sc.gec}) — növbəti dövrədə`); return null; }
+    if (sc.yox) { sil(); isle(c, pn.i); at(`pəncərə ${pn.i + 1}/${pn.n} (${Math.floor(pn.bas / 60)}-cü dəq): ${sc.yox}`); continue; }
+    const kErr = (deps.sahneKes || sahneKes)(parca, sc.b, sc.s, yer);
+    fs.rmSync(parca, { force: true });
+    if (kErr) { sil(); at(`səhnə kəsilmədi: ${kErr}`); continue; }
     const p = (deps.olc || olc)(yer);
-    if (!p) { at(c, "faylın uzunluğu oxunmadı"); continue; }
-    if (p.dur < MIN_S || p.dur > MAX_S) { at(c, `səhnə ${Math.round(p.dur)} s (${MIN_S}–${MAX_S} s olmalıdır; kəsilmir)`); continue; }
+    if (!p || p.dur < MIN_S || p.dur > MAX_S) { sil(); isle(c, pn.i); at(`səhnə ${Math.round(p?.dur || 0)} s (${MIN_S}–${MAX_S} s olmalıdır)`); continue; }
     if (p.dur < USTUN_MIN || p.dur > USTUN_MAX) log(`kino: səhnə ${Math.round(p.dur)} s — üstün aralıq ${USTUN_MIN}–${USTUN_MAX} s deyil, amma bütövdür`);
-    const y = (deps.yaz || VY.yaz)(yer, { env: { ...env, YAZI_SANIYE: String(Math.ceil(p.dur) + 1) }, log });
-    if (!y && env.VIDEO_YAZI !== "0") { fs.rmSync(yer, { force: true }); log(`kino: danışığın yazısı alınmadı — altyazısız kino getmir, növbəti dövrədə (${c.link})`); continue; }
-    const seg = y ? hisseler(y, p.dur) : [];
+    // Səhnənin hissələri: seçilən aralıq, vaxt səhnənin başından.
+    const seg = hep.slice(sc.bas - 1, sc.son).map(h => ({ b: Math.max(0, h.b - sc.b), s: Math.min(p.dur, h.s - sc.b), m: h.m })).filter(h => h.s > h.b);
     const kes = sonKesik(seg, p.dur);
-    if (kes) { at(c, kes); continue; }
-    if (sorulan >= GEMINI_CEHD) { fs.rmSync(yer, { force: true }); log(`kino: bu dövrənin Gemini payı (${GEMINI_CEHD}) bitdi`); break; }
+    if (kes) { sil(); isle(c, pn.i); at(kes); continue; }
+    if (sorulan >= GEMINI_CEHD + 1) { sil(); log("kino: bu dövrənin Gemini payı bitdi"); break; }
     sorulan++;
     let jpg = [];
     try { jpg = (deps.kadrlar || M.kadrlar)(yer, { tam: true }) || []; } catch { jpg = []; }
-    if (!jpg.length) { fs.rmSync(yer, { force: true }); M.gecYaz(state, c.id, now, M.GEC_DEQ, "kadrlar alınmadı"); log(`kino: kadrlar alınmadı — yoxlanmamış klip getmir (${c.link})`); return null; }
-    const s = await (deps.metnYaz || metnYaz)(c, film, seg, jpg, { env, fetch: f, policy, log, kat });
-    if (s.gec) { fs.rmSync(yer, { force: true }); M.gecYaz(state, c.id, now, M.GEC_DEQ, s.gec); log(`kino: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
-    if (s.yox) { at(c, s.yox); continue; }
-    const fk = kredit(film);
-    const x = { id: c.id, tur: "kino", kind: "kino", title: s.title, summary: "", text: `${s.text}\n\n${fk}`, category: "", bolme: "Kino",
-      source: fk, sourceUrl: c.link, publishedAt: new Date(c.at || now).toISOString(), alts: [],
+    if (!jpg.length) { sil(); log(`kino: kadrlar alınmadı — yoxlanmamış klip getmir («${film.ad}»)`); return null; }
+    const yerMetn = `filmin ${Math.floor((pn.bas + sc.b) / 60) + 1}-ci dəqiqəsi; seçimin səbəbi: ${sc.sebeb || "—"}`;
+    const s = await (deps.metnYaz || metnYaz)({ metn: yerMetn }, film, seg, jpg, { env, fetch: f, policy, log, kat });
+    if (s.gec) { sil(); log(`kino: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
+    if (s.yox) { sil(); isle(c, pn.i); redd(state, id, t); at(s.yox); continue; }
+    isle(c, pn.i);
+    const fk = kredit(film), bas = Math.round((pn.bas + sc.b) * 10) / 10;
+    const x = { id, tur: "kino", kind: "kino", title: s.title, summary: "", text: `${s.text}\n\n${fk}`, category: "", bolme: "Kino",
+      source: fk, sourceUrl: sehife, publishedAt: new Date(now).toISOString(), alts: [],
       film: { ad: film.ad, il: film.il, rejissor: film.rejissor, ...(film.studiya ? { studiya: film.studiya } : {}), ...(film.q ? { q: film.q } : {}) }, film_kredit: fk,
-      esli: { metn: c.esli.slice(0, 600), hesab: c.m.hesab }, muellif: `@${c.m.hesab}`, baxis: c.baxis, klip_boyu: Math.round(p.dur * 100) / 100,
+      esli: { sayt: mf.sayt, sehife, bas, son: Math.round((pn.bas + sc.s) * 10) / 10 }, klip_boyu: Math.round(p.dur * 100) / 100,
       ssenari: "gemini", ses: false, orijinal_ses: true, qol: "orijinal", ...(s.tercume ? { tercume: s.tercume } : { yalniz_basliq: true }),
       ...(s.yumor ? { yumor: true } : {}), ...(s.etiket?.length ? { hashtags: s.etiket } : {}),
-      menbeVideo: { file: M.FAYL, url: c.video, sehife: c.link, kredit: fk } };
-    log(`kino: @${c.m.hesab} — ${fk}; ${Math.round(p.dur)} s, ${seg.length} danışıq hissəsi${s.tercume ? `, altyazı əhatəsi ${Math.round(s.tercume.ehate * 100)}%` : " (danışıq yoxdur)"}${s.yumor ? ", yumor" : ""} → ${s.title}`);
+      menbeVideo: { file: M.FAYL, url: sehife, sehife, kredit: fk } };
+    log(`kino: ${mf.sayt} — ${fk}; ${Math.floor(bas / 60)}:${String(Math.floor(bas % 60)).padStart(2, "0")}-dən ${Math.round(p.dur)} s, ${seg.length} danışıq hissəsi${s.tercume ? `, altyazı əhatəsi ${Math.round(s.tercume.ehate * 100)}%` : " (danışıq yoxdur)"}${s.yumor ? ", yumor" : ""} → ${s.title}`);
     return x;
   }
-  log(`kino: bu dövrədə ${Math.min(pool.length, CEHD)} namizəddən video alınmadı (hovuzda ${pool.length})`);
+  log(`kino: bu dövrədə ${Math.min(pool.length, CEHD)} filmdən video alınmadı (siyahıda ${pool.length})`);
   return null;
 }
 // Paylaşımdan sonra (sosial-video.cjs): gedən klip və filmi.
@@ -337,5 +478,6 @@ function yazGeden(state, x, t) {
   if (x.film?.ad && x.film?.il) (state.kf ||= {})[filmAcar(x.film)] = t;
 }
 
-module.exports = { FAYL, SEBEKE, MIN_S, MAX_S, USTUN_MIN, USTUN_MAX, FILM_GUN, options, due, normal, filmTap, siyahi, filmAcar, kataloqdan, qadaganmi, wikidata, filmBil,
-  kredit, namized, suz, sirala, namizedler, hisseler, sonKesik, ehateOf, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };
+module.exports = { FAYL, SEBEKE, MIN_S, MAX_S, USTUN_MIN, USTUN_MAX, FILM_GUN, options, due, normal, siyahi, filmAcar, kataloqdan, qadaganmi, wikidata, filmBil,
+  kredit, SAYT, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik, ehateOf,
+  sahneSerhed, sahneSec, nusxeAcar, nusxeler, dilHokmu, DIL_TR_P, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };
