@@ -117,23 +117,29 @@ function dusturOptions(env = process.env) {
 // Seçilib hələ nəticəsi gəlməyən video da sayılır (state.sn: seçim anı → növ; 2026-12-01, video-durum.cjs): növbəti iş montaj gedərkən
 // seçir, paylaşımın nəticəsi (pn) isə ~3 dəqiqə sonra gəlir — saatın hədəfi aşılmasın. Nəticəsi (pn.sc — seçim anı) gələn və ya
 // SN_DEQ (15) dəqiqədən köhnə seçim sayılmır.
-const SN_DEQ = 15;
-function saatBolgu(state, now) {
+// Cəm (cem) — sürüşən 60 dəqiqə (koordinator, 2026-12-06, «A»: düstur saat sərhədini sayırdı, nəzarətçi isə istənilən 60 dəqiqəni —
+// paylasim-nezaret.cjs «tezlik», >5: saatın sonunda 3 + gələn saatın əvvəlində 3 düsturdan keçirdi, nəzarətçi 60 dəqiqəlik fasilə qoyurdu).
+// İndi istənilən 60 dəqiqədə ən çox d.saatda (4); nəzarətçinin >5 həddi təhlükəsizlik toru kimi qalır. Növ payları (az, dx, hesab,
+// qaynar) saatın özündədir — saat başında Azərbaycan payı yenə birincidir. SAAT_SURUSEN=0 — əvvəlki say (cəm də saat sərhədindən).
+const SN_DEQ = 15, SAAT_S = 3600;
+function saatBolgu(state, now, env = process.env) {
   const bas = Math.floor(now / 3600e3) * 3600, b = { cem: 0, az: 0, dx: 0, hesab: 0, qaynar: 0 };
+  const cemBas = env.SAAT_SURUSEN === "0" ? bas : now / 1000 - SAAT_S;   // sürüşən pəncərə: (now − 60 dəq, now]
   // Qaynar hadisə (q) saatın yerini tutur və Azərbaycan payına düşür (koordinator, 2026-12-03: saatda ən çox 4; qaynar 5-ci yer açmır).
-  const say = e => {
-    if (e.q) { b.qaynar++; b.cem++; b.az++; return; }
+  const say = (t, e) => {
+    if (t > cemBas || (env.SAAT_SURUSEN === "0" && t >= bas)) b.cem++;
+    if (t < bas) return;
+    if (e.q) { b.qaynar++; b.az++; return; }
     const tur = String(e.tur || "xeber");
-    b.cem++;
     if (tur === "hesab") b.hesab++; else if (DX_NOV.has(tur)) b.dx++; else b.az++;
   };
-  const netice = new Set();
+  const alt = Math.min(bas, cemBas), netice = new Set();
   for (const [t, e] of Object.entries(state?.pn || {})) {
     if (e?.sc) netice.add(Number(e.sc));
-    if (Number(t) < bas || !Array.isArray(e?.n) || !e.n.includes("instagram")) continue;
-    say(e);
+    if (Number(t) < alt || !Array.isArray(e?.n) || !e.n.includes("instagram")) continue;
+    say(Number(t), e);
   }
-  for (const [t, e] of Object.entries(state?.sn || {})) if (Number(t) >= bas && now / 1000 - Number(t) < SN_DEQ * 60 && !netice.has(Number(t)) && e) say(e);
+  for (const [t, e] of Object.entries(state?.sn || {})) if (Number(t) >= alt && now / 1000 - Number(t) < SN_DEQ * 60 && !netice.has(Number(t)) && e) say(Number(t), e);
   return b;
 }
 // --- Türkiyə payı (sahib, 2026-12-01: «Türkiyə haqqında gündə 1 maks. 2 video bəsdir»; video-turkiye.cjs) -------------------------
@@ -230,7 +236,7 @@ function kvotaTemp(now, env = process.env) {
 function dustur(state, now, env = process.env) {
   const d = dusturOptions(env);
   if (!d.on) return null;
-  const b = saatBolgu(state, now);
+  const b = saatBolgu(state, now, env);
   // Saatda ən çox d.saatda (4) video (sahib, 2026-11-29: «saatda instaqram azı 3 çoxu 4 video»; koordinator, 2026-12-03): 5-ci yer yoxdur —
   // nə adi, nə qaynar Azərbaycan hadisəsi üçün. Qaynar hadisə saatın növbəti yerini tutur və əvvəlcə dünya/X-in yerini alır (dx payı − qaynar).
   if (b.cem >= d.saatda) return { sira: [], dolu: true, b, d, izah: `saatın ${d.saatda} yeri dolub — növbəti video gələn saatda` };
@@ -393,7 +399,7 @@ function teziKecid(state, now, env = process.env, opt = options(env)) {
   const ara = num(env.TEZE_KECID_ARA_MIN, 5), ago = (now / 1000 - (state._last || 0)) / 60;
   if (ago < ara) return `son video ${Math.round(ago)} dəq əvvəl (keçid üçün ən az ${ara})`;
   const d = dusturOptions(env);
-  if (d.on && saatBolgu(state, now).cem >= d.saatda) return `saatın hədəfi dolub (${d.saatda})`;
+  if (d.on && saatBolgu(state, now, env).cem >= d.saatda) return `saatın hədəfi dolub (${d.saatda})`;
   return "";
 }
 function due(state, now, opt) {

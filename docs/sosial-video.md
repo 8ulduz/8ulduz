@@ -656,9 +656,10 @@ Bir pəncərədə növlərin sırası saatın o ana qədərki bölgüsünə gör
 | Azərbaycan payı dolmayıb (< 2) | Azərbaycan → boş qalsa dünya/X → hesab (vaxtıdırsa) |
 | Azərbaycan payı dolub, dünya/X payı dolmayıb (< 1) | hesab (vaxtıdırsa) → dünya/X → boş qalsa Azərbaycan |
 | hər iki pay dolub, cəmi < 4 | hesab (vaxtıdırsa) → Azərbaycan (3-cü) → boş qalsa dünya/X (2-ci) |
-| cəmi ≥ 4 (hədəf dolub) | **yalnız** Azərbaycan hadisəsi; yoxdursa pəncərə boş qalır |
+| son 60 dəqiqədə ≥ 4 (hədəf dolub) | heç nə — 5-ci yer yoxdur, qaynar hadisə üçün də (koordinator, 2026-12-03) |
 
 - Boş qalan yer əvvəl Azərbaycan hadisəsi, sonra dünya/X ilə dolur; hesab öz payını aşmır.
+- **Cəm sürüşən 60 dəqiqədir** (koordinator, 2026-12-06, «A»; `saatBolgu` `cem`). Əvvəl düstur saat sərhədini sayırdı. Saatın sonunda 3 video, gələn saatın əvvəlində də 3 video düsturdan keçirdi. Nəzarətçi (`paylasim-nezaret.cjs` «tezlik»: bir şəbəkədə 60 dəqiqədə 5-dən çox) isə bu halda 60 dəqiqəlik fasilə qoyurdu. İndi istənilən 60 dəqiqədə ən çox 4 video gedir. Nəzarətçinin >5 həddi təhlükəsizlik toru kimi qalır. Növ payları (Azərbaycan, dünya/X, hesab, qaynar) saatın özündədir — saat başında Azərbaycan payı yenə birincidir. `SAAT_SURUSEN=0` əvvəlki sayı qaytarır. Test: `tests/video-dustur.test.cjs` («3 + 3»).
 - **«Ən maraqla baxılan» sırası** (boş yer və hər növün içi): namizədlər mənbədəki baxış göstəricisi ilə sıralanır — kanal: baxış ÷ paylaşımın yaşı (saatda baxış) × istiqamətin əmsalı (`video-kanal.cjs` `bal`); X: «Çox baxılan» hovuzunun balı (`video-dunya.cjs`); hesab: baxış sayı, son 7 günün videosu 1,5 qat (`video-hesab.cjs` `bal`); sayt xəbəri: mənbə sayı × mövzu çəkisi (`cekisi`). Dünya videosunun mənbəyində (RSS) baxış sayı yoxdur — ən təzəsi öndədir. Sıralama heç bir qapını keçmir.
 - Hər növün öz arası və gündəlik həddi qalır (kanal: Telegram 16/gün, ara 30; Instagram 16/gün, ara 45 — düsturla böyüdü, əvvəl 10/45 və 10/60 idi; X 12/gün, ara 60; dünya 16/gün, ara 45) — hamısı Variables-dadır. Hədlərin cəmi: kanal 32 + sayt xəbəri (həddi yoxdur, gündə ~10) + X 12 + dünya 16 + hesab 5 + hava 1 ≈ 76 ≥ 64.
 - Əl ilə seçilən növ (`tur`) və xəbər (`xeber`) düstura düşmür.
