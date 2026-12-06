@@ -470,9 +470,10 @@ test("sosial-video: Instagram Reels — resumable upload, waits for FINISHED, ca
   assert.deepEqual((await SV.paylas({ dir, env: { ...ENV, VIDEO_FACEBOOK: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: meta({ quota: 90 }).f, log: s => logs3b.push(s) })).posted, []);
   assert.ok(logs3b.some(s => /hədd dolub: 90\/100 \(son 10 yer şəkilli postlarındır\)/.test(s)), logs3b.join("\n"));
   assert.deepEqual((await SV.paylas({ dir, env: { ...ENV, VIDEO_FACEBOOK: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: meta({ quota: 89 }).f, log: () => {} })).posted, ["instagram"]);
-  // rupload «ProcessingFailedError» (retriable: false; 2026-11-26: serverin ~30 s vaxt həddi, fayldan asılı deyil) — hər təkrar yeni
-  // konteynerlə, ən çox VIDEO_IG_CEHD (4) cəhd; təkrardan əvvəl köhnə konteyner FINISHED-dirsə yenidən yüklənmir.
-  const igRun = (m, logs = [], extra = {}) => SV.paylas({ dir, env: { ...ENV, VIDEO_FACEBOOK: "0", VIDEO_IG_RETRY_MS: "0", ...extra }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: m.f, log: s => logs.push(s) });
+  // rupload «ProcessingFailedError» (retriable: false): rədd olunan konteynerin emalı gözlənilir (VIDEO_IG_WAIT_S); FINISHED olmasa yeni
+  // konteynerlə, ən çox VIDEO_IG_CEHD (4) cəhd. Saat dondurulub (igSaat): gözləmə real vaxt yemir. Real ölçülər: tests/ig-yukleme.test.cjs.
+  const igSaat = () => { let t = 0; return { gozle: async ms => { t += ms; }, indi: () => t }; };
+  const igRun = (m, logs = [], extra = {}) => SV.paylas({ dir, env: { ...ENV, VIDEO_FACEBOOK: "0", VIDEO_IG_RETRY_MS: "0", ...extra }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: m.f, log: s => logs.push(s), igSaat: igSaat() });
   const konteyner = m => m.calls.filter(c => /\/1784\/media$/.test(c.url)).length, yukleme = m => m.calls.filter(c => c.url.includes("/ig-api-upload/")).length;
   const dercId = m => m.calls.find(c => /media_publish$/.test(c.url))?.body.creation_id;
   const m5 = meta({ fail: { igUpload: 1 } }), logs5 = [];
