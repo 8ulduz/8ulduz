@@ -1,10 +1,14 @@
 {
- "_izah": "Köhnə Azərbaycan kinosu (video-kino.cjs). menbeler — filmi öz serverində açıq saxlayan saytlardakı fayllar (sahib və koordinator, 2026-12-06: film saytları; Instagram kino üçün mənbə deyil): rutube (video nömrəsi), ok (OK.ru video nömrəsi, kino-ussr.ru kataloqundan), archive (element/fayl). Bir film — bir neçə nüsxə; nüsxədə dil (Whisper-in yoxlaması: az — keçir, ru və başqa dil — atılır), h (hündürlük, ən az 480p) və loqo (yad künc loqosu var/yox) yazılır — ölçü və işləmə zamanı tapılan (state.kd). Loqosuz, yüksək keyfiyyətli, azərbaycanca nüsxə öndədir; açılmayan növbətiyə keçir. Ölçü: iş 47641999418. qadagan — siyasi, müharibə və qan səhnəli filmlər (koordinator, 2026-12-06). yalniz_yumor — yalnız yumorlu səhnəsi gedən film. filmler — Wikidata-dan (ad, il, rejissor, studiya, janr, Q-nömrə; 2026-12-06): istinad «Film: \"…\" (il), rejissor …, studiya» buradan yazılır; siyahıda olmayan film işləmə zamanı Wikidata-da axtarılır, tapılmasa getmir.",
+ "_izah": "Köhnə Azərbaycan kinosu (video-kino.cjs). menbeler — filmi öz serverində açıq saxlayan saytlardakı fayllar (sahib və koordinator, 2026-12-06: film saytları; Instagram kino üçün mənbə deyil): rutube (video nömrəsi), ok (OK.ru video nömrəsi, kino-ussr.ru kataloqundan), archive (element/fayl). Bir film — bir neçə nüsxə; nüsxədə dil (Whisper-in yoxlaması: az — keçir, ru və başqa dil — atılır), h (hündürlük, ən az 480p) və loqo (yad künc loqosu var/yox) yazılır — ölçü və işləmə zamanı tapılan (state.kd). Loqosuz, yüksək keyfiyyətli, azərbaycanca nüsxə öndədir; açılmayan növbətiyə keçir. Ölçü: iş 47641999418. Nüsxənin «dil» sahəsi — Whisper-in yoxlaması (az keçir, ru və başqa dil atılır; iş 47643522918: Qayınana rutube nüsxəsi rusca); «h» — hündürlük, «loqo» — künc loqosu (örtülür). qadagan — siyasi, müharibə və qan səhnəli filmlər (koordinator, 2026-12-06). yalniz_yumor — yalnız yumorlu səhnəsi gedən film. filmler — Wikidata-dan (ad, il, rejissor, studiya, janr, Q-nömrə; 2026-12-06): istinad «Film: \"…\" (il), rejissor …, studiya» buradan yazılır; siyahıda olmayan film işləmə zamanı Wikidata-da axtarılır, tapılmasa getmir.",
  "menbeler": [
   {
    "ad": "Arşın mal alan",
    "il": 1945,
    "fayllar": [
+    {
+     "sayt": "rutube",
+     "id": "78beb67f63b6f64ff3c6a54252a20d11"
+    },
     {
      "sayt": "rutube",
      "id": "c475e80bf3dc6adfeeb614794b20ffde"
@@ -17,7 +21,8 @@
      "sayt": "archive",
      "id": "arshin-takes-a-wife-1945-azerbaijani/Arshin Takes a Wife (1945) PAL DVD.mp4",
      "h": 480,
-     "loqo": false
+     "loqo": false,
+     "dil": "az"
     }
    ]
   },
@@ -41,7 +46,8 @@
      "sayt": "rutube",
      "id": "653526bc17971d6d199770665ff45a73",
      "h": 1080,
-     "loqo": true
+     "loqo": true,
+     "dil": "ru"
     }
    ]
   },
@@ -59,6 +65,37 @@
      "sayt": "rutube",
      "id": "4c00d6f7af4a3fc5a63ba7df522b5cf4",
      "loqo": true
+    }
+   ]
+  },
+  {
+   "ad": "Ögey ana",
+   "il": 1958,
+   "fayllar": [
+    {
+     "sayt": "rutube",
+     "id": "5f036ffc598666d35a00bdcda4389bc9"
+    }
+   ]
+  },
+  {
+   "ad": "Qaraca qız",
+   "il": 1966,
+   "fayllar": [
+    {
+     "sayt": "rutube",
+     "id": "6733d63b00c4d669b62afe03eb1fb9f6",
+     "loqo": true
+    }
+   ]
+  },
+  {
+   "ad": "O qızı tapın",
+   "il": 1970,
+   "fayllar": [
+    {
+     "sayt": "rutube",
+     "id": "dd242f8d16273a42dba4f94d7619d73e"
     }
    ]
   },
@@ -475,6 +512,21 @@
    ],
    "studiya": "Azərbaycanfilm",
    "q": "Q12838329"
+  },
+  {
+   "ad": "Qaraca qız",
+   "il": 1966,
+   "rejissor": [
+    "Şamil Mahmudbəyov",
+    "Rüfət Şabanov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "dram filmi",
+    "macəra filmi",
+    "uşaq filmi"
+   ],
+   "q": "Q4506313"
   },
   {
    "ad": "Sən niyə susursan?",

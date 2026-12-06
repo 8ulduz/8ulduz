@@ -262,15 +262,19 @@ function sonKesik(seg, dur) {
 // Altyazının danışığı əhatəsi: altyazısı olan hissələrin müddəti / bütün danışıq.
 const ehateOf = (seg, az) => { const cem = seg.reduce((n, h) => n + (h.s - h.b), 0); return cem > 0 ? seg.reduce((n, h, i) => n + (az[i] ? h.s - h.b : 0), 0) / cem : 1; };
 
-// Səhnə seçimi (Gemini, yalnız mətn): pəncərənin danışıq hissələrindən bütöv bir səhnə → { bas, son } (hissə nömrələri) və ya səbəb.
+// Səhnə seçimi (Gemini, yalnız mətn): pəncərənin danışıq hissələrindən ən çox SAHNE_NAMIZED bütöv səhnə namizədi (yaxşıdan pisə);
+// sərhədi keçən ilk namizəd götürülür → { b, s, bas, son } və ya səbəb. Bir sorğu — qısa səhnə seçilsə də növbəti namizəd yoxlanır.
+const SAHNE_NAMIZED = 3;
 const SAHNE_PROMPT = `Köhnə Azərbaycan filmi "{ad}" ({il}), rejissor {rejissor}. Filmin {deq}-ci dəqiqəsindən {s} saniyəlik parçanın danışığı
-(Whisper, səhv eşidilmiş söz ola bilər), nömrələnmiş hissələr, vaxtı parçanın başından saniyə ilə:
+(Whisper, səhv eşidilmiş söz ola bilər), nömrələnmiş hissələr, vaxtı parçanın başından saniyə ilə [başı–sonu]:
 {hisseler}
-Bu parçadan sosial şəbəkə üçün BİR bütöv səhnə seç: dialoq və ya mahnı əvvəlindən sonuna qədər, ortada başlamır və qırılmır, təkbaşına
-anlaşılır, maraqlıdır (yumor, məşhur replika, mahnı, gözəl an). Uzunluğu {min}–{max} saniyə ola bilər, ən yaxşısı 30–90 saniyədir.
+Bu parçadan sosial şəbəkə üçün bütöv səhnələr seç: dialoq və ya mahnı əvvəlindən sonuna qədər, ortada başlamır və qırılmır, təkbaşına
+anlaşılır, maraqlıdır (yumor, məşhur replika, mahnı, gözəl an).
+Uzunluq: səhnənin son hissəsinin SONU ilə ilk hissəsinin BAŞI arasındakı fərq ən az {min} saniyə, ən çox {max} saniyə olmalıdır; ən yaxşısı
+30–90 saniyədir. {min} saniyədən qısa səhnə qəbul olunmur — qısa dialoqu qonşu hissələrlə birlikdə bütöv epizod kimi götür.
 Siyasi (dövlət, partiya, inqilab, rəhbər, təbliğat), müharibə, döyüş, qan, ölüm, işgəncə, dini və milli ədavət səhnəsi seçmə.
-Belə səhnə yoxdursa "var": false.
-Yalnız JSON qaytar: {"var": true, "bas": ilk hissənin nömrəsi, "son": son hissənin nömrəsi, "sebeb": "qısa izah"}`;
+Ən çox {n} səhnə ver, ən yaxşısı birinci. Belə səhnə yoxdursa "sahneler": [].
+Yalnız JSON qaytar: {"sahneler": [{"bas": ilk hissənin nömrəsi, "son": son hissənin nömrəsi, "sebeb": "qısa izah"}], "sebeb": "səhnə yoxdursa səbəbi"}`;
 // Hissə nömrələri → sərhəd: başdan 0,5 s əvvəl, sondan 1 s sonra (qonşu hissəyə girmədən) → { b, s } (saniyə) və ya səbəb.
 function sahneSerhed(seg, bas, son, dur) {
   if (!(Number.isInteger(bas) && Number.isInteger(son) && bas >= 1 && son >= bas && son <= seg.length)) return { yox: `hissə nömrəsi səhvdir (${bas}–${son})` };
@@ -283,16 +287,23 @@ async function sahneSec(film, seg, bas, dur, { env = process.env, fetch: f = glo
   if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
   if (seg.length < 2) return { yox: "pəncərədə danışıq və ya mahnı azdır" };
   const p = SAHNE_PROMPT.replace("{ad}", () => film.ad).replace("{il}", String(film.il)).replace("{rejissor}", () => (film.rejissor || []).join(", "))
-    .replace("{deq}", String(Math.floor(bas / 60) + 1)).replace("{s}", String(Math.round(dur))).replace("{min}", String(MIN_S)).replace("{max}", String(MAX_S))
-    .replace("{hisseler}", () => seg.map((h, i) => `${i + 1}. [${h.b.toFixed(1)}–${h.s.toFixed(1)}] ${h.m}`).join("\n"));
+    .replace("{deq}", String(Math.floor(bas / 60) + 1)).replace("{s}", String(Math.round(dur))).replaceAll("{min}", String(MIN_S)).replace("{max}", String(MAX_S))
+    .replace("{n}", String(SAHNE_NAMIZED)).replace("{hisseler}", () => seg.map((h, i) => `${i + 1}. [${h.b.toFixed(1)}–${h.s.toFixed(1)}] ${h.m}`).join("\n"));
   const raw = await gemini(p, env.GEMINI_API_KEY, f, log, env, { kes: true });
   if (raw == null) return { gec: "Gemini cavab vermir" };
   let j = null;
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
   if (!j || typeof j !== "object") return { yox: "səhnə seçimi: cavab JSON deyil" };
-  if (j.var !== true) return { yox: `pəncərədə uyğun səhnə yoxdur${clean(j.sebeb) ? ` (${clean(j.sebeb).slice(0, 120)})` : ""}` };
-  const r = sahneSerhed(seg, Number(j.bas), Number(j.son), dur);
-  return r.yox ? r : { ...r, bas: Number(j.bas), son: Number(j.son), sebeb: clean(j.sebeb).slice(0, 160) };
+  // Köhnə biçim ({var, bas, son}) də qəbul olunur.
+  const nz = (Array.isArray(j.sahneler) ? j.sahneler : j.var === true ? [j] : []).filter(x => x && typeof x === "object").slice(0, SAHNE_NAMIZED);
+  if (!nz.length) return { yox: `pəncərədə uyğun səhnə yoxdur${clean(j.sebeb) ? ` (${clean(j.sebeb).slice(0, 120)})` : ""}` };
+  const redd = [];
+  for (const x of nz) {
+    const r = sahneSerhed(seg, Number(x.bas), Number(x.son), dur);
+    if (!r.yox) return { ...r, bas: Number(x.bas), son: Number(x.son), sebeb: clean(x.sebeb).slice(0, 160) };
+    redd.push(`${x.bas}–${x.son}: ${r.yox}`);
+  }
+  return { yox: `${nz.length} namizədin heç biri keçmədi (${redd.join("; ")})` };
 }
 
 const PROMPT = `Sən 8ulduz.az saytının video redaktorusan. Köhnə Azərbaycan filmindən bir səhnəni Instagram, Facebook, YouTube və TikTok üçün
@@ -389,10 +400,16 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   // Pəncərə işləndi (alındı və ya rədd): bir də yoxlanmır; filmin hamısı bitəndə film siyahıdan düşür.
   const isle = (c, i) => { const r = (kp[c.acar] ||= { p: [] }); if (!r.p.includes(i)) r.p.push(i); r.t = t; };
   let sorulan = 0;
-  // Önizləmə (əl ilə): VIDEO_XEBER — filmin adı və ya nüsxə (sayt:nömrə); yalnız o film, 14 gün qaydası olmadan (önizləmə yazmır).
+  // Önizləmə (əl ilə): VIDEO_XEBER — filmin adı və ya nüsxə (sayt:nömrə; yalnız o nüsxə); yalnız o film, 14 gün qaydası olmadan
+  // (önizləmə yazmır). Film CEHD dəfə təkrarlanır: bir pəncərədə uyğun səhnə yoxdursa, həmin filmin növbəti pəncərəsi yoxlanır.
   const sec0 = zorla ? clean(env.VIDEO_XEBER) : "";
-  const hovuz = sec0 ? namizedler({ kat, state: { ...state, kf: {} }, now, o }).filter(c => normal(c.film.ad) === normal(sec0) || c.m.fayllar.some(z => `${z.sayt}:${z.id}` === sec0)) : pool;
-  if (sec0 && !hovuz.length) { log(`kino: «${sec0}» siyahıda yoxdur və ya qadağandır`); return null; }
+  let hovuz = pool;
+  if (sec0) {
+    const c0 = namizedler({ kat, state: { ...state, kf: {} }, now, o }).find(c => normal(c.film.ad) === normal(sec0) || c.m.fayllar.some(z => `${z.sayt}:${z.id}` === sec0));
+    if (!c0) { log(`kino: «${sec0}» siyahıda yoxdur və ya qadağandır`); return null; }
+    const tek = c0.m.fayllar.filter(z => `${z.sayt}:${z.id}` === sec0);
+    hovuz = Array(CEHD).fill(tek.length ? { ...c0, m: { ...c0.m, fayllar: tek } } : c0);
+  }
   filmler: for (const c of hovuz.slice(0, CEHD)) {
     if (Date.now() > bitis) { log("kino: bu dövrənin vaxt büdcəsi bitdi"); break; }
     const film = await filmBil(kat, c.film, state, { now, fetch: f, log, deps });
@@ -430,7 +447,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
       fy = { ...fy }; mf = z; dur = u.dur; pn = p0; pp = q0; y = y0;
       break;
     }
-    if (!mf) { at("azərbaycanca səsli, ≥ 480p açıq nüsxə yoxdur"); continue; }
+    if (!mf) { at("azərbaycanca səsli, ≥ 480p açıq nüsxə yoxdur"); if (sec0) break; continue; }
     const sehife = SAYT[mf.sayt].sehife(mf.id), id = idOf(`kino:${mf.sayt}:${mf.id}:${pn.i}`);
     const hep = y ? hisseler(y, pp.dur) : [];
     if (sorulan >= GEMINI_CEHD) { sil(); log(`kino: bu dövrənin Gemini payı (${GEMINI_CEHD}) bitdi`); break; }
@@ -469,7 +486,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     log(`kino: ${mf.sayt} — ${fk}; ${Math.floor(bas / 60)}:${String(Math.floor(bas % 60)).padStart(2, "0")}-dən ${Math.round(p.dur)} s, ${seg.length} danışıq hissəsi${s.tercume ? `, altyazı əhatəsi ${Math.round(s.tercume.ehate * 100)}%` : " (danışıq yoxdur)"}${s.yumor ? ", yumor" : ""} → ${s.title}`);
     return x;
   }
-  log(`kino: bu dövrədə ${Math.min(pool.length, CEHD)} filmdən video alınmadı (siyahıda ${pool.length})`);
+  log(`kino: bu dövrədə ${Math.min(hovuz.length, CEHD)} filmdən video alınmadı (siyahıda ${pool.length})`);
   return null;
 }
 // Paylaşımdan sonra (sosial-video.cjs): gedən klip və filmi.

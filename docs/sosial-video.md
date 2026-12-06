@@ -628,10 +628,11 @@ Nüsxə şərtləri (koordinator, 2026-12-06):
 ### Səhnə seçimi
 
 - Saytda film bütövdür, səhnəni özümüz seçirik. Filmin içindən 200 s-lik pəncərə yüklənir (`PENCERE_S`, `-c copy`). Başda 3, sonda 5 dəqiqə titrə görə atlanır.
-- Whisper pəncərənin danışığını yazır. Gemini (yalnız mətn, `sahneSec`) ondan bir bütöv səhnə seçir: dialoq və ya mahnı əvvəlindən sonuna, 30–90 s üstündür, ≤ 176 s. Siyasi, müharibə və qan səhnəsi seçilmir.
+- Whisper pəncərənin danışığını yazır. Gemini (yalnız mətn, `sahneSec`) bir sorğuda ən çox 3 bütöv səhnə namizədi verir (yaxşıdan pisə): dialoq və ya mahnı əvvəlindən sonuna, ≥ 20 s, 30–90 s üstündür, ≤ 176 s. Sərhədi keçən ilk namizəd götürülür; qısa namizəd atılır və növbətisi yoxlanır. Siyasi, müharibə və qan səhnəsi seçilmir.
 - Sərhəd danışıq hissəsinin kənarındadır: başdan 0,5 s əvvəl, sondan 1 s sonra, qonşu hissəyə girmədən (`sahneSerhed`). Səhnə dəqiq kəsilir (`sahneKes`, yenidən kodlanır).
 - Hər pəncərə bir dəfə yoxlanır (`state.kp`, 400 gün). Eyni səhnə təkrar gəlmir. Filmin pəncərələri bitəndə film siyahıdan düşür.
 - Bir dövrədə Gemini-yə ən çox 3 sorğu gedir (səhnə seçimi + mətn).
+- Önizləmə (`xeber` = filmin adı və ya `sayt:nömrə`): yalnız o film (və ya o nüsxə) yoxlanır; pəncərədə uyğun səhnə yoxdursa, həmin filmin növbəti pəncərəsi götürülür.
 
 ### Film və istinad
 

@@ -128,6 +128,15 @@ test("kino: Gemini picks one whole scene from the window; bounds sit on speech e
   const g = j => async () => JSON.stringify(j), o = j => ({ env: { GEMINI_API_KEY: "x" }, log: () => {}, gemini: g(j) });
   const s = await K.sahneSec(ULDUZ, W, 1380, 200, o({ var: true, bas: 2, son: 4, sebeb: "bazar söhbəti, yumor" }));
   assert.deepEqual([s.b, s.s, s.bas, s.son], [7.5, 71, 2, 4]);
+  // Bir sorğuda bir neçə namizəd: qısa (19,5 s) və səhv nömrəli atılır, sərhədi keçən ilk namizəd götürülür.
+  const s2 = await K.sahneSec(ULDUZ, W, 1380, 200, o({ sahneler: [{ bas: 1, son: 2, sebeb: "qısa salam" }, { bas: 3, son: 9 }, { bas: 2, son: 4, sebeb: "bazar söhbəti" }] }));
+  assert.deepEqual([s2.b, s2.s, s2.bas, s2.son, s2.sebeb], [7.5, 71, 2, 4, "bazar söhbəti"]);
+  assert.match((await K.sahneSec(ULDUZ, W, 1380, 200, o({ sahneler: [{ bas: 1, son: 2 }] }))).yox, /1 namizədin heç biri keçmədi \(1–2: səhnə 19\.5 s/);
+  assert.match((await K.sahneSec(ULDUZ, W, 1380, 200, o({ sahneler: [], sebeb: "yalnız titr" }))).yox, /uyğun səhnə yoxdur \(yalnız titr\)/);
+  let pr = "";
+  await K.sahneSec(ULDUZ, W, 1380, 200, { env: { GEMINI_API_KEY: "x" }, log: () => {}, gemini: async p => { pr = p; return "{}"; } });
+  assert.match(pr, /ən az 20 saniyə/, "ən qısa hədd sorğuda açıq yazılıb");
+  assert.match(pr, /Ən çox 3 səhnə/);
   assert.match((await K.sahneSec(ULDUZ, W, 1380, 200, o({ var: false, sebeb: "döyüş səhnəsi" }))).yox, /uyğun səhnə yoxdur \(döyüş səhnəsi\)/);
   assert.match((await K.sahneSec(ULDUZ, W.slice(0, 1), 1380, 200, o({ var: true }))).yox, /danışıq və ya mahnı azdır/);
   assert.match((await K.sahneSec(ULDUZ, W, 1380, 200, { env: {}, log: () => {} })).gec, /GEMINI_API_KEY/);
@@ -241,6 +250,32 @@ test("kino: hazirla — film site file (next copy when one fails or is dubbed in
     assert.equal(VX.storyFields(x).sahib, undefined);
     // Siyasi film namizəd deyil — onun faylı heç soruşulmur.
     assert.doesNotMatch(log.join("\n"), /999999|Yeddi oğul/);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("kino: preview of one film (VIDEO_XEBER) — copy forced by sayt:id; no scene in a window → the next window of the same film", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kino-"));
+  try {
+    const kat = { ...KAT, menbeler: [{ ad: "Ulduz", il: 1964, fayllar: [{ sayt: "ok", id: "444444" }, { sayt: "ok", id: "5810029988" }] }] };
+    const W = [{ b: 1, s: 6, m: "salam ay qonaqlar." }, { b: 8, s: 20, m: "buyurun çay için." }, { b: 22, s: 40, m: "sağ olun." }];
+    const state = {}, log = [], yuk = [], fay = [];
+    let n = 0;
+    const x = await K.hazirla({ now: NOW, state, env: { GEMINI_API_KEY: "g", VIDEO_XEBER: "ok:5810029988" }, policy, dir, log: s => log.push(s), zorla: true, deps: {
+      siyahi: () => kat,
+      fayl: async z => { fay.push(z.id); return { url: `https://vd403.okcdn.ru/${z.id}.m3u8`, referer: "https://ok.ru/" }; },
+      uzunluq: () => ({ dur: 4500, h: 480 }), parcaYukle: (u, r, bas, s, f) => { yuk.push(bas); fs.writeFileSync(f, "mkv"); return ""; },
+      olc: f => ({ dur: f.endsWith(".mkv") ? 200 : 33.5 }), yaz: () => ({ audio: true, dil: "az", dil_p: 0.95, soz: 30, hisseler: W }),
+      // Birinci pəncərədə yalnız qısa səhnə var; ikincidə uyğun səhnə.
+      sahneSec: (film, seg, bas, dur, o) => K.sahneSec(film, seg, bas, dur, { ...o, gemini: async () => JSON.stringify(n++ ? { sahneler: [{ bas: 2, son: 3 }] } : { sahneler: [{ bas: 1, son: 1 }] }) }),
+      sahneKes: (p, b, s, f) => { fs.writeFileSync(f, "mp4"); return ""; },
+      kadrlar: () => [Buffer.from("j")],
+      metnYaz: (c, film, seg, jpg, o) => K.metnYaz(c, film, seg, jpg, { ...o, gemini: cavab() }) } });
+    assert.ok(x, log.join("\n"));
+    assert.deepEqual([...new Set(fay)], ["5810029988"], "yalnız seçilən nüsxə");
+    assert.equal(yuk.length, 2);
+    assert.notEqual(yuk[0], yuk[1], "ikinci dəfə başqa pəncərə");
+    assert.match(log.join("\n"), /1 namizədin heç biri keçmədi/);
+    assert.equal(state.kp["ulduz|1964"].p.length, 2);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
