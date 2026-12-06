@@ -299,10 +299,13 @@ function tercumeParcala(seqmentler, { maxS = ALTYAZI_MAX_S, size = CAPF.size, w 
   return out;
 }
 // Jurnal: klipin hansı hissəsi göstərildi və niyə (koordinator, 2026-11-30: nəticənin daxil olduğu necə bilinir).
+// 90 s-dən uzun klip (koordinator, 2026-12-06, qərar «a»): yoxlamalar faylın ilk pəncərəsinə baxır — klip başdan göstərilir, sonu səs və ya
+// səhnə sərhədində kəsilir; düşən saniyələr jurnalda görünür («mənbənin son N s-i göstərilmir»).
 function klipSetri(dur, tl, pencere = KLIP_PENCERE_S) {
-  const a = tl.klipBas, b = r2(tl.klipBas + tl.klipSon), f = x => x.toFixed(1);
+  const a = tl.klipBas, b = r2(tl.klipBas + tl.klipSon), f = x => x.toFixed(1), son = r2(dur - b);
   const kesik = dur - 0.25 > pencere + 0.01 ? `; klipin ${f(pencere)} s-dən sonrası kadr yoxlamasının pəncərəsindən kənardadır, göstərilmir` : "";
-  return `video: klip ${f(dur)} s — göstərilən ${f(a)}–${f(b)} s (${a > 0 ? `başından ${f(a)} s düşdü, sonu saxlandı` : "başdan"}${kesik}); `
+  const sonDusdu = son > 0.3 ? `, mənbənin son ${f(son)} s-i göstərilmir` : ", sonu saxlandı";
+  return `video: klip ${f(dur)} s — göstərilən ${f(a)}–${f(b)} s (${a > 0 ? `başından ${f(a)} s düşdü${sonDusdu}` : `başdan${son > 0.3 ? sonDusdu : ""}`}${kesik}); `
     + `sonluq klipdən sonra, donmuş son kadrda (${f(tl.duration - tl.klipSon)} s)`;
 }
 

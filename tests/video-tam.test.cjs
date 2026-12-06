@@ -94,7 +94,11 @@ test("tam: overlay finding, the pre-montage check and the render are wired to th
   assert.match(vx, /if \(tamK\) \{ p\.tam = true; p\.tamMax = TAM_MAX_S; p\.min_s = p\.klip_s;/);
   assert.match(vx, /const butov = p\.tam && tl\.klipBas < 0\.05;/);
   assert.match(vx, /&& !butov && \(opt\.env \|\| process\.env\)\.VIDEO_SERHED !== "0"/);
-  assert.match(V.klipSetri(125, { klipBas: 1.4, klipSon: 116.1, duration: 120 }, 120), /göstərilən 1\.4–117\.5 s \(başından 1\.4 s düşdü, sonu saxlandı; klipin 120\.0 s-dən sonrası/);
+  assert.match(V.klipSetri(125, { klipBas: 1.4, klipSon: 116.1, duration: 120 }, 120), /göstərilən 1\.4–117\.5 s \(başından 1\.4 s düşdü, mənbənin son 7\.5 s-i göstərilmir; klipin 120\.0 s-dən sonrası/);
+  // Canlı önizləmə (iş 47626204032, pişik 97,7 s): başı cümlə sonuna, sonu 90 s-də — düşən saniyələr jurnalda.
+  assert.match(V.klipSetri(97.7, { klipBas: 4.1, klipSon: 85.9, duration: 89.5 }, 90), /göstərilən 4\.1–90\.0 s \(başından 4\.1 s düşdü, mənbənin son 7\.7 s-i göstərilmir; klipin 90\.0 s-dən sonrası/);
+  assert.match(V.klipSetri(44.95, { klipBas: 14.75, klipSon: 30, duration: 33.6 }, 90), /başından 14\.8 s düşdü, sonu saxlandı\)/);
+  assert.match(V.klipSetri(20, { klipBas: 0, klipSon: 19.75, duration: 23.4 }, 90), /göstərilən 0\.0–19\.8 s \(başdan\)/);
   // Son qapı: uzun videoda kadrlar arası ~12 s (8 nöqtə + örtük kadrı); 60 s-ə qədər əvvəlki 4 nöqtə.
   const uzun = VO.qapiVaxtlari({ duration: 106.6, outroAt: 102.85, cover_s: 0.3 }, []);
   assert.equal(uzun.length, 9, JSON.stringify(uzun));
