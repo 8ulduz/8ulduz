@@ -22,7 +22,7 @@ const HISSE = 8 * 1048576;
 const MB = n => Math.round(n * 1e6);   // video-xeber.cjs jurnalı: bytes / 1e6
 
 // vsYox: Graph video_status sahəsini tanımır (#100) — diaqnostika status-u ayrıca soruşur.
-function server({ k = 2, alinan = null, xeta = new Set(), donmus = false, vsYox = false, hisseYox = false, dusen = new Set(), silinir = new Set() } = {}) {
+function server({ k = 2, alinan = null, xeta = new Set(), donmus = false, vsYox = false, hisseYox = false, dusen = new Set(), silinir = new Set(), atir = new Set() } = {}) {
   let t = 0, n = 0;
   const saat = { gozle: async ms => { t += ms; }, indi: () => t };
   const kont = {}, calls = [], res = (status, body) => ({ ok: status < 400, status, json: async () => body, text: async () => JSON.stringify(body) });
@@ -41,6 +41,8 @@ function server({ k = 2, alinan = null, xeta = new Set(), donmus = false, vsYox 
       const silindi = () => { c.err = true; c.alindi = 0; t += 5000; return res(400, { debug_info: { retriable: false, type: "ProcessingFailedError", message: "OIL Error[FILE_DELETED: 7]: File deleted" } }); };
       if (off + gelen < total) {   // hissə
         t += 2000;
+        // atir — «konteyner:offset» bir dəfə fetch istisnası (ECONNRESET): server baytları almır.
+        if (atir.delete(`${up[1]}:${off}`)) throw Object.assign(new TypeError("fetch failed"), { cause: { code: "ECONNRESET" } });
         if (hisseYox || silinir.has(up[1])) return silindi();
         if (dusen.delete(`${up[1]}:${off}`)) return res(500, { debug_info: { retriable: true, type: "TransientError", message: "Connection reset" } });
         if (off !== c.alindi) return res(400, { debug_info: { message: `offset ${off} ≠ alınan ${c.alindi}` } });
@@ -243,4 +245,61 @@ test("ig hissəli: bitreyt ehtiyatının ffmpeg arqumentləri — 1080p qalır, 
   assert.ok(v * 90 / 8 + 130000 * 90 / 8 <= 25e6, `görüntü+səs ≤ 25 MB: ${v}`);
   for (const [k, val] of [["-c:v", "libx264"], ["-pix_fmt", "yuv420p"], ["-r", "30"], ["-c:a", "copy"], ["-use_editlist", "0"], ["-movflags", "+faststart+negative_cts_offsets"]]) assert.equal(a[a.indexOf(k) + 1], val, k);
   assert.equal(a.at(-1), "c.mp4");
+});
+
+// ——— Hissənin fetch istisnası və asinxron kodlayıcı (koordinator, 2026-12-06) ———
+
+test("ig hissəli: 2-ci hissədə fetch istisna atsa (ECONNRESET) paylaşım ölmür — eyni offset-dən təkrar, yükləmə tamamlanır", async () => {
+  const s = server({ k: 0.3, atir: new Set([`555:${HISSE}`]) });
+  const { r, logs, yukleme, konteyner } = await gonder(s, { dur: 90, mb: 61.4, env: HISSELI });
+  assert.equal(r.ok, true, logs.join("\n"));
+  assert.equal(konteyner, 1);
+  assert.deepEqual(yukleme.slice(0, 3).map(c => Number(c.headers.offset)), [0, HISSE, HISSE], "2-ci hissə eyni offset-dən");
+  assert.equal(yukleme.length, Math.ceil(61400000 / HISSE) + 1);
+  assert.ok(logs.some(l => l.startsWith("instagram: hissə 2/8 düşdü (HTTP 0 ") && l.includes("ECONNRESET") && l.endsWith(`— eyni offset-dən (${HISSE}) təkrar 1/2`)), logs.join("\n"));
+});
+
+test("ig hissəli: ilk hissədə fetch istisnası — hissəli yol tutmadı, tək sorğuya düşür", async () => {
+  const s = server({ k: 0.3, atir: new Set(["555:0"]) });
+  const { r, logs, konteyner, derc } = await gonder(s, { dur: 57.8, mb: 53.8, env: HISSELI });
+  assert.equal(r.ok, true, logs.join("\n"));
+  assert.deepEqual([konteyner, derc], [2, "556"]);
+  assert.ok(logs.some(l => /^instagram: yükləmə yol=hisseli, hissə 1\/7 — tutmadı \(HTTP 0 .*ECONNRESET.*\) → tək sorğu/.test(l)), logs.join("\n"));
+});
+
+test("ig hissəli: hissə 3 dəfə ardıcıl istisna atsa təkrar 2-də dayanır, dövrə yoxdur", async () => {
+  const s = server({ k: 0.3 });
+  let n = 0;
+  const f = async (url, o) => { if (/ig-api-upload\/v27\.0\/555$/.test(url) && o.headers.offset === String(HISSE)) { n++; throw new Error("The operation was aborted due to timeout"); } return s.f(url, o); };
+  s.dur = 90;
+  const ig = SV.networks({ ...ENV, ...HISSELI, VIDEO_IG_CEHD: "1" }, { ...s.saat, kodla: async () => null }).find(x => x.name === "instagram");
+  const logs = [], x = { id: "fb01".padEnd(16, "0"), title: "Qaçan dovşan", link: "https://8ulduz.az/x", text: "Dovşan.", duration: 90 };
+  const r = await ig.post(x, Buffer.alloc(MB(61.4)), f, l => logs.push(l));
+  assert.equal(r.ok, false);
+  // Hissə: ilk + 2 təkrar; sonra mövcud «qalanı eyni konteynerə» yolu (server 1-ci hissəni alıb) qalanı ən çox 2 dəfə göndərir. Hamısı sərhədli.
+  assert.equal(n, 5, "3 hissə cəhdi + 2 qalıq cəhdi");
+  assert.equal(logs.filter(l => l.includes(`server faylın ${HISSE}/61400000 baytını alıb`)).length, 2, logs.join("\n"));
+  assert.match(r.error, /HTTP 0 .*timeout/);
+  assert.ok(logs.some(l => l.includes("təkrar 2/2")) && !logs.some(l => l.includes("təkrar 3/2")), logs.join("\n"));
+});
+
+test("ig bitreyt ehtiyatı: kodlayıcı asinxron işləyir — kodlama gedərkən hadisə dövrəsi bağlanmır (paralel Facebook fetch-i)", async () => {
+  let tik = 0;
+  const iv = setInterval(() => tik++, 20);
+  try {
+    const argsOf = (inp, out) => ["-e", `setTimeout(() => require("fs").writeFileSync(${JSON.stringify(out)}, Buffer.alloc(1234)), 400)`];
+    const c = await SV.igKodla(Buffer.alloc(10), 25e6, 90, () => {}, { cmd: process.execPath, argsOf });
+    assert.equal(c?.length, 1234);
+    assert.ok(tik >= 5, `kodlama gedərkən taymer ${tik} dəfə işlədi`);
+  } finally { clearInterval(iv); }
+});
+
+test("ig bitreyt ehtiyatı: kodlayıcının vaxtı bitsə proses öldürülür, null qaytarılır, jurnala bir sətir", async () => {
+  const logs = [];
+  const c = await SV.igKodla(Buffer.alloc(10), 25e6, 90, l => logs.push(l), { cmd: process.execPath, argsOf: () => ["-e", "setTimeout(() => {}, 20000)"], timeoutMs: 200 });
+  assert.equal(c, null);
+  assert.deepEqual(logs, ["instagram: bitreyt ehtiyatı kodlanmadı (0.2 s-də bitmədi)"]);
+  const yox = [];
+  assert.equal(await SV.igKodla(Buffer.alloc(10), 25e6, 90, l => yox.push(l), { cmd: "ffmpeg-yoxdur-8ulduz" }), null);
+  assert.match(yox[0], /^instagram: bitreyt ehtiyatı kodlanmadı \(spawn ffmpeg-yoxdur-8ulduz ENOENT\)$/);
 });

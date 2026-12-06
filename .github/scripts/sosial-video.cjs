@@ -1093,16 +1093,26 @@ function igKodlaArgs(inp, out, hedefB, dur) {
     "-pix_fmt", "yuv420p", "-r", "30", "-g", "60", "-keyint_min", "60", "-sc_threshold", "0", "-flags", "+cgop", "-c:a", "copy",
     "-use_editlist", "0", "-movflags", "+faststart+negative_cts_offsets", "-metadata", "comment=8ulduz.az", out];
 }
-// Buffer → aşağı bitreytli Buffer (və ya null: ffmpeg yoxdur, xəta, nəticə böyükdür — jurnala bir sətir).
-async function igKodla(video, hedefB, dur, log = () => {}) {
-  const os = require("os"), { spawnSync } = require("child_process");
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ig-ehtiyat-")), inp = path.join(dir, "g.mp4"), out = path.join(dir, "c.mp4");
+// Buffer → aşağı bitreytli Buffer (və ya null: ffmpeg yoxdur, xəta, vaxt bitdi — jurnala bir sətir).
+// Asinxron spawn (koordinator, 2026-12-06): spawnSync paralel Facebook paylaşımının hadisə dövrəsini 1–2 dəqiqə bağlayırdı — uçuşdakı
+// fetch-in AbortSignal.timeout-u yalandan düşə bilərdi. cmd/argsOf/timeoutMs — sınaq üçün.
+async function igKodla(video, hedefB, dur, log = () => {}, { cmd = "ffmpeg", argsOf = igKodlaArgs, timeoutMs = 600000 } = {}) {
+  const os = require("os"), { spawn } = require("child_process");
+  const dir = await fs.promises.mkdtemp(path.join(os.tmpdir(), "ig-ehtiyat-")), inp = path.join(dir, "g.mp4"), out = path.join(dir, "c.mp4");
   try {
-    fs.writeFileSync(inp, video);
-    const r = spawnSync("ffmpeg", igKodlaArgs(inp, out, hedefB, dur), { encoding: "utf8", timeout: 600000, maxBuffer: 16 << 20 });
-    if (r.error || r.status !== 0 || !fs.existsSync(out)) { log(`instagram: bitreyt ehtiyatı kodlanmadı (${String(r.error?.message || r.stderr || r.status).trim().slice(0, 200)})`); return null; }
-    return fs.readFileSync(out);
-  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    await fs.promises.writeFile(inp, video);
+    const r = await new Promise(res => {
+      let err = "", bitdi = false, ch;
+      try { ch = spawn(cmd, argsOf(inp, out, hedefB, dur), { stdio: ["ignore", "ignore", "pipe"] }); } catch (e) { res({ xeta: e.message }); return; }
+      const t = setTimeout(() => { bitdi = true; ch.kill("SIGKILL"); }, timeoutMs);
+      ch.stderr.on("data", d => { err = (err + d).slice(-2000); });
+      ch.on("error", e => { clearTimeout(t); res({ xeta: e.message }); });
+      ch.on("close", code => { clearTimeout(t); res(bitdi ? { xeta: `${timeoutMs / 1000} s-də bitmədi` } : code ? { xeta: err.trim() || `çıxış kodu ${code}` } : {}); });
+    });
+    const c = r.xeta ? null : await fs.promises.readFile(out).catch(() => null);
+    if (!c) { log(`instagram: bitreyt ehtiyatı kodlanmadı (${String(r.xeta || "çıxış faylı yoxdur").slice(0, 200)})`); return null; }
+    return c;
+  } finally { await fs.promises.rm(dir, { recursive: true, force: true }); }
 }
 // gozle/indi — Instagram yükləməsinin saatı (testdə dondurulur: real ölçülü videoların dəqiqələrlə emalı saniyədə yoxlanır).
 // kodla — Instagram bitreyt ehtiyatının kodlayıcısı (testdə saxta).
@@ -1255,12 +1265,19 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
       const alinan = async id => { const u = (await get(`${root}${id}?fields=video_status&${q}`))?.video_status?.uploading_phase; return { b: Number(u?.bytes_transferred), st: String(u?.status || "") }; };
       const hisse = (url, buf, off, end) => f(url, { method: "POST", signal: AbortSignal.timeout(120000), body: buf.subarray(off, end),
         headers: { authorization: `OAuth ${this.token}`, offset: String(off), file_size: String(buf.length), "content-type": "application/octet-stream" } });
+      // Yükləmə sorğusu istisna atsa (timeout, ECONNRESET) xəta cavabına çevrilir (HTTP 0): hər yükləmə yolu onu rədd kimi işləyir.
+      const cavab = async sorgu => {
+        try { const up = await sorgu(); return { up, upj: await json(up) }; }
+        catch (e) { return { up: { ok: false, status: 0 }, upj: { error: { message: `${e?.name || "Error"}: ${e?.cause?.code || e?.message || e}`.slice(0, 160) } } }; }
+      };
       const hisseli = async (url, id, buf) => {
         const N = Math.ceil(buf.length / HISSE);
         let off = 0, tekrar = 0, up, upj;
         for (;;) {
           const end = Math.min(off + HISSE, buf.length), i = Math.floor(off / HISSE) + 1, sonuncu = end >= buf.length;
-          up = await hisse(url, buf, off, end); upj = await json(up);
+          // Atılan xəta (timeout, ECONNRESET) da düşən hissədir (koordinator, 2026-12-06): server neçə bayt aldığını deyir, eyni offset-dən
+          // təkrar (ən çox 2), ilk hissədə isə «tutmadı» — paylaşım istisna ilə ölmür.
+          ({ up, upj } = await cavab(() => hisse(url, buf, off, end)));
           if (sonuncu && up.ok && upj?.success !== false) return { up, upj, n: N, N };
           const { b, st } = await alinan(id), bilinir = Number.isFinite(b);
           // Son hissənin cavabı xəta olsa da fayl tamdırsa: emal (aşağıda) gözlənilir.
@@ -1275,7 +1292,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
       };
       const konteyner = () => form(f, `${root}${encodeURIComponent(this.ig)}/media`, { media_type: "REELS", upload_type: "resumable", caption: igText(x),
         thumb_offset: String(Math.round((x.cover_s || 1.5) * 1000)) }, this.token).then(json);
-      const tekSorgu = async (url, buf) => { const up = await upload(f, url, this.token, buf); return { up, upj: await json(up), n: 1, N: 1 }; };
+      const tekSorgu = async (url, buf) => ({ ...(await cavab(() => upload(f, url, this.token, buf))), n: 1, N: 1 });
       // Bir yükləmə dövrü (cehdSay konteynerə qədər): { hazir, init } | { son, t } | { xeta } (son xəta — təkrar yoxdur).
       const yuklemeDovru = async (buf, cehdSay) => {
         let son = "", t = 0;
@@ -1306,7 +1323,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
             b = Number((await diaq(id, `rədd: ${xetaOf(up, upj).slice(0, 120)}`))?.uploading_phase?.bytes_transferred);
             if (!(b > 0 && b < buf.length)) break;
             log(`instagram: server faylın ${b}/${buf.length} baytını alıb (${xetaOf(up, upj)}) — qalanı eyni konteynerə`);
-            up = await upload(f, url, this.token, buf, b); upj = await json(up);
+            ({ up, upj } = await cavab(() => upload(f, url, this.token, buf, b)));
           }
           const ok = alindi();
           // Server bir bayt da almayıbsa (FILE_DELETED, açar xətası) emal gözlənmir.
