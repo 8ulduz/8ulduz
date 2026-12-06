@@ -249,13 +249,9 @@ function parcaYukle(url, referer, bas, s, file, { run = execFileSync } = {}) {
   } catch (e) { return String(e?.stderr || e?.message || e).replace(/\s+/g, " ").slice(0, 160); }
 }
 // Səhnəni parçadan kəs (dəqiq, yenidən kodlanır) → "" və ya xəta.
-// Künc loqosunun örtüyü (menbe-loqosu qaydası): qutu güclü bulanıq yamaqla örtülür — yazı oxunmur, örtük görünür.
-const ortukVf = q => { const n = v => v.toFixed(4), W = q.x1 - q.x0, H = q.y1 - q.y0;
-  return `split[a][b];[b]crop=trunc(iw*${n(W)}/2)*2:trunc(ih*${n(H)}/2)*2:trunc(iw*${n(q.x0)}):trunc(ih*${n(q.y0)}),`
-    + `boxblur=lr=min(w\\,h)/2-1:lp=4:cr=min(cw\\,ch)/2-1:cp=4[c];[a][c]overlay=trunc(W*${n(q.x0)}):trunc(H*${n(q.y0)})`; };
-function sahneKes(parca, b, s, file, { run = execFileSync, qutu = null } = {}) {
+function sahneKes(parca, b, s, file, { run = execFileSync } = {}) {
   try {
-    run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-ss", b.toFixed(2), "-i", parca, "-t", (s - b).toFixed(2), ...(qutu ? ["-vf", ortukVf(qutu)] : []), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+    run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-ss", b.toFixed(2), "-i", parca, "-t", (s - b).toFixed(2), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
       "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", file], { timeout: 300000, stdio: ["ignore", "ignore", "pipe"] });
     return fs.existsSync(file) && fs.statSync(file).size > 50e3 ? "" : "səhnə faylı boşdur";
   } catch (e) { return String(e?.stderr || e?.message || e).replace(/\s+/g, " ").slice(0, 160); }
@@ -494,7 +490,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     const sc = await (deps.sahneSec || sahneSec)(film, hep, pn.bas, pp.dur, { env, fetch: f, log });
     if (sc.gec) { sil(); log(`kino: səhnə indi seçilmir (${sc.gec}) — növbəti dövrədə`); return null; }
     if (sc.yox) { sil(); isle(c, pn.i); at(`pəncərə ${pn.i + 1}/${pn.n} (${Math.floor(pn.bas / 60)}-cü dəq): ${sc.yox}`); continue; }
-    const kErr = (deps.sahneKes || sahneKes)(parca, sc.b, sc.s, yer, { qutu: mf.qutu || null });
+    const kErr = (deps.sahneKes || sahneKes)(parca, sc.b, sc.s, yer);
     fs.rmSync(parca, { force: true });
     if (kErr) { sil(); at(`səhnə kəsilmədi: ${kErr}`); continue; }
     const p = (deps.olc || olc)(yer);
@@ -522,7 +518,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
       ssenari: "gemini", ses: false, orijinal_ses: true, qol: "orijinal", ...(s.tercume ? { tercume: s.tercume } : { yalniz_basliq: true }),
       ...(s.yumor ? { yumor: true } : {}), ...(s.etiket?.length ? { hashtags: s.etiket } : {}),
       menbeVideo: { file: M.FAYL, url: sehife, sehife, kredit: fk }, ...(mf.qutu ? { loqo_ortuk: mf.qutu } : {}) };
-    log(`kino: ${mf.sayt} — ${fk}; ${Math.floor(bas / 60)}:${String(Math.floor(bas % 60)).padStart(2, "0")}-dən ${Math.round(p.dur)} s, ${seg.length} danışıq hissəsi${s.tercume ? `, altyazı əhatəsi ${Math.round(s.tercume.ehate * 100)}%` : " (danışıq yoxdur)"}${s.yumor ? ", yumor" : ""}${mf.qutu ? "; künc loqosu örtüldü" : ""} → ${s.title}`);
+    log(`kino: ${mf.sayt} — ${fk}; ${Math.floor(bas / 60)}:${String(Math.floor(bas % 60)).padStart(2, "0")}-dən ${Math.round(p.dur)} s, ${seg.length} danışıq hissəsi${s.tercume ? `, altyazı əhatəsi ${Math.round(s.tercume.ehate * 100)}%` : " (danışıq yoxdur)"}${s.yumor ? ", yumor" : ""}${mf.qutu ? "; künc loqosunun yeri montaja verilir" : ""} → ${s.title}`);
     return x;
   }
   log(`kino: bu dövrədə ${new Set(hovuz.slice(0, CEHD).map(c => c.acar)).size} filmdən video alınmadı (siyahıda ${pool.length})`);
@@ -536,4 +532,4 @@ function yazGeden(state, x, t) {
 
 module.exports = { FAYL, SEBEKE, MIN_S, MAX_S, USTUN_MIN, USTUN_MAX, FILM_GUN, options, due, normal, siyahi, filmAcar, kataloqdan, qadaganmi, wikidata, filmBil,
   kredit, SAYT, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik, ehateOf,
-  sahneSerhed, sahneGenislet, sahneSec, nusxeAcar, nusxeler, dilHokmu, DIL_TR_P, DIL_MIN_SOZ, qutuOf, ortukVf, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };
+  sahneSerhed, sahneGenislet, sahneSec, nusxeAcar, nusxeler, dilHokmu, DIL_TR_P, DIL_MIN_SOZ, qutuOf, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };

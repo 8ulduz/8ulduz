@@ -623,7 +623,7 @@ Nüsxə şərtləri (koordinator, 2026-12-06):
 - **Keyfiyyət ən az 480p-dir** (`KINO_MIN_H`). Hündürlük ffprobe ilə oxunur, aşağısı atılır.
 - **Sıra:** loqosuz (`loqo: false`), sonra bilinməyən, sonra loqolu; içində yüksək keyfiyyət öndədir (`nusxeler`).
 - **Yad künc loqosu** (VOSTOK TV, «Культура» və s.) mənbə loqosu qaydası ilə örtülür: `ortukluSec` mənbə klipində tapır, montaj silir, son qapı (`video-ortuk.cjs yoxla`) yoxlayır. Örtülə bilmirsə klip getmir.
-- **Loqonun yeri məlumdursa** (siyahıda nüsxənin `qutu` sahəsi, `[x0, y0, x1, y1]`, yalnız küncdə və kiçik) səhnə kəsilərkən o yer güclü bulanıq yamaqla örtülür (`sahneKes`, `ortukVf`); sonra yuxarıdakı yoxlamalar yenə keçir. Səbəb: iş 47644906764-də Qaraca qızın Azərbaycanfilm nişanını ümumi tapma bir kadrda gördü, yaxın kadrlarda görmədi — klip getmədi.
+- **Loqonun yeri məlumdursa** (siyahıda nüsxənin `qutu` sahəsi, `[x0, y0, x1, y1]`, yalnız küncdə və kiçik) o qutu (`loqo_ortuk`) montajın örtük addımına (`ortukluSec`) tapmanın qutuları ilə birlikdə verilir: eyni qərar (`qerar`), eyni təmizləmə və yoxlamalar. Öz bulanıq yamağımız da yoxlandı (iş 47648814292): tapma yamağın özünü «nişan: logo» kimi tutdu. Səbəb: iş 47644906764-də Qaraca qızın Azərbaycanfilm nişanını ümumi tapma bir kadrda gördü, yaxın kadrlarda görmədi — klip getmədi.
 - **Dil hökmü üçün ən az 20 söz** (`DIL_MIN_SOZ`): az danışıqlı pəncərə nüsxəni atmır.
 - Önizləmədə film seçmək: `xeber` girişinə filmin adı və ya nüsxə (`rutube:<nömrə>`) yazılır.
 

@@ -288,7 +288,7 @@ test("kino: preview of one film (VIDEO_XEBER) — copy forced by sayt:id; no sce
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
-test("kino: a corner logo given in the list is blurred while cutting; only a small box in a corner is accepted", () => {
+test("kino: a corner logo whose place is in the list goes to the cover step (same decision and checks); only a small box in a corner is accepted", async () => {
   assert.deepEqual(K.qutuOf([0.125, 0.025, 0.25, 0.16]), { x0: 0.125, y0: 0.025, x1: 0.25, y1: 0.16 });
   assert.equal(K.qutuOf([0.4, 0.4, 0.6, 0.6]), null, "mərkəz — loqo deyil");
   assert.equal(K.qutuOf([0, 0, 0.5, 0.5]), null, "çox böyük");
@@ -298,28 +298,23 @@ test("kino: a corner logo given in the list is blurred while cutting; only a sma
     try { return K.siyahi(f); } finally { fs.rmSync(f, { force: true }); } })();
   assert.deepEqual(kat.menbeler[0].fayllar[0].qutu, { x0: 0.125, y0: 0.025, x1: 0.25, y1: 0.16 });
   assert.equal(kat.menbeler[0].fayllar[1].qutu, undefined);
-  const arg = [];
-  K.sahneKes("p.mkv", 1, 30, path.join(os.tmpdir(), "yox.mp4"), { qutu: kat.menbeler[0].fayllar[0].qutu, run: (c, a) => arg.push(...a) });
-  const vf = arg[arg.indexOf("-vf") + 1];
-  assert.match(vf, /crop=trunc\(iw\*0\.1250\/2\)\*2:trunc\(ih\*0\.1350\/2\)\*2:trunc\(iw\*0\.1250\):trunc\(ih\*0\.0250\),boxblur=lr=min\(w\\,h\)/);
-  assert.match(vf, /overlay=trunc\(W\*0\.1250\):trunc\(H\*0\.0250\)$/);
-  const arg2 = [];
-  K.sahneKes("p.mkv", 1, 30, path.join(os.tmpdir(), "yox.mp4"), { run: (c, a) => arg2.push(...a) });
-  assert.ok(!arg2.includes("-vf"), "loqosuz nüsxə — filtr yoxdur");
+  // Seçimdə: tapma loqonu görməsə də siyahının qutusu təmizlənəcəklərə (sil) düşür.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kino-lq-")), old = process.env.GITHUB_OUTPUT;
+  process.env.GITHUB_OUTPUT = path.join(dir, "out.txt");
+  try {
+    const kino = async ({ dir: d }) => { fs.writeFileSync(path.join(d, "klip-menbe.mp4"), "mp4");
+      return { id: "kino00000000000a", tur: "kino", kind: "kino", title: "Səhnə", text: "Mətn.", menbeVideo: { file: "klip-menbe.mp4" }, loqo_ortuk: { x0: 0.125, y0: 0.025, x1: 0.25, y1: 0.16 } }; };
+    const logs = [];
+    const args = { articles: [], env: { VIDEO_ACAR: "1", VIDEO_TUR: "kino", VIDEO_ON_YOXLA: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), dir, log: s => logs.push(s), kino };
+    const got = await SV.ortukluSec(args, { log: s => logs.push(s), tapFn: async () => ({ sil: [], qutular: [], yol: "gemini+statik", ms: 900, uzler: [] }), izTap: () => null, olcuFn: () => ({ w: 1920, h: 1080, dur: 35 }) });
+    assert.ok(got, logs.join("\n"));
+    const j = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
+    assert.deepEqual(j.ortuk.sil.map(b => [b.x0, b.y0, b.x1, b.y1, b.tip]), [[0.125, 0.025, 0.25, 0.16, "loqo"]]);
+    assert.match(logs.join("\n"), /yad örtük — 1 örtük \(loqo\), montajda təmizlənir/);
+  } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; fs.rmSync(dir, { recursive: true, force: true }); }
   // Az danışıq: dil bilinmir, nüsxə atılmır.
   assert.deepEqual(K.dilHokmu({ audio: true, dil: "hu", dil_p: 0.7, soz: 3 }), {});
   assert.match(K.dilHokmu({ audio: true, dil: "ru", dil_p: 0.9, soz: K.DIL_MIN_SOZ }).yox, /rusca/);
-});
-
-const ffm = require("child_process").spawnSync("ffmpeg", ["-version"]).status === 0;
-test("kino: with real ffmpeg the logo blur filter runs and the scene file is written", { skip: !ffm && "ffmpeg yoxdur" }, () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kino-ff-"));
-  try {
-    const src = path.join(dir, "p.mkv"), out = path.join(dir, "s.mp4");
-    require("child_process").execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=s=640x360:d=4:r=25", "-f", "lavfi", "-i", "sine=d=4", "-c:v", "libx264", "-c:a", "aac", "-shortest", src]);
-    assert.equal(K.sahneKes(src, 0.5, 3.5, out, { qutu: K.qutuOf([0.125, 0.025, 0.25, 0.16]) }), "");
-    assert.ok(fs.statSync(out).size > 10e3);
-  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
 test("kino: a rights warning stops kino on that platform only, with a «[nəzarətçi]» issue; other types and platforms go on", async () => {
