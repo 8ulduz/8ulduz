@@ -73,7 +73,8 @@ async function planla(state, { run, net, m = {}, sebeb = "", gozle, env = proces
   const x = await dispatch({ env, fetch: f, run, net, gecikme, girisler: fbig ? {} : girisler, ...(fbig ? { pt, cehd } : {}) });
   if (x) { log(`::warning::${net}: sonra göndər — dispatch alınmadı (${x}); növbəti dövrədə yenidən`); return { yox: x }; }
   Object.assign(e, { planT: Math.floor(sec), gecikme, cehd: (Number(e.cehd) || 0) + 1, sebeb: String(sebeb || e.sebeb).slice(0, 200), ...(fbig ? { planC: Number(cehd) } : {}) });
-  log(`${net}: sonra göndər — ${e.title || e.id} (iş ${run}) ${gecikme} dəq sonra (video-yeniden, ${e.cehd}-ci plan; səbəb: ${String(sebeb).slice(0, 120)})`);
+  // FB/IG: pt və cehd jurnalda — video-yeniden-i əl ilə işlətmək üçün (meta işi onlarsız işləmir; koordinator, 2026-12-06).
+  log(`${net}: sonra göndər — ${e.title || e.id} (iş ${run}) ${gecikme} dəq sonra (video-yeniden, ${e.cehd}-ci plan${fbig ? `, pt ${pt}, cehd ${cehd}` : ""}; səbəb: ${String(sebeb).slice(0, 120)})`);
   return { plan: true, gecikme };
 }
 // Göndərildi: növbədə qeyd (bir də planlanmır).
