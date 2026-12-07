@@ -196,6 +196,7 @@ jobs:
             .github/video-sahib.json
             .github/scripts/sahib-bot.cjs
             .github/scripts/veb-video.cjs
+            .github/scripts/ig-url.cjs
             .github/scripts/video_ses.py
             .github/scripts/video_qrup.py
             .github/scripts/video-ortuk.cjs
@@ -928,6 +929,12 @@ jobs:
           VIDEO_IG_POLL_MS: ${{ vars.VIDEO_IG_POLL_MS }}       # Instagram emalının yoxlanma addımı (5 000 ms)
           VIDEO_IG_HISSELI: ${{ vars.VIDEO_IG_HISSELI }}       # «1» — hissəli yükləmə (susmaya görə sönük, 2026-12-06: IG rupload hissələri yığmır)
           VIDEO_IG_EHTIYAT: ${{ vars.VIDEO_IG_EHTIYAT }}       # «0» — Instagram bitreyt ehtiyatı yox
+          # Instagram ünvan yolu (ig-url.cjs, 2026-12-07): Meta faylı R2-dəki müvəqqəti imzalı ünvandan çəkir; VIDEO_IG_URL=0 söndürür.
+          VIDEO_IG_URL: ${{ vars.VIDEO_IG_URL }}
+          R2_ENDPOINT: ${{ github.event_name != 'pull_request' && secrets.R2_ENDPOINT || '' }}
+          R2_ACCESS_KEY_ID: ${{ github.event_name != 'pull_request' && secrets.R2_ACCESS_KEY_ID || '' }}
+          R2_SECRET_ACCESS_KEY: ${{ github.event_name != 'pull_request' && secrets.R2_SECRET_ACCESS_KEY || '' }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}   # seçimdəki kimi (yoxsa paylaşma v27.0-da qalır)
           # Nəzarətçinin blokları paylaşmadan dərhal əvvəl təzə oxunur (video-blok.cjs).
           VIDEO_BLOK: '1'
