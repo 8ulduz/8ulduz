@@ -96,7 +96,7 @@ test("diktor: render takes the translation path with the narrator (no caption), 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "diktor-"));
   try {
     fs.writeFileSync(path.join(dir, "klip-menbe.mp4"), "x");
-    const x = { ...fixture, id: "dikt".padEnd(16, "0"), kind: "x", tur: "x", qisa: "Komanda oyuna hazırdır", menbeVideo: { file: "klip-menbe.mp4", kredit: "@a (X)" },
+    const x = { ...fixture, id: "dikt".padEnd(16, "0"), kind: "x", tur: "x", movzu: "xeber", qisa: "Komanda oyuna hazırdır", menbeVideo: { file: "klip-menbe.mp4", kredit: "@a (X)" },
       ses_qrup: { grup: 2, qol: "altyazi", sebeb: "xarici dildə danışıq (en 0.99)", dil: "en" }, ses: false, orijinal_ses: true, tercume: { dil: "en", ehate: 0.97, seqmentler: SEG } };
     const logs = [], ses = [];
     const opt = spans => ({ policy: () => "", cats, log: s => logs.push(s), base: dir, voice: false, env: { VIDEO_SERHED: "0", VIDEO_SAHNE: "0" },
@@ -132,7 +132,7 @@ test("diktor: the coverage gate counts no-voice lines (dubbed + no-voice ≥ 90%
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "diktorsuz-"));
   try {
     fs.writeFileSync(path.join(dir, "klip-menbe.mp4"), "x");
-    const x = tc => ({ ...fixture, id: "dzsz".padEnd(16, "0"), kind: "x", tur: "x", qisa: "Komanda oyuna hazırdır", menbeVideo: { file: "klip-menbe.mp4", kredit: "@a (X)" },
+    const x = tc => ({ ...fixture, id: "dzsz".padEnd(16, "0"), kind: "x", tur: "x", movzu: "xeber", qisa: "Komanda oyuna hazırdır", menbeVideo: { file: "klip-menbe.mp4", kredit: "@a (X)" },
       ses_qrup: { grup: 2, qol: "altyazi", sebeb: "xarici dildə danışıq (en 0.99)", dil: "en" }, ses: false, orijinal_ses: true, tercume: { dil: "en", seqmentler: SEG, ...tc } });
     const logs = [];
     const opt = { policy: () => "", cats, log: s => logs.push(s), base: dir, voice: false, env: { VIDEO_SERHED: "0", VIDEO_SAHNE: "0" },
