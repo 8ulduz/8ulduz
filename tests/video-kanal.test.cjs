@@ -242,8 +242,11 @@ test("kanal: Telegram — the channel's recent videos with enough text, ranked b
     { tur: "kanal", kind: "kanal", platforma: "telegram", source: "Modern.az", sourceUrl: "https://t.me/modern_azz/95488", sayt: "https://modern.az/", title: BESIKTAS.basliq, kredit: "Modern.az (Telegram)", klip_boyu: 30 });
   assert.equal(x.text, BESIKTAS.text);
   assert.deepEqual(got, [["https://cdn4.telesco.pe/file/660fe4f5ea.mp4?token=sinaq", "https://t.me/"]], "yalnız seçilənin faylı");
-  // Qısa mətnli video (95490, ~150 simvol) bir də sınanmır; mətnsiz post (95487) namizəd deyil; oxunmayan kanal (oxuaze) jurnalda.
-  assert.ok(state.skip[K.tgNamized(K.tgKanal(KANAL).postlar[2], { kanal: "modern_azz" }).id]);
+  // Qısa mətnli video (95490, ~150 simvol) namizəd deyil; eyni hadisənin sayt xəbəri yoxdur — «işlənib» yazılmır, xəbər düşəndə
+  // tamamlanır (sahib, 2026-12-07; tests/kanal-qisa-metn.test.cjs). Mətnsiz post (95487) namizəd deyil; oxunmayan kanal (oxuaze) jurnalda.
+  const qisa = K.tgNamized(K.tgKanal(KANAL).postlar[2], { kanal: "modern_azz" });
+  assert.ok(qisa.metn.length < K.METN_MIN && qisa.video, `${qisa.metn.length}`);
+  assert.ok(!state.skip?.[qisa.id] && x.sourceUrl !== qisa.link);
   assert.ok(logs.some(s => /t\.me\/s\/oxuaze oxunmadı/.test(s)), logs.join(" | "));
   assert.ok(state.km["tg:modern_azz"] && state.km["tg:oxuaze"], "növbə");
   assert.ok(!seen.asked.some(u => u.startsWith("https://graph.facebook.com/")), "Instagram söndürülüb — sorğu yoxdur");

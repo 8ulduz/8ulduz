@@ -324,12 +324,60 @@ function igNamized(x, m) {
     fwd: null, esli: text, metn: metnTemiz(text), muellif: muellifOf(text, [m.hesab]) };
 }
 
-async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, deps = {} }) {
+// Qısa paylaşımın faktları eyni hadisənin sayt xəbərindən (sahib, 2026-12-07: «Hər ikisi olsun»). Ölçü (7.12, 11:40–14:50): Telegram-da faylı
+// olan ~22 videodan yalnız 3-nün mətni METN_MIN-ə (180) çatırdı — «"Qarabağ"ın futbolçuları balaca azarkeşləri belə sevindirdilər» (62),
+// «Gəncə prospekti istiliklə təchiz edilməyib» (42) videosuz qaldı. Kanallar başlığı yazır, faktlar saytdadır. Burada mətnə yalnız EYNİ
+// hadisənin lent xəbəri (canlı lent də, saytın qaydasından keçmiş) qoşulur; METN_MIN, çıxış qapıları (≥3 cümlə, checkText — faktlar bu
+// mənbə mətnindən yoxlanır), kadr və başlıq-kadr yoxlaması dəyişmir. Eyni hadisə: xəbər paylaşımdan FAKT_EVVEL_H saat əvvəl ilə FAKT_SONRA_H
+// saat sonra arasındadır, paylaşımın birinci sətri ilə xəbərin başlığından qısasının kök sözlərinin ən az FAKT_ORAN-ı (ən az FAKT_MIN kök) ortaqdır və
+// birinci sətirdəki hər rəqəm (hesab, tarix, say) xəbərdə var. «Qurban Qurbanov püşkü dəyərləndirdi»yə həmin adamın başqa müsahibəsi,
+// «1:1»-ə «1:2» qoşulmur. Uyğun xəbər yoxdursa paylaşım əvvəlki kimi ötürülür, amma «işlənib» yazılmır: sayt xəbəri çox vaxt kanaldan bir
+// neçə dəqiqə sonra düşür — növbəti dövrə yenə yoxlayır (təzəlik həddi AZ_YAS_DEQ qalır).
+const FAKT_EVVEL_H = 6, FAKT_SONRA_H = 2, FAKT_ORAN = 0.75, FAKT_MIN = 3, FAKT_MAX = 900;
+const FAKT_STOP = new Set(["belə", "daha", "üçün", "olub", "olan", "edib", "edil", "bunu", "həmi", "sonr", "artı", "barə", "haqq", "video", "foto", "yeni", "xəbə"]);
+const kokler5 = t => [...new Set((String(t || "").toLocaleLowerCase("az").match(/\p{L}{4,}/gu) || []).map(w => w.slice(0, 5)).filter(w => !FAKT_STOP.has(w.slice(0, 4))))];
+const reqemler = t => String(t || "").match(/\d+(?:[.,:]\d+)*/g) || [];
+function faktXeberi(c, articles, { policy = () => false, D = dil() } = {}) {
+  const ilk = String(c.esli || c.metn || "").split("\n").map(x => clean(x)).find(x => (x.match(/\p{L}/gu) || []).length >= 3) || "";
+  const P = kokler5(ilk), num = reqemler(ilk);
+  if (P.length < FAKT_MIN || !c.at) return null;
+  let best = null;
+  for (const a of articles || []) {
+    const at = Date.parse(a?.publishedAt || "");
+    if (!a?.title || !Number.isFinite(at) || at < c.at - FAKT_EVVEL_H * 3600e3 || at > c.at + FAKT_SONRA_H * 3600e3) continue;
+    if (a.lang && D.lent?.dil && a.lang !== D.lent.dil) continue;
+    const A = new Set(kokler5(a.title)), ortaq = P.filter(w => A.has(w)).length;
+    if (ortaq < FAKT_MIN || ortaq / Math.min(P.length, A.size) < FAKT_ORAN) continue;
+    const metn = `${clean(a.title)} ${clean(a.summary)}`;
+    if (num.some(n => !metn.includes(n))) continue;
+    if (!clean(a.summary) || policy(a) || muxalifetMetn(metn)) continue;
+    const bal = ortaq / Math.min(P.length, A.size);
+    if (!best || bal > best.bal || (bal === best.bal && at > best.at)) best = { a, bal, at };
+  }
+  return best?.a || null;
+}
+// Qısa paylaşımın tamamlanmış nüsxəsi (metn — paylaşım + sayt xəbəri; esli dəyişmir) və ya null.
+function faktla(c, articles, o = {}) {
+  if (!c?.video || c.metn.length >= METN_MIN) return null;
+  const a = faktXeberi(c, articles, o);
+  if (!a) return null;
+  const ek = S.cut(`${clean(a.title)}. ${clean(a.summary)}`, FAKT_MAX);
+  return { ...c, metn: `${c.metn ? `${c.metn}\n\n` : ""}${ek}`.slice(0, METN_MAX), fakt: { id: a.id, source: a.source || "", title: clean(a.title) } };
+}
+async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, deps = {}, articles = [] }) {
   const read = deps.oxu || oxu, out = [], sec = Math.floor(now / 1000), say = { yox: 0 };
-  const al = c => {
+  const al = c1 => {
+    let c = c1;
     if (c?.id) { const gs = (state.gs ||= {}); gs[c.id] ||= sec; }   // ilk görünmə (sosial-video.cjs ilkGor) — gecikmənin aşkarlama hissəsi
-    const r = suz(c, { now, o: o[p], state, policy });
+    let r = suz(c, { now, o: o[p], state, policy });
     if (r.bos) return;
+    if (/mətn qısadır/.test(r.yox || "")) {
+      const t = faktla(c1, articles, { policy });
+      if (!t) return;   // uyğun sayt xəbəri hələ yoxdur — ötürülür, «işlənib» yazılmır (növbəti dövrə yenə yoxlayır)
+      c = t; r = suz(c, { now, o: o[p], state, policy });
+      if (r.bos) return;
+      if (!r.yox) log(`kanal videosu: qısa paylaşımın faktları eyni hadisənin sayt xəbərindən — ${t.fakt.source}: «${t.fakt.title}» — ${c.link}`);
+    }
     if (r.yox) { (state.skip ||= {})[c.id] = sec; say.yox++; if (!/qısadır|video \d|dilində deyil/.test(r.yox)) log(`kanal videosu: ötürülür (${r.yox}) — ${c.link}`); return; }
     out.push({ ...c, bal: bal(c, now, undefined, o[p]) });
   };
@@ -515,7 +563,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   const plat = el ? [el.platforma] : sirada;
   const t = Math.floor(now / 1000);
   for (const p of plat) {
-    const pool = el ? [el] : await namizedler(p, { list, state, now, o, env, fetch: f, policy, log, deps });
+    const pool = el ? [el] : await namizedler(p, { list, state, now, o, env, fetch: f, policy, log, deps, articles });
     if (!pool.length) { log(`kanal videosu: ${AD[p]} — təzə, faylı açıq, mətni yetən video yoxdur`); continue; }
     fs.mkdirSync(dir, { recursive: true });
     for (const c of pool.slice(0, CEHD)) {
@@ -667,5 +715,5 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
 }
 
 module.exports = { oxu, FAYL, AD, ACAR, TG_SAY, IG_SINAQ, CEHD, METN_MIN, HED, qayda, norm, kokler, muxalifet, muxalifetMetn, kecerli, menbeler, TG_FAYL, sayi, muddet,
-  tgMetn, tgPostlar, tgKanal, bizimdir, igHesab, IG_HESAB, igMedia, yukOf, metaYuk, YUK_HEDD, YUK_DEQ, gizle, metnTemiz, muellifOf, kredit, options, dueBir, sira, due, novbe, suz, bal, tgNamized, igNamized,
+  tgMetn, tgPostlar, tgKanal, bizimdir, faktXeberi, faktla, FAKT_ORAN, FAKT_MIN, igHesab, IG_HESAB, igMedia, yukOf, metaYuk, YUK_HEDD, YUK_DEQ, gizle, metnTemiz, muellifOf, kredit, options, dueBir, sira, due, novbe, suz, bal, tgNamized, igNamized,
   namizedler, elIle, elNamized, PROMPT, promptOf, metnYaz, xeberTap, hazirla, erkenOrtuk, EVEZ_MAX, tgEmbed, KADR_PROMPT, kadrPromptOf, kadrYoxla };
