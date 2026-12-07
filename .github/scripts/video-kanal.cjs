@@ -166,14 +166,26 @@ async function gjson(url, f) {
 // qalır (IG_HESAB): isti iş bir prosesdə ~45 s-dən bir seçir, IG_USER_ID (Variables) qoyulmayıb — hər dövrədə bu sorğu Meta-nın saatlıq
 // tətbiq həddinə (#4) saatda ~80 sorğu əlavə edirdi (2026-12-07, iş 47833963728: «Application request limit reached»).
 const IG_HESAB = new Map();
-async function igHesab(env, f) {
+// Bizim hesabın nömrəsi işlər arasında da saxlanır (koordinator, 2026-12-07): state.ig = { p: FB_PAGE_ID, id, t } IG_HESAB_SAAT saat.
+// Tapılanda nömrə jurnala bir dəfə açıq yazılır — sirr deyil, IG_USER_ID Variables-a yazıla bilər (token yazılmır).
+const IG_HESAB_SAAT = 24;
+async function igHesab(env, f, { state = null, now = Date.now(), log = () => {} } = {}) {
   if (/^\d{5,25}$/.test(String(env.IG_USER_ID || ""))) return env.IG_USER_ID;
   if (!env.FB_PAGE_ID) return "";
   if (IG_HESAB.has(env.FB_PAGE_ID)) return IG_HESAB.get(env.FB_PAGE_ID);
+  const sec = Math.floor(now / 1000), k = state?.ig;
+  if (k && String(k.p) === String(env.FB_PAGE_ID) && /^\d{1,25}$/.test(String(k.id || "")) && sec - Number(k.t) < IG_HESAB_SAAT * 3600 && Number(k.t) <= sec) {
+    IG_HESAB.set(env.FB_PAGE_ID, String(k.id));
+    return String(k.id);
+  }
   const j = await gjson(`${graph(env)}${encodeURIComponent(env.FB_PAGE_ID)}?${new URLSearchParams({ fields: "instagram_business_account", access_token: env.FB_PAGE_TOKEN })}`, f);
   const id = String(j?.instagram_business_account?.id || "");
-  if (id) IG_HESAB.set(env.FB_PAGE_ID, id);
-  return id;
+  if (/^\d{1,25}$/.test(id)) {
+    IG_HESAB.set(env.FB_PAGE_ID, id);
+    if (state) { if (state.ig?.id !== id) log(`instagram: bizim hesabın nömrəsi ${id} — IG_USER_ID Variables-a yazıla bilər`); state.ig = { p: String(env.FB_PAGE_ID), id, t: sec }; }
+    return id;
+  }
+  return "";
 }
 // Meta tətbiqinin saatlıq həddi paylaşımla ortaqdır (eyni FB_PAGE_TOKEN, eyni tətbiq): #4-də Instagram/Facebook-a dərc də dayanır
 // (sosial-video.cjs GERI_KOD — tezliyin sığortası; video-hesab.cjs YUK_HEDD). Oxuma paylaşımı qorumalıdır: x-app-usage (faizlə) YUK_HEDD-ə
@@ -402,7 +414,7 @@ async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, 
     if (!oxunacaq.length) return out;   // hamısı INSTAGRAM_OXU_S-dən tez oxunub — Meta-ya sorğu (hesabın nömrəsi də) yoxdur
     const yuk = metaYuk(state, now);
     if (yuk) { log(`kanal videosu: ${yuk}`); return out; }
-    const ig = await (deps.igHesab || igHesab)(env, f);
+    const ig = await (deps.igHesab || igHesab)(env, f, { state, now, log });
     if (!ig) { log("kanal videosu: Instagram — bizim hesabın nömrəsi (IG_USER_ID) tapılmadı, ötürülür"); return out; }
     for (const m of oxunacaq) {
       const r = await (deps.igMedia || igMedia)(m.hesab, { ig, env, fetch: f });
@@ -454,7 +466,7 @@ async function elNamized(y, { list, state, now, o, env, fetch: f, policy, log, d
     }
   }
   if (!c && y.platforma !== "telegram") {
-    const ig = env.FB_PAGE_TOKEN ? await (deps.igHesab || igHesab)(env, f) : "";
+    const ig = env.FB_PAGE_TOKEN ? await (deps.igHesab || igHesab)(env, f, { state, now, log }) : "";
     if (!ig) log("kanal videosu: əl ilə — Instagram oxunmur (FB_PAGE_TOKEN və ya bizim hesabın nömrəsi yoxdur)");
     for (const m of ig ? list.instagram : []) {
       const r = await igMedia(m.hesab, { ig, env, fetch: f });
@@ -715,5 +727,5 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
 }
 
 module.exports = { oxu, FAYL, AD, ACAR, TG_SAY, IG_SINAQ, CEHD, METN_MIN, HED, qayda, norm, kokler, muxalifet, muxalifetMetn, kecerli, menbeler, TG_FAYL, sayi, muddet,
-  tgMetn, tgPostlar, tgKanal, bizimdir, faktXeberi, faktla, FAKT_ORAN, FAKT_MIN, igHesab, IG_HESAB, igMedia, yukOf, metaYuk, YUK_HEDD, YUK_DEQ, gizle, metnTemiz, muellifOf, kredit, options, dueBir, sira, due, novbe, suz, bal, tgNamized, igNamized,
+  tgMetn, tgPostlar, tgKanal, bizimdir, faktXeberi, faktla, FAKT_ORAN, FAKT_MIN, igHesab, IG_HESAB, IG_HESAB_SAAT, igMedia, yukOf, metaYuk, YUK_HEDD, YUK_DEQ, gizle, metnTemiz, muellifOf, kredit, options, dueBir, sira, due, novbe, suz, bal, tgNamized, igNamized,
   namizedler, elIle, elNamized, PROMPT, promptOf, metnYaz, xeberTap, hazirla, erkenOrtuk, EVEZ_MAX, tgEmbed, KADR_PROMPT, kadrPromptOf, kadrYoxla };
