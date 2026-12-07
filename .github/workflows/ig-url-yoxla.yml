@@ -1,0 +1,43 @@
+name: Instagram ünvan yolu — R2 yoxlaması
+# Yalnız əl ilə: ig-url.cjs-in R2 hissəsini yoxlayır (heç bir sosial şəbəkəyə toxunmur). Kiçik sınaq mp4 R2-yə ig-tmp/ altına yazılır,
+# imzalı ünvan curl ilə soruşulur (200, video/mp4), fayl silinir və ünvanın artıq işləmədiyi yoxlanır.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  yoxla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/scripts/veb-video.cjs
+            .github/scripts/ig-url.cjs
+          sparse-checkout-cone-mode: false
+      - name: R2 ünvan yolu
+        env:
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          node -e '
+          const IU = require("./.github/scripts/ig-url.cjs");
+          (async () => {
+            const buf = Buffer.concat([Buffer.from([0,0,0,0x18]), Buffer.from("ftypmp42"), Buffer.alloc(4000, 7)]);
+            const t = await IU.hazirla(buf);
+            if (!t) { console.log("::error::R2 açarı yoxdur"); process.exit(1); }
+            if (t.xeta) { console.log("::error::" + t.xeta); process.exit(1); }
+            const r = await fetch(t.url);
+            const b = Buffer.from(await r.arrayBuffer());
+            console.log("imzalı ünvan:", r.status, r.headers.get("content-type"), b.length, "bayt");
+            if (r.status !== 200 || b.length !== buf.length) { await t.sil(); console.log("::error::imzalı ünvan işləmir"); process.exit(1); }
+            console.log("silindi:", await t.sil());
+            const r2 = await fetch(t.url);
+            console.log("silinəndən sonra:", r2.status);
+            if (r2.status === 200) { console.log("::error::fayl silinmədi"); process.exit(1); }
+          })();
+          '
