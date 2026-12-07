@@ -50,5 +50,5 @@ test("ötürüldü: a deliberate montage rejection is a notice (not red) on live
   assert.match(blok, /if \[ "\$EVENT" = "pull_request" \]; then echo "::error::Montaj qapısı.*exit 1; fi/);
   assert.match(blok, /echo "atla=1" >> "\$GITHUB_OUTPUT"/);
   assert.match(wf, /id: yoxla\n\s+if: steps\.sec\.outputs\.hazir == '1' && steps\.montajqapi\.outputs\.atla != '1'/);
-  assert.match(wf, /\(failure\(\) \|\| steps\.montajqapi\.outputs\.atla == '1'\) && steps\.sec\.outputs\.hazir == '1'/);
+  assert.match(wf, /\$\{\{ \(failure\(\) \|\| steps\.montajqapi\.outputs\.atla == '1'\) && steps\.sec\.outputs\.hazir == '1'/);
 });
