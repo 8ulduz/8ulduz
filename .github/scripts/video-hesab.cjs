@@ -261,7 +261,8 @@ async function namizedler({ list, state, now, o, env, fetch: f, policy, log, dep
     if (dolu) { log(`hesab videosu: Graph API istifadəsi ${state.hu.p}% — bu dövrədə daha oxunmur`); break; }
     const r = await oxu(m.hesab, { ig, env, fetch: f });
     (state.km ||= {})[`hs:${m.hesab}`] = sec;
-    if (r.error) { log(`hesab videosu: @${m.hesab} oxunmadı — ${r.error}`); if (r.limit) break; continue; }
+    // Həddin cavabı (#4 …): YUK_DEQ dəqiqə Instagram hesabları oxunmur — kanal videosu (video-kanal.cjs metaYuk) da eyni state.hu-nu oxuyur.
+    if (r.error) { log(`hesab videosu: @${m.hesab} oxunmadı — ${r.error}`); if (r.limit) { state.hu = { t: sec, p: 100 }; break; } continue; }
     const reels = reelsOf(r);
     let n = 0;
     for (const x of reels) n += al(namized(x, m));
