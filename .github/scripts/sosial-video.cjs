@@ -312,7 +312,10 @@ function readState(file, now) {
     // ho: hesab → { n, t } — klipi dalbadal yad örtükdən rədd olunan hesab (VHS.ortukReddi; paylaşılanda sıfırlanır).
     // Kino videosu (video-kino.cjs): gedən klip 400 gün (kv), rədd olunan 60 gün (kx), film → son vaxt 30 gün (kf; 14 günlük qayda),
     // kd: nüsxənin dili və keyfiyyəti (60 gün; rusca dublyaj, < 480p atılır), kp: filmin yoxlanmış pəncərələri (400 gün; eyni səhnə təkrar gəlmir), kk: Wikidata-nın film yaddaşı (30 gün; tapılmayan 3 gün).
-    kv: uzun(s.kv, 400), kx: uzun(s.kx, 60), kf: uzun(s.kf, 30), kd: Object.fromEntries(Object.entries(s.kd && typeof s.kd === "object" && !Array.isArray(s.kd) ? s.kd : {}).filter(([, o]) => o && sec - Number(o.t) < 60 * 86400)),
+    kv: uzun(s.kv, 400), kx: uzun(s.kx, 60), kf: uzun(s.kf, 30),
+    // kg: kinonun Gemini günü { g: UTC günü, n: uğurlu sorğu, s: son alınmayan cəhd } (VKN.options gunGemini, tekrarMin) — 2 gün.
+    ...(s.kg && typeof s.kg === "object" && /^\d{4}-\d{2}-\d{2}$/.test(String(s.kg.g || "")) && sec - Date.parse(`${s.kg.g}T00:00:00Z`) / 1000 < 2 * 86400 ? { kg: { g: s.kg.g, n: Number(s.kg.n) || 0, ...(Number(s.kg.s) > 0 ? { s: Number(s.kg.s) } : {}) } } : {}),
+    kd: Object.fromEntries(Object.entries(s.kd && typeof s.kd === "object" && !Array.isArray(s.kd) ? s.kd : {}).filter(([, o]) => o && sec - Number(o.t) < 60 * 86400)),
     kp: Object.fromEntries(Object.entries(s.kp && typeof s.kp === "object" && !Array.isArray(s.kp) ? s.kp : {}).filter(([, o]) => o && Array.isArray(o.p) && sec - Number(o.t || o.bitdi || 0) < 400 * 86400)),
     kk: Object.fromEntries(Object.entries(s.kk && typeof s.kk === "object" ? s.kk : {}).filter(([, o]) => o && sec - Number(o.t) < 30 * 86400)),
     hv: uzun(s.hv, 400), hx: uzun(s.hx, 60), hs: keep(s.hs), hm: s.hm && typeof s.hm === "object" && !Array.isArray(s.hm) ? Object.fromEntries(Object.entries(s.hm).filter(([, o]) => o && sec - Number(o.t) < 8 * 86400)) : {}, ho: s.ho && typeof s.ho === "object" && !Array.isArray(s.ho) ? Object.fromEntries(Object.entries(s.ho).filter(([, o]) => o && sec - Number(o.t) < KEEP_S)) : {}, hc: s.hc && typeof s.hc === "object" && !Array.isArray(s.hc) ? s.hc : {}, ...(s.hu && typeof s.hu === "object" ? { hu: s.hu } : {}), ...(s.ig && typeof s.ig === "object" && /^\d{1,25}$/.test(String(s.ig.id || "")) && sec - Number(s.ig.t) < 86400 ? { ig: { p: String(s.ig.p || ""), id: String(s.ig.id), t: Number(s.ig.t) } } : {}),
@@ -1669,9 +1672,9 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     log(`video: ${trk?.redd || usq ? "namizəd" : "klip"} götürülmür (${redd}) — ${x.title}; növbəti namizəd`);
     const skip = { ...(args.state.skip || {}) };   // bu cəhddə ötürülən namizədlər yadda qalsın (bir də yoxlanmasın)
     const hx = { ...(args.state.hx || {}) };       // hesab videosunun rədləri (video-hesab.cjs, 60 gün): geri qaytarmada itməsin
-    const kx = { ...(args.state.kx || {}), ...(x.tur === "kino" ? { [x.id]: Math.floor(args.now / 1000) } : {}) }, kk = { ...(args.state.kk || {}) }, kp = { ...(args.state.kp || {}) }, kd = { ...(args.state.kd || {}) };   // kino (video-kino.cjs)
+    const kx = { ...(args.state.kx || {}), ...(x.tur === "kino" ? { [x.id]: Math.floor(args.now / 1000) } : {}) }, kk = { ...(args.state.kk || {}) }, kp = { ...(args.state.kp || {}) }, kd = { ...(args.state.kd || {}) }, kg = args.state.kg;   // kino (video-kino.cjs)
     for (const k of Object.keys(args.state)) delete args.state[k];
-    Object.assign(args.state, snap, { skip: { ...(snap.skip || {}), ...skip, [x.id]: Math.floor(args.now / 1000) }, hx: { ...(snap.hx || {}), ...hx }, kx: { ...(snap.kx || {}), ...kx }, kk: { ...(snap.kk || {}), ...kk }, kp: { ...(snap.kp || {}), ...kp }, kd: { ...(snap.kd || {}), ...kd } });
+    Object.assign(args.state, snap, { skip: { ...(snap.skip || {}), ...skip, [x.id]: Math.floor(args.now / 1000) }, hx: { ...(snap.hx || {}), ...hx }, kx: { ...(snap.kx || {}), ...kx }, kk: { ...(snap.kk || {}), ...kk }, kp: { ...(snap.kp || {}), ...kp }, kd: { ...(snap.kd || {}), ...kd }, ...(kg ? { kg } : {}) });
     if (x.tur === "hesab") VHS.ortukReddi(args.state, x, args.now);
     // Sahibin növbəsi: səbəb jurnala, Türkiyə payı cəhd sayılmır (sabah).
     if (x.sahib && env.VIDEO_PAYLAS !== "0") sahibXeta(args.state, x.sahib, redd, args.now, log, { tr: Boolean(trk?.redd) && !trk.sira, sira: Boolean(trk?.sira) });

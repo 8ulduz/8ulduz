@@ -702,12 +702,18 @@ Nüsxə şərtləri (koordinator, 2026-12-06):
   - kadrda görünməyən cümlə silinir;
   - duruş və hərəkət feli (oturub, dayanıb, qaçır, gəzir …) cümlədəki hər subyekt üçün ayrıca yoxlanır: yoxlayıcı hər subyekti öz sübut kadrı ilə qaytarır, biri görünmürsə cümlə silinir (kişi oturub, qız ayaq üstədir → «oturub danışırlar» keçmir);
   - qohumluq (ata, ana, oğul, qardaş, bacı, ər, arvad, nənə, baba, valideyn, övlad …) kadr iddiasıdır və kadrdan sübut olunmur: belə cümlə mətnə düşmür, başlıq görünüşlə yazılır (kişi, qadın, qız, oğlan);
+  - hal dəyişən hərəkət (çıxarır, geyinir, açır, bağlayır, götürür, qoyur, verir, alır, uzadır, oturur, qalxır; «-araq», «-ıb» formasında da) əvvəlki və sonrakı halın öz kadrları ilə, ardıcıllıqla sübut olunur (sahib, 2026-12-07 — A, «O qızı tapın» 17:50: «plaşını çıxararaq» keçmişdi, kadrda plaş əvvəl əldə, sonra əyində idi — geyinir). Kod feli iddiada özü tapır (`DEYISME`, `deyismeHokmu`): yoxlayıcı onu `hereketler`-də əvvəl < sonra kadrları ilə verməli, öz kadr təsvirində əks hərəkət («geyinir») və əks hal («əynindədir») olmamalıdır. Bu #738-in qaydasıdır («hərəkətin özü və ya aydın nəticəsi»), eyni yoxlayıcı sorğusunda — yeni Gemini sorğusu yoxdur;
   - başlıq təsdiqlənməsə və ya öz qaydasını pozsa (feilsiz, qiymətləndirmə sözü, 2 sətirə sığmır), təsdiqlənmiş cümlədən qurulur;
   - mətnə təsdiqlənən ilk 2 cümlə düşür;
   - sorğu alınmasa, mətnə yoxlanmamış cümlə düşmür.
 - Şərh həddi (sahib, 2026-11-27) kinoya da aiddir: mətn istinadla birlikdə ən az 2 cümlə və 120 simvol olmalıdır («Videonu yoxla», `VS.SERH_ORIJINAL`). Hazırlıqda render-dən əvvəl yoxlanır:
   - yoxlayıcı az cümlə təsdiqləyibsə səhnə atılır, növbəti götürülür;
   - yoxlayıcı cavab verməyibsə (pay bitib) səhnə yanmır, növbəti dövrədə yenidən yoxlanır. Mətnsiz klip getmir.
+- Gemini sərfi (sahib, 2026-12-07: «hər gün 2 az kino videosu nooldu?»; həmin gün Gemini limiti bitdi): klipə 3 sorğu — səhnə seçimi (mətn), yazı (kadrlarla), kadr yoxlayıcısı; dil düzəlişi yalnız şübhəli sözdə. Kinonun bütün sorğuları bir `fetch`-dən keçir və sayılır (`state.kg`: UTC günü, uğurlu sorğu, son alınmayan cəhd):
+  - gündə ən çox `KINO_GEMINI_GUN` (12) uğurlu sorğu; yeni səhnəyə 3 sorğu çatmırsa kino sabaha qalır;
+  - alınmayan dövrədən (Gemini soruşulub, klip yoxdur və ya Gemini cavab vermir) sonra kino `KINO_TEKRAR_MIN` (90) dəqiqə soruşulmur — hər 15 dəqiqəlik dövrədə yenidən getmir;
+  - kadr yoxlayıcısının ilk sorğusu keşlənir: eyni səhnə növbəti dövrədə yenidən yoxlananda sorğu getmir;
+  - önizləmə (`VIDEO_TUR=kino`) həddi yoxlamır, amma sayılır.
 - Kadrlar yoxlanır: qan, çılpaqlıq, uşağa zorakılıq (`VQ.kadrHokmu`). Kadr yoxlanmayıbsa klip getmir. Bu növə aid olmayan qaydalar:
   - film kadrı qaydası («yayim»): növün özü filmdir;
   - azyaşlı zərərçəkənin və ya şübhəlinin üzü («usaq», Media haqqında Qanun 15.1.5): bu qayda real hadisəyə aiddir, uşaq aktyorun filmdəki rolu real hadisə deyil.

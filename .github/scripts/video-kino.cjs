@@ -50,12 +50,21 @@ const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== 
 const idOf = s => crypto.createHash("sha1").update(String(s)).digest("hex").slice(0, 16);
 // Səhnənin uzunluğu: ≥ MIN_S, ≤ MAX_S (sonluqla 3 dəqiqəyə bütöv sığan — video-xeber.cjs SAHIB_MAX_S); USTUN_* aralığı öndədir.
 const MIN_S = 20, MAX_S = 176, USTUN_MIN = 30, USTUN_MAX = 90;
-const FILM_GUN = 14, CEHD = 3, GEMINI_CEHD = 3, VAXT_S = 240, KK_GUN = 30, KK_YOX_GUN = 3;
+const FILM_GUN = 14, CEHD = 3, GEMINI_CEHD = 3, VAXT_S = 240, KK_GUN = 30, KK_YOX_GUN = 3, GEMINI_GUN = 12, TEKRAR_MIN = 90, KLIP_GEMINI = 3;
 const SEBEKE = ["facebook", "instagram", "tiktok", "youtube"];
 
+// Gemini sərfi (sahib, 2026-12-07: «hər gün 2 az kino videosu nooldu?»; həmin gün Gemini limiti bitdi): klip başına ən az sorğu — səhnə
+// seçimi 1 (mətn), yazı 1 (kadrlarla), kadr yoxlayıcısı 1 (dəyişmə feli də onun içində), dil düzəlişi yalnız şübhəli sözdə. Gündə
+// KINO_GEMINI_GUN (12) uğurlu sorğu (state.kg; 2 klip ≈ 6–8, qalanı rədd olunan səhnələrə); alınmayan dövrədən sonra kino
+// KINO_TEKRAR_MIN (90) dəqiqə soruşulmur — hər 15 dəqiqəlik dövrədə yenidən Gemini-yə getmir. Önizləmə (zorla) həddi yoxlamır, sayılır.
 function options(env = process.env) {
-  return { on: env.KINO_VIDEO === "1", perDay: num(env.KINO_GUNDE, 2), gapMin: num(env.KINO_ARA_MIN, 360), filmGun: num(env.KINO_FILM_GUN, FILM_GUN), minH: num(env.KINO_MIN_H, 480) };
+  return { on: env.KINO_VIDEO === "1", perDay: num(env.KINO_GUNDE, 2), gapMin: num(env.KINO_ARA_MIN, 360), filmGun: num(env.KINO_FILM_GUN, FILM_GUN), minH: num(env.KINO_MIN_H, 480),
+    gunGemini: num(env.KINO_GEMINI_GUN, GEMINI_GUN), tekrarMin: num(env.KINO_TEKRAR_MIN, TEKRAR_MIN) };
 }
+const GEMINI_URL = "https://generativelanguage.googleapis.com/";
+const gunOf = now => new Date(now).toISOString().slice(0, 10);
+// Bu günün kino Gemini sayı (UTC günü; Gemini-nin günlük payı Sakit okean gecəyarısı yenilənir — UTC günü ondan tez başlayır, sərt deyil).
+const geminiSay = (state, now) => (state?.kg?.g === gunOf(now) ? Number(state.kg.n) || 0 : 0);
 // Vaxtıdırmı (avtomatik seçim): boş sətir — bəli; yoxsa səbəb.
 function due(state, now, o = options()) {
   if (!o.on) return "kino videosu söndürülüb (sahib nümunələri bəyənənə qədər; KINO_VIDEO=1 açır)";
@@ -64,6 +73,10 @@ function due(state, now, o = options()) {
   if (day >= o.perDay) return `24 saatda ${day} kino videosu (hədd ${o.perDay})`;
   const ago = Math.floor((sec - Math.max(0, ...times)) / 60);
   if (ago < o.gapMin) return `son kino videosu ${ago} dəq əvvəl (ara ${o.gapMin} dəq)`;
+  const n = geminiSay(state, now);
+  if (n + KLIP_GEMINI > o.gunGemini) return `kino bu gün Gemini-yə ${n} sorğu verib (gündəlik pay ${o.gunGemini}, klipə ${KLIP_GEMINI} lazımdır) — sabah`;
+  const cehd = Math.floor((sec - (Number(state?.kg?.s) || 0)) / 60);
+  if (cehd < o.tekrarMin) return `son kino cəhdi ${cehd} dəq əvvəl alınmadı (təkrar arası ${o.tekrarMin} dəq)`;
   return "";
 }
 
@@ -368,6 +381,8 @@ Tapşırıq:
   personajın adını yazma — istinad (film, il, rejissor) ayrıca əlavə olunur. Qohumluq (ata, ana, oğul, qardaş, bacı, ər, arvad, nənə,
   baba, valideyn, övlad …) kadrda görünmür — başlıqda və mətndə yazma, görünüşlə yaz: kişi, qadın, qız, oğlan, uşaq. Duruş və hərəkət
   feli («oturub», «dayanıb», «qaçır» …) cümlədəki HƏR adama aid olmalıdır: biri oturub, biri ayaq üstədirsə, belə yaz.
+  Hal dəyişən hərəkəti («çıxarır», «geyinir», «açır», «götürür», «verir» …) yalnız əvvəlki və sonrakı hal kadrlarda ardıcıl görünəndə
+  yaz; iki hərəkəti «-araq» ilə birləşdirmə — görünən halı yaz («qadın plaşı əlində tutur»).
   Qiymətləndirmə və janr sözü yazma: «klassik», «unudulmaz», «şedevr», «parodiya», «komediya», «maraqlı», «təsirli», «səmimi»,
   «həyəcanlı», «gərgin», «yumorlu», «komik», «gülməli», «məşhur», «sevimli», «tamaşaçı», «izləyici» kimi sözlər mətndə və başlıqda
   olmur. Hər sözü düzgün orfoqrafiya ilə, lüğətdə olan sözlərlə yaz.
@@ -473,14 +488,62 @@ const KADR_YOXLA = `Sən 8ulduz.az saytının kadr yoxlayıcısısan. Köhnə fi
   hər subyekt (kim), cümlənin ona aid etdiyi hal, bu halın kadrda görünüb-görünmədiyi ("gorunur") və sübut kadrları. Yalnız cümlədə
   YAZILAN hal yoxlanır: «kişi ilə qız söhbət edir» — duruş yazılmayıb, oturub-durmaları fərq etmir; üz-üzə danışırlarsa ok.
 - Qohumluq (ata, ana, oğul, qardaş, bacı, ər, arvad, nənə, baba, valideyn, övlad …) kadrdan bilinmir — belə iddia ok deyil.
+- Dəyişmə feli (çıxarır, soyunur, geyinir, taxır, açır, bağlayır, götürür, qoyur, verir, alır, uzadır, oturur, qalxır — «-araq/-ərək»,
+  «-ıb» formasında da) — iddiadakı HƏR belə hərəkət "hereketler"-də ayrıca: "evvel" — hərəkətdən əvvəlki hal və onun kadrları, "sonra" —
+  sonrakı hal və onun kadrları; əvvəlki kadr sonrakından ƏVVƏL gəlir. Hərəkətin özü və ya aydın nəticəsi kadrların ardıcıllığında
+  görünməlidir. Ardıcıllıq tərsdirsə «gorunur»: false (plaş əvvəl əldə, sonra əyində — bu «geyinir»dir, «çıxarır» deyil). Feili bağlama
+  ilə qoşulan hər hərəkət («… çıxararaq … göstərir») ayrıca yoxlanır; biri görünmürsə ok: false.
 - Şübhədə ok: false.
 Əvvəl HƏR kadrı ayrıca, qısa (ən çox 15 söz) təsvir et ("kadrlar"): kadrda kim var, nə qədər yaxındır, hər biri nə vəziyyətdədir (dayanır, oturur, yeriyir,
-qaçır, üz-üzə danışır …). Sonra hər iddianı yalnız bu təsvirlərə görə yoxla: "kadr" — iddianın AÇIQ göründüyü kadrların nömrələri
+qaçır, üz-üzə danışır …), əşyalar haradadır (paltar əyində və ya əldə, qapı açıq və ya bağlı). Sonra hər iddianı yalnız bu təsvirlərə görə yoxla: "kadr" — iddianın AÇIQ göründüyü kadrların nömrələri
 (sübut); sübut kadrı yoxdursa ok: false.
 İddialar:
 {iddialar}
 Yalnız JSON qaytar: {"kadrlar": [{"k": 1, "tesvir": "..."}], "iddialar": [{"n": 1, "ok": true, "kadr": [1], "sebeb": "qısa səbəb",
-"subyektler": [{"s": "kişi", "hal": "oturub danışır", "gorunur": true, "kadr": [1]}]}]}`;
+"subyektler": [{"s": "kişi", "hal": "oturub danışır", "gorunur": true, "kadr": [1]}],
+"hereketler": [{"hereket": "qapını açır", "evvel": {"hal": "qapı bağlıdır", "kadr": [1]}, "sonra": {"hal": "qapı açıqdır", "kadr": [2]}, "gorunur": true}]}]}`;
+// Dəyişmə feli (sahib, 2026-12-07 — A, «O qızı tapın» 17:50: «Qadın plaşını çıxararaq kişiyə göstərir» yoxlayıcıdan keçdi; kadrda 0–2 s
+// plaş qadının əlindədir, 7 s-dən əynindədir — geyinir, 25–28 s qolunu kişiyə uzadır). Hal dəyişən hərəkət bir kadrdan sübut olunmur:
+// əvvəlki və sonrakı hal öz kadrları ilə, ardıcıllıqla görünməlidir — #738-in qaydası (video-qayda.cjs UYGUN_SETIRLER: «hərəkətin özü və
+// ya aydın nəticəsi»), eyni yoxlayıcı sorğusunda (yeni Gemini sorğusu yoxdur). Kod iddiada belə feli özü tapır (model buraxsa da) və
+// yoxlayır: "hereketler"-də həmin feil var, "gorunur" true, əvvəl və sonra kadrları iddianın kadrlarındandır və əvvəl < sonra; yoxlayıcının
+// öz təsvirində (kadrlar, hal) əks hərəkət və ya əks hal yoxdur (çıxarır ↔ geyinir; sonra «əynindədir»). Biri pozulursa iddia keçmir.
+const DEYISME = [
+  { re: /(?<!\p{L})(?:çıxar|soyun)\p{L}*/iu, zidd: /(?<!\p{L})(?:geyin\p{L}*|tax(?:ır|ıb|araq|dı)\p{L}*)/iu, sonraYox: /əynin(?:də|ə)|geyinib|üstündədir/iu, evvelYox: /(?<!\p{L})əlin(?:də|ə)/iu },
+  { re: /(?<!\p{L})(?:geyin|tax(?:ır|ıb|araq|dı))\p{L}*/iu, zidd: /(?<!\p{L})(?:çıxar|soyun)\p{L}*/iu, sonraYox: /(?<!\p{L})əlin(?:də|ə)|çıxarıb/iu, evvelYox: /əynin(?:də|ə)|geyinib/iu },
+  { re: /(?<!\p{L})aç(?:ır|ıb|araq|dı|acaq)\p{L}*/iu, zidd: /(?<!\p{L})(?:bağla(?:yır|yıb|yaraq|dı)|ört(?:ür|üb|ərək|dü))\p{L}*/iu, sonraYox: /(?<!\p{L})(?:bağlı|qapalı|örtülü)/iu, evvelYox: /(?<!\p{L})açıq/iu },
+  { re: /(?<!\p{L})(?:bağla(?:yır|yıb|yaraq|dı)|ört(?:ür|üb|ərək|dü))\p{L}*/iu, zidd: /(?<!\p{L})aç(?:ır|ıb|araq|dı)\p{L}*/iu, sonraYox: /(?<!\p{L})açıq/iu, evvelYox: /(?<!\p{L})(?:bağlı|qapalı)/iu },
+  { re: /(?<!\p{L})götür\p{L}*/iu, zidd: /(?<!\p{L})(?:qoy(?:ur|ub|araq|du)|yerə at)\p{L}*/iu, sonraYox: /(?<!\p{L})(?:yerdə|masanın üstündə)/iu, evvelYox: /(?<!\p{L})əlin(?:də|ə)/iu },
+  { re: /(?<!\p{L})qoy(?:ur|ub|araq|du)\p{L}*/iu, zidd: /(?<!\p{L})götür\p{L}*/iu, sonraYox: /(?<!\p{L})əlin(?:də|ə)/iu, evvelYox: null },
+  { re: /(?<!\p{L})ver(?:ir|ib|ərək|di)\p{L}*/iu, zidd: /(?<!\p{L})al(?:ır|ıb|araq|dı)(?!\p{L})/iu, sonraYox: null, evvelYox: null },
+  { re: /(?<!\p{L})al(?:ır|ıb|araq|dı)(?!\p{L})/iu, zidd: /(?<!\p{L})ver(?:ir|ib|ərək|di)\p{L}*/iu, sonraYox: null, evvelYox: null },
+  { re: /(?<!\p{L})(?:uzad(?:ır|ıb|araq)|uzatdı)\p{L}*/iu, zidd: /geri çək\p{L}*/iu, sonraYox: null, evvelYox: null },
+  { re: /(?<!\p{L})otur(?:ur|araq|du)\p{L}*/iu, zidd: /(?<!\p{L})(?:qalx\p{L}*|ayağa dur\p{L}*)/iu, sonraYox: /ayaq üstə|(?<!\p{L})dayan(?:ır|ıb)/iu, evvelYox: null },
+  { re: /(?<!\p{L})(?:qalx\p{L}*|ayağa dur\p{L}*)/iu, zidd: /(?<!\p{L})otur(?:ur|araq|du)\p{L}*/iu, sonraYox: /(?<!\p{L})otur(?:ub|ur)/iu, evvelYox: /ayaq üstə/iu },
+];
+// İddia (x: { c, k }), yoxlayıcının cavabı (r), kadr təsvirləri (Map: nömrə → təsvir) → səbəb və ya "".
+function deyismeHokmu(x, r, tesvir) {
+  const c = String(x.c || "").replace(/«[^»]*»|"[^"]*"|“[^”]*”/gu, " ");
+  const lazim = DEYISME.map(d => ({ d, m: d.re.exec(c) })).filter(o => o.m);
+  if (!lazim.length) return "";
+  const hl = (Array.isArray(r?.hereketler) ? r.hereketler : []).filter(h => h && typeof h === "object");
+  const kd = v => (Array.isArray(v?.kadr) ? v.kadr : []).map(Number).filter(n => x.k.includes(n));
+  const oz = x.k.map(n => tesvir.get(n) || "").join(" ");
+  for (const { d, m } of lazim) {
+    const f = m[0], h = hl.find(y => d.re.test(String(y.hereket || "")));
+    if (!h) return `«${f}» — hərəkətin əvvəli və sonrası göstərilməyib`;
+    if (h.gorunur !== true) return `«${f}» kadrda görünmür`;
+    const e = kd(h.evvel), s = kd(h.sonra);
+    if (!e.length || !s.length) return `«${f}» — əvvəlki və sonrakı halın sübut kadrı yoxdur`;
+    if (Math.max(...e) >= Math.min(...s)) return `«${f}» — əvvəlki hal (kadr ${e.join(", ")}) sonrakından (kadr ${s.join(", ")}) əvvəl deyil`;
+    const ev = clean(h.evvel?.hal), so = clean(h.sonra?.hal), z = `${oz} ${ev} ${so} ${clean(h.hereket)}`.match(d.zidd);
+    if (z) return `«${f}» — yoxlayıcının təsvirində əks hərəkət «${z[0]}»`;
+    const sy = d.sonraYox && so.match(d.sonraYox), ey = d.evvelYox && ev.match(d.evvelYox);
+    if (sy) return `«${f}» — sonrakı hal «${so.slice(0, 60)}» bu hərəkətin nəticəsi deyil`;
+    if (ey) return `«${f}» — əvvəlki hal «${ev.slice(0, 60)}» bu hərəkətdən əvvəlki hal deyil`;
+  }
+  return "";
+}
 async function kadrYoxla(title, kc, jpg, { gemini, env, f, log }) {
   const hamisi = [...Array(jpg.length).keys()].map(i => i + 1);
   const idd = [{ c: title, k: hamisi, b: true }, ...kc];
@@ -489,7 +552,7 @@ async function kadrYoxla(title, kc, jpg, { gemini, env, f, log }) {
   // və sonu yazılır ki, səbəb (kəsilmə, dırnaq) görünsün.
   let j = null;
   for (let cehd = 1; cehd <= 2 && !j; cehd++) {
-    const raw = await gemini(kadrParts(KADR_YOXLA.replace("{iddialar}", () => metn), jpg), env.GEMINI_API_KEY, f, log, env);
+    const raw = await gemini(kadrParts(KADR_YOXLA.replace("{iddialar}", () => metn), jpg), env.GEMINI_API_KEY, f, log, env, cehd === 1 ? { kes: true } : {});   // keş: eyni səhnə təkrar yoxlananda (gec → növbəti dövrə) sorğu getmir
     if (raw == null) return { gec: "kadr yoxlayıcısı cavab vermədi" };
     const t = String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "");
     try { j = JSON.parse(t); } catch { try { j = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); } catch {} }
@@ -512,7 +575,8 @@ async function kadrYoxla(title, kc, jpg, { gemini, env, f, log }) {
     const pis = sy.find(y => y?.gorunur !== true || !subut(x, y));
     return pis ? `«${clean(pis?.s).slice(0, 30) || "?"}» üçün «${clean(pis?.hal).slice(0, 40) || "?"}» kadrda görünmür` : "";
   };
-  const hokm = idd.map((x, i) => { const r = ok.get(i + 1), sb = subut(x, r), sy = r?.ok === true && sb ? subyekt(x, r) : "";
+  const tm = new Map((Array.isArray(j?.kadrlar) ? j.kadrlar : []).map(x => [Number(x?.k), clean(x?.tesvir)]));
+  const hokm = idd.map((x, i) => { const r = ok.get(i + 1), sb = subut(x, r), sy = r?.ok === true && sb ? subyekt(x, r) || deyismeHokmu(x, r, tm) : "";
     return { ...x, ok: r?.ok === true && sb && !sy, sebeb: r?.ok === true && !sb ? "sübut kadrı göstərilməyib" : sy || clean(r?.sebeb).slice(0, 120) }; });
   const tesvir = (Array.isArray(j?.kadrlar) ? j.kadrlar : []).map(x => `${Number(x?.k)}: ${clean(x?.tesvir).slice(0, 140)}`).join(" | ");
   if (tesvir) log(`kino: kadr yoxlayıcısı — kadrlar: ${tesvir}`);
@@ -617,6 +681,18 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   if (typeof policy !== "function") throw new Error("kino videosu: xarici mənbə qaydası (xariciPozur) verilməyib");
   const o = options(env), why = zorla ? "" : due(state, now, o);
   if (why) { log(`video: ${why}`); return null; }
+  // Gemini sayı: kinonun bütün sorğuları (səhnə, yazı, yoxlayıcı, dil düzəlişi) bu fetch-dən keçir — uğurlu generateContent sayılır.
+  const kg = (state.kg = state?.kg?.g === gunOf(now) ? { ...state.kg, n: Number(state.kg.n) || 0 } : { g: gunOf(now), n: 0, ...(state?.kg?.s ? { s: state.kg.s } : {}) });
+  const n0 = kg.n, f0 = f;
+  f = async (u, init) => { const r = await f0(u, init); if (r?.ok && String(u).startsWith(GEMINI_URL) && String(u).includes(":generateContent")) kg.n++; return r; };
+  const r = await hazirlaIc({ now, state, env, f, policy, dir, log, zorla, file, deps, o, kg });
+  // Alınmayan dövrə (Gemini soruşulub və ya cavab verməyib): kino KINO_TEKRAR_MIN dəqiqə soruşulmur.
+  if (!r && !zorla && (kg.n > n0 || kg.gec)) kg.s = Math.floor(now / 1000);
+  delete kg.gec;
+  if (kg.n > n0) log(`kino: bu dövrədə Gemini-yə ${kg.n - n0} sorğu (bu gün ${kg.n}/${o.gunGemini})`);
+  return r;
+}
+async function hazirlaIc({ now, state, env, f, policy, dir, log, zorla, file, deps, o, kg }) {
   const kat = (deps.siyahi || siyahi)(file);
   if (!kat.menbeler.length) { log("kino: siyahıda film mənbəyi yoxdur"); return null; }
   const pool = namizedler({ kat, state, now, o });
@@ -691,9 +767,10 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     const sehife = SAYT[mf.sayt].sehife(mf.id), id = idOf(`kino:${mf.sayt}:${mf.id}:${pn.i}`);
     const hep = y ? hisseler(y, pp.dur) : [];
     if (sorulan >= GEMINI_CEHD) { sil(); log(`kino: bu dövrənin Gemini payı (${GEMINI_CEHD}) bitdi`); break; }
+    if (!zorla && kg.n + KLIP_GEMINI > o.gunGemini) { sil(); log(`kino: bu günün Gemini payı (${o.gunGemini}; ${kg.n} sorğu) yeni səhnəyə çatmır — sabah`); break; }
     sorulan++;
     const sc = await (deps.sahneSec || sahneSec)(film, hep, pn.bas, pp.dur, { env, fetch: f, log });
-    if (sc.gec) { sil(); log(`kino: səhnə indi seçilmir (${sc.gec}) — növbəti dövrədə`); return null; }
+    if (sc.gec) { sil(); kg.gec = true; log(`kino: səhnə indi seçilmir (${sc.gec}) — növbəti dövrədə`); return null; }
     if (sc.yox) { sil(); isle(c, pn.i); at(`pəncərə ${pn.i + 1}/${pn.n} (${Math.floor(pn.bas / 60)}-cü dəq): ${sc.yox}`); continue; }
     const kErr = (deps.sahneKes || sahneKes)(parca, sc.b, sc.s, yer);
     fs.rmSync(parca, { force: true });
@@ -712,13 +789,13 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     if (!jpg.length) { sil(); log(`kino: kadrlar alınmadı — yoxlanmamış klip getmir («${film.ad}»)`); return null; }
     const yerMetn = `filmin ${Math.floor((pn.bas + sc.b) / 60) + 1}-ci dəqiqəsi; seçimin səbəbi: ${sc.sebeb || "—"}`;
     const s = await (deps.metnYaz || metnYaz)({ metn: yerMetn }, film, seg, jpg, { env, fetch: f, policy, log, kat });
-    if (s.gec) { sil(); log(`kino: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
+    if (s.gec) { sil(); kg.gec = true; log(`kino: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
     if (s.yox) { sil(); isle(c, pn.i); redd(state, id, t); at(s.yox); continue; }
     // Şərh həddi (sahib, 2026-11-27; VS.serhAzdir — «Videonu yoxla» addımı orijinal səsli videoda 2 cümlə / 120 simvol istəyir, istinad
     // daxil): qısa mətnli klip render-dən əvvəl saxlanır. Kadr yoxlayıcısı cavab verməyibsə (pay bitib) səhnə yanmır — növbəti dövrədə
     // yenidən yoxlanır; yoxlayıcı cavab verib, amma az cümlə təsdiqləyibsə səhnə atılır, növbəti götürülür (iş 47678372390: 1 cümlə, 107 simvol).
     const fk = kredit(film), metn = s.text ? `${s.text}\n\n${fk}` : fk, az = VS.serhAzdir(metn, VS.SERH_ORIJINAL);
-    if (az && s.yoxlanmadi) { sil(); log(`kino: indi yazılmır (${s.yoxlanmadi}; mətnsiz klip ${az}) — növbəti dövrədə`); return null; }
+    if (az && s.yoxlanmadi) { sil(); kg.gec = true; log(`kino: indi yazılmır (${s.yoxlanmadi}; mətnsiz klip ${az}) — növbəti dövrədə`); return null; }
     if (az) { sil(); isle(c, pn.i); redd(state, id, t); at(`kadrda təsdiqlənən mətn: ${az}`); continue; }
     isle(c, pn.i);
     const bas = Math.round((pn.bas + sc.b) * 10) / 10;
@@ -741,6 +818,6 @@ function yazGeden(state, x, t) {
   if (x.film?.ad && x.film?.il) (state.kf ||= {})[filmAcar(x.film)] = t;
 }
 
-module.exports = { FAYL, SEBEKE, MIN_S, MAX_S, USTUN_MIN, USTUN_MAX, FILM_GUN, options, due, normal, siyahi, filmAcar, kataloqdan, qadaganmi, wikidata, filmBil,
-  kredit, SAYT, sablonPozur, yaziSehvi, basliqFeil, basliqSetir, qohum, pencereAt, kadrYoxla, KADR_YOXLA, basliqCumleden, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik,
+module.exports = { GEMINI_GUN, TEKRAR_MIN, KLIP_GEMINI, geminiSay, FAYL, SEBEKE, MIN_S, MAX_S, USTUN_MIN, USTUN_MAX, FILM_GUN, options, due, normal, siyahi, filmAcar, kataloqdan, qadaganmi, wikidata, filmBil,
+  kredit, SAYT, sablonPozur, yaziSehvi, basliqFeil, basliqSetir, qohum, pencereAt, kadrYoxla, KADR_YOXLA, DEYISME, deyismeHokmu, basliqCumleden, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik,
   sahneSerhed, sahneGenislet, sahneSec, nusxeAcar, nusxeler, dilHokmu, DIL_TR_P, DIL_MIN_SOZ, qutuOf, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };

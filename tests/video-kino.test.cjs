@@ -529,7 +529,7 @@ const kadrYaz = (kc, kadr, basliq = "\"O qızı tapın\" filmində gənc qız pl
 test("kino: the frame checker removes a sentence the frames do not show («…qaçırlar», «…söhbət edir» of far figures); the title is checked too", async () => {
   const logs = [], sorgu = [];
   const A = await kadrYaz([{ c: "Gənc qız və kişi gecə vaxtı küçədə dayanaraq söhbət edirlər.", kadr: [1, 2, 5] }, { c: "İnsanlar gecə vaxtı küçədə qaçırlar.", kadr: [3, 4] }],
-    c => !/qaçırlar/.test(c), undefined, logs, sorgu);
+    c => !/qaçırlar/.test(c), "\"O qızı tapın\" filmində gənc qız və kişi danışır", logs, sorgu);   // «plaşını çıxararaq» — dəyişmə feli: A testinə bax
   assert.equal(A.yox, undefined, logs.join("\n"));
   assert.equal(A.text, "Gənc qız və kişi gecə vaxtı küçədə dayanaraq söhbət edirlər.");
   assert.match(logs.join("\n"), /kadr yoxlayıcısı — cümlə kadrda görünmür: «İnsanlar gecə vaxtı küçədə qaçırlar\.»/);
@@ -554,7 +554,7 @@ test("kino: the frame checker removes a sentence the frames do not show («…qa
   const bas2 = await kadrYaz([{ c: "İnsanlar gecə vaxtı küçədə qaçırlar.", kadr: [3, 4] }], c => !/plaşını|qaçırlar/.test(c));
   assert.match(bas2.yox, /^başlıq kadrda təsdiqlənmədi/);
   // Heç bir cümlə təsdiqlənmirsə — mətnsiz (yalnız başlıq və istinad).
-  const hec = await kadrYaz([{ c: "İnsanlar gecə vaxtı küçədə qaçırlar.", kadr: [3, 4] }], c => !/qaçırlar/.test(c));
+  const hec = await kadrYaz([{ c: "İnsanlar gecə vaxtı küçədə qaçırlar.", kadr: [3, 4] }], c => !/qaçırlar/.test(c), "\"O qızı tapın\" filmində gənc qız və kişi danışır");
   assert.equal(hec.yox, undefined);
   assert.equal(hec.text, "");
 });
@@ -781,4 +781,117 @@ test("kino: a non-JSON checker answer is asked once more; two broken answers →
   assert.equal(r2.text, "", "yoxlanmamış cümlə mətnə düşmür");
   assert.equal(r2.yoxlanmadi, "kadr yoxlayıcısının cavabı JSON deyil");
   assert.match(K.KADR_YOXLA, /Yalnız cümlədə\s+YAZILAN hal yoxlanır/);
+});
+
+// A (sahib, 2026-12-07 — «O qızı tapın» 17:50, iş 47691436001): başlıq və mətn «Qadın plaşını çıxararaq kişiyə göstərir», yoxlayıcı «ok»
+// dedi. Kadrda isə 0–2 s plaş qadının əlindədir, 7 s-dən əynindədir (geyinir), 25–28 s plaşın qolunu kişiyə uzadır. Hal dəyişən hərəkət
+// (çıxarır, geyinir, açır …) əvvəlki və sonrakı halın öz kadrları ilə, ardıcıllıqla sübut olunmalıdır — eyni yoxlayıcı sorğusunda (+0 Gemini).
+// Saat: metnYaz saata baxmır; fayldakı NOW sabitdir.
+test("kino A: «plaşını çıxararaq» — frames show the coat in hand, then worn (she puts it on): the checker's «ok» does not pass", async () => {
+  const film = { ad: "O qızı tapın", il: 1970, rejissor: ["Həsən Seyidbəyli"] };
+  const S1 = "Qadın və kişi gecə vaxtı küçədə dayanıb danışırlar.", S2 = "Qadın plaşını çıxararaq kişiyə göstərir.";
+  const BAS = "\"O qızı tapın\" filmində qadın plaşını çıxararaq kişiyə göstərir";
+  // Kadrlar 0, 7, 14, 21, 27 s: yoxlayıcının real hala uyğun təsviri.
+  const KADRLAR = [{ k: 1, tesvir: "qadın plaşı əlində tutur, kişi qarşısında dayanır" }, { k: 2, tesvir: "qadın plaşı geyinir" },
+    { k: 3, tesvir: "qadın plaş əynində, kişi ilə üz-üzə dayanıb danışır" }, { k: 4, tesvir: "qadın və kişi üz-üzə dayanıb" },
+    { k: 5, tesvir: "qadın plaşın qolunu kişiyə uzadır" }];
+  const sorgu = [];
+  const yoxla = (hereket, kadrlar = KADRLAR) => {
+    const logs = [];
+    return K.metnYaz(C, film, SEG, J4, { env: { GEMINI_API_KEY: "x" }, policy, log: x => logs.push(x), kat: KAT,
+      gemini: async p => {
+        const t = String(p?.[0]?.text || "");
+        if (!t.includes("kadr yoxlayıcısısan")) return cavab({ basliq: BAS, kadr_cumleleri: [{ c: S1, kadr: [3, 4] }, { c: S2, kadr: [1, 2, 5] }] })(p);
+        sorgu.push(p);
+        // Yoxlayıcı hamısına «ok» deyir (A-da belə idi); subyektlər də «görünür».
+        return JSON.stringify({ kadrlar, iddialar: iddialar(t).map(x => ({ n: x.n, ok: true, kadr: x.k.slice(0, 1), sebeb: "görünür",
+          subyektler: [{ s: "qadın", hal: "cümlədəki hal", gorunur: true, kadr: x.k.slice(0, 1) }],
+          ...(/plaşını/.test(x.c) && hereket ? { hereketler: [hereket] } : {}) })) });
+      } }).then(r => ({ r, logs: logs.join("\n") }));
+  };
+  const yoxdur = ({ r, logs }, sebeb) => {
+    assert.doesNotMatch(`${r.title || ""} ${r.text || ""}`, /çıxar/iu, logs);
+    assert.match(logs, sebeb);
+    if (!r.yox) assert.equal(r.text, S1, "təsdiqlənən cümlə qalır");
+  };
+  // 1) Yoxlayıcı hərəkətin əvvəlini və sonrasını göstərməyib (A-nın özü).
+  yoxdur(await yoxla(null), /«çıxararaq» — hərəkətin əvvəli və sonrası göstərilməyib/);
+  // 2) Əvvəl «əlindədir» (1), sonra «əynindədir» (2) — bu geyinməkdir.
+  yoxdur(await yoxla({ hereket: "plaşını çıxarır", gorunur: true, evvel: { hal: "plaş əlindədir", kadr: [1] }, sonra: { hal: "plaş əynindədir", kadr: [2] } }),
+    /«çıxararaq» — (yoxlayıcının təsvirində əks hərəkət «geyinir»|sonrakı hal)/);
+  // 3) Model halları uyğun yazsa da öz kadr təsviri «geyinir» deyir.
+  yoxdur(await yoxla({ hereket: "plaşını çıxarır", gorunur: true, evvel: { hal: "plaş əynindədir", kadr: [1] }, sonra: { hal: "plaş əlindədir", kadr: [5] } }),
+    /əks hərəkət «geyinir»/);
+  // 4) Ardıcıllıq tərsdir (sonrakı hal əvvəlki kadrda).
+  const neytral = KADRLAR.map(x => ({ ...x, tesvir: "qadın və kişi küçədə" }));
+  yoxdur(await yoxla({ hereket: "plaşını çıxarır", gorunur: true, evvel: { hal: "plaş əynindədir", kadr: [5] }, sonra: { hal: "plaş əlindədir", kadr: [1] } }, neytral),
+    /əvvəlki hal \(kadr 5\) sonrakından \(kadr 1\) əvvəl deyil/);
+  // Bir sorğu: yoxlayıcıya ayrıca dəyişmə sorğusu getmir; qayda sorğunun içindədir.
+  assert.equal(sorgu.length, 4, "hər yoxlamada bir yoxlayıcı sorğusu");
+  assert.match(K.KADR_YOXLA, /Dəyişmə feli \(çıxarır, soyunur, geyinir/);
+  assert.match(K.KADR_YOXLA, /"hereketler": \[\{"hereket": "qapını açır", "evvel"/);
+  assert.match(K.promptOf(C, film, SEG, 5), /iki hərəkəti «-araq» ilə birləşdirmə/);
+  // Nəzarət: hərəkət kadrlarda ardıcıl görünürsə (qapı 1-də bağlı, 3-də açıq) iddia keçir — qayda hərəkəti büsbütün qadağan etmir.
+  const q = { k: [1, 2, 3], c: "Kişi qapını açır." }, tm = new Map([[1, "kişi bağlı qapının qarşısında"], [3, "qapı açıqdır, kişi içəri baxır"]]);
+  assert.equal(K.deyismeHokmu(q, { hereketler: [{ hereket: "qapını açır", gorunur: true, evvel: { hal: "qapı bağlıdır", kadr: [1] }, sonra: { hal: "qapı açıqdır", kadr: [3] } }] }, tm), "");
+  assert.match(K.deyismeHokmu(q, { hereketler: [{ hereket: "qapını açır", gorunur: true, evvel: { hal: "qapı açıqdır", kadr: [1] }, sonra: { hal: "qapı bağlıdır", kadr: [3] } }] }, tm), /sonrakı hal|əvvəlki hal/);
+  // Sübut kadrı iddianın öz kadrlarından deyil (S2 kadr 1, 2, 5-ə bağlıdır; kadr 3 sayılmır).
+  assert.match(K.deyismeHokmu({ k: [1, 2, 5], c: S2 }, { hereketler: [{ hereket: "plaşını çıxarır", gorunur: true, evvel: { hal: "plaş əynindədir", kadr: [3] }, sonra: { hal: "plaş əlindədir", kadr: [5] } }] }, new Map()), /əvvəlki və sonrakı halın sübut kadrı yoxdur/);
+  // Dəyişmə feli olmayan iddia (dayanır, danışır) bu yoxlamadan keçmir — "" (subyekt yoxlaması öz işini görür).
+  assert.equal(K.deyismeHokmu({ k: [1], c: "Qadın və kişi küçədə dayanıb danışırlar." }, {}, new Map()), "");
+  // «evdən çıxır» — çıxarır deyil; «Açıq qapı» — açır deyil.
+  assert.equal(K.deyismeHokmu({ k: [1], c: "Kişi evdən çıxır, qapı açıqdır." }, {}, new Map()), "");
+});
+
+// Gemini sərfi (sahib, 2026-12-07: «hər gün 2 az kino videosu nooldu?»; Gemini limiti həmin gün bitdi): klipə 3 sorğu (səhnə, yazı,
+// yoxlayıcı), gündə KINO_GEMINI_GUN (12) uğurlu sorğu; alınmayan dövrədən sonra KINO_TEKRAR_MIN (90) dəq Gemini-yə getmir. Saat dondurulub (NOW).
+test("kino Gemini spend: ≤ 12 successful calls a day, 3 per clip; a failed cycle waits 90 min instead of asking every 15 minutes", async () => {
+  const o = K.options({ KINO_VIDEO: "1" }), gun = "2026-12-06";
+  assert.equal(o.gunGemini, 12);
+  assert.equal(o.tekrarMin, 90);
+  assert.equal(K.due({ kg: { g: gun, n: 9 } }, NOW, o), "", "9 + 3 ≤ 12");
+  assert.match(K.due({ kg: { g: gun, n: 10 } }, NOW, o), /Gemini-yə 10 sorğu verib \(gündəlik pay 12, klipə 3 lazımdır\) — sabah/);
+  assert.equal(K.due({ kg: { g: "2026-12-05", n: 12 } }, NOW, o), "", "dünənki say sayılmır");
+  assert.match(K.due({ kg: { g: gun, n: 3, s: SEC - 30 * 60 } }, NOW, o), /son kino cəhdi 30 dəq əvvəl alınmadı \(təkrar arası 90 dəq\)/);
+  assert.equal(K.due({ kg: { g: gun, n: 3, s: SEC - 91 * 60 } }, NOW, o), "");
+  // Dövrə: səhnə seçimi Gemini-yə gedir (uğurlu cavab), səhnə yoxdur → sorğu sayılır, kg.s yazılır; növbəti dövrə 90 dəq gözləyir.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kino-"));
+  try {
+    const kat = { ...KAT, menbeler: [{ ad: "Ulduz", il: 1964, fayllar: [{ sayt: "ok", id: "5810029988" }] }] };
+    const W = [{ b: 1, s: 6, m: "salam ay qonaqlar." }, { b: 8, s: 20, m: "buyurun çay için." }, { b: 22, s: 40, m: "sağ olun." }];
+    const state = {}, log = [], url = [];
+    const fetch = async u => { url.push(String(u)); return { ok: true, status: 200, json: async () => ({}) }; };
+    const x = await K.hazirla({ now: NOW, state, env: { GEMINI_API_KEY: "g", KINO_VIDEO: "1" }, fetch, policy, dir, log: s => log.push(s), deps: {
+      siyahi: () => kat, fayl: async z => ({ url: `https://vd403.okcdn.ru/${z.id}.m3u8`, referer: "https://ok.ru/" }),
+      uzunluq: () => ({ dur: 4500, h: 480 }), parcaYukle: (u, r, bas, s, f) => { fs.writeFileSync(f, "mkv"); return ""; },
+      olc: () => ({ dur: 200 }), yaz: () => ({ audio: true, dil: "az", dil_p: 0.95, soz: 30, hisseler: W }), filmBil: undefined,
+      sahneSec: async (film, seg, bas, dur, op) => {
+        await op.fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite:generateContent", {});
+        await op.fetch("https://query.wikidata.org/sparql", {});   // Gemini deyil — sayılmır
+        return { yox: "pəncərədə uyğun səhnə yoxdur" };
+      } } });
+    assert.equal(x, null);
+    const n = state.kg.n;
+    assert.ok(n >= 1 && n <= 3, `bir dövrədə ən çox 3 səhnə seçimi (${n}) — ${log.join("\n")}`);
+    assert.equal(state.kg.g, gun);
+    assert.equal(state.kg.s, SEC, "alınmayan dövrə yazıldı");
+    assert.ok(log.includes(`kino: bu dövrədə Gemini-yə ${n} sorğu (bu gün ${n}/12)`), log.join("\n"));
+    assert.match(K.due(state, NOW + 15 * 60e3, o), /son kino cəhdi 15 dəq əvvəl alınmadı/);
+    // Pay çatmırsa səhnə seçimi heç soruşulmur.
+    const st2 = { kg: { g: gun, n: 10 } }, l2 = [];
+    let soruldu = 0;
+    await K.hazirla({ now: NOW, state: st2, env: { GEMINI_API_KEY: "g", KINO_VIDEO: "1" }, fetch, policy, dir, log: s => l2.push(s), deps: { siyahi: () => kat, sahneSec: async () => { soruldu++; return { yox: "-" }; } } });
+    assert.equal(soruldu, 0);
+    assert.match(l2.join("\n"), /gündəlik pay 12/);
+    // readState kg-ni saxlayır; köhnə gün (2 gündən çox) atılır.
+    const f = path.join(dir, "st.json");
+    fs.writeFileSync(f, JSON.stringify({ kg: { g: gun, n: 5, s: SEC - 60 } }));
+    assert.deepEqual(SV.readState(f, NOW).kg, { g: gun, n: 5, s: SEC - 60 });
+    fs.writeFileSync(f, JSON.stringify({ kg: { g: "2026-12-01", n: 5 } }));
+    assert.equal(SV.readState(f, NOW).kg, undefined);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  // Kadr yoxlayıcısının ilk sorğusu keşlənir (eyni səhnə növbəti dövrədə yenidən yoxlananda Gemini-yə getmir).
+  const info = [];
+  await K.kadrYoxla("\"Ulduz\" filmində kişi danışır", [], [Buffer.from("j")], { gemini: async (p, k, f, l, e, i) => { info.push(i); return null; }, env: { GEMINI_API_KEY: "x" }, f: null, log: () => {} });
+  assert.deepEqual(info, [{ kes: true }]);
 });
