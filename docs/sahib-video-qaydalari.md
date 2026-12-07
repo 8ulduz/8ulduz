@@ -135,6 +135,10 @@ Mənbələr: kodun şərhləri, `docs/`, PR təsvirləri. Sitat yoxdursa, bu aç
 - **Kod:** `video-menbe.cjs` `kadrYoxla` Gemini-nin «uygunsuz» cavabını işlədir.
 - **Test:** `tests/video-qayda.test.cjs` («uygunsuz → dayan»).
 - **Boşluq:** yoxlama cavab verməyəndə video keçir (`if (r.yox) return { kecdi: … }`).
+- **Sahib, 2026-12-07:** «metro videosunda eskalatorun dayanması görünmür, amma deyir eskalator dayanıb» (iş 47833963728, Metbuat Telegram 35783; diktor metronun şübhəli əşya elanını oxuyurdu).
+- **Kod:** `video-qayda.cjs` `UYGUN_SETIRLER`, `uygunHokmu`; kanal yolu `video-kanal.cjs` `kadrYoxla` (eyni kadr sorğusu, yeni Gemini sorğusu yoxdur). Başlığın əsas iddiası kadrda görünmürsə başlıq kadrda görünənə uyğunlaşdırılır (saytın qaydası, qadağan mətn, dil qapısı, mənbədə olmayan rəqəm yoxlanır; köhnə qısa başlıq atılır). Yazılmırsa video getmir. Diktor mətni başlıqdan tamam başqa mövzudadırsa video getmir.
+- **Test:** `tests/basliq-kadr-uygun.test.cjs`, `tests/video-kanal.test.cjs` («hazirla puts the frame-matched title»).
+- **Boşluq:** xəbər (`video-menbe.cjs`), hesab və X/dünya yollarında bu iki sual hələ yoxdur (xəbər yolunda «uygunsuz» qalır).
 
 ### 9. Media qaydası — tətbiq olunub
 - **Sahib, 2026-11-27:** «Hamısını əlavə et».

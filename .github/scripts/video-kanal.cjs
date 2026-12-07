@@ -524,11 +524,19 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
       // Kadr yoxlaması seçimin içində (2026-11-27, iş 45960946624: ayrıca addım Baku.es-in Reels-ini rədd etdi, iş qırmızı oldu, 30 dəqiqəlik
       // pəncərə boş qaldı). Rədd olunan video bir də sınanmır, növbəti namizəd; yoxlamaq mümkün deyilsə (açar, Gemini) bu dövrədə kanal
       // videosu yoxdur — seçim növbəti növə keçir.
-      const k = await (deps.kadrYoxla || kadrYoxla)(x, { dir, env, fetch: f, log, deps });
+      const k = await (deps.kadrYoxla || kadrYoxla)(x, { dir, env, fetch: f, log, deps, policy });
       if (k.dayan) {
         fs.rmSync(path.join(dir, M.FAYL), { force: true });
         if (k.gec) { M.gecYaz(state, c.id, now, M.GEC_DEQ, k.dayan); log(`kanal videosu: ${k.dayan} — yoxlanmamış video getmir, namizəd ${M.GEC_DEQ} dəq sonra yenidən`); return null; }
         (state.skip ||= {})[c.id] = t; log(`kanal videosu: ötürülür (kadr: ${k.dayan}) — ${c.link}`); continue;
+      }
+      // Başlığın iddiası kadrda görünmür (sahib, 2026-12-07 — metro/eskalator): başlıq kadrda görünənə uyğunlaşdırılır (kadr yoxlamasının
+      // eyni cavabı, yeni sorğu yoxdur). Köhnə qısa başlıq iddianı təkrarlayır — atılır; yenisi yoxdursa və başlıq 2 sətrə sığmırsa
+      // basliqDuzelt (sosial-video.cjs) qısaldır. Paylaşımın mətni mənbənin faktıdır, dəyişmir.
+      if (k.basliq) {
+        log(`kanal videosu: başlığın iddiası kadrda görünmür${k.sebeb ? ` (${k.sebeb})` : ""} — başlıq kadra uyğunlaşdırıldı: «${x.title}» → «${k.basliq}»`);
+        x.title = k.basliq; delete x.qisa;
+        if (k.qisa) x.qisa = k.qisa;
       }
       // Erkən örtük (koordinator, 2026-12-06, C2 «b2»): seçimdən sonrakı qapının tapması (video-ortuk.cjs tap — eyni funksiya) burada da
       // işləyir: qərarı «klip götürülmür» olan klip (zolaq/loqo üzün üstündə, kadrın mərkəzində) seçilmir, eyni dövrədə növbəti kanal
@@ -583,13 +591,20 @@ const KADR_PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Video
 - "yazi": true — kadrda başqa saytın və ya hesabın böyük başlıq bloku, xəbər başlığı, ekranın böyük hissəsini tutan yazı zolağı və ya
   mətn örtüyü var. Küncdəki kiçik loqo, kiçik su nişanı və ya kiçik hesab adı sayılmır — onda false.
 ${VQ.KADR_SETIRLER}
-- "sebeb": true olanda bir qısa cümlə, {dil}.
+${VQ.UYGUN_SETIRLER}
+- "sebeb": true olanda (və ya "iddia_gorunur" false olanda) bir qısa cümlə, {dil}.
 
-Yalnız JSON qaytar: {"yazi": false, ${VQ.KADR_JSON}, "sebeb": ""}
+Yalnız JSON qaytar: {"yazi": false, ${VQ.KADR_JSON}, "sebeb": "", ${VQ.UYGUN_JSON}}
 
+Başlıq: {basliq}
+Qısa başlıq: {qisa}
+Diktor mətni: {diktor}
 Mətnimiz: {metn}`;
+// Diktor mətni: xarici danışığın azərbaycanca tərcüməsi (x.tercume.seqmentler[].az) — videoda diktor bunu oxuyur.
+const diktorOf = x => clean((x?.tercume?.seqmentler || []).map(s => s?.az || "").join(" ")).slice(0, 1200);
 const kadrPromptOf = (x, n, D = dil()) => KADR_PROMPT.replace("{menbe}", () => clean(x.source)).replace("{platforma}", AD[x.platforma] || "Telegram")
-  .replace("{n}", String(n)).replace(/\{dil\}/g, D.ssenari.dil).replace("{metn}", () => clean(x.text));
+  .replace("{n}", String(n)).replace(/\{dil\}/g, D.ssenari.dil).replace("{basliq}", () => clean(x.title)).replace("{qisa}", () => clean(x.qisa) || "yoxdur")
+  .replace("{diktor}", () => diktorOf(x) || "yoxdur").replace("{metn}", () => clean(x.text));
 // Kanal girişi → { dayan: səbəb } (video götürülmür) və ya { ok: true }. gec: true — videonun özü yox, yoxlama alınmadı (açar, Gemini):
 // hazirla onu siyahıya (skip) yazmır, bu dövrədə kanal videosu vermir.
 // Erkən örtük: tapmanın qərarı (rədd səbəbi) və ya "". Yalnız birgə cavab varsa (0 sorğu); VIDEO_ERKEN_ORTUK=0 və ya VIDEO_ORTUK=0 — söndürülür.
@@ -602,7 +617,17 @@ async function erkenOrtuk(file, { env = process.env, deps = {} } = {}) {
   try { const r = await (deps.tap || VO.tap)(file, { env, log: () => {} }); return r?.redd ? String(r.redd) : ""; } catch { return ""; }
 }
 
-async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, log = console.log, D = dil(), deps = {} } = {}) {
+// Yeni (kadra uyğunlaşdırılmış) başlığın deterministik qapısı: saytın qaydası, qadağan mətn (qan, azyaşlı), dil qapısı. Səbəb və ya "".
+function basliqQapi(x, policy, env = process.env) {
+  return t => {
+    if (typeof policy === "function" && policy({ ...x, title: t, summary: t })) return "yeni başlıq saytın qaydasından keçmir";
+    const q = VQ.qadaganMetn(t);
+    if (q) return q;
+    const d = VS.dilQapi(t, "", `${x?.esli?.metn || ""}\n${x?.text || ""}`, env);
+    return d && d.kecir === false ? `yeni başlıq dil qapısından keçmir (${String(d.sebeb || "").slice(0, 100)})` : "";
+  };
+}
+async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, log = console.log, D = dil(), deps = {}, policy = null } = {}) {
   const az = VS.serhAzdir(x?.text);
   if (az) return { dayan: az };
   if (!env.GEMINI_API_KEY) return { dayan: "kadrlar yoxlanmadı (GEMINI_API_KEY yoxdur)", gec: true };
@@ -617,13 +642,16 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
   const sebeb = clean(j.sebeb) ? ` (${clean(j.sebeb).slice(0, 160)})` : "";
   const hokm = VQ.kadrHokmu(j);
   if (hokm) return { dayan: `${hokm}${sebeb}` };
+  // Başlıq, kadr və diktor uyğunluğu (sahib, 2026-12-07 — metro/eskalator, iş 47833963728; video-qayda.cjs uygunHokmu): eyni sorğunun cavabı.
+  const u = VQ.uygunHokmu(j, { title: x?.title, menbe: `${x?.esli?.metn || ""} ${x?.text || ""}`, yoxla: basliqQapi(x, policy, env) });
+  if (u?.dayan) return { dayan: u.dayan };
   // Yazı örtüyü (koordinator, 2026-11-29): əvvəl klip burada atılırdı; indi təmizləməyə gedir (video-ortuk.cjs: tapma, kadrdan çıxarma,
   // delogo + bulanıq yamaq, montajdan əvvəlki yoxlama). Təmizlənməyən klipi oradakı qaydalar atır. VIDEO_ORTUK=0 — köhnə qayda (atılır).
   if (j.yazi === true) {
     if (env.VIDEO_ORTUK === "0") return { dayan: `başqa saytın başlıq bloku və ya yazı örtüyü var${sebeb}` };
     log(`kanal videosu: kadrda yazı örtüyü var${sebeb} — təmizləməyə gedir (yad örtük)`);
   }
-  return { ok: true };
+  return u?.basliq ? { ok: true, basliq: u.basliq, qisa: u.qisa, sebeb: u.sebeb } : { ok: true };
 }
 
 module.exports = { oxu, FAYL, AD, ACAR, TG_SAY, IG_SINAQ, CEHD, METN_MIN, HED, qayda, norm, kokler, muxalifet, muxalifetMetn, kecerli, menbeler, TG_FAYL, sayi, muddet,
