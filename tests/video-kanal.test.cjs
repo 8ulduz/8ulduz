@@ -581,7 +581,7 @@ test("kanal: the frame check stops a video with another outlet's big title block
   assert.match((await K.kadrYoxla({ ...x, text: "Qısa mətn." }, { dir: tmp(), env: ENV, fetch: cavab({}), deps })).dayan, /şərh azdır/);
   assert.match(K.kadrPromptOf(x, 2), /Baku\.ws saytının Instagram paylaşımından/);
   assert.match(K.KADR_PROMPT, /Küncdəki kiçik loqo/);
-  for (const w of ['"cilpaq": true', '"usaq": true', "əmin deyilsənsə false yaz", '{"yazi": false, "qan": false, "cilpaq": false, "usaq": false, "usaq_zorakiliq": false, "yayim": false, "sebeb": "", "iddia_gorunur": true, "basliq_kadr": "", "qisa_kadr": "", "diktor_zidd": false}', '"yayim": true']) assert.ok(K.KADR_PROMPT.includes(w), w);
+  for (const w of ['"cilpaq": true', '"usaq": true', "əmin deyilsənsə false yaz", '{"yazi": false, "qan": false, "cilpaq": false, "usaq": false, "usaq_var": false, "usaq_zorakiliq": false, "yayim": false, "sebeb": "", "iddia_gorunur": true, "basliq_kadr": "", "qisa_kadr": "", "diktor_zidd": false}', '"yayim": true']) assert.ok(K.KADR_PROMPT.includes(w), w);
   // Ayrıca addım və əmr yoxdur: yoxlama seçimin içindədir (iş 45960946624).
   assert.doesNotMatch(read(".github/scripts/sosial-video.cjs"), /cmd === "kanal-kadr"|cmd === "x-kadr"/);
 });

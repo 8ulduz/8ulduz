@@ -16,18 +16,21 @@ const SV = require("../.github/scripts/sosial-video.cjs");
 
 const MUS = "2127752929318993967", QAR = "2127422874570874967", PUMA = "2127731435633311882";
 // Decision API: hər şəklə eyni bal.
-const decision = (usaq, cilpaq = 0.05) => async url => (/decisions/.test(url) ? { ok: true, json: async () => ({ answers: { usaq: { noul: usaq }, cilpaq: { noul: cilpaq } } }) } : { ok: false, json: async () => ({}) });
+const decision = (usaq, cilpaq = 0.05, usaqVar = 0.95) => async url => (/decisions/.test(url) ? { ok: true, json: async () => ({ answers: { usaq: { noul: usaq }, cilpaq: { noul: cilpaq }, usaq_var: { noul: usaqVar } } }) } : { ok: false, json: async () => ({}) });
 
-test("Decision: only the owner's permitted items get the 0.60 child limit; nudity, a lower override and the automatic path are unchanged", async () => {
-  assert.equal(QD.hedd("usaq", {}), 0.45);
-  assert.equal(QD.hedd("usaq", { QADAGA_SAHIB_ICAZE: "1" }), 0.6);
+test("Decision: the child rule needs a confirmed child and high harm (sahib, 2026-12-07); the owner's permitted items get 0.85; nudity and a lower override are unchanged", async () => {
+  assert.equal(QD.hedd("usaq", {}), 0.75);
+  assert.equal(QD.hedd("usaq", { QADAGA_SAHIB_ICAZE: "1" }), 0.85);
   assert.equal(QD.hedd("cilpaq", { QADAGA_SAHIB_ICAZE: "1" }), 0.45, "çılpaqlıq həddi dəyişmir");
   assert.equal(QD.hedd("usaq", { QADAGA_SAHIB_ICAZE: "1", QADAGA_USAQ: "0.3" }), 0.3, "sərtləşdirmə üstündür");
-  const j = [Buffer.from("jpg")], env = { GEMINI_API_KEY: "g" };
-  // Muşun balı (0,47): adi yolda rədd, icazəli elementdə keçir; 0,62 — icazə ilə də rədd; çılpaqlıq 0,5 — icazə ilə də rədd.
-  assert.match((await QD.sekiller(j, { env, fetch: decision(0.47) })).dayan, /bal 0\.47 ≥ 0\.45/);
-  assert.equal((await QD.sekiller(j, { env: { ...env, QADAGA_SAHIB_ICAZE: "1" }, fetch: decision(0.47) })).ok, true);
-  assert.match((await QD.sekiller(j, { env: { ...env, QADAGA_SAHIB_ICAZE: "1" }, fetch: decision(0.62) })).dayan, /bal 0\.62 ≥ 0\.6/);
+  const j = [Buffer.from("jpg")], jj = [Buffer.from("a"), Buffer.from("b")], env = { GEMINI_API_KEY: "g" };
+  // Muşun balı (0,47) artıq heç yerdə rədd deyil; iki kadrda 0,8 (uşaq təsdiqli) — adi yolda rədd, icazəli elementdə (0,85) keçir.
+  assert.equal((await QD.sekiller(j, { env, fetch: decision(0.47) })).ok, true);
+  assert.match((await QD.sekiller(jj, { env, fetch: decision(0.8) })).dayan, /2 kadrda/);
+  assert.equal((await QD.sekiller(jj, { env: { ...env, QADAGA_SAHIB_ICAZE: "1" }, fetch: decision(0.8) })).ok, true);
+  assert.match((await QD.sekiller(jj, { env: { ...env, QADAGA_SAHIB_ICAZE: "1" }, fetch: decision(0.88) })).dayan, /azyaşlıya zorakılıq/);
+  // Uşaq yoxdursa (usaq_var aşağı) yüksək zərər balı da rədd etmir.
+  assert.equal((await QD.sekiller(jj, { env, fetch: decision(0.95, 0.05, 0.1) })).ok, true);
   assert.match((await QD.sekiller(j, { env: { ...env, QADAGA_SAHIB_ICAZE: "1" }, fetch: decision(0.1, 0.5) })).dayan, /çılpaqlıq/);
 });
 
@@ -52,15 +55,15 @@ test("with the permission Decision passes, but Gemini's own frame verdict still 
     return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify({ gorunur: true, qan: false, cilpaq: false, usaq: false, usaq_zorakiliq: false, yayim: false, ...verdict }) }] } }] }) };
   };
   const env = { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0", QADAGA_SAHIB_ICAZE: "1", VIDEO_BIRGE: "0" };
-  for (const [v, re] of [[{ usaq_zorakiliq: true }, /azyaşlıya zorakılıq/], [{ cilpaq: true }, /çılpaqlıq/], [{ qan: true }, /qan/]]) {
+  for (const [v, re] of [[{ usaq_zorakiliq: true, usaq_var: true }, /azyaşlıya zorakılıq/], [{ cilpaq: true }, /çılpaqlıq/], [{ qan: true }, /qan/]]) {
     const r = await M.kadrSor("Sual.", [Buffer.from("jpg")], { env, fetch: gem(v), log: () => {} });
     assert.match(VQ.kadrHokmu(r.j), re, JSON.stringify(v));
   }
   const ok = await M.kadrSor("Sual.", [Buffer.from("jpg")], { env, fetch: gem({}), log: () => {} });
   assert.equal(VQ.kadrHokmu(ok.j), "", "zərərsiz səhnə keçir");
-  // İcazəsiz (avtomatik yol): Decision özü saxlayır, Gemini soruşulmur.
+  // İcazəsiz (avtomatik yol): tək kadrda 0,47 artıq rədd deyil (sahib, 2026-12-07) — Gemini-nin hökmü həlledicidir.
   const adi = await M.kadrSor("Sual.", [Buffer.from("jpg")], { env: { ...env, QADAGA_SAHIB_ICAZE: undefined }, fetch: gem({}), log: () => {} });
-  assert.match(VQ.kadrHokmu(adi.j), /azyaşlıya zorakılıq/);
+  assert.equal(VQ.kadrHokmu(adi.j), "");
 });
 
 test("the X path raises the limit only for a permitted item (frame check and the final gate read the item itself)", async () => {

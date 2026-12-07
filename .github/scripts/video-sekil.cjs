@@ -123,7 +123,9 @@ async function yoxla(x, files, { dir, env = process.env, fetch: f = globalThis.f
   const at = new Map(), QD = require("./qadaga.cjs");
   for (let i = 0; i < jpg.length; i++) {
     const b = await QD.bal(jpg[i], { env, fetch: f });
-    for (const k of ["usaq", "cilpaq"]) if (b && b[k] >= QD.hedd(k, env) && !at.has(i)) at.set(i, `sərt qapı: ${k === "usaq" ? "azyaşlıya zorakılıq" : "çılpaqlıq/cinsi məzmun"} (Decision ${b[k].toFixed(2)})`);
+    if (b && b.cilpaq >= QD.hedd("cilpaq", env)) at.set(i, `sərt qapı: çılpaqlıq/cinsi məzmun (Decision ${b.cilpaq.toFixed(2)})`);
+    // Azyaşlı (sahib, 2026-12-07): uşaq aydın görünür VƏ zərər balı çox yüksəkdir (qadaga.cjs sekilUsaq).
+    else if (b && QD.sekilUsaq(b, env)) at.set(i, `sərt qapı: azyaşlıya zorakılıq (Decision ${b.usaq.toFixed(2)}, uşaq ${b.usaq_var.toFixed(2)})`);
   }
   const r = await kadrSor(promptOf(x, jpg.length), jpg, { env, fetch: f, log, qadaga: false });
   if (r.yox || !Array.isArray(r.j?.sekiller)) { log(`şəkil: kadr yoxlanmadı (${r.yox || "cavabda «sekiller» yoxdur"})${at.size ? ` — sərt qapı ${at.size} şəkli atdı` : " — şəkillər gedir"}`); return at.size ? at : null; }

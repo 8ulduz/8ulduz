@@ -224,7 +224,7 @@ function kadrlar(file, { run = (c, a) => execFileSync(c, a, { maxBuffer: 16 * 10
 async function kadrSor(prompt, jpg, { env = process.env, fetch: f = globalThis.fetch, log = console.log, ortuk = "", qadaga = true, deps = {}, kes = false } = {}) {   // kes: cavab keşi (VS.gemini info.kes) — yalnız kadr yoxlamasının ilk sualı
   if (qadaga && jpg?.length) {
     const q = await (deps.qadaga || require("./qadaga.cjs").sekiller)(jpg, { env, fetch: f, log });
-    if (q.dayan) { log(`kadr: sərt qapı — ${q.dayan}`); return { j: { [q.sahe === "usaq" ? "usaq_zorakiliq" : "cilpaq"]: true, sebeb: q.dayan }, qadaga: q }; }
+    if (q.dayan) { log(`kadr: sərt qapı — ${q.dayan}`); return { j: { ...(q.sahe === "usaq" ? { usaq_zorakiliq: true, usaq_var: true } : { cilpaq: true }), sebeb: q.dayan }, qadaga: q }; }
     if (q.yox) log(`kadr: sərt qapı yoxlanmadı (${q.yox}) — Gemini-nin kadr sahələri və son qapı qalır`);
   }
   const VO = ortuk ? require("./video-ortuk.cjs") : null, birge = Boolean(VO && VO.birgeAcik(env));
