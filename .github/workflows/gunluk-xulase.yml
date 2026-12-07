@@ -1,0 +1,43 @@
+# Gündəlik video xülasəsi (sahib, 2026-12-07): son 24 saatda paylaşılan, qapıda ötürülən (səbəbi ilə) və xəta ilə bitən video işləri —
+# sahibin Telegram söhbətinə (vars.SAHIB_TELEGRAM) gündə bir dəfə. YALNIZ OXUYUR: heç nə paylaşmır, main-ə yazmır.
+# Telegram mesajı standart SÖNDÜRÜLÜDÜR (sahibin təsdiqinə qədər): yalnız vars.GUNLUK_XULASE=1 açır; onsuz xülasə yalnız işin jurnalındadır.
+# Əl ilə işə salanda standart sınaqdır (yalnız jurnal); «gonder» seçilsə (və GUNLUK_XULASE=1) Telegram-a da yazır.
+name: gunluk-xulase
+
+on:
+  schedule:
+    - cron: "5 18 * * *"   # 22:05 Bakı
+  workflow_dispatch:
+    inputs:
+      gonder:
+        description: "Telegram-a da göndər (standart: yalnız jurnal)"
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  checks: read
+  contents: read
+
+concurrency:
+  group: gunluk-xulase
+  cancel-in-progress: false
+
+jobs:
+  xulase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: |
+            .github/scripts/gunluk-xulase.cjs
+          sparse-checkout-cone-mode: false
+      - name: Xülasə
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GONDER: ${{ (github.event_name == 'schedule' || inputs.gonder) && '1' || '0' }}
+          GUNLUK_XULASE: ${{ vars.GUNLUK_XULASE }}
+          SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: node .github/scripts/gunluk-xulase.cjs

@@ -707,13 +707,20 @@ jobs:
       - name: Montaj qapısı (bağlı qapı)
         id: montajqapi
         if: steps.montaj.outputs.redd == '1'
+        env:
+          EVENT: ${{ github.event_name }}
+        # Qəsdən rədd xəta deyil (sahib, 2026-12-07): canlı dövrədə iş qırmızı bitmir — «ötürüldü» (::notice::, atla=1), sonrakı yoxlamalar
+        # işləmir, namizəd saxlanır (bir də seçilmir), səbəb gündəlik xülasəyə düşür (gunluk-xulase.yml). PR-da nümunə rədd olunursa qırmızıdır.
         run: |
-          echo "::error::Montaj qapısı: video hazırlanmadı — $(head -c 300 video-out/redd.txt 2>/dev/null || echo 'səbəb «Video hazırla» jurnalında')"
-          exit 1
+          sebeb="$(head -c 300 video-out/redd.txt 2>/dev/null || echo 'səbəb «Video hazırla» jurnalında')"
+          if [ "$EVENT" = "pull_request" ]; then echo "::error::Montaj qapısı: video hazırlanmadı — $sebeb"; exit 1; fi
+          echo "::notice title=Ötürüldü::Montaj qapısı: video hazırlanmadı — $sebeb"
+          echo "atla=1" >> "$GITHUB_OUTPUT"
+          { echo "### Ötürüldü (qapı)"; echo; echo "$sebeb"; } >> "$GITHUB_STEP_SUMMARY"
       # Şəbəkələrin tələbi: 9:16, H.264 yuv420p, AAC 48 kHz, 3–90 s, moov əvvəldə (Instagram yükləməni oxuyarkən emal edir).
       - name: Videonu yoxla
         id: yoxla
-        if: steps.sec.outputs.hazir == '1'
+        if: steps.sec.outputs.hazir == '1' && steps.montajqapi.outputs.atla != '1'
         env:
           TUR: ${{ steps.sec.outputs.tur }}
           EVENT: ${{ github.event_name }}
@@ -950,7 +957,7 @@ jobs:
       # seçilib növbəni tutmasın (2026-11-29: eyni dünya videosu üç iş dalbadal seçildi və hər dəfə saxlandı). Yalnız əsl paylaşım dövrəsində;
       # «Paylaş» alınmayanda yazılmır (o, öz vəziyyətini özü saxlayır). Siyahı növbəti addımda keşə yazılır.
       - name: Saxlanan namizəd (bir də seçilməsin)
-        if: failure() && steps.sec.outputs.hazir == '1' && (steps.montaj.outcome == 'failure' || steps.yoxla.outcome == 'failure' || steps.real.outcome == 'failure' || steps.ortuk.outcome == 'failure' || steps.montajqapi.outcome == 'failure') && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas)
+        if: (failure() || steps.montajqapi.outputs.atla == '1') && steps.sec.outputs.hazir == '1' && (steps.montaj.outcome == 'failure' || steps.yoxla.outcome == 'failure' || steps.real.outcome == 'failure' || steps.ortuk.outcome == 'failure' || steps.montajqapi.outcome == 'failure' || steps.montajqapi.outputs.atla == '1') && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas)
         run: node .github/scripts/sosial-video.cjs saxla video-out
       - name: Siyahını saxla
         # Önizləmə siyahını dəyişmir: onun köhnə nüsxəsi paralel paylaşmanın yazdığını üstələməsin (eyni xəbər iki dəfə getməsin).
