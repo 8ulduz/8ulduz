@@ -65,7 +65,7 @@ test("oxunuş: foreign speech never goes untranslated — a short clip with no r
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "xarici-"));
   fs.writeFileSync(path.join(dir, "klip-menbe.mp4"), "x");
   const qrup2 = { grup: 2, qol: "altyazi", sebeb: "xarici dildə danışıq (en 0.37; 7.8 s nitq, 25 söz — dil əminliyi aşağı, nitq güclü)", dil: "en" };
-  const x = { ...fixture, id: "enso".padEnd(16, "0"), kind: "x", tur: "x", menbeVideo: { file: "klip-menbe.mp4", kredit: "@FabrizioRomano (X)" }, ses_qrup: qrup2, ses: false, orijinal_ses: true };
+  const x = { ...fixture, id: "enso".padEnd(16, "0"), kind: "x", tur: "x", movzu: "xeber", menbeVideo: { file: "klip-menbe.mp4", kredit: "@FabrizioRomano (X)" }, ses_qrup: qrup2, ses: false, orijinal_ses: true };
   const opt = d => ({ policy: () => "", cats, log: () => {}, base: dir, voice: false, menbeKlip: f => ({ file: f, w: 480, h: 852, dur: d }) });
   // Sahib, 2026-12-01 («Axıra qədər bütün tərcümə verilməlidir ki, mənası olsun videonun»): qrup 2-də tam tərcümə (seçimin yazdığı
   // `tercume`) yoxdursa video hazırlanmır — qısa da, uzun da. VIDEO_TERCUME=0 əvvəlki qaydanı qaytarır (aşağıda).
