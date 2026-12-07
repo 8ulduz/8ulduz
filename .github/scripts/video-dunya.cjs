@@ -983,11 +983,19 @@ const bakuGun = now => new Date(now + 4 * 3600e3).toISOString().slice(0, 10);
 const sahibId = x => x && (/^\d{5,25}$/.test(String(x.id || "")) || (x.tur === "kanal" && /^(tg|ig)-[A-Za-z0-9_.-]{2,80}$/.test(String(x.id || "")) && /^https:\/\/(t\.me|www\.instagram\.com)\//.test(String(x.link || ""))));
 function sahibOxu(file = SAHIB, { env = process.env } = {}) {
   let items = [];
-  try { const j = JSON.parse(fs.readFileSync(file, "utf8")); items = (Array.isArray(j?.items) ? j.items : []).filter(sahibId); } catch { items = []; }
+  // Yamaq (koordinator, 2026-12-07): faylın «tekrar» siyahısı — [{ id, tekrar }] — bot elementini yenidən açır: elementin özü qalır (link,
+  // izah, bot: sahibə cavab), yalnız «tekrar» ona əlavə olunur (sahibGiris köhnə qeydi sıfırlayır). Repodakı elementə də tətbiq olunur.
+  let yamaq = new Map();
+  try {
+    const j = JSON.parse(fs.readFileSync(file, "utf8"));
+    yamaq = new Map((Array.isArray(j?.tekrar) ? j.tekrar : []).filter(x => x && x.id && Number.isFinite(Date.parse(x.tekrar))).map(x => [String(x.id), { tekrar: String(x.tekrar) }]));
+    items = (Array.isArray(j?.items) ? j.items : []).filter(sahibId).map(x => (yamaq.has(String(x.id)) && !x.tekrar ? { ...x, ...yamaq.get(String(x.id)) } : x));
+  } catch { items = []; }
   if (file === SAHIB && env.SAHIB_BOT_FAYL && env.SAHIB_BOT !== "0") {   // söndürmək: SAHIB_BOT=0
     try {
       const SB = require("./sahib-bot.cjs"), var_ = new Set(items.map(x => String(x.id)));
-      const bot = SB.novbeTemiz(JSON.parse(fs.readFileSync(env.SAHIB_BOT_FAYL, "utf8"))).items.filter(x => sahibId(x) && !var_.has(String(x.id)));
+      const bot = SB.novbeTemiz(JSON.parse(fs.readFileSync(env.SAHIB_BOT_FAYL, "utf8"))).items.filter(x => sahibId(x) && !var_.has(String(x.id)))
+        .map(x => (yamaq.has(String(x.id)) ? { ...x, ...yamaq.get(String(x.id)) } : x));
       items = [...items, ...bot];
     } catch { /* budaq yoxdur və ya oxunmadı — yalnız repodakı siyahı */ }
   }
@@ -1000,7 +1008,7 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59, trSira = "" } =
   // Növbədə qeydi olan element yalnız s ilə «getdi»dir (seçim xv-ni də yazır — o, paylaşım deyil); qeydi yoxdursa — əvvəlki kimi xv.
   const getdi = it => { const e = giris(it); return e.tk || Object.keys(e).length ? Boolean(e.s) : Boolean(state?.xv?.[xId(it.id)]); };
   // 3 dəqiqə qaydası (2026-12-06): bütöv sığmayan klip gözləmir — rədd (yarımçıq kəsilmir); səbəb sahibSec jurnalında.
-  const redd = it => Number(giris(it).n) >= SAHIB_CEHD || Number(it.dur) > maxS;
+  const redd = it => { const e = giris(it); return (Number(e.n) >= SAHIB_CEHD && !e.bizim) || Number(it.dur) > maxS; };
   const acik = items.filter(it => !getdi(it) && !redd(it));
   if (!acik.length) return { item: null, qalan: 0, sebeb: "" };
   const son = Object.keys(sq).map(id => [id, sahibGiris(state, id, items)]).filter(([, e]) => e?.s || e?.p).sort((a, b) => Math.max(b[1].t, b[1].p || 0) - Math.max(a[1].t, a[1].p || 0))[0];
@@ -1013,7 +1021,7 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59, trSira = "" } =
     if (it.dayan) { sebebler.push(`${it.id}: dayandırılıb — ${it.dayan}`); continue; }
     if (e.tr === gun) { sebebler.push(`${it.id}: Türkiyə payı bu gün dolub`); continue; }
     if (trSira && it.tr === true) { sebebler.push(`${it.id}: Türkiyə sırası — ${trSira}`); continue; }
-    if ((e.n || e.gec) && sec - Number(e.t) < SAHIB_ARA_DEQ * 60) { sebebler.push(`${it.id}: ${e.gec && !e.n ? "müvəqqəti xəta" : `${e.n}-ci cəhd`} ${Math.round((sec - e.t) / 60)} dəq əvvəl alınmadı`); continue; }
+    if ((e.n || e.gec) && sec - Number(e.t) < (e.bizim && Number(e.n) >= SAHIB_CEHD ? SAHIB_BIZIM_ARA_DEQ : SAHIB_ARA_DEQ) * 60) { sebebler.push(`${it.id}: ${e.gec && !e.n ? "müvəqqəti xəta" : `${e.n}-ci cəhd`} ${Math.round((sec - e.t) / 60)} dəq əvvəl alınmadı`); continue; }
     if (sonMovzu && String(it.movzu || "") === sonMovzu) { sebebler.push(`${it.id}: mövzu «${sonMovzu}» — dalbadal getmir`); continue; }
     return { item: it, qalan: acik.length, sebeb: "" };
   }
@@ -1031,14 +1039,26 @@ const SAHIB_GEC = /Gemini|GEMINI|kvota|limit|fayl alınmadı|indi yoxlanmır|bu 
 // azyaşlı sualı 0,52 ≥ 0,45, iş 47807311256): qapının hökmü kadrın özündəndir, bir saat sonra da eynidir — 3 × 60 dəqiqə gözləmək əvəzinə
 // element ilk rədddə bağlanır (n = SAHIB_CEHD), səbəb sahibin botuna dərhal yazılır (sosial-video.cjs sahibXeta → sahib-bot.cjs getmedi).
 // Qapı dəyişmir, yumşalmır. Keçici xəta (Gemini/Decision cavab vermir, şəbəkə — SAHIB_GEC) əvvəlki kimi cəhd sayılmır, sonra yenidən.
-const SAHIB_QATI = /sərt qapı|kadrda (?:azyaşlı|çılpaqlıq|ölüm anı|film, serial)|kadr film, serial|qan qadağası|qan və ya meyit|xəbər azyaşlının ölümü|uşaqlara zorakılıq|(Decision)/;
-const sahibQati = sebeb => !SAHIB_GEC.test(String(sebeb || "")) && !/yoxlanmadı|cavab verm(?:ir|ədi)/.test(String(sebeb || "")) && SAHIB_QATI.test(String(sebeb || ""));
-function sahibRedd(state, id, sebeb, now, { tr = false, gec = SAHIB_GEC.test(String(sebeb || "")), qati = sahibQati(sebeb) } = {}) {
+const SAHIB_QATI = /sərt qapı|kadrda (?:azyaşlı|çılpaqlıq|ölüm anı|film, serial)|kadr film, serial|qan qadağası|qan və ya meyit|xəbər azyaşlının ölümü|uşaqlara zorakılıq|\(Decision\)/;
+// Səbəbin öz mətni (sahib-bot.cjs sitatsiz ilə eyni): «…» sitatları (tərcümə sətri, başlıq) və mənbənin mətni (« — @hesab: …») çıxarılır —
+// sitatdakı «uşaq» sözü qapı hökmü deyil (2026-12-07, @Rainmaker1973: tərcümə rəddi botda «azyaşlı qaydası» kimi getdi).
+const sebebOzu = sebeb => String(sebeb || "").replace(/«[^»]*»/g, "«»").replace(/ — @[\w.]+:.*$/s, "");
+const sahibQati = sebeb => { const s = sebebOzu(sebeb); return !SAHIB_GEC.test(s) && !/yoxlanmadı|cavab verm(?:ir|ədi)/.test(s) && SAHIB_QATI.test(s); };
+// Bizim xətamız (koordinator, 2026-12-07 — #733 birləşməmişdən başlayan iş sahibin a və b elementlərini köhnə kodla 3-cü dəfə sınadı və
+// bağladı): başlıq, tərcümə, montaj/paylaşım yarımçıq, yoxlama aləti cavab vermədi — namizədin günahı yoxdur. Belə cəhd sayılır, amma
+// SAHIB_CEHD-dən sonra element BAĞLANMIR: SAHIB_BIZIM_ARA_DEQ-dən bir yenidən sınanır; sahibə bir dəfə (SAHIB_CEHD-ci cəhddə) düz yazılır
+// (sahib-bot.cjs sebebNovu: «bu bizim texniki xətamızdır, video yenidən hazırlanacaq»). Qapı hökmü (qati) və digər rədd əvvəlki kimidir.
+const SAHIB_BIZIM = /tərcümə|başlıq 2 sətrə sığmır|başlıq \d+ simvoldur|başlıq yarımçıqdır|qısa başlıq|paylaşmadan bitdi|yoxlanmadı|cavab verm(?:ir|ədi)/;
+const SAHIB_BIZIM_ARA_DEQ = 360;
+const sahibBizim = sebeb => !sahibQati(sebeb) && SAHIB_BIZIM.test(sebebOzu(sebeb));
+function sahibRedd(state, id, sebeb, now, { tr = false, gec = SAHIB_GEC.test(sebebOzu(sebeb)), qati = sahibQati(sebeb), bizim = !qati && sahibBizim(sebeb) } = {}) {
   const sq = (state.sq ||= {}), e = sahibGiris(state, id), t = Math.floor(now / 1000);
   if (tr) { sq[id] = { ...e, tr: bakuGun(now), t }; return false; }
   if (gec) { sq[id] = { ...e, gec: String(sebeb || "").slice(0, 240), t }; return false; }
-  sq[id] = { ...e, n: qati ? SAHIB_CEHD : (Number(e.n) || 0) + 1, t, sebeb: String(sebeb || "").slice(0, 240), ...(qati ? { qati: 1 } : {}) };
-  return sq[id].n >= SAHIB_CEHD;
+  const { bizim: _b, ...e0 } = e;
+  sq[id] = { ...e0, n: qati ? SAHIB_CEHD : (Number(e.n) || 0) + 1, t, sebeb: String(sebeb || "").slice(0, 240), ...(qati ? { qati: 1 } : {}), ...(bizim ? { bizim: 1 } : {}) };
+  // Bizim xəta: sahibə yalnız SAHIB_CEHD-ci cəhddə bir dəfə yazılır (son = true), sonrakılar səssiz təkrardır.
+  return bizim ? sq[id].n === SAHIB_CEHD : sq[id].n >= SAHIB_CEHD;
 }
 // Növbənin elementi → data/reels.json elementi (xNamizedler onu oxuyur).
 // Bot elementi izahsız ola bilər (fx: 1, src — paylaşımın mətni; isti hesab kimi): izahı X mətn sorğusu yazır (xMetn), qapılar eynidir.
@@ -1178,4 +1198,4 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
 }
 
 module.exports = { istiqametYox, adSayRedd, ADLAR_MAX, sahibUzunlar, xQisaBasliq, basliqYoxOf, X_QISA_HEDEF, X_QISA_PROMPT, FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
-  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, SAHIB, SAHIB_CEHD, SAHIB_ARA_DEQ, SAHIB_GEC, SAHIB_QATI, sahibQati, SAHIB_GEDIR_DEQ, sahibOxu, sahibGiris, sahibNovbe, sahibRedd, sahibReels, paritet, oxunussuz, kadrCumleYoxla, elaveYer, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS, xIlkCumle, xKesilir, X_BASLIQ_MAX, xSayPromptOf, X_SAY_PROMPT };
+  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, SAHIB, SAHIB_CEHD, SAHIB_ARA_DEQ, SAHIB_GEC, SAHIB_QATI, sahibQati, SAHIB_BIZIM, SAHIB_BIZIM_ARA_DEQ, sahibBizim, sebebOzu, SAHIB_GEDIR_DEQ, sahibOxu, sahibGiris, sahibNovbe, sahibRedd, sahibReels, paritet, oxunussuz, kadrCumleYoxla, elaveYer, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS, xIlkCumle, xKesilir, X_BASLIQ_MAX, xSayPromptOf, X_SAY_PROMPT };

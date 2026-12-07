@@ -891,14 +891,14 @@ async function sahibSec({ now, state, env, fetch: f, policy, dir, log, post, haz
 // sira: Türkiyənin sırası (turkiyeSira) — cəhd sayılmır, SAHIB_ARA_DEQ sonra yenidən (Azərbaycan videosu gedəndən sonra keçir).
 function sahibXeta(state, id, sebeb, now, log, { tr = false, sira = false, env = process.env, fetch: f = globalThis.fetch } = {}) {
   const son = VD.sahibRedd(state, id, sebeb, now, sira ? { gec: true } : { tr });
-  const e = state.sq?.[id] || {}, gec = sira || (!tr && VD.SAHIB_GEC.test(String(sebeb || "")));
+  const e = state.sq?.[id] || {}, gec = sira || (!tr && VD.SAHIB_GEC.test(VD.sebebOzu(sebeb)));
   // Sahibin Telegram tapşırığı son cəhddə də keçmədi: səbəb sahibə yazılır (sahib-bot.cjs getmedi; SAHIB_TELEGRAM + TELEGRAM_BOT_TOKEN).
   // Gözləyən iş (Türkiyə payı, müvəqqəti xəta, 1–2-ci cəhd) yazılmır. Göndərilməsə video axınına təsir etmir.
   if (son && !gec && !tr && env.VIDEO_PAYLAS !== "0") {
     const it = VD.sahibOxu().find(s => String(s.id) === String(id));
     if (it?.bot) require("./sahib-bot.cjs").getmedi(env, it, sebeb, f).then(ok => log(`video: sahibin növbəsi — ${id}: sahibə ${ok ? "yazıldı" : "yazılmadı (SAHIB_TELEGRAM və ya bot)"} — getmədi`)).catch(() => {});
   }
-  log(`::warning::sahibin növbəsi: ${id} — ${tr ? "Türkiyə payı bu gün dolub, sabah" : gec ? `müvəqqəti xəta (cəhd sayılmır), ${VD.SAHIB_ARA_DEQ} dəq sonra yenidən` : son ? (VD.sahibQati(sebeb) ? "RƏDD — sərt qapı (hökm kadrın özündəndir, təkrar cəhd eyni nəticəni verir): dərhal bağlandı, sahibə yazılır" : `RƏDD (${e.n} cəhd), koordinatora bildirilməlidir`) : `alınmadı (${e.n}/${VD.SAHIB_CEHD}), ${VD.SAHIB_ARA_DEQ} dəq sonra yenidən`}: ${String(sebeb).slice(0, 240)}`);
+  log(`::warning::sahibin növbəsi: ${id} — ${tr ? "Türkiyə payı bu gün dolub, sabah" : gec ? `müvəqqəti xəta (cəhd sayılmır), ${VD.SAHIB_ARA_DEQ} dəq sonra yenidən` : e.bizim && Number(e.n) >= VD.SAHIB_CEHD ? `bizim texniki xətamız (cəhd ${e.n}) — element bağlanmır, ${VD.SAHIB_BIZIM_ARA_DEQ / 60} saatdan bir yenidən${son ? ", sahibə yazılır" : ""}` : son ? (VD.sahibQati(sebeb) ? "RƏDD — sərt qapı (hökm kadrın özündəndir, təkrar cəhd eyni nəticəni verir): dərhal bağlandı, sahibə yazılır" : `RƏDD (${e.n} cəhd), koordinatora bildirilməlidir`) : `alınmadı (${e.n}/${VD.SAHIB_CEHD}), ${VD.SAHIB_ARA_DEQ} dəq sonra yenidən`}: ${String(sebeb).slice(0, 240)}`);
 }
 
 // Dünya videosu (video-dunya.cjs hazirla): seçim, tərcümə, fayl → <qovluq>/xeber.json (tur: "dunya"). Alınmasa null (maraqlı və ya xəbər gedir).
