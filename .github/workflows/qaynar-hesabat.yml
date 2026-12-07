@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 1
           persist-credentials: false
@@ -46,7 +46,7 @@ jobs:
         run: node --test tests/ig-artim.test.cjs
       # PR-da da: Instagram artımı cədvəli postların növünü pəncərə jurnalından (state.pn) götürür.
       - name: Videoların siyahısı (yalnız oxu)
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         continue-on-error: true
         with:
           path: .sosial-video
@@ -54,7 +54,7 @@ jobs:
           restore-keys: sosial-video-
       - name: YouTube siyahısı (yalnız oxu)
         if: github.event_name != 'pull_request'
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         continue-on-error: true
         with:
           path: .youtube
@@ -64,7 +64,7 @@ jobs:
       # işi qırmızı edir, xəbər verilmiş — ::warning. Keş itərsə 72 saatdan köhnə dayanma xəbər verilmiş sayılır.
       - name: Dayanma yaddaşı (keş)
         if: github.event_name != 'pull_request'
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         continue-on-error: true
         with:
           path: .qaynar-hesabat
@@ -86,7 +86,7 @@ jobs:
       # Qırmızı işdə də (yeni dayanma) saxlanır: növbəti iş həmin dayanma üçün ::warning verir.
       - name: Dayanma yaddaşını saxla
         if: github.event_name != 'pull_request' && !cancelled() && hashFiles('.qaynar-hesabat/dayanma.json') != ''
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         continue-on-error: true
         with:
           path: .qaynar-hesabat
@@ -96,7 +96,7 @@ jobs:
       # İzləyici sayının öz tarixçəsi (yalnız oxu; ig-izleyici.yml hər 2 saatdan bir yazır): Meta gündəlik artımı (follower_count)
       # 100-dən az izləyicili hesaba vermir.
       - name: İzləyici tarixçəsi (keş)
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         continue-on-error: true
         with:
           path: .ig-izleyici

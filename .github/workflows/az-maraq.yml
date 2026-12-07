@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 1
           persist-credentials: false
@@ -41,14 +41,14 @@ jobs:
             data/reels.json
           sparse-checkout-cone-mode: false
       - name: Videoların siyahısı (yalnız oxu)
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         continue-on-error: true
         with:
           path: .sosial-video
           key: sosial-video-az-maraq-${{ github.run_id }}
           restore-keys: sosial-video-
       - name: Əvvəlki ölçü
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         continue-on-error: true
         with:
           path: .az-maraq
@@ -64,7 +64,7 @@ jobs:
         run: node .github/scripts/az-maraq.cjs
       - name: Ölçünü saxla
         if: ${{ !cancelled() && hashFiles('.az-maraq/olcu.json') != '' }}
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: .az-maraq
           key: az-maraq-${{ github.run_id }}

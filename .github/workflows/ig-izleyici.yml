@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 1
           persist-credentials: false
@@ -29,7 +29,7 @@ jobs:
             .github/scripts/ig-artim.cjs
           sparse-checkout-cone-mode: false
       - name: Tarixçə (keş)
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         continue-on-error: true
         with:
           path: .ig-izleyici
@@ -44,7 +44,7 @@ jobs:
         run: node .github/scripts/ig-artim.cjs izleyici
       - name: Tarixçəni saxla
         if: hashFiles('.ig-izleyici/tarix.json') != ''
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: .ig-izleyici
           key: ig-izleyici-${{ github.run_id }}

@@ -396,7 +396,7 @@ class WatcherTest(unittest.TestCase):
             self.assertIn("::error::Zuğulba yoxlanmadı", said.getvalue(), "oxunmayan lent işin jurnalında xəta kimi görünür")
 
     def test_the_workflow_only_reads_and_opens_an_issue(self):
-        self.assertEqual(re.findall(r"(?m)^\s+(?:- )?uses: (\S+)", WORKFLOW), ["actions/checkout@11d5960a326750d5838078e36cf38b85af677262"], "SHA ilə bərkidilib")
+        self.assertEqual(re.findall(r"(?m)^\s+(?:- )?uses: (\S+)", WORKFLOW), ["actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"], "SHA ilə bərkidilib")
         self.assertRegex(WORKFLOW, r"(?m)^permissions:\n  contents: read\n  issues: write\n\n", "yalnız oxu və issue")
         self.assertIn("if: github.ref == 'refs/heads/main'", WORKFLOW)
         self.assertIn("workflow_dispatch:", WORKFLOW)
