@@ -297,11 +297,25 @@ function deliveries(state, articles, cat, app, trs = {}) {
   return out;
 }
 
-async function call(token, m, fetchFn = fetch) {
+// Şəbəkə xətası («fetch failed», vaxt aşımı; 2026-12-07 diaqnozu — iş başlanğıcda getMe/getWebhookInfo-da düşürdü): yalnız oxuyan
+// metodlar (getMe, getWebhookInfo, getUpdates) eyni dövrədə TEKRAR_SAY dəfəyə qədər təkrarlanır (1, 3 s ara). Göndərən metodlar
+// (sendMessage …) təkrarlanmır — sorğu serverə çatmış ola bilər, mesaj iki dəfə getməsin.
+const OXU_METOD = new Set(["getMe", "getWebhookInfo", "getUpdates"]), TEKRAR_SAY = 3;
+async function call(token, m, fetchFn = fetch, { gozle = ms => new Promise(r => setTimeout(r, ms)) } = {}) {
+  for (let i = 1; ; i++) {
+    try { return await call1(token, m, fetchFn); }
+    catch (e) {
+      if (!OXU_METOD.has(m.method) || i >= TEKRAR_SAY) throw e;
+      console.log(`izlə: ${m.method} — ${String(e?.message || e).slice(0, 80)}; təkrar ${i}/${TEKRAR_SAY - 1}`);
+      await gozle(i === 1 ? 1000 : 3000);
+    }
+  }
+}
+async function call1(token, m, fetchFn = fetch) {
   const { method, _text, ...body } = m;
   const r = await fetchFn(`https://api.telegram.org/bot${token}/${method}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(method === "getUpdates" ? 40000 : 15000) });
   const d = await r.json().catch(() => ({}));
-  if (!d.ok && method === "sendPhoto") return call(token, { method: "sendMessage", chat_id: body.chat_id, text: _text, parse_mode: "HTML", reply_markup: body.reply_markup, link_preview_options: { is_disabled: true } }, fetchFn);
+  if (!d.ok && method === "sendPhoto") return call1(token, { method: "sendMessage", chat_id: body.chat_id, text: _text, parse_mode: "HTML", reply_markup: body.reply_markup, link_preview_options: { is_disabled: true } }, fetchFn);
   return d;
 }
 
@@ -386,5 +400,5 @@ async function main(root) {
   console.log(`izlə: ${sent} xəbər göndərildi, ${Object.keys(state.subs).length} oxucu`);
 }
 
-module.exports = { catalog, handle, deliveries, newState, storyUrl, keyOf, kwTopic, MAX_TOPICS, dueEdition, pickTop, digestMessages, DIGEST_LANGS, TEXT, chatLang, loadTr, topicLangs, mergeLangFeeds };
+module.exports = { call, OXU_METOD, catalog, handle, deliveries, newState, storyUrl, keyOf, kwTopic, MAX_TOPICS, dueEdition, pickTop, digestMessages, DIGEST_LANGS, TEXT, chatLang, loadTr, topicLangs, mergeLangFeeds };
 if (require.main === module) main(path.resolve(process.argv[2] || ".")).catch(e => { console.error("izlə:", e?.message || e); process.exitCode = 1; });
