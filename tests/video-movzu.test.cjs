@@ -266,7 +266,7 @@ test("X kadrlar: the frame check runs inside the pick — a refused video (also 
   assert.equal(x.sourceUrl, "https://x.com/TheFigen_/status/100002", "növbəti namizəd");
   assert.ok(st.skip[VD.xId("100001")] && !st.skip[x.id], "rədd olunan bir də sınanmır");
   assert.equal(n.asked.length, 2);
-  for (const w of ['"cilpaq": true', '"usaq": true', "əmin deyilsənsə false yaz", '{"gorunur": true, "qan": false, "cilpaq": false, "usaq": false, "usaq_zorakiliq": false, "yayim": false, "sebeb": ""}', '"yayim": true']) assert.ok(n.asked[0].includes(w), w);
+  for (const w of ['"cilpaq": true', '"usaq": true', "əmin deyilsənsə false yaz", '{"gorunur": true, "qan": false, "cilpaq": false, "usaq": false, "usaq_zorakiliq": false, "yayim": false, "iddia_gorunur": true, "basliq_kadr": "", "qisa_kadr": "", "diktor_zidd": false, "sebeb": ""}', '"yayim": true']) assert.ok(n.asked[0].includes(w), w);
   assert.ok(logs.some(s => /X videosu: ötürülür \(kadr: kadrda azyaşlı zərərçəkənin və ya şübhəlinin üzü görünür .*\(Saxlanılan yeniyetmənin üzü görünür\)\) — @TheFigen_/.test(s)), logs.join(" | "));
   // Çılpaqlıq: hər ikisi rədd olunur — X videosu yoxdur, iş qırmızı olmur (seçim növbəti növə keçir).
   const s2 = { skip: {} };

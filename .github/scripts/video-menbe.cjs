@@ -246,15 +246,18 @@ kadrı var (əvvəlindən sonuna). Videonu media qaydası ilə yoxla:
 ${VQ.KADR_SETIRLER}
 - "uygunsuz": true — yalnız kadrlar başlığın dediyi hadisəni göstərmirsə: başqa hadisə, başqa oyun və ya başlığın əksi (məs. başlıq bir
   komandanın qələbəsidir, kadrda yalnız rəqibin qolu və sevinci). Hadisənin ümumi görüntüsü uyğundur. Əmin olmayanda false.
-- "sebeb": true olan sahə üçün bir qısa cümlə, {dil}.
+{uygun}- "sebeb": true olan sahə üçün (və ya "iddia_gorunur" false olanda) bir qısa cümlə, {dil}.
 
-Yalnız JSON qaytar: {${VQ.KADR_JSON}, "uygunsuz": false, "sebeb": ""}
+Yalnız JSON qaytar: {${VQ.KADR_JSON}, "uygunsuz": false, "sebeb": ""{uygun_json}}
 
-Başlıq: {basliq}
+{giris}
 Mətn: {metn}`;
 const clean = s => String(s ?? "").replace(/\s+/g, " ").trim();
+// Başlıq, kadr və diktor uyğunluğu (sahib, 2026-12-07 — metro/eskalator; video-qayda.cjs UYGUN_SETIRLER): eyni sorğuda. Futbol montajı
+// (bütün qollar, rəqibinki də) bu suallardan keçmir — «uygunsuz» kimi.
 const kadrPromptOf = (x, n, D = dil()) => KADR_PROMPT.replace("{menbe}", () => clean(x?.menbeVideo?.kredit || x?.source) || "mənbə").replace("{n}", String(n))
-  .replace(/\{dil\}/g, D.ssenari.dil).replace("{basliq}", () => clean(x?.title)).replace("{metn}", () => clean(x?.text));
+  .replace("{uygun}", () => (x?.futbol ? "" : `${VQ.UYGUN_SETIRLER}\n`)).replace("{uygun_json}", () => (x?.futbol ? "" : `, ${VQ.UYGUN_JSON}`))
+  .replace(/\{dil\}/g, D.ssenari.dil).replace("{giris}", () => (x?.futbol ? `Başlıq: ${clean(x?.title)}` : VQ.uygunGiris(x))).replace("{metn}", () => clean(x?.text));
 // x: { title, text, source, menbeVideo? } → { dayan: səbəb } (bu video götürülmür), { ok: true } və ya { gec: səbəb } (yoxlanmadı: açar,
 // ffmpeg, kadr, Gemini — video GETMİR, namizəd GEC_DEQ dəqiqə sonra yenidən yoxlanır; gecYaz).
 // «Yoxlanmadı → gec» (koordinator, 2026-12-03; sahibin qaydaları №2 qan, №7 film/klip, №8 klip başlığa uyğun — docs/sahib-video-qaydalari.md):
@@ -305,7 +308,7 @@ function erkenRedd(file, { env = process.env, deps = {}, minS = ERKEN_MIN_S, min
   if (dur > 0 && minReal > 0 && dur < minReal) return `${qisaKlip(dur, minReal)} (mətn yazılmadı)`;
   return dur > 0 && dur < minS ? `klip ${Math.round(dur * 10) / 10} s — videonun ən azı ${Math.round(minS - 0.3)} s-i olmalıdır, klip təkrarlanmır (mətn yazılmadı)` : "";
 }
-async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, log = console.log, D = dil(), deps = {} } = {}) {
+async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, log = console.log, D = dil(), deps = {}, policy = null } = {}) {
   if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
   const file = path.join(dir, x?.menbeVideo?.file || FAYL), iz = izRedd(file, { env, deps });
   if (iz) return { dayan: iz };
@@ -320,7 +323,12 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
   // Klip başlığın dediyini göstərmir (sahib, 2026-11-29): başlıq klipə uyğunlaşdırılmır — xəbər seçimi eyni hadisənin başqa klipinə
   // baxır (sosial-video.cjs xeberSec), tapılmasa video yoxdur. Futbol montajı (x.futbol: bütün qollar, rəqibinki də) bu sualdan keçmir.
   if (r.j?.uygunsuz === true && !x?.futbol) return { dayan: `klip başlığın dediyini göstərmir${clean(r.j.sebeb) ? ` (${clean(r.j.sebeb).slice(0, 160)})` : ""}`, uygunsuz: true };
-  return { ok: true };
+  // Başlığın iddiası kadrda görünmür / diktor başqa mövzudadır (sahib, 2026-12-07 — metro/eskalator; video-qayda.cjs uygunHokmu). Diktor
+  // ziddiyyəti və uyğun başlıq yazılmaması «uygunsuz»dur — xəbər seçimi eyni hadisənin başqa klipinə baxır. Uyğun başlıq yazılıbsa
+  // { ok, basliq, qisa } — çağıran (xəbər, dünya, hesab) VQ.basliqYaz ilə namizədə yazır.
+  const u = x?.futbol ? null : VQ.uygunHokmu(r.j, { title: x?.title, menbe: [typeof x?.esli === "string" ? x.esli : x?.esli?.metn || x?.esli?.title || "", x?.esli?.yazi, x?.izah, x?.text].filter(Boolean).join(" "), yoxla: VQ.basliqQapi(x, policy, env) });
+  if (u?.dayan) return u;
+  return u?.basliq ? { ok: true, basliq: u.basliq, qisa: u.qisa, sebeb: u.sebeb } : { ok: true };
 }
 
 module.exports = { UZUN_MAX_S, uzunKlip, KADR_PENCERE_S, GEC_DEQ, gecYaz, kadrlar, kadrPencere, KADR_SAY, TAM_PENCERE_S, TAM_KADR_SAY, tamKlip, kadrSor, kadrYoxla, izRedd, erkenRedd, ERKEN_MIN_S, REAL_MIN_S, realMinS, qisaKlip, kadrVaxtlari, KADR_ILK_S, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };

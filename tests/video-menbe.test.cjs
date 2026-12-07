@@ -1061,3 +1061,49 @@ test("X text: a sentence count outside 3–5 asks Gemini once for exactly N sent
   r = await run(JSON.stringify({ text: `Rachel uşaqlar haqqında danışıb. ${BES.join(" ")}` }));
   assert.match(r.m.yox, /ikinci cavabda birinci cümlə \(izah\) dəyişib/);
 });
+
+// Başlıq, kadr və diktor uyğunluğu (sahib, 2026-12-07 — metro/eskalator, iş 47833963728; tests/basliq-kadr-uygun.test.cjs): xəbər və dünya
+// yollarında kadr yoxlaması başlığı, qısa başlığı, diktoru və saytın qaydasını görür; kadra uyğun başlıq x-ə (xeber.json) yazılır, köhnə
+// qısa başlıq atılır. Yeni sorğu yoxdur (kadr stub-u bir dəfə çağırılır).
+test("xəbər videosu: metro-type mismatch — the frame-matched title goes into xeber.json, the old short title is dropped", async () => {
+  const FILL = "Layihə sakinlərin rahatlığı üçün nəzərdə tutulub və uzun müddət xidmət göstərəcək. Tikinti işləri müasir standartlara uyğun aparılıb. Ərazidə abadlıq işləri də görülüb və yaşıllıq zolaqları salınıb. Yeni obyekt ətraf məhəllələrin sakinləri üçün də əlçatan olacaq. Rəsmilər bildirib ki, oxşar işlər davam etdiriləcək. Sərnişinlər yola piyada davam etməli olublar.";
+  const a = { id: "e1".padEnd(16, "0"), title: "Bakı metrosunda eskalatorun qəfil dayanması sıxlığa səbəb olub", summary: "Qısa xülasə.", category: "gundem", lang: "az", source: "APA", sourceUrl: "https://apa.az/m1",
+    publishedAt: new Date(NOW - 10 * 60e3).toISOString(), video: true, alts: Array(7).fill({ source: "X" }) };
+  const body = "Bakı Metropoliteninin Nizami stansiyasında sərnişin eskalatoru qəfil dayanıb. Eskalatorun dayanması sıxlığın yaranmasına səbəb olub. Sərnişinlər yola piyada davam etməli olublar.";
+  const f = async (url, o = {}) => (/generativelanguage/.test(url)
+    ? (/models\?pageSize/.test(url) ? { ok: true, json: async () => ({ models: [] }) } : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify({ uygun: true, text: FILL, qisa: "Metroda eskalator dayandı", axtar: [] }) }] } }] }) })
+    : url === a.sourceUrl ? res.text(`<html><head><meta property="og:description" content="${body}"></head><body><p>${body}</p></body></html>`) : { ok: false, text: async () => "" });
+  const dir = tmp(), old = process.env.GITHUB_OUTPUT, logs = [], soruldu = [];
+  process.env.GITHUB_OUTPUT = path.join(dir, "out.txt");
+  try {
+    const mv = { file: "klip-menbe.mp4", url: "https://cdn.apa.az/v/m1.mp4", sehife: a.sourceUrl, kredit: "APA", bytes: 1 };
+    const YENI = "Bakı metrosunda sərnişinlər eskalatorla hərəkət edir";
+    const x = await SV.sec({ articles: [a], env: { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", DUNYA_VIDEO: "0", X_VIDEO: "0", MARAQLI_VIDEO: "0", VIDEO_REAL: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: f,
+      cats: [{ slug: "gundem", label: "Gündəm" }], dir, log: s => logs.push(s), menbe: async () => mv,
+      kadr: async (g, o) => { soruldu.push([g.title, g.qisa, typeof o.policy]); return { ok: true, basliq: YENI, qisa: "", sebeb: "dayanma görünmür" }; } });
+    assert.equal(x?.id, a.id, logs.join(" | "));
+    assert.equal(soruldu.length, 1);
+    assert.deepEqual(soruldu[0], [a.title, "Metroda eskalator dayandı", "function"]);
+    const j = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
+    assert.equal(j.title, YENI);
+    assert.equal(j.qisa, undefined, "köhnə qısa başlıq («Metroda eskalator dayandı») atılır");
+    assert.ok(logs.some(s => /mənbə videosu: başlığın iddiası kadrda görünmür \(dayanma görünmür\) — başlıq kadra uyğunlaşdırıldı/.test(s)), logs.join(" | "));
+  } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
+});
+
+test("dünya videosu: metro-type mismatch — the frame check sees title and policy; a frame-matched title replaces the written one; a mismatch stop skips it", async () => {
+  const dir = tmp(), file = path.join(dir, "menbeler.json");
+  fs.writeFileSync(file, JSON.stringify({ menbeler: [M1] }));
+  const s = { c: null, title: "Osloda donmuş göldən it xilas edildi", text: "Mətn.", istiqamet: 15, qisa: "Göldən it xilas edildi" };
+  const feeds = net({ "https://tv.example/rss": RSS });
+  const run = async kadr => { const logs = [], soruldu = [], st = SV.readState("/yoxdur", NOW);
+    const x = await VD.hazirla({ now: NOW, state: st, env: { GEMINI_API_KEY: "g", VIDEO_YAZI: "0" }, fetch: feeds, policy: () => false, dir: tmp(), log: l => logs.push(l), file,
+      deps: { sec: async pool => ({ ...s, c: pool[0] }), indir: async (u, fl) => { fs.writeFileSync(fl, mp4()); return ""; }, erkenRedd: () => "", kadrYoxla: async (g, o) => { soruldu.push([g.title, g.qisa, typeof o.policy]); return kadr; } } });
+    return { x, logs, soruldu }; };
+  const r = await run({ ok: true, basliq: "Xilasedicilər buzlu göldə iti sahilə çıxarır", qisa: "Buzlu göldə xilas", sebeb: "" });
+  assert.deepEqual(r.soruldu, [[s.title, s.qisa, "function"]]);
+  assert.deepEqual([r.x.title, r.x.qisa], ["Xilasedicilər buzlu göldə iti sahilə çıxarır", "Buzlu göldə xilas"]);
+  const r2 = await run({ dayan: "diktorun danışığı başlıqdan başqa mövzudadır", uygunsuz: true });
+  assert.equal(r2.x, null);
+  assert.ok(r2.logs.some(l => /dünya videosu: ötürülür \(diktorun danışığı başlıqdan başqa mövzudadır\)/.test(l)), r2.logs.join(" | "));
+});

@@ -1923,7 +1923,9 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
         if (q.mv) mv = q.mv;
         else { sil(mv); mv = null; futbolRedd = q; (state.fq ||= {})[got.a.id] = { t: Math.floor(now / 1000), title: S.clean(got.a.title).slice(0, 120), hesab: mac.yazi, n: q.n, var: q.var, klip: q.klip }; }
       }
-      const yoxla = m => kadrYoxla({ title: got.a.title, text: sc?.text || got.text, source: got.a.source, menbeVideo: m, futbol: Boolean(m?.futbol) }, { dir, env, fetch: f, log })
+      // Başlıq, qısa başlıq və diktor mətni (tərcümə) də gedir: kadr sorğusu başlığın iddiasını və diktorun mövzusunu yoxlayır (sahib,
+      // 2026-12-07 — metro/eskalator; video-qayda.cjs uygunHokmu). Kadra uyğunlaşdırılmış başlıq aşağıda (got.kb) x-ə yazılır.
+      const yoxla = m => kadrYoxla({ title: got.a.title, ...(sc?.qisa ? { qisa: sc.qisa } : {}), ...(sc?.tercume ? { tercume: sc.tercume } : {}), esli: S.clean(got.text || ""), text: sc?.text || got.text, source: got.a.source, menbeVideo: m, futbol: Boolean(m?.futbol) }, { dir, env, fetch: f, log, policy })
         .catch(e => ({ gec: String(e?.message || e).slice(0, 160) }));
       let k = mv ? await yoxla(mv) : {};
       // Klip başlığın dediyini göstərmir: eyni hadisənin başqa mənbəsinin klipi (hadisə qrupu — alts); tapılmasa video yoxdur.
@@ -1943,6 +1945,7 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
       if (k.gec && !only) { sil(mv); MV.gecYaz(state, got.a.id, now, MV.GEC_DEQ, k.gec); log(`mənbə videosu: kadrlar yoxlanmadı (${k.gec}) — yoxlanmamış video getmir, namizəd ${MV.GEC_DEQ} dəq sonra yenidən — ${S.clean(got.a.title)}`); got = null; continue; }
       if (k.gec) { sil(mv); log(`mənbə videosu: kadrlar yoxlanmadı (${k.gec}) — əl ilə seçimdə də yoxlanmamış video getmir`); return { dur: true }; }
       if (k.dayan) { sil(mv); log(`mənbə videosu: götürülmür — ${k.dayan}`); mv = null; }
+      got.kb = mv && k.basliq ? k : null;
       // İdman oyunu (sahib, 2026-11-27: «Beşiktaşın oyunundan … videoda arxada stadion top və s göstərilir — bunun yerinə həmin oyundan
       // kadrlar göstərilməlidir»): oyunun öz kadrı (mənbə videosu, Telegram pəncərəsi də) yoxdursa bank klipi ilə video olmur. Belə
       // hadisənin əsl görüntüsü çox vaxt saytların Telegram kanalında və Instagram-ında olur — onu kanal videosu götürür (video-kanal.cjs).
@@ -1983,6 +1986,9 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
     ...(mv ? { menbeVideo: mv } : {}), ...(real && !xidmetXeberi(got.a) ? { yalnizReal: true } : {}), ...(xidmetXeberi(got.a) ? { xidmet: true } : {}),
     ...(qaynar ? { qaynar: (got.qrup || [got.a.id]).map(id => qaynar.get(id)).find(Boolean) || null } : {}),
     ...(sk.list.length ? { sekiller: sk.list, goruntu: [{ p: "Mənbə" }], goruntuMenbe: sk.kredit } : {}) };
+  // Başlığın iddiası mənbə klipində görünmür (sahib, 2026-12-07 — metro/eskalator): ekrandakı başlıq kadra uyğunlaşdırılır, köhnə qısa
+  // başlıq atılır (kadr yoxlamasının eyni cavabı). Keçid saytdakı xəbərə qalır.
+  if (x.menbeVideo) VQ.basliqYaz(x, got.kb, log, "mənbə videosu");
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(x, null, 1));
   if (post) {
     const t = Math.floor(now / 1000);

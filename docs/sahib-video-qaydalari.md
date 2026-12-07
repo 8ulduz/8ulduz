@@ -136,9 +136,9 @@ Mənbələr: kodun şərhləri, `docs/`, PR təsvirləri. Sitat yoxdursa, bu aç
 - **Test:** `tests/video-qayda.test.cjs` («uygunsuz → dayan»).
 - **Boşluq:** yoxlama cavab verməyəndə video keçir (`if (r.yox) return { kecdi: … }`).
 - **Sahib, 2026-12-07:** «metro videosunda eskalatorun dayanması görünmür, amma deyir eskalator dayanıb» (iş 47833963728, Metbuat Telegram 35783; diktor metronun şübhəli əşya elanını oxuyurdu).
-- **Kod:** `video-qayda.cjs` `UYGUN_SETIRLER`, `uygunHokmu`; kanal yolu `video-kanal.cjs` `kadrYoxla` (eyni kadr sorğusu, yeni Gemini sorğusu yoxdur). Başlığın əsas iddiası kadrda görünmürsə başlıq kadrda görünənə uyğunlaşdırılır (saytın qaydası, qadağan mətn, dil qapısı, mənbədə olmayan rəqəm yoxlanır; köhnə qısa başlıq atılır). Yazılmırsa video getmir. Diktor mətni başlıqdan tamam başqa mövzudadırsa video getmir.
-- **Test:** `tests/basliq-kadr-uygun.test.cjs`, `tests/video-kanal.test.cjs` («hazirla puts the frame-matched title»).
-- **Boşluq:** xəbər (`video-menbe.cjs`), hesab və X/dünya yollarında bu iki sual hələ yoxdur (xəbər yolunda «uygunsuz» qalır).
+- **Kod:** `video-qayda.cjs` `UYGUN_SETIRLER`, `uygunHokmu`, `basliqQapi`, `basliqYaz`; hər yolun öz kadr sorğusunda: kanal `video-kanal.cjs` `kadrYoxla`, xəbər/dünya/hesab `video-menbe.cjs` `kadrYoxla` (futbol montajı istisna), X `video-dunya.cjs` `xKadrYoxla`, hesabın birləşmiş sorğusu `video-hesab.cjs` `kadrCavabi` (yeni Gemini sorğusu yoxdur). Başlığın əsas iddiası kadrda görünmürsə başlıq kadrda görünənə uyğunlaşdırılır (saytın qaydası, qadağan mətn, dil qapısı, mənbədə olmayan rəqəm yoxlanır; köhnə qısa başlıq atılır). Yazılmırsa video getmir. Diktor mətni başlıqdan tamam başqa mövzudadırsa video getmir.
+- **Test:** `tests/basliq-kadr-uygun.test.cjs` (kanal), `tests/video-kanal.test.cjs` («hazirla puts the frame-matched title»), `tests/video-menbe.test.cjs` («xəbər videosu: metro-type», «dünya videosu: metro-type»), `tests/video-hesab.test.cjs` («hesab: metro-type»), `tests/basliq-kadr-x.test.cjs` (X).
+- **Boşluq:** futbol montajında (bütün qollar) bu suallar soruşulmur; yoxlama cavab verməyəndə əvvəlki qayda qalır.
 
 ### 9. Media qaydası — tətbiq olunub
 - **Sahib, 2026-11-27:** «Hamısını əlavə et».

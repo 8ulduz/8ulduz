@@ -145,5 +145,30 @@ function uygunHokmu(j, { title = "", menbe = "", yoxla = () => "" } = {}) {
   return { basliq: yeni, qisa, sebeb: t(j.sebeb).slice(0, 160) };
 }
 
+// Kadra uyğunlaşdırılmış başlığın deterministik qapısı (bütün yollar — kanal, xəbər, dünya, X, hesab): saytın qaydası (policy), qadağan
+// mətn (qan, azyaşlı), dil qapısı (video-ssenari.cjs dilQapi; şəbəkə yoxdur). x: namizəd (esli.metn, text — dil qapısının mənbəyi). → yoxla(t).
+function basliqQapi(x, policy, env = process.env) {
+  return t => {
+    if (typeof policy === "function" && policy({ ...x, title: t, summary: t })) return "yeni başlıq saytın qaydasından keçmir";
+    const q = qadaganMetn(t);
+    if (q) return q;
+    const esli = typeof x?.esli === "string" ? x.esli : [x?.esli?.metn, x?.esli?.title, x?.esli?.yazi].filter(Boolean).join("\n");
+    const d = require("./video-ssenari.cjs").dilQapi(t, "", `${esli}\n${x?.izah || ""}\n${x?.text || ""}`, env);
+    return d && d.kecir === false ? `yeni başlıq dil qapısından keçmir (${String(d.sebeb || "").slice(0, 100)})` : "";
+  };
+}
+// Diktor mətni: xarici danışığın azərbaycanca tərcüməsi (x.tercume.seqmentler[].az) — videoda diktor bunu oxuyur. Yoxdursa "".
+const diktorOf = x => String((x?.tercume?.seqmentler || []).map(s => s?.az || "").join(" ")).replace(/\s+/g, " ").trim().slice(0, 1200);
+// Yuxarıdakı suallar üçün sorğu sətirləri (kanal, xəbər/dünya/hesab, X sorğusunun sonuna).
+const uygunGiris = x => `Başlıq: ${String(x?.title ?? "").replace(/\s+/g, " ").trim()}\nQısa başlıq: ${String(x?.qisa ?? "").replace(/\s+/g, " ").trim() || "yoxdur"}\nDiktor mətni: ${diktorOf(x) || "yoxdur"}`;
+// Kadr yoxlamasının cavabındakı yeni başlığı namizədə yazır (köhnə qısa başlıq iddianı təkrarlayır — atılır). Bütün yollar eyni.
+function basliqYaz(x, k, log = () => {}, ad = "video") {
+  if (!k?.basliq || !x) return false;
+  log(`${ad}: başlığın iddiası kadrda görünmür${k.sebeb ? ` (${k.sebeb})` : ""} — başlıq kadra uyğunlaşdırıldı: «${x.title}» → «${k.basliq}»`);
+  x.title = k.basliq; delete x.qisa;
+  if (k.qisa) x.qisa = k.qisa;
+  return true;
+}
+
 module.exports = { yoxla, GOSTERIS, KADR_SETIRLER, KADR_JSON, kadrHokmu, usaqZorakiliq, USAQ_SOZ, ZORAKILIQ_SOZ, OLUM_SOZ, qadaganMetn,
-  UYGUN_SETIRLER, UYGUN_JSON, BASLIQ_KADR, QISA_KADR, uygunHokmu };
+  UYGUN_SETIRLER, UYGUN_JSON, BASLIQ_KADR, QISA_KADR, uygunHokmu, basliqQapi, diktorOf, uygunGiris, basliqYaz };

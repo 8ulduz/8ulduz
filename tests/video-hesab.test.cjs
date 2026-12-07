@@ -307,7 +307,7 @@ test("hesab: quota — the frame check rides in the text request (one Gemini cal
   const p = bodies[0].contents[0].parts;
   assert.equal(p.length, 5, "tapşırıq + 2 × (etiket, şəkil)");
   assert.deepEqual([p[1].text, p[2].inline_data.mime_type, p[2].inline_data.data], ["Kadr 1:", "image/jpeg", Buffer.from("k1").toString("base64")]);
-  assert.match(p[0].text, /videonun 2 kadrı da var[\s\S]*"qan": true — yalnız kadrda ölüm anı[\s\S]*"etiket": \["\.\.\.", "\.\.\.", "\.\.\."\], "qan": false, "cilpaq": false, "usaq": false, "usaq_zorakiliq": false, "yayim": false, "uygunsuz": false, "sebeb": ""\}/);
+  assert.match(p[0].text, /videonun 2 kadrı da var[\s\S]*"qan": true — yalnız kadrda ölüm anı[\s\S]*"etiket": \["\.\.\.", "\.\.\.", "\.\.\."\], "qan": false, "cilpaq": false, "usaq": false, "usaq_zorakiliq": false, "yayim": false, "uygunsuz": false, "sebeb": "", "iddia_gorunur": true, "basliq_kadr": "", "qisa_kadr": "", "diktor_zidd": false\}/);
   // Mətn və kadr yoxlaması bir sorğudadır; ayrıca kadr sorğusu yoxdur (sonrakı sorğu varsa — dil qapısının mətn düzəlişidir, şəkilsiz).
   assert.equal(bodies.filter(b => b.contents[0].parts.length > 1).length, 1, "kadrlı bir sorğu");
   assert.ok(bodies.slice(1).every(b => /Azərbaycan dili redaktorusan/.test(b.contents[0].parts[0].text)), "qalanı yalnız dil düzəlişidir");
@@ -592,4 +592,31 @@ test("danışığın yazısı: an unsure az/tr answer gets the montage model's s
   const wf = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "sosial-video.yml"), "utf8"), sec = wf.slice(wf.indexOf("- name: Xəbər seç"), wf.indexOf("\n      - ", wf.indexOf("- name: Xəbər seç") + 10));
   assert.match(sec, /VIDEO_DINLE_QOVLUQ: \/home\/runner\/\.cache\/dil-asr/, "seçim addımı keşin yerini bilir");
   assert.ok(wf.indexOf("- name: Dinləmə modelinin keşi") < wf.indexOf("- name: Xəbər seç"), "keş seçimdən əvvəl bərpa olunur");
+});
+
+// Başlıq, kadr və diktor uyğunluğu (sahib, 2026-12-07 — metro/eskalator, iş 47833963728; tests/basliq-kadr-uygun.test.cjs): hesab yolunda
+// ayrıca kadr yoxlaması kadra uyğun başlıq qaytaranda hazirla onu x-ə yazır (köhnə qısa başlıq atılır); yoxlama saytın qaydasını alır.
+// Birgə rejimdə (HESAB_KADR_BIR=1) eyni cavabdakı uyğun başlıq yazılan başlığın yerinə keçir; diktor ziddiyyəti videonu saxlayır.
+test("hesab: metro-type mismatch — the frame-matched title replaces the written one (separate and in-text frame check); a narrator on another subject stops it", async () => {
+  const f = path.join(tmp(), "h.json");
+  fs.writeFileSync(f, JSON.stringify({ hesablar: [{ hesab: "aaa.auto" }] }));
+  const media = [reel("m1", { caption: "Как вам? 🤓", view_count: 900000 })], danisiq = { audio: true, dil: "ru", dil_p: 0.99, nitq_s: 40, soz: 30, metn: YAZI };
+  const YENI = "Bloger smartfona taxılan obyektivi kamerada göstərir", logs = [], soruldu = [];
+  const x = await H.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: { FB_PAGE_TOKEN: "t" }, policy: xarici, dir: tmp(), log: s => logs.push(s), file: f,
+    deps: { oxu: async () => "", igHesab: async () => "17841", igMedia: async () => ({ media, after: "" }), indir: async (u, file) => { fs.writeFileSync(file, "x"); return ""; },
+      yaz: () => danisiq, olc: () => ({ dur: 44 }), metnYaz: async () => ({ title: QADCET.basliq, text: QADCET.text, movzu: "qadcet", qisa: "Huawei obyektivi təqdim olundu" }),
+      kadrYoxla: async (g, o) => { soruldu.push([g.title, typeof o.policy]); return { ok: true, basliq: YENI, qisa: "", sebeb: "təqdimat görünmür" }; } } });
+  assert.deepEqual(soruldu, [[QADCET.basliq, "function"]]);
+  assert.equal(x.title, YENI);
+  assert.equal(x.qisa, undefined, "köhnə qısa başlıq atılır");
+  assert.ok(logs.some(s => /hesab videosu: başlığın iddiası kadrda görünmür \(təqdimat görünmür\) — başlıq kadra uyğunlaşdırıldı/.test(s)), logs.join(" | "));
+  // Birgə rejim: kadrCavabi eyni cavabın uyğunluq sahələrini oxuyur.
+  const yox = () => "";
+  assert.match(H.kadrCavabi({ qan: false, cilpaq: false, usaq: false, basliq: QADCET.basliq, diktor_zidd: true, sebeb: "danışıq başqa mövzudadır" }, { menbe: YAZI, yoxla: yox }).dayan, /diktorun danışığı başlıqdan başqa mövzudadır/);
+  assert.match(H.kadrCavabi({ qan: false, cilpaq: false, usaq: false, basliq: QADCET.basliq, iddia_gorunur: false, basliq_kadr: "" }, { menbe: YAZI, yoxla: yox }).dayan, /başlığın iddiası kadrda görünmür, kadra uyğun başlıq yazılmadı/);
+  assert.deepEqual(H.kadrCavabi({ qan: false, cilpaq: false, usaq: false, basliq: QADCET.basliq, iddia_gorunur: false, basliq_kadr: YENI }, { menbe: YAZI, yoxla: yox }), { ok: true, basliq: YENI, qisa: "", sebeb: "" });
+  const p = [], r = await H.metnYaz({ id: "h1", m: { hesab: "aaa.auto" }, link: "https://www.instagram.com/reel/m1/", metn: "Как вам?", yazi: YAZI, yaziDil: "ru", kadrlar: [Buffer.from("j")] },
+    { env: GEM_ENV, fetch: gemNet({ ...QADCET, qan: false, cilpaq: false, usaq: false, usaq_zorakiliq: false, yayim: false, uygunsuz: false, iddia_gorunur: false, basliq_kadr: "Bloger smartfona taxılan obyektivi göstərir", qisa_kadr: "" }, p), policy: xarici, log: () => {} });
+  assert.equal(r.title, "Bloger smartfona taxılan obyektivi göstərir", JSON.stringify(r));
+  assert.ok(p.some(s => /"iddia_gorunur"[\s\S]*"diktor_zidd"/.test(s)), "suallar mətn sorğusunun içindədir");
 });

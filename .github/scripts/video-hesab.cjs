@@ -335,17 +335,22 @@ const YAZI_QAYDA = `- Danışığın yazısı avtomatikdir: səhv eşidilmiş, q
 const KADR_QAYDA = `- Aşağıda videonun {n} kadrı da var (əvvəlindən sonuna). Kadrları media qaydası ilə yoxla və cavabda bu sahələri mütləq ver:
 ${VQ.KADR_SETIRLER}
 - "uygunsuz": true — yalnız kadrlar yazdığın başlığın dediyini göstərmirsə (başqa hadisə, başqa əşya). Əmin olmayanda false.
-- "sebeb": true olan sahə üçün bir qısa cümlə, {dil}.
+- Aşağıdakı suallarda «başlıq» yazdığın "basliq"-dır, «Diktor mətni» videodakı danışığın yazısıdır (varsa):
+${VQ.UYGUN_SETIRLER}
+- "sebeb": true olan sahə üçün (və ya "iddia_gorunur" false olanda) bir qısa cümlə, {dil}.
 `;
-const KADR_JSON = `, ${VQ.KADR_JSON}, "uygunsuz": false, "sebeb": ""`;
+const KADR_JSON = `, ${VQ.KADR_JSON}, "uygunsuz": false, "sebeb": "", ${VQ.UYGUN_JSON}`;
 const kadrParts = (prompt, jpg) => [{ text: prompt }, ...jpg.flatMap((b, i) => [{ text: `Kadr ${i + 1}:` }, { inline_data: { mime_type: "image/jpeg", data: Buffer.from(b).toString("base64") } }])];
-// Birləşmiş cavabdan kadr hökmü: { ok } | { dayan } | { kecdi } (sahələr yoxdur — ayrıca yoxlama lazımdır).
-function kadrCavabi(j) {
+// Birləşmiş cavabdan kadr hökmü: { ok } | { ok, basliq, qisa } | { dayan } | { kecdi } (sahələr yoxdur — ayrıca yoxlama lazımdır).
+// u: başlıq/kadr/diktor uyğunluğunun parametrləri (VQ.uygunHokmu — title, menbe, yoxla; sahib, 2026-12-07 — metro/eskalator).
+function kadrCavabi(j, u = {}) {
   if (!["qan", "cilpaq", "usaq"].every(k => typeof j?.[k] === "boolean")) return { kecdi: "cavabda kadr sahələri yoxdur" };
   const sebeb = clean(j.sebeb) ? ` (${clean(j.sebeb).slice(0, 160)})` : "", hokm = VQ.kadrHokmu(j);
   if (hokm) return { dayan: `${hokm}${sebeb}` };
   if (j.uygunsuz === true) return { dayan: `klip başlığın dediyini göstərmir${sebeb}`, uygunsuz: true };
-  return { ok: true };
+  const h = VQ.uygunHokmu(j, { title: clean(j.basliq), ...u });
+  if (h?.dayan) return h;
+  return h?.basliq ? { ok: true, basliq: h.basliq, qisa: h.qisa, sebeb: h.sebeb } : { ok: true };
 }
 const platformaAdi = m => (m?.platforma === "telegram" ? "Telegram" : "Instagram");
 // c.yazi: danışığın yazısı (video-yazi.cjs; boşdursa mənbə yalnız paylaşımın mətnidir), c.yaziDil: Whisper-in tanıdığı dil.
@@ -392,8 +397,11 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
   if (!j || typeof j !== "object") return { yox: "cavab JSON deyil" };
   if (j.uygun === false) return { yox: "Gemini: bu paylaşımdan video olmur" };
-  const kadr = jpg.length ? kadrCavabi(j) : null;
+  const kadr = jpg.length ? kadrCavabi(j, { menbe: [c.yazi, c.metn].filter(Boolean).join(" "), yoxla: VQ.basliqQapi({ kind: "hesab", source: `@${c.m?.hesab || ""}`, sourceUrl: c.link, esli: { metn: c.metn, yazi: c.yazi } }, policy, env) }) : null;
   if (kadr?.dayan) return { yox: `kadr: ${kadr.dayan}` };
+  // Başlığın iddiası kadrda görünmür (sahib, 2026-12-07 — metro/eskalator): eyni cavabdakı kadra uyğun başlıq yazılan başlığın yerinə
+  // keçir və mətnin bütün yoxlamalarından (dil dövrəsi, qayda) keçir; köhnə qısa başlıq atılır.
+  if (kadr?.basliq) { log(`hesab videosu: başlığın iddiası kadrda görünmür${kadr.sebeb ? ` (${kadr.sebeb})` : ""} — başlıq kadra uyğunlaşdırıldı: «${clean(j.basliq)}» → «${kadr.basliq}»`); j.basliq = kadr.basliq; j.qisa = kadr.qisa || ""; }
   const movzu = MOVZU.includes(String(j.movzu || "")) ? String(j.movzu) : MOVZU_YOX.includes(String(j.movzu || "")) ? String(j.movzu) : "diger";
   if (MOVZU_YOX.includes(movzu)) return { yox: `qadağan mövzu (${movzu})` };
   // Maraq qapısı: bal cavabda olmalıdır (1–5); video hədd-dən aşağıdırsa getmir — sahibin hesabı da (2026-12-01). Ölkəyə xas daxili mövzu
@@ -515,12 +523,13 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
       menbeVideo: { file: M.FAYL, url: c.video, sehife: c.link, kredit } };
     // Qan qadağası (sahib, 2026-11-27): başqa müəllifin videosunda yoxlama bağlı qapıdır — yoxlanmasa (açar, Gemini, ffmpeg) video getmir.
     // Mətn sorğusu kadrları da yoxlayıbsa (s.kadr.ok) ayrıca sorğu getmir; cavabda kadr sahələri yoxdursa ayrıca yoxlama işləyir.
-    const k = s.kadr?.ok ? { ok: true } : await (deps.kadrYoxla || M.kadrYoxla)(x, { dir, env, fetch: f, log });
+    const k = s.kadr?.ok ? { ok: true } : await (deps.kadrYoxla || M.kadrYoxla)(x, { dir, env, fetch: f, log, policy });
     if (s.kadr?.ok) log("hesab videosu: kadrlar mətnlə bir sorğuda yoxlandı (qan, çılpaqlıq, azyaşlı)");
     if (!k.ok) {
       if (!k.dayan) { fs.rmSync(yer, { force: true }); M.gecYaz(state, c.id, now, M.GEC_DEQ, k.gec || k.kecdi); log(`hesab videosu: kadrlar yoxlanmadı (${k.gec || k.kecdi}) — yoxlanmamış video getmir, namizəd ${M.GEC_DEQ} dəq sonra yenidən`); return null; }
       at(c, `kadr: ${k.dayan}`); continue;
     }
+    VQ.basliqYaz(x, k, log, "hesab videosu");   // ayrıca kadr yoxlaması (sahib, 2026-12-07 — metro/eskalator)
     (state.hs ||= {})[c.m.hesab] = t;
     log(`hesab videosu: @${c.m.hesab}${tg ? ` (Telegram t.me/${c.m.kanal})` : ""} — ${c.baxis} baxış, mətn ${yazi ? `danışıqdan (${y?.dil || "?"}, ${y?.soz || 0} söz)` : "paylaşımdan"}${s.movzu ? `, mövzu ${s.movzu}` : ""}${s.maraq ? `, maraq balı ${s.maraq}/5 (hədd ${maraqMin(env)}${c.m.sahib ? ", sahibin hesabı" : ""})${s.maraqSebeb ? ` — ${s.maraqSebeb}` : ""}` : ""} → ${s.title}`);
     return x;
