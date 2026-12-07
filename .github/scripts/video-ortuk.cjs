@@ -563,7 +563,13 @@ const kesikKadrlar = (j, vaxtlar) => (Array.isArray(j?.kadrlar) ? j.kadrlar : []
   return k?.kesik === true ? { kadr: n, t: vaxtlar[n - 1], ne: String(k.kesik_ne || "").trim().slice(0, 40) } : null;
 }).filter(Boolean);
 
-async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {}, vaxtlar = [], prompt, bizim, kesim = false } = {}) {
+// cehd/ara (koordinator, 2026-12-07 — iş 47813034486 (Gemini 503) və 47825675829 (Baku.ws 77,9 s, «cavabda kadrlar yoxdur»): hazır video
+// son qapının ALƏT xətası ilə atılırdı). Alət xətasında (cavab yoxdur, JSON deyil, cavabda kadrlar yoxdur) eyni iş daxilində «ara» ms
+// gözləyib yenidən soruşulur (VS.gemini öz model zənciri ilə), təkrarda «cavabı tam yenə ver» əlavəsi ilə; ən çox «cehd» dəfə. HÖKM
+// (yad örtük qalıb, kəsik obyekt) dərhal qaytarılır — qapı yumşalmır; təkrarlardan sonra da alət xətasıdırsa video getmir (əvvəlki kimi),
+// jurnalda neçə cəhd edildiyi yazılır. Montajdan əvvəlki yoxlama (onYoxla) əvvəlki kimi 2 cəhd, gözləmədən.
+const YENE_VER = "\n\nƏvvəlki cavab natamam idi və ya JSON deyildi. Cavabı YENƏ, tam ver: yalnız tələb olunan JSON, «kadrlar» siyahısında hər kadr üçün bir element.";
+async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {}, vaxtlar = [], prompt, bizim, kesim = false, cehd = 2, ara = 0 } = {}) {
   if (!env.GEMINI_API_KEY) return { gecmir: "GEMINI_API_KEY yoxdur — yoxlanmadı" };
   const ocr = Array.isArray(bizim);
   prompt ??= ocr ? YOXLA_OCR : YOXLA_PROMPT;
@@ -575,19 +581,21 @@ async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch
   } catch {}
   if (!jpg.length) return { gecmir: "kadr alınmadı — yoxlanmadı" };
   if (ocr) {
-    let son = "";
-    for (let c = 0; c < 2; c++) {   // JSON deyil və ya cavab işə yaramır — bir də
-      const r = await (deps.kadrSor || M.kadrSor)(prompt, jpg, { env, fetch: f, log });
-      if (r.yox) { son = r.yox; if (r.yox === "Gemini cavab vermir") break; continue; }
+    let son = "", c = 0;
+    const yat = deps.yat || (ms => new Promise(r => setTimeout(r, ms)));
+    for (; c < cehd; c++) {   // alət xətası (cavab yoxdur, JSON deyil, kadrsız cavab) — yenidən
+      if (c > 0 && ara > 0) { log(`yad örtük: alət xətası (${son}) — ${Math.round(ara / 1000)} s sonra sorğu ${c + 1} (ən çox ${cehd})`); await yat(ara); }
+      const r = await (deps.kadrSor || M.kadrSor)(c > 0 ? prompt + YENE_VER : prompt, jpg, { env, fetch: f, log });
+      if (r.yox) { son = r.yox; if (r.yox === "Gemini cavab vermir" && ara <= 0) { c++; break; } continue; }
       const q = tutusdur(r.j, bizim, vaxtlar);
       if (!q.yox && q.ok && kesim) {
         const ks = kesikKadrlar(r.j, vaxtlar);
         if (ks.length) return { gecmir: `kəsik obyekt: ${ks.map(k => `kadr ${k.kadr}${k.t != null ? ` ${k.t} s` : ""}${k.ne ? ` — ${k.ne}` : ""}`).join("; ")} (9:16 kəsim əsas obyekti kənarla bölüb)`, kesik: ks };
       }
-      if (!q.yox) return q;
+      if (!q.yox) return c > 0 && ara > 0 ? { ...q, cehd: c + 1 } : q;
       son = q.yox;
     }
-    return { gecmir: `${son} — yoxlanmadı` };
+    return { gecmir: `${son} — yoxlanmadı${ara > 0 ? ` (${Math.min(c, cehd)} sorğu)` : ""}` };
   }
   let r = await (deps.kadrSor || M.kadrSor)(prompt, jpg, { env, fetch: f, log });
   if (r.yox && r.yox !== "Gemini cavab vermir") r = await (deps.kadrSor || M.kadrSor)(prompt, jpg, { env, fetch: f, log });   // JSON deyil — bir də
@@ -929,9 +937,9 @@ async function main() {
   }
   // Kəsik obyekt hökmü yalnız 9:16 kəsilmiş kadrı olan videoda (video-xeber.cjs cerceve; meta.kesilen — kəsilmiş kadr sayı).
   // log: Gemini model zəncirinin xətası (503 və s.) jurnala düşsün — iş 47813034486-da gizli qalmışdı (2026-12-07).
-  const r = await yoxla(a1, { vaxtlar, bizim, kesim: Number(meta.kesilen) > 0, log: s => console.log(`video: yad örtük — ${s}`) });
+  const r = await yoxla(a1, { vaxtlar, bizim, kesim: Number(meta.kesilen) > 0, log: s => console.log(`video: yad örtük — ${s}`), ...SON_TEKRAR });
   if (r.ok) {
-    console.log(`video: yad örtük yoxlaması — keçdi (${r.say ? `kadrlarda oxunan yazıların hamısı bizimdir: ${r.say.bizim} bizim, ${r.say.sehne} səhnə yazısı; ASS-də ${bizim.length} sətir` : "yad loqo, su nişanı, altyazı yoxdur"})`);
+    console.log(`video: yad örtük yoxlaması — keçdi${r.cehd ? ` (sorğu ${r.cehd})` : ""} (${r.say ? `kadrlarda oxunan yazıların hamısı bizimdir: ${r.say.bizim} bizim, ${r.say.sehne} səhnə yazısı; ASS-də ${bizim.length} sətir` : "yad loqo, su nişanı, altyazı yoxdur"})`);
     bitir(true); return;
   }
   console.log(`::error::video: yad örtük yoxlaması — ${r.gecmir}; video heç bir şəbəkəyə getmir`);
@@ -942,6 +950,9 @@ async function main() {
   process.exitCode = 1;
 }
 
-module.exports = { cerceveSetri, kesikKadrlar, KESIK_TAPSIRIQ, sehneItir, qutuItir, onKadr, KES, menbeQutu, eyniYazi, yadQruplari, yaziAraligi, duzelt, kesSerhed, vaxtXeritesi, kesFayl, birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
+// Son qapının alət xətası təkrarı: 3 sorğu, aralarında 30 s (Gemini 503 adətən dəqiqələrlə çəkir; işin vaxtı ~1 dəq artır).
+const SON_TEKRAR = { cehd: 3, ara: 30000 };
+
+module.exports = { SON_TEKRAR, YENE_VER, cerceveSetri, kesikKadrlar, KESIK_TAPSIRIQ, sehneItir, qutuItir, onKadr, KES, menbeQutu, eyniYazi, yadQruplari, yaziAraligi, duzelt, kesSerhed, vaxtXeritesi, kesFayl, birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
   OCR_PROMPT, YOXLA_OCR, assYazilar, tutusdur, qapiVaxtlari, qatla, sozler, yaxin, qaraDonmus, qaraHokm, QARA_PAY };
 if (require.main === module) main().catch(e => { console.error(`video-ortuk: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });
