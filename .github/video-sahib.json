@@ -1,5 +1,6 @@
 {
  "qeyd": "Sahibin seçimi (2026-12-01, Videolentin «Çox baxılan» videoları): hamısı keyfiyyətli video ilə, növbə ilə bütün hesablarda. Seçim: video-dunya.cjs sahibNovbe, sosial-video.cjs sahibSec. Maraq balı və heyvan profili tətbiq olunmur; qapılar qalır. 2026-12-06: sahibin 20 ekran şəklindən 16 video əlavə olundu (29 — qan, 31 — tapılmadı, 35 — döyüş, 36 — real görüntü deyil: növbəyə düşmür; koordinatora hesabat).",
+ "tekrar_qeyd": "Yenidən açılan elementlər (video-dunya.cjs sahibOxu): id + tekrar (ISO vaxt) — bu vaxtdan köhnə növbə qeydi (rədd, cəhd sayı) sıfırlanır; element özü bot budağında və ya items-dədir.",
  "items": [
   {
    "id": "2127796112144978232",
@@ -441,6 +442,18 @@
    "dur": 171.5,
    "tr": false,
    "qeyd": "Sahibin 2026-12-06 ekran şəkli 34. Klip 171,5 s — 176 s həddinə sığır, bütöv gedir. Türkiyə mövzusu deyil. Videonun 1:11–1:30 hissəsi başqa şirkətin reklamıdır — sahib, 2026-12-06: «getsin» (bütöv, reklam hissəsi ilə; qapılar qalır)."
+  }
+ ],
+ "tekrar": [
+  {
+   "id": "2129455807666245807",
+   "tekrar": "2026-12-07T14:30:00Z",
+   "qeyd": "Bot elementi yenidən açılır (koordinator, 2026-12-07): 3-cü cəhd #733 birləşməmişdən başlayan işdə köhnə kodla getdi."
+  },
+  {
+   "id": "2129566527934370005",
+   "tekrar": "2026-12-07T14:30:00Z",
+   "qeyd": "Bot elementi yenidən açılır (koordinator, 2026-12-07): 3-cü cəhd #733 birləşməmişdən başlayan işdə köhnə kodla getdi."
   }
  ]
 }

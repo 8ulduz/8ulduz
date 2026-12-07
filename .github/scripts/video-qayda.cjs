@@ -108,4 +108,67 @@ function qadaganMetn(...metnler) {
   return "";
 }
 
-module.exports = { yoxla, GOSTERIS, KADR_SETIRLER, KADR_JSON, kadrHokmu, usaqZorakiliq, USAQ_SOZ, ZORAKILIQ_SOZ, OLUM_SOZ, qadaganMetn };
+// Başlıq, kadr və diktor uyğunluğu (sahib, 2026-12-07: «metro videosunda eskalatorun dayanması görünmür, amma deyir eskalator dayanıb»;
+// iş 47833963728, Metbuat Telegram t.me/metbuat/35783 — başlıq «Bakı metrosunda eskalatorun qəfil dayanması sıxlığa səbəb olub», qısa
+// başlıq «Metroda eskalator dayandı», kadrda yalnız metro və sərnişinlər, diktor isə metronun şübhəli əşya elanını oxuyurdu). Kadr
+// yoxlamasının ÖZ sorğusuna əlavə sual (ayrıca Gemini sorğusu yoxdur — kvota): (1) başlığın əsas iddiası (hərəkət, hadisə) kadrda
+// görünürmü; görünmürsə kadrda görünənə uyğun yeni başlıq (uydurmasız), yazılmırsa video getmir; (2) diktor mətni başlıqdan tamam başqa
+// mövzudadırsa video getmir (səs dəyişmir — başlıqla düzəlmir).
+const UYGUN_SETIRLER = `- "iddia_gorunur": başlığın əsas iddiası — hərəkət və ya hadisə (məs. «eskalator dayandı», «avtomobil aşdı», «yanğın başladı») —
+  kadrlarda gözlə görünürmü. Yalnız məkanın, adamların və ya izdihamın görünməsi kifayət deyil: hərəkətin özü və ya aydın nəticəsi
+  görünməlidir. Görünmürsə və ya əmin deyilsənsə false.
+- "basliq_kadr": yalnız "iddia_gorunur" false olanda — kadrda HƏQİQƏTƏN görünənə uyğun yeni başlıq, {dil}, 30–90 simvol. Yalnız kadrda
+  görünən və Mətndə olan faktlar; kadrda görünməyən hərəkəti, səbəbi, rəqəmi, adı əlavə etmə. Belə başlıq yazmaq olmursa "".
+  "iddia_gorunur" true olanda "".
+- "qisa_kadr": "basliq_kadr"-ın ekranda iri hərflə yazılan qısası (ən çox 2 sətir), 20–34 simvol, tam sözlərlə; "basliq_kadr" boşdursa "".
+- "diktor_zidd": true — Diktor mətni (videodakı danışığın tərcüməsi) başlıqdan tamam başqa mövzudadır (məs. başlıq eskalatorun
+  dayanmasıdır, danışıq isə şübhəli əşya barədə metro elanıdır). Eyni hadisənin təfərrüatı, şahidin sözü, hadisəyə şərh ziddiyyət
+  deyil. Diktor mətni yoxdursa false.`;
+const UYGUN_JSON = `"iddia_gorunur": true, "basliq_kadr": "", "qisa_kadr": "", "diktor_zidd": false`;
+const BASLIQ_KADR = { min: 15, max: 120 }, QISA_KADR = { min: 12, max: 40 };
+// Gemini-nin cavabı → { dayan: səbəb } | { basliq, qisa } (başlıq kadra uyğunlaşdırıldı; qisa "" — köhnə qısa başlıq atılmalıdır) | null.
+// yoxla(t): yeni başlığın deterministik qapısı (saytın qaydası, dil qapısı) — səbəb və ya "". menbe: rəqəm yalnız mənbə mətnində varsa.
+function uygunHokmu(j, { title = "", menbe = "", yoxla = () => "" } = {}) {
+  const t = s => String(s ?? "").replace(/\s+/g, " ").trim();
+  const sebeb = t(j?.sebeb) ? ` (${t(j.sebeb).slice(0, 160)})` : "";
+  if (j?.diktor_zidd === true) return { dayan: `diktorun danışığı başlıqdan başqa mövzudadır — səs, başlıq və kadr uyğun deyil${sebeb}`, uygunsuz: true };
+  if (j?.iddia_gorunur !== false) return null;
+  const yeni = t(j.basliq_kadr).replace(/[.!?…]+$/, ""), eded = s => s.match(/\d+/g) || [];
+  const xeta = !yeni ? "kadra uyğun başlıq yazılmadı"
+    : yeni.length < BASLIQ_KADR.min || yeni.length > BASLIQ_KADR.max ? `kadra uyğun başlıq ${yeni.length} simvoldur`
+    : yeni.toLocaleLowerCase("az") === t(title).toLocaleLowerCase("az") ? "yeni başlıq köhnəsinin eynisidir"
+    : eded(yeni).some(n => !eded(`${menbe} ${title}`).includes(n)) ? "yeni başlıqda mənbədə olmayan rəqəm var"
+    : yoxla(yeni);
+  if (xeta) return { dayan: `başlığın iddiası kadrda görünmür, ${xeta}${sebeb}`, uygunsuz: true };
+  let qisa = t(j.qisa_kadr).replace(/[.!?…]+$/, "");
+  if (qisa && (qisa.length < QISA_KADR.min || qisa.length > QISA_KADR.max || eded(qisa).some(n => !eded(`${menbe} ${title}`).includes(n)) || yoxla(qisa))) qisa = "";
+  return { basliq: yeni, qisa, sebeb: t(j.sebeb).slice(0, 160) };
+}
+
+// Kadra uyğunlaşdırılmış başlığın deterministik qapısı (bütün yollar — kanal, xəbər, dünya, X, hesab): saytın qaydası (policy), qadağan
+// mətn (qan, azyaşlı), dil qapısı (video-ssenari.cjs dilQapi; şəbəkə yoxdur). x: namizəd (esli.metn, text — dil qapısının mənbəyi). → yoxla(t).
+function basliqQapi(x, policy, env = process.env) {
+  return t => {
+    if (typeof policy === "function" && policy({ ...x, title: t, summary: t })) return "yeni başlıq saytın qaydasından keçmir";
+    const q = qadaganMetn(t);
+    if (q) return q;
+    const esli = typeof x?.esli === "string" ? x.esli : [x?.esli?.metn, x?.esli?.title, x?.esli?.yazi].filter(Boolean).join("\n");
+    const d = require("./video-ssenari.cjs").dilQapi(t, "", `${esli}\n${x?.izah || ""}\n${x?.text || ""}`, env);
+    return d && d.kecir === false ? `yeni başlıq dil qapısından keçmir (${String(d.sebeb || "").slice(0, 100)})` : "";
+  };
+}
+// Diktor mətni: xarici danışığın azərbaycanca tərcüməsi (x.tercume.seqmentler[].az) — videoda diktor bunu oxuyur. Yoxdursa "".
+const diktorOf = x => String((x?.tercume?.seqmentler || []).map(s => s?.az || "").join(" ")).replace(/\s+/g, " ").trim().slice(0, 1200);
+// Yuxarıdakı suallar üçün sorğu sətirləri (kanal, xəbər/dünya/hesab, X sorğusunun sonuna).
+const uygunGiris = x => `Başlıq: ${String(x?.title ?? "").replace(/\s+/g, " ").trim()}\nQısa başlıq: ${String(x?.qisa ?? "").replace(/\s+/g, " ").trim() || "yoxdur"}\nDiktor mətni: ${diktorOf(x) || "yoxdur"}`;
+// Kadr yoxlamasının cavabındakı yeni başlığı namizədə yazır (köhnə qısa başlıq iddianı təkrarlayır — atılır). Bütün yollar eyni.
+function basliqYaz(x, k, log = () => {}, ad = "video") {
+  if (!k?.basliq || !x) return false;
+  log(`${ad}: başlığın iddiası kadrda görünmür${k.sebeb ? ` (${k.sebeb})` : ""} — başlıq kadra uyğunlaşdırıldı: «${x.title}» → «${k.basliq}»`);
+  x.title = k.basliq; delete x.qisa;
+  if (k.qisa) x.qisa = k.qisa;
+  return true;
+}
+
+module.exports = { yoxla, GOSTERIS, KADR_SETIRLER, KADR_JSON, kadrHokmu, usaqZorakiliq, USAQ_SOZ, ZORAKILIQ_SOZ, OLUM_SOZ, qadaganMetn,
+  UYGUN_SETIRLER, UYGUN_JSON, BASLIQ_KADR, QISA_KADR, uygunHokmu, basliqQapi, diktorOf, uygunGiris, basliqYaz };

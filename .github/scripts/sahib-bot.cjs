@@ -129,7 +129,7 @@ const repoSiyahi = ctx => (readJson(path.join(ctx.root, ".github", FAYL_AD))?.it
 const sqOf = ctx => readJson(ctx.env.SAHIB_SV_STATE || path.join(ctx.root, ".sosial-video", "state.json"))?.sq || {};
 function gozleyir(it, sq) {
   const e = sq?.[String(it.id)] || {};
-  return !e.s && !(Number(e.n) >= SAHIB_CEHD) && !(Number(it.dur) > MAX_S) && !it.dayan;
+  return !e.s && !(Number(e.n) >= SAHIB_CEHD && !e.bizim) && !(Number(it.dur) > MAX_S) && !it.dayan;   // bizim: video-dunya.cjs SAHIB_BIZIM
 }
 // Bütün növbə (repo + bot) gözləyənləri, sosial-video-nun sırası ilə (video-dunya.cjs sahibOxu: əvvəl repo, sonra bot).
 function gozleyenler(ctx, data) {
@@ -244,21 +244,38 @@ async function bildir(env, text, f = globalThis.fetch) {
     return Boolean((await r.json().catch(() => ({})))?.ok);
   } catch { return false; }
 }
-// Qapının səbəbi sahibin dilində (jurnaldakı texniki səbəb mötərizədə qalır).
-const DOST = [
-  [/qan və ya meyit|(?<![\p{L}])qan(?![\p{L}])|qanlı|meyit|cəsəd|ölüm anı/iu, "qan qaydasına görə getmədi"],
-  [/azyaşlı|uşaq/iu, "azyaşlı qaydasına görə getmədi"],
-  [/çılpaq/iu, "çılpaqlıq qaydasına görə getmədi"],
-  [/örtük|loqo|su nişan|altyazı/iu, "yad loqo və ya yazı örtülə bilmədi"],
-  [/3 dəqiqə|dəqiqədən uzun/iu, "3 dəqiqədən uzundur — yarımçıq kəsilmir"],
-  [/saytın qaydası|mənbə qaydası|qırmızı xətt/iu, "saytın mənbə qaydasına görə (qırmızı xətt 2) getmədi"],
-  [/siyahıda yoxdur|tapılmadı|oxunmur/iu, "paylaşım siyahıdakı mənbələrdə tapılmadı"],
-  [/fakt yoxdur|mətni qısadır|izah yazılmadı/iu, "izah üçün aydın fakt tapılmadı"],
+// Qapının səbəbi sahibin dilində (sahib, 2026-12-07 — botun üç mesajının ekran şəkli: «bunlar hamısı səhv yazılıb»). Əvvəl məzmun sözünə
+// baxırdı: tərcümə rəddində sitatdakı «uşağı» sözü «azyaşlı qaydası» oldu (@Rainmaker1973), başlıq xətası sahibə daxili mətn kimi getdi
+// (@muhendisIiktr), sərt qapının səbəbi iki dəfə təkrarlanan mötərizə, «Decision» və «bal» ilə getdi (@bpthaber). İndi səbəbin NÖVÜ
+// təsnif olunur: «…» sitatları, mənbənin mətni (« — @hesab: …») və mötərizələrin içi çıxarılandan sonra, səbəbin öz işarəsinə görə.
+// Kadr qaydası (qan, azyaşlı, çılpaqlıq, film) yalnız kadr/sərt qapı səbəbindədir. Bizim xətamız (başlıq, tərcümə, alət, montaj) sahibə
+// düz deyilir, element bağlanmır (video-dunya.cjs SAHIB_BIZIM) — «yenidən hazırlanacaq» doğrudur. Hər mesaj bir qısa cümlədir.
+const sitatsiz = s => clean(String(s ?? "").replace(/«[^»]*»/g, "«»").replace(/ — @[\w.]+:.*$/s, "").replace(/^X videosu: ötürülür \(/, "("));
+const BIZIM_MESAJ = "bu bizim texniki xətamızdır, video yenidən hazırlanacaq";
+const NOVLER = [
+  // Alət xətası: yoxlama xidməti cavab vermədi (keçici, cəhd sayılmır və ya bizim xəta kimi təkrarlanır).
+  ["alet", /Gemini|GEMINI|kvota|limit|cavab verm(?:ir|ədi)|yoxlanmadı|fayl alınmadı|TimeoutError|ENOTFOUND|ECONNRESET/, () => `hələ getmədi: yoxlama xidməti cavab vermədi — ${BIZIM_MESAJ}`],
+  ["tercume", /tərcümə/, () => `hələ getmədi: danışığın tərcüməsi yoxlamadan keçmədi — ${BIZIM_MESAJ}`],
+  ["basliq", /başlıq/, () => `hələ getmədi: başlıq ekrana sığmadı — ${BIZIM_MESAJ}`],
+  ["montaj", /paylaşmadan bitdi|montaj/, () => `hələ getmədi: video hazırlanarkən iş yarımçıq qaldı — ${BIZIM_MESAJ}`],
+  // Kadr qaydası — yalnız kadrın öz hökmü (kadr:, kadrda, sərt qapı); mətndəki söz sayılmır.
+  ["qan", /(?:kadr|sərt qapı)[^]*(?:qan və ya meyit|(?<![\p{L}])qan(?![\p{L}])|qanlı|meyit|cəsəd|ölüm anı)/iu, () => "qan qaydasına görə getmədi: kadrda qan, meyit və ya ölüm anı görünür"],
+  ["azyasli", /(?:kadr|sərt qapı)[^]*(?:azyaşlı|uşaq)/iu, () => "azyaşlı qaydasına görə getmədi: kadrda azyaşlıya zorakılıq və ya təhlükəli vəziyyət görünür"],
+  ["cilpaq", /(?:kadr|sərt qapı)[^]*çılpaq/iu, () => "çılpaqlıq qaydasına görə getmədi: kadrda çılpaqlıq görünür"],
+  ["film", /(?:kadr|sərt qapı)[^]*(?:film|serial)/iu, () => "getmədi: kadr film və ya serialdandır, real hadisə deyil"],
+  ["qayda", /xəbər azyaşlının ölümü|uşaqlara zorakılıq/iu, () => "getmədi: xəbər uşaqlara zorakılıq və ya azyaşlının ölümü haqqındadır (saytın qaydası)"],
+  ["ortuk", /örtük|loqo|su nişan|altyazı/iu, () => "getmədi: videodakı yad loqo və ya yazı örtülə bilmədi"],
+  ["uzun", /3 dəqiqə|dəqiqədən uzun/iu, () => "getmədi: video 3 dəqiqədən uzundur, yarımçıq kəsilmir"],
+  ["menbe", /saytın qaydası|mənbə qaydası|qırmızı xətt/iu, () => "getmədi: saytın mənbə qaydasına görə (qırmızı xətt 2)"],
+  ["tapilmadi", /siyahıda yoxdur|tapılmadı|oxunmur/iu, () => "getmədi: paylaşım siyahıdakı mənbələrdə tapılmadı"],
+  ["fakt", /fakt yoxdur|mətni qısadır|izah yazılmadı/iu, () => "getmədi: izah üçün aydın fakt tapılmadı"],
 ];
-function sebebDost(sebeb) {
-  const s = clean(sebeb), d = DOST.find(([re]) => re.test(s));
-  return d ? `${d[1]} (${qisa(s, 220)})` : `getmədi: ${qisa(s, 260)}`;
+// Səbəbin növü: { nov, metn }. Mötərizələrin içi də baxılır (səbəb orada ola bilər), sitat və mənbə mətni yox.
+function sebebNovu(sebeb) {
+  const s = sitatsiz(sebeb), n = NOVLER.find(([, re]) => re.test(s));
+  return n ? { nov: n[0], metn: n[2]() } : { nov: "", metn: `getmədi: ${qisa(s.replace(/\s*\([^()]*\)/g, "").replace(/[\s(]+$/, ""), 160)}` };
 }
+const sebebDost = sebeb => sebebNovu(sebeb).metn;
 const linkOf = it => it?.link || (/^\d{5,25}$/.test(String(it?.id || "")) ? `https://x.com/${it.a || "i"}/status/${it.id}` : String(it?.id || ""));
 // sosial-video paylas: sahibin bot elementi FB və ya IG-yə getdi.
 async function paylasildi(env, x, links = {}, f = globalThis.fetch) {
@@ -449,7 +466,7 @@ function novbeMetn(ctx) {
   try { data = ctx.novbe.oxu().data; } catch (e) { return `⚠️ Növbə budağı oxunmadı (${qisa(e?.message || e, 80)})`; }
   data = { ...data, items: [...data.items, ...ctx.gonderilen.filter(x => !data.items.some(y => String(y.id) === String(x.id)))] };
   const g = gozleyenler(ctx, data), sq = sqOf(ctx);
-  const bot = data.items.slice(-10).map(it => { const e = sq[String(it.id)] || {}; return `• ${it.tur === "kanal" ? it.link : `@${it.a} — ${qisa(it.c || it.src, 70)}`} — ${e.s ? "paylaşılıb" : Number(e.n) >= SAHIB_CEHD ? "rədd" : `gözləyir (${g.findIndex(x => String(x.id) === String(it.id)) + 1}-ci)`}`; });
+  const bot = data.items.slice(-10).map(it => { const e = sq[String(it.id)] || {}; return `• ${it.tur === "kanal" ? it.link : `@${it.a} — ${qisa(it.c || it.src, 70)}`} — ${e.s ? "paylaşılıb" : Number(e.n) >= SAHIB_CEHD && !e.bizim ? "rədd" : `gözləyir (${g.findIndex(x => String(x.id) === String(it.id)) + 1}-ci)`}`; });
   return `Növbədə ${g.length} video gözləyir.${bot.length ? `\nBotla verilən son tapşırıqlar:\n${bot.join("\n")}` : ""}\n(Vəziyyət sosial-video-nun son yaddaşındandır, ~1 saat gecikə bilər.)`;
 }
 
@@ -512,5 +529,5 @@ async function main(cmd, env = process.env) {
 }
 
 module.exports = { BUDAQ, FAYL_AD, MAX_S, SAHELER, TESDIQ_DEQ, ayir, isle, kontekst, tesdiq, novbeYaz, issueYarat, sahibChat, sahibdir, linkler, mp4, elementTemiz, novbeTemiz, bosNovbe, budaqNovbe, gitRunner,
-  baxisAraligi, tap, axtar, sebebDost, bildir, paylasildi, getmedi, linkOf, qaydaYox, xElement, kanalElement, gozleyenler, EKRAN_PROMPT };
+  baxisAraligi, tap, axtar, sebebDost, sebebNovu, bildir, paylasildi, getmedi, linkOf, qaydaYox, xElement, kanalElement, gozleyenler, EKRAN_PROMPT };
 if (require.main === module) main(process.argv[2]).catch(e => { console.error(`sahib-bot: ${e?.message || e}`); process.exitCode = 1; });

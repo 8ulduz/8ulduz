@@ -350,15 +350,20 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
         basliqYoxla: () => "dünya videosunun başlığı bu yoxlamada dəyişmir" });
       if (mn.gec) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); log(`dünya videosu: tərcümənin mənası indi yoxlanmadı (${mn.gec}) — növbəti dövrədə`); return null; }
       if (mn.yox) return at(mn.yox);
-      tercume = { dil: y.dil, seqmentler: mn.seqmentler, ehate: mn.ehate };
+      tercume = { dil: y.dil, seqmentler: mn.seqmentler, ehate: mn.ehate, ...VY.diktorsuzEk(mn) };
     }
   }
   // Kadr yoxlaması seçimin içində (media qaydası, sahib, 2026-11-27; video-menbe.cjs kadrYoxla): qan, meyit, çılpaqlıq, azyaşlı
   // zərərçəkənin üzü varsa video götürülmür və bir də sınanmır — pəncərə boş qalmır, seçim növbəti növə keçir (sosial-video.cjs sec).
   // Yoxlamaq mümkün olmasa (açar, ffmpeg, Gemini — ehtiyat zənciri də cavab vermədi) video getmir, namizəd 45 dəq gözləyir (M.gecYaz).
-  const k = await (deps.kadrYoxla || M.kadrYoxla)({ title: s.title, text: s.text, source: c.a.source }, { dir, env, fetch: f, log, deps });
+  // Başlıq, qısa başlıq, diktor (tərcümə) də gedir — başlığın iddiası kadrda görünməlidir, diktor başqa mövzuda olmamalıdır (sahib,
+  // 2026-12-07 — metro/eskalator; eyni sorğu). Kadra uyğunlaşdırılmış başlıq aşağıda (VQ.basliqYaz) yazılır.
+  const kx = { title: s.title, ...(s.qisa ? { qisa: s.qisa } : {}), ...(tercume ? { tercume } : {}), esli: { title: c.a.title }, text: s.text, source: c.a.source };
+  const k = await (deps.kadrYoxla || M.kadrYoxla)(kx, { dir, env, fetch: f, log, deps, policy });
   if (k.dayan) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); (state.skip ||= {})[c.a.id] = t; log(`dünya videosu: ötürülür (${k.dayan}) — ${c.a.source}: ${s.title}`); return null; }
   if (k.gec) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); M.gecYaz(state, c.a.id, now, M.GEC_DEQ, k.gec); log(`dünya videosu: kadrlar yoxlanmadı (${k.gec}) — yoxlanmamış video getmir, namizəd ${M.GEC_DEQ} dəq sonra yenidən — ${c.a.source}: ${s.title}`); return null; }
+  const bx = { title: s.title, ...(s.qisa ? { qisa: s.qisa } : {}) };
+  if (VQ.basliqYaz(bx, k, log, "dünya videosu")) { s.title = bx.title; s.qisa = bx.qisa; }
   log(`dünya videosu: ${c.a.source} (${c.m.dil}) → ${s.title}`);
   return { id: c.a.id, tur: "dunya", kind: "dunya", title: s.title, summary: "", text: s.text, category: "dunya", source: c.a.source, sourceUrl: c.a.sourceUrl,
     publishedAt: new Date(c.at || now).toISOString(), alts: [], esli: { title: c.a.title, dil: c.m.dil }, istiqamet: s.istiqamet, ssenari: "gemini",
@@ -824,7 +829,7 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
     if (mn.title && mn.title !== d.title) d = { ...d, title: mn.title };
     const sonIst = istiqametYox(d.title, esli);
     if (sonIst) return { yox: `başlıq: ${sonIst}`, esli };
-    tercume = { dil: yaziDil || "", seqmentler: mn.seqmentler, ehate: mn.ehate };
+    tercume = { dil: yaziDil || "", seqmentler: mn.seqmentler, ehate: mn.ehate, ...VY.diktorsuzEk(mn) };
   }
   // Başlıq həmişə qaytarılır: xHazirla-nın ehtiyatı (xBasliq(c.c)) uzun izahı kəsərdi.
   // Qısa başlıq (sahib, 2026-12-06: «şriftləri 2 dəfə böyüt»): X videosunda ekrandakı iri başlıq üçün (dünya videosu kimi).
@@ -851,10 +856,12 @@ diktorun mətni və videonun {n} kadrı var (əvvəlindən sonuna). Videonu yoxl
 - Qol toplusu, oyunun epizodları: hadisə oyunun özüdür — mətndə deyilən qollar və ya epizodlar kadrlarda görünürsə "gorunur": true.
   Şərhçinin səsi və ya danışan şəxsin görünməməsi bunu dəyişmir.
 ${VQ.KADR_SETIRLER}
-- "sebeb": gorunur false və ya başqa sahə true olanda bir qısa cümlə, {dil}.
+${VQ.UYGUN_SETIRLER}
+- "sebeb": gorunur false, "iddia_gorunur" false və ya başqa sahə true olanda bir qısa cümlə, {dil}.
 
-Yalnız JSON qaytar: {"gorunur": true, ${VQ.KADR_JSON}, "sebeb": ""}
+Yalnız JSON qaytar: {"gorunur": true, ${VQ.KADR_JSON}, ${VQ.UYGUN_JSON}, "sebeb": ""}
 
+{giris}
 Mətn: {metn}`;
 const X_KADR_CUMLE = `
 - "kadr_cumle": kadrlarda AÇIQ görünən hərəkəti təsvir edən BİR cümlə, {dil} (60–140 simvol, sonda nöqtə; məsələn «İt sürünün ətrafında qaçaraq qoyunları bir-bir
@@ -871,8 +878,9 @@ const X_KADR_DANISIQ = `- Bu DANIŞIQ videosudur (çıxış, müsahibə, video m
 - "gorunur": false — kadrlarda danışan görünmür (başqa səhnə, yalnız yazı), ya da başlıq və ya mətn danışığın yazısında olmayan iddia
   deyir (paylaşımçının şərhi, şişirtmə, başqa mövzu, danışanın demədiyi niyyət). "sebeb"-də hansı ifadə olduğunu yaz.
 `;
-function xKadrPromptOf(metn, n, D = dil(), kadrCumle = false, danisiq = "") {
-  let p = X_KADR_PROMPT.replace("{n}", String(n)).replace(/\{dil\}/g, D.ssenari.dil).replace("{metn}", () => metn);
+// giris: başlıq, qısa başlıq, diktor mətni (VQ.uygunGiris; sahib, 2026-12-07 — metro/eskalator). Verilməyibsə başlıq «yoxdur».
+function xKadrPromptOf(metn, n, D = dil(), kadrCumle = false, danisiq = "", giris = "") {
+  let p = X_KADR_PROMPT.replace("{n}", String(n)).replace(/\{dil\}/g, D.ssenari.dil).replace("{giris}", () => giris || VQ.uygunGiris({})).replace("{metn}", () => metn);
   if (clean(danisiq)) p = p.replace(X_KADR_GORUNUR, () => X_KADR_DANISIQ) + `\n\nDanışığın yazısı (orijinal dildə): ${clean(danisiq).slice(0, 3000)}`;
   return kadrCumle ? p.replace('"sebeb": ""}', '"sebeb": "", "kadr_cumle": ""}').replace(/\n\nYalnız JSON qaytar:/, `${X_KADR_CUMLE.replace(/\{dil\}/g, D.ssenari.dil)}\n\nYalnız JSON qaytar:`) : p;
 }
@@ -915,7 +923,7 @@ function kadrCumleYoxla(s, menbe, D = dil()) {
 }
 const kicikVar = (w, m) => String(m || "").toLocaleLowerCase("az").includes(w.toLocaleLowerCase("az").slice(0, Math.max(4, w.length - 3)));
 // X girişi → { dayan: səbəb } (video götürülmür), { ok: true } və ya { gec: səbəb } (yoxlanmadı — video getmir, namizəd gözləyir; M.gecYaz).
-async function xKadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, log = console.log, D = dil(), deps = {} } = {}) {
+async function xKadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, log = console.log, D = dil(), deps = {}, policy = null } = {}) {
   const az = x?.metn !== "paylasim" ? "paylaşımın faktları yoxdur, yalnız izah" : x.kadrCumle ? "" : VS.serhAzdir(x.text, x.gorunti ? VS.SERH_ORIJINAL : VS.SERH_MIN);
   if (az) return { dayan: az };
   if (!env.GEMINI_API_KEY) return x.kadrCumle ? { dayan: "kadr cümləsi üçün GEMINI_API_KEY yoxdur" } : { gec: "GEMINI_API_KEY yoxdur" };
@@ -926,12 +934,17 @@ async function xKadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fet
   try { jpg = ((deps.kadrlar || M.kadrlar)(file, ...(x.tam ? [{ tam: true }] : [])) || []).slice(0, x.tam ? (M.TAM_KADR_SAY || X_KADR_SAY) : X_KADR_SAY); }
   catch (e) { return { gec: `kadrlar alınmadı: ${String(e?.message || e).slice(0, 120)}` }; }
   if (!jpg.length) return { gec: "kadr yoxdur" };
-  const { j, yox } = await M.kadrSor(xKadrPromptOf(clean(x.text), jpg.length, D, Boolean(x.kadrCumle), x.danisiq_yazi || ""), jpg, { env, fetch: f, log, ortuk: file, kes: true });
+  const { j, yox } = await M.kadrSor(xKadrPromptOf(clean(x.text), jpg.length, D, Boolean(x.kadrCumle), x.danisiq_yazi || "", VQ.uygunGiris(x)), jpg, { env, fetch: f, log, ortuk: file, kes: true });
   if (yox) return x.kadrCumle ? { dayan: `kadr cümləsi alınmadı (${yox})` } : { gec: yox };
   const sebeb = clean(j.sebeb) ? ` (${clean(j.sebeb).slice(0, 160)})` : "";
   const hokm = VQ.kadrHokmu(j);
   if (hokm) return { dayan: `${hokm}${sebeb}` };
   if (j.gorunur === false) return { dayan: `deyilən hadisə kadrlarda görünmür${sebeb}` };
+  // Başlığın iddiası kadrda görünmür / diktor başqa mövzudadır (sahib, 2026-12-07 — metro/eskalator; video-qayda.cjs uygunHokmu): eyni
+  // cavab. Uyğun başlıq yazılıbsa xHazirla onu x-ə yazır (VQ.basliqYaz), yazılmırsa video getmir.
+  const u = VQ.uygunHokmu(j, { title: x?.title, menbe: [x?.izah, x?.esli, x?.text].filter(Boolean).join(" "), yoxla: VQ.basliqQapi(x, policy, env) });
+  if (u?.dayan) return { dayan: u.dayan };
+  const ub = u?.basliq ? { basliq: u.basliq, qisa: u.qisa, sebeb: u.sebeb } : {};
   if (x.kadrCumle) {
     // Eyni kökdən iki feil (dil-yoxla.cjs feilTekrari): bir dəfə düzəlir — ikinci feil qalır («dayanaraq dayanıb» → «dayanıb»; Muş, 2026-12-03).
     // Sahibin elementinin təsdiqlənmiş kadr cümləsi (video-sahib.json «kadrCumle»; koordinator, 2026-12-03 — Muş: canlı gedən cümlədə dil
@@ -941,9 +954,9 @@ async function xKadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fet
     for (const ft of require("./dil-yoxla.cjs").feilTekrari(s)) { const y = s.replace(ft.soz, ft.teklif); log(`X videosu: kadr cümləsində eyni kökdən iki feil — «${ft.soz}» → «${ft.teklif}»`); s = y; }
     const q = s ? kadrCumleYoxla(s, `${x.izah || ""} ${x.esli || ""}`, D) : "boşdur";
     if (q) return { dayan: `kadr cümləsi keçmədi (${q}): «${s.slice(0, 140)}»` };
-    return { ok: true, kadrCumle: /[.!?…]$/.test(s) ? s.replace(/[!?]$/, ".") : `${s}.` };
+    return { ok: true, kadrCumle: /[.!?…]$/.test(s) ? s.replace(/[!?]$/, ".") : `${s}.`, ...ub };
   }
-  return { ok: true };
+  return { ok: true, ...ub };
 }
 // Ən çox baxılan X videosu → xeber.json-un girişi (sosial-video.cjs xSec yazır) və ya null. Namizəd ancaq paylaşımın öz faktları ilə
 // şərhə yetən mətn (xMetn) alınanda və kadrları yoxlamadan keçəndə (xKadrYoxla) götürülür; alınmayan və rədd olunan bir də sınanmır
@@ -983,11 +996,19 @@ const bakuGun = now => new Date(now + 4 * 3600e3).toISOString().slice(0, 10);
 const sahibId = x => x && (/^\d{5,25}$/.test(String(x.id || "")) || (x.tur === "kanal" && /^(tg|ig)-[A-Za-z0-9_.-]{2,80}$/.test(String(x.id || "")) && /^https:\/\/(t\.me|www\.instagram\.com)\//.test(String(x.link || ""))));
 function sahibOxu(file = SAHIB, { env = process.env } = {}) {
   let items = [];
-  try { const j = JSON.parse(fs.readFileSync(file, "utf8")); items = (Array.isArray(j?.items) ? j.items : []).filter(sahibId); } catch { items = []; }
+  // Yamaq (koordinator, 2026-12-07): faylın «tekrar» siyahısı — [{ id, tekrar }] — bot elementini yenidən açır: elementin özü qalır (link,
+  // izah, bot: sahibə cavab), yalnız «tekrar» ona əlavə olunur (sahibGiris köhnə qeydi sıfırlayır). Repodakı elementə də tətbiq olunur.
+  let yamaq = new Map();
+  try {
+    const j = JSON.parse(fs.readFileSync(file, "utf8"));
+    yamaq = new Map((Array.isArray(j?.tekrar) ? j.tekrar : []).filter(x => x && x.id && Number.isFinite(Date.parse(x.tekrar))).map(x => [String(x.id), { tekrar: String(x.tekrar) }]));
+    items = (Array.isArray(j?.items) ? j.items : []).filter(sahibId).map(x => (yamaq.has(String(x.id)) && !x.tekrar ? { ...x, ...yamaq.get(String(x.id)) } : x));
+  } catch { items = []; }
   if (file === SAHIB && env.SAHIB_BOT_FAYL && env.SAHIB_BOT !== "0") {   // söndürmək: SAHIB_BOT=0
     try {
       const SB = require("./sahib-bot.cjs"), var_ = new Set(items.map(x => String(x.id)));
-      const bot = SB.novbeTemiz(JSON.parse(fs.readFileSync(env.SAHIB_BOT_FAYL, "utf8"))).items.filter(x => sahibId(x) && !var_.has(String(x.id)));
+      const bot = SB.novbeTemiz(JSON.parse(fs.readFileSync(env.SAHIB_BOT_FAYL, "utf8"))).items.filter(x => sahibId(x) && !var_.has(String(x.id)))
+        .map(x => (yamaq.has(String(x.id)) ? { ...x, ...yamaq.get(String(x.id)) } : x));
       items = [...items, ...bot];
     } catch { /* budaq yoxdur və ya oxunmadı — yalnız repodakı siyahı */ }
   }
@@ -1000,7 +1021,7 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59, trSira = "" } =
   // Növbədə qeydi olan element yalnız s ilə «getdi»dir (seçim xv-ni də yazır — o, paylaşım deyil); qeydi yoxdursa — əvvəlki kimi xv.
   const getdi = it => { const e = giris(it); return e.tk || Object.keys(e).length ? Boolean(e.s) : Boolean(state?.xv?.[xId(it.id)]); };
   // 3 dəqiqə qaydası (2026-12-06): bütöv sığmayan klip gözləmir — rədd (yarımçıq kəsilmir); səbəb sahibSec jurnalında.
-  const redd = it => Number(giris(it).n) >= SAHIB_CEHD || Number(it.dur) > maxS;
+  const redd = it => { const e = giris(it); return (Number(e.n) >= SAHIB_CEHD && !e.bizim) || Number(it.dur) > maxS; };
   const acik = items.filter(it => !getdi(it) && !redd(it));
   if (!acik.length) return { item: null, qalan: 0, sebeb: "" };
   const son = Object.keys(sq).map(id => [id, sahibGiris(state, id, items)]).filter(([, e]) => e?.s || e?.p).sort((a, b) => Math.max(b[1].t, b[1].p || 0) - Math.max(a[1].t, a[1].p || 0))[0];
@@ -1013,7 +1034,7 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59, trSira = "" } =
     if (it.dayan) { sebebler.push(`${it.id}: dayandırılıb — ${it.dayan}`); continue; }
     if (e.tr === gun) { sebebler.push(`${it.id}: Türkiyə payı bu gün dolub`); continue; }
     if (trSira && it.tr === true) { sebebler.push(`${it.id}: Türkiyə sırası — ${trSira}`); continue; }
-    if ((e.n || e.gec) && sec - Number(e.t) < SAHIB_ARA_DEQ * 60) { sebebler.push(`${it.id}: ${e.gec && !e.n ? "müvəqqəti xəta" : `${e.n}-ci cəhd`} ${Math.round((sec - e.t) / 60)} dəq əvvəl alınmadı`); continue; }
+    if ((e.n || e.gec) && sec - Number(e.t) < (e.bizim && Number(e.n) >= SAHIB_CEHD ? SAHIB_BIZIM_ARA_DEQ : SAHIB_ARA_DEQ) * 60) { sebebler.push(`${it.id}: ${e.gec && !e.n ? "müvəqqəti xəta" : `${e.n}-ci cəhd`} ${Math.round((sec - e.t) / 60)} dəq əvvəl alınmadı`); continue; }
     if (sonMovzu && String(it.movzu || "") === sonMovzu) { sebebler.push(`${it.id}: mövzu «${sonMovzu}» — dalbadal getmir`); continue; }
     return { item: it, qalan: acik.length, sebeb: "" };
   }
@@ -1027,12 +1048,30 @@ function sahibUzunlar(state, { items = sahibOxu(), maxS = 176 } = {}) {
 // sayılmır, SAHIB_ARA_DEQ sonra yenidən — 01.12 axşamı Gemini-nin günlük limiti bitmişdi, kvota Bakı vaxtı ~12:00-da yenilənir); yoxsa n
 // artır. Qaytarır: son cəhd idimi.
 const SAHIB_GEC = /Gemini|GEMINI|kvota|limit|fayl alınmadı|indi yoxlanmır|bu dövrənin|TimeoutError|ENOTFOUND|ECONNRESET/;
-function sahibRedd(state, id, sebeb, now, { tr = false, gec = SAHIB_GEC.test(String(sebeb || "")) } = {}) {
+// Sərt qapının rəddi (sahib, 2026-12-07: «video hazırlanmır … 2 saatdır» — sahibin X linki 2129610709592142131, @bpthaber: Decision-un
+// azyaşlı sualı 0,52 ≥ 0,45, iş 47807311256): qapının hökmü kadrın özündəndir, bir saat sonra da eynidir — 3 × 60 dəqiqə gözləmək əvəzinə
+// element ilk rədddə bağlanır (n = SAHIB_CEHD), səbəb sahibin botuna dərhal yazılır (sosial-video.cjs sahibXeta → sahib-bot.cjs getmedi).
+// Qapı dəyişmir, yumşalmır. Keçici xəta (Gemini/Decision cavab vermir, şəbəkə — SAHIB_GEC) əvvəlki kimi cəhd sayılmır, sonra yenidən.
+const SAHIB_QATI = /sərt qapı|kadrda (?:azyaşlı|çılpaqlıq|ölüm anı|film, serial)|kadr film, serial|qan qadağası|qan və ya meyit|xəbər azyaşlının ölümü|uşaqlara zorakılıq|\(Decision\)/;
+// Səbəbin öz mətni (sahib-bot.cjs sitatsiz ilə eyni): «…» sitatları (tərcümə sətri, başlıq) və mənbənin mətni (« — @hesab: …») çıxarılır —
+// sitatdakı «uşaq» sözü qapı hökmü deyil (2026-12-07, @Rainmaker1973: tərcümə rəddi botda «azyaşlı qaydası» kimi getdi).
+const sebebOzu = sebeb => String(sebeb || "").replace(/«[^»]*»/g, "«»").replace(/ — @[\w.]+:.*$/s, "");
+const sahibQati = sebeb => { const s = sebebOzu(sebeb); return !SAHIB_GEC.test(s) && !/yoxlanmadı|cavab verm(?:ir|ədi)/.test(s) && SAHIB_QATI.test(s); };
+// Bizim xətamız (koordinator, 2026-12-07 — #733 birləşməmişdən başlayan iş sahibin a və b elementlərini köhnə kodla 3-cü dəfə sınadı və
+// bağladı): başlıq, tərcümə, montaj/paylaşım yarımçıq, yoxlama aləti cavab vermədi — namizədin günahı yoxdur. Belə cəhd sayılır, amma
+// SAHIB_CEHD-dən sonra element BAĞLANMIR: SAHIB_BIZIM_ARA_DEQ-dən bir yenidən sınanır; sahibə bir dəfə (SAHIB_CEHD-ci cəhddə) düz yazılır
+// (sahib-bot.cjs sebebNovu: «bu bizim texniki xətamızdır, video yenidən hazırlanacaq»). Qapı hökmü (qati) və digər rədd əvvəlki kimidir.
+const SAHIB_BIZIM = /tərcümə|başlıq 2 sətrə sığmır|başlıq \d+ simvoldur|başlıq yarımçıqdır|qısa başlıq|paylaşmadan bitdi|yoxlanmadı|cavab verm(?:ir|ədi)/;
+const SAHIB_BIZIM_ARA_DEQ = 360;
+const sahibBizim = sebeb => !sahibQati(sebeb) && SAHIB_BIZIM.test(sebebOzu(sebeb));
+function sahibRedd(state, id, sebeb, now, { tr = false, gec = SAHIB_GEC.test(sebebOzu(sebeb)), qati = sahibQati(sebeb), bizim = !qati && sahibBizim(sebeb) } = {}) {
   const sq = (state.sq ||= {}), e = sahibGiris(state, id), t = Math.floor(now / 1000);
   if (tr) { sq[id] = { ...e, tr: bakuGun(now), t }; return false; }
   if (gec) { sq[id] = { ...e, gec: String(sebeb || "").slice(0, 240), t }; return false; }
-  sq[id] = { ...e, n: (Number(e.n) || 0) + 1, t, sebeb: String(sebeb || "").slice(0, 240) };
-  return sq[id].n >= SAHIB_CEHD;
+  const { bizim: _b, ...e0 } = e;
+  sq[id] = { ...e0, n: qati ? SAHIB_CEHD : (Number(e.n) || 0) + 1, t, sebeb: String(sebeb || "").slice(0, 240), ...(qati ? { qati: 1 } : {}), ...(bizim ? { bizim: 1 } : {}) };
+  // Bizim xəta: sahibə yalnız SAHIB_CEHD-ci cəhddə bir dəfə yazılır (son = true), sonrakılar səssiz təkrardır.
+  return bizim ? sq[id].n === SAHIB_CEHD : sq[id].n >= SAHIB_CEHD;
 }
 // Növbənin elementi → data/reels.json elementi (xNamizedler onu oxuyur).
 // Bot elementi izahsız ola bilər (fx: 1, src — paylaşımın mətni; isti hesab kimi): izahı X mətn sorğusu yazır (xMetn), qapılar eynidir.
@@ -1153,7 +1192,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
     if (m.kadrCumle) Object.assign(out, { kadrCumle: true, esli: x.src || "" });
     if (out.kadrCumle && sahib && clean(sahib.kadrCumle)) out.kadr_cumle_sahib = clean(sahib.kadrCumle);   // xKadrYoxla; xeber.json-a yazılmır
     if (m.danisiqYazi) out.danisiq_yazi = m.danisiqYazi;   // kadr yoxlamasının sualı üçün (xKadrPromptOf), xeber.json-a yazılmır
-    const k = await (deps.kadrYoxla || xKadrYoxla)(out, { dir, env, fetch: f, log, D, deps });
+    const k = await (deps.kadrYoxla || xKadrYoxla)(out, { dir, env, fetch: f, log, D, deps, policy });
     delete out.danisiq_yazi; delete out.kadr_cumle_sahib;
     if (!k.dayan && m.kadrCumle) {
       // Kadr cümləsi (yalnız oxunuşsuz qol): mətn = izah + kadrda görünən hərəkət; son yoxlama 2 cümlə / 120 və saytın qaydası.
@@ -1163,6 +1202,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
     }
     if (k.dayan) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: ötürülür (kadr: ${k.dayan}) — @${x.a}: ${xBasliq(c.c)}`); continue; }
     if (k.gec) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); M.gecYaz(state, c.id, now, M.GEC_DEQ, k.gec); log(`X videosu: kadrlar yoxlanmadı (${k.gec}) — yoxlanmamış video getmir, namizəd ${M.GEC_DEQ} dəq sonra yenidən — @${x.a}`); continue; }
+    VQ.basliqYaz(out, k, log, "X videosu");   // sahib, 2026-12-07 — metro/eskalator
     log("X videosu: kadrlar mətnə uyğundur");
     log(`X videosu: @${x.a} — ${x.v} baxış, mövzu ${x.m}${c.ist ? `, istiqamət ${c.ist}` : ""}${c.gundem ? `, gündəm (${Math.round((now - c.at) / 3600e3)} saat əvvəl)` : ""}, hesabın medianına ${c.nisbi}×${sahib ? ", sahibin növbəsi" : yid ? ", əl ilə" : ""} → ${xBasliq(c.c)}`);
     return out;
@@ -1172,4 +1212,4 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
 }
 
 module.exports = { istiqametYox, adSayRedd, ADLAR_MAX, sahibUzunlar, xQisaBasliq, basliqYoxOf, X_QISA_HEDEF, X_QISA_PROMPT, FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
-  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, SAHIB, SAHIB_CEHD, SAHIB_ARA_DEQ, SAHIB_GEC, SAHIB_GEDIR_DEQ, sahibOxu, sahibGiris, sahibNovbe, sahibRedd, sahibReels, paritet, oxunussuz, kadrCumleYoxla, elaveYer, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS, xIlkCumle, xKesilir, X_BASLIQ_MAX, xSayPromptOf, X_SAY_PROMPT };
+  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, SAHIB, SAHIB_CEHD, SAHIB_ARA_DEQ, SAHIB_GEC, SAHIB_QATI, sahibQati, SAHIB_BIZIM, SAHIB_BIZIM_ARA_DEQ, sahibBizim, sebebOzu, SAHIB_GEDIR_DEQ, sahibOxu, sahibGiris, sahibNovbe, sahibRedd, sahibReels, paritet, oxunussuz, kadrCumleYoxla, elaveYer, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS, xIlkCumle, xKesilir, X_BASLIQ_MAX, xSayPromptOf, X_SAY_PROMPT };

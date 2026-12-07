@@ -131,8 +131,16 @@ test("keçid: the home DOM is kept when leaving and put back on return; a change
   const kids = [node(), node()];
   ctx.v = { childNodes: kids, firstChild: kids[0], children: kids, got: null, replaceChildren(f) { this.got = f; }, querySelector: () => null, querySelectorAll: () => [] };
   run(ctx, 'S.data = { articles: [] }; S.partial = false; S.viewPage = "<p>ev</p>"; S.lang = "az";');
-  assert.deepEqual(Array.from(run(ctx, "[keyDiff([1, 2, 3, 4], [1, 2, 3, 4]), keyDiff([9, 2, 3, 4], [1, 2, 3, 4]), keyDiff([1, 2, 3, 9], [1, 2, 3, 4]), keyDiff([9, 2, 3, 9], [1, 2, 3, 4])]")), [0, 1, 2, 2], "ilk üç sahə (lent, arxiv, dəqiqə) yumşaq, qalanı sərt");
+  const K = n => Array.from({ length: 19 }, (_, i) => i === n ? "x" : i);
+  assert.deepEqual(Array.from(run(ctx, `[keyDiff(${JSON.stringify(K(-1))}, ${JSON.stringify(K(-1))}), keyDiff(${JSON.stringify(K(0))}, ${JSON.stringify(K(-1))}), keyDiff(${JSON.stringify(K(9))}, ${JSON.stringify(K(-1))}), keyDiff(${JSON.stringify(K(10))}, ${JSON.stringify(K(-1))})]`)), [0, 1, 1, 2], "ilk on sahə (lent, arxiv, dəqiqə, sonradan gələn məlumat faylları) yumşaq, qalanı sərt");
   assert.equal(run(ctx, "homeKey().length"), 19);
+  // 2026-12-06: qismən lentdə Tıxaca keçən oxucu qayıdanda video, futbol, sosial… artıq gəlmiş olur — DOM atılmır, boş anda yamanır.
+  run(ctx, 'globalThis.__k = homeKey(); S.video = { items: [] }; S.football = {}; S.sports = {}; S.social = {}; S.warn = []; S.ads = {}; S.og = {}');
+  assert.equal(run(ctx, "keyDiff(homeKey(), __k)"), 1, "sonradan gələn məlumat faylları yumşaqdır");
+  run(ctx, 'S.video = S.football = S.sports = S.social = S.warn = S.ads = undefined; S.og = undefined');
+  run(ctx, 'globalThis.__k = homeKey(); S.lang = "ru"');
+  assert.equal(run(ctx, "keyDiff(homeKey(), __k)"), 2, "dil dəyişibsə atılır");
+  run(ctx, 'S.lang = "az"');
   run(ctx, 'globalThis.__k = homeKey(); S.error = "şəbəkə"');
   assert.equal(run(ctx, "keyDiff(homeKey(), __k)"), 2, "xəta zolağı yaranıb: saxlanan DOM-da yoxdur, yenidən qurulur");
   run(ctx, "S.error = null");
@@ -157,9 +165,15 @@ test("keçid: the home DOM is kept when leaving and put back on return; a change
   assert.equal(run(ctx, "S.homeKeep"), null);
   run(ctx, 'S.viewPage = "<p>ev</p>"; keepHome(v); S.homeKeep.at -= NEWS_FULL_MS + 1;');
   assert.equal(run(ctx, "restoreHome(v)"), false, "10 dəqiqədən köhnə saxlanmış atılır");
+  // Sahib 2026-12-06 (telefon, «bu tıxacı basanda oldu. geri də çox çətin qayıdır»): ilk ekran (natamam lent, first.json) da saxlanır.
+  // Əvvəl saxlanmırdı: tam lentdən əvvəl Tıxaca keçib qayıdan oxucunun ana səhifəsi yenidən qurulurdu (4×-də 0,7–1,0 s, sürüşmə yeri itirdi).
+  timers.length = 0; ctx.v.got = null;
   run(ctx, 'S.viewPage = "<p>ev</p>"; S.partial = true; keepHome(v);');
-  assert.equal(run(ctx, "S.homeKeep"), null, "ilk ekran (natamam lent) saxlanmır");
-  assert.ok(APP.includes("if (S.viewHome && !home) keepHome(v);") && APP.includes("if (!home || !restoreHome(v)) {") && APP.includes("S.viewHome = home && !S.partial;"), "renderView-da yer");
+  assert.ok(run(ctx, "S.homeKeep"), "ilk ekran (natamam lent) da saxlanır");
+  run(ctx, "S.partial = false; S.data = { articles: [] };"); // arada tam lent gəldi
+  assert.equal(run(ctx, "restoreHome(v)"), true, "tam lent arada gəlib: ilk ekranın DOM-u dərhal qayıdır");
+  assert.deepEqual(timers.map(t => [t[0].name, t[1]]), [["renderView", 500]], "tam lent boş anda çəkilir");
+  assert.ok(APP.includes("if (S.viewHome && !home) keepHome(v);") && APP.includes("if (!home || !restoreHome(v)) {") && APP.includes("S.viewHome = home;"), "renderView-da yer");
 });
 
 test("keçid: touching a link preloads what that page will need (archive, sports file, rare-page module, team module); startup is untouched", () => {
