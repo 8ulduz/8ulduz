@@ -310,6 +310,8 @@ jobs:
             .github/scripts/social.cjs
             .github/scripts/topics.cjs
             .github/scripts/sosial-video.cjs
+            .github/scripts/veb-video.cjs
+            .github/scripts/ig-url.cjs
             .github/scripts/video-blok.cjs
             .github/scripts/az-movzu.cjs
             .github/scripts/paylasim-nezaret.cjs
@@ -428,6 +430,11 @@ jobs:
           VIDEO_IG_HISSELI: ${{ vars.VIDEO_IG_HISSELI }}
           VIDEO_IG_EHTIYAT: ${{ vars.VIDEO_IG_EHTIYAT }}
           VIDEO_IG_EHTIYAT_MB: ${{ vars.VIDEO_IG_EHTIYAT_MB }}
+          VIDEO_IG_URL: ${{ vars.VIDEO_IG_URL }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
           VIDEO_BLOK: '1'
           GH_TOKEN: ${{ github.token }}

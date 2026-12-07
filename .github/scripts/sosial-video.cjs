@@ -1132,7 +1132,7 @@ async function igKodla(video, hedefB, dur, log = () => {}, { cmd = "ffmpeg", arg
 }
 // gozle/indi — Instagram yükləməsinin saatı (testdə dondurulur: real ölçülü videoların dəqiqələrlə emalı saniyədə yoxlanır).
 // kodla — Instagram bitreyt ehtiyatının kodlayıcısı (testdə saxta).
-function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = igKodla } = {}) {
+function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = igKodla, igUrl = (...a) => require("./ig-url.cjs").hazirla(...a) } = {}) {
   const list = [];
   if (!env.FB_PAGE_ID || !env.FB_PAGE_TOKEN) return list;
   const ver = env.FB_GRAPH_VERSION || "v27.0", root = `https://graph.facebook.com/${ver}/`, page = encodeURIComponent(env.FB_PAGE_ID);
@@ -1390,8 +1390,38 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
         }
         return { son, t, fileX };
       };
+      // Ünvan yolu (sahib, 2026-12-07; ig-url.cjs): Meta faylı R2-dəki müvəqqəti imzalı ünvandan özü çəkir (video_url). rupload yolu
+      // FILE_DELETED / bayt 0 ilə 13,9 MB, 9,6 MB, 7,9 MB ehtiyatlarda da düşürdü. Konteyner FINISHED olsa dərcə keçilir; R2 açarı
+      // yoxdursa, yazılmasa və ya konteyner ERROR / vaxt bitsə köhnə rupload yolu (aşağıda) işləyir. Fayl hər halda silinir.
+      // Söndürmək: VIDEO_IG_URL=0.
+      const urlYolu = async () => {
+        let t = null;
+        try { t = await igUrl(video, { env, f }); } catch (e) { log(`instagram: ünvan yolu — ${String(e?.message || e).slice(0, 160)} — rupload yoluna keçid`); return null; }
+        if (!t) return null;
+        if (t.xeta) { log(`instagram: ünvan yolu — ${t.xeta} — rupload yoluna keçid`); return null; }
+        try {
+          const init = await form(f, `${root}${encodeURIComponent(this.ig)}/media`, { media_type: "REELS", video_url: t.url, caption: igText(x),
+            thumb_offset: String(Math.round((x.cover_s || 1.5) * 1000)) }, this.token).then(json).catch(e => ({ error: { message: String(e?.message || e) } }));
+          if (!init?.id) { log(`instagram: ünvan yolu — konteyner: ${JSON.stringify(init?.error?.message || init?.error || init).slice(0, 200)} — rupload yoluna keçid`); return null; }
+          const id = encodeURIComponent(init.id), son = indi() + Math.min(emalS, num(env.VIDEO_IG_URL_WAIT_S, 420)) * 1000;
+          let st = "", s = {};
+          while (indi() < son) {
+            await gozle(igPoll);
+            s = await get(`${root}${id}?fields=status_code,status&${q}`);
+            st = s?.status_code || "";
+            if (st === "FINISHED") { log(`instagram: ünvan yolu — Meta faylı özü çəkdi, konteyner hazırdır (${(video.length / 1e6).toFixed(1)} MB)`); return { hazir: true, init }; }
+            if (st === "ERROR" || st === "EXPIRED") break;
+          }
+          log(`instagram: ünvan yolu — konteyner ${st || "?"} (${String(s?.status || "vaxt bitdi").slice(0, 160)}) — rupload yoluna keçid`);
+          return null;
+        } finally {
+          const ok = await t.sil();
+          if (!ok) log("instagram: ünvan yolu — müvəqqəti fayl silinmədi (6 saat sonra növbəti iş silir)");
+        }
+      };
+      const uy = await urlYolu();
       const ehtiyatOlar = video.length > num(env.VIDEO_IG_EHTIYAT_MB, 15) * 1e6 && env.VIDEO_IG_EHTIYAT !== "0";
-      let yd = await yuklemeDovru(video, cehd, ehtiyatOlar);
+      let yd = uy || await yuklemeDovru(video, cehd, ehtiyatOlar);
       if (yd.xeta) return { ok: false, error: yd.xeta };
       // Bitreyt ehtiyatı (koordinator, 2026-12-06): yükləmə alınmayıbsa və fayl VIDEO_IG_EHTIYAT_MB (15) MB-dan böyükdürsə, Instagram üçün
       // eyni video aşağı bitreytlə yenidən kodlanır və bir konteynerlə bir dəfə də yüklənir. Pillələr (sonludur, ən çox 2 kodlama):
