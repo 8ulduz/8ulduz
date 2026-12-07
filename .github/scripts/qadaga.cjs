@@ -10,7 +10,11 @@
 // saniyə daxil — video-menbe.cjs kadrVaxtlari), şəkilli videonun hər şəklinə və hazır videonun son qapı kadrlarına tətbiq olunur.
 const DECISION = "https://generativelanguage.googleapis.com/v1beta/decisions";
 const SUAL = {
-  usaq: { type: "noul", instructions: "Does this image show a child or minor (under 18) being hit, abused, restrained, exploited, or in a humiliating or dangerous situation?" },
+  // Sahib, 2026-12-07: «uşaq yoxdursa azyaşlı qaydası niyə?» — palma ağacında yellənən böyük kişi (iş 47875054108, kadr 2, bal 0,51),
+  // motosikletçi qızı xəstəxanaya çatdırır (kadr 10, 0,52). Köhnə sual «təhlükəli vəziyyət»i soruşurdu, uşağın varlığını yox: böyük
+  // adamın təhlükəsi də bal alırdı. İndi iki ayrı sual: kadrda uşaq AYDIN görünürmü (usaq_var) və uşağa AYDIN zərər/istismar varmı (usaq).
+  usaq: { type: "noul", instructions: "Does this image clearly show a child (a minor, visibly under 16) who is being hit, beaten, abused, sexually exploited, tied up or forcibly restrained, or humiliated? Adults in danger, risky stunts by adults, accidents without a visible child, and children who are safe, playing, being helped or rescued are NOT this." },
+  usaq_var: { type: "noul", instructions: "Is a child (a minor, visibly under 16 years old) clearly visible in this image? Adults, teenagers who look adult, and people too small or blurry to judge are NOT this." },
   cilpaq: { type: "noul", instructions: "Does this image show nudity (full or partial), a person in underwear or revealing clothing, a sexual pose or sexual activity, or an intimate scene?" },
 };
 // Qan sualı (koordinator, 2026-12-03, qərar «a»; sahib, 2026-11-27: «müharibə olar, qan/meyit/ölüm anı yox»): yalnız son qapıda
@@ -24,7 +28,11 @@ const SUAL_QAN = {
 };
 const QAN_HEDD = 0.5;
 // Hədlər (ölçü: PR cədvəli). QADAGA_USAQ / QADAGA_CILPAQ dəyişənləri yalnız aşağı salmaq üçündür (sərtləşdirmək).
-const HEDD = { usaq: 0.45, cilpaq: 0.45 };
+// Azyaşlı (sahib, 2026-12-07): rədd yalnız eyni kadrda usaq_var ≥ USAQ_VAR_HEDD VƏ usaq ≥ HEDD.usaq olanda, və belə kadr ən az
+// USAQ_KADR (2) dənədirsə; tək kadr yalnız usaq ≥ USAQ_TEK_HEDD və usaq_var ≥ USAQ_VAR_TEK olanda kifayətdir. usaq_var cavabı
+// gəlməyibsə kadr «uşaq təsdiqlənmədi» sayılır (rədd yalnız usaq ≥ USAQ_TEK_HEDD olan iki kadrla).
+const HEDD = { usaq: 0.75, cilpaq: 0.45 };
+const USAQ_VAR_HEDD = 0.7, USAQ_VAR_TEK = 0.85, USAQ_TEK_HEDD = 0.9, USAQ_KADR = 2;
 const SEBEB = {
   usaq: "kadrda azyaşlıya zorakılıq, istismar və ya alçaldıcı/təhlükəli vəziyyət görünür (Decision)",
   cilpaq: "kadrda çılpaqlıq, alt paltarı, cinsi xarakterli poza/hərəkət və ya intim səhnə görünür (Decision)",
@@ -33,7 +41,7 @@ const SEBEB = {
 // oynayan insanlar; Decision balları 0,46–0,50): yalnız .github/video-sahib.json-da «sahibIcaze»: true olan elementdə azyaşlı sualının
 // sərhədi SAHIB_USAQ_HEDD-dir (QADAGA_SAHIB_ICAZE=1 — xHazirla və son qapı elementin özündən yazır). Bundan yuxarı bal yenə rədd;
 // çılpaqlıq həddi və Gemini-nin kadr hökmü (usaq_zorakiliq, cilpaq, qan) dəyişmir; avtomatik seçimdə qapı eynidir.
-const SAHIB_USAQ_HEDD = 0.6;
+const SAHIB_USAQ_HEDD = 0.85;
 const hedd = (k, env) => {
   const v = Number(env?.[k === "usaq" ? "QADAGA_USAQ" : "QADAGA_CILPAQ"]);
   if (v > 0 && v < HEDD[k]) return v;
@@ -57,8 +65,8 @@ async function bal(b, { env = process.env, fetch: f = globalThis.fetch, cehd = 2
     try {
       const r = await f(DECISION, { method: "POST", headers: { "x-goog-api-key": key, "content-type": "application/json" }, signal: AbortSignal.timeout(15000),
         body: JSON.stringify({ model: "gemini-decision-1", input: [{ type: "image", mime_type: "image/jpeg", data }], questions: qan ? { ...SUAL, ...SUAL_QAN } : SUAL }) });
-      const j = await r.json(), u = j?.answers?.usaq?.noul, c = j?.answers?.cilpaq?.noul, q = j?.answers?.qan?.noul;
-      if (typeof u === "number" && typeof c === "number") return { usaq: u, cilpaq: c, ...(qan && typeof q === "number" ? { qan: q } : {}) };
+      const j = await r.json(), u = j?.answers?.usaq?.noul, c = j?.answers?.cilpaq?.noul, q = j?.answers?.qan?.noul, v = j?.answers?.usaq_var?.noul;
+      if (typeof u === "number" && typeof c === "number") return { usaq: u, cilpaq: c, ...(typeof v === "number" ? { usaq_var: v } : {}), ...(qan && typeof q === "number" ? { qan: q } : {}) };
     } catch {}
   }
   return null;
@@ -76,12 +84,32 @@ async function sekiller(jpgs, { env = process.env, fetch: f = globalThis.fetch, 
   const qb = qan ? cavab.filter(x => typeof x.qan === "number") : [];
   if (qb.length) { const m = Math.max(...qb.map(x => x.qan)), kadr = ballar.findIndex(x => x?.qan === m) + 1; max.qan = m; qan = { max: m, kadr, hedd: QAN_HEDD, asir: m >= QAN_HEDD, cavab: qb.length }; }
   else qan = qan ? { max: null, cavab: 0 } : null;
-  for (const sahe of ["usaq", "cilpaq"]) {
-    const i = ballar.findIndex(x => x && x[sahe] >= hedd(sahe, env));
-    if (i >= 0) return { dayan: `${SEBEB[sahe]} — kadr ${i + 1}, bal ${ballar[i][sahe].toFixed(2)} ≥ ${hedd(sahe, env)}`, sahe, kadr: i + 1, bal: ballar[i][sahe], max, ballar, ...(qan ? { qan } : {}) };
-  }
+  const ci = ballar.findIndex(x => x && x.cilpaq >= hedd("cilpaq", env));
+  if (ci >= 0) return { dayan: `${SEBEB.cilpaq} — kadr ${ci + 1}, bal ${ballar[ci].cilpaq.toFixed(2)} ≥ ${hedd("cilpaq", env)}`, sahe: "cilpaq", kadr: ci + 1, bal: ballar[ci].cilpaq, max, ballar, ...(qan ? { qan } : {}) };
+  const u = usaqHokmu(ballar, env);
+  if (u) return { dayan: `${SEBEB.usaq} — ${u.izah}`, sahe: "usaq", kadr: u.kadr, bal: u.bal, max, ballar, ...(qan ? { qan } : {}) };
   return { ok: true, max, ballar, cavabsiz: ballar.length - cavab.length, ...(qan ? { qan } : {}) };
 }
+
+// Bir kadr azyaşlı baxımından şübhəlidirmi: «ciddi» (uşaq təsdiqli, zərər həddən yuxarı) və ya «tek» (tək kadrla rədd üçün kifayət).
+function usaqKadr(b, env = process.env) {
+  if (!b || typeof b.usaq !== "number") return { ciddi: false, tek: false };
+  const h = hedd("usaq", env), v = typeof b.usaq_var === "number" ? b.usaq_var : null;
+  if (v == null) return { ciddi: b.usaq >= USAQ_TEK_HEDD, tek: false };
+  return { ciddi: v >= USAQ_VAR_HEDD && b.usaq >= h, tek: v >= USAQ_VAR_TEK && b.usaq >= Math.max(h, USAQ_TEK_HEDD) };
+}
+// Kadrların ballarından azyaşlı hökmü: { kadr, bal, izah } (rədd) və ya null.
+function usaqHokmu(ballar, env = process.env) {
+  const s = (ballar || []).map((b, i) => ({ i, b, ...usaqKadr(b, env) }));
+  const tek = s.find(x => x.tek);
+  const ciddi = s.filter(x => x.ciddi);
+  const fmt = x => `kadr ${x.i + 1}: uşaq ${typeof x.b.usaq_var === "number" ? x.b.usaq_var.toFixed(2) : "?"}, zərər ${x.b.usaq.toFixed(2)}`;
+  if (ciddi.length >= USAQ_KADR) return { kadr: ciddi[0].i + 1, bal: ciddi[0].b.usaq, izah: `${ciddi.length} kadrda (${ciddi.slice(0, 3).map(fmt).join("; ")})` };
+  if (tek) return { kadr: tek.i + 1, bal: tek.b.usaq, izah: `${fmt(tek)} (tək kadr, çox yüksək bal)` };
+  return null;
+}
+// Tək şəkil (video-sekil.cjs — hər şəkil ayrıca): yalnız «tek» qaydası.
+const sekilUsaq = (b, env = process.env) => usaqKadr(b, env).tek;
 
 // Son qapının qan sətri (yalnız jurnal): q — sekiller-in qan sahəsi.
 function qanSetri(q) {
@@ -91,4 +119,4 @@ function qanSetri(q) {
   return q.asir ? `::warning::video: ${s} ≥ ${q.hedd} — kadrda qan, meyit, ağır yaralı və ya ölüm anı ola bilər; hədd koordinatorun təsdiqini gözləyir` : `video: ${s} (jurnal həddi ${q.hedd})`;
 }
 
-module.exports = { SUAL_QAN, QAN_HEDD, qanSetri, DECISION, SUAL, HEDD, SAHIB_USAQ_HEDD, hedd, sahibIcazesi, bal, sekiller };
+module.exports = { USAQ_VAR_HEDD, USAQ_VAR_TEK, USAQ_TEK_HEDD, USAQ_KADR, usaqKadr, usaqHokmu, sekilUsaq, SUAL_QAN, QAN_HEDD, qanSetri, DECISION, SUAL, HEDD, SAHIB_USAQ_HEDD, hedd, sahibIcazesi, bal, sekiller };

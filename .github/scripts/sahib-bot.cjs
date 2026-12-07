@@ -260,7 +260,7 @@ const NOVLER = [
   ["montaj", /paylaşmadan bitdi|montaj/, () => `hələ getmədi: video hazırlanarkən iş yarımçıq qaldı — ${BIZIM_MESAJ}`],
   // Kadr qaydası — yalnız kadrın öz hökmü (kadr:, kadrda, sərt qapı); mətndəki söz sayılmır.
   ["qan", /(?:kadr|sərt qapı)[^]*(?:qan və ya meyit|(?<![\p{L}])qan(?![\p{L}])|qanlı|meyit|cəsəd|ölüm anı)/iu, () => "qan qaydasına görə getmədi: kadrda qan, meyit və ya ölüm anı görünür"],
-  ["azyasli", /(?:kadr|sərt qapı)[^]*(?:azyaşlı|uşaq)/iu, () => "azyaşlı qaydasına görə getmədi: kadrda azyaşlıya zorakılıq və ya təhlükəli vəziyyət görünür"],
+  ["azyasli", /(?:kadr|kadrda|sərt qapı)[:\s—-]{0,4}(?:kadrda\s+)?azyaşlı/iu, () => "azyaşlı qaydasına görə getmədi: kadrda azyaşlıya zorakılıq və ya təhlükəli vəziyyət görünür"],
   ["cilpaq", /(?:kadr|sərt qapı)[^]*çılpaq/iu, () => "çılpaqlıq qaydasına görə getmədi: kadrda çılpaqlıq görünür"],
   ["film", /(?:kadr|sərt qapı)[^]*(?:film|serial)/iu, () => "getmədi: kadr film və ya serialdandır, real hadisə deyil"],
   ["qayda", /xəbər azyaşlının ölümü|uşaqlara zorakılıq/iu, () => "getmədi: xəbər uşaqlara zorakılıq və ya azyaşlının ölümü haqqındadır (saytın qaydası)"],

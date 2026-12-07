@@ -144,7 +144,7 @@ function fakeNet({ sekil = { usaq: 0.05, cilpaq: 0.04 } } = {}) {
     calls.push({ u: String(u), init }); const s = String(u);
     if (s.includes("/v1beta/decisions") && String(init.body || "").includes('"type":"image"')) {
       if (!sekil) return { ok: false, status: 503, json: async () => ({ error: { message: "unavailable" } }) };
-      return res({ answers: { usaq: { noul: sekil.usaq }, cilpaq: { noul: sekil.cilpaq } } });
+      return res({ answers: { usaq: { noul: sekil.usaq }, cilpaq: { noul: sekil.cilpaq }, ...(typeof sekil.usaq_var === "number" ? { usaq_var: { noul: sekil.usaq_var } } : {}) } });
     }
     if (s.includes("/v1beta/decisions")) return res({ answers: { hadise: { noul: 0.95 }, deyil: { noul: 0.1 } } });
     if (s.includes("/posts?fields=id")) return res({ data: Array.from({ length: 60 }, (_, i) => ({ id: "p" + i })) });   // lentin 24 saatı: 60 post
@@ -317,7 +317,7 @@ test("son-dəqiqə: hard gate (coordinator 2026-12-01, Instagram removal): child
   }
   assert.match(require("../.github/scripts/video-qayda.cjs").qadaganMetn("Siyəzəndə kanala düşən 13 yaşlı məktəblinin meyiti tapıldı"), /azyaşlının ölümü/);
   // şəkil: uşaq / çılpaqlıq balı həddə çatır, Decision cavab vermir — kart getmir, günlük saya düşmür
-  for (const [sekil, re] of [[{ usaq: 0.74, cilpaq: 0.1 }, /keçmədi — şəkil qapısı: kadrda azyaşlıya zorakılıq.*bal 0\.74 ≥ 0\.45/], [{ usaq: 0.1, cilpaq: 0.5 }, /keçmədi — şəkil qapısı: kadrda çılpaqlıq.*bal 0\.50 ≥ 0\.45/],
+  for (const [sekil, re] of [[{ usaq: 0.94, usaq_var: 0.9, cilpaq: 0.1 }, /keçmədi — şəkil qapısı: kadrda azyaşlıya zorakılıq.*zərər 0\.94 \(tək kadr/], [{ usaq: 0.1, cilpaq: 0.5 }, /keçmədi — şəkil qapısı: kadrda çılpaqlıq.*bal 0\.50 ≥ 0\.45/],
     [null, /keçmədi — şəkil qapısı: Decision cavab vermədi — kart getmir/]]) {
     const x = await run(xeber("Lənkəranda iki avtomobil toqquşub"), fakeNet({ sekil }));
     assert.match(x.log, re); assert.ok(!paylasildi(x.calls), "heç bir şəbəkəyə getmir"); assert.equal(x.r.state.posts.length, 0); assert.equal(gun(x.r), 0);
