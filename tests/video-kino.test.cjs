@@ -601,7 +601,9 @@ test("kino: a child actor's role is not banned (same for «Qaraca qız» and «O
     const az = (j) => K.metnYaz(C, film, SEG, [Buffer.from("j")], { env: { GEMINI_API_KEY: "x" }, policy, log: () => {}, kat: KAT,
       gemini: cavab({ basliq: `"${film.ad}" filmində qız və kişi söhbət edir`, ...j }) });
     assert.equal((await az({ usaq: true })).yox, undefined, `${film.ad}: uşaq aktyorun üzü`);
-    assert.match((await az({ usaq_zorakiliq: true })).yox, /^kadr: kadrda azyaşlıya zorakılıq/, `${film.ad}: uşağa zorakılıq`);
+    // #746 (sahib, 2026-12-07): uşağa zorakılıq yalnız uşaq kadrda aydın görünəndə (usaq_var) qadağadır — uşaqsız «zorakılıq» absurd rəddir.
+    assert.match((await az({ usaq_zorakiliq: true, usaq_var: true })).yox, /^kadr: kadrda azyaşlıya zorakılıq/, `${film.ad}: uşağa zorakılıq`);
+    assert.equal((await az({ usaq_zorakiliq: true, usaq_var: false })).yox, undefined, `${film.ad}: kadrda uşaq yoxdur — rədd yoxdur`);
     assert.match((await az({ usaq_zorakiliq: undefined })).gec, /kadr sahələri yoxdur/, "zorakılıq sahəsi yoxdursa — bağlı qapı");
   }
   assert.match(K.promptOf(C, ULDUZ, SEG, 3), /Uşaq aktyorun\s+filmdəki rolu real hadisə deyil — "usaq" sahəsini false yaz; "usaq_zorakiliq" isə filmdə də yoxlanır/);
