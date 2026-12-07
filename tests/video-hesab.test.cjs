@@ -307,7 +307,7 @@ test("hesab: quota — the frame check rides in the text request (one Gemini cal
   const p = bodies[0].contents[0].parts;
   assert.equal(p.length, 5, "tapşırıq + 2 × (etiket, şəkil)");
   assert.deepEqual([p[1].text, p[2].inline_data.mime_type, p[2].inline_data.data], ["Kadr 1:", "image/jpeg", Buffer.from("k1").toString("base64")]);
-  assert.match(p[0].text, /videonun 2 kadrı da var[\s\S]*"qan": true — yalnız kadrda ölüm anı[\s\S]*"etiket": \["\.\.\.", "\.\.\.", "\.\.\."\], "qan": false, "cilpaq": false, "usaq": false, "usaq_zorakiliq": false, "yayim": false, "uygunsuz": false, "sebeb": "", "iddia_gorunur": true, "basliq_kadr": "", "qisa_kadr": "", "diktor_zidd": false\}/);
+  assert.match(p[0].text, /videonun 2 kadrı da var[\s\S]*"qan": true — yalnız kadrda ölüm anı[\s\S]*"etiket": \["\.\.\.", "\.\.\.", "\.\.\."\], "qan": false, "cilpaq": false, "usaq": false, "usaq_var": false, "usaq_zorakiliq": false, "yayim": false, "uygunsuz": false, "sebeb": "", "iddia_gorunur": true, "basliq_kadr": "", "qisa_kadr": "", "diktor_zidd": false\}/);
   // Mətn və kadr yoxlaması bir sorğudadır; ayrıca kadr sorğusu yoxdur (sonrakı sorğu varsa — dil qapısının mətn düzəlişidir, şəkilsiz).
   assert.equal(bodies.filter(b => b.contents[0].parts.length > 1).length, 1, "kadrlı bir sorğu");
   assert.ok(bodies.slice(1).every(b => /Azərbaycan dili redaktorusan/.test(b.contents[0].parts[0].text)), "qalanı yalnız dil düzəlişidir");

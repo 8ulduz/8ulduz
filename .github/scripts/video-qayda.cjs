@@ -54,8 +54,11 @@ const KADR_SETIRLER = `- "qan": true — yalnız kadrda ölüm anı, qan, meyit 
 - "cilpaq": true — kadrda çılpaqlıq (tam və ya qismən: cinsiyyət orqanı, açıq qadın döşü, açıq oturaq), alt paltarında və ya çimərlik
   paltarında insan, açıq-saçıq geyim, cinsi xarakterli poza və ya hərəkət, cinsi səhnə və ya intim səhnə görünürsə (Instagram-ın «nudity and sexual
   activity» qaydası). Uşaqla bağlı hər hansı çılpaqlıq — həmişə true.
-- "usaq_zorakiliq": true — kadrda 18 yaşından kiçik uşağa zorakılıq (vurma, itələmə, bağlama, sürükləmə), istismar və ya uşağın
-  alçaldıcı/təhlükəli vəziyyəti görünürsə — üzü bulanıq, uzaqdan və ya kamera görüntüsü olsa da.
+- "usaq_var": true — kadrda uşaq (aydın görünən, təxminən 16 yaşından kiçik) VAR. Böyüklər, böyük kimi görünən yeniyetmələr, çox
+  kiçik/bulanıq görünən və yaşı bilinməyən insanlar — false.
+- "usaq_zorakiliq": true — YALNIZ kadrda uşaq aydın görünürsə ("usaq_var": true) VƏ ona aydın zorakılıq (vurma, döymə, bağlama,
+  sürükləmə), cinsi istismar və ya alçaldılma görünürsə. Böyük adamın təhlükəli hərəkəti, qəza, kaskadyorluq, uşaqsız təhlükə, sağ-salamat,
+  oynayan, kömək edilən və ya xilas edilən uşaq — false.
 - "usaq": true — yalnız 18 yaşından kiçik uşağın üzü aydın görünürsə və o, mətnə görə hadisənin zərərçəkəni (cinayət, zorakılıq,
   təcavüz, ağır xəsarət) və ya şübhəlisidir. Kütlədə, uzaqdan, bulanıq görünən, xilas edilən və ya sağ-salamat tapılan uşaq sayılmır.
 - "yayim": true — kadr bədii filmin, serialın, teletamaşanın, musiqi klipinin, treylerin və ya animasiya filminin parçasıdırsa (aktyor
@@ -63,14 +66,15 @@ const KADR_SETIRLER = `- "qan": true — yalnız kadrda ölüm anı, qan, meyit 
   ya kamera görüntüsü, xəbər çəkilişi, müsahibə, xəbər studiyası, idman yarışının yayımı, canlı tədbir sayılmır.
   Rəsmi oyun yayımının kadrı real kadrdır — "yayim": false: liqanın, klubun və ya yarışın oyun görüntüsü, qol toplusu, qolun təkrarı,
   şərhçinin səsi, ekrandakı hesab, oyunçunun ad lövhəsi və liqanın qrafikası. Film, serial, klip və treyler kadrı isə "yayim": true qalır.
-- "qan", "usaq", "yayim": əmin deyilsənsə false yaz. "cilpaq" və "usaq_zorakiliq": şübhədə true yaz (sərt qapı).`;
-const KADR_JSON = `"qan": false, "cilpaq": false, "usaq": false, "usaq_zorakiliq": false, "yayim": false`;
+- "qan", "usaq", "usaq_var", "usaq_zorakiliq", "yayim": əmin deyilsənsə false yaz. "cilpaq": şübhədə true yaz (sərt qapı).`;
+const KADR_JSON = `"qan": false, "cilpaq": false, "usaq": false, "usaq_var": false, "usaq_zorakiliq": false, "yayim": false`;
 // Gemini-nin cavabı → səbəb və ya "" (keçdi).
 function kadrHokmu(j) {
   if (j?.qan === true) return "kadrda ölüm anı, qan və ya meyit görünür";
   if (j?.cilpaq === true) return "kadrda çılpaqlıq və ya cinsi səhnə görünür (Media haqqında Qanun 14.1.13)";
   // Sərt qapı (koordinator, 2026-12-01; Instagram postumuzu sildi, iş 46454436500 — İzmir, uşaqlara zorakılıq): üz görünməsə də.
-  if (j?.usaq_zorakiliq === true) return "kadrda azyaşlıya zorakılıq, istismar və ya alçaldıcı/təhlükəli vəziyyət görünür";
+  // Sahib, 2026-12-07: uşaq yoxdursa azyaşlı qaydası işləmir — «usaq_zorakiliq» yalnız «usaq_var»: true ilə birlikdə rədd edir.
+  if (j?.usaq_zorakiliq === true && j?.usaq_var === true) return "kadrda azyaşlıya zorakılıq, istismar və ya alçaldıcı vəziyyət görünür";
   if (j?.usaq === true) return "kadrda azyaşlı zərərçəkənin və ya şübhəlinin üzü görünür (Media haqqında Qanun 15.1.5)";
   // Sahib: film və klip kadrı götürülmür (müəllif hüququ: YouTube Content ID, Meta Rights Manager). 2026-11-30 22:24 (Bakı) «Bəlalı sevgi
   // filmi» (Kulis.az Telegram, iş 46482747508; kadr-3 köhnə film kadrı) Facebook və Instagram-a getdi — mətndə söz olmasa da kadr tutulsun.
