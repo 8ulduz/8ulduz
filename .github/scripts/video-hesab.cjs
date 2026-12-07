@@ -435,7 +435,7 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
       basliqYoxla: () => "hesab videosunun başlığı bu yoxlamada dəyişmir" });
     if (mn.gec) return { gec: mn.gec };
     if (mn.yox) return { yox: mn.yox };
-    tercume = { dil: c.yaziDil || "", seqmentler: mn.seqmentler, ehate: mn.ehate };
+    tercume = { dil: c.yaziDil || "", seqmentler: mn.seqmentler, ehate: mn.ehate, ...VY.diktorsuzEk(mn) };
   }
   const etiket = VS.hashtags(j.etiket), qisa = await VS.qisaSigan(j.qisa, menbe, env, { title, text, log }, f);
   return { title, text, movzu, maraq, ...(tercume ? { tercume } : {}), ...(mSebeb ? { maraqSebeb: mSebeb } : {}), ...(etiket.length ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}), ...(kadr ? { kadr } : {}) };
@@ -476,6 +476,8 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     const err = await (deps.indir || M.indir)(c.video, yer, f, tg ? "https://t.me/" : "https://www.instagram.com/").catch(e => String(e?.message || e).slice(0, 120));
     if (err) { fs.rmSync(yer, { force: true }); redd(state, c.id, t); log(`hesab videosu: fayl alınmadı (${err}) — ${c.link}`); continue; }
     const p = (deps.olc || olc)(yer);
+    // 3 dəqiqə qaydası (M.uzunKlip; 2026-12-07): sonluqla 180 s-ə bütöv sığmayan klip (176 s-dən uzun) Gemini-dən əvvəl ötürülür.
+    if (p && M.uzunKlip(p.dur)) { at(c, M.uzunKlip(p.dur)); continue; }
     if (p && (p.dur < MIN_S || p.dur > MAX_S)) { at(c, `video ${Math.round(p.dur)} s (${MIN_S}–${MAX_S} s olmalıdır)`); continue; }
     if (p && p.dur < M.REAL_MIN_S) { at(c, M.qisaKlip(p.dur, M.REAL_MIN_S)); continue; }   // sahib, 2026-12-06: real klip ≥ 20 s
     // Mətn videonun özündən: danışığın yazısı (video-yazi.cjs). Danışıq yoxdursa mənbə paylaşımın izahıdır və o, şərhə yetməlidir.

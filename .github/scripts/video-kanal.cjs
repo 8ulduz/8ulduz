@@ -458,7 +458,7 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
       basliqYoxla: () => "kanal videosunun başlığı bu yoxlamada dəyişmir" });
     if (mn.gec) return { gec: mn.gec };
     if (mn.yox) return { yox: mn.yox };
-    tercume = { dil: c.yaziDil || "", seqmentler: mn.seqmentler, ehate: mn.ehate };
+    tercume = { dil: c.yaziDil || "", seqmentler: mn.seqmentler, ehate: mn.ehate, ...VY.diktorsuzEk(mn) };
   }
   return { title, text, ...(tercume ? { tercume } : {}), ...(etiket.length && !policy({ ...a, summary: etiket.join(" ") }) ? { etiket } : {}), ...(qisa && !policy({ ...a, title: qisa }) ? { qisa } : {}) };
 }

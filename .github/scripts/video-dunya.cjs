@@ -350,7 +350,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
         basliqYoxla: () => "dünya videosunun başlığı bu yoxlamada dəyişmir" });
       if (mn.gec) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); log(`dünya videosu: tərcümənin mənası indi yoxlanmadı (${mn.gec}) — növbəti dövrədə`); return null; }
       if (mn.yox) return at(mn.yox);
-      tercume = { dil: y.dil, seqmentler: mn.seqmentler, ehate: mn.ehate };
+      tercume = { dil: y.dil, seqmentler: mn.seqmentler, ehate: mn.ehate, ...VY.diktorsuzEk(mn) };
     }
   }
   // Kadr yoxlaması seçimin içində (media qaydası, sahib, 2026-11-27; video-menbe.cjs kadrYoxla): qan, meyit, çılpaqlıq, azyaşlı
@@ -824,7 +824,7 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
     if (mn.title && mn.title !== d.title) d = { ...d, title: mn.title };
     const sonIst = istiqametYox(d.title, esli);
     if (sonIst) return { yox: `başlıq: ${sonIst}`, esli };
-    tercume = { dil: yaziDil || "", seqmentler: mn.seqmentler, ehate: mn.ehate };
+    tercume = { dil: yaziDil || "", seqmentler: mn.seqmentler, ehate: mn.ehate, ...VY.diktorsuzEk(mn) };
   }
   // Başlıq həmişə qaytarılır: xHazirla-nın ehtiyatı (xBasliq(c.c)) uzun izahı kəsərdi.
   // Qısa başlıq (sahib, 2026-12-06: «şriftləri 2 dəfə böyüt»): X videosunda ekrandakı iri başlıq üçün (dünya videosu kimi).
@@ -1027,11 +1027,17 @@ function sahibUzunlar(state, { items = sahibOxu(), maxS = 176 } = {}) {
 // sayılmır, SAHIB_ARA_DEQ sonra yenidən — 01.12 axşamı Gemini-nin günlük limiti bitmişdi, kvota Bakı vaxtı ~12:00-da yenilənir); yoxsa n
 // artır. Qaytarır: son cəhd idimi.
 const SAHIB_GEC = /Gemini|GEMINI|kvota|limit|fayl alınmadı|indi yoxlanmır|bu dövrənin|TimeoutError|ENOTFOUND|ECONNRESET/;
-function sahibRedd(state, id, sebeb, now, { tr = false, gec = SAHIB_GEC.test(String(sebeb || "")) } = {}) {
+// Sərt qapının rəddi (sahib, 2026-12-07: «video hazırlanmır … 2 saatdır» — sahibin X linki 2129610709592142131, @bpthaber: Decision-un
+// azyaşlı sualı 0,52 ≥ 0,45, iş 47807311256): qapının hökmü kadrın özündəndir, bir saat sonra da eynidir — 3 × 60 dəqiqə gözləmək əvəzinə
+// element ilk rədddə bağlanır (n = SAHIB_CEHD), səbəb sahibin botuna dərhal yazılır (sosial-video.cjs sahibXeta → sahib-bot.cjs getmedi).
+// Qapı dəyişmir, yumşalmır. Keçici xəta (Gemini/Decision cavab vermir, şəbəkə — SAHIB_GEC) əvvəlki kimi cəhd sayılmır, sonra yenidən.
+const SAHIB_QATI = /sərt qapı|kadrda (?:azyaşlı|çılpaqlıq|ölüm anı|film, serial)|kadr film, serial|qan qadağası|qan və ya meyit|xəbər azyaşlının ölümü|uşaqlara zorakılıq|(Decision)/;
+const sahibQati = sebeb => !SAHIB_GEC.test(String(sebeb || "")) && !/yoxlanmadı|cavab verm(?:ir|ədi)/.test(String(sebeb || "")) && SAHIB_QATI.test(String(sebeb || ""));
+function sahibRedd(state, id, sebeb, now, { tr = false, gec = SAHIB_GEC.test(String(sebeb || "")), qati = sahibQati(sebeb) } = {}) {
   const sq = (state.sq ||= {}), e = sahibGiris(state, id), t = Math.floor(now / 1000);
   if (tr) { sq[id] = { ...e, tr: bakuGun(now), t }; return false; }
   if (gec) { sq[id] = { ...e, gec: String(sebeb || "").slice(0, 240), t }; return false; }
-  sq[id] = { ...e, n: (Number(e.n) || 0) + 1, t, sebeb: String(sebeb || "").slice(0, 240) };
+  sq[id] = { ...e, n: qati ? SAHIB_CEHD : (Number(e.n) || 0) + 1, t, sebeb: String(sebeb || "").slice(0, 240), ...(qati ? { qati: 1 } : {}) };
   return sq[id].n >= SAHIB_CEHD;
 }
 // Növbənin elementi → data/reels.json elementi (xNamizedler onu oxuyur).
@@ -1172,4 +1178,4 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
 }
 
 module.exports = { istiqametYox, adSayRedd, ADLAR_MAX, sahibUzunlar, xQisaBasliq, basliqYoxOf, X_QISA_HEDEF, X_QISA_PROMPT, FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
-  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, SAHIB, SAHIB_CEHD, SAHIB_ARA_DEQ, SAHIB_GEC, SAHIB_GEDIR_DEQ, sahibOxu, sahibGiris, sahibNovbe, sahibRedd, sahibReels, paritet, oxunussuz, kadrCumleYoxla, elaveYer, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS, xIlkCumle, xKesilir, X_BASLIQ_MAX, xSayPromptOf, X_SAY_PROMPT };
+  MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, SAHIB, SAHIB_CEHD, SAHIB_ARA_DEQ, SAHIB_GEC, SAHIB_QATI, sahibQati, SAHIB_GEDIR_DEQ, sahibOxu, sahibGiris, sahibNovbe, sahibRedd, sahibReels, paritet, oxunussuz, kadrCumleYoxla, elaveYer, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS, xIlkCumle, xKesilir, X_BASLIQ_MAX, xSayPromptOf, X_SAY_PROMPT };

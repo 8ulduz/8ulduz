@@ -396,13 +396,69 @@ async function tercumeMena(tr, segs, { title = "", lugat = [], kod = "", env = p
   if (r.gec || r.yox) return r;
   if (r.pis.size || r.bp) {
     yaz(r, "ikinci yoxlama");
-    const [i, s] = [...r.pis][0] || [];
-    return { yox: `tərcümə ikinci dəfə də yoxlamadan keçmədi — ${i != null ? `[${i + 1}] «${cur[i].az}»: ${s}` : `başlıq «${bas}»: ${r.bp}`}` };
+    // Üçüncü cəhd (sahib, 2026-12-07: «video hazırlanmır» — sahibin X linki 2129566527934370005, @Rainmaker1973, iş 47807311256: 37 sətirdən
+    // [4], [17], [28] ikinci yoxlamada da keçmədi, bütün video düşdü). Redaktorun ikinci rədd səbəbi tərcüməçiyə qaytarılır, yalnız həmin
+    // sətirlər (və başlıq) bir dəfə də yenidən tərcümə olunur, bütün yoxlamalar (deterministik, məna) yenidən. Yenə keçməyən sətir
+    // DİKTORSUZ qalır: səhv tərcümə getmir, o hissədə orijinal səs eşidilir (video-xeber.cjs dublaj yalnız qalan sətirləri oxuyur) — video
+    // bütöv düşmür. Qapı yumşalmır: başlıq yenə keçməsə və ya diktorsuz hissədən sonra əhatə DIKTORSUZ.ehate-dən azdırsa video getmir.
+    const r3 = await ucuncu(r);
+    if (r3) return r3;
   }
   log(`tərcümə: ${yeni.size} sətir yenidən tərcümə olundu, ikinci yoxlama keçdi`);
   return { seqmentler: cix(), ehate, title: bas, duzelis: yeni.size, ...(dinlenen.size ? { dinlenen: dinlenen.size } : {}) };
+  // rr: ikinci yoxlamanın nəticəsi. Qaytarır son nəticəni ({ seqmentler, … } | { yox } | { gec }).
+  async function ucuncu(rr) {
+    const j3 = await sor(yenidenPromptOf(cur, rr, bas, lugat, kod, paylasim));
+    if (j3 === null) return { gec: "səhv sətirlərin üçüncü tərcüməsi alınmadı (Gemini cavab vermir)" };
+    const y3 = new Map();
+    for (const x of Array.isArray(j3?.setirler) ? j3.setirler : []) { const n = Number(x?.n); if (rr.pis.has(n - 1)) y3.set(n - 1, temiz(x?.az)); }
+    let bas3 = bas;
+    if (rr.bp) {
+      const b3 = temiz(j3?.basliq).replace(/[.…]+$/, ""), why = !b3 ? "yeni başlıq yazılmadı" : basliqYoxla(b3);
+      log(`tərcümə (üçüncü): başlıq «${bas}» → «${b3}»${why ? ` — keçmədi: ${why}` : ""}`);
+      if (why) return { yox: `tərcümə ikinci dəfə də yoxlamadan keçmədi — başlıq «${bas}»: ${rr.bp}; üçüncü başlıq keçmədi: ${why}` };
+      bas3 = b3;
+    }
+    const evvel = cur.slice(), cur3 = cur.map((s, i) => (rr.pis.has(i) ? { ...s, az: y3.get(i) ?? "" } : s));
+    for (const i of rr.pis.keys()) log(`tərcümə (üçüncü): [${i + 1}] «${evvel[i].az}» → «${cur3[i].az}»`);
+    // Deterministik yoxlamalar: boş və ya keçməyən üçüncü tərcümə — həmin sətirlər diktorsuz (əvvəlki, rədd olunmuş mətn getmir).
+    const arr3 = segs.map(h => (cur3.find(s => s.b === r2(h.b)) || {}).az || "");
+    const segs3 = dinlenen.size ? segs.map(h => (dinlenen.has(r2(h.b)) ? { ...h, m: dinlenen.get(r2(h.b)) } : h)) : segs;
+    const kilid3 = new Set(cur3.filter((_, i) => !rr.pis.has(i)).map(s => s.b));
+    const t3 = typeof yoxla === "function" ? await yoxla(arr3, segs3, { kilid: kilid3 }) : await tercumeYoxla(arr3, segs3, { kilid: kilid3 });
+    let pis3;
+    if (t3.yox) {
+      log(`tərcümə (üçüncü keçid): düşdü — ${t3.yox}; ${rr.pis.size} sətir diktorsuz qalır`);
+      cur = evvel; bas = bas3; pis3 = new Map([...rr.pis].map(([i, s]) => [i, `${s}; üçüncü tərcümə: ${t3.yox}`]));
+    } else {
+      cur = t3.seqmentler.map(s => ({ ...s, m: orij(s.b) })); bas = bas3;
+      const r4 = await bax();
+      if (r4.gec || r4.yox) return r4;
+      if (r4.bp) { yaz(r4, "üçüncü yoxlama"); return { yox: `tərcümə üçüncü dəfə də yoxlamadan keçmədi — başlıq «${bas}»: ${r4.bp}` }; }
+      if (r4.pis.size) yaz(r4, "üçüncü yoxlama");
+      pis3 = r4.pis;
+    }
+    // Diktorsuz sətirlər: əhatə hesabı — tercumeYoxla kimi bütün hissələrin müddəti ilə.
+    const cem = segs.reduce((t, h) => t + Math.max(0, h.s - h.b), 0) || 1;
+    const dz = [...pis3.keys()].sort((a, b) => a - b).map(i => ({ b: cur[i].b, s: cur[i].s, sebeb: String(pis3.get(i) || "").slice(0, 200) }));
+    const dzS = dz.reduce((t, x) => t + Math.max(0, x.s - x.b), 0), qalan = cur.filter((_, i) => !pis3.has(i));
+    const ehate3 = r2(Math.max(0, (Number(t3.ehate) || ehate) - dzS / cem)), pay = r2(dzS / cem);
+    if (!qalan.length || ehate3 < DIKTORSUZ.ehate) {
+      const [i, s] = [...pis3][0] || [];
+      return { yox: `tərcümə ikinci dəfə də yoxlamadan keçmədi — ${i != null ? `[${i + 1}] «${cur[i].az}»: ${s}; ` : ""}üçüncü cəhddən sonra ${dz.length} sətir diktorsuz qalardı, tərcümə danışığın ${Math.round(ehate3 * 100)}%-ni əhatə edərdi (ən az ${Math.round(DIKTORSUZ.ehate * 100)}%)` };
+    }
+    if (dz.length) log(`tərcümə: ${dz.length} sətir üçüncü dəfə də keçmədi — diktorsuz qalır (orijinal səs): ${[...pis3.keys()].map(i => `[${i + 1}] ${cur[i].b.toFixed(1)}–${cur[i].s.toFixed(1)} s`).join(", ")}; əhatə ${Math.round(ehate3 * 100)}% + diktorsuz ${Math.round(pay * 100)}%`);
+    else log(`tərcümə: səhv sətirlər üçüncü dəfə yenidən tərcümə olundu, üçüncü yoxlama keçdi`);
+    return { seqmentler: qalan.map(({ m, ...s }) => s), ehate: ehate3, title: bas, duzelis: yeni.size + y3.size, ...(dinlenen.size ? { dinlenen: dinlenen.size } : {}),
+      ...(dz.length ? { diktorsuz: dz, diktorsuz_pay: pay } : {}) };
+  }
 }
+// Diktorsuz qalan sətirlər (tercumeMena üçüncü cəhd): tərcümə yenə də danışığın ən azı DIKTORSUZ.ehate-ni əhatə etməlidir; tərcümə + diktorsuz
+// hissə birlikdə montajın TERCUME_EHATE (90%) həddindən keçməlidir (video-xeber.cjs prepare).
+const DIKTORSUZ = { ehate: 0.75 };
+// tercumeMena-nın nəticəsindən xeber.json «tercume»-nin əlavə sahələri (diktorsuz sətirlər) — bütün yollar eyni yazır.
+const diktorsuzEk = mn => (Array.isArray(mn?.diktorsuz) && mn.diktorsuz.length ? { diktorsuz: mn.diktorsuz.map(x => ({ b: x.b, s: x.s })), diktorsuz_pay: Number(mn.diktorsuz_pay) || 0 } : {});
 
 module.exports = { DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; yaziKes.clear(); }, YAZI_KES, yaziAcar, kesYaz,
   IKINCI_REY, ikinciLazim, TERCUME, xariciDanisiq, seqmentler, tercumeQayda, tercumeBlok, tercumeJson, tercumeYoxla,
-  adLugeti, adYoxla, tercumeMena, kontekstYad, TERROR, DINLE, dinleOf, sozNormal, kenarKes, MENA_PROMPT, YENIDEN_PROMPT, menaPromptOf };
+  adLugeti, adYoxla, tercumeMena, DIKTORSUZ, diktorsuzEk, kontekstYad, TERROR, DINLE, dinleOf, sozNormal, kenarKes, MENA_PROMPT, YENIDEN_PROMPT, menaPromptOf };

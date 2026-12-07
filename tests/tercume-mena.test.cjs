@@ -90,12 +90,22 @@ test("translation meaning: the 7 Rachel lines and the verbless title are sent to
   assert.ok(logs.some(s => s === "tərcümə: 7 sətir yenidən tərcümə olundu, ikinci yoxlama keçdi"));
 });
 
-test("translation meaning: a line still wrong after the retranslation stops the video (the gate is not softened); no answer → later, an incomplete answer → no video", async () => {
+test("translation meaning: a line still wrong after the second check gets a third translation with the editor's reason; still wrong → it stays without the dubbing voice (the wrong text never goes out); no answer → later, an incomplete answer → no video", async () => {
+  // Sahib, 2026-12-07 (iş 47807311256, @Rainmaker1973): əvvəl bütün video düşürdü; indi üçüncü cəhd, yenə keçməyən sətir diktorsuz.
   let m = model({ ikinciDeSehv: true }), logs = [];
   let r = await VY.tercumeMena(TR, SEGS, { title: BASLIQ, lugat: LUGAT, kod: "en", env: ENV, gemini: m.gemini, log: s => logs.push(s) });
-  assert.match(r.yox, /^tərcümə ikinci dəfə də yoxlamadan keçmədi — \[\d+\] «Bəli, əzizim, var\.»/);
+  assert.ok(r.seqmentler, JSON.stringify(r) + " | " + logs.join(" | "));
   assert.ok(logs.some(s => s.startsWith("tərcümə (ikinci yoxlama): ")), logs.join(" | "));
-  assert.equal(m.sorgu.length, 3, "üçüncü cəhd yoxdur");
+  assert.equal(m.sorgu.length, 5, "redaktor + tərcüməçi + redaktor + tərcüməçi (üçüncü) + redaktor");
+  assert.match(m.sorgu[3], /tərcüməçisisən/);
+  assert.equal((m.sorgu[3].match(/^\[\d+\] — /gm) || []).length, 1, "üçüncü tərcüməyə yalnız ikinci yoxlamadan keçməyən sətir gedir");
+  assert.ok(!r.seqmentler.some(x => /Bəli, əzizim/.test(x.az)), "rədd olunmuş tərcümə getmir");
+  assert.equal(r.seqmentler.length, SETIR.length - 1);
+  assert.deepEqual(r.diktorsuz.map(x => [x.b, x.s]), [[58.32, 60.72]]);
+  assert.ok(r.diktorsuz_pay > 0 && r.ehate >= VY.DIKTORSUZ.ehate && Math.abs(r.ehate + r.diktorsuz_pay - 1) < 0.02, JSON.stringify(r));
+  assert.ok(logs.some(s => /sətir üçüncü dəfə də keçmədi — diktorsuz qalır \(orijinal səs\): \[\d+\] 58\.3–60\.7 s/.test(s)), logs.join(" | "));
+  assert.deepEqual(VY.diktorsuzEk(r), { diktorsuz: [{ b: 58.32, s: 60.72 }], diktorsuz_pay: r.diktorsuz_pay });
+  assert.deepEqual(VY.diktorsuzEk({ seqmentler: [] }), {});
   m = model({ cavabsiz: true });
   assert.match((await VY.tercumeMena(TR, SEGS, { title: BASLIQ, env: ENV, gemini: m.gemini })).gec, /Gemini cavab vermir/);
   m = model({ natamam: true });
