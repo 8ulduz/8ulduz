@@ -162,22 +162,43 @@ async function gjson(url, f) {
   const r = await f(url, { signal: AbortSignal.timeout(20000) }).catch(() => null);
   return r?.json ? r.json().catch(() => ({})) : {};
 }
-// Bizim Instagram hesabının nömrəsi: IG_USER_ID, yoxsa Facebook səhifəsinin instagram_business_account-u.
+// Bizim Instagram hesabının nömrəsi: IG_USER_ID, yoxsa Facebook səhifəsinin instagram_business_account-u. Tapılan nömrə prosesdə yadda
+// qalır (IG_HESAB): isti iş bir prosesdə ~45 s-dən bir seçir, IG_USER_ID (Variables) qoyulmayıb — hər dövrədə bu sorğu Meta-nın saatlıq
+// tətbiq həddinə (#4) saatda ~80 sorğu əlavə edirdi (2026-12-07, iş 47833963728: «Application request limit reached»).
+const IG_HESAB = new Map();
 async function igHesab(env, f) {
   if (/^\d{5,25}$/.test(String(env.IG_USER_ID || ""))) return env.IG_USER_ID;
   if (!env.FB_PAGE_ID) return "";
+  if (IG_HESAB.has(env.FB_PAGE_ID)) return IG_HESAB.get(env.FB_PAGE_ID);
   const j = await gjson(`${graph(env)}${encodeURIComponent(env.FB_PAGE_ID)}?${new URLSearchParams({ fields: "instagram_business_account", access_token: env.FB_PAGE_TOKEN })}`, f);
-  return String(j?.instagram_business_account?.id || "");
+  const id = String(j?.instagram_business_account?.id || "");
+  if (id) IG_HESAB.set(env.FB_PAGE_ID, id);
+  return id;
+}
+// Meta tətbiqinin saatlıq həddi paylaşımla ortaqdır (eyni FB_PAGE_TOKEN, eyni tətbiq): #4-də Instagram/Facebook-a dərc də dayanır
+// (sosial-video.cjs GERI_KOD — tezliyin sığortası; video-hesab.cjs YUK_HEDD). Oxuma paylaşımı qorumalıdır: x-app-usage (faizlə) YUK_HEDD-ə
+// çatanda və ya həddin cavabı (#4, #17, #32, #613) gələndə Business Discovery YUK_DEQ dəqiqə oxunmur — kanal və hesab videosu eyni state.hu-nu
+// oxuyur. Əvvəl kanal yolu həddə yalnız həmin dövrədə dayanırdı, ~45 s sonra yenə soruşurdu (7.12, 13:54–14:02: 9 dövrədə 6 dəfə #4).
+const YUK_HEDD = 60, YUK_DEQ = 20;
+function yukOf(h) {
+  try { const j = JSON.parse(String(h || "")); return Math.max(0, ...["call_count", "total_cputime", "total_time"].map(k => Number(j?.[k]) || 0)); } catch { return 0; }
+}
+// Instagram hesabları indi oxunmursa səbəb (state.hu: { t, p } — son ölçü; p 100 — həddin cavabı), yoxsa "".
+function metaYuk(state, now) {
+  const hu = state?.hu, sec = now / 1000;
+  if (!hu || !(Number(hu.p) >= YUK_HEDD) || sec - Number(hu.t) >= YUK_DEQ * 60) return "";
+  return `Meta istifadəsi ${Number(hu.p) >= 100 ? "həddə çatıb" : `${hu.p}%`} (hədd ${YUK_HEDD}%) — Instagram hesabları ${Math.ceil(YUK_DEQ - (sec - Number(hu.t)) / 60)} dəq oxunmur, paylaşım qorunur`;
 }
 // Hesabın son 12 mediası: { media } və ya { error, limit } (limit: sorğu həddi — bu dövrədə Instagram-a bir də sorğu yoxdur).
 async function igMedia(hesab, { ig, env, fetch: f }) {
   const fields = `business_discovery.username(${hesab}){username,followers_count,media.limit(12){${IG_SAHE}}}`;
-  const j = await gjson(`${graph(env)}${encodeURIComponent(ig)}?${new URLSearchParams({ fields, access_token: env.FB_PAGE_TOKEN })}`, f);
+  const r = await f(`${graph(env)}${encodeURIComponent(ig)}?${new URLSearchParams({ fields, access_token: env.FB_PAGE_TOKEN })}`, { signal: AbortSignal.timeout(20000) }).catch(() => null);
+  const j = r?.json ? await r.json().catch(() => ({})) : {}, yuk = yukOf(r?.headers?.get?.("x-app-usage"));
   if (j?.error || !j?.business_discovery) {
     const code = Number(j?.error?.code);
-    return { error: gizle(`${j?.error?.message || "cavab yoxdur"}${code ? ` (#${code})` : ""}`, env).slice(0, 200), limit: [4, 17, 32, 613].includes(code) };
+    return { error: gizle(`${j?.error?.message || "cavab yoxdur"}${code ? ` (#${code})` : ""}`, env).slice(0, 200), limit: [4, 17, 32, 613].includes(code), yuk };
   }
-  return { media: Array.isArray(j.business_discovery.media?.data) ? j.business_discovery.media.data : [] };
+  return { media: Array.isArray(j.business_discovery.media?.data) ? j.business_discovery.media.data : [], yuk };
 }
 
 // --- Paylaşımın mətni, müəllifi, krediti ----------------------------------------------------------------------------------------
@@ -328,16 +349,23 @@ async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, 
     }
   } else {
     if (!env.FB_PAGE_TOKEN) { log("kanal videosu: Instagram — FB_PAGE_TOKEN yoxdur, ötürülür"); return out; }
+    const sabit = list.instagram.filter(m => m.fayl === true), qalan = novbe(list.instagram.filter(m => m.fayl !== true), state, "ig").slice(0, IG_SINAQ);
+    const oxunacaq = [...sabit, ...qalan].filter(m => !tez("ig", m.hesab, o.instagram.oxuS));
+    if (!oxunacaq.length) return out;   // hamısı INSTAGRAM_OXU_S-dən tez oxunub — Meta-ya sorğu (hesabın nömrəsi də) yoxdur
+    const yuk = metaYuk(state, now);
+    if (yuk) { log(`kanal videosu: ${yuk}`); return out; }
     const ig = await (deps.igHesab || igHesab)(env, f);
     if (!ig) { log("kanal videosu: Instagram — bizim hesabın nömrəsi (IG_USER_ID) tapılmadı, ötürülür"); return out; }
-    const sabit = list.instagram.filter(m => m.fayl === true), qalan = novbe(list.instagram.filter(m => m.fayl !== true), state, "ig").slice(0, IG_SINAQ);
-    for (const m of [...sabit, ...qalan].filter(m => !tez("ig", m.hesab, o.instagram.oxuS))) {
-      const r = await igMedia(m.hesab, { ig, env, fetch: f });
+    for (const m of oxunacaq) {
+      const r = await (deps.igMedia || igMedia)(m.hesab, { ig, env, fetch: f });
       (state.km ||= {})[`ig:${m.hesab}`] = sec;
-      if (r.error) { log(`kanal videosu: Instagram @${m.hesab} oxunmadı — ${r.error}`); if (r.limit) break; continue; }
+      if (r.yuk > 0) state.hu = { t: sec, p: r.yuk };
+      if (r.error && r.limit) { state.hu = { t: sec, p: 100 }; log(`kanal videosu: Instagram @${m.hesab} oxunmadı — ${r.error}; Meta həddi — Instagram hesabları ${YUK_DEQ} dəq oxunmur, paylaşım qorunur`); break; }
+      if (r.error) { log(`kanal videosu: Instagram @${m.hesab} oxunmadı — ${r.error}`); continue; }
       const reels = r.media.filter(x => x?.media_product_type === "REELS" || x?.media_type === "VIDEO");
       log(`kanal videosu: Instagram @${m.hesab} — ${reels.length} video, ${reels.filter(x => x.media_url).length}-i faylla`);
       for (const x of reels) al(igNamized(x, m));
+      if (r.yuk >= YUK_HEDD) { log(`kanal videosu: ${metaYuk(state, now)}`); break; }
     }
   }
   if (say.yox) log(`kanal videosu: ${AD[p]} — ${say.yox} video süzgəcdən keçmədi`);
@@ -627,5 +655,5 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
 }
 
 module.exports = { oxu, FAYL, AD, ACAR, TG_SAY, IG_SINAQ, CEHD, METN_MIN, HED, qayda, norm, kokler, muxalifet, muxalifetMetn, kecerli, menbeler, TG_FAYL, sayi, muddet,
-  tgMetn, tgPostlar, tgKanal, bizimdir, igHesab, igMedia, gizle, metnTemiz, muellifOf, kredit, options, dueBir, sira, due, novbe, suz, bal, tgNamized, igNamized,
+  tgMetn, tgPostlar, tgKanal, bizimdir, igHesab, IG_HESAB, igMedia, yukOf, metaYuk, YUK_HEDD, YUK_DEQ, gizle, metnTemiz, muellifOf, kredit, options, dueBir, sira, due, novbe, suz, bal, tgNamized, igNamized,
   namizedler, elIle, elNamized, PROMPT, promptOf, metnYaz, xeberTap, hazirla, erkenOrtuk, EVEZ_MAX, tgEmbed, KADR_PROMPT, kadrPromptOf, kadrYoxla };

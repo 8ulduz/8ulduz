@@ -411,10 +411,23 @@ function gozle(state, now, env = process.env) {
 // TEZE_KECID_DEQ (10) dəqiqədən təzə Azərbaycan hadisəsi (sayt xəbəri öz görüntüsü ilə, yerli kanal) fasiləni gözləmir. Qalır: son videodan
 // ən az TEZE_KECID_ARA_MIN (5) dəqiqə, saatın Instagram hədəfi (VIDEO_SAAT_HEDEF, 4) dolmayıb, gündəlik hədd, gecə, sığorta, bütün qapılar.
 // Boş sətir — keçid olar; yoxsa səbəb. TEZE_KECID=0 söndürür.
+// Son videonun anı (fasilə üçün; koordinator, 2026-12-07 — sahib: «saatlardır normal video getmir»). _last seçim anında yazılır (eyni
+// xəbər dalbadal hazırlanmasın), amma seçim montajda və ya son qapıda düşəndə video getmir. Ölçü (7.12): iş 47819943033 12:58-də kanal
+// klipini seçdi, klip 204 s idi, 12:59-da «saxlandı» nəticəsi (pn: n boş, sc — seçim anı) birləşdi; növbəti iş (47820594691) yenə 12 dəqiqə
+// «son video 2 dəq əvvəl» fasiləsini gözlədi, sonra 47825675829-un düşən seçimindən sonra 47833963728 də — 11:47–14:39 boşluğunun ~24
+// dəqiqəsi. İndi _last-dan sonrakı seçimin nəticəsi bilinirsə və heç bir şəbəkəyə getməyibsə (n boş, x — uğursuz şəbəkə — yoxdur:
+// paylaşım alınmayan video öz qaydasındadır — sığorta, təkrar), fasilə əvvəlki gedən videodan sayılır. Nəticə hələ yoxdursa (montaj
+// gedir) — _last, əvvəlki kimi.
+function sonVideo(state) {
+  const last = Number(state?._last) || 0, pn = Object.entries(state?.pn || {}).filter(([, e]) => e && typeof e === "object");
+  const netice = pn.filter(([, e]) => Number(e.sc) >= last && last > 0);
+  if (!netice.length || netice.some(([, e]) => (Array.isArray(e.n) && e.n.length) || (Array.isArray(e.x) && e.x.length))) return last;
+  return Math.max(0, ...pn.filter(([t, e]) => Array.isArray(e.n) && e.n.length && e.tur !== "hava" && (Number(e.sc) || Number(t)) < last).map(([t, e]) => Number(e.sc) || Number(t)));
+}
 function teziKecid(state, now, env = process.env, opt = options(env)) {
   if (env.TEZE_KECID === "0" || kohne(env) || !S.tezeOptions(env).on) return "söndürülüb";
   if (due(state, now, { ...opt, gapMin: 0 })) return "fasilədən başqa səbəb";
-  const ara = num(env.TEZE_KECID_ARA_MIN, 5), ago = (now / 1000 - (state._last || 0)) / 60;
+  const ara = num(env.TEZE_KECID_ARA_MIN, 5), ago = (now / 1000 - sonVideo(state)) / 60;
   if (ago < ara) return `son video ${Math.round(ago)} dəq əvvəl (keçid üçün ən az ${ara})`;
   const d = dusturOptions(env);
   if (d.on && saatBolgu(state, now, env).cem >= d.saatda) return `saatın hədəfi dolub (${d.saatda})`;
@@ -425,7 +438,7 @@ function due(state, now, opt) {
   if (h < opt.from || h > opt.to) return `Bakı vaxtı ${h}:00 — video ${opt.from}:00–${opt.to}:59 arası gedir`;
   const geri = geriAktiv(state, now), gapMin = geri ? Math.max(opt.gapMin, 30) : opt.gapMin, perDay = geri ? Math.min(opt.perDay, 30) : opt.perDay;
   const neden = geri ? ` (sığorta: ${geri.net} məhdudiyyəti — tezlik əvvəlki səviyyədə)` : "";
-  const ago = Math.round((sec - (state._last || 0)) / 60), gap = gapMin - gapTol(gapMin);
+  const ago = Math.round((sec - sonVideo(state)) / 60), gap = gapMin - gapTol(gapMin);
   if (ago < gap) return `son video ${ago} dəq əvvəl, növbəti ${gap - ago} dəq sonra${neden}`;
   const day = Object.values(state.v || {}).filter(t => sec - t < 86400).length;
   if (day >= perDay) return `24 saatda ${day} video (hədd ${perDay})${neden}`;
@@ -2181,6 +2194,14 @@ function saxlananNamized(dir, state, now) {
   if (x.tur === "hesab") VHS.ortukReddi(state, x, now);   // son qapıda saxlanan hesab videosu: hesabın rədd sayı (video-hesab.cjs)
   return x;
 }
+// Alət xətası ilə saxlanan seçimin pəncərə jurnalı yazısı (namizəd ötürülənlərə düşmür): { n: [], tur, s, sc } və ya null (xeber.json
+// oxunmur, hava videosu, seçim anı yoxdur).
+function secimNeticesi(dir, now) {
+  let x = null;
+  try { x = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8")); } catch { return null; }
+  if (!x?.id || x.tur === "hava" || !Number(x.secildi)) return null;
+  return { n: [], tur: x.tur || "xeber", s: `seçildi, yoxlama aləti işləmədi — namizəd yenidən sınanır — ${S.clean(x.title || "").slice(0, 80)}`, sc: Number(x.secildi) };
+}
 async function main() {
   const [cmd, a1, a2] = process.argv.slice(2);
   const stateFile = process.env.VIDEO_STATE || ".sosial-video/state.json";
@@ -2342,7 +2363,13 @@ async function main() {
     const x = saxlananNamized(a1, state, now);
     if (x) (state.pn ||= {})[Math.floor(now / 1000)] = { n: [], tur: x.tur || "xeber", s: `seçildi, son qapıda saxlandı — ${S.clean(x.title).slice(0, 80)}`, ...(Number(x.secildi) ? { sc: Number(x.secildi) } : {}) };
     if (x) { writeState(stateFile, state); console.log(`video: saxlanan namizəd ötürülənlərə yazıldı (bir də seçilməyəcək) — ${S.clean(x.title)}`); }
-    else console.log("video: saxlanan namizəd ötürülənlərə yazılmır (xeber.json oxunmadı, hava videosudur və ya yoxlama aləti işləməyib)");
+    else {
+      console.log("video: saxlanan namizəd ötürülənlərə yazılmır (xeber.json oxunmadı, hava videosudur və ya yoxlama aləti işləməyib)");
+      // Alət xətası (Gemini 503, dinləmə modeli): namizəd yanmır, amma seçimin nəticəsi (getmədi) pəncərə jurnalına düşür — fasilə
+      // (sonVideo) və saatın sayı (saatBolgu sn) getməyən videonu gözləməsin (2026-12-07: iş 47825675829, «cavabda kadrlar yoxdur»).
+      const y = secimNeticesi(a1, now);
+      if (y) { (state.pn ||= {})[Math.floor(now / 1000)] = y; writeState(stateFile, state); console.log("video: seçim getmədi — nəticə yazıldı (fasilə və saatın sayı onu gözləmir)"); }
+    }
     return;
   }
   if (cmd === "paylas") {
@@ -2385,5 +2412,5 @@ async function main() {
 
 module.exports = { basliqDuzelt, igKodla, igKodlaArgs, IG_720_BPS, vezSifirla, fbSinif, tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
-  yasSetri, turkiyeOptions, turkiyeSay, turkiyeSira, turkiyeRedd, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, SN_DEQ };
+  yasSetri, turkiyeOptions, turkiyeSay, turkiyeSira, turkiyeRedd, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, sonVideo, secimNeticesi, SN_DEQ };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });
