@@ -250,7 +250,7 @@ async function namizedler({ list, state, now, o, env, fetch: f, policy, log, dep
   const igList = list.filter(x => x.platforma !== "telegram");
   if (!igList.length) return sirala(out, state);
   if (!env.FB_PAGE_TOKEN) { log("hesab videosu: FB_PAGE_TOKEN yoxdur, Instagram ötürülür"); return sirala(out, state); }
-  const ig = await (deps.igHesab || VK.igHesab)(env, f);
+  const ig = await (deps.igHesab || VK.igHesab)(env, f, { state, now, log });
   if (!ig) { log("hesab videosu: bizim Instagram hesabının nömrəsi tapılmadı"); return sirala(out, state); }
   const reelsOf = r => (r.media || []).filter(x => x?.media_product_type === "REELS" || x?.media_type === "VIDEO");
   const hu = state.hu;

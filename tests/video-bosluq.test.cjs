@@ -143,3 +143,37 @@ test("Meta #4: our Instagram account number is asked once per process (IG_USER_I
   const lim = await K.igMedia("oxuaz", { ig: "1", env: { FB_PAGE_TOKEN: "t" }, fetch: async () => ({ headers: hdr(null), json: async () => ({ error: { message: "Application request limit reached", code: 4 } }) }) });
   assert.deepEqual(lim, { error: "Application request limit reached (#4)", limit: true, yuk: 0 });
 });
+
+// Koordinator (2026-12-07): IG_USER_ID Variables-da yoxdur, nömrə məlum deyil. igHesab tapdığı nömrəni state-də 24 saat saxlayır
+// (işlər arasında yenidən soruşulmur) və jurnala bir dəfə açıq yazır; token jurnala düşmür.
+test("Meta #4: our Instagram account number is kept in the state for 24 h across jobs and logged once in the open (not the token)", async () => {
+  const TOKEN = "EAAsinaqTOKEN-gizli-999";
+  let n = 0;
+  const f = async () => { n++; return { ok: true, json: async () => ({ instagram_business_account: { id: "17841400123" } }) }; };
+  const env = { FB_PAGE_ID: "keş-1", FB_PAGE_TOKEN: TOKEN }, log = [], st = SV.readState("/yoxdur", NOW);
+  assert.equal(await K.igHesab(env, f, { state: st, now: NOW, log: m => log.push(m) }), "17841400123");
+  assert.deepEqual(st.ig, { p: "keş-1", id: "17841400123", t: T });
+  assert.deepEqual(log, ["instagram: bizim hesabın nömrəsi 17841400123 — IG_USER_ID Variables-a yazıla bilər"]);
+  assert.ok(!log.join(" ").includes(TOKEN), "token jurnala düşmür");
+  // Növbəti iş (yeni proses — yaddaşdakı keş boşdur): state saxlanıb oxunur, Meta-ya sorğu yoxdur, jurnal təkrarlanmır.
+  const dir = tmp(), file = path.join(dir, "st.json");
+  fs.writeFileSync(file, JSON.stringify(st));
+  K.IG_HESAB.clear();
+  const s2 = SV.readState(file, NOW + 3600e3), log2 = [];
+  assert.equal(await K.igHesab(env, f, { state: s2, now: NOW + 3600e3, log: m => log2.push(m) }), "17841400123");
+  assert.equal(n, 1);
+  assert.deepEqual(log2, []);
+  // 24 saatdan sonra yenə soruşulur; nömrə dəyişməyibsə jurnal təkrarlanmır.
+  K.IG_HESAB.clear();
+  const s3 = SV.readState(file, NOW + 25 * 3600e3), log3 = [];
+  assert.equal(s3.ig, undefined, "24 saatdan köhnə keş düşür");
+  s3.ig = { ...st.ig };
+  assert.equal(await K.igHesab(env, f, { state: s3, now: NOW + 25 * 3600e3, log: m => log3.push(m) }), "17841400123");
+  assert.equal(n, 2);
+  assert.deepEqual(log3, []);
+  // Başqa səhifənin (FB_PAGE_ID) keşi işlənmir; IG_USER_ID yazılıbsa heç bir sorğu yoxdur.
+  K.IG_HESAB.clear();
+  assert.equal(await K.igHesab({ ...env, FB_PAGE_ID: "keş-2" }, f, { state: { ig: { p: "keş-1", id: "17841400123", t: T } }, now: NOW }), "17841400123");
+  assert.equal(n, 3);
+  assert.equal(await K.igHesab({ ...env, IG_USER_ID: "17841400999" }, qadagan, { state: {}, now: NOW }), "17841400999");
+});
