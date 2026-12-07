@@ -578,7 +578,7 @@ test("kanal: the frame check stops a video with another outlet's big title block
   assert.match((await K.kadrYoxla({ ...x, text: "Qısa mətn." }, { dir: tmp(), env: ENV, fetch: cavab({}), deps })).dayan, /şərh azdır/);
   assert.match(K.kadrPromptOf(x, 2), /Baku\.ws saytının Instagram paylaşımından/);
   assert.match(K.KADR_PROMPT, /Küncdəki kiçik loqo/);
-  for (const w of ['"cilpaq": true', '"usaq": true', "əmin deyilsənsə false yaz", '{"yazi": false, "qan": false, "cilpaq": false, "usaq": false, "usaq_zorakiliq": false, "yayim": false, "sebeb": ""}', '"yayim": true']) assert.ok(K.KADR_PROMPT.includes(w), w);
+  for (const w of ['"cilpaq": true', '"usaq": true', "əmin deyilsənsə false yaz", '{"yazi": false, "qan": false, "cilpaq": false, "usaq": false, "usaq_zorakiliq": false, "yayim": false, "sebeb": "", "iddia_gorunur": true, "basliq_kadr": "", "qisa_kadr": "", "diktor_zidd": false}', '"yayim": true']) assert.ok(K.KADR_PROMPT.includes(w), w);
   // Ayrıca addım və əmr yoxdur: yoxlama seçimin içindədir (iş 45960946624).
   assert.doesNotMatch(read(".github/scripts/sosial-video.cjs"), /cmd === "kanal-kadr"|cmd === "x-kadr"/);
 });
@@ -779,3 +779,21 @@ test("kanal: early overlay — the gate's own finder drops the clip in the pick 
   assert.equal(g3.length, 1, "3-cü atılandan sonra başqa fayl yüklənmir");
   assert.ok(logs3.some(s => /bu dövrədə 3 klip örtüyə görə atıldı — 2 əvəz namizəd sınandı/.test(s)), logs3.join("\n"));
 });
+
+// Sahib, 2026-12-07 (metro/eskalator, iş 47833963728; tests/basliq-kadr-uygun.test.cjs): başlığın iddiası kadrda görünmür — seçim
+// (hazirla) kadr yoxlamasının cavabındakı yeni başlığı x-ə yazır, köhnə qısa başlıq atılır; yoxlama video verməyəndə namizəd ötürülür.
+test("kanal: hazirla puts the frame-matched title on the video and drops the old short title; a mismatch stop skips the candidate", async () => {
+  const file = cfgFile(), METRO = { title: "Bakı metrosunda eskalatorun qəfil dayanması sıxlığa səbəb olub", qisa: "Metroda eskalator dayandı", text: METRO_METN };
+  const logs = [], soruldu = [];
+  const x = await K.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env: { ...ENV, INSTAGRAM_VIDEO: "0" }, fetch: net(), policy, dir: tmp(), log: s => logs.push(s), file,
+    deps: { indir: indir([]), kadrlar, metnYaz: async () => METRO, kadrYoxla: async (g, o) => { soruldu.push([g.title, g.qisa, typeof o.policy]); return { ok: true, basliq: "Bakı metrosunda sərnişinlər eskalatorla hərəkət edir", qisa: "", sebeb: "dayanma görünmür" }; } } });
+  assert.deepEqual(soruldu[0], [METRO.title, METRO.qisa, "function"], "kadr yoxlaması köhnə başlığı və saytın qaydasını görür");
+  assert.equal(x.title, "Bakı metrosunda sərnişinlər eskalatorla hərəkət edir");
+  assert.equal(x.qisa, undefined, "köhnə qısa başlıq («Metroda eskalator dayandı») atılır");
+  assert.ok(logs.some(s => /başlığın iddiası kadrda görünmür \(dayanma görünmür\) — başlıq kadra uyğunlaşdırıldı/.test(s)), logs.join(" | "));
+  const s2 = SV.readState("/yoxdur", NOW), l2 = [];
+  assert.equal(await K.hazirla({ now: NOW, state: s2, env: { ...ENV, INSTAGRAM_VIDEO: "0" }, fetch: net(), policy, dir: tmp(), log: s => l2.push(s), file,
+    deps: { indir: indir([]), kadrlar, metnYaz: async () => METRO, kadrYoxla: async () => ({ dayan: "diktorun danışığı başlıqdan başqa mövzudadır" }) } }), null);
+  assert.ok(l2.some(s => /ötürülür \(kadr: diktorun danışığı başlıqdan başqa mövzudadır\)/.test(s)), l2.join(" | "));
+});
+const METRO_METN = "Bakı Metropoliteninin Nizami stansiyasında sərnişin eskalatoru qəfil dayanıb. Eskalatorun hərəkətdə olan zaman qəfil dayanması sıxlığın yaranmasına səbəb olub. Sərnişinlər yola piyada davam etməli olublar.";
