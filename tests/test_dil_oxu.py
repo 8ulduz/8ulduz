@@ -4,6 +4,7 @@ Sabit nümunələr tests/fixtures/dil-oxunus.json-dadır: yazılış → diktoru
 import json
 import os
 import sys
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -104,6 +105,55 @@ class MuqayiseTest(unittest.TestCase):
         self.assertEqual([x["soz"] for x in m["iten"]], ["peua"])
         self.assertEqual(O.muqayise(O.sozler("ABŞ və BMT bəyanat yayıb"), O.sozler("abş və bmt bəyanat yayıb"))["iten"], [], "Whisper qısaltmanı hərflə yazır")
         self.assertEqual(O.muqayise(O.sozler("COP31 başa çatıb"), O.sozler("kop otuz bir başa çatıb"))["iten"], [])
+
+
+class VahidQisaltmaTest(unittest.TestCase):
+    """Whisper vahidi qısaltma ilə yazır (iş 47856997466, 2026-12-07 16:52–16:54 UTC: «Şəkidə 13 santimetr qar yağacaq.» — «santimetr
+    eşidilmir (eşidilən: cm)», hazır hava videosu iki dəfə atıldı). Qısaltma yalnız öz vahidinin tam sözü sayılır. Saat işlədilmir."""
+    CUMLE = "Şəkidə 13 santimetr qar yağacaq."
+
+    def iten(self, gozlenen, esidilen):
+        return [x["soz"] for x in O.muqayise(O.sozler(gozlenen), O.esidilen_sozler(esidilen))["iten"]]
+
+    def test_owner_case_13_cm_passes_and_wrong_or_missing_unit_is_still_caught(self):
+        self.assertEqual(self.iten(self.CUMLE, "Şəkidə 13 cm qar yağacaq."), [])
+        self.assertEqual(self.iten(self.CUMLE, "Şəkidə 13 sm qar yağacaq."), [])
+        self.assertEqual(self.iten(self.CUMLE, "Şəkidə 13 km qar yağacaq."), ["santimetr"], "başqa vahid keçmir")
+        self.assertEqual(self.iten(self.CUMLE, "Şəkidə 13 qar yağacaq."), ["santimetr"], "vahid eşidilməyibsə keçmir")
+
+    def test_each_abbreviation_maps_only_to_its_own_unit(self):
+        hallar = [("Yağıntı 20 millimetr olacaq.", "yağıntı 20 mm olacaq", "20 cm"),
+                  ("Yol 15 kilometr uzanır.", "yol 15 km uzanır", "15 m"),
+                  ("Dalğa 3 metr olacaq.", "dalğa 3 m olacaq", "3 km"),
+                  ("Balıq 5 kiloqram çəkir.", "balıq 5 kg çəkir", "5 km"),
+                  ("Balıq 5 kiloqram çəkir.", "balıq 5 kq çəkir", "5 m"),
+                  ("Hava 12 dərəcə isti olacaq.", "hava 12°C isti olacaq", "12 faiz"),
+                  ("Hava 12 dərəcə isti olacaq.", "hava 12 ° isti olacaq", "12 m"),
+                  ("Qiymət 30 faiz artıb.", "qiymət 30% artıb", "30 km"),
+                  ("Qiymət 30 faiz artıb.", "qiymət %30 artıb", "30 kg")]
+        for gozlenen, duz, sehv in hallar:
+            self.assertEqual(self.iten(gozlenen, duz), [], duz)
+            esidilen = re.sub(r"\d+\s?(?:mm|km|kg|kq|m|°C|°|%)|%\d+", sehv, duz)
+            self.assertNotEqual(self.iten(gozlenen, esidilen), [], esidilen)
+
+    def test_speed_and_plain_words_are_untouched(self):
+        self.assertEqual(self.iten("Külək saniyədə 15 metr əsəcək.", "külək 15 m/s əsəcək"), [])
+        self.assertEqual(self.iten("Sürət saatda 90 kilometr olub.", "sürət 90 km/s olub"), [])
+        self.assertEqual(O.esidilen_vahid("5 min sonra"), "5 min sonra", "rəqəmdən sonrakı söz vahid deyil")
+        self.assertEqual(O.esidilen_vahid("m və cm"), "m və cm", "rəqəmsiz qısaltma açılmır")
+        self.assertEqual(O.esidilen_vahid("13 cm-ə qədər"), "13 santimetrə qədər")
+
+    def test_listening_paths_use_the_expansion(self):
+        class Sax:
+            def esit(self, pcm, sr):
+                return "Şəkidə 13 cm qar yağacaq."
+
+        sr = 16000
+        r = O.paket_yoxla(Sax(), b"\x00\x00" * (3 * sr), sr, [(self.CUMLE, 0, 3 * sr)])
+        self.assertEqual(r[0]["iten"], [])
+        d = O.Dinleyici.__new__(O.Dinleyici)
+        d.esit = Sax().esit
+        self.assertEqual(d.yoxla(b"\x00\x00" * sr, sr, self.CUMLE)["iten"], [])
 
 
 class SonQapiTest(unittest.TestCase):

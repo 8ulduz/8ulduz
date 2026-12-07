@@ -144,6 +144,31 @@ def sozler(text):
     return out
 
 
+# Whisper (large-v3-turbo) rəqəmdən sonrakı ölçü vahidini qısaltma ilə yazır: diktor «on üç santimetr» deyir, eşidilən «13 cm» olur (iş
+# 47856997466, «Şəkidə 13 santimetr qar yağacaq.» iki dəfə rədd edildi). Eşidilən mətndə qısaltma yalnız rəqəmdən sonra öz vahidinin
+# tam sözünə açılır — «13 km» «kilometr» olur, «santimetr» yerinə keçmir; vahid eşidilməyibsə söz yenə itən sayılır.
+ESIDILEN_VAHID = (("cm", "santimetr"), ("sm", "santimetr"), ("mm", "millimetr"), ("km", "kilometr"), ("m", "metr"),
+                  ("kg", "kiloqram"), ("kq", "kiloqram"), ("°c", "dərəcə"), ("°", "dərəcə"), ("%", "faiz"))
+
+
+def esidilen_vahid(heard):
+    """Eşidilən mətndə rəqəm + vahid qısaltması → rəqəm + tam söz («13 cm» → «13 santimetr», «-5°C» → «-5 dərəcə», «%20» → «20 faiz»).
+    Sürət («90 km/s», «15 m/s») hazirla-ya qalır: orada «saatda … kilometr», «saniyədə … metr» olur."""
+    t = str(heard)
+    reqem = r"(\d+(?:[.,]\d+)?)"
+    t = re.sub(r"%\s?" + reqem, r"\1 faiz", t)
+    for q, ad in ESIDILEN_VAHID:
+        son = "" if not q[-1].isalpha() else rf"(?![{UP}{LO}\d/])"
+        t = re.sub(reqem + r"\s?" + re.escape(q) + son + rf"(?:-([{LO}]+))?" + (r"(?!\s?/)" if q in ("km", "m") else ""),
+                   lambda m, ad=ad: f"{m.group(1)} {_vahid(ad, m.group(2))}", t, flags=re.IGNORECASE)
+    return t
+
+
+def esidilen_sozler(heard):
+    """Eşidilən mətnin müqayisə sözləri: kiçik hərf, vahid qısaltması açılmış (esidilen_vahid), sonra sozler."""
+    return sozler(esidilen_vahid(az_text.lower_az(heard)))
+
+
 _SADE = str.maketrans({"ə": "e", "ı": "i", "ö": "o", "ü": "u", "ş": "s", "ç": "c", "ğ": "g", "q": "g", "k": "g", "x": "h", "y": "i"})
 
 
@@ -184,7 +209,32 @@ def muqayise(gozlenen, esidilen):
         pay = tapilan[i] / len(w)
         if pay < ITEN_PAY:
             iten.append({"soz": gozlenen[i], "pay": round(pay, 2), "esidilen": " ".join(esidilen[j] for j in sorted(qarsi[i])[:3]), "i": i})
+    # Vahid ziddiyyəti: hərf axını «kilometr»i «santimetr»ə yaxın sayır (yarıdan çox hərf eynidir). Gözlənən vahid eşidilməyib, yerinə
+    # gözlənməyən başqa vahid eşidilibsə söz itəndir (iş 47856997466: «13 cm» keçir, «13 km» keçmir).
+    rv, hv = [_vahid_adi(w) for w in ref], [_vahid_adi(w) for w in hyp]
+    yad = [esidilen[j] for j, v in enumerate(hv) if v and v not in rv]
+    if yad:
+        qalan = [v for v in hv if v]
+        for i, v in enumerate(rv):
+            if not v:
+                continue
+            if v in qalan:
+                qalan.remove(v)
+            elif all(x["i"] != i for x in iten):
+                iten.append({"soz": gozlenen[i], "pay": 0.0, "esidilen": " ".join(yad[:3]), "i": i})
+        iten.sort(key=lambda x: x["i"])
     return {"soz": len(ref), "iten": iten, "oxsarliq": round(sm.ratio(), 3) if a or b else 1.0}
+
+
+VAHIDLER = tuple(sorted((sade(v) for v in ("santimetr", "millimetr", "kilometr", "kiloqram", "metr", "dərəcə", "faiz")), key=len, reverse=True))
+
+
+def _vahid_adi(w):
+    """Sade sözün ölçü vahidi (şəkilçi ilə: «santimetrə», «faizlə») və ya None. «metro», «metropoliten» vahid deyil."""
+    for v in VAHIDLER:
+        if w.startswith(v) and len(w) - len(v) <= 5 and not w[len(v):].startswith("o"):
+            return v
+    return None
 
 
 # Whisper hər çağırışda 30 saniyəlik pəncərəni emal edir: cümlələri ayrı-ayrı dinləmək hər cümləyə bir pəncərə deməkdir. Ardıcıl
@@ -212,7 +262,7 @@ def paket_yoxla(d, pcm, sr, cumleler, paket_s=PAKET_S):
         a, b = cumleler[idx[0]][1], cumleler[idx[-1]][2]
         heard = d.esit(pcm[2 * a:2 * b], sr)
         soz = [sozler(cumleler[i][0]) for i in idx]
-        m = muqayise([w for x in soz for w in x], sozler(az_text.lower_az(heard)))
+        m = muqayise([w for x in soz for w in x], esidilen_sozler(heard))
         sinir, n = [], 0
         for x in soz:
             n += len(x)
@@ -256,7 +306,7 @@ class Dinleyici:
     def yoxla(self, pcm, sr, text):
         """Bir cümlənin səsi → {"metn", "esidilen", "iten": […], "oxsarliq"}."""
         heard = self.esit(pcm, sr)
-        r = muqayise(sozler(text), sozler(az_text.lower_az(heard)))
+        r = muqayise(sozler(text), esidilen_sozler(heard))
         return {"metn": text, "esidilen": heard, **r}
 
 
