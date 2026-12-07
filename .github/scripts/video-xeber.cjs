@@ -151,6 +151,42 @@ function iriBasliq(title, qisa = "") {
 }
 // Seçimdə (sosial-video.cjs ortukluSec) və montajda (prepare): başlıq da, qısa başlıq da sığmırsa səbəb, yoxsa "".
 const basliqXeta = a => (iriBasliq(clean(a?.title), clean(a?.qisa)) ? "" : `başlıq ${BASLIQ.setir} sətrə sığmır (ən kiçik ölçü ${BASLIQ.min}) — qısa başlıq lazımdır: «${clean(a?.qisa) || clean(a?.title)}»`);
+// Başlığın deterministik qısaldılması (sahib, 2026-12-07: «video hazırlanmır … elə düzəlt birdə belə olmasın» — sahibin X linki
+// 2129455807666245807, iş 47807311256: «Mədinədə zəvvarlar üçün hər gün açılan nəhəng çətirlərin işləmə mexanizmi» 64 ölçüdə 3 sətir idi,
+// #720-dən sonra video yalnız başlıq uzunluğuna görə 3 cəhddə də düşdü). Video heç vaxt yalnız başlıq uzunluğuna görə düşmür: sığmayan
+// başlıq seçimdə (sosial-video.cjs basliqDuzelt, bütün yollar) əvvəl Gemini-nin qısa başlığı ilə (VS.qisaSigan), alınmasa burada
+// qısaldılır və xeber.json-un «qisa»-sına yazılır; montaj (prepare) sərt qalır. «…» qoyulmur,
+// söz kəsilmir, mətn uydurulmur — yalnız başlığın öz sözləri, sırası ilə:
+//   1) mənaya təsir etməyən təsviri söz (BASLIQ_ARTIQ: «nəhəng», «hər gün», «inanılmaz» …) bir-bir atılır;
+//   2) başlıq vergül, tire, iki nöqtə və ya «və» ilə bölünürsə — sığan ilk hissə (ən az 3 söz; feil adətən onun sonundadır);
+//   3) sığan ən uzun baş (ən az 3 söz), sonda asılı qalan söz (bağlayıcı, qoşma, yiyəlik və ya feili sifət — «üçün», «çətirlərin»,
+//      «açılan») atılır.
+// Heç biri alınmasa "" (çağıran əvvəlki kimi rədd edir — yalnız 3 sözlük baş da sığmırsa).
+const BASLIQ_ARTIQ = [/(?<![\p{L}])hər gün(?![\p{L}])/u, ...["nəhəng", "inanılmaz", "heyrətamiz", "möhtəşəm", "dəhşətli", "qəribə", "olduqca", "tamamilə",
+  "həqiqətən", "əslində", "sadəcə", "hətta", "yenə", "əsl", "balaca", "kiçik"].map(w => new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, "u"))];
+const BASLIQ_SON_SOZ = new Set(["və", "ilə", "üçün", "ki", "da", "də", "bu", "o", "həm", "hər", "bir", "olan", "kimi", "görə", "sonra", "əvvəl", "qarşı",
+  "tərəfindən", "haqqında", "ya", "yaxud", "amma", "lakin", "isə", "ən", "çox", "gün"]);
+const basliqSonAsili = w => { const s = String(w || ""); return BASLIQ_SON_SOZ.has(s) || (s === s.toLocaleLowerCase("az") && s.length >= 5 && /(?:ın|in|un|ün|an|ən)$/u.test(s)); };
+function basliqQisalt(title) {
+  const t = clean(title).replace(/[.!?;:,…–—-]+$/u, "").trim(), sigir = s => Boolean(s && basliqSigir(s)), soz = s => s.split(" ").filter(Boolean).length;
+  if (!t) return "";
+  if (sigir(t)) return t;
+  let s = t;
+  for (const re of BASLIQ_ARTIQ) {
+    const s2 = clean(s.replace(re, " "));
+    if (s2 !== s && soz(s2) >= 3) { s = s2; if (sigir(s)) return s; }
+  }
+  const ilk = clean(t.split(/\s*[,;:–—]\s+|\s+-\s+|\s+və\s+/u)[0]);
+  if (ilk !== t && soz(ilk) >= 3 && sigir(ilk)) return ilk;
+  const w = s.split(" ");
+  for (let i = w.length - 1; i >= 3; i--) {
+    const p = w.slice(0, i);
+    while (p.length > 3 && basliqSonAsili(p.at(-1))) p.pop();
+    const k = p.join(" ").replace(/[,;:–—-]+$/u, "").trim();
+    if (soz(k) >= 3 && sigir(k)) return k;
+  }
+  return "";
+}
 
 // İzah cümlələrə bölünür; sığmayan cümlə bərabərə yaxın hissələrə — imkan olsa vergüldən, sonra bağlayıcıdan əvvəl, ən son
 // istənilən sözdən («Ərçivan | qəsəbəsindən» kimi ad birləşməsi az parçalansın). Hər altyazı ən çox CAP_LINES sətir.
@@ -283,7 +319,7 @@ function altyaziSonu(tl, i, out) {
 }
 // Tərcümə (sahib, 2026-12-01; seçim yazır — video-material): xeber.json `tercume: { dil, seqmentler: [{ b, s, az }], ehate }`, b/s — klip
 // faylının öz vaxtı (saniyə), az — dil qapısından keçmiş azərbaycanca mətn, ehate — tərcümənin əhatə etdiyi nitq / bütün nitq.
-const TERCUME_EHATE = 0.9, TERCUME_QUYRUQ_S = 1.5;
+const TERCUME_EHATE = 0.9, TERCUME_QUYRUQ_S = 1.5, DIKTORSUZ_EHATE = 0.75;
 // Danışıq faylın sonunda kəsiləndə seqmentin sonu faylın sonundan bir az kənara düşə bilər (kəsimdən sonra sürüşmə; Rachel: 0,1 s).
 const TERCUME_FAYL_ARTIQ_S = 0.5;
 // 3 dəqiqə qaydası (2026-12-06): tərcüməli klip də bütöv gedir — danışıq kəsilmir (köhnə tercumeKes çıxarılıb; klip ≤ SAHIB_MAX_S).
@@ -359,8 +395,10 @@ function tercumeOxu(t) {
     .filter(x => Number.isFinite(x.b) && Number.isFinite(x.s) && x.s > x.b && x.b >= 0 && x.az)
     .sort((x, y) => x.b - y.b);
   if (!seq.length) return null;
-  const ehate = Number(t.ehate);
-  return { dil: clean(t.dil), seqmentler: seq, ehate: Number.isFinite(ehate) ? ehate : 0 };
+  const ehate = Number(t.ehate), pay = Number(t.diktorsuz_pay);
+  // Diktorsuz sətirlər (video-yazi.cjs tercumeMena üçüncü cəhd; sahib, 2026-12-07): üç dəfə yoxlamadan keçməyən sətir dublajsız, orijinal
+  // səslə qalır — onların payı ayrıca gəlir, səhv tərcümə getmir.
+  return { dil: clean(t.dil), seqmentler: seq, ehate: Number.isFinite(ehate) ? ehate : 0, ...(Number.isFinite(pay) && pay > 0 ? { diktorsuz_pay: pay } : {}) };
 }
 // Seqment altyazıya: ≤ ALTYAZI_MAX_S və ≤ CAPF.lines sətir; uzun seqment sözlərə görə bərabər hissələrə bölünür, vaxt simvol sayına görə.
 function tercumeParcala(seqmentler, { maxS = ALTYAZI_MAX_S, size = CAPF.size, w = CAPF.w, lines = CAPF.lines } = {}) {
@@ -1494,7 +1532,10 @@ async function render(a, out, opt = {}) {
   const tc = mv ? tercumeOxu(a.tercume) : null;
   if (mv && a.ses_qrup?.grup === 2 && process.env.VIDEO_TERCUME !== "0" && process.env.VIDEO_SES_QRUP !== "0") {
     if (!tc) throw qapiXeta(`xarici dildə danışıq (${a.ses_qrup.sebeb || a.ses_qrup.dil || "?"}) — tam tərcümə yoxdur: video hazırlanmır`);
-    if (tc.ehate < TERCUME_EHATE) throw qapiXeta(`tərcümə danışığın ${Math.round(tc.ehate * 100)}%-ni əhatə edir (ən az ${TERCUME_EHATE * 100}%) — video hazırlanmır`);
+    // Diktorsuz qalan sətirlər əhatəyə tərcümə kimi sayılmır, amma danışığın özü göstərilir: tərcümə + diktorsuz ≥ TERCUME_EHATE, tərcümənin
+    // özü isə ən azı DIKTORSUZ_EHATE (video-yazi.cjs DIKTORSUZ.ehate) — video tərcüməsiz qalmasın.
+    const dzPay = tc.diktorsuz_pay || 0;
+    if (tc.ehate + dzPay < TERCUME_EHATE - 1e-9 || (dzPay > 0 && tc.ehate < DIKTORSUZ_EHATE - 1e-9)) throw qapiXeta(`tərcümə danışığın ${Math.round(tc.ehate * 100)}%-ni əhatə edir${dzPay > 0 ? ` (+ diktorsuz ${Math.round(dzPay * 100)}%)` : ""} (ən az ${TERCUME_EHATE * 100}%) — video hazırlanmır`);
     const sonDanisiq = tc.seqmentler.at(-1).s;
     // Fayl bütöv göstərilirsə (pəncərəyə sığır; klip_s = dur − 0,25 yalnız son kadrın təkrarlanmaması üçündür) danışıq faylın sonunda kəsilə
     // bilər — mənbədə nitq faylın sonuna qədərdir (audit-sosial, 2026-12-02, Ms. Rachel, iş 46876561262: danışıq 68,4 s, fayl 68,3 s,
@@ -1510,7 +1551,7 @@ async function render(a, out, opt = {}) {
     p.dublaj = tc.seqmentler;
     a = { ...a, orijinal_ses: true, ses: false };
     delete a.yalniz_basliq;
-    log(`video: tərcümə (${tc.dil || "?"}) — ${tc.seqmentler.length} seqment diktorla, əhatə ${Math.round(tc.ehate * 100)}%, danışıq ${tc.seqmentler[0].b.toFixed(1)}–${tc.seqmentler.at(-1).s.toFixed(1)} s`);
+    log(`video: tərcümə (${tc.dil || "?"}) — ${tc.seqmentler.length} seqment diktorla, əhatə ${Math.round(tc.ehate * 100)}%${tc.diktorsuz_pay ? ` + diktorsuz ${Math.round(tc.diktorsuz_pay * 100)}% (orijinal səs)` : ""}, danışıq ${tc.seqmentler[0].b.toFixed(1)}–${tc.seqmentler.at(-1).s.toFixed(1)} s`);
   }
   let orijinal = Boolean(a.orijinal_ses && mv);
   let origAudio = "", qisaKlip = false;
@@ -1653,7 +1694,7 @@ function mp4Qutu(buf) {
   return { moov: !!moov, faststart: !!moov && (!mdat || moov.o < mdat.o), elst };
 }
 
-module.exports = { mp4Qutu, SES_SONME_S, KLIP_SON_PAY_S, DUBLAJ, dublajPlan, dublajAudio, nitqAraligi, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { mp4Qutu, SES_SONME_S, KLIP_SON_PAY_S, DUBLAJ, dublajPlan, dublajAudio, nitqAraligi, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, DIKTORSUZ_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, basliqQisalt, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,

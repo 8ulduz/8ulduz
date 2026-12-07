@@ -124,3 +124,25 @@ test("diktor: the translation prompt asks for a version shorter than the speech 
   assert.doesNotMatch(q, /ekranda altyazı/, "tərcümə ekranda yazı deyil");
   assert.doesNotMatch(q, /qısaltma,/, "«qısaltma» qadağası «danışıqdan qısa» ilə toqquşmasın");
 });
+
+// Diktorsuz sətirlər (sahib, 2026-12-07, @Rainmaker1973 — video-yazi.cjs tercumeMena üçüncü cəhd): üç yoxlamadan keçməyən sətir dublajsız,
+// orijinal səslə qalır. Montajın əhatə qapısı: tərcümə + diktorsuz ≥ 90%, tərcümənin özü ≥ 75%; diktorsuz pay yoxdursa qayda əvvəlki kimi.
+test("diktor: the coverage gate counts no-voice lines (dubbed + no-voice ≥ 90%, dubbed ≥ 75%); without them the 90% rule is unchanged", async () => {
+  saat();
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "diktorsuz-"));
+  try {
+    fs.writeFileSync(path.join(dir, "klip-menbe.mp4"), "x");
+    const x = tc => ({ ...fixture, id: "dzsz".padEnd(16, "0"), kind: "x", tur: "x", qisa: "Komanda oyuna hazırdır", menbeVideo: { file: "klip-menbe.mp4", kredit: "@a (X)" },
+      ses_qrup: { grup: 2, qol: "altyazi", sebeb: "xarici dildə danışıq (en 0.99)", dil: "en" }, ses: false, orijinal_ses: true, tercume: { dil: "en", seqmentler: SEG, ...tc } });
+    const logs = [];
+    const opt = { policy: () => "", cats, log: s => logs.push(s), base: dir, voice: false, env: { VIDEO_SERHED: "0", VIDEO_SAHNE: "0" },
+      menbeKlip: f => ({ file: f, w: 720, h: 1280, dur: 22 }), probe: () => ({ acodec: "aac" }),
+      dublajSes: () => ({ file: path.join(dir, "diktor.wav"), parts: [[0, 3.5], [3.5, 8.9], [8.9, 11]] }) };
+    const qapi = e => e.qapi === true && /tərcümə danışığın \d+%-ni əhatə edir/.test(e.message);
+    await assert.rejects(V.render(x({ ehate: 0.8 }), path.join(dir, "video.mp4"), opt), qapi, "diktorsuz pay yoxdur: 80% < 90%");
+    await assert.rejects(V.render(x({ ehate: 0.7, diktorsuz_pay: 0.25 }), path.join(dir, "video.mp4"), opt), e => qapi(e) && /\(\+ diktorsuz 25%\)/.test(e.message), "tərcümənin özü 70% < 75%");
+    logs.length = 0;
+    await assert.rejects(V.render(x({ ehate: 0.8, diktorsuz_pay: 0.15 }), path.join(dir, "video.mp4"), opt), e => e.qapi !== true, "qapıdan keçir (ffmpeg burada yoxdur)");
+    assert.ok(logs.some(s => /əhatə 80% \+ diktorsuz 15% \(orijinal səs\)/.test(s)), logs.join("\n"));
+  } finally { mock.timers.reset(); fs.rmSync(dir, { recursive: true, force: true }); }
+});

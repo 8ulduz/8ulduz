@@ -290,11 +290,18 @@ const REAL_MIN_S = 20;
 // Azad: qaynar, sahibin seçimi (növbə — sahib; hesab növündə sahib yalnız hesabın sırasıdır, azad etmir), əl ilə seçim (elIle, qol: orijinal) və Azərbaycan hadisəsi (istiqamət yerli_*).
 const realMinS = a => (["x", "dunya", "hesab"].includes(a?.kind) && !a?.qaynar && !(a?.sahib && a?.kind !== "hesab") && !a?.elIle && a?.qol !== "orijinal" && !/^yerli/.test(String(a?.istiqamet || "")) ? REAL_MIN_S : 0);
 const qisaKlip = (dur, minReal) => `klip ${Math.round(dur * 10) / 10} s — X, dünya və hesab videosunun real klipi ən az ${minReal} s olmalıdır (sahib: «çox qısadır»; klip uzadılmır, qısa kliplər birləşdirilmir)`;
-function erkenRedd(file, { env = process.env, deps = {}, minS = ERKEN_MIN_S, minReal = 0 } = {}) {
+// 3 dəqiqə qaydası seçimdə (koordinator, 2026-12-07 — iş 47819943033: isti iş 28 yoxlama, 1775 s; Patrul.az reel-i 204,7 s seçildi, mətn,
+// kadr və örtük sorğuları getdi, sonra montaj qapısı «klip 204.7 s — 3 dəqiqədən uzundur» ilə işi qırmızı bitirdi, heç nə getmədi): bütöv
+// sığmayan klip (sonluqla 180 s — video-xeber.cjs SAHIB_MAX_S, klip_s = dur − 0,25) müddəti bilinən kimi, Gemini-dən əvvəl ötürülür,
+// eyni dövrədə növbəti namizəd sınanır. Klip kəsilmir (yarımçıq video yoxdur). Montaj qapısı ehtiyat qalır.
+const UZUN_MAX_S = 176;
+const uzunKlip = (dur, maxS = UZUN_MAX_S) => (Number(dur) - 0.25 > maxS + 0.01 ? `klip ${Math.round(dur * 10) / 10} s — 3 dəqiqədən uzundur, yarımçıq kəsilmir (sonluqla 180 s-ə ən çox ${maxS} s-lik klip sığır)` : "");
+function erkenRedd(file, { env = process.env, deps = {}, minS = ERKEN_MIN_S, minReal = 0, maxS = UZUN_MAX_S } = {}) {
   const iz = izRedd(file, { env, deps });
   if (iz) return iz;
   let dur = 0;
   try { dur = Number((deps.muddet || (f => execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], { encoding: "utf8", timeout: 30000 })))(file)) || 0; } catch { return ""; }
+  if (dur > 0 && maxS > 0 && uzunKlip(dur, maxS)) return `${uzunKlip(dur, maxS)} (mətn yazılmadı)`;
   if (dur > 0 && minReal > 0 && dur < minReal) return `${qisaKlip(dur, minReal)} (mətn yazılmadı)`;
   return dur > 0 && dur < minS ? `klip ${Math.round(dur * 10) / 10} s — videonun ən azı ${Math.round(minS - 0.3)} s-i olmalıdır, klip təkrarlanmır (mətn yazılmadı)` : "";
 }
@@ -316,4 +323,4 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
   return { ok: true };
 }
 
-module.exports = { KADR_PENCERE_S, GEC_DEQ, gecYaz, kadrlar, kadrPencere, KADR_SAY, TAM_PENCERE_S, TAM_KADR_SAY, tamKlip, kadrSor, kadrYoxla, izRedd, erkenRedd, ERKEN_MIN_S, REAL_MIN_S, realMinS, qisaKlip, kadrVaxtlari, KADR_ILK_S, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };
+module.exports = { UZUN_MAX_S, uzunKlip, KADR_PENCERE_S, GEC_DEQ, gecYaz, kadrlar, kadrPencere, KADR_SAY, TAM_PENCERE_S, TAM_KADR_SAY, tamKlip, kadrSor, kadrYoxla, izRedd, erkenRedd, ERKEN_MIN_S, REAL_MIN_S, realMinS, qisaKlip, kadrVaxtlari, KADR_ILK_S, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };

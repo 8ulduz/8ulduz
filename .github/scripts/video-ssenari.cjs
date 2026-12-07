@@ -606,7 +606,7 @@ async function ssenari(a, page, { env = process.env, fetch: f = globalThis.fetch
       basliqYoxla: () => "sayt xəbərinin başlığı bu yoxlamada dəyişmir" });
     if (mn.gec) { log(`video: ${mn.gec} — növbəti dövrədə`); return null; }
     if (mn.yox) { log(`video: ${mn.yox} — başqa xəbər`); return { uygun: false, sebeb: mn.yox }; }
-    tercume = { dil: yaziDil, seqmentler: mn.seqmentler, ehate: mn.ehate };
+    tercume = { dil: yaziDil, seqmentler: mn.seqmentler, ehate: mn.ehate, ...VY.diktorsuzEk(mn) };
   }
   const etiket = hashtags(j?.etiket), qisa = await qisaSigan(j?.qisa, src, env, { title: clean(a.title), text, log }, f);
   return { text, axtar: queries(j?.axtar), yer: places(j?.yer), uygun: true, ...(tercume ? { tercume } : {}), ...(etiket.length && !policy({ ...a, summary: etiket.join(" ") }) ? { etiket } : {}),

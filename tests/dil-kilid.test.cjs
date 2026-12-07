@@ -74,11 +74,13 @@ test("a real language error in a re-translated line: only that line goes to the 
   assert.equal(r.seqmentler[0].az, "Niyə biz islamofobuq?");
   assert.equal(r.seqmentler[1].az, "O, olduqca sərin oğlandır.", "kilidli sətir hərfbəhərf");
   assert.ok(logs.includes("tərcümə (ikinci keçid): dil düzəlişi «Niyə biz islamofobuk?» → «Niyə biz islamofobuq?»"), logs.join("\n"));
-  // Düzəliş mənanı itirsə (köhnə «irqçiyik» qayıdır) — ikinci məna yoxlaması saxlayır, video yoxdur (üçüncü cəhd yox).
+  // Düzəliş mənanı itirsə (köhnə «irqçiyik» qayıdır) — ikinci məna yoxlaması saxlayır; üçüncü cəhd (sahib, 2026-12-07) də keçmir və sətir
+  // diktorsuz qalsa tərcümə danışığın 75%-indən azını əhatə edərdi — video yoxdur (qapı yumşalmır).
   const m2 = model({ 1: "Niyə biz islamofobuk?", 3: "Mən sənə mer Məmdani deməliyəm." }), y2 = yoxlaOf({ kecir: t => !/islamofobuk/.test(t), duzelt: t => t.replace(/islamofobuk/g, "irqçiyik").replace(/Zöhran/g, "Məmdani") }), logs2 = [];
   const r2 = await VY.tercumeMena(TR, SEGS, { title: "Başlıq tam cümlədir", kod: "en", env: ENV, gemini: m2.gemini, log: s => logs2.push(s), yoxla: y2.yoxla });
   assert.match(String(r2.yox), /tərcümə ikinci dəfə də yoxlamadan keçmədi — \[1\] «Niyə biz irqçiyik\?»/);
-  assert.equal(m2.redaktor.length, 2, "iki məna yoxlaması, üçüncü yox");
+  assert.match(String(r2.yox), /üçüncü cəhddən sonra 1 sətir diktorsuz qalardı, tərcümə danışığın \d+%-ni əhatə edərdi \(ən az 75%\)$/);
+  assert.equal(m2.redaktor.length, 3, "üç məna yoxlaması (üçüncü cəhd)");
   assert.ok(logs2.includes("tərcümə (ikinci keçid): dil düzəlişi «Niyə biz islamofobuk?» → «Niyə biz irqçiyik?»"), logs2.join("\n"));
 });
 

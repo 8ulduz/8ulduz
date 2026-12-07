@@ -928,7 +928,8 @@ async function main() {
     console.log(`video: sərt qapı — keçdi (${jpg.length} kadr; ən yüksək bal: azyaşlıya zorakılıq ${q.max?.usaq?.toFixed(2)}, çılpaqlıq ${q.max?.cilpaq?.toFixed(2)})`);
   }
   // Kəsik obyekt hökmü yalnız 9:16 kəsilmiş kadrı olan videoda (video-xeber.cjs cerceve; meta.kesilen — kəsilmiş kadr sayı).
-  const r = await yoxla(a1, { vaxtlar, bizim, kesim: Number(meta.kesilen) > 0 });
+  // log: Gemini model zəncirinin xətası (503 və s.) jurnala düşsün — iş 47813034486-da gizli qalmışdı (2026-12-07).
+  const r = await yoxla(a1, { vaxtlar, bizim, kesim: Number(meta.kesilen) > 0, log: s => console.log(`video: yad örtük — ${s}`) });
   if (r.ok) {
     console.log(`video: yad örtük yoxlaması — keçdi (${r.say ? `kadrlarda oxunan yazıların hamısı bizimdir: ${r.say.bizim} bizim, ${r.say.sehne} səhnə yazısı; ASS-də ${bizim.length} sətir` : "yad loqo, su nişanı, altyazı yoxdur"})`);
     bitir(true); return;
