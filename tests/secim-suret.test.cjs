@@ -10,40 +10,39 @@ test("seçim sürəti: warm selection loop default is 10 minutes; owner queue is
   assert.equal(SV.istiOptions({ VIDEO_ISTI: "1" }).s, 600);
   assert.equal(SV.istiOptions({ VIDEO_ISTI: "1", VIDEO_ISTI_S: "1200" }).s, 1200, "dəyişən ilə dəyişir");
   const src = fs.readFileSync(path.join(__dirname, "..", ".github/scripts/sosial-video.cjs"), "utf8");
-  assert.equal((src.match(/sahibin növbəsi — fasilə gözlənilmədi/g) || []).length, 1);
-  assert.equal((src.match(/sahibin növbəsi — saatın hədəfi gözlənilmədi/g) || []).length, 1);
-  // Saat dolu olanda sahib yoxlaması düstur döngəsindən əvvəldir.
-  assert.ok(src.indexOf("if (D.dolu && env.SAHIB_FASILE") < src.indexOf("for (const nov of D.sira)"));
+  assert.ok(/!dustur\(state, now, env\)\?\.dolu/.test(src), "saatın yerləri sahibin növbəsi üçün də qalır");
 });
 
 const os = require("os");
 const VD = require("../.github/scripts/video-dunya.cjs");
-test("sahib queue: an owner's link does not wait for the gap between videos or for the hour's 4 places; SAHIB_FASILE=0 restores waiting", async () => {
+test("sahib queue first: a pending owner's link takes the auto video's slot before any candidate search; the hour's cap, the night and SAHIB_FASILE=0 still hold; the gap between videos is not waited for", async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "secim-"));
   const ilk = JSON.parse(fs.readFileSync(path.join(__dirname, "..", ".github", "video-sahib.json"), "utf8")).items[0];
-  const NOW = Date.UTC(2026, 11, 2, 8, 0);
+  const NOW = Date.UTC(2026, 11, 2, 8, 0);   // 12:00 Bakı
   const env = { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0", HESAB_VIDEO: "0", X_VIDEO: "0", DUNYA_VIDEO: "0", TELEGRAM_VIDEO: "0", INSTAGRAM_VIDEO: "0" };
   const out = { id: VD.xId(ilk.id), tur: "x", title: "Pişik", text: "Pişik.", sahib: ilk.id, menbeVideo: { file: "x.mp4" } };
   const yox = () => async () => null;
-  const run = async (state, e, logs) => SV.sec({ articles: [], env: e, now: NOW, state, dir, log: s => logs.push(s), xvideo: async a => (a.sahib ? out : null), kanal: yox(), hesab: yox(), dunya: yox(), maraqli: yox() });
-
-  // Fasilə: 2 dəqiqə əvvəl video gedib.
-  let st = SV.readState("/yoxdur", NOW); st._last = NOW / 1000 - 120;
-  let logs = [], x = await run(st, env, logs);
+  const run = async (state, e, logs, o = {}) => SV.sec({ articles: [], env: e, now: o.now || NOW, state, dir, log: s => logs.push(s), xvideo: async a => (a.sahib ? out : null), kanal: yox(), hesab: yox(), dunya: yox(), maraqli: yox() });
+  const fresh = (min = 0) => { const s = SV.readState("/yoxdur", NOW); if (min) s._last = NOW / 1000 - min * 60; return s; };
+  // Növbə: element gözləyir → ilk seçilən odur, namizəd axtarışı yoxdur.
+  let logs = [], x = await run(fresh(), env, logs);
   assert.equal(x?.sahib, ilk.id, logs.join(" | "));
-  assert.ok(logs.some(s => /sahibin növbəsi — fasilə gözlənilmədi/.test(s)), logs.join(" | "));
-  st = SV.readState("/yoxdur", NOW); st._last = NOW / 1000 - 120; logs = [];
-  x = await run(st, { ...env, SAHIB_FASILE: "0" }, logs);
+  assert.ok(logs.some(s => /namizəd axtarışından əvvəl seçildi/.test(s)), logs.join(" | "));
+  // Fasilə: 2 dəqiqə əvvəl video gedib — sahibin linki gözləmir.
+  logs = []; x = await run(fresh(2), env, logs);
+  assert.equal(x?.sahib, ilk.id, logs.join(" | "));
+  assert.ok(logs.some(s => /fasilə gözlənilmədi/.test(s)), logs.join(" | "));
+  // SAHIB_FASILE=0: əvvəlki qayda — fasilə gözlənilir.
+  logs = []; x = await run(fresh(2), { ...env, SAHIB_FASILE: "0" }, logs);
   assert.equal(x, null, logs.join(" | "));
-
-  // Saatın 4 yeri dolub (son 60 dəqiqədə Instagram-a 4 video), fasilə bitib.
-  const dolu = () => { const s = SV.readState("/yoxdur", NOW); s._last = NOW / 1000 - 20 * 60; s.pn = {};
-    for (let i = 1; i <= 4; i++) s.pn[Math.floor(NOW / 1000 - i * 10 * 60 + 20 * 60 - 1)] = { n: ["instagram"], tur: "x", sc: NOW / 1000 - i * 600 };
-    return s; };
-  const d0 = dolu(); logs = [];
-  x = await run(d0, env, logs);
-  assert.equal(x?.sahib, ilk.id, logs.join(" | "));
-  assert.ok(logs.some(s => /saatın hədəfi gözlənilmədi/.test(s)), logs.join(" | "));
-  logs = []; x = await run(dolu(), { ...env, SAHIB_FASILE: "0" }, logs);
+  // Saatın yerləri dolub (son saatda Instagram-a 4 video): sahibin linki də gələn saatı gözləyir.
+  const dolu = () => { const s = fresh(20); s.pn = {}; for (let i = 1; i <= 4; i++) s.pn[Math.floor(NOW / 1000 - i * 600)] = { n: ["instagram"], tur: "x", sc: NOW / 1000 - i * 600 }; return s; };
+  logs = []; x = await run(dolu(), env, logs);
+  assert.equal(x, null, logs.join(" | "));
+  // Gecə: sahibin linki də gecə getmir.
+  logs = []; x = await run(fresh(), env, logs, { now: Date.UTC(2026, 11, 2, 22, 0) });
+  assert.equal(x, null, logs.join(" | "));
+  // Növbədə gözləyən yoxdursa (SAHIB_NOVBE=0) heç nə dəyişmir.
+  logs = []; x = await run(fresh(), { ...env, SAHIB_NOVBE: "0" }, logs);
   assert.equal(x, null, logs.join(" | "));
 });

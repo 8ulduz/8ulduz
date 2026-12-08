@@ -374,7 +374,7 @@ test("kanal: its own pace per platform, counted in the daily 30 and the common g
     const x = { id: "k1".padEnd(16, "0"), tur: "kanal", kind: "kanal", platforma: "telegram", title: BESIKTAS.basliq, text: BESIKTAS.text, category: "", source: "Modern.az",
       sourceUrl: "https://t.me/modern_azz/95488", sayt: "https://modern.az/", publishedAt: new Date(NOW).toISOString(), menbeVideo: { file: "klip-menbe.mp4", kredit: "Modern.az (Telegram)" } };
     let asked = 0, dunya = 0, xv = 0;
-    const args = (now, env = {}) => ({ articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0", ...env }, now, state: st, fetch: async () => ({ ok: false }), cats: [], dir, log: () => {},
+    const args = (now, env = {}) => ({ articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0", SAHIB_NOVBE: "0", ...env }, now, state: st, fetch: async () => ({ ok: false }), cats: [], dir, log: () => {},
       kanal: async a => { asked++; assert.equal(typeof a.policy, "function"); assert.ok(Array.isArray(a.articles)); return x; }, dunya: async () => { dunya++; return null; }, xvideo: async () => { xv++; return null; } });
     const r = await SV.sec(args(NOW));
     assert.equal(r.link, "https://8ulduz.az/"); assert.equal(r.url, r.link);

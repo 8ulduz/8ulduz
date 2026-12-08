@@ -1608,12 +1608,13 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
       if (r.redd) redd = r.redd;
       else {
         const xf = path.join(args.dir, "xeber.json"), j = JSON.parse(fs.readFileSync(xf, "utf8"));
-        j.ortuk = { sil: r.sil, yol: r.yol, say: r.qutular.length, ...(Array.isArray(r.uzler) ? { uzler: r.uzler } : {}), ...(r.gemXeta ? { gemXeta: r.gemXeta } : {}) };
+        j.ortuk = { sil: r.sil, ...(r.saxla?.length ? { saxla: r.saxla } : {}), yol: r.yol, say: r.qutular.length, ...(Array.isArray(r.uzler) ? { uzler: r.uzler } : {}), ...(r.gemXeta ? { gemXeta: r.gemXeta } : {}) };
         fs.writeFileSync(xf, JSON.stringify(j, null, 1));
         // Üz qaydası (#488) keçəndə də jurnalda görünsün: neçə üz, örtük onların üstündə deyil (və ya üzlər bilinmir).
         const uz = r.qutular.length ? `; üzlər: ${r.uzler == null ? "bilinmir (orta hissə yoxlandı)" : r.uzler.length ? `${r.uzler.length}, örtük üzün üstündə deyil` : "yoxdur"}` : "";
         const sehne = (r.sehne ? `; səhnə obyekti: ${r.sehne} statik qutu plan dəyişəndə itir — örtük sayılmadı` : "")
           + (r.atilan?.length ? `; üzün üstündəki ${r.atilan.length} statik qutu (Gemini görməyib) təmizlənmir — üz korlanmır` : "");
+        if (r.saxla?.length) log(`video: yad örtük — quruluşlu örtük saxlanır, rədd edilmir və təmizlənmir (${r.saxla.map(b => `${b.tip} ${Math.round((b.x1 - b.x0) * 100)}×${Math.round((b.y1 - b.y0) * 100)}%`).join(", ")}): videonun öz məzmunudur, montaj bizim bloku onun ətrafında qurur`);
         log(`video: yad örtük — ${r.qutular.length ? `${r.qutular.length} örtük (${r.qutular.map(b => b.tip).join(", ")}), montajda təmizlənir` : "yoxdur"} (${r.yol}, ${Math.round(r.ms / 100) / 10} s)${uz}${sehne}${gem}`);
         // Montajdan əvvəlki yoxlama hər klipdə, tapma «yoxdur» desə də: tapma ərəb altyazısını görməmişdi, son qapı OCR ilə tapdı və
         // pəncərə boş keçdi, namizəd yandı (Misir, iş 46277527771; dil-keyfiyyeti qeydi, 2026-11-29). Qiyməti 3 kadrlıq bir OCR sorğusudur.
@@ -1631,7 +1632,16 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           let plan = null;
           try { plan = kadrPlan(file, r.sil); } catch {}
           const planOf = t => kadrPlan(file, r.sil, t);
-          let g = plan ? await onFn(file, plan, olcu.dur, { env, log, tam, planOf }) : { gecmir: "plan qurulmadı — yoxlanmadı" };
+          // Saxlanan quruluşlu örtüyün (r.saxla) içindəki yazı yad sayılmır, təmizlənmir (video-ortuk.cjs qerar).
+          const saxlaKenar = y => { try { return VO.saxlaIcinde(y.qutu || VO.menbeQutu(y.box, planOf(y.t)), r.saxla); } catch { return false; } };
+          const suzSaxla = gx => {
+            if (!r.saxla?.length || gx?.ok || !/^yad örtük qalıb/.test(gx?.gecmir || "") || !gx.yad?.length) return gx;
+            const qalan = gx.yad.filter(y => !saxlaKenar(y));
+            if (qalan.length === gx.yad.length) return gx;
+            log(`video: yad örtük — ${gx.yad.length - qalan.length} yazı saxlanan quruluşlu örtüyün içindədir (videonun öz yazısı) — yad sayılmır`);
+            return qalan.length ? { ...gx, yad: qalan } : { ok: true, saxla: true };
+          };
+          let g = suzSaxla(plan ? await onFn(file, plan, olcu.dur, { env, log, tam, planOf }) : { gecmir: "plan qurulmadı — yoxlanmadı" });
           // Örtmək və ya kəsmək (koordinator, 2026-12-01; sahib: yad yazı «ört və ya sil»): statik yazı silinəcəklərə əlavə olunur, keçici
           // kart klipdən kəsilib çıxarılır (video-ortuk.cjs duzelt), sonra yoxlama bir də. Alınmasa klip əvvəlki kimi götürülmür.
           // Tapmanın keçici örtükləri (video-ortuk.cjs tap kecici — yalnız 1–2 kadrda) də buradan kəsilir.
@@ -1659,7 +1669,10 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
             else {
               const f2 = araliq ? kesik : file, dur2 = Math.round((olcu.dur - (araliq || []).reduce((s, k) => s + k.son - k.bas, 0)) * 100) / 100;
               const p2 = kadrPlan(f2, d.sil);
-              const g2 = await onFn(f2, p2, dur2, { env, log, tam, planOf: t => kadrPlan(f2, d.sil, t) });
+              const g2 = suzSaxla(await onFn(f2, p2, dur2, { env, log, tam, planOf: t => kadrPlan(f2, d.sil, t) }));
+              // Sahibin linki (sahib, 2026-12-08: «örtmək rədd etməkdən yaxşıdır»): qalan yad yazı bizim bulanıq yamaq/panel ilə örtülüb
+              // (d.sil) — təkrar yoxlama keçməsə də klip rədd edilmir (üzün üstündə örtülə bilməyən yazı duzelt-də artıq rədd olunub).
+              if (!g2.ok && x.sahib && /^yad örtük qalıb/.test(g2.gecmir || "")) { log(`video: yad örtük — sahibin linki: təkrar yoxlama qalan yazı görür (${g2.gecmir.slice(0, 160)}) — rədd edilmir, yazı örtülür (${d.izah})`); g2.ok = true; g2.ortuldu = true; }
               if (g2.ok) {
                 const kesilen = araliq ? araliq.map(k => `${k.bas.toFixed(1)}–${k.son.toFixed(1)} s`).join(", ") : "";
                 log(`video: yad örtük — ${d.izah}${kesilen ? `; klipdən kəsildi: ${kesilen} (səs fasiləsində)` : ""}; təkrar yoxlama keçdi`);
@@ -1688,11 +1701,25 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
               r.sil = k.sil; j.ortuk = { ...j.ortuk, sil: k.sil }; fs.writeFileSync(xf, JSON.stringify(j, null, 1));
               log(`video: yad örtük — keçici örtük (${kecYad.map(y => `«${y.metn.slice(0, 30)}» ${y.t} s`).join(", ")}) kəsilmədi: klip boyu təmizlənir`);
               try { plan = kadrPlan(file, r.sil); } catch {}
-              g = plan ? await onFn(file, plan, olcu.dur, { env, log, tam, planOf }) : { gecmir: "plan qurulmadı — yoxlanmadı" };
+              g = suzSaxla(plan ? await onFn(file, plan, olcu.dur, { env, log, tam, planOf }) : { gecmir: "plan qurulmadı — yoxlanmadı" });
+              // Sahibin linki: keçici örtük klip boyu bulanıq yamaqla örtülüb (k.sil) — qalan yazı rədd səbəbi deyil (üz qaydası yuxarıda).
+              if (!g.ok && x.sahib && /^yad örtük qalıb/.test(g.gecmir || "")) { log(`video: yad örtük — sahibin linki: yoxlama qalan yazı görür (${g.gecmir.slice(0, 160)}) — rədd edilmir, yazı klip boyu örtülür`); g = { ok: true, ortuldu: true }; }
             }
           }
           const ne = r.sil.length ? "təmizlənmiş kadr" : "kadr";
           if (g.ok) log(`video: yad örtük — montajdan əvvəl yoxlandı: ${ne}larda yad örtük yoxdur`);
+          else if (x.sahib && /^yad örtük qalıb/.test(g.gecmir || "") && g.yad?.length && env.SAHIB_ORT !== "0") {
+            // Sahibin linki (sahib, 2026-12-08: bpthaber «yetiştirmemi istedi» — «örtmək rədd etməkdən yaxşıdır»): qalan yad yazı qutuları (statik,
+            // plan koordinatından mənbəyə çevrilir) bulanıq yamaq/panel kimi silinənlərə əlavə olunur, klip rədd edilmir. Qutu bilinmirsə rədd qalır.
+            const qs = g.yad.map(y => { try { return y.qutu || VO.menbeQutu(y.box, planOf(y.t)); } catch { return null; } });
+            if (qs.every(Boolean)) {
+              const ek = qs.map((q, i) => ({ ...q, tip: q.x1 - q.x0 >= 0.6 ? "zolaq" : "yazi", yazi: String(g.yad[i].metn || "").slice(0, 60) })), sl = VO.qerar([...r.sil, ...ek], r.uzler || []);
+              if (!sl.redd) {
+                r.sil = sl.sil; j.ortuk = { ...j.ortuk, sil: sl.sil, ortuldu: ek.map(q => q.yazi) }; fs.writeFileSync(xf, JSON.stringify(j, null, 1));
+                log(`video: yad örtük — sahibin linki: qalan yad yazı (${ek.map(q => `«${q.yazi}»`).join(", ")}) rədd edilmir, bulanıq yamaq/panel ilə örtülür`);
+              } else redd = `montajdan əvvəl: ${ne}da ${g.gecmir} (örtülə bilmir: ${sl.redd})`;
+            } else redd = `montajdan əvvəl: ${ne}da ${g.gecmir}`;
+          }
           else if (/^yad örtük qalıb/.test(g.gecmir || "")) redd = `montajdan əvvəl: ${ne}da ${g.gecmir}`;
           else log(`video: yad örtük — montajdan əvvəl yoxlanmadı (${g.gecmir}); son qapı yoxlayacaq`);
         }
@@ -1783,6 +1810,17 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
       if (tur === "hava") return null;
     }
   }
+  // Sahibin növbəsi ilk növbədə (sahib, 2026-12-08: «bir video nə qədər çəkir?»): sahibi özü göndərdiyi link növbədədirsə qaynar hadisə,
+  // Azərbaycan namizədləri və digər namizəd axtarışı yoxlanmadan birbaşa o sınanır — avtomatik videonun yerini tutur. Saatın 3–4 yeri (dustur),
+  // gecə, 24 saatlıq hədd və Bakı səhərinin Gemini ehtiyatı qalır; yalnız videolar arasındakı fasilə gözlənmir. Növbədə sınanacaq element
+  // yoxdursa heç nə dəyişmir. Alınmasa adi seçim davam edir. Söndürmək: SAHIB_FASILE=0.
+  if (!only && ["", "avtomatik"].includes(tur) && env.SAHIB_NOVBE !== "0" && env.SAHIB_FASILE !== "0" && !kvotaTemp(now, env)?.az && !dustur(state, now, env)?.dolu) {
+    const dw = post ? due(state, now, opt) : "";
+    if (!dw || /^son video /.test(dw)) {
+      const sx = await sahibSec({ now, state, env, fetch: f, policy: xarici, dir, log, post, hazirla: xvideo, articles, kanalHazirla: kanal, kanalPolicy: policy });
+      if (sx) { log(`video: sahibin növbəsi — namizəd axtarışından əvvəl seçildi${dw ? " (fasilə gözlənilmədi)" : ""}`); return sx; }
+    }
+  }
   // Qaynar hadisə: fasilə və mənbə həddi gözlənmir (qaynarlar, qaynarDue). Mənbənin öz faylı yoxdursa (yalnız real kadr) hadisə
   // QAYNAR_TEKRAR_DEQ dəqiqə yenidən sınanmır (state.qy), adi seçim davam edir.
   const qo = qaynarOptions(env);
@@ -1810,9 +1848,6 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
       const tk = ["", "avtomatik"].includes(tur) ? teziKecid(state, now, env, opt) : "əl ilə";
       // Bakı səhərinin ehtiyatı (kvotaTemp az): fasiləni keçən təzə hadisə də Gemini işlədir — ehtiyata toxunmur.
       if (!tk && kvotaTemp(now, env)?.az) { log("video: Bakı səhərinin Gemini ehtiyatına çatılıb — fasiləni keçən təzə hadisə də gözləyir"); return null; }
-      // Sahibin növbəsi fasiləni gözləmir (sahib, 2026-12-08): sahibi özü göndərdiyi link növbədədirsə birbaşa o sınanır.
-      // Yalnız videolar arasındakı fasilədə: gecə və 24 saatlıq hədd sahibin növbəsi üçün də qalır.
-      if (env.SAHIB_FASILE !== "0" && /^son video /.test(why)) { const sx = await sahibSec({ now, state, env, fetch: f, policy: xarici, dir, log, post, hazirla: xvideo, articles, kanalHazirla: kanal, kanalPolicy: policy }); if (sx) { log("video: sahibin növbəsi — fasilə gözlənilmədi"); return sx; } }
       if (!tk) {
         const deq = num(env.TEZE_KECID_DEQ, 10), env2 = { ...env, AZ_YAS_DEQ: String(Math.min(deq, S.tezeOptions(env).az || deq)) };
         const a2 = { articles, env: env2, now, state, f, policy, cats, dir, log, arxiv, only, opt, post, menbe, kadr, sekil, memo: new Map() };
@@ -1833,8 +1868,6 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
   const D = !only && ["", "avtomatik"].includes(tur) ? dustur(state, now, env) : null;
   if (D) {
     const { b, d } = D, xVarD = Object.keys(dil().x?.movzular || {}).length > 0;
-    // Sahibin növbəsi saatın 4 yerindən asılı deyil (sahib, 2026-12-08): saat doludursa da sahibi göndərdiyi link sınanır (namizəd axtarışı yoxdur).
-    if (D.dolu && env.SAHIB_FASILE !== "0") { const sx = await sahibSec({ now, state, env, fetch: f, policy: xarici, dir, log, post, hazirla: xvideo, articles, kanalHazirla: kanal, kanalPolicy: policy }); if (sx) { log("video: sahibin növbəsi — saatın hədəfi gözlənilmədi"); return sx; } }
     log(`video: düstur — bu saat Instagram-a ${b.cem} video gedib (Azərbaycan ${b.az}, dünya/X ${b.dx}, hesab ${b.hesab}${b.qaynar ? `; qaynar ${b.qaynar} — Azərbaycan payında, dünya/X-in yerini alır` : ""}); ${D.izah}`);
     const dolu = Boolean(D.dolu);
     // Kvota tempi (kvotaTemp): pay aşılıb — dünya/X (sahibin növbəsi xaric), çox aşılıbsa hesab da gözləyir.

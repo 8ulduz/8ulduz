@@ -68,7 +68,7 @@ test("seçim: the Beşiktaş fight (2026-11-26) — 7 small clusters are one eve
   await withOutput(async dir => {
     const state = SV.readState("/yoxdur", now), logs = [], { f } = net(arts, { fayl: { [bizim.sourceUrl]: FX.mp4 } });
     let dunya = 0, xv = 0;
-    const args = (t, env = {}) => ({ articles: arts, env: { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", MARAQLI_VIDEO: "0", ...env }, now: t, state, fetch: f, kadr: KADR_OK, cats: [{ slug: "idman", label: "İdman" }], dir, log: s => logs.push(s),
+    const args = (t, env = {}) => ({ articles: arts, env: { VIDEO_ACAR: "1", GEMINI_API_KEY: "g", MARAQLI_VIDEO: "0", SAHIB_NOVBE: "0", ...env }, now: t, state, fetch: f, kadr: KADR_OK, cats: [{ slug: "idman", label: "İdman" }], dir, log: s => logs.push(s),
       dunya: async () => { dunya++; return { id: "d1".padEnd(16, "0"), tur: "dunya", title: "Dünya", text: "Mətn." }; },
       xvideo: async () => { xv++; return { id: "x1".padEnd(16, "0"), tur: "x", title: "X", text: "Mətn." }; } });
     // X və dünya videosunun vaxtıdır (siyahı boşdur) — amma öz görüntülü yerli xəbər əvvəl gedir.

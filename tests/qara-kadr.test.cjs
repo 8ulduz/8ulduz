@@ -41,6 +41,8 @@ test("zolaq: a wide text band hugging the bottom or top edge (29–40%) is clean
   assert.equal(VO.qerar([{ x0: 0, y0: 0.6, x1: 1, y1: 1, tip: "altyazi" }], []).redd, undefined, "40% aşağıda");
   assert.equal(VO.qerar([{ x0: 0, y0: 0, x1: 1, y1: 0.3, tip: "zolaq" }], []).sil.length, 1, "yuxarıdakı 30% başlıq zolağı");
   assert.match(VO.qerar([{ x0: 0, y0: 0.5, x1: 1, y1: 1, tip: "altyazi" }], []).redd, /kadrın 50%-ni tutur/, "yarısı — rədd");
-  assert.match(VO.qerar([{ x0: 0, y0: 0.3, x1: 1, y1: 0.6, tip: "altyazi" }], []).redd, /kadrın 30%-ni tutur|ortasında, hündür/, "ortadakı — rədd");
+  const orta = VO.qerar([{ x0: 0, y0: 0.3, x1: 1, y1: 0.6, tip: "altyazi" }], []);
+  assert.equal(orta.redd, undefined, "ortadakı 30% blok — videonun quruluşlu örtüyüdür (sahib, 2026-12-08): rədd yox, saxlanır");
+  assert.equal(orta.saxla.length, 1); assert.deepEqual(orta.sil, []);
   assert.match(VO.qerar([alt], [{ x0: 0.3, y0: 0.7, x1: 0.7, y1: 0.98 }]).redd, /üzün üstündədir/, "üzü örtürsə — rədd");
 });
