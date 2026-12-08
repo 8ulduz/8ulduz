@@ -320,6 +320,31 @@ function turkdur(L, w, tanindi, addir = false) {
   return L.tr.has(w) ? [w, ""] : null;
 }
 
+// Türkcə sözün deterministik Azərbaycan qarşılığı (sahib, 2026-12-08: «tünelin» kimi söz üçün videonu rədd etməkdən əvvəl düzəlt):
+// turk.txt-də «kök → qarşılıq» varsa, sözün kökü qarşılıqla əvəz olunur, şəkilçi qalır, böyük hərf saxlanır. Qarşılığı olmayan söz
+// dəyişmir (Gemini düzəlişi və ya rədd). → düzəldilmiş söz və ya "".
+// Qalıq yalnız Azərbaycan hal/cəm/mənsubiyyət şəkilçilərindən ibarətdirsə kök dəyişir: «tünelin» → «tunelin», amma «içində» («için»+«də»)
+// «üçündə» olmur — o, Azərbaycan sözüdür.
+const SEK = /^(?:l[aə]r)?(?:[ıiuü]?[mn])?(?:[dt][aə]n?|n?[ıiuü]n|y?[ıiuü]|y?[aə])?$/u;
+const sekilcidir = q => q === "" || SEK.test(q);
+function turkEvez(L, w) {
+  const lw = lowerAz(w);
+  if (!L.turk.get(lw) && taniyir(L, lw)) return "";   // Azərbaycan sözü («içində», «içindən») — türk kökü ilə başlasa da dəyişmir; turk.txt-dəki sözün özü («için») lüğət onu təsadüfən tanısa da dəyişir
+  let kok = "", yeni = "";
+  if (L.turk.get(lw)) { kok = lw; yeni = L.turk.get(lw); }
+  else for (let n = lw.length - 1; n >= Math.max(4, lw.length - 7); n--) { const k = lw.slice(0, n); if (L.turk.get(k) && sekilcidir(lw.slice(n))) { kok = k; yeni = L.turk.get(k); break; } }
+  if (!kok) return "";
+  const son = w.slice(kok.length);
+  if (/^\p{Lu}/u.test(w)) yeni = yeni[0].toLocaleUpperCase("az") + yeni.slice(1);
+  return yeni + son;
+}
+function turkDuzelt(text, { dil: kod = "az" } = {}) {
+  if (!varmi(kod)) return { text: String(text ?? ""), duzelis: [] };
+  const L = lugat(kod), duzelis = [];
+  const t = String(text ?? "").replace(/\p{L}+/gu, w => { const y = turkEvez(L, w); if (!y || y === w) return w; duzelis.push({ evvel: w, sonra: y }); return y; });
+  return { text: t, duzelis };
+}
+
 // Bir hərf dəyişəndə tanış söz alınırmı («stadondan» → «stadiondan»). Yalnız uzun sözdə (qısa sözdə təsadüfi oxşarlıq çoxdur) və
 // yalnız arxivdə ən azı OXSAR_SAY dəfə keçən formaya görə (korpus.txt və ya tezlik.txt). Nadir ad («Salahov») yazı səhvinin «düzgün»
 // forması sayılmır: «Malahov» ad kimi qalır.
@@ -1243,5 +1268,5 @@ function main(argv = process.argv.slice(2)) {
 
 if (require.main === module) process.exitCode = main();
 
-module.exports = { lugat, varmi, ahengDuzelt, ahengle, MECBURI, boyukBasla, duzelir, yol, taniyir, turkdur, oxsar, noqteli, yaziYoxla, metnYoxla, videoYoxla, izah, skelet, sade, menbedeVar, menbeAdlari, adQoru, YAZDIR, MURACIET, muracietCinsi,
+module.exports = { turkDuzelt, turkEvez, lugat, varmi, ahengDuzelt, ahengle, MECBURI, boyukBasla, duzelir, yol, taniyir, turkdur, oxsar, noqteli, yaziYoxla, metnYoxla, videoYoxla, izah, skelet, sade, menbedeVar, menbeAdlari, adQoru, YAZDIR, MURACIET, muracietCinsi,
   lowerAz, NOV_AD, SERT, OZU, YUMSAQ, YUMSAQ_MAX, KOK, DS, feilTekrari };

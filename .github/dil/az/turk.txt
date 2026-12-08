@@ -107,3 +107,5 @@ hakem → hakim
 gol → qol
 lig → liqa
 kulüp → klub
+tünel → tunel
+hele → hələ

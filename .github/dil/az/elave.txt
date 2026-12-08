@@ -55,3 +55,8 @@ skandal
 xəyalət                 # «xəyalət şəhəri» (2026-12-01: ahəng qaydası onu «xəyal+at» sayıb «xəyalat» edirdi — arxivdə işlənir, lüğətdə yox idi)
 vəssalam                # danışıq dili: «vəssalam» (iş 46621986757 altyazısı)
 oferta                  # «icbari sığorta ofertası» (sığorta termini; lüğətdə «ofert» kökü var — ahəng qaydası «ofertə» etməsin)
+
+# 2026-12-08: türk xəbər siyahısında (tr.txt) olan, amma Azərbaycan dilində də düzgün sözlər (sahib: «biraz» — «tərcümə yoxlamadan keçmədi:
+# dil: «biraz» — türkcə söz» — əlil arabası videosu 2129566527934370005 səhvən rədd olundu).
+biraz
+birazdan
