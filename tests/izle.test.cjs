@@ -214,3 +214,27 @@ test("izlə: a broken numeric entity in a title does not crash the delivery", ()
   assert.equal(out.length, 1);
   assert.match(out[0].caption || out[0].text, /Fənərbağça &amp;#99999999; qalib gəldi\s+Ә/);
 });
+
+// Boşluqsuz zəncir (2026-12-08, sahib: «Göndərdim cavab vermədi»): bot növbəti işi bitməzdən əvvəl özü dispatch edir; yeni iş concurrency
+// növbəsində gözləyir və cari iş bitən kimi başlayır. Bot erkən düşərsə dispatch ləğv olunur (nəzarətçi başladır).
+test("izlə: the Bot step queues the next run before it ends, and cancels that dispatch when the bot stops early", () => {
+  const wf = fs.readFileSync(path.join(root, ".github/workflows/izle.yml"), "utf8");
+  assert.match(wf, /sleep "\$\{IZLE_NOVBETI_S:-2760\}" && gh workflow run izle\.yml --ref main/);
+  assert.match(wf, /IZLE_RUN_MS: "3000000"/, "dispatch (46 dəq) botun 50 dəqiqəlik işindən əvvəldir");
+  // Real bash: bot tez bitir → dispatch gedir? Xeyr. Bot gec bitir → dispatch bir dəfə gedir.
+  const { spawnSync } = require("child_process"), os = require("os");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "izle-")), log = path.join(dir, "gh.log");
+  fs.writeFileSync(path.join(dir, "gh"), `#!/bin/sh\necho "$@" >> ${log}\n`, { mode: 0o755 });
+  const sk = (s, bot) => {
+    fs.rmSync(log, { force: true });
+    const body = `set +e\n( sleep "\${IZLE_NOVBETI_S:-2760}" && gh workflow run izle.yml --ref main ) >/dev/null 2>&1 &\nnovbeti=$!\n${bot}\nkod=$?\npkill -P "$novbeti" 2>/dev/null; kill "$novbeti" 2>/dev/null\nexit "$kod"\n`;
+    const r = spawnSync("bash", ["-e", "-c", body], { env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, IZLE_NOVBETI_S: String(s) }, encoding: "utf8" });
+    return { kod: r.status, gh: fs.existsSync(log) ? fs.readFileSync(log, "utf8").trim() : "" };
+  };
+  const tez = sk(1, "exit 3");
+  assert.equal(tez.kod, 3, "botun çıxış kodu saxlanır");
+  assert.equal(tez.gh, "", "bot dispatch-dən əvvəl düşdü — növbəti iş növbəyə qoyulmur");
+  const gec = sk(0.2, "sleep 0.8; exit 0");
+  assert.equal(gec.kod, 0);
+  assert.equal(gec.gh, "workflow run izle.yml --ref main", "bot hələ işləyərkən növbəti iş dispatch olunur");
+});
