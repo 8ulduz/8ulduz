@@ -1529,8 +1529,17 @@ async function basliqDuzelt(x, { dir, env = process.env, fetch: f = globalThis.f
   try {
     q = await qisaFn(x.qisa || "", [x.esli?.metn, x.text].filter(Boolean).join(" "), env, { title, text: S.clean(x.text || ""), log }, f);
   } catch (e) { log(`video: qısa başlıq — Gemini sorğusu alınmadı (${String(e?.message || e).slice(0, 100)})`); }
-  if (q && qaydadan(q) && !VX.basliqXeta({ title, qisa: q })) yol = "Gemini";
-  else { q = VX.basliqQisalt(title); yol = "söz sərhədində qısaldıldı"; }
+  if (q && qaydadan(q) && !VX.basliqXeta({ title, qisa: q }) && VX.basliqCumleTam(q)) yol = "Gemini";
+  else {
+    // Söz sərhədində kəsmə yalnız tam cümlə qalırsa (son söz feildir; VX.basliqQisalt, sahib, 2026-12-08: Şanlıurfa — ekranda
+    // «…barmağı qopan qız uşağını» feilsiz qaldı). Yarımçıq olarsa Gemini-dən bir dəfə də qısa, tam cümlə istənir; alınmasa əvvəlki rədd.
+    q = VX.basliqQisalt(title); yol = "söz sərhədində qısaldıldı";
+    if (!q) {
+      try { q = await qisaFn("", [x.esli?.metn, x.text].filter(Boolean).join(" "), env, { title, text: S.clean(x.text || ""), log }, f); } catch {}
+      yol = "Gemini (ikinci cəhd, tam cümlə)";
+      if (q && !(qaydadan(q) && !VX.basliqXeta({ title, qisa: q }) && VX.basliqCumleTam(q))) q = "";
+    }
+  }
   if (!q || !qaydadan(q) || VX.basliqXeta({ title, qisa: q })) { log(`video: başlıq 2 sətrə sığmır, qısa başlıq alınmadı — «${title}»`); return ""; }
   x.qisa = q;
   try { const xf = path.join(dir, "xeber.json"), j = JSON.parse(fs.readFileSync(xf, "utf8")); fs.writeFileSync(xf, JSON.stringify({ ...j, qisa: q }, null, 1)); } catch {}
@@ -2225,6 +2234,14 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   const x = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
   let meta = {};
   try { meta = JSON.parse(fs.readFileSync(path.join(dir, "video.json"), "utf8")); } catch {}
+  // Hal şəkilçisi (dil-qrammatika.cjs; sahib, 2026-12-08: Şanlıurfa — paylaşım təsvirində «xəstəxana çatdırıb»): IG/FB təsviri xeber.json-dan
+  // yazılır, montaj onu dəyişmir — paylaşmadan əvvəl burada da düzəldilir.
+  {
+    const GQ = require("./dil-qrammatika.cjs"), giris = {};
+    for (const k of ["title", "text", "qisa"]) if (typeof x[k] === "string" && x[k]) giris[k] = x[k];
+    const r = await GQ.duzelt(giris, { gemini: GQ.geminiOf({ env, fetch: f, log }), log });
+    for (const z of r.duzelis) { x[z.sahe] = r.obj[z.sahe]; log(`video: qrammatika (${z.yol}) — paylaşım ${z.sahe}: «${z.evvel}» → «${z.sonra}»`); }
+  }
   // Dayandırılmış sahib elementi (xeber.json/video.json «dayan»): yalnız önizləmədir, heç bir şəbəkəyə getmir (ikinci bağlılıq; birincisi xHazirla).
   if (x.dayan || meta.dayan) { log(`::error::video: sahibin növbəsində dayandırılıb — paylaşılmır (${String(x.dayan || meta.dayan).slice(0, 160)})`); return { posted: [], failed: [], dayan: true }; }
   // Maraqlı rubrika söndürülüb (2026-11-26): hazır video da şəbəkəyə getmir (yalnız MARAQLI_VIDEO=1 açır).

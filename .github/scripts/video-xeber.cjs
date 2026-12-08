@@ -167,8 +167,27 @@ const BASLIQ_ARTIQ = [/(?<![\p{L}])hər gün(?![\p{L}])/u, ...["nəhəng", "inan
 const BASLIQ_SON_SOZ = new Set(["və", "ilə", "üçün", "ki", "da", "də", "bu", "o", "həm", "hər", "bir", "olan", "kimi", "görə", "sonra", "əvvəl", "qarşı",
   "tərəfindən", "haqqında", "ya", "yaxud", "amma", "lakin", "isə", "ən", "çox", "gün"]);
 const basliqSonAsili = w => { const s = String(w || ""); return BASLIQ_SON_SOZ.has(s) || (s === s.toLocaleLowerCase("az") && s.length >= 5 && /(?:ın|in|un|ün|an|ən)$/u.test(s)); };
+// Qısaldılmış başlıq yarımçıq cümlə olmasın (sahib, 2026-12-08: Şanlıurfa — «…barmağı qopan qız uşağını» ekranda, feil yoxdur):
+// son söz feilə oxşamalıdır (keçmiş, nəqli keçmiş, indiki, gələcək, əmr/məsdər, -malı). Şübhəli halda qısaldılmır ("" → əvvəlki rədd qalır).
+const FEIL_SON = /(?:dı|di|du|dü|tı|ti|tu|tü|ıb|ib|ub|üb|mış|miş|muş|müş|yır|yir|yur|yür|ıyır|iyir|uyur|üyür|acaq|əcək|yacaq|yəcək|malı|məli|maq|mək|sın|sin|sun|sün|aydı|ər|ar|ır|ir|ur|ür)$/iu;
+const FELI_SIFET_SON = /(?:an|ən|dığı|diyi|duğu|düyü|dığı|acaq|əcək)$/iu;
+function basliqCumleTam(k) {
+  // Yalnız yarımçıq sonluğu rədd edir (sahib qərarı 2026-12-08): çıxma/yönlük hal şəkilçili son söz (predikatsız), bağlayıcı/asılı söz,
+  // «…», hərf-yarı kəsilmə. «Mədinədə zəvvarlar üçün açılan çətirlərin işləmə mexanizmi» kimi ad birləşməsi tamdır.
+  const raw = clean(k);
+  if (/[…]|\.{2,}$/u.test(raw)) return false;
+  const w = raw.replace(/[.!?]+$/u, "").split(" ").filter(Boolean);
+  if (w.length < 2) return false;
+  const son = w.at(-1).replace(/[«»"“”(),;:]+/gu, ""), kicik = son.toLocaleLowerCase("az");
+  if (!son || BASLIQ_SON_SOZ.has(kicik)) return false;
+  if (/^[\p{L}]$/u.test(son)) return false;                                     // tək hərflə bitir — söz kəsilib
+  if (/(?:ını|ini|unu|ünü)$/iu.test(son) && son.length >= 5) return false;                    // təsirlik hal: «uşağını»
+  if (/(?:ya|yə)$/iu.test(son) && son.length >= 8 && !FEIL_SON.test(son)) return false;      // yönlük hal: «xəstəxanaya»
+  if (/(?:ın|in|un|ün)$/u.test(son) && son === son.toLocaleLowerCase("az") && son.length >= 5 && w.length > 2 && !FEIL_SON.test(son)) return false; // yiyəlik hal: «çətirlərin»
+  return true;
+}
 function basliqQisalt(title) {
-  const t = clean(title).replace(/[.!?;:,…–—-]+$/u, "").trim(), sigir = s => Boolean(s && basliqSigir(s)), soz = s => s.split(" ").filter(Boolean).length;
+  const t = clean(title).replace(/[.!?;:,…–—-]+$/u, "").trim(), sig0 = s => Boolean(s && basliqSigir(s)), sigir = s => sig0(s) && (s === t || basliqCumleTam(s)), soz = s => s.split(" ").filter(Boolean).length;
   if (!t) return "";
   if (sigir(t)) return t;
   let s = t;
@@ -281,7 +300,7 @@ function prepare(a, opt = {}) {
   if (!title) throw new Error("başlıq yoxdur");
   const footage = Boolean(opt.footage), tur = a.tur === "maraqli" ? "maraqli" : "xeber";
   // Başlıq 2 sətirdir (BASLIQ) — görüntülü və görüntüsüz videoda; sığmırsa video hazırlanmır (kəsilmir, «…» yoxdur).
-  const head = iriBasliq(title, clean(a.qisa));
+  let head = iriBasliq(title, clean(a.qisa));
   if (!head) throw qapiXeta(basliqXeta(a));
   // Altyazı ekranda yoxdur (sahib, 2026-12-06): mətn yalnız səsə gedir (say); hissələrə bölünmə oxunuşun nəfəsi üçün qalır.
   const sentences = captionSentences(bodyText(a), footage ? CAPF : CAP), chunks = sentences.flat();
@@ -299,8 +318,15 @@ function prepare(a, opt = {}) {
   // («Xudat | Məmmədovun», «azalaraq | 3 565,2 dollar» böyük hərflə, rəqəmlə başlayır) dörddə birini buraxırdı.
   // say: səsə gedən hissələr — altyazılar və sonluq (abunə çağırışı); başlıq yoxdur (quietHead).
   // Kino (video-kino.cjs; koordinator, 2026-12-06): filmin istinadı videoda həmişə var — VIDEO_MENBE-dən asılı deyil, iki sətir (filmSetirleri).
-  const film = filmSetirleri(a);
-  return { id: a.id, title, head, chunks, label, when: bakuTime(a.publishedAt), source, menbeSetir, menbe: film ? true : opt.menbe ?? menbeAcik(), ...(film ? { film } : {}), footage, quietHead: true, tur,
+  const film = kinoMu(a) ? null : filmSetirleri(a);
+  // Kino (sahib, 2026-12-08): ekranda YALNIZ filmin adı («Sehrli xalat (1964)») — səhnəni izah edən başlıq, «KİNO» nişanı, rejissor sətri,
+  // altyazı yoxdur.
+  if (kinoMu(a)) {
+    const ad = kinoAdi(a);
+    const h = ad && basliqSigir(ad);
+    if (h) { head = h; }
+  }
+  return { id: a.id, title, head, kino: kinoMu(a) || undefined, chunks: kinoMu(a) ? [] : chunks, label, when: bakuTime(a.publishedAt), source, menbeSetir, menbe: film ? true : opt.menbe ?? menbeAcik(), ...(film ? { film } : {}), footage, quietHead: true, tur,
     say: [...chunks, abune(tur).say], davam: [...sentences.flatMap(s => s.map((_, j) => j > 0)), false] };
 }
 
@@ -406,8 +432,23 @@ const IDMAN_RE = /[iİ]dman|futbol|sport/iu;
 // türkcə danışan vətəndaşın nitqi diktorla tərcümə olundu, tərcümə də yanlış idi): tanınmayan növ xəbər sayılmır; kanal klipində xarici danışığın
 // tərcüməsi diktorla yox, altyazı ilə gedir (dublajNov) — kanal klipində diktor yalnız xəbər mətninin özünü oxuyur, xarici nitqi səsləndirmir.
 const XEBER_TUR = new Set(["xeber", "dunya", "hava", "kanal", "news", "own", "sayt", "site"]);
+// Qlobal qayda (sahib, 2026-12-08): öz səsi olan HEÇ BİR videoda diktor yoxdur — xəbər də daxil; klipin orijinal səsi qalır, xarici
+// danışıq azərbaycanca altyazı ilə (kino istisna: yalnız filmin adı). Diktor yalnız mənbəyində mənalı səs olmayan (səs yoxdur / musiqi)
+// xəbər videosunda. Səs varlığı: video_qrup.py ölçüsü (xeber.json ses_qrup: audio, db, qrup, səbəb); ölçü yoxdursa real klip varsa səsli sayılır.
+const SESSIZ_DB = -50;
+function menbeSesli(a) {
+  const q = a?.ses_qrup;
+  if (q && typeof q === "object") {
+    if (q.audio === false) return false;
+    if (Number.isFinite(Number(q.db)) && q.db !== null && Number(q.db) < SESSIZ_DB) return false;
+    if (Number(q.grup) === 3 && /mahnı|musiqi/iu.test(String(q.sebeb || ""))) return false;
+    if (q.audio === true) return true;
+  }
+  return Boolean(a?.menbeVideo?.file);
+}
 function diktorluNov(a, env = process.env) {
   if (env.VIDEO_DIKTOR_XEBER === "0") return true;
+  if (menbeSesli(a)) return false;
   const tur = String(a?.tur || a?.kind || ""), movzu = String(a?.movzu || "");
   if (tur === "maraqli" || tur === "hesab") return false;
   if (movzu === "idman" || IDMAN_RE.test(String(a?.category || ""))) return false;
@@ -745,6 +786,12 @@ function vurgu(lines, on = assColor(COLOR.orange), off = assColor(COLOR.white)) 
 // Kino istinadı (xeber.json film_kredit: «Film: "Ad" (il), rejissor …») → iki sətir: film və il; rejissor.
 // Sətir blokun enindən (FOOT_W) genişdirsə şrift 30-dan 24-ə qədər kiçilir. Yoxdursa null.
 const FILM_FS = [30, 28, 26, 24], FILM_LH = 38;
+const kinoMu = a => a?.kind === "kino" || a?.tur === "kino";
+function kinoAdi(a) {
+  const f = a?.film || {};
+  if (!f.ad) return "";
+  return `${clean(f.ad)}${f.il ? ` (${f.il})` : ""}`;
+}
 function filmSetirleri(a) {
   const k = clean(a?.film_kredit || "");
   if (!k) return null;
@@ -778,7 +825,7 @@ function assFootage(p, tl, dlg) {
   // qutunun kənarı \bord8 — yazıdan 8 px).
   const lw = Math.round(LOGO.w * LF.logoH / LOGO.h);
   dlg(3, 0, out + 0.3, "Brand", `{\\an1\\pos(${x},${b.logoY + LF.logoH})\\fs${LF.logoH}}${BRAND_ASS}`);
-  dlg(3, 0, out + 0.3, "Chip", `{\\an4\\pos(${x + lw + LOGO_ARA + 8},${b.logoY + LF.logoH / 2})\\fs28\\bord8${fade}}${assText(p.label)}`);
+  if (!p.kino) dlg(3, 0, out + 0.3, "Chip", `{\\an4\\pos(${x + lw + LOGO_ARA + 8},${b.logoY + LF.logoH / 2})\\fs28\\bord8${fade}}${assText(p.label)}`);   // kino: nişan yoxdur (sahib, 2026-12-08)
   // Başlıq: blokun içində, vurğulu; kölgə ilə (açıq görüntüdə də oxunsun).
   // Sətirlər ayrıca (HEAD_LH): libass-ın sətir arası iri ölçüdə boşluq qoyurdu.
   vurgu(p.head.lines).forEach((ln, i) => {
@@ -1557,6 +1604,15 @@ async function render(a, out, opt = {}) {
     .map(x => { if (x.w > 0 && x.h > 0) return x; try { const m = probe(x.file); return { ...x, w: m.width, h: m.height }; } catch { return null; } })
     .filter(x => x && x.w > 0 && x.h > 0);
   if (sekiller.length) { menbe = clean(a.goruntuMenbe) || clean(a.source) || "Mənbə"; a = { ...a, goruntuMenbe: menbe }; }
+  // Hal şəkilçisi (dil-qrammatika.cjs; sahib, 2026-12-08: Şanlıurfa — «xəstəxana çatdırıb» → «xəstəxanaya çatdırıb»): başlıq, qısa başlıq və
+  // paylaşım mətni (video.json → IG/FB/YouTube təsviri) montajdan əvvəl düzəldilir.
+  {
+    const GQ = require("./dil-qrammatika.cjs"), d = {}, giris = {};
+    for (const k of ["title", "qisa", "text"]) if (typeof a?.[k] === "string" && a[k]) giris[k] = a[k];
+    const r = await GQ.duzelt(giris, { gemini: GQ.geminiOf({ env: process.env, log }), log });
+    for (const z of r.duzelis) { d[z.sahe] = r.obj[z.sahe]; log(`video: qrammatika (${z.yol}) — ${z.sahe}: «${z.evvel}» → «${z.sonra}»`); }
+    if (Object.keys(d).length) a = { ...a, ...d };
+  }
   const p = prepare(a, { cats, footage: clips.length > 0 || sekiller.length > 0 });
   p.cagiris = cagirisQolu(opt.now ?? Date.now());
   // klip_boyu (X videosu): video ən azı klipin uzunluğu qədər (həddə qədər) davam edir — baxılan şey görüntünün özüdür.
@@ -1598,19 +1654,20 @@ async function render(a, out, opt = {}) {
   // Diktor yalnız xəbərdə (diktorluNov; sahib, 2026-12-07): xəbər olmayan real klipdə diktor yoxdur — klipin öz səsi, ekranda izah yazısı
   // (p.chunks, oxuma sürəti ilə); xarici danışıq diktorla yox, altyazı ilə (tercumeParcala, danışığın anında — klipPlani p.tercumeVaxt).
   const envD = opt.env || process.env, diktorsuz = Boolean(mv && p.klip_s > 0 && (!diktorluNov(a, envD) || (tc && !dublajNov(a, envD))));
-  if (diktorsuz && tc) {
+  const novAd = menbeSesli(a) ? "klipin öz səsi var — qlobal qayda: diktor yoxdur" : `xəbər deyil (${a.tur || "xeber"}${a.movzu ? `, ${a.movzu}` : ""})`;
+  if (diktorsuz && tc && !kinoMu(a)) {
     const parca = tercumeParcala(tc.seqmentler);
     p.chunks = parca.map(x => x.az); p.say = [...p.chunks, p.say.at(-1)]; p.davam = p.say.map(() => false);
     p.tercumeVaxt = parca.map(x => [x.b, x.s]); p.klip_bas = 0;
     a = { ...a, orijinal_ses: true, ses: false };
     delete a.yalniz_basliq;
-    log(`video: xəbər deyil (${a.tur || "xeber"}${a.movzu ? `, ${a.movzu}` : ""}) — diktorsuz; tərcümə (${tc.dil || "?"}) altyazı ilə: ${tc.seqmentler.length} seqment → ${parca.length} altyazı, əhatə ${Math.round(tc.ehate * 100)}%`);
+    log(`video: ${novAd} — diktorsuz; tərcümə (${tc.dil || "?"}) altyazı ilə: ${tc.seqmentler.length} seqment → ${parca.length} altyazı, əhatə ${Math.round(tc.ehate * 100)}%`);
   } else if (diktorsuz) {
     a = { ...a, orijinal_ses: true, ses: false };
-    log(`video: xəbər deyil (${a.tur || "xeber"}${a.movzu ? `, ${a.movzu}` : ""}) — diktorsuz: klipin öz səsi, ekranda izah yazısı (${p.chunks.length} hissə)`);
+    log(`video: ${novAd} — diktorsuz: klipin öz səsi, ekranda izah yazısı (${p.chunks.length} hissə)`);
   }
   // Altyazı yoxdur (sahib, 2026-12-06) — yalnız xəbərdə: tərcümə diktorla oxunur (DUBLAJ, dublajPlan) — orijinal səs altda, ekranda yazı yoxdur.
-  if (tc && p.klip_s > 0 && !p.tercumeVaxt) {
+  if (tc && p.klip_s > 0 && !p.tercumeVaxt && !kinoMu(a)) {
     p.chunks = []; p.say = [p.say.at(-1)]; p.davam = [false]; p.klip_bas = 0;
     p.dublaj = tc.seqmentler;
     a = { ...a, orijinal_ses: true, ses: false };
@@ -1758,7 +1815,7 @@ function mp4Qutu(buf) {
   return { moov: !!moov, faststart: !!moov && (!mdat || moov.o < mdat.o), elst };
 }
 
-module.exports = { FON_BULANIQ, MONTAJ_TIMEOUT_MS, filmSetirleri, FILM_LH, oxuMuddeti, ALTYAZI_OXU_MAX_S, mp4Qutu, diktorluNov, dublajNov, SES_SONME_S, KLIP_SON_PAY_S, DUBLAJ, dublajPlan, dublajAudio, nitqAraligi, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, DIKTORSUZ_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, basliqQisalt, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { FON_BULANIQ, MONTAJ_TIMEOUT_MS, filmSetirleri, basliqCumleTam, FILM_LH, oxuMuddeti, ALTYAZI_OXU_MAX_S, mp4Qutu, diktorluNov, menbeSesli, dublajNov, SES_SONME_S, KLIP_SON_PAY_S, DUBLAJ, dublajPlan, dublajAudio, nitqAraligi, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, DIKTORSUZ_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, basliqQisalt, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,

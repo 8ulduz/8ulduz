@@ -93,8 +93,11 @@ test("oxunuş: foreign speech never goes untranslated — a short clip with no r
   await assert.rejects(V.render({ ...x, tercume: kenar(30.2) }, path.join(dir, "video.mp4"), opt(30)), e => !qapi.test(String(e?.message)));
   await assert.rejects(V.render({ ...x, tercume: kenar(31) }, path.join(dir, "video.mp4"), opt(30)), /danışıq 31\.0 s-ə qədərdir, fayl 30\.0 s — tərcümənin vaxtları faylla uyğun deyil/);
   // Tərcümə yolu (orijinal səs + tərcümə) diktorladır (koordinator, 2026-12-06): klipin səsi yoxdursa və ya diktor alınmırsa video hazırlanmır.
-  await assert.rejects(V.render({ ...x, tercume: kenar(30.2) }, path.join(dir, "video.mp4"), opt(30)), /diktorlu tərcümə: klipin səsi yoxdur — video hazırlanmır/);
-  await assert.rejects(V.render({ ...x, tercume: kenar(30.2) }, path.join(dir, "video.mp4"), { ...opt(30), probe: () => ({ acodec: "aac" }), dublajSes: () => null }),
+  // Qlobal qayda (2026-12-08): klipin öz səsi varsa diktor yoxdur — tərcümə altyazıdır, dublyaj yoxdur; diktor yalnız mənbəyin səsi olmayan (ses_qrup.audio=false) xəbərdə.
+  const sessiz = { ...x, ses_qrup: { ...qrup2, audio: false } };
+  await assert.rejects(V.render({ ...x, tercume: kenar(30.2) }, path.join(dir, "video.mp4"), opt(30)), e => !/diktorlu tərcümə/.test(String(e?.message)));
+  await assert.rejects(V.render({ ...sessiz, tercume: kenar(30.2) }, path.join(dir, "video.mp4"), opt(30)), /diktorlu tərcümə: klipin səsi yoxdur — video hazırlanmır/);
+  await assert.rejects(V.render({ ...sessiz, tercume: kenar(30.2) }, path.join(dir, "video.mp4"), { ...opt(30), probe: () => ({ acodec: "aac" }), dublajSes: () => null }),
     /diktorlu tərcümə: diktorun səsi alınmadı — tərcüməsiz video hazırlanmır/);
   // Qrup 3 (danışıq yoxdur) qısa klipdə əvvəlki kimi gedə bilər.
   await assert.rejects(V.render({ ...x, ses_qrup: { ...qrup2, grup: 3 } }, path.join(dir, "video.mp4"), opt(9.1)), e => !/tərcüməsiz/.test(String(e?.message)));

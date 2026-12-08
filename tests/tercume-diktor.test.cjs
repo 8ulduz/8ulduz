@@ -102,14 +102,11 @@ test("diktor: render takes the translation path with the narrator (no caption), 
     const opt = spans => ({ policy: () => "", cats, log: s => logs.push(s), base: dir, voice: false, env: { VIDEO_SERHED: "0", VIDEO_SAHNE: "0" },
       menbeKlip: f => ({ file: f, w: 720, h: 1280, dur: 22 }), probe: () => ({ acodec: "aac" }),
       dublajSes: segs => { ses.push(segs.map(s => s.az)); return { file: path.join(dir, "diktor.wav"), parts: spans }; } });
-    // Sığmır: montajdan əvvəl qapı, səbəb jurnalda.
-    await assert.rejects(V.render(x, path.join(dir, "video.mp4"), opt([[0, 3.5], [3.5, 13], [13, 15]])), e => e.qapi === true && /diktorlu tərcümə: diktorun 2-ci seqmenti .* sığmır — mətn kəsilmir/.test(e.message));
-    assert.deepEqual(ses[0], SEG.map(s => s.az), "diktor bütün tərcüməni oxuyur");
-    // Sığır: diktorlu yol (ffmpeg burada yoxdur — montaj addımında düşür, qapı deyil).
-    logs.length = 0;
-    await assert.rejects(V.render(x, path.join(dir, "video.mp4"), opt([[0, 3.5], [3.5, 8.9], [8.9, 11]])), e => e.qapi !== true);
-    assert.ok(logs.some(s => /tərcümə \(en\) — 3 seqment diktorla/.test(s)) && logs.some(s => /diktorlu tərcümə — 3 seqment öz anında, orijinal səs altda/.test(s)), logs.join("\n"));
-    assert.ok(!logs.some(s => /altyazı/.test(s) && /tərcümə/.test(s)), "tərcümə altyazısı yoxdur");
+    // Qlobal qayda (sahib, 2026-12-08): öz səsi olan klipdə diktor yoxdur — xarici danışıq altyazı ilə; diktorun «sığmır» qapısı işləmir.
+    await assert.rejects(V.render(x, path.join(dir, "video.mp4"), opt([[0, 3.5], [3.5, 13], [13, 15]])), e => e.qapi !== true);
+    assert.equal(ses.length, 0, "diktor çağırılmır");
+    assert.ok(logs.some(s => /tərcümə \(en\) altyazı ilə/.test(s)), logs.join("\n"));
+    assert.ok(!logs.some(s => /seqment diktorla/.test(s)), logs.join("\n"));
   } finally { mock.timers.reset(); fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
@@ -143,6 +140,7 @@ test("diktor: the coverage gate counts no-voice lines (dubbed + no-voice ≥ 90%
     await assert.rejects(V.render(x({ ehate: 0.7, diktorsuz_pay: 0.25 }), path.join(dir, "video.mp4"), opt), e => qapi(e) && /\(\+ diktorsuz 25%\)/.test(e.message), "tərcümənin özü 70% < 75%");
     logs.length = 0;
     await assert.rejects(V.render(x({ ehate: 0.8, diktorsuz_pay: 0.15 }), path.join(dir, "video.mp4"), opt), e => e.qapi !== true, "qapıdan keçir (ffmpeg burada yoxdur)");
-    assert.ok(logs.some(s => /əhatə 80% \+ diktorsuz 15% \(orijinal səs\)/.test(s)), logs.join("\n"));
+    // Qlobal qayda (sahib, 2026-12-08): səsli klip — tərcümə altyazı ilə, diktor yoxdur.
+    assert.ok(logs.some(s => /tərcümə \(en\) altyazı ilə: 3 seqment.*əhatə 80%/.test(s)), logs.join("\n"));
   } finally { mock.timers.reset(); fs.rmSync(dir, { recursive: true, force: true }); }
 });

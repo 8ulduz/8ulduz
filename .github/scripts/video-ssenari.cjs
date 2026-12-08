@@ -239,7 +239,9 @@ function qisaBasliq(s) {
   const t = dilLatin(clean(s)).replace(/[.!?;:,–—-]+$/u, "").trim();
   // Ekrana sığma (sahib, 2026-12-06: «başlığa 2 sətir (şrift ona uyğunlaşsın)»): video-xeber.cjs basliqSigir ilə 2 sətrə (ən kiçik ölçü
   // BASLIQ.min) sığmayan atılır (kəsilmir, «…» yoxdur) — qisaSigan yenisini istəyir.
-  return t.length >= 12 && t.length <= 44 && !/…|\.\.\./.test(t) && require("./video-xeber.cjs").basliqSigir(t) ? t : "";
+  // Simvol həddi 44 → 70 (sahib, 2026-12-08: Şanlıurfa/bpthaber — Gemini-nin tam cümləsi «Motosikletçi barmağı qopan qızı xəstəxanaya
+  // çatdırdı» (52 simvol) 44 həddinə görə atıldı, sonra söz sərhədində yarımçıq kəsildi). Əsl hədd ekrana sığmadır (basliqSigir, 2 sətir).
+  return t.length >= 12 && t.length <= 70 && !/…|\.\.\./.test(t) && require("./video-xeber.cjs").basliqSigir(t) ? t : "";
 }
 // Qısa başlıq ekranda iri yazılır — dil qapısından keçməlidir (sahib, 2026-11-29: «Düzgün yazan … həll tap»). Böyük hərflə başlayır;
 // sərt sinifdən söz, yazı səhvinə oxşayan və ya naməlum söz varsa qısa başlıq atılır: montaj tam başlığı (o, qapıdan keçib) yazır.
@@ -271,8 +273,9 @@ function qisaDilli(s, menbe = "", env = process.env, { title = "", text = "", lo
 // ən kiçik ölçüdə 2 sətrə sığmırsa — Gemini-dən bir dəfə daha qısa başlıq istənir, o da eyni qapılardan keçir (qisaDilli). Alınmasa "":
 // seçim namizədi atır (sosial-video.cjs basliqXeta), montaj sığmayan başlıqla video hazırlamır.
 const QISA_YENI = `Videonun ekranında iri hərflə yazılan qısa başlıq lazımdır. Əvvəlki variant qəbul olunmadı ({sebeb}).
-Qayda: {dil}, 16–34 simvol, ekranda ən çox 2 sətir, xəbərin əsası, tam sözlərlə, yalnız aşağıdakı başlıq və mətndəki faktlar,
-«…» və sonda nöqtə yoxdur. Yalnız JSON qaytar: {"qisa": "..."}
+Qayda: {dil}, 16–60 simvol, ekranda ən çox 2 sətir, xəbərin əsası, tam sözlərlə, yalnız aşağıdakı başlıq və mətndəki faktlar,
+«…» və sonda nöqtə yoxdur. TAM CÜMLƏ olsun: kim nə etdi — sonunda feil (məs. «çatdırdı», «baş verdi»); feilsiz yarımçıq ifadə
+(«…barmağı qopan qız uşağını») olmaz. Hal şəkilçiləri düzgün olsun (xəstəxanaya çatdırdı). Yalnız JSON qaytar: {"qisa": "..."}
 
 Başlıq: {title}
 Mətn: {text}`;
@@ -959,4 +962,4 @@ const BANK = ["Pixabay", "Pexels"];
 const kredit = klip => [...new Set((klip || []).map(k => clean(k.kredit || k.p)).filter(Boolean))]
   .sort((a, b) => BANK.includes(a) - BANK.includes(b)).join(", ");
 
-module.exports = { qisaSigan, QISA_YENI, modelSiyahisi, acarXetasi, FALLBACK_GEMMA, _gemSifirla: () => { pisAcar.clear(); sonCavab = null; }, KOCURME, kocurme, gemmaYazdi, kesFayl, kesAcar, KES_SAAT, qisaDilli, dilGosteris, dilQapi, dilDovresi, dilDuzelt, dilPromptOf, DIL_PROMPT, DIL_CEHD, qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, SERH_ORIJINAL, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };
+module.exports = { gemini, qisaSigan, QISA_YENI, modelSiyahisi, acarXetasi, FALLBACK_GEMMA, _gemSifirla: () => { pisAcar.clear(); sonCavab = null; }, KOCURME, kocurme, gemmaYazdi, kesFayl, kesAcar, KES_SAAT, qisaDilli, dilGosteris, dilQapi, dilDovresi, dilDuzelt, dilPromptOf, DIL_PROMPT, DIL_CEHD, qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, SERH_ORIJINAL, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };
