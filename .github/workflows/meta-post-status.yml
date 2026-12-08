@@ -1,0 +1,34 @@
+name: Meta post statusu (yalnız oxuma)
+# Paylaşılmış Instagram/Facebook postunun Meta tərəfindəki statusu (müəllif hüququ, emal) — jurnala yazılır. Heç nə silmir, paylaşmır, dəyişmir.
+on:
+  workflow_dispatch:
+    inputs:
+      instagram:
+        description: 'Instagram media nömrəsi (boş ola bilər)'
+        type: string
+        default: ''
+      facebook:
+        description: 'Facebook video nömrəsi (boş ola bilər)'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/scripts/meta-post-status.cjs
+          sparse-checkout-cone-mode: false
+      - name: Status
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
+        run: node .github/scripts/meta-post-status.cjs "${{ inputs.instagram }}" "${{ inputs.facebook }}"
