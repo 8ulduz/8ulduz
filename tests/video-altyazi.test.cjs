@@ -59,7 +59,33 @@ test("tərcümə: the clip runs from its start; captions sit on the speech; the 
   assert.equal(tl.chunks.length, par.length);
   tl.chunks.forEach((c, i) => assert.deepEqual(c.at, [par[i].b, par[i].s]));
   for (const [a, b] of caps(p, tl)) assert.ok(b - a <= 8.01, `altyazı ${a}–${b}`);
+  // Oxunma həddi: hər altyazı ≤ 0,4 s/söz + 1,5 s (ən çox 7 s) ekranda qalır.
+  tl.chunks.forEach((c, i) => assert.ok(V.altyaziSonu(tl, i, tl.outro[0]) - c.at[0] <= V.oxuMuddeti(c.text) + 0.01, c.text));
   // Səs sərhədi pəncərəni dəyişibsə (p.serhedli) klip o pəncərə boyda qalır.
   Object.assign(p, { klip_s: 28.4, serhedli: true });
   assert.equal(V.timeline(p, null).klipSon, 28.4);
+});
+
+// Real hal (koordinator, 2026-12-06; kino «O qızı tapın», iş 47656459157): Whisper seqmenti «əskik-artıq?» 22,7–61,1 s idi və tək söz
+// ekranda 38 s qalmışdı. Tərcümə altyazısı oxunma müddəti qədər qalır: 0,4 s/söz + 1,5 s, ən çox 7 s; sözlər tez bitirsə tez gedir.
+test("tərcümə: a caption leaves after its reading time — «əskik-artıq?» 22,7–61,1 s stays 1,9 s, not 38 s", () => {
+  const tl = { tercume: true, voiceCut: null, chunks: [
+    { text: "Nə var, nə yox?", at: [20.1, 22.4] },
+    { text: "əskik-artıq?", at: [22.7, 61.1] },
+    { text: "Bu söz uzun bir cümlədir ki, ekranda xeyli qalmalıdır, amma yenə də yeddi saniyədən çox yox, oxunsun deyə.", at: [61.1, 79.0] },
+  ] };
+  const out = 90;
+  assert.equal(V.altyaziSonu(tl, 1, out), 24.6, "tək söz: 22,7 + 0,4 + 1,5");
+  assert.ok(V.altyaziSonu(tl, 1, out) - 22.7 < 3, "38 s yox");
+  assert.equal(V.altyaziSonu(tl, 2, out), 68.1, "uzun sətir: ən çox 7 s");
+  assert.equal(V.altyaziSonu(tl, 0, out), 22.7, "danışıq bitəndən 0,3 s sonra");
+  assert.equal(V.oxuMuddeti("bir iki üç"), 2.7);
+  assert.equal(V.oxuMuddeti(Array(40).fill("söz").join(" ")), V.ALTYAZI_OXU_MAX_S);
+  // Danışıq oxunma müddətindən tez bitir: sözlər bitəndən 0,3 s sonra gedir, amma 1,5 s-dən az görünmür.
+  const q = { tercume: true, voiceCut: null, chunks: [{ text: "Bir, iki, üç, dörd, beş, altı.", at: [5, 5.4] }] };
+  assert.equal(V.altyaziSonu(q, 0, 30), 6.5);
+  const q2 = { tercume: true, voiceCut: null, chunks: [{ text: "Bir, iki, üç, dörd, beş, altı.", at: [5, 7.2] }] };
+  assert.equal(V.altyaziSonu(q2, 0, 30), 7.5);
+  // Həddsiz (köhnə) hesab eyni seqmenti növbətiyə qədər — 61,1 s-dək — saxlayırdı.
+  assert.equal(V.altyaziSonu({ ...tl, tercume: false }, 1, out), 61.1);
 });

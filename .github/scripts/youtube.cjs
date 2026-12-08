@@ -57,7 +57,7 @@ const CHANNEL = dil("az").youtube.kanal;
 const FOREIGN_VIDEO = /(^|\.)(twimg\.com|twitter\.com|x\.com|youtube\.com|youtu\.be|tiktok\.com|tiktokcdn\.com|instagram\.com|cdninstagram\.com|facebook\.com|fbcdn\.net|fb\.watch|vk\.com|ok\.ru|rutube\.ru|dailymotion\.com|vimeo\.com)$/i;
 const SITE_URL = /^https:\/\/(www\.)?8ulduz\.az(\/[^\s<>"]*)?$/;
 // x (X-in çox baxılan videosundan montaj), dunya (dünya saytının videosu), kanal (Telegram/IG) — video-xeber.cjs storyFields.
-const KINDS = new Set(["xeber", "icmal", "hava", "valyuta", "bazar", "sinaq", "maraqli", "x", "dunya", "kanal", "hesab"]);
+const KINDS = new Set(["xeber", "icmal", "hava", "valyuta", "bazar", "sinaq", "maraqli", "x", "dunya", "kanal", "hesab", "kino"]);
 // YouTube-a getməyən növlər (sahib, 2026-11-29: «YouTube-u əsas video mühərriki et … zəif qalan ümumi fakt videolarını YouTube-da
 // dayandır, yerli hadisə, hava, tıxac və idman mövzularına fokuslan»). Ölçü (kanalın 48 videosu, 22–28 noyabr, docs/youtube.md
 // «Növ üzrə baxış»): ümumi median 94,5; dünya bölməsi (dunya, x və dünya xəbəri) 5, maraqlı fakt 19. Valyuta, bazar və icmal
@@ -190,7 +190,7 @@ function foreignReason(meta, buf, reels = new Set()) {
   // TikTok üçün: «Bəli, hamısına»): montaj, səs və mətn bizimdir (own və fayldakı «8ulduz.az» nişanı aşağıda yoxlanır), görüntünün
   // mənbəyi X-dir. X-in xam videosu (data/reels.json-dakı nömrə və ya ünvan) əvvəlki kimi qəbul edilmir.
   // Kanal videosu (kind: "kanal", 2026-11-30): mənbə siyahıdakı saytın öz Telegram/Instagram paylaşımıdır, montaj bizimdir — hesab kimi.
-  if (!["x", "hesab", "kanal"].includes(meta.kind) && [meta.sourceUrl, ...(Array.isArray(meta.items) ? meta.items : []).map(x => x?.sourceUrl)].some(u => FOREIGN_VIDEO.test(hostOf(u)))) return "xəbər video/sosial şəbəkədəndir";
+  if (!["x", "hesab", "kanal", "kino"].includes(meta.kind) && [meta.sourceUrl, ...(Array.isArray(meta.items) ? meta.items : []).map(x => x?.sourceUrl)].some(u => FOREIGN_VIDEO.test(hostOf(u)))) return "xəbər video/sosial şəbəkədəndir";
   if (reels.has(String(meta.id)) || urls.some(u => reels.has(u))) return "X videosudur (data/reels.json)";
   if (!Buffer.isBuffer(buf) || buf.length < 12 || buf.subarray(4, 8).toString("latin1") !== "ftyp") return "mp4 deyil";
   const head = buf.subarray(0, 2e6), tail = buf.subarray(Math.max(0, buf.length - 2e6));
@@ -200,7 +200,7 @@ function foreignReason(meta, buf, reels = new Set()) {
 // Qırmızı xətt 2: videonun aid olduğu hər xəbər saytın qaydasından keçir. Xəbəri olmayan öz video (hava, valyuta, sınaq) qaydaya düşmür.
 // Saytın qaydası: dünya və X videosu (kind) xarici mənbə qaydası ilə (topics.cjs xariciPozur), qalanı lentin qaydası ilə. Kanal videosu
 // (sourceUrl Telegram/Instagram postudur) lentin qaydası ilə ötürülür (video-xeber.cjs storyFields).
-const policyOf = app => a => (a?.kind === "dunya" || a?.kind === "x" || a?.kind === "hesab" ? app.xariciPozur(a) : app.policyViolation(a));
+const policyOf = app => a => (a?.kind === "dunya" || a?.kind === "x" || a?.kind === "hesab" || a?.kind === "kino" ? app.xariciPozur(a) : app.policyViolation(a));
 function policyReason(meta, policy) {
   const stories = [...(meta.source || meta.sourceUrl ? [meta] : []), ...(Array.isArray(meta.items) ? meta.items : [])];
   for (const s of stories) {
@@ -229,7 +229,7 @@ const novOf = m => { const k = kindOf(m); return k === "xeber" ? (m.category ===
 // açmaq yalnız sahibin qərarı ilə: Variables YOUTUBE_ACIQ (və ya köhnə HESAB_YOUTUBE_ACIQ) = dayanmanın nömrəsi (t), vergüllə bir neçəsi.
 const HESAB_YOXLA_MIN = 10;   // yükləmədən bu qədər sonra (emal bitsin) yoxlanır
 const DUR_GUN = 7;            // son 7 günün videoları hər dövrədə yoxlanır (iddia günlər sonra da gələ bilər; 50 video = 1 kvota vahidi)
-const DUR_NOV = new Set(["hesab", "x", "dunya"]);
+const DUR_NOV = new Set(["hesab", "x", "dunya", "kino"]);   // kino (video-kino.cjs): siqnal gələndə bütün kino dayanır
 function durKey(k, src) {
   if (DUR_NOV.has(k)) return k;
   const s = clean(src).replace(/\s*\((Telegram|Instagram|X)\)$/i, "").slice(0, 60);

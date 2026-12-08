@@ -287,7 +287,7 @@ test("dünya videosu: its own pace (16 a day, 45 minutes apart since 2026-11-29;
   const wf = read(".github/workflows/sosial-video.yml");
   for (const f of [".github/scripts/video-menbe.cjs", ".github/scripts/video-dunya.cjs", ".github/video-dunya.json"]) assert.ok(wf.split(f).length >= 3, `${f}: PR yolu və sparse-checkout`);
   for (const v of ["MENBE_VIDEO", "MENBE_YAYIM", "DUNYA_VIDEO", "DUNYA_GUNDE", "DUNYA_ARA_MIN"]) assert.ok(wf.includes(`${v}: \${{ vars.${v} }}`), v);
-  assert.match(wf, /options: \[avtomatik, hava, xeber, maraqli, dunya, x, kanal, hesab\]/);   // kanal: 2026-11-27, video-kanal.cjs
+  assert.match(wf, /options: \[avtomatik, hava, xeber, maraqli, dunya, x, kanal, hesab, kino\]/);   // kanal: 2026-11-27, video-kanal.cjs
 });
 
 test("arxiv: the owner's release also takes credited third-party footage («mənbə: Ad») — no watermark or platform refusal for it", () => {
@@ -638,7 +638,7 @@ test("qırmızı xətt 2: sources outside the feed list (world video, X) pass th
   // Qayda hər yerdə növə görə seçilir: seçim (sosial-video.cjs), montaj (video-xeber.cjs), YouTube və TikTok (yalnız dünya videosu).
   assert.match(read(".github/scripts/sosial-video.cjs"), /xarici: a => app\.xariciPozur\(a\)/);
   // Hesab videosu (video-hesab.cjs, 2026-11-29: başqa müəllifin videosu) da xarici mənbə qaydasından keçir.
-  assert.match(read(".github/scripts/video-xeber.cjs"), /x\?\.kind === "dunya" \|\| x\?\.kind === "x" \|\| x\?\.kind === "hesab" \? app\.xariciPozur\(x\) : app\.policyViolation\(x\)/);
+  assert.match(read(".github/scripts/video-xeber.cjs"), /x\?\.kind === "dunya" \|\| x\?\.kind === "x" \|\| x\?\.kind === "hesab" \|\| x\?\.kind === "kino" \? app\.xariciPozur\(x\) : app\.policyViolation\(x\)/);
   assert.equal(t("Avtoservisdə usta müştəriyə maşının hazır olacağını deyir", "https://www.instagram.com/reel/1/"), false);
   assert.equal(t("Bakıda Prezident İlham Əliyev", "https://www.instagram.com/reel/1/"), true, "hesab videosu: Azərbaycan rəhbərliyi mövzusu yox");
   // YouTube və TikTok (sahib, 2026-11-26: «Bəli, hamısına»): bizim montajımız olan X videosu (kind: "x") gedir; X-in xam videosu,
@@ -646,7 +646,7 @@ test("qırmızı xətt 2: sources outside the feed list (world video, X) pass th
   const nisanli = Buffer.concat([mp4(4000), Buffer.from("comment=8ulduz.az")]);
   for (const [f, U] of [["youtube.cjs", require("../.github/scripts/youtube.cjs")], ["tiktok.cjs", require("../.github/scripts/tiktok.cjs")]]) {
     const s = read(`.github/scripts/${f}`);
-    assert.match(s, /a\?\.kind === "dunya" \|\| a\?\.kind === "x" \|\| a\?\.kind === "hesab" \? app\.xariciPozur\(a\) : app\.policyViolation\(a\)/, f);
+    assert.match(s, /a\?\.kind === "dunya" \|\| a\?\.kind === "x" \|\| a\?\.kind === "hesab" \|\| a\?\.kind === "kino" \? app\.xariciPozur\(a\) : app\.policyViolation\(a\)/, f);
     const m = { id: "ab12".padEnd(16, "0"), own: true, kind: "x", title: "T", sourceUrl: "https://x.com/TheFigen_/status/100001" };
     assert.equal(U.foreignReason(m, nisanli, new Set(["100001"])), "", `${f}: «Çox baxılan» montajı`);
     assert.match(U.foreignReason({ ...m, kind: undefined }, nisanli), /sosial şəbəkədəndir/, `${f}: növsüz x.com xəbəri`);

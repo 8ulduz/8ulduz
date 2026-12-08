@@ -73,6 +73,48 @@ test("veb-video: the web copy is 720×1280 H.264 with moov first, sized by durat
   assert.ok(V.faststart(mp4(true)) && !V.faststart(mp4(false)));
 });
 
+// Real hal (kino «O qızı tapın», iş 47656459157): 134,7 s-lik video 250 kb/s həddi ilə 5,39 MB oldu, HARD_BYTES-ı aşdı, «Veb nüsxə»
+// addımı düşdü. Uzun videoda hədəf müddətlə böyüyür (≤ 4,8 MB), bitreyt ona sığır, nüsxə 540×960; heç bir müddətdə 5 MB-ı aşmır.
+test("veb-video: a 134.7 s (and 176 s) video fits under 5 MB — bitrate from duration, 540×960 when the bitrate is low", () => {
+  for (const d of [8, 20, 40, 59, 60, 90, 134.7, 176, 240]) {
+    const kbps = V.bitrate(d), bayt = ((kbps + 64 + 8) * 1000 / 8) * d;
+    assert.ok(bayt <= V.hedefBayt(d) * 1.001 || kbps === 1200, `${d} s → ${kbps} kb/s, ${bayt} bayt`);
+    assert.ok(V.hedefBayt(d) <= 4.8e6 && V.hardBayt(d) <= 5e6 && V.hardBayt(d) >= V.HARD_BYTES, `${d} s`);
+  }
+  assert.equal(V.hedefBayt(59), V.MAX_BYTES, "qısa video əvvəlki kimi 2,8 MB");
+  assert.equal(V.hardBayt(59), V.HARD_BYTES);
+  assert.equal(V.bitrate(134.7), 150);
+  assert.ok(((V.bitrate(134.7) + 72) * 1000 / 8) * 134.7 < 5e6, "134,7 s 5 MB-a sığır");
+  assert.ok(V.bitrate(176) >= 140, String(V.bitrate(176)));
+  const a = V.ffmpegArgs("in.mp4", "out.mp4", 134.7), at = k => a[a.indexOf(k) + 1];
+  assert.equal(at("-vf"), "scale=540:960:flags=lanczos,format=yuv420p");
+  assert.equal(at("-r"), "24");
+  assert.equal(at("-maxrate"), "150k");
+  const b = V.ffmpegArgs("in.mp4", "out.mp4", 59), bt = k => b[b.indexOf(k) + 1];
+  assert.equal(bt("-vf"), "scale=720:1280:flags=lanczos,format=yuv420p", "59 s: 307 kb/s, ölçü dəyişmir");
+  assert.equal(bt("-r"), "30");
+});
+
+test("veb-video: if the first encode overshoots the limit, it re-encodes once at a lower bitrate instead of failing the step", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "veb-h-"));
+  fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ duration: 134.7 }));
+  const input = path.join(dir, "video.mp4"), output = path.join(dir, "veb.mp4"), calls = [], logs = [];
+  // Saxta ffmpeg: birinci kodlaşdırma 5,39 MB (həddən çox), ikincisi bitreytə mütənasib.
+  const spawn = (cmd, args) => {
+    const v = parseInt(args[args.indexOf("-maxrate") + 1], 10); calls.push(v);
+    const size = calls.length === 1 ? 5.39e6 : Math.round(5.39e6 * v / calls[0]);
+    fs.writeFileSync(args.at(-1), Buffer.concat([mp4(true), Buffer.alloc(size - mp4(true).length)]));
+    return { status: 0 };
+  };
+  const r = V.hazirla(input, output, { spawn, log: s => logs.push(s) });
+  assert.equal(calls.length, 2, logs.join("\n"));
+  assert.ok(calls[1] < calls[0]);
+  assert.ok(r.bytes <= V.hardBayt(134.7), String(r.bytes));
+  assert.match(logs.join("\n"), /yenidən/);
+  // Hər iki cəhd həddi aşırsa addım açıq xəta ilə düşür (sayta yararsız fayl getmir).
+  assert.throws(() => V.hazirla(input, output, { spawn: (c, args) => { fs.writeFileSync(args.at(-1), Buffer.concat([mp4(true), Buffer.alloc(6e6)])); return { status: 0 }; }, log: () => {} }), /uyğun deyil/);
+});
+
 test("veb-video: upload → public check (206, video/mp4, no redirect) → index.json; old files beyond 30 days are deleted", async () => {
   const old = { v: "OLDVIDEO001", t: "2026-10-01T00:00:00Z", b: 1 }, keep = { v: "KEEPVIDEO01", t: "2026-11-20T00:00:00Z", b: 1 };
   const fake = r2({ index: { items: [keep, old, { v: "../bad", t: "2026-11-24T00:00:00Z" }] } }), logs = [];
