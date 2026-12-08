@@ -149,7 +149,7 @@ jobs:
       # Paylaşım nəzarətçisi (paylasim-nezaret.yml) bu videonu bloklayıbsa TikTok və YouTube-a da getmir.
       blok: ${{ steps.paylas.outputs.blok }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 1
           sparse-checkout: |
@@ -269,7 +269,7 @@ jobs:
           fi
       - name: Videoların siyahısı
         if: github.event_name != 'pull_request'
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         continue-on-error: true
         with:
           path: .sosial-video
@@ -383,7 +383,7 @@ jobs:
           })().catch(e => { console.error(e); process.exit(1); });'
       # İsti iş (2026-11-30; sosial-video.cjs istiOptions): Python, səs və dinləmə modelləri SEÇİMDƏN ƏVVƏL qurulur — namizəd çıxan anda
       # montaj quraşdırma gözləmir (ölçü, 104 video: bu mərhələ median 50 s idi). Vaxtı deyilsə («Vaxtdır?» yox) qurulmur.
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         if: steps.vaxt.outputs.lazim != 'yox' && (vars.VIDEO_SES || '1') != '0'
         with:
           python-version: '3.12'
@@ -392,7 +392,7 @@ jobs:
       - name: Səs modelinin keşi
         id: sarakes
         if: steps.vaxt.outputs.lazim != 'yox' && (vars.VIDEO_SES || '1') != '0'
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         continue-on-error: true
         with:
           path: |
@@ -403,7 +403,7 @@ jobs:
       - name: Dinləmə modelinin keşi
         id: asrkes
         if: steps.vaxt.outputs.lazim != 'yox' && (vars.VIDEO_SES || '1') != '0' && (vars.VIDEO_DINLE || '1') != '0'
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         continue-on-error: true
         with:
           path: ~/.cache/dil-asr
@@ -431,7 +431,7 @@ jobs:
         run: node .github/scripts/video-durum.cjs gozle
       - name: Videoların siyahısı (seçəndən sonra)
         if: steps.gozle.outputs.ok == 'var'
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         continue-on-error: true
         with:
           path: .sosial-video
@@ -612,7 +612,7 @@ jobs:
         run: rm -rf "$RUNNER_TEMP/durum-0" && mkdir -p .sosial-video && cp -r .sosial-video "$RUNNER_TEMP/durum-0"
       - name: Seçimi saxla
         if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (vars.VIDEO_NOVBE || '1') != '0' && (steps.sec.outcome == 'success' || steps.sec.outcome == 'failure' || steps.sec.outcome == 'cancelled') && steps.sec.outputs.novbe != 'pozuldu' && steps.vaxt.outputs.rol != 'el'
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         continue-on-error: true
         with:
           path: .sosial-video
@@ -978,7 +978,7 @@ jobs:
         # Önizləmə siyahını dəyişmir: onun köhnə nüsxəsi paralel paylaşmanın yazdığını üstələməsin (eyni xəbər iki dəfə getməsin).
         # Yalnız VIDEO_NOVBE=0 (bir növbə): adi halda keşə yalnız seçən iş yazır («Seçimi saxla»), sonrakı dəyişiklik — «Vəziyyət fərqi».
         if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (vars.VIDEO_NOVBE || '1') == '0'
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         continue-on-error: true
         with:
           path: .sosial-video
@@ -1012,7 +1012,7 @@ jobs:
       # və keş tapılmayanda — yarımçıq endirilmiş model keşə düşmür.
       - name: "Saxla: səs modeli (yalnız əsas yol)"
         if: success() && github.event_name != 'pull_request' && steps.sarakes.outcome != 'skipped' && steps.sarakes.outputs.cache-hit != 'true'
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         continue-on-error: true
         with:
           path: |
@@ -1021,7 +1021,7 @@ jobs:
           key: video-ses-sara-v1
       - name: "Saxla: dinləmə modeli (yalnız əsas yol)"
         if: success() && github.event_name != 'pull_request' && steps.asrkes.outcome != 'skipped' && steps.asrkes.outputs.cache-hit != 'true'
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         continue-on-error: true
         with:
           path: ~/.cache/dil-asr
@@ -1077,7 +1077,7 @@ jobs:
       group: veb-video
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 1
           sparse-checkout: |
