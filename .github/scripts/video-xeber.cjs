@@ -326,7 +326,7 @@ function prepare(a, opt = {}) {
     const h = ad && basliqSigir(ad);
     if (h) { head = h; }
   }
-  return { id: a.id, title, head, kino: kinoMu(a) || undefined, chunks: kinoMu(a) ? [] : chunks, label, when: bakuTime(a.publishedAt), source, menbeSetir, menbe: film ? true : opt.menbe ?? menbeAcik(), ...(film ? { film } : {}), footage, quietHead: true, tur,
+  return { id: a.id, title, head, kino: kinoMu(a) || undefined, chunks: kinoMu(a) ? [] : chunks, label, when: bakuTime(a.publishedAt), source, menbeSetir, menbe: kinoMu(a) ? false : film ? true : opt.menbe ?? menbeAcik(), ...(film ? { film } : {}), footage, quietHead: true, tur,
     say: [...chunks, abune(tur).say], davam: [...sentences.flatMap(s => s.map((_, j) => j > 0)), false] };
 }
 
@@ -839,12 +839,12 @@ function assFootage(p, tl, dlg) {
   else if (alt) dlg(3, 0, out + 0.3, "Small", `{\\an7\\pos(${x},${b.lineY + LF.srcGap})\\fs30${fade}}${alt}`);
   // Altyazı yoxdur (sahib, 2026-12-06: «altyazı ümumiyyətlə olmasın»): mətn yalnız oxunur.
   // Abunə çağırışı: loqo sətrində sağda; bölmə nişanı ilə toqquşsa loqo sətrinin üstündə.
-  if (p.cagiris) {
+  if (p.cagiris && !p.kino) {
     const chipSon = x + lw + LOGO_ARA + 8 + textWidth(p.label || "", 28, "black") + 8;
     const yanda = chipSon + CAGIRIS.ara <= LF.right - cagirisEni();
     abuneCagiris(dlg, out, LF.right, yanda ? b.logoY + LF.logoH / 2 : b.logoY - CAGIRIS.ara - CAGIRIS.h / 2);
   }
-  subOutro(dlg, out, D, L.outroY, p.tur, `${assText(dil().video.etrafli)} {\\1c${lit}}8ulduz{\\1c${white}}.az`);
+  if (!p.kino) subOutro(dlg, out, D, L.outroY, p.tur, `${assText(dil().video.etrafli)} {\\1c${lit}}8ulduz{\\1c${white}}.az`);   // kino: ekranda yalnız filmin adı (sahib, 2026-12-08)
 }
 
 // Görüntüsüz video (klip tapılmayanda): tünd göy fon, yuxarıda brend zolağı və gediş xətti, bölmə, başlıq, qutuda altyazı, mənbə.
