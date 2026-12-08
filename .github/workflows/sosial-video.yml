@@ -989,7 +989,9 @@ jobs:
         id: ferq
         if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (vars.VIDEO_NOVBE || '1') != '0' && steps.sec.outputs.hazir == '1'
         continue-on-error: true
-        run: node .github/scripts/video-durum.cjs ferq "$RUNNER_TEMP/durum-0" .sosial-video video-durum/ferq.json
+        run: |
+          node .github/scripts/sosial-video.cjs sahib-bitir video-out || true
+          node .github/scripts/video-durum.cjs ferq "$RUNNER_TEMP/durum-0" .sosial-video video-durum/ferq.json
       - name: Vəziyyət fərqi (artefakt)
         if: always() && steps.ferq.outputs.var == '1'
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
