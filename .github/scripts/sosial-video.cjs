@@ -905,8 +905,12 @@ async function sahibSec({ now, state, env, fetch: f, policy, dir, log, post, haz
   log(`video: sahibin növbəsi — ${it.id} (${it.tur === "kanal" ? it.link : `@${it.a}`}, ${it.movzu || "mövzusuz"}; ${n.qalan} video gözləyir)${it.bot ? " [sahibin botu]" : ""}: ${it.c || it.src || ""}`);
   const lg = s => { setir.push(String(s)); log(s); };
   // Kanal elementi (sahibin botu): kanal yolunun əl ilə seçimi — yalnız siyahıdakı mənbələrin öz kanalı/hesabı, bütün qapılarla.
-  const x = it.tur === "kanal" ? await kanalSec({ now, state, env, fetch: f, policy: kanalPolicy, articles, tur: "", dir, log: lg, post, hazirla: kanalHazirla, yalniz: it.link, sahib: it })
-    : await xSec({ now, state, env, fetch: f, policy, dir, log: lg, post, hazirla, sahib: it });
+  // Təkrar cəhd (n ≥ 1: əvvəlki cəhd rədd olunub) Gemini cavab keşindən oxumur: eyni sorğunun eyni (rədd olunmuş) cavabı keşdən gəlib hər
+  // cəhdi eyni səbəblə bağlayırdı (birazmedellin 2128377421598425255: 103 simvollu başlıq keşdən 3 dəfə gəldi). GEMINI_KES=0 — keş nə oxunur, nə yazılır.
+  const envC = Number(state.sq?.[it.id]?.n) >= 1 && env.GEMINI_KES !== "0" ? { ...env, GEMINI_KES: "0" } : env;
+  if (envC !== env) log(`video: sahibin növbəsi — ${it.id}: təkrar cəhd (${state.sq[it.id].n}-ci rədd olunub) — Gemini cavab keşi keçilir`);
+  const x = it.tur === "kanal" ? await kanalSec({ now, state, env: envC, fetch: f, policy: kanalPolicy, articles, tur: "", dir, log: lg, post, hazirla: kanalHazirla, yalniz: it.link, sahib: it })
+    : await xSec({ now, state, env: envC, fetch: f, policy, dir, log: lg, post, hazirla, sahib: it });
   if (x) return x;
   const sebeb = setir.filter(s => SAHIB_SEBEB.test(s)).pop() || setir.filter(s => SAHIB_SEBEB_UMUMI.test(s)).pop() || "səbəb jurnalda yoxdur";
   if (post) sahibXeta(state, it.id, sebeb, now, log, { env, fetch: f });

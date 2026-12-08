@@ -187,3 +187,15 @@ test("audit-sosial (f) call shape: girisler { pt, cehd } and maxCehd 2, no owner
   assert.deepEqual(await VSN.planla(s2, { run: RUN, net: "tiktok", m: { sahib: 1 }, gozle: 5, maxCehd: 2, env: ENV, fetch: g.f, log: s => logs.push(s), now: NOW + 3 * 3600e3 }), { yox: "cəhd bitdi" });
   assert.match(logs[0], /2 dəfə planlandı, ritm boşalmadı; düşür — koordinatora bildirilməlidir$/);
 });
+
+test("planla: video-yeniden itself (SONRA_RUN) re-plans once its planned time has passed, but not before; an ordinary run stays blocked for gecikme+30 min", async () => {
+  const g = github(), st = {};
+  const m = { id: "x1", title: "tomek525", sahib: 1 };
+  assert.equal((await VSN.planla(st, { run: RUN, net: "youtube", m, gozle: 9, env: ENV, fetch: g.f, now: NOW })).plan, true);   // gecikme 11
+  const T1 = NOW + 12 * 60e3;
+  assert.match((await VSN.planla(st, { run: RUN, net: "youtube", m, gozle: 20, env: ENV, fetch: g.f, now: T1 })).yox, /artıq planlanıb/, "adi iş bloklanır");
+  assert.match((await VSN.planla(st, { run: RUN, net: "youtube", m, gozle: 20, env: { ...ENV, SONRA_RUN: RUN }, fetch: g.f, now: NOW + 2 * 60e3 })).yox, /artıq planlanıb/, "vaxt çatmayıb");
+  const r = await VSN.planla(st, { run: RUN, net: "youtube", m, gozle: 20, env: { ...ENV, SONRA_RUN: RUN }, fetch: g.f, now: T1, hamisi: true });
+  assert.deepEqual(r, { plan: true, gecikme: 22 });
+  assert.equal(g.calls.length, 2);
+});

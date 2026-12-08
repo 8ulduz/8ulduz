@@ -96,7 +96,12 @@ const danisiq = y => Boolean(y?.audio) && (y.soz || 0) >= DANISIQ.soz && (y.nitq
 // danışığın ən azı TERCUME.ehate-sini (90%) əhatə etməlidir — yoxsa video getmir. Montaj (video-xeber.cjs) xeber.json «tercume»-ni
 // danışığın vaxtına bağlı altyazı kimi göstərir. Söndürmək: TERCUME_TAM=0.
 const TERCUME = { pencere_s: 180,   // video-xeber.cjs MAX_S (ümumi hədd 90 s, 2026-12-06)
-  ehate: 0.9, max: 40, soz: 3, dil_p: 0.5 };
+  ehate: 0.9, max: 40, soz: 3,
+  // dil_p: dilin əminliyinin aşağı həddi. 0,5 idi: qısa nitqdə (2,9 s, 6 söz) «small» modeli dili az əmin tapır (@Ronieutd 2128497642644885828:
+  // «small» en 0,432, sonra səs qrupunun ikinci rəyi — large-v3-turbo — en 0,865). Seçimdə tərcümə hazırlanmırdı, montajın qrup 2 qapısı isə
+  // tərcümə tələb edib «tam tərcümə yoxdur» ilə videonu 3 dəfə rədd etdi. Dilin əminliyi aşağıdırsa da (≥ 0,3) və dil az deyilsə, tərcümə
+  // hazırlanır: qrup sonradan 1 və ya 3 çıxsa tərcümə işlənmir; çıxmasa — tərcümə hazırdır. Azərbaycanca danışığa (dil az) toxunmur.
+  dil_p: 0.3 };
 // Tərcümə lazımdır: səs var, xarici dildə ən azı 3 söz (qısa danışıq da tərcüməsiz qalmasın), dilin əminliyi 0,5.
 const xariciDanisiq = (y, D, env = process.env) => env.TERCUME_TAM !== "0" && Boolean(y?.audio) && Boolean(y?.dil) && y.dil !== (D?.lent?.dil || "az")
   && (y.soz || 0) >= TERCUME.soz && (y.dil_p || 0) >= TERCUME.dil_p && seqmentler(y).length > 0;
