@@ -1641,6 +1641,17 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
             log(`video: yad örtük — ${gx.yad.length - qalan.length} yazı saxlanan quruluşlu örtüyün içindədir (videonun öz yazısı) — yad sayılmır`);
             return qalan.length ? { ...gx, yad: qalan } : { ok: true, saxla: true };
           };
+          // Sahibin linki: qalan yad yazının qutuları (OCR qutusu → mənbə kadrı) bulanıq yamaq/panel kimi silinənlərə əlavə olunur — klip rədd edilmir
+          // (sahib, 2026-12-08: bpthaber «yetiştirmemi istedi» — «örtmək rədd etməkdən yaxşıdır»; son qapı bunu xeber.json ortuk.ortuldu ilə görür).
+          const ortYad = gx => {
+            if (!x.sahib || env.SAHIB_ORT === "0" || !/^yad örtük qalıb/.test(gx?.gecmir || "") || !gx.yad?.length) return null;
+            const qs = gx.yad.map(y => { try { return y.qutu || VO.menbeQutu(y.box, planOf(y.t)); } catch { return null; } });
+            if (!qs.every(Boolean)) return null;
+            const ek = qs.map((q, i) => ({ ...q, tip: q.x1 - q.x0 >= 0.6 ? "zolaq" : "yazi", yazi: String(gx.yad[i].metn || "").slice(0, 60) })), sl = VO.qerar([...r.sil, ...ek], r.uzler || []);
+            if (sl.redd) return { redd: sl.redd };
+            r.sil = sl.sil; j.ortuk = { ...j.ortuk, sil: sl.sil, ortuldu: ek.map(q => q.yazi) }; fs.writeFileSync(xf, JSON.stringify(j, null, 1));
+            return { ek };
+          };
           let g = suzSaxla(plan ? await onFn(file, plan, olcu.dur, { env, log, tam, planOf }) : { gecmir: "plan qurulmadı — yoxlanmadı" });
           // Örtmək və ya kəsmək (koordinator, 2026-12-01; sahib: yad yazı «ört və ya sil»): statik yazı silinəcəklərə əlavə olunur, keçici
           // kart klipdən kəsilib çıxarılır (video-ortuk.cjs duzelt), sonra yoxlama bir də. Alınmasa klip əvvəlki kimi götürülmür.
@@ -1684,7 +1695,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
                   if (Array.isArray(j.tercume?.seqmentler)) j.tercume.seqmentler = j.tercume.seqmentler.map(s => { const b = xt(Number(s.b)), e = xt(Number(s.s)); return b == null || e == null ? null : { ...s, b, s: e }; }).filter(Boolean);
                   j.kesilen = araliq.map(k => ({ bas: k.bas, son: k.son }));
                 }
-                j.ortuk = { ...j.ortuk, sil: d.sil, duzelis: d.izah };
+                j.ortuk = { ...j.ortuk, sil: d.sil, duzelis: d.izah, ...(g2.ortuldu ? { ortuldu: [d.izah.slice(0, 120)] } : {}) };
                 fs.writeFileSync(xf, JSON.stringify(j, null, 1));
                 g = g2; duzeldi = true;
               } else {
@@ -1702,23 +1713,23 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
               log(`video: yad örtük — keçici örtük (${kecYad.map(y => `«${y.metn.slice(0, 30)}» ${y.t} s`).join(", ")}) kəsilmədi: klip boyu təmizlənir`);
               try { plan = kadrPlan(file, r.sil); } catch {}
               g = suzSaxla(plan ? await onFn(file, plan, olcu.dur, { env, log, tam, planOf }) : { gecmir: "plan qurulmadı — yoxlanmadı" });
-              // Sahibin linki: keçici örtük klip boyu bulanıq yamaqla örtülüb (k.sil) — qalan yazı rədd səbəbi deyil (üz qaydası yuxarıda).
-              if (!g.ok && x.sahib && /^yad örtük qalıb/.test(g.gecmir || "")) { log(`video: yad örtük — sahibin linki: yoxlama qalan yazı görür (${g.gecmir.slice(0, 160)}) — rədd edilmir, yazı klip boyu örtülür`); g = { ok: true, ortuldu: true }; }
+              // Sahibin linki: qalan yazı qutuları da örtülür (ortYad), yoxlama bir də; keçməsə də klip rədd edilmir (üz qaydası yuxarıda).
+              if (!g.ok && x.sahib && /^yad örtük qalıb/.test(g.gecmir || "")) {
+                const oy = ortYad(g);
+                if (oy?.ek) {
+                  log(`video: yad örtük — sahibin linki: qalan yad yazı (${oy.ek.map(q => `«${q.yazi}»`).join(", ")}) rədd edilmir, bulanıq yamaq/panel ilə örtülür`);
+                  try { plan = kadrPlan(file, r.sil); } catch {}
+                  g = { ok: true, ortuldu: true };
+                } else log(`video: yad örtük — sahibin linki: qalan yazı örtülə bilmədi (${oy?.redd || "qutu bilinmir"}) — rədd qalır`);
+              }
             }
           }
           const ne = r.sil.length ? "təmizlənmiş kadr" : "kadr";
           if (g.ok) log(`video: yad örtük — montajdan əvvəl yoxlandı: ${ne}larda yad örtük yoxdur`);
           else if (x.sahib && /^yad örtük qalıb/.test(g.gecmir || "") && g.yad?.length && env.SAHIB_ORT !== "0") {
-            // Sahibin linki (sahib, 2026-12-08: bpthaber «yetiştirmemi istedi» — «örtmək rədd etməkdən yaxşıdır»): qalan yad yazı qutuları (statik,
-            // plan koordinatından mənbəyə çevrilir) bulanıq yamaq/panel kimi silinənlərə əlavə olunur, klip rədd edilmir. Qutu bilinmirsə rədd qalır.
-            const qs = g.yad.map(y => { try { return y.qutu || VO.menbeQutu(y.box, planOf(y.t)); } catch { return null; } });
-            if (qs.every(Boolean)) {
-              const ek = qs.map((q, i) => ({ ...q, tip: q.x1 - q.x0 >= 0.6 ? "zolaq" : "yazi", yazi: String(g.yad[i].metn || "").slice(0, 60) })), sl = VO.qerar([...r.sil, ...ek], r.uzler || []);
-              if (!sl.redd) {
-                r.sil = sl.sil; j.ortuk = { ...j.ortuk, sil: sl.sil, ortuldu: ek.map(q => q.yazi) }; fs.writeFileSync(xf, JSON.stringify(j, null, 1));
-                log(`video: yad örtük — sahibin linki: qalan yad yazı (${ek.map(q => `«${q.yazi}»`).join(", ")}) rədd edilmir, bulanıq yamaq/panel ilə örtülür`);
-              } else redd = `montajdan əvvəl: ${ne}da ${g.gecmir} (örtülə bilmir: ${sl.redd})`;
-            } else redd = `montajdan əvvəl: ${ne}da ${g.gecmir}`;
+            const oy = ortYad(g);
+            if (oy?.ek) log(`video: yad örtük — sahibin linki: qalan yad yazı (${oy.ek.map(q => `«${q.yazi}»`).join(", ")}) rədd edilmir, bulanıq yamaq/panel ilə örtülür`);
+            else redd = `montajdan əvvəl: ${ne}da ${g.gecmir}${oy?.redd ? ` (örtülə bilmir: ${oy.redd})` : ""}`;
           }
           else if (/^yad örtük qalıb/.test(g.gecmir || "")) redd = `montajdan əvvəl: ${ne}da ${g.gecmir}`;
           else log(`video: yad örtük — montajdan əvvəl yoxlanmadı (${g.gecmir}); son qapı yoxlayacaq`);
