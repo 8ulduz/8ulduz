@@ -65,10 +65,26 @@ const GEMINI_URL = "https://generativelanguage.googleapis.com/";
 const gunOf = now => new Date(now).toISOString().slice(0, 10);
 // Bu günün kino Gemini sayı (UTC günü; Gemini-nin günlük payı Sakit okean gecəyarısı yenilənir — UTC günü ondan tez başlayır, sərt deyil).
 const geminiSay = (state, now) => (state?.kg?.g === gunOf(now) ? Number(state.kg.n) || 0 : 0);
+// Paylaşılmış kino klipləri (sahib, 2026-12-08: «Azərbaycan kinosu?» — seçilib montajda düşən iş 48029191723 seçimdə kv-yə yazılmışdı və
+// «son kino videosu … dəq əvvəl» ilə növbəti kinonu 6 saat saxlayırdı). Köhnə vəziyyətdəki belə yazılar üçün: pəncərə jurnalı (pn,
+// 3 gün) eyni klipi id ilə (yeni yazılar) və ya vaxtla (seçim anı sc, ya da nəticə anı kv-dən 45 dəq içində — montaj və qapılar) tapır.
+// Bütün tapılan nəticələrdə şəbəkə yoxdursa (n boş) yazı sayılmır. pn-də izi olmayan yazı (jurnal 3 gündən köhnədir) sayılır.
+const IZ_S = 45 * 60;
+function gedib(state, now) {
+  const pn = Object.entries(state?.pn || {}).map(([t, e]) => ({ t: Number(t), e: e || {} })).filter(x => x.e.tur === "kino");
+  return Object.entries(state?.kv || {}).filter(([id, t]) => {
+    t = Number(t);
+    const iz = pn.filter(x => (x.e.id ? String(x.e.id) === String(id) : true)
+      && (Math.abs((Number(x.e.sc) || x.t) - t) <= 5 || (x.t >= t - 5 && x.t - t <= IZ_S)));
+    if (!iz.length) return true;
+    return iz.some(x => Array.isArray(x.e.n) && x.e.n.length);
+  }).map(([, t]) => Number(t));
+}
+
 // Vaxtıdırmı (avtomatik seçim): boş sətir — bəli; yoxsa səbəb.
 function due(state, now, o = options()) {
   if (!o.on) return "kino videosu söndürülüb (sahib nümunələri bəyənənə qədər; KINO_VIDEO=1 açır)";
-  const sec = now / 1000, times = Object.values(state?.kv || {}).map(Number);
+  const sec = now / 1000, times = gedib(state, now);
   const day = times.filter(t => sec - t < 86400).length;
   if (day >= o.perDay) return `24 saatda ${day} kino videosu (hədd ${o.perDay})`;
   const ago = Math.floor((sec - Math.max(0, ...times)) / 60);
@@ -818,6 +834,6 @@ function yazGeden(state, x, t) {
   if (x.film?.ad && x.film?.il) (state.kf ||= {})[filmAcar(x.film)] = t;
 }
 
-module.exports = { GEMINI_GUN, TEKRAR_MIN, KLIP_GEMINI, geminiSay, FAYL, SEBEKE, MIN_S, MAX_S, USTUN_MIN, USTUN_MAX, FILM_GUN, options, due, normal, siyahi, filmAcar, kataloqdan, qadaganmi, wikidata, filmBil,
+module.exports = { gedib, GEMINI_GUN, TEKRAR_MIN, KLIP_GEMINI, geminiSay, FAYL, SEBEKE, MIN_S, MAX_S, USTUN_MIN, USTUN_MAX, FILM_GUN, options, due, normal, siyahi, filmAcar, kataloqdan, qadaganmi, wikidata, filmBil,
   kredit, SAYT, sablonPozur, yaziSehvi, basliqFeil, basliqSetir, qohum, pencereAt, kadrYoxla, KADR_YOXLA, DEYISME, deyismeHokmu, basliqCumleden, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik,
   sahneSerhed, sahneGenislet, sahneSec, nusxeAcar, nusxeler, dilHokmu, DIL_TR_P, DIL_MIN_SOZ, qutuOf, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };
