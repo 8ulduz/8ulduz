@@ -356,10 +356,10 @@ const gapTol = gapMin => Math.min(GAP_TOL_MIN, Math.floor(gapMin / 4));
 // yenidən yoxlanır; namizəd çıxan anda qurulmuş mühitdə montaj və paylaşım başlayır. İş bitəndə (pipeline.sh video_loop) növbəti iş
 // başlanır. Yalnız canlı avtomatik seçimdə (VIDEO_ISTI=1: cron və ya girişsiz dispatch); əl ilə seçim, önizləmə və PR — bir dəfə.
 // Fasilə, saatın hədəfi, gündəlik hədd və bütün qapılar dəyişmir. VIDEO_ISTI=0 (Variables) — əvvəlki kimi, bir yoxlama.
-// 50 dəqiqə (2026-11-30, əvvəl 20): işlər arasındakı boşluq (növbəti işin dispatch-i və quraşdırması, ~3–4 dəq) qaynar hadisənin pəncərə
+// 10 dəqiqə (sahib, 2026-12-08: «bir video nə qədər çəkir?» — seçim addımı 50 dəqiqə isti dövrədə qalırdı, iş 48042955657). Əvvəl 50 dəqiqə (2026-11-30, əvvəl 20): işlər arasındakı boşluq (növbəti işin dispatch-i və quraşdırması, ~3–4 dəq) qaynar hadisənin pəncərə
 // gözlədiyi yeganə yerdir — iş uzandıqca boşluq azalır. İş ərzində lent (data/news.json) VIDEO_LENT_TEZELE_S (300) saniyədən bir main-dən
 // təzələnir (canlı lentin dəqiqə faylı yalnız son ~100 xəbərdir); paylaşılan video dövrəni bitirir — vəziyyət işin sonunda yazılır.
-const istiOptions = (env = process.env) => ({ on: env.VIDEO_ISTI === "1", s: num(env.VIDEO_ISTI_S, 3000), addim: Math.max(5, num(env.VIDEO_ISTI_ADDIM_S, 30)) });
+const istiOptions = (env = process.env) => ({ on: env.VIDEO_ISTI === "1", s: num(env.VIDEO_ISTI_S, 600), addim: Math.max(5, num(env.VIDEO_ISTI_ADDIM_S, 30)) });
 const istiBudce = (io, env = process.env, now = Date.now()) => {
   const bas = num(env.VIDEO_IS_BAS, 0);
   return bas > 0 ? { ...io, s: Math.max(io.addim, Math.min(io.s, Math.round(num(env.VIDEO_ISTI_SON_S, 4500) - (now / 1000 - bas)))) } : io;
@@ -1810,6 +1810,9 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
       const tk = ["", "avtomatik"].includes(tur) ? teziKecid(state, now, env, opt) : "əl ilə";
       // Bakı səhərinin ehtiyatı (kvotaTemp az): fasiləni keçən təzə hadisə də Gemini işlədir — ehtiyata toxunmur.
       if (!tk && kvotaTemp(now, env)?.az) { log("video: Bakı səhərinin Gemini ehtiyatına çatılıb — fasiləni keçən təzə hadisə də gözləyir"); return null; }
+      // Sahibin növbəsi fasiləni gözləmir (sahib, 2026-12-08): sahibi özü göndərdiyi link növbədədirsə birbaşa o sınanır.
+      // Yalnız videolar arasındakı fasilədə: gecə və 24 saatlıq hədd sahibin növbəsi üçün də qalır.
+      if (env.SAHIB_FASILE !== "0" && /^son video /.test(why)) { const sx = await sahibSec({ now, state, env, fetch: f, policy: xarici, dir, log, post, hazirla: xvideo, articles, kanalHazirla: kanal, kanalPolicy: policy }); if (sx) { log("video: sahibin növbəsi — fasilə gözlənilmədi"); return sx; } }
       if (!tk) {
         const deq = num(env.TEZE_KECID_DEQ, 10), env2 = { ...env, AZ_YAS_DEQ: String(Math.min(deq, S.tezeOptions(env).az || deq)) };
         const a2 = { articles, env: env2, now, state, f, policy, cats, dir, log, arxiv, only, opt, post, menbe, kadr, sekil, memo: new Map() };
@@ -1830,6 +1833,8 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
   const D = !only && ["", "avtomatik"].includes(tur) ? dustur(state, now, env) : null;
   if (D) {
     const { b, d } = D, xVarD = Object.keys(dil().x?.movzular || {}).length > 0;
+    // Sahibin növbəsi saatın 4 yerindən asılı deyil (sahib, 2026-12-08): saat doludursa da sahibi göndərdiyi link sınanır (namizəd axtarışı yoxdur).
+    if (D.dolu && env.SAHIB_FASILE !== "0") { const sx = await sahibSec({ now, state, env, fetch: f, policy: xarici, dir, log, post, hazirla: xvideo, articles, kanalHazirla: kanal, kanalPolicy: policy }); if (sx) { log("video: sahibin növbəsi — saatın hədəfi gözlənilmədi"); return sx; } }
     log(`video: düstur — bu saat Instagram-a ${b.cem} video gedib (Azərbaycan ${b.az}, dünya/X ${b.dx}, hesab ${b.hesab}${b.qaynar ? `; qaynar ${b.qaynar} — Azərbaycan payında, dünya/X-in yerini alır` : ""}); ${D.izah}`);
     const dolu = Boolean(D.dolu);
     // Kvota tempi (kvotaTemp): pay aşılıb — dünya/X (sahibin növbəsi xaric), çox aşılıbsa hesab da gözləyir.
