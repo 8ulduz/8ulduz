@@ -689,12 +689,14 @@ xyazici_loop() {
 # dəqiqəlik pəncərəni gözləyirdi. Fasilə (VIDEO_MIN_GAP_MIN), saatın hədəfi və gündəlik hədd sosial-video.cjs-dədir: vaxtı deyilsə iş
 # «Vaxtdır?»-da ~20 s-də bitir; vacib hadisənin fasiləni gözləməməsi də oradadır.
 video_loop() {
+  # İlişmiş növbə işi (2026-12-08): 07.12 19:20 UTC GitHub insidentində növbədə qalıb ləğv edilə bilməyən iş son 5 işin arasında «məşğul»
+  # sayılırdı — döngü 08:00–12:11 (Bakı) heç nə başlatmadı, gündə bir video getmədi. 30 dəqiqədən çox növbədə (queued) qalan iş sayılmır.
   local last=-1 slot start busy step="${VIDEO_LOOP_S:-180}"
   while :; do
     slot=$(( ($(date +%s) - 120) / step ))
     if [ "$slot" != "$last" ] && api_icaze 1; then
       start=$(( slot * step + 120 ))   # pəncərənin başlanğıcı (epoch)
-      busy="$(gh_t run list --workflow sosial-video.yml --branch main --limit 5 --json status,createdAt --jq '[.[] | select(.status != "completed" or (.createdAt | fromdateiso8601) >= '"$start"')] | length' 2>/dev/null || echo "")"
+      busy="$(gh_t run list --workflow sosial-video.yml --branch main --limit 5 --json status,createdAt --jq '[.[] | select(.status != "completed" and (.status != "queued" or (now - (.createdAt | fromdateiso8601)) < 30 * 60) or (.createdAt | fromdateiso8601) >= '"$start"')] | length' 2>/dev/null || echo "")"
       if [ "$busy" = 0 ]; then
         gh_t workflow run sosial-video.yml --ref main >/dev/null 2>&1 && last=$slot
       elif [ -n "$busy" ]; then
@@ -716,7 +718,7 @@ arxiv_loop() {
     slot=$(( ($(date +%s) - 420) / 900 ))
     if [ "$slot" != "$last" ] && api_icaze 2; then
       start=$(( slot * 900 + 420 ))   # pəncərənin başlanğıcı (epoch)
-      busy="$(gh_t run list --workflow arxiv.yml --branch main --limit 5 --json status,createdAt --jq '[.[] | select(.status != "completed" or (.createdAt | fromdateiso8601) >= '"$start"')] | length' 2>/dev/null || echo "")"
+      busy="$(gh_t run list --workflow arxiv.yml --branch main --limit 5 --json status,createdAt --jq '[.[] | select(.status != "completed" and (.status != "queued" or (now - (.createdAt | fromdateiso8601)) < 30 * 60) or (.createdAt | fromdateiso8601) >= '"$start"')] | length' 2>/dev/null || echo "")"
       if [ "$busy" = 0 ]; then
         gh_t workflow run arxiv.yml --ref main >/dev/null 2>&1 && last=$slot
       elif [ -n "$busy" ]; then
