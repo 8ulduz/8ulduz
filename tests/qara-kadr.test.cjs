@@ -31,3 +31,16 @@ test("qara: the finished video's clip part — black or frozen frames over 20% s
   const r = VO.qaraDonmus("v.mp4", { duration: 56, klipSon: 52.42, menbeVideo: true }, { run: (c, a) => { assert.equal(a[a.indexOf("-t") + 1], "52.42"); assert.match(a[a.indexOf("-vf") + 1], /^crop=1080:1000:0:0,blackdetect=.*freezedetect/); return { stderr: hep }; } });
   assert.ok(r.gecmir, "yalnız klip hissəsi (sonluğun donmuş kadrı sayılmır), yuxarı 1000 px (bizim blok aşağıdadır)");
 });
+
+test("zolaq: a wide text band hugging the bottom or top edge (29–40%) is cleaned, not refused (Ronieutd football clip, 2026-12-08); middle or huge bands still refuse", () => {
+  const alt = { x0: 0, y0: 0.71, x1: 1, y1: 1, tip: "altyazi" };       // 29% — əvvəl «kadrın 29%-ni tutur» ilə düşürdü
+  const r = VO.qerar([alt], [{ x0: 0.35, y0: 0.2, x1: 0.6, y1: 0.5 }]);
+  assert.equal(r.redd, undefined);
+  assert.equal(r.sil.length, 1);
+  assert.equal(r.sil[0].zolaq, true);
+  assert.equal(VO.qerar([{ x0: 0, y0: 0.6, x1: 1, y1: 1, tip: "altyazi" }], []).redd, undefined, "40% aşağıda");
+  assert.equal(VO.qerar([{ x0: 0, y0: 0, x1: 1, y1: 0.3, tip: "zolaq" }], []).sil.length, 1, "yuxarıdakı 30% başlıq zolağı");
+  assert.match(VO.qerar([{ x0: 0, y0: 0.5, x1: 1, y1: 1, tip: "altyazi" }], []).redd, /kadrın 50%-ni tutur/, "yarısı — rədd");
+  assert.match(VO.qerar([{ x0: 0, y0: 0.3, x1: 1, y1: 0.6, tip: "altyazi" }], []).redd, /kadrın 30%-ni tutur|ortasında, hündür/, "ortadakı — rədd");
+  assert.match(VO.qerar([alt], [{ x0: 0.3, y0: 0.7, x1: 0.7, y1: 0.98 }]).redd, /üzün üstündədir/, "üzü örtürsə — rədd");
+});
