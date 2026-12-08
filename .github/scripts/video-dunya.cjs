@@ -986,6 +986,8 @@ const SAHIB_GEDIR_DEQ = 100;
 function sahibGiris(state, id, items = null) {
   const e = state?.sq?.[id] || {};
   const it = (items || sahibOxu()).find(s => String(s.id) === String(id)), tk = Math.floor(Date.parse(it?.tekrar || "") / 1000);
+  // Botun «tekrar» qeydi (sahib rədd olunmuş linki yenidən göndərdi; sahib-bot.cjs elaveEt) paylaşılmış elementi açmır: iki dəfə getməsin.
+  if (it?.tekrarBot && Number(e.s)) return e;
   return tk > 0 && !(Number(e.tk) >= tk) && (Object.keys(e).length ? Number(e.t) < tk : true) ? { tk } : e;
 }
 const bakuGun = now => new Date(now + 4 * 3600e3).toISOString().slice(0, 10);
@@ -1007,7 +1009,11 @@ function sahibOxu(file = SAHIB, { env = process.env } = {}) {
   if (file === SAHIB && env.SAHIB_BOT_FAYL && env.SAHIB_BOT !== "0") {   // söndürmək: SAHIB_BOT=0
     try {
       const SB = require("./sahib-bot.cjs"), var_ = new Set(items.map(x => String(x.id)));
-      const bot = SB.novbeTemiz(JSON.parse(fs.readFileSync(env.SAHIB_BOT_FAYL, "utf8"))).items.filter(x => sahibId(x) && !var_.has(String(x.id)))
+      const nov = SB.novbeTemiz(JSON.parse(fs.readFileSync(env.SAHIB_BOT_FAYL, "utf8")));
+      // Botun təkrar siyahısı (tekrarBot): repodakı koordinator yaması öndədir; repodakı elementə də tətbiq olunur.
+      for (const x of nov.tekrar || []) if (!yamaq.has(String(x.id))) yamaq.set(String(x.id), { tekrar: x.tekrar, tekrarBot: 1 });
+      items = items.map(x => (yamaq.get(String(x.id))?.tekrarBot && !x.tekrar ? { ...x, ...yamaq.get(String(x.id)) } : x));
+      const bot = nov.items.filter(x => sahibId(x) && !var_.has(String(x.id)))
         .map(x => (yamaq.has(String(x.id)) ? { ...x, ...yamaq.get(String(x.id)) } : x));
       items = [...items, ...bot];
     } catch { /* budaq yoxdur və ya oxunmadı — yalnız repodakı siyahı */ }

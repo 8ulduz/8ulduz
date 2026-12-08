@@ -150,7 +150,8 @@ test("sahib-bot: the owner's free text becomes a «[sahib] …» GitHub issue wi
   const d = [], s = saxta([]);
   const text = "Videolarda səs çox zəifdir.\nAxşam xəbərlərində də belə idi, düzəldin.";
   const out = await SB.isle(msg(SAHIB, text), ctxOf({ fetch: s.f, dispatch: d }));
-  assert.equal(out[0].text, "📝 Qeyd edildi, koordinator baxacaq.");
+  assert.match(out[0].text, /^📝 Qeyd edildi, amma bot bunu özü icra edə bilmir\. .*linki/s);
+  assert.ok(!/koordinator/.test(out[0].text), "stop olunmuş koordinatora yönləndirmə yoxdur");
   assert.equal(s.calls.length, 0, "bot işi özü issue açmır");
   assert.equal(d.length, 1); assert.equal(d[0].tur, "issue");
   assert.equal(d[0].basliq, "[sahib] Videolarda səs çox zəifdir.");
@@ -319,4 +320,64 @@ test("sahib-bot: link parsing — X (mobile, i/status), Telegram, Instagram; vie
   assert.deepEqual(SB.baxisAraligi("2,1 mln baxış"), [2100000, 2200000]);
   assert.deepEqual(SB.baxisAraligi("1.2M views"), [1200000, 1300000]);
   assert.equal(SB.baxisAraligi(""), null);
+});
+
+test("sahib-bot: a resent link that was closed after SAHIB_CEHD failures is reopened (tekrar), a shared one is not, an ordinary one stays «Artıq növbədədir»", async () => {
+  const nv = saxtaNovbe(), d = [];
+  const id = "2129999999999999999", s = saxta([[/api\.fxtwitter\.com\/SomeUser\/status\//, () => res(tweet())], [/reels\.json/, () => res({ items: [] })]]);
+  const link = `https://x.com/SomeUser/status/${id}`;
+  const svx = (e) => { const f = path.join(tmp, `sv-${Math.random()}.json`); fs.writeFileSync(f, JSON.stringify({ sq: { [id]: e } })); return f; };
+  const ctx = (sv) => ctxOf({ fetch: s.f, novbe: nv, dispatch: d, env: { SAHIB_SV_STATE: sv } });
+  let out = await SB.isle(msg(SAHIB, link), ctx(svx({})));
+  assert.match(out[0].text, /^✅ Növbəyə düşdü/);
+  // 1–2 cəhd: video işi özü təkrar edir — yenidən açmaq lazım deyil.
+  d.length = 0;
+  out = await SB.isle(msg(SAHIB, link), ctx(svx({ n: 2, t: NOW / 1000 - 600 })));
+  assert.match(out[0].text, /^ℹ️ Artıq növbədədir/); assert.equal(d.length, 0);
+  // 3 cəhd (qapının rəddi ilə bağlanıb): sahib göndərdi — yenidən açılır.
+  out = await SB.isle(msg(SAHIB, link), ctx(svx({ n: 3, qati: 1, t: NOW / 1000 - 600, sebeb: "sərt qapı" })));
+  assert.match(out[0].text, /^♻️ Əvvəl rədd olunmuşdu/); assert.ok(!/koordinator/.test(out[0].text));
+  assert.deepEqual(d.map(x => [x.tur, JSON.parse(x.element).id]), [["tekrar", id]]);
+  // Eyni işdə ikinci göndəriş — ikinci dispatch yoxdur.
+  const c2 = ctx(svx({ n: 3, qati: 1, t: 1 }));
+  await SB.isle(msg(SAHIB, link), c2); await SB.isle(msg(SAHIB, link), c2);
+  assert.equal(d.filter(x => x.tur === "tekrar").length, 2, "bir ctx — bir dispatch (əvvəlki 1 + bu ctx-in 1)");
+  // Paylaşılıb — təkrar açılmır.
+  d.length = 0;
+  out = await SB.isle(msg(SAHIB, link), ctx(svx({ s: 1, t: 1 })));
+  assert.match(out[0].text, /^ℹ️ Bu video artıq paylaşılıb/); assert.equal(d.length, 0);
+});
+
+test("sahib-bot: novbeTekrar writes a validated «tekrar» entry to the branch file; the video job reopens the closed item but never a shared one", async () => {
+  const nv = saxtaNovbe(), id = "2129999999999999999";
+  assert.equal(SB.novbeYaz(nv, { id, a: "A", u: MP4 }, NOW), "yazıldı");
+  assert.equal(SB.novbeTekrar(nv, "2129999999999999000", NOW), "yox", "budaqda olmayan element");
+  assert.throws(() => SB.novbeTekrar(nv, "pis", NOW), /düzgün deyil/);
+  assert.equal(SB.novbeTekrar(nv, id, NOW + 1000), "yazıldı");
+  assert.equal(SB.novbeTekrar(nv, id, NOW + 2000), "yazıldı");
+  assert.deepEqual(nv.data.tekrar, [{ id, tekrar: new Date(NOW + 2000).toISOString() }], "eyni element bir qeyd");
+  assert.equal(nv.data.items.length, 1, "element özü toxunulmaz");
+  // novbeTemiz: pozuq qeydlər atılır, sahələr dəyişmir.
+  assert.deepEqual(SB.novbeTemiz({ items: [], tekrar: [{ id: "x" }, { id, tekrar: "pis" }, { id, tekrar: "2026-12-08T10:00:00Z", extra: 1 }] }).tekrar, [{ id, tekrar: "2026-12-08T10:00:00.000Z" }]);
+  // Video işi: botun faylındakı tekrar → element üzərində tekrar + tekrarBot; sahibGiris bağlı qeydi sıfırlayır, paylaşılmışı yox.
+  const VD = require("../.github/scripts/video-dunya.cjs");
+  const f = path.join(tmp, "bot-novbe.json"); fs.writeFileSync(f, JSON.stringify(nv.data));
+  const items = VD.sahibOxu(VD.SAHIB, { env: { SAHIB_BOT_FAYL: f } }), it = items.find(x => x.id === id);
+  assert.equal(it.tekrarBot, 1); assert.equal(it.tekrar, new Date(NOW + 2000).toISOString());
+  const tk = Math.floor((NOW + 2000) / 1000);
+  assert.deepEqual(VD.sahibGiris({ sq: { [id]: { n: 3, qati: 1, t: tk - 100 } } }, id, items), { tk }, "rədd olunmuş — sıfırlanır");
+  assert.deepEqual(VD.sahibGiris({ sq: { [id]: { s: 1, t: tk - 100 } } }, id, items), { s: 1, t: tk - 100 }, "paylaşılmış — qalır");
+  assert.equal(VD.sahibNovbe({ sq: { [id]: { n: 3, qati: 1, t: tk - 100 } } }, (tk + 5) * 1000, { items: items.filter(x => x.id === id) }).item?.id, id, "yenidən sınanır");
+  assert.equal(VD.sahibNovbe({ sq: { [id]: { n: 3, qati: 1, t: tk - 100 } } }, (tk + 5) * 1000, { items: items.filter(x => x.id === id).map(x => ({ ...x, tekrar: undefined, tekrarBot: undefined })) }).item, null, "tekrar olmadan bağlı qalır");
+});
+
+test("sahib-bot: a screenshot Gemini calls «diger» but with a readable handle or text is still searched; one with nothing readable asks for the link — nothing goes to the stopped coordinator", async () => {
+  const d = [], tg = async m => (m.method === "getFile" ? { ok: true, result: { file_path: "photos/f.jpg" } } : null);
+  const gem = o => saxta([[/api\.telegram\.org\/file\//, () => res({})], [/generativelanguage/, () => res({ candidates: [{ content: { parts: [{ text: JSON.stringify(o) }] } }] })], [/reels\.json/, () => res({ items: [DIGER, F1] })]]);
+  let out = await SB.isle(msg(SAHIB, undefined, { photo: [{ file_id: "a", width: 1, height: 1 }] }), ctxOf({ fetch: gem({ ekran: "diger", hesab: "Erkan Yıldız", istifadeci: "birazmedellin", metn: "Hayran hayran izledim", tesvir: "X paylaşımı" }).f, tg, dispatch: d }));
+  assert.match(out[0].text, /^❌ Tapılmadı \(Erkan Yıldız · Hayran hayran izledim\).*Linkini göndərin/s, "axtarıldı, tapılmadı — link istənir");
+  out = await SB.isle(msg(SAHIB, undefined, { photo: [{ file_id: "b", width: 1, height: 1 }] }), ctxOf({ fetch: gem({ ekran: "diger", tesvir: "Bir çiçək şəkli" }).f, tg, dispatch: d }));
+  assert.match(out[0].text, /^❌ Ekran şəklindən videonun mənbəyini tapa bilmədim \(Bir çiçək şəkli\)\. Linkini göndərin/);
+  assert.ok(!/koordinator/.test(out.map(o => o.text).join()));
+  assert.equal(d.filter(x => x.tur === "issue").length, 0, "issue açılmır");
 });

@@ -99,7 +99,12 @@ function elementTemiz(it) {
   return x || k ? o : null;
 }
 const bosNovbe = () => ({ qeyd: "Sahibin Telegram botu ilə verdiyi tapşırıqlar (sahib-bot.cjs). sosial-video .github/video-sahib.json ilə birləşdirib oxuyur; qapılar eynidir.", items: [] });
-const novbeTemiz = j => ({ ...bosNovbe(), items: (Array.isArray(j?.items) ? j.items : []).map(elementTemiz).filter(Boolean) });
+// «tekrar» siyahısı: sahib rədd olunmuş elementi yenidən göndərəndə (elaveEt) yazılır — video işi həmin elementin köhnə rədd qeydini sıfırlayır
+// (video-dunya.cjs sahibOxu/sahibGiris). Yalnız sayğacı sıfırlayır: qapılar yumşalmır, element yenidən bütün qapılardan keçir; paylaşılmış
+// element təkrar paylaşılmır (tekrarBot). Format: [{ id, tekrar: ISO vaxt }], ən çox TEKRAR_MAX.
+const TEKRAR_MAX = 50;
+const tekrarTemiz = l => (Array.isArray(l) ? l : []).filter(x => x && /^(\d{5,25}|(?:tg|ig)-[A-Za-z0-9_.-]{2,80})$/.test(String(x.id || "")) && Number.isFinite(Date.parse(x.tekrar))).map(x => ({ id: String(x.id), tekrar: new Date(Date.parse(x.tekrar)).toISOString() })).slice(-TEKRAR_MAX);
+const novbeTemiz = j => ({ ...bosNovbe(), items: (Array.isArray(j?.items) ? j.items : []).map(elementTemiz).filter(Boolean), ...(tekrarTemiz(j?.tekrar).length ? { tekrar: tekrarTemiz(j.tekrar) } : {}) });
 
 const GIT_ENV = { GIT_AUTHOR_NAME: "8ulduz-bot", GIT_AUTHOR_EMAIL: "bot@8ulduz.az", GIT_COMMITTER_NAME: "8ulduz-bot", GIT_COMMITTER_EMAIL: "bot@8ulduz.az" };
 function gitRunner(cwd = ROOT) {
@@ -151,7 +156,20 @@ async function elaveEt(ctx, item, chat) {
   // Bu işdə göndərilib, budaqda hələ görünməyən elementlər də sayılır (ikinci dəfə göndərilmir).
   const data = { ...r.data, items: [...r.data.items, ...ctx.gonderilen.filter(x => !r.data.items.some(y => String(y.id) === String(x.id)))] };
   const yer = d => { const g = gozleyenler(ctx, d), k = g.findIndex(x => String(x.id) === String(item.id)); return k >= 0 ? k + 1 : 0; };
-  if (data.items.some(x => String(x.id) === String(item.id)) || repoSiyahi(ctx).some(x => String(x.id) === String(item.id))) return { n: yer(data), var: true };
+  if (data.items.some(x => String(x.id) === String(item.id)) || repoSiyahi(ctx).some(x => String(x.id) === String(item.id))) {
+    // Artıq növbədədir — amma rədd olunub bağlanıbsa (SAHIB_CEHD cəhd; 2026-12-08: @bpthaber linki köhnə azyaşlı qapısı ilə düşmüşdü, sahib
+    // yenidən göndərəndə «Artıq növbədədir» deyib heç nə etmirdi) sahibin təkrar göndərişi onu yenidən açır. Paylaşılıbsa — yox (iki dəfə getməsin).
+    const e = sqOf(ctx)[String(item.id)] || {};
+    if (e.s) return { n: 0, var: true, paylasilib: true };
+    if (Number(e.n) >= SAHIB_CEHD) {
+      if (!(ctx.tekrarlar ||= new Set()).has(String(item.id))) {
+        if (!(await ctx.gonder({ tur: "tekrar", element: JSON.stringify({ id: String(item.id) }) }))) return { xeta: "yenidən açılmadı (GitHub yazan işi başlatmadı) — bir az sonra yenidən göndərin" };
+        ctx.tekrarlar.add(String(item.id));
+      }
+      return { n: 0, var: true, tekrar: true };
+    }
+    return { n: yer(data), var: true };
+  }
   const temiz = elementTemiz(item);
   if (!temiz) return { xeta: "element qurulmadı" };
   if (!(await ctx.gonder({ tur: "novbe", element: JSON.stringify(temiz) }))) return { xeta: "növbəyə yazılmadı (GitHub yazan işi başlatmadı) — bir az sonra yenidən göndərin" };
@@ -185,6 +203,19 @@ function novbeYaz(nv, element, now = Date.now()) {
     if (r.data.items.some(x => String(x.id) === String(it.id))) return "var";
     const items = [...r.data.items.filter(x => now - (Date.parse(x.gelib || "") || now) <= SAXLA_GUN * 86400e3), it];
     if (nv.yaz({ ...r.data, items }, r.tip)) return "yazıldı";
+  }
+  return "";
+}
+
+// Yazan iş (tur: tekrar): elementin təkrar qeydini budaq faylına yazır. → "yazıldı" | "yox" (element budaqda da, repoda da yoxdur) | "" (alınmadı).
+function novbeTekrar(nv, id, now = Date.now(), repoVar = false) {
+  id = String(id || "");
+  if (!/^(\d{5,25}|(?:tg|ig)-[A-Za-z0-9_.-]{2,80})$/.test(id)) throw new Error("element nömrəsi düzgün deyil");
+  for (let i = 0; i < 3; i++) {
+    const r = nv.oxu();
+    if (!repoVar && !r.data.items.some(x => String(x.id) === id)) return "yox";
+    const tekrar = [...tekrarTemiz(r.data.tekrar).filter(x => x.id !== id), { id, tekrar: new Date(now).toISOString() }].slice(-TEKRAR_MAX);
+    if (nv.yaz({ ...r.data, tekrar }, r.tip)) return "yazıldı";
   }
   return "";
 }
@@ -412,7 +443,7 @@ function kanalElement(ctx, l) {
   return { item: { id: `ig-${l.kod}`, tur: "kanal", ...(l.hesab ? { a: l.hesab } : {}), link: `https://www.instagram.com/reel/${l.kod}/`, gelib, qeyd: "sahibin Telegram tapşırığı (bot); Instagram — yalnız siyahıdakı hesablardan (Business Discovery)" } };
 }
 
-const novbeyeDusdu = (r, it) => r.var ? `ℹ️ Artıq növbədədir${r.n ? ` (${r.n}-ci)` : ""}: ${linkOf(it)}` :
+const novbeyeDusdu = (r, it) => r.paylasilib ? `ℹ️ Bu video artıq paylaşılıb: ${linkOf(it)}` : r.tekrar ? `♻️ Əvvəl rədd olunmuşdu — yenidən növbəyə qaytarıldım: ${linkOf(it)}\nBütün qapılardan yenidən keçəcək (sonuncu cəhd bir saat içində başlayır); nəticəni buraya yazacağam.` : r.var ? `ℹ️ Artıq növbədədir${r.n ? ` (${r.n}-ci)` : ""}: ${linkOf(it)}` :
   `✅ Növbəyə düşdü${r.n ? ` (${r.n}-ci)` : ""}: ${it.tur === "kanal" ? it.link : `@${it.a} — ${qisa(it.c || it.src, 120)}`}\n` +
   `Qapılardan (qan, yad loqo, azyaşlı, saytın qaydası, 3 dəqiqə, Türkiyə payı, saatda ən çox 4 video) keçəndə paylaşılacaq; nəticəni buraya yazacağam.` +
   (it.tur === "kanal" && /^ig-/.test(it.id) ? "\nInstagram linki yalnız siyahıdakı hesablarda (Business Discovery) tapılsa gedir; tapılmasa səbəbini yazacağam." : "");
@@ -470,7 +501,7 @@ function novbeMetn(ctx) {
   return `Növbədə ${g.length} video gözləyir.${bot.length ? `\nBotla verilən son tapşırıqlar:\n${bot.join("\n")}` : ""}\n(Vəziyyət sosial-video-nun son yaddaşındandır, ~1 saat gecikə bilər.)`;
 }
 
-const QEYD = "📝 Qeyd edildi, koordinator baxacaq.", QEYD_YOX = "⚠️ Qeyd yazılmadı (GitHub yazan işi başlatmadı) — bir az sonra yenidən göndərin.";
+const QEYD = "📝 Qeyd edildi, amma bot bunu özü icra edə bilmir. Video istəyirsinizsə linki (X-də: Paylaş → Linki kopyala) və ya Videolent/X ekran şəklini göndərin.", QEYD_YOX = "⚠️ Qeyd yazılmadı (GitHub yazan işi başlatmadı) — bir az sonra yenidən göndərin.";
 // Bir yeniləmə → cavablar (sendMessage). ctx: kontekst().
 async function isle(u, ctx) {
   const msg = u?.message, kim = ayir(u, ctx.env);
@@ -491,9 +522,13 @@ async function isle(u, ctx) {
     if (ctx.say.gemini + GEMINI_MESAJ > Number(ctx.env.SAHIB_GEMINI_MAX || 12)) return [cavab(id, `⚠️ Botun bu dövrədəki Gemini payı (SAHIB_GEMINI_MAX) doldu — ekran şəklini bir saat sonra yenidən göndərin. ${LINK_YOX}`)];
     const sk = await sekilAl(ctx, msg);
     if (!sk) return [cavab(id, `⚠️ Şəkil Telegram-dan alınmadı. ${LINK_YOX}`)];
-    const ek = await geminiSekil(ctx, sk.b64, sk.mime);
+    let ek = await geminiSekil(ctx, sk.b64, sk.mime);
     if (!ek) return [cavab(id, `⚠️ Ekran şəkli oxunmadı (Gemini cavab vermədi). ${LINK_YOX}`)];
-    if (ek.ekran !== "videolent" && ek.ekran !== "x") return [cavab(id, (await issueYaz(ctx, yazi, clean(ek.tesvir) || "ekran şəkli")) ? QEYD : QEYD_YOX)];
+    // Gemini «diger» dedi, amma şəkildə hesab, @ad və ya X mətni oxunubsa (2026-12-08: X paylaşımının ekran şəkli «Qeyd edildi, koordinator baxacaq»
+    // ilə bitdi — koordinator yoxdur) mənbə yenə axtarılır; heç nə oxunmayıbsa sahibə düz deyilir və link istənir. Heç nə «koordinatora» düşmür.
+    const oxundu = [ek.hesab, ek.istifadeci, ek.izah, ek.metn].some(v => clean(v));
+    if (ek.ekran !== "videolent" && ek.ekran !== "x" && !oxundu) return [cavab(id, `❌ Ekran şəklindən videonun mənbəyini tapa bilmədim${clean(ek.tesvir) ? ` (${qisa(clean(ek.tesvir), 100)})` : ""}. ${LINK_YOX}`)];
+    if (ek.ekran !== "videolent" && ek.ekran !== "x") ek = { ...ek, ekran: "x" };
     const t = await axtar(ctx, ek);
     const kim2 = [ek.hesab || ek.istifadeci, qisa(ek.izah || ek.metn, 80), ek.baxis].filter(Boolean).join(" · ");
     if (!t.item) return [cavab(id, `❌ Tapılmadı (${kim2 || "ekranda hesab və izah oxunmadı"}): ${t.yox}. ${LINK_YOX}`)];
@@ -521,13 +556,18 @@ async function main(cmd, env = process.env) {
     const n = novbeYaz(budaqNovbe(gitRunner(process.cwd())), JSON.parse(env.SAHIB_ELEMENT || "null"));
     console.log(n ? `sahib-novbe: ${n}` : "::error::sahib-novbe budağına yazılmadı (3 cəhd)");
     if (!n) process.exitCode = 1;
+  } else if (cmd === "tekrar") {
+    const id = String(JSON.parse(env.SAHIB_ELEMENT || "null")?.id || ""), repoVar = (() => { try { return (JSON.parse(fs.readFileSync(path.join(ROOT, ".github", FAYL_AD), "utf8")).items || []).some(x => String(x?.id) === id); } catch { return false; } })();
+    const n = novbeTekrar(budaqNovbe(gitRunner(process.cwd())), id, Date.now(), repoVar);
+    console.log(n ? `sahib-novbe tekrar: ${n}` : "::error::sahib-novbe budağına yazılmadı (3 cəhd)");
+    if (!n) process.exitCode = 1;
   } else if (cmd === "issue") {
     const no = await issueYarat(env, env.SAHIB_BASLIQ, env.SAHIB_METN);
     console.log(no != null ? `sahib: issue #${no}` : "::error::sahibin issue-su açılmadı");
     if (no == null) process.exitCode = 1;
-  } else { console.log("istifadə: sahib-bot.cjs novbe|issue"); process.exitCode = 2; }
+  } else { console.log("istifadə: sahib-bot.cjs novbe|tekrar|issue"); process.exitCode = 2; }
 }
 
-module.exports = { BUDAQ, FAYL_AD, MAX_S, SAHELER, TESDIQ_DEQ, ayir, isle, kontekst, tesdiq, novbeYaz, issueYarat, sahibChat, sahibdir, linkler, mp4, elementTemiz, novbeTemiz, bosNovbe, budaqNovbe, gitRunner,
+module.exports = { novbeTekrar, tekrarTemiz, BUDAQ, FAYL_AD, MAX_S, SAHELER, TESDIQ_DEQ, ayir, isle, kontekst, tesdiq, novbeYaz, issueYarat, sahibChat, sahibdir, linkler, mp4, elementTemiz, novbeTemiz, bosNovbe, budaqNovbe, gitRunner,
   baxisAraligi, tap, axtar, sebebDost, sebebNovu, bildir, paylasildi, getmedi, linkOf, qaydaYox, xElement, kanalElement, gozleyenler, EKRAN_PROMPT };
 if (require.main === module) main(process.argv[2]).catch(e => { console.error(`sahib-bot: ${e?.message || e}`); process.exitCode = 1; });
