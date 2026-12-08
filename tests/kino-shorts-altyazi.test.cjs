@@ -42,8 +42,8 @@ test("shortsKesim: hədd içində təbii sərhəd yoxdursa səbəb", () => {
   assert.match(r.yox, /təbii sərhəd/);
 });
 
-test("kino kodu: yad dildə səs üçün tərcümə altyazısı yazılır, diktor yoxdur", () => {
+test("kino kodu: yad dildə səs üçün tərcümə altyazısı YOXDUR, diktor yoxdur — ekranda yalnız film adı (sahib, 2026-12-08)", () => {
   const src = require("node:fs").readFileSync(require("node:path").join(__dirname, "../.github/scripts/video-kino.cjs"), "utf8");
-  assert.match(src, /x\.tercume = \{ dil: dilKod, seqmentler: mn\.seqmentler/);
-  assert.match(src, /delete x\.yalniz_basliq/);
+  assert.doesNotMatch(src, /x\.tercume = \{ dil: dilKod/);
+  assert.doesNotMatch(src, /delete x\.yalniz_basliq/);
 });
