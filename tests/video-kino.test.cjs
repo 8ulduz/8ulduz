@@ -200,7 +200,8 @@ test("kino altyazı çəkmir: a clean scene → title and text only; Gemini is n
   const p = K.promptOf(C, ULDUZ, SEG, 1);
   assert.match(p, /ekranda altyazı yoxdur/);
   assert.doesNotMatch(p, /"altyazi"/, "altyazı soruşulmur");
-  assert.doesNotMatch(fs.readFileSync(path.join(__dirname, "../.github/scripts/video-kino.cjs"), "utf8"), /tercumeMena|tercumeYoxla|dinleOf|liteYox/, "altyazı yolları kinoda yoxdur");
+  // sahib, 2026-12-08: yad dildə səsli kino klipinə azərbaycanca altyazı (Whisper → tərcümə → yoxlama) — altyazı yolu kinoda var, diktor yoxdur.
+  assert.doesNotMatch(fs.readFileSync(path.join(__dirname, "../.github/scripts/video-kino.cjs"), "utf8"), /tercumeMena\(|dunyaTercume\(/, "kinoda altyazı/tərcümə yolu yoxdur (sahib, 2026-12-08)");
 });
 
 test("kino: blood word, political or war scene, blood frame, half scene — rejected", async () => {
@@ -629,7 +630,7 @@ test("kino: metnYaz — text with a typo goes through the language loop; if it i
   assert.match((await yaz({ text: "Kolxoz sədri qonaqları güldürür. Klassik komediyanın parodiyası." })).yox, /^mətn: janr sözü/);
 });
 // Səs (sahib, 2026-12-06): azərbaycanca səsli nüsxə öndədir; yoxdursa (rus dublyajı) film öz səsi ilə gedir. Altyazı heç vaxt yoxdur.
-async function kinoHazirla({ dil = "az", nusxeler = [{ sayt: "ok", id: "5810029988" }], vermir = "", gem = cavab() }) {
+async function kinoHazirla({ dil = "az", nusxeler = [{ sayt: "ok", id: "5810029988" }], vermir = "", gem = cavab(), elave = {} }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kino-y-"));
   try {
     const kat = { ...KAT, menbeler: [{ ad: "Ulduz", il: 1964, fayllar: nusxeler }] };
@@ -641,6 +642,7 @@ async function kinoHazirla({ dil = "az", nusxeler = [{ sayt: "ok", id: "58100299
       uzunluq: () => ({ dur: 4500, h: 480 }), parcaYukle: (u, r, bas, s, f) => { fs.writeFileSync(f, "mkv"); return ""; },
       olc: f => ({ dur: f.endsWith(".mkv") ? 200 : 33.5 }),
       yaz: () => ({ audio: true, dil: typeof dil === "function" ? dil(son) : dil, dil_p: 0.97, soz: 30, hisseler: W }),
+      ...elave,
       sahneSec: (film, seg, bas, dur, o) => K.sahneSec(film, seg, bas, dur, { ...o, gemini: async () => JSON.stringify({ var: true, bas: 1, son: 3, sebeb: "qonaq" }) }),
       sahneKes: (p, b, s, f) => { fs.writeFileSync(f, "mp4"); return ""; }, kadrlar: () => [Buffer.from("j")],
       metnYaz: (c, film, seg, jpg, o) => K.metnYaz(c, film, seg, jpg, { ...o, gemini: gem }) } });
@@ -899,4 +901,17 @@ test("kino Gemini spend: ≤ 12 successful calls a day, 3 per clip; a failed cyc
   const info = [];
   await K.kadrYoxla("\"Ulduz\" filmində kişi danışır", [], [Buffer.from("j")], { gemini: async (p, k, f, l, e, i) => { info.push(i); return null; }, env: { GEMINI_API_KEY: "x" }, f: null, log: () => {} });
   assert.deepEqual(info, [{ kes: true }]);
+});
+
+test("kino: yad dildə səs (rusca) — altyazı və tərcümə YOXDUR: filmin öz səsi, yalniz_basliq qalır (sahib, 2026-12-08: ekranda yalnız film adı)", async () => {
+  let cagir = 0;
+  const { x, log } = await kinoHazirla({ dil: "ru", elave: {
+    dunyaTercume: async () => { cagir++; return { seqmentler: [], ehate: 1 }; },
+    tercumeMena: async () => { cagir++; return { seqmentler: [], ehate: 1 }; } } });
+  assert.ok(x, log);
+  assert.equal(cagir, 0, "tərcümə heç çağırılmır");
+  assert.equal(x.tercume, undefined);
+  assert.equal(x.yalniz_basliq, true);
+  assert.equal(x.orijinal_ses, true);
+  assert.equal(x.ses, false);
 });

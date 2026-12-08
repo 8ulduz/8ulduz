@@ -311,6 +311,28 @@ function sonKesik(seg, dur) {
   return /[.!?…]["»”')]?$/u.test(z.m) ? "" : `danışıq faylın sonunda (${z.s.toFixed(1)} s / ${dur.toFixed(1)} s) cümlənin ortasında kəsilir — səhnə yarımçıqdır`;
 }
 
+// YouTube Shorts (sahib, 2026-12-08: «kino klipləri ≤ 59 s olsun ki, YouTube Shorts-a getsin» — «Sehrli xalat» klipi 60,5 s, hazır video 63,9 s,
+// YouTube «60 saniyədən uzundur» dedi). Hazır videoda klipdən əlavə başlanğıc (LEAD_S) və sonluq (OUTRO_S + 0,3) var: klip ən çox
+// KINO_SHORTS_S − əlavə. Uzun səhnə sondan təbii sərhəddə kəsilir: danışıq hissəsinin sonu (cümlə sonu öndədir) və ondan sonra fasilə.
+const KINO_SHORTS_S = 59, MONTAJ_ELAVE_S = 3.6, KINO_KLIP_MAX_S = Math.round((KINO_SHORTS_S - MONTAJ_ELAVE_S) * 10) / 10;
+function shortsKesim(seg, dur, { max = KINO_KLIP_MAX_S, min = MIN_S, fasile = 0.3 } = {}) {
+  if (!(dur > max)) return null;
+  const nam = [];
+  seg.forEach((h, i) => {
+    const son = seg[i + 1];
+    const bos = !son || son.b - h.s >= fasile;
+    if (h.s > max || h.s < min) return;
+    const cumle = /[.!?…]["»”')]?$/u.test(h.m);
+    if (bos || cumle) nam.push({ s: Math.round(Math.min(max, h.s + (bos ? Math.min(0.5, son ? (son.b - h.s) / 2 : 0.5) : 0)) * 100) / 100, cumle, bos });
+  });
+  if (!nam.length) return { yox: `səhnə ${Math.round(dur)} s — ${max} s-dək təbii sərhəd (cümlə sonu, fasilə) yoxdur` };
+  nam.sort((a, b) => (b.cumle - a.cumle) || (b.s - a.s));
+  // Cümlə sonu varsa ən gec olanı; yoxsa ən gec fasilə.
+  const cum = nam.filter(x => x.cumle).sort((a, b) => b.s - a.s)[0];
+  const sec = cum || nam.sort((a, b) => b.s - a.s)[0];
+  return { s: sec.s, sebeb: sec.cumle ? "cümlə sonu" : "danışıq fasiləsi" };
+}
+
 // Səhnə seçimi (Gemini, yalnız mətn): pəncərənin danışıq hissələrindən ən çox SAHNE_NAMIZED bütöv səhnə namizədi (yaxşıdan pisə);
 // sərhədi keçən ilk namizəd götürülür → { b, s, bas, son } və ya səbəb. Bir sorğu — qısa səhnə seçilsə də növbəti namizəd yoxlanır.
 const SAHNE_NAMIZED = 3;
@@ -785,7 +807,7 @@ async function hazirlaIc({ now, state, env, f, policy, dir, log, zorla, file, de
     if (sorulan >= GEMINI_CEHD) { sil(); log(`kino: bu dövrənin Gemini payı (${GEMINI_CEHD}) bitdi`); break; }
     if (!zorla && kg.n + KLIP_GEMINI > o.gunGemini) { sil(); log(`kino: bu günün Gemini payı (${o.gunGemini}; ${kg.n} sorğu) yeni səhnəyə çatmır — sabah`); break; }
     sorulan++;
-    const sc = await (deps.sahneSec || sahneSec)(film, hep, pn.bas, pp.dur, { env, fetch: f, log });
+    let sc = await (deps.sahneSec || sahneSec)(film, hep, pn.bas, pp.dur, { env, fetch: f, log });
     if (sc.gec) { sil(); kg.gec = true; log(`kino: səhnə indi seçilmir (${sc.gec}) — növbəti dövrədə`); return null; }
     if (sc.yox) { sil(); isle(c, pn.i); at(`pəncərə ${pn.i + 1}/${pn.n} (${Math.floor(pn.bas / 60)}-cü dəq): ${sc.yox}`); continue; }
     const kErr = (deps.sahneKes || sahneKes)(parca, sc.b, sc.s, yer);
@@ -795,8 +817,24 @@ async function hazirlaIc({ now, state, env, f, policy, dir, log, zorla, file, de
     if (!p || p.dur < MIN_S || p.dur > MAX_S) { sil(); isle(c, pn.i); at(`səhnə ${Math.round(p?.dur || 0)} s (${MIN_S}–${MAX_S} s olmalıdır)`); continue; }
     if (p.dur < USTUN_MIN || p.dur > USTUN_MAX) log(`kino: səhnə ${Math.round(p.dur)} s — üstün aralıq ${USTUN_MIN}–${USTUN_MAX} s deyil, amma bütövdür`);
     // Səhnənin hissələri: seçilən aralıq, vaxt səhnənin başından.
-    const seg = hep.slice(sc.bas - 1, sc.son).map(h => ({ b: Math.max(0, h.b - sc.b), s: Math.min(p.dur, h.s - sc.b), m: h.m })).filter(h => h.s > h.b);
-    const kes = sonKesik(seg, p.dur);
+    let seg = hep.slice(sc.bas - 1, sc.son).map(h => ({ b: Math.max(0, h.b - sc.b), s: Math.min(p.dur, h.s - sc.b), m: h.m })).filter(h => h.s > h.b);
+    // YouTube Shorts: uzun səhnə sondan təbii sərhəddə kəsilir (shortsKesim).
+    let shortsKesildi = null;
+    if (env.KINO_SHORTS !== "0" && p.dur > KINO_KLIP_MAX_S) {
+      const kz = shortsKesim(seg, p.dur);
+      if (kz.yox) { sil(); isle(c, pn.i); at(kz.yox); continue; }
+      const kErr2 = (deps.sahneKes || sahneKes)(yer, 0, kz.s, yer + ".shorts.mkv");
+      if (kErr2) { sil(); at(`Shorts üçün kəsilmədi: ${kErr2}`); continue; }
+      fs.renameSync(yer + ".shorts.mkv", yer);
+      const p2 = (deps.olc || olc)(yer);
+      if (!p2 || p2.dur < MIN_S) { sil(); isle(c, pn.i); at(`Shorts üçün kəsilən səhnə ${Math.round(p2?.dur || 0)} s`); continue; }
+      log(`kino: səhnə ${p.dur.toFixed(1)} s — YouTube Shorts üçün sondan ${kz.sebeb === "cümlə sonu" ? "cümlə sonunda" : "danışıq fasiləsində"} kəsildi: ${p2.dur.toFixed(1)} s (hazır video ≤ ${KINO_SHORTS_S} s)`);
+      shortsKesildi = { evvel: Math.round(p.dur * 10) / 10, sonra: Math.round(p2.dur * 10) / 10 };
+      p.dur = p2.dur;
+      seg = seg.filter(h => h.b < p.dur).map(h => ({ ...h, s: Math.min(h.s, p.dur) })).filter(h => h.s > h.b);
+      sc = { ...sc, s: sc.b + p.dur };
+    }
+    const kes = shortsKesildi ? "" : sonKesik(seg, p.dur);
     if (kes) { sil(); isle(c, pn.i); at(kes); continue; }
     if (sorulan >= GEMINI_CEHD + 1) { sil(); log("kino: bu dövrənin Gemini payı bitdi"); break; }
     sorulan++;
@@ -822,6 +860,8 @@ async function hazirlaIc({ now, state, env, f, policy, dir, log, zorla, file, de
       ssenari: "gemini", ses: false, orijinal_ses: true, qol: "orijinal", yalniz_basliq: true,
       ...(s.yumor ? { yumor: true } : {}), ...(s.etiket?.length ? { hashtags: s.etiket } : {}),
       menbeVideo: { file: M.FAYL, url: sehife, sehife, kredit: fk }, ...(mf.qutu ? { loqo_ortuk: mf.qutu } : {}) };
+    // Yad dildə səs (sahib, 2026-12-08): azərbaycanca dublyajlı nüsxə öndədir (nüsxə sırası, yuxarıda); yoxdursa filmin öz səsi qalır.
+    // Kinoda altyazı və izah yoxdur: ekranda yalnız filmin adı (sahib, 2026-12-08, qlobal qayda) — tərcümə/altyazı yolu çıxarılıb.
     log(`kino: ${mf.sayt} — ${fk}; ${Math.floor(bas / 60)}:${String(Math.floor(bas % 60)).padStart(2, "0")}-dən ${Math.round(p.dur)} s, ${seg.length} danışıq hissəsi, səs ${ses}, altyazı yoxdur${s.yumor ? ", yumor" : ""}${mf.qutu ? "; künc loqosunun yeri montaja verilir" : ""} → ${s.title}`);
     return x;
   }
@@ -834,6 +874,6 @@ function yazGeden(state, x, t) {
   if (x.film?.ad && x.film?.il) (state.kf ||= {})[filmAcar(x.film)] = t;
 }
 
-module.exports = { gedib, GEMINI_GUN, TEKRAR_MIN, KLIP_GEMINI, geminiSay, FAYL, SEBEKE, MIN_S, MAX_S, USTUN_MIN, USTUN_MAX, FILM_GUN, options, due, normal, siyahi, filmAcar, kataloqdan, qadaganmi, wikidata, filmBil,
+module.exports = { shortsKesim, KINO_SHORTS_S, KINO_KLIP_MAX_S, gedib, GEMINI_GUN, TEKRAR_MIN, KLIP_GEMINI, geminiSay, FAYL, SEBEKE, MIN_S, MAX_S, USTUN_MIN, USTUN_MAX, FILM_GUN, options, due, normal, siyahi, filmAcar, kataloqdan, qadaganmi, wikidata, filmBil,
   kredit, SAYT, sablonPozur, yaziSehvi, basliqFeil, basliqSetir, qohum, pencereAt, kadrYoxla, KADR_YOXLA, DEYISME, deyismeHokmu, basliqCumleden, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik,
   sahneSerhed, sahneGenislet, sahneSec, nusxeAcar, nusxeler, dilHokmu, DIL_TR_P, DIL_MIN_SOZ, qutuOf, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };
