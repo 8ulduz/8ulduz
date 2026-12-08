@@ -105,6 +105,10 @@ test("dil qapısı: classes — hard ones stop one word, soft ones allow two, na
   // «ə» payı: türkcə və nöqtəsiz mətn bütöv saxlanır.
   const tr = DY.yaziYoxla("Üsküdar sahilinde lodosun etkisiyle denizde yükselen dalgaları gören üç genç, hatıra fotoğrafı çekilmek için kıyıda poz verdi. Bu sırada metrelerce yükselen bir dalga aniden kıyıya vurdu ve gençler sular altında kaldı.");
   assert.ok(sinifler(tr).includes("dil") && sinifler(tr).includes("turk"));
+  // Qısa düzgün azərbaycanca mətn (2026-12-08, @tomek525 videosu: ~130 hərfdə 2 «ə» = 1,5%) «dil» ilə rədd olunmur; 0–1 «ə» olan qısa mətn yenə rədd olunur.
+  const qisa = DY.yaziYoxla("Çində avtomobilin oturacağının avtomatik qatlanması kameraya düşüb. Avtomobilin salonunda oturacaq avtomatik olaraq qatlanır.");
+  assert.ok(!sinifler(qisa).includes("dil"), JSON.stringify(qisa.subheli));
+  assert.ok(sinifler(DY.yaziYoxla("Cinde otomobilin koltugunun otomatik olarak katlanmasi kameraya yansidi. Otomobilin icinde koltuk otomatik olarak katlaniyor ve yolcular sasirdi.")).includes("dil"));
   // Ad türk xəbərlərinin söz siyahısına görə türkcə sayılmır («Muhtar», «Özel»), qısa söz uzun adı tutmur («abd» — «Abdullazadə»),
   // ingilis sözü nöqtəsiz yazılış deyil («Investment»). turk.txt-yə dəqiq uyğunluq adda da saxlayır («Gürcistan»).
   assert.equal(DY.yaziYoxla(T + "Bunu Özgür Özel, Muhtar Abdullazadənin vəkili və Pasha Investment şirkəti bildirib.").kecir, true);
