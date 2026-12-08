@@ -966,7 +966,9 @@ async function kinoSec({ now, state, env, fetch: f, policy, tur, dir, log, post,
   if (!x) return null;
   const out = { ...x, link: KANAL_URL, url: KANAL_URL };
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(out, null, 1));
-  if (post) { const t = Math.floor(now / 1000); state.v[out.id] = t; state._last = t; VKN.yazGeden(state, out, t); }
+  // Kino arası (kv) yalnız paylaşım uğurlu olanda yazılır (aşağıda, paylas nəticəsi; sahib, 2026-12-08: «Azərbaycan kinosu?» — seçilib
+  // montajda düşən iş 48029191723 «son kino videosu» sayılıb növbəti kinonu 6 saat saxlayırdı).
+  if (post) { const t = Math.floor(now / 1000); state.v[out.id] = t; state._last = t; }
   log(`kino videosu: seçildi — ${out.title} (${out.sourceUrl})`);
   output("hazir", "1");
   output("tur", "kino");
@@ -2505,7 +2507,7 @@ async function main() {
     // yenə o seçilir, yenə saxlanır və növbəni tutur (2026-11-29: eyni dünya videosu 14:48, 15:08 və 15:17 işlərində dalbadal seçildi,
     // hər dəfə «Yad örtük»də saxlandı — 13:47-dən sonra heç bir video getmədi). Hava videosu günə bağlıdır, nömrəsi yoxdur — yazılmır.
     const x = saxlananNamized(a1, state, now);
-    if (x) (state.pn ||= {})[Math.floor(now / 1000)] = { n: [], tur: x.tur || "xeber", s: `seçildi, son qapıda saxlandı — ${S.clean(x.title).slice(0, 80)}`, ...(Number(x.secildi) ? { sc: Number(x.secildi) } : {}) };
+    if (x) (state.pn ||= {})[Math.floor(now / 1000)] = { n: [], tur: x.tur || "xeber", ...(x.tur === "kino" ? { id: x.id } : {}), s: `seçildi, son qapıda saxlandı — ${S.clean(x.title).slice(0, 80)}`, ...(Number(x.secildi) ? { sc: Number(x.secildi) } : {}) };
     if (x) { writeState(stateFile, state); console.log(`video: saxlanan namizəd ötürülənlərə yazıldı (bir də seçilməyəcək) — ${S.clean(x.title)}`); }
     else {
       console.log("video: saxlanan namizəd ötürülənlərə yazılmır (xeber.json oxunmadı, hava videosudur və ya yoxlama aləti işləməyib)");
