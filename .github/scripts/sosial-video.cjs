@@ -1646,11 +1646,16 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           };
           // Sahibin linki: qalan yad yazının qutuları (OCR qutusu → mənbə kadrı) bulanıq yamaq/panel kimi silinənlərə əlavə olunur — klip rədd edilmir
           // (sahib, 2026-12-08: bpthaber «yetiştirmemi istedi» — «örtmək rədd etməkdən yaxşıdır»; son qapı bunu xeber.json ortuk.ortuldu ilə görür).
+          // Bütün kliplər (sahib, 2026-12-08: əlil arabası 2129566527934370005 — «When a kid at the hardware store…», 65 yad yazı, #764 yalnız
+          // sahibin linkinə baxırdı və qutusuz bir yazı bütün örtməni ləğv edirdi): qalan yad yazılardan qutusu bilinənlər örtülür; qutusuzlar
+          // üçün örtülmür — onlar qalırsa son qapı qərar verir.
           const ortYad = gx => {
-            if (!x.sahib || env.SAHIB_ORT === "0" || !/^yad örtük qalıb/.test(gx?.gecmir || "") || !gx.yad?.length) return null;
-            const qs = gx.yad.map(y => { try { return y.qutu || VO.menbeQutu(y.box, planOf(y.t)); } catch { return null; } });
-            if (!qs.every(Boolean)) return null;
-            const ek = qs.map((q, i) => ({ ...q, tip: q.x1 - q.x0 >= 0.6 ? "zolaq" : "yazi", yazi: String(gx.yad[i].metn || "").slice(0, 60) })), sl = VO.qerar([...r.sil, ...ek], r.uzler || []);
+            if (env.SAHIB_ORT === "0" || !/^yad örtük qalıb/.test(gx?.gecmir || "") || !gx.yad?.length) return null;
+            const ham = gx.yad.map(y => { try { return y.qutu || VO.menbeQutu(y.box, planOf(y.t)); } catch { return null; } });
+            const qs = ham.filter(Boolean), yadQ = gx.yad.filter((y, i) => ham[i]);
+            if (!qs.length) return { redd: "yazıların yeri bilinmir (qutu yoxdur)" };
+            gx = { ...gx, yad: yadQ };
+            const ek = qs.map((q, i) => ({ ...q, tip: q.x1 - q.x0 >= 0.6 ? "zolaq" : "yazi", yazi: String(yadQ[i].metn || "").slice(0, 60) })), sl = VO.qerar([...r.sil, ...ek], r.uzler ?? []);
             if (sl.redd) return { redd: sl.redd };
             r.sil = sl.sil; j.ortuk = { ...j.ortuk, sil: sl.sil, ortuldu: ek.map(q => q.yazi) }; fs.writeFileSync(xf, JSON.stringify(j, null, 1));
             return { ek };
@@ -1686,7 +1691,20 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
               const g2 = suzSaxla(await onFn(f2, p2, dur2, { env, log, tam, planOf: t => kadrPlan(f2, d.sil, t) }));
               // Sahibin linki (sahib, 2026-12-08: «örtmək rədd etməkdən yaxşıdır»): qalan yad yazı bizim bulanıq yamaq/panel ilə örtülüb
               // (d.sil) — təkrar yoxlama keçməsə də klip rədd edilmir (üzün üstündə örtülə bilməyən yazı duzelt-də artıq rədd olunub).
-              if (!g2.ok && x.sahib && /^yad örtük qalıb/.test(g2.gecmir || "")) { log(`video: yad örtük — sahibin linki: təkrar yoxlama qalan yazı görür (${g2.gecmir.slice(0, 160)}) — rədd edilmir, yazı örtülür (${d.izah})`); g2.ok = true; g2.ortuldu = true; }
+              if (!g2.ok && /^yad örtük qalıb/.test(g2.gecmir || "")) {
+                // Bütün kliplər (sahib, 2026-12-08): təkrar yoxlamanın gördüyü qalan yazıların qutusu bilinənlər də örtülür (ortYad → r.sil);
+                // örtülən siyahı d.sil-ə birləşdirilir ki, aşağıda j.ortuk.sil = d.sil onu itirməsin. Heç bir qutu örtülə bilmirsə (üzün üstündə,
+                // qutu yoxdur) — əvvəlki kimi: yalnız örtülmüş yazı (d.sil) varsa rədd edilmir.
+                const evvelSil = r.sil, oy = g2.yad?.length ? ortYad(g2) : null;
+                if (oy?.ek) {
+                  d.sil = [...d.sil, ...oy.ek.filter(q => !d.sil.includes(q))]; r.sil = evvelSil;
+                  log(`video: yad örtük — təkrar yoxlama qalan yazı görür (${oy.ek.map(q => `«${q.yazi}»`).join(", ")}) — rədd edilmir, bulanıq yamaq/panel ilə örtülür (${d.izah})`);
+                  g2.ok = true; g2.ortuldu = true;
+                } else if (d.sil.length) {
+                  log(`video: yad örtük — təkrar yoxlama qalan yazı görür (${g2.gecmir.slice(0, 160)}) — rədd edilmir, örtülmüş yazılar qalır (${d.izah})${oy?.redd ? ` (əlavə örtük: ${oy.redd})` : ""}`);
+                  g2.ok = true; g2.ortuldu = true;
+                }
+              }
               if (g2.ok) {
                 const kesilen = araliq ? araliq.map(k => `${k.bas.toFixed(1)}–${k.son.toFixed(1)} s`).join(", ") : "";
                 log(`video: yad örtük — ${d.izah}${kesilen ? `; klipdən kəsildi: ${kesilen} (səs fasiləsində)` : ""}; təkrar yoxlama keçdi`);
@@ -1717,7 +1735,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
               try { plan = kadrPlan(file, r.sil); } catch {}
               g = suzSaxla(plan ? await onFn(file, plan, olcu.dur, { env, log, tam, planOf }) : { gecmir: "plan qurulmadı — yoxlanmadı" });
               // Sahibin linki: qalan yazı qutuları da örtülür (ortYad), yoxlama bir də; keçməsə də klip rədd edilmir (üz qaydası yuxarıda).
-              if (!g.ok && x.sahib && /^yad örtük qalıb/.test(g.gecmir || "")) {
+              if (!g.ok && /^yad örtük qalıb/.test(g.gecmir || "")) {
                 const oy = ortYad(g);
                 if (oy?.ek) {
                   log(`video: yad örtük — sahibin linki: qalan yad yazı (${oy.ek.map(q => `«${q.yazi}»`).join(", ")}) rədd edilmir, bulanıq yamaq/panel ilə örtülür`);
@@ -1729,7 +1747,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           }
           const ne = r.sil.length ? "təmizlənmiş kadr" : "kadr";
           if (g.ok) log(`video: yad örtük — montajdan əvvəl yoxlandı: ${ne}larda yad örtük yoxdur`);
-          else if (x.sahib && /^yad örtük qalıb/.test(g.gecmir || "") && g.yad?.length && env.SAHIB_ORT !== "0") {
+          else if (/^yad örtük qalıb/.test(g.gecmir || "") && g.yad?.length && env.SAHIB_ORT !== "0") {
             const oy = ortYad(g);
             if (oy?.ek) log(`video: yad örtük — sahibin linki: qalan yad yazı (${oy.ek.map(q => `«${q.yazi}»`).join(", ")}) rədd edilmir, bulanıq yamaq/panel ilə örtülür`);
             else redd = `montajdan əvvəl: ${ne}da ${g.gecmir}${oy?.redd ? ` (örtülə bilmir: ${oy.redd})` : ""}`;
