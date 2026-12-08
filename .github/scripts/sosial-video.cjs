@@ -890,6 +890,7 @@ const SAHIB_SEBEB = /X videosu: (ötürülür|indi yoxlanmır|əl ilə seçim|fa
 async function sahibSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla = VD.xHazirla, novbe = VD.sahibNovbe, articles = [], kanalHazirla = VK.hazirla, kanalPolicy = policy }) {
   if (env.SAHIB_NOVBE === "0") return null;
   for (const s of VD.sahibUzunlar(state, { maxS: sahibMaxS() })) if (!sahibUzunYazildi.has(s)) { sahibUzunYazildi.add(s); log(`video: sahibin növbəsi — ${s}`); }
+  if (post) await sahibBitmisIsare(state, now, { env, fetch: f, log });
   // Seçilib paylaşılmayan element (p, SAHIB_GEDIR_DEQ keçib, s yoxdur): iş montajda, yoxlamada və ya paylaşımda düşüb — uğursuz cəhd,
   // jurnala ::warning:: ilə (səssiz itmir); p silinir ki, bir də sayılmasın.
   if (post) for (const [id, e] of Object.entries(state.sq || {})) {
@@ -2348,6 +2349,48 @@ function secimNeticesi(dir, now) {
   if (!x?.id || x.tur === "hava" || !Number(x.secildi)) return null;
   return { n: [], tur: x.tur || "xeber", s: `seçildi, yoxlama aləti işləmədi — namizəd yenidən sınanır — ${S.clean(x.title || "").slice(0, 80)}`, sc: Number(x.secildi) };
 }
+// İş bitəndə (həmişə işləyən «Vəziyyət fərqi» addımından əvvəl) sahibin elementinin «paylaşılır» işarəsi (sq.p): bu iş elementi
+// seçib (xeber.json sahibId), paylaşmayıbsa (video.json paylasim yoxdur, sq.s yoxdur) p silinir — element 100 dəqiqə (SAHIB_GEDIR_DEQ)
+// «seçilib — paylaşılır» ilə gözləmir (sahib, 2026-12-08: bpthaber 2129610709592142131 iş 48062166193-də seçildi, son qapıda saxlandı,
+// p qaldı). Ləğv olunan iş üçün: seçən növbəti dövrədə işarəni qoyan işin (sq.run) GitHub-dakı halına baxır (sahibBitmisIsare).
+function sahibIsBitdi(dir, state, { env = process.env, log = console.log } = {}) {
+  let x = null;
+  try { x = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8")); } catch { return false; }
+  const sid = String(x?.sahibId || x?.sahib || "");
+  if (!sid) return false;
+  const e = state.sq?.[sid];
+  if (!e || !(Number(e.p) > 0) || e.s) return false;
+  const me = String(env.GITHUB_RUN_ID || "");
+  if (e.run && me && String(e.run) !== me) return false;
+  let meta = {};
+  try { meta = JSON.parse(fs.readFileSync(path.join(dir, "video.json"), "utf8")); } catch {}
+  if (meta?.paylasim && typeof meta.paylasim === "object" && Object.keys(meta.paylasim).length) return false;
+  state.sq[sid] = { ...e, p: 0 };
+  log(`video: sahibin növbəsi — ${sid}: bu iş paylaşmadan bitdi, «paylaşılır» işarəsi silindi (element növbəti dövrədə yenidən sınanır)`);
+  return true;
+}
+// Seçən: «paylaşılır» işarəsini qoyan iş (sq.run) GitHub-da bitibsə və onun vəziyyət fərqi birləşibsə (state.fr), ya da fərq qalmayıbsa
+// (artefakt 2 gün) — işarə silinir. İş hələ gedirsə, ya da bitib amma fərqi hələ birləşməyibsə (paylaşmış ola bilər), toxunulmur.
+const FERQ_ARTEFAKT_S = 2 * 86400;
+async function sahibBitmisIsare(state, now, { env = process.env, fetch: f = globalThis.fetch, log = console.log, api = VDR.api } = {}) {
+  const me = String(env.GITHUB_RUN_ID || "");
+  let n = 0;
+  for (const [id, raw] of Object.entries(state.sq || {})) {
+    const e = VD.sahibGiris(state, id);   // «tekrar» ilə sıfırlanmış qeyd ({ tk }) p daşımır
+    if (!(Number(e.p) > 0) || e.s || !e.run || String(e.run) === me) continue;
+    let r;
+    try { r = await api(env, f, `/actions/runs/${e.run}`); } catch { continue; }
+    if (!r || r.status !== "completed") continue;
+    const birlesib = Boolean(state.fr?.[e.run]);
+    const kohne = now / 1000 - Number(e.p) > FERQ_ARTEFAKT_S;
+    if (!birlesib && !kohne) continue;
+    state.sq[id] = { ...raw, p: 0 };
+    n++;
+    log(`video: sahibin növbəsi — ${id}: işarəni qoyan iş ${e.run} bitib (${r.conclusion || "?"}), paylaşmayıb — «paylaşılır» işarəsi silindi`);
+  }
+  return n;
+}
+
 async function main() {
   const [cmd, a1, a2] = process.argv.slice(2);
   const stateFile = process.env.VIDEO_STATE || ".sosial-video/state.json";
@@ -2502,6 +2545,10 @@ async function main() {
     process.exitCode = 1;
     return;
   }
+  if (cmd === "sahib-bitir") {
+    if (sahibIsBitdi(a1 || "video-out", state)) writeState(stateFile, state);
+    return;
+  }
   if (cmd === "saxla") {
     // Son qapıda saxlanan video (dil və oxunuş qapısı, yad örtük, texniki yoxlama): namizəd ötürülənlərə yazılır. Yoxsa növbəti dövrədə
     // yenə o seçilir, yenə saxlanır və növbəni tutur (2026-11-29: eyni dünya videosu 14:48, 15:08 və 15:17 işlərində dalbadal seçildi,
@@ -2556,7 +2603,7 @@ async function main() {
   process.exitCode = 2;
 }
 
-module.exports = { kinoSec, basliqDuzelt, igKodla, igKodlaArgs, IG_720_BPS, vezSifirla, fbSinif, tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
+module.exports = { sahibIsBitdi, sahibBitmisIsare, kinoSec, basliqDuzelt, igKodla, igKodlaArgs, IG_720_BPS, vezSifirla, fbSinif, tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
   yasSetri, turkiyeOptions, turkiyeSay, turkiyeSira, turkiyeRedd, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, sonVideo, secimNeticesi, SN_DEQ };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });
