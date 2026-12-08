@@ -262,6 +262,7 @@ function uzUstunde(b, uzler = []) {
 }
 // uzler === null: üzlər bilinmir (Gemini cavab vermədi, cavab pozuldu) — ehtiyat həndəsə: kadrın orta-yuxarı hissəsinə (üz adətən oradadır)
 // düşən, kadrın ≥ 1%-ni tutan yama riskdir, klip götürülmür.
+const ZOLAQ_KENAR_MAX = 0.45;
 const ORTA = { x0: 0.25, x1: 0.75, y0: 0.08, y1: 0.6 }, ORTA_SAHE = 0.01;
 function qerar(qutular, uzler = []) {
   const sil = [], atilan = [];
@@ -279,8 +280,13 @@ function qerar(qutular, uzler = []) {
     if (zolaq) {
       // Kadrın böyük hissəsini tutan «zolaq/altyazı» qutusu (2026-12-01, iş 46637852479 «Bal yarmarkası»: Gemini altyazını y 0–0,82 kimi
       // verdi, panel bütün kadrı tünd rəngə boyadı, video qara ekranla getdi) — tapma səhvdir və ya təmizləmə görüntünü örtür: klip götürülmür.
-      if (hund > H.zolaqMax || a > H.zolaqSahe) return { redd: `${b.tip} kadrın ${Math.round(a * 100)}%-ni tutur (hündürlük ${Math.round(hund * 100)}%) — təmizləmə görüntünü örtər` };
-      if (hund > H.zolaqH && b.y1 < 0.55) return { redd: `${b.tip} kadrın ortasında, hündür (${Math.round(hund * 100)}%) — təmizləmək görüntünü korlayır` };
+      // Kənara söykənən zolaq (sahib, 2026-12-08: «altyazi kadrın 29%-ni tutur» — X linki 2129582672150405420, futbol klipi, mənasız rədd):
+      // kadrın aşağı və ya yuxarı kənarında dayanan geniş yazı zolağı klipi korlamır — aşağıdakını bizim panel/zum örtür, yuxarıdakı bulanıq
+      // yamaqla silinir. Ona görə kənardakı zolaq üçün hədd geniş (ZOLAQ_KENAR_MAX); üzün üstündə olsa yuxarıda artıq rədd edilib. Ortadakı
+      // və ya kadrın çoxunu tutan (Bal yarmarkası, 74%) rədd qalır.
+      const kenarda = b.y1 >= 0.9 || b.y0 <= 0.1, hMax = kenarda ? ZOLAQ_KENAR_MAX : H.zolaqMax, aMax = kenarda ? ZOLAQ_KENAR_MAX : H.zolaqSahe;
+      if (hund > hMax || a > aMax) return { redd: `${b.tip} kadrın ${Math.round(a * 100)}%-ni tutur (hündürlük ${Math.round(hund * 100)}%) — təmizləmə görüntünü örtər` };
+      if (hund > H.zolaqH && b.y1 < 0.55 && !kenarda) return { redd: `${b.tip} kadrın ortasında, hündür (${Math.round(hund * 100)}%) — təmizləmək görüntünü korlayır` };
       sil.push({ ...b, zolaq: true });
       continue;
     }
