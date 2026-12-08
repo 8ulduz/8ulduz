@@ -380,13 +380,83 @@ function tap(items, ek) {
   if (l.length > 1 && l[0].bal - l[1].bal < 0.5) return { yox: `bir neçə oxşar video var (${l.slice(0, 3).map(s => `@${s.it.a}`).join(", ")})` };
   return { item: l[0].it };
 }
+// --- X-də axtarış (2026-12-08: ekran şəklindən @hesab oxunur, amma video Videolentin siyahılarında yoxdursa bot heç X-ə baxmırdı) --------------
+// Mətn müqayisəsi üçün: kiçik hərf, diakritiksiz, linksiz, durğusuz, emojisiz («Chiny chyba trochę przesadzają… 😜» → «chiny chyba troche przesadzaja»).
+const PL = { "ł": "l", "ø": "o", "đ": "d", "ß": "ss", "æ": "ae" };
+const metnKat = s => String(s || "").replace(/https?:\/\/\S+/g, " ").toLocaleLowerCase("en").replace(/[łøđßæ]/g, ch => PL[ch]).replace(/[əıöüğşç]/g, ch => FOLD[ch])
+  .normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+// 0..1: ekrandakı mətnin paylaşımın mətninə yaxınlığı (tam, prefiks/daxil olma, söz üst-üstə düşməsi).
+function metnYaxin(ocr, aday) {
+  const a = metnKat(ocr), b = metnKat(aday);
+  if (a.length < 8 || b.length < 8) return a && a === b ? 1 : 0;
+  if (a === b) return 1;
+  if (b.startsWith(a) || a.startsWith(b)) return Math.min(a.length, b.length) / Math.max(a.length, b.length) >= 0.4 || Math.min(a.length, b.length) >= 18 ? 0.95 : 0.6;
+  if (a.length >= 14 && b.includes(a)) return 0.9;
+  const A = new Set(a.split(" ").filter(w => w.length >= 3)), B = new Set(b.split(" ").filter(w => w.length >= 3));
+  if (A.size < 3) return 0;
+  return [...A].filter(w => B.has(w)).length / Math.max(A.size, Math.min(B.size, A.size * 2));
+}
+const xHesab = ek => { for (const v of [ek.istifadeci, ek.hesab]) { const h = clean(v).replace(/^@/, ""); if (/^[A-Za-z0-9_]{1,15}$/.test(h)) return h; } return ""; };
+const yat = (ctx, ms) => { const n = Number(ctx.env.SAHIB_X_YAT_MS ?? ms); return n > 0 ? new Promise(r => setTimeout(r, n)) : Promise.resolve(); };
+// FxTwitter hesab lenti (/2/profile/<hesab>/statuses; səhifədə ~20 paylaşım, cursor.bottom ilə). Vaxtaşırı yalançı 404/5xx verir — təkrar sınanır.
+// → { posts, sehife, xeta } (xeta: oxunmayan səbəb).
+async function xLent(ctx, hesab, tapildi = () => false) {
+  const maxS = Math.max(1, Number(ctx.env.SAHIB_X_SEHIFE || 15)), gun = Number(ctx.env.SAHIB_X_GUN || 21), posts = [];
+  let cur = "", sehife = 0, xeta = "";
+  for (; sehife < maxS; sehife++) {
+    let j = null, kod = 0;
+    for (let k = 0; k < 3; k++) {
+      const url = `https://api.fxtwitter.com/2/profile/${hesab}/statuses?count=100${cur ? `&cursor=${encodeURIComponent(cur)}` : ""}`;
+      try { const r = await ctx.fetch(url, { headers: { "user-agent": UA, accept: "application/json" }, signal: AbortSignal.timeout(20000) }); kod = r?.status || 0; j = r?.ok ? await r.json() : null; } catch { kod = 0; j = null; }
+      if (Array.isArray(j?.results) && j.results.length) break;
+      if (kod === 429) break;
+      await yat(ctx, 1500);
+    }
+    const res = Array.isArray(j?.results) ? j.results : [];
+    if (!res.length) { if (!sehife) xeta = kod === 429 ? "FxTwitter sorğu həddi (429)" : `FxTwitter hesab lentini vermədi (${kod || "şəbəkə"})`; break; }
+    posts.push(...res);
+    if (tapildi(res)) { sehife++; break; }   // mətn tapıldı — qalan səhifələr oxunmur
+    const son = Number(res[res.length - 1]?.created_timestamp) * 1000;
+    cur = j?.cursor?.bottom || "";
+    if (!cur || (Number.isFinite(son) && ctx.now() - son > gun * 86400e3)) { sehife++; break; }
+    await yat(ctx, 800);
+  }
+  return { posts, sehife, xeta };
+}
+// Videolu paylaşım (öz videosu və ya sitat edilən paylaşımın videosu) → namizəd { a, id, n, v, t, mətn, bal } və ya null.
+function xAdayi(p, metn) {
+  const own = (p?.media?.videos || []).length > 0, qv = (p?.quote?.media?.videos || []).length > 0;
+  if (!own && !qv) return null;
+  const hedef = own ? p : p.quote, id = String(hedef?.id || ""), a = hedef?.author?.screen_name;
+  if (!/^\d{5,25}$/.test(id) || !/^[A-Za-z0-9_]{1,20}$/.test(a || "")) return null;
+  const bal = Math.max(metnYaxin(metn, p.text), own ? 0 : metnYaxin(metn, hedef.text));
+  return { a, id, n: hedef.author?.name || a, v: Number(hedef.views) || 0, t: Number.isFinite(Number(hedef.created_timestamp)) ? new Date(Number(hedef.created_timestamp) * 1000).toISOString() : "", bal, sitat: !own };
+}
+async function xdenAxtar(ctx, ek, sinaq) {
+  const h = xHesab(ek), metn = clean(ek.metn || ek.izah);
+  if (!h) { sinaq.push("X: ekranda @hesab oxunmadı, X lenti axtarılmadı"); return null; }
+  if (metnKat(metn).length < 8) { sinaq.push(`X: @${h} — ekrandan paylaşımın mətni oxunmadı, uyğunlaşdırmaq olmadı`); return null; }
+  const { posts, sehife, xeta } = await xLent(ctx, h, res => res.some(p => (xAdayi(p, metn)?.bal || 0) >= 0.95));
+  if (!posts.length) { sinaq.push(`X: @${h} lenti oxunmadı (${xeta})`); return null; }
+  const adaylar = posts.map(p => xAdayi(p, metn)).filter(x => x && x.bal >= 0.75).sort((x, y) => y.bal - x.bal || String(y.t).localeCompare(String(x.t)));
+  const vaxt = Number(posts[posts.length - 1]?.created_timestamp) * 1000;
+  if (!adaylar.length) { sinaq.push(`X: @${h} hesabının son ${posts.length} paylaşımı (${sehife} səhifə${Number.isFinite(vaxt) ? `, ${bakuVaxt(vaxt).slice(0, 10)} tarixinədək` : ""}) oxundu, mətnə uyğun videolu paylaşım yoxdur`); return null; }
+  const ad = adaylar.filter(x => x.bal === adaylar[0].bal && x.id !== adaylar[0].id);
+  if (ad.length && !(ad[0].v && adaylar[0].v)) { sinaq.push(`X: @${h} lentində eyni mətnli bir neçə video var (${[adaylar[0], ...ad].slice(0, 3).map(x => `x.com/${x.a}/status/${x.id}`).join(", ")})`); return null; }
+  return { item: adaylar[0], menbe: `X-də @${h} hesabının lenti${adaylar[0].sitat ? " (sitat edilən paylaşımın videosu)" : ""}` };
+}
 async function axtar(ctx, ek) {
   const siyahilar = [["Videolentin canlı siyahısı", () => canliReels(ctx)], ["saytın data/reels.json-u", () => saytReels(ctx)],
     ["sahibin siyahısı", () => { let b = []; try { b = ctx.novbe.oxu().data.items; } catch {} return [...repoSiyahi(ctx), ...b]; }]];
   let son = "";
+  const sinaq = [];
   for (const [ad, al] of siyahilar) { const r = tap(await al(), ek); if (r.item) return { item: r.item, menbe: ad }; son = r.yox; }
-  for await (const [ad, items] of tarixce(ctx)) { const r = tap(items, ek); if (r.item) return { item: r.item, menbe: ad }; if (/bir neçə/.test(r.yox)) son = r.yox; }
-  return { yox: son || "uyğun video yoxdur" };
+  sinaq.push("Videolent siyahıları (canlı, sayt, sahibin siyahısı) — yoxdur");
+  try { const x = await xdenAxtar(ctx, ek, sinaq); if (x) return x; } catch (e) { sinaq.push(`X axtarışı xəta verdi (${qisa(e?.message || e, 60)})`); }
+  let say = 0;
+  for await (const [ad, items] of tarixce(ctx)) { say++; const r = tap(items, ek); if (r.item) return { item: r.item, menbe: ad }; if (/bir neçə/.test(r.yox)) son = r.yox; }
+  if (say) sinaq.push(`main-in ${say} köhnə nüsxəsi — yoxdur`);
+  return { yox: son || "uyğun video yoxdur", sinaq };
 }
 
 // --- Saytın qaydası -------------------------------------------------------------------------------------------------------------------
@@ -531,7 +601,7 @@ async function isle(u, ctx) {
     if (ek.ekran !== "videolent" && ek.ekran !== "x") ek = { ...ek, ekran: "x" };
     const t = await axtar(ctx, ek);
     const kim2 = [ek.hesab || ek.istifadeci, qisa(ek.izah || ek.metn, 80), ek.baxis].filter(Boolean).join(" · ");
-    if (!t.item) return [cavab(id, `❌ Tapılmadı (${kim2 || "ekranda hesab və izah oxunmadı"}): ${t.yox}. ${LINK_YOX}`)];
+    if (!t.item) return [cavab(id, `❌ Tapılmadı (${kim2 || "ekranda hesab və izah oxunmadı"}): ${t.yox}.${t.sinaq?.length ? ` Baxdığım yerlər: ${t.sinaq.join("; ")}.` : ""} ${LINK_YOX}`)];
     const e = await xElement(ctx, { a: t.item.a, id: String(t.item.id), r: t.item });
     if (e.yox) return [cavab(id, `❌ Tapıldı (@${t.item.a}, ${t.menbe}), amma növbəyə düşmədi: ${e.yox}`)];
     const r = await elaveEt(ctx, e.item, id);
@@ -569,5 +639,5 @@ async function main(cmd, env = process.env) {
 }
 
 module.exports = { novbeTekrar, tekrarTemiz, BUDAQ, FAYL_AD, MAX_S, SAHELER, TESDIQ_DEQ, ayir, isle, kontekst, tesdiq, novbeYaz, issueYarat, sahibChat, sahibdir, linkler, mp4, elementTemiz, novbeTemiz, bosNovbe, budaqNovbe, gitRunner,
-  baxisAraligi, tap, axtar, sebebDost, sebebNovu, bildir, paylasildi, getmedi, linkOf, qaydaYox, xElement, kanalElement, gozleyenler, EKRAN_PROMPT };
+  baxisAraligi, tap, axtar, metnYaxin, metnKat, xLent, xAdayi, sebebDost, sebebNovu, bildir, paylasildi, getmedi, linkOf, qaydaYox, xElement, kanalElement, gozleyenler, EKRAN_PROMPT };
 if (require.main === module) main(process.argv[2]).catch(e => { console.error(`sahib-bot: ${e?.message || e}`); process.exitCode = 1; });
