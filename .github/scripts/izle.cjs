@@ -299,8 +299,8 @@ function deliveries(state, articles, cat, app, trs = {}) {
 
 // Şəbəkə xətası («fetch failed», vaxt aşımı; 2026-12-07 diaqnozu — iş başlanğıcda getMe/getWebhookInfo-da düşürdü): yalnız oxuyan
 // metodlar (getMe, getWebhookInfo, getUpdates) eyni dövrədə TEKRAR_SAY dəfəyə qədər təkrarlanır (1, 3 s ara). Göndərən metodlar
-// (sendMessage …) təkrarlanmır — sorğu serverə çatmış ola bilər, mesaj iki dəfə getməsin.
-const OXU_METOD = new Set(["getMe", "getWebhookInfo", "getUpdates"]), TEKRAR_SAY = 3;
+// (sendMessage …) təkrarlanmır; getFile oxuyur — təkrarlanır (2026-12-08: albomdakı şəkillərin yüklənməsi bir xətada düşürdü) — sorğu serverə çatmış ola bilər, mesaj iki dəfə getməsin.
+const OXU_METOD = new Set(["getMe", "getWebhookInfo", "getUpdates", "getFile"]), TEKRAR_SAY = 3;
 async function call(token, m, fetchFn = fetch, { gozle = ms => new Promise(r => setTimeout(r, ms)) } = {}) {
   for (let i = 1; ; i++) {
     try { return await call1(token, m, fetchFn); }

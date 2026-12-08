@@ -445,6 +445,54 @@ async function xdenAxtar(ctx, ek, sinaq) {
   if (ad.length && !(ad[0].v && adaylar[0].v)) { sinaq.push(`X: @${h} lentində eyni mətnli bir neçə video var (${[adaylar[0], ...ad].slice(0, 3).map(x => `x.com/${x.a}/status/${x.id}`).join(", ")})`); return null; }
   return { item: adaylar[0], menbe: `X-də @${h} hesabının lenti${adaylar[0].sitat ? " (sitat edilən paylaşımın videosu)" : ""}` };
 }
+// Ekranda @hesab görünmürsə (2026-12-08: üç ekran şəklindən biri) paylaşım mətnə görə axtarılır. Actions-da X API açarı yoxdur (bot işi yalnız
+// Telegram tokeni və Gemini açarı saxlayır), ona görə Gemini-nin google_search qrounding-i X linkini tapır; link FxTwitter-lə YOXLANIR:
+// paylaşımın mətni ekran mətninə ≥ 0.75 uyğun gəlməli və videosu olmalıdır — Gemini-nin uydurduğu link növbəyə düşmür.
+const X_STATUS_RE = /(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,20})\/status\/(\d{5,25})/gi;
+async function geminiX(ctx, metn, ad) {
+  const keys = [...new Set([ctx.env.GEMINI_API_KEY, ctx.env.GEMINI_API_KEY_2].filter(Boolean))];
+  const models = String(ctx.env.SAHIB_GEMINI_AXTAR_MODEL || "gemini-flash-latest,gemini-flash-lite-latest").split(",").map(clean).filter(Boolean);
+  const tapsiriq = `X (Twitter) platformasında mətni belə olan paylaşımı tap${ad ? ` (paylaşan hesabın adı: «${ad}»)` : ""}: «${metn}»\nVideolu ORİJİNAL paylaşımı (başqasının təkrarı yox, ilk paylaşanı) axtar. Cavabda yalnız paylaşımın tam linkini yaz (https://x.com/<hesab>/status/<nömrə>); bir neçə varsa hər birini ayrı sətirdə; tapmadınsa «YOXDUR» yaz. Link uydurma.`;
+  const body = JSON.stringify({ contents: [{ role: "user", parts: [{ text: tapsiriq }] }], tools: [{ google_search: {} }], generationConfig: { temperature: 0, maxOutputTokens: 800 } });
+  let sorgu = 0;
+  for (const model of models) for (const key of keys) {
+    if (sorgu >= GEMINI_MESAJ) return [];
+    sorgu++; ctx.say.gemini++;
+    try {
+      const r = await ctx.fetch(`${GEMINI}/${model}:generateContent`, { method: "POST", body, headers: { "x-goog-api-key": key, "content-type": "application/json" }, signal: AbortSignal.timeout(90000) });
+      if (!r?.ok) { ctx.log(`sahib-bot: Gemini axtarış ${model} — ${r?.status}`); continue; }
+      const j = await r.json().catch(() => ({})), c = j?.candidates?.[0];
+      const metin = (c?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("\n");
+      const uris = (c?.groundingMetadata?.groundingChunks || []).map(x => x?.web?.uri).filter(Boolean);
+      const lar = new Map();
+      for (const m of `${metin}\n${uris.join("\n")}`.matchAll(X_STATUS_RE)) lar.set(m[2], m[1]);
+      // qrounding bağlantıları çox vaxt yönləndirmədir (vertexaisearch…) — Location başlığından X linki oxunur.
+      for (const u of uris.filter(x => /vertexaisearch\.cloud\.google\.com\/grounding-api-redirect/.test(x)).slice(0, 6)) {
+        try { const rr = await ctx.fetch(u, { redirect: "manual", signal: AbortSignal.timeout(15000) }); const loc = rr?.headers?.get?.("location") || ""; for (const m of loc.matchAll(X_STATUS_RE)) lar.set(m[2], m[1]); } catch {}
+      }
+      if (lar.size) return [...lar].slice(0, 6).map(([id, a]) => ({ id, a }));
+    } catch (e) { ctx.log(`sahib-bot: Gemini axtarış ${model} — ${qisa(e?.message || e, 80)}`); }
+  }
+  return [];
+}
+async function xMetnAxtar(ctx, ek, sinaq) {
+  const metn = clean(ek.metn || ek.izah);
+  if (metnKat(metn).length < 8) { sinaq.push("X mətn axtarışı: ekrandan paylaşımın mətni oxunmadı"); return null; }
+  if (!ctx.env.GEMINI_API_KEY) { sinaq.push("X mətn axtarışı: Gemini açarı yoxdur"); return null; }
+  if (ctx.say.gemini + GEMINI_MESAJ > Number(ctx.env.SAHIB_GEMINI_MAX || 24)) { sinaq.push("X mətn axtarışı: Gemini payı doldu"); return null; }
+  const ad = clean(ek.hesab || ek.istifadeci), ls = await geminiX(ctx, metn, ad);
+  if (!ls.length) { sinaq.push(`X mətn axtarışı (Gemini + Google, «${qisa(metn, 50)}») — X linki tapmadı`); return null; }
+  const adaylar = [];
+  for (const l of ls) {
+    const tw = await fxStatus(ctx, l.a, l.id);
+    const a = xAdayi(tw, metn);
+    if (a && a.bal >= 0.75) adaylar.push(a);
+  }
+  if (!adaylar.length) { sinaq.push(`X mətn axtarışı: tapılan ${ls.length} linkdən heç biri mətnə uyğun videolu paylaşım deyil (${ls.slice(0, 3).map(x => `x.com/${x.a}/status/${x.id}`).join(", ")})`); return null; }
+  const hs = katla(ad);
+  adaylar.sort((x, y) => y.bal - x.bal || (hs && (katla(y.n) === hs || katla(y.a) === hs) ? 1 : 0) - (hs && (katla(x.n) === hs || katla(x.a) === hs) ? 1 : 0) || y.v - x.v);
+  return { item: adaylar[0], menbe: `X-də mətn axtarışı (Gemini + Google; FxTwitter ilə yoxlandı)${adaylar[0].sitat ? " — sitat edilən paylaşımın videosu" : ""}` };
+}
 async function axtar(ctx, ek) {
   const siyahilar = [["Videolentin canlı siyahısı", () => canliReels(ctx)], ["saytın data/reels.json-u", () => saytReels(ctx)],
     ["sahibin siyahısı", () => { let b = []; try { b = ctx.novbe.oxu().data.items; } catch {} return [...repoSiyahi(ctx), ...b]; }]];
@@ -453,6 +501,8 @@ async function axtar(ctx, ek) {
   for (const [ad, al] of siyahilar) { const r = tap(await al(), ek); if (r.item) return { item: r.item, menbe: ad }; son = r.yox; }
   sinaq.push("Videolent siyahıları (canlı, sayt, sahibin siyahısı) — yoxdur");
   try { const x = await xdenAxtar(ctx, ek, sinaq); if (x) return x; } catch (e) { sinaq.push(`X axtarışı xəta verdi (${qisa(e?.message || e, 60)})`); }
+  // @hesab oxunmayıbsa, ya da hesabın lentində yoxdursa — mətn üzrə X axtarışı.
+  try { const x = await xMetnAxtar(ctx, ek, sinaq); if (x) return x; } catch (e) { sinaq.push(`X mətn axtarışı xəta verdi (${qisa(e?.message || e, 60)})`); }
   let say = 0;
   for await (const [ad, items] of tarixce(ctx)) { say++; const r = tap(items, ek); if (r.item) return { item: r.item, menbe: ad }; if (/bir neçə/.test(r.yox)) son = r.yox; }
   if (say) sinaq.push(`main-in ${say} köhnə nüsxəsi — yoxdur`);
@@ -531,20 +581,52 @@ async function linklerIsle(ctx, ll, chat) {
   return out.join("\n\n");
 }
 
-// Telegram şəkli → { b64, mime } və ya null. Ən böyük ölçü (≤ 4 MB).
+// Telegram şəkli → { b64, mime } və ya { xeta } (sahibə yazılan səbəb ilə).
+// 2026-12-08 (18:09 UTC): üç ekran şəkli albomla gəldi, hamısına «Şəkil Telegram-dan alınmadı» cavabı getdi — köhnə kod səbəbi yazmırdı:
+// 4 MB-dan böyük fayl (şəkil «fayl kimi» göndəriləndə PNG 4 MB-dan çox olur) sakitcə atılırdı, getFile xətası udulurdu, təkrar yox idi.
+// İndi: bütün ölçülər böyükdən kiçiyə sınanır, sonra fayl; hər biri üçün getFile və yükləmə 3 dəfəyə qədər (SAHIB_TG_YAT_MS ara); səbəb loga və cavaba düşür.
+const SEKIL_MAX = 12e6;   // Gemini inline_data: sorğu (base64 ilə) ≤ 20 MB → xam fayl ≤ ~12 MB
+const TG_CEHD = 3;
+const tgYat = (ctx, i) => { const n = Number(ctx.env.SAHIB_TG_YAT_MS ?? i * 1000); return n > 0 ? new Promise(r => setTimeout(r, n)) : Promise.resolve(); };
+function sekilAdaylari(msg) {
+  const out = [];
+  if (Array.isArray(msg.photo)) for (const p of [...msg.photo].filter(x => x?.file_id).sort((x, y) => (y.width * y.height) - (x.width * x.height) || (Number(y.file_size) || 0) - (Number(x.file_size) || 0))) out.push({ id: p.file_id, boy: Number(p.file_size) || 0, ad: `şəkil ${p.width || "?"}×${p.height || "?"}` });
+  if (sekilDoc(msg) && msg.document?.file_id) out.push({ id: msg.document.file_id, boy: Number(msg.document.file_size) || 0, ad: "fayl" });
+  return out;
+}
 async function sekilAl(ctx, msg) {
-  const ph = Array.isArray(msg.photo) ? [...msg.photo].filter(p => !(Number(p.file_size) > 4e6)).sort((a, b) => (b.width * b.height) - (a.width * a.height))[0] : null;
-  const fileId = ph?.file_id || (sekilDoc(msg) && !(Number(msg.document.file_size) > 4e6) ? msg.document.file_id : "");
-  if (!fileId || !ctx.token) return null;
-  const g = await ctx.tg({ method: "getFile", file_id: fileId }).catch(() => null);
-  const fp = g?.result?.file_path;
-  if (!fp) return null;
-  try {
-    const r = await ctx.fetch(`https://api.telegram.org/file/bot${ctx.token}/${fp}`, { signal: AbortSignal.timeout(30000) });
-    if (!r?.ok) return null;
-    const buf = Buffer.from(await r.arrayBuffer());
-    return { b64: buf.toString("base64"), mime: /\.png$/i.test(fp) ? "image/png" : /\.webp$/i.test(fp) ? "image/webp" : "image/jpeg" };
-  } catch { return null; }
+  const ad = sekilAdaylari(msg), sebeb = [];
+  if (!ad.length) return { xeta: "mesajda şəkil faylı yoxdur" };
+  if (!ctx.token) return { xeta: "botun Telegram tokeni yoxdur" };
+  for (const c of ad) {
+    if (c.boy > SEKIL_MAX) { sebeb.push(`${c.ad} çox böyükdür (${(c.boy / 1e6).toFixed(1)} MB; hədd ${SEKIL_MAX / 1e6} MB)`); continue; }
+    let fp = "", son = "";
+    for (let i = 1; i <= TG_CEHD && !fp; i++) {
+      try {
+        const g = await ctx.tg({ method: "getFile", file_id: c.id });
+        fp = g?.result?.file_path || "";
+        if (!fp) { son = `getFile: ${qisa(clean(g?.description) || "cavab yoxdur", 80)}`; if (/too big/i.test(son)) break; }
+      } catch (e) { son = `getFile: ${qisa(e?.message || e, 80)}`; }
+      if (!fp && i < TG_CEHD) await tgYat(ctx, i);
+    }
+    if (!fp) { sebeb.push(`${c.ad} — ${son}`); continue; }
+    for (let i = 1; i <= TG_CEHD; i++) {
+      try {
+        const r = await ctx.fetch(`https://api.telegram.org/file/bot${ctx.token}/${fp}`, { signal: AbortSignal.timeout(30000) });
+        if (!r?.ok) son = `yükləmə HTTP ${r?.status || 0}`;
+        else {
+          const buf = Buffer.from(await r.arrayBuffer());
+          if (!buf.length) son = "yüklənən fayl boşdur";
+          else if (buf.length > SEKIL_MAX) { son = `fayl ${(buf.length / 1e6).toFixed(1)} MB-dır`; break; }
+          else return { b64: buf.toString("base64"), mime: /\.png$/i.test(fp) ? "image/png" : /\.webp$/i.test(fp) ? "image/webp" : "image/jpeg" };
+        }
+      } catch (e) { son = `yükləmə: ${qisa(e?.message || e, 80)}`; }
+      if (i < TG_CEHD) await tgYat(ctx, i);
+    }
+    sebeb.push(`${c.ad} — ${son}`);
+  }
+  ctx.log(`sahib-bot: şəkil alınmadı — ${sebeb.join("; ")}`);
+  return { xeta: sebeb.join("; ") || "naməlum" };
 }
 
 // Sahibin sərbəst mətni → issue (sirrsiz yazan iş açır). Chat nömrəsi mətnə düşmür.
@@ -571,6 +653,29 @@ function novbeMetn(ctx) {
   return `Növbədə ${g.length} video gözləyir.${bot.length ? `\nBotla verilən son tapşırıqlar:\n${bot.join("\n")}` : ""}\n(Vəziyyət sosial-video-nun son yaddaşındandır, ~1 saat gecikə bilər.)`;
 }
 
+// Bir ekran şəkli (albomun bir elementi də) → cavablar.
+async function sekilIsle(ctx, msg, id) {
+  const yazi = clean(msg.caption), ll = linkler(yazi).slice(0, LINK_MAX);
+  if (ll.length) return [cavab(id, await linklerIsle(ctx, ll, id))];
+  if (!ctx.env.GEMINI_API_KEY) return [cavab(id, `⚠️ Ekran şəkli oxunmur (Gemini açarı yoxdur). ${LINK_YOX}`)];
+  if (ctx.say.gemini + GEMINI_MESAJ > Number(ctx.env.SAHIB_GEMINI_MAX || 24)) return [cavab(id, `⚠️ Botun bu dövrədəki Gemini payı (SAHIB_GEMINI_MAX) doldu — ekran şəklini bir saat sonra yenidən göndərin. ${LINK_YOX}`)];
+  const sk = await sekilAl(ctx, msg);
+  if (sk.xeta) return [cavab(id, `⚠️ Şəkil Telegram-dan alınmadı (${qisa(sk.xeta, 300)}). ${LINK_YOX}`)];
+  let ek = await geminiSekil(ctx, sk.b64, sk.mime);
+  if (!ek) return [cavab(id, `⚠️ Ekran şəkli oxunmadı (Gemini cavab vermədi). ${LINK_YOX}`)];
+  // Gemini «diger» dedi, amma şəkildə hesab, @ad və ya X mətni oxunubsa (2026-12-08: X paylaşımının ekran şəkli «Qeyd edildi, koordinator baxacaq»
+  // ilə bitdi — koordinator yoxdur) mənbə yenə axtarılır; heç nə oxunmayıbsa sahibə düz deyilir və link istənir. Heç nə «koordinatora» düşmür.
+  const oxundu = [ek.hesab, ek.istifadeci, ek.izah, ek.metn].some(v => clean(v));
+  if (ek.ekran !== "videolent" && ek.ekran !== "x" && !oxundu) return [cavab(id, `❌ Ekran şəklindən videonun mənbəyini tapa bilmədim${clean(ek.tesvir) ? ` (${qisa(clean(ek.tesvir), 100)})` : ""}. ${LINK_YOX}`)];
+  if (ek.ekran !== "videolent" && ek.ekran !== "x") ek = { ...ek, ekran: "x" };
+  const t = await axtar(ctx, ek);
+  const kim2 = [ek.hesab || ek.istifadeci, qisa(ek.izah || ek.metn, 80), ek.baxis].filter(Boolean).join(" · ");
+  if (!t.item) return [cavab(id, `❌ Tapılmadı (${kim2 || "ekranda hesab və izah oxunmadı"}): ${t.yox}.${t.sinaq?.length ? ` Baxdığım yerlər: ${t.sinaq.join("; ")}.` : ""} ${LINK_YOX}`)];
+  const e = await xElement(ctx, { a: t.item.a, id: String(t.item.id), r: t.item });
+  if (e.yox) return [cavab(id, `❌ Tapıldı (@${t.item.a}, ${t.menbe}), amma növbəyə düşmədi: ${e.yox}`)];
+  const r = await elaveEt(ctx, e.item, id);
+  return [cavab(id, r.xeta ? `⚠️ ${r.xeta}` : `${novbeyeDusdu(r, e.item)}\n(Ekran şəklindən tapıldı: ${t.menbe}.)`)];
+}
 const QEYD = "📝 Qeyd edildi, amma bot bunu özü icra edə bilmir. Video istəyirsinizsə linki (X-də: Paylaş → Linki kopyala) və ya Videolent/X ekran şəklini göndərin.", QEYD_YOX = "⚠️ Qeyd yazılmadı (GitHub yazan işi başlatmadı) — bir az sonra yenidən göndərin.";
 // Bir yeniləmə → cavablar (sendMessage). ctx: kontekst().
 async function isle(u, ctx) {
@@ -586,26 +691,11 @@ async function isle(u, ctx) {
   if (emr(msg.text) === "novbe") return [cavab(id, novbeMetn(ctx))];
   // Ekran şəkli.
   if (Array.isArray(msg.photo) && msg.photo.length || sekilDoc(msg)) {
-    const yazi = clean(msg.caption), ll = linkler(yazi).slice(0, LINK_MAX);
-    if (ll.length) return [cavab(id, await linklerIsle(ctx, ll, id))];
-    if (!ctx.env.GEMINI_API_KEY) return [cavab(id, `⚠️ Ekran şəkli oxunmur (Gemini açarı yoxdur). ${LINK_YOX}`)];
-    if (ctx.say.gemini + GEMINI_MESAJ > Number(ctx.env.SAHIB_GEMINI_MAX || 12)) return [cavab(id, `⚠️ Botun bu dövrədəki Gemini payı (SAHIB_GEMINI_MAX) doldu — ekran şəklini bir saat sonra yenidən göndərin. ${LINK_YOX}`)];
-    const sk = await sekilAl(ctx, msg);
-    if (!sk) return [cavab(id, `⚠️ Şəkil Telegram-dan alınmadı. ${LINK_YOX}`)];
-    let ek = await geminiSekil(ctx, sk.b64, sk.mime);
-    if (!ek) return [cavab(id, `⚠️ Ekran şəkli oxunmadı (Gemini cavab vermədi). ${LINK_YOX}`)];
-    // Gemini «diger» dedi, amma şəkildə hesab, @ad və ya X mətni oxunubsa (2026-12-08: X paylaşımının ekran şəkli «Qeyd edildi, koordinator baxacaq»
-    // ilə bitdi — koordinator yoxdur) mənbə yenə axtarılır; heç nə oxunmayıbsa sahibə düz deyilir və link istənir. Heç nə «koordinatora» düşmür.
-    const oxundu = [ek.hesab, ek.istifadeci, ek.izah, ek.metn].some(v => clean(v));
-    if (ek.ekran !== "videolent" && ek.ekran !== "x" && !oxundu) return [cavab(id, `❌ Ekran şəklindən videonun mənbəyini tapa bilmədim${clean(ek.tesvir) ? ` (${qisa(clean(ek.tesvir), 100)})` : ""}. ${LINK_YOX}`)];
-    if (ek.ekran !== "videolent" && ek.ekran !== "x") ek = { ...ek, ekran: "x" };
-    const t = await axtar(ctx, ek);
-    const kim2 = [ek.hesab || ek.istifadeci, qisa(ek.izah || ek.metn, 80), ek.baxis].filter(Boolean).join(" · ");
-    if (!t.item) return [cavab(id, `❌ Tapılmadı (${kim2 || "ekranda hesab və izah oxunmadı"}): ${t.yox}.${t.sinaq?.length ? ` Baxdığım yerlər: ${t.sinaq.join("; ")}.` : ""} ${LINK_YOX}`)];
-    const e = await xElement(ctx, { a: t.item.a, id: String(t.item.id), r: t.item });
-    if (e.yox) return [cavab(id, `❌ Tapıldı (@${t.item.a}, ${t.menbe}), amma növbəyə düşmədi: ${e.yox}`)];
-    const r = await elaveEt(ctx, e.item, id);
-    return [cavab(id, r.xeta ? `⚠️ ${r.xeta}` : `${novbeyeDusdu(r, e.item)}\n(Ekran şəklindən tapıldı: ${t.menbe}.)`)];
+    // Albom (media_group_id): hər şəkil ayrı mesajdır, ayrı işlənir və ayrı cavab alır; cavab «📷 N-ci şəkil» ilə başlayır ki, hansına aid olduğu bilinsin.
+    const qr = String(msg.media_group_id || ""), ny = qr ? ((st.qrup ||= {})[qr] = (st.qrup[qr] || 0) + 1) : 0;
+    if (qr) { const ks = Object.keys(st.qrup); if (ks.length > 20) for (const k of ks.slice(0, ks.length - 20)) delete st.qrup[k]; }
+    const on = t => (ny ? `📷 ${ny}-ci şəkil: ${t}` : t);
+    return (await sekilIsle(ctx, msg, id)).map(m => ({ ...m, text: on(m.text) }));
   }
   const text = String(msg.text || "");
   const ll = linkler(text).slice(0, LINK_MAX);

@@ -445,3 +445,68 @@ test("sahib-bot: when X cannot be read the «not found» reply says what was tri
   out = await SB.isle(msg(SAHIB, undefined, foto), ctxOf({ fetch: s2.f, tg: tgFoto }));
   assert.match(out[0].text, /X: @tomek525 hesabının son 1 paylaşımı .* oxundu, mətnə uyğun videolu paylaşım yoxdur/s, out[0].text);
 });
+
+// 2026-12-08 (18:09 UTC): sahib üç X ekran şəklini albomla göndərdi — hər birinə «Şəkil Telegram-dan alınmadı» getdi (səbəb yazılmırdı).
+const albumMsg = (n, qr, extra) => ({ update_id: n, message: { message_id: 7000 + n, chat: { id: Number(SAHIB), type: "private" }, media_group_id: qr, ...extra } });
+test("sahib-bot: a Telegram album — every screenshot is its own message with its own numbered reply; a flaky getFile / download is retried, not reported as a failure", async () => {
+  const gets = {}, tg = async m => { gets[m.file_id] = (gets[m.file_id] || 0) + 1; if (m.method !== "getFile") return null; if (m.file_id === "p1" && gets.p1 < 3) throw new Error("fetch failed"); if (m.file_id === "p2" && gets.p2 < 2) return { ok: false, description: "Bad Gateway" }; return { ok: true, result: { file_path: `photos/${m.file_id}.jpg` } }; };
+  let dl = 0;
+  const s = saxta([[/api\.telegram\.org\/file\/bottg-test\/photos\/p3\.jpg/, () => (++dl < 2 ? res({}, 502) : res({}))], [/api\.telegram\.org\/file\//, () => res({})], [/generativelanguage/, () => res({ candidates: [{ content: { parts: [{ text: JSON.stringify({ ekran: "diger", tesvir: "Bir çiçək şəkli" }) }] } }] })]]);
+  const ctx = ctxOf({ fetch: s.f, tg, env: { SAHIB_TG_YAT_MS: "0" } });
+  const out = [];
+  for (const [i, f] of ["p1", "p2", "p3"].entries()) out.push(...(await SB.isle(albumMsg(i + 1, "ALB1", { photo: [{ file_id: f, width: 1080, height: 2400, file_size: 300000 }] }), ctx)));
+  assert.equal(out.length, 3, "hər şəkil ayrı cavab alır");
+  assert.deepEqual(out.map(o => o.text.slice(0, 15)), ["📷 1-ci şəkil: ", "📷 2-ci şəkil: ", "📷 3-ci şəkil: "]);
+  for (const o of out) assert.ok(!/Telegram-dan alınmadı/.test(o.text), o.text);
+  assert.equal(gets.p1, 3, "getFile xətası 3-cü cəhddə keçdi"); assert.equal(dl, 2, "yükləmə 502 təkrarlandı");
+});
+
+test("sahib-bot: a screenshot sent as a file over 4 MB is read (limit 12 MB); an oversized or unreachable one says WHY, and a smaller photo size is the fallback", async () => {
+  const s = saxta([[/api\.telegram\.org\/file\//, () => res({})], [/generativelanguage/, () => res({ candidates: [{ content: { parts: [{ text: JSON.stringify({ ekran: "diger", tesvir: "Bir çiçək şəkli" }) }] } }] })]]);
+  const tg = async m => ({ ok: true, result: { file_path: `documents/${m.file_id}.png` } });
+  let out = await SB.isle(msg(SAHIB, undefined, { document: { file_id: "D", mime_type: "image/png", file_size: 6.2e6 } }), ctxOf({ fetch: s.f, tg }));
+  assert.match(out[0].text, /^❌ Ekran şəklindən videonun mənbəyini tapa bilmədim/, "6 MB fayl oxundu: " + out[0].text);
+  out = await SB.isle(msg(SAHIB, undefined, { document: { file_id: "D2", mime_type: "image/png", file_size: 15e6 } }), ctxOf({ fetch: s.f, tg }));
+  assert.match(out[0].text, /^⚠️ Şəkil Telegram-dan alınmadı \(fayl çox böyükdür \(15\.0 MB; hədd 12 MB\)\)\. Linkini göndərin/, out[0].text);
+  // Ən böyük ölçü yüklənmir (404) — kiçik ölçü sınanır.
+  const s2 = saxta([[/photos\/big\.jpg/, () => res({}, 404)], [/api\.telegram\.org\/file\//, () => res({})], [/generativelanguage/, () => res({ candidates: [{ content: { parts: [{ text: JSON.stringify({ ekran: "diger", tesvir: "Bir çiçək şəkli" }) }] } }] })]]);
+  const tg2 = async m => ({ ok: true, result: { file_path: `photos/${m.file_id}.jpg` } });
+  out = await SB.isle(msg(SAHIB, undefined, { photo: [{ file_id: "small", width: 320, height: 720, file_size: 20000 }, { file_id: "big", width: 1080, height: 2400, file_size: 400000 }] }), ctxOf({ fetch: s2.f, tg: tg2, env: { SAHIB_TG_YAT_MS: "0" } }));
+  assert.match(out[0].text, /^❌ Ekran şəklindən videonun mənbəyini tapa bilmədim/, out[0].text);
+  assert.equal(s2.calls.filter(c => /photos\/big\.jpg/.test(c.url)).length, 3, "böyük ölçü 3 dəfə sınandı");
+  // Heç biri alınmırsa səbəb cavabda.
+  const s3 = saxta([[/api\.telegram\.org\/file\//, () => res({}, 500)]]);
+  out = await SB.isle(msg(SAHIB, undefined, { photo: [{ file_id: "x", width: 1, height: 1 }] }), ctxOf({ fetch: s3.f, tg: tg2, env: { SAHIB_TG_YAT_MS: "0" } }));
+  assert.match(out[0].text, /^⚠️ Şəkil Telegram-dan alınmadı \(şəkil 1×1 — yükləmə HTTP 500\)\. Linkini göndərin/, out[0].text);
+  const tgYox = async () => ({ ok: false, description: "Bad Request: file is too big" });
+  out = await SB.isle(msg(SAHIB, undefined, { photo: [{ file_id: "y", width: 1, height: 1 }] }), ctxOf({ fetch: s3.f, tg: tgYox, env: { SAHIB_TG_YAT_MS: "0" } }));
+  assert.match(out[0].text, /getFile: Bad Request: file is too big/, out[0].text);
+});
+
+test("sahib-bot: no @handle on the screenshot → the post is found by its text (Gemini+Google link, verified through FxTwitter: text ≥ 0.75 and a video); an invented or unrelated link is never queued", async () => {
+  const id = "2130210785561600008", nv = saxtaNovbe();
+  const grounding = txt => [/generativelanguage[^]*gemini-flash-latest:generateContent/, () => res({ candidates: [{ content: { parts: [{ text: txt }] }, groundingMetadata: { groundingChunks: [] } }] })];
+  const kur = (gTxt, fx) => saxta([[/api\.telegram\.org\/file\//, () => res({})],
+    [/generativelanguage[^]*flash-lite-latest:generateContent/, () => res({ candidates: [{ content: { parts: [{ text: JSON.stringify({ ekran: "x", hesab: "Gazetory", istifadeci: "", metn: "Endonezya'da bir yanardağın patlama anı.", baxis: "" }) }] } }] })],
+    grounding(gTxt), [/reels\.json/, () => res({ items: [DIGER] })], ...fx]);
+  const gz = o => tweet({ id, author: { screen_name: "gazetory", name: "Gazetory" }, text: "Endonezya'da bir yanardağın patlama anı. https://t.co/lubFuisIVY", created_timestamp: NOW / 1000 - 3600, views: 832799, ...o });
+  const s = kur(`https://x.com/gazetory/status/${id}\nhttps://x.com/voiceofworldco/status/2130217770319073299`, [
+    [new RegExp(`api\\.fxtwitter\\.com/gazetory/status/${id}`), () => res(gz())],
+    [/api\.fxtwitter\.com\/voiceofworldco\/status\/2130217770319073299/, () => res(tweet({ id: "2130217770319073299", author: { screen_name: "voiceofworldco", name: "VoW" }, text: "Endonezya'da bir yanardağın patlama anı:", views: 54888 }))]]);
+  const out = await SB.isle(msg(SAHIB, undefined, foto), ctxOf({ fetch: s.f, tg: tgFoto, novbe: nv, env: { SAHIB_GEMINI_MODEL: "gemini-flash-lite-latest" } }));
+  assert.match(out[0].text, /^✅ Növbəyə düşdü/, out[0].text);
+  assert.match(out[0].text, /X-də mətn axtarışı \(Gemini \+ Google; FxTwitter ilə yoxlandı\)/);
+  assert.equal(nv.data.items[0].id, id, "daha çox baxışlı orijinal seçildi"); assert.equal(nv.data.items[0].a, "gazetory");
+  // Gemini başqa mətnli paylaşımın linkini verdi — yoxlama keçmir, növbəyə heç nə düşmür.
+  const nv2 = saxtaNovbe();
+  const s2 = kur("https://x.com/someone/status/2130000000000000009", [[/api\.fxtwitter\.com\/someone\/status\/2130000000000000009/, () => res(tweet({ id: "2130000000000000009", text: "Tam başqa mövzu: bu paylaşımın mətni ekrandakından fərqlidir və uzundur" }))]]);
+  const out2 = await SB.isle(msg(SAHIB, undefined, foto), ctxOf({ fetch: s2.f, tg: tgFoto, novbe: nv2, env: { SAHIB_GEMINI_MODEL: "gemini-flash-lite-latest" } }));
+  assert.match(out2[0].text, /^❌ Tapılmadı .*X mətn axtarışı: tapılan 1 linkdən heç biri mətnə uyğun videolu paylaşım deyil/s, out2[0].text);
+  assert.equal(nv2.data.items.length, 0);
+  // Qapılar yumşalmır: tapılan paylaşım 3 dəqiqədən uzundursa növbəyə düşmür.
+  const nv3 = saxtaNovbe();
+  const s3 = kur(`https://x.com/gazetory/status/${id}`, [[new RegExp(`api\\.fxtwitter\\.com/gazetory/status/${id}`), () => res(gz({ media: { videos: [{ duration: 400, formats: [{ container: "mp4", bitrate: 832000, url: MP4 }] }] } }))]]);
+  const out3 = await SB.isle(msg(SAHIB, undefined, foto), ctxOf({ fetch: s3.f, tg: tgFoto, novbe: nv3, env: { SAHIB_GEMINI_MODEL: "gemini-flash-lite-latest" } }));
+  assert.match(out3[0].text, /3 dəqiqə qaydası/, out3[0].text);
+  assert.equal(nv3.data.items.length, 0);
+});
