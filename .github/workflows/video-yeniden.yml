@@ -325,6 +325,7 @@ jobs:
             .github/scripts/video-dil.cjs
             .github/video-dil/
             .github/scripts/video-xeber.cjs
+            .github/scripts/dil-qrammatika.cjs
             .github/scripts/video-serhed.cjs
             .github/scripts/video-hava.cjs
             .github/scripts/video-maraqli.cjs

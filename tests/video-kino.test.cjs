@@ -277,10 +277,13 @@ test("kino: hazirla — film site file (next copy when one fails or is dubbed in
     assert.equal(x.yalniz_basliq, true);
     assert.match(log.join("\n"), /2 danışıq hissəsi, səs az, altyazı yoxdur/);
     assert.equal(x.menbeVideo.url, "https://ok.ru/video/5810029988", "mənbə — saytın səhifəsi (imzalı fayl ünvanı yox)");
-    // Montaj: istinad videoda iki sətir (film; rejissor və studiya), VIDEO_MENBE-dən asılı deyil; video.json-da növ.
+    // Montaj (sahib, 2026-12-08): ekranda yalnız filmin adı («Ulduz (1964)») — istinad sətirləri, izah, çip və altyazı yoxdur.
     const p = VX.prepare(x, { footage: true, menbe: false });
-    assert.equal(p.menbe, true);
-    assert.deepEqual(p.film.lines, ["Film: \"Ulduz\" (1964)", "rejissor Ağarza Quliyev"]);
+    assert.equal(p.menbe, false, "mənbə sətri də yoxdur");
+    assert.ok(!p.film, "film istinad sətirləri ekranda yoxdur");
+    assert.equal(p.kino, true);
+    assert.deepEqual(p.chunks, [], "izah yazısı yoxdur");
+    assert.equal(p.head.lines.join(" ").replace(/[«»]/g, ""), "Ulduz (1964)", "yeganə yazı — filmin adı");
     assert.deepEqual(VX.storyFields(x).kind, "kino");
     assert.equal(VX.storyFields(x).sahib, undefined);
     // Siyasi film namizəd deyil — onun faylı heç soruşulmur.

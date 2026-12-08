@@ -670,6 +670,7 @@ function onKadr(file, t, pl) {
 //            Kəsimin iki ucu səs fasiləsinə çəkilir (video-serhed.cjs: söz/cümlə ortasında kəsilmir; fasilə yoxdursa rədd).
 // Sonra montajdan əvvəlki yoxlama yenidən (bir dəfə); keçməsə klip götürülmür. Son qapı hazır videonu yenə yoxlayır.
 const KES = { addim: 0.5, yaricap: 3, maxS: 12, ust: 0.5, pay: 0.012 }, KECICI_MAX = 2;
+const ARALIQ_CEHD = 3, ARALIQ_GOZLE_MS = 3000;   // aralıq sorğusu: Gemini cavab verməyəndə 3 s, 6 s gözləyib yenidən
 // Çıxış kadrındakı OCR qutusu ([ymin, xmin, ymax, xmax], 0–1000) → mənbə kadrının kəsri (planın xəritəsi ilə; kəsim/zum nəzərə alınır).
 function menbeQutu(box, pl, W = 1080, Hh = 1920) {
   if (!(Array.isArray(box) && box.length === 4 && box.every(Number.isFinite) && box[2] > box[0] && box[3] > box[1])) return null;
@@ -706,7 +707,17 @@ async function yaziAraligi(file, metn, t, dur, { planAt, env, fetch: f, log, dep
     for (let x = a; x <= b + 1e-6; x += KES.addim) { const r = Math.round(x * 100) / 100; if (!gor.has(r)) vaxtlar.push(r); }
     if (vaxtlar.length) {
       const jpg = vaxtlar.map(x => cek(x, planAt(x)));
-      const r = await (deps.kadrSor || M.kadrSor)(ON_PROMPT, jpg.filter(Boolean), { env, fetch: f, log, qadaga: false });
+      // Gemini cavab vermir: gözləyib yenidən soruşulur (sahib, 2026-12-08: əlil arabası 2129566527934370005 — bir cavabsız sorğu bütün
+      // örtməyi dayandırırdı). Yenə cavab yoxdursa, yazı klip boyu örtülür (duzelt).
+      let r;
+      const gozle = deps.gozle || (ms => new Promise(res => setTimeout(res, ms)));
+      for (let t = 0; t < ARALIQ_CEHD; t++) {
+        r = await (deps.kadrSor || M.kadrSor)(ON_PROMPT, jpg.filter(Boolean), { env, fetch: f, log, qadaga: false });
+        if (!r.yox || !/Gemini cavab vermir/.test(r.yox) || t === ARALIQ_CEHD - 1) break;
+        const ms = ARALIQ_GOZLE_MS * 2 ** t;
+        log(`video: yad örtük — aralıq sorğusu: ${r.yox}, ${Math.round(ms / 1000)} s sonra yenidən (${t + 2}/${ARALIQ_CEHD})`);
+        await gozle(ms);
+      }
       if (r.yox) return { yox: `aralıq oxunmadı (${r.yox})` };
       (r.j?.kadrlar || []).forEach((k, i) => {
         const n = Number.isInteger(+k?.kadr) && +k.kadr >= 1 ? +k.kadr - 1 : i, x = vaxtlar[n];
@@ -753,12 +764,14 @@ async function duzelt({ file, dur, yad, sil = [], uzler = [], planAt, env = proc
       // Tapmanın keçici qutusu (qutu) sıx kadrlarda yad yazı kimi oxunmur — səhnə yazısıdır (iş 46711079206: studiyanın ekranı «HASAN
       // MINHAJ DOESN'T KNOW» geniş planda, OCR sehne: true), örtük deyil; son qapı yenə yoxlayır.
       if (r.bos && qutu) { izah.push(`«${g.metn.slice(0, 40)}» — yaxın kadrlarda yad yazı kimi oxunmadı (səhnə), örtük sayılmadı`); continue; }
-      if (r.yox) return { redd: `«${g.metn.slice(0, 40)}» — ${r.yox}` };
-      if (r.statik) statikdir = true;
+      // Aralıq oxunmadı (Gemini cavab vermir; sahib, 2026-12-08: əlil arabası 2129566527934370005 — «örtmək/kəsmək alınmadı: … aralıq
+      // oxunmadı» və klip rədd edildi): yazı klip boyu örtülür (kəsilmir) — qutusu varsa.
+      if (r.yox) { statikdir = true; izah.push(`«${g.metn.slice(0, 40)}» — ${r.yox}, klip boyu örtülür`); }
+      if (r.statik || r.yox) statikdir = true;
       else { kes.push({ bas: r.bas, son: r.son, metn: g.metn }); izah.push(`«${g.metn.slice(0, 40)}» ${r.gorundu[0]}–${r.gorundu.at(-1)} s-də — kəsilir`); continue; }
     }
     const qs = g.items.map(i => i.qutu || menbeQutu(i.box, planAt(i.t))).filter(Boolean);
-    if (!qs.length) return { redd: `«${g.metn.slice(0, 40)}» — yeri bilinmir (qutu yoxdur)` };
+    if (!qs.length) { izah.push(`«${g.metn.slice(0, 40)}» — yeri bilinmir (qutu yoxdur), örtülmür`); continue; }
     const q = { x0: Math.min(...qs.map(b => b.x0)), y0: Math.min(...qs.map(b => b.y0)), x1: Math.max(...qs.map(b => b.x1)), y1: Math.max(...qs.map(b => b.y1)), tip: "altyazi", yazi: g.metn.slice(0, 60) };
     if (qs.length >= 2 && qs.some(b => !(Math.min(b.x1, q.x1) - Math.max(b.x0, q.x0) > 0.5 * (b.x1 - b.x0)))) return { redd: `«${g.metn.slice(0, 40)}» kadrdan kadra yerini dəyişir — örtülmür` };
     q.tip = q.x1 - q.x0 >= 0.6 ? "zolaq" : "yazi";
@@ -979,7 +992,7 @@ async function main() {
   if (/^yad örtük qalıb/.test(r.gecmir || "") && process.env.SAHIB_ORT !== "0") {
     let xj = {};
     try { xj = JSON.parse(fs.readFileSync(path.join(path.dirname(path.resolve(a2)), "xeber.json"), "utf8")); } catch {}
-    if ((xj.sahib || xj.sahibId) && (xj.ortuk?.saxla?.length || xj.ortuk?.ortuldu?.length)) {
+    if (xj.ortuk?.saxla?.length || xj.ortuk?.ortuldu?.length) {
       console.log(`::warning::video: yad örtük yoxlaması — sahibin linki: ${r.gecmir}; quruluşlu örtük saxlanıb və ya yazı örtülüb (${xj.ortuk.saxla?.length ? "saxla" : "örtülüb"}) — video rədd edilmir`);
       bitir(true); return;
     }
