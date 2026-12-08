@@ -1011,8 +1011,10 @@ function sahibOxu(file = SAHIB, { env = process.env } = {}) {
       const SB = require("./sahib-bot.cjs"), var_ = new Set(items.map(x => String(x.id)));
       const nov = SB.novbeTemiz(JSON.parse(fs.readFileSync(env.SAHIB_BOT_FAYL, "utf8")));
       // Botun təkrar siyahısı (tekrarBot): repodakı koordinator yaması öndədir; repodakı elementə də tətbiq olunur.
-      for (const x of nov.tekrar || []) if (!yamaq.has(String(x.id))) yamaq.set(String(x.id), { tekrar: x.tekrar, tekrarBot: 1 });
-      items = items.map(x => (yamaq.get(String(x.id))?.tekrarBot && !x.tekrar ? { ...x, ...yamaq.get(String(x.id)) } : x));
+      // Ən təzə «tekrar» qalır (2026-12-08: repodakı köhnə yamaq 07.12 14:30 əlil arabası videosu 2129566527934370005 üçün sahibin 08.12
+      // təkrar göndərişini (10:48) örtürdü — element yenidən açılmırdı).
+      for (const x of nov.tekrar || []) { const k = yamaq.get(String(x.id)); if (!k || Date.parse(x.tekrar) > Date.parse(k.tekrar)) yamaq.set(String(x.id), { tekrar: x.tekrar, tekrarBot: 1 }); }
+      items = items.map(x => { const k = yamaq.get(String(x.id)); return k?.tekrarBot && (!x.tekrar || Date.parse(k.tekrar) > Date.parse(x.tekrar)) ? { ...x, ...k } : x; });
       const bot = nov.items.filter(x => sahibId(x) && !var_.has(String(x.id)))
         .map(x => (yamaq.has(String(x.id)) ? { ...x, ...yamaq.get(String(x.id)) } : x));
       items = [...items, ...bot];
