@@ -40,6 +40,7 @@ on:
   pull_request:
     paths:
       - .github/scripts/video-xeber.cjs
+      - .github/scripts/dil-qrammatika.cjs
       - .github/scripts/video-serhed.cjs
       - .github/scripts/video-hava.cjs
       - .github/scripts/video-maraqli.cjs
@@ -169,6 +170,7 @@ jobs:
             .github/scripts/video-dil.cjs
             .github/video-dil/
             .github/scripts/video-xeber.cjs
+            .github/scripts/dil-qrammatika.cjs
             .github/scripts/video-serhed.cjs
             .github/scripts/video-hava.cjs
             .github/scripts/video-maraqli.cjs
@@ -773,6 +775,24 @@ jobs:
             if (process.env.EVENT !== "pull_request" && process.env.TUR !== "hava") { const VSS = require("./.github/scripts/video-ssenari.cjs"), az = VSS.serhAzdir(m.text, m.voice === false ? VSS.SERH_ORIJINAL : VSS.SERH_MIN); if (az) bad.push(az); }   // oxunuşsuz video: 2 cümlə / 120 simvol (2026-12-01)
             if (process.env.TUR === "maraqli" && (m.kind !== "maraqli" || m.url !== "https://8ulduz.az/" || m.source !== "Vikipediya" || !String(m.sourceUrl || "").startsWith("https://en.wikipedia.org/wiki/"))) bad.push("maraqlı videonun video.json-u: kind, url və ya Vikipediya mənbəyi yoxdur");
             if (process.env.TUR === "hava" && (m.kind !== "hava" || !String(m.url || "").startsWith("https://8ulduz.az/") || !m.text.includes("Open-Meteo"))) bad.push("hava videosunun video.json-u: kind, url və ya Open-Meteo krediti yoxdur");
+            // Səs yoxlaması (sahib, 2026-12-08: Şanlıurfa/bpthaber videosu «səs yoxdur»): hazır videonun səsi eşidilmirsə (audio axını yoxdur və ya
+            // orta səviyyə −45 dB-dən aşağı) və mənbə klipində səs varsa video paylaşılmır. Mənbədə də səs yoxdursa xəbərdarlıq. VIDEO_SES_YOXLA=0 söndürür.
+            if (process.env.VIDEO_SES_YOXLA !== "0") {
+              const sp = require("child_process").spawnSync;
+              const vd = sp("ffmpeg", ["-hide_banner", "-nostats", "-i", "video-out/video.mp4", "-vn", "-af", "volumedetect", "-f", "null", "-"], { encoding: "utf8" });
+              const mv = Number(((vd.stderr || "").match(/mean_volume: (-?[\d.]+|-inf) dB/) || [])[1]);
+              const sesVar = Boolean(m.acodec) && Number.isFinite(mv) && mv > -45;
+              if (!sesVar) {
+                let xj = {}; try { xj = JSON.parse(fs.readFileSync("video-out/xeber.json", "utf8")); } catch {}
+                // Mənbə klipi varsa onun səsi video_qrup.py ölçüsündəndir (ses_qrup.audio/db); ölçü yoxdursa bilinmir.
+                const VXS = require("./.github/scripts/video-xeber.cjs"), xa = { ...xj, ...m };
+                const menbeVar = Boolean(xj.menbeVideo?.file);
+                const menbeSesli = menbeVar ? VXS.menbeSesli(xa) : false;
+                const olcu = `orta ${Number.isFinite(mv) ? mv : "yox"} dB, audio axını ${m.acodec || "yoxdur"}`;
+                if (!menbeSesli) console.log(`::warning::səs yoxlaması — səs eşidilmir (${olcu}), mənbədə də mənalı səs yoxdur — keçir`);
+                else bad.push(`səs eşidilmir (${olcu}) — mənbədə səs var, çıxışda da eşidilməlidir`);
+              } else console.log(`səs yoxlaması — eşidilir (orta ${mv} dB)`);
+            }
             console.log(JSON.stringify(m));
             if (bad.length) { console.log("::error::Video tələbə uyğun deyil: " + bad.join("; ")); process.exit(1); }
           '

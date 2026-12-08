@@ -41,12 +41,14 @@ test("diktor yalnız xəbərdə: non-news X clip with foreign speech gets timed 
     const logs = [], ses = [];
     await assert.rejects(V.render(x, path.join(dir, "video.mp4"), opt(dir, logs, { dublajSes: s => { ses.push(s); return null; } })), e => e.qapi !== true);
     assert.equal(ses.length, 0, "diktorlu tərcümə çağırılmır");
-    assert.ok(logs.some(s => /xəbər deyil \(x, maraqli\) — diktorsuz; tərcümə \(en\) altyazı ilə: 3 seqment → \d+ altyazı/.test(s)), logs.join("\n"));
+    assert.ok(logs.some(s => /(xəbər deyil \(x, maraqli\)|klipin öz səsi var — qlobal qayda: diktor yoxdur) — diktorsuz; tərcümə \(en\) altyazı ilə: 3 seqment → \d+ altyazı/.test(s)), logs.join("\n"));
     assert.ok(!logs.some(s => /seqment diktorla/.test(s)), logs.join("\n"));
-    // Eyni klip xəbərdirsə (movzu xeber) diktorlu tərcümə qalır.
-    logs.length = 0;
-    await assert.rejects(V.render({ ...x, movzu: "xeber" }, path.join(dir, "video.mp4"), opt(dir, logs, { dublajSes: () => null })));
-    assert.ok(logs.some(s => /tərcümə \(en\) — 3 seqment diktorla/.test(s)), logs.join("\n"));
+    // Qlobal qayda (sahib, 2026-12-08): öz səsi olan videoda diktor yoxdur — xəbər də: eyni klip xəbərdirsə (movzu xeber) də altyazı.
+    logs.length = 0; ses.length = 0;
+    await assert.rejects(V.render({ ...x, movzu: "xeber" }, path.join(dir, "video.mp4"), opt(dir, logs, { dublajSes: s => { ses.push(s); return null; } })));
+    assert.equal(ses.length, 0, "səsli xəbər klipində diktorlu tərcümə yoxdur");
+    assert.ok(logs.some(s => /tərcümə \(en\) altyazı ilə/.test(s)), logs.join("\n"));
+    assert.ok(!logs.some(s => /seqment diktorla/.test(s)), logs.join("\n"));
   } finally { mock.timers.reset(); fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
@@ -58,7 +60,7 @@ test("diktor yalnız xəbərdə: non-news clip without foreign speech keeps its 
       ses_qrup: { grup: 3, qol: "orijinal", sebeb: "danışıq yoxdur" } };
     const logs = [];
     await assert.rejects(V.render(x, path.join(dir, "video.mp4"), opt(dir, logs)), e => e.qapi !== true);
-    const s = logs.find(l => /xəbər deyil \(hesab, tikinti\) — diktorsuz: klipin öz səsi, ekranda izah yazısı \((\d+) hissə\)/.test(l));
+    const s = logs.find(l => /(xəbər deyil \(hesab, tikinti\)|klipin öz səsi var — qlobal qayda: diktor yoxdur) — diktorsuz: klipin öz səsi, ekranda izah yazısı \((\d+) hissə\)/.test(l));
     assert.ok(s, logs.join("\n"));
     assert.ok(Number(s.match(/\((\d+) hissə\)/)[1]) > 0, "izah yazısı var");
   } finally { mock.timers.reset(); fs.rmSync(dir, { recursive: true, force: true }); }
@@ -73,7 +75,7 @@ test("diktorluNov/dublajNov: an unknown kind is not news (no voice when unsure);
   assert.equal(V.dublajNov({ tur: "kanal" }, { VIDEO_DIKTOR_XEBER: "0" }), true, "köhnə qayda");
 });
 
-test("körpü: a kanal clip (Baku.ws) with Turkish speech gets timed subtitles, not the dubbing narrator (2026-12-08); the same speech in site news keeps the dub", async () => {
+test("körpü: a kanal clip (Baku.ws) with Turkish speech gets timed subtitles, not the dubbing narrator (2026-12-08); the same speech in site news also gets subtitles (global rule 2026-12-08: no narrator on a clip with its own sound)", async () => {
   mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-08T12:00:00Z") });
   const dir = hazir();
   try {
@@ -84,8 +86,10 @@ test("körpü: a kanal clip (Baku.ws) with Turkish speech gets timed subtitles, 
     assert.equal(ses.length, 0, "diktorlu tərcümə çağırılmır");
     assert.ok(logs.some(s => /diktorsuz; tərcümə \(tr\) altyazı ilə: 3 seqment/.test(s)), logs.join("\n"));
     assert.ok(!logs.some(s => /seqment diktorla/.test(s)), logs.join("\n"));
+    // Qlobal qayda (sahib, 2026-12-08): səsli klipdə saytın xəbəri də diktorlu tərcümə almır — altyazı.
     logs.length = 0;
     await assert.rejects(V.render({ ...x, kind: undefined, tur: undefined }, path.join(dir, "video.mp4"), opt(dir, logs, { dublajSes: () => null })));
-    assert.ok(logs.some(s => /tərcümə \(tr\) — 3 seqment diktorla/.test(s)), logs.join("\n"));
+    assert.ok(logs.some(s => /tərcümə \(tr\) altyazı ilə/.test(s)), logs.join("\n"));
+    assert.ok(!logs.some(s => /seqment diktorla/.test(s)), logs.join("\n"));
   } finally { mock.timers.reset(); fs.rmSync(dir, { recursive: true, force: true }); }
 });
