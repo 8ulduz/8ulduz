@@ -66,7 +66,10 @@ async function planla(state, { run, net, m = {}, sebeb = "", gozle, env = proces
   // FB/IG: daha yüksək cəhd (1 → 2) planlanmış olsa da keçir — ikinci cəhdi birincinin işi özü planlayır; eyni cəhd ikinci dəfə yox.
   const yeniCehd = fbig && Number(cehd) > (Number(e.planC) || 0);
   if (fbig && !yeniCehd) return { yox: `FB/IG: ${cehd}-ci cəhd artıq planlanıb` };
-  if (!fbig && Number(e.planT) > 0 && sec < Number(e.planT) + (Number(e.gecikme) + 30) * 60) return { yox: `artıq planlanıb (${Math.round((Number(e.planT) + Number(e.gecikme) * 60 - sec) / 60)} dəq sonra)` };
+  // video-yeniden-in özü (SONRA_RUN verilib) planlanmış vaxt çatandan sonra ritm yenə tutulubsa özünü yenidən planlaya bilməlidir: əvvəl
+  // «artıq planlanıb» (gecikmə + 30 dəq) onu bloklayırdı — tomek525 2128386777404858812 YouTube-a heç vaxt getmədi (iş 48133724143).
+  const yeniden = Boolean(env.SONRA_RUN) && sec >= Number(e.planT) + Number(e.gecikme) * 60 - 60;
+  if (!fbig && !yeniden && Number(e.planT) > 0 && sec < Number(e.planT) + (Number(e.gecikme) + 30) * 60) return { yox: `artıq planlanıb (${Math.round((Number(e.planT) + Number(e.gecikme) * 60 - sec) / 60)} dəq sonra)` };
   // Sakit itmir (koordinator, 2026-12-03): jurnala «koordinatora» sətri.
   if (Number(e.cehd) >= max) { log(`::warning::${net}: sonra göndər — ${e.title || e.id} (iş ${run}) ${max} dəfə planlandı, ritm boşalmadı; düşür — koordinatora bildirilməlidir`); return { yox: "cəhd bitdi" }; }
   const gecikme = Math.max(0, Math.min(MAX_GECIKME, Math.ceil(num(gozle, 60)) + PAY_DEQ));

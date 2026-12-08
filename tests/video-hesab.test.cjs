@@ -537,6 +537,9 @@ test("tam tərcümə: every foreign-speech segment is translated in the same tex
   assert.equal(VY.xariciDanisiq({ ...y, dil: "az" }, D, {}), false, "azərbaycanca danışıq tərcümə olunmur");
   assert.equal(VY.xariciDanisiq(y, D, { TERCUME_TAM: "0" }), false);
   assert.equal(VY.xariciDanisiq({ ...y, soz: 2 }, D, {}), false, "2 söz — danışıq deyil");
+  assert.equal(VY.xariciDanisiq({ ...y, dil_p: 0.432, soz: 6 }, D, {}), true, "qısa nitqdə «small» dil əminliyi 0,43 (@Ronieutd 2128497642644885828): tərcümə hazırlanır");
+  assert.equal(VY.xariciDanisiq({ ...y, dil_p: 0.432, dil: "az" }, D, {}), false, "dil az — dil əminliyi aşağı olsa da tərcümə yoxdur");
+  assert.equal(VY.xariciDanisiq({ ...y, dil_p: 0.2 }, D, {}), false, "0,3-dən aşağı əminlik — danışıq sayılmır");
   const segs = VY.seqmentler(y);
   assert.equal(segs.length, 3, "klipin göstərilən pəncərəsindən (180 s) kənar hissə yoxdur");
   const c = { ...H.namized(reel("21", { caption: "Как вам такое ребят ?🤓" }), { hesab: "misteralexandross" }), yazi: YAZI, yaziDil: "ru", seqmentler: segs };
