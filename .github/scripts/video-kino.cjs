@@ -860,25 +860,9 @@ async function hazirlaIc({ now, state, env, f, policy, dir, log, zorla, file, de
       ssenari: "gemini", ses: false, orijinal_ses: true, qol: "orijinal", yalniz_basliq: true,
       ...(s.yumor ? { yumor: true } : {}), ...(s.etiket?.length ? { hashtags: s.etiket } : {}),
       menbeVideo: { file: M.FAYL, url: sehife, sehife, kredit: fk }, ...(mf.qutu ? { loqo_ortuk: mf.qutu } : {}) };
-    // Yad dildə səs (sahib, 2026-12-08): azərbaycanca dublyajlı nüsxə öndədir (nüsxə sırası, yuxarıda); yoxdursa filmin öz səsi qalır və
-    // ekrana azərbaycanca altyazı yazılır: Whisper hissələri → Gemini tərcüməsi → dil qapısı/yoxlama (dunyaTercume + tercumeMena, dünya
-    // videosu ilə eyni). Diktor yoxdur (xəbər deyil). Tərcümə alınmasa klip altyazısız gedir (səbəb jurnalda). KINO_ALTYAZI=0 — söndürür.
-    if (ses !== "az" && seg.length && env.KINO_ALTYAZI !== "0") {
-      try {
-        const VD = require("./video-dunya.cjs");
-        const dilKod = String(ses).split(" ")[0];
-        const tr = await (deps.dunyaTercume || VD.dunyaTercume)(seg, { dilKod, title: s.title, a: { title: s.title }, env, fetch: f, policy, log: m => log(`kino: ${m}`) });
-        let mn = null;
-        if (!tr.gec && !tr.yox) mn = await (deps.tercumeMena || VY.tercumeMena)(tr, seg, { title: s.title, lugat: tr.lugat || [], kod: dilKod, env, fetch: f, log: m => log(`kino: ${m}`), gemini: VS.gemini, yoxla: tr.yoxla,
-          basliqYoxla: () => "kino başlığı bu yoxlamada dəyişmir" });
-        if (mn && !mn.gec && !mn.yox && Array.isArray(mn.seqmentler) && mn.seqmentler.length) {
-          x.tercume = { dil: dilKod, seqmentler: mn.seqmentler, ehate: mn.ehate, ...VY.diktorsuzEk(mn) };
-          delete x.yalniz_basliq;
-          log(`kino: səs ${ses} — azərbaycanca altyazı: ${mn.seqmentler.length} hissə, əhatə ${Math.round((Number(mn.ehate) || 0) * 100)}% (diktor yoxdur)`);
-        } else log(`kino: səs ${ses} — azərbaycanca altyazı alınmadı (${tr.gec || tr.yox || mn?.gec || mn?.yox || "tərcümə boşdur"}) — klip öz səsi ilə, altyazısız`);
-      } catch (e) { log(`kino: altyazı tərcüməsi alınmadı — ${String(e?.message || e).slice(0, 160)}`); }
-    }
-    log(`kino: ${mf.sayt} — ${fk}; ${Math.floor(bas / 60)}:${String(Math.floor(bas % 60)).padStart(2, "0")}-dən ${Math.round(p.dur)} s, ${seg.length} danışıq hissəsi, səs ${ses}, ${x.tercume ? "azərbaycanca altyazı" : "altyazı yoxdur"}${s.yumor ? ", yumor" : ""}${mf.qutu ? "; künc loqosunun yeri montaja verilir" : ""} → ${s.title}`);
+    // Yad dildə səs (sahib, 2026-12-08): azərbaycanca dublyajlı nüsxə öndədir (nüsxə sırası, yuxarıda); yoxdursa filmin öz səsi qalır.
+    // Kinoda altyazı və izah yoxdur: ekranda yalnız filmin adı (sahib, 2026-12-08, qlobal qayda) — tərcümə/altyazı yolu çıxarılıb.
+    log(`kino: ${mf.sayt} — ${fk}; ${Math.floor(bas / 60)}:${String(Math.floor(bas % 60)).padStart(2, "0")}-dən ${Math.round(p.dur)} s, ${seg.length} danışıq hissəsi, səs ${ses}, altyazı yoxdur${s.yumor ? ", yumor" : ""}${mf.qutu ? "; künc loqosunun yeri montaja verilir" : ""} → ${s.title}`);
     return x;
   }
   log(`kino: bu dövrədə ${new Set(hovuz.slice(0, CEHD).map(c => c.acar)).size} filmdən video alınmadı (siyahıda ${pool.length})`);

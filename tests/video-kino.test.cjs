@@ -201,7 +201,7 @@ test("kino altyazı çəkmir: a clean scene → title and text only; Gemini is n
   assert.match(p, /ekranda altyazı yoxdur/);
   assert.doesNotMatch(p, /"altyazi"/, "altyazı soruşulmur");
   // sahib, 2026-12-08: yad dildə səsli kino klipinə azərbaycanca altyazı (Whisper → tərcümə → yoxlama) — altyazı yolu kinoda var, diktor yoxdur.
-  assert.match(fs.readFileSync(path.join(__dirname, "../.github/scripts/video-kino.cjs"), "utf8"), /tercumeMena/, "yad səs üçün altyazı yolu");
+  assert.doesNotMatch(fs.readFileSync(path.join(__dirname, "../.github/scripts/video-kino.cjs"), "utf8"), /tercumeMena\(|dunyaTercume\(/, "kinoda altyazı/tərcümə yolu yoxdur (sahib, 2026-12-08)");
 });
 
 test("kino: blood word, political or war scene, blood frame, half scene — rejected", async () => {
@@ -900,23 +900,15 @@ test("kino Gemini spend: ≤ 12 successful calls a day, 3 per clip; a failed cyc
   assert.deepEqual(info, [{ kes: true }]);
 });
 
-test("kino: yad dildə səs (rusca) — azərbaycanca altyazı tərcüməsi xeber.json-a yazılır, yalniz_basliq silinir (sahib, 2026-12-08)", async () => {
-  const seg3 = [{ b: 1, s: 6, az: "Salam, ay qonaqlar!" }, { b: 8, s: 20, az: "Buyurun, çay için." }, { b: 22, s: 40, az: "Sağ olun." }];
+test("kino: yad dildə səs (rusca) — altyazı və tərcümə YOXDUR: filmin öz səsi, yalniz_basliq qalır (sahib, 2026-12-08: ekranda yalnız film adı)", async () => {
+  let cagir = 0;
   const { x, log } = await kinoHazirla({ dil: "ru", elave: {
-    dunyaTercume: async () => ({ seqmentler: seg3, ehate: 1, lugat: [], yoxla: async a => ({ seqmentler: a }) }),
-    tercumeMena: async () => ({ seqmentler: seg3, ehate: 1 }) } });
+    dunyaTercume: async () => { cagir++; return { seqmentler: [], ehate: 1 }; },
+    tercumeMena: async () => { cagir++; return { seqmentler: [], ehate: 1 }; } } });
   assert.ok(x, log);
-  assert.equal(x.tercume.seqmentler.length, 3);
-  assert.equal(x.tercume.dil, "rusca");
-  assert.equal(x.yalniz_basliq, undefined);
-  assert.equal(x.orijinal_ses, true);
-  assert.match(log, /azərbaycanca altyazı: 3 hissə/);
-});
-
-test("kino: yad dildə səs — tərcümə alınmasa klip altyazısız, öz səsi ilə gedir", async () => {
-  const { x, log } = await kinoHazirla({ dil: "ru", elave: { dunyaTercume: async () => ({ yox: "tərcümə yoxlamadan keçmədi" }) } });
-  assert.ok(x, log);
+  assert.equal(cagir, 0, "tərcümə heç çağırılmır");
   assert.equal(x.tercume, undefined);
   assert.equal(x.yalniz_basliq, true);
-  assert.match(log, /altyazı alınmadı/);
+  assert.equal(x.orijinal_ses, true);
+  assert.equal(x.ses, false);
 });
