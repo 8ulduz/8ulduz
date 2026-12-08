@@ -23,7 +23,7 @@ async function dovre(kanallar, { atilir = n => n === 1 } = {}) {
     const state = SV.readState("/yoxdur", NOW), logs = [], xCagiris = [], evezler = [];
     const kanal = async ({ dir: d, evez }) => { evezler.push(evez && { ...evez }); const v = kanallar.shift(); if (!v) return null; fs.writeFileSync(path.join(d, "klip-menbe.mp4"), "x"); return v; };
     const xvideo = async () => { xCagiris.push("x"); return null; };
-    const args = { articles: [], env: { VIDEO_ACAR: "1", VIDEO_PAYLAS: "0", MENBE_VIDEO: "0" }, now: NOW, state, dir, log: s => logs.push(s), kanal, xvideo,
+    const args = { articles: [], env: { VIDEO_ACAR: "1", VIDEO_PAYLAS: "0", MENBE_VIDEO: "0", SAHIB_NOVBE: "0" }, now: NOW, state, dir, log: s => logs.push(s), kanal, xvideo,
       dunya: async () => { xCagiris.push("dunya"); return null; }, hesab: async () => { xCagiris.push("hesab"); return null; }, maraqli: async () => { xCagiris.push("maraqli"); return null; } };
     let on = 0;
     const got = await SV.ortukluSec(args, { log: s => logs.push(s), tapFn: async () => ({ sil: [], qutular: [], yol: "gemini+statik", ms: 900 }), olcuFn: () => ({ w: 720, h: 1280, dur: 30 }),

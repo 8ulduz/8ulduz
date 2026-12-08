@@ -264,8 +264,9 @@ function uzUstunde(b, uzler = []) {
 // düşən, kadrın ≥ 1%-ni tutan yama riskdir, klip götürülmür.
 const ZOLAQ_KENAR_MAX = 0.45;
 const ORTA = { x0: 0.25, x1: 0.75, y0: 0.08, y1: 0.6 }, ORTA_SAHE = 0.01;
+const SAXLA_HUND = 0.5, SAXLA_MAX = 0.5;
 function qerar(qutular, uzler = []) {
-  const sil = [], atilan = [];
+  const sil = [], atilan = [], saxla = [];
   for (const b of qutular || []) {
     if (uzler === null && !(b.tip === "altyazi" || b.tip === "zolaq" || b.x1 - b.x0 >= 0.6) && sahe(b) >= ORTA_SAHE) {
       const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
@@ -285,6 +286,12 @@ function qerar(qutular, uzler = []) {
       // yamaqla silinir. Ona görə kənardakı zolaq üçün hədd geniş (ZOLAQ_KENAR_MAX); üzün üstündə olsa yuxarıda artıq rədd edilib. Ortadakı
       // və ya kadrın çoxunu tutan (Bal yarmarkası, 74%) rədd qalır.
       const kenarda = b.y1 >= 0.9 || b.y0 <= 0.1, hMax = kenarda ? ZOLAQ_KENAR_MAX : H.zolaqMax, aMax = kenarda ? ZOLAQ_KENAR_MAX : H.zolaqSahe;
+      // Quruluşlu örtük (sahib, 2026-12-08: Ronieutd futbol klipi — «altyazı» əslində videonun öz reytinq siyahısıdır «1: 2: 3: …», solda,
+      // hündürlük 65%): hündür şaquli zolaq (≥ SAXLA_HUND) və ya kənarda olmayan ≥ 25% sahə mənasız «silinəcək yazı» deyil, videonun məzmunudur —
+      // klip rədd edilmir, təmizlənmir: örtük olduğu kimi qalır (saxla), montaj bizim başlıq blokunu/çərçivəsini onun ətrafında qurur. Rədd
+      // yalnız kadrı tamam örtəndə (SAXLA_MAX sahədən çox — tapma səhvi) və ya üzün üstündə olanda (yuxarıda artıq rədd edilib).
+      const yapisan = !kenarda && (hund >= SAXLA_HUND || a > 0.25) || (hund >= SAXLA_HUND && en < 0.6);
+      if ((hund > hMax || a > aMax) && yapisan && a <= SAXLA_MAX) { saxla.push(b); continue; }
       if (hund > hMax || a > aMax) return { redd: `${b.tip} kadrın ${Math.round(a * 100)}%-ni tutur (hündürlük ${Math.round(hund * 100)}%) — təmizləmə görüntünü örtər` };
       if (hund > H.zolaqH && b.y1 < 0.55 && !kenarda) return { redd: `${b.tip} kadrın ortasında, hündür (${Math.round(hund * 100)}%) — təmizləmək görüntünü korlayır` };
       sil.push({ ...b, zolaq: true });
@@ -294,7 +301,13 @@ function qerar(qutular, uzler = []) {
     if (a > H.merkezBoyuk && cx > 0.3 && cx < 0.7 && cy > 0.3 && cy < 0.7) return { redd: `${b.tip} kadrın mərkəzindədir (${Math.round(a * 100)}%)` };
     sil.push(b);
   }
-  return { sil, ...(atilan.length ? { atilan } : {}) };
+  return { sil, ...(atilan.length ? { atilan } : {}), ...(saxla.length ? { saxla } : {}) };
+}
+// Saxlanan quruluşlu örtüyün içində qalan yazı (saxla qutusunun ≥ 60%-i): yad yazı sayılmır və təmizlənmir.
+function saxlaIcinde(q, saxla = []) {
+  if (!q || !saxla?.length) return false;
+  const a = Math.max(0, (q.x1 - q.x0) * (q.y1 - q.y0));
+  return a > 0 && saxla.some(b => kesisme(q, b) / a >= 0.6);
 }
 // Seçimin sonunda: { qutular, sil, redd, yol } — yol: hansı tapma işlədi ("gemini+statik", "statik", "heç biri").
 // tam: bütöv klip (sahib/tam — video-menbe.cjs tamKlip): statik və Gemini tapması bütün pəncərəyə (TAM_PENCERE_S) baxır.
@@ -960,6 +973,17 @@ async function main() {
     console.log(`video: yad örtük yoxlaması — keçdi${r.cehd ? ` (sorğu ${r.cehd})` : ""} (${r.say ? `kadrlarda oxunan yazıların hamısı bizimdir: ${r.say.bizim} bizim, ${r.say.sehne} səhnə yazısı; ASS-də ${bizim.length} sətir` : "yad loqo, su nişanı, altyazı yoxdur"})`);
     bitir(true); return;
   }
+  // Sahibin linki, quruluşlu örtük saxlanıb və ya qalan yazı örtülüb (xeber.json ortuk.saxla / ortuk.ortuldu; sahib, 2026-12-08: «örtmək rədd
+  // etməkdən yaxşıdır»): son qapının «yad yazı qalıb» hökmü videonu dayandırmır — xəbərdarlıq. Alət xətası (yoxlanmadı), üz, qan və
+  // sərt qapı bu istisnaya aid deyil.
+  if (/^yad örtük qalıb/.test(r.gecmir || "") && process.env.SAHIB_ORT !== "0") {
+    let xj = {};
+    try { xj = JSON.parse(fs.readFileSync(path.join(path.dirname(path.resolve(a2)), "xeber.json"), "utf8")); } catch {}
+    if ((xj.sahib || xj.sahibId) && (xj.ortuk?.saxla?.length || xj.ortuk?.ortuldu?.length)) {
+      console.log(`::warning::video: yad örtük yoxlaması — sahibin linki: ${r.gecmir}; quruluşlu örtük saxlanıb və ya yazı örtülüb (${xj.ortuk.saxla?.length ? "saxla" : "örtülüb"}) — video rədd edilmir`);
+      bitir(true); return;
+    }
+  }
   console.log(`::error::video: yad örtük yoxlaması — ${r.gecmir}; video heç bir şəbəkəyə getmir`);
   // Alət yoxlaya bilmədi (Gemini cavab vermədi, kadr alınmadı): namizədin günahı yoxdur — «Saxlanan namizəd» addımı (sosial-video.cjs
   // saxlananNamized) bu nişanı görəndə namizədi ötürülənlərə yazmır (dil-keyfiyyeti, 2026-11-29; nişanın adı dil_oxu.py ilə ortaqdır).
@@ -971,6 +995,6 @@ async function main() {
 // Son qapının alət xətası təkrarı: 3 sorğu, aralarında 30 s (Gemini 503 adətən dəqiqələrlə çəkir; işin vaxtı ~1 dəq artır).
 const SON_TEKRAR = { cehd: 3, ara: 30000 };
 
-module.exports = { qaraMenbe, SON_TEKRAR, YENE_VER, cerceveSetri, kesikKadrlar, KESIK_TAPSIRIQ, sehneItir, qutuItir, onKadr, KES, menbeQutu, eyniYazi, yadQruplari, yaziAraligi, duzelt, kesSerhed, vaxtXeritesi, kesFayl, birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
+module.exports = { saxlaIcinde, SAXLA_HUND, SAXLA_MAX, qaraMenbe, SON_TEKRAR, YENE_VER, cerceveSetri, kesikKadrlar, KESIK_TAPSIRIQ, sehneItir, qutuItir, onKadr, KES, menbeQutu, eyniYazi, yadQruplari, yaziAraligi, duzelt, kesSerhed, vaxtXeritesi, kesFayl, birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
   OCR_PROMPT, YOXLA_OCR, assYazilar, tutusdur, qapiVaxtlari, qatla, sozler, yaxin, qaraDonmus, qaraHokm, QARA_PAY };
 if (require.main === module) main().catch(e => { console.error(`video-ortuk: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });

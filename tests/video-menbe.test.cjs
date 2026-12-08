@@ -437,7 +437,7 @@ test("X: the picked video becomes a «Çox baxılan» entry — the clip leads (
   try {
     const s2 = SV.readState("/yoxdur", NOW); let asked = 0, dunya = 0;
     // VIDEO_SAAT_HEDEF=0: X-in öz arası yoxlanır (boş pəncərədə arasız ikinci yoxlama — «X: speech» testində).
-    const args = now => ({ articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0", VIDEO_SAAT_HEDEF: "0", HESAB_VIDEO: "0" }, now, state: s2, fetch: async () => ({ ok: false }), cats: [], dir, log: () => {},
+    const args = now => ({ articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0", VIDEO_SAAT_HEDEF: "0", HESAB_VIDEO: "0", SAHIB_NOVBE: "0" }, now, state: s2, fetch: async () => ({ ok: false }), cats: [], dir, log: () => {},
       xvideo: async a => { asked++; assert.equal(typeof a.policy, "function"); return x; }, dunya: async () => { dunya++; return null; } });
     const r = await SV.sec(args(NOW));
     assert.equal(r.link, "https://8ulduz.az/#/videolent");

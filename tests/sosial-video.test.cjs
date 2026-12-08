@@ -765,7 +765,7 @@ test("sosial-video: Facebook and Instagram are posted at the same time — Insta
 // İsti iş (koordinator, 2026-11-30; sahib: «real kadrlı videolar… 1 dəqiqəyə»). Ölçü (104 video): işin başından Instagram-a median 347 s,
 // ~70 s-i hər işdə quraşdırma idi; namizəd işin özünü gözləyirdi.
 test("isti iş: only for the live automatic pick; it waits for the gap's end inside its time, not for night or the daily limit; installs come before the pick", () => {
-  assert.deepEqual(SV.istiOptions({}), { on: false, s: 3000, addim: 30 });
+  assert.deepEqual(SV.istiOptions({}), { on: false, s: 600, addim: 30 });
   assert.deepEqual(SV.istiOptions({ VIDEO_ISTI: "1", VIDEO_ISTI_S: "600", VIDEO_ISTI_ADDIM_S: "1" }), { on: true, s: 600, addim: 5 });
   const gun = Date.parse("2026-11-30T10:00:00Z"), env = { VIDEO_ISTI: "1" };   // Bakı 14:00
   assert.equal(SV.gozle({ _last: gun / 1000 - 5 * 60, v: {} }, gun, env), 420, "fasilə 7 dəqiqəyə bitir (15 dəq, pəncərə dəqiqəsinin tolerantlığı ilə 12)");
@@ -916,7 +916,8 @@ test("təzə keçid: a fresh Azerbaijani story (≤ 10 min at source) does not w
     const x = await SV.sec({ articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0" }, now: gun, state, fetch: async () => ({ ok: false }), cats: [], dir, log: s => logs.push(s),
       kanal: async a => { asked.push(a.env.AZ_YAS_DEQ); return kanalV; }, xvideo: async () => { asked.push("x"); return null; }, dunya: async () => { asked.push("dunya"); return null; }, hesab: async () => { asked.push("hesab"); return null; } });
     assert.equal(x?.id, kanalV.id, logs.join(" | "));
-    assert.deepEqual(asked, ["10"], "yalnız kanal, 10 dəqiqəlik həddlə");
+    // Sahibin növbəsi fasilədə də sınanır (2026-12-08) — repodakı sahib siyahısı boş deyilsə X yolu bir dəfə soruşula bilər; kanal yenə 10 dəqiqəlik həddlə.
+    assert.deepEqual(asked.filter(a => a !== "x"), ["10"], "yalnız kanal, 10 dəqiqəlik həddlə");
     assert.ok(logs.some(s => /fasilə keçildi — mənbədə 10 dəqiqədən təzə kanal paylaşımı/.test(s)), logs.join(" | "));
     // 3 dəqiqə əvvəl video gedibsə keçid yoxdur.
     const s2 = SV.readState("/yoxdur", gun); s2._last = sec - 3 * 60; asked.length = 0;

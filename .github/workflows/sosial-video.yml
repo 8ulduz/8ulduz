@@ -110,7 +110,7 @@ jobs:
     # (FB/IG addımı, TikTok, YouTube) yalnız main-dədir.
     if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.paylas)
     runs-on: ubuntu-latest
-    # İsti iş (VIDEO_ISTI_S 50 dəq; gözləyən iş üçün işin başından VIDEO_ISTI_SON_S 75 dəq-dək) + montaj və paylaşım.
+    # İsti iş (VIDEO_ISTI_S 10 dəq; gözləyən iş üçün işin başından VIDEO_ISTI_SON_S 75 dəq-dək) + montaj və paylaşım.
     timeout-minutes: 90
     # actions: write — növbə (video-durum.cjs): seçən iş növbəti işi dispatch edir, işlərin addımlarını və vəziyyət fərqlərini (artefakt) oxuyur.
     # Repoya və sayta yazmır.
@@ -291,7 +291,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VIDEO_NOVBE: ${{ vars.VIDEO_NOVBE }}
           VIDEO_PAYLAS: ${{ (github.event_name == 'workflow_dispatch' && !inputs.paylas) && '0' || '1' }}
-          # İsti iş (sosial-video.cjs istiOptions): canlı avtomatik seçimdə (cron, girişsiz dispatch) iş VIDEO_ISTI_S (3 000) s qalır,
+          # İsti iş (sosial-video.cjs istiOptions): canlı avtomatik seçimdə (cron, girişsiz dispatch) iş VIDEO_ISTI_S (600) s qalır,
           # VIDEO_ISTI_ADDIM_S (30) s-dən bir yoxlayır. Əl ilə növ/xəbər, önizləmə və PR — bir yoxlama. Söndürmək: VIDEO_ISTI=0.
           VIDEO_ISTI: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.paylas && (inputs.tur == '' || inputs.tur == 'avtomatik') && inputs.xeber == '')) && (vars.VIDEO_ISTI || '1') != '0' && '1' || '0' }}
           VIDEO_ISTI_S: ${{ vars.VIDEO_ISTI_S }}
@@ -462,7 +462,7 @@ jobs:
           # YouTube (youtube.yml) açarı olanda video hazırlanır; FB açarı olmayanda «Paylaş» addımı şəbəkəsiz qalır, heç nə göndərmir.
           VIDEO_ACAR: ${{ (secrets.FB_PAGE_TOKEN != '' || (secrets.TIKTOK_CLIENT_KEY != '' && secrets.TIKTOK_CLIENT_SECRET != '') || (secrets.YOUTUBE_CLIENT_ID != '' && secrets.YOUTUBE_CLIENT_SECRET != '' && secrets.YOUTUBE_REFRESH_TOKEN != '')) && '1' || '0' }}
           VIDEO_PAYLAS: ${{ (github.event_name == 'workflow_dispatch' && !inputs.paylas) && '0' || '1' }}
-          # İsti iş (sosial-video.cjs istiOptions): canlı avtomatik seçimdə (cron, girişsiz dispatch) iş VIDEO_ISTI_S (3 000) s qalır,
+          # İsti iş (sosial-video.cjs istiOptions): canlı avtomatik seçimdə (cron, girişsiz dispatch) iş VIDEO_ISTI_S (600) s qalır,
           # VIDEO_ISTI_ADDIM_S (30) s-dən bir yoxlayır. Əl ilə növ/xəbər, önizləmə və PR — bir yoxlama. Söndürmək: VIDEO_ISTI=0.
           VIDEO_ISTI: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.paylas && (inputs.tur == '' || inputs.tur == 'avtomatik') && inputs.xeber == '')) && (vars.VIDEO_ISTI || '1') != '0' && '1' || '0' }}
           VIDEO_ISTI_S: ${{ vars.VIDEO_ISTI_S }}
