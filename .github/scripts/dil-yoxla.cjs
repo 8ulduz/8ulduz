@@ -1075,7 +1075,8 @@ function sozleriYoxla(text, opt = {}) {
 const SCHWA_MIN = 0.02;
 function hokm(subheli, say, opt = {}) {
   const hamisi = [...subheli];
-  if (say.herf >= 120 && say.schwa / say.herf < SCHWA_MIN) hamisi.unshift({ soz: `ə ${(100 * say.schwa / say.herf).toFixed(1)}%`, nov: "dil", cumle: "" });
+  // Qısa mətn (< 200 hərf) və ən azı 2 «ə»: payı kiçik mətndə təsadüfdür (2026-12-08, @tomek525 videosu: 130 hərfdə 2 «ə» = 1,5% — düzgün azərbaycanca başlıq rədd olundu); türkcə söz qapısı («turk») ayrıca işləyir.
+  if (say.herf >= 120 && say.schwa / say.herf < SCHWA_MIN && !(say.herf < 200 && say.schwa >= 2)) hamisi.unshift({ soz: `ə ${(100 * say.schwa / say.herf).toFixed(1)}%`, nov: "dil", cumle: "" });
   const sert = hamisi.filter(x => SERT.has(x.nov)), yumsaq = hamisi.filter(x => YUMSAQ.has(x.nov));
   // Yumşaq siniflər kökə görə sayılır (ilk 4 hərf): «qutab», «qutabı», «qutabın» bir naməlum sözdür.
   const kokSay = new Set(yumsaq.map(x => lowerAz(x.soz).slice(0, 4))).size;

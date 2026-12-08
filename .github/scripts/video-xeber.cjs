@@ -1232,7 +1232,8 @@ function kesimFaizi(c) {
 // Üzlər xəritənin (m) kadrında tam görünürmü (kəsim, örtük üçün böyütmə). m.kh — hündür tam en kadrının görünən hündürlüyü.
 const uzlerGorunur = (m, uzler) => !Array.isArray(uzler) || uzler.every(u => u.x0 * m.sx - m.ox >= -2 && u.x1 * m.sx - m.ox <= W + 2 && u.y0 * m.sy - m.oy >= -2 && u.y1 * m.sy - m.oy <= (m.kh || H) + 2);
 
-const MONTAJ_TIMEOUT_MS = Math.max(900000, Number(process.env.VIDEO_MONTAJ_TIMEOUT_MS) || 1800000);   // montaj ffmpeg-i: 30 dəq (əvvəl 15 dəq — uzun bütöv klip düşürdü)
+// Montaj ffmpeg-i: 15 dəq (2026-12-08: iş 48116186574-də 102,8 s-lik klipin montajı 30 dəq çəkib ETIMEDOUT verdi və bütün video işlərini ~50 dəq saxladı; 136 s-lik klip eyni gün 6 dəqiqəyə hazır oldu — 20 dəq 3 dəfə ehtiyatdır).
+const MONTAJ_TIMEOUT_MS = Math.max(600000, Number(process.env.VIDEO_MONTAJ_TIMEOUT_MS) || 1200000);
 // Bulanıq fon (koordinator / sahib, 2026-12-08: kino işi 48029191723 — 138,9 s bütöv klip montajda 15 dəqiqəlik ffmpeg həddinə (ETIMEDOUT)
 // düşdü). boxblur=30:3 tam 1080×1920 kadrda ən bahalı addım idi (ölçü: 30 s çıxış 17 s). Fon onsuz da bulanıqdır: 1/4 ölçüdə (270×480)
 // boxblur=8:2, sonra geri böyüdülür — görünüş eynidir (fərq YAVG 0,3), vaxt ~4 dəfə az (30 s çıxış 4 s). Söndürmək: VIDEO_FON_TAM=1.
