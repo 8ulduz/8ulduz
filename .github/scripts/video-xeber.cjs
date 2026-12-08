@@ -1185,6 +1185,11 @@ function kesimFaizi(c) {
 // Üzlər xəritənin (m) kadrında tam görünürmü (kəsim, örtük üçün böyütmə). m.kh — hündür tam en kadrının görünən hündürlüyü.
 const uzlerGorunur = (m, uzler) => !Array.isArray(uzler) || uzler.every(u => u.x0 * m.sx - m.ox >= -2 && u.x1 * m.sx - m.ox <= W + 2 && u.y0 * m.sy - m.oy >= -2 && u.y1 * m.sy - m.oy <= (m.kh || H) + 2);
 
+const MONTAJ_TIMEOUT_MS = Math.max(900000, Number(process.env.VIDEO_MONTAJ_TIMEOUT_MS) || 1800000);   // montaj ffmpeg-i: 30 dəq (əvvəl 15 dəq — uzun bütöv klip düşürdü)
+// Bulanıq fon (koordinator / sahib, 2026-12-08: kino işi 48029191723 — 138,9 s bütöv klip montajda 15 dəqiqəlik ffmpeg həddinə (ETIMEDOUT)
+// düşdü). boxblur=30:3 tam 1080×1920 kadrda ən bahalı addım idi (ölçü: 30 s çıxış 17 s). Fon onsuz da bulanıqdır: 1/4 ölçüdə (270×480)
+// boxblur=8:2, sonra geri böyüdülür — görünüş eynidir (fərq YAVG 0,3), vaxt ~4 dəfə az (30 s çıxış 4 s). Söndürmək: VIDEO_FON_TAM=1.
+const FON_BULANIQ = process.env.VIDEO_FON_TAM === "1" ? "boxblur=30:3" : "scale=270:480,boxblur=8:2,scale=1080:1920:flags=bicubic";
 function clipFilter(c, i) {
   const head = `[${i}:v]fps=${FPS},trim=duration=${c.d.toFixed(2)},setpts=PTS-STARTPTS${c.ic ? `,${icCrop(c).slice(0, -1)}` : ""}`;
   const ort = c.ortuk ? `,${c.ortuk}` : "";
@@ -1195,7 +1200,7 @@ function clipFilter(c, i) {
     // Tam en: kadr enində; fonda onun böyüdülmüş, bulanıq, bir az tünd nüsxəsi (kadrın altından blokun zonasına qədər). Hündür kadrın
     // artıq hündürlüyü kəsilir (m.kh): görünən hissə kadrAlt-a qədərdir, kadr yazının altına düşmür.
     const m = tamEnXerite(c), kes = m.kh ? `,crop=${W}:${m.kh}:0:${m.oy}` : "";
-    body = `${head},split=2[f${i}a][f${i}b];[f${i}b]scale=${W}:${H}:force_original_aspect_ratio=increase:flags=bicubic,crop=${W}:${H},boxblur=30:3,eq=brightness=-0.08[f${i}g];`
+    body = `${head},split=2[f${i}a][f${i}b];[f${i}b]scale=${W}:${H}:force_original_aspect_ratio=increase:flags=bicubic,crop=${W}:${H},${FON_BULANIQ},eq=brightness=-0.08[f${i}g];`
       + `[f${i}a]scale=${m.sx}:${m.sy}:flags=bicubic${kes}[f${i}o];[f${i}g][f${i}o]overlay=${-m.ox}:${m.kh ? 0 : -m.oy}${ort}`;
   }
   else if (!fitsWide(c)) body = `${head},scale=${W}:${H}:force_original_aspect_ratio=increase:flags=bicubic,crop=${W}:${H}${ort}`;
@@ -1705,7 +1710,7 @@ async function render(a, out, opt = {}) {
     if (v && mv?.file && klipSesAraligi(tl)) { try { if (probe(mv.file).acodec) klipSes = mv.file; } catch {} }
     if (klipSes) { const ka = klipSesAraligi(tl); log(`video: oxunuşdan sonra klipin öz səsi — ${ka[0].toFixed(1)}–${ka[1].toFixed(1)} s (klip axıradək gedir)`); }
     run("ffmpeg", ffmpegArgs({ tl, assFile: "video.ass", logo: path.join(ROOT, LOGO.file), voiceFile: v?.file, out, clips, p, focus: c => focusOf(c, { cwd: dir }), origAudio, klipSes,
-      ortuk: mv && a.ortuk?.sil?.length ? { file: mv.file, sil: a.ortuk.sil } : null, uz: uzBilgi, dublaj }), { cwd: dir, timeout: 900000 });
+      ortuk: mv && a.ortuk?.sil?.length ? { file: mv.file, sil: a.ortuk.sil } : null, uz: uzBilgi, dublaj }), { cwd: dir, timeout: MONTAJ_TIMEOUT_MS });
     // Örtük: başlıq yerinə oturub (hərəkəti 0,3 s), birinci altyazı hələ yoxdur — səs və altyazı tl.head[1]-də (LEAD_S) başlayır.
     const cover_s = Math.round(Math.min(1.5, Math.max(0.3, tl.head[1] - 0.05)) * 100) / 100;
     const jpg = out.replace(/\.mp4$/i, "") + ".jpg";
@@ -1753,7 +1758,7 @@ function mp4Qutu(buf) {
   return { moov: !!moov, faststart: !!moov && (!mdat || moov.o < mdat.o), elst };
 }
 
-module.exports = { filmSetirleri, FILM_LH, oxuMuddeti, ALTYAZI_OXU_MAX_S, mp4Qutu, diktorluNov, dublajNov, SES_SONME_S, KLIP_SON_PAY_S, DUBLAJ, dublajPlan, dublajAudio, nitqAraligi, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, DIKTORSUZ_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, basliqQisalt, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { FON_BULANIQ, MONTAJ_TIMEOUT_MS, filmSetirleri, FILM_LH, oxuMuddeti, ALTYAZI_OXU_MAX_S, mp4Qutu, diktorluNov, dublajNov, SES_SONME_S, KLIP_SON_PAY_S, DUBLAJ, dublajPlan, dublajAudio, nitqAraligi, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, DIKTORSUZ_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, basliqQisalt, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,

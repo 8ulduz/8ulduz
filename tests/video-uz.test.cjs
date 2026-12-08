@@ -46,7 +46,7 @@ test("üz: faces that do not fit (two people, a wide shot) — no crop, the full
   const fixture = require("./fixtures/video-xeber.json"), p = V.prepare(fixture, { footage: true }), tl = V.timeline(p, null);
   const args = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "L.png", out: "o.mp4", clips: [{ ...genis, dur: 20 }], p, uz: { file: "k.mp4", uzler: iki } });
   const fc = args[args.indexOf("-filter_complex") + 1];
-  assert.match(fc, /split=2\[f0a\]\[f0b\];\[f0b\]scale=1080:1920:force_original_aspect_ratio=increase:flags=bicubic,crop=1080:1920,boxblur=30:3,eq=brightness=-0\.08\[f0g\];\[f0a\]scale=1080:608:flags=bicubic\[f0o\];\[f0g\]\[f0o\]overlay=0:\d+,/);
+  assert.match(fc, /split=2\[f0a\]\[f0b\];\[f0b\]scale=1080:1920:force_original_aspect_ratio=increase:flags=bicubic,crop=1080:1920,scale=270:480,boxblur=8:2,scale=1080:1920:flags=bicubic,eq=brightness=-0\.08\[f0g\];\[f0a\]scale=1080:608:flags=bicubic\[f0o\];\[f0g\]\[f0o\]overlay=0:\d+,/);
   // Kadrın altı blokun yuxarısındadır (blok().lineTop; 2026-12-06-dək fadeTop — sahib: «altda xeyli boş yer qalır»). Əvvəl altyazı 84 ilə (sahib, 2026-12-06: «şriftləri 2 dəfə böyüt») blok ~100 px
   // hündürdür: kadr 496-dan 397-yə qalxdı — rəqəm blokdan hesablanır.
   assert.ok(fc.includes(`[f0g][f0o]overlay=0:${Math.floor(V.blok(p).lineTop / 2) * 2 - 608},`), `kadr blokun dərhal üstündə: ${V.blok(p).lineTop}`);

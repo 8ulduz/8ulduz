@@ -25,7 +25,7 @@ const BLOK = V.blok(V.prepare(require("./fixtures/video-xeber.json"), { footage:
 const KADR_ALT = Math.floor(BLOK.lineTop / 2) * 2;
 // Tam en kadrının (1920×1080 → 1080×608) altı blokun yuxarı sərhədinə dirənir; blokun yeri altyazının ölçüsündən asılıdır (sahib, 2026-12-06:
 // altyazı 42 → 84 — blok ~100 px hündür, kadr 496-dan 397-yə qalxdı), ona görə rəqəm blokdan hesablanır.
-const TAM_EN = new RegExp(String.raw`split=2\[f0a\]\[f0b\];\[f0b\]scale=1080:1920:force_original_aspect_ratio=increase:flags=bicubic,crop=1080:1920,boxblur=30:3,eq=brightness=-0\.08\[f0g\];\[f0a\]scale=1080:608:flags=bicubic\[f0o\];\[f0g\]\[f0o\]overlay=0:${KADR_ALT - 608}(?![0-9])`);
+const TAM_EN = new RegExp(String.raw`split=2\[f0a\]\[f0b\];\[f0b\]scale=1080:1920:force_original_aspect_ratio=increase:flags=bicubic,crop=1080:1920,scale=270:480,boxblur=8:2,scale=1080:1920:flags=bicubic,eq=brightness=-0\.08\[f0g\];\[f0a\]scale=1080:608:flags=bicubic\[f0o\];\[f0g\]\[f0o\]overlay=0:${KADR_ALT - 608}(?![0-9])`);
 const montaj = (clip, uz, sil) => {
   const fixture = require("./fixtures/video-xeber.json"), p = V.prepare(fixture, { footage: true }), tl = V.timeline(p, null);
   let fokus = 0;
@@ -136,7 +136,7 @@ for (const h of HALLAR) {
         if (h.gozle === "tam_en") {
           assert.equal(kes, null, `${w}×${hh} kadr ${k.i}: 9:16 kəsim — ${k.filtr.slice(0, 80)}`);
           assert.match(k.filtr, /^split=2\[f\d+a\]\[f\d+b\]$/, `${w}×${hh} kadr ${k.i}: tam en`);
-          assert.ok(f.includes(`[f${k.i}b]scale=1080:1920:force_original_aspect_ratio=increase:flags=bicubic,crop=1080:1920,boxblur=30:3`), `${w}×${hh} kadr ${k.i}: bulanıq fon`);
+          assert.ok(f.includes(`[f${k.i}b]scale=1080:1920:force_original_aspect_ratio=increase:flags=bicubic,crop=1080:1920,scale=270:480,boxblur=8:2,scale=1080:1920:flags=bicubic`), `${w}×${hh} kadr ${k.i}: bulanıq fon`);
           // Tam en kadrı bizim blokla kəsişmir (koordinator, 2026-12-02; Bahar önizləməsi iş 46864691637 — kadr ortada idi, blok aşağı
           // üçdə birini örtdü): enə sığan kadrın altı blokun yuxarı sərhədinə (blok().fadeTop) dirənir. Hündür kadr (kvadrat, 4:5, 3:4) yazısız
           // keçid zonasına düşür, yazının və xəttin başlanğıcından (blok().lineTop) aşağı düşmür (sahib, 2026-12-06: «bəzi videolar çox kiçik
