@@ -171,22 +171,29 @@ test("dil qapısı: every text path asks it, and a refused text goes back to Gem
   let g = gemini([{ title: a.title, text: yaxsi }]), jurnal = [];
   let r = await VS.dilDovresi(a.title, pis, S, yoxla, { env, fetch: g.f, log: x => jurnal.push(x) });
   assert.deepEqual([r.why, r.text, r.duzeldi], ["", yaxsi, true]);
-  assert.match(g.sorgular[0], /«dere»: türkcə söz \(ola bilsin: dere → dərə\)/, "Gemini-yə konkret sözlər gedir");
-  assert.match(g.sorgular[0], /«Taşkın»: türkcə söz \(ola bilsin: taşkın → daşqın\)/);
-  assert.ok(jurnal.some(x => /^video: dil qapısı — şübhəli: .*«dere» — türkcə söz/.test(x)) && jurnal.includes("video: dil düzəlişi 1 — keçdi") && jurnal.some(x => /^video: dil qapısı — keçdi \(düzəlişlə\), \d+ söz/.test(x)));
-  // 2) Gemini düzəltmir: DIL_CEHD cəhd, sonra video yoxdur.
-  g = gemini([{ title: a.title, text: pis.replace("dere", "dərə") }, { title: a.title, text: pis.replace("dere", "dərə") + " " }]); jurnal = [];
-  r = await VS.dilDovresi(a.title, pis, S, yoxla, { env, fetch: g.f, log: x => jurnal.push(x) });
-  assert.match(r.why, /^dil: «Taşkın»/);
-  assert.equal(g.sorgular.length, VS.DIL_CEHD);
-  assert.ok(jurnal.some(x => /^video: dil qapısı — saxlandı: «Taşkın»/.test(x)));
-  // 3) Gemini cavab vermir: mətn keçmir (bağlı qapı).
+  // Qarşılığı bilinən türk sözləri («dere», «Taşkın») Gemini-dən əvvəl deterministik düzəlir (sahib, 2026-12-08) — Gemini sorğusu yoxdur.
+  assert.equal(g.sorgular.length, 0, "deterministik düzəliş: Gemini-yə getmir");
+  assert.ok(jurnal.some(x => /^video: türkcə söz düzəlişi — «dere» → «dərə»; «Taşkın» → «Daşqın»/.test(x)), jurnal.join("\n"));
+  assert.ok(jurnal.some(x => /^video: dil qapısı — keçdi, \d+ söz/.test(x)), jurnal.join("\n"));
+  // 2) Gemini düzəltmir: DIL_CEHD cəhd, sonra video yoxdur. Qarşılığı bilinən türk sözləri («dere», «Taşkın») artıq Gemini-dən əvvəl
+  // deterministik düzəlir (sahib, 2026-12-08) — burada qarşılığı olmayan «binlerce» sınanır.
+  const pis2 = pis.replace("Taşkın nəticəsində", "Binlerce sakin");
+  g = gemini([{ title: a.title, text: pis2 }, { title: a.title, text: pis2 + " " }]); jurnal = [];
+  r = await VS.dilDovresi(a.title, pis2, S, yoxla, { env, fetch: g.f, log: x => jurnal.push(x) });
+  assert.match(r.why, /^dil: «Binlerce»/);
+  assert.ok(g.sorgular.length >= 1 && g.sorgular.length <= VS.DIL_CEHD, `sorğu ${g.sorgular.length}`);   // deterministik düzəlişdən sonra Gemini mətni dəyişmirsə dövrə dayanır
+  assert.ok(jurnal.some(x => /^video: dil qapısı — saxlandı: «Binlerce»/.test(x)));
+  // 3) Gemini cavab vermir: qarşılığı bilinən türk sözləri deterministik düzəlib, mətn keçir (sahib, 2026-12-08).
   g = gemini([null]);
   r = await VS.dilDovresi(a.title, pis, S, yoxla, { env, fetch: g.f, log: () => {} });
+  assert.deepEqual([r.why, r.text], ["", yaxsi]);
+  // 3b) Qarşılığı olmayan türk sözü («binlerce») və Gemini cavab vermir: mətn keçmir (bağlı qapı).
+  g = gemini([null]);
+  r = await VS.dilDovresi(a.title, pis2, S, yoxla, { env, fetch: g.f, log: () => {} });
   assert.match(r.why, /^dil: /);
   // 4) Düzəliş başqa yoxlamanı pozur (mənbədə olmayan rəqəm): qəbul olunmur.
   g = gemini([{ title: a.title, text: yaxsi.replace("küçələr", "25 küçə") }]);
-  r = await VS.dilDovresi(a.title, pis, S, yoxla, { env, fetch: g.f, log: () => {} });
+  r = await VS.dilDovresi(a.title, pis2, S, yoxla, { env, fetch: g.f, log: () => {} });
   assert.match(r.why, /^dil: /);
   // 5) Keçən mətn: Gemini çağırılmır; yalnız qeydi olan mətn bir dəfə qaytarılır, alınmasa əvvəlki mətn qalır.
   g = gemini([{ title: a.title, text: yaxsi }]);
@@ -329,10 +336,10 @@ test("dil qapısı: the fix round cannot respell a name — «Enzo» stays «Enz
   assert.deepEqual([r.why, r.text, r.duzeldi, g.sorgular.length], ["", m2, false, 1]);
   assert.ok(jurnal.some(x => /^video: dil düzəlişi 1 — rədd edildi: əvvəlki mətndə və mənbədə olmayan yeni ad \(«Nettu»\)$/.test(x)), jurnal.join("\n"));
   // əvvəlki mətn keçmirdisə (sərt sinif) və düzəliş ad uydurursa: ikinci cəhd, yenə uydurursa video yoxdur
-  const m3 = m2.replace("şoses kənarında", "dere kənarında");
-  g = gemini([{ title: b2, text: m3.replace("dere", "dərə").replace("O, hakimlərin", "O və Pedro Nettu hakimlərin") }]); jurnal = [];
+  const m3 = m2.replace("şoses kənarında", "binlerce kənarında");
+  g = gemini([{ title: b2, text: m3.replace("O, hakimlərin", "O və Pedro Nettu hakimlərin") }]); jurnal = [];
   r = await VS.dilDovresi(b2, m3, S2, yoxla(S2), { env, fetch: g.f, log: x => jurnal.push(x) });
-  assert.match(r.why, /^dil: «dere»/);
+  assert.match(r.why, /^dil: «binlerce»/);
   assert.equal(g.sorgular.length, VS.DIL_CEHD);
   assert.equal(r.text, m3);
   // Göstəriş də bunu deyir, amma qapı göstərişə güvənmir.

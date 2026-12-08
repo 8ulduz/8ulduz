@@ -461,6 +461,17 @@ async function dilDovresiIc(title, text, source, yoxla, { env = process.env, fet
   // Başlıq böyük hərflə başlayır (2026-11-29, canlı: «aktyor Şahin Nəsirov küçə həyatı yaşayır» paylaşıldı) — deterministik düzəliş.
   if (basliq && env.VIDEO_DIL_QAPI !== "0" && DY.varmi(dil().kod)) title = DY.boyukBasla(title, { dil: dil().kod });
   ({ title, text } = sayDoldur(title, text, source, { env, log, basliq, tarix, baglam }));
+  // Türkcə sözün bilinən Azərbaycan qarşılığı (dil-yoxla.cjs turkDuzelt, turk.txt «tünel → tunel»): Gemini-dən əvvəl deterministik
+  // dəyişir — «tünelin» → «tunelin». Qarşılığı olmayan türk sözü əvvəlki kimi Gemini düzəlişinə gedir (sahib, 2026-12-08).
+  let turkDuzeldi = false;
+  if (env.VIDEO_DIL_QAPI !== "0") {
+    const td = x => { try { return DY.turkDuzelt(x, { dil: dil().kod }); } catch { return { text: x, duzelis: [] }; } };
+    const tt = td(text); text = tt.text;
+    const tb = basliq ? td(title) : { title, duzelis: [] }; if (basliq) title = tb.text;
+    const dz = [...(basliq ? tb.duzelis : []), ...tt.duzelis];
+    if (dz.length) log(`video: türkcə söz düzəlişi — ${dz.slice(0, 6).map(x => `«${x.evvel}» → «${x.sonra}»`).join("; ")}`);
+    turkDuzeldi = dz.length > 0;
+  }
   let why = yoxla(title, text), n = 0, duzeldi = false;
   if (why && !/^dil: /.test(why)) return { title, text, why, duzeldi };
   let r = dilQapi(title, text, source, env);
@@ -502,6 +513,8 @@ async function dilDovresiIc(title, text, source, yoxla, { env = process.env, fet
       }
     }
     ({ title: b2, text: t2 } = sayDoldur(b2, t2, source, { env, log, basliq, tarix, baglam }));
+    // Gemini düzəlişi türk sözünü geri qaytara bilər: bilinən qarşılıq yenə deterministik yazılır.
+    if (env.VIDEO_DIL_QAPI !== "0") { try { t2 = DY.turkDuzelt(t2, { dil: dil().kod }).text; if (basliq) b2 = DY.turkDuzelt(b2, { dil: dil().kod }).text; } catch {} }
     if (b2 === title && t2 === text) { log(`video: dil düzəlişi ${n} — mətn dəyişmədi`); break; }
     const why2 = yoxla(b2, t2), r2 = dilQapi(b2, t2, source, env);
     if (!why2) {
@@ -515,7 +528,7 @@ async function dilDovresiIc(title, text, source, yoxla, { env = process.env, fet
   }
   if (why) log(`video: dil qapısı — saxlandı: ${why.replace(/^dil: /, "")}`);
   else log(`video: dil qapısı — keçdi${duzeldi ? " (düzəlişlə)" : ""}, ${r.soz} söz${r.subheli.length ? `; qeyd: ${DY.izah(r)}` : ""}`);
-  return { title, text, why, duzeldi };
+  return { title, text, why, duzeldi: duzeldi || turkDuzeldi };
 }
 
 // Mövzu etiketləri (sahib 2026-11-23: «tam professional»; kəşf üçün): «#» atılır, yalnız hərf, rəqəm, «_», 2–30 simvol, ən çox 3,
