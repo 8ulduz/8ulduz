@@ -817,6 +817,18 @@ function qaraDonmus(file, meta, { run = (c, a) => spawnSync(c, a, { encoding: "u
   const r = run("ffmpeg", ["-hide_banner", "-nostats", "-t", T.toFixed(2), "-i", file, "-an", "-vf", "crop=1080:1000:0:0,blackdetect=d=0.5:pic_th=0.92:pix_th=0.08,freezedetect=n=0.002:d=1.5", "-f", "null", "-"]);
   return qaraHokm(String(r?.stderr || ""), T);
 }
+// Mənbə klipinin qara/donmuş kadr ön yoxlaması (sahib, 2026-12-07: «qara kadrı əvvəlcədən yoxla»): seçimdə (sosial-video.cjs ortukluSec),
+// klip endiriləndən sonra, Gemini sorğularından və montajdan əvvəl — qara ekranlı klip son qapıda (qaraDonmus) yox, burada atılır və eyni
+// dövrədə növbəti namizəd sınanır. Eyni hökm (qaraHokm, QARA_PAY), bütün kadr kiçildilmiş (sürət üçün). VIDEO_QARA=0 və ya
+// VIDEO_QARA_ON=0 söndürür. Qaytarır { gecmir } | { izah } | {}.
+function qaraMenbe(file, dur, { run = (c, a) => spawnSync(c, a, { encoding: "utf8", maxBuffer: 64 << 20, timeout: 180000 }), env = process.env } = {}) {
+  if (env.VIDEO_QARA === "0" || env.VIDEO_QARA_ON === "0") return {};
+  const T = Math.round(Math.min(Number(dur) || 0, 180) * 100) / 100;
+  if (!(T > 2)) return {};
+  const r = run("ffmpeg", ["-hide_banner", "-nostats", "-t", T.toFixed(2), "-i", file, "-an", "-vf", "scale=270:-2,blackdetect=d=0.5:pic_th=0.92:pix_th=0.08,freezedetect=n=0.002:d=1.5", "-f", "null", "-"]);
+  if (r?.status !== 0) return {};   // oxunmadısa ön yoxlama hökm vermir — son qapı qalır
+  return qaraHokm(String(r?.stderr || ""), T);
+}
 // ffmpeg-in jurnalı → hökm (test edilir).
 function qaraHokm(log, T) {
   const sum = re => [...log.matchAll(re)].reduce((a, m) => a + (Number(m[1]) || 0), 0);
@@ -953,6 +965,6 @@ async function main() {
 // Son qapının alət xətası təkrarı: 3 sorğu, aralarında 30 s (Gemini 503 adətən dəqiqələrlə çəkir; işin vaxtı ~1 dəq artır).
 const SON_TEKRAR = { cehd: 3, ara: 30000 };
 
-module.exports = { SON_TEKRAR, YENE_VER, cerceveSetri, kesikKadrlar, KESIK_TAPSIRIQ, sehneItir, qutuItir, onKadr, KES, menbeQutu, eyniYazi, yadQruplari, yaziAraligi, duzelt, kesSerhed, vaxtXeritesi, kesFayl, birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
+module.exports = { qaraMenbe, SON_TEKRAR, YENE_VER, cerceveSetri, kesikKadrlar, KESIK_TAPSIRIQ, sehneItir, qutuItir, onKadr, KES, menbeQutu, eyniYazi, yadQruplari, yaziAraligi, duzelt, kesSerhed, vaxtXeritesi, kesFayl, birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
   OCR_PROMPT, YOXLA_OCR, assYazilar, tutusdur, qapiVaxtlari, qatla, sozler, yaxin, qaraDonmus, qaraHokm, QARA_PAY };
 if (require.main === module) main().catch(e => { console.error(`video-ortuk: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });

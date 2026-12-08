@@ -1536,7 +1536,7 @@ async function basliqDuzelt(x, { dir, env = process.env, fetch: f = globalThis.f
 }
 // Kadr izi (video-ortuk.cjs izYaz/izTap; koordinator, 2026-11-30): yad örtüyə görə rədd edilən klipin izi 2 gün qalır — eyni klip başqa
 // mənbədən yenə gələndə tapma və montajdan əvvəlki yoxlama (2 Gemini sorğusu) soruşulmur. Kadr yoxlaması da izə baxır (video-menbe.cjs izRedd).
-async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX.menbeKlip, onFn = VO.onYoxla, xetaFn = VX.menbeKlipXeta, izTap = VO.izTap, izYaz = VO.izYaz, duzeltFn = VO.duzelt, kesFn = VO.kesFayl, kesSerhedFn = VO.kesSerhed } = {}) {
+async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX.menbeKlip, onFn = VO.onYoxla, xetaFn = VX.menbeKlipXeta, izTap = VO.izTap, izYaz = VO.izYaz, duzeltFn = VO.duzelt, kesFn = VO.kesFayl, kesSerhedFn = VO.kesSerhed, qaraFn = VO.qaraMenbe } = {}) {
   const env = args.env || process.env;
   // Nəzarətçi tam dayandırıb və ya fasilə veribsə heç nə seçilmir; hava, Türkiyə və hadisə blokları aşağıda (namizəd atılır).
   const dy = blokCanli(env) ? await (args.blokOxu || VB.oxuTez)(env, { log }) : null;
@@ -1572,6 +1572,9 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     // 3 dəqiqə qaydası (MV.uzunKlip; 2026-12-07, iş 47819943033): seçimin öz yoxlamasından keçən uzun klip montaj qapısında işi qırmızı
     // bitirməsin — burada, tapma və örtük sorğusundan əvvəl atılır, eyni dövrədə növbəti namizəd. Hava videosu klipsizdir.
     if (!redd && olcu && x.tur !== "hava" && !x.xidmet) redd = MV.uzunKlip(olcu.dur);   // xidmət videosu bütöv deyil (VX.prepare tamK)
+    // Qara/donmuş kadr ön yoxlaması (VO.qaraMenbe; sahib, 2026-12-07): qara ekranlı klip son qapıda («Yad örtük» — iş qırmızı) yox, burada,
+    // Gemini-dən əvvəl atılır — eyni dövrədə növbəti namizəd.
+    if (!redd && olcu && x.tur !== "hava" && !x.xidmet) { const q = qaraFn(file, olcu.dur, { env }); if (q?.gecmir) redd = `mənbə klipi: ${q.gecmir}`; else if (q?.izah) log(`video: qara kadr ön yoxlaması — keçdi (${q.izah})`); }
     // Montaj bu klipi işləməyəcək (oxunmur, 240 px-dən kiçik, 4 s-dən qısa — menbeKlip): video real kadrsız qalardı (iş 46302890178,
     // Telegram faylı 204×360 — xəbər kartı ilə Instagram-a getdi). Montajdan əvvəl rədd, eyni dövrədə növbəti namizəd. Xidmət videosu deyil.
     if (!redd && !olcu && !x.xidmet && x.tur !== "hava" && env.VIDEO_REAL !== "0") redd = `mənbə videosu montajda işlənmir — ${xetaFn(file) || "oxunmadı"}; real kadrsız video hazırlanmır`;
