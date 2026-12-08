@@ -92,7 +92,18 @@ jobs:
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           SAHIB_GEMINI_MAX: ${{ vars.SAHIB_GEMINI_MAX }}
           SAHIB_GEMINI_MODEL: ${{ vars.SAHIB_GEMINI_MODEL }}
-        run: node .github/scripts/izle.cjs .
+          GH_REPO: ${{ github.repository }}
+        # Boşluqsuz zəncir (2026-12-08, sahib: «Göndərdim cavab vermədi»): bir iş bitəndən sonra növbətini yalnız nəzarətçi (5 dəqiqədən bir) başladırdı —
+        # aradakı 3–5 dəqiqədə gələn mesaja heç kim baxmırdı. İndi bot 46-cı dəqiqədə (IZLE_RUN_MS 50 dəq) növbətini özü dispatch edir: concurrency
+        # (izle) onu növbəyə qoyur, bu iş bitən kimi başlayır. Bot erkən düşsə dispatch də ləğv olunur (nəzarətçi başladır).
+        run: |
+          set +e
+          ( sleep "${IZLE_NOVBETI_S:-2760}" && gh workflow run izle.yml --ref main ) >/dev/null 2>&1 &
+          novbeti=$!
+          node .github/scripts/izle.cjs .
+          kod=$?
+          pkill -P "$novbeti" 2>/dev/null; kill "$novbeti" 2>/dev/null
+          exit "$kod"
       - name: Siyahını saxla
         if: ${{ always() && hashFiles('.izle/state.json') != '' }}
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
