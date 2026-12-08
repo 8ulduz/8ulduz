@@ -13,7 +13,7 @@ const app = loadApp(root);
 
 const NOW = Date.parse("2026-12-06T10:00:00Z");
 const SAHIB = "111";
-const ENV = { SAHIB_TELEGRAM: SAHIB, GH_TOKEN: "gh-test", GITHUB_REPOSITORY: "8ulduz/8ulduz", GEMINI_API_KEY: "g-test", SAHIB_TARIXCE: "0" };
+const ENV = { SAHIB_TELEGRAM: SAHIB, GH_TOKEN: "gh-test", GITHUB_REPOSITORY: "8ulduz/8ulduz", GEMINI_API_KEY: "g-test", SAHIB_TARIXCE: "0", SAHIB_X_YAT_MS: "0" };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "sahib-bot-"));
 // Video işinin növbə qeydləri: repodakı siyahının hamısı paylaşılıb — botun elementi 1-ci olur.
 const SV = path.join(tmp, "state.json");
@@ -380,4 +380,68 @@ test("sahib-bot: a screenshot Gemini calls «diger» but with a readable handle 
   assert.match(out[0].text, /^❌ Ekran şəklindən videonun mənbəyini tapa bilmədim \(Bir çiçək şəkli\)\. Linkini göndərin/);
   assert.ok(!/koordinator/.test(out.map(o => o.text).join()));
   assert.equal(d.filter(x => x.tur === "issue").length, 0, "issue açılmır");
+});
+
+// 2026-12-08: sahibin iki X ekran şəkli («Chiny chyba…», «Hayran hayran izledim…») Videolentdə yox idi, bot X-ə baxmadan «Linkini göndərin» dedi.
+const xPost = (id, text, o = {}) => ({ id, text, created_timestamp: Math.floor(NOW / 1000) - 5 * 86400, author: { screen_name: o.a || "tomek525", name: o.n || "Tomek Niewęgłowski" }, views: 1000,
+  media: o.video === false ? {} : { videos: [{ duration: 136, formats: [{ container: "mp4", bitrate: 832000, url: MP4 }] }] }, ...(o.quote ? { quote: o.quote } : {}) });
+const xSehife = (posts, bottom) => ({ code: 200, results: posts, cursor: { top: "t", bottom } });
+const xEkran = o => [/api\.telegram\.org\/file\//, () => res({})], gemEk = o => [/generativelanguage/, () => res({ candidates: [{ content: { parts: [{ text: JSON.stringify(o) }] } }] })];
+const tgFoto = async m => (m.method === "getFile" ? { ok: true, result: { file_path: "photos/f.jpg" } } : null);
+const foto = { photo: [{ file_id: "x", width: 1, height: 1 }] };
+
+test("sahib-bot: metnYaxin matches OCR text of the two failing screenshots despite emoji, ellipsis and diacritics; unrelated text does not match", () => {
+  assert.ok(SB.metnYaxin("Chiny chyba trochę przesadzają... 😜", "Chiny chyba trochę przesadzają… 😜 https://t.co/jq7xPfF1Ik") >= 0.95);
+  assert.ok(SB.metnYaxin("Chiny chyba troche przesadzaja", "Chiny chyba trochę przesadzają… 😜") >= 0.95, "diakritiksiz OCR");
+  assert.ok(SB.metnYaxin("Hayran hayran izledim...", "Hayran hayran izledim… https://t.co/D0ZljxBWJq") >= 0.95);
+  assert.ok(SB.metnYaxin("Hayran hayran izledim", "Nie ma to jak dobry grill z muzyką… 😜") < 0.5);
+  assert.ok(SB.metnYaxin("Chiny chyba trochę przesadzają", "Stacja metra, Shenzen, Chiny podobno gdy Amerykanie to zobaczyli") < 0.75);
+});
+
+test("sahib-bot: a screenshot of an X post not in Videolent is found by walking the author's X timeline (pages, transient 404, ellipsis/emoji/diacritics) and queued", async () => {
+  const hedef = "2128386777404858812", nv = saxtaNovbe(), d = [];
+  let sehife1 = 0;
+  const s = saxta([
+    [/api\.telegram\.org\/file\//, () => res({})],
+    gemEk({ ekran: "x", hesab: "Tomek Niewęgłowski", istifadeci: "tomek525", metn: "Chiny chyba trochę przesadzają... 😜", baxis: "" }),
+    [/reels\.json/, () => res({ items: [DIGER, F1] })],
+    [/api\.fxtwitter\.com\/2\/profile\/tomek525\/statuses\?count=100&cursor=C2/, () => res(xSehife([xPost("2128400000000000001", "Başqa mətn burada yazılıb"), xPost(hedef, "Chiny chyba trochę przesadzają… 😜 https://t.co/jq7xPfF1Ik")], "C3"))],
+    [/api\.fxtwitter\.com\/2\/profile\/tomek525\/statuses\?count=100&cursor=C1/, () => res(xSehife([xPost("2130000000000000001", "Nie ma to jak dobry grill z muzyką… 😜")], "C2"))],
+    [/api\.fxtwitter\.com\/2\/profile\/tomek525\/statuses/, () => (sehife1++ === 0 ? res({ code: 404, results: [] }, 404) : res(xSehife([xPost("2130345600000688215", "Pieski nie tylko oglądają TV")], "C1")))],
+    [/api\.fxtwitter\.com\/tomek525\/status\/2128386777404858812/, () => res(tweet({ author: { screen_name: "tomek525", name: "Tomek Niewęgłowski" }, text: "Chiny chyba trochę przesadzają… 😜 https://t.co/jq7xPfF1Ik", created_timestamp: NOW / 1000 - 5 * 86400, views: 2602215 }))],
+  ]);
+  const out = await SB.isle(msg(SAHIB, undefined, foto), ctxOf({ fetch: s.f, tg: tgFoto, novbe: nv, dispatch: d }));
+  assert.match(out[0].text, /^✅ Növbəyə düşdü/, out[0].text);
+  assert.match(out[0].text, /Ekran şəklindən tapıldı: X-də @tomek525 hesabının lenti/);
+  assert.equal(nv.data.items[0].id, hedef); assert.equal(nv.data.items[0].a, "tomek525");
+  assert.equal(sehife1, 2, "keçici 404 təkrar sınandı");
+  assert.equal(s.calls.filter(c => /cursor=C3/.test(c.url)).length, 0, "mətn tapılandan sonra qalan səhifələr oxunmur");
+});
+
+test("sahib-bot: a quote-style post whose video is the post's media (@birazmedellin «Hayran hayran izledim…», 5 days old) is found, and a video inside a quoted post is credited to the quoted author", async () => {
+  const id = "2128377421598425255", nv = saxtaNovbe();
+  const s = saxta([
+    [/api\.telegram\.org\/file\//, () => res({})],
+    gemEk({ ekran: "x", hesab: "aylin", istifadeci: "birazmedellin", metn: "Hayran hayran izledim...", baxis: "" }),
+    [/reels\.json/, () => res({ items: [DIGER, F1] })],
+    [/api\.fxtwitter\.com\/2\/profile\/birazmedellin\/statuses/, () => res(xSehife([xPost("2130313229700038960", "Alevilere özel %50 indirimli Zülfikar dövmesi", { a: "birazmedellin", video: false }), xPost(id, "Hayran hayran izledim… https://t.co/D0ZljxBWJq", { a: "birazmedellin", n: "aylin" })], "Z"))],
+    [/api\.fxtwitter\.com\/birazmedellin\/status\/2128377421598425255/, () => res(tweet({ author: { screen_name: "birazmedellin", name: "aylin" }, text: "Hayran hayran izledim… https://t.co/D0ZljxBWJq", created_timestamp: NOW / 1000 - 5 * 86400 }))],
+  ]);
+  const out = await SB.isle(msg(SAHIB, undefined, foto), ctxOf({ fetch: s.f, tg: tgFoto, novbe: nv }));
+  assert.match(out[0].text, /^✅ Növbəyə düşdü/, out[0].text);
+  assert.equal(nv.data.items[0].id, id);
+  const q = SB.xAdayi(xPost("1", "Hayran hayran izledim…", { a: "birazmedellin", video: false, quote: xPost("2128055286782964105", "Orijinal video mətni", { a: "ERKANYILDIZ", n: "ERKAN YILDIZ" }) }), "Hayran hayran izledim");
+  assert.equal(q.a, "ERKANYILDIZ"); assert.equal(q.id, "2128055286782964105"); assert.equal(q.sitat, true);
+});
+
+test("sahib-bot: when X cannot be read the «not found» reply says what was tried, then asks for the link as the last resort", async () => {
+  const s = saxta([[/api\.telegram\.org\/file\//, () => res({})], gemEk({ ekran: "x", hesab: "Tomek", istifadeci: "tomek525", metn: "Chiny chyba trochę przesadzają... 😜" }), [/reels\.json/, () => res({ items: [DIGER] })],
+    [/api\.fxtwitter\.com\/2\/profile\/tomek525/, () => res({ code: 500, results: [] }, 500)]]);
+  let out = await SB.isle(msg(SAHIB, undefined, foto), ctxOf({ fetch: s.f, tg: tgFoto }));
+  assert.match(out[0].text, /^❌ Tapılmadı .*Baxdığım yerlər: Videolent siyahıları.*X: @tomek525 lenti oxunmadı \(FxTwitter hesab lentini vermədi \(500\)\).*Linkini göndərin/s, out[0].text);
+  assert.equal(s.calls.filter(c => /profile\/tomek525/.test(c.url)).length, 3, "3 cəhd");
+  const s2 = saxta([[/api\.telegram\.org\/file\//, () => res({})], gemEk({ ekran: "x", hesab: "Tomek", istifadeci: "tomek525", metn: "Bu mətn heç yerdə yoxdur, tamam başqa" }), [/reels\.json/, () => res({ items: [DIGER] })],
+    [/api\.fxtwitter\.com\/2\/profile\/tomek525/, () => res({ code: 200, results: [xPost("2130345600000688215", "Pieski nie tylko oglądają TV")], cursor: { bottom: null } })]]);
+  out = await SB.isle(msg(SAHIB, undefined, foto), ctxOf({ fetch: s2.f, tg: tgFoto }));
+  assert.match(out[0].text, /X: @tomek525 hesabının son 1 paylaşımı .* oxundu, mətnə uyğun videolu paylaşım yoxdur/s, out[0].text);
 });
