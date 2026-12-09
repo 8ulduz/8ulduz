@@ -95,7 +95,9 @@ on:
       - .github/scripts/video-tekrar.cjs
       - .github/scripts/video-dogrula.cjs
       - .github/scripts/video-faza.cjs
+      - .github/scripts/video-ai.cjs
       - .github/video-silinib.json
+      - .github/video-ai-hesab.json
       - .github/scripts/video-sonra.cjs
       - .github/workflows/sosial-video.yml
       - .github/ses-server/az_text.py
@@ -185,7 +187,9 @@ jobs:
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-dogrula.cjs
             .github/scripts/video-faza.cjs
+            .github/scripts/video-ai.cjs
             .github/video-silinib.json
+            .github/video-ai-hesab.json
             .github/scripts/video-sonra.cjs
             .github/scripts/video-ssenari.cjs
             .github/scripts/reqem.cjs
