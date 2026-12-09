@@ -372,7 +372,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   if (pause > sec && !list[0].m.sinaq) { ctx.log(`tiktok: TikTok həddinə görə fasilə, ${Math.ceil((pause - sec) / 60)} dəq qalıb`); await sonra("fasilə", Math.ceil((pause - sec) / 60)); return res; }
   const day = live(state, sec), lastAgo = Math.round((sec - (state.last || 0)) / 60), v = list[0];
   if (day.length >= opt.maxDay) { ctx.log(`tiktok: 24 saatda ${day.length} video getdi (hədd ${opt.maxDay}) — növbəti sonra`); await sonra("gündəlik hədd", 60); return res; }
-  if (!v.m.sinaq && (!opt.el || opt.sonra) && lastAgo < opt.minGapMin) { ctx.log(`tiktok: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); await sonra("ara", opt.minGapMin - lastAgo); return res; }
+  if (!v.m.sinaq && !v.m.tecili && (!opt.el || opt.sonra) && lastAgo < opt.minGapMin) { ctx.log(`tiktok: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); await sonra("ara", opt.minGapMin - lastAgo); return res; }
   const scope = String(auth.scope), canPublish = scope.includes("video.publish"), canUpload = scope.includes("video.upload");
   if (opt.mode === "direct" && !canPublish) { ctx.log("tiktok: tokendə video.publish icazəsi yoxdur — yenidən qoşulun (docs/tiktok.md)"); res.failed.push([v.id, "scope"]); return res; }
   if (opt.mode === "inbox" && !canUpload) { ctx.log("tiktok: tokendə video.upload icazəsi yoxdur — yenidən qoşulun (docs/tiktok.md)"); res.failed.push([v.id, "scope"]); return res; }

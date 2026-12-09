@@ -1326,7 +1326,7 @@ function klipSesAraligi(tl) {
   const ku = Number(tl?.voiceCut?.keepUntil), ks = Number(tl?.klipSon);
   return Number.isFinite(ku) && Number.isFinite(ks) && ks - ku >= 1.5 ? [Math.round(ku * 100) / 100, Math.round(ks * 100) / 100] : null;
 }
-function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = null, p = null, origAudio = "", ortuk = null, uz = null, klipSes = "", dublaj = null }) {
+function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = null, p = null, origAudio = "", ortuk = null, uz = null, klipSes = "", dublaj = null, tecili = false }) {
   const D = tl.duration.toFixed(2);
   // Yad örtük (video-ortuk.cjs, sahib 2026-11-29): mənbə klipində kəsmə yeri örtükdən yayınır, qalan loqo/su nişanı delogo ilə silinir,
   // bizim blokun altına düşən zolaq qeyri-şəffaf fonla örtülür.
@@ -1403,7 +1403,8 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
   // Kodlama sürəti (koordinator, 2026-11-30: real kadrlı video «1 dəqiqəyə»; video-material sessiyasının ölçüsü, iş 46493010771 — 3 canlı
   // video, 31–33 s, 4 vCPU): medium 26–37 s, SSIM 0,9947–0,9970; veryfast 12–16 s, SSIM 0,9922–0,9952, fayl bir az kiçik (10,1–17,4 MB).
   // ultrafast/superfast faylı 1,5–3 dəfə böyüdür (yükləmə uzanır). VIDEO_PRESET başqa preset seçir (məs. medium — əvvəlki).
-  const preset = /^(ultrafast|superfast|veryfast|faster|fast|medium|slow)$/.test(process.env.VIDEO_PRESET || "") ? process.env.VIDEO_PRESET : PRESET;
+  // Təcili xəbər (video-tecili.cjs): superfast — kodlama ~1,5 dəfə tez, fayl bir az böyük (qısa klipdə yükləməyə təsiri azdır).
+  const preset = /^(ultrafast|superfast|veryfast|faster|fast|medium|slow)$/.test(process.env.VIDEO_PRESET || "") ? process.env.VIDEO_PRESET : tecili && process.env.TECILI_PRESET !== "0" ? (process.env.TECILI_PRESET || "superfast") : PRESET;
   args.push("-filter_complex", `${video};${audio}`, "-map", "[v]", "-map", "[a]", "-t", D,
     "-c:v", "libx264", "-preset", preset, "-profile:v", "high", "-level:v", "4.1", "-crf", "21", "-maxrate", maxrateOf(D), "-bufsize", maxrateOf(D, 2),
     "-r", String(FPS), "-g", String(2 * FPS), "-keyint_min", String(2 * FPS), "-sc_threshold", "0", "-pix_fmt", "yuv420p",
@@ -1470,6 +1471,8 @@ function storyFields(a) {
     // Qaynar hadisə (sosial-video.cjs qaynarlar): YouTube növbəsində birinci pillə, TikTok düsturunda istisna (2026-11-30: əvvəl
     // video.json-a düşmürdü, yükləyicilər onu görmürdü).
     ...(a.qaynar ? { qaynar: 1 } : {}),
+    // Təcili xəbər (video-tecili.cjs): YouTube növbəsində birinci pillə, TikTok arası gözlənmir.
+    ...(a.tecili ? { tecili: 1 } : {}),
     // Sahibin elementi (növbə: sahib — elementin id-si; hesab siyahısında sahib: true). YouTube 60 s-dən uzun videonu yalnız buna buraxır
     // (Content ID). Bütöv klip (tam) sahib deyil — ayrıca işarədir (meta.tam). 2026-12-06-dək burada tamKlip(a) idi: canlı X-in danışıqlı
     // klipi (video-dunya yid → tam: true) sahib sayılır, 61–120 s-lik yad klip YouTube-a gedirdi (koordinator: sahibin qaydasının pozuntusu;
@@ -1768,7 +1771,7 @@ async function render(a, out, opt = {}) {
     if (v && mv?.file && klipSesAraligi(tl)) { try { if (probe(mv.file).acodec) klipSes = mv.file; } catch {} }
     if (klipSes) { const ka = klipSesAraligi(tl); log(`video: oxunuşdan sonra klipin öz səsi — ${ka[0].toFixed(1)}–${ka[1].toFixed(1)} s (klip axıradək gedir)`); }
     run("ffmpeg", ffmpegArgs({ tl, assFile: "video.ass", logo: path.join(ROOT, LOGO.file), voiceFile: v?.file, out, clips, p, focus: c => focusOf(c, { cwd: dir }), origAudio, klipSes,
-      ortuk: mv && a.ortuk?.sil?.length ? { file: mv.file, sil: a.ortuk.sil } : null, uz: uzBilgi, dublaj }), { cwd: dir, timeout: MONTAJ_TIMEOUT_MS });
+      ortuk: mv && a.ortuk?.sil?.length ? { file: mv.file, sil: a.ortuk.sil } : null, uz: uzBilgi, dublaj, tecili: Boolean(a.tecili) }), { cwd: dir, timeout: MONTAJ_TIMEOUT_MS });
     // Örtük: başlıq yerinə oturub (hərəkəti 0,3 s), birinci altyazı hələ yoxdur — səs və altyazı tl.head[1]-də (LEAD_S) başlayır.
     const cover_s = Math.round(Math.min(1.5, Math.max(0.3, tl.head[1] - 0.05)) * 100) / 100;
     const jpg = out.replace(/\.mp4$/i, "") + ".jpg";

@@ -289,7 +289,7 @@ function fbNovbe(state, now, x, env = process.env) {
   // Sahibin seçimi (x.sahib — növbə, x.tam — növbə və əl ilə X; sahib, 2026-12-01: «Növbə ilə bütün hesablarda paylaşılar») da aranı
   // gözləmir — 24 saatlıq hədd qalır (01.12, çiyələk: Instagram-a getdi, Facebook «zəif növ — ara 40 dəq» ilə ötürüldü).
   // Kino (koordinator, 2026-12-06: Facebook sırası sahib → Azərbaycan hadisəsi → kino → qalanı): güclü növün arası ilə, hesab ehtiyatı yoxdur.
-  const ara = x?.elIle || x?.sahib || x?.tam ? 0 : fbGuclu(x) || x?.tur === "kino" ? num(env.FB_ARA_MIN, 25) : num(env.FB_ZEIF_ARA_MIN, 40), son = ts.length ? Math.round((sec - Math.max(...ts)) / 60) : Infinity;
+  const ara = x?.elIle || x?.sahib || x?.tam || x?.tecili ? 0 : fbGuclu(x) || x?.tur === "kino" ? num(env.FB_ARA_MIN, 25) : num(env.FB_ZEIF_ARA_MIN, 40), son = ts.length ? Math.round((sec - Math.max(...ts)) / 60) : Infinity;
   return son < ara ? `Facebook: son Reels ${son} dəq əvvəl, ${fbGuclu(x) ? "" : "zəif növ — "}ara ${ara} dəq (24 saatda 30 Reels həddi, saatda ~2)` : "";
 }
 
@@ -715,6 +715,7 @@ function eyniHadise(x, y) {
 }
 // Hadisə təkrarı (koordinator, 2026-12-02) və platformanın öz siyahısı: video-tekrar.cjs (YouTube və TikTok da işlədir).
 const VTK = require("./video-tekrar.cjs");
+const VTC = require("./video-tecili.cjs");
 const { HADISE_H, HADISE_YENI_H, hadiseIzi, hadiseTekrar } = VTK;
 // Video yalnız videolarla müqayisə olunur: şəkilli postdan sonra eyni hadisənin videosu bir dəfə gedə bilər (koordinator, 2026-12-03).
 const platformaTekrar = (x, postlar, now, env = process.env) => VTK.platformaTekrar(x, postlar, now, env, { cagiris: P().ig_cagiris || "", sekilsiz: true });
@@ -980,6 +981,33 @@ async function kinoSec({ now, state, env, fetch: f, policy, tur, dir, log, post,
   return out;
 }
 
+// Təcili namizəd (video-tecili.cjs): əvvəl öz görüntülü sayt xəbəri (yalnız təcili xəbərlər, mənbə həddi 1), sonra yerli kanalın
+// paylaşımı (yalnız təcili paylaşımlar, kanalın öz arası gözlənmir). Tapılan namizədin xeber.json-una «tecili» (səbəb) yazılır —
+// Türkiyə payı, Facebook arası, YouTube/TikTok ritmi onu gözləmir, montaj superfast ilədir. → x və ya null.
+async function teciliSec({ articles, env, now, state, f, policy, cats, dir, log, arxiv, opt, post, menbe, kadr, sekil, kanal = VK.hazirla, tur = "", evez = null }) {
+  const to = VTC.options(env);
+  if (!to.on) return null;
+  const gw = due(state, now, { ...opt, gapMin: 0 });
+  if (gw) return null;   // gecə, 24 saatlıq hədd
+  const env2 = { ...env, AZ_YAS_DEQ: String(to.yas) };
+  const isare = (x, sebeb) => {
+    x.tecili = sebeb;
+    try { const xf = path.join(dir, "xeber.json"), j = JSON.parse(fs.readFileSync(xf, "utf8")); fs.writeFileSync(xf, JSON.stringify({ ...j, tecili: sebeb }, null, 1)); } catch {}
+    log(`video: TƏCİLİ — ${sebeb}; fasilə, düstur, Türkiyə payı və növbə gözlənmir, qapılar qalır — ${S.clean(x.title)}`);
+    return x;
+  };
+  const sebebler = new Map();
+  for (const a of articles || []) { const r = VTC.meqale(a, now, to); if (r) sebebler.set(a.id, r); }
+  if (sebebler.size && env.MENBE_VIDEO !== "0") {
+    log(`video: təcili xəbər namizədi — ${sebebler.size}: ${[...sebebler].slice(0, 3).map(([id, r]) => `${S.clean((articles.find(a => a.id === id) || {}).title).slice(0, 60)} (${r})`).join("; ")}`);
+    const r = await xeberSec({ articles: articles.filter(a => sebebler.has(a.id)), env: env2, now, state, f, policy, cats, dir, log, arxiv, only: "", opt: { ...opt, minSources: 1, gapMin: 0 }, post, menbe, kadr, sekil, memo: new Map() }, true);
+    if (r.x) return isare(r.x, sebebler.get(r.x.id) || [...sebebler.values()][0]);
+  }
+  let ks = "";
+  const x = await kanalSec({ now, state, env: env2, fetch: f, policy, articles, tur: "kanal", dir, log, post, evez,
+    hazirla: o => kanal({ ...o, suz: c => { const r = VTC.kanal(c, now, to); if (r) ks = r; return Boolean(r); } }) });
+  return x ? isare(x, ks || "təzə kanal paylaşımı") : null;
+}
 async function kanalSec({ now, state, env, fetch: f, policy, articles, tur, dir, log, post, hazirla = VK.hazirla, yalniz = "", evez = null, sahib = null }) {   // sahib: sahibin bot növbəsinin kanal elementi (sahibSec)
   let x = null;
   try { x = await hazirla({ now, state, env, fetch: f, policy, articles, zorla: tur === "kanal", dir, log, ...(yalniz ? { yalniz } : {}), ...(evez ? { evez } : {}) }); }
@@ -1571,7 +1599,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     const x = await sec(args);
     const file = x?.menbeVideo?.file ? path.join(args.dir, x.menbeVideo.file) : "";
     // Türkiyə payı (turkiyeRedd): pay dolubsa namizəd atılır (klip yoxlanmır); keçirsə xeber.json-a «turkiye» yazılır (pn.tr, sn.tr).
-    const trk = x ? turkiyeRedd(x, args.state, args.now, env) : null;
+    const trk = x && !x.tecili ? turkiyeRedd(x, args.state, args.now, env) : null;   // təcili xəbər Türkiyə payını gözləmir
     if (trk?.tr && !trk.redd) {
       try { const xf = path.join(args.dir, "xeber.json"), j = JSON.parse(fs.readFileSync(xf, "utf8")); fs.writeFileSync(xf, JSON.stringify({ ...j, turkiye: trk.sebeb }, null, 1)); } catch {}
       log(`video: Türkiyə haqqında (${trk.sebeb}) — bu gün ${turkiyeSay(args.state, args.now) + 1}-ci`);
@@ -1870,6 +1898,12 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
       log(`video: ${why}`);
       if (tur === "hava") return null;
     }
+  }
+  // Təcili xəbər (video-tecili.cjs; sahib, 2026-12-09: «ilk çıxandan 1-5 dəqiqədə»): sahibin növbəsindən, qaynar hadisədən, fasilədən və
+  // düsturdan əvvəl. Gecə və 24 saatlıq hədd qalır (due, fasiləsiz); qapılar ortukluSec-də və montajda dəyişmir.
+  if (!only && post && ["", "avtomatik"].includes(tur)) {
+    const tx = await teciliSec({ articles, env, now, state, f, policy, cats, dir, log, arxiv, opt, post, menbe, kadr, sekil, kanal, tur, evez });
+    if (tx) return tx;
   }
   // Sahibin növbəsi ilk növbədə (sahib, 2026-12-08: «bir video nə qədər çəkir?»): sahibi özü göndərdiyi link növbədədirsə qaynar hadisə,
   // Azərbaycan namizədləri və digər namizəd axtarışı yoxlanmadan birbaşa o sınanır — avtomatik videonun yerini tutur. Saatın 3–4 yeri (dustur),
@@ -2381,6 +2415,8 @@ function vaxtLazim(state, now, env = process.env, log = () => {}, articles = [])
   if (!hava || !why) return true;
   const qo = qaynarOptions(env), opt = options(env);
   if (articles.length && qaynarlar(articles, now, state, opt, qo).length && !qaynarDue(state, now, opt, qo)) { log("video: qaynar hadisə var — fasilə gözlənmir"); return true; }
+  // Təcili xəbər (TECILI=1): isti iş fasilədə də qalır (gecə və 24 saatlıq hədd qalır) — təcili namizəd fasiləni gözləmir.
+  if (VTC.options(env).on && istiOptions(env).on && !due(state, now, { ...opt, gapMin: 0 })) { log(`video: ${why} — təcili xəbər üçün isti iş davam edir (TECILI=1)`); return true; }
   const g = istiOptions(env).on ? gozle(state, now, env) : null;
   if (g != null) { log(`video: ${why} — isti iş: hazırlanır, ${g} s sonra yoxlamağa başlayır`); return true; }
   log(`video: ${why} — ffmpeg qurulmur`);
@@ -2660,7 +2696,7 @@ async function main() {
   process.exitCode = 2;
 }
 
-module.exports = { sahibIsBitdi, sahibBitmisIsare, kinoSec, basliqDuzelt, igKodla, igKodlaArgs, IG_720_BPS, vezSifirla, fbSinif, tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
+module.exports = { teciliSec, sahibIsBitdi, sahibBitmisIsare, kinoSec, basliqDuzelt, igKodla, igKodlaArgs, IG_720_BPS, vezSifirla, fbSinif, tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
   yasSetri, turkiyeOptions, turkiyeSay, turkiyeSira, turkiyeRedd, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, sonVideo, secimNeticesi, SN_DEQ };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });

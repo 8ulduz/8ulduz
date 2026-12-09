@@ -562,7 +562,7 @@ function xeberTap(articles, c, now = Date.now()) {
 
 // Seçim + şərh + fayl → xeber.json-un girişi (sosial-video.cjs kanalSec yazır) və ya null. Gemini olmayanda heç nə «yanmır» (növbəti dövrə).
 // yalniz: əl ilə seçilən paylaşımın ünvanı və ya nömrəsi (elIle) — yalnız o, cədvəl blokları olmadan, bütün qapılarla.
-async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = globalThis.fetch, policy, dir, log = console.log, articles = [], zorla = false, file = FAYL, deps = {}, yalniz = "", evez = { n: 0, max: EVEZ_MAX } }) {
+async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = globalThis.fetch, policy, dir, log = console.log, articles = [], zorla = false, file = FAYL, deps = {}, yalniz = "", evez = { n: 0, max: EVEZ_MAX }, suz = null }) {   // suz: namizəd süzgəci (təcili xəbər, video-tecili.cjs kanal)
   if (typeof policy !== "function") throw new Error("kanal videosu: saytın qaydası (policyViolation) verilməyib");
   const y = yalniz ? elIle(yalniz) : null;
   if (yalniz && !y) { log("kanal videosu: əl ilə — verilən dəyər paylaşım ünvanı və ya nömrəsi deyil (t.me/<kanal>/<nömrə>, instagram.com/reel/<kod> və ya 16 simvol)"); return null; }
@@ -576,6 +576,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   const t = Math.floor(now / 1000);
   for (const p of plat) {
     const pool = el ? [el] : await namizedler(p, { list, state, now, o, env, fetch: f, policy, log, deps, articles });
+    if (typeof suz === "function" && !el) { const n0 = pool.length; pool.splice(0, pool.length, ...pool.filter(c => suz(c))); if (n0 && !pool.length) continue; }
     if (!pool.length) { log(`kanal videosu: ${AD[p]} — təzə, faylı açıq, mətni yetən video yoxdur`); continue; }
     fs.mkdirSync(dir, { recursive: true });
     for (const c of pool.slice(0, CEHD)) {

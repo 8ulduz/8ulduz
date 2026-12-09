@@ -83,6 +83,7 @@ on:
       - tests/fixtures/ortuk-aktyor/**
       - tests/fixtures/ortuk-proyektor/**
       - .github/scripts/sosial-video.cjs
+      - .github/scripts/video-tecili.cjs
       - .github/scripts/video-qoruyucu.cjs
       - .github/scripts/video-blok.cjs
       - .github/scripts/az-movzu.cjs
@@ -162,6 +163,7 @@ jobs:
             .github/scripts/social.cjs
             .github/scripts/topics.cjs
             .github/scripts/sosial-video.cjs
+            .github/scripts/video-tecili.cjs
             .github/scripts/video-blok.cjs
             .github/scripts/az-movzu.cjs
             .github/scripts/paylasim-nezaret.cjs
@@ -305,6 +307,12 @@ jobs:
           VIDEO_ISTI: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.paylas && (inputs.tur == '' || inputs.tur == 'avtomatik') && inputs.xeber == '')) && (vars.VIDEO_ISTI || '1') != '0' && '1' || '0' }}
           VIDEO_ISTI_S: ${{ vars.VIDEO_ISTI_S }}
           VIDEO_ISTI_ADDIM_S: ${{ vars.VIDEO_ISTI_ADDIM_S }}
+          # Təcili xəbər (video-tecili.cjs; sahib, 2026-12-09: «ilk çıxandan 1-5 dəqiqədə»): TECILI=1 — isti iş fasilədə də qalır, mənbədə
+          # TECILI_YAS_DEQ (15) dəqiqədən təzə təcili xəbər fasiləni, düsturu, Türkiyə payını gözləmir; qapılar qalır.
+          TECILI: ${{ vars.TECILI }}
+          TECILI_YAS_DEQ: ${{ vars.TECILI_YAS_DEQ }}
+          TECILI_MENBE: ${{ vars.TECILI_MENBE }}
+          TECILI_BAXIS_DEQ: ${{ vars.TECILI_BAXIS_DEQ }}
           VIDEO_XEBER: ${{ inputs.xeber }}
           VIDEO_TUR: ${{ inputs.tur }}
           HAVA_VAXT: ${{ vars.HAVA_VAXT }}
@@ -476,6 +484,12 @@ jobs:
           VIDEO_ISTI: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.paylas && (inputs.tur == '' || inputs.tur == 'avtomatik') && inputs.xeber == '')) && (vars.VIDEO_ISTI || '1') != '0' && '1' || '0' }}
           VIDEO_ISTI_S: ${{ vars.VIDEO_ISTI_S }}
           VIDEO_ISTI_ADDIM_S: ${{ vars.VIDEO_ISTI_ADDIM_S }}
+          # Təcili xəbər (video-tecili.cjs; sahib, 2026-12-09: «ilk çıxandan 1-5 dəqiqədə»): TECILI=1 — isti iş fasilədə də qalır, mənbədə
+          # TECILI_YAS_DEQ (15) dəqiqədən təzə təcili xəbər fasiləni, düsturu, Türkiyə payını gözləmir; qapılar qalır.
+          TECILI: ${{ vars.TECILI }}
+          TECILI_YAS_DEQ: ${{ vars.TECILI_YAS_DEQ }}
+          TECILI_MENBE: ${{ vars.TECILI_MENBE }}
+          TECILI_BAXIS_DEQ: ${{ vars.TECILI_BAXIS_DEQ }}
           VIDEO_XEBER: ${{ inputs.xeber }}
           # Hava videosu: növ (əl ilə), saat və söndürmə (Variables). Open-Meteo açarı istəyə bağlıdır (ödənişli plan; pulsuz API açarsızdır).
           VIDEO_TUR: ${{ inputs.tur }}
@@ -666,6 +680,7 @@ jobs:
           VIDEO_CAGIRIS: ${{ github.event_name == 'pull_request' && '1' || vars.VIDEO_CAGIRIS }}
           VIDEO_ZUM: ${{ vars.VIDEO_ZUM }}   # 0 — yad zolaq həmişə tünd panellə örtülür (böyüdüb kəsmə yox)
           VIDEO_PRESET: ${{ vars.VIDEO_PRESET }}   # boş — veryfast (kodlama sürəti); medium — əvvəlki
+          TECILI_PRESET: ${{ vars.TECILI_PRESET }}   # təcili xəbərin montajı: boş — superfast, 0 — adi
           VIDEO_SES: ${{ vars.VIDEO_SES }}
           VIDEO_SES_MOTOR: ${{ vars.VIDEO_SES_MOTOR }}   # boş — Babək (SARA ehtiyat); «sara» — həmişə SARA
           VIDEO_ASS: '1'

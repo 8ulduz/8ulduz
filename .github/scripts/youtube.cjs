@@ -383,7 +383,7 @@ const YAS_NOV = new Set(["xeber", "icmal", "hava", "valyuta", "bazar", "maraqli"
 // Sahibin seçimi (video.json sahib: 1; sahib, 2026-12-01: «Növbə ilə bütün hesablarda paylaşılar») — Azərbaycan pilləsində (1).
 // Saxlanan yer (ytEhtiyat): pillə 0 — 0, sahib — 1 (qaynar), pillə 1 — 2 (qaynar, sahib), pillə 2 — 4 (qaynar, sahib, 2 Azərbaycan).
 const ytEhtiyat = v => (v.pille === 0 ? 0 : v.m?.sahib ? 1 : v.pille === 1 ? 2 : 4);
-const pilleOf = m => (m?.sinaq || m?.qaynar || kindOf(m) === "icmal" ? 0 : m?.sahib ? 1 : ["dunya", "x", "hesab"].includes(novOf(m)) ? 2 : 1);
+const pilleOf = m => (m?.sinaq || m?.qaynar || m?.tecili || kindOf(m) === "icmal" ? 0 : m?.sahib ? 1 : ["dunya", "x", "hesab"].includes(novOf(m)) ? 2 : 1);
 const kanalYuklemeleri = (state, sec) => Object.entries(state.posted || {}).filter(([k, v]) => !/^[th]:/.test(k) && v?.v && !v.d && sec - v.t < 86400).map(([, v]) => v.t).sort((a, b) => a - b);
 function kanalHeddi(state, sec, env = {}) {
   const e = num(env.YOUTUBE_KANAL_HEDD, 0);
