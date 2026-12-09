@@ -1646,7 +1646,8 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
       // Bütöv klip (sahib/tam, ≤ 90 s — video-menbe.cjs tamKlip): tapma və montajdan əvvəlki yoxlama bütün pəncərəyə baxır.
       let tam = false;
       try { tam = MV.tamKlip(JSON.parse(fs.readFileSync(path.join(args.dir, "xeber.json"), "utf8"))); } catch {}
-      const r = await tapFn(file, { env, log, tam });
+      const uzOrt = Boolean(x.sahib) && env.SAHIB_UZ_ORT !== "0";   // sahibin elementi: üzün üstündəki yad yazı rədd edilmir, bulanıq örtülür
+      const r = await tapFn(file, { env, log, tam, uzOrt });
       let x0 = null;
       try { x0 = JSON.parse(fs.readFileSync(path.join(args.dir, "xeber.json"), "utf8")); } catch {}
       // Kino: siyahıda yeri bilinən künc loqosu (video-kino.json qutu → loqo_ortuk; iş 47644906764 — tapma Azərbaycanfilm nişanını bir
@@ -1705,7 +1706,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
             const qs = ham.filter(Boolean), yadQ = gx.yad.filter((y, i) => ham[i]);
             if (!qs.length) return { redd: "yazıların yeri bilinmir (qutu yoxdur)" };
             gx = { ...gx, yad: yadQ };
-            const ek = qs.map((q, i) => ({ ...q, tip: q.x1 - q.x0 >= 0.6 ? "zolaq" : "yazi", yazi: String(yadQ[i].metn || "").slice(0, 60) })), sl = VO.qerar([...r.sil, ...ek], r.uzler ?? []);
+            const ek = qs.map((q, i) => ({ ...q, tip: q.x1 - q.x0 >= 0.6 ? "zolaq" : "yazi", yazi: String(yadQ[i].metn || "").slice(0, 60) })), sl = VO.qerar([...r.sil, ...ek], r.uzler ?? [], { uzOrt });
             if (sl.redd) return { redd: sl.redd };
             r.sil = sl.sil; j.ortuk = { ...j.ortuk, sil: sl.sil, ortuldu: ek.map(q => q.yazi) }; fs.writeFileSync(xf, JSON.stringify(j, null, 1));
             return { ek };
@@ -1719,7 +1720,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           let duzeldi = false;
           if (yadlar.length && env.VIDEO_DUZELT !== "0") {
             const planAt = t => { try { return planOf(t); } catch { return plan; } };
-            const d = await duzeltFn({ file, dur: olcu.dur, yad: yadlar, sil: r.sil, uzler: r.uzler || [], planAt, env, log });
+            const d = await duzeltFn({ file, dur: olcu.dur, yad: yadlar, sil: r.sil, uzler: r.uzler || [], planAt, env, log, uzOrt });
             let araliq = null, kesik = "";
             if (!d.redd && d.kes.length) {
               let ks;
@@ -1777,7 +1778,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           }
           // Keçici örtük kəsilmədisə əvvəlki qayda: qutusu klip boyu təmizlənir və yoxlama bir də (kart qalmasın).
           if (kecYad.length && !duzeldi) {
-            const k = VO.qerar([...r.qutular, ...r.kecici], r.uzler || []);
+            const k = VO.qerar([...r.qutular, ...r.kecici], r.uzler || [], { uzOrt });
             if (k.redd) g = { gecmir: `yad örtük qalıb: keçici örtük kəsilmədi, klip boyu təmizlənə də bilmir — ${k.redd}` };
             else {
               r.sil = k.sil; j.ortuk = { ...j.ortuk, sil: k.sil }; fs.writeFileSync(xf, JSON.stringify(j, null, 1));

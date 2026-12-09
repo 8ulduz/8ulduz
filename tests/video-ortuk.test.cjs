@@ -435,3 +435,19 @@ test("ortuk: the pre-montage check looks at the first frame too and crops every 
     deps: { cek: (t, pl) => { c2.push(pl.cx); return Buffer.from("k"); }, kadrSor: async () => ({ yox: "Gemini cavab vermir" }) } });
   assert.deepEqual(c2, [0.5, 0.5, 0.5, 0.5]);
 });
+
+test("owner's item: foreign text over a face (Ronieutd «JAFARGULIYEV») is covered with a soft blur instead of rejected; other items still reject; the final gate accepts the marked box", () => {
+  const yazi = { x0: 0.40, y0: 0.30, x1: 0.62, y1: 0.36, tip: "yazi", yazi: "JAFARGULIYEV" };
+  const uz = [{ x0: 0.38, y0: 0.22, x1: 0.66, y1: 0.52 }];
+  assert.match(VO.qerar([yazi], uz).redd, /üzün üstündədir/);
+  const d = VO.qerar([yazi], uz, { uzOrt: true });
+  assert.equal(d.redd, undefined);
+  assert.equal(d.sil.length, 1); assert.equal(d.sil[0].uzUstu, true);
+  // zolaq/altyazı (geniş) hələ də rədd: üzü tam örtmək olmaz
+  assert.match(VO.qerar([{ x0: 0.05, y0: 0.3, x1: 0.95, y1: 0.4, tip: "altyazi" }], uz, { uzOrt: true }).redd, /üzün üstündədir/);
+  const m = { sx: 1920, sy: 1080, ox: 420, oy: 0 };
+  const f = VO.filtr(d.sil, m, 1080, 1920, 1600, "000000");
+  assert.doesNotMatch(f, /delogo/, "üzün üstündə delogo yox — yalnız yumşaq bulanıq yamaq");
+  assert.ok(VO.yamaqlar(d.sil, m, 1080, 1920, 1600).length >= 1);
+  assert.match(VO.filtr([{ ...yazi }], m, 1080, 1920, 1600, "000000"), /delogo/, "adi qutu əvvəlki kimi");
+});

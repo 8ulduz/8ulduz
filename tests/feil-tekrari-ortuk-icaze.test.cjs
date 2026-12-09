@@ -47,7 +47,7 @@ test("overlay finding and the pre-montage check get the owner's permission for a
   const sv = fs.readFileSync(path.join(__dirname, "../.github/scripts/sosial-video.cjs"), "utf8"), o = sv.slice(sv.indexOf("async function ortukluSec("));
   assert.match(o, /const oenv = x\.sahib && require\("\.\/qadaga\.cjs"\)\.sahibIcazesi\(x\) \? \{ \.\.\.env, QADAGA_SAHIB_ICAZE: "1" \} : env;\n    if \(!redd && env\.VIDEO_ORTUK !== "0"\) \{\n      const env = oenv;/);
   const blok = o.slice(o.indexOf("const env = oenv;"), o.indexOf("if (ortukRedd) izYaz("));
-  assert.match(blok, /await tapFn\(file, \{ env, log, tam \}\)/);
+  assert.match(blok, /await tapFn\(file, \{ env, log, tam(, uzOrt)? \}\)/);
   assert.match(blok, /await onFn\(file, plan, olcu\.dur, \{ env, log, tam, planOf \}\)/);
   assert.equal(require("../.github/scripts/qadaga.cjs").sahibIcazesi({ sahib: "2127752929318993967" }), true, "Muş (xeber.json sahib)");
 });
