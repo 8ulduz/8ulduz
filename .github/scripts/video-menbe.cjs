@@ -285,7 +285,7 @@ function izRedd(file, { env = process.env, deps = {} } = {}) {
 // mətn yazıldı, sonra «eyni klip əvvəl rədd edilib») və qısa klip (iş 46454436500, Şarapova — «klip 7.9 s», mətn yazılmışdı). Hər ikisi
 // pulsuzdur (dHash, ffprobe) və montajdakı qaydanın eynisidir (sosial-video.cjs ortukluSec: KLIP_MIN_S, izTap) — qapı dəyişmir, yalnız
 // tez işə düşür. Qaytarır səbəb və ya "".
-const ERKEN_MIN_S = 8.3;   // sosial-video.cjs KLIP_MIN_S (VX.MIN_S + 0,3)
+const ERKEN_MIN_S = 8.0;   // sosial-video.cjs KLIP_MIN_S (VX.MIN_S)
 // Real klipin ən az uzunluğu (sahib, 2026-12-06: «sürətli qatar videosu çox qısadır» — iş 47634037513, @Rainmaker1973, klip 10,9 s, video
 // 14,3 s): X, dünya və hesab klipi ən az REAL_MIN_S. Qaynar xəbər və Azərbaycan hadisəsi (xəbər yolu, kanal) azaddır. Klip uzadılmır,
 // qısa kliplər birləşdirilmir — namizəd ötürülür. Ölçü (12-02…12-06, 161 paylaşılmış video): X 12/38, dünya 2/8, hesab 3/10 — < 20 s.
@@ -306,7 +306,7 @@ function erkenRedd(file, { env = process.env, deps = {}, minS = ERKEN_MIN_S, min
   try { dur = Number((deps.muddet || (f => execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], { encoding: "utf8", timeout: 30000 })))(file)) || 0; } catch { return ""; }
   if (dur > 0 && maxS > 0 && uzunKlip(dur, maxS)) return `${uzunKlip(dur, maxS)} (mətn yazılmadı)`;
   if (dur > 0 && minReal > 0 && dur < minReal) return `${qisaKlip(dur, minReal)} (mətn yazılmadı)`;
-  return dur > 0 && dur < minS ? `klip ${Math.round(dur * 10) / 10} s — videonun ən azı ${Math.round(minS - 0.3)} s-i olmalıdır, klip təkrarlanmır (mətn yazılmadı)` : "";
+  return dur > 0 && dur < minS ? `klip ${Math.round(dur * 10) / 10} s — videonun ən azı ${Math.round(minS)} s-i olmalıdır, klip təkrarlanmır (mətn yazılmadı)` : "";
 }
 async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, log = console.log, D = dil(), deps = {}, policy = null } = {}) {
   if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };

@@ -1234,6 +1234,8 @@ function videoYoxla(m, opt = {}) {
 
 function main(argv = process.argv.slice(2)) {
   const [mode, a, b] = argv;
+  const tfz = Date.now();
+  process.on("exit", () => { try { fs.writeSync(1, `video: faza dil qapısı — ${((Date.now() - tfz) / 1000).toFixed(1)} s\n`); } catch {} });
   const oxu = f => (f === "-" ? fs.readFileSync(0, "utf8") : fs.readFileSync(f, "utf8"));
   let r;
   try {

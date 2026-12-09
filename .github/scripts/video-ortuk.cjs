@@ -937,6 +937,8 @@ async function main() {
     return;
   }
   if (cmd !== "yoxla") { console.error("İşlədilmə: video-ortuk.cjs yoxla <video.mp4> <video.json>"); process.exitCode = 2; return; }
+  const tfz = Date.now();
+  process.on("exit", () => { try { require("fs").writeSync(1, `video: faza yad örtük qapısı — ${((Date.now() - tfz) / 1000).toFixed(1)} s\n`); } catch {} });
   let meta = {};
   try { meta = JSON.parse(fs.readFileSync(a2, "utf8")); } catch {}
   const out = (k, v) => process.env.GITHUB_OUTPUT && fs.appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
