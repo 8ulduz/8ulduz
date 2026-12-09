@@ -2,43 +2,6 @@
  "v": 1,
  "items": [
   {
-   "id": "65ccc378f23adbfc",
-   "run": "48355184377",
-   "t": 1796837332,
-   "title": "Sosial şəbəkələrdə yayılan montaj görüntü maraq doğurub.",
-   "ad": [],
-   "b": [],
-   "i": [],
-   "z": [],
-   "y": []
-  },
-  {
-   "id": "0338796fd4447184",
-   "run": "48353064400",
-   "t": 1796837415,
-   "title": "Eski adalet bakanı Bekir Bozdağ kadrda görünür",
-   "ad": [
-    "bekir",
-    "bozda"
-   ],
-   "b": [
-    "bekir",
-    "bozda"
-   ],
-   "i": [],
-   "z": [
-    [
-     "bekir",
-     "bozda"
-    ],
-    [
-     "bekir",
-     "bozda"
-    ]
-   ],
-   "y": []
-  },
-  {
    "id": "7a393d70047cf8a2",
    "run": "48361574327",
    "t": 1796838504,
@@ -51,6 +14,33 @@
    ],
    "i": [],
    "z": [],
+   "y": []
+  },
+  {
+   "id": "4686dc9281257b7f",
+   "run": "48365715361",
+   "t": 1796840188,
+   "title": "Hürmüz Boğazında neft tankerlərində güclü partlayış baş verib",
+   "ad": [
+    "boğaz",
+    "inqil",
+    "keşik",
+    "korpu",
+    "hürmü"
+   ],
+   "b": [
+    "boğaz"
+   ],
+   "i": [],
+   "z": [
+    [
+     "inqil",
+     "keşik",
+     "korpu",
+     "hürmü",
+     "boğaz"
+    ]
+   ],
    "y": []
   }
  ]
