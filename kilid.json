@@ -2,28 +2,6 @@
  "v": 1,
  "items": [
   {
-   "id": "0b3f8a00b56a25dc",
-   "run": "48315098000",
-   "t": 1796824612,
-   "title": "Bakıda yaranan nəqliyyat sıxlığı xüsusi təyinatlı avtomobillərin hərəkətini çətinləşdirib",
-   "ad": [
-    "nərim",
-    "faiq",
-    "yusif"
-   ],
-   "b": [],
-   "i": [],
-   "z": [
-    [
-     "faiq",
-     "yusif"
-    ]
-   ],
-   "y": [
-    "nərim"
-   ]
-  },
-  {
    "id": "a66a88363c67f6f1",
    "run": "48320958952",
    "t": 1796826910,
@@ -32,6 +10,25 @@
    "b": [],
    "i": [],
    "z": [],
+   "y": []
+  },
+  {
+   "id": "21e0aef35aac92df",
+   "run": "48327298794",
+   "t": 1796828659,
+   "title": "\"O qızı tapın\" filmində kişi ilə həkim kabinetdə əl sıxışırlar",
+   "ad": [
+    "həsən",
+    "seyid"
+   ],
+   "b": [],
+   "i": [],
+   "z": [
+    [
+     "həsən",
+     "seyid"
+    ]
+   ],
    "y": []
   }
  ]
