@@ -216,17 +216,23 @@ async function yoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, l
   const d = delil(x, { yazi: y ? require("./video-yazi.cjs").metn(y) : "", yaziDil: y?.dil || "" });
   const jpg = kadrlarOf(x, dir, { deps });
   const bk = basqaKlip(x);
-  const sor = deps.sor || (async (prompt, kadr) => require("./video-menbe.cjs").kadrSor(prompt, kadr, { env, fetch: f, log, qadaga: false }));
+  // Təcili element: Gemini yoxlaması TECILI_DOGRULA_MS (30 s) ərzində gəlməzsə dəqiqlərlə gözlənmir — deterministik yoxlama + mühafizəkar hərfi başlıq.
+  const sor0 = deps.sor || (async (prompt, kadr) => require("./video-menbe.cjs").kadrSor(prompt, kadr, { env, fetch: f, log, qadaga: false }));
+  const tezMs = tecili ? Number(env.TECILI_DOGRULA_MS) || 30000 : 0;
+  const sor = tezMs ? async (prompt, kadr) => { let tm; try { return await Promise.race([sor0(prompt, kadr), new Promise(r => { tm = setTimeout(() => r({ yox: `vaxt aşımı ${Math.round(tezMs / 1000)} s` }), tezMs); })]); } finally { clearTimeout(tm); } } : sor0;
+  const sonK = tecili ? 1 : 2;   // təcili: ən çox bir yenidən yazma
   const qisalt = deps.qisalt || (t => { try { return require("./video-xeber.cjs").basliqQisalt(t) || ""; } catch { return ""; } });
   let o = { title: clean(x.title), qisa: clean(x.qisa), text: clean(x.text) };
   const yerli = yerliYoxla(o, d);
   let son = null;
-  for (let k = 0; k < 3; k++) {
+  for (let k = 0; k <= sonK; k++) {
     const r = await sor(promptOf(o, d, { kadrSay: jpg.length, basqaKlip: bk }), jpg);
     if (!r || r.yox) {
       const sebeb = `başlığın yoxlama sorğusu işləmədi (${r?.yox || "cavab yoxdur"})`;
       if (k > 0 && son?.j && sahib) break;   // yenidən yazılmışın yoxlaması alınmadı — sahibə hərfi başlıq
       if (tecili && !sahib && k === 0 && !yerli.length) return { ok: true, yol: "təcili (yalnız deterministik)", sebeb, o, d };
+      // Yenidən yazılmışın yoxlaması gəlmədi: mühafizəkar hərfi başlıq (yoxlayıcının «kadrda» cümləsi, deterministik yoxlamadan keçən) — gözləmək yox.
+      if (tecili && !sahib && k > 0 && son?.j) { const hf0 = herfi(son.j, d, { qisalt }); if (hf0) return { ok: true, yol: "təcili hərfi başlıq (yoxlama vaxtında gəlmədi)", sebeb, o: hf0, d, j: son.j, evvel: { title: clean(x.title), qisa: clean(x.qisa), text: clean(x.text) } }; }
       return { gozle: `${sebeb}${yerli.length ? `; ${yerli.map(z => `${z.sahe}: ${z.sebeb}`).join("; ")}` : ""}` };
     }
     const h = hokm(r.j, o, d);
@@ -236,7 +242,7 @@ async function yoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, l
     // Klip başqa xəbərindir və mövzu tutmur: sahibin olmayan elementdə yenidən yazılmır (görüntü bu xəbərin deyil).
     if (bk && !h.movzu) return { saxla: `görüntü başqa xəbərdəndir (${bk}) və başlığın mövzusunu göstərmir: ${h.sebeb}` };
     const yeni = { title: clean(r.j?.basliq), qisa: clean(r.j?.qisa), text: clean(r.j?.metn) };
-    if (!yeni.title || !yeni.text || k === 2) break;
+    if (!yeni.title || !yeni.text || k === sonK) break;
     if (yeni.qisa && yeni.qisa.length > 40) yeni.qisa = "";
     o = yeni;
   }

@@ -36,11 +36,7 @@
 // (TELEGRAM_GUNDE/ARA_MIN, INSTAGRAM_GUNDE/ARA_MIN); ümumi fasiləyə (VIDEO_MIN_GAP_MIN) və gündəlik həddə (VIDEO_GUNDE) sayılır.
 "use strict";
 const fs = require("fs"), path = require("path");
-// Faza vaxtları (2026-12-09): hər sətir dərhal, buferlənmədən (fs.writeSync) yazılır — addımın jurnalı sonda toplu çıxsa da faza müddəti görünür.
-function fazaYaz(ad, t0, qeyd = "") {
-  const l = `video: faza ${ad} — ${((Date.now() - t0) / 1000).toFixed(1)} s${qeyd ? ` (${qeyd})` : ""}\n`;
-  try { fs.writeSync(1, l); } catch { console.log(l.trimEnd()); }
-}
+const { fazaYaz, faza } = require("./video-faza.cjs");
 const S = require("./social.cjs");
 const { dil, fmt, istiqamet, cixarilir } = require("./video-dil.cjs");
 const VS = require("./video-ssenari.cjs");
@@ -1008,7 +1004,14 @@ async function kinoSec({ now, state, env, fetch: f, policy, tur, dir, log, post,
 // Təcili namizəd (video-tecili.cjs): əvvəl öz görüntülü sayt xəbəri (yalnız təcili xəbərlər, mənbə həddi 1), sonra yerli kanalın
 // paylaşımı (yalnız təcili paylaşımlar, kanalın öz arası gözlənmir). Tapılan namizədin xeber.json-una «tecili» (səbəb) yazılır —
 // Türkiyə payı, Facebook arası, YouTube/TikTok ritmi onu gözləmir, montaj superfast ilədir. → x və ya null.
-async function teciliSec({ articles, env, now, state, f, policy, cats, dir, log, arxiv, opt, post, menbe, kadr, sekil, kanal = VK.hazirla, tur = "", evez = null }) {
+// Təcili seçim: Gemini tez rejimi (video-ssenari.cjs tez) seçimin başlanğıcında açılır; element tapılmasa söndürülür, tapılsa qapılar (örtük, başlıq
+// dəqiqliyi, paylaşım) üçün də qalır (proses elementlə bitir).
+async function teciliSec(a) {
+  VS.tez(true);
+  let x = null;
+  try { x = await teciliSec0(a); return x; } finally { VS.tez(Boolean(x)); }
+}
+async function teciliSec0({ articles, env, now, state, f, policy, cats, dir, log, arxiv, opt, post, menbe, kadr, sekil, kanal = VK.hazirla, tur = "", evez = null }) {
   const to = VTC.options(env);
   if (!to.on) return null;
   const gw = due(state, now, { ...opt, gapMin: 0 });
@@ -1035,7 +1038,8 @@ async function teciliSec({ articles, env, now, state, f, policy, cats, dir, log,
 }
 async function kanalSec({ now, state, env, fetch: f, policy, articles, tur, dir, log, post, hazirla = VK.hazirla, yalniz = "", evez = null, sahib = null }) {   // sahib: sahibin bot növbəsinin kanal elementi (sahibSec)
   let x = null;
-  try { x = await hazirla({ now, state, env, fetch: f, policy, articles, zorla: tur === "kanal", dir, log, ...(yalniz ? { yalniz } : {}), ...(evez ? { evez } : {}) }); }
+  const tk0 = Date.now();
+  try { x = await hazirla({ now, state, env, fetch: f, policy, articles, zorla: tur === "kanal", dir, log, ...(yalniz ? { yalniz } : {}), ...(evez ? { evez } : {}) }); fazaYaz("kanal paylaşımının hazırlanması (yükləmə, mətn, kadr yoxlaması)", tk0, x ? "seçildi" : "namizəd yoxdur"); }
   catch (e) { log(`::warning::kanal videosu alınmadı — ${VK.gizle(String(e?.message || e), env).slice(0, 300)}`); return null; }
   if (!x) return null;
   // Əl ilə seçim (koordinator, 2026-12-01): sahibin seçdiyi video oxunuşsuz qolda — «qol» (video_qrup.py paritet əvəzinə oxuyur).
@@ -1737,7 +1741,9 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
       let tam = false;
       try { tam = MV.tamKlip(JSON.parse(fs.readFileSync(path.join(args.dir, "xeber.json"), "utf8"))); } catch {}
       const uzOrt = Boolean(x.sahib) && env.SAHIB_UZ_ORT !== "0";   // sahibin elementi: üzün üstündəki yad yazı rədd edilmir, bulanıq örtülür
+      const ttp = Date.now();
       const r = await tapFn(file, { env, log, tam, uzOrt });
+      fazaYaz("yad örtük tapması (montajdan əvvəl)", ttp);
       let x0 = null;
       try { x0 = JSON.parse(fs.readFileSync(path.join(args.dir, "xeber.json"), "utf8")); } catch {}
       // Kino: siyahıda yeri bilinən künc loqosu (video-kino.json qutu → loqo_ortuk; iş 47644906764 — tapma Azərbaycanfilm nişanını bir
@@ -1887,7 +1893,14 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
             }
           }
           const ne = r.sil.length ? "təmizlənmiş kadr" : "kadr";
-          if (g.ok) log(`video: yad örtük — montajdan əvvəl yoxlandı: ${ne}larda yad örtük yoxdur`);
+          if (g.ok) {
+            log(`video: yad örtük — montajdan əvvəl yoxlandı: ${ne}larda yad örtük yoxdur`);
+            // Təcili: heç bir örtük/yamaq/kəsik yoxdur — son qapı bu nəticəni təkrar Gemini sorğusu etmədən istifadə edir (video-ortuk.cjs yoxla).
+            if (x.tecili && !g.ortuldu && !(r.sil || []).length && !(r.kecici || []).length) {
+              try { const xf = path.join(args.dir, "xeber.json"), j = JSON.parse(fs.readFileSync(xf, "utf8")); fs.writeFileSync(xf, JSON.stringify({ ...j, ortukTemiz: 1 }, null, 1)); }
+              catch (e) { log(`::warning::video: ortukTemiz işarəsi yazılmadı (${String(e?.message || e).slice(0, 120)}) — son qapı tam yoxlayacaq`); }
+            }
+          }
           else if (/^yad örtük qalıb/.test(g.gecmir || "") && g.yad?.length && env.SAHIB_ORT !== "0") {
             const oy = ortYad(g);
             if (oy?.ek) log(`video: yad örtük — sahibin linki: qalan yad yazı (${oy.ek.map(q => `«${q.yazi}»`).join(", ")}) rədd edilmir, bulanıq yamaq/panel ilə örtülür`);
@@ -2196,11 +2209,15 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
   let got = null, sc = null, klip = [], mv = null;
   const sil = m => { if (m?.file) fs.rmSync(path.join(dir, m.file), { force: true }); };
   for (let i = 0; i < SECIM_MAX; i++) {
+    const tpk = Date.now();
     got = await pick({ articles, state, now, opt, fetch: f, policy, log, only, kadr, menbe, env, dir, memo, qaynar });
+    fazaYaz("namizəd seçimi (pick: səhifə, mənbə videosu, kadr yoxlaması)", tpk, got ? "namizəd var" : "namizəd yoxdur");
     if (!got) break;
     // Yalnız real kadr (sahib, 2026-11-29): mənbə videosu Gemini-dən əvvəl yoxlanır — yoxdursa xəbər ötürülür, ssenari yazılmır.
     const realBu = real && !xidmetXeberi(got.a);
+    const tmv = Date.now();
     if (realBu && got.mv === undefined) got.mv = await menbe(got.a, got.page, { env, fetch: f, log, dir }).catch(e => { log(`mənbə videosu: alınmadı — ${String(e?.message || e).slice(0, 160)}`); return null; });
+    if (realBu) fazaYaz("mənbə videosunun yüklənməsi", tmv, got.mv ? "var" : "yoxdur");
     if (realBu && !got.mv) {
       log(`video: ötürülür (${REAL_YOX}) — ${S.clean(got.a.title)}`);
       state.skip[got.a.id] = Math.floor(now / 1000);
@@ -2791,6 +2808,7 @@ async function main() {
     try {
       const x = JSON.parse(fs.readFileSync(path.join(a1, "xeber.json"), "utf8")); let meta = {};
       try { meta = JSON.parse(fs.readFileSync(path.join(a1, "video.json"), "utf8")); } catch {}
+      VS.tez(true);   // ön konteyner yalnız təcili elementlərindir: Gemini (hal şəkilçisi düzəlişi) tez rejimdə
       const gx = await gramDuzelt(x, { env, f: globalThis.fetch, log });
       fs.writeFileSync(`${fayl}.gx`, JSON.stringify(gx));
       const net = networks(env).find(n => n.name === "instagram");
@@ -2836,6 +2854,7 @@ async function main() {
     return;
   }
   if (cmd === "paylas") {
+    if (xeberOxu(a1).tecili) VS.tez(true);   // təcili element: paylaşımdan əvvəlki Gemini düzəlişi (hal şəkilçisi) tez rejimdə
     const res = await paylas({ dir: a1, state, now });
     // Uğursuz şəbəkəyə ikinci cəhd (f): «sonra göndər» modulu ilə — video-yeniden.yml FB/IG işi 15 dəqiqə sonra (tekrarPlanla).
     if (res.tekrarla?.length) await tekrarPlanla({ state, x: xeberOxu(a1), nets: res.tekrarla, pt: Math.floor(now / 1000), cehd: 1, xeta: res.xeta, now });

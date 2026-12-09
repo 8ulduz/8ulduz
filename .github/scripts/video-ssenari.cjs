@@ -39,9 +39,23 @@ const clean = s => String(s ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")
 // --- Gemini ------------------------------------------------------------------------------------------------------------------
 // Açarın gördüyü modellər: { flash: [ən yeni 3 flash, sonra 2 flash-lite], gemma: [ən böyük 2 Gemma] }. Alınmasa boş siyahılar.
 const nomreSira = (a, b) => { const n = s => (s.match(/\d+/g) || []).map(Number), x = n(a), y = n(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (y[i] || 0) - (x[i] || 0); if (d) return d; } return 0; };
+// Təcili rejim (2026-12-09; sahib: «24,5 dəq qəbuledilməzdir»): təcili elementin bütün Gemini sorğuları — bitmiş model/açar atılır (gün boyu),
+// lite modellər birinci, hər sorğu GEMINI_TEZ_MS (25 s), ən çox bir tez təkrar, bir çağırışın büdcəsi GEMINI_TEZ_BUTCE_MS (60 s). tez(true) — bu prosesdə;
+// GEMINI_TEZ=1 — başqa addımlarda (yad örtük, paylaş). Qapıların özü eynidir: cavab gəlməsə «yoxlanmadı» (video getmir), yalnız gözləmə qısadır.
+let tezRejim = false;
+const tez = v => { if (v !== undefined) tezRejim = Boolean(v); return tezRejim; };
+const tezMi = env => tezRejim || (env && env.GEMINI_TEZ === "1");
+const modelKes = new Map();   // açar → { t, v }: model siyahısı prosesdə 30 dəqiqə saxlanır (hər sorğuda 20 s-lik siyahı sorğusu yox)
 async function modelSiyahisi(key, f) {
+  const k = String(key || ""), h = modelKes.get(k);
+  if (h && h.f === f && Date.now() - h.t < 30 * 60e3) return h.v;   // eyni fetch ilə (testlərdə hər testin öz f-i var)
+  const v = await modelSiyahisiAl(key, f);
+  if (v.flash.length) modelKes.set(k, { t: Date.now(), v, f });
+  return v;
+}
+async function modelSiyahisiAl(key, f) {
   try {
-    const r = await f(`${GEMINI}?pageSize=200`, { headers: { "x-goog-api-key": key }, signal: AbortSignal.timeout(20000) });
+    const r = await f(`${GEMINI}?pageSize=200`, { headers: { "x-goog-api-key": key }, signal: AbortSignal.timeout(tezRejim ? 8000 : 20000) });
     const j = r?.ok ? await r.json() : {};
     const gen = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes("generateContent")).map(m => String(m.name || "").split("/").pop());
     const names = gen.filter(n => /flash/.test(n) && !/image|tts|audio|live|exp|preview|thinking/.test(n)).sort(nomreSira);
@@ -112,10 +126,18 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
     if (h) { log(`video: Gemini cavabı keşdən (${Math.round((Date.now() / 1000 - h.t) / 60)} dəq əvvəlki eyni sorğu, ${h.model}) — kvotadan yemir`); info.model = h.model; info.kes = "hit"; sonCavab = { model: h.model, raw: h.raw }; return h.raw; }
   }
   const ms = await modelSiyahisi(key, f), listed = ms.flash;
-  const order = [...new Set([env.GEMINI_MODEL, ...(listed.length ? listed : FALLBACK_MODELS)].filter(Boolean))].slice(0, 6);
+  const TEZ = tezMi(env), tezMs = Number(env.GEMINI_TEZ_MS) || 25000, tezSon = Date.now() + (Number(env.GEMINI_TEZ_BUTCE_MS) || 60000);
+  let order = [...new Set([env.GEMINI_MODEL, ...(listed.length ? listed : FALLBACK_MODELS)].filter(Boolean))].slice(0, 6);
+  // Təcili: lite (ən sürətli, 500/gün) birinci, sonra flash; bu kvota günü hər açar üçün bitmiş modellər siyahıdan çıxır.
+  if (TEZ) {
+    const bitmis = m => say && (GS.acarlar(key, env) || [{ n: 1 }]).every(a => GS.bitibGun(adi0(m, a.n), { env }));
+    const adi0 = (m, n) => (GS ? GS.acarAdi(m, n) : n === 2 ? `${m} (açar 2)` : m);
+    const lite = order.filter(m => /lite/.test(m)), flash = order.filter(m => !/lite/.test(m));
+    order = [...lite, ...flash].filter(m => !bitmis(m));
+  }
   // Gemma — yalnız mətn sorğusu üçün son ehtiyat (FALLBACK_GEMMA-ya bax).
   const sekilli = Array.isArray(prompt) && prompt.some(p => p && (p.inline_data || p.inlineData));
-  const gemmaOrder = env.GEMINI_GEMMA === "0" || sekilli ? [] : (ms.gemma.length ? ms.gemma : FALLBACK_GEMMA);
+  const gemmaOrder = env.GEMINI_GEMMA === "0" || sekilli || TEZ ? [] : (ms.gemma.length ? ms.gemma : FALLBACK_GEMMA);
   // Qeyri-vacib iş (gemini-say.cjs qeyriVacibAcar; koordinator, 2026-12-03): hər açar öz tutumu ilə — açar 1-in 80%-i, açar 2-nin 50%-i.
   // Seçilən açardan başqasına keçmir (429-da da): payı yalnız öz açarındandır.
   let qAcar = 0;
@@ -139,26 +161,31 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
     if (pisAcar.has(nAcar)) continue;   // bu açar bu prosesdə işləmir (etibarsız və s.)
     // Açar 2: birinci açarın bu model üçün günlük limiti bitəndə — və ya birinci açar ümumiyyətlə işləmirsə.
     if (nAcar === 2 && qAcar !== 2 && !pisAcar.has(1) && !tried.some(t => t.startsWith(`${model}: 429 günlük limit`) || t === `${model}: günlük limit bitib (dəftər)`)) continue;
-    if (say && GS.bitib(ad, { env })) { tried.push(`${ad}: günlük limit bitib (dəftər)`); continue; }
+    if (say && (TEZ ? GS.bitibGun(ad, { env }) : GS.bitib(ad, { env }))) { tried.push(`${ad}: günlük limit bitib (dəftər)`); continue; }
+    if (TEZ && Date.now() > tezSon) { tried.push(`${ad}: təcili büdcə bitib`); break; }
     // Ehtiyat lite model (əsas lite bu çağırışda cavab vermədi — limit, 429, 5xx): 503-də daha çox təkrar (koordinator, 2026-12-02 — kvota
     // tədbiri 6). Ölçü (iş 46918387190, 16:00 UTC, gemini-3.1-flash-lite-a 24 sorğu, hədd 300 s): 3 uğurlu (9–49 s), 20 dəfə 503 «high
     // demand» (0,2–26 s-də), 1 dəfə 300 s-də də cavab yoxdur. Vaxt həddi (120 s) darboğaz deyil — uğurlu cavabların hamısı 50 s-dən tezdir,
     // ona görə dəyişmir; darboğaz 503-dür: 3 cəhddə uğur ~33%, 5 cəhddə ~49% (hər cəhd ~12,5%). Vaxt aşımı yenə təkrarlanmır.
-    const ehtiyat = /lite/.test(model) && tried.some(t => /lite/.test(t)), cehd = gemma ? 2 : ehtiyat ? Math.max(3, Number(env.GEMINI_EHTIYAT_CEHD) || 5) : 3;
+    const ehtiyat = /lite/.test(model) && tried.some(t => /lite/.test(t)), cehd = TEZ ? 2 : gemma ? 2 : ehtiyat ? Math.max(3, Number(env.GEMINI_EHTIYAT_CEHD) || 5) : 3;
+    const gozle = a => (TEZ ? wait(Number(env.GEMINI_TEZ_WAIT_MS ?? 1000)) : wait(Number(env.VIDEO_GEMINI_WAIT_MS ?? 10000) * (a + 1)));
     for (let attempt = 0; attempt < cehd; attempt++) {
+      if (TEZ && Date.now() > tezSon) { tried.push(`${ad}: təcili büdcə bitib`); break; }
       let r;
+      const t0 = Date.now(), cagriLog = d => { if (env.GITHUB_ACTIONS === "true" || env.GEMINI_VAXT_LOG === "1") { const l = `video: Gemini çağırışı ${ad}${TEZ ? " (təcili)" : ""} cəhd ${attempt + 1} — ${((Date.now() - t0) / 1000).toFixed(1)} s: ${d}\n`; try { fs.writeSync(1, l); } catch {} } };
       try {
-        r = await f(`${GEMINI}/${model}:generateContent`, { method: "POST", body: gemma ? bodyGemma : body, signal: AbortSignal.timeout(120000),
+        r = await f(`${GEMINI}/${model}:generateContent`, { method: "POST", body: gemma ? bodyGemma : body, signal: AbortSignal.timeout(TEZ ? tezMs : 120000),
           headers: { "x-goog-api-key": kAcar, "content-type": "application/json" } });
-      } catch (e) { tried.push(`${ad}: ${e?.name || "xəta"}`); break; }
+      } catch (e) { cagriLog(e?.name || "xəta"); tried.push(`${ad}: ${e?.name || "xəta"}`); break; }
+      cagriLog(String(r.status));
       if (r.status === 429) {
         const q = await quota(r);
         tried.push(`${ad}: 429${q.daily ? ` günlük limit${q.limit ? ` ${q.limit}` : ""}` : ""}`);
         if (q.daily && say) GS.bitdi(ad, q.limit, { env });
         if (q.daily) break;
-        await wait(Number(env.VIDEO_GEMINI_WAIT_MS ?? 10000) * (attempt + 1)); continue;
+        await gozle(attempt); continue;
       }
-      if (r.status >= 500) { tried.push(`${ad}: ${r.status}`); await wait(Number(env.VIDEO_GEMINI_WAIT_MS ?? 10000) * (attempt + 1)); continue; }
+      if (r.status >= 500) { tried.push(`${ad}: ${r.status}`); await gozle(attempt); continue; }
       if (!r.ok) {
         const ax = await acarXetasi(r);
         if (ax) {
@@ -966,4 +993,4 @@ const BANK = ["Pixabay", "Pexels"];
 const kredit = klip => [...new Set((klip || []).map(k => clean(k.kredit || k.p)).filter(Boolean))]
   .sort((a, b) => BANK.includes(a) - BANK.includes(b)).join(", ");
 
-module.exports = { serhOrijinalDur, gemini, qisaSigan, QISA_YENI, modelSiyahisi, acarXetasi, FALLBACK_GEMMA, _gemSifirla: () => { pisAcar.clear(); sonCavab = null; }, KOCURME, kocurme, gemmaYazdi, kesFayl, kesAcar, KES_SAAT, qisaDilli, dilGosteris, dilQapi, dilDovresi, dilDuzelt, dilPromptOf, DIL_PROMPT, DIL_CEHD, qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, SERH_ORIJINAL, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };
+module.exports = { tez, tezMi, serhOrijinalDur, gemini, qisaSigan, QISA_YENI, modelSiyahisi, acarXetasi, FALLBACK_GEMMA, _gemSifirla: () => { pisAcar.clear(); sonCavab = null; }, KOCURME, kocurme, gemmaYazdi, kesFayl, kesAcar, KES_SAAT, qisaDilli, dilGosteris, dilQapi, dilDovresi, dilDuzelt, dilPromptOf, DIL_PROMPT, DIL_CEHD, qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, SERH_ORIJINAL, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };

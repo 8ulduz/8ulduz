@@ -77,7 +77,7 @@ async function sekiller(jpgs, { env = process.env, fetch: f = globalThis.fetch, 
   if (env.QADAGA === "0") return { ok: true, max: null, sondu: true };
   const ballar = [];
   qan = qan && env.QADAGA_QAN !== "0";
-  for (const b of jpgs || []) ballar.push(await bal(b, { env, fetch: f, qan }));
+  ballar.push(...await Promise.all((jpgs || []).map(b => bal(b, { env, fetch: f, qan }))));   // kadrlar paralel (2026-12-09): hökm eynidir, sıra qalır
   const cavab = ballar.filter(Boolean);
   if (!cavab.length) return { yox: env.GEMINI_API_KEY ? "Decision cavab vermədi" : "GEMINI_API_KEY yoxdur" };
   const max = { usaq: Math.max(...cavab.map(x => x.usaq)), cilpaq: Math.max(...cavab.map(x => x.cilpaq)) };
