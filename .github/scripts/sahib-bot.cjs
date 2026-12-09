@@ -410,7 +410,8 @@ async function xLent(ctx, hesab, tapildi = () => false) {
     // FxTwitter vaxtaşırı səhifəni yalançı 404/5xx ilə kəsir (2026-12-09 Actions ölçüsü: oocbrazill, birazmedellin — ikinci səhifə 404). Hər cəhddə sorğu
     // dəyişir (count=100 → 40 → 20 → say yoxdur), aralar uzanır: eyni sorğunun təkrarı eyni 404-ü verirdi.
     const say = [100, 20, 20, 40, 0, 20, 100, 20], host = ["api.fxtwitter.com", "api.fxtwitter.com", "api.fixupx.com", "api.fxtwitter.com", "api.fixupx.com", "api.fxtwitter.com", "api.fixupx.com", "api.fxtwitter.com"];
-    for (let k = 0; k < say.length; k++) {
+    const cehd = Math.min(say.length, Math.max(1, Number(ctx.env.SAHIB_X_CEHD || say.length)));
+    for (let k = 0; k < cehd; k++) {
       const url = `https://${host[k]}/2/profile/${hesab}/statuses?${say[k] ? `count=${say[k]}` : ""}${cur ? `${say[k] ? "&" : ""}cursor=${encodeURIComponent(cur)}` : ""}`;
       try { const r = await ctx.fetch(url, { headers: { "user-agent": UA, accept: "application/json" }, signal: AbortSignal.timeout(20000) }); kod = r?.status || 0; j = r?.ok ? await r.json() : null; } catch { kod = 0; j = null; }
       if (Array.isArray(j?.results) && j.results.length) break;
@@ -509,13 +510,15 @@ async function geminiX(ctx, metn, ad) {
   const models = String(ctx.env.SAHIB_GEMINI_AXTAR_MODEL || "gemini-flash-latest,gemini-flash-lite-latest").split(",").map(clean).filter(Boolean);
   const tapsiriq = `X (Twitter) platformasında mətni belə olan paylaşımı tap${ad ? ` (paylaşan hesabın adı: «${ad}»)` : ""}: «${metn}»\nVideolu ORİJİNAL paylaşımı (başqasının təkrarı yox, ilk paylaşanı) axtar. Cavabda yalnız paylaşımın tam linkini yaz (https://x.com/<hesab>/status/<nömrə>); bir neçə varsa hər birini ayrı sətirdə; tapmadınsa «YOXDUR» yaz. Link uydurma.`;
   const body = JSON.stringify({ contents: [{ role: "user", parts: [{ text: tapsiriq }] }], tools: [{ google_search: {} }], generationConfig: { temperature: 0, maxOutputTokens: 800 } });
+  // 2026-12-09: hər iki açarda gemini-flash-latest 429 verdi və 2 sorğu həddi lite modelə çatmağa qoymadı. İndi model × açar (≤ 4), 429-da qısa gözləmə.
   let sorgu = 0;
+  const hedd = Number(ctx.env.SAHIB_GEMINI_AXTAR_SAY || 4);
   for (const model of models) for (const key of keys) {
-    if (sorgu >= GEMINI_MESAJ) return [];
+    if (sorgu >= hedd) return [];
     sorgu++; ctx.say.gemini++;
     try {
       const r = await ctx.fetch(`${GEMINI}/${model}:generateContent`, { method: "POST", body, headers: { "x-goog-api-key": key, "content-type": "application/json" }, signal: AbortSignal.timeout(90000) });
-      if (!r?.ok) { ctx.log(`sahib-bot: Gemini axtarış ${model} — ${r?.status}`); continue; }
+      if (!r?.ok) { ctx.log(`sahib-bot: Gemini axtarış ${model} — ${r?.status}`); if (r?.status === 429) await yat(ctx, 2500); continue; }
       const j = await r.json().catch(() => ({})), c = j?.candidates?.[0];
       const metin = (c?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("\n");
       const uris = (c?.groundingMetadata?.groundingChunks || []).map(x => x?.web?.uri).filter(Boolean);
@@ -537,14 +540,15 @@ async function xHesabsiz(ctx, ek, sinaq) {
   if (metnKat(metn).length < 8) return null;
   const say = new Map(), artir = (a, n = 1) => { const h = String(a || "").replace(/^@/, ""); if (/^[A-Za-z0-9_]{1,15}$/.test(h)) say.set(h, (say.get(h) || 0) + n); };
   for (const h of readJson(path.join(ctx.root, ".github", "x-isti-hesablar.json"))?.hesablar || []) artir(h.a, 50);
-  for (const it of [...repoSiyahi(ctx), ...(() => { try { return ctx.novbe.oxu().data.items; } catch { return []; } })()]) artir(it.a, 20);
+  for (const it of [...repoSiyahi(ctx), ...(() => { try { return ctx.novbe.oxu().data.items; } catch { return []; } })()]) artir(it.a, 40);
   try { for (const it of await canliReels(ctx)) artir(it.a); } catch {}
   const hesablar = [...say].sort((x, y) => y[1] - x[1]).slice(0, Number(ctx.env.SAHIB_X_HESAB_SAY || 25)).map(x => x[0]);
-  const butce = Number(ctx.env.SAHIB_X_BUTCE_MS || 90000), t0 = Date.now(), maxS = Number(ctx.env.SAHIB_X_HESABSIZ_SEHIFE || 2);
+  ctx.log(`sahib-bot: hesabsız axtarış — ${hesablar.length} tanış hesab: ${hesablar.slice(0, 12).join(", ")}…`);
+  const butce = Number(ctx.env.SAHIB_X_BUTCE_MS || 150000), t0 = Date.now(), maxS = Number(ctx.env.SAHIB_X_HESABSIZ_SEHIFE || 1);
   let baxildi = 0;
   for (const h of hesablar) {
     if (Date.now() - t0 > butce) break;
-    const r = await xLent({ ...ctx, env: { ...ctx.env, SAHIB_X_SEHIFE: String(maxS) } }, h, res => res.some(p => (xAdayi(p, metn)?.bal || 0) >= 0.95));
+    const r = await xLent({ ...ctx, env: { ...ctx.env, SAHIB_X_SEHIFE: String(maxS), SAHIB_X_CEHD: ctx.env.SAHIB_X_HESABSIZ_CEHD || "3" } }, h, res => res.some(p => (xAdayi(p, metn)?.bal || 0) >= 0.95));
     baxildi++;
     const a = r.posts.map(p => xAdayi(p, metn)).filter(x => x && x.bal >= 0.9).sort((x, y) => y.bal - x.bal)[0];
     if (a) return { item: a, menbe: `X-də @${h} hesabının lenti (hesab ekranda görünmürdü, tanış hesablar axtarıldı)${a.sitat ? " (sitat edilən paylaşımın videosu)" : ""}` };
@@ -834,5 +838,5 @@ async function main(cmd, env = process.env) {
 }
 
 module.exports = { novbeTekrar, tekrarTemiz, BUDAQ, FAYL_AD, MAX_S, SAHELER, TESDIQ_DEQ, ayir, isle, kontekst, tesdiq, novbeYaz, issueYarat, sahibChat, sahibdir, linkler, mp4, elementTemiz, novbeTemiz, bosNovbe, budaqNovbe, gitRunner,
-  baxisAraligi, tap, axtar, metnYaxin, metnKat, xLent, xAdayi, sebebDost, sebebNovu, bildir, paylasildi, getmedi, linkOf, qaydaYox, xElement, kanalElement, gozleyenler, EKRAN_PROMPT };
+  baxisAraligi, tap, axtar, metnYaxin, metnKat, xLent, xApiLent, xAdayi, sebebDost, sebebNovu, bildir, paylasildi, getmedi, linkOf, qaydaYox, xElement, kanalElement, gozleyenler, EKRAN_PROMPT };
 if (require.main === module) main(process.argv[2]).catch(e => { console.error(`sahib-bot: ${e?.message || e}`); process.exitCode = 1; });

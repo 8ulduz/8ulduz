@@ -314,7 +314,7 @@ test("X frame check: a speech video asks whether the speaker is seen and whether
     { dir, env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: f, log: () => {}, deps: { kadrlar: () => [Buffer.from("jpg")] } });
   assert.ok(sorgu.some(t => /Danışığın yazısı \(orijinal dildə\): children treated differently/.test(t)), sorgu.join(" | ").slice(0, 300));
   const vd = fs.readFileSync(path.join(root, ".github", "scripts", "video-dunya.cjs"), "utf8");
-  assert.match(vd, /if \(m\.danisiqYazi\) out\.danisiq_yazi = m\.danisiqYazi;[\s\S]{0,200}delete out\.danisiq_yazi;/);
+  assert.match(vd, /if \(m\.danisiqYazi\) out\.danisiq_yazi = m\.danisiqYazi;[\s\S]{0,300}delete out\.danisiq_yazi;/);
 });
 
 test("manual X pick of an owner's item: taken from .github/video-sahib.json when it is not in data/reels.json, with our explanation; «dayan» allows only a preview; a manual post marks the item in the queue", async () => {
@@ -400,4 +400,44 @@ test("a held («dayan») owner's item is locked twice: the pick refuses it when 
   // Dayanmayan video adi yolla oxunur.
   fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ title: "Rachel", duration: 74 }));
   assert.equal(require("../.github/scripts/youtube.cjs").readVideos(dir).length, 1);
+});
+
+test("owner's item repair: a short text / unseen claim is rewritten from the frames instead of rejected; scaled by clip duration; a non-owner item still stops; safety verdict is never repaired", async () => {
+  const VSn = require("../.github/scripts/video-ssenari.cjs");
+  assert.equal(VSn.serhOrijinalDur(15).simvol, 90);
+  assert.equal(VSn.serhOrijinalDur(40).simvol, 120);
+  assert.equal(VSn.serhOrijinalDur(3).simvol, 60);
+  assert.equal(VSn.serhOrijinalDur(0).simvol, VSn.SERH_ORIJINAL.simvol);
+  assert.equal(VSn.serhAzdir("Vulkan qalın kül buludu ilə püskürür. Dağın başında alov, tüstü və közərmiş kül görünür, ətraf qaranlıqdır.", VSn.serhOrijinalDur(15)), "", "15 s klip üçün 90 simvol yetər");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "temir-"));
+  fs.writeFileSync(path.join(dir, "menbe.mp4"), "x");
+  const yeni = { title: "Polis helikopteri avtomobili təqib edir", text: "Polis helikopteri yüksəkdən yolda gedən avtomobili təqib edir. Avtomobil sürətlə magistralla irəliləyir və arxasında polis maşınları görünür." };
+  const o = { dir, env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, log: () => {}, deps: { kadrlar: () => [Buffer.from("jpg")] } };
+  const gemF = j => async u => (/models\?pageSize/.test(u) ? { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) }
+    : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(j) }] } }] }) });
+  const dep = (j, cagir) => ({ ...o.deps, kadrdanMetn: async () => { cagir.n++; return yeni; } });
+  const x = { metn: "paylasim", gorunti: true, text: "GTA 6 oyunundan kadr kimi görünür. Paylaşımda yeni oyunun qrafikası və ətraf mühiti müzakirə olunur, istifadəçilər şərh yazır.", title: "GTA 6", sahib: true, menbeVideo: { file: "menbe.mp4" } };
+  const say = { n: 0 };
+  let r = await VD.xKadrYoxla(x, { ...o, fetch: gemF({ gorunur: false, sebeb: "real təqib" }), deps: dep({ gorunur: false, sebeb: "real təqib" }, say) });
+  assert.deepEqual(r.yeniMetn, { title: yeni.title, text: yeni.text }, JSON.stringify(r));
+  assert.equal(say.n, 1);
+  r = await VD.xKadrYoxla({ ...x, sahib: false }, { ...o, fetch: gemF({ gorunur: false, sebeb: "real təqib" }), deps: dep({ gorunur: false, sebeb: "real təqib" }, say) });
+  assert.match(r.dayan, /deyilən hadisə kadrlarda görünmür/);
+  r = await VD.xKadrYoxla(x, { ...o, fetch: gemF({ gorunur: true, qan: true, sebeb: "qan" }), deps: dep({ gorunur: true, qan: true, sebeb: "qan" }, say) });
+  assert.ok(r.dayan && !r.yeniMetn, "qan hökmü təmir olunmur");
+  assert.equal(say.n, 1, "təhlükəsizlik hökmündə yenidən yazma çağırılmır");
+  // SAHIB_TEMIR=0 → təmir söndürülüb
+  r = await VD.xKadrYoxla(x, { ...o, env: { ...o.env, SAHIB_TEMIR: "0" }, fetch: gemF({ gorunur: false }), deps: dep({ gorunur: false }, say) });
+  assert.match(r.dayan, /görünmür/);
+});
+
+test("xKadrdanMetn: the rewrite is retried with a varied prompt until it passes the text checks; gives the reasons when none passes", async () => {
+  const sorgu = [];
+  const kadrSor = async p => { sorgu.push(p); return sorgu.length < 2 ? { j: { basliq: "Vulkan", metn: "Qısa." } } : { j: { basliq: "Vulkan püskürür", metn: "Vulkan qalın kül buludu ilə püskürür. Dağın başında alov, tüstü və közərmiş kül görünür, ətraf qaranlıqdır." } }; };
+  const r = await VD.xKadrdanMetn({ id: "1", izah: "Vulkan", text: "Vulkan" }, [Buffer.from("j")], { env: { GEMINI_API_KEY: "g" }, log: () => {}, dur: 15, deps: { kadrSor } });
+  assert.equal(r.title, "Vulkan püskürür");
+  assert.equal(sorgu.length, 2);
+  assert.notEqual(sorgu[0], sorgu[1], "ikinci cəhddə sorğu dəyişir");
+  const r2 = await VD.xKadrdanMetn({ id: "1", izah: "Vulkan", text: "Vulkan" }, [Buffer.from("j")], { env: { GEMINI_API_KEY: "g" }, log: () => {}, dur: 15, deps: { kadrSor: async () => ({ j: { basliq: "Vulkan", metn: "Qısa." } }) } });
+  assert.match(r2.yox, /cəhd 1:.*cəhd 3:/);
 });

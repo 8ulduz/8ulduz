@@ -1242,8 +1242,8 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
     if (out.kadrCumle && sahib && clean(sahib.kadrCumle)) out.kadr_cumle_sahib = clean(sahib.kadrCumle);   // xKadrYoxla; xeber.json-a yazılmır
     if (m.danisiqYazi) out.danisiq_yazi = m.danisiqYazi;   // kadr yoxlamasının sualı üçün (xKadrPromptOf), xeber.json-a yazılmır
     const k = await (deps.kadrYoxla || xKadrYoxla)(out, { dir, env, fetch: f, log, D, deps, policy, dur: Number(x.dur) || 0 });
-    if (k.yeniMetn) { out.title = k.yeniMetn.title; out.text = k.yeniMetn.text; out.izah = xIzah(k.yeniMetn.title); delete out.kadrCumle; delete out.esli; m.kadrCumle = false; }
     delete out.danisiq_yazi; delete out.kadr_cumle_sahib;
+    if (k.yeniMetn) { out.title = k.yeniMetn.title; out.text = k.yeniMetn.text; out.izah = xIzah(k.yeniMetn.title); delete out.kadrCumle; delete out.esli; m.kadrCumle = false; }
     if (!k.dayan && !k.yeniMetn && m.kadrCumle) {
       // Kadr cümləsi (yalnız oxunuşsuz qol): mətn = izah + kadrda görünən hərəkət; son yoxlama 2 cümlə / 120 və saytın qaydası.
       const text = `${out.text} ${k.kadrCumle || ""}`.trim(), az = VS.serhAzdir(text, VS.serhOrijinalDur(x.dur)) || (policy({ id: c.id, kind: "x", title: out.title, summary: text, category: "dunya", lang: D.lent.dil, source: out.source, sourceUrl: sehife }) ? "saytın qaydası" : "");
@@ -1261,5 +1261,5 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
   return null;
 }
 
-module.exports = { istiqametYox, adSayRedd, ADLAR_MAX, sahibUzunlar, xQisaBasliq, basliqYoxOf, X_QISA_HEDEF, X_QISA_PROMPT, FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
+module.exports = { xKadrdanMetn, istiqametYox, adSayRedd, ADLAR_MAX, sahibUzunlar, xQisaBasliq, basliqYoxOf, X_QISA_HEDEF, X_QISA_PROMPT, FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
   MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, SAHIB, SAHIB_CEHD, SAHIB_ARA_DEQ, SAHIB_GEC, SAHIB_QATI, sahibQati, SAHIB_BIZIM, SAHIB_BIZIM_ARA_DEQ, sahibBizim, sebebOzu, SAHIB_GEDIR_DEQ, sahibOxu, sahibGiris, sahibNovbe, sahibRedd, sahibReels, paritet, oxunussuz, kadrCumleYoxla, elaveYer, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS, xIlkCumle, xKesilir, X_BASLIQ_MAX, xSayPromptOf, X_SAY_PROMPT };

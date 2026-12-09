@@ -1,0 +1,20 @@
+name: Sahib axtarışının canlı yoxlaması
+# Sahibin ekran şəkli axtarışının (sahib-bot.cjs axtar) canlı sınağı — real FxTwitter/Gemini, heç nə yazılmır, heç kimə mesaj getmir
+# (2026-12-09: «Tapılmadı» düzəlişindən sonra 6 real hal). Əl ilə: Actions → bu iş → Run.
+on:
+  workflow_dispatch: {}
+  push: { branches: [xaxtar-lookup], paths: [".github/scripts/sahib-bot.cjs", ".github/scripts/sahib-axtar-yoxla.cjs"] }
+permissions:
+  contents: read
+jobs:
+  yoxla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Sahibin növbə faylı (oxumaq üçün)
+        run: git fetch --depth=1 origin sahib-novbe && git show FETCH_HEAD:video-sahib.json > /tmp/video-sahib.json || echo '{"items":[]}' > /tmp/video-sahib.json
+      - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GEMINI_API_KEY_2: "${{ secrets.GEMINI_API_KEY_2 }}", SAHIB_NOVBE_FAYL: /tmp/video-sahib.json }
+        run: node .github/scripts/sahib-axtar-yoxla.cjs

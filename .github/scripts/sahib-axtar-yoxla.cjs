@@ -1,8 +1,10 @@
-// Canlı yoxlama (Actions): sahib-bot axtar() real FxTwitter ilə — növbə boş, Gemini açarı varsa mətn axtarışı da.
-const path = require("path");
-const SB = require("./scripts/sahib-bot.cjs");
-const ctx = { env: { ...process.env, SAHIB_TARIXCE: "0" }, fetch: globalThis.fetch, now: () => Date.now(), say: { gemini: 0 }, log: s => console.log("  log:", s), root: path.join(__dirname, ".."),
-  novbe: { oxu: () => ({ data: { items: [] } }) }, gonderilen: [], app: null };
+// Sahibin ekran şəkli axtarışının canlı yoxlaması (.github/workflows/sahib-axtar-yoxla.yml). Hər halda hədəf element sahibin növbəsindən
+// çıxarılır — «artıq növbədədir» qısa yolu sınağı yalançı keçirməsin; növbənin qalan hesabları tanış hesab kimi qalır (bot da onları görür).
+"use strict";
+const fs = require("fs"), path = require("path");
+const SB = require("./sahib-bot.cjs");
+let novbe = [];
+try { novbe = JSON.parse(fs.readFileSync(process.env.SAHIB_NOVBE_FAYL || "", "utf8")).items || []; } catch {}
 const CASES = [
   ["gazetory-volkan", "2130210785561600008", { ekran: "x", hesab: "Gazetory", istifadeci: "gazetory", metn: "Endonezya'da bir yanardağın patlama anı." }],
   ["gazetory-otobus", "2130006930521526761", { ekran: "x", hesab: "Gazetory", istifadeci: "gazetory", metn: "Vietnam'da yolcu otobüsünün lastikleri patlayıp frenleri devre dışı kalınca, şoför direksiyonu bırakıp otobüsün arkasına k" }],
@@ -14,10 +16,13 @@ const CASES = [
 (async () => {
   let ok = 0;
   for (const [ad, id, ek] of CASES) {
-    const t0 = Date.now(), sinaq = [];
+    const items = novbe.filter(x => String(x.id) !== id);
+    const ctx = { env: { ...process.env, SAHIB_TARIXCE: "0" }, fetch: globalThis.fetch, now: () => Date.now(), say: { gemini: 0 }, log: s => console.log("  log:", s),
+      root: path.join(__dirname, "..", ".."), novbe: { oxu: () => ({ data: { items } }) }, gonderilen: [], app: null };
+    const t0 = Date.now();
     let r; try { r = await SB.axtar(ctx, ek); } catch (e) { r = { yox: "İSTİSNA " + e.message }; }
-    const got = r.item ? String(r.item.id) : "";
-    const good = got === id; if (good) ok++;
+    const got = r.item ? String(r.item.id) : "", good = got === id;
+    if (good) ok++;
     console.log(`CASE ${ad}: ${good ? "TAPILDI" : "TAPILMADI"} ${got} menbe=${r.menbe || ""} ${((Date.now() - t0) / 1000).toFixed(1)}s ${r.yox ? "yox=" + r.yox : ""} ${(r.sinaq || []).join(" | ")}`);
   }
   console.log(`NƏTİCƏ ${ok}/${CASES.length}`);
