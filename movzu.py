@@ -196,7 +196,7 @@ def tags(title, summary, lex):
 
 
 def tag_rows(rows, root=None):
-    """İdman sətirlərinə «tp» yazır (mövzu yoxdursa []). Lüğət qurulmasa sətirlər olduğu kimi qalır (qırmızı xətt 1)."""
+    """İdman sətirlərinə «tp» yazır. Lüğət qurulmasa sətirlər olduğu kimi qalır (qırmızı xətt 1)."""
     try:
         lex = build(root)
     except Exception as e:
@@ -206,8 +206,13 @@ def tag_rows(rows, root=None):
         if a.get("category") != "idman":
             a.pop("tp", None)
             continue
-        # Boş siyahı da yazılır: sayt «server baxıb, mövzu yoxdur» ilə «köhnə sətir, etiketsiz»i ayırır (transferdə qərar serverindir).
-        a["tp"] = tags(a.get("title"), a.get("summary"), lex)
+        tp = tags(a.get("title"), a.get("summary"), lex)
+        # Mətndə «transfer» sözü var, amma idman transferi deyil (petrol, bank): boş siyahı yazılır ki, sayt sözə baxıb onu
+        # Transfer bölməsinə salmasın (qərar serverindir). Başqa etiketsiz sətirdə sahə yoxdur (bayt).
+        if tp or _TRANSFER.search(f"{a.get('title') or ''} {a.get('summary') or ''}"):
+            a["tp"] = tp
+        else:
+            a.pop("tp", None)
     return rows
 
 

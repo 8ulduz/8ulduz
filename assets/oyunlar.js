@@ -111,13 +111,45 @@ function draw(id) {
   if (el && doc) el.outerHTML = block(use(doc, () => draw(id))) || `<div data-oy="${id}"></div>`;
 }
 
-const CSS = ".oy{margin:16px 0}.oy .sec-h{display:flex;align-items:baseline;gap:10px}.oy-on{color:#e11d48;font-weight:800;font-size:13px}.oy h3{margin:12px 0 2px;font-size:13px;font-weight:700;color:var(--muted)}.oy ul{list-style:none;margin:0;padding:0;max-width:640px}.oy li{display:grid;grid-template-columns:74px minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}.oy li>a,.oy li>span{color:inherit;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.oy li>.h{text-align:right}.oy li>b{min-width:46px;text-align:center;font-variant-numeric:tabular-nums}.oy small{color:var(--muted);font-size:12px;line-height:1.25}.oy li.on small,.oy li.on>b{color:#e11d48;font-weight:800}.oy-src{color:var(--muted);font-size:12px;margin:6px 0 0}@media(min-width:768px){.oy li{grid-template-columns:104px minmax(0,1fr) auto minmax(0,1fr)}}";
+// Görünüş (sahib 2026-12-09, video: «videodakı kimi et bizdəki sistemi bütün liqa və çempionat və oyunlarda. şrift ölçüsü də iri olsun
+// oyunlarda»): hər oyun bir kartdır — iki sətir (loqo, ad, hesab), sağda vəziyyət (canlı dəqiqə qırmızı, saat, «Bitdi»); karta basanda oyunun
+// səhifəsi (#/komanda/<liqa>/oyun/<id>): böyük loqolar və hesab, stadion, forma, cədvəl, qarşılıqlı oyunlar, turun digər oyunları.
+const CSS = ".oy{margin:16px 0}.oy .sec-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.oy .sec-h .more{margin-left:auto}.oy-on{color:#e11d48;font-weight:800;font-size:15px}.oy h3{margin:16px 0 8px;font-size:15px;font-weight:800;color:var(--muted)}"
+  + ".oc-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px}.oy-h{font-size:20px;margin:8px 0 4px}.om,.om~.tm-sec{max-width:760px;margin-left:auto;margin-right:auto}"
+  + ".oc{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;row-gap:8px;align-items:center;padding:14px 16px;border:1px solid var(--border);border-radius:16px;background:var(--card);color:var(--fg);text-decoration:none}"
+  + ".oc:hover{border-color:hsl(43 96% 56%/.6)}.oc.on{border-color:#e11d48aa}"
+  + ".oc-t{display:flex;align-items:center;gap:12px;min-width:0;font-size:18px;line-height:1.2}.oc-t .oc-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}"
+  + ".oc-t b{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;min-width:22px;text-align:right}.oc.fin .oc-t:not(.w){color:var(--muted)}.oc.fin .oc-t.w .oc-n{font-weight:800}"
+  + ".oc-w{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:74px;padding-left:12px;border-left:1px solid var(--border);text-align:center;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}"
+  + ".oc-w small{font-size:13px;font-weight:500;color:var(--muted)}.oc.on .oc-w b{color:#e11d48}"
+  + ".oc-l,.om-team .oc-l{flex:none;border-radius:50%;object-fit:contain}.oc-x{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;background:var(--card2);color:var(--muted);font-weight:800}"
+  + ".oy-src{color:var(--muted);font-size:13px;margin:10px 0 0}"
+  + ".om{margin:8px 0 18px;padding:18px 16px;border:1px solid var(--border);border-radius:18px;background:var(--card)}.om-comp{margin:0 0 14px;font-size:15px;color:var(--muted);text-align:center}.om-comp a{color:inherit;font-weight:700}"
+  + ".om-board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start}"
+  + ".om-team{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;color:var(--fg);text-decoration:none;text-align:center;font-size:18px;font-weight:700;line-height:1.2}.om-team small{font-size:13px;font-weight:500;color:var(--muted)}"
+  + ".om-mid{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:6px;min-width:110px}.om-sc{font-size:48px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}"
+  + ".om-st{font-size:14px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--card2);color:var(--fg)}.om-st.on{background:#e11d48;color:#fff}.om-mid small{font-size:14px;color:var(--muted)}"
+  + ".om-info{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:18px 0 0;font-size:16px}.om-info dt{color:var(--muted)}.om-info dd{margin:0;font-weight:600}"
+  + ".om-form{display:grid;gap:10px}.om-form div{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600}.om-form div span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
+  + ".om-form i{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:13px;font-style:normal;font-weight:800;color:#fff;background:#6b7280}.om-form i.w{background:#15803d}.om-form i.l{background:#b91c1c}"
+  + ".om-tb{width:100%;border-collapse:collapse;font-size:16px}.om-tb td,.om-tb th{padding:8px 6px;text-align:center;border-bottom:1px solid var(--border)}.om-tb th{font-size:13px;color:var(--muted)}.om-tb td.nm{text-align:left;font-weight:700}.om-tb tr.me td{background:var(--card2)}"
+  + "@media(max-width:760px){.oc-g{grid-template-columns:1fr}}@media(max-width:560px){.om-sc{font-size:40px}.om-team{font-size:16px}.om-mid{min-width:92px}}";
+const H = {}; // köməkçilər: sized (şəkil proksisi), ordinal — çağıran modul verir (setup)
+export function setup(h) { Object.assign(H, h); }
+let clicks = false;
 function css() {
   const d = globalThis.document;
   if (!d?.head || d.getElementById("oy-css")) return;
   const s = d.createElement("style");
   s.id = "oy-css"; s.textContent = CSS;
   d.head.append(s);
+  if (!clicks && d.addEventListener) {
+    clicks = true;
+    d.addEventListener("click", e => {
+      const b = e.target?.closest?.("[data-oy-all]"), doc = b && SHOWN.get(b.dataset.oyAll);
+      if (doc) sheet({ title: `${doc.name}: bütün oyunlar`, html: allGames(doc) }, esc);
+    });
+  }
 }
 // Bütöv günlər: ən çox `days` oyun günü, `max` oyuna çatanda dayanır (gün yarımçıq kəsilmir).
 function wholeDays(list, days, max) {
@@ -130,37 +162,103 @@ function wholeDays(list, days, max) {
   }
   return out;
 }
-function when(g, kind, now) {
+// Oyunun ünvanı: ev sahibi, qonaq, tarix (faylın yazdığı gün) — komanda.js eyni qaydanı işlədir.
+export const gid = g => `${g.home}~${g.away}~${String(g.date || "").slice(0, 10).replace(/-/g, "")}`;
+export const gameHref = (id, g) => `#/komanda/${encodeURIComponent(id)}/oyun/${encodeURIComponent(gid(g))}`;
+function dayWord(t, now) {
+  const d = Math.round((Date.parse(dayKey(t)) - Date.parse(dayKey(now))) / 864e5);
+  return d === 0 ? "Bu gün" : d === 1 ? "Sabah" : d === -1 ? "Dünən" : dm(t);
+}
+// Vəziyyət: [əsas yazı, alt yazı, canlıdır]
+function state(g, now) {
   const t = at(g), l = g.live || {};
-  if (isLive(g)) return l.s === "ht" ? "Fasilə" : `● ${l.min ? `${esc(l.min)}'` : "Canlı"}`;
-  if (g.state === "off") return "Təxirə salınıb";
-  const pen = g.pen ? ` · pen ${esc(g.pen)}` : "";
-  if (kind === "past") return dm(t) + pen;
-  if (isDone(g)) return "Bitdi" + pen;
-  if (kind === "next") return g.day ? dm(t) : `${dm(t)}, ${hm(t)}`;
-  if (l.s === "pp") return "Təxirə salınıb";
-  return g.day ? "Gecə" : t <= now ? "Gözlənilir" : hm(t); // saatsız oyun (NBA) Bakıda gecə oynanır
+  if (isLive(g)) return [l.s === "ht" ? "Fasilə" : `● ${l.min ? `${esc(l.min)}'` : "Canlı"}`, l.s === "ht" ? "" : "Canlı", true];
+  if (g.state === "off" || l.s === "pp") return ["Təxirə", "salınıb"];
+  if (isDone(g)) return ["Bitdi", (g.pen ? `pen ${esc(g.pen)} · ` : "") + dayWord(t, now)];
+  if (g.day) return [dayWord(t, now), "gecə"];
+  return t <= now ? ["Gözlənilir", hm(t)] : [hm(t), dayWord(t, now)];
+}
+function scores(g) {
+  if (g.played && g.hs != null) return [g.hs, g.as];
+  if (g.live?.hs != null && g.live.s !== "pp") return [g.live.hs, g.live.as];
+  return null;
+}
+function badge(doc, slug, size) {
+  const t = doc.teams?.[slug] || {}, nm = t.short || t.name || slug;
+  return t.logo && H.sized ? `<img class="oc-l" src="${esc(H.sized(t.logo, size > 40 ? 168 : 96, 1))}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fail="hide">`
+    : `<span class="oc-x" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.45)}px" aria-hidden="true">${esc([...String(nm)][0] || "")}</span>`;
+}
+const teamName = (doc, slug) => { const t = doc.teams?.[slug] || {}; return esc(t.short || t.name || slug); };
+// Oyunun kartı (liqa səhifəsi, futbol bloku, «Bütün oyunlar», oyun səhifəsinin siyahıları).
+export function card(doc, g, now = Date.now()) {
+  const [top, sub, live] = state(g, now), sc = scores(g), fin = isDone(g) && sc;
+  const side = (slug, mine, other) => `<span class="oc-t${fin && mine > other ? " w" : ""}">${badge(doc, slug, 28)}<span class="oc-n">${teamName(doc, slug)}</span>${sc ? `<b>${esc(mine)}</b>` : ""}</span>`;
+  return `<a class="oc${live ? " on" : ""}${fin ? " fin" : ""}" href="${gameHref(doc.id, g)}">${side(g.home, sc?.[0], sc?.[1])}${side(g.away, sc?.[1], sc?.[0])}<span class="oc-w"><b>${top}</b>${sub ? `<small>${sub}</small>` : ""}</span></a>`;
+}
+const cards = (doc, list, now) => `<div class="oc-g">${list.map(g => card(doc, g, now)).join("")}</div>`;
+const SHOWN = new Map(); // «Bütün oyunlar» düyməsi: səhifədəki blokun faylı
+const usable = doc => (doc?.games || []).filter(g => Number.isFinite(at(g)) && g.home && g.away);
+// «Bütün oyunlar» pəncərəsi: əvvəl canlı və qarşıdakılar (yaxından uzağa), sonra nəticələr (yenidən köhnəyə), günlər üzrə; hərəsi ən çox 80.
+function allGames(doc, now = Date.now()) {
+  const list = usable(doc), today = dayKey(now);
+  const ahead = list.filter(g => !isDone(g) && (isLive(g) || dayKey(at(g)) >= today)).sort(byKick).slice(0, 80);
+  const done = list.filter(g => !ahead.includes(g) && isDone(g)).sort((a, b) => at(b) - at(a)).slice(0, 80);
+  const days = gs => { const m = new Map(); for (const g of gs) { const k = dayKey(at(g)); if (!m.has(k)) m.set(k, []); m.get(k).push(g); } return [...m].map(([k, x]) => { const [, mo, d] = k.split("-").map(Number); return `<h3 class="tm-month">${k === today ? "Bu gün, " : ""}${d} ${MONTH[mo - 1]}</h3>${cards(doc, x, now)}`; }).join(""); };
+  return (ahead.length ? `<h2 class="oy-h">Qarşıdakı oyunlar</h2>${days(ahead)}` : "") + (done.length ? `<h2 class="oy-h">Nəticələr</h2>${days(done)}` : "") || `<p class="muted">Oyun yoxdur.</p>`;
 }
 // HTML: canlılar, bu gün, növbəti oyun günləri, son nəticələr. Oyun yoxdursa boş sətir.
 export function block(doc, { now = Date.now() } = {}) {
-  const games = (doc?.games || []).filter(g => Number.isFinite(at(g)) && g.home && g.away);
+  const games = usable(doc);
   if (!doc?.id || !games.length) return "";
   css();
-  const today = dayKey(now), teams = doc.teams || {};
+  SHOWN.set(doc.id, doc);
+  const today = dayKey(now);
   const live = games.filter(isLive).sort(byKick), rest = games.filter(g => !isLive(g));
   const todays = rest.filter(g => dayKey(at(g)) === today).sort(byKick);
-  const next = wholeDays(rest.filter(g => dayKey(at(g)) > today && !isDone(g) && g.state !== "off").sort(byKick), 3, 12);
-  const past = wholeDays(rest.filter(g => dayKey(at(g)) < today && isDone(g)).sort((a, b) => at(b) - at(a)), 2, 10);
-  const name = slug => { const t = teams[slug] || {}; return esc(t.short || t.name || slug); };
-  const team = (slug, cls) => `<a${cls} href="#/komanda/${esc(doc.id)}/${encodeURIComponent(slug)}">${name(slug)}</a>`;
-  const score = g => g.played && g.hs != null ? `${esc(g.hs)} : ${esc(g.as)}` : g.live?.hs != null && g.live.s !== "pp" ? `${esc(g.live.hs)} : ${esc(g.live.as)}` : "–";
-  const row = kind => g => `<li${isLive(g) ? ' class="on"' : ""}><small>${when(g, kind, now)}</small>${team(g.home, ' class="h"')}<b>${score(g)}</b>${team(g.away, "")}</li>`;
-  const part = (title, list, kind) => list.length ? `<h3>${title}</h3><ul>${list.map(row(kind)).join("")}</ul>` : "";
+  const next = wholeDays(rest.filter(g => dayKey(at(g)) > today && !isDone(g) && g.state !== "off").sort(byKick), 3, 12).slice(0, 6);
+  const past = wholeDays(rest.filter(g => dayKey(at(g)) < today && isDone(g)).sort((a, b) => at(b) - at(a)), 2, 10).slice(0, 6);
+  const part = (title, list) => list.length ? `<h3>${title}</h3>${cards(doc, list, now)}` : "";
   const [, m, d] = today.split("-").map(Number);
-  const body = part("Canlı", live, "live") + part(`Bu gün, ${d} ${MONTH[m - 1]}`, todays, "today") + part("Növbəti oyunlar", next, "next") + part("Son nəticələr", past, "past");
+  const body = part("Canlı", live) + part(`Bu gün, ${d} ${MONTH[m - 1]}`, todays) + part("Növbəti oyunlar", next) + part("Son nəticələr", past);
   if (!body) return "";
   const src = doc.liveAt && games.some(g => g.live) ? `<p class="oy-src">Canlı hesab: TheSportsDB, football-data.org · yoxlanıb ${hm(Date.parse(doc.liveAt))}</p>` : "";
-  return `<section class="tm-sec oy" data-oy="${esc(doc.id)}"><div class="sec-h"><h2>Oyunlar</h2>${live.length ? `<span class="oy-on">● ${live.length} canlı</span>` : ""}</div>${body}${src}</section>`;
+  return `<section class="tm-sec oy" data-oy="${esc(doc.id)}"><div class="sec-h"><h2>Oyunlar</h2>${live.length ? `<span class="oy-on">● ${live.length} canlı</span>` : ""}<button type="button" class="more" data-oy-all="${esc(doc.id)}">Bütün oyunlar →</button></div>${body}${src}</section>`;
+}
+// komanda.js-in oyun ünvanı: tapılmasa izah, tapılsa səhifənin adı da yazılır.
+export function page(doc, id) {
+  const g = findGame(doc, id), nm = s => doc.teams?.[s]?.name || s;
+  if (!g) return `<div class="empty"><h1 style="color:var(--fg)">Oyun tapılmadı</h1><p>Bu oyun liqanın təqvimində yoxdur və ya dəyişib.</p><a href="#/komanda/${esc(doc.id)}" style="color:var(--primary);font-weight:700">← ${esc(doc.name)}</a></div>`;
+  if (globalThis.document) document.title = `${nm(g.home)} — ${nm(g.away)} · ${doc.name} — 8ulduz`;
+  return match(doc, id);
+}
+export function findGame(doc, id) {
+  return usable(doc).find(g => gid(g) === id) || null;
+}
+// Oyunun səhifəsi (#/komanda/<liqa>/oyun/<id>). Tapılmasa "".
+export function match(doc, id, { now = Date.now() } = {}) {
+  const g = findGame(doc, id);
+  if (!g) return "";
+  css();
+  const lg = `#/komanda/${encodeURIComponent(doc.id)}`, t = at(g), sc = scores(g), [top, sub, live] = state(g, now);
+  const ord = n => H.ordinal ? H.ordinal(n) : `${n}.`;
+  const round = g.round ? /^\d+$/.test(g.round) ? `${ord(g.round)} tur` : esc(g.round) : "";
+  const rows = (doc.groups || []).flatMap(x => x.rows || []), row = slug => rows.find(r => r.team === slug);
+  const team = slug => { const r = row(slug); return `<a class="om-team" href="${lg}/${encodeURIComponent(slug)}">${badge(doc, slug, 64)}<span>${esc(doc.teams?.[slug]?.name || teamName(doc, slug))}</span>${r && r.p ? `<small>${ord(r.pos)} yer · ${esc(r.pts ?? r.w)} ${r.pts != null ? "xal" : "qələbə"}</small>` : ""}</a>`; };
+  const mid = `<div class="om-mid"><span class="om-st${live ? " on" : ""}">${top}</span><b class="om-sc">${sc ? `${esc(sc[0])} : ${esc(sc[1])}` : g.day ? "–" : hm(t)}</b><small>${g.day ? dm(t) : `${dayWord(t, now)}${sc ? "" : ", " + dm(t)}`}</small></div>`;
+  const [, m, d] = dayKey(t).split("-").map(Number), y = bk(t).getUTCFullYear();
+  const info = [["Tarix", `${d} ${MONTH[m - 1]} ${y}${g.day ? "" : `, ${hm(t)} (Bakı vaxtı)`}`], g.stadium && ["Stadion", esc(g.stadium)], round && ["Mərhələ", round], g.pen && ["Penaltilər", esc(g.pen)]].filter(Boolean);
+  const all = usable(doc), played = slug => all.filter(x => (x.home === slug || x.away === slug) && isDone(x) && scores(x)).sort(byKick).slice(-5);
+  const res = (x, slug) => { const [a, b] = scores(x), mine = x.home === slug ? a : b, oth = x.home === slug ? b : a; return mine > oth ? "w" : mine < oth ? "l" : "d"; };
+  const form = [g.home, g.away].map(slug => { const list = played(slug); return list.length ? `<div>${badge(doc, slug, 28)}<span>${teamName(doc, slug)}</span>${list.map(x => { const r = res(x, slug); return `<i class="${r}" title="${esc(teamName(doc, x.home))} ${esc(scores(x).join(":"))} ${esc(teamName(doc, x.away))}">${r === "w" ? "Q" : r === "d" ? "H" : "M"}</i>`; }).join("")}</div>` : ""; }).join("");
+  const both = [row(g.home), row(g.away)].filter(Boolean).sort((a, b) => a.pos - b.pos);
+  const table = both.length ? `<table class="om-tb"><thead><tr><th>#</th><th style="text-align:left">Komanda</th><th>O</th><th>Q</th>${both[0].pts != null ? "<th>H</th>" : ""}<th>M</th><th>${both[0].pts != null ? "Xal" : "%"}</th></tr></thead><tbody>${both.map(r => `<tr><td>${esc(r.pos)}</td><td class="nm">${teamName(doc, r.team)}</td><td>${esc(r.p)}</td><td>${esc(r.w)}</td>${r.pts != null ? `<td>${esc(r.d)}</td>` : ""}<td>${esc(r.l)}</td><td><b>${r.pts != null ? esc(r.pts) : esc(((r.pct || 0) * 100).toFixed(1))}</b></td></tr>`).join("")}</tbody></table><p class="oy-src"><a href="${lg}">Bütün cədvəl →</a></p>` : "";
+  const h2h = all.filter(x => x !== g && ((x.home === g.home && x.away === g.away) || (x.home === g.away && x.away === g.home))).sort(byKick);
+  const same = all.filter(x => x !== g && (g.round ? x.round === g.round : dayKey(at(x)) === dayKey(t))).sort(byKick).slice(0, 12);
+  const sec = (title, html) => html ? `<section class="tm-sec"><div class="sec-h"><h2>${title}</h2></div>${html}</section>` : "";
+  return `<section class="om oy" data-oy="${esc(doc.id)}"><p class="om-comp"><a href="${lg}">${esc(doc.name)}</a>${round ? ` · ${round}` : ""}</p><div class="om-board">${team(g.home)}${mid}${team(g.away)}</div><dl class="om-info">${info.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></section>`
+    + sec("Son 5 oyun", form ? `<div class="om-form">${form}</div>` : "") + sec("Cədvəldə", table) + sec("Qarşılıqlı oyunlar", h2h.length ? cards(doc, h2h, now) : "")
+    + sec(g.round ? "Turun digər oyunları" : "Həmin günün digər oyunları", same.length ? cards(doc, same, now) : "")
+    + (doc.liveAt && g.live ? `<p class="oy-src">Canlı hesab: TheSportsDB, football-data.org · yoxlanıb ${hm(Date.parse(doc.liveAt))}</p>` : "");
 }
 
 // Komanda səhifəsinin «Bütün oyunlar» pəncərəsi (komanda.js-dən köçürülüb: o faylın 30 KB həddi var). Pəncərə açılanda tarixçəyə bir addım

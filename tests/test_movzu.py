@@ -82,7 +82,10 @@ class TopicTags(unittest.TestCase):
                 {"category": "idman", "title": "Tennis: yarımfinal"}, {"category": "gundem", "title": "Barcelona şəhərində yağış", "tp": ["x"]}]
         movzu.tag_rows(rows, self.root)
         self.assertEqual(rows[0]["tp"], ["barcelona"])
-        self.assertEqual(rows[1]["tp"], [])  # baxılıb, mövzu yoxdur (köhnə etiketsiz sətirdən fərqlənir)
+        self.assertNotIn("tp", rows[1])
+        petrol = [{"category": "idman", "title": "Hürmüz Boğazı'nda petrol transferi yapan tanker"}]
+        movzu.tag_rows(petrol, self.root)
+        self.assertEqual(petrol[0]["tp"], [])  # «transfer» sözü var, server transfer saymır: sayt sözə baxmasın
         self.assertNotIn("tp", rows[2])
 
     def test_broken_lexicon_keeps_feed(self):
