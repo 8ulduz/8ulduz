@@ -402,26 +402,67 @@ const yat = (ctx, ms) => { const n = Number(ctx.env.SAHIB_X_YAT_MS ?? ms); retur
 // → { posts, sehife, xeta } (xeta: oxunmayan səbəb).
 async function xLent(ctx, hesab, tapildi = () => false) {
   const maxS = Math.max(1, Number(ctx.env.SAHIB_X_SEHIFE || 15)), gun = Number(ctx.env.SAHIB_X_GUN || 21), posts = [];
-  let cur = "", sehife = 0, xeta = "";
+  let cur = "", sehife = 0, xeta = "", dayandi = "";
   for (; sehife < maxS; sehife++) {
     let j = null, kod = 0;
-    for (let k = 0; k < 3; k++) {
-      const url = `https://api.fxtwitter.com/2/profile/${hesab}/statuses?count=100${cur ? `&cursor=${encodeURIComponent(cur)}` : ""}`;
+    // FxTwitter vaxtaşırı səhifəni yalançı 404/5xx ilə kəsir (2026-12-09 Actions ölçüsü: oocbrazill, birazmedellin — ikinci səhifə 404). Hər cəhddə sorğu
+    // dəyişir (count=100 → 40 → 20 → say yoxdur), aralar uzanır: eyni sorğunun təkrarı eyni 404-ü verirdi.
+    const say = [100, 20, 20, 40, 0, 20];
+    for (let k = 0; k < say.length; k++) {
+      const url = `https://api.fxtwitter.com/2/profile/${hesab}/statuses?${say[k] ? `count=${say[k]}` : ""}${cur ? `${say[k] ? "&" : ""}cursor=${encodeURIComponent(cur)}` : ""}`;
       try { const r = await ctx.fetch(url, { headers: { "user-agent": UA, accept: "application/json" }, signal: AbortSignal.timeout(20000) }); kod = r?.status || 0; j = r?.ok ? await r.json() : null; } catch { kod = 0; j = null; }
       if (Array.isArray(j?.results) && j.results.length) break;
       if (kod === 429) break;
-      await yat(ctx, 1500);
+      await yat(ctx, 1500 * (k + 1));
     }
     const res = Array.isArray(j?.results) ? j.results : [];
-    if (!res.length) { if (!sehife) xeta = kod === 429 ? "FxTwitter sorğu həddi (429)" : `FxTwitter hesab lentini vermədi (${kod || "şəbəkə"})`; break; }
+    if (!res.length) {
+      const sebeb = kod === 429 ? "FxTwitter sorğu həddi (429)" : `FxTwitter ${sehife ? `${sehife + 1}-ci səhifəni` : "hesab lentini"} vermədi (${kod || "şəbəkə"})`;
+      if (!sehife) xeta = sebeb; else dayandi = sebeb;
+      break;
+    }
     posts.push(...res);
     if (tapildi(res)) { sehife++; break; }   // mətn tapıldı — qalan səhifələr oxunmur
     const son = Number(res[res.length - 1]?.created_timestamp) * 1000;
     cur = j?.cursor?.bottom || "";
-    if (!cur || (Number.isFinite(son) && ctx.now() - son > gun * 86400e3)) { sehife++; break; }
+    if (!cur) { dayandi = "FxTwitter növbəti səhifənin açarını vermədi"; sehife++; break; }
+    if (Number.isFinite(son) && ctx.now() - son > gun * 86400e3) { sehife++; break; }
     await yat(ctx, 800);
   }
-  return { posts, sehife, xeta };
+  return { posts, sehife, xeta, dayandi, tam: !dayandi };
+}
+// X API (yalnız X_BEARER_TOKEN secret-i varsa; repoda indi yoxdur — Actions-da FxTwitter əsas yoldur): users/by/username → users/:id/tweets səhifələri
+// (≤ 100) + videolu paylaşımın media variantları. FxTwitter formasına çevrilir (xAdayi eyni işləyir). → { posts, sehife, xeta }.
+async function xApiLent(ctx, hesab, tapildi = () => false) {
+  const tok = ctx.env.X_BEARER_TOKEN || ctx.env.X_API_BEARER;
+  if (!tok) return { posts: [], sehife: 0, xeta: "X API açarı (X_BEARER_TOKEN) verilməyib" };
+  const h = { authorization: `Bearer ${tok}`, accept: "application/json", "user-agent": UA };
+  const g = async u => { try { const r = await ctx.fetch(u, { headers: h, signal: AbortSignal.timeout(20000) }); return { kod: r?.status || 0, j: r?.ok ? await r.json() : null }; } catch { return { kod: 0, j: null }; } };
+  const u = await g(`https://api.x.com/2/users/by/username/${encodeURIComponent(hesab)}?user.fields=name`);
+  const uid = u.j?.data?.id;
+  if (!uid) return { posts: [], sehife: 0, xeta: `X API hesabı vermədi (${u.kod || "şəbəkə"})` };
+  const maxS = Math.max(1, Number(ctx.env.SAHIB_X_SEHIFE || 15)), gun = Number(ctx.env.SAHIB_X_GUN || 21), posts = [];
+  let tokn = "", sehife = 0;
+  for (; sehife < maxS; sehife++) {
+    const q = `https://api.x.com/2/users/${uid}/tweets?max_results=100&exclude=retweets&tweet.fields=created_at,public_metrics,referenced_tweets,text&expansions=attachments.media_keys,referenced_tweets.id,referenced_tweets.id.author_id,author_id&media.fields=type,variants,duration_ms&user.fields=name,username${tokn ? `&pagination_token=${encodeURIComponent(tokn)}` : ""}`;
+    const r = await g(q);
+    if (!r.j) { if (!sehife) return { posts, sehife, xeta: `X API lenti vermədi (${r.kod || "şəbəkə"})` }; break; }
+    const inc = r.j.includes || {}, med = new Map((inc.media || []).map(m => [m.media_key, m])), tw = new Map((inc.tweets || []).map(t => [t.id, t])), us = new Map((inc.users || []).map(x => [x.id, x]));
+    const cevir = t => {
+      if (!t) return null;
+      const vids = (t.attachments?.media_keys || []).map(k => med.get(k)).filter(m => m && (m.type === "video" || m.type === "animated_gif")).map(m => ({ duration: (m.duration_ms || 0) / 1000, formats: (m.variants || []).filter(v => v.content_type === "video/mp4").map(v => ({ url: v.url, bitrate: v.bit_rate || 0, container: "mp4" })) }));
+      const au = us.get(t.author_id) || (t.author_id === uid ? { username: hesab, name: hesab } : {});
+      return { id: t.id, text: t.text, created_timestamp: Date.parse(t.created_at) / 1000, views: t.public_metrics?.impression_count || 0, author: { screen_name: au.username, name: au.name }, media: { videos: vids } };
+    };
+    const res = (r.j.data || []).map(t => { const o = cevir(t), q = (t.referenced_tweets || []).find(x => x.type === "quoted"); if (o && q) o.quote = cevir(tw.get(q.id)); return o; }).filter(Boolean);
+    if (!res.length) break;
+    posts.push(...res);
+    if (tapildi(res)) { sehife++; break; }
+    tokn = r.j.meta?.next_token || "";
+    const son = Number(res[res.length - 1]?.created_timestamp) * 1000;
+    if (!tokn || (Number.isFinite(son) && ctx.now() - son > gun * 86400e3)) { sehife++; break; }
+  }
+  return { posts, sehife, xeta: "" };
 }
 // Videolu paylaşım (öz videosu və ya sitat edilən paylaşımın videosu) → namizəd { a, id, n, v, t, mətn, bal } və ya null.
 function xAdayi(p, metn) {
@@ -436,14 +477,26 @@ async function xdenAxtar(ctx, ek, sinaq) {
   const h = xHesab(ek), metn = clean(ek.metn || ek.izah);
   if (!h) { sinaq.push("X: ekranda @hesab oxunmadı, X lenti axtarılmadı"); return null; }
   if (metnKat(metn).length < 8) { sinaq.push(`X: @${h} — ekrandan paylaşımın mətni oxunmadı, uyğunlaşdırmaq olmadı`); return null; }
-  const { posts, sehife, xeta } = await xLent(ctx, h, res => res.some(p => (xAdayi(p, metn)?.bal || 0) >= 0.95));
-  if (!posts.length) { sinaq.push(`X: @${h} lenti oxunmadı (${xeta})`); return null; }
-  const adaylar = posts.map(p => xAdayi(p, metn)).filter(x => x && x.bal >= 0.75).sort((x, y) => y.bal - x.bal || String(y.t).localeCompare(String(x.t)));
-  const vaxt = Number(posts[posts.length - 1]?.created_timestamp) * 1000;
-  if (!adaylar.length) { sinaq.push(`X: @${h} hesabının son ${posts.length} paylaşımı (${sehife} səhifə${Number.isFinite(vaxt) ? `, ${bakuVaxt(vaxt).slice(0, 10)} tarixinədək` : ""}) oxundu, mətnə uyğun videolu paylaşım yoxdur`); return null; }
+  const tapildi = res => res.some(p => (xAdayi(p, metn)?.bal || 0) >= 0.95);
+  // Qat 1: X API (açar varsa — səhifələmə etibarlıdır). Qat 2: FxTwitter (açarsız). Hər qat nəticə verməsə növbəti işləyir.
+  const qatlar = [];
+  if (ctx.env.X_BEARER_TOKEN || ctx.env.X_API_BEARER) qatlar.push(["X API", () => xApiLent(ctx, h, tapildi)]);
+  qatlar.push(["FxTwitter", () => xLent(ctx, h, tapildi)]);
+  let adaylar = [], oxunan = 0, sonSehife = 0, sonVaxt = NaN, qeyd = [];
+  for (const [ad, al] of qatlar) {
+    let r;
+    try { r = await al(); } catch (e) { qeyd.push(`${ad} xəta verdi (${qisa(e?.message || e, 50)})`); continue; }
+    if (!r.posts.length) { qeyd.push(`${ad}: lent oxunmadı (${r.xeta})`); continue; }
+    oxunan = Math.max(oxunan, r.posts.length); sonSehife = r.sehife; sonVaxt = Number(r.posts[r.posts.length - 1]?.created_timestamp) * 1000;
+    if (r.dayandi) qeyd.push(`${ad}: ${r.dayandi}`);
+    adaylar = r.posts.map(p => xAdayi(p, metn)).filter(x => x && x.bal >= 0.75).sort((x, y) => y.bal - x.bal || String(y.t).localeCompare(String(x.t)));
+    if (adaylar.length) { var menbeAd = ad; break; }
+    qeyd.push(`${ad}: @${h} hesabının son ${r.posts.length} paylaşımı (${r.sehife} səhifə${Number.isFinite(sonVaxt) ? `, ${bakuVaxt(sonVaxt).slice(0, 10)} tarixinədək` : ""}) oxundu${r.dayandi ? ", lent tam oxunmadı" : ""}, mətnə uyğun videolu paylaşım yoxdur`);
+  }
+  if (!adaylar.length) { sinaq.push(`X: ${qeyd.join("; ") || `@${h} lenti oxunmadı`}`); return null; }
   const ad = adaylar.filter(x => x.bal === adaylar[0].bal && x.id !== adaylar[0].id);
   if (ad.length && !(ad[0].v && adaylar[0].v)) { sinaq.push(`X: @${h} lentində eyni mətnli bir neçə video var (${[adaylar[0], ...ad].slice(0, 3).map(x => `x.com/${x.a}/status/${x.id}`).join(", ")})`); return null; }
-  return { item: adaylar[0], menbe: `X-də @${h} hesabının lenti${adaylar[0].sitat ? " (sitat edilən paylaşımın videosu)" : ""}` };
+  return { item: adaylar[0], menbe: `X-də @${h} hesabının lenti (${menbeAd})${adaylar[0].sitat ? " (sitat edilən paylaşımın videosu)" : ""}` };
 }
 // Ekranda @hesab görünmürsə (2026-12-08: üç ekran şəklindən biri) paylaşım mətnə görə axtarılır. Actions-da X API açarı yoxdur (bot işi yalnız
 // Telegram tokeni və Gemini açarı saxlayır), ona görə Gemini-nin google_search qrounding-i X linkini tapır; link FxTwitter-lə YOXLANIR:
@@ -493,11 +546,38 @@ async function xMetnAxtar(ctx, ek, sinaq) {
   adaylar.sort((x, y) => y.bal - x.bal || (hs && (katla(y.n) === hs || katla(y.a) === hs) ? 1 : 0) - (hs && (katla(x.n) === hs || katla(x.a) === hs) ? 1 : 0) || y.v - x.v);
   return { item: adaylar[0], menbe: `X-də mətn axtarışı (Gemini + Google; FxTwitter ilə yoxlandı)${adaylar[0].sitat ? " — sitat edilən paylaşımın videosu" : ""}` };
 }
+// Sahibin növbəsində / paylaşılanlarda ekrandakı paylaşım artıq varmı: əvvəl növbə axtarılır (2026-12-09: @gazetory volkan videosu dünən növbəyə
+// qoyulmuşdu, bot «Tapılmadı» dedi — tap() yalnız Videolent izahı «c»-ni müqayisə edirdi, bot elementinin mənbə mətni «src» baxılmırdı).
+// Mətn: ekran mətni ↔ elementin src / c / başlığı (metnYaxin: emoji, durğu, diakritik fərqi aldırmır). Hesab göstərilibsə uyğun olmalıdır.
+function novbedeTap(ctx, ek) {
+  let b = [];
+  try { b = ctx.novbe.oxu().data.items; } catch {}
+  const hamisi = [...repoSiyahi(ctx), ...b, ...(ctx.gonderilen || [])];
+  const metn = clean(ek.metn || ek.izah), izahAz = clean(ek.izah_az);
+  const hes = [ek.hesab, ek.istifadeci].map(katla).filter(Boolean);
+  const out = [];
+  for (const it of hamisi) {
+    if (!/^\d{5,25}$/.test(String(it?.id || ""))) continue;
+    const adlar = [it.n, it.a].map(katla).filter(Boolean);
+    const hesab = hes.length ? hes.some(h => adlar.some(a => a === h || (h.length >= 4 && a.length >= 4 && (a.includes(h) || h.includes(a))))) : null;
+    if (hesab === false) continue;
+    const bal = Math.max(...[it.src, it.c].filter(Boolean).flatMap(t => [metn && metnYaxin(metn, t), izahAz && metnYaxin(izahAz, t)]).filter(x => x !== "" && x != null), 0);
+    if (bal >= 0.75 && (hesab || bal >= 0.9)) out.push({ it, bal });
+  }
+  out.sort((x, y) => y.bal - x.bal);
+  const tek = new Map(); for (const o of out) if (!tek.has(String(o.it.id))) tek.set(String(o.it.id), o);
+  const l = [...tek.values()];
+  if (!l.length) return null;
+  if (l.length > 1 && l[0].bal - l[1].bal < 0.05) return null;   // birmənalı deyil — X lentinə keçilir
+  return l[0].it;
+}
 async function axtar(ctx, ek) {
   const siyahilar = [["Videolentin canlı siyahısı", () => canliReels(ctx)], ["saytın data/reels.json-u", () => saytReels(ctx)],
     ["sahibin siyahısı", () => { let b = []; try { b = ctx.novbe.oxu().data.items; } catch {} return [...repoSiyahi(ctx), ...b]; }]];
   let son = "";
   const sinaq = [];
+  const nv = novbedeTap(ctx, ek);
+  if (nv) return { item: nv, menbe: "sahibin növbəsi (artıq var)" };
   for (const [ad, al] of siyahilar) { const r = tap(await al(), ek); if (r.item) return { item: r.item, menbe: ad }; son = r.yox; }
   sinaq.push("Videolent siyahıları (canlı, sayt, sahibin siyahısı) — yoxdur");
   try { const x = await xdenAxtar(ctx, ek, sinaq); if (x) return x; } catch (e) { sinaq.push(`X axtarışı xəta verdi (${qisa(e?.message || e, 60)})`); }
@@ -563,7 +643,7 @@ function kanalElement(ctx, l) {
   return { item: { id: `ig-${l.kod}`, tur: "kanal", ...(l.hesab ? { a: l.hesab } : {}), link: `https://www.instagram.com/reel/${l.kod}/`, gelib, qeyd: "sahibin Telegram tapşırığı (bot); Instagram — yalnız siyahıdakı hesablardan (Business Discovery)" } };
 }
 
-const novbeyeDusdu = (r, it) => r.paylasilib ? `ℹ️ Bu video artıq paylaşılıb: ${linkOf(it)}` : r.tekrar ? `♻️ Əvvəl rədd olunmuşdu — yenidən növbəyə qaytarıldım: ${linkOf(it)}\nBütün qapılardan yenidən keçəcək (sonuncu cəhd bir saat içində başlayır); nəticəni buraya yazacağam.` : r.var ? `ℹ️ Artıq növbədədir${r.n ? ` (${r.n}-ci)` : ""}: ${linkOf(it)}` :
+const novbeyeDusdu = (r, it) => r.var && !r.paylasilib && !r.tekrar ? `ℹ️ Artıq növbədədir${r.n ? ` (${r.n}-ci)` : ""}: ${linkOf(it)}\nQapılardan keçəndə paylaşılacaq; nəticəni buraya yazacağam.` : r.paylasilib ? `ℹ️ Bu video artıq paylaşılıb: ${linkOf(it)}` : r.tekrar ? `♻️ Əvvəl rədd olunmuşdu — yenidən növbəyə qaytarıldım: ${linkOf(it)}\nBütün qapılardan yenidən keçəcək (sonuncu cəhd bir saat içində başlayır); nəticəni buraya yazacağam.` : r.var ? `ℹ️ Artıq növbədədir${r.n ? ` (${r.n}-ci)` : ""}: ${linkOf(it)}` :
   `✅ Növbəyə düşdü${r.n ? ` (${r.n}-ci)` : ""}: ${it.tur === "kanal" ? it.link : `@${it.a} — ${qisa(it.c || it.src, 120)}`}\n` +
   `Qapılardan (qan, yad loqo, azyaşlı, saytın qaydası, 3 dəqiqə, Türkiyə payı, saatda ən çox 4 video) keçəndə paylaşılacaq; nəticəni buraya yazacağam.` +
   (it.tur === "kanal" && /^ig-/.test(it.id) ? "\nInstagram linki yalnız siyahıdakı hesablarda (Business Discovery) tapılsa gedir; tapılmasa səbəbini yazacağam." : "");

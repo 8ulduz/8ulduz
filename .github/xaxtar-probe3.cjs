@@ -1,23 +1,25 @@
-const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
-const get = async (u, h = {}) => { try { const r = await fetch(u, { headers: { "user-agent": UA, accept: "application/json", ...h }, signal: AbortSignal.timeout(25000) }); const t = await r.text(); return { s: r.status, t }; } catch (e) { return { s: 0, t: String(e.message) }; } };
-const sl = ms => new Promise(x => setTimeout(x, ms));
+// Canlı yoxlama (Actions): sahib-bot axtar() real FxTwitter ilə — növbə boş, Gemini açarı varsa mətn axtarışı da.
+const path = require("path");
+const SB = require("./scripts/sahib-bot.cjs");
+const ctx = { env: { ...process.env, SAHIB_TARIXCE: "0" }, fetch: globalThis.fetch, now: () => Date.now(), say: { gemini: 0 }, log: s => console.log("  log:", s), root: path.join(__dirname, ".."),
+  novbe: { oxu: () => ({ data: { items: [] } }) }, gonderilen: [], app: null };
+const CASES = [
+  ["gazetory-volkan", "2130210785561600008", { ekran: "x", hesab: "Gazetory", istifadeci: "gazetory", metn: "Endonezya'da bir yanardağın patlama anı." }],
+  ["gazetory-otobus", "2130006930521526761", { ekran: "x", hesab: "Gazetory", istifadeci: "gazetory", metn: "Vietnam'da yolcu otobüsünün lastikleri patlayıp frenleri devre dışı kalınca, şoför direksiyonu bırakıp otobüsün arkasına k" }],
+  ["tomek525", "2128386777404858812", { ekran: "x", hesab: "Tomek Niewęgłowski", istifadeci: "tomek525", metn: "Chiny chyba trochę przesadzają… 😜" }],
+  ["oocbrazill", "2129984296559460591", { ekran: "x", hesab: "", istifadeci: "oocbrazill", metn: "ainda não vi nenhuma gameplay de gta 6 tão insana quanto essa perseguição na vida real aqui" }],
+  ["birazmedellin", "2128377421598425255", { ekran: "x", hesab: "aylin", istifadeci: "birazmedellin", metn: "Hayran hayran izledim…" }],
+  ["gazetory-hesabsiz-volkan", "2130210785561600008", { ekran: "x", hesab: "", istifadeci: "", metn: "Endonezya'da bir yanardağın patlama anı." }],
+];
 (async () => {
-  for (const h of ["oocbrazill", "birazmedellin", "gazetory"]) {
-    const p0 = JSON.parse((await get(`https://api.fxtwitter.com/2/profile/${h}/statuses?count=100`)).t);
-    const cur = p0.cursor.bottom;
-    const variants = [["count100", `count=100&cursor=${encodeURIComponent(cur)}`], ["count20", `count=20&cursor=${encodeURIComponent(cur)}`], ["nocount", `cursor=${encodeURIComponent(cur)}`], ["count40", `count=40&cursor=${encodeURIComponent(cur)}`]];
-    for (const [ad, q] of variants) {
-      for (let k = 0; k < 3; k++) { const r = await get(`https://api.fxtwitter.com/2/profile/${h}/statuses?${q}`); let n = -1; try { n = JSON.parse(r.t).results.length; } catch {} console.log("VAR", h, ad, "try", k, r.s, n); if (n > 0) break; await sl(3000); }
-    }
-    // older host / different path
-    const r2 = await get(`https://api.fxtwitter.com/2/profile/${h}/statuses?count=100&cursor=${encodeURIComponent(cur)}`, { "user-agent": "curl/8.5.0" });
-    console.log("VAR", h, "curlUA", r2.s);
+  let ok = 0;
+  for (const [ad, id, ek] of CASES) {
+    const t0 = Date.now(), sinaq = [];
+    let r; try { r = await SB.axtar(ctx, ek); } catch (e) { r = { yox: "İSTİSNA " + e.message }; }
+    const got = r.item ? String(r.item.id) : "";
+    const good = got === id; if (good) ok++;
+    console.log(`CASE ${ad}: ${good ? "TAPILDI" : "TAPILMADI"} ${got} menbe=${r.menbe || ""} ${((Date.now() - t0) / 1000).toFixed(1)}s ${r.yox ? "yox=" + r.yox : ""} ${(r.sinaq || []).join(" | ")}`);
   }
-  for (const u of [
-    "https://html.duckduckgo.com/html/?q=" + encodeURIComponent('site:x.com/gazetory "Endonezya\'da bir yanardağın patlama anı"'),
-    "https://www.bing.com/search?q=" + encodeURIComponent('site:x.com gazetory "Endonezya\'da bir yanardağın patlama anı"'),
-    "https://www.google.com/search?q=" + encodeURIComponent('site:x.com gazetory Endonezya yanardağın patlama anı') + "&hl=tr",
-    "https://r.jina.ai/https://x.com/gazetory",
-    "https://cdn.syndication.twimg.com/tweet-result?id=2130210785561600008&token=a",
-  ]) { const r = await get(u, { accept: "text/html,application/json" }); console.log("URL2", u.slice(0, 90), r.s, r.t.replace(/\s+/g, " ").slice(0, 700)); if (/status\/\d{15,}/.test(r.t)) console.log("  IDS", [...new Set(r.t.match(/status\/\d{15,}/g))].slice(0, 8).join(" ")); }
+  console.log(`NƏTİCƏ ${ok}/${CASES.length}`);
+  if (ok < CASES.length) process.exitCode = 1;
 })();
