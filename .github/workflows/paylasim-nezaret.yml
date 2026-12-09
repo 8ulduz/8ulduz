@@ -32,6 +32,7 @@ on:
       - tests/fixtures/nezaret-gozlenen.json
       - .github/scripts/video-tekrar.cjs
       - .github/video-silinib.json
+      - .github/video-tehlukesizlik.json
 
 permissions:
   contents: read

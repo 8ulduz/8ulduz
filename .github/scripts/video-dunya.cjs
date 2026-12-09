@@ -19,6 +19,7 @@
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const S = require("./social.cjs");
 const VS = require("./video-ssenari.cjs");
+const VE = require("./video-eman.cjs");
 const M = require("./video-menbe.cjs");
 const VQ = require("./video-qayda.cjs");
 const VY = require("./video-yazi.cjs");
@@ -1151,7 +1152,11 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59, trSira = "" } =
   // Növbədə qeydi olan element yalnız s ilə «getdi»dir (seçim xv-ni də yazır — o, paylaşım deyil); qeydi yoxdursa — əvvəlki kimi xv.
   const getdi = it => { const e = giris(it); return e.tk || Object.keys(e).length ? Boolean(e.s) : Boolean(state?.xv?.[xId(it.id)]); };
   // 3 dəqiqə qaydası (2026-12-06): bütöv sığmayan klip gözləmir — rədd (yarımçıq kəsilmir); səbəb sahibSec jurnalında.
-  const redd = it => { const e = giris(it); return (Number(e.n) >= SAHIB_CEHD && !e.bizim) || Number(it.dur) > maxS; };
+  // Qalıcı təhlükəsizlik bloku (video-eman.cjs): vəziyyətdəki köhnə təhlükəsizlik rəddi (qati, «tekrar» yamağından əvvəl) də emn-ə köçürülür; istisna yoxdursa
+  // element bağlıdır — sayğac, keş atlama və ya «tekrar» onu açmır. Fayl siyahısı (video-tehlukesizlik.json items) da burada yoxlanır.
+  for (const [id, e0] of Object.entries(state?.sq || {})) if (e0 && e0.qati && !e0.bizim && VE.tehlukesizSebeb(String(e0.sebeb || "").replace(/«[^»]*»/g, "«»").replace(/ — @[\w.]+:.*$/s, ""))) VE.qeyd(state, id, e0.sebeb, now);
+  const eman = it => Boolean(VE.stateId(state, it.id, process.env)) || Boolean(VE.blokSebebi(it, { state: null }));
+  const redd = it => { const e = giris(it); return (Number(e.n) >= SAHIB_CEHD && !e.bizim) || Number(it.dur) > maxS || eman(it); };
   const acik = items.filter(it => !getdi(it) && !redd(it));
   if (!acik.length) return { item: null, qalan: 0, sebeb: "" };
   const son = Object.keys(sq).map(id => [id, sahibGiris(state, id, items)]).filter(([, e]) => e?.s || e?.p).sort((a, b) => Math.max(b[1].t, b[1].p || 0) - Math.max(a[1].t, a[1].p || 0))[0];
@@ -1199,6 +1204,9 @@ function sahibRedd(state, id, sebeb, now, { tr = false, gec = SAHIB_GEC.test(seb
   if (tr) { sq[id] = { ...e, tr: bakuGun(now), t }; return false; }
   if (gec) { sq[id] = { ...e, gec: String(sebeb || "").slice(0, 240), t }; return false; }
   const { bizim: _b, ...e0 } = e;
+  // Təhlükəsizlik rəddi (çılpaqlıq/uşaq, qan/meyit, siyasi) QALICIDIR (sahib, 2026-12-09): state.emn[id] «tekrar» yamağı və ya sayğac sıfırlanması ilə
+  // silinmir; yalnız sahibin açıq istisnası (video-tehlukesizlik.json «istisna») açır. Keçici və bizim xətalar bura düşmür (yuxarıda qayıdıb).
+  if (!bizim && VE.tehlukesizSebeb(sebebOzu(sebeb)) && !/yoxlanmadı|cavab verm(?:ir|ədi)/.test(sebebOzu(sebeb))) VE.qeyd(state, id, sebeb, now);
   sq[id] = { ...e0, n: qati ? SAHIB_CEHD : (Number(e.n) || 0) + 1, t, sebeb: String(sebeb || "").slice(0, 240), ...(qati ? { qati: 1 } : {}), ...(bizim ? { bizim: 1 } : {}) };
   // Bizim xəta: sahibə yalnız SAHIB_CEHD-ci cəhddə bir dəfə yazılır (son = true), sonrakılar səssiz təkrardır.
   return bizim ? sq[id].n === SAHIB_CEHD : sq[id].n >= SAHIB_CEHD;

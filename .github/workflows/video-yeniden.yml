@@ -105,6 +105,7 @@ jobs:
             .github/scripts/az-movzu.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-dogrula.cjs
+            .github/scripts/video-eman.cjs
             .github/scripts/video-faza.cjs
             .github/scripts/video-ai.cjs
             .github/scripts/video-kanal.cjs
@@ -126,6 +127,7 @@ jobs:
             .github/scripts/video-yazi.cjs
             .github/scripts/video-menbe.cjs
             .github/video-silinib.json
+            .github/video-tehlukesizlik.json
             .github/video-ai-hesab.json
             .github/scripts/video-sonra.cjs
             .github/scripts/video-dil.cjs
@@ -200,6 +202,7 @@ jobs:
             .github/scripts/az-movzu.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-dogrula.cjs
+            .github/scripts/video-eman.cjs
             .github/scripts/video-faza.cjs
             .github/scripts/video-ai.cjs
             .github/scripts/youtube.cjs
@@ -222,6 +225,7 @@ jobs:
             .github/scripts/video-yazi.cjs
             .github/scripts/video-menbe.cjs
             .github/video-silinib.json
+            .github/video-tehlukesizlik.json
             .github/video-ai-hesab.json
             .github/scripts/video-sonra.cjs
             .github/scripts/video-dil.cjs
@@ -370,6 +374,7 @@ jobs:
             .github/scripts/youtube.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-dogrula.cjs
+            .github/scripts/video-eman.cjs
             .github/scripts/video-faza.cjs
             .github/scripts/video-ai.cjs
             .github/scripts/video-kanal.cjs
@@ -388,6 +393,7 @@ jobs:
             .github/scripts/video-yazi.cjs
             .github/scripts/video-menbe.cjs
             .github/video-silinib.json
+            .github/video-tehlukesizlik.json
             .github/video-ai-hesab.json
             .github/scripts/video-ssenari.cjs
             .github/scripts/reqem.cjs

@@ -204,6 +204,7 @@ async function api(f, token, p, body, method = "POST") {
 // bölmələrindədir. VED — az profilininki.
 const { dil, videonunDili, fmt } = require("./video-dil.cjs");
 const VTK = require("./video-tekrar.cjs");
+const VE = require("./video-eman.cjs");
 const VSN = require("./video-sonra.cjs");
 const VED = Object.fromEntries(Object.entries(dil("az").abune).map(([k, v]) => [k, v.ved]));
 const abuneLine = meta => { const D = videonunDili(meta); return fmt(D.tiktok.abune, { ved: (D.abune[meta?.kind] || D.abune.xeber).ved }); };
@@ -463,6 +464,8 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   // Hesabın öz siyahısı (video-tekrar.cjs platformaTekrar; 2026-12-02 — paralel işlər eyni hava videosunu Facebook-a 4, Instagram-a 8 dəfə
   // göndərdi): son 24 saatda eyni başlıq, eyni günün hava videosu, eyni hadisə. video.list icazəsi lazımdır (indiki tokendə yoxdur —
   // jurnala yazılır, yalnız öz qeydimizlə yoxlanır). Qaralamalar (inbox) sahib dərc edənə qədər siyahıda görünmür. Siyahı oxunmasa gedir.
+  // Qalıcı təhlükəsizlik bloku (video-eman.cjs; sahib, 2026-12-09): sonra göndər də daxil heç bir yükləmə — istisna yoxdursa.
+  { const eb = VE.blokSebebi(v.m, { env, fayl: v.file || v.mp4 || "" }); if (eb) { posted[v.id] = { t: sec, s: "FAILED:tehlukesizlik", n: v.name, a: 2 }; ctx.log(`tiktok: ötürülür (${eb}) — ${v.name}`); return res; } }
   if (!v.m.sinaq && env.VIDEO_PLATFORMA_YOXLA !== "0") {
     if (!scope.includes("video.list")) ctx.log("tiktok: tokendə video.list icazəsi yoxdur — hesabın öz siyahısında təkrar yoxlanmır, yalnız öz qeydimizlə (icazə: TikTok tətbiqində video.list, sonra yenidən qoşulma — docs/tiktok.md «Qoşulma»)");
     else {
