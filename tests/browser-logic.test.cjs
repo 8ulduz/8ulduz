@@ -4109,3 +4109,21 @@ test('football block: the selected league shows its games under the table — ev
   assert.equal(asked.at(-1), 'premyer-liqa', 'Azərbaycan liqası da');
   assert.ok(html.indexOf('data-oy="premyer-liqa"') > html.indexOf('class="fb-pane"'));
 });
+
+test('owner 2026-12-09: topic tags (tp) from the server decide transfer; a partial feed shows loading, not «no news in 5 days»',()=>{
+  const ctx=app(),{S,sectionView,clubMatches}=ctx.api;
+  // Server baxıb: transfer deyil (petrol transferi) — sözə baxmadan düşmür; köhnə etiketsiz sətirdə söz qaydası qalır
+  assert.equal(clubMatches({title:'Hürmüz Boğazı\'nda petrol transferi',tp:[]},'Transfer xəbərləri'),false);
+  assert.equal(clubMatches({title:'Hürmüz Boğazı\'nda petrol transferi'},'Transfer xəbərləri'),true);
+  // Server tapıb: başlıqda «transfer» sözü olmasa da (Barselonaya keçir — etiket «transfer»)
+  assert.equal(clubMatches({title:'Holann Barselonaya keçmək istəyir',tp:['transfer','barcelona']},'Transfer xəbərləri'),true);
+  assert.equal(clubMatches({title:'Holann Barselonaya keçmək istəyir',tp:['transfer','barcelona']},'Futbol transferləri'),true);
+  // Komanda etiketi əlavə uyğunluqdur: ad hansı dildə yazılsa da
+  assert.equal(clubMatches({title:'«Фенер» победил',tp:['fenerbahce']},'Fenerbahçe'),true);
+  // İlk ekran faylı (S.partial): mövzuya uyğun sətir yoxdursa skelet, «tapılmadı» yox
+  S.lang='az';S.club='Transfer xəbərləri';S.partial=true;
+  S.data={articles:[{id:'1',title:'Tennis: yarımfinal',category:'idman',lang:'az',source:'S',sourceUrl:'https://example.com/1',publishedAt:new Date().toISOString(),tp:[]}]};
+  assert.ok(!sectionView('idman').includes('son 5 gündə xəbər tapılmadı'));
+  S.partial=false;
+  assert.ok(sectionView('idman').includes('son 5 gündə xəbər tapılmadı'));
+});

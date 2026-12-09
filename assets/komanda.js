@@ -212,12 +212,14 @@ export function mountTeam(d) {
       return byDate(team.name === "Azərbaycan" ? pool.filter(a => clubMatches(a, "Milli komanda")) : pool.filter(a => natRx(team.name).test(low(a))));
     }
     const basket = doc?.sport === "basketball";
+    // Serverin etiketi (tp, movzu.py): komandanın slug-ı — ad hansı dildə yazılsa da (Барселоны, Barselonaya).
+    const sl = Object.keys(doc?.teams || {}).find(k => doc.teams[k] === team);
     const topic = basket ? null : topicFor(team.name);
     const rx = topic ? null : nameRx([team.name, team.short]);
     const pool = withArchive("idman", S.data?.articles || []);
     return byDate(pool.filter(a => {
       if (a.category !== "idman" || (basket ? doc.id === "avroliqa" && !BASKET.test(decode(a.title + " " + (a.summary || ""))) : OTHER_SPORT.test(decode(a.title || "")))) return false;
-      return topic ? clubMatches(a, topic) : !!rx?.test(decode(`${a.title} ${a.summary || ""}`));
+      return !!sl && !!a.tp?.includes(sl) || (topic ? clubMatches(a, topic) : !!rx?.test(decode(`${a.title} ${a.summary || ""}`)));
     }));
   }
   // Liqanın xəbərləri: klubları və liqanın adı; lent dəyişməyibsə keşdən.

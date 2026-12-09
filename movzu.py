@@ -196,7 +196,7 @@ def tags(title, summary, lex):
 
 
 def tag_rows(rows, root=None):
-    """İdman sətirlərinə «tp» yazır (boşdursa sahə silinir). Lüğət qurulmasa sətirlər olduğu kimi qalır (qırmızı xətt 1)."""
+    """İdman sətirlərinə «tp» yazır (mövzu yoxdursa []). Lüğət qurulmasa sətirlər olduğu kimi qalır (qırmızı xətt 1)."""
     try:
         lex = build(root)
     except Exception as e:
@@ -206,11 +206,8 @@ def tag_rows(rows, root=None):
         if a.get("category") != "idman":
             a.pop("tp", None)
             continue
-        tp = tags(a.get("title"), a.get("summary"), lex)
-        if tp:
-            a["tp"] = tp
-        else:
-            a.pop("tp", None)
+        # Boş siyahı da yazılır: sayt «server baxıb, mövzu yoxdur» ilə «köhnə sətir, etiketsiz»i ayırır (transferdə qərar serverindir).
+        a["tp"] = tags(a.get("title"), a.get("summary"), lex)
     return rows
 
 

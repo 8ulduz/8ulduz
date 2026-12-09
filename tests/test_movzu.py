@@ -82,7 +82,7 @@ class TopicTags(unittest.TestCase):
                 {"category": "idman", "title": "Tennis: yarımfinal"}, {"category": "gundem", "title": "Barcelona şəhərində yağış", "tp": ["x"]}]
         movzu.tag_rows(rows, self.root)
         self.assertEqual(rows[0]["tp"], ["barcelona"])
-        self.assertNotIn("tp", rows[1])
+        self.assertEqual(rows[1]["tp"], [])  # baxılıb, mövzu yoxdur (köhnə etiketsiz sətirdən fərqlənir)
         self.assertNotIn("tp", rows[2])
 
     def test_broken_lexicon_keeps_feed(self):
