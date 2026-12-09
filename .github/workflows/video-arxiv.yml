@@ -135,6 +135,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_SAY_FAYL: ${{ runner.temp }}/gemini-say/gemini.json
           GEMINI_QEYRI_VACIB: '1'
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           # PR-da (etiketlə) ilk doldurma: 40 yoxlama, 60 axtarış; nəticə başlanğıc nüsxə kimi PR-a əlavə olunur, növbəti iş ondan davam edir.
           SAY: ${{ inputs.say || (github.event_name == 'pull_request' && '40') || '20' }}
           SORGU: ${{ github.event_name == 'pull_request' && '60' || '25' }}
@@ -146,6 +147,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_SAY_FAYL: ${{ runner.temp }}/gemini-say/gemini.json
           GEMINI_QEYRI_VACIB: '1'
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           # Release yoxdursa main-də bir dəfə yaradılır (sahib faylı ora yükləyir); PR-da yaradılmır.
           ARXIV_RELEASE_YARAT: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '1' || '0' }}
         run: node .github/scripts/video-arxiv.cjs sahib "$LIB" --kadr arxiv-kadr

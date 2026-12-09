@@ -90,6 +90,7 @@ jobs:
           # Ekran şəkli: bir şəklə ən çox 2 Gemini sorğusu, işdə (~50 dəq) ən çox SAHIB_GEMINI_MAX (12).
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}   # üçüncü açar (istəyə bağlı): açar 2 kimi
           SAHIB_GEMINI_MAX: ${{ vars.SAHIB_GEMINI_MAX }}
           SAHIB_GEMINI_MODEL: ${{ vars.SAHIB_GEMINI_MODEL }}
           GH_REPO: ${{ github.repository }}

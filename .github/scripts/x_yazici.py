@@ -309,9 +309,9 @@ def ask_gemini(prompt, key, max_tokens=4000, lite=False, images=None):
     gemma_t0 = None
     for model, gemma, (akey, n_acar) in ((m, g, k) for m, g in sira() for k in acarlar(key)):
         ad = acar_adi(model, n_acar)
-        if n_acar == 2 and "lite" in model:   # X yazıçısının açar 2-də lite payı 0%-dir (koordinator, 2026-12-03)
+        if n_acar > 1 and "lite" in model:   # X yazıçısının açar 2-də (və 3-də) lite payı 0%-dir (koordinator, 2026-12-03)
             continue
-        if n_acar == 2 and model not in gunluk_bitdi:   # ikinci açar yalnız birincinin bu model üçün günlük limitindən sonra
+        if n_acar > 1 and f"{n_acar - 1}:{model}" not in gunluk_bitdi and not (n_acar == 2 and model in gunluk_bitdi):   # ehtiyat açar yalnız əvvəlki açarın bu model üçün günlük limitindən sonra
             continue
         if gemma:   # Gemma yavaşdır (canlı sınaq: 28–74 s, yüklü olanda 503): bir sorğuya ən çox GEMMA_BUTCE_S saniyə
             if gemma_t0 is None:
@@ -335,6 +335,7 @@ def ask_gemini(prompt, key, max_tokens=4000, lite=False, images=None):
                     gunluk = _gunluk_limit(raw)
                     if gunluk is not None:
                         defter_qeyd(bitdi=ad, limit=gunluk)
+                        gunluk_bitdi.add(f"{n_acar}:{model}")
                         if n_acar == 1:
                             gunluk_bitdi.add(model)
                 # «exceeded your current quota»: gözləmək kömək etmir, növbəti model (əvvəl hər model 3 dəfə, 90 s gözlənilirdi —
@@ -536,12 +537,16 @@ gunluk_bitdi = set()   # bu işdə birinci açarın günlük limiti bitən model
 
 
 def acarlar(key):
-    k2 = os.environ.get("GEMINI_API_KEY_2") or ""
-    return [(key, 1)] + ([(k2, 2)] if k2 and k2 != key else [])
+    out = [(key, 1)]
+    for n in (2, 3):   # üçüncü açar (varsa) ikinci kimi
+        k = os.environ.get(f"GEMINI_API_KEY_{n}") or ""
+        if k and all(k != a for a, _ in out):
+            out.append((k, n))
+    return out
 
 
 def acar_adi(model, n):
-    return model + ACAR2 if n == 2 else model
+    return model + (ACAR2 if n == 2 else f" (açar {n})") if n > 1 else model
 
 
 def _kvota_gunu(now=None):

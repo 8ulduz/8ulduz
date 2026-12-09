@@ -95,6 +95,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_SAY_FAYL: ${{ runner.temp }}/gemini-say/gemini.json
           GEMINI_QEYRI_VACIB: '1'
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
         run: |
           mkdir -p out
           node .github/scripts/ses-lugat.cjs qur out/ses-lugat.json
@@ -110,6 +111,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_SAY_FAYL: ${{ runner.temp }}/gemini-say/gemini.json
           GEMINI_QEYRI_VACIB: '1'
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
         run: node .github/scripts/ses-lugat.cjs yenile .github/ses-server/ses-lugat.json "$BUDAQ_FAYL"
       # Tarixçəsiz yazı (video-arxiv.yml kimi): bir fayllı ağac, valideynsiz commit. Dəyişiklik yoxdursa yazılmır.
       - name: ses-lugat budağına yaz

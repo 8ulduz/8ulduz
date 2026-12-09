@@ -15,7 +15,7 @@ jobs:
         with: { node-version: "22" }
       - name: Sahibin növbə faylı (oxumaq üçün)
         run: git fetch --depth=1 origin sahib-novbe && git show FETCH_HEAD:video-sahib.json > /tmp/video-sahib.json || echo '{"items":[]}' > /tmp/video-sahib.json
-      - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GEMINI_API_KEY_2: "${{ secrets.GEMINI_API_KEY_2 }}", SAHIB_NOVBE_FAYL: /tmp/video-sahib.json }
+      - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GEMINI_API_KEY_2: "${{ secrets.GEMINI_API_KEY_2 }}", GEMINI_API_KEY_3: "${{ secrets.GEMINI_API_KEY_3 }}", SAHIB_NOVBE_FAYL: /tmp/video-sahib.json }
         run: node .github/scripts/sahib-axtar-yoxla.cjs
   novbe:
     # Sahibin növbəsinin hesabatı: video işinin keşindəki state.sq (cəhd sayı, paylaşılıb, son səbəb) — yalnız oxunur, keşə yazılmır.

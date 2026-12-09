@@ -431,8 +431,8 @@ async function semantikQapi(post, env = process.env, f = globalThis.fetch, nowFn
           const v = (j?.error?.details || []).flatMap(d => d?.violations || []);
           gunluk = v.some(x => /PerDay/i.test(x?.quotaId || ""));
           if (gunluk && env.GEMINI_SAY_FAYL) GS.bitdi(ad, v.map(x => x?.quotaValue).find(Boolean) || "", { env });
-        } else if (r.ok && env.GEMINI_SAY_FAYL) GS.qeyd(n === 2 ? GS.acarAdi(String(j?.modelVersion || mdl), 2) : String(j?.modelVersion || mdl), { env, kim: ["son-deqiqe.cjs:semantikQapi"] });
-        if (/^(YES|NO)/.test(cav)) return { kecir: cav.startsWith("YES"), izah: `Decision cavab vermədi; ehtiyat ${mdl}${gemma ? " — GEMMA" : ""}${n === 2 ? " — AÇAR 2" : ""}: ${cav.slice(0, 3)} (${nowFn() - t1} ms)` };
+        } else if (r.ok && env.GEMINI_SAY_FAYL) GS.qeyd(n > 1 ? GS.acarAdi(String(j?.modelVersion || mdl), n) : String(j?.modelVersion || mdl), { env, kim: ["son-deqiqe.cjs:semantikQapi"] });
+        if (/^(YES|NO)/.test(cav)) return { kecir: cav.startsWith("YES"), izah: `Decision cavab vermədi; ehtiyat ${mdl}${gemma ? " — GEMMA" : ""}${n > 1 ? ` — AÇAR ${n}` : ""}: ${cav.slice(0, 3)} (${nowFn() - t1} ms)` };
       } catch {}
       if (!gunluk) break;   // ikinci açar yalnız birincinin günlük limitindən sonra
     }

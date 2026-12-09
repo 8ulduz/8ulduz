@@ -221,8 +221,10 @@ function kvotaTemp(now, env = process.env) {
   // Bağlayan kvota lite modellərinindir (flash-ları X yazıçısı bitirir — ayrı limit). Hər açar öz lite limitindən (500) çox sayılmır
   // (koordinator, 2026-12-03 — Bakı 08:00-dan sonra video getmədi: açar 1-in bitmiş iki lite modeli limitlə 1 000 sayılırdı, pay 880 idi —
   // dünya/X və hesab videosu açar 2 təzə olsa da gözləyirdi). Bitmiş açar payını tam yeyib, artığını yox.
-  const B = num(env.VIDEO_TEMP_GUN, env.GEMINI_API_KEY_2 ? 880 : 440), L = GS.LIMIT("lite");
-  const used = Math.min(L, GS.cemi(d, /^(?!.*\(açar 2\)).*lite/)) + (env.GEMINI_API_KEY_2 ? Math.min(L, GS.cemi(d, /lite.*\(açar 2\)/)) : 0);
+  const acarSay = [2, 3].filter(n => env[`GEMINI_API_KEY_${n}`]).length + 1;   // açar 3 (varsa) açar 2 kimi paya əlavə olunur
+  const B = num(env.VIDEO_TEMP_GUN, 440 * acarSay), L = GS.LIMIT("lite");
+  const used = Math.min(L, GS.cemi(d, /^(?!.*\(açar [23]\)).*lite/)) + (env.GEMINI_API_KEY_2 ? Math.min(L, GS.cemi(d, /lite.*\(açar 2\)/)) : 0)
+    + (env.GEMINI_API_KEY_3 ? Math.min(L, GS.cemi(d, /lite.*\(açar 3\)/)) : 0);
   const [from, to] = String(env.VIDEO_SAAT || "8-23").split("-").map(Number);
   const la = new Date(new Date(now).toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
   const bas = now - ((la.getHours() * 60 + la.getMinutes()) * 60 + la.getSeconds()) * 1000 - la.getMilliseconds();
