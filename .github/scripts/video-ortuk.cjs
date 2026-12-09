@@ -265,7 +265,7 @@ function uzUstunde(b, uzler = []) {
 const ZOLAQ_KENAR_MAX = 0.45;
 const ORTA = { x0: 0.25, x1: 0.75, y0: 0.08, y1: 0.6 }, ORTA_SAHE = 0.01;
 const SAXLA_HUND = 0.5, SAXLA_MAX = 0.5;
-function qerar(qutular, uzler = []) {
+function qerar(qutular, uzler = [], o = {}) {
   const sil = [], atilan = [], saxla = [];
   for (const b of qutular || []) {
     if (uzler === null && !(b.tip === "altyazi" || b.tip === "zolaq" || b.x1 - b.x0 >= 0.6) && sahe(b) >= ORTA_SAHE) {
@@ -275,7 +275,12 @@ function qerar(qutular, uzler = []) {
     // Yalnız statik tapmanın qutusu (Gemini görməyib) üzün üstündədirsə klip atılmır, qutu təmizlənmir (iş 46733544924, Ms. Rachel —
     // tripod kadrında mikrofonun hissəsi): üz korlanmır; əsl örtük olsa montajdan əvvəlki OCR və son qapı tutur.
     if (b.tip === "statik" && uzUstunde(b, uzler || [])) { atilan.push(b); continue; }
-    if (uzUstunde(b, uzler || [])) return { redd: `${b.tip}${b.yazi ? ` «${b.yazi.slice(0, 30)}»` : ""} üzün üstündədir — təmizləmə əsas obyekti (üzü) korlayır` };
+    // Sahibin elementi (sahib, 2026-12-09: «örtmək rədd etməkdən yaxşıdır»; Ronieutd 2128497642644885828 — «JAFARGULIYEV» yazısı üzün üstündə):
+    // rədd yox, qutu bulanıq yamaqla örtülür (üzün bir hissəsi yumşaq bulanıqlaşsa da). o.uzOrt olmasa əvvəlki rədd.
+    if (uzUstunde(b, uzler || [])) {
+      if (o.uzOrt && !(b.tip === "altyazi" || b.tip === "zolaq" || b.x1 - b.x0 >= 0.6)) { sil.push({ ...b, uzUstu: true }); continue; }
+      return { redd: `${b.tip}${b.yazi ? ` «${b.yazi.slice(0, 30)}»` : ""} üzün üstündədir — təmizləmə əsas obyekti (üzü) korlayır` };
+    }
     const a = sahe(b), cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2, en = b.x1 - b.x0, hund = b.y1 - b.y0;
     const zolaq = b.tip === "altyazi" || b.tip === "zolaq" || en >= 0.6;
     if (zolaq) {
@@ -311,7 +316,7 @@ function saxlaIcinde(q, saxla = []) {
 }
 // Seçimin sonunda: { qutular, sil, redd, yol } — yol: hansı tapma işlədi ("gemini+statik", "statik", "heç biri").
 // tam: bütöv klip (sahib/tam — video-menbe.cjs tamKlip): statik və Gemini tapması bütün pəncərəyə (TAM_PENCERE_S) baxır.
-async function tap(file, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {}, tam = false } = {}) {
+async function tap(file, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {}, tam = false, uzOrt = false } = {}) {
   const t0 = Date.now();
   const st = (deps.statik || statik)(file, { tam });
   const gm = await (deps.gemini || gemini)(file, { env, fetch: f, log, deps, tam });
@@ -325,7 +330,7 @@ async function tap(file, { env = process.env, fetch: f = globalThis.fetch, log =
   const g = gm.birge ? "gemini (kadr yoxlaması ilə bir sorğuda)" : "gemini";
   const yol = gm.qutular ? (st.xeta ? g : `${g}+statik`) : st.xeta ? "heç biri" : "statik";
   const uzler = gm.uzler || null;
-  return { ...qerar(qutular, uzler), qutular, uzler, yol, ...(kecici.length ? { kecici } : {}), ...(gm.xeta ? { gemXeta: gm.xeta } : {}), ...(st.sehne?.length ? { sehne: st.sehne.length } : {}), ms: Date.now() - t0 };
+  return { ...qerar(qutular, uzler, { uzOrt }), qutular, uzler, yol, ...(kecici.length ? { kecici } : {}), ...(gm.xeta ? { gemXeta: gm.xeta } : {}), ...(st.sehne?.length ? { sehne: st.sehne.length } : {}), ms: Date.now() - t0 };
 }
 
 // --- Montaj: mənbə qutusu → çıxış kadrının pikselləri və filtr ---------------------------------------------------------------
@@ -418,7 +423,11 @@ function yamaqlar(sil, m, W, Hh, blokUst) {
     if (!q || (q.y1 > blokUst - 10 && genis(q, W))) continue;   // kadrdan kənar və ya panelin altında
     const e = 6 + YUMSAQ, x = Math.max(0, q.x0 - e), y = Math.max(0, q.y0 - e), w = Math.min(W, q.x1 + e) - x, h = Math.min(Hh, q.y1 + e) - y;   // içi delogo-nu tam örtür, kənarı yumşaq
     const ew = w - (w % 2), eh = h - (h % 2), kic = Math.min(ew, eh);   // boxblur: luma radiusu ≤ ölçünün yarısı, xroma (yuv420) ≤ dörddə biri
-    if (kic > 8) out.push({ x, y, w: ew, h: eh, r: Math.max(1, Math.min(40, Math.floor(kic / 2) - 1)), rc: Math.max(1, Math.min(20, Math.floor(kic / 4) - 1)) });
+    if (kic > 8) {
+      const r = Math.max(1, Math.min(40, Math.floor(kic / 2) - 1)), rc = Math.max(1, Math.min(20, Math.floor(kic / 4) - 1));
+      // delogo yoxdur (uzUstu) — bulanıqlıq yazını oxunmaz etməlidir, amma üz kəskin zolaq almasın
+      out.push({ x, y, w: ew, h: eh, r: b.uzUstu ? Math.max(3, Math.min(24, Math.floor(kic / 3))) : r, rc: b.uzUstu ? Math.max(2, Math.min(12, Math.floor(kic / 6))) : rc });
+    }
   }
   return out;
 }
@@ -430,6 +439,7 @@ function filtr(sil, m, W, Hh, blokUst, rengHex) {
   for (const b of sil || []) {
     const q = cixisQutu(b, m, W, Hh);
     if (!q) continue;   // kəsmə pəncərəsindən kənardadır
+    if (b.uzUstu) continue;   // sahibin elementi: üzün üstündəki yazı yalnız yumşaq bulanıq yamaqla (delogo üzün üstündə zolaqlı iz qoyur)
     if (q.y1 > blokUst - 10 && genis(q, W)) { ort = Math.min(ort, q.y0 - 12); continue; }   // geniş zolaq blokun zonasında: üstündən kadrın sonuna qədər qeyri-şəffaf
     const x = Math.max(1, q.x0 - 4), y = Math.max(1, q.y0 - 4), w = Math.min(W - 2, q.x1 + 4) - x, h = Math.min(Hh - 2, q.y1 + 4) - y;
     if (w > 2 && h > 2) parts.push(`delogo=x=${x}:y=${y}:w=${w}:h=${h}`);
@@ -753,7 +763,7 @@ function qutuItir(file, q, { dur = 60 } = {}) {
   } catch { return 0; }
 }
 // Yad yazılar → { sil (əlavə qutularla), kes: [{ bas, son, metn }], izah } və ya { redd }.
-async function duzelt({ file, dur, yad, sil = [], uzler = [], planAt, env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {} }) {
+async function duzelt({ file, dur, yad, sil = [], uzler = [], planAt, env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {}, uzOrt = false }) {
   const yeni = [...sil], kes = [], izah = [];
   for (const g of yadQruplari(yad)) {
     const qutu = g.items.find(i => i.qutu)?.qutu || null;
@@ -782,7 +792,7 @@ async function duzelt({ file, dur, yad, sil = [], uzler = [], planAt, env = proc
     yeni.push(q);
     izah.push(`«${g.metn.slice(0, 40)}» statik (${g.kadrlar.join(", ")} s) — örtülür (x ${q.x0.toFixed(2)}–${q.x1.toFixed(2)}, y ${q.y0.toFixed(2)}–${q.y1.toFixed(2)})`);
   }
-  const d = qerar(yeni, uzler);
+  const d = qerar(yeni, uzler, { uzOrt });
   if (d.redd) return { redd: `örtülə bilmir: ${d.redd}` };
   const kesSum = kes.reduce((s, k) => s + (k.son - k.bas), 0);
   if (kesSum > dur * 0.5) return { redd: `kəsiləcək ${kesSum.toFixed(1)} s — klipin yarısından çoxu` };
@@ -935,7 +945,7 @@ async function main() {
   // seçimin yazdığı qutular (xeber.json ortuk.sil, ortuk.uzler) ilə həndəsə. Seçim bunu artıq rədd edir; bu, başqa yoldan gələnə sığortadır.
   try {
     const o = JSON.parse(fs.readFileSync(path.join(path.dirname(path.resolve(a2)), "xeber.json"), "utf8")).ortuk;
-    const b = (o?.sil || []).find(q => uzUstunde(q, o?.uzler || []));
+    const b = (o?.sil || []).find(q => !q.uzUstu && uzUstunde(q, o?.uzler || []));   // uzUstu: sahibin elementində üzün üstündəki yazı qəsdən bulanıq örtülür
     if (b) {
       console.log(`::error::video: yad örtük yoxlaması — təmizləmə yaması üzün üstündədir (${b.tip}${b.yazi ? ` «${String(b.yazi).slice(0, 30)}»` : ""}); video heç bir şəbəkəyə getmir`);
       bitir(false, "təmizləmə yaması üzün üstündədir"); process.exitCode = 1; return;
