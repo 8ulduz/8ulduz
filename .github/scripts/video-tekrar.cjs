@@ -148,6 +148,9 @@ const ICMAL = /^(Səhər|Axşam) icmalı(?!\p{L})/u;
 const BASLIQ_J = 0.8, BASLIQ_MIN_SOZ = 3;   // paylasim-nezaret.cjs hedd.basliqJ, hedd.basliqMinSoz
 function platformaTekrar(x, postlar, now, env = process.env, { cagiris: cg = "", eyniBasliq = true, sekilsiz = false, net = "" } = {}) {
   if (!x || !Array.isArray(postlar)) return "";
+  // Sahibin sildiyi video (silinibTekrar): silinən post platformanın siyahısında görünmür, ona görə ayrıca siyahı.
+  const sl = silinibTekrar(x, silinibOxu(env), now);
+  if (sl) return sl;
   const basliq = adi(cut(x.title, 300)), hava = x.tur === "hava" ? adi(String(x.title || "").split(":")[0]) : "";
   const VB = net ? require("./video-blok.cjs") : null, soz = VB ? VB.sozler(x.title) : [];
   const hd = {};
@@ -174,4 +177,79 @@ function platformaTekrar(x, postlar, now, env = process.env, { cagiris: cg = "",
   return h ? `platformada ${h}` : "";
 }
 
-module.exports = { HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, ICMAL, platformaTekrar, BASLIQ_J, BASLIQ_MIN_SOZ, clean, adi };
+// --- Sahibin sildiyi videolar və köhnə hadisə (sahib, 2026-12-09) -------------------------------------------------------------------------
+// «Yük maşını» videosu (iş 48226026206, Oxu.az Instagram klipi, IG DgttUfwAQzp): başqa saytlar onu bir gün əvvəl vermişdi, sahib postu sildi.
+// Silinən post platformanın siyahısında artıq görünmür (platformaTekrar onu tutmur) — elementi yenə paylaşmamaq üçün əl ilə siyahı:
+// .github/video-silinib.json { items: [{ id, title, text, urls: [...], tarix, qeyd }] }. Nömrə və ünvan uyğunluğu həmişəlikdir; eyni hadisə
+// (eyniXeber) SILINIB_GUN gün ərzində tutulur — eyni yerdə sonrakı başqa hadisə həmişəlik bağlanmasın. Söndürmək: VIDEO_SILINIB=0.
+const SILINIB_FAYL = require("path").join(__dirname, "..", "video-silinib.json"), SILINIB_GUN = 14;
+function silinibOxu(env = process.env) {
+  if (env.VIDEO_SILINIB === "0") return [];
+  try { const j = JSON.parse(require("fs").readFileSync(env.VIDEO_SILINIB_FAYL || SILINIB_FAYL, "utf8")); return Array.isArray(j?.items) ? j.items.filter(o => o && typeof o === "object") : []; }
+  catch { return []; }
+}
+// Ünvanın müqayisə forması: sxemsiz, «www.»-suz, sorğusuz, sonda «/»-suz, kiçik hərflə (Instagram qısa kodu böyük-kiçik hərfə həssasdır — saxlanır).
+const unvan = u => String(u || "").trim().replace(/^https?:\/\//i, "").replace(/^(www|m|mobile)\./i, "").replace(/[?#].*$/, "").replace(/\/+$/, "");
+const unvanlar = x => [x?.url, x?.link, x?.sourceUrl, x?.menbeUrl, x?.menbeVideo?.url, x?.menbeVideo?.link, x?.esli?.url, ...(Array.isArray(x?.urls) ? x.urls : [])].map(unvan).filter(Boolean);
+// Eyni xəbər (başqa saytın eyni hadisə haqqında başlığı): hadiseIzi/eyniIz tutursa və ya ən azı 1 ortaq güclü ad (yer, adam) və onun
+// yanında ən azı 2 ortaq məzmun kökü (4 hərf; ümumi sözlər sayılmır). «Buzovnada küçəni su basdı, kamaz hasarı uçurdu» (Report.az) və
+// «Bakıda yük maşınının yaratdığı dalğa hasarı uçurub» (mətndə Buzovna) — buzo + hasa, uçur. «Lənkəranda maşın hasara çırpıldı» ortaq adsızdır.
+const UMUMI4 = new Set(("vide olub edib veri baş etdi olan kimi üçün daha sonr zama görü kame hadi qəsə şəhə rayo kənd əraz yerd yerl " +
+  "bild xəbə məlu ilə barə artı haqq gün saat dəqi ayın ilin bu gü").split(" "));
+const kok4 = s => [...new Set((clean(s).toLocaleLowerCase("az").match(/[\p{L}\p{N}]{4,}/gu) || []).map(w => w.slice(0, 4)).filter(w => !UMUMI4.has(w)))];
+function eyniXeber(a, b) {
+  if (!a || !b) return null;
+  const ia = hadiseIzi(a), ib = hadiseIzi(b), ey = eyniIz(ia, ib) || eyniIz(ib, ia);
+  if (ey) return { niye: `ortaq adlar: ${ey.ortaq.slice(0, 4).join(", ")}` };
+  const ad = ia.ad.filter(k => ib.ad.includes(k));
+  if (!ad.length) return null;
+  const adK = new Set(ad.map(k => k.slice(0, 4)));
+  const ka = kok4(`${clean(a.title)} ${clean(a.text || a.summary || "").slice(0, GOVDE)}`), kb = new Set(kok4(`${clean(b.title)} ${clean(b.text || b.summary || "").slice(0, GOVDE)}`));
+  const ortaq = ka.filter(k => kb.has(k) && !adK.has(k));
+  return ortaq.length >= 2 ? { niye: `ortaq ad ${ad.slice(0, 2).join(", ")}, ortaq sözlər ${ortaq.slice(0, 4).join(", ")}` } : null;
+}
+// Namizəd sahibin sildiyi elementdirsə səbəb, deyilsə "".
+function silinibTekrar(x, list, now = Date.now()) {
+  if (!x || !Array.isArray(list) || !list.length) return "";
+  const id = String(x.id || ""), xu = new Set(unvanlar(x));
+  for (const o of list) {
+    const ad = clean(o.title).slice(0, 80) || String(o.id || "");
+    if (id && o.id && String(o.id) === id) return `sahib bu videonu silib («${ad}», ${o.tarix || "?"}) — bir də paylaşılmır`;
+    const ou = unvanlar(o).find(u => xu.has(u));
+    if (ou) return `sahib bu mənbə videosunu silib («${ad}», ${ou}) — bir də paylaşılmır`;
+    const t = Date.parse(o.tarix || "");
+    if (x.tur === "hava" || (Number.isFinite(t) && now - t > SILINIB_GUN * 86400e3)) continue;
+    const e = eyniXeber(o, x);
+    if (e) return `sahibin sildiyi videonun hadisəsidir («${ad}»; ${e.niye}) — bir də paylaşılmır`;
+  }
+  return "";
+}
+
+// Köhnə hadisə (sahib, 2026-12-09: «yük maşını» səhər 08:21-də getdi, mənbədə gecə 00:39-da, başqa saytlarda bir gün əvvəl çıxmışdı):
+// avtomatik seçilən xəbər videosu hadisənin İLK görünməsindən VIDEO_KOHNE_DEQ (180) dəqiqə sonra getmir. İlk görünmə — namizədin öz dərc
+// vaxtı, onun lentdəki qrupu (alts) və eyni hadisə haqqında lentdəki (data/news.json) və saytların YouTube videolarındakı (data/video.json)
+// ən erkən dərc. Sahibin göndərdiyi (sahib) və xəbər olmayan videolar (hava, kino, maraqlı, hesab, futbol) sayılmır. Söndürmək: VIDEO_KOHNE_DEQ=0.
+const KOHNE_TUR = new Set(["", "xeber", "kanal", "x", "dunya", "qaynar"]);
+function ilkGorunme(x, { articles = [], videolar = [] } = {}) {
+  let ilk = { t: Date.parse(x?.publishedAt || ""), menbe: x?.source || x?.channel || "mənbə", title: clean(x?.title) };
+  if (!Number.isFinite(ilk.t)) ilk = { t: Infinity, menbe: "", title: "" };
+  const bax = (o, menbe) => { const t = Date.parse(o?.publishedAt || ""); if (Number.isFinite(t) && t < ilk.t) ilk = { t, menbe, title: clean(o.title) }; };
+  for (const a of Array.isArray(x?.alts) ? x.alts : []) bax(a, a?.source || "lentdəki qrup");
+  for (const a of [...(articles || []), ...(videolar || [])]) {
+    if (!a || a.id === x?.id || !(Date.parse(a.publishedAt || "") < ilk.t)) continue;
+    if (unvanlar(a).some(u => unvanlar(x).includes(u)) || eyniXeber(x, a)) bax(a, a.source || a.channel || "?");
+  }
+  return Number.isFinite(ilk.t) ? ilk : null;
+}
+function kohneRedd(x, { articles = [], videolar = [], now = Date.now(), env = process.env } = {}) {
+  const hedd = Number(env.VIDEO_KOHNE_DEQ ?? 180);
+  if (!x || x.sahib || x.sahibId || !(hedd > 0) || !KOHNE_TUR.has(String(x.tur || ""))) return "";
+  const ilk = ilkGorunme(x, { articles, videolar });
+  if (!ilk) return "";
+  const deq = Math.round((now - ilk.t) / 60e3);
+  if (deq <= hedd) return "";
+  const kim = ilk.title && ilk.title !== clean(x.title) ? `${ilk.menbe}: «${ilk.title.slice(0, 80)}»` : ilk.menbe;
+  return `köhnə hadisə — ilk dəfə ${deq} dəq əvvəl çıxıb (${kim}), hədd ${hedd} dəq`;
+}
+
+module.exports = { silinibOxu, silinibTekrar, eyniXeber, ilkGorunme, kohneRedd, SILINIB_GUN, unvan, HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, ICMAL, platformaTekrar, BASLIQ_J, BASLIQ_MIN_SOZ, clean, adi };

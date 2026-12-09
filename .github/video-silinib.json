@@ -1,0 +1,18 @@
+{
+  "_izah": "Sahibin platformalardan sildiyi videolar — heç bir şəbəkəyə bir də paylaşılmır (video-tekrar.cjs silinibTekrar). Nömrə (id) və ünvan (urls) həmişəlik, eyni hadisə 14 gün tutulur. Yeni sətir: id (xeber.json-un id-si), title, text, urls (mənbə və bizim postlar), tarix (ISO), qeyd.",
+  "items": [
+    {
+      "id": "660b24c814c87eea",
+      "title": "Bakıda yük maşınının yaratdığı dalğa hasarı uçurub",
+      "text": "Bakı şəhəri Buzovna qəsəbəsində yağışdan sonra su basmış ərazidə yük maşınının təhlükəli hərəkəti kameraya düşüb. Maşının hərəkəti zamanı yaratdığı güclü dalğa hasarı uçurub.",
+      "urls": [
+        "https://www.instagram.com/reel/Dgs4b1WIPhH/",
+        "https://www.instagram.com/reel/DgttUfwAQzp/",
+        "https://www.youtube.com/shorts/1TJz1utmBxQ",
+        "https://news24.az/hadise/bileceride-yagis-suyu-hasari-asirdi-video"
+      ],
+      "tarix": "2026-12-09T04:21:37Z",
+      "qeyd": "Sahib 2026-12-09 Instagram-dan sildi (köhnə xəbər: Report.az 2026-12-08 13:07, Oxu.az 2026-12-09 00:39 Bakı vaxtı). İş 48226026206; yalnız Instagram-a getmişdi (IG 17906729826655740)."
+    }
+  ]
+}
