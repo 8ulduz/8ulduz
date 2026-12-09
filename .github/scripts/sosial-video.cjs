@@ -2332,7 +2332,7 @@ function tekrarYaz({ state, x, tk, res, t, ids }) {
   if (Object.keys(ids).length) e.i = { ...(e.i || {}), ...ids };
   if (x.tur !== "hava" && !state.hd?.[x.id]) (state.hd ||= {})[x.id] = { t, title: S.clean(x.title).slice(0, 160), ...hadiseIzi(x) };
   if (x.qaynar) { const q = (state.qv ||= {})[x.id]; if (q) q.nets = [...new Set([...(q.nets || []), ...res.posted])]; else state.qv[x.id] = { t, ilk: x.qaynar.ilk, siqnal: x.qaynar.siqnal, say: x.qaynar.say, title: x.title, nets: res.posted }; }
-  if (x.sahibId && !state.sq?.[String(x.sahibId)]?.s) { const sid = String(x.sahibId); (state.sq ||= {})[sid] = { ...VD.sahibGiris(state, sid), s: 1, p: 0, t, nets: res.posted.join("+") }; }
+  { const sid = VD.sahibSidOf(x); if (sid && !state.sq?.[sid]?.s) { (state.sq ||= {})[sid] = { ...VD.sahibGiris(state, sid), s: 1, p: 0, t, nets: res.posted.join("+") }; } }
 }
 
 // Uğursuz şəbəkəyə ikinci cəhdin planı (koordinator, 2026-12-03 — f): «sonra göndər» modulu (video-sonra.cjs planla; video-material)
@@ -2497,7 +2497,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
     dur: Number(meta.duration) || 0, orijinal: Boolean(meta.orijinal_ses), ...(meta.qisaKlip ? { qisa: true } : {}) };
   if (x.qaynar && res.posted.length) (state.qv ||= {})[x.id] = { t, ilk: x.qaynar.ilk, siqnal: x.qaynar.siqnal, say: x.qaynar.say, title: x.title, nets: res.posted };
   // Sahibin elementi növbədə yalnız indi «getdi» olur: FB və ya IG-yə getdi (koordinator, 2026-12-03 — seçimdə s: 1 yazılırdı, düşən iş elementi itirirdi).
-  if (x.sahibId && res.posted.length) { const sid = String(x.sahibId); (state.sq ||= {})[sid] = { ...VD.sahibGiris(state, sid), s: 1, p: 0, t, nets: res.posted.join("+") }; }
+  { const sid = VD.sahibSidOf(x); if (sid && res.posted.length) { (state.sq ||= {})[sid] = { ...VD.sahibGiris(state, sid), s: 1, p: 0, t, nets: res.posted.join("+") }; } }
   // Sahibin Telegram tapşırığı paylaşıldı: IG/FB linki sahibə (sahib-bot.cjs paylasildi). Alınmasa paylaşıma təsir etmir.
   if (x.sahibBot && res.posted.length) { const ok = await require("./sahib-bot.cjs").paylasildi(env, x, links, f).catch(() => false); log(`video: sahibin tapşırığı paylaşıldı — sahibə ${ok ? "yazıldı" : "yazılmadı (SAHIB_TELEGRAM və ya bot)"}`); }
   // Hadisənin izi (hadiseTekrar): gedən hər video (hava xaric), HADISE_H saat.
