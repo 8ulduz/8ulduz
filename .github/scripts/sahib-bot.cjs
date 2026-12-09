@@ -540,7 +540,8 @@ async function xHesabsiz(ctx, ek, sinaq) {
   if (metnKat(metn).length < 8) return null;
   const say = new Map(), artir = (a, n = 1) => { const h = String(a || "").replace(/^@/, ""); if (/^[A-Za-z0-9_]{1,15}$/.test(h)) say.set(h, (say.get(h) || 0) + n); };
   for (const h of readJson(path.join(ctx.root, ".github", "x-isti-hesablar.json"))?.hesablar || []) artir(h.a, 50);
-  for (const it of [...repoSiyahi(ctx), ...(() => { try { return ctx.novbe.oxu().data.items; } catch { return []; } })()]) artir(it.a, 40);
+  const sahibHesab = new Set();
+  for (const it of [...repoSiyahi(ctx), ...(() => { try { return ctx.novbe.oxu().data.items; } catch { return []; } })()]) { artir(it.a, 40); if (it.a) sahibHesab.add(String(it.a).replace(/^@/, "")); }
   try { for (const it of await canliReels(ctx)) artir(it.a); } catch {}
   const hesablar = [...say].sort((x, y) => y[1] - x[1]).slice(0, Number(ctx.env.SAHIB_X_HESAB_SAY || 25)).map(x => x[0]);
   ctx.log(`sahib-bot: hesabsız axtarış — ${hesablar.length} tanış hesab: ${hesablar.slice(0, 12).join(", ")}…`);
@@ -548,7 +549,7 @@ async function xHesabsiz(ctx, ek, sinaq) {
   let baxildi = 0;
   for (const h of hesablar) {
     if (Date.now() - t0 > butce) break;
-    const r = await xLent({ ...ctx, env: { ...ctx.env, SAHIB_X_SEHIFE: String(maxS), SAHIB_X_CEHD: ctx.env.SAHIB_X_HESABSIZ_CEHD || "3" } }, h, res => res.some(p => (xAdayi(p, metn)?.bal || 0) >= 0.95));
+    const r = await xLent({ ...ctx, env: { ...ctx.env, SAHIB_X_SEHIFE: String(sahibHesab.has(h) ? Math.max(maxS, Number(ctx.env.SAHIB_X_HESABSIZ_SAHIB_SEHIFE || 4)) : maxS), SAHIB_X_CEHD: ctx.env.SAHIB_X_HESABSIZ_CEHD || "3" } }, h, res => res.some(p => (xAdayi(p, metn)?.bal || 0) >= 0.95));
     baxildi++;
     const a = r.posts.map(p => xAdayi(p, metn)).filter(x => x && x.bal >= 0.9).sort((x, y) => y.bal - x.bal)[0];
     if (a) return { item: a, menbe: `X-də @${h} hesabının lenti (hesab ekranda görünmürdü, tanış hesablar axtarıldı)${a.sitat ? " (sitat edilən paylaşımın videosu)" : ""}` };
