@@ -2,25 +2,6 @@
  "v": 1,
  "items": [
   {
-   "id": "9eef67a3aeeee3a2",
-   "run": "48253107207",
-   "t": 1796802397,
-   "title": "Zaqatalada dirək qara tab gətirməyib aşdı - VİDEO - YENİLƏNİB",
-   "ad": [
-    "zaqat"
-   ],
-   "b": [
-    "zaqat"
-   ],
-   "i": [
-    "açıldı"
-   ],
-   "z": [],
-   "y": [
-    "zaqat"
-   ]
-  },
-  {
    "id": "bf4c72499a044673",
    "run": "48256242888",
    "t": 1796804391,
@@ -43,6 +24,29 @@
    "y": [
     "ismay"
    ]
+  },
+  {
+   "id": "1b26c1c9fa71b727",
+   "run": "48257815073",
+   "t": 1796805647,
+   "title": "20 Yanvar dairəsində yol çöküb və avtomobillər zədələnib",
+   "ad": [
+    "yanva",
+    "tbili",
+    "avtom",
+    "yolla"
+   ],
+   "b": [
+    "yanva"
+   ],
+   "i": [],
+   "z": [
+    [
+     "avtom",
+     "yolla"
+    ]
+   ],
+   "y": []
   }
  ]
 }
