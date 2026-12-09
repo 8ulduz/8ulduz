@@ -126,7 +126,7 @@ test("owner's queue: a clip that does not fit 3 minutes whole is rejected (not w
   assert.deepEqual(VD.sahibUzunlar({}, { items, maxS: 176 }), ["uzun: klip 190 s — 3 dəqiqədən uzundur, yarımçıq kəsilmir (rədd)"]);
   const vd = read(".github/scripts/video-dunya.cjs");
   // 2026-12-07: bizim xəta ilə SAHIB_CEHD-ə çatan element bağlanmır (video-dunya.cjs SAHIB_BIZIM); 3 dəqiqə qaydası eynidir.
-  assert.match(vd, /const redd = it => \{ const e = giris\(it\); return \(Number\(e\.n\) >= SAHIB_CEHD && !e\.bizim\) \|\| Number\(it\.dur\) > maxS; \};/);
+  assert.match(vd, /const redd = it => \{ const e = giris\(it\); return \(Number\(e\.n\) >= SAHIB_CEHD && !e\.bizim\) \|\| Number\(it\.dur\) > maxS( \|\| eman\(it\))?; \};/);
   assert.ok(!/montaj bütöv \$\{maxS\} s göstərir/.test(vd), "uzun element artıq gözləmir");
   assert.match(read(".github/scripts/sosial-video.cjs"), /for \(const s of VD\.sahibUzunlar\(state, \{ maxS: sahibMaxS\(\) \}\)\) if \(!sahibUzunYazildi\.has\(s\)\)/);
 });

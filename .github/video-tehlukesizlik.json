@@ -1,0 +1,12 @@
+{
+ "_izah": "Təhlükəsizlik bloku (sahib, 2026-12-09): çılpaqlıq/uşaq, qan/meyit və ya siyasi qırmızı xətt səbəbilə rədd olunan element AVTOMATİK təkrar sınanmır (tekrar sayğacı, keş atlama, bot «tekrar» yamağı onu açmır). Burada qalıcı siyahı: items — { id, hash (video.mp4-ün sha256-sı, istəyə bağlı), link, sebeb, tarix }; seçimdə və HƏR şəbəkəyə (YouTube/TikTok-un sonra göndəri daxil) paylaşımdan əvvəl yoxlanır. istisna — sahibin açıq istisnası { id, link, qeyd, tarix }: blokdan və vəziyyətdəki təhlükəsizlik rəddindən üstündür. Modul: .github/scripts/video-eman.cjs.",
+ "items": [],
+ "istisna": [
+  {
+   "id": "2129566527934370005",
+   "link": "https://x.com/Rainmaker1973/status/2129566527934370005",
+   "qeyd": "sahib istisnası: əlil arabasında qız və balaca oğlan videosu yaxşı videodur, bloklanmır",
+   "tarix": "2026-12-09T11:10:00Z"
+  }
+ ]
+}

@@ -729,6 +729,7 @@ function eyniHadise(x, y) {
 }
 // Hadisə təkrarı (koordinator, 2026-12-02) və platformanın öz siyahısı: video-tekrar.cjs (YouTube və TikTok da işlədir).
 const VTK = require("./video-tekrar.cjs");
+const VE = require("./video-eman.cjs");
 const VDG = require("./video-dogrula.cjs");
 const VAI = require("./video-ai.cjs");   // süni intellekt görüntü qapısı (dogrulaSec-də başlığın yoxlaması ilə paralel)
 const VTC = require("./video-tecili.cjs"), VTL = require("./video-tecili-lent.cjs");
@@ -1732,6 +1733,8 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     // Sahibin sildiyi video (video-silinib.json; sahib, 2026-12-09) və köhnə hadisə (ilk görünmədən VIDEO_KOHNE_DEQ dəqiqə; sahibin
     // göndərdiyi sayılmır): klipə baxmadan atılır, eyni dövrədə növbəti namizəd.
     if (x && !usq) usq = VTK.silinibTekrar(x, VTK.silinibOxu(env), args.now);
+    // Qalıcı təhlükəsizlik bloku (video-eman.cjs; sahib, 2026-12-09): təhlükəsizlik səbəbilə rədd olunan element seçilmir (istisna yoxdursa).
+    if (x && !usq) usq = VE.blokSebebi(x, { env, state: args.state }) || usq;
     if (x && !usq) usq = VTK.kohneRedd(x, { articles: args.articles, videolar: saytVideolari(), now: args.now, env });
     if (x && !usq && dy) { const b = VB.blokSebebi(x, dy, args.now, { tr: Boolean(trk?.tr), iz: hadiseIzi(x) }); if (b) usq = b; }
     // Başlıq 2 sətir (sahib, 2026-12-06; video-xeber.cjs BASLIQ): başlıq da, qısa başlıq da sığmırsa montaj videonu hazırlamaz — klipə
@@ -2467,7 +2470,9 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
     if (meta.title && VDG.oxsar(meta.title, yoxlanan.title) < 0.75) { log(`::error::video: başlığın dəqiqliyi — videonun başlığı (video.json) yoxlanan başlıq deyil: «${S.clean(meta.title).slice(0, 120)}» — paylaşılmır`); return { posted: [], failed: [], blok: "başlıq: video.json başqa başlıqdır" }; }
   }
   // Dayandırılmış sahib elementi (xeber.json/video.json «dayan»): yalnız önizləmədir, heç bir şəbəkəyə getmir (ikinci bağlılıq; birincisi xHazirla).
-  if (x.dayan || meta.dayan) { log(`::error::video: sahibin növbəsində dayandırılıb — paylaşılmır (${String(x.dayan || meta.dayan).slice(0, 160)})`); return { posted: [], failed: [], dayan: true }; }
+  // Qalıcı təhlükəsizlik bloku: HƏR şəbəkədən əvvəl (YouTube/TikTok-un sonra göndəri də paylaşımdan sonra planlanır — burada bağlananda planlanmır).
+  { const eb = VE.blokSebebi({ ...meta, ...x }, { env, state, dir }); if (eb) { log(`::error::video: ${eb} — heç bir şəbəkəyə paylaşılmır`); return { posted: [], failed: [], dayan: eb }; } }
+    if (x.dayan || meta.dayan) { log(`::error::video: sahibin növbəsində dayandırılıb — paylaşılmır (${String(x.dayan || meta.dayan).slice(0, 160)})`); return { posted: [], failed: [], dayan: true }; }
   // Maraqlı rubrika söndürülüb (2026-11-26): hazır video da şəbəkəyə getmir (yalnız MARAQLI_VIDEO=1 açır).
   // Kino (video-kino.cjs): canlı paylaşım sahib iki nümunəni bəyənənə qədər bağlıdır — yalnız KINO_VIDEO=1 açır (iş axını da yoxlayır).
   if (x.tur === "kino" && env.KINO_VIDEO !== "1") { log("video: kino videosunun canlı paylaşımı bağlıdır (KINO_VIDEO=1 açır) — paylaşılmır"); return { posted: [], failed: [] }; }
@@ -2498,6 +2503,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
       if (tc && state?.[net.name]?.[x.id]) { log(`${net.name}: təkrar cəhd lazım deyil — video artıq paylaşılıb (vəziyyət)`); return null; }
       // Sahibin sildiyi video (video-silinib.json): platformanın siyahısı oxunmasa da getmir.
       { const sl = VTK.silinibTekrar(x, VTK.silinibOxu(env), saat()); if (sl) { log(`${net.name}: video ötürülür (${sl})`); return null; } }
+      { const eb = VE.blokSebebi(x, { env, state: null, dir }); if (eb) { log(`${net.name}: video ötürülür (${eb})`); return null; } }
       // Kino: platforma xəbərdarlığından sonra həmin platformada dayanır (nəzarətçinin «kino» bloku, video-blok.cjs) və ya KINO_<ŞƏBƏKƏ>=0.
       if (x.tur === "kino") { const k = VB.kinoBlok(dyP, net.name, now) || (env[`KINO_${net.name.toUpperCase()}`] === "0" ? `KINO_${net.name.toUpperCase()}=0` : ""); if (k) { log(`${net.name}: kino videosu bu şəbəkədə dayandırılıb (${k})`); return null; } }
       if (x.tur === "hesab" && VHS.sebekeSondu(net.name, env)) { log(`${net.name}: hesab videosu bu şəbəkədə söndürülüb (HESAB_${net.name.toUpperCase()}=0)`); return null; }

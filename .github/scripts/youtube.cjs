@@ -50,6 +50,7 @@ const MARK = Buffer.from("8ulduz.az");
 // pəncərəsi ilə açır (Shorts təsvirində keçid basılmır; adi baxış səhifəsində basılır). VED, CHANNEL — az profilininki.
 const { dil, videonunDili, fmt } = require("./video-dil.cjs");
 const VTK = require("./video-tekrar.cjs");
+const VE = require("./video-eman.cjs");
 const VSN = require("./video-sonra.cjs");
 const VED = Object.fromEntries(Object.entries(dil("az").abune).map(([k, v]) => [k, v.ved]));
 const CHANNEL = dil("az").youtube.kanal;
@@ -562,6 +563,8 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   const src = clean(v.m.source).slice(0, 60);
   const remember = (vid, dup = false) => { posted[v.id] = { t: sec, v: vid || "?", n: v.name, k: novOf(v.m) === "dunya" ? "dunya" : kindOf(v.m), ...(src ? { s: src } : {}), ...(v.m.sahib ? { sh: 1 } : {}), ...(v.pille === 0 && !v.prio ? { q: 1 } : {}), ...(dup ? { d: 1 } : {}) }; posted[v.h] = { t: sec }; if (!v.m.sinaq) posted[v.t] = { t: sec }; };
 
+  // Qalıcı təhlükəsizlik bloku (video-eman.cjs; sahib, 2026-12-09): sonra göndər də daxil heç bir yükləmə — istisna yoxdursa.
+  { const eb = VE.blokSebebi(v.m, { env, fayl: v.file || v.mp4 || "" }); if (eb) { remember("", true); ctx.log(`youtube: ötürülür (${eb}) — ${v.name}`); res.skipped.push([v.id, eb]); return res; } }
   // Keş itsə də təkrar olmasın: kanalın son 50 videosunda eyni başlıq və ya eyni keçid varsa yüklənmir.
   if (READ_SCOPE.test(tok.scope)) {
     const ch = await channel(f, tok.access);
