@@ -3,7 +3,7 @@ name: Sahib axtarışının canlı yoxlaması
 # (2026-12-09: «Tapılmadı» düzəlişindən sonra 6 real hal). Əl ilə: Actions → bu iş → Run.
 on:
   workflow_dispatch: {}
-  push: { branches: [xaxtar-lookup], paths: [".github/scripts/sahib-bot.cjs", ".github/scripts/sahib-axtar-yoxla.cjs"] }
+  push: { branches: [xaxtar-lookup], paths: [".github/scripts/sahib-bot.cjs", ".github/scripts/sahib-axtar-yoxla.cjs", ".github/workflows/sahib-axtar-yoxla.yml"] }
 permissions:
   contents: read
 jobs:
