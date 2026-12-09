@@ -131,10 +131,10 @@ class UpdaterWiring(unittest.TestCase):
 
     def test_tagging_runs_before_policy_gate_and_in_archive(self):
         src = (pathlib.Path(__file__).resolve().parent.parent / "updater.py").read_text(encoding="utf-8")
-        tag, gate = src.index("articles = movzu.tag_rows(articles)"), src.index("articles, dropped = content_policy.enforce(articles)")
+        tag, gate = src.index("articles = movzu.tag_rows(articles, ROOT) if movzu else articles"), src.index("articles, dropped = content_policy.enforce(articles)")
         self.assertLess(tag, gate)
         self.assertIn('"tp")', src[src.index("ARCHIVE_FIELDS = "):][:200])
-        self.assertIn("update_topic_names]", src)  # şəbəkə sorğusu yalnız yavaş dövrədə
+        self.assertIn("update_topic_names, update_archive", src)  # şəbəkə sorğusu yalnız yavaş dövrədə
 
 
 if __name__ == "__main__":

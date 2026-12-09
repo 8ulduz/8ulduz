@@ -31,6 +31,7 @@ jobs:
             updater.py
             content_policy.py
             reader_content.py
+            movzu.py
             assets/content-policy.js
             .github/scripts/zugulba_yoxla.py
           sparse-checkout-cone-mode: false

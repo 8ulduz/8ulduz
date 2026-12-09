@@ -62,7 +62,7 @@ export SHARE_PAGES=1         # updater.py hər xəbərə x/<id>.html paylaşma s
 export NEWS_LANG_FILES=1     # updater.py tam lenti dil üzrə yazır (news.json = azərbaycanca + xarici idman, news.en/ru/tr.json = o dil) və status.json-a "newsLangs" qoyur; hamısı main-ə gedir (publish_main data/-nı olduğu kimi köçürür)
 export SOCIAL_LOOP=1         # updater.py rəsmi hesabların yazılarını yavaş dövrədə yığmır (social_loop --social hər dəqiqə), status.json-a "social" möhürü qoyur; push_live social.json-u da göndərir
 export OZ_DERC=1             # updater.py 8ulduz-un öz xəbərlərini dərc edir (sahib 2026-11-12: «Bəli, yandır»): yavaş dövrədə dərc dövrəsi, lentə yalnız səhifəsi saytda olan sətirlər (own_rows_live). Söndürmək üçün bu sətir silinir: növbəti dövrədə öz sətirlər lentdən çıxır
-CODE_FILES="updater.py reader_content.py content_policy.py assets/content-policy.js .github/scripts/check_outputs.py"
+CODE_FILES="updater.py reader_content.py content_policy.py movzu.py assets/content-policy.js .github/scripts/check_outputs.py"
 # Öz xəbərlərin dərc hissəsi və modulları (sahib 2026-11-12: «Sayta qoşmağa başla»): kod qovluğuna köçürülür ki, updater.py-ın
 # yavaş addımı (update_own_news) onları oradan import edə bilsin; addım yalnız yuxarıdakı açarla işləyir.
 # Köhnə .lkg nüsxəsində bu fayllar olmaya bilər: copy_code olmayan faylı buraxır, same_code «fərqli» deyir.

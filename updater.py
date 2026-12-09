@@ -14,7 +14,11 @@ import collections, json, re, pathlib, hashlib, datetime, email.utils, html, sys
 import urllib.request, urllib.parse, urllib.error, base64, zlib
 import xml.etree.ElementTree as ET
 import content_policy
-import movzu
+try:  # QIRMIZI XƏTT 1: mövzu modulu açılmasa da lent yenilənir (etiketsiz)
+    import movzu
+except Exception as _e:
+    print("  ! movzu.py:", type(_e).__name__, _e)
+    movzu = None
 from reader_content import update_reader
 from concurrent.futures import ThreadPoolExecutor, wait
 import threading
@@ -3351,7 +3355,7 @@ def update_archive(now=None):
         if slug in BACKLOG_SECTIONS:
             kept = fill_archive_images(kept, images)
         if slug == "idman":  # arxivdəki köhnə xəbərlər də təzə lüğətlə yenidən etiketlənir (yeni komanda, tapılan ad)
-            kept = movzu.tag_rows(kept)
+            kept = movzu.tag_rows(kept, ROOT) if movzu else kept
         ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
         _write_atomic(path, json.dumps({"at": now, "grouped": 2, "articles": kept}, ensure_ascii=False, separators=(",", ":")))
         for old in aliases:  # köhnə fayl boşalır: növbəti dəfə eyni xəbər yenidən köçürülməsin
@@ -3708,7 +3712,7 @@ def slow_cycle():
     social = [] if os.environ.get("SOCIAL_LOOP") else [update_social]
     # update_own_news: yalnız OZ_DERC=1 ilə işləyir (yuxarıda); məzənnədən sonra, çünki təzə data/markets.json-u oxuyur.
     steps = [update_official_leads, compute_groups, update_chronicle_proofs, update_markets, update_own_news, resolve_undated, record_time_origins, verify_source_times, *social, update_video, update_football, update_live_scores, update_sports,
-             lambda: fill_og_images(drop_dead_images(articles)), verify_images, retire_reader, refresh_slow_feeds, update_city_data, write_public, update_archive, update_team_pages, update_topic_names]
+             lambda: fill_og_images(drop_dead_images(articles)), verify_images, retire_reader, refresh_slow_feeds, update_city_data, write_public, update_topic_names, update_archive, update_team_pages]
     for step in steps:
         try:
             step()
@@ -3730,7 +3734,7 @@ def fetch_json(url, timeout=TIMEOUT):
 
 def update_topic_names():
     """Yavaş addım: liqalara yeni düşən komandaların az/ru/tr adları Wikidata-dan (movzu.research → data/movzu-adlar.json)."""
-    n = movzu.research()
+    n = movzu.research(ROOT) if movzu else 0
     if n:
         print(f"Mövzu adları: {n} komanda araşdırıldı")
 
@@ -8969,7 +8973,7 @@ def main(fast=False):
         print("  ! ölü link:", type(e).__name__, flush=True)
     articles = merge_own_rows(articles, read_own_rows())  # öz xəbərlər (yalnız OZ_DERC=1; fayl oxunur): qapıdan əvvəl qatılır, qapıdan onlar da keçir
     # İdman xəbərinin mövzuları (transfer, komanda): xəbər gələn anda, yalnız fayl oxunur (movzu.py; sahib 2026-12-09). Xəta lenti dayandırmır.
-    articles = movzu.tag_rows(articles)
+    articles = movzu.tag_rows(articles, ROOT) if movzu else articles
     articles, dropped = content_policy.enforce(articles)
     stats["articles"], stats["policyDropped"] = len(articles), dropped
     save_sources(source_rows)
