@@ -2,34 +2,26 @@
  "v": 1,
  "items": [
   {
-   "id": "f280c68cdd4a6ee5",
-   "run": "48284720006",
-   "t": 1796814205,
-   "title": "İnternet protokollarının necə işlədiyini göstərən faydalı sayt",
-   "ad": [],
-   "b": [],
-   "i": [],
-   "z": [],
-   "y": []
-  },
-  {
-   "id": "bf98843ab579b15c",
-   "run": "48288808044",
-   "t": 1796816470,
-   "title": "Lesterşirdə maskalı şəxslər çatdırılma avtomobilini qarət ediblər",
+   "id": "0b3f8a00b56a25dc",
+   "run": "48315098000",
+   "t": 1796824612,
+   "title": "Bakıda yaranan nəqliyyat sıxlığı xüsusi təyinatlı avtomobillərin hərəkətini çətinləşdirib",
    "ad": [
-    "brita",
-    "leste"
+    "nərim",
+    "faiq",
+    "yusif"
    ],
    "b": [],
    "i": [],
    "z": [
     [
-     "brita",
-     "leste"
+     "faiq",
+     "yusif"
     ]
    ],
-   "y": []
+   "y": [
+    "nərim"
+   ]
   }
  ]
 }
