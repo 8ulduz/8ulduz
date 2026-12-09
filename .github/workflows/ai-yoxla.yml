@@ -1,0 +1,24 @@
+name: SI qapısının kalibrovkası
+# Süni intellekt görüntü qapısının (video-ai.cjs) canlı sınağı — real Gemini, heç nə yazılmır, heç nə paylaşılmır, heç kimə mesaj getmir.
+# Əl ilə: Actions → bu iş → Run (elementlər: «x:<status nömrəsi>», «art:<iş nömrəsi>:video.mp4», «url:<mp4>», boşluqla).
+on:
+  workflow_dispatch:
+    inputs:
+      elementler: { description: "Boşluqla ayrılmış elementlər", required: true, type: string }
+permissions:
+  contents: read
+  actions: read
+jobs:
+  yoxla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GH_TOKEN: ${{ github.token }}
+          ELEMENTLER: ${{ inputs.elementler }}
+        run: node .github/scripts/ai-yoxla.cjs $ELEMENTLER
