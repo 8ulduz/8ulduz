@@ -243,6 +243,9 @@ def research(root=None, fetch_json=None, now=None, limit=RESEARCH_MAX, seconds=R
     """Yavaş addım: lüğətdə az/ru/tr adı olmayan komandaları Wikidata-da axtarır və data/movzu-adlar.json-a yazır.
     Tapılmayan komanda 7 gün sonra yenidən sınanır. Qaytarır: bu dövrədə araşdırılan komanda sayı."""
     root, now = pathlib.Path(root or ROOT), now or time.time()
+    # Şəbəkə yalnız pipeline-da (pipeline.sh: MOVZU_ARASDIR=1): testlər və yerli işə salma Wikidata-ya getmir, data/-ya yazmır.
+    if fetch_json is None and os.environ.get("MOVZU_ARASDIR") != "1":
+        return 0
     if fetch_json is None:
         import updater
         fetch_json = lambda url: updater.fetch_json(url, timeout=15)

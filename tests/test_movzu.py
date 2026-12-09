@@ -116,6 +116,16 @@ class Research(unittest.TestCase):
         self.assertEqual(movzu.research(root, fetch_json=fake, now=2000), 0)  # tapılanlar yenidən soruşulmur
         self.assertEqual(calls, [])
 
+    def test_without_pipeline_flag_no_network_and_no_file(self):
+        # CI 2026-12-09: yavaş dövrə testləri real ROOT ilə işləyir — araşdırma şəbəkəyə getməməli, data/-ya yazmamalı
+        import os
+        root = _root()
+        os.environ.pop("MOVZU_ARASDIR", None)
+        self.assertEqual(movzu.research(root), 0)
+        self.assertFalse((root / movzu.NAMES_FILE).exists())
+        sh = (pathlib.Path(__file__).resolve().parent.parent / ".github/scripts/pipeline.sh").read_text(encoding="utf-8")
+        self.assertIn("export MOVZU_ARASDIR=1", sh)
+
     def test_network_error_stops_quietly(self):
         root = _root()
 

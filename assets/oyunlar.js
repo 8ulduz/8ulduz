@@ -185,14 +185,14 @@ function scores(g) {
 }
 function badge(doc, slug, size) {
   const t = doc.teams?.[slug] || {}, nm = t.short || t.name || slug;
-  return t.logo && H.sized ? `<img class="oc-l" src="${esc(H.sized(t.logo, size > 40 ? 168 : 96, 1))}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fail="hide">`
+  return t.logo && H.sized ? `<img class="oc-l" src="${esc(H.sized(t.logo, size > 40 ? 168 : 36, 1))}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fail="hide">`
     : `<span class="oc-x" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.45)}px" aria-hidden="true">${esc([...String(nm)][0] || "")}</span>`;
 }
 const teamName = (doc, slug) => { const t = doc.teams?.[slug] || {}; return esc(t.short || t.name || slug); };
 // Oyunun kartı (liqa səhifəsi, futbol bloku, «Bütün oyunlar», oyun səhifəsinin siyahıları).
 export function card(doc, g, now = Date.now()) {
   const [top, sub, live] = state(g, now), sc = scores(g), fin = isDone(g) && sc;
-  const side = (slug, mine, other) => `<span class="oc-t${fin && mine > other ? " w" : ""}">${badge(doc, slug, 28)}<span class="oc-n">${teamName(doc, slug)}</span>${sc ? `<b>${esc(mine)}</b>` : ""}</span>`;
+  const side = (slug, mine, other) => `<span class="oc-t${fin && mine > other ? " w" : ""}">${badge(doc, slug, 26)}<span class="oc-n">${teamName(doc, slug)}</span>${sc ? `<b>${esc(mine)}</b>` : ""}</span>`;
   return `<a class="oc${live ? " on" : ""}${fin ? " fin" : ""}" href="${gameHref(doc.id, g)}">${side(g.home, sc?.[0], sc?.[1])}${side(g.away, sc?.[1], sc?.[0])}<span class="oc-w"><b>${top}</b>${sub ? `<small>${sub}</small>` : ""}</span></a>`;
 }
 const cards = (doc, list, now) => `<div class="oc-g">${list.map(g => card(doc, g, now)).join("")}</div>`;

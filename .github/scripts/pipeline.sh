@@ -61,6 +61,7 @@ export LATEST_LANG_FILES=1   # updater.py status.json-a "langs" yazır: bu pipel
 export SHARE_PAGES=1         # updater.py hər xəbərə x/<id>.html paylaşma səhifəsi (og etiketləri) yazır və lentin başlığına "sharePages" qoyur; publish_main x/ qovluğunu main-ə köçürür
 export NEWS_LANG_FILES=1     # updater.py tam lenti dil üzrə yazır (news.json = azərbaycanca + xarici idman, news.en/ru/tr.json = o dil) və status.json-a "newsLangs" qoyur; hamısı main-ə gedir (publish_main data/-nı olduğu kimi köçürür)
 export SOCIAL_LOOP=1         # updater.py rəsmi hesabların yazılarını yavaş dövrədə yığmır (social_loop --social hər dəqiqə), status.json-a "social" möhürü qoyur; push_live social.json-u da göndərir
+export MOVZU_ARASDIR=1       # updater.py yavaş dövrədə komandaların az/ru/tr adlarını Wikidata-dan araşdırır (movzu.research → data/movzu-adlar.json; sahib 2026-12-09). Testlərdə yoxdur: şəbəkə və yazı yalnız burada
 export OZ_DERC=1             # updater.py 8ulduz-un öz xəbərlərini dərc edir (sahib 2026-11-12: «Bəli, yandır»): yavaş dövrədə dərc dövrəsi, lentə yalnız səhifəsi saytda olan sətirlər (own_rows_live). Söndürmək üçün bu sətir silinir: növbəti dövrədə öz sətirlər lentdən çıxır
 CODE_FILES="updater.py reader_content.py content_policy.py movzu.py assets/content-policy.js .github/scripts/check_outputs.py"
 # Öz xəbərlərin dərc hissəsi və modulları (sahib 2026-11-12: «Sayta qoşmağa başla»): kod qovluğuna köçürülür ki, updater.py-ın
