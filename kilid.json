@@ -2,82 +2,18 @@
  "v": 1,
  "items": [
   {
-   "id": "1b26c1c9fa71b727",
-   "run": "48257815073",
-   "t": 1796805647,
-   "title": "20 Yanvar dairəsində yol çöküb və avtomobillər zədələnib",
+   "id": "fc1bf1f389c07770",
+   "run": "48273528148",
+   "t": 1796811329,
+   "title": "Əlil arabasında olan qız balaca oğlanla söhbət edir",
    "ad": [
-    "yanva",
-    "tbili",
-    "avtom",
-    "yolla"
+    "hutzl"
    ],
-   "b": [
-    "yanva"
-   ],
-   "i": [],
-   "z": [
-    [
-     "avtom",
-     "yolla"
-    ]
-   ],
-   "y": []
-  },
-  {
-   "id": "e6fe0a844ea8b202",
-   "run": "48259214871",
-   "t": 1796806427,
-   "title": "\"Qaraca qız\" filmində qız ilə kişi danışır",
-   "ad": [
-    "qarac",
-    "şamil",
-    "mahmu",
-    "rüfət",
-    "şaban"
-   ],
-   "b": [
-    "qarac"
-   ],
-   "i": [],
-   "z": [
-    [
-     "şamil",
-     "mahmu"
-    ],
-    [
-     "rüfət",
-     "şaban"
-    ]
-   ],
-   "y": []
-  },
-  {
-   "id": "441a88aa0d8257c6",
-   "run": "48265563797",
-   "t": 1796807680,
-   "title": "Ər-Riyadda göydələnə mərmi düşməsi nəticəsində 13 nəfər xəsarət alıb",
-   "ad": [
-    "riyad",
-    "kinqd",
-    "sentr"
-   ],
-   "b": [
-    "riyad"
-   ],
+   "b": [],
    "i": [
-    "yaralı"
+    "hökm"
    ],
-   "z": [
-    [
-     "kinqd",
-     "sentr"
-    ],
-    [
-     "kinqd",
-     "sentr"
-    ]
-   ],
+   "z": [],
    "y": []
   }
  ]
