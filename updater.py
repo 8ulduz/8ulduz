@@ -6166,6 +6166,80 @@ def tsdb_live_rows(doc):
         rows.append(row)
     return rows
 
+# BBC Sport-un canlı hesab cavabı (sahib 2026-12-10: «risk mənim üzərimdədir, işlət»; GitHub-dan sınaq 2026-12-10, .github/scripts/
+# canli-menbe-sinagi.py): canlı dəqiqə («87'», «90'+1»), qol vuranlar (penalti, öz qapısına), qırmızı kart — hamısı bir sorğuda, 14+
+# turnir. Sənədsiz API-dir: alınmasa (403/429/format dəyişib) addım boş qalır, qalan mənbələr işləyir; 403/429-da 10 dəqiqə soruşulmur.
+BBC_LIVE = "https://web-cdn.api.bbci.co.uk/wc-poll-data/container/sport-data-scores-fixtures"
+BBC_URN = "urn:bbc:sportsdata:football:tournament-collection:collated"
+BBC_BACKOFF = datetime.timedelta(minutes=10)
+_BBC_GOAL = {"Goal": "g", "Penalty": "p", "Own Goal": "o"}
+_BBC_CARD = {"Red Card": "r", "Two Yellow Cards": "r", "Second Yellow Card": "r", "Yellow Card": "y"}
+
+def _bbc_minute(label):
+    m = re.fullmatch(r"\s*(\d{1,3})'\s*(?:\+\s*(\d{1,2}))?\s*", str(label or ""))
+    return _ev_minute(m.group(1), m.group(2)) if m else ""
+
+def bbc_live_rows(doc):
+    """BBC eventGroups -> ümumi canlı sətirlər {sport, t, s, h, a, hs, as, min, ev}. Mətn yoxdur: ad, hesab, dəqiqə, oyunçu adı."""
+    rows = []
+    for group in (doc or {}).get("eventGroups") or []:
+        for sub in group.get("secondaryGroups") or []:
+            for e in sub.get("events") or []:
+                kick = _team_when(str(e.get("startDateTime") or "").replace("Z", "+00:00"))
+                home, away = e.get("home") or {}, e.get("away") or {}
+                names = [str(x.get("fullName") or x.get("shortName") or "").strip() for x in (home, away)]
+                label = str((e.get("periodLabel") or {}).get("value") or "")
+                comment = str((e.get("statusComment") or {}).get("value") or "")
+                status = str(e.get("status") or "")
+                if re.search(r"postpon|abandon|cancel|suspend|P-P", label + " " + comment, re.I):
+                    s = "pp"
+                elif status == "PostEvent":
+                    s = "ft"
+                elif status == "MidEvent":
+                    s = "ht" if label.upper() in ("HT", "HALF TIME") or comment.upper() == "HT" else "live"
+                elif status == "PreEvent":
+                    s = "ns"
+                else:
+                    continue
+                if not kick or not all(_LIVE_NAME.fullmatch(n) for n in names):
+                    continue
+                row = {"sport": "football", "t": kick, "s": s, "h": names[0], "a": names[1]}
+                hs, aw = str(home.get("score") or ""), str(away.get("score") or "")
+                if s in ("live", "ht", "ft") and hs.isdigit() and aw.isdigit():
+                    row.update(hs=int(hs), **{"as": int(aw)})
+                m = re.match(r"(\d{1,3})'", label)
+                if s == "live" and m and 0 < int(m.group(1)) < 200:
+                    row["min"] = int(m.group(1))
+                events = []
+                for side, team in ((0, home), (1, away)):
+                    for person in team.get("actions") or []:
+                        kind_map = _BBC_GOAL if person.get("actionType") == "goal" else _BBC_CARD if person.get("actionType") == "card" else {}
+                        for act in person.get("actions") or []:
+                            kind = kind_map.get(str(act.get("type") or ""))
+                            if kind:
+                                events.append([_bbc_minute((act.get("timeLabel") or {}).get("value")), kind, side, str(person.get("playerName") or "")])
+                if events:
+                    row["ev"] = _ev_clean(events)
+                rows.append(row)
+    return rows
+
+def bbc_fetch(now_dt, stamps):
+    """Dünən və bu gün (UTC) BBC cavabı -> sətirlər. 403/429-da stamps["bbc_until"] (10 dəq)."""
+    if (_team_when(stamps.get("bbc_until")) or now_dt) > now_dt:
+        return []
+    today, yday = now_dt.date().isoformat(), (now_dt - datetime.timedelta(days=1)).date().isoformat()
+    url = BBC_LIVE + "?" + urllib.parse.urlencode({"selectedEndDate": today, "selectedStartDate": yday, "todayDate": today, "urn": BBC_URN})
+    try:
+        body = fetch(url, timeout=12, headers={"User-Agent": WIKI_UA, "Accept": "application/json"})
+        return bbc_live_rows(json.loads(body) if body.strip() else {})
+    except urllib.error.HTTPError as e:
+        print("  ! canlı liqa (BBC):", e.code)
+        if e.code in (403, 429):
+            stamps["bbc_until"] = (now_dt + BBC_BACKOFF).isoformat(timespec="seconds")
+    except Exception as e:
+        print("  ! canlı liqa (BBC):", type(e).__name__)
+    return []
+
 def canli_live_rows(doc):
     """data/canli.json (football-data.org, API-Football, OpenLigaDB) -> ümumi canlı sətirlər."""
     rows = []
@@ -6250,6 +6324,8 @@ def match_live(g, doc, rows):
         live.update(hs=r["as"] if swap else r["hs"], **{"as": r["hs"] if swap else r["as"]})
     if "min" in r:
         live["min"] = r["min"]
+    if r.get("ev") and r["s"] in ("live", "ht", "ft"):
+        live["ev"] = r["ev"]
     return live
 
 def live_league_doc(doc, rows, now_dt):
@@ -6265,6 +6341,10 @@ def live_league_doc(doc, rows, now_dt):
         live = match_live(g, doc, rows)
         if live:
             g["live"] = live
+        elif g.get("played"):   # mənbəsi bitirdiyi oyunun hadisələri (hesaba toxunulmur)
+            live = match_live(dict(g, played=False), doc, rows) or {}
+        if live.get("ev") if live else False:
+            g["ev"] = live.pop("ev")
         games.append(g)
     return {"id": doc.get("id") or "", "at": now_dt.isoformat(timespec="seconds"), "from": lo.isoformat(timespec="seconds"),
             "to": hi.isoformat(timespec="seconds"), "groups": doc.get("groups") or [], "games": games}
@@ -6283,7 +6363,8 @@ def live_league_rows(leagues, stamps, now_dt, sleep=time.sleep):
     hot = [(lid, doc) for lid, doc in _current_docs(leagues) if league_hot(doc, now_dt)]
     if not hot:
         return [], {}
-    rows = []
+    # BBC əvvəl: bərabər vəziyyətdə ilk mənbənin sətri götürülür (match_live), BBC-də dəqiqə və hadisələr var.
+    rows = bbc_fetch(now_dt, stamps) if any((doc.get("sport") or "football") == "football" for _lid, doc in hot) else []
     asked = 0
     for sport in sorted({doc.get("sport") or "football" for _lid, doc in hot}):
         if sport not in TSDB_LIVE_SPORT or (_team_when(stamps.get("until")) or now_dt) > now_dt:
@@ -6331,6 +6412,41 @@ def write_live_leagues(leagues, rows, now_dt):
         if f.name not in keep:
             f.unlink(missing_ok=True)
     return sorted(keep)
+
+# Hadisələr canlı pəncərədən (başlamadan 4 saat sonra) sonra da qalsın: canlı nüsxələrdəki g["ev"] data/futbol/hadise.json-a
+# yığılır (30 gün), liqanın faylında hadisəsi olmayan oyuna yazılır (mənbənin öz hadisələri — OpenLigaDB — əvəzlənmir).
+EV_STORE_DAYS = 30
+
+def _gid(g):
+    return f"{g.get('home')}~{g.get('away')}~{str(g.get('date') or '')[:10].replace('-', '')}"
+
+def keep_events(leagues, now_dt):
+    path = TEAM_DIR / "hadise.json"
+    store = _read_json(path, {})
+    store = store if isinstance(store, dict) else {}
+    for f in LIVE_LEAGUE_DIR.glob("*.json") if LIVE_LEAGUE_DIR.is_dir() else []:
+        for g in _read_json(f, {}).get("games") or []:
+            if g.get("ev") and g.get("home") and g.get("away"):
+                store.setdefault(f.stem, {})[_gid(g)] = g["ev"]
+    cut = (now_dt - datetime.timedelta(days=EV_STORE_DAYS)).strftime("%Y%m%d")
+    store = {lid: {k: v for k, v in games.items() if k.rsplit("~", 1)[-1] >= cut} for lid, games in store.items() if isinstance(games, dict)}
+    store = {lid: games for lid, games in store.items() if games}
+    _write_if_changed(path, store)
+    filled = 0
+    for lid, doc in _current_docs(leagues):
+        mine = store.get(lid)
+        if not mine:
+            continue
+        changed = False
+        for g in doc.get("games") or []:
+            ev = mine.get(_gid(g))
+            if ev and not g.get("ev"):
+                g["ev"] = ev
+                changed = True
+                filled += 1
+        if changed:
+            _write_if_changed(TEAM_DIR / f"{lid}.json", doc)
+    return filled
 
 def update_live_fast(now_dt=None, sleep=time.sleep):
     """«--canli» (pipeline.sh canli_loop, dəqiqədə bir): isti liqa yoxdursa şəbəkə sorğusu yoxdur. Varsa data/canli.json (öz növbə
@@ -6496,6 +6612,10 @@ def update_team_pages():
     except Exception as e:
         print("  ! canlı liqa yazılmadı:", type(e).__name__)
         hot = []
+    try:
+        keep_events(leagues, now_dt)
+    except Exception as e:
+        print("  ! oyun hadisələri saxlanmadı:", type(e).__name__)
     print(f"Komanda səhifələri: {fresh} liqa, {past} keçmiş mövsüm, {len(hot)} isti, {len(live_rows)} canlı sətir, {time.monotonic() - started:.1f} s")
 
 # Eyni hadisəni müxtəlif mənbələr yaxın başlıqla verəndə bir kartın altında yığılır.

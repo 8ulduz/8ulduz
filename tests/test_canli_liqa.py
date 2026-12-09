@@ -148,6 +148,8 @@ class FlowTest(unittest.TestCase):
     def answer(self, asked):
         def fetch(url, timeout=None, headers=None, data=None):
             asked.append(url)
+            if "bbci.co.uk" in url:
+                return b"{}"   # BBC sətirləri ayrıca testdədir (test_bbc_*): burada TheSportsDB axını yoxlanır
             return (FIX / ("livescore-basketball.json" if "Basketball" in url else "livescore-soccer.json")).read_bytes()
         return fetch
 
@@ -155,7 +157,8 @@ class FlowTest(unittest.TestCase):
         asked, stamps = [], {}
         with patch.object(updater, "fetch", self.answer(asked)), contextlib.redirect_stdout(io.StringIO()):
             rows, pending = updater.live_league_rows(self.leagues, stamps, at(22, 12), sleep=lambda s: None)
-            self.assertEqual(sorted(u.split("s=")[1] for u in asked), ["Basketball", "Soccer"])
+            self.assertEqual(sorted(u.split("s=")[1] for u in asked if "thesportsdb" in u), ["Basketball", "Soccer"])
+            self.assertEqual(sum("bbci.co.uk" in u for u in asked), 1, "BBC: bir sorğu (futbol liqası istidir)")
             self.assertTrue(any(r["h"] == "Lille" for r in rows), "data/canli.json sətirləri də")
             self.assertEqual(pending, {"cl": {"5"}, "cempionsip": {"17"}, "avroliqa": {"14"}}, "mənbəsi hələ bitirməyən turlar")
             asked.clear()
@@ -169,7 +172,8 @@ class FlowTest(unittest.TestCase):
             raise urllib.error.HTTPError(url, 429, "Too Many Requests", {}, None)
         with patch.object(updater, "fetch", busy), contextlib.redirect_stdout(io.StringIO()):
             rows, _ = updater.live_league_rows(self.leagues, stamps, at(22, 12), sleep=lambda s: None)
-        self.assertEqual(len(asked), 1, "ikinci idman növü soruşulmur")
+        self.assertEqual(sum("thesportsdb" in u for u in asked), 1, "ikinci idman növü soruşulmur")
+        self.assertIn("bbc_until", stamps, "BBC 429 verəndə 10 dəqiqə soruşulmur")
         self.assertEqual(stamps["until"], "2026-11-25T22:27:00+00:00", "tur sorğuları da (tsdb_refresh) 15 dəqiqə gözləyir")
         self.assertTrue(rows, "data/canli.json sətirləri qalır")
 
@@ -195,7 +199,7 @@ class FlowTest(unittest.TestCase):
             self.assertEqual(asked, [], "isti liqa yoxdursa şəbəkə sorğusu yoxdur")
             self.assertEqual(updater.update_live_fast(at(22, 12), sleep=lambda s: None), 3)
             self.assertEqual(asked[0], "canli.json")
-            self.assertEqual(sorted(u.split("s=")[1] for u in asked[1:]), ["Basketball", "Soccer"])
+            self.assertEqual(sorted(u.split("s=")[1] for u in asked[1:] if "thesportsdb" in u), ["Basketball", "Soccer"])
             self.assertEqual(json.loads((self.canli / "cl.json").read_text(encoding="utf-8"))["at"], "2026-11-25T22:12:00+00:00")
             # yavaş dövrənin köhnə sətirləri (dövrənin əvvəlində toplanıb) canlı dövrənin təzə nüsxəsinin üstünə yazılmır
             updater.write_live_leagues(self.leagues, [], at(22, 11))
@@ -228,6 +232,40 @@ class FlowTest(unittest.TestCase):
         self.assertNotIn("run_py", loop, "köhnə kod ehtiyatı --canli bilmir, tam yeniləməyə keçərdi")
         self.assertIn("canli_loop &\nCANLI_PID=$!", sh)
         self.assertIn('[ -n "$CANLI_PID" ] && kill "$CANLI_PID"', sh)
+
+    def test_bbc_gives_minute_scorers_penalties_and_red_cards_and_events_are_kept(self):
+        """Sahib 2026-12-10: «qolu kim vurub, kartı kim alıb neçənci dəqiqələrdə hamısı görünməlidir»; real BBC cavabı (2026-12-09 21:48 UTC)."""
+        rows = updater.bbc_live_rows(json.loads((FIX / "bbc-2148.json").read_text(encoding="utf-8")))
+        ars = next(r for r in rows if r["h"] == "Arsenal")
+        self.assertEqual((ars["s"], ars["min"], ars["hs"], ars["as"]), ("live", 87, 2, 4))
+        self.assertIn(["45+3", "g", 1, "J. Bellingham"], ars["ev"])
+        dor = next(r for r in rows if r["h"] == "Borussia Dortmund")
+        self.assertIn(["63", "p", 0, "S. Guirassy"], dor["ev"])
+        pre = next(r for r in rows if r["h"] == "Preston North End")
+        self.assertEqual((pre["s"], pre["ev"][-1]), ("ft", ["90+4", "r", 0, "O. Offiah"]), "iki sarı = qırmızı")
+        self.assertTrue(all(r["sport"] == "football" and "min" not in r for r in rows if r["s"] != "live"))
+        # Liqanın oyunu ilə bağlanır: gedən oyunda dəqiqə və hadisələr, bitmiş oyunda (hesabına toxunmadan) hadisələr
+        doc = {"id": "cl", "teams": {"arsenal": {"name": "Arsenal"}, "real-madrid": {"name": "Real Madrid"},
+                                     "slovan-bratislava": {"name": "Slovan Bratislava"}, "shakhtar-donetsk": {"name": "Shakhtar Donetsk"}},
+               "groups": [], "games": [{"date": "2026-12-09T20:00:00+00:00", "home": "arsenal", "away": "real-madrid", "played": False},
+                                       {"date": "2026-12-09T17:45:00+00:00", "home": "slovan-bratislava", "away": "shakhtar-donetsk", "played": True, "hs": 0, "as": 3}]}
+        out = updater.live_league_doc(doc, rows, datetime.datetime(2026, 12, 9, 21, 48, tzinfo=UTC))
+        live, done = out["games"]
+        self.assertEqual(live["live"], {"s": "live", "hs": 2, "as": 4, "min": 87})
+        self.assertEqual(live["ev"][0], ["2", "g", 1, "K. Mbappé"])
+        self.assertEqual(done["ev"][0], ["4", "g", 1, "Alisson Santana"])
+        self.assertNotIn("live", done, "bitmiş oyunun hesabı liqanın öz mənbəyindəndir")
+        # Pəncərə bitəndən sonra da: hadisələr liqanın faylına yazılır
+        self.canli.mkdir(parents=True, exist_ok=True)
+        (self.canli / "cl.json").write_text(json.dumps(out), encoding="utf-8")
+        (self.team / "cl.json").write_text(json.dumps(doc), encoding="utf-8")
+        self.assertEqual(updater.keep_events([{"id": "cl"}], datetime.datetime(2026, 12, 10, 3, 0, tzinfo=UTC)), 2)
+        main = json.loads((self.team / "cl.json").read_text(encoding="utf-8"))
+        self.assertEqual(main["games"][0]["ev"], live["ev"])
+        store = json.loads((self.team / "hadise.json").read_text(encoding="utf-8"))
+        self.assertIn("arsenal~real-madrid~20261209", store["cl"])
+        self.assertEqual(updater.keep_events([{"id": "cl"}], datetime.datetime(2027, 1, 20, tzinfo=UTC)), 0)
+        self.assertEqual(json.loads((self.team / "hadise.json").read_text(encoding="utf-8")), {}, "30 gündən köhnə yaddaş silinir")
 
     def test_nothing_is_written_when_no_league_is_hot(self):
         empty = pathlib.Path(self.tmp.name) / "bos"

@@ -268,7 +268,7 @@ export function block(doc, { now = Date.now() } = {}) {
   const [, m, d] = today.split("-").map(Number);
   const body = part("Canlı", live) + part(`Bu gün, ${d} ${MONTH[m - 1]}`, todays) + part("Növbəti oyunlar", next) + part("Son nəticələr", past);
   if (!body) return "";
-  const src = doc.liveAt && games.some(g => g.live) ? `<p class="oy-src">Canlı hesab: TheSportsDB, football-data.org · yoxlanıb ${hm(Date.parse(doc.liveAt))}</p>` : "";
+  const src = doc.liveAt && games.some(g => g.live) ? `<p class="oy-src">Canlı hesab: BBC Sport, TheSportsDB, football-data.org · yoxlanıb ${hm(Date.parse(doc.liveAt))}</p>` : "";
   return `<section class="tm-sec oy" data-oy="${esc(doc.id)}"><div class="sec-h"><h2>Oyunlar</h2>${live.length ? `<span class="oy-on">● ${live.length} canlı</span>` : ""}<button type="button" class="more" data-oy-all="${esc(doc.id)}">Bütün oyunlar →</button></div>${body}${src}</section>`;
 }
 // komanda.js-in oyun ünvanı: tapılmasa izah, tapılsa səhifənin adı da yazılır.
@@ -305,7 +305,7 @@ export function match(doc, id, { now = Date.now() } = {}) {
   return `<section class="om oy" data-oy="${esc(doc.id)}"><p class="om-comp"><a href="${lg}">${esc(doc.name)}</a>${round ? ` · ${round}` : ""}</p><div class="om-board">${team(g.home)}${mid}${team(g.away)}</div><dl class="om-info">${info.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></section>`
     + sec("Oyunun gedişi", timeline(g)) + sec("Son 5 oyun", form ? `<div class="om-form">${form}</div>` : "") + sec("Cədvəldə", table) + sec("Qarşılıqlı oyunlar", h2h.length ? cards(doc, h2h, now) : "")
     + sec(g.round ? "Turun digər oyunları" : "Həmin günün digər oyunları", same.length ? cards(doc, same, now) : "")
-    + (doc.liveAt && g.live ? `<p class="oy-src">Canlı hesab: TheSportsDB, football-data.org · yoxlanıb ${hm(Date.parse(doc.liveAt))}</p>` : "");
+    + (doc.liveAt && g.live ? `<p class="oy-src">Canlı hesab: BBC Sport, TheSportsDB, football-data.org · yoxlanıb ${hm(Date.parse(doc.liveAt))}</p>` : "");
 }
 
 // Komanda səhifəsinin «Bütün oyunlar» pəncərəsi (komanda.js-dən köçürülüb: o faylın 30 KB həddi var). Pəncərə açılanda tarixçəyə bir addım
