@@ -2,45 +2,19 @@
  "v": 1,
  "items": [
   {
-   "id": "7a393d70047cf8a2",
-   "run": "48361574327",
-   "t": 1796838504,
-   "title": "Rivian şirkəti Uber üçün hazırladığı D2 robotaksi modelini təqdim edib.",
+   "id": "3f4ea36d37a7268c",
+   "run": "48378313888",
+   "t": 1796843364,
+   "title": "Türkiyənin Nevşehir şəhərində Azərbaycan-Türkiyə qardaşlıq abidəsi qoyulub",
    "ad": [
-    "uber"
+    "nevşe",
+    "şifa"
    ],
    "b": [
-    "uber"
+    "nevşe"
    ],
    "i": [],
    "z": [],
-   "y": []
-  },
-  {
-   "id": "4686dc9281257b7f",
-   "run": "48365715361",
-   "t": 1796840188,
-   "title": "Hürmüz Boğazında neft tankerlərində güclü partlayış baş verib",
-   "ad": [
-    "boğaz",
-    "inqil",
-    "keşik",
-    "korpu",
-    "hürmü"
-   ],
-   "b": [
-    "boğaz"
-   ],
-   "i": [],
-   "z": [
-    [
-     "inqil",
-     "keşik",
-     "korpu",
-     "hürmü",
-     "boğaz"
-    ]
-   ],
    "y": []
   }
  ]
