@@ -14,7 +14,7 @@ const klip = (d, bayt = "plain mp4 bytes") => { fs.writeFileSync(path.join(d, "k
 const item = (o = {}) => ({ id: "92c42e08a1b5b2ad", tur: "x", sahib: "2130210785561600008", title: "Endoneziyada yanardağın püskürmə anı kameraya düşüb", sourceUrl: "https://x.com/gazetory/status/2130210785561600008",
   source: "Gazetory (X)", baxis: 826577, sahibMetn: "Endonezya'da bir yanardağın patlama anı.", menbeVideo: { file: "klip.mp4", sehife: "https://x.com/gazetory/status/2130210785561600008" }, ...o });
 const deps = (sorFn, o = {}) => ({ xMenbe: async () => ({ qeyd: "", metn: "" }), xSerhler: async () => [], kadrlar: () => ({ yay: Array(10).fill(Buffer.from("a")), her: Array(4).fill(Buffer.from("b")), dur: 15 }), ffprobe: () => "{}", hesablar: [], sor: sorFn, ...o });
-const cavab = (verdikt, etibar, extra = {}) => async () => ({ j: { verdikt, etibar, sebebler: ["lava fontanı yaşayış küçəsində yamacın ortasından qalxır", "kadrdan kadra elektrik dirəyi dəyişir"], filiqran: "", yer_uygunsuzlugu: "", artefaktlar: ["fizika"], ...extra } });
+const cavab = (verdikt, etibar, extra = {}) => async () => ({ j: { verdikt, etibar, sebebler: ["lava fontanı yaşayış küçəsində yamacın ortasından qalxır", "kadrdan kadra elektrik dirəyi dəyişir"], filiqran: "", yer_uygunsuzlugu: "", artefaktlar: [], ...extra } });
 const run = (x, d, dp, env = {}) => A.yoxla(x, { dir: d, env, fetch: async () => { throw new Error("şəbəkə"); }, log: () => {}, deps: dp });
 
 test("text signals: a direct AI claim is strong, a mere mention is only a hint", () => {
@@ -123,4 +123,31 @@ test("dogrulaSec: an AI verdict stops the owner's item (state closed, clip remov
   let c = 0;
   const off = await SV.dogrulaSec({ dir: d, state: { skip: {}, v: {}, q: {}, topics: [] }, now: Date.now(), env: { ...env, VIDEO_AI: "0" } }, { log: () => {} }, { secFn: async () => mk(), yoxlaFn, aiFn: async () => { c++; return { redd: "x" }; } });
   assert.ok(off); assert.equal(c, 0);
+});
+
+test("boost: claimed-location mismatch together with a physics anomaly rejects even a borderline 'ai 0.75'; one signal alone only nudges an AI verdict", async () => {
+  const d = klip(dir());
+  const vulkan = await run(item(), d, deps(cavab("ai", 0.75, { yer_uygunsuzlugu: "Mətndə İndoneziya qeyd edilsə də, binalar və avtomobillər ABŞ (Havay) mühitinə aiddir", fizika_anomaliyasi: true })));
+  assert.ok(vulkan.redd && vulkan.etibar >= 0.95);
+  const realWithBoth = await run(item({ sahib: undefined }), d, deps(cavab("real", 0.6, { yer_uygunsuz: true, fizika_anomaliyasi: true })));
+  assert.ok(realWithBoth.redd);
+  const oneOnly = await run(item({ sahib: undefined }), d, deps(cavab("real", 0.9, { yer_uygunsuz: true })));
+  assert.ok(oneOnly.ok && !oneOnly.redd && !oneOnly.saxla);
+  const nudge = await run(item({ sahib: undefined }), d, deps(cavab("likely_ai", 0.72, { fizika_anomaliyasi: true })));
+  assert.ok(nudge.redd);
+  assert.ok(!(await run(item({ sahib: undefined }), d, deps(cavab("likely_ai", 0.72)))).redd);
+  assert.match(A.PROMPT, /yer_uygunsuz/); assert.match(A.PROMPT, /fizika_anomaliyasi/);
+});
+
+test("timeout: an urgent item goes ahead on cheap signals after the limit, a non-urgent item waits and retries later", async () => {
+  const d = klip(dir());
+  const yavas = () => new Promise(r => setTimeout(() => r({ j: { verdikt: "ai", etibar: 0.9 } }), 600));
+  const tec = await run(item({ sahib: undefined, tur: "xeber", tecili: 1 }), d, deps(yavas), { VIDEO_AI_TECILI_MS: "80" });
+  assert.ok(tec.ok && /təcili/.test(tec.yol));
+  const adi = await run(item({ sahib: undefined }), d, deps(yavas), { VIDEO_AI_MS: "80" });
+  assert.ok(adi.gozle && /vaxt aşımı/.test(adi.gozle));
+  const sah = await run(item(), d, deps(yavas), { VIDEO_AI_MS: "80" });
+  assert.ok(sah.gozle);
+  const tez = await run(item({ sahib: undefined }), d, deps(cavab("ai", 0.9)), { VIDEO_AI_MS: "5000" });
+  assert.ok(tez.redd);
 });

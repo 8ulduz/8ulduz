@@ -155,7 +155,11 @@ Cavab qaydası:
 - "filiqran": kadrda görünən generator yazısı/loqosu, yoxdursa "".
 - "yer_uygunsuzlugu": mətndəki yer ilə kadrdakı mühit uyğun gəlmirsə bir cümlə, yoxsa "".
 - "artefaktlar": ["fizika"|"dəyişən obyekt"|"yazı"|"kamera"|"dövr"|"kompozisiya"|"işıq"|"yer"|"filiqran"] — tapılanlar.
-Yalnız JSON qaytar: {"verdikt":"real","etibar":0.9,"sebebler":[],"filiqran":"","yer_uygunsuzlugu":"","artefaktlar":[]}`;
+- "yer_uygunsuz": true — mənbə mətni bir yer (ölkə, şəhər) deyir, amma kadrlarda görünən mühit (memarlıq, elektrik dirəkləri, avtomobil markaları, bitki,
+  yazı dili, nişanlar) başqa ölkəyə/bölgəyə aiddir. Mətn yer demirsə və ya yer müəyyən deyilsə false. Şübhədirsənsə false.
+- "fizika_anomaliyasi": true — fizika qanunlarına zidd görünən açıq şey var: lava/su/tüstü təbii axmır, obyekt kadrdan kadra formasını dəyişir, əriyir,
+  kütləsi/işığı səhnəyə uyğun deyil. Şübhədirsənsə false.
+Yalnız JSON qaytar: {"verdikt":"real","etibar":0.9,"sebebler":[],"filiqran":"","yer_uygunsuzlugu":"","yer_uygunsuz":false,"fizika_anomaliyasi":false,"artefaktlar":[]}`;
 
 function promptOf(x, { yay = 0, her = 0, ipucu = "" } = {}) {
   const menbe = [x?.menbeBasliq, x?.menbeMetn, x?.summary, typeof x?.esli === "string" ? x.esli : x?.esli?.metn, x?.sahibMetn].map(clean).filter(Boolean);
@@ -175,7 +179,20 @@ function oxu(j) {
   if (!["real", "likely_ai", "ai"].includes(v)) return null;
   const e = sayi(j.etibar);
   return { verdikt: v, etibar: Number.isFinite(e) ? e : 0.5, sebebler: (Array.isArray(j.sebebler) ? j.sebebler : []).map(clean).filter(Boolean).slice(0, 4),
-    filiqran: clean(j.filiqran), yer: clean(j.yer_uygunsuzlugu), artefaktlar: (Array.isArray(j.artefaktlar) ? j.artefaktlar : []).map(clean).filter(Boolean).slice(0, 8) };
+    filiqran: clean(j.filiqran), yer: clean(j.yer_uygunsuzlugu), artefaktlar: (Array.isArray(j.artefaktlar) ? j.artefaktlar : []).map(clean).filter(Boolean).slice(0, 8),
+    yerU: j.yer_uygunsuz === true || /^(true|bəli|beli)$/i.test(String(j.yer_uygunsuz ?? "")) || clean(j.yer_uygunsuzlugu).length > 0,
+    fizU: j.fizika_anomaliyasi === true || /^(true|bəli|beli)$/i.test(String(j.fizika_anomaliyasi ?? "")) };
+}
+// Gücləndirmə (sahib, 2026-12-09): «yer uyğunsuzluğu» (deyilən yer ilə görünən mühit fərqli) VƏ «fizika anomaliyası» birlikdə — vulkan klipində
+// olduğu kimi. İkisi birlikdə hökmdən asılı olmayaraq 0,95-lik siqnaldır (verdikt "real" olsa da) — yəni rədd; yalnız biri — SI hökmlü cavabın
+// etibarına +0,1 (real hökmə toxunulmur).
+const GUCLENDIRME = { ikisi: 0.95, biri: 0.1 };
+function guclendir(m) {
+  if (!m) return { m, sebeb: "" };
+  const ikisi = Boolean(m.yerU && m.fizU);
+  if (ikisi) return { m: { ...m, verdikt: m.verdikt === "real" || m.verdikt === "likely_ai" ? (m.verdikt === "real" ? "likely_ai" : "ai") : m.verdikt, etibar: Math.max(m.etibar, GUCLENDIRME.ikisi) }, sebeb: "yer uyğunsuzluğu + fizika anomaliyası" };
+  if ((m.yerU || m.fizU) && m.verdikt !== "real") return { m: { ...m, etibar: Math.min(1, m.etibar + GUCLENDIRME.biri) }, sebeb: m.yerU ? "yer uyğunsuzluğu" : "fizika anomaliyası" };
+  return { m, sebeb: "" };
 }
 // Modelin verdikti + ipucu → "yuksek" (rədd), "orta" (saxla / sahibdə keç), "yox".
 function derece(m, { ipucu = false } = {}) {
@@ -194,6 +211,12 @@ function sebebMetni({ siqnal = [], m = null } = {}) {
   return [...new Set(p)].slice(0, 3).join("; ").slice(0, 300) || "kadrlarda süni intellekt əlamətləri görünür";
 }
 const REDD_BASLANGIC = "video süni intellektlə hazırlanıb";
+
+// Vaxt həddi: çağırış vaxtında bitməsə { yox: "vaxt aşımı N s" }. Arxadakı sorğu davam edir, amma bu proses sonrakı addıma keçir.
+function vaxtla(fn, ms) {
+  let tm;
+  return Promise.race([Promise.resolve().then(fn), new Promise(res => { tm = setTimeout(() => res({ yox: `vaxt aşımı ${Math.round(ms / 1000)} s` }), ms); })]).finally(() => clearTimeout(tm));
+}
 
 // --- Qapı ------------------------------------------------------------------------------------------------------------------------------
 // x (xeber.json) → { ok, yol, ... } | { redd: səbəb, verdikt } | { saxla: səbəb } | { gozle: səbəb }.
@@ -230,7 +253,12 @@ async function yoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, l
   const prompt = promptOf(x, { yay: k.yay.length, her: k.her.length, ipucu: zeif.join("; ") });
   // Kadr nömrələri: kadrSor «Kadr N:» yazır (yayılmış, sonra hərəkət) — sorğuda hərəkət kadrlarının nömrələri göstərilir.
   const prompt2 = `${prompt}\n(Kadr 1–${k.yay.length}: bərabər aralıqla; Kadr ${k.yay.length + 1}–${parts}: ortadan ardıcıl 0,4 s aralıqla «Hərəkət» kadrlarıdır.)`;
-  const r = await sor(prompt2, jpg).catch(e => ({ yox: String(e?.message || e).slice(0, 120) }));
+  // Vaxt həddi: təcili element 25 s (vaxt aşımında ucuz siqnallarla davam), başqası 90 s (sonra yenidən). Bitmiş açar/model Gemini qatının öz
+  // dəftərində (gemini-say.cjs bitib) artıq atılır — burada təkrarlanmır. VIDEO_AI_TECILI_MS / VIDEO_AI_MS ilə dəyişir.
+  const ms = tecili ? (Number(env.VIDEO_AI_TECILI_MS) || 25000) : (Number(env.VIDEO_AI_MS) || 90000);
+  const t0 = Date.now();
+  const r = await vaxtla(() => sor(prompt2, jpg), ms).catch(e => ({ yox: String(e?.message || e).slice(0, 120) }));
+  if (r?.yox) log(`video: SI qapısı — model cavabı yoxdur (${r.yox}); ${Math.round((Date.now() - t0) / 1000)} s`);
   return decide(r, zeif);
 
   function decide(r, zf) {
@@ -240,10 +268,11 @@ async function yoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, l
       if (tecili && !sahib && (x.tur || "xeber") === "xeber") return { ok: true, yol: "təcili (yalnız ucuz siqnallar)", sebeb };
       return { gozle: sebeb };
     }
-    const m = oxu(r.j);
-    if (!m) return { gozle: "SI yoxlama cavabı oxunmadı" };
+    const o0 = oxu(r.j);
+    if (!o0) return { gozle: "SI yoxlama cavabı oxunmadı" };
+    const g = guclendir(o0), m = g.m;
     const d = derece(m, { ipucu });
-    log(`video: SI qapısı — ${m.verdikt} (etibar ${m.etibar})${ipucu ? ` [ipucu: ${zf.join("; ")}]` : ""}${m.sebebler.length ? `: ${m.sebebler.join("; ")}` : ""}${m.yer ? ` | yer: ${m.yer}` : ""}${m.filiqran ? ` | filiqran: ${m.filiqran}` : ""} → ${d}`);
+    log(`video: SI qapısı — ${m.verdikt} (etibar ${m.etibar})${ipucu ? ` [ipucu: ${zf.join("; ")}]` : ""}${g.sebeb ? ` [${g.sebeb}${m !== o0 ? ` → ${o0.verdikt} ${o0.etibar} əvəzinə` : ""}]` : ""}${m.sebebler.length ? `: ${m.sebebler.join("; ")}` : ""}${m.yer ? ` | yer: ${m.yer}` : ""}${m.filiqran ? ` | filiqran: ${m.filiqran}` : ""} → ${d}`);
     const eser = { verdikt: m.verdikt, etibar: m.etibar, sebebler: m.sebebler, ...(m.yer ? { yer: m.yer } : {}), ...(m.filiqran ? { filiqran: m.filiqran } : {}) };
     if (d === "yuksek") return { redd: `${REDD_BASLANGIC} (səbəb: ${sebebMetni({ m })})`, ...eser, yol: "model" };
     if (d === "orta") {
@@ -254,4 +283,4 @@ async function yoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, l
   }
 }
 
-module.exports = { acik, HEDD, REDD_BASLANGIC, GUCLU, metnSiqnal, metaSiqnal, hesabSiqnal, hesabSiyahi, hesabMenbe, statusId, xMenbe, xSerhler, kadrlar, PROMPT, promptOf, oxu, derece, sebebMetni, tamizle, yoxla };
+module.exports = { acik, GUCLENDIRME, guclendir, vaxtla, HEDD, REDD_BASLANGIC, GUCLU, metnSiqnal, metaSiqnal, hesabSiqnal, hesabSiyahi, hesabMenbe, statusId, xMenbe, xSerhler, kadrlar, PROMPT, promptOf, oxu, derece, sebebMetni, tamizle, yoxla };
