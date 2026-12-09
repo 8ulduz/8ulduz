@@ -223,6 +223,28 @@ function vaxtla(fn, ms) {
   return Promise.race([Promise.resolve().then(fn), new Promise(res => { tm = setTimeout(() => res({ yox: `vaxt aşımı ${Math.round(ms / 1000)} s` }), ms); })]).finally(() => clearTimeout(tm));
 }
 
+
+// Gemini sorğusu (kadrSor kimi, amma cavab verən modelin adı da qaytarılır — lite/flash ayrımı üçün). Keşsiz. guclu=true: lite modellər atılır,
+// flash/pro birinci (sürətli rejimin lite-üstünlüyü söndürülür, #790-ın bitmiş model/açar dəftəri yenə işləyir).
+async function gemSor(prompt, jpg, { env = process.env, fetch: f = globalThis.fetch, log = console.log, guclu = false, butceMs = 0 } = {}) {
+  const parts = [{ text: prompt }];
+  jpg.forEach((b, i) => parts.push({ text: `Kadr ${i + 1}:` }, { inline_data: { mime_type: "image/jpeg", data: Buffer.from(b).toString("base64") } }));
+  const e2 = { ...env };
+  if (guclu) { e2.GEMINI_TEZ = "0"; e2.GEMINI_MODEL = env.VIDEO_AI_GUCLU_MODEL || "gemini-3.6-flash"; }
+  else { e2.GEMINI_TEZ = env.VIDEO_AI_TEZ === "0" ? env.GEMINI_TEZ : "1"; if (butceMs) e2.GEMINI_TEZ_BUTCE_MS = env.GEMINI_TEZ_BUTCE_MS || String(butceMs); if (env.VIDEO_AI_MODEL) e2.GEMINI_MODEL = env.VIDEO_AI_MODEL; }
+  const info = {}, VS = require("./video-ssenari.cjs");
+  // Güclü model: proses səviyyəsindəki təcili rejim (lite birinci) də söndürülür, sorğudan sonra bərpa olunur.
+  const evvelTez = guclu && typeof VS.tez === "function" ? VS.tez() : null;
+  if (guclu && evvelTez) VS.tez(false);
+  let raw;
+  try { raw = await VS.gemini(parts, e2.GEMINI_API_KEY, f, log, e2, info); } finally { if (guclu && evvelTez) VS.tez(true); }
+  if (raw == null) return { yox: "Gemini cavab vermir" };
+  let j = null;
+  try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
+  return j && typeof j === "object" ? { j, model: info.model || "" } : { yox: "cavab JSON deyil", raw: String(raw).slice(0, 20000), model: info.model || "" };
+}
+const liteMi = m => /lite/i.test(String(m || ""));
+
 // --- Qapı ------------------------------------------------------------------------------------------------------------------------------
 // x (xeber.json) → { ok, yol, ... } | { redd: səbəb, verdikt } | { saxla: səbəb } | { gozle: səbəb }.
 async function yoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, log = console.log, deps = {} } = {}) {
@@ -254,7 +276,7 @@ async function yoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, l
     return decide({ yox: "kadrlar alınmadı" }, null);
   }
   const ms = tecili ? (Number(env.VIDEO_AI_TECILI_MS) || 25000) : (Number(env.VIDEO_AI_MS) || 90000);
-  const sor = deps.sor || (async (prompt, kadr) => require("./video-menbe.cjs").kadrSor(prompt, kadr, { env: { ...env, GEMINI_TEZ: env.VIDEO_AI_TEZ === "0" ? env.GEMINI_TEZ : "1", GEMINI_TEZ_BUTCE_MS: env.GEMINI_TEZ_BUTCE_MS || String(ms), ...(env.VIDEO_AI_MODEL ? { GEMINI_MODEL: env.VIDEO_AI_MODEL } : {}) }, fetch: f, log, qadaga: false }));
+  const sor = deps.sor || ((prompt, kadr, o = {}) => gemSor(prompt, kadr, { env, fetch: f, log, butceMs: ms, ...o }));
   const parts = k.yay.length + k.her.length;
   const prompt = promptOf(x, { yay: k.yay.length, her: k.her.length, ipucu: zeif.join("; ") });
   // Kadr nömrələri: kadrSor «Kadr N:» yazır (yayılmış, sonra hərəkət) — sorğuda hərəkət kadrlarının nömrələri göstərilir.
@@ -262,9 +284,40 @@ async function yoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, l
   // Vaxt həddi: təcili element 25 s (vaxt aşımında ucuz siqnallarla davam), başqası 90 s (sonra yenidən). Bitmiş açar/model Gemini qatının öz
   // dəftərində (gemini-say.cjs bitib) artıq atılır — burada təkrarlanmır. VIDEO_AI_TECILI_MS / VIDEO_AI_MS ilə dəyişir.
   const t0 = Date.now();
-  const r = await vaxtla(() => sor(prompt2, jpg), ms).catch(e => ({ yox: String(e?.message || e).slice(0, 120) }));
+  const qalan = () => Math.max(1000, ms - (Date.now() - t0));
+  let r = await vaxtla(() => sor(prompt2, jpg), ms).catch(e => ({ yox: String(e?.message || e).slice(0, 120) }));
+  // JSON olmayan cavab: bir dəfə təkrar (vaxt həddi daxilində).
+  if (r?.yox === "cavab JSON deyil" && qalan() > 3000) {
+    log("video: SI qapısı — cavab JSON deyil, bir dəfə təkrar");
+    r = await vaxtla(() => sor(prompt2, jpg), qalan()).catch(e => ({ yox: String(e?.message || e).slice(0, 120) }));
+  }
   if (r?.yox) log(`video: SI qapısı — model cavabı yoxdur (${r.yox}); ${Math.round((Date.now() - t0) / 1000)} s`);
-  return decide(r, zeif);
+  const ilk = decide(r, zeif);
+  // Lite modelin tək «ai» hökmü qəti rədd deyil. Adi element: güclü model (flash/pro) ilə təsdiq (90 s büdcə daxilində). Təcili element:
+  // yalnız ucuz siqnal və ya «yer uyğunsuzluğu + fizika anomaliyası» ilə rədd, yoxsa keçir.
+  if (ilk.redd && liteMi(r?.model) && !ilk.guclu) {
+    const o0 = oxu(r.j) || {}, gucluBayraq = Boolean(o0.yerU && o0.fizU) || Boolean(zeif.length);
+    if (tecili) {
+      if (gucluBayraq) return ilk;
+      log(`video: SI qapısı — lite modelin tək AI hökmü (${r.model}); təcili element: ucuz siqnal və yer+fizika yoxdur — keçir`);
+      return { ok: true, yol: "lite modelin tək AI hökmü (təcili, təsdiqsiz) — keçir", verdikt: ilk.verdikt, etibar: ilk.etibar, sebebler: ilk.sebebler };
+    }
+    if (qalan() > 8000) {
+      log(`video: SI qapısı — lite modelin AI hökmü (${r.model}); güclü model ilə təsdiq soruşulur`);
+      const r2 = await vaxtla(() => sor(prompt2, jpg, { guclu: true }), qalan()).catch(e => ({ yox: String(e?.message || e).slice(0, 120) }));
+      if (r2 && !r2.yox && oxu(r2.j)) {
+        const t2 = decide(r2, zeif);
+        log(`video: SI qapısı — təsdiq (${r2.model || "güclü model"}): ${t2.redd ? "rədd təsdiqləndi" : t2.saxla ? "saxlanılır" : "təsdiqlənmədi, keçir"}`);
+        if (t2.redd || t2.saxla) return { ...t2, tesdiq: r2.model || "guclu" };
+        return { ok: true, yol: "lite modelin AI hökmü güclü modellə təsdiqlənmədi", verdikt: t2.verdikt, etibar: t2.etibar, sebebler: t2.sebebler, tesdiq: r2.model || "guclu" };
+      }
+      log(`video: SI qapısı — təsdiq sorğusu alınmadı (${r2?.yox || "?"})`);
+    }
+    if (gucluBayraq) return ilk;
+    if (sahib) return { ok: true, yol: "lite modelin tək AI hökmü təsdiqlənmədi, sahibin elementi keçir", verdikt: ilk.verdikt, etibar: ilk.etibar };
+    return { gozle: "lite modelin AI hökmü güclü modellə təsdiqlənmədi (təsdiq sorğusu alınmadı) — sonra yenidən" };
+  }
+  return ilk;
 
   function decide(r, zf) {
     const ipucu = Boolean(zf && zf.length);

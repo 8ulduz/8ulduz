@@ -162,3 +162,39 @@ test("montage: a compilation flagged as montage is not rejected for AI on any la
   const v = await run(item(), d, deps(cavab("ai", 0.75, { ...montaj, yer_uygunsuz: true, fizika_anomaliyasi: true })));
   assert.ok(v.redd, JSON.stringify(v));
 });
+
+test("a non-JSON reply is retried once", async () => {
+  const d = klip(dir());
+  let n = 0;
+  const flaky = async () => (++n === 1 ? { yox: "cavab JSON deyil" } : { j: { verdikt: "real", etibar: 0.9 }, model: "gemini-3.6-flash" });
+  const r = await run(item({ sahib: undefined }), d, deps(flaky));
+  assert.ok(r.ok && r.verdikt === "real", JSON.stringify(r)); assert.equal(n, 2);
+  n = 0;
+  const bad = async () => { n++; return { yox: "cavab JSON deyil" }; };
+  assert.ok((await run(item({ sahib: undefined }), d, deps(bad))).gozle); assert.equal(n, 2);
+});
+
+test("a lite-model AI verdict alone does not reject: non-urgent items are confirmed by a stronger model, urgent items need a cheap signal or both flags", async () => {
+  const d = klip(dir());
+  const liteAi = { j: { verdikt: "ai", etibar: 0.95, sebebler: ["üzlər dəyişir"], artefaktlar: [] }, model: "gemini-3.5-flash-lite" };
+  const flashReal = { j: { verdikt: "real", etibar: 0.9, sebebler: [] }, model: "gemini-3.6-flash" };
+  const flashAi = { j: { verdikt: "ai", etibar: 0.9, sebebler: [] }, model: "gemini-3.6-flash" };
+  const seq = (...c) => { const calls = []; const f = async (p, k, o = {}) => { calls.push(o); return c[Math.min(calls.length - 1, c.length - 1)]; }; f.calls = calls; return f; };
+  // adi element: lite ai → güclü model real → keçir
+  let s1 = seq(liteAi, flashReal);
+  const a = await run(item({ sahib: undefined }), d, deps(s1));
+  assert.ok(a.ok && !a.redd, JSON.stringify(a)); assert.equal(s1.calls[1].guclu, true);
+  // adi element: güclü model də ai → rədd
+  const b = await run(item({ sahib: undefined }), d, deps(seq(liteAi, flashAi)));
+  assert.ok(b.redd);
+  // təcili element: lite ai tək → keçir, təsdiq sorğusu yoxdur
+  let s3 = seq(liteAi);
+  const c = await run(item({ sahib: undefined, tur: "xeber", tecili: 1 }), d, deps(s3));
+  assert.ok(c.ok && !c.redd); assert.equal(s3.calls.length, 1);
+  // təcili element: lite ai + yer uyğunsuzluğu + fizika → rədd
+  const e = await run(item({ sahib: undefined, tur: "xeber", tecili: 1 }), d, deps(seq({ ...liteAi, j: { ...liteAi.j, yer_uygunsuz: true, fizika_anomaliyasi: true } })));
+  assert.ok(e.redd);
+  // güclü modelin öz AI hökmü təsdiq tələb etmir
+  let s5 = seq({ ...flashAi });
+  assert.ok((await run(item({ sahib: undefined }), d, deps(s5))).redd); assert.equal(s5.calls.length, 1);
+});
