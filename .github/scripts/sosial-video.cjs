@@ -1581,6 +1581,10 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     let usq = x && env.QADAGA !== "0" ? VQ.qadaganMetn(x.title, x.text, x.summary, x.esli?.metn, x.izah) : "";
     // Hadisə təkrarı (hadiseTekrar; bütün yollar — xəbər, dünya, X, kanal, hesab): son 24 saatda gedən videonun hadisəsidirsə namizəd atılır.
     if (x && !usq) { const h = hadiseTekrar(x, args.state, args.now, env); if (h) usq = h; }
+    // Sahibin sildiyi video (video-silinib.json; sahib, 2026-12-09) və köhnə hadisə (ilk görünmədən VIDEO_KOHNE_DEQ dəqiqə; sahibin
+    // göndərdiyi sayılmır): klipə baxmadan atılır, eyni dövrədə növbəti namizəd.
+    if (x && !usq) usq = VTK.silinibTekrar(x, VTK.silinibOxu(env), args.now);
+    if (x && !usq) usq = VTK.kohneRedd(x, { articles: args.articles, videolar: saytVideolari(), now: args.now, env });
     if (x && !usq && dy) { const b = VB.blokSebebi(x, dy, args.now, { tr: Boolean(trk?.tr), iz: hadiseIzi(x) }); if (b) usq = b; }
     // Başlıq 2 sətir (sahib, 2026-12-06; video-xeber.cjs BASLIQ): başlıq da, qısa başlıq da sığmırsa montaj videonu hazırlamaz — klipə
     // baxmadan (Gemini sorğusu yoxdur) namizəd atılır, eyni dövrədə növbəti. Hava videosunun öz başlıq qaydası var.
@@ -1797,6 +1801,13 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
   return null;
 }
 
+// Saytların YouTube videoları (data/video.json; köhnə hadisə yoxlamasının ilk görünməsi üçün) — oxunmasa boş.
+let _saytVid = null;
+function saytVideolari() {
+  if (_saytVid) return _saytVid;
+  try { _saytVid = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "data", "video.json"), "utf8")).items || []; } catch { _saytVid = []; }
+  return Array.isArray(_saytVid) ? _saytVid : (_saytVid = []);
+}
 // Əl ilə seçilən kanal paylaşımı: VIDEO_TUR=kanal və VIDEO_XEBER dolu (sec, ortukluSec).
 const elKanal = (env = process.env) => String(env.VIDEO_TUR || "").trim() === "kanal" && String(env.VIDEO_XEBER || "").trim() !== "";
 // Əl ilə seçilən X paylaşımı: VIDEO_TUR=x və VIDEO_XEBER dolu.
@@ -2275,6 +2286,8 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   const bir = async net => {
     try {
       if (tc && state?.[net.name]?.[x.id]) { log(`${net.name}: təkrar cəhd lazım deyil — video artıq paylaşılıb (vəziyyət)`); return null; }
+      // Sahibin sildiyi video (video-silinib.json): platformanın siyahısı oxunmasa da getmir.
+      { const sl = VTK.silinibTekrar(x, VTK.silinibOxu(env), saat()); if (sl) { log(`${net.name}: video ötürülür (${sl})`); return null; } }
       // Kino: platforma xəbərdarlığından sonra həmin platformada dayanır (nəzarətçinin «kino» bloku, video-blok.cjs) və ya KINO_<ŞƏBƏKƏ>=0.
       if (x.tur === "kino") { const k = VB.kinoBlok(dyP, net.name, now) || (env[`KINO_${net.name.toUpperCase()}`] === "0" ? `KINO_${net.name.toUpperCase()}=0` : ""); if (k) { log(`${net.name}: kino videosu bu şəbəkədə dayandırılıb (${k})`); return null; } }
       if (x.tur === "hesab" && VHS.sebekeSondu(net.name, env)) { log(`${net.name}: hesab videosu bu şəbəkədə söndürülüb (HESAB_${net.name.toUpperCase()}=0)`); return null; }

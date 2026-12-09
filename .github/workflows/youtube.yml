@@ -37,6 +37,7 @@ on:
     paths:
       - .github/scripts/youtube.cjs
       - .github/scripts/video-tekrar.cjs
+      - .github/video-silinib.json
       - .github/scripts/az-movzu.cjs
       - .github/scripts/video-sonra.cjs
       - .github/scripts/video-dil.cjs
@@ -89,6 +90,7 @@ jobs:
             .github/scripts/youtube.cjs
             .github/scripts/video-blok.cjs
             .github/scripts/video-tekrar.cjs
+            .github/video-silinib.json
             .github/scripts/az-movzu.cjs
             .github/scripts/video-sonra.cjs
             .github/scripts/video-dil.cjs
