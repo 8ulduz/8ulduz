@@ -131,7 +131,7 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
   // Təcili: lite (ən sürətli, 500/gün) birinci, sonra flash; bu kvota günü hər açar üçün bitmiş modellər siyahıdan çıxır.
   if (TEZ) {
     const bitmis = m => say && (GS.acarlar(key, env) || [{ n: 1 }]).every(a => GS.bitibGun(adi0(m, a.n), { env }));
-    const adi0 = (m, n) => (GS ? GS.acarAdi(m, n) : n === 2 ? `${m} (açar 2)` : m);
+    const adi0 = (m, n) => (GS ? GS.acarAdi(m, n) : n > 1 ? `${m} (açar ${n})` : m);
     const lite = order.filter(m => /lite/.test(m)), flash = order.filter(m => !/lite/.test(m));
     order = [...lite, ...flash].filter(m => !bitmis(m));
   }
@@ -155,12 +155,13 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
   // İkinci açar (gemini-say.cjs acarlar; sahib, 2026-12-03): yalnız birinci açar bu model üçün 429 «günlük limit» veribsə (indi və ya
   // dəftərdə) — ayrı say, ayrı «bitib». Secret yoxdursa siyahıda bir açar var, davranış əvvəlki kimidir.
   const acarList = (GS ? GS.acarlar(key, env) : [{ key, n: 1 }]).filter(a => !qAcar || a.n === qAcar);
-  const adi = (model, n) => (GS ? GS.acarAdi(model, n) : n === 2 ? `${model} (açar 2)` : model);
+  const adi = (model, n) => (GS ? GS.acarAdi(model, n) : n > 1 ? `${model} (açar ${n})` : model);
   for (const model of [...order, ...gemmaOrder]) for (const { key: kAcar, n: nAcar } of acarList) {
     const ad = adi(model, nAcar), gemma = /^gemma-/.test(model);
     if (pisAcar.has(nAcar)) continue;   // bu açar bu prosesdə işləmir (etibarsız və s.)
     // Açar 2: birinci açarın bu model üçün günlük limiti bitəndə — və ya birinci açar ümumiyyətlə işləmirsə.
-    if (nAcar === 2 && qAcar !== 2 && !pisAcar.has(1) && !tried.some(t => t.startsWith(`${model}: 429 günlük limit`) || t === `${model}: günlük limit bitib (dəftər)`)) continue;
+    // Açar 3 (varsa) eyni qayda ilə: ondan əvvəlki açarlardan biri bu model üçün günlük limiti bitiribsə və ya işləmirsə.
+    if (nAcar > 1 && qAcar !== nAcar && !acarList.some(a => a.n < nAcar && (pisAcar.has(a.n) || tried.some(t => t.startsWith(`${adi(model, a.n)}: 429 günlük limit`) || t === `${adi(model, a.n)}: günlük limit bitib (dəftər)`)))) continue;
     if (say && (TEZ ? GS.bitibGun(ad, { env }) : GS.bitib(ad, { env }))) { tried.push(`${ad}: günlük limit bitib (dəftər)`); continue; }
     if (TEZ && Date.now() > tezSon) { tried.push(`${ad}: təcili büdcə bitib`); break; }
     // Ehtiyat lite model (əsas lite bu çağırışda cavab vermədi — limit, 429, 5xx): 503-də daha çox təkrar (koordinator, 2026-12-02 — kvota

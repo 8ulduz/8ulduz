@@ -20,8 +20,13 @@ const LIMIT = m => (/gemma/.test(m) ? 14400 : /lite/.test(m) ? 500 : 20);
 // GEMINI_API_KEY_2): yalnız birinci açar həmin model üçün 429 «günlük limit» verəndən sonra işlənir. Dəftərdə ayrıca sayılır — modelin
 // adına « (açar 2)» əlavə olunur (bitib, limit də ayrıdır). acarlar: [{ key, n }] — ikinci açar yoxdursa (və ya birinci ilə eynidirsə) biri.
 const ACAR2 = " (açar 2)";
-const acarAdi = (model, n = 1) => (n === 2 ? `${model}${ACAR2}` : model);
-const acarlar = (key, env = process.env) => [{ key, n: 1 }, ...(env.GEMINI_API_KEY_2 && env.GEMINI_API_KEY_2 !== key ? [{ key: env.GEMINI_API_KEY_2, n: 2 }] : [])];
+const acarAdi = (model, n = 1) => (n === 2 ? `${model}${ACAR2}` : n > 2 ? `${model} (açar ${n})` : model);
+// Üçüncü açar (sahib, 2026-12-09): GEMINI_API_KEY_3 varsa açar 2 kimi — əvvəlki açarlar həmin model üçün günlük limiti bitirəndən sonra; dəftərdə « (açar 3)».
+const acarlar = (key, env = process.env) => {
+  const out = [{ key, n: 1 }];
+  for (const n of [2, 3]) { const k = env[`GEMINI_API_KEY_${n}`]; if (k && !out.some(a => a.key === k)) out.push({ key: k, n }); }
+  return out;
+};
 // Saat: testlər sabit vaxt verir (_saat) — kvota günü 08:00 UTC-də dəyişir, «indi + 30 dəq» testi 07:30–08:00 UTC arasında yeni günə
 // düşürdü (koordinator, 2026-12-01). Canlıda həmişə Date.now().
 let saat = () => Date.now();
@@ -144,9 +149,9 @@ const QEYRI_ACAR2_PAY = 0.5;
 function qeyriVacibAcar(modeller, { env = process.env, now = saat() } = {}) {
   const d = oxu(env, now), lite = (modeller || []).filter(m => /lite/.test(m)), esas = lite[0];
   const yoxla = n => {
-    const pay = n === 2 ? QEYRI_ACAR2_PAY : VACIB_PAY, p = Math.round(pay * 100), ad = m => acarAdi(m, n);
+    const pay = n > 1 ? QEYRI_ACAR2_PAY : VACIB_PAY, p = Math.round(pay * 100), ad = m => acarAdi(m, n);
     const t = (lite.length ? lite : ["gemini-flash-lite"]).reduce((a, m) => a + (Number(d?.limit?.[ad(m)]) || Number(d?.limit?.[m]) || LIMIT(m)), 0);
-    const re = n === 2 ? /lite.*\(açar 2\)$/ : /^(?!.*\(açar 2\)).*lite/, c = cemi(d, re);
+    const re = n > 1 ? new RegExp(`lite.*\\(açar ${n}\\)$`) : /^(?!.*\(açar [23]\)).*lite/, c = cemi(d, re);
     if (c >= t * pay) return `kvota günündə ${c} sorğu (tutum ~${t}, qeyri-vacib iş üçün hədd ${p}%)`;
     if (!esas) return "";
     const n0 = Number(d.n?.[ad(esas)]) || 0, L = Number(d.limit?.[ad(esas)]) || Number(d.limit?.[esas]) || LIMIT(esas);
@@ -155,9 +160,14 @@ function qeyriVacibAcar(modeller, { env = process.env, now = saat() } = {}) {
   };
   const s1 = yoxla(1);
   if (!s1) return { acar: 1 };
-  if (!env.GEMINI_API_KEY_2) return { yox: s1 };
-  const s2 = yoxla(2);
-  return s2 ? { yox: `açar 1 — ${s1}; açar 2 — ${s2}` } : { acar: 2 };
+  const sebeb = [`açar 1 — ${s1}`];
+  for (const n of [2, 3]) {   // açar 3 (varsa) açar 2 kimi: öz payı (50%)
+    if (!env[`GEMINI_API_KEY_${n}`]) continue;
+    const sn = yoxla(n);
+    if (!sn) return { acar: n };
+    sebeb.push(`açar ${n} — ${sn}`);
+  }
+  return { yox: sebeb.length === 1 ? s1 : sebeb.join("; ") };
 }
 // Köhnə imza: səbəb və ya "" (keçir).
 function doludur(modeller, o = {}) { return qeyriVacibAcar(modeller, o).yox || ""; }

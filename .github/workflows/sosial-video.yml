@@ -524,6 +524,7 @@ jobs:
           # həmin hissə ötürülür: mətn mənbənin öz cümlələrindən, fon tünd göy. Gemini kadrları da seçimin içində yoxlayır (media qaydası).
           GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}   # PR canlı açarın kvotasından yemir
           GEMINI_API_KEY_2: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY_2 || '' }}   # ikinci açar: yalnız birincinin günlük limitindən sonra (gemini-say.cjs acarlar)
+          GEMINI_API_KEY_3: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY_3 || '' }}   # üçüncü açar (istəyə bağlı): açar 2 kimi
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           # Bank klipləri (Pixabay, Pexels) 2026-11-29-dan söndürülüb: görüntü mənbə videosu, xəbərin şəkilləri, yoxdursa xəbər kartı.
@@ -916,6 +917,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}   # PR canlı açarın kvotasından yemir
           GEMINI_API_KEY_2: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY_2 || '' }}   # ikinci açar: yalnız birincinin günlük limitindən sonra (gemini-say.cjs acarlar)
+          GEMINI_API_KEY_3: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY_3 || '' }}   # üçüncü açar (istəyə bağlı): açar 2 kimi
         run: node .github/scripts/video-ortuk.cjs yoxla video-out/video.mp4 video-out/video.json
       # Daimi nümunə (koordinator, 2026-11-29): aktyor klipi (iş 46280397051) — mənbənin çəhrayı fonlu altyazısı bizim blokun altında idi və
       # paylaşıldı. Son qapı (OCR + bizim ASS sətirləri) onu buraxsa PR qırmızıdır; Gemini cavab verməsə yalnız xəbərdarlıq.
@@ -927,6 +929,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}   # PR canlı açarın kvotasından yemir
           GEMINI_API_KEY_2: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY_2 || '' }}   # ikinci açar: yalnız birincinin günlük limitindən sonra (gemini-say.cjs acarlar)
+          GEMINI_API_KEY_3: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY_3 || '' }}   # üçüncü açar (istəyə bağlı): açar 2 kimi
           NUMUNE_CANLI: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         run: node .github/scripts/video-ortuk.cjs numune
       # PR: oxunuş qapısının üç halı nümunə videonun öz faylları ilə (2026-11-29, koordinator: diktorsuz video keçməli, oxunuşlu + hesabatsız

@@ -334,7 +334,7 @@ const EKRAN_PROMPT = `Bu ekran şəklini 8ulduz.az saytının sahibi video tapş
 - "tesvir": şəkildə nə göründüyü — bir cümlə, azərbaycanca.
 Görünməyən sahəni uydurma, "" yaz.`;
 async function geminiSekil(ctx, b64, mime) {
-  const keys = [...new Set([ctx.env.GEMINI_API_KEY, ctx.env.GEMINI_API_KEY_2].filter(Boolean))];
+  const keys = [...new Set([ctx.env.GEMINI_API_KEY, ctx.env.GEMINI_API_KEY_2, ctx.env.GEMINI_API_KEY_3].filter(Boolean))];
   const models = String(ctx.env.SAHIB_GEMINI_MODEL || "gemini-flash-lite-latest,gemini-flash-latest").split(",").map(clean).filter(Boolean);
   const body = JSON.stringify({ contents: [{ role: "user", parts: [{ text: EKRAN_PROMPT }, { inline_data: { mime_type: mime, data: b64 } }] }],
     generationConfig: { temperature: 0.1, maxOutputTokens: 1500, responseMimeType: "application/json" } });
@@ -508,7 +508,7 @@ async function xdenAxtar(ctx, ek, sinaq) {
 // paylaşımın mətni ekran mətninə ≥ 0.75 uyğun gəlməli və videosu olmalıdır — Gemini-nin uydurduğu link növbəyə düşmür.
 const X_STATUS_RE = /(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,20})\/status\/(\d{5,25})/gi;
 async function geminiX(ctx, metn, ad) {
-  const keys = [...new Set([ctx.env.GEMINI_API_KEY, ctx.env.GEMINI_API_KEY_2].filter(Boolean))];
+  const keys = [...new Set([ctx.env.GEMINI_API_KEY, ctx.env.GEMINI_API_KEY_2, ctx.env.GEMINI_API_KEY_3].filter(Boolean))];
   const models = String(ctx.env.SAHIB_GEMINI_AXTAR_MODEL || "gemini-flash-latest,gemini-flash-lite-latest").split(",").map(clean).filter(Boolean);
   const tapsiriq = `X (Twitter) platformasında mətni belə olan paylaşımı tap${ad ? ` (paylaşan hesabın adı: «${ad}»)` : ""}: «${metn}»\nVideolu ORİJİNAL paylaşımı (başqasının təkrarı yox, ilk paylaşanı) axtar. Cavabda yalnız paylaşımın tam linkini yaz (https://x.com/<hesab>/status/<nömrə>); bir neçə varsa hər birini ayrı sətirdə; tapmadınsa «YOXDUR» yaz. Link uydurma.`;
   const body = JSON.stringify({ contents: [{ role: "user", parts: [{ text: tapsiriq }] }], tools: [{ google_search: {} }], generationConfig: { temperature: 0, maxOutputTokens: 800 } });
