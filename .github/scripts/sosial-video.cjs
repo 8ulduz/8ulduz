@@ -728,6 +728,7 @@ function eyniHadise(x, y) {
 // Hadisə təkrarı (koordinator, 2026-12-02) və platformanın öz siyahısı: video-tekrar.cjs (YouTube və TikTok da işlədir).
 const VTK = require("./video-tekrar.cjs");
 const VDG = require("./video-dogrula.cjs");
+const VAI = require("./video-ai.cjs");   // süni intellekt görüntü qapısı (dogrulaSec-də başlığın yoxlaması ilə paralel)
 const VTC = require("./video-tecili.cjs"), VTL = require("./video-tecili-lent.cjs");
 const { HADISE_H, HADISE_YENI_H, hadiseIzi, hadiseTekrar } = VTK;
 // Video yalnız videolarla müqayisə olunur: şəkilli postdan sonra eyni hadisənin videosu bir dəfə gedə bilər (koordinator, 2026-12-03).
@@ -1644,7 +1645,7 @@ async function basliqDuzelt(x, { dir, env = process.env, fetch: f = globalThis.f
 // cəhd sayılmır); başqası saxlanılır — eyni dövrədə növbəti namizəd. Yoxlama sorğusu işləməsə (kvota) adi element 45 dəq sonra yenidən.
 // Hökm xeber.json «dogrula»-ya yazılır (nömrə + klip izi + imza) — paylas onu yoxlayır. VIDEO_DOGRULA=1 (iş axını canlıda açır).
 const DOGRULA_CEHD = 2;
-async function dogrulaSec(args, opts = {}, { secFn = ortukluSec, yoxlaFn = VDG.yoxla, ilk = null, snap: snap1 = null } = {}) {
+async function dogrulaSec(args, opts = {}, { secFn = ortukluSec, yoxlaFn = VDG.yoxla, aiFn = VAI.yoxla, ilk = null, snap: snap1 = null } = {}) {
   const env = args.env || process.env, log = opts.log || console.log;
   if (!VDG.acik(env)) return secFn(args, opts);
   for (let i = 0; i <= DOGRULA_CEHD; i++) {
@@ -1654,13 +1655,36 @@ async function dogrulaSec(args, opts = {}, { secFn = ortukluSec, yoxlaFn = VDG.y
     const xf = path.join(args.dir, "xeber.json");
     let j = x;
     try { j = JSON.parse(fs.readFileSync(xf, "utf8")); } catch {}
-    const r = await yoxlaFn(j, { dir: args.dir, env, fetch: args.fetch, log }).catch(e => ({ gozle: `başlığın yoxlaması xəta verdi: ${String(e?.message || e).slice(0, 160)}` }));
+    // Süni intellekt qapısı (video-ai.cjs; sahib, 2026-12-09: Endoneziya yanardağı videosu AI çıxdı): başlığın yoxlaması ilə PARALEL (təcili yolun
+    // gecikməsi artmır). Keçməsə başlıq nəticəsi ikinci dərəcəlidir; yoxlama özü işləməyibsə (kvota) başlığın hökmü qalır.
+    const aiAc = VAI.acik(env) && !["hava", "kino"].includes(j.tur);
+    const [r0, ai] = await Promise.all([
+      yoxlaFn(j, { dir: args.dir, env, fetch: args.fetch, log }).catch(e => ({ gozle: `başlığın yoxlaması xəta verdi: ${String(e?.message || e).slice(0, 160)}` })),
+      aiAc ? aiFn(j, { dir: args.dir, env, fetch: args.fetch, log }).catch(e => ({ gozle: `SI qapısı xəta verdi: ${String(e?.message || e).slice(0, 160)}` })) : Promise.resolve(null),
+    ]);
+    let r = r0;
+    if (ai?.redd) {
+      // Qəti rədd: sahibin elementi də (sahibin açıq tələbi). Klipin izi saxlanır — başqa hesabdan eyni klip Gemini-siz rədd edilir.
+      log(`::warning::video: SI qapısı — paylaşılmır: ${ai.redd.slice(0, 300)} — ${S.clean(j.title)}`);
+      try { const fl = j.menbeVideo?.file ? path.join(args.dir, j.menbeVideo.file) : ""; if (fl) VO.izYaz(fl, ai.redd.slice(0, 150), { env }); } catch {}
+      const keep = Object.fromEntries(["skip", "hx", "kx", "kk", "kp", "kd"].map(k => [k, { ...(args.state[k] || {}) }])), kg = args.state.kg;
+      for (const k of Object.keys(args.state)) delete args.state[k];
+      Object.assign(args.state, snap, Object.fromEntries(Object.entries(keep).map(([k, v]) => [k, { ...(snap[k] || {}), ...v }])), kg ? { kg } : {});
+      args.state.skip[x.id] = Math.floor(args.now / 1000);
+      if (x.sahib && env.VIDEO_PAYLAS !== "0") sahibXeta(args.state, x.sahib, ai.redd, args.now, log, { env, fetch: args.fetch });   // video-dunya.cjs SAHIB_QATI: ilk rədddə bağlanır, sahibin botuna səbəb yazılır
+      for (const f of ["xeber.json", x.menbeVideo?.file].filter(Boolean)) fs.rmSync(path.join(args.dir, f), { force: true });
+      output("hazir", "0");
+      if (elKanal(env) || elX(env)) return null;
+      continue;
+    }
+    if (ai && !ai.ok && (ai.saxla || ai.gozle)) r = ai.saxla ? { saxla: ai.saxla } : (r0?.saxla ? r0 : { gozle: ai.gozle });
     if (r?.ok) {
       const yeni = VDG.yaz(xf, j, r, args.dir);
       const deyisdi = ["title", "qisa", "text"].filter(k => S.clean(yeni[k]) !== S.clean(j[k]));
       log(`video: başlığın dəqiqliyi — ${r.yol}${deyisdi.length ? `: «${S.clean(j.title)}»${j.qisa ? ` / «${S.clean(j.qisa)}»` : ""} → «${yeni.title}»${yeni.qisa ? ` / «${yeni.qisa}»` : ""}` : ""}${r.sebeb ? ` (${String(r.sebeb).slice(0, 200)})` : ""}`);
       for (const k of ["title", "text", "qisa"]) { if (yeni[k]) x[k] = yeni[k]; else delete x[k]; }
       x.dogrula = yeni.dogrula;
+      if (ai?.ok) { const sy = { yol: ai.yol, ...(ai.verdikt ? { verdikt: ai.verdikt, etibar: ai.etibar } : {}) }; x.ai = sy; try { const jj = JSON.parse(fs.readFileSync(xf, "utf8")); jj.ai = sy; fs.writeFileSync(xf, JSON.stringify(jj, null, 1)); } catch {} log(`video: SI qapısı — keçdi (${ai.yol}${ai.verdikt ? `: ${ai.verdikt}, etibar ${ai.etibar}` : ""})`); }
       return x;
     }
     const sebeb = String(r?.saxla || r?.gozle || "bilinmir");

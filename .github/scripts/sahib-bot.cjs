@@ -286,6 +286,8 @@ const BIZIM_MESAJ = "Bu bizim texniki xətamızdır; video yenidən hazırlanaca
 const ISTISNA = "İstisna istəsəniz, bildirin.";
 // Hər mesaj sadə, qrammatik düzgün azərbaycanca: «Paylaşılmadı: <səbəb>.» (sahib, 2026-12-09: «Getmədi … qırmızı xətt 2» başa düşülmürdü).
 const NOVLER = [
+  // Süni intellektlə hazırlanmış video (video-ai.cjs; sahib, 2026-12-09: Endoneziya yanardağı): səbəb sahibin dilində, istisna təklif olunur.
+  ["ai", /video süni intellektlə hazırlanıb/i, s => `Paylaşılmadı: video süni intellektlə hazırlanıb${(s.match(/\(səbəb:\s*(.+?)\)\s*$/s) || [])[1] ? ` (səbəb: ${(s.match(/\(səbəb:\s*(.+?)\)\s*$/s))[1].replace(/[.\s]+$/, "")})` : ""}. ${ISTISNA}`],
   // Alət xətası: yoxlama xidməti cavab vermədi (keçici, cəhd sayılmır və ya bizim xəta kimi təkrarlanır).
   ["alet", /Gemini|GEMINI|kvota|limit|cavab verm(?:ir|ədi)|yoxlanmadı|fayl alınmadı|TimeoutError|ENOTFOUND|ECONNRESET/, () => `Hələ paylaşılmadı: yoxlama xidməti cavab vermədi. ${BIZIM_MESAJ}`],
   ["tercume", /tərcümə/, () => `Hələ paylaşılmadı: danışığın tərcüməsi yoxlamadan keçmədi. ${BIZIM_MESAJ}`],
@@ -306,7 +308,7 @@ const NOVLER = [
 // Səbəbin növü: { nov, metn }. Mötərizələrin içi də baxılır (səbəb orada ola bilər), sitat və mənbə mətni yox.
 function sebebNovu(sebeb) {
   const s = sitatsiz(sebeb), n = NOVLER.find(([, re]) => re.test(s));
-  return n ? { nov: n[0], metn: n[2]() } : { nov: "", metn: `Paylaşılmadı: ${qisa(s.replace(/\s*\([^()]*\)/g, "").replace(/[\s(]+$/, ""), 160).replace(/[.\s]+$/, "")}.` };
+  return n ? { nov: n[0], metn: n[2](s) } : { nov: "", metn: `Paylaşılmadı: ${qisa(s.replace(/\s*\([^()]*\)/g, "").replace(/[\s(]+$/, ""), 160).replace(/[.\s]+$/, "")}.` };
 }
 const sebebDost = sebeb => sebebNovu(sebeb).metn;
 const linkOf = it => it?.link || (/^\d{5,25}$/.test(String(it?.id || "")) ? `https://x.com/${it.a || "i"}/status/${it.id}` : String(it?.id || ""));
