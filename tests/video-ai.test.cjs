@@ -151,3 +151,14 @@ test("timeout: an urgent item goes ahead on cheap signals after the limit, a non
   const tez = await run(item({ sahib: undefined }), d, deps(cavab("ai", 0.9)), { VIDEO_AI_MS: "5000" });
   assert.ok(tez.redd);
 });
+
+test("montage: a compilation flagged as montage is not rejected for AI on any lane; the volcano (location mismatch + physics) still is", async () => {
+  const d = klip(dir());
+  const montaj = { sebebler: ["Kadrlar müxtəlif futbol matçlarından və fərqli oyunçulardan montajla yığılıb."], artefaktlar: [] };
+  const r1 = await run(item({ sahib: undefined }), d, deps(cavab("ai", 1, montaj)));
+  assert.ok(r1.ok && !r1.redd && !r1.saxla, JSON.stringify(r1));
+  const r2 = await run(item(), d, deps(cavab("ai", 1, { ...montaj, montaj: true })));
+  assert.ok(r2.ok && !r2.redd);
+  const v = await run(item(), d, deps(cavab("ai", 0.75, { ...montaj, yer_uygunsuz: true, fizika_anomaliyasi: true })));
+  assert.ok(v.redd, JSON.stringify(v));
+});

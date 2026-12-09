@@ -157,12 +157,13 @@ Cavab qaydası:
 - "sebebler": ən çox 4 qısa cümlə (azərbaycanca, sadə dil, konkret nə görünür; «Gemini», «model» sözü yox).
 - "filiqran": kadrda görünən generator yazısı/loqosu, yoxdursa "".
 - "yer_uygunsuzlugu": mətndəki yer ilə kadrdakı mühit uyğun gəlmirsə bir cümlə, yoxsa "".
+- "montaj": true — kadrlar fərqli epizodlardan/oyunlardan/bucaqlardan montajla yığılıb (kəskin keçidlər var). Bu AI əlaməti deyil, sadəcə qeyddir.
 - "artefaktlar": ["fizika"|"dəyişən obyekt"|"yazı"|"kamera"|"dövr"|"kompozisiya"|"işıq"|"yer"|"filiqran"] — tapılanlar.
 - "yer_uygunsuz": true — mənbə mətni bir yer (ölkə, şəhər) deyir, amma kadrlarda görünən mühit (memarlıq, elektrik dirəkləri, avtomobil markaları, bitki,
   yazı dili, nişanlar) başqa ölkəyə/bölgəyə aiddir. Mətn yer demirsə və ya yer müəyyən deyilsə false. Şübhədirsənsə false.
 - "fizika_anomaliyasi": true — fizika qanunlarına zidd görünən açıq şey var: lava/su/tüstü təbii axmır, obyekt kadrdan kadra formasını dəyişir, əriyir,
   kütləsi/işığı səhnəyə uyğun deyil. Şübhədirsənsə false.
-Yalnız JSON qaytar: {"verdikt":"real","etibar":0.9,"sebebler":[],"filiqran":"","yer_uygunsuzlugu":"","yer_uygunsuz":false,"fizika_anomaliyasi":false,"artefaktlar":[]}`;
+Yalnız JSON qaytar: {"verdikt":"real","etibar":0.9,"sebebler":[],"filiqran":"","yer_uygunsuzlugu":"","yer_uygunsuz":false,"fizika_anomaliyasi":false,"montaj":false,"artefaktlar":[]}`;
 
 function promptOf(x, { yay = 0, her = 0, ipucu = "" } = {}) {
   const menbe = [x?.menbeBasliq, x?.menbeMetn, x?.summary, typeof x?.esli === "string" ? x.esli : x?.esli?.metn, x?.sahibMetn].map(clean).filter(Boolean);
@@ -183,6 +184,7 @@ function oxu(j) {
   const e = sayi(j.etibar);
   return { verdikt: v, etibar: Number.isFinite(e) ? e : 0.5, sebebler: (Array.isArray(j.sebebler) ? j.sebebler : []).map(clean).filter(Boolean).slice(0, 4),
     filiqran: clean(j.filiqran), yer: clean(j.yer_uygunsuzlugu), artefaktlar: (Array.isArray(j.artefaktlar) ? j.artefaktlar : []).map(clean).filter(Boolean).slice(0, 8),
+    montaj: j.montaj === true || /^(true|bəli|beli)$/i.test(String(j.montaj ?? "")) || [...(Array.isArray(j.sebebler) ? j.sebebler : [])].some(z => /montaj|tərtib|kompilyasiya|compilation|icmol/i.test(String(z))),
     yerU: j.yer_uygunsuz === true || /^(true|bəli|beli)$/i.test(String(j.yer_uygunsuz ?? "")) || clean(j.yer_uygunsuzlugu).length > 0,
     fizU: j.fizika_anomaliyasi === true || /^(true|bəli|beli)$/i.test(String(j.fizika_anomaliyasi ?? "")) };
 }
@@ -274,12 +276,17 @@ async function yoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, l
     const o0 = oxu(r.j);
     if (!o0) return { gozle: "SI yoxlama cavabı oxunmadı" };
     const g = guclendir(o0), m = g.m;
-    const d = derece(m, { ipucu });
-    log(`video: SI qapısı — ${m.verdikt} (etibar ${m.etibar})${ipucu ? ` [ipucu: ${zf.join("; ")}]` : ""}${g.sebeb ? ` [${g.sebeb}${m !== o0 ? ` → ${o0.verdikt} ${o0.etibar} əvəzinə` : ""}]` : ""}${m.sebebler.length ? `: ${m.sebebler.join("; ")}` : ""}${m.yer ? ` | yer: ${m.yer}` : ""}${m.filiqran ? ` | filiqran: ${m.filiqran}` : ""} → ${d}`);
+    let d = derece(m, { ipucu });
+    // Montaj (fərqli epizodların yığılması) AI əlaməti deyil: montaj qeydi varsa və yer uyğunsuzluğu, filiqran və ya güclü mətn siqnalı yoxdursa qəti rədd edilmir
+    // (Ronieutd futbol montajı lite modeldə bir dəfə «ai 1» aldı). Sahibin olmayan element orta şübhə kimi saxlanılır, sahibin elementi gedir.
+    let montajQeyd = false;
+    if (d === "yuksek" && m.montaj && !m.yerU && !m.filiqran && !(zf && zf.length)) { d = "orta"; montajQeyd = true; }
+    log(`video: SI qapısı — ${m.verdikt} (etibar ${m.etibar})${ipucu ? ` [ipucu: ${zf.join("; ")}]` : ""}${montajQeyd ? " [montaj — qəti rədd edilmir]" : ""}${g.sebeb ? ` [${g.sebeb}${m !== o0 ? ` → ${o0.verdikt} ${o0.etibar} əvəzinə` : ""}]` : ""}${m.sebebler.length ? `: ${m.sebebler.join("; ")}` : ""}${m.yer ? ` | yer: ${m.yer}` : ""}${m.filiqran ? ` | filiqran: ${m.filiqran}` : ""} → ${d}`);
     const eser = { verdikt: m.verdikt, etibar: m.etibar, sebebler: m.sebebler, ...(m.yer ? { yer: m.yer } : {}), ...(m.filiqran ? { filiqran: m.filiqran } : {}) };
     if (d === "yuksek") return { redd: `${REDD_BASLANGIC} (səbəb: ${sebebMetni({ m })})`, ...eser, yol: "model" };
     if (d === "orta") {
-      if (sahib) return { ok: true, yol: "model: orta etibar, sahibin elementi keçir", ...eser };
+      if (sahib) return { ok: true, yol: montajQeyd ? "model: montaj, AI əlaməti sayılmır, sahibin elementi keçir" : "model: orta etibar, sahibin elementi keçir", ...eser };
+      if (montajQeyd) return { ok: true, yol: "model: montaj, AI əlaməti sayılmır", ...eser };
       return { saxla: `süni intellekt şübhəsi (${m.verdikt}, etibar ${m.etibar}): ${sebebMetni({ m })}`, ...eser };
     }
     return { ok: true, yol: "real", ...eser };
