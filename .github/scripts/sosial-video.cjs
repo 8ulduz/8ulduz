@@ -1608,7 +1608,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     // hazırlanmır, kadra baxmadan (video-qayda.cjs usaqZorakiliq; bütün yollar — faylsız şəkilli/kart videosu da).
     let usq = x && env.QADAGA !== "0" ? VQ.qadaganMetn(x.title, x.text, x.summary, x.esli?.metn, x.izah) : "";
     // Hadisə təkrarı (hadiseTekrar; bütün yollar — xəbər, dünya, X, kanal, hesab): son 24 saatda gedən videonun hadisəsidirsə namizəd atılır.
-    if (x && !usq) { const h = hadiseTekrar(x, args.state, args.now, env); if (h) usq = h; }
+    if (x && !usq) { const h = hadiseTekrar(x, args.state, args.now, env, { oxsar: true }); if (h) usq = h; }
     // Sahibin sildiyi video (video-silinib.json; sahib, 2026-12-09) və köhnə hadisə (ilk görünmədən VIDEO_KOHNE_DEQ dəqiqə; sahibin
     // göndərdiyi sayılmır): klipə baxmadan atılır, eyni dövrədə növbəti namizəd.
     if (x && !usq) usq = VTK.silinibTekrar(x, VTK.silinibOxu(env), args.now);
@@ -2617,8 +2617,12 @@ async function main() {
     if (x) {
       try {
         const f = path.join(a2, "xeber.json"), j = JSON.parse(fs.readFileSync(f, "utf8"));
+        const env_paylas = () => process.env.VIDEO_PAYLAS !== "0";
         const secildi = Math.floor(Date.now() / 1000), ilk = Number(state.gs?.[j.id]) || null;
         fs.writeFileSync(f, JSON.stringify({ ...j, secildi, ...(ilk ? { ilk } : {}) }, null, 1));
+        // Hadisə izi seçim anında yazılır (əvvəl yalnız paylaşımdan sonra): ardıcıl seçən iş (növbəni gözləyən) və ya təcili yol eyni hadisəni
+        // bir dəqiqə sonra ikinci dəfə seçməsin (2026-12-09: Bizim.Media və Axar.az, yol çökməsi, 09:13/09:14).
+        if (j.tur !== "hava" && env_paylas() && !state.hd?.[j.id]) (state.hd ||= {})[j.id] = { t: secildi, title: S.clean(j.title).slice(0, 160), ...hadiseIzi(j) };
         (state.sn ||= {})[secildi] = { tur: j.tur || "xeber", az: azPay(j), ...(j.qaynar ? { q: 1 } : {}), ...(j.turkiye ? { tr: 1 } : {}) };
       } catch {}
     }

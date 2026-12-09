@@ -60,3 +60,12 @@ test("təcili video: Türkiyə payı, Facebook arası, YouTube/TikTok ritmi keç
   assert.equal(SV.vaxtLazim(st, now, { TECILI: "1", VIDEO_ISTI: "1", HAVA_VIDEO: "0" }, l => L.push(l)), true);
   assert.ok(L.some(l => /təcili xəbər üçün isti iş davam edir/.test(l)));
 });
+
+test("adsız hadisə: iki mənbənin eyni yol çökməsi başlığı təkrardır (2026-12-09 təcili sınağı), fərqli hadisələr deyil", () => {
+  const T2 = require("../.github/scripts/video-tekrar.cjs");
+  assert.ok(T2.basliqOxsar("Bakıda yol çökdü, avtomobil çuxura düşdü", "Bakıda yolun çökməsi nəticəsində sürücü avtomobili ilə çuxura düşüb"));
+  assert.equal(T2.basliqOxsar("Sumqayıtda anbar yandı", "Xaçmazda evdə yanğın baş verib"), null);
+  assert.equal(T2.basliqOxsar("Lənkəranda maşın hasara çırpıldı", "Bakıda yük maşını hasarı uçurdu"), null);
+  const state = { hd: { a: { t: Math.floor(now / 1000) - 60, title: "Bakıda yol çökdü, avtomobil çuxura düşdü", ad: [], b: [], i: [], z: [], y: [] } } };
+  assert.match(T2.hadiseTekrar({ id: "b", title: "Bakıda yolun çökməsi nəticəsində sürücü avtomobili ilə çuxura düşüb", text: "Yol çöküb." }, state, now, {}, { oxsar: true }), /eyni hadisədən video/);
+});

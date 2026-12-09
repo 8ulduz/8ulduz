@@ -102,13 +102,26 @@ function eyniIz(kohne, yeni) {
   const qrup = new Set(ortaq.map(tap)).size;
   return qrup >= 2 ? { ortaq, qrup, niye: "ortaq adlar" } : null;
 }
+// Adsız hadisə (2026-12-09, təcili yolun sınağı: Bizim.Media «Bakıda yol çökdü, avtomobil çuxura düşdü» 09:13 və Axar.az «Bakıda yolun
+// çökməsi nəticəsində sürücü avtomobili ilə çuxura düşüb» 09:14 — iki ayrı mənbədən eyni hadisə, 1 dəqiqə arayla IG-yə getdi, nəzarətçi
+// bütün paylaşımı dayandırdı). Başlıqlarda xüsusi ad yoxdur (hadiseIzi tutmur), Jaccard da (0,3) az. Ortaq söz kökü (5 hərf, «yol»
+// kimi qısa sözlər sayılmır) ən azı 3 və qısa başlığın ən azı 60%-i: eyni hadisə. Yalnız son HADISE_H saatın videoları (state.hd).
+// Yalnız son OXSAR_DEQ (45) dəqiqə: iki mənbənin eyni hadisəni paralel verməsi; gündəlik oxşar mövzular (tur nəticələri, proqnozlar) birləşmir.
+const OXSAR_DEQ = 45, BASLIQ_ORTAQ_MIN = 3, BASLIQ_ORTAQ_PAY = 0.6;
+function basliqOxsar(a, b) {
+  const k = t => [...new Set((clean(t).toLocaleLowerCase("az").match(/[\p{L}\p{N}]{4,}/gu) || []).map(w => w.slice(0, 5)))];
+  const A = k(a), B = new Set(k(b));
+  if (!A.length || !B.size) return null;
+  const ortaq = A.filter(w => B.has(w));
+  return ortaq.length >= BASLIQ_ORTAQ_MIN && ortaq.length / Math.min(A.length, B.size) >= BASLIQ_ORTAQ_PAY ? { ortaq, qrup: 1, niye: "oxşar başlıq" } : null;
+}
 // Namizəd son HADISE_H saatda gedən videonun hadisəsidirsə səbəb, deyilsə "".
-function hadiseTekrar(x, state, now, env = process.env) {
+function hadiseTekrar(x, state, now, env = process.env, { oxsar = false } = {}) {
   if (env.VIDEO_HADISE === "0" || !x || x.tur === "hava") return "";
   const sec = Math.floor(now / 1000), iz = hadiseIzi(x), basliqIz = INKISAF.filter(([, re]) => re.test(clean(x.title).toLocaleLowerCase("az"))).map(([k]) => k);
   for (const [id, o] of Object.entries(state?.hd || {})) {
     if (!o || id === String(x.id) || sec - Number(o.t) >= HADISE_H * 3600) continue;
-    const ey = eyniIz(o, iz);
+    const ey = eyniIz(o, iz) || (oxsar && sec - Number(o.t) < OXSAR_DEQ * 60 ? basliqOxsar(o.title, x.title) : null);
     if (!ey) continue;
     const ortaq = ey.ortaq;
     const deq = Math.round((sec - Number(o.t)) / 60), yeni = basliqIz.filter(k => !(o.i || []).includes(k));
@@ -252,4 +265,4 @@ function kohneRedd(x, { articles = [], videolar = [], now = Date.now(), env = pr
   return `köhnə hadisə — ilk dəfə ${deq} dəq əvvəl çıxıb (${kim}), hədd ${hedd} dəq`;
 }
 
-module.exports = { silinibOxu, silinibTekrar, eyniXeber, ilkGorunme, kohneRedd, SILINIB_GUN, unvan, HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, ICMAL, platformaTekrar, BASLIQ_J, BASLIQ_MIN_SOZ, clean, adi };
+module.exports = { basliqOxsar, silinibOxu, silinibTekrar, eyniXeber, ilkGorunme, kohneRedd, SILINIB_GUN, unvan, HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, ICMAL, platformaTekrar, BASLIQ_J, BASLIQ_MIN_SOZ, clean, adi };
