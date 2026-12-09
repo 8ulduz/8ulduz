@@ -1098,11 +1098,18 @@ const SAHIB_CEHD = 3, SAHIB_ARA_DEQ = 60;
 const SAHIB_GEDIR_DEQ = 100;
 // Elementin növbədəki qeydi. Siyahıdakı «tekrar» (ISO vaxt) ondan köhnə qeydi sıfırlayır — itən və ya rədd olunan element koordinatorun
 // qərarı ilə növbəyə qayıdır ({ tk }: sıfırlanma anı; sonrakı yazılar onu saxlayır).
+// Sahibin növbə elementinin nömrəsi: xeber.json «sahibId», ya da (sahib: "<id>" sətri) «sahib», ya da X status keçidindəki nömrə —
+// İlk uyğun nömrə qaytarılır (növbədə olub-olmaması yoxlanmır): paylaşımda sq.s: 1 yazılsın.
+function sahibSidOf(x) {
+  const nam = [x?.sahibId, typeof x?.sahib === "string" ? x.sahib : "", String(x?.sourceUrl || x?.link || "").match(/status\/(\d{5,25})/)?.[1]].map(v => String(v || ""));
+  return nam.find(v => /^\d{1,25}$/.test(v)) || "";
+}
 function sahibGiris(state, id, items = null) {
   const e = state?.sq?.[id] || {};
   const it = (items || sahibOxu()).find(s => String(s.id) === String(id)), tk = Math.floor(Date.parse(it?.tekrar || "") / 1000);
-  // Botun «tekrar» qeydi (sahib rədd olunmuş linki yenidən göndərdi; sahib-bot.cjs elaveEt) paylaşılmış elementi açmır: iki dəfə getməsin.
-  if (it?.tekrarBot && Number(e.s)) return e;
+  // «tekrar» qeydi (bot və ya koordinator yaması) paylaşılmış elementi (s: 1) açmır: iki dəfə getməsin (Ronieutd 2128497642644885828,
+  // volkan 2130210785561600008 — 2026-12-09).
+  if (Number(e.s) && (e.nets || it?.tekrarBot)) return e;   // botun təkrarı paylaşılmışı (s: 1) açmır (əvvəlki qayda)   // yalnız FB/IG paylaşımı qeydə alınmış (nets) element qorunur; seçimdə yazılmış köhnə s: 1 açılır
   return tk > 0 && !(Number(e.tk) >= tk) && (Object.keys(e).length ? Number(e.t) < tk : true) ? { tk } : e;
 }
 const bakuGun = now => new Date(now + 4 * 3600e3).toISOString().slice(0, 10);
@@ -1336,5 +1343,5 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
   return null;
 }
 
-module.exports = { xKadrdanMetn, istiqametYox, adSayRedd, ADLAR_MAX, sahibUzunlar, xQisaBasliq, basliqYoxOf, X_QISA_HEDEF, X_QISA_PROMPT, FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
+module.exports = { sahibSidOf, xKadrdanMetn, istiqametYox, adSayRedd, ADLAR_MAX, sahibUzunlar, xQisaBasliq, basliqYoxOf, X_QISA_HEDEF, X_QISA_PROMPT, FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
   MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, SAHIB, SAHIB_CEHD, SAHIB_ARA_DEQ, SAHIB_GEC, SAHIB_QATI, sahibQati, SAHIB_BIZIM, SAHIB_BIZIM_ARA_DEQ, sahibBizim, sebebOzu, SAHIB_GEDIR_DEQ, sahibOxu, sahibGiris, sahibNovbe, sahibRedd, sahibReels, paritet, oxunussuz, kadrCumleYoxla, elaveYer, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS, xIlkCumle, xKesilir, X_BASLIQ_MAX, xSayPromptOf, X_SAY_PROMPT };
