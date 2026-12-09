@@ -60,6 +60,23 @@ function pull(id, rerender) {
     if (d?.id === id && Array.isArray(d.games) && d.at !== c.patch?.at) { c.patch = d; rerender?.(false); }
   })();
 }
+// Canlı dəqiqə ekranda 10 saniyədən bir öz saatı ilə yenilənir (sahib 2026-12-10: «hər 10 saniyədə olsun ki dəqiqə yaxın olsun»):
+// şəbəkə sorğusu yoxdur, yalnız .oc-m yazıları; yerləşdirmə oxuması yoxdur. Səhifədə canlı dəqiqə qalmayanda dayanır.
+let ticker = null;
+export function tick(now = Date.now()) {
+  const els = globalThis.document?.querySelectorAll?.(".oc-m") || [];
+  for (const el of els) {
+    const c = clock(+el.dataset.m, +el.dataset.k, +el.dataset.s || NaN, now);
+    if (c && el.textContent !== c) el.textContent = c;
+  }
+  return els.length;
+}
+function ticking() {
+  if (ticker || !globalThis.document?.querySelectorAll) return;
+  const run = () => { ticker = null; if (visible() ? tick() : 1) { ticker = setTimeout(run, 10e3); ticker?.unref?.(); } };
+  ticker = setTimeout(run, 10e3);
+  ticker?.unref?.();
+}
 // Blok səhifədədirsə dəqiqədə bir; səhifədən çıxanda dayanır.
 let timer = null, watch = null;
 function keep(id, rerender) {
@@ -82,6 +99,7 @@ export function use(doc, rerender) {
   if (!doc?.id || !hot(doc)) return doc;
   pull(doc.id, rerender);
   keep(doc.id, rerender);
+  ticking();
   return merge(doc, COPY.get(doc.id)?.patch);
 }
 // Futbol bloku üçün liqanın faylı (komanda.js öz faylını özü gətirir), 10 dəqiqə yaddaşda. Fayl və ya canlı nüsxə gələndə blok
@@ -121,9 +139,11 @@ const CSS = ".oy{margin:16px 0}.oy .sec-h{display:flex;align-items:center;gap:10
   + ".oc-t{display:flex;align-items:center;gap:12px;min-width:0;font-size:18px;line-height:1.2}.oc-t .oc-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}"
   + ".oc-t b{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;min-width:22px;text-align:right}.oc.fin .oc-t:not(.w){color:var(--muted)}.oc.fin .oc-t.w .oc-n{font-weight:800}"
   + ".oc-w{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:74px;padding-left:12px;border-left:1px solid var(--border);text-align:center;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}"
-  + ".oc-w small{font-size:13px;font-weight:500;color:var(--muted)}.oc.on .oc-w b{color:#e11d48}"
+  + ".oc-w small{font-size:13px;font-weight:500;color:var(--muted)}.oc.on .oc-w b{color:#e11d48}.oc-m{font-style:normal}"
   + ".oc-l,.om-team .oc-l{flex:none;border-radius:50%;object-fit:contain}.oc-x{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;background:var(--card2);color:var(--muted);font-weight:800}"
   + ".oy-src{color:var(--muted);font-size:13px;margin:10px 0 0}"
+  + ".oc-e{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding-top:8px;border-top:1px dashed var(--border);font-size:14px;color:var(--muted);line-height:1.35}.oc-e span:last-child{text-align:right}"
+  + ".ev{list-style:none;margin:0;padding:0;font-size:17px}.ev li{display:grid;grid-template-columns:1fr 58px 1fr;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}.ev li>b{text-align:center;font-variant-numeric:tabular-nums;color:var(--muted)}.ev li>span:first-child{text-align:right}.ev i{font-style:normal}.ev small{color:var(--muted)}"
   + ".om{margin:8px 0 18px;padding:18px 16px;border:1px solid var(--border);border-radius:18px;background:var(--card)}.om-comp{margin:0 0 14px;font-size:15px;color:var(--muted);text-align:center}.om-comp a{color:inherit;font-weight:700}"
   + ".om-board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start}"
   + ".om-team{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;color:var(--fg);text-decoration:none;text-align:center;font-size:18px;font-weight:700;line-height:1.2}.om-team small{font-size:13px;font-weight:500;color:var(--muted)}"
@@ -169,10 +189,24 @@ function dayWord(t, now) {
   const d = Math.round((Date.parse(dayKey(t)) - Date.parse(dayKey(now))) / 864e5);
   return d === 0 ? "Bu gün" : d === 1 ? "Sabah" : d === -1 ? "Dünən" : dm(t);
 }
+// Canlı dəqiqə (sahib 2026-12-10: «maç bitib, bizdə 43 dəq yazır»). Mənbənin dəqiqəsi yoxlanma anından (seen) bəri keçən vaxt qədər
+// irəli çəkilir, hissənin sonunda «45+», «90+», «120+» olur; dəqiqə yoxdursa başlama saatından təxmin (fasilə ~17 dəq). Başlamadan
+// 2 saat 50 dəqiqə (əlavə vaxtda 3 saat 10 dəqiqə) keçib mənbə hələ «gedir» deyirsə dəqiqə yazılmır: oyun çox güman ki bitib, mənbə gecikir.
+// null — köhnəlib. futbol.js-in «Bu gün» siyahısı eyni funksiyanı işlədir.
+export function clock(min, kick, seen, now = Date.now()) {
+  const base = Number(min) > 0 ? Number(min) : 0, past = (now - kick) / MIN;
+  if (Number.isFinite(past) && past > (base > 90 ? 190 : 170)) return null;
+  const est = Number.isFinite(past) ? Math.floor(past <= 45 ? past : past < 62 ? 46 : past - 17) : 0;
+  // Donmuş mənbə (dəqiqəsi dəyişmir, yoxlanma vaxtı isə hər dəqiqə təzədir) saatdan 3 dəqiqədən çox geri qalmır.
+  const m = base ? Math.max(base + (seen ? Math.max(0, Math.floor((now - seen) / MIN)) : 0), est - 3) : est;
+  const cap = base > 90 ? 120 : base > 45 || past >= 62 ? 90 : 45;
+  return m > cap ? `${cap}+` : String(Math.max(1, m));
+}
 // Vəziyyət: [əsas yazı, alt yazı, canlıdır]
-function state(g, now) {
+function state(g, now, seen) {
   const t = at(g), l = g.live || {};
-  if (isLive(g)) return [l.s === "ht" ? "Fasilə" : `● ${l.min ? `${esc(l.min)}'` : "Canlı"}`, l.s === "ht" ? "" : "Canlı", true];
+  if (isLive(g) && l.s === "ht") return ["Fasilə", "", true];
+  if (isLive(g)) { const c = clock(l.min, t, seen, now); return c ? [`● <i class="oc-m" data-k="${t}" data-m="${Number(l.min) || 0}" data-s="${seen || 0}">${esc(c)}</i>'`, "Canlı", true] : ["Nəticə", "gözlənilir"]; }
   if (g.state === "off" || l.s === "pp") return ["Təxirə", "salınıb"];
   if (isDone(g)) return ["Bitdi", (g.pen ? `pen ${esc(g.pen)} · ` : "") + dayWord(t, now)];
   if (g.day) return [dayWord(t, now), "gecə"];
@@ -188,12 +222,25 @@ function badge(doc, slug, size) {
   return t.logo && H.sized ? `<img class="oc-l" src="${esc(H.sized(t.logo, size > 40 ? 168 : 36, 1))}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fail="hide">`
     : `<span class="oc-x" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.45)}px" aria-hidden="true">${esc([...String(nm)][0] || "")}</span>`;
 }
+// Hadisələr (updater: g.ev = [[dəqiqə, növ, tərəf, ad]]; sahib 2026-12-10). Kartda qollar və qırmızı kartlar, oyun səhifəsində hamısı.
+const EV = { g: ["⚽", ""], p: ["⚽", "pen."], o: ["⚽", "öz qapısına"], y: ["🟨", ""], r: ["🟥", ""] };
+const evMin = e => e[0] ? `${esc(e[0])}'` : "";
+function evLine(g) {
+  const ev = (g.ev || []).filter(e => e[1] !== "y");
+  if (!ev.length) return "";
+  const side = n => ev.filter(e => e[2] === n).map(e => `${e[1] === "r" ? "🟥 " : ""}${esc(e[3])} ${evMin(e)}${EV[e[1]][1] ? ` (${EV[e[1]][1]})` : ""}`).join(", ");
+  return `<span class="oc-e"><span>${side(0)}</span><span>${side(1)}</span></span>`;
+}
+function timeline(g) {
+  if (!g.ev?.length) return "";
+  return `<ul class="ev">${g.ev.map(e => { const [ic, note] = EV[e[1]] || ["", ""], who = `<span><i>${ic}</i> ${esc(e[3])}${note ? ` <small>(${note})</small>` : ""}</span>`; return `<li>${e[2] === 0 ? who : "<span></span>"}<b>${evMin(e)}</b>${e[2] === 1 ? who : "<span></span>"}</li>`; }).join("")}</ul>`;
+}
 const teamName = (doc, slug) => { const t = doc.teams?.[slug] || {}; return esc(t.short || t.name || slug); };
 // Oyunun kartı (liqa səhifəsi, futbol bloku, «Bütün oyunlar», oyun səhifəsinin siyahıları).
 export function card(doc, g, now = Date.now()) {
-  const [top, sub, live] = state(g, now), sc = scores(g), fin = isDone(g) && sc;
+  const [top, sub, live] = state(g, now, Date.parse(doc.liveAt)), sc = scores(g), fin = isDone(g) && sc;
   const side = (slug, mine, other) => `<span class="oc-t${fin && mine > other ? " w" : ""}">${badge(doc, slug, 26)}<span class="oc-n">${teamName(doc, slug)}</span>${sc ? `<b>${esc(mine)}</b>` : ""}</span>`;
-  return `<a class="oc${live ? " on" : ""}${fin ? " fin" : ""}" href="${gameHref(doc.id, g)}">${side(g.home, sc?.[0], sc?.[1])}${side(g.away, sc?.[1], sc?.[0])}<span class="oc-w"><b>${top}</b>${sub ? `<small>${sub}</small>` : ""}</span></a>`;
+  return `<a class="oc${live ? " on" : ""}${fin ? " fin" : ""}" href="${gameHref(doc.id, g)}">${side(g.home, sc?.[0], sc?.[1])}${side(g.away, sc?.[1], sc?.[0])}<span class="oc-w"><b>${top}</b>${sub ? `<small>${sub}</small>` : ""}</span>${evLine(g)}</a>`;
 }
 const cards = (doc, list, now) => `<div class="oc-g">${list.map(g => card(doc, g, now)).join("")}</div>`;
 const SHOWN = new Map(); // «Bütün oyunlar» düyməsi: səhifədəki blokun faylı
@@ -239,7 +286,7 @@ export function match(doc, id, { now = Date.now() } = {}) {
   const g = findGame(doc, id);
   if (!g) return "";
   css();
-  const lg = `#/komanda/${encodeURIComponent(doc.id)}`, t = at(g), sc = scores(g), [top, sub, live] = state(g, now);
+  const lg = `#/komanda/${encodeURIComponent(doc.id)}`, t = at(g), sc = scores(g), [top, sub, live] = state(g, now, Date.parse(doc.liveAt));
   const ord = n => H.ordinal ? H.ordinal(n) : `${n}.`;
   const round = g.round ? /^\d+$/.test(g.round) ? `${ord(g.round)} tur` : esc(g.round) : "";
   const rows = (doc.groups || []).flatMap(x => x.rows || []), row = slug => rows.find(r => r.team === slug);
@@ -256,7 +303,7 @@ export function match(doc, id, { now = Date.now() } = {}) {
   const same = all.filter(x => x !== g && (g.round ? x.round === g.round : dayKey(at(x)) === dayKey(t))).sort(byKick).slice(0, 12);
   const sec = (title, html) => html ? `<section class="tm-sec"><div class="sec-h"><h2>${title}</h2></div>${html}</section>` : "";
   return `<section class="om oy" data-oy="${esc(doc.id)}"><p class="om-comp"><a href="${lg}">${esc(doc.name)}</a>${round ? ` · ${round}` : ""}</p><div class="om-board">${team(g.home)}${mid}${team(g.away)}</div><dl class="om-info">${info.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></section>`
-    + sec("Son 5 oyun", form ? `<div class="om-form">${form}</div>` : "") + sec("Cədvəldə", table) + sec("Qarşılıqlı oyunlar", h2h.length ? cards(doc, h2h, now) : "")
+    + sec("Oyunun gedişi", timeline(g)) + sec("Son 5 oyun", form ? `<div class="om-form">${form}</div>` : "") + sec("Cədvəldə", table) + sec("Qarşılıqlı oyunlar", h2h.length ? cards(doc, h2h, now) : "")
     + sec(g.round ? "Turun digər oyunları" : "Həmin günün digər oyunları", same.length ? cards(doc, same, now) : "")
     + (doc.liveAt && g.live ? `<p class="oy-src">Canlı hesab: TheSportsDB, football-data.org · yoxlanıb ${hm(Date.parse(doc.liveAt))}</p>` : "");
 }

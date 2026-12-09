@@ -26,6 +26,8 @@ LINKS_EVERY="${LINKS_EVERY:-30}"
 OG_LIMIT="${OG_LIMIT:-25}"   # təzə xəbərin şəkli (--og): link yoxlamasından sonra, eyni 30 saniyəlik döngüdə
 SOCIAL_LIMIT="${SOCIAL_LIMIT:-50}"
 SOCIAL_EVERY="${SOCIAL_EVERY:-60}"
+CANLI_LIMIT="${CANLI_LIMIT:-40}"
+CANLI_EVERY="${CANLI_EVERY:-10}"   # sahib 2026-12-10: «məlumatı mənbədən 10 san bir yoxlasın»
 ISIT_EVERY="${ISIT_EVERY:-20}"     # şəkil isitməsi: first.json dəyişəndən ən geci bu qədər sonra (isit_loop)
 ISIT_RETRY="${ISIT_RETRY:-240}"    # first.json dəyişməsə də alınmayan şəkil bu qədərdən bir yenə soruşulur
 MAIN_EVERY="${MAIN_EVERY:-600}"
@@ -73,6 +75,7 @@ PUBLISH_PID=""
 WATCH_PID=""
 LINKS_PID=""
 SOCIAL_PID=""
+CANLI_PID=""
 EDITORIAL_PID=""
 ROLLOUT_PID=""
 TIXAC_PID=""
@@ -94,6 +97,7 @@ cleanup() {
   [ -n "$SLOW_PID" ] && kill "$SLOW_PID" 2>/dev/null
   [ -n "$LINKS_PID" ] && kill "$LINKS_PID" 2>/dev/null
   [ -n "$SOCIAL_PID" ] && kill "$SOCIAL_PID" 2>/dev/null
+  [ -n "$CANLI_PID" ] && kill "$CANLI_PID" 2>/dev/null
   [ -n "$EDITORIAL_PID" ] && kill "$EDITORIAL_PID" 2>/dev/null
   [ -n "$ROLLOUT_PID" ] && kill "$ROLLOUT_PID" 2>/dev/null
   [ -n "$TIXAC_PID" ] && kill "$TIXAC_PID" 2>/dev/null
@@ -551,6 +555,21 @@ social_loop() {
   done
 }
 
+# Canlı hesab (sahib 2026-12-10: «Lask Fenerbahçe 3-5 dəqiqə səhv idi», «məlumatı mənbədən 10 san bir yoxlasın»): yavaş dövrəni
+# (4-5 dəq) gözləmir, 10 saniyədən bir (updater.update_live_fast). Həddlər: football-data.org dəqiqədə 10 (6 gedir, 429-da 1 dəq
+# gözləyir), TheSportsDB 429-da 15 dəq gözləyir, API-Football öz gündəlik növbəsi ilə. İsti liqa yoxdursa şəbəkə sorğusu yoxdur. Fayllar növbəti push_live ilə saytdadır. Ayrı prosesdir:
+# xəbər dövrəsi onu gözləmir (qırmızı xətt 1). Köhnə kod --canli bilmirsə döngü heç nə etmir.
+canli_loop() {
+  while :; do
+    local began=$SECONDS left
+    if grep -q -- '"--canli"' "$CUR/updater.py" 2>/dev/null; then
+      UPDATER_ROOT="$WORK" py_t "$CANLI_LIMIT" "$PY" "$CUR/updater.py" --canli || echo "canlı hesab xəta verdi"
+    fi
+    left=$((CANLI_EVERY - (SECONDS - began)))
+    [ "$left" -gt 0 ] && sleep "$left"
+  done
+}
+
 # Tıxac ölçüsü (sahib 2026-11-17: «tıxac xəbərlərimiz niyə Googla getmir»): GitHub cron-u tixac.yml-in «*/6»-nı saatda bir işlədirdi,
 # öz pik saat bülletenimizə 6 ölçü lazımdır, 2 gəlirdi — bülleten heç dərc olunmurdu. Ölçünü bu iş başladır: pik saatda
 # (Bakı 07–10, 17–20) 6 dəqiqədən, qalan vaxt (10–17, 20–22) 30 dəqiqədən bir. Yalnız dispatch: Mapbox açarı bu işə gəlmir, şəbəkə
@@ -783,6 +802,8 @@ links_loop &
 LINKS_PID=$!
 social_loop &
 SOCIAL_PID=$!
+canli_loop &
+CANLI_PID=$!
 tixac_loop &
 TIXAC_PID=$!
 xyazici_loop &

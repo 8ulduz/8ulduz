@@ -1,0 +1,33 @@
+name: Canlı mənbə sınağı
+
+# Canlı oyun mənbələrinin GitHub serverindən açılıb-açılmadığını və qol/kart/dəqiqə verib-vermədiyini yoxlayır
+# (sahib 2026-12-10: «pulsuz 100 mənbə var, sən 5-6-sına baxıb qərar verirsən»). Yalnız əl ilə və ya oyun saatlarında
+# cədvəllə; sayta heç nə yazmır. Nəticə iş səhifəsinin xülasəsində, xam cavablar artefaktdadır (7 gün).
+on:
+  workflow_dispatch:
+  schedule:
+    # Çərşənbə/cümə axşamı (ÇL, Avropa Liqası) və həftə sonu oyun saatlarında bir dəfə: canlı oyun olan anda sınansın.
+    - cron: "40 20 * * 3,4,6,0"
+
+permissions:
+  contents: read
+
+jobs:
+  sina:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          sparse-checkout: .github/scripts/canli-menbe-sinagi.py
+          sparse-checkout-cone-mode: false
+      - name: Mənbələri sına
+        env:
+          FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: python3 -I .github/scripts/canli-menbe-sinagi.py sinaq
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: canli-menbe-sinagi
+          path: sinaq
+          retention-days: 7

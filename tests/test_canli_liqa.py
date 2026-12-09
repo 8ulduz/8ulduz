@@ -8,7 +8,7 @@ işlətdiyi canlı nüsxələrdir: burada eyni girişdən təzədən qurulur və
 import contextlib
 import datetime
 import io
-import json
+import json, re
 import pathlib
 import tempfile
 import unittest
@@ -183,6 +183,51 @@ class FlowTest(unittest.TestCase):
         (self.canli / "kohne.json").write_text("{}", encoding="utf-8")
         self.assertEqual(updater.write_live_leagues(self.leagues, rows, datetime.datetime(2026, 11, 27, 6, 0, tzinfo=UTC)), [])
         self.assertEqual(list(self.canli.glob("*.json")), [], "soyuyan liqanın nüsxəsi silinir")
+
+    def test_live_loop_every_minute_no_request_when_cold_and_never_over_a_fresher_copy(self):
+        """Sahib 2026-12-10: «Lask Fenerbahçe 3-5 dəqiqə səhv idi» — canlı hesab yavaş dövrəni gözləmir (pipeline canli_loop, --canli)."""
+        (self.team / "index.json").write_text(json.dumps({"leagues": self.leagues}), encoding="utf-8")
+        lock = pathlib.Path(self.tmp.name) / "kilid.lock"
+        asked = []
+        with patch.object(updater, "LIVE_LOCK", lock), patch.object(updater, "fetch", self.answer(asked)), \
+                patch.object(updater, "update_live_scores", lambda: asked.append("canli.json")), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(updater.update_live_fast(datetime.datetime(2026, 12, 25, tzinfo=UTC), sleep=lambda s: None), 0)
+            self.assertEqual(asked, [], "isti liqa yoxdursa şəbəkə sorğusu yoxdur")
+            self.assertEqual(updater.update_live_fast(at(22, 12), sleep=lambda s: None), 3)
+            self.assertEqual(asked[0], "canli.json")
+            self.assertEqual(sorted(u.split("s=")[1] for u in asked[1:]), ["Basketball", "Soccer"])
+            self.assertEqual(json.loads((self.canli / "cl.json").read_text(encoding="utf-8"))["at"], "2026-11-25T22:12:00+00:00")
+            # yavaş dövrənin köhnə sətirləri (dövrənin əvvəlində toplanıb) canlı dövrənin təzə nüsxəsinin üstünə yazılmır
+            updater.write_live_leagues(self.leagues, [], at(22, 11))
+            self.assertEqual(json.loads((self.canli / "cl.json").read_text(encoding="utf-8"))["at"], "2026-11-25T22:12:00+00:00")
+        self.assertFalse((self.team / "oyun-yoxlama.json").exists(), "TheSportsDB gözləmə faylını yavaş dövrə yazır")
+
+    def test_football_data_429_pauses_it_for_a_minute_with_ten_second_polling(self):
+        asked = []
+        def busy(url, timeout=None, headers=None, data=None):
+            asked.append(url)
+            raise urllib.error.HTTPError(url, 429, "Too Many Requests", {}, None)
+        lock = pathlib.Path(self.tmp.name) / "kilid.lock"
+        with patch.object(updater, "LIVE_LOCK", lock), patch.object(updater, "fetch", busy), patch.object(updater, "openliga_live", lambda *a: []), \
+                patch.dict(updater.os.environ, {"FOOTBALL_DATA_KEY": "x", "API_FOOTBALL_KEY": ""}), contextlib.redirect_stdout(io.StringIO()):
+            updater.update_live_scores()
+            self.assertEqual(len(asked), 1)
+            doc = json.loads(updater.LIVE_FILE.read_text(encoding="utf-8"))
+            self.assertIn("fdWait", doc)
+            updater.update_live_scores()
+            self.assertEqual(len(asked), 1, "bir dəqiqə soruşulmur")
+
+    def test_live_scores_are_locked_against_the_slow_cycle(self):
+        src = (pathlib.Path(updater.__file__)).read_text(encoding="utf-8")
+        self.assertIn("@_live_locked\ndef update_live_scores():", src, "API-Football sayğacı və canli.json bir prosesdən yazılır")
+        self.assertIn('"--canli" in sys.argv', src)
+        sh = (pathlib.Path(updater.__file__).parent / ".github" / "scripts" / "pipeline.sh").read_text(encoding="utf-8")
+        self.assertEqual(int(re.search(r'^CANLI_EVERY="\$\{CANLI_EVERY:-(\d+)\}"', sh, re.M).group(1)), 10, "sahib: mənbə 10 saniyədən bir")
+        loop = sh[sh.index("canli_loop() {"):sh.index("# Tıxac ölçüsü")]
+        self.assertIn('"$CUR/updater.py" --canli', loop)
+        self.assertNotIn("run_py", loop, "köhnə kod ehtiyatı --canli bilmir, tam yeniləməyə keçərdi")
+        self.assertIn("canli_loop &\nCANLI_PID=$!", sh)
+        self.assertIn('[ -n "$CANLI_PID" ] && kill "$CANLI_PID"', sh)
 
     def test_nothing_is_written_when_no_league_is_hot(self):
         empty = pathlib.Path(self.tmp.name) / "bos"

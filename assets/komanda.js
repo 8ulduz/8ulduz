@@ -295,7 +295,7 @@ export function mountTeam(d) {
     if (!slug || !Object.hasOwn(doc.teams || {}, slug)) {
       // Komandasız ünvan: liqanın cədvəli.
       document.title = `${doc.name} — 8ulduz`;
-      return `<div class="page-h"><div><h1>${esc(doc.name)}</h1><p>${esc(doc.season)}${slug ? " · bu mövsüm komanda bu yarışda deyil" : ""}</p></div></div>${picker(index.doc, league, doc, slug && league.teams.includes(slug) ? slug : "", "cedvel", key)}${seasonKey || !O ? "" : O.block(doc)}<section class="tm-sec">${doc.groups?.length ? tablesHtml(doc, "", seasonKey) : clubList(doc)}</section>${seasonKey ? "" : `<section class="tm-sec"><div class="sec-h"><h2>${esc(doc.name)}: xəbərlər</h2></div>${newsBlock({ name: doc.name }, 0, "", doc, leagueNews(doc))}</section>`}${source()}`;
+      return `<div class="page-h"><div><h1>${esc(doc.name)}</h1><p>${esc(doc.season)}${slug ? " · bu mövsüm komanda bu yarışda deyil" : ""}</p></div></div>${picker(index.doc, league, doc, slug && league.teams.includes(slug) ? slug : "", "cedvel", key)}<section class="tm-sec">${doc.groups?.length ? tablesHtml(doc, "", seasonKey) : clubList(doc)}</section>${seasonKey || !O ? "" : O.block(doc)}${seasonKey ? "" : `<section class="tm-sec"><div class="sec-h"><h2>${esc(doc.name)}: xəbərlər</h2></div>${newsBlock({ name: doc.name }, 0, "", doc, leagueNews(doc))}</section>`}${source()}`;
     }
     const team = doc.teams[slug];
     document.title = `${team.name} — 8ulduz`;

@@ -5050,6 +5050,37 @@ def merge_live_fallback(rows, fresh):
     return [r for r in rows if (r.get("c"), day(r)) not in covered] + list(fresh)
 
 
+# Canlı dövrə (sahib 2026-12-10: «Lask Fenerbahçe 3-5 dəqiqə səhv idi»): canlı hesab yavaş dövrəni (~4-5 dəq) gözləmir, pipeline.sh
+# canli_loop hər dəqiqə «--canli» işlədir. Yavaş dövrə də eyni addımları işlədir: data/canli.json və API-Football sayğacı kilidlə
+# (bir proses yazır), liqanın canlı nüsxəsi isə daha təzəsinin üstünə yazılmır (write_live_leagues).
+LIVE_LOCK = pathlib.Path(os.environ.get("TMPDIR") or "/tmp") / "8ulduz-canli.lock"
+
+def _live_locked(fn):
+    @functools.wraps(fn)
+    def run(*a, **k):
+        try:
+            import fcntl
+            fh = open(LIVE_LOCK, "a")
+        except Exception:
+            return fn(*a, **k)
+        with fh:
+            deadline = time.monotonic() + 30
+            while True:
+                try:
+                    fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break
+                except OSError:
+                    if time.monotonic() > deadline:
+                        print("  ! canlı hesab: o biri proses kilidi buraxmır, bu dəfə keçilir")
+                        return None
+                    time.sleep(0.5)
+            try:
+                return fn(*a, **k)
+            finally:
+                fcntl.flock(fh, fcntl.LOCK_UN)
+    return run
+
+@_live_locked
 def update_live_scores():
     """Üç pulsuz mənbə, bir fayl (data/canli.json). football-data.org — 13 turnir (FOOTBALL_DATA_KEY); o alınmayanda
     Bundesliqa və ÇL OpenLigaDB-dən (açarsız); Türkiyə, Rusiya, Azərbaycan API-Football-dan dəqiqə ilə (API_FOOTBALL_KEY,
@@ -5068,7 +5099,8 @@ def update_live_scores():
     main_rows = [r for r in old_rows if r.get("c") not in AF_LEAGUES.values()]
     af_rows = [r for r in old_rows if r.get("c") in AF_LEAGUES.values()]
     touched = False
-    if fd_key and _live_due({"checkedAt": old.get("checkedAt"), "matches": main_rows} if old.get("day") == today.isoformat() else {}, now_dt):
+    fd_wait = _team_when(old.get("fdWait"))   # football-data.org 429 verdisə (dəqiqədə 10 sorğu həddi) bir dəqiqə soruşulmur
+    if fd_key and not (fd_wait and fd_wait > now_dt) and _live_due({"checkedAt": old.get("checkedAt"), "matches": main_rows} if old.get("day") == today.isoformat() else {}, now_dt):
         span = f"?dateFrom={(today - datetime.timedelta(days=LIVE_BACK)).isoformat()}&dateTo={(today + datetime.timedelta(days=LIVE_AHEAD)).isoformat()}"
         days = {(today + datetime.timedelta(days=d)).isoformat() for d in range(-LIVE_BACK, LIVE_AHEAD + 1)}
         try:
@@ -5076,6 +5108,8 @@ def update_live_scores():
             main_rows, touched = parse_live(doc, days), True
         except Exception as e:  # açar ünvana və loga düşmür: yalnız xətanın növü
             print("  ! canlı hesab:", getattr(e, "code", "") or type(e).__name__)
+            if getattr(e, "code", None) == 429:
+                fd_wait, touched = now_dt + datetime.timedelta(minutes=1), True
             try:
                 main_rows, touched = merge_live_fallback(main_rows, openliga_live(today.isoformat(), now_dt)), True
             except Exception as e2:
@@ -5119,6 +5153,8 @@ def update_live_scores():
            "source": "football-data.org, OpenLigaDB, API-Football", "matches": rows}
     if af_key:
         doc["af"] = af
+    if fd_wait and fd_wait > now_dt:
+        doc["fdWait"] = fd_wait.isoformat(timespec="seconds")
     _write_atomic(LIVE_FILE, json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Canlı hesab: {len(rows)} oyun, {sum(r['s'] in ('live', 'ht') for r in rows)} canlı" + (f", API-Football {af.get('used', 0)}/{AF_DAILY}" if af_key else ""))
 
@@ -5410,6 +5446,74 @@ def _openliga_score(match):
     pen = results.get("AfterPenalties")
     return end.get("pointsTeam1"), end.get("pointsTeam2"), f"{pen.get('pointsTeam1')}:{pen.get('pointsTeam2')}" if pen else ""
 
+# Oyunun hadisələri (sahib 2026-12-10: «qolu kim vurub, kartı kim alıb neçənci dəqiqələrdə hamısı görünməlidir»): g["ev"] =
+# [[dəqiqə, növ, tərəf, ad], ...], növ: g qol, p penalti qolu, o öz qapısına, y sarı, r qırmızı; tərəf 0 ev sahibi, 1 qonaq (qolda — hesabı
+# artan tərəf). Mənbə liqanın öz mənbəyidir, ayrıca sorğu yoxdur: OpenLigaDB «goals» (ÇL, Bundesliqa), TheSportsDB sətirlərinin
+# str*GoalDetails/str*Cards sahələri (doludursa). ESPN 2026-10-27-dən 403 verir, bloku keçmirik.
+EV_MAX = 40
+_EV_MIN = re.compile(r"(\d{1,3})(?:\s*\+\s*(\d{1,2}))?\s*'?")
+
+def _ev_minute(m, extra=None):
+    try:
+        m = int(m)
+    except (TypeError, ValueError):
+        return ""
+    if not 0 < m < 200:
+        return ""
+    try:
+        extra = int(extra or 0)
+    except (TypeError, ValueError):
+        extra = 0
+    return f"{m}+{extra}" if 0 < extra < 30 else str(m)
+
+def _ev_key(e):
+    m = _EV_MIN.match(str(e[0] or ""))
+    return (int(m.group(1)) if m else 999, int(m.group(2) or 0) if m else 0)
+
+def _ev_clean(events):
+    out, seen = [], set()
+    for e in sorted(events, key=_ev_key):
+        name = re.sub(r"\s+", " ", str(e[3] or "")).strip()[:40]
+        key = (e[0], e[1], e[2], name)
+        if e[1] in ("g", "p", "o", "y", "r") and e[2] in (0, 1) and key not in seen:
+            seen.add(key)
+            out.append([e[0], e[1], e[2], name])
+    return out[:EV_MAX]
+
+def openliga_events(match):
+    """OpenLigaDB oyununun qolları: hansı tərəfin hesabı artıbsa qol onundur (öz qapısına vurulan da hesabına düşən tərəfə yazılır)."""
+    events, last = [], (0, 0)
+    for gl in sorted(match.get("goals") or [], key=lambda x: (x.get("scoreTeam1") or 0) + (x.get("scoreTeam2") or 0)):
+        now = (gl.get("scoreTeam1") or 0, gl.get("scoreTeam2") or 0)
+        side = 0 if now[0] > last[0] else 1 if now[1] > last[1] else None
+        last = now
+        if side is None:
+            continue
+        kind = "o" if gl.get("isOwnGoal") else "p" if gl.get("isPenalty") else "g"
+        events.append([_ev_minute(gl.get("matchMinute")), kind, side, str(gl.get("goalGetterName") or "")])
+    return _ev_clean(events)
+
+def tsdb_events(e):
+    """TheSportsDB sətrinin str{Home,Away}{GoalDetails,RedCards,YellowCards} sahələri: «45':Ad;» və ya «Ad 45'». Boşdursa []."""
+    events = []
+    for side, part in ((0, "Home"), (1, "Away")):
+        for field, kind in (("GoalDetails", "g"), ("YellowCards", "y"), ("RedCards", "r")):
+            for item in re.split(r"[;\n]+", str(e.get(f"str{part}{field}") or "")):
+                item = item.strip()
+                m = _EV_MIN.search(item) if item else None
+                if not m:
+                    continue
+                name = (item[:m.start()] + item[m.end():]).strip(" :-")
+                k = kind
+                if kind == "g" and re.search(r"\((?:pen|p)\)|penalt", name, re.I):
+                    k = "p"
+                elif kind == "g" and re.search(r"\((?:og|o\.g\.)\)|own goal", name, re.I):
+                    k = "o"
+                name = re.sub(r"\((?:pen|p|og|o\.g\.)\)|penalty|own goal", "", name, flags=re.I).strip(" :-")
+                if name:
+                    events.append([_ev_minute(m.group(1), m.group(2)), k, side, name])
+    return _ev_clean(events)
+
 def parse_openliga(matches):
     """OpenLigaDB getmatchdata -> (komandalar, oyunlar). Loqo götürülmür: lisenziyaya daxil deyil."""
     teams, games = {}, []
@@ -5431,6 +5535,9 @@ def parse_openliga(matches):
             game.update(played=True, hs=score[0], **{"as": score[1]})
             if score[2]:
                 game["pen"] = score[2]
+        ev = openliga_events(m)
+        if ev:
+            game["ev"] = ev
         games.append(game)
     games.sort(key=lambda g: g["date"] or "9999")
     return teams, games
@@ -5513,6 +5620,9 @@ def tsdb_games(events, teams, since=""):
             game.update(played=True, hs=int(e["intHomeScore"]), **{"as": int(e["intAwayScore"])})
         elif status in ("PST", "POST", "CANC", "ABD", "MATCH POSTPONED", "POSTPONED", "CANCELLED"):
             game["state"] = "off"
+        ev = tsdb_events(e)
+        if ev:
+            game["ev"] = ev
         games.append(game)
     return games
 
@@ -6213,12 +6323,45 @@ def write_live_leagues(leagues, rows, now_dt):
     for lid, doc in _current_docs(leagues):
         if league_hot(doc, now_dt):
             LIVE_LEAGUE_DIR.mkdir(parents=True, exist_ok=True)
-            _write_if_changed(LIVE_LEAGUE_DIR / f"{lid}.json", live_league_doc(dict(doc, id=lid), rows, now_dt))
             keep.add(f"{lid}.json")
+            if (_team_when(_read_json(LIVE_LEAGUE_DIR / f"{lid}.json", {}).get("at")) or now_dt) > now_dt:
+                continue   # canlı dövrə (--canli) bundan sonra yazıb: köhnə sətirlər onun üstünə yazılmır
+            _write_if_changed(LIVE_LEAGUE_DIR / f"{lid}.json", live_league_doc(dict(doc, id=lid), rows, now_dt))
     for f in LIVE_LEAGUE_DIR.glob("*.json") if LIVE_LEAGUE_DIR.is_dir() else []:
         if f.name not in keep:
             f.unlink(missing_ok=True)
     return sorted(keep)
+
+def update_live_fast(now_dt=None, sleep=time.sleep):
+    """«--canli» (pipeline.sh canli_loop, dəqiqədə bir): isti liqa yoxdursa şəbəkə sorğusu yoxdur. Varsa data/canli.json (öz növbə
+    qaydası ilə: gedən oyunda hər dəfə bir sorğu) və TheSportsDB livescore -> canli/<liqa>.json. TheSportsDB-nin 429 gözləməsinə
+    tabedir, oyun-yoxlama.json-a yazmır (onu yavaş dövrə yazır)."""
+    now_dt = now_dt or datetime.datetime.now(datetime.timezone.utc)
+    leagues = _read_json(TEAM_DIR / "index.json", {}).get("leagues")
+    if not any(league_hot(doc, now_dt) for _lid, doc in _current_docs(leagues)):
+        return 0
+    try:
+        update_live_scores()
+    except Exception as e:
+        print("  ! canlı hesab:", type(e).__name__)
+    stamps = dict(_read_json(TEAM_DIR / "oyun-yoxlama.json", {}))
+    mine = LIVE_LOCK.with_name("8ulduz-tsdb-gozle.txt")   # bu dövrənin öz 429 gözləməsi (oyun-yoxlama.json-u yavaş dövrə yazır)
+    try:
+        own = mine.read_text(encoding="utf-8").strip()
+        if (_team_when(own) or now_dt) > (_team_when(stamps.get("until")) or now_dt):
+            stamps["until"] = own
+    except OSError:
+        pass
+    before = stamps.get("until")
+    rows, _pending = live_league_rows(leagues, stamps, now_dt, sleep=sleep)
+    if stamps.get("until") != before:
+        try:
+            mine.write_text(str(stamps["until"]), encoding="utf-8")
+        except OSError:
+            pass
+    hot = write_live_leagues(leagues, rows, now_dt)
+    print(f"Canlı dövrə: {len(hot)} isti liqa, {len(rows)} sətir")
+    return len(hot)
 
 def update_team_pages():
     """Komanda səhifələrinin faylları: hər liqa üçün data/futbol/<liga>.json (cədvəl və mövsümün bütün oyunları), keçmiş mövsümlər
@@ -9046,6 +9189,9 @@ def run():
         return slow_cycle()
     if "--social" in sys.argv:  # pipeline.sh social_loop: rəsmi hesabların yazıları dəqiqədə bir (sahib 2026-11-08)
         update_social()
+        return 0
+    if "--canli" in sys.argv:  # pipeline.sh canli_loop: canlı hesab dəqiqədə bir (sahib 2026-12-10)
+        update_live_fast()
         return 0
     if "--links" in sys.argv:
         check_links()
