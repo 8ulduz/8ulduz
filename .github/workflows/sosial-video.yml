@@ -84,6 +84,7 @@ on:
       - tests/fixtures/ortuk-proyektor/**
       - .github/scripts/sosial-video.cjs
       - .github/scripts/video-tecili.cjs
+      - .github/scripts/video-kilid.cjs
       - .github/scripts/video-qoruyucu.cjs
       - .github/scripts/video-blok.cjs
       - .github/scripts/az-movzu.cjs
@@ -122,7 +123,7 @@ jobs:
     # actions: write — növbə (video-durum.cjs): seçən iş növbəti işi dispatch edir, işlərin addımlarını və vəziyyət fərqlərini (artefakt) oxuyur.
     # Repoya və sayta yazmır.
     permissions:
-      contents: read
+      contents: write   # yalnız «video-kilid» budağına paylaşım kilidi (video-kilid.cjs); kod budağına yazmır
       actions: write
     # Gemini kvota dəftəri (gemini-say.cjs; koordinator, 2026-11-29: pulsuz günlük limit 18:17 UTC-də bitdi, ~350 sorğunun kimin etdiyi
     # bilinmirdi). Hər sorğu məqsədi ilə sayılır; dəftər keşlənən qovluqdadır (canlı iş yazır, önizləmə yazmır), hər addımın sonunda
@@ -164,6 +165,7 @@ jobs:
             .github/scripts/topics.cjs
             .github/scripts/sosial-video.cjs
             .github/scripts/video-tecili.cjs
+            .github/scripts/video-kilid.cjs
             .github/scripts/video-blok.cjs
             .github/scripts/az-movzu.cjs
             .github/scripts/paylasim-nezaret.cjs

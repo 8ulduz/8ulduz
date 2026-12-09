@@ -546,7 +546,8 @@ test("sosial-video.yml: separate, read-only workflow; secrets only in the postin
   // yalnız «tiktok-veziyyet» budağına yazır; icazəni çağıran iş verir. Video işi və digərləri yalnız oxuyur, git push yoxdur.
   const jobs = wf.slice(wf.indexOf("\njobs:\n")).split(/\n  (?=[a-z_-]+:\n)/).slice(1);
   const yazan = jobs.filter(j => /contents: write/.test(j));
-  assert.ok(yazan.length === 1 && /^tiktok:\n/.test(yazan[0]) && yazan[0].includes("uses: ./.github/workflows/tiktok.yml"), "yalnız TikTok çağırışı");
+  // İkinci istisna (2026-12-09, təcili yolun yarışı): video işi paylaşım kilidini (video-kilid.cjs) yalnız «video-kilid» budağına yazır; kod budağına push yoxdur.
+  assert.ok(yazan.length === 2 && yazan.some(j => /^tiktok:\n/.test(j) && j.includes("uses: ./.github/workflows/tiktok.yml")) && yazan.some(j => /^video:\n/.test(j) && j.includes("video-kilid")), "yalnız TikTok çağırışı və kilid yazan video işi");
   assert.ok(!/git push|pages: write/.test(wf), "repoya və sayta yazmır");
   // Açar: «Paylaş» addımında; seçimdə əvvəl yalnız var/yox (VIDEO_ACAR). 2026-11-27-dən seçim addımı açarın özünü də alır — Instagram
   // Business Discovery (kanal videoları, video-kanal.cjs) bizim açarsız işləmir; PR-da (nümunə) verilmir, başqa heç bir addıma getmir.
