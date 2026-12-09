@@ -47,6 +47,34 @@
     ]
    ],
    "y": []
+  },
+  {
+   "id": "e6fe0a844ea8b202",
+   "run": "48259214871",
+   "t": 1796806427,
+   "title": "\"Qaraca qız\" filmində qız ilə kişi danışır",
+   "ad": [
+    "qarac",
+    "şamil",
+    "mahmu",
+    "rüfət",
+    "şaban"
+   ],
+   "b": [
+    "qarac"
+   ],
+   "i": [],
+   "z": [
+    [
+     "şamil",
+     "mahmu"
+    ],
+    [
+     "rüfət",
+     "şaban"
+    ]
+   ],
+   "y": []
   }
  ]
 }
