@@ -313,6 +313,7 @@ jobs:
             .github/scripts/topics.cjs
             .github/scripts/sosial-video.cjs
             .github/scripts/video-tecili.cjs
+            .github/scripts/video-tecili-lent.cjs
             .github/scripts/video-kilid.cjs
             .github/scripts/video-kino.cjs
             .github/scripts/veb-video.cjs

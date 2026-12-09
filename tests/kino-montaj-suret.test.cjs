@@ -12,5 +12,7 @@ test("kino montaj: the blurred background is blurred at quarter size and scaled 
   const src = fs.readFileSync(path.join(__dirname, "..", ".github/scripts/video-xeber.cjs"), "utf8");
   assert.ok(src.includes("${FON_BULANIQ},eq=brightness=-0.08"), "tam en fonu yeni bulanıqla");
   assert.ok(!/boxblur=30:3,eq=brightness/.test(src), "tam ölçülü boxblur=30:3 qalmayıb");
-  assert.match(src, /timeout: MONTAJ_TIMEOUT_MS \}\)/);
+  assert.match(src, /timeout: (?:a\.tecili \? TECILI_MONTAJ_MS : )?MONTAJ_TIMEOUT_MS \}\)/);
+  assert.equal(V.TECILI_MONTAJ_MS, 300000, "təcili montajın həddi 5 dəqiqə");
+  assert.ok(/killSignal: "SIGKILL"/.test(src), "asılan ffmpeg SIGKILL ilə dayandırılır (iş 48234587899)");
 });

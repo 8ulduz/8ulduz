@@ -754,7 +754,7 @@ function qutuItir(file, q, { dur = 60 } = {}) {
   try {
     const VA = require("./video-arxiv.cjs"), p = VA.probe(file);
     const fw = H.fw, fh = Math.max(16, Math.round(fw * p.h / p.w / 2) * 2), d = Math.min(Number(p.dur) || dur, 120);
-    const r = spawnSync("ffmpeg", ["-v", "error", "-t", String(d), "-i", file, "-vf", `fps=${(H.say / d).toFixed(4)},scale=${fw}:${fh},format=gray`, "-frames:v", String(H.say), "-f", "rawvideo", "pipe:1"], { maxBuffer: 64 << 20, timeout: 60000 });
+    const r = spawnSync("ffmpeg", ["-v", "error", "-t", String(d), "-i", file, "-vf", `fps=${(H.say / d).toFixed(4)},scale=${fw}:${fh},format=gray`, "-frames:v", String(H.say), "-f", "rawvideo", "pipe:1"], { maxBuffer: 64 << 20, killSignal: "SIGKILL", timeout: 60000 });
     if (r.status !== 0 || !r.stdout?.length) return 0;
     const frames = [];
     for (let o = 0; o + fw * fh <= r.stdout.length; o += fw * fh) frames.push(r.stdout.subarray(o, o + fw * fh));
@@ -827,7 +827,7 @@ function vaxtXeritesi(araliq) {
   };
 }
 // Kəsilmiş klip faylı: hissələr birləşir, kəsimdə səs yumşaq sönür/girir (afade). Video kodlaşdırılır (CRF 18 — montaj yenə kodlaşdırır).
-function kesFayl(file, out, araliq, dur, { hasAudio = true, run = (c, a) => spawnSync(c, a, { encoding: "utf8", maxBuffer: 16 << 20, timeout: 600000 }) } = {}) {
+function kesFayl(file, out, araliq, dur, { hasAudio = true, run = (c, a) => spawnSync(c, a, { encoding: "utf8", maxBuffer: 16 << 20, killSignal: "SIGKILL", timeout: 600000 }) } = {}) {
   const hisse = [];
   let t = 0;
   for (const k of araliq) { if (k.bas > t + 0.05) hisse.push({ a: t, b: k.bas, sonme: k.sonme, giris: 0 }); t = k.son; }
@@ -851,7 +851,7 @@ function kesFayl(file, out, araliq, dur, { hasAudio = true, run = (c, a) => spaw
 // Qara/donmuş kadr qapısı. meta: video.json. Görüntüsüz video (tünd kart; klip, şəkil yoxdur) yoxlanmır — onun fonu qəsdən tünddür.
 // Klip hissəsi: 0 … klipSon (hadisə klipi) və ya sonluğun başlanğıcı; yuxarı 1000 px (blok aşağıdadır). Qaytarır { gecmir } | { izah }.
 const QARA_PAY = 0.2;
-function qaraDonmus(file, meta, { run = (c, a) => spawnSync(c, a, { encoding: "utf8", maxBuffer: 64 << 20, timeout: 300000 }) } = {}) {
+function qaraDonmus(file, meta, { run = (c, a) => spawnSync(c, a, { encoding: "utf8", maxBuffer: 64 << 20, killSignal: "SIGKILL", timeout: 300000 }) } = {}) {
   if (process.env.VIDEO_QARA === "0") return {};
   if (!(meta?.menbeVideo || meta?.klip > 0 || meta?.sekil > 0)) return {};
   const d = Number(meta?.duration) || 0, T = Math.round(Math.min(d, Number(meta?.klipSon) > 0 ? Number(meta.klipSon) : Number(meta?.outroAt) > 0 ? Number(meta.outroAt) : d - 3.5) * 100) / 100;
@@ -863,7 +863,7 @@ function qaraDonmus(file, meta, { run = (c, a) => spawnSync(c, a, { encoding: "u
 // klip endiriləndən sonra, Gemini sorğularından və montajdan əvvəl — qara ekranlı klip son qapıda (qaraDonmus) yox, burada atılır və eyni
 // dövrədə növbəti namizəd sınanır. Eyni hökm (qaraHokm, QARA_PAY), bütün kadr kiçildilmiş (sürət üçün). VIDEO_QARA=0 və ya
 // VIDEO_QARA_ON=0 söndürür. Qaytarır { gecmir } | { izah } | {}.
-function qaraMenbe(file, dur, { run = (c, a) => spawnSync(c, a, { encoding: "utf8", maxBuffer: 64 << 20, timeout: 180000 }), env = process.env } = {}) {
+function qaraMenbe(file, dur, { run = (c, a) => spawnSync(c, a, { encoding: "utf8", maxBuffer: 64 << 20, killSignal: "SIGKILL", timeout: 180000 }), env = process.env } = {}) {
   if (env.VIDEO_QARA === "0" || env.VIDEO_QARA_ON === "0") return {};
   const T = Math.round(Math.min(Number(dur) || 0, 180) * 100) / 100;
   if (!(T > 2)) return {};
