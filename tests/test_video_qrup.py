@@ -152,3 +152,11 @@ class Qrup(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OlcuPenceresi(unittest.TestCase):
+    def test_klipi_ehate_edir(self):
+        # tomek525 (2026-12-09): danışıq 38–45 s-də idi, ölçü ilk 30 s idi → «0.0 s nitq», altyazı yox. Pəncərə klip qədərdir.
+        self.assertGreaterEqual(Q.OLCU_PENCERE_S, 59)
+        with open(Q.__file__, encoding="utf-8") as fh:
+            self.assertNotIn('"-t", "30"', fh.read())

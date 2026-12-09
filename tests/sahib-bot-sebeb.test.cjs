@@ -23,21 +23,21 @@ test("sahib-bot: the three real «getmədi» texts are classified by the kind of
   try {
     const r = SB.sebebNovu(RAINMAKER);
     assert.equal(r.nov, "tercume");
-    assert.equal(r.metn, "hələ getmədi: danışığın tərcüməsi yoxlamadan keçmədi — bu bizim texniki xətamızdır, video yenidən hazırlanacaq");
+    assert.equal(r.metn, "Hələ paylaşılmadı: danışığın tərcüməsi yoxlamadan keçmədi. Bu bizim texniki xətamızdır; video yenidən hazırlanacaq.");
     const m = SB.sebebNovu(MUHENDIS);
     assert.equal(m.nov, "basliq");
-    assert.equal(m.metn, "hələ getmədi: başlıq ekrana sığmadı — bu bizim texniki xətamızdır, video yenidən hazırlanacaq");
+    assert.equal(m.metn, "Hələ paylaşılmadı: başlıq ekrana sığmadı. Bu bizim texniki xətamızdır; video yenidən hazırlanacaq.");
     const b = SB.sebebNovu(BPTHABER);
     assert.equal(b.nov, "azyasli");
-    assert.equal(b.metn, "azyaşlı qaydasına görə getmədi: kadrda azyaşlıya zorakılıq və ya təhlükəli vəziyyət görünür");
+    assert.equal(b.metn, "Paylaşılmadı: kadrlarda azyaşlıya zorakılıq və ya təhlükəli vəziyyət görünür (uşaq təhlükəsizliyi qaydası). İstisna istəsəniz, bildirin.");
     for (const t of [r.metn, m.metn, b.metn]) {
       assert.doesNotMatch(t, /Decision|bal \d|kadr \d|\(\(|ən kiçik ölçü|X videosu|@/, t);
-      assert.ok(t.length <= 140, t);
+      assert.ok(t.length <= 160, t);
     }
     // Əvvəlki testlər (sahib-bot.test.cjs) qalır.
-    assert.match(SB.sebebDost("X videosu: ötürülür (kadr: qan və ya meyit görünür)"), /^qan qaydasına görə getmədi/);
-    assert.match(SB.sebebDost("kadr: azyaşlının üzü"), /^azyaşlı qaydasına görə/);
-    assert.match(SB.sebebDost("Qanun layihəsi haqqında"), /^getmədi:/);
+    assert.match(SB.sebebDost("X videosu: ötürülür (kadr: qan və ya meyit görünür)"), /^Paylaşılmadı: kadrlarda qan/);
+    assert.match(SB.sebebDost("kadr: azyaşlının üzü"), /^Paylaşılmadı: .*azyaşlı/);
+    assert.match(SB.sebebDost("Qanun layihəsi haqqında"), /^Paylaşılmadı: Qanun/);
     // Mənbənin mətnindəki söz (qan, uşaq) qayda deyil.
     assert.doesNotMatch(SB.sebebDost("klip 204.7 s — 3 dəqiqədən uzundur, yarımçıq kəsilmir — @x: Uşaq qanlı döyüşdən sonra"), /azyaşlı|qan/);
     assert.equal(SB.sebebNovu("kadr: sərt qapı — yoxlanmadı (Decision cavab vermədi)").nov, "alet");

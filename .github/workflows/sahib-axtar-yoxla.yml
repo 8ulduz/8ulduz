@@ -1,0 +1,38 @@
+name: Sahib axtarışının canlı yoxlaması
+# Sahibin ekran şəkli axtarışının (sahib-bot.cjs axtar) canlı sınağı — real FxTwitter/Gemini, heç nə yazılmır, heç kimə mesaj getmir
+# (2026-12-09: «Tapılmadı» düzəlişindən sonra 6 real hal). Əl ilə: Actions → bu iş → Run.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  yoxla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Sahibin növbə faylı (oxumaq üçün)
+        run: git fetch --depth=1 origin sahib-novbe && git show FETCH_HEAD:video-sahib.json > /tmp/video-sahib.json || echo '{"items":[]}' > /tmp/video-sahib.json
+      - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GEMINI_API_KEY_2: "${{ secrets.GEMINI_API_KEY_2 }}", SAHIB_NOVBE_FAYL: /tmp/video-sahib.json }
+        run: node .github/scripts/sahib-axtar-yoxla.cjs
+  novbe:
+    # Sahibin növbəsinin hesabatı: video işinin keşindəki state.sq (cəhd sayı, paylaşılıb, son səbəb) — yalnız oxunur, keşə yazılmır.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Video növbəsinin vəziyyəti (yalnız oxu)
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        continue-on-error: true
+        with:
+          path: .sosial-video
+          key: sosial-video-yoxla-${{ github.run_id }}
+          restore-keys: sosial-video-
+      - run: git fetch --depth=1 origin sahib-novbe && git show FETCH_HEAD:video-sahib.json > /tmp/video-sahib.json || echo '{"items":[]}' > /tmp/video-sahib.json
+      - run: |
+          node -e '
+          const fs=require("fs");let st={};try{st=JSON.parse(fs.readFileSync(".sosial-video/state.json","utf8"))}catch(e){console.log("state yoxdur",e.message)}
+          const b=JSON.parse(fs.readFileSync("/tmp/video-sahib.json","utf8")).items||[], r=JSON.parse(fs.readFileSync(".github/video-sahib.json","utf8")).items||[];
+          for(const it of [...b,...r]){const q=(st.sq||{})[it.id]||{};console.log(`SQ ${it.id} @${it.a} n=${q.n??"-"} s=${q.s??"-"} t=${q.t?new Date(q.t*1000).toISOString():"-"} sebeb=${JSON.stringify(q.sebeb||q.e||"").slice(0,300)} skip=${(st.skip||{})[it.id]??"-"} yuk=${JSON.stringify(q).slice(0,400)}`)}'

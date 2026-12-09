@@ -248,9 +248,9 @@ test("sahib-bot: sosial-video reads the bot queue after the repo list, without g
 });
 
 test("sahib-bot: results go back to the owner — shared with IG/FB links, refused with the reason in plain words; nothing is sent without SAHIB_TELEGRAM", async () => {
-  assert.match(SB.sebebDost("X videosu: ötürülür (kadr: qan və ya meyit görünür)"), /^qan qaydasına görə getmədi/);
-  assert.match(SB.sebebDost("kadr: azyaşlının üzü"), /^azyaşlı qaydasına görə/);
-  assert.match(SB.sebebDost("Qanun layihəsi haqqında"), /^getmədi:/, "«qanun» qan deyil");
+  assert.match(SB.sebebDost("X videosu: ötürülür (kadr: qan və ya meyit görünür)"), /^Paylaşılmadı: kadrlarda qan.*İstisna istəsəniz, bildirin\.$/);
+  assert.match(SB.sebebDost("kadr: azyaşlının üzü"), /^Paylaşılmadı: .*azyaşlı/);
+  assert.match(SB.sebebDost("Qanun layihəsi haqqında"), /^Paylaşılmadı: Qanun/, "«qanun» qan deyil");
   const s = saxta([[/api\.telegram\.org\/bottg\/sendMessage/, () => res({ ok: true })]]);
   const env = { SAHIB_TELEGRAM: SAHIB, TELEGRAM_BOT_TOKEN: "tg" };
   assert.equal(await SB.paylasildi(env, { title: "Yanğınsöndürən pişiyi xilas edib", sourceUrl: "https://x.com/SomeUser/status/1" }, { instagram: "https://www.instagram.com/reel/ABC/", facebook: "https://www.facebook.com/reel/1" }, s.f), true);
@@ -258,7 +258,7 @@ test("sahib-bot: results go back to the owner — shared with IG/FB links, refus
   assert.equal(b.chat_id, SAHIB);
   assert.match(b.text, /^✅ Paylaşıldı: Yanğınsöndürən[\s\S]*Instagram: https:\/\/www\.instagram\.com\/reel\/ABC\/\nFacebook: /);
   assert.equal(await SB.getmedi(env, { id: "2129999999999999999", a: "SomeUser" }, "kadr: qan və ya meyit", s.f), true);
-  assert.match(JSON.parse(s.calls[1].opt.body).text, /^❌ Getmədi: https:\/\/x\.com\/SomeUser\/status\/2129999999999999999\nqan qaydasına görə getmədi/);
+  assert.match(JSON.parse(s.calls[1].opt.body).text, /^❌ https:\/\/x\.com\/SomeUser\/status\/2129999999999999999\nPaylaşılmadı: kadrlarda qan/);
   assert.equal(await SB.bildir({ TELEGRAM_BOT_TOKEN: "tg" }, "x", s.f), false);
   assert.equal(s.calls.length, 2);
 });
@@ -438,12 +438,12 @@ test("sahib-bot: when X cannot be read the «not found» reply says what was tri
   const s = saxta([[/api\.telegram\.org\/file\//, () => res({})], gemEk({ ekran: "x", hesab: "Tomek", istifadeci: "tomek525", metn: "Chiny chyba trochę przesadzają... 😜" }), [/reels\.json/, () => res({ items: [DIGER] })],
     [/api\.fxtwitter\.com\/2\/profile\/tomek525/, () => res({ code: 500, results: [] }, 500)]]);
   let out = await SB.isle(msg(SAHIB, undefined, foto), ctxOf({ fetch: s.f, tg: tgFoto }));
-  assert.match(out[0].text, /^❌ Tapılmadı .*Baxdığım yerlər: Videolent siyahıları.*X: @tomek525 lenti oxunmadı \(FxTwitter hesab lentini vermədi \(500\)\).*Linkini göndərin/s, out[0].text);
-  assert.equal(s.calls.filter(c => /profile\/tomek525/.test(c.url)).length, 3, "3 cəhd");
+  assert.match(out[0].text, /^❌ Tapılmadı .*Baxdığım yerlər: Videolent siyahıları.*X: FxTwitter: lent oxunmadı \(FxTwitter hesab lentini vermədi \(500\)\).*Linkini göndərin/s, out[0].text);
+  assert.equal(s.calls.filter(c => /profile\/tomek525/.test(c.url)).length, 8, "8 cəhd (müxtəlif count və güzgü)");
   const s2 = saxta([[/api\.telegram\.org\/file\//, () => res({})], gemEk({ ekran: "x", hesab: "Tomek", istifadeci: "tomek525", metn: "Bu mətn heç yerdə yoxdur, tamam başqa" }), [/reels\.json/, () => res({ items: [DIGER] })],
     [/api\.fxtwitter\.com\/2\/profile\/tomek525/, () => res({ code: 200, results: [xPost("2130345600000688215", "Pieski nie tylko oglądają TV")], cursor: { bottom: null } })]]);
   out = await SB.isle(msg(SAHIB, undefined, foto), ctxOf({ fetch: s2.f, tg: tgFoto }));
-  assert.match(out[0].text, /X: @tomek525 hesabının son 1 paylaşımı .* oxundu, mətnə uyğun videolu paylaşım yoxdur/s, out[0].text);
+  assert.match(out[0].text, /FxTwitter: @tomek525 hesabının son 1 paylaşımı .* oxundu, .*mətnə uyğun videolu paylaşım yoxdur/s, out[0].text);
 });
 
 // 2026-12-08 (18:09 UTC): sahib üç X ekran şəklini albomla göndərdi — hər birinə «Şəkil Telegram-dan alınmadı» getdi (səbəb yazılmırdı).
@@ -509,4 +509,46 @@ test("sahib-bot: no @handle on the screenshot → the post is found by its text 
   const out3 = await SB.isle(msg(SAHIB, undefined, foto), ctxOf({ fetch: s3.f, tg: tgFoto, novbe: nv3, env: { SAHIB_GEMINI_MODEL: "gemini-flash-lite-latest" } }));
   assert.match(out3[0].text, /3 dəqiqə qaydası/, out3[0].text);
   assert.equal(nv3.data.items.length, 0);
+});
+
+test("sahib-bot: page 2 of FxTwitter that keeps answering 404 for count=100 is recovered with another count/mirror (2026-12-09: pagination stopped after 1 page)", async () => {
+  const hedef = "2128386777404858812";
+  const s = saxta([
+    [/api\.fxtwitter\.com\/2\/profile\/tomek525\/statuses\?count=100&cursor=C1/, () => res({ code: 404, results: [] }, 404)],
+    [/profile\/tomek525\/statuses\?count=20&cursor=C1/, () => res(xSehife([xPost(hedef, "Chiny chyba trochę przesadzają… 😜 https://t.co/jq7xPfF1Ik")], "C2"))],
+    [/profile\/tomek525\/statuses/, () => res(xSehife([xPost("2130000000000000001", "Nie ma to jak dobry grill z muzyką… 😜")], "C1"))],
+  ]);
+  const r = await SB.xLent(ctxOf({ fetch: s.f }), "tomek525", res => res.some(p => p.id === hedef));
+  assert.equal(r.posts.length, 2, "ikinci səhifə də oxundu");
+  assert.equal(r.dayandi, "");
+  assert.ok(s.calls.some(c => /count=20&cursor=C1/.test(c.url)), "başqa count ilə təkrar");
+  // Heç bir variant işləməsə səbəb yazılır (səssiz dayanma yox).
+  const s2 = saxta([[/cursor=C1/, () => res({}, 404)], [/profile\/tomek525\/statuses/, () => res(xSehife([xPost("2130000000000000001", "Salam dünya")], "C1"))]]);
+  const r2 = await SB.xLent(ctxOf({ fetch: s2.f }), "tomek525");
+  assert.match(r2.dayandi, /2-ci səhifəni vermədi \(404\)/);
+  assert.equal(r2.tam, false);
+});
+
+test("sahib-bot: an item already in the owner's queue is reported as queued (matched by the source text), never as «Tapılmadı»", async () => {
+  const nv = saxtaNovbe();
+  nv.data.items.push({ id: "2130210785561600008", a: "gazetory", n: "Gazetory", u: MP4, t: "2026-12-08T10:00:00+00:00", v: 1, src: "Endonezya'da bir yanardağın patlama anı. 🌋 https://t.co/abc" });
+  const s = saxta([[/api\.telegram\.org\/file\//, () => res({})], gemEk({ ekran: "x", hesab: "Gazetory", istifadeci: "gazetory", metn: "Endonezya'da bir yanardağın patlama anı." }), [/reels\.json/, () => res({ items: [DIGER] })]]);
+  const out = await SB.isle(msg(SAHIB, undefined, foto), ctxOf({ fetch: s.f, tg: tgFoto, novbe: nv }));
+  assert.doesNotMatch(out[0].text, /Tapılmadı/, out[0].text);
+  assert.match(out[0].text, /Artıq növbədədir|artıq/i, out[0].text);
+  assert.equal(s.calls.filter(c => /profile\//.test(c.url)).length, 0, "növbədə varsa X lenti oxunmur");
+});
+
+test("sahib-bot: X API layer (bearer from the secret) reads users/by/username + users/:id/tweets and converts video variants; without a token it says so", async () => {
+  const hedef = "2128386777404858812";
+  assert.match((await SB.xApiLent(ctxOf({ fetch: saxta([]).f }), "tomek525")).xeta, /X API açarı/);
+  const s = saxta([
+    [/api\.x\.com\/2\/users\/by\/username\/tomek525/, () => res({ data: { id: "77", username: "tomek525" } })],
+    [/api\.x\.com\/2\/users\/77\/tweets/, () => res({ data: [{ id: hedef, text: "Chiny chyba trochę przesadzają… 😜", created_at: new Date(NOW - 5 * 86400e3).toISOString(), author_id: "77", attachments: { media_keys: ["m1"] }, public_metrics: { impression_count: 2602215 } }],
+      includes: { media: [{ media_key: "m1", type: "video", duration_ms: 136000, variants: [{ content_type: "video/mp4", bit_rate: 832000, url: MP4 }] }], users: [{ id: "77", username: "tomek525", name: "Tomek" }] }, meta: {} })],
+  ]);
+  const r = await SB.xApiLent(ctxOf({ fetch: s.f, env: { X_BEARER_TOKEN: "b" } }), "tomek525");
+  assert.equal(r.posts[0].id, hedef);
+  assert.ok(SB.xAdayi(r.posts[0], "Chiny chyba trochę przesadzają... 😜")?.bal >= 0.95);
+  assert.match(s.calls[0].opt.headers.authorization, /^Bearer b$/);
 });
