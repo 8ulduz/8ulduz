@@ -119,7 +119,9 @@ export function view(h, list) {
     const id = teamSlug(l.short || "Premyer Liqa"), O = oyun(id), doc = O?.league(id);
     return doc ? O.block(doc) : `<div data-oy="${esc(id)}"></div>`;
   }
-  const st = m => m.s === "live" ? `<b style="color:#e11d48">● ${m.min ? esc(m.min) + "'" : "Canlı"}</b>` : m.s === "ht" ? '<b style="color:#e11d48">Fasilə</b>' : m.s === "ft" ? "Bitdi" : m.s === "pp" ? "Təxirə salınıb" : esc(tm(m.t));
+  // Dəqiqə oyunlar.js clock() ilə (yüklənibsə): donmuş və ya bitmiş oyunun köhnə dəqiqəsi qalmır (sahib 2026-12-10).
+  const mn = m => { const c = S.oyun?.clock ? S.oyun.clock(m.min, Date.parse(m.t), Date.parse(live?.checkedAt)) : m.min || ""; return c === null ? null : c ? esc(c) + "'" : "Canlı"; };
+  const st = m => m.s === "live" ? (mn(m) === null ? "Nəticə gözlənilir" : `<b style="color:#e11d48">● ${mn(m)}</b>`) : m.s === "ht" ? '<b style="color:#e11d48">Fasilə</b>' : m.s === "ft" ? "Bitdi" : m.s === "pp" ? "Təxirə salınıb" : esc(tm(m.t));
   const sc = m => m.hs == null ? "–" : `${esc(m.hs)} : ${esc(m.as)}`;
   const li = m => `<li style="display:grid;grid-template-columns:92px 1fr auto 1fr;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)"><small style="display:flex;flex-direction:column;line-height:1.2"><span style="display:inline-flex;gap:4px;align-items:center">${FL[LIVE_FL[m.c]] || ""}<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(LIVE_COMP[m.c] || m.c)}</span></span>${st(m)}</small><b style="text-align:right">${esc(m.h)}</b><span style="font-weight:800;min-width:44px;text-align:center">${sc(m)}</span><b>${esc(m.a)}</b></li>`;
   function liveBlock() {

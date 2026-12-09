@@ -5410,6 +5410,74 @@ def _openliga_score(match):
     pen = results.get("AfterPenalties")
     return end.get("pointsTeam1"), end.get("pointsTeam2"), f"{pen.get('pointsTeam1')}:{pen.get('pointsTeam2')}" if pen else ""
 
+# Oyunun hadisələri (sahib 2026-12-10: «qolu kim vurub, kartı kim alıb neçənci dəqiqələrdə hamısı görünməlidir»): g["ev"] =
+# [[dəqiqə, növ, tərəf, ad], ...], növ: g qol, p penalti qolu, o öz qapısına, y sarı, r qırmızı; tərəf 0 ev sahibi, 1 qonaq (qolda — hesabı
+# artan tərəf). Mənbə liqanın öz mənbəyidir, ayrıca sorğu yoxdur: OpenLigaDB «goals» (ÇL, Bundesliqa), TheSportsDB sətirlərinin
+# str*GoalDetails/str*Cards sahələri (doludursa). ESPN 2026-10-27-dən 403 verir, bloku keçmirik.
+EV_MAX = 40
+_EV_MIN = re.compile(r"(\d{1,3})(?:\s*\+\s*(\d{1,2}))?\s*'?")
+
+def _ev_minute(m, extra=None):
+    try:
+        m = int(m)
+    except (TypeError, ValueError):
+        return ""
+    if not 0 < m < 200:
+        return ""
+    try:
+        extra = int(extra or 0)
+    except (TypeError, ValueError):
+        extra = 0
+    return f"{m}+{extra}" if 0 < extra < 30 else str(m)
+
+def _ev_key(e):
+    m = _EV_MIN.match(str(e[0] or ""))
+    return (int(m.group(1)) if m else 999, int(m.group(2) or 0) if m else 0)
+
+def _ev_clean(events):
+    out, seen = [], set()
+    for e in sorted(events, key=_ev_key):
+        name = re.sub(r"\s+", " ", str(e[3] or "")).strip()[:40]
+        key = (e[0], e[1], e[2], name)
+        if e[1] in ("g", "p", "o", "y", "r") and e[2] in (0, 1) and key not in seen:
+            seen.add(key)
+            out.append([e[0], e[1], e[2], name])
+    return out[:EV_MAX]
+
+def openliga_events(match):
+    """OpenLigaDB oyununun qolları: hansı tərəfin hesabı artıbsa qol onundur (öz qapısına vurulan da hesabına düşən tərəfə yazılır)."""
+    events, last = [], (0, 0)
+    for gl in sorted(match.get("goals") or [], key=lambda x: (x.get("scoreTeam1") or 0) + (x.get("scoreTeam2") or 0)):
+        now = (gl.get("scoreTeam1") or 0, gl.get("scoreTeam2") or 0)
+        side = 0 if now[0] > last[0] else 1 if now[1] > last[1] else None
+        last = now
+        if side is None:
+            continue
+        kind = "o" if gl.get("isOwnGoal") else "p" if gl.get("isPenalty") else "g"
+        events.append([_ev_minute(gl.get("matchMinute")), kind, side, str(gl.get("goalGetterName") or "")])
+    return _ev_clean(events)
+
+def tsdb_events(e):
+    """TheSportsDB sətrinin str{Home,Away}{GoalDetails,RedCards,YellowCards} sahələri: «45':Ad;» və ya «Ad 45'». Boşdursa []."""
+    events = []
+    for side, part in ((0, "Home"), (1, "Away")):
+        for field, kind in (("GoalDetails", "g"), ("YellowCards", "y"), ("RedCards", "r")):
+            for item in re.split(r"[;\n]+", str(e.get(f"str{part}{field}") or "")):
+                item = item.strip()
+                m = _EV_MIN.search(item) if item else None
+                if not m:
+                    continue
+                name = (item[:m.start()] + item[m.end():]).strip(" :-")
+                k = kind
+                if kind == "g" and re.search(r"\((?:pen|p)\)|penalt", name, re.I):
+                    k = "p"
+                elif kind == "g" and re.search(r"\((?:og|o\.g\.)\)|own goal", name, re.I):
+                    k = "o"
+                name = re.sub(r"\((?:pen|p|og|o\.g\.)\)|penalty|own goal", "", name, flags=re.I).strip(" :-")
+                if name:
+                    events.append([_ev_minute(m.group(1), m.group(2)), k, side, name])
+    return _ev_clean(events)
+
 def parse_openliga(matches):
     """OpenLigaDB getmatchdata -> (komandalar, oyunlar). Loqo götürülmür: lisenziyaya daxil deyil."""
     teams, games = {}, []
@@ -5431,6 +5499,9 @@ def parse_openliga(matches):
             game.update(played=True, hs=score[0], **{"as": score[1]})
             if score[2]:
                 game["pen"] = score[2]
+        ev = openliga_events(m)
+        if ev:
+            game["ev"] = ev
         games.append(game)
     games.sort(key=lambda g: g["date"] or "9999")
     return teams, games
@@ -5513,6 +5584,9 @@ def tsdb_games(events, teams, since=""):
             game.update(played=True, hs=int(e["intHomeScore"]), **{"as": int(e["intAwayScore"])})
         elif status in ("PST", "POST", "CANC", "ABD", "MATCH POSTPONED", "POSTPONED", "CANCELLED"):
             game["state"] = "off"
+        ev = tsdb_events(e)
+        if ev:
+            game["ev"] = ev
         games.append(game)
     return games
 

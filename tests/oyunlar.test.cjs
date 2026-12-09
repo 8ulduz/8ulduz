@@ -272,3 +272,36 @@ test("oyunlar 2026-12-09: şrift iri — kartda ad 18px, hesab 21px, oyun səhif
   assert.ok(km.includes('if (slug === "oyun" && !seasonKey) return O ? O.page('), "komanda.js oyun səhifəsini oyunlar.js-ə verir");
   assert.ok(km.includes('<a class="tm-game" href="#/komanda/${doc.id}/oyun/${g.home}~${g.away}~'), "komanda səhifəsinin kartı da oyunun səhifəsinə aparır");
 });
+
+test("oyunlar 2026-12-10: canlı dəqiqə donmur — yoxlanmadan bəri irəli gedir, hissənin sonunda 45+/90+, bitmiş oyunda dəqiqə yox", async () => {
+  const { clock, card } = await mod();
+  const k = T("2026-12-09T20:00:00Z"), M = 60e3;
+  assert.equal(clock(43, k, k + 43 * M, k + 43 * M), "43");
+  assert.equal(clock(43, k, k + 43 * M, k + 50 * M), "45+", "birinci hissə 45+ ilə bitir");
+  assert.equal(clock(0, k, NaN, k + 30 * M), "30", "dəqiqəsiz mənbə: başlama saatından");
+  assert.equal(clock(0, k, NaN, k + 80 * M), "63", "fasilə çıxılır");
+  assert.equal(clock(43, k, k + 95 * M, k + 95 * M), "75", "donmuş mənbə saatdan 3 dəqiqədən çox geri qalmır");
+  assert.equal(clock(88, k, k + 110 * M, k + 115 * M), "90+");
+  assert.equal(clock(43, k, k + 175 * M, k + 175 * M), null, "2 saat 50 dəqiqədən sonra «gedir» köhnədir (sahib: «maç bitib, bizdə 43 dəq yazır»)");
+  assert.equal(clock(95, k, k + 175 * M, k + 175 * M), "120+", "əlavə vaxt");
+  const doc = { id: "cl", teams: {}, liveAt: "2026-12-09T22:55:00Z" };
+  const old = card(doc, { date: "2026-12-09T20:00:00+00:00", home: "a", away: "b", played: false, live: { s: "live", hs: 1, as: 0, min: 43 } }, T("2026-12-09T22:55:00Z"));
+  assert.ok(old.includes("<b>Nəticə</b><small>gözlənilir</small>") && !old.includes("43'"), old);
+  const futbol = read("assets/futbol.js");
+  assert.ok(futbol.includes("S.oyun.clock(m.min, Date.parse(m.t), Date.parse(live?.checkedAt))"), "«Bu gün» siyahısı da eyni saatla");
+});
+
+test("oyunlar 2026-12-10: qol vuranlar kartda, bütün hadisələr (sarı/qırmızı kart, dəqiqə) oyun səhifəsində", async () => {
+  const { card, match, gid } = await mod();
+  const g = { date: "2026-12-06T17:30:00+00:00", home: "bayern", away: "bvb", played: true, hs: 2, as: 1, round: "13",
+    ev: [["12", "p", 0, "Kane"], ["30", "y", 1, "Can"], ["50", "o", 1, "Upamecano"], ["90+2", "g", 0, "Olise"], ["88", "r", 1, "Schlotterbeck"]] };
+  const doc = { id: "almaniya", name: "Bundesliqa", teams: { bayern: { name: "Bavariya" }, bvb: { name: "Borussiya D." } }, games: [g], groups: [] };
+  const c = card(doc, g, T("2026-12-07T10:00:00Z"));
+  assert.ok(c.includes('<span class="oc-e"><span>Kane 12\' (pen.), Olise 90+2\'</span><span>Upamecano 50\' (öz qapısına), 🟥 Schlotterbeck 88\'</span></span>'), c);
+  assert.ok(!c.includes("Can 30"), "sarı kart kartda yox, oyun səhifəsində");
+  const html = match(doc, gid(g), { now: T("2026-12-07T10:00:00Z") });
+  assert.ok(html.includes("<h2>Oyunun gedişi</h2>") && html.includes("🟨</i> Can") && html.includes("<b>90+2'</b>") && html.includes("🟥</i> Schlotterbeck"));
+  assert.ok(html.indexOf("Oyunun gedişi") < html.indexOf("Son 5 oyun") || !html.includes("Son 5 oyun"));
+  const esc = card(doc, { ...g, ev: [["1", "g", 0, "<img src=x onerror=1>"]] });
+  assert.ok(!esc.includes("<img src=x"), "ad qaçırılır");
+});
