@@ -106,7 +106,7 @@ function kesYaz(fayl, acar, raw, model, now = Date.now()) {
 async function gemini(prompt, key, f, log, env = process.env, info = {}) {
   const say = Boolean(GS && env.GEMINI_SAY_FAYL), kim = say ? GS.cagiran() : "";   // çağıran: ilk gözləmədən əvvəl (yığın sonra itir)
   const kf = info?.kes ? kesFayl(env) : "";
-  const kesBody = kf ? JSON.stringify(Array.isArray(prompt) ? prompt : [{ text: prompt }]) : "", acar = kf ? kesAcar(kesBody) : "";
+  const kesBody = kf ? JSON.stringify(Array.isArray(prompt) ? prompt : [{ text: prompt }]) : "", acar = kf ? kesAcar(info?.kesId ? `${info.kesId}\u0001${kesBody}` : kesBody) : "";   // kesId: elementin nömrəsi (2026-12-09 — keş elementə bağlıdır)
   if (acar) {
     const h = kesOxu(kf)[acar];
     if (h) { log(`video: Gemini cavabı keşdən (${Math.round((Date.now() / 1000 - h.t) / 60)} dəq əvvəlki eyni sorğu, ${h.model}) — kvotadan yemir`); info.model = h.model; info.kes = "hit"; sonCavab = { model: h.model, raw: h.raw }; return h.raw; }
@@ -597,7 +597,7 @@ async function ssenari(a, page, { env = process.env, fetch: f = globalThis.fetch
   const VY = require("./video-yazi.cjs");
   const tq = seqmentler.length ? `\n${VY.tercumeQayda({ dil: yaziDil }, dil())}${VY.tercumeBlok(seqmentler)}\nJSON cavaba "tercume" massivini də əlavə et: [${seqmentler.map(() => '"..."').join(", ")}].\n` : "";
   const prompt = promptOf().replace("{title}", clean(a.title)).replace("{bolme}", clean(a.bolme || a.category || "")).replace("{source}", source) + tq;
-  const raw = await gemini(prompt, key, f, log, env, { kes: true });   // cavab keşi: xəbərin ilk ssenari sualı
+  const raw = await gemini(prompt, key, f, log, env, { kes: true, kesId: a?.id || "" });   // cavab keşi: xəbərin ilk ssenari sualı
   if (raw == null) return null;
   let j = null;
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}

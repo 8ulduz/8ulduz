@@ -93,6 +93,7 @@ on:
       - .github/scripts/saglamliq.cjs
       - .github/scripts/youtube.cjs
       - .github/scripts/video-tekrar.cjs
+      - .github/scripts/video-dogrula.cjs
       - .github/video-silinib.json
       - .github/scripts/video-sonra.cjs
       - .github/workflows/sosial-video.yml
@@ -139,6 +140,10 @@ jobs:
       VIDEO_IZ_FAYL: ${{ github.event_name != 'pull_request' && '.sosial-video/klip-iz.json' || '' }}
       # Danışığın yazısının keşi (video-yazi.cjs yazBir; 3 dəqiqə qaydası, 2026-12-06): eyni fayl (sha1) təkrar yazılmır. Yalnız canlı işdə.
       YAZI_KES_FAYL: ${{ github.event_name != 'pull_request' && '.sosial-video/yazi-kes.json' || '' }}
+      # Başlığın dəqiqliyi (video-dogrula.cjs; sahib, 2026-12-09 — «qonşuların təhlükəli anları», «rekord qol»): seçim başlığı, qısa başlığı
+      # və mətni sübutla (mənbə, danışıq, kadr) ayrıca sorğu ilə yoxlayır; paylas hökmün bu elementə və kliplə bağlı olduğunu yoxlayır.
+      # Canlıda həmişə açıqdır; vars.VIDEO_DOGRULA=0 söndürür (yalnız sahibin qərarı ilə). PR nümunəsində söndürülüb (canlı kvota).
+      VIDEO_DOGRULA: ${{ github.event_name != 'pull_request' && (vars.VIDEO_DOGRULA || '1') || '0' }}
     # PR-da iki nümunə: xəbər (tests/fixtures/video-xeber.json) və hava (tests/fixtures/video-hava.json). Qalan hallarda bir iş (avto):
     # seçim özü qərar verir — hava vaxtıdırsa hava, yoxsa xəbər (bir pəncərədə bir video, pipeline.sh video_loop).
     strategy:
@@ -174,6 +179,7 @@ jobs:
             .github/scripts/saglamliq.cjs
             .github/scripts/youtube.cjs
             .github/scripts/video-tekrar.cjs
+            .github/scripts/video-dogrula.cjs
             .github/video-silinib.json
             .github/scripts/video-sonra.cjs
             .github/scripts/video-ssenari.cjs
