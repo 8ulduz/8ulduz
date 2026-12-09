@@ -726,7 +726,9 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   if (!elave) log(`X videosu: Gemini cavabı — ${clean(raw).slice(0, 400)}`);
   // Kadr cümləsi (koordinator, 2026-12-01 — çoban iti: paylaşımın mətni 32 simvol, izahdan artıq fakt yoxdur): yalnız oxunuşsuz qolda və
   // danışıqsız real kadr videosunda ikinci cümlə kadr yoxlamasının gördüyü və təsdiqlədiyi görünən hərəkətdir (xKadrYoxla, eyni sorğu).
-  if (!elave && gorunti && !yazi) {
+  // Sahibin elementi (2026-12-09, volkan: «danışıq yoxdur (2 s nitq, 5 söz)» — yarımçıq danışıq yazısı kadr yolunu bağlayırdı): şərhə yetən fakt yoxdursa
+  // rədd yox, ikinci cümlə kadrdan yazılır (danışıq yazısı olsa da).
+  if (!elave && ((gorunti && !yazi) || (sahib && (gorunti || yazi)))) {
     // Sahibin izahsız bot elementi (sahib-bot.cjs, fx: 1): izahı bu sorğunun «izah» sahəsi yazır (isti hesab kimi) — sahibin elementində
     // danışıqsız videoda yalnizKadr həmişə doğrudur və «elave» atılır, izah başqa yerdən gəlmir. Yoxlamalar (uzunluq, saytın qaydası, kadr) eynidir.
     const iz = VS.dilLatin(clean(jj?.basliq)).replace(/[.…]+$/, "") || clean(c.c).replace(/[.…]+$/, "") || (sahib && !clean(c.c) ? VS.dilLatin(clean(jj?.izah)).replace(/[.…]+$/, "") : "");

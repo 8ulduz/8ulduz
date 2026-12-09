@@ -88,3 +88,19 @@ test("without a key nothing is asked; the shared title check is the one xMetn us
   assert.equal(yoxla("Yolda meyit tapılıb deyə xəbər yayılıb"), "qan və ya meyit sözü");
   assert.equal(yoxla(QISA), "");
 });
+
+test("owner's item with a few words of speech and no commentary-worthy fact is not rejected: the second sentence comes from the frames (volcano 2130210785561600008, 2 s speech)", async () => {
+  VS._gemSifirla();
+  const cv = { id: VD.xId("2130210785561600008"), c: "Endonezya'da bir yanardağın patlama anı.", x: { id: "2130210785561600008", a: "gazetory", n: "Gazetory" } };
+  const esas = { elave: "", basliq: "İndoneziyada yanardağın püskürmə anı kameraya düşüb", qisa_basliq: "", qisa: "Yanardağ püskürür", izah: "İndoneziyada yanardağın püskürmə anı kameraya düşüb", tercume: [] };
+  const g = gem({ esas, qisa: { qisa_basliq: "Yanardağ püskürür" } });
+  const o = { ...opt(g), sahib: true, yazi: "Oh my god look", yaziDil: "en", gorunti: false };
+  const m = await VD.xMetn(cv, o);
+  assert.ok(!m.yox, JSON.stringify(m));
+  assert.equal(m.kadrCumle, true);
+  assert.equal(m.gorunti, true);
+  // sahib olmayan element eyni halda əvvəlki kimi rədd edilir
+  VS._gemSifirla();
+  const r = await VD.xMetn(cv, { ...opt(gem({ esas })), sahib: false, yazi: "Oh my god look", yaziDil: "en", gorunti: false });
+  assert.match(r.yox || "", /aydın fakt yoxdur/);
+});
