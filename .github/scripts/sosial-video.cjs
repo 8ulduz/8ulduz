@@ -1544,6 +1544,11 @@ async function basliqDuzelt(x, { dir, env = process.env, fetch: f = globalThis.f
       if (q && !(qaydadan(q) && !VX.basliqXeta({ title, qisa: q }) && VX.basliqCumleTam(q))) q = "";
     }
   }
+  // Sahibin elementi (sahib, 2026-12-09: rədd yox, düzəliş): qısa başlıq alınmayıbsa keşsiz iki cəhd daha — eyni qapılar.
+  for (let k = 0; x?.sahib && env.SAHIB_TEMIR !== "0" && k < 2 && !(q && qaydadan(q) && !VX.basliqXeta({ title, qisa: q }) && VX.basliqCumleTam(q)); k++) {
+    try { q = await qisaFn("", [x.esli?.metn, x.text].filter(Boolean).join(" "), { ...env, GEMINI_KES: "0" }, { title, text: S.clean(x.text || ""), log }, f); } catch { q = ""; }
+    yol = `Gemini (sahibin elementi, keşsiz cəhd ${k + 1})`;
+  }
   if (!q || !qaydadan(q) || VX.basliqXeta({ title, qisa: q })) { log(`video: başlıq 2 sətrə sığmır, qısa başlıq alınmadı — «${title}»`); return ""; }
   x.qisa = q;
   try { const xf = path.join(dir, "xeber.json"), j = JSON.parse(fs.readFileSync(xf, "utf8")); fs.writeFileSync(xf, JSON.stringify({ ...j, qisa: q }, null, 1)); } catch {}

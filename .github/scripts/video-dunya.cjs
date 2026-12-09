@@ -818,6 +818,14 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
       tr = t2.gec ? { yox: `${tr.yox}; ayrıca sorğu: ${t2.gec}` } : t2;
       if (t2.lugat) lugat = t2.lugat;
     }
+    // Sahibin elementi (sahib, 2026-12-09: «getmədi əvəzinə düzəlt»): tərcümə keçmirsə ayrıca sorğu ilə keşsiz (GEMINI_KES=0) iki dəfə
+    // yenidən tərcümə olunur; yoxlamalar (yad hərf, qayda, qan sözü) eynidir — yalnız cəhd artır.
+    for (let k = 0; tr.yox && sahib && env.SAHIB_TEMIR !== "0" && k < 2; k++) {
+      log(`X videosu: sahibin elementi — ${tr.yox}; tərcümə yenidən (cəhd ${k + 1}, keşsiz)`);
+      const t2 = await dunyaTercume(seqmentler, { dilKod: yaziDil, title: d.title, a, env: { ...env, GEMINI_KES: "0" }, fetch: f, policy, log, D });
+      if (t2.gec || t2.yox) tr = { yox: `${tr.yox}; təkrar: ${t2.yox || t2.gec}` };
+      else { tr = t2; if (t2.lugat) lugat = t2.lugat; }
+    }
     if (tr.yox) return { yox: tr.yox, esli };
     // Tərcümənin mənası (video-yazi.cjs tercumeMena; koordinator, 2026-12-02): hər sətir və başlıq redaktor sorğusundan keçir, səhvi bir
     // dəfə yenidən tərcümə olunur, ikinci dəfə də keçməsə video getmir.
@@ -994,6 +1002,9 @@ async function xKadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fet
     for (const ft of require("./dil-yoxla.cjs").feilTekrari(s)) { const y = s.replace(ft.soz, ft.teklif); log(`X videosu: kadr cümləsində eyni kökdən iki feil — «${ft.soz}» → «${ft.teklif}»`); s = y; }
     const q = s ? kadrCumleYoxla(s, `${x.izah || ""} ${x.esli || ""}`, D) : "boşdur";
     if (q) return (await temir(`kadr cümləsi keçmədi (${q})`)) || { dayan: `kadr cümləsi keçmədi (${q}): «${s.slice(0, 140)}»` };
+    // Sahibin elementi: izah + kadr cümləsi birlikdə qısadırsa (xHazirla bunu rədd edərdi — Ronieutd 113/120, volkan 107/120) mətn kadrlardan yazılır.
+    const cem = x.sahib ? VS.serhAzdir(`${clean(x.text)} ${s}`, VS.serhOrijinalDur(dur)) : "";
+    if (cem) { const t = await temir(`kadr cümləsi ilə mətn qısadır (${cem})`); if (t) return t; }
     return { ok: true, kadrCumle: /[.!?…]$/.test(s) ? s.replace(/[!?]$/, ".") : `${s}.`, ...ub };
   }
   if (az && x.sahib) return (await temir(az)) || { dayan: az };

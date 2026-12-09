@@ -8,7 +8,7 @@ Qrup mənbə videosunun öz səsinə görədir:
   4  hava, tıxac, valyuta; görüntüsüz video -> oxunuş qalır
 
 Sınaq qolu xəbərin nömrəsinin cütlüyü ilə seçilir (sha1 % 2): növbə ilə, keş itsə də eyni xəbər eyni qolu alır.
-Ölçü: ffprobe (səs axını), ffmpeg volumedetect (orta səviyyə), faster-whisper «base» (ilk 30 s: dil, ehtimal, nitqin uzunluğu; VAD).
+Ölçü: ffprobe (səs axını), ffmpeg volumedetect (orta səviyyə), faster-whisper «base» (ilk 60 s — OLCU_PENCERE_S: dil, ehtimal, nitqin uzunluğu; VAD).
 Pulsuzdur, GitHub Actions-da işləyir. Alınmasa xeber.json dəyişmir — video əvvəlki kimi oxunuşla gedir.
 
 İşlədilmə: python3 video_qrup.py <qovluq>/xeber.json
@@ -21,6 +21,9 @@ import re
 import subprocess
 import sys
 
+# Ölçü pəncərəsi (2026-12-09, tomek525: polyakca danışıq 38–45 s-də idi, ölçü ilk 30 s-ə baxırdı → «0.0 s nitq», altyazı yazılmadı):
+# klipin göstərilən hissəsi qədər (KLIP_PENCERE_S 59 s, SOZ_PENCERE_S 60 s ilə eyni).
+OLCU_PENCERE_S = int(os.environ.get("QRUP_PENCERE_S") or 60)
 NITQ_MIN_S = 2.5      # bundan az danışıq — «danışıq yoxdur» (bir-iki söz, qışqırıq)
 SOZ_MIN = 4
 SESSIZ_DB = -50.0     # orta səviyyə bundan aşağıdırsa səs yoxdur sayılır
@@ -182,12 +185,12 @@ def olc(fayl, model_adi="base", qovluq=None, pcm=None):
         pass
     if not olcu["audio"]:
         return olcu
-    vd = run(["ffmpeg", "-hide_banner", "-nostats", "-t", "30", "-i", fayl, "-vn", "-af", "volumedetect", "-f", "null", "-"])
+    vd = run(["ffmpeg", "-hide_banner", "-nostats", "-t", str(OLCU_PENCERE_S), "-i", fayl, "-vn", "-af", "volumedetect", "-f", "null", "-"])
     m = re.search(r"mean_volume:\s*(-?[\d.]+)", vd.stderr or "")
     olcu["db"] = float(m.group(1)) if m else None
     # Səs ffmpeg ilə birbaşa massivə (16 kHz, mono, float32): faster-whisper faylı PyAV ilə açanda yeni PyAV versiyası
     # «metadata_errors» arqumentini qəbul etmir (2026-11-29, iş 46246011595) — massivlə PyAV işə düşmür.
-    pcm = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-t", "30", "-i", fayl, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+    pcm = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-t", str(OLCU_PENCERE_S), "-i", fayl, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
                          capture_output=True, timeout=180).stdout
     olcu["_pcm"] = pcm
     olcu.update(_yaz(pcm, model_adi, qovluq))
