@@ -443,8 +443,13 @@ test("owner's item: foreign text over a face (Ronieutd «JAFARGULIYEV») is cove
   const d = VO.qerar([yazi], uz, { uzOrt: true });
   assert.equal(d.redd, undefined);
   assert.equal(d.sil.length, 1); assert.equal(d.sil[0].uzUstu, true);
-  // zolaq/altyazı (geniş) hələ də rədd: üzü tam örtmək olmaz
-  assert.match(VO.qerar([{ x0: 0.05, y0: 0.3, x1: 0.95, y1: 0.4, tip: "altyazi" }], uz, { uzOrt: true }).redd, /üzün üstündədir/);
+  // geniş «zolaq» (en ≥ 0,6; Ronieutd «JAFARGULIYEV»): alçaq (≤ 0,22) və kiçik (≤ 0,25) olsa sahibin elementində örtülür
+  const zl = VO.qerar([{ x0: 0.05, y0: 0.3, x1: 0.95, y1: 0.4, tip: "zolaq", yazi: "JAFARGULIYEV" }], uz, { uzOrt: true });
+  assert.equal(zl.redd, undefined); assert.equal(zl.sil[0].uzUstu, true);
+  // sahib olmayan elementdə eyni zolaq rədd
+  assert.match(VO.qerar([{ x0: 0.05, y0: 0.3, x1: 0.95, y1: 0.4, tip: "zolaq" }], uz).redd, /üzün üstündədir/);
+  // hündür zolaq (0,3) sahibin elementində də rədd: üzü tam örtər
+  assert.match(VO.qerar([{ x0: 0.05, y0: 0.25, x1: 0.95, y1: 0.55, tip: "zolaq" }], uz, { uzOrt: true }).redd, /üzün üstündədir/);
   const m = { sx: 1920, sy: 1080, ox: 420, oy: 0 };
   const f = VO.filtr(d.sil, m, 1080, 1920, 1600, "000000");
   assert.doesNotMatch(f, /delogo/, "üzün üstündə delogo yox — yalnız yumşaq bulanıq yamaq");

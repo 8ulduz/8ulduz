@@ -728,14 +728,76 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   // danışıqsız real kadr videosunda ikinci cümlə kadr yoxlamasının gördüyü və təsdiqlədiyi görünən hərəkətdir (xKadrYoxla, eyni sorğu).
   // Sahibin elementi (2026-12-09, volkan: «danışıq yoxdur (2 s nitq, 5 söz)» — yarımçıq danışıq yazısı kadr yolunu bağlayırdı): şərhə yetən fakt yoxdursa
   // rədd yox, ikinci cümlə kadrdan yazılır (danışıq yazısı olsa da).
+  const kenar = D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null;
+  const a0 = { id: c.id, kind: "x", category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` };
+  // Başlığın yoxlaması (qısa başlıq və tərcümə redaktorunun yeni başlığı üçün): uzunluq, saytın qaydası, qan sözü, dil qapısı.
+  const basliqYox = basliqYoxOf({ policy, a0, kenar, menbe: [esli, yazi].filter(Boolean).join(" "), env, paylasim: esli });
+  // Kadr cümləsi yolu (erkən qayıdış) üçün tam tərcümə — aşağıdakı əsas yolla eyni yoxlamalar (Ronieutd 2128497642644885828:
+  // kadr cümləsi yolu tərcüməni buraxırdı, montaj «tam tərcümə yoxdur» ilə rədd edirdi).
+  const dilMenbeK = [esli, yazi].filter(Boolean).join(" ");
+  const tercumeKadr = async iz => {
+    let tercume = null;
+    const tYox = t => (D.re.yadHerf?.test(t) ? "tərcümədə yad hərf" : /@|#|https?:/.test(t) ? "@hesab, heşteq və ya keçid" : policy({ ...a0, summary: t }) ? "xarici mənbə qaydasından keçmir" : kenar?.test(t) ? "qan və ya meyit sözü" : "");
+    const trYoxla = (arr, sg = seqmentler, o = {}) => VY.tercumeYoxla(arr, sg, { qayda: t => tYox(VS.dilLatin(t)), ...o, dovre: t => VS.dilDovresi(iz, VS.dilLatin(t), dilMenbeK, (b, tt) => tYox(tt), { env, fetch: f, log, basliq: false, qapi: true }), kontekst: `${esli} ${izah}`,
+      kecirmi: t => { const q = VS.dilQapi(iz, VS.dilLatin(t), dilMenbeK); return !q || (q.kecir === true && !q.xeta); } });
+    let tr = await trYoxla(jj?.tercume), lugat = VY.adLugeti(jj?.adlar);
+    // Say tutmur (2026-12-01, Ms. Rachel, iş 46660769576: 23 hissəyə 22 tərcümə): hissələr yerinə düşmür — tərcümə ayrıca sorğu ilə bir dəfə
+    // (dünya yolunun dunyaTercume-si, eyni yoxlamalar). Başqa səbəbdən rədd (dil, qayda, əhatə) təkrarlanmır.
+    if (tr.yox && /sayı tutmur/.test(tr.yox)) {
+      log(`X videosu: ${tr.yox} — tərcümə ayrıca sorğu ilə bir dəfə`);
+      const t2 = await dunyaTercume(seqmentler, { dilKod: yaziDil, title: iz, a: a0, env, fetch: f, policy, log, D });
+      tr = t2.gec ? { yox: `${tr.yox}; ayrıca sorğu: ${t2.gec}` } : t2;
+      if (t2.lugat) lugat = t2.lugat;
+    }
+    // Sahibin elementi (sahib, 2026-12-09: «getmədi əvəzinə düzəlt»): tərcümə keçmirsə ayrıca sorğu ilə keşsiz (GEMINI_KES=0) iki dəfə
+    // yenidən tərcümə olunur; yoxlamalar (yad hərf, qayda, qan sözü) eynidir — yalnız cəhd artır.
+    for (let k = 0; tr.yox && sahib && env.SAHIB_TEMIR !== "0" && k < 2; k++) {
+      log(`X videosu: sahibin elementi — ${tr.yox}; tərcümə yenidən (cəhd ${k + 1}, keşsiz)`);
+      const t2 = await dunyaTercume(seqmentler, { dilKod: yaziDil, title: iz, a: a0, env: { ...env, GEMINI_KES: "0" }, fetch: f, policy, log, D });
+      if (t2.gec && !t2.yox && /Gemini|GEMINI/.test(t2.gec)) return { gec: `tərcümə təkrarı üçün ${t2.gec}`, esli };   // limit — rədd yox, gözləmə
+      if (t2.gec || t2.yox) tr = { yox: `${tr.yox}; təkrar: ${t2.yox || t2.gec}` };
+      else { tr = t2; if (t2.lugat) lugat = t2.lugat; }
+    }
+    if (tr.yox) return { yox: tr.yox, esli };
+    // Tərcümənin mənası (video-yazi.cjs tercumeMena; koordinator, 2026-12-02): hər sətir və başlıq redaktor sorğusundan keçir, səhvi bir
+    // dəfə yenidən tərcümə olunur, ikinci dəfə də keçməsə video getmir.
+    const idman = c.x?.m === "idman" || ["xarici_futbol", "yerli_idman"].includes(c.ist);
+    const mn = await VY.tercumeMena(tr, seqmentler, { title: iz, lugat, kod: yaziDil, env, fetch: f, log: s => log(`X videosu: ${s}`), gemini: VS.gemini, yoxla: trYoxla, basliqYoxla: basliqYox,
+      dinle: VY.dinleOf(fayl, { env, log: s => log(`X videosu: ${s}`), dil: yaziDil }), paylasim: esli, ...(idman ? { elavePis: cur => adSayRedd(cur, dilMenbeK, env) } : {}) });
+    if (mn.gec) return { gec: mn.gec, esli };
+    if (mn.yox) return { yox: mn.yox, esli };
+    
+    const sonIst = istiqametYox(iz, esli);
+    if (sonIst) return { yox: `başlıq: ${sonIst}`, esli };
+    tercume = { dil: yaziDil || "", seqmentler: mn.seqmentler, ehate: mn.ehate, ...VY.diktorsuzEk(mn) };
+    return { tercume };
+  };
   if (!elave && ((gorunti && !yazi) || (sahib && (gorunti || yazi)))) {
     // Sahibin izahsız bot elementi (sahib-bot.cjs, fx: 1): izahı bu sorğunun «izah» sahəsi yazır (isti hesab kimi) — sahibin elementində
     // danışıqsız videoda yalnizKadr həmişə doğrudur və «elave» atılır, izah başqa yerdən gəlmir. Yoxlamalar (uzunluq, saytın qaydası, kadr) eynidir.
-    const iz = VS.dilLatin(clean(jj?.basliq)).replace(/[.…]+$/, "") || clean(c.c).replace(/[.…]+$/, "") || (sahib && !clean(c.c) ? VS.dilLatin(clean(jj?.izah)).replace(/[.…]+$/, "") : "");
+    let iz = VS.dilLatin(clean(jj?.basliq)).replace(/[.…]+$/, "") || clean(c.c).replace(/[.…]+$/, "") || (sahib && !clean(c.c) ? VS.dilLatin(clean(jj?.izah)).replace(/[.…]+$/, "") : "");
+    // Sahibin bot elementi (volkan 2130210785561600008, 2026-12-09): «izah» 29 simvol (< 40) — cavabdakı «elave» (50 simvol, «yalnizKadr» onu
+    // dəyişəndən atıb) izah kimi işlənir: 40–160 simvol və saytın qaydasından keçirsə.
+    if (sahib && iz.length < X_IZAH_MIN) {
+      const el = VS.dilLatin(clean(jj?.elave)).replace(/[.…]+$/, "");
+      if (el.length >= X_IZAH_MIN && el.length <= 160 && !policy({ id: c.id, kind: "x", title: el, summary: el, category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` })) {
+        log(`X videosu: sahibin elementi — izah qısadır (${iz.length} simvol), cavabdakı «elave» izah kimi: «${el}»`);
+        iz = el;
+      }
+    }
     if (iz.length >= X_IZAH_MIN && iz.length <= 160 && !policy({ id: c.id, kind: "x", title: iz, summary: iz, category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` })) {
       log(`X videosu: «elave» boşdur — ikinci cümlə kadrdan (kadr yoxlaması)`);
       const qisa = await VS.qisaSigan(jj?.qisa, [esli, yazi].filter(Boolean).join(" "), env, { title: iz, text: xIzah(iz), log }, f);
-      return { text: xIzah(iz), izah: iz, gorunti: true, kadrCumle: true, esli, ...(qisa && !policy({ id: c.id, kind: "x", title: qisa, summary: qisa, category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` }) ? { qisa } : {}) };
+      // Xarici danışıq varsa tam tərcümə bu yolda da hazırlanır (əks halda montaj qrup 2 «tam tərcümə yoxdur» ilə rədd edir).
+      let trK = null;
+      if (seqmentler.length) {
+        const r = await tercumeKadr(iz);
+        if (r.gec) return { gec: r.gec, esli };
+        if (r.yox) return { yox: r.yox, esli };
+        trK = r.tercume;
+        if (trK) log(`X videosu: kadr cümləsi yolu — tam tərcümə hazırlandı (${trK.seqmentler.length} hissə)`);
+      }
+      return { text: xIzah(iz), izah: iz, gorunti: true, kadrCumle: true, esli, ...(trK ? { tercume: trK } : {}), ...(qisa && !policy({ id: c.id, kind: "x", title: qisa, summary: qisa, category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` }) ? { qisa } : {}) };
     }
   }
   if (!elave) return { yox: yazi ? "paylaşımda və danışıqda şərhə yetən aydın fakt yoxdur" : "paylaşımda şərhə yetən aydın fakt yoxdur", esli };
@@ -752,10 +814,6 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
     if (yeniIzah.length < X_IZAH_MIN || yeniIzah.length > 160) return { yox: "izah yazılmadı", esli };
     izah = xIzah(yeniIzah);
   }
-  const kenar = D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null;
-  const a0 = { id: c.id, kind: "x", category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` };
-  // Başlığın yoxlaması (qısa başlıq və tərcümə redaktorunun yeni başlığı üçün): uzunluq, saytın qaydası, qan sözü, dil qapısı.
-  const basliqYox = basliqYoxOf({ policy, a0, kenar, menbe: [esli, yazi].filter(Boolean).join(" "), env, paylasim: esli });
   // İzahın (başlığın mənbəyi) istiqaməti (Mançester): X yazıçısının izahı «… Mançester Yunayted qapısına qol anı» idi, Gemini-nin «basliq»-ı
   // onu təkrarladı. Düzgün izah gəlməyibsə video getmir — Gemini sorğusu artıq getmədən əvvəl yox, mətn yazılandan sonra, tərcümədən əvvəl.
   const izahIst = istiqametYox(izah, esli);
