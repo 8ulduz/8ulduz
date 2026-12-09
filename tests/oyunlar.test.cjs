@@ -305,3 +305,22 @@ test("oyunlar 2026-12-10: qol vuranlar kartda, bütün hadisələr (sarı/qırm�
   const esc = card(doc, { ...g, ev: [["1", "g", 0, "<img src=x onerror=1>"]] });
   assert.ok(!esc.includes("<img src=x"), "ad qaçırılır");
 });
+
+test("oyunlar 2026-12-10: canlı dəqiqə ekranda 10 saniyədən bir öz saatı ilə yenilənir (sorğusuz)", async () => {
+  const { card, tick } = await mod();
+  const k = T("2026-12-09T20:00:00Z"), M = 60e3;
+  const doc = { id: "cl", teams: {}, liveAt: "2026-12-09T20:30:00Z" };
+  const html = card(doc, { date: "2026-12-09T20:00:00+00:00", home: "a", away: "b", played: false, live: { s: "live", hs: 0, as: 1, min: 30 } }, k + 30 * M);
+  const m = /<i class="oc-m" data-k="(\d+)" data-m="(\d+)" data-s="(\d+)">30<\/i>'/.exec(html);
+  assert.ok(m, html);
+  const el = { dataset: { k: m[1], m: m[2], s: m[3] }, textContent: "30" };
+  const saved = globalThis.document;
+  globalThis.document = { querySelectorAll: sel => sel === ".oc-m" ? [el] : [] };
+  try {
+    assert.equal(tick(k + 32 * M + 10e3), 1);
+    assert.equal(el.textContent, "32", "iki dəqiqə sonra 32'");
+    tick(k + 49 * M);
+    assert.equal(el.textContent, "45+");
+  } finally { globalThis.document = saved; }
+  assert.doesNotMatch(read("assets/oyunlar.js").match(/export function tick[\s\S]*?\n}\n/)[0], /fetch|getBoundingClientRect|offset/, "şəbəkə və yerləşdirmə oxuması yoxdur");
+});

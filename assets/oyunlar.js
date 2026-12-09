@@ -60,6 +60,23 @@ function pull(id, rerender) {
     if (d?.id === id && Array.isArray(d.games) && d.at !== c.patch?.at) { c.patch = d; rerender?.(false); }
   })();
 }
+// Canlı dəqiqə ekranda 10 saniyədən bir öz saatı ilə yenilənir (sahib 2026-12-10: «hər 10 saniyədə olsun ki dəqiqə yaxın olsun»):
+// şəbəkə sorğusu yoxdur, yalnız .oc-m yazıları; yerləşdirmə oxuması yoxdur. Səhifədə canlı dəqiqə qalmayanda dayanır.
+let ticker = null;
+export function tick(now = Date.now()) {
+  const els = globalThis.document?.querySelectorAll?.(".oc-m") || [];
+  for (const el of els) {
+    const c = clock(+el.dataset.m, +el.dataset.k, +el.dataset.s || NaN, now);
+    if (c && el.textContent !== c) el.textContent = c;
+  }
+  return els.length;
+}
+function ticking() {
+  if (ticker || !globalThis.document?.querySelectorAll) return;
+  const run = () => { ticker = null; if (visible() ? tick() : 1) { ticker = setTimeout(run, 10e3); ticker?.unref?.(); } };
+  ticker = setTimeout(run, 10e3);
+  ticker?.unref?.();
+}
 // Blok səhifədədirsə dəqiqədə bir; səhifədən çıxanda dayanır.
 let timer = null, watch = null;
 function keep(id, rerender) {
@@ -82,6 +99,7 @@ export function use(doc, rerender) {
   if (!doc?.id || !hot(doc)) return doc;
   pull(doc.id, rerender);
   keep(doc.id, rerender);
+  ticking();
   return merge(doc, COPY.get(doc.id)?.patch);
 }
 // Futbol bloku üçün liqanın faylı (komanda.js öz faylını özü gətirir), 10 dəqiqə yaddaşda. Fayl və ya canlı nüsxə gələndə blok
@@ -121,7 +139,7 @@ const CSS = ".oy{margin:16px 0}.oy .sec-h{display:flex;align-items:center;gap:10
   + ".oc-t{display:flex;align-items:center;gap:12px;min-width:0;font-size:18px;line-height:1.2}.oc-t .oc-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}"
   + ".oc-t b{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;min-width:22px;text-align:right}.oc.fin .oc-t:not(.w){color:var(--muted)}.oc.fin .oc-t.w .oc-n{font-weight:800}"
   + ".oc-w{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:74px;padding-left:12px;border-left:1px solid var(--border);text-align:center;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}"
-  + ".oc-w small{font-size:13px;font-weight:500;color:var(--muted)}.oc.on .oc-w b{color:#e11d48}"
+  + ".oc-w small{font-size:13px;font-weight:500;color:var(--muted)}.oc.on .oc-w b{color:#e11d48}.oc-m{font-style:normal}"
   + ".oc-l,.om-team .oc-l{flex:none;border-radius:50%;object-fit:contain}.oc-x{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;background:var(--card2);color:var(--muted);font-weight:800}"
   + ".oy-src{color:var(--muted);font-size:13px;margin:10px 0 0}"
   + ".oc-e{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding-top:8px;border-top:1px dashed var(--border);font-size:14px;color:var(--muted);line-height:1.35}.oc-e span:last-child{text-align:right}"
@@ -188,7 +206,7 @@ export function clock(min, kick, seen, now = Date.now()) {
 function state(g, now, seen) {
   const t = at(g), l = g.live || {};
   if (isLive(g) && l.s === "ht") return ["Fasilə", "", true];
-  if (isLive(g)) { const c = clock(l.min, t, seen, now); return c ? [`● ${esc(c)}'`, "Canlı", true] : ["Nəticə", "gözlənilir"]; }
+  if (isLive(g)) { const c = clock(l.min, t, seen, now); return c ? [`● <i class="oc-m" data-k="${t}" data-m="${Number(l.min) || 0}" data-s="${seen || 0}">${esc(c)}</i>'`, "Canlı", true] : ["Nəticə", "gözlənilir"]; }
   if (g.state === "off" || l.s === "pp") return ["Təxirə", "salınıb"];
   if (isDone(g)) return ["Bitdi", (g.pen ? `pen ${esc(g.pen)} · ` : "") + dayWord(t, now)];
   if (g.day) return [dayWord(t, now), "gecə"];
