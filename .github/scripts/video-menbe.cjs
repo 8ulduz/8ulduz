@@ -221,7 +221,7 @@ function kadrlar(file, { run = (c, a) => execFileSync(c, a, { maxBuffer: 16 * 10
 // zorakılıq, çılpaqlıq/cinsi məzmun). Kadr şübhəlidirsə Gemini soruşulmur — cavab həmin sahə ilə qaytarılır, çağıranın kadrHokmu-su rədd
 // edir (bütün yollar: mənbə, dünya, kanal, X, hesab). Decision cavab verməsə Gemini-nin eyni sahələri (KADR_SETIRLER) qalır, son qapı
 // da hazır videonu Decision ilə yoxlayır. qadaga: false — şəkil yolu (video-sekil.cjs şəkilləri özü ayrıca yoxlayır).
-async function kadrSor(prompt, jpg, { env = process.env, fetch: f = globalThis.fetch, log = console.log, ortuk = "", qadaga = true, deps = {}, kes = false } = {}) {   // kes: cavab keşi (VS.gemini info.kes) — yalnız kadr yoxlamasının ilk sualı
+async function kadrSor(prompt, jpg, { env = process.env, fetch: f = globalThis.fetch, log = console.log, ortuk = "", qadaga = true, deps = {}, kes = false, kesId = "" } = {}) {   // kes: cavab keşi (VS.gemini info.kes) — yalnız kadr yoxlamasının ilk sualı
   if (qadaga && jpg?.length) {
     const q = await (deps.qadaga || require("./qadaga.cjs").sekiller)(jpg, { env, fetch: f, log });
     if (q.dayan) { log(`kadr: sərt qapı — ${q.dayan}`); return { j: { ...(q.sahe === "usaq" ? { usaq_zorakiliq: true, usaq_var: true } : { cilpaq: true }), sebeb: q.dayan }, qadaga: q }; }
@@ -230,7 +230,7 @@ async function kadrSor(prompt, jpg, { env = process.env, fetch: f = globalThis.f
   const VO = ortuk ? require("./video-ortuk.cjs") : null, birge = Boolean(VO && VO.birgeAcik(env));
   const parts = [{ text: birge ? VO.birgePrompt(prompt) : prompt }];
   jpg.forEach((b, i) => parts.push({ text: `Kadr ${i + 1}:` }, { inline_data: { mime_type: "image/jpeg", data: Buffer.from(b).toString("base64") } }));
-  const raw = await require("./video-ssenari.cjs").gemini(parts, env.GEMINI_API_KEY, f, log, env, kes ? { kes: true } : {});
+  const raw = await require("./video-ssenari.cjs").gemini(parts, env.GEMINI_API_KEY, f, log, env, kes ? { kes: true, kesId } : {});
   if (raw == null) return { yox: "Gemini cavab vermir" };
   let j = null;
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
@@ -316,7 +316,7 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
   try { jpg = ((deps.kadrlar || kadrlar)(file) || []).slice(0, KADR_SAY); }
   catch (e) { return { gec: `kadrlar alınmadı: ${String(e?.message || e).slice(0, 120)}` }; }
   if (!jpg.length) return { gec: "kadr yoxdur" };
-  const r = await kadrSor(kadrPromptOf(x, jpg.length, D), jpg, { env, fetch: f, log, ortuk: file, kes: true });
+  const r = await kadrSor(kadrPromptOf(x, jpg.length, D), jpg, { env, fetch: f, log, ortuk: file, kes: true, kesId: x?.id || "" });
   if (r.yox) return { gec: r.yox };
   const why = VQ.kadrHokmu(r.j);
   if (why) return { dayan: `${why}${clean(r.j.sebeb) ? ` (${clean(r.j.sebeb).slice(0, 160)})` : ""}` };

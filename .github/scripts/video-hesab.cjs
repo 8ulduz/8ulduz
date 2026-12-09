@@ -392,7 +392,7 @@ async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, poli
   if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
   // c.kadrlar (JPEG-lər) verilibsə kadr yoxlaması bu sorğunun içindədir (kadrCavabi) — ayrıca sorğu getmir.
   const jpg = Array.isArray(c.kadrlar) ? c.kadrlar : [];
-  const raw = await VS.gemini(jpg.length ? kadrParts(promptOf(c, D), jpg) : promptOf(c, D), env.GEMINI_API_KEY, f, log, env, { kes: true });
+  const raw = await VS.gemini(jpg.length ? kadrParts(promptOf(c, D), jpg) : promptOf(c, D), env.GEMINI_API_KEY, f, log, env, { kes: true, kesId: c?.id || "" });
   if (raw == null) return { gec: "Gemini cavab vermir" };
   let j = null;
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}

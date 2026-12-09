@@ -705,7 +705,7 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   }
   if (esli.length < (gorunti ? X_ESLI_GORUNTU : X_ESLI_MIN) && !yazi) return { yox: `paylaşımın mətni qısadır (${esli.length} simvol)`, esli };
   const menbe = [esli, izah, yazi].filter(Boolean).join(" ");
-  const raw = await VS.gemini(xPromptOf(izah, esli, c.x.a, D, yazi, yaziDil, seqmentler, gorunti), env.GEMINI_API_KEY, f, log, env, { kes: true });
+  const raw = await VS.gemini(xPromptOf(izah, esli, c.x.a, D, yazi, yaziDil, seqmentler, gorunti), env.GEMINI_API_KEY, f, log, env, { kes: true, kesId: c?.id || "" });
   if (raw == null) return { gec: "Gemini cavab vermir" };
   let elave = "", jj = null;
   try { jj = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); elave = VS.dilLatin(clean(jj?.elave)); } catch {}
@@ -1036,7 +1036,7 @@ async function xKadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fet
   try { jpg = ((deps.kadrlar || M.kadrlar)(file, ...(x.tam ? [{ tam: true }] : [])) || []).slice(0, x.tam ? (M.TAM_KADR_SAY || X_KADR_SAY) : X_KADR_SAY); }
   catch (e) { return { gec: `kadrlar alınmadı: ${String(e?.message || e).slice(0, 120)}` }; }
   if (!jpg.length) return { gec: "kadr yoxdur" };
-  const { j, yox } = await M.kadrSor(xKadrPromptOf(clean(x.text), jpg.length, D, Boolean(x.kadrCumle), x.danisiq_yazi || "", VQ.uygunGiris(x)), jpg, { env, fetch: f, log, ortuk: file, kes: true });
+  const { j, yox } = await M.kadrSor(xKadrPromptOf(clean(x.text), jpg.length, D, Boolean(x.kadrCumle), x.danisiq_yazi || "", VQ.uygunGiris(x)), jpg, { env, fetch: f, log, ortuk: file, kes: true, kesId: x?.id || "" });
   if (yox) return x.kadrCumle ? { dayan: `kadr cümləsi alınmadı (${yox})` } : { gec: yox };
   const sebeb = clean(j.sebeb) ? ` (${clean(j.sebeb).slice(0, 160)})` : "";
   const hokm = VQ.kadrHokmu(j);
@@ -1312,6 +1312,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
     const out = { id: c.id, tur: "x", kind: "x", title: m.title || xBasliq(c.c), summary: "", text: m.text, izah: xIzah(c.c), metn: "paylasim", ...(m.gorunti ? { gorunti: true } : {}), ...(m.qisa ? { qisa: m.qisa } : {}), ...(yid ? { qol: "orijinal", tam: true } : {}), ...(sahib ? { sahib: String(sahib.id), ...(typeof sahib.tr === "boolean" ? { turkiyeSahib: sahib.tr } : {}), ...(sahib.qeyd ? { sahib_qeyd: String(sahib.qeyd) } : {}), ...(sahib.dayan ? { dayan: String(sahib.dayan).slice(0, 240) } : {}) } : {}), ...(m.danisiq ? { metn_menbe: "danisiq", yazi_dil: m.danisiq } : {}), category: "dunya",
       bolme: clean(D.x.bolme), source: `${ad} (X)`, sourceUrl: sehife, publishedAt: new Date(c.at).toISOString(), alts: [], baxis: Number(x.v), movzu: x.m,
       ...(c.ist ? { istiqamet: c.ist } : {}), ...(m.tercume ? { tercume: m.tercume } : {}), klip_boyu: X_KLIP_BOYU, menbeVideo: { file: M.FAYL, url: x.u, sehife, kredit: `@${x.a} (X)` } };
+    out.menbeMetn = clean(c.c).slice(0, 1500);   // paylaşımın öz mətni — başlığın dəqiqliyinin sübutu (video-dogrula.cjs)
     if (m.kadrCumle) Object.assign(out, { kadrCumle: true, esli: x.src || "" });
     if (out.kadrCumle && sahib && clean(sahib.kadrCumle)) out.kadr_cumle_sahib = clean(sahib.kadrCumle);   // xKadrYoxla; xeber.json-a yazılmır
     if (m.danisiqYazi) out.danisiq_yazi = m.danisiqYazi;   // kadr yoxlamasının sualı üçün (xKadrPromptOf), xeber.json-a yazılmır

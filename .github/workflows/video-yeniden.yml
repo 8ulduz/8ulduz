@@ -104,6 +104,25 @@ jobs:
             .github/scripts/video-blok.cjs
             .github/scripts/az-movzu.cjs
             .github/scripts/video-tekrar.cjs
+            .github/scripts/video-dogrula.cjs
+            .github/scripts/video-kanal.cjs
+            .github/scripts/dil-qrammatika.cjs
+            .github/scripts/qadaga.cjs
+            .github/scripts/reqem.cjs
+            .github/scripts/gemini-say.cjs
+            .github/scripts/dil-yoxla.cjs
+            .github/scripts/video-qayda.cjs
+            .github/scripts/video-turkiye.cjs
+            .github/scripts/saglamliq.cjs
+            .github/scripts/paylasim-nezaret.cjs
+            .github/scripts/social.cjs
+            .github/scripts/video-ssenari.cjs
+            .github/scripts/video-arxiv.cjs
+            .github/scripts/video-ortuk.cjs
+            .github/scripts/video-serhed.cjs
+            .github/scripts/video-xeber.cjs
+            .github/scripts/video-yazi.cjs
+            .github/scripts/video-menbe.cjs
             .github/video-silinib.json
             .github/scripts/video-sonra.cjs
             .github/scripts/video-dil.cjs
@@ -177,6 +196,26 @@ jobs:
             .github/scripts/video-blok.cjs
             .github/scripts/az-movzu.cjs
             .github/scripts/video-tekrar.cjs
+            .github/scripts/video-dogrula.cjs
+            .github/scripts/youtube.cjs
+            .github/scripts/video-kanal.cjs
+            .github/scripts/dil-qrammatika.cjs
+            .github/scripts/qadaga.cjs
+            .github/scripts/reqem.cjs
+            .github/scripts/gemini-say.cjs
+            .github/scripts/dil-yoxla.cjs
+            .github/scripts/video-qayda.cjs
+            .github/scripts/video-turkiye.cjs
+            .github/scripts/saglamliq.cjs
+            .github/scripts/paylasim-nezaret.cjs
+            .github/scripts/social.cjs
+            .github/scripts/video-ssenari.cjs
+            .github/scripts/video-arxiv.cjs
+            .github/scripts/video-ortuk.cjs
+            .github/scripts/video-serhed.cjs
+            .github/scripts/video-xeber.cjs
+            .github/scripts/video-yazi.cjs
+            .github/scripts/video-menbe.cjs
             .github/video-silinib.json
             .github/scripts/video-sonra.cjs
             .github/scripts/video-dil.cjs
@@ -324,6 +363,22 @@ jobs:
             .github/scripts/saglamliq.cjs
             .github/scripts/youtube.cjs
             .github/scripts/video-tekrar.cjs
+            .github/scripts/video-dogrula.cjs
+            .github/scripts/video-kanal.cjs
+            .github/scripts/dil-qrammatika.cjs
+            .github/scripts/qadaga.cjs
+            .github/scripts/reqem.cjs
+            .github/scripts/gemini-say.cjs
+            .github/scripts/dil-yoxla.cjs
+            .github/scripts/video-qayda.cjs
+            .github/scripts/video-turkiye.cjs
+            .github/scripts/video-ssenari.cjs
+            .github/scripts/video-arxiv.cjs
+            .github/scripts/video-ortuk.cjs
+            .github/scripts/video-serhed.cjs
+            .github/scripts/video-xeber.cjs
+            .github/scripts/video-yazi.cjs
+            .github/scripts/video-menbe.cjs
             .github/video-silinib.json
             .github/scripts/video-ssenari.cjs
             .github/scripts/reqem.cjs

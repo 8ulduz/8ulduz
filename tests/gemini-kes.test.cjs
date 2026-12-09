@@ -59,16 +59,16 @@ test("answer cache: a non-JSON answer is not kept (the next cycle asks again); e
 test("answer cache: only first questions opt in (text requests of news/world/X/channel/account, world translation, frame checks); fixes, retries, the editor, the meaning check and the overlay finder do not", () => {
   const oku = f => fs.readFileSync(path.join(__dirname, "..", ".github", "scripts", f), "utf8");
   const dunya = oku("video-dunya.cjs"), kanal = oku("video-kanal.cjs"), hesab = oku("video-hesab.cjs"), ssenari = oku("video-ssenari.cjs"), menbe = oku("video-menbe.cjs"), ortuk = oku("video-ortuk.cjs"), yazi = oku("video-yazi.cjs");
-  assert.match(dunya, /VS\.gemini\(promptOf\(list\), env\.GEMINI_API_KEY, f, log, env, \{ kes: true \}\)/, "dünya seçimi");
-  assert.match(dunya, /VS\.gemini\(xPromptOf\([^)]*\), env\.GEMINI_API_KEY, f, log, env, \{ kes: true \}\)/, "X mətni");
+  assert.match(dunya, /VS\.gemini\(promptOf\(list\), env\.GEMINI_API_KEY, f, log, env, \{ kes: true(, kesId: [^}]*)? \}\)/, "dünya seçimi");
+  assert.match(dunya, /VS\.gemini\(xPromptOf\([^)]*\), env\.GEMINI_API_KEY, f, log, env, \{ kes: true(, kesId: [^}]*)? \}\)/, "X mətni");
   assert.match(dunya, /VS\.gemini\(xSayPromptOf\([^)]*\), env\.GEMINI_API_KEY, f, log, env\)/, "cümlə sayının təkrarı keşlənmir");
-  assert.match(kanal, /VS\.gemini\(promptOf\(c, D\), env\.GEMINI_API_KEY, f, log, env, \{ kes: true \}\)/);
-  assert.match(hesab, /promptOf\(c, D\), env\.GEMINI_API_KEY, f, log, env, \{ kes: true \}\)/);
-  assert.match(ssenari, /const raw = await gemini\(prompt, key, f, log, env, \{ kes: true \}\);/, "xəbər ssenarisi");
+  assert.match(kanal, /VS\.gemini\(promptOf\(c, D\), env\.GEMINI_API_KEY, f, log, env, \{ kes: true(, kesId: [^}]*)? \}\)/);
+  assert.match(hesab, /promptOf\(c, D\), env\.GEMINI_API_KEY, f, log, env, \{ kes: true(, kesId: [^}]*)? \}\)/);
+  assert.match(ssenari, /const raw = await gemini\(prompt, key, f, log, env, \{ kes: true(, kesId: [^}]*)? \}\);/, "xəbər ssenarisi");
   assert.match(ssenari, /gemini\(dilPromptOf\(title, text, r\), env\.GEMINI_API_KEY, f, log, env\)/, "dil düzəlişi keşlənmir");
-  assert.equal((menbe.match(/kes: true \}\)/g) || []).length, 1, "mənbə kadr yoxlaması");
-  assert.equal((dunya.match(/ortuk: file, kes: true \}\)/g) || []).length, 1, "X kadr yoxlaması");
-  assert.match(kanal, /ortuk: file, kes: true \}\)/, "kanal kadr yoxlaması");
+  assert.equal((menbe.match(/kes: true(, kesId: [^}]*)? \}\)/g) || []).length, 1, "mənbə kadr yoxlaması");
+  assert.equal((dunya.match(/ortuk: file, kes: true(, kesId: [^}]*)? \}\)/g) || []).length, 1, "X kadr yoxlaması");
+  assert.match(kanal, /ortuk: file, kes: true(, kesId: [^}]*)? \}\)/, "kanal kadr yoxlaması");
   assert.doesNotMatch(ortuk, /kes: true/, "yad örtük tapması (pozuq JSON-da bir də soruşur) keşlənmir");
   assert.doesNotMatch(yazi, /kes: true/, "tərcümənin mənası keşlənmir");
 });

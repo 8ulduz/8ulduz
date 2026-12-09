@@ -513,7 +513,7 @@ function promptOf(c, D = dil()) {
 // → { title, text, etiket } | { yox: səbəb } (bu videodan şərh olmur — bir də sınanmır) | { gec: səbəb } (indi olmur: açar, Gemini).
 async function metnYaz(c, { env = process.env, fetch: f = globalThis.fetch, policy, log = console.log, D = dil() } = {}) {
   if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
-  const raw = await VS.gemini(promptOf(c, D), env.GEMINI_API_KEY, f, log, env, { kes: true });
+  const raw = await VS.gemini(promptOf(c, D), env.GEMINI_API_KEY, f, log, env, { kes: true, kesId: c?.id || "" });
   if (raw == null) return { gec: "Gemini cavab vermir" };
   let j = null;
   try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
@@ -710,7 +710,7 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
   try { jpg = ((deps.kadrlar || M.kadrlar)(file) || []).slice(0, KADR_SAY); }
   catch (e) { return { dayan: `kadrlar alınmadı: ${String(e?.message || e).slice(0, 120)}` }; }
   if (!jpg.length) return { dayan: "kadr yoxdur" };
-  const { j, yox } = await M.kadrSor(kadrPromptOf(x, jpg.length, D), jpg, { env, fetch: f, log, ortuk: file, kes: true });
+  const { j, yox } = await M.kadrSor(kadrPromptOf(x, jpg.length, D), jpg, { env, fetch: f, log, ortuk: file, kes: true, kesId: x?.id || "" });
   if (yox) return { dayan: yox === "Gemini cavab vermir" ? "Gemini cavab vermir — kadrlar yoxlanmadı" : "kadr yoxlamasının cavabı JSON deyil", gec: true };
   const sebeb = clean(j.sebeb) ? ` (${clean(j.sebeb).slice(0, 160)})` : "";
   const hokm = VQ.kadrHokmu(j);

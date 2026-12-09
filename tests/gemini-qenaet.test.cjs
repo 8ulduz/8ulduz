@@ -99,7 +99,7 @@ test("qənaət: the frame check stops a clip whose fingerprint was rejected befo
   const vk = fs.readFileSync(path.join(__dirname, "..", ".github", "scripts", "video-kanal.cjs"), "utf8"), vd = fs.readFileSync(path.join(__dirname, "..", ".github", "scripts", "video-dunya.cjs"), "utf8");
   for (const s of [vk, vd]) {
     assert.match(s, /iz = M\.izRedd\(file, \{ env, deps \}\);\n  if \(iz\) return \{ dayan: iz \};/, "kanal və X kadr yoxlaması da izə baxır");
-    assert.match(s, /\{ env, fetch: f, log, ortuk: file(, kes: true)? \}\);/, "kanal və X kadr yoxlaması birgə sorğudadır (2026-12-02-dən cavab keşi ilə)");
+    assert.match(s, /\{ env, fetch: f, log, ortuk: file(, kes: true(, kesId: [^}]*)?)? \}\);/, "kanal və X kadr yoxlaması birgə sorğudadır (2026-12-02-dən cavab keşi ilə)");
   }
 });
 
