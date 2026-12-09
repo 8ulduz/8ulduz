@@ -1082,7 +1082,7 @@ class DefterTest(unittest.TestCase):
                     raise urllib.error.HTTPError(req.full_url, 503, "Unavailable", {}, io.BytesIO(b"{}"))
                 return io.BytesIO(json.dumps({"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": "[]"}]}}]}).encode("utf-8"))
             xy.gunluk_bitdi.clear()
-            with mock.patch.dict(xy.os.environ, {"GEMINI_SAY_FAYL": str(path), "GEMINI_API_KEY_2": "k2"}), \
+            with mock.patch.dict(xy.os.environ, {"GEMINI_SAY_FAYL": str(path), "GEMINI_API_KEY_2": "k2", "GEMINI_API_KEY_3": ""}), \
                  mock.patch.object(xy, "_safe_models", return_value=["tek-flash"]), mock.patch.object(xy, "GEMINI_MODEL", ""), \
                  mock.patch.object(xy, "X_GEMMA", False), mock.patch.object(xy.time, "sleep", lambda s: None), \
                  mock.patch.object(xy.urllib.request, "urlopen", fake_urlopen), contextlib.redirect_stdout(io.StringIO()) as out:
