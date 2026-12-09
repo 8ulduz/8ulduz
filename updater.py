@@ -14,6 +14,7 @@ import collections, json, re, pathlib, hashlib, datetime, email.utils, html, sys
 import urllib.request, urllib.parse, urllib.error, base64, zlib
 import xml.etree.ElementTree as ET
 import content_policy
+import movzu
 from reader_content import update_reader
 from concurrent.futures import ThreadPoolExecutor, wait
 import threading
@@ -1079,7 +1080,7 @@ SPORT_SITE_RX = re.compile(r"(?<!\w)(?:fənərba[ğx]ça|\w+spor(?!\w)|[\"“«]
 # «Transfer» idman sözüdür, amma «ses transferi», «para transferi», «məlumat transferi», «hava limanı transferi» futbol deyil:
 # CNN Türk-ün WhatsApp xəbəri «(IP üzerinden ses transferi)» ifadəsinə görə İdmana düşmüşdü (sahib, 2026-11-14).
 _NOT_SPORT_TRANSFER = re.compile(r"(?<!\w)((?:ses|səs|veri|data|bilgi|dosya|fayl|para|pul|məlumat|melumat|bilet|enerji|elektrik|ödəniş|ödeme|"
-                                 r"texnologiya|teknoloji|technology|bank|money|wire|file|limanı|havalimanı|otel|hotel|kripto|crypto)\w{0,4}\s+)transfer")
+                                 r"texnologiya|teknoloji|technology|bank|money|wire|file|limanı|havalimanı|otel|hotel|kripto|crypto|petrol|neft|oil|yakıt|yanacaq|tanker)\w{0,4}\s+)transfer")
 
 def _sport_free(text):
     return _NOT_SPORT_TRANSFER.sub(r"\1trans-fer", text)
@@ -2533,7 +2534,7 @@ ARCHIVE_DIR = OUT_DIR / "arxiv"
 ARCHIVE_DAYS, ARCHIVE_MAX, ARCHIVE_EVERY_S = 5, 200, 3600
 ARCHIVE_MAX_BY_SECTION = {"idman": 800, "bolgeler": 600}  # komanda və rayon düyməsi bu siyahıdan süzür: az yazılana da xəbər qalsın
 BACKLOG_SECTIONS = {"bolgeler", "sosial"}
-ARCHIVE_FIELDS = ("id", "title", "summary", "source", "sourceUrl", "publishedAt", "category", "lang", "imageUrl", "video", "alts")
+ARCHIVE_FIELDS = ("id", "title", "summary", "source", "sourceUrl", "publishedAt", "category", "lang", "imageUrl", "video", "alts", "tp")
 
 def _feed_cache():
     """Lentlərin son cavabı (sürətli və yavaş dövrənin keşi, hansı təzədirsə)."""
@@ -3349,6 +3350,8 @@ def update_archive(now=None):
                 del a["imageUrl"]
         if slug in BACKLOG_SECTIONS:
             kept = fill_archive_images(kept, images)
+        if slug == "idman":  # arxivdəki köhnə xəbərlər də təzə lüğətlə yenidən etiketlənir (yeni komanda, tapılan ad)
+            kept = movzu.tag_rows(kept)
         ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
         _write_atomic(path, json.dumps({"at": now, "grouped": 2, "articles": kept}, ensure_ascii=False, separators=(",", ":")))
         for old in aliases:  # köhnə fayl boşalır: növbəti dəfə eyni xəbər yenidən köçürülməsin
@@ -3705,7 +3708,7 @@ def slow_cycle():
     social = [] if os.environ.get("SOCIAL_LOOP") else [update_social]
     # update_own_news: yalnız OZ_DERC=1 ilə işləyir (yuxarıda); məzənnədən sonra, çünki təzə data/markets.json-u oxuyur.
     steps = [update_official_leads, compute_groups, update_chronicle_proofs, update_markets, update_own_news, resolve_undated, record_time_origins, verify_source_times, *social, update_video, update_football, update_live_scores, update_sports,
-             lambda: fill_og_images(drop_dead_images(articles)), verify_images, retire_reader, refresh_slow_feeds, update_city_data, write_public, update_archive, update_team_pages]
+             lambda: fill_og_images(drop_dead_images(articles)), verify_images, retire_reader, refresh_slow_feeds, update_city_data, write_public, update_archive, update_team_pages, update_topic_names]
     for step in steps:
         try:
             step()
@@ -3723,6 +3726,13 @@ MARKET_DEFS = [
 
 def fetch_json(url, timeout=TIMEOUT):
     return json.loads(fetch(url, timeout).decode("utf-8"))
+
+
+def update_topic_names():
+    """Yavaş addım: liqalara yeni düşən komandaların az/ru/tr adları Wikidata-dan (movzu.research → data/movzu-adlar.json)."""
+    n = movzu.research()
+    if n:
+        print(f"Mövzu adları: {n} komanda araşdırıldı")
 
 # AMB GitHub Actions-dan alınmayanda səbəb markets.json-a yazılır (cbarError) — loglara girişsiz görmək üçün.
 CBAR_HOSTS = ("https://www.cbar.az", "https://cbar.az")
@@ -8958,6 +8968,8 @@ def main(fast=False):
     except Exception as e:  # QIRMIZI XƏTT 1: yoxlama alınmasa xəbər əvvəlki kimi yazılır
         print("  ! ölü link:", type(e).__name__, flush=True)
     articles = merge_own_rows(articles, read_own_rows())  # öz xəbərlər (yalnız OZ_DERC=1; fayl oxunur): qapıdan əvvəl qatılır, qapıdan onlar da keçir
+    # İdman xəbərinin mövzuları (transfer, komanda): xəbər gələn anda, yalnız fayl oxunur (movzu.py; sahib 2026-12-09). Xəta lenti dayandırmır.
+    articles = movzu.tag_rows(articles)
     articles, dropped = content_policy.enforce(articles)
     stats["articles"], stats["policyDropped"] = len(articles), dropped
     save_sources(source_rows)

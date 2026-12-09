@@ -368,6 +368,8 @@ Qalan: tam lentdə qayıdış kadrının əsas xərci bərpa olunan böyük DOM-
 
 2026-11-19, sahib («Bəli, əlavə et»): `setir.saheler`-ə `xv` əlavə edildi. Bu, X-dən videolu öz xəbərin oynadıcısıdır (`{u, w, h}`: video.twimg.com mp4 ünvanı və ölçü; oz_derc.video). Video lentdə və kartda yerindəcə oynasın deyə lazımdır. Sahə yalnız videolu öz sətirlərdə olur, hər biri ~135 bayt xam. Ölçmə (2026-11-19, 2 belə sətir): news.json gzip 234 308 → 234 441 bayt (+133), hədd 260 000.
 
+2026-12-09, sahib («Bəli, «tp» sahəsi əlavə et»): `setir.saheler`-ə `tp` əlavə edildi. Bu, idman xəbərinin mövzu etiketləridir (`["transfer", "real-madrid"]`: komanda slug-ı, «transfer», «basketbol»; `movzu.py`). Etiket xəbər gələn anda serverdə yazılır. Komandalar liqa fayllarından götürülür, az/ru/tr adları yavaş dövrədə Wikidata-dan tapılır (`data/movzu-adlar.json`). Belə olanda yeni komanda və ya mövzu üçün `app.js`-ə söz əlavə etmək lazım deyil. Sahə yalnız etiketi olan idman sətirlərində olur. Ölçmə (2026-12-09, 295 idman sətri, 141-i etiketli): news.json gzip 250 825 → 252 464 bayt (+1 639, hədd 260 000), latest.json 76 926 → 77 159 (hədd 90 000), first.json 76 232 → 76 247 (hədd 80 000).
+
 | Açar | Hədd | Nə ölçülür | Tarix |
 |---|---|---|---|
 | `app.min.js` | 170 000 | oxucuya gedən kiçildilmiş kod, bayt (LF) | 2026-11-08 |
