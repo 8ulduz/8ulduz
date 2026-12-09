@@ -95,7 +95,9 @@ on:
       - .github/scripts/video-tekrar.cjs
       - .github/scripts/video-dogrula.cjs
       - .github/scripts/video-faza.cjs
+      - .github/scripts/video-ai.cjs
       - .github/video-silinib.json
+      - .github/video-ai-hesab.json
       - .github/scripts/video-sonra.cjs
       - .github/workflows/sosial-video.yml
       - .github/ses-server/az_text.py
@@ -145,6 +147,9 @@ jobs:
       # və mətni sübutla (mənbə, danışıq, kadr) ayrıca sorğu ilə yoxlayır; paylas hökmün bu elementə və kliplə bağlı olduğunu yoxlayır.
       # Canlıda həmişə açıqdır; vars.VIDEO_DOGRULA=0 söndürür (yalnız sahibin qərarı ilə). PR nümunəsində söndürülüb (canlı kvota).
       VIDEO_DOGRULA: ${{ github.event_name != 'pull_request' && (vars.VIDEO_DOGRULA || '1') || '0' }}
+      # Süni intellekt görüntü qapısı (video-ai.cjs; sahib, 2026-12-09 — Endoneziya yanardağı videosu AI çıxdı): başlığın yoxlaması ilə paralel,
+      # bütün yollarda (sahib, təcili, adi). Eyni açarla bağlıdır (VIDEO_DOGRULA); vars.VIDEO_AI=0 yalnız bu qapını söndürür (sahibin qərarı ilə).
+      VIDEO_AI: ${{ vars.VIDEO_AI }}
     # PR-da iki nümunə: xəbər (tests/fixtures/video-xeber.json) və hava (tests/fixtures/video-hava.json). Qalan hallarda bir iş (avto):
     # seçim özü qərar verir — hava vaxtıdırsa hava, yoxsa xəbər (bir pəncərədə bir video, pipeline.sh video_loop).
     strategy:
@@ -182,7 +187,9 @@ jobs:
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-dogrula.cjs
             .github/scripts/video-faza.cjs
+            .github/scripts/video-ai.cjs
             .github/video-silinib.json
+            .github/video-ai-hesab.json
             .github/scripts/video-sonra.cjs
             .github/scripts/video-ssenari.cjs
             .github/scripts/reqem.cjs

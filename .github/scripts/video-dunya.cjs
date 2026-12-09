@@ -1182,7 +1182,7 @@ const SAHIB_GEC = /Gemini|GEMINI|kvota|limit|fayl alınmadı|indi yoxlanmır|bu 
 // azyaşlı sualı 0,52 ≥ 0,45, iş 47807311256): qapının hökmü kadrın özündəndir, bir saat sonra da eynidir — 3 × 60 dəqiqə gözləmək əvəzinə
 // element ilk rədddə bağlanır (n = SAHIB_CEHD), səbəb sahibin botuna dərhal yazılır (sosial-video.cjs sahibXeta → sahib-bot.cjs getmedi).
 // Qapı dəyişmir, yumşalmır. Keçici xəta (Gemini/Decision cavab vermir, şəbəkə — SAHIB_GEC) əvvəlki kimi cəhd sayılmır, sonra yenidən.
-const SAHIB_QATI = /sərt qapı|kadrda (?:azyaşlı|çılpaqlıq|ölüm anı|film, serial)|kadr film, serial|qan qadağası|qan və ya meyit|xəbər azyaşlının ölümü|uşaqlara zorakılıq|\(Decision\)/;
+const SAHIB_QATI = /video süni intellektlə hazırlanıb|sərt qapı|kadrda (?:azyaşlı|çılpaqlıq|ölüm anı|film, serial)|kadr film, serial|qan qadağası|qan və ya meyit|xəbər azyaşlının ölümü|uşaqlara zorakılıq|\(Decision\)/;
 // Səbəbin öz mətni (sahib-bot.cjs sitatsiz ilə eyni): «…» sitatları (tərcümə sətri, başlıq) və mənbənin mətni (« — @hesab: …») çıxarılır —
 // sitatdakı «uşaq» sözü qapı hökmü deyil (2026-12-07, @Rainmaker1973: tərcümə rəddi botda «azyaşlı qaydası» kimi getdi).
 const sebebOzu = sebeb => String(sebeb || "").replace(/«[^»]*»/g, "«»").replace(/ — @[\w.]+:.*$/s, "");

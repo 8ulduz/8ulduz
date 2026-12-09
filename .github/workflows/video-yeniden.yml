@@ -106,6 +106,7 @@ jobs:
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-dogrula.cjs
             .github/scripts/video-faza.cjs
+            .github/scripts/video-ai.cjs
             .github/scripts/video-kanal.cjs
             .github/scripts/dil-qrammatika.cjs
             .github/scripts/qadaga.cjs
@@ -125,6 +126,7 @@ jobs:
             .github/scripts/video-yazi.cjs
             .github/scripts/video-menbe.cjs
             .github/video-silinib.json
+            .github/video-ai-hesab.json
             .github/scripts/video-sonra.cjs
             .github/scripts/video-dil.cjs
             .github/video-dil/
@@ -199,6 +201,7 @@ jobs:
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-dogrula.cjs
             .github/scripts/video-faza.cjs
+            .github/scripts/video-ai.cjs
             .github/scripts/youtube.cjs
             .github/scripts/video-kanal.cjs
             .github/scripts/dil-qrammatika.cjs
@@ -219,6 +222,7 @@ jobs:
             .github/scripts/video-yazi.cjs
             .github/scripts/video-menbe.cjs
             .github/video-silinib.json
+            .github/video-ai-hesab.json
             .github/scripts/video-sonra.cjs
             .github/scripts/video-dil.cjs
             .github/video-dil/
@@ -367,6 +371,7 @@ jobs:
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-dogrula.cjs
             .github/scripts/video-faza.cjs
+            .github/scripts/video-ai.cjs
             .github/scripts/video-kanal.cjs
             .github/scripts/dil-qrammatika.cjs
             .github/scripts/qadaga.cjs
@@ -383,6 +388,7 @@ jobs:
             .github/scripts/video-yazi.cjs
             .github/scripts/video-menbe.cjs
             .github/video-silinib.json
+            .github/video-ai-hesab.json
             .github/scripts/video-ssenari.cjs
             .github/scripts/reqem.cjs
             .github/scripts/video-qayda.cjs
