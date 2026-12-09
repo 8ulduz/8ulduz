@@ -144,6 +144,9 @@ var; sonra mənbənin mətni. Hər kadrda və kadrlar arasında bu əlamətlər�
 - Yer: mənbə mətni deyilən yer (ölkə, şəhər) ilə kadrda görünən mühit (memarlıq, elektrik dirəkləri, avtomobil markaları, bitki, yazı dili,
   nişanlar) uyğun gəlmir.
 - Filiqran/etiket: Sora, Veo, Kling, Hailuo, Pika, Runway, Gemini ulduzu, «AI generated», «Made with AI» və oxşar yazı və ya loqo.
+- MONTAJ: xəbər və idman videoları çox vaxt bir neçə ayrı kadrdan/epizoddan montajla yığılır. Kadrlar arasında kəskin keçid, fərqli səhnə, fərqli bucaq,
+  fərqli oyun anı montajdır, AI əlaməti DEYİL. Yalnız EYNİ fasiləsiz səhnənin içində (Hərəkət kadrları, 0,4 s aralıqla) obyektin/adamın forması dəyişirsə
+  və ya əriyirsə bu AI əlamətidir. Sıxılma, bulanıqlıq, aşağı keyfiyyət də AI əlaməti deyil.
 Əksinə real əlamətlər: təbii səs-küylü, bulanıq, əl ilə çəkilmiş, təsadüfi detallı görüntü; ictimai kameradan (CCTV, dashcam) və ya xəbər
 kanalı çəkilişi; kadrlar arasında davamlılıq; yer mətnə uyğundur. Real görüntüdə hadisənin dəhşətli olması AI əlaməti SAYILMIR.
 Əmin olduğun real görüntüyə "real" yaz. Yalnız əlamətləri sadalaya bilirsənsə "likely_ai" və ya "ai" yaz.
@@ -224,7 +227,7 @@ async function yoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, l
   if (!x || KECILIR.has(x.tur)) return { ok: true, yol: "keçilir", sebeb: `${x?.tur} — şablon` };
   const fayl = x?.menbeVideo?.file ? path.join(dir, x.menbeVideo.file) : "";
   if (!fayl || !fs.existsSync(fayl)) return { ok: true, yol: "keçilir", sebeb: "klip yoxdur (şəkil və ya mətn)" };
-  const sahib = Boolean(x.sahib), tecili = Boolean(x.tecili);
+  const sahib = Boolean(x.sahib), tecili = Boolean(x.tecili) || env.GEMINI_TEZ === "1";
   // a) ucuz siqnallar (paralel: X paylaşımı/icma qeydi, şərhlər)
   const [xm, serh] = await Promise.all([(deps.xMenbe || xMenbe)(x, { fetch: f, env, log }), (deps.xSerhler || xSerhler)(x, { fetch: f, env })]);
   const menbeMetnleri = [x.menbeBasliq, x.menbeMetn, x.summary, typeof x.esli === "string" ? x.esli : x.esli?.metn, x.sahibMetn, x.menbeVideo?.basliq, xm.metn];
@@ -248,14 +251,14 @@ async function yoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, l
   if (jpg.length < 4) {
     return decide({ yox: "kadrlar alınmadı" }, null);
   }
-  const sor = deps.sor || (async (prompt, kadr) => require("./video-menbe.cjs").kadrSor(prompt, kadr, { env: { ...env, GEMINI_TEZ: env.VIDEO_AI_TEZ === "0" ? env.GEMINI_TEZ : "1", ...(env.VIDEO_AI_MODEL ? { GEMINI_MODEL: env.VIDEO_AI_MODEL } : {}) }, fetch: f, log, qadaga: false }));
+  const ms = tecili ? (Number(env.VIDEO_AI_TECILI_MS) || 25000) : (Number(env.VIDEO_AI_MS) || 90000);
+  const sor = deps.sor || (async (prompt, kadr) => require("./video-menbe.cjs").kadrSor(prompt, kadr, { env: { ...env, GEMINI_TEZ: env.VIDEO_AI_TEZ === "0" ? env.GEMINI_TEZ : "1", GEMINI_TEZ_BUTCE_MS: env.GEMINI_TEZ_BUTCE_MS || String(ms), ...(env.VIDEO_AI_MODEL ? { GEMINI_MODEL: env.VIDEO_AI_MODEL } : {}) }, fetch: f, log, qadaga: false }));
   const parts = k.yay.length + k.her.length;
   const prompt = promptOf(x, { yay: k.yay.length, her: k.her.length, ipucu: zeif.join("; ") });
   // Kadr nömrələri: kadrSor «Kadr N:» yazır (yayılmış, sonra hərəkət) — sorğuda hərəkət kadrlarının nömrələri göstərilir.
   const prompt2 = `${prompt}\n(Kadr 1–${k.yay.length}: bərabər aralıqla; Kadr ${k.yay.length + 1}–${parts}: ortadan ardıcıl 0,4 s aralıqla «Hərəkət» kadrlarıdır.)`;
   // Vaxt həddi: təcili element 25 s (vaxt aşımında ucuz siqnallarla davam), başqası 90 s (sonra yenidən). Bitmiş açar/model Gemini qatının öz
   // dəftərində (gemini-say.cjs bitib) artıq atılır — burada təkrarlanmır. VIDEO_AI_TECILI_MS / VIDEO_AI_MS ilə dəyişir.
-  const ms = tecili ? (Number(env.VIDEO_AI_TECILI_MS) || 25000) : (Number(env.VIDEO_AI_MS) || 90000);
   const t0 = Date.now();
   const r = await vaxtla(() => sor(prompt2, jpg), ms).catch(e => ({ yox: String(e?.message || e).slice(0, 120) }));
   if (r?.yox) log(`video: SI qapısı — model cavabı yoxdur (${r.yox}); ${Math.round((Date.now() - t0) / 1000)} s`);
