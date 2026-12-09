@@ -2,50 +2,6 @@
  "v": 1,
  "items": [
   {
-   "id": "1bcb67bc7bd39f33",
-   "run": "48244326482",
-   "t": 1796799757,
-   "title": "Çempionlar Liqasında tarixi qol göstəricisi qeydə alındı",
-   "ad": [],
-   "b": [],
-   "i": [],
-   "z": [],
-   "y": []
-  },
-  {
-   "id": "fade6b7c4e35c8e6",
-   "run": "48243978951",
-   "t": 1796800040,
-   "title": "İnsanların informasiya mənbələri ilə keçirdiyi vaxtın müxtəlif dövrlərdəki dəyişimi",
-   "ad": [],
-   "b": [],
-   "i": [],
-   "z": [],
-   "y": []
-  },
-  {
-   "id": "3691eb10c595da58",
-   "run": "48250006344",
-   "t": 1796801282,
-   "title": "Futbol matçında hakim ilə oyunçular arasında gərgin anlar yaşanıb",
-   "ad": [],
-   "b": [],
-   "i": [],
-   "z": [],
-   "y": []
-  },
-  {
-   "id": "92c42e08a1b5b2ad",
-   "run": "48251385501",
-   "t": 1796801683,
-   "title": "Endoneziyada yanardağın püskürmə anı kameraya düşüb",
-   "ad": [],
-   "b": [],
-   "i": [],
-   "z": [],
-   "y": []
-  },
-  {
    "id": "9eef67a3aeeee3a2",
    "run": "48253107207",
    "t": 1796802397,
@@ -62,6 +18,30 @@
    "z": [],
    "y": [
     "zaqat"
+   ]
+  },
+  {
+   "id": "bf4c72499a044673",
+   "run": "48256242888",
+   "t": 1796804391,
+   "title": "İsmayıllının İvanovka kəndində istirahət guşəsi yararsız hala salınıb",
+   "ad": [
+    "ismay",
+    "ivano"
+   ],
+   "b": [
+    "ismay",
+    "ivano"
+   ],
+   "i": [],
+   "z": [
+    [
+     "ismay",
+     "ivano"
+    ]
+   ],
+   "y": [
+    "ismay"
    ]
   }
  ]
