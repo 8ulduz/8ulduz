@@ -1,20 +1,8 @@
 {
  "v": 1,
- "yenilendi": 1796793310,
+ "yenilendi": 1796794435,
  "qv": 2,
- "bloklar": [
-  {
-   "acar": "video:instagram:18145820962618613:17992508999884104",
-   "tip": "tam",
-   "bitir": null,
-   "sebeb": "instagram: eyni video 1 dəqiqə arayla (3/3 kadr eyni)",
-   "postlar": [
-    "https://www.instagram.com/reel/DgtzS_qsAaS/",
-    "https://www.instagram.com/reel/DgtzWntgnth/"
-   ],
-   "t": 1796793310
-  }
- ],
+ "bloklar": [],
  "gorulen": {
   "iz:facebook:1170191322176049:1470250006171917_122116792587542134": 1796551544,
   "iz:facebook:1891565875536604:4501090440131995": 1796567134,
