@@ -715,7 +715,7 @@ function eyniHadise(x, y) {
 }
 // Hadisə təkrarı (koordinator, 2026-12-02) və platformanın öz siyahısı: video-tekrar.cjs (YouTube və TikTok da işlədir).
 const VTK = require("./video-tekrar.cjs");
-const VTC = require("./video-tecili.cjs");
+const VTC = require("./video-tecili.cjs"), VTL = require("./video-tecili-lent.cjs");
 const { HADISE_H, HADISE_YENI_H, hadiseIzi, hadiseTekrar } = VTK;
 // Video yalnız videolarla müqayisə olunur: şəkilli postdan sonra eyni hadisənin videosu bir dəfə gedə bilər (koordinator, 2026-12-03).
 const platformaTekrar = (x, postlar, now, env = process.env) => VTK.platformaTekrar(x, postlar, now, env, { cagiris: P().ig_cagiris || "", sekilsiz: true });
@@ -1289,7 +1289,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
       if (!Array.isArray(r?.data)) throw new Error(`media: ${JSON.stringify(r?.error?.message || r).slice(0, 160)}`);
       return r.data.map(m => ({ t: Date.parse(m.timestamp), metn: String(m.caption || ""), tip: m.media_type && m.media_type !== "VIDEO" ? "sekil" : "video" }));
     },
-    async post(x, video, f, log, tekrar = async () => "") {
+    async post(x, video, f, log, tekrar = async () => "", opt = {}) {
       const q = `access_token=${encodeURIComponent(this.token)}`, get = u => f(u, { signal: AbortSignal.timeout(15000) }).then(json).catch(() => ({}));
       const lim = (await get(`${root}${encodeURIComponent(this.ig)}/content_publishing_limit?fields=quota_usage,config&${q}`))?.data?.[0];
       // Kvotanın son IG_KVOTA_PAY (10) yeri şəkilli postlara (social.cjs, 2 saatdan bir) qalır: video onları sıxışdırmasın.
@@ -1455,7 +1455,29 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
       // FILE_DELETED / bayt 0 ilə 13,9 MB, 9,6 MB, 7,9 MB ehtiyatlarda da düşürdü. Konteyner FINISHED olsa dərcə keçilir; R2 açarı
       // yoxdursa, yazılmasa və ya konteyner ERROR / vaxt bitsə köhnə rupload yolu (aşağıda) işləyir. Fayl hər halda silinir.
       // Söndürmək: VIDEO_IG_URL=0.
+      // Ön konteyner (təcili video; ig-on əmri, 2026-12-09): montaj bitən kimi fonda yaradılıb FINISHED olmuş konteyner. Qapılar (Videonu yoxla,
+      // Yad örtük) onunla paralel gedir, paylaşımda yalnız media_publish qalır. Mətn (igText) eyni olmalıdır, yoxsa konteyner atılır və adi yol işləyir.
+      // Dərcdən əvvəlki bütün yoxlamalar (platforma siyahısı, kilid, qapılar) dəyişmir: konteyner dərc deyil, dərc olunmasa 24 saatda silinir.
+      const onKonteyner = async () => {
+        const fayl = env.VIDEO_IG_ON_FAYL;
+        if (!fayl || opt.konteynerYalniz) return null;
+        const bitis = indi() + num(env.VIDEO_IG_ON_BEKLE_S, 75) * 1000;
+        while (!fs.existsSync(fayl) && fs.existsSync(`${fayl}.calisir`) && indi() < bitis) await wait(500);
+        let j = null;
+        try { j = JSON.parse(fs.readFileSync(fayl, "utf8")); } catch {}
+        if (!j?.id) { log(`instagram: ön konteyner yoxdur${fs.existsSync(`${fayl}.calisir`) ? " (hələ hazırlanır, gözləmə bitdi)" : ""} — adi yol`); return null; }
+        if (j.cap !== igText(x)) { log("instagram: ön konteynerin mətni dəyişib — adi yol"); return null; }
+        const id = encodeURIComponent(j.id), son = indi() + 30000;
+        for (;;) {
+          const st = (await get(`${root}${id}?fields=status_code&${q}`))?.status_code || "";
+          if (st === "FINISHED") { log(`instagram: ön konteyner hazırdır (${Math.round((Date.now() - Number(j.t || Date.now())) / 1000)} s əvvəl yaradılıb) — yalnız dərc`); return { hazir: true, init: { id: j.id } }; }
+          if (st === "ERROR" || st === "EXPIRED" || indi() >= son) { log(`instagram: ön konteyner ${st || "hazır olmadı"} — adi yol`); return null; }
+          await gozle(igPoll);
+        }
+      };
       const urlYolu = async () => {
+        const on = await onKonteyner();
+        if (on) return on;
         let t = null;
         try { t = await igUrl(video, { env, f }); } catch (e) { log(`instagram: ünvan yolu — ${String(e?.message || e).slice(0, 160)} — rupload yoluna keçid`); return null; }
         if (!t) return null;
@@ -1481,6 +1503,8 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
         }
       };
       const uy = await urlYolu();
+      // Yalnız konteyner (ig-on): dərc yoxdur — konteynerin nömrəsi və mətni faylda qalır, paylaşım onu götürür.
+      if (opt.konteynerYalniz) return uy?.hazir ? { ok: true, konteyner: uy.init.id, cap: igText(x) } : { ok: false, error: "ön konteyner hazır olmadı" };
       const ehtiyatOlar = video.length > num(env.VIDEO_IG_EHTIYAT_MB, 15) * 1e6 && env.VIDEO_IG_EHTIYAT !== "0";
       let yd = uy || await yuklemeDovru(video, cehd, ehtiyatOlar);
       if (yd.xeta) return { ok: false, error: yd.xeta };
@@ -2282,6 +2306,17 @@ const xeberOxu = dir => { try { return JSON.parse(fs.readFileSync(path.join(dir,
 // res.tekrarla-dadır: «Paylaş» onu tekrarPlanla ilə video-yeniden.yml-ə verir, o, 15 dəqiqə sonra yalnız həmin şəbəkəyə yenidən cəhd edir
 // (tekrar: { nets, pt, cehd }; ən çox 2 dəfə — koordinator, 2026-12-03). Təkrarda eyni video iki dəfə getmir: vəziyyətdə şəbəkənin yazısı varsa (state[şəbəkə][id]) ötürülür,
 // platformanın öz siyahısı (platformaTekrar) yükləmədən və dərcdən əvvəl yoxlanır — ilk cəhd əslində dərc olunubsa, orada görünür.
+// Hal şəkilçisi düzəlişi (paylas və ig-on): xeber.json-un mətn sahələri Gemini-lə düzəldilir. ig-on onu bir dəfə edib nəticəni «.gx» faylına
+// yazır, paylas həmin nəticəni götürür — iki yerdə eyni mətn (Instagram konteynerinin mətni ilə dərc mətni eyni olsun).
+async function gramDuzelt(x, { env, f, log }) {
+  const GQ = require("./dil-qrammatika.cjs"), giris = {};
+  for (const k of ["title", "text", "qisa"]) if (typeof x[k] === "string" && x[k]) giris[k] = x[k];
+  const r = await GQ.duzelt(giris, { gemini: GQ.geminiOf({ env, fetch: f, log }), log });
+  for (const z of r.duzelis) { x[z.sahe] = r.obj[z.sahe]; log(`video: qrammatika (${z.yol}) — paylaşım ${z.sahe}: «${z.evvel}» → «${z.sonra}»`); }
+  return { title: x.title, text: x.text, qisa: x.qisa };
+}
+// Platformaya gedən xəbər obyekti (ig-on; paylas-ın «bir» funksiyasındakı obyektlə eyni olmalıdır — mətn eyni çıxsın).
+const postObj = (x, meta) => ({ ...x, ...(meta.menbeVideo || meta.sekil ? { goruntu: [{ p: "Mənbə" }], goruntuMenbe: meta.goruntu } : {}), cover_s: meta.cover_s, cagiris: meta.cagiris === 1, duration: Number(meta.duration) || 0 });
 async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: f = globalThis.fetch, log = console.log, blokOxu = VB.oxu, tekrar: tc = null, igSaat = {} }) {
   // İşin saatı: now + keçən vaxt (canlıda now ≈ Date.now(), deməli real saat; testdə verilən now — 2026-12-06: hava-tekrar testi real
   // saatı oxuyan dərcdən əvvəlki yoxlama ucbatından 03.12 16:47 UTC-dən sonra düşürdü).
@@ -2290,12 +2325,14 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   let meta = {};
   try { meta = JSON.parse(fs.readFileSync(path.join(dir, "video.json"), "utf8")); } catch {}
   // Hal şəkilçisi (dil-qrammatika.cjs; sahib, 2026-12-08: Şanlıurfa — paylaşım təsvirində «xəstəxana çatdırıb»): IG/FB təsviri xeber.json-dan
-  // yazılır, montaj onu dəyişmir — paylaşmadan əvvəl burada da düzəldilir.
+  // yazılır, montaj onu dəyişmir — paylaşmadan əvvəl burada da düzəldilir. Təcili videoda ig-on bunu artıq edib (.gx faylı) — həmin nəticə götürülür.
   {
-    const GQ = require("./dil-qrammatika.cjs"), giris = {};
-    for (const k of ["title", "text", "qisa"]) if (typeof x[k] === "string" && x[k]) giris[k] = x[k];
-    const r = await GQ.duzelt(giris, { gemini: GQ.geminiOf({ env, fetch: f, log }), log });
-    for (const z of r.duzelis) { x[z.sahe] = r.obj[z.sahe]; log(`video: qrammatika (${z.yol}) — paylaşım ${z.sahe}: «${z.evvel}» → «${z.sonra}»`); }
+    const onF = env.VIDEO_IG_ON_FAYL;
+    if (onF) { const son = Date.now() + 40000; while (!fs.existsSync(`${onF}.gx`) && fs.existsSync(`${onF}.calisir`) && Date.now() < son) await new Promise(r => setTimeout(r, 300)); }
+    let gx = null;
+    try { if (onF) gx = JSON.parse(fs.readFileSync(`${onF}.gx`, "utf8")); } catch {}
+    if (gx) { for (const k of ["title", "text", "qisa"]) if (typeof gx[k] === "string" && gx[k]) x[k] = gx[k]; log("video: qrammatika — ig-on nəticəsi götürüldü"); }
+    else await gramDuzelt(x, { env, f, log });
   }
   // Dayandırılmış sahib elementi (xeber.json/video.json «dayan»): yalnız önizləmədir, heç bir şəbəkəyə getmir (ikinci bağlılıq; birincisi xHazirla).
   if (x.dayan || meta.dayan) { log(`::error::video: sahibin növbəsində dayandırılıb — paylaşılmır (${String(x.dayan || meta.dayan).slice(0, 160)})`); return { posted: [], failed: [], dayan: true }; }
@@ -2495,10 +2532,13 @@ async function main() {
   const stateFile = process.env.VIDEO_STATE || ".sosial-video/state.json";
   const now = Date.now(), state = readState(stateFile, now);
   // Lent: data/news.json + canlı lent (qaynar hadisə üçün; QAYNAR_CANLI=0 söndürür), sonra saytın qaydası (qırmızı xətt 2).
+  let isti = false;   // «sec» isti işdədirsə true (təcili RSS yalnız orada)
   const lent = async (file, t = now, log = console.log) => {
     const app = require("./topics.cjs").loadApp(path.resolve("."));
     let list = file && fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")).articles || [] : [];
     if (qaynarOptions().on) list = await canliLent(list, { now: t, log });
+    // Təcili RSS (video-tecili-lent.cjs): mənbələrdən birbaşa gələn təcili video xəbərləri canlı lentdən əvvəl görünür; saytın qaydasından keçir.
+    if (isti && VTL.options(process.env).on) list = VTL.birlesdir(list);
     return { app, articles: list.filter(a => !app.policyViolation(a)) };
   };
   if (cmd === "vaxt") {
@@ -2586,6 +2626,8 @@ async function main() {
     }
     if (canli) state.sv = { run: String(process.env.GITHUB_RUN_ID), t: Math.floor(Date.now() / 1000) };
     let x = null, n = 0, t = now, tezelendi = now, reelsT = 0;
+    let bilinenId = new Set();
+    isti = io.on && canli;
     const son = [];
     for (;;) {
       n++; t = n === 1 ? now : Date.now();
@@ -2596,7 +2638,9 @@ async function main() {
       // İsti X hesabları (video-x-isti.cjs): FxTwitter-dən təzə video — yalnız növbədəki canlı seçən iş (saatda ≤ X_ISTI_SAAT sorğu).
       if (io.on && canli) await XI.yoxla({ state, now: t, log: yaz });
       // Qırmızı xətt 2, ikinci qapı: lent saytın öz qaydasından keçir; qayda faylı oxunmasa xəta ilə dayanır (heç nə seçilmir).
+      if (io.on && canli) await VTL.yoxla({ state, now: t, log: yaz, bilinen: bilinenId });
       const { app, articles } = await lent(a1, t, yaz);
+      bilinenId = new Set(articles.map(z => z.id));
       // Başqa işlərin paylaşım nəticəsi (fərq artefaktları; dəqiqədə bir): saatın sayı, Facebook növbəsi, kanalın sıxlığı təzə qalsın.
       if (canli) await VDR.birlesdir({ state, log: yaz, ilk: n === 1 });
       // Gecə, gündəlik hədd və ya isti işdən uzun fasilə — dövrə bitir (gözləyən iş seçimə gec başlaya bilər; «Vaxtdır?» onu yoxlamayıb).
@@ -2616,7 +2660,9 @@ async function main() {
       if (!io.on || n === 1 || x || buf.some(l => MARAQLI.test(l))) for (const l of buf) console.log(l);
       else console.log(`video: isti iş — yoxlama ${n}: ${String(son.at(-1) || "namizəd yoxdur").replace(/^video: /, "").slice(0, 160)}`);
       if (x || !io.on || Date.now() - bas + io.addim * 1000 > io.s * 1000) break;
-      await wait(io.addim * 1000);
+      // Interval gözləməsi: TECILI=1-də RSS hər TECILI_RSS_S saniyədən bir oxunur, təcili video xəbəri çıxanda gözləmə bitir.
+      const gb = await VTL.bekle({ addim: io.addim, state, log: console.log, bilinen: bilinenId });
+      if (gb === "tecili") console.log("video: isti iş — təcili RSS xəbəri, interval gözlənmir");
     }
     if (io.on) console.log(`video: isti iş — ${n} yoxlama, ${Math.round((Date.now() - bas) / 1000)} s${x ? " — namizəd tapıldı, montaj qurulmuş mühitdə" : " — namizəd yoxdur, növbəti iş başlayacaq"}`);
     if (x && yasSetri(x, t)) console.log(yasSetri(x, t));
@@ -2629,12 +2675,34 @@ async function main() {
         // Hadisə izi seçim anında yazılır (əvvəl yalnız paylaşımdan sonra): ardıcıl seçən iş (növbəni gözləyən) və ya təcili yol eyni hadisəni
         // bir dəqiqə sonra ikinci dəfə seçməsin (2026-12-09: Bizim.Media və Axar.az, yol çökməsi, 09:13/09:14).
         if (j.tur !== "hava" && env_paylas() && !state.hd?.[j.id]) (state.hd ||= {})[j.id] = { t: secildi, title: S.clean(j.title).slice(0, 160), ...hadiseIzi(j) };
+        if (j.tecili) output("tecili", "1");
         (state.sn ||= {})[secildi] = { tur: j.tur || "xeber", az: azPay(j), ...(j.qaynar ? { q: 1 } : {}), ...(j.turkiye ? { tr: 1 } : {}) };
       } catch {}
     }
     // Pəncərə jurnalı: video seçilmədisə səbəbi (son «video:» sətri) — saatbasaat hesabatda «hədəfə niyə çatmadı».
     if (!x) (state.pn ||= {})[Math.floor(t / 1000)] = { n: [], s: String(son.at(-1) || "namizəd yoxdur").replace(/^video: /, "").slice(0, 160) };
     writeState(stateFile, state);
+    return;
+  }
+  if (cmd === "ig-on") {
+    // Instagram ön konteyneri (təcili video): montaj bitən kimi FONDA başlayır («Videonu yoxla», «Yad örtük» ilə paralel). Faylı R2-yə yazır,
+    // konteyner yaradır, FINISHED-i gözləyir, nömrəni və mətni VIDEO_IG_ON_FAYL-a yazır; dərc etmir. Paylaş addımı konteyneri götürüb yalnız dərc edir
+    // (qapılar və kilid dərcdən əvvəl öz yerində). Xəta və ya qapı rədd etsə konteyner dərc olunmur, 24 saatda özü silinir. VIDEO_IG_ON_FAYL yoxdursa heç nə.
+    const fayl = process.env.VIDEO_IG_ON_FAYL;
+    if (!fayl) return;
+    const log = l => console.log(l), env = process.env;
+    try {
+      const x = JSON.parse(fs.readFileSync(path.join(a1, "xeber.json"), "utf8")); let meta = {};
+      try { meta = JSON.parse(fs.readFileSync(path.join(a1, "video.json"), "utf8")); } catch {}
+      const gx = await gramDuzelt(x, { env, f: globalThis.fetch, log });
+      fs.writeFileSync(`${fayl}.gx`, JSON.stringify(gx));
+      const net = networks(env).find(n => n.name === "instagram");
+      if (!net) { log("instagram: ön konteyner — şəbəkə söndürülüb"); return; }
+      if (!(await net.prepare(globalThis.fetch, log))) { log("instagram: ön konteyner — açar hazır deyil"); return; }
+      const t0 = Date.now(), r = await net.post(postObj(x, meta), fs.readFileSync(path.join(a1, "video.mp4")), globalThis.fetch, log, async () => "", { konteynerYalniz: true });
+      if (r?.ok && r.konteyner) { fs.writeFileSync(fayl, JSON.stringify({ id: r.konteyner, cap: r.cap, t: Date.now() })); log(`instagram: ön konteyner hazırdır (${Math.round((Date.now() - t0) / 1000)} s)`); }
+      else log(`instagram: ön konteyner alınmadı — ${r?.skip || r?.error || "?"}`);
+    } catch (e) { log(`instagram: ön konteyner xətası — ${String(e?.message || e).slice(0, 200)}`); }
     return;
   }
   if (cmd === "real") {

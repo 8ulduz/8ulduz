@@ -990,7 +990,7 @@ function focusOf(c, opt = {}) {
   const fw = 160, fh = Math.max(2, Math.round(fw * c.h / c.w / 2) * 2), frac = (c.h * W / H) / c.w;
   try {
     const r = spawnSync("ffmpeg", ["-v", "error", ...(c.ss > 0 ? ["-ss", c.ss.toFixed(2)] : []), "-t", String(Math.min(c.d || 4, 6)), "-i", c.file,
-      "-vf", `${icCrop(c)}fps=4,scale=${fw}:${fh},format=gray`, "-f", "rawvideo", "pipe:1"], { maxBuffer: 32 << 20, timeout: opt.timeout || 60000, cwd: opt.cwd });
+      "-vf", `${icCrop(c)}fps=4,scale=${fw}:${fh},format=gray`, "-f", "rawvideo", "pipe:1"], { maxBuffer: 32 << 20, timeout: opt.timeout || 60000, cwd: opt.cwd, killSignal: "SIGKILL" });
     return r.status === 0 && r.stdout?.length ? focusX(r.stdout, fw, fh, frac) : 0.5;
   } catch { return 0.5; }
 }
@@ -1098,7 +1098,7 @@ function icZolaqOf(c, opt = {}) {
   const ss = dur > 3 ? 0.5 : 0, fps = dur > 0 ? Math.max(0.2, Math.min(2, ICZ.kadr / Math.max(1, dur - ss))) : 1;
   try {
     const r = (opt.run || spawnSync)("ffmpeg", ["-v", "error", ...(ss ? ["-ss", String(ss)] : []), "-i", c.file, "-vf", `fps=${fps.toFixed(3)},scale=${fw}:${fh},format=gray`,
-      "-frames:v", String(ICZ.kadr), "-f", "rawvideo", "pipe:1"], { maxBuffer: 64 << 20, timeout: opt.timeout || 120000, cwd: opt.cwd });
+      "-frames:v", String(ICZ.kadr), "-f", "rawvideo", "pipe:1"], { maxBuffer: 64 << 20, timeout: opt.timeout || 120000, cwd: opt.cwd, killSignal: "SIGKILL" });
     if (r.status !== 0 || !r.stdout?.length) return null;
     const z = icZolaqOxu(r.stdout, fw, fh);
     return z ? { ...icPiksel(z, c, fw, fh), xett: z.xett } : null;
@@ -1159,7 +1159,7 @@ function planDeyisir(file, { run = spawnSync } = {}) {
   if (PLAN_KES.has(k)) return PLAN_KES.get(k);
   let n = 0;
   try {
-    const r = run("ffmpeg", ["-v", "info", "-i", file, "-vf", `scale=160:-2,select=gt(scene\\,${PLAN_SCENE}),showinfo`, "-an", "-f", "null", "-"], { encoding: "utf8", maxBuffer: 64 << 20, timeout: 180000 });
+    const r = run("ffmpeg", ["-v", "info", "-i", file, "-vf", `scale=160:-2,select=gt(scene\\,${PLAN_SCENE}),showinfo`, "-an", "-f", "null", "-"], { encoding: "utf8", maxBuffer: 64 << 20, timeout: 180000, killSignal: "SIGKILL" });
     n = (String(r.stderr || "").match(/pts_time:/g) || []).length;
   } catch {}
   PLAN_KES.set(k, n);
@@ -1234,6 +1234,11 @@ const uzlerGorunur = (m, uzler) => !Array.isArray(uzler) || uzler.every(u => u.x
 
 // Montaj ffmpeg-i: 15 dəq (2026-12-08: iş 48116186574-də 102,8 s-lik klipin montajı 30 dəq çəkib ETIMEDOUT verdi və bütün video işlərini ~50 dəq saxladı; 136 s-lik klip eyni gün 6 dəqiqəyə hazır oldu — 20 dəq 3 dəfə ehtiyatdır).
 const MONTAJ_TIMEOUT_MS = Math.max(600000, Number(process.env.VIDEO_MONTAJ_TIMEOUT_MS) || 1200000);
+// Asılan ffmpeg (2026-12-09, iş 48234587899: sahibin X videosu, «Video hazırla» 33 dəqiqə susdu, ffmpeg yetim qaldı): spawnSync-in timeout-u
+// SIGTERM göndərir, süzgəc qrafında ilişən ffmpeg onu qəbul etmir və spawnSync ölənə qədər gözləyir — 20 dəqiqəlik hədd işləmirdi. İndi
+// bütün ffmpeg çağırışları killSignal SIGKILL ilə; təcili videonun montajı üçün ayrıca qısa hədd (TECILI_MONTAJ_TIMEOUT_MS, 300 000 ms —
+// normal montaj 46 s). İş axınında addımın özü də timeout-minutes ilə məhduddur.
+const TECILI_MONTAJ_MS = Math.max(60000, Number(process.env.TECILI_MONTAJ_TIMEOUT_MS) || 300000);
 // Bulanıq fon (koordinator / sahib, 2026-12-08: kino işi 48029191723 — 138,9 s bütöv klip montajda 15 dəqiqəlik ffmpeg həddinə (ETIMEDOUT)
 // düşdü). boxblur=30:3 tam 1080×1920 kadrda ən bahalı addım idi (ölçü: 30 s çıxış 17 s). Fon onsuz da bulanıqdır: 1/4 ölçüdə (270×480)
 // boxblur=8:2, sonra geri böyüdülür — görünüş eynidir (fərq YAVG 0,3), vaxt ~4 dəfə az (30 s çıxış 4 s). Söndürmək: VIDEO_FON_TAM=1.
@@ -1419,7 +1424,7 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
 }
 
 function run(cmd, args, opt = {}) {
-  const r = spawnSync(cmd, args, { encoding: "utf8", maxBuffer: 64 << 20, timeout: opt.timeout || 300000, cwd: opt.cwd, env: opt.env || process.env });
+  const r = spawnSync(cmd, args, { encoding: "utf8", maxBuffer: 64 << 20, timeout: opt.timeout || 300000, killSignal: "SIGKILL", cwd: opt.cwd, env: opt.env || process.env });
   if (r.error) throw new Error(`${cmd}: ${r.error.message}`);
   if (r.status !== 0) throw new Error(`${cmd} ${r.status}: ${String(r.stderr || r.stdout).trim().slice(-800)}`);
   return r.stdout;
@@ -1771,7 +1776,7 @@ async function render(a, out, opt = {}) {
     if (v && mv?.file && klipSesAraligi(tl)) { try { if (probe(mv.file).acodec) klipSes = mv.file; } catch {} }
     if (klipSes) { const ka = klipSesAraligi(tl); log(`video: oxunuşdan sonra klipin öz səsi — ${ka[0].toFixed(1)}–${ka[1].toFixed(1)} s (klip axıradək gedir)`); }
     run("ffmpeg", ffmpegArgs({ tl, assFile: "video.ass", logo: path.join(ROOT, LOGO.file), voiceFile: v?.file, out, clips, p, focus: c => focusOf(c, { cwd: dir }), origAudio, klipSes,
-      ortuk: mv && a.ortuk?.sil?.length ? { file: mv.file, sil: a.ortuk.sil } : null, uz: uzBilgi, dublaj, tecili: Boolean(a.tecili) }), { cwd: dir, timeout: MONTAJ_TIMEOUT_MS });
+      ortuk: mv && a.ortuk?.sil?.length ? { file: mv.file, sil: a.ortuk.sil } : null, uz: uzBilgi, dublaj, tecili: Boolean(a.tecili) }), { cwd: dir, timeout: a.tecili ? TECILI_MONTAJ_MS : MONTAJ_TIMEOUT_MS });
     // Örtük: başlıq yerinə oturub (hərəkəti 0,3 s), birinci altyazı hələ yoxdur — səs və altyazı tl.head[1]-də (LEAD_S) başlayır.
     const cover_s = Math.round(Math.min(1.5, Math.max(0.3, tl.head[1] - 0.05)) * 100) / 100;
     const jpg = out.replace(/\.mp4$/i, "") + ".jpg";
@@ -1819,7 +1824,7 @@ function mp4Qutu(buf) {
   return { moov: !!moov, faststart: !!moov && (!mdat || moov.o < mdat.o), elst };
 }
 
-module.exports = { FON_BULANIQ, MONTAJ_TIMEOUT_MS, filmSetirleri, basliqCumleTam, FILM_LH, oxuMuddeti, ALTYAZI_OXU_MAX_S, mp4Qutu, diktorluNov, menbeSesli, dublajNov, SES_SONME_S, KLIP_SON_PAY_S, DUBLAJ, dublajPlan, dublajAudio, nitqAraligi, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, DIKTORSUZ_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, basliqQisalt, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { FON_BULANIQ, MONTAJ_TIMEOUT_MS, TECILI_MONTAJ_MS, filmSetirleri, basliqCumleTam, FILM_LH, oxuMuddeti, ALTYAZI_OXU_MAX_S, mp4Qutu, diktorluNov, menbeSesli, dublajNov, SES_SONME_S, KLIP_SON_PAY_S, DUBLAJ, dublajPlan, dublajAudio, nitqAraligi, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, DIKTORSUZ_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, basliqQisalt, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,
