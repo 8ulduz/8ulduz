@@ -186,7 +186,7 @@ function platformaTekrar(x, postlar, now, env = process.env, { cagiris: cg = "",
     if (hava && b.startsWith(hava)) return `bu günün hava videosu («${h.basliq.slice(0, 80)}») ${deq} dəq əvvəl paylaşılıb`;
     hd[`platforma-${i}`] = { t: Math.floor(t / 1000), title: h.basliq, ...hadiseIzi({ title: h.basliq, text: h.govde.slice(0, GOVDE) }) };
   }
-  const h = hadiseTekrar(x, { hd }, now, env);
+  const h = hadiseTekrar(x, { hd }, now, env, { oxsar: true });
   return h ? `platformada ${h}` : "";
 }
 

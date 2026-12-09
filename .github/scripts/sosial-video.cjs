@@ -2311,6 +2311,11 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
     const b = VB.blokSebebi(x, dyP, now, { tr: Boolean(x.turkiye), iz: x.tur === "hava" ? null : hadiseIzi(x) });
     if (b) { log(`::error::video: ${b} — paylaşılmır`); return { posted: [], failed: [], blok: b }; }
   }
+  // Paylaşım kilidi (video-kilid.cjs): paralel iki iş eyni hadisəni seçibsə yalnız biri paylaşır (repo budağında atomik yazı).
+  if (!tc && blokCanli(env)) {
+    const k = await require("./video-kilid.cjs").tut(x, { env, f, now: saat(), log });
+    if (!k.ok) { log(`::error::video: ${k.sebeb} — paylaşılmır`); return { posted: [], failed: [], blok: `kilid: ${k.sebeb}` }; }
+  }
   const video = fs.readFileSync(path.join(dir, "video.mp4"));
   // Mənbənin videosu və ya şəkilləri montajda işlənibsə (video.json menbeVideo, sekil) mətndə «Görüntü: <mənbə>»; işlənməyibsə bank kliplərinin krediti qalır.
   const gorunen = meta.menbeVideo || meta.sekil ? { goruntu: [{ p: "Mənbə" }], goruntuMenbe: meta.goruntu } : {};

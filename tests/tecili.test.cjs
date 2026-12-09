@@ -69,3 +69,75 @@ test("adsız hadisə: iki mənbənin eyni yol çökməsi başlığı təkrardır
   const state = { hd: { a: { t: Math.floor(now / 1000) - 60, title: "Bakıda yol çökdü, avtomobil çuxura düşdü", ad: [], b: [], i: [], z: [], y: [] } } };
   assert.match(T2.hadiseTekrar({ id: "b", title: "Bakıda yolun çökməsi nəticəsində sürücü avtomobili ilə çuxura düşüb", text: "Yol çöküb." }, state, now, {}, { oxsar: true }), /eyni hadisədən video/);
 });
+
+// Paylaşım kilidi (video-kilid.cjs): iki paralel iş eyni hadisəni seçəndə yalnız biri paylaşır (repo budağında atomik yazı: sha uyğun deyilsə 409).
+test("kilid: iki paralel iş eyni hadisəni tutur — yalnız birincisi paylaşır; fərqli hadisə keçir; sahibin elementi bloklanmır", async () => {
+  const K = require("../.github/scripts/video-kilid.cjs");
+  // GitHub-un «contents» və «git» yollarının sınaq nüsxəsi: sha dəyişirsə 409; budaq yoxdursa 404.
+  let fayl = null, sha = 0, yarishVer = 0, agac = "";
+  const f = async (url, o = {}) => {
+    const cvb = (st, b) => ({ status: st, ok: st < 300, json: async () => b, text: async () => JSON.stringify(b) });
+    const m = o.method || "GET", u = String(url);
+    if (m === "GET" && u.includes("/contents/")) return fayl ? cvb(200, { content: Buffer.from(fayl).toString("base64"), sha: `s${sha}` }) : cvb(404, {});
+    if (m === "GET" && u.includes("/git/ref/")) return fayl ? cvb(200, {}) : cvb(404, {});
+    if (u.endsWith("/git/trees")) { agac = JSON.parse(o.body).tree[0].content; return cvb(201, { sha: "t" }); }
+    if (u.endsWith("/git/commits")) return cvb(201, { sha: "c" });
+    if (u.endsWith("/git/refs")) { if (fayl) return cvb(422, {}); fayl = agac; sha = 1; return cvb(201, {}); }
+    if (m === "PUT") {
+      const b = JSON.parse(o.body);
+      if (yarishVer > 0) { yarishVer--; fayl = JSON.stringify({ v: 1, items: [{ id: "zzz", run: "R9", t: Math.floor(Date.now() / 1000), title: "Başqa iş", ad: [], b: [], i: [], z: [], y: [] }] }); sha++; }
+      if (b.sha !== `s${sha}`) return cvb(409, {});
+      fayl = Buffer.from(b.content, "base64").toString("utf8"); sha++; return cvb(200, {});
+    }
+    return cvb(500, {});
+  };
+  const now = Date.now(), env = { GITHUB_TOKEN: "x", GITHUB_REPOSITORY: "o/r" }, log = () => {};
+  const A = { id: "a1", title: "Bakıda yol çökdü, avtomobil çuxura düşdü", text: "" };
+  const B = { id: "b2", title: "Bakıda yolun çökməsi nəticəsində sürücü avtomobili ilə çuxura düşüb", text: "" };
+  const C = { id: "c3", title: "Fövqəladə Hallar Nazirliyi Qəbələdə yanğını söndürüb", text: "" };
+  const r1 = await K.tut(A, { env, f, now, log, run: "R1" });
+  assert.equal(r1.ok, true);
+  assert.equal(JSON.parse(fayl).items.length, 1);
+  const r2 = await K.tut(B, { env, f, now: now + 5000, log, run: "R2" });
+  assert.equal(r2.ok, false, "başqa işdən oxşar başlıq");
+  assert.match(r2.sebeb, /paralel iş/);
+  assert.equal((await K.tut(A, { env, f, now: now + 6000, log, run: "R2" })).ok, false, "eyni nömrə başqa işdə");
+  assert.equal((await K.tut(A, { env, f, now: now + 7000, log, run: "R1" })).ok, true, "eyni iş təkrar çağırsa problem yox");
+  assert.equal((await K.tut(C, { env, f, now: now + 8000, log, run: "R2" })).ok, true, "fərqli hadisə");
+  assert.equal((await K.tut({ ...B, id: "b3", sahibId: "9" }, { env, f, now: now + 9000, log, run: "R3" })).ok, true, "sahibin elementi bloklanmır");
+  // Yarış: oxuduqdan sonra başqa iş yazır → PUT 409 → fayl yenidən oxunur və qalibin yazısı yoxlanır.
+  fayl = null; sha = 0;
+  await K.tut({ id: "s0", title: "Tamam başqa xəbər: Şuşada konsert keçiriləcək", text: "" }, { env, f, now, log, run: "R0" });
+  yarishVer = 1;
+  const D = { id: "d4", title: "Zərdabda toqquşma: iki nəfər xəsarət alıb", text: "" };
+  const rd = await K.tut(D, { env, f, now: now + 1000, log, run: "R1" });
+  assert.equal(rd.ok, true);
+  assert.deepEqual(JSON.parse(fayl).items.map(o => o.id).sort(), ["d4", "zzz"], "qalibin yazısı itmir, bizimki əlavə olunur");
+  // GitHub əlçatmazdırsa paylaşım dayanmır.
+  const bad = async () => { throw new Error("şəbəkə"); };
+  assert.deepEqual(await K.tut(A, { env, f: bad, now, log, run: "R1" }), { ok: true, kilidsiz: true });
+  // VIDEO_KILID=0 — söndürülüb.
+  assert.deepEqual(await K.tut(A, { env: { ...env, VIDEO_KILID: "0" }, f: bad, now, log, run: "R1" }), { ok: true });
+});
+
+test("paylas: kilid itirilibsə heç bir şəbəkəyə getmir və «blok» qaytarır (YouTube/TikTok da dayanır)", async () => {
+  const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
+  const V = require("../.github/scripts/sosial-video.cjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kilid-"));
+  const now = Date.now();
+  fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "b2", title: "Bakıda yolun çökməsi nəticəsində sürücü avtomobili ilə çuxura düşüb", text: "" }));
+  fs.writeFileSync(path.join(dir, "video.mp4"), Buffer.alloc(10));
+  const cvb = (st, b) => ({ status: st, ok: st < 300, json: async () => b, text: async () => JSON.stringify(b) });
+  const kilid = { v: 1, items: [{ id: "a1", run: "R1", t: Math.floor(now / 1000) - 30, title: "Bakıda yol çökdü, avtomobil çuxura düşdü" }] };
+  let cagri = [];
+  const f = async (url, o = {}) => {
+    cagri.push(String(url));
+    if (String(url).includes("/contents/kilid.json")) return cvb(200, { content: Buffer.from(JSON.stringify(kilid)).toString("base64"), sha: "s1" });
+    return cvb(404, {});
+  };
+  const env = { VIDEO_BLOK: "1", VIDEO_PAYLAS: "1", GITHUB_TOKEN: "x", GITHUB_REPOSITORY: "o/r", GITHUB_RUN_ID: "R2", VIDEO_SILINIB: "0", FB_PAGE_TOKEN: "t", FB_PAGE_ID: "1" };
+  const res = await V.paylas({ dir, env, now, state: { v: {}, skip: {} }, fetch: f, log: () => {}, blokOxu: async () => null });
+  assert.match(res.blok, /^kilid: paralel iş/);
+  assert.deepEqual(res.posted, []);
+  assert.ok(cagri.every(u => /contents\/kilid\.json/.test(u) || /dayan/.test(u)), "yalnız kilid oxunub, şəbəkə yükləməsi yoxdur: " + cagri.join(" "));
+});
