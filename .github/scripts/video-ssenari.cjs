@@ -321,6 +321,10 @@ const SERH_MIN = { cumle: 3, simvol: 180 };
 // Oxunuşsuz video (orijinal səs + başlıq + qısa yazı; koordinator, 2026-12-01 — sahibin danışıqsız real kadr nümunələri: TMZ, çoban iti,
 // çiyələk ferması): 27.11-in 3 cümlə / 180 simvol qaydası diktor oxuyan videoya aiddir, oxunuşsuz videoda 2 cümlə / 120 simvol.
 const SERH_ORIJINAL = { cumle: 2, simvol: 120 };
+// Qısa klip (sahib, 2026-12-09: @gazetory 15 s-lik yanardağ videosu «şərh azdır: 2 cümlə, 107 simvol» ilə düşdü): ən az simvol klipin uzunluğuna
+// görə azalır — saniyədə 6 simvol (tamaşaçı 15 s-də ~90 simvol oxuyub dinləyir), 60-dan az olmaz, SERH_ORIJINAL-dan çox olmaz.
+// Cümlə sayı dəyişmir. dur yoxdursa (≤ 0) əvvəlki hədd.
+const serhOrijinalDur = dur => ({ ...SERH_ORIJINAL, simvol: Number(dur) > 0 ? Math.max(60, Math.min(SERH_ORIJINAL.simvol, Math.round(Number(dur) * 6))) : SERH_ORIJINAL.simvol });
 function serhAzdir(text, h = SERH_MIN) {
   const t = String(text ?? "").replace(/\s+/g, " ").trim(), n = t ? t.split(/(?<=[.!?…])\s+(?=[\p{Lu}\d«"])/u).filter(Boolean).length : 0;
   return n < h.cumle || t.length < h.simvol ? `şərh azdır: ${n} cümlə, ${t.length} simvol (ən az ${h.cumle} cümlə, ${h.simvol} simvol)` : "";
@@ -962,4 +966,4 @@ const BANK = ["Pixabay", "Pexels"];
 const kredit = klip => [...new Set((klip || []).map(k => clean(k.kredit || k.p)).filter(Boolean))]
   .sort((a, b) => BANK.includes(a) - BANK.includes(b)).join(", ");
 
-module.exports = { gemini, qisaSigan, QISA_YENI, modelSiyahisi, acarXetasi, FALLBACK_GEMMA, _gemSifirla: () => { pisAcar.clear(); sonCavab = null; }, KOCURME, kocurme, gemmaYazdi, kesFayl, kesAcar, KES_SAAT, qisaDilli, dilGosteris, dilQapi, dilDovresi, dilDuzelt, dilPromptOf, DIL_PROMPT, DIL_CEHD, qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, SERH_ORIJINAL, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };
+module.exports = { serhOrijinalDur, gemini, qisaSigan, QISA_YENI, modelSiyahisi, acarXetasi, FALLBACK_GEMMA, _gemSifirla: () => { pisAcar.clear(); sonCavab = null; }, KOCURME, kocurme, gemmaYazdi, kesFayl, kesAcar, KES_SAAT, qisaDilli, dilGosteris, dilQapi, dilDovresi, dilDuzelt, dilPromptOf, DIL_PROMPT, DIL_CEHD, qisaBasliq, bankAcik, goruntuVar, ssenari, promptOf, dilLatin, goruntu, kredit, OLKELER, SEHERLER, LAQEB, PAYTAXT, hasName, lat, getJson, slug, words, redaktor, REDAKTOR, sekil, yerUygun, roman, protokol, relevance, latin, hashtags, places, yerPlan, yadYer, EHTIYAT, checkText, SERH_MIN, SERH_ORIJINAL, serhAzdir, queries, bestFile, pixabayFile, MENBELER, sourceText, ehtiyat, gemini, PROMPT, TEXT_MIN, TEXT_MAX };

@@ -282,29 +282,31 @@ async function bildir(env, text, f = globalThis.fetch) {
 // Kadr qaydası (qan, azyaşlı, çılpaqlıq, film) yalnız kadr/sərt qapı səbəbindədir. Bizim xətamız (başlıq, tərcümə, alət, montaj) sahibə
 // düz deyilir, element bağlanmır (video-dunya.cjs SAHIB_BIZIM) — «yenidən hazırlanacaq» doğrudur. Hər mesaj bir qısa cümlədir.
 const sitatsiz = s => clean(String(s ?? "").replace(/«[^»]*»/g, "«»").replace(/ — @[\w.]+:.*$/s, "").replace(/^X videosu: ötürülür \(/, "("));
-const BIZIM_MESAJ = "bu bizim texniki xətamızdır, video yenidən hazırlanacaq";
+const BIZIM_MESAJ = "Bu bizim texniki xətamızdır; video yenidən hazırlanacaq.";
+const ISTISNA = "İstisna istəsəniz, bildirin.";
+// Hər mesaj sadə, qrammatik düzgün azərbaycanca: «Paylaşılmadı: <səbəb>.» (sahib, 2026-12-09: «Getmədi … qırmızı xətt 2» başa düşülmürdü).
 const NOVLER = [
   // Alət xətası: yoxlama xidməti cavab vermədi (keçici, cəhd sayılmır və ya bizim xəta kimi təkrarlanır).
-  ["alet", /Gemini|GEMINI|kvota|limit|cavab verm(?:ir|ədi)|yoxlanmadı|fayl alınmadı|TimeoutError|ENOTFOUND|ECONNRESET/, () => `hələ getmədi: yoxlama xidməti cavab vermədi — ${BIZIM_MESAJ}`],
-  ["tercume", /tərcümə/, () => `hələ getmədi: danışığın tərcüməsi yoxlamadan keçmədi — ${BIZIM_MESAJ}`],
-  ["basliq", /başlıq/, () => `hələ getmədi: başlıq ekrana sığmadı — ${BIZIM_MESAJ}`],
-  ["montaj", /paylaşmadan bitdi|montaj/, () => `hələ getmədi: video hazırlanarkən iş yarımçıq qaldı — ${BIZIM_MESAJ}`],
+  ["alet", /Gemini|GEMINI|kvota|limit|cavab verm(?:ir|ədi)|yoxlanmadı|fayl alınmadı|TimeoutError|ENOTFOUND|ECONNRESET/, () => `Hələ paylaşılmadı: yoxlama xidməti cavab vermədi. ${BIZIM_MESAJ}`],
+  ["tercume", /tərcümə/, () => `Hələ paylaşılmadı: danışığın tərcüməsi yoxlamadan keçmədi. ${BIZIM_MESAJ}`],
+  ["basliq", /başlıq/, () => `Hələ paylaşılmadı: başlıq ekrana sığmadı. ${BIZIM_MESAJ}`],
+  ["montaj", /paylaşmadan bitdi|montaj/, () => `Hələ paylaşılmadı: video hazırlanarkən iş yarımçıq qaldı. ${BIZIM_MESAJ}`],
   // Kadr qaydası — yalnız kadrın öz hökmü (kadr:, kadrda, sərt qapı); mətndəki söz sayılmır.
-  ["qan", /(?:kadr|sərt qapı)[^]*(?:qan və ya meyit|(?<![\p{L}])qan(?![\p{L}])|qanlı|meyit|cəsəd|ölüm anı)/iu, () => "qan qaydasına görə getmədi: kadrda qan, meyit və ya ölüm anı görünür"],
-  ["azyasli", /(?:kadr|kadrda|sərt qapı)[:\s—-]{0,4}(?:kadrda\s+)?azyaşlı/iu, () => "azyaşlı qaydasına görə getmədi: kadrda azyaşlıya zorakılıq və ya təhlükəli vəziyyət görünür"],
-  ["cilpaq", /(?:kadr|sərt qapı)[^]*çılpaq/iu, () => "çılpaqlıq qaydasına görə getmədi: kadrda çılpaqlıq görünür"],
-  ["film", /(?:kadr|sərt qapı)[^]*(?:film|serial)/iu, () => "getmədi: kadr film və ya serialdandır, real hadisə deyil"],
-  ["qayda", /xəbər azyaşlının ölümü|uşaqlara zorakılıq/iu, () => "getmədi: xəbər uşaqlara zorakılıq və ya azyaşlının ölümü haqqındadır (saytın qaydası)"],
-  ["ortuk", /örtük|loqo|su nişan|altyazı/iu, () => "getmədi: videodakı yad loqo və ya yazı örtülə bilmədi"],
-  ["uzun", /3 dəqiqə|dəqiqədən uzun/iu, () => "getmədi: video 3 dəqiqədən uzundur, yarımçıq kəsilmir"],
-  ["menbe", /saytın qaydası|mənbə qaydası|qırmızı xətt/iu, () => "getmədi: saytın mənbə qaydasına görə (qırmızı xətt 2)"],
-  ["tapilmadi", /siyahıda yoxdur|tapılmadı|oxunmur/iu, () => "getmədi: paylaşım siyahıdakı mənbələrdə tapılmadı"],
-  ["fakt", /fakt yoxdur|mətni qısadır|izah yazılmadı/iu, () => "getmədi: izah üçün aydın fakt tapılmadı"],
+  ["qan", /(?:kadr|sərt qapı)[^]*(?:qan və ya meyit|(?<![\p{L}])qan(?![\p{L}])|qanlı|meyit|cəsəd|ölüm anı)/iu, () => `Paylaşılmadı: kadrlarda qan, meyit və ya ölüm anı görünür (saytın qaydası). ${ISTISNA}`],
+  ["azyasli", /(?:kadr|kadrda|sərt qapı)[:\s—-]{0,4}(?:kadrda\s+)?azyaşlı/iu, () => `Paylaşılmadı: kadrlarda azyaşlıya zorakılıq və ya təhlükəli vəziyyət görünür (uşaq təhlükəsizliyi qaydası). ${ISTISNA}`],
+  ["cilpaq", /(?:kadr|sərt qapı)[^]*çılpaq/iu, () => `Paylaşılmadı: kadrlarda çılpaqlıq və ya intim səhnə görünür (saytın qaydası). ${ISTISNA}`],
+  ["film", /(?:kadr|sərt qapı)[^]*(?:film|serial)/iu, () => "Paylaşılmadı: kadrlar filmdən və ya serialdandır, real hadisə deyil."],
+  ["qayda", /xəbər azyaşlının ölümü|uşaqlara zorakılıq/iu, () => `Paylaşılmadı: xəbər uşaqlara zorakılıq və ya azyaşlının ölümü barədədir (saytın qaydası). ${ISTISNA}`],
+  ["ortuk", /örtük|loqo|su nişan|altyazı/iu, () => "Hələ paylaşılmadı: videodakı yad loqo və ya yazı örtülə bilmədi. Videonu başqa üsulla (kəsmə, örtmə) yenidən hazırlamağa çalışacağam."],
+  ["uzun", /3 dəqiqə|dəqiqədən uzun/iu, () => "Paylaşılmadı: video 3 dəqiqədən uzundur, yarımçıq kəsilmir."],
+  ["menbe", /saytın qaydası|mənbə qaydası|qırmızı xətt/iu, () => `Paylaşılmadı: video Azərbaycan və ya onun rəhbərliyi ilə bağlı həssas siyasi mövzudadır (saytın qaydası). ${ISTISNA}`],
+  ["tapilmadi", /siyahıda yoxdur|tapılmadı|oxunmur/iu, () => "Paylaşılmadı: paylaşım siyahıdakı mənbələrdə tapılmadı."],
+  ["fakt", /fakt yoxdur|mətni qısadır|izah yazılmadı|şərh azdır|görünmür/iu, () => `Hələ paylaşılmadı: videoya uyğun aydın izah yazıla bilmədi. ${BIZIM_MESAJ}`],
 ];
 // Səbəbin növü: { nov, metn }. Mötərizələrin içi də baxılır (səbəb orada ola bilər), sitat və mənbə mətni yox.
 function sebebNovu(sebeb) {
   const s = sitatsiz(sebeb), n = NOVLER.find(([, re]) => re.test(s));
-  return n ? { nov: n[0], metn: n[2]() } : { nov: "", metn: `getmədi: ${qisa(s.replace(/\s*\([^()]*\)/g, "").replace(/[\s(]+$/, ""), 160)}` };
+  return n ? { nov: n[0], metn: n[2]() } : { nov: "", metn: `Paylaşılmadı: ${qisa(s.replace(/\s*\([^()]*\)/g, "").replace(/[\s(]+$/, ""), 160).replace(/[.\s]+$/, "")}.` };
 }
 const sebebDost = sebeb => sebebNovu(sebeb).metn;
 const linkOf = it => it?.link || (/^\d{5,25}$/.test(String(it?.id || "")) ? `https://x.com/${it.a || "i"}/status/${it.id}` : String(it?.id || ""));
@@ -314,7 +316,7 @@ async function paylasildi(env, x, links = {}, f = globalThis.fetch) {
   return bildir(env, `✅ Paylaşıldı: ${qisa(x?.title, 160)}${s.length ? `\n${s.join("\n")}` : ""}\nMənbə: ${x?.sourceUrl || ""}`, f);
 }
 // sosial-video sahibXeta: element son cəhddə də keçmədi.
-const getmedi = (env, it, sebeb, f = globalThis.fetch) => bildir(env, `❌ Getmədi: ${linkOf(it)}\n${sebebDost(sebeb)}`, f);
+const getmedi = (env, it, sebeb, f = globalThis.fetch) => { const m = sebebDost(sebeb); return bildir(env, `${/^Hələ/.test(m) ? "⏳" : "❌"} ${linkOf(it)}\n${m}`, f); };
 
 // --- Gemini (ekran şəkli) ------------------------------------------------------------------------------------------------------------
 const EKRAN_PROMPT = `Bu ekran şəklini 8ulduz.az saytının sahibi video tapşırığı kimi göndərib. Şəkildə nə olduğunu müəyyən et və yalnız JSON qaytar:
@@ -407,13 +409,13 @@ async function xLent(ctx, hesab, tapildi = () => false) {
     let j = null, kod = 0;
     // FxTwitter vaxtaşırı səhifəni yalançı 404/5xx ilə kəsir (2026-12-09 Actions ölçüsü: oocbrazill, birazmedellin — ikinci səhifə 404). Hər cəhddə sorğu
     // dəyişir (count=100 → 40 → 20 → say yoxdur), aralar uzanır: eyni sorğunun təkrarı eyni 404-ü verirdi.
-    const say = [100, 20, 20, 40, 0, 20];
+    const say = [100, 20, 20, 40, 0, 20, 100, 20], host = ["api.fxtwitter.com", "api.fxtwitter.com", "api.fixupx.com", "api.fxtwitter.com", "api.fixupx.com", "api.fxtwitter.com", "api.fixupx.com", "api.fxtwitter.com"];
     for (let k = 0; k < say.length; k++) {
-      const url = `https://api.fxtwitter.com/2/profile/${hesab}/statuses?${say[k] ? `count=${say[k]}` : ""}${cur ? `${say[k] ? "&" : ""}cursor=${encodeURIComponent(cur)}` : ""}`;
+      const url = `https://${host[k]}/2/profile/${hesab}/statuses?${say[k] ? `count=${say[k]}` : ""}${cur ? `${say[k] ? "&" : ""}cursor=${encodeURIComponent(cur)}` : ""}`;
       try { const r = await ctx.fetch(url, { headers: { "user-agent": UA, accept: "application/json" }, signal: AbortSignal.timeout(20000) }); kod = r?.status || 0; j = r?.ok ? await r.json() : null; } catch { kod = 0; j = null; }
       if (Array.isArray(j?.results) && j.results.length) break;
       if (kod === 429) break;
-      await yat(ctx, 1500 * (k + 1));
+      await yat(ctx, 2000 * (k + 1));
     }
     const res = Array.isArray(j?.results) ? j.results : [];
     if (!res.length) {
@@ -528,6 +530,28 @@ async function geminiX(ctx, metn, ad) {
   }
   return [];
 }
+// @hesab oxunmayıbsa (ekran şəklində görünmür): tanış hesabların (isti hesablar + Videolentdə ən çox çıxanlar + sahibin növbəsindəkilər) lentinin ilk səhifələri
+// mətnə görə axtarılır. Vaxt büdcəsi var (SAHIB_X_BUTCE_MS, 90 s) — bot dövrəsini tutmasın.
+async function xHesabsiz(ctx, ek, sinaq) {
+  const metn = clean(ek.metn || ek.izah);
+  if (metnKat(metn).length < 8) return null;
+  const say = new Map(), artir = (a, n = 1) => { const h = String(a || "").replace(/^@/, ""); if (/^[A-Za-z0-9_]{1,15}$/.test(h)) say.set(h, (say.get(h) || 0) + n); };
+  for (const h of readJson(path.join(ctx.root, ".github", "x-isti-hesablar.json"))?.hesablar || []) artir(h.a, 50);
+  for (const it of [...repoSiyahi(ctx), ...(() => { try { return ctx.novbe.oxu().data.items; } catch { return []; } })()]) artir(it.a, 20);
+  try { for (const it of await canliReels(ctx)) artir(it.a); } catch {}
+  const hesablar = [...say].sort((x, y) => y[1] - x[1]).slice(0, Number(ctx.env.SAHIB_X_HESAB_SAY || 25)).map(x => x[0]);
+  const butce = Number(ctx.env.SAHIB_X_BUTCE_MS || 90000), t0 = Date.now(), maxS = Number(ctx.env.SAHIB_X_HESABSIZ_SEHIFE || 2);
+  let baxildi = 0;
+  for (const h of hesablar) {
+    if (Date.now() - t0 > butce) break;
+    const r = await xLent({ ...ctx, env: { ...ctx.env, SAHIB_X_SEHIFE: String(maxS) } }, h, res => res.some(p => (xAdayi(p, metn)?.bal || 0) >= 0.95));
+    baxildi++;
+    const a = r.posts.map(p => xAdayi(p, metn)).filter(x => x && x.bal >= 0.9).sort((x, y) => y.bal - x.bal)[0];
+    if (a) return { item: a, menbe: `X-də @${h} hesabının lenti (hesab ekranda görünmürdü, tanış hesablar axtarıldı)${a.sitat ? " (sitat edilən paylaşımın videosu)" : ""}` };
+  }
+  sinaq.push(`X: @hesab oxunmadığı üçün ${baxildi} tanış hesabın lenti baxıldı, mətn tapılmadı`);
+  return null;
+}
 async function xMetnAxtar(ctx, ek, sinaq) {
   const metn = clean(ek.metn || ek.izah);
   if (metnKat(metn).length < 8) { sinaq.push("X mətn axtarışı: ekrandan paylaşımın mətni oxunmadı"); return null; }
@@ -581,6 +605,7 @@ async function axtar(ctx, ek) {
   for (const [ad, al] of siyahilar) { const r = tap(await al(), ek); if (r.item) return { item: r.item, menbe: ad }; son = r.yox; }
   sinaq.push("Videolent siyahıları (canlı, sayt, sahibin siyahısı) — yoxdur");
   try { const x = await xdenAxtar(ctx, ek, sinaq); if (x) return x; } catch (e) { sinaq.push(`X axtarışı xəta verdi (${qisa(e?.message || e, 60)})`); }
+  if (!xHesab(ek)) { try { const x = await xHesabsiz(ctx, ek, sinaq); if (x) return x; } catch (e) { sinaq.push(`X hesabsız axtarış xəta verdi (${qisa(e?.message || e, 60)})`); } }
   // @hesab oxunmayıbsa, ya da hesabın lentində yoxdursa — mətn üzrə X axtarışı.
   try { const x = await xMetnAxtar(ctx, ek, sinaq); if (x) return x; } catch (e) { sinaq.push(`X mətn axtarışı xəta verdi (${qisa(e?.message || e, 60)})`); }
   let say = 0;
