@@ -4,7 +4,10 @@ name: SI qapısının kalibrovkası
 on:
   workflow_dispatch:
     inputs:
-      elementler: { description: "Boşluqla ayrılmış elementlər", required: true, type: string }
+      elementler: { description: "Boşluqla ayrılmış elementlər", required: false, type: string }
+  push:
+    branches: [ai-qapisi]
+    paths: [".github/ai-sinaq.txt"]   # kalibrovka: elementlər faylda (yalnız bu budaqda; birləşdirildikdən sonra əl ilə işlədilir)
 permissions:
   contents: read
   actions: read
@@ -21,4 +24,4 @@ jobs:
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GH_TOKEN: ${{ github.token }}
           ELEMENTLER: ${{ inputs.elementler }}
-        run: node .github/scripts/ai-yoxla.cjs $ELEMENTLER
+        run: node .github/scripts/ai-yoxla.cjs ${ELEMENTLER:-$(cat .github/ai-sinaq.txt)}
