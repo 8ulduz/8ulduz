@@ -2,30 +2,6 @@
  "v": 1,
  "items": [
   {
-   "id": "bf4c72499a044673",
-   "run": "48256242888",
-   "t": 1796804391,
-   "title": "İsmayıllının İvanovka kəndində istirahət guşəsi yararsız hala salınıb",
-   "ad": [
-    "ismay",
-    "ivano"
-   ],
-   "b": [
-    "ismay",
-    "ivano"
-   ],
-   "i": [],
-   "z": [
-    [
-     "ismay",
-     "ivano"
-    ]
-   ],
-   "y": [
-    "ismay"
-   ]
-  },
-  {
    "id": "1b26c1c9fa71b727",
    "run": "48257815073",
    "t": 1796805647,
@@ -72,6 +48,34 @@
     [
      "rüfət",
      "şaban"
+    ]
+   ],
+   "y": []
+  },
+  {
+   "id": "441a88aa0d8257c6",
+   "run": "48265563797",
+   "t": 1796807680,
+   "title": "Ər-Riyadda göydələnə mərmi düşməsi nəticəsində 13 nəfər xəsarət alıb",
+   "ad": [
+    "riyad",
+    "kinqd",
+    "sentr"
+   ],
+   "b": [
+    "riyad"
+   ],
+   "i": [
+    "yaralı"
+   ],
+   "z": [
+    [
+     "kinqd",
+     "sentr"
+    ],
+    [
+     "kinqd",
+     "sentr"
     ]
    ],
    "y": []
