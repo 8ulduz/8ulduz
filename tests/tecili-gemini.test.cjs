@@ -41,7 +41,8 @@ test("təcili Gemini: sorğu GEMINI_TEZ_MS-də kəsilir, cavab verməyən model 
     const f = async (url, o) => {
       if (/models\?pageSize/.test(url)) return liste(MODELLER);
       istek.push(/models\/([^:]+):/.exec(url)[1]);
-      return new Promise((_, rej) => o.signal.addEventListener("abort", () => rej(Object.assign(new Error("t"), { name: "TimeoutError" }))));
+      // AbortSignal.timeout taymeri unref-dir: sorğu gözləyərkən proses ölməsin deyə (CI-da başqa tutacaq yoxdur) canlı saxla.
+      return new Promise((_, rej) => { const k = setInterval(() => {}, 20); o.signal.addEventListener("abort", () => { clearInterval(k); rej(Object.assign(new Error("t"), { name: "TimeoutError" })); }); });
     };
     const t0 = Date.now(), r = await VS.gemini("a", "g", f, s => logs.push(s), env);
     assert.equal(r, null);
