@@ -823,6 +823,7 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
     for (let k = 0; tr.yox && sahib && env.SAHIB_TEMIR !== "0" && k < 2; k++) {
       log(`X videosu: sahibin elementi — ${tr.yox}; tərcümə yenidən (cəhd ${k + 1}, keşsiz)`);
       const t2 = await dunyaTercume(seqmentler, { dilKod: yaziDil, title: d.title, a, env: { ...env, GEMINI_KES: "0" }, fetch: f, policy, log, D });
+      if (t2.gec && !t2.yox && /Gemini|GEMINI/.test(t2.gec)) return { gec: `tərcümə təkrarı üçün ${t2.gec}`, esli };   // limit — rədd yox, gözləmə
       if (t2.gec || t2.yox) tr = { yox: `${tr.yox}; təkrar: ${t2.yox || t2.gec}` };
       else { tr = t2; if (t2.lugat) lugat = t2.lugat; }
     }
@@ -948,11 +949,11 @@ async function xKadrdanMetn(x, jpg, { env = process.env, fetch: f = globalThis.f
   const hed = VS.serhOrijinalDur(dur), kenar = D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null;
   const a0 = { id: x.id, kind: "x", category: "dunya", lang: D.lent.dil, source: x.source, sourceUrl: x.sourceUrl };
   const basYox = basliqYoxOf({ policy: o => policy(o), a0, kenar, menbe: "", env });
-  const sebebler = [];
+  const sebebler = []; let gemYox = 0;
   for (let k = 0; k < KADR_TEMIR_EK.length; k++) {
     const prompt = KADR_TEMIR_PROMPT.replace("{menbe}", () => clean(x.izah || x.text).slice(0, 300)).replace("{dilqayda}", () => VS.dilGosteris(D)).replace("{cumle}", String(hed.cumle)).replace("{simvol}", String(hed.simvol)).replace("{ek}", () => KADR_TEMIR_EK[k]);
     const { j, yox } = await (deps.kadrSor || M.kadrSor)(prompt, jpg, { env, fetch: f, log, ortuk: file, qadaga: false, kes: false });
-    if (yox) { sebebler.push(`cəhd ${k + 1}: ${yox}`); continue; }
+    if (yox) { sebebler.push(`cəhd ${k + 1}: ${yox}`); if (/Gemini cavab vermir/.test(yox)) gemYox++; continue; }
     const basliq = VS.dilLatin(clean(j?.basliq)).replace(/\.$/, ""), metn = VS.dilLatin(clean(j?.metn));
     const b = basYox(basliq);
     const t = VS.serhAzdir(metn, hed) || (/[@#]|https?:/.test(metn) ? "@hesab, heşteq və ya keçid" : kenar?.test(metn) ? "qan və ya meyit sözü" : policy({ ...a0, title: basliq, summary: metn }) ? "saytın qaydası" : "")
@@ -960,7 +961,8 @@ async function xKadrdanMetn(x, jpg, { env = process.env, fetch: f = globalThis.f
     if (b || t) { sebebler.push(`cəhd ${k + 1}: ${b || t}`); continue; }
     return { title: basliq, text: metn };
   }
-  return { yox: sebebler.join("; ") };
+  // Hamısı «Gemini cavab vermir» (kvota/limit): bu rədd səbəbi deyil — element gözləyir, sonra yenidən yoxlanır (gec).
+  return { yox: sebebler.join("; "), ...(gemYox === KADR_TEMIR_EK.length ? { gec: "təmir üçün Gemini cavab vermir (limit)" } : {}) };
 }
 // X girişi → { dayan: səbəb } (video götürülmür), { ok: true } və ya { gec: səbəb } (yoxlanmadı — video getmir, namizəd gözləyir; M.gecYaz).
 async function xKadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, log = console.log, D = dil(), deps = {}, policy = null, dur = 0 } = {}) {
@@ -985,6 +987,7 @@ async function xKadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fet
     const r = await (deps.kadrdanMetn || xKadrdanMetn)(x, jpg, { env, fetch: f, log, D, policy: policy || (() => false), file, dur, deps });
     if (r.title) { log(`X videosu: sahibin elementi — ${why}; başlıq və mətn kadrlardan yenidən yazıldı: «${r.title}»`); return { yeniMetn: { title: r.title, text: r.text } }; }
     log(`X videosu: sahibin elementi — ${why}; kadrdan təmir alınmadı (${r.yox})`);
+    if (r.gec) return { gec: r.gec };   // limit — rədd yox, gözləmə
     return null;
   };
   if (j.gorunur === false) return (await temir(`deyilən hadisə kadrlarda görünmür${sebeb}`)) || { dayan: `deyilən hadisə kadrlarda görünmür${sebeb}` };

@@ -441,3 +441,8 @@ test("xKadrdanMetn: the rewrite is retried with a varied prompt until it passes 
   const r2 = await VD.xKadrdanMetn({ id: "1", izah: "Vulkan", text: "Vulkan" }, [Buffer.from("j")], { env: { GEMINI_API_KEY: "g" }, log: () => {}, dur: 15, deps: { kadrSor: async () => ({ j: { basliq: "Vulkan", metn: "Qısa." } }) } });
   assert.match(r2.yox, /cəhd 1:.*cəhd 3:/);
 });
+
+test("owner's item repair: when Gemini does not answer at all (quota) the item waits (gec), it is not rejected", async () => {
+  const r = await VD.xKadrdanMetn({ id: "1", izah: "Vulkan", text: "Vulkan" }, [Buffer.from("j")], { env: { GEMINI_API_KEY: "g" }, log: () => {}, dur: 15, deps: { kadrSor: async () => ({ yox: "Gemini cavab vermir" }) } });
+  assert.match(r.gec, /Gemini cavab vermir/);
+});
