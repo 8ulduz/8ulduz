@@ -105,6 +105,7 @@ jobs:
             .github/scripts/az-movzu.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-dogrula.cjs
+            .github/scripts/video-faza.cjs
             .github/scripts/video-kanal.cjs
             .github/scripts/dil-qrammatika.cjs
             .github/scripts/qadaga.cjs
@@ -197,6 +198,7 @@ jobs:
             .github/scripts/az-movzu.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-dogrula.cjs
+            .github/scripts/video-faza.cjs
             .github/scripts/youtube.cjs
             .github/scripts/video-kanal.cjs
             .github/scripts/dil-qrammatika.cjs
@@ -364,6 +366,7 @@ jobs:
             .github/scripts/youtube.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-dogrula.cjs
+            .github/scripts/video-faza.cjs
             .github/scripts/video-kanal.cjs
             .github/scripts/dil-qrammatika.cjs
             .github/scripts/qadaga.cjs

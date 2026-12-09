@@ -41,6 +41,6 @@ test("fallback lite model: after the main lite model fails in the same call, a 5
   assert.equal(n.sorgu.filter(m => m === "gemini-3.1-flash-lite").length, 3);
   // Vaxt aşımı təkrarlanmır və vaxt həddi 120 s qalır (uğurlu cavablar 50 s-dən tezdir).
   const src = fs.readFileSync(path.join(__dirname, "..", ".github", "scripts", "video-ssenari.cjs"), "utf8");
-  assert.match(src, /signal: AbortSignal\.timeout\(120000\)/);
-  assert.match(src, /\} catch \(e\) \{ tried\.push\(`\$\{ad\}: \$\{e\?\.name \|\| "xəta"\}`\); break; \}/, "vaxt aşımı təkrarlanmır (ad — açarla, ikinci açar 2026-12-03)");
+  assert.match(src, /signal: AbortSignal\.timeout\((TEZ \? tezMs : )?120000\)/);
+  assert.match(src, /\} catch \(e\) \{ (cagriLog\(e\?\.name \|\| \"xəta\"\); )?tried\.push\(`\$\{ad\}: \$\{e\?\.name \|\| "xəta"\}`\); break; \}/, "vaxt aşımı təkrarlanmır (ad — açarla, ikinci açar 2026-12-03)");
 });

@@ -941,6 +941,7 @@ async function main() {
   process.on("exit", () => { try { require("fs").writeSync(1, `video: faza yad örtük qapısı — ${((Date.now() - tfz) / 1000).toFixed(1)} s\n`); } catch {} });
   let meta = {};
   try { meta = JSON.parse(fs.readFileSync(a2, "utf8")); } catch {}
+  if (meta.tecili) process.env.GEMINI_TEZ = "1";   // təcili element: Gemini sorğuları tez rejimdə (25 s, bitmiş model/açar atılır)
   const out = (k, v) => process.env.GITHUB_OUTPUT && fs.appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
   // Hər çıxışda bir sətir: çərçivə rejimi, səbəbi və son qapının hökmü (koordinator canlıda bununla yoxlayır).
   const bitir = (ok, sebeb) => { console.log(cerceveSetri(meta, ok, sebeb)); out("ok", ok ? "1" : "0"); };
@@ -996,7 +997,17 @@ async function main() {
   }
   // Kəsik obyekt hökmü yalnız 9:16 kəsilmiş kadrı olan videoda (video-xeber.cjs cerceve; meta.kesilen — kəsilmiş kadr sayı).
   // log: Gemini model zəncirinin xətası (503 və s.) jurnala düşsün — iş 47813034486-da gizli qalmışdı (2026-12-07).
-  const r = await yoxla(a1, { vaxtlar, bizim, kesim: Number(meta.kesilen) > 0, log: s => console.log(`video: yad örtük — ${s}`), ...SON_TEKRAR });
+  // Təcili element, montajdan əvvəlki yoxlama TƏMİZ idi (heç bir örtük/yamaq/kəsik yoxdur: xeber.json ortukTemiz) və kadr kəsilməyib: render
+  // yalnız bizim yazıları əlavə edir — son qapının ikinci Gemini sorğusu (4–5 dəq) keçilir. Hərdən biri yoxdursa tam qapı (aşağıda). Sərt qapı (Decision)
+  // yuxarıda hazır videonun kadrlarında yenə işləyib. Söndürmək: TECILI_ORTUK_TEKRAR=1.
+  let ortukTemiz = false;
+  try { ortukTemiz = JSON.parse(fs.readFileSync(path.join(path.dirname(path.resolve(a2)), "xeber.json"), "utf8")).ortukTemiz === 1; } catch {}
+  if (meta.tecili && ortukTemiz && !(Number(meta.kesilen) > 0) && process.env.TECILI_ORTUK_TEKRAR !== "1") {
+    console.log("video: yad örtük yoxlaması — təcili: montajdan əvvəlki yoxlama təmiz idi (örtük, yamaq və kəsik yoxdur), render yalnız bizim yazıları əlavə edir; son qapının ikinci Gemini sorğusu keçildi");
+    bitir(true); return;
+  }
+  const tezSon = Boolean(meta.tecili);
+  const r = await yoxla(a1, { vaxtlar, bizim, kesim: Number(meta.kesilen) > 0, log: s => console.log(`video: yad örtük — ${s}`), ...(tezSon ? { cehd: 2, ara: 2000 } : SON_TEKRAR) });
   if (r.ok) {
     console.log(`video: yad örtük yoxlaması — keçdi${r.cehd ? ` (sorğu ${r.cehd})` : ""} (${r.say ? `kadrlarda oxunan yazıların hamısı bizimdir: ${r.say.bizim} bizim, ${r.say.sehne} səhnə yazısı; ASS-də ${bizim.length} sətir` : "yad loqo, su nişanı, altyazı yoxdur"})`);
     bitir(true); return;

@@ -94,6 +94,7 @@ on:
       - .github/scripts/youtube.cjs
       - .github/scripts/video-tekrar.cjs
       - .github/scripts/video-dogrula.cjs
+      - .github/scripts/video-faza.cjs
       - .github/video-silinib.json
       - .github/scripts/video-sonra.cjs
       - .github/workflows/sosial-video.yml
@@ -180,6 +181,7 @@ jobs:
             .github/scripts/youtube.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-dogrula.cjs
+            .github/scripts/video-faza.cjs
             .github/video-silinib.json
             .github/scripts/video-sonra.cjs
             .github/scripts/video-ssenari.cjs
@@ -872,7 +874,7 @@ jobs:
       # yaradılır, Meta onu çəkir; «Real kadr» və «Yad örtük» (~30 s) onunla paralel gedir, «Paylaş» yalnız dərc edir. Dərc etmir; qapı rədd
       # etsə konteyner atılır. Söndürmək: Variables TECILI_IG_ON=0. «.calisir» işarəsi fon işi bitənə qədər qalır (Paylaş onu gözləyir).
       - name: Instagram ön konteyner (təcili, fonda)
-        if: steps.sec.outputs.hazir == '1' && steps.sec.outputs.tecili == '1' && steps.montaj.outcome == 'success' && steps.yoxla.outcome == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.TECILI_IG_ON != '0'
+        if: steps.sec.outputs.hazir == '1' && steps.sec.outputs.tecili == '1' && steps.montaj.outcome == 'success' && steps.yoxla.outcome == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && (vars.TECILI_IG_ON || '1') != '0'
         continue-on-error: true
         env:
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
@@ -1031,7 +1033,7 @@ jobs:
           # Nəzarətçinin blokları paylaşmadan dərhal əvvəl təzə oxunur (video-blok.cjs).
           VIDEO_BLOK: '1'
           # Təcili video: «Instagram ön konteyner» addımının faylı (konteyner nömrəsi və mətn); boşdursa adi yol.
-          VIDEO_IG_ON_FAYL: ${{ steps.sec.outputs.tecili == '1' && vars.TECILI_IG_ON != '0' && format('{0}/video-out/ig-on.json', github.workspace) || '' }}
+          VIDEO_IG_ON_FAYL: ${{ steps.sec.outputs.tecili == '1' && (vars.TECILI_IG_ON || '1') != '0' && format('{0}/video-out/ig-on.json', github.workspace) || '' }}
           # Sahibin bot tapşırığı paylaşılanda IG/FB linki sahibə yazılır (sahib-bot.cjs paylasildi). Boşdursa yazılmır.
           SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
