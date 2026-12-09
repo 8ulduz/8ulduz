@@ -41,6 +41,7 @@ const GUCLU = [
   new RegExp(`\\b${SI}[\\s-]*(?:generated|created|made|produced|video|slop|art|footage|clip)\\b`, "iu"),
   new RegExp(`\\b(?:generated|created|made|produced|rendered)\\s+(?:by|with|using|via)\\s+(?:${SI}|${GEN})\\b`, "iu"),
   new RegExp(`${SI}\\s*(?:ile|ilə|tarafından|tərəfindən|ilə|yardımıyla|ilə)\\s*(?:üretil|üretilmiş|oluşturul|yapıl|yaradıl|hazırlan|çəkil)`, "iu"),
+  /(?:süni\s+intellekt(?:lə|in\s+(?:köməyilə|tərəfindən))|yapay\s+zek[aâ](?:yla|\s+ile|\s+tarafından))\s*(?:üret|oluştur|yap|yarad|hazırlan|çək)/iu,
   new RegExp(`(?:video|görüntü|görüntüler|klip)\\w*\\s+(?:tamamen\\s+)?${SI}\\b`, "iu"),
   new RegExp(`(?:${SI}|${GEN})\\s*(?:ile|ilə)\\s*(?:yapıl|üretil|hazırlan|yaradıl)`, "iu"),
   /#(?:aivideo|aigenerated|aiart|aislop|sora2?|veo[23]?|klingai|kling|runwayml|aigc|madewithai|generativeai)\b/iu,
