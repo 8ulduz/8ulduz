@@ -1842,6 +1842,8 @@ function bitir(e, out, onsoz) {
 if (require.main === module) {
   const [src, out] = process.argv.slice(2);
   if (!src || !out) { console.error("İşlədilmə: node .github/scripts/video-xeber.cjs <giriş.json> <çıxış.mp4>"); process.exit(2); }
+  const t0 = Date.now();
   render(JSON.parse(fs.readFileSync(src, "utf8")), out, { keepAss: process.env.VIDEO_ASS === "1" })
+    .finally(() => { try { fs.writeSync(1, `video: faza montaj (render) — ${((Date.now() - t0) / 1000).toFixed(1)} s\n`); } catch {} })
     .catch(e => bitir(e, out, "video: alınmadı"));
 }

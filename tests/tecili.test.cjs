@@ -141,3 +141,23 @@ test("paylas: kilid itirilibsə heç bir şəbəkəyə getmir və «blok» qayta
   assert.deepEqual(res.posted, []);
   assert.ok(cagri.every(u => /contents\/kilid\.json/.test(u) || /dayan/.test(u)), "yalnız kilid oxunub, şəbəkə yükləməsi yoxdur: " + cagri.join(" "));
 });
+
+test("təcili yol saatın həddini («saatın 4 yeri dolub») keçir; tecili çıxışı yaddaşdakı seçimdən yazılır", () => {
+  const sv = fs.readFileSync(".github/scripts/sosial-video.cjs", "utf8");
+  const sec = sv.slice(sv.indexOf("async function sec({"), sv.indexOf("\nasync function", sv.indexOf("async function sec({") + 20));
+  const iT = sec.indexOf("const tx = await teciliSec("), iD = sec.indexOf("dustur(state, now, env)");
+  assert.ok(iT > 0 && iD > 0 && iT < iD, "teciliSec düsturdan (saat həddi) əvvəl çağırılır");
+  const ts = sv.slice(sv.indexOf("async function teciliSec("), sv.indexOf("async function kanalSec("));
+  assert.doesNotMatch(ts, /dustur/, "təcili seçim saat həddinə baxmır");
+  assert.match(sv, /if \(x\.tecili \|\| j\.tecili\) output\("tecili", "1"\);/);
+  assert.doesNotMatch(sv, /\} catch \{\}\n\s*\}\n\s*\/\/ Pəncərə jurnalı/);
+});
+
+test("klip həddi 8,0 s: 8,1 s klip keçir, montaj planı videonu ≥ 8 s edir", () => {
+  const M = require("../.github/scripts/video-menbe.cjs"), VX = require("../.github/scripts/video-xeber.cjs");
+  assert.equal(M.ERKEN_MIN_S, 8);
+  assert.equal(M.erkenRedd("x.mp4", { env: {}, deps: { izTap: () => null, muddet: () => "8.1" } }), "");
+  assert.match(M.erkenRedd("x.mp4", { env: {}, deps: { izTap: () => null, muddet: () => "7.9" } }), /^klip 7\.9 s — videonun ən azı 8 s-i olmalıdır/);
+  const p = VX.prepare(JSON.parse(fs.readFileSync("tests/fixtures/video-xeber.json", "utf8")), { cats: [], footage: true });
+  for (const d of [8.0, 8.1, 8.2]) assert.ok(VX.timeline({ ...p, klip_s: d - 0.25 }, null).duration >= VX.MIN_S, `klip ${d}`);
+});

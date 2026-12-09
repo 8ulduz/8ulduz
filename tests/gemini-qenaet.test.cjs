@@ -156,7 +156,7 @@ test("qənaət: a fingerprinted or short clip is dropped before any text is writ
   assert.match(M.erkenRedd("x.mp4", { env: {}, deps: { izTap: () => null, muddet: () => "7.9" } }), /^klip 7\.9 s — videonun ən azı 8 s-i olmalıdır/);
   assert.equal(M.erkenRedd("x.mp4", { env: {}, deps: { izTap: () => null, muddet: () => "12.4" } }), "");
   assert.equal(M.erkenRedd("x.mp4", { env: {}, deps: { izTap: () => null, muddet: () => { throw new Error("ffprobe yoxdur"); } } }), "", "ölçülə bilmirsə montajdakı qayda qalır");
-  assert.equal(M.ERKEN_MIN_S, require("../.github/scripts/video-xeber.cjs").MIN_S + 0.3, "montajın həddi ilə eyni (sosial-video.cjs KLIP_MIN_S)");
+  assert.equal(M.ERKEN_MIN_S, require("../.github/scripts/video-xeber.cjs").MIN_S, "montajın həddi ilə eyni (sosial-video.cjs KLIP_MIN_S; 2026-12-09: 8,0 s)");
   // Kanal: fayl mətndən əvvəl yüklənir; erkən rədd olunan paylaşıma metnYaz çağırılmır.
   const K = require("../.github/scripts/video-kanal.cjs"), src = fs.readFileSync(path.join(__dirname, "..", ".github/scripts/video-kanal.cjs"), "utf8");
   const h = src.slice(src.indexOf("async function hazirla("));

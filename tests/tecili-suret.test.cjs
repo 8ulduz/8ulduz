@@ -163,5 +163,5 @@ test("ig-on iş axını: fonda başlayır, yalnız təcili canlı main işində;
   assert.match(blk, /setsid nohup/);
   assert.match(wf, /VIDEO_IG_ON_FAYL: \$\{\{ steps\.sec\.outputs\.tecili == '1'/);
   const sv = fs.readFileSync(path.join(__dirname, "..", ".github/scripts/sosial-video.cjs"), "utf8");
-  assert.match(sv, /if \(j\.tecili\) output\("tecili", "1"\)/);
+  assert.match(sv, /if \(x\.tecili || j\.tecili\) output\("tecili", "1"\)/);
 });
