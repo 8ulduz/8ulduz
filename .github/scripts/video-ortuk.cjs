@@ -252,7 +252,7 @@ function birlesdir(gem = [], st = []) {
 // Üz (koordinator, 2026-11-30; iş 46350760548): «BEANYMAN SPORTS» nişanı mənbədə danışanın sağ gözünün üstündə idi (x 0,55–0,85,
 // y 0,16–0,26), bulanıq yamaq üzün yarısını örtdü və video getdi. Örtük əsas obyektin üstündədirsə «təmizləndi» sayılmır: yamaq üzü
 // korlayır, kəsim isə üzü kəsər — klip götürülmür. Hədd: qutunun ≥ UZ_PAY-ı üzün üstündədir.
-const UZ_PAY = 0.2;
+const UZ_PAY = 0.2, UZ_ZOLAQ_HUND = 0.22, UZ_ZOLAQ_SAHE = 0.25;
 const kesisme = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
 // Üzün üstündə: kəsişmə qutunun və ya ÜZÜN sahəsinin UZ_PAY-ı qədərdir (2026-12-01, iş 46637852479 — kadrın 77%-ni tutan «altyazi» qutusu
 // üzü tam örtürdü, amma kəsişmə qutunun öz sahəsinə görə kiçik idi və «üzün üstündə deyil» sayıldı).
@@ -278,7 +278,10 @@ function qerar(qutular, uzler = [], o = {}) {
     // Sahibin elementi (sahib, 2026-12-09: «örtmək rədd etməkdən yaxşıdır»; Ronieutd 2128497642644885828 — «JAFARGULIYEV» yazısı üzün üstündə):
     // rədd yox, qutu bulanıq yamaqla örtülür (üzün bir hissəsi yumşaq bulanıqlaşsa da). o.uzOrt olmasa əvvəlki rədd.
     if (uzUstunde(b, uzler || [])) {
-      if (o.uzOrt && !(b.tip === "altyazi" || b.tip === "zolaq" || b.x1 - b.x0 >= 0.6)) { sil.push({ ...b, uzUstu: true }); continue; }
+      // Geniş «zolaq» (en ≥ 0,6, qruplaşmış OCR qutusu) da örtülür, amma yalnız alçaqdırsa (hündürlük ≤ 0,22) və kiçikdirsə (sahə ≤ 0,25) —
+      // Ronieutd 2128497642644885828: «zolaq «JAFARGULIYEV» üzün üstündədir». Hündür/böyük zolaq üzü tam örtər — rədd qalır.
+      const zolaqOrt = (b.tip === "altyazi" || b.tip === "zolaq" || b.x1 - b.x0 >= 0.6) && b.y1 - b.y0 <= UZ_ZOLAQ_HUND && sahe(b) <= UZ_ZOLAQ_SAHE;
+      if (o.uzOrt && (!(b.tip === "altyazi" || b.tip === "zolaq" || b.x1 - b.x0 >= 0.6) || zolaqOrt)) { sil.push({ ...b, uzUstu: true }); continue; }
       return { redd: `${b.tip}${b.yazi ? ` «${b.yazi.slice(0, 30)}»` : ""} üzün üstündədir — təmizləmə əsas obyekti (üzü) korlayır` };
     }
     const a = sahe(b), cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2, en = b.x1 - b.x0, hund = b.y1 - b.y0;
