@@ -114,7 +114,7 @@ export function view(h, list) {
   // səhifəsi də onu işlədir): liqanın faylı data/futbol/<liqa>.json, isti ikən dəqiqəlik canlı nüsxə. Əvvəlki 12 liqalıq
   // xəritə (2026-11-20, yalnız canli.json-un turnirləri) çıxdı.
   // Fayl gələnə qədər boş yer tutucu: modul faylı gətirib bloku onun yerinə özü qoyur (bütöv səhifə yenidən çəkilmir).
-  const oyun = id => S.oyun || void (S.oyunP ||= import("./oyunlar.js").then(m => { S.oyun = m; m.league(id); }, () => { S.oyunP = null; }));
+  const oyun = id => S.oyun || void (S.oyunP ||= import("./oyunlar.js").then(m => { S.oyun = m; m.setup?.({ sized }); m.league(id); }, () => { S.oyunP = null; }));
   function games(l) {
     const id = teamSlug(l.short || "Premyer Liqa"), O = oyun(id), doc = O?.league(id);
     return doc ? O.block(doc) : `<div data-oy="${esc(id)}"></div>`;

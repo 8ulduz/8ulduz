@@ -1940,6 +1940,8 @@ function clubMatches(a, club) {
   // Mövzu sözləri bir dəfə normallaşır.
   if ((topic.notK ||= (topic.not || []).map(w => (w[0] == " " ? " " : "") + topicKey(w))).some(w => seen.text.includes(w))) return false;
   if (topic.must && !topic.mustSites.includes(a.source) && !(topic.mustK ||= topic.must.map(w => ` ${topicKey(w)}`)).some(w => seen.text.includes(w))) return false;
+  // tp: serverin etiketi (movzu.py). Transferdə qərar onundur (petrol/bank transferi düşmür), komandada əlavə uyğunluqdur.
+  if (a.tp) { if (topic.stems?.[0] == "transfer") return a.tp.includes("transfer"); if (a.tp.includes(teamSlug(club))) return !0; }
   if (topic.quoted && (topic.quotedRx ||= new RegExp(`["«“'‘„]${topic.quoted}["»”'’]`, "iu")).test(seen.raw)) return true;
   // Word starts allow suffixes (Qarabağın).
   if (topicRx(topic).test(seen.text)) return true;
@@ -2464,6 +2466,8 @@ function sectionView(slug) {
       list = clubList(slug, S.club);
     }
   }
+  // Tam lent gəlməyib (first.json): mövzu boş görünsə «tapılmadı» yox, yüklənmə (2026-12-09: «5 gündür transfer xəbəri yoxdur»).
+  if (S.partial && S.club && !list.length) return skeleton();
   if (slug === "prezident") {
     const s = location.hash.match(/[?&]s=([0-9a-f]{16})/)?.[1] || "";
     extra = `<details class="social-details"${s ? " open" : ""}><summary>Rəsmi sosial hesablar ▾</summary>${optional(() => socialBlock(false, s))}</details>`;

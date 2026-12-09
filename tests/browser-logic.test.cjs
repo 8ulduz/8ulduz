@@ -4067,7 +4067,7 @@ test('owner 2026-11-24: the article page plays the TV channel\'s own YouTube vid
 // skorlar olsun. Bu bütün turnirlərdə bu cür olsun»). Real fikstur: 2026-11-25 ÇL axşamı (tests/fixtures/canli_liqa, tests/oyunlar.test.cjs).
 const oyunMod = () => import(require('url').pathToFileURL(path.join(root, 'assets/oyunlar.js')).href);
 const clFix = f => JSON.parse(fs.readFileSync(path.join(root, 'tests/fixtures/canli_liqa', f), 'utf8'));
-test('league page: games and live score sit under the table, before the news; the live copy also updates the table (owner 2026-11-26)', async () => {
+test('league page: games and live score come first (owner 2026-12-09, video; before: under the table, 2026-11-26), then the table, then the news; the live copy also updates the table', async () => {
   const oy = await oyunMod();
   const cl = clFix('cl.json'), patch = clFix('liqa-cl-2140.json');
   const league = { id: 'cl', name: 'Çempionlar Liqası', short: 'ÇL', sport: 'football', source: cl.source, ready: [{ key: '2026', label: '2026/27' }, { key: '2025', label: '2025/26' }], teams: Object.keys(cl.teams) };
@@ -4077,8 +4077,8 @@ test('league page: games and live score sit under the table, before the news; th
   vm.runInContext('S.oyun = oy', ctx);
   const html = await teamHtml(ctx, { liga: 'cl' });
   const table = html.indexOf('class="tm-table"'), games = html.indexOf('data-oy="cl"'), news = html.indexOf(': xəbərlər</h2>');
-  assert.ok(table > 0 && games > table && news > games, 'cədvəl → oyunlar → xəbərlər');
-  assert.ok(html.includes('● 7 canlı') && html.includes('>PSG</a><b>2 : 1</b>'), 'gedən oyunların canlı hesabı');
+  assert.ok(games > 0 && table > games && news > table, 'oyunlar → cədvəl → xəbərlər');
+  assert.ok(html.includes('● 7 canlı') && html.includes('<span class="oc-n">PSG</span><b>2</b>'), 'gedən oyunların canlı hesabı');
   assert.ok(html.includes('<td class="pts">99</td>'), 'cədvəl canlı nüsxədən (main-in 10 dəqiqəlik yazılışını gözləmir)');
   assert.deepEqual(used[0], ['cl', 'function'], 'səhifənin yenidən çəkilməsi oyunlar.js-ə ötürülür');
   const past = await teamHtml(ctx, { liga: 'cl', season: '2025' });
@@ -4108,4 +4108,22 @@ test('football block: the selected league shows its games under the table — ev
   html = ctx.api.footballBlock([]);
   assert.equal(asked.at(-1), 'premyer-liqa', 'Azərbaycan liqası da');
   assert.ok(html.indexOf('data-oy="premyer-liqa"') > html.indexOf('class="fb-pane"'));
+});
+
+test('owner 2026-12-09: topic tags (tp) from the server decide transfer; a partial feed shows loading, not «no news in 5 days»',()=>{
+  const ctx=app(),{S,sectionView,clubMatches}=ctx.api;
+  // Server baxıb: transfer deyil (petrol transferi) — sözə baxmadan düşmür; köhnə etiketsiz sətirdə söz qaydası qalır
+  assert.equal(clubMatches({title:'Hürmüz Boğazı\'nda petrol transferi',tp:[]},'Transfer xəbərləri'),false);
+  assert.equal(clubMatches({title:'Hürmüz Boğazı\'nda petrol transferi'},'Transfer xəbərləri'),true);
+  // Server tapıb: başlıqda «transfer» sözü olmasa da (Barselonaya keçir — etiket «transfer»)
+  assert.equal(clubMatches({title:'Holann Barselonaya keçmək istəyir',tp:['transfer','barcelona']},'Transfer xəbərləri'),true);
+  assert.equal(clubMatches({title:'Holann Barselonaya keçmək istəyir',tp:['transfer','barcelona']},'Futbol transferləri'),true);
+  // Komanda etiketi əlavə uyğunluqdur: ad hansı dildə yazılsa da
+  assert.equal(clubMatches({title:'«Фенер» победил',tp:['fenerbahce']},'Fenerbahçe'),true);
+  // İlk ekran faylı (S.partial): mövzuya uyğun sətir yoxdursa skelet, «tapılmadı» yox
+  S.lang='az';S.club='Transfer xəbərləri';S.partial=true;
+  S.data={articles:[{id:'1',title:'Tennis: yarımfinal',category:'idman',lang:'az',source:'S',sourceUrl:'https://example.com/1',publishedAt:new Date().toISOString(),tp:[]}]};
+  assert.ok(!sectionView('idman').includes('son 5 gündə xəbər tapılmadı'));
+  S.partial=false;
+  assert.ok(sectionView('idman').includes('son 5 gündə xəbər tapılmadı'));
 });

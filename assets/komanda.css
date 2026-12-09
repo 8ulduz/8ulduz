@@ -31,15 +31,15 @@
 /* oyun kartları */
 .tm-games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .tm-games.list{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.tm-game{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);min-width:0}
+.tm-game{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);min-width:0}
 .tm-game:hover{border-color:hsl(43 96% 56%/.5)}
-.tm-comp{font-size:0.7857rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tm-side{display:flex;align-items:center;gap:8px;min-width:0;font-size:0.9286rem}
+.tm-comp{font-size:0.9rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm-side{display:flex;align-items:center;gap:10px;min-width:0;font-size:1.2rem}
 .tm-side img,.tm-side .tm-nologo{flex:none;object-fit:contain}
 .tm-side .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tm-side.me .nm{font-weight:800}
-.tm-side b{font-weight:800}
-.tm-when{display:flex;align-items:center;gap:8px;margin-top:2px;font-size:0.8214rem;color:var(--muted)}
+.tm-side b{font-weight:800;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.tm-when{display:flex;align-items:center;gap:8px;margin-top:2px;font-size:0.95rem;color:var(--muted)}
 .tm-when em{font-style:normal}
 .tm-when .tm-r{margin-left:auto}
 @media(max-width:760px){

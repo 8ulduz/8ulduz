@@ -52,13 +52,14 @@ test("oyunlar: 21:40 — gedən 7 oyun «Canlı»da hesabla, bu günün bitən o
   // Bakı UTC+4-dür: 20:00 UTC oyunları Bakıda 26 noyabr 00:00-dadır, 21:40 UTC isə 01:40 — «bu gün» 26 noyabrdır.
   const live = html.slice(html.indexOf("<h3>Canlı</h3>"), html.indexOf("<h3>Növbəti"));
   assert.ok(!html.includes("<h3>Bu gün"), "bu günün (26 noyabr) 7 oyununun hamısı gedir — «Canlı»dadır");
-  assert.equal(live.split('<li class="on">').length - 1, 7);
-  assert.ok(live.includes(">PSG</a><b>2 : 1</b><a"), "PSG — Roma 2:1 (gedir)");
+  assert.equal(live.split('<a class="oc on"').length - 1, 7);
+  assert.ok(live.includes('<span class="oc-n">PSG</span><b>2</b>') && live.includes('<span class="oc-n">Roma</span><b>1</b>'), "PSG — Roma 2:1 (gedir)");
   assert.ok(html.includes("<h3>Növbəti oyunlar</h3>") && html.includes("9 dek"), "növbəti tur (9–10 dekabr) liqanın faylından");
   const past = html.slice(html.indexOf("<h3>Son nəticələr</h3>"));
-  assert.ok(past.includes("<small>25 noy</small>") && past.includes(">Sabah</a><b>1 : 4</b><a"), "dünən (Bakı vaxtı 21:45): Sabah — Barselona 1:4");
-  assert.ok(past.includes("<small>24 noy</small>"), "son iki oyun günü");
-  assert.ok(html.includes('href="#/komanda/cl/sabah"'), "komanda adı onun səhifəsinə aparır");
+  assert.ok(past.includes("<small>Dünən</small>") && past.includes('<span class="oc-n">Sabah</span><b>1</b>'), "dünən (Bakı vaxtı 21:45): Sabah — Barselona 1:4");
+  assert.ok(past.split('<a class="oc').length - 1 <= 6, "baxışda ən çox 6 nəticə; qalanı «Bütün oyunlar» pəncərəsində (video kimi)");
+  assert.ok(html.includes('href="#/komanda/cl/oyun/'), "kart oyunun səhifəsinə aparır (sahib 2026-12-09, video)");
+  assert.ok(html.includes('data-oy-all="cl"'), "«Bütün oyunlar» düyməsi");
   assert.ok(html.includes("Canlı hesab: TheSportsDB, football-data.org · yoxlanıb 01:40"), "mənbə və yoxlama vaxtı (Bakı)");
 });
 
@@ -68,9 +69,9 @@ test("oyunlar: 22:12 — oyunlar bitəndə «Canlı» yoxdur, hesab «Bitdi» il
   const html = block(doc, { now: T("2026-11-25T22:12:00Z") });
   assert.ok(!html.includes("<h3>Canlı</h3>") && !html.includes("canlı</span>"));
   const today = html.slice(html.indexOf("<h3>Bu gün, 26 noyabr</h3>"), html.indexOf("<h3>Növbəti"));
-  assert.equal(today.split("<li>").length - 1, 7, "Bakı günü 26 noyabrın 7 oyunu (00:00)");
-  assert.equal(today.split("Bitdi").length - 1, 7);
-  assert.ok(today.includes(">Sporting</a><b>2 : 2</b><a"), "Sportinq — MU: TheSportsDB 2:2 (football-data.org 2:3 deyirdi)");
+  assert.equal(today.split('<a class="oc').length - 1, 7, "Bakı günü 26 noyabrın 7 oyunu (00:00)");
+  assert.equal(today.split("<b>Bitdi</b>").length - 1, 7);
+  assert.ok(today.includes('<span class="oc-n">Sporting</span><b>2</b>'), "Sportinq — MU: TheSportsDB 2:2 (football-data.org 2:3 deyirdi)");
 });
 
 test("oyunlar: qayda bütün turnirlərdə eynidir — saytdakı hər liqanın faylı eyni blokla çəkilir", async () => {
@@ -235,4 +236,39 @@ test("oyunlar audit 2026-11-29: a game picked inside the «all games» sheet lea
   const km = read("assets/komanda.js");
   assert.ok(km.includes('if (e.target.closest?.("[data-tm-sheet]")) { const O = oyun(); O ? O.sheet(S.teamSheet, esc) : S.oyunP?.then(() => S.oyun?.sheet(S.teamSheet, esc)); }'), "komanda.js pəncərəni oyunlar.js-dən açır (modul hələ gəlməyibsə gələndə)");
   assert.ok(!km.includes("function openSheet"), "köhnə nüsxə qalmayıb");
+});
+
+// Sahib 2026-12-09 (video): «videodakı kimi et bizdəki sistemi bütün liqa və çempionat və oyunlarda. şrift ölçüsü də iri olsun oyunlarda».
+test("oyunlar 2026-12-09: oyunun səhifəsi — böyük hesab, canlı dəqiqə, stadion, forma, cədvəl, qarşılıqlı və turun digər oyunları", async () => {
+  const { merge, match, findGame, gid, card, setup } = await mod();
+  setup({ ordinal: n => `${n}-ci` });
+  const doc = merge(fix("cl.json"), fix("liqa-cl-2140.json")), now = T("2026-11-25T21:40:00Z");
+  const g = doc.games.find(x => x.live?.s === "live" && x.home === "paris-saint-germain");
+  const id = gid(g);
+  assert.match(id, /^paris-saint-germain~[a-z0-9-]+~\d{8}$/);
+  assert.equal(findGame(doc, id), g);
+  const html = match(doc, id, { now });
+  assert.ok(html.includes('<b class="om-sc">2 : 1</b>'), "böyük hesab");
+  assert.ok(html.includes('<span class="om-st on">● '), "canlı dəqiqə qırmızı nişanda");
+  assert.ok(html.includes("(Bakı vaxtı)") && html.includes("<dt>Mərhələ</dt><dd>5-ci tur</dd>"));
+  assert.ok(html.includes('href="#/komanda/cl/paris-saint-germain"'), "komandanın adı onun səhifəsinə aparır");
+  assert.ok(html.includes("<h2>Son 5 oyun</h2>") && html.includes("<h2>Cədvəldə</h2>") && html.includes("<h2>Turun digər oyunları</h2>"));
+  assert.equal(match(doc, "yox~yox~20260101", { now }), "", "tapılmayan oyun");
+  const { page } = await mod();
+  assert.ok(page(doc, "yox~yox~20260101").includes("Oyun tapılmadı"));
+  // Kart: iki sətir (ad + hesab), sağda vəziyyət; bitən oyunda qalib qalın
+  const done = doc.games.find(x => x.played && x.hs > x.as);
+  const c = card(doc, done, now);
+  assert.ok(c.startsWith('<a class="oc fin" href="#/komanda/cl/oyun/') && c.includes('<span class="oc-t w">') && c.includes("<b>Bitdi</b>"));
+  assert.ok(!/<script|javascript:/i.test(html + c));
+});
+
+test("oyunlar 2026-12-09: şrift iri — kartda ad 18px, hesab 21px, oyun səhifəsində hesab 48px", () => {
+  const src = read("assets/oyunlar.js");
+  assert.match(src, /\.oc-t\{[^}]*font-size:18px/);
+  assert.match(src, /\.oc-t b\{font-size:21px/);
+  assert.match(src, /\.om-sc\{font-size:48px/);
+  const km = read("assets/komanda.js");
+  assert.ok(km.includes('if (slug === "oyun" && !seasonKey) return O ? O.page('), "komanda.js oyun səhifəsini oyunlar.js-ə verir");
+  assert.ok(km.includes('<a class="tm-game" href="#/komanda/${doc.id}/oyun/${g.home}~${g.away}~'), "komanda səhifəsinin kartı da oyunun səhifəsinə aparır");
 });
