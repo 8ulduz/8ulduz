@@ -248,7 +248,7 @@ async function yoxla(x, { dir, env = process.env, fetch: f = globalThis.fetch, l
   if (jpg.length < 4) {
     return decide({ yox: "kadrlar alınmadı" }, null);
   }
-  const sor = deps.sor || (async (prompt, kadr) => require("./video-menbe.cjs").kadrSor(prompt, kadr, { env: env.VIDEO_AI_MODEL ? { ...env, GEMINI_MODEL: env.VIDEO_AI_MODEL } : env, fetch: f, log, qadaga: false }));
+  const sor = deps.sor || (async (prompt, kadr) => require("./video-menbe.cjs").kadrSor(prompt, kadr, { env: { ...env, GEMINI_TEZ: env.VIDEO_AI_TEZ === "0" ? env.GEMINI_TEZ : "1", ...(env.VIDEO_AI_MODEL ? { GEMINI_MODEL: env.VIDEO_AI_MODEL } : {}) }, fetch: f, log, qadaga: false }));
   const parts = k.yay.length + k.her.length;
   const prompt = promptOf(x, { yay: k.yay.length, her: k.her.length, ipucu: zeif.join("; ") });
   // Kadr nömrələri: kadrSor «Kadr N:» yazır (yayılmış, sonra hərəkət) — sorğuda hərəkət kadrlarının nömrələri göstərilir.
