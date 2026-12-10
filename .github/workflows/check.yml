@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '22'
+      - name: Şəkil zavodu testləri üçün Pillow (update.yml ilə eyni versiya)
+        run: pip install --no-cache-dir pillow==11.3.0
       - name: Python testləri (uğursuzluqlar annotasiya kimi, girişsiz görünür)
         run: |
           set -o pipefail
