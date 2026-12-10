@@ -425,18 +425,18 @@ test("hesab: archive and pacing — 25 media per request, one page deeper when t
   assert.equal(x2.esli.hesab, "bbb.tech", "rədd alan hesabdan sonra növbə o biri hesabdadır");
   assert.deepEqual(hasked, ["aaa.auto", "bbb.tech"], "ikinci çağırışda Business Discovery soruşulmur");
   assert.ok(hl.some(s => /namizədlər bu dövrənin yaddaşından — 3/.test(s)), hl.join(" | "));
-  // Graph API büdcəsi: istifadə 60%-ə çatanda bu dövrədə daha oxunmur, 20 dəqiqə hesablar oxunmur; sonra yenidən.
+  // Graph API büdcəsi: istifadə 75%-ə çatanda bu dövrədə daha oxunmur, 20 dəqiqə hesablar oxunmur; sonra yenidən.
   assert.equal(H.yukOf('{"call_count":17,"total_cputime":0,"total_time":66}'), 66);
   assert.equal(H.yukOf(""), 0);
   const iki = [{ hesab: "aaa.auto" }, { hesab: "bbb.tech" }], s2 = SV.readState("/yoxdur", NOW), asked = [], logs = [];
-  const yuklu = { igHesab: async () => "17841", igMedia: async h => { asked.push(h); return { media: [reel(`${h}-1`)], after: "", yuk: 70 }; } };
+  const yuklu = { igHesab: async () => "17841", igMedia: async h => { asked.push(h); return { media: [reel(`${h}-1`)], after: "", yuk: 80 }; } };
   const arg = st2 => ({ list: iki, state: st2, now: NOW, o, env: { FB_PAGE_TOKEN: "t" }, fetch: async () => ({ ok: false }), policy: xarici, log: s => logs.push(s), deps: yuklu });
   assert.equal((await H.namizedler(arg(s2))).length, 1);
-  assert.deepEqual([asked, s2.hu], [["aaa.auto"], { t: sec, p: 70 }]);
-  assert.ok(logs.some(s => /Graph API istifadəsi 70% — bu dövrədə daha oxunmur/.test(s)));
+  assert.deepEqual([asked, s2.hu], [["aaa.auto"], { t: sec, p: 80 }]);
+  assert.ok(logs.some(s => /Graph API istifadəsi 80% — bu dövrədə daha oxunmur/.test(s)));
   assert.equal((await H.namizedler({ ...arg(s2), now: NOW + 10 * 60e3 })).length, 0);
   assert.equal(asked.length, 1, "20 dəqiqə Instagram hesabları oxunmur");
-  assert.ok(logs.some(s => /Graph API istifadəsi 70% \(hədd 60%\) — Instagram hesabları 20 dəqiqə oxunmur, paylaşım qorunur/.test(s)));
+  assert.ok(logs.some(s => /Graph API istifadəsi 80% \(hədd 75%\) — Instagram hesabları 20 dəqiqə oxunmur, paylaşım qorunur/.test(s)));
   await H.namizedler({ ...arg(s2), now: NOW + 21 * 60e3 });
   assert.equal(asked.length, 2);
   // Sorğunun özü: 25 media, kursor yalnız düz formatda; istifadə başlıqdan; açar xəta mətnində görünmür.

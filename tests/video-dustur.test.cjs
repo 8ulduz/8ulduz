@@ -275,3 +275,48 @@ test("düstur: any 60 minutes hold at most 4 — 3 at the end of an hour and 3 a
   // Nəzarətçinin həddi dəyişmir: 60 dəqiqədə 5-dən çox — təhlükəsizlik toru.
   assert.match(read(".github/scripts/paylasim-nezaret.cjs"), /saatda: 5,/);
 });
+
+// Saatın zəmanəti (sahib, 2026-12-10: «saatda 3-4 video … Qayda odur ki, bunlar hesablara getməlidir. Necəsini sən tap»).
+test("zəmanət: an hour behind (< 3 in the last 60 minutes) widens the search — Azerbaijan 180 min, world/X 720 min, X 40 a day every 20 min, hesab every 45 min; at 3 the normal limits come back; the gates do not change", async () => {
+  const Z = SV.zemanet(saat(["kanal"]), NOW, {});
+  assert.equal(Z.b.cem, 1);
+  assert.deepEqual(["AZ_YAS_DEQ", "DX_YAS_DEQ", "X_GUNDE", "X_ARA_MIN", "DUNYA_GUNDE", "DUNYA_ARA_MIN", "HESAB_GUNDE", "HESAB_ARA_MIN"].map(k => Z.env[k]),
+    ["180", "720", "40", "20", "30", "20", "16", "45"]);
+  assert.match(Z.izah, /saatın zəmanəti — son 60 dəqiqədə Instagram-a 1 video \(hədəf ən az 3\)/);
+  assert.equal(SV.zemanet(saat(["kanal", "x", "xeber"]), NOW, {}), null, "3 video — adi həddlər");
+  for (const env of [{ ZEMANET: "0" }, { VIDEO_DUSTUR: "0" }, { VIDEO_TEZE: "0" }, { VIDEO_SAAT_MIN: "0" }]) assert.equal(SV.zemanet(saat([]), NOW, env), null, JSON.stringify(env));
+  // Variables-dakı daha geniş dəyər daraldılmır; təzəlikdə 0 (hədd yoxdur) həddə çevrilmir; hədəf saatın 4-dən çox ola bilməz.
+  const g = SV.zemanet(saat([]), NOW, { AZ_YAS_DEQ: "300", DX_YAS_DEQ: "0", X_GUNDE: "60", X_ARA_MIN: "5", HESAB_ARA_MIN: "30" }).env;
+  assert.deepEqual([g.AZ_YAS_DEQ, g.DX_YAS_DEQ, g.X_GUNDE, g.X_ARA_MIN, g.HESAB_ARA_MIN], ["300", "0", "60", "5", "30"]);
+  assert.equal(SV.zemanet(saat(["kanal", "x", "xeber"]), NOW, { VIDEO_SAAT_MIN: "9" }).min, 4);
+  // Modullar genişlənmiş env-i oxuyur: X-in 24 saatlıq həddi 12-də dayanmır, kanalın təzəliyi 180 dəqiqədir.
+  const VD = require("../.github/scripts/video-dunya.cjs"), VK = require("../.github/scripts/video-kanal.cjs");
+  const xv = Object.fromEntries(Array.from({ length: 13 }, (_, i) => [`x${i}`, NOW / 1000 - 3 * 3600 - i * 60]));
+  assert.match(VD.xDue({ xv }, NOW, VD.xOptions({})), /24 saatda 13 X videosu \(hədd 12\)/);
+  assert.equal(VD.xDue({ xv }, NOW, VD.xOptions(Z.env)), "");
+  assert.equal(VK.options(Z.env).instagram.azDeq, 180);
+  assert.equal(VK.options({}).instagram.azDeq, 30);
+  assert.equal(H.due({ hv: { a: NOW / 1000 - 50 * 60 } }, NOW, H.options(Z.env)), "", "hesab videosu 45 dəqiqədən sonra");
+  assert.match(H.due({ hv: { a: NOW / 1000 - 50 * 60 } }, NOW, H.options({})), /ara 180 dəq/);
+
+  // Seçim: geridə qalan saatda namizəd yolları genişlənmiş env alır, saat 3 olanda adi env.
+  const dir = tmp(), old = process.env.GITHUB_OUTPUT;
+  process.env.GITHUB_OUTPUT = path.join(dir, "out.txt");
+  try {
+    const envs = {}, logs = [];
+    const args = novler => {
+      const st = SV.readState("/yoxdur", NOW); Object.assign(st.pn, saat(novler).pn);
+      const stub = ad => async a => { envs[ad] = a.env; return null; };
+      return { articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0", SAHIB_NOVBE: "0" }, now: NOW, state: st, fetch: async () => ({ ok: false }), cats: [], dir, log: s => logs.push(s),
+        kanal: stub("kanal"), xvideo: stub("x"), dunya: stub("dunya"), hesab: stub("hesab") };
+    };
+    await SV.sec(args(["kanal"]));
+    assert.deepEqual([envs.kanal.AZ_YAS_DEQ, envs.x.X_GUNDE, envs.hesab.HESAB_ARA_MIN], ["180", "40", "45"]);
+    assert.ok(logs.some(s => /^video: saatın zəmanəti — son 60 dəqiqədə Instagram-a 1 video/.test(s)), logs.join(" | "));
+    for (const k of Object.keys(envs)) delete envs[k];
+    logs.length = 0;
+    await SV.sec(args(["kanal", "x", "xeber"]));
+    assert.equal(envs.kanal.AZ_YAS_DEQ, undefined, "saatda 3 video — adi həddlər");
+    assert.ok(!logs.some(s => /saatın zəmanəti/.test(s)));
+  } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
+});

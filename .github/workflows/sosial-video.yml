@@ -597,6 +597,14 @@ jobs:
           VIDEO_DINLE_QOVLUQ: /home/runner/.cache/dil-asr
           YAZI_IKINCI: ${{ vars.YAZI_IKINCI }}
           VIDEO_SAAT_HEDEF: ${{ vars.VIDEO_SAAT_HEDEF }}
+          # Saatın zəmanəti (sahib, 2026-12-10; sosial-video.cjs zemanet): son 60 dəqiqədə VIDEO_SAAT_MIN (3)-dən az video gedibsə axtarış
+          # genişlənir (ZEMANET_AZ_DEQ 180, ZEMANET_DX_DEQ 720, ZEMANET_X_GUNDE 40). ZEMANET=0 söndürür. Kino film arası KINO_FILM_GUN (3).
+          VIDEO_SAAT_MIN: ${{ vars.VIDEO_SAAT_MIN }}
+          ZEMANET: ${{ vars.ZEMANET }}
+          ZEMANET_AZ_DEQ: ${{ vars.ZEMANET_AZ_DEQ }}
+          ZEMANET_DX_DEQ: ${{ vars.ZEMANET_DX_DEQ }}
+          ZEMANET_X_GUNDE: ${{ vars.ZEMANET_X_GUNDE }}
+          KINO_FILM_GUN: ${{ vars.KINO_FILM_GUN }}
           # SAAT_SURUSEN=0: cəm saat sərhədindən (əvvəlki say); boş — sürüşən 60 dəqiqə (2026-12-06, «A»).
           SAAT_SURUSEN: ${{ vars.SAAT_SURUSEN }}
           # Yad örtük (video-ortuk.cjs): seçilən klipdə loqo/su nişanı/altyazı axtarılır; təmizlənməyən klip götürülmür. Söndürmək: VIDEO_ORTUK=0.
