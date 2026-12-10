@@ -1062,6 +1062,44 @@ test("X text: a sentence count outside 3–5 asks Gemini once for exactly N sent
   assert.match(r.m.yox, /ikinci cavabda birinci cümlə \(izah\) dəyişib/);
 });
 
+// Mətn bir az qısadır (sahib, 2026-12-10 — Arda Güler, @lvntozrn: «uzunluq 161 (180–750)» iki cəhdi yandırdı): eyni yol — Gemini-dən bir dəfə
+// bir cümlə artıq; qapı yumşalmır, ikinci cavab da qısadırsa rədd.
+test("X text: a text just under 180 characters asks Gemini once for one more sentence with the same facts — a long enough answer passes, a short one is refused", async () => {
+  const D = require("../.github/scripts/video-dil.cjs").dil();
+  const IZAH = "Arda Gülərin qolu ilin qoluna namizəd olan on qol siyahısına daxil edilib";
+  const UC = ["Siyahıda on müxtəlif qol var.", "Qollar videoda göstərilir."];
+  const DORD = ["Siyahıda müxtəlif liqalarda vurulmuş on qol yer alıb.", "Arda Gülərin qolu da bu qolların arasında göstərilir.", "Videoda qolların hər biri ardıcıl təqdim olunur."];
+  const run = async ikinci => {
+    const cavab = [JSON.stringify({ elave: UC.join(" "), basliq: "" }), ikinci], sorgu = [], logs = [];
+    const f = async (url, o) => {
+      if (/models\?pageSize/.test(url)) return { ok: true, json: async () => ({ models: [{ name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }) };
+      const pr = JSON.parse(o.body).contents[0].parts.map(p => p.text || "").join(" ");
+      if (/Əvvəlki variant qəbul olunmadı/.test(pr)) return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: "{}" }] } }] }) };
+      sorgu.push(pr);
+      return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: cavab.shift() ?? "{}" }] } }] }) };
+    };
+    const c = { id: VD.xId("2129477512694473003"), c: IZAH, x: { id: "2129477512694473003", a: "lvntozrn", n: "Levent" } };
+    const m = await VD.xMetn(c, { env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: f, policy: () => false, log: s => logs.push(s), D,
+      esli: "2026 YILIN GOLÜ'ne aday 10 gol belirlendi. Listede Arda Güler'in harika golü de var. Videoda on gol sırayla gösteriliyor." });
+    return { m, sorgu, logs };
+  };
+  let r = await run(JSON.stringify({ text: `${IZAH}. ${DORD.join(" ")}` }));
+  assert.ok(r.m.text, JSON.stringify(r.m) + " | " + r.logs.join(" | "));
+  assert.equal(r.sorgu.length, 2, r.logs.join(" | "));
+  assert.match(r.sorgu[1], /DƏQİQ 4 cümlə/);
+  assert.ok(r.logs.some(s => /^X videosu: mətn qısadır \(uzunluq \d+ \(180–750\)\) — birinci cavab: «/.test(s)), r.logs.join(" | "));
+  r = await run(JSON.stringify({ text: `${IZAH}. ${UC.join(" ")} Bu maraqlıdır.` }));
+  assert.match(r.m.yox, /^əlavə mətn yoxlamadan keçmədi: uzunluq \d+ \(180–750\) \(ikinci cavabda\)$/);
+  assert.equal(r.sorgu.length, 2);
+});
+
+test("sahibin növbəsi: Gemini's broken frame-check answer («kadrlar yoxlanmadı (cavab JSON deyil)») is a temporary error, not one of the 3 attempts", () => {
+  const s = "X videosu: kadrlar yoxlanmadı (cavab JSON deyil) — yoxlanmamış video getmir, namizəd 45 dəq sonra yenidən — @lvntozrn";
+  assert.ok(VD.SAHIB_GEC.test(VD.sebebOzu(s)));
+  assert.ok(!VD.SAHIB_GEC.test(VD.sebebOzu("X videosu: ötürülür (qan və ya meyit sözü) — @a: x")));
+  assert.match(fs.readFileSync(path.join(__dirname, "../.github/scripts/sosial-video.cjs"), "utf8"), /const SAHIB_SEBEB = \/X videosu: \([^)]*kadrlar yoxlanmadı\)/, "səbəb sətri tutulur (ümumi «bu dövrədə…» əvəzinə)");
+});
+
 // Başlıq, kadr və diktor uyğunluğu (sahib, 2026-12-07 — metro/eskalator, iş 47833963728; tests/basliq-kadr-uygun.test.cjs): xəbər və dünya
 // yollarında kadr yoxlaması başlığı, qısa başlığı, diktoru və saytın qaydasını görür; kadra uyğun başlıq x-ə (xeber.json) yazılır, köhnə
 // qısa başlıq atılır. Yeni sorğu yoxdur (kadr stub-u bir dəfə çağırılır).
