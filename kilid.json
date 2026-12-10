@@ -2,41 +2,27 @@
  "v": 1,
  "items": [
   {
-   "id": "ae634e98d794bc6d",
-   "run": "48508636286",
-   "t": 1796894026,
-   "title": "Ermənistanda parlamentin iclasında işıqlar sönüb",
-   "ad": [
-    "hrazd",
-    "irəva",
-    "elekt",
-    "stans",
-    "şəbək"
-   ],
-   "b": [],
-   "i": [
-    "açıldı"
-   ],
-   "z": [
-    [
-     "irəva",
-     "elekt",
-     "stans"
-    ],
-    [
-     "elekt",
-     "şəbək"
-    ]
-   ],
-   "y": []
-  },
-  {
    "id": "aaf28bb26b20eb5b",
    "run": "48517483363",
    "t": 1796896622,
    "title": "Sürücünün əhəmiyyətli olduğunu bildirən videodur",
    "ad": [],
    "b": [],
+   "i": [],
+   "z": [],
+   "y": []
+  },
+  {
+   "id": "104a26b1bac41204",
+   "run": "48519505483",
+   "t": 1796897832,
+   "title": "Böyük Britaniyada kənd şurasının üzvü texnikanı sakinin üzərinə sürüb",
+   "ad": [
+    "brita"
+   ],
+   "b": [
+    "brita"
+   ],
    "i": [],
    "z": [],
    "y": []
