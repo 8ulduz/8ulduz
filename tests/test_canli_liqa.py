@@ -136,7 +136,7 @@ class FlowTest(unittest.TestCase):
             (self.team / f"{name}.json").write_text((FIX / f"{name}.json").read_text(encoding="utf-8"), encoding="utf-8")
         self.leagues = [{"id": "cl"}, {"id": "cempionsip"}, {"id": "avroliqa"}, {"id": "../x"}]
         self.patches = [patch.object(updater, "TEAM_DIR", self.team), patch.object(updater, "LIVE_LEAGUE_DIR", self.canli),
-                        patch.object(updater, "LIVE_FILE", root / "data" / "canli.json")]
+                        patch.object(updater, "LIVE_FILE", root / "data" / "canli.json"), patch.object(updater, "EV_ASK_FILE", root / "sorgu.json")]
         for p in self.patches:
             p.start()
 
@@ -148,6 +148,8 @@ class FlowTest(unittest.TestCase):
     def answer(self, asked):
         def fetch(url, timeout=None, headers=None, data=None):
             asked.append(url)
+            if "bbci.co.uk" in url:
+                return b"{}"   # BBC sətirləri ayrıca testdədir (test_bbc_*): burada TheSportsDB axını yoxlanır
             return (FIX / ("livescore-basketball.json" if "Basketball" in url else "livescore-soccer.json")).read_bytes()
         return fetch
 
@@ -155,7 +157,8 @@ class FlowTest(unittest.TestCase):
         asked, stamps = [], {}
         with patch.object(updater, "fetch", self.answer(asked)), contextlib.redirect_stdout(io.StringIO()):
             rows, pending = updater.live_league_rows(self.leagues, stamps, at(22, 12), sleep=lambda s: None)
-            self.assertEqual(sorted(u.split("s=")[1] for u in asked), ["Basketball", "Soccer"])
+            self.assertEqual(sorted(u.split("s=")[1] for u in asked if "thesportsdb" in u), ["Basketball", "Soccer"])
+            self.assertEqual(sum("bbci.co.uk" in u for u in asked), 1, "BBC: bir sorğu (futbol liqası istidir)")
             self.assertTrue(any(r["h"] == "Lille" for r in rows), "data/canli.json sətirləri də")
             self.assertEqual(pending, {"cl": {"5"}, "cempionsip": {"17"}, "avroliqa": {"14"}}, "mənbəsi hələ bitirməyən turlar")
             asked.clear()
@@ -169,7 +172,8 @@ class FlowTest(unittest.TestCase):
             raise urllib.error.HTTPError(url, 429, "Too Many Requests", {}, None)
         with patch.object(updater, "fetch", busy), contextlib.redirect_stdout(io.StringIO()):
             rows, _ = updater.live_league_rows(self.leagues, stamps, at(22, 12), sleep=lambda s: None)
-        self.assertEqual(len(asked), 1, "ikinci idman növü soruşulmur")
+        self.assertEqual(sum("thesportsdb" in u for u in asked), 1, "ikinci idman növü soruşulmur")
+        self.assertIn("bbc_until", stamps, "BBC 429 verəndə 10 dəqiqə soruşulmur")
         self.assertEqual(stamps["until"], "2026-11-25T22:27:00+00:00", "tur sorğuları da (tsdb_refresh) 15 dəqiqə gözləyir")
         self.assertTrue(rows, "data/canli.json sətirləri qalır")
 
@@ -195,7 +199,7 @@ class FlowTest(unittest.TestCase):
             self.assertEqual(asked, [], "isti liqa yoxdursa şəbəkə sorğusu yoxdur")
             self.assertEqual(updater.update_live_fast(at(22, 12), sleep=lambda s: None), 3)
             self.assertEqual(asked[0], "canli.json")
-            self.assertEqual(sorted(u.split("s=")[1] for u in asked[1:]), ["Basketball", "Soccer"])
+            self.assertEqual(sorted(u.split("s=")[1] for u in asked[1:] if "thesportsdb" in u), ["Basketball", "Soccer"])
             self.assertEqual(json.loads((self.canli / "cl.json").read_text(encoding="utf-8"))["at"], "2026-11-25T22:12:00+00:00")
             # yavaş dövrənin köhnə sətirləri (dövrənin əvvəlində toplanıb) canlı dövrənin təzə nüsxəsinin üstünə yazılmır
             updater.write_live_leagues(self.leagues, [], at(22, 11))
@@ -228,6 +232,107 @@ class FlowTest(unittest.TestCase):
         self.assertNotIn("run_py", loop, "köhnə kod ehtiyatı --canli bilmir, tam yeniləməyə keçərdi")
         self.assertIn("canli_loop &\nCANLI_PID=$!", sh)
         self.assertIn('[ -n "$CANLI_PID" ] && kill "$CANLI_PID"', sh)
+
+    def test_bbc_gives_minute_scorers_penalties_and_red_cards_and_events_are_kept(self):
+        """Sahib 2026-12-10: «qolu kim vurub, kartı kim alıb neçənci dəqiqələrdə hamısı görünməlidir»; real BBC cavabı (2026-12-09 21:48 UTC)."""
+        rows = updater.bbc_live_rows(json.loads((FIX / "bbc-2148.json").read_text(encoding="utf-8")))
+        ars = next(r for r in rows if r["h"] == "Arsenal")
+        self.assertEqual((ars["s"], ars["min"], ars["hs"], ars["as"]), ("live", 87, 2, 4))
+        self.assertIn(["45+3", "g", 1, "J. Bellingham"], ars["ev"])
+        dor = next(r for r in rows if r["h"] == "Borussia Dortmund")
+        self.assertIn(["63", "p", 0, "S. Guirassy"], dor["ev"])
+        pre = next(r for r in rows if r["h"] == "Preston North End")
+        self.assertEqual((pre["s"], pre["ev"][-1]), ("ft", ["90+4", "r", 0, "O. Offiah"]), "iki sarı = qırmızı")
+        self.assertTrue(all(r["sport"] == "football" and "min" not in r for r in rows if r["s"] != "live"))
+        # Liqanın oyunu ilə bağlanır: gedən oyunda dəqiqə və hadisələr, bitmiş oyunda (hesabına toxunmadan) hadisələr
+        doc = {"id": "cl", "teams": {"arsenal": {"name": "Arsenal"}, "real-madrid": {"name": "Real Madrid"},
+                                     "slovan-bratislava": {"name": "Slovan Bratislava"}, "shakhtar-donetsk": {"name": "Shakhtar Donetsk"}},
+               "groups": [], "games": [{"date": "2026-12-09T20:00:00+00:00", "home": "arsenal", "away": "real-madrid", "played": False},
+                                       {"date": "2026-12-09T17:45:00+00:00", "home": "slovan-bratislava", "away": "shakhtar-donetsk", "played": True, "hs": 0, "as": 3}]}
+        out = updater.live_league_doc(doc, rows, datetime.datetime(2026, 12, 9, 21, 48, tzinfo=UTC))
+        live, done = out["games"]
+        self.assertEqual(live["live"], {"s": "live", "hs": 2, "as": 4, "min": 87})
+        self.assertEqual(live["ev"][0], ["2", "g", 1, "K. Mbappé"])
+        self.assertEqual(done["ev"][0], ["4", "g", 1, "Alisson Santana"])
+        self.assertNotIn("live", done, "bitmiş oyunun hesabı liqanın öz mənbəyindəndir")
+        # Pəncərə bitəndən sonra da: hadisələr liqanın faylına yazılır
+        self.canli.mkdir(parents=True, exist_ok=True)
+        (self.canli / "cl.json").write_text(json.dumps(out), encoding="utf-8")
+        (self.team / "cl.json").write_text(json.dumps(doc), encoding="utf-8")
+        self.assertEqual(updater.keep_events([{"id": "cl"}], datetime.datetime(2026, 12, 10, 3, 0, tzinfo=UTC)), 2)
+        main = json.loads((self.team / "cl.json").read_text(encoding="utf-8"))
+        self.assertEqual(main["games"][0]["ev"], live["ev"])
+        store = json.loads((self.team / "hadise.json").read_text(encoding="utf-8"))
+        self.assertIn("arsenal~real-madrid~20261209", store["cl"])
+        self.assertEqual(updater.keep_events([{"id": "cl"}], datetime.datetime(2027, 1, 20, tzinfo=UTC)), 0)
+        self.assertEqual(json.loads((self.team / "hadise.json").read_text(encoding="utf-8")), {}, "30 gündən köhnə yaddaş silinir")
+
+    def test_yellow_cards_from_uefa_and_livescore_merge_with_bbc(self):
+        """Sahib 2026-12-10: «sarı kart verən yerlər?» — BBC qol və qırmızı kart, UEFA/LiveScore sarı kart; hadisələr birləşir."""
+        uefa = [{"id": "2047001", "status": "LIVE", "phase": "SECOND_HALF", "minute": {"normal": 67}, "kickOffTime": {"dateTime": "2026-12-09T20:00:00Z"},
+                 "homeTeam": {"id": "52280", "internationalName": "LASK"}, "awayTeam": {"id": "50001", "internationalName": "Fenerbahçe"},
+                 "score": {"total": {"home": 1, "away": 2}},
+                 "playerEvents": {"scorers": [{"teamId": "50001", "goalType": "SCORED", "time": {"minute": 26}, "player": {"internationalName": "Guendouzi"}},
+                                              {"teamId": "52280", "goalType": "SCORED", "time": {"minute": 58}, "player": {"internationalName": "Adeniran"}},
+                                              {"teamId": "50001", "goalType": "PENALTY", "time": {"minute": 45, "injuryMinute": 2}, "player": {"internationalName": "Asensio"}}],
+                                  "redCards": []}}]
+        rows = updater.uefa_live_rows(uefa)
+        self.assertEqual((rows[0]["s"], rows[0]["min"], rows[0]["hs"], rows[0]["as"], rows[0]["uefa"]), ("live", 67, 1, 2, "2047001"))
+        self.assertEqual(rows[0]["ev"], [["26", "g", 1, "Guendouzi"], ["45+2", "p", 1, "Asensio"], ["58", "g", 0, "Adeniran"]])
+        self.assertEqual(updater.uefa_live_rows([dict(uefa[0], phase="HALF_TIME_BREAK")])[0]["s"], "ht")
+        items = [{"type": "YELLOW_CARD", "time": {"minute": 31}, "timestamp": "2026-12-09T20:33:00Z", "primaryActor": {"team": {"id": "52280"}, "person": {"internationalName": "Ljubic"}}},
+                 {"type": "GOAL", "time": {"minute": 26}, "timestamp": "2026-12-09T20:27:00Z", "totalScore": {"home": 0, "away": 1},
+                  "primaryActor": {"team": {"id": "50001"}, "person": {"internationalName": "Guendouzi"}}},
+                 {"type": "GOAL", "subType": "OWN_GOAL", "time": {"minute": 70}, "timestamp": "2026-12-09T21:30:00Z", "totalScore": {"home": 2, "away": 2},
+                  "primaryActor": {"team": {"id": "50001"}, "person": {"internationalName": "Skriniar"}}},
+                 {"type": "RED_CARD", "time": {"minute": 88}, "timestamp": "2026-12-09T21:50:00Z", "primaryActor": {"team": {"id": "50001"}, "person": {"internationalName": "Amrabat"}}},
+                 {"type": "SUBSTITUTION", "time": {"minute": 60}, "timestamp": "2026-12-09T21:10:00Z", "primaryActor": {"team": {"id": "50001"}, "person": {"internationalName": "X"}}}]
+        self.assertEqual(updater.uefa_match_events(items, "52280"),
+                         [["26", "g", 1, "Guendouzi"], ["31", "y", 0, "Ljubic"], ["70", "o", 0, "Skriniar"], ["88", "r", 1, "Amrabat"]])
+        # LiveScore.com: real siyahı (2026-12-09 21:48 UTC)
+        ls = updater.ls_live_rows(json.loads((FIX / "livescore-2148.json").read_text(encoding="utf-8")))
+        ars = next(r for r in ls if r["h"] == "Arsenal")
+        self.assertEqual((ars["s"], ars["min"], ars["hs"], ars["as"]), ("live", 88, 2, 4))
+        self.assertTrue(ars["ls"].isdigit())
+        inc = {"Incs": {"1": [{"Min": 12, "Nm": 1, "IT": 36, "Pn": "Saka"}, {"Min": 20, "Nm": 2, "IT": 43, "Pn": "Valverde"}],
+                        "2": [{"Min": 90, "MinEx": 3, "Nm": 2, "IT": 37, "Pn": "Mbappe"}, {"Min": 80, "Nm": 1, "IT": 45, "Pn": "Saliba"}]}}
+        self.assertEqual(updater.ls_incident_events(inc, 1, 1),
+                         [["12", "g", 0, "Saka"], ["20", "y", 1, "Valverde"], ["80", "r", 0, "Saliba"], ["90+3", "p", 1, "Mbappe"]])
+        self.assertEqual(updater.ls_incident_events(inc, 3, 1), [], "qol kodları hesabla düz gəlmirsə (kodlar dəyişib) heç nə yazılmır")
+        # Birləşmə: BBC (qol, qırmızı) əsas, sarı kart başqa mənbədən; ad yerdəyişməsində tərəf çevrilir
+        bbc = {"sport": "football", "t": datetime.datetime(2026, 12, 9, 20, 0, tzinfo=UTC), "s": "live", "h": "LASK", "a": "Fenerbahce", "hs": 1, "as": 2, "min": 67,
+               "ev": [["26", "g", 1, "M. Guendouzi"], ["58", "g", 0, "S. Adeniran"]]}
+        other = dict(bbc, h="Fenerbahce", a="LASK", ev=[["31", "y", 1, "Ljubic"], ["26", "g", 0, "Guendouzi"]])
+        doc = {"id": "cl", "teams": {"lask": {"name": "LASK"}, "fenerbahce": {"name": "Fenerbahçe"}}, "games": []}
+        live = updater.match_live({"date": "2026-12-09T20:00:00+00:00", "home": "lask", "away": "fenerbahce", "played": False}, doc, [bbc, other])
+        self.assertEqual(live["ev"], [["26", "g", 1, "M. Guendouzi"], ["31", "y", 0, "Ljubic"], ["58", "g", 0, "S. Adeniran"]])
+
+    def test_card_sources_ask_each_match_at_most_once_a_minute_and_only_for_our_games(self):
+        asked = []
+        uefa = [{"id": "77", "status": "LIVE", "minute": {"normal": 30}, "kickOffTime": {"dateTime": "2026-11-25T20:00:00Z"},
+                 "homeTeam": {"id": "1", "internationalName": "Paris Saint-Germain"}, "awayTeam": {"id": "2", "internationalName": "Roma"},
+                 "score": {"total": {"home": 0, "away": 0}}},
+                {"id": "78", "status": "LIVE", "minute": {"normal": 30}, "kickOffTime": {"dateTime": "2026-11-25T20:00:00Z"},
+                 "homeTeam": {"id": "3", "internationalName": "Nobody FC"}, "awayTeam": {"id": "4", "internationalName": "Ghost United"}}]
+        def fetch(url, timeout=None, headers=None, data=None):
+            asked.append(url)
+            if url.startswith(updater.UEFA_LIVE):
+                return json.dumps(uefa).encode()
+            if "/events" in url:
+                return json.dumps([{"type": "YELLOW_CARD", "time": {"minute": 12}, "primaryActor": {"team": {"id": "2"}, "person": {"internationalName": "Pellegrini"}}}]).encode()
+            return b"{}"
+        hot = [("cl", json.loads((FIX / "cl.json").read_text(encoding="utf-8")))]
+        now = datetime.datetime(2026, 11, 25, 20, 30, tzinfo=UTC)
+        with patch.object(updater, "fetch", fetch), contextlib.redirect_stdout(io.StringIO()):
+            rows = updater.card_sources(hot, now, {})
+            psg = next(r for r in rows if r.get("uefa") == "77")
+            self.assertEqual(psg["ev"], [["12", "y", 1, "Pellegrini"]])
+            self.assertFalse(any("/78/" in u for u in asked), "liqamızda olmayan oyunun hadisələri soruşulmur")
+            n = len([u for u in asked if "/events" in u])
+            updater.card_sources(hot, now + datetime.timedelta(seconds=20), {})
+            self.assertEqual(len([u for u in asked if "/events" in u]), n, "bir oyun dəqiqədə ən çox bir dəfə")
+            updater.card_sources(hot, now + datetime.timedelta(seconds=70), {})
+            self.assertEqual(len([u for u in asked if "/events" in u]), n + 1)
 
     def test_nothing_is_written_when_no_league_is_hot(self):
         empty = pathlib.Path(self.tmp.name) / "bos"

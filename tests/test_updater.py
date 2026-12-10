@@ -1111,7 +1111,8 @@ class TeamPagesTest(unittest.TestCase):
     def run_step(self, tmp, fetch):
         # LIVE_LEAGUE_DIR da müvəqqəti qovluğa (2026-12-06): isti liqa olanda update_team_pages repo kökündə canli/ yaradırdı — test_pages_yayim
         # eyni nüsxədə növbəti qaçışda düşürdü. Eyni düzəliş aşağıdakı iki testdə.
-        with patch.object(updater, "TEAM_DIR", pathlib.Path(tmp) / "futbol"), patch.object(updater, "LIVE_LEAGUE_DIR", pathlib.Path(tmp) / "canli"), patch.object(updater, "SPORTS_FILE", pathlib.Path(tmp) / "sports.json"), patch.object(updater, "_pfl_json", fetch), contextlib.redirect_stdout(io.StringIO()):
+        with patch.object(updater, "TEAM_DIR", pathlib.Path(tmp) / "futbol"), patch.object(updater, "LIVE_LEAGUE_DIR", pathlib.Path(tmp) / "canli"), patch.object(updater, "SPORTS_FILE", pathlib.Path(tmp) / "sports.json"), patch.object(updater, "_pfl_json", fetch), \
+                patch.object(updater, "bbc_fetch", lambda *a: []), patch.object(updater, "card_sources", lambda *a: []), contextlib.redirect_stdout(io.StringIO()):  # canlı mənbələr test_canli_liqa-dadır
             updater.update_team_pages()
         return json.loads((pathlib.Path(tmp) / "futbol" / "index.json").read_text(encoding="utf-8"))
 
@@ -1295,7 +1296,8 @@ class OpenLigaTeamPagesTest(unittest.TestCase):
         folder = pathlib.Path(tmp)
         (folder / "sports.json").write_text(json.dumps({"leagues": [league or self.LEAGUE]}), encoding="utf-8")
         with patch.object(updater, "TEAM_DIR", folder / "futbol"), patch.object(updater, "LIVE_LEAGUE_DIR", folder / "canli"), patch.object(updater, "SPORTS_FILE", folder / "sports.json"), patch.object(updater, "_team_sources", lambda: []), \
-                patch.object(updater, "_openliga_json", answer), patch.object(updater, "_wiki_api", lambda q: {"parse": {"wikitext": ""}}), contextlib.redirect_stdout(io.StringIO()):
+                patch.object(updater, "_openliga_json", answer), patch.object(updater, "_wiki_api", lambda q: {"parse": {"wikitext": ""}}), \
+                patch.object(updater, "bbc_fetch", lambda *a: []), patch.object(updater, "card_sources", lambda *a: []), contextlib.redirect_stdout(io.StringIO()):
             updater.update_team_pages()
         return json.loads((folder / "futbol" / "index.json").read_text(encoding="utf-8"))
 

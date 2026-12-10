@@ -6166,6 +6166,272 @@ def tsdb_live_rows(doc):
         rows.append(row)
     return rows
 
+# BBC Sport-un canlı hesab cavabı (sahib 2026-12-10: «risk mənim üzərimdədir, işlət»; GitHub-dan sınaq 2026-12-10, .github/scripts/
+# canli-menbe-sinagi.py): canlı dəqiqə («87'», «90'+1»), qol vuranlar (penalti, öz qapısına), qırmızı kart — hamısı bir sorğuda, 14+
+# turnir. Sənədsiz API-dir: alınmasa (403/429/format dəyişib) addım boş qalır, qalan mənbələr işləyir; 403/429-da 10 dəqiqə soruşulmur.
+BBC_LIVE = "https://web-cdn.api.bbci.co.uk/wc-poll-data/container/sport-data-scores-fixtures"
+BBC_URN = "urn:bbc:sportsdata:football:tournament-collection:collated"
+BBC_BACKOFF = datetime.timedelta(minutes=10)
+_BBC_GOAL = {"Goal": "g", "Penalty": "p", "Own Goal": "o"}
+_BBC_CARD = {"Red Card": "r", "Two Yellow Cards": "r", "Second Yellow Card": "r", "Yellow Card": "y"}
+
+def _bbc_minute(label):
+    m = re.fullmatch(r"\s*(\d{1,3})'\s*(?:\+\s*(\d{1,2}))?\s*", str(label or ""))
+    return _ev_minute(m.group(1), m.group(2)) if m else ""
+
+def bbc_live_rows(doc):
+    """BBC eventGroups -> ümumi canlı sətirlər {sport, t, s, h, a, hs, as, min, ev}. Mətn yoxdur: ad, hesab, dəqiqə, oyunçu adı."""
+    rows = []
+    for group in (doc or {}).get("eventGroups") or []:
+        for sub in group.get("secondaryGroups") or []:
+            for e in sub.get("events") or []:
+                kick = _team_when(str(e.get("startDateTime") or "").replace("Z", "+00:00"))
+                home, away = e.get("home") or {}, e.get("away") or {}
+                names = [str(x.get("fullName") or x.get("shortName") or "").strip() for x in (home, away)]
+                label = str((e.get("periodLabel") or {}).get("value") or "")
+                comment = str((e.get("statusComment") or {}).get("value") or "")
+                status = str(e.get("status") or "")
+                if re.search(r"postpon|abandon|cancel|suspend|P-P", label + " " + comment, re.I):
+                    s = "pp"
+                elif status == "PostEvent":
+                    s = "ft"
+                elif status == "MidEvent":
+                    s = "ht" if label.upper() in ("HT", "HALF TIME") or comment.upper() == "HT" else "live"
+                elif status == "PreEvent":
+                    s = "ns"
+                else:
+                    continue
+                if not kick or not all(_LIVE_NAME.fullmatch(n) for n in names):
+                    continue
+                row = {"sport": "football", "t": kick, "s": s, "h": names[0], "a": names[1]}
+                hs, aw = str(home.get("score") or ""), str(away.get("score") or "")
+                if s in ("live", "ht", "ft") and hs.isdigit() and aw.isdigit():
+                    row.update(hs=int(hs), **{"as": int(aw)})
+                m = re.match(r"(\d{1,3})'", label)
+                if s == "live" and m and 0 < int(m.group(1)) < 200:
+                    row["min"] = int(m.group(1))
+                events = []
+                for side, team in ((0, home), (1, away)):
+                    for person in team.get("actions") or []:
+                        kind_map = _BBC_GOAL if person.get("actionType") == "goal" else _BBC_CARD if person.get("actionType") == "card" else {}
+                        for act in person.get("actions") or []:
+                            kind = kind_map.get(str(act.get("type") or ""))
+                            if kind:
+                                events.append([_bbc_minute((act.get("timeLabel") or {}).get("value")), kind, side, str(person.get("playerName") or "")])
+                if events:
+                    row["ev"] = _ev_clean(events)
+                rows.append(row)
+    return rows
+
+def bbc_fetch(now_dt, stamps):
+    """Dünən və bu gün (UTC) BBC cavabı -> sətirlər. 403/429-da stamps["bbc_until"] (10 dəq)."""
+    if (_team_when(stamps.get("bbc_until")) or now_dt) > now_dt:
+        return []
+    today, yday = now_dt.date().isoformat(), (now_dt - datetime.timedelta(days=1)).date().isoformat()
+    url = BBC_LIVE + "?" + urllib.parse.urlencode({"selectedEndDate": today, "selectedStartDate": yday, "todayDate": today, "urn": BBC_URN})
+    try:
+        body = fetch(url, timeout=12, headers={"User-Agent": WIKI_UA, "Accept": "application/json"})
+        return bbc_live_rows(json.loads(body) if body.strip() else {})
+    except urllib.error.HTTPError as e:
+        print("  ! canlı liqa (BBC):", e.code)
+        if e.code in (403, 429):
+            stamps["bbc_until"] = (now_dt + BBC_BACKOFF).isoformat(timespec="seconds")
+    except Exception as e:
+        print("  ! canlı liqa (BBC):", type(e).__name__)
+    return []
+
+# Sarı kartlar (sahib 2026-12-10: «sarı kart verən yerlər?», «tapşırılan işləri köklü, kompleks və birdəfəlik tam yerinə yetir»).
+# BBC sarı kart vermir. UEFA-nın öz API-si (uefa.com; ünvanlar açıq mənbəli uefa-api paketindən): canlı siyahıda dəqiqə, qollar,
+# qırmızı kartlar, oyunun hadisələrində sarı kartlar — ÇL, Avropa və Konfrans liqaları, millilər. Qalan liqalarda LiveScore.com:
+# siyahıda dəqiqə, oyunun hadisələrində kartlar; hadisə kodları yalnız həmin oyunda qolların sayı hesabla düz gələndə qəbul edilir
+# (kod mənası dəyişsə səhv kart yazılmır). Hər ikisi sənədsizdir: alınmasa boş qalır, 403/429-da 10 dəqiqə soruşulmur. Oyunun
+# hadisələri bir oyuna dəqiqədə ən çox bir dəfə soruşulur (EV_ASK_EVERY), yalnız isti liqanın oyunu üçün.
+UEFA_LIVE = "https://match.uefa.com/v5/livescore"
+UEFA_EVENTS = "https://match.uefa.com/v5/matches/{id}/events"
+LS_LIVE = "https://prod-public-api.livescore.com/v1/api/app/live/soccer/0"
+LS_INCIDENTS = "https://prod-public-api.livescore.com/v1/api/app/incidents/soccer/{id}"
+EV_ASK_EVERY = datetime.timedelta(seconds=60)
+EV_ASK_FILE = pathlib.Path(os.environ.get("TMPDIR") or "/tmp") / "8ulduz-hadise-sorgu.json"
+_LS_GOAL, _LS_PEN, _LS_OWN, _LS_YELLOW, _LS_YR, _LS_RED = 36, 37, 39, 43, 44, 45
+
+def _uefa_name(x):
+    return str((x or {}).get("internationalName") or "").strip()
+
+def _uefa_ev_time(t):
+    t = t or {}
+    return _ev_minute(t.get("minute"), t.get("injuryMinute"))
+
+def uefa_live_rows(doc):
+    """match.uefa.com/v5/livescore -> sətirlər {sport, t, s, h, a, hs, as, min, ev, uefa}. Dəqiqə, qollar, qırmızı kartlar."""
+    rows = []
+    for m in doc if isinstance(doc, list) else []:
+        if not isinstance(m, dict):
+            continue
+        home, away = m.get("homeTeam") or {}, m.get("awayTeam") or {}
+        names = [_uefa_name(home), _uefa_name(away)]
+        kick = _team_when(str((m.get("kickOffTime") or {}).get("dateTime") or "").replace("Z", "+00:00"))
+        status, phase = str(m.get("status") or ""), str(m.get("phase") or "")
+        s = {"LIVE": "live", "CURRENT": "live", "FINISHED": "ft", "UPCOMING": "ns", "ABANDONED": "pp", "CANCELED": "pp"}.get(status)
+        if s == "live" and phase == "HALF_TIME_BREAK":
+            s = "ht"
+        if not s or not kick or not all(_LIVE_NAME.fullmatch(n) for n in names):
+            continue
+        row = {"sport": "football", "t": kick, "s": s, "h": names[0], "a": names[1], "uefa": str(m.get("id") or "")}
+        total = (m.get("score") or {}).get("total") or {}
+        if s in ("live", "ht", "ft") and isinstance(total.get("home"), int) and isinstance(total.get("away"), int):
+            row.update(hs=total["home"], **{"as": total["away"]})
+        minute = (m.get("minute") or {}).get("normal")
+        if s == "live" and isinstance(minute, int) and 0 < minute < 200:
+            row["min"] = minute
+        hid = str(home.get("id") or "")
+        events = []
+        pe = m.get("playerEvents") or {}
+        for g in pe.get("scorers") or []:
+            kind = {"PENALTY": "p", "OWN": "o"}.get(g.get("goalType"), "g")
+            events.append([_uefa_ev_time(g.get("time")), kind, 0 if str(g.get("teamId")) == hid else 1, _uefa_name(g.get("player"))])
+        for c in pe.get("redCards") or []:
+            events.append([_uefa_ev_time(c.get("time")), "r", 0 if str(c.get("teamId")) == hid else 1, _uefa_name(c.get("player"))])
+        if events:
+            row["ev"] = _ev_clean(events)
+        row["_hid"] = hid
+        rows.append(row)
+    return rows
+
+def uefa_match_events(items, hid):
+    """match.uefa.com/v5/matches/<id>/events -> hadisələr (qol, penalti, öz qapısına, sarı, qırmızı). Öz qapısına qol hesabı artan
+    tərəfə yazılır (totalScore; yoxdursa oyunçunun komandasının əksinə)."""
+    events, last = [], (0, 0)
+    for e in sorted((x for x in items if isinstance(x, dict)) if isinstance(items, list) else [], key=lambda x: str(x.get("timestamp") or "")):
+        kind = {"GOAL": "g", "YELLOW_CARD": "y", "RED_CARD": "r"}.get(str(e.get("type") or ""))
+        actor = e.get("primaryActor") or {}
+        team = str((actor.get("team") or {}).get("id") or "")
+        side = 0 if team == hid else 1
+        if kind == "g":
+            sub = str(e.get("subType") or e.get("detail") or "").upper()
+            kind = "o" if "OWN" in sub else "p" if "PENALTY" in sub else "g"
+            score = e.get("totalScore") or {}
+            if isinstance(score.get("home"), int) and isinstance(score.get("away"), int):
+                now = (score["home"], score["away"])
+                side = 0 if now[0] > last[0] else 1 if now[1] > last[1] else side
+                last = now
+            elif kind == "o":
+                side = 1 - side
+        if kind:
+            events.append([_uefa_ev_time(e.get("time")), kind, side, _uefa_name(actor.get("person"))])
+    return _ev_clean(events)
+
+def ls_live_rows(doc):
+    """LiveScore.com live/soccer -> sətirlər {sport, t, s, h, a, hs, as, min, ls}. Hadisələr ayrıca (ls_incident_events)."""
+    rows = []
+    for stage in (doc or {}).get("Stages") or []:
+        for e in stage.get("Events") or []:
+            names = [str(((e.get(k) or [{}])[0] or {}).get("Nm") or "").strip() for k in ("T1", "T2")]
+            esd = str(e.get("Esd") or "")
+            try:
+                kick = datetime.datetime.strptime(esd[:14], "%Y%m%d%H%M%S").replace(tzinfo=datetime.timezone.utc)
+            except ValueError:
+                continue
+            eps = str(e.get("Eps") or "").strip()
+            m = re.fullmatch(r"(\d{1,3})(?:\+\d{1,2})?'", eps)
+            s = "live" if m else "ht" if eps == "HT" else "ft" if eps in ("FT", "AET", "AP", "Pen.") else "ns" if eps == "NS" else \
+                "pp" if re.match(r"Postp|Canc|Aband|Susp", eps) else None
+            if not s or not all(_LIVE_NAME.fullmatch(n) for n in names):
+                continue
+            row = {"sport": "football", "t": kick, "s": s, "h": names[0], "a": names[1], "ls": str(e.get("Eid") or "")}
+            if s in ("live", "ht", "ft") and str(e.get("Tr1", "")).isdigit() and str(e.get("Tr2", "")).isdigit():
+                row.update(hs=int(e["Tr1"]), **{"as": int(e["Tr2"])})
+            if m and 0 < int(m.group(1)) < 200:
+                row["min"] = int(m.group(1))
+            rows.append(row)
+    return rows
+
+def ls_incident_events(doc, hs, aw):
+    """LiveScore.com incidents -> hadisələr. Qol kodlarının sayı hesabla (hs+aw) düz gəlmirsə [] (kodların mənası yoxlanır)."""
+    found = []
+    def walk(x):
+        if isinstance(x, dict):
+            if "IT" in x and ("Min" in x or "Pn" in x):
+                found.append(x)
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk((doc or {}).get("Incs") or (doc or {}).get("Incs-s") or {})
+    kinds = {_LS_GOAL: "g", _LS_PEN: "p", _LS_OWN: "o", _LS_YELLOW: "y", _LS_YR: "r", _LS_RED: "r"}
+    events = []
+    for x in found:
+        kind = kinds.get(x.get("IT"))
+        name = str(x.get("Pn") or " ".join(str(x.get(k) or "") for k in ("Fn", "Ln"))).strip()
+        side = {1: 0, 2: 1, "1": 0, "2": 1}.get(x.get("Nm"))
+        if kind and side is not None and name:
+            events.append([_ev_minute(x.get("Min"), x.get("MinEx")), kind, side, name])
+    if not isinstance(hs, int) or not isinstance(aw, int) or sum(e[1] in ("g", "p", "o") for e in events) != hs + aw:
+        return []
+    return _ev_clean(events)
+
+def _ask_due(key, now_dt, state):
+    last = _team_when(state.get(key))
+    if last and now_dt - last < EV_ASK_EVERY:
+        return False
+    state[key] = now_dt.isoformat(timespec="seconds")
+    return True
+
+def card_sources(hot, now_dt, stamps):
+    """UEFA və LiveScore sətirləri (isti futbol liqası varsa); oyunun hadisələri yalnız isti liqanın oyununa bağlanan gedən və ya
+    son 3 saatda bitən oyuna, dəqiqədə bir. Nəticə: sətirlər (ev ilə)."""
+    football = [(lid, doc) for lid, doc in hot if (doc.get("sport") or "football") == "football"]
+    if not football:
+        return []
+    try:
+        state = json.loads(EV_ASK_FILE.read_text(encoding="utf-8"))
+        state = state if isinstance(state, dict) else {}
+    except Exception:
+        state = {}
+    state = {k: v for k, v in state.items() if (_team_when(v) or now_dt) > now_dt - datetime.timedelta(hours=6)}
+    headers = {"User-Agent": WIKI_UA, "Accept": "application/json"}
+    def get(url, key):
+        if (_team_when(stamps.get(key)) or now_dt) > now_dt:
+            return None
+        try:
+            body = fetch(url, timeout=12, headers=headers)
+            return json.loads(body) if body.strip() else None
+        except urllib.error.HTTPError as e:
+            print(f"  ! canlı liqa ({key}):", e.code)
+            if e.code in (403, 429):
+                stamps[key] = (now_dt + BBC_BACKOFF).isoformat(timespec="seconds")
+        except Exception as e:
+            print(f"  ! canlı liqa ({key}):", type(e).__name__)
+        return None
+    def wanted(r):
+        return r["s"] in ("live", "ht") or (r["s"] == "ft" and now_dt - r["t"] <= datetime.timedelta(hours=3))
+    def ours(r):
+        return any(match_live(dict(g, played=False), doc, [dict(r, ev=None)]) for _lid, doc in football for g in doc.get("games") or []
+                   if (_team_when(g.get("date")) and abs(_team_when(g.get("date")) - r["t"]) <= LIVE_MATCH_GAP))
+    rows = []
+    uefa = uefa_live_rows(get(UEFA_LIVE, "uefa_until") or [])
+    for r in uefa:
+        if wanted(r) and r.get("uefa") and ours(r) and _ask_due("u" + r["uefa"], now_dt, state):
+            items = get(UEFA_EVENTS.format(id=urllib.parse.quote(r["uefa"])) + "?" + urllib.parse.urlencode(
+                {"filter": "LINEUP", "order": "ASC", "limit": "100", "offset": "0"}), "uefa_until")
+            ev = uefa_match_events(items, r["_hid"]) if items else []
+            if ev:
+                r["ev"] = ev
+        r.pop("_hid", None)
+        rows.append(r)
+    ls = ls_live_rows(get(LS_LIVE + "?locale=en", "ls_until") or {})
+    for r in ls:
+        if wanted(r) and r.get("ls") and ours(r) and _ask_due("l" + r["ls"], now_dt, state):
+            ev = ls_incident_events(get(LS_INCIDENTS.format(id=urllib.parse.quote(r["ls"])) + "?locale=en", "ls_until"), r.get("hs"), r.get("as"))
+            if ev:
+                r["ev"] = ev
+        rows.append(r)
+    try:
+        EV_ASK_FILE.write_text(json.dumps(state), encoding="utf-8")
+    except OSError:
+        pass
+    return rows
+
 def canli_live_rows(doc):
     """data/canli.json (football-data.org, API-Football, OpenLigaDB) -> ümumi canlı sətirlər."""
     rows = []
@@ -6228,7 +6494,7 @@ def match_live(g, doc, rows):
         return None
     sport = doc.get("sport") or "football"
     side = lambda slug, name: max((_live_side(n, name) for n in _team_names(doc, slug)), default=0)
-    best = None
+    best, strong = None, []
     for r in rows:
         if r["sport"] != sport or not (window[0] <= r["t"] <= window[1] if g.get("day") else abs(r["t"] - kick) <= LIVE_MATCH_GAP):
             continue
@@ -6242,6 +6508,8 @@ def match_live(g, doc, rows):
             key = (h + a >= 3, _LIVE_RANK[r["s"]], h + a, not swap)
             if best is None or key > best[0]:
                 best = (key, r, swap)
+            if h + a >= 3 and r.get("ev"):
+                strong.append((r, swap))
     if best is None or best[1]["s"] == "ns":
         return None
     r, swap = best[1], best[2]
@@ -6250,7 +6518,26 @@ def match_live(g, doc, rows):
         live.update(hs=r["as"] if swap else r["hs"], **{"as": r["hs"] if swap else r["as"]})
     if "min" in r:
         live["min"] = r["min"]
+    if r["s"] in ("live", "ht", "ft"):
+        ev = _merge_events([(x, sw) for x, sw in strong if x is r] + [(x, sw) for x, sw in strong if x is not r])
+        if ev:
+            live["ev"] = ev
     return live
+
+def _merge_events(found):
+    """Bir oyunun bir neçə mənbədən hadisələri: ilk mənbənin (UEFA, BBC …) siyahısı əsasdır; başqa mənbədən yalnız onda olmayan
+    növlər gəlir (BBC sarı kart vermir — sarı kartlar UEFA-dan və ya LiveScore-dan). Tərəf ad yerdəyişməsinə görə çevrilir."""
+    out, kinds = [], set()
+    for r, swap in found:
+        evs = [[e[0], e[1], 1 - e[2] if swap else e[2], e[3]] for e in r.get("ev") or []]
+        mine = {e[1] for e in evs}
+        if not out:
+            out, kinds = evs, mine
+            continue
+        extra = [e for e in evs if e[1] not in kinds]
+        out += extra
+        kinds |= {e[1] for e in extra}
+    return _ev_clean(out) if out else []
 
 def live_league_doc(doc, rows, now_dt):
     """Isti liqanın canlı nüsxəsi: cədvəl və [indi − 3 gün, indi + 4 gün] oyunları, gedən və təzə bitən oyunda «live»."""
@@ -6265,6 +6552,10 @@ def live_league_doc(doc, rows, now_dt):
         live = match_live(g, doc, rows)
         if live:
             g["live"] = live
+        elif g.get("played"):   # mənbəsi bitirdiyi oyunun hadisələri (hesaba toxunulmur)
+            live = match_live(dict(g, played=False), doc, rows) or {}
+        if live.get("ev") if live else False:
+            g["ev"] = live.pop("ev")
         games.append(g)
     return {"id": doc.get("id") or "", "at": now_dt.isoformat(timespec="seconds"), "from": lo.isoformat(timespec="seconds"),
             "to": hi.isoformat(timespec="seconds"), "groups": doc.get("groups") or [], "games": games}
@@ -6283,7 +6574,16 @@ def live_league_rows(leagues, stamps, now_dt, sleep=time.sleep):
     hot = [(lid, doc) for lid, doc in _current_docs(leagues) if league_hot(doc, now_dt)]
     if not hot:
         return [], {}
-    rows = []
+    # BBC əvvəl: bərabər vəziyyətdə ilk mənbənin sətri götürülür (match_live), BBC-də dəqiqə və hadisələr var.
+    football = any((doc.get("sport") or "football") == "football" for _lid, doc in hot)
+    rows = bbc_fetch(now_dt, stamps) if football else []
+    if football:   # UEFA əvvəl (rəsmi, sarı kartlar da), sonra BBC, LiveScore (match_live bərabərdə ilk sətri götürür)
+        try:
+            cards = card_sources(hot, now_dt, stamps)
+        except Exception as e:
+            print("  ! canlı liqa (kartlar):", type(e).__name__)
+            cards = []
+        rows = [r for r in cards if "uefa" in r] + rows + [r for r in cards if "ls" in r]
     asked = 0
     for sport in sorted({doc.get("sport") or "football" for _lid, doc in hot}):
         if sport not in TSDB_LIVE_SPORT or (_team_when(stamps.get("until")) or now_dt) > now_dt:
@@ -6332,6 +6632,41 @@ def write_live_leagues(leagues, rows, now_dt):
             f.unlink(missing_ok=True)
     return sorted(keep)
 
+# Hadisələr canlı pəncərədən (başlamadan 4 saat sonra) sonra da qalsın: canlı nüsxələrdəki g["ev"] data/futbol/hadise.json-a
+# yığılır (30 gün), liqanın faylında hadisəsi olmayan oyuna yazılır (mənbənin öz hadisələri — OpenLigaDB — əvəzlənmir).
+EV_STORE_DAYS = 30
+
+def _gid(g):
+    return f"{g.get('home')}~{g.get('away')}~{str(g.get('date') or '')[:10].replace('-', '')}"
+
+def keep_events(leagues, now_dt):
+    path = TEAM_DIR / "hadise.json"
+    store = _read_json(path, {})
+    store = store if isinstance(store, dict) else {}
+    for f in LIVE_LEAGUE_DIR.glob("*.json") if LIVE_LEAGUE_DIR.is_dir() else []:
+        for g in _read_json(f, {}).get("games") or []:
+            if g.get("ev") and g.get("home") and g.get("away"):
+                store.setdefault(f.stem, {})[_gid(g)] = g["ev"]
+    cut = (now_dt - datetime.timedelta(days=EV_STORE_DAYS)).strftime("%Y%m%d")
+    store = {lid: {k: v for k, v in games.items() if k.rsplit("~", 1)[-1] >= cut} for lid, games in store.items() if isinstance(games, dict)}
+    store = {lid: games for lid, games in store.items() if games}
+    _write_if_changed(path, store)
+    filled = 0
+    for lid, doc in _current_docs(leagues):
+        mine = store.get(lid)
+        if not mine:
+            continue
+        changed = False
+        for g in doc.get("games") or []:
+            ev = mine.get(_gid(g))
+            if ev and not g.get("ev"):
+                g["ev"] = ev
+                changed = True
+                filled += 1
+        if changed:
+            _write_if_changed(TEAM_DIR / f"{lid}.json", doc)
+    return filled
+
 def update_live_fast(now_dt=None, sleep=time.sleep):
     """«--canli» (pipeline.sh canli_loop, dəqiqədə bir): isti liqa yoxdursa şəbəkə sorğusu yoxdur. Varsa data/canli.json (öz növbə
     qaydası ilə: gedən oyunda hər dəfə bir sorğu) və TheSportsDB livescore -> canli/<liqa>.json. TheSportsDB-nin 429 gözləməsinə
@@ -6345,18 +6680,21 @@ def update_live_fast(now_dt=None, sleep=time.sleep):
     except Exception as e:
         print("  ! canlı hesab:", type(e).__name__)
     stamps = dict(_read_json(TEAM_DIR / "oyun-yoxlama.json", {}))
-    mine = LIVE_LOCK.with_name("8ulduz-tsdb-gozle.txt")   # bu dövrənin öz 429 gözləməsi (oyun-yoxlama.json-u yavaş dövrə yazır)
+    # Bu dövrənin öz gözləmələri (TheSportsDB, BBC, UEFA, LiveScore 403/429): oyun-yoxlama.json-u yavaş dövrə yazır, ona görə ayrıca fayl.
+    mine = LIVE_LOCK.with_name("8ulduz-canli-gozle.json")
+    keys = ("until", "bbc_until", "uefa_until", "ls_until")
     try:
-        own = mine.read_text(encoding="utf-8").strip()
-        if (_team_when(own) or now_dt) > (_team_when(stamps.get("until")) or now_dt):
-            stamps["until"] = own
-    except OSError:
-        pass
-    before = stamps.get("until")
+        own = json.loads(mine.read_text(encoding="utf-8"))
+    except Exception:
+        own = {}
+    for k in keys:
+        if isinstance(own, dict) and (_team_when(own.get(k)) or now_dt) > (_team_when(stamps.get(k)) or now_dt):
+            stamps[k] = own[k]
+    before = {k: stamps.get(k) for k in keys}
     rows, _pending = live_league_rows(leagues, stamps, now_dt, sleep=sleep)
-    if stamps.get("until") != before:
+    if {k: stamps.get(k) for k in keys} != before:
         try:
-            mine.write_text(str(stamps["until"]), encoding="utf-8")
+            mine.write_text(json.dumps({k: stamps[k] for k in keys if stamps.get(k)}), encoding="utf-8")
         except OSError:
             pass
     hot = write_live_leagues(leagues, rows, now_dt)
@@ -6496,6 +6834,10 @@ def update_team_pages():
     except Exception as e:
         print("  ! canlı liqa yazılmadı:", type(e).__name__)
         hot = []
+    try:
+        keep_events(leagues, now_dt)
+    except Exception as e:
+        print("  ! oyun hadisələri saxlanmadı:", type(e).__name__)
     print(f"Komanda səhifələri: {fresh} liqa, {past} keçmiş mövsüm, {len(hot)} isti, {len(live_rows)} canlı sətir, {time.monotonic() - started:.1f} s")
 
 # Eyni hadisəni müxtəlif mənbələr yaxın başlıqla verəndə bir kartın altında yığılır.

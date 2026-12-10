@@ -60,7 +60,7 @@ test("oyunlar: 21:40 — gedən 7 oyun «Canlı»da hesabla, bu günün bitən o
   assert.ok(past.split('<a class="oc').length - 1 <= 6, "baxışda ən çox 6 nəticə; qalanı «Bütün oyunlar» pəncərəsində (video kimi)");
   assert.ok(html.includes('href="#/komanda/cl/oyun/'), "kart oyunun səhifəsinə aparır (sahib 2026-12-09, video)");
   assert.ok(html.includes('data-oy-all="cl"'), "«Bütün oyunlar» düyməsi");
-  assert.ok(html.includes("Canlı hesab: TheSportsDB, football-data.org · yoxlanıb 01:40"), "mənbə və yoxlama vaxtı (Bakı)");
+  assert.ok(html.includes("Canlı hesab: UEFA, BBC Sport, LiveScore, TheSportsDB, football-data.org · yoxlanıb 01:40"), "mənbə və yoxlama vaxtı (Bakı)");
 });
 
 test("oyunlar: 22:12 — oyunlar bitəndə «Canlı» yoxdur, hesab «Bitdi» ilə; cədvəl canlı nüsxədən gəlir", async () => {
