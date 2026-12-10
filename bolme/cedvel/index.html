@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-wADfMHTAcHONqrd1jwNR5gpJadK+wYFwwTIV5L3itK0=' 'sha256-XmE9VWIS33no3r1imAJIwbghYLyhvA/kUGAweVYUw+Q=' https://gc.zgo.at https://8ulduz.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://www.youtube-nocookie.com https://embed.waze.com https://yandex.com" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-wADfMHTAcHONqrd1jwNR5gpJadK+wYFwwTIV5L3itK0=' 'sha256-AoQh+WDwV1E3hzQ7VV6xjeZEcnSwOTgIk7TlYAatzgM=' https://gc.zgo.at https://8ulduz.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://www.youtube-nocookie.com https://embed.waze.com https://yandex.com" />
     <base href="../../" />
     <meta name="color-scheme" content="dark" />
     <script>if(top!==self)document.documentElement.style.display="none";try{var t=localStorage.getItem("8ulduz-theme");document.documentElement.dataset.theme=t=t==="light"?"light":"dark";document.querySelector('meta[name="color-scheme"]').content=t;var f=localStorage.getItem("8ulduz-fs");document.documentElement.dataset.fs=/^[0-4]$/.test(f||"")?f:"2";}catch(e){}</script>
@@ -31,7 +31,7 @@
     <script src="../../assets/content-policy.js" defer></script>
     <script type="module" src="../../assets/app.min.js"></script>
     <!-- Köhnə kod (işçinin keşi) marşrutu yalnız hash-dan oxuyur: ünvan yolu qalır, yeni kod hash-ı dərhal silir -->
-    <script>location.hash||history.replaceState(null,"",location.pathname+location.search+"#/bolme/cedvel")</script>
+    <script>document.documentElement.dataset.bolme="cedvel";location.hash||history.replaceState(null,"",location.pathname+location.search+"#/bolme/cedvel")</script>
   </head>
   <body>
     <div id="app">
