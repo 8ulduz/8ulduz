@@ -131,9 +131,9 @@ test("keçid: the home DOM is kept when leaving and put back on return; a change
   const kids = [node(), node()];
   ctx.v = { childNodes: kids, firstChild: kids[0], children: kids, got: null, replaceChildren(f) { this.got = f; }, querySelector: () => null, querySelectorAll: () => [] };
   run(ctx, 'S.data = { articles: [] }; S.partial = false; S.viewPage = "<p>ev</p>"; S.lang = "az";');
-  const K = n => Array.from({ length: 19 }, (_, i) => i === n ? "x" : i);
+  const K = n => Array.from({ length: 18 }, (_, i) => i === n ? "x" : i);
   assert.deepEqual(Array.from(run(ctx, `[keyDiff(${JSON.stringify(K(-1))}, ${JSON.stringify(K(-1))}), keyDiff(${JSON.stringify(K(0))}, ${JSON.stringify(K(-1))}), keyDiff(${JSON.stringify(K(9))}, ${JSON.stringify(K(-1))}), keyDiff(${JSON.stringify(K(10))}, ${JSON.stringify(K(-1))})]`)), [0, 1, 1, 2], "ilk on sahə (lent, arxiv, dəqiqə, sonradan gələn məlumat faylları) yumşaq, qalanı sərt");
-  assert.equal(run(ctx, "homeKey().length"), 19);
+  assert.equal(run(ctx, "homeKey().length"), 18); // S.prezOpen çıxdı (2026-12-10: Zuğulba telefonda pəncərədir)
   // 2026-12-06: qismən lentdə Tıxaca keçən oxucu qayıdanda video, futbol, sosial… artıq gəlmiş olur — DOM atılmır, boş anda yamanır.
   run(ctx, 'globalThis.__k = homeKey(); S.video = { items: [] }; S.football = {}; S.sports = {}; S.social = {}; S.warn = []; S.ads = {}; S.og = {}');
   assert.equal(run(ctx, "keyDiff(homeKey(), __k)"), 1, "sonradan gələn məlumat faylları yumşaqdır");

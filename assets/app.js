@@ -1549,7 +1549,7 @@ function renderNav() {
   const h = `<a href="#/" class="${cur === "/" ? "on" : ""}">Baş səhifə</a>` + primary.map(slug => link(CATS.find(c => c.slug === slug))).join("") + extra +
     `<button type="button" class="nav-inst" data-act="install"${installBtn() ? "" : " hidden"}><span class="ni-s">📲 Ana ekrana</span><span class="ni-f">Ana ekrana əlavə et</span></button>` +
     `<details class="nav-more"><summary aria-label="Bütün bölmələr">☰ Hamısı</summary><div class="nav-more-pop">${CATS.map(c => link(c)).join("")}<a href="#/secilmis">☆ Saxlanmış xəbərlər</a><a href="#/bolmeler">Bölmələri tənzimlə</a></div></details>` +
-    `<a class="nav-tg" href="/bolme/video/" data-act="reels"><span>Videolentə bax</span></a>`; // sahib 2026-11-19: Telegram sətrinin yerinə (Telegram «8ULDUZ-u izlə»dədir)
+    `<a class="nav-tg" href="/bolme/prezident/" data-act="prez"><span>Zuğulba Xronikası</span></a>`; // sahib 2026-12-10: «Videolentə bax»ın yerinə; telefonda pəncərə (zugulba.js)
   if (h === S.navH) return;
   S.navH = $("#nav").innerHTML = h;
   afterPaint(fitNav);
@@ -1931,6 +1931,7 @@ function clubMatches(a, club) {
   const topic = sportTopic(club);
   if (!topic || topic.skip?.includes(a.source)) return false;
   if (topic.sources?.includes(a.source)) return true;
+  if (topic.tp) return !!a.tp?.includes(topic.tp); // bölmənin alt bölməsi: serverin etiketi (movzu.SECTION_TOPICS)
   // Mətn bir dəfə hazırlanır.
   let seen = TOPIC_TEXT.get(a);
   if (!seen) {
@@ -2061,7 +2062,7 @@ function lateFill() {
   list.forEach(t => { const c = lateContent(t); if (!c) return; S.tr?.(c); [...c.children].forEach(rememberSrc); lateSwap(t, c); });
   setupStrips(document.querySelectorAll(".hero-strip")); setupHeroImages(); setupFeatureLents(); settle();
 }
-function prezBlock(list) {
+function prezBlock(list, whole) {
   // Şəkil: öz, alts və ya og keşi.
   const card = (a, i) => {
     const [pic, ...rest] = imageCandidates(a);
@@ -2070,8 +2071,8 @@ function prezBlock(list) {
     // Kart keçiddir, «Paylaş» kənarda.
     return `<article class="pcard${pic ? " has-img" : ""}" data-cat="${esc(a.category)}"><a class="pcard-hit" href="${safeHref(a.sourceUrl)}" ${OUT}>${thumb}<span class="x"><span class="t">${isFirstLady(a) ? `<em class="tag">Birinci xanım</em>` : ""}${txt(a.title)}</span><span class="meta"><span class="src">${sourceName(shownSource(a))}</span><time>${ago(a.publishedAt)}</time></span></span></a>${shareBtn(a)}</article>`;
   };
-  const cards = late(list.map(card), PREZ_FIRST_IMAGES);
-  return `<section class="prez${S.prezOpen ? " open" : ""}"><div class="prez-h"><h2>${STAR}<a href="/bolme/prezident/" aria-label="Zuğulba Xronikası"><span class="prez-long">Zuğulba Xronikası</span><span class="prez-short">Zuğulba</span></a></h2>
+  const cards = whole ? list.map(card).join("") : late(list.map(card), PREZ_FIRST_IMAGES);
+  return `<section class="prez"><div class="prez-h"><h2>${STAR}<a href="/bolme/prezident/" aria-label="Zuğulba Xronikası"><span class="prez-long">Zuğulba Xronikası</span><span class="prez-short">Zuğulba</span></a></h2>
     <span class="prez-n">Son <b>${list.length}</b> xəbər</span>
     <span class="links">${PREZ_LINKS.map(l => `<a href="${l.url}" ${OUT}>${l.name}</a>`).join("")}</span>
     <button type="button" class="prez-pause" data-prez-pause aria-pressed="false" aria-label="Zuğulba lentini dayandır" title="Lenti dayandır">Ⅱ</button><a class="btn" href="/bolme/prezident/">Hamısı →</a></div>
@@ -2453,7 +2454,7 @@ function sectionView(slug) {
   const um = route().m, tabs = SUB_TABS[slug] || [];
   if (um && sportTopic(um) && S.clubUrl !== location.hash) { S.club = um; S.clubUrl = location.hash; S.sportTab = tabs.find(x => x.name === um || x.groups?.some(g => g.items.some(i => i.name === um)))?.name || null; }
   let extra = SUB_TABS[slug] ? `<div class="sub-rows">${subNav(slug)}</div>` : slug === "video" ? REELS : "";
-  if (slug === "idman") {
+  if (slug !== "bolgeler") { // idman və alt bölməsi olan hər bölmə (bolme.js)
     // Nəticə xəbər (nömrə + başlıq) və düymə üzrə yadda qalır (sahib 2026-11-27: «yenə pis işləyir-tutula-tutula»): «Futbol»da dəqiqəlik
     // hər yeniləmə ~900 sətir üçün 14 000 clubMatches çağırırdı (klub qrupları), telefonda (4×) 256–500 ms; hovuz təzələnəndə sətirlər
     // yeni nüsxədir (collapseExact), ona görə obyekt üzrə yaddaş (TOPIC_TEXT) kömək etmirdi — çəkiliş 430–820 ms uzun iş idi.
@@ -2714,7 +2715,7 @@ const idle = (fn, ms = 200, max = 1500) => (globalThis.requestIdleCallback || (f
 // Yumşaq sahələr (ilk 10): lent, arxiv, dəqiqə və sonradan gələn məlumat faylları (og, video, futbol, idman, sosial, hava xəbərdarlığı, reklam).
 // Onlar ana səhifədə də gələn kimi yerində yamanır (requestRender → patchView); qismən lentdə Tıxaca keçən oxucu qayıdanda bunlardan biri
 // mütləq gəlmiş olurdu və DOM atılırdı (2026-12-06 ölçüsü: 3/3 dəfə, geri 0,7–1,4 s).
-const homeKey = () => [S.data, S.arxV, Date.now() / 6e4 | 0, S.og, S.video, S.football, S.sports, S.social, S.warn, S.ads, S.lang, S.latestCount, S.prezOpen, S.fbTab, S.fbLeague, S.dinOn, S.error, storage.getItem(SAVE_KEY), storage.getItem(SECT_KEY)];
+const homeKey = () => [S.data, S.arxV, Date.now() / 6e4 | 0, S.og, S.video, S.football, S.sports, S.social, S.warn, S.ads, S.lang, S.latestCount, S.fbTab, S.fbLeague, S.dinOn, S.error, storage.getItem(SAVE_KEY), storage.getItem(SECT_KEY)];
 const keyDiff = (a, b) => a.reduce((d, x, i) => x === b[i] ? d : i < 10 ? d || 1 : 2, 0); // 0 eyni, 1 yumşaq, 2 atılır
 function keepHome(v) {
   S.homeKeep = null;
@@ -2760,7 +2761,10 @@ function renderView() {
   try {
     const v = $("#view");
     const onlyFirst = S.partial && !partialOk();
-    const r = route();
+    const r = route(), de = document.documentElement;
+    // Bölmənin işarəsi məlumatı gözləmir (sahib 2026-12-10: bölmədə valyuta sətri örtülür; xəbərlər gələndə gizlənsəydi səhifə sıçrayardı — CLS);
+    // rəng və alt bölmələr (bolme.js) xəbərlər gələndən sonra.
+    if (r.name === "section") { de.dataset.bolme = r.slug; if (S.data) setTimeout(() => import("./bolme.js?v=1").then(m => m.add(r.slug, SUB_TABS, SPORT_BY_NAME) && (S.viewPage = null, renderView(), renderNav())).catch(() => {})); } else delete de.dataset.bolme;
     // Paylaşılan keçid: tam lent gözlənilmir (loadShared).
     const shared = r.name === "team" || r.name === "article" && S.sharedStory?.id === r.id;
     // Hazır ilk ekran: məlumat gələnə qədər durur.
@@ -2784,7 +2788,7 @@ function renderView() {
     S.viewHome = home;
     const tab = r.name === "saved" ? "saved" : r.name === "traffic" ? "traffic" : r.name === "section" && r.slug === "video" ? "video" : r.name === "home" && !S.q ? "home" : "";
     document.querySelectorAll(".tabbar [data-tab]").forEach(el => el.classList.toggle("on", el.dataset.tab === tab));
-    document.documentElement.classList.toggle("r-tix", r.name === "traffic"); // sahib 2026-11-16: Tıxac-İndi-də son dəqiqə zolağı və valyuta sətri gizlidir (app.css .r-tix)
+    de.classList.toggle("r-tix", r.name === "traffic"); // sahib 2026-11-16: Tıxac-İndi-də son dəqiqə zolağı və valyuta sətri gizlidir (app.css .r-tix)
     highlightSearch();
   } finally { countVisit(); }
 }
@@ -2880,7 +2884,6 @@ function trackEvent(path, a) {
   gaQ.push([visitPath(), document.title, void 0, path, a]); gaFlush();
   try { window.goatcounter?.count?.({ path, title: path, event: true, no_session: true, referrer: "" }); } catch {}
 }
-addEventListener("click", e => { const h = innerWidth <= 600 && e.target.closest?.(".prez-h"); if (h && !e.target.closest(".btn")) { e.preventDefault(); h.parentNode.classList.toggle("open", S.prezOpen = !S.prezOpen); } }, true);
 // Orta düymə (auxclick, button 1) də keçiddir; sağ düymə (2) sayılmır. «click» yalnız sol düymədə gəlir: bir klik bir hadisədir.
 for (const t of ["click", "auxclick"]) addEventListener(t, e => { const a = e.target.closest?.("a"); if (!a || a.dataset.act) return; /* data-act: keçidi onClick idarə edir (Videolent) */ if (a.target === "_blank") { if (a.host && a.host !== location.host && e.button < 2) trackEvent("out-" + a.host, a); return; } if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; const h = a.getAttribute("href") || ""; if (h.startsWith("#") && offRoot()) { e.preventDefault(); if (h.startsWith("#/")) location.hash = h; else document.getElementById(h.slice(1))?.focus(); return; } /* <base> kökdür: «#…» səhifədən çıxarmasın («Məzmuna keç» də) */ const m = /^\/((xeber|bolme)\/(?!(?:namaz|hava|mezenne)\/)[^/?#]+)/.exec(a.getAttribute("href")); /* namaz, hava, mezenne tətbiqin bölməsi deyil, ayrıca səhifədir */ if (m) { e.preventDefault(); location.hash = "#/" + m[1]; } }, true);
 function closeSharePop() { document.querySelector(".sharepop")?.remove(); document.querySelector(".pop-on.sh-on")?.classList.remove("pop-on", "sh-on", "pop-up"); }
@@ -3061,6 +3064,7 @@ function onClick(e) {
   else if (act === "clear-saved") { if (confirm("Bütün seçilmişlər silinsin?")) { storage.removeItem(SAVE_KEY); renderView(); } }
   else if (act === "find") { $("#sitehead")?.classList.add("q-open"); const q = $("#q"); q?.focus(); q?.scrollIntoView({ block: "center" }); }
   else if (act === "reels") { e.preventDefault(); import("./lent.js?v=1").then(m => m.open(S)).catch(() => {}); }
+  else if (act === "prez") { e.preventDefault(); import("./zugulba.js?v=1").then(m => m.open(prezBlock(prezHome(S.data?.articles || []), 1))).catch(() => { location.hash = "#/bolme/prezident"; }); }
   else if (act === "follow") import("./follow.js?v=9").then(m => m.openFollow(t, trackEvent, chromeLink)).catch(() => alert("İzləmə paneli açılmadı. Yenidən cəhd edin."));
   else if (act === "lang") { S.langOpen = !S.langOpen; renderTopbar(); }
   else if (act === "motion") toggleMotion();

@@ -128,3 +128,27 @@ R2-də obyektlər: **R2 object storage** → `8ulduz-sekil` → **Objects** (`v1
 - `/saglam` `ok` verir, şəkil gəlmir (`502`/`504`): wsrv.nl həmin şəkli verə bilmir — başqa şəkillə yoxlayın. Hamısı belədirsə **Workers & Pages** → `img` → **Observability** → **Live** jurnalına baxın.
 - `X-Sekil` heç vaxt `r2` olmur, R2-də `Objects` boşdur: R2 bağlaması yoxdur və ya adı `SEKIL` deyil (Yol B, 4-cü addım). Worker onsuz da işləyir (yalnız düyün keşi ilə).
 - Worker tamam söndürülsə və ya silinsə: sayt hər şəkli bir dəfə uğursuz soruşur, sonra wsrv.nl-ə keçir. Daimi həll: saytın PR-ı geri alınır (host yenə `wsrv.nl`).
+
+## Şəkil zavodu (2026-12-10)
+
+Sahib: «bizdə saytı açanda, yeniləyəndə, son xəbər gələndə şəkil ani olmur … peşəkar proqramçı kimi yol tap».
+
+**Ölçü (2026-12-10, canlı lentin son 36 şəkli, 360 px):** Worker 33-nə `403` qaytardı (`wsrv.nl: 403`), yalnız 3-ü R2-də idi. Eyni şəkil
+wsrv.nl-dən birbaşa (GitHub-dan, oxucunun telefonundan) və mənbədən `200` ilə gəlir. Səbəb: wsrv.nl keşsiz sorğuda IP başına 10 dəqiqədə
+2 500 sorğuya icazə verir, sonra IP-ni 1 saat bloklayır ([wsrv.nl FAQ](https://wsrv.nl/faq)); Worker-in çıxış IP-ləri Cloudflare-in ortaq
+IP-ləridir, başqa Worker-lərlə bölüşülür. Xəbər saytlarının çoxu da Worker-ə orijinalı vermir. Oxucu nəticədə Worker → wsrv.nl → orijinal
+zəncirini gözləyir və sonda kiçildilməmiş tam şəkli yükləyirdi (sürət ölçüsü: «slayd şəkli yükləmə 3 > 1» — eyni şəkil üç dəfə).
+
+**Həll — şəkli özümüz kiçildirik, oxucudan əvvəl:** [`.github/scripts/sekil_zavod.py`](../.github/scripts/sekil_zavod.py) isitmə
+döngüsündə (`pipeline.sh` → `isit_loop` → `sekil_isit`, `first.json` dəyişəndən ≤ 20 s sonra) lentin şəkillərini GitHub-dan yükləyir,
+saytın istədiyi endə WebP q=70-ə kiçildir (böyütmədən) və **Worker-in öz R2 açarı ilə** (`v1/<sha256(sorğu)>`) `8ulduz-sekil` anbarına
+yazır. Worker dəyişmir: onun 2-ci addımı (R2) şəkli tapır, wsrv.nl-ə getmir. Nümunə: trend.az-ın 139 KB-lıq şəkli 360 px-də 3 KB, 640-da 7 KB.
+
+- Şəkillər: ilk ekranın slaydları (640, 480), ilk ekranın və canlı lentin bütün kartları (360), Zuğulba (168), tam lentin ən təzə 300 xəbəri (360).
+- Dövrədə ən çox 40 şəkil, 40 s, 4 axın. R2-də olan şəkil 72 saat yaddaşda qalır (təkrar yoxlanmır), alınmayan 6 saat sonra yenə.
+- Açarlar veb-video ilə eynidir (`R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`). Yalnız zavod prosesi görür: xəbər prosesi
+  (`py_t`) və isitmə onları görmür.
+- **Açarın `8ulduz-sekil` anbarına icazəsi yoxdursa** zavod `403` alır, işin jurnalında xəbərdarlıq yazır və 1 saat gözləyir. Düzəltmək:
+  Cloudflare → **R2 object storage** → **Manage API tokens** → veb-video-nun açarı → **Edit** → **Specify bucket(s)**-ə `8ulduz-sekil`-i
+  əlavə edin (icazə **Object Read & Write**) → **Save**. Açar dəyişmir, GitHub-da heç nə etmək lazım deyil.
+- Testlər: `tests/test_sekil_zavod.py` (açar Worker-in `r2Key`-i ilə eynidir, WebP ölçüsü, yaddaş, 403).

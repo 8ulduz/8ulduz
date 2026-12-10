@@ -3354,8 +3354,9 @@ def update_archive(now=None):
                 del a["imageUrl"]
         if slug in BACKLOG_SECTIONS:
             kept = fill_archive_images(kept, images)
-        if slug == "idman":  # arxivdəki köhnə xəbərlər də təzə lüğətlə yenidən etiketlənir (yeni komanda, tapılan ad)
-            kept = movzu.tag_rows(kept, ROOT) if movzu else kept
+        # Arxivdəki köhnə xəbərlər də təzə lüğətlə yenidən etiketlənir: idmanda yeni komanda, tapılan ad; başqa bölmələrdə alt bölmələr
+        # (movzu.SECTION_TOPICS, sahib 2026-12-10).
+        kept = movzu.tag_rows(kept, ROOT) if movzu else kept
         ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
         _write_atomic(path, json.dumps({"at": now, "grouped": 2, "articles": kept}, ensure_ascii=False, separators=(",", ":")))
         for old in aliases:  # köhnə fayl boşalır: növbəti dəfə eyni xəbər yenidən köçürülməsin
@@ -7764,7 +7765,7 @@ _SECTION_HTML = """<!doctype html>
     <script src="../../assets/content-policy.js" defer></script>
     <script type="module" src="../../assets/app.min.js"></script>
     <!-- Köhnə kod (işçinin keşi) marşrutu yalnız hash-dan oxuyur: ünvan yolu qalır, yeni kod hash-ı dərhal silir -->
-    <script>location.hash||history.replaceState(null,"",location.pathname+location.search+"#/bolme/__SLUG__")</script>
+    <script>document.documentElement.dataset.bolme="__SLUG__";location.hash||history.replaceState(null,"",location.pathname+location.search+"#/bolme/__SLUG__")</script>
   </head>
   <body>
     <div id="app">

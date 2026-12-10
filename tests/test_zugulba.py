@@ -221,7 +221,10 @@ class SlowCycleTest(unittest.TestCase):
             row("https://a/adli", "İlham Əliyev qonağı qəbul edib", category="prezident"),
             row("https://a/adi", "Bakıda yeni məktəb açıldı"),
         ])
-        asked = self.run_step({"https://a/metn": 1, "https://a/yad": -1, "https://a/qrup": 0, "https://a/yox": 0, "https://a/tekrar": 0})
+        # Bir axın: sıra (əvvəl Zuğulbadakılar) yoxlanır. Bir neçə axında ikinci axın gecikəndə birinci növbəti səhifəni ondan əvvəl soruşurdu —
+        # test ağır yükdə təsadüfən düşürdü (2026-12-10: ['yad', 'metn']).
+        with patch.object(updater, "CHRONICLE_THREADS", 1):
+            asked = self.run_step({"https://a/metn": 1, "https://a/yad": -1, "https://a/qrup": 0, "https://a/yox": 0, "https://a/tekrar": 0})
         self.assertEqual(asked, 5)
         self.assertNotIn("https://a/xulase", self.asked, "xülasə sübutdursa səhifə soruşulmur")
         self.assertEqual(self.asked[:2], ["https://a/yad", "https://a/tekrar"], "əvvəl hazırda Zuğulbada olanlar: yad xəbər tez çıxsın")

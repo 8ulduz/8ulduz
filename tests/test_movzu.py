@@ -1,5 +1,5 @@
 """movzu.py: idman xəbərinin mövzu etiketləri (tp) — sahib 2026-12-09: «xəbər gələn anda avtomatik araşdırıb düzgün yerə göndərsin»."""
-import json, pathlib, sys, tempfile, unittest
+import json, pathlib, re, sys, tempfile, unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import movzu  # noqa: E402
@@ -77,7 +77,7 @@ class TopicTags(unittest.TestCase):
     def test_basketball(self):
         self.assertIn("basketbol", self.tag("Avroliqa: Fənərbaxça qalib gəldi"))
 
-    def test_tag_rows_only_sport_and_removes_empty(self):
+    def test_tag_rows_sport_tags_and_section_topics(self):
         rows = [{"category": "idman", "title": "Barcelona qalib gəldi", "tp": ["köhnə"]},
                 {"category": "idman", "title": "Tennis: yarımfinal"}, {"category": "gundem", "title": "Barcelona şəhərində yağış", "tp": ["x"]}]
         movzu.tag_rows(rows, self.root)
@@ -86,7 +86,7 @@ class TopicTags(unittest.TestCase):
         petrol = [{"category": "idman", "title": "Hürmüz Boğazı'nda petrol transferi yapan tanker"}]
         movzu.tag_rows(petrol, self.root)
         self.assertEqual(petrol[0]["tp"], [])  # «transfer» sözü var, server transfer saymır: sayt sözə baxmasın
-        self.assertNotIn("tp", rows[2])
+        self.assertEqual(rows[2]["tp"], ["hava"], "başqa bölmədə köhnə etiket atılır, alt bölmə yazılır (2026-12-10)")
 
     def test_broken_lexicon_keeps_feed(self):
         rows = [{"category": "idman", "title": "Barcelona"}]
@@ -152,3 +152,48 @@ class UpdaterWiring(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ------------------------------------------------------------------ bölmələrin alt bölmələri (sahib 2026-12-10)
+def test_section_topics_group_real_headlines():
+    cases = [
+        ("gundem", "Bakıda yük və minik avtomobili toqquşdu, sürücü xəsarət alıb", {"hadise", "neqliyyat"}),
+        ("gundem", "Sabah güclü külək və yağış gözlənilir", {"hava"}),
+        ("gundem", "Hava limanında uçuşlar təxirə salındı", {"neqliyyat"}),
+        ("iqtisadiyyat", "Dünya birjaları: S&P 500 0,01% yüksəlib, Dow Jones 0,01% enib", {"birja"}),
+        ("iqtisadiyyat", "Azərbaycanın qeyri-neft sektoru üzrə ixracı 20 faizdən çox artıb", {"neft", "ticaret"}),
+        ("dunya", "Tramp İranla müharibəyə tələsmir", {"abs", "yaxin-serq"}),
+        ("dunya", "Çində yeni qanun qəbul edildi", {"asiya"}),
+        ("sosial", "Sabah Bakı, Sumqayıt, Abşeron üzrə pensiyalar ödəniləcək", {"pensiya"}),
+        ("prezident", "Birinci vitse-prezident Mehriban Əliyeva tədbirdə iştirak edib", {"mehriban-eliyeva"}),
+        ("tehsil", "Bu məktəbdə 23 şagird sinifdən-sinfə keçirilməyib", {"mekteb"}),
+    ]
+    for cat, title, want in cases:
+        assert set(movzu.section_tags(cat, title, "")) >= want, (cat, title, movzu.section_tags(cat, title, ""))
+    assert "asiya" not in movzu.section_tags("dunya", "Cinayət işi açılıb", ""), "«çin» «cinayət»i tutmur"
+    assert "hava" not in movzu.section_tags("gundem", "Hava limanında yeni terminal", ""), "hava limanı Hava deyil"
+    assert "kommunal" not in movzu.section_tags("gundem", "Sual-cavab: yeni qayda", ""), "«su$» tam sözdür"
+    assert movzu.section_tags("idman", "Qarabağ qalib gəldi", "") == []
+
+
+def test_tag_rows_writes_section_tags_only_when_found():
+    rows = [{"category": "dunya", "title": "Putin Kiyevə səfər etmədi"}, {"category": "dunya", "title": "Bu gün", "tp": ["köhnə"]},
+            {"category": "bolgeler", "title": "Quba"}]
+    movzu.tag_rows(rows, ROOT_TMP())
+    assert rows[0]["tp"] == ["rusiya-ukrayna"] and "tp" not in rows[1] and "tp" not in rows[2]
+
+
+def ROOT_TMP():
+    import tempfile
+    return pathlib.Path(tempfile.mkdtemp())
+
+
+def test_section_topics_match_the_site_module():
+    """assets/bolme.js-dəki ad və etiketlər SECTION_TOPICS ilə eynidir (sayt çipi serverin etiketi ilə süzür)."""
+    js = (pathlib.Path(movzu.__file__).parent / "assets" / "bolme.js").read_text(encoding="utf-8")
+    body = js[js.index("export const TABS = {"):js.index("};", js.index("export const TABS = {"))]
+    site = {}
+    for m in re.finditer(r"(\w+): \[((?:\[\"[^\"]+\", \"[^\"]+\"\],?\s*)+)\]", body):
+        site[m.group(1)] = re.findall(r"\[\"([^\"]+)\", \"([^\"]+)\"\]", m.group(2))
+    server = {cat: [(slug, label) for slug, label, _w, _n in topics] for cat, topics in movzu.SECTION_TOPICS.items()}
+    assert site == server
