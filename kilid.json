@@ -2,27 +2,32 @@
  "v": 1,
  "items": [
   {
-   "id": "4ae4067001a7197b",
-   "run": "48467394076",
-   "t": 1796875391,
-   "title": "Sərbəst atlayış edən şəxs paraşütünü aça bilməyib və təlimçisi tərəfindən xilas edilib",
-   "ad": [],
-   "b": [],
-   "i": [
-    "xilas"
+   "id": "e6abfe7a5e0a4aac",
+   "run": "48492213704",
+   "t": 1796886487,
+   "title": "Emin Ağalarov \"Royale Casino\"dan yeni görüntülər paylaşdı",
+   "ad": [
+    "ağala",
+    "royal",
+    "casin"
    ],
-   "z": [],
-   "y": []
-  },
-  {
-   "id": "271467932a647675",
-   "run": "48468765871",
-   "t": 1796877019,
-   "title": "Maye azot və superkeçirici vasitəsilə maqnit uçurumu nümayiş etdirilib",
-   "ad": [],
-   "b": [],
+   "b": [
+    "ağala",
+    "royal",
+    "casin"
+   ],
    "i": [],
-   "z": [],
+   "z": [
+    [
+     "ağala",
+     "royal",
+     "casin"
+    ],
+    [
+     "royal",
+     "casin"
+    ]
+   ],
    "y": []
   }
  ]
