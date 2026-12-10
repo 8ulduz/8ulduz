@@ -195,8 +195,145 @@ def tags(title, summary, lex):
     return out[:8]
 
 
+# ------------------------------------------------------------------ bölmələrin alt bölmələri (sahib 2026-12-10)
+# «Bölmələri seçəndə … altbölmələr çıxsın videodakı kimi. Xəbərlərin həmin bölmələr üzrə toplananda düzgün qruplaşdırılması təmin edilsin.»
+# Hər bölmənin alt bölmələri: (etiket, saytdakı ad, sözlər, istisnalar). Söz sözün əvvəlindən tutulur (norm-dan sonra: ə→e, ı→i …);
+# «$» ilə bitən söz yalnız tam söz kimi («su$» — «sual» deyil). İstisna sözü mətndə varsa o alt bölmə düşmür («hava limanı» Hava deyil).
+# Eyni etiket bir neçə bölmədə ola bilər (hadise — Gündəm və Cəmiyyət). Ad və etiketlər assets/bolme.js-dəki ilə eynidir
+# (tests/test_movzu.py tutuşdurur). İdman və Bölgələrin öz alt bölmələri var (app.js SPORT_TABS, REGION_TABS).
+_HADISE = ("hadise", "Hadisə", ["qəza", "qeza", "toqquş", "yanğın", "yanıb", "partlayış", "partla", "həlak", "ölüb", "öldü", "öldür", "meyit",
+                                 "xəsarət", "yaralan", "boğul", "intihar", "aşıb", "uçqun", "zəhərlən", "itkin", "дтп", "авари", "пожар", "погиб",
+                                 "взрыв", "kaza", "yangın"], ["sığorta", "qəzalı bina"])
+_POLIS = ("polis", "Polis və məhkəmə", ["polis", "saxlanıl", "saxlanıb", "həbs", "məhkəmə", "cinayət", "prokuror", "din$", "cərimə", "istintaq",
+                                         "oğurla", "oğru", "narkotik", "dələduz", "rüşvət", "korrupsiya", "ekstradisiya", "axtarışa ver", "cəza",
+                                         "задерж", "арест", "суд", "полиц", "tutuklan", "gözaltı"], [])
+_ORDU = ("ordu", "Ordu və təhlükəsizlik", ["ordu", "hərbi", "əsgər", "şəhid", "müdafiə nazir", "müdafiə qüdrət", "zakir həsənov", "qoşun", "tank",
+                                         "pua$", "dron", "raket", "müharibə", "silah", "dtx$", "təhlükəsizlik", "pentaqon", "армия", "военн"], [])
+_NEQLIYYAT = ("neqliyyat", "Nəqliyyat", ["tıxac", "metro", "avtobus", "bna$", "nəqliyyat", "sürücü", "qatar", "dəmir yol", "ady$", "aeroport",
+                                          "hava limanı", "uçuş", "təyyarə", "yol hərəkət", "sürət hədd", "piyada", "taksi", "yol polisi", "avtomobil yol"], [])
+SECTION_TOPICS = {
+    "gundem": [
+        _HADISE, _POLIS,
+        ("hava", "Hava", ["hava", "yağış", "qar$", "qarlı", "külək", "temperatur", "şaxta", "dolu", "duman", "sel$", "zəlzələ", "meteo", "mhx$",
+                          "погод", "снег", "дожд"], ["hava limanı", "hava yol", "hava hücum", "hava məkan", "hava qüvvə", "hava gəmi", "hava zərbə"]),
+        _NEQLIYYAT, _ORDU,
+        ("qida-nezaret", "Qida təhlükəsizliyi", ["kolbasa", "qida təhlükəsizliy", "aqta$", "ərzaq", "saxta məhsul", "satışı dayandır", "donuz",
+                                                 "inqrediyent", "istehlakçı"], []),
+        ("qayda", "Qanun və qaydalar", ["yeni qayda", "qaydası dəyiş", "qaydalar", "qadağan", "sığorta", "icazə", "tələblər", "qanun", "qərar"], []),
+        ("kommunal", "Kommunal", ["qaz$", "qazın", "qaza$", "işıq", "su$", "suyun", "elektrik", "azərişıq", "azərsu", "azəriqaz", "kəsil", "enerji təchizat",
+                                  "kommunal"], []),
+    ],
+    "siyaset": [
+        ("meclis", "Milli Məclis", ["milli məclis", "deputat", "parlament", "qanun layihə", "plenar", "spiker", "məcəllə", "qanunvericilik", "депутат",
+                                    "парламент", "meclis"], []),
+        ("xarici", "Xarici siyasət", ["xin$", "xarici işlər", "səfir", "diplomat", "bayramov", "sammit", "bmt$", "atət", "nato$", "aİ$", "ai$",
+                                      "xarici siyasət", "dövlət katibi", "rubio", "мид", "посол"], []),
+        ("qarabag", "Qarabağ və sülh", ["qarabağ", "ermənistan", "erməni", "paşinyan", "sülh", "sərhəd", "delimitasiya", "zəngəzur", "mina", "qayıdış",
+                                        "köç", "işğal", "армени", "карабах", "пашинян"], []),
+        _ORDU,
+        ("secki", "Partiya və seçki", ["partiya", "seçki", "yap$", "namizəd", "msk$", "выбор"], []),
+    ],
+    "iqtisadiyyat": [
+        ("valyuta", "Valyuta və bank", ["məzənnə", "valyuta", "manatın", "rubl bahala", "rubl ucuzla", "lirə", "bank", "kredit", "faiz dərəcə",
+                                        "uçot dərəcə", "amb$", "depozit", "fed$", "курс валют", "банк"], []),
+        ("birja", "Birja və kripto", ["kripto", "bitcoin", "bitkoin", "birja", "səhm", "s p$", "dow jones", "nasdaq", "istiqraz", "qızıl", "efir$",
+                                      "крипт", "биткоин", "бирж", "акци"], []),
+        ("neft", "Neft və enerji", ["neft", "brent", "wti$", "qaz$", "qazın", "qaz ixrac", "socar", "enerji", "bp$", "opek", "opec", "lng$", "elektrik",
+                                    "нефт", "газ", "petrol"], []),
+        ("qiymet", "Qiymətlər", ["qiymət", "bahalaş", "ucuzlaş", "inflyasiya", "tarif", "цен", "fiyat"], []),
+        ("vergi", "Vergi və büdcə", ["vergi", "gömrük", "rüsum", "aksiz", "büdcə", "profisit", "kəsir", "maliyyə nazir", "налог", "бюджет"], []),
+        ("ticaret", "Ticarət və ixrac", ["ixrac", "idxal", "ticarət", "dövriyyə", "экспорт", "импорт", "ihracat"], []),
+        ("emlak", "Əmlak və avtomobil", ["mənzil", "ev$", "evi$", "evlər", "əmlak", "ipoteka", "kirayə", "avtomobil", "maşın", "elektromobil", "квартир",
+                                         "недвижим", "автомоб"], []),
+        ("aqrar", "Kənd təsərrüfatı", ["kənd təsərrüfat", "aqrar", "fermer", "taxıl", "buğda", "meyvə", "tərəvəz", "heyvandarlıq", "pambıq", "fındıq",
+                                       "üzüm", "çay plantasiya"], []),
+    ],
+    "dunya": [
+        ("rusiya-ukrayna", "Rusiya və Ukrayna", ["rusiya", "ukrayna", "putin", "zelenski", "kiyev", "moskva", "kreml", "peskov", "lavrov", "росси",
+                                                 "украин", "путин", "зеленск", "кремл"], []),
+        ("yaxin-serq", "Yaxın Şərq", ["israil", "isrоil", "qəzza", "həmas", "iran", "tehran", "suriya", "livan", "hizbullah", "səudiyyə", "netanyahu",
+                                      "yəmən", "husi", "iraq", "ərəb", "израил", "иран", "газа"], []),
+        ("abs", "ABŞ", ["abş", "amerika", "tramp", "trump", "vaşinqton", "ağ ev", "pentaqon", "konqres", "rubio", "сша", "трамп"], []),
+        ("avropa", "Avropa", ["avropa", "aİ$", "ai$", "almaniya", "fransa", "britaniya", "ingiltərə", "brüssel", "nato$", "makron", "merts", "polşa",
+                              "italiya", "ispaniya", "serbiya", "европ"], []),
+        ("turkiye", "Türkiyə", ["türkiyə", "türkiye", "ərdoğan", "erdoğan", "ankara", "istanbul", "турци", "эрдоган"], []),
+        ("qafqaz", "Gürcüstan və Ermənistan", ["gürcüstan", "tiflis", "tbilisi", "ermənistan", "irəvan", "paşinyan", "грузи", "армени"], []),
+        ("asiya", "Asiya", ["çin$", "çinin", "çinə", "çində", "çindən", "si cinpin", "hindistan", "yaponiya", "koreya", "pakistan", "əfqanıstan",
+                            "qazaxıstan", "özbəkistan", "mərkəzi asiya", "китай", "индия", "япони"], []),
+    ],
+    "cemiyyet": [
+        _HADISE, _POLIS, _NEQLIYYAT,
+        ("aile", "Ailə və uşaq", ["ailə", "uşaq", "nikah", "boşan", "qadın", "körpə", "məişət zorakılı", "ana$", "anası", "ata$", "семь", "дет"], []),
+        ("din", "Din", ["din$", "dini", "məscid", "namaz", "ramazan", "qafqaz müsəlman", "kilsə", "həcc", "imam", "мечет"], []),
+        ("ekologiya", "Ekologiya", ["ekologiya", "ekoloji", "ətraf mühit", "tullantı", "ağac", "iqlim", "çirklən", "heyvan", "экологи"], []),
+    ],
+    "medeniyyet": [
+        ("kino", "Kino və serial", ["film", "kino", "serial", "rejissor", "aktyor", "aktrisa", "oskar", "фильм", "кино", "сериал"], []),
+        ("musiqi", "Musiqi", ["mahnı", "müğənni", "konsert", "musiqi", "klip", "eurovision", "albom", "bəstəkar", "песн", "концерт"], []),
+        ("teatr", "Teatr və səhnə", ["teatr", "tamaşa", "opera", "balet", "səhnə", "dram", "premyera", "театр"], []),
+        ("edebiyyat", "Kitab və ədəbiyyat", ["kitab", "yazıçı", "şair", "ədəbiyyat", "roman", "poeziya", "nəşr", "книг"], []),
+        ("incesenet", "Muzey və incəsənət", ["muzey", "sərgi", "rəssam", "incəsənət", "heykəl", "xalça", "festival", "музе", "выставк"], []),
+        ("sou", "Şou-biznes", ["aparıcı", "şou", "məşhur", "bloqer", "instagram", "efir", "звезд"], []),
+    ],
+    "heyat": [
+        ("sehiyye", "Səhiyyə", ["xəstəxana", "həkim", "səhiyyə", "təbib", "əməliyyat", "klinika", "tibb", "dərman", "aptek", "hospital", "больниц", "врач"], []),
+        ("xestelik", "Xəstəliklər", ["xəstəlik", "xərçəng", "virus", "qrip", "infeksiya", "diabet", "ürək", "epidemiya", "covid", "təzyiq", "insult",
+                                     "onkolog", "рак$", "вирус", "грипп"], []),
+        ("qida", "Qidalanma", ["qida", "pəhriz", "vitamin", "yemək", "arıqla", "çəki", "qəhvə", "çay$", "meyvə", "диет", "питани"], []),
+        ("psixologiya", "Psixologiya", ["stress", "depressiya", "yuxu", "psixoloq", "psixoloji", "yorğunluq", "стресс", "сон$"], []),
+        ("gozellik", "Gözəllik", ["gözəllik", "dəri", "saç", "kosmetika", "makiyaj", "moda", "красот"], []),
+        ("burc", "Bürclər", ["bürc", "horoskop", "astroloq", "гороскоп"], []),
+    ],
+    "tehsil": [
+        ("mekteb", "Məktəb", ["məktəb", "şagird", "müəllim", "sinif", "dərs", "школ", "учител"], []),
+        ("universitet", "Ali təhsil", ["universitet", "tələbə", "magistr", "rektor", "ali təhsil", "doktorant", "akademiya", "вуз", "студент"], []),
+        ("imtahan", "İmtahan və qəbul", ["imtahan", "dim$", "buraxılış", "qəbul", "test", "экзамен"], []),
+        ("elm", "Elm və texnologiya", ["alim", "elm$", "elmi", "tədqiqat", "amea", "kəşf", "kosmos", "asteroid", "süni intellekt", "texnologiya", "akademik",
+                                       "kainat", "nasa", "наук", "учен"], []),
+    ],
+    "sosial": [
+        ("pensiya", "Pensiya", ["pensiya", "təqaüd", "пенси"], []),
+        ("muavinet", "Müavinət və yardım", ["müavinət", "sosial yardım", "ünvanlı", "kompensasiya", "birdəfəlik", "пособи"], []),
+        ("emek", "Əmək və maaş", ["əməkhaqqı", "əmək haqqı", "maaş", "iş yeri", "məşğulluq", "işsiz", "vakansiya", "əmək", "зарплат"], []),
+        ("elillik", "Əlillik", ["əlil", "sağlamlıq imkanları məhdud", "инвалид"], []),
+        ("sehid", "Şəhid ailələri və qazilər", ["şəhid", "qazi"], []),
+    ],
+    "prezident": [
+        ("ilham-eliyev", "İlham Əliyev", ["ilham əliyev", "prezident", "dövlət başçı", "алиев"], ["birinci vitse", "birinci xanım"]),
+        ("mehriban-eliyeva", "Mehriban Əliyeva", ["mehriban", "birinci vitse", "birinci xanım"], []),
+        ("sefer", "Səfərlər", ["səfər", "ziyarət", "sammit", "визит"], []),
+        ("ferman", "Fərman və sərəncamlar", ["fərman", "sərəncam", "təltif", "təyin", "указ", "распоряжени"], []),
+        ("gorus", "Görüş və qəbullar", ["qəbul edib", "görüşüb", "görüş", "telefon danışığı", "məktub", "təbrik", "встреч"], []),
+    ],
+}
+_SEC = {}
+
+
+def _sec_compiled():
+    if not _SEC:
+        for cat, topics in SECTION_TOPICS.items():
+            _SEC[cat] = [(slug_, [(norm(w.rstrip("$")), w.endswith("$")) for w in words], [norm(w) for w in nots]) for slug_, _label, words, nots in topics]
+    return _SEC
+
+
+def section_tags(category, title, summary):
+    """Bölmənin alt bölmə etiketləri (SECTION_TOPICS). İdman və naməlum bölmə üçün []."""
+    topics = _sec_compiled().get(category)
+    if not topics:
+        return []
+    text = f" {norm(f'{title or ''} {summary or ''}')} "
+    out = []
+    for slug_, words, nots in topics:
+        if any(f" {w}" in text for w in nots):
+            continue
+        if any((f" {w} " if whole else f" {w}") in text for w, whole in words if w):
+            out.append(slug_)
+    return out
+
+
 def tag_rows(rows, root=None):
-    """İdman sətirlərinə «tp» yazır. Lüğət qurulmasa sətirlər olduğu kimi qalır (qırmızı xətt 1)."""
+    """Sətirlərə «tp» yazır: idmanda komanda/transfer, başqa bölmələrdə alt bölmə (SECTION_TOPICS). Lüğət qurulmasa sətirlər olduğu
+    kimi qalır (qırmızı xətt 1)."""
     try:
         lex = build(root)
     except Exception as e:
@@ -204,7 +341,11 @@ def tag_rows(rows, root=None):
         return rows
     for a in rows:
         if a.get("category") != "idman":
-            a.pop("tp", None)
+            sec = section_tags(a.get("category"), a.get("title"), a.get("summary"))
+            if sec:
+                a["tp"] = sec
+            else:
+                a.pop("tp", None)
             continue
         tp = tags(a.get("title"), a.get("summary"), lex)
         # Mətndə «transfer» sözü var, amma idman transferi deyil (petrol, bank): boş siyahı yazılır ki, sayt sözə baxıb onu

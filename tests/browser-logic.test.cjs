@@ -359,7 +359,7 @@ test('phone nav: one row of four sections and ☰ that opens every section in a 
   assert.ok(h.includes('class="nav-inst" data-act="install">'), 'Chrome təklif verəndə düymə görünür');
   assert.ok(h.includes('<span class="ni-s">📲 Ana ekrana</span><span class="ni-f">Ana ekrana əlavə et</span>'), 'dar ekranda qısa, 400 px-dən enli ekranda tam yazı (işarəsiz: «et» kəsilirdi, sahib 2026-11-16)');
   assert.ok(fs.readFileSync(path.join(root, 'assets/app.css'), 'utf8').includes('nav.main>a.ph,nav.main .nav-inst{flex:1 1 auto;min-width:0;overflow:hidden}'), 'düymə və bölmələr yeri mətnə görə bölür, heç biri kəsilmir');
-  assert.ok(h.indexOf('class="nav-tg" href="/bolme/video/" data-act="reels"') > h.indexOf('</details>'), 'Videolent düyməsi ☰-dan sonra, öz sətrində (sahib 2026-11-19: Telegram sətrinin yerinə)');
+  assert.ok(h.indexOf('class="nav-tg" href="/bolme/prezident/" data-act="prez"') > h.indexOf('</details>'), 'Zuğulba Xronikası düyməsi ☰-dan sonra, öz sətrində (sahib 2026-12-10: «Videolentə bax»ın yerinə; 2026-11-19-dan Telegram sətrinin yerində idi)');
   const css = fs.readFileSync(path.join(root, 'assets/app.css'), 'utf8');
   assert.ok(css.includes('.nav-inst{display:none}nav.main .nav-tg{display:none}'), 'masaüstündə nə düymə, nə çağırış');
   assert.ok(css.includes('nav.main>a:not(.ph,.nav-tg){display:none}'), 'telefonda qalan bölmələr ☰-dadır');
@@ -2192,14 +2192,14 @@ test('site language: sports sub-sections read like the Azerbaijani ones — nati
   assert.deepEqual(['Afrika Millətlər Kuboku 2027: seçmə', 'Cənubi Koreya'].map(ru), ['Кубок африканских наций 2027: отбор', 'Южная Корея']);
   assert.deepEqual(['Milli komandalar', 'Uels', 'Bosniya və Herseqovina'].map(tr), ['Milli takımlar', 'Galler', 'Bosna-Hersek']);
 });
-test('Videolent button replaces the Telegram top-10 header line and the video tab opens the feed (owner 2026-11-19: «teleqramda 10 əsas xəbər düyməsi … yerinə videolent izlə düyməsi», «VideoLent İZLƏ düyməsi aşağıda»)', () => {
+test('header line: Zuğulba Xronikası in place of «Videolentə bax» (owner 2026-12-10); the video tab below still opens the feed (owner 2026-11-19: «VideoLent İZLƏ düyməsi aşağıda»)', () => {
   const src = fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8');
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  const btn = '<a class="nav-tg" href="/bolme/video/" data-act="reels"><span>Videolentə bax</span></a>';
+  const btn = '<a class="nav-tg" href="/bolme/prezident/" data-act="prez"><span>Zuğulba Xronikası</span></a>';
   const tab = '<a href="/bolme/video/" data-tab="video" data-act="reels">';
   // index.html-in sabit qabığı: hazır ilk ekranın xəbər mətni yoxlamaya qarışmır (düymələr qabıqdadır; ilk ekranı app.js yazır, o da yoxlanır).
   for (const [name, text] of [['app.js', src], ['index.html (hazır qabıq)', qabiq(html)]]) {
-    assert.ok(text.includes(btn), name + ': başlıqda Videolent düyməsi');
+    assert.ok(text.includes(btn) && !text.includes('<span>Videolentə bax</span>'), name + ': başlıqda Zuğulba düyməsi, Videolent sətri yoxdur');
     assert.ok(text.includes(tab) && text.includes('<span>Videolent</span></a>'), name + ': aşağı menyuda Videolent');
     assert.ok(!text.includes('Günün 10 əsas xəbəri — Telegram-da'), name + ': köhnə Telegram sətri yoxdur');
   }
@@ -3370,16 +3370,18 @@ test('article page lists up to 3 related stories by rare shared title words, not
   assert.doesNotMatch(articleView('g'),/xeber\/h\//,'«mühüm açıqlama» kimi ümumi sözlər əlaqə deyil');
   assert.doesNotMatch(articleView('f0'),/xeber\/f\d+\//,'eyni adlı fərqli görüşlər bir-birinə bağlanmır');
 });
-test('owner 2026-11-07: on a phone the Zuğulba block is a closed header that opens on tap; ☰ is gold', () => {
-  const ctx = app(), { S } = ctx.api;
+test('owner 2026-12-10: on a phone Zuğulba is the gold line under the menu (in place of «Videolentə bax») and opens as a window that «back» closes; ☰ is gold', () => {
+  const ctx = app();
   const block = vm.runInContext('prezBlock', ctx);
   assert.match(block([]), /^<section class="prez"><div class="prez-h">/);
-  S.prezOpen = true;
-  assert.match(block([]), /^<section class="prez open">/, 'açıq qalır (yenidən çəkilişdə bağlanmır)');
   const css = fs.readFileSync(path.join(root, 'assets/app.css'), 'utf8'), js = fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8');
-  assert.ok(css.includes('.prez-h h2{font-size:clamp(15px,6vw,25px);letter-spacing:0;min-width:0}') && css.includes('.prez:not(.open) .prez-body{display:none}'), 'telefonda bağlı: bir sırada ad, say və ox (kart böyümür)');
-  assert.ok(js.includes('<span class="prez-long">Zuğulba Xronikası</span>') && css.includes('.prez:not(.open) .prez-n,.prez:not(.open) .prez-h .btn{display:none}') && js.includes('href="/bolme/prezident/">Hamısı →</a>') && !css.includes('@media(max-width:420px),(min-width:901px){.prez-long'), 'sahib: bağlı halda yalnız «Zuğulba Xronikası», açılanda say və «Hamısı →»');
-  assert.ok(js.includes('const h = innerWidth <= 600 && e.target.closest?.(".prez-h"); if (h && !e.target.closest(".btn"))'), 'başlığa basanda açılır, «Hamısı →» bölməyə aparır');
+  // Əvvəl (2026-11-07) telefonda ana səhifədə bağlı başlıq idi, basanda açılırdı; keçid də gedirdi — «geri» açıq paneli qaytarırdı, ikinci
+  // «geri» saytdan çıxarırdı. İndi ana səhifədəki blok telefonda gizlidir, menyunun altındakı qızılı sətir pəncərə açır.
+  assert.ok(css.includes('@media(max-width:600px){.top2 .prez{display:none}}') && !css.includes('.prez:not(.open)'), 'telefonda ana səhifədəki blok yoxdur (sətrə köçdü)');
+  assert.ok(!js.includes('innerWidth <= 600 && e.target.closest?.(".prez-h")'), 'köhnə aç-bağla tutucusu yoxdur');
+  assert.ok(js.includes('else if (act === "prez") { e.preventDefault(); import("./zugulba.js?v=1").then(m => m.open(prezBlock(prezHome(S.data?.articles || []), 1)))'), 'sətir pəncərə açır (tənbəl modul)');
+  assert.ok(block([{ id: 'a', category: 'prezident', title: 'X', source: 'president.az', sourceUrl: 'https://president.az/1', publishedAt: new Date().toISOString() }], 1).includes('class="pcard'), 'pəncərə üçün bütöv siyahı (gec doldurma yox)');
+  assert.ok(css.includes('.nav-tg>span::before{content:"★"}') && css.includes('background:linear-gradient(#ffe39a,#f0bd45)'), 'qızılı sətir, ulduzla');
   assert.ok(css.includes('nav.main .nav-more>summary{display:flex;align-items:center;') && css.includes('nav.main .nav-more>summary::before{content:"";width:26px;height:4px;background:currentColor;box-shadow:0 -9px,0 9px;color:var(--primary)}') && css.includes('nav.main{position:relative;padding-right:42px}nav.main .nav-more{display:flex;position:absolute;right:0;top:3px;bottom:3px}'), '☰ fonsuz, sağda iki sətir hündürlüyündə, üstdən-altdan bir az içəri (sahib 2026-11-10)');
 });
 test('owner 2026-11-07: a shared social post opens hours/days later (archive, selected post first)', () => {
