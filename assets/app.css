@@ -1028,7 +1028,7 @@ html:not([data-fs="0"],[data-fs="1"],[data-fs="2"]) .hrow>.topbar>.wrap{flex-wra
 .ticker .lbl .mo{flex:none;width:22px;height:22px;padding:0;border-radius:99px;background:#ffffff22;color:#fff;font-size:11px;line-height:1}
 .ticker .run.still .track{animation:none}
 .ticker .run.still{overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y;cursor:auto}
-@media(max-width:600px){.top2 .prez{display:none}}
+@media(max-width:600px){.prez-h{gap:6px}.prez-h h2{font-size:clamp(15px,6vw,25px);letter-spacing:0;min-width:0}.top2 .prez{display:none}#nav .prez{flex:1;padding:3px 10px;background-color:var(--card)}.nav-tg .prez-h{padding-bottom:0;border:0;cursor:pointer}.nav-tg .prez-h h2{flex:1;line-height:1.15}.nav-tg .prez-h h2 a{flex:1;text-align:center;font:inherit;padding:0;color:inherit}.nav-tg .prez-h h2::after{content:"▾";flex:none;width:14px;font-size:14px;color:var(--primary)}}
 .prez-pause{flex:none;width:24px;height:24px;padding:0;border:1px solid var(--border);border-radius:50%;background:var(--card);color:var(--fg);font-size:11px;line-height:1}
 @media(hover:none){.prez-pause{display:none}}
 /* «Son xəbərlər» Gündəmdən aydın xətlə ayrılır */
@@ -1121,8 +1121,6 @@ nav.main .nav-inst[hidden],.inst .install-btn,.nav-inst .ni-f{display:none}
 nav.main{grid-row:3;position:static;padding:7px 0 0}nav.main>a.ph,nav.main .nav-inst{min-height:32px}
 nav.main .nav-more{left:var(--gutter);right:auto;top:0;bottom:auto;height:50px}nav.main .nav-more>summary{padding:0}nav.main .nav-more>summary::before{height:3px;box-shadow:0 -8px,0 8px;color:var(--fg)}
 nav.main .nav-tg{display:flex;flex:1 0 100%;padding:4px 2px 8px}
-nav.main .nav-tg>span{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:40px;box-sizing:border-box;background:linear-gradient(#ffe39a,#f0bd45);border:2px solid #c9961c;border-radius:99px;color:#3b2a00;font-size:18px;font-weight:800;text-transform:uppercase;box-shadow:0 1px 5px #0003}
-nav.main .nav-tg>span::before{content:"★"}
 }
 @media(max-width:600px){/* Rəsmi hesablar (sahibin qeydi 2026-11-04): işarələr */
 .prez .soc-links{flex-direction:column;flex-wrap:nowrap;overflow:visible;align-items:stretch;gap:6px;margin:4px 0 8px}
@@ -1175,4 +1173,4 @@ nav.main .nav-more>summary{padding:0 8px}
 .pop-on.pop-up::after{top:auto;bottom:100%;border:8px solid transparent;border-bottom:0;border-top-color:var(--pop)}
 /* Kənar blok çəkilmir (sürət 11-24) */#view>section,#view>.lazy-sec,#view>details,#footer,.grid>.card,.latest-grid>.card{content-visibility:auto;contain-intrinsic-block-size:auto 360px}#view>:has(details[open]),#view>#vlent,.card:has(details[open]){content-visibility:visible}
 [data-bolme]:not([data-bolme=iqtisadiyyat]) #markets{display:none}
-@media(max-width:720px){[data-bolme] .sub-rows .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}[data-bolme] .sub-rows .pill{flex:none}}
+[data-bolme=sondeqiqe]{--sec:#be2323}[data-bolme=gundem]{--sec:#065da0}[data-bolme=siyaset]{--sec:#62368c}[data-bolme=iqtisadiyyat]{--sec:#566213}[data-bolme=idman]{--sec:#137738}[data-bolme=bolgeler]{--sec:#65452a}[data-bolme=sosial]{--sec:#19385f}[data-bolme=prezident]{--sec:#8e6300}[data-bolme=cemiyyet]{--sec:#006e64}[data-bolme=dunya]{--sec:#006f8c}[data-bolme=medeniyyet]{--sec:#8b2d72}[data-bolme=heyat]{--sec:#ad4a00}[data-bolme=tehsil]{--sec:#474698}[data-bolme=video]{--sec:#981c48}[data-bolme] #sitehead{background:var(--sec)}[data-bolme] nav.main>a{background:#0003;color:#fff}[data-bolme] nav.main a.on{background:#111;color:#fff}[data-bolme] .topbar{--muted:#fff}

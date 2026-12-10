@@ -1549,7 +1549,7 @@ function renderNav() {
   const h = `<a href="#/" class="${cur === "/" ? "on" : ""}">Baş səhifə</a>` + primary.map(slug => link(CATS.find(c => c.slug === slug))).join("") + extra +
     `<button type="button" class="nav-inst" data-act="install"${installBtn() ? "" : " hidden"}><span class="ni-s">📲 Ana ekrana</span><span class="ni-f">Ana ekrana əlavə et</span></button>` +
     `<details class="nav-more"><summary aria-label="Bütün bölmələr">☰ Hamısı</summary><div class="nav-more-pop">${CATS.map(c => link(c)).join("")}<a href="#/secilmis">☆ Saxlanmış xəbərlər</a><a href="#/bolmeler">Bölmələri tənzimlə</a></div></details>` +
-    `<a class="nav-tg" href="/bolme/prezident/" data-act="prez"><span>Zuğulba Xronikası</span></a>`; // sahib 2026-12-10: «Videolentə bax»ın yerinə; telefonda pəncərə (zugulba.js)
+    `<div class="nav-tg">${PREZ_BAR_GET()}</div>`; // sahib 2026-12-10: «Videolentə bax» sətrinin yerinə Zuğulba Xronikası — kartın öz zolağı, olduğu kimi
   if (h === S.navH) return;
   S.navH = $("#nav").innerHTML = h;
   afterPaint(fitNav);
@@ -1623,7 +1623,7 @@ function bindNavPop() {
       if (name !== undefined && name !== pop.dataset.tab && (!name || SUB_TABS[slug]?.some(t => t.name === name))) later(() => show(slug, name), wait);
       return;
     }
-    const item = e.target.closest("#nav a:not(.nav-tg), #nav summary"); // Videolent düyməsi bölmə deyil: alt panel açılmır
+    const item = e.target.closest("#nav>a, #nav .nav-more-pop a, #nav summary"); // telefonun Zuğulba zolağı (.nav-tg) bölmə menyusu deyil: alt panel açılmır
     clearTimeout(preT); // niyyətlə əvvəlcədən yükləmə: kursor keçiddə 120 ms dayananda
     if (!item) { if (!pop.hidden) later(hide, 220); return; }
     const h = hashOf(item); // keçidlər /bolme/<ad>/ olandan bəri bu şərt heç vaxt ödənmirdi: kompüterdə İdman/Bölgələr menyusu açılmırdı
@@ -2062,7 +2062,11 @@ function lateFill() {
   list.forEach(t => { const c = lateContent(t); if (!c) return; S.tr?.(c); [...c.children].forEach(rememberSrc); lateSwap(t, c); });
   setupStrips(document.querySelectorAll(".hero-strip")); setupHeroImages(); setupFeatureLents(); settle();
 }
-function prezBlock(list, whole) {
+// Zuğulba Xronikasının başlıq zolağı (telefonda bağlı kart bu zolaqdır; menyuda da eyni zolaq — sahib 2026-12-10).
+const PREZ_H2 = () => `<h2>${STAR}<a href="/bolme/prezident/" aria-label="Zuğulba Xronikası"><span class="prez-long">Zuğulba Xronikası</span><span class="prez-short">Zuğulba</span></a></h2>`;
+let PREZ_BAR_HTML;
+const PREZ_BAR_GET = () => (PREZ_BAR_HTML ||= `<section class="prez"><div class="prez-h">${PREZ_H2()}</div></section>`);
+function prezBlock(list) {
   // Şəkil: öz, alts və ya og keşi.
   const card = (a, i) => {
     const [pic, ...rest] = imageCandidates(a);
@@ -2071,8 +2075,8 @@ function prezBlock(list, whole) {
     // Kart keçiddir, «Paylaş» kənarda.
     return `<article class="pcard${pic ? " has-img" : ""}" data-cat="${esc(a.category)}"><a class="pcard-hit" href="${safeHref(a.sourceUrl)}" ${OUT}>${thumb}<span class="x"><span class="t">${isFirstLady(a) ? `<em class="tag">Birinci xanım</em>` : ""}${txt(a.title)}</span><span class="meta"><span class="src">${sourceName(shownSource(a))}</span><time>${ago(a.publishedAt)}</time></span></span></a>${shareBtn(a)}</article>`;
   };
-  const cards = whole ? list.map(card).join("") : late(list.map(card), PREZ_FIRST_IMAGES);
-  return `<section class="prez"><div class="prez-h"><h2>${STAR}<a href="/bolme/prezident/" aria-label="Zuğulba Xronikası"><span class="prez-long">Zuğulba Xronikası</span><span class="prez-short">Zuğulba</span></a></h2>
+  const cards = late(list.map(card), PREZ_FIRST_IMAGES);
+  return `<section class="prez"><div class="prez-h">${PREZ_H2()}
     <span class="prez-n">Son <b>${list.length}</b> xəbər</span>
     <span class="links">${PREZ_LINKS.map(l => `<a href="${l.url}" ${OUT}>${l.name}</a>`).join("")}</span>
     <button type="button" class="prez-pause" data-prez-pause aria-pressed="false" aria-label="Zuğulba lentini dayandır" title="Lenti dayandır">Ⅱ</button><a class="btn" href="/bolme/prezident/">Hamısı →</a></div>
@@ -2884,6 +2888,7 @@ function trackEvent(path, a) {
   gaQ.push([visitPath(), document.title, void 0, path, a]); gaFlush();
   try { window.goatcounter?.count?.({ path, title: path, event: true, no_session: true, referrer: "" }); } catch {}
 }
+addEventListener("click", e => { if (e.target.closest?.(".nav-tg .prez-h") && !e.target.closest("a")) location.hash = "#/bolme/prezident"; }); // zolağın boş yeri də Zuğulbanı açır
 // Orta düymə (auxclick, button 1) də keçiddir; sağ düymə (2) sayılmır. «click» yalnız sol düymədə gəlir: bir klik bir hadisədir.
 for (const t of ["click", "auxclick"]) addEventListener(t, e => { const a = e.target.closest?.("a"); if (!a || a.dataset.act) return; /* data-act: keçidi onClick idarə edir (Videolent) */ if (a.target === "_blank") { if (a.host && a.host !== location.host && e.button < 2) trackEvent("out-" + a.host, a); return; } if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; const h = a.getAttribute("href") || ""; if (h.startsWith("#") && offRoot()) { e.preventDefault(); if (h.startsWith("#/")) location.hash = h; else document.getElementById(h.slice(1))?.focus(); return; } /* <base> kökdür: «#…» səhifədən çıxarmasın («Məzmuna keç» də) */ const m = /^\/((xeber|bolme)\/(?!(?:namaz|hava|mezenne)\/)[^/?#]+)/.exec(a.getAttribute("href")); /* namaz, hava, mezenne tətbiqin bölməsi deyil, ayrıca səhifədir */ if (m) { e.preventDefault(); location.hash = "#/" + m[1]; } }, true);
 function closeSharePop() { document.querySelector(".sharepop")?.remove(); document.querySelector(".pop-on.sh-on")?.classList.remove("pop-on", "sh-on", "pop-up"); }
@@ -3064,7 +3069,6 @@ function onClick(e) {
   else if (act === "clear-saved") { if (confirm("Bütün seçilmişlər silinsin?")) { storage.removeItem(SAVE_KEY); renderView(); } }
   else if (act === "find") { $("#sitehead")?.classList.add("q-open"); const q = $("#q"); q?.focus(); q?.scrollIntoView({ block: "center" }); }
   else if (act === "reels") { e.preventDefault(); import("./lent.js?v=1").then(m => m.open(S)).catch(() => {}); }
-  else if (act === "prez") { e.preventDefault(); import("./zugulba.js?v=1").then(m => m.open(prezBlock(prezHome(S.data?.articles || []), 1))).catch(() => { location.hash = "#/bolme/prezident"; }); }
   else if (act === "follow") import("./follow.js?v=9").then(m => m.openFollow(t, trackEvent, chromeLink)).catch(() => alert("İzləmə paneli açılmadı. Yenidən cəhd edin."));
   else if (act === "lang") { S.langOpen = !S.langOpen; renderTopbar(); }
   else if (act === "motion") toggleMotion();
