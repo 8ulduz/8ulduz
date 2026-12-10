@@ -652,7 +652,9 @@ async function xElement(ctx, { a, id, r = null }) {
   if (!/^[A-Za-z0-9_]{1,20}$/.test(hesab)) return { yox: "X hesabı oxunmadı" };
   const c = clean(r?.c), src = clean(tw?.text).replace(/https?:\/\/\S+/g, " ").replace(/\s+/g, " ").trim(), link = `https://x.com/${hesab}/status/${id}`;
   const n = clean(r?.n) || clean(tw?.author?.name) || hesab;
-  if (!c && src.length < 20) return { yox: "paylaşımın mətni çox qısadır, izah yazmağa fakt yoxdur — video Videolentdədirsə ekran şəklini göndərin" };
+  // Qısa mətn rədd səbəbi deyil (sahib, 2026-12-10 — @tnglngx480156, çincə 13 simvol: «Tapılmadı … mətni çox qısadır»): sahibin videosunda
+  // izahı sosial-video kadrdan və danışığın yazısından yazır (video-dunya.cjs gorunti: sahib). Mətn heç yoxdursa — mənbə sətri yerinə hesabın adı.
+  if (!c && !src) return { yox: "paylaşımda heç bir mətn yoxdur — videonun nə olduğunu bir cümlə ilə yazıb linklə birlikdə göndərin" };
   const yox = qaydaYox(ctx, { id, title: c || src, n, link });
   if (yox) return { yox };
   const m = [r?.m, istiM(ctx, hesab)].find(x => M_IZINLI.has(String(x || ""))) || "maraqli";

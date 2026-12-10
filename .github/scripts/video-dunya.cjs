@@ -467,7 +467,8 @@ function xNamizedler(items, { state = {}, now = Date.now(), policy, o = xOptions
     if (!(k > 0) || !Number.isFinite(at) || at - now > 600e3) continue;
     if (!yalniz && !hovuz && (!(Number(x.v) >= o.minV || erken || gundem) || (now - at > o.maxAgeH * 3600e3 && !gundem))) continue;
     if (!yalniz && !hovuz && o.dxDeq && yasD > o.dxDeq && !gundem) continue;   // təzəlik: DX_YAS_DEQ (180) dəqiqədən köhnə X videosu getmir (gündəm istisnadır)
-    if ((fx ? c.length < 20 : c.length < X_IZAH_MIN || c.length > X_IZAH_MAX) || (deny && deny.test(x.a)) || (kenar && kenar.test(c)) || M.yayim({ title: c }, D)) continue;
+    // Sahibin videosu (yalniz): paylaşımın qısa mətni rədd səbəbi deyil — izah kadrdan və danışıqdan (sahib, 2026-12-10).
+    if ((fx ? c.length < (yalniz ? 1 : 20) : c.length < X_IZAH_MIN || c.length > X_IZAH_MAX) || (deny && deny.test(x.a)) || (kenar && kenar.test(c)) || M.yayim({ title: c }, D)) continue;
     if (!yalniz && (state.xv?.[id] || state.v?.[id] || state.skip?.[id])) continue;
     const ist = istiqamet(c, D, { x: true });
     // Heyvan, təbiət, kosmos — insan hadisəsi olmadan yox (profil, 2026-11-26). Əl ilə seçimdə (sahibin göstərdiyi video, 2026-12-01: it
@@ -848,10 +849,13 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   // Cümlə sayı aralıqdan kənardırsa (koordinator, 2026-12-02 — Ms. Rachel, iş 46855737527: «cümlə sayı 6 (3–5)»): Gemini-dən bir dəfə
   // «dəqiq N cümlə, faktları dəyişmə» istənir. Kod cümlə kəsib qısaltmır (fakt itə bilər), qapı yumşalmır: ikinci cavab da eyni
   // yoxlamalardan keçməlidir, birinci cümlə (izah) dəyişməz qalmalıdır, keçməsə element əvvəlki kimi rədd olunur. Hər iki cavab jurnalda.
-  const say = /^cümlə sayı (\d+) \((\d+)–(\d+)\)$/.exec(String(d.why || ""));
-  if (say && env.GEMINI_API_KEY) {
-    const [n, lo, hi] = say.slice(1).map(Number), N = n > hi ? hi : lo, ilk = cumleler(d.text)[0] || "";
-    log(`X videosu: cümlə sayı ${n} (${lo}–${hi}) — birinci cavab: «${d.text}»; Gemini-dən bir dəfə dəqiq ${N} cümlə istənir`);
+  // Mətn bir az qısadırsa (sahib, 2026-12-10 — Arda Güler, @lvntozrn: «uzunluq 161 (180–750)», «169» — iki cəhd yandı, video getmədi):
+  // eyni yol — bir cümlə artıq istənir (5-ə qədər), qapı yumşalmır: ikinci cavab da bütün yoxlamalardan keçməlidir.
+  const say = /^cümlə sayı (\d+) \((\d+)–(\d+)\)$/.exec(String(d.why || "")), uz = !say && /^uzunluq (\d+) \((\d+)–(\d+)\)$/.exec(String(d.why || ""));
+  const uzN = uz && Number(uz[1]) < Number(uz[2]) ? Math.min(X_HED.sentMax, cumleler(d.text).length + 1) : 0;
+  if ((say || uzN > cumleler(d.text).length) && env.GEMINI_API_KEY) {
+    const [n, lo, hi] = say ? say.slice(1).map(Number) : [cumleler(d.text).length, uzN, uzN], N = say ? (n > hi ? hi : lo) : uzN, ilk = cumleler(d.text)[0] || "";
+    log(`X videosu: ${say ? `cümlə sayı ${n} (${lo}–${hi})` : `mətn qısadır (${d.why})`} — birinci cavab: «${d.text}»; Gemini-dən bir dəfə dəqiq ${N} cümlə istənir`);
     const raw2 = await VS.gemini(xSayPromptOf(d.text, N, ilk, D), env.GEMINI_API_KEY, f, log, env);
     let t2 = "";
     try { t2 = VS.dilLatin(clean(JSON.parse(String(raw2).replace(/^```(?:json)?\s*|\s*```$/g, "")).text)); } catch {}
@@ -1182,7 +1186,9 @@ function sahibUzunlar(state, { items = sahibOxu(), maxS = 176 } = {}) {
 // Uğursuz cəhd: tr — Türkiyə payına görə (cəhd sayılmır, sabah); gec — müvəqqəti (Gemini cavab vermir / kvota, fayl alınmadı: cəhd
 // sayılmır, SAHIB_ARA_DEQ sonra yenidən — 01.12 axşamı Gemini-nin günlük limiti bitmişdi, kvota Bakı vaxtı ~12:00-da yenilənir); yoxsa n
 // artır. Qaytarır: son cəhd idimi.
-const SAHIB_GEC = /Gemini|GEMINI|kvota|limit|fayl alınmadı|indi yoxlanmır|bu dövrənin|TimeoutError|ENOTFOUND|ECONNRESET/;
+// «kadrlar yoxlanmadı (cavab JSON deyil)» — Gemini-nin pozuq cavabı (sahib, 2026-12-10: Arda Güler videosu bu səbəblə 3-cü cəhd sayılıb
+// birdəfəlik rədd olundu, sahibə «şərhə yetən faktlı … video alınmadı» yazıldı): cəhd deyil, müvəqqəti xətadır.
+const SAHIB_GEC = /Gemini|GEMINI|kvota|limit|fayl alınmadı|indi yoxlanmır|bu dövrənin|kadrlar yoxlanmadı|cavab JSON deyil|TimeoutError|ENOTFOUND|ECONNRESET/;
 // Sərt qapının rəddi (sahib, 2026-12-07: «video hazırlanmır … 2 saatdır» — sahibin X linki 2129610709592142131, @bpthaber: Decision-un
 // azyaşlı sualı 0,52 ≥ 0,45, iş 47807311256): qapının hökmü kadrın özündəndir, bir saat sonra da eynidir — 3 × 60 dəqiqə gözləmək əvəzinə
 // element ilk rədddə bağlanır (n = SAHIB_CEHD), səbəb sahibin botuna dərhal yazılır (sosial-video.cjs sahibXeta → sahib-bot.cjs getmedi).

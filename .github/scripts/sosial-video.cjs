@@ -911,7 +911,7 @@ const sahibUzunYazildi = new Set();
 // Səbəb: əvvəl konkret sətir (ötürülür, indi yoxlanmır …), yoxdursa ümumi («bu dövrədə …»). 01.12, 19:22 (iş 46721145018): «kadr cümləsi alınmadı
 // (Gemini cavab vermir)» yerinə ümumi sətir yazılırdı — müvəqqəti xəta tanınmırdı, cəhd sayılırdı.
 // Kanal elementi (sahibin botu: t.me / instagram.com linki): kanal yolunun əl ilə seçim sətirləri (video-kanal.cjs elNamized, hazirla).
-const SAHIB_SEBEB = /X videosu: (ötürülür|indi yoxlanmır|əl ilə seçim|fayl alınmadı)|::warning::X videosu|kanal videosu: (əl ilə|ötürülür|fayl alınmadı|Instagram|t\.me)|::warning::kanal videosu/, SAHIB_SEBEB_UMUMI = /X videosu: (bu dövrədə|bu dövrənin)|kanal videosu: /;
+const SAHIB_SEBEB = /X videosu: (ötürülür|indi yoxlanmır|əl ilə seçim|fayl alınmadı|kadrlar yoxlanmadı)|::warning::X videosu|kanal videosu: (əl ilə|ötürülür|fayl alınmadı|Instagram|t\.me)|::warning::kanal videosu/, SAHIB_SEBEB_UMUMI = /X videosu: (bu dövrədə|bu dövrənin)|kanal videosu: /;
 async function sahibSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla = VD.xHazirla, novbe = VD.sahibNovbe, articles = [], kanalHazirla = VK.hazirla, kanalPolicy = policy }) {
   if (env.SAHIB_NOVBE === "0") return null;
   for (const s of VD.sahibUzunlar(state, { maxS: sahibMaxS() })) if (!sahibUzunYazildi.has(s)) { sahibUzunYazildi.add(s); log(`video: sahibin növbəsi — ${s}`); }

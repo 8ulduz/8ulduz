@@ -552,3 +552,21 @@ test("sahib-bot: X API layer (bearer from the secret) reads users/by/username + 
   assert.ok(SB.xAdayi(r.posts[0], "Chiny chyba trochę przesadzają... 😜")?.bal >= 0.95);
   assert.match(s.calls[0].opt.headers.authorization, /^Bearer b$/);
 });
+
+// Sahib, 2026-12-10 (@tnglngx480156, çincə 13 simvol): «Tapılmadı … paylaşımın mətni çox qısadır» — sahibin videosunda izahı sosial-video
+// kadrdan və danışıqdan yazır (video-dunya.cjs gorunti: sahib); bot qısa mətnə görə rədd etmir. Mətn heç yoxdursa — səbəb aydın yazılır.
+test("sahib-bot: an owner's X link with a very short caption is queued (the video job writes the text from frames and speech); no caption at all says so", async () => {
+  const nv = saxtaNovbe(), s = saxta([[/api\.fxtwitter\.com\/SomeUser\/status\/2130121434395766903/, () => res(tweet({ text: "感觉能躲掉第一个已经很牛了" }))],
+    [/api\.fxtwitter\.com\/SomeUser\/status\/2130121434395766904/, () => res(tweet({ text: "https://t.co/abc" }))], [/reels\.json/, () => res({ items: [] })]]);
+  const ctx = ctxOf({ fetch: s.f, novbe: nv });
+  let out = await SB.isle(msg(SAHIB, "https://x.com/SomeUser/status/2130121434395766903/video/1?s=19"), ctx);
+  assert.match(out[0].text, /^✅ Növbəyə düşdü \(1-ci\): @SomeUser — 感觉能躲掉第一个已经很牛了/);
+  assert.deepEqual([nv.data.items[0].fx, nv.data.items[0].src], [1, "感觉能躲掉第一个已经很牛了"]);
+  out = await SB.isle(msg(SAHIB, "https://x.com/SomeUser/status/2130121434395766904"), ctx);
+  assert.match(out[0].text, /^❌ Tapılmadı \/ növbəyə düşmədi: paylaşımda heç bir mətn yoxdur/);
+  const VD = require("../.github/scripts/video-dunya.cjs");
+  const it = { id: "2130121434395766903", a: "SomeUser", n: "S", u: MP4, t: new Date(NOW - 3600e3).toISOString(), v: 10, m: "maraqli", fx: 1, src: "感觉能躲掉第一个已经很牛了" };
+  const o = VD.xOptions({});
+  assert.equal(VD.xNamizedler([it], { now: NOW, policy: () => false, o, yalniz: it.id }).length, 1, "sahibin videosu qısa mətnlə də namizəddir");
+  assert.equal(VD.xNamizedler([it], { now: NOW, policy: () => false, o }).length, 0, "adi X videosunda qısa mətn həddi qalır");
+});
