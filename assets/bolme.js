@@ -36,9 +36,9 @@ function css() {
     + ":root[data-bolme] #view>.page-h h1{color:var(--sec)}:root[data-bolme] #view>.page-h{border-left:5px solid var(--sec);padding-left:10px}"
     + ":root[data-bolme] .sub-rows .pill.on{background:var(--sec);border-color:var(--sec);color:#fff}"
     + ":root[data-bolme] .sub-rows .pill:not(.on){border-color:color-mix(in srgb,var(--sec) 35%,transparent)}"
-    // Telefonda alt bölmələr bir sətirdə, yana sürüşür (videodakı kimi).
-    + "@media(max-width:720px){:root[data-bolme] .sub-rows .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}"
-    + ":root[data-bolme] .sub-rows .chips::-webkit-scrollbar{display:none}:root[data-bolme] .sub-rows .pill{flex:none}}";
+    + ":root[data-bolme] .sub-rows .chips::-webkit-scrollbar{display:none}";
+  // Telefonda alt bölmələrin bir sətirdə durması app.css-dədir: burada (xəbərlərdən sonra) olsaydı idmanın 3–4 sətirlik çipləri bir sətrə
+  // yığılanda səhifə 105 px sıçrayırdı (sürət ölçüsü, CLS 0,059).
   document.head.append(st);
 }
 

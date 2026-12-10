@@ -1175,3 +1175,4 @@ nav.main .nav-more>summary{padding:0 8px}
 .pop-on.pop-up::after{top:auto;bottom:100%;border:8px solid transparent;border-bottom:0;border-top-color:var(--pop)}
 /* Kənar blok çəkilmir (sürət 11-24) */#view>section,#view>.lazy-sec,#view>details,#footer,.grid>.card,.latest-grid>.card{content-visibility:auto;contain-intrinsic-block-size:auto 360px}#view>:has(details[open]),#view>#vlent,.card:has(details[open]){content-visibility:visible}
 [data-bolme]:not([data-bolme=iqtisadiyyat]) #markets{display:none}
+@media(max-width:720px){[data-bolme] .sub-rows .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}[data-bolme] .sub-rows .pill{flex:none}}

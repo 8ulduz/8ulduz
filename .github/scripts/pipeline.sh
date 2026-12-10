@@ -114,7 +114,7 @@ trap cleanup EXIT
 # Şəbəkə asılsa gh sonsuz gözləyə bilər: axın onu gözləməməlidir.
 gh_t() { timeout -k 5 15 "$GH" "$@"; }
 # Xəbər lentini oxuyan proses repo açarını görməsin.
-py_t() { env -u GH_TOKEN -u GITHUB_TOKEN timeout -k 5 "$@"; }
+py_t() { env -u GH_TOKEN -u GITHUB_TOKEN -u R2_ENDPOINT -u R2_ACCESS_KEY_ID -u R2_SECRET_ACCESS_KEY timeout -k 5 "$@"; }
 
 copy_code() { # $1 mənbə, $2 hədəf, $3 köçürülməyən fayl (boşdursa hamısı köçür)
   local f
@@ -497,8 +497,13 @@ milli_step() {
 # 2026-11-29 (sürət): öz döngüsündədir (isit_loop). Yavaş dövrədə 4–8 dəqiqədən bir işləyirdi: təzə xəbərin şəklini oxucu isitmədən
 # qabaq soyuq wsrv.nl-dən alırdı (jurnal: isitmə çatanda yeni şəkillər artıq «r2» idi — oxucu soruşmuşdu).
 sekil_isit() {
+  # Şəkil zavodu (sahib 2026-12-10: «şəkil ani olmur»): wsrv.nl Worker-i bloklayır (403), şəkli özümüz kiçildib R2-yə yazırıq — Worker onu
+  # R2-dən verir. R2 açarları yalnız bu prosesə gedir. Açar və ya Pillow yoxdursa heç nə etmir. İsitmədən əvvəl: isitmə hazır şəkli soruşsun.
+  if [ -n "${R2_ACCESS_KEY_ID:-}" ]; then
+    env -u GH_TOKEN -u GITHUB_TOKEN timeout -k 5 60 "$PY" "$REPO_DIR/.github/scripts/sekil_zavod.py" "$WORK/data" "$STATE/sekil-zavod.json" || echo "şəkil zavodu xəta verdi"
+  fi
   [ -n "${IMG_HOST:-}" ] && command -v node >/dev/null 2>&1 || return 0
-  env -u GH_TOKEN -u GITHUB_TOKEN timeout -k 5 45 node "$REPO_DIR/.github/scripts/sekil-isit.cjs" "$REPO_DIR" "$WORK/data/first.json" "$STATE/sekil-isit.json" || echo "şəkil isitməsi xəta verdi"
+  env -u GH_TOKEN -u GITHUB_TOKEN -u R2_ENDPOINT -u R2_ACCESS_KEY_ID -u R2_SECRET_ACCESS_KEY timeout -k 5 45 node "$REPO_DIR/.github/scripts/sekil-isit.cjs" "$REPO_DIR" "$WORK/data/first.json" "$STATE/sekil-isit.json" || echo "şəkil isitməsi xəta verdi"
   return 0
 }
 
