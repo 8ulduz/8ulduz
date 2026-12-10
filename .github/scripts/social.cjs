@@ -289,7 +289,12 @@ function networks(env = process.env) {
     } });
   if (env.FB_PAGE_ID && env.FB_PAGE_TOKEN) {
     const graphRoot = `https://graph.facebook.com/${env.FB_GRAPH_VERSION || "v27.0"}/`, graph = `${graphRoot}${encodeURIComponent(env.FB_PAGE_ID)}`;
+    // Oxunan xəbərin hamısı (sahib, 2026-12-10: «pensiya oxunan xəbərdir. oxunan xəbərlərin hamısını Facebooka göndərmək lazımdır»; seçim:
+    // «6+ sayt»). Əvvəl Facebook ümumi qayda ilə gedirdi — dövrədə 1 post, 18 dəqiqə ara: 10.12-də gündə 10 post, 6+ saytda yazılan xəbər
+    // isə saatda ~7 idi (pensiya xəbəri növbədə qalıb 3 saatda köhnəldi). İndi: FB_MIN_SOURCES (6) saytda yazılan hər xəbər, dövrədə
+    // FB_PER_RUN (3)-ə qədər, postlar arası FB_MIN_GAP_MIN (5) dəqiqə. Eyni mövzu və oxşar başlıq qaydası, saytın qaydası dəyişmir.
     list.push({ name: "facebook", token: env.FB_PAGE_TOKEN,
+      minSources: num(env.FB_MIN_SOURCES, 6), perRun: num(env.FB_PER_RUN, 3), gapMin: num(env.FB_MIN_GAP_MIN, 5),
       // Sirrə istifadəçi açarı da yazıla bilər (2026-11-05 belə oldu: #200 «requires ... with page token»): ondan səhifə açarı alınır.
       // Səhifə açarı ilə bu sorğu access_token qaytarmır, onda açar olduğu kimi qalır.
       // Sorğu alınmasa (şəbəkə xətası, Graph xətası) Facebook bu dövrədə ötürülür, ::warning:: ilə (koordinator, 2026-12-06): əvvəl səssizcə
@@ -561,7 +566,7 @@ async function run({ articles, digestIndex = [], env = process.env, now = Date.n
     const sec = Math.floor(now / 1000), byId = new Map((articles || []).map(a => [a.id, a]));
     const recent = Object.entries(done).filter(([id, t]) => byId.has(id) && sec - t < TOPIC_H * 3600).map(([id]) => topicOf(byId.get(id), Date.parse(byId.get(id).publishedAt) / 1000 || sec));
     for (const a of mine(early)) {
-      if (n >= opt.perRun) break;
+      if (n >= (net.perRun ?? opt.perRun)) break;
       if (done[a.id] || (!a.digest && done[titleKey(a)])) continue;
       const topic = !a.digest && topicOf(a, Date.parse(a.publishedAt) / 1000 || sec);
       if (topic && recent.some(t => sameTopic(t, topic))) { done[a.id] = sec; log(`${net.name}: eyni mövzu artıq paylaşılıb, ötürülür — ${clean(a.title)}`); continue; }

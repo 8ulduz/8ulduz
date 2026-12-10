@@ -6,7 +6,7 @@ name: Profillərdə paylaş
 on:
   # Əsas tətik: xəbər pipeline-ı main-ə yazandan 90 s sonra bu işi dispatch edir (pipeline.sh publish_main, ~10 dəqiqədə bir).
   # GitHub cron-u saatlarla gecikir/atılır (2026-11-05: :47 və :07 gəlmədi), Pages yayımı workflow_run başlatmır; cron ehtiyatdır.
-  # Postlar arası fasilə social.cjs-dədir (SOCIAL_MIN_GAP_MIN, 18 dəq; Instagram IG_MIN_GAP_MIN, 120 dəq; Telegram 80 dəq, gündə ≤10): saatda ən çox 3 post.
+  # Postlar arası fasilə social.cjs-dədir (SOCIAL_MIN_GAP_MIN, 18 dəq; Instagram IG_MIN_GAP_MIN, 120 dəq; Telegram 80 dəq, gündə ≤10; Facebook 6+ sayt, dövrədə ≤3, 5 dəq).
   schedule:
     - cron: "7,27,47 * * * *"
   workflow_dispatch:
@@ -114,6 +114,10 @@ jobs:
           # 8ulduz.az/ig/ siyahısı 2026-12-01-dən yenilənmir (profil keçidi sayta aparır); 1 — yenidən yenilənir (social.cjs).
           IG_SIYAHI: ${{ vars.IG_SIYAHI }}
           SOCIAL_PER_RUN: ${{ vars.SOCIAL_PER_RUN }}
+          # Facebook: 6+ saytda yazılan hər xəbər (sahib, 2026-12-10), dövrədə 3-ə qədər, 5 dəqiqə ara — social.cjs.
+          FB_MIN_SOURCES: ${{ vars.FB_MIN_SOURCES }}
+          FB_PER_RUN: ${{ vars.FB_PER_RUN }}
+          FB_MIN_GAP_MIN: ${{ vars.FB_MIN_GAP_MIN }}
           # Siyahı boşdursa (keş itib) bu dövrə heç nə paylaşılmır (social.cjs seedCold); 1 — məqsədli sıfırlamada dərhal paylaş.
           SOCIAL_COLD: ${{ vars.SOCIAL_COLD }}
           # Instagram-ı söndürmək: Variables INSTAGRAM=0 (docs/sosial-paylasma.md «Instagram»). 2026-11-29-a qədər bu sətir yox idi, açar işləmirdi.
