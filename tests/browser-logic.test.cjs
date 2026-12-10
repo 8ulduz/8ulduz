@@ -359,7 +359,7 @@ test('phone nav: one row of four sections and ☰ that opens every section in a 
   assert.ok(h.includes('class="nav-inst" data-act="install">'), 'Chrome təklif verəndə düymə görünür');
   assert.ok(h.includes('<span class="ni-s">📲 Ana ekrana</span><span class="ni-f">Ana ekrana əlavə et</span>'), 'dar ekranda qısa, 400 px-dən enli ekranda tam yazı (işarəsiz: «et» kəsilirdi, sahib 2026-11-16)');
   assert.ok(fs.readFileSync(path.join(root, 'assets/app.css'), 'utf8').includes('nav.main>a.ph,nav.main .nav-inst{flex:1 1 auto;min-width:0;overflow:hidden}'), 'düymə və bölmələr yeri mətnə görə bölür, heç biri kəsilmir');
-  assert.ok(h.indexOf('class="nav-tg" href="/bolme/prezident/" data-act="prez"') > h.indexOf('</details>'), 'Zuğulba Xronikası düyməsi ☰-dan sonra, öz sətrində (sahib 2026-12-10: «Videolentə bax»ın yerinə; 2026-11-19-dan Telegram sətrinin yerində idi)');
+  assert.ok(h.indexOf('<div class="nav-tg"><section class="prez"><div class="prez-h">') > h.indexOf('</details>'), 'Zuğulba Xronikası düyməsi ☰-dan sonra, öz sətrində (sahib 2026-12-10: «Videolentə bax»ın yerinə; 2026-11-19-dan Telegram sətrinin yerində idi)');
   const css = fs.readFileSync(path.join(root, 'assets/app.css'), 'utf8');
   assert.ok(css.includes('.nav-inst{display:none}nav.main .nav-tg{display:none}'), 'masaüstündə nə düymə, nə çağırış');
   assert.ok(css.includes('nav.main>a:not(.ph,.nav-tg){display:none}'), 'telefonda qalan bölmələr ☰-dadır');
@@ -2195,11 +2195,11 @@ test('site language: sports sub-sections read like the Azerbaijani ones — nati
 test('header line: Zuğulba Xronikası in place of «Videolentə bax» (owner 2026-12-10); the video tab below still opens the feed (owner 2026-11-19: «VideoLent İZLƏ düyməsi aşağıda»)', () => {
   const src = fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8');
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  const btn = '<a class="nav-tg" href="/bolme/prezident/" data-act="prez"><span>Zuğulba Xronikası</span></a>';
+  const btn = '<div class="nav-tg"><section class="prez"><div class="prez-h"><h2><svg';
   const tab = '<a href="/bolme/video/" data-tab="video" data-act="reels">';
   // index.html-in sabit qabığı: hazır ilk ekranın xəbər mətni yoxlamaya qarışmır (düymələr qabıqdadır; ilk ekranı app.js yazır, o da yoxlanır).
   for (const [name, text] of [['app.js', src], ['index.html (hazır qabıq)', qabiq(html)]]) {
-    assert.ok(text.includes(btn) && !text.includes('<span>Videolentə bax</span>'), name + ': başlıqda Zuğulba düyməsi, Videolent sətri yoxdur');
+    assert.ok(text.includes(name === 'app.js' ? '`<div class="nav-tg">${PREZ_BAR_GET()}</div>`' : btn) && !text.includes('<span>Videolentə bax</span>'), name + ': başlıqda Zuğulba zolağı, Videolent sətri yoxdur');
     assert.ok(text.includes(tab) && text.includes('<span>Videolent</span></a>'), name + ': aşağı menyuda Videolent');
     assert.ok(!text.includes('Günün 10 əsas xəbəri — Telegram-da'), name + ': köhnə Telegram sətri yoxdur');
   }
@@ -3370,18 +3370,17 @@ test('article page lists up to 3 related stories by rare shared title words, not
   assert.doesNotMatch(articleView('g'),/xeber\/h\//,'«mühüm açıqlama» kimi ümumi sözlər əlaqə deyil');
   assert.doesNotMatch(articleView('f0'),/xeber\/f\d+\//,'eyni adlı fərqli görüşlər bir-birinə bağlanmır');
 });
-test('owner 2026-12-10: on a phone Zuğulba is the gold line under the menu (in place of «Videolentə bax») and opens as a window that «back» closes; ☰ is gold', () => {
+test('owner 2026-12-10: on a phone the Zuğulba bar itself (unchanged) sits in place of «Videolentə bax»; tapping opens the Zuğulba section, one «back» returns home; ☰ is gold', () => {
   const ctx = app();
   const block = vm.runInContext('prezBlock', ctx);
   assert.match(block([]), /^<section class="prez"><div class="prez-h">/);
   const css = fs.readFileSync(path.join(root, 'assets/app.css'), 'utf8'), js = fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8');
   // Əvvəl (2026-11-07) telefonda ana səhifədə bağlı başlıq idi, basanda açılırdı; keçid də gedirdi — «geri» açıq paneli qaytarırdı, ikinci
-  // «geri» saytdan çıxarırdı. İndi ana səhifədəki blok telefonda gizlidir, menyunun altındakı qızılı sətir pəncərə açır.
-  assert.ok(css.includes('@media(max-width:600px){.top2 .prez{display:none}}') && !css.includes('.prez:not(.open)'), 'telefonda ana səhifədəki blok yoxdur (sətrə köçdü)');
-  assert.ok(!js.includes('innerWidth <= 600 && e.target.closest?.(".prez-h")'), 'köhnə aç-bağla tutucusu yoxdur');
-  assert.ok(js.includes('else if (act === "prez") { e.preventDefault(); import("./zugulba.js?v=1").then(m => m.open(prezBlock(prezHome(S.data?.articles || []), 1)))'), 'sətir pəncərə açır (tənbəl modul)');
-  assert.ok(block([{ id: 'a', category: 'prezident', title: 'X', source: 'president.az', sourceUrl: 'https://president.az/1', publishedAt: new Date().toISOString() }], 1).includes('class="pcard'), 'pəncərə üçün bütöv siyahı (gec doldurma yox)');
-  assert.ok(css.includes('.nav-tg>span::before{content:"★"}') && css.includes('background:linear-gradient(#ffe39a,#f0bd45)'), 'qızılı sətir, ulduzla');
+  // «geri» saytdan çıxarırdı. İndi həmin zolaq (dəyişmədən — sahib 2026-12-10: «kartını dəyişmisən. Dəyişməməli idin») menyunun altındadır,
+  // toxunanda Zuğulba bölməsi açılır və heç nə açıq qalmır: bir «geri» ana səhifədir.
+  assert.ok(css.includes('.top2 .prez{display:none}') && css.includes('.nav-tg .prez-h h2 a{flex:1;text-align:center'), 'telefonda kartın zolağı menyunun altındadır');
+  assert.ok(!js.includes('innerWidth <= 600 && e.target.closest?.(".prez-h")') && !js.includes('act === "prez"'), 'aç-bağla tutucusu və pəncərə yoxdur');
+  assert.ok(js.includes('if (e.target.closest?.(".nav-tg .prez-h") && !e.target.closest("a")) location.hash = "#/bolme/prezident";'), 'zolağın hər yeri Zuğulbanı açır');
   assert.ok(css.includes('nav.main .nav-more>summary{display:flex;align-items:center;') && css.includes('nav.main .nav-more>summary::before{content:"";width:26px;height:4px;background:currentColor;box-shadow:0 -9px,0 9px;color:var(--primary)}') && css.includes('nav.main{position:relative;padding-right:42px}nav.main .nav-more{display:flex;position:absolute;right:0;top:3px;bottom:3px}'), '☰ fonsuz, sağda iki sətir hündürlüyündə, üstdən-altdan bir az içəri (sahib 2026-11-10)');
 });
 test('owner 2026-11-07: a shared social post opens hours/days later (archive, selected post first)', () => {
