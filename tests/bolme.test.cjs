@@ -27,7 +27,9 @@ test("bölmə: alt bölmələr app.js-in SUB_TABS və mövzu xəritəsinə serve
   const js = read("assets/app.js");
   assert.ok(js.includes('if (topic.tp) return !!a.tp?.includes(topic.tp);'), "çip serverin etiketi ilə süzür");
   assert.ok(js.includes('if (slug !== "bolgeler") { // idman və alt bölməsi olan hər bölmə'), "süzgəc hər bölmədə");
-  assert.ok(js.includes('if (r.name === "section") { de.dataset.bolme = r.slug; setTimeout(() => import("./bolme.js?v=1")'), "modul yalnız bölmədə, sonra");
+  assert.ok(js.includes('if (r.name === "section") { de.dataset.bolme = r.slug; if (S.data) setTimeout(() => import("./bolme.js?v=1")'), "işarə dərhal, modul yalnız bölmədə və xəbərlərdən sonra");
+  assert.ok(read("index.html").includes('var bm = location.hash.match(/^#\\/bolme\\/([a-z]+)/); if (bm) document.documentElement.dataset.bolme = bm[1];'), "birbaşa keçiddə işarə ilk boyadan əvvəl (valyuta sətri sıçramır)");
+  assert.ok(read("updater.py").includes('<script>document.documentElement.dataset.bolme="__SLUG__";location.hash||'), "statik bölmə səhifəsində də");
   assert.ok(read("assets/app.css").includes("[data-bolme]:not([data-bolme=iqtisadiyyat]) #markets{display:none}"), "bölmədə valyuta sətri örtülür (İqtisadiyyatdan başqa)");
   assert.ok(!read("index.html").includes("bolme.js"), "ilk açılışa düşmür");
 });

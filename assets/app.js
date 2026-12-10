@@ -2761,7 +2761,10 @@ function renderView() {
   try {
     const v = $("#view");
     const onlyFirst = S.partial && !partialOk();
-    const r = route();
+    const r = route(), de = document.documentElement;
+    // Bölmənin işarəsi məlumatı gözləmir (sahib 2026-12-10: bölmədə valyuta sətri örtülür; xəbərlər gələndə gizlənsəydi səhifə sıçrayardı — CLS);
+    // rəng və alt bölmələr (bolme.js) xəbərlər gələndən sonra.
+    if (r.name === "section") { de.dataset.bolme = r.slug; if (S.data) setTimeout(() => import("./bolme.js?v=1").then(m => m.add(r.slug, SUB_TABS, SPORT_BY_NAME) && (S.viewPage = null, renderView(), renderNav())).catch(() => {})); } else delete de.dataset.bolme;
     // Paylaşılan keçid: tam lent gözlənilmir (loadShared).
     const shared = r.name === "team" || r.name === "article" && S.sharedStory?.id === r.id;
     // Hazır ilk ekran: məlumat gələnə qədər durur.
@@ -2785,8 +2788,7 @@ function renderView() {
     S.viewHome = home;
     const tab = r.name === "saved" ? "saved" : r.name === "traffic" ? "traffic" : r.name === "section" && r.slug === "video" ? "video" : r.name === "home" && !S.q ? "home" : "";
     document.querySelectorAll(".tabbar [data-tab]").forEach(el => el.classList.toggle("on", el.dataset.tab === tab));
-    const de = document.documentElement; de.classList.toggle("r-tix", r.name === "traffic");
-    if (r.name === "section") { de.dataset.bolme = r.slug; setTimeout(() => import("./bolme.js?v=1").then(m => m.add(r.slug, SUB_TABS, SPORT_BY_NAME) && (S.viewPage = null, renderView(), renderNav())).catch(() => {})); } else delete de.dataset.bolme; // sahib 2026-12-10: bölmənin rəngi, alt bölmələri (bura xəbərlər gələndən sonra çatılır) // sahib 2026-11-16: Tıxac-İndi-də son dəqiqə zolağı və valyuta sətri gizlidir (app.css .r-tix)
+    de.classList.toggle("r-tix", r.name === "traffic"); // sahib 2026-11-16: Tıxac-İndi-də son dəqiqə zolağı və valyuta sətri gizlidir (app.css .r-tix)
     highlightSearch();
   } finally { countVisit(); }
 }

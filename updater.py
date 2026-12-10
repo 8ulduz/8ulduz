@@ -7765,7 +7765,7 @@ _SECTION_HTML = """<!doctype html>
     <script src="../../assets/content-policy.js" defer></script>
     <script type="module" src="../../assets/app.min.js"></script>
     <!-- Köhnə kod (işçinin keşi) marşrutu yalnız hash-dan oxuyur: ünvan yolu qalır, yeni kod hash-ı dərhal silir -->
-    <script>location.hash||history.replaceState(null,"",location.pathname+location.search+"#/bolme/__SLUG__")</script>
+    <script>document.documentElement.dataset.bolme="__SLUG__";location.hash||history.replaceState(null,"",location.pathname+location.search+"#/bolme/__SLUG__")</script>
   </head>
   <body>
     <div id="app">
