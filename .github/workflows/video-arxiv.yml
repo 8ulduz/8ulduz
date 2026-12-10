@@ -73,6 +73,25 @@ jobs:
             .github/video-dil/
             .github/scripts/social.cjs
             data/video-arxiv.json
+            .github/scripts/az-movzu.cjs
+            .github/scripts/dil-qrammatika.cjs
+            .github/scripts/paylasim-nezaret.cjs
+            .github/scripts/qadaga.cjs
+            .github/scripts/saglamliq.cjs
+            .github/scripts/topics.cjs
+            .github/scripts/video-blok.cjs
+            .github/scripts/video-eman.cjs
+            .github/scripts/video-kanal.cjs
+            .github/scripts/video-menbe.cjs
+            .github/scripts/video-ortuk.cjs
+            .github/scripts/video-qoruyucu.cjs
+            .github/scripts/video-serhed.cjs
+            .github/scripts/video-sonra.cjs
+            .github/scripts/video-tekrar.cjs
+            .github/scripts/video-turkiye.cjs
+            .github/scripts/video-xeber.cjs
+            .github/scripts/video-yazi.cjs
+            .github/scripts/youtube.cjs
           sparse-checkout-cone-mode: false
       # Gemini dəftəri (2026-12-03 auditi, boşluq 7): bu iş əvvəl dəftərsiz idi — sərfi ortaq kvotada görünmürdü, pay qapısı yox idi.
       # İndi canlı dəftər (video keşindən, yalnız oxu) işin dəftərinə başlanğıc nüsxə və baza kimi qoyulur; iş qeyri-vacibdir
