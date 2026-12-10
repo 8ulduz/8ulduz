@@ -39,6 +39,7 @@ CANDIDATES = [
     ("OpenLigaDB ÇL", "https://api.openligadb.de/getmatchdata/ucl", {}, "işlədirik: qollar"),
     ("worldcup26.ir meta", "https://worldcup26.ir/get/soccer/meta", {}, "açarsız (açıq mənbəli layihə)"),
     ("worldcup26.ir PL", f"https://worldcup26.ir/get/soccer/eng.1/scoreboard?dates={D8}", {}, ""),
+    ("UEFA livescore", "https://match.uefa.com/v5/livescore", {}, "updater.uefa_live_rows"),
     ("UEFA match API", "https://match.uefa.com/v5/matches?competitionId=1&limit=20&offset=0&order=DESC", {}, "uefa.com-un öz API-si (sənədsiz)"),
     ("Premyer Liqa pulselive", "https://footballapi.pulselive.com/football/fixtures?comps=1&page=0&pageSize=20&sort=desc&statuses=L,C",
      {"Origin": "https://www.premierleague.com", "Referer": "https://www.premierleague.com/"}, "premierleague.com-un öz API-si (sənədsiz)"),
@@ -94,6 +95,27 @@ def sportscore_detail(rows):
             time.sleep(1)
 
 
+def followups(rows):
+    """Oyunun hadisə sorğuları (sarı kartlar): UEFA və LiveScore-un gedən ilk 3 oyunu. updater.uefa_match_events və
+    updater.ls_incident_events bu cavablarla yoxlanır."""
+    try:
+        uefa = json.loads((OUT / f"{safe_name('UEFA livescore')}.txt").read_text(encoding="utf-8"))
+    except Exception:
+        uefa = []
+    for m in [x for x in uefa if isinstance(x, dict) and x.get("status") in ("LIVE", "FINISHED")][:3]:
+        rows.append(probe(f"UEFA hadisələr {m.get('id')}", f"https://match.uefa.com/v5/matches/{m.get('id')}/events?filter=LINEUP&order=ASC&limit=100&offset=0", {}))
+        time.sleep(1)
+    try:
+        ls = json.loads((OUT / f"{safe_name('LiveScore.com')}.txt").read_text(encoding="utf-8"))
+    except Exception:
+        ls = {}
+    eids = [e.get("Eid") for st in ls.get("Stages") or [] for e in st.get("Events") or []][:3]
+    for eid in eids:
+        rows.append(probe(f"LiveScore hadisələr {eid}", f"https://prod-public-api.livescore.com/v1/api/app/incidents/soccer/{eid}?locale=en", {}))
+        rows.append(probe(f"LiveScore tablo {eid}", f"https://prod-public-api.livescore.com/v1/api/app/scoreboard/soccer/{eid}?locale=en", {}))
+        time.sleep(1)
+
+
 def main():
     rows = []
     for name, url, headers, note in CANDIDATES:
@@ -103,6 +125,7 @@ def main():
         print(f"{row['code']:>3} {row['ms']:>5} ms {row['bytes']:>8} B  {name}  {row['err']}")
         time.sleep(1)
     sportscore_detail(rows)
+    followups(rows)
     (OUT / "netice.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     lines = ["| Mənbə | Kod | ms | Ölçü | Canlı işarəsi | Hadisə sahələri | Qeyd |", "|---|---|---|---|---|---|---|"]
     for r in rows:
