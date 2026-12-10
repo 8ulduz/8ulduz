@@ -99,24 +99,24 @@ test("Meta #4: after the limit answer Instagram accounts are not read for 20 min
   seen.ig = []; seen.hesab = 0;
   logs = await dovre(state, NOW + 45e3, () => ({ media: [] }), seen);
   assert.deepEqual([seen.ig, seen.hesab], [[], 0]);
-  assert.ok(logs.some(s => /kanal videosu: Meta istifadəsi həddə çatıb \(hədd 60%\) — Instagram hesabları 20 dəq oxunmur/.test(s)), logs.join(" | "));
+  assert.ok(logs.some(s => /kanal videosu: Meta istifadəsi həddə çatıb \(hədd 75%\) — Instagram hesabları 20 dəq oxunmur/.test(s)), logs.join(" | "));
   // 21 dəqiqə sonra yenə oxunur.
   logs = await dovre(state, NOW + 21 * 60e3, () => ({ media: [], yuk: 12 }), seen);
   assert.deepEqual(seen.ig, ["baku.ws_official", "oxuaz"]);
   assert.deepEqual(state.hu, { t: T + 21 * 60, p: 12 });
 });
 
-test("Meta #4: x-app-usage at 60% stops the reads (same budget as the account videos, video-hesab.cjs); no Meta request at all when every account was read within INSTAGRAM_OXU_S", async () => {
+test("Meta #4: x-app-usage at 75% stops the reads (same budget as the account videos, video-hesab.cjs); no Meta request at all when every account was read within INSTAGRAM_OXU_S", async () => {
   const seen = { file: cfgFile(), hesab: 0, ig: [] }, state = SV.readState("/yoxdur", NOW);
-  await dovre(state, NOW, () => ({ media: [], yuk: 70 }), seen);
+  await dovre(state, NOW, () => ({ media: [], yuk: 80 }), seen);
   assert.deepEqual(seen.ig, ["baku.ws_official"]);
-  assert.deepEqual(state.hu, { t: T, p: 70 });
-  assert.equal(K.metaYuk(state, NOW + 60e3).startsWith("Meta istifadəsi 70% (hədd 60%)"), true);
+  assert.deepEqual(state.hu, { t: T, p: 80 });
+  assert.equal(K.metaYuk(state, NOW + 60e3).startsWith("Meta istifadəsi 80% (hədd 75%)"), true);
   assert.equal(K.metaYuk(state, NOW + 21 * 60e3), "");
   // Hesab videosu (video-hesab.cjs) eyni state.hu-nu oxuyur və #4-də onu yazır.
   const H = fs.readFileSync(path.join(root, ".github/scripts/video-hesab.cjs"), "utf8");
   assert.match(H, /if \(r\.limit\) \{ state\.hu = \{ t: sec, p: 100 \}; break; \}/);
-  assert.equal(K.YUK_HEDD, 60); assert.equal(K.YUK_DEQ, 20);
+  assert.equal(K.YUK_HEDD, 75); assert.equal(K.YUK_DEQ, 20);
   // Hər iki hesab 60 s əvvəl oxunub (INSTAGRAM_OXU_S 150): hesabın nömrəsi də soruşulmur.
   const s2 = SV.readState("/yoxdur", NOW), seen2 = { file: seen.file, hesab: 0, ig: [] };
   s2.km = { "ig:baku.ws_official": T - 60, "ig:oxuaz": T - 60 };

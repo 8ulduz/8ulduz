@@ -268,14 +268,14 @@ test("dünya videosu: its own pace (16 a day, 45 minutes apart since 2026-11-29;
     const x = { id: "d1".padEnd(16, "0"), tur: "dunya", kind: "dunya", title: "Osloda donmuş göldən it xilas edildi", text: "Mətn.", category: "dunya", source: "Sınaq TV", sourceUrl: "https://tv.example/v/1",
       publishedAt: new Date(NOW).toISOString(), menbeVideo: { file: "klip-menbe.mp4", kredit: "Sınaq TV" } };
     let asked = 0;
-    const got = await SV.sec({ articles: [], env: { VIDEO_ACAR: "1", X_VIDEO: "0", MARAQLI_VIDEO: "0" }, now: NOW, state: st, fetch: async () => ({ ok: false }), cats: [{ slug: "dunya", label: "Dünya" }], dir, log: () => {},
+    const got = await SV.sec({ articles: [], env: { VIDEO_ACAR: "1", X_VIDEO: "0", MARAQLI_VIDEO: "0", ZEMANET: "0" }, now: NOW, state: st, fetch: async () => ({ ok: false }), cats: [{ slug: "dunya", label: "Dünya" }], dir, log: () => {},
       dunya: async a => { asked++; assert.equal(typeof a.policy, "function"); return x; } });
     assert.equal(asked, 1);
     assert.equal(got.bolme, "Dünya"); assert.equal(got.link, "https://8ulduz.az/bolme/dunya/"); assert.equal(got.url, got.link);
     assert.ok(st.dv[x.id] && st.v[x.id] && st._last, "gündəlik həddə və fasiləyə sayılır");
     assert.match(fs.readFileSync(process.env.GITHUB_OUTPUT, "utf8"), /hazir=1\ntur=dunya/);
     // Növbəti pəncərə (30 dəq sonra): dünya videosunun arası (90 dəq) dolmayıb — soruşulmur.
-    await SV.sec({ articles: [], env: { VIDEO_ACAR: "1", X_VIDEO: "0", MARAQLI_VIDEO: "0" }, now: NOW + 31 * 60e3, state: st, fetch: async () => ({ ok: false }), cats: [], dir, log: () => {}, dunya: async () => { asked++; return null; } });
+    await SV.sec({ articles: [], env: { VIDEO_ACAR: "1", X_VIDEO: "0", MARAQLI_VIDEO: "0", ZEMANET: "0" }, now: NOW + 31 * 60e3, state: st, fetch: async () => ({ ok: false }), cats: [], dir, log: () => {}, dunya: async () => { asked++; return null; } });
     assert.equal(asked, 1);
     // Siyahı dv və dm-i saxlayır; paylaşandan sonra mövzu siyahısına düşmür.
     const file = path.join(dir, "state.json");
@@ -608,9 +608,10 @@ test("X: speech — when the post's text is not enough the clip's own speech (tr
   try {
     const sec = Math.floor(NOW / 1000);
     const cagir = async (state, env = {}) => { let asked = 0; const l = [];
-      await SV.sec({ articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0", HESAB_VIDEO: "0", SAHIB_NOVBE: "0", ...env }, now: NOW, state, fetch: async () => ({ ok: false }), cats: [], dir, log: s => l.push(s),
+      await SV.sec({ articles: [], env: { VIDEO_ACAR: "1", MARAQLI_VIDEO: "0", HESAB_VIDEO: "0", SAHIB_NOVBE: "0", ZEMANET: "0", ...env }, now: NOW, state, fetch: async () => ({ ok: false }), cats: [], dir, log: s => l.push(s),
         xvideo: async () => { asked++; return null; }, dunya: async () => null, kanal: async () => null });
       return [asked, l]; };
+    // Adi həddlər (ZEMANET=0); saat geridə qalanda X həddinin genişlənməsi — tests/video-dustur.test.cjs «zəmanət».
     const s1 = SV.readState("/yoxdur", NOW); s1.xv = { a: sec - 600 };
     const [a1, l1] = await cagir(s1);
     assert.equal(a1, 1, l1.join(" | "));

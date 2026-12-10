@@ -51,7 +51,8 @@ const OXU_SAY = 3, IG_OXU_SAY = 2, CEHD = 4, SAHIB_ON = 2, METN_MIN = 60, KLIP_B
 // Graph API-nin saatlıq büdcəsi (x-app-usage; ölçü 2026-11-29: 50 medialıq bir Business Discovery sorğusu vaxt büdcəsinin ~1,6%-i, 40
 // sorğu → 66%). Paylaşım da bu açarla gedir: 100%-də (#4) paylaşım dayanar və tezliyin sığortası (sosial-video.cjs GERI_KOD) işə düşər.
 // Ona görə dövrədə IG_OXU_SAY hesab, səhifədə SEHIFE media; istifadə YUK_HEDD-ə çatıbsa hesablar YUK_DEQ dəqiqə oxunmur (state.hu).
-const YUK_HEDD = 60, YUK_DEQ = 20;
+// Hədd video-kanal.cjs ilə eynidir (75%; sahib, 2026-12-10 — saatın zəmanəti): eyni state.hu, eyni ehtiyat.
+const YUK_HEDD = 75, YUK_DEQ = 20;
 // Bir çağırışın vaxt büdcəsi (saniyə): hər namizəd fayl + danışığın yazısı + Gemini deməkdir (~1 dəq); iş 25 dəqiqə ilə məhduddur və
 // yad örtük rədd edəndə seçim iki dəfə də təkrarlanır (sosial-video.cjs ortukluSec). Büdcə bitəndə qalan namizədlər növbəti dövrəyə qalır.
 const VAXT_S = 210;

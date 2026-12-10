@@ -86,12 +86,13 @@ test("kino: banned films (war, politics, blood) and war/propaganda genres never 
   assert.ok(KAT.yumor.has(K.normal("Bizim Cəbiş müəllim")), "«Bizim Cəbiş müəllim» — yalnız yumor");
 });
 
-test("kino: the same film at most once in 14 days; a banned film or one with every window used is not a candidate", () => {
+test("kino: the same film at most once in 3 days (14 until 2026-12-10); a banned film or one with every window used is not a candidate", () => {
   const kat = { ...KAT, menbeler: [{ ad: "Ulduz", il: 1964, fayllar: [{ sayt: "ok", id: "123456" }] }, { ad: "Yeddi oğul istərəm", il: 1970, fayllar: [{ sayt: "ok", id: "654321" }] }] };
   const o = K.options({ KINO_VIDEO: "1" }), ad = st => K.namizedler({ kat, state: st, now: NOW, o }).map(c => c.film.ad);
   assert.deepEqual(ad({}), ["Ulduz"], "siyasi film siyahıda olsa da namizəd deyil");
-  assert.deepEqual(ad({ kf: { "ulduz|1964": SEC - 13 * 86400 } }), [], "13 gün əvvəl gedib (14 gündə bir)");
-  assert.deepEqual(ad({ kf: { "ulduz|1964": SEC - 15 * 86400 } }), ["Ulduz"]);
+  assert.deepEqual(ad({ kf: { "ulduz|1964": SEC - 2 * 86400 } }), [], "2 gün əvvəl gedib (3 gündə bir)");
+  assert.deepEqual(ad({ kf: { "ulduz|1964": SEC - 4 * 86400 } }), ["Ulduz"]);
+  assert.equal(K.FILM_GUN, 3);
   assert.deepEqual(ad({ kp: { "ulduz|1964": { p: [1, 2], bitdi: SEC } } }), [], "bütün pəncərələr işlənib");
   // Sıra: ən çoxdan getməyən öndədir.
   const iki = { ...KAT, menbeler: [{ ad: "Ulduz", il: 1964, fayllar: [{ sayt: "ok", id: "123456" }] }, { ad: "Sehrli xalat", il: 1964, fayllar: [{ sayt: "ok", id: "223456" }] }] };

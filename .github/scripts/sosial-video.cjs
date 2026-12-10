@@ -262,6 +262,35 @@ function dustur(state, now, env = process.env) {
     : { sira: ["hesab", "dx", "az"], b, d, izah: `Azərbaycan payı dolub (${b.az}/${d.az}) — hesab videosu (vaxtıdırsa), sonra dünya/X (bu saat ${b.dx}/${dxPay}), boş qalsa Azərbaycan` };
 }
 
+// --- Saatın zəmanəti (sahib, 2026-12-10: «saatda 3-4 video … verilməsin üçün əsas yoxdur. Qayda odur ki, bunlar hesablara getməlidir.
+// Necəsini sən tap») -----------------------------------------------------------------------------------------------------------------
+// Ölçü (09.12 11:00 – 10.12 14:00 Bakı, 284 video işinin jurnalı): Instagram-a 28 video getdi — saatda ~1, hədəf 3–4. Namizəd tükənmirdi,
+// həddlər kəsirdi: Azərbaycan hadisəsi və yerli kanal paylaşımı AZ_YAS_DEQ (30) dəqiqədən köhnələn kimi səssiz düşürdü (2056 dəfə «…
+// dəqiqədən təzə xəbəri yoxdur»); kanalları Meta həddi 5–20 dəqiqəlik fasilələrlə oxudurdu (1178 dəfə) — paylaşım oxunana qədər 30
+// dəqiqə keçirdi; X videosu 24 saatda 12-də, hesab videosu 180 dəqiqəlik arada dayanırdı, saat isə boş qalırdı (498 dəfə «uyğun xəbər yoxdur»).
+// Qayda: son 60 dəqiqədə Instagram-a VIDEO_SAAT_MIN (3)-dən az video gedibsə həmin dövrənin axtarışı genişlənir — Azərbaycan hadisəsinin
+// təzəliyi ZEMANET_AZ_DEQ (180), dünya/X-in ZEMANET_DX_DEQ (720) dəqiqə; X gündə ZEMANET_X_GUNDE (40), arası 20 dəq; dünya gündə 30, arası
+// 20 dəq; hesab gündə 16, arası 45 dəq. Təzə namizəd yenə öndədir (sıra yaşın çəkisi ilə — social.cjs tezlik), qapıların heç biri (qayda,
+// dil, kadr, yad örtük, qan, Türkiyə payı, eyni hadisə, Gemini kvota tempi, saatda ən çox 4, videolar arası fasilə) dəyişmir. Saatda 3
+// video olanda adi həddlər qayıdır. Variables-dakı daha geniş dəyər daraldılmır. Söndürmək: ZEMANET=0.
+function zemanet(state, now, env = process.env) {
+  const d = dusturOptions(env), te = S.tezeOptions(env), min = Math.min(num(env.VIDEO_SAAT_MIN, 3), d.saatda);
+  if (!d.on || env.ZEMANET === "0" || !(min > 0) || !te.on) return null;
+  const b = saatBolgu(state, now, env);
+  if (b.cem >= min) return null;
+  const xo = VD.xOptions(env), dq = VD.options(env), ho = VHS.options(env);
+  // Təzəlikdə 0 «hədd yoxdur» deməkdir — genişləndirmə onu həddə çevirmir.
+  const yas = (cur, v) => String(cur === 0 ? 0 : Math.max(cur, v)), ust = (cur, v) => String(Math.max(cur, v)), alt = (cur, v) => String(Math.min(cur, v));
+  const g = {
+    AZ_YAS_DEQ: yas(te.az, num(env.ZEMANET_AZ_DEQ, 180)), DX_YAS_DEQ: yas(te.dx, num(env.ZEMANET_DX_DEQ, 720)),
+    X_GUNDE: ust(xo.perDay, num(env.ZEMANET_X_GUNDE, 40)), X_ARA_MIN: alt(xo.gapMin, 20),
+    DUNYA_GUNDE: ust(dq.perDay, 30), DUNYA_ARA_MIN: alt(dq.gapMin, 20),
+    HESAB_GUNDE: ust(ho.perDay, 16), HESAB_ARA_MIN: alt(ho.gapMin, 45),
+  };
+  return { b, min, env: { ...env, ...g }, izah: `saatın zəmanəti — son 60 dəqiqədə Instagram-a ${b.cem} video (hədəf ən az ${min}): axtarış genişlənir — `
+    + `Azərbaycan hadisəsi ${g.AZ_YAS_DEQ} dəq, dünya/X ${g.DX_YAS_DEQ} dəq təzəlikdə, X gündə ${g.X_GUNDE} (ara ${g.X_ARA_MIN} dəq), dünya gündə ${g.DUNYA_GUNDE}, hesab gündə ${g.HESAB_GUNDE} (ara ${g.HESAB_ARA_MIN} dəq); təzə namizəd yenə öndədir` };
+}
+
 // Facebook növbəsi: 24 saatda FB_GUNDE (30, rəsmi Reels API həddi) — saatda ~2. Güclü video (qaynar, xəbər, kanal, hava) son FB
 // videosundan FB_ARA_MIN (25) dəqiqə sonra gedir, qalanı (dünya, X, hesab) FB_ZEIF_ARA_MIN (40) sonra: pay əvvəl güclüyə çatır, ilk 30
 // təsadüfi olmur. Boş sətir — gedir; yoxsa səbəb. Əl ilə seçilən kanal paylaşımı (x.elIle; koordinator, 2026-11-30 — silinmiş videonun
@@ -313,7 +342,7 @@ function readState(file, now) {
     // Hesab videosu (video-hesab.cjs): arxivdən də götürür — gedən video 400 gün (hv), rədd olunan 60 gün (hx) yadda qalır; hc: hesabın
     // arxiv kursoru, hs: hesab → son videosunun vaxtı (eyni hesab dalbadal getmir), hu: Graph API istifadəsinin son ölçüsü,
     // ho: hesab → { n, t } — klipi dalbadal yad örtükdən rədd olunan hesab (VHS.ortukReddi; paylaşılanda sıfırlanır).
-    // Kino videosu (video-kino.cjs): gedən klip 400 gün (kv), rədd olunan 60 gün (kx), film → son vaxt 30 gün (kf; 14 günlük qayda),
+    // Kino videosu (video-kino.cjs): gedən klip 400 gün (kv), rədd olunan 60 gün (kx), film → son vaxt 30 gün (kf; film arası qaydası — video-kino.cjs FILM_GUN),
     // kd: nüsxənin dili və keyfiyyəti (60 gün; rusca dublyaj, < 480p atılır), kp: filmin yoxlanmış pəncərələri (400 gün; eyni səhnə təkrar gəlmir), kk: Wikidata-nın film yaddaşı (30 gün; tapılmayan 3 gün).
     kv: uzun(s.kv, 400), kx: uzun(s.kx, 60), kf: uzun(s.kf, 30),
     // kg: kinonun Gemini günü { g: UTC günü, n: uğurlu sorğu, s: son alınmayan cəhd } (VKN.options gunGemini, tekrarMin) — 2 gün.
@@ -2100,6 +2129,9 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
   // Öz görüntülü yerli xəbər (sahib, 2026-11-27, «A»): mənbə səhifəsində hadisənin öz video faylı olan xəbər X və dünya videosundan
   // əvvəl gedir (2 mənbə bəs edir, pick kadr). Onların gündəlik həddi və arası dəyişmir: pəncərəni növbəti dəfəyə saxlayırlar.
   // memo: bu dövrədə yoxlanan mənbə səhifələri (adi seçimdə bir də oxunmur).
+  // Saatın zəmanəti (zemanet): saat hədəfdən geridədirsə bu dövrənin namizəd axtarışı genişlənmiş həddlərlə gedir (qapılar eynidir).
+  const Z = !only && post && ["", "avtomatik"].includes(tur) ? zemanet(state, now, env) : null;
+  if (Z) { log(`video: ${Z.izah}`); env = Z.env; }
   const xArgs = { articles, env, now, state, f, policy, cats, dir, log, arxiv, only, opt, post, menbe, kadr, sekil, memo: new Map() };
   // Gündəlik düstur: avtomatik seçimdə növlərin sırası saatın bölgüsünə görədir (dustur). Əl ilə növ və xəbər — aşağıdakı əvvəlki yol.
   const D = !only && ["", "avtomatik"].includes(tur) ? dustur(state, now, env) : null;
@@ -2971,7 +3003,7 @@ async function main() {
   process.exitCode = 2;
 }
 
-module.exports = { dogrulaSec, DOGRULA_CEHD, teciliSec, sahibIsBitdi, sahibBitmisIsare, kinoSec, basliqDuzelt, igKodla, igKodlaArgs, IG_720_BPS, vezSifirla, fbSinif, tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, kadrTekrar, KI_H, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
+module.exports = { dogrulaSec, DOGRULA_CEHD, teciliSec, sahibIsBitdi, sahibBitmisIsare, kinoSec, basliqDuzelt, igKodla, igKodlaArgs, IG_720_BPS, vezSifirla, fbSinif, tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, kadrTekrar, KI_H, zemanet, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
   yasSetri, turkiyeOptions, turkiyeSay, turkiyeSira, turkiyeRedd, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, sonVideo, secimNeticesi, SN_DEQ };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });

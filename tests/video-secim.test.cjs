@@ -457,9 +457,10 @@ test("təzəlik: a story with no report younger than AZ_YAS_DEQ gives no video; 
   const yasli = (id, deq, o = {}) => art(id, { publishedAt: new Date(now - deq * 60e3).toISOString(), ...o });
   const run = async (articles, env = {}) => withOutput(async dir => {
     const state = SV.readState("/yoxdur", now), logs = [], n = net(articles);
-    const x = await SV.sec({ articles, env: { ...ENV, ...env }, now, state, fetch: n.f, cats: [], dir, log: s => logs.push(s), kanal: async () => null });
+    const x = await SV.sec({ articles, env: { ...ENV, ZEMANET: "0", ...env }, now, state, fetch: n.f, cats: [], dir, log: s => logs.push(s), kanal: async () => null });
     return { x, logs: logs.join(" | ") };
   });
+  // Adi təzəlik həddi (ZEMANET=0); saat geridə qalanda 180 dəqiqə — tests/video-dustur.test.cjs «zəmanət».
   // 45 dəqiqəlik hadisə (4 mənbə): video yoxdur — əvvəlki qayda (3 saat) ilə gedirdi.
   const a1 = yasli("a1", 45, { title: "Gəncədə iki avtomobil toqquşub", alts: dord });
   let r = await run([a1]);
