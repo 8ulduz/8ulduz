@@ -9,13 +9,17 @@ const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
 const read = f => fs.readFileSync(path.join(root, f), "utf8");
 
-// Yalnız sosial-video.yml (bütün video yolları buradadır). ses-lugat.yml və video-arxiv.yml-də video-ssenari.cjs-in şərti require-ları
-// (gemini-say, video-yazi, video-arxiv) siyahıda yoxdur — onlar orada işlənmir; ayrıca yoxlanmalıdır.
-test("sparse checkout: every local require of a Node script shipped by sosial-video.yml is shipped too (transitively)", () => {
-  const wfs = ["sosial-video.yml", "video-yeniden.yml"];
-  let yoxlanan = 0;
+// Bütün iş axınları, istisnasız (sahib 2026-12-10: «birdəki youtube yə video getmir»). 2026-12-09 #793 video-eman.cjs-i youtube.cjs və
+// tiktok.cjs-ə qoşdu; test yalnız sosial-video.yml və video-yeniden.yml-i yoxlayırdı — youtube.yml və tiktok.yml-in siyahısında
+// video-eman.cjs yox idi, hər yükləmə «Cannot find module './video-eman.cjs'» ilə düşdü (iş 48498742655), bir gün YouTube və TikTok-a
+// video getmədi. PR yoxlaması tam nüsxə ilə işlədiyi üçün tutmadı. Şərti (funksiya içindəki) require-lar da sayılır: indi işlənməsə də
+// ilk dəyişiklikdə işlənə bilər (ses-lugat.yml, video-arxiv.yml-də 20-yə yaxın belə fayl əskik idi).
+test("sparse checkout: every local require of every Node script shipped by any workflow is shipped too (transitively)", () => {
+  const wfs = fs.readdirSync(path.join(root, ".github/workflows")).filter(f => f.endsWith(".yml"));
+  let yoxlanan = 0, axin = 0;
   for (const wf of wfs) {
     for (const m of read(`.github/workflows/${wf}`).matchAll(/sparse-checkout: \|\n([\s\S]*?)\n\s*sparse-checkout-cone-mode/g)) {
+      axin++;
       const list = m[1].split("\n").map(s => s.trim()).filter(Boolean);
       const var_ = p => list.some(e => e === p || (e.endsWith("/") && p.startsWith(e)));
       const novbe = list.filter(p => /^\.github\/scripts\/[\w.-]+\.cjs$/.test(p)), gorulen = new Set(novbe);
@@ -31,5 +35,6 @@ test("sparse checkout: every local require of a Node script shipped by sosial-vi
       }
     }
   }
-  assert.ok(yoxlanan > 30, `${yoxlanan} require yoxlandı`);
+  assert.ok(axin > 20 && yoxlanan > 100, `${axin} siyahı, ${yoxlanan} require yoxlandı`);
+  for (const wf of ["youtube.yml", "tiktok.yml"]) assert.ok(read(`.github/workflows/${wf}`).includes(".github/scripts/video-eman.cjs"), wf);
 });
