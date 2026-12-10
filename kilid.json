@@ -11,6 +11,35 @@
    "i": [],
    "z": [],
    "y": []
+  },
+  {
+   "id": "ae634e98d794bc6d",
+   "run": "48508636286",
+   "t": 1796894026,
+   "title": "Ermənistanda parlamentin iclasında işıqlar sönüb",
+   "ad": [
+    "hrazd",
+    "irəva",
+    "elekt",
+    "stans",
+    "şəbək"
+   ],
+   "b": [],
+   "i": [
+    "açıldı"
+   ],
+   "z": [
+    [
+     "irəva",
+     "elekt",
+     "stans"
+    ],
+    [
+     "elekt",
+     "şəbək"
+    ]
+   ],
+   "y": []
   }
  ]
 }
