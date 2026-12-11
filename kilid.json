@@ -56,6 +56,33 @@
    "i": [],
    "z": [],
    "y": []
+  },
+  {
+   "id": "edc1b8cbfef9ac31",
+   "run": "48746426020",
+   "t": 1796979074,
+   "title": "Bloqer Faiq Erolun reabilitasiya mərkəzinə yerləşdirilməsi barədə məlumat yalandır",
+   "ad": [
+    "faiq",
+    "erolu",
+    "qırmı"
+   ],
+   "b": [
+    "faiq",
+    "erolu"
+   ],
+   "i": [],
+   "z": [
+    [
+     "faiq",
+     "erolu"
+    ],
+    [
+     "faiq",
+     "erolu"
+    ]
+   ],
+   "y": []
   }
  ]
 }
