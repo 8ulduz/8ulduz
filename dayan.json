@@ -1,10 +1,55 @@
 {
  "v": 1,
- "yenilendi": 1797018502,
+ "yenilendi": 1797026325,
  "qv": 2,
- "bloklar": [],
+ "bloklar": [
+  {
+   "acar": "iz:facebook:1470250006171917_122118332349542134:1470250006171917_122118545925542134",
+   "tip": "iz",
+   "bitir": 1797112714,
+   "iz": {
+    "ad": [
+     "benya",
+     "netan",
+     "kness",
+     "qadi",
+     "ayzen"
+    ],
+    "b": [
+     "netan"
+    ],
+    "z": [
+     [
+      "benya",
+      "netan"
+     ],
+     [
+      "netan",
+      "kness",
+      "qadi",
+      "ayzen"
+     ],
+     [
+      "qadi",
+      "ayzen"
+     ],
+     [
+      "benya",
+      "netan"
+     ]
+    ]
+   },
+   "sebeb": "facebook: eyni hadisə 939 dəqiqə arayla (ortaq adlar: netan, qadi, ayzen, benya); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.facebook.com/122115190077542134/posts/122118332349542134",
+    "https://www.facebook.com/122115190077542134/posts/122118545925542134"
+   ],
+   "t": 1797026325
+  }
+ ],
  "gorulen": {
   "video:instagram:18145820962618613:17992508999884104": 1796793310,
-  "video:instagram:18116279378224954:18181072207458562": 1796996102
+  "video:instagram:18116279378224954:18181072207458562": 1796996102,
+  "iz:facebook:1470250006171917_122118332349542134:1470250006171917_122118545925542134": 1797026325
  }
 }
