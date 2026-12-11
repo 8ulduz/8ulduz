@@ -2,25 +2,22 @@
  "v": 1,
  "items": [
   {
-   "id": "93f5327d6245fd03",
-   "run": "48765328974",
-   "t": 1796986827,
-   "title": "Paylaşımda uşaqların riyaziyyat dərsləri üçün hazırlanan yeni ixtiranın faydalı olduğu bildirilib",
-   "ad": [],
+   "id": "5f50a96456a03d50",
+   "run": "48784896996",
+   "t": 1796994464,
+   "title": "İranda enerji böhranı dərinləşir – Sabah da iş yerləri bağlı qalacaq",
+   "ad": [
+    "fatim",
+    "mühac"
+   ],
    "b": [],
    "i": [],
-   "z": [],
-   "y": []
-  },
-  {
-   "id": "2b5c36607f816d41",
-   "run": "48768715178",
-   "t": 1796987963,
-   "title": "Ev dizaynını və həyəti üçölçülü formatda hazırlamaq mümkündür",
-   "ad": [],
-   "b": [],
-   "i": [],
-   "z": [],
+   "z": [
+    [
+     "fatim",
+     "mühac"
+    ]
+   ],
    "y": []
   }
  ]
