@@ -2,64 +2,6 @@
  "v": 1,
  "items": [
   {
-   "id": "85c059dea13476d8",
-   "run": "48756190201",
-   "t": 1796982369,
-   "title": "Dünyanın sevimlisinə çevrilən meymun Panç öldü",
-   "ad": [
-    "panç",
-    "itika"
-   ],
-   "b": [
-    "panç"
-   ],
-   "i": [
-    "ölüm"
-   ],
-   "z": [],
-   "y": []
-  },
-  {
-   "id": "f7cd4e817e6f83d0",
-   "run": "48756885576",
-   "t": 1796982743,
-   "title": "Malayziyada avtoyuyanlar müştərinin seçdiyi təmizlik paketi ilə avtomobili yeni vəziyyətə gətiriblər",
-   "ad": [],
-   "b": [],
-   "i": [],
-   "z": [],
-   "y": []
-  },
-  {
-   "id": "e3838424c4904a9e",
-   "run": "48757191393",
-   "t": 1796983103,
-   "title": "Güclü qar səbəbindən Qobustan-Xılmilli avtomobil yolunda hərəkət məhdudlaşıb.",
-   "ad": [
-    "qobus",
-    "xılmi",
-    "yol"
-   ],
-   "b": [
-    "qobus",
-    "xılmi"
-   ],
-   "i": [],
-   "z": [
-    [
-     "qobus",
-     "xılmi"
-    ],
-    [
-     "qobus",
-     "xılmi"
-    ]
-   ],
-   "y": [
-    "qobus"
-   ]
-  },
-  {
    "id": "a962a122c1828bc0",
    "run": "48760899226",
    "t": 1796984599,
@@ -119,6 +61,17 @@
    "i": [
     "ölüm"
    ],
+   "z": [],
+   "y": []
+  },
+  {
+   "id": "93f5327d6245fd03",
+   "run": "48765328974",
+   "t": 1796986827,
+   "title": "Paylaşımda uşaqların riyaziyyat dərsləri üçün hazırlanan yeni ixtiranın faydalı olduğu bildirilib",
+   "ad": [],
+   "b": [],
+   "i": [],
    "z": [],
    "y": []
   }
