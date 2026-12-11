@@ -58,6 +58,52 @@
    "y": [
     "qobus"
    ]
+  },
+  {
+   "id": "a962a122c1828bc0",
+   "run": "48760899226",
+   "t": 1796984599,
+   "title": "Kiyevdə avtomobil partladıldı – Briqada komandiri öldürülüb? – Yenilənib",
+   "ad": [
+    "vital",
+    "kliçk",
+    "silah",
+    "əlahi",
+    "motoa",
+    "briqa",
+    "demed",
+    "kommu",
+    "aleks",
+    "todor"
+   ],
+   "b": [],
+   "i": [
+    "ölüm"
+   ],
+   "z": [
+    [
+     "vital",
+     "kliçk"
+    ],
+    [
+     "əlahi",
+     "motoa",
+     "briqa"
+    ],
+    [
+     "vital",
+     "demed"
+    ],
+    [
+     "aleks",
+     "todor"
+    ],
+    [
+     "vital",
+     "demed"
+    ]
+   ],
+   "y": []
   }
  ]
 }
