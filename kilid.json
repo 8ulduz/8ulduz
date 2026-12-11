@@ -2,36 +2,25 @@
  "v": 1,
  "items": [
   {
-   "id": "caba117960ce7632",
-   "run": "48610942303",
-   "t": 1796926648,
-   "title": "Binyamin Netanyahu İsraildə solçuların İslamçılarla birləşdiyini və ölkəni hədəf aldığını bildirib",
+   "id": "45e90b4c90a71813",
+   "run": "48708942024",
+   "t": 1796962058,
+   "title": "\"Şir evdən getdi\" filmində oğlan çəpərin arxasında dayanır",
    "ad": [
-    "netan",
-    "islam"
+    "şir",
+    "rasim",
+    "ismay"
    ],
    "b": [
-    "netan",
-    "islam"
+    "şir"
    ],
    "i": [],
-   "z": [],
-   "y": []
-  },
-  {
-   "id": "a18a216f005ef84e",
-   "run": "48616030871",
-   "t": 1796928807,
-   "title": "Sanderlend futbol klubu Nyukasl ilə qarşılaşmaya hazırlaşıb",
-   "ad": [
-    "nyuka",
-    "mukie"
+   "z": [
+    [
+     "rasim",
+     "ismay"
+    ]
    ],
-   "b": [
-    "nyuka"
-   ],
-   "i": [],
-   "z": [],
    "y": []
   }
  ]
