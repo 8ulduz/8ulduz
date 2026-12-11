@@ -19,6 +19,40 @@
     ]
    ],
    "y": []
+  },
+  {
+   "id": "c714393c52cff932",
+   "run": "48790313310",
+   "t": 1796996008,
+   "title": "Kiyevdə partlayışda yüksəkvəzifəli hərbçilər həlak oldu",
+   "ad": [
+    "kiyev",
+    "serge",
+    "sirçe",
+    "boqda",
+    "kalin",
+    "vikto",
+    "roman"
+   ],
+   "b": [],
+   "i": [
+    "ölüm"
+   ],
+   "z": [
+    [
+     "serge",
+     "sirçe"
+    ],
+    [
+     "boqda",
+     "kalin"
+    ],
+    [
+     "vikto",
+     "roman"
+    ]
+   ],
+   "y": []
   }
  ]
 }
