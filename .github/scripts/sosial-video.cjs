@@ -327,6 +327,8 @@ function readState(file, now) {
     sq: Object.fromEntries(Object.entries(s.sq && typeof s.sq === "object" ? s.sq : {}).filter(([, o]) => o && sec - Number(o.t) < 14 * 86400)),
     // hd: gedən videoların hadisə izi (hadiseTekrar: id → { t, title, ad, b, i }), HADISE_H saat.
     hd: Object.fromEntries(Object.entries(s.hd && typeof s.hd === "object" ? s.hd : {}).filter(([, o]) => o && sec - Number(o.t) < HADISE_H * 3600)),
+    // ki: gedən videoların kadr izi (kadrTekrar: id → { t, title, dur, h }), KI_H saat.
+    ki: Object.fromEntries(Object.entries(s.ki && typeof s.ki === "object" ? s.ki : {}).filter(([, o]) => o && Array.isArray(o.h) && sec - Number(o.t) < KI_H * 3600)),
     qv: Object.fromEntries(Object.entries(s.qv && typeof s.qv === "object" ? s.qv : {}).filter(([, o]) => o && sec - Number(o.t) < KEEP_S)),
     // fq: bütün qolları yığılmayan futbol nəticələri (videosuz qalan matçlar, gündəlik hesabat).
     fq: Object.fromEntries(Object.entries(s.fq && typeof s.fq === "object" ? s.fq : {}).filter(([, o]) => o && sec - Number(o.t) < KEEP_S)),
@@ -2443,6 +2445,36 @@ async function gramDuzelt(x, { env, f, log }) {
 }
 // Platformaya gedən xəbər obyekti (ig-on; paylas-ın «bir» funksiyasındakı obyektlə eyni olmalıdır — mətn eyni çıxsın).
 const postObj = (x, meta) => ({ ...x, ...(meta.menbeVideo || meta.sekil ? { goruntu: [{ p: "Mənbə" }], goruntuMenbe: meta.goruntu } : {}), cover_s: meta.cover_s, cagiris: meta.cagiris === 1, duration: Number(meta.duration) || 0 });
+// --- Eyni klip (sahib, 2026-12-11 — nəzarətçi: «eyni video 191 dəqiqə arayla (3/3 kadr eyni)», Kiyevdə partlayış: ikinci başlıqda yeni
+// inkişaf var idi və 3 saat keçmişdi, hadiseTekrar buraxdı, klip isə eyni idi — nəzarətçi bütün paylaşımı dayandırdı) ----------------------
+// Paylaşmadan dərhal əvvəl hazır videonun kadr izi nəzarətçinin öz üsulu ilə (paylasim-nezaret.cjs kadrIzi, eyniVideo — eyni kəsik, eyni
+// hədd) son KI_H saatda gedən videolarımızla (state.ki) və nəzarətçinin keşindəki Instagram videoları ilə (NEZARET_KES) tutuşdurulur.
+// Eynidirsə video heç bir şəbəkəyə getmir — bütün paylaşımın dayanması əvəzinə bir video ötürülür. İz alınmasa (ffmpeg yoxdur) yoxlama
+// keçilir, paylaşım dayanmır. Söndürmək: KADR_TEKRAR=0.
+const KI_H = 24;
+function kadrTekrar(dir, state, now, env = process.env, { log = console.log, iz: izOf = null } = {}) {
+  if (env.KADR_TEKRAR === "0") return null;
+  const file = path.join(dir, "video.mp4");
+  if (!izOf && !fs.existsSync(file)) return null;
+  const PN = require("./paylasim-nezaret.cjs");
+  let iz = null;
+  try { iz = (izOf || PN.kadrIzi)(file); } catch {}
+  if (!iz?.h?.length) { log("video: kadr izi alınmadı — eyni klip yoxlanmadı"); return null; }
+  const sec = now / 1000;
+  for (const [id, o] of Object.entries(state?.ki || {})) {
+    if (!o || sec - Number(o.t) >= KI_H * 3600) continue;
+    const n = PN.eyniVideo(o, iz);
+    if (n) return { iz, eyni: `eyni klip ${Math.round((sec - Number(o.t)) / 60)} dəq əvvəl paylaşılıb («${S.clean(o.title || id).slice(0, 80)}», ${n}/3 kadr eyni)` };
+  }
+  let kes = {};
+  try { kes = JSON.parse(fs.readFileSync(env.NEZARET_KES || path.join(".nezaret", "iz.json"), "utf8")); } catch {}
+  for (const [mid, o] of Object.entries(kes && typeof kes === "object" ? kes : {})) {
+    const n = PN.eyniVideo(o, iz);
+    if (n) return { iz, eyni: `eyni klip Instagram-da artıq var (media ${mid}, ${n}/3 kadr eyni)` };
+  }
+  return { iz };
+}
+
 async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: f = globalThis.fetch, log = console.log, blokOxu = VB.oxu, tekrar: tc = null, igSaat = {} }) {
   // İşin saatı: now + keçən vaxt (canlıda now ≈ Date.now(), deməli real saat; testdə verilən now — 2026-12-06: hava-tekrar testi real
   // saatı oxuyan dərcdən əvvəlki yoxlama ucbatından 03.12 16:47 UTC-dən sonra düşürdü).
@@ -2489,6 +2521,13 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   if (!tc && blokCanli(env)) {
     const k = await require("./video-kilid.cjs").tut(x, { env, f, now: saat(), log });
     if (!k.ok) { log(`::error::video: ${k.sebeb} — paylaşılmır`); return { posted: [], failed: [], blok: `kilid: ${k.sebeb}` }; }
+  }
+  // Eyni klip (kadrTekrar): nəzarətçinin «eyni video» qaydası paylaşmadan əvvəl — tutsa yalnız bu video getmir.
+  const ki = !tc && x.tur !== "hava" ? kadrTekrar(dir, state, saat(), env, { log }) : null;
+  if (ki?.eyni) {
+    (state.skip ||= {})[x.id] = Math.floor(saat() / 1000);
+    log(`::error::video: ${ki.eyni} — paylaşılmır (nəzarətçi bütün paylaşımı dayandırardı)`);
+    return { posted: [], failed: [], blok: `eyni klip: ${ki.eyni}` };
   }
   const video = fs.readFileSync(path.join(dir, "video.mp4"));
   // Mənbənin videosu və ya şəkilləri montajda işlənibsə (video.json menbeVideo, sekil) mətndə «Görüntü: <mənbə>»; işlənməyibsə bank kliplərinin krediti qalır.
@@ -2570,6 +2609,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   if (x.sahibBot && res.posted.length) { const ok = await require("./sahib-bot.cjs").paylasildi(env, x, links, f).catch(() => false); log(`video: sahibin tapşırığı paylaşıldı — sahibə ${ok ? "yazıldı" : "yazılmadı (SAHIB_TELEGRAM və ya bot)"}`); }
   // Hadisənin izi (hadiseTekrar): gedən hər video (hava xaric), HADISE_H saat.
   if (res.posted.length && x.tur !== "hava") (state.hd ||= {})[x.id] = { t, title: S.clean(x.title).slice(0, 160), ...hadiseIzi(x) };
+  if (res.posted.length && ki?.iz) (state.ki ||= {})[x.id] = { t, title: S.clean(x.title).slice(0, 160), dur: ki.iz.dur, h: ki.iz.h };
   if (x.tur === "hava") { const d =/^\d{4}-\d{2}-\d{2}$/.test(String(x.gun || "")) ? x.gun : bakuClock(now).day; (state.hava ||= {})[d] = state.hava[d] || t; return res; }
   // Maraqlı video: gündəlik həddə və fasiləyə sayılır (seçimdə yazılıb), xəbər mövzularının siyahısına düşmür.
   if (x.tur === "x") { state.v[x.id] = state.v[x.id] || t; (state.xv ||= {})[x.id] = state.xv[x.id] || t; if (x.movzu) (state.xm ||= {})[x.movzu] = state.xm[x.movzu] || t; return res; }
@@ -2924,7 +2964,7 @@ async function main() {
   process.exitCode = 2;
 }
 
-module.exports = { dogrulaSec, DOGRULA_CEHD, teciliSec, sahibIsBitdi, sahibBitmisIsare, kinoSec, basliqDuzelt, igKodla, igKodlaArgs, IG_720_BPS, vezSifirla, fbSinif, tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
+module.exports = { dogrulaSec, DOGRULA_CEHD, teciliSec, sahibIsBitdi, sahibBitmisIsare, kinoSec, basliqDuzelt, igKodla, igKodlaArgs, IG_720_BPS, vezSifirla, fbSinif, tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, kadrTekrar, KI_H, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
   yasSetri, turkiyeOptions, turkiyeSay, turkiyeSira, turkiyeRedd, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, sonVideo, secimNeticesi, SN_DEQ };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });
