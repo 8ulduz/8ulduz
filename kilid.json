@@ -2,26 +2,30 @@
  "v": 1,
  "items": [
   {
-   "id": "45e90b4c90a71813",
-   "run": "48708942024",
-   "t": 1796962058,
-   "title": "\"Şir evdən getdi\" filmində oğlan çəpərin arxasında dayanır",
+   "id": "4435093c706190d3",
+   "run": "48726017206",
+   "t": 1796971127,
+   "title": "Söküntü zamanı kompensasiya məbləği nə qədər olmalıdır?",
    "ad": [
-    "şir",
-    "rasim",
-    "ismay"
+    "nizam",
+    "sabun",
+    "səbai",
+    "yasam"
    ],
-   "b": [
-    "şir"
-   ],
+   "b": [],
    "i": [],
    "z": [
     [
-     "rasim",
-     "ismay"
+     "nizam",
+     "sabun",
+     "səbai"
     ]
    ],
-   "y": []
+   "y": [
+    "sabun",
+    "səbai",
+    "yasam"
+   ]
   }
  ]
 }
