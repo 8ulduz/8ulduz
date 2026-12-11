@@ -346,6 +346,12 @@ Sahibin Türkiyə videolarının sırası barədə sözü tapılmadı. Məsələ
 - **Kod:** `veb-video.cjs` (720×1280, ≤ 2,8 MB, moov əvvəldə), `assets/vlent.js`.
 - **Test:** `tests/veb-video.test.cjs`, `tests/test_veb_video.py`, `tests/vlent.test.cjs`. Real açılış vaxtını heç bir test ölçmür.
 
+### 34. Saatda 3–4 video və gündə 1–2 kino — zəmanət, tətbiq olunub
+- **Sahib, 2026-12-10:** «saatda 3-4 video, gündə 1-2 azərbaycan kino videosu verilməsin üçün əsas yoxdur. Qayda odur ki, bunlar hesablara getməlidir. Necəsini sən tap.»
+- **Ölçü (09.12 11:00 – 10.12 14:00 Bakı, 284 video işinin jurnalı):** Instagram-a 28 video — saatda ~1. Səbəblər: Azərbaycan hadisəsi və kanal paylaşımı 30 dəqiqədən köhnələn kimi səssiz düşürdü (2056 dəfə); Meta oxuma həddi özümüzün 60%-ində idi və kanallar 5–20 dəqiqə oxunmurdu (1178 dəfə, istifadə həmişə 60–63%); X 24 saatda 12-də, hesab 180 dəqiqəlik arada dayanırdı; kinoda faylı olan 12 filmdən alınanlar 14 gün gözləyirdi, qalanları düşürdü — 10.12-də kino getmədi.
+- **Kod:** `sosial-video.cjs` `zemanet` — son 60 dəqiqədə Instagram-a 3-dən az video gedibsə dövrənin axtarışı genişlənir (Azərbaycan 180 dəq, dünya/X 720 dəq təzəlik; X gündə 40, arası 20 dəq; dünya gündə 30; hesab gündə 16, arası 45 dəq). Təzə namizəd yenə öndədir; qapılar dəyişmir; 3-ə çatanda adi həddlər. `video-kanal.cjs`/`video-hesab.cjs` Meta həddi 75%, kanal sorğusu 8 media. `video-kino.cjs` film arası 3 gün. Söndürmək: `ZEMANET=0`, `KINO_FILM_GUN=14`.
+- **Test:** `tests/video-dustur.test.cjs` («zəmanət»), `tests/video-bosluq.test.cjs`, `tests/video-kanal.test.cjs`, `tests/video-hesab.test.cjs`, `tests/video-kino.test.cjs`.
+
 ## Açıq boşluqlar və plan
 
 | Qayda | Boşluq | Plan |

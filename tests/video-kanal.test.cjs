@@ -327,7 +327,7 @@ test("kanal: Instagram — Business Discovery with our key; only reels with a fi
   assert.equal(q.length, 2, "faylı yoxlanmış hesab + növbədəki bir hesab");
   const u = new URL(q[0]);
   assert.equal(u.pathname, "/v27.0/17841400000000000");
-  assert.equal(u.searchParams.get("fields"), "business_discovery.username(baku.ws_official){username,followers_count,media.limit(12){id,caption,media_product_type,media_type,media_url,permalink,timestamp,like_count,comments_count,view_count}}");
+  assert.equal(u.searchParams.get("fields"), "business_discovery.username(baku.ws_official){username,followers_count,media.limit(8){id,caption,media_product_type,media_type,media_url,permalink,timestamp,like_count,comments_count,view_count}}");
   assert.ok(!logs.join("\n").includes("EAAsinaqTOKEN1234567890"), "açar jurnalda yoxdur");
   assert.ok(logs.some(s => /Instagram @axar\.az oxunmadı — Invalid OAuth access token - \*\*\* is not valid \(#190\)/.test(s)), logs.join(" | "));
   assert.ok(logs.some(s => /@baku\.ws_official — 4 video, 3-i faylla/.test(s)));

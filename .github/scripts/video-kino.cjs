@@ -24,7 +24,7 @@
 //     müharibə səhnəsi (Gemini), xarici mənbə qaydası (qırmızı xətt 2), müxalifət, qumar, söyüş — başlıqda və mətndə;
 //   - istinad videoda (mənbə sətri, video-xeber.cjs film_kredit) və paylaşım mətnindədir; yad loqo və su nişanı yad örtük qapısı ilə
 //     örtülür, örtülməyən klip getmir (sosial-video.cjs ortukluSec);
-//   - təkrar yoxdur: gedən klip 400 gün (state.kv), rədd olunan 60 gün (state.kx), eyni film 14 gündə bir dəfə (state.kf).
+//   - təkrar yoxdur: gedən klip 400 gün (state.kv), rədd olunan 60 gün (state.kx), eyni film 3 gündə bir dəfə (state.kf; 2026-12-10-dək 14 gün).
 // Tezlik: gündə KINO_GUNDE (2), ara KINO_ARA_MIN (360). Canlı paylaşım SÖNDÜRÜLÜB: sahib iki canlı nümunəni (paylas=false) görüb
 // bəyənənə qədər avtomatik seçimdə kino yoxdur. VIDEO_TUR=kino — önizləmə (və əl ilə). Açmaq: Variables KINO_VIDEO=1.
 // Hüquq xəbərdarlığı (Meta Rights Manager, Content ID, TikTok silinməsi): nəzarətçi həmin platformada kinonu dayandırır (video-blok.cjs
@@ -50,7 +50,11 @@ const num = (v, d) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== 
 const idOf = s => crypto.createHash("sha1").update(String(s)).digest("hex").slice(0, 16);
 // Səhnənin uzunluğu: ≥ MIN_S, ≤ MAX_S (sonluqla 3 dəqiqəyə bütöv sığan — video-xeber.cjs SAHIB_MAX_S); USTUN_* aralığı öndədir.
 const MIN_S = 20, MAX_S = 176, USTUN_MIN = 30, USTUN_MAX = 90;
-const FILM_GUN = 14, CEHD = 3, GEMINI_CEHD = 3, VAXT_S = 240, KK_GUN = 30, KK_YOX_GUN = 3, GEMINI_GUN = 12, TEKRAR_MIN = 90, KLIP_GEMINI = 3;
+// Film arası 14 → 3 gün (sahib, 2026-12-10: «gündə 1-2 azərbaycan kino videosu verilməsin üçün əsas yoxdur»): siyahıda faylı olan 12 film
+// var; 14 gündə bir qaydası ilə alınan filmlər (Qaraca qız, O qızı tapın, Arşın mal alan …) iki həftə gözləyirdi, qalan 7-si isə 480p
+// nüsxəsizlik, rusca səs və ya danışıqsız pəncərə ilə düşürdü — 10.12-də bir kino da getmədi, Gemini payı (12) bu filmlərə xərclənib bitdi.
+// Eyni səhnə yenə təkrarlanmır (pəncərələr state.kp, klip 400 gün — kv); 3 gündə 12 filmdən gündə 2 klip üçün 6 film lazımdır.
+const FILM_GUN = 3, CEHD = 3, GEMINI_CEHD = 3, VAXT_S = 240, KK_GUN = 30, KK_YOX_GUN = 3, GEMINI_GUN = 12, TEKRAR_MIN = 90, KLIP_GEMINI = 3;
 const SEBEKE = ["facebook", "instagram", "tiktok", "youtube"];
 
 // Gemini sərfi (sahib, 2026-12-07: «hər gün 2 az kino videosu nooldu?»; həmin gün Gemini limiti bitdi): klip başına ən az sorğu — səhnə
@@ -240,7 +244,7 @@ function pencereAt(dur, at, isl = []) {
   const i = Math.floor((at - BAS_ATLA) / PENCERE_S);
   return i >= 0 && i < n && !isl.includes(i) ? { i, bas: BAS_ATLA + i * PENCERE_S, n } : null;
 }
-// Siyahının mənbələri → namizəd filmlər: qadağan, 14 gün, bütün pəncərələri işlənmiş film yox. Sıra: ən çoxdan getməyən, sonra günün qarışığı.
+// Siyahının mənbələri → namizəd filmlər: qadağan, film arası (FILM_GUN), bütün pəncərələri işlənmiş film yox. Sıra: ən çoxdan getməyən, sonra günün qarışığı.
 function namizedler({ kat, state, now, o = options() }) {
   const out = [], sec = now / 1000, gun = Math.floor(now / 86400e3);
   for (const m of kat.menbeler) {
@@ -734,7 +738,7 @@ async function hazirlaIc({ now, state, env, f, policy, dir, log, zorla, file, de
   const kat = (deps.siyahi || siyahi)(file);
   if (!kat.menbeler.length) { log("kino: siyahıda film mənbəyi yoxdur"); return null; }
   const pool = namizedler({ kat, state, now, o });
-  if (!pool.length) { log("kino: bu gün verilə bilən film yoxdur (qadağan, 14 gün qaydası və ya bütün pəncərələr işlənib)"); return null; }
+  if (!pool.length) { log("kino: bu gün verilə bilən film yoxdur (qadağan, film arası qaydası və ya bütün pəncərələr işlənib)"); return null; }
   const t = Math.floor(now / 1000), yer = path.join(dir, M.FAYL), parca = path.join(dir, "kino-parca.mkv"), bitis = Date.now() + num(env.KINO_VAXT_S, VAXT_S) * 1000;
   fs.mkdirSync(dir, { recursive: true });
   const sil = () => { fs.rmSync(yer, { force: true }); fs.rmSync(parca, { force: true }); };
@@ -742,7 +746,7 @@ async function hazirlaIc({ now, state, env, f, policy, dir, log, zorla, file, de
   // Pəncərə işləndi (alındı və ya rədd): bir də yoxlanmır; filmin hamısı bitəndə film siyahıdan düşür.
   const isle = (c, i) => { const r = (kp[c.acar] ||= { p: [] }); if (!r.p.includes(i)) r.p.push(i); r.t = t; };
   let sorulan = 0;
-  // Önizləmə (əl ilə): VIDEO_XEBER — filmin adı və ya nüsxə (sayt:nömrə; yalnız o nüsxə); yalnız o film, 14 gün qaydası olmadan
+  // Önizləmə (əl ilə): VIDEO_XEBER — filmin adı və ya nüsxə (sayt:nömrə; yalnız o nüsxə); yalnız o film, film arası qaydası olmadan
   // (önizləmə yazmır). Film CEHD dəfə təkrarlanır: bir pəncərədə uyğun səhnə yoxdursa, həmin filmin növbəti pəncərəsi yoxlanır.
   // «…@mm:ss» (və ya @s): önizləmədə bu an olan pəncərə birinci yoxlanır (eyni gündə pəncərə sırası dəyişmir — başqa səhnəyə baxmaq üçün).
   const [sec0, vaxt0] = (() => {

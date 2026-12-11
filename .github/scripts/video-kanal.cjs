@@ -191,7 +191,11 @@ async function igHesab(env, f, { state = null, now = Date.now(), log = () => {} 
 // (sosial-video.cjs GERI_KOD — tezliyin sığortası; video-hesab.cjs YUK_HEDD). Oxuma paylaşımı qorumalıdır: x-app-usage (faizlə) YUK_HEDD-ə
 // çatanda və ya həddin cavabı (#4, #17, #32, #613) gələndə Business Discovery YUK_DEQ dəqiqə oxunmur — kanal və hesab videosu eyni state.hu-nu
 // oxuyur. Əvvəl kanal yolu həddə yalnız həmin dövrədə dayanırdı, ~45 s sonra yenə soruşurdu (7.12, 13:54–14:02: 9 dövrədə 6 dəfə #4).
-const YUK_HEDD = 60, YUK_DEQ = 20;
+// Hədd 75% (sahib, 2026-12-10 — saatın zəmanəti): ölçü (09–10.12, 284 iş) — istifadə 1178 dəfə düz 60–63%-də idi: kanallar həddə
+// çatan kimi 20 dəqiqə oxunmurdu, sərhəd özümüzün oxumamız idi. Paylaşımın özü saatda ~4 video × bir neçə sorğudur (< 10%); 75% ilə 100%
+// arasında 25% ehtiyat qalır (#4 — sığorta, GERI_KOD — yenə uzaqdır). Media sayı 12 → 8: sorğunun vaxt payı mediaların sayı ilə böyüyür
+// (video-hesab.cjs ölçüsü: 50 media ~1,6%), 8 paylaşım xəbər hesabının son 2–4 saatıdır — zəmanətin 180 dəqiqəlik təzəliyini örtür.
+const YUK_HEDD = 75, YUK_DEQ = 20, IG_MEDIA = 8;
 function yukOf(h) {
   try { const j = JSON.parse(String(h || "")); return Math.max(0, ...["call_count", "total_cputime", "total_time"].map(k => Number(j?.[k]) || 0)); } catch { return 0; }
 }
@@ -203,7 +207,7 @@ function metaYuk(state, now) {
 }
 // Hesabın son 12 mediası: { media } və ya { error, limit } (limit: sorğu həddi — bu dövrədə Instagram-a bir də sorğu yoxdur).
 async function igMedia(hesab, { ig, env, fetch: f }) {
-  const fields = `business_discovery.username(${hesab}){username,followers_count,media.limit(12){${IG_SAHE}}}`;
+  const fields = `business_discovery.username(${hesab}){username,followers_count,media.limit(${IG_MEDIA}){${IG_SAHE}}}`;
   const r = await f(`${graph(env)}${encodeURIComponent(ig)}?${new URLSearchParams({ fields, access_token: env.FB_PAGE_TOKEN })}`, { signal: AbortSignal.timeout(20000) }).catch(() => null);
   const j = r?.json ? await r.json().catch(() => ({})) : {}, yuk = yukOf(r?.headers?.get?.("x-app-usage"));
   if (j?.error || !j?.business_discovery) {
@@ -728,5 +732,5 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
 }
 
 module.exports = { oxu, FAYL, AD, ACAR, TG_SAY, IG_SINAQ, CEHD, METN_MIN, HED, qayda, norm, kokler, muxalifet, muxalifetMetn, kecerli, menbeler, TG_FAYL, sayi, muddet,
-  tgMetn, tgPostlar, tgKanal, bizimdir, faktXeberi, faktla, FAKT_ORAN, FAKT_MIN, igHesab, IG_HESAB, IG_HESAB_SAAT, igMedia, yukOf, metaYuk, YUK_HEDD, YUK_DEQ, gizle, metnTemiz, muellifOf, kredit, options, dueBir, sira, due, novbe, suz, bal, tgNamized, igNamized,
+  tgMetn, tgPostlar, tgKanal, bizimdir, faktXeberi, faktla, FAKT_ORAN, FAKT_MIN, igHesab, IG_HESAB, IG_HESAB_SAAT, igMedia, yukOf, metaYuk, YUK_HEDD, YUK_DEQ, IG_MEDIA, gizle, metnTemiz, muellifOf, kredit, options, dueBir, sira, due, novbe, suz, bal, tgNamized, igNamized,
   namizedler, elIle, elNamized, PROMPT, promptOf, metnYaz, xeberTap, hazirla, erkenOrtuk, EVEZ_MAX, tgEmbed, KADR_PROMPT, kadrPromptOf, kadrYoxla };
