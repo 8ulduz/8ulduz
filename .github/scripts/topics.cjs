@@ -45,8 +45,20 @@ function loadApp(root) {
   // videoları (video-dunya.cjs). policyViolation belə mənbəni bütünlüklə rədd edir (siyahı lent üçündür); burada qırmızı xətt 2-nin xarici
   // mənbə qaydası tətbiq olunur: mətndə Azərbaycan və rəhbərliyi (azTerms) olmamalı, ünvan bağlı sayt (blockedHosts) olmamalıdır.
   // Qayda faylı yüklənməyibsə hər şey rədd olunur.
-  return vm.runInContext(`({ clubMatches, policyViolation, REGION_TABS, SPORT_TABS, CATS, CITIES, wxCode,
+  const app = vm.runInContext(`({ clubMatches, policyViolation, REGION_TABS, SPORT_TABS, CATS, CITIES, wxCode,
     xariciPozur: a => !POLICY || !POLICY_AZ || onHost(hostOf(String(a?.sourceUrl ?? "")), POLICY.blockedHosts || []) || policyTest(POLICY_AZ, \`\${a?.title || ""} \${a?.summary || ""}\`) })`, context);
+  // Sahibin istisnası (sahib, 2026-12-11: Heydər Əliyev videoları bota göndərildi, «Müxalifət deyil»; seçim: «Yalnız mənim göndərdiyim»):
+  // sahibin Telegram botuna ÖZÜ göndərdiyi video Azərbaycan və rəhbərliyi mövzusunda olsa da xarici mənbə qaydasından keçir. Bağlı sayt
+  // (blockedHosts) yenə rədd olunur; müxalifət hesabı və mətni sahib-bot.cjs-də və video yollarında ayrıca yoxlanır. Avtomatik seçimə aid deyil.
+  // Tanınma: xeber.json-da sahibBot (montaj, YouTube, TikTok) və ya seçim anında SAHIB_IZIN_ID (sosial-video.cjs sahibSec) — X status nömrəsi.
+  const xarici = app.xariciPozur;
+  app.xariciPozur = a => (sahibIzin(a) ? xarici({ ...a, title: "", summary: "" }) : xarici(a));
+  return app;
+}
+function sahibIzin(a, env = process.env) {
+  if (Number(a?.sahibBot) === 1) return true;
+  const id = String(env.SAHIB_IZIN_ID || "");
+  return /^\d{5,25}$/.test(id) && new RegExp(`/status/${id}(?!\\d)`).test(String(a?.sourceUrl ?? a?.link ?? ""));
 }
 
 // Hər mövzu: bölgə/alt bölmə və onun içindəki rayonlar/komandalar. parent: üst mövzu (keçidlər üçün).
@@ -195,7 +207,7 @@ function run(root, { now = Date.now(), app = loadApp(root) } = {}) {
   return { topics: all.length, written, indexed: map.length };
 }
 
-module.exports = { run, slugify, topics, loadApp, KEEP_DAYS, MIN_INDEX };
+module.exports = { run, slugify, topics, loadApp, sahibIzin, KEEP_DAYS, MIN_INDEX };
 if (require.main === module) {
   const r = run(path.resolve(process.argv[2] || "."));
   console.log(`mövzu səhifələri: ${r.topics} mövzu, ${r.written} yazıldı, ${r.indexed} sitemap-də`);
