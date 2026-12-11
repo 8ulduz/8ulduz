@@ -209,7 +209,7 @@ test("social: the site's Telegram buttons lead to the channel the bot posts to, 
 });
 
 test("social: a Facebook user token in the secret is turned into the page token before posting, and neither is logged", async () => {
-  const env = { FB_PAGE_ID: "1470250006171917", FB_PAGE_TOKEN: "EAAuserTOKEN123456" };
+  const env = { FB_MIN_SOURCES: "4", FB_PER_RUN: "1", FB_MIN_GAP_MIN: "18", FB_PAGE_ID: "1470250006171917", FB_PAGE_TOKEN: "EAAuserTOKEN123456" };
   const posts = [], logs = [];
   const fetch = async (url, init = {}) => {
     if (url.includes("?fields=access_token")) return { json: async () => ({ access_token: "EAApageTOKEN654321", id: "1470250006171917" }) };
@@ -310,7 +310,7 @@ test("social: every story in the digest links to its page on the site — Telegr
 });
 
 test("social: Instagram posts a picture story to the Instagram account linked to the Facebook page, quietly skips until it is linked", async () => {
-  const env = { FB_PAGE_ID: "1470250006171917", FB_PAGE_TOKEN: "EAAuserTOKEN123456" };
+  const env = { FB_MIN_SOURCES: "4", FB_PER_RUN: "1", FB_MIN_GAP_MIN: "18", FB_PAGE_ID: "1470250006171917", FB_PAGE_TOKEN: "EAAuserTOKEN123456" };
   assert.deepEqual(S.networks(env).map(n => n.name), ["facebook", "instagram"]);
   assert.deepEqual(S.networks({ ...env, INSTAGRAM: "0" }).map(n => n.name), ["facebook"], "söndürmək olur");
   const pic = art("e1", { imageUrl: "https://apa.az/i.jpg", title: "Bakıda yeni park açıldı", summary: "Park 5 hektardır." });
@@ -381,7 +381,7 @@ test("social: share links use the share Worker host www.8ulduz.az/<id>?h=, not t
 });
 
 test("social: Facebook gets only stories with a picture, scrapes the link first and waits so the card shows the image (owner, 2026-11-10)", async () => {
-  const env = { FB_PAGE_ID: "42", FB_PAGE_TOKEN: "PAGEtok12345", INSTAGRAM: "0", FB_SCRAPE_WAIT_MS: "0" };
+  const env = { FB_MIN_SOURCES: "4", FB_PER_RUN: "1", FB_MIN_GAP_MIN: "18", FB_PAGE_ID: "42", FB_PAGE_TOKEN: "PAGEtok12345", INSTAGRAM: "0", FB_SCRAPE_WAIT_MS: "0" };
   const noPic = art("a71", { alts: Array(9).fill({}) }), pic = art("a72", { imageUrl: "https://apa.az/i.jpg" });
   const calls = [];
   let card = [{ url: "https://wsrv.nl/?url=https%3A%2F%2Fapa.az%2Fi.jpg&w=1200" }];
@@ -785,14 +785,17 @@ test("social: the same person's name and surname in two titles within hours is t
   assert.equal(S.sameTopic(kohne, T("Novxanıda aparıcı Fira Cəlilovanın bağ evinə basqın edilib")), false, "köhnə siyahıda cut yoxdur — xəta yox");
 });
 
-test("social: Telegram is sparse — 8+ sources, 80 min apart, 10 a Baku day, 08–23 only; digests always go and do not count; Facebook keeps its rule (owner, 2026-11-29)", async () => {
+test("social: Telegram is sparse — 8+ sources, 80 min apart, 10 a Baku day, 08–23 only; digests always go and do not count; Facebook takes every story on 6+ sites (owner, 2026-11-29; 2026-12-10)", async () => {
   const tg = S.networks({ TELEGRAM_BOT_TOKEN: "t" })[0];
   assert.deepEqual([tg.dailyMax, tg.minSources, tg.gapMin, tg.hours], [10, 8, 80, [8, 23]], "28 noyabr: Telegram-a 52 post getmişdi");
   const tg2 = S.networks({ TELEGRAM_BOT_TOKEN: "t", TELEGRAM_DAILY_MAX: "6", TELEGRAM_MIN_SOURCES: "10", TELEGRAM_MIN_GAP_MIN: "120", TELEGRAM_HOURS: "9-22" })[0];
   assert.deepEqual([tg2.dailyMax, tg2.minSources, tg2.gapMin, tg2.hours], [6, 10, 120, [9, 22]], "Variables ilə dəyişir");
   assert.deepEqual(S.networks({ TELEGRAM_BOT_TOKEN: "t", TELEGRAM_HOURS: "səhv" })[0].hours, [8, 23]);
   const fbNet = S.networks({ FB_PAGE_ID: "1", FB_PAGE_TOKEN: "EAAuserTOKEN123456", INSTAGRAM: "0" })[0];
-  assert.deepEqual([fbNet.name, fbNet.dailyMax, fbNet.minSources, fbNet.gapMin], ["facebook", undefined, undefined, undefined], "Facebook: ümumi 4 mənbə, 18 dəq, hədd yoxdur");
+  // Sahib, 2026-12-10: «oxunan xəbərlərin hamısını Facebooka göndərmək lazımdır» (seçim: 6+ sayt) — dövrədə 3-ə qədər, 5 dəqiqə ara.
+  assert.deepEqual([fbNet.name, fbNet.dailyMax, fbNet.minSources, fbNet.perRun, fbNet.gapMin], ["facebook", undefined, 6, 3, 5], "Facebook: 6 mənbə, dövrədə 3, 5 dəq, gündəlik hədd yoxdur");
+  const fb2 = S.networks({ FB_PAGE_ID: "1", FB_PAGE_TOKEN: "t", INSTAGRAM: "0", FB_MIN_SOURCES: "8", FB_PER_RUN: "2", FB_MIN_GAP_MIN: "10" })[0];
+  assert.deepEqual([fb2.minSources, fb2.perRun, fb2.gapMin], [8, 2, 10], "Variables ilə dəyişir");
 
   const sent = [], logs = [];
   const fetch = async (url, init = {}) => {
@@ -815,12 +818,13 @@ test("social: Telegram is sparse — 8+ sources, 80 min apart, 10 a Baku day, 08
   await at(20);
   assert.equal(tgSent().length, 1, "80 dəqiqə ara");
   assert.ok(logs.some(s => s.includes("telegram: son post 20 dəq əvvəl, növbəti 60 dəq sonra (bu gün 1/10)")));
-  assert.equal(fbSent().length, 2, "Facebook isə 18 dəqiqədən bir, 4 mənbəli xəbəri də alır");
+  assert.equal(fbSent().length, 2, "Facebook ilk dövrədə 9 mənbəli və Prezident xəbərini birlikdə alır (dövrədə 3-ə qədər)");
+  assert.ok(!fbSent().some(x => x[1].includes("/f1")), "4 mənbəli xəbər Facebook-a getmir (6+ sayt)");
   await at(80);
   assert.ok(tgSent()[1].includes("/f3"), "Prezident bölməsi: mənbə sayından asılı olmayaraq");
   await at(160); await at(240);
   assert.equal(tgSent().length, 2, "4 mənbəli xəbər Telegram-a getmir");
-  assert.equal(fbSent().length, 3);
+  assert.equal(fbSent().length, 2);
 
   // Hədd dolub: xəbər yox, icmal gedir və sayılmır. Növbəti Bakı günü sayğac sıfırdan.
   state._daily.telegram = { d: "2026-11-05", n: 10 };
