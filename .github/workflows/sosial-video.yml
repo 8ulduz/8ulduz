@@ -1001,6 +1001,16 @@ jobs:
         run: |
           pip install -q faster-whisper
           python3 .github/scripts/video_dinle.py video-out/video.mp4 video-out/video.json >> "$GITHUB_STEP_SUMMARY"
+      # Eyni klip (sosial-video.cjs kadrTekrar; sahib, 2026-12-11): nəzarətçinin kadr izləri (yalnız oxunur) — paylaşmadan əvvəl hazır video
+      # son Instagram videoları ilə tutuşdurulur; eynidirsə yalnız bu video getmir (bütün paylaşım dayanmır).
+      - name: Nəzarətçinin kadr izləri
+        if: steps.sec.outputs.hazir == '1' && github.event_name != 'pull_request'
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        continue-on-error: true
+        with:
+          path: .nezaret
+          key: paylasim-nezaret-${{ github.run_id }}
+          restore-keys: paylasim-nezaret-
       - name: Paylaş
         id: paylas
         if: steps.sec.outputs.hazir == '1' && steps.ortuk.outputs.ok == '1' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (steps.sec.outputs.tur != 'maraqli' || vars.MARAQLI_VIDEO == '1') && (steps.sec.outputs.tur != 'kino' || vars.KINO_VIDEO == '1')

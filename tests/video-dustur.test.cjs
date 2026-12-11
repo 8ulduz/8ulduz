@@ -275,3 +275,23 @@ test("düstur: any 60 minutes hold at most 4 — 3 at the end of an hour and 3 a
   // Nəzarətçinin həddi dəyişmir: 60 dəqiqədə 5-dən çox — təhlükəsizlik toru.
   assert.match(read(".github/scripts/paylasim-nezaret.cjs"), /saatda: 5,/);
 });
+
+// Eyni klip (sahib, 2026-12-11 — nəzarətçi: «eyni video 191 dəqiqə arayla (3/3 kadr eyni)», Kiyevdə partlayış): paylaşmadan əvvəl hazır
+// videonun kadr izi nəzarətçinin üsulu ilə son 24 saatın videoları və nəzarətçinin keşi ilə tutuşdurulur; eynidirsə yalnız bu video getmir.
+test("kadrTekrar: the same clip as a video posted in the last 24 hours (or in the watchdog's cache) is not posted; a different clip, an old one or no fingerprint passes", () => {
+  const dir = tmp(), h = ["0f0f0f0f0f0f0f0f", "00ff00ff00ff00ff", "f0f0f0f0f0f0f0f0"], diger = ["123456789abcdef0", "fedcba9876543210", "0123456789abcdef"];
+  const sec = NOW / 1000, iz = hh => () => ({ dur: 30, h: hh });
+  const st = { ki: { a: { t: sec - 191 * 60, title: "Kiyevdə avtomobil partladıldı", dur: 30, h } } };
+  let r = SV.kadrTekrar(dir, st, NOW, {}, { log: () => {}, iz: iz(h) });
+  assert.match(r.eyni, /^eyni klip 191 dəq əvvəl paylaşılıb \(«Kiyevdə avtomobil partladıldı», 3\/3 kadr eyni\)$/);
+  assert.equal(SV.kadrTekrar(dir, st, NOW, {}, { log: () => {}, iz: iz(diger) }).eyni, undefined, "başqa klip");
+  assert.equal(SV.kadrTekrar(dir, { ki: { a: { ...st.ki.a, t: sec - 25 * 3600 } } }, NOW, {}, { log: () => {}, iz: iz(h) }).eyni, undefined, "24 saatdan köhnə");
+  assert.equal(SV.kadrTekrar(dir, st, NOW, { KADR_TEKRAR: "0" }, { log: () => {}, iz: iz(h) }), null, "söndürülür");
+  assert.equal(SV.kadrTekrar(dir, st, NOW, {}, { log: () => {}, iz: () => null }), null, "iz alınmasa paylaşım dayanmır");
+  const kes = path.join(dir, "iz.json");
+  fs.writeFileSync(kes, JSON.stringify({ "18000000001": { dur: 30, h } }));
+  assert.match(SV.kadrTekrar(dir, {}, NOW, { NEZARET_KES: kes }, { log: () => {}, iz: iz(h) }).eyni, /^eyni klip Instagram-da artıq var \(media 18000000001, 3\/3 kadr eyni\)$/);
+  const wf = read(".github/workflows/sosial-video.yml"), js = read(".github/scripts/sosial-video.cjs");
+  assert.ok(wf.indexOf("- name: Nəzarətçinin kadr izləri") < wf.indexOf("- name: Paylaş\n"), "keş paylaşmadan əvvəl bərpa olunur");
+  assert.ok(js.includes("if (res.posted.length && ki?.iz) (state.ki ||= {})[x.id] = { t, title: S.clean(x.title).slice(0, 160), dur: ki.iz.dur, h: ki.iz.h };"), "gedən videonun izi yazılır");
+});
