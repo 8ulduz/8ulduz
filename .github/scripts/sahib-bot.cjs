@@ -628,10 +628,15 @@ function kenarRe(ctx) {
   return KENAR || null;
 }
 // → "" (keçir) və ya sahibə yazılan səbəb. Yalnız ilkin, ucuz yoxlama — əsas qapılar sosial-video-dadır.
-function qaydaYox(ctx, { id, title, n, link }) {
+function qaydaYox(ctx, { id, title, n, link, a = "" }) {
   const pozur = ctx.app?.xariciPozur || ctx.app?.policyViolation;
   if (typeof pozur !== "function") return "saytın qaydası yüklənmədi — növbəyə yazılmır";
-  if (pozur({ id, kind: "x", title, summary: title, category: "dunya", lang: "az", source: n, sourceUrl: link })) return "saytın mənbə qaydasına görə (qırmızı xətt 2: xarici mənbədə Azərbaycan və rəhbərliyi, müxalifət mənbəyi) — növbəyə düşmür";
+  // Sahibin istisnası (sahib, 2026-12-11: «Müxalifət deyil»; seçim «Yalnız mənim göndərdiyim»): sahibin özünün göndərdiyi video Azərbaycan və
+  // rəhbərliyi mövzusunda olsa da keçir (topics.cjs sahibIzin — sahibBot). Müxalifət hesabı/mətni və bağlı sayt yenə rədd olunur.
+  const mux = (readJson(path.join(ctx.root, ".github", "video-kanal.json"))?.muxalifet || []).map(katla).filter(Boolean);
+  const mx = mux.find(m => [a, n, title].some(s => katla(s).includes(m)));
+  if (mx) return `müxalifət mənbəyi (${mx}) — qırmızı xətt 2, növbəyə düşmür`;
+  if (pozur({ id, kind: "x", title, summary: title, category: "dunya", lang: "az", source: n, sourceUrl: link, sahibBot: 1 })) return "saytın mənbə qaydasına görə (qırmızı xətt 2: bağlı sayt) — növbəyə düşmür";
   if (kenarRe(ctx)?.test(title)) return "qan qaydasına görə (mətndə qan, meyit və ya ölüm anı var) — növbəyə düşmür";
   return "";
 }
@@ -655,7 +660,7 @@ async function xElement(ctx, { a, id, r = null }) {
   // Qısa mətn rədd səbəbi deyil (sahib, 2026-12-10 — @tnglngx480156, çincə 13 simvol: «Tapılmadı … mətni çox qısadır»): sahibin videosunda
   // izahı sosial-video kadrdan və danışığın yazısından yazır (video-dunya.cjs gorunti: sahib). Mətn heç yoxdursa — mənbə sətri yerinə hesabın adı.
   if (!c && !src) return { yox: "paylaşımda heç bir mətn yoxdur — videonun nə olduğunu bir cümlə ilə yazıb linklə birlikdə göndərin" };
-  const yox = qaydaYox(ctx, { id, title: c || src, n, link });
+  const yox = qaydaYox(ctx, { id, title: c || src, n, link, a: hesab });
   if (yox) return { yox };
   const m = [r?.m, istiM(ctx, hesab)].find(x => M_IZINLI.has(String(x || ""))) || "maraqli";
   const ts = Number(tw?.created_timestamp) * 1000, t = Number.isFinite(ts) && ts > 0 ? new Date(ts).toISOString() : clean(r?.t) || new Date(ctx.now()).toISOString();

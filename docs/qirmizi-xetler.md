@@ -54,6 +54,8 @@ Yoxlama: `tests/test_canli_liqa.py` (həmin axşamın real məlumatı), `tests/o
 
 Qaydalar bir fayldadır: `assets/content-policy.js`.
 
+**Sahibin istisnası (2026-12-11, sahibin açıq qərarı).** Bot Heydər Əliyev haqqında iki X videosunu bu qayda ilə rədd etdi; sahib: «Müxalifət deyil», seçim — «Yalnız mənim göndərdiyim». Sahibin Telegram botuna **özünün** göndərdiyi X videosu Azərbaycan və rəhbərliyi mövzusunda olsa da xarici mənbə qaydasından keçir (`topics.cjs` `sahibIzin`: xeber.json-da `sahibBot` və ya seçim anında `SAHIB_IZIN_ID`). Müxalifət hesabı və mətni (`sahib-bot.cjs` `qaydaYox`, video yollarının öz yoxlamaları), bağlı saytlar (`blockedHosts`), qan və digər qapılar dəyişmir. Avtomatik seçimə (lent, dünya, X, hesab) aid deyil. Test: `tests/sahib-bot.test.cjs`.
+
 | Qat | Nə edir | Harada |
 |---|---|---|
 | İcazəli siyahı | Siyahıda olmayan mənbə lentə qoşulmur. | `azSources`, `worldSources`, `FEEDS` |

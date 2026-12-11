@@ -87,8 +87,9 @@ test("sahib-bot: the gates do not soften — 3-minute rule, red line 2, blood wo
   const fx = t => saxta([[/api\.fxtwitter\.com/, () => res(t)], [/reels\.json/, () => res({ items: [] })]]).f;
   let out = await SB.isle(msg(SAHIB, "https://x.com/SomeUser/status/2129999999999999991"), ctxOf({ fetch: fx(tweet({ media: { videos: [{ duration: 200, formats: [{ container: "mp4", bitrate: 832000, url: MP4 }] }] } })), novbe: nv }));
   assert.match(out[0].text, /3 dəqiqə qaydası/);
-  out = await SB.isle(msg(SAHIB, "https://x.com/SomeUser/status/2129999999999999992"), ctxOf({ fetch: fx(tweet({ text: "Azerbaijan president Ilham Aliyev met the delegation in Baku today, the ministry said" })), novbe: nv }));
-  assert.match(out[0].text, /qırmızı xətt 2/);
+  // Qırmızı xətt 2 — müxalifət mənbəyi sahibin göndərdiyində də rədd (sahib, 2026-12-11: yalnız rəhbərlik mövzusuna istisna verildi).
+  out = await SB.isle(msg(SAHIB, "https://x.com/SomeUser/status/2129999999999999992"), ctxOf({ fetch: fx(tweet({ author: { screen_name: "RadioAzadliq", name: "Radio Azadlıq" }, text: "Bakıda keçirilən aksiya barədə müxbirimiz ətraflı məlumat verir, görüntüləri təqdim edirik" })), novbe: nv }));
+  assert.match(out[0].text, /müxalifət mənbəyi \(azadliq\) — qırmızı xətt 2/);
   out = await SB.isle(msg(SAHIB, "https://x.com/SomeUser/status/2129999999999999993"), ctxOf({ fetch: fx(tweet({ text: "Qəzadan sonra yolda cəsəd və qanlı maşın görünür, polis ərazini bağlayıb" })), novbe: nv }));
   assert.match(out[0].text, /qan qaydasına görə/);
   out = await SB.isle(msg(SAHIB, "https://www.youtube.com/watch?v=abc https://vm.tiktok.com/xyz"), ctxOf({ fetch: fx({}), novbe: nv }));
@@ -569,4 +570,24 @@ test("sahib-bot: an owner's X link with a very short caption is queued (the vide
   const o = VD.xOptions({});
   assert.equal(VD.xNamizedler([it], { now: NOW, policy: () => false, o, yalniz: it.id }).length, 1, "sahibin videosu qısa mətnlə də namizəddir");
   assert.equal(VD.xNamizedler([it], { now: NOW, policy: () => false, o }).length, 0, "adi X videosunda qısa mətn həddi qalır");
+});
+
+// Sahibin istisnası (sahib, 2026-12-11: Heydər Əliyev videoları — «Müxalifət deyil»; seçim: «Yalnız mənim göndərdiyim»): sahibin özünün
+// göndərdiyi X videosu Azərbaycan və rəhbərliyi mövzusunda olsa da keçir; avtomatik seçim (sahibBot yoxdur) əvvəlki kimi bağlıdır.
+test("sahib-bot: the owner's own X video about Azerbaijan and its leadership passes red line 2 (owner 2026-12-11); the automatic pick stays closed; opposition and blocked sites stay refused", async () => {
+  const nv = saxtaNovbe(), text = "Ulu Öndər Heydər Əliyevin aziz xatirəsi hər bir azərbaycanlının qəlbində əbədi yaşayacaqdır";
+  const s = saxta([[/api\.fxtwitter\.com\/ZiyaVliyevyp9\/status\/2131378465404510416/, () => res(tweet({ author: { screen_name: "ZiyaVliyevyp9", name: "Ziya Vəliyev" }, text }))], [/reels\.json/, () => res({ items: [] })]]);
+  const out = await SB.isle(msg(SAHIB, "https://x.com/ZiyaVliyevyp9/status/2131378465404510416?a=Ai_EvB8HulKvVAek32w&s=19"), ctxOf({ fetch: s.f, novbe: nv }));
+  assert.match(out[0].text, /^✅ Növbəyə düşdü \(1-ci\): @ZiyaVliyevyp9/);
+  const a = { kind: "x", title: text, summary: "", sourceUrl: "https://x.com/ZiyaVliyevyp9/status/2131378465404510416" };
+  assert.ok(app.xariciPozur(a), "avtomatik seçimdə qayda dəyişmir");
+  assert.ok(!app.xariciPozur({ ...a, sahibBot: 1 }), "xeber.json-da sahibBot — montaj, YouTube, TikTok");
+  const old = process.env.SAHIB_IZIN_ID;
+  try {
+    process.env.SAHIB_IZIN_ID = "2131378465404510416";
+    assert.ok(!app.xariciPozur(a), "seçim anında sahibin elementi");
+    assert.ok(app.xariciPozur({ ...a, sourceUrl: "https://x.com/b/status/21313784654045104160" }), "başqa nömrə keçmir");
+  } finally { if (old === undefined) delete process.env.SAHIB_IZIN_ID; else process.env.SAHIB_IZIN_ID = old; }
+  const sv = fs.readFileSync(path.join(root, ".github/scripts/sosial-video.cjs"), "utf8");
+  assert.ok(sv.includes('const izin = it.bot && it.tur !== "kanal" && /^\\d{5,25}$/.test(String(it.id))'), "yalnız botla gələn sahib elementi");
 });
