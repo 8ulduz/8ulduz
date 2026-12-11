@@ -29,6 +29,35 @@
    "i": [],
    "z": [],
    "y": []
+  },
+  {
+   "id": "e3838424c4904a9e",
+   "run": "48757191393",
+   "t": 1796983103,
+   "title": "Güclü qar səbəbindən Qobustan-Xılmilli avtomobil yolunda hərəkət məhdudlaşıb.",
+   "ad": [
+    "qobus",
+    "xılmi",
+    "yol"
+   ],
+   "b": [
+    "qobus",
+    "xılmi"
+   ],
+   "i": [],
+   "z": [
+    [
+     "qobus",
+     "xılmi"
+    ],
+    [
+     "qobus",
+     "xılmi"
+    ]
+   ],
+   "y": [
+    "qobus"
+   ]
   }
  ]
 }
