@@ -2,54 +2,31 @@
  "v": 1,
  "items": [
   {
-   "id": "5f50a96456a03d50",
-   "run": "48784896996",
-   "t": 1796994464,
-   "title": "İranda enerji böhranı dərinləşir – Sabah da iş yerləri bağlı qalacaq",
+   "id": "97fc9d9d12669fb5",
+   "run": "48861092909",
+   "t": 1797019628,
+   "title": "Anqara şəhərində bir restoranda ət yeməyə gələn Əhmət Yenilməzə böyük qazanla ət təqdim edilib",
    "ad": [
-    "fatim",
-    "mühac"
+    "əhmət",
+    "yenil"
    ],
-   "b": [],
+   "b": [
+    "əhmət",
+    "yenil"
+   ],
    "i": [],
    "z": [
     [
-     "fatim",
-     "mühac"
-    ]
-   ],
-   "y": []
-  },
-  {
-   "id": "c714393c52cff932",
-   "run": "48790313310",
-   "t": 1796996008,
-   "title": "Kiyevdə partlayışda yüksəkvəzifəli hərbçilər həlak oldu",
-   "ad": [
-    "kiyev",
-    "serge",
-    "sirçe",
-    "boqda",
-    "kalin",
-    "vikto",
-    "roman"
-   ],
-   "b": [],
-   "i": [
-    "ölüm"
-   ],
-   "z": [
-    [
-     "serge",
-     "sirçe"
+     "əhmət",
+     "yenil"
     ],
     [
-     "boqda",
-     "kalin"
+     "əhmət",
+     "yenil"
     ],
     [
-     "vikto",
-     "roman"
+     "əhmət",
+     "yenil"
     ]
    ],
    "y": []
