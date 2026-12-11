@@ -2,86 +2,21 @@
  "v": 1,
  "items": [
   {
-   "id": "30140ab73cb44063",
-   "run": "48740520743",
-   "t": 1796977693,
-   "title": "Pekində dünyanın ilk robot ticarət mərkəzi fəaliyyətə başlayıb",
-   "ad": [],
-   "b": [],
-   "i": [],
-   "z": [],
-   "y": []
-  },
-  {
-   "id": "9b9fbf4376b7c5b7",
-   "run": "48744232454",
-   "t": 1796977895,
-   "title": "Ukrayna PUA-ları Rusiyanın Leninqrad vilayətindəki limana hücum edib",
+   "id": "85c059dea13476d8",
+   "run": "48756190201",
+   "t": 1796982369,
+   "title": "Dünyanın sevimlisinə çevrilən meymun Panç öldü",
    "ad": [
-    "lenin",
-    "ust",
-    "luqa",
-    "balti"
+    "panç",
+    "itika"
    ],
    "b": [
-    "lenin"
+    "panç"
    ],
-   "i": [],
-   "z": [
-    [
-     "ust",
-     "luqa"
-    ]
+   "i": [
+    "ölüm"
    ],
-   "y": []
-  },
-  {
-   "id": "16a8588e05b2fba7",
-   "run": "48745216223",
-   "t": 1796978211,
-   "title": "F-18 təyyarəsinin aviadaşıyıcıya eniş anı qeydə alınıb",
-   "ad": [],
-   "b": [],
-   "i": [],
    "z": [],
-   "y": []
-  },
-  {
-   "id": "5ca139afe206f8b5",
-   "run": "48745529147",
-   "t": 1796978362,
-   "title": "Usta antik masanın maraqlı gizli bölmələrini nümayiş etdirir",
-   "ad": [],
-   "b": [],
-   "i": [],
-   "z": [],
-   "y": []
-  },
-  {
-   "id": "edc1b8cbfef9ac31",
-   "run": "48746426020",
-   "t": 1796979074,
-   "title": "Bloqer Faiq Erolun reabilitasiya mərkəzinə yerləşdirilməsi barədə məlumat yalandır",
-   "ad": [
-    "faiq",
-    "erolu",
-    "qırmı"
-   ],
-   "b": [
-    "faiq",
-    "erolu"
-   ],
-   "i": [],
-   "z": [
-    [
-     "faiq",
-     "erolu"
-    ],
-    [
-     "faiq",
-     "erolu"
-    ]
-   ],
    "y": []
   }
  ]
