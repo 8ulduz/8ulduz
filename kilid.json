@@ -2,56 +2,13 @@
  "v": 1,
  "items": [
   {
-   "id": "4435093c706190d3",
-   "run": "48726017206",
-   "t": 1796971127,
-   "title": "Söküntü zamanı kompensasiya məbləği nə qədər olmalıdır?",
-   "ad": [
-    "nizam",
-    "sabun",
-    "səbai",
-    "yasam"
-   ],
-   "b": [],
-   "i": [],
-   "z": [
-    [
-     "nizam",
-     "sabun",
-     "səbai"
-    ]
-   ],
-   "y": [
-    "sabun",
-    "səbai",
-    "yasam"
-   ]
-  },
-  {
-   "id": "3daccdc387d24795",
-   "run": "48727378200",
-   "t": 1796971705,
-   "title": "Muğlada qətldə şübhəli bilinən şəxs zirzəmidə saxlanılıb",
+   "id": "30140ab73cb44063",
+   "run": "48740520743",
+   "t": 1796977693,
+   "title": "Pekində dünyanın ilk robot ticarət mərkəzi fəaliyyətə başlayıb",
    "ad": [],
    "b": [],
-   "i": [
-    "saxlanıldı"
-   ],
-   "z": [],
-   "y": []
-  },
-  {
-   "id": "af26b0fd285934da",
-   "run": "48728794813",
-   "t": 1796971896,
-   "title": "Qardaşı ilə mübahisə edib maşınını yandırdı – Anbaan video",
-   "ad": [
-    "kahra"
-   ],
-   "b": [],
-   "i": [
-    "saxlanıldı"
-   ],
+   "i": [],
    "z": [],
    "y": []
   }
