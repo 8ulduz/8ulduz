@@ -121,6 +121,21 @@ function kanalPaketi(sid) {
   fs.writeFileSync(file, JSON.stringify(x));
   return { dir, x, state: { ...SV.readState("/yoxdur", NOW), sq: { [sid]: { p: NOW / 1000, t: NOW / 1000 } } } };
 }
+test("Canlı videoda müvəqqəti oxuma xətası bərpa olunur, naməlum hesab tarixçəsinə təkrar video getmir", async () => {
+  for (const kesinti of [1, 2]) {
+    const { dir, state } = kanalPaketi("tg-oxu_az-53223"), normal = platforma();
+    let sorqu = 0, yukleme = 0;
+    const fetch = async (url, init = {}) => {
+      if (url.includes("/video_reels?fields=") && ++sorqu <= kesinti) throw new Error("offline");
+      if (url.endsWith("/video_reels") && String(init.body).includes("upload_phase=start")) yukleme++;
+      return normal(url, init);
+    };
+    const r = await SV.paylas({ dir, env: canli, state, now: NOW, fetch, log: () => {} });
+    assert.deepEqual(r.posted, kesinti === 1 ? ["facebook"] : []);
+    assert.equal(yukleme, kesinti === 1 ? 1 : 0);
+    if (kesinti === 2) assert.deepEqual(r.failed, ["facebook"]);
+  }
+});
 test("Telegram və Instagram növbəsi — uğurlu paylaşım yenidən seçilmir", async () => {
   for (const id of ["tg-oxu_az-53223", "ig-Cm9_r-Ab"]) {
     const { dir, state } = kanalPaketi(id);

@@ -11,6 +11,29 @@ const VTK = require("../.github/scripts/video-tekrar.cjs");
 
 const T = s => Math.floor(Date.parse(s) / 1000);
 const NOW = Date.parse("2026-12-02T16:00:00Z");   // Bakı 20:00
+
+test("Hesabatda postlar videodan ayrılır, boş saatlar sayılır, yarımçıq saatlar sayılmır", () => {
+  const now = Date.parse("2026-12-12T14:32:00Z");
+  const v = (s, tip = "video") => ({ t: T(s), tip, net: "instagram", basliq: "Bakı", sekil: tip === "sekil" });
+  const ps = [v("2026-12-12T04:02:00Z"), v("2026-12-12T05:06:00Z", "sekil"), v("2026-12-12T14:28:00Z"), v("2026-12-11T14:50:00Z")];
+  assert.deepEqual(N.postSayi(ps), { video: 3, diger: 1 });
+  const h = N.saatHesabati(ps, now, { tam: true });
+  assert.equal(h.list.length, 15);
+  assert.equal(h.list.reduce((n, x) => n + x.cem, 0), 1);
+  assert.equal(h.list.at(-1).saat, "2026-12-12 17:00");
+  assert.deepEqual(N.bosluqHesabati(ps, now, { oxundu: { youtube: {} } }).map(x => x.yox), [["youtube"], ["youtube"]]);
+});
+
+test("Nəzarətçi natamam cavabı boş hesab saymır, müvəqqəti xətanı bərpa edir", async () => {
+  let n = 0;
+  const f = async () => ({ status: 200, json: async () => ++n === 1 ? {} : { data: [{ id: "a" }] } });
+  assert.deepEqual(await N.graphSiyahi(f, "test", () => "", 0), [{ id: "a" }]);
+  assert.equal(n, 2);
+  await assert.rejects(N.graphSiyahi(async () => ({ status: 503, json: async () => ({}) }), "test", () => "", 0));
+  let rate = 0;
+  await assert.rejects(N.graphSiyahi(async () => { rate++; return { status: 429, json: async () => ({ error: { code: 4, message: "limit" } }) }; }, "test", () => "", 0), /limit/);
+  assert.equal(rate, 1);
+});
 const post = (id, t, basliq, o = {}) => ({ net: "instagram", id, t: T(t), metn: `${basliq}\n\n${o.govde || "Mətn."}\n\n#8ulduz`, basliq, link: `https://www.instagram.com/reel/${id}/`, ...o });
 // Sarıyer gəmisi (tests/hadise-tekrar.test.cjs ilə eyni mətnlər, qısaldılmış).
 const GEMI1 = ["Azərbaycanlıların da olduğu gəmidə təhlükəli anlar", { govde: "İstanbulun Sarıyer rayonunda güclü fırtına səbəbindən hərəkət istiqamətini itirən Alya Beren adlı quru yük gəmisi saya oturub." }];

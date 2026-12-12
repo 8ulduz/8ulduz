@@ -352,7 +352,8 @@ function networks(env = process.env) {
       gapMin: num(env.IG_MIN_GAP_MIN, 120),
       wants: a => !a.digest && /^https:\/\/\S+$/.test(String(a.imageUrl || "")),
       async prepare(f, state, log) {
-        const r = await f(`${root}${encodeURIComponent(env.FB_PAGE_ID)}?fields=instagram_business_account,access_token&access_token=${encodeURIComponent(env.FB_PAGE_TOKEN)}`, { signal: AbortSignal.timeout(15000) }).then(x => x.json()).catch(() => ({}));
+        const r = await fbAcarSorgu(f, `${root}${encodeURIComponent(env.FB_PAGE_ID)}?fields=instagram_business_account,access_token&access_token=${encodeURIComponent(env.FB_PAGE_TOKEN)}`);
+        if (r._xeta) { log("::warning::instagram: səhifə yoxlanmadı (" + r._xeta + ")"); return false; }
         if (r?.access_token) this.token = r.access_token;
         this.ig ||= r?.instagram_business_account?.id || "";
         if (!this.ig) { log(`instagram: səhifəyə bağlı Instagram peşəkar hesabı yoxdur və ya açarda instagram_basic icazəsi yoxdur${r?.error?.message ? ` (${r.error.message})` : ""} — ötürülür`); return false; }
@@ -452,9 +453,29 @@ function writeState(file, state) {
 // köhnə siyahı gedirdi və növbəti dövrə həmin postları yenidən paylaşırdı. Yazı alınmasa paylaşma dayanmır (save xətanı udur).
 // Facebook səhifə açarının sorğusu (prepare): cavab və ya { _xeta } — şəbəkə xətası, oxunmayan cavab, Graph xətası. Açar jurnala düşmür:
 // şəbəkə xətasından yalnız adı və kodu, Graph xətasından kodu və qısa mətni götürülür.
+// Yalnız GET. Göndərmə cavabı itəndə POST-u təkrarlamaq eyni xəbəri iki dəfə dərc edə bilər.
+async function oxuJSON(f, url, { headers, siyahi, timeout = 8000 } = {}) {
+  for (let i = 0; i < 2; i++) {
+    let status;
+    try {
+      const res = await f(url, { headers, signal: AbortSignal.timeout(timeout) });
+      status = res.status;
+      const j = await res.json();
+      if (j?.error) {
+        if (!i && (j.error.is_transient || status >= 500) && ![4, 32, 190, 368, 613, 2207051].includes(Number(j.error.code)) && status !== 429) throw new Error("müvəqqəti xəta");
+        return j;
+      }
+      if (res.ok === false || status >= 400 || !j || typeof j !== "object" || (siyahi && !Array.isArray(j[siyahi]))) throw new Error("natamam cavab");
+      return j;
+    } catch (e) {
+      if (i || (status >= 400 && status < 500 && status !== 408)) throw e;
+      await new Promise(resolve => setTimeout(resolve, 350));
+    }
+  }
+}
 async function fbAcarSorgu(f, url) {
   let r;
-  try { r = await f(url, { signal: AbortSignal.timeout(15000) }).then(x => x.json()); } catch (e) {
+  try { r = await oxuJSON(f, url); } catch (e) {
     return { _xeta: `sorğu alınmadı: ${String(e?.name || "xəta")}${e?.cause?.code ? ` ${e.cause.code}` : ""}` };
   }
   if (!r || typeof r !== "object") return { _xeta: "cavab boşdur" };
@@ -709,7 +730,7 @@ async function main() {
   if (res.failed.length && !res.posted.length) process.exitCode = 1;
 }
 
-module.exports = { fbAcarSorgu, digests, seedCold, candidates, networks, oauthHeader, readState, writeState, run, options, cut, sentences, describe, pageDescriptions, pageParagraphs, topicOf, sameTopic, igGrid, igRemember, igMedia, noLinks,
+module.exports = { oxuJSON, fbAcarSorgu, digests, seedCold, candidates, networks, oauthHeader, readState, writeState, run, options, cut, sentences, describe, pageDescriptions, pageParagraphs, topicOf, sameTopic, igGrid, igRemember, igMedia, noLinks,
   titleKey, shareUrl, clean, TOPIC_H,
   tezeOptions, yasBasi, yasDeq, tezlik };   // sosial-video.cjs eyni seçim və mövzu qaydasını işlədir
 if (require.main === module) main().catch(e => { console.error(String(e?.message || e)); process.exitCode = 1; });

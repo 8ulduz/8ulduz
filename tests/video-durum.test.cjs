@@ -95,6 +95,21 @@ test("növbə: the waiting run polls only the picker's steps (ETag — an unchan
   assert.equal(r3.ok, false); assert.match(r3.sebeb, /30 s-də seçimini bitirmədi/);
 });
 
+test("növbə: kəsilmiş siyahı yenidən oxunur, cavabı itən dispatch təkrarlanmır", async () => {
+  for (const yeni of [false, true]) {
+    D._sifirla();
+    let get = 0, post = 0;
+    const f = async (url, o) => {
+      if (o.method === "POST") { post++; throw new Error("timeout"); }
+      if (++get === 1) return cavab({}, { status: 503 });
+      return cavab({ workflow_runs: [{ id: 500, status: "in_progress" }, ...(yeni ? [{ id: 501, status: "queued" }] : [])] });
+    };
+    await D.novbeYarat({ env: ENV(), fetch: f, yat: async () => {}, log: () => {} });
+    assert.equal(get, 2);
+    assert.equal(post, yeni ? 0 : 1);
+  }
+});
+
 test("növbə: the picker starts the next run itself (dispatch on main) unless a newer one already exists", async () => {
   D._sifirla();
   const asked = [];
