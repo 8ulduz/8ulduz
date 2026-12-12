@@ -2222,8 +2222,10 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
       if (azYalniz()) azSetri();
       else if (!mwhy) { const x = await maraqliSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla: maraqli }); if (x) return x; }
       else log(`video: ${mwhy}`);
-      const r = esas || tp?.az ? {} : await xeberSec(xArgs, false);
-      if (r.x || r.dur) return r.x || null;
+      if (!esas) {
+        const r = tp?.az ? {} : await xeberSec(xArgs, false);
+        if (r.x || r.dur) return r.x || null;
+      }
       if (xVarD && !tp?.dx && !azYalniz()) {
         const xo = VD.xOptions(env);
         if (VD.xDue(state, now, xo) && !VD.xDue(state, now, { ...xo, gapMin: 0 })) {
