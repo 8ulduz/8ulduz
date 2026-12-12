@@ -365,6 +365,13 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   }
 
   if (!list.length) return res;
+  const gunPlan = env.GUNLUK_PLAN === "1" ? require("./gunluk-plan.cjs") : null;
+  const bolgu = gunPlan?.bolgu("tiktok", state, now);
+  if (gunPlan && (!opt.el || opt.sonra)) {
+    gunPlan.sirala(list, bolgu);
+    const i = list.findIndex(v => v.m.sinaq || !gunPlan.saxla(bolgu, v.m));
+    if (i > 0) list.unshift(...list.splice(i, 1));
+  }
   const pause = state.pause || 0;
   // Əl ilə sınaq (sinaq) fasiləni gözləmir: hesabı gizli edəndən sonra dərhal yoxlamaq olur; adi videolar gözləyir.
   // «Sonra göndər» (video-sonra.cjs): sahibin elementi (və sonra rejimi) fasilə/hədd/ara səbəbindən ötürüləndə növbəyə yazılır,
@@ -373,6 +380,10 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   const sonra = (sebeb, gozle) => son == null && VSN.planla(state, { run: VSN.isOf(env), net: "tiktok", m: { ...list[0].m, id: list[0].id }, sebeb, gozle, env, fetch: f, log: ctx.log, now, hamisi: opt.sonra });
   if (pause > sec && !list[0].m.sinaq) { ctx.log(`tiktok: TikTok həddinə görə fasilə, ${Math.ceil((pause - sec) / 60)} dəq qalıb`); await sonra("fasilə", Math.ceil((pause - sec) / 60)); return res; }
   const day = live(state, sec), lastAgo = Math.round((sec - (state.last || 0)) / 60), v = list[0];
+  if (gunPlan && !v.m.sinaq && (!opt.el || opt.sonra)) {
+    const why = gunPlan.saxla(bolgu, v.m);
+    if (why) { ctx.log("tiktok: " + why); if (bolgu.deq >= 480 && bolgu.n < bolgu.p.max) await sonra(why, 60); return res; }
+  }
   if (day.length >= opt.maxDay) { ctx.log(`tiktok: 24 saatda ${day.length} video getdi (hədd ${opt.maxDay}) — növbəti sonra`); await sonra("gündəlik hədd", 60); return res; }
   if (!v.m.sinaq && !v.m.tecili && !son && (!opt.el || opt.sonra) && lastAgo < opt.minGapMin) { ctx.log(`tiktok: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); await sonra("ara", opt.minGapMin - lastAgo); return res; }
   const scope = String(auth.scope), canPublish = scope.includes("video.publish"), canUpload = scope.includes("video.upload");
@@ -507,7 +518,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   }
   if (init.code !== "ok" || !init.data.publish_id || !init.data.upload_url) { stop(init.code === "ok" ? { ...init, code: "cavab_natamam" } : init); return res; }
   ctx.mask(init.data.upload_url);   // yükləmə ünvanı açar kimidir (youtube.cjs sessiya ünvanı kimi)
-  const entry = posted[v.id] = { t: sec, s: "init", p: String(init.data.publish_id), n: v.name, v: mode === "inbox" ? "inbox" : privacy, a: (posted[v.id]?.a || 0) + 1 };
+  const entry = posted[v.id] = { t: sec, ...(gunPlan ? { pay: gunPlan.nov(v.m) } : {}), s: "init", p: String(init.data.publish_id), n: v.name, v: mode === "inbox" ? "inbox" : privacy, a: (posted[v.id]?.a || 0) + 1 };
   posted[v.h] = posted[v.t] = { t: sec };
   state.last = sec;
   entry.run = VSN.isOf(env);

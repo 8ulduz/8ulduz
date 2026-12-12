@@ -54,6 +54,8 @@ jobs:
             data/arxiv/
             data/oz/
             .github/scripts/az-movzu.cjs
+            .github/scripts/gunluk-plan.cjs
+            .github/scripts/video-kilid.cjs
             .github/scripts/dil-qrammatika.cjs
             .github/scripts/paylasim-nezaret.cjs
             .github/scripts/qadaga.cjs

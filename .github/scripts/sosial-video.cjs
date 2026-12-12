@@ -329,6 +329,7 @@ function fbNovbe(state, now, x, env = process.env) {
   const sinif = fbSinif(x);
   if (sinif === "sahib" && ts.length >= hedd - 1) return `Facebook: sahibin videosu — 24 saatda ${ts.length} Reels, son yer qaynar hadisəyə saxlanır (hədd ${hedd})`;
   if (sinif === "az" && ts.length >= hedd - 2) return `Facebook: Azərbaycan videosu — 24 saatda ${ts.length} Reels, son 2 yer qaynar hadisəyə və sahibin videosuna saxlanır (hədd ${hedd})`;
+  if (env.GUNLUK_PLAN === "1" && (sinif === "dx" || sinif === "hesab")) return "";
   const dxHedd = Math.min(num(env.FB_DX_HEDD, 18), hedd - 2);
   if ((sinif === "dx" || sinif === "hesab") && ts.length >= dxHedd) return `Facebook: ${sinif === "hesab" ? "hesab" : "dünya/X"} videosu — 24 saatda ${ts.length} Reels, qalan ${hedd - ts.length} yer sahib, qaynar və Azərbaycan videosuna saxlanır (dünya/X/hesab həddi ${dxHedd})`;
   const ehtiyat = num(env.FB_HESAB_EHTIYAT, 6);
@@ -2181,8 +2182,11 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
       if (tur === "hava") return null;
     }
   }
+  const gunPlan = env.GUNLUK_PLAN === "1" && esas ? require("./gunluk-plan.cjs") : null;
+  const pay = gunPlan?.bolgu("instagram", state, now);
+  const sahibVaxti = !pay || pay.bal("sahib") > 0 || pay.geri || pay.deq >= 1380;
   // Canlı seçimdə sahibin növbəsi yalnız xəbər tapılmayanda yoxlanır.
-  if (!only && ["", "avtomatik"].includes(tur) && env.SAHIB_NOVBE !== "0" && env.SAHIB_FASILE !== "0" && !kvotaTemp(now, env)?.az && !dustur(state, now, env)?.dolu) {
+  if (sahibVaxti && !only && ["", "avtomatik"].includes(tur) && env.SAHIB_NOVBE !== "0" && env.SAHIB_FASILE !== "0" && !kvotaTemp(now, env)?.az && !dustur(state, now, env)?.dolu) {
     const dw = post ? due(state, now, opt) : "";
     if (!dw || /^son video /.test(dw)) {
       const sx = await sahibSec({ now, state, env, fetch: f, policy: xarici, dir, log, post, hazirla: xvideo, articles, kanalHazirla: kanal, kanalPolicy: policy });
@@ -2232,6 +2236,7 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
     const azYalniz = () => Boolean(evez?.n);
     let azYazildi = false;
     const azSetri = () => { if (!azYazildi) log(`video: kanal klipi örtüyə görə atıldı (${evez.n}) — bu dövrədə yalnız Azərbaycan namizədi sınanır`); azYazildi = true; };
+    if (pay && pay.bal("maraqli") > pay.bal("dunya")) D.sira = D.sira.map(k => k === "dx" ? "hesab" : k === "hesab" ? "dx" : k);
     for (const nov of D.sira) {
       if (nov === "az" && (esas || tp?.az)) continue;
       if (nov !== "az" && azYalniz()) { azSetri(); continue; }
@@ -2240,7 +2245,7 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
         if (r.x || r.dur) return r.x || null;
       } else if (nov === "dx") {
         // Sahibin növbəsi (sahibSec) dünya/X yerinin birincisidir (payı dolsa da — saatın boş yeri): Azərbaycan hadisəsi ondan əvvəl yoxlanıb.
-        { const x = await sahibSec({ now, state, env, fetch: f, policy: xarici, dir, log, post, hazirla: xvideo, articles, kanalHazirla: kanal, kanalPolicy: policy }); if (x) return x; }
+        if (!gunPlan) { const x = await sahibSec({ now, state, env, fetch: f, policy: xarici, dir, log, post, hazirla: xvideo, articles, kanalHazirla: kanal, kanalPolicy: policy }); if (x) return x; }
         // Kino (koordinator, 2026-12-06: sahib → Azərbaycan hadisəsi → kino → qalanı): vaxtıdırsa dünya/X-dən əvvəl.
         if (VKN.options(env).on) {
           const why = VKN.due(state, now, VKN.options(env));
@@ -2248,12 +2253,17 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
           else log(`video: ${why}`);
         }
         if (tp?.dx) continue;
+        const dunyaOnce = pay && pay.bal("dunya") > pay.bal("maraqli") && dil().dunya;
+        if (dunyaOnce && !VD.due(state, now, VD.options(env))) {
+          const x = await dunyaSec({ now, state, env, fetch: f, policy: xarici, cats, dir, log, post, hazirla: dunya });
+          if (x) return x;
+        }
         if (xVarD) {
           const why = VD.xDue(state, now, VD.xOptions(env));
           if (!why) { const x = await xSec({ now, state, env, fetch: f, policy: xarici, dir, log, post, hazirla: xvideo }); if (x) return x; }
           else log(`video: ${why}`);
         }
-        if (dil().dunya) {
+        if (!dunyaOnce && dil().dunya) {
           const why = VD.due(state, now, VD.options(env));
           if (!why) { const x = await dunyaSec({ now, state, env, fetch: f, policy: xarici, cats, dir, log, post, hazirla: dunya }); if (x) return x; }
           else log(`video: ${why}`);
@@ -2675,6 +2685,12 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
     const tn = Date.now();
     try {
       if (state?.[net.name]?.[x.id]) { log(net.name + ": təkrar cəhd lazım deyil — video artıq paylaşılıb (vəziyyət)"); return null; }
+      if (env.GUNLUK_PLAN === "1") {
+        const gp = require("./gunluk-plan.cjs"), b = gp.bolgu(net.name, state, saat());
+        const why = gp.saxla(b, x);
+        log(net.name + ": gündəlik plan " + b.n + "/" + b.p.max + " " + JSON.stringify(b.say) + " " + gp.nov(x) + " " + why);
+        if (why) return null;
+      }
       const hedd = saatHeddi(state, net.name, [], saat(), env);
       if (hedd) { log(net.name + ": " + hedd); return null; }
       // Sahibin sildiyi video (video-silinib.json): platformanın siyahısı oxunmasa da getmir.
@@ -2747,6 +2763,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   if (tc) {
     const ilk = !state.pn?.[tc.pt]?.n?.length && !state.sq?.[VD.sahibSidOf(x)]?.s;
     tekrarYaz({ state, x, tk: tc, res, t, ids });
+    if (env.GUNLUK_PLAN === "1" && state.pn?.[tc.pt]) state.pn[tc.pt].pay = require("./gunluk-plan.cjs").nov(x);
     const e = state.sq?.[VD.sahibSidOf(x)];
     if (ilk && e && x.sahibBot && res.posted.length) e.bildiris = { title: x.title, sourceUrl: x.sourceUrl, links };
     return res;
@@ -2765,6 +2782,10 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   const ilk = Number(x.ilk) || null, secildi = Number(x.secildi) || null;
   const hisse = g == null ? {} : { ...(ilk && ilk * 1000 >= src ? { ga: Math.round(ilk - src / 1000) } : {}), ...(ilk && secildi && secildi >= ilk ? { gn: secildi - ilk } : {}), ...(secildi && t >= secildi ? { gh: t - secildi } : {}) };
   (state.pn ||= {})[t] = { n: res.posted, tur: x.tur || "xeber", az: azPay(x), ...(x.qaynar ? { q: 1 } : {}), videoId: String(x.id), ...(res.failed.length ? { x: res.failed } : {}), ...(res.xeta ? { xe: res.xeta } : {}), ...(g != null ? { g } : {}), ...hisse, ...(secildi ? { sc: secildi } : {}), ...(meta.cagiris != null ? { cg: meta.cagiris ? 1 : 0 } : {}), ...(Object.keys(ids).length ? { i: ids } : {}), ...(x.turkiye ? { tr: 1 } : {}) };
+  if (env.GUNLUK_PLAN === "1") state.pn[t].pay = require("./gunluk-plan.cjs").nov(x);
+  if (env.TG_VIDEO_PLAN === "1" && res.posted.length && !vaxt()) {
+    await require("./gunluk-plan.cjs").telegram({ env, x, video, f, saat, son, log }).catch(() => log("::warning::telegram: video təsdiqlənmədi"));
+  }
   const sq = meta.ses_qrup || x.ses_qrup;
   // a, m, ist (audit-axin, 2026-12-01): Azərbaycan maraq balının ölçüsü (az-maraq.yml) mövzu, hesab və istiqamət üzrə bölünür.
   const xa = x.tur === "x" ? String(x.sourceUrl || "").match(/^https:\/\/x\.com\/([A-Za-z0-9_]{1,20})\//)?.[1] || "" : x.esli?.hesab || "";

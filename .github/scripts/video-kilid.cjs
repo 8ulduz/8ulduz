@@ -13,7 +13,7 @@ const BUDAQ = "video-kilid", FAYL = "kilid.json", KILID_DEQ = 45, CEHD = 5;
 const apiOf = env => `${env.GITHUB_API_URL || "https://api.github.com"}/repos/${env.GITHUB_REPOSITORY || "8ulduz/8ulduz"}`;
 const bas = (env, extra = {}) => ({ "user-agent": "8ulduz-video", accept: "application/vnd.github+json",
   ...((env.GH_TOKEN || env.GITHUB_TOKEN) ? { authorization: `Bearer ${env.GH_TOKEN || env.GITHUB_TOKEN}` } : {}), ...extra });
-const temiz = (d, now) => ({ v: 1, items: (Array.isArray(d?.items) ? d.items : []).filter(o => o && Number.isFinite(Number(o.t)) && Math.floor(now / 1000) - Number(o.t) < KILID_DEQ * 60) });
+const temiz = (d, now) => ({ v: 1, ...(Array.isArray(d?.tg) ? { tg: d.tg.filter(o => now / 1000 - o.t < 86400) } : {}), items: (Array.isArray(d?.items) ? d.items : []).filter(o => o && Number.isFinite(Number(o.t)) && Math.floor(now / 1000) - Number(o.t) < KILID_DEQ * 60) });
 
 // → { d, sha } ; budaq və ya fayl yoxdursa d boş, sha "".
 async function oxu(env, f) {

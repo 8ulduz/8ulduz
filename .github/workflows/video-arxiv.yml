@@ -74,6 +74,8 @@ jobs:
             .github/scripts/social.cjs
             data/video-arxiv.json
             .github/scripts/az-movzu.cjs
+            .github/scripts/gunluk-plan.cjs
+            .github/scripts/video-kilid.cjs
             .github/scripts/dil-qrammatika.cjs
             .github/scripts/paylasim-nezaret.cjs
             .github/scripts/qadaga.cjs

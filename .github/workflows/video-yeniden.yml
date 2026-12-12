@@ -50,6 +50,7 @@ permissions:
   actions: read   # başqa işin artefaktını endirmək üçün
 
 env:
+  GUNLUK_PLAN: "1"
   VIDEO_XEBER_CANLI: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
 
 jobs:
@@ -106,6 +107,8 @@ jobs:
             .github/scripts/youtube.cjs
             .github/scripts/video-blok.cjs
             .github/scripts/az-movzu.cjs
+            .github/scripts/gunluk-plan.cjs
+            .github/scripts/video-kilid.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-paket.cjs
             .github/scripts/video-dogrula.cjs
@@ -204,6 +207,8 @@ jobs:
             .github/scripts/veziyyet.cjs
             .github/scripts/video-blok.cjs
             .github/scripts/az-movzu.cjs
+            .github/scripts/gunluk-plan.cjs
+            .github/scripts/video-kilid.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-paket.cjs
             .github/scripts/video-dogrula.cjs
@@ -374,6 +379,7 @@ jobs:
             .github/scripts/ig-url.cjs
             .github/scripts/video-blok.cjs
             .github/scripts/az-movzu.cjs
+            .github/scripts/gunluk-plan.cjs
             .github/scripts/paylasim-nezaret.cjs
             .github/scripts/saglamliq.cjs
             .github/scripts/youtube.cjs

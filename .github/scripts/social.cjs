@@ -251,8 +251,9 @@ function networks(env = process.env) {
   //   TELEGRAM_MIN_GAP_MIN (80)  postlar arası dəqiqə (ümumi 18)
   //   TELEGRAM_HOURS (8-23)      Bakı saatı ilə xəbər postunun pəncərəsi [8, 23); icmal pəncərəni gözləmir
   if (env.TELEGRAM_BOT_TOKEN) list.push({ name: "telegram", chat: env.TELEGRAM_CHAT || "",
-    dailyMax: num(env.TELEGRAM_DAILY_MAX, 10), minSources: num(env.TELEGRAM_MIN_SOURCES, 8), gapMin: num(env.TELEGRAM_MIN_GAP_MIN, 80),
-    hours: hoursOf(env.TELEGRAM_HOURS, [8, 23]),
+    dailyMax: num(env.TELEGRAM_DAILY_MAX, 10), minSources: num(env.TELEGRAM_MIN_SOURCES, 8), gapMin: num(env.TELEGRAM_MIN_GAP_MIN, env.GUNLUK_PLAN === "1" ? 60 : 80),
+    ...(env.GUNLUK_PLAN === "1" ? { minDay: 8, pace: 80 } : {}),
+    hours: hoursOf(env.TELEGRAM_HOURS, [8, env.GUNLUK_PLAN === "1" ? 24 : 23]),
     // Kanal verilməyibsə: bot kanala admin ediləndə Telegram bunu botun yeniləmələrinə yazır (24 saat saxlanır); tapılan kanal state-də qalır.
     async prepare(f, state, log) {
       if (this.chat) return true;
@@ -294,6 +295,7 @@ function networks(env = process.env) {
     // isə saatda ~7 idi (pensiya xəbəri növbədə qalıb 3 saatda köhnəldi). İndi: FB_MIN_SOURCES (6) saytda yazılan hər xəbər, dövrədə
     // FB_PER_RUN (3)-ə qədər, postlar arası FB_MIN_GAP_MIN (5) dəqiqə. Eyni mövzu və oxşar başlıq qaydası, saytın qaydası dəyişmir.
     list.push({ name: "facebook", token: env.FB_PAGE_TOKEN,
+      ...(env.GUNLUK_PLAN === "1" ? { dailyMax: 50, hours: [8, 24], minDay: 40, pace: 19 } : {}),
       minSources: num(env.FB_MIN_SOURCES, 6), perRun: num(env.FB_PER_RUN, 3), gapMin: num(env.FB_MIN_GAP_MIN, 5),
       // Sirrə istifadəçi açarı da yazıla bilər (2026-11-05 belə oldu: #200 «requires ... with page token»): ondan səhifə açarı alınır.
       // Səhifə açarı ilə bu sorğu access_token qaytarmır, onda açar olduğu kimi qalır.
@@ -349,7 +351,8 @@ function networks(env = process.env) {
       // Ara 120 dəqiqə (2026-11-26; əvvəl Facebook kimi 18 dəq, gündə ~50). Ölçü (docs/sosial-video.md «Rəqib təhlili»): 20–25 noyabrda
       // 243 şəkilli post 0 bəyənmə aldı (8 izləyici), 45 Reels — 37. Şəkilli post yalnız izləyicinin lentinə düşür, Reels isə
       // izləməyənlərə də göstərilir; nəticəsiz sıx avtomatik post spam siqnalıdır (2207051, 2026-11-13). Dəyişən: Variables IG_MIN_GAP_MIN.
-      gapMin: num(env.IG_MIN_GAP_MIN, 120),
+      ...(env.GUNLUK_PLAN === "1" ? { dailyMax: 12, hours: [8, 24], minDay: 10, pace: 80 } : {}),
+      gapMin: num(env.IG_MIN_GAP_MIN, env.GUNLUK_PLAN === "1" ? 60 : 120),
       wants: a => !a.digest && /^https:\/\/\S+$/.test(String(a.imageUrl || "")),
       async prepare(f, state, log) {
         const r = await fbAcarSorgu(f, `${root}${encodeURIComponent(env.FB_PAGE_ID)}?fields=instagram_business_account,access_token&access_token=${encodeURIComponent(env.FB_PAGE_TOKEN)}`);
@@ -571,10 +574,13 @@ async function run({ articles, digestIndex = [], env = process.env, now = Date.n
     // İcmal saatında getməlidir: fasiləni gözləmir (xəbər postları gözləyir).
     // Şəbəkənin öz mənbə həddi (Telegram): namizədlər bu hədlə yenidən seçilir; icmal həmişə birinci.
     const own = net.minSources != null && net.minSources !== opt.minSources ? [...eds, ...candidates(articles, now, { ...opt, minSources: net.minSources })] : list;
-    const gap = net.gapMin ?? opt.minGapMin, mine = (early => (early ? eds : own).filter(a => !net.wants || net.wants(a)));
+    const mine = (early => (early ? eds : own).filter(a => !net.wants || net.wants(a)));
     // Gündəlik hədd (Bakı günü, icmal sayılmır) və saat pəncərəsi: dolubsa və ya pəncərədən kənardırsa yalnız icmal gedə bilər.
     const today = bakuDay(now), daily = (state._daily ||= {})[net.name]?.d === today ? state._daily[net.name].n : 0;
     const full = net.dailyMax != null && daily >= net.dailyMax, night = net.hours && !inHours(net.hours, bakuHour(now));
+    const elapsed = (bakuHour(now) - 8) * 60 + new Date(now).getUTCMinutes();
+    const behind = net.minDay && daily < Math.ceil(elapsed * net.minDay / 960);
+    const gap = Math.max(net.gapMin ?? opt.minGapMin, behind ? 0 : net.pace || 0);
     const early = ago < gap || full || night;
     if (early && !mine(true).some(a => !done[a.id])) {
       log(`${net.name}: ${full ? `bugünkü hədd dolub (${daily}/${net.dailyMax}), yalnız icmal` : night ? `pəncərədən kənar (Bakı ${net.hours.join("–")}), yalnız icmal`
@@ -587,7 +593,8 @@ async function run({ articles, digestIndex = [], env = process.env, now = Date.n
     const sec = Math.floor(now / 1000), byId = new Map((articles || []).map(a => [a.id, a]));
     const recent = Object.entries(done).filter(([id, t]) => byId.has(id) && sec - t < TOPIC_H * 3600).map(([id]) => topicOf(byId.get(id), Date.parse(byId.get(id).publishedAt) / 1000 || sec));
     for (const a of mine(early)) {
-      if (n >= (net.perRun ?? opt.perRun)) break;
+      if (!a.digest && net.dailyMax != null && state._daily[net.name]?.d === today && state._daily[net.name].n >= net.dailyMax) continue;
+      if (n >= (net.pace && !behind ? 1 : net.perRun ?? opt.perRun)) break;
       if (done[a.id] || (!a.digest && done[titleKey(a)])) continue;
       const topic = !a.digest && topicOf(a, Date.parse(a.publishedAt) / 1000 || sec);
       if (topic && recent.some(t => sameTopic(t, topic))) { done[a.id] = sec; log(`${net.name}: eyni mövzu artıq paylaşılıb, ötürülür — ${clean(a.title)}`); continue; }

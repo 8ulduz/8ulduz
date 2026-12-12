@@ -123,6 +123,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  GUNLUK_PLAN: "1"
   VIDEO_XEBER_CANLI: ${{ github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && '1' || '0' }}
 
 jobs:
@@ -189,6 +190,7 @@ jobs:
             .github/scripts/video-kilid.cjs
             .github/scripts/video-blok.cjs
             .github/scripts/az-movzu.cjs
+            .github/scripts/gunluk-plan.cjs
             .github/scripts/paylasim-nezaret.cjs
             .github/scripts/saglamliq.cjs
             .github/scripts/youtube.cjs
@@ -1066,6 +1068,8 @@ jobs:
           VIDEO_IG_ON_FAYL: ${{ steps.sec.outputs.tecili == '1' && (vars.TECILI_IG_ON || '1') != '0' && format('{0}/video-out/ig-on.json', github.workspace) || '' }}
           # Sahibin bot tapşırığı paylaşılanda IG/FB linki sahibə yazılır (sahib-bot.cjs paylasildi). Boşdursa yazılmır.
           SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
+          TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT }}
+          TG_VIDEO_PLAN: "1"
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           # Uğursuz şəbəkəyə ikinci cəhd (koordinator, 2026-12-03 — f): «sonra göndər» modulu (video-sonra.cjs) video-yeniden.yml-i həmin
           # şəbəkə üçün 15 dəqiqə sonra dispatch edir (ən çox 2 cəhd; fbNovbe ötürməsi, məhdudiyyət cavabı, görünməyən dərc — yox). VIDEO_SONRA=0 söndürür.
