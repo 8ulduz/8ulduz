@@ -8,6 +8,33 @@ const NOW = Date.parse("2026-11-05T15:00:00Z");
 const ago = m => new Date(NOW - m * 60e3).toISOString();
 const art = (id, o = {}) => ({ id: id.padEnd(16, "0"), title: `Xəbər ${id}`, summary: "Qısa xülasə", category: "gundem", lang: "az", publishedAt: ago(10), alts: [{}, {}, {}], ...o });
 const opt = S.options({});
+
+test("Reportaj_biz siqnalı yalnız uyğun təzə xəbərin sırasını dəyişir",async()=>{
+  const title = "Qəbələdə avtomobil körpüdən aşdı: 2 yaralı";
+  const t = { author:{screen_name:"Reportaj_biz",id:"2050157446988005376"},text:"🔴 "+title+"\nhttps://reportaj.biz/",created_timestamp:NOW/1000-60 };
+  let calls = 0;
+  const f = async url => {
+    calls++;
+    if (url.includes("fxtwitter")) return {ok:true,json:async()=>({results:[t,{...t,author:{...t.author,id:"1"},text:"Başqa hadisə burada baş verdi"}]})};
+    return {ok:true,text:async()=>"<item><title>"+title+"</title><pubDate>"+ago(5)+"</pubDate></item>"};
+  };
+  const cache = {}, log = ()=>{};
+  const rows = await S.reportajOxu(NOW,{cache,f,log});
+  assert.equal(rows.length,1);
+  assert.equal(rows[0].at,Date.parse(ago(5)));
+  await S.reportajOxu(NOW+30000,{cache,f,log});
+  assert.equal(calls,2);
+  const a = art("a",{title}), b = art("b",{title:title.replace("2","3"),publishedAt:ago(1)});
+  const old = art("c",{title,publishedAt:ago(90)});
+  assert.equal(S.reportajIsare([a,b,old],rows,NOW,log),1);
+  assert.equal(S.candidates([b,a],NOW,{...opt,minSources:4})[0],a);
+  assert.deepEqual(S.candidates([a],NOW,{...opt,minSources:5}),[]);
+  assert.equal(S.reportajBal(a,NOW+3600000),1);
+  const fallback = await S.reportajOxu(NOW,{cache:{},f:url=>url.includes("fxtwitter")?Promise.reject(Error("500")):f(url),log});
+  assert.deepEqual(fallback,rows);
+  assert.deepEqual(await S.reportajOxu(NOW,{cache:{},f:async()=>{throw Error("offline")},log}),[]);
+  assert.deepEqual(await S.reportajOxu(NOW,{cache:{},f,env:{REPORTAJ_X:"0"},log}),[]);
+});
 // Ümumi qaydanı (fasilə, təkrar, mövzu) yoxlayan testlər Telegram-ı adi şəbəkə kimi işlədir: onun seyrək qaydası (2026-11-29) ayrıca testdədir.
 const TG_OLD = { TELEGRAM_MIN_SOURCES: "4", TELEGRAM_MIN_GAP_MIN: "18", TELEGRAM_DAILY_MAX: "99", TELEGRAM_HOURS: "0-24" };
 
