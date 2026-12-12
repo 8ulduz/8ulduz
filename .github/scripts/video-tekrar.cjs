@@ -254,6 +254,24 @@ function ilkGorunme(x, { articles = [], videolar = [] } = {}) {
   }
   return Number.isFinite(ilk.t) ? ilk : null;
 }
+
+/* İlk mənbədən 120 s hədəf, 240 s son hədd. Yenidən montaj və təkrar cəhd vaxtı uzatmır.
+   null — xəbər deyil, 0 — etibarlı mənbə vaxtı yoxdur. */
+const XEBER_MS = 240000;
+function xeberSon(x, env = process.env, context) {
+  if (!x || x.sinaq || x.sahib || x.sahibId || !KOHNE_TUR.has(String(x.tur || x.kind || ""))) return null;
+  if (env.VIDEO_XEBER_CANLI !== "1" && x.xeberSon == null) return null;
+  const ilk = ilkGorunme(x, context)?.t;
+  const qaynar = Date.parse(x.qaynar?.ilk || "");
+  const vaxt = Math.min(ilk ?? Infinity, Number.isFinite(qaynar) ? qaynar : Infinity);
+  const son = Math.min(vaxt + XEBER_MS, x.xeberSon ?? Infinity);
+  return Number.isFinite(son) ? son : 0;
+}
+function vaxtRedd(son, now = Date.now()) {
+  if (son == null) return "";
+  if (!son || son > now + XEBER_MS) return "xəbərin ilk dərc vaxtı etibarsızdır";
+  return now >= son ? "ilk mənbədən 4 dəqiqə keçib — gecikmiş paylaşım dayandırıldı" : "";
+}
 function kohneRedd(x, { articles = [], videolar = [], now = Date.now(), env = process.env } = {}) {
   const hedd = Number(env.VIDEO_KOHNE_DEQ ?? 180);
   if (!x || x.sahib || x.sahibId || !(hedd > 0) || !KOHNE_TUR.has(String(x.tur || ""))) return "";
@@ -265,4 +283,4 @@ function kohneRedd(x, { articles = [], videolar = [], now = Date.now(), env = pr
   return `köhnə hadisə — ilk dəfə ${deq} dəq əvvəl çıxıb (${kim}), hədd ${hedd} dəq`;
 }
 
-module.exports = { basliqOxsar, silinibOxu, silinibTekrar, eyniXeber, ilkGorunme, kohneRedd, SILINIB_GUN, unvan, HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, ICMAL, platformaTekrar, BASLIQ_J, BASLIQ_MIN_SOZ, clean, adi };
+module.exports = { xeberSon, vaxtRedd, XEBER_MS, basliqOxsar, silinibOxu, silinibTekrar, eyniXeber, ilkGorunme, kohneRedd, SILINIB_GUN, unvan, HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, ICMAL, platformaTekrar, BASLIQ_J, BASLIQ_MIN_SOZ, clean, adi };

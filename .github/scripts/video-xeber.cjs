@@ -1478,6 +1478,7 @@ function storyFields(a) {
     ...(a.qaynar ? { qaynar: 1 } : {}),
     // Təcili xəbər (video-tecili.cjs): YouTube növbəsində birinci pillə, TikTok arası gözlənmir.
     ...(a.tecili ? { tecili: 1 } : {}),
+    ...(a.xeberSon != null ? { xeberSon: a.xeberSon } : {}),
     // Sahibin elementi (növbə: sahib — elementin id-si; hesab siyahısında sahib: true). YouTube 60 s-dən uzun videonu yalnız buna buraxır
     // (Content ID). Bütöv klip (tam) sahib deyil — ayrıca işarədir (meta.tam). 2026-12-06-dək burada tamKlip(a) idi: canlı X-in danışıqlı
     // klipi (video-dunya yid → tam: true) sahib sayılır, 61–120 s-lik yad klip YouTube-a gedirdi (koordinator: sahibin qaydasının pozuntusu;
@@ -1776,7 +1777,7 @@ async function render(a, out, opt = {}) {
     if (v && mv?.file && klipSesAraligi(tl)) { try { if (probe(mv.file).acodec) klipSes = mv.file; } catch {} }
     if (klipSes) { const ka = klipSesAraligi(tl); log(`video: oxunuşdan sonra klipin öz səsi — ${ka[0].toFixed(1)}–${ka[1].toFixed(1)} s (klip axıradək gedir)`); }
     run("ffmpeg", ffmpegArgs({ tl, assFile: "video.ass", logo: path.join(ROOT, LOGO.file), voiceFile: v?.file, out, clips, p, focus: c => focusOf(c, { cwd: dir }), origAudio, klipSes,
-      ortuk: mv && a.ortuk?.sil?.length ? { file: mv.file, sil: a.ortuk.sil } : null, uz: uzBilgi, dublaj, tecili: Boolean(a.tecili) }), { cwd: dir, timeout: a.tecili ? TECILI_MONTAJ_MS : MONTAJ_TIMEOUT_MS });
+      ortuk: mv && a.ortuk?.sil?.length ? { file: mv.file, sil: a.ortuk.sil } : null, uz: uzBilgi, dublaj, tecili: Boolean(a.tecili || a.xeberSon) }), { cwd: dir, timeout: a.tecili ? TECILI_MONTAJ_MS : MONTAJ_TIMEOUT_MS });
     // Örtük: başlıq yerinə oturub (hərəkəti 0,3 s), birinci altyazı hələ yoxdur — səs və altyazı tl.head[1]-də (LEAD_S) başlayır.
     const cover_s = Math.round(Math.min(1.5, Math.max(0.3, tl.head[1] - 0.05)) * 100) / 100;
     const jpg = out.replace(/\.mp4$/i, "") + ".jpg";

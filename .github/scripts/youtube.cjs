@@ -373,7 +373,7 @@ const YAS_NOV = new Set(["xeber", "icmal", "hava", "valyuta", "bazar", "maraqli"
 // Sahibin seçimi (video.json sahib: 1; sahib, 2026-12-01: «Növbə ilə bütün hesablarda paylaşılar») — Azərbaycan pilləsində (1).
 // Saxlanan yer (ytEhtiyat): pillə 0 — 0, sahib — 1 (qaynar), pillə 1 — 2 (qaynar, sahib), pillə 2 — 4 (qaynar, sahib, 2 Azərbaycan).
 const ytEhtiyat = v => (v.pille === 0 ? 0 : v.m?.sahib ? 1 : v.pille === 1 ? 2 : 4);
-const pilleOf = m => (m?.sinaq || m?.qaynar || m?.tecili || kindOf(m) === "icmal" ? 0 : m?.sahib ? 1 : ["dunya", "x", "hesab"].includes(novOf(m)) ? 2 : 1);
+const pilleOf = m => (m?.sinaq || m?.qaynar || m?.tecili || m?.xeberSon || kindOf(m) === "icmal" ? 0 : m?.sahib ? 1 : ["dunya", "x", "hesab"].includes(novOf(m)) ? 2 : 1);
 const kanalYuklemeleri = (state, sec) => Object.entries(state.posted || {}).filter(([k, v]) => !/^[th]:/.test(k) && v?.v && !v.d && sec - v.t < 86400).map(([, v]) => v.t).sort((a, b) => a - b);
 function kanalHeddi(state, sec, env = {}) {
   const e = num(env.YOUTUBE_KANAL_HEDD, 0);
@@ -452,6 +452,7 @@ async function startUpload(f, access, resource, size, opt) {
   const q = new URLSearchParams({ uploadType: "resumable", part: "snippet,status", notifySubscribers: opt.notify ? "true" : "false" });
   for (let i = 0; i < 2; i++) {
     if (i) await sleep(opt.retryMs);
+    if (VTK.vaxtRedd(opt.xeberSon)) return { reason: "vaxt", message: VTK.vaxtRedd(opt.xeberSon) };
     const r = await f(`${UPLOAD}?${q}`, { method: "POST", headers: { authorization: `Bearer ${access}`, "content-type": "application/json; charset=UTF-8",
       "x-upload-content-length": String(size), "x-upload-content-type": "video/mp4" }, body: JSON.stringify(resource), signal: AbortSignal.timeout(30000) }).catch(e => ({ err: e }));
     if (r.err) { if (i) return { reason: "network", message: clean(r.err?.cause?.code || r.err?.message).slice(0, 80) }; continue; }
@@ -472,6 +473,7 @@ async function sendFile(f, session, buf, opt) {
   // Naməlum nəticədən sonra yalnız serverin təsdiq etdiyi mövqedən davam et.
   for (let i = 0; i < 8; i++) {
     if (!probe && uploads) await sleep(opt.retryMs * 2 ** (uploads - 1));
+    if (!probe && VTK.vaxtRedd(opt.xeberSon)) return { reason: "vaxt", message: VTK.vaxtRedd(opt.xeberSon) };
     if (!probe) uploads++;
     const headers = probe ? { "content-range": "bytes */" + size } : { "content-type": "video/mp4" };
     if (!probe && from) headers["content-range"] = "bytes " + from + "-" + (size - 1) + "/" + size;
@@ -518,6 +520,8 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   for (const v of videos) {
     const m = v.meta, id = clean(m.id).slice(0, 80), name = cut(m.title || id, 120);
     if (!id || !clean(m.title)) { res.skipped.push([id, "id/başlıq yoxdur"]); continue; }
+    const gec = VTK.vaxtRedd(VTK.xeberSon(m, env));
+    if (gec) { res.skipped.push([id, gec]); ctx.log("youtube: " + gec + " — " + name); continue; }
     if (posted[id]) continue;   // eyni video iki dəfə getmir
     // Yaş: videonun hazırlandığı (createdAt) və ya xəbərin öz vaxtı. Kanal, hesab, X və dünya videosunda publishedAt mənbədəki
     // paylaşımın vaxtıdır (hesab videosu 7 günlük paylaşımdan da seçilir) — video bu dövrədə hazırlanıb, yaşa düşmür (2026-11-30:
@@ -537,7 +541,8 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   const v = list[0];
   // «Sonra göndər» (video-sonra.cjs): sahibin elementi (və sonra rejimi) ritm/ara/hədd səbəbindən ötürüləndə növbəyə yazılır,
   // video-yeniden ritmin boşalacağı vaxta planlanır.
-  const sonra = (sebeb, gozle) => VSN.planla(state, { run: VSN.isOf(env), net: "youtube", m: { ...v.m, id: v.id }, sebeb, gozle, env, fetch: f, log: ctx.log, now, hamisi: opt.sonra });
+  const son = VTK.xeberSon(list[0].m, env);
+  const sonra = (sebeb, gozle) => son == null && VSN.planla(state, { run: VSN.isOf(env), net: "youtube", m: { ...v.m, id: v.id }, sebeb, gozle, env, fetch: f, log: ctx.log, now, hamisi: opt.sonra });
   if ((state.pause || 0) > sec) { ctx.log(`youtube: fasilə (${state.why || "YouTube həddi"}), ${Math.ceil((state.pause - sec) / 60)} dəq qalıb`); await sonra("fasilə", Math.ceil((state.pause - sec) / 60)); return res; }
   const day = uploadsSince(state, sec), lastAgo = Math.round((sec - (state.last || 0)) / 60);
   if (day >= opt.maxDay) { ctx.log(`youtube: 24 saatda ${day} video yükləndi (hədd ${opt.maxDay}) — növbəti sonra`); await sonra("gündəlik hədd", 60); return res; }
@@ -596,10 +601,11 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     ctx.log(`youtube: alınmadı (${why}) — ${v.name}`);
     res.failed.push([v.id, r.reason]);
   };
-  const init = await startUpload(f, tok.access, resource, v.buf.length, opt);
+  const uploadOpt = { ...opt, xeberSon: son };
+  const init = await startUpload(f, tok.access, resource, v.buf.length, uploadOpt);
   if (!init.session) { stop(init); return res; }
   ctx.mask(init.session);   // sessiya ünvanı yükləmə açarıdır
-  const sent = await sendFile(f, init.session, v.buf, opt);
+  const sent = await sendFile(f, init.session, v.buf, uploadOpt);
   if (!sent.ok) { ctx.log(`youtube: fayl yüklənmədi (${sent.reason}${sent.message ? `: ${sent.message}` : ""}) — ${v.name}`); res.failed.push([v.id, sent.reason]); return res; }
   const vid = clean(sent.video?.id), priv = sent.video?.status?.privacyStatus || resource.status.privacyStatus;
   const status = sent.video.status || {};
