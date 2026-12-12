@@ -2,17 +2,6 @@
  "v": 1,
  "items": [
   {
-   "id": "7dfde346cdf78c33",
-   "run": "48939092864",
-   "t": 1797056180,
-   "title": "Gil qabda müxtəlif ərzaqların əlavə edilməsi ilə yemək hazırlanması nümayiş olunub",
-   "ad": [],
-   "b": [],
-   "i": [],
-   "z": [],
-   "y": []
-  },
-  {
    "id": "07a67dfafa9cec20",
    "run": "48940426168",
    "t": 1797056813,
@@ -23,6 +12,19 @@
    ],
    "b": [],
    "i": [],
+   "z": [],
+   "y": []
+  },
+  {
+   "id": "8c8432055166e65b",
+   "run": "48943299297",
+   "t": 1797059181,
+   "title": "Köynəklərin səliqəli saxlanılması üçün xüsusi asılqanlar düzəldib",
+   "ad": [],
+   "b": [],
+   "i": [
+    "saxlanıldı"
+   ],
    "z": [],
    "y": []
   }
