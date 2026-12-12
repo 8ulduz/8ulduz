@@ -65,13 +65,27 @@ function ayir(u, env = process.env) {
 // --- Linklər --------------------------------------------------------------------------------------------------------------------------
 function linkler(text) {
   const out = [], s = String(text || "");
-  for (const m of s.matchAll(/(?:https?:\/\/)?(?:www\.|mobile\.|m\.)?(?:x|twitter|fxtwitter|vxtwitter|fixupx)\.com\/([A-Za-z0-9_]{1,20})\/status(?:es)?\/(\d{5,25})/gi))
+  for (const m of s.matchAll(/(?<![\w.-])(?:https?:\/\/)?(?:www\.|mobile\.|m\.)?(?:x|twitter|fxtwitter|vxtwitter|fixupx)\.com\/([A-Za-z0-9_]{1,20})\/status(?:es)?\/(\d{5,25})\b/gi))
     out.push({ tur: "x", a: m[1].toLowerCase() === "i" ? "" : m[1], id: m[2] });
-  for (const m of s.matchAll(/(?:https?:\/\/)?(?:www\.)?(?:x|twitter)\.com\/i\/(?:web\/)?status\/(\d{5,25})/gi)) if (!out.some(o => o.id === m[1])) out.push({ tur: "x", a: "", id: m[1] });
+  for (const m of s.matchAll(/(?<![\w.-])(?:https?:\/\/)?(?:www\.|mobile\.|m\.)?(?:x|twitter)\.com\/i\/web\/status\/(\d{5,25})\b/gi)) out.push({ tur: "x", a: "", id: m[1] });
+  // assets/lent.js shareLink: X videosunun açarı orijinal paylaşımın nömrəsidir.
+  for (const m of s.matchAll(/(?<![\w.-])(?:https?:\/\/)?(?:www\.)?8ulduz\.az\/(?:#\/videolent\?r=|xeber\/)([a-f0-9]{16}|\d{5,25})\b/gi))
+    out.push(m[1].length === 16 ? { tur: "xeber", kod: m[1] } : { tur: "x", a: "", id: m[1] });
   for (const m of s.matchAll(/(?:https?:\/\/)?t\.me\/(?:s\/)?([A-Za-z][A-Za-z0-9_]{3,31})\/(\d{1,10})/gi)) out.push({ tur: "tg", kanal: m[1], post: m[2] });
   for (const m of s.matchAll(/(?:https?:\/\/)?(?:www\.)?instagram\.com\/(?:([A-Za-z0-9_.]{1,30})\/)?(?:reels?|p|tv)\/([A-Za-z0-9_-]{5,40})/gi)) out.push({ tur: "ig", hesab: m[1] || "", kod: m[2] });
   for (const m of s.matchAll(/(?:https?:\/\/)?(?:www\.|m\.)?(youtube\.com|youtu\.be|tiktok\.com|vm\.tiktok\.com|facebook\.com|fb\.watch)\/\S+/gi)) out.push({ tur: "yox", host: m[1].toLowerCase() });
-  return out;
+  const seen = new Set();
+  return out.filter(l => {
+    const key = l.tur === "x" ? l.id : JSON.stringify(l);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+function mesajLinkleri(msg) {
+  const urls = [...(msg.entities || []), ...(msg.caption_entities || [])]
+    .filter(e => e.type === "text_link" && typeof e.url === "string").map(e => e.url);
+  return linkler([msg.text, msg.caption, ...urls].join("\n")).slice(0, LINK_MAX);
 }
 
 // X yazıçısının mp4 seçimi (x_yazici.py best_mp4, video-x-isti.cjs mp4): bitrate ≤ 1 Mbit/s olanların ən yaxşısı.
@@ -150,9 +164,9 @@ async function gonder(ctx, inputs) {
   return r.ok;
 }
 // → { n: növbədəki yeri, var: artıq var idimi } və ya { xeta }.
-async function elaveEt(ctx, item, chat) {
+async function elaveEt(ctx, item, chat, snapshot) {
   let r;
-  try { r = ctx.novbe.oxu(); } catch (e) { return { xeta: `növbə budağı oxunmadı (${qisa(e?.message || e, 80)}) — bir az sonra yenidən göndərin` }; }
+  try { r = snapshot || ctx.novbe.oxu(); } catch (e) { return { xeta: `növbə budağı oxunmadı (${qisa(e?.message || e, 80)}) — bir az sonra yenidən göndərin` }; }
   // Bu işdə göndərilib, budaqda hələ görünməyən elementlər də sayılır (ikinci dəfə göndərilmir).
   const data = { ...r.data, items: [...r.data.items, ...ctx.gonderilen.filter(x => !r.data.items.some(y => String(y.id) === String(x.id)))] };
   const yer = d => { const g = gozleyenler(ctx, d), k = g.findIndex(x => String(x.id) === String(item.id)); return k >= 0 ? k + 1 : 0; };
@@ -161,7 +175,7 @@ async function elaveEt(ctx, item, chat) {
     // yenidən göndərəndə «Artıq növbədədir» deyib heç nə etmirdi) sahibin təkrar göndərişi onu yenidən açır. Paylaşılıbsa — yox (iki dəfə getməsin).
     const e = sqOf(ctx)[String(item.id)] || {};
     if (e.s) return { n: 0, var: true, paylasilib: true };
-    if (Number(e.n) >= SAHIB_CEHD) {
+    if (Number(e.n) >= SAHIB_CEHD && !e.bizim) {
       if (!(ctx.tekrarlar ||= new Set()).has(String(item.id))) {
         if (!(await ctx.gonder({ tur: "tekrar", element: JSON.stringify({ id: String(item.id) }) }))) return { xeta: "yenidən açılmadı (GitHub yazan işi başlatmadı) — bir az sonra yenidən göndərin" };
         ctx.tekrarlar.add(String(item.id));
@@ -228,9 +242,9 @@ async function getJson(ctx, url, headers = {}) {
   } catch { return null; }
 }
 async function fxStatus(ctx, a, id) {
-  for (let i = 0; i < 2; i++) {
-    const j = await getJson(ctx, `https://api.fxtwitter.com/${a || "i"}/status/${id}`);
-    if (j?.tweet) return j.tweet;
+  for (const host of ["api.fxtwitter.com", "api.fixupx.com"]) {
+    const j = await getJson(ctx, `https://${host}/${a || "i"}/status/${id}`);
+    if (j?.tweet && (!j.tweet.id || String(j.tweet.id) === String(id))) return j.tweet;
   }
   return null;
 }
@@ -240,6 +254,27 @@ async function canliReels(ctx) {
   return [];
 }
 const saytReels = async ctx => (await getJson(ctx, `${SAYT_REELS}?t=${Math.floor(ctx.now() / 6e4)}`))?.items || [];
+// Saytın X mənbə növbəsində tərcümədən əvvəlki mətn də var. Bir albom üçün hər dəfə yenidən yükləmə.
+async function menbeReels(ctx) {
+  if (ctx.menbe && ctx.now() - ctx.menbe.t < 60000) return ctx.menbe.items;
+  const j = await getJson(ctx, "https://raw.githubusercontent.com/8ulduz/8ulduz/x-novbe/oz_x.json");
+  const items = [j?.reels, j?.items].filter(Array.isArray).flat()
+    .filter(x => /^\d{5,25}$/.test(x?.id) && /^\w{1,20}$/.test(x.handle || "") && x.video)
+    .map(x => ({ id: x.id, a: x.handle, u: x.video, t: x.at, v: x.v, c: x.c || x.title, ru: x.ru, en: x.en,
+      src: Array.isArray(x.src) ? x.src.join(" ") : x.src }));
+  if (items.length) ctx.menbe = { t: ctx.now(), items };
+  return items;
+}
+async function xeberLink(ctx, kod) {
+  const url = `https://8ulduz.az/xeber/${kod}/`;
+  try {
+    const r = await ctx.fetch(url, { redirect: "error", signal: AbortSignal.timeout(10000) });
+    if (!r.ok) return null;
+    const html = await r.text();
+    const links = linkler([...html.matchAll(/href=["'](https:\/\/(?:www\.)?(?:x|twitter)\.com\/\w+\/status\/\d+)["']/gi)].map(m => m[1]).join("\n"));
+    return links.length === 1 ? links[0] : null;
+  } catch { return null; }
+}
 async function ghApi(ctx, method, p, body) {
   const tok = ctx.env.GH_TOKEN || ctx.env.GITHUB_TOKEN, repo = ctx.env.GITHUB_REPOSITORY || "8ulduz/8ulduz";
   if (!tok) return { ok: false, status: 0, j: null };
@@ -341,10 +376,10 @@ async function geminiSekil(ctx, b64, mime) {
   const models = String(ctx.env.SAHIB_GEMINI_MODEL || "gemini-flash-lite-latest,gemini-flash-latest").split(",").map(clean).filter(Boolean);
   const body = JSON.stringify({ contents: [{ role: "user", parts: [{ text: EKRAN_PROMPT }, { inline_data: { mime_type: mime, data: b64 } }] }],
     generationConfig: { temperature: 0.1, maxOutputTokens: 1500, responseMimeType: "application/json" } });
-  let sorgu = 0;
-  for (const model of models) for (const key of keys) {
-    if (sorgu >= GEMINI_MESAJ) return null;
-    sorgu++; ctx.say.gemini++;
+  // İki cəhd eyni modelin limitinə düşməsin.
+  for (let i = 0; i < Math.min(GEMINI_MESAJ, models.length * keys.length); i++) {
+    const model = models[i % models.length], key = keys[i % keys.length];
+    ctx.say.gemini++;
     try {
       const r = await ctx.fetch(`${GEMINI}/${model}:generateContent`, { method: "POST", body, headers: { "x-goog-api-key": key, "content-type": "application/json" }, signal: AbortSignal.timeout(90000) });
       if (!r?.ok) { ctx.log(`sahib-bot: Gemini ${model} — ${r?.status}`); continue; }
@@ -375,7 +410,10 @@ function tap(items, ek) {
     if (!/^\d{5,25}$/.test(String(it?.id || ""))) continue;
     const adlar = [it.n, it.a].map(katla).filter(Boolean);
     const hesab = hes.some(h => adlar.some(a => a === h || (h.length >= 4 && a.length >= 4 && (a.includes(h) || h.includes(a)))));
-    const B = kokler(it.c), ortaq = [...A].filter(w => B.has(w)).length, sim = A.size >= 3 ? ortaq / A.size : 0;
+    const B = kokler(it.c), ortaq = [...A].filter(w => B.has(w)).length;
+    const metn = clean(ek.izah || ek.metn);
+    const oxsar = metn.length >= 8 ? Math.max(...[it.c, it.src, it.en, it.ru, it.tr].filter(t => typeof t === "string").map(t => metnYaxin(metn, t)), 0) : 0;
+    const sim = Math.max(A.size >= 3 ? ortaq / A.size : 0, oxsar >= (hesab ? 0.75 : 0.9) ? oxsar : 0);
     const v = Number(it.v) || 0, bx = ar ? (v >= ar[0] && v < ar[1] ? 1 : v >= ar[0] * 0.7 && v < ar[1] * 4 ? 0.3 : 0) : 0;
     const kecer = (hesab && sim >= 0.45) || sim >= 0.75 || (hesab && bx === 1 && ek.ekran === "x" && sim >= 0.2);
     if (kecer) sira.push({ it, bal: (hesab ? 2 : 0) + sim * 4 + bx });
@@ -421,7 +459,7 @@ async function xLent(ctx, hesab, tapildi = () => false) {
       try { const r = await ctx.fetch(url, { headers: { "user-agent": UA, accept: "application/json" }, signal: AbortSignal.timeout(20000) }); kod = r?.status || 0; j = r?.ok ? await r.json() : null; } catch { kod = 0; j = null; }
       if (Array.isArray(j?.results) && j.results.length) break;
       if (kod === 429) break;
-      await yat(ctx, 2000 * (k + 1));
+      if (k + 1 < cehd) await yat(ctx, Math.min(3000, 500 * (k + 1)));
     }
     const res = Array.isArray(j?.results) ? j.results : [];
     if (!res.length) {
@@ -479,12 +517,12 @@ function xAdayi(p, metn) {
   const hedef = own ? p : p.quote, id = String(hedef?.id || ""), a = hedef?.author?.screen_name;
   if (!/^\d{5,25}$/.test(id) || !/^[A-Za-z0-9_]{1,20}$/.test(a || "")) return null;
   const bal = Math.max(metnYaxin(metn, p.text), own ? 0 : metnYaxin(metn, hedef.text));
-  return { a, id, n: hedef.author?.name || a, v: Number(hedef.views) || 0, t: Number.isFinite(Number(hedef.created_timestamp)) ? new Date(Number(hedef.created_timestamp) * 1000).toISOString() : "", bal, sitat: !own };
+  return { a, id, n: hedef.author?.name || a, v: Number(hedef.views) || 0, t: Number.isFinite(Number(hedef.created_timestamp)) ? new Date(Number(hedef.created_timestamp) * 1000).toISOString() : "", bal, sitat: !own, tw: hedef };
 }
 async function xdenAxtar(ctx, ek, sinaq) {
   const h = xHesab(ek), metn = clean(ek.metn || ek.izah);
   if (!h) { sinaq.push("X: ekranda @hesab oxunmadı, X lenti axtarılmadı"); return null; }
-  if (metnKat(metn).length < 8) { sinaq.push(`X: @${h} — ekrandan paylaşımın mətni oxunmadı, uyğunlaşdırmaq olmadı`); return null; }
+  if (metnKat(metn).length < (ek.istifadeci ? 4 : 8)) { sinaq.push(`X: @${h} — ekrandan paylaşımın mətni oxunmadı, uyğunlaşdırmaq olmadı`); return null; }
   const tapildi = res => res.some(p => (xAdayi(p, metn)?.bal || 0) >= 0.95);
   // Qat 1: X API (açar varsa — səhifələmə etibarlıdır). Qat 2: FxTwitter (açarsız). Hər qat nəticə verməsə növbəti işləyir.
   const qatlar = [];
@@ -503,7 +541,7 @@ async function xdenAxtar(ctx, ek, sinaq) {
   }
   if (!adaylar.length) { sinaq.push(`X: ${qeyd.join("; ") || `@${h} lenti oxunmadı`}`); return null; }
   const ad = adaylar.filter(x => x.bal === adaylar[0].bal && x.id !== adaylar[0].id);
-  if (ad.length && !(ad[0].v && adaylar[0].v)) { sinaq.push(`X: @${h} lentində eyni mətnli bir neçə video var (${[adaylar[0], ...ad].slice(0, 3).map(x => `x.com/${x.a}/status/${x.id}`).join(", ")})`); return null; }
+  if (ad.length) return { yox: `@${h} lentində eyni mətnli bir neçə video var (${[adaylar[0], ...ad].slice(0, 3).map(x => `x.com/${x.a}/status/${x.id}`).join(", ")})`, sinaq };
   return { item: adaylar[0], menbe: `X-də @${h} hesabının lenti (${menbeAd})${adaylar[0].sitat ? " (sitat edilən paylaşımın videosu)" : ""}` };
 }
 // Ekranda @hesab görünmürsə (2026-12-08: üç ekran şəklindən biri) paylaşım mətnə görə axtarılır. Actions-da X API açarı yoxdur (bot işi yalnız
@@ -517,8 +555,8 @@ async function geminiX(ctx, metn, ad) {
   const body = JSON.stringify({ contents: [{ role: "user", parts: [{ text: tapsiriq }] }], tools: [{ google_search: {} }], generationConfig: { temperature: 0, maxOutputTokens: 800 } });
   // 2026-12-09: hər iki açarda gemini-flash-latest 429 verdi və 2 sorğu həddi lite modelə çatmağa qoymadı. İndi model × açar (≤ 4), 429-da qısa gözləmə.
   let sorgu = 0;
-  const hedd = Number(ctx.env.SAHIB_GEMINI_AXTAR_SAY || 4);
-  for (const model of models) for (const key of keys) {
+  const hedd = Math.min(Number(ctx.env.SAHIB_GEMINI_AXTAR_SAY || 4), Number(ctx.env.SAHIB_GEMINI_MAX || 24) - ctx.say.gemini);
+  for (const key of keys) for (const model of models) {
     if (sorgu >= hedd) return [];
     sorgu++; ctx.say.gemini++;
     try {
@@ -606,12 +644,12 @@ function novbedeTap(ctx, ek) {
   return l[0].it;
 }
 async function axtar(ctx, ek) {
-  const siyahilar = [["Videolentin canlı siyahısı", () => canliReels(ctx)], ["saytın data/reels.json-u", () => saytReels(ctx)],
+  const siyahilar = [["Videolentin canlı siyahısı", () => canliReels(ctx)], ["saytın data/reels.json-u", () => saytReels(ctx)], ["saytın X mənbə növbəsi", () => menbeReels(ctx)],
     ["sahibin siyahısı", () => { let b = []; try { b = ctx.novbe.oxu().data.items; } catch {} return [...repoSiyahi(ctx), ...b]; }]];
   let son = "";
   const sinaq = [];
   const nv = novbedeTap(ctx, ek);
-  if (nv) return { item: nv, menbe: "sahibin növbəsi (artıq var)" };
+  if (nv) return { item: nv, menbe: "sahibin növbəsi (artıq var)", var: true };
   for (const [ad, al] of siyahilar) { const r = tap(await al(), ek); if (r.item) return { item: r.item, menbe: ad }; son = r.yox; }
   sinaq.push("Videolent siyahıları (canlı, sayt, sahibin siyahısı) — yoxdur");
   try { const x = await xdenAxtar(ctx, ek, sinaq); if (x) return x; } catch (e) { sinaq.push(`X axtarışı xəta verdi (${qisa(e?.message || e, 60)})`); }
@@ -647,18 +685,26 @@ const istiM = (ctx, a) => (readJson(path.join(ctx.root, ".github", "x-isti-hesab
 const M_IZINLI = new Set(["maraqli", "kino", "idman", "xeber", "texnika", "elm", "yemek"]);   // .github/video-dil/az.json x.movzular
 
 // X paylaşımı → növbə elementi və ya { yox }. r: Videolentdəki sətir (varsa: izahı «c» və mövzusu oradan).
-async function xElement(ctx, { a, id, r = null }) {
-  const tw = await fxStatus(ctx, a || r?.a, id);
-  if (!tw && !r) return { yox: "X paylaşımı oxunmadı (silinib, gizlidir və ya FxTwitter cavab vermir) — bir az sonra yenidən göndərin" };
+async function xElement(ctx, { a, id, r = null, arxiv = false }) {
+  // Profil lentində artıq yoxlanmış media varsa, eyni postu ikinci dəfə oxumağa ehtiyac yoxdur.
+  let tw = arxiv ? null : r?.tw && String(r.tw.id) === String(id) && mp4(r.tw.media?.videos?.[0]) ? r.tw : await fxStatus(ctx, a || r?.a, id);
+  if (tw && !tw.media?.videos?.length && tw.quote?.media?.videos?.length) {
+    const quote = xAdayi(tw, tw.text);
+    if (!quote) return { yox: "sitatdakı video mənbəyi oxunmadı" };
+    const yox = qaydaYox(ctx, { id, title: clean(tw.text), n: clean(tw.author?.name), a: clean(tw.author?.screen_name || a), link: `https://x.com/i/status/${id}` });
+    if (yox) return { yox };
+    tw = quote.tw; id = quote.id; a = quote.a; r = null;
+  }
+  if (!tw && !r) return { oxunmadi: true, yox: "X paylaşımı oxunmadı (silinib, gizlidir və ya FxTwitter cavab vermir) — bir az sonra yenidən göndərin" };
   const video = (tw?.media?.videos || [])[0];
   if (tw && !video) return { yox: "bu X paylaşımında video yoxdur" };
   const u = tw ? mp4(video) : String(r.u || "");
   if (!/^https:\/\/video\.twimg\.com\/[^\s]+\.mp4(\?[^\s]*)?$/.test(u)) return { yox: "videonun faylı alınmadı (X açıq mp4 vermir)" };
-  const dur = Number(video?.duration) || 0;
+  const dur = Number(video?.duration || r?.dur) || 0;
   if (dur > MAX_S) return { yox: `klip ${Math.round(dur)} s-dir — 3 dəqiqə qaydası (bütöv, ${MAX_S} s-dək; yarımçıq kəsilmir) — növbəyə düşmür` };
   const hesab = clean(tw?.author?.screen_name) || a || r?.a || "";
   if (!/^[A-Za-z0-9_]{1,20}$/.test(hesab)) return { yox: "X hesabı oxunmadı" };
-  const c = clean(r?.c), src = clean(tw?.text).replace(/https?:\/\/\S+/g, " ").replace(/\s+/g, " ").trim(), link = `https://x.com/${hesab}/status/${id}`;
+  const c = clean(r?.c), src = clean(tw?.text || r?.src).replace(/https?:\/\/\S+/g, " ").replace(/\s+/g, " ").trim(), link = `https://x.com/${hesab}/status/${id}`;
   const n = clean(r?.n) || clean(tw?.author?.name) || hesab;
   // Qısa mətn rədd səbəbi deyil (sahib, 2026-12-10 — @tnglngx480156, çincə 13 simvol: «Tapılmadı … mətni çox qısadır»): sahibin videosunda
   // izahı sosial-video kadrdan və danışığın yazısından yazır (video-dunya.cjs gorunti: sahib). Mətn heç yoxdursa — mənbə sətri yerinə hesabın adı.
@@ -690,11 +736,34 @@ const novbeyeDusdu = (r, it) => r.var && !r.paylasilib && !r.tekrar ? `ℹ️ Ar
   `Qapılardan (qan, yad loqo, azyaşlı, saytın qaydası, 3 dəqiqə, Türkiyə payı, saatda ən çox 4 video) keçəndə paylaşılacaq; nəticəni buraya yazacağam.` +
   (it.tur === "kanal" && /^ig-/.test(it.id) ? "\nInstagram linki yalnız siyahıdakı hesablarda (Business Discovery) tapılsa gedir; tapılmasa səbəbini yazacağam." : "");
 
+async function xLinkElement(ctx, l) {
+  const snapshot = ctx.novbe.oxu();
+  const tapId = items => items.find(x => String(x?.id) === l.id);
+  // Növbədə olan paylaşım üçün yenidən MP4 axtarma. Əvvəlki nəticə və təkrar qaydası elaveEt-dədir.
+  const item = tapId(snapshot.data.items) || tapId(ctx.gonderilen) || tapId(repoSiyahi(ctx));
+  if (item) return { item, snapshot };
+  const r = tapId(await canliReels(ctx)) || tapId(await saytReels(ctx));
+  const e = await xElement(ctx, { ...l, r });
+  if (!e.oxunmadi) return e;
+  const cached = tapId(await menbeReels(ctx));
+  if (cached) return xElement(ctx, { ...l, r: cached, arxiv: true });
+  for await (const [, items] of tarixce(ctx)) {
+    const old = tapId(items);
+    if (old) return xElement(ctx, { ...l, r: old, arxiv: true });
+  }
+  return e;
+}
 async function linkIsle(ctx, l, chat) {
+  if (l.tur === "xeber") {
+    l = await xeberLink(ctx, l.kod);
+    if (!l) return "⚠️ 8ulduz xəbərində tək X video mənbəyini təsdiqləmək alınmadı. Orijinal X linkini göndərin.";
+  }
   if (l.tur === "yox") return `❌ ${l.host} — YouTube, TikTok və Facebook pleyerindən fayl çıxarılmır, növbəyə düşmür. X linki və ya siyahıdakı xəbər saytının t.me linkini göndərin.`;
-  const e = l.tur === "x" ? await (async () => { const r = (await canliReels(ctx)).find(x => String(x?.id) === l.id) || (await saytReels(ctx)).find(x => String(x?.id) === l.id) || null; return xElement(ctx, { a: l.a, id: l.id, r }); })() : kanalElement(ctx, l);
+  let e;
+  try { e = l.tur === "x" ? await xLinkElement(ctx, l) : kanalElement(ctx, l); }
+  catch (err) { return `⚠️ Linki yoxlamaq alınmadı (${qisa(err?.message || err, 80)})`; }
   if (e.yox) return `❌ Tapılmadı / növbəyə düşmədi: ${e.yox}`;
-  const r = await elaveEt(ctx, e.item, chat);
+  const r = await elaveEt(ctx, e.item, chat, e.snapshot);
   return r.xeta ? `⚠️ ${r.xeta}` : novbeyeDusdu(r, e.item);
 }
 async function linklerIsle(ctx, ll, chat) {
@@ -771,13 +840,21 @@ function novbeMetn(ctx) {
   try { data = ctx.novbe.oxu().data; } catch (e) { return `⚠️ Növbə budağı oxunmadı (${qisa(e?.message || e, 80)})`; }
   data = { ...data, items: [...data.items, ...ctx.gonderilen.filter(x => !data.items.some(y => String(y.id) === String(x.id)))] };
   const g = gozleyenler(ctx, data), sq = sqOf(ctx);
-  const bot = data.items.slice(-10).map(it => { const e = sq[String(it.id)] || {}; return `• ${it.tur === "kanal" ? it.link : `@${it.a} — ${qisa(it.c || it.src, 70)}`} — ${e.s ? "paylaşılıb" : Number(e.n) >= SAHIB_CEHD && !e.bizim ? "rədd" : `gözləyir (${g.findIndex(x => String(x.id) === String(it.id)) + 1}-ci)`}`; });
-  return `Növbədə ${g.length} video gözləyir.${bot.length ? `\nBotla verilən son tapşırıqlar:\n${bot.join("\n")}` : ""}\n(Vəziyyət sosial-video-nun son yaddaşındandır, ~1 saat gecikə bilər.)`;
+  const ad = it => it.tur === "kanal" ? it.link : `@${it.a} — ${qisa(it.c || it.src, 70)}`;
+  const aktiv = g.slice(0, 15).map((it, i) => `${i + 1}. ${ad(it)}`);
+  const biten = data.items.filter(it => !gozleyir(it, sq)).slice(-10).reverse().map(it => {
+    const e = sq[it.id] || {};
+    const net = String(e.nets || "").split("+").filter(Boolean).join(", ");
+    const status = e.s ? `paylaşım qeydi${net ? ` (${net})` : ""}` : it.dayan ? "dayandırılıb" : `rədd — ${qisa(e.sebeb || "müddət həddi", 80)}`;
+    return `• ${ad(it)} — ${status}`;
+  });
+  return [`Növbədə ${g.length} video gözləyir.`, ...aktiv, ...(g.length > aktiv.length ? [`Daha ${g.length - aktiv.length} video gözləyir.`] : []),
+    ...(biten.length ? ["\nTarixçə (növbəyə daxil deyil)", ...biten] : []), "\nVəziyyət 1 saata qədər gecikə bilər."].join("\n");
 }
 
 // Bir ekran şəkli (albomun bir elementi də) → cavablar.
 async function sekilIsle(ctx, msg, id) {
-  const yazi = clean(msg.caption), ll = linkler(yazi).slice(0, LINK_MAX);
+  const ll = mesajLinkleri(msg);
   if (ll.length) return [cavab(id, await linklerIsle(ctx, ll, id))];
   if (!ctx.env.GEMINI_API_KEY) return [cavab(id, `⚠️ Ekran şəkli oxunmur (Gemini açarı yoxdur). ${LINK_YOX}`)];
   if (ctx.say.gemini + GEMINI_MESAJ > Number(ctx.env.SAHIB_GEMINI_MAX || 24)) return [cavab(id, `⚠️ Botun bu dövrədəki Gemini payı (SAHIB_GEMINI_MAX) doldu — ekran şəklini bir saat sonra yenidən göndərin. ${LINK_YOX}`)];
@@ -793,7 +870,7 @@ async function sekilIsle(ctx, msg, id) {
   const t = await axtar(ctx, ek);
   const kim2 = [ek.hesab || ek.istifadeci, qisa(ek.izah || ek.metn, 80), ek.baxis].filter(Boolean).join(" · ");
   if (!t.item) return [cavab(id, `❌ Tapılmadı (${kim2 || "ekranda hesab və izah oxunmadı"}): ${t.yox}.${t.sinaq?.length ? ` Baxdığım yerlər: ${t.sinaq.join("; ")}.` : ""} ${LINK_YOX}`)];
-  const e = await xElement(ctx, { a: t.item.a, id: String(t.item.id), r: t.item });
+  const e = t.var ? t : await xElement(ctx, { a: t.item.a, id: String(t.item.id), r: t.item });
   if (e.yox) return [cavab(id, `❌ Tapıldı (@${t.item.a}, ${t.menbe}), amma növbəyə düşmədi: ${e.yox}`)];
   const r = await elaveEt(ctx, e.item, id);
   return [cavab(id, r.xeta ? `⚠️ ${r.xeta}` : `${novbeyeDusdu(r, e.item)}\n(Ekran şəklindən tapıldı: ${t.menbe}.)`)];
@@ -820,7 +897,7 @@ async function isle(u, ctx) {
     return (await sekilIsle(ctx, msg, id)).map(m => ({ ...m, text: on(m.text) }));
   }
   const text = String(msg.text || "");
-  const ll = linkler(text).slice(0, LINK_MAX);
+  const ll = mesajLinkleri(msg);
   if (ll.length) return [cavab(id, await linklerIsle(ctx, ll, id))];
   return [cavab(id, (await issueYaz(ctx, text)) ? QEYD : QEYD_YOX)];
 }
