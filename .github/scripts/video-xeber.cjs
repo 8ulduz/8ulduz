@@ -32,7 +32,7 @@
 // Dil profili (sahib, 2026-11-26, yol xəritəsinin 2-ci addımı): ekrandakı və səsdəki bütün yazılar (abunə çağırışı, nişanlar, mənbə,
 // aylar, bağlayıcılar) .github/video-dil/<VIDEO_DIL>.json-dandır (video-dil.cjs); boş — az. Burada dilə bağlı mətn yoxdur.
 "use strict";
-const fs = require("fs"), path = require("path"), os = require("os"), { spawnSync } = require("child_process");
+const fs = require("fs"), path = require("path"), os = require("os"), { spawn, spawnSync } = require("child_process");
 // Qəsdən rədd (montaj qapısı; koordinator, 2026-12-06): sərt qapı, saytın qaydası, real video işlənmir, tərcümə, səs sərhədi — skript 3
 // kodu ilə çıxır, səbəb çıxış qovluğundakı redd.txt-ə yazılır; «Video hazırla» uğurla bitir və «Montaj qapısı (bağlı qapı)» düşür. Qalan hər
 // xəta (ffmpeg, çöküş, məlumat) — kod 1: «Video hazırla»nın düşməsi həmişə həqiqi xətadır. Ölçü (29.11–06.12): 15 düşmənin 15-i qəsdən rədd idi.
@@ -1358,14 +1358,22 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
   const uzOf = c => (uz && c.file === uz.file && Array.isArray(uz.uzler) ? icQutular(uz.uzler, c.ic) : null);
   const planOf = c => ({ plan: uz && c.file === uz.file ? uz.plan || 0 : 0 });
   const silOf = c => (temiz && c.file === ortuk.file ? icQutular(ortuk.sil, c.ic) : []);
-  const plan = shotPlan(clips, tl).map(c => (focus && uzSigir(c, uzOf(c), planOf(c)) ? { ...c, cx: focus(c) } : c)).map(c => cerceve(c, uzOf(c), planOf(c)))
+  let plan = shotPlan(clips, tl).map(c => (focus && uzSigir(c, uzOf(c), planOf(c)) ? { ...c, cx: focus(c) } : c)).map(c => cerceve(c, uzOf(c), planOf(c)))
     .map(c => (c.tamEn && p ? { ...c, blokUst: blok(p).fadeTop, kadrAlt: blok(p).lineTop } : c))
     .map(c => (c.file !== ortuk?.file || (!silOf(c).length && !ortuk?.danisiq?.length) || !(c.w > 0 && c.h > 0) ? c : ortukKlip(c, { ...ortuk, sil: silOf(c) }, p)));
   const args = ["-hide_banner", "-loglevel", "error", "-y"];
   let bg;
   if (plan.length) {
+    // Eyni klip ardıcıl gedirsə və kadrın quruluşu dəyişmirsə, hər altyazı üçün
+    // ayrıca dekoder, sonsuz dövrə və yamaq filtri qurmaq lazım deyil.
+    if (clips.length === 1 && tl.klipSon > 0 && plan.length > 1 && plan[0].dur >= plan[0].ss + tl.klipSon) {
+      const eyni = c => clipFilter({ ...c, d: 1 }, 0), ilk = eyni(plan[0]);
+      if (plan.every((c, i) => !i || (Math.abs(plan[i - 1].ss + plan[i - 1].d - c.ss) < 0.001 && eyni(c) === ilk))) {
+        plan = [{ ...plan[0], d: tl.klipSon, ardicil: true }];
+      }
+    }
     // Hər klip kadrı doldurur (clipFilter; üfüqi klip ağıllı kəsimlə); 30 kadr/s, bir az tündləşdirilir (yazı oxunsun).
-    plan.forEach(c => args.push("-stream_loop", "-1", ...(c.ss > 0 ? ["-ss", c.ss.toFixed(2)] : []), "-t", c.d.toFixed(2), "-i", c.file));
+    plan.forEach(c => args.push(...(c.ardicil ? [] : ["-stream_loop", "-1"]), ...(c.ss > 0 ? ["-ss", c.ss.toFixed(2)] : []), "-t", c.d.toFixed(2), "-i", c.file));
     bg = plan.map((c, i) => clipFilter(c, i)).join(";")
       + `;${plan.map((_, i) => `[c${i}]`).join("")}concat=n=${plan.length}:v=1:a=0,eq=brightness=-0.04:saturation=0.95${sonKadr(tl)},trim=duration=${D},format=rgb24`;
   } else {
@@ -1440,6 +1448,44 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
   return args;
 }
 
+// Yalnız yerli montaj təkrarlana bilər. Eyni mənbə, yazılar, səs, filtrlər və ümumi vaxt həddi qalır.
+async function montajEt(args, { cwd, log = console.log, timeout, son, baslat = spawn, dayanMs = 90000 }) {
+  const bitir = Math.min(Date.now() + timeout, Number(son) || Infinity);
+  for (let i = 0; i < 2; i++) {
+    const qalan = bitir - Date.now();
+    if (qalan <= 0) throw new Error("ffmpeg: montaj üçün vaxt bitdi");
+    const a = ["-nostdin", "-progress", "pipe:1", "-nostats", ...args];
+    if (i) {
+      a.unshift("-filter_complex_threads", "1");
+      const k = a.indexOf("-preset");
+      if (k >= 0) a[k + 1] = "superfast";
+      log("video: kadr sayı artmadı, eyni montaj bir filtr axını ilə bir dəfə yenidən başlayır");
+    }
+    const r = await new Promise((resolve, reject) => {
+      const proc = baslat("ffmpeg", a, { cwd, stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
+      let buf = "", err = "", frame = -1, sebeb = "", timer;
+      const dur = s => { if (!sebeb) { sebeb = s; proc.kill("SIGKILL"); } };
+      const umumi = setTimeout(() => dur("vaxt bitdi"), qalan);
+      const gozle = () => { clearTimeout(timer); timer = setTimeout(() => dur("dayandı"), dayanMs); };
+      gozle();
+      proc.stdout.on("data", data => {
+        const lines = (buf + data).split(/\r?\n/);
+        buf = lines.pop().slice(-256);
+        for (const l of lines) {
+          const m = /^frame=\s*(\d+)/.exec(l);
+          if (m && Number(m[1]) > frame) { frame = Number(m[1]); gozle(); }
+        }
+      });
+      proc.stderr.on("data", data => { err = (err + data).slice(-800); });
+      const temizle = () => { clearTimeout(umumi); clearTimeout(timer); };
+      proc.once("error", e => { temizle(); reject(e); });
+      proc.once("close", code => { temizle(); resolve({ code, sebeb, err, frame }); });
+    });
+    if (r.code === 0 && !r.sebeb) return;
+    if (r.sebeb === "dayandı" && !i && bitir - Date.now() > 15000) continue;
+    throw new Error(`ffmpeg: ${r.sebeb || r.code}, son kadr ${r.frame} ${r.err.trim()}`);
+  }
+}
 function run(cmd, args, opt = {}) {
   const r = spawnSync(cmd, args, { encoding: "utf8", maxBuffer: 64 << 20, timeout: opt.timeout || 300000, killSignal: "SIGKILL", cwd: opt.cwd, env: opt.env || process.env });
   if (r.error) throw new Error(`${cmd}: ${r.error.message}`);
@@ -1794,8 +1840,8 @@ async function render(a, out, opt = {}) {
     let klipSes = "";
     if (v && mv?.file && klipSesAraligi(tl)) { try { if (probe(mv.file).acodec) klipSes = mv.file; } catch {} }
     if (klipSes) { const ka = klipSesAraligi(tl); log(`video: oxunuşdan sonra klipin öz səsi — ${ka[0].toFixed(1)}–${ka[1].toFixed(1)} s (klip axıradək gedir)`); }
-    run("ffmpeg", ffmpegArgs({ tl, assFile: "video.ass", logo: path.join(ROOT, LOGO.file), voiceFile: v?.file, out, clips, p, focus: c => focusOf(c, { cwd: dir }), origAudio, klipSes,
-      ortuk: mv && (a.ortuk?.sil?.length || a.ortuk?.danisiq?.length) ? { file: mv.file, sil: a.ortuk.sil || [], danisiq: a.ortuk.danisiq } : null, uz: uzBilgi, dublaj, tecili: Boolean(a.tecili || a.xeberSon) }), { cwd: dir, timeout: a.tecili ? TECILI_MONTAJ_MS : MONTAJ_TIMEOUT_MS });
+    await montajEt(ffmpegArgs({ tl, assFile: "video.ass", logo: path.join(ROOT, LOGO.file), voiceFile: v?.file, out, clips, p, focus: c => focusOf(c, { cwd: dir }), origAudio, klipSes,
+      ortuk: mv && (a.ortuk?.sil?.length || a.ortuk?.danisiq?.length) ? { file: mv.file, sil: a.ortuk.sil || [], danisiq: a.ortuk.danisiq } : null, uz: uzBilgi, dublaj, tecili: Boolean(a.tecili || a.xeberSon) }), { cwd: dir, log, son: a.xeberSon, timeout: a.tecili ? TECILI_MONTAJ_MS : MONTAJ_TIMEOUT_MS });
     // Örtük: başlıq yerinə oturub (hərəkəti 0,3 s), birinci altyazı hələ yoxdur — səs və altyazı tl.head[1]-də (LEAD_S) başlayır.
     const cover_s = Math.round(Math.min(1.5, Math.max(0.3, tl.head[1] - 0.05)) * 100) / 100;
     const jpg = out.replace(/\.mp4$/i, "") + ".jpg";
@@ -1843,7 +1889,7 @@ function mp4Qutu(buf) {
   return { moov: !!moov, faststart: !!moov && (!mdat || moov.o < mdat.o), elst };
 }
 
-module.exports = { FON_BULANIQ, MONTAJ_TIMEOUT_MS, TECILI_MONTAJ_MS, filmSetirleri, basliqCumleTam, FILM_LH, oxuMuddeti, ALTYAZI_OXU_MAX_S, mp4Qutu, diktorluNov, menbeSesli, dublajNov, SES_SONME_S, KLIP_SON_PAY_S, DUBLAJ, dublajPlan, dublajAudio, nitqAraligi, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, DIKTORSUZ_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, basliqQisalt, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { montajEt, FON_BULANIQ, MONTAJ_TIMEOUT_MS, TECILI_MONTAJ_MS, filmSetirleri, basliqCumleTam, FILM_LH, oxuMuddeti, ALTYAZI_OXU_MAX_S, mp4Qutu, diktorluNov, menbeSesli, dublajNov, SES_SONME_S, KLIP_SON_PAY_S, DUBLAJ, dublajPlan, dublajAudio, nitqAraligi, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, DIKTORSUZ_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, basliqQisalt, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,

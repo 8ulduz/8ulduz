@@ -4,9 +4,42 @@ const assert = require("node:assert/strict");
 const VO = require("../.github/scripts/video-ortuk.cjs");
 const VX = require("../.github/scripts/video-xeber.cjs");
 const { spawnSync, execFileSync } = require("node:child_process");
+const { EventEmitter } = require("node:events");
 const nitq = { tip: "danisiq", x0: .14, y0: .8, x1: .86, y1: .95, yazi: "ÖLÜMSÜZ MÜ?", kadrlar: [1] };
 const loqo = { tip: "loqo", x0: .01, y0: .01, x1: .12, y1: .07, yazi: "TV" };
 const p = { head: { lines: ["Başlıq", "ikinci sətir"], size: 68 } };
+test("73,5 saniyəlik klipdə eyni kadr üçün bir video girişi qalır, səs və altyazılar saxlanır", () => {
+  const file = "tam.mp4", tl = { klipBas: 0, klipSon: 73.25, duration: 76.85, outro: [73.25, 76.85], chunks: Array.from({ length: 35 }, (_, i) => ({ at: [i * 2, i * 2 + 1] })) };
+  const input = { tl, clips: [{file, dur: 73.5, w: 480, h: 852}], p: { ...p, footage: true }, origAudio: file, logo: "logo.png", assFile: "v.ass", out: "son.mp4", ortuk: { file, sil: [loqo], danisiq: [nitq] } };
+  const a = VX.ffmpegArgs(input);
+  assert.ok(VX.shotPlan(input.clips, tl).length > 10);
+  assert.equal(a.filter(x => x === file).length, 2);
+  assert.ok(!a.includes("-stream_loop"));
+  const fc = a[a.indexOf("-filter_complex") + 1];
+  assert.match(fc, /trim=duration=73\.25/);
+  assert.match(fc, /ass=v\.ass/);
+  assert.match(fc, /\[2:a\]aresample/);
+  assert.match(fc, /delogo=/);
+  assert.ok(VX.ffmpegArgs({ ...input, clips: [{ ...input.clips[0], dur: 10 }] }).includes("-stream_loop"));
+});
+test("Montaj yalnız kadr dayananda və vaxt qalanda bir dəfə təkrarlanır", async () => {
+  const calls = [];
+  const baslat = (cmd, args) => {
+    calls.push(args);
+    const proc = Object.assign(new EventEmitter(), { stdout: new EventEmitter(), stderr: new EventEmitter() });
+    proc.kill = s => { assert.equal(s, "SIGKILL"); proc.emit("close", null); };
+    if (calls.length === 2) setImmediate(() => proc.emit("close", 0));
+    return proc;
+  };
+  const opts = { timeout: 60000, dayanMs: 100, baslat, log: () => {} };
+  await VX.montajEt(["-preset", "veryfast", "a.mp4"], opts);
+  assert.equal(calls.length, 2);
+  assert.ok(calls[1].includes("superfast") && calls[1].includes("-filter_complex_threads"));
+  await assert.rejects(VX.montajEt([], { ...opts, son: Date.now() - 1 }), /vaxt bitdi/);
+  assert.equal(calls.length, 2);
+  await assert.rejects(VX.montajEt([], { ...opts, timeout: 1000 }), /dayandı/);
+  assert.equal(calls.length, 3);
+});
 const tap = qutular => VO.tap("sinaq", { deps: {
   statik: () => ({ qutular: [{ ...nitq, tip: "statik", x1: .17 }] }),
   gemini: async () => ({ qutular, uzler: [nitq] }),
