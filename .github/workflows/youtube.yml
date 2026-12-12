@@ -37,6 +37,7 @@ on:
     paths:
       - .github/scripts/youtube.cjs
       - .github/scripts/video-tekrar.cjs
+      - .github/scripts/video-paket.cjs
       - .github/video-silinib.json
       - .github/video-tehlukesizlik.json
       - .github/scripts/az-movzu.cjs
@@ -91,6 +92,7 @@ jobs:
             .github/scripts/youtube.cjs
             .github/scripts/video-blok.cjs
             .github/scripts/video-tekrar.cjs
+            .github/scripts/video-paket.cjs
             .github/video-silinib.json
             .github/video-tehlukesizlik.json
             .github/scripts/az-movzu.cjs
@@ -131,7 +133,6 @@ jobs:
           node .github/scripts/youtube.cjs sinaq youtube-in
       - name: Videonu al
         if: inputs.artifact != ''
-        continue-on-error: true
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
         with:
           name: ${{ inputs.artifact }}
@@ -139,7 +140,7 @@ jobs:
       - name: Yüklə
         id: yukle
         # Çağıran iş (video modulu) əl ilə başladılsa da github.event_name workflow_dispatch olur: ayırd edən inputs-dur.
-        if: ${{ !cancelled() && (inputs.artifact != '' || inputs.emr == 'sinaq') }}
+        if: inputs.artifact != '' || inputs.emr == 'sinaq'
         env:
           GH_TOKEN: ${{ github.token }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}

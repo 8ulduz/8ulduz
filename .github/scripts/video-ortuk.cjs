@@ -860,7 +860,8 @@ function qaraDonmus(file, meta, { run = (c, a) => spawnSync(c, a, { encoding: "u
   const d = Number(meta?.duration) || 0, T = Math.round(Math.min(d, Number(meta?.klipSon) > 0 ? Number(meta.klipSon) : Number(meta?.outroAt) > 0 ? Number(meta.outroAt) : d - 3.5) * 100) / 100;
   if (!(T > 2)) return {};
   const r = run("ffmpeg", ["-hide_banner", "-nostats", "-t", T.toFixed(2), "-i", file, "-an", "-vf", "crop=1080:1000:0:0,blackdetect=d=0.5:pic_th=0.92:pix_th=0.08,freezedetect=n=0.002:d=1.5", "-f", "null", "-"]);
-  return qaraHokm(String(r?.stderr || ""), T);
+  if (!r || r.error || r.signal || r.status === null || r.status > 0) return { gecmir: "ffmpeg kadr yoxlamasını bitirmədi" };
+  return qaraHokm(String(r.stderr || ""), T);
 }
 // Mənbə klipinin qara/donmuş kadr ön yoxlaması (sahib, 2026-12-07: «qara kadrı əvvəlcədən yoxla»): seçimdə (sosial-video.cjs ortukluSec),
 // klip endiriləndən sonra, Gemini sorğularından və montajdan əvvəl — qara ekranlı klip son qapıda (qaraDonmus) yox, burada atılır və eyni
@@ -876,14 +877,24 @@ function qaraMenbe(file, dur, { run = (c, a) => spawnSync(c, a, { encoding: "utf
 }
 // ffmpeg-in jurnalı → hökm (test edilir).
 function qaraHokm(log, T) {
-  const sum = re => [...log.matchAll(re)].reduce((a, m) => a + (Number(m[1]) || 0), 0);
-  const qara = sum(/black_duration:\s*([\d.]+)/g), donmus = sum(/freeze_duration:\s*([\d.]+)/g);
-  // freezedetect-in son (bağlanmamış) donması: freeze_start var, freeze_end yoxdur — klipin sonuna qədər.
-  const acik = [...log.matchAll(/freeze_start:\s*([\d.]+)/g)].length > [...log.matchAll(/freeze_end:\s*([\d.]+)/g)].length
-    ? Math.max(0, T - Number([...log.matchAll(/freeze_start:\s*([\d.]+)/g)].at(-1)[1])) : 0;
-  const qaraAcik = [...log.matchAll(/black_start:\s*([\d.]+)/g)].length > [...log.matchAll(/black_end:\s*([\d.]+)/g)].length
-    ? Math.max(0, T - Number([...log.matchAll(/black_start:\s*([\d.]+)/g)].at(-1)[1])) : 0;
-  const q = qara + qaraAcik, dn = donmus + acik, pay = Math.min(1, (q + dn) / T);
+  // Qara ekran eyni zamanda donmuş ola bilər. Ortaq saniyələri yalnız bir dəfə say.
+  const intervals = [], start = {}, totals = { black: 0, freeze: 0 };
+  function close(kind, end) {
+    const a = start[kind], b = Math.min(T, end);
+    if (b > a) { intervals.push([a, b]); totals[kind] += b - a; }
+    delete start[kind];
+  }
+  for (const [, kind, event, value] of log.matchAll(/(black|freeze)_(start|end):s*(-?d+(?:.d+)?(?:e[+-]?d+)?)/gi)) {
+    if (event === "start") start[kind] = Math.max(0, Number(value));
+    else close(kind, Number(value));
+  }
+  for (const kind of Object.keys(start)) close(kind, T);
+  let until = 0, bad = 0;
+  for (const [a, b] of intervals.sort((x, y) => x[0] - y[0])) {
+    bad += Math.max(0, b - Math.max(a, until));
+    until = Math.max(until, b);
+  }
+  const q = totals.black, dn = totals.freeze, pay = Math.min(1, bad / T);
   const izah = `klip hissəsi ${T.toFixed(1)} s: qara ${q.toFixed(1)} s, donmuş ${dn.toFixed(1)} s — ${Math.round(pay * 100)}%`;
   return pay > QARA_PAY ? { gecmir: `qara/donmuş kadr ${izah} (hədd ${QARA_PAY * 100}%)`, pay } : { izah, pay };
 }

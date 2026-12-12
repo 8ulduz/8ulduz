@@ -2523,6 +2523,10 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   try { meta = JSON.parse(fs.readFileSync(path.join(dir, "video.json"), "utf8")); } catch {}
   // Hal şəkilçisi (dil-qrammatika.cjs; sahib, 2026-12-08: Şanlıurfa — paylaşım təsvirində «xəstəxana çatdırıb»): IG/FB təsviri xeber.json-dan
   // yazılır, montaj onu dəyişmir — paylaşmadan əvvəl burada da düzəldilir. Təcili videoda ig-on bunu artıq edib (.gx faylı) — həmin nəticə götürülür.
+  if (require.main === module && (!meta?.id || String(meta.id) !== String(x.id) || !meta.title || !fs.statSync(path.join(dir, "video.mp4")).size)) {
+    log("::error::video: montaj paketi natamamdır və ya başqa xəbərə aiddir");
+    return { posted: [], failed: [], dayan: true };
+  }
   const yoxlanan = { ...x };
   {
     const onF = env.VIDEO_IG_ON_FAYL;
@@ -2635,7 +2639,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   // ga: aşkarlama (dərc → ilk görünmə), gn: gözləmə (ilk görünmə → seçim), gh: hazırlıq (seçim → platforma), saniyə.
   const ilk = Number(x.ilk) || null, secildi = Number(x.secildi) || null;
   const hisse = g == null ? {} : { ...(ilk && ilk * 1000 >= src ? { ga: Math.round(ilk - src / 1000) } : {}), ...(ilk && secildi && secildi >= ilk ? { gn: secildi - ilk } : {}), ...(secildi && t >= secildi ? { gh: t - secildi } : {}) };
-  (state.pn ||= {})[t] = { n: res.posted, tur: x.tur || "xeber", az: azPay(x), ...(x.qaynar ? { q: 1 } : {}), ...(res.failed.length ? { x: res.failed } : {}), ...(res.xeta ? { xe: res.xeta } : {}), ...(g != null ? { g } : {}), ...hisse, ...(secildi ? { sc: secildi } : {}), ...(meta.cagiris != null ? { cg: meta.cagiris ? 1 : 0 } : {}), ...(Object.keys(ids).length ? { i: ids } : {}), ...(x.turkiye ? { tr: 1 } : {}) };
+  (state.pn ||= {})[t] = { videoId: String(x.id), n: res.posted, tur: x.tur || "xeber", az: azPay(x), ...(x.qaynar ? { q: 1 } : {}), ...(res.failed.length ? { x: res.failed } : {}), ...(res.xeta ? { xe: res.xeta } : {}), ...(g != null ? { g } : {}), ...hisse, ...(secildi ? { sc: secildi } : {}), ...(meta.cagiris != null ? { cg: meta.cagiris ? 1 : 0 } : {}), ...(Object.keys(ids).length ? { i: ids } : {}), ...(x.turkiye ? { tr: 1 } : {}) };
   const sq = meta.ses_qrup || x.ses_qrup;
   // a, m, ist (audit-axin, 2026-12-01): Azərbaycan maraq balının ölçüsü (az-maraq.yml) mövzu, hesab və istiqamət üzrə bölünür.
   const xa = x.tur === "x" ? String(x.sourceUrl || "").match(/^https:\/\/x\.com\/([A-Za-z0-9_]{1,20})\//)?.[1] || "" : x.esli?.hesab || "";
@@ -2967,10 +2971,15 @@ async function main() {
   if (cmd === "paylas") {
     if (xeberOxu(a1).tecili) VS.tez(true);   // təcili element: paylaşımdan əvvəlki Gemini düzəlişi (hal şəkilçisi) tez rejimdə
     const res = await paylas({ dir: a1, state, now });
+    if (!res.blok && !res.dayan) output("icaze", "1");
     // Uğursuz şəbəkəyə ikinci cəhd (f): «sonra göndər» modulu ilə — video-yeniden.yml FB/IG işi 15 dəqiqə sonra (tekrarPlanla).
-    if (res.tekrarla?.length) await tekrarPlanla({ state, x: xeberOxu(a1), nets: res.tekrarla, pt: Math.floor(now / 1000), cehd: 1, xeta: res.xeta, now });
-    writeState(stateFile, state);
-    if (res.blok && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, "blok=1\n");
+    writeState(stateFile, state);   // Təkrar işi planlanmasa da uğurlu hesabların qeydi qalır.
+    if (res.tekrarla?.length) {
+      await tekrarPlanla({ state, x: xeberOxu(a1), nets: res.tekrarla, pt: Math.floor(now / 1000), cehd: 1, xeta: res.xeta, now });
+      writeState(stateFile, state);
+    }
+    if (res.blok || res.dayan) output("blok", "1");
+    if (res.failed.length) console.log("::warning::video: göndərilmədi — " + res.failed.join(", "));
     if ((res.failed.length && !res.posted.length) || res.dayan) process.exitCode = 1;
     return;
   }
@@ -2982,6 +2991,7 @@ async function main() {
     const [pt, cehdS, cixis] = process.argv.slice(5), cehd = Number(cehdS) || 1, nets = String(a2 || "").split(/[\s,]+/).filter(Boolean), x = xeberOxu(a1);
     await VDR.birlesdir({ state, now, ilk: true });
     const evvel = JSON.parse(JSON.stringify(state));
+    if (state.pn?.[pt]?.videoId && state.pn[pt].videoId !== String(x.id)) throw new Error("Təkrar cəhdin jurnalı başqa videoya aiddir");
     if (process.env.VIDEO_SIFIRLA === "1") vezSifirla(state, nets, x?.id);
     let res = { posted: [], failed: [], tekrarla: nets, xeta: {} };
     // İlk işin nəticəsi (pn[pt]) vəziyyətdə olmalıdır: yoxdursa fərqi hələ birləşməyib — vəziyyətə güvənmək olmur (şəbəkənin yazısı) və
@@ -2993,8 +3003,8 @@ async function main() {
     const d = { v: 1, run: String(process.env.GITHUB_RUN_ID || ""), t: Math.floor(now / 1000), state: VDR.ferqOps(evvel, state).filter(op => !["fr", "sn", "sv", "xi"].includes(op.p[0])), gemini: null, iz: [] };
     if (cixis && d.state.length) { fs.mkdirSync(path.dirname(path.resolve(cixis)), { recursive: true }); fs.writeFileSync(cixis, JSON.stringify(d)); }
     output("var", d.state.length ? "1" : "0");
-    if (res.blok && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, "blok=1\n");
-    if (res.failed.length && !res.posted.length) process.exitCode = 1;
+    if (res.blok || res.dayan) output("blok", "1");
+    if (res.dayan || (res.failed.length && !res.posted.length) || (!state.pn?.[pt] && cehd >= 2)) process.exitCode = 1;
     return;
   }
   // Kadr yoxlaması (X, kanal, dünya videosu və mənbə videolu xəbər) 2026-11-27-dən seçimin içindədir (sec): əvvəlki ayrıca addımlar

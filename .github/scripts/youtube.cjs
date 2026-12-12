@@ -344,18 +344,7 @@ function resourceOf(m, opt) {
   };
 }
 
-function readVideos(dir, say = {}) {   // say.dayan: dayandırılmış sahib elementi neçə dəfə rədd olundu (CLI işi qırmızı edir)
-  let names = [];
-  try { names = fs.readdirSync(dir, { recursive: true }).map(String); } catch { return []; }
-  return names.filter(n => n.endsWith(".json")).map(n => {
-    const file = path.join(dir, n.slice(0, -5) + ".mp4");
-    let meta = null;
-    try { meta = JSON.parse(fs.readFileSync(path.join(dir, n), "utf8")); } catch {}
-    // Dayandırılmış sahib elementi (video.json «dayan», yalnız önizləmə): yüklənmir (koordinator/audit-sosial, 2026-12-02).
-    if (meta?.dayan && fs.existsSync(file)) { console.log(`::error::youtube: sahibin növbəsində dayandırılıb — yüklənmir (${String(meta.dayan).slice(0, 160)})`); say.dayan = (say.dayan || 0) + 1; return null; }
-    return meta && typeof meta === "object" && fs.existsSync(file) ? { meta, file } : null;
-  }).filter(Boolean);
-}
+const readVideos = (dir, say) => require("./video-paket.cjs").readVideos(dir, say, "youtube");
 
 function prune(state, now) {
   const sec = Math.floor(now / 1000);
@@ -479,24 +468,32 @@ async function startUpload(f, access, resource, size, opt) {
 const PUT_MS = 120000;
 async function sendFile(f, session, buf, opt) {
   const size = buf.length;
-  let from = 0, last = "";
-  for (let i = 0; i < 4; i++) {
-    if (i) await sleep(opt.retryMs * 2 ** (i - 1));
-    const headers = { "content-type": "video/mp4" };
-    if (from) headers["content-range"] = `bytes ${from}-${size - 1}/${size}`;
-    const r = await f(session, { method: "PUT", headers, body: buf.subarray(from), redirect: "manual", signal: AbortSignal.timeout(PUT_MS) }).catch(e => ({ err: e }));
-    if (!r.err && (r.status === 200 || r.status === 201)) return { ok: true, video: await r.json().catch(() => ({})) };
-    if (!r.err && r.status !== 308 && !RETRY_HTTP.has(r.status)) {
+  let from = 0, last = "", probe = false, uploads = 0;
+  // Naməlum nəticədən sonra yalnız serverin təsdiq etdiyi mövqedən davam et.
+  for (let i = 0; i < 8; i++) {
+    if (!probe && uploads) await sleep(opt.retryMs * 2 ** (uploads - 1));
+    if (!probe) uploads++;
+    const headers = probe ? { "content-range": "bytes */" + size } : { "content-type": "video/mp4" };
+    if (!probe && from) headers["content-range"] = "bytes " + from + "-" + (size - 1) + "/" + size;
+    const r = await f(session, { method: "PUT", headers, body: probe ? "" : buf.subarray(from),
+      redirect: "manual", signal: AbortSignal.timeout(probe ? 30000 : PUT_MS) }).catch(err => ({ err }));
+    if (r.status === 200 || r.status === 201) {
+      const video = await r.json().catch(() => null);
+      if (typeof video?.id === "string" && video.id.trim()) return { ok: true, video };
+      last = "video nömrəsi təsdiqlənmədi";
+    } else if (r.status === 308 && probe) {
+      const range = r.headers?.get?.("range") || "";
+      const match = /^bytes=0-(\d+)$/i.exec(range);
+      if (range && !match) return { ok: false, reason: "range", message: "Yanlış Range" };
+      from = match ? Number(match[1]) + 1 : 0;
+      if (from < size) { probe = false; continue; }
+      last = "server bütün baytları aldı, nəticə gözlənilir";
+    } else if (!r.err && r.status !== 308 && !RETRY_HTTP.has(r.status)) {
       const j = await r.json().catch(() => ({}));
       return { ok: false, reason: r.status === 404 ? "sessiya_köhnəlib" : reasonOf(j, r.status), message: clean(j?.error?.message).slice(0, 200) };
-    }
-    last = r.err ? `şəbəkə: ${clean(r.err?.cause?.code || r.err?.message).slice(0, 60)}` : `HTTP ${r.status}`;
-    // Nə qədəri çatıb? Boş PUT + «bytes */ölçü»: 308 + Range → qalanı göndərilir; 200/201 → artıq tamamdır.
-    const s = await f(session, { method: "PUT", headers: { "content-range": `bytes */${size}` }, body: "", redirect: "manual", signal: AbortSignal.timeout(30000) }).catch(e => ({ err: e }));
-    if (s.err) continue;
-    if (s.status === 200 || s.status === 201) return { ok: true, video: await s.json().catch(() => ({})) };
-    if (s.status === 308) { const m = /bytes=0-(\d+)/.exec(s.headers?.get?.("range") || ""); from = m ? Math.min(Number(m[1]) + 1, size) : 0; continue; }
-    if (s.status === 404) return { ok: false, reason: "sessiya_köhnəlib", message: "" };
+    } else last = r.err ? "şəbəkə xətası" : "HTTP " + r.status;
+    if (probe && i < 7) await sleep(opt.retryMs);
+    probe = true;
   }
   return { ok: false, reason: "upload", message: last };
 }
@@ -605,12 +602,17 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   const sent = await sendFile(f, init.session, v.buf, opt);
   if (!sent.ok) { ctx.log(`youtube: fayl yüklənmədi (${sent.reason}${sent.message ? `: ${sent.message}` : ""}) — ${v.name}`); res.failed.push([v.id, sent.reason]); return res; }
   const vid = clean(sent.video?.id), priv = sent.video?.status?.privacyStatus || resource.status.privacyStatus;
+  const status = sent.video.status || {};
+  if (["rejected", "failed", "deleted"].includes(status.uploadStatus)) {
+    remember(vid, true);   // Rədd olunan videonu avtomatik təkrar göndərmə.
+    stop({ reason: status.uploadStatus, message: status.rejectionReason || status.failureReason });
+    return res;
+  }
   remember(vid);
   state.last = sec;
   VSN.bitdi(state, { run: VSN.isOf(env), net: "youtube", now });
   ctx.log(`youtube: yükləndi — https://www.youtube.com/shorts/${vid || "?"} (${priv}) — ${v.name}`);
   if (priv !== resource.status.privacyStatus) ctx.log(`youtube: DİQQƏT — ${resource.status.privacyStatus} istənmişdi, YouTube ${priv} qoydu (kanalın standart ayarı və ya yoxlama). YouTube Studio-da baxın`);
-  if (sent.video?.status?.uploadStatus === "rejected") ctx.log(`youtube: DİQQƏT — YouTube videonu rədd etdi (${sent.video.status.rejectionReason || "?"})`);
   res.posted.push([v.id, vid]);
   // Şərh yükləmənin hissəsi deyil: alınmasa video qalır, iş qırmızı olmur, səbəb jurnala yazılır.
   if (vid && !v.m.sinaq && opt.serh) {
@@ -719,11 +721,8 @@ function makeTestVideo(dir, now = Date.now(), spawn = require("child_process").s
 // Bu dövrədə yüklənən videonun YouTube nömrəsi (yoxdursa ""): yalnız düzgün nömrə iş axınının çıxışına yazılır.
 const videoIdOf = res => (res?.posted || []).map(p => String(p[1] || "")).find(v => /^[\w-]{6,20}$/.test(v)) || "";
 
-function readState(file) {
-  try { const s = JSON.parse(fs.readFileSync(file, "utf8")); return s && typeof s === "object" ? s : {}; } catch { return {}; }
-}
-
 async function main() {
+  const { readState, saveState, input } = require("./video-paket.cjs");
   const [cmd, arg] = process.argv.slice(2);
   const stateFile = process.env.YOUTUBE_STATE || ".youtube/state.json";
   const now = Date.now(), lines = [];
@@ -754,8 +753,9 @@ async function main() {
   const state = readState(stateFile);
   const oxu = {};
   let res;
-  try { res = await run({ videos: readVideos(arg || "youtube-in", oxu), now, state, log, mask, reels, policy: policyOf(app) }); }
-  finally { fs.mkdirSync(path.dirname(stateFile), { recursive: true }); fs.writeFileSync(stateFile, JSON.stringify(state)); summary(); }
+  const videos = input(arg || "youtube-in", oxu, "youtube");
+  try { res = await run({ videos, now, state, log, mask, reels, policy: policyOf(app) }); }
+  finally { saveState(stateFile, state); summary(); }
   // Yüklənən videonun nömrəsi: sosial-video.yml «veb-video» işi saytın veb nüsxəsini bu adla yazır (veb-video.cjs).
   const vid = videoIdOf(res);
   if (vid && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `video_id=${vid}\n`);

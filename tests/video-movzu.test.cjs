@@ -63,7 +63,7 @@ test("maraqlı: off by default (owner 2026-11-26) — never made on schedule, a 
   const wf = read(".github/workflows/sosial-video.yml");
   const gate = "(steps.sec.outputs.tur != 'maraqli' || vars.MARAQLI_VIDEO == '1')";
   const kino = "(steps.sec.outputs.tur != 'kino' || vars.KINO_VIDEO == '1')";   // kino (video-kino.cjs, 2026-12-06) maraqlının ardınca
-  assert.ok(wf.includes(`paylas: \${{ steps.sec.outputs.hazir == '1' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && ${gate} && ${kino} && '1' || '0' }}`));
+  assert.ok(wf.includes("paylas: ${{ steps.paylas.outputs.icaze == '1' && steps.paket.outcome == 'success' && '1' || '0' }}"));
   const pay = wf.slice(wf.indexOf("      - name: Paylaş\n"), wf.indexOf("      - name: Siyahını saxla"));
   assert.ok(pay.includes(`inputs.paylas) && ${gate} && ${kino}\n`) && pay.includes("MARAQLI_VIDEO: ${{ vars.MARAQLI_VIDEO }}"), pay);
   assert.ok(wf.includes(`'["xeber","hava","maraqli"]'`), "PR-da maraqlı nümunə (paylaşılmır) qalır");

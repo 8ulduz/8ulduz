@@ -545,7 +545,7 @@ test("tiktok: hooked to the video module — main only, real posting runs only, 
   assert.ok(!/secrets: inherit|FB_PAGE_TOKEN/.test(job), "Facebook açarı TikTok işinə getmir");
   assert.deepEqual([...job.matchAll(/(TIKTOK_\w+): \$\{\{ secrets\.(TIKTOK_\w+) \}\}/g)].map(m => m[1] === m[2] && m[1]), ["TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN"]);
   // paylas: PR və paylas=false önizləməsində 0; yoxlandi: «Videonu yoxla» addımı keçəndə 1. Söndürülmüş maraqlı video (2026-11-26) da 0.
-  assert.match(wf, /paylas: \$\{\{ steps\.sec\.outputs\.hazir == '1' && github\.event_name != 'pull_request' && \(github\.event_name != 'workflow_dispatch' \|\| inputs\.paylas\) && \(steps\.sec\.outputs\.tur != 'maraqli' \|\| vars\.MARAQLI_VIDEO == '1'\) && \(steps\.sec\.outputs\.tur != 'kino' \|\| vars\.KINO_VIDEO == '1'\) && '1' \|\| '0' \}\}/);
+  assert.ok(wf.includes("id: paylas\n        if: steps.sec.outputs.hazir == '1' && steps.ortuk.outputs.ok == '1' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (steps.sec.outputs.tur != 'maraqli' || vars.MARAQLI_VIDEO == '1') && (steps.sec.outputs.tur != 'kino' || vars.KINO_VIDEO == '1')") && wf.includes("paylas: ${{ steps.paylas.outputs.icaze == '1' && steps.paket.outcome == 'success' && '1' || '0' }}"));
   // Yad örtük (2026-11-29, video-ortuk.cjs): hazır videoda başqa kanalın loqosu/su nişanı/altyazısı qalıbsa da yoxlandi = 0.
   assert.match(wf, /yoxlandi: \$\{\{ steps\.yoxla\.outcome == 'success' && steps\.real\.outcome == 'success' && steps\.ortuk\.outputs\.ok == '1' && '1' \|\| '0' \}\}/);
   assert.match(wf, /- name: Videonu yoxla\n\s+id: yoxla\n/);
