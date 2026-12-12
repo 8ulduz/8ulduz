@@ -1901,6 +1901,10 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           // Saxlanan quruluşlu örtüyün (r.saxla) içindəki yazı yad sayılmır, təmizlənmir (video-ortuk.cjs qerar).
           const saxlaKenar = y => { try { return VO.saxlaIcinde(y.qutu || VO.menbeQutu(y.box, planOf(y.t)), r.saxla); } catch { return false; } };
           const suzSaxla = gx => {
+            if (gx?.danisiq?.length) {
+              j.ortuk.nitq = [...new Set(gx.danisiq.map(b => b.metn).filter(Boolean))];
+              if (j.ortuk.danisiq?.length) fs.writeFileSync(xf, JSON.stringify(j, null, 1));
+            }
             if (gx?.danisiq?.length && !j.ortuk.danisiq?.length) {
               // OCR köhnə kadrı oxudu. Plan dəyişməmişdən öncə bütün qutuları mənbəyə çevir.
               const menbede = b => b.qutu || VO.menbeQutu(b.box, planOf(b.t));

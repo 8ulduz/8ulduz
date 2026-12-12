@@ -391,6 +391,26 @@ const xEkran = o => [/api\.telegram\.org\/file\//, () => res({})], gemEk = o => 
 const tgFoto = async m => (m.method === "getFile" ? { ok: true, result: { file_path: "photos/f.jpg" } } : null);
 const foto = { photo: [{ file_id: "x", width: 1, height: 1 }] };
 
+test("sahib-bot: X outage after timeline read uses a bounded public video cache, with duration, account and expiry checks", async () => {
+  const state = I.newState(), id = "2128386777404858812", metn = "Chiny chyba trochę przesadzają… 😜";
+  const s = saxta([[/\/profile\//, () => res(xSehife([xPost(id, metn)], null))]]);
+  await SB.xLent(ctxOf({ state, fetch: s.f }), "tomek525");
+  assert.equal(state.sahib.lent.length, 1);
+  assert.equal(state.sahib.lent[0].dur, 136);
+  const offline = saxta([xEkran(), gemEk({ ekran: "x", istifadeci: "tomek525", metn })]);
+  for (const m of [msg(SAHIB, undefined, foto), msg(SAHIB, `https://x.com/tomek525/status/${id}`)]) {
+    const nv = saxtaNovbe(), ctx = ctxOf({ state: JSON.parse(JSON.stringify(state)), fetch: offline.f, tg: tgFoto, novbe: nv });
+    const [out] = await SB.isle(m, ctx);
+    assert.match(out.text, /^✅/);
+    assert.equal(nv.data.items[0].id, id);
+    assert.equal(nv.data.items[0].dur, 136);
+  }
+  const ctx = ctxOf({ state, fetch: offline.f });
+  assert.equal((await SB.axtar(ctx, { ekran: "x", istifadeci: "other", metn })).item, undefined);
+  ctx.now = () => NOW + 86400e3;
+  assert.equal((await SB.axtar(ctx, { ekran: "x", istifadeci: "tomek525", metn })).item, undefined);
+});
+
 test("sahib-bot: original X captions and 8ulduz article URLs use the site's source queue when the upstream is unavailable", async () => {
   const src = "Class photo in Abu Dhabi", kod = "716c1780d4517bf6";
   const s = saxta([xEkran(), gemEk({ ekran: "x", istifadeci: F1.a, metn: src }), [/reels\.json/, () => res({ items: [] })],

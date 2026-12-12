@@ -201,7 +201,7 @@ const danisiqdir = o => o?.tip === "danisiq" || (o?.danisiq === true && (!o.tip 
 function danisiqSetri(list) {
   const qorunan = new Set(list.filter(danisiqdir)), izler = [];
   for (const b of list) {
-    if (!b || qorunan.has(b) || b.sehne || b.danisiq === false || (b.tip && b.tip !== "altyazi")) continue;
+    if (!b || b.sehne || b.danisiq === false || (b.tip && !["altyazi", "danisiq", "diger"].includes(b.tip))) continue;
     const s = String(b.yazi || b.metn || "").trim();
     if (!/\p{L}/u.test(s) || /@|https?:|www\.|#|\.com\b|\.az\b/i.test(s)) continue;
     const n = b.kadrlar?.length === 1 ? b.kadrlar[0] : b.kadr;
@@ -550,12 +550,15 @@ const ORTUK_UST = 0.75;   // kadrdakı yazının sözlərinin ən azı bu qədə
 // dəfə). Sözlərinin ≥ 75%-i tapılmayan yazı yaddır. Bizim mətnin ikinci nüsxəsi (mənbənin öz başlığı çox vaxt bizim başlığın eynisidir)
 // ehtiyatda söz tapmır — yaddır. Qutu yalnız sıra üçündür: bizim sətrin yerinə ən yaxın yazı onu birinci götürür (Gemini-nin qutusu
 // bəzən 20% sürüşür — iş 46282904142, aktyor, 2-ci cəhd — ona görə yer özü hökm deyil).
-function tutusdur(j, bizim, vaxtlar) {
+function tutusdur(j, bizim, vaxtlar, nitq = []) {
   if (!Array.isArray(j?.kadrlar)) return { yox: "cavabda kadrlar yoxdur" };
   const yad = [], say = { bizim: 0, sehne: 0 }, danisiq = [];
   const oxunan = j.kadrlar.map((k, i) => Array.isArray(k?.yazilar) ? k.yazilar.map(x => ({ ...x, kadr: Number(k.kadr) || i + 1 })) : []);
   // Hazır videoda bizim dəyişən ASS sətirləri də eyni yerdədir. Onlar mənbə üçün sübut ola bilməz.
   const qorunan = bizim.length ? new Set(oxunan.flat().filter(danisiqdir)) : danisiqSetri(oxunan.flat());
+  // Hazır kadrda yalnız mənbədə təsdiqlənmiş nitqin eyni sətrini tanı. Reklam, loqo və kanal adı ayrıca yoxlanır.
+  const setir = s => String(s || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+  const evvel = new Set(nitq.map(setir).filter(s => s.length >= 4));
   let gozlenen = 0;
   j.kadrlar.forEach((k, i) => {
     const n = Number.isInteger(+k?.kadr) && +k.kadr >= 1 ? +k.kadr : i + 1, t = vaxtlar[n - 1];
@@ -578,7 +581,10 @@ function tutusdur(j, bizim, vaxtlar) {
         if (e) al.push(e);
       }
       if (al.length / s.length >= ORTUK_UST) { al.forEach(e => { e.alindi = true; }); say.bizim++; continue; }
-      if (qorunan.has(x)) { danisiq.push({ box: x.box, t, kadr: n }); continue; }
+      if (qorunan.has(x) || (x.danisiq !== false && (!x.tip || ["diger", "altyazi"].includes(x.tip)) && evvel.has(setir(x.metn)))) {
+        danisiq.push({ box: x.box, metn: String(x.metn || "").slice(0, 180), t, kadr: n });
+        continue;
+      }
       yad.push({ metn: String(x.metn).replace(/\s+/g, " ").trim(), yer: yerAdi(x.box), kadr: n, t, oxsar: tutar(s), ...(Array.isArray(x.box) ? { box: x.box } : {}) });
     }
     // Sonluq kadrı: ekran bizim tünd fonumuzdur, ortada bizim böyük loqo və kompas — yazısız nişan bizimdir (iş 46288789629: «logo_nisan»,
@@ -635,7 +641,7 @@ const kesikKadrlar = (j, vaxtlar) => (Array.isArray(j?.kadrlar) ? j.kadrlar : []
 // (yad örtük qalıb, kəsik obyekt) dərhal qaytarılır — qapı yumşalmır; təkrarlardan sonra da alət xətasıdırsa video getmir (əvvəlki kimi),
 // jurnalda neçə cəhd edildiyi yazılır. Montajdan əvvəlki yoxlama (onYoxla) əvvəlki kimi 2 cəhd, gözləmədən.
 const YENE_VER = "\n\nƏvvəlki cavab natamam idi və ya JSON deyildi. Cavabı YENƏ, tam ver: yalnız tələb olunan JSON, «kadrlar» siyahısında hər kadr üçün bir element.";
-async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {}, vaxtlar = [], prompt, bizim, kesim = false, cehd = 2, ara = 0 } = {}) {
+async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {}, vaxtlar = [], prompt, bizim, nitq = [], kesim = false, cehd = 2, ara = 0 } = {}) {
   if (!env.GEMINI_API_KEY) return { gecmir: "GEMINI_API_KEY yoxdur — yoxlanmadı" };
   const ocr = Array.isArray(bizim);
   prompt ??= ocr ? YOXLA_OCR : YOXLA_PROMPT;
@@ -653,7 +659,7 @@ async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch
       if (c > 0 && ara > 0) { log(`yad örtük: alət xətası (${son}) — ${Math.round(ara / 1000)} s sonra sorğu ${c + 1} (ən çox ${cehd})`); await yat(ara); }
       const r = await (deps.kadrSor || M.kadrSor)(c > 0 ? prompt + YENE_VER : prompt, jpg, { env, fetch: f, log });
       if (r.yox) { son = r.yox; if (r.yox === "Gemini cavab vermir" && ara <= 0) { c++; break; } continue; }
-      const q = tutusdur(r.j, bizim, vaxtlar);
+      const q = tutusdur(r.j, bizim, vaxtlar, nitq);
       if (!q.yox && q.ok && kesim) {
         const ks = kesikKadrlar(r.j, vaxtlar);
         if (ks.length) return { gecmir: `kəsik obyekt: ${ks.map(k => `kadr ${k.kadr}${k.t != null ? ` ${k.t} s` : ""}${k.ne ? ` — ${k.ne}` : ""}`).join("; ")} (9:16 kəsim əsas obyekti kənarla bölüb)`, kesik: ks };
@@ -1047,14 +1053,18 @@ async function main() {
   // Təcili element, montajdan əvvəlki yoxlama TƏMİZ idi (heç bir örtük/yamaq/kəsik yoxdur: xeber.json ortukTemiz) və kadr kəsilməyib: render
   // yalnız bizim yazıları əlavə edir — son qapının ikinci Gemini sorğusu (4–5 dəq) keçilir. Hərdən biri yoxdursa tam qapı (aşağıda). Sərt qapı (Decision)
   // yuxarıda hazır videonun kadrlarında yenə işləyib. Söndürmək: TECILI_ORTUK_TEKRAR=1.
-  let ortukTemiz = false;
-  try { ortukTemiz = JSON.parse(fs.readFileSync(path.join(path.dirname(path.resolve(a2)), "xeber.json"), "utf8")).ortukTemiz === 1; } catch {}
+  let ortukTemiz = false, nitq = [];
+  try {
+    const xeber = JSON.parse(fs.readFileSync(path.join(path.dirname(path.resolve(a2)), "xeber.json"), "utf8"));
+    ortukTemiz = xeber.ortukTemiz === 1;
+    if (Array.isArray(xeber.ortuk?.nitq)) nitq = xeber.ortuk.nitq;
+  } catch {}
   if (meta.tecili && ortukTemiz && !(Number(meta.kesilen) > 0) && process.env.TECILI_ORTUK_TEKRAR !== "1") {
     console.log("video: yad örtük yoxlaması — təcili: montajdan əvvəlki yoxlama təmiz idi (örtük, yamaq və kəsik yoxdur), render yalnız bizim yazıları əlavə edir; son qapının ikinci Gemini sorğusu keçildi");
     bitir(true); return;
   }
   const tezSon = Boolean(meta.tecili);
-  const r = await yoxla(a1, { vaxtlar, bizim, kesim: Number(meta.kesilen) > 0, log: s => console.log(`video: yad örtük — ${s}`), ...(tezSon ? { cehd: 2, ara: 2000 } : SON_TEKRAR) });
+  const r = await yoxla(a1, { vaxtlar, bizim, nitq, kesim: Number(meta.kesilen) > 0, log: s => console.log(`video: yad örtük — ${s}`), ...(tezSon ? { cehd: 2, ara: 2000 } : SON_TEKRAR) });
   if (r.ok) {
     console.log(`video: yad örtük yoxlaması — keçdi${r.cehd ? ` (sorğu ${r.cehd})` : ""} (${r.say ? `${r.say.bizim} bizim, ${r.say.sehne} səhnə yazısı, ${r.danisiq?.length || 0} danışıq altyazısı; ASS-də ${bizim.length} sətir` : "yad loqo, su nişanı, reklam yoxdur"})`);
     bitir(true); return;

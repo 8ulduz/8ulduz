@@ -86,6 +86,8 @@ jobs:
           IZLE_RUN_MS: "3000000"
           # Sahibin Telegram əmrləri (sahib-bot.cjs): chat nömrəsi Variables-dadır (repoda yox). Boşdursa sahib rejimi bağlıdır.
           SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
+          # Əlavə X mənbəyi yalnız hesabda rəsmi API açarı qurulanda işləyir.
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
           GH_TOKEN: ${{ github.token }}
           # Ekran şəkli: bir şəklə ən çox 2 Gemini sorğusu, işdə (~50 dəq) ən çox SAHIB_GEMINI_MAX (12).
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
