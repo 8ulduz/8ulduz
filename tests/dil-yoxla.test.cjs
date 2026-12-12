@@ -258,9 +258,9 @@ test("dil qapısı: every text path asks it, and a refused text goes back to Gem
   const vd = read(".github/scripts/video-dunya.cjs"), vk = read(".github/scripts/video-kanal.cjs"), vh = read(".github/scripts/video-hesab.cjs");
   assert.match(VS.promptOf(), /Dil qaydası\. Mətn yalnız Azərbaycan ədəbi dilində/);
   assert.match(VS.promptOf(), /«taşkın» → «daşqın», «dere» → «dərə»/);
-  // video-dunya.cjs: 5 göstəriş (sahibin elementinin kadrdan təmiri — 2026-12-09; dünya, X, X-in cümlə sayı sorğusu — 2026-12-02, X-in qısa başlıq sorğusu — 2026-12-03; onun cavabı başlıq
+  // video-dunya.cjs: 6 göstəriş (sahibin elementinin kadrdan təmiri — 2026-12-09, danışıq videosunun təmiri — 2026-12-12; dünya, X, X-in cümlə sayı sorğusu — 2026-12-02, X-in qısa başlıq sorğusu — 2026-12-03; onun cavabı başlıq
   // yoxlamasının dil qapısından keçir — basliqYoxOf), 2 dil dövrəsi (dünya, X; sayı sorğusu X-in dövrəsindən keçir).
-  for (const [ad, src, n, dd = n] of [["video-dunya.cjs", vd, 5, 2], ["video-kanal.cjs", vk, 1], ["video-hesab.cjs", vh, 1]]) {
+  for (const [ad, src, n, dd = n] of [["video-dunya.cjs", vd, 6, 2], ["video-kanal.cjs", vk, 1], ["video-hesab.cjs", vh, 1]]) {
     assert.equal((src.match(/\{dilqayda\}\n/g) || []).length, n, `${ad}: göstərişdə {dilqayda} yoxdur`);
     assert.equal((src.match(/replace\("\{dilqayda\}", \(\) => VS\.dilGosteris\(D\)\)/g) || []).length, n, `${ad}: {dilqayda} doldurulmur`);
     assert.ok((src.match(/await VS\.dilDovresi\(/g) || []).length >= dd, `${ad}: mətn dil dövrəsindən keçmir`);

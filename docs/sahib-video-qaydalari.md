@@ -352,6 +352,10 @@ Sahibin Türkiyə videolarının sırası barədə sözü tapılmadı. Məsələ
 - **Kod:** `sosial-video.cjs` `zemanet` — son 60 dəqiqədə Instagram-a 3-dən az video gedibsə dövrənin axtarışı genişlənir (Azərbaycan 180 dəq, dünya/X 720 dəq təzəlik; X gündə 40, arası 20 dəq; dünya gündə 30; hesab gündə 16, arası 45 dəq). Təzə namizəd yenə öndədir; qapılar dəyişmir; 3-ə çatanda adi həddlər. `video-kanal.cjs`/`video-hesab.cjs` Meta həddi 75%, kanal sorğusu 8 media. `video-kino.cjs` film arası 3 gün. Söndürmək: `ZEMANET=0`, `KINO_FILM_GUN=14`.
 - **Test:** `tests/video-dustur.test.cjs` («zəmanət»), `tests/video-bosluq.test.cjs`, `tests/video-kanal.test.cjs`, `tests/video-hesab.test.cjs`, `tests/video-kino.test.cjs`.
 
+### 35. Danışıq videosunun başlığı danışıqdan — tətbiq olunub
+
+Sahib, 2026-12-12 («gil qab»): videoda qadın ər-arvadın bir-birinə güzəştindən danışırdı, kadrda yemək bişirirdi; başlıq «Gil qabda yemək» yazıldı. Videoda danışıq varsa mövzu danışığın özüdür: arxadan gələn səs, danışanın kadrda başqa iş görməsi və ya görünməməsi «kadrda görünmür» səbəbi deyil. Başlıq və mətn kadrdan yox, danışığın yazısından yazılır (`video-dunya.cjs` `X_KADR_DANISIQ`, `KADR_TEMIR_DANISIQ`); kadrdakı iş başlığa yazılmır, faktlar yalnız danışıqdan.
+
 ## Açıq boşluqlar və plan
 
 | Qayda | Boşluq | Plan |

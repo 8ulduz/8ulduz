@@ -297,7 +297,7 @@ test("X frame check: a speech video asks whether the speaker is seen and whether
   const p = VD.xKadrPromptOf("Rachel uşaqlara fərqli münasibəti tənqid edib.", 8, dil(), false, "As a preschool teacher I have seen children treated differently because of their names.");
   assert.match(p, /Bu DANIŞIQ videosudur/);
   assert.match(p, /kadrlarda danışan şəxs görünür[\s\S]*VƏ başlıqla mətndə deyilən hər şey aşağıdakı\s+danışığın yazısında var/);
-  assert.match(p, /"gorunur": false — kadrlarda danışan görünmür[\s\S]*danışığın yazısında olmayan iddia/);
+  assert.match(p, /"gorunur": false — başlıq və ya mətn danışığın yazısında olmayan iddia/);
   assert.doesNotMatch(p, /mətndə deyilən hadisə kadrlarda açıq görünür/);
   assert.match(p, /Danışığın yazısı \(orijinal dildə\): As a preschool teacher/);
   assert.match(p, /"qan": true/, "qalan qapılar eynidir");
@@ -445,4 +445,26 @@ test("xKadrdanMetn: the rewrite is retried with a varied prompt until it passes 
 test("owner's item repair: when Gemini does not answer at all (quota) the item waits (gec), it is not rejected", async () => {
   const r = await VD.xKadrdanMetn({ id: "1", izah: "Vulkan", text: "Vulkan" }, [Buffer.from("j")], { env: { GEMINI_API_KEY: "g" }, log: () => {}, dur: 15, deps: { kadrSor: async () => ({ yox: "Gemini cavab vermir" }) } });
   assert.match(r.gec, /Gemini cavab vermir/);
+});
+
+test("owner's item repair of a speech video (sahib, 2026-12-12 — «gil qab»): title and text come from the speech, not from the frames", async () => {
+  const sorgu = [];
+  const kadrSor = async p => { sorgu.push(p); return { j: { basliq: "Qadın ər-arvadın bir-birinə güzəştindən danışıb", metn: "Qadın ailədə mübahisənin qaçılmaz olduğunu deyir. O, ər-arvadın bir-birinə güzəştə getməli olduğunu bildirir. Bu vaxt mətbəxdə yemək bişirir." } }; };
+  const x = { id: "1", izah: "Evlilik", text: "Evlilik", danisiq_yazi: "Evlilikte tartışma olur ama kim önce susarsa o kazanır" };
+  const r = await VD.xKadrdanMetn(x, [Buffer.from("j")], { env: { GEMINI_API_KEY: "g" }, log: () => {}, dur: 30, deps: { kadrSor } });
+  assert.match(r.title, /güzəşt/);
+  assert.match(sorgu[0], /DANIŞIQ var/);
+  assert.match(sorgu[0], /kim önce susarsa/, "danışığın yazısı sorğuya düşür");
+  assert.match(sorgu[0], /Kadrdakı işi \(yemək, gəzinti\) başlığa yazma/);
+  // Danışıq yoxdursa köhnə (kadrdan) sorğu qalır.
+  sorgu.length = 0;
+  await VD.xKadrdanMetn({ id: "1", izah: "Vulkan", text: "Vulkan" }, [Buffer.from("j")], { env: { GEMINI_API_KEY: "g" }, log: () => {}, dur: 30, deps: { kadrSor } });
+  assert.doesNotMatch(sorgu[0], /DANIŞIQ var/);
+});
+
+test("speech frame check: a voice-over over another activity is still a speech video, not «not visible» (sahib, 2026-12-12)", () => {
+  const p = VD.xKadrPromptOf("Ailədə güzəşt", 6, undefined, false, "Evlilikte kim önce susarsa o kazanır");
+  assert.match(p, /Arxadan gələn səs də danışıqdır/);
+  assert.match(p, /başlıq kadrdakı işi danışığın mövzusu kimi verir/);
+  assert.doesNotMatch(p, /kadrlarda danışan görünmür \(başqa səhnə/);
 });

@@ -949,8 +949,10 @@ const X_KADR_GORUNUR = /- "gorunur": true — [\s\S]*?Əmin deyilsənsə true ya
 const X_KADR_DANISIQ = `- Bu DANIŞIQ videosudur (çıxış, müsahibə, video müraciət): hadisə danışığın özüdür, kadrda başqa hadisə axtarma.
 - "gorunur": true — kadrlarda danışan şəxs görünür (danışır, müsahibə verir, çıxış edir) VƏ başlıqla mətndə deyilən hər şey aşağıdakı
   danışığın yazısında var (danışan bunu deyir).
-- "gorunur": false — kadrlarda danışan görünmür (başqa səhnə, yalnız yazı), ya da başlıq və ya mətn danışığın yazısında olmayan iddia
-  deyir (paylaşımçının şərhi, şişirtmə, başqa mövzu, danışanın demədiyi niyyət). "sebeb"-də hansı ifadə olduğunu yaz.
+- Arxadan gələn səs də danışıqdır (sahib, 2026-12-12 — «gil qab»: danışıq ər-arvadın güzəştindən, kadrda yemək bişirilir): danışan
+  kadrda başqa iş görürsə (yemək bişirir, gəzir, maşın sürür) və ya ümumiyyətlə görünmürsə bu səbəb deyil — mövzu danışığın özüdür.
+- "gorunur": false — başlıq və ya mətn danışığın yazısında olmayan iddia deyir (paylaşımçının şərhi, şişirtmə, başqa mövzu, danışanın
+  demədiyi niyyət) və ya başlıq kadrdakı işi danışığın mövzusu kimi verir. "sebeb"-də hansı ifadə olduğunu yaz.
 `;
 // giris: başlıq, qısa başlıq, diktor mətni (VQ.uygunGiris; sahib, 2026-12-07 — metro/eskalator). Verilməyibsə başlıq «yoxdur».
 function xKadrPromptOf(metn, n, D = dil(), kadrCumle = false, danisiq = "", giris = "") {
@@ -1009,14 +1011,31 @@ Qaydalar: neytral xəbər üslubu; qan, meyit, çılpaqlıq və ya azyaşlıya z
 - "metn": {cumle} cümlə (hər biri nöqtə ilə bitir), cəmi ən az {simvol} simvol; birinci cümlə başlığın mənasını verir, sonrakılar kadrlarda görünən hərəkəti təsvir edir.
 {ek}
 Yalnız JSON: {"basliq": "...", "metn": "..."}`;
+// Danışıq videosu (x.danisiq_yazi; sahib, 2026-12-12 — «gil qab»: danışıq ər-arvadın bir-birinə güzəştindən idi, başlıq kadrdan «Gil qabda
+// yemək hazırlanır» yazıldı): mövzu danışığın özüdür — başlıq və mətn danışıqdan, kadrlar yalnız fon. Faktlar yalnız danışığın yazısından.
+const KADR_TEMIR_DANISIQ = `Sən 8ulduz.az xəbər saytının video redaktorusan. Aşağıdakı kadrlar qısa videonun əvvəlindən sonuna qədərdir. Videoda DANIŞIQ var
+(yazısı aşağıdadır): videonun mövzusu danışanın dediyidir, kadrdakı iş (yemək bişirmək, gəzmək və s.) yalnız fondur. Başlıq və mətni
+YALNIZ danışığın yazısına əsasən yaz — danışıqda olmayan fakt, ad, yer, rəqəm, tarix və ya səbəb əlavə etmə; danışanın adı paylaşımda yoxdursa
+ad yazma («qadın», «kişi», «bloqer» kimi yaz).
+Danışığın yazısı (orijinal dildə): «{danisiq}»
+Paylaşımın mətni (yalnız kontekst): «{menbe}»
+{dilqayda}
+Qaydalar: neytral xəbər üslubu; qan, meyit, çılpaqlıq və ya azyaşlıya zorakılıq təsvir etmə; @hesab, heşteq, keçid, sual və nida yoxdur; rəqəm yazma.
+- "basliq": danışanın NƏDƏN danışdığı — bir tam xəbər cümləsi, sonunda feil (məs. «… haqqında danışıb», «… deyib»), ən çox 90 simvol, nöqtəsiz.
+  Kadrdakı işi (yemək, gəzinti) başlığa yazma.
+- "metn": {cumle} cümlə (hər biri nöqtə ilə bitir), cəmi ən az {simvol} simvol; cümlələr danışanın dediklərini düzgün tərcümə ilə verir,
+  sonuncu cümlə kadrdakı fonu qısa təsvir edə bilər.
+{ek}
+Yalnız JSON: {"basliq": "...", "metn": "..."}`;
 const KADR_TEMIR_EK = ["", "Əvvəlki cavab yoxlamadan keçmədi: cümlələri tam, qrammatik düzgün və daha ətraflı yaz.", "Son cəhd: sadə, qısa cümlələrlə yaz; hər cümlə ayrıca kadrda görünən bir hərəkəti desin."];
 async function xKadrdanMetn(x, jpg, { env = process.env, fetch: f = globalThis.fetch, log = console.log, D = dil(), policy = () => false, file = "", dur = 0, deps = {} } = {}) {
   const hed = VS.serhOrijinalDur(dur), kenar = D.x?.kenar ? new RegExp(D.x.kenar, "iu") : null;
   const a0 = { id: x.id, kind: "x", category: "dunya", lang: D.lent.dil, source: x.source, sourceUrl: x.sourceUrl };
   const basYox = basliqYoxOf({ policy: o => policy(o), a0, kenar, menbe: "", env });
   const sebebler = []; let gemYox = 0;
+  const danisiq = clean(x.danisiq_yazi).slice(0, 3000);
   for (let k = 0; k < KADR_TEMIR_EK.length; k++) {
-    const prompt = KADR_TEMIR_PROMPT.replace("{menbe}", () => clean(x.izah || x.text).slice(0, 300)).replace("{dilqayda}", () => VS.dilGosteris(D)).replace("{cumle}", String(hed.cumle)).replace("{simvol}", String(hed.simvol)).replace("{ek}", () => KADR_TEMIR_EK[k]);
+    const prompt = (danisiq ? KADR_TEMIR_DANISIQ.replace("{danisiq}", () => danisiq).replace("{dilqayda}", () => VS.dilGosteris(D)) : KADR_TEMIR_PROMPT).replace("{menbe}", () => clean(x.izah || x.text).slice(0, 300)).replace("{dilqayda}", () => VS.dilGosteris(D)).replace("{cumle}", String(hed.cumle)).replace("{simvol}", String(hed.simvol)).replace("{ek}", () => KADR_TEMIR_EK[k]);
     const { j, yox } = await (deps.kadrSor || M.kadrSor)(prompt, jpg, { env, fetch: f, log, ortuk: file, qadaga: false, kes: false });
     if (yox) { sebebler.push(`cəhd ${k + 1}: ${yox}`); if (/Gemini cavab vermir/.test(yox)) gemYox++; continue; }
     const basliq = VS.dilLatin(clean(j?.basliq)).replace(/\.$/, ""), metn = VS.dilLatin(clean(j?.metn));
@@ -1050,7 +1069,7 @@ async function xKadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fet
   const temir = async why => {
     if (!x.sahib || env.SAHIB_TEMIR === "0") return null;
     const r = await (deps.kadrdanMetn || xKadrdanMetn)(x, jpg, { env, fetch: f, log, D, policy: policy || (() => false), file, dur, deps });
-    if (r.title) { log(`X videosu: sahibin elementi — ${why}; başlıq və mətn kadrlardan yenidən yazıldı: «${r.title}»`); return { yeniMetn: { title: r.title, text: r.text } }; }
+    if (r.title) { log(`X videosu: sahibin elementi — ${why}; başlıq və mətn ${clean(x.danisiq_yazi) ? "danışıqdan" : "kadrlardan"} yenidən yazıldı: «${r.title}»`); return { yeniMetn: { title: r.title, text: r.text } }; }
     log(`X videosu: sahibin elementi — ${why}; kadrdan təmir alınmadı (${r.yox})`);
     if (r.gec) return { gec: r.gec };   // limit — rədd yox, gözləmə
     return null;
@@ -1357,5 +1376,5 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
   return null;
 }
 
-module.exports = { sahibSidOf, xKadrdanMetn, istiqametYox, adSayRedd, ADLAR_MAX, sahibUzunlar, xQisaBasliq, basliqYoxOf, X_QISA_HEDEF, X_QISA_PROMPT, FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
+module.exports = { KADR_TEMIR_DANISIQ, sahibSidOf, xKadrdanMetn, istiqametYox, adSayRedd, ADLAR_MAX, sahibUzunlar, xQisaBasliq, basliqYoxOf, X_QISA_HEDEF, X_QISA_PROMPT, FAYL, NOVLER, ISTIQAMET, DUNYA_ISTIQAMET, kecerli, menbeler, oxuSiyahi, fayllar, novbe, namizedler, promptOf, sec, options, due, hazirla, idOf, dunyaTercume,
   MENBE_SAY, NAMIZED_MAX, MAX_AGE_H, REELS, xYalniz, SAHIB, SAHIB_CEHD, SAHIB_ARA_DEQ, SAHIB_GEC, SAHIB_QATI, sahibQati, SAHIB_BIZIM, SAHIB_BIZIM_ARA_DEQ, sahibBizim, sebebOzu, SAHIB_GEDIR_DEQ, sahibOxu, sahibGiris, sahibNovbe, sahibRedd, sahibReels, paritet, oxunussuz, kadrCumleYoxla, elaveYer, X_CEHD, xOptions, xDue, xNamizedler, xHazirla, xBasliq, xId, xMetn, xEsli, VX_STATUS, X_ESLI_DOLU, X_GEMINI_CEHD, xPromptOf, xKadrYoxla, xKadrPromptOf, X_KADR_PROMPT, FX_STATUS, xIlkCumle, xKesilir, X_BASLIQ_MAX, xSayPromptOf, X_SAY_PROMPT };
