@@ -5,7 +5,7 @@
 // repoda «video-kilid» budağının kilid.json faylına yazılır: GitHub «contents» PUT sorğusu fayl dəyişibsə (sha uyğun deyil) 409/422 qaytarır —
 // iki iş eyni anda yazsa yalnız biri qalib gəlir, digəri faylı yenidən oxuyub qalibin yazısını görür və paylaşmır.
 // Yazı: { id, run, t (san), title, + hadisə izi } — son KILID_DEQ (45) dəqiqə. Yoxlama: eyni nömrə başqa işdə; hadiseTekrar (oxşar başlıq
-// daxil, 45 dəq). Sahibin elementi (sahibId/sahibBot) yazılır, amma bloklanmır. GitHub əlçatmazdırsa paylaşım dayanmır (xəbərdarlıq).
+// daxil, 45 dəq). Sahibin elementində yalnız eyni video yoxlanır. Canlı yayımda kilid alınmasa, paylaşım gözləyir.
 // Söndürmək: VIDEO_KILID=0. Post silmir.
 "use strict";
 const VTK = require("./video-tekrar.cjs");
@@ -61,17 +61,19 @@ async function tut(x, { env = process.env, f = globalThis.fetch, now = Date.now(
   for (let i = 0; i < CEHD; i++) {
     try {
       const { d, sha } = await oxu(env, f), c = temiz(d, now);
-      const s = sahib ? "" : sebeb(x, c, now, run, env);
+      const s = sebeb(x, sahib ? { items: c.items.filter(o => String(o.id) === String(x.id)) } : c, now, run, env);
       if (s) return { ok: false, sebeb: s };
       if (c.items.some(o => String(o.id) === String(x.id) && String(o.run || "") === String(run || ""))) return { ok: true };
       c.items.push({ id: String(x.id), run: String(run || ""), t: Math.floor(now / 1000), title: String(x.title || "").slice(0, 160), ...VTK.hadiseIzi(x) });
       if (await yaz(env, f, c, sha, `kilid: ${String(x.title || "").slice(0, 60)}`)) return { ok: true };
       log(`video: kilid yarışı (cəhd ${i + 1}) — fayl yenidən oxunur`);
     } catch (e) {
+      if (env.VIDEO_XEBER_CANLI === "1") return { ok: false, sebeb: "paylaşım kilidi təsdiqlənmədi" };
       log(`::warning::video: paylaşım kilidi alınmadı (${String(e?.message || e).slice(0, 120)}) — kilidsiz davam edilir`);
       return { ok: true, kilidsiz: true };
     }
   }
+  if (env.VIDEO_XEBER_CANLI === "1") return { ok: false, sebeb: "paylaşım kilidi alınmadı" };
   log("::warning::video: paylaşım kilidi yarışdan çıxmadı — kilidsiz davam edilir");
   return { ok: true, kilidsiz: true };
 }

@@ -1483,7 +1483,7 @@ function storyFields(a) {
     // (Content ID). Bütöv klip (tam) sahib deyil — ayrıca işarədir (meta.tam). 2026-12-06-dək burada tamKlip(a) idi: canlı X-in danışıqlı
     // klipi (video-dunya yid → tam: true) sahib sayılır, 61–120 s-lik yad klip YouTube-a gedirdi (koordinator: sahibin qaydasının pozuntusu;
     // ölçü işləri 47643280714, 47642680932 — 3 dəqiqə qaydasında 176 s-dək olardı).
-    ...(a.sahib === true || (typeof a.sahib === "string" && a.sahib) ? { sahib: 1 } : {}),
+    ...(a.sahibId || a.sahib === true || (typeof a.sahib === "string" && a.sahib) ? { sahib: 1 } : {}),
     // Dayandırılmış sahib elementi (video-sahib.json «dayan»; yalnız önizləmədə hazırlanır): hər paylaşım addımı (sosial-video paylas,
     // youtube.cjs, tiktok.cjs, veb-video.cjs) bu işarəni görüb dayanır (koordinator/audit-sosial, 2026-12-02 — ikinci bağlılıq).
     ...(a.dayan ? { dayan: String(a.dayan).slice(0, 240) } : {}),   // sahibin seçimi (tam): YouTube/TikTok pillə və düsturdan istisna (video-material)

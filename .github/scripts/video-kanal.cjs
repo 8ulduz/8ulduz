@@ -23,6 +23,7 @@
 "use strict";
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const S = require("./social.cjs");
+const VTK = require("./video-tekrar.cjs");
 const VS = require("./video-ssenari.cjs");
 const VY = require("./video-yazi.cjs");
 const M = require("./video-menbe.cjs");
@@ -579,7 +580,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   const plat = el ? [el.platforma] : sirada;
   const t = Math.floor(now / 1000);
   for (const p of plat) {
-    const pool = el ? [el] : await namizedler(p, { list, state, now, o, env, fetch: f, policy, log, deps, articles });
+    const pool = el ? [el] : VTK.vaxtindaOlanlar(await namizedler(p, { list, state, now, o, env, fetch: f, policy, log, deps, articles }), now, env, log);
     if (typeof suz === "function" && !el) { const n0 = pool.length; pool.splice(0, pool.length, ...pool.filter(c => suz(c))); if (n0 && !pool.length) continue; }
     if (!pool.length) { log(`kanal videosu: ${AD[p]} — təzə, faylı açıq, mətni yetən video yoxdur`); continue; }
     fs.mkdirSync(dir, { recursive: true });

@@ -97,6 +97,93 @@ test("posting: the item becomes «gone» (s: 1) only when Facebook or Instagram 
   assert.equal(VD.sahibNovbe(ugurlu, NOW, { items: [el("9")] }).item, null);
 });
 
+const canli = { ...ENVP, VIDEO_XEBER_CANLI: "1", VIDEO_INSTAGRAM: "0", VIDEO_FB_SERH: "0" };
+test("gecikən iş və paralel hesabın cavabı əvvəlki uğuru geri almır", () => {
+  const D = require("../.github/scripts/video-durum.cjs");
+  const state = { sq: { "ig-Key": { s: 1, p: 0, t: 5, nets: "instagram", bildirildi: 1 } } };
+  for (const v of [{ p: 25 }, { s: 1, p: 0, nets: "facebook" }]) {
+    D.birFerq({ state: [{ p: ["sq", "ig-Key"], v }] }, { state });
+  }
+  assert.deepEqual(state.sq["ig-Key"], { s: 1, p: 0, t: 5, nets: "instagram+facebook", bildirildi: 1 });
+});
+test("montajdan qabaq köhnələn xəbər yer tutmur, başqa qərarlar saxlanır", () => {
+  const snap = { v: {}, sq: {}, skip: {} };
+  const state = { v: { a: 30 }, _last: 30, sq: { b: { n: 3, qati: 1 } }, gs: { a: 22 } };
+  SV.secimiQaytar(state, snap, { id: "a" });
+  assert.equal(state.v.a, undefined);
+  assert.equal(state._last, undefined);
+  assert.equal(state.sq.b.qati, 1);
+  assert.equal(state.gs.a, 22);
+});
+function kanalPaketi(sid) {
+  const dir = qovluq(), file = path.join(dir, "xeber.json");
+  const x = { ...JSON.parse(fs.readFileSync(file)), tur: "kanal", sahibId: sid };
+  fs.writeFileSync(file, JSON.stringify(x));
+  return { dir, x, state: { ...SV.readState("/yoxdur", NOW), sq: { [sid]: { p: NOW / 1000, t: NOW / 1000 } } } };
+}
+test("Telegram və Instagram növbəsi — uğurlu paylaşım yenidən seçilmir", async () => {
+  for (const id of ["tg-oxu_az-53223", "ig-Cm9_r-Ab"]) {
+    const { dir, state } = kanalPaketi(id);
+    const res = await SV.paylas({ dir, env: canli, state, now: NOW, fetch: platforma(), log: () => {} });
+    assert.deepEqual(res.posted, ["facebook"]);
+    assert.equal(state.sq[id].s, 1);
+    fs.writeFileSync(path.join(dir, "state.json"), JSON.stringify(state));
+    const st = SV.readState(path.join(dir, "state.json"), NOW + 1000);
+    assert.equal(VD.sahibNovbe(st, NOW + 1000, { items: [{ id, tur: "kanal" }] }).item, null);
+    let calls = 0;
+    await SV.paylas({ dir, env: canli, state: st, now: NOW + 1000, fetch: async () => { calls++; }, log: () => {} });
+    assert.equal(calls, 0);
+  }
+});
+test("FB emaldadır və ya son cavab itib — nə uğur yazılır, nə də kor təkrar planlanır", async () => {
+  for (const itdi of [false, true]) {
+    const id = "tg-oxu_az-53223", { dir, state } = kanalPaketi(id);
+    const base = platforma();
+    const fetch = async (u, o) => {
+      if (itdi && String(o?.body).includes("upload_phase=finish")) throw Error("ECONNRESET");
+      if (/fields=status&/.test(u)) return { ok: true, json: async () => ({ status: { video_status: "processing" } }) };
+      return base(u, o);
+    };
+    const res = await SV.paylas({ dir, env: { ...canli, VIDEO_FB_WAIT_S: "0.02" }, state, now: NOW, fetch, log: () => {} });
+    assert.deepEqual(res.posted, []);
+    assert.deepEqual(res.gozleyir, ["facebook"]);
+    assert.equal(res.tekrarla, undefined);
+    assert.equal(state.sq[id].s, undefined);
+    assert.equal(VD.sahibNovbe(state, NOW + 1000, { items: [{ id, tur: "kanal" }] }).item, null);
+  }
+});
+test("təkrar uğurlu olanda kanal nömrəsi saxlanır, hər iki hesabın nəticəsi və bir bildiriş qalır", async () => {
+  const sid = "ig-AsD_123", { dir, state, x } = kanalPaketi(sid);
+  fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ ...x, sahibBot: 1 }));
+  const pt = NOW / 1000 - 60;
+  state.pn = { [pt]: { n: [] } };
+  const res = await SV.paylas({ dir, env: canli, state, now: NOW, fetch: platforma(), log: () => {}, tekrar: { pt, cehd: 1, nets: ["facebook"] } });
+  assert.deepEqual(res.posted, ["facebook"]);
+  SV.tekrarYaz({ state, x, tk: { nets: ["instagram"], pt, cehd: 1 }, res: { posted: ["instagram"], failed: [] }, t: NOW / 1000, ids: {} });
+  assert.equal(state.sq[sid].nets, "facebook+instagram");
+  let n = 0;
+  for (let i = 0; i < 5; i++) await SV.tekrarBildir(state, { SAHIB_TELEGRAM: "1111", TELEGRAM_BOT_TOKEN: "test" }, async () => { n++; return { ok: true, json: async () => ({ ok: true }) }; });
+  assert.equal(n, 1);
+});
+test("60 dəqiqə üzrə say hər hesabda ayrı aparılır, eyni FB videosu bir dəfə sayılır", () => {
+  const posts = [1,2,3,4].map(id => ({ id, t: NOW - 5000, tip: "video" }));
+  const st = { facebook: { a: NOW/1000 - 1, b: NOW/1000 - 20, c: NOW/1000 - 90, d: NOW/1000 - 100 } };
+  assert.match(SV.saatHeddi(st, "facebook", [], NOW, canli), /həddi/);
+  assert.equal(SV.saatHeddi(st, "instagram", [], NOW, canli), "");
+  assert.equal(SV.saatHeddi({}, "facebook", [...posts.slice(0,3), posts[1], { tip: "sekil", t: NOW }], NOW, canli), "");
+  assert.match(SV.saatHeddi({}, "facebook", posts, NOW, canli), /həddi/);
+  assert.equal(SV.saatHeddi({}, "facebook", posts, NOW + 3600000, canli), "");
+});
+test("eyni mənbə daha köhnə vaxt daşıyırsa müddət uzanmır, köhnə namizəd yükləmədən çıxır", () => {
+  const T = require("../.github/scripts/video-tekrar.cjs");
+  const x = { id: "news", publishedAt: new Date(NOW).toISOString() };
+  const articles = [{ id: "news", publishedAt: new Date(NOW - 240000).toISOString() }];
+  assert.equal(T.xeberSon(x, canli, { articles }), NOW);
+  const list = [0, NOW + 5, NOW - 240000, NOW - 239999].map(at => ({ at }));
+  assert.deepEqual(T.vaxtindaOlanlar(list, NOW, canli, () => {}), [list[3]]);
+  assert.equal(T.vaxtindaOlanlar(list, NOW, {}, () => {}), list);
+});
+
 test("video-sahib.json: the five items lost on 02.12 carry «tekrar» (the coordinator's decision), the others do not", () => {
   const items = VD.sahibOxu(), geri = ["2127722725783540045", "2127704271181455542", "2127738985334337857", "2127560812919443522", "2127724137548329003"];
   assert.deepEqual(items.filter(x => x.tekrar && /Videonu yoxla/.test(x.tekrarQeyd)).map(x => x.id).sort(), [...geri].sort());

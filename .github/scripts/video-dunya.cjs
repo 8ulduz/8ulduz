@@ -20,6 +20,7 @@ const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const S = require("./social.cjs");
 const VS = require("./video-ssenari.cjs");
 const VE = require("./video-eman.cjs");
+const VTK = require("./video-tekrar.cjs");
 const M = require("./video-menbe.cjs");
 const VQ = require("./video-qayda.cjs");
 const VY = require("./video-yazi.cjs");
@@ -304,6 +305,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   if (!list.length) { log("dünya videosu: mənbə siyahısı boşdur"); return null; }
   const te = S.tezeOptions(env), t0 = te.on && !kohne(env);
   let pool = await namizedler({ list, state, now, fetch: f, policy, log, deps, dxDeq: t0 ? te.dx : 0, oxuS: t0 ? num(env.DUNYA_OXU_S, 120) : 0 });
+  pool = VTK.vaxtindaOlanlar(pool, now, env, log);
   pool = evvelSuz(pool, evvelRedd, c => ({ tur: "dunya", title: c.a.title, summary: c.a.summary || "", source: c.a.source, sourceUrl: c.a.sourceUrl }), log, "dünya videosu");
   // Təzə əvvəl (koordinator, 2026-12-01; 30.11 23:02 — Gemini 155 dəqiqəlik videonu seçdi): DUNYA_TEZE_DEQ (60) dəqiqədən təzə namizəd
   // varsa Gemini yalnız onları görür; köhnələr sona qalır (təzələr rədd olunanda və ya yoxdursa növbəti yoxlamada).
@@ -776,6 +778,11 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
     tercume = { dil: yaziDil || "", seqmentler: mn.seqmentler, ehate: mn.ehate, ...VY.diktorsuzEk(mn) };
     return { tercume };
   };
+  const metniYenile = () => {
+    if (metnTekrar) return { yox: "əlavə mətn yoxlamadan keçmədi: qan və ya meyit sözü", esli };
+    log("X videosu: əlavə mətn söz yoxlamasından keçmədi — mənbədən bir dəfə yenidən hazırlanır");
+    return xMetn(c, { env: { ...env, GEMINI_KES: "0" }, fetch: f, policy, log, D, yazi, yaziDil, fayl, esli, seqmentler, gorunti, sahib, metnTekrar: true });
+  };
   if (!elave && ((gorunti && !yazi) || (sahib && (gorunti || yazi)))) {
     // Sahibin izahsız bot elementi (sahib-bot.cjs, fx: 1): izahı bu sorğunun «izah» sahəsi yazır (isti hesab kimi) — sahibin elementində
     // danışıqsız videoda yalnizKadr həmişə doğrudur və «elave» atılır, izah başqa yerdən gəlmir. Yoxlamalar (uzunluq, saytın qaydası, kadr) eynidir.
@@ -789,7 +796,7 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
         iz = el;
       }
     }
-    if (kenar?.test(iz)) return { yox: "əlavə mətn yoxlamadan keçmədi: qan və ya meyit sözü", esli };
+    if (kenar?.test(iz)) return metniYenile();
     if (iz.length >= X_IZAH_MIN && iz.length <= 160 && !policy({ id: c.id, kind: "x", title: iz, summary: iz, category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` })) {
       log(`X videosu: «elave» boşdur — ikinci cümlə kadrdan (kadr yoxlaması)`);
       const qisa = await VS.qisaSigan(jj?.qisa, [esli, yazi].filter(Boolean).join(" "), env, { title: iz, text: xIzah(iz), log }, f);
@@ -870,10 +877,7 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
       d = d2.why ? { ...d2, why: `${d2.why} (ikinci cavabda)` } : d2;
     }
   }
-  if (d.why === "qan və ya meyit sözü" && !metnTekrar && env.GEMINI_API_KEY) {
-    log("X videosu: əlavə mətn söz yoxlamasından keçmədi — mənbədən bir dəfə yenidən hazırlanır");
-    return xMetn(c, { env: { ...env, GEMINI_KES: "0" }, fetch: f, policy, log, D, yazi, yaziDil, fayl, esli, seqmentler, gorunti, sahib, metnTekrar: true });
-  }
+  if (d.why === "qan və ya meyit sözü" || d.why === "qan və ya meyit sözü (ikinci cavabda)") return metniYenile();
   if (d.why) return { yox: `əlavə mətn yoxlamadan keçmədi: ${d.why}`, esli };
   // Tam tərcümə: xarici danışıq varsa hər hissənin tərcüməsi — dil qapısı və qayda (yad hərf, xarici mənbə, qan).
   let tercume = null;
@@ -1132,6 +1136,7 @@ const SAHIB_GEDIR_DEQ = 100;
 // Sahibin növbə elementinin nömrəsi: xeber.json «sahibId», ya da (sahib: "<id>" sətri) «sahib», ya da X status keçidindəki nömrə —
 // İlk uyğun nömrə qaytarılır (növbədə olub-olmaması yoxlanmır): paylaşımda sq.s: 1 yazılsın.
 function sahibSidOf(x) {
+  if (/^(tg|ig)-[A-Za-z0-9_.-]{2,80}$/.test(x?.sahibId || "")) return String(x.sahibId);
   const nam = [x?.sahibId, typeof x?.sahib === "string" ? x.sahib : "", String(x?.sourceUrl || x?.link || "").match(/status\/(\d{5,25})/)?.[1]].map(v => String(v || ""));
   return nam.find(v => /^\d{1,25}$/.test(v)) || "";
 }
@@ -1197,7 +1202,11 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59, trSira = "" } =
     if (Number(e.p) > 0 && sec - Number(e.p) < SAHIB_GEDIR_DEQ * 60) { sebebler.push(`${it.id}: ${Math.round((sec - e.p) / 60)} dəq əvvəl seçilib — paylaşılır`); continue; }
     // dayan: element növbədə qalır, sınanmır (koordinator, 2026-12-01 — Muş: azyaşlı qapısı 0,47/0,45, sahibin cavabı gözlənilir).
     if (it.dayan) { sebebler.push(`${it.id}: dayandırılıb — ${it.dayan}`); continue; }
-    if (e.tr === gun) { sebebler.push(`${it.id}: Türkiyə payı bu gün dolub`); continue; }
+    // Köhnə qeyddə səbəb saxlanmırdı. Dilə görə saxlanmış ola bilən mövzulu klip
+    // ölkə və mənbə yoxlamasına bir dəfə yenidən daxil olur.
+    if (e.tr === gun && (e.trSebeb || it.tr === true || !it.bot || it.tur === "kanal" || !require("./video-turkiye.cjs").movzuluX(it.m))) {
+      sebebler.push(String(it.id) + ": Türkiyə payı bu gün dolub"); continue;
+    }
     if (trSira && it.tr === true) { sebebler.push(`${it.id}: Türkiyə sırası — ${trSira}`); continue; }
     if ((e.n || e.gec) && sec - Number(e.t) < (e.bizim && Number(e.n) >= SAHIB_CEHD ? SAHIB_BIZIM_ARA_DEQ : SAHIB_ARA_DEQ) * 60) { sebebler.push(`${it.id}: ${e.gec && !e.n ? "müvəqqəti xəta" : `${e.n}-ci cəhd`} ${Math.round((sec - e.t) / 60)} dəq əvvəl alınmadı`); continue; }
     if (sonMovzu && String(it.movzu || "") === sonMovzu) { sebebler.push(`${it.id}: mövzu «${sonMovzu}» — dalbadal getmir`); continue; }
@@ -1233,7 +1242,7 @@ const SAHIB_BIZIM_ARA_DEQ = 360;
 const sahibBizim = sebeb => !sahibQati(sebeb) && (VE.metnXetasi(sebeb) || SAHIB_BIZIM.test(sebebOzu(sebeb)));
 function sahibRedd(state, id, sebeb, now, { tr = false, gec = SAHIB_GEC.test(sebebOzu(sebeb)), qati = sahibQati(sebeb), bizim = !qati && sahibBizim(sebeb) } = {}) {
   const sq = (state.sq ||= {}), e = sahibGiris(state, id), t = Math.floor(now / 1000);
-  if (tr) { sq[id] = { ...e, tr: bakuGun(now), t }; return false; }
+  if (tr) { sq[id] = { ...e, tr: bakuGun(now), trSebeb: String(sebeb || "Türkiyə payı").slice(0, 240), t }; return false; }
   if (gec) { sq[id] = { ...e, gec: String(sebeb || "").slice(0, 240), t }; return false; }
   const { bizim: _b, ...e0 } = e;
   // Təhlükəsizlik rəddi (çılpaqlıq/uşaq, qan/meyit, siyasi) QALICIDIR (sahib, 2026-12-09): state.emn[id] «tekrar» yamağı və ya sayğac sıfırlanması ilə
@@ -1277,6 +1286,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
   if (yalniz && !yid) { log(`X videosu: əl ilə seçim — nömrə tanınmadı (${String(yalniz).slice(0, 80)})`); return null; }
   if (yid) { items = items.filter(x => String(x?.id) === yid); if (!items.length) { log(`X videosu: əl ilə seçim — ${yid} siyahıda (data/reels.json, isti hesablar) yoxdur`); return null; } }
   let pool = xNamizedler(items, { state, now, policy, o, D, yalniz: Boolean(yid) });
+  if (!yid) pool = VTK.vaxtindaOlanlar(pool, now, env, log);
   // Gemini-dən əvvəl ucuz yoxlama (evvelSuz; əl ilə seçim və sahibin növbəsi xaric — onların qaydası öz yolundadır).
   if (!yid) pool = evvelSuz(pool, evvelRedd, c => ({ tur: "x", title: c.c, summary: "", source: c.x.n || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}`, baxis: Number(c.x.v) || 0 }), log, "X videosu");
   if (!pool.length && yid) { log(`X videosu: əl ilə seçim — ${yid} qapıdan keçmədi (mövzu, qadağan hesab, qan sözü, film/klip və ya saytın qaydası)`); return null; }

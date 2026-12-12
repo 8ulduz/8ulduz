@@ -105,6 +105,8 @@ test("kilid: iki paralel iş eyni hadisəni tutur — yalnız birincisi paylaş�
   assert.equal((await K.tut(A, { env, f, now: now + 7000, log, run: "R1" })).ok, true, "eyni iş təkrar çağırsa problem yox");
   assert.equal((await K.tut(C, { env, f, now: now + 8000, log, run: "R2" })).ok, true, "fərqli hadisə");
   assert.equal((await K.tut({ ...B, id: "b3", sahibId: "9" }, { env, f, now: now + 9000, log, run: "R3" })).ok, true, "sahibin elementi bloklanmır");
+  assert.equal((await K.tut({ ...B, id: "b3", sahibId: "9" }, { env, f, now: now + 10000, log, run: "R4" })).ok, false, "eyni video iki paralel işdə getmir");
+  assert.equal((await K.tut(C, { env: { ...env, VIDEO_XEBER_CANLI: "1" }, f: async () => { throw Error("offline"); }, now, log })).ok, false);
   // Yarış: oxuduqdan sonra başqa iş yazır → PUT 409 → fayl yenidən oxunur və qalibin yazısı yoxlanır.
   fayl = null; sha = 0;
   await K.tut({ id: "s0", title: "Tamam başqa xəbər: Şuşada konsert keçiriləcək", text: "" }, { env, f, now, log, run: "R0" });

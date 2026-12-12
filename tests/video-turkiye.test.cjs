@@ -10,6 +10,20 @@ const SV = require("../.github/scripts/sosial-video.cjs");
 const root = path.join(__dirname, "..");
 const read = f => fs.readFileSync(path.join(root, f), "utf8");
 const tr = (x, o) => VT.turkiyeHaqqinda(x, o).tr;
+test("Elmi videoda danışığın dili ölkəni müəyyən etmir, yer və mənbə sübutu qüvvədədir", () => {
+  const x = { title: "Canlı hüceyrə necə bölünür", tur: "x", yazi_dil: "tr", movzu: "maraqli" };
+  assert.equal(tr(x), false);
+  assert.equal(tr({ ...x, movzu: "elm" }), false);
+  assert.equal(tr({ ...x, movzu: "xeber" }), true);
+  assert.equal(tr({ ...x, title: "İstanbulda yeni elmi sərgi açıldı" }), true);
+  assert.equal(tr({ ...x, sourceUrl: "https://x.com/bpthaber/status/12345" }), true);
+  const VD = require("../.github/scripts/video-dunya.cjs");
+  const now = Date.parse("2026-12-12T13:00:00Z"), it = { id: "12345678", m: "maraqli", bot: 1 };
+  const state = { sq: { [it.id]: { t: now / 1000, tr: "2026-12-12" } } };
+  assert.equal(VD.sahibNovbe(state, now, { items: [it] }).item, it);
+  VD.sahibRedd(state, it.id, "Türkiyə mənbəsi", now, { tr: true });
+  assert.equal(VD.sahibNovbe(state, now, { items: [it] }).item, null);
+});
 
 test("Türkiyə haqqında: place, official and club names in the text; Turkish outlets and accounts when no other country is named; Turkish speech only on foreign paths", () => {
   // Real başlıqlar (25.11–01.12).

@@ -249,8 +249,8 @@ function ilkGorunme(x, { articles = [], videolar = [] } = {}) {
   const bax = (o, menbe) => { const t = Date.parse(o?.publishedAt || ""); if (Number.isFinite(t) && t < ilk.t) ilk = { t, menbe, title: clean(o.title) }; };
   for (const a of Array.isArray(x?.alts) ? x.alts : []) bax(a, a?.source || "lentdəki qrup");
   for (const a of [...(articles || []), ...(videolar || [])]) {
-    if (!a || a.id === x?.id || !(Date.parse(a.publishedAt || "") < ilk.t)) continue;
-    if (unvanlar(a).some(u => unvanlar(x).includes(u)) || eyniXeber(x, a)) bax(a, a.source || a.channel || "?");
+    if (!a || !(Date.parse(a.publishedAt || "") < ilk.t)) continue;
+    if ((a.id && a.id === x?.id) || unvanlar(a).some(u => unvanlar(x).includes(u)) || eyniXeber(x, a)) bax(a, a.source || a.channel || "?");
   }
   return Number.isFinite(ilk.t) ? ilk : null;
 }
@@ -258,6 +258,13 @@ function ilkGorunme(x, { articles = [], videolar = [] } = {}) {
 /* İlk mənbədən 120 s hədəf, 240 s son hədd. Yenidən montaj və təkrar cəhd vaxtı uzatmır.
    null — xəbər deyil, 0 — etibarlı mənbə vaxtı yoxdur. */
 const XEBER_MS = 240000;
+// Avtomatik namizədləri fayl endirmədən və mətn hazırlamadan əvvəl süz.
+function vaxtindaOlanlar(pool, now, env, log) {
+  if (env.VIDEO_XEBER_CANLI !== "1") return pool;
+  const list = pool.filter(c => Number.isFinite(c.at) && c.at > 0 && !vaxtRedd(c.at + XEBER_MS, now));
+  if (list.length < pool.length) log("video: dərc vaxtı keçmiş və ya bilinməyən " + (pool.length - list.length) + " namizəd hazırlıqdan əvvəl ötürüldü");
+  return list;
+}
 function xeberSon(x, env = process.env, context) {
   if (!x || x.sinaq || x.sahib || x.sahibId || !KOHNE_TUR.has(String(x.tur || x.kind || ""))) return null;
   if (env.VIDEO_XEBER_CANLI !== "1" && x.xeberSon == null) return null;
@@ -283,4 +290,4 @@ function kohneRedd(x, { articles = [], videolar = [], now = Date.now(), env = pr
   return `köhnə hadisə — ilk dəfə ${deq} dəq əvvəl çıxıb (${kim}), hədd ${hedd} dəq`;
 }
 
-module.exports = { xeberSon, vaxtRedd, XEBER_MS, basliqOxsar, silinibOxu, silinibTekrar, eyniXeber, ilkGorunme, kohneRedd, SILINIB_GUN, unvan, HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, ICMAL, platformaTekrar, BASLIQ_J, BASLIQ_MIN_SOZ, clean, adi };
+module.exports = { vaxtindaOlanlar, xeberSon, vaxtRedd, XEBER_MS, basliqOxsar, silinibOxu, silinibTekrar, eyniXeber, ilkGorunme, kohneRedd, SILINIB_GUN, unvan, HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, ICMAL, platformaTekrar, BASLIQ_J, BASLIQ_MIN_SOZ, clean, adi };

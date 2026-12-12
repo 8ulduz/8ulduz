@@ -2,7 +2,7 @@
 // dünya, X, kanal, hesab, xəbər). Video «Türkiyə haqqında»dırmı — deterministik, qaydalar və siyahılar .github/video-turkiye.json-dadır:
 //   1) başlıqda/mətndə Türkiyə, onun şəhər və bölgə adı, Türkiyə rəsmisi, türk klubu → bəli;
 //   2) mənbə Türkiyə mediası (sayt) və ya hesabı (X, Instagram) → bəli, mətndə başqa ölkə/mövzu adı yoxdursa (TRT-nin Ukrayna xəbəri yox);
-//   3) danışıq türkcədir (video-yazi.cjs / tərcümə dili tr) → bəli, mətndə başqa ölkə adı yoxdursa;
+//   3) türkcə danışıq xarici xəbərdə əlavə əlamətdir. Maarifləndirici və mövzulu X kliplərində dil ölkəni göstərmir.
 //   istisna: Azərbaycan–Türkiyə ikitərəfli xəbəri (Azərbaycan, Bakı, azərbaycanlı, Azərbaycan rəsmisi; məs. Azərbaycan rəsmisinin Türkiyə
 //   səfəri) — Azərbaycan xəbəridir, paya düşmür.
 // Pay (sosial-video.cjs turkiyeRedd): Bakı günü ərzində VIDEO_TURKIYE_GUNDE (2) video; ikincisi yalnız qaynar və ya çox güclü hadisə
@@ -34,6 +34,7 @@ function turkMenbe(x, D = data()) {
   const a = hesabOf(x);
   return a && D.hesab.has(a) ? `@${a}` : "";
 }
+const movzuluX = m => ["maraqli", "elm", "texnika", "yemek", "kino"].includes(m);
 // → { tr: true/false, sebeb }. dil: danışığın dili (bilinirsə).
 function turkiyeHaqqinda(x, { dil = "", D = data() } = {}) {
   if (!x) return { tr: false, sebeb: "" };
@@ -46,8 +47,8 @@ function turkiyeHaqqinda(x, { dil = "", D = data() } = {}) {
   const diger = D.diger.test(metn), menbe = turkMenbe(x, D), xarici = ["dunya", "x", "hesab"].includes(String(x.tur || ""));
   const turkce = xarici && [dil, x.yazi_dil, x.tercume?.dil].some(d => String(d || "").toLowerCase() === "tr");
   if (!diger && menbe) return { tr: true, sebeb: `Türkiyə mənbəsi (${menbe})` };
-  if (!diger && turkce) return { tr: true, sebeb: "türkcə danışıq" };
+  if (!diger && turkce && !(x.tur === "x" && movzuluX(x.movzu))) return { tr: true, sebeb: "türkcə danışıq" };
   return { tr: false, sebeb: "" };
 }
 
-module.exports = { FAYL, data, kicik, hesabOf, turkMenbe, turkiyeHaqqinda };
+module.exports = { FAYL, data, kicik, hesabOf, turkMenbe, turkiyeHaqqinda, movzuluX };
