@@ -2,17 +2,6 @@
  "v": 1,
  "items": [
   {
-   "id": "d511b164a9b9aa79",
-   "run": "48999414611",
-   "t": 1797094587,
-   "title": "Yamac paraşütü idmançısı uçuş zamanı sürət yığdığı anları kameraya qeyd edib.",
-   "ad": [],
-   "b": [],
-   "i": [],
-   "z": [],
-   "y": []
-  },
-  {
    "id": "d71719554cfa3944",
    "run": "49001195736",
    "t": 1797095656,
@@ -24,6 +13,19 @@
     "mayam"
    ],
    "i": [],
+   "z": [],
+   "y": []
+  },
+  {
+   "id": "f5c9cfdb0ceb1e24",
+   "run": "49002437513",
+   "t": 1797097374,
+   "title": "Təyyarələrin havada necə toqquşmadığı izah edilir",
+   "ad": [],
+   "b": [],
+   "i": [
+    "saxlanıldı"
+   ],
    "z": [],
    "y": []
   }
