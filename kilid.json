@@ -2,17 +2,6 @@
  "v": 1,
  "items": [
   {
-   "id": "83a9767cd428d590",
-   "run": "48958926435",
-   "t": 1797069924,
-   "title": "Müasir ağac emalına aid texnikanın işləmə prinsipi nümayiş olunur",
-   "ad": [],
-   "b": [],
-   "i": [],
-   "z": [],
-   "y": []
-  },
-  {
    "id": "aebe7173cc2b990b",
    "run": "48961963397",
    "t": 1797071833,
@@ -32,6 +21,17 @@
      "əməkd"
     ]
    ],
+   "y": []
+  },
+  {
+   "id": "c020eff6fa6f6e7c",
+   "run": "48963648624",
+   "t": 1797072673,
+   "title": "Çində küçədə dilənən robotun görüntüləri yayılıb",
+   "ad": [],
+   "b": [],
+   "i": [],
+   "z": [],
    "y": []
   }
  ]
