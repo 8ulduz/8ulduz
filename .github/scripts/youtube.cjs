@@ -223,7 +223,7 @@ const kindOf = m => (KINDS.has(m?.kind) ? m.kind : m?.sinaq ? "sinaq" : /^icmal-
 const novOf = m => { const k = kindOf(m); return k === "xeber" ? (m.category === "dunya" ? "dunya" : clean(m.category) || "xeber") : k; };
 // --- YouTube-un siqnalı gələndə avtomatik dayanma (sahib 2026-11-29 hesab üçün; 2026-11-30-dan başqasının görüntüsü olan hər növ) ---
 // Data API-dən oxunan siqnallar (youtube.readonly bəs edir; iş 46256207823): videos.list status.uploadStatus (rejected, failed, deleted),
-// status.rejectionReason / failureReason, contentDetails.regionRestriction (ölkələrdə bloklanıb), video cavabda yoxdur (silinib).
+// status.rejectionReason / failureReason, contentDetails.regionRestriction (ölkələrdə bloklanıb), cavabda olmayan ID silinmə təsdiqi deyil.
 // Görünməyənlər: strike (kanalın müəllif hüququ xəbərdarlığı) və Content ID iddiası (claim) — Data API vermir, yalnız YouTube Studio.
 // Nə dayanır (durKey): hesab, x, dunya — bütün növ; kanal videosu və xəbər — yalnız həmin mənbə («kanal:Qafqazinfo», «menbe:APA»).
 // Öz görüntümüz (hava, sınaq, icmal, valyuta) yoxlanmır. Dayanmalar state.dur-dadır (köhnə state.hesabDur oxunub ora köçür); yenidən
@@ -239,7 +239,7 @@ function durKey(k, src) {
 // Sahibin seçimi öz açarındadır («sahib»): onun bloku X/dünya videolarını dayandırmır.
 const durKeyOf = m => (m?.sahib ? "sahib" : durKey(novOf(m) === "dunya" ? "dunya" : kindOf(m), m?.source));
 function hesabSiqnali(v) {
-  if (!v) return "video YouTube-da tapılmadı (silinib)";
+  if (!v) return "";
   const st = v.status || {}, up = String(st.uploadStatus || "");
   if (/^(rejected|failed|deleted)$/.test(up)) return `yükləmə «${up}»${st.rejectionReason ? ` — səbəb ${st.rejectionReason}` : st.failureReason ? ` — səbəb ${st.failureReason}` : ""}`;
   const blok = v.contentDetails?.regionRestriction?.blocked;
@@ -258,6 +258,31 @@ function hesabAc(state, env = process.env, now = Date.now(), log = () => {}) {
   if (state.dur && !Object.keys(state.dur).length) delete state.dur;
   return state.dur || null;
 }
+// Keçmiş versiyanın qeyri-müəyyən hökmünü yalnız sahibin seçdiyi bərpa əmri ilə aç.
+// Həqiqi rədd, silinmə və ya məhdudiyyət olduqda dayandırma qüvvədə qalır.
+async function berpa({ state, access, f, log = console.log }) {
+  const rows = Object.entries(state.dur || {}).filter(([,d]) =>
+    d?.sebeb === "video YouTube-da tapılmadı (silinib)" && /^[\w-]{11}$/.test(d.v));
+  if (!rows.length) { log("youtube: bərpa üçün köhnə qeyd yoxdur"); return; }
+  log("youtube: yoxlanılan köhnə dayanma sayı " + rows.length);
+  for (let i=0; i<rows.length; i+=50) {
+    const part = rows.slice(i,i+50);
+    const r = await get(f,access,"videos",{part:"status,contentDetails",id:part.map(([,d])=>d.v).join(",")});
+    if (!r.ok || !Array.isArray(r.data.items)) throw Error("YouTube statusu alınmadı, bərpa edilmədi");
+    const by = new Map(r.data.items.map(v=>[v.id,v]));
+    for (const [key,d] of part) {
+      const v = by.get(d.v), why = hesabSiqnali(v);
+      if (why || (v && v.status?.uploadStatus !== "processed")) {
+        if (why) d.sebeb = why;
+        log("youtube: bağlı qalır — " + key + " / " + (why || "emal təsdiqlənmədi"));
+        continue;
+      }
+      delete state.dur[key];
+      if (state.hesabYoxlandi) delete state.hesabYoxlandi[d.v];
+      log("youtube: bərpa edildi — " + key + " / " + (v ? "emal olunub" : "ID cavabda yoxdur") + ", əvvəlki video təkrarlanmır");
+    }
+  }
+}
 async function hesabDurum({ state, access, f, now = Date.now(), log = () => {}, env = process.env }) {
   const sec = Math.floor(now / 1000);
   hesabAc(state, env, now, log);
@@ -268,7 +293,10 @@ async function hesabDurum({ state, access, f, now = Date.now(), log = () => {}, 
     const part = ids.slice(i, i + 50);
     const r = await get(f, access, "videos", { part: "status,contentDetails", id: part.map(p => p[0]).join(",") });
     if (!r.ok) { log(`youtube: videoların statusu oxunmadı (${r.reason})`); return state.dur || null; }
-    const by = new Map((r.data.items || []).map(v => [v.id, v]));
+    if (!Array.isArray(r.data.items)) { log("youtube: status siyahısı boş və ya zədəlidir"); continue; }
+    const by = new Map(r.data.items.map(v => [v.id, v]));
+    const missing = part.filter(([id]) => !by.has(id));
+    if (missing.length) log("youtube: " + missing.length + " video cavabda yoxdur, növbəti status sorğusunda yenidən yoxlanacaq");
     for (const [id, key] of part) {
       const why = hesabSiqnali(by.get(id));
       if (!why || state.dur?.[key]) continue;
@@ -381,13 +409,29 @@ function kanalHeddi(state, sec, env = {}) {
   return state.hedd ? state.hedd + (sec - (state.heddT || 0) > 3 * 86400 ? 1 : 0) : KANAL_HEDD;
 }
 // novbeReason-un gözləməsi (dəqiqə): ritmdirsə ritmin boşalmasına qalan vaxt, həddirsə 60 (bir saatdan sonra yenə baxılır).
+function planGozle(state,sec,env) {
+  const b = require("./gunluk-plan.cjs").bolgu("youtube", state, sec*1000);
+  return 480 + Math.floor(b.n * AKTIV_DEQ / Math.min(b.p.max,kanalHeddi(state,sec,env))) - b.deq;
+}
 function novbeGozle(v, state, sec, env = {}) {
+  if (env.GUNLUK_PLAN === "1") {
+    const ts = kanalYuklemeleri(state,sec), n = ts.length - kanalHeddi(state,sec,env);
+    if (n >= 0) return Math.max(1, Math.ceil((ts[n]+86400-sec)/60));
+    return Math.max(1, planGozle(state,sec,env));
+  }
   const hedd = kanalHeddi(state, sec, env), ritm = Math.round(AKTIV_DEQ / hedd), ara = v.pille === 1 ? ritm : Math.round(ritm * 1.5), lastAgo = Math.round((sec - (state.last || 0)) / 60);
   return lastAgo < ara && kanalYuklemeleri(state, sec).length < hedd - ytEhtiyat(v) ? ara - lastAgo : 60;
 }
 function novbeReason(v, state, sec, env = {}) {
-  if (v.prio) return "";
   const hedd = kanalHeddi(state, sec, env), n = kanalYuklemeleri(state, sec).length;
+  // Yeni plan məzmun payını özü tənzimləyir. Köhnə sabit ehtiyat və 96/144 dəqiqəlik ikinci fasilə tətbiq olunmur.
+  if (env.GUNLUK_PLAN === "1") {
+    if (n >= hedd) return "kanalın 24 saatlıq həddi (" + n + "/" + hedd + ")";
+    if (v.prio || v.pille === 0) return "";
+    const deq = planGozle(state,sec,env);
+    return deq > 0 ? "gündəlik plan üzrə növbəti yerə " + deq + " dəq qalıb" : "";
+  }
+  if (v.prio) return "";
   if (v.pille === 0) return n >= hedd ? `kanalın 24 saatlıq həddi (${n}/${hedd})` : "";
   const ritm = Math.round(AKTIV_DEQ / hedd), ara = v.pille === 1 ? ritm : Math.round(ritm * 1.5), lastAgo = Math.round((sec - (state.last || 0)) / 60);
   if (n >= hedd - ytEhtiyat(v)) return `növbə: kanalın həddi ${hedd}/24 saat, ${n} yükləmə — qalan yer qaynar hadisəyə${v.m?.sahib ? "" : v.pille === 1 ? " və sahibin videosuna" : ", sahibin videosuna və Azərbaycan hadisəsinə"} saxlanır`;
@@ -645,7 +689,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
 }
 
 // «yoxla»: açarlar işləyirmi, hansı kanala yazılır (yükləmə kvotasına dəymir).
-async function check({ env = process.env, fetch: f = globalThis.fetch, log = console.log, mask = () => {} }) {
+async function check({ berpaState = null, env = process.env, fetch: f = globalThis.fetch, log = console.log, mask = () => {} }) {
   const secrets = new Set(KEYS.map(k => env[k]).filter(x => x && x.length > 6));
   const hide = s => [...secrets].reduce((m, k) => m.split(k).join("***"), String(s?.message || s));
   const missing = KEYS.filter(k => !env[k]);
@@ -657,11 +701,13 @@ async function check({ env = process.env, fetch: f = globalThis.fetch, log = con
   log(hide(`youtube: token alındı; icazələr: ${scopes || "?"}`));
   if (tok.scope && !UPLOAD_SCOPE.test(tok.scope)) throw new Error("tokendə youtube.upload icazəsi yoxdur — tokeni yenidən alın (docs/youtube.md «Token»)");
   if (!COMMENT_SCOPE.test(tok.scope)) log("youtube: tokendə youtube.force-ssl yoxdur — videonun altına keçidli şərh yazılmır (docs/youtube.md «Şərh»)");
+  if (berpaState && !READ_SCOPE.test(tok.scope)) throw Error("Bərpa üçün YouTube oxu icazəsi yoxdur");
   if (!READ_SCOPE.test(tok.scope)) { log("youtube: kanal adını görmək və təkrarı kanalda yoxlamaq üçün youtube.readonly icazəsi də verin (istəyə bağlı)"); return {}; }
   const ch = await channel(f, tok.access, false);
   if (ch.error === "youtubeSignupRequired") throw new Error("bu Google hesabının YouTube kanalı yoxdur — docs/youtube.md «Kanal»");
   if (ch.error) throw new Error(`kanal oxunmadı (${ch.error})`);
   log(hide(`youtube: kanal — ${ch.title} (https://www.youtube.com/channel/${ch.id}), ${ch.videos} video. Videolar bu kanala yüklənəcək`));
+  if (berpaState) await berpa({state:berpaState,access:tok.access,f,log});
   return ch;
 }
 
@@ -748,8 +794,19 @@ async function main() {
   const mask = t => { if (process.env.GITHUB_ACTIONS === "true") process.stdout.write(`::add-mask::${t}\n`); };
   const summary = () => { if (process.env.GITHUB_STEP_SUMMARY && lines.length) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### YouTube\n\n${lines.map(l => `- ${l.replace(/^youtube: /, "")}`).join("\n")}\n`); };
   if (cmd === "sinaq") { log(`youtube: sınaq videosu — ${makeTestVideo(arg || "youtube-in", now)}`); return; }
-  if (cmd === "yoxla") {
-    try { await check({ log, mask }); } catch (e) { log(`youtube: yoxlama alınmadı — ${e.message}`); process.exitCode = 1; }
+  if (cmd === "yoxla" || cmd === "berpa") {
+    try {
+      const berpaState = cmd === "berpa" ? readState(stateFile) : null;
+      if (berpaState && !berpaState.posted) throw Error("Yükləmə tarixçəsi bərpa olunmadı");
+      if (berpaState) {
+        // Sahibin 12.12.2026 tarixində təsdiqlədiyi doqquz köhnə siqnal. Digər qeydlərə toxunma.
+        const ids = new Set(["NgdMmZ84qLY","o4u_IOXrCA0","4Fvr_5TGDpA","-nWcEFlhTN8","FHTMceyjRsw","WGFebj5rXXA","TYP1cxGH9Gs","o-FIrXYxREA","UhNO39uo6R0"]);
+        if (Object.values(berpaState.dur || {}).some(d => d.sebeb === "video YouTube-da tapılmadı (silinib)" && !ids.has(d.v)))
+          throw Error("Siyahıda əlavə köhnə siqnal var, heç nə dəyişmədi");
+      }
+      await check({ log, mask, berpaState });
+      if (berpaState) saveState(stateFile,berpaState);
+    } catch (e) { log(`youtube: yoxlama alınmadı — ${e.message}`); process.exitCode = 1; }
     summary();
     return;
   }
@@ -780,6 +837,6 @@ async function main() {
   if ((res.failed.length && !res.posted.length) || oxu.dayan) process.exitCode = 1;
 }
 
-module.exports = { ytEhtiyat, VED, policyOf, CHANNEL, ATLA, options, novOf, atlaReason, shortsOpt, commentOf, comment, guessKind, statsTable, report, mp4Info, shortsReason, foreignReason, policyReason, kindOf, linkOf, titleOf, descriptionOf, tagsOf, resourceOf, readVideos,
+module.exports = { berpa, ytEhtiyat, VED, policyOf, CHANNEL, ATLA, options, novOf, atlaReason, shortsOpt, commentOf, comment, guessKind, statsTable, report, mp4Info, shortsReason, foreignReason, policyReason, kindOf, linkOf, titleOf, descriptionOf, tagsOf, resourceOf, readVideos,
   quotaReset, token, channel, hesabSiqnali, hesabAc, hesabDurum, hesabReason, durKey, durKeyOf, pilleOf, kanalHeddi, kanalYuklemeleri, novbeReason, startUpload, sendFile, run, check, makeTestVideo, videoIdOf, TITLE_MAX, DESC_MAX, TAGS_MAX };
 if (require.main === module) main().catch(e => { console.error(String(e?.message || e).slice(0, 300)); process.exitCode = 1; });
