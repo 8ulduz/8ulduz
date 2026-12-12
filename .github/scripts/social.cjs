@@ -579,7 +579,7 @@ async function run({ articles, digestIndex = [], env = process.env, now = Date.n
     const today = bakuDay(now), daily = (state._daily ||= {})[net.name]?.d === today ? state._daily[net.name].n : 0;
     const full = net.dailyMax != null && daily >= net.dailyMax, night = net.hours && !inHours(net.hours, bakuHour(now));
     const elapsed = (bakuHour(now) - 8) * 60 + new Date(now).getUTCMinutes();
-    const behind = net.minDay && daily < Math.floor(elapsed * net.minDay / 960);
+    const behind = net.minDay && daily < Math.ceil(elapsed * net.minDay / 960);
     const gap = Math.max(net.gapMin ?? opt.minGapMin, behind ? 0 : net.pace || 0);
     const early = ago < gap || full || night;
     if (early && !mine(true).some(a => !done[a.id])) {

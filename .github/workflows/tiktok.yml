@@ -103,6 +103,7 @@ jobs:
             .github/video-tehlukesizlik.json
             .github/scripts/az-movzu.cjs
             .github/scripts/gunluk-plan.cjs
+            .github/scripts/video-kilid.cjs
             .github/scripts/video-sonra.cjs
             .github/scripts/video-dil.cjs
             .github/video-dil/

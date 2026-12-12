@@ -108,6 +108,7 @@ jobs:
             .github/scripts/video-blok.cjs
             .github/scripts/az-movzu.cjs
             .github/scripts/gunluk-plan.cjs
+            .github/scripts/video-kilid.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-paket.cjs
             .github/scripts/video-dogrula.cjs
@@ -207,6 +208,7 @@ jobs:
             .github/scripts/video-blok.cjs
             .github/scripts/az-movzu.cjs
             .github/scripts/gunluk-plan.cjs
+            .github/scripts/video-kilid.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-paket.cjs
             .github/scripts/video-dogrula.cjs

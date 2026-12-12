@@ -58,6 +58,8 @@ function tgYer(l, x, sec) {
 async function telegram({ env, x, video, f, saat, son, log }) {
   if (!env.TELEGRAM_BOT_TOKEN || !env.GH_TOKEN || !x.id || x.dayan || x.sinaq || x.tur === "kino" ||
       !video.length || video.length > 49e6 || nov(x) !== "az") return;
+  const app = require("./topics.cjs").loadApp(require("node:path").resolve("."));
+  if (app.policyViolation(x)) { log("telegram: mənbə qaydasına görə paylaşılmır"); return; }
   const chat = env.TELEGRAM_CHAT || "@sekkizulduz_az";
   if (!/^(@[\w]+|-100\d+)$/.test(chat)) return;
   const K = require("./video-kilid.cjs"), id = String(x.id);
