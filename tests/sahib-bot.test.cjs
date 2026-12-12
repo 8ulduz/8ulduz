@@ -391,6 +391,93 @@ const xEkran = o => [/api\.telegram\.org\/file\//, () => res({})], gemEk = o => 
 const tgFoto = async m => (m.method === "getFile" ? { ok: true, result: { file_path: "photos/f.jpg" } } : null);
 const foto = { photo: [{ file_id: "x", width: 1, height: 1 }] };
 
+test("sahib-bot: original X captions and 8ulduz article URLs use the site's source queue when the upstream is unavailable", async () => {
+  const src = "Class photo in Abu Dhabi", kod = "716c1780d4517bf6";
+  const s = saxta([xEkran(), gemEk({ ekran: "x", istifadeci: F1.a, metn: src }), [/reels\.json/, () => res({ items: [] })],
+    [/\/xeber\//, () => ({ ok: true, text: async () => `<a href="https://x.com/F1/status/${F1.id}">X</a>` })],
+    [/x-novbe\/oz_x\.json/, () => res({ reels: [{ id: F1.id, handle: F1.a, video: F1.u, at: F1.t, c: F1.c, src: [src] }] })]]);
+  for (const m of [msg(SAHIB, undefined, foto), msg(SAHIB, `https://8ulduz.az/#/videolent?r=${kod}`), msg(SAHIB, `https://8ulduz.az/xeber/${kod}/`)]) {
+    const nv = saxtaNovbe();
+    const [out] = await SB.isle(m, ctxOf({ fetch: s.f, tg: tgFoto, novbe: nv }));
+    assert.match(out.text, /^✅/);
+    assert.equal(nv.data.items[0].id, F1.id);
+  }
+});
+
+test("sahib-bot: Videolent and Telegram text_link identify an existing video without live X or a second dispatch", async () => {
+  const nv = saxtaNovbe(), s = saxta([]), dispatch = [];
+  nv.data.items.push(F1);
+  const ctx = ctxOf({ fetch: s.f, novbe: nv, dispatch });
+  const url = `https://8ulduz.az/#/videolent?r=${F1.id}`, entity = { type: "text_link", url };
+  for (const m of [msg(SAHIB, "Video", { entities: [entity] }), msg(SAHIB, undefined, { ...foto, caption: "Bax", caption_entities: [entity] }),
+    msg(SAHIB, `${url} https://x.com/i/web/status/${F1.id}`)]) {
+    const [out] = await SB.isle(m, ctx);
+    assert.match(out.text, /^ℹ️ Artıq növbədədir/);
+    assert.equal(out.text.split("Artıq").length, 2);
+  }
+  assert.equal(s.calls.length, 0);
+  assert.equal(dispatch.length, 0);
+});
+
+test("sahib-bot: a screenshot uses the media in the X timeline when status is down, switches model after 429 and keeps short exact captions", async () => {
+  const nv = saxtaNovbe(), id = "2131069377919279598";
+  const s = saxta([xEkran(), [/flash-lite-latest:generateContent/, () => res({}, 429)],
+    gemEk({ ekran: "x", istifadeci: "tomek525", metn: "Uçuşlar" }),
+    [/reels\.json/, () => res({ items: [] })],
+    [/\/profile\/tomek525\//, () => res(xSehife([xPost(id, "Uçuşlar")], null))]]);
+  const [out] = await SB.isle(msg(SAHIB, undefined, foto), ctxOf({ fetch: s.f, tg: tgFoto, novbe: nv, env: { GEMINI_API_KEY_2: "test2" } }));
+  assert.match(out.text, /^✅ Növbəyə düşdü/);
+  assert.equal(nv.data.items[0].id, id);
+  assert.equal(nv.data.items[0].u, MP4);
+  assert.equal(nv.data.items[0].dur, 136);
+  assert.equal(s.calls.some(c => c.url.includes("/status/")), false);
+});
+
+test("sahib-bot: same-caption videos are ambiguous, translated Videolent captions match, queued screenshots need no status", async () => {
+  const nv = saxtaNovbe(), metn = "Evlilikte kavga olur";
+  const s = saxta([xEkran(), gemEk({ ekran: "x", istifadeci: "tomek525", metn }), [/reels\.json/, () => res({ items: [] })],
+    [/\/profile\//, () => res(xSehife([xPost("2131409092728275005", metn), xPost("2131409092728275006", metn)], null))]]);
+  const ctx = ctxOf({ fetch: s.f, tg: tgFoto, novbe: nv });
+  const [out] = await SB.isle(msg(SAHIB, undefined, foto), ctx);
+  assert.match(out.text, /eyni mətnli/);
+  assert.equal(nv.yazi, 0);
+  nv.data.items.push({ id: "2131409092728275005", src: metn, a: "tomek525" });
+  const [known] = await SB.isle(msg(SAHIB, undefined, foto), ctx);
+  assert.match(known.text, /Artıq növbədədir/);
+  assert.equal(s.calls.some(c => c.url.includes("/status/")), false);
+  const en = "Formula One drivers take a group photo";
+  assert.equal(SB.tap([{ ...F1, en }], { ekran: "videolent", izah: en, hesab: "Formula 1" }).item.id, F1.id);
+});
+
+test("sahib-bot: quote link resolves to the actual video id on fallback host, still enforces its duration", async () => {
+  const nv = saxtaNovbe(), id = "2131404371380646219", quote = xPost(id, "Ölümsüzlüğe en yakın canlı: Planarya");
+  const s = saxta([[/api\.fixupx\.com\/SomeUser\/status\//, () => res(tweet({ media: {}, quote }))], [/reels\.json/, () => res({ items: [] })]]);
+  const ctx = ctxOf({ fetch: s.f, novbe: nv });
+  const link = "https://x.com/SomeUser/status/2131404371380646220";
+  quote.media.videos[0].duration = 222;
+  assert.match((await SB.isle(msg(SAHIB, link), ctx))[0].text, /3 dəqiqə/);
+  assert.equal(nv.yazi, 0);
+  quote.media.videos[0].duration = 43;
+  assert.match((await SB.isle(msg(SAHIB, link), ctx))[0].text, /^✅/);
+  assert.equal(nv.data.items[0].id, id);
+  assert.equal(nv.data.items[0].a, "tomek525");
+});
+
+test("sahib-bot: direct missing link checks Videolent archive and queue separates active items from history", async () => {
+  const nv = saxtaNovbe(), sha = "a".repeat(40), sv = path.join(tmp, "status-novbe.json");
+  const s = saxta([[/\/commits\?/, () => res([{ sha }])], [new RegExp(sha), () => res({ items: [F1] })], [/reels\.json/, () => res({ items: [] })]]);
+  const ctx = ctxOf({ fetch: s.f, novbe: nv, env: { SAHIB_TARIXCE: "1", SAHIB_SV_STATE: sv } });
+  const [out] = await SB.isle(msg(SAHIB, `https://8ulduz.az/#/videolent?r=${F1.id}`), ctx);
+  assert.match(out.text, /^✅/);
+  assert.equal(nv.data.items[0].u, F1.u);
+  nv.data.items.push(DIGER);
+  fs.writeFileSync(sv, JSON.stringify({ sq: { ...JSON.parse(fs.readFileSync(SV)).sq, [F1.id]: { s: 1, nets: "facebook+instagram" }, [DIGER.id]: { n: 4, bizim: 1 } } }));
+  const [active, history] = (await SB.isle(msg(SAHIB, "/novbe"), ctx))[0].text.split("Tarixçə");
+  assert.match(active, /Növbədə 1 video gözləyir.*@NBA/s);
+  assert.doesNotMatch(active, /@F1/);
+  assert.match(history, /@F1.*facebook, instagram/);
+});
+
 test("sahib-bot: metnYaxin matches OCR text of the two failing screenshots despite emoji, ellipsis and diacritics; unrelated text does not match", () => {
   assert.ok(SB.metnYaxin("Chiny chyba trochę przesadzają... 😜", "Chiny chyba trochę przesadzają… 😜 https://t.co/jq7xPfF1Ik") >= 0.95);
   assert.ok(SB.metnYaxin("Chiny chyba troche przesadzaja", "Chiny chyba trochę przesadzają… 😜") >= 0.95, "diakritiksiz OCR");
