@@ -108,14 +108,29 @@ test("Başqa örtük olmadan da montaj danışıq üçün tam kadrı seçir", ()
   const ortuk = { file, sil: [], danisiq: [nitq] };
   const args = VX.ffmpegArgs({ tl: VX.timeline(prep, null), assFile: "a.ass", logo: "l.png", out: "o.mp4", clips: [clip], p: prep, ortuk });
   const m = VX.tamEnXerite(VX.ortukKlip(clip, ortuk, prep));
+  assert.equal(m.sx,1080);
+  assert.equal(m.sy,1916);
+  prep.tamNitq = VX.tamNitqPlan(clip,ortuk);
+  const ass = VX.ass(prep,VX.timeline(prep,null));
+  assert.doesNotMatch(ass, /^Dialogue: [02],0:00:00\.00,|^Dialogue: .*?,Head,/m);
+  assert.match(args[args.indexOf("-filter_complex")+1], /overlay=\d+:180:format=rgb/);
+  assert.equal(VX.tamNitqPlan(clip,{danisiq:[{...nitq,y0:0,y1:0.5}]}).y,null);
+  assert.equal(VX.tamNitqPlan({w:1080,h:1920},{}),null);
   assert.ok(args[args.indexOf("-filter_complex") + 1].includes("overlay=" + (-m.ox) + ":" + (-m.oy)));
+});
+test("9:16 danışıq videosunda şəklin ölçüsü 1080×1920-dir, kəsim və bulanıq kənar yoxdur", () => {
+  const c = VX.ortukKlip({ w:720, h:1280, d:1 }, { danisiq:[nitq], sil:[] }, p);
+  const filter = VX.clipFilter(c,0);
+  assert.match(filter, /scale=1080:1920/);
+  assert.doesNotMatch(filter, /crop=|boxblur=|overlay=/);
 });
 test("Şaquli və üfüqi kadr tam görünür, danışığa yamaq və ya başlıq düşmür", () => {
   for (const [w,h] of [[480,852], [1280,720], [720,720]]) {
     const c = VX.ortukKlip({ w, h, d: 1 }, { sil: [{ ...nitq, tip: "yazi" }, loqo], danisiq: [nitq] }, p);
     const m = VX.tamEnXerite(c);
     assert.equal(VX.kesimFaizi(c), 0);
-    assert.ok(m.sx - m.ox <= 1080 && m.sy - m.oy <= VX.blok(p).fadeTop);
+    assert.ok(m.sx - m.ox <= 1080 && m.sy - m.oy <= (h > w ? 1920 : VX.blok(p).fadeTop));
+    assert.equal(m.sx,1080);
     assert.ok(m.ox <= 0 && m.oy <= 0);
     assert.equal(c.yamaq.length, 1);
     assert.ok(c.yamaq[0].y + c.yamaq[0].h < nitq.y0 * m.sy - m.oy);
@@ -129,5 +144,5 @@ test("FFmpeg 480×852 kadrın aşağısındakı incə ağ və qara xətləri sax
   const rgb = execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", src, "-filter_complex", VX.clipFilter(c, 0), "-map", "[c0]", "-frames:v", "1", "-pix_fmt", "rgb24", "-f", "rawvideo", "pipe:1"], { maxBuffer: 10 << 20 });
   const y = Math.floor(778 * m.sy / 852 - m.oy);
   const red = x => rgb[3 * (1080 * y + Math.floor(x * m.sx / 480 - m.ox))];
-  assert.ok(y < VX.blok(p).fadeTop && red(234) > 235 && red(240) < 20 && red(246) > 235);
+  assert.ok(m.sx === 1080 && y > 1650 && y < 1920 && red(234) > 235 && red(240) < 20 && red(246) > 235);
 });
