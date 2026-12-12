@@ -1854,9 +1854,10 @@ test('a shared link still opens after its story was grouped into another one', a
   const ctx=app({crypto:require('node:crypto').webcrypto,TextEncoder});
   const {S,articleView,scanArchives}=ctx.api;
   S.data={articles:[{id:'esas',title:'Əsas xəbər',source:'APA',sourceUrl:'https://apa.az/1',publishedAt:'2026-10-31T10:00:00Z',alts:[{source:'X',sourceUrl:'https://x.az/1',title:'Qruplaşan'}]}]};
+  S.rawNews=[{id,...S.data.articles[0].alts[0],publishedAt:'2026-10-31T10:00:00Z',category:'gundem'}];
   await scanArchives(id);
   const html=articleView(id);
-  assert.ok(html.includes('Əsas xəbər')&&html.includes('https://x.az/1'),'qrupun səhifəsi açılır, mənbə keçidi var');
+  assert.ok(html.includes('<h1>Qruplaşan</h1>')&&html.includes('https://x.az/1'),'qrupun içindəki mənbənin öz səhifəsi açılır');
 });
 test('a shared link searches the archives while it looks for an old story', async () => {
   const ctx=app();
@@ -2315,17 +2316,36 @@ test('owner 2026-11-29: a just-published shared story is drawn from the opening 
   assert.ok(src.includes('const rowOk = r => r && !removedSource(r) && !policyViolation(r) ? r : null;') && src.includes('return rowOk(row);') && src.includes('return rowOk(d?.articles?.find(a => a.id === k));'), 'üç mənbənin sətri eyni qaydadan keçir');
 });
 
+test('AAYDA paylaşımı köhnə of qeydindən Türkiyə MN xəbərinə keçmir', async () => {
+  const id='fdc2340ed279fccb', sourceUrl='https://sia.az/az/news/politics/1380189.html';
+  const ctx=app({AbortSignal}), {S,shareRow,scanArchives,articleView}=ctx.api;
+  const row={id,sourceUrl,title:'AAYDA-nın kollektivi Heydər Əliyevin xatirəsini ehtiramla yad edib',source:'Sia.az',category:'siyaset',publishedAt:'2026-12-12T11:42:35Z',imageUrl:'https://sia.az/a.jpg'};
+  const parent={...row,id:'ca8fe77d08575cf6',title:'Türkiyə MN paylaşım edib',sourceUrl:'https://moderator.az/1',alts:[row]};
+  S.data={articles:[parent]};
+  ctx.crypto=require('node:crypto').webcrypto;
+  ctx.rows=[{id,sourceUrl,of:parent.id},parent];
+  vm.runInContext('requestJSON = async () => ({d:{parts:256,articles:rows}})',ctx);
+  ctx.fetch=async url=>{assert.equal(url,'/xeber/'+id+'/');return {ok:true,text:async()=>'<script type="application/json" id="row">'+JSON.stringify(row)+'</script>'}};
+  await scanArchives(id);
+  assert.ok(articleView(id).includes('<h1>'+row.title+'</h1>'));
+  assert.equal(S.art.sourceUrl,sourceUrl);
+  assert.equal(S.art.imageUrl,row.imageUrl);
+  row.id=parent.id;
+  assert.equal(await shareRow(id),null);
+  row.id=id; row.sourceUrl=parent.sourceUrl;
+  assert.equal(await shareRow(id),null);
+});
+
 test('speed red line: a shared link renders the story from the share index before the full feed', async () => {
   const ctx = app({ location: { hash: '#/xeber/0a0a0a0a0a0a0a0a' } });
   const { S, loadShared, articleView } = ctx.api;
   const asked = [];
   ctx.asked = asked;
   vm.runInContext(`requestJSON = async url => { asked.push(url.split("?")[0]); return { d: { parts: 256, articles: [
-    { id: "0a0a0a0a0a0a0a0a", of: "0b0b0b0b0b0b0b0b" },
-    { id: "0b0b0b0b0b0b0b0b", title: "Pensiyalar artırılır", source: "APA", sourceUrl: "https://apa.az/x", publishedAt: new Date().toISOString(), category: "sosial", lang: "az" } ] } }; };
+    { id: "0a0a0a0a0a0a0a0a", title: "Pensiyalar artırılır", source: "APA", sourceUrl: "https://apa.az/x", publishedAt: new Date().toISOString(), category: "sosial", lang: "az" } ] } }; };
     renderView = () => { globalThis.rendered = (globalThis.rendered || 0) + 1; };`, ctx);
   await loadShared('0a0a0a0a0a0a0a0a');
-  assert.deepEqual(asked, ['data/paylas/10.json', 'data/paylas/11.json'], '0a→hissə 10, of ilə 0b→hissə 11 (256 hissə: id-nin ilk iki hex rəqəmi)');
+  assert.deepEqual(asked, ['data/paylas/10.json']);
   assert.equal(S.sharedStory.row.title, 'Pensiyalar artırılır');
   assert.equal(ctx.rendered, 1, 'tam lent olmadan çəkilir');
   assert.equal(S.data, null);

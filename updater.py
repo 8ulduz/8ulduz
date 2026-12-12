@@ -2618,12 +2618,18 @@ def update_share_index(articles, now):
             if i is not None and now - row.get("at", 0) < SHARE_KEEP_S and row.get("at", 0) >= parts[i].get(row["id"], {}).get("at", 0):
                 parts[i][row["id"]] = row
     rows = [a for a in articles if share_part(a.get("id")) is not None]
-    # Qrupa düşən mənbənin öz nömrəsi lentdə yoxdur: onun sətri qrupun əsas xəbərinə yönəlir (of).
+    # Qrup dəyişə bilər. Paylaşılmış mənbənin öz başlığını, şəklini və ünvanını saxla.
     for a in rows:
         for x in a.get("alts") or []:
             if x.get("sourceUrl"):
                 sid = hashlib.sha1(x["sourceUrl"].encode()).hexdigest()[:16]
-                parts[share_part(sid)][sid] = {"id": sid, "of": a["id"], "source": x.get("source"), "sourceUrl": x["sourceUrl"], "at": int(now)}
+                part = parts[share_part(sid)]
+                if x.get("title"):
+                    part[sid] = {"id": sid, "category": a.get("category"), **{k: x[k] for k in SHARE_FIELDS if x.get(k)}, "at": int(now)}
+                elif part.get(sid, {}).get("title"):
+                    part[sid]["at"] = int(now)
+                else:
+                    part[sid] = {"id": sid, "of": a["id"], "source": x.get("source"), "sourceUrl": x["sourceUrl"], "at": int(now)}
     for a in rows:
         row = {"id": a["id"], **{k: a[k] for k in SHARE_FIELDS if a.get(k)}, "at": int(now)}
         alts = [{k: x[k] for k in ("source", "sourceUrl") if x.get(k)} for x in a.get("alts") or [] if x.get("sourceUrl")]

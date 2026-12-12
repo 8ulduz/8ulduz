@@ -1015,6 +1015,20 @@ class ArchiveTest(unittest.TestCase):
         part = updater._read_json(updater.SHARE_DIR / f"{updater.share_part(sid)}.json", {}).get("articles") or []
         return next((r for r in part if r["id"] == sid), None)
 
+    def test_grouped_share_keeps_original_story(self):
+        now = updater.time.time()
+        url = "https://sia.az/az/news/politics/1380189.html"
+        alt = {"source": "Sia.az", "sourceUrl": url, "title": "AAYDA-nın kollektivi Heydər Əliyevin xatirəsini yad edib", "imageUrl": "https://sia.az/a.jpg"}
+        parent = self.row("https://moderator.az/1", 1, id="ca8fe77d08575cf6", alts=[alt])
+        for title in (True, False):
+            if not title:
+                alt.pop("title")
+            updater.update_share_index([parent], now)
+            row = self.shared(url)
+            self.assertTrue(row["title"].startswith("AAYDA"))
+            self.assertEqual(row["imageUrl"], alt["imageUrl"])
+            self.assertNotIn("of", row)
+
     def test_share_index_moves_rows_from_the_old_32_part_files_into_256_parts(self):
         # 2026-11-09: 32 fayl (id >> 3) → 256 fayl (id-nin ilk iki hex rəqəmi). Köhnə fayldakı, lentdən çıxmış xəbər itmir: öz yeni hissəsinə düşür.
         now, url = updater.time.time(), "https://apa.az/1"
@@ -1039,7 +1053,7 @@ class ArchiveTest(unittest.TestCase):
         for hours in (1.1, 24.5):
             updater.update_archive(now=now + hours * 3600)
             self.assertEqual(self.shared(url)["sourceUrl"], url)
-            self.assertEqual(self.shared(alt)["of"], sid(url))  # qrupa düşən mənbənin keçidi əsas xəbərə yönəlir
+            self.assertEqual(self.shared(alt)["of"], sid(url))  # başlıqsız köhnə qeyd yalnız öz səhifəsindən bərpa edilir
         updater.update_archive(now=now + 26 * 3600)
         self.assertIsNone(self.shared(url))
         self.assertEqual(self.shared("https://apa.az/2")["sourceUrl"], "https://apa.az/2")

@@ -2259,22 +2259,25 @@ function homeView() {
 const rowOk = r => r && !removedSource(r) && !policyViolation(r) ? r : null; // paylaşılan sətir də mənbə qaydasından keçir (qırmızı xətt 2)
 async function shareRow(id) {
   const part = n => requestJSON(freshUrl(`data/paylas/${n}.json`), {}, 8000).then(x => x.d);
-  for (let k = id, hop = 0; hop < 3 && /^[0-9a-f]{16}$/.test(k); hop++) {
-    const n = parseInt(k.slice(0, 2), 16);
-    let d = await part(n).catch(() => null);
-    if (d?.parts !== 256 && n >> 3 !== n) d = await part(n >> 3);
-    const row = d?.articles?.find(a => a.id === k);
-    if (row?.of) { k = row.of; continue; }
-    return rowOk(row);
+  if (!/^[0-9a-f]{16}$/.test(id)) return null;
+  const n = parseInt(id.slice(0, 2), 16);
+  let d = await part(n).catch(() => null);
+  if (d?.parts !== 256 && n >> 3 !== n) d = await part(n >> 3);
+  let row = d?.articles?.find(a => a.id === id);
+  // Köhnə «of» qrupun ünvanıdır. Yalnız ilkin səhifənin öz sətrini götür.
+  if (row?.of) {
+    const res = await fetch("/xeber/" + id + "/", {signal: AbortSignal.timeout(8000)});
+    const a = res.ok && JSON.parse((await res.text()).match(/id="row">([^<]+)/)?.[1] || "null");
+    row = a?.id === id && a.sourceUrl === row.sourceUrl ? a : null;
   }
-  return null;
+  return rowOk(row);
 }
 // Köhnə keçid: arxiv budağı.
 // Saatsız köhnə keçid: idx/<id[0:2]>.json
 async function arxRow(id) {
   const R = "https://raw.githubusercontent.com/8ulduz/8ulduz/arxiv/";
   let h = (location.hash.match(/[?&]h=(\d{8})\b/) || [])[1], k = id;
-  if (!h) { const { d } = await requestJSON(`${R}idx/${id.slice(0, 2)}.json`, {}, 8000), v = String(d?.[id] || ""); h = v.slice(0, 8); k = v.slice(8) || id; }
+  if (!h) { const { d } = await requestJSON(`${R}idx/${id.slice(0, 2)}.json`, {}, 8000), v = String(d?.[id] || ""); h = v.slice(0, 8); if (v.slice(8) && v.slice(8) !== id) return null; }
   if (!/^\d{8}$/.test(h)) return null;
   const { d } = await requestJSON(`${R}saat/${h}.json`, {}, 8000);
   return rowOk(d?.articles?.find(a => a.id === k));
@@ -2301,11 +2304,7 @@ async function loadShared(id) {
 async function scanArchives(id) {
   S.archiveScanning = true;
   try {
-    if (globalThis.crypto?.subtle) for (const a of (S.data?.articles || []).filter(a => a.alts?.length)) for (const alt of a.alts) {
-      const hash = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(alt.sourceUrl));
-      if ([...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16) === id) { S.sharedStory = { id, row: a }; return; }
-    }
-    const row = await shareRow(id).catch(() => null);
+    const row = rowOk(S.rawNews?.find(a => a.id === id)) || await shareRow(id).catch(() => null);
     if (row) { S.sharedStory = { id, row }; return; }
     const hint = (location.hash.split("?")[1] || "").match(/(?:^|&)b=([^&]+)/)?.[1];
     for (const slug of new Set([hint, ...CATS.map(c => c.slug)].filter(Boolean))) {
