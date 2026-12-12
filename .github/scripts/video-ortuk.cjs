@@ -186,7 +186,7 @@ function izYaz(file, sebeb, { env = process.env, now = Date.now(), iz = null } =
 // Klip əvvəl rədd edilibsə { sebeb, mesafe }, yoxsa null.
 function izTap(file, { env = process.env, now = Date.now(), iz = null } = {}) {
   if (env.VIDEO_IZ === "0") return null;
-  const list = izOxu(env, now);
+  const list = izOxu(env, now).filter(x => env.SAHIB_SI_IZ !== "0" || !String(x.s).startsWith("video süni intellektlə hazırlanıb"));
   if (!list.length) return null;
   const z = iz || klipIzi(file);
   if (!z) return null;

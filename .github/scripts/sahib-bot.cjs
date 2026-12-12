@@ -149,9 +149,14 @@ function budaqNovbe(git, budaq = BUDAQ) {
 // Sahibin repodakı siyahısı (.github/video-sahib.json) və sosial-video-nun növbə qeydləri (state.sq; keşdən, yalnız oxunur).
 const repoSiyahi = ctx => (readJson(path.join(ctx.root, ".github", FAYL_AD))?.items || []).filter(x => x && x.id);
 const sqOf = ctx => readJson(ctx.env.SAHIB_SV_STATE || path.join(ctx.root, ".sosial-video", "state.json"))?.sq || {};
+// Yalnız əvvəlki SI hökmü ilə bağlanmış elementə sahib yeni təcili əmr verə bilər.
+function siTekrar(e, vaxt) {
+  return Boolean(e && !e.s && !e.nets && !e.p && e.qati && e.t > 0 && vaxt > e.t * 1000 &&
+    String(e.sebeb).startsWith("video süni intellektlə hazırlanıb"));
+}
 function gozleyir(it, sq) {
   const e = sq?.[String(it.id)] || {};
-  return !e.s && !(Number(e.n) >= SAHIB_CEHD && !e.bizim) && !(Number(it.dur) > MAX_S) && !it.dayan;   // bizim: video-dunya.cjs SAHIB_BIZIM
+  return !e.s && !(Number(e.n) >= SAHIB_CEHD && !e.bizim && !siTekrar(e, it.oncelik)) && !(Number(it.dur) > MAX_S) && !it.dayan;   // bizim: video-dunya.cjs SAHIB_BIZIM
 }
 // Bütün növbə (repo + bot) gözləyənləri, sosial-video-nun sırası ilə (video-dunya.cjs sahibOxu: əvvəl repo, sonra bot).
 function gozleyenler(ctx, data) {
@@ -178,7 +183,7 @@ async function elaveEt(ctx, item, chat, snapshot) {
   if (ctx.tecili) {
     const sq = sqOf(ctx);
     if (sq[item.id]?.s) return { paylasilib: true };
-    if (!gozleyir(kohne || item, sq)) return { xeta: "Bu video rədd olunub, dayandırılıb və ya çox uzundur. Təcili əmri onu yenidən açmır." };
+    if (!gozleyir({ ...(kohne || item), oncelik: ctx.now() }, sq)) return { xeta: "Bu video rədd olunub, dayandırılıb və ya çox uzundur. Təcili əmri onu yenidən açmır." };
   }
   if (kohne && !ctx.tecili) {
     // Artıq növbədədir — amma rədd olunub bağlanıbsa (SAHIB_CEHD cəhd; 2026-12-08: @bpthaber linki köhnə azyaşlı qapısı ilə düşmüşdü, sahib
@@ -980,6 +985,6 @@ async function main(cmd, env = process.env) {
   } else { console.log("istifadə: sahib-bot.cjs novbe|tekrar|issue"); process.exitCode = 2; }
 }
 
-module.exports = { oncelik, novbeTekrar, tekrarTemiz, BUDAQ, FAYL_AD, MAX_S, SAHELER, TESDIQ_DEQ, ayir, isle, kontekst, tesdiq, novbeYaz, issueYarat, sahibChat, sahibdir, linkler, mp4, elementTemiz, novbeTemiz, bosNovbe, budaqNovbe, gitRunner,
+module.exports = { siTekrar, oncelik, novbeTekrar, tekrarTemiz, BUDAQ, FAYL_AD, MAX_S, SAHELER, TESDIQ_DEQ, ayir, isle, kontekst, tesdiq, novbeYaz, issueYarat, sahibChat, sahibdir, linkler, mp4, elementTemiz, novbeTemiz, bosNovbe, budaqNovbe, gitRunner,
   baxisAraligi, tap, axtar, metnYaxin, metnKat, xLent, xApiLent, xAdayi, sebebDost, sebebNovu, bildir, paylasildi, getmedi, linkOf, qaydaYox, xElement, kanalElement, gozleyenler, EKRAN_PROMPT };
 if (require.main === module) main(process.argv[2]).catch(e => { console.error(`sahib-bot: ${e?.message || e}`); process.exitCode = 1; });

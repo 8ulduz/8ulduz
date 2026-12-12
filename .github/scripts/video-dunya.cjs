@@ -1145,6 +1145,7 @@ function sahibGiris(state, id, items = null) {
   const it = (items || sahibOxu()).find(s => String(s.id) === String(id)), tk = Math.floor(Date.parse(it?.tekrar || "") / 1000);
   // «tekrar» qeydi (bot və ya koordinator yaması) paylaşılmış elementi (s: 1) açmır: iki dəfə getməsin (Ronieutd 2128497642644885828,
   // volkan 2130210785561600008 — 2026-12-09).
+  if (it?.oncelik && require("./sahib-bot.cjs").siTekrar(e, it.oncelik)) return { tk: Math.floor(it.oncelik / 1000) };
   if (Number(e.s) && (e.nets || it?.tekrarBot)) return e;   // botun təkrarı paylaşılmışı (s: 1) açmır (əvvəlki qayda)   // yalnız FB/IG paylaşımı qeydə alınmış (nets) element qorunur; seçimdə yazılmış köhnə s: 1 açılır
   return tk > 0 && !(Number(e.tk) >= tk) && (Object.keys(e).length ? Number(e.t) < tk : true) ? { tk } : e;
 }

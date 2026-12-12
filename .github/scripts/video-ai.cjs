@@ -1,4 +1,4 @@
-// Süni intellektlə hazırlanmış (sintetik) görüntü qapısı — paylaşımdan əvvəl, bütün yollarda (sahib, təcili, adi).
+// Süni intellektlə hazırlanmış (sintetik) görüntü qapısı — paylaşımdan əvvəl, avtomatik seçimdə (təcili, adi).
 //
 // Hadisə (sahib, 2026-12-09: «endoneziya videosu Aİ çıxdı bunu dəqiq yolasın sistem»; iş 48251385501, @gazetory 2130210785561600008):
 // «Endonezya'da bir yanardağın patlama anı.» — 15 s şaquli klip, 3 mln baxış, mənbədə nə «AI» yazısı, nə icma qeydi, nə filiqran, nə metadata
@@ -18,10 +18,8 @@
 //      Sintetik artefaktlar: fizika, əriyən/dəyişən obyekt və adamlar, yazı pozuntusu, qeyri-təbii kamera, dövr (loop), mənbəsiz «çox mükəmməl»
 //      kinematoqrafik fəlakət, işıq uyğunsuzluğu, mətndə deyilən yer ilə görünən yerin uyğunsuzluğu, filiqran. Cavab: verdikt (real / likely_ai / ai),
 //      etibar (0–1), səbəblər.
-//   c) Siyasət: ai/likely_ai YÜKSƏK etibarla — paylaşılmır, sahibin elementi də (sahibin açıq tələbi; qırmızı xətlər kimi dəqiqlik/təhlükəsizlik səbəbi).
-//      Sahibin Telegram botu səbəbi sadə azərbaycanca yazır («Video süni intellektlə hazırlanıb (səbəb: …). İstisna istəsəniz, bildirin.»), element
-//      bağlanır. ORTA etibar: sahibin olmayan elementdə saxlanılır (paylaşılmır), sahibin elementi gedir (keyfiyyət səbəbi ilə rədd yoxdur).
-//      Model işləmir (kvota): sahibin elementi gözləyir (rədd deyil); təcili RSS xəbəri (agentlik videosu) gedir; başqası 45 dəq sonra yenidən.
+//   c) sosial-video.cjs sahibin növbəsində bu modulu çağırmır. Avtomatik seçimdə yüksək etibar rədd,
+//      orta etibar gözləmədir. Ayrı kalibrovka üçün diaqnostik yoxlama saxlanılır.
 //   d) Rədd olunan klipin izi saxlanır (video-ortuk.cjs izYaz) — başqa hesabdan gələn eyni klip Gemini-siz rədd edilir.
 // VIDEO_AI=0 söndürür (sahibin qərarı ilə). VIDEO_AI_MODEL — yalnız bu sorğu üçün model.
 "use strict";
