@@ -2,94 +2,14 @@
  "v": 1,
  "items": [
   {
-   "id": "aebe7173cc2b990b",
-   "run": "48961963397",
-   "t": 1797071833,
-   "title": "Baləli Əməkdar artist olmaq istəyir",
-   "ad": [
-    "əməkd",
-    "baləl",
-    "çərçi"
-   ],
-   "b": [
-    "əməkd"
-   ],
-   "i": [],
-   "z": [
-    [
-     "baləl",
-     "əməkd"
-    ]
-   ],
-   "y": []
-  },
-  {
-   "id": "c020eff6fa6f6e7c",
-   "run": "48963648624",
-   "t": 1797072673,
-   "title": "Çində küçədə dilənən robotun görüntüləri yayılıb",
+   "id": "c2ce2013a88f673e",
+   "run": "48979246211",
+   "t": 1797083115,
+   "title": "Planarya adlı canlı yarıya bölündükdə belə ölməyərək iki fərdə çevrilə bilir",
    "ad": [],
    "b": [],
    "i": [],
    "z": [],
-   "y": []
-  },
-  {
-   "id": "32009b0979c47aa3",
-   "run": "48965116300",
-   "t": 1797073247,
-   "title": "Ucarda yük avtomobili aşdı: Xəsarət alanlar var",
-   "ad": [
-    "ucard",
-    "ucar"
-   ],
-   "b": [
-    "ucard"
-   ],
-   "i": [],
-   "z": [],
-   "y": [
-    "ucard",
-    "ucar"
-   ]
-  },
-  {
-   "id": "ff49c87172396337",
-   "run": "48965250754",
-   "t": 1797073438,
-   "title": "Bakı-Qazax yolunda yük maşını aşdı",
-   "ad": [
-    "ucar",
-    "küçək",
-    "hacıy",
-    "məmmə"
-   ],
-   "b": [],
-   "i": [],
-   "z": [],
-   "y": [
-    "ucar"
-   ]
-  },
-  {
-   "id": "9237623fcf7ff3bf",
-   "run": "48966088007",
-   "t": 1797073464,
-   "title": "Serbiyada hərbi zavodda partlayışla bağlı təxribat ehtimalı istisna edilmir",
-   "ad": [
-    "brati",
-    "qasiç"
-   ],
-   "b": [],
-   "i": [
-    "ölüm"
-   ],
-   "z": [
-    [
-     "brati",
-     "qasiç"
-    ]
-   ],
    "y": []
   }
  ]
