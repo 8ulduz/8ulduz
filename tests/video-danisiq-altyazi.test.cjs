@@ -110,13 +110,38 @@ test("Başqa örtük olmadan da montaj danışıq üçün tam kadrı seçir", ()
   const m = VX.tamEnXerite(VX.ortukKlip(clip, ortuk, prep));
   assert.equal(m.sx,1080);
   assert.equal(m.sy,1916);
-  prep.tamNitq = VX.tamNitqPlan(clip,ortuk);
+  const base = VX.blok(prep);
+  prep.tamNitq = VX.tamNitqPlan(clip,ortuk,prep);
   const ass = VX.ass(prep,VX.timeline(prep,null));
-  assert.doesNotMatch(ass, /^Dialogue: [02],0:00:00\.00,|^Dialogue: .*?,Head,/m);
-  assert.match(args[args.indexOf("-filter_complex")+1], /overlay=\d+:180:format=rgb/);
-  assert.equal(VX.tamNitqPlan(clip,{danisiq:[{...nitq,y0:0,y1:0.5}]}).y,null);
+  assert.match(ass, /^Dialogue: .*?,Head,/m);
+  assert.match(ass, /^Dialogue: 2,.*?,Shape,/m);
+  assert.equal(VX.blok(prep).logoY, base.logoY - prep.tamNitq.shift);
+  assert.ok(prep.tamNitq.bottom < nitq.y0*m.sy-m.oy);
+  assert.ok(args[args.indexOf("-filter_complex")+1].includes(":"+VX.blok(prep).logoY+":format=rgb"));
+  assert.equal(VX.tamNitqPlan(clip,{danisiq:[{...nitq,y0:0,y1:1}]},prep).y,null);
   assert.equal(VX.tamNitqPlan({w:1080,h:1920},{}),null);
   assert.ok(args[args.indexOf("-filter_complex") + 1].includes("overlay=" + (-m.ox) + ":" + (-m.oy)));
+});
+test("Şaquli kadrda nitq üstədirsə blok qalır, toqquşursa loqo, başlıq, fon və xətt birlikdə çəkilir", () => {
+  const p = VX.prepare(require("./fixtures/video-xeber.json"), {cats:[],footage:true});
+  p.label="ÇOX BAXILAN";
+  const clip={w:1080,h:1920,file:"v.mp4"}, base=VX.blok(p), tl=VX.timeline(p,null);
+  for(const [y0,y1] of [[.49,.54],[.62,.7],[.72,.85]]) {
+    const ortuk={file:clip.file,danisiq:[{...nitq,y0,y1}],sil:[]};
+    p.tamNitq=VX.tamNitqPlan(clip,ortuk,p);
+    const b=VX.blok(p), ass=VX.ass(p,tl);
+    assert.match(ass,/son xəbərlər üçün sayta baxın!/);
+    assert.match(ass,/^Dialogue: .*?,Head,/m);
+    assert.ok(ass.includes(VX.kuncXett(VX.LF.lineX,b.lineTop,b.lineY,VX.LF.right)));
+    assert.equal(b.logoY,p.tamNitq.y);
+    assert.equal(base.headTop-b.headTop,base.logoY-b.logoY);
+    if(y1===.54) {
+      assert.equal(b.logoY,base.logoY);
+      assert.ok(b.fadeTop>y1*1920);
+    } else {
+      assert.ok(b.lineY<base.lineY && p.tamNitq.bottom<y0*1920);
+    }
+  }
 });
 test("9:16 danışıq videosunda şəklin ölçüsü 1080×1920-dir, kəsim və bulanıq kənar yoxdur", () => {
   const c = VX.ortukKlip({ w:720, h:1280, d:1 }, { danisiq:[nitq], sil:[] }, p);
