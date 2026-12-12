@@ -49,7 +49,7 @@ function qovluq(x = X) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tekrar-"));
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(x));
   fs.writeFileSync(path.join(dir, "video.mp4"), Buffer.alloc(1000, 7));
-  fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ cover_s: 1.5, duration: 40 }));
+  fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ id: x.id, title: x.title, cover_s: 1.5, duration: 40 }));
   return dir;
 }
 const sus = () => {};

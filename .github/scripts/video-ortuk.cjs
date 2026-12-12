@@ -860,7 +860,7 @@ function qaraDonmus(file, meta, { run = (c, a) => spawnSync(c, a, { encoding: "u
   const d = Number(meta?.duration) || 0, T = Math.round(Math.min(d, Number(meta?.klipSon) > 0 ? Number(meta.klipSon) : Number(meta?.outroAt) > 0 ? Number(meta.outroAt) : d - 3.5) * 100) / 100;
   if (!(T > 2)) return {};
   const r = run("ffmpeg", ["-hide_banner", "-nostats", "-t", T.toFixed(2), "-i", file, "-an", "-vf", "crop=1080:1000:0:0,blackdetect=d=0.5:pic_th=0.92:pix_th=0.08,freezedetect=n=0.002:d=1.5", "-f", "null", "-"]);
-  if (!r || r.error || r.signal || r.status === null || r.status > 0) return { gecmir: "ffmpeg kadr yoxlamasını bitirmədi" };
+  if (!r || r.error || r.signal || r.status === null || r.status > 0) return { alet: true, gecmir: "ffmpeg kadr yoxlamasını bitirmədi" };
   return qaraHokm(String(r.stderr || ""), T);
 }
 // Mənbə klipinin qara/donmuş kadr ön yoxlaması (sahib, 2026-12-07: «qara kadrı əvvəlcədən yoxla»): seçimdə (sosial-video.cjs ortukluSec),
@@ -884,7 +884,7 @@ function qaraHokm(log, T) {
     if (b > a) { intervals.push([a, b]); totals[kind] += b - a; }
     delete start[kind];
   }
-  for (const [, kind, event, value] of log.matchAll(/(black|freeze)_(start|end):s*(-?d+(?:.d+)?(?:e[+-]?d+)?)/gi)) {
+  for (const [, kind, event, value] of log.matchAll(/(black|freeze)_(start|end):\s*(-?\d+(?:\.\d+)?(?:e[+-]?\d+)?)/gi)) {
     if (event === "start") start[kind] = Math.max(0, Number(value));
     else close(kind, Number(value));
   }
@@ -979,6 +979,7 @@ async function main() {
   // yuxarı tərəfi (bizim blokdan yuxarı) ffmpeg blackdetect + freezedetect ilə; qara və donmuş kadrın payı QARA_PAY-dan çoxdursa video getmir.
   const qd = qaraDonmus(a1, meta);
   if (qd.gecmir) {
+    if (qd.alet) fs.writeFileSync(path.join(path.dirname(path.resolve(a2)), "dinleme-alet-xetasi"), qd.gecmir + "\n");
     console.log(`::error::video: kadr qapısı — ${qd.gecmir}; video heç bir şəbəkəyə getmir`);
     bitir(false, `kadr qapısı: ${qd.gecmir}`); process.exitCode = 1; return;
   }

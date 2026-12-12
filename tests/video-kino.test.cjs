@@ -427,7 +427,8 @@ test("kino: the workflow ships the module and its list, and keeps live posting b
   const yml = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "sosial-video.yml"), "utf8");
   assert.equal((yml.match(/^\s*(?:- )?\.github\/scripts\/video-kino\.cjs$/gm) || []).length, 2, "sparse-checkout: iki siyahı");
   assert.equal((yml.match(/^\s*(?:- )?\.github\/video-kino\.json$/gm) || []).length, 2);
-  assert.equal((yml.match(/\(steps\.sec\.outputs\.tur != 'kino' \|\| vars\.KINO_VIDEO == '1'\)/g) || []).length, 2, "paylaş addımı və TikTok/YouTube çıxışı");
+  assert.match(yml, /if: .*\(steps\.sec\.outputs\.tur != 'kino' \|\| vars\.KINO_VIDEO == '1'\)/);
+  assert.match(yml, /paylas: \$\{\{ steps\.paylas\.outputs\.icaze == '1' && steps\.paket\.outcome == 'success' && '1' \|\| '0' \}\}/);
   assert.match(yml, /options: \[[^\]]*\bkino\]/);
 });
 

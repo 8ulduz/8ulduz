@@ -353,7 +353,8 @@ test("ortuk: the final gate stopped by the tool (Gemini can't check) leaves the 
   const { spawnSync } = require("child_process");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ortuk-alet-"));
   fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ title: "x", duration: 20, menbeVideo: { kredit: "Baku.es" } }));
-  const env = { ...process.env, GEMINI_API_KEY: "", GITHUB_OUTPUT: "" };
+  // Bu sınaq Gemini xətasını ayrıca yoxlayır, MP4 yaratmır.
+  const env = { ...process.env, VIDEO_QARA: "0", GEMINI_API_KEY: "", GITHUB_OUTPUT: "" };
   const r = spawnSync(process.execPath, [path.resolve(".github/scripts/video-ortuk.cjs"), "yoxla", path.join(dir, "video.mp4"), path.join(dir, "video.json")], { env, encoding: "utf8" });
   assert.equal(r.status, 1, r.stdout + r.stderr);
   assert.match(r.stdout, /yoxlanmadı; video heç bir şəbəkəyə getmir/);

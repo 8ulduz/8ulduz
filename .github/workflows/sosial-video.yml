@@ -92,6 +92,7 @@ on:
       - .github/scripts/paylasim-nezaret.cjs
       - .github/scripts/saglamliq.cjs
       - .github/scripts/youtube.cjs
+      - .github/scripts/video-paket.cjs
       - .github/scripts/video-tekrar.cjs
       - .github/scripts/video-dogrula.cjs
       - .github/scripts/video-eman.cjs
@@ -186,6 +187,7 @@ jobs:
             .github/scripts/paylasim-nezaret.cjs
             .github/scripts/saglamliq.cjs
             .github/scripts/youtube.cjs
+            .github/scripts/video-paket.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-dogrula.cjs
             .github/scripts/video-eman.cjs

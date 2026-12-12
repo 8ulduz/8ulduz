@@ -92,6 +92,7 @@ jobs:
             .github/scripts/video-xeber.cjs
             .github/scripts/video-yazi.cjs
             .github/scripts/youtube.cjs
+            .github/scripts/video-paket.cjs
           sparse-checkout-cone-mode: false
       # Gemini dəftəri (2026-12-03 auditi, boşluq 7): bu iş əvvəl dəftərsiz idi — sərfi ortaq kvotada görünmürdü, pay qapısı yox idi.
       # İndi canlı dəftər (video keşindən, yalnız oxu) işin dəftərinə başlanğıc nüsxə və baza kimi qoyulur; iş qeyri-vacibdir
