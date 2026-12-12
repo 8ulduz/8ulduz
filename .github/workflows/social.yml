@@ -110,6 +110,7 @@ jobs:
           LINKEDIN_AUTHOR: ${{ vars.LINKEDIN_AUTHOR }}
           SOCIAL_MIN_SOURCES: ${{ vars.SOCIAL_MIN_SOURCES }}
           # Instagram şəkilli postları arası, dəqiqə (boş — 120; docs/sosial-video.md «Rəqib təhlili»). Facebook-un arası ayrıdır (18).
+          GUNLUK_PLAN: "1"
           IG_MIN_GAP_MIN: ${{ vars.IG_MIN_GAP_MIN }}
           # 8ulduz.az/ig/ siyahısı 2026-12-01-dən yenilənmir (profil keçidi sayta aparır); 1 — yenidən yenilənir (social.cjs).
           IG_SIYAHI: ${{ vars.IG_SIYAHI }}

@@ -48,6 +48,7 @@ permissions:
   contents: read
 
 env:
+  GUNLUK_PLAN: "1"
   VIDEO_XEBER_CANLI: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
 
 jobs:
@@ -101,6 +102,7 @@ jobs:
             .github/video-silinib.json
             .github/video-tehlukesizlik.json
             .github/scripts/az-movzu.cjs
+            .github/scripts/gunluk-plan.cjs
             .github/scripts/video-sonra.cjs
             .github/scripts/video-dil.cjs
             .github/video-dil/
