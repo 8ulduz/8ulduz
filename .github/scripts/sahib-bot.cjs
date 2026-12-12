@@ -51,7 +51,8 @@ const emr = text => (/^\/([A-Za-z]+)(?:@\w+)?(?:\s|$)/.exec(String(text || "").t
 
 // Yeniləmə kimə gedir: "men" (hər kəs), "sahib" (yalnız SAHIB_TELEGRAM-ın şəxsi söhbəti) və ya null (izle.cjs handle — oxucu axını).
 // Sahibin «/start», «/izlediklerim», «/dayandir» kimi əmrləri və düymələri (callback) oxucu axınında qalır.
-const teciliEmr = s => /^\/?t[əe]c[iı]l[iı](?:@\w+)?(?=[\s:!,.–—-]|$)/u.test(String(s || "").trim().toLocaleLowerCase("az"));
+const TECILI_RX = /^\/?t[əe]c[iı]l[iı](?:@\w+)?(?=[\s:!,.–—-]|$)/u;
+const teciliEmr = s => TECILI_RX.test(String(s || "").trim().toLocaleLowerCase("az"));
 const oncelik = (it, now) => it.oncelik <= now && now - it.oncelik < 3600000 ? it.oncelik : 0;
 function ayir(u, env = process.env) {
   const msg = u?.message;
@@ -87,7 +88,16 @@ function linkler(text) {
 function mesajLinkleri(msg) {
   const urls = [...(msg.entities || []), ...(msg.caption_entities || [])]
     .filter(e => e.type === "text_link" && typeof e.url === "string").map(e => e.url);
-  return linkler([msg.text, msg.caption, ...urls].join("\n")).slice(0, LINK_MAX);
+  // Telegram-da izah birbaşa linkə bitişə bilər. Bir neçə videoya eyni izahı aid etmə.
+  const body = [msg.text, msg.caption].join("\n").replace(/(?=https?:\/\/)/gi, " ");
+  const links = linkler([body, ...urls].join("\n")).slice(0, LINK_MAX);
+  if (links.length === 1 && links[0].tur === "x") {
+    let note = clean(body.replace(/https?:\/\/\S+|(?:^|\s)(?:www\.|mobile\.|m\.)?(?:x|twitter|fxtwitter|vxtwitter|fixupx|8ulduz)\.(?:com|az)\/\S+/gi, " "));
+    const cmd = TECILI_RX.exec(note.toLocaleLowerCase("az"));
+    if (cmd) note = note.slice(cmd[0].length).replace(/^[\s:!,.–—-]+/u, "");
+    if (/[\p{L}\p{N}]/u.test(note)) links[0].sahibMetni = note.slice(0, 600);
+  }
+  return links;
 }
 
 // X yazıçısının mp4 seçimi (x_yazici.py best_mp4, video-x-isti.cjs mp4): bitrate ≤ 1 Mbit/s olanların ən yaxşısı.
@@ -753,7 +763,7 @@ const istiM = (ctx, a) => (readJson(path.join(ctx.root, ".github", "x-isti-hesab
 const M_IZINLI = new Set(["maraqli", "kino", "idman", "xeber", "texnika", "elm", "yemek"]);   // .github/video-dil/az.json x.movzular
 
 // X paylaşımı → növbə elementi və ya { yox }. r: Videolentdəki sətir (varsa: izahı «c» və mövzusu oradan).
-async function xElement(ctx, { a, id, r = null, arxiv = false }) {
+async function xElement(ctx, { a, id, r = null, arxiv = false, sahibMetni = "" }) {
   // Profil lentində artıq yoxlanmış media varsa, eyni postu ikinci dəfə oxumağa ehtiyac yoxdur.
   let tw = arxiv ? null : r?.tw && String(r.tw.id) === String(id) && mp4(r.tw.media?.videos?.[0]) ? r.tw : await fxStatus(ctx, a || r?.a, id);
   if (tw && !tw.media?.videos?.length && tw.quote?.media?.videos?.length) {
@@ -772,11 +782,12 @@ async function xElement(ctx, { a, id, r = null, arxiv = false }) {
   if (dur > MAX_S) return { yox: `klip ${Math.round(dur)} s-dir — 3 dəqiqə qaydası (bütöv, ${MAX_S} s-dək; yarımçıq kəsilmir) — növbəyə düşmür` };
   const hesab = clean(tw?.author?.screen_name) || a || r?.a || "";
   if (!/^[A-Za-z0-9_]{1,20}$/.test(hesab)) return { yox: "X hesabı oxunmadı" };
-  const c = clean(r?.c), src = clean(tw?.text || r?.src).replace(/https?:\/\/\S+/g, " ").replace(/\s+/g, " ").trim(), link = `https://x.com/${hesab}/status/${id}`;
+  const metn = t => clean(t).replace(/https?:\/\/\S+/gi, " ").replace(/\s+/g, " ").trim();
+  const c = clean(r?.c), src = metn(tw?.text) || metn(r?.src) || metn(sahibMetni), link = `https://x.com/${hesab}/status/${id}`;
   const n = clean(r?.n) || clean(tw?.author?.name) || hesab;
   // Qısa mətn rədd səbəbi deyil (sahib, 2026-12-10 — @tnglngx480156, çincə 13 simvol: «Tapılmadı … mətni çox qısadır»): sahibin videosunda
-  // izahı sosial-video kadrdan və danışığın yazısından yazır (video-dunya.cjs gorunti: sahib). Mətn heç yoxdursa — mənbə sətri yerinə hesabın adı.
-  if (!c && !src) return { yox: "paylaşımda heç bir mətn yoxdur — videonun nə olduğunu bir cümlə ilə yazıb linklə birlikdə göndərin" };
+  // izahı sosial-video kadrdan və danışığın yazısından yazır (video-dunya.cjs gorunti: sahib). X mətni boşdursa Telegram izahı kadr təhlilinə ipucu verir.
+  if (!c && !src) return { yox: "X paylaşımında mətn yoxdur. Linklə eyni mesajda videonun mövzusunu yazın. Bir söz də kifayətdir." };
   const yox = qaydaYox(ctx, { id, title: c || src, n, link, a: hesab });
   if (yox) return { yox };
   const m = [r?.m, istiM(ctx, hesab)].find(x => M_IZINLI.has(String(x || ""))) || "maraqli";

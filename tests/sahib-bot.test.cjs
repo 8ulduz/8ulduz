@@ -748,12 +748,35 @@ test("sahib-bot: an owner's X link with a very short caption is queued (the vide
   assert.match(out[0].text, /^✅ Növbəyə düşdü \(1-ci\): @SomeUser — 感觉能躲掉第一个已经很牛了/);
   assert.deepEqual([nv.data.items[0].fx, nv.data.items[0].src], [1, "感觉能躲掉第一个已经很牛了"]);
   out = await SB.isle(msg(SAHIB, "https://x.com/SomeUser/status/2130121434395766904"), ctx);
-  assert.match(out[0].text, /^❌ Tapılmadı \/ növbəyə düşmədi: paylaşımda heç bir mətn yoxdur/);
+  assert.match(out[0].text, /^❌ Tapılmadı \/ növbəyə düşmədi: X paylaşımında mətn yoxdur/);
   const VD = require("../.github/scripts/video-dunya.cjs");
   const it = { id: "2130121434395766903", a: "SomeUser", n: "S", u: MP4, t: new Date(NOW - 3600e3).toISOString(), v: 10, m: "maraqli", fx: 1, src: "感觉能躲掉第一个已经很牛了" };
   const o = VD.xOptions({});
   assert.equal(VD.xNamizedler([it], { now: NOW, policy: () => false, o, yalniz: it.id }).length, 1, "sahibin videosu qısa mətnlə də namizəddir");
   assert.equal(VD.xNamizedler([it], { now: NOW, policy: () => false, o }).length, 0, "adi X videosunda qısa mətn həddi qalır");
+});
+
+test("X mətni boşdursa sahibin bitişik qeydi, şəkil yazısı və gizli link nəzərə alınır", async () => {
+  const id="2130767347090907152", url="https://x.com/RaufAtillaPolat/status/"+id+"/video/1?a=T31xc-BAdmMua3egL3k&s=19";
+  const setup=()=>{
+    const nv=saxtaNovbe(), ctx=ctxOf({novbe:nv,fetch:saxta([[/api\.fxtwitter\.com/,()=>res(tweet({text:"https://t.co/abc",author:{screen_name:"RaufAtillaPolat"}}))],[/reels\.json/,()=>res({items:[]})]]).f});
+    return {nv,ctx};
+  };
+  for(const u of [msg(SAHIB,"Təkəbbür..."+url),msg(SAHIB,url+" Təkəbbür..."),msg(SAHIB,"Təkəbbür...",{entities:[{type:"text_link",url}]}),msg(SAHIB,undefined,{photo:[{}],caption:"Təcili: Təkəbbür... "+url})]){
+    const {nv,ctx}=setup();
+    const out=await SB.isle(u,ctx);
+    assert.match(out[0].text,/Növbəyə düşdü|⚡/);
+    const it=nv.data.items[0];
+    assert.deepEqual([it.id,it.fx,it.src],[id,1,"Təkəbbür..."]);
+    assert.equal(!!it.oncelik,!!u.message.photo);
+    await SB.isle(u,ctx);
+    assert.equal(nv.data.items.length,1);
+  }
+  for(const text of ["Təcili: "+url,"Təkəbbür... "+url+" https://x.com/Other/status/2130767347090907153"]){
+    const {nv,ctx}=setup();
+    await SB.isle(msg(SAHIB,text),ctx);
+    assert.equal(nv.data.items.length,0);
+  }
 });
 
 // Sahibin istisnası (sahib, 2026-12-11: Heydər Əliyev videoları — «Müxalifət deyil»; seçim: «Yalnız mənim göndərdiyim»): sahibin özünün
