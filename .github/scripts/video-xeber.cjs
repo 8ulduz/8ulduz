@@ -747,12 +747,12 @@ const PLATFORMA = {
 // Mənbə sətri (sahib, 2026-11-29: «heç harda saxlama»): standartda yoxdur; VIDEO_MENBE=1 kadrda və paylaşım mətnində qaytarır.
 const menbeAcik = (env = process.env) => env.VIDEO_MENBE === "1";
 function blok(p) {
-  const lineY = LF.lineY - (p.menbe ? LF.srcGap + 46 + (p.film ? (p.film.lines.length - 1) * FILM_LH : 0) : 0);   // kino: istinadın ikinci sətri də   // mənbə sətri qayıdanda xətt qalxır: sətir təhlükəsiz zonada (≤ PLATFORMA.zona.alt) qalsın
+  const lineY = LF.lineY - (p.tamNitq?.shift || 0) - (p.menbe ? LF.srcGap + 46 + (p.film ? (p.film.lines.length - 1) * FILM_LH : 0) : 0);   // kino: istinadın ikinci sətri də   // mənbə sətri qayıdanda xətt qalxır: sətir təhlükəsiz zonada (≤ PLATFORMA.zona.alt) qalsın
   // Altyazı yoxdur (sahib, 2026-12-06): başlığın altı xəttin LF.headGap üstündədir.
   const headBottom = lineY - LF.headGap;
   const headTop = headBottom - ((p.head.lines.length - 1) * headStep(p) + Math.round(p.head.size * LH));
   const logoY = headTop - LF.logoGap - LF.logoH;
-  return { lineY, headTop, headBottom, logoY, lineTop: logoY - 8, fadeTop: logoY - LF.fade };
+  return { lineY, headTop, headBottom, logoY, lineTop: logoY - 8, fadeTop: p.tamNitq?.top ?? (logoY - LF.fade) };
 }
 // Sonluğun loqosu: «8ulduz.az» şəkli (ffmpeg) ekranın ortasında.
 function outroLogo() {
@@ -807,9 +807,10 @@ function assFootage(p, tl, dlg) {
   // yuxarıda başlayır və başlığa qədər bir-bir qoşulur (loqoda ~67%, başlıq və altyazıda ~81%), mənbə sətrindən sonra bir-bir bitir
   // (LF.fadeEnd-də heç biri qalmır): ondan aşağı video açıqdır. Açıq görüntüdə də blok oxunur.
   const n = LF.fadeLayers, rise = (b.headTop - b.fadeTop) / (n - 1);
-  for (let i = 0; !p.tamNitq && i < n; i++) {
-    const y = Math.round(b.fadeTop + i * rise), end = LF.fadeEnd - i * LF.fadeOut;
-    dlg(0, 0, D, "Shape", `{\\an7\\pos(0,${y})\\p1\\bord0\\shad0\\blur24\\1c${assColor(COLOR.bg)}\\1a${LF.fadeAlpha}}${rect(W, end - y)}`);
+  const limit = p.tamNitq?.y != null ? `\\clip(0,${b.fadeTop},${W},${p.tamNitq.bottom})` : "";
+  for (let i = 0; p.tamNitq?.y !== null && i < n; i++) {
+    const y = Math.round(b.fadeTop + i * rise), end = Math.min(p.tamNitq?.bottom ?? H, LF.fadeEnd - (p.tamNitq?.shift || 0) - i * LF.fadeOut);
+    dlg(0, 0, D, "Shape", `{\\an7\\pos(0,${y})\\p1\\bord0\\shad0\\blur24${limit}\\1c${assColor(COLOR.bg)}\\1a${LF.fadeAlpha}}${rect(W, end - y)}`);
   }
   // Sonluq: bütün ekran tündləşir; ortada böyük loqo (şəkli ffmpeg-dədir, outroLogo), altında qısa narıncı xətt
   // (blokun künc xəttinin davamı); sonra vəd, ipucu, sayt.
@@ -817,14 +818,13 @@ function assFootage(p, tl, dlg) {
   const ol = outroLogo();
   dlg(3, out, D, "Brand", `{\\an1\\pos(${ol.x},${ol.y + ol.h})\\fs${ol.h}}${BRAND_ASS}`);
   dlg(3, out, D, "Shape", `{\\an7\\pos(${(W - 120) / 2},${ol.y + ol.h + 44})\\p1\\bord0\\shad0\\1c${lit}\\fad(300,0)}${rect(120, LF.thick)}`);
-  if (p.tamNitq) {
-    // Tam şaquli klipdə başlıq paylaşım mətnindədir. Loqo yalnız boş sahədə, sonluq klipdən sonra.
-    if (p.tamNitq.y !== null) dlg(3, 0, out, "Brand", "{\\an1\\pos(" + x + "," + (p.tamNitq.y + LF.logoH) + ")}" + BRAND_ASS);
+  if (p.tamNitq?.y === null) {
+    // Yalnız bütün boş sahələr dar olduqda nitqi qoruyuruq.
     if (!p.kino) subOutro(dlg, out, D, L.outroY, p.tur, assText(dil().video.etrafli) + " 8ulduz.az");
     return;
   }
   // Künc xətti: zəif iz başdan sona, üstündə dolan (gediş) — şaquli hissə və künc başdan doludur, üfüqi hissə video boyu sağa dolur.
-  const L2 = kuncXett(LF.lineX, b.lineTop, LF.lineY, LF.right), full = LF.lineX + LF.corner + LF.thick;
+  const L2 = kuncXett(LF.lineX, b.lineTop, LF.lineY - (p.tamNitq?.shift || 0), LF.right), full = LF.lineX + LF.corner + LF.thick;
   dlg(2, 0, out + 0.3, "Shape", `{\\an7\\pos(0,0)\\p1\\bord0\\shad0\\1c${lit}\\1a&HA0&${fade}}${L2}`);
   dlg(2, 0, out + 0.3, "Shape", `{\\an7\\pos(0,0)\\p1\\bord0\\shad0\\1c${lit}\\clip(0,0,${full},${H})\\t(0,${ms(out)},\\clip(0,0,${LF.right},${H}))${fade}}${L2}`);
   // Loqo şəkli («8ulduz.az») ffmpeg-də (logoAt) b.logoY-dədir; sonra bölmə nişanı (44 px loqo — nişan 28; qutusu loqodan LOGO_ARA aralı,
@@ -883,8 +883,8 @@ function assTund(p, tl, dlg) {
 }
 
 function ass(p, tl) {
-  // Videolentin sıralama adı kadrda görünmür. Rubrika metadatası dəyişmir.
-  if (clean(p.label).toLocaleUpperCase("az") === "ÇOX BAXILAN") p = { ...p, label: "" };
+  // Kadrda sıralama adının yerində sayt çağırışı görünür. Rubrika metadatası dəyişmir.
+  if (clean(p.label).toLocaleUpperCase("az") === "ÇOX BAXILAN") p = { ...p, label: "son xəbərlər üçün sayta baxın!" };
   const D = tl.duration, end = assTime(D), out = tl.outro[0];
   const sc = hex => `&H00${assColor(hex).slice(2, 8)}`;   // üslubda rəng: &HAABBGGRR
   const st = (name, size, color, bold, extra = {}) => {
@@ -1294,15 +1294,28 @@ function clipFilter(c, i) {
 
 // Yad örtük planı bir klip üçün (video-ortuk.cjs): kəsmə yeri, kadrdan çıxarma (cixar — bütün/kənar örtüklər; zum — yalnız blokun
 // zonasındakı zolaq), qalanına delogo + bulanıq yamaq, zolaq çıxmasa panel. ffmpegArgs və montajdan əvvəlki yoxlama eyni planı işlədir.
-function tamNitqPlan(c, ortuk) {
+function tamNitqPlan(c, ortuk, p) {
   if (!c || !(c.w > 0 && c.h > c.w)) return null;
   const VO = require("./video-ortuk.cjs");
   const boxes = [...(ortuk?.danisiq || []), ...(ortuk?.sil || []).filter(VO.danisiqdir)];
   if (!boxes.length) return null;
   const m = tamEnXerite({ ...c, danisiq: true, blokUst: H });
-  const y = [180, 260, 340].find(top => boxes.every(q =>
-    q.y0 * m.sy - m.oy > top + LF.logoH + 24 || q.y1 * m.sy - m.oy < top - 24));
-  return { y: y ?? null };
+  // Bütün klip üçün bir sabit yer. Əvvəl adi mövqe, sonra nitq zolaqlarının üstü.
+  const b = blok({ ...p, tamNitq: null });
+  const bands = boxes.map(q => [Math.floor(q.y0 * m.sy - m.oy), Math.ceil(q.y1 * m.sy - m.oy)]);
+  const gap = 48; // kölgə, giriş hərəkəti və yumşaq keçid
+  for (const end of [LF.lineY, ...bands.map(([y]) => y - gap).sort((a,b) => b-a)]) {
+    const shift = LF.lineY - end, start = b.lineTop - shift;
+    if (shift < 0 || start < (H - W * 5 / 4) / 2) continue;
+    if (!bands.every(([lo, hi]) => hi + gap <= start || lo - gap >= end)) continue;
+    let top = b.fadeTop - shift, bottom = LF.fadeEnd - shift;
+    for (const [lo, hi] of bands) {
+      if (hi < start) top = Math.max(top, hi + gap);
+      else bottom = Math.min(bottom, lo - gap);
+    }
+    return { y: b.logoY - shift, shift, top, bottom };
+  }
+  return { y: null };
 }
 function ortukKlip(c, ortuk, p) {
   const VO = require("./video-ortuk.cjs"), blokUst = p ? blok(p).fadeTop : H;
@@ -1401,7 +1414,7 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
     bg = "[0:v]format=rgb24";
   }
   const li = plan.length || 1, ai = li + 1, foot = Boolean(p?.footage && plan.length);
-  const tamNitq = p?.tamNitq || tamNitqPlan(clips.find(c => c.file === ortuk?.file), ortuk);
+  const tamNitq = p?.tamNitq || tamNitqPlan(clips.find(c => c.file === ortuk?.file), ortuk, p);
   // Görüntülü videoda loqo şəkli kadr axınıdır (-loop 1): blokdakı loqo sonluqda sönür, sonluğun loqosu yavaşca görünür (fade).
   if (foot) args.push("-loop", "1", "-framerate", String(FPS), "-t", D);
   args.push("-i", logo);
@@ -1708,7 +1721,7 @@ async function render(a, out, opt = {}) {
     if (Object.keys(d).length) a = { ...a, ...d };
   }
   const p = prepare(a, { cats, footage: clips.length > 0 || sekiller.length > 0 });
-  p.tamNitq = tamNitqPlan(mv, a.ortuk);
+  p.tamNitq = tamNitqPlan(mv, a.ortuk, p);
   p.cagiris = !p.tamNitq && cagirisQolu(opt.now ?? Date.now());
   // klip_boyu (X videosu): video ən azı klipin uzunluğu qədər (həddə qədər) davam edir — baxılan şey görüntünün özüdür.
   if (mv && Number(a.klip_boyu) > 0) p.min_s = Math.min(mv.dur, Number(a.klip_boyu));
