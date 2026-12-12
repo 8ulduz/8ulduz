@@ -149,14 +149,15 @@ function budaqNovbe(git, budaq = BUDAQ) {
 // Sahibin repodakı siyahısı (.github/video-sahib.json) və sosial-video-nun növbə qeydləri (state.sq; keşdən, yalnız oxunur).
 const repoSiyahi = ctx => (readJson(path.join(ctx.root, ".github", FAYL_AD))?.items || []).filter(x => x && x.id);
 const sqOf = ctx => readJson(ctx.env.SAHIB_SV_STATE || path.join(ctx.root, ".sosial-video", "state.json"))?.sq || {};
-// Yalnız əvvəlki SI hökmü ilə bağlanmış elementə sahib yeni təcili əmr verə bilər.
-function siTekrar(e, vaxt) {
-  return Boolean(e && !e.s && !e.nets && !e.p && e.qati && e.t > 0 && vaxt > e.t * 1000 &&
-    String(e.sebeb).startsWith("video süni intellektlə hazırlanıb"));
+// Təcili əmr yalnız keçici rəddi və ya köhnə SI hökmünü açır. Paylaşım və sərt qadağa qorunur.
+function teciliTekrar(e, vaxt) {
+  return Boolean(e && !e.s && !e.nets && !e.p && e.t > 0 && Math.floor(vaxt/1000) > e.t &&
+    (String(e.sebeb).startsWith("video süni intellektlə hazırlanıb") ||
+     (!e.qati && e.n >= SAHIB_CEHD && !e.bizim && e.sebeb)));
 }
 function gozleyir(it, sq) {
   const e = sq?.[String(it.id)] || {};
-  return !e.s && !(Number(e.n) >= SAHIB_CEHD && !e.bizim && !siTekrar(e, it.oncelik)) && !(Number(it.dur) > MAX_S) && !it.dayan;   // bizim: video-dunya.cjs SAHIB_BIZIM
+  return !e.s && !(Number(e.n) >= SAHIB_CEHD && !e.bizim && !teciliTekrar(e, it.oncelik)) && !(Number(it.dur) > MAX_S) && !it.dayan;   // bizim: video-dunya.cjs SAHIB_BIZIM
 }
 // Bütün növbə (repo + bot) gözləyənləri, sosial-video-nun sırası ilə (video-dunya.cjs sahibOxu: əvvəl repo, sonra bot).
 function gozleyenler(ctx, data) {
@@ -183,7 +184,10 @@ async function elaveEt(ctx, item, chat, snapshot) {
   if (ctx.tecili) {
     const sq = sqOf(ctx);
     if (sq[item.id]?.s) return { paylasilib: true };
-    if (!gozleyir({ ...(kohne || item), oncelik: ctx.now() }, sq)) return { xeta: "Bu video rədd olunub, dayandırılıb və ya çox uzundur. Təcili əmri onu yenidən açmır." };
+    const it = kohne || item, e = sq[item.id] || {};
+    if (it.dayan) return { xeta: "Video dayandırılıb. " + qisa(it.dayan, 160) };
+    if (Number(it.dur) > MAX_S) return { xeta: "Video " + it.dur + " saniyədir. Hədd " + MAX_S + " saniyədir." };
+    if (!gozleyir({ ...it, oncelik: ctx.now() }, sq)) return { xeta: sebebDost(e.sebeb) };
   }
   if (kohne && !ctx.tecili) {
     // Artıq növbədədir — amma rədd olunub bağlanıbsa (SAHIB_CEHD cəhd; 2026-12-08: @bpthaber linki köhnə azyaşlı qapısı ilə düşmüşdü, sahib
@@ -202,25 +206,41 @@ async function elaveEt(ctx, item, chat, snapshot) {
   const temiz = elementTemiz(kohne || item);
   if (!temiz) return { xeta: "element qurulmadı" };
   if (ctx.tecili) temiz.oncelik = ctx.now();
-  if (!(await ctx.gonder({ tur: "novbe", element: JSON.stringify(temiz) }))) return { xeta: "növbəyə yazılmadı (GitHub yazan işi başlatmadı) — bir az sonra yenidən göndərin" };
+  const id = String(temiz.id);
+  const g = { id, chat: String(chat), t: ctx.now(), oncelik: temiz.oncelik, link: linkOf(temiz), item: temiz, cehd: 0 };
+  const evvel = ctx.gozle.findIndex(x => x.id === id);
+  if (evvel >= 0) ctx.gozle[evvel] = g;
+  else ctx.gozle.push(g);
   if (!kohne) ctx.gonderilen.push(temiz);
-  ctx.gozle.push({ id: String(temiz.id), chat: String(chat), t: ctx.now(), oncelik: temiz.oncelik, link: linkOf(temiz) });
+  if (!(await novbeGonder(ctx, g))) return { xeta: "Növbə ilə əlaqə alınmadı. Sorğunu saxladım, avtomatik yenidən sınayacağam. " + g.link };
   return ctx.tecili ? { tecili: true } : { n: yer({ ...data, items: [...data.items, temiz] }) };
+}
+async function novbeGonder(ctx, g) {
+  try { return await ctx.gonder({ tur: "novbe", element: JSON.stringify(g.item) }); }
+  catch { return false; }
 }
 // Dispatch olunan elementlər budağa düşdümü (izle.cjs dövrəsi, dəqiqədə ən çox bir oxu). → sahibə xəbərdarlıqlar (yalnız alınmayanda).
 async function tesdiq(ctx) {
   if (!ctx.gozle.length || ctx.now() - ctx.sonTesdiq < 60e3) return [];
   ctx.sonTesdiq = ctx.now();
   let items;
-  try { items = ctx.novbe.oxu().data.items; } catch { return []; }
-  const out = [], sil = id => { ctx.gonderilen = ctx.gonderilen.filter(x => String(x.id) !== id); };
-  ctx.gozle = ctx.gozle.filter(g => {
-    if (items.some(x => String(x.id) === g.id && (!g.oncelik || x.oncelik >= g.oncelik))) { sil(g.id); return false; }
-    if (ctx.now() - g.t < TESDIQ_DEQ * 60e3) return true;
-    sil(g.id);
-    out.push(cavab(g.chat, `⚠️ Növbəyə yazılmadı: ${g.link} — yazan iş (sahib-novbe.yml) ${TESDIQ_DEQ} dəqiqədə yazmadı. Linki yenidən göndərin.`));
-    return false;
-  });
+  try { items = ctx.novbe.oxu().data.items; } catch { items = null; }
+  const out = [], qalan = [], berpa = [];
+  for (const g of ctx.gozle) {
+    if (items?.some(x => String(x.id) === g.id && (!g.oncelik || x.oncelik >= g.oncelik))) continue;
+    const yas = ctx.now() - g.t;
+    if (yas >= TESDIQ_DEQ * 60000) {
+      out.push(cavab(g.chat, (items ? "⚠️ Növbəyə yazılmadı: " : "⚠️ Növbəni yoxlamaq mümkün olmadı: ") + g.link));
+      continue;
+    }
+    qalan.push(g);
+    if (items && g.cehd < 3 && yas >= [60,180,360][g.cehd] * 1000) berpa.push(g);
+  }
+  ctx.gozle.splice(0, ctx.gozle.length, ...qalan);
+  ctx.gonderilen = qalan.map(g => g.item);
+  // Yazan işdə yalnız bir gözləmə yeri var. Hər dövrədə bir bərpa, təcili əvvəl.
+  const g = berpa.sort((a,b) => (b.oncelik || 0) - (a.oncelik || 0) || a.cehd - b.cehd)[0];
+  if (g) { g.cehd++; await novbeGonder(ctx, g); }
   return out;
 }
 // Yazan iş (sahib-novbe.yml, sirrsiz): elementi yenidən ağ siyahıdan keçirir, budağa əlavə edir; 14 gündən köhnə bot elementləri düşür.
@@ -963,6 +983,10 @@ async function isle(u, ctx) {
 // izle.cjs-in kontekst qurucusu. tg: Telegram çağırışı (izle.cjs call). Testlər novbe, gonder, fetch, now verir.
 function kontekst({ env = process.env, state, app, root = ROOT, token = env.TELEGRAM_BOT_TOKEN, tg = async () => null, fetch: f = globalThis.fetch, now = () => Date.now(), novbe = null, gonder: g = null, log = console.log } = {}) {
   const ctx = { env, state, app, root, token, tg, fetch: f, now, novbe: novbe || budaqNovbe(gitRunner(root)), log, say: { gemini: 0, mesaj: 0 }, gonderilen: [], gozle: [], sonTesdiq: 0 };
+  const st = state.sahib ||= {};
+  ctx.gozle = st.gozle = (Array.isArray(st.gozle) ? st.gozle : []).filter(g =>
+    g && g.chat === String(sahibChat(env)) && elementTemiz(g.item) && String(g.item.id) === g.id && Number.isFinite(g.t));
+  ctx.gonderilen = ctx.gozle.map(g => g.item);
   ctx.gonder = g || (inputs => gonder(ctx, inputs));
   return ctx;
 }
@@ -985,6 +1009,6 @@ async function main(cmd, env = process.env) {
   } else { console.log("istifadə: sahib-bot.cjs novbe|tekrar|issue"); process.exitCode = 2; }
 }
 
-module.exports = { siTekrar, oncelik, novbeTekrar, tekrarTemiz, BUDAQ, FAYL_AD, MAX_S, SAHELER, TESDIQ_DEQ, ayir, isle, kontekst, tesdiq, novbeYaz, issueYarat, sahibChat, sahibdir, linkler, mp4, elementTemiz, novbeTemiz, bosNovbe, budaqNovbe, gitRunner,
+module.exports = { teciliTekrar, oncelik, novbeTekrar, tekrarTemiz, BUDAQ, FAYL_AD, MAX_S, SAHELER, TESDIQ_DEQ, ayir, isle, kontekst, tesdiq, novbeYaz, issueYarat, sahibChat, sahibdir, linkler, mp4, elementTemiz, novbeTemiz, bosNovbe, budaqNovbe, gitRunner,
   baxisAraligi, tap, axtar, metnYaxin, metnKat, xLent, xApiLent, xAdayi, sebebDost, sebebNovu, bildir, paylasildi, getmedi, linkOf, qaydaYox, xElement, kanalElement, gozleyenler, EKRAN_PROMPT };
 if (require.main === module) main(process.argv[2]).catch(e => { console.error(`sahib-bot: ${e?.message || e}`); process.exitCode = 1; });

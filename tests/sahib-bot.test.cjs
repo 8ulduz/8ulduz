@@ -209,6 +209,45 @@ test("sahib-bot: the owner's free text becomes a «[sahib] …» GitHub issue wi
   assert.equal(d.length, 2);
 });
 
+test("Yarımçıq təcili yazı sessiya dəyişəndə bərpa olunur, ikinci nüsxə yaranmır", async () => {
+  let t = NOW;
+  const nv = saxtaNovbe(), dispatch = [], opts = { fetch:saxta([]).f, novbe:nv, now:()=>t, dispatch };
+  nv.data.items = [DIGER];
+  const c = ctxOf({ ...opts, yazici:false });
+  await SB.isle(msg(SAHIB, "/tecili https://x.com/NBA/status/" + DIGER.id), c);
+  const d = ctxOf({ ...opts, state:I.newState(JSON.parse(JSON.stringify(c.state))) });
+  t += 61000;
+  assert.deepEqual(await SB.tesdiq(d), []);
+  assert.equal(dispatch.length,2);
+  assert.equal(nv.data.items.length,1);
+  assert.equal(nv.data.items[0].oncelik,NOW);
+  t += 61000;
+  await SB.tesdiq(d);
+  assert.equal(d.state.sahib.gozle.length,0);
+  assert.equal(dispatch.length,2);
+});
+
+test("Bot yalnız növbədəki yeni main buraxılışına yer verir", async () => {
+  const env = {GH_TOKEN:"test", GITHUB_RUN_ID:"17", GITHUB_REPOSITORY:"8ulduz/8ulduz", GITHUB_SHA:"a"};
+  const yoxla = x => I.yeniBot(env, async()=>res({workflow_runs:[{status:"pending",event:"push",id:18,head_branch:"main",head_sha:"b",...x}]}));
+  assert.equal(await yoxla({}),true);
+  for (const x of [{id:12},{head_sha:"a"},{event:"schedule"},{status:"cancelled"}]) assert.equal(await yoxla(x),false);
+});
+
+test("Təcili əmr köhnə texniki rəddi açır, sərt rəddin konkret səbəbini qaytarır", async () => {
+  const nv = saxtaNovbe(), file = path.join(tmp,"urgent-old.json");
+  nv.data.items = [DIGER];
+  const cmd = () => msg(SAHIB,"Təcili https://x.com/NBA/status/" + DIGER.id);
+  const c = ctxOf({novbe:nv,fetch:saxta([]).f,env:{SAHIB_SV_STATE:file}});
+  const qeyd = e => fs.writeFileSync(file,JSON.stringify({sq:{[DIGER.id]:{n:3,t:NOW/1000-100,...e}}}));
+  qeyd({qati:1,sebeb:"kadrda qan və ya meyit"});
+  assert.match((await SB.isle(cmd(),c))[0].text,/qan/);
+  assert.equal(nv.yazi,0);
+  qeyd({sebeb:"fayl alınmadı"});
+  assert.match((await SB.isle(cmd(),c))[0].text,/⚡/);
+  assert.equal(nv.yazi,1);
+});
+
 test("sahib-bot: a dispatched item that does not reach the branch in 10 minutes is reported to the owner; one that does is not", async () => {
   let t = NOW;
   const nv = saxtaNovbe(), s = saxta([[/api\.fxtwitter\.com/, () => res(tweet())], [/reels\.json/, () => res({ items: [] })]]);
