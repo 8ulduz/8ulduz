@@ -468,6 +468,7 @@ async function xLent(ctx, hesab, tapildi = () => false) {
       break;
     }
     posts.push(...res);
+    lentYaddaSaxla(ctx, res);
     if (tapildi(res)) { sehife++; break; }   // mətn tapıldı — qalan səhifələr oxunmur
     const son = Number(res[res.length - 1]?.created_timestamp) * 1000;
     cur = j?.cursor?.bottom || "";
@@ -503,6 +504,7 @@ async function xApiLent(ctx, hesab, tapildi = () => false) {
     const res = (r.j.data || []).map(t => { const o = cevir(t), q = (t.referenced_tweets || []).find(x => x.type === "quoted"); if (o && q) o.quote = cevir(tw.get(q.id)); return o; }).filter(Boolean);
     if (!res.length) break;
     posts.push(...res);
+    lentYaddaSaxla(ctx, res);
     if (tapildi(res)) { sehife++; break; }
     tokn = r.j.meta?.next_token || "";
     const son = Number(res[res.length - 1]?.created_timestamp) * 1000;
@@ -518,6 +520,24 @@ function xAdayi(p, metn) {
   if (!/^\d{5,25}$/.test(id) || !/^[A-Za-z0-9_]{1,20}$/.test(a || "")) return null;
   const bal = Math.max(metnYaxin(metn, p.text), own ? 0 : metnYaxin(metn, hedef.text));
   return { a, id, n: hedef.author?.name || a, v: Number(hedef.views) || 0, t: Number.isFinite(Number(hedef.created_timestamp)) ? new Date(Number(hedef.created_timestamp) * 1000).toISOString() : "", bal, sitat: !own, tw: hedef };
+}
+// Yalnız X lentində görülmüş açıq videolar. Şəkil, Telegram məlumatı və API cavabı saxlanmır.
+// Eyni yazı bir neçə dəfə görünsə də bir yer tutur. Alınma vaxtı paylaşımın tarixini dəyişmir.
+function lentYaddasi(ctx) {
+  const l = ctx.state?.sahib?.lent;
+  return Array.isArray(l) ? l.filter(x => x?.alindi > ctx.now() - 86400e3) : [];
+}
+function lentYaddaSaxla(ctx, posts) {
+  if (!ctx.state) return;
+  const map = new Map(lentYaddasi(ctx).map(x => [x.id, x]));
+  for (const p of posts) {
+    const x = xAdayi(p, "");
+    if (!x || !x.t) continue;
+    const video = x.tw.media.videos[0], u = mp4(video), src = clean(x.tw.text).replace(/https?:\/\/\S+/g, "").trim();
+    if (!src || !u || u.length > 420 || !(video.duration > 0)) continue;
+    map.set(x.id, { id: x.id, a: x.a, n: qisa(x.n, 100), t: x.t, v: x.v, src: src.slice(0, 600), u, dur: Number(video.duration), alindi: ctx.now() });
+  }
+  (ctx.state.sahib ||= {}).lent = [...map.values()].sort((a, b) => b.alindi - a.alindi).slice(0, 240);
 }
 async function xdenAxtar(ctx, ek, sinaq) {
   const h = xHesab(ek), metn = clean(ek.metn || ek.izah);
@@ -650,6 +670,11 @@ async function axtar(ctx, ek) {
   const sinaq = [];
   const nv = novbedeTap(ctx, ek);
   if (nv) return { item: nv, menbe: "sahibin növbəsi (artıq var)", var: true };
+  const h = clean(ek.istifadeci).replace(/^@/, "").toLowerCase(), m = clean(ek.metn || ek.izah);
+  if (metnKat(m).length >= (h ? 4 : 18)) {
+    const items = lentYaddasi(ctx).filter(x => (!h || x.a.toLowerCase() === h) && metnYaxin(m, x.src) >= (h ? 0.95 : 1));
+    if (items.length === 1) return { item: items[0], menbe: "X lentinin son 24 saatlıq yaddaşı" };
+  }
   for (const [ad, al] of siyahilar) { const r = tap(await al(), ek); if (r.item) return { item: r.item, menbe: ad }; son = r.yox; }
   sinaq.push("Videolent siyahıları (canlı, sayt, sahibin siyahısı) — yoxdur");
   try { const x = await xdenAxtar(ctx, ek, sinaq); if (x) return x; } catch (e) { sinaq.push(`X axtarışı xəta verdi (${qisa(e?.message || e, 60)})`); }
@@ -742,7 +767,7 @@ async function xLinkElement(ctx, l) {
   // Növbədə olan paylaşım üçün yenidən MP4 axtarma. Əvvəlki nəticə və təkrar qaydası elaveEt-dədir.
   const item = tapId(snapshot.data.items) || tapId(ctx.gonderilen) || tapId(repoSiyahi(ctx));
   if (item) return { item, snapshot };
-  const r = tapId(await canliReels(ctx)) || tapId(await saytReels(ctx));
+  const r = tapId(lentYaddasi(ctx)) || tapId(await canliReels(ctx)) || tapId(await saytReels(ctx));
   const e = await xElement(ctx, { ...l, r });
   if (!e.oxunmadi) return e;
   const cached = tapId(await menbeReels(ctx));

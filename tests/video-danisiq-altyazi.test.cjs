@@ -7,6 +7,32 @@ const { spawnSync, execFileSync } = require("node:child_process");
 const { EventEmitter } = require("node:events");
 const nitq = { tip: "danisiq", x0: .14, y0: .8, x1: .86, y1: .95, yazi: "ÖLÜMSÜZ MÜ?", kadrlar: [1] };
 const loqo = { tip: "loqo", x0: .01, y0: .01, x1: .12, y1: .07, yazi: "TV" };
+test("Volvo: OCR diger yazsa da dəyişən danışıq həm mənbədə, həm çıxışda saxlanır", () => {
+  const kadrlar = ["KEMER DEĞİL", "BU ÇİZGİ", "IZGARANIN ÜZERİNDE"].map((metn, i) => ({
+    kadr: i + 1, yazilar: [{ metn, tip: i ? "diger" : "danisiq", box: [120, 90, 250, 910] }]
+  }));
+  const r = VO.tutusdur({ kadrlar }, [], [0, 2, 4]);
+  assert.equal(r.ok, true);
+  assert.equal(r.danisiq.length, 3);
+  const nitq = r.danisiq.map(b => b.metn);
+  const bizim = [{ metn: "Radiator barmaqlığı", y0: .7, y1: .9, t0: 0, t1: 5 }];
+  for (const k of kadrlar) {
+    k.yazilar[0].tip = "diger";
+    k.yazilar.push({ metn: bizim[0].metn, tip: "diger", box: [700, 50, 900, 950] });
+  }
+  assert.equal(VO.tutusdur({ kadrlar }, bizim, [0, 2, 4]).yad.length, 3);
+  assert.equal(VO.tutusdur({ kadrlar }, bizim, [0, 2, 4], nitq).ok, true);
+  kadrlar[1].yazilar.push({ metn: nitq[0], tip: "reklam", box: [10, 10, 50, 150] });
+  assert.equal(VO.tutusdur({ kadrlar }, bizim, [0, 2, 4], nitq).yad.length, 1);
+});
+test("Tərcümə: səs yazısındakı %18 ,5 onluqdur, 18, 5 siyahısı və yeni rəqəm keçmir", async () => {
+  const VY = require("../.github/scripts/video-yazi.cjs");
+  const yoxla = (m, n) => VY.tercumeYoxla([`Avtomobillərin ${n} faizi bu məsafəni gedir.`], [{ m, b: 0, s: 5 }]);
+  const m = "%18 ,5 'u 400 bin kilometreyi görüyor.";
+  assert.equal((await yoxla(m, "18,5")).seqmentler.length, 1);
+  assert.match((await yoxla(m, "18,6")).yox, /olmayan rəqəm/);
+  assert.match((await yoxla("18, 5 ve 400", "18,5")).yox, /olmayan rəqəm/);
+});
 const p = { head: { lines: ["Başlıq", "ikinci sətir"], size: 68 } };
 test("73,5 saniyəlik klipdə eyni kadr üçün bir video girişi qalır, səs və altyazılar saxlanır", () => {
   const file = "tam.mp4", tl = { klipBas: 0, klipSon: 73.25, duration: 76.85, outro: [73.25, 76.85], chunks: Array.from({ length: 35 }, (_, i) => ({ at: [i * 2, i * 2 + 1] })) };

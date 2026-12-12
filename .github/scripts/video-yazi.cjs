@@ -163,7 +163,10 @@ async function tercumeYoxla(arr, segs, { dovre = async t => ({ text: t, why: "" 
     if (!az) continue;
     const yad = kontekstYad(az, kontekst);
     if (yad) return { yox: `kontekstə yad ad «${yad}» ([${i + 1}] «${az.slice(0, 80)}») — mövzu terror və ya müharibə deyil, səsin səhv yazılışıdır: video getmir` };
-    const menbe = RQ.menbeReqem(h.m), yeni = RQ.reqemler(az).filter(n => !menbe.includes(n));
+    // Səsin yazısında onluq ayırıcı ayrıca token ola bilir («%18 ,5»).
+    // Vergüldən sonrakı adi siyahıya («18, 5») toxunma.
+    const menbe = RQ.menbeReqem(String(h.m || "").replace(/(\d)\s+([,.])(?=\d)/g, "$1$2"));
+    const yeni = RQ.reqemler(az).filter(n => !menbe.includes(n));
     if (yeni.length) return { yox: `tərcümədə hissənin mənbəsində olmayan rəqəm: ${yeni.slice(0, 3).join(", ")} ([${i + 1}] ${h.m.slice(0, 60)})` };
     tutulan += d;
     out.push({ b: r2(h.b), s: r2(h.s), az });
