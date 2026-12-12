@@ -43,6 +43,44 @@ function saxtaNovbe() {
     yaz(d, tip) { if (tip !== this.tip) return false; this.data = d; this.tip = `t${++this.yazi}`; return true; } };
 }
 // gonder: bot işinin dispatch-ı; saxtası sirrsiz yazan işi (sahib-novbe.yml → novbeYaz) eyni anda təqlid edir (yazici: false — yazmır).
+test("Təcili cavabı eyni videonu qabağa çəkir, məhdudiyyət və vaxt saxlanır", async () => {
+  const nv = saxtaNovbe(), ctx = ctxOf({ novbe: nv, fetch: saxta([]).f });
+  nv.data.items = [F1, DIGER];
+  const old = msg(SAHIB, "https://x.com/NBA/status/" + DIGER.id).message;
+  const reply = { reply_to_message: old };
+  assert.deepEqual(await SB.isle(msg(222, "/tecili", reply), ctx), []);
+  assert.match((await SB.isle(msg(SAHIB, "təcili"), ctx))[0].text, /link/);
+  assert.equal(nv.yazi, 0);
+  assert.match((await SB.isle(msg(SAHIB, "TƏCİLİ", reply), ctx))[0].text, /⚡/);
+  assert.equal(nv.data.items.length, 2);
+  assert.match((await SB.isle(msg(SAHIB, "/novbe"), ctx))[0].text, /1\. ⚡ @NBA/);
+  const f = path.join(tmp, "urgent.json"), env = { SAHIB_BOT_FAYL: f, GH_TOKEN: "test", GITHUB_REPOSITORY: "8ulduz/8ulduz" };
+  const SVid = require("../.github/scripts/sosial-video.cjs");
+  await SVid.sahibYenile(env, async () => res(nv.data), () => {});
+  await SVid.sahibYenile(env, async () => res({},503), () => {});
+  const items = VD.sahibOxu(VD.SAHIB, { env }).filter(x => [DIGER.id,F1.id].includes(x.id));
+  assert.equal(VD.sahibNovbe({}, NOW, { items }).item.id, DIGER.id);
+  const state = SVid.readState(path.join(tmp,"none.json"), NOW);
+  const x = await SVid.sec({ state, articles: [], now: NOW, dir: tmp, log: () => {}, fetch: saxta([]).f,
+    env: { ...env, VIDEO_ACAR:"1", VIDEO_XEBER_CANLI:"1", GUNLUK_PLAN:"1" },
+    xvideo: async ({ sahib }) => ({ id: VD.xId(sahib.id), tur:"x", title:"Test", sahib:sahib.id }) });
+  assert.equal(x?.sahibId, DIGER.id);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(tmp, "xeber.json"))).sahibTecili, true);
+  assert.equal(VD.sahibNovbe({}, NOW+3600000, { items }).item.id, F1.id);
+  for (const e of [{s:1},{p:NOW/1000},{n:3}])
+    assert.equal(VD.sahibNovbe({sq:{[DIGER.id]:e}}, NOW, { items }).item.id, F1.id);
+});
+
+test("Təcili link və şəklin yazısı yalnız öz mesajına aiddir", async () => {
+  const nv = saxtaNovbe(), ctx = ctxOf({ novbe: nv, fetch: saxta([[/api\.fxtwitter\.com/, () => res(tweet())], [/reels\.json/, () => res({ items: [] })]]).f });
+  const link = "https://x.com/SomeUser/status/2129999999999999999";
+  for (const u of [msg(SAHIB, "Təcili: " + link), msg(SAHIB, undefined, { photo:[{}], caption:"/tecili " + link })])
+    assert.match((await SB.isle(u, ctx))[0].text, /⚡/);
+  assert.equal(nv.data.items.length, 1);
+  assert.equal(nv.data.items[0].oncelik, NOW);
+  assert.match((await SB.isle(msg(SAHIB, link), ctx))[0].text, /Artıq/);
+});
+
 const ctxOf = (o = {}) => {
   const nv = o.novbe || saxtaNovbe(), d = o.dispatch || [];
   return SB.kontekst({ env: { ...ENV, SAHIB_SV_STATE: SV, ...(o.env || {}) }, state: o.state || I.newState(), app, root, token: "tg-test", tg: o.tg || (async () => null),

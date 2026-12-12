@@ -945,7 +945,7 @@ async function xSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla
   // Sahibin elementi (növbədən və ya əl ilə — xHazirla out.sahib): xeber.json sahibId daşıyır; paylas uğurlu olanda növbədə «getdi» (s: 1).
   // Seçimdə yalnız p (paylaşılır): iş montajda və ya yoxlamada düşsə element növbədən itmir (koordinator, 2026-12-03).
   const sid = sahib ? String(sahib.id) : x.sahib ? String(x.sahib) : "";
-  const out = { ...x, link: X_URL, url: X_URL, ...(sid ? { sahibId: sid } : {}), ...(sahib?.bot ? { sahibBot: 1 } : {}) };   // sahibBot: sahibin Telegram tapşırığı — nəticə ona yazılır (sahib-bot.cjs)
+  const out = { ...x, ...(sahib?.oncelik && require("./sahib-bot.cjs").oncelik(sahib, now) ? { sahibTecili: true } : {}), link: X_URL, url: X_URL, ...(sid ? { sahibId: sid } : {}), ...(sahib?.bot ? { sahibBot: 1 } : {}) };   // sahibBot: sahibin Telegram tapşırığı — nəticə ona yazılır (sahib-bot.cjs)
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(out, null, 1));
   if (post) { const t = Math.floor(now / 1000); state.v[out.id] = t; state._last = t; (state.xv ||= {})[out.id] = t; if (out.movzu) (state.xm ||= {})[out.movzu] = t;
     if (sid) { const sm = sahib || VD.sahibOxu().find(s => String(s.id) === sid) || {}; (state.sq ||= {})[sid] = { ...VD.sahibGiris(state, sid), p: t, t, movzu: String(sm.movzu || ""), ...(env.GITHUB_RUN_ID ? { run: String(env.GITHUB_RUN_ID) } : {}) }; } }
@@ -966,6 +966,21 @@ const sahibUzunYazildi = new Set();
 // (Gemini cavab vermir)» yerinə ümumi sətir yazılırdı — müvəqqəti xəta tanınmırdı, cəhd sayılırdı.
 // Kanal elementi (sahibin botu: t.me / instagram.com linki): kanal yolunun əl ilə seçim sətirləri (video-kanal.cjs elNamized, hazirla).
 const SAHIB_SEBEB = /X videosu: (ötürülür|indi yoxlanmır|əl ilə seçim|fayl alınmadı|kadrlar yoxlanmadı)|::warning::X videosu|kanal videosu: (əl ilə|ötürülür|fayl alınmadı|Instagram|t\.me)|::warning::kanal videosu/, SAHIB_SEBEB_UMUMI = /X videosu: (bu dövrədə|bu dövrənin)|kanal videosu: /;
+// Gözləyən işin əvvəlcədən endirdiyi növbə köhnələ bilər. Xətada son sağlam nüsxə qalır.
+async function sahibYenile(env, f, log) {
+  if (!env.SAHIB_BOT_FAYL || !env.GH_TOKEN || !env.GITHUB_REPOSITORY || env.SAHIB_BOT === "0" || env.SAHIB_NOVBE === "0") return;
+  try {
+    const res = await f("https://api.github.com/repos/" + env.GITHUB_REPOSITORY + "/contents/video-sahib.json?ref=sahib-novbe", {
+      headers: { Authorization: "Bearer " + env.GH_TOKEN, Accept: "application/vnd.github.raw+json" }, signal: AbortSignal.timeout(3500)
+    });
+    if (!res.ok) throw Error("HTTP " + res.status);
+    const j = await res.json();
+    if (!Array.isArray(j?.items)) throw Error("format");
+    const file = env.SAHIB_BOT_FAYL;
+    fs.writeFileSync(file + ".tmp", JSON.stringify(j));
+    fs.renameSync(file + ".tmp", file);
+  } catch { log("video: sahibin növbəsi yenilənmədi, əvvəlki nüsxə saxlanıldı"); }
+}
 async function sahibSec({ now, state, env, fetch: f, policy, dir, log, post, hazirla = VD.xHazirla, novbe = VD.sahibNovbe, articles = [], kanalHazirla = VK.hazirla, kanalPolicy = policy }) {
   if (env.SAHIB_NOVBE === "0") return null;
   for (const s of VD.sahibUzunlar(state, { maxS: sahibMaxS() })) if (!sahibUzunYazildi.has(s)) { sahibUzunYazildi.add(s); log(`video: sahibin növbəsi — ${s}`); }
@@ -1110,7 +1125,7 @@ async function kanalSec({ now, state, env, fetch: f, policy, articles, tur, dir,
   catch (e) { log(`::warning::kanal videosu alınmadı — ${VK.gizle(String(e?.message || e), env).slice(0, 300)}`); return null; }
   if (!x) return null;
   // Əl ilə seçim (koordinator, 2026-12-01): sahibin seçdiyi video oxunuşsuz qolda — «qol» (video_qrup.py paritet əvəzinə oxuyur).
-  const out = { ...x, link: x.link || KANAL_URL, url: x.link || KANAL_URL, ...(yalniz ? { elIle: true, qol: "orijinal" } : {}), ...(sahib ? { sahibId: String(sahib.id), ...(sahib.bot ? { sahibBot: 1 } : {}) } : {}) };
+  const out = { ...x, ...(sahib?.oncelik && require("./sahib-bot.cjs").oncelik(sahib, now) ? { sahibTecili: true } : {}), link: x.link || KANAL_URL, url: x.link || KANAL_URL, ...(yalniz ? { elIle: true, qol: "orijinal" } : {}), ...(sahib ? { sahibId: String(sahib.id), ...(sahib.bot ? { sahibBot: 1 } : {}) } : {}) };
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(out, null, 1));
   if (post) { const t = Math.floor(now / 1000); state.v[out.id] = t; state._last = t; (state[VK.ACAR[out.platforma]] ||= {})[out.id] = t;
     // Sahibin elementi: seçimdə yalnız p (paylaşılır), «getdi» (s: 1) paylasda — xSec kimi.
@@ -2162,6 +2177,19 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
     const why = due(state, now, { ...opt, gapMin: 0 }) || dustur(state, now, env)?.dolu;
     if (why) { log("video: " + (why === true ? "saatın həddi dolub" : why)); return null; }
     if (!kvotaTemp(now, env)?.az) {
+      // Sahibin təcili videosu adi rubrikalardan əvvəl yoxlanır. Qaynar hadisə və ümumi limitlər qüvvədədir.
+      if (env.SAHIB_NOVBE !== "0" && env.SAHIB_FASILE !== "0" && env.SAHIB_BOT_FAYL) {
+        const { oncelik } = require("./sahib-bot.cjs");
+        const items = VD.sahibOxu(undefined, { env });
+        if (items.some(it => oncelik(it, now))) {
+          const novbe = (s,t,opt) => {
+            const n = VD.sahibNovbe(s,t,{ ...opt, items });
+            return n.item && oncelik(n.item, t) ? n : { item: null };
+          };
+          const sx = await sahibSec({ now, state, env, fetch: f, policy: xarici, dir, log, post, hazirla: xvideo, articles, kanalHazirla: kanal, kanalPolicy: policy, novbe });
+          if (sx) { log("video: sahibin təcili tapşırığı seçildi"); return sx; }
+        }
+      }
       const r = await yerli();
       if (r.x || r.dur) return r.x || null;
       const q = await xeberSec(xArgs, false);
@@ -3013,7 +3041,7 @@ async function main() {
       bilinenId = new Set(articles.map(z => z.id));
       // Başqa işlərin paylaşım nəticəsi (fərq artefaktları; dəqiqədə bir): saatın sayı, Facebook növbəsi, kanalın sıxlığı təzə qalsın.
       if (canli) {
-        await VDR.birlesdir({ state, log: yaz, ilk: n === 1 });
+        await Promise.all([VDR.birlesdir({ state, log: yaz, ilk: n === 1 }), sahibYenile(process.env, globalThis.fetch, yaz)]);
         if (process.env.VIDEO_PAYLAS !== "0") await tekrarBildir(state, process.env, globalThis.fetch);
       }
       // Gecə, gündəlik hədd və ya isti işdən uzun fasilə — dövrə bitir (gözləyən iş seçimə gec başlaya bilər; «Vaxtdır?» onu yoxlamayıb).
@@ -3185,7 +3213,7 @@ async function main() {
   process.exitCode = 2;
 }
 
-module.exports = { tekrarBildir, saatHeddi, secimiQaytar, dogrulaSec, DOGRULA_CEHD, teciliSec, sahibIsBitdi, sahibBitmisIsare, kinoSec, basliqDuzelt, igKodla, igKodlaArgs, IG_720_BPS, vezSifirla, fbSinif, tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, kadrTekrar, KI_H, zemanet, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
+module.exports = { sahibYenile, tekrarBildir, saatHeddi, secimiQaytar, dogrulaSec, DOGRULA_CEHD, teciliSec, sahibIsBitdi, sahibBitmisIsare, kinoSec, basliqDuzelt, igKodla, igKodlaArgs, IG_720_BPS, vezSifirla, fbSinif, tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, kadrTekrar, KI_H, zemanet, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
   yasSetri, turkiyeOptions, turkiyeSay, turkiyeSira, turkiyeRedd, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, sonVideo, secimNeticesi, SN_DEQ };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });

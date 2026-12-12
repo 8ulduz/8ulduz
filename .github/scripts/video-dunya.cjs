@@ -1175,7 +1175,8 @@ function sahibOxu(file = SAHIB, { env = process.env } = {}) {
       items = items.map(x => { const k = yamaq.get(String(x.id)); return k?.tekrarBot && (!x.tekrar || Date.parse(k.tekrar) > Date.parse(x.tekrar)) ? { ...x, ...k } : x; });
       const bot = nov.items.filter(x => sahibId(x) && !var_.has(String(x.id)))
         .map(x => (yamaq.has(String(x.id)) ? { ...x, ...yamaq.get(String(x.id)) } : x));
-      items = [...items, ...bot];
+      const vaxt = new Map(nov.items.filter(x => x.oncelik).map(x => [String(x.id), x.oncelik]));
+      items = [...items.map(x => vaxt.has(String(x.id)) ? { ...x, oncelik: vaxt.get(String(x.id)) } : x), ...bot];
     } catch { /* budaq yoxdur və ya oxunmadı — yalnız repodakı siyahı */ }
   }
   return items;
@@ -1192,7 +1193,9 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59, trSira = "" } =
   for (const [id, e0] of Object.entries(state?.sq || {})) if (e0 && e0.qati && !e0.bizim && VE.tehlukesizSebeb(String(e0.sebeb || "").replace(/«[^»]*»/g, "«»").replace(/ — @[\w.]+:.*$/s, ""))) VE.qeyd(state, id, e0.sebeb, now);
   const eman = it => Boolean(VE.stateId(state, it.id, process.env)) || Boolean(VE.blokSebebi(it, { state: null }));
   const redd = it => { const e = giris(it); return (Number(e.n) >= SAHIB_CEHD && !e.bizim) || Number(it.dur) > maxS || eman(it); };
-  const acik = items.filter(it => !getdi(it) && !redd(it));
+  const { oncelik } = require("./sahib-bot.cjs");
+  const acik = items.filter(it => !getdi(it) && !redd(it))
+    .sort((a,b) => oncelik(b, now) - oncelik(a, now));
   if (!acik.length) return { item: null, qalan: 0, sebeb: "" };
   const son = Object.keys(sq).map(id => [id, sahibGiris(state, id, items)]).filter(([, e]) => e?.s || e?.p).sort((a, b) => Math.max(b[1].t, b[1].p || 0) - Math.max(a[1].t, a[1].p || 0))[0];
   const sonMovzu = son ? String(son[1].movzu || "") : "";
