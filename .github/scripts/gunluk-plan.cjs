@@ -40,7 +40,7 @@ function saxla(b, x) {
   const k = nov(x);
   // Əsas xəbər paya görə gecikmir. Geri qalanda və günün son saatında boş yer itmir.
   // Instagram seçimində pay artıq nəzərə alınıb. Təsdiqlənmiş ehtiyat videonu ikinci dəfə kəsmə.
-  if (b.p === plan.instagram || k === "az" || b.geri || b.deq >= 1380) return "";
+  if ((b.p === plan.facebook && x.sahibTecili && k === "sahib") || b.p === plan.instagram || k === "az" || b.geri || b.deq >= 1380) return "";
   return b.bal(k) <= 0 ? "gündəlik bölgüdə başqa məzmuna üstünlük verilir" : "";
 }
 function sirala(list, b) {
