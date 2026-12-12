@@ -2879,9 +2879,11 @@ async function main() {
       // X siyahısı: ilk yoxlamada da (checkout-un nüsxəsi main-in 10 dəqiqəlik yayımındandır).
       if (io.on && t - reelsT >= num(process.env.VIDEO_REELS_TEZELE_S, 60) * 1000) { reelsT = t; await reelsTezele(VD.REELS, { now: t, state, log: yaz }); }
       // İsti X hesabları (video-x-isti.cjs): FxTwitter-dən təzə video — yalnız növbədəki canlı seçən iş (saatda ≤ X_ISTI_SAAT sorğu).
-      const istiX = io.on && canli ? XI.yoxla({ state, now: t, log: yaz }) : null;
       // Qırmızı xətt 2, ikinci qapı: lent saytın öz qaydasından keçir; qayda faylı oxunmasa xəta ilə dayanır (heç nə seçilmir).
-      if (io.on && canli) await Promise.all([istiX, VTL.yoxla({ state, now: t, log: yaz, bilinen: bilinenId })]);
+      if (io.on && canli) await Promise.all([
+        XI.yoxla({ state, now: t, log: yaz }),
+        VTL.yoxla({ state, now: t, log: yaz, bilinen: bilinenId })
+      ]);
       const { app, articles } = await lent(a1, t, yaz);
       bilinenId = new Set(articles.map(z => z.id));
       // Başqa işlərin paylaşım nəticəsi (fərq artefaktları; dəqiqədə bir): saatın sayı, Facebook növbəsi, kanalın sıxlığı təzə qalsın.

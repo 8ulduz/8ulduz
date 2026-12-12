@@ -137,7 +137,7 @@ test("isti hesablar: xMetn writes the explanation in the same request for a hot-
 test("sosial-video: the warm picker reads the hot accounts every step (live queue only), the state keeps xi, the workflow ships the module and its list", () => {
   const root = path.join(__dirname, ".."), read = f => fs.readFileSync(path.join(root, f), "utf8");
   const sv = read(".github/scripts/sosial-video.cjs"), dovr = sv.slice(sv.indexOf('if (cmd === "sec") {'), sv.indexOf('if (cmd === "real") {'));
-  assert.ok(dovr.includes("if (io.on && canli) await XI.yoxla({ state, now: t, log: yaz });") && dovr.indexOf("XI.yoxla(") < dovr.indexOf("ortukluSec(args"));
+  assert.match(dovr, /if \(io\.on && canli\) await Promise\.all\(\[\s*XI\.yoxla\(\{ state, now: t, log: yaz \}\),\s*VTL\.yoxla\([^;]+\]\);[\s\S]+ortukluSec\(args/);
   const SV = require("../.github/scripts/sosial-video.cjs"), f = path.join(tmp(), "state.json");
   fs.writeFileSync(f, JSON.stringify({ xi: { s: { NBA: 1 }, q: [1] } }));
   assert.deepEqual(SV.readState(f, NOW).xi, { s: { NBA: 1 }, q: [1] });

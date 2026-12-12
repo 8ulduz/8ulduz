@@ -18,6 +18,7 @@ const MENBELER = [
   ["News24.az", "https://news24.az/feed/rss"], ["Modern.az", "https://modern.az/rss"], ["Haqqin.az", "https://haqqin.az/rss.xml"], ["Sia.az", "https://sia.az/az/rss/"],
   ["Milli.az", "https://www.milli.az/rss/"], ["Metbuat", "https://metbuat.az/rss.xml"], ["APA", "https://apa.az/rss"], ["Moderator.az", "https://moderator.az/rss"],
 ];
+const { XEBER_MS } = require("./video-tekrar.cjs");
 function options(env = process.env) {
   const o = VTC.options(env);
   return { on: o.on && env.TECILI_RSS !== "0", tick: Math.max(3, num(env.TECILI_RSS_S, 10)), yas: Math.max(o.yas, 30), timeout: num(env.TECILI_RSS_MS, 4000) };
@@ -76,7 +77,7 @@ async function yoxla({ env = process.env, fetch: f = globalThis.fetch, now = Dat
       if (!r?.ok) return;
       for (const it of parse(await r.text()).slice(0, 25)) {
         if (!videoMu(it.link, it.title)) continue;
-        if (env.VIDEO_XEBER_CANLI === "1" && (!Number.isFinite(it.pub) || it.pub > now || now - it.pub >= require("./video-tekrar.cjs").XEBER_MS)) continue;
+        if (env.VIDEO_XEBER_CANLI === "1" && (!Number.isFinite(it.pub) || it.pub > now || now - it.pub >= XEBER_MS)) continue;
         const a = xeber(it, ad, now), yas = (now - Date.parse(a.publishedAt)) / 60e3;
         if (yas > o.yas || store.has(a.id)) continue;
         // Yalnız təcili xəbər (video-tecili.cjs meqale) lentə əlavə olunur: adi videolar əvvəlki kimi updater-in dövrəsindən (kateqoriya, süzgəclər) keçir.
