@@ -2,21 +2,6 @@
  "v": 1,
  "items": [
   {
-   "id": "22842e19ae9672e7",
-   "run": "48993534214",
-   "t": 1797091419,
-   "title": "Yeni Jaguar elektromobilinin arxa oturacağına giriş nümayiş etdirilib.",
-   "ad": [
-    "jagua"
-   ],
-   "b": [
-    "jagua"
-   ],
-   "i": [],
-   "z": [],
-   "y": []
-  },
-  {
    "id": "89b163203e3de23d",
    "run": "48996105085",
    "t": 1797092690,
@@ -37,6 +22,17 @@
      "freud"
     ]
    ],
+   "y": []
+  },
+  {
+   "id": "d511b164a9b9aa79",
+   "run": "48999414611",
+   "t": 1797094587,
+   "title": "Yamac paraşütü idmançısı uçuş zamanı sürət yığdığı anları kameraya qeyd edib.",
+   "ad": [],
+   "b": [],
+   "i": [],
+   "z": [],
    "y": []
   }
  ]
