@@ -1184,7 +1184,9 @@ Sahib: «1 saatda 3-4 video getsin» → «saatda instaqram azı 3 çoxu 4 video
 
 **Dürüst gözlənti.** Material saatda ~2,3-dür. 15 dəqiqəlik pəncərə, açılan mənbə hədləri və daha çox yoxlanan namizəd onu artırır, amma Instagram-da saatda 3 hər saat üçün təmin deyil. Saatbasaat hesabat hansı saatın niyə çatmadığını göstərir. Facebook saatda 2 gündə 30-a qədərdir (16 saatda ~1,9).
 
-## Yad örtük: mənbənin loqosu, su nişanı, altyazısı (sahib, 2026-11-29)
+## Mənbənin danışıq altyazısı və yad örtüklər
+
+**12 dekabr 2026.** Danışığın mətni və tərcüməsi bütün dillərdə saxlanır. Danışıq sətri aşkar ediləndə mənbə kadrı bütövlükdə 8ulduz başlığının üstündə yerləşir. Sətrin üzərinə yamaq vurulmur və həmin hissə kəsilmir. Loqo, su nişanı, reklam və ayrıca redaksiya başlığı yenə yoxlanır. Aşağıdakı əvvəlki qaydalarda «yad altyazı» yalnız danışığa aid olmayan yazıları əhatə edir.
 
 Sahib: «Maraqlı TV-də BUS videosu — onun öz alt yazısı və loqoları görünməməlidir. Heç bir videoda belə olmasın! Su işarə və logoları altyazıları ya ört ya sil.»
 
@@ -1571,7 +1573,7 @@ Dəyişməyənlər:
 - **Film, serial, musiqi klipi və treyler kadrı** götürülmür: başlıqdan tanınır (profil `lent.yayim`). Açmaq: Variables `MENBE_YAYIM=1`.
 - **YouTube, Instagram, TikTok pəncərəsi** olan səhifədən video götürülmür: orada fayl yoxdur, platformanın qorumasını aşmırıq. Belə xəbər şəkilləri ilə və ya xəbər kartı ilə gedir (2026-11-29-dək bank klipləri ilə gedirdi).
 - **Telegram pəncərəsi** 2026-11-27-dən götürülür (sahib: «A B ni də.. B tək oxuaz la məhdud qalmasın»): postun ictimai pəncərəsində birbaşa fayl var, qoruma aşılmır. Müxalifət kanalı və mənbəsi istisnadır (aşağıda, «Kanal videoları»).
-- Mənbənin su nişanı, loqosu və altyazısı örtülür və ya silinir, təmizlənməyən klip getmir (sahib, 2026-11-29; «Yad örtük» bölməsi; əvvəl burada «su nişanı silinmir» yazılırdı). Musiqi əlavə olunmur.
+- Danışıq altyazısı istənilən dildə qorunur. Mənbənin su nişanı, loqosu və redaksiya başlığı örtülür və ya silinir, təmizlənməyən klip getmir (sahib, 2026-11-29; «Yad örtük» bölməsi; əvvəl burada «su nişanı silinmir» yazılırdı). Musiqi əlavə olunmur.
 
 Qalan risk sahibə məlumdur: böyük yayımçıların görüntüsünü platformalar avtomatik tanıya bilər (video silinir, hesaba xəbərdarlıq gəlir). Mənbəni söndürmək bir sətirdir (`.github/video-dunya.json` → `"aktiv": false`), hamısını söndürmək: `MENBE_VIDEO=0`, `DUNYA_VIDEO=0`.
 

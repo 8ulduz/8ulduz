@@ -1195,6 +1195,12 @@ const uzSigir = (c, uzler, o = {}) => { if (o.plan > 0 || !fitsWide(c) || !Array
 // yuxarı yeri, böyüdülmüş klipdə). Kəsimin yeri: üzlər (c.uzler — cerceve) varsa hamısı UZ_KENAR ehtiyatla görünür; üz yoxdursa (və ya
 // bilinmirsə) mərkəz, c.cy (0–1, şaquli fokus) verilibsə onun ətrafı. Üzlər pəncərəyə sığmırsa yuxarıdakı üzün başı saxlanır.
 function tamEnXerite(c) {
+  if (c.danisiq && c.blokUst > 0) {
+    // Mənbənin bütün kadrı başlıq və keçidin üstündə qalır. Şaquli klipin alt hissəsi də görünür.
+    const alt = Math.floor(c.blokUst / 2) * 2, k = Math.min(W / c.w, alt / c.h);
+    const sx = Math.max(2, 2 * Math.floor(c.w * k / 2)), sy = Math.max(2, 2 * Math.floor(c.h * k / 2));
+    return { sx, sy, ox: -2 * Math.floor((W - sx) / 4), oy: sy - alt };
+  }
   const fh = Math.round(W * c.h / c.w / 2) * 2;
   // Kadr blokun dərhal üstündə bitir (sahib, 2026-12-06, canlı IG: «üstüstə minmə var. 2 sətir olanda altda xeyli boş yer qalır.
   // qalmasın.»): kadrın altı kadrAlt-dır (blok().lineTop — loqo sətrinin üstü), üfüqi kadr da (əvvəl fadeTop-da bitirdi, blokla arasında
@@ -1280,6 +1286,17 @@ function clipFilter(c, i) {
 // zonasındakı zolaq), qalanına delogo + bulanıq yamaq, zolaq çıxmasa panel. ffmpegArgs və montajdan əvvəlki yoxlama eyni planı işlədir.
 function ortukKlip(c, ortuk, p) {
   const VO = require("./video-ortuk.cjs"), blokUst = p ? blok(p).fadeTop : H;
+  const danisiq = [...(ortuk.danisiq || []), ...(ortuk.sil || []).filter(VO.danisiqdir)];
+  if (danisiq.length) {
+    c = { ...c, tamEn: true, danisiq: true, blokUst, uzSebeb: "danışıq altyazısı qorunur" };
+    const m = tamEnXerite(c), e = 8 + VO.YUMSAQ;
+    // Loqo üçün yamağın yumşaq kənarı da danışıq mətninə dəyməməlidir.
+    const sil = (ortuk.sil || []).filter(q => !VO.danisiqdir(q) && !danisiq.some(b =>
+      (q.x1 - b.x0) * m.sx > -e && (b.x1 - q.x0) * m.sx > -e &&
+      (q.y1 - b.y0) * m.sy > -e && (b.y1 - q.y0) * m.sy > -e));
+    if (!sil.length) return c;
+    ortuk = { ...ortuk, sil };
+  }
   if (c.tamEn && p && !(c.blokUst > 0)) c = { ...c, blokUst, kadrAlt: blok(p).lineTop };   // tam en kadrı blokun üstündə (tamEnXerite)
   const wide = fitsWide(c);
   // Örtükdən yayınan kəsim yeri (kesmeYeri) üzü kəsirsə üzə görə yer qalır (uzKesim); tam en kadrında yer yoxdur.
@@ -1303,8 +1320,8 @@ function ortukKlip(c, ortuk, p) {
     ortuk = { ...ortuk, sil: ortuk.sil.filter(q => q.y0 * m.sy - m.oy < m.kh - 2 && q.y1 * m.sy - m.oy > 2) };
     if (!ortuk.sil.length) return { ...d, ...(tamOy != null ? { tamOy } : {}) };
   }
-  const mm = k || m, yamaq = VO.yamaqlar(ortuk.sil, mm, W, H, blokUst);
-  return { ...d, ...(tamOy != null ? { tamOy } : {}), ...(k ? { kesim: k } : {}), ortuk: VO.filtr(ortuk.sil, mm, W, H, blokUst, COLOR.bg), ...(yamaq.length ? { yamaq } : {}) };
+  const mm = k || m, panel = c.danisiq ? H : blokUst, yamaq = VO.yamaqlar(ortuk.sil, mm, W, H, panel);
+  return { ...d, ...(tamOy != null ? { tamOy } : {}), ...(k ? { kesim: k } : {}), ortuk: VO.filtr(ortuk.sil, mm, W, H, panel, COLOR.bg), ...(yamaq.length ? { yamaq } : {}) };
 }
 // Liqatura yoxdur (koordinator, 2026-11-30; iş 46482747508, «Bəlalı sevgi filmi»): Roboto-nun «fi» liqaturası i-nin nöqtəsini udur və
 // başlıq «fılmi», «fıkir», «fıziki» kimi oxunurdu (ASS-də mətn düzgün idi). libass-in sadə formalaşdırması (HarfBuzz-suz, FriBidi) liqatura
@@ -1343,7 +1360,7 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
   const silOf = c => (temiz && c.file === ortuk.file ? icQutular(ortuk.sil, c.ic) : []);
   const plan = shotPlan(clips, tl).map(c => (focus && uzSigir(c, uzOf(c), planOf(c)) ? { ...c, cx: focus(c) } : c)).map(c => cerceve(c, uzOf(c), planOf(c)))
     .map(c => (c.tamEn && p ? { ...c, blokUst: blok(p).fadeTop, kadrAlt: blok(p).lineTop } : c))
-    .map(c => (!silOf(c).length || !(c.w > 0 && c.h > 0) ? c : ortukKlip(c, { ...ortuk, sil: silOf(c) }, p)));
+    .map(c => (c.file !== ortuk?.file || (!silOf(c).length && !ortuk?.danisiq?.length) || !(c.w > 0 && c.h > 0) ? c : ortukKlip(c, { ...ortuk, sil: silOf(c) }, p)));
   const args = ["-hide_banner", "-loglevel", "error", "-y"];
   let bg;
   if (plan.length) {
@@ -1591,7 +1608,7 @@ async function render(a, out, opt = {}) {
   // İç zolaq (sahib, 2026-12-06: «bəzi videolar çox kiçik olur»): mənbə faylının içindəki qara/bulanıq zolaq kəsilir — kadra real görüntü
   // yerləşir. Klipin ölçüsü (w, h) real görüntününkü olur; c.ic — ffmpeg-in kəsimi (clipFilter, focusOf) və qutuların çevrilməsi üçün.
   if (mv) {
-    const ic = (opt.icZolaq || icZolaqOf)(mv, { cwd: path.dirname(out) });
+    const ic = !a.ortuk?.danisiq?.length && (opt.icZolaq || icZolaqOf)(mv, { cwd: path.dirname(out) });
     if (ic) {
       log(`video: iç zolaq — mənbə ${mv.w}×${mv.h}, real görüntü ${ic.w}×${ic.h} (x ${ic.x}, y ${ic.y}; faylın ${ic.pay}%-i, sərhəd ${Math.round(ic.xett * 100)}% düz) — zolaq kəsilir`);
       Object.assign(mv, { w: ic.w, h: ic.h, ic });
@@ -1753,7 +1770,8 @@ async function render(a, out, opt = {}) {
     // Plan dəyişməsi yalnız üz varsa yoxlanır (üz yoxdursa onsuz da tam en).
     const planN = mv && fitsWide(mv) && a.ortuk?.uzler?.length ? (opt.planDeyisir || planDeyisir)(mv.file) : 0;
     const uzBilgi = mv && Array.isArray(a.ortuk?.uzler) ? { file: mv.file, uzler: a.ortuk.uzler, plan: planN } : null;
-    const uzQerar = mv ? cerceve(mv, uzBilgi ? uzBilgi.uzler : null, { plan: planN }) : null;
+    let uzQerar = mv ? cerceve(mv, uzBilgi ? uzBilgi.uzler : null, { plan: planN }) : null;
+    if (mv && a.ortuk?.danisiq?.length) uzQerar = ortukKlip(uzQerar, { sil: [], danisiq: a.ortuk.danisiq }, p);
     const uzFaiz = uzQerar?.tamEn ? kesimFaizi({ ...uzQerar, blokUst: blok(p).fadeTop, kadrAlt: blok(p).lineTop }) : 0;
     if (uzQerar) log(`video: çərçivə — ${uzQerar.tamEn ? (uzFaiz ? `tam en, artıq hündürlüyün ${uzFaiz}%-i kəsilir` : "kadr kəsilmir, tam en (bulanıq fon)") : "9:16 pəncərə üzü tam içinə alır"}: ${uzQerar.uzSebeb}`);
     if (sekiller.length) clips = (opt.sekilKlipleri || sekilKlipleri)(sekiller, tl.duration, dir);
@@ -1777,7 +1795,7 @@ async function render(a, out, opt = {}) {
     if (v && mv?.file && klipSesAraligi(tl)) { try { if (probe(mv.file).acodec) klipSes = mv.file; } catch {} }
     if (klipSes) { const ka = klipSesAraligi(tl); log(`video: oxunuşdan sonra klipin öz səsi — ${ka[0].toFixed(1)}–${ka[1].toFixed(1)} s (klip axıradək gedir)`); }
     run("ffmpeg", ffmpegArgs({ tl, assFile: "video.ass", logo: path.join(ROOT, LOGO.file), voiceFile: v?.file, out, clips, p, focus: c => focusOf(c, { cwd: dir }), origAudio, klipSes,
-      ortuk: mv && a.ortuk?.sil?.length ? { file: mv.file, sil: a.ortuk.sil } : null, uz: uzBilgi, dublaj, tecili: Boolean(a.tecili || a.xeberSon) }), { cwd: dir, timeout: a.tecili ? TECILI_MONTAJ_MS : MONTAJ_TIMEOUT_MS });
+      ortuk: mv && (a.ortuk?.sil?.length || a.ortuk?.danisiq?.length) ? { file: mv.file, sil: a.ortuk.sil || [], danisiq: a.ortuk.danisiq } : null, uz: uzBilgi, dublaj, tecili: Boolean(a.tecili || a.xeberSon) }), { cwd: dir, timeout: a.tecili ? TECILI_MONTAJ_MS : MONTAJ_TIMEOUT_MS });
     // Örtük: başlıq yerinə oturub (hərəkəti 0,3 s), birinci altyazı hələ yoxdur — səs və altyazı tl.head[1]-də (LEAD_S) başlayır.
     const cover_s = Math.round(Math.min(1.5, Math.max(0.3, tl.head[1] - 0.05)) * 100) / 100;
     const jpg = out.replace(/\.mp4$/i, "") + ".jpg";
@@ -1800,7 +1818,7 @@ async function render(a, out, opt = {}) {
       ...(uzQerar ? { uz: uzQerar.tamEn ? "tam_en" : "kesim" } : {}),
       ...(serhed ? { serhed: { bas: serhed.bas, son: serhed.son, kesikBas: serhed.kesikBas, kesikSon: serhed.kesikSon, giris: serhed.girisS, sonme: serhed.sonmeS } } : {}), ...(qisaKlip ? { qisaKlip: true } : {}), ...(mv ? { klipDur: Math.round(mv.dur * 10) / 10 } : {}), ...(mv?.ic ? { icZolaq: { x: mv.ic.x, y: mv.ic.y, w: mv.ic.w, h: mv.ic.h, W0: mv.ic.W0, H0: mv.ic.H0, pay: mv.ic.pay } } : {}), ...(mv && a.ortuk ? { ortuk: { say: a.ortuk.say, silindi: a.ortuk.sil?.length || 0, yol: a.ortuk.yol } } : {}), ...(orijinal ? { orijinal_ses: Boolean(origAudio) } : {}),
       ...(sekiller.length ? { sekil: sekiller.length } : {}),
-      ...(clips.length ? (shots => ({ goruntu: menbe, klip: new Set(shots.map(s => s.file)).size, kadr: shots.length, kesilen: shots.filter(s => fitsWide(s) && !cerceve(s, uzBilgi && s.file === uzBilgi.file ? uzBilgi.uzler : null, { plan: uzBilgi && s.file === uzBilgi.file ? planN : 0 }).tamEn).length, tam_en: shots.filter(s => cerceve(s, uzBilgi && s.file === uzBilgi.file ? uzBilgi.uzler : null, { plan: uzBilgi && s.file === uzBilgi.file ? planN : 0 }).tamEn).length }))(shotPlan(clips, tl)) : {}) };
+      ...(clips.length ? (shots => ({ goruntu: menbe, klip: new Set(shots.map(s => s.file)).size, kadr: shots.length, kesilen: shots.filter(s => !(s.file === mv?.file && a.ortuk?.danisiq?.length) && fitsWide(s) && !cerceve(s, uzBilgi && s.file === uzBilgi.file ? uzBilgi.uzler : null, { plan: uzBilgi && s.file === uzBilgi.file ? planN : 0 }).tamEn).length, tam_en: shots.filter(s => cerceve(s, uzBilgi && s.file === uzBilgi.file ? uzBilgi.uzler : null, { plan: uzBilgi && s.file === uzBilgi.file ? planN : 0 }).tamEn).length }))(shotPlan(clips, tl)) : {}) };
     // Çərçivə (koordinator, 2026-12-02): rejim, səbəbi və mənbənin ölçüsü — son qapı (video-ortuk.cjs cerceveSetri) hökmü ilə bir sətirdə yazır.
     if (mv) { const rejim = meta.kesilen > 0 ? "kesim" : "tam_en"; meta.cerceve = { rejim, sebeb: uzQerar?.uzSebeb || "", menbe: `${mv.w}×${mv.h}`, kesim_faiz: rejim === "tam_en" ? uzFaiz : kesimFaizi(mv) }; }
     fs.writeFileSync(out.replace(/\.mp4$/i, "") + ".json", JSON.stringify(meta, null, 1));

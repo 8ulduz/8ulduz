@@ -1873,12 +1873,13 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
       if (r.redd) redd = r.redd;
       else {
         const xf = path.join(args.dir, "xeber.json"), j = JSON.parse(fs.readFileSync(xf, "utf8"));
-        j.ortuk = { sil: r.sil, ...(r.saxla?.length ? { saxla: r.saxla } : {}), yol: r.yol, say: r.qutular.length, ...(Array.isArray(r.uzler) ? { uzler: r.uzler } : {}), ...(r.gemXeta ? { gemXeta: r.gemXeta } : {}) };
+        j.ortuk = { sil: r.sil, ...(r.danisiq?.length ? { danisiq: r.danisiq } : {}), ...(r.saxla?.length ? { saxla: r.saxla } : {}), yol: r.yol, say: r.qutular.length, ...(Array.isArray(r.uzler) ? { uzler: r.uzler } : {}), ...(r.gemXeta ? { gemXeta: r.gemXeta } : {}) };
         fs.writeFileSync(xf, JSON.stringify(j, null, 1));
         // Üz qaydası (#488) keçəndə də jurnalda görünsün: neçə üz, örtük onların üstündə deyil (və ya üzlər bilinmir).
         const uz = r.qutular.length ? `; üzlər: ${r.uzler == null ? "bilinmir (orta hissə yoxlandı)" : r.uzler.length ? `${r.uzler.length}, örtük üzün üstündə deyil` : "yoxdur"}` : "";
         const sehne = (r.sehne ? `; səhnə obyekti: ${r.sehne} statik qutu plan dəyişəndə itir — örtük sayılmadı` : "")
           + (r.atilan?.length ? `; üzün üstündəki ${r.atilan.length} statik qutu (Gemini görməyib) təmizlənmir — üz korlanmır` : "");
+        if (r.danisiq?.length) log("video: danışıq altyazısı qorunur, kadr bütöv göstəriləcək");
         if (r.saxla?.length) log(`video: yad örtük — quruluşlu örtük saxlanır, rədd edilmir və təmizlənmir (${r.saxla.map(b => `${b.tip} ${Math.round((b.x1 - b.x0) * 100)}×${Math.round((b.y1 - b.y0) * 100)}%`).join(", ")}): videonun öz məzmunudur, montaj bizim bloku onun ətrafında qurur`);
         log(`video: yad örtük — ${r.qutular.length ? `${r.qutular.length} örtük (${r.qutular.map(b => b.tip).join(", ")}), montajda təmizlənir` : "yoxdur"} (${r.yol}, ${Math.round(r.ms / 100) / 10} s)${uz}${sehne}${gem}`);
         // Montajdan əvvəlki yoxlama hər klipdə, tapma «yoxdur» desə də: tapma ərəb altyazısını görməmişdi, son qapı OCR ilə tapdı və
@@ -1892,7 +1893,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           const kadrPlan = (f, sil, t) => {
             const c = { file: f, w: olcu.w, h: olcu.h, cx: 0.5, d: 1 };
             const cx = t != null && VX.uzSigir(c, uzR, { plan: planN }) ? VX.focusOf({ ...c, ss: Math.max(0, t - 2), d: 4 }) : 0.5;
-            return VX.ortukKlip(VX.cerceve({ ...c, cx }, uzR, { plan: planN }), { sil }, prep);
+            return VX.ortukKlip(VX.cerceve({ ...c, cx }, uzR, { plan: planN }), { sil, danisiq: j.ortuk.danisiq }, prep);
           };
           let plan = null;
           try { plan = kadrPlan(file, r.sil); } catch {}
@@ -1900,6 +1901,15 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           // Saxlanan quruluşlu örtüyün (r.saxla) içindəki yazı yad sayılmır, təmizlənmir (video-ortuk.cjs qerar).
           const saxlaKenar = y => { try { return VO.saxlaIcinde(y.qutu || VO.menbeQutu(y.box, planOf(y.t)), r.saxla); } catch { return false; } };
           const suzSaxla = gx => {
+            if (gx?.danisiq?.length && !j.ortuk.danisiq?.length) {
+              // OCR köhnə kadrı oxudu. Plan dəyişməmişdən öncə bütün qutuları mənbəyə çevir.
+              const menbede = b => b.qutu || VO.menbeQutu(b.box, planOf(b.t));
+              const qs = gx.danisiq.map(menbede).filter(Boolean);
+              if (gx.yad?.length) gx = { ...gx, yad: gx.yad.map(y => ({ ...y, qutu: menbede(y) })) };
+              j.ortuk.danisiq = qs.length ? qs : [{ x0: 0, y0: 0, x1: 1, y1: 1 }];
+              fs.writeFileSync(xf, JSON.stringify(j, null, 1));
+              log("video: OCR danışıq altyazısı tapdı, kadr bütöv saxlanır");
+            }
             if (!r.saxla?.length || gx?.ok || !/^yad örtük qalıb/.test(gx?.gecmir || "") || !gx.yad?.length) return gx;
             const qalan = gx.yad.filter(y => !saxlaKenar(y));
             if (qalan.length === gx.yad.length) return gx;
@@ -1926,13 +1936,14 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           // Örtmək və ya kəsmək (koordinator, 2026-12-01; sahib: yad yazı «ört və ya sil»): statik yazı silinəcəklərə əlavə olunur, keçici
           // kart klipdən kəsilib çıxarılır (video-ortuk.cjs duzelt), sonra yoxlama bir də. Alınmasa klip əvvəlki kimi götürülmür.
           // Tapmanın keçici örtükləri (video-ortuk.cjs tap kecici — yalnız 1–2 kadrda) də buradan kəsilir.
-          const kecYad = (r.kecici || []).map(b => ({ metn: b.yazi || b.tip, t: b.t, qutu: { x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 } }));
+          const kecYad = (r.kecici || []).filter(b => !VO.danisiqdir(b) && !VO.saxlaIcinde(b, j.ortuk.danisiq)).map(b => ({ metn: b.yazi || b.tip, t: b.t, qutu: { x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 } }));
           const yadlar = [...(!g.ok && /^yad örtük qalıb/.test(g.gecmir || "") && g.yad?.length ? g.yad : []), ...kecYad];
           let duzeldi = false;
           if (yadlar.length && env.VIDEO_DUZELT !== "0") {
             const planAt = t => { try { return planOf(t); } catch { return plan; } };
             const d = await duzeltFn({ file, dur: olcu.dur, yad: yadlar, sil: r.sil, uzler: r.uzler || [], planAt, env, log, uzOrt });
             let araliq = null, kesik = "";
+            if (!d.redd && d.kes.length && j.ortuk.danisiq?.length) d.redd = "danışıq altyazısı olan klipdə vaxt aralığı kəsilmir";
             if (!d.redd && d.kes.length) {
               let ks;
               try { ks = kesSerhedFn(file, olcu.dur, d.kes, Array.isArray(j.ses_qrup?.sozler) ? j.ses_qrup.sozler : null); }
@@ -1989,7 +2000,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           }
           // Keçici örtük kəsilmədisə əvvəlki qayda: qutusu klip boyu təmizlənir və yoxlama bir də (kart qalmasın).
           if (kecYad.length && !duzeldi) {
-            const k = VO.qerar([...r.qutular, ...r.kecici], r.uzler || [], { uzOrt });
+            const k = VO.qerar([...r.qutular, ...r.kecici.filter(b => !VO.saxlaIcinde(b, j.ortuk.danisiq))], r.uzler || [], { uzOrt });
             if (k.redd) g = { gecmir: `yad örtük qalıb: keçici örtük kəsilmədi, klip boyu təmizlənə də bilmir — ${k.redd}` };
             else {
               r.sil = k.sil; j.ortuk = { ...j.ortuk, sil: k.sil }; fs.writeFileSync(xf, JSON.stringify(j, null, 1));
@@ -2011,7 +2022,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           if (g.ok) {
             log(`video: yad örtük — montajdan əvvəl yoxlandı: ${ne}larda yad örtük yoxdur`);
             // Təcili: heç bir örtük/yamaq/kəsik yoxdur — son qapı bu nəticəni təkrar Gemini sorğusu etmədən istifadə edir (video-ortuk.cjs yoxla).
-            if (x.tecili && !g.ortuldu && !(r.sil || []).length && !(r.kecici || []).length) {
+            if (x.tecili && !g.ortuldu && !j.ortuk.danisiq?.length && !(r.sil || []).length && !(r.kecici || []).length) {
               try { const xf = path.join(args.dir, "xeber.json"), j = JSON.parse(fs.readFileSync(xf, "utf8")); fs.writeFileSync(xf, JSON.stringify({ ...j, ortukTemiz: 1 }, null, 1)); }
               catch (e) { log(`::warning::video: ortukTemiz işarəsi yazılmadı (${String(e?.message || e).slice(0, 120)}) — son qapı tam yoxlayacaq`); }
             }
