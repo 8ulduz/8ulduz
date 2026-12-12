@@ -2,35 +2,27 @@
  "v": 1,
  "items": [
   {
-   "id": "89b163203e3de23d",
-   "run": "48996105085",
-   "t": 1797092690,
-   "title": "Almaniyada bütün taburlarda dron müdafiəsi və insansız sistemlər yaradılacaq",
-   "ad": [
-    "krist",
-    "freud"
-   ],
-   "b": [],
-   "i": [],
-   "z": [
-    [
-     "krist",
-     "freud"
-    ],
-    [
-     "krist",
-     "freud"
-    ]
-   ],
-   "y": []
-  },
-  {
    "id": "d511b164a9b9aa79",
    "run": "48999414611",
    "t": 1797094587,
    "title": "Yamac paraşütü idmançısı uçuş zamanı sürət yığdığı anları kameraya qeyd edib.",
    "ad": [],
    "b": [],
+   "i": [],
+   "z": [],
+   "y": []
+  },
+  {
+   "id": "d71719554cfa3944",
+   "run": "49001195736",
+   "t": 1797095656,
+   "title": "Prezident İlham Əliyev Mayami şəhərinə gəlib",
+   "ad": [
+    "mayam"
+   ],
+   "b": [
+    "mayam"
+   ],
    "i": [],
    "z": [],
    "y": []
