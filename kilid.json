@@ -2,35 +2,18 @@
  "v": 1,
  "items": [
   {
-   "id": "c2ce2013a88f673e",
-   "run": "48979246211",
-   "t": 1797083115,
-   "title": "Planarya adlı canlı yarıya bölündükdə belə ölməyərək iki fərdə çevrilə bilir",
-   "ad": [],
-   "b": [],
-   "i": [],
-   "z": [],
-   "y": []
-  },
-  {
-   "id": "0ba9d93295c48d1b",
-   "run": "48980738391",
-   "t": 1797084183,
-   "title": "Ediz Hun kinoteatrda uyğunsuz səhnənin çəkilməsinin qarşısını aldığını danışıb",
+   "id": "22842e19ae9672e7",
+   "run": "48993534214",
+   "t": 1797091419,
+   "title": "Yeni Jaguar elektromobilinin arxa oturacağına giriş nümayiş etdirilib.",
    "ad": [
-    "hun",
-    "ediz"
+    "jagua"
    ],
    "b": [
-    "hun"
+    "jagua"
    ],
    "i": [],
-   "z": [
-    [
-     "ediz",
-     "hun"
-    ]
-   ],
+   "z": [],
    "y": []
   }
  ]
