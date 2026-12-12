@@ -2022,7 +2022,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           if (g.ok) {
             log(`video: yad örtük — montajdan əvvəl yoxlandı: ${ne}larda yad örtük yoxdur`);
             // Təcili: heç bir örtük/yamaq/kəsik yoxdur — son qapı bu nəticəni təkrar Gemini sorğusu etmədən istifadə edir (video-ortuk.cjs yoxla).
-            if (x.tecili && !g.ortuldu && !j.ortuk.danisiq?.length && !(r.sil || []).length && !(r.kecici || []).length) {
+            if (x.tecili && !g.ortuldu && !(r.sil || []).length && !(r.kecici || []).length && !j.ortuk.danisiq?.length) {
               try { const xf = path.join(args.dir, "xeber.json"), j = JSON.parse(fs.readFileSync(xf, "utf8")); fs.writeFileSync(xf, JSON.stringify({ ...j, ortukTemiz: 1 }, null, 1)); }
               catch (e) { log(`::warning::video: ortukTemiz işarəsi yazılmadı (${String(e?.message || e).slice(0, 120)}) — son qapı tam yoxlayacaq`); }
             }
