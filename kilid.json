@@ -2,34 +2,23 @@
  "v": 1,
  "items": [
   {
-   "id": "97fc9d9d12669fb5",
-   "run": "48861092909",
-   "t": 1797019628,
-   "title": "Anqara şəhərində bir restoranda ət yeməyə gələn Əhmət Yenilməzə böyük qazanla ət təqdim edilib",
+   "id": "ae47e20920c028d5",
+   "run": "48933207493",
+   "t": 1797052446,
+   "title": "Şirvanda qəzalı beşmərtəbəli yaşayış binası uçub",
    "ad": [
-    "əhmət",
-    "yenil"
+    "şirva"
    ],
    "b": [
-    "əhmət",
-    "yenil"
+    "şirva"
    ],
-   "i": [],
-   "z": [
-    [
-     "əhmət",
-     "yenil"
-    ],
-    [
-     "əhmət",
-     "yenil"
-    ],
-    [
-     "əhmət",
-     "yenil"
-    ]
+   "i": [
+    "təxliyə"
    ],
-   "y": []
+   "z": [],
+   "y": [
+    "şirva"
+   ]
   }
  ]
 }
