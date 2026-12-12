@@ -270,7 +270,20 @@ function izBirlesdir(list, yeni, now = Date.now()) {
 }
 // Bir fərqi tətbiq edir: state (yaddaşdakı obyekt), Gemini dəftəri (sayğaclar toplanır), klip izləri (fayl).
 function birFerq(d, { state, env = process.env, now = Date.now() } = {}) {
-  if (state && d.state?.length) tetbiq(state, d.state);
+  if (state && d.state?.length) {
+    // FB/IG nəticələri fərqli işlərdən və istənilən ardıcıllıqla gələ bilər.
+    // Təsdiqlənmiş paylaşımı əvvəl başlayan işin gecikmiş cavabı geri açmır.
+    const evvel = new Map();
+    for (const { p } of d.state) if (p?.[0] === "sq" && p[1] && state.sq?.[p[1]]?.s) {
+      evvel.set(p[1], { ...state.sq[p[1]] });
+    }
+    tetbiq(state, d.state);
+    for (const [id, old] of evvel) {
+      const e = state.sq[id];
+      const nets = [...new Set([old.nets, e.nets].filter(Boolean).flatMap(n => n.split("+")))];
+      state.sq[id] = { ...old, s: 1, p: 0, ...(nets.length ? { nets: nets.join("+") } : {}) };
+    }
+  }
   if (d.gemini) GS.ferqTetbiq(d.gemini, { env, now });
   if (d.iz?.length && env.VIDEO_IZ_FAYL) {
     const yeni = d.iz.flatMap(op => (Array.isArray(op?.p) && !op.p.length && Array.isArray(op.a) ? op.a : []));

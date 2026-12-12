@@ -1052,6 +1052,14 @@ X-in gecikməsinin əsas hissəsi X yazıçısının hesab növbəsidir (hər Vi
 
 ## Sahibin növbəsi (sahib, 2026-12-01)
 
+### Növbə və paylaşım təsdiqi (12.12.2026)
+
+- Bot X nömrəsini, Telegram üçün `tg-…`, Instagram üçün `ig-…` açarını seçimdən nəticəyə qədər saxlayır. Paylaşım təsdiqlənəndə digər işdən gec gələn seçim həmin qeydi geri açmır.
+- Avtomatik X, dünya və kanal videolarında dərc vaxtı bilinməyən və ya ilk dərcdən dörd dəqiqəsi bitən namizədlər yükləmədən əvvəl çıxır. Başlıq yoxlanarkən müddət bitərsə yalnız həmin seçim geri alınır.
+- Facebook və Instagram üzrə son 60 dəqiqənin həddi ayrı hesablanır. Hər hesabda ən çox dörd video gedir. Facebook-un iki siyahısında görünən eyni video bir dəfə sayılır.
+- Facebook emalı təsdiqləməyibsə və ya dərc sorğusunun cavabı itibsə, sistem uğur yazmır və dərhal yeni yükləmə planlamır. Növbənin sonrakı cəhdi yenə hesabdakı paylaşımları yoxlayır.
+- Yoxlama üçün `tests/sahib-paylasim.test.cjs`, `tests/tecili.test.cjs` və `tests/video-turkiye.test.cjs` sınaqlarını işlədin. Canlı işdə seçim, montaj, son yoxlama və hər şəbəkənin təsdiqini ayrı izləyin. İşin uğurla bitməsi təkbaşına paylaşımı təsdiqləmir.
+
 Sahib saytın Videolentindəki 14 «Çox baxılan» videonu göstərib yazdı: «Bunların hamısına keyfiyyətli video hazırlansın. Əskiksiz olmalarına diqqət et. Növbə ilə bütün hesablarda paylaşılar.»
 
 - **Siyahı:** `.github/video-sahib.json`. Sahibin hər videosu üçün bir element var. Element paylaşımın lazımi sahələrini özü daşıyır, çünki `data/reels.json` 1 000 videodur və köhnələri düşür. Sahələr:
@@ -1143,7 +1151,7 @@ Türkiyə videolarının çoxu dünya yolundandır: TGRT, Sabah, A Haber, Mynet,
 1. **Azərbaycan xəbəri deyil.** Mətndə Azərbaycan, Bakı, azərbaycanlı, Əliyev, Qarabağ, Naxçıvan və s. varsa — yox. Azərbaycan–Türkiyə ikitərəfli xəbəri (məs. Azərbaycan rəsmisinin Ankara səfəri, türk müğənninin Bakıda çıxışı) Azərbaycan xəbəridir.
 2. **Mətndə Türkiyə adı.** Başlıqda və ya mətndə Türkiyə, türk…, 70-dən çox şəhər, bölgə və İstanbul rayonu, Ərdoğan, TBMM, türk klubları varsa — bəli. Çoxmənalı sözlər siyahıda yoxdur: Ordu, Van, Batman, Aydın, Ağrı, Karaman.
 3. **Türkiyə mənbəsi.** Mənbə Türkiyə saytıdır (TRT, TGRT, DHA, CNN Türk, Hürriyet, Yeni Şafak, Sabah, A Haber, Mynet, Takvim, Türkiye Gazetesi …) və ya türk X/Instagram hesabıdır, və mətndə başqa ölkə və ya mövzu adı yoxdur — bəli. TRT-nin Ukrayna xəbəri Türkiyə haqqında deyil.
-4. **Türkcə danışıq** — yalnız dünya, X və hesab videosunda. Whisper azərbaycanca danışığı tez-tez «tr» tanıyır: ölçüdə yerli kanal və xəbər videolarından 7-si yalnız buna görə yalançı tutulurdu (metro, Xızı, Qaradağ), ona görə onlarda bu siqnal işlədilmir.
+4. **Türkcə danışıq** dünya, X xəbəri və hesab videosunda əlavə əlamətdir. X-də maraqlı, elm, texnika, yemək və kino videolarında təkcə danışığın dili kifayət etmir. Mətndəki yer və mənbə qaydaları saxlanılır. Yerli kanal və xəbərlərdə danışığın dili nəzərə alınmır.
 
 **Pay:**
 - Bakı günü ərzində Türkiyə haqqında ən çox `VIDEO_TURKIYE_GUNDE` (2) video.

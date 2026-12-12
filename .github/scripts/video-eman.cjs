@@ -19,7 +19,7 @@ const statusId = s => String(s || "").match(/status\/(\d{5,25})/)?.[1] || "";
 // Elementin bütün nömrələri/ünvanları: id, sahibId, sahib (sətir), X status nömrəsi, mənbə ünvanı.
 function adlar(x) {
   const ids = new Set(), urls = new Set();
-  for (const v of [x?.id, x?.sahibId, typeof x?.sahib === "string" ? x.sahib : "", statusId(x?.sourceUrl), statusId(x?.link), statusId(x?.url)]) if (v && /^\w{5,40}$/.test(String(v))) ids.add(String(v));
+  for (const v of [x?.id, x?.sahibId, typeof x?.sahib === "string" ? x.sahib : "", statusId(x?.sourceUrl), statusId(x?.link), statusId(x?.url)]) if (v && /^(?:\w{5,40}|(?:tg|ig)-[A-Za-z0-9_.-]{2,80})$/.test(String(v))) ids.add(String(v));
   for (const v of [x?.sourceUrl, x?.link, x?.url, x?.mUrl]) if (v) urls.add(String(v).replace(/[?#].*$/, "").replace(/\/+$/, ""));
   return { ids, urls };
 }
