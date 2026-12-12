@@ -2,30 +2,19 @@
  "v": 1,
  "items": [
   {
-   "id": "d71719554cfa3944",
-   "run": "49001195736",
-   "t": 1797095656,
-   "title": "Prezident İlham Əliyev Mayami şəhərinə gəlib",
+   "id": "ad60178691e3d631",
+   "run": "49010551793",
+   "t": 1797101668,
+   "title": "Birinci Dünya müharibəsində hərbçilərin istifadə etdiyi səngərlərin qurulma qaydaları göstərilib",
    "ad": [
-    "mayam"
+    "dünya",
+    "şimal",
+    "isveç"
    ],
    "b": [
-    "mayam"
+    "dünya"
    ],
    "i": [],
-   "z": [],
-   "y": []
-  },
-  {
-   "id": "f5c9cfdb0ceb1e24",
-   "run": "49002437513",
-   "t": 1797097374,
-   "title": "Təyyarələrin havada necə toqquşmadığı izah edilir",
-   "ad": [],
-   "b": [],
-   "i": [
-    "saxlanıldı"
-   ],
    "z": [],
    "y": []
   }
