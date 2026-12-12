@@ -106,3 +106,47 @@ test("sahib queue: a «tekrar» entry { id, tekrar } in video-sahib.json reopens
     assert.deepEqual(VD.sahibGiris(state, bot.id, items), { tk: Math.floor(tk / 1000) });
   } finally { mock.timers.reset(); fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+test("sahib-bot: generated copy is retried without a permanent frame ban, notification is never empty", () => {
+  const reason = "X videosu: ötürülür (əlavə mətn yoxlamadan keçmədi: qan və ya meyit sözü) — @sample: ";
+  const st = {};
+  assert.equal(VD.sahibQati(reason), false);
+  assert.equal(VD.sahibBizim(reason), true);
+  assert.equal(VD.sahibRedd(st, "123456", reason, NOW), false);
+  assert.equal(st.emn?.["123456"], undefined);
+  assert.equal(SB.sebebNovu(reason).nov, "metn");
+  for (const text of [reason, "X videosu: ötürülür (digər səbəb) — @sample: mətn", null, "(.)"]) {
+    assert.match(SB.sebebDost(text), /paylaşılmadı[.:] .*[\p{L}]/iu);
+  }
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sahib-redd-"));
+  try {
+    const file = path.join(dir, "state.json"), t = NOW / 1000;
+    const stale = { n: 3, t, qati: 1, sebeb: reason }, real = { n: 3, t, qati: 1, sebeb: "kadr: qan və ya meyit görünür" };
+    fs.writeFileSync(file, JSON.stringify({ sq: { a: stale, b: real }, emn: { a: stale, b: real } }));
+    const loaded = SV.readState(file, NOW);
+    assert.equal(loaded.sq.a.n, 0);
+    assert.equal(loaded.emn.a, undefined);
+    assert.deepEqual(loaded.emn.b, real);
+    assert.deepEqual(loaded.sq.b, real);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("sahib-bot: rolling back a different candidate keeps the earlier rejection and drops only the pending selection", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sahib-snap-"));
+  const state = { sq: {}, skip: {}, v: {} }, env = { VIDEO_DOGRULA: "1", VIDEO_AI: "0", VIDEO_PAYLAS: "0" };
+  const log = () => {};
+  try {
+    await SV.dogrulaSec({ dir, state, now: NOW, env }, { log }, {
+      secFn: async () => {
+        SV.sahibXeta(state, "123456", "kadr: qan və ya meyit görünür", NOW, log, { env });
+        state.sq["654321"] = { p: NOW / 1000 };
+        return { id: "second", sahib: "654321", title: "test" };
+      },
+      yoxlaFn: async () => ({ gozle: "kvota" })
+    });
+    assert.equal(state.sq["123456"].qati, 1);
+    assert.ok(state.emn["123456"]);
+    assert.equal(state.sq["654321"], undefined);
+    assert.equal(VD.sahibNovbe(state, NOW, { items: [{ id: "123456" }] }).item, null);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});

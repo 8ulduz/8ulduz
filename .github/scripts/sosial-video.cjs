@@ -342,9 +342,15 @@ function ilkGor(state, id, now) {
 function readState(file, now) {
   let s = {};
   try { s = JSON.parse(fs.readFileSync(file, "utf8")) || {}; } catch {}
+  // Əvvəl generatorun söz xətası kadr rəddi kimi yazılırdı. Yalnız səhv
+  // təsnif olunmuş qeydlər yenidən tam yoxlamaya buraxılır.
+  const emn = Object.fromEntries(Object.entries(s.emn || {}).filter(([, e]) => e && !VE.metnXetasi(e.sebeb)));
+  for (const [id, e] of Object.entries(s.sq || {})) {
+    if (e?.qati && !e.s && !emn[id] && VE.metnXetasi(e.sebeb)) s.sq[id] = { t: e.t, tk: e.tk, n: 0, bizim: 1 };
+  }
   const sec = now / 1000, keep = o => Object.fromEntries(Object.entries(o && typeof o === "object" ? o : {}).filter(([, t]) => sec - t < KEEP_S));
   const uzun = (o, gun) => Object.fromEntries(Object.entries(o && typeof o === "object" ? o : {}).filter(([, t]) => sec - t < gun * 86400));
-  return { v: keep(s.v), skip: keep(s.skip), t: keep(s.t), facebook: keep(s.facebook), instagram: keep(s.instagram), klip: keep(s.klip), hava: keep(s.hava), m: keep(s.m), dv: keep(s.dv), dm: keep(s.dm), xv: keep(s.xv), xm: keep(s.xm), tv: keep(s.tv), iv: keep(s.iv), km: keep(s.km), q: keep(s.q), qy: keep(s.qy),
+  return { ...(Object.keys(emn).length ? { emn } : {}), v: keep(s.v), skip: keep(s.skip), t: keep(s.t), facebook: keep(s.facebook), instagram: keep(s.instagram), klip: keep(s.klip), hava: keep(s.hava), m: keep(s.m), dv: keep(s.dv), dm: keep(s.dm), xv: keep(s.xv), xm: keep(s.xm), tv: keep(s.tv), iv: keep(s.iv), km: keep(s.km), q: keep(s.q), qy: keep(s.qy),
     // Hesab videosu (video-hesab.cjs): arxivdən də götürür — gedən video 400 gün (hv), rədd olunan 60 gün (hx) yadda qalır; hc: hesabın
     // arxiv kursoru, hs: hesab → son videosunun vaxtı (eyni hesab dalbadal getmir), hu: Graph API istifadəsinin son ölçüsü,
     // ho: hesab → { n, t } — klipi dalbadal yad örtükdən rədd olunan hesab (VHS.ortukReddi; paylaşılanda sıfırlanır).
@@ -988,6 +994,8 @@ async function sahibSec({ now, state, env, fetch: f, policy, dir, log, post, haz
 }
 // sira: Türkiyənin sırası (turkiyeSira) — cəhd sayılmır, SAHIB_ARA_DEQ sonra yenidən (Azərbaycan videosu gedəndən sonra keçir).
 function sahibXeta(state, id, sebeb, now, log, { tr = false, sira = false, env = process.env, fetch: f = globalThis.fetch } = {}) {
+  const evvel = VD.sahibGiris(state, id);
+  if (evvel.s || (!evvel.bizim && Number(evvel.n) >= VD.SAHIB_CEHD)) return;
   const son = VD.sahibRedd(state, id, sebeb, now, sira ? { gec: true } : { tr });
   const e = state.sq?.[id] || {}, gec = sira || (!tr && VD.SAHIB_GEC.test(VD.sebebOzu(sebeb)));
   // Sahibin Telegram tapşırığı son cəhddə də keçmədi: səbəb sahibə yazılır (sahib-bot.cjs getmedi; SAHIB_TELEGRAM + TELEGRAM_BOT_TOKEN).
@@ -1692,6 +1700,23 @@ async function basliqDuzelt(x, { dir, env = process.env, fetch: f = globalThis.f
 // sorğu ilə tutuşdurulur; keçməsə sübutdan yenidən yazılır, sonra hərfi başlıq. Sahibin elementi bu səbəbdən rədd edilmir (gözləyir,
 // cəhd sayılmır); başqası saxlanılır — eyni dövrədə növbəti namizəd. Yoxlama sorğusu işləməsə (kvota) adi element 45 dəq sonra yenidən.
 // Hökm xeber.json «dogrula»-ya yazılır (nömrə + klip izi + imza) — paylas onu yoxlayır. VIDEO_DOGRULA=1 (iş axını canlıda açır).
+// Başqa namizədi geri alanda növbədə artıq verilmiş qərarlar itmir.
+// Yalnız bu namizədə yazılmış «paylaşılır» nişanı geri alınır.
+function secimiQaytar(state, snap, x) {
+  const sq = { ...(snap.sq || {}), ...(state.sq || {}) };
+  const id = String(x.sahibId || x.sahib || "");
+  if (id && sq[id]?.p && !sq[id].s) {
+    if (snap.sq?.[id]) sq[id] = snap.sq[id];
+    else delete sq[id];
+  }
+  const keep = { sq };
+  for (const key of ["skip", "hx", "kx", "kk", "kp", "kd", "emn", "gs"]) {
+    if (state[key] || snap[key] || key === "skip") keep[key] = { ...snap[key], ...state[key] };
+  }
+  if (state.kg) keep.kg = state.kg;
+  for (const key of Object.keys(state)) delete state[key];
+  Object.assign(state, snap, keep);
+}
 const DOGRULA_CEHD = 2;
 async function dogrulaSec(args, opts = {}, { secFn = ortukluSec, yoxlaFn = VDG.yoxla, aiFn = VAI.yoxla, ilk = null, snap: snap1 = null } = {}) {
   const env = args.env || process.env, log = opts.log || console.log;
@@ -1715,9 +1740,7 @@ async function dogrulaSec(args, opts = {}, { secFn = ortukluSec, yoxlaFn = VDG.y
       // Qəti rədd: sahibin elementi də (sahibin açıq tələbi). Klipin izi saxlanır — başqa hesabdan eyni klip Gemini-siz rədd edilir.
       log(`::warning::video: SI qapısı — paylaşılmır: ${ai.redd.slice(0, 300)} — ${S.clean(j.title)}`);
       try { const fl = j.menbeVideo?.file ? path.join(args.dir, j.menbeVideo.file) : ""; if (fl) VO.izYaz(fl, ai.redd.slice(0, 150), { env }); } catch {}
-      const keep = Object.fromEntries(["skip", "hx", "kx", "kk", "kp", "kd"].map(k => [k, { ...(args.state[k] || {}) }])), kg = args.state.kg;
-      for (const k of Object.keys(args.state)) delete args.state[k];
-      Object.assign(args.state, snap, Object.fromEntries(Object.entries(keep).map(([k, v]) => [k, { ...(snap[k] || {}), ...v }])), kg ? { kg } : {});
+      secimiQaytar(args.state, snap, x);
       args.state.skip[x.id] = Math.floor(args.now / 1000);
       if (x.sahib && env.VIDEO_PAYLAS !== "0") sahibXeta(args.state, x.sahib, ai.redd, args.now, log, { env, fetch: args.fetch });   // video-dunya.cjs SAHIB_QATI: ilk rədddə bağlanır, sahibin botuna səbəb yazılır
       for (const f of ["xeber.json", x.menbeVideo?.file].filter(Boolean)) fs.rmSync(path.join(args.dir, f), { force: true });
@@ -1737,9 +1760,7 @@ async function dogrulaSec(args, opts = {}, { secFn = ortukluSec, yoxlaFn = VDG.y
     }
     const sebeb = String(r?.saxla || r?.gozle || "bilinmir");
     log(`::warning::video: başlığın dəqiqliyi — ${r?.saxla ? "saxlanıldı, paylaşılmır" : "yoxlanmadı, gözləyir"}: ${sebeb.slice(0, 300)} — ${S.clean(x.title)}`);
-    const keep = Object.fromEntries(["skip", "hx", "kx", "kk", "kp", "kd"].map(k => [k, { ...(args.state[k] || {}) }])), kg = args.state.kg;
-    for (const k of Object.keys(args.state)) delete args.state[k];
-    Object.assign(args.state, snap, Object.fromEntries(Object.entries(keep).map(([k, v]) => [k, { ...(snap[k] || {}), ...v }])), kg ? { kg } : {});
+    secimiQaytar(args.state, snap, x);
     if (r?.saxla) args.state.skip[x.id] = Math.floor(args.now / 1000);
     else if (!x.sahib) MV.gecYaz(args.state, x.id, args.now, MV.GEC_DEQ, sebeb.slice(0, 160));
     // Sahibin elementi: rədd deyil — «müvəqqəti» (cəhd sayılmır, sahibə «getmədi» yazılmır), növbəti dövrədə yenidən.
@@ -1995,11 +2016,9 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     if (ortukRedd) izYaz(file, redd, { env: x.sahib ? { ...env, VIDEO_IZ: "0" } : env });
     if (ortukRedd && x.tur === "kanal") args.evez.n++;
     log(`video: ${trk?.redd || usq ? "namizəd" : "klip"} götürülmür (${redd}) — ${x.title}; növbəti namizəd`);
-    const skip = { ...(args.state.skip || {}) };   // bu cəhddə ötürülən namizədlər yadda qalsın (bir də yoxlanmasın)
-    const hx = { ...(args.state.hx || {}) };       // hesab videosunun rədləri (video-hesab.cjs, 60 gün): geri qaytarmada itməsin
-    const kx = { ...(args.state.kx || {}), ...(x.tur === "kino" ? { [x.id]: Math.floor(args.now / 1000) } : {}) }, kk = { ...(args.state.kk || {}) }, kp = { ...(args.state.kp || {}) }, kd = { ...(args.state.kd || {}) }, kg = args.state.kg;   // kino (video-kino.cjs)
-    for (const k of Object.keys(args.state)) delete args.state[k];
-    Object.assign(args.state, snap, { skip: { ...(snap.skip || {}), ...skip, [x.id]: Math.floor(args.now / 1000) }, hx: { ...(snap.hx || {}), ...hx }, kx: { ...(snap.kx || {}), ...kx }, kk: { ...(snap.kk || {}), ...kk }, kp: { ...(snap.kp || {}), ...kp }, kd: { ...(snap.kd || {}), ...kd }, ...(kg ? { kg } : {}) });
+    secimiQaytar(args.state, snap, x);
+    args.state.skip[x.id] = Math.floor(args.now / 1000);
+    if (x.tur === "kino") (args.state.kx ||= {})[x.id] = Math.floor(args.now / 1000);
     if (x.tur === "hesab") VHS.ortukReddi(args.state, x, args.now);
     // Sahibin növbəsi: səbəb jurnala, Türkiyə payı cəhd sayılmır (sabah).
     if (x.sahib && env.VIDEO_PAYLAS !== "0") sahibXeta(args.state, x.sahib, redd, args.now, log, { tr: Boolean(trk?.redd) && !trk.sira, sira: Boolean(trk?.sira) });

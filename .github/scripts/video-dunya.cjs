@@ -688,7 +688,7 @@ async function xEsli(x, f, gozle = 1500) {
 // { gec: səbəb } (indi yoxlamaq olmur: açar yoxdur, Gemini və ya paylaşımın mətni alınmadı — növbəti dövrədə yenidən).
 // yazi: danışığın yazısı (video-yazi.cjs) — verilibsə mənbə paylaşımın mətni + yazıdır, mətnin qısalığı rədd səbəbi deyil.
 // esli: əvvəlki çağırışda alınmış mətn (bir də soruşulmasın).
-async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy, log = console.log, D = dil(), yazi = "", yaziDil = "", fayl = "", esli: hazir = null, seqmentler = [], gorunti = false, sahib = false } = {}) {
+async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy, log = console.log, D = dil(), yazi = "", yaziDil = "", fayl = "", esli: hazir = null, seqmentler = [], gorunti = false, sahib = false, metnTekrar = false } = {}) {
   let izah = clean(c.c) ? xIzah(c.c) : "";
   if (!env.GEMINI_API_KEY) return { gec: "GEMINI_API_KEY yoxdur" };
   const esli = hazir != null ? hazir : await xEsli(c.x, f, num(env.X_ESLI_GOZLE_MS, 1500));
@@ -707,7 +707,9 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
   }
   if (esli.length < (gorunti ? X_ESLI_GORUNTU : X_ESLI_MIN) && !yazi) return { yox: `paylaşımın mətni qısadır (${esli.length} simvol)`, esli };
   const menbe = [esli, izah, yazi].filter(Boolean).join(" ");
-  const raw = await VS.gemini(xPromptOf(izah, esli, c.x.a, D, yazi, yaziDil, seqmentler, gorunti), env.GEMINI_API_KEY, f, log, env, { kes: true, kesId: c?.id || "" });
+  const prompt = xPromptOf(izah, esli, c.x.a, D, yazi, yaziDil, seqmentler, gorunti);
+  const qeyd = metnTekrar ? "\nƏvvəlki izah söz yoxlamasından keçmədi. İzahı və əlavə mətni mənbədə təsdiqlənən faktlarla yenidən yaz. Elmi mövzuda dəqiq terminlər işlət. Zorakılığı gizlətmə, məna və tərcüməni dəyişmə. Uyğun izah mümkün deyilsə elave boş olsun." : "";
+  const raw = await VS.gemini(prompt + qeyd, env.GEMINI_API_KEY, f, log, env, { kes: !metnTekrar, kesId: c?.id || "" });
   if (raw == null) return { gec: "Gemini cavab vermir" };
   let elave = "", jj = null;
   try { jj = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); elave = VS.dilLatin(clean(jj?.elave)); } catch {}
@@ -787,6 +789,7 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
         iz = el;
       }
     }
+    if (kenar?.test(iz)) return { yox: "əlavə mətn yoxlamadan keçmədi: qan və ya meyit sözü", esli };
     if (iz.length >= X_IZAH_MIN && iz.length <= 160 && !policy({ id: c.id, kind: "x", title: iz, summary: iz, category: "dunya", lang: D.lent.dil, source: clean(c.x.n) || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}` })) {
       log(`X videosu: «elave» boşdur — ikinci cümlə kadrdan (kadr yoxlaması)`);
       const qisa = await VS.qisaSigan(jj?.qisa, [esli, yazi].filter(Boolean).join(" "), env, { title: iz, text: xIzah(iz), log }, f);
@@ -866,6 +869,10 @@ async function xMetn(c, { env = process.env, fetch: f = globalThis.fetch, policy
       const d2 = await dovre(d.title, t2);
       d = d2.why ? { ...d2, why: `${d2.why} (ikinci cavabda)` } : d2;
     }
+  }
+  if (d.why === "qan və ya meyit sözü" && !metnTekrar && env.GEMINI_API_KEY) {
+    log("X videosu: əlavə mətn söz yoxlamasından keçmədi — mənbədən bir dəfə yenidən hazırlanır");
+    return xMetn(c, { env: { ...env, GEMINI_KES: "0" }, fetch: f, policy, log, D, yazi, yaziDil, fayl, esli, seqmentler, gorunti, sahib, metnTekrar: true });
   }
   if (d.why) return { yox: `əlavə mətn yoxlamadan keçmədi: ${d.why}`, esli };
   // Tam tərcümə: xarici danışıq varsa hər hissənin tərcüməsi — dil qapısı və qayda (yad hərf, xarici mənbə, qan).
@@ -1216,14 +1223,14 @@ const SAHIB_QATI = /video süni intellektlə hazırlanıb|sərt qapı|kadrda (?:
 // Səbəbin öz mətni (sahib-bot.cjs sitatsiz ilə eyni): «…» sitatları (tərcümə sətri, başlıq) və mənbənin mətni (« — @hesab: …») çıxarılır —
 // sitatdakı «uşaq» sözü qapı hökmü deyil (2026-12-07, @Rainmaker1973: tərcümə rəddi botda «azyaşlı qaydası» kimi getdi).
 const sebebOzu = sebeb => String(sebeb || "").replace(/«[^»]*»/g, "«»").replace(/ — @[\w.]+:.*$/s, "");
-const sahibQati = sebeb => { const s = sebebOzu(sebeb); return !SAHIB_GEC.test(s) && !/yoxlanmadı|cavab verm(?:ir|ədi)/.test(s) && SAHIB_QATI.test(s); };
+const sahibQati = sebeb => { const s = sebebOzu(sebeb); return !VE.metnXetasi(s) && !SAHIB_GEC.test(s) && !/yoxlanmadı|cavab verm(?:ir|ədi)/.test(s) && SAHIB_QATI.test(s); };
 // Bizim xətamız (koordinator, 2026-12-07 — #733 birləşməmişdən başlayan iş sahibin a və b elementlərini köhnə kodla 3-cü dəfə sınadı və
 // bağladı): başlıq, tərcümə, montaj/paylaşım yarımçıq, yoxlama aləti cavab vermədi — namizədin günahı yoxdur. Belə cəhd sayılır, amma
 // SAHIB_CEHD-dən sonra element BAĞLANMIR: SAHIB_BIZIM_ARA_DEQ-dən bir yenidən sınanır; sahibə bir dəfə (SAHIB_CEHD-ci cəhddə) düz yazılır
 // (sahib-bot.cjs sebebNovu: «bu bizim texniki xətamızdır, video yenidən hazırlanacaq»). Qapı hökmü (qati) və digər rədd əvvəlki kimidir.
 const SAHIB_BIZIM = /tərcümə|başlıq 2 sətrə sığmır|başlıq \d+ simvoldur|başlıq yarımçıqdır|qısa başlıq|paylaşmadan bitdi|yoxlanmadı|cavab verm(?:ir|ədi)/;
 const SAHIB_BIZIM_ARA_DEQ = 360;
-const sahibBizim = sebeb => !sahibQati(sebeb) && SAHIB_BIZIM.test(sebebOzu(sebeb));
+const sahibBizim = sebeb => !sahibQati(sebeb) && (VE.metnXetasi(sebeb) || SAHIB_BIZIM.test(sebebOzu(sebeb)));
 function sahibRedd(state, id, sebeb, now, { tr = false, gec = SAHIB_GEC.test(sebebOzu(sebeb)), qati = sahibQati(sebeb), bizim = !qati && sahibBizim(sebeb) } = {}) {
   const sq = (state.sq ||= {}), e = sahibGiris(state, id), t = Math.floor(now / 1000);
   if (tr) { sq[id] = { ...e, tr: bakuGun(now), t }; return false; }

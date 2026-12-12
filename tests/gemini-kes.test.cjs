@@ -60,7 +60,8 @@ test("answer cache: only first questions opt in (text requests of news/world/X/c
   const oku = f => fs.readFileSync(path.join(__dirname, "..", ".github", "scripts", f), "utf8");
   const dunya = oku("video-dunya.cjs"), kanal = oku("video-kanal.cjs"), hesab = oku("video-hesab.cjs"), ssenari = oku("video-ssenari.cjs"), menbe = oku("video-menbe.cjs"), ortuk = oku("video-ortuk.cjs"), yazi = oku("video-yazi.cjs");
   assert.match(dunya, /VS\.gemini\(promptOf\(list\), env\.GEMINI_API_KEY, f, log, env, \{ kes: true(, kesId: [^}]*)? \}\)/, "dünya seçimi");
-  assert.match(dunya, /VS\.gemini\(xPromptOf\([^)]*\), env\.GEMINI_API_KEY, f, log, env, \{ kes: true(, kesId: [^}]*)? \}\)/, "X mətni");
+  assert.match(dunya, /const prompt = xPromptOf\([^)]*\);[\s\S]*?VS\.gemini\(prompt \+ qeyd, env\.GEMINI_API_KEY, f, log, env, \{ kes: !metnTekrar, kesId: c\?\.id \|\| "" \}\)/, "X mətni yalnız ilk sorğuda keşlənir");
+  assert.match(dunya, /return xMetn\(c, \{ env: \{ \.\.\.env, GEMINI_KES: "0" \}, .*metnTekrar: true \}\)/, "mətnin ikinci variantı keşdən gəlmir");
   assert.match(dunya, /VS\.gemini\(xSayPromptOf\([^)]*\), env\.GEMINI_API_KEY, f, log, env\)/, "cümlə sayının təkrarı keşlənmir");
   assert.match(kanal, /VS\.gemini\(promptOf\(c, D\), env\.GEMINI_API_KEY, f, log, env, \{ kes: true(, kesId: [^}]*)? \}\)/);
   assert.match(hesab, /promptOf\(c, D\), env\.GEMINI_API_KEY, f, log, env, \{ kes: true(, kesId: [^}]*)? \}\)/);
