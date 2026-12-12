@@ -336,6 +336,18 @@ function save(file, state) {
   fs.renameSync(file + ".tmp", file);
 }
 
+// Eyni concurrency qrupunda hazır yeni buraxılış varsa əvvəlki sessiya vəziyyəti saxlayıb yerini verir.
+async function yeniBot(env = process.env, f = globalThis.fetch) {
+  if (!env.GH_TOKEN || !env.GITHUB_RUN_ID || !env.GITHUB_REPOSITORY || !env.GITHUB_SHA) return false;
+  try {
+    const r = await f("https://api.github.com/repos/" + env.GITHUB_REPOSITORY + "/actions/workflows/izle.yml/runs?branch=main&per_page=10",
+      { headers:{ authorization:"Bearer " + env.GH_TOKEN }, signal:AbortSignal.timeout(3000) });
+    if (!r.ok) return false;
+    return (await r.json()).workflow_runs.some(x => x.status === "pending" && x.event === "push" && x.head_branch === "main" &&
+      Number(x.id) > Number(env.GITHUB_RUN_ID) && x.head_sha && x.head_sha !== env.GITHUB_SHA);
+  } catch { return false; }
+}
+
 async function main(root) {
   const token = process.env.TELEGRAM_BOT_TOKEN, file = process.env.IZLE_STATE || path.join(root, ".izle/state.json");
   const until = Date.now() + Number(process.env.IZLE_RUN_MS || 50 * 60e3);
@@ -352,6 +364,7 @@ async function main(root) {
   // Sahibin Telegram əmrləri (sahib-bot.cjs): getUpdates-in yeganə istehlakçısı bu dövrədir — sahibin mesajı (SAHIB_TELEGRAM) və /men
   // ora ötürülür, qalanı oxucu axınıdır (handle). SAHIB_TELEGRAM boşdursa sahib rejimi bağlıdır (yalnız /men cavab alır).
   const sb = SB.kontekst({ env: process.env, state, app, root, token, tg: m => call(token, m) });
+  let sonVersiya = Date.now();
   while (Date.now() < until) {
     const up = await call(token, { method: "getUpdates", offset: state.offset, timeout: 25, allowed_updates: ["message", "callback_query"] }).catch(() => ({}));
     if (!up?.ok) await new Promise(r => setTimeout(r, 5000)); // şəbəkə və ya başqa getUpdates: dövr boş fırlanmasın
@@ -394,11 +407,15 @@ async function main(root) {
         save(file, state); lastSave = Date.now();   // buraxılış iki dəfə getməsin (iş yarıda kəsilsə də)
       }
     }
+    if (Date.now() - sonVersiya >= 60000) {
+      sonVersiya = Date.now();
+      if (await yeniBot()) { console.log("izlə: yeni bot növbədədir, vəziyyət saxlanılır"); break; }
+    }
     if (Date.now() - lastSave >= SAVE_EVERY_MS) { save(file, state); lastSave = Date.now(); }
   }
   save(file, state);
   console.log(`izlə: ${sent} xəbər göndərildi, ${Object.keys(state.subs).length} oxucu`);
 }
 
-module.exports = { call, OXU_METOD, catalog, handle, deliveries, newState, storyUrl, keyOf, kwTopic, MAX_TOPICS, dueEdition, pickTop, digestMessages, DIGEST_LANGS, TEXT, chatLang, loadTr, topicLangs, mergeLangFeeds };
+module.exports = { yeniBot, call, OXU_METOD, catalog, handle, deliveries, newState, storyUrl, keyOf, kwTopic, MAX_TOPICS, dueEdition, pickTop, digestMessages, DIGEST_LANGS, TEXT, chatLang, loadTr, topicLangs, mergeLangFeeds };
 if (require.main === module) main(path.resolve(process.argv[2] || ".")).catch(e => { console.error("izlə:", e?.message || e); process.exitCode = 1; });
