@@ -1338,7 +1338,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
     async sonlar(f) {
       const out = [];
       for (const e of ["video_reels", "videos"]) {
-        const r = await f(`${root}${page}/${e}?fields=description,created_time,id&limit=25&access_token=${encodeURIComponent(this.token)}`, { signal: AbortSignal.timeout(15000) }).then(json).catch(e2 => ({ error: { message: String(e2?.message || e2) } }));
+        const r = await S.oxuJSON(f, `${root}${page}/${e}?fields=description,created_time,id&limit=25&access_token=${encodeURIComponent(this.token)}`, { siyahi: "data" });
         if (!Array.isArray(r?.data)) throw new Error(`${e}: ${JSON.stringify(r?.error?.message || r).slice(0, 160)}`);
         for (const v of r.data) out.push({ id: v.id, t: Date.parse(v.created_time), metn: String(v.description || ""), tip: "video" });
       }
@@ -1386,7 +1386,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
     },
     // Hesabın öz son mediaları (platformaTekrar) — [{ t (ms), metn }]. Oxunmasa xəta.
     async sonlar(f) {
-      const r = await f(`${root}${encodeURIComponent(this.ig)}/media?fields=caption,timestamp,media_type,id&limit=25&access_token=${encodeURIComponent(this.token)}`, { signal: AbortSignal.timeout(15000) }).then(json).catch(e => ({ error: { message: String(e?.message || e) } }));
+      const r = await S.oxuJSON(f, `${root}${encodeURIComponent(this.ig)}/media?fields=caption,timestamp,media_type,id&limit=25&access_token=${encodeURIComponent(this.token)}`, { siyahi: "data" });
       if (!Array.isArray(r?.data)) throw new Error(`media: ${JSON.stringify(r?.error?.message || r).slice(0, 160)}`);
       return r.data.map(m => ({ id: m.id, t: Date.parse(m.timestamp), metn: String(m.caption || ""), tip: m.media_type && m.media_type !== "VIDEO" ? "sekil" : "video" }));
     },
@@ -2686,7 +2686,11 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
         if (vaxt()) return vaxt();
         if (env.VIDEO_PLATFORMA_YOXLA === "0" || typeof net.sonlar !== "function") return "";
         try { const sonlar = await net.sonlar(f); return vaxt() || platformaTekrar(x, sonlar, saat(), env) || saatHeddi(state, net.name, sonlar, saat(), env); }
-        catch (e) { log(`::warning::${net.name}: öz son postları oxunmadı (${hide(e).slice(0, 160)}) — platforma yoxlaması bu dəfə yoxdur`); return vaxt(); }
+        catch (e) {
+          log(`::warning::${net.name}: öz son postları oxunmadı (${hide(e).slice(0, 160)})`);
+          if (tc || env.VIDEO_XEBER_CANLI === "1") throw new Error("təkrar və saat həddi yoxlanmadı, dərcə icazə verilmədi");
+          return vaxt();
+        }
       };
       const tk = await tekrar();
       if (tk) { log(`${net.name}: video ötürülür (${tk})`); return null; }

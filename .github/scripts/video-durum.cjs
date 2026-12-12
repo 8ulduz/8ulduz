@@ -159,12 +159,23 @@ async function secenDusdu({ env = process.env, fetch: f = globalThis.fetch, sece
   } catch { return ""; }
 }
 // Seçən iş başlayanda növbəti işi özü dispatch edir: o, montaj gedərkən quraşdırılıb gözləyəcək. Gedən daha yeni iş varsa — yox.
-async function novbeYarat({ env = process.env, fetch: f = globalThis.fetch, log = console.log } = {}) {
+async function novbeYarat({ env = process.env, fetch: f = globalThis.fetch, log = console.log, yat = wait } = {}) {
   if (!canli(env) || env.VIDEO_NOVBE_YARAT === "0") return false;
   try {
     const me = Number(env.GITHUB_RUN_ID);
     // Süzgəcsiz siyahı və bu işin özü siyahıda (isler-ə bax): 2026-12-02-də köhnə görünüş hər paralel seçənə «yeni iş yoxdur» dedi — fırtına.
-    const runs = (await api(env, f, `/actions/workflows/${WF}/runs?branch=main&per_page=100`))?.workflow_runs || [];
+    // Şəbəkə kəsiləndə yalnız siyahını təzələ. Dispatch cavabı itərsə ikinci iş yaratma.
+    let runs;
+    for (let i = 0; i < 2; i++) {
+      try {
+        runs = (await api(env, f, `/actions/workflows/${WF}/runs?branch=main&per_page=100`))?.workflow_runs;
+        if (!Array.isArray(runs)) throw new Error("iş siyahısı natamamdır");
+        break;
+      } catch (e) {
+        if (i || /GitHub API 4\d\d/.test(String(e))) throw e;
+        await yat(1000);
+      }
+    }
     if (!runs.some(r => Number(r.id) === me && ACIQ.has(String(r.status || "")))) { log(`video: növbə — ${KOHNE}; növbəti iş başladılmır`); return false; }
     if (runs.some(r => Number(r.id) > me && ACIQ.has(String(r.status || "")) && r.event !== "pull_request")) { log("video: növbə — növbəti iş artıq var"); return false; }
     // Fırlanma (video-qoruyucu.cjs; 2026-12-02 insidenti: 15 dəqiqədə 28 iş): çox iş yaranıbsa zənciri xəbər axınının döngüsü bərpa edir.
