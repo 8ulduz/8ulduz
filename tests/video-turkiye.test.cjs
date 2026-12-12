@@ -70,7 +70,8 @@ test("Türkiyə payı: every path goes through ortukluSec — the check runs bef
   const sv = read(".github/scripts/sosial-video.cjs"), o = sv.slice(sv.indexOf("async function ortukluSec("), sv.indexOf("// Əl ilə seçilən kanal paylaşımı"));
   assert.ok(o.indexOf("turkiyeRedd(x, args.state, args.now, env)") > 0 && o.indexOf("turkiyeRedd(") < o.indexOf("olcuFn(file)"));
   assert.match(o, /let redd = trk\?\.redd \|\|/);
-  assert.match(o, /skip: \{ \.\.\.\(snap\.skip \|\| \{\}\), \.\.\.skip, \[x\.id\]/, "geri qaytarma və ötürmə");
+  assert.match(o, /secimiQaytar\(args\.state, snap, x\);\s*args\.state\.skip\[x\.id\] = Math\.floor\(args\.now \/ 1000\)/, "geri qaytarma və ötürmə");
+  assert.match(sv, /for \(const key of \["skip", [^\]]+\]\) \{\s*if .*keep\[key\] = \{ \.\.\.snap\[key\], \.\.\.state\[key\] \}/, "əvvəlki ötürmələr qalır");
   assert.match(o, /turkiye: trk\.sebeb/);
   assert.match(sv, /\.\.\.\(j\.turkiye \? \{ tr: 1 \} : \{\}\)/, "sn.tr");
   assert.match(sv, /\.\.\.\(x\.turkiye \? \{ tr: 1 \} : \{\}\) \};/, "pn.tr");
