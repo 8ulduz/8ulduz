@@ -123,6 +123,82 @@ function sameTopic(x, y) {
   return x.prez && y.prez && Math.abs(x.at - y.at) < PREZ_H * 3600 && x.names.some(w => y.names.includes(w));
 }
 
+// Reportaj_biz başqa saytları təkrar edir. Yalnız mövcud, qaydadan keçmiş Azərbaycan xəbərinin
+// sırasına təsir edir. X-dən mətn, şəkil, mənbə sayı və dərc tarixi götürülmür.
+const reportajCache = {}, reportajVaxt = new WeakMap();
+function reportajBasliq(title) {
+  const s = clean(title).normalize("NFC").toLocaleLowerCase("az").replace(/\s*[-–|:]\s*(foto|video|yenilənib).*$/u, "");
+  const soz = s.match(/[\p{L}\d]+/gu) || [];
+  return { tam: soz.join(" "), reqem: soz.filter(w => /\d/.test(w)).sort().join(" "), kok: stems(s) };
+}
+function reportajEyni(a,b) {
+  if (a.reqem !== b.reqem || !a.tam) return false;
+  if (a.tam === b.tam && a.tam.length >= 18) return true;
+  const n = a.kok.filter(k => b.kok.includes(k)).length;
+  return n >= 4 && n >= 0.75 * Math.max(a.kok.length, b.kok.length);
+}
+async function reportajOxu(now, { f = globalThis.fetch, cache = reportajCache, env = process.env, log = console.log } = {}) {
+  if (env.REPORTAJ_X === "0") return [];
+  if (!cache.son || now >= cache.son) {
+    cache.son = now + 90000;
+    const xOxu = async () => {
+      const r = await f("https://api.fxtwitter.com/2/profile/Reportaj_biz/statuses", { signal: AbortSignal.timeout(2500) });
+      if (!r.ok) throw Error("HTTP " + r.status);
+      const j = await r.json();
+      if (!Array.isArray(j?.results)) throw Error("format");
+      const rows = [];
+      for (const t of j.results.slice(0,30)) {
+        if (t?.author?.screen_name?.toLowerCase() !== "reportaj_biz" || String(t.author.id) !== "2050157446988005376" ||
+            t.replying_to || t.reposted_by || t.possibly_sensitive || typeof t.text !== "string") continue;
+        const at = Number(t.created_timestamp) * 1000;
+        const title = t.text.trim().split(/\r?\n/)[0].slice(0,300);
+        if (at > 0 && at <= now && !/https?:|[?]/i.test(title)) rows.push({ at, ...reportajBasliq(title) });
+      }
+      if (!rows.length) throw Error("X boşdur");
+      return rows;
+    };
+    const rssOxu = async () => {
+      const r = await f("https://reportaj.biz/feed/", { signal:AbortSignal.timeout(2500), redirect:"error" });
+      if (!r.ok) throw Error("RSS");
+      const rows = [];
+      for (const m of (await r.text()).slice(0,300000).matchAll(/<item>([\s\S]*?)<\/item>/gi)) {
+        const at = Date.parse(m[1].match(/<pubDate>([^<]+)<\/pubDate>/i)?.[1] || "");
+        const title = unent(m[1].match(/<title>([^<]+)<\/title>/i)?.[1] || "").slice(0,300);
+        if (at > 0 && at <= now && title && !/[?]/.test(title)) rows.push({ at, ...reportajBasliq(title) });
+        if (rows.length >= 30) break;
+      }
+      if (!rows.length) throw Error("RSS boşdur");
+      return rows;
+    };
+    const [x,rss] = await Promise.allSettled([xOxu(),rssOxu()]);
+    const rows = [...(rss.value || []), ...(x.value || [])].sort((a,b) => a.at - b.at);
+    if (rows.length) {
+      const seen = new Set();
+      cache.rows = rows.filter(row => !seen.has(row.tam) && seen.add(row.tam));
+    } else cache.son = now + 180000;
+    log("Reportaj_biz: X " + (x.value?.length || 0) + ", RSS " + (rss.value?.length || 0));
+  }
+  return (cache.rows || []).filter(x => now - x.at <= 3600000 && now >= x.at);
+}
+function reportajIsare(articles, rows, now, log = console.log) {
+  let say = 0;
+  for (const a of articles) {
+    reportajVaxt.delete(a);
+    if (!rows.length || a?.lang !== "az") continue;
+    const at = Date.parse(a.publishedAt);
+    if (!(at <= now && now - at <= 3600000)) continue;
+    const adlar = [a.title, ...(a.alts || []).slice(0,10).map(x => x?.title)].filter(Boolean).map(reportajBasliq);
+    const x = rows.find(x => Math.abs(x.at - at) <= 3600000 && adlar.some(b => reportajEyni(b,x)));
+    if (x) { reportajVaxt.set(a,Math.min(at,x.at)); say++; }
+  }
+  if (say) log("Reportaj_biz: " + say + " uyğun xəbər");
+  return say;
+}
+function reportajBal(a, now) {
+  const t = reportajVaxt.get(a);
+  return t ? 1 + 0.35 * Math.max(0, 1 - (now - t)/3600000) : 1;
+}
+
 // Paylaşmağa layiq xəbərlər, ən vacibi birinci (mənbə sayı, sonra yenilik). opt.lang: lentin dili (video dil profili, sosial-video.cjs); yoxdursa az.
 // opt.weight(a): sıranın əmsalı (yalnız video: sosial-video.cjs cekisi — tamaşaçı marağı); mənbə həddi əmsalsız sayla yoxlanır.
 function candidates(articles, now, opt) {
@@ -133,7 +209,7 @@ function candidates(articles, now, opt) {
     if (!Number.isFinite(at) || now - at > opt.maxAgeH * 3600e3 || at - now > 10 * 60e3) continue;
     const base = a.category === "prezident" ? Math.max(sources(a), opt.minSources) : sources(a);
     if (base < opt.minSources) continue;
-    out.push({ a, score: base * (opt.weight ? opt.weight(a) : 1), at });
+    out.push({ a, score: base * reportajBal(a, now) * (opt.weight ? opt.weight(a) : 1), at });
   }
   return out.sort((x, y) => y.score - x.score || y.at - x.at).map(x => x.a);
 }
@@ -717,6 +793,7 @@ async function main() {
   // Qaynar hadisələr (social.yml «Qaynar hadisə» addımı, sosial-video.cjs qaynar-siyahi): fayl yoxdursa boş.
   let qaynar = [];
   try { qaynar = process.env.SOCIAL_QAYNAR ? JSON.parse(fs.readFileSync(process.env.SOCIAL_QAYNAR, "utf8")) || [] : []; } catch {}
+  reportajIsare(articles, await reportajOxu(now), now);
   const res = await run({ articles, digestIndex, now, state, policy: a => app.policyViolation(a), qaynar: Array.isArray(qaynar) ? qaynar : [],
     save: () => writeState(stateFile, state) });
   // /ig/ səhifəsinin siyahısı (social.yml «ig» işi budağa yazır). Instagram qoşulu deyilsə və ya siyahı boşdursa fayl yazılmır.
@@ -737,7 +814,7 @@ async function main() {
   if (res.failed.length && !res.posted.length) process.exitCode = 1;
 }
 
-module.exports = { oxuJSON, fbAcarSorgu, digests, seedCold, candidates, networks, oauthHeader, readState, writeState, run, options, cut, sentences, describe, pageDescriptions, pageParagraphs, topicOf, sameTopic, igGrid, igRemember, igMedia, noLinks,
+module.exports = { reportajOxu, reportajIsare, reportajBal, oxuJSON, fbAcarSorgu, digests, seedCold, candidates, networks, oauthHeader, readState, writeState, run, options, cut, sentences, describe, pageDescriptions, pageParagraphs, topicOf, sameTopic, igGrid, igRemember, igMedia, noLinks,
   titleKey, shareUrl, clean, TOPIC_H,
   tezeOptions, yasBasi, yasDeq, tezlik };   // sosial-video.cjs eyni seçim və mövzu qaydasını işlədir
 if (require.main === module) main().catch(e => { console.error(String(e?.message || e)); process.exitCode = 1; });

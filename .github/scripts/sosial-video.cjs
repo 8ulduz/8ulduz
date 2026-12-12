@@ -896,7 +896,7 @@ async function pick({ articles, state, now, opt, fetch: f, policy, log, only = "
     else if (kadr ? !(say >= opt.minSources || (ip && say >= kadrMin)) : say < opt.minSources) continue;
     // Sırada yaşın çəkisi: nümayəndənin yaşı (təzə 1, həddə 0,25).
     const yas = yasOf(tezeUzv[0]);
-    rows.push({ g, uzv: tezeUzv, say, ip, yas, score: say * cekisi(a, D, { kadr: kadr && ip }) * (te.on ? S.tezlik(yas, te.az) : 1), at: tezeUzv[0].at });
+    rows.push({ g, uzv: tezeUzv, say, ip, yas, score: say * Math.max(...tezeUzv.map(x => S.reportajBal(x.a, now))) * cekisi(a, D, { kadr: kadr && ip }) * (te.on ? S.tezlik(yas, te.az) : 1), at: tezeUzv[0].at });
   }
   if (kohneSay) log(`video: ${kohneSay} hadisənin ${te.az} dəqiqədən təzə xəbəri yoxdur — onlardan video getmir (AZ_YAS_DEQ)`);
   rows.sort((x, y) => y.score - x.score || y.at - x.at);
@@ -3033,11 +3033,13 @@ async function main() {
       if (io.on && t - reelsT >= num(process.env.VIDEO_REELS_TEZELE_S, 60) * 1000) { reelsT = t; await reelsTezele(VD.REELS, { now: t, state, log: yaz }); }
       // İsti X hesabları (video-x-isti.cjs): FxTwitter-dən təzə video — yalnız növbədəki canlı seçən iş (saatda ≤ X_ISTI_SAAT sorğu).
       // Qırmızı xətt 2, ikinci qapı: lent saytın öz qaydasından keçir; qayda faylı oxunmasa xəta ilə dayanır (heç nə seçilmir).
+      const reportaj = io.on && canli ? S.reportajOxu(t, { log: yaz }) : [];
       if (io.on && canli) await Promise.all([
         XI.yoxla({ state, now: t, log: yaz }),
         VTL.yoxla({ state, now: t, log: yaz, bilinen: bilinenId })
       ]);
       const { app, articles } = await lent(a1, t, yaz);
+      S.reportajIsare(articles, await reportaj, t, yaz);
       bilinenId = new Set(articles.map(z => z.id));
       // Başqa işlərin paylaşım nəticəsi (fərq artefaktları; dəqiqədə bir): saatın sayı, Facebook növbəsi, kanalın sıxlığı təzə qalsın.
       if (canli) {
