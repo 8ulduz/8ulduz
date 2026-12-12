@@ -825,7 +825,7 @@ function assFootage(p, tl, dlg) {
   // qutunun kənarı \bord8 — yazıdan 8 px).
   const lw = Math.round(LOGO.w * LF.logoH / LOGO.h);
   dlg(3, 0, out + 0.3, "Brand", `{\\an1\\pos(${x},${b.logoY + LF.logoH})\\fs${LF.logoH}}${BRAND_ASS}`);
-  if (!p.kino) dlg(3, 0, out + 0.3, "Chip", `{\\an4\\pos(${x + lw + LOGO_ARA + 8},${b.logoY + LF.logoH / 2})\\fs28\\bord8${fade}}${assText(p.label)}`);   // kino: nişan yoxdur (sahib, 2026-12-08)
+  if (!p.kino && p.label) dlg(3, 0, out + 0.3, "Chip", `{\\an4\\pos(${x + lw + LOGO_ARA + 8},${b.logoY + LF.logoH / 2})\\fs28\\bord8${fade}}${assText(p.label)}`);   // kino: nişan yoxdur (sahib, 2026-12-08)
   // Başlıq: blokun içində, vurğulu; kölgə ilə (açıq görüntüdə də oxunsun).
   // Sətirlər ayrıca (HEAD_LH): libass-ın sətir arası iri ölçüdə boşluq qoyurdu.
   vurgu(p.head.lines).forEach((ln, i) => {
@@ -840,7 +840,7 @@ function assFootage(p, tl, dlg) {
   // Altyazı yoxdur (sahib, 2026-12-06: «altyazı ümumiyyətlə olmasın»): mətn yalnız oxunur.
   // Abunə çağırışı: loqo sətrində sağda; bölmə nişanı ilə toqquşsa loqo sətrinin üstündə.
   if (p.cagiris && !p.kino) {
-    const chipSon = x + lw + LOGO_ARA + 8 + textWidth(p.label || "", 28, "black") + 8;
+    const chipSon = x + lw + (p.label ? LOGO_ARA + 16 + textWidth(p.label, 28, "black") : 0);
     const yanda = chipSon + CAGIRIS.ara <= LF.right - cagirisEni();
     abuneCagiris(dlg, out, LF.right, yanda ? b.logoY + LF.logoH / 2 : b.logoY - CAGIRIS.ara - CAGIRIS.h / 2);
   }
@@ -861,8 +861,8 @@ function assTund(p, tl, dlg) {
   dlg(2, 0, D, "Shape", `{\\an7\\pos(0,${py})\\p1\\bord0\\shad0\\1c${assColor(COLOR.orange)}\\clip(0,${py},1,${py + 8})\\t(0,${Math.round(D * 1000)},\\clip(0,${py},${W},${py + 8}))}${rect(W, 8)}`);
   // Bölmə, vaxt, başlıq, mənbə: sonluğa qədər.
   const fade = `\\fad(250,300)`;
-  dlg(3, 0, out + 0.3, "Chip", `{\\an4\\pos(${X0 + 12},${L.chipY + 30})${fade}}${assText(p.label)}`);
-  if (p.when) dlg(3, 0, out + 0.3, "When", `{\\an4\\pos(${Math.round(X0 + textWidth(p.label, 40, "black") + 64)},${L.chipY + 30})${fade}}${assText(p.when)}`);
+  if (p.label) dlg(3, 0, out + 0.3, "Chip", `{\\an4\\pos(${X0 + 12},${L.chipY + 30})${fade}}${assText(p.label)}`);
+  if (p.when) dlg(3, 0, out + 0.3, "When", `{\\an4\\pos(${Math.round(X0 + (p.label ? textWidth(p.label, 40, "black") + 64 : 12))},${L.chipY + 30})${fade}}${assText(p.when)}`);
   // Xəbər kartının başlığı (sahibin tövsiyəsi, 2026-11-29: «qısa, diqqətçəkən başlıqlı xəbər kartları»): ilk 0,35 s-də yerinə oturur
   // və bir az böyükdən normala enir; dırnaqdakı ifadə və rəqəm narıncı (vurgu) — görüntülü videonun başlığı kimi.
   dlg(3, 0, out + 0.3, "Head", `{\\an7\\move(${X0},${L.headY + 24},${X0},${L.headY},0,300)\\fad(120,300)\\fscx108\\fscy108\\t(0,350,\\fscx100\\fscy100)}${vurgu(p.head.lines).join("\\N")}`);
@@ -877,6 +877,8 @@ function assTund(p, tl, dlg) {
 }
 
 function ass(p, tl) {
+  // Videolentin sıralama adı kadrda görünmür. Rubrika metadatası dəyişmir.
+  if (clean(p.label).toLocaleUpperCase("az") === "ÇOX BAXILAN") p = { ...p, label: "" };
   const D = tl.duration, end = assTime(D), out = tl.outro[0];
   const sc = hex => `&H00${assColor(hex).slice(2, 8)}`;   // üslubda rəng: &HAABBGGRR
   const st = (name, size, color, bold, extra = {}) => {
