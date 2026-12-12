@@ -712,9 +712,13 @@ test("youtube: Bakı planı boş yerləri buraxır, 24 saatın həddi qalır",()
   const sec = Date.parse("2026-12-12T19:15:00Z")/1000, env={GUNLUK_PLAN:"1"};
   const st = n=>({posted:Object.fromEntries(Array.from({length:n},(_,i)=>[i,{t:sec-3600-i*1800,v:"uploaded"}])),last:sec-3600});
   assert.equal(Y.novbeReason({pille:2,m:{kind:"x"}},st(9),sec,env),"");
-  assert.match(Y.novbeReason({pille:0,m:{qaynar:true}},st(10),sec,env),/24 saat/);
+  assert.equal(Y.kanalHeddi({},sec,env),15);
+  assert.equal(Y.kanalHeddi({hedd:10,heddT:sec-3600},sec,env),10);
+  assert.equal(Y.kanalHeddi({hedd:10,heddT:sec-86400},sec,env),15);
+  assert.equal(Y.novbeReason({pille:0,m:{qaynar:true}},st(14),sec,env),"");
+  assert.match(Y.novbeReason({pille:0,m:{qaynar:true}},st(15),sec,env),/24 saat/);
   const morning = Date.parse("2026-12-12T04:30:00Z")/1000;
-  assert.match(Y.novbeReason({pille:1,m:{}},{posted:{a:{t:morning-1500,v:"1"}}},morning,env),/66 dəq/);
+  assert.match(Y.novbeReason({pille:1,m:{}},{posted:{a:{t:morning-1500,v:"1"}}},morning,env),/34 dəq/);
 });
 
 test("youtube: a platform signal stops only that kind or source; our own news without source footage keeps going", async () => {
