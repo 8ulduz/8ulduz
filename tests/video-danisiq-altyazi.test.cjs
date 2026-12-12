@@ -1,0 +1,74 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const VO = require("../.github/scripts/video-ortuk.cjs");
+const VX = require("../.github/scripts/video-xeber.cjs");
+const { spawnSync, execFileSync } = require("node:child_process");
+const nitq = { tip: "danisiq", x0: .14, y0: .8, x1: .86, y1: .95, yazi: "ÖLÜMSÜZ MÜ?", kadrlar: [1] };
+const loqo = { tip: "loqo", x0: .01, y0: .01, x1: .12, y1: .07, yazi: "TV" };
+const p = { head: { lines: ["Başlıq", "ikinci sətir"], size: 68 } };
+const tap = qutular => VO.tap("sinaq", { deps: {
+  statik: () => ({ qutular: [{ ...nitq, tip: "statik", x1: .17 }] }),
+  gemini: async () => ({ qutular, uzler: [nitq] }),
+  kadrSay: () => Array.from({length: 18}, (_, i) => i * 2)
+} });
+test("Danışıq yazısı müvəqqəti kart, üz üstündə yamaq və ya kəsim olmur", async () => {
+  const r = await tap([nitq, loqo]);
+  assert.deepEqual(r.danisiq, [nitq]);
+  assert.equal(r.kecici, undefined);
+  assert.deepEqual(r.sil.map(b => b.tip), ["loqo"]);
+  assert.deepEqual(VO.qerar([nitq], [nitq], { uzOrt: true }).sil, []);
+  assert.deepEqual(VO.yadQruplari([{ ...nitq, metn: nitq.yazi, t: 1 }]), []);
+});
+test("Planariya kimi ardıcıl danışıq sətirləri klipdən kəsilmir, eyni kadrdakı hesab adı ayrıca qalır", async () => {
+  const texts = ["Bu canlının adı Planarya.", "ikiye de bölseniz ölmüyor", "aksine, artık iki tane", "Planaryanız oluyor."];
+  const r = await tap(texts.map((yazi, i) => ({ ...nitq, tip: "altyazi", yazi, kadrlar: [i + 1] })));
+  assert.equal(r.danisiq.length, 4);
+  assert.equal(r.kecici, undefined);
+  assert.deepEqual(r.sil, []);
+  const kadrlar = texts.map((metn,i) => ({ kadr: i+1, yazilar: [{ metn, box: [700,140,805,860] }] }));
+  assert.equal(VO.tutusdur({ kadrlar }, [], []).ok, true);
+  kadrlar[0].yazilar.push({ metn: "@KanalTV", tip: "kanal_adi", box: [25,20,60,180] });
+  assert.deepEqual(VO.tutusdur({ kadrlar }, [], []).yad.map(y => y.metn), ["@KanalTV"]);
+});
+test("OCR danışığı bütün əlifbalarda saxlayır, reklam və su nişanı yoxlanır", () => {
+  for (const metn of ["ÖLÜMSÜZ MÜ?", "Söz", "Как дела?", "كيف حالك", "你好", "안녕하세요", "नमस्ते"]) {
+    const box = [50, 180, 140, 820];
+    const k = { kadr: 1, yazilar: [{ metn, tip: "danisiq", box }] };
+    const r = VO.tutusdur({ kadrlar: [k] }, [], [0]);
+    assert.equal(r.ok, true);
+    assert.deepEqual(r.danisiq[0].box, box);
+    k.yazilar.push({ metn: "Endirim", tip: "reklam", box });
+    assert.equal(VO.tutusdur({ kadrlar: [k] }, [], [0]).yad.length, 1);
+  }
+  for (const prompt of [VO.PROMPT, VO.ON_PROMPT, VO.YOXLA_OCR, VO.YOXLA_PROMPT]) assert.match(prompt, /danışığı, dialoqu/);
+});
+test("Başqa örtük olmadan da montaj danışıq üçün tam kadrı seçir", () => {
+  const prep = VX.prepare(require("./fixtures/video-xeber.json"), { cats: [], footage: true });
+  const file = "klip-menbe.mp4", clip = { file, dur: 40, w: 480, h: 852 };
+  const ortuk = { file, sil: [], danisiq: [nitq] };
+  const args = VX.ffmpegArgs({ tl: VX.timeline(prep, null), assFile: "a.ass", logo: "l.png", out: "o.mp4", clips: [clip], p: prep, ortuk });
+  const m = VX.tamEnXerite(VX.ortukKlip(clip, ortuk, prep));
+  assert.ok(args[args.indexOf("-filter_complex") + 1].includes("overlay=" + (-m.ox) + ":" + (-m.oy)));
+});
+test("Şaquli və üfüqi kadr tam görünür, danışığa yamaq və ya başlıq düşmür", () => {
+  for (const [w,h] of [[480,852], [1280,720], [720,720]]) {
+    const c = VX.ortukKlip({ w, h, d: 1 }, { sil: [{ ...nitq, tip: "yazi" }, loqo], danisiq: [nitq] }, p);
+    const m = VX.tamEnXerite(c);
+    assert.equal(VX.kesimFaizi(c), 0);
+    assert.ok(m.sx - m.ox <= 1080 && m.sy - m.oy <= VX.blok(p).fadeTop);
+    assert.ok(m.ox <= 0 && m.oy <= 0);
+    assert.equal(c.yamaq.length, 1);
+    assert.ok(c.yamaq[0].y + c.yamaq[0].h < nitq.y0 * m.sy - m.oy);
+    assert.doesNotMatch(VX.clipFilter(c, 0), /drawbox=/);
+  }
+});
+test("FFmpeg 480×852 kadrın aşağısındakı incə ağ və qara xətləri saxlayır", { skip: spawnSync("ffmpeg", ["-version"]).status !== 0 }, () => {
+  const c = VX.ortukKlip({ w: 480, h: 852, d: 1 }, { danisiq: [nitq], sil: [{ ...nitq, tip: "statik" }] }, p);
+  const m = VX.tamEnXerite(c);
+  const src = "color=c=black:s=480x852:r=30:d=1,drawbox=x=30:y=760:w=420:h=36:c=white:t=fill,drawbox=x=238:y=760:w=4:h=36:c=black:t=fill";
+  const rgb = execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", src, "-filter_complex", VX.clipFilter(c, 0), "-map", "[c0]", "-frames:v", "1", "-pix_fmt", "rgb24", "-f", "rawvideo", "pipe:1"], { maxBuffer: 10 << 20 });
+  const y = Math.floor(778 * m.sy / 852 - m.oy);
+  const red = x => rgb[3 * (1080 * y + Math.floor(x * m.sx / 480 - m.ox))];
+  assert.ok(y < VX.blok(p).fadeTop && red(234) > 235 && red(240) < 20 && red(246) > 235);
+});

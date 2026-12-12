@@ -56,6 +56,7 @@ on:
       - .github/scripts/video-arxiv.cjs
       - .github/scripts/video-menbe.cjs
       - tests/video-kadr-pencere.test.cjs
+      - tests/video-danisiq-altyazi.test.cjs
       - .github/scripts/video-sekil.cjs
       - .github/scripts/video-dunya.cjs
       - .github/video-dunya.json
@@ -254,6 +255,7 @@ jobs:
             data/reels.json
             data/video-arxiv.json
             tests/video-kadr-pencere.test.cjs
+            tests/video-danisiq-altyazi.test.cjs
             tests/fixtures/video-xeber.json
             tests/fixtures/video-hava.json
             tests/fixtures/video-maraqli.json
@@ -390,7 +392,7 @@ jobs:
         run: |
           ffmpeg -version >/dev/null
           ffprobe -version >/dev/null
-          node --test tests/video-kadr-pencere.test.cjs
+          node --test tests/video-kadr-pencere.test.cjs tests/video-danisiq-altyazi.test.cjs
       # Instagram bitreyt ehtiyatı (koordinator, 2026-12-06; sosial-video.cjs igKodla): real ffmpeg ilə yüksək bitreytli 1080×1920
       # sınaq klipi hədəf ölçüyə endirilir — ölçü hədəfdən ≤10% böyük, 2 Mbit/s-dən aşağı 720×1280, müddət eyni, edit list yox, moov əvvəldə (yalnız PR, ~15 s).
       - name: Instagram bitreyt ehtiyatı (ffmpeg, PR)
