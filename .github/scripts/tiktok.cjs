@@ -54,7 +54,7 @@ const MARK = Buffer.from("8ulduz.az");
 // Başqasının videosu: bu ünvanlardan gələn fayl və ya keçid TikTok-a getmir.
 const FOREIGN_VIDEO = /(^|\.)(twimg\.com|twitter\.com|x\.com|youtube\.com|youtu\.be|tiktok\.com|tiktokcdn\.com|instagram\.com|cdninstagram\.com|facebook\.com|fbcdn\.net|fb\.watch|vk\.com|ok\.ru|rutube\.ru|dailymotion\.com|vimeo\.com)$/i;
 const RETRY = new Set(["upload_failed", "internal", "video_pull_failed"]);
-const PENDING = new Set(["init", "uploaded", "PROCESSING_UPLOAD", "PROCESSING_DOWNLOAD"]);
+const PENDING = new Set(["init", "upload_unknown", "uploaded", "PROCESSING_UPLOAD", "PROCESSING_DOWNLOAD"]);
 // Qaralama sahibin tətbiqdə dərc etməsini gözləyir: 24 saat ərzində yenə soruşulur (dərc olunubsa jurnalda görünür).
 const INBOX_WAIT = "SEND_TO_USER_INBOX";
 // Get Post Status «fail_reason»-ları (sahib üçün izah).
@@ -169,16 +169,20 @@ async function access(f, env, state, now, ctx, force = false) {
   let err, transient = false;
   for (const rt of tries) {
     ctx.mask(rt);
+    let next;
     try {
       const j = await tokenCall(f, env, { grant_type: "refresh_token", refresh_token: rt });
-      const next = authFrom(j, now, { ...(rt === auth?.refresh ? auth : {}), refresh: rt, seed: seedOf(seed) || (rt === auth?.refresh ? auth.seed : "") });
-      ctx.mask(next.access); ctx.mask(next.refresh);
-      state.auth = seal(next, secret);
-      // Yenilənmiş zəncir dərhal diskə (keş «Siyahını saxla» addımı onu götürür): iş vaxt həddində öldürülsə köhnə refresh token
-      // işləməyə bilər və sahib yenidən qoşulmalı olardı (2026-11-29 auditi).
-      ctx.save?.();
-      return next;
-    } catch (e) { err = e; transient ||= !e.code || TRANSIENT.test(e.code); }
+      next = authFrom(j, now, { ...(rt === auth?.refresh ? auth : {}), refresh: rt, seed: seedOf(seed) || (rt === auth?.refresh ? auth.seed : "") });
+    } catch (e) {
+      err = e;
+      transient ||= !e.code || TRANSIENT.test(e.code);
+      continue;
+    }
+    ctx.mask(next.access); ctx.mask(next.refresh);
+    // Disk xətası köhnə tokenlə ikinci yeniləmə sorğusu yaratmamalıdır.
+    state.auth = seal(next, secret);
+    ctx.save?.();
+    return next;
   }
   // Şəbəkə və ya TikTok-un müvəqqəti xətası: zəncir silinmir, növbəti dövrə yenə yoxlayır.
   if (transient) throw Object.assign(new Error(`${err.message} — müvəqqəti xəta, növbəti dövrədə yenə yoxlanır`), { code: err.code || "network" });
@@ -265,18 +269,7 @@ function mp4Duration(buf) {
   return 0;
 }
 
-function readVideos(dir, say = {}) {   // say.dayan: dayandırılmış sahib elementi neçə dəfə rədd olundu (CLI işi qırmızı edir)
-  let names = [];
-  try { names = fs.readdirSync(dir, { recursive: true }).map(String); } catch { return []; }
-  return names.filter(n => n.endsWith(".json")).map(n => {
-    const file = path.join(dir, n.slice(0, -5) + ".mp4");
-    let meta = null;
-    try { meta = JSON.parse(fs.readFileSync(path.join(dir, n), "utf8")); } catch {}
-    // Dayandırılmış sahib elementi (video.json «dayan», yalnız önizləmə): göndərilmir (koordinator/audit-sosial, 2026-12-02).
-    if (meta?.dayan && fs.existsSync(file)) { console.log(`::error::tiktok: sahibin növbəsində dayandırılıb — göndərilmir (${String(meta.dayan).slice(0, 160)})`); say.dayan = (say.dayan || 0) + 1; return null; }
-    return meta && typeof meta === "object" && fs.existsSync(file) ? { meta, file } : null;
-  }).filter(Boolean);
-}
+const readVideos = (dir, say) => require("./video-paket.cjs").readVideos(dir, say, "tiktok");
 
 function prune(state, now) {
   const sec = Math.floor(now / 1000);
@@ -318,7 +311,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   const opt = options(env), sec = Math.floor(now / 1000), res = { posted: [], failed: [], skipped: [] };
   const secrets = new Set([env.TIKTOK_CLIENT_SECRET, env.TIKTOK_CLIENT_KEY, env.TIKTOK_REFRESH_TOKEN].filter(x => x && x.length > 6));
   const hide = s => [...secrets].reduce((m, k) => m.split(k).join("***"), String(s?.message || s));
-  const ctx = { log: s => log(hide(s)), mask: t => { if (t && t.length > 6) { secrets.add(t); mask(t); } }, save: () => { try { save(state); } catch {} } };
+  const ctx = { log: s => log(hide(s)), mask: t => { if (t && t.length > 6) { secrets.add(t); mask(t); } }, save: () => save(state) };
   if (env.TIKTOK === "0") { ctx.log("tiktok: söndürülüb (Variables TIKTOK=0)"); return res; }
   if (!env.TIKTOK_CLIENT_KEY || !env.TIKTOK_CLIENT_SECRET) { ctx.log("tiktok: açar yoxdur (TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET) — ötürülür. Qurulum: docs/tiktok.md"); return res; }
   prune(state, now);
@@ -339,7 +332,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     let buf;
     try { buf = fs.readFileSync(v.file); } catch { res.skipped.push([id, "fayl oxunmadı"]); continue; }
     const why = foreignReason(m, buf, reels) || policyReason(m, policy) || (buf.length > MAX_SIZE ? "4 GB-dan böyükdür" : "")
-      || (m.kind === "hesab" && process.env.HESAB_TIKTOK === "0" ? "hesab videosu TikTok-da söndürülüb (HESAB_TIKTOK=0)" : "")
+      || (m.kind === "hesab" && env.HESAB_TIKTOK === "0" ? "hesab videosu TikTok-da söndürülüb (HESAB_TIKTOK=0)" : "")
       // Düstur (sahib, 2026-11-30): gündə 5 qaralamanın yerini günün ən güclüləri tutur — qaynar hadisə və Azərbaycan hadisəsi; dünya, X və
       // hesab videosu TikTok-a getmir (qaynar hadisə istisnadır). Söndürmək: TIKTOK_DUSTUR=0.
       // Sahibin seçimi (video.json sahib: 1; sahib, 2026-12-01: «… bütün hesablarda paylaşılar») da istisnadır.
@@ -353,7 +346,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   // Emalda olanlar əvvəl, sonra dərc gözləyən ən təzə qaralamalar; dövrədə ən çox 5 status sorğusu (24 saatın bütün qaralamaları —
   // dərc olunan qaralama sayğacdan çıxsın; əvvəl 3 idi).
   const waiting = Object.entries(posted).filter(([k, v]) => !/^[th]:/.test(k) && (PENDING.has(v.s) || v.s === INBOX_WAIT) && v.p && sec - v.t < 86400)
-    .sort(([, x], [, y]) => (PENDING.has(y.s) - PENDING.has(x.s)) || y.t - x.t).slice(0, 5);
+    .sort(([, x], [, y]) => (PENDING.has(y.s) - PENDING.has(x.s)) || (x.checked || 0) - (y.checked || 0) || y.t - x.t).slice(0, 5);
   if (!list.length && !waiting.length) { ctx.log(`tiktok: paylaşılacaq yeni video yoxdur${videos.length ? ` (${videos.length} fayl baxıldı)` : ""}`); return res; }
 
   let auth;
@@ -362,7 +355,12 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   if (!auth) { ctx.log(`tiktok: hesab hələ qoşulmayıb — docs/tiktok.md «Qoşulma» (iş axını «TikTok-da paylaş», «kod» girişi). Ötürülür.`); return res; }
   if (auth.refreshUntil - sec < 14 * 86400) ctx.log(`tiktok: DİQQƏT — token ${Math.max(0, Math.floor((auth.refreshUntil - sec) / 86400))} gün sonra bitir, yenidən qoşulun (docs/tiktok.md «Qoşulma»)`);
 
-  for (const [key, entry] of waiting) await checkStatus(f, auth.access, key, entry, opt, ctx, false);
+  for (const [key, entry] of waiting) {
+    entry.checked = sec;
+    const st = await checkStatus(f, auth.access, key, entry, opt, ctx, false);
+    if (entry.run && (st === "PUBLISH_COMPLETE" || st === INBOX_WAIT)) VSN.bitdi(state, { run: entry.run, net: "tiktok", now });
+    if (String(st).startsWith("FAILED:")) res.failed.push([key, st.slice(7)]);
+  }
 
   if (!list.length) return res;
   const pause = state.pause || 0;
@@ -507,13 +505,25 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   const entry = posted[v.id] = { t: sec, s: "init", p: String(init.data.publish_id), n: v.name, v: mode === "inbox" ? "inbox" : privacy, a: (posted[v.id]?.a || 0) + 1 };
   posted[v.h] = posted[v.t] = { t: sec };
   state.last = sec;
+  entry.run = VSN.isOf(env);
+  ctx.save();
+  let finalPart = false;
   try {
     for (const [a, b] of plan.parts) {
+      finalPart = b === v.buf.length;
       const r = await f(init.data.upload_url, { method: "PUT", headers: { "content-type": "video/mp4", "content-range": `bytes ${a}-${b - 1}/${v.buf.length}` },
         body: v.buf.subarray(a, b), signal: AbortSignal.timeout(180000) });
+      finalPart = false;
       if (![200, 201, 206].includes(r.status)) throw new Error(`HTTP ${r.status}`);
     }
   } catch (e) {
+    if (finalPart) {
+      ctx.log("::warning::tiktok: son hissənin cavabı bilinmir, publish_id ilə yoxlanacaq");
+      entry.s = "upload_unknown";
+      ctx.save();
+      res.failed.push([v.id, "upload_unknown"]);
+      return res;
+    }
     entry.s = "upload_failed";
     // Fayl TikTok-a tam çatmadı: post yaranmayıb, eyni video növbəti dəfə (bir dəfə) yenə göndərilə bilər.
     delete posted[v.h]; delete posted[v.t];
@@ -522,12 +532,15 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     return res;
   }
   entry.s = "uploaded";
+  ctx.save();
   const st = await checkStatus(f, auth.access, v.id, entry, opt, ctx, true);
   if (String(st).startsWith("FAILED")) {
     const reason = String(st).slice(7);
     if (/^spam_risk_too_many_posts$/.test(reason)) state.pause = sec + PAUSE_H * 3600;
     if (RETRY.has(reason) && entry.a < 2) { delete posted[v.h]; delete posted[v.t]; }
     res.failed.push([v.id, reason]);
+  } else if (st !== "PUBLISH_COMPLETE" && st !== INBOX_WAIT) {
+    ctx.log("::warning::tiktok: göndəriş hələ təsdiqlənməyib — " + entry.p);
   } else {
     res.posted.push([mode, v.id, st]);
     VSN.bitdi(state, { run: VSN.isOf(env), net: "tiktok", now });
@@ -592,18 +605,15 @@ function makeTestVideo(dir, now = Date.now(), spawn = require("child_process").s
   return file;
 }
 
-function readState(file) {
-  try { const s = JSON.parse(fs.readFileSync(file, "utf8")); return s && typeof s === "object" ? s : {}; } catch { return {}; }
-}
-
 async function main() {
+  const { readState, saveState, input } = require("./video-paket.cjs");
   const [cmd, arg] = process.argv.slice(2);
   const stateFile = process.env.TIKTOK_STATE || ".tiktok/state.json";
   const now = Date.now(), lines = [];
   const log = s => { lines.push(s); console.log(s); };
   // Actions jurnalı alınmış tokenləri də gizlətsin (sirlər onsuz da gizlədilir).
   const mask = t => { if (process.env.GITHUB_ACTIONS === "true") process.stdout.write(`::add-mask::${t}\n`); };
-  const save = state => { fs.mkdirSync(path.dirname(stateFile), { recursive: true }); fs.writeFileSync(stateFile, JSON.stringify(state)); };
+  const save = state => saveState(stateFile, state);
   // Qaralamanın mətni xülasədə ayrıca blokdadır: sahib telefonda kopyalayıb TikTok-da yapışdırır.
   const summary = (res = {}) => {
     if (!process.env.GITHUB_STEP_SUMMARY || !lines.length) return;
@@ -631,7 +641,8 @@ async function main() {
   const oxu = {};
   let res;
   // Gözlənilməz xətada da state (yenilənmiş token zənciri) saxlanır: köhnə refresh token artıq işləməyə bilər.
-  try { res = await run({ videos: readVideos(arg || "tiktok-in", oxu), now, state, log, mask, reels, policy: policyOf(app), save }); }
+  const videos = input(arg || "tiktok-in", oxu, "tiktok", process.argv[4] === "optional");
+  try { res = await run({ videos, now, state, log, mask, reels, policy: policyOf(app), save }); }
   finally { save(state); summary(res); }
   // Heç nə alınmayıbsa iş qırmızı olsun (sahib görsün); ötürmə və fasilə yaşıl.
   if ((res.failed.length && !res.posted.length) || oxu.dayan) process.exitCode = 1;

@@ -92,6 +92,7 @@ on:
       - .github/scripts/paylasim-nezaret.cjs
       - .github/scripts/saglamliq.cjs
       - .github/scripts/youtube.cjs
+      - .github/scripts/video-paket.cjs
       - .github/scripts/video-tekrar.cjs
       - .github/scripts/video-dogrula.cjs
       - .github/scripts/video-eman.cjs
@@ -163,8 +164,8 @@ jobs:
     # Video «video-xeber» artefaktındadır: video.mp4 + video.json (xəbərin sahələri, own: true).
     outputs:
       hazir: ${{ steps.sec.outputs.hazir }}
-      # Maraqlı video (söndürülüb, 2026-11-26) TikTok və YouTube-a da getmir: yalnız MARAQLI_VIDEO=1 açır.
-      paylas: ${{ steps.sec.outputs.hazir == '1' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (steps.sec.outputs.tur != 'maraqli' || vars.MARAQLI_VIDEO == '1') && (steps.sec.outputs.tur != 'kino' || vars.KINO_VIDEO == '1') && '1' || '0' }}
+      # Paylaş addımı bütün ümumi yoxlamaları keçəndə icazə verir. Paket də saxlanmalıdır.
+      paylas: ${{ steps.paylas.outputs.icaze == '1' && steps.paket.outcome == 'success' && '1' || '0' }}
       # Yad örtük (video-ortuk.cjs): hazır videoda başqa kanalın loqosu, su nişanı, altyazısı qalıbsa və ya yoxlanmadısa TikTok/YouTube/veb də getmir.
       # Real kadr (2026-11-30): videoda hadisənin real klipi yoxdursa (xidmət videosu deyil) heç yerə getmir.
       yoxlandi: ${{ steps.yoxla.outcome == 'success' && steps.real.outcome == 'success' && steps.ortuk.outputs.ok == '1' && '1' || '0' }}
@@ -186,6 +187,7 @@ jobs:
             .github/scripts/paylasim-nezaret.cjs
             .github/scripts/saglamliq.cjs
             .github/scripts/youtube.cjs
+            .github/scripts/video-paket.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-dogrula.cjs
             .github/scripts/video-eman.cjs
@@ -1122,12 +1124,14 @@ jobs:
           path: video-durum/ferq.json
           retention-days: 2
       - name: Video (artefakt, 3 gün)
+        id: paket
         if: steps.sec.outputs.hazir == '1' && !cancelled()
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         with:
           # Main-də ad həmişə video-xeber (tiktok.yml/youtube.yml bunu götürür); PR nümunələri video-xeber, video-hava, video-maraqli.
           name: ${{ matrix.tur == 'avto' && 'video-xeber' || format('video-{0}', matrix.tur) }}
           path: video-out/
+          if-no-files-found: error
           retention-days: 3
       # Model keşləri yalnız əsas yoldan saxlanır (2026-12-03 auditi, boşluq 6): reponun 10 GB-lıq keşinin 9,35 GB-ı dolu idi, 5,9 GB-ı
       # PR-ların Whisper nüsxələri (hər biri 1,5 GB; açıq dependabot PR-ları hər yenilənəndə bir nüsxə). PR işi main-in keşini oxuyur,

@@ -104,6 +104,7 @@ jobs:
             .github/scripts/video-blok.cjs
             .github/scripts/az-movzu.cjs
             .github/scripts/video-tekrar.cjs
+            .github/scripts/video-paket.cjs
             .github/scripts/video-dogrula.cjs
             .github/scripts/video-eman.cjs
             .github/scripts/video-faza.cjs
@@ -201,6 +202,7 @@ jobs:
             .github/scripts/video-blok.cjs
             .github/scripts/az-movzu.cjs
             .github/scripts/video-tekrar.cjs
+            .github/scripts/video-paket.cjs
             .github/scripts/video-dogrula.cjs
             .github/scripts/video-eman.cjs
             .github/scripts/video-faza.cjs
@@ -373,6 +375,7 @@ jobs:
             .github/scripts/saglamliq.cjs
             .github/scripts/youtube.cjs
             .github/scripts/video-tekrar.cjs
+            .github/scripts/video-paket.cjs
             .github/scripts/video-dogrula.cjs
             .github/scripts/video-eman.cjs
             .github/scripts/video-faza.cjs
