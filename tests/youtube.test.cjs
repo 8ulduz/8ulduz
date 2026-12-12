@@ -688,6 +688,35 @@ test("youtube: uploadLimitExceeded learns the channel limit and pauses only unti
   assert.match(r.logs.join("\n"), /24 saatda 11 yükləmə — hədd 11 sayılır\) — 125 dəq fasilə/);
 });
 
+test("youtube: itkin ID dayandırmır, növbəti cavabda həqiqi rədd yoxlanır", async () => {
+  const v = "SaHiBvIdEo1", state = { posted: { a:{t: NOW/1000-3600,v,k:"x",sh:1} } };
+  const yoxla = items => Y.hesabDurum({ state, now:NOW, access:"t", env:{}, f:async()=>({status:200,json:async()=>({items})}) });
+  assert.equal(await yoxla([]),null);
+  assert.equal(state.posted.a.v,v);
+  assert.match((await yoxla([{id:v,status:{uploadStatus:"rejected",rejectionReason:"copyright"}}])).sahib.sebeb,/copyright/);
+});
+
+test("youtube: bərpa uğursuz cavabda açmır, yalnız təsdiqsiz köhnə dayanmanı götürür",async()=>{
+  const sebeb = "video YouTube-da tapılmadı (silinib)";
+  const state = {dur:{sahib:{v:"SaHiBvIdEo1",sebeb},dunya:{v:"SaHiBvIdEo2",sebeb},x:{v:"SaHiBvIdEo3",sebeb:"copyright"}},posted:{a:{v:"SaHiBvIdEo1"}}};
+  const check = data=>Y.berpa({state,access:"t",log:()=>{},f:async()=>({status:200,json:async()=>data})});
+  await assert.rejects(check({}));
+  assert.equal(Object.keys(state.dur).length,3);
+  await check({items:[{id:"SaHiBvIdEo2",status:{uploadStatus:"deleted"}}]});
+  assert.deepEqual(Object.keys(state.dur),["dunya","x"]);
+  assert.match(state.dur.dunya.sebeb,/deleted/);
+  assert.equal(state.posted.a.v,"SaHiBvIdEo1");
+});
+
+test("youtube: Bakı planı boş yerləri buraxır, 24 saatın həddi qalır",()=>{
+  const sec = Date.parse("2026-12-12T19:15:00Z")/1000, env={GUNLUK_PLAN:"1"};
+  const st = n=>({posted:Object.fromEntries(Array.from({length:n},(_,i)=>[i,{t:sec-3600-i*1800,v:"uploaded"}])),last:sec-3600});
+  assert.equal(Y.novbeReason({pille:2,m:{kind:"x"}},st(9),sec,env),"");
+  assert.match(Y.novbeReason({pille:0,m:{qaynar:true}},st(10),sec,env),/24 saat/);
+  const morning = Date.parse("2026-12-12T04:30:00Z")/1000;
+  assert.match(Y.novbeReason({pille:1,m:{}},{posted:{a:{t:morning-1500,v:"1"}}},morning,env),/66 dəq/);
+});
+
 test("youtube: a platform signal stops only that kind or source; our own news without source footage keeps going", async () => {
   const sec = NOW / 1000;
   assert.equal(Y.durKey("x", "Massimo (X)"), "x");
@@ -696,7 +725,7 @@ test("youtube: a platform signal stops only that kind or source; our own news wi
   assert.equal(Y.durKey("hava", ""), "");
   assert.equal(Y.durKeyOf({ category: "dunya", source: "BBC" }), "dunya");
   const state = { posted: { a: { t: sec - 3600, v: "KaNaLvIdEo1", k: "kanal", s: "Qafqazinfo" }, b: { t: sec - 3600, v: "XvIdEoXvIdE", k: "x", s: "Massimo (X)" } } };
-  const f = async () => ({ status: 200, json: async () => ({ items: [{ id: "XvIdEoXvIdE", status: { uploadStatus: "processed" } }] }) });   // kanal videosu yoxdur — silinib
+  const f = async () => ({ status: 200, json: async () => ({ items: [{ id: "KaNaLvIdEo1", status: { uploadStatus: "deleted" } }, { id: "XvIdEoXvIdE", status: { uploadStatus: "processed" } }] }) });
   const dur = await Y.hesabDurum({ state, access: "t", f, now: NOW, env: {} });
   assert.deepEqual(Object.keys(dur), ["kanal:Qafqazinfo"]);
   assert.match(Y.hesabReason({ kind: "kanal", source: "Qafqazinfo" }, {}, dur), /«kanal:Qafqazinfo» YouTube-da dayandırılıb/);

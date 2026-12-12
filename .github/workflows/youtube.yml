@@ -28,9 +28,9 @@ on:
   workflow_dispatch:
     inputs:
       emr:
-        description: 'yoxla — açarlar və kanal (heç nə yüklənmir); sinaq — 6 saniyəlik sınaq videosu gizli (private) yüklənir; hesabat — son 100 videonun baxışı növ üzrə'
+        description: 'berpa — yalnız köhnə tapılmayan video qeydlərini yoxla və bərpa et; yoxla — açarlar və kanal (heç nə yüklənmir); sinaq — 6 saniyəlik sınaq videosu gizli (private) yüklənir; hesabat — son 100 videonun baxışı növ üzrə'
         type: choice
-        options: [yoxla, sinaq, hesabat]
+        options: [yoxla, sinaq, hesabat, berpa]
         default: yoxla
   # PR yoxlaması: ffmpeg ilə əsl 9:16 video hazırlanır, yükləyici onu testdəki saxta YouTube-a göndərir. Açar və şəbəkə yoxdur.
   pull_request:
@@ -125,6 +125,13 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: node .github/scripts/youtube.cjs yoxla
+      - name: Köhnə dayanma qeydlərini yoxla
+        if: inputs.emr == 'berpa'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: node .github/scripts/youtube.cjs berpa
       - name: Baxış hesabatı (növ üzrə)
         if: inputs.emr == 'hesabat'
         env:

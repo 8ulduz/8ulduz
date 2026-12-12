@@ -485,7 +485,7 @@ test("hesab: wiring — after our own news (only when no story fits), per-networ
 test("hesab: YouTube stops by itself on a platform signal (rejected, removed, blocked) and only the owner reopens it; strikes and claims are not visible", async () => {
   const Y = require("../.github/scripts/youtube.cjs");
   assert.equal(Y.hesabSiqnali({ status: { uploadStatus: "processed", privacyStatus: "public" } }), "");
-  assert.match(Y.hesabSiqnali(undefined), /tapılmadı \(silinib\)/);
+  assert.equal(Y.hesabSiqnali(undefined), "", "statusun gəlməməsi silinmə deyil");
   assert.match(Y.hesabSiqnali({ status: { uploadStatus: "rejected", rejectionReason: "copyright" } }), /rejected.*copyright/);
   assert.match(Y.hesabSiqnali({ status: { uploadStatus: "processed" }, contentDetails: { regionRestriction: { blocked: ["DE", "US"] } } }), /2 ölkədə bloklanıb/);
   const now = Date.parse("2026-11-29T12:00:00Z"), sec = now / 1000;
