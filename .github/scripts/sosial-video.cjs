@@ -1121,7 +1121,7 @@ async function teciliSec0({ articles, env, now, state, f, policy, cats, dir, log
 async function kanalSec({ now, state, env, fetch: f, policy, articles, tur, dir, log, post, hazirla = VK.hazirla, yalniz = "", evez = null, sahib = null }) {   // sahib: sahibin bot növbəsinin kanal elementi (sahibSec)
   let x = null;
   const tk0 = Date.now();
-  try { x = await hazirla({ now, state, env, fetch: f, policy, articles, zorla: tur === "kanal", dir, log, ...(yalniz ? { yalniz } : {}), ...(evez ? { evez } : {}) }); fazaYaz("kanal paylaşımının hazırlanması (yükləmə, mətn, kadr yoxlaması)", tk0, x ? "seçildi" : "namizəd yoxdur"); }
+  try { x = await hazirla({ now, state, env: sahib ? { ...env, SAHIB_SI_IZ: "0" } : env, fetch: f, policy, articles, zorla: tur === "kanal", dir, log, ...(yalniz ? { yalniz } : {}), ...(evez ? { evez } : {}) }); fazaYaz("kanal paylaşımının hazırlanması (yükləmə, mətn, kadr yoxlaması)", tk0, x ? "seçildi" : "namizəd yoxdur"); }
   catch (e) { log(`::warning::kanal videosu alınmadı — ${VK.gizle(String(e?.message || e), env).slice(0, 300)}`); return null; }
   if (!x) return null;
   // Əl ilə seçim (koordinator, 2026-12-01): sahibin seçdiyi video oxunuşsuz qolda — «qol» (video_qrup.py paritet əvəzinə oxuyur).
@@ -1761,19 +1761,19 @@ async function dogrulaSec(args, opts = {}, { secFn = ortukluSec, yoxlaFn = VDG.y
     try { j = JSON.parse(fs.readFileSync(xf, "utf8")); } catch {}
     // Süni intellekt qapısı (video-ai.cjs; sahib, 2026-12-09: Endoneziya yanardağı videosu AI çıxdı): başlığın yoxlaması ilə PARALEL (təcili yolun
     // gecikməsi artmır). Keçməsə başlıq nəticəsi ikinci dərəcəlidir; yoxlama özü işləməyibsə (kvota) başlığın hökmü qalır.
-    const aiAc = VAI.acik(env) && !["hava", "kino"].includes(j.tur);
+    // Sahibin növbəsindən seçilən X və kanal videolarında SI hökmü yoxdur. Başlıq ayrıca yoxlanır.
+    const aiAc = !x.sahibId && !x.sahib && VAI.acik(env) && !["hava", "kino"].includes(j.tur);
     const [r0, ai] = await Promise.all([
       yoxlaFn(j, { dir: args.dir, env, fetch: args.fetch, log }).catch(e => ({ gozle: `başlığın yoxlaması xəta verdi: ${String(e?.message || e).slice(0, 160)}` })),
       aiAc ? aiFn(j, { dir: args.dir, env, fetch: args.fetch, log }).catch(e => ({ gozle: `SI qapısı xəta verdi: ${String(e?.message || e).slice(0, 160)}` })) : Promise.resolve(null),
     ]);
     let r = r0;
     if (ai?.redd) {
-      // Qəti rədd: sahibin elementi də (sahibin açıq tələbi). Klipin izi saxlanır — başqa hesabdan eyni klip Gemini-siz rədd edilir.
+      // Avtomatik seçilmiş videonun qəti rəddi. Klipin izi saxlanır — başqa hesabdan eyni klip Gemini-siz rədd edilir.
       log(`::warning::video: SI qapısı — paylaşılmır: ${ai.redd.slice(0, 300)} — ${S.clean(j.title)}`);
       try { const fl = j.menbeVideo?.file ? path.join(args.dir, j.menbeVideo.file) : ""; if (fl) VO.izYaz(fl, ai.redd.slice(0, 150), { env }); } catch {}
       secimiQaytar(args.state, snap, x);
       args.state.skip[x.id] = Math.floor(args.now / 1000);
-      if ((x.sahibId || x.sahib) && env.VIDEO_PAYLAS !== "0") sahibXeta(args.state, x.sahibId || x.sahib, ai.redd, args.now, log, { env, fetch: args.fetch });   // video-dunya.cjs SAHIB_QATI: ilk rədddə bağlanır, sahibin botuna səbəb yazılır
       for (const f of ["xeber.json", x.menbeVideo?.file].filter(Boolean)) fs.rmSync(path.join(args.dir, f), { force: true });
       output("hazir", "0");
       if (elKanal(env) || elX(env)) return null;
@@ -1858,7 +1858,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     if (!redd && !olcu && !x.xidmet && x.tur !== "hava" && env.VIDEO_REAL !== "0") redd = `mənbə videosu montajda işlənmir — ${xetaFn(file) || "oxunmadı"}; real kadrsız video hazırlanmır`;
     let ortukRedd = false;
     if (!redd && env.VIDEO_ORTUK !== "0") {
-      const iz = izTap(file, { env: x.sahib ? { ...env, VIDEO_IZ: "0" } : env });
+      const iz = izTap(file, { env: x.sahib ? { ...env, VIDEO_IZ: "0" } : x.sahibId ? { ...env, SAHIB_SI_IZ: "0" } : env });
       if (iz) redd = `eyni klip əvvəl rədd edilib (${String(iz.sebeb || "").slice(0, 120)}; iz fərqi ${iz.mesafe} bit) — Gemini soruşulmadı`;
     }
     // Sahibin icazəli elementi (qadaga.cjs sahibIcazesi; koordinator, 2026-12-03 — Muş, iş 47044873250: örtük tapması Decision-dan

@@ -93,17 +93,33 @@ test("the prompt is separate and uncached, carries the source and asks for 10 sp
   assert.ok(!/kes:\s*true/.test(src.replace(/\/\/.*$/gm, "")), "keşsiz");
 });
 
-test("sahib-bot tells the owner the reason in plain Azerbaijani with the exception offer; the gate closes the item at the first rejection", () => {
+test("legacy AI rejections remain closed until the owner explicitly retries", () => {
   const sebeb = "video süni intellektlə hazırlanıb (səbəb: lava fontanı yaşayış küçəsində yamacın ortasından qalxır; kadrdan kadra elektrik dirəyi dəyişir)";
   assert.equal(SB.sebebDost(sebeb), "Paylaşılmadı: video süni intellektlə hazırlanıb (səbəb: lava fontanı yaşayış küçəsində yamacın ortasından qalxır; kadrdan kadra elektrik dirəyi dəyişir). İstisna istəsəniz, bildirin.");
   const st = { sq: {} };
   const son = VD.sahibRedd(st, "2130210785561600008", sebeb, Date.now());
   assert.ok(son); assert.equal(st.sq["2130210785561600008"].n, 3); assert.ok(st.sq["2130210785561600008"].qati);
+  const id = "2130210785561600008", e = st.sq[id], now = e.t*1000 + 10000;
+  const pick = (row, oncelik) => VD.sahibNovbe({ sq:{[id]:row} }, now, { items:[{id,oncelik}] }).item?.id;
+  assert.equal(pick(e), undefined);
+  assert.equal(pick(e, now), id);
+  for (const row of [{...e,s:1},{...e,p:e.t},{...e,sebeb:"kadrda azyaşlı"}]) assert.equal(pick(row, now), undefined);
 });
 
-test("dogrulaSec: an AI verdict stops the owner's item (state closed, clip removed, skip), a pass records the verdict, both checks run", async () => {
+test("Sahib üçün yalnız SI rəddinin izi keçilir", () => {
+  const VO = require("../.github/scripts/video-ortuk.cjs");
+  const env = { VIDEO_IZ_FAYL: path.join(dir(),"klip-iz.json") }, iz = { d:24, h:["f0f0f0f0f0f0f0f0","0123456789abcdef","ffff0000ffff0000"] };
+  const sahib = { ...env, SAHIB_SI_IZ:"0" };
+  VO.izYaz("klip.mp4", A.REDD_BASLANGIC + " (səbəb: yazı)", { env, iz });
+  assert.ok(VO.izTap("klip.mp4", { env, iz }));
+  assert.equal(VO.izTap("klip.mp4", { env:sahib, iz }), null);
+  VO.izYaz("klip.mp4", "yad örtük", { env, iz });
+  assert.equal(VO.izTap("klip.mp4", { env:sahib, iz }).sebeb, "yad örtük");
+});
+
+test("dogrulaSec: AI review only for automatic picks, title verification for all", async () => {
   const d = klip(dir()), xf = path.join(d, "xeber.json"), jurnal = [];
-  const mk = o => { const x = item(o); fs.writeFileSync(xf, JSON.stringify(x)); return x; };
+  const mk = o => { const x = item({sahib:undefined,...o}); fs.writeFileSync(xf, JSON.stringify(x)); return x; };
   const env = { VIDEO_DOGRULA: "1", VIDEO_IZ: "0", VIDEO_PAYLAS: "1" };
   let basliqCagrildi = 0;
   const yoxlaFn = async () => { basliqCagrildi++; return { ok: true, yol: "keçdi", d: { menbe: [], klip: "", yazi: "", tercume: "" } }; };
@@ -111,11 +127,20 @@ test("dogrulaSec: an AI verdict stops the owner's item (state closed, clip remov
   let n1 = 0;
   const r = await SV.dogrulaSec({ dir: d, state, now: Date.now(), env }, { log: l => jurnal.push(l) }, { secFn: async () => (n1++ ? null : mk()), yoxlaFn, aiFn: async () => ({ redd: "video süni intellektlə hazırlanıb (səbəb: test)", verdikt: "ai", etibar: 0.9 }) });
   assert.equal(r, null); assert.ok(!fs.existsSync(xf)); assert.ok(state.skip["92c42e08a1b5b2ad"]); assert.equal(basliqCagrildi, 1);
-  assert.equal(state.sq["2130210785561600008"].n, 3); assert.ok(jurnal.some(l => /SI qapısı — paylaşılmır/.test(l)));
+  assert.ok(!state.sq?.["2130210785561600008"]); assert.ok(jurnal.some(l => /SI qapısı — paylaşılmır/.test(l)));
   const s2 = { skip: {}, v: {}, q: {}, topics: [] }, j2 = [];
   const ok = await SV.dogrulaSec({ dir: d, state: s2, now: Date.now(), env }, { log: l => j2.push(l) }, { secFn: async () => mk(), yoxlaFn, aiFn: async () => ({ ok: true, yol: "real", verdikt: "real", etibar: 0.93 }) });
   assert.ok(ok && ok.ai?.verdikt === "real"); assert.equal(JSON.parse(fs.readFileSync(xf, "utf8")).ai.etibar, 0.93);
-  // model işləmir: sahibin elementi rədd deyil, gözləyir
+  for (const o of [{sahib:"2130210785561600008"}, {sahibId:"ig-example",tur:"kanal",sahibBot:1}, {sahibId:"tg-example",tur:"kanal"}]) {
+    const before = basliqCagrildi;
+    let calls = 0;
+    const result = await SV.dogrulaSec({ dir:d, state:s2, now:Date.now(), env }, {log:()=>{}},
+      { ilk:mk(o), secFn:async()=>null, yoxlaFn, aiFn:async()=>{ calls++; return {redd:"test"}; } });
+    assert.ok(result && !result.ai);
+    assert.equal(calls,0);
+    assert.equal(basliqCagrildi,before+1);
+  }
+  // Avtomatik seçimdə yoxlama işləmirsə video gözləyir.
   const s3 = { skip: {}, v: {}, q: {}, topics: [] };
   const g = await SV.dogrulaSec({ dir: d, state: s3, now: Date.now(), env }, { log: () => {} }, { secFn: async () => mk(), yoxlaFn, aiFn: async () => ({ gozle: "SI yoxlama sorğusu işləmədi (kvota)" }) });
   assert.equal(g, null); assert.ok(!s3.sq?.["2130210785561600008"]?.qati);
