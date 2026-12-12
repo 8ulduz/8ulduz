@@ -55,6 +55,7 @@ on:
       - .github/video-dil/**
       - .github/scripts/video-arxiv.cjs
       - .github/scripts/video-menbe.cjs
+      - tests/video-kadr-pencere.test.cjs
       - .github/scripts/video-sekil.cjs
       - .github/scripts/video-dunya.cjs
       - .github/video-dunya.json
@@ -252,6 +253,7 @@ jobs:
             data/video.json
             data/reels.json
             data/video-arxiv.json
+            tests/video-kadr-pencere.test.cjs
             tests/fixtures/video-xeber.json
             tests/fixtures/video-hava.json
             tests/fixtures/video-maraqli.json
@@ -383,23 +385,12 @@ jobs:
           }
           ffmpeg -hide_banner -filters | grep -qw ass
           fc-list : family style | grep -i roboto | sort | head -12
-      # Qan/meyit kadr yoxlaması montajın işlətdiyi hissəyə baxır (video-menbe.cjs kadrPencere, 2026-11-29): 150 s-lik sınaq videosu,
-      # 0–90 s qırmızı (pəncərə — ümumi hədd 90 s, 2026-12-06), sonra mavi — bütün kadrlar qırmızı olmalıdır. check.yml-də ffmpeg yoxdur, ona görə burada (yalnız PR, ~3 s).
       - name: Kadr pəncərəsi (ffmpeg)
         if: github.event_name == 'pull_request' && matrix.tur == 'xeber'
         run: |
-          node -e '
-          const { spawnSync } = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
-          const M = require("./.github/scripts/video-menbe.cjs"), d = fs.mkdtempSync(path.join(os.tmpdir(), "kp-")), f = path.join(d, "v.mp4");
-          const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "color=c=red:s=320x568:r=5:d=180", "-f", "lavfi", "-i", "color=c=blue:s=320x568:r=5:d=60",
-            "-filter_complex", "[0:v][1:v]concat=n=2:v=1[v]", "-map", "[v]", "-c:v", "libx264", "-pix_fmt", "yuv420p", f]);
-          if (r.status) throw new Error(String(r.stderr));
-          const jpg = M.kadrlar(f);
-          if (jpg.length !== M.KADR_SAY) throw new Error(`kadr sayı ${jpg.length}`);
-          jpg.forEach((b, i) => { const j = path.join(d, `k${i}.jpg`); fs.writeFileSync(j, b);
-            const px = spawnSync("ffmpeg", ["-v", "error", "-i", j, "-vf", "scale=1:1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]).stdout;
-            if (!(px[0] > 150 && px[2] < 100)) throw new Error(`kadr ${i + 1} pəncərədən kənardandır (${[...px]})`); });
-          console.log(`kadr pəncərəsi: ${jpg.length} kadrın hamısı ilk 180 s-dən`);'
+          ffmpeg -version >/dev/null
+          ffprobe -version >/dev/null
+          node --test tests/video-kadr-pencere.test.cjs
       # Instagram bitreyt ehtiyatı (koordinator, 2026-12-06; sosial-video.cjs igKodla): real ffmpeg ilə yüksək bitreytli 1080×1920
       # sınaq klipi hədəf ölçüyə endirilir — ölçü hədəfdən ≤10% böyük, 2 Mbit/s-dən aşağı 720×1280, müddət eyni, edit list yox, moov əvvəldə (yalnız PR, ~15 s).
       - name: Instagram bitreyt ehtiyatı (ffmpeg, PR)
