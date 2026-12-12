@@ -49,6 +49,9 @@ permissions:
   contents: read
   actions: read   # başqa işin artefaktını endirmək üçün
 
+env:
+  VIDEO_XEBER_CANLI: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
+
 jobs:
   # Gözləmə (koordinator, 2026-12-03 — Dəmiryol və Boru: «heç bir iş bu kompüterin açıq olmasından asılı ola bilməz»): bir neçə video
   # YouTube-a aralıqla getsin deyə gecikmə işin özündədir (runner-də). TikTok qaralaması gözləmir (öz həddi var, sahib tətbiqdə dərc edir).

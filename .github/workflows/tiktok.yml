@@ -47,6 +47,9 @@ on:
 permissions:
   contents: read
 
+env:
+  VIDEO_XEBER_CANLI: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
+
 jobs:
   sinaq-video:
     if: github.event_name == 'pull_request'

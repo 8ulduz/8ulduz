@@ -323,6 +323,8 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   for (const v of videos) {
     const m = v.meta, id = clean(m.id).slice(0, 80), name = cut(m.title || id, 120);
     if (!id || !clean(m.title)) { res.skipped.push([id, "id/başlıq yoxdur"]); continue; }
+    const gec = VTK.vaxtRedd(VTK.xeberSon(m, env));
+    if (gec) { res.skipped.push([id, gec]); ctx.log("tiktok: " + gec + " — " + name); continue; }
     // Yaş: videonun hazırlandığı vaxt (createdAt) və ya xəbərin öz vaxtı. Hesab, kanal, X və dünya videosunda publishedAt mənbədəki
     // paylaşımın vaxtıdır — video bu dövrədə hazırlanıb, yaşa düşmür (youtube.cjs ilə eyni; 2026-12-01, iş 46590117336).
     const at = Date.parse(m.createdAt || "") || (["hesab", "kanal", "x", "dunya", "kino"].includes(m.kind) ? 0 : Date.parse(m.publishedAt || "")) || now;
@@ -367,11 +369,12 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   // Əl ilə sınaq (sinaq) fasiləni gözləmir: hesabı gizli edəndən sonra dərhal yoxlamaq olur; adi videolar gözləyir.
   // «Sonra göndər» (video-sonra.cjs): sahibin elementi (və sonra rejimi) fasilə/hədd/ara səbəbindən ötürüləndə növbəyə yazılır,
   // video-yeniden aranın boşalacağı vaxta planlanır.
-  const sonra = (sebeb, gozle) => VSN.planla(state, { run: VSN.isOf(env), net: "tiktok", m: { ...list[0].m, id: list[0].id }, sebeb, gozle, env, fetch: f, log: ctx.log, now, hamisi: opt.sonra });
+  const son = VTK.xeberSon(list[0].m, env);
+  const sonra = (sebeb, gozle) => son == null && VSN.planla(state, { run: VSN.isOf(env), net: "tiktok", m: { ...list[0].m, id: list[0].id }, sebeb, gozle, env, fetch: f, log: ctx.log, now, hamisi: opt.sonra });
   if (pause > sec && !list[0].m.sinaq) { ctx.log(`tiktok: TikTok həddinə görə fasilə, ${Math.ceil((pause - sec) / 60)} dəq qalıb`); await sonra("fasilə", Math.ceil((pause - sec) / 60)); return res; }
   const day = live(state, sec), lastAgo = Math.round((sec - (state.last || 0)) / 60), v = list[0];
   if (day.length >= opt.maxDay) { ctx.log(`tiktok: 24 saatda ${day.length} video getdi (hədd ${opt.maxDay}) — növbəti sonra`); await sonra("gündəlik hədd", 60); return res; }
-  if (!v.m.sinaq && !v.m.tecili && (!opt.el || opt.sonra) && lastAgo < opt.minGapMin) { ctx.log(`tiktok: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); await sonra("ara", opt.minGapMin - lastAgo); return res; }
+  if (!v.m.sinaq && !v.m.tecili && !son && (!opt.el || opt.sonra) && lastAgo < opt.minGapMin) { ctx.log(`tiktok: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); await sonra("ara", opt.minGapMin - lastAgo); return res; }
   const scope = String(auth.scope), canPublish = scope.includes("video.publish"), canUpload = scope.includes("video.upload");
   if (opt.mode === "direct" && !canPublish) { ctx.log("tiktok: tokendə video.publish icazəsi yoxdur — yenidən qoşulun (docs/tiktok.md)"); res.failed.push([v.id, "scope"]); return res; }
   if (opt.mode === "inbox" && !canUpload) { ctx.log("tiktok: tokendə video.upload icazəsi yoxdur — yenidən qoşulun (docs/tiktok.md)"); res.failed.push([v.id, "scope"]); return res; }
@@ -493,11 +496,13 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
       brand_content_toggle: commercial.branded, brand_organic_toggle: commercial.organic, is_aigc: v.m.aigc === true || (v.m.aigc !== false && !!v.m.voice) },
     source_info });
   const endpoint = m => (m === "inbox" ? "post/publish/inbox/video/init/" : "post/publish/video/init/");
+  if (VTK.vaxtRedd(son)) { ctx.log("tiktok: " + VTK.vaxtRedd(son)); return res; }
   let init = await api(f, auth.access, endpoint(mode), body(mode));
   // Hesab ictimaidir, tətbiq auditsizdir: birbaşa paylaşım alınmır — B yolu eyni dövrədə.
   if (mode === "direct" && init.code === "unaudited_client_can_only_post_to_private_accounts" && fallback) {
     toInbox("tətbiq auditdən keçməyib, hesab ictimaidir");
     if (inboxFull()) return res;
+    if (VTK.vaxtRedd(son)) { ctx.log("tiktok: " + VTK.vaxtRedd(son)); return res; }
     init = await api(f, auth.access, endpoint(mode), body(mode));
   }
   if (init.code !== "ok" || !init.data.publish_id || !init.data.upload_url) { stop(init.code === "ok" ? { ...init, code: "cavab_natamam" } : init); return res; }
@@ -510,6 +515,8 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   let finalPart = false;
   try {
     for (const [a, b] of plan.parts) {
+      const gec = VTK.vaxtRedd(son);
+      if (gec) throw new Error(gec);
       finalPart = b === v.buf.length;
       const r = await f(init.data.upload_url, { method: "PUT", headers: { "content-type": "video/mp4", "content-range": `bytes ${a}-${b - 1}/${v.buf.length}` },
         body: v.buf.subarray(a, b), signal: AbortSignal.timeout(180000) });

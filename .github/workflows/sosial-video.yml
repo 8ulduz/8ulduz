@@ -120,6 +120,9 @@ concurrency:
   group: sosial-video-${{ (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.paylas)) && github.ref || ((vars.VIDEO_NOVBE || '1') == '0' && 'main' || github.run_id) }}
   cancel-in-progress: false
 
+env:
+  VIDEO_XEBER_CANLI: ${{ github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && '1' || '0' }}
+
 jobs:
   video:
     # Əl ilə önizləmə (paylas söndürülüb) istənilən budaqda işləyə bilər: yeni dizaynı main-dən əvvəl görmək üçün. Paylaşma
@@ -328,18 +331,18 @@ jobs:
           VIDEO_NOVBE: ${{ vars.VIDEO_NOVBE }}
           VIDEO_PAYLAS: ${{ (github.event_name == 'workflow_dispatch' && !inputs.paylas) && '0' || '1' }}
           # İsti iş (sosial-video.cjs istiOptions): canlı avtomatik seçimdə (cron, girişsiz dispatch) iş VIDEO_ISTI_S (600) s qalır,
-          # VIDEO_ISTI_ADDIM_S (30) s-dən bir yoxlayır. Əl ilə növ/xəbər, önizləmə və PR — bir yoxlama. Söndürmək: VIDEO_ISTI=0.
+          # VIDEO_ISTI_ADDIM_S (15) s-dən bir yoxlayır. Əl ilə növ/xəbər, önizləmə və PR — bir yoxlama. Söndürmək: VIDEO_ISTI=0.
           VIDEO_ISTI: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.paylas && (inputs.tur == '' || inputs.tur == 'avtomatik') && inputs.xeber == '')) && (vars.VIDEO_ISTI || '1') != '0' && '1' || '0' }}
           VIDEO_ISTI_S: ${{ vars.VIDEO_ISTI_S }}
-          VIDEO_ISTI_ADDIM_S: ${{ vars.VIDEO_ISTI_ADDIM_S }}
+          VIDEO_ISTI_ADDIM_S: ${{ vars.VIDEO_ISTI_ADDIM_S || '15' }}
           # Təcili xəbər (video-tecili.cjs; sahib, 2026-12-09: «ilk çıxandan 1-5 dəqiqədə»): TECILI=1 — isti iş fasilədə də qalır, mənbədə
-          # TECILI_YAS_DEQ (15) dəqiqədən təzə təcili xəbər fasiləni, düsturu, Türkiyə payını gözləmir; qapılar qalır.
+          # TECILI_YAS_DEQ (4) dəqiqədən təzə təcili xəbər fasiləni, düsturu, Türkiyə payını gözləmir; qapılar qalır.
           TECILI: ${{ vars.TECILI }}
-          TECILI_YAS_DEQ: ${{ vars.TECILI_YAS_DEQ }}
+          TECILI_YAS_DEQ: ${{ vars.TECILI_YAS_DEQ || '4' }}
           TECILI_MENBE: ${{ vars.TECILI_MENBE }}
           TECILI_BAXIS_DEQ: ${{ vars.TECILI_BAXIS_DEQ }}
           TECILI_RSS: ${{ vars.TECILI_RSS }}        # boş — təcili RSS mənbələri (video-tecili-lent.cjs); 0 — söndürülür
-          TECILI_RSS_S: ${{ vars.TECILI_RSS_S }}    # RSS oxuma intervalı, saniyə (10)
+          TECILI_RSS_S: ${{ vars.TECILI_RSS_S || '5' }}    # RSS oxuma intervalı, saniyə
           VIDEO_XEBER: ${{ inputs.xeber }}
           VIDEO_TUR: ${{ inputs.tur }}
           HAVA_VAXT: ${{ vars.HAVA_VAXT }}
@@ -507,18 +510,18 @@ jobs:
           VIDEO_ACAR: ${{ (secrets.FB_PAGE_TOKEN != '' || (secrets.TIKTOK_CLIENT_KEY != '' && secrets.TIKTOK_CLIENT_SECRET != '') || (secrets.YOUTUBE_CLIENT_ID != '' && secrets.YOUTUBE_CLIENT_SECRET != '' && secrets.YOUTUBE_REFRESH_TOKEN != '')) && '1' || '0' }}
           VIDEO_PAYLAS: ${{ (github.event_name == 'workflow_dispatch' && !inputs.paylas) && '0' || '1' }}
           # İsti iş (sosial-video.cjs istiOptions): canlı avtomatik seçimdə (cron, girişsiz dispatch) iş VIDEO_ISTI_S (600) s qalır,
-          # VIDEO_ISTI_ADDIM_S (30) s-dən bir yoxlayır. Əl ilə növ/xəbər, önizləmə və PR — bir yoxlama. Söndürmək: VIDEO_ISTI=0.
+          # VIDEO_ISTI_ADDIM_S (15) s-dən bir yoxlayır. Əl ilə növ/xəbər, önizləmə və PR — bir yoxlama. Söndürmək: VIDEO_ISTI=0.
           VIDEO_ISTI: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.paylas && (inputs.tur == '' || inputs.tur == 'avtomatik') && inputs.xeber == '')) && (vars.VIDEO_ISTI || '1') != '0' && '1' || '0' }}
           VIDEO_ISTI_S: ${{ vars.VIDEO_ISTI_S }}
-          VIDEO_ISTI_ADDIM_S: ${{ vars.VIDEO_ISTI_ADDIM_S }}
+          VIDEO_ISTI_ADDIM_S: ${{ vars.VIDEO_ISTI_ADDIM_S || '15' }}
           # Təcili xəbər (video-tecili.cjs; sahib, 2026-12-09: «ilk çıxandan 1-5 dəqiqədə»): TECILI=1 — isti iş fasilədə də qalır, mənbədə
-          # TECILI_YAS_DEQ (15) dəqiqədən təzə təcili xəbər fasiləni, düsturu, Türkiyə payını gözləmir; qapılar qalır.
+          # TECILI_YAS_DEQ (4) dəqiqədən təzə təcili xəbər fasiləni, düsturu, Türkiyə payını gözləmir; qapılar qalır.
           TECILI: ${{ vars.TECILI }}
-          TECILI_YAS_DEQ: ${{ vars.TECILI_YAS_DEQ }}
+          TECILI_YAS_DEQ: ${{ vars.TECILI_YAS_DEQ || '4' }}
           TECILI_MENBE: ${{ vars.TECILI_MENBE }}
           TECILI_BAXIS_DEQ: ${{ vars.TECILI_BAXIS_DEQ }}
           TECILI_RSS: ${{ vars.TECILI_RSS }}        # boş — təcili RSS mənbələri (video-tecili-lent.cjs); 0 — söndürülür
-          TECILI_RSS_S: ${{ vars.TECILI_RSS_S }}    # RSS oxuma intervalı, saniyə (10)
+          TECILI_RSS_S: ${{ vars.TECILI_RSS_S || '5' }}    # RSS oxuma intervalı, saniyə
           VIDEO_XEBER: ${{ inputs.xeber }}
           # Hava videosu: növ (əl ilə), saat və söndürmə (Variables). Open-Meteo açarı istəyə bağlıdır (ödənişli plan; pulsuz API açarsızdır).
           VIDEO_TUR: ${{ inputs.tur }}
@@ -561,11 +564,11 @@ jobs:
           AZ_SAATDA: ${{ vars.AZ_SAATDA }}
           DUNYA_X_SAATDA: ${{ vars.DUNYA_X_SAATDA }}
           # Təzəlik (2026-11-30; social.cjs tezeOptions): hadisə videosunun mənbədəki yaşı seçim anında — Azərbaycan hadisəsi (sayt xəbəri,
-          # qaynar, yerli kanal) AZ_YAS_DEQ (30), dünya və X DX_YAS_DEQ (180) dəqiqədən köhnə olmur; sırada yaşın çəkisi var, təzə
+          # qaynar, yerli kanal) AZ_YAS_DEQ (4), dünya və X DX_YAS_DEQ (4) dəqiqədən köhnə olmur; sırada yaşın çəkisi var, təzə
           # Azərbaycan hadisəsi növbəni qabaqlayır, kanalın platforma arası yoxdur. Hesab, hava, maraqlı aid deyil. VIDEO_TEZE=0 — əvvəlki qayda.
           VIDEO_TEZE: ${{ vars.VIDEO_TEZE }}
-          AZ_YAS_DEQ: ${{ vars.AZ_YAS_DEQ }}
-          DX_YAS_DEQ: ${{ vars.DX_YAS_DEQ }}
+          AZ_YAS_DEQ: ${{ vars.AZ_YAS_DEQ || '4' }}
+          DX_YAS_DEQ: ${{ vars.DX_YAS_DEQ || '4' }}
           TELEGRAM_OXU: ${{ vars.TELEGRAM_OXU }}
           TELEGRAM_OXU_S: ${{ vars.TELEGRAM_OXU_S }}     # isti işdə seyrək kanal 120 s-dən tez oxunmur
           TELEGRAM_OXU_TEZ_S: ${{ vars.TELEGRAM_OXU_TEZ_S }}   # əsas kanallar (ilk TELEGRAM_TEZ_SAY, 12) və videosu getmiş kanal 30 s

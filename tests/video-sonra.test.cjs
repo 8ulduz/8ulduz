@@ -136,7 +136,7 @@ test("youtube sonra mode (video-yeniden): rhythm still applies — busy: planned
 
 test("tiktok: pause, daily cap and gap plan the owner's item the same way; a sent draft is marked; the workflows ship the module and allow the dispatch", () => {
   const tk = fs.readFileSync(path.join(__dirname, "../.github/scripts/tiktok.cjs"), "utf8");
-  assert.match(tk, /const sonra = \(sebeb, gozle\) => VSN\.planla\(state, \{ run: VSN\.isOf\(env\), net: "tiktok", m: \{ \.\.\.list\[0\]\.m, id: list\[0\]\.id \}, sebeb, gozle, env, fetch: f, log: ctx\.log, now, hamisi: opt\.sonra \}\);/);
+  assert.match(tk, /const sonra = \(sebeb, gozle\) => son == null && VSN\.planla\(state, \{ run: VSN\.isOf\(env\), net: "tiktok", m: \{ \.\.\.list\[0\]\.m, id: list\[0\]\.id \}, sebeb, gozle, env, fetch: f, log: ctx\.log, now, hamisi: opt\.sonra \}\);/);
   for (const re of [/await sonra\("fasilə", Math\.ceil\(\(pause - sec\) \/ 60\)\)/, /await sonra\("gündəlik hədd", 60\)/, /await sonra\("ara", opt\.minGapMin - lastAgo\)/]) assert.match(tk, re);
   assert.match(tk, /res\.posted\.push\(\[mode, v\.id, st\]\);\n    VSN\.bitdi\(state, \{ run: VSN\.isOf\(env\), net: "tiktok", now \}\);/);
   const wf = n => fs.readFileSync(path.join(__dirname, "../.github/workflows", n), "utf8");

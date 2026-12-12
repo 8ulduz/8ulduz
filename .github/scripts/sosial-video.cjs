@@ -851,6 +851,7 @@ async function pick({ articles, state, now, opt, fetch: f, policy, log, only = "
   let kohneSay = 0;
   for (const g of hadiseler(articles, now, opt, D)) {
     for (const x of g.uzv) ilkGor(state, x.a.id, now);
+    if (env.VIDEO_XEBER_CANLI === "1" && g.uzv.some(x => VTK.vaxtRedd(VTK.xeberSon(x.a, env), now))) continue;
     const uzv = g.uzv.filter(x => !state.skip[x.a.id]);
     if (!uzv.length || g.uzv.some(x => state.v[x.a.id] || state.q?.[x.a.id] || state.t[x.key])) continue;
     if (g.uzv.some(x => state.topics.some(t => S.sameTopic(t, x.t)))) {
@@ -1067,7 +1068,7 @@ async function teciliSec0({ articles, env, now, state, f, policy, cats, dir, log
     return x;
   };
   const sebebler = new Map();
-  for (const a of articles || []) { const r = VTC.meqale(a, now, to); if (r) sebebler.set(a.id, r); }
+  for (const a of articles || []) { const r = VTC.meqale(a, now, to); if (r && !VTK.vaxtRedd(VTK.xeberSon(a, env), now)) sebebler.set(a.id, r); }
   if (sebebler.size && env.MENBE_VIDEO !== "0") {
     log(`video: təcili xəbər namizədi — ${sebebler.size}: ${[...sebebler].slice(0, 3).map(([id, r]) => `${S.clean((articles.find(a => a.id === id) || {}).title).slice(0, 60)} (${r})`).join("; ")}`);
     const r = await xeberSec({ articles: articles.filter(a => sebebler.has(a.id)), env: env2, now, state, f, policy, cats, dir, log, arxiv, only: "", opt: { ...opt, minSources: 1, gapMin: 0 }, post, menbe, kadr, sekil, memo: new Map() }, true);
@@ -1114,7 +1115,7 @@ function nisansiz(t) {
 // xeber.json: video-xeber.cjs-in girişi + paylaşma üçün keçid.
 function entry(a, text, cats = []) {
   return { id: a.id, title: nisansiz(a.title), summary: a.summary || "", text, category: a.category, bolme: cats.find(c => c.slug === a.category)?.label || "",
-    source: a.source, sourceUrl: a.sourceUrl, publishedAt: a.publishedAt, alts: (a.alts || []).map(x => ({ source: x?.source })), link: S.shareUrl(a) };
+    source: a.source, sourceUrl: a.sourceUrl, publishedAt: a.publishedAt, alts: (a.alts || []).map(x => ({ source: x?.source, ...(x?.publishedAt ? { publishedAt: x.publishedAt } : {}) })), link: S.shareUrl(a) };
 }
 
 // xeber.json-da hər klip: mənbə, nömrə, müəllif (krediti), axtarış; arxivdən gələnin arxiv nömrəsi və yoxlanmış yeri (jurnal və önizləmə).
@@ -1773,6 +1774,11 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     if (x && !usq) usq = VTK.silinibTekrar(x, VTK.silinibOxu(env), args.now);
     // Qalıcı təhlükəsizlik bloku (video-eman.cjs; sahib, 2026-12-09): təhlükəsizlik səbəbilə rədd olunan element seçilmir (istisna yoxdursa).
     if (x && !usq) usq = VE.blokSebebi(x, { env, state: args.state }) || usq;
+    if (x && !usq && env.VIDEO_XEBER_CANLI === "1") {
+      const son = VTK.xeberSon(x, env, { articles: args.articles, videolar: saytVideolari() });
+      usq = VTK.vaxtRedd(son);
+      if (son != null && !usq) x.xeberSon = son;
+    }
     if (x && !usq) usq = VTK.kohneRedd(x, { articles: args.articles, videolar: saytVideolari(), now: args.now, env });
     if (x && !usq && dy) { const b = VB.blokSebebi(x, dy, args.now, { tr: Boolean(trk?.tr), iz: hadiseIzi(x) }); if (b) usq = b; }
     // Başlıq 2 sətir (sahib, 2026-12-06; video-xeber.cjs BASLIQ): başlıq da, qısa başlıq da sığmırsa montaj videonu hazırlamaz — klipə
@@ -2527,6 +2533,8 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
     log("::error::video: montaj paketi natamamdır və ya başqa xəbərə aiddir");
     return { posted: [], failed: [], dayan: true };
   }
+  const son = VTK.xeberSon(x, env), vaxt = () => VTK.vaxtRedd(son, saat());
+  if (vaxt()) { log("video: " + vaxt()); return { posted: [], failed: [], blok: vaxt() }; }
   const yoxlanan = { ...x };
   {
     const onF = env.VIDEO_IG_ON_FAYL;
@@ -2593,17 +2601,30 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
       if (!(await net.prepare(f, log))) return null;
       // Platformanın öz siyahısı (vəziyyətdən asılı deyil; 2026-12-02): yükləmədən əvvəl və dərcdən dərhal əvvəl.
       const tekrar = async () => {
+        if (vaxt()) return vaxt();
         if (env.VIDEO_PLATFORMA_YOXLA === "0" || typeof net.sonlar !== "function") return "";
-        try { return platformaTekrar(x, await net.sonlar(f), saat(), env); }
-        catch (e) { log(`::warning::${net.name}: öz son postları oxunmadı (${hide(e).slice(0, 160)}) — platforma yoxlaması bu dəfə yoxdur`); return ""; }
+        try { const sonlar = await net.sonlar(f); return vaxt() || platformaTekrar(x, sonlar, saat(), env); }
+        catch (e) { log(`::warning::${net.name}: öz son postları oxunmadı (${hide(e).slice(0, 160)}) — platforma yoxlaması bu dəfə yoxdur`); return vaxt(); }
       };
       const tk = await tekrar();
       if (tk) { log(`${net.name}: video ötürülür (${tk})`); return null; }
-      const r = await net.post({ ...x, ...gorunen, cover_s: meta.cover_s, cagiris: meta.cagiris === 1, duration: Number(meta.duration) || 0 }, video, f, log, tekrar);
+      const gonder = () => net.post({ ...x, ...gorunen, cover_s: meta.cover_s, cagiris: meta.cagiris === 1, duration: Number(meta.duration) || 0 }, video, f, log, tekrar);
+      let r = await gonder();
+      // Yalnız dərc sorğusundan əvvəl açıq şəkildə uğursuz olan yükləmə bir dəfə təkrarlanır.
+      if (son && !r?.ok && !r?.skip && /^(başlanğıc|yükləmə):/.test(r?.error || "") && !GERI_KOD.test(r.error) && son - saat() > 15000) {
+        const stop = await tekrar();
+        if (stop) { log(net.name + ": " + stop); return null; }
+        log(net.name + ": yükləmə alınmadı, vaxt bitmədən bir təkrar cəhdi");
+        r = await gonder();
+      }
       if (r?.skip) { log(`${net.name}: video ötürülür (${r.skip})`); return null; }
       if (!r?.ok) throw new Error(r?.error || "naməlum xəta");
       // Platformanın nömrəsi və keçidi jurnal sətrində (koordinator, 2026-12-01: silmə və yoxlama dəqiq olsun).
       log(`${net.name}: video paylaşıldı — ${x.title} (nömrə ${r.id || "?"}${r.link ? `, ${r.link}` : ""})`);
+      if (son) {
+        const ms = saat() - (son - VTK.XEBER_MS);
+        log(net.name + ": ilk mənbədən təsdiqə " + Math.ceil(ms / 1000) + " s" + (ms > 120000 ? " (120 s hədəfi keçildi)" : ""));
+      }
       return { ok: true, id: r.id, link: r.link };
     } catch (e) {
       log(`${net.name}: video alınmadı — ${hide(e)}`);
@@ -2619,7 +2640,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
     (res.xeta ||= {})[net.name] = String(r.e).slice(0, 120);
     // Təkrar yoxdur: məhdudiyyət cavabı (sığorta işə düşür) və platformanın dərci qəbul etdiyi, amma postun görünmədiyi hal (DERC_OLUB —
     // gec görünə bilər, təkrar ikinci nüsxə olardı).
-    if (!GERI_KOD.test(r.e) && !DERC_OLUB.test(r.e)) (res.tekrarla ||= []).push(net.name);
+    if (son == null && !GERI_KOD.test(r.e) && !DERC_OLUB.test(r.e)) (res.tekrarla ||= []).push(net.name);
     if (GERI_KOD.test(r.e)) {
       state.geri = { t, net: net.name, sebeb: r.e.slice(0, 200) };
       log(`::warning::${net.name}: məhdudiyyət cavabı — tezlik ${num(env.GERI_SAAT, 24)} saat əvvəlki səviyyəyə enir (ara 30 dəq, gündə 30)`);
@@ -2635,7 +2656,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   // g: mənbədən platformaya gecikmə, saniyə (xəbərin/paylaşımın/postun dərcindən; gündəlik hesabat qaynar-hesabat.cjs gecikme).
   // Platforma nömrələri və keçidləri video.json-a (artefakt «video-xeber», 3 gün) və pəncərə jurnalına (state.pn i): silmə və yoxlama üçün.
   if (Object.keys(ids).length && Object.keys(meta).length) try { fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ ...meta, paylasim: Object.fromEntries(Object.entries(ids).map(([k, v]) => [k, { id: v, ...(links[k] ? { link: links[k] } : {}) }])) }, null, 1)); } catch {}
-  const src = Date.parse(x.publishedAt || ""), g = res.posted.length && Number.isFinite(src) && src <= now ? Math.round(t - src / 1000) : null;
+  const src = son ? son - VTK.XEBER_MS : Date.parse(x.publishedAt || ""), g = res.posted.length && Number.isFinite(src) && src <= now ? Math.round(t - src / 1000) : null;
   // ga: aşkarlama (dərc → ilk görünmə), gn: gözləmə (ilk görünmə → seçim), gh: hazırlıq (seçim → platforma), saniyə.
   const ilk = Number(x.ilk) || null, secildi = Number(x.secildi) || null;
   const hisse = g == null ? {} : { ...(ilk && ilk * 1000 >= src ? { ga: Math.round(ilk - src / 1000) } : {}), ...(ilk && secildi && secildi >= ilk ? { gn: secildi - ilk } : {}), ...(secildi && t >= secildi ? { gh: t - secildi } : {}) };
@@ -2858,9 +2879,11 @@ async function main() {
       // X siyahısı: ilk yoxlamada da (checkout-un nüsxəsi main-in 10 dəqiqəlik yayımındandır).
       if (io.on && t - reelsT >= num(process.env.VIDEO_REELS_TEZELE_S, 60) * 1000) { reelsT = t; await reelsTezele(VD.REELS, { now: t, state, log: yaz }); }
       // İsti X hesabları (video-x-isti.cjs): FxTwitter-dən təzə video — yalnız növbədəki canlı seçən iş (saatda ≤ X_ISTI_SAAT sorğu).
-      if (io.on && canli) await XI.yoxla({ state, now: t, log: yaz });
       // Qırmızı xətt 2, ikinci qapı: lent saytın öz qaydasından keçir; qayda faylı oxunmasa xəta ilə dayanır (heç nə seçilmir).
-      if (io.on && canli) await VTL.yoxla({ state, now: t, log: yaz, bilinen: bilinenId });
+      if (io.on && canli) await Promise.all([
+        XI.yoxla({ state, now: t, log: yaz }),
+        VTL.yoxla({ state, now: t, log: yaz, bilinen: bilinenId })
+      ]);
       const { app, articles } = await lent(a1, t, yaz);
       bilinenId = new Set(articles.map(z => z.id));
       // Başqa işlərin paylaşım nəticəsi (fərq artefaktları; dəqiqədə bir): saatın sayı, Facebook növbəsi, kanalın sıxlığı təzə qalsın.
@@ -2883,6 +2906,20 @@ async function main() {
       x = tq.ok ? await ortukluSec(args, { log: yaz }) : null;
       fazaYaz("seçim (örtük yoxlaması ilə)", tsec);
       if (x && snap0) { const td = Date.now(); x = await dogrulaSec(args, { log: yaz }, { ilk: x, snap: snap0 }); fazaYaz("başlığın dəqiqliyi qapısı", td); }   // başlığın dəqiqliyi — bağlı qapı (video-dogrula.cjs)
+      if (x && process.env.VIDEO_XEBER_CANLI === "1") {
+        const file = path.join(a2, "xeber.json"), j = JSON.parse(fs.readFileSync(file, "utf8"));
+        const son = VTK.xeberSon({ ...j, xeberSon: x.xeberSon }, process.env, { articles, videolar: saytVideolari() });
+        const stop = VTK.vaxtRedd(son);
+        if (stop) {
+          yaz("video: montajdan əvvəl ötürülür — " + stop);
+          output("hazir", "0");
+          x = null;
+        } else if (son != null) {
+          fs.writeFileSync(file, JSON.stringify({ ...j, xeberSon: son }, null, 1));
+          output("tecili", "1"); // sürətli montaj və Instagram ön konteyneri
+          yaz("video: ilk mənbədən " + Math.round((Date.now() + VTK.XEBER_MS - son) / 1000) + " s, dərc üçün qalıb " + Math.floor((son - Date.now()) / 1000) + " s");
+        }
+      }
       if (!io.on || n === 1 || x || buf.some(l => MARAQLI.test(l))) for (const l of buf) console.log(l);
       else console.log(`video: isti iş — yoxlama ${n}: ${String(son.at(-1) || "namizəd yoxdur").replace(/^video: /, "").slice(0, 160)}`);
       if (x || !io.on || Date.now() - bas + io.addim * 1000 > io.s * 1000) break;
@@ -2923,6 +2960,7 @@ async function main() {
     try {
       const x = JSON.parse(fs.readFileSync(path.join(a1, "xeber.json"), "utf8")); let meta = {};
       try { meta = JSON.parse(fs.readFileSync(path.join(a1, "video.json"), "utf8")); } catch {}
+      if (VTK.vaxtRedd(VTK.xeberSon(x, env))) return;
       VS.tez(true);   // ön konteyner yalnız təcili elementlərindir: Gemini (hal şəkilçisi düzəlişi) tez rejimdə
       const gx = await gramDuzelt(x, { env, f: globalThis.fetch, log });
       fs.writeFileSync(`${fayl}.gx`, JSON.stringify(gx));
@@ -2971,7 +3009,7 @@ async function main() {
   if (cmd === "paylas") {
     if (xeberOxu(a1).tecili) VS.tez(true);   // təcili element: paylaşımdan əvvəlki Gemini düzəlişi (hal şəkilçisi) tez rejimdə
     const res = await paylas({ dir: a1, state, now });
-    if (!res.blok && !res.dayan) output("icaze", "1");
+    if (!res.blok && !res.dayan && !VTK.vaxtRedd(VTK.xeberSon(xeberOxu(a1)))) output("icaze", "1");
     // Uğursuz şəbəkəyə ikinci cəhd (f): «sonra göndər» modulu ilə — video-yeniden.yml FB/IG işi 15 dəqiqə sonra (tekrarPlanla).
     writeState(stateFile, state);   // Təkrar işi planlanmasa da uğurlu hesabların qeydi qalır.
     if (res.tekrarla?.length) {
@@ -2989,6 +3027,8 @@ async function main() {
   // birinci cəhddirsə ikincisi planlanır (ən çox 2 — video-sonra.cjs FB_IG_CEHD).
   if (cmd === "tekrar") {
     const [pt, cehdS, cixis] = process.argv.slice(5), cehd = Number(cehdS) || 1, nets = String(a2 || "").split(/[\s,]+/).filter(Boolean), x = xeberOxu(a1);
+    const gec = VTK.vaxtRedd(VTK.xeberSon(x), now);
+    if (gec) { console.log("video: təkrar — " + gec); output("var", "0"); output("blok", "1"); return; }
     await VDR.birlesdir({ state, now, ilk: true });
     const evvel = JSON.parse(JSON.stringify(state));
     if (state.pn?.[pt]?.videoId && state.pn[pt].videoId !== String(x.id)) throw new Error("Təkrar cəhdin jurnalı başqa videoya aiddir");
@@ -2998,7 +3038,8 @@ async function main() {
     // təkrarın fərqi bütöv yazı kimi gedib ilk işinkini üstələyərdi. Bu cəhd keçir, şəbəkələr növbəti cəhdə (ikincidən sonra — heç).
     if (!state.pn?.[pt]) console.log(`::warning::təkrar: ilk işin paylaşım nəticəsi (pn ${pt}) vəziyyətdə hələ yoxdur — bu cəhd keçir`);
     else res = await paylas({ dir: a1, state, now, tekrar: { nets, pt: Number(pt), cehd } });
-    if (res.tekrarla?.length && cehd < 2) await tekrarPlanla({ state, x, nets: res.tekrarla, pt: Number(pt), cehd: cehd + 1, xeta: res.xeta || {}, now });
+    if (res.tekrarla?.length && VTK.xeberSon(x) != null) console.log("video: xəbər üçün gecikmiş təkrar planlanmır");
+    else if (res.tekrarla?.length && cehd < 2) await tekrarPlanla({ state, x, nets: res.tekrarla, pt: Number(pt), cehd: cehd + 1, xeta: res.xeta || {}, now });
     else if (res.tekrarla?.length) console.log(`::warning::təkrar: ${res.tekrarla.join(", ")} — 2 cəhddən sonra da alınmadı (${S.clean(x?.title || "").slice(0, 80)}); gündəlik hesabatda «Təkrarla da alınmadı»`);
     const d = { v: 1, run: String(process.env.GITHUB_RUN_ID || ""), t: Math.floor(now / 1000), state: VDR.ferqOps(evvel, state).filter(op => !["fr", "sn", "sv", "xi"].includes(op.p[0])), gemini: null, iz: [] };
     if (cixis && d.state.length) { fs.mkdirSync(path.dirname(path.resolve(cixis)), { recursive: true }); fs.writeFileSync(cixis, JSON.stringify(d)); }
