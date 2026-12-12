@@ -169,16 +169,20 @@ async function access(f, env, state, now, ctx, force = false) {
   let err, transient = false;
   for (const rt of tries) {
     ctx.mask(rt);
+    let next;
     try {
       const j = await tokenCall(f, env, { grant_type: "refresh_token", refresh_token: rt });
-      const next = authFrom(j, now, { ...(rt === auth?.refresh ? auth : {}), refresh: rt, seed: seedOf(seed) || (rt === auth?.refresh ? auth.seed : "") });
-      ctx.mask(next.access); ctx.mask(next.refresh);
-      state.auth = seal(next, secret);
-      // Yenilənmiş zəncir dərhal diskə (keş «Siyahını saxla» addımı onu götürür): iş vaxt həddində öldürülsə köhnə refresh token
-      // işləməyə bilər və sahib yenidən qoşulmalı olardı (2026-11-29 auditi).
-      try { ctx.save?.(); } catch { throw Object.assign(new Error("Token yaddaşa yazılmadı"), { code: "state_write" }); }
-      return next;
-    } catch (e) { if (e.code === "state_write") throw e; err = e; transient ||= !e.code || TRANSIENT.test(e.code); }
+      next = authFrom(j, now, { ...(rt === auth?.refresh ? auth : {}), refresh: rt, seed: seedOf(seed) || (rt === auth?.refresh ? auth.seed : "") });
+    } catch (e) {
+      err = e;
+      transient ||= !e.code || TRANSIENT.test(e.code);
+      continue;
+    }
+    ctx.mask(next.access); ctx.mask(next.refresh);
+    // Disk xətası köhnə tokenlə ikinci yeniləmə sorğusu yaratmamalıdır.
+    state.auth = seal(next, secret);
+    ctx.save?.();
+    return next;
   }
   // Şəbəkə və ya TikTok-un müvəqqəti xətası: zəncir silinmir, növbəti dövrə yenə yoxlayır.
   if (transient) throw Object.assign(new Error(`${err.message} — müvəqqəti xəta, növbəti dövrədə yenə yoxlanır`), { code: err.code || "network" });
