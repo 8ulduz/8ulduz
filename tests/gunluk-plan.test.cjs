@@ -14,6 +14,24 @@ test("Şəbəkələrdə ayrı Bakı günü, dublikat və uğursuz yükləmə hes
     assert.equal(P.bolgu(net,state,now+16*3600000).n,0);
   }
 });
+test("YouTube: 15 yerdən 3-ü yalnız sahibə aiddir",()=>{
+  const state={posted:{}}, b=()=>P.bolgu("youtube",state,now+15*3600000);
+  for(let i=0;i<12;i++) state.posted[i]={v:"id"+i,t:sec+i,pay:"az"};
+  assert.match(P.saxla(b(),{qaynar:1}),/sahibin/);
+  const azHedd = {...b(),n:7};
+  assert.match(P.youtubeYer(azHedd,{},10),/sahibin/);
+  assert.equal(P.youtubeYer(azHedd,{sahib:true},10),"");
+  for(let i=12;i<15;i++) {
+    assert.equal(P.saxla(b(),{sahib:1}),"");
+    state.posted[i]={v:"id"+i,t:sec+i,sh:1};
+  }
+  assert.equal(b().n,15);
+  assert.equal(b().say.sahib,3);
+  delete state.posted[0];
+  assert.match(P.saxla(b(),{sahibBot:1,tecili:1}),/payı dolub/);
+  assert.equal(P.saxla(b(),{tur:"xeber"}),"");
+  assert.equal(P.bolgu("youtube",state,now+86400000).say.sahib,0);
+});
 test("Dörd şəbəkənin bölgüsü, dolu gün, gecə və boş yerin bərpası", () => {
   const movzu = [{tur:"xeber"},{tur:"dunya"},{tur:"x"},{sahib:1}];
   for (const [net,p] of Object.entries(P.plan)) {

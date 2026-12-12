@@ -405,6 +405,11 @@ const pilleOf = m => (m?.sinaq || m?.qaynar || m?.tecili || m?.xeberSon || kindO
 const kanalYuklemeleri = (state, sec) => Object.entries(state.posted || {}).filter(([k, v]) => !/^[th]:/.test(k) && v?.v && !v.d && sec - v.t < 86400).map(([, v]) => v.t).sort((a, b) => a - b);
 function kanalHeddi(state, sec, env = {}) {
   const e = num(env.YOUTUBE_KANAL_HEDD, 0);
+  if (env.GUNLUK_PLAN === "1") {
+    const max = Math.min(require("./gunluk-plan.cjs").plan.youtube.max, e > 0 ? Math.max(1,Math.floor(e)) : Infinity);
+    // YouTube-un son məhdudiyyətini 24 saat nəzərə al. Köhnə 10-luq hədd yeni planı daimi saxlamasın.
+    return state.hedd > 0 && sec - state.heddT < 86400 ? Math.min(max,state.hedd) : max;
+  }
   if (e > 0) return Math.min(e, 50);
   return state.hedd ? state.hedd + (sec - (state.heddT || 0) > 3 * 86400 ? 1 : 0) : KANAL_HEDD;
 }
@@ -584,9 +589,15 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   list.sort((x, y) => y.prio - x.prio || x.pille - y.pille || y.yer - x.yer || y.at - x.at);
   const gunPlan = env.GUNLUK_PLAN === "1" ? require("./gunluk-plan.cjs") : null;
   const bolgu = gunPlan?.bolgu("youtube", state, now);
+  const yerSebebi = m => gunPlan.youtubeYer(bolgu, m, kanalHeddi(state,sec,env));
+  if (gunPlan && opt.el && !opt.sonra) {
+    const yer = list.findIndex(v => v.m.sinaq || !yerSebebi(v.m));
+    if (yer < 0) { ctx.log("youtube: " + yerSebebi(list[0].m)); return res; }
+    if (yer > 0) list.unshift(...list.splice(yer, 1));
+  }
   if (gunPlan && (!opt.el || opt.sonra)) {
     gunPlan.sirala(list, bolgu);
-    const i = list.findIndex(v => v.m.sinaq || !gunPlan.saxla(bolgu, v.m));
+    const i = list.findIndex(v => v.m.sinaq || (!yerSebebi(v.m) && !gunPlan.saxla(bolgu, v.m)));
     if (i > 0) list.unshift(...list.splice(i, 1));
   }
   const v = list[0];
@@ -597,8 +608,8 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   if ((state.pause || 0) > sec) { ctx.log(`youtube: fasilə (${state.why || "YouTube həddi"}), ${Math.ceil((state.pause - sec) / 60)} dəq qalıb`); await sonra("fasilə", Math.ceil((state.pause - sec) / 60)); return res; }
   const day = uploadsSince(state, sec), lastAgo = Math.round((sec - (state.last || 0)) / 60);
   if (gunPlan && !v.m.sinaq && (!opt.el || opt.sonra)) {
-    const why = gunPlan.saxla(bolgu, v.m);
-    if (why) { ctx.log("youtube: " + why); if (bolgu.deq >= 480 && bolgu.n < bolgu.p.max) await sonra(why, 60); return res; }
+    const why = yerSebebi(v.m) || gunPlan.saxla(bolgu, v.m);
+    if (why) { ctx.log("youtube: " + why); if (!yerSebebi(v.m) && bolgu.deq >= 480 && bolgu.n < bolgu.p.max) await sonra(why, 60); return res; }
   }
   if (day >= opt.maxDay) { ctx.log(`youtube: 24 saatda ${day} video yükləndi (hədd ${opt.maxDay}) — növbəti sonra`); await sonra("gündəlik hədd", 60); return res; }
   if (!v.prio && v.pille !== 0 && lastAgo < opt.minGapMin) { ctx.log(`youtube: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); await sonra("ara", opt.minGapMin - lastAgo); return res; }
@@ -661,6 +672,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   if (!init.session) { stop(init); return res; }
   ctx.mask(init.session);   // sessiya ünvanı yükləmə açarıdır
   const sent = await sendFile(f, init.session, v.buf, uploadOpt);
+  if (!sent.ok && ["uploadLimitExceeded", "quotaExceeded"].includes(sent.reason)) { stop(sent); return res; }
   if (!sent.ok) { ctx.log(`youtube: fayl yüklənmədi (${sent.reason}${sent.message ? `: ${sent.message}` : ""}) — ${v.name}`); res.failed.push([v.id, sent.reason]); return res; }
   const vid = clean(sent.video?.id), priv = sent.video?.status?.privacyStatus || resource.status.privacyStatus;
   const status = sent.video.status || {};

@@ -3,7 +3,7 @@ const { azMovzu } = require("./az-movzu.cjs");
 const plan = {
   instagram: { min: 48, max: 64, az: 60, dunya: 15, maraqli: 15, sahib: 10 },
   facebook: { min: 30, max: 30, az: 70, dunya: 15, maraqli: 10, sahib: 5 },
-  youtube: { min: 10, max: 10, az: 50, dunya: 20, maraqli: 20, sahib: 10 },
+  youtube: { min: 15, max: 15, az: 40, dunya: 20, maraqli: 20, sahib: 20 },
   tiktok: { min: 10, max: 10, az: 40, dunya: 20, maraqli: 30, sahib: 10 }
 };
 const novler = ["az","dunya","maraqli","sahib"];
@@ -33,11 +33,21 @@ function bolgu(net, state, now) {
   const bal = k => (n + 1) * p[k] / 100 - say[k];
   return { p, say, n, deq, geri, bal };
 }
+// Sahibin payı həm ehtiyat, həm də həddir. Qaynar xəbər də bu yerləri tutmur.
+function youtubeYer(b, x, hedd = b.p.max) {
+  if (b.p !== plan.youtube) return "";
+  const yer = Math.round(b.p.max * b.p.sahib / 100);
+  if (nov(x) === "sahib") return b.say.sahib >= yer ? "sahibin gündəlik video payı dolub" : "";
+  return b.n - b.say.sahib >= Math.min(hedd, b.p.max) - yer ? "qalan yerlər sahibin videoları üçündür" : "";
+}
 function saxla(b, x) {
   if (b.n >= b.p.max) return "Bakı günü üzrə video həddi dolub";
+  const limit = youtubeYer(b, x);
+  if (limit) return limit;
   if (x.tecili || x.qaynar) return "";
   if (b.deq < 480) return "Bakı vaxtı ilə 08:00-dan əvvəl";
   const k = nov(x);
+  if (b.p === plan.youtube && k === "sahib") return "";
   // Əsas xəbər paya görə gecikmir. Geri qalanda və günün son saatında boş yer itmir.
   // Instagram seçimində pay artıq nəzərə alınıb. Təsdiqlənmiş ehtiyat videonu ikinci dəfə kəsmə.
   if ((b.p === plan.facebook && x.sahibTecili && k === "sahib") || b.p === plan.instagram || k === "az" || b.geri || b.deq >= 1380) return "";
@@ -103,4 +113,4 @@ async function telegram({ env, x, video, f, saat, son, log }) {
     log("::warning::telegram: video təsdiqlənmədi " + r.status);
   }
 }
-module.exports = { plan, gun, nov, bolgu, saxla, sirala, telegram, tgYer };
+module.exports = { youtubeYer, plan, gun, nov, bolgu, saxla, sirala, telegram, tgYer };
