@@ -427,6 +427,13 @@ test("X: the picked video becomes a «Çox baxılan» entry — the clip leads (
   // Montaj: klip_boyu — mətn qısa olsa da video klip boyu davam edir, sonluq sonda qalır.
   const p = V.prepare({ id: x.id, title: x.title, text: x.izah, category: "dunya", bolme: x.bolme, source: x.source, publishedAt: x.publishedAt, tur: "x", kind: "x" }, { cats: [], footage: true });
   assert.equal(p.label, "ÇOX BAXILAN");
+  for (const footage of [true,false]) {
+    const plan = { ...p, footage };
+    const render = q => V.ass(q, V.timeline(q, null));
+    assert.doesNotMatch(render(plan), /ÇOX BAXILAN|^Dialogue: 3,.*?,Chip,/m);
+    assert.match(render({ ...plan, label:"İDMAN" }), /İDMAN/);
+    assert.equal(plan.label, "ÇOX BAXILAN");
+  }
   const qisa = V.timeline(p, null), uzun = V.timeline({ ...p, min_s: 30 }, null);
   assert.ok(qisa.duration < 20 && Math.abs(uzun.duration - 30) < 0.5, `${qisa.duration} → ${uzun.duration}`);
   assert.ok(Math.abs(uzun.outro[1] + 0.3 - uzun.duration) < 0.05, "sonluq (abunə çağırışı) videonun sonundadır");
