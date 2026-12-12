@@ -7,7 +7,10 @@ const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const FAYL = path.join(__dirname, "..", "video-tehlukesizlik.json");
 // Təhlükəsizlik rəddi (səbəb mətni): qapının hökmü kadrdandır (sitatlar/mənbə mətni sayılmır — sebebOzu ilə təmizlənmiş mətn verilir).
 const TEHLUKESIZ = /kadrda (?:azyaşlı|çılpaqlıq|ölüm anı)|çılpaq|qan qadağası|qan və ya meyit|xəbər azyaşlının ölümü|uşaqlara zorakılıq|azyaşlı|siyasi|qırmızı xətt|\(Decision\)/i;
-const tehlukesizSebeb = s => TEHLUKESIZ.test(String(s || "").replace(/«[^»]*»/g, "«»").replace(/ — @[\w.]+:.*$/s, ""));
+// Ssenari mətninin söz süzgəci görüntüyə verilən hökm deyil.
+// Yalnız generatorun dəqiq xəta sətri tanınır, kadr və mənbə rədləri qüvvədə qalır.
+const metnXetasi = s => /^(?:X videosu: ötürülür \()?əlavə mətn yoxlamadan keçmədi: qan və ya meyit sözü(?: \(ikinci cavabda\))?(?:; danışıq yoxdur(?: \([^)]*\))?)?\)?$/.test(String(s || "").split(" — @")[0].trim());
+const tehlukesizSebeb = s => !metnXetasi(s) && TEHLUKESIZ.test(String(s || "").replace(/«[^»]*»/g, "«»").replace(/ — @[\w.]+:.*$/s, ""));
 function oxu(env = process.env) {
   try { const j = JSON.parse(fs.readFileSync(env.VIDEO_TEHLUKESIZLIK || FAYL, "utf8")); return { items: Array.isArray(j.items) ? j.items : [], istisna: Array.isArray(j.istisna) ? j.istisna : [] }; }
   catch { return { items: [], istisna: [] }; }
@@ -39,4 +42,4 @@ function blokSebebi(x, { env = process.env, state = null, dir = "", fayl = "" } 
 const stateId = (state, id, env) => { const e = state?.emn?.[String(id)]; return e && !istisnaVar({ id }, env) ? e : null; };
 // Vəziyyətə qalıcı qeyd: səbəb təhlükəsizlikdirsə (tehlukesizSebeb) state.emn[id].
 function qeyd(state, id, sebeb, now = Date.now()) { if (!state || !id) return false; (state.emn ||= {})[String(id)] ||= { t: Math.floor(now / 1000), sebeb: String(sebeb || "").slice(0, 200) }; return true; }
-module.exports = { FAYL, oxu, blokSebebi, istisnaVar, tehlukesizSebeb, stateId, qeyd, adlar, sha };
+module.exports = { metnXetasi, FAYL, oxu, blokSebebi, istisnaVar, tehlukesizSebeb, stateId, qeyd, adlar, sha };
