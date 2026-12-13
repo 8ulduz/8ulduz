@@ -5,6 +5,18 @@ const P=require("../.github/scripts/gunluk-plan.cjs"),V=require("../.github/scri
 const now=Date.parse("2026-11-24T17:00:00Z"),t=now/1000;
 const app=require("../.github/scripts/topics.cjs").loadApp(process.cwd());
 const p=H.plan(H.parse(require("./fixtures/video-hava.json").response,H.cities(app),"2026-11-25").rows,"2026-11-25",{label:c=>app.wxCode(c)[0],now});
+test("Əvvəl yalnız təsdiqə verilmiş hava bir dəfə seçimə qayıdır, dərc və ya qeyri-müəyyən göndəriş açılmır",()=>{
+ const sv=require("../.github/scripts/sosial-video.cjs");
+ const st={hava:{"2026-11-24":t-500},pn:{[t-300]:{n:[],tur:"hava",s:"təsdiq gözləyir"}}};
+ assert.equal(sv.havaDue(st,now,sv.havaOptions({})),"");
+ st.hava["2026-11-24"]=t;
+ assert.ok(sv.havaDue(st,now,sv.havaOptions({})));
+ st.hava["2026-11-24"]=t-500;
+ st.pn[t]={tur:"hava",n:["instagram"]};
+ assert.ok(sv.havaDue(st,now,sv.havaOptions({})));
+ st.pn[t]={tur:"hava",n:[],x:["instagram"]};
+ assert.ok(sv.havaDue(st,now,sv.havaOptions({})));
+});
 const xeber={id:"123",sourceUrl:"https://apa.az/",title:"Bakıda yeni yol açıldı",publishedAt:new Date(now).toISOString(),tur:"xeber"};
 test("Yalnız 8ulduz-un hava planı təsdiqsiz keçir, yad və sahib videosu keçmir",()=>{
  assert.ok(V.avtomatikXeber(p));assert.ok(!V.avtomatikXeber({...xeber,tur:"hava"}));

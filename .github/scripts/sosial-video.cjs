@@ -624,7 +624,13 @@ function havaDue(state, now, ho) {
   if (!ho.on) return "hava videosu söndürülüb (HAVA_VIDEO=0)";
   const c = bakuClock(now);
   if (c.min < ho.from || c.h > ho.to) return `hava videosu Bakı vaxtı ${hhmm(ho.from)}–${ho.to}:59 arası`;
-  if (state.hava?.[c.day]) return "bu günün hava videosu hazırlanıb";
+  if (state.hava?.[c.day]) {
+    // Köhnə rejim proqnozu yalnız önizləməyə göndərib. Həmin gün bir dəfə yeni
+    // məlumatla hazırla. Yeni seçimin vaxtı əvvəlki önizləmədən böyük olacaq.
+    const qeyd=Object.entries(state.pn||{}).filter(([t,e])=>e?.tur==="hava" && bakuClock(Number(t)*1000).day===c.day);
+    const gozleyir=qeyd.some(([t,e])=>e.s==="təsdiq gözləyir" && e.n?.length===0 && !e.x?.length && Number(t)>=state.hava[c.day]);
+    if (!gozleyir || qeyd.some(([,e])=>e.n?.length || e.x?.length)) return "bu günün hava videosu hazırlanıb";
+  }
   return "";
 }
 // Maraqlı video: 2026-11-26-dan susmaya görə söndürülüb (sahibin qərarı) — yalnız MARAQLI_VIDEO=1 açır. Gündəlik hədd və öz fasiləsi.
@@ -2174,7 +2180,7 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
   }
   // Gündə bir yer yalnız 8ulduz-un öz proqnozuna ayrılıb.
   if (pay && app?.CITIES && dil().hava && !havaDue(state,now,havaOptions(env)) &&
-      !(dayan && VB.blokSebebi({tur:"hava"},dayan,now)) && !botHazir(state,now,env) &&
+      !(dayan && VB.blokSebebi({tur:"hava"},dayan,now)) && !require("./sahib-bot.cjs").oncelik(botHazir(state,now,env)||{},now) &&
       !due(state,now,{...opt,gapMin:0})) {
     const x=await havaSec({app,now,state,env,fetch:f,policy,dir,log,post,arxiv});
     if(x)return x;
