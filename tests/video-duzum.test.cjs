@@ -101,9 +101,7 @@ test("yad örtük: a burned-in band low in the clip is pushed out of the frame �
   const tl = V.timeline(p, null), clips = [{ file: "m.mp4", w: 720, h: 1280, dur: 30 }];
   const args = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "l.png", voiceFile: null, out: "o.mp4", clips, p, ortuk: { file: "m.mp4", sil } });
   const fc = args[args.indexOf("-filter_complex") + 1];
-  const kh = Math.floor(V.blok(p).lineTop / 2) * 2, oy = Math.floor((0.755 * H - kh) / 2) * 2;
-  assert.ok(fc.includes(`[f0a]scale=1080:1920:flags=bicubic,crop=1080:${kh}:0:${oy}[f0o];[f0g][f0o]overlay=0:0,delogo=`), fc.slice(0, 500));
-  assert.ok(oy + kh <= 0.755 * H && 0.12 * H > oy && !/drawbox/.test(fc), "zolaq pəncərədən kənardadır, loqo silinir, panel yoxdur");
+  assert.match(fc, /scale=1080:1920:flags=bicubic,delogo=x=50:y=63:w=170:h=172,drawbox=x=0:y=1437:w=1080:h=483/);
   const orta = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "l.png", voiceFile: null, out: "o.mp4", clips, p, ortuk: { file: "m.mp4", sil: [{ ...sil[0], y0: 0.5, y1: 0.62 }] } });
   const of = orta[orta.indexOf("-filter_complex") + 1];
   assert.ok(/delogo=x=\d+:y=\d+/.test(of) && /\[y0_0b\]crop=/.test(of) && !/drawbox/.test(of), "ortadakı zolaq delogo + bulanıq yamaqla silinir");

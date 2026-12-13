@@ -209,6 +209,16 @@ function gemini(answer) {
   };
   return { f, seen };
 }
+test("bot üçün oxunmayan kadr cavabı bir dəfə yenilənir, qadağa qüvvədə qalır", async () => {
+  for (const [answer, expected] of [[{gorunur:true, qan:false},{ok:true}], ["{",{gec:"cavab JSON deyil"}], [{qan:true},{dayan:"kadrda ölüm anı, qan və ya meyit görünür"}]]) {
+    const a = gemini("{"), b = gemini(answer);
+    const r = await VD.xKadrYoxla({...X, sahib:1},{ dir:tmp(), env:{GEMINI_API_KEY:"g", QADAGA:"0", VIDEO_GEMINI_WAIT_MS:"0", SAHIB_KADR_TEKRAR:"1"},
+      fetch:(...args)=>(a.seen.asked ? b : a).f(...args), log:()=>{}, deps:{ kadrlar:()=>JPG } });
+    assert.deepEqual(r,expected);
+    assert.equal(a.seen.asked + b.seen.asked,2);
+    assert.deepEqual(a.seen.parts.slice(1),b.seen.parts.slice(1));
+  }
+});
 test("X kadrlar: Gemini compares the video's own frames with the voice text — the event not visible, or blood/death → not shared; nothing is added to the text", async () => {
   const { f, seen } = gemini({ gorunur: true, qan: false, sebeb: "" });
   const opt = { dir: tmp(), env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0" }, fetch: f, log: () => {}, deps: { kadrlar: () => JPG } };

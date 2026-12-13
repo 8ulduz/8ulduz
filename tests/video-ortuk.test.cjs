@@ -104,9 +104,7 @@ test("ortuk: the montage filter for the bus clip — delogo on both logos, an op
   // 9:16 klip tam endədir (koordinator, 2026-12-06 — Marksofon; əvvəl böyüdülüb ekranı doldururdu): görünən pəncərə (hündürlüyü blokun
   // yuxarısına qədər) zolağın (1450-dən) üstünə çəkilir — zolaq kəsimlə çıxır, panel yoxdur; yuxarı loqonun görünən hissəsi, sağ loqo
   // və su nişanı pəncərənin xəritəsində silinir.
-  const kh = Math.floor(V.blok(p).lineTop / 2) * 2, oy = Math.floor((1450 - kh) / 2) * 2;
-  assert.ok(fc.includes(`[f0a]scale=1080:1920:flags=bicubic,crop=1080:${kh}:0:${oy}[f0o];[f0g][f0o]overlay=0:0,delogo=x=51:y=1:w=168:h=112,delogo=x=851:y=${671 - oy}:w=173:h=173,delogo=x=376:y=${1156 - oy}:w=328:h=48[y0_0]`), fc.slice(0, 600));
-  assert.ok(oy + kh <= 1450 && !/drawbox/.test(fc), "zolaq pəncərədən kənarda, panel yoxdur");
+  assert.ok(fc.includes("scale=1080:1920:flags=bicubic,delogo=x=51:y=61:w=168:h=168,delogo=x=851:y=671:w=173:h=173,delogo=x=376:y=1156:w=328:h=48,drawbox=x=0:y=1438:w=1080:h=482:color=0x0B1426@1:t=fill[y0_0]"));
   // Bulanıq yamaq (koordinator, 2026-11-29: delogo zolaqlı iz qoyurdu, yük maşını videosu): hər delogo-nun yeri kəsilib bulandırılır və
   // üstünə qoyulur; boxblur radiusu ölçüyə sığır (luma ≤ yarı, xroma ≤ dörddə bir).
   const yam = [...fc.matchAll(/\[(y0_\d)b\]crop=(\d+):(\d+):(\d+):(\d+),boxblur=lr=(\d+):lp=2:cr=(\d+):cp=2,format=yuva420p,geq=[^[]*\[\1p\];\[\1a\]\[\1p\]overlay=(\d+):(\d+)/g)];

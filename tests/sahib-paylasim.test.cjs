@@ -115,6 +115,20 @@ test("posting: the item becomes «gone» (s: 1) only when Facebook or Instagram 
 });
 
 const canli = { ...ENVP, VIDEO_XEBER_CANLI: "1", VIDEO_INSTAGRAM: "0", VIDEO_FB_SERH: "0" };
+test("sahibin videosu üçün saat həddində yalnız çatmayan şəbəkə növbəyə qayıdır", async () => {
+  const state = SV.readState("/yoxdur", NOW), dir = qovluq();
+  const env = { ...canli, GUNLUK_PLAN:"1" };
+  state.instagram[VD.xId("9")] = NOW / 1000 - 60;
+  for (let i=1;i<=4;i++) state.facebook[i] = NOW/1000 - i*600;
+  const r = await SV.paylas({ dir, env, state, now:NOW, fetch:platforma(), log:()=>{} });
+  assert.deepEqual(r.tekrarla, ["facebook"]);
+  assert.equal(r.gozle.facebook,20);
+  assert.deepEqual(r.failed,[]);
+  const retry = await SV.paylas({ dir, env, state, now:NOW+22*60000, fetch:platforma(), log:()=>{},
+    tekrar:{pt:NOW/1000,cehd:1,nets:r.tekrarla} });
+  assert.deepEqual(retry.posted,["facebook"]);
+  assert.equal(retry.tekrarla,undefined);
+});
 test("gecikən iş və paralel hesabın cavabı əvvəlki uğuru geri almır", () => {
   const D = require("../.github/scripts/video-durum.cjs");
   const state = { sq: { "ig-Key": { s: 1, p: 0, t: 5, nets: "instagram", bildirildi: 1 } } };

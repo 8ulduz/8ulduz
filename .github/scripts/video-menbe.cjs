@@ -230,11 +230,19 @@ async function kadrSor(prompt, jpg, { env = process.env, fetch: f = globalThis.f
   const VO = ortuk ? require("./video-ortuk.cjs") : null, birge = Boolean(VO && VO.birgeAcik(env));
   const parts = [{ text: birge ? VO.birgePrompt(prompt) : prompt }];
   jpg.forEach((b, i) => parts.push({ text: `Kadr ${i + 1}:` }, { inline_data: { mime_type: "image/jpeg", data: Buffer.from(b).toString("base64") } }));
-  const raw = await require("./video-ssenari.cjs").gemini(parts, env.GEMINI_API_KEY, f, log, env, kes ? { kes: true, kesId } : {});
+  let raw = await require("./video-ssenari.cjs").gemini(parts, env.GEMINI_API_KEY, f, log, env, kes ? { kes: true, kesId } : {});
   if (raw == null) return { yox: "Gemini cavab vermir" };
-  let j = null;
-  try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
-  if (j && typeof j === "object" && birge) VO.birgeYaz(ortuk, j);
+  const oxu = s => {
+    try { return JSON.parse(String(s).trim().replace(/^```(?:json)?\s*|\s*```$/gi, "")); } catch { return null; }
+  };
+  let j = oxu(raw);
+  if (kes && env.SAHIB_KADR_TEKRAR === "1" && (!j || typeof j !== "object" || Array.isArray(j))) {
+    log("video: botun kadr cavabı oxunmadı, keşsiz yenidən yoxlanır");
+    // Eyni kadrlar, yalnız əsas yoxlama. Örtükləri video-ortuk ayrıca yoxlayır.
+    raw = await require("./video-ssenari.cjs").gemini([{ text: prompt }, ...parts.slice(1)], env.GEMINI_API_KEY, f, log, env);
+    j = oxu(raw);
+    if (Array.isArray(j)) j = null;
+  } else if (j && typeof j === "object" && birge) VO.birgeYaz(ortuk, j);
   return j && typeof j === "object" ? { j } : { yox: "cavab JSON deyil", raw: String(raw).slice(0, 20000) };   // raw: pozulmuş cavabdan oxumaq üçün (video-ortuk.cjs)
 }
 // Mənbənin öz videosu (xəbər videosunun menbeVideo-su, dünya videosu): media qaydasının kadr sahələri (video-qayda.cjs KADR_SETIRLER).
@@ -285,7 +293,10 @@ function izRedd(file, { env = process.env, deps = {} } = {}) {
 // mətn yazıldı, sonra «eyni klip əvvəl rədd edilib») və qısa klip (iş 46454436500, Şarapova — «klip 7.9 s», mətn yazılmışdı). Hər ikisi
 // pulsuzdur (dHash, ffprobe) və montajdakı qaydanın eynisidir (sosial-video.cjs ortukluSec: KLIP_MIN_S, izTap) — qapı dəyişmir, yalnız
 // tez işə düşür. Qaytarır səbəb və ya "".
-const ERKEN_MIN_S = 8.0;   // sosial-video.cjs KLIP_MIN_S (VX.MIN_S)
+const ERKEN_MIN_S = 8.0; // ümumi fayl həddi
+// Canlı montajda sonluq real görüntü müddətinə daxil deyil.
+const GORUNTU_MIN_S = 15;
+const secimMinS = env => env.GUNLUK_PLAN === "1" ? GORUNTU_MIN_S : ERKEN_MIN_S;
 // Real klipin ən az uzunluğu (sahib, 2026-12-06: «sürətli qatar videosu çox qısadır» — iş 47634037513, @Rainmaker1973, klip 10,9 s, video
 // 14,3 s): X, dünya və hesab klipi ən az REAL_MIN_S. Qaynar xəbər və Azərbaycan hadisəsi (xəbər yolu, kanal) azaddır. Klip uzadılmır,
 // qısa kliplər birləşdirilmir — namizəd ötürülür. Ölçü (12-02…12-06, 161 paylaşılmış video): X 12/38, dünya 2/8, hesab 3/10 — < 20 s.
@@ -299,7 +310,7 @@ const qisaKlip = (dur, minReal) => `klip ${Math.round(dur * 10) / 10} s — X, d
 // eyni dövrədə növbəti namizəd sınanır. Klip kəsilmir (yarımçıq video yoxdur). Montaj qapısı ehtiyat qalır.
 const UZUN_MAX_S = 176;
 const uzunKlip = (dur, maxS = UZUN_MAX_S) => (Number(dur) - 0.25 > maxS + 0.01 ? `klip ${Math.round(dur * 10) / 10} s — 3 dəqiqədən uzundur, yarımçıq kəsilmir (sonluqla 180 s-ə ən çox ${maxS} s-lik klip sığır)` : "");
-function erkenRedd(file, { env = process.env, deps = {}, minS = ERKEN_MIN_S, minReal = 0, maxS = UZUN_MAX_S } = {}) {
+function erkenRedd(file, { env = process.env, deps = {}, minS = secimMinS(env), minReal = 0, maxS = UZUN_MAX_S } = {}) {
   const iz = izRedd(file, { env, deps });
   if (iz) return iz;
   let dur = 0;
@@ -331,4 +342,4 @@ async function kadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fetc
   return u?.basliq ? { ok: true, basliq: u.basliq, qisa: u.qisa, sebeb: u.sebeb } : { ok: true };
 }
 
-module.exports = { UZUN_MAX_S, uzunKlip, KADR_PENCERE_S, GEC_DEQ, gecYaz, kadrlar, kadrPencere, KADR_SAY, TAM_PENCERE_S, TAM_KADR_SAY, tamKlip, kadrSor, kadrYoxla, izRedd, erkenRedd, ERKEN_MIN_S, REAL_MIN_S, realMinS, qisaKlip, kadrVaxtlari, KADR_ILK_S, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };
+module.exports = { UZUN_MAX_S, uzunKlip, KADR_PENCERE_S, GEC_DEQ, gecYaz, kadrlar, kadrPencere, KADR_SAY, TAM_PENCERE_S, TAM_KADR_SAY, tamKlip, kadrSor, kadrYoxla, izRedd, erkenRedd, ERKEN_MIN_S, GORUNTU_MIN_S, secimMinS, REAL_MIN_S, realMinS, qisaKlip, kadrVaxtlari, KADR_ILK_S, KADR_PROMPT, kadrPromptOf, menbeVideo, linkler, meqale, sayt, ozunku, PLATFORMA, QRUP, telegramlar, TG_MAX, videodur, yayim, indir, FAYL, MAX_BYTES, MIN_BYTES, YAD, REKLAM };

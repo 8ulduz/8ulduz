@@ -389,7 +389,10 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   const day = live(state, sec), lastAgo = Math.round((sec - (state.last || 0)) / 60), v = list[0];
   if (gunPlan && !v.m.sinaq) {
     const why = gunPlan.saxla(bolgu, v.m);
-    if (why) { ctx.log("tiktok: " + why); if (bolgu.say[gunPlan.nov(v.m)] < bolgu.yer[gunPlan.nov(v.m)] && bolgu.deq >= 480 && bolgu.n < bolgu.p.max) await sonra(why, 60); return res; }
+    if (why) { ctx.log("tiktok: " + why); if (gunPlan.nov(v.m) === "sahib") await sonra(why, Math.max(1, 1440 - bolgu.deq));
+      else if (bolgu.say[gunPlan.nov(v.m)] < bolgu.yer[gunPlan.nov(v.m)] && bolgu.deq >= 480 && bolgu.n < bolgu.p.max) await sonra(why, 60);
+      return res;
+    }
   }
   if (day.length >= opt.maxDay) { ctx.log(`tiktok: 24 saatda ${day.length} video getdi (hədd ${opt.maxDay}) — növbəti sonra`); await sonra("gündəlik hədd", 60); return res; }
   if ((!gunPlan || gunPlan.nov(v.m) !== "sahib") && !v.m.sinaq && !v.m.tecili && !son && (!opt.el || opt.sonra) && lastAgo < opt.minGapMin) { ctx.log(`tiktok: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); await sonra("ara", opt.minGapMin - lastAgo); return res; }

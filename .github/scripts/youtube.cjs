@@ -611,7 +611,10 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   const day = uploadsSince(state, sec), lastAgo = Math.round((sec - (state.last || 0)) / 60);
   if (gunPlan && !v.m.sinaq) {
     const why = yerSebebi(v.m) || gunPlan.saxla(bolgu, v.m);
-    if (why) { ctx.log("youtube: " + why); if (!yerSebebi(v.m) && bolgu.say[gunPlan.nov(v.m)] < bolgu.yer[gunPlan.nov(v.m)] && bolgu.deq >= 480 && bolgu.n < bolgu.p.max) await sonra(why, 60); return res; }
+    if (why) { ctx.log("youtube: " + why); if (gunPlan.nov(v.m) === "sahib") await sonra(why, Math.max(1, 1440 - bolgu.deq));
+      else if (!yerSebebi(v.m) && bolgu.say[gunPlan.nov(v.m)] < bolgu.yer[gunPlan.nov(v.m)] && bolgu.deq >= 480 && bolgu.n < bolgu.p.max) await sonra(why, 60);
+      return res;
+    }
   }
   if (day >= opt.maxDay) { ctx.log(`youtube: 24 saatda ${day} video yükləndi (hədd ${opt.maxDay}) — növbəti sonra`); await sonra("gündəlik hədd", 60); return res; }
   if ((!gunPlan || gunPlan.nov(v.m) !== "sahib") && !v.prio && v.pille !== 0 && lastAgo < opt.minGapMin) { ctx.log(`youtube: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); await sonra("ara", opt.minGapMin - lastAgo); return res; }

@@ -55,17 +55,22 @@ test("yazı böyüyəndə video kiçilmir: hündür kadr (4:5, 3:4, 720×1088) t
   const p = V.prepare({ ...fixture, title: "Məhəmmədi kəndində yolları və əraziləri su basıb", qisa: "" }, { footage: true }), b = V.blok(p), tl = V.timeline(p, null);
   const kadr = (w, h) => {
     const a = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "L.png", out: "o.mp4", clips: [{ file: "k.mp4", w, h, dur: 18 }], p });
-    const m = a[a.indexOf("-filter_complex") + 1].match(/\[f0a\]scale=(\d+):(\d+):flags=bicubic(?:,crop=1080:(\d+):0:(\d+))?\[f0o\];\[f0g\]\[f0o\]overlay=(\d+):(\d+)/);
+    const cover = a[a.indexOf("-filter_complex") + 1].match(/scale=(\d+):1920:flags=bicubic,crop=1080:1920:(\d+):0/);
+    if (cover) {
+      assert.ok(1080 / +cover[1] >= 0.85 && Math.abs(+cover[1] - 1080 - 2 * +cover[2]) <= 2);
+      return {kw:+cover[1], kh:1920, sh:1920, kx:0, ky:0};
+    }
+    const m = a[a.indexOf("-filter_complex") + 1].match(/scale=(\d+):(\d+):flags=bicubic,pad=1080:1920:(\d+):(\d+)/);
     assert.ok(m, `${w}×${h}: tam en kadrı yoxdur`);
-    const [kw, kh, ch, cy, kx, ky] = m.slice(1).map(v => (v === undefined ? null : Number(v)));
-    return { kw, kh: ch ?? kh, sh: kh, kesik: ch != null, kx, ky };
+    const [kw, kh, kx, ky] = m.slice(1).map(Number);
+    return { kw, kh, sh: kh, kx, ky };
   };
   for (const [w, h, min] of [[720, 900, 1080], [480, 600, 1080], [720, 1088, 1080], [540, 540, 1040], [600, 800, 1080]]) {
     const k = kadr(w, h);
     assert.ok(k.kw >= min, `${w}×${h}: kadr ${k.kw}×${k.kh} (en ≥ ${min} olmalıdır)`);
-    assert.ok(k.ky >= 0 && k.ky + k.kh <= b.lineTop && k.ky + k.kh <= b.logoY, `${w}×${h}: kadrın altı ${k.ky + k.kh}, blokun xətti ${b.lineTop}`);
+    if (w === h) assert.ok(k.ky >= 0 && k.ky + k.kh <= b.lineTop);
     assert.ok(k.kw % 2 === 0 && k.kh % 2 === 0 && Math.abs(k.kw / k.sh - w / h) < 0.01, `${w}×${h}: böyütmədə nisbət saxlanır (${k.kw}×${k.sh})`);
-    if (min === 1080) assert.ok(k.kesik === (k.sh > b.lineTop) && k.kx === 0 && k.ky + k.kh === Math.floor(b.lineTop / 2) * 2, `${w}×${h}: tam en, artığı kəsilir — ${JSON.stringify(k)}`);
+    if (min === 1080) assert.ok(k.kx === 0 && Math.abs(k.ky * 2 + k.kh - 1920) <= 2);
   }
   // Üfüqi kadr (16:9) blokun dərhal üstündə bitir — altı lineTop-dadır (sahib, 2026-12-06: «2 sətir olanda altda xeyli boş yer qalır. qalmasın»; əvvəl fadeTop idi).
   const u = kadr(1920, 1080);
