@@ -28,6 +28,24 @@ test("Ev sxemindəki 87 mətn qutusu videonu bağlamır, yalnız loqo təmizlən
   const qarisiq=await yoxla([...soz,{metn:"Başqa TV",tip:"loqo",box:[20,20,80,120]}]);
   assert.deepEqual(qarisiq.yad.map(b=>b.tip),["loqo"]);
 });
+test("8ulduz bloku öz-özünə yerini dəyişir, dar yerdə bir sətirə sığır, yer yoxdursa son karta keçir",async()=>{
+  const p=VX.prepare({...require("./fixtures/video-xeber.json"),title:"Müstəqil ev tikənlərə məsləhət",qisa:""},{footage:true});
+  const ilk=VX.blok(p).logoY, yerler=[];
+  let n=0;
+  await VX.bloklaMontaj(p,async()=>yerler.push(VX.blok(p).logoY),async()=>++n===1 ?
+    {toqqusma:1,danisiq:[{box:[700,100,880,800]}]}:{ok:true});
+  assert.equal(n,2);
+  assert.ok(yerler[1]<ilk && VX.blok(p).lineY<1344);
+  const dar=VX.uygunBlok(p,[[211,1459]]);
+  assert.ok(dar.y>1459 && dar.top>1459);
+  assert.equal(p.head.lines.length,1);
+  assert.equal(p.head.lines[0],"Müstəqil ev tikənlərə məsləhət");
+  let say=0;
+  await VX.bloklaMontaj(p,async()=>say++,async()=>({toqqusma:1,danisiq:[{box:[0,0,1000,1000]}]}));
+  assert.equal(say,2);
+  assert.equal(p.tamNitq.y,null);
+  assert.match(VX.ass(p,VX.timeline(p,null)),/Müstəqil ev tikənlərə məsləhət/);
+});
 const loqo = { tip: "loqo", x0: .01, y0: .01, x1: .12, y1: .07, yazi: "TV" };
 test("səsdəki dəqiq cümlə danışıqdır, eyni mətnli loqo və başqa yazı qapıda qalır",()=>{
   const ses="Şimdi bakın. Bu evde 7 hata var! Nasıl düzelir?", metn="Bu evde 7 hata var";

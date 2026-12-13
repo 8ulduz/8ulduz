@@ -124,6 +124,7 @@ concurrency:
 
 env:
   GUNLUK_PLAN: "1"
+  VIDEO_BLOK_UYGUN: "1"
   VIDEO_XEBER_CANLI: ${{ github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && '1' || '0' }}
 
 jobs:
@@ -723,6 +724,9 @@ jobs:
           VIDEO_SES: ${{ vars.VIDEO_SES }}
           VIDEO_SES_MOTOR: ${{ vars.VIDEO_SES_MOTOR }}   # boş — Babək (SARA ehtiyat); «sara» — həmişə SARA
           VIDEO_ASS: '1'
+          GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}
+          GEMINI_API_KEY_2: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY_2 || '' }}
+          GEMINI_API_KEY_3: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY_3 || '' }}
           EVENT: ${{ github.event_name }}
           TUR: ${{ steps.sec.outputs.tur }}
           # Geri dinləmə (sahib, 2026-11-29; dil_oxu.py): səs yazılan kimi Whisper onu arxa planda dinləyir, montaj gözləmir.

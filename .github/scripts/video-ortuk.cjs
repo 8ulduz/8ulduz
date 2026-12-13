@@ -617,7 +617,7 @@ function tutusdur(j, bizim, vaxtlar, nitq = [], transkript = "", loqoRejimi = fa
       yad.push({ ...(loqoRejimi ? {tip:"loqo",box:q.box} : {}), metn: `nişan: ${String(q?.ad || "adsız").trim()}`, yer: yerAdi(q?.box), kadr: n, t });
     }
   });
-  if (toqqusma) return { gecmir: "mənbə yazısı ilə bizim yazı üst-üstə düşür, kadr " + toqqusma };
+  if (toqqusma) return { toqqusma, danisiq, gecmir: "mənbə yazısı ilə bizim yazı üst-üstə düşür, kadr " + toqqusma };
   if (yad.length) {
     const y = yad[0], vaxt = y.t != null ? ` ${y.t} s` : "";
     const izah = [`bizim olmayan yazı «${y.metn.slice(0, 80)}»${y.oxsar ? " (bizim sətrin ikinci nüsxəsi — mənbənin öz yazısı)" : ""}`, y.yer && `yer: ${y.yer}`,
@@ -675,13 +675,24 @@ async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch
   } catch {}
   if (!jpg.length) return { gecmir: "kadr alınmadı — yoxlanmadı" };
   if (ocr) {
+    // Eyni işin son yoxlaması yalnız eyni kadrların xam OCR cavabını götürür.
+    // Hazır videonun özündəki mətnlə tutuşdurma hər dəfə yenidən aparılır.
+    let kes = "";
+    if (bizim.length && env.RUNNER_TEMP && env.VIDEO_BLOK_UYGUN === "1" && !deps.kadrSor) {
+      const h = require("node:crypto").createHash("sha256").update(prompt);
+      for (const frame of jpg) h.update(frame);
+      kes = path.join(env.RUNNER_TEMP,"blok-"+h.digest("hex")+".json");
+    }
     let son = "", c = 0;
     const yat = deps.yat || (ms => new Promise(r => setTimeout(r, ms)));
     for (; c < cehd; c++) {   // alət xətası (cavab yoxdur, JSON deyil, kadrsız cavab) — yenidən
       if (c > 0 && ara > 0) { log(`yad örtük: alət xətası (${son}) — ${Math.round(ara / 1000)} s sonra sorğu ${c + 1} (ən çox ${cehd})`); await yat(ara); }
-      const r = await (deps.kadrSor || M.kadrSor)(c > 0 ? prompt + YENE_VER : prompt, jpg, { env, fetch: f, log });
+      let r;
+      if (!c && kes) try { r = { j: JSON.parse(fs.readFileSync(kes,"utf8")) }; } catch {}
+      r ||= await (deps.kadrSor || M.kadrSor)(c > 0 ? prompt + YENE_VER : prompt, jpg, { env, fetch: f, log });
       if (r.yox) { son = r.yox; if (r.yox === "Gemini cavab vermir" && ara <= 0) { c++; break; } continue; }
       const q = tutusdur(r.j, bizim, vaxtlar, nitq, transkript, true);
+      if (kes && q.ok) try { fs.writeFileSync(kes, JSON.stringify(r.j),{mode:0o600}); } catch {}
       if (!q.yox && q.ok && kesim) {
         const ks = kesikKadrlar(r.j, vaxtlar);
         if (ks.length) return { gecmir: `kəsik obyekt: ${ks.map(k => `kadr ${k.kadr}${k.t != null ? ` ${k.t} s` : ""}${k.ne ? ` — ${k.ne}` : ""}`).join("; ")} (9:16 kəsim əsas obyekti kənarla bölüb)`, kesik: ks };
