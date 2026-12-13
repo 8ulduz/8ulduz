@@ -866,7 +866,7 @@ test("X: a speechless real-footage video on the no-voice arm needs 2 sentences /
   assert.ok(logs.some(s => /X videosu: Gemini cavabı — \{"elave":""\}/.test(s)), logs.join(" | "));
   // Son yoxlama (iş axını «Videonu yoxla»): oxunuşsuz video (video.json voice: false) — 2 / 120.
   const wf = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "sosial-video.yml"), "utf8");
-  assert.match(wf, /VSS\.serhAzdir\(m\.text, m\.voice === false \? VSS\.SERH_ORIJINAL : VSS\.SERH_MIN\)/);
+  assert.match(wf, /VSS\.serhAzdir\(m\.text, m\.voice === false \? VSS\.serhOrijinalDur\(m\.klipDur\) : VSS\.SERH_MIN\)/);
 });
 
 // Əl ilə seçim (koordinator, 2026-12-01): sahibin seçdiyi video paritetə qalmır — oxunuşsuz qol («qol»: «orijinal»), mətn 2 / 120.

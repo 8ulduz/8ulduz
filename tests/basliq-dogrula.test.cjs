@@ -122,6 +122,21 @@ test("paylas: blocks without a verdict / with another item's verdict; passes wit
   }
 });
 
+test("yenidən yazılmış 110 simvolluq mətn uzun klipi montaja göndərmir, əvəz seçilir",async()=>{
+  const d=dir(), env={VIDEO_DOGRULA:"1",VIDEO_XEBER_CANLI:"1",VIDEO_AI:"0"}, state={skip:{},v:{},q:{},topics:[]};
+  let n=0;
+  const text="Ağac gövdəsində bıçaqla kəsiklər açılaraq calaq vurulur. Proses zamanı müvafiq materiallardan istifadə edilir.";
+  const secFn=async()=>{
+    n++;
+    const x={id:"calaq-"+n,tur:"x",kind:"x",movzu:"texnika",title:"Ağac gövdəsində calaq vurulur",text:text.repeat(2),menbeVideo:{file:"test.mp4"},klipDur:n===1?106:15};
+    fs.writeFileSync(path.join(d,"xeber.json"),JSON.stringify(x));return x;
+  };
+  const x=await SV.dogrulaSec({dir:d,state,env,now:Date.now()},{log:()=>{}},{secFn,yoxlaFn:async j=>({ok:true,yol:"sınaq",o:{text,title:j.title}})});
+  assert.equal(n,2);
+  assert.equal(x.id,"calaq-2");
+  assert.ok(state.skip["calaq-1"]);
+});
+
 test("dogrulaSec: an owner item whose check cannot run is not rejected and not retried-as-failed; a held non-owner item goes to state.skip", async () => {
   const d = dir(), xf = path.join(d, "xeber.json"), jurnal = [];
   const secFn = async () => { fs.writeFileSync(xf, JSON.stringify(teqib())); return teqib(); };

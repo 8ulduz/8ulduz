@@ -1782,6 +1782,13 @@ async function dogrulaSec(args, opts = {}, { secFn = ortukluSec, yoxlaFn = VDG.y
       continue;
     }
     if (ai && !ai.ok && (ai.saxla || ai.gozle)) r = ai.saxla ? { saxla: ai.saxla } : (r0?.saxla ? r0 : { gozle: ai.gozle });
+    if (r?.ok && env.VIDEO_XEBER_CANLI === "1" && x.menbeVideo && x.tur !== "hava") {
+      // Yenidən yazılmış mətn əvvəlki ssenaridən qısa ola bilər. Montajdan
+      // sonra işin hamısını itirmədən əvəz namizədə keç.
+      const ses = VX.diktorluNov(j, env) && !(j.tercume?.seqmentler?.length && !VX.dublajNov(j,env));
+      const az = VS.serhAzdir(r.o?.text ?? j.text, ses ? VS.SERH_MIN : VS.serhOrijinalDur(x.klipDur));
+      if (az) r = { saxla: az };
+    }
     if (r?.ok) {
       const yeni = VDG.yaz(xf, j, r, args.dir);
       const deyisdi = ["title", "qisa", "text"].filter(k => S.clean(yeni[k]) !== S.clean(j[k]));
@@ -1849,6 +1856,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     if (x && !usq && x.tur !== "hava") { const b = VX.basliqXeta(x); if (b) usq = b; }
     if (!x || (!(trk?.redd || usq) && (!file || !fs.existsSync(file)))) return x;
     const olcu = trk?.redd || usq ? null : olcuFn(file);
+    if (olcu?.dur > 0) x.klipDur = Math.round(olcu.dur * 10) / 10;
     let redd = trk?.redd || usq || (olcu && olcu.dur < KLIP_MIN_S ? `klip ${Math.round(olcu.dur * 10) / 10} s — videonun ən azı ${VX.MIN_S} s-i olmalıdır, klip təkrarlanmır` : "");
     // 3 dəqiqə qaydası (MV.uzunKlip; 2026-12-07, iş 47819943033): seçimin öz yoxlamasından keçən uzun klip montaj qapısında işi qırmızı
     // bitirməsin — burada, tapma və örtük sorğusundan əvvəl atılır, eyni dövrədə növbəti namizəd. Hava videosu klipsizdir.

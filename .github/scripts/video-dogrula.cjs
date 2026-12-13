@@ -127,7 +127,7 @@ Qaydalar:
   yer və ad yalnız sübutda açıq yazılıbsa).
 - "faktlar": təsdiqlənmiş faktlar (azərbaycanca, hər biri bir qısa cümlə).
 - "basliq", "qisa", "metn": "kecdi" false olanda YALNIZ təsdiqlənmiş faktlardan və kadrda görünəndən yeni variant: başlıq 40–110 simvol,
-  feillə bitən tam cümlə; qısa başlıq 18–34 simvol, tam sözlər, sonda nöqtə yox; mətn 2–3 tam cümlə. Şişirtmə, sübutda olmayan rəqəm,
+  feillə bitən tam cümlə; qısa başlıq 18–34 simvol, tam sözlər, sonda nöqtə yox; mətn üçün kifayət qədər təsdiqlənmiş fakt varsa 3 tam cümlə və ən azı 180 simvol yaz. Fakt azdırsa mətni süni uzatma. Şişirtmə, sübutda olmayan rəqəm,
   yer, ad, hadisə YOXDUR. Mövzu kadrdakı əsas hadisədir. Düzgün, tam azərbaycan dili (türkcə söz yox).
 - "kecdi": movzu_uygun true və heç bir iddia "yox" deyilsə true.
 - "sebeb": keçmirsə bir qısa cümlə (azərbaycanca).
