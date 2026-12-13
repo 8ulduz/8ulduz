@@ -281,10 +281,62 @@ const XEBER_MS = 240000;
 // X lentində xəbər və vaxtdan asılı olmayan videolar birlikdədir. Mövzusu
 // naməlum, hadisə bildirən və ya son vaxtı əvvəldən qoyulmuş video xəbər sayılır.
 const DAIMI_X = new Set(["maraqli", "elm", "yemek", "kino"]);
+
+// Təsdiq üçün təklif də seçim tarixçəsidir. Şəxsi linklər və xəbərlər bu sıraya daxil deyil.
+const daimiNov = [
+ ["temir",/təmir|təmirçi|bərpa (?:üçün|et|ed)|xamıt|santexnik|təkər|şinlər|tikinti|ustanın|usta\s|məişət fənd|repair|plumb|restor(?:e|ation)|fixing|tamir|ремонт/u],
+ ["metbex",/aşpaz|mətbəx|yemək|resept|bişir|şirniyyat|cooking|recipe|yemek/u],
+ ["tebiet",/təbiət|heyvan|quşlar|balina|zürafə|sualtı|dəniz canlı|vəhşi|wildlife|animals?|nature|hayvan/u],
+ ["kino",/teatr|kinosu|filmdən|kino|aktyor|səhnə|tamaşa/u],
+ ["yumor",/yumor|gülməli|zarafat|komedi|funny|comedy/u],
+ ["senet",/rəssam|heykəl|rəsm|sənət|xalça|toxuculuq|ustalıq|əl işi|origami|painting|sculpture/u],
+ ["idman",/idman|futbol|gimnast|akrobat|basketbol|məşq|rekord/u],
+ ["elm",/təcrübə|riyazi|fizika|illüziya|elmi|izah|experiment|illusion/u],
+ ["seyahet",/səyahət|gəzinti|mənzərə|şəlalə|turizm|tarixi|muzey|landscape/u]
+];
+function teklif(x) {
+  if(!x || x.sahibId || x.sahibBot || (x.sahib && x.tur!=="hesab") || x.elIle || x.sinaq ||
+     x.tur==="hava" || avtomatikXeber(x)) return null;
+  const metn=[x.title,x.qisa,x.text,x.izah,x.menbeMetn,x.esli?.metn,x.movzu].filter(Boolean).join(" ").toLocaleLowerCase("az");
+  const k=daimiNov.find(([,r])=>r.test(metn))?.[0] || ({yemek:"metbex",avto:"avto",tikinti:"temir",kino:"kino",elm:"elm",idman:"idman"})[x.movzu||x.tur] || "diger";
+  const h=String(x.muellif || x.esli?.hesab || String(x.sourceUrl||"").match(/(?:x\.com|twitter\.com|t\.me)\/([\w.]+)\//i)?.[1] ||
+    x.menbeVideo?.kredit?.match(/@([\w.]+)/)?.[1] || x.source || "").toLowerCase().replace(/^@/,"").replace(/\s*\(x\)$/,"").trim().slice(0,60);
+  return {k,h};
+}
+function teklifSay(state,now) {
+  const t=Math.floor(now/1000),gun=s=>Math.floor((s+14400)/86400);
+  const say=new Map(),hesab=new Set(),son=[];
+  const rows=Object.entries(state.pn||{}), done=new Set(rows.map(([,e])=>Number(e?.sc)));
+  for(const [ts,e] of Object.entries(state.sn||{}))if(e.teklif && t-ts<5400 && !done.has(Number(ts)))rows.push([ts,e]);
+  for(const [ts,e] of rows.sort((a,b)=>+b[0]-a[0])) {
+    if(!e?.teklif || +ts>t || t-ts>=86400)continue;
+    const {k,h}=e.teklif;
+    if(son.length<3)son.push(e.teklif);
+    if(gun(+ts)!==gun(t))continue;
+    if(h)hesab.add(h);
+    say.set(k,(say.get(k)||0)+1);
+  }
+  return {say,hesab,son};
+}
+function teklifBal(q,tarix) {
+  if (!q) return 0;
+  const {say,hesab,son}=tarix, n=say.get(q.k)||0;
+  if(q.h && (hesab.has(q.h)||son.some(z=>z.h===q.h)))return Infinity;
+  if(son[0]?.k===q.k || n >= (q.k==="temir"?1:2))return Infinity;
+  return n*4+Number(son.some(z=>z.k===q.k));
+}
+function teklifSira(list,sec,state,now) {
+  const tarix=teklifSay(state,now);
+  return list.map(c=>({c,b:teklifBal(teklif(sec(c)),tarix)})).filter(o=>Number.isFinite(o.b)).sort((a,b)=>a.b-b.b).map(o=>o.c);
+}
+function teklifBlok(x,state,now) {
+  return Number.isFinite(teklifBal(teklif(x),teklifSay(state,now))) ? "" : "önizləmə üçün başqa mövzu və hesab seçilir";
+}
+
 function daimiX(x) {
   if ((x.tur || x.kind) !== "x" || !DAIMI_X.has(x.movzu) || x.qaynar || x.tecili || x.xeberSon != null) return false;
   const text = clean([x.title, x.text, x.izah, x.menbeMetn].filter(Boolean).join(" ")).toLocaleLowerCase("az");
-  if (!text || !(x.movzu === "yemek" || /(?:necə|təmir|üsul|bacarıq|hazırlan|mexanizm|nümayiş|zarafat|məişət|əyləncəli|təcrübə|praktik|faydalı|iş prinsipi|riyazi|izah|texnika|məsləhət|sənət|illüziya|ixtira|animasiya|səhnə)/u.test(text))) return false;
+  if (!text || !(x.movzu === "yemek" || /(?:heyvanlar|təbiət mənzər|sualtı həyat|quşların|vəhşi təbiət|rəssam|heykəl|xalça|əl işi|rəsm çək|gülməli|yumor|komediya|teatr|filmdən|akrobat|gimnast|tarixi abidə|muzey|səyahət|şəlalə|origami|wildlife|sculpture|painting|necə|təmir|üsul|bacarıq|hazırlan|mexanizm|nümayiş|zarafat|məişət|əyləncəli|təcrübə|praktik|faydalı|iş prinsipi|riyazi|izah|texnika|məsləhət|sənət|illüziya|ixtira|animasiya|səhnə)/u.test(text))) return false;
   return !/(?:son dəqiqə|bu gün|dünən|sabah|hazırda|az əvvəl|təcili|xəbər|hadisə|baş ver|qəza|hücum|partlayış|yanğın|zəlzələ|həlak|yaralan|həbs|müharibə|bəyanat|elan etd|açıqla|təqdim et|prezident|nazir|breaking news)/u.test(text);
 }
 function vaxtindaOlanlar(pool, now, env, log, xLent = false) {
@@ -323,7 +375,10 @@ function kohneRedd(x, { articles = [], videolar = [], now = Date.now(), env = pr
 // Avtomatik dərc üçün müsbət xəbər əlaməti tələb olunur. Sahibin tapşırığı
 // və ya "təcili" işarəsi ayrıca paylaşım razılığı deyil.
 function avtomatikXeber(x) {
-  if (!x?.id || x.sahibId || x.sahib || x.sahibBot || x.elIle || x.sinaq || !x.sourceUrl || !Date.parse(x.publishedAt)) return false;
+  if (!x?.id || x.sahibId || x.sahib || x.sahibBot || x.elIle || x.sinaq || !Date.parse(x.publishedAt)) return false;
+  if (x.tur==="hava") return (!x.kind || x.kind==="hava") && x.id==="hava-"+x.day && /^\d{4}-\d{2}-\d{2}$/.test(x.day) &&
+    x.link==="https://8ulduz.az/bolme/hava/" && !!x.baki && Array.isArray(x.bolgeler) && x.bolgeler.length>0 && x.kredit==="Hava: Open-Meteo, model proqnozu";
+  if (!x.sourceUrl) return false;
   const tur = x.tur || x.kind || "";
   if (x.kind && x.tur && x.kind !== x.tur) return false;
   if (["kino","elm","maraqli","yemek","texnologiya"].includes(x.movzu)) return false;
@@ -352,4 +407,4 @@ function icaze(x, file, env = process.env) {
     return true;
   } catch { return false; }
 }
-module.exports = { avtomatikXeber, paketIz, icaze,  texnologiya, vaxtindaOlanlar, xeberSon, vaxtRedd, XEBER_MS, basliqOxsar, silinibOxu, silinibTekrar, eyniXeber, ilkGorunme, kohneRedd, SILINIB_GUN, unvan, HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, ICMAL, platformaTekrar, BASLIQ_J, BASLIQ_MIN_SOZ, clean, adi };
+module.exports = { teklif, teklifSay, teklifBlok, teklifSira, avtomatikXeber, paketIz, icaze,  texnologiya, vaxtindaOlanlar, xeberSon, vaxtRedd, XEBER_MS, basliqOxsar, silinibOxu, silinibTekrar, eyniXeber, ilkGorunme, kohneRedd, SILINIB_GUN, unvan, HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, ICMAL, platformaTekrar, BASLIQ_J, BASLIQ_MIN_SOZ, clean, adi };

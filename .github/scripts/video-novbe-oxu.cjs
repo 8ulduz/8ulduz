@@ -9,7 +9,7 @@ function sade(e) {
   for (const k of sahələr) if (["number","string","boolean"].includes(typeof e[k])) out[k]=e[k];
   if(e.gec)out.gec=true;
   if(e.trSebeb)out.trSebeb=true;
-  out.izah=e.izah || A.sebebOf(e.gec || e.sebeb);
+  out.izah=e.izah || A.sebebOf(e.sebeb || e.gec);
   return out;
 }
 const idOk=id=>/^(?:\d+|(?:tg|ig)-[\w.-]+)$/.test(id);
@@ -78,10 +78,14 @@ async function oxu(ctx,yerli) {
   for(const d of results) {
     if(d.status==="fulfilled")birlesdir(sq,d.value);else natamam=true;
   }
-  await Promise.all(Object.values(sq).filter(e=>e.p>0&&!e.s&&/^\d+$/.test(e.run)).slice(0,4).map(async e=>{
+  await Promise.all(Object.values(sq).filter(e=>!e.s&&!e.baxis&&/^\d+$/.test(e.run) && (e.p>0 || (!e.addim && e.n && now/1000-e.t<86400))).sort((a,b)=>Number(b.p>0)-Number(a.p>0)||b.t-a.t).slice(0,5).map(async e=>{
     try {
       const {jobs}=await get("runs/"+e.run+"/jobs?per_page=25");
       e.canli=A.isHali(jobs);
+      if(!e.p){
+        if(e.canli?.includes("tamamlanmadı")) e.izah=e.canli.split(".")[0]+".";
+        return;
+      }
       if(!e.canli && jobs?.length && jobs.every(j=>j.status==="completed"))e.canli="İş bitib. Yekun nəticə növbəyə yazılır.";
     } catch {natamam=true;}
   }));

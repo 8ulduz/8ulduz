@@ -140,9 +140,12 @@ function reportajEyni(a,b) {
 async function reportajOxu(now, { f = globalThis.fetch, cache = reportajCache, env = process.env, log = console.log } = {}) {
   if (env.REPORTAJ_X === "0") return [];
   if (!cache.son || now >= cache.son) {
-    cache.son = now + 90000;
+    cache.son = now + 45000;
     const xOxu = async () => {
-      const r = await f("https://api.fxtwitter.com/2/profile/Reportaj_biz/statuses", { signal: AbortSignal.timeout(2500) });
+      // Eyni profil bəzən boş 404 verir. İkinci müraciət də eyni hesab nömrəsi ilə yoxlanır.
+      const profil = ad => f("https://api.fxtwitter.com/2/profile/"+ad+"/statuses", {signal:AbortSignal.timeout(2200)});
+      let r = await profil("Reportaj_biz");
+      if(r.status===404 || r.status>=500)r=await profil("reportaj_biz");
       if (!r.ok) throw Error("HTTP " + r.status);
       const j = await r.json();
       if (!Array.isArray(j?.results)) throw Error("format");
@@ -151,7 +154,7 @@ async function reportajOxu(now, { f = globalThis.fetch, cache = reportajCache, e
         if (t?.author?.screen_name?.toLowerCase() !== "reportaj_biz" || String(t.author.id) !== "2050157446988005376" ||
             t.replying_to || t.reposted_by || t.possibly_sensitive || typeof t.text !== "string") continue;
         const at = Number(t.created_timestamp) * 1000;
-        const title = t.text.trim().split(/\r?\n/)[0].slice(0,300);
+        const title = t.text.trim().split(/\r?\n/)[0].replace(/https?:\/\/\S+/gi,"").trim().slice(0,300);
         if (at > 0 && at <= now && !/https?:|[?]/i.test(title)) rows.push({ at, ...reportajBasliq(title) });
       }
       if (!rows.length) throw Error("X boşdur");
@@ -175,7 +178,7 @@ async function reportajOxu(now, { f = globalThis.fetch, cache = reportajCache, e
     if (rows.length) {
       const seen = new Set();
       cache.rows = rows.filter(row => !seen.has(row.tam) && seen.add(row.tam));
-    } else cache.son = now + 180000;
+    } else cache.son = now + 90000;
     log("Reportaj_biz: X " + (x.value?.length || 0) + ", RSS " + (rss.value?.length || 0));
   }
   return (cache.rows || []).filter(x => now - x.at <= 3600000 && now >= x.at);

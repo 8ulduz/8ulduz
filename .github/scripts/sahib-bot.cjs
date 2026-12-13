@@ -930,7 +930,7 @@ function novbeMetn(ctx) {
   try { data = ctx.novbe.oxu().data; } catch (e) { return `⚠️ Növbə budağı oxunmadı (${qisa(e?.message || e, 80)})`; }
   data = { ...data, items: [...data.items, ...ctx.gonderilen.filter(x => !data.items.some(y => String(y.id) === String(x.id)))] };
   const g = gozleyenler(ctx, data), sq = sqOf(ctx);
-  const ad = it => it.tur === "kanal" ? qisa(it.link,75) : `@${it.a} — ${qisa(it.c || it.src, 70)}`;
+  const ad = it => it.tur === "kanal" ? qisa(it.link,75) : `@${it.a} — ${qisa(it.c || it.src || it.id, 70)}`;
   const aktiv = g.slice(0, 15).map((it, i) => {
     const e = sq[it.id] || {}, now = ctx.now();
     let info = "";

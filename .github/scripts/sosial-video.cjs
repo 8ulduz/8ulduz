@@ -624,7 +624,13 @@ function havaDue(state, now, ho) {
   if (!ho.on) return "hava videosu söndürülüb (HAVA_VIDEO=0)";
   const c = bakuClock(now);
   if (c.min < ho.from || c.h > ho.to) return `hava videosu Bakı vaxtı ${hhmm(ho.from)}–${ho.to}:59 arası`;
-  if (state.hava?.[c.day]) return "bu günün hava videosu hazırlanıb";
+  if (state.hava?.[c.day]) {
+    // Köhnə rejim proqnozu yalnız önizləməyə göndərib. Həmin gün bir dəfə yeni
+    // məlumatla hazırla. Yeni seçimin vaxtı əvvəlki önizləmədən böyük olacaq.
+    const qeyd=Object.entries(state.pn||{}).filter(([t,e])=>e?.tur==="hava" && bakuClock(Number(t)*1000).day===c.day);
+    const gozleyir=qeyd.some(([t,e])=>e.s==="təsdiq gözləyir" && e.n?.length===0 && !e.x?.length && Number(t)>=state.hava[c.day]);
+    if (!gozleyir || qeyd.some(([,e])=>e.n?.length || e.x?.length)) return "bu günün hava videosu hazırlanıb";
+  }
   return "";
 }
 // Maraqlı video: 2026-11-26-dan susmaya görə söndürülüb (sahibin qərarı) — yalnız MARAQLI_VIDEO=1 açır. Gündəlik hədd və öz fasiləsi.
@@ -1842,6 +1848,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     // Sahibin sildiyi video (video-silinib.json; sahib, 2026-12-09) və köhnə hadisə (ilk görünmədən VIDEO_KOHNE_DEQ dəqiqə; sahibin
     // göndərdiyi sayılmır): klipə baxmadan atılır, eyni dövrədə növbəti namizəd.
     if (x && !usq) usq = VTK.texnologiya(x);
+    if (x && !usq && env.GUNLUK_PLAN==="1" && env.VIDEO_PAYLAS!=="0") usq=VTK.teklifBlok(x,args.state,args.now);
     if (x && !usq) usq = VTK.silinibTekrar(x, VTK.silinibOxu(env), args.now);
     // Qalıcı təhlükəsizlik bloku (video-eman.cjs; sahib, 2026-12-09): təhlükəsizlik səbəbilə rədd olunan element seçilmir (istisna yoxdursa).
     if (x && !usq) usq = VE.blokSebebi(x, { env, state: args.state }) || usq;
@@ -2155,6 +2162,12 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
   const esas = !only && post && env.VIDEO_XEBER_CANLI === "1" && ["", "avtomatik"].includes(tur);
   const gunPlan = env.GUNLUK_PLAN === "1" && esas ? require("./gunluk-plan.cjs") : null;
   const pay = gunPlan?.bolgu("instagram", state, now);
+  if (pay) {
+    const fb=gunPlan.bolgu("facebook",state,now);
+    const lazim=[pay,fb].some(b=>b.xeber.qalan && b.n<b.p.max);
+    if(lazim)pay.sira=["az",...pay.sira.filter(k=>k!=="az")];
+    log("video: gündəlik xəbər (hava daxil) — Instagram "+pay.xeber.cem+"/10, Facebook "+fb.xeber.cem+"/10");
+  }
   const genis = pay && zemanet(state, now, env);
   if (genis) {
     log("video: " + genis.izah);
@@ -2164,6 +2177,13 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
   if (pay) {
     log("video: Instagram gündəlik bölgü " + JSON.stringify(pay.say) + " / " + JSON.stringify(pay.yer) + ", sıra " + pay.sira.join(", "));
     if (!pay.sira.length) return null;
+  }
+  // Gündə bir yer yalnız 8ulduz-un öz proqnozuna ayrılıb.
+  if (pay && app?.CITIES && dil().hava && !havaDue(state,now,havaOptions(env)) &&
+      !(dayan && VB.blokSebebi({tur:"hava"},dayan,now)) && !require("./sahib-bot.cjs").oncelik(botHazir(state,now,env)||{},now) &&
+      !due(state,now,{...opt,gapMin:0})) {
+    const x=await havaSec({app,now,state,env,fetch:f,policy,dir,log,post,arxiv});
+    if(x)return x;
   }
   // Botun növbəsi bütün rubrikalardan əvvəldir, ilkin pay bitsə də davam edir.
   if (pay && botHazir(state, now, env)) {
@@ -2251,10 +2271,6 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
             const q = await xeberSec(xArgs, false);
             if (q.x) return q.x;
             if (q.dur) continue;
-            if (app?.CITIES && dil().hava && !havaDue(state, now, havaOptions(env)) && !(dayan && VB.blokSebebi({ tur: "hava" }, dayan, now))) {
-              const x = await havaSec({ app, now, state, env, fetch: f, policy, dir, log, post, arxiv });
-              if (x) return x;
-            }
           } else if (k === "sahib") {
             if (env.SAHIB_NOVBE === "0" || env.SAHIB_FASILE === "0") continue;
             const novbe = (s,t,o) => VD.sahibNovbe(s,t,{ ...o, items: VD.sahibOxu(undefined, { env }).filter(it => !it.bot) });
@@ -2905,7 +2921,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   if (tc) {
     const ilk = !state.pn?.[tc.pt]?.n?.length && !state.sq?.[VD.sahibSidOf(x)]?.s;
     tekrarYaz({ state, x, tk: tc, res, t, ids });
-    if (env.GUNLUK_PLAN === "1" && state.pn?.[tc.pt]) state.pn[tc.pt].pay = require("./gunluk-plan.cjs").nov(x);
+    if (env.GUNLUK_PLAN === "1" && state.pn?.[tc.pt]) Object.assign(state.pn[tc.pt],{pay:require("./gunluk-plan.cjs").nov(x),xeb:Number(VTK.avtomatikXeber(x))});
     const e = state.sq?.[VD.sahibSidOf(x)];
     if (ilk && e && x.sahibBot && res.posted.length) e.bildiris = { title: x.title, sourceUrl: x.sourceUrl, links };
     return res;
@@ -2924,7 +2940,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   const ilk = Number(x.ilk) || null, secildi = Number(x.secildi) || null;
   const hisse = g == null ? {} : { ...(ilk && ilk * 1000 >= src ? { ga: Math.round(ilk - src / 1000) } : {}), ...(ilk && secildi && secildi >= ilk ? { gn: secildi - ilk } : {}), ...(secildi && t >= secildi ? { gh: t - secildi } : {}) };
   (state.pn ||= {})[t] = { n: res.posted, tur: x.tur || "xeber", az: azPay(x), ...(x.qaynar ? { q: 1 } : {}), videoId: String(x.id), ...(res.failed.length ? { x: res.failed } : {}), ...(res.xeta ? { xe: res.xeta } : {}), ...(g != null ? { g } : {}), ...hisse, ...(secildi ? { sc: secildi } : {}), ...(meta.cagiris != null ? { cg: meta.cagiris ? 1 : 0 } : {}), ...(Object.keys(ids).length ? { i: ids } : {}), ...(x.turkiye ? { tr: 1 } : {}) };
-  if (env.GUNLUK_PLAN === "1") state.pn[t].pay = require("./gunluk-plan.cjs").nov(x);
+  if (env.GUNLUK_PLAN === "1") Object.assign(state.pn[t],{pay:require("./gunluk-plan.cjs").nov(x),xeb:Number(VTK.avtomatikXeber(x))});
   if (env.TG_VIDEO_PLAN === "1" && res.posted.length && !vaxt()) {
     await require("./gunluk-plan.cjs").telegram({ env, x, video, f, saat, son, log }).catch(() => log("::warning::telegram: video təsdiqlənmədi"));
   }
@@ -3248,7 +3264,8 @@ async function main() {
         // bir dəqiqə sonra ikinci dəfə seçməsin (2026-12-09: Bizim.Media və Axar.az, yol çökməsi, 09:13/09:14).
         if (j.tur !== "hava" && env_paylas() && !state.hd?.[j.id]) (state.hd ||= {})[j.id] = { t: secildi, title: S.clean(j.title).slice(0, 160), ...hadiseIzi(j) };
         if (x.tecili || j.tecili) output("tecili", "1");
-        (state.sn ||= {})[secildi] = { tur: j.tur || "xeber", az: azPay(j), ...(j.qaynar ? { q: 1 } : {}), ...(j.turkiye ? { tr: 1 } : {}) };
+        const teklif = VTK.teklif(j);
+        (state.sn ||= {})[secildi] = { tur: j.tur || "xeber", az: azPay(j), ...(teklif ? {teklif}:{}), ...(j.qaynar ? { q: 1 } : {}), ...(j.turkiye ? { tr: 1 } : {}) };
       } catch (e) {
         console.log(`::warning::video: seçim izi yazılmadı (${String(e?.message || e).slice(0, 160)})`);
         if (x.tecili) output("tecili", "1");
@@ -3297,7 +3314,19 @@ async function main() {
     return;
   }
   if (cmd === "sahib-bitir") {
-    if (sahibIsBitdi(a1 || "video-out", state)) writeState(stateFile, state);
+    const dir=a1||"video-out";
+    let yeni=sahibIsBitdi(dir,state);
+    if(process.env.HAL_baxis==="success" && process.env.HAL_baxis_lazim==="1"){
+      const x=xeberOxu(dir);
+      const qeyd=Object.values(state.pn||{}).findLast(e=>e.videoId===String(x.id)&&e.s==="şəxsi önizləmə hazırlanır");
+      if(qeyd){
+        qeyd.s="təsdiq gözləyir";
+        const teklif=VTK.teklif(x);
+        if(teklif)qeyd.teklif=teklif;
+        yeni=true;
+      }
+    }
+    if(yeni)writeState(stateFile,state);
     return;
   }
   if (cmd === "saxla") {
