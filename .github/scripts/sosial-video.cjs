@@ -693,7 +693,8 @@ async function havaHazirla({ raw, app, now, state, env = process.env, fetch: f =
     klip = [];
   }
   // gun: seçim günü (Bakı) — paylaşma gecə yarısından sonra bitsə də hava videosu bu günə yazılır (paylas).
-  const x = { ...p, gun: today, ...(klip.length ? { klipler: klip.map(k => k.file), goruntu: klip.map(goruntuSetir), goruntuMenbe: VS.kredit(klip) } : {}) };
+  // Telegram da seçimdə yoxlanmış 8ULDUZ mənbə adı və hava səhifəsi ilə eyni yoxlamadan keçir.
+  const x = { ...p, ...VH.policyRow(p), gun: today, ...(klip.length ? { klipler: klip.map(k => k.file), goruntu: klip.map(goruntuSetir), goruntuMenbe: VS.kredit(klip) } : {}) };
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(x, null, 1));
   if (post) {
     const t = Math.floor(now / 1000);
