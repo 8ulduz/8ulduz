@@ -1957,6 +1957,9 @@ async function render(a, out, opt = {}) {
       ...(sekiller.length ? { sekil: sekiller.length } : {}),
       ...(clips.length ? (shots => ({ goruntu: menbe, klip: new Set(shots.map(s => s.file)).size, kadr: shots.length, kesilen: shots.filter(s => !(s.file === mv?.file && a.ortuk?.danisiq?.length) && fitsWide(s) && !cerceve(s, uzBilgi && s.file === uzBilgi.file ? uzBilgi.uzler : null, { plan: uzBilgi && s.file === uzBilgi.file ? planN : 0 }).tamEn).length, tam_en: shots.filter(s => cerceve(s, uzBilgi && s.file === uzBilgi.file ? uzBilgi.uzler : null, { plan: uzBilgi && s.file === uzBilgi.file ? planN : 0 }).tamEn).length }))(shotPlan(clips, tl)) : {}) };
     // Çərçivə (koordinator, 2026-12-02): rejim, səbəbi və mənbənin ölçüsü — son qapı (video-ortuk.cjs cerceveSetri) hökmü ilə bir sətirdə yazır.
+    // Son kadr yoxlaması başlığı hərəkət saymasın, aşağıdakı real görüntü də ölçülsün.
+    if (mv && p.tamNitq && Math.abs(mv.w / mv.h - W / H) < 0.01)
+      meta.nitqBlok = p.tamNitq.y === null ? [] : [p.tamNitq.top, p.tamNitq.bottom];
     if (mv) { const rejim = meta.kesilen > 0 ? "kesim" : "tam_en"; meta.cerceve = { rejim, sebeb: uzQerar?.uzSebeb || "", menbe: `${mv.w}×${mv.h}`, kesim_faiz: rejim === "tam_en" ? uzFaiz : kesimFaizi(mv) }; }
     fs.writeFileSync(out.replace(/\.mp4$/i, "") + ".json", JSON.stringify(meta, null, 1));
     if (opt.keepAss) fs.copyFileSync(path.join(dir, "video.ass"), out.replace(/\.mp4$/i, "") + ".ass");

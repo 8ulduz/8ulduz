@@ -559,6 +559,16 @@ test("sahib-bot: quote link resolves to the actual video id on fallback host, st
   assert.equal(nv.data.items[0].a, "tomek525");
 });
 
+test("növbədə botun videosu əvvəl görünür, emal və texniki fasilə ayrılır", async () => {
+  const nv=saxtaNovbe(), sv=path.join(tmp,"fasile.json");
+  nv.data.items.push({...DIGER,bot:1},{...F1,bot:1});
+  fs.writeFileSync(sv,JSON.stringify({sq:{[DIGER.id]:{p:NOW/1000},[F1.id]:{bizim:1,n:1,t:NOW/1000}}}));
+  const ctx=ctxOf({novbe:nv,env:{SAHIB_SV_STATE:sv}});
+  const [out]=await SB.isle(msg(SAHIB,"/novbe"),ctx);
+  assert.match(out.text,/1\. @NBA.*emaldadır/);
+  assert.match(out.text,/2\. @F1.*təkrar yoxlamaya 60 dəq/);
+});
+
 test("sahib-bot: direct missing link checks Videolent archive and queue separates active items from history", async () => {
   const nv = saxtaNovbe(), sha = "a".repeat(40), sv = path.join(tmp, "status-novbe.json");
   const s = saxta([[/\/commits\?/, () => res([{ sha }])], [new RegExp(sha), () => res({ items: [F1] })], [/reels\.json/, () => res({ items: [] })]]);

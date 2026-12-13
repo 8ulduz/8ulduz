@@ -16,6 +16,33 @@ function qovluq(xeber, video) {
   return d;
 }
 
+test("son yoxlamadan qayıdan video eyni dövrədə başqalarını sıxışdırmır, texniki xətada silinmir", () => {
+  const VD=require("../.github/scripts/video-dunya.cjs");
+  const d=qovluq({id:"film",sahibId:BP}), items=[{id:BP,bot:1},{id:"22222",bot:1}];
+  fs.writeFileSync(path.join(d,"son-yoxlama.txt"),"yad örtük qalıb: başlıq");
+  const state={sq:{[BP]:{}}};
+  for (let k=1;k<=3;k++) {
+    const now=NOW+k*7200000, opt={now,env:{GITHUB_RUN_ID:String(k)},log:()=>{}};
+    Object.assign(state.sq[BP],{p:now/1000-80,run:String(k)});
+    assert.ok(SV.sahibIsBitdi(d,state,opt));
+    assert.ok(!SV.sahibIsBitdi(d,state,opt));
+    assert.equal(state.sq[BP].n,k);
+    assert.match(state.sq[BP].sebeb,/yad örtük/);
+    assert.equal(VD.sahibNovbe(state,now+1000,{items}).item.id,"22222");
+    assert.equal(VD.sahibNovbe(state,now+61*60000,{items}).item.id,k===3?"22222":BP);
+    assert.equal(VD.sahibNovbe(state,now+361*60000,{items}).item.id,BP);
+  }
+});
+test("köhnə işin gecikmiş nəticəsi yeni işi sıfırlamır, təsdiq itmir",()=>{
+  const D=require("../.github/scripts/video-durum.cjs");
+  const state={sq:{[BP]:{run:"222",p:SEC}}};
+  D.birFerq({run:"111",state:[{p:["sq",BP,"p"],v:0},{p:["sq",BP,"n"],v:2}]},{state});
+  assert.deepEqual(state.sq[BP],{run:"222",p:SEC});
+  D.birFerq({run:"111",state:[{p:["sq",BP,"s"],v:1},{p:["sq",BP,"p"],v:0}]},{state});
+  assert.equal(state.sq[BP].s,1);
+  assert.equal(state.sq[BP].p,0);
+});
+
 test("iş bitəndə: seçdiyi sahib elementi paylaşılmayıbsa p silinir", () => {
   const d = qovluq({ id: "x1", sahibId: BP });
   const state = { sq: { [BP]: { p: SEC - 600, t: SEC - 600, run: "111" } } };

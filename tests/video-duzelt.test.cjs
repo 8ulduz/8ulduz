@@ -8,6 +8,15 @@ const assert = require("node:assert/strict");
 const fs = require("fs"), os = require("os"), path = require("path");
 const VO = require("../.github/scripts/video-ortuk.cjs");
 const SV = require("../.github/scripts/sosial-video.cjs");
+test("eyni saniyələr iki dəfə kəsilmir və səs keçidləri kənarlarda qalır",()=>{
+  const q=[{bas:8,son:15,sonme:1,giris:2},{bas:5,son:10,sonme:3,giris:4},{bas:6,son:7},{bas:20,son:21}];
+  assert.deepEqual(VO.kesBirlesdir(q),[{bas:5,son:15,sonme:3,giris:2},{bas:20,son:21}]);
+  assert.equal(VO.vaxtXeritesi(q)(25),14);
+  assert.equal(VO.vaxtXeritesi(q)(12),null);
+  const b={x0:.1,x1:.3,y0:.1,y1:.17,tip:"yazi"}, m={sx:1080,sy:1920,ox:0,oy:0};
+  assert.equal(VO.yamaqlar([b,b,b],m,1080,1920,1500).length,1);
+  assert.equal(VO.filtr([b,b],m,1080,1920,1500,"000000"),VO.filtr([b],m,1080,1920,1500,"000000"));
+});
 
 const TMZ = "MrBeast's \"Drive Around Earth in Lamborghini, Keep It\"";
 // 640×360 klip, montajın kəsimi sağda (cx 0,8): çıxış kadrının sağ yuxarısı mənbənin sağ yuxarısıdır.
@@ -51,7 +60,7 @@ test("duzelt: a text on one frame is looked up on the frames around it; the card
   const yad = [{ metn: "HMDK", t: 29.5, box: [400, 650, 430, 720] }, { metn: "WE NEED TO TALK ABOUT ZOHRAN", t: 29.5, box: [560, 250, 640, 700] }];
   const d = await VO.duzelt({ file: "k.mp4", dur: 74.3, yad, planAt: () => plan(0.5), deps });
   assert.equal(d.redd, undefined, d.redd);
-  assert.deepEqual(d.kes.map(k => [k.bas, k.son]), [[28, 31], [28, 31]], "kartın görünmədiyi ən yaxın kadrlar arası");
+  assert.deepEqual(d.kes.map(k => [k.bas, k.son]), [[28, 31]], "eyni kartda iki yazı üçün 28–31 aralığı bir dəfə çıxır");
   assert.equal(sor.length, 2, "hər yazı üçün bir sorğu (13 kadr)");
   assert.equal(sor[0].length, 13);
   // Klip boyu görünən yazı (pəncərənin hər iki kənarında) — statik sayılır, örtülür.

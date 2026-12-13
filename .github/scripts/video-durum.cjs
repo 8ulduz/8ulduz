@@ -288,7 +288,15 @@ function birFerq(d, { state, env = process.env, now = Date.now() } = {}) {
     for (const { p } of d.state) if (p?.[0] === "sq" && p[1] && state.sq?.[p[1]]?.s) {
       evvel.set(p[1], { ...state.sq[p[1]] });
     }
-    tetbiq(state, d.state);
+    // Köhnə işin gecikmiş p=0 fərqi yeni montajın işarəsini silməsin.
+    // Dərc təsdiqi isə həmişə üstün tutulur.
+    const tesdiq = new Set(d.state.filter(({p,v}) => p[0] === "sq" &&
+      (p.length === 2 ? v?.s : p[2] === "s" && v)).map(({p}) => p[1]));
+    tetbiq(state, d.state.filter(({p}) => {
+      if (p[0] !== "sq" || !p[1] || !d.run || tesdiq.has(p[1])) return true;
+      const live = state.sq?.[p[1]];
+      return !(live?.run && Number(live.run) > Number(d.run));
+    }));
     for (const [id, old] of evvel) {
       const e = state.sq[id];
       const nets = [...new Set([old.nets, e.nets].filter(Boolean).flatMap(n => n.split("+")))];
@@ -326,7 +334,8 @@ async function birlesdir({ state, env = process.env, fetch: f = globalThis.fetch
     for (const a of list) {
       try {
         const d = JSON.parse(zipFayl(await yukle(env, f, a.archive_download_url), "ferq.json") || "null");
-        if (d) birFerq(d, { state, env, now });
+        if (!d || !Array.isArray(d.state) || (d.run && String(d.run) !== String(a.workflow_run.id))) throw new Error("vəziyyət fərqi yoxdur və ya başqa işə aiddir");
+        birFerq(d, { state, env, now });
         fr[a.workflow_run.id] = Math.floor(now / 1000);
         say++;
       } catch (e) { log(`video: iş ${a.workflow_run.id}-in vəziyyət fərqi oxunmadı (${String(e?.message || e)}) — növbəti dəfə`); }

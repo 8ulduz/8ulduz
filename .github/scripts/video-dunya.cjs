@@ -1315,7 +1315,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
   for (const c of pool.slice(0, X_CEHD)) {
     const { x } = c, sehife = `https://x.com/${x.a}/status/${x.id}`;
     const yer = path.join(dir, M.FAYL), indir = () => (deps.indir || M.indir)(x.u, yer, f, "https://x.com/").catch(e => String(e?.message || e).slice(0, 120));
-    let m, endirildi = false;
+    let m, endirildi = false, nitqMetni = "";
     if (env.VIDEO_YAZI === "0" || !env.GEMINI_API_KEY) {
       // Əvvəlki yol (danışığın yazısı söndürülüb və ya açar yoxdur): yalnız paylaşımın mətni.
       m = await (deps.xMetn || xMetn)(c, { env, fetch: f, policy, log, D });
@@ -1340,6 +1340,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
         if (sahib?.danisiq === false && y) { log(`X videosu: sahibin elementi — səs şərhçinindir (danisiq: false): danışığın yazısı və tərcümə işlənmir`); y = { audio: y.audio, soz: 0, nitq_s: 0 }; }
         if (VY.danisiq(y)) {
           yazi = VY.metn(y);
+          nitqMetni = yazi;
           if (/söyüş/.test(VQ.yoxla(yazi, D))) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: ötürülür (danışıqda söyüş var) — @${x.a}: ${xBasliq(c.c)}`); continue; }
         }
       } else if (qisa && !((yid || oxunussuz(c.id, env)) && esli.length >= X_ESLI_GORUNTU)) { log(`X videosu: paylaşımın mətni qısadır (${esli.length} simvol), danışığın yazısı növbəti dövrədə — @${x.a}: ${xBasliq(c.c)}`); continue; }
@@ -1393,6 +1394,8 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
     if (m.danisiqYazi) out.danisiq_yazi = m.danisiqYazi;   // kadr yoxlamasının sualı üçün (xKadrPromptOf), xeber.json-a yazılmır
     const k = await (deps.kadrYoxla || xKadrYoxla)(out, { dir, env, fetch: f, log, D, deps, policy, dur: Number(x.dur) || 0 });
     delete out.danisiq_yazi; delete out.kadr_cumle_sahib;
+    // Yalnız yaddaşda, montajdan əvvəl OCR müqayisəsi üçün. JSON-a düşmür.
+    if (nitqMetni) out[Symbol.for("8ulduz.nitq")] = nitqMetni;
     if (k.yeniMetn) { out.title = k.yeniMetn.title; out.text = k.yeniMetn.text; out.izah = xIzah(k.yeniMetn.title); delete out.kadrCumle; delete out.esli; m.kadrCumle = false; }
     if (!k.dayan && !k.gec && !k.yeniMetn && m.kadrCumle) {
       // Kadr cümləsi (yalnız oxunuşsuz qol): mətn = izah + kadrda görünən hərəkət; son yoxlama 2 cümlə / 120 və saytın qaydası.
