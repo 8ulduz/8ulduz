@@ -37,7 +37,7 @@ test("qənaət: the frame check asks the overlay question in the same request; t
   assert.equal(t.qutular.length, 1);
   assert.equal(t.qutular[0].yazi, "REPORT.AZ");
   assert.deepEqual(t.uzler, []);
-  assert.match(t.yol, /^gemini \(kadr yoxlaması ilə bir sorğuda\)\+statik$/);
+  assert.equal(t.yol, "gemini (kadr yoxlaması ilə bir sorğuda)");
 });
 
 test("qənaət: the joint answer counts only for the same file — a changed file, a missing field or VIDEO_BIRGE=0 send the separate overlay request as before", async () => {

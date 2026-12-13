@@ -131,14 +131,14 @@ test("duzelt: in the pick a failed pre-montage check is fixed (cover or cut) and
 
 // Ms. Rachel, 12 kadrlıq tapma (bütöv klip): Gemini kartı bir kadrda gördü, adını səhv yazdı («HASAN MINHAJ DOESN'T KNOW» — studiya ekranı)
 // və «altyazı» qutusu verdi; əvvəl bu qutu klip boyu təmizlənirdi, kadr böyüdü, danışan kadrdan çıxdı (son qapı: donmuş 44%).
-test("duzelt: a tapma box seen on 1–2 of the frames is transient — not cleaned for the whole clip, found by its place and cut", async () => {
+test("Keçici yazı saxlanır, loqo ayrıca tanınır", async () => {
   const kart = { tip: "altyazi", x0: 0.36, y0: 0.78, x1: 0.61, y1: 0.87, yazi: "HASAN MINHAJ DOESN'T KNOW" };
   assert.deepEqual(VO.qutularOf({ ortukler: [{ ...kart, kadrlar: [5, "5", 0, 99] }] })[0].kadrlar, [5], "nömrələr təmizlənir");
   const N = [0.3, 7, 13.7, 20.4, 27.1, 33.8, 40.5, 47.2, 53.9, 60.6, 67.3, 74];
   const r = await VO.tap("k.mp4", { env: {}, deps: { kadrSay: () => N, statik: () => ({ qutular: [] }),
     gemini: async () => ({ qutular: [{ ...kart, kadrlar: [5] }, { tip: "loqo", x0: 0.02, y0: 0.02, x1: 0.1, y1: 0.08, kadrlar: N.map((_, i) => i + 1) }], uzler: [] }) } });
-  assert.equal(r.kecici.length, 1);
-  assert.equal(r.kecici[0].t, 27.1);
+  assert.equal(r.kecici, undefined);
+  assert.deepEqual(r.danisiq.map(b=>b.yazi),[kart.yazi]);
   assert.deepEqual(r.sil.map(b => b.tip), ["loqo"], "klip boyu yalnız daimi loqo təmizlənir");
   // kadrlar yoxdursa (köhnə cavab) — əvvəlki kimi daimi.
   const k = await VO.tap("k.mp4", { env: {}, deps: { kadrSay: () => N, statik: () => ({ qutular: [] }), gemini: async () => ({ qutular: [kart], uzler: [] }) } });

@@ -221,7 +221,7 @@ async function elaveEt(ctx, item, chat, snapshot) {
       }
       return { n: 0, var: true, tekrar: true };
     }
-    return { n: yer(data), var: true };
+    return { n: yer(data), var: true, info: novbeHal(e, ctx.now()) };
   }
   const temiz = elementTemiz(kohne || item);
   if (!temiz) return { xeta: "element qurulmadı" };
@@ -820,7 +820,18 @@ function kanalElement(ctx, l) {
   return { item: { id: `ig-${l.kod}`, tur: "kanal", ...(l.hesab ? { a: l.hesab } : {}), link: `https://www.instagram.com/reel/${l.kod}/`, gelib, qeyd: "sahibin Telegram tapşırığı (bot); Instagram — yalnız siyahıdakı hesablardan (Business Discovery)" } };
 }
 
-const novbeyeDusdu = (r, it) => r.tecili ? "⚡ Təcili sorğu göndərildi. Növbəti uyğun seçimdə 1 saat ərzində üstünlük veriləcək. Yoxlamalar və limitlər qüvvədədir. " + linkOf(it) : r.var && !r.paylasilib && !r.tekrar ? `ℹ️ Artıq növbədədir${r.n ? ` (${r.n}-ci)` : ""}: ${linkOf(it)}\nPaylaşılanda keçidi göndərəcəyəm.` : r.paylasilib ? `ℹ️ Bu video artıq paylaşılıb: ${linkOf(it)}` : r.tekrar ? `♻️ Yenidən növbəyə əlavə edildi: ${linkOf(it)}\nYenidən yoxlanacaq. Paylaşılanda keçidi göndərəcəyəm.` : r.var ? `ℹ️ Artıq növbədədir${r.n ? ` (${r.n}-ci)` : ""}: ${linkOf(it)}` :
+function novbeHal(e, now) {
+  if (e.baxis) return "Hazırlanıb. Botun göndərdiyi videoya cavab olaraq Təsdiq yazın.";
+  if (e.p > 0) return "Video emaldadır. Hazır video təsdiq üçün gələcək.";
+  if (!e.t || !(e.gec || e.n || e.bizim)) return "";
+  const deq = Math.ceil((e.t * 1000 - now) / 60000) + (e.bizim && e.n >= SAHIB_CEHD ? 360 : 60);
+  const sebeb = String(e.sebeb || e.gec || "");
+  const hal = /bulanıq|bağlanır|örtük/.test(sebeb) ? "Montajda örtük problemi yaranıb." :
+    /kadrlar yoxlanmadı|JSON deyil/.test(sebeb) ? "Kadr yoxlaması cavab verməyib." :
+    e.bizim ? "Hazırlıq və ya göndəriş tamamlanmayıb." : "Son yoxlama keçməyib.";
+  return hal + (deq > 0 ? " Növbəti təkrar yoxlamaya " + deq + " dəq qalıb." : " Növbəti uyğun seçim gözlənilir.");
+}
+const novbeyeDusdu = (r, it) => r.tecili ? "⚡ Təcili sorğu göndərildi. Növbəti uyğun seçimdə 1 saat ərzində üstünlük veriləcək. Yoxlamalar və limitlər qüvvədədir. " + linkOf(it) : r.var && !r.paylasilib && !r.tekrar ? "ℹ️ Artıq növbədədir" + (r.n ? " (" + r.n + "-ci)" : "") + ": " + linkOf(it) + "\n" + (r.info || "Hazır videonu təsdiq üçün bura göndərəcəyəm.") : r.paylasilib ? `ℹ️ Bu video artıq paylaşılıb: ${linkOf(it)}` : r.tekrar ? `♻️ Yenidən növbəyə əlavə edildi: ${linkOf(it)}\nYenidən yoxlanacaq. Hazır videonu təsdiq üçün bura göndərəcəyəm.` : r.var ? `ℹ️ Artıq növbədədir${r.n ? ` (${r.n}-ci)` : ""}: ${linkOf(it)}` :
   `✅ Növbəyə düşdü${r.n ? ` (${r.n}-ci)` : ""}: ${it.tur === "kanal" ? it.link : `@${it.a} — ${qisa(it.c || it.src, 120)}`}\n` +
   `Hazır videonu təsdiq üçün bura göndərəcəyəm. Təsdiqsiz paylaşılmayacaq.` +
   (it.tur === "kanal" && /^ig-/.test(it.id) ? "\nInstagram linki yalnız siyahıdakı hesablarda (Business Discovery) tapılsa gedir." : "");
@@ -934,12 +945,8 @@ function novbeMetn(ctx) {
   const aktiv = g.slice(0, 15).map((it, i) => {
     const e = sq[it.id] || {}, now = ctx.now();
     let info = "";
-    if (e.baxis) info = " — hazırdır, təsdiq gözləyir";
-    else if (e.p > 0) info = " — emaldadır, paylaşım təsdiqlənməyib";
-    else if (e.bizim && e.n && e.t) {
-      const deq = Math.ceil((e.t * 1000 - now) / 60000) + (e.n >= SAHIB_CEHD ? 360 : 60);
-      info = deq > 0 ? " — təkrar yoxlamaya " + deq + " dəq" : " — yenidən yoxlanacaq";
-    }
+    const hal = novbeHal(e, now);
+    if (hal) info = " — " + hal;
     return (i + 1) + ". " + (oncelik(it, now) ? "⚡ " : "") + ad(it) + info;
   });
   const biten = data.items.filter(it => !gozleyir(it, sq)).slice(-10).reverse().map(it => {

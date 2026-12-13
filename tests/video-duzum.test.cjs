@@ -101,10 +101,11 @@ test("yad örtük: a burned-in band low in the clip is pushed out of the frame �
   const tl = V.timeline(p, null), clips = [{ file: "m.mp4", w: 720, h: 1280, dur: 30 }];
   const args = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "l.png", voiceFile: null, out: "o.mp4", clips, p, ortuk: { file: "m.mp4", sil } });
   const fc = args[args.indexOf("-filter_complex") + 1];
-  assert.match(fc, /scale=1080:1920:flags=bicubic,delogo=x=50:y=63:w=170:h=172,drawbox=x=0:y=1437:w=1080:h=483/);
+  assert.match(fc, /scale=1080:1920:flags=bicubic,delogo=x=50:y=63:w=170:h=172/);
+  assert.doesNotMatch(fc,/drawbox/);
   const orta = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "l.png", voiceFile: null, out: "o.mp4", clips, p, ortuk: { file: "m.mp4", sil: [{ ...sil[0], y0: 0.5, y1: 0.62 }] } });
   const of = orta[orta.indexOf("-filter_complex") + 1];
-  assert.ok(/delogo=x=\d+:y=\d+/.test(of) && /\[y0_0b\]crop=/.test(of) && !/drawbox/.test(of), "ortadakı zolaq delogo + bulanıq yamaqla silinir");
+  assert.doesNotMatch(of,/delogo|boxblur=lr|drawbox/);
 });
 
 // Sahibin 2026-12-06 qaydası bir yerdə («başlığa 2 sətir (şrift ona uyğunlaşsın) altyazı ümumiyyətlə olmasın. onda yazılar aşağı düşər.

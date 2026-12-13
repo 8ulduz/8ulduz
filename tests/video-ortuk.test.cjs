@@ -74,7 +74,7 @@ test("ortuk: the decision — the bus clip is cleanable (2 logos and the waterma
   assert.match(VO.qerar([{ x0: 0, y0: 0.3, x1: 1, y1: 0.5, tip: "altyazi" }]).redd, /ortasında, hündür/);
   assert.deepEqual(VO.qerar([]).sil, []);
   // Gemini-nin cavabı: yanlış/boş qutular atılır, tip tanınmırsa loqo.
-  assert.deepEqual(VO.qutularOf({ ortukler: [{ tip: "x", x0: 0.1, y0: 0.1, x1: 0.2, y1: 0.2 }, { tip: "zolaq", x0: 0.5, y0: 0.5, x1: 0.4, y1: 0.6 }, {}] }).map(b => b.tip), ["loqo"]);
+  assert.deepEqual(VO.qutularOf({ ortukler: [{ tip: "x", x0: 0.1, y0: 0.1, x1: 0.2, y1: 0.2 }, { tip: "zolaq", x0: 0.5, y0: 0.5, x1: 0.4, y1: 0.6 }, {}] }).map(b => b.tip), ["diger"]);
   // Statik qutudan yalnız kənardakı kiçiklər (mərkəzdəki hərəkətsiz bina örtük deyil); Gemini ilə üst-üstə düşən təkrar sayılmır.
   const st = [{ x0: 0.85, y0: 0.02, x1: 0.95, y1: 0.08, tip: "statik" }, { x0: 0.4, y0: 0.4, x1: 0.5, y1: 0.5, tip: "statik" }, { x0: 0.06, y0: 0.04, x1: 0.18, y1: 0.1, tip: "statik" }];
   assert.deepEqual(VO.birlesdir([AVTOBUS[0]], st).map(b => b.tip), ["loqo", "statik"]);
@@ -101,31 +101,27 @@ test("ortuk: the montage filter for the bus clip — delogo on both logos, an op
   const p = V.prepare(JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "video-xeber.json"), "utf8")), { cats: [], footage: true }), tl = V.timeline(p, null);
   const args = V.ffmpegArgs({ tl, assFile: "a.ass", logo: "l.png", out: "o.mp4", clips: [{ file: "/k/klip-menbe.mp4", dur: 40, w: 1080, h: 1920 }], p, ortuk: { file: "/k/klip-menbe.mp4", sil: VO.qerar(AVTOBUS).sil } });
   const fc = args[args.indexOf("-filter_complex") + 1];
-  // 9:16 klip tam endədir (koordinator, 2026-12-06 — Marksofon; əvvəl böyüdülüb ekranı doldururdu): görünən pəncərə (hündürlüyü blokun
-  // yuxarısına qədər) zolağın (1450-dən) üstünə çəkilir — zolaq kəsimlə çıxır, panel yoxdur; yuxarı loqonun görünən hissəsi, sağ loqo
-  // və su nişanı pəncərənin xəritəsində silinir.
-  assert.ok(fc.includes("scale=1080:1920:flags=bicubic,delogo=x=51:y=61:w=168:h=168,delogo=x=851:y=671:w=173:h=173,delogo=x=376:y=1156:w=328:h=48,drawbox=x=0:y=1438:w=1080:h=482:color=0x0B1426@1:t=fill[y0_0]"));
-  // Bulanıq yamaq (koordinator, 2026-11-29: delogo zolaqlı iz qoyurdu, yük maşını videosu): hər delogo-nun yeri kəsilib bulandırılır və
-  // üstünə qoyulur; boxblur radiusu ölçüyə sığır (luma ≤ yarı, xroma ≤ dörddə bir).
+  assert.ok(fc.includes("scale=1080:1920:flags=bicubic,delogo=x=51:y=61:w=168:h=168,delogo=x=851:y=671:w=173:h=173[y0_0]"));
+  assert.doesNotMatch(fc,/drawbox|delogo=x=376/);
   const yam = [...fc.matchAll(/\[(y0_\d)b\]crop=(\d+):(\d+):(\d+):(\d+),boxblur=lr=(\d+):lp=2:cr=(\d+):cp=2,format=yuva420p,geq=[^[]*\[\1p\];\[\1a\]\[\1p\]overlay=(\d+):(\d+)/g)];
-  assert.equal(yam.length, 3);
+  assert.equal(yam.length, 2);
   for (const [, , w, h, x, y, r, rc, ox, oy] of yam) {
     assert.ok(+r <= Math.min(+w, +h) / 2 && +rc <= Math.min(+w, +h) / 4 && ox === x && oy === y, `${w}×${h} r ${r}/${rc}`);
   }
-  assert.match(fc, /\[y0_3\]setsar=1\[c0\]/);
+  assert.match(fc, /\[y0_2\]setsar=1\[c0\]/);
   const temiz = V.ffmpegArgs({ tl, assFile: "a.ass", logo: "l.png", out: "o.mp4", clips: [{ file: "/k/klip-menbe.mp4", dur: 40, w: 1080, h: 1920 }], p });
   assert.ok(!/delogo|drawbox/.test(temiz[temiz.indexOf("-filter_complex") + 1]), "örtük yoxdursa filtr dəyişmir");
 });
 
-test("ortuk: finding uses both ways — Gemini down falls back to the static finder; the final-video gate is closed (no check, no post)", async () => {
+test("statik yazı loqo hesab olunmur, son yoxlama qalır", async () => {
   const st = () => ({ qutular: [{ x0: 0.02, y0: 0.02, x1: 0.1, y1: 0.07, tip: "statik" }], hereket: 20 });
   let r = await VO.tap("x.mp4", { env: {}, deps: { statik: st, gemini: async () => ({ xeta: "Gemini cavab vermir" }) } });
-  assert.equal(r.yol, "statik");
-  assert.equal(r.sil.length, 1);
+  assert.equal(r.sil.length, 0);
   assert.equal(r.gemXeta, "Gemini cavab vermir");
   r = await VO.tap("x.mp4", { env: {}, deps: { statik: () => ({ qutular: [], xeta: "ffmpeg" }), gemini: async () => ({ qutular: AVTOBUS }) } });
   assert.equal(r.yol, "gemini");
-  assert.equal(r.sil.length, 4);
+  assert.deepEqual(r.sil.map(b=>b.tip), ["loqo","loqo"]);
+  assert.deepEqual(r.danisiq.map(b=>b.tip), ["su_nisani","zolaq"]);
   const kadrlar = () => [Buffer.from("jpg")];
   assert.deepEqual(await VO.yoxla("v.mp4", { env: { GEMINI_API_KEY: "g" }, vaxtlar: [5], deps: { kadrlar, kadrSor: async () => ({ j: { yad: false } }) } }), { ok: true });
   assert.match((await VO.yoxla("v.mp4", { env: { GEMINI_API_KEY: "g" }, vaxtlar: [5], deps: { kadrlar, kadrSor: async () => ({ j: { yad: true, sebeb: "sol yuxarıda MARAQLI TV loqosu" } }) } })).gecmir, /MARAQLI TV/);
@@ -170,7 +166,7 @@ test("ortuk: cleaning quality — a small corner logo is cropped out by a light 
   assert.match(V.clipFilter(orta, 0), /delogo=x=\d+:y=\d+:w=\d+:h=\d+\[y0_0\];\[y0_0\]split=2\[y0_0a\]\[y0_0b\];\[y0_0b\]crop=\d+:\d+:\d+:\d+,boxblur=lr=\d+:lp=2:cr=\d+:cp=2/);
   // Avtobus: loqolar kadrda qalır (ikisini çıxarmaq 1,2-dən çox böyütmə istəyir), zolaq 1,34 ilə çıxır.
   const avt = V.ortukKlip(klip, { sil: VO.qerar(AVTOBUS).sil.map(b => ({ ...b, x0: b.x0, x1: b.x1 })) }, p);
-  assert.ok(avt.kesim && avt.kesim.z <= VO.ZUM_MAX && !/drawbox/.test(avt.ortuk) && avt.yamaq.length >= 2, JSON.stringify(avt.kesim));
+  assert.ok(!avt.kesim && !/drawbox/.test(avt.ortuk) && avt.yamaq.length === 2);
   // VIDEO_ZUM=0: böyütmə yoxdur.
   const o = process.env.VIDEO_ZUM; process.env.VIDEO_ZUM = "0";
   try { assert.equal(V.ortukKlip(klip, { sil: [{ x0: 0.8, y0: 0.03, x1: 0.96, y1: 0.1, tip: "loqo" }] }, p).kesim, undefined); }
@@ -194,7 +190,7 @@ test("ortuk: Gemini — a non-JSON answer is asked once more (finding and gate);
   assert.deepEqual(t, { ok: true }, "JSON deyilsə bir də soruşulur");
   assert.match(VO.YOXLA_PROMPT, /MÜTLƏQ yaz: sebeb/);
   assert.match(VO.YOXLA_PROMPT, /rəngli fon qutusu YOXDUR[\s\S]*YAD örtükdür/, "blokun içindəki rəngli fonlu yad altyazı bizimki sayılmır (2026-11-29, iş 46280397051)");
-  assert.match(VO.ON_PROMPT, /silinib \(bulanıq yamaq\)/);
+  assert.match(VO.ON_PROMPT, /Mənbənin öz yazılarını olduğu kimi göstər.*Yalnız ayrıca qrafik loqo/);
 });
 
 // Son qapı məlum məlumata söykənir (koordinator, 2026-11-29): bizim sətirlər montajın ASS-indən, Gemini-dən yalnız kadrdakı bütün yazılar.
@@ -266,7 +262,11 @@ test("ortuk: the permanent aktyor sample — Gemini's real OCR answers (run 4628
     assert.ok(!/Bu barədə|Şahin Nəsirov|8ULDUZ|Abunə/.test(yad), `${f}: bizim sətir yad sayılmır — ${yad}`);
     // Eyni cavab yoxla-dan keçəndə də (kadrlar fixture-dən): video getmir.
     const g = await VO.yoxla("numune.mp4", { env: { GEMINI_API_KEY: "g" }, vaxtlar: n.vaxtlar, bizim, deps: { kadrlar: () => n.vaxtlar.map((_, i) => fs.readFileSync(path.join(AKTYOR, `kadr-${i + 1}.jpg`))), kadrSor: async () => ({ j: oxu(f) }) } });
-    assert.match(g.gecmir, /^yad örtük qalıb: bizim olmayan yazı «/);
+    assert.match(g.gecmir, /mənbə yazısı ilə bizim yazı üst-üstə düşür/);
+    const prep=V.prepare(require("./fixtures/video-xeber.json"),{footage:true}), ys=[];
+    await V.bloklaMontaj(prep,async()=>ys.push(V.blok(prep).lineY),async()=>ys.length===1?g:{ok:true});
+    assert.equal(ys.length,2);
+    assert.ok(ys[1]<ys[0] && prep.tamNitq.y!==null);
   }
   assert.match(VO.tutusdur(oxu("on-ocr-1.json"), [], []).gecmir, /«Tanınmış azərbaycanlı aktyor küçələrdə yaşayır»/, "montajdan əvvəl də saxlanır");
 });
@@ -282,8 +282,7 @@ test("ortuk: the OCR gate — an empty or broken answer is asked once more and t
   assert.deepEqual(ikinci, { ok: true, say: { bizim: 3, sehne: 0 } });
   // Montajdan əvvəl: bizim yazı hələ yoxdur — səhnədən başqa oxunan hər yazı yaddır, boş kadr keçir.
   const plan = { file: "k.mp4", w: 720, h: 1280, cx: 0.5, d: 1, ortuk: "", yamaq: [] }, sor = j => ({ kadrlar: () => [Buffer.from("a")], kadrSor: async () => ({ j }) });
-  assert.match((await VO.onYoxla("k.mp4", plan, 17.8, { env, deps: sor({ kadrlar: [kadr(1, [{ metn: "Tanınmış azərbaycanlı aktyor", box: [700, 100, 760, 900] }])] }) })).gecmir,
-    /yad örtük qalıb: bizim olmayan yazı «Tanınmış azərbaycanlı aktyor»; yer: aşağıda; kadr 1 0\.3 s/);   // kadr 1 — ilk kadr (iş 46712808036, TMZ)
+  assert.ok((await VO.onYoxla("k.mp4", plan, 17.8, { env, deps: sor({ kadrlar: [kadr(1, [{ metn: "Tanınmış azərbaycanlı aktyor", box: [700, 100, 760, 900] }])] }) })).ok);
   assert.deepEqual(await VO.onYoxla("k.mp4", plan, 17.8, { env, deps: sor({ kadrlar: [kadr(1, [{ metn: "STOP", box: [300, 300, 340, 400], sehne: true }])] }) }), { ok: true, say: { bizim: 0, sehne: 1 } });
 });
 
@@ -405,7 +404,8 @@ test("ortuk: an overlay sitting on a face is not «cleaned» — the clip is ref
   assert.match(VO.PROMPT, /"uzler"/);
   // tap: eyni Gemini sorğusu üzləri qaytarır → rədd.
   const r = await VO.tap("x.mp4", { env: {}, deps: { statik: () => ({ qutular: [] }), gemini: async () => ({ qutular: ENSO_SIL, uzler: ENSO_UZ }) } });
-  assert.match(r.redd || "", /üzün üstündədir/);
+  assert.deepEqual(r.sil, []);
+  assert.equal(r.danisiq.length, ENSO_SIL.length);
   assert.deepEqual(r.uzler, ENSO_UZ);
   // Son qapı: xeber.json-dakı qutular ilə (Gemini yoxdur) — çıxış 1.
   const { spawnSync } = require("child_process");
@@ -426,8 +426,8 @@ test("ortuk: the pre-montage check looks at the first frame too and crops every 
     deps: { cek: (t, pl) => { cekilen.push([t, pl.cx]); return Buffer.from("k"); },
       kadrSor: async () => ({ j: { kadrlar: [{ kadr: 1, yazilar: [{ metn: "MrBeast's \"Drive Around Earth in Lamborghini, Keep It\"", box: [60, 700, 160, 980], sehne: false }] }] } }) } });
   assert.deepEqual(cekilen, [[0.3, 0.85], [5, 0.5], [12.6, 0.5], [20.1, 0.5]], "ilk kadr + 3 kadr, hər birinin öz kəsimi");
-  assert.match(r.gecmir, /yad örtük qalıb: .*MrBeast's "Drive Around/);
-  assert.match(r.gecmir, /kadr 1 0\.3 s/);
+  assert.ok(r.ok && r.danisiq[0].metn.includes("Drive Around"));
+  assert.equal(r.danisiq[0].t,0.3);
   // planOf xəta versə ortadakı plan qalır (yoxlama dayanmır).
   const c2 = [];
   await VO.onYoxla("k.mp4", { cx: 0.5 }, 20, { env: { GEMINI_API_KEY: "g" }, planOf: () => { throw new Error("ffmpeg"); },

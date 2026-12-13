@@ -1900,7 +1900,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
         r.qutular = [...(r.qutular || []), b];
         if (q.redd) r.redd = `siyahıdakı künc loqosu: ${q.redd}`; else r.sil = [...(r.sil || []), ...q.sil];
       }
-      const gem = r.gemXeta ? ` — Gemini tapmadı (${r.gemXeta}), yalnız statik tapma; montajdan əvvəlki yoxlama və son qapı yoxlayacaq` : "";
+      const gem = r.gemXeta ? ` — Gemini tapmadı (${r.gemXeta}), statik sahə loqo sayılmır; montajdan əvvəlki yoxlama və son qapı yoxlayacaq` : "";
       if (r.redd) redd = r.redd;
       else {
         const xf = path.join(args.dir, "xeber.json"), j = JSON.parse(fs.readFileSync(xf, "utf8"));
@@ -1910,7 +1910,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
         const uz = r.qutular.length ? `; üzlər: ${r.uzler == null ? "bilinmir (orta hissə yoxlandı)" : r.uzler.length ? `${r.uzler.length}, örtük üzün üstündə deyil` : "yoxdur"}` : "";
         const sehne = (r.sehne ? `; səhnə obyekti: ${r.sehne} statik qutu plan dəyişəndə itir — örtük sayılmadı` : "")
           + (r.atilan?.length ? `; üzün üstündəki ${r.atilan.length} statik qutu (Gemini görməyib) təmizlənmir — üz korlanmır` : "");
-        if (r.danisiq?.length) log("video: danışıq altyazısı qorunur, kadr bütöv göstəriləcək");
+        if (r.danisiq?.length) log("video: mənbə yazıları qorunur, kadr bütöv göstəriləcək");
         if (r.saxla?.length) log(`video: yad örtük — quruluşlu örtük saxlanır, rədd edilmir və təmizlənmir (${r.saxla.map(b => `${b.tip} ${Math.round((b.x1 - b.x0) * 100)}×${Math.round((b.y1 - b.y0) * 100)}%`).join(", ")}): videonun öz məzmunudur, montaj bizim bloku onun ətrafında qurur`);
         log(`video: yad örtük — ${r.qutular.length ? `${r.qutular.length} örtük (${r.qutular.map(b => b.tip).join(", ")}), montajda təmizlənir` : "yoxdur"} (${r.yol}, ${Math.round(r.ms / 100) / 10} s)${uz}${sehne}${gem}`);
         // Montajdan əvvəlki yoxlama hər klipdə, tapma «yoxdur» desə də: tapma ərəb altyazısını görməmişdi, son qapı OCR ilə tapdı və
@@ -1943,7 +1943,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
               if (qs.length) j.ortuk.danisiq = [...(j.ortuk.danisiq || []), ...qs];
               else if (!j.ortuk.danisiq?.length) j.ortuk.danisiq = [{ x0: 0, y0: 0, x1: 1, y1: 1 }];
               fs.writeFileSync(xf, JSON.stringify(j, null, 1));
-              log("video: OCR danışıq altyazısı tapdı, kadr bütöv saxlanır");
+              log("video: OCR mənbənin yazısını tapdı, kadr bütöv saxlanır");
             }
             if (!r.saxla?.length || gx?.ok || !/^yad örtük qalıb/.test(gx?.gecmir || "") || !gx.yad?.length) return gx;
             const qalan = gx.yad.filter(y => !saxlaKenar(y));
@@ -1962,7 +1962,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
             const qs = ham.filter(Boolean), yadQ = gx.yad.filter((y, i) => ham[i]);
             if (!qs.length) return { redd: "yazıların yeri bilinmir (qutu yoxdur)" };
             gx = { ...gx, yad: yadQ };
-            const ek = qs.map((q, i) => ({ ...q, tip: q.x1 - q.x0 >= 0.6 ? "zolaq" : "yazi", yazi: String(yadQ[i].metn || "").slice(0, 60) })), sl = VO.qerar([...r.sil, ...ek], r.uzler ?? [], { uzOrt });
+            const ek = qs.map((q, i) => ({ ...q, tip: VO.loqodur(yadQ[i]) ? "loqo" : "yazi", yazi: String(yadQ[i].metn || "").slice(0, 60) })), sl = VO.qerar([...r.sil, ...ek], r.uzler ?? [], { uzOrt });
             if (sl.redd) return { redd: sl.redd };
             r.sil = sl.sil; j.ortuk = { ...j.ortuk, sil: sl.sil, ortuldu: ek.map(q => q.yazi) }; fs.writeFileSync(xf, JSON.stringify(j, null, 1));
             return { ek };
@@ -3030,7 +3030,12 @@ function sahibIsBitdi(dir, state, { env = process.env, log = console.log, now = 
   try { meta = JSON.parse(fs.readFileSync(path.join(dir, "video.json"), "utf8")); } catch {}
   if (meta?.paylasim && typeof meta.paylasim === "object" && Object.keys(meta.paylasim).length) return false;
   let sebeb = "montaj, yoxlama və ya göndəriş təsdiqlənmədi";
-  try { sebeb = S.clean(fs.readFileSync(path.join(dir, "son-yoxlama.txt"), "utf8")).slice(0, 180) || sebeb; } catch {}
+  for (const ad of ["son-yoxlama.txt", "redd.txt"]) {
+    try {
+      const ne = S.clean(fs.readFileSync(path.join(dir, ad), "utf8")).slice(0, 180);
+      if (ne) { sebeb = ne; break; }
+    } catch {}
+  }
   if (sebeb.startsWith("sərt qapı:") && VD.sahibQati(sebeb)) {
     sahibXeta(state, sid, sebeb, now, log, { env });
     state.sq[sid].p = 0;

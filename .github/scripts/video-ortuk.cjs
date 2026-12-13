@@ -13,6 +13,15 @@
 "use strict";
 const fs = require("fs"), path = require("path"), { spawnSync } = require("child_process");
 
+// Mənbə yazıları, sxemlər, lentlər və naməlum qutular örtülmür.
+// Yalnız açıq şəkildə loqo kimi tanınan qrafik nişana müdaxilə edilir.
+const loqodur = b => b?.tip === "loqo" && !b.sehne && b.danisiq !== true;
+function yalnizLoqo(o) {
+  if (!o || !o.sil?.length) return o;
+  const metn = o.sil.filter(b => !loqodur(b));
+  if (!metn.length) return o;
+  return { ...o, sil:o.sil.filter(loqodur), danisiq:[...(o.danisiq || []),...metn] };
+}
 const TIPLER = ["danisiq", "loqo", "su_nisani", "altyazi", "zolaq", "kanal_adi"];
 const H = { fw: 160, say: 12, kenar: 24, davam: 0.9, std: 10, hereket: 5, kenarPay: 0.22, kicik: 0.04, boyuk: 0.12, merkezBoyuk: 0.03, zolaqH: 0.14, zolaqMax: 0.3, zolaqSahe: 0.25, statikMax: 4, sehneKadr: 2, sehneVar: 0.5 };
 
@@ -100,7 +109,7 @@ function statik(file, { probe, tam = false } = {}) {
 }
 
 // --- (b) Gemini: kadrlarda yad örtüyün qutuları ---------------------------------------------------------------------------------
-const DANISIQ = "Dili, əlifbası, yeri və rəngi nə olursa olsun danışığı, dialoqu, diktor nitqini göstərən altyazını və onun tərcüməsini qoru. Cümlə-cümlə və ya söz-söz dəyişən, tək sözlü, böyük hərfli və hərəkətli danışıq yazıları da buna daxildir. Loqo, su nişanı, @hesab, reklam, başlıq və xəbər lenti danışıq deyil. Onları ayrı qutularda göstər, altyazıya qatma.";
+const DANISIQ = "Yalnız ayrıca qrafik loqoya loqo tipi ver. Adi mətn, sxem, rəqəm, izah, başlıq, kanal adı və su nişanı loqo deyil. Dili, əlifbası, yeri və rəngi nə olursa olsun danışığı, dialoqu, diktor nitqini göstərən altyazını və onun tərcüməsini qoru. Cümlə-cümlə və ya söz-söz dəyişən, tək sözlü, böyük hərfli və hərəkətli danışıq yazıları da buna daxildir. Loqo, su nişanı, @hesab, reklam, başlıq və xəbər lenti danışıq deyil. Onları ayrı qutularda göstər, altyazıya qatma.";
 const ORTUK_TAPSIRIQ = `Videoya SONRADAN əlavə olunmuş
 örtükləri tap: kanal və ya saytın loqosu, su nişanı (yarımşəffaf yazı və ya nişan — kadrın ortasında, böyük, bütün kadrı tutan yarımşəffaf
 gerb, emblem, rəqəm və ya kanal nişanı da su_nisani-dir; qutusu onun tutduğu bütün sahədir), başlıq və ya xəbər zolağı (ticker), @hesab, kanal
@@ -219,7 +228,7 @@ function danisiqSetri(list) {
 function qutularOf(j) {
   const out = [];
   for (const o of Array.isArray(j?.ortukler) ? j.ortukler : []) {
-    const b = { x0: kesr(o?.x0), y0: kesr(o?.y0), x1: kesr(o?.x1), y1: kesr(o?.y1), tip: danisiqdir(o) ? "danisiq" : TIPLER.includes(o?.tip) ? o.tip : "loqo", hereketli: o?.hereketli === true, yazi: String(o?.yazi || "").slice(0, 80) };
+    const b = { x0: kesr(o?.x0), y0: kesr(o?.y0), x1: kesr(o?.x1), y1: kesr(o?.y1), tip: danisiqdir(o) ? "danisiq" : TIPLER.includes(o?.tip) ? o.tip : "diger", hereketli: o?.hereketli === true, yazi: String(o?.yazi || "").slice(0, 80) };
     const kd = Array.isArray(o?.kadrlar) ? [...new Set(o.kadrlar.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 40))].sort((a, b) => a - b) : [];
     if (kd.length) b.kadrlar = kd;
     if ([b.x0, b.y0, b.x1, b.y1].some(Number.isNaN) || b.x1 <= b.x0 || b.y1 <= b.y0) continue;
@@ -344,21 +353,12 @@ function saxlaIcinde(q, saxla = []) {
 // tam: bütöv klip (sahib/tam — video-menbe.cjs tamKlip): statik və Gemini tapması bütün pəncərəyə (TAM_PENCERE_S) baxır.
 async function tap(file, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, deps = {}, tam = false, uzOrt = false } = {}) {
   const t0 = Date.now();
-  const st = (deps.statik || statik)(file, { tam });
   const gm = await (deps.gemini || gemini)(file, { env, fetch: f, log, deps, tam });
-  // Keçici örtük (koordinator, 2026-12-01; iş 46711079206, Ms. Rachel — 28,5–30,5 s-dəki reklam kartı bütün klip boyu «altyazı zolağı»
-  // sayıldı, montaj onu gizlətmək üçün kadrı böyütdü və danışan kadrdan çıxdı): Gemini-nin qutusu kadrların yalnız KECICI_MAX-ında (və
-  // ≤ 1/3-ində) görünürsə klip boyu təmizlənmir — kecici: yeri və anı ilə (t — həmin kadrın vaxtı); seçim onu klipdən kəsir (duzelt).
-  const N = (deps.kadrSay || (() => { try { const M = require("./video-menbe.cjs"), p = require("./video-arxiv.cjs").probe(file); return M.kadrVaxtlari(p.dur, tam ? M.TAM_KADR_SAY : M.KADR_SAY, tam); } catch { return []; } }))();
-  const qorunan = danisiqSetri(gm.qutular || []), danisiq = [...qorunan];
-  const diger = (gm.qutular || []).filter(b => !qorunan.has(b));
-  const kecici = diger.filter(b => b.kadrlar?.length && N.length >= 6 && b.kadrlar.length <= KECICI_MAX && b.kadrlar.length * 3 <= N.length && b.kadrlar.every(k => k <= N.length))
-    .map(b => ({ ...b, t: N[b.kadrlar[0] - 1], tler: b.kadrlar.map(k => N[k - 1]) }));
-  const qutular = birlesdir(diger.filter(b => !kecici.some(k => k.x0 === b.x0 && k.y0 === b.y0 && k.x1 === b.x1 && k.y1 === b.y1)), (st.qutular || []).filter(b => !danisiq.some(a => kesisir(a, b))));
-  const g = gm.birge ? "gemini (kadr yoxlaması ilə bir sorğuda)" : "gemini";
-  const yol = gm.qutular ? (st.xeta ? g : `${g}+statik`) : st.xeta ? "heç biri" : "statik";
+  const {sil:qutular,danisiq=[]} = yalnizLoqo({sil:gm.qutular || []});
+  const yol = gm.xeta ? "OCR" : gm.birge ? "gemini (kadr yoxlaması ilə bir sorğuda)" : "gemini";
   const uzler = gm.uzler || null;
-  return { ...qerar(qutular, uzler, { uzOrt }), qutular, uzler, yol, ...(danisiq.length ? { danisiq } : {}), ...(kecici.length ? { kecici } : {}), ...(gm.xeta ? { gemXeta: gm.xeta } : {}), ...(st.sehne?.length ? { sehne: st.sehne.length } : {}), ms: Date.now() - t0 };
+  return { ...qerar(qutular, uzler, { uzOrt }), qutular, uzler, yol,
+    ...(danisiq.length ? { danisiq } : {}), ...(gm.xeta ? { gemXeta: gm.xeta } : {}), ms: Date.now() - t0 };
 }
 
 // --- Montaj: mənbə qutusu → çıxış kadrının pikselləri və filtr ---------------------------------------------------------------
@@ -551,7 +551,7 @@ const ORTUK_UST = 0.75;   // kadrdakı yazının sözlərinin ən azı bu qədə
 // dəfə). Sözlərinin ≥ 75%-i tapılmayan yazı yaddır. Bizim mətnin ikinci nüsxəsi (mənbənin öz başlığı çox vaxt bizim başlığın eynisidir)
 // ehtiyatda söz tapmır — yaddır. Qutu yalnız sıra üçündür: bizim sətrin yerinə ən yaxın yazı onu birinci götürür (Gemini-nin qutusu
 // bəzən 20% sürüşür — iş 46282904142, aktyor, 2-ci cəhd — ona görə yer özü hökm deyil).
-function tutusdur(j, bizim, vaxtlar, nitq = [], transkript = "") {
+function tutusdur(j, bizim, vaxtlar, nitq = [], transkript = "", loqoRejimi = false) {
   if (!Array.isArray(j?.kadrlar)) return { yox: "cavabda kadrlar yoxdur" };
   const yad = [], say = { bizim: 0, sehne: 0 }, danisiq = [];
   const oxunan = j.kadrlar.map((k, i) => Array.isArray(k?.yazilar) ? k.yazilar.map(x => ({ ...x, kadr: Number(k.kadr) || i + 1 })) : []);
@@ -569,7 +569,7 @@ function tutusdur(j, bizim, vaxtlar, nitq = [], transkript = "") {
     const s = soz(x.metn);
     if (s.length >= 3 && s.join("").length >= 10 && ses.includes(" " + s.join(" ") + " ")) qorunan.add(x);
   }
-  let gozlenen = 0;
+  let gozlenen = 0, toqqusma = 0;
   j.kadrlar.forEach((k, i) => {
     const n = Number.isInteger(+k?.kadr) && +k.kadr >= 1 ? +k.kadr : i + 1, t = vaxtlar[n - 1];
     const indi = bizim.filter(b => t == null || (b.t0 - 0.4 <= t && t <= b.t1 + 0.4));
@@ -584,28 +584,40 @@ function tutusdur(j, bizim, vaxtlar, nitq = [], transkript = "") {
     const yazilar = oxunan[i].map(x => ({ x, s: sozler(x?.metn) })).filter(o => o.s.length || qorunan.has(o.x));
     for (const o of yazilar.filter(o => o.x.sehne === true)) say.sehne++;
     const ust = yazilar.filter(o => o.x.sehne !== true).map(o => ({ ...o, d: mesafe(o.x.box, o.s) })).sort((a, b) => a.d - b.d);
+    const ozQutu = [], menbeQutu = [];
     for (const { x, s } of ust) {
       const al = [];
       for (const w of s) {
         const e = ehtiyat.filter(e => !e.alindi && !al.includes(e) && yaxin(w, e.w)).sort((a, b) => Math.abs(a.y - (qutuY(x.box)?.[0] ?? a.y)) - Math.abs(b.y - (qutuY(x.box)?.[0] ?? b.y)))[0];
         if (e) al.push(e);
       }
-      if (al.length / s.length >= ORTUK_UST) { al.forEach(e => { e.alindi = true; }); say.bizim++; continue; }
-      if (qorunan.has(x) || (x.danisiq !== false && (!x.tip || ["diger", "altyazi"].includes(x.tip)) && evvel.has(setir(x.metn)))) {
+      if (al.length / s.length >= ORTUK_UST) { al.forEach(e => { e.alindi = true; }); say.bizim++; ozQutu.push(x); continue; }
+      if ((loqoRejimi && !loqodur(x)) || qorunan.has(x) || (x.danisiq !== false && (!x.tip || ["diger", "altyazi"].includes(x.tip)) && evvel.has(setir(x.metn)))) {
+        menbeQutu.push(x);
         danisiq.push({ box: x.box, metn: String(x.metn || "").slice(0, 180), t, kadr: n });
         continue;
       }
-      yad.push({ metn: String(x.metn).replace(/\s+/g, " ").trim(), yer: yerAdi(x.box), kadr: n, t, oxsar: tutar(s), ...(Array.isArray(x.box) ? { box: x.box } : {}) });
+      yad.push({ ...(loqoRejimi ? {tip:"loqo"} : {}), metn: String(x.metn).replace(/\s+/g, " ").trim(), yer: yerAdi(x.box), kadr: n, t, oxsar: tutar(s), ...(Array.isArray(x.box) ? { box: x.box } : {}) });
     }
     // Sonluq kadrı: ekran bizim tünd fonumuzdur, ortada bizim böyük loqo və kompas — yazısız nişan bizimdir (iş 46288789629: «logo_nisan»,
     // qutusuz). Yazılar yenə yoxlanır.
+    // Eyni kadrda mənbənin yazısını bizim yazı basırsa, mənbəni silmə.
+    if (loqoRejimi && bizim.length) for (const a of menbeQutu) for (const b of ozQutu) {
+      if (!qutuY(a.box) || !qutuY(b.box) || setir(a.metn) === setir(b.metn)) continue;
+      const [y,x,v,u] = a.box, [p,q,r,s] = b.box;
+      const ortaq = Math.max(0,Math.min(u,s)-Math.max(x,q)) * Math.max(0,Math.min(v,r)-Math.max(y,p));
+      const kicik = Math.min((u-x)*(v-y),(s-q)*(r-p));
+      if (kicik > 0 && ortaq > kicik * 0.4) toqqusma ||= n;
+    }
     const sonluqda = indi.some(b => b.stil === "Outro");
     for (const q of Array.isArray(k?.nisanlar) && !sonluqda ? k.nisanlar : []) {
       if (BIZIM_NISAN.test(qatla(q?.ad))) continue;
       if (qutuY(q?.box) && yaninda(q.box, 0.03).some(b => b.stil === "Brand" || b.stil === "Outro")) continue;   // loqo sətri, sonluğun kompası
-      yad.push({ metn: `nişan: ${String(q?.ad || "adsız").trim()}`, yer: yerAdi(q?.box), kadr: n, t });
+      if (loqoRejimi && !loqodur(q)) continue;
+      yad.push({ ...(loqoRejimi ? {tip:"loqo",box:q.box} : {}), metn: `nişan: ${String(q?.ad || "adsız").trim()}`, yer: yerAdi(q?.box), kadr: n, t });
     }
   });
+  if (toqqusma) return { toqqusma, danisiq, gecmir: "mənbə yazısı ilə bizim yazı üst-üstə düşür, kadr " + toqqusma };
   if (yad.length) {
     const y = yad[0], vaxt = y.t != null ? ` ${y.t} s` : "";
     const izah = [`bizim olmayan yazı «${y.metn.slice(0, 80)}»${y.oxsar ? " (bizim sətrin ikinci nüsxəsi — mənbənin öz yazısı)" : ""}`, y.yer && `yer: ${y.yer}`,
@@ -625,11 +637,11 @@ olduğunu qərar vermə — hamısını ver. Hadisənin içindəki, kamera ilə 
 nömrəsi, köynək, səhnədəki ekran, çəkilən əşyanın, cihazın və qablaşdırmanın üzərindəki marka və yazı, cihazın ekranında və ya divara
 salınan görüntüdə görünən menyu (səhnə yazısı kadrla birlikdə perspektivdə görünür, əşya ilə hərəkət edir). Videonun üstünə montajda
 qoyulan yazı (düz, kadrın kənarına bərkidilmiş) səhnə deyil. Bulanıq sahədə oxunmayan izi yazma, oxunursa yaz. Videonun üstünə qoyulmuş
-yazısız loqo və ya su nişanı varsa "nisanlar"-a yaz (çəkilən əşyanın üzərindəki loqo nişan deyil){nisan}. Kadrın ortasındakı
+ayrıca qrafik loqo varsa "nisanlar"-a tip loqo ilə yaz (çəkilən əşyanın üzərindəki loqo nişan deyil){nisan}. Kadrın ortasındakı
 böyük yarımşəffaf gerb, emblem və ya rəqəm də nişandır.{kesik}
 ${DANISIQ} Hər yazını "tip" ilə işarələ. Danışıq altyazısı üçün "danisiq", digərləri üçün "loqo", "su_nisani", "kanal_adi", "reklam", "zolaq", "basliq" və ya "diger" yaz. 8ulduz.az-ın öz başlıq və mətn blokunu "diger" kimi qaytar.
 box: [ymin, xmin, ymax, xmax], 0–1000.
-Yalnız JSON qaytar: {"kadrlar": [{"kadr": 1, "yazilar": [{"metn": "...", "tip": "danisiq|loqo|su_nisani|kanal_adi|reklam|zolaq|basliq|diger", "box": [820, 60, 880, 940], "sehne": false}], "nisanlar": [{"ad": "...", "box": [40, 820, 90, 960]}]}]}`;
+Yalnız JSON qaytar: {"kadrlar": [{"kadr": 1, "yazilar": [{"metn": "...", "tip": "danisiq|loqo|su_nisani|kanal_adi|reklam|zolaq|basliq|diger", "box": [820, 60, 880, 940], "sehne": false}], "nisanlar": [{"tip":"loqo","ad": "...", "box": [40, 820, 90, 960]}]}]}`;
 // Kəsik obyekt (koordinator, 2026-12-02; sahib: «kadrda hər şey yarım düşür»): hazır videonun kadrında insanın üzü/başı və ya əsas obyekt
 // videonun sol və ya sağ kənarı ilə yarıya bölünürsə — eyni OCR sorğusunda "kesik" (əlavə sorğu yoxdur). Hökm yalnız kəsilmiş (9:16
 // pəncərə) kadrlı videoda (yoxla kesim: true): tam en kadrında kənar mənbənin öz kənarıdır, montaj heç nəyi kəsməyib.
@@ -663,13 +675,24 @@ async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch
   } catch {}
   if (!jpg.length) return { gecmir: "kadr alınmadı — yoxlanmadı" };
   if (ocr) {
+    // Eyni işin son yoxlaması yalnız eyni kadrların xam OCR cavabını götürür.
+    // Hazır videonun özündəki mətnlə tutuşdurma hər dəfə yenidən aparılır.
+    let kes = "";
+    if (bizim.length && env.RUNNER_TEMP && env.VIDEO_BLOK_UYGUN === "1" && !deps.kadrSor) {
+      const h = require("node:crypto").createHash("sha256").update(prompt);
+      for (const frame of jpg) h.update(frame);
+      kes = path.join(env.RUNNER_TEMP,"blok-"+h.digest("hex")+".json");
+    }
     let son = "", c = 0;
     const yat = deps.yat || (ms => new Promise(r => setTimeout(r, ms)));
     for (; c < cehd; c++) {   // alət xətası (cavab yoxdur, JSON deyil, kadrsız cavab) — yenidən
       if (c > 0 && ara > 0) { log(`yad örtük: alət xətası (${son}) — ${Math.round(ara / 1000)} s sonra sorğu ${c + 1} (ən çox ${cehd})`); await yat(ara); }
-      const r = await (deps.kadrSor || M.kadrSor)(c > 0 ? prompt + YENE_VER : prompt, jpg, { env, fetch: f, log });
+      let r;
+      if (!c && kes) try { r = { j: JSON.parse(fs.readFileSync(kes,"utf8")) }; } catch {}
+      r ||= await (deps.kadrSor || M.kadrSor)(c > 0 ? prompt + YENE_VER : prompt, jpg, { env, fetch: f, log });
       if (r.yox) { son = r.yox; if (r.yox === "Gemini cavab vermir" && ara <= 0) { c++; break; } continue; }
-      const q = tutusdur(r.j, bizim, vaxtlar, nitq, transkript);
+      const q = tutusdur(r.j, bizim, vaxtlar, nitq, transkript, true);
+      if (kes && q.ok) try { fs.writeFileSync(kes, JSON.stringify(r.j),{mode:0o600}); } catch {}
       if (!q.yox && q.ok && kesim) {
         const ks = kesikKadrlar(r.j, vaxtlar);
         if (ks.length) return { gecmir: `kəsik obyekt: ${ks.map(k => `kadr ${k.kadr}${k.t != null ? ` ${k.t} s` : ""}${k.ne ? ` — ${k.ne}` : ""}`).join("; ")} (9:16 kəsim əsas obyekti kənarla bölüb)`, kesik: ks };
@@ -694,9 +717,7 @@ async function yoxla(videoFile, { env = process.env, fetch: f = globalThis.fetch
 // (video-xeber.cjs ortukKlip + clipFilter: kəsmə, böyütmə, delogo, bulanıq yamaq, panel) çəkilir və Gemini-yə verilir. Yad örtük qalıbsa
 // klip götürülmür, seçim növbəti namizədə keçir — əvvəl video tam hazırlanır, sonra son qapı saxlayırdı və pəncərə boş keçirdi.
 // Yoxlanmasa (açar, Gemini, ffmpeg) davam edir: son qapı (yoxla) sığorta kimi qalır.
-// Burada bizim yazı hələ yoxdur: oxunan hər üst yazı yaddır (eyni OCR yolu, bizim siyahı boş).
-const ON_PROMPT = OCR_PROMPT.replace("{kontekst}", `Kadrlar başqa müəllifin videosundandır; videoya sonradan əlavə olunmuş loqo, su nişanı
-və yazılar silinib (bulanıq yamaq) və ya kadrdan kəsilib. Kadrın aşağısındakı düz tünd zolaq (panel) bizimdir.`).replace("{nisan}", "").replace("{kesik}", "");
+const ON_PROMPT = OCR_PROMPT.replace("{kontekst}", "Mənbənin öz yazılarını olduğu kimi göstər. Yalnız ayrıca qrafik loqo üçün loqo tipi yaz.").replace("{nisan}", "").replace("{kesik}", "");
 // tam (bütöv klip, ≤ 120 s; sahibin seçimi): bir sorğuda hər ON_TAM_ADDIM s-dən bir kadr — videoya qısa müddətə qoyulan kart da düşür
 // (iş 46711079206, Ms. Rachel: 28,5–30,5 s-dəki reklam kartı 6 kadrın arasında qaldı, son qapı tutdu). Sorğu sayı dəyişmir.
 // İlk kadr (KADR_ILK_S) və montajın kəsim yeri (koordinator, 2026-12-01; iş 46712808036, TMZ — sağ yuxarıdakı «MrBeast's "Drive Around
@@ -822,7 +843,7 @@ async function duzelt({ file, dur, yad, sil = [], uzler = [], planAt, env = proc
   for (const g of yadQruplari(yad)) {
     const qutu = g.items.find(i => i.qutu)?.qutu || null;
     // Statik: ən azı iki kadrda və aralarında KES.maxS-dən çox (sıx yoxlamada yaxın iki kadr keçici kart ola bilər — aralığı yoxlanır).
-    let statikdir = g.kadrlar.length >= 2 && !qutu && g.kadrlar.at(-1) - g.kadrlar[0] > KES.maxS;
+    let statikdir = g.items.every(loqodur) || g.kadrlar.length >= 2 && !qutu && g.kadrlar.at(-1) - g.kadrlar[0] > KES.maxS;
     if (!statikdir) {
       const r = await yaziAraligi(file, g.metn, g.kadrlar[0], dur, { planAt, env, fetch: f, log, deps, qutu });
       // Tapmanın keçici qutusu (qutu) sıx kadrlarda yad yazı kimi oxunmur — səhnə yazısıdır (iş 46711079206: studiyanın ekranı «HASAN
@@ -838,7 +859,7 @@ async function duzelt({ file, dur, yad, sil = [], uzler = [], planAt, env = proc
     if (!qs.length) { izah.push(`«${g.metn.slice(0, 40)}» — yeri bilinmir (qutu yoxdur), örtülmür`); continue; }
     const q = { x0: Math.min(...qs.map(b => b.x0)), y0: Math.min(...qs.map(b => b.y0)), x1: Math.max(...qs.map(b => b.x1)), y1: Math.max(...qs.map(b => b.y1)), tip: "altyazi", yazi: g.metn.slice(0, 60) };
     if (qs.length >= 2 && qs.some(b => !(Math.min(b.x1, q.x1) - Math.max(b.x0, q.x0) > 0.5 * (b.x1 - b.x0)))) return { redd: `«${g.metn.slice(0, 40)}» kadrdan kadra yerini dəyişir — örtülmür` };
-    q.tip = q.x1 - q.x0 >= 0.6 ? "zolaq" : "yazi";
+    q.tip = g.items.every(loqodur) ? "loqo" : q.x1 - q.x0 >= 0.6 ? "zolaq" : "yazi";
     // Yazı videonun üstündədirsə plan dəyişəndə də yerində qalır (sehneItir, #591). Yalnız bəzi planlarda görünən yazı (iş 46711079206:
     // studiyanın ekranı geniş planda; yaxın planda həmin yerdə danışanın başı) səhnənindir — örtülmür, son qapı yoxlayır.
     const itir = (deps.qutuItir || qutuItir)(file, q, { dur });
@@ -1131,6 +1152,6 @@ async function main() {
 // Son qapının alət xətası təkrarı: 3 sorğu, aralarında 30 s (Gemini 503 adətən dəqiqələrlə çəkir; işin vaxtı ~1 dəq artır).
 const SON_TEKRAR = { cehd: 3, ara: 30000 };
 
-module.exports = { danisiqdir, danisiqSetri, saxlaIcinde, SAXLA_HUND, SAXLA_MAX, qaraMenbe, SON_TEKRAR, YENE_VER, cerceveSetri, kesikKadrlar, KESIK_TAPSIRIQ, sehneItir, qutuItir, onKadr, KES, menbeQutu, eyniYazi, yadQruplari, yaziAraligi, duzelt, kesBirlesdir, kesSerhed, vaxtXeritesi, kesFayl, birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
+module.exports = { loqodur, yalnizLoqo, danisiqdir, danisiqSetri, saxlaIcinde, SAXLA_HUND, SAXLA_MAX, qaraMenbe, SON_TEKRAR, YENE_VER, cerceveSetri, kesikKadrlar, KESIK_TAPSIRIQ, sehneItir, qutuItir, onKadr, KES, menbeQutu, eyniYazi, yadQruplari, yaziAraligi, duzelt, kesBirlesdir, kesSerhed, vaxtXeritesi, kesFayl, birgeAcik, birgePrompt, birgeYaz, birgeOxu, ORTUK_TAPSIRIQ, ORTUK_JSON, klipIzi, izMesafe, izOxu, izYaz, izTap, IZ_HEDD, IZ_GUN, UZ_PAY, uzUstunde, uzlerOf, H, TIPLER, statikQutular, statik, kenaraYaxin, sahe, qutularOf, gemini, birlesdir, qerar, tap, xerite, cixisQutu, kesmeYeri, zum, ZUM_MAX, YUMSAQ, qutularXam, cixar, yamaqlar, genis, filtr, yoxla, onYoxla, ON_PROMPT, PROMPT, YOXLA_PROMPT,
   OCR_PROMPT, YOXLA_OCR, assYazilar, tutusdur, qapiVaxtlari, qatla, sozler, yaxin, qaraDonmus, qaraHokm, QARA_PAY };
 if (require.main === module) main().catch(e => { console.error(`video-ortuk: ${String(e?.message || e).slice(0, 300)}`); process.exitCode = 1; });
