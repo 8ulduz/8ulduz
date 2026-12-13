@@ -3265,7 +3265,7 @@ async function main() {
         if (j.tur !== "hava" && env_paylas() && !state.hd?.[j.id]) (state.hd ||= {})[j.id] = { t: secildi, title: S.clean(j.title).slice(0, 160), ...hadiseIzi(j) };
         if (x.tecili || j.tecili) output("tecili", "1");
         const teklif = VTK.teklif(j);
-        (state.sn ||= {})[secildi] = { tur: j.tur || "xeber", ...(teklif ? {teklif}:{}), az: azPay(j), ...(j.qaynar ? { q: 1 } : {}), ...(j.turkiye ? { tr: 1 } : {}) };
+        (state.sn ||= {})[secildi] = { tur: j.tur || "xeber", az: azPay(j), ...(teklif ? {teklif}:{}), ...(j.qaynar ? { q: 1 } : {}), ...(j.turkiye ? { tr: 1 } : {}) };
       } catch (e) {
         console.log(`::warning::video: seçim izi yazılmadı (${String(e?.message || e).slice(0, 160)})`);
         if (x.tecili) output("tecili", "1");
