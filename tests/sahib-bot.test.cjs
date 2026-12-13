@@ -30,7 +30,7 @@ test("Təsdiq yalnız sahibin bu botun öz videosuna cavabı ilə və bir dəfə
     sent.push([u,JSON.parse(o.body)]);
     return res({},204);
   }});
-  const q = {date:NOW/1000,caption:"Baxış\n8U#1234567890."+"a".repeat(64),from:{id:1234,is_bot:true},chat:{id:111}};
+  const q = {video:{file_id:"test",duration:45},date:NOW/1000,caption:"Baxış\n8U#1234567890."+"a".repeat(64),from:{id:1234,is_bot:true},chat:{id:111}};
   const send = (p,who=111,text="Təsdiq")=>SB.isle(msg(who,text,{from:{id:who},reply_to_message:p}),ctx);
   await send(undefined);
   await send({...q,from:{id:111}});
@@ -38,6 +38,14 @@ test("Təsdiq yalnız sahibin bu botun öz videosuna cavabı ilə və bir dəfə
   await send({...q,date:q.date-72*3600});
   await send(q,222);
   assert.equal(sent.length,0);
+  const old={...q,video:undefined,caption:undefined,text:q.caption};
+  assert.match((await send(old))[0].text,/Hələ təsdiq verilməyib/);
+  assert.equal(sent.length,1);
+  assert.ok(sent.pop()[0].endsWith("/video-baxis.yml/dispatches"));
+  await send({...q,caption:q.caption+"."+(NOW-1000)});
+  assert.equal(sent.length,0);
+  await send(q,111,"/bax");
+  assert.ok(sent.pop()[0].endsWith("/video-baxis.yml/dispatches"));
   assert.match((await send(q))[0].text,/Təsdiq alındı/);
   await send(q,111,"/tesdiq");
   assert.equal(sent.length,1);

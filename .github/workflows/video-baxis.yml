@@ -1,0 +1,68 @@
+name: Şəxsi video önizləməsini yenidən göstər
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Təsdiq üçün əvvəl hazırlanmış video işi'
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: video-baxis-${{ inputs.run_id }}
+  cancel-in-progress: false
+jobs:
+  bax:
+    if: github.ref == 'refs/heads/main' && github.repository == '8ulduz/8ulduz' && (github.actor == '8ulduz' || github.actor == 'github-actions[bot]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts/video-baxis.cjs
+            .github/scripts/video-tekrar.cjs
+            .github/scripts/az-movzu.cjs
+            .github/scripts/video-blok.cjs
+            assets/content-policy.js
+          sparse-checkout-cone-mode: false
+      - name: Yalnız yoxlamadan keçmiş şəxsi paket
+        id: paket
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.run_id }}
+        run: |
+          node <<'NODE'
+          const {execFileSync}=require("node:child_process"),fs=require("node:fs");
+          const id=process.env.RUN;
+          if(!/^\d{5,25}$/.test(id))throw Error("İş nömrəsi");
+          const get=s=>JSON.parse(execFileSync("gh",["api","repos/8ulduz/8ulduz/actions/runs/"+id+s]));
+          const r=get("");
+          if(r.head_branch!=="main" || r.path!==".github/workflows/sosial-video.yml" || r.event==="pull_request" ||
+             r.head_repository?.id!==r.repository?.id || r.status!=="completed")throw Error("Uyğun iş deyil");
+          const ok=get("/jobs").jobs.flatMap(j=>j.steps||[]).find(s=>s.name==="Hazır videonu yalnız sahibə təsdiq üçün göstər" && s.conclusion==="success");
+          const son=Date.parse(ok?.completed_at)+70*3600000;
+          if(!ok || !(son>Date.now()))throw Error("Şəxsi baxış müddəti yoxdur");
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,"son="+son+"\n");
+          NODE
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: video-xeber
+          path: video-out
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Video alətləri
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+      - name: Yalnız sahibin şəxsi çatına oynadıla bilən video
+        env:
+          SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          BAXIS_RUN: ${{ inputs.run_id }}
+          BAXIS_SON: ${{ steps.paket.outputs.son }}
+        run: node .github/scripts/video-baxis.cjs

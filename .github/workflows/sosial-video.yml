@@ -87,6 +87,7 @@ on:
       - tests/fixtures/ortuk-aktyor/**
       - tests/fixtures/ortuk-proyektor/**
       - .github/scripts/sosial-video.cjs
+      - .github/scripts/video-baxis.cjs
       - .github/scripts/video-tecili.cjs
       - .github/scripts/video-tecili-lent.cjs
       - .github/scripts/video-kilid.cjs
@@ -188,6 +189,7 @@ jobs:
             .github/scripts/social.cjs
             .github/scripts/topics.cjs
             .github/scripts/sosial-video.cjs
+            .github/scripts/video-baxis.cjs
             .github/scripts/video-tecili.cjs
             .github/scripts/video-tecili-lent.cjs
             .github/scripts/video-kilid.cjs
@@ -1136,8 +1138,7 @@ jobs:
         env:
           SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          PAKET: ${{ steps.paket.outputs.artifact-id }}
-        run: node .github/scripts/sosial-video.cjs baxis video-out "$PAKET"
+        run: node .github/scripts/sosial-video.cjs baxis video-out
       - name: Sahibin video nəticəsi
         if: always() && github.ref == 'refs/heads/main' && steps.sec.outputs.hazir == '1' && (github.event_name != 'workflow_dispatch' || inputs.paylas)
         env:
