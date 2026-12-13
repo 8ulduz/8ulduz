@@ -37,7 +37,8 @@ const montaj = (clip, uz, sil) => {
 test("çərçivə: Bahar Muradova and PUA (no faces found) come out full width without a blurred copy — no 9:16 crop, the smart crop is not even computed", () => {
   for (const [ad, c, sil] of [["Bahar", BAHAR, BAHAR_SIL], ["PUA", PUA, PUA_SIL]]) {
     const { fc: f, fokus } = montaj(c, { file: c.file, uzler: [] }, sil);
-    assert.match(f, TAM_EN, `${ad}: tam en`);
+    if (ad === "PUA") assert.ok(f.includes("scale=1080:606:flags=bicubic,pad=1080:1920:0:" + (Math.floor(BLOK_UST/2)*2 - 606) + ":"),ad);
+    else assert.match(f,TAM_EN);
     assert.doesNotMatch(f, KESIM, `${ad}: 9:16 kəsimi yoxdur`);
     assert.equal(fokus, 0, `${ad}: hərəkətə görə pəncərə hesablanmır`);
   }
@@ -142,7 +143,7 @@ for (const h of HALLAR) {
           assert.equal(kw,1080);
           assert.ok(Math.abs(kw / kh - w / hh) < 0.01);
           if (hh > w) assert.ok(Math.abs(2 * ky + kh - 1920) <= 2);
-          else assert.equal(ky + kh, KADR_ALT);
+          else assert.equal(ky + kh, h.ortuk.sil.some(b=>b.tip!=="loqo") ? Math.floor(BLOK_UST/2)*2 : KADR_ALT);
           for (const u of h.ortuk.uzler) assert.ok(u.y0 * kh + ky >= 0 && u.y1 * kh + ky <= 1920);
         } else {
           assert.ok(kes, `${w}×${hh} kadr ${k.i}: kəsim gözlənirdi — ${k.filtr.slice(0, 80)}`);

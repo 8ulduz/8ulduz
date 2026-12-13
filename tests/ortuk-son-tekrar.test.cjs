@@ -10,7 +10,7 @@ const VO = require("../.github/scripts/video-ortuk.cjs");
 const saat = () => mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-07T13:54:00Z") });
 const ENV = { GEMINI_API_KEY: "g" };
 const TEMIZ = { kadrlar: [{ kadr: 1, yazilar: [] }, { kadr: 2, yazilar: [] }] };
-const YAD = { kadrlar: [{ kadr: 1, yazilar: [{ metn: "BAKU.WS xəbər agentliyi", box: [40, 40, 90, 400] }] }, { kadr: 2, yazilar: [] }] };
+const YAD = { kadrlar: [{ kadr: 1, yazilar: [{ metn: "BAKU.WS xəbər agentliyi", tip:"loqo", box: [40, 40, 90, 400] }] }, { kadr: 2, yazilar: [] }] };
 const run = async cavablar => {
   const sorgu = [], yat = [], logs = [];
   const kadrSor = async p => { sorgu.push(p); const c = cavablar[Math.min(sorgu.length - 1, cavablar.length - 1)]; return typeof c === "string" ? { yox: c } : { j: c }; };

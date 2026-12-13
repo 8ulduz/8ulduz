@@ -78,7 +78,7 @@ test("tam: overlay finding, the pre-montage check and the render are wired to th
   // tap: statik və Gemini tapması tam pəncərəni alır.
   const got = {};
   await VO.tap("k.mp4", { env: {}, tam: true, deps: { statik: (f, o) => { got.statik = o; return { qutular: [] }; }, gemini: async (f, o) => { got.gemini = o.tam; return { qutular: [], uzler: [] }; } } });
-  assert.deepEqual(got.statik, { tam: true });
+  assert.equal(got.statik, undefined, "statik sahə loqo sübutu deyil");
   assert.equal(got.gemini, true);
   // Montajdan əvvəlki yoxlama: bütöv klipdə ilk kadr + hər 2 s (bir sorğuda); adi klip — ilk kadr + 3 kadr ilk 90 s-dən.
   const vaxt = async (tam) => { let v = null; await VO.onYoxla("k.mp4", {}, 88, { env: { GEMINI_API_KEY: "g" }, tam, deps: { kadrlar: (f, t) => { v = t; return []; } } }); return v; };

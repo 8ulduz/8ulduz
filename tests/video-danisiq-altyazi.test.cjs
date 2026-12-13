@@ -6,6 +6,28 @@ const VX = require("../.github/scripts/video-xeber.cjs");
 const { spawnSync, execFileSync } = require("node:child_process");
 const { EventEmitter } = require("node:events");
 const nitq = { tip: "danisiq", x0: .14, y0: .8, x1: .86, y1: .95, yazi: "ÖLÜMSÜZ MÜ?", kadrlar: [1] };
+test("Ev sxemindəki 87 mətn qutusu videonu bağlamır, yalnız loqo təmizlənir", async () => {
+  const sil = Array.from({length:87},(_,i)=>({
+    tip:["zolaq","yazi","diger","kanal_adi","altyazi","su_nisani","statik"][i%7],
+    x0:.18,x1:.94,y0:.12+(i%8)*.08,y1:.19+(i%8)*.08,
+    yazi:["Evi kuzeye yasla","SALON","+50 cm","GÖLGEDE"][i%4]
+  }));
+  const c = {w:1080,h:1920,d:60.4,tamEn:true};
+  const plan = VX.ortukKlip(c,{sil},null);
+  assert.doesNotMatch(VX.clipFilter(plan,0),/delogo|boxblur|drawbox|crop=/);
+  assert.deepEqual(VX.goruntuSahe(plan,1920),{x:0,y:0,w:1080,h:1920});
+  const t = await VO.tap("test",{deps:{gemini:async()=>({qutular:[...sil,loqo],uzler:[]})}});
+  assert.deepEqual(t.sil.map(x=>x.tip),["loqo"]);
+  assert.equal(t.danisiq.length,87);
+  assert.equal(VX.ortukKlip(c,t,null).yamaq.length,1);
+  const yoxla = yazilar => VO.onYoxla("test",c,60.4,{env:{GEMINI_API_KEY:"test"},deps:{
+    kadrlar:()=>[Buffer.from("test")],kadrSor:async()=>({j:{kadrlar:[{kadr:1,yazilar}]}})
+  }});
+  const soz = sil.map(b=>({metn:b.yazi,tip:b.tip,box:[200,200,300,800]}));
+  assert.equal((await yoxla(soz)).ok,true);
+  const qarisiq=await yoxla([...soz,{metn:"Başqa TV",tip:"loqo",box:[20,20,80,120]}]);
+  assert.deepEqual(qarisiq.yad.map(b=>b.tip),["loqo"]);
+});
 const loqo = { tip: "loqo", x0: .01, y0: .01, x1: .12, y1: .07, yazi: "TV" };
 test("səsdəki dəqiq cümlə danışıqdır, eyni mətnli loqo və başqa yazı qapıda qalır",()=>{
   const ses="Şimdi bakın. Bu evde 7 hata var! Nasıl düzelir?", metn="Bu evde 7 hata var";

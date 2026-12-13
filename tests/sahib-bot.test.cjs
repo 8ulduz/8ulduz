@@ -595,6 +595,10 @@ test("növbədə botun videosu əvvəl görünür, emal və texniki fasilə ayr�
   const [out]=await SB.isle(msg(SAHIB,"/novbe"),ctx);
   assert.match(out.text,/1\. @NBA.*emaldadır/);
   assert.match(out.text,/2\. @F1.*təkrar yoxlamaya 60 dəq/);
+  fs.writeFileSync(sv,JSON.stringify({sq:{[F1.id]:{bizim:1,n:1,t:NOW/1000,sebeb:"görüntünün çox hissəsi bulanıqlaşdırılır"}}}));
+  const [cavab] = await SB.isle(msg(SAHIB,"https://x.com/F1/status/"+F1.id),ctx);
+  assert.match(cavab.text,/örtük problemi.*60 dəq/);
+  assert.doesNotMatch(cavab.text,/Paylaşılanda/);
 });
 
 test("sahib-bot: direct missing link checks Videolent archive and queue separates active items from history", async () => {

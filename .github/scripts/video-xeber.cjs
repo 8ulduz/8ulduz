@@ -1284,7 +1284,7 @@ function clipFilter(c, i) {
 function tamNitqPlan(c, ortuk, p) {
   if (!c || !(c.w > 0 && c.h > c.w)) return null;
   const VO = require("./video-ortuk.cjs");
-  const boxes = [...(ortuk?.danisiq || []), ...(ortuk?.sil || []).filter(VO.danisiqdir)];
+  const boxes = VO.yalnizLoqo(ortuk)?.danisiq || [];
   if (!boxes.length) return null;
   const m = tamEnXerite({ ...c, danisiq: true, blokUst: H });
   // Bütün klip üçün bir sabit yer. Əvvəl adi mövqe, sonra nitq zolaqlarının üstü.
@@ -1305,6 +1305,7 @@ function tamNitqPlan(c, ortuk, p) {
   return { y: null };
 }
 function ortukKlip(c, ortuk, p) {
+  ortuk = require("./video-ortuk.cjs").yalnizLoqo(ortuk);
   const VO = require("./video-ortuk.cjs"), blokUst = p ? blok(p).fadeTop : H;
   const danisiq = [...(ortuk.danisiq || []), ...(ortuk.sil || []).filter(VO.danisiqdir)];
   if (danisiq.length) {
@@ -1340,7 +1341,7 @@ function ortukKlip(c, ortuk, p) {
     ortuk = { ...ortuk, sil: ortuk.sil.filter(q => q.y0 * m.sy - m.oy < m.kh - 2 && q.y1 * m.sy - m.oy > 2) };
     if (!ortuk.sil.length) return { ...d, ...(tamOy != null ? { tamOy } : {}) };
   }
-  const mm = k || m, panel = c.danisiq ? H : blokUst, yamaq = VO.yamaqlar(ortuk.sil, mm, W, H, panel);
+  const mm = k || m, panel = Infinity, yamaq = VO.yamaqlar(ortuk.sil, mm, W, H, panel);
   return { ...d, ...(tamOy != null ? { tamOy } : {}), ...(k ? { kesim: k } : {}), ortuk: VO.filtr(ortuk.sil, mm, W, H, panel, COLOR.bg), ...(yamaq.length ? { yamaq } : {}) };
 }
 // Liqatura yoxdur (koordinator, 2026-11-30; iş 46482747508, «Bəlalı sevgi filmi»): Roboto-nun «fi» liqaturası i-nin nöqtəsini udur və
@@ -1431,8 +1432,8 @@ function goruntuYoxla(file, s, { x, y, w, h }) {
 
 function ffmpegArgs({ saheYaz, tl, assFile, logo, voiceFile, out, clips = [], focus = null, p = null, origAudio = "", ortuk = null, uz = null, klipSes = "", dublaj = null, tecili = false }) {
   const D = tl.duration.toFixed(2);
-  // Yad örtük (video-ortuk.cjs, sahib 2026-11-29): mənbə klipində kəsmə yeri örtükdən yayınır, qalan loqo/su nişanı delogo ilə silinir,
-  // bizim blokun altına düşən zolaq qeyri-şəffaf fonla örtülür.
+  // Köhnə paketdə qalan yazı qutularını da loqo kimi işlətmə.
+  ortuk = require("./video-ortuk.cjs").yalnizLoqo(ortuk);
   const temiz = ortuk?.sil?.length;
   // uz: { file, uzler } — mənbə klipinin üz qutuları. Çərçivə (cerceve): üz pəncərəyə tam sığırsa 9:16 kəsim, yoxsa tam en (standart).
   // İç zolaq kəsilibsə (c.ic, icZolaqOf) qutular mənbə kadrının kəsridir — kəsilmiş kadrın kəsrinə çevrilir, zolaqdakı qutu düşür.
@@ -1711,6 +1712,7 @@ function probe(file) {
 
 // Bir xəbər → mp4 (+ .json, .jpg). opt: { voice: false, log, policy, cats }.
 async function render(a, out, opt = {}) {
+  if (a.ortuk) a = { ...a, ortuk: require("./video-ortuk.cjs").yalnizLoqo(a.ortuk) };
   const log = opt.log || console.log;
   // Sərt qapı (koordinator, 2026-12-01; video-qayda.cjs usaqZorakiliq): uşaqlara zorakılıq haqqında xəbərdən video hazırlanmır — hansı
   // yoldan gəlsə də (seçim onu artıq ötürür; bu, montajın sığortasıdır).
