@@ -1007,17 +1007,18 @@ async function sahibSec({ now, state, env, fetch: f, policy, dir, log, post, haz
   // Təkrar cəhd (n ≥ 1: əvvəlki cəhd rədd olunub) Gemini cavab keşindən oxumur: eyni sorğunun eyni (rədd olunmuş) cavabı keşdən gəlib hər
   // cəhdi eyni səbəblə bağlayırdı (birazmedellin 2128377421598425255: 103 simvollu başlıq keşdən 3 dəfə gəldi). GEMINI_KES=0 — keş nə oxunur, nə yazılır.
   // Botla yenidən göndəriləndə əvvəlki rədd sayı artıq sıfırlanmış ola bilər.
-  const tekrar = it.tekrarBot || Number(state.sq?.[it.id]?.n) >= 1;
+  const tekrar = it.tekrarBot || state.sq?.[it.id]?.gec || Number(state.sq?.[it.id]?.n) >= 1;
   const envC = tekrar && env.GEMINI_KES !== "0" ? { ...env, GEMINI_KES: "0" } : env;
   if (envC !== env) log(`video: sahibin növbəsi — ${it.id}: təkrar cəhd — Gemini cavab keşi keçilir`);
   // Sahibin istisnası (topics.cjs sahibIzin; sahib, 2026-12-11): botla sahibin özünün göndərdiyi X videosu seçim vaxtı Azərbaycan və
   // rəhbərliyi mövzusunda xarici mənbə qaydasından keçir (bağlı sayt və müxalifət yoxlamaları qalır); xeber.json-a sahibBot yazılır.
+  const envSec = it.bot ? { ...envC, SAHIB_KADR_TEKRAR: "1" } : envC;
   const izin = it.bot && it.tur !== "kanal" && /^\d{5,25}$/.test(String(it.id)), izinEvvel = process.env.SAHIB_IZIN_ID;
   if (izin) process.env.SAHIB_IZIN_ID = String(it.id);
   let x;
   try {
-    x = it.tur === "kanal" ? await kanalSec({ now, state, env: envC, fetch: f, policy: kanalPolicy, articles, tur: "", dir, log: lg, post, hazirla: kanalHazirla, yalniz: it.link, sahib: it })
-      : await xSec({ now, state, env: envC, fetch: f, policy, dir, log: lg, post, hazirla, sahib: it });
+    x = it.tur === "kanal" ? await kanalSec({ now, state, env: envSec, fetch: f, policy: kanalPolicy, articles, tur: "", dir, log: lg, post, hazirla: kanalHazirla, yalniz: it.link, sahib: it })
+      : await xSec({ now, state, env: envSec, fetch: f, policy, dir, log: lg, post, hazirla, sahib: it });
   } finally { if (izin) { if (izinEvvel === undefined) delete process.env.SAHIB_IZIN_ID; else process.env.SAHIB_IZIN_ID = izinEvvel; } }
   if (x) return x;
   const sebeb = setir.filter(s => SAHIB_SEBEB.test(s)).pop() || setir.filter(s => SAHIB_SEBEB_UMUMI.test(s)).pop() || "səbəb jurnalda yoxdur";

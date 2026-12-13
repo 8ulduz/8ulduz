@@ -230,11 +230,19 @@ async function kadrSor(prompt, jpg, { env = process.env, fetch: f = globalThis.f
   const VO = ortuk ? require("./video-ortuk.cjs") : null, birge = Boolean(VO && VO.birgeAcik(env));
   const parts = [{ text: birge ? VO.birgePrompt(prompt) : prompt }];
   jpg.forEach((b, i) => parts.push({ text: `Kadr ${i + 1}:` }, { inline_data: { mime_type: "image/jpeg", data: Buffer.from(b).toString("base64") } }));
-  const raw = await require("./video-ssenari.cjs").gemini(parts, env.GEMINI_API_KEY, f, log, env, kes ? { kes: true, kesId } : {});
+  let raw = await require("./video-ssenari.cjs").gemini(parts, env.GEMINI_API_KEY, f, log, env, kes ? { kes: true, kesId } : {});
   if (raw == null) return { yox: "Gemini cavab vermir" };
-  let j = null;
-  try { j = JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch {}
-  if (j && typeof j === "object" && birge) VO.birgeYaz(ortuk, j);
+  const oxu = s => {
+    try { return JSON.parse(String(s).trim().replace(/^```(?:json)?\s*|\s*```$/gi, "")); } catch { return null; }
+  };
+  let j = oxu(raw);
+  if (kes && env.SAHIB_KADR_TEKRAR === "1" && (!j || typeof j !== "object" || Array.isArray(j))) {
+    log("video: botun kadr cavabı oxunmadı, keşsiz yenidən yoxlanır");
+    // Eyni kadrlar, yalnız əsas yoxlama. Örtükləri video-ortuk ayrıca yoxlayır.
+    raw = await require("./video-ssenari.cjs").gemini([{ text: prompt }, ...parts.slice(1)], env.GEMINI_API_KEY, f, log, env);
+    j = oxu(raw);
+    if (Array.isArray(j)) j = null;
+  } else if (j && typeof j === "object" && birge) VO.birgeYaz(ortuk, j);
   return j && typeof j === "object" ? { j } : { yox: "cavab JSON deyil", raw: String(raw).slice(0, 20000) };   // raw: pozulmuş cavabdan oxumaq üçün (video-ortuk.cjs)
 }
 // Mənbənin öz videosu (xəbər videosunun menbeVideo-su, dünya videosu): media qaydasının kadr sahələri (video-qayda.cjs KADR_SETIRLER).
