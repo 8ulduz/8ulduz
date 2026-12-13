@@ -283,7 +283,7 @@ test("ortuk: the OCR gate — an empty or broken answer is asked once more and t
   // Montajdan əvvəl: bizim yazı hələ yoxdur — səhnədən başqa oxunan hər yazı yaddır, boş kadr keçir.
   const plan = { file: "k.mp4", w: 720, h: 1280, cx: 0.5, d: 1, ortuk: "", yamaq: [] }, sor = j => ({ kadrlar: () => [Buffer.from("a")], kadrSor: async () => ({ j }) });
   assert.ok((await VO.onYoxla("k.mp4", plan, 17.8, { env, deps: sor({ kadrlar: [kadr(1, [{ metn: "Tanınmış azərbaycanlı aktyor", box: [700, 100, 760, 900] }])] }) })).ok);
-  assert.deepEqual(await VO.onYoxla("k.mp4", plan, 17.8, { env, deps: sor({ kadrlar: [kadr(1, [{ metn: "STOP", box: [300, 300, 340, 400], sehne: true }])] }) }), { ok: true, say: { bizim: 0, sehne: 1 } });
+  assert.deepEqual(await VO.onYoxla("k.mp4", plan, 17.8, { env, deps: sor({ kadrlar: [kadr(1, [{ metn: "STOP", box: [300, 300, 340, 400], sehne: true }])] }) }), { ok: true, say: { bizim: 0, sehne: 1 }, danisiq:[{metn:"STOP",box:[300,300,340,400],kadr:1,t:0.3}] });
 });
 
 test("ortuk: early refusal in the pick — a clip shorter than the shortest video, or one whose cleaned frames still show an overlay, goes to the next candidate before the montage; an unchecked pre-check goes on (the final gate stays)", async () => {
@@ -411,10 +411,10 @@ test("ortuk: an overlay sitting on a face is not «cleaned» — the clip is ref
   const { spawnSync } = require("child_process");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ortuk-uz-"));
   fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ title: "x", duration: 9, menbeVideo: true }));
-  fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "e", ortuk: { sil: ENSO_SIL, uzler: ENSO_UZ, yol: "gemini+statik", say: 4 } }));
+  fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "e", ortuk: { sil: [{...ENSO_SIL[0],tip:"loqo"},...ENSO_SIL], uzler: ENSO_UZ, yol: "gemini+statik", say: 4 } }));
   const g = spawnSync(process.execPath, [path.resolve(".github/scripts/video-ortuk.cjs"), "yoxla", path.join(dir, "video.mp4"), path.join(dir, "video.json")], { env: { ...process.env, GEMINI_API_KEY: "", GITHUB_OUTPUT: "" }, encoding: "utf8" });
   assert.equal(g.status, 1, g.stdout + g.stderr);
-  assert.match(g.stdout, /təmizləmə yaması üzün üstündədir \(kanal_adi «BEANYMAN SPORTS»\); video heç bir şəbəkəyə getmir/);
+  assert.match(g.stdout, /təmizləmə yaması üzün üstündədir \(loqo «BEANYMAN SPORTS»\); video heç bir şəbəkəyə getmir/);
 });
 
 // TMZ (koordinator, 2026-12-01; iş 46712808036): sağ yuxarıdakı «MrBeast's "Drive Around Earth in Lamborghini, Keep It"» yazısı klip boyu

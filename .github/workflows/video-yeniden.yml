@@ -133,6 +133,7 @@ jobs:
             .github/scripts/social.cjs
             .github/scripts/video-ssenari.cjs
             .github/scripts/video-arxiv.cjs
+            .github/scripts/video-axin.cjs
             .github/scripts/video-ortuk.cjs
             .github/scripts/video-serhed.cjs
             .github/scripts/video-xeber.cjs
@@ -234,6 +235,7 @@ jobs:
             .github/scripts/social.cjs
             .github/scripts/video-ssenari.cjs
             .github/scripts/video-arxiv.cjs
+            .github/scripts/video-axin.cjs
             .github/scripts/video-ortuk.cjs
             .github/scripts/video-serhed.cjs
             .github/scripts/video-xeber.cjs
@@ -442,6 +444,7 @@ jobs:
             .github/scripts/video-turkiye.cjs
             .github/scripts/video-ssenari.cjs
             .github/scripts/video-arxiv.cjs
+            .github/scripts/video-axin.cjs
             .github/scripts/video-ortuk.cjs
             .github/scripts/video-serhed.cjs
             .github/scripts/video-xeber.cjs
@@ -472,6 +475,7 @@ jobs:
             .github/scripts/video-hesab.cjs
             .github/scripts/video-yazi.cjs
             .github/scripts/gemini-say.cjs
+            .github/scripts/video-paket-oxu.cjs
             .github/scripts/video-durum.cjs
             .github/scripts/video-sonra.cjs
             .github/scripts/video-qoruyucu.cjs

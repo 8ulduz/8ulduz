@@ -1141,11 +1141,11 @@ const xYalniz = s => (String(s || "").match(/status\/(\d{5,25})/) || String(s ||
 // payına görə gözləyən Bakı günü, movzu }. Uğursuz cəhd SAHIB_ARA_DEQ sonra təkrarlanır, SAHIB_CEHD-dən sonra «rədd» qalır (jurnalda
 // ::warning:: səbəbi ilə — səssiz atılmır). Klip montajın bütöv göstərə bildiyindən (maxS) uzundursa gözləyir: epizod sonadək göstərilməlidir.
 const SAHIB = path.join(__dirname, "..", "video-sahib.json");
-const SAHIB_CEHD = 3, SAHIB_ARA_DEQ = 60;
+const Axin = require("./video-axin.cjs");
+const {SAHIB_CEHD,SAHIB_ARA_DEQ,SAHIB_GEDIR_DEQ,SAHIB_BIZIM_ARA_DEQ} = Axin;
 // «Getdi» yalnız uğurlu paylaşımdan sonra (koordinator, 2026-12-03 — 02.12-də 5 element seçimdə s: 1 aldı, «Videonu yoxla» müddətə görə
 // düşdü, element növbədən itdi): seçim p (paylaşılır) yazır, paylas FB/IG-dən biri gedəndə s: 1. SAHIB_GEDIR_DEQ ərzində p olan element
 // gözləyir (iş montajda/paylaşımda, növbəti seçən onu ikinci dəfə götürməsin); vaxt keçib s yoxdursa iş paylaşmadan bitib — uğursuz cəhd.
-const SAHIB_GEDIR_DEQ = 100;
 // Elementin növbədəki qeydi. Siyahıdakı «tekrar» (ISO vaxt) ondan köhnə qeydi sıfırlayır — itən və ya rədd olunan element koordinatorun
 // qərarı ilə növbəyə qayıdır ({ tk }: sıfırlanma anı; sonrakı yazılar onu saxlayır).
 // Sahibin növbə elementinin nömrəsi: xeber.json «sahibId», ya da (sahib: "<id>" sətri) «sahib», ya da X status keçidindəki nömrə —
@@ -1199,7 +1199,7 @@ function sahibOxu(file = SAHIB, { env = process.env } = {}) {
 }
 // Növbəti element → { item, qalan, sebeb } (item yoxdursa sebeb: niyə). maxS — montajın bütöv göstərdiyi ən uzun klip (s).
 // trSira: Türkiyənin sırası deyil (sosial-video.cjs turkiyeSira — səbəb) — Türkiyə elementi (tr: true) bu dəfə seçilmir.
-function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59, trSira = "" } = {}) {
+function sahibNovbe(state, now, { items = sahibOxu(), maxS = Axin.SAHIB_MAX_S, trSira = "" } = {}) {
   const sq = state?.sq || {}, sec = now / 1000, gun = bakuGun(now), giris = it => sahibGiris(state, it.id, items);
   // Növbədə qeydi olan element yalnız s ilə «getdi»dir (seçim xv-ni də yazır — o, paylaşım deyil); qeydi yoxdursa — əvvəlki kimi xv.
   const getdi = it => { const e = giris(it); return e.tk || Object.keys(e).length ? Boolean(e.s) : Boolean(state?.xv?.[xId(it.id)]); };
@@ -1208,7 +1208,7 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59, trSira = "" } =
   // element bağlıdır — sayğac, keş atlama və ya «tekrar» onu açmır. Fayl siyahısı (video-tehlukesizlik.json items) da burada yoxlanır.
   for (const [id, e0] of Object.entries(state?.sq || {})) if (e0 && e0.qati && !e0.bizim && VE.tehlukesizSebeb(String(e0.sebeb || "").replace(/«[^»]*»/g, "«»").replace(/ — @[\w.]+:.*$/s, ""))) VE.qeyd(state, id, e0.sebeb, now);
   const eman = it => Boolean(VE.stateId(state, it.id, process.env)) || Boolean(VE.blokSebebi(it, { state: null }));
-  const redd = it => { const e = giris(it); return (Number(e.n) >= SAHIB_CEHD && !e.bizim) || Number(it.dur) > maxS || eman(it); };
+  const redd = it => { const e = giris(it); return Axin.bagli(e) || Number(it.dur) > maxS || eman(it); };
   const { oncelik } = require("./sahib-bot.cjs");
   const acik = items.filter(it => !getdi(it) && !redd(it))
     .sort((a,b) => oncelik(b, now) - oncelik(a, now) || Number(Boolean(b.bot)) - Number(Boolean(a.bot)));
@@ -1228,14 +1228,14 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59, trSira = "" } =
       sebebler.push(String(it.id) + ": Türkiyə payı bu gün dolub"); continue;
     }
     if (trSira && it.tr === true) { sebebler.push(`${it.id}: Türkiyə sırası — ${trSira}`); continue; }
-    if ((e.n || e.gec) && sec - Number(e.t) < (e.bizim && Number(e.n) >= SAHIB_CEHD ? SAHIB_BIZIM_ARA_DEQ : SAHIB_ARA_DEQ) * 60) { sebebler.push(`${it.id}: ${e.gec && !e.n ? "müvəqqəti xəta" : `${e.n}-ci cəhd`} ${Math.round((sec - e.t) / 60)} dəq əvvəl alınmadı`); continue; }
+    if (now < Axin.tekrarVaxt(e)) { sebebler.push(`${it.id}: ${e.gec && !e.n ? "müvəqqəti xəta" : `${e.n}-ci cəhd`} ${Math.round((sec - e.t) / 60)} dəq əvvəl alınmadı`); continue; }
     if (!it.bot && sonMovzu && String(it.movzu || "") === sonMovzu) { sebebler.push(`${it.id}: mövzu «${sonMovzu}» — dalbadal getmir`); continue; }
     return { item: it, qalan: acik.length, sebeb: "" };
   }
   return { item: null, qalan: acik.length, sebeb: `${acik.length} video gözləyir — ${sebebler.slice(0, 4).join("; ")}` };
 }
 // Növbədən rədd olunan uzun elementlər (3 dəqiqə qaydası) — sahibSec bir dəfə jurnala yazır.
-function sahibUzunlar(state, { items = sahibOxu(), maxS = 176 } = {}) {
+function sahibUzunlar(state, { items = sahibOxu(), maxS = Axin.SAHIB_MAX_S } = {}) {
   return items.filter(it => Number(it.dur) > maxS && !Number(sahibGiris(state, it.id, items).s)).map(it => `${it.id}: klip ${it.dur} s — 3 dəqiqədən uzundur, yarımçıq kəsilmir (rədd)`);
 }
 // Uğursuz cəhd: tr — Türkiyə payına görə (cəhd sayılmır, sabah); gec — müvəqqəti (Gemini cavab vermir / kvota, fayl alınmadı: cəhd
@@ -1258,17 +1258,17 @@ const sahibQati = sebeb => { const s = sebebOzu(sebeb); return !VE.metnXetasi(s)
 // SAHIB_CEHD-dən sonra element BAĞLANMIR: SAHIB_BIZIM_ARA_DEQ-dən bir yenidən sınanır; sahibə bir dəfə (SAHIB_CEHD-ci cəhddə) düz yazılır
 // (sahib-bot.cjs sebebNovu: «bu bizim texniki xətamızdır, video yenidən hazırlanacaq»). Qapı hökmü (qati) və digər rədd əvvəlki kimidir.
 const SAHIB_BIZIM = /tərcümə|başlıq 2 sətrə sığmır|başlıq \d+ simvoldur|başlıq yarımçıqdır|qısa başlıq|paylaşmadan bitdi|yoxlanmadı|cavab verm(?:ir|ədi)/;
-const SAHIB_BIZIM_ARA_DEQ = 360;
 const sahibBizim = sebeb => !sahibQati(sebeb) && (VE.metnXetasi(sebeb) || SAHIB_BIZIM.test(sebebOzu(sebeb)));
 function sahibRedd(state, id, sebeb, now, { tr = false, gec = SAHIB_GEC.test(sebebOzu(sebeb)), qati = sahibQati(sebeb), bizim = !qati && sahibBizim(sebeb) } = {}) {
   const sq = (state.sq ||= {}), e = sahibGiris(state, id), t = Math.floor(now / 1000);
   if (tr) { sq[id] = { ...e, tr: bakuGun(now), trSebeb: String(sebeb || "Türkiyə payı").slice(0, 240), t }; return false; }
-  if (gec) { sq[id] = { ...e, gec: String(sebeb || "").slice(0, 240), t }; return false; }
-  const { bizim: _b, ...e0 } = e;
+  if (gec) { sq[id] = Axin.xeta({ ...e, gec: String(sebeb || "").slice(0, 240), t },"sec",sebeb); return false; }
+  const { bizim: _b, gec:_g, ...e0 } = e;
   // Təhlükəsizlik rəddi (çılpaqlıq/uşaq, qan/meyit, siyasi) QALICIDIR (sahib, 2026-12-09): state.emn[id] «tekrar» yamağı və ya sayğac sıfırlanması ilə
   // silinmir; yalnız sahibin açıq istisnası (video-tehlukesizlik.json «istisna») açır. Keçici və bizim xətalar bura düşmür (yuxarıda qayıdıb).
   if (!bizim && VE.tehlukesizSebeb(sebebOzu(sebeb)) && !/yoxlanmadı|cavab verm(?:ir|ədi)/.test(sebebOzu(sebeb))) VE.qeyd(state, id, sebeb, now);
   sq[id] = { ...e0, n: qati ? SAHIB_CEHD : (Number(e.n) || 0) + 1, t, sebeb: String(sebeb || "").slice(0, 240), ...(qati ? { qati: 1 } : {}), ...(bizim ? { bizim: 1 } : {}) };
+  Axin.xeta(sq[id],"sec",sebeb);
   // Bizim xəta: sahibə yalnız SAHIB_CEHD-ci cəhddə bir dəfə yazılır (son = true), sonrakılar səssiz təkrardır.
   return bizim ? sq[id].n === SAHIB_CEHD : sq[id].n >= SAHIB_CEHD;
 }

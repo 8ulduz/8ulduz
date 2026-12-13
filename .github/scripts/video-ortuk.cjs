@@ -15,13 +15,7 @@ const fs = require("fs"), path = require("path"), { spawnSync } = require("child
 
 // Mənbə yazıları, sxemlər, lentlər və naməlum qutular örtülmür.
 // Yalnız açıq şəkildə loqo kimi tanınan qrafik nişana müdaxilə edilir.
-const loqodur = b => b?.tip === "loqo" && !b.sehne && b.danisiq !== true;
-function yalnizLoqo(o) {
-  if (!o || !o.sil?.length) return o;
-  const metn = o.sil.filter(b => !loqodur(b));
-  if (!metn.length) return o;
-  return { ...o, sil:o.sil.filter(loqodur), danisiq:[...(o.danisiq || []),...metn] };
-}
+const {loqodur,yalnizLoqo} = require("./video-axin.cjs");
 const TIPLER = ["danisiq", "loqo", "su_nisani", "altyazi", "zolaq", "kanal_adi"];
 const H = { fw: 160, say: 12, kenar: 24, davam: 0.9, std: 10, hereket: 5, kenarPay: 0.22, kicik: 0.04, boyuk: 0.12, merkezBoyuk: 0.03, zolaqH: 0.14, zolaqMax: 0.3, zolaqSahe: 0.25, statikMax: 4, sehneKadr: 2, sehneVar: 0.5 };
 
@@ -228,7 +222,7 @@ function danisiqSetri(list) {
 function qutularOf(j) {
   const out = [];
   for (const o of Array.isArray(j?.ortukler) ? j.ortukler : []) {
-    const b = { x0: kesr(o?.x0), y0: kesr(o?.y0), x1: kesr(o?.x1), y1: kesr(o?.y1), tip: danisiqdir(o) ? "danisiq" : TIPLER.includes(o?.tip) ? o.tip : "diger", hereketli: o?.hereketli === true, yazi: String(o?.yazi || "").slice(0, 80) };
+    const b = { x0: kesr(o?.x0), y0: kesr(o?.y0), x1: kesr(o?.x1), y1: kesr(o?.y1), tip: (danisiqdir(o) || o?.danisiq === true || o?.sehne === true) ? "danisiq" : TIPLER.includes(o?.tip) ? o.tip : "diger", hereketli: o?.hereketli === true, yazi: String(o?.yazi || "").slice(0, 80) };
     const kd = Array.isArray(o?.kadrlar) ? [...new Set(o.kadrlar.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 40))].sort((a, b) => a - b) : [];
     if (kd.length) b.kadrlar = kd;
     if ([b.x0, b.y0, b.x1, b.y1].some(Number.isNaN) || b.x1 <= b.x0 || b.y1 <= b.y0) continue;
@@ -583,7 +577,7 @@ function tutusdur(j, bizim, vaxtlar, nitq = [], transkript = "", loqoRejimi = fa
     };
     const yazilar = oxunan[i].map(x => ({ x, s: sozler(x?.metn) })).filter(o => o.s.length || qorunan.has(o.x));
     for (const o of yazilar.filter(o => o.x.sehne === true)) say.sehne++;
-    const ust = yazilar.filter(o => o.x.sehne !== true).map(o => ({ ...o, d: mesafe(o.x.box, o.s) })).sort((a, b) => a.d - b.d);
+    const ust = yazilar.filter(o => loqoRejimi || o.x.sehne !== true).map(o => ({ ...o, d: mesafe(o.x.box, o.s) })).sort((a, b) => a.d - b.d);
     const ozQutu = [], menbeQutu = [];
     for (const { x, s } of ust) {
       const al = [];
@@ -591,6 +585,7 @@ function tutusdur(j, bizim, vaxtlar, nitq = [], transkript = "", loqoRejimi = fa
         const e = ehtiyat.filter(e => !e.alindi && !al.includes(e) && yaxin(w, e.w)).sort((a, b) => Math.abs(a.y - (qutuY(x.box)?.[0] ?? a.y)) - Math.abs(b.y - (qutuY(x.box)?.[0] ?? b.y)))[0];
         if (e) al.push(e);
       }
+      if (x.sehne && loqoRejimi) { menbeQutu.push(x); danisiq.push({box:x.box,metn:x.metn,t,kadr:n}); continue; }
       if (al.length / s.length >= ORTUK_UST) { al.forEach(e => { e.alindi = true; }); say.bizim++; ozQutu.push(x); continue; }
       if ((loqoRejimi && !loqodur(x)) || qorunan.has(x) || (x.danisiq !== false && (!x.tip || ["diger", "altyazi"].includes(x.tip)) && evvel.has(setir(x.metn)))) {
         menbeQutu.push(x);
@@ -1063,7 +1058,7 @@ async function main() {
   // Əsas obyekt (koordinator, 2026-11-30; iş 46350760548): təmizləmə yaması üzün üstündədirsə video getmir — Gemini sorğusu yoxdur,
   // seçimin yazdığı qutular (xeber.json ortuk.sil, ortuk.uzler) ilə həndəsə. Seçim bunu artıq rədd edir; bu, başqa yoldan gələnə sığortadır.
   try {
-    const o = JSON.parse(fs.readFileSync(path.join(path.dirname(path.resolve(a2)), "xeber.json"), "utf8")).ortuk;
+    const o = yalnizLoqo(JSON.parse(fs.readFileSync(path.join(path.dirname(path.resolve(a2)), "xeber.json"), "utf8")).ortuk);
     const b = (o?.sil || []).find(q => !danisiqdir(q) && !q.uzUstu && uzUstunde(q, o?.uzler || []));   // uzUstu: sahibin elementində üzün üstündəki yazı qəsdən bulanıq örtülür
     if (b) {
       console.log(`::error::video: yad örtük yoxlaması — təmizləmə yaması üzün üstündədir (${b.tip}${b.yazi ? ` «${String(b.yazi).slice(0, 30)}»` : ""}); video heç bir şəbəkəyə getmir`);
@@ -1133,7 +1128,7 @@ async function main() {
   // Sahibin linki, quruluşlu örtük saxlanıb və ya qalan yazı örtülüb (xeber.json ortuk.saxla / ortuk.ortuldu; sahib, 2026-12-08: «örtmək rədd
   // etməkdən yaxşıdır»): son qapının «yad yazı qalıb» hökmü videonu dayandırmır — xəbərdarlıq. Alət xətası (yoxlanmadı), üz, qan və
   // sərt qapı bu istisnaya aid deyil.
-  if (/^yad örtük qalıb/.test(r.gecmir || "") && process.env.SAHIB_ORT !== "0") {
+  if (!r.yad?.some(loqodur) && /^yad örtük qalıb/.test(r.gecmir || "") && process.env.SAHIB_ORT !== "0") {
     let xj = {};
     try { xj = JSON.parse(fs.readFileSync(path.join(path.dirname(path.resolve(a2)), "xeber.json"), "utf8")); } catch {}
     if (!xj.ortuk?.danisiq?.length && (xj.ortuk?.saxla?.length || xj.ortuk?.ortuldu?.length)) {
