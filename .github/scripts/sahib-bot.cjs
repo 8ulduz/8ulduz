@@ -60,7 +60,7 @@ function ayir(u, env = process.env) {
   if (!sahibdir(msg, env)) return null;
   if (Array.isArray(msg.photo) && msg.photo.length || sekilDoc(msg)) return "sahib";
   if (typeof msg.text !== "string" || !clean(msg.text)) return null;
-  if (msg.text.trim().startsWith("/")) return ["novbe","tesdiq"].includes(emr(msg.text)) || teciliEmr(msg.text) ? "sahib" : null;
+  if (msg.text.trim().startsWith("/")) return ["novbe","tesdiq","bax"].includes(emr(msg.text)) || teciliEmr(msg.text) ? "sahib" : null;
   return "sahib";
 }
 
@@ -978,14 +978,20 @@ const QEYD = "📝 Qeyd edildi, amma bot bunu özü icra edə bilmir. Video ist�
 async function videoTesdiq(msg, ctx, st) {
   const q = msg.reply_to_message, id = String(msg.chat.id);
   const key = String(ctx.env.TELEGRAM_BOT_TOKEN || "").split(":")[0];
-  const m = /\n8U#(\d{5,25})\.([a-f0-9]{64})$/.exec(q?.caption || q?.text || "");
+  const m = /\n8U#(\d{5,25})\.([a-f0-9]{64})(?:\.(\d{13}))?$/.exec(q?.caption || q?.text || "");
   if (!m || !key || !sahibdir(msg,ctx.env) || String(msg.from?.id) !== id ||
       String(q.chat?.id) !== id || q.from?.is_bot !== true || String(q.from.id) !== key ||
       q.forward_origin || msg.forward_origin || msg.from.is_bot)
     return "Videonun özünə cavab olaraq Təsdiq yazın.";
-  const [, run_id, tesdiq] = m;
-  if (!q.date || ctx.now() - q.date * 1000 > 70 * 3600000) return "Önizləmənin vaxtı bitib. Linki yenidən göndərin.";
+  const [, run_id, tesdiq, son] = m;
+  if (!q.date || (son && ctx.now()>=Number(son)) || ctx.now() - q.date * 1000 > 70 * 3600000) return "Önizləmənin vaxtı bitib. Linki yenidən göndərin.";
   if ((st.icaze || []).includes(run_id)) return "Bu video artıq təsdiqlənib.";
+  if (!q.video?.file_id || !(q.video.duration>0) || !q.caption || emr(msg.text)==="bax") {
+    // Köhnə keçid və ya yenidən baxış heç vaxt dərc icazəsi vermir.
+    const bax=await ghApi(ctx,"POST","/actions/workflows/video-baxis.yml/dispatches",{ref:"main",inputs:{run_id}});
+    return bax.ok ? "Video yenidən göndəriləcək. Hələ təsdiq verilməyib. Baxdıqdan sonra videonun özünə cavab yazın." :
+      "Videonu gətirmək alınmadı. Təsdiq verilməyib. Bu mesaja cavab olaraq /bax yazın.";
+  }
   const w = await ghApi(ctx, "POST", "/actions/workflows/video-yeniden.yml/dispatches", {
     ref:"main", inputs:{ run_id, sebeke:"hamisi", tesdiq, sonra:"true" }
   });
@@ -1004,7 +1010,7 @@ async function isle(u, ctx) {
   if (mid && (st.mid ||= []).includes(mid)) return [];
   if (mid) st.mid = [...st.mid, mid].slice(-300);
   if (!mesajLinkleri(msg).length && ++ctx.say.mesaj > Number(ctx.env.SAHIB_MESAJ_MAX || 40)) return [cavab(id, "⚠️ Bu dövrədə çox mesaj gəldi — bir az sonra yenidən göndərin.")];
-  if (/^(?:\/tesdiq|təsdiq|tesdiq)$/u.test(String(msg.text || "").trim().toLocaleLowerCase("az")))
+  if (emr(msg.text)==="bax" || /^(?:\/tesdiq|təsdiq|tesdiq)$/u.test(String(msg.text || "").trim().toLocaleLowerCase("az")))
     return [cavab(id, await videoTesdiq(msg,ctx,st))];
   const siyahi=emr(msg.text)==="novbe";
   if(ctx.oxu && (siyahi || mesajLinkleri(msg).length || teciliEmr(msg.text || msg.caption) || msg.photo?.length || sekilDoc(msg))) {

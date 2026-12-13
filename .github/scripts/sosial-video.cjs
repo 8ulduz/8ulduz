@@ -3347,29 +3347,7 @@ async function main() {
     return;
   }
   if (cmd === "baxis") {
-    const env = process.env, chat = env.SAHIB_TELEGRAM, run = env.GITHUB_RUN_ID;
-    if (!/^\d{3,20}$/.test(chat || "") || !env.TELEGRAM_BOT_TOKEN) throw Error("Şəxsi təsdiq çatı qurulmayıb");
-    const file = path.join(a1,"video.mp4"), x = xeberOxu(a1);
-    const iz = VTK.paketIz(file,run);
-    const url = "https://github.com/8ulduz/8ulduz/actions/runs/" + run + "/artifacts/" + a2;
-    const caption = "🎬 " + S.clean(x.title).slice(0,150) + "\nBu videoya cavab olaraq Təsdiq yazın. Cavab verməsəniz paylaşılmayacaq. Müddət 70 saatdır.";
-    const kod = "\n8U#" + run + "." + iz;
-    const api = "https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/";
-    const send = async (method,body) => {
-      try {
-        const r = await fetch(api+method,{method:"POST",body,signal:AbortSignal.timeout(90000)});
-        return r.ok && (await r.json()).ok;
-      } catch { return false; }
-    };
-    if (fs.statSync(file).size <= 49e6) {
-      const form = new FormData();
-      form.set("chat_id",chat);
-      form.set("video",new Blob([fs.readFileSync(file)],{type:"video/mp4"}),"video.mp4");
-      form.set("caption",caption+kod);
-      if (await send("sendVideo",form)) return;
-    }
-    if (!await send("sendMessage",new URLSearchParams({chat_id:chat,text:caption+"\n"+url+kod})))
-      throw Error("Şəxsi önizləmə çatmadı, yayım bağlı qaldı");
+    await require("./video-baxis.cjs").goster(a1);
     return;
   }
   if (cmd === "paylas") {
