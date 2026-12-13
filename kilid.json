@@ -2,20 +2,31 @@
  "v": 1,
  "items": [
   {
-   "id": "ad60178691e3d631",
-   "run": "49010551793",
-   "t": 1797101668,
-   "title": "Birinci Dünya müharibəsində hərbçilərin istifadə etdiyi səngərlərin qurulma qaydaları göstərilib",
+   "id": "38f1469c92df9a07",
+   "run": "49063704270",
+   "t": 1797134767,
+   "title": "Ulu Öndər Heydər Əliyevin əziz xatirəsi hər bir azərbaycanlının qəlbində əbədi yaşayacaqdır",
    "ad": [
-    "dünya",
-    "şimal",
-    "isveç"
+    "öndər",
+    "heydə"
    ],
    "b": [
-    "dünya"
+    "öndər",
+    "heydə"
    ],
-   "i": [],
-   "z": [],
+   "i": [
+    "açıldı"
+   ],
+   "z": [
+    [
+     "öndər",
+     "heydə"
+    ],
+    [
+     "öndər",
+     "heydə"
+    ]
+   ],
    "y": []
   }
  ]
