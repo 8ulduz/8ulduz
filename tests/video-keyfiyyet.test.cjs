@@ -12,6 +12,14 @@ test("Sonluq və mənbədə olmayan saniyələr 15 saniyəlik həddə daxil deyi
     assert.throws(() => V.goruntuMuddeti(dur, plan), /çox qısadır/);
 });
 
+test("başlıq yuxarı keçəndə alt hissə yoxlanır, bloksuz kadr bütöv ölçülür",()=>{
+  const c={tamEn:true,w:720,h:1280,danisiq:true,blokUst:210};
+  const b={y:330,top:210,bottom:830};
+  assert.deepEqual(V.goruntuSahe(c,322,b),{x:0,y:830,w:1080,h:1090});
+  assert.deepEqual(V.goruntuSahe(c,322,{y:null}),{x:0,y:0,w:1080,h:1920});
+  assert.throws(()=>V.goruntuSahe({...c,yamaq:[{x:0,y:830,w:1080,h:590}]},322,b),/bulanıq/);
+});
+
 test("Üfüqi görüntüdə fon sayılmır, mərkəzi bağlayan yamaq və iri panel keçmir", () => {
   const c = { tamEn: true, w: 1920, h: 1080, blokUst: 1214, kadrAlt: 1334 };
   const logo = { x: 0, y: 740, w: 120, h: 90 };

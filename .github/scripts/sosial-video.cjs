@@ -1743,7 +1743,7 @@ function secimiQaytar(state, snap, x) {
     else delete sq[id];
   }
   const keep = { sq };
-  for (const key of ["skip", "hx", "kx", "kk", "kp", "kd", "emn", "gs"]) {
+  for (const key of ["skip", "hx", "kx", "kk", "kp", "kd", "emn", "gs", "km"]) {
     if (state[key] || snap[key] || key === "skip") keep[key] = { ...snap[key], ...state[key] };
   }
   if (state.kg) keep.kg = state.kg;
@@ -1813,10 +1813,11 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
   // Əvəz namizəd sayğacı (koordinator, 2026-12-06, C2 «b2»): örtüyə görə atılan kanal klipi (hazirla-da erkən və ya burada) — bir dövrədə
   // ən çox ORTUK_CEHD (2) əvəz; atılandan sonra sec yalnız Azərbaycan namizədini sınayır (evez.n > 0).
   args.evez ||= { n: 0, max: ORTUK_CEHD };
+  const oxunmus = new Map();
   for (let i = 0; i <= ORTUK_CEHD; i++) {
     if (args.evez.n > args.evez.max) break;
     const snap = JSON.parse(JSON.stringify(args.state));
-    const x = await sec(args);
+    const x = await sec({ ...args, oxunmus });
     const file = x?.menbeVideo?.file ? path.join(args.dir, x.menbeVideo.file) : "";
     // Türkiyə payı (turkiyeRedd): pay dolubsa namizəd atılır (klip yoxlanmır); keçirsə xeber.json-a «turkiye» yazılır (pn.tr, sn.tr).
     const trk = x && !x.tecili ? turkiyeRedd(x, args.state, args.now, env) : null;   // təcili xəbər Türkiyə payını gözləmir
@@ -1918,17 +1919,17 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           const planOf = t => kadrPlan(file, r.sil, t);
           // Saxlanan quruluşlu örtüyün (r.saxla) içindəki yazı yad sayılmır, təmizlənmir (video-ortuk.cjs qerar).
           const saxlaKenar = y => { try { return VO.saxlaIcinde(y.qutu || VO.menbeQutu(y.box, planOf(y.t)), r.saxla); } catch { return false; } };
+          const transkript = x[Symbol.for("8ulduz.nitq")] || "";
           const suzSaxla = gx => {
             if (gx?.danisiq?.length) {
-              j.ortuk.nitq = [...new Set(gx.danisiq.map(b => b.metn).filter(Boolean))];
-              if (j.ortuk.danisiq?.length) fs.writeFileSync(xf, JSON.stringify(j, null, 1));
-            }
-            if (gx?.danisiq?.length && !j.ortuk.danisiq?.length) {
+              j.ortuk.nitq = [...new Set([...(j.ortuk.nitq || []), ...gx.danisiq.map(b => b.metn).filter(Boolean)])];
+
               // OCR köhnə kadrı oxudu. Plan dəyişməmişdən öncə bütün qutuları mənbəyə çevir.
               const menbede = b => b.qutu || VO.menbeQutu(b.box, planOf(b.t));
               const qs = gx.danisiq.map(menbede).filter(Boolean);
               if (gx.yad?.length) gx = { ...gx, yad: gx.yad.map(y => ({ ...y, qutu: menbede(y) })) };
-              j.ortuk.danisiq = qs.length ? qs : [{ x0: 0, y0: 0, x1: 1, y1: 1 }];
+              if (qs.length) j.ortuk.danisiq = [...(j.ortuk.danisiq || []), ...qs];
+              else if (!j.ortuk.danisiq?.length) j.ortuk.danisiq = [{ x0: 0, y0: 0, x1: 1, y1: 1 }];
               fs.writeFileSync(xf, JSON.stringify(j, null, 1));
               log("video: OCR danışıq altyazısı tapdı, kadr bütöv saxlanır");
             }
@@ -1954,7 +1955,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
             r.sil = sl.sil; j.ortuk = { ...j.ortuk, sil: sl.sil, ortuldu: ek.map(q => q.yazi) }; fs.writeFileSync(xf, JSON.stringify(j, null, 1));
             return { ek };
           };
-          let g = suzSaxla(plan ? await onFn(file, plan, olcu.dur, { env, log, tam, planOf }) : { gecmir: "plan qurulmadı — yoxlanmadı" });
+          let g = suzSaxla(plan ? await onFn(file, plan, olcu.dur, { env, log, tam, planOf, transkript }) : { gecmir: "plan qurulmadı — yoxlanmadı" });
           // Örtmək və ya kəsmək (koordinator, 2026-12-01; sahib: yad yazı «ört və ya sil»): statik yazı silinəcəklərə əlavə olunur, keçici
           // kart klipdən kəsilib çıxarılır (video-ortuk.cjs duzelt), sonra yoxlama bir də. Alınmasa klip əvvəlki kimi götürülmür.
           // Tapmanın keçici örtükləri (video-ortuk.cjs tap kecici — yalnız 1–2 kadrda) də buradan kəsilir.
@@ -1983,7 +1984,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
             else {
               const f2 = araliq ? kesik : file, dur2 = Math.round((olcu.dur - (araliq || []).reduce((s, k) => s + k.son - k.bas, 0)) * 100) / 100;
               const p2 = kadrPlan(f2, d.sil);
-              const g2 = suzSaxla(await onFn(f2, p2, dur2, { env, log, tam, planOf: t => kadrPlan(f2, d.sil, t) }));
+              const g2 = suzSaxla(await onFn(f2, p2, dur2, { env, log, tam, transkript, planOf: t => kadrPlan(f2, d.sil, t) }));
               // Sahibin linki (sahib, 2026-12-08: «örtmək rədd etməkdən yaxşıdır»): qalan yad yazı bizim bulanıq yamaq/panel ilə örtülüb
               // (d.sil) — təkrar yoxlama keçməsə də klip rədd edilmir (üzün üstündə örtülə bilməyən yazı duzelt-də artıq rədd olunub).
               if (!g2.ok && /^yad örtük qalıb/.test(g2.gecmir || "")) {
@@ -2028,7 +2029,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
               r.sil = k.sil; j.ortuk = { ...j.ortuk, sil: k.sil }; fs.writeFileSync(xf, JSON.stringify(j, null, 1));
               log(`video: yad örtük — keçici örtük (${kecYad.map(y => `«${y.metn.slice(0, 30)}» ${y.t} s`).join(", ")}) kəsilmədi: klip boyu təmizlənir`);
               try { plan = kadrPlan(file, r.sil); } catch {}
-              g = suzSaxla(plan ? await onFn(file, plan, olcu.dur, { env, log, tam, planOf }) : { gecmir: "plan qurulmadı — yoxlanmadı" });
+              g = suzSaxla(plan ? await onFn(file, plan, olcu.dur, { env, log, tam, planOf, transkript }) : { gecmir: "plan qurulmadı — yoxlanmadı" });
               // Sahibin linki: qalan yazı qutuları da örtülür (ortYad), yoxlama bir də; keçməsə də klip rədd edilmir (üz qaydası yuxarıda).
               if (!g.ok && /^yad örtük qalıb/.test(g.gecmir || "")) {
                 const oy = ortYad(g);
@@ -2106,9 +2107,9 @@ function yasSetri(x, now, env = process.env) {
   const hedd = DX_NOV.has(tur) ? te.dx : te.az;
   return `video: yaş — ${tur}${x.qaynar ? " (qaynar)" : ""}, mənbədə ${Math.round((now - at) / 60e3)} dəq əvvəl${te.on ? ` (hədd ${hedd} dəq)` : ""}`;
 }
-async function sec({ articles, env = process.env, now = Date.now(), state, fetch: f = globalThis.fetch, policy = () => false, cats = [], dir, log = console.log, app = null, arxiv = [], maraqli = VM.hazirla, dunya = VD.hazirla, xvideo = VD.xHazirla, menbe = MV.menbeVideo, xarici = policy, kanal = VK.hazirla, kadr = MV.kadrYoxla, sekil = VSK.sekiller, hesab = VHS.hazirla, kino = VKN.hazirla, dayan = null, evez = null }) {
+async function sec({ articles, env = process.env, now = Date.now(), state, fetch: f = globalThis.fetch, policy = () => false, cats = [], dir, log = console.log, app = null, arxiv = [], maraqli = VM.hazirla, dunya = VD.hazirla, xvideo = VD.xHazirla, menbe = MV.menbeVideo, xarici = policy, kanal = VK.hazirla, kadr = MV.kadrYoxla, sekil = VSK.sekiller, hesab = VHS.hazirla, kino = VKN.hazirla, dayan = null, evez = null, oxunmus = new Map() }) {
   // Yalnız bu seçim dövründə təcili və adi axtarış eyni kanal oxunuşunu bölüşür.
-  const oxunmus = new Map(), kanalHazirla = kanal;
+  const kanalHazirla = kanal;
   kanal = args => kanalHazirla({ ...args, oxunmus });
   const opt = options(env), post = env.VIDEO_PAYLAS !== "0";
   // İş axını seçimə VIDEO_ACAR=1/0 (açar var/yox) verir; açarın özü (FB_PAGE_TOKEN) yalnız Instagram kanal videoları üçündür (video-kanal.cjs).
@@ -2963,7 +2964,17 @@ function secimNeticesi(dir, now) {
 // seçib (xeber.json sahibId), paylaşmayıbsa (video.json paylasim yoxdur, sq.s yoxdur) p silinir — element 100 dəqiqə (SAHIB_GEDIR_DEQ)
 // «seçilib — paylaşılır» ilə gözləmir (sahib, 2026-12-08: bpthaber 2129610709592142131 iş 48062166193-də seçildi, son qapıda saxlandı,
 // p qaldı). Ləğv olunan iş üçün: seçən növbəti dövrədə işarəni qoyan işin (sq.run) GitHub-dakı halına baxır (sahibBitmisIsare).
-function sahibIsBitdi(dir, state, { env = process.env, log = console.log } = {}) {
+function ugursuzIs(state, sid, e, now, sebeb, log) {
+  // Montaj/şəbəkə xətası sahibin videosunu birdəfəlik bağlamır.
+  // Eyni işin ikinci bildirişi p=0 olduğu üçün bir də sayılmır.
+  const msg = "iş " + (e.run || "?") + " paylaşmadan bitdi — " + sebeb;
+  VD.sahibRedd(state, sid, msg, now, { gec: false, qati: false, bizim: true });
+  const row = state.sq[sid];
+  row.p = 0;
+  log("video: sahibin növbəsi — " + sid + ": " + msg + ". Növbəti cəhd " +
+    (row.n >= VD.SAHIB_CEHD ? VD.SAHIB_BIZIM_ARA_DEQ : VD.SAHIB_ARA_DEQ) + " dəq sonra");
+}
+function sahibIsBitdi(dir, state, { env = process.env, log = console.log, now = Date.now() } = {}) {
   let x = null;
   try { x = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8")); } catch { return false; }
   const sid = String(x?.sahibId || x?.sahib || "");
@@ -2975,8 +2986,12 @@ function sahibIsBitdi(dir, state, { env = process.env, log = console.log } = {})
   let meta = {};
   try { meta = JSON.parse(fs.readFileSync(path.join(dir, "video.json"), "utf8")); } catch {}
   if (meta?.paylasim && typeof meta.paylasim === "object" && Object.keys(meta.paylasim).length) return false;
-  state.sq[sid] = { ...e, p: 0 };
-  log(`video: sahibin növbəsi — ${sid}: bu iş paylaşmadan bitdi, «paylaşılır» işarəsi silindi (element növbəti dövrədə yenidən sınanır)`);
+  let sebeb = "montaj, yoxlama və ya göndəriş təsdiqlənmədi";
+  try { sebeb = S.clean(fs.readFileSync(path.join(dir, "son-yoxlama.txt"), "utf8")).slice(0, 180) || sebeb; } catch {}
+  if (sebeb.startsWith("sərt qapı:") && VD.sahibQati(sebeb)) {
+    sahibXeta(state, sid, sebeb, now, log, { env });
+    state.sq[sid].p = 0;
+  } else ugursuzIs(state, sid, e, now, sebeb, log);
   return true;
 }
 // Seçən: «paylaşılır» işarəsini qoyan iş (sq.run) GitHub-da bitibsə və onun vəziyyət fərqi birləşibsə (state.fr), ya da fərq qalmayıbsa
@@ -2994,7 +3009,7 @@ async function sahibBitmisIsare(state, now, { env = process.env, fetch: f = glob
     const birlesib = Boolean(state.fr?.[e.run]);
     const kohne = now / 1000 - Number(e.p) > FERQ_ARTEFAKT_S;
     if (!birlesib && !kohne) continue;
-    state.sq[id] = { ...raw, p: 0 };
+    ugursuzIs(state, id, raw, now, "paylaşım təsdiqi yoxdur", log);
     n++;
     log(`video: sahibin növbəsi — ${id}: işarəni qoyan iş ${e.run} bitib (${r.conclusion || "?"}), paylaşmayıb — «paylaşılır» işarəsi silindi`);
   }

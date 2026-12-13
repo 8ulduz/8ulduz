@@ -172,7 +172,7 @@ function gozleyir(it, sq) {
 function gozleyenler(ctx, data) {
   const sq = sqOf(ctx), repo = repoSiyahi(ctx), ids = new Set(repo.map(x => String(x.id)));
   const now = ctx.now(), vaxt = new Map(data.items.map(x => [String(x.id), oncelik(x, now)]));
-  return [...repo.map(x => ({ ...x, oncelik: vaxt.get(String(x.id)) })), ...data.items.filter(x => !ids.has(String(x.id)))].filter(x => gozleyir(x, sq)).sort((a,b) => oncelik(b, now) - oncelik(a, now));
+  return [...repo.map(x => ({ ...x, oncelik: vaxt.get(String(x.id)) })), ...data.items.filter(x => !ids.has(String(x.id)))].filter(x => gozleyir(x, sq)).sort((a,b) => oncelik(b, now) - oncelik(a, now) || Number(Boolean(b.bot)) - Number(Boolean(a.bot)));
 }
 // Yazı (2026-12-03 auditi: sirri olan iş repoya yazmır — tests/veziyyet.test.cjs): bot işi (izle.yml, Telegram tokeni) budağı yalnız
 // oxuyur, elementi və issue-nu sirrsiz «sahib-novbe.yml» işinə dispatch ilə ötürür (actions: write). O iş elementi yenidən ağ siyahıdan
@@ -931,7 +931,16 @@ function novbeMetn(ctx) {
   data = { ...data, items: [...data.items, ...ctx.gonderilen.filter(x => !data.items.some(y => String(y.id) === String(x.id)))] };
   const g = gozleyenler(ctx, data), sq = sqOf(ctx);
   const ad = it => it.tur === "kanal" ? it.link : `@${it.a} — ${qisa(it.c || it.src, 70)}`;
-  const aktiv = g.slice(0, 15).map((it, i) => `${i + 1}. ${oncelik(it, ctx.now()) ? "⚡ " : ""}${ad(it)}`);
+  const aktiv = g.slice(0, 15).map((it, i) => {
+    const e = sq[it.id] || {}, now = ctx.now();
+    let info = "";
+    if (e.p > 0) info = " — emaldadır, paylaşım təsdiqlənməyib";
+    else if (e.bizim && e.n && e.t) {
+      const deq = Math.ceil((e.t * 1000 - now) / 60000) + (e.n >= SAHIB_CEHD ? 360 : 60);
+      info = deq > 0 ? " — təkrar yoxlamaya " + deq + " dəq" : " — yenidən yoxlanacaq";
+    }
+    return (i + 1) + ". " + (oncelik(it, now) ? "⚡ " : "") + ad(it) + info;
+  });
   const biten = data.items.filter(it => !gozleyir(it, sq)).slice(-10).reverse().map(it => {
     const e = sq[it.id] || {};
     const net = String(e.nets || "").split("+").filter(Boolean).join(", ");

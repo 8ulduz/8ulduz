@@ -7,6 +7,15 @@ const { spawnSync, execFileSync } = require("node:child_process");
 const { EventEmitter } = require("node:events");
 const nitq = { tip: "danisiq", x0: .14, y0: .8, x1: .86, y1: .95, yazi: "ÖLÜMSÜZ MÜ?", kadrlar: [1] };
 const loqo = { tip: "loqo", x0: .01, y0: .01, x1: .12, y1: .07, yazi: "TV" };
+test("səsdəki dəqiq cümlə danışıqdır, eyni mətnli loqo və başqa yazı qapıda qalır",()=>{
+  const ses="Şimdi bakın. Bu evde 7 hata var! Nasıl düzelir?", metn="Bu evde 7 hata var";
+  const o={metn,box:[100,90,160,910],tip:"diger"};
+  const run=(x,t=ses)=>VO.tutusdur({kadrlar:[{kadr:1,yazilar:[x]}]},[],[0.3],[],t);
+  assert.equal(run(o).danisiq[0].metn,metn);
+  assert.ok(run(o,"Başqa mətn").gecmir);
+  for(const extra of [{tip:"loqo"},{danisiq:false},{metn:"@Bu evde 7 hata var"},{metn:"Bu evde 7 hata varmış"}])
+    assert.ok(run({...o,...extra}).gecmir);
+});
 test("Volvo: OCR diger yazsa da dəyişən danışıq həm mənbədə, həm çıxışda saxlanır", () => {
   const kadrlar = ["KEMER DEĞİL", "BU ÇİZGİ", "IZGARANIN ÜZERİNDE"].map((metn, i) => ({
     kadr: i + 1, yazilar: [{ metn, tip: i ? "diger" : "danisiq", box: [120, 90, 250, 910] }]

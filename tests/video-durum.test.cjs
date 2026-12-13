@@ -201,6 +201,10 @@ test("vəziyyət fərqi: the posting run's changes after the pick (post, journal
     throw new Error(url);
   };
   const state = { v: { b: 2 }, fr: {}, pn: {} }, logs = [];
+  const bad=zip("ferq.json",JSON.stringify({...d,run:"399"}));
+  const once=async (url,o)=>url.includes("blob.example") ? cavab(bad.buffer.slice(bad.byteOffset,bad.byteOffset+bad.length)) : f(url,o);
+  assert.equal(await D.birlesdir({state,env,fetch:once,now,log:()=>{},ilk:true}),0);
+  assert.ok(!state.fr[400],"səhv işin məlumatı tətbiq olunmur, növbəti dəfə oxunacaq");
   assert.equal(await D.birlesdir({ state, env, fetch: f, now, log: s => logs.push(s), ilk: true }), 1);
   assert.deepEqual(state.instagram, { a: 200 });
   assert.equal(state.pn[200].sc, 100);

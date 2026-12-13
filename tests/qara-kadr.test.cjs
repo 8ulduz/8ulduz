@@ -32,6 +32,16 @@ test("qara: the finished video's clip part — black or frozen frames over 20% s
   assert.ok(r.gecmir, "yalnız klip hissəsi (sonluğun donmuş kadrı sayılmır), yuxarı 1000 px (bizim blok aşağıdadır)");
 });
 
+test("danışıq klipində qara kadr yoxlaması başlığın hər iki tərəfinə baxır",()=>{
+  for(const [nitqBlok,re] of [[[801,1321],/crop=1080:800:0:0.*crop=1080:598:0:1322.*vstack=inputs=2,blackdetect/],[[],/^blackdetect/],[[9999,0],/^crop=1080:1000/]]){
+    const res=VO.qaraDonmus("v.mp4",{duration:24,menbeVideo:true,nitqBlok},{run:(c,a)=>{
+      assert.match(a[a.indexOf("-vf")+1],re);
+      return {stderr:"[blackdetect @ 0x55] black_start:0 black_end:12 black_duration:12\n"};
+    }});
+    assert.ok(res.gecmir);
+  }
+});
+
 test("zolaq: a wide text band hugging the bottom or top edge (29–40%) is cleaned, not refused (Ronieutd football clip, 2026-12-08); middle or huge bands still refuse", () => {
   const alt = { x0: 0, y0: 0.71, x1: 1, y1: 1, tip: "altyazi" };       // 29% — əvvəl «kadrın 29%-ni tutur» ilə düşürdü
   const r = VO.qerar([alt], [{ x0: 0.35, y0: 0.2, x1: 0.6, y1: 0.5 }]);

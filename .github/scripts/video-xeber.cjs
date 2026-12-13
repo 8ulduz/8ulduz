@@ -1383,10 +1383,20 @@ function goruntuMuddeti(dur, tl) {
 }
 
 // Yalnız ekranda qalan real kadr. Fon, başlıq və eyni yerə düşən təkrar yamaqlar ölçünü şişirtmir.
-function goruntuSahe(c, alt) {
+function goruntuSahe(c, alt, nitq = null) {
   const m = c.tamEn ? tamEnXerite(c) : { sx: W, sy: H, ox: 0, oy: 0 };
-  const x = Math.max(0, -m.ox), y = Math.max(0, -m.oy);
-  const w = Math.min(W, m.sx), h = Math.min(alt - y, m.kh || m.sy);
+  const x = Math.max(0, -m.ox), w = Math.min(W, m.sx);
+  let y = Math.max(0, -m.oy), h = Math.min(alt - y, m.kh || m.sy);
+  // Başlıq yuxarı çəkiləndə əsas görüntü aşağıda qala bilər.
+  if (c.danisiq && nitq && c.h > c.w) {
+    const end = Math.min(H, y + m.sy);
+    if (nitq.y === null) h = end - y;
+    else {
+      const top = Math.min(end,nitq.top) - y, below = Math.max(y,nitq.bottom);
+      if (end - below > top) { y = below; h = end - below; }
+      else h = top;
+    }
+  }
   if (w * h < W * H * 0.25) throw qapiXeta("əsas görüntü ekranın dörddə birindən azdır");
   const panel = Number(c.ortuk?.match(/drawbox=x=0:y=(\d+)/)?.[1] ?? H);
   const ortuk = [...(c.yamaq || []), { x: 0, y: panel, w: W, h: H - panel }];
@@ -1440,7 +1450,7 @@ function ffmpegArgs({ saheYaz, tl, assFile, logo, voiceFile, out, clips = [], fo
     .map(c => (c.file !== ortuk?.file || (!silOf(c).length && !ortuk?.danisiq?.length) || !(c.w > 0 && c.h > 0) ? c : ortukKlip(c, { ...ortuk, sil: silOf(c) }, p)));
   if (saheYaz) {
     const alt = blok(p).lineTop;
-    const saheler = plan.map(c => goruntuSahe(c, alt));
+    const saheler = plan.map(c => goruntuSahe(c, alt, p.tamNitq));
     saheYaz(saheler[0]);
   }
   const args = ["-hide_banner", "-loglevel", "error", "-y"];
@@ -1957,6 +1967,9 @@ async function render(a, out, opt = {}) {
       ...(sekiller.length ? { sekil: sekiller.length } : {}),
       ...(clips.length ? (shots => ({ goruntu: menbe, klip: new Set(shots.map(s => s.file)).size, kadr: shots.length, kesilen: shots.filter(s => !(s.file === mv?.file && a.ortuk?.danisiq?.length) && fitsWide(s) && !cerceve(s, uzBilgi && s.file === uzBilgi.file ? uzBilgi.uzler : null, { plan: uzBilgi && s.file === uzBilgi.file ? planN : 0 }).tamEn).length, tam_en: shots.filter(s => cerceve(s, uzBilgi && s.file === uzBilgi.file ? uzBilgi.uzler : null, { plan: uzBilgi && s.file === uzBilgi.file ? planN : 0 }).tamEn).length }))(shotPlan(clips, tl)) : {}) };
     // Çərçivə (koordinator, 2026-12-02): rejim, səbəbi və mənbənin ölçüsü — son qapı (video-ortuk.cjs cerceveSetri) hökmü ilə bir sətirdə yazır.
+    // Son kadr yoxlaması başlığı hərəkət saymasın, aşağıdakı real görüntü də ölçülsün.
+    if (mv && p.tamNitq && Math.abs(mv.w / mv.h - W / H) < 0.01)
+      meta.nitqBlok = p.tamNitq.y === null ? [] : [p.tamNitq.top, p.tamNitq.bottom];
     if (mv) { const rejim = meta.kesilen > 0 ? "kesim" : "tam_en"; meta.cerceve = { rejim, sebeb: uzQerar?.uzSebeb || "", menbe: `${mv.w}×${mv.h}`, kesim_faiz: rejim === "tam_en" ? uzFaiz : kesimFaizi(mv) }; }
     fs.writeFileSync(out.replace(/\.mp4$/i, "") + ".json", JSON.stringify(meta, null, 1));
     if (opt.keepAss) fs.copyFileSync(path.join(dir, "video.ass"), out.replace(/\.mp4$/i, "") + ".ass");
