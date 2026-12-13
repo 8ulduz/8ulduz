@@ -286,7 +286,7 @@ test("re-post: video-yeniden.yml takes another run's finished video; YOUTUBE_EL/
   const wf = fs.readFileSync(path.join(root, ".github", "workflows", "video-yeniden.yml"), "utf8");
   assert.match(wf, /workflow_dispatch:/); assert.doesNotMatch(wf, /schedule:|pull_request:/, "yalnız əl ilə");
   assert.match(wf, /actions: read/);
-  assert.equal(wf.split("run-id: ${{ inputs.run_id }}").length, 4, "youtube, tiktok və FB/IG (meta — uğursuz şəbəkəyə ikinci cəhd) işləri");
+  assert.equal(wf.split("run-id: ${{ inputs.run_id }}").length, 5, "youtube, tiktok, təsdiq kilidi və FB/IG eyni işin paketini alır");
   assert.match(wf, /YOUTUBE_EL: '1'/); assert.match(wf, /TIKTOK_EL: '1'/);
   assert.match(wf, /group: youtube\n/); assert.match(wf, /group: tiktok\n/);
 });

@@ -360,6 +360,9 @@ jobs:
           sparse-checkout: |
             .github/scripts/video-kilid.cjs
             .github/scripts/video-tekrar.cjs
+            .github/scripts/az-movzu.cjs
+            .github/scripts/video-blok.cjs
+            assets/content-policy.js
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
