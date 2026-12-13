@@ -679,3 +679,14 @@ test("tiktok: the account's own list (video.list) stops the same day's weather v
   assert.equal(r5.res.posted.length, 1);
   assert.match(r5.logs.join("\n"), /tiktok: tokendə video\.list icazəsi yoxdur — hesabın öz siyahısında təkrar yoxlanmır, yalnız öz qeydimizlə/);
 });
+
+test("TikTok planı dünya və maraqlı videoları köhnə düsturdan keçirir", async () => {
+  for (const kind of ["dunya", "x", "hesab"]) {
+    const dir = tmp();
+    video(dir, "p1", { kind, title: "Meşədə nadir quş görünüb", category:"dunya" });
+    const state = {};
+    const r = await go(dir, tiktok(), { state, env: { TIKTOK_REFRESH_TOKEN: SEED, GUNLUK_PLAN:"1", TIKTOK_DUSTUR:"1" } });
+    assert.deepEqual(r.res.posted.map(x=>x[1]), ["p1"], r.logs.join("\n"));
+    assert.equal(state.posted.p1.pay, kind === "dunya" ? "dunya" : "maraqli");
+  }
+});

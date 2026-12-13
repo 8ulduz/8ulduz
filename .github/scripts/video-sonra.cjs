@@ -60,6 +60,7 @@ async function planla(state, { run, net, m = {}, sebeb = "", gozle, env = proces
   if (!hamisi && !fbig && !m.sahib) return { yox: "sahibin elementi deyil" };   // FB/IG xətası (f) — hər element
   if (!/^\d{5,25}$/.test(String(run || ""))) return { yox: "iş nömrəsi yoxdur" };
   const sec = now / 1000, e = yaz(state, { run, net, id: m.id, title: m.title, sebeb, now });
+  if (!fbig && m.pay) e.pay = m.pay;
   if (fbig) Object.assign(e, { pt: String(pt), c: Number(cehd), ...(xeta ? { e: String(xeta).slice(0, 120) } : {}) });
   if (e.gonderildi) return { yox: "artıq göndərilib" };
   if (sec - Number(e.t) > SONRA_SAAT * 3600) { log(`::warning::${net}: sonra göndər — ${e.title || e.id} (iş ${run}) ${SONRA_SAAT} saatdan köhnədir, artefakt silinir; düşür`); return { yox: "köhnədir" }; }

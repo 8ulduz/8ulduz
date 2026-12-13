@@ -225,19 +225,19 @@ test("video: footage mode — clips fill 9:16 with the top clear; the lower bloc
   // Altyazı ekranda yoxdur (sahib, 2026-12-06: «altyazı ümumiyyətlə olmasın»): uzun izah da yalnız səsə gedir.
   const long = V.prepare({ ...fixture, text: "Dələduzluq etməkdə təqsirləndirilən hüquqşünas Namizəd Səfərovun cinayət işi üzrə məhkəmə prosesi yekunlaşıb. Bakı Ağır Cinayətlər Məhkəməsində keçirilən prosesdə hökm oxunub." }, { cats, footage: true });
   assert.ok(long.chunks.length >= 3 && V.ass(long, V.timeline(long, null)).split("\n").filter(l => /^Dialogue: 4,|,Cap,/.test(l)).length === 0, "altyazı yoxdur");
-  // Blokun sırası yuxarıdan: loqo (ffmpeg) → başlıq → künc xəttinin üfüqi hissəsi. Xətt təhlükəsiz zonanın altındadır (1494 + 6 = 1500;
+  // Blokun sırası yuxarıdan: loqo (ffmpeg) → başlıq → künc xəttinin üfüqi hissəsi. Xətt təhlükəsiz zonanın altındadır (1614 + 6 = 1620;
   // PLATFORMA.zona), Instagram-ın ölçülən yazısına (1697) ≥ 40 px qalır, mətn lentin 4:5 kəsiyindədir (≤ 1635). Tam yoxlama: tests/video-duzum.test.cjs.
   assert.ok(b.logoY + V.LF.logoH < b.headTop && b.headBottom === b.lineY - V.LF.headGap);
   assert.ok(b.lineY + V.LF.thick === V.PLATFORMA.zona.alt && b.lineY + V.LF.thick <= V.PLATFORMA.instagram.alt - 40 && b.lineY <= V.PLATFORMA.lent45.alt, JSON.stringify(b));
-  // Ölçülər: başlıq BASLIQ.max–BASLIQ.min (120–64), loqo 44; mətn və xətt düymə sütununa dəymir (x ≤ 880); blok kadrın ≤ 25%-i.
-  assert.ok(V.BASLIQ.max === 120 && V.BASLIQ.min === 64 && V.BASLIQ.setir === 2);
+  // Ölçülər: başlıq BASLIQ.max–BASLIQ.min (88–64), loqo 44; mətn və xətt düymə sütununa dəymir (x ≤ 880); blok kadrın ≤ 25%-i.
+  assert.ok(V.BASLIQ.max === 88 && V.BASLIQ.min === 64 && V.BASLIQ.setir === 2);
   assert.ok(p.head.size <= V.BASLIQ.max && V.LF.logoH === 44 && V.LF.right <= 900 && V.LF.textX + V.FOOT_W === V.LF.right && V.LF.right <= V.PLATFORMA.zona.sag);
   assert.ok((b.lineY + V.LF.thick - b.logoY) / 1920 <= 0.25, `blok ${Math.round((b.lineY + V.LF.thick - b.logoY) / 19.2)}%`);
   const longHead = { title: "Bakıda sosial şəbəkələrdə avtomobillərin sərfəli şərtlərlə satışı adı ilə vətəndaşları aldadan şəxs polis tərəfindən saxlanılıb" };
   assert.throws(() => V.prepare({ ...fixture, title: longHead.title, qisa: "" }, { cats, footage: true }), e => e.qapi === true, "uzun başlıq 2 sətrə sığmır — kəsilmir, video hazırlanmır");
   // Qısa başlıq (ssenarinin «qisa»-sı, 2026-11-29): tam başlıq iri ölçüyə sığmırsa ekranda o, iri ölçüdə; söz ortasından kəsilmir.
   const qisa = V.prepare({ ...fixture, title: longHead.title, qisa: "Avtomobil satışı adı ilə dələduzluq" }, { cats, footage: true });
-  assert.ok(qisa.head.size >= 96 && qisa.head.lines.join(" ") === "Avtomobil satışı adı ilə dələduzluq", JSON.stringify(qisa.head));
+  assert.ok(qisa.head.size === 88 && qisa.head.lines.join(" ") === "Avtomobil satışı adı ilə dələduzluq", JSON.stringify(qisa.head));
   assert.ok(V.prepare({ ...fixture, title: "Gəncədə avtobus aşıb", qisa: "Başqa" }, { cats, footage: true }).head.lines.join(" ") === "Gəncədə avtobus aşıb", "tam başlıq sığırsa o qalır");
   // Başlıq sətirləri ayrıca, sıx addımla (HEAD_LH; libass-ın 1,17-si iri ölçüdə sətirlər arasında boşluq qoyurdu — sahibin işarələdiyi yer).
   const heads = ev.filter(l => style(l) === "Head"), step = Math.round(p.head.size * V.HEAD_LH);

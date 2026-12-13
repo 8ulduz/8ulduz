@@ -104,7 +104,7 @@ function options(env = process.env) {
     // Yükləmə kvotası gündə 100-dür. Standart 30 (sahib, 2026-11-24: video sayı 10 qat; əvvəl 8 — kanal yeni idi), video dövrəsi ilə
     // eyni sayda; ara 20 dəqiqə (video 30 dəqiqədən bir gəlir, iş bir neçə dəqiqə gec başlaya bilər). Kanalın öz həddi dolanda
     // yükləyici 24 saat fasilə verir (aşağıda uploadLimitExceeded).
-    maxDay: Math.max(0, Math.min(num(env.YOUTUBE_MAX_DAY, 30), 50)),
+    maxDay: env.GUNLUK_PLAN === "1" ? require("./gunluk-plan.cjs").plan.youtube.max : Math.max(0, Math.min(num(env.YOUTUBE_MAX_DAY, 30), 50)),
     minGapMin: num(env.YOUTUBE_MIN_GAP_MIN, 20),
     maxAgeH: num(env.YOUTUBE_MAX_AGE_H, 12),
     // Shorts 3 dəqiqəyə qədər ola bilər, amma 1 dəqiqədən uzun Shorts müəllif hüququ iddiasında bütün dünyada bloklanır: 60-dan çox olmur.
@@ -121,7 +121,7 @@ function options(env = process.env) {
     sonra: env.YOUTUBE_SONRA === "1",
     category: /^\d{1,3}$/.test(env.YOUTUBE_CATEGORY || "") ? env.YOUTUBE_CATEGORY : "25",   // 25 = News & Politics
     notify: env.YOUTUBE_NOTIFY !== "0",
-    atla: new Set(String(env.YOUTUBE_ATLA ?? "").trim() === "" ? ATLA.split(",") : String(env.YOUTUBE_ATLA).split(/[\s,]+/).filter(x => x && x !== "-")),
+    atla: new Set(String(env.YOUTUBE_ATLA ?? "").trim() === "" ? ATLA.split(",").filter(k => env.GUNLUK_PLAN !== "1" || k !== "maraqli") : String(env.YOUTUBE_ATLA).split(/[\s,]+/).filter(x => x && x !== "-")),
     serh: env.YOUTUBE_SERH !== "0",
     retryMs: num(env.YOUTUBE_RETRY_MS, 3000),
   };
@@ -406,7 +406,7 @@ const kanalYuklemeleri = (state, sec) => Object.entries(state.posted || {}).filt
 function kanalHeddi(state, sec, env = {}) {
   const e = num(env.YOUTUBE_KANAL_HEDD, 0);
   if (env.GUNLUK_PLAN === "1") {
-    const max = Math.min(require("./gunluk-plan.cjs").plan.youtube.max, e > 0 ? Math.max(1,Math.floor(e)) : Infinity);
+    const max = require("./gunluk-plan.cjs").plan.youtube.max;
     // YouTube-un son məhdudiyyətini 24 saat nəzərə al. Köhnə 10-luq hədd yeni planı daimi saxlamasın.
     return state.hedd > 0 && sec - state.heddT < 86400 ? Math.min(max,state.hedd) : max;
   }
@@ -590,12 +590,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   const gunPlan = env.GUNLUK_PLAN === "1" ? require("./gunluk-plan.cjs") : null;
   const bolgu = gunPlan?.bolgu("youtube", state, now);
   const yerSebebi = m => gunPlan.youtubeYer(bolgu, m, kanalHeddi(state,sec,env));
-  if (gunPlan && opt.el && !opt.sonra) {
-    const yer = list.findIndex(v => v.m.sinaq || !yerSebebi(v.m));
-    if (yer < 0) { ctx.log("youtube: " + yerSebebi(list[0].m)); return res; }
-    if (yer > 0) list.unshift(...list.splice(yer, 1));
-  }
-  if (gunPlan && (!opt.el || opt.sonra)) {
+  if (gunPlan) {
     gunPlan.sirala(list, bolgu);
     const i = list.findIndex(v => v.m.sinaq || (!yerSebebi(v.m) && !gunPlan.saxla(bolgu, v.m)));
     if (i > 0) list.unshift(...list.splice(i, 1));
@@ -604,12 +599,19 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   // «Sonra göndər» (video-sonra.cjs): sahibin elementi (və sonra rejimi) ritm/ara/hədd səbəbindən ötürüləndə növbəyə yazılır,
   // video-yeniden ritmin boşalacağı vaxta planlanır.
   const son = VTK.xeberSon(list[0].m, env);
-  const sonra = (sebeb, gozle) => son == null && VSN.planla(state, { run: VSN.isOf(env), net: "youtube", m: { ...v.m, id: v.id }, sebeb, gozle, env, fetch: f, log: ctx.log, now, hamisi: opt.sonra });
+  const sonra = (sebeb, gozle) => {
+    if (son != null) return;
+    const { m, id } = list[0];
+    const planli = gunPlan && (sebeb === "ara" || sebeb.startsWith("gündəlik plan üzrə")) &&
+      gunPlan.tekrarYer(bolgu, state, "youtube", m, now, gozle);
+    return VSN.planla(state, { run: VSN.isOf(env), net: "youtube", m: { ...m, id, ...(planli ? { pay: gunPlan.nov(m) } : {}) },
+      sebeb, gozle, env, fetch: f, log: ctx.log, now, hamisi: opt.sonra || planli });
+  };
   if ((state.pause || 0) > sec) { ctx.log(`youtube: fasilə (${state.why || "YouTube həddi"}), ${Math.ceil((state.pause - sec) / 60)} dəq qalıb`); await sonra("fasilə", Math.ceil((state.pause - sec) / 60)); return res; }
   const day = uploadsSince(state, sec), lastAgo = Math.round((sec - (state.last || 0)) / 60);
-  if (gunPlan && !v.m.sinaq && (!opt.el || opt.sonra)) {
+  if (gunPlan && !v.m.sinaq) {
     const why = yerSebebi(v.m) || gunPlan.saxla(bolgu, v.m);
-    if (why) { ctx.log("youtube: " + why); if (!yerSebebi(v.m) && bolgu.deq >= 480 && bolgu.n < bolgu.p.max) await sonra(why, 60); return res; }
+    if (why) { ctx.log("youtube: " + why); if (!yerSebebi(v.m) && bolgu.say[gunPlan.nov(v.m)] < bolgu.yer[gunPlan.nov(v.m)] && bolgu.deq >= 480 && bolgu.n < bolgu.p.max) await sonra(why, 60); return res; }
   }
   if (day >= opt.maxDay) { ctx.log(`youtube: 24 saatda ${day} video yükləndi (hədd ${opt.maxDay}) — növbəti sonra`); await sonra("gündəlik hədd", 60); return res; }
   if (!v.prio && v.pille !== 0 && lastAgo < opt.minGapMin) { ctx.log(`youtube: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); await sonra("ara", opt.minGapMin - lastAgo); return res; }
@@ -629,7 +631,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     if (why) { res.skipped.push([v.id, why]); return res; }
   }
   const src = clean(v.m.source).slice(0, 60);
-  const remember = (vid, dup = false) => { posted[v.id] = { t: sec, ...(gunPlan ? { pay: gunPlan.nov(v.m) } : {}), v: vid || "?", n: v.name, k: novOf(v.m) === "dunya" ? "dunya" : kindOf(v.m), ...(src ? { s: src } : {}), ...(v.m.sahib ? { sh: 1 } : {}), ...(v.pille === 0 && !v.prio ? { q: 1 } : {}), ...(dup ? { d: 1 } : {}) }; posted[v.h] = { t: sec }; if (!v.m.sinaq) posted[v.t] = { t: sec }; };
+  const remember = (vid, dup = false) => { posted[v.id] = { t: sec, ...(gunPlan ? (v.m.sinaq ? { sinaq: true } : { pay: gunPlan.nov(v.m) }) : {}), v: vid || "?", n: v.name, k: novOf(v.m) === "dunya" ? "dunya" : kindOf(v.m), ...(src ? { s: src } : {}), ...(v.m.sahib ? { sh: 1 } : {}), ...(v.pille === 0 && !v.prio ? { q: 1 } : {}), ...(dup ? { d: 1 } : {}) }; posted[v.h] = { t: sec }; if (!v.m.sinaq) posted[v.t] = { t: sec }; };
 
   // Qalıcı təhlükəsizlik bloku (video-eman.cjs; sahib, 2026-12-09): sonra göndər də daxil heç bir yükləmə — istisna yoxdursa.
   { const eb = VE.blokSebebi(v.m, { env, fayl: v.file || v.mp4 || "" }); if (eb) { remember("", true); ctx.log(`youtube: ötürülür (${eb}) — ${v.name}`); res.skipped.push([v.id, eb]); return res; } }

@@ -10,7 +10,7 @@ const fixture = require("./fixtures/video-xeber.json");
 
 const BASLIQ_ZONA_MAX = 30;   // başlığın son sətrinin altı ilə zonanın sərhədi arası (xəttin qalınlığı və aralığı: headGap 20 + 6)
 const KADR_BLOK_MAX = 2;      // kadrın altı ilə blokun üstü arası (yalnız cüt piksel yuvarlaqlaşması)
-const BASLIQLAR = [["1 sətir", "Bakıda qar yağır", 1], ["2 sətir (iri)", "Gəncədə avtobus aşıb", 2],
+const BASLIQLAR = [["1 sətir", "Bakıda qar yağır", 1], ["2 sətir (iri)", "Avadanlıq ağacları ölçüb budaqlarını təmizlədi", 2],
   ["2 sətir (kiçik)", "Gəncədə sərnişin avtobusu yoldan çıxaraq aşıb, xəsarət alanlar var", 2]];
 const KLIPLER = [["üfüqi", { w: 1920, h: 1080 }], ["kvadrat", { w: 540, h: 540 }], ["9:16", { w: 720, h: 1280 }]];
 

@@ -9,12 +9,25 @@ const plan = {
 const novler = ["az","dunya","maraqli","sahib"];
 const gun = t => Math.floor((t + 14400) / 86400);
 function nov(x) {
-  if (x.sahib || x.sahibId || x.sahibBot || x.sh) return "sahib";
   const tur = x.tur || x.kind || x.k;
+  // Hesab siyahısında sahib işarəsi hesabın kim tərəfindən təklif olunduğunu bildirir.
+  if (x.sahibId || x.sahibBot || ((x.sahib || x.sh) && tur !== "hesab")) return "sahib";
+  if (tur === "hesab" && x.sahib) x = { ...x, sahib: false };
   if (x.qaynar || x.tecili || x.q || x.az || tur === "hava" || azMovzu(x)) return "az";
   if (tur === "dunya" || x.movzu === "xeber" || x.category === "dunya" && !["x","hesab","kino","maraqli"].includes(tur)) return "dunya";
   if (["x","hesab","kino","maraqli"].includes(tur)) return "maraqli";
+  if (tur === "kanal" && (x.title || x.az === false)) return "dunya";
   return "az";
+}
+// Kəsrli yerlər ən böyük qalığa verilir. Bərabər qalıqda gündən-günə növbələşir
+// (Facebook: dünya 4,5 və sahib 1,5). Cəm həmişə tam günlük hədəfdir.
+function yerler(p, d, n = p.max) {
+  const yer = Object.fromEntries(novler.map(k => [k, Math.floor(n * p[k] / 100)]));
+  const sira = [...novler].sort((a,b) => n * p[b] % 100 - n * p[a] % 100 ||
+    (d % 2 ? -1 : 1) * (novler.indexOf(a) - novler.indexOf(b)));
+  const qalan = n - Object.values(yer).reduce((a,b) => a + b, 0);
+  for (const k of sira.slice(0, qalan)) yer[k]++;
+  return yer;
 }
 // Gündəlik pay Bakı vaxtına görədir. Platformanın sürüşən 24 saatlıq həddi ayrıca qalır.
 function bolgu(net, state, now) {
@@ -23,15 +36,19 @@ function bolgu(net, state, now) {
   let n = 0;
   const meta = net === "instagram" || net === "facebook";
   for (const [key, e] of Object.entries((meta ? state.pn : state.posted) || {})) {
-    if (!e || gun(meta ? Number(key) : e.t) !== d) continue;
+    if (!e || e.sinaq || gun(meta ? Number(key) : e.t) !== d) continue;
     if (meta ? !e.n?.includes(net) : /^[th]:/.test(key) || e.d || (net === "youtube" ? !e.v : /^(FAILED|upload_failed)/.test(e.s))) continue;
     say[novler.includes(e.pay) ? e.pay : nov(e)]++;
     n++;
   }
   const kecen = Math.max(0, Math.min(960, deq - 480));
   const geri = n < Math.floor(kecen * p.min / 960);
-  const bal = k => (n + 1) * p[k] / 100 - say[k];
-  return { p, say, n, deq, geri, bal };
+  const yer = yerler(p, d);
+  const minYer = yerler(p, d, p.min);
+  const bal = k => say[k] >= yer[k] ? -Infinity : (n + 1) * p[k] / 100 - say[k];
+  const sira = novler.filter(k => say[k] < yer[k]).sort((a,b) =>
+    Number(say[b] < minYer[b]) - Number(say[a] < minYer[a]) || bal(b) - bal(a));
+  return { p, say, n, deq, geri, bal, yer, sira };
 }
 // Sahibin payı həm ehtiyat, həm də həddir. Qaynar xəbər də bu yerləri tutmur.
 function youtubeYer(b, x, hedd = b.p.max) {
@@ -44,18 +61,24 @@ function saxla(b, x) {
   if (b.n >= b.p.max) return "Bakı günü üzrə video həddi dolub";
   const limit = youtubeYer(b, x);
   if (limit) return limit;
-  if (x.tecili || x.qaynar) return "";
-  if (b.deq < 480) return "Bakı vaxtı ilə 08:00-dan əvvəl";
   const k = nov(x);
-  if (b.p === plan.youtube && k === "sahib") return "";
-  // Əsas xəbər paya görə gecikmir. Geri qalanda və günün son saatında boş yer itmir.
-  // Instagram seçimində pay artıq nəzərə alınıb. Təsdiqlənmiş ehtiyat videonu ikinci dəfə kəsmə.
-  if ((b.p === plan.facebook && x.sahibTecili && k === "sahib") || b.p === plan.instagram || k === "az" || b.geri || b.deq >= 1380) return "";
-  return b.bal(k) <= 0 ? "gündəlik bölgüdə başqa məzmuna üstünlük verilir" : "";
+  if (b.say[k] >= b.yer[k]) return k + " üzrə gündəlik video payı dolub";
+  if (!x.tecili && !x.qaynar && b.deq < 480) return "Bakı vaxtı ilə 08:00-dan əvvəl";
+  return "";
 }
 function sirala(list, b) {
-  const bal = x => x.m.sinaq ? 1000 : x.m.tecili || x.m.qaynar ? 500 : b.bal(nov(x.m));
+  const bal = x => x.m.sinaq ? 1000 : saxla(b, x.m) ? -Infinity :
+    x.m.tecili || x.m.qaynar ? 500 : -b.sira.indexOf(nov(x.m));
   return list.sort((a,c) => bal(c) - bal(a));
+}
+// Bir işə bir video gəlir. Fasiləyə düşən çatışmayan rubrikanı itirmə,
+// eyni rubrika üçün paralel gözləyən işlər yaratma.
+function tekrarYer(b, state, net, m, now, gozle) {
+  if (m.sinaq || saxla(b,m) || !(gozle > 0) || b.deq + Math.ceil(gozle) + 2 >= 1440) return false;
+  const k = nov(m);
+  if (b.bal(k) <= 0 && !b.geri) return false;
+  return !Object.values(state.sg || {}).some(e => e?.net === net && e.pay === k && !e.gonderildi &&
+    e.planT + (e.gecikme + 5) * 60 > now / 1000);
 }
 // Telegram kanalında günə beş yer. Geri qalan günlərdə üç videoya çatmaq üçün ara qısalır.
 function tgYer(l, x, sec) {
@@ -113,4 +136,4 @@ async function telegram({ env, x, video, f, saat, son, log }) {
     log("::warning::telegram: video təsdiqlənmədi " + r.status);
   }
 }
-module.exports = { youtubeYer, plan, gun, nov, bolgu, saxla, sirala, telegram, tgYer };
+module.exports = { tekrarYer, youtubeYer, plan, gun, nov, bolgu, saxla, sirala, telegram, tgYer };

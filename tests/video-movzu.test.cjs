@@ -320,3 +320,26 @@ test("şərh həddi: the «Videonu yoxla» step refuses any non-weather video wi
   assert.equal(yoxla(`Bakıda hava buludlu olacaq. Open-Meteo.`, { EVENT: "workflow_dispatch", TUR: "hava" }, { kind: "hava", url: "https://8ulduz.az/" }).status, 0, "hava videosunun öz quruluşu var");
   assert.equal(yoxla(`${qisa} Hadisədən sonra oyun bir müddət dayandırılıb, azarkeşlər isə tribunada gözləyiblər.`, { EVENT: "workflow_dispatch", TUR: "x" }).status, 0);
 });
+
+test("Sahibin X videosu: film qərarı mövzudan asılı deyil, hər iki yoxlamada təhlükəsizlik üstün tutulur", async () => {
+  const x = { ...X, sahib: true, title: "Fərdi evin tikinti mərhələləri", izah: "Müstakil ev yapmadan bunu izle!" };
+  async function yoxla(ikinci, ilk = {}, video = x) {
+    const a = gemini({ gorunur: true, yayim: true, ...ilk }), b = gemini(ikinci);
+    const fetch = (...args) => (a.seen.asked ? b : a).f(...args);
+    const r = await VD.xKadrYoxla(video, { dir: tmp(), env: { GEMINI_API_KEY: "g", VIDEO_GEMINI_WAIT_MS: "0", QADAGA: "0", VIDEO_BIRGE: "0", VIDEO_IZ: "0" },
+      fetch, log: () => {}, deps: { kadrlar: () => JPG } });
+    assert.equal(b.seen.asked, ilk.qan ? 0 : 1);
+    return r;
+  }
+  for (const title of ["Fərdi evin tikinti mərhələləri", "Qartalın uçuşu", "Qapıçı penaltini dəf etdi", "Aşpaz xəmir yoğurur"]) {
+    const video = { ...x, title, izah: title, text: title + ". " + METN };
+    const r = await yoxla({ yayim: false, emin: true, sebeb: "İlk kadrdan fasiləsiz çəkiliş görünür: " + title }, {}, video);
+    assert.deepEqual(r, { ok: true });
+  }
+  assert.match((await yoxla({ yayim: true, emin: true, sebeb: "Səhnədən sonra filmin titrləri görünür" })).dayan, /film, serial/);
+  assert.match((await yoxla({}, { qan: true })).dayan, /qan/);
+  assert.match((await yoxla({ cilpaq: true })).dayan, /çılpaqlıq/);
+  for (const cavab of [{}, { yayim: true, emin: false }, { yayim: false, emin: true, sebeb: " " }]) {
+    assert.ok((await yoxla(cavab)).gec);
+  }
+});

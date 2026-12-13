@@ -1074,8 +1074,22 @@ async function xKadrYoxla(x, { dir, env = process.env, fetch: f = globalThis.fet
   const { j, yox } = await M.kadrSor(xKadrPromptOf(clean(x.text), jpg.length, D, Boolean(x.kadrCumle), x.danisiq_yazi || "", VQ.uygunGiris(x)), jpg, { env, fetch: f, log, ortuk: file, kes: true, kesId: x?.id || "" });
   if (yox) return x.kadrCumle ? { dayan: `kadr cümləsi alınmadı (${yox})` } : { gec: yox };
   const sebeb = clean(j.sebeb) ? ` (${clean(j.sebeb).slice(0, 160)})` : "";
+  // Sahibin X videosunda yalnız yayım hökmünü ayrıca yoxla. Digər qadağalar həmişə qüvvədədir.
   const hokm = VQ.kadrHokmu(j);
-  if (hokm) return { dayan: `${hokm}${sebeb}` };
+  if (x.sahib && j.yayim === true && !VQ.kadrHokmu({ ...j, yayim: false })) {
+    const prompt = `Kadrları müstəqil yoxla. ${VQ.KADR_SETIRLER}
+"yayim" üçün mövzu məhdudiyyəti yoxdur. Əminsənsə "emin": true yaz və "sebeb" sahəsində qərarını əsaslandıran
+konkret kadrı və görünən əlaməti göstər. Mənbə aydın deyilsə "emin": false yaz. Yalnız JSON qaytar:
+{${VQ.KADR_JSON}, "emin": false, "sebeb": ""}`;
+    const r = await M.kadrSor(prompt, jpg, { env, fetch: f, log, qadaga: false });
+    const ikinci = VQ.kadrHokmu({ ...r.j, yayim: false });
+    if (ikinci) return { dayan: ikinci };
+    if (r.yox || typeof r.j?.yayim !== "boolean" || r.j.emin !== true || typeof r.j.sebeb !== "string" || !r.j.sebeb.trim()) {
+      return { gec: r.yox || "kadrların mənşəyi dəqiqləşmədi" };
+    }
+    if (r.j.yayim) return { dayan: hokm };
+    log("X videosu: ikinci yoxlamada film və ya klip hökmü təsdiqlənmədi");
+  } else if (hokm) return { dayan: `${hokm}${sebeb}` };
   // Sahibin elementi: mətn kadrlarda görünmürsə rədd yox, kadrlardan yenidən yazılır (xKadrdanMetn). Təhlükəsizlik hökmü (hokm) yuxarıda artıq keçib.
   const temir = async why => {
     if (!x.sahib || env.SAHIB_TEMIR === "0") return null;
@@ -1380,7 +1394,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
     const k = await (deps.kadrYoxla || xKadrYoxla)(out, { dir, env, fetch: f, log, D, deps, policy, dur: Number(x.dur) || 0 });
     delete out.danisiq_yazi; delete out.kadr_cumle_sahib;
     if (k.yeniMetn) { out.title = k.yeniMetn.title; out.text = k.yeniMetn.text; out.izah = xIzah(k.yeniMetn.title); delete out.kadrCumle; delete out.esli; m.kadrCumle = false; }
-    if (!k.dayan && !k.yeniMetn && m.kadrCumle) {
+    if (!k.dayan && !k.gec && !k.yeniMetn && m.kadrCumle) {
       // Kadr cümləsi (yalnız oxunuşsuz qol): mətn = izah + kadrda görünən hərəkət; son yoxlama 2 cümlə / 120 və saytın qaydası.
       const text = `${out.text} ${k.kadrCumle || ""}`.trim(), az = VS.serhAzdir(text, VS.serhOrijinalDur(x.dur)) || (policy({ id: c.id, kind: "x", title: out.title, summary: text, category: "dunya", lang: D.lent.dil, source: out.source, sourceUrl: sehife }) ? "saytın qaydası" : "");
       if (az || !k.kadrCumle) k.dayan = `kadr cümləsi ilə mətn keçmədi (${az || "cümlə yoxdur"})`;

@@ -39,7 +39,7 @@ function qutular(p) {
   return out;
 }
 // Maska pozuntuları: Instagram (ölçü: sahibin ekran şəkli) — alt yazı zonası, sağda düymə sütunu, hündür telefonda yan kəsilmə; lentin 4:5 kəsiyi.
-// Təhlükəsiz zona (sahib, 2026-12-06; PLATFORMA.zona — Meta Reels alt 420 px, TikTok/Shorts sağ düymə sütunu): mətn y ≤ zona.alt, x ≤ zona.sag.
+// Təhlükəsiz zona (sahib, 2026-12-06; PLATFORMA.zona — Meta Reels alt 300 px, TikTok/Shorts sağ düymə sütunu): mətn y ≤ zona.alt, x ≤ zona.sag.
 function pozuntular(q) {
   const I = V.PLATFORMA.instagram, K = V.PLATFORMA.lent45, Z = V.PLATFORMA.zona, bad = [];
   if (q.y1 > Z.alt) bad.push(`təhlükəsiz zonanın altı (y ${Math.round(q.y1)} > ${Z.alt})`);
@@ -65,10 +65,10 @@ test("düzüm: every text in the frame stays clear of Instagram's own overlay (m
 });
 
 // Blok (sahib, 2026-12-06: «altyazı ümumiyyətlə olmasın. onda yazılar aşağı düşər. üstüstə minmək də olmaz»): xətt təhlükəsiz zonanın
-// alt sərhədindədir (1494 + 6 = 1500), başlıq xəttin üstündə (altyazı yeri yoxdur), blok altyazılı düzümdən (2 sətir 84 + aralar) aşağıdadır.
-test("düzüm: the block sits low on the safe zone's edge — the line ends at y 1500, the headline right above it; no caption slot, no source/credit line unless VIDEO_MENBE=1", () => {
+// alt sərhədindədir (1614 + 6 = 1620), başlıq xəttin üstündə (altyazı yeri yoxdur), blok altyazılı düzümdən (2 sətir 84 + aralar) aşağıdadır.
+test("düzüm: the block sits low on the safe zone's edge — the line ends at y 1620, the headline right above it; no caption slot, no source/credit line unless VIDEO_MENBE=1", () => {
   const p = V.prepare({ ...fixture, title: BASLIQLAR[1] }, { cats: [], footage: true }), b = V.blok(p);
-  assert.equal(b.lineY, 1494);
+  assert.equal(b.lineY, 1614);
   assert.equal(b.lineY + V.LF.thick, V.PLATFORMA.zona.alt);
   assert.ok(V.PLATFORMA.instagram.alt - (b.lineY + V.LF.thick) >= 40);
   assert.ok(b.headBottom === b.lineY - V.LF.headGap && !("capTop" in b) && p.menbe === false && !qutular(p).some(q => q.stil === "Small"));
@@ -97,13 +97,13 @@ test("yad örtük: a burned-in band low in the clip is pushed out of the frame �
   assert.match(VO.filtr([{ ...sil[0], y0: 0.5, y1: 0.95 }], m, W, H, blokUst, "0B1426"), /drawbox/);
   // ffmpeg (koordinator, 2026-12-06 — Marksofon): 9:16 klip artıq ekranı doldurmur, tam endədir; böyütmənin (zum — 9:16 pəncərə kəsimi
   // olan kliplərdə qalır) əvəzi: görünən pəncərə (blokun yuxarısına qədər) zolağın üstünə çəkilir — zolaq kəsimlə çıxır, panel yoxdur,
-  // yuxarıdakı loqo da pəncərədən kənardadır. Zolaq ortadadırsa (pəncərənin içində, blokun üstündə) delogo və bulanıq yamaqla silinir.
+  // yuxarıdakı loqonun görünən hissəsi silinir. Zolaq ortadadırsa (pəncərənin içində, blokun üstündə) delogo və bulanıq yamaqla silinir.
   const tl = V.timeline(p, null), clips = [{ file: "m.mp4", w: 720, h: 1280, dur: 30 }];
   const args = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "l.png", voiceFile: null, out: "o.mp4", clips, p, ortuk: { file: "m.mp4", sil } });
   const fc = args[args.indexOf("-filter_complex") + 1];
   const kh = Math.floor(V.blok(p).lineTop / 2) * 2, oy = Math.floor((0.755 * H - kh) / 2) * 2;
-  assert.ok(fc.includes(`[f0a]scale=1080:1920:flags=bicubic,crop=1080:${kh}:0:${oy}[f0o];[f0g][f0o]overlay=0:0,setsar=1[c0]`), fc.slice(0, 500));
-  assert.ok(oy + kh <= 0.755 * H && 0.12 * H < oy && !/drawbox|delogo/.test(fc), "zolaq və loqo pəncərədən kənardadır, panel yoxdur");
+  assert.ok(fc.includes(`[f0a]scale=1080:1920:flags=bicubic,crop=1080:${kh}:0:${oy}[f0o];[f0g][f0o]overlay=0:0,delogo=`), fc.slice(0, 500));
+  assert.ok(oy + kh <= 0.755 * H && 0.12 * H > oy && !/drawbox/.test(fc), "zolaq pəncərədən kənardadır, loqo silinir, panel yoxdur");
   const orta = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "l.png", voiceFile: null, out: "o.mp4", clips, p, ortuk: { file: "m.mp4", sil: [{ ...sil[0], y0: 0.5, y1: 0.62 }] } });
   const of = orta[orta.indexOf("-filter_complex") + 1];
   assert.ok(/delogo=x=\d+:y=\d+/.test(of) && /\[y0_0b\]crop=/.test(of) && !/drawbox/.test(of), "ortadakı zolaq delogo + bulanıq yamaqla silinir");
@@ -112,7 +112,7 @@ test("yad örtük: a burned-in band low in the clip is pushed out of the frame �
 // Sahibin 2026-12-06 qaydası bir yerdə («başlığa 2 sətir (şrift ona uyğunlaşsın) altyazı ümumiyyətlə olmasın. onda yazılar aşağı düşər.
 // üstüstə minmək də olmaz»), saat dondurulub: uzun başlıq 2 sətrə sığır, şrift hədlərdədir, altyazı yoxdur, hər yazı təhlükəsiz zonadadır,
 // sətirlər üst-üstə minmir, yazı kadrla kəsişmir (tam en kadrın altı ≤ blokun yuxarısı ≤ hər yazının yuxarısı).
-test("2026-12-06: long headline in ≤ 2 lines, size within 64…120, no caption, every text in the safe zone, lines never overlap, text never on the frame", () => {
+test("2026-12-06: long headline in ≤ 2 lines, size within 64…88, no caption, every text in the safe zone, lines never overlap, text never on the frame", () => {
   const { mock } = require("node:test");
   mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-06T10:00:00Z") });
   try {
@@ -136,7 +136,7 @@ test("2026-12-06: long headline in ≤ 2 lines, size within 64…120, no caption
       // Yazı kadrla kəsişmir: tam en kadrı (720×1088, 720×900) blokun yuxarısına (lineTop) qədərdir, hər yazı ondan aşağıdadır.
       for (const [w, h] of [[720, 1088], [720, 900]]) {
         const m = V.tamEnXerite({ w, h, blokUst: b.fadeTop, kadrAlt: b.lineTop });
-        assert.ok(m.kh <= b.lineTop, `${w}×${h}: kadrın altı ${m.kh} > ${b.lineTop}`);
+        assert.ok((m.kh ?? m.sy - m.oy) === Math.floor(b.lineTop / 2) * 2, `${w}×${h}: kadrın altı ${m.kh} > ${b.lineTop}`);
       }
       for (const q of qs) assert.ok(q.y0 >= b.lineTop, `${q.stil} «${q.metn}» kadrın üstündədir (y ${Math.round(q.y0)} < ${b.lineTop})`);
     }

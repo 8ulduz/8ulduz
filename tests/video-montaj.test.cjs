@@ -40,14 +40,14 @@ test("montaj: a clip too short for 3 sentences goes without narration (original 
   assert.deepEqual(s.map(x => `${x.grup}/${x.qol}/${x.n}`), ["3/oxunus/1", "3/qisa-klip/1"], "qısa klip A/B-yə qatılmır");
 });
 
-// Başlıq 2 sətir (sahib, 2026-12-06: «başlığa 2 sətir (şrift ona uyğunlaşsın)»): ölçü 120–64, sığmayan başlıq kəsilmir — video hazırlanmır.
-test("montaj: the headline is at most 2 lines at the largest size that fits (120…64), the short headline stands in when the full one does not fit, never «…»", () => {
-  assert.deepEqual([V.BASLIQ.max, V.BASLIQ.min, V.BASLIQ.setir], [120, 64, 2]);
+// Başlıq 2 sətir (sahib, 2026-12-06: «başlığa 2 sətir (şrift ona uyğunlaşsın)»): ölçü 88–64, sığmayan başlıq kəsilmir — video hazırlanmır.
+test("montaj: the headline is at most 2 lines at the largest size that fits (88…64), the short headline stands in when the full one does not fit, never «…»", () => {
+  assert.deepEqual([V.BASLIQ.max, V.BASLIQ.min, V.BASLIQ.setir], [88, 64, 2]);
   const p = V.prepare({ ...fixture, title: "Gəncədə avtobus aşıb" }, { cats: [], footage: true });
-  assert.equal(p.head.size, 120);
+  assert.equal(p.head.size, 88);
   const uzun = "Bakıda sosial şəbəkələrdə avtomobillərin sərfəli şərtlərlə satışı adı ilə vətəndaşları aldadan şəxs polis tərəfindən saxlanılıb";
   const q = V.prepare({ ...fixture, title: uzun, qisa: "Avtomobil satışı adı ilə dələduzluq" }, { cats: [], footage: true });
-  assert.ok(q.head.size >= 96 && q.head.lines.length <= 2 && !q.head.lines.join(" ").includes("…"));
+  assert.ok(q.head.size === 88 && q.head.lines.length <= 2 && !q.head.lines.join(" ").includes("…"));
   assert.throws(() => V.prepare({ ...fixture, title: uzun, qisa: "" }, { cats: [], footage: true }), e => e.qapi === true, "qısa başlıq yoxdursa kəsilmir — video hazırlanmır");
   // Blok yeni ölçüdə də kadrın içində, başlığın altı xəttin üstündədir.
   const b = V.blok(q);

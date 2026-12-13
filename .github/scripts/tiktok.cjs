@@ -84,7 +84,7 @@ function options(env = process.env) {
     // Şərh/duet/stitch: heç biri öz-özünə açılmır (UX qaydası), yalnız sahibin açdığı və hesabın bağlamadığı.
     allow: new Set(String(env.TIKTOK_INTERACTIONS || "").toLowerCase().split(/[\s,;]+/).filter(x => INTERACTIONS.includes(x))),
     // TikTok: hesaba gündə ~15 API postu (bütün tətbiqlər birlikdə); qaralama (inbox) 24 saatda ən çox 5 (gözləyən).
-    maxDay: Math.min(num(env.TIKTOK_MAX_DAY, mode === "inbox" ? 5 : 10), mode === "inbox" ? 5 : 15),
+    maxDay: env.GUNLUK_PLAN === "1" && mode !== "inbox" ? require("./gunluk-plan.cjs").plan.tiktok.max : Math.min(num(env.TIKTOK_MAX_DAY, mode === "inbox" ? 5 : 10), mode === "inbox" ? 5 : 15),
     maxInbox: Math.min(num(env.TIKTOK_MAX_DAY, 5), 5),
     minGapMin: num(env.TIKTOK_MIN_GAP_MIN, 60),
     maxAgeH: num(env.TIKTOK_MAX_AGE_H, 12),
@@ -338,7 +338,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
       // Düstur (sahib, 2026-11-30): gündə 5 qaralamanın yerini günün ən güclüləri tutur — qaynar hadisə və Azərbaycan hadisəsi; dünya, X və
       // hesab videosu TikTok-a getmir (qaynar hadisə istisnadır). Söndürmək: TIKTOK_DUSTUR=0.
       // Sahibin seçimi (video.json sahib: 1; sahib, 2026-12-01: «… bütün hesablarda paylaşılar») da istisnadır.
-      || (["dunya", "x", "hesab"].includes(m.kind) && !m.qaynar && !m.sahib && !m.sinaq && !opt.el && env.TIKTOK_DUSTUR !== "0" ? "düstur: TikTok-a yalnız qaynar və Azərbaycan hadisəsi gedir (TIKTOK_DUSTUR=0 söndürür)" : "");
+      || (env.GUNLUK_PLAN !== "1" && ["dunya", "x", "hesab"].includes(m.kind) && !m.qaynar && !m.sahib && !m.sinaq && !opt.el && env.TIKTOK_DUSTUR !== "0" ? "düstur: TikTok-a yalnız qaynar və Azərbaycan hadisəsi gedir (TIKTOK_DUSTUR=0 söndürür)" : "");
     if (why) { res.skipped.push([id, why]); ctx.log(`tiktok: ötürülür (${why}) — ${name}`); continue; }
     const h = "h:" + sha(buf), t = titleKey(m.title);
     if (!prev && (posted[h] || (!m.sinaq && posted[t]))) { ctx.log(`tiktok: bu video (və ya bu başlıq) artıq paylaşılıb — ${name}`); continue; }
@@ -367,7 +367,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   if (!list.length) return res;
   const gunPlan = env.GUNLUK_PLAN === "1" ? require("./gunluk-plan.cjs") : null;
   const bolgu = gunPlan?.bolgu("tiktok", state, now);
-  if (gunPlan && (!opt.el || opt.sonra)) {
+  if (gunPlan) {
     gunPlan.sirala(list, bolgu);
     const i = list.findIndex(v => v.m.sinaq || !gunPlan.saxla(bolgu, v.m));
     if (i > 0) list.unshift(...list.splice(i, 1));
@@ -377,12 +377,19 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   // «Sonra göndər» (video-sonra.cjs): sahibin elementi (və sonra rejimi) fasilə/hədd/ara səbəbindən ötürüləndə növbəyə yazılır,
   // video-yeniden aranın boşalacağı vaxta planlanır.
   const son = VTK.xeberSon(list[0].m, env);
-  const sonra = (sebeb, gozle) => son == null && VSN.planla(state, { run: VSN.isOf(env), net: "tiktok", m: { ...list[0].m, id: list[0].id }, sebeb, gozle, env, fetch: f, log: ctx.log, now, hamisi: opt.sonra });
+  const sonra = (sebeb, gozle) => {
+    if (son != null) return;
+    const { m, id } = list[0];
+    const planli = gunPlan && (sebeb === "ara" || sebeb.startsWith("gündəlik plan üzrə")) &&
+      gunPlan.tekrarYer(bolgu, state, "tiktok", m, now, gozle);
+    return VSN.planla(state, { run: VSN.isOf(env), net: "tiktok", m: { ...m, id, ...(planli ? { pay: gunPlan.nov(m) } : {}) },
+      sebeb, gozle, env, fetch: f, log: ctx.log, now, hamisi: opt.sonra || planli });
+  };
   if (pause > sec && !list[0].m.sinaq) { ctx.log(`tiktok: TikTok həddinə görə fasilə, ${Math.ceil((pause - sec) / 60)} dəq qalıb`); await sonra("fasilə", Math.ceil((pause - sec) / 60)); return res; }
   const day = live(state, sec), lastAgo = Math.round((sec - (state.last || 0)) / 60), v = list[0];
-  if (gunPlan && !v.m.sinaq && (!opt.el || opt.sonra)) {
+  if (gunPlan && !v.m.sinaq) {
     const why = gunPlan.saxla(bolgu, v.m);
-    if (why) { ctx.log("tiktok: " + why); if (bolgu.deq >= 480 && bolgu.n < bolgu.p.max) await sonra(why, 60); return res; }
+    if (why) { ctx.log("tiktok: " + why); if (bolgu.say[gunPlan.nov(v.m)] < bolgu.yer[gunPlan.nov(v.m)] && bolgu.deq >= 480 && bolgu.n < bolgu.p.max) await sonra(why, 60); return res; }
   }
   if (day.length >= opt.maxDay) { ctx.log(`tiktok: 24 saatda ${day.length} video getdi (hədd ${opt.maxDay}) — növbəti sonra`); await sonra("gündəlik hədd", 60); return res; }
   if (!v.m.sinaq && !v.m.tecili && !son && (!opt.el || opt.sonra) && lastAgo < opt.minGapMin) { ctx.log(`tiktok: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); await sonra("ara", opt.minGapMin - lastAgo); return res; }
@@ -518,7 +525,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   }
   if (init.code !== "ok" || !init.data.publish_id || !init.data.upload_url) { stop(init.code === "ok" ? { ...init, code: "cavab_natamam" } : init); return res; }
   ctx.mask(init.data.upload_url);   // yükləmə ünvanı açar kimidir (youtube.cjs sessiya ünvanı kimi)
-  const entry = posted[v.id] = { t: sec, ...(gunPlan ? { pay: gunPlan.nov(v.m) } : {}), s: "init", p: String(init.data.publish_id), n: v.name, v: mode === "inbox" ? "inbox" : privacy, a: (posted[v.id]?.a || 0) + 1 };
+  const entry = posted[v.id] = { t: sec, ...(gunPlan ? (v.m.sinaq ? { sinaq: true } : { pay: gunPlan.nov(v.m) }) : {}), s: "init", p: String(init.data.publish_id), n: v.name, v: mode === "inbox" ? "inbox" : privacy, a: (posted[v.id]?.a || 0) + 1 };
   posted[v.h] = posted[v.t] = { t: sec };
   state.last = sec;
   entry.run = VSN.isOf(env);

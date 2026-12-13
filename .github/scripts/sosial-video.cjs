@@ -83,8 +83,8 @@ function options(env = process.env) {
     minSources: num(env.VIDEO_MIN_SOURCES, num(env.SOCIAL_MIN_SOURCES, dil().lent.min_menbe)),
     maxAgeH: num(env.VIDEO_MAX_AGE_H, 3),
     // Sahib, 2026-11-24: «öz video sayımızı 10 dəfə artırmaq lazımdır» (30 dəqiqə, gündə 30); 2026-11-29: saatda 3–4 (15 dəqiqə, gündə 64).
-    gapMin: num(env.VIDEO_MIN_GAP_MIN, kohne(env) ? 30 : 15),
-    perDay: num(env.VIDEO_GUNDE, kohne(env) ? 30 : 64),
+    gapMin: env.GUNLUK_PLAN === "1" ? 15 : num(env.VIDEO_MIN_GAP_MIN, kohne(env) ? 30 : 15),
+    perDay: env.GUNLUK_PLAN === "1" ? 64 : num(env.VIDEO_GUNDE, kohne(env) ? 30 : 64),
     from: Number.isInteger(from) ? from : 8, to: Number.isInteger(to) ? to : 23,
   };
 }
@@ -311,8 +311,13 @@ function saatHeddi(state, net, postlar, now, env) {
 function fbNovbe(state, now, x, env = process.env) {
   if (kohne(env)) return "";
   const sec = now / 1000, ts = Object.values(state?.facebook || {}).map(Number).filter(t => sec - t < 86400);
-  const hedd = num(env.FB_GUNDE, 30);
+  const hedd = env.GUNLUK_PLAN === "1" ? 30 : num(env.FB_GUNDE, 30);
   if (ts.length >= hedd) return `Facebook: 24 saatda ${ts.length} Reels (hədd ${hedd})`;
+  // Gündəlik bölgü yerləri hər rubrikaya ayrıca saxlayır.
+  if (env.GUNLUK_PLAN === "1") {
+    const gp = require("./gunluk-plan.cjs");
+    return gp.saxla(gp.bolgu("facebook", state, now), x);
+  }
   // Yer sırası (sahib, 2026-12-03: «FB və YT-də sahib → AZ → qalanı»; koordinator, 2026-12-06, «E»): 30-luq hədd ilk gələnə getmir —
   // gündüz dünya/X dolduranda axşamın Azərbaycan və sahib videosu Facebook-a getmirdi. YouTube-dakı kimi son yerlər saxlanır:
   //   qaynar — həddə qədər; sahibin seçimi (sahib, tam, əl ilə) — hədd − 1-ə qədər (1 yer qaynara); Azərbaycan (az-movzu.cjs azMovzu —
@@ -1001,8 +1006,10 @@ async function sahibSec({ now, state, env, fetch: f, policy, dir, log, post, haz
   // Kanal elementi (sahibin botu): kanal yolunun əl ilə seçimi — yalnız siyahıdakı mənbələrin öz kanalı/hesabı, bütün qapılarla.
   // Təkrar cəhd (n ≥ 1: əvvəlki cəhd rədd olunub) Gemini cavab keşindən oxumur: eyni sorğunun eyni (rədd olunmuş) cavabı keşdən gəlib hər
   // cəhdi eyni səbəblə bağlayırdı (birazmedellin 2128377421598425255: 103 simvollu başlıq keşdən 3 dəfə gəldi). GEMINI_KES=0 — keş nə oxunur, nə yazılır.
-  const envC = Number(state.sq?.[it.id]?.n) >= 1 && env.GEMINI_KES !== "0" ? { ...env, GEMINI_KES: "0" } : env;
-  if (envC !== env) log(`video: sahibin növbəsi — ${it.id}: təkrar cəhd (${state.sq[it.id].n}-ci rədd olunub) — Gemini cavab keşi keçilir`);
+  // Botla yenidən göndəriləndə əvvəlki rədd sayı artıq sıfırlanmış ola bilər.
+  const tekrar = it.tekrarBot || Number(state.sq?.[it.id]?.n) >= 1;
+  const envC = tekrar && env.GEMINI_KES !== "0" ? { ...env, GEMINI_KES: "0" } : env;
+  if (envC !== env) log(`video: sahibin növbəsi — ${it.id}: təkrar cəhd — Gemini cavab keşi keçilir`);
   // Sahibin istisnası (topics.cjs sahibIzin; sahib, 2026-12-11): botla sahibin özünün göndərdiyi X videosu seçim vaxtı Azərbaycan və
   // rəhbərliyi mövzusunda xarici mənbə qaydasından keçir (bağlı sayt və müxalifət yoxlamaları qalır); xeber.json-a sahibBot yazılır.
   const izin = it.bot && it.tur !== "kanal" && /^\d{5,25}$/.test(String(it.id)), izinEvvel = process.env.SAHIB_IZIN_ID;
@@ -2134,16 +2141,24 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
     if (!x) log("video: əl ilə seçilən X paylaşımı hazırlanmadı (səbəb yuxarıda) — başqa video seçilmir");
     return x;
   }
+  const esas = !only && post && env.VIDEO_XEBER_CANLI === "1" && ["", "avtomatik"].includes(tur);
+  const gunPlan = env.GUNLUK_PLAN === "1" && esas ? require("./gunluk-plan.cjs") : null;
+  const pay = gunPlan?.bolgu("instagram", state, now);
+  const yerVar = k => !pay || pay.sira.includes(k);
+  if (pay) {
+    log("video: Instagram gündəlik bölgü " + JSON.stringify(pay.say) + " / " + JSON.stringify(pay.yer) + ", sıra " + pay.sira.join(", "));
+    if (!pay.sira.length) return null;
+  }
   // Təcili xəbər (video-tecili.cjs; sahib, 2026-12-09: «ilk çıxandan 1-5 dəqiqədə»): sahibin növbəsindən, qaynar hadisədən, fasilədən və
   // düsturdan əvvəl. Gecə və 24 saatlıq hədd qalır (due, fasiləsiz); qapılar ortukluSec-də və montajda dəyişmir.
-  if (!only && post && ["", "avtomatik"].includes(tur)) {
+  if (yerVar("az") && !only && post && ["", "avtomatik"].includes(tur)) {
     const tx = await teciliSec({ articles, env, now, state, f, policy, cats, dir, log, arxiv, opt, post, menbe, kadr, sekil, kanal, tur, evez });
     if (tx) return tx;
   }
   // Qaynar hadisə: fasilə və mənbə həddi gözlənmir (qaynarlar, qaynarDue). Mənbənin öz faylı yoxdursa (yalnız real kadr) hadisə
   // QAYNAR_TEKRAR_DEQ dəqiqə yenidən sınanmır (state.qy), adi seçim davam edir.
   const qo = qaynarOptions(env);
-  if (!only && post && qo.on && ["", "avtomatik", "xeber"].includes(tur) && env.MENBE_VIDEO !== "0") {
+  if (yerVar("az") && !only && post && qo.on && ["", "avtomatik", "xeber"].includes(tur) && env.MENBE_VIDEO !== "0") {
     // Saatda ən çox 4 (dustur): saat doludursa qaynar hadisə də gələn saatın ilk yerini gözləyir.
     const qD = dustur(state, now, env), dolu = qD?.dolu ? qD.izah : "";
     const hot = qaynarlar(articles, now, state, opt, qo), why = hot.length ? qaynarDue(state, now, opt, qo) || dolu : "";
@@ -2162,7 +2177,6 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
 
   // Canlı avtomatik seçimdə əvvəl təzə xəbər. Əvvəlki rubrikanın fasiləsi xəbəri köhnəltməsin.
   // Gecə, gündəlik limit, platformanın məhdudiyyəti, saatın həddi və Gemini ehtiyatı qalır.
-  const esas = !only && post && env.VIDEO_XEBER_CANLI === "1" && ["", "avtomatik"].includes(tur);
   const xArgs = { articles, env, now, state, f, policy, cats, dir, log, arxiv, only, opt, post, menbe, kadr, sekil, memo: new Map() };
   const yerli = async () => {
     if (env.MENBE_VIDEO !== "0") {
@@ -2178,7 +2192,7 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
     if (why) { log("video: " + (why === true ? "saatın həddi dolub" : why)); return null; }
     if (!kvotaTemp(now, env)?.az) {
       // Sahibin təcili videosu adi rubrikalardan əvvəl yoxlanır. Qaynar hadisə və ümumi limitlər qüvvədədir.
-      if (env.SAHIB_NOVBE !== "0" && env.SAHIB_FASILE !== "0" && env.SAHIB_BOT_FAYL) {
+      if (yerVar("sahib") && env.SAHIB_NOVBE !== "0" && env.SAHIB_FASILE !== "0" && env.SAHIB_BOT_FAYL) {
         const { oncelik } = require("./sahib-bot.cjs");
         const items = VD.sahibOxu(undefined, { env });
         if (items.some(it => oncelik(it, now))) {
@@ -2190,11 +2204,60 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
           if (sx) { log("video: sahibin təcili tapşırığı seçildi"); return sx; }
         }
       }
+      // Əsas xəbər, dünya və maraqlı videolar üçün eyni gündəlik sıra.
+      // Növbədəki rubrikada uyğun namizəd yoxdursa yalnız boş payı olan rubrikaya keç.
+      if (pay) {
+        const tp = kvotaTemp(now, env);
+        const args = { now, state, env, fetch: f, policy: xarici, dir, log, post };
+        for (const k of pay.sira) {
+          if (evez?.n && k !== "az") continue;
+          if (k === "az") {
+            const r = await yerli();
+            if (r.x || r.dur) return r.x || null;
+            const q = await xeberSec(xArgs, false);
+            if (q.x || q.dur) return q.x || null;
+            if (app?.CITIES && dil().hava && !havaDue(state, now, havaOptions(env)) && !(dayan && VB.blokSebebi({ tur: "hava" }, dayan, now))) {
+              const x = await havaSec({ app, now, state, env, fetch: f, policy, dir, log, post, arxiv });
+              if (x) return x;
+            }
+          } else if (k === "sahib") {
+            if (env.SAHIB_NOVBE === "0" || env.SAHIB_FASILE === "0") continue;
+            const x = await sahibSec({ ...args, hazirla: xvideo, articles, kanalHazirla: kanal, kanalPolicy: policy });
+            if (x) return x;
+          } else if (!due(state, now, opt)) {
+            if (k === "dunya") {
+              if (tp?.dx || !dil().dunya || VD.due(state, now, VD.options(env))) continue;
+              const x = await dunyaSec({ ...args, cats, hazirla: dunya });
+              if (x) return x;
+            } else {
+              if (VKN.options(env).on && !VKN.due(state, now, VKN.options(env))) {
+                const x = await kinoSec({ ...args, tur, hazirla: kino });
+                if (x) return x;
+              }
+              if (!tp?.dx && Object.keys(dil().x?.movzular || {}).length && !VD.xDue(state, now, VD.xOptions(env))) {
+                const x = await xSec({ ...args, hazirla: xvideo });
+                if (x) return x;
+              }
+              if (!tp?.hesab) {
+                const x = await hesabSec({ ...args, tur, hazirla: hesab });
+                if (x) return x;
+              }
+              if (!maraqliDue(state, now, maraqliOptions(env), true)) {
+                const x = await maraqliSec({ ...args, policy, hazirla: maraqli });
+                if (x) return x;
+              }
+            }
+          }
+        }
+        log("video: boş gündəlik paylara uyğun namizəd yoxdur");
+        return null;
+      }
       const r = await yerli();
       if (r.x || r.dur) return r.x || null;
       const q = await xeberSec(xArgs, false);
       if (q.x || q.dur) return q.x || null;
     }
+    if (pay) return null;
     log("video: uyğun əsas xəbər yoxdur — qalan yer digər rubrikalar üçündür");
   }
   // Hava videosunun mətnləri (video-hava.cjs: şəhər adlarının şəkilçiləri, külək, xəbərdarlıq) azərbaycancadır: yalnız profildə hava: true.
@@ -2210,11 +2273,8 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
       if (tur === "hava") return null;
     }
   }
-  const gunPlan = env.GUNLUK_PLAN === "1" && esas ? require("./gunluk-plan.cjs") : null;
-  const pay = gunPlan?.bolgu("instagram", state, now);
-  const sahibVaxti = !pay || pay.bal("sahib") > 0 || pay.geri || pay.deq >= 1380;
   // Canlı seçimdə sahibin növbəsi yalnız xəbər tapılmayanda yoxlanır.
-  if (sahibVaxti && !only && ["", "avtomatik"].includes(tur) && env.SAHIB_NOVBE !== "0" && env.SAHIB_FASILE !== "0" && !kvotaTemp(now, env)?.az && !dustur(state, now, env)?.dolu) {
+  if (!only && ["", "avtomatik"].includes(tur) && env.SAHIB_NOVBE !== "0" && env.SAHIB_FASILE !== "0" && !kvotaTemp(now, env)?.az && !dustur(state, now, env)?.dolu) {
     const dw = post ? due(state, now, opt) : "";
     if (!dw || /^son video /.test(dw)) {
       const sx = await sahibSec({ now, state, env, fetch: f, policy: xarici, dir, log, post, hazirla: xvideo, articles, kanalHazirla: kanal, kanalPolicy: policy });
@@ -2264,7 +2324,6 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
     const azYalniz = () => Boolean(evez?.n);
     let azYazildi = false;
     const azSetri = () => { if (!azYazildi) log(`video: kanal klipi örtüyə görə atıldı (${evez.n}) — bu dövrədə yalnız Azərbaycan namizədi sınanır`); azYazildi = true; };
-    if (pay && pay.bal("maraqli") > pay.bal("dunya")) D.sira = D.sira.map(k => k === "dx" ? "hesab" : k === "hesab" ? "dx" : k);
     for (const nov of D.sira) {
       if (nov === "az" && (esas || tp?.az)) continue;
       if (nov !== "az" && azYalniz()) { azSetri(); continue; }
@@ -2281,17 +2340,12 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
           else log(`video: ${why}`);
         }
         if (tp?.dx) continue;
-        const dunyaOnce = pay && pay.bal("dunya") > pay.bal("maraqli") && dil().dunya;
-        if (dunyaOnce && !VD.due(state, now, VD.options(env))) {
-          const x = await dunyaSec({ now, state, env, fetch: f, policy: xarici, cats, dir, log, post, hazirla: dunya });
-          if (x) return x;
-        }
         if (xVarD) {
           const why = VD.xDue(state, now, VD.xOptions(env));
           if (!why) { const x = await xSec({ now, state, env, fetch: f, policy: xarici, dir, log, post, hazirla: xvideo }); if (x) return x; }
           else log(`video: ${why}`);
         }
-        if (!dunyaOnce && dil().dunya) {
+        if (dil().dunya) {
           const why = VD.due(state, now, VD.options(env));
           if (!why) { const x = await dunyaSec({ now, state, env, fetch: f, policy: xarici, cats, dir, log, post, hazirla: dunya }); if (x) return x; }
           else log(`video: ${why}`);

@@ -132,7 +132,7 @@ function fitHeadline(title, sizes = [96, 88, 80, 72, 66, 60], maxH = L.headMaxH,
 // düşər. üstüstə minmək də olmaz.»). Ölçü başlığı ən çox BASLIQ.setir sətrə (eni FOOT_W) sığdıran ən böyük ölçüdür, BASLIQ.max–BASLIQ.min
 // arasında. Ən kiçik ölçüdə də sığmırsa başlıq yoxdur (null): kəsilmir, «…» qoyulmur — qısa başlığı yaradan yer (video-ssenari.cjs
 // qisaSigan) yenisini istəyir, montaj sığmayan başlıqla video hazırlamır (prepare — qapiXeta).
-const BASLIQ = { setir: 2, max: 120, min: 64, addim: 4 };
+const BASLIQ = { setir: 2, max: 88, min: 64, addim: 4 };
 const BASLIQ_OLCU = Array.from({ length: (BASLIQ.max - BASLIQ.min) / BASLIQ.addim + 1 }, (_, i) => BASLIQ.max - i * BASLIQ.addim);
 function basliqSigir(t, w = FOOT_W) {
   const m = clean(t);
@@ -708,17 +708,11 @@ function abuneCagiris(dlg, out, sag, cy) {
 // video): blok kadrın 23%-i idi, tünd keçid isə y 867-dən kadrın sonuna qədər — 55%; mənbə sətrindən aşağısı (~22%) ~95% tünd idi və
 // orada heç nə yazılmırdı (şəbəkənin öz yazısının öz kölgəsi var). İndi: loqo 56 → 44, başlıq 68 → 56 (uzunsa 52, 48; ən çox 3
 // sətir 48-lə), altyazı 46 → 42, aralar kiçik, mətn x ≤ 880 (düymələrə dəymir); keçid yalnız blokun arxasındadır (fadeEnd-ə qədər).
-// Başlıq 2 dəfə böyük (sahib, 2026-11-29: «digər hesablardakı kimi əsas qısa yazının şrifti indikindən 2 dəfə böyük olsun»): 56/52/48 → 112/104/96,
-// 3 sətrə qədər; sığmırsa qısa başlıq (ssenarinin «qisa»-sı), o da yoxdursa ölçü 88-dən 48-ə qədər enir — «…» olmasın.
-// Blok aşağı (sahib, 2026-11-29, Instagram-da «Şamaxı» videosunun ekran şəkli ilə: «işarələdiyim hissələrdən istifadə edib aşağı çəkə
-// bilərikmi yazıları?») və mənbə sətri yoxdur («heç harda saxlama»; VIDEO_MENBE=1 qaytarır). Ölçü (həmin şəkil, 610×1356, miqyas 0,615):
-// Instagram-ın hesab sətri kadrda y ≈ 1697-dən, düymə sütunu x ≈ 925-dən (y ≈ 1155-dən aşağı), hündür telefonda yanlardan ~44 px kəsilir.
-// Lentin 4:5 kəsiyi y 1635-də bitir: altyazı ondan yuxarıda qalır (PLATFORMA.lent45), xətt 1645-də (Instagram-a ~50 px). Xətt 1560 → 1645,
-// aralar sıxdır (başlıq sətirləri HEAD_LH ilə, ayrı-ayrı yazılır). Ölçülər və maskalar: PLATFORMA (testdə kadrın hər mətni yoxlanır).
+// Nümunədəki «Avadanlıq ağacları ölçüb budaqlarını təmizlədi» başlığı 88 ölçüdə iki sətrə sığır.
 // Altyazısız blok (sahib, 2026-12-06): başlıq xəttə qədər aşağı düşür (headGap), xətt platformaların təhlükəsiz zonasının alt sərhədindədir
 // (PLATFORMA.zona.alt − thick). Başlığın ölçüsü BASLIQ-dadır; LF.iri — tam başlığın qısa başlıqdan üstün tutulduğu ən kiçik ölçü.
-const LF = { lineY: 1494, lineX: 60, textX: 100, right: 880, thick: 6, corner: 40, logoH: 44, logoGap: 12, headGap: 20, srcGap: 18,
-  iri: 96, fade: 120, fadeLayers: 9, fadeEnd: 1664, fadeOut: 14, fadeAlpha: "&HD4&",
+const LF = { lineY: 1614, lineX: 60, textX: 100, right: 880, thick: 6, corner: 40, logoH: 44, logoGap: 12, headGap: 20, srcGap: 18,
+  iri: 88, fade: 120, fadeLayers: 9, fadeEnd: 1784, fadeOut: 14, fadeAlpha: "&HD4&",
   // Sonluqda loqo ortada, böyük (blokdakı loqo onunla birlikdə söner): «8ulduz.az» (şəkil), altında qısa narıncı xətt.
   outroLogoY: 470, outroLogoH: 100 };
 const FOOT_W = LF.right - LF.textX;   // blokda mətnin eni (780 = CAPF.w)
@@ -736,10 +730,9 @@ const headStep = p => Math.round(p.head.size * HEAD_LH);
 //     daha sərt reklam variantı alt 35% (672 px; socialync.io, «Facebook Reels safe zones»);
 //   TikTok In-Feed: sağda düymə sütunu ~180 px (y 840-dan aşağı), alt 660 px reklam üçün (socialync.io, TikTok-un zip şablonları);
 //   YouTube Shorts: sağ 192 px, alt 672 px (Google-un vertical video şablonu, services.google.com/fh/files/misc/universalsafezones-youtube.pdf).
-// Seçim: yazının altı y ≤ 1500 (altdan 420 px = 21,9%; Meta-nın Reels zonası, koordinatorun «alt 20–25%»-i), sağda x ≤ 880 (sağdan 200 px ≥
-// Shorts 192, TikTok 180). Reklamın 35%-i bizim blokun yarısını kadrın ortasına qaldırardı — adi postda hesab sətri və 2 sətir mətn 420 px-ə sığır.
+// Blok 120 px aşağı çəkildi. Xətt 4:5 kəsiyindən 15 px, hesab sətrindən 77 px yuxarıda bitir.
 const PLATFORMA = {
-  zona: { alt: 1500, sag: 880, olcu: "Meta Reels: altdan 420 px (Ignite Social Media); sağ: TikTok ~180 px (socialync.io), Shorts 192 px (Google şablonu)" },
+  zona: { alt: 1620, sag: 880, olcu: "Meta Reels: altdan 300 px; sağ: TikTok ~180 px (socialync.io), Shorts 192 px (Google şablonu)" },
   instagram: { alt: 1697, sag: { x: 925, y: 1155 }, yan: 44, olcu: "sahibin ekran şəkli, 2026-11-29 (qısa post mətni ilə)" },
   lent45: { alt: 1635, olcu: "Instagram lentində Reels 4:5 kəsiklə (y 285–1635)" },
   reklam: { ust: 269, alt: 1248, yan: 65, olcu: "Meta Reels reklam təlimatı (14/35/6%) — adi post üçün deyil, müqayisə üçün" },
@@ -1381,7 +1374,58 @@ function klipSesAraligi(tl) {
   const ku = Number(tl?.voiceCut?.keepUntil), ks = Number(tl?.klipSon);
   return Number.isFinite(ku) && Number.isFinite(ks) && ks - ku >= 1.5 ? [Math.round(ku * 100) / 100, Math.round(ks * 100) / 100] : null;
 }
-function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = null, p = null, origAudio = "", ortuk = null, uz = null, klipSes = "", dublaj = null, tecili = false }) {
+// Sonluq və donmuş son kadr real görüntü müddətinə daxil deyil.
+const GORUNTU_MIN_S = 15;
+function goruntuMuddeti(dur, tl) {
+  const s = Math.min(dur, tl.klipSon ?? tl.outro[0], tl.outro[0]);
+  if (!(s >= GORUNTU_MIN_S)) throw qapiXeta(`görüntü çox qısadır (${s.toFixed(1)} s), sonluqsuz ən az ${GORUNTU_MIN_S} s lazımdır`);
+  return s;
+}
+
+// Yalnız ekranda qalan real kadr. Fon, başlıq və eyni yerə düşən təkrar yamaqlar ölçünü şişirtmir.
+function goruntuSahe(c, alt) {
+  const m = c.tamEn ? tamEnXerite(c) : { sx: W, sy: H, ox: 0, oy: 0 };
+  const x = Math.max(0, -m.ox), y = Math.max(0, -m.oy);
+  const w = Math.min(W, m.sx), h = Math.min(alt - y, m.kh || m.sy);
+  if (w * h < W * H * 0.25) throw qapiXeta("əsas görüntü ekranın dörddə birindən azdır");
+  const panel = Number(c.ortuk?.match(/drawbox=x=0:y=(\d+)/)?.[1] ?? H);
+  const ortuk = [...(c.yamaq || []), { x: 0, y: panel, w: W, h: H - panel }];
+  let hamisi = 0, merkez = 0;
+  for (let i = 0; i < 40; i++) for (let j = 0; j < 40; j++) {
+    const a = x + w * (i + 0.5) / 40, b = y + h * (j + 0.5) / 40;
+    if (!ortuk.some(q => a >= q.x && a < q.x + q.w && b >= q.y && b < q.y + q.h)) continue;
+    hamisi++;
+    if (i >= 10 && i < 30 && j >= 10 && j < 30) merkez++;
+  }
+  if (hamisi > 1600 * 0.22 || merkez > 400 * 0.30)
+    throw qapiXeta("əsas görüntünün çox hissəsi bulanıqlaşdırılır və ya bağlanır");
+  return { x, y, w, h };
+}
+
+// Hazır videonun səkkiz anında əsas görüntünün parlaqlığını, kontrastını və detalını ölç.
+function goruntuYoxla(file, s, { x, y, w, h }) {
+  const n = 8, en = 160, olcu = en * 90;
+  const r = spawnSync("ffmpeg", ["-v", "error", "-t", String(s), "-i", file, "-an", "-vf",
+    `fps=${n / s},crop=${w}:${h}:${x}:${y},scale=${en}:90,format=gray`, "-frames:v", String(n), "-f", "rawvideo", "-"],
+    { timeout: 45000, killSignal: "SIGKILL" });
+  if (r.status !== 0 || r.stdout.length !== n * olcu) throw new Error("Görüntünün keyfiyyəti yoxlanmadı");
+  let aydin = 0;
+  for (let k = 0; k < n; k++) {
+    const f = r.stdout.subarray(k * olcu, (k + 1) * olcu);
+    let isiq = 0, cem = 0, kv = 0, detal = 0;
+    for (let i = 0; i < f.length; i++) {
+      const v = f[i];
+      if (v >= 40) isiq++;
+      cem += v;
+      kv += v * v;
+      if ((i % en && Math.abs(v - f[i - 1]) >= 12) || (i >= en && Math.abs(v - f[i - en]) >= 12)) detal++;
+    }
+    if (isiq / olcu >= 0.12 && kv / olcu - (cem / olcu) ** 2 >= 144 && detal / olcu >= 0.015) aydin++;
+  }
+  if (aydin < 6) throw qapiXeta(`əsas görüntü qaranlıq və ya qeyri-aydındır (${aydin}/8 aydın kadr)`);
+}
+
+function ffmpegArgs({ saheYaz, tl, assFile, logo, voiceFile, out, clips = [], focus = null, p = null, origAudio = "", ortuk = null, uz = null, klipSes = "", dublaj = null, tecili = false }) {
   const D = tl.duration.toFixed(2);
   // Yad örtük (video-ortuk.cjs, sahib 2026-11-29): mənbə klipində kəsmə yeri örtükdən yayınır, qalan loqo/su nişanı delogo ilə silinir,
   // bizim blokun altına düşən zolaq qeyri-şəffaf fonla örtülür.
@@ -1394,6 +1438,11 @@ function ffmpegArgs({ tl, assFile, logo, voiceFile, out, clips = [], focus = nul
   let plan = shotPlan(clips, tl).map(c => (focus && uzSigir(c, uzOf(c), planOf(c)) ? { ...c, cx: focus(c) } : c)).map(c => cerceve(c, uzOf(c), planOf(c)))
     .map(c => (c.tamEn && p ? { ...c, blokUst: blok(p).fadeTop, kadrAlt: blok(p).lineTop } : c))
     .map(c => (c.file !== ortuk?.file || (!silOf(c).length && !ortuk?.danisiq?.length) || !(c.w > 0 && c.h > 0) ? c : ortukKlip(c, { ...ortuk, sil: silOf(c) }, p)));
+  if (saheYaz) {
+    const alt = blok(p).lineTop;
+    const saheler = plan.map(c => goruntuSahe(c, alt));
+    saheYaz(saheler[0]);
+  }
   const args = ["-hide_banner", "-loglevel", "error", "-y"];
   let bg;
   if (plan.length) {
@@ -1555,7 +1604,7 @@ function storyFields(a) {
   const text = clean(a.text || "") || clean(a.summary || "");
   return { id: a.id, own: true, title: clean(a.title), summary: clean(a.summary || ""), text, source: a.source || "", sourceUrl: a.sourceUrl || "",
     // lang: videonun dili (profil) — yükləyicilər (youtube.cjs, tiktok.cjs) mətni bu dilin profilindən yazır.
-    category: a.category || "", lang: dil().kod, publishedAt: a.publishedAt || "",
+    category: a.category || "", ...(a.movzu ? { movzu: a.movzu } : {}), ...(a.sahibId ? { sahibId: 1 } : {}), lang: dil().kod, publishedAt: a.publishedAt || "",
     // Maraqlı video (video-maraqli.cjs): növ və saytın keçidi YouTube/TikTok yükləyicisinə (xəbər deyil, paylaşma səhifəsi yoxdur).
     ...(a.kind === "maraqli" ? { kind: "maraqli", url: a.url || "https://8ulduz.az/" } : {}),
     // Dünya videosu (video-dunya.cjs): saytda ayrıca xəbər səhifəsi yoxdur — keçid «Dünya» bölməsinədir.
@@ -1849,6 +1898,7 @@ async function render(a, out, opt = {}) {
       throw qapiXeta(`klip ${mv.dur.toFixed(1)} s bütöv sığmır (göstərilən ${tl.klipBas.toFixed(1)}–${(tl.klipBas + tl.klipSon).toFixed(1)} s) — yarımçıq kəsilmir: video hazırlanmır`);
     // Çərçivə (cerceve): mənbə klipinin üz qutuları — üz 9:16 pəncərəyə tam sığırsa kəsim, yoxsa (üz yoxdur, bilinmir) tam en.
     // Plan dəyişməsi yalnız üz varsa yoxlanır (üz yoxdursa onsuz da tam en).
+    const faydali = mv && goruntuMuddeti(mv.dur, tl);
     const planN = mv && fitsWide(mv) && a.ortuk?.uzler?.length ? (opt.planDeyisir || planDeyisir)(mv.file) : 0;
     const uzBilgi = mv && Array.isArray(a.ortuk?.uzler) ? { file: mv.file, uzler: a.ortuk.uzler, plan: planN } : null;
     let uzQerar = mv ? cerceve(mv, uzBilgi ? uzBilgi.uzler : null, { plan: planN }) : null;
@@ -1875,8 +1925,14 @@ async function render(a, out, opt = {}) {
     let klipSes = "";
     if (v && mv?.file && klipSesAraligi(tl)) { try { if (probe(mv.file).acodec) klipSes = mv.file; } catch {} }
     if (klipSes) { const ka = klipSesAraligi(tl); log(`video: oxunuşdan sonra klipin öz səsi — ${ka[0].toFixed(1)}–${ka[1].toFixed(1)} s (klip axıradək gedir)`); }
-    await montajEt(ffmpegArgs({ tl, assFile: "video.ass", logo: path.join(ROOT, LOGO.file), voiceFile: v?.file, out, clips, p, focus: c => focusOf(c, { cwd: dir }), origAudio, klipSes,
+    const hazir = mv ? path.join(dir, "yoxlama.mp4") : out;
+    let sahe;
+    await montajEt(ffmpegArgs({ saheYaz: mv ? q => { sahe = q; } : null, tl, assFile: "video.ass", logo: path.join(ROOT, LOGO.file), voiceFile: v?.file, out: hazir, clips, p, focus: c => focusOf(c, { cwd: dir }), origAudio, klipSes,
       ortuk: mv && (a.ortuk?.sil?.length || a.ortuk?.danisiq?.length) ? { file: mv.file, sil: a.ortuk.sil || [], danisiq: a.ortuk.danisiq } : null, uz: uzBilgi, dublaj, tecili: Boolean(a.tecili || a.xeberSon) }), { cwd: dir, log, son: a.xeberSon, timeout: a.tecili ? TECILI_MONTAJ_MS : MONTAJ_TIMEOUT_MS });
+    if (mv) {
+      goruntuYoxla(hazir, faydali, sahe);
+      fs.copyFileSync(hazir, out);
+    }
     // Örtük: başlıq yerinə oturub (hərəkəti 0,3 s), birinci altyazı hələ yoxdur — səs və altyazı tl.head[1]-də (LEAD_S) başlayır.
     const cover_s = Math.round(Math.min(1.5, Math.max(0.3, tl.head[1] - 0.05)) * 100) / 100;
     const jpg = out.replace(/\.mp4$/i, "") + ".jpg";
@@ -1924,7 +1980,7 @@ function mp4Qutu(buf) {
   return { moov: !!moov, faststart: !!moov && (!mdat || moov.o < mdat.o), elst };
 }
 
-module.exports = { tamNitqPlan, montajEt, FON_BULANIQ, MONTAJ_TIMEOUT_MS, TECILI_MONTAJ_MS, filmSetirleri, basliqCumleTam, FILM_LH, oxuMuddeti, ALTYAZI_OXU_MAX_S, mp4Qutu, diktorluNov, menbeSesli, dublajNov, SES_SONME_S, KLIP_SON_PAY_S, DUBLAJ, dublajPlan, dublajAudio, nitqAraligi, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, DIKTORSUZ_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, basliqQisalt, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { goruntuMuddeti, goruntuSahe, goruntuYoxla, tamNitqPlan, montajEt, FON_BULANIQ, MONTAJ_TIMEOUT_MS, TECILI_MONTAJ_MS, filmSetirleri, basliqCumleTam, FILM_LH, oxuMuddeti, ALTYAZI_OXU_MAX_S, mp4Qutu, diktorluNov, menbeSesli, dublajNov, SES_SONME_S, KLIP_SON_PAY_S, DUBLAJ, dublajPlan, dublajAudio, nitqAraligi, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, DIKTORSUZ_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, basliqQisalt, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,

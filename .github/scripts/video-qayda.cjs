@@ -61,9 +61,11 @@ const KADR_SETIRLER = `- "qan": true — yalnız kadrda ölüm anı, qan, meyit 
   oynayan, kömək edilən və ya xilas edilən uşaq — false.
 - "usaq": true — yalnız 18 yaşından kiçik uşağın üzü aydın görünürsə və o, mətnə görə hadisənin zərərçəkəni (cinayət, zorakılıq,
   təcavüz, ağır xəsarət) və ya şübhəlisidir. Kütlədə, uzaqdan, bulanıq görünən, xilas edilən və ya sağ-salamat tapılan uşaq sayılmır.
-- "yayim": true — kadr bədii filmin, serialın, teletamaşanın, musiqi klipinin, treylerin və ya animasiya filminin parçasıdırsa (aktyor
-  oyunu, kino montajı və işığı, köhnə kino lenti, ekrandan çəkilmiş film səhnəsi, klipin səhnələşdirilmiş çəkilişi). Hadisənin şahid və
-  ya kamera görüntüsü, xəbər çəkilişi, müsahibə, xəbər studiyası, idman yarışının yayımı, canlı tədbir sayılmır.
+- "yayim": true — kadr bədii filmin, serialın, teletamaşanın, musiqi klipinin, treylerin və ya animasiya filminin
+  parçasıdırsa və buna konkret vizual dəlil varsa. Məsələn, əsərin titrləri ilə uyğun səhnə və ya tanınan bədii səhnənin ardıcıllığı.
+  Mövzudan asılı olmayaraq peşəkar çəkiliş, işıq, montaj, effekt, musiqi, 3D vizuallaşdırma, animasiya, sürətləndirmə,
+  yavaşlatma və əvvəl-sonra müqayisəsi özlüyündə dəlil deyil. Şahid və kamera görüntüsü, xəbər, müsahibə, idman yarışının yayımı, canlı tədbir sayılmır.
+  Maarifləndirici izah və müstəqil sosial video da bu üsullardan istifadə edə bilər. Bütün kadrları birlikdə qiymətləndir.
   Rəsmi oyun yayımının kadrı real kadrdır — "yayim": false: liqanın, klubun və ya yarışın oyun görüntüsü, qol toplusu, qolun təkrarı,
   şərhçinin səsi, ekrandakı hesab, oyunçunun ad lövhəsi və liqanın qrafikası. Film, serial, klip və treyler kadrı isə "yayim": true qalır.
 - "qan", "usaq", "usaq_var", "usaq_zorakiliq", "yayim": əmin deyilsənsə false yaz. "cilpaq": şübhədə true yaz (sərt qapı).`;

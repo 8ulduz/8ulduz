@@ -150,3 +150,8 @@ test("sahib-bot: rolling back a different candidate keeps the earlier rejection 
     assert.equal(VD.sahibNovbe(state, NOW, { items: [{ id: "123456" }] }).item, null);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+test("Kadr izahında film sözünün keçməsi film hökmü deyil", () => {
+  assert.equal(SB.sebebNovu("kadr: kadr film, serial, teletamaşa, musiqi klipi və ya treyler parçasıdır").nov, "film");
+  assert.equal(SB.sebebNovu("kadr: hadisə görünmür (3D layihədir, film deyil)").nov, "fakt");
+});

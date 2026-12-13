@@ -23,7 +23,7 @@ const CEK_MENBE = "Çekmeköy’de otomobilin motosiklete çarptığı kaza kame
   + "ambulans çağrıldı. Sürücü hastaneye kaldırıldı. Polis olayla ilgili inceleme başlattı ve otomobil sürücüsünün ifadesini aldı.";
 
 // Altyazı 84 (2026-12-06 səhər) eyni gün sahibin yeni qaydası ilə getdi: «altyazı ümumiyyətlə olmasın» — ekranda yalnız başlıq (2 sətir).
-test("altyazı yoxdur: ekranda yalnız 2 sətirlik başlıq; blok təhlükəsiz zonada (xətt y 1500-də bitir), lentin 4:5 kəsiyində, kadrın ≤ 25%-i", () => {
+test("altyazı yoxdur: ekranda yalnız 2 sətirlik başlıq; blok təhlükəsiz zonada (xətt y 1620-də bitir), lentin 4:5 kəsiyində, kadrın ≤ 25%-i", () => {
   const p = V.prepare(fixture, { footage: true }), t = V.timeline(p, null), b = V.blok(p);
   assert.ok(t.chunks.length >= 4, "səs hissələri qalır");
   assert.ok(!V.ass(p, t).split("\n").some(l => l.startsWith("Style: Cap,") || l.startsWith("Dialogue: 4,")), "altyazı yoxdur");
@@ -65,14 +65,14 @@ test("yazı böyüyəndə video kiçilmir: hündür kadr (4:5, 3:4, 720×1088) t
     assert.ok(k.kw >= min, `${w}×${h}: kadr ${k.kw}×${k.kh} (en ≥ ${min} olmalıdır)`);
     assert.ok(k.ky >= 0 && k.ky + k.kh <= b.lineTop && k.ky + k.kh <= b.logoY, `${w}×${h}: kadrın altı ${k.ky + k.kh}, blokun xətti ${b.lineTop}`);
     assert.ok(k.kw % 2 === 0 && k.kh % 2 === 0 && Math.abs(k.kw / k.sh - w / h) < 0.01, `${w}×${h}: böyütmədə nisbət saxlanır (${k.kw}×${k.sh})`);
-    if (min === 1080) assert.ok(k.kesik && k.kx === 0 && k.ky === 0 && k.ky + k.kh === Math.floor(b.lineTop / 2) * 2, `${w}×${h}: tam en, artığı kəsilir — ${JSON.stringify(k)}`);
+    if (min === 1080) assert.ok(k.kesik === (k.sh > b.lineTop) && k.kx === 0 && k.ky + k.kh === Math.floor(b.lineTop / 2) * 2, `${w}×${h}: tam en, artığı kəsilir — ${JSON.stringify(k)}`);
   }
   // Üfüqi kadr (16:9) blokun dərhal üstündə bitir — altı lineTop-dadır (sahib, 2026-12-06: «2 sətir olanda altda xeyli boş yer qalır. qalmasın»; əvvəl fadeTop idi).
   const u = kadr(1920, 1080);
   assert.deepEqual([u.kw, u.kh, u.ky + u.kh], [1080, 608, Math.floor(b.lineTop / 2) * 2]);
 });
 
-test("Çekmeköy: qısa başlıqla başlıq iri ölçüdədir (≥ 96); qısa başlıq olmasa uzun başlıq kiçilir — buna görə dünya və X sorğusu onu yazır", () => {
+test("Çekmeköy: qısa başlıqla başlıq iri ölçüdədir (= 88); qısa başlıq olmasa uzun başlıq kiçilir — buna görə dünya və X sorğusu onu yazır", () => {
   // 2026-12-06 (sahib: «başlığa 2 sətir»): qısa başlıqsız 79 simvolluq başlıq 2 sətrə sığmır — kəsilmir, video hazırlanmır.
   assert.throws(() => V.prepare({ ...fixture, title: CEK, qisa: "" }, { footage: true }), e => e.qapi === true);
   const qisali = V.prepare({ ...fixture, title: CEK, qisa: CEK_QISA }, { footage: true });
@@ -129,4 +129,10 @@ test("X videosu: mətn sorğusu qısa başlığı da yazır; o, ekranda iri baş
     policy: () => false, log: s => logs2.push(s), D, sahib: false, esli });
   assert.equal(m2.qisa, undefined);
   assert.ok(m2.title && logs2.some(x => /^video: qısa başlıq atıldı — «Çekmeköydə avtomobil motosikleti vurdu»/.test(x)), logs2.join("\n"));
+});
+
+test("Reels: nümunə iki sətirdir, daha qısa başlıq da 88-i keçmir", () => {
+  const lines = ["Avadanlıq ağacları ölçüb", "budaqlarını təmizlədi"];
+  assert.deepEqual(V.basliqSigir(lines.join(" ")), { size: 88, lines });
+  assert.equal(V.basliqSigir("Bakıda qar").size, 88);
 });

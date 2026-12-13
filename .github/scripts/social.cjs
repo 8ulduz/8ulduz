@@ -327,7 +327,7 @@ function networks(env = process.env) {
   //   TELEGRAM_MIN_GAP_MIN (80)  postlar arası dəqiqə (ümumi 18)
   //   TELEGRAM_HOURS (8-23)      Bakı saatı ilə xəbər postunun pəncərəsi [8, 23); icmal pəncərəni gözləmir
   if (env.TELEGRAM_BOT_TOKEN) list.push({ name: "telegram", chat: env.TELEGRAM_CHAT || "",
-    dailyMax: num(env.TELEGRAM_DAILY_MAX, 10), minSources: num(env.TELEGRAM_MIN_SOURCES, 8), gapMin: num(env.TELEGRAM_MIN_GAP_MIN, env.GUNLUK_PLAN === "1" ? 60 : 80),
+    dailyMax: env.GUNLUK_PLAN === "1" ? 10 : num(env.TELEGRAM_DAILY_MAX, 10), minSources: num(env.TELEGRAM_MIN_SOURCES, 8), gapMin: env.GUNLUK_PLAN === "1" ? 60 : num(env.TELEGRAM_MIN_GAP_MIN, 80),
     ...(env.GUNLUK_PLAN === "1" ? { minDay: 8, pace: 80 } : {}),
     hours: hoursOf(env.TELEGRAM_HOURS, [8, env.GUNLUK_PLAN === "1" ? 24 : 23]),
     // Kanal verilməyibsə: bot kanala admin ediləndə Telegram bunu botun yeniləmələrinə yazır (24 saat saxlanır); tapılan kanal state-də qalır.
@@ -372,7 +372,7 @@ function networks(env = process.env) {
     // FB_PER_RUN (3)-ə qədər, postlar arası FB_MIN_GAP_MIN (5) dəqiqə. Eyni mövzu və oxşar başlıq qaydası, saytın qaydası dəyişmir.
     list.push({ name: "facebook", token: env.FB_PAGE_TOKEN,
       ...(env.GUNLUK_PLAN === "1" ? { dailyMax: 50, hours: [8, 24], minDay: 40, pace: 19 } : {}),
-      minSources: num(env.FB_MIN_SOURCES, 6), perRun: num(env.FB_PER_RUN, 3), gapMin: num(env.FB_MIN_GAP_MIN, 5),
+      minSources: num(env.FB_MIN_SOURCES, 6), perRun: num(env.FB_PER_RUN, 3), gapMin: env.GUNLUK_PLAN === "1" ? 5 : num(env.FB_MIN_GAP_MIN, 5),
       // Sirrə istifadəçi açarı da yazıla bilər (2026-11-05 belə oldu: #200 «requires ... with page token»): ondan səhifə açarı alınır.
       // Səhifə açarı ilə bu sorğu access_token qaytarmır, onda açar olduğu kimi qalır.
       // Sorğu alınmasa (şəbəkə xətası, Graph xətası) Facebook bu dövrədə ötürülür, ::warning:: ilə (koordinator, 2026-12-06): əvvəl səssizcə
@@ -428,7 +428,7 @@ function networks(env = process.env) {
       // 243 şəkilli post 0 bəyənmə aldı (8 izləyici), 45 Reels — 37. Şəkilli post yalnız izləyicinin lentinə düşür, Reels isə
       // izləməyənlərə də göstərilir; nəticəsiz sıx avtomatik post spam siqnalıdır (2207051, 2026-11-13). Dəyişən: Variables IG_MIN_GAP_MIN.
       ...(env.GUNLUK_PLAN === "1" ? { dailyMax: 12, hours: [8, 24], minDay: 10, pace: 80 } : {}),
-      gapMin: num(env.IG_MIN_GAP_MIN, env.GUNLUK_PLAN === "1" ? 60 : 120),
+      gapMin: env.GUNLUK_PLAN === "1" ? 60 : num(env.IG_MIN_GAP_MIN, 120),
       wants: a => !a.digest && /^https:\/\/\S+$/.test(String(a.imageUrl || "")),
       async prepare(f, state, log) {
         const r = await fbAcarSorgu(f, `${root}${encodeURIComponent(env.FB_PAGE_ID)}?fields=instagram_business_account,access_token&access_token=${encodeURIComponent(env.FB_PAGE_TOKEN)}`);
@@ -611,16 +611,19 @@ async function run({ articles, digestIndex = [], env = process.env, now = Date.n
     }
     // Qaynar hadisə (sahib, 2026-11-29: «gecədə olsa olsun — İstənilən vaxt 1-cilər arasında olmalıyıq»; sosial-video.cjs qaynarlar):
     // Telegram-da fasiləni, mənbə həddini (8) və saat pəncərəsini gözləmir. Gecə (TELEGRAM_HOURS xaricində, 23:00–08:00) səssiz
-    // (disable_notification). Gündəlik 10-a sayılmır — ayrıca sayğac (_daily.telegram_qaynar, TELEGRAM_QAYNAR_MAX, 5).
+    // (disable_notification). Plan aktivdirsə gündəlik 10-a da sayılır. Ayrıca sayğac (_daily.telegram_qaynar, TELEGRAM_QAYNAR_MAX, 5).
     if (net.name === "telegram" && qaynar.length && env.TELEGRAM_QAYNAR !== "0") {
       const today = bakuDay(now), qd = (state._daily ||= {}).telegram_qaynar, qn = qd?.d === today ? qd.n : 0, qmax = num(env.TELEGRAM_QAYNAR_MAX, 5);
       const sec = Math.floor(now / 1000), byId = new Map((articles || []).map(a => [a.id, a]));
       const recent = Object.entries(done).filter(([id, t]) => byId.has(id) && sec - t < TOPIC_H * 3600).map(([id]) => topicOf(byId.get(id), Date.parse(byId.get(id).publishedAt) / 1000 || sec));
+      const planAktiv = env.GUNLUK_PLAN === "1";
+      const gunSay = state._daily.telegram?.d === today ? state._daily.telegram.n : 0;
       let sent = 0;
       for (const h of qaynar) {
         const a = h?.a;
         if (!a?.id || !Array.isArray(h.ids) || policy(a)) continue;   // qırmızı xətt 2 — burada da
         if (h.ids.some(id => done[id]) || done[titleKey(a)]) continue;
+        if (planAktiv && gunSay + sent >= net.dailyMax) break;
         if (qn + sent >= qmax) { log(`telegram: qaynar hadisə — bugünkü hədd dolub (${qn + sent}/${qmax})`); break; }
         const topic = topicOf(a, Date.parse(a.publishedAt) / 1000 || sec);
         if (recent.some(t => sameTopic(t, topic))) { for (const id of h.ids) done[id] = sec; log(`telegram: qaynar hadisə — eyni mövzu artıq paylaşılıb — ${clean(a.title)}`); continue; }
@@ -636,6 +639,7 @@ async function run({ articles, digestIndex = [], env = process.env, now = Date.n
           done[a.id] = done[titleKey(a)] = last[net.name] = sec;
           recent.push(topic);
           sent++;
+          if (planAktiv) state._daily.telegram = { d: today, n: gunSay + sent };
           state._daily.telegram_qaynar = { d: today, n: qn + sent };
           result.posted.push([net.name, a.id]);
           saveNow();

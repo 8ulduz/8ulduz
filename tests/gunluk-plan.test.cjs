@@ -29,7 +29,7 @@ test("YouTube: 15 yerdən 3-ü yalnız sahibə aiddir",()=>{
   assert.equal(b().say.sahib,3);
   delete state.posted[0];
   assert.match(P.saxla(b(),{sahibBot:1,tecili:1}),/payı dolub/);
-  assert.equal(P.saxla(b(),{tur:"xeber"}),"");
+  assert.match(P.saxla(b(),{tur:"xeber"}),/az üzrə/);
   assert.equal(P.bolgu("youtube",state,now+86400000).say.sahib,0);
 });
 test("Dörd şəbəkənin bölgüsü, dolu gün, gecə və boş yerin bərpası", () => {
@@ -96,4 +96,52 @@ test("Telegram üçün slotlar, paralel yazı, cavab alınmayan video və müdd�
   const l=[];
   for(let i=0;i<960;i++) if(P.tgYer(l,{id:String(i)},sec+i*60)) l.push({id:String(i),t:sec+i*60});
   assert.equal(l.length,5);
+});
+
+test("Bakı günü üzrə kateqoriya həddini təcili, qaynar və gecikmiş video da keçmir", () => {
+  const videos = { az: { tur:"xeber" }, dunya:{kind:"dunya"}, maraqli:{kind:"x"}, sahib:{sahibId:"123"} };
+  const axsam = now + 15 * 3600000;
+  for (const net of Object.keys(P.plan)) {
+    const { yer } = P.bolgu(net, {}, axsam);
+    if (net === "youtube") assert.deepEqual(yer, {az:6, dunya:3, maraqli:3, sahib:3});
+    if (net === "tiktok") assert.deepEqual(yer, {az:4, dunya:2, maraqli:3, sahib:1});
+    for (const [k,m] of Object.entries(videos)) {
+      const state = { pn:{}, posted:{} };
+      for (let i=0; i<yer[k]; i++) {
+        state.pn[sec+i] = {n:[net],pay:k};
+        state.posted[i] = {t:sec+i,v:"id"+i,pay:k};
+      }
+      const b=P.bolgu(net,state,axsam);
+      assert.ok(P.saxla(b,m));
+      if (k === "az") assert.ok(P.saxla(b,{tecili:1,qaynar:1}));
+      assert.equal(P.saxla(b, videos[k==="az"?"dunya":"az"]), "");
+      assert.equal(P.saxla(P.bolgu(net,state,axsam+3600000),{...m,tecili:true}),"");
+    }
+  }
+});
+
+test("Facebook iki gündə 42/9/6/3, hesab təklifi şəxsi video sayılmır",()=>{
+  const a=P.bolgu("facebook",{},now).yer, b=P.bolgu("facebook",{},now+86400000).yer;
+  assert.deepEqual(Object.keys(a).map(k=>a[k]+b[k]),[42,9,6,3]);
+  assert.equal(P.nov({kind:"hesab",sahib:true}),"maraqli");
+  assert.equal(P.nov({kind:"hesab",sahibId:"111"}),"sahib");
+  assert.equal(P.bolgu("youtube",{posted:{test:{t:sec,v:"test",sinaq:true}}},now).n,0);
+});
+
+test("Köhnə dəyişənlər YouTube planını 10-a endirmir, platformanın limiti qalır",()=>{
+  const Y=require("../.github/scripts/youtube.cjs");
+  const env={GUNLUK_PLAN:"1",YOUTUBE_MAX_DAY:"10",YOUTUBE_KANAL_HEDD:"10"};
+  assert.equal(Y.options(env).maxDay,15);
+  assert.equal(Y.kanalHeddi({},sec,env),15);
+  assert.equal(Y.kanalHeddi({hedd:9,heddT:sec-60},sec,env),9);
+});
+
+test("Çatışmayan bölmə üçün eyni anda yalnız bir təkrar iş ayrılır",()=>{
+  const b=P.bolgu("youtube",{},now);
+  assert.equal(P.tekrarYer(b,{},"youtube",{kind:"dunya"},now,20),true);
+  const state={sg:{a:{net:"youtube",planT:sec,gecikme:22,pay:"dunya"}}};
+  assert.equal(P.tekrarYer(b,state,"youtube",{kind:"dunya"},now,20),false);
+  assert.equal(P.tekrarYer(b,state,"youtube",{kind:"x"},now,20),true);
+  assert.equal(P.tekrarYer({...b,deq:1430},{},"youtube",{kind:"x"},now,20),false);
+  assert.equal(require("../.github/scripts/youtube.cjs").options({GUNLUK_PLAN:"1"}).atla.has("maraqli"),false);
 });

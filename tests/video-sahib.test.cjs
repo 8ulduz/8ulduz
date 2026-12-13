@@ -468,3 +468,13 @@ test("speech frame check: a voice-over over another activity is still a speech v
   assert.match(p, /başlıq kadrdakı işi danışığın mövzusu kimi verir/);
   assert.doesNotMatch(p, /kadrlarda danışan görünmür \(başqa səhnə/);
 });
+
+test("Bot təkrarında rədd sayı sıfırlansa da əvvəlki film hökmü keşdən oxunmur", async () => {
+  for (const tekrarBot of [0, 1]) {
+    const item = it("2131788201690038502", { bot: 1, tekrarBot });
+    let kes;
+    await SV.sahibSec({ now: NOW, state: { sq: {} }, env: { GEMINI_KES: "1" }, log: () => {}, post: false,
+      novbe: () => ({ item }), hazirla: async ({ env }) => { kes = env.GEMINI_KES; return null; } });
+    assert.equal(kes, tekrarBot ? "0" : "1");
+  }
+});
