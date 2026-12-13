@@ -54,9 +54,10 @@ const ALTYAZI_MAX_S = 8, ALTYAZI_QAL_S = 1;   // altyazı ekranda ən çox 8 s; 
 // Hədd 3 dəqiqə, bütün növlər üçün (sahib, 2026-12-06: «Heç bir video yarımçıq kəsilməsin. qayda budur. 3 dəq razıyam-istənilən video.»): video sonluqla ≤ 180 s, real klip bütöv göstərilir — başı da, sonu da kəsilmir;
 // sonluqla 180 s-ə sığmayan klipdən video hazırlanmır (qapiXeta — növbəti namizəd). Kadr, örtük, yazı və tərcümə pəncərəsi də 180 s-dir
 // (tests/tam-90.test.cjs bunları bağlayır). İstisna: klipin içinə sonradan qoyulmuş reklam kartı örtülür (keçici örtük), vaxt kəsilmir.
-const MIN_S = 8, MAX_S = 180;
+const MIN_S = 8;
+const {MAX_S, OUTRO_S, SAHIB_MAX_S} = require("./video-axin.cjs");
 const BODY_MAX = 750;                          // izahın ekranda/səsdə ən çox simvolu (≈ 5–7 cümlə, 35–45 s; sahib 2026-11-22: «4-7 cümlədə olsun. uzun da olsun»)
-const LEAD_S = 0.35, GAP_S = 0.25, OUTRO_S = 2.8;
+const LEAD_S = 0.35, GAP_S = 0.25;
 // Bütöv klip (video-material, 2026-12-01; sahib: «epizod sonadək göstərilir», «Toplunun bütün qolları axıradək olsun»): xeber.json-da
 // sahib: true və ya tam: true (video-menbe.cjs tamKlip) — video TAM_MAX_S-dək, klip başdan sona göstərilir, sonluq ondan sonra
 // (koordinator, 2026-12-01: kəsmə yoxdur; 90 s-dən uzun video Facebook-a Reels yox, səhifə videosu kimi gedir — paylaşım, video-material).
@@ -64,7 +65,7 @@ const LEAD_S = 0.35, GAP_S = 0.25, OUTRO_S = 2.8;
 // Daha uzun tam klipdə də sonu saxlanır, başı düşür. YouTube Shorts 60 s-də qalır.
 // Sahibin və tam klipi (xeber.json sahib/tam) ümumi 90 s həddindən kənardır: 120 s-dək (SAHIB_MAX_S 116 s bütöv; koordinator, 2026-12-06 —
 // «epizod sonadək» geriləməsin). 90 s-dən uzun video Facebook-a Reels yox, səhifə videosu kimi gedir (sosial-video.cjs sehifeVideo).
-const TAM_MAX_S = MAX_S, SAHIB_MAX_S = Math.floor(TAM_MAX_S - (OUTRO_S + 0.5) - 0.3 + 0.25);
+const TAM_MAX_S = MAX_S;
 // Başlıq oxunmur (sahib, 2026-11-24: «Başlıqları oxumasın»; 2026-11-25: «8ulduz videolarında başlıq oxunmamalı idi»): başlıq ekranda
 // başdan sonluğa qədər yazılıb qalır, səs birinci cümlə ilə başlayır. Başlıq üçün ayrıca səssiz an yoxdur: səs LEAD_S-də başlayır
 // (2026-11-25, YouTube Studio: baxanların 60,6%-i videonu ilk saniyələrdə ötürür, orta baxış ~7 s — ilk saniyə sükutla getməsin).
@@ -2058,7 +2059,7 @@ module.exports = { bloklaMontaj, uygunBlok, goruntuMuddeti, goruntuSahe, goruntu
 function bitir(e, out, onsoz) {
   const m = String(e?.message || e);
   console.error(`${onsoz} — ${m}`);
-  if (e?.qapi) { try { fs.writeFileSync(path.join(path.dirname(out), "redd.txt"), m); } catch {} }
+  try { fs.writeFileSync(path.join(path.dirname(out),e?.qapi ? "redd.txt" : "montaj-xeta.txt"), e?.qapi ? m : require("./video-axin.cjs").sebebOf(m) || "Montaj proqramı xəta ilə dayandı."); } catch {}
   return (process.exitCode = e?.qapi ? 3 : 1);
 }
 

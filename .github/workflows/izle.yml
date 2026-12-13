@@ -20,6 +20,8 @@ on:
       - .github/workflows/izle.yml
       - .github/scripts/izle.cjs
       - .github/scripts/sahib-bot.cjs
+      - .github/scripts/video-axin.cjs
+      - .github/scripts/video-novbe-oxu.cjs
 
 permissions:
   contents: read
@@ -42,7 +44,10 @@ jobs:
         with:
           fetch-depth: 1
           sparse-checkout: |
+            .github/scripts/video-paket-oxu.cjs
             .github/scripts/izle.cjs
+            .github/scripts/video-axin.cjs
+            .github/scripts/video-novbe-oxu.cjs
             .github/scripts/sahib-bot.cjs
             .github/scripts/veziyyet.cjs
             .github/video-sahib.json

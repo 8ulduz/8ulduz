@@ -364,6 +364,7 @@ async function main(root) {
   // Sahibin Telegram əmrləri (sahib-bot.cjs): getUpdates-in yeganə istehlakçısı bu dövrədir — sahibin mesajı (SAHIB_TELEGRAM) və /men
   // ora ötürülür, qalanı oxucu axınıdır (handle). SAHIB_TELEGRAM boşdursa sahib rejimi bağlıdır (yalnız /men cavab alır).
   const sb = SB.kontekst({ env: process.env, state, app, root, token, tg: m => call(token, m) });
+  sb.oxu = require("./video-novbe-oxu.cjs").oxu;
   let sonVersiya = Date.now();
   while (Date.now() < until) {
     const up = await call(token, { method: "getUpdates", offset: state.offset, timeout: 25, allowed_updates: ["message", "callback_query"] }).catch(() => ({}));

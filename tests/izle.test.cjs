@@ -224,11 +224,11 @@ test("izlə: the Bot step queues the next run before it ends, and cancels that d
   // Real bash: bot tez bitir → dispatch gedir? Xeyr. Bot gec bitir → dispatch bir dəfə gedir.
   const { spawnSync } = require("child_process"), os = require("os");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "izle-")), log = path.join(dir, "gh.log");
-  fs.writeFileSync(path.join(dir, "gh"), `#!/bin/sh\necho "$@" >> ${log}\n`, { mode: 0o755 });
+  // Git Bash-da da yalnız sınaq funksiyası işləsin, sistemdəki gh işə düşməsin.
   const sk = (s, bot) => {
     fs.rmSync(log, { force: true });
-    const body = `set +e\n( sleep "\${IZLE_NOVBETI_S:-2760}" && gh workflow run izle.yml --ref main ) >/dev/null 2>&1 &\nnovbeti=$!\n${bot}\nkod=$?\npkill -P "$novbeti" 2>/dev/null; kill "$novbeti" 2>/dev/null\nexit "$kod"\n`;
-    const r = spawnSync("bash", ["-e", "-c", body], { env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, IZLE_NOVBETI_S: String(s) }, encoding: "utf8" });
+    const body = `set +e\ngh() { echo "$@" >> gh.log; }\n( sleep "\${IZLE_NOVBETI_S:-2760}" && gh workflow run izle.yml --ref main ) >/dev/null 2>&1 &\nnovbeti=$!\n( ${bot} )\nkod=$?\npkill -P "$novbeti" 2>/dev/null; kill "$novbeti" 2>/dev/null\nexit "$kod"\n`;
+    const r = spawnSync("bash", ["-e", "-c", body], { cwd: dir, env: { ...process.env, IZLE_NOVBETI_S: String(s) }, encoding: "utf8" });
     return { kod: r.status, gh: fs.existsSync(log) ? fs.readFileSync(log, "utf8").trim() : "" };
   };
   const tez = sk(1, "exit 3");

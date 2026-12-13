@@ -587,6 +587,16 @@ test("sahib-bot: quote link resolves to the actual video id on fallback host, st
   assert.equal(nv.data.items[0].a, "tomek525");
 });
 
+test("Canlı iş mərhələsi həm /novbe, həm təkrar link üçün keşdən üstündür",async()=>{
+ const nv=saxtaNovbe();nv.data.items.push({...F1,bot:1});
+ const ctx=ctxOf({novbe:nv});
+ ctx.oxu=async()=>({sq:{[F1.id]:{p:NOW/1000,run:"777",canli:"Montaj davam edir."}},t:NOW});
+ const [list]=await SB.isle(msg(SAHIB,"/novbe"),ctx);
+ assert.match(list.text,/Montaj davam edir/);
+ const [duplicate]=await SB.isle(msg(SAHIB,"https://x.com/F1/status/"+F1.id),ctx);
+ assert.match(duplicate.text,/Montaj davam edir/);
+ assert.equal(nv.yazi,0);
+});
 test("növbədə botun videosu əvvəl görünür, emal və texniki fasilə ayrılır", async () => {
   const nv=saxtaNovbe(), sv=path.join(tmp,"fasile.json");
   nv.data.items.push({...DIGER,bot:1},{...F1,bot:1});

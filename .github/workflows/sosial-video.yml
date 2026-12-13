@@ -73,6 +73,8 @@ on:
       - .github/video-turkiye.json
       - .github/video-sahib.json
       - .github/scripts/sahib-bot.cjs
+      - .github/scripts/video-axin.cjs
+      - .github/scripts/video-novbe-oxu.cjs
       - .github/scripts/video_yazi.py
       - .github/scripts/gemini-say.cjs
       - .github/scripts/video_ses.py
@@ -210,6 +212,8 @@ jobs:
             .github/scripts/video-qayda.cjs
             .github/scripts/video-dil.cjs
             .github/video-dil/
+            .github/scripts/video-axin.cjs
+            .github/scripts/video-novbe-oxu.cjs
             .github/scripts/video-xeber.cjs
             .github/scripts/dil-qrammatika.cjs
             .github/scripts/video-serhed.cjs
@@ -230,6 +234,7 @@ jobs:
             .github/scripts/video-yazi.cjs
             .github/scripts/video_yazi.py
             .github/scripts/gemini-say.cjs
+            .github/scripts/video-paket-oxu.cjs
             .github/scripts/video-durum.cjs
             .github/scripts/video-qoruyucu.cjs
             .github/scripts/video-x-isti.cjs
@@ -694,7 +699,21 @@ jobs:
       # Oxunuş qaydası və sınaq (sahib, 2026-11-29; .github/scripts/video_qrup.py): mənbə videosunun öz səsinə görə qrup — azərbaycanca
       # danışıq: diktorsuz, orijinal səs; xarici dil: oxunuş ↔ altyazı; danışıq yoxdur: oxunuş ↔ orijinal səs; hava/tıxac/valyuta: oxunuş.
       # faster-whisper «base» (pulsuz, ilk 30 s; əmin deyilsə large-v3-turbo ikinci rəy). Alınmasa video əvvəlki kimi oxunuşla gedir. Söndürmək: VIDEO_SES_QRUP=0, VIDEO_SINAQ=0.
+      - name: Bot üçün növbənin son vəziyyəti
+        id: sonnovbe
+        if: always() && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && steps.sec.outcome == 'success' && steps.sec.outputs.tecili != '1' && steps.sec.outputs.novbe != 'pozuldu' && steps.vaxt.outputs.rol != 'el'
+        continue-on-error: true
+        run: node .github/scripts/video-novbe-oxu.cjs
+      - name: Botun növbə qeydi
+        if: always() && steps.sonnovbe.outcome == 'success'
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        continue-on-error: true
+        with:
+          name: video-novbe
+          path: novbe.json
+          retention-days: 1
       - name: Səs qrupu (oxunuş sınağı)
+        id: sesqrup
         if: steps.sec.outputs.hazir == '1' && steps.sec.outputs.tur != 'hava' && (vars.VIDEO_SES || '1') != '0'
         continue-on-error: true
         timeout-minutes: 6
@@ -859,7 +878,7 @@ jobs:
               } else console.log(`səs yoxlaması — eşidilir (orta ${mv} dB)`);
             }
             console.log(JSON.stringify(m));
-            if (bad.length) { console.log("::error::Video tələbə uyğun deyil: " + bad.join("; ")); process.exit(1); }
+            if (bad.length) { require("fs").writeFileSync("video-out/yoxlama-xeta.txt",bad.join("; ").slice(0,180)); console.log("::error::Video tələbə uyğun deyil: " + bad.join("; ")); process.exit(1); }
           '
           # Kadrlar: ilk kadr (lentdə avtomatik oynayanda görünən) və video.json-dakı anlar (başlıq, iki altyazının ortası, sonluq).
           ffmpeg -hide_banner -loglevel error -y -ss 0.15 -i video-out/video.mp4 -frames:v 1 video-out/kadr-ilk.png
@@ -1101,6 +1120,39 @@ jobs:
       - name: Saxlanan namizəd (bir də seçilməsin)
         if: ${{ (failure() || steps.montajqapi.outputs.atla == '1') && steps.sec.outputs.hazir == '1' && (steps.montaj.outcome == 'failure' || steps.yoxla.outcome == 'failure' || steps.real.outcome == 'failure' || steps.ortuk.outcome == 'failure' || steps.montajqapi.outcome == 'failure' || steps.montajqapi.outputs.atla == '1') && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) }}
         run: node .github/scripts/sosial-video.cjs saxla video-out
+      - name: Video (artefakt, 3 gün)
+        id: paket
+        if: steps.sec.outputs.hazir == '1' && !cancelled()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          # Main-də ad həmişə video-xeber (tiktok.yml/youtube.yml bunu götürür); PR nümunələri video-xeber, video-hava, video-maraqli.
+          name: ${{ matrix.tur == 'avto' && 'video-xeber' || format('video-{0}', matrix.tur) }}
+          path: video-out/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Hazır videonu yalnız sahibə təsdiq üçün göstər
+        id: baxis
+        if: github.ref == 'refs/heads/main' && steps.paylas.outputs.baxis == '1' && steps.paket.outcome == 'success' && steps.real.outcome == 'success' && steps.yoxla.outcome == 'success' && steps.ortuk.outputs.ok == '1'
+        env:
+          SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          PAKET: ${{ steps.paket.outputs.artifact-id }}
+        run: node .github/scripts/sosial-video.cjs baxis video-out "$PAKET"
+      - name: Sahibin video nəticəsi
+        if: always() && github.ref == 'refs/heads/main' && steps.sec.outputs.hazir == '1' && (github.event_name != 'workflow_dispatch' || inputs.paylas)
+        env:
+          HAL_ses: ${{ steps.sesqrup.outcome }}
+          HAL_montaj: ${{ steps.montaj.outcome }}
+          HAL_redd: ${{ steps.montaj.outputs.redd }}
+          HAL_yoxla: ${{ steps.yoxla.outcome }}
+          HAL_real: ${{ steps.real.outcome }}
+          HAL_ortuk: ${{ steps.ortuk.outcome }}
+          HAL_ortuk_ok: ${{ steps.ortuk.outputs.ok }}
+          HAL_paylas: ${{ steps.paylas.outcome }}
+          HAL_paket: ${{ steps.paket.outcome }}
+          HAL_baxis_lazim: ${{ steps.paylas.outputs.baxis }}
+          HAL_baxis: ${{ steps.baxis.outcome }}
+        run: node .github/scripts/sosial-video.cjs sahib-bitir video-out
       - name: Siyahını saxla
         # Önizləmə siyahını dəyişmir: onun köhnə nüsxəsi paralel paylaşmanın yazdığını üstələməsin (eyni xəbər iki dəfə getməsin).
         # Yalnız VIDEO_NOVBE=0 (bir növbə): adi halda keşə yalnız seçən iş yazır («Seçimi saxla»), sonrakı dəyişiklik — «Vəziyyət fərqi».
@@ -1117,7 +1169,6 @@ jobs:
         if: always() && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (vars.VIDEO_NOVBE || '1') != '0' && steps.sec.outputs.hazir == '1'
         continue-on-error: true
         run: |
-          node .github/scripts/sosial-video.cjs sahib-bitir video-out || true
           node .github/scripts/video-durum.cjs ferq "$RUNNER_TEMP/durum-0" .sosial-video video-durum/ferq.json
       - name: Vəziyyət fərqi (artefakt)
         if: always() && steps.ferq.outputs.var == '1'
@@ -1127,23 +1178,6 @@ jobs:
           name: video-durum
           path: video-durum/ferq.json
           retention-days: 2
-      - name: Video (artefakt, 3 gün)
-        id: paket
-        if: steps.sec.outputs.hazir == '1' && !cancelled()
-        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
-        with:
-          # Main-də ad həmişə video-xeber (tiktok.yml/youtube.yml bunu götürür); PR nümunələri video-xeber, video-hava, video-maraqli.
-          name: ${{ matrix.tur == 'avto' && 'video-xeber' || format('video-{0}', matrix.tur) }}
-          path: video-out/
-          if-no-files-found: error
-          retention-days: 3
-      - name: Hazır videonu yalnız sahibə təsdiq üçün göstər
-        if: github.ref == 'refs/heads/main' && steps.paylas.outputs.baxis == '1' && steps.paket.outcome == 'success' && steps.real.outcome == 'success' && steps.yoxla.outcome == 'success' && steps.ortuk.outputs.ok == '1'
-        env:
-          SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          PAKET: ${{ steps.paket.outputs.artifact-id }}
-        run: node .github/scripts/sosial-video.cjs baxis video-out "$PAKET"
       # Model keşləri yalnız əsas yoldan saxlanır (2026-12-03 auditi, boşluq 6): reponun 10 GB-lıq keşinin 9,35 GB-ı dolu idi, 5,9 GB-ı
       # PR-ların Whisper nüsxələri (hər biri 1,5 GB; açıq dependabot PR-ları hər yenilənəndə bir nüsxə). PR işi main-in keşini oxuyur,
       # öz nüsxəsini yaratmır; dolu keş əsas yolun vəziyyət keşlərini sıxışdırmır. Əvvəlki actions/cache kimi yalnız uğurlu işdən sonra

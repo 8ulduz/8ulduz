@@ -43,6 +43,7 @@ jobs:
             .github/scripts/video-ssenari.cjs
             .github/scripts/reqem.cjs
             .github/scripts/gemini-say.cjs
+            .github/scripts/video-paket-oxu.cjs
             .github/scripts/video-durum.cjs
             .github/scripts/dil-yoxla.cjs
             .github/scripts/video-qayda.cjs
@@ -66,6 +67,7 @@ jobs:
             .github/scripts/video-eman.cjs
             .github/scripts/video-kanal.cjs
             .github/scripts/video-menbe.cjs
+            .github/scripts/video-axin.cjs
             .github/scripts/video-ortuk.cjs
             .github/scripts/video-qoruyucu.cjs
             .github/scripts/video-serhed.cjs

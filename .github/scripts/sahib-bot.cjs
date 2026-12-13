@@ -16,14 +16,14 @@
 // Bot işi (Telegram tokeni olan izle.yml) repoya yazmır (2026-12-03 auditi): budağı yalnız oxuyur, elementi və issue-nu sirrsiz
 // .github/workflows/sahib-novbe.yml işinə dispatch edir; o iş elementi yenidən ağ siyahıdan keçirib budağa yazır və ya issue açır.
 // Chat nömrələri açıq repoya düşmür: növbə faylında və issue-da yoxdur (yalnız izle-nin şifrəli vəziyyətində və Variables-da).
-// Bu modul yerli modul yükləmir (sosial-video.yml-in seyrək yükləməsi üçün yüngüldür): saytın qaydası çağırandan (izle.cjs loadApp) gəlir.
+// Yalnız ortaq qayda və sorğu zamanı növbə oxuyucusu yüklənir (sosial-video.yml-in seyrək yükləməsi üçün yüngüldür): saytın qaydası çağırandan (izle.cjs loadApp) gəlir.
 "use strict";
 const fs = require("node:fs"), path = require("node:path");
 
 const ROOT = path.join(__dirname, "..", "..");
 const BUDAQ = "sahib-novbe", FAYL_AD = "video-sahib.json";
-const MAX_S = 176;              // 3 dəqiqə qaydası (sahib, 2026-12-06; sosial-video.cjs sahibMaxS)
-const SAHIB_CEHD = 3;           // video-dunya.cjs SAHIB_CEHD
+const Axin = require("./video-axin.cjs");
+const {SAHIB_MAX_S:MAX_S,SAHIB_CEHD,novbeHal}=Axin;
 const SAXLA_GUN = 14;
 const GEMINI_MESAJ = 2;         // bir ekran şəklinə ən çox 2 sorğu (birinci model cavab verməsə ikincisi)
 const MAX_BITRATE = 1_000_000;
@@ -157,7 +157,7 @@ function budaqNovbe(git, budaq = BUDAQ) {
 
 // Sahibin repodakı siyahısı (.github/video-sahib.json) və sosial-video-nun növbə qeydləri (state.sq; keşdən, yalnız oxunur).
 const repoSiyahi = ctx => (readJson(path.join(ctx.root, ".github", FAYL_AD))?.items || []).filter(x => x && x.id);
-const sqOf = ctx => readJson(ctx.env.SAHIB_SV_STATE || path.join(ctx.root, ".sosial-video", "state.json"))?.sq || {};
+const sqOf = ctx => ctx.canliSq || readJson(ctx.env.SAHIB_SV_STATE || path.join(ctx.root, ".sosial-video", "state.json"))?.sq || {};
 // Təcili əmr yalnız keçici rəddi və ya köhnə SI hökmünü açır. Paylaşım və sərt qadağa qorunur.
 function teciliTekrar(e, vaxt) {
   return Boolean(e && !e.s && !e.nets && !e.p && e.t > 0 && Math.floor(vaxt/1000) > e.t &&
@@ -166,7 +166,7 @@ function teciliTekrar(e, vaxt) {
 }
 function gozleyir(it, sq) {
   const e = sq?.[String(it.id)] || {};
-  return !e.s && !(Number(e.n) >= SAHIB_CEHD && !e.bizim && !teciliTekrar(e, it.oncelik)) && !(Number(it.dur) > MAX_S) && !it.dayan;   // bizim: video-dunya.cjs SAHIB_BIZIM
+  return !e.s && (!Axin.bagli(e) || teciliTekrar(e,it.oncelik)) && !(Number(it.dur) > MAX_S) && !it.dayan;   // bizim: video-dunya.cjs SAHIB_BIZIM
 }
 // Bütün növbə (repo + bot) gözləyənləri, sosial-video-nun sırası ilə (video-dunya.cjs sahibOxu: əvvəl repo, sonra bot).
 function gozleyenler(ctx, data) {
@@ -221,7 +221,7 @@ async function elaveEt(ctx, item, chat, snapshot) {
       }
       return { n: 0, var: true, tekrar: true };
     }
-    return { n: yer(data), var: true, info: novbeHal(e, ctx.now()) };
+    return { n: yer(data), var: true, info: novbeHal(e, ctx.now(),ctx.state.sahib?.icaze) + (ctx.sonHal?.includes("alınmadı") ? ctx.sonHal : "") };
   }
   const temiz = elementTemiz(kohne || item);
   if (!temiz) return { xeta: "element qurulmadı" };
@@ -820,17 +820,6 @@ function kanalElement(ctx, l) {
   return { item: { id: `ig-${l.kod}`, tur: "kanal", ...(l.hesab ? { a: l.hesab } : {}), link: `https://www.instagram.com/reel/${l.kod}/`, gelib, qeyd: "sahibin Telegram tapşırığı (bot); Instagram — yalnız siyahıdakı hesablardan (Business Discovery)" } };
 }
 
-function novbeHal(e, now) {
-  if (e.baxis) return "Hazırlanıb. Botun göndərdiyi videoya cavab olaraq Təsdiq yazın.";
-  if (e.p > 0) return "Video emaldadır. Hazır video təsdiq üçün gələcək.";
-  if (!e.t || !(e.gec || e.n || e.bizim)) return "";
-  const deq = Math.ceil((e.t * 1000 - now) / 60000) + (e.bizim && e.n >= SAHIB_CEHD ? 360 : 60);
-  const sebeb = String(e.sebeb || e.gec || "");
-  const hal = /bulanıq|bağlanır|örtük/.test(sebeb) ? "Montajda örtük problemi yaranıb." :
-    /kadrlar yoxlanmadı|JSON deyil/.test(sebeb) ? "Kadr yoxlaması cavab verməyib." :
-    e.bizim ? "Hazırlıq və ya göndəriş tamamlanmayıb." : "Son yoxlama keçməyib.";
-  return hal + (deq > 0 ? " Növbəti təkrar yoxlamaya " + deq + " dəq qalıb." : " Növbəti uyğun seçim gözlənilir.");
-}
 const novbeyeDusdu = (r, it) => r.tecili ? "⚡ Təcili sorğu göndərildi. Növbəti uyğun seçimdə 1 saat ərzində üstünlük veriləcək. Yoxlamalar və limitlər qüvvədədir. " + linkOf(it) : r.var && !r.paylasilib && !r.tekrar ? "ℹ️ Artıq növbədədir" + (r.n ? " (" + r.n + "-ci)" : "") + ": " + linkOf(it) + "\n" + (r.info || "Hazır videonu təsdiq üçün bura göndərəcəyəm.") : r.paylasilib ? `ℹ️ Bu video artıq paylaşılıb: ${linkOf(it)}` : r.tekrar ? `♻️ Yenidən növbəyə əlavə edildi: ${linkOf(it)}\nYenidən yoxlanacaq. Hazır videonu təsdiq üçün bura göndərəcəyəm.` : r.var ? `ℹ️ Artıq növbədədir${r.n ? ` (${r.n}-ci)` : ""}: ${linkOf(it)}` :
   `✅ Növbəyə düşdü${r.n ? ` (${r.n}-ci)` : ""}: ${it.tur === "kanal" ? it.link : `@${it.a} — ${qisa(it.c || it.src, 120)}`}\n` +
   `Hazır videonu təsdiq üçün bura göndərəcəyəm. Təsdiqsiz paylaşılmayacaq.` +
@@ -941,11 +930,11 @@ function novbeMetn(ctx) {
   try { data = ctx.novbe.oxu().data; } catch (e) { return `⚠️ Növbə budağı oxunmadı (${qisa(e?.message || e, 80)})`; }
   data = { ...data, items: [...data.items, ...ctx.gonderilen.filter(x => !data.items.some(y => String(y.id) === String(x.id)))] };
   const g = gozleyenler(ctx, data), sq = sqOf(ctx);
-  const ad = it => it.tur === "kanal" ? it.link : `@${it.a} — ${qisa(it.c || it.src, 70)}`;
+  const ad = it => it.tur === "kanal" ? qisa(it.link,75) : `@${it.a} — ${qisa(it.c || it.src, 70)}`;
   const aktiv = g.slice(0, 15).map((it, i) => {
     const e = sq[it.id] || {}, now = ctx.now();
     let info = "";
-    const hal = novbeHal(e, now);
+    const hal = novbeHal(e, now,ctx.state.sahib?.icaze);
     if (hal) info = " — " + hal;
     return (i + 1) + ". " + (oncelik(it, now) ? "⚡ " : "") + ad(it) + info;
   });
@@ -956,7 +945,7 @@ function novbeMetn(ctx) {
     return `• ${ad(it)} — ${status}`;
   });
   return [`Növbədə ${g.length} video gözləyir.`, ...aktiv, ...(g.length > aktiv.length ? [`Daha ${g.length - aktiv.length} video gözləyir.`] : []),
-    ...(biten.length ? ["\nTarixçə (növbəyə daxil deyil)", ...biten] : []), "\nVəziyyət 1 saata qədər gecikə bilər."].join("\n");
+    ...(biten.length ? ["\nTarixçə (növbəyə daxil deyil)", ...biten] : []), ctx.sonHal || "\nNövbənin son saxlanmış qeydi göstərilir."].join("\n");
 }
 
 // Bir ekran şəkli (albomun bir elementi də) → cavablar.
@@ -1017,7 +1006,15 @@ async function isle(u, ctx) {
   if (!mesajLinkleri(msg).length && ++ctx.say.mesaj > Number(ctx.env.SAHIB_MESAJ_MAX || 40)) return [cavab(id, "⚠️ Bu dövrədə çox mesaj gəldi — bir az sonra yenidən göndərin.")];
   if (/^(?:\/tesdiq|təsdiq|tesdiq)$/u.test(String(msg.text || "").trim().toLocaleLowerCase("az")))
     return [cavab(id, await videoTesdiq(msg,ctx,st))];
-  if (emr(msg.text) === "novbe") return [cavab(id, novbeMetn(ctx))];
+  const siyahi=emr(msg.text)==="novbe";
+  if(ctx.oxu && (siyahi || mesajLinkleri(msg).length || teciliEmr(msg.text || msg.caption) || msg.photo?.length || sekilDoc(msg))) {
+    let canli=null;
+    try {canli=await ctx.oxu(ctx,sqOf(ctx));} catch {ctx.log("Bot növbənin canlı vəziyyətini oxuya bilmədi");}
+    ctx.canliSq=canli?.sq || ctx.oxunan?.sq;
+    ctx.sonHal=canli ? "\nSon seçim qeydi Bakı vaxtı ilə "+bakuVaxt(canli.t).slice(11)+"."
+      : "\nCanlı vəziyyət alınmadı. Son saxlanmış qeyd göstərilir.";
+  }
+  if (siyahi) return [cavab(id, novbeMetn(ctx))];
   if (teciliEmr(msg.text || msg.caption)) {
     const sekil = m => m.photo?.length || sekilDoc(m);
     const evvel = msg.reply_to_message;

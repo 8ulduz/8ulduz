@@ -323,7 +323,7 @@ test("sosial-video.yml: the queue contract — overlapping live runs, the pick s
   const blok = n => wf.slice(at(n), wf.indexOf("\n      - ", at(n) + 10));
   // Addımların adı növbənin nişanıdır.
   assert.ok(at(D.ADDIM.sec) > 0 && at(D.ADDIM.saxla) > 0);
-  const sira = ["Vaxtdır?", "ffmpeg və şrift", "Səs modeli", "Növbəni gözlə", "Videoların siyahısı (seçəndən sonra)", "Xəbər seç", "Seçimin nüsxəsi", "Seçimi saxla", "Video hazırla", "Paylaş", "Saxlanan namizəd (bir də seçilməsin)", "Siyahını saxla", "Vəziyyət fərqi", "Vəziyyət fərqi (artefakt)", "Video (artefakt, 3 gün)"];
+  const sira = ["Vaxtdır?", "ffmpeg və şrift", "Səs modeli", "Növbəni gözlə", "Videoların siyahısı (seçəndən sonra)", "Xəbər seç", "Seçimin nüsxəsi", "Seçimi saxla", "Video hazırla", "Paylaş", "Saxlanan namizəd (bir də seçilməsin)", "Video (artefakt, 3 gün)", "Hazır videonu yalnız sahibə təsdiq üçün göstər", "Sahibin video nəticəsi", "Siyahını saxla", "Vəziyyət fərqi", "Vəziyyət fərqi (artefakt)"];
   for (let i = 1; i < sira.length; i++) assert.ok(at(sira[i - 1]) < at(sira[i]), `${sira[i - 1]} → ${sira[i]}`);
   assert.match(blok("Vaxtdır?"), /GH_TOKEN: \$\{\{ github\.token \}\}/);
   assert.match(blok("Növbəni gözlə"), /if: steps\.vaxt\.outputs\.rol == 'gozle'/);

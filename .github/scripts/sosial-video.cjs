@@ -3007,15 +3007,17 @@ function secimNeticesi(dir, now) {
 // seçib (xeber.json sahibId), paylaşmayıbsa (video.json paylasim yoxdur, sq.s yoxdur) p silinir — element 100 dəqiqə (SAHIB_GEDIR_DEQ)
 // «seçilib — paylaşılır» ilə gözləmir (sahib, 2026-12-08: bpthaber 2129610709592142131 iş 48062166193-də seçildi, son qapıda saxlandı,
 // p qaldı). Ləğv olunan iş üçün: seçən növbəti dövrədə işarəni qoyan işin (sq.run) GitHub-dakı halına baxır (sahibBitmisIsare).
-function ugursuzIs(state, sid, e, now, sebeb, log) {
+const Axin = require("./video-axin.cjs");
+function ugursuzIs(state, sid, e, now, sebeb, log, addim="", texniki=false) {
   // Montaj/şəbəkə xətası sahibin videosunu birdəfəlik bağlamır.
   // Eyni işin ikinci bildirişi p=0 olduğu üçün bir də sayılmır.
   const msg = "iş " + (e.run || "?") + " paylaşmadan bitdi — " + sebeb;
   VD.sahibRedd(state, sid, msg, now, { gec: false, qati: false, bizim: true });
   const row = state.sq[sid];
   row.p = 0;
+  Axin.xeta(row,addim,sebeb,texniki);
   log("video: sahibin növbəsi — " + sid + ": " + msg + ". Növbəti cəhd " +
-    (row.n >= VD.SAHIB_CEHD ? VD.SAHIB_BIZIM_ARA_DEQ : VD.SAHIB_ARA_DEQ) + " dəq sonra");
+    Axin.ara(row) + " dəq sonra");
 }
 function sahibIsBitdi(dir, state, { env = process.env, log = console.log, now = Date.now() } = {}) {
   let x = null;
@@ -3029,8 +3031,13 @@ function sahibIsBitdi(dir, state, { env = process.env, log = console.log, now = 
   let meta = {};
   try { meta = JSON.parse(fs.readFileSync(path.join(dir, "video.json"), "utf8")); } catch {}
   if (meta?.paylasim && typeof meta.paylasim === "object" && Object.keys(meta.paylasim).length) return false;
-  let sebeb = "montaj, yoxlama və ya göndəriş təsdiqlənmədi";
-  for (const ad of ["son-yoxlama.txt", "redd.txt"]) {
+  const addim = Object.keys(Axin.merhele).find(k=>env["HAL_"+k]==="failure" || env["HAL_"+k]==="cancelled") || (env.HAL_redd==="1" ? "montaj" : env.HAL_ortuk_ok==="0" ? "ortuk" : "");
+  if (env.HAL_baxis==="success" && env.HAL_baxis_lazim==="1" && me && !addim) {
+    state.sq[sid]={...e,p:0,t:Math.floor(now/1000),baxis:me,addim:"baxis",izah:"",texniki:0};
+    return true;
+  }
+  let sebeb = addim ? Axin.merhele[addim]+" tamamlanmadı" : "montaj, yoxlama və ya göndəriş təsdiqlənmədi";
+  for (const ad of ["son-yoxlama.txt", "redd.txt", "montaj-xeta.txt", "yoxlama-xeta.txt"]) {
     try {
       const ne = S.clean(fs.readFileSync(path.join(dir, ad), "utf8")).slice(0, 180);
       if (ne) { sebeb = ne; break; }
@@ -3039,7 +3046,7 @@ function sahibIsBitdi(dir, state, { env = process.env, log = console.log, now = 
   if (sebeb.startsWith("sərt qapı:") && VD.sahibQati(sebeb)) {
     sahibXeta(state, sid, sebeb, now, log, { env });
     state.sq[sid].p = 0;
-  } else ugursuzIs(state, sid, e, now, sebeb, log);
+  } else ugursuzIs(state, sid, e, now, sebeb, log,addim,Boolean(addim && env.HAL_redd!=="1" && (["montaj","baxis","paket"].includes(addim) || /cavab verm|yoxlanmadı|vaxt bitdi/.test(sebeb))));
   return true;
 }
 // Seçən: «paylaşılır» işarəsini qoyan iş (sq.run) GitHub-da bitibsə və onun vəziyyət fərqi birləşibsə (state.fr), ya da fərq qalmayıbsa
@@ -3338,13 +3345,13 @@ async function main() {
     const secim = xeberOxu(a1);
     if (!VTK.avtomatikXeber(secim)) {
       output("blok","1");
-      const t = Math.floor(now/1000), sid = (secim.sahibId || secim.sahibBot) && VD.sahibSidOf(secim);
+      const t = Math.floor(now/1000);
       if (!secim.id || secim.dayan || VTK.texnologiya(secim)) return;
-      if (sid) (state.sq ||= {})[sid] = {...VD.sahibGiris(state,sid),p:0,t,baxis:process.env.GITHUB_RUN_ID};
-      (state.pn ||= {})[t] = {n:[],videoId:String(secim.id),tur:secim.tur || "digər",s:"təsdiq gözləyir",sc:Number(secim.secildi)||t};
+      // sq.baxis yalnız Telegram uğurla qəbul etdikdən sonra sahib-bitir tərəfindən yazılır.
+      (state.pn ||= {})[t] = {n:[],videoId:String(secim.id),tur:secim.tur || "digər",s:"şəxsi önizləmə hazırlanır",sc:Number(secim.secildi)||t};
       writeState(stateFile,state);
       output("baxis","1");
-      console.log("video: təsdiq gözləyir, avtomatik dərc bağlıdır");
+      console.log("video: şəxsi önizləmə hazırlanır, avtomatik dərc bağlıdır");
       return;
     }
     if (secim.tecili || secim.xeberSon) VS.tez(true);   // təcili element: paylaşımdan əvvəlki Gemini düzəlişi (hal şəkilçisi) tez rejimdə
