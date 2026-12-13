@@ -659,6 +659,10 @@ test("sosial-video: weather post text — the weather page link, Open-Meteo CC B
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(x));
   fs.writeFileSync(path.join(dir, "video.mp4"), Buffer.alloc(4321, 7));
   fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ cover_s: 1.5 }));
+  assert.equal(x.source,"8ULDUZ");
+  assert.equal(x.sourceUrl,"https://8ulduz.az/bolme/hava/");
+  assert.equal(APP.policyViolation(x),false);
+  assert.ok(APP.policyViolation({...x,sourceUrl:"https://azadliq.org/test"}));
   const fb = SV.fbText(x), ig = SV.igText(x);
   // Abunə çağırışı (sahib, 2026-11-25): keçid sətrindən sonra, növün vədi ilə; Instagram-da @ad, Facebook-da «səhifəmizi izləyin».
   assert.ok(fb.includes("Hava proqnozu hər gün — səhifəmizi izləyin: https://www.facebook.com/8ulduz.az") && ig.includes("Hava proqnozu hər gün — abunə olun: @8ulduz.az"));
