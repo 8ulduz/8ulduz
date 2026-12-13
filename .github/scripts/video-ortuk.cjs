@@ -569,7 +569,7 @@ function tutusdur(j, bizim, vaxtlar, nitq = [], transkript = "", loqoRejimi = fa
     const s = soz(x.metn);
     if (s.length >= 3 && s.join("").length >= 10 && ses.includes(" " + s.join(" ") + " ")) qorunan.add(x);
   }
-  let gozlenen = 0;
+  let gozlenen = 0, toqqusma = 0;
   j.kadrlar.forEach((k, i) => {
     const n = Number.isInteger(+k?.kadr) && +k.kadr >= 1 ? +k.kadr : i + 1, t = vaxtlar[n - 1];
     const indi = bizim.filter(b => t == null || (b.t0 - 0.4 <= t && t <= b.t1 + 0.4));
@@ -584,14 +584,16 @@ function tutusdur(j, bizim, vaxtlar, nitq = [], transkript = "", loqoRejimi = fa
     const yazilar = oxunan[i].map(x => ({ x, s: sozler(x?.metn) })).filter(o => o.s.length || qorunan.has(o.x));
     for (const o of yazilar.filter(o => o.x.sehne === true)) say.sehne++;
     const ust = yazilar.filter(o => o.x.sehne !== true).map(o => ({ ...o, d: mesafe(o.x.box, o.s) })).sort((a, b) => a.d - b.d);
+    const ozQutu = [], menbeQutu = [];
     for (const { x, s } of ust) {
       const al = [];
       for (const w of s) {
         const e = ehtiyat.filter(e => !e.alindi && !al.includes(e) && yaxin(w, e.w)).sort((a, b) => Math.abs(a.y - (qutuY(x.box)?.[0] ?? a.y)) - Math.abs(b.y - (qutuY(x.box)?.[0] ?? b.y)))[0];
         if (e) al.push(e);
       }
-      if (al.length / s.length >= ORTUK_UST) { al.forEach(e => { e.alindi = true; }); say.bizim++; continue; }
+      if (al.length / s.length >= ORTUK_UST) { al.forEach(e => { e.alindi = true; }); say.bizim++; ozQutu.push(x); continue; }
       if ((loqoRejimi && !loqodur(x)) || qorunan.has(x) || (x.danisiq !== false && (!x.tip || ["diger", "altyazi"].includes(x.tip)) && evvel.has(setir(x.metn)))) {
+        menbeQutu.push(x);
         danisiq.push({ box: x.box, metn: String(x.metn || "").slice(0, 180), t, kadr: n });
         continue;
       }
@@ -599,6 +601,14 @@ function tutusdur(j, bizim, vaxtlar, nitq = [], transkript = "", loqoRejimi = fa
     }
     // Sonluq kadrı: ekran bizim tünd fonumuzdur, ortada bizim böyük loqo və kompas — yazısız nişan bizimdir (iş 46288789629: «logo_nisan»,
     // qutusuz). Yazılar yenə yoxlanır.
+    // Eyni kadrda mənbənin yazısını bizim yazı basırsa, mənbəni silmə.
+    if (loqoRejimi && bizim.length) for (const a of menbeQutu) for (const b of ozQutu) {
+      if (!qutuY(a.box) || !qutuY(b.box) || setir(a.metn) === setir(b.metn)) continue;
+      const [y,x,v,u] = a.box, [p,q,r,s] = b.box;
+      const ortaq = Math.max(0,Math.min(u,s)-Math.max(x,q)) * Math.max(0,Math.min(v,r)-Math.max(y,p));
+      const kicik = Math.min((u-x)*(v-y),(s-q)*(r-p));
+      if (kicik > 0 && ortaq > kicik * 0.4) toqqusma ||= n;
+    }
     const sonluqda = indi.some(b => b.stil === "Outro");
     for (const q of Array.isArray(k?.nisanlar) && !sonluqda ? k.nisanlar : []) {
       if (BIZIM_NISAN.test(qatla(q?.ad))) continue;
@@ -607,6 +617,7 @@ function tutusdur(j, bizim, vaxtlar, nitq = [], transkript = "", loqoRejimi = fa
       yad.push({ ...(loqoRejimi ? {tip:"loqo",box:q.box} : {}), metn: `nişan: ${String(q?.ad || "adsız").trim()}`, yer: yerAdi(q?.box), kadr: n, t });
     }
   });
+  if (toqqusma) return { gecmir: "mənbə yazısı ilə bizim yazı üst-üstə düşür, kadr " + toqqusma };
   if (yad.length) {
     const y = yad[0], vaxt = y.t != null ? ` ${y.t} s` : "";
     const izah = [`bizim olmayan yazı «${y.metn.slice(0, 80)}»${y.oxsar ? " (bizim sətrin ikinci nüsxəsi — mənbənin öz yazısı)" : ""}`, y.yer && `yer: ${y.yer}`,

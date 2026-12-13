@@ -262,7 +262,7 @@ test("ortuk: the permanent aktyor sample — Gemini's real OCR answers (run 4628
     assert.ok(!/Bu barədə|Şahin Nəsirov|8ULDUZ|Abunə/.test(yad), `${f}: bizim sətir yad sayılmır — ${yad}`);
     // Eyni cavab yoxla-dan keçəndə də (kadrlar fixture-dən): video getmir.
     const g = await VO.yoxla("numune.mp4", { env: { GEMINI_API_KEY: "g" }, vaxtlar: n.vaxtlar, bizim, deps: { kadrlar: () => n.vaxtlar.map((_, i) => fs.readFileSync(path.join(AKTYOR, `kadr-${i + 1}.jpg`))), kadrSor: async () => ({ j: oxu(f) }) } });
-    assert.ok(g.ok && g.danisiq.some(x=>x.metn.includes("küçələrdə yaşayır")));
+    assert.match(g.gecmir, /mənbə yazısı ilə bizim yazı üst-üstə düşür/);
   }
   assert.match(VO.tutusdur(oxu("on-ocr-1.json"), [], []).gecmir, /«Tanınmış azərbaycanlı aktyor küçələrdə yaşayır»/, "montajdan əvvəl də saxlanır");
 });
