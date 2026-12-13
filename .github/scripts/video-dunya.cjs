@@ -1218,6 +1218,7 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59, trSira = "" } =
   const sebebler = [];
   for (const it of acik) {
     const e = giris(it);
+    if (e.baxis) { sebebler.push(it.id + ": təsdiq gözləyir"); continue; }
     if (Number(e.p) > 0 && sec - Number(e.p) < SAHIB_GEDIR_DEQ * 60) { sebebler.push(`${it.id}: ${Math.round((sec - e.p) / 60)} dəq əvvəl seçilib — paylaşılır`); continue; }
     // dayan: element növbədə qalır, sınanmır (koordinator, 2026-12-01 — Muş: azyaşlı qapısı 0,47/0,45, sahibin cavabı gözlənilir).
     if (it.dayan) { sebebler.push(`${it.id}: dayandırılıb — ${it.dayan}`); continue; }

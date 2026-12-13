@@ -13,6 +13,10 @@ on:
         description: 'sosial-video işinin nömrəsi (actions/runs/<nömrə>) — onun hazır videosu göndərilir'
         type: string
         required: true
+      tesdiq:
+        description: 'Yalnız sahibin şəxsi Telegram təsdiqindən gələn paket izi'
+        type: string
+        default: ""
       sebeke:
         description: 'Hara göndərilsin'
         type: choice
@@ -51,6 +55,7 @@ permissions:
 
 env:
   GUNLUK_PLAN: "1"
+  VIDEO_TESDIQ: ${{ github.actor == 'github-actions[bot]' && inputs.tesdiq || '' }}
   VIDEO_XEBER_CANLI: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
 
 jobs:
@@ -342,11 +347,11 @@ jobs:
           echo "::error::$SEBEKE təkrarı üçün pt və cehd lazımdır (verilən: pt='$PT', cehd='$CEHD'). pt — ilk paylaşımın pəncərə jurnalı açarı: ilk işin «Paylaş» jurnalında «$SEBEKE: sonra göndər — … pt <ədəd>, cehd 1» sətrində və ya əvvəlki təkrarın «PT:» sətrində. Əl ilə bir dəfəlik göndərmə üçün cehd=2 verin: alınmasa növbəti cəhd planlanmır."
           exit 1
   meta:
-    if: github.ref == 'refs/heads/main' && (inputs.sebeke == 'facebook' || inputs.sebeke == 'instagram') && (inputs.cehd == '1' || inputs.cehd == '2') && inputs.pt != ''
+    if: github.ref == 'refs/heads/main' && ((inputs.sebeke == 'hamisi' && inputs.tesdiq != '' && github.actor == 'github-actions[bot]') || ((inputs.sebeke == 'facebook' || inputs.sebeke == 'instagram') && (inputs.cehd == '1' || inputs.cehd == '2') && inputs.pt != ''))
     runs-on: ubuntu-latest
     timeout-minutes: 270
     permissions:
-      contents: read
+      contents: write   # təsdiqdən sonrakı ilk paylaşım kilidi
       actions: write   # ilk işin artefaktı, ikinci cəhdin dispatch-i (video-sonra.cjs)
     # Eyni ilk işin təkrarları ardıcıldır (eyni video iki dəfə getməsin).
     concurrency:
@@ -477,7 +482,7 @@ jobs:
       # Instagram bitreyt ehtiyatı (koordinator, 2026-12-06; sosial-video.cjs igKodla) ffmpeg istəyir: yalnız Instagram-a gedən və
       # VIDEO_IG_EHTIYAT_MB-dan (15 MB) böyük faylda quraşdırılır. Quraşdırılmasa yükləmə yenə gedir, yalnız ehtiyat olmur (::warning::).
       - name: ffmpeg (Instagram bitreyt ehtiyatı)
-        if: inputs.sebeke == 'instagram'
+        if: inputs.sebeke == 'instagram' || inputs.sebeke == 'hamisi'
         run: |
           b=$(stat -c %s video-out/video.mp4)
           [ "$b" -gt $(( ${VIDEO_IG_EHTIYAT_MB:-15} * 1000000 )) ] || { echo "fayl $b bayt — ehtiyat lazım deyil"; exit 0; }
@@ -491,6 +496,13 @@ jobs:
         env:
           SEBEKE: ${{ inputs.sebeke }}
           PT: ${{ inputs.pt }}
+          KINO_VIDEO: ${{ vars.KINO_VIDEO }}
+          KINO_FACEBOOK: ${{ vars.KINO_FACEBOOK }}
+          KINO_INSTAGRAM: ${{ vars.KINO_INSTAGRAM }}
+          SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT }}
+          TG_VIDEO_PLAN: "1"
           CEHD: ${{ inputs.cehd }}
           VIDEO_SIFIRLA: ${{ inputs.sifirla && '1' || '' }}
           SONRA_RUN: ${{ inputs.run_id }}

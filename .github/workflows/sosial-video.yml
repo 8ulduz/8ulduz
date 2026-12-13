@@ -1133,6 +1133,13 @@ jobs:
           path: video-out/
           if-no-files-found: error
           retention-days: 3
+      - name: Hazır videonu yalnız sahibə təsdiq üçün göstər
+        if: github.ref == 'refs/heads/main' && steps.paylas.outputs.baxis == '1' && steps.paket.outcome == 'success' && steps.real.outcome == 'success' && steps.yoxla.outcome == 'success' && steps.ortuk.outputs.ok == '1'
+        env:
+          SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          PAKET: ${{ steps.paket.outputs.artifact-id }}
+        run: node .github/scripts/sosial-video.cjs baxis video-out "$PAKET"
       # Model keşləri yalnız əsas yoldan saxlanır (2026-12-03 auditi, boşluq 6): reponun 10 GB-lıq keşinin 9,35 GB-ı dolu idi, 5,9 GB-ı
       # PR-ların Whisper nüsxələri (hər biri 1,5 GB; açıq dependabot PR-ları hər yenilənəndə bir nüsxə). PR işi main-in keşini oxuyur,
       # öz nüsxəsini yaratmır; dolu keş əsas yolun vəziyyət keşlərini sıxışdırmır. Əvvəlki actions/cache kimi yalnız uğurlu işdən sonra

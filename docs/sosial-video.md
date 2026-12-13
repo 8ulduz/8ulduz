@@ -1087,7 +1087,12 @@ Sahib saytın Videolentindəki 14 «Çox baxılan» videonu göstərib yazdı: �
   - önizləmədə hazırlanan videonun `xeber.json` və `video.json` fayllarında `dayan` işarəsi olur. Hər paylaşım addımı (`sosial-video.cjs` `paylas` Facebook/Instagram üçün, `youtube.cjs`, `tiktok.cjs`, `veb-video.cjs`) bu işarəni görüb dayanır, jurnala `::error::` yazır və iş qırmızı olur.
 - **Söndürmə:** `SAHIB_NOVBE=0`.
 
-## Sahibin Telegram əmrləri (koordinator, 2026-12-06)
+## Sahibin Telegram əmrləri
+
+13.12.2026 tarixindən yalnız xəbərlər avtomatik paylaşılır. Botla göndərilən link, şəkil və “Təcili” göstərişi hazırlıq üçündür. Hazır videonun özünə şəxsi çatda **Təsdiq** və ya **/tesdiq** cavabı verin. Cavab yoxdursa, video dərc olunmur. Təsdiq üçün 70 saat ayrılıb. Xəbər müddəti olan materiallarda daha qısa hədd qüvvədədir.
+
+Sistem cavabın hansı bot mesajına aid olduğunu yoxlayır. İş nömrəsi, iki məlumat faylı və videonun SHA-256 izi təsdiqə bağlanır. Eyni paket üzrə yalnız uğursuz hesaba təkrar cəhd edilə bilər. Gündəlik bölgü, təhlükəsizlik və təkrar yoxlamaları qüvvədədir. TikTok-da son dərc tətbiqdən edilir.
+
 
 Məqsəd: sahib Claude sessiyası açıq olmayanda da video tapşırığı versin. Sahib saytın Telegram botuna («Telegram-da izlə» botu) yazır. Kod: `.github/scripts/sahib-bot.cjs`, testlər: `tests/sahib-bot.test.cjs`.
 

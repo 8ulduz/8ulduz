@@ -25,6 +25,25 @@ const MP4 = "https://video.twimg.com/amplify_video/1/vid/avc1/480x852/aaaa.mp4?t
 const tweet = (o = {}) => ({ tweet: { author: { screen_name: "SomeUser", name: "Some User" }, text: "A firefighter rescues a cat from a burning building in Ohio while neighbours applaud the rescue", created_timestamp: NOW / 1000 - 7200, views: 50000,
   media: { videos: [{ duration: 42, formats: [{ container: "mp4", bitrate: 832000, url: MP4 }, { container: "mp4", bitrate: 2176000, url: "https://video.twimg.com/amplify_video/1/vid/avc1/720x1280/bbbb.mp4" }] }] }, ...o } });
 const F1 = { id: "2129557720051187738", a: "F1", n: "Formula 1", m: "idman", u: "https://video.twimg.com/amplify_video/2129551614235017216/vid/avc1/640x360/qya0NfHt3FGOKrYa.mp4?tag=29", t: "2026-12-06T08:45:00+00:00", v: 39649, c: "Formula 1 pilotlarının Abu Dabi Qran-prisində çəkilmiş xatirə fotosu." };
+test("Təsdiq yalnız sahibin bu botun öz videosuna cavabı ilə və bir dəfə işləyir", async () => {
+  const sent = [], ctx = ctxOf({env:{TELEGRAM_BOT_TOKEN:"1234:test"}, fetch:async (u,o)=>{
+    sent.push([u,JSON.parse(o.body)]);
+    return res({},204);
+  }});
+  const q = {date:NOW/1000,caption:"Baxış\n8U#1234567890."+"a".repeat(64),from:{id:1234,is_bot:true},chat:{id:111}};
+  const send = (p,who=111,text="Təsdiq")=>SB.isle(msg(who,text,{from:{id:who},reply_to_message:p}),ctx);
+  await send(undefined);
+  await send({...q,from:{id:111}});
+  await send({...q,forward_origin:{}});
+  await send({...q,date:q.date-72*3600});
+  await send(q,222);
+  assert.equal(sent.length,0);
+  assert.match((await send(q))[0].text,/Təsdiq alındı/);
+  await send(q,111,"/tesdiq");
+  assert.equal(sent.length,1);
+  assert.ok(sent[0][0].endsWith("/video-yeniden.yml/dispatches"));
+  assert.deepEqual(sent[0][1],{ref:"main",inputs:{run_id:"1234567890",sebeke:"hamisi",tesdiq:"a".repeat(64),sonra:"true"}});
+});
 const DIGER = { id: "2129557720051180000", a: "NBA", n: "NBA", m: "idman", u: MP4, t: "2026-12-06T08:00:00+00:00", v: 120000, c: "Basketbolçu son saniyədə meydançanın ortasından atışla qalibiyyət qazandırıb." };
 
 // Saxta şəbəkə: { url → cavab } qaydaları; çağırışlar yazılır.
@@ -394,7 +413,7 @@ test("sahib-bot: workflows — the bot job (token) only reads and dispatches; th
   assert.ok(read(".github/scripts/sahib-bot.cjs").includes('"/actions/workflows/sahib-novbe.yml/dispatches"'));
   const sv = read(".github/workflows/sosial-video.yml");
   assert.ok(sv.includes("refs/heads/sahib-novbe") && sv.includes("SAHIB_BOT_FAYL=") && sv.includes(".github/scripts/sahib-bot.cjs\n"));
-  assert.equal((sv.match(/SAHIB_TELEGRAM: /g) || []).length, 2, "seçim (getmədi) və paylaş (paylaşıldı)");
+  assert.equal((sv.match(/SAHIB_TELEGRAM: /g) || []).length, 3, "seçim, paylaş və şəxsi önizləmə");
   assert.ok(read(".github/workflows/video-yeniden.yml").includes(".github/scripts/sahib-bot.cjs\n"));
   assert.ok(read("docs/sosial-video.md").includes("## Sahibin Telegram əmrləri"));
 });

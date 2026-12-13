@@ -320,4 +320,36 @@ function kohneRedd(x, { articles = [], videolar = [], now = Date.now(), env = pr
   return `köhnə hadisə — ilk dəfə ${deq} dəq əvvəl çıxıb (${kim}), hədd ${hedd} dəq`;
 }
 
-module.exports = { texnologiya, vaxtindaOlanlar, xeberSon, vaxtRedd, XEBER_MS, basliqOxsar, silinibOxu, silinibTekrar, eyniXeber, ilkGorunme, kohneRedd, SILINIB_GUN, unvan, HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, ICMAL, platformaTekrar, BASLIQ_J, BASLIQ_MIN_SOZ, clean, adi };
+// Avtomatik dərc üçün müsbət xəbər əlaməti tələb olunur. Sahibin tapşırığı
+// və ya "təcili" işarəsi ayrıca paylaşım razılığı deyil.
+function avtomatikXeber(x) {
+  if (!x?.id || x.sahibId || x.sahib || x.sahibBot || x.elIle || x.sinaq || !x.sourceUrl || !Date.parse(x.publishedAt)) return false;
+  const tur = x.tur || x.kind || "";
+  if (x.kind && x.tur && x.kind !== x.tur) return false;
+  if (["kino","elm","maraqli","yemek","texnologiya"].includes(x.movzu)) return false;
+  if (tur === "x") return x.movzu === "xeber";
+  if (tur === "kanal") return Boolean(x.xeber || x.qaynar || x.movzu === "xeber");
+  return ["xeber","dunya","qaynar"].includes(tur) || (!tur && Boolean(x.category && x.source));
+}
+function paketIz(file, run) {
+  const fs = require("node:fs"), path = require("node:path");
+  if (!/^\d{5,25}$/.test(String(run)) || path.basename(file) !== "video.mp4") throw Error("Paket tanınmadı");
+  const h = require("node:crypto").createHash("sha256").update(String(run));
+  for (const name of ["xeber.json","video.json","video.mp4"]) {
+    const b = fs.readFileSync(path.join(path.dirname(file),name));
+    h.update(":" + b.length + ":").update(b);
+  }
+  return h.digest("hex");
+}
+function icaze(x, file, env = process.env) {
+  if (env.GITHUB_ACTIONS !== "true" && !env.VIDEO_TESDIQ) return true;
+  try {
+    if (env.VIDEO_TESDIQ) return env.VIDEO_TESDIQ === paketIz(file,env.SONRA_RUN);
+    const dir = require("node:path").dirname(file);
+    const original = JSON.parse(require("node:fs").readFileSync(require("node:path").join(dir,"xeber.json"),"utf8"));
+    if (!avtomatikXeber(original) || original.id !== x.id || x.sahib || x.sahibId || x.sahibBot) return false;
+    if (x.kind && x.kind !== (original.kind || original.tur || "xeber")) return false;
+    return true;
+  } catch { return false; }
+}
+module.exports = { avtomatikXeber, paketIz, icaze,  texnologiya, vaxtindaOlanlar, xeberSon, vaxtRedd, XEBER_MS, basliqOxsar, silinibOxu, silinibTekrar, eyniXeber, ilkGorunme, kohneRedd, SILINIB_GUN, unvan, HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, ICMAL, platformaTekrar, BASLIQ_J, BASLIQ_MIN_SOZ, clean, adi };

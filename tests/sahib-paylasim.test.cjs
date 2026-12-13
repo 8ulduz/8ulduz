@@ -86,6 +86,33 @@ function qovluq() {
   return dir;
 }
 
+test("yalnız xəbər avtomatik gedir, razılıq videoya və mətnə bağlıdır", async () => {
+  const V = require("../.github/scripts/video-tekrar.cjs");
+  const news={id:"a",sourceUrl:"https://example.org/",publishedAt:new Date(NOW).toISOString(),tur:"xeber"};
+  assert.ok(V.avtomatikXeber(news));
+  for(const tur of ["kino","hava","x","kanal","maraqli","hesab",""]) assert.equal(V.avtomatikXeber({...news,tur}),false);
+  assert.equal(V.avtomatikXeber({...news,tecili:true,sahibId:9}),false);
+  assert.ok(V.avtomatikXeber({...news,tur:"kanal",xeber:"123"}));
+  const dir=qovluq(), file=path.join(dir,"video.mp4"), env={...canli,GITHUB_ACTIONS:"true",SONRA_RUN:"123456789"};
+  const state=SV.readState("/yoxdur",NOW), f=platforma();
+  let calls=0;
+  const post=()=>SV.paylas({dir,env,now:NOW,state,fetch:(...a)=>{calls++;return f(...a)},log:()=>{}});
+  assert.ok((await post()).blok);
+  assert.equal(calls,0);
+  const x=JSON.parse(fs.readFileSync(path.join(dir,"xeber.json")));
+  env.VIDEO_TESDIQ=V.paketIz(file,env.SONRA_RUN);
+  assert.ok(V.icaze(x,file,env));
+  assert.equal(V.icaze(x,file,{...env,SONRA_RUN:"87654321"}),false);
+  fs.appendFileSync(file,"x");
+  assert.ok((await post()).blok);
+  assert.equal(calls,0);
+  env.VIDEO_TESDIQ=V.paketIz(file,env.SONRA_RUN);
+  fs.appendFileSync(path.join(dir,"xeber.json")," ");
+  assert.equal(V.icaze(x,file,env),false);
+  env.VIDEO_TESDIQ=V.paketIz(file,env.SONRA_RUN);
+  assert.deepEqual((await post()).posted,["facebook"]);
+  assert.equal(VD.sahibNovbe({sq:{"9":{baxis:"123456789"}}},NOW,{items:[el("9")]}).item,null);
+});
 test("texnologiya başqa rubrikada da və təkrar cəhddə də hesablara getmir",async()=>{
   const T=require("../.github/scripts/video-tekrar.cjs");
   for(const x of [{movzu:"texnika"},{movzu:"qadcet"},{category:"texnologiya"},{hesab:"placitech_"},
