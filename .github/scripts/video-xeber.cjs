@@ -1369,8 +1369,8 @@ function klipSesAraligi(tl) {
   return Number.isFinite(ku) && Number.isFinite(ks) && ks - ku >= 1.5 ? [Math.round(ku * 100) / 100, Math.round(ks * 100) / 100] : null;
 }
 // Sonluq və donmuş son kadr real görüntü müddətinə daxil deyil.
-const GORUNTU_MIN_S = 15;
 function goruntuMuddeti(dur, tl) {
+  const { GORUNTU_MIN_S } = require("./video-menbe.cjs");
   const s = Math.min(dur, tl.klipSon ?? tl.outro[0], tl.outro[0]);
   if (!(s >= GORUNTU_MIN_S)) throw qapiXeta(`görüntü çox qısadır (${s.toFixed(1)} s), sonluqsuz ən az ${GORUNTU_MIN_S} s lazımdır`);
   return s;

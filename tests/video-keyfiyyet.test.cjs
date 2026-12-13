@@ -5,6 +5,12 @@ const fs = require("node:fs"), os = require("node:os"), path = require("node:pat
 const { execFileSync, spawnSync } = require("node:child_process");
 const V = require("../.github/scripts/video-xeber.cjs");
 
+test("canlı seçim 10.1 saniyəlik namizədi mətn və montajdan qabaq ötürür", () => {
+  const M = require("../.github/scripts/video-menbe.cjs");
+  const sec = dur => M.erkenRedd("x.mp4", {env:{GUNLUK_PLAN:"1"},deps:{ izTap:()=>null, muddet:()=>dur }});
+  for (const s of [10.1, 14.99]) assert.match(sec(s), /ən azı 15 s.*mətn yazılmadı/);
+  assert.equal(sec(15), "");
+});
 test("Sonluq və mənbədə olmayan saniyələr 15 saniyəlik həddə daxil deyil", () => {
   const tl = { klipSon: 15, outro: [15, 19] };
   assert.equal(V.goruntuMuddeti(20, tl), 15);

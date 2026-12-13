@@ -1690,7 +1690,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
 // müddətindən (VX.MIN_S) qısadırsa — klip təkrarlanmır (sahib, 2026-11-29), video «Videonu yoxla»-da düşürdü (Rizespor, iş 46272031068,
 // 6,1 s); (2) təmizləmə planı ilə çəkilmiş 3 kadrda yad örtük qalıbsa (VO.onYoxla) — son qapı videonu sonra saxlayırdı (yük maşını, iş
 // 46274809532). Hər ikisində seçim növbəti namizədə keçir. Yoxlama alınmasa davam edir: son qapı sığortadır. Söndürmək: VIDEO_ON_YOXLA=0.
-const ORTUK_CEHD = 2, KLIP_MIN_S = VX.MIN_S;   // 8,0 s (2026-12-09: əvvəl +0,3 — montaj sonluğu donmuş son kadrla videonu ≥ 8 s edir)
+const ORTUK_CEHD = 2;
 // Sığmayan başlıq (sahib, 2026-12-07: «video hazırlanmır … elə düzəlt birdə belə olmasın»; iş 47807311256 — sahibin X linki
 // 2129455807666245807: izahın «Mədinədə zəvvarlar üçün hər gün açılan nəhəng çətirlərin işləmə mexanizmi» cümləsi başlıq oldu, qısa başlıq
 // yazılmamışdı, 64 ölçüdə 3 sətir — 3 cəhddə də «başlıq 2 sətrə sığmır» ilə düşdü). Bütün yollarda (xəbər, dünya, X, kanal, hesab, sahib)
@@ -1860,7 +1860,8 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     if (!x || (!(trk?.redd || usq) && (!file || !fs.existsSync(file)))) return x;
     const olcu = trk?.redd || usq ? null : olcuFn(file);
     if (olcu?.dur > 0) x.klipDur = Math.round(olcu.dur * 10) / 10;
-    let redd = trk?.redd || usq || (olcu && olcu.dur < KLIP_MIN_S ? `klip ${Math.round(olcu.dur * 10) / 10} s — videonun ən azı ${VX.MIN_S} s-i olmalıdır, klip təkrarlanmır` : "");
+    const klipMin = MV.secimMinS(env);
+    let redd = trk?.redd || usq || (olcu && olcu.dur < klipMin ? `klip ${Math.round(olcu.dur * 10) / 10} s — videonun ən azı ${klipMin} s-i olmalıdır, klip təkrarlanmır` : "");
     // 3 dəqiqə qaydası (MV.uzunKlip; 2026-12-07, iş 47819943033): seçimin öz yoxlamasından keçən uzun klip montaj qapısında işi qırmızı
     // bitirməsin — burada, tapma və örtük sorğusundan əvvəl atılır, eyni dövrədə növbəti namizəd. Hava videosu klipsizdir.
     if (!redd && olcu && x.tur !== "hava" && !x.xidmet) redd = MV.uzunKlip(olcu.dur);   // xidmət videosu bütöv deyil (VX.prepare tamK)
