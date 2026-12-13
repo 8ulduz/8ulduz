@@ -5,6 +5,25 @@ const clean = s => String(s ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")
 const cut = (s, n) => { s = clean(s); return s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…"; };   // social.cjs cut ilə eyni
 const adi = s => clean(s).toLocaleLowerCase("az");
 
+// 13.12.2026, sahib: texnologiya videosu heç bir hesaba getməsin.
+// «hesab» və «maraqli» də texnika ola bilər. Yazılı xəbər lentinə aid deyil.
+const texHesab = new Set(["placitech_", "misteralexandross", "stellan.lab", "rozetked_tg", "hakki_alkan", "shiftdeletenet", "setupspawn", "carl_bugeja"]);
+const texAd = s => adi(s).replaceAll("ı","i");
+function texnologiya(x) {
+  if (!x || x.sinaq) return "";
+  const sebeb = "texnologiya videosu sahibin qərarı ilə dayandırılıb";
+  if ([x.movzu,x.m,x.category,x.tur,x.kind,x.istiqamet].some(k =>
+      /^(?:texnika|texnologiya(?:lar)?|texnoloji|qad[cj]et(?:lər)?|texnologi|gadgets?|technology|tech|teknoloji|технологии|гаджеты)$/u.test(texAd(k)))) return sebeb;
+  const h = x.hesab || x.esli?.hesab || x.a || clean(x.source).match(/^@([\w.]+)/)?.[1];
+  if (texHesab.has(adi(h).replace(/^@/,""))) return sebeb;
+  const title = adi([x.title,x.qisa,x.c,x.izah].filter(Boolean).join(" ")).replace(/süni intellektlə hazırlan[\p{L}]*/gu, "");
+  if (/(?:qadcet|qadjet|gadget|смартфон|гаджет|технологи|smartfon|smartphone|ağıllı (?:saat|telefon|eynək|cihaz|ev sistemi)|texnologiya|teknoloji|technology|prosessor|mikroçip|mikrosxem|elektronika|robototexnika|robotexnika|3d printer|neyron şəbəkə|süni intellekt|chatgpt|iphone|android əməliyyat)/iu.test(title)) return sebeb;
+  const text = adi([title, x.text, x.src, x.metn].filter(Boolean).join(" "));
+  if (/(?:kompüter|kompyuter|computer|robot|elektron cihaz|sensor|proqram təminatı|mexanizm|rəqəmsal cihaz|ağıllı cihaz|telefon|avtomatlaşdır|texniki qurğu)/u.test(text) &&
+      /(?:necə|idarə edir|iş prinsipi|funksiy|təqdim ed|ixtira|hazırla|sınaq|işləyir|quraşdır|nümayiş|yenilik|istifadə qaydası|imkanları|izah)/u.test(text)) return sebeb;
+  return "";
+}
+
 // --- Hadisə təkrarı bütün yollarda (koordinator, 2026-12-02) ----------------------------------------------------------------------
 // Sarıyerdə fırtınada sahilə oturan «Alya Beren» gəmisi (göyərtədə azərbaycanlılar) ~15 dəqiqə arayla iki dəfə getdi: iş 46874390825
 // «Azərbaycanlıların da olduğu gəmidə təhlükəli anlar» (Axar.az; IG Dgch5nrh_2M, FB 1725048469209768) və iş 46876252970
@@ -261,7 +280,7 @@ const XEBER_MS = 240000;
 // Avtomatik namizədləri fayl endirmədən və mətn hazırlamadan əvvəl süz.
 // X lentində xəbər və vaxtdan asılı olmayan videolar birlikdədir. Mövzusu
 // naməlum, hadisə bildirən və ya son vaxtı əvvəldən qoyulmuş video xəbər sayılır.
-const DAIMI_X = new Set(["maraqli", "elm", "texnika", "yemek", "kino"]);
+const DAIMI_X = new Set(["maraqli", "elm", "yemek", "kino"]);
 function daimiX(x) {
   if ((x.tur || x.kind) !== "x" || !DAIMI_X.has(x.movzu) || x.qaynar || x.tecili || x.xeberSon != null) return false;
   const text = clean([x.title, x.text, x.izah, x.menbeMetn].filter(Boolean).join(" ")).toLocaleLowerCase("az");
@@ -301,4 +320,4 @@ function kohneRedd(x, { articles = [], videolar = [], now = Date.now(), env = pr
   return `köhnə hadisə — ilk dəfə ${deq} dəq əvvəl çıxıb (${kim}), hədd ${hedd} dəq`;
 }
 
-module.exports = { vaxtindaOlanlar, xeberSon, vaxtRedd, XEBER_MS, basliqOxsar, silinibOxu, silinibTekrar, eyniXeber, ilkGorunme, kohneRedd, SILINIB_GUN, unvan, HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, ICMAL, platformaTekrar, BASLIQ_J, BASLIQ_MIN_SOZ, clean, adi };
+module.exports = { texnologiya, vaxtindaOlanlar, xeberSon, vaxtRedd, XEBER_MS, basliqOxsar, silinibOxu, silinibTekrar, eyniXeber, ilkGorunme, kohneRedd, SILINIB_GUN, unvan, HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, ICMAL, platformaTekrar, BASLIQ_J, BASLIQ_MIN_SOZ, clean, adi };

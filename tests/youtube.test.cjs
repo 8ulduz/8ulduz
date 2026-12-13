@@ -74,6 +74,12 @@ const go = (dir, yt, o = {}) => {
   return Y.run({ videos: Y.readVideos(dir), env: { ...KEYS, ...o.env }, now: o.now ?? NOW, fetch: yt.fetch, state: o.state || {}, log: s => logs.push(s), policy: o.policy, reels: o.reels })
     .then(res => ({ res, logs }));
 };
+test("texnologiya videosu əvvəlki montaj paketindən də yüklənmir", async()=>{
+  const dir=tmp(); video(dir,"tex-1",{kind:"hesab",movzu:"qadcet"});
+  const {res}=await go(dir,youtube());
+  assert.equal(res.posted.length,0);
+  assert.match(JSON.stringify(res.skipped),/texnologiya/);
+});
 const noSecrets = (text, extra = []) => {
   for (const s of [KEYS.YOUTUBE_CLIENT_SECRET, KEYS.YOUTUBE_REFRESH_TOKEN, KEYS.YOUTUBE_CLIENT_ID, ACCESS, SESSION, ...extra]) assert.ok(!text.includes(s), `jurnalda/state-də açar var: ${s.slice(0, 10)}…`);
 };
@@ -747,8 +753,8 @@ test("youtube: a platform signal stops only that kind or source; our own news wi
 // onu adi xəbər sayıb mənbədəki paylaşımın vaxtı (29.11) ilə «12 saatdan köhnədir» deyirdi. Montajın yazdığı sahələrlə uçdan-uca.
 test("youtube: a hesab video as the montage writes it (storyFields) keeps its kind and is not refused for the source post's age", async () => {
   const V = require("../.github/scripts/video-xeber.cjs");
-  const x = { id: "4b1f00c2a9e3d6f7", tur: "hesab", kind: "hesab", title: "Çin istehsalı olan portativ proyektorun imkanları nümayiş olunub", summary: "", text: "Kiçik proyektor divara böyük ekran salır.",
-    category: "", source: "@misteralexandross (Instagram)", sourceUrl: "https://www.instagram.com/reel/DgVMFLzTRpK/", publishedAt: "2026-11-29T15:55:30.000Z" };
+  const x = { id: "4b1f00c2a9e3d6f7", tur: "hesab", kind: "hesab", title: "Usta taxtadan əl işi hazırlayır", summary: "", text: "Usta ağac üzərində naxışlar oyur.",
+    category: "", source: "@handwork (Instagram)", sourceUrl: "https://www.instagram.com/reel/DgVMFLzTRpK/", publishedAt: "2026-11-29T15:55:30.000Z" };
   const meta = V.storyFields(x);
   assert.equal(meta.kind, "hesab");
   assert.equal(Y.kindOf(meta), "hesab");

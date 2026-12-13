@@ -86,6 +86,23 @@ function qovluq() {
   return dir;
 }
 
+test("texnologiya başqa rubrikada da və təkrar cəhddə də hesablara getmir",async()=>{
+  const T=require("../.github/scripts/video-tekrar.cjs");
+  for(const x of [{movzu:"texnika"},{movzu:"qadcet"},{category:"texnologiya"},{hesab:"placitech_"},
+    {tur:"hesab",movzu:"izah",title:"Kompüterlər maşınları fiziki düymə olmadan necə idarə edir"},
+    {tur:"x",movzu:"maraqli",title:"Yeni smartfonun maraqlı funksiyaları"}]) assert.ok(T.texnologiya(x));
+  for(const title of ["Bakıda yol bağlanıb","Futbolçuların oyun texnikası","Ağaca necə calaq vurulur","Telefon oğurlayan şəxs saxlanılıb"])
+    assert.equal(T.texnologiya({title}),"");
+  const dir=qovluq(), file=path.join(dir,"xeber.json");
+  fs.writeFileSync(file,JSON.stringify({...JSON.parse(fs.readFileSync(file)),movzu:"texnika"}));
+  for (const tekrar of [null,{nets:["instagram","facebook"],pt:1,cehd:1}]) {
+    let calls=0;
+    const r=await SV.paylas({dir,env:ENVP,now:NOW,state:SV.readState("/yoxdur",NOW),fetch:async()=>{calls++},log:()=>{},tekrar});
+    assert.match(r.blok,/texnologiya/);
+    assert.equal(calls,0);
+  }
+});
+
 test("posting: the item becomes «gone» (s: 1) only when Facebook or Instagram took it; a failed post leaves it in the queue", async () => {
   const t = Math.floor(NOW / 1000), st = () => ({ ...SV.readState("/yoxdur", NOW), sq: { 9: { p: t - 600, t: t - 600, run: "1" } } });
   const ugursuz = st(), a = await SV.paylas({ dir: qovluq(), env: ENVP, now: NOW, state: ugursuz, fetch: platforma(true), log: () => {} });
@@ -202,7 +219,7 @@ test("eyni mənbə daha köhnə vaxt daşıyırsa müddət uzanmır, köhnə nam
 test("X-də təlim videosu xəbər deyil, 4 dəqiqə həddi hadisə, naməlum mövzu və təkrar üçün qalır", () => {
   const T = require("../.github/scripts/video-tekrar.cjs"), VX = require("../.github/scripts/video-xeber.cjs");
   const at = NOW - 6 * 3600e3, title = "Məişət əşyalarını təmir etməyin praktik üsulu";
-  const x = { tur:"x", kind:"x", movzu:"texnika", title, publishedAt:new Date(at).toISOString() };
+  const x = { tur:"x", kind:"x", movzu:"maraqli", title, publishedAt:new Date(at).toISOString() };
   const rows = [x,{...x,movzu:"xeber"},{...x,movzu:"idman"},{...x,movzu:""},{...x,title:"Bu gün təqdim edilən yeni təmir üsulu"},{...x,title:"Yeni məlumat"}];
   const pool = rows.map(a=>({at,c:a.title,x:{m:a.movzu}}));
   assert.deepEqual(T.vaxtindaOlanlar(pool,NOW,canli,()=>{},true),[pool[0]]);

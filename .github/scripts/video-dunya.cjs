@@ -463,6 +463,7 @@ function xNamizedler(items, { state = {}, now = Date.now(), policy, o = xOptions
     // İsti hesabın təzə videosu (video-x-isti.cjs, fx: 1) izahsızdır: yoxlamalar paylaşımın öz mətni ilə, izahı xMetn yazır.
     const fx = x?.fx === 1 && !clean(x?.c), c = fx ? clean(x?.src) : clean(x?.c), at = Date.parse(x?.t || ""), k = Number(w[x?.m]) || 0, id = xId(x?.id);
     if (!/^\d{5,25}$/.test(String(x?.id || "")) || !/^[A-Za-z0-9_]{1,20}$/.test(String(x?.a || "")) || !/^https:\/\/video\.twimg\.com\/[^\s]+\.mp4(\?[^\s]*)?$/.test(String(x?.u || ""))) continue;
+    if (VTK.texnologiya({ m:x.m, a:x.a, title:c })) continue;
     const erken = o.suretMin > 0 && Number.isFinite(at) && Number(x.v) / Math.max(30, (now - at) / 60e3) * 60 >= o.suretMin;
     const yasD = (now - at) / 60e3, gundem = o.gundemBaxis > 0 && Number(x.v) >= o.gundemBaxis && yasD <= o.gundemSaat * 60 && (!o.dxDeq || yasD > o.dxDeq);
     const hovuz = o.hovuzSaat > 0 && yasD <= o.hovuzSaat * 60 && Number(x.v) >= o.hovuzMin;
