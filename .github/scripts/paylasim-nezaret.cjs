@@ -146,6 +146,15 @@ function postSayi(postlar) {
   const diger = postlar.filter(p => p.sekil || p.tip === "sekil").length;
   return { video: postlar.length - diger, diger };
 }
+// Vaxtlar platformanın cavabındandır. Oxunmayan şəbəkəyə sıfır yazma.
+function videoSaylari(postlar, saylar, now) {
+  const sec = Math.floor(now / 1000), gun = Math.floor((sec + 14400) / 86400) * 86400 - 14400;
+  return Object.keys(saylar).map(net => {
+    const list = postlar.filter(p => p.net === net && p.t <= sec);
+    const say = t => postSayi(list.filter(p => p.t >= t)).video;
+    return net + " son 60 dəq " + say(sec - 3599) + ", Bakı günü " + say(gun) + ", son 24 saat " + say(sec - 86399);
+  });
+}
 async function sonPostlar(env, { f = globalThis.fetch, now = Date.now() } = {}) {
   const { postlar, xetalar } = await oxu({ ...env, NEZARET_YOUTUBE: "0" }, { f, now, log: () => {} });
   if (xetalar.length && !postlar.length) throw new Error(xetalar.join("; ").slice(0, 240));
@@ -451,6 +460,7 @@ const QAYDA_V = 2;
 // NEZARET_QURU=1: yalnız oxu və yoxla — dayan.json, issue və Telegram yazılmır (önizləmə).
 async function isle({ env = process.env, f = globalThis.fetch, now = Date.now(), log = console.log, kes = {}, iz = kadrIzi, izOf, trOf, bilinen = BILINEN, kinoApi } = {}) {
   const { postlar, xetalar, saylar } = await oxu(env, { f, now, log });
+  for (const line of videoSaylari(postlar, saylar, now)) log("::notice::Videolar — " + line);
   izleriTap(postlar, kes, { log, iz });
   novler(postlar, { izOf, trOf });
   const { d, sha } = await VB.oxuXam(env, f);
@@ -548,7 +558,7 @@ function bosluqHesabati(postlar, now = Date.now(), { gecikmeS = 3 * 3600, oxundu
   return out;
 }
 
-module.exports = { postSayi, KINO_RE, kinoMu, kinoHokmu, kinoPozuntular, gecOxu, FASILE, videoFasile, videoFasileMetn, HEDD, SABIT, num, clean, hisseler, basliqOf, graphSiyahi, instagram, facebook, youtube, oxu, dhash, hamming, kadrIzi, izleriTap, eyniVideo,
+module.exports = { videoSaylari, postSayi, KINO_RE, kinoMu, kinoHokmu, kinoPozuntular, gecOxu, FASILE, videoFasile, videoFasileMetn, HEDD, SABIT, num, clean, hisseler, basliqOf, graphSiyahi, instagram, facebook, youtube, oxu, dhash, hamming, kadrIzi, izleriTap, eyniVideo,
   sonPostlar, QAYDA_V, AZ_YER, azMi, saatHesabati, bosluqHesabati, HAVA_RE, havaMi, novler, pozuntular, bloklaraYaz, xeberdarliq, issueAc, telegramYaz, BILINEN, isle };
 
 if (require.main === module) {

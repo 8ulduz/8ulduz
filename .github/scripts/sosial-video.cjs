@@ -2139,6 +2139,11 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
   const esas = !only && post && env.VIDEO_XEBER_CANLI === "1" && ["", "avtomatik"].includes(tur);
   const gunPlan = env.GUNLUK_PLAN === "1" && esas ? require("./gunluk-plan.cjs") : null;
   const pay = gunPlan?.bolgu("instagram", state, now);
+  const genis = pay && zemanet(state, now, env);
+  if (genis) {
+    log("video: " + genis.izah);
+    env = genis.env;
+  }
   const yerVar = k => !pay || pay.sira.includes(k);
   if (pay) {
     log("video: Instagram gündəlik bölgü " + JSON.stringify(pay.say) + " / " + JSON.stringify(pay.yer) + ", sıra " + pay.sira.join(", "));
@@ -2218,9 +2223,11 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
           if (evez?.n && k !== "az") continue;
           if (k === "az") {
             const r = await yerli();
-            if (r.x || r.dur) return r.x || null;
+            if (r.x) return r.x;
+            if (r.dur) continue;
             const q = await xeberSec(xArgs, false);
-            if (q.x || q.dur) return q.x || null;
+            if (q.x) return q.x;
+            if (q.dur) continue;
             if (app?.CITIES && dil().hava && !havaDue(state, now, havaOptions(env)) && !(dayan && VB.blokSebebi({ tur: "hava" }, dayan, now))) {
               const x = await havaSec({ app, now, state, env, fetch: f, policy, dir, log, post, arxiv });
               if (x) return x;

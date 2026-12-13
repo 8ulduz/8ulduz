@@ -668,7 +668,14 @@ async function main() {
   // Gözlənilməz xətada da state (yenilənmiş token zənciri) saxlanır: köhnə refresh token artıq işləməyə bilər.
   const videos = input(arg || "tiktok-in", oxu, "tiktok", process.argv[4] === "optional");
   try { res = await run({ videos, now, state, log, mask, reels, policy: policyOf(app), save }); }
-  finally { save(state); summary(res); }
+  finally {
+    save(state);
+    const rows = live(state, Math.floor(Date.now() / 1000)).map(([,e]) => e).filter(e => !e.sinaq);
+    const publicIds = new Set(rows.filter(e => e.id && e.s === "PUBLISH_COMPLETE" && e.v !== "SELF_ONLY").map(e => e.id));
+    log("::notice::TikTok — son 24 saatda göndərilənlərdən ictimai ID təsdiqlənib " + publicIds.size +
+      ", gözləyən qaralama " + rows.filter(e => e.s === INBOX_WAIT).length + ", bu işdə xəta " + (res?.failed?.length ?? 1));
+    summary(res);
+  }
   // Heç nə alınmayıbsa iş qırmızı olsun (sahib görsün); ötürmə və fasilə yaşıl.
   if ((res.failed.length && !res.posted.length) || oxu.dayan) process.exitCode = 1;
 }

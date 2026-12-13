@@ -162,3 +162,13 @@ test("Sahibin əlavə videoları əvvəl maraqlı, sonra dünya, sonda Azərbayc
   posted[0].pay="maraqli";
   assert.deepEqual(bolgu().yer,{az:0,dunya:0,maraqli:1,sahib:14});
 });
+
+test("Platformanın saatlıq hesabatı şəkli, gələcək vaxtı və oxunmayan hesabı saymır",()=>{
+  const N = require("../.github/scripts/paylasim-nezaret.cjs");
+  const rows = [0,3599,3600,40000,86400,-5].map(d=>({net:"instagram",t:sec-d}));
+  rows.push({net:"instagram",t:sec,sekil:true});
+  assert.deepEqual(N.videoSaylari(rows,{instagram:{},facebook:{}},now),[
+    "instagram son 60 dəq 2, Bakı günü 3, son 24 saat 4",
+    "facebook son 60 dəq 0, Bakı günü 0, son 24 saat 0"
+  ]);
+});
