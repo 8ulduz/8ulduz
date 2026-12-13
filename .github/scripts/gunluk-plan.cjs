@@ -29,6 +29,18 @@ function yerler(p, d, n = p.max) {
   for (const k of sira.slice(0, qalan)) yer[k]++;
   return yer;
 }
+// Yalnız hələ istifadə olunmamış yerləri dəyiş. Əvvəlki paylaşımlar silinmir.
+function sahibPayi(yer, say) {
+  let artiq = say.sahib - yer.sahib;
+  for (const k of ["maraqli", "dunya", "az"]) {
+    if (artiq <= 0) break;
+    const n = Math.min(artiq, Math.max(0, yer[k] - say[k]));
+    yer[k] -= n;
+    yer.sahib += n;
+    artiq -= n;
+  }
+  return yer;
+}
 // Gündəlik pay Bakı vaxtına görədir. Platformanın sürüşən 24 saatlıq həddi ayrıca qalır.
 function bolgu(net, state, now) {
   const p = plan[net], sec = Math.floor(now / 1000), d = gun(sec), deq = Math.floor((sec + 14400) % 86400 / 60);
@@ -43,18 +55,18 @@ function bolgu(net, state, now) {
   }
   const kecen = Math.max(0, Math.min(960, deq - 480));
   const geri = n < Math.floor(kecen * p.min / 960);
-  const yer = yerler(p, d);
-  const minYer = yerler(p, d, p.min);
+  const yer = sahibPayi(yerler(p, d), say);
+  const minYer = sahibPayi(yerler(p, d, p.min), say);
   const bal = k => say[k] >= yer[k] ? -Infinity : (n + 1) * p[k] / 100 - say[k];
   const sira = novler.filter(k => say[k] < yer[k]).sort((a,b) =>
     Number(say[b] < minYer[b]) - Number(say[a] < minYer[a]) || bal(b) - bal(a));
   return { p, say, n, deq, geri, bal, yer, sira };
 }
-// Sahibin payı həm ehtiyat, həm də həddir. Qaynar xəbər də bu yerləri tutmur.
+// Sahibin ilkin payı ehtiyatdır. Qaynar xəbər də bu yerləri tutmur.
 function youtubeYer(b, x, hedd = b.p.max) {
   if (b.p !== plan.youtube) return "";
   const yer = Math.round(b.p.max * b.p.sahib / 100);
-  if (nov(x) === "sahib") return b.say.sahib >= yer ? "sahibin gündəlik video payı dolub" : "";
+  if (nov(x) === "sahib") return b.n >= Math.min(hedd, b.p.max) ? "gündəlik video həddi dolub" : "";
   return b.n - b.say.sahib >= Math.min(hedd, b.p.max) - yer ? "qalan yerlər sahibin videoları üçündür" : "";
 }
 function saxla(b, x) {
@@ -62,13 +74,14 @@ function saxla(b, x) {
   const limit = youtubeYer(b, x);
   if (limit) return limit;
   const k = nov(x);
+  if (k === "sahib") return "";
   if (b.say[k] >= b.yer[k]) return k + " üzrə gündəlik video payı dolub";
   if (!x.tecili && !x.qaynar && b.deq < 480) return "Bakı vaxtı ilə 08:00-dan əvvəl";
   return "";
 }
 function sirala(list, b) {
   const bal = x => x.m.sinaq ? 1000 : saxla(b, x.m) ? -Infinity :
-    x.m.tecili || x.m.qaynar ? 500 : -b.sira.indexOf(nov(x.m));
+    nov(x.m) === "sahib" ? 900 : x.m.tecili || x.m.qaynar ? 500 : -b.sira.indexOf(nov(x.m));
   return list.sort((a,c) => bal(c) - bal(a));
 }
 // Bir işə bir video gəlir. Fasiləyə düşən çatışmayan rubrikanı itirmə,

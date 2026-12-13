@@ -280,7 +280,7 @@ test("re-post: video-yeniden.yml takes another run's finished video; YOUTUBE_EL/
   assert.match(yt, /pille: opt\.el && !opt\.sonra \? 0 : pilleOf\(m\)/, "pillə 0: ritm yox, kanalın həddi qalır (sonra rejimi xaric)");
   assert.match(tk, /if \(!m\.sinaq && !opt\.el && \(now - at > opt\.maxAgeH \* 3600e3\)\)/);
   // TikTok-un arası: əl ilə göndərmədə yox, sonra göndərmədə (TIKTOK_SONRA=1) gözlənir.
-  assert.match(tk, /if \(!v\.m\.sinaq && !v\.m\.tecili && !son && \(!opt\.el \|\| opt\.sonra\) && lastAgo < opt\.minGapMin\)/);
+  assert.match(tk, /if \(\(!gunPlan \|\| gunPlan\.nov\(v\.m\) !== "sahib"\) && !v\.m\.sinaq && !v\.m\.tecili && !son && \(!opt\.el \|\| opt\.sonra\) && lastAgo < opt\.minGapMin\)/);
   assert.deepEqual([Y.options({ YOUTUBE_EL: "1", YOUTUBE_SONRA: "1" }).sonra, Y.options({ YOUTUBE_EL: "1" }).sonra, T.options({ TIKTOK_SONRA: "1" }).sonra], [true, false, true]);
   assert.match(tk, /if \(day\.length >= opt\.maxDay\)/, "gündəlik hədd qalır");
   const wf = fs.readFileSync(path.join(root, ".github", "workflows", "video-yeniden.yml"), "utf8");
@@ -477,4 +477,10 @@ test("Bot təkrarında rədd sayı sıfırlansa da əvvəlki film hökmü keşd�
       novbe: () => ({ item }), hazirla: async ({ env }) => { kes = env.GEMINI_KES; return null; } });
     assert.equal(kes, tekrarBot ? "0" : "1");
   }
+});
+
+test("Botda eyni mövzudan fərqli videolar ardıcıl gedir, artıq yayımlanan seçilmir",()=>{
+  const items=[it(101),it(102,{bot:1}),it(103,{bot:1})];
+  const state={sq:{102:{s:1,t:NOW/1000,movzu:"heyvan"}}};
+  assert.equal(VD.sahibNovbe(state,NOW,{items}).item.id,"103");
 });

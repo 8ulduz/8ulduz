@@ -76,7 +76,7 @@ test("sahib queue: our own error (title, translation, tool, unfinished montage) 
     // Jurnal.
     const s3 = { sq: { "1": { n: 2, t: NOW / 1000 - 4000 } } }, logs = [];
     SV.sahibXeta(s3, "1", MUHENDIS, NOW, s => logs.push(s), { env: { VIDEO_PAYLAS: "0" } });
-    assert.ok(logs.some(s => /bizim texniki xətamız \(cəhd 3\) — element bağlanmır, 6 saatdan bir yenidən, sahibə yazılır/.test(s)), logs.join(" | "));
+    assert.ok(logs.some(s => /bizim texniki xətamız \(cəhd 3\) — element bağlanmır, 6 saatdan bir yenidən/.test(s)), logs.join(" | "));
   } finally { mock.timers.reset(); }
 });
 

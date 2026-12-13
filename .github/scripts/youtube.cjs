@@ -432,7 +432,7 @@ function novbeReason(v, state, sec, env = {}) {
   // Yeni plan məzmun payını özü tənzimləyir. Köhnə sabit ehtiyat və 96/144 dəqiqəlik ikinci fasilə tətbiq olunmur.
   if (env.GUNLUK_PLAN === "1") {
     if (n >= hedd) return "kanalın 24 saatlıq həddi (" + n + "/" + hedd + ")";
-    if (v.prio || v.pille === 0) return "";
+    if (v.prio || v.pille === 0 || require("./gunluk-plan.cjs").nov(v.m || {}) === "sahib") return "";
     const deq = planGozle(state,sec,env);
     return deq > 0 ? "gündəlik plan üzrə növbəti yerə " + deq + " dəq qalıb" : "";
   }
@@ -614,7 +614,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     if (why) { ctx.log("youtube: " + why); if (!yerSebebi(v.m) && bolgu.say[gunPlan.nov(v.m)] < bolgu.yer[gunPlan.nov(v.m)] && bolgu.deq >= 480 && bolgu.n < bolgu.p.max) await sonra(why, 60); return res; }
   }
   if (day >= opt.maxDay) { ctx.log(`youtube: 24 saatda ${day} video yükləndi (hədd ${opt.maxDay}) — növbəti sonra`); await sonra("gündəlik hədd", 60); return res; }
-  if (!v.prio && v.pille !== 0 && lastAgo < opt.minGapMin) { ctx.log(`youtube: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); await sonra("ara", opt.minGapMin - lastAgo); return res; }
+  if ((!gunPlan || gunPlan.nov(v.m) !== "sahib") && !v.prio && v.pille !== 0 && lastAgo < opt.minGapMin) { ctx.log(`youtube: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); await sonra("ara", opt.minGapMin - lastAgo); return res; }
   // Kanalın öz 24 saatlıq həddi içində sıra: qaynar → Azərbaycan → dünya/X/hesab (növbə və ara — novbeReason).
   const nw = novbeReason(v, state, sec, env);
   if (nw) { res.skipped.push([v.id, nw]); ctx.log(`youtube: ötürülür (${nw}) — ${v.name}`); await sonra(nw, novbeGozle(v, state, sec, env)); return res; }

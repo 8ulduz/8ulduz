@@ -109,7 +109,7 @@ test("c) a hard-gate rejection (the real @bpthaber reason) closes the owner's it
     // Jurnal: sahibXeta rəddi açıq yazır.
     state = {}; const logs = [];
     SV.sahibXeta(state, "2129610709592142131", BPTHABER, NOW, s => logs.push(s), { env: {} });
-    assert.ok(logs.some(s => /RƏDD — sərt qapı \(hökm kadrın özündəndir, təkrar cəhd eyni nəticəni verir\): dərhal bağlandı, sahibə yazılır: X videosu: ötürülür \(kadr: kadrda azyaşlıya/.test(s)), logs.join(" | "));
+    assert.ok(logs.some(s => /RƏDD — sərt qapı \(hökm kadrın özündəndir, təkrar cəhd eyni nəticəni verir\): dərhal bağlandı: X videosu: ötürülür \(kadr: kadrda azyaşlıya/.test(s)), logs.join(" | "));
   } finally { mock.timers.reset(); }
 });
 

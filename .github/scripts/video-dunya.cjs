@@ -1210,7 +1210,7 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59, trSira = "" } =
   const redd = it => { const e = giris(it); return (Number(e.n) >= SAHIB_CEHD && !e.bizim) || Number(it.dur) > maxS || eman(it); };
   const { oncelik } = require("./sahib-bot.cjs");
   const acik = items.filter(it => !getdi(it) && !redd(it))
-    .sort((a,b) => oncelik(b, now) - oncelik(a, now));
+    .sort((a,b) => oncelik(b, now) - oncelik(a, now) || Number(Boolean(b.bot)) - Number(Boolean(a.bot)));
   if (!acik.length) return { item: null, qalan: 0, sebeb: "" };
   const son = Object.keys(sq).map(id => [id, sahibGiris(state, id, items)]).filter(([, e]) => e?.s || e?.p).sort((a, b) => Math.max(b[1].t, b[1].p || 0) - Math.max(a[1].t, a[1].p || 0))[0];
   const sonMovzu = son ? String(son[1].movzu || "") : "";
@@ -1227,7 +1227,7 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = 59, trSira = "" } =
     }
     if (trSira && it.tr === true) { sebebler.push(`${it.id}: Türkiyə sırası — ${trSira}`); continue; }
     if ((e.n || e.gec) && sec - Number(e.t) < (e.bizim && Number(e.n) >= SAHIB_CEHD ? SAHIB_BIZIM_ARA_DEQ : SAHIB_ARA_DEQ) * 60) { sebebler.push(`${it.id}: ${e.gec && !e.n ? "müvəqqəti xəta" : `${e.n}-ci cəhd`} ${Math.round((sec - e.t) / 60)} dəq əvvəl alınmadı`); continue; }
-    if (sonMovzu && String(it.movzu || "") === sonMovzu) { sebebler.push(`${it.id}: mövzu «${sonMovzu}» — dalbadal getmir`); continue; }
+    if (!it.bot && sonMovzu && String(it.movzu || "") === sonMovzu) { sebebler.push(`${it.id}: mövzu «${sonMovzu}» — dalbadal getmir`); continue; }
     return { item: it, qalan: acik.length, sebeb: "" };
   }
   return { item: null, qalan: acik.length, sebeb: `${acik.length} video gözləyir — ${sebebler.slice(0, 4).join("; ")}` };

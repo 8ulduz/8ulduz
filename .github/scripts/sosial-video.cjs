@@ -1030,13 +1030,8 @@ function sahibXeta(state, id, sebeb, now, log, { tr = false, sira = false, env =
   if (evvel.s || (!evvel.bizim && Number(evvel.n) >= VD.SAHIB_CEHD)) return;
   const son = VD.sahibRedd(state, id, sebeb, now, sira ? { gec: true } : { tr });
   const e = state.sq?.[id] || {}, gec = sira || (!tr && VD.SAHIB_GEC.test(VD.sebebOzu(sebeb)));
-  // Sahibin Telegram tapşırığı son cəhddə də keçmədi: səbəb sahibə yazılır (sahib-bot.cjs getmedi; SAHIB_TELEGRAM + TELEGRAM_BOT_TOKEN).
-  // Gözləyən iş (Türkiyə payı, müvəqqəti xəta, 1–2-ci cəhd) yazılmır. Göndərilməsə video axınına təsir etmir.
-  if (son && !gec && !tr && env.VIDEO_PAYLAS !== "0") {
-    const it = VD.sahibOxu().find(s => String(s.id) === String(id));
-    if (it?.bot) require("./sahib-bot.cjs").getmedi(env, it, sebeb, f).then(ok => log(`video: sahibin növbəsi — ${id}: sahibə ${ok ? "yazıldı" : "yazılmadı (SAHIB_TELEGRAM və ya bot)"} — getmədi`)).catch(() => {});
-  }
-  log(`::warning::sahibin növbəsi: ${id} — ${tr ? "Türkiyə payı bu gün dolub, sabah" : gec ? `müvəqqəti xəta (cəhd sayılmır), ${VD.SAHIB_ARA_DEQ} dəq sonra yenidən` : e.bizim && Number(e.n) >= VD.SAHIB_CEHD ? `bizim texniki xətamız (cəhd ${e.n}) — element bağlanmır, ${VD.SAHIB_BIZIM_ARA_DEQ / 60} saatdan bir yenidən${son ? ", sahibə yazılır" : ""}` : son ? (VD.sahibQati(sebeb) ? "RƏDD — sərt qapı (hökm kadrın özündəndir, təkrar cəhd eyni nəticəni verir): dərhal bağlandı, sahibə yazılır" : `RƏDD (${e.n} cəhd), koordinatora bildirilməlidir`) : `alınmadı (${e.n}/${VD.SAHIB_CEHD}), ${VD.SAHIB_ARA_DEQ} dəq sonra yenidən`}: ${String(sebeb).slice(0, 240)}`);
+  // Uğursuz cəhdin səbəbi yalnız iş jurnalında qalır.
+  log(`::warning::sahibin növbəsi: ${id} — ${tr ? "Türkiyə payı bu gün dolub, sabah" : gec ? `müvəqqəti xəta (cəhd sayılmır), ${VD.SAHIB_ARA_DEQ} dəq sonra yenidən` : e.bizim && Number(e.n) >= VD.SAHIB_CEHD ? `bizim texniki xətamız (cəhd ${e.n}) — element bağlanmır, ${VD.SAHIB_BIZIM_ARA_DEQ / 60} saatdan bir yenidən` : son ? (VD.sahibQati(sebeb) ? "RƏDD — sərt qapı (hökm kadrın özündəndir, təkrar cəhd eyni nəticəni verir): dərhal bağlandı" : `RƏDD (${e.n} cəhd), koordinatora bildirilməlidir`) : `alınmadı (${e.n}/${VD.SAHIB_CEHD}), ${VD.SAHIB_ARA_DEQ} dəq sonra yenidən`}: ${String(sebeb).slice(0, 240)}`);
 }
 
 // Dünya videosu (video-dunya.cjs hazirla): seçim, tərcümə, fayl → <qovluq>/xeber.json (tur: "dunya"). Alınmasa null (maraqlı və ya xəbər gedir).
@@ -2149,6 +2144,16 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
     log("video: Instagram gündəlik bölgü " + JSON.stringify(pay.say) + " / " + JSON.stringify(pay.yer) + ", sıra " + pay.sira.join(", "));
     if (!pay.sira.length) return null;
   }
+  // Botun növbəsi bütün rubrikalardan əvvəldir, ilkin pay bitsə də davam edir.
+  if (pay && botHazir(state, now, env)) {
+    const items = VD.sahibOxu(undefined, { env }).filter(it => it.bot);
+    if (items.length) {
+      const novbe = (s,t,o) => VD.sahibNovbe(s,t,{ ...o, items });
+      const x = await sahibSec({ now, state, env, fetch: f, policy: xarici, dir, log, post, hazirla: xvideo,
+        articles, kanalHazirla: kanal, kanalPolicy: policy, novbe });
+      if (x) return x;
+    }
+  }
   // Təcili xəbər (video-tecili.cjs; sahib, 2026-12-09: «ilk çıxandan 1-5 dəqiqədə»): sahibin növbəsindən, qaynar hadisədən, fasilədən və
   // düsturdan əvvəl. Gecə və 24 saatlıq hədd qalır (due, fasiləsiz); qapılar ortukluSec-də və montajda dəyişmir.
   if (yerVar("az") && !only && post && ["", "avtomatik"].includes(tur)) {
@@ -2192,7 +2197,7 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
     if (why) { log("video: " + (why === true ? "saatın həddi dolub" : why)); return null; }
     if (!kvotaTemp(now, env)?.az) {
       // Sahibin təcili videosu adi rubrikalardan əvvəl yoxlanır. Qaynar hadisə və ümumi limitlər qüvvədədir.
-      if (yerVar("sahib") && env.SAHIB_NOVBE !== "0" && env.SAHIB_FASILE !== "0" && env.SAHIB_BOT_FAYL) {
+      if (!pay && env.SAHIB_NOVBE !== "0" && env.SAHIB_FASILE !== "0" && env.SAHIB_BOT_FAYL) {
         const { oncelik } = require("./sahib-bot.cjs");
         const items = VD.sahibOxu(undefined, { env });
         if (items.some(it => oncelik(it, now))) {
@@ -2222,7 +2227,8 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
             }
           } else if (k === "sahib") {
             if (env.SAHIB_NOVBE === "0" || env.SAHIB_FASILE === "0") continue;
-            const x = await sahibSec({ ...args, hazirla: xvideo, articles, kanalHazirla: kanal, kanalPolicy: policy });
+            const novbe = (s,t,o) => VD.sahibNovbe(s,t,{ ...o, items: VD.sahibOxu(undefined, { env }).filter(it => !it.bot) });
+            const x = await sahibSec({ ...args, hazirla: xvideo, articles, kanalHazirla: kanal, kanalPolicy: policy, novbe });
             if (x) return x;
           } else if (!due(state, now, opt)) {
             if (k === "dunya") {
@@ -2901,11 +2907,19 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
 // Seçimdən əvvəl ucuz yoxlama (sosial-video.yml «Vaxtdır?», 2026-11-29 auditi): hava videosunun da, xəbər videosunun da vaxtı deyilsə
 // (gecə, fasilə, gündəlik hədd) sec heç nə hazırlamır — ffmpeg-in qurulması (~35 s) ötürülür. Əl ilə seçim, növ və önizləmə həmişə «lazım».
 // Qayda sec-dəkinin eynisidir: havaDue və due (X, dünya, kanal videoları due-dan sonradır).
+// Adi rubrikanın saatı və fasiləsi botun hazır tapşırığını gecikdirmir.
+function botHazir(state, now, env) {
+  if (env.GUNLUK_PLAN !== "1" || !env.SAHIB_BOT_FAYL || env.SAHIB_NOVBE === "0" || env.SAHIB_FASILE === "0") return false;
+  if (due(state, now, { ...options(env), from: 0, to: 23, gapMin: 0 }) || dustur(state, now, env)?.dolu || kvotaTemp(now, env)?.az) return false;
+  const items = VD.sahibOxu(undefined, { env }).filter(it => it.bot);
+  return items.length && VD.sahibNovbe(state, now, { items, maxS: sahibMaxS() }).item;
+}
 function vaxtLazim(state, now, env = process.env, log = () => {}, articles = []) {
   const tur = String(env.VIDEO_TUR || "").trim();
   if (env.VIDEO_PAYLAS === "0" || String(env.VIDEO_XEBER || "").trim() || !["", "avtomatik"].includes(tur)) return true;
   const hava = havaDue(state, now, havaOptions(env)), why = due(state, now, options(env));
   if (!hava || !why) return true;
+  if (botHazir(state, now, env)) return true;
   const qo = qaynarOptions(env), opt = options(env);
   if (articles.length && qaynarlar(articles, now, state, opt, qo).length && !qaynarDue(state, now, opt, qo)) { log("video: qaynar hadisə var — fasilə gözlənmir"); return true; }
   // Təcili xəbər (TECILI=1): isti iş fasilədə də qalır (gecə və 24 saatlıq hədd qalır) — təcili namizəd fasiləni gözləmir.

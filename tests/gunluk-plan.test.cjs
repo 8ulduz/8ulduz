@@ -28,7 +28,7 @@ test("YouTube: 15 yerdən 3-ü yalnız sahibə aiddir",()=>{
   assert.equal(b().n,15);
   assert.equal(b().say.sahib,3);
   delete state.posted[0];
-  assert.match(P.saxla(b(),{sahibBot:1,tecili:1}),/payı dolub/);
+  assert.equal(P.saxla(b(),{sahibBot:1,tecili:1}),"");
   assert.match(P.saxla(b(),{tur:"xeber"}),/az üzrə/);
   assert.equal(P.bolgu("youtube",state,now+86400000).say.sahib,0);
 });
@@ -38,7 +38,7 @@ test("Dörd şəbəkənin bölgüsü, dolu gün, gecə və boş yerin bərpası"
     const state = { pn:{},posted:{} };
     for(let i=0;i<p.max;i++) {
       const b=P.bolgu(net,state,now+i*1000);
-      const v=P.sirala(movzu.map(m=>({m})),b)[0].m;
+      const v=P.sirala(movzu.filter(m => !m.sahib || b.sira[0] === "sahib").map(m=>({m})),b)[0].m;
       const pay=P.nov(v);
       assert.equal(P.saxla(b,v),"");
       state.pn[sec+i]={n:[net],pay};
@@ -112,7 +112,8 @@ test("Bakı günü üzrə kateqoriya həddini təcili, qaynar və gecikmiş vide
         state.posted[i] = {t:sec+i,v:"id"+i,pay:k};
       }
       const b=P.bolgu(net,state,axsam);
-      assert.ok(P.saxla(b,m));
+      if (k === "sahib") assert.equal(P.saxla(b,m),"");
+      else assert.ok(P.saxla(b,m));
       if (k === "az") assert.ok(P.saxla(b,{tecili:1,qaynar:1}));
       assert.equal(P.saxla(b, videos[k==="az"?"dunya":"az"]), "");
       assert.equal(P.saxla(P.bolgu(net,state,axsam+3600000),{...m,tecili:true}),"");
@@ -144,4 +145,20 @@ test("Çatışmayan bölmə üçün eyni anda yalnız bir təkrar iş ayrılır"
   assert.equal(P.tekrarYer(b,state,"youtube",{kind:"x"},now,20),true);
   assert.equal(P.tekrarYer({...b,deq:1430},{},"youtube",{kind:"x"},now,20),false);
   assert.equal(require("../.github/scripts/youtube.cjs").options({GUNLUK_PLAN:"1"}).atla.has("maraqli"),false);
+});
+
+test("Sahibin əlavə videoları əvvəl maraqlı, sonra dünya, sonda Azərbaycan yerlərindən çıxılır",()=>{
+  const posted={};
+  const bolgu=()=>P.bolgu("youtube",{posted},now);
+  for(let i=0;i<15;i++){
+    const b=bolgu();
+    assert.equal(P.saxla(b,{sahibId:"123"}),"");
+    assert.equal(P.sirala([{m:{tecili:1}},{m:{sahibId:"123"}}],b)[0].m.sahibId,"123");
+    posted[i]={pay:"sahib",v:"v"+i,t:sec};
+    const n=i+1;
+    assert.deepEqual(bolgu().yer,{az:Math.min(6,15-n),dunya:Math.max(0,Math.min(3,9-n)),maraqli:Math.max(0,Math.min(3,6-n)),sahib:Math.max(3,n)});
+  }
+  assert.ok(P.saxla(bolgu(),{sahibId:"123"}));
+  posted[0].pay="maraqli";
+  assert.deepEqual(bolgu().yer,{az:0,dunya:0,maraqli:1,sahib:14});
 });
