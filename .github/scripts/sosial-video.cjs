@@ -1813,10 +1813,11 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
   // Əvəz namizəd sayğacı (koordinator, 2026-12-06, C2 «b2»): örtüyə görə atılan kanal klipi (hazirla-da erkən və ya burada) — bir dövrədə
   // ən çox ORTUK_CEHD (2) əvəz; atılandan sonra sec yalnız Azərbaycan namizədini sınayır (evez.n > 0).
   args.evez ||= { n: 0, max: ORTUK_CEHD };
+  const oxunmus = new Map();
   for (let i = 0; i <= ORTUK_CEHD; i++) {
     if (args.evez.n > args.evez.max) break;
     const snap = JSON.parse(JSON.stringify(args.state));
-    const x = await sec(args);
+    const x = await sec({ ...args, oxunmus });
     const file = x?.menbeVideo?.file ? path.join(args.dir, x.menbeVideo.file) : "";
     // Türkiyə payı (turkiyeRedd): pay dolubsa namizəd atılır (klip yoxlanmır); keçirsə xeber.json-a «turkiye» yazılır (pn.tr, sn.tr).
     const trk = x && !x.tecili ? turkiyeRedd(x, args.state, args.now, env) : null;   // təcili xəbər Türkiyə payını gözləmir
@@ -2106,9 +2107,9 @@ function yasSetri(x, now, env = process.env) {
   const hedd = DX_NOV.has(tur) ? te.dx : te.az;
   return `video: yaş — ${tur}${x.qaynar ? " (qaynar)" : ""}, mənbədə ${Math.round((now - at) / 60e3)} dəq əvvəl${te.on ? ` (hədd ${hedd} dəq)` : ""}`;
 }
-async function sec({ articles, env = process.env, now = Date.now(), state, fetch: f = globalThis.fetch, policy = () => false, cats = [], dir, log = console.log, app = null, arxiv = [], maraqli = VM.hazirla, dunya = VD.hazirla, xvideo = VD.xHazirla, menbe = MV.menbeVideo, xarici = policy, kanal = VK.hazirla, kadr = MV.kadrYoxla, sekil = VSK.sekiller, hesab = VHS.hazirla, kino = VKN.hazirla, dayan = null, evez = null }) {
+async function sec({ articles, env = process.env, now = Date.now(), state, fetch: f = globalThis.fetch, policy = () => false, cats = [], dir, log = console.log, app = null, arxiv = [], maraqli = VM.hazirla, dunya = VD.hazirla, xvideo = VD.xHazirla, menbe = MV.menbeVideo, xarici = policy, kanal = VK.hazirla, kadr = MV.kadrYoxla, sekil = VSK.sekiller, hesab = VHS.hazirla, kino = VKN.hazirla, dayan = null, evez = null, oxunmus = new Map() }) {
   // Yalnız bu seçim dövründə təcili və adi axtarış eyni kanal oxunuşunu bölüşür.
-  const oxunmus = evez ? (evez.oxunmus ||= new Map()) : new Map(), kanalHazirla = kanal;
+  const kanalHazirla = kanal;
   kanal = args => kanalHazirla({ ...args, oxunmus });
   const opt = options(env), post = env.VIDEO_PAYLAS !== "0";
   // İş axını seçimə VIDEO_ACAR=1/0 (açar var/yox) verir; açarın özü (FB_PAGE_TOKEN) yalnız Instagram kanal videoları üçündür (video-kanal.cjs).

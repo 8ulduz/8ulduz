@@ -1383,10 +1383,20 @@ function goruntuMuddeti(dur, tl) {
 }
 
 // Yalnız ekranda qalan real kadr. Fon, başlıq və eyni yerə düşən təkrar yamaqlar ölçünü şişirtmir.
-function goruntuSahe(c, alt) {
+function goruntuSahe(c, alt, nitq = null) {
   const m = c.tamEn ? tamEnXerite(c) : { sx: W, sy: H, ox: 0, oy: 0 };
-  const x = Math.max(0, -m.ox), y = Math.max(0, -m.oy);
-  const w = Math.min(W, m.sx), h = Math.min(alt - y, m.kh || m.sy);
+  const x = Math.max(0, -m.ox), w = Math.min(W, m.sx);
+  let y = Math.max(0, -m.oy), h = Math.min(alt - y, m.kh || m.sy);
+  // Başlıq yuxarı çəkiləndə əsas görüntü aşağıda qala bilər.
+  if (c.danisiq && nitq && c.h > c.w) {
+    const end = Math.min(H, y + m.sy);
+    if (nitq.y === null) h = end - y;
+    else {
+      const top = Math.min(end,nitq.top) - y, below = Math.max(y,nitq.bottom);
+      if (end - below > top) { y = below; h = end - below; }
+      else h = top;
+    }
+  }
   if (w * h < W * H * 0.25) throw qapiXeta("əsas görüntü ekranın dörddə birindən azdır");
   const panel = Number(c.ortuk?.match(/drawbox=x=0:y=(\d+)/)?.[1] ?? H);
   const ortuk = [...(c.yamaq || []), { x: 0, y: panel, w: W, h: H - panel }];
@@ -1440,7 +1450,7 @@ function ffmpegArgs({ saheYaz, tl, assFile, logo, voiceFile, out, clips = [], fo
     .map(c => (c.file !== ortuk?.file || (!silOf(c).length && !ortuk?.danisiq?.length) || !(c.w > 0 && c.h > 0) ? c : ortukKlip(c, { ...ortuk, sil: silOf(c) }, p)));
   if (saheYaz) {
     const alt = blok(p).lineTop;
-    const saheler = plan.map(c => goruntuSahe(c, alt));
+    const saheler = plan.map(c => goruntuSahe(c, alt, p.tamNitq));
     saheYaz(saheler[0]);
   }
   const args = ["-hide_banner", "-loglevel", "error", "-y"];

@@ -90,7 +90,7 @@ test("tam: overlay finding, the pre-montage check and the render are wired to th
   const sv = read(".github/scripts/sosial-video.cjs"), vx = read(".github/scripts/video-xeber.cjs"), vo = read(".github/scripts/video-ortuk.cjs");
   assert.match(sv, /tam = MV\.tamKlip\(JSON\.parse\(fs\.readFileSync\(path\.join\(args\.dir, "xeber\.json"\)/);
   assert.match(sv, /await tapFn\(file, \{ env, log, tam(, uzOrt)? \}\)/);
-  assert.match(sv, /await onFn\(file, plan, olcu\.dur, \{ env, log, tam, planOf \}\)/);
+  assert.match(sv, /await onFn\(file, plan, olcu\.dur, \{ env, log, tam, planOf, transkript \}\)/);
   assert.match(vo, /\(deps\.kadrlar \|\| M\.kadrlar\)\(file, \{ tam \}\)/);
   assert.match(vx, /if \(tamK\) \{ p\.tam = true; p\.tamMax = TAM_MAX_S; p\.min_s = p\.klip_s;/);
   assert.match(vx, /const butov = p\.tam && tl\.klipBas < 0\.05;/);
