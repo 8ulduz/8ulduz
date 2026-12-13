@@ -3046,6 +3046,7 @@ function sahibIsBitdi(dir, state, { env = process.env, log = console.log, now = 
   if (sebeb.startsWith("sərt qapı:") && VD.sahibQati(sebeb)) {
     sahibXeta(state, sid, sebeb, now, log, { env });
     state.sq[sid].p = 0;
+    Axin.xeta(state.sq[sid],addim || "ortuk",sebeb);
   } else ugursuzIs(state, sid, e, now, sebeb, log,addim,Boolean(addim && env.HAL_redd!=="1" && (["montaj","baxis","paket"].includes(addim) || /cavab verm|yoxlanmadı|vaxt bitdi/.test(sebeb))));
   return true;
 }

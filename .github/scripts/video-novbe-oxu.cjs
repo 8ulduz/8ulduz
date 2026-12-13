@@ -73,14 +73,20 @@ async function oxu(ctx,yerli) {
   }
   // Son seçimin yaddaşa yazılması ilə paralel bitən işləri də götür.
   const ds=list.filter(a=>Date.parse(a.created_at)>=snap.t-120000).slice(0,8).reverse();
-  const results=await Promise.all(ds.map(a=>fayl(a,"ferq.json")));
-  for(const d of results)birlesdir(sq,d);
+  let natamam=false;
+  const results=await Promise.allSettled(ds.map(a=>fayl(a,"ferq.json")));
+  for(const d of results) {
+    if(d.status==="fulfilled")birlesdir(sq,d.value);else natamam=true;
+  }
   await Promise.all(Object.values(sq).filter(e=>e.p>0&&!e.s&&/^\d+$/.test(e.run)).slice(0,4).map(async e=>{
-    const {jobs}=await get("runs/"+e.run+"/jobs?per_page=25");
-    e.canli=A.isHali(jobs);
+    try {
+      const {jobs}=await get("runs/"+e.run+"/jobs?per_page=25");
+      e.canli=A.isHali(jobs);
+      if(!e.canli && jobs?.length && jobs.every(j=>j.status==="completed"))e.canli="İş bitib. Yekun nəticə növbəyə yazılır.";
+    } catch {natamam=true;}
   }));
   ctx.sonOxu=now;
-  return ctx.oxunan={sq,t:snap.t};
+  return ctx.oxunan={sq,t:snap.t,natamam};
 }
 module.exports={oxu,birlesdir,nusxe};
 if(require.main===module) {

@@ -22,7 +22,7 @@ const addimlar = [
 ];
 function isHali(jobs) {
   const steps = (jobs || []).flatMap(j=>j.steps||[]);
-  const step = steps.find(s=>s.conclusion==="failure" || s.conclusion==="cancelled") ||
+  const step = steps.find(s=>(s.conclusion==="failure" || s.conclusion==="cancelled") && addimlar.some(([re])=>re.test(s.name))) ||
     steps.find(s=>s.status==="in_progress");
   const key = addimlar.find(([re])=>re.test(step?.name||""))?.[1];
   if (!key) return "";
@@ -39,13 +39,21 @@ function sebebOf(s) {
     [/üst-üstə düş|toqquşma/i,"8ulduz başlığı mənbənin yazısı ilə üst-üstə düşüb."],
     [/tərcümə.*rəqəm/i,"Tərcümədə rəqəm mənbəyə uyğun gəlmir."],
     [/tərcümə/i,"Tərcümə yoxlamadan keçmədi."],
+    [/başlığın dəqiqliyi|təsdiqlənməyən iddia/i,"Başlığın mənbəyə uyğunluğu təsdiqlənmədi."],
+    [/başlıq.*(sığmır|simvol|yarımçıq)/i,"Başlıq ölçü və ya tamlıq yoxlamasından keçmədi."],
+    [/kadr qapısı|qara kadr|donmuş kadr/i,"Kadrın keyfiyyəti təsdiqlənmədi."],
+    [/şəxsi təsdiq|önizləmə/i,"Önizləmənin çatdırılması təsdiqlənməyib."],
+    [/fayl yoxdur|video tapılmadı|real videosu/i,"Mənbədə işlək video tapılmadı."],
+    [/Türkiyə (sırası|payı)/i,"Türkiyə videoları üçün ayrılmış növbə gözlənilir."],
+    [/3 dəqiqə|çox uzun/i,"Video müddət həddini aşır."],
+    [/yad loqo|yad örtük qalıb/i,"Kadrda mənbənin loqosu qalıb."],
     [/kadrlar yoxlanmadı|JSON deyil|Gemini cavab|cavabda kadrlar/i,"Kadr yoxlaması cavab verməyib."],
     [/bulanıq|bağlanır|örtük/i,"Montajda örtük problemi yaranıb."],
     [/yüklənmədi|endirilə bilmədi|yükləmə alınmadı/i,"Mənbədən video endirilmədi."],
     [/dərc təsdiqlənmədi/i,"Platforma dərc olunduğunu təsdiqləməyib."],
     [/səs yoxdur|səssiz|səs eşidilmir/i,"Səs yoxlamadan keçmədi."],
     [/sərt qapı/i,"Məzmun yoxlamadan keçmədi."],
-    [/Telegram|önizləmə/i,"Önizləmənin çatdırılması təsdiqlənməyib."],
+    [/Telegram/i,"Önizləmənin çatdırılması təsdiqlənməyib."],
     [/kvota|429|sorğu həddi/i,"Xidmətin sorğu həddi dolub."],
     [/vaxt bitdi|timeout/i,"Gözləmə vaxtı bitdi."]
   ]) if(re.test(v))return msg;

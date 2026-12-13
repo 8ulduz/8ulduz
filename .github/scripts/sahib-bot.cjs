@@ -1011,7 +1011,7 @@ async function isle(u, ctx) {
     let canli=null;
     try {canli=await ctx.oxu(ctx,sqOf(ctx));} catch {ctx.log("Bot növbənin canlı vəziyyətini oxuya bilmədi");}
     ctx.canliSq=canli?.sq || ctx.oxunan?.sq;
-    ctx.sonHal=canli ? "\nSon seçim qeydi Bakı vaxtı ilə "+bakuVaxt(canli.t).slice(11)+"."
+    ctx.sonHal=canli?.natamam ? "\nBəzi işlərin son nəticəsi alınmadı. Son saxlanmış qeyd göstərilir." : canli ? "\nSon seçim qeydi Bakı vaxtı ilə "+bakuVaxt(canli.t).slice(11)+"."
       : "\nCanlı vəziyyət alınmadı. Son saxlanmış qeyd göstərilir.";
   }
   if (siyahi) return [cavab(id, novbeMetn(ctx))];

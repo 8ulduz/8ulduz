@@ -43,8 +43,8 @@ jobs:
             .github/scripts/video-ssenari.cjs
             .github/scripts/reqem.cjs
             .github/scripts/gemini-say.cjs
-            .github/scripts/video-paket-oxu.cjs
             .github/scripts/video-durum.cjs
+            .github/scripts/video-paket-oxu.cjs
             .github/scripts/dil-yoxla.cjs
             .github/scripts/video-qayda.cjs
             .github/scripts/video-dil.cjs
