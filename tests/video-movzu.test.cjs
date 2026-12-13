@@ -300,7 +300,7 @@ test("şərh həddi: the «Videonu yoxla» step refuses any non-weather video wi
   const a = wf.indexOf("      - name: Videonu yoxla"), step = wf.slice(a, wf.indexOf("\n      - ", a + 10));
   assert.ok(step.includes("EVENT: ${{ github.event_name }}"), "addım hadisəni bilir");
   // Oxunuşsuz video (video.json voice: false; koordinator, 2026-12-01): 2 cümlə / 120 simvol.
-  assert.ok(step.includes(`if (process.env.EVENT !== "pull_request" && process.env.TUR !== "hava") { const VSS = require("./.github/scripts/video-ssenari.cjs"), az = VSS.serhAzdir(m.text, m.voice === false ? VSS.SERH_ORIJINAL : VSS.SERH_MIN); if (az) bad.push(az); }`), step);
+  assert.ok(step.includes(`if (process.env.EVENT !== "pull_request" && process.env.TUR !== "hava") { const VSS = require("./.github/scripts/video-ssenari.cjs"), az = VSS.serhAzdir(m.text, m.voice === false ? VSS.serhOrijinalDur(m.klipDur) : VSS.SERH_MIN); if (az) bad.push(az); }`), step);
   // Addımın skripti eyni yolla işləyir: qısa mətn — xəta, uzun mətn — keçir.
   const js = step.slice(step.indexOf("node -e '") + 9, step.indexOf("\n          '", step.indexOf("node -e '")));
   const yoxla = (text, env, extra = {}) => {
@@ -314,6 +314,9 @@ test("şərh həddi: the «Videonu yoxla» step refuses any non-weather video wi
     return cp.spawnSync(process.execPath, ["-e", kok], { cwd: d, encoding: "utf8", env: { ...process.env, ...env } });
   };
   const qisa = "Bears-Lions matçı zamanı efirə ABŞ-ın təcili xəbərdarlıq sistemi daxil olub. Stadionda idmançılar yaşıl sahə üzərində dayanaraq oyununu davam etdirirlər.";
+  const text="Ağac gövdəsində bıçaqla kəsiklər açılaraq calaq vurulur. Proses zamanı müvafiq materiallardan istifadə edilir.";
+  assert.equal(yoxla(text,{EVENT:"workflow_dispatch",TUR:"x"},{voice:false,klipDur:15}).status,0);
+  assert.equal(yoxla(text,{EVENT:"workflow_dispatch",TUR:"x"},{voice:false,klipDur:106}).status,1);
   const r = yoxla(qisa, { EVENT: "workflow_dispatch", TUR: "x" });
   assert.equal(r.status, 1); assert.match(r.stdout, /Video tələbə uyğun deyil: şərh azdır: 2 cümlə, 153 simvol/);
   assert.equal(yoxla(qisa, { EVENT: "pull_request", TUR: "" }).status, 0, "PR nümunəsi (montaj yoxlaması) dayanmır");
