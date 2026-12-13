@@ -66,6 +66,15 @@ test("Təcili cavabı eyni videonu qabağa çəkir, məhdudiyyət və vaxt saxla
     xvideo: async ({ sahib }) => ({ id: VD.xId(sahib.id), tur:"x", title:"Test", sahib:sahib.id }) });
   assert.equal(x?.sahibId, DIGER.id);
   assert.equal(JSON.parse(fs.readFileSync(path.join(tmp, "xeber.json"))).sahibTecili, true);
+  const seen = [];
+  const next = await SVid.sec({ state: SVid.readState(path.join(tmp,"none.json"), NOW), articles: [], now: NOW, dir: tmp, log: () => {}, fetch: saxta([]).f,
+    env: { ...env, VIDEO_ACAR:"1", VIDEO_XEBER_CANLI:"1", GUNLUK_PLAN:"1" },
+    xvideo: async ({ sahib }) => {
+      seen.push(sahib.id);
+      return sahib.id === DIGER.id ? null : { id: VD.xId(sahib.id), tur:"x", title:"Test", sahib:sahib.id };
+    } });
+  assert.deepEqual(seen, [DIGER.id, F1.id]);
+  assert.equal(next?.sahibId, F1.id);
   assert.equal(VD.sahibNovbe({}, NOW+3600000, { items }).item.id, F1.id);
   for (const e of [{s:1},{p:NOW/1000},{n:3}])
     assert.equal(VD.sahibNovbe({sq:{[DIGER.id]:e}}, NOW, { items }).item.id, F1.id);

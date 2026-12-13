@@ -129,7 +129,7 @@ test("Başqa örtük olmadan da montaj danışıq üçün tam kadrı seçir", ()
   assert.ok(args[args.indexOf("-filter_complex")+1].includes(":"+VX.blok(prep).logoY+":format=rgb"));
   assert.equal(VX.tamNitqPlan(clip,{danisiq:[{...nitq,y0:0,y1:1}]},prep).y,null);
   assert.equal(VX.tamNitqPlan({w:1080,h:1920},{}),null);
-  assert.ok(args[args.indexOf("-filter_complex") + 1].includes("overlay=" + (-m.ox) + ":" + (-m.oy)));
+  assert.ok(args[args.indexOf("-filter_complex") + 1].includes("pad=1080:1920:" + (-m.ox) + ":" + (-m.oy)));
 });
 test("Şaquli kadrda nitq üstədirsə blok qalır, toqquşursa loqo, başlıq, fon və xətt birlikdə çəkilir", () => {
   const p = VX.prepare(require("./fixtures/video-xeber.json"), {cats:[],footage:true});

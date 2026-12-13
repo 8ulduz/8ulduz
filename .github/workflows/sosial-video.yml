@@ -306,11 +306,11 @@ jobs:
         if: github.event_name != 'pull_request'
         continue-on-error: true
         run: |
+          echo "SAHIB_BOT_FAYL=$RUNNER_TEMP/sahib-novbe.json" >> "$GITHUB_ENV"
           if git fetch -q --depth 1 origin refs/heads/sahib-novbe 2>/dev/null && git show FETCH_HEAD:video-sahib.json > "$RUNNER_TEMP/sahib-novbe.json" 2>/dev/null; then
-            echo "SAHIB_BOT_FAYL=$RUNNER_TEMP/sahib-novbe.json" >> "$GITHUB_ENV"
             echo "sahibin bot növbəsi: $(node -e 'try{console.log(require(process.argv[1]).items.length)}catch{console.log("?")}' "$RUNNER_TEMP/sahib-novbe.json") element"
           else
-            echo "sahibin bot növbəsi: budaq yoxdur — yalnız .github/video-sahib.json"
+            echo "sahibin bot növbəsi: ilk oxunuş alınmadı, API ilə yenidən yoxlanacaq"
           fi
       - name: Videoların siyahısı
         if: github.event_name != 'pull_request'

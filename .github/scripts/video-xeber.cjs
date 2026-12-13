@@ -1180,22 +1180,15 @@ function cerceve(c, uzler, o = {}) {
 }
 // Üz sığanda pəncərə üçün hərəkətin yeri lazımdır (focusOf — ffmpeg); tam en kadrında lazım deyil, ffmpeg işlənmir.
 const uzSigir = (c, uzler, o = {}) => { if (o.plan > 0 || !fitsWide(c) || !Array.isArray(uzler) || !uzler.length) return false; const u = uzKesim(c, uzler); return Boolean(u && !u.tamEn); };
-// «Tam en» kadrının xəritəsi (video-ortuk.cjs xerite kimi: mənbə kəsri → çıxış pikseli): kadr W enində.
-// Şaquli yeri (koordinator, 2026-12-02; Bahar Muradova önizləməsi, iş 46864691637 — kadr ortada idi, 656–1264, xəbər bloku aşağı üçdə
-// birini örtdü, mikrofon, əllər və sinə blokun altında qaldı): kadrın altı bizim blokun yuxarı sərhədinə (c.blokUst — blok().fadeTop,
-// tündləşmənin başlanğıcı) dirənir, yuxarıda qalan yer bulanıq fondur. Kadr blokun üstünə sığmırsa (çox hündür) və ya blok yoxdursa — ortada.
-// Kadr enində blokun üstünə sığmırsa (4:5, 3:4 — hündürlüyü blokUst-dən çoxdur) blokun üstündəki yerə kiçildilir: hündürlüyü blokUst,
-// eni nisbətlə, üfüqi ortada; yanları bulanıq fondur — kadr kəsilmir və blokun altında qalmır.
-// Hündür kadr keçidin zonasına da düşür (koordinator, 2026-12-06; sahib: «bəzi videolar çox kiçik olur. belə olmasın» və «şriftləri 2 dəfə
-// böyüt» — altyazı 42 → 84 olanda blok 99 px qalxdı və 4:5 kadr (iş 47625145566, Məhəmmədi, mənbə 720×900) 831-dən 752 px enə kiçildi):
-// c.kadrAlt — blok().lineTop, blokun xəttinin və loqonun başlanğıcı. fadeTop–lineTop arasında yazı yoxdur, yalnız tündləşmə var — kadrın
-// altı ona qarışır, yazının altında qalmır. Üfüqi kadr (blokUst-ə sığan) əvvəlki kimi tündləşmədən yuxarıda qalır.
-// Tam en, artığı kəsilir (sahib, 2026-12-06: «Tam en, artığı kəsilsin»; Stratolaunch, mənbə 720×1088 — kiçildilmiş kadr Instagramda enin ~60%-ni
-// tutdu, yanlar bulanıq, altı boş: «videonun sağı solu aşağısı niyə görünmür?»). Hündür kadr (tam endəki hündürlüyü lineTop-u keçir; 4:5,
-// 3:4, 9:16-dan enli şaquli) kiçildilmir: eni W, görünən hissəsi yuxarıdan kadrAlt-a qədərdir (kh), artıq hündürlük kəsilir (oy — kəsimin
-// yuxarı yeri, böyüdülmüş klipdə). Kəsimin yeri: üzlər (c.uzler — cerceve) varsa hamısı UZ_KENAR ehtiyatla görünür; üz yoxdursa (və ya
-// bilinmirsə) mərkəz, c.cy (0–1, şaquli fokus) verilibsə onun ətrafı. Üzlər pəncərəyə sığmırsa yuxarıdakı üzün başı saxlanır.
+// Kadrı başlıq xəttində kəsmə. Şaquli videonu üzü, altyazını itirmədən böyüt.
 function tamEnXerite(c) {
+  if (c.tamEn && c.h > c.w && !c.danisiq) {
+    const k = Math.max(W / c.w, H / c.h);
+    const sx = 2 * Math.round(c.w * k / 2), sy = 2 * Math.round(c.h * k / 2);
+    const m = { sx, sy, ox: 2 * Math.floor((sx - W) / 4), oy: 2 * Math.floor((sy - H) / 4) };
+    if (W * H >= (1 - KESIM_HEDD) * sx * sy && uzlerGorunur(m, c.uzler)) return m;
+    return tamEnXerite({ ...c, danisiq: true, blokUst: H });
+  }
   if (c.danisiq && c.blokUst > 0) {
     // Şaquli danışıq videosu bütün ekrana, üfüqi və kvadrat klip başlığın üstünə sığır.
     const saquli = c.h > c.w;
@@ -1234,7 +1227,7 @@ function tamEnKesimYeri(c, fh, kh) {
 function kesimFaizi(c) {
   if (!(c?.w > 0 && c?.h > 0)) return 0;
   const r = c.w / c.h, R = W / H;
-  if (c.tamEn) { const m = tamEnXerite(c); return m.kh ? Math.round((1 - m.kh / m.sy) * 100) : 0; }
+  if (c.tamEn) { const m = tamEnXerite(c); return Math.round((1 - Math.min(1, W / m.sx) * Math.min(1, (m.kh || H) / m.sy)) * 100); }
   return Math.round((r > R ? 1 - R / r : 1 - r / R) * 100);
 }
 // Üzlər xəritənin (m) kadrında tam görünürmü (kəsim, örtük üçün böyütmə). m.kh — hündür tam en kadrının görünən hündürlüyü.
@@ -1250,7 +1243,6 @@ const TECILI_MONTAJ_MS = Math.max(60000, Number(process.env.TECILI_MONTAJ_TIMEOU
 // Bulanıq fon (koordinator / sahib, 2026-12-08: kino işi 48029191723 — 138,9 s bütöv klip montajda 15 dəqiqəlik ffmpeg həddinə (ETIMEDOUT)
 // düşdü). boxblur=30:3 tam 1080×1920 kadrda ən bahalı addım idi (ölçü: 30 s çıxış 17 s). Fon onsuz da bulanıqdır: 1/4 ölçüdə (270×480)
 // boxblur=8:2, sonra geri böyüdülür — görünüş eynidir (fərq YAVG 0,3), vaxt ~4 dəfə az (30 s çıxış 4 s). Söndürmək: VIDEO_FON_TAM=1.
-const FON_BULANIQ = process.env.VIDEO_FON_TAM === "1" ? "boxblur=30:3" : "scale=270:480,boxblur=8:2,scale=1080:1920:flags=bicubic";
 function clipFilter(c, i) {
   const head = `[${i}:v]fps=${FPS},trim=duration=${c.d.toFixed(2)},setpts=PTS-STARTPTS${c.ic ? `,${icCrop(c).slice(0, -1)}` : ""}`;
   const ort = c.ortuk ? `,${c.ortuk}` : "";
@@ -1260,10 +1252,12 @@ function clipFilter(c, i) {
   else if (c.tamEn) {
     // Tam en: kadr enində; fonda onun böyüdülmüş, bulanıq, bir az tünd nüsxəsi (kadrın altından blokun zonasına qədər). Hündür kadrın
     // artıq hündürlüyü kəsilir (m.kh): görünən hissə kadrAlt-a qədərdir, kadr yazının altına düşmür.
-    const m = tamEnXerite(c), kes = m.kh ? `,crop=${W}:${m.kh}:0:${m.oy}` : "";
-    if (c.danisiq && m.sx === W && m.sy === H) body = `${head},scale=${W}:${H}:flags=bicubic${ort}`;
-    else body = `${head},split=2[f${i}a][f${i}b];[f${i}b]scale=${W}:${H}:force_original_aspect_ratio=increase:flags=bicubic,crop=${W}:${H},${FON_BULANIQ},eq=brightness=-0.08[f${i}g];`
-      + `[f${i}a]scale=${m.sx}:${m.sy}:flags=bicubic${kes}[f${i}o];[f${i}g][f${i}o]overlay=${-m.ox}:${m.kh ? 0 : -m.oy}${ort}`;
+    const m = tamEnXerite(c);
+    body = `${head},scale=${m.sx}:${m.sy}:flags=bicubic`;
+    if (m.kh) body += `,crop=${W}:${m.kh}:0:${m.oy}`;
+    else if (m.sx > W || m.sy > H) body += `,crop=${W}:${H}:${m.ox}:${m.oy}`;
+    if (m.kh || m.sx < W || m.sy < H) body += `,pad=${W}:${H}:${-m.ox}:${m.kh ? 0 : -m.oy}:color=0x101722`;
+    body += ort;
   }
   else if (!fitsWide(c)) body = `${head},scale=${W}:${H}:force_original_aspect_ratio=increase:flags=bicubic,crop=${W}:${H}${ort}`;
   else {
@@ -1993,7 +1987,7 @@ function mp4Qutu(buf) {
   return { moov: !!moov, faststart: !!moov && (!mdat || moov.o < mdat.o), elst };
 }
 
-module.exports = { goruntuMuddeti, goruntuSahe, goruntuYoxla, tamNitqPlan, montajEt, FON_BULANIQ, MONTAJ_TIMEOUT_MS, TECILI_MONTAJ_MS, filmSetirleri, basliqCumleTam, FILM_LH, oxuMuddeti, ALTYAZI_OXU_MAX_S, mp4Qutu, diktorluNov, menbeSesli, dublajNov, SES_SONME_S, KLIP_SON_PAY_S, DUBLAJ, dublajPlan, dublajAudio, nitqAraligi, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, DIKTORSUZ_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, basliqQisalt, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { goruntuMuddeti, goruntuSahe, goruntuYoxla, tamNitqPlan, montajEt, MONTAJ_TIMEOUT_MS, TECILI_MONTAJ_MS, filmSetirleri, basliqCumleTam, FILM_LH, oxuMuddeti, ALTYAZI_OXU_MAX_S, mp4Qutu, diktorluNov, menbeSesli, dublajNov, SES_SONME_S, KLIP_SON_PAY_S, DUBLAJ, dublajPlan, dublajAudio, nitqAraligi, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, DIKTORSUZ_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, basliqQisalt, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,

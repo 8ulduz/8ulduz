@@ -221,7 +221,8 @@ test("kino: blood word, political or war scene, blood frame, half scene — reje
 
 test("kino: copies — Azerbaijani sound first (a Russian dub is remembered and goes last), ≥ 480p, clean high-quality copy first", () => {
   assert.deepEqual(K.dilHokmu({ audio: true, dil: "az", dil_p: 0.93, soz: 40 }), { dil: "az", p: 0.93 });
-  assert.deepEqual(K.dilHokmu({ audio: true, dil: "tr", dil_p: 0.6, soz: 40 }), { dil: "az", p: 0.6 }, "Whisper az ilə tr-ni qarışdırır");
+  assert.equal(K.dilHokmu({ audio: true, dil: "tr", dil_p: 0.6, soz: 40 }).dil, "tr");
+  assert.deepEqual(K.dilHokmu({ audio: true, dil: "az", dil_p: 0.4, soz: 40 }), {});
   assert.match(K.dilHokmu({ audio: true, dil: "ru", dil_p: 0.97, soz: 40 }).yad, /rusca/);
   assert.match(K.dilHokmu({ audio: true, dil: "tr", dil_p: 0.95, soz: 40 }).yad, /tr/, "əminliklə türkcə — dublyaj");
   assert.deepEqual(K.dilHokmu({ audio: true, dil: "ru", dil_p: 0.4, soz: 0, hisseler: [] }), {}, "danışıq yoxdur — hökm yoxdur");
@@ -651,16 +652,14 @@ async function kinoHazirla({ dil = "az", nusxeler = [{ sayt: "ok", id: "58100299
     return { x, log: log.join("\n"), state };
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
-test("kino altyazı çəkmir: Russian sound → the film goes in its own sound; an Azerbaijani copy is tried first", async () => {
+test("kino yalnız Azərbaycan dilində nüsxə və səhnə ilə çıxır", async () => {
   const { x, log, state } = await kinoHazirla({ dil: "ru" });
-  assert.ok(x, log);
-  assert.equal(x.tercume, undefined);
-  assert.equal(x.yalniz_basliq, true);
-  assert.equal(x.altyazisiz, undefined);
-  assert.equal(x.orijinal_ses, true, "filmin öz səsi");
-  assert.ok(x.text.endsWith(x.film_kredit), "paylaşım mətni istinadı daşıyır");
-  assert.match(log, /ok\/5810029988 — səs rusca \(0\.97\), azərbaycanca nüsxə yoxdur — öz səsi ilə/);
-  assert.match(log, /səs rusca \(0\.97\), altyazı yoxdur/);
+  assert.equal(x, null, log);
+  for (const dil of ["tr", ""]) assert.equal((await kinoHazirla({ dil })).x, null);
+  let n = 0;
+  const yad = await kinoHazirla({ dil: () => ++n === 1 ? "az" : "ru" });
+  assert.equal(yad.x, null);
+  assert.match(yad.log, /son səhnədə Azərbaycan dili/);
   assert.equal(state.kd["ok:5810029988"].dil, "ru");
   // İki nüsxə: birincisi rusca, ikincisi azərbaycanca — azərbaycanca nüsxə gedir.
   const iki = await kinoHazirla({ dil: id => (id === "111111" ? "ru" : "az"), nusxeler: [{ sayt: "ok", id: "111111" }, { sayt: "ok", id: "222222" }] });
@@ -669,12 +668,13 @@ test("kino altyazı çəkmir: Russian sound → the film goes in its own sound; 
   assert.equal(iki.x.esli.sayt, "ok");
   assert.match(iki.x.sourceUrl, /222222/);
   assert.match(iki.log, /səs az, altyazı yoxdur/);
-  // Real hal (iş 47662087123, «Şir evdən getdi»): birinci nüsxə rusca, ikincisi açılmır — rusca nüsxəyə qayıdılır, öz səsi ilə gedir.
+  // İkinci nüsxə açılmırsa rusca nüsxəyə qayıtma.
   const sir = await kinoHazirla({ dil: "ru", nusxeler: [{ sayt: "ok", id: "817215244828" }, { sayt: "ok", id: "817215310364" }], vermir: "817215310364" });
-  assert.ok(sir.x, sir.log);
-  assert.match(sir.log, /817215244828 — səs rusca \(0\.97\); başqa nüsxə axtarılır\n.*817215310364 — fayl ünvanı alınmadı: HTTP \?\n.*817215244828 — səs rusca \(0\.97\), azərbaycanca nüsxə yoxdur — öz səsi ilə/);
-  assert.match(sir.x.sourceUrl, /817215244828/);
-  assert.equal(sir.x.tercume, undefined);
+  assert.equal(sir.x, null, sir.log);
+  assert.match(sir.log, /817215310364 — fayl ünvanı alınmadı/);
+  assert.equal(iki.x.orijinal_ses, true);
+  assert.equal(iki.x.yalniz_basliq, true);
+  assert.ok(iki.x.text.endsWith(iki.x.film_kredit));
 });
 
 // Şərh həddi (sahib, 2026-11-27: «şərhi çox az … olmasın»; «Videonu yoxla» orijinal səsli videoda 2 cümlə / 120 simvol, istinad daxil).
@@ -905,15 +905,11 @@ test("kino Gemini spend: ≤ 12 successful calls a day, 3 per clip; a failed cyc
   assert.deepEqual(info, [{ kes: true }]);
 });
 
-test("kino: yad dildə səs (rusca) — altyazı və tərcümə YOXDUR: filmin öz səsi, yalniz_basliq qalır (sahib, 2026-12-08: ekranda yalnız film adı)", async () => {
+test("kino: rusca səs tərcüməsiz də buraxılmır", async () => {
   let cagir = 0;
   const { x, log } = await kinoHazirla({ dil: "ru", elave: {
     dunyaTercume: async () => { cagir++; return { seqmentler: [], ehate: 1 }; },
     tercumeMena: async () => { cagir++; return { seqmentler: [], ehate: 1 }; } } });
-  assert.ok(x, log);
+  assert.equal(x, null, log);
   assert.equal(cagir, 0, "tərcümə heç çağırılmır");
-  assert.equal(x.tercume, undefined);
-  assert.equal(x.yalniz_basliq, true);
-  assert.equal(x.orijinal_ses, true);
-  assert.equal(x.ses, false);
 });

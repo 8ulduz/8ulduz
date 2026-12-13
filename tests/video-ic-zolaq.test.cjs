@@ -71,9 +71,8 @@ test("iç zolaq: montajda real görüntü kəsilir (crop), tam en kadrı onun ö
   const sil = [{ x0: 0.85, y0: 0.05, x1: 0.95, y1: 0.12, tip: "loqo", hereketli: false }];
   const args = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "L.png", out: "o.mp4", clips: [klip], p, ortuk: { file: klip.file, sil } });
   const fc = args[args.indexOf("-filter_complex") + 1];
-  assert.match(fc, /\[0:v\]fps=30,trim=duration=[\d.]+,setpts=PTS-STARTPTS,crop=1164:1080:372:0,split=2\[f0a\]\[f0b\]/);
-  // Real görüntü 1164×1080 (≈1,08:1): tam en, eni 1080-ə qədər; blokun üstünə sığmırsa blokun üstündəki yerə kiçilir — yenə də köhnə 662-dən enli.
-  const m = fc.match(/\[f0a\]scale=(\d+):(\d+):flags=bicubic\[f0o\];\[f0g\]\[f0o\]overlay=(\d+):(\d+)/);
+  assert.match(fc, /\[0:v\]fps=30,trim=duration=[\d.]+,setpts=PTS-STARTPTS,crop=1164:1080:372:0,scale=/);
+  const m = fc.match(/scale=(\d+):(\d+):flags=bicubic,pad=1080:1920:(\d+):(\d+)/);
   assert.ok(m, fc.slice(0, 500));
   const [kw, kh, , ky] = m.slice(1).map(Number);
   assert.ok(kw >= 900 && ky + kh === Math.floor(V.blok(p).lineTop / 2) * 2, `kadr ${kw}×${kh}, y ${ky} — altı blokun yuxarısındadır (2026-12-06)`);

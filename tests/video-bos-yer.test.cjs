@@ -19,9 +19,9 @@ function kadr(p, c) {
   const a = V.ffmpegArgs({ tl: V.timeline(p, null), assFile: "v.ass", logo: "L.png", out: "o.mp4", clips: [{ file: "k.mp4", dur: 30, ...c }], p,
     focus: () => 0.5, uz: { file: "k.mp4", uzler: [] } });
   const fc = a[a.indexOf("-filter_complex") + 1];
-  const m = fc.match(/\[f0a\]scale=(\d+):(\d+):flags=bicubic(?:,crop=\d+:(\d+):0:\d+)?\[f0o\];\[f0g\]\[f0o\]overlay=0:(-?\d+)/);
+  const m = fc.match(/scale=(\d+):(\d+):flags=bicubic(?:,pad=1080:1920:0:(\d+))?/);
   assert.ok(m, `tam en kadrı tapılmadı: ${fc.slice(0, 300)}`);
-  const ust = Number(m[4]), h = Number(m[3] || m[2]);
+  const ust = Number(m[3] || 0), h = Number(m[2]);
   return { en: Number(m[1]), ust, alt: ust + h };
 }
 
@@ -40,7 +40,7 @@ test("«üstüstə minmə var. 2 sətir olanda altda xeyli boş yer qalır. qalm
     for (const l of p.head.lines) assert.ok(V.LF.textX + V.textWidth(l, p.head.size, "black") <= zona.sag, `${ad}: «${l}» sağ zonaya girir`);
     for (const [kn, c] of KLIPLER) {
       const k = kadr(p, c);
-      // (b) Kadrın altı blokun üstündədir: arada boş zolaq yoxdur (≤ 2 px), kadr bloka girmir.
+      if (c.h > c.w) { assert.deepEqual(k, {en:1080,ust:0,alt:1920}); continue; }
       assert.ok(k.alt <= b.lineTop, `${ad}, ${kn}: kadr ${k.alt} blokun içinə girir (${b.lineTop})`);
       assert.ok(b.lineTop - k.alt <= KADR_BLOK_MAX, `${ad}, ${kn}: kadrla blok arasında ${b.lineTop - k.alt} px boş yer`);
       // (c) Kadr tam endir və ekrandan çıxmır; qalan yer yalnız ən yuxarıdadır.

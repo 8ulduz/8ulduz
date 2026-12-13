@@ -257,25 +257,20 @@ function namizedler({ kat, state, now, o = options() }) {
   }
   return out.sort((a, b) => a.son - b.son || a.q - b.q);
 }
-// Nüsxənin açarı və sırası: keyfiyyəti < minH olan atılır; dili (siyahıda və ya state.kd-də) azərbaycanca olmayan sona düşür (sahib,
-// 2026-12-06: rus səsli film öz səsi ilə gedir; azərbaycanca nüsxə varsa o öndədir); içində loqosuz
-// öndə (siyahıda loqo: false), sonra bilinməyən, sonra loqolu; içində yüksək keyfiyyət öndə.
+// Əvvəl Azərbaycan dilində tanınan nüsxə, sonra loqo və keyfiyyət. Səs ayrıca yoxlanılır.
 const nusxeAcar = z => `${z.sayt}:${z.id}`;
 function nusxeler(fayllar, kd = {}, o = options()) {
   const bil = z => ({ ...(kd[nusxeAcar(z)] || {}), ...Object.fromEntries(Object.entries(z).filter(([k]) => ["dil", "h", "loqo"].includes(k))) });
   const yax = z => { const b = bil(z); return !(b.h && b.h < o.minH); };
-  const ld = z => (bil(z).loqo === false ? 0 : bil(z).loqo === true ? 2 : 1), yad = z => (bil(z).dil && bil(z).dil !== "az" ? 1 : 0);
+  const ld = z => (bil(z).loqo === false ? 0 : bil(z).loqo === true ? 2 : 1), yad = z => (bil(z).dil === "az" ? -1 : bil(z).dil ? 1 : 0);
   return fayllar.filter(yax).map((z, i) => ({ z, i })).sort((a, b) => yad(a.z) - yad(b.z) || ld(a.z) - ld(b.z) || (bil(b.z).h || 0) - (bil(a.z).h || 0) || a.i - b.i).map(x => x.z);
 }
-// Səsin dili (Whisper): az; tr az ilə qarışır — əminlik DIL_TR_P-dən azdırsa az sayılır; başqa dil (ru …) — yad: başqa (azərbaycanca
-// ola bilən) nüsxə qalmırsa film öz səsi ilə gedir (sahib, 2026-12-06).
-// Danışıq yoxdursa (musiqi, səssiz) dil bilinmir — hökm yoxdur.
-// Pəncərədə DIL_MIN_SOZ-dan az söz varsa (musiqi, bir-iki söz) dil bilinmir — nüsxə atılmır (iş 47644906764: 3 sözə «hu» deyildi).
-const DIL_TR_P = 0.85, DIL_MIN_SOZ = 20;
+// Yalnız təsdiqlənmiş Azərbaycan dili. Zəif tr nəticəsi az demək deyil.
+const DIL_AZ_P = 0.7, DIL_MIN_SOZ = 20;
 function dilHokmu(y) {
   const d = String(y?.dil || ""), p = Number(y?.dil_p) || 0;
   if (!y?.audio || !d || !(Number(y?.soz) >= DIL_MIN_SOZ)) return {};
-  if (d === "az" || (d === "tr" && p < DIL_TR_P)) return { dil: "az", p };
+  if (d === "az") return p >= DIL_AZ_P ? { dil: "az", p } : {};
   return { dil: d, p, yad: `${d === "ru" ? "rusca" : d} (${p})` };
 }
 const execFileSync = (...a) => require("child_process").execFileSync(...a);
@@ -774,12 +769,8 @@ async function hazirlaIc({ now, state, env, f, policy, dir, log, zorla, file, de
     // nüsxə atılır (state.kd). Səsi yad dildə olan nüsxə yadda qalır: sonra (dili bilinməyən və ya azərbaycanca) nüsxə varsa o yoxlanır,
     // yoxdursa film bu nüsxə ilə öz səsində gedir (sahib, 2026-12-06).
     const kd = (state.kd ||= {});
-    let fy = null, mf = null, dur = 0, pn = null, pp = null, y = null, ses = "az";
-    // Yad səsli nüsxə ötürüləndə sıranın sonuna qayıdır (son: true): sonrakı nüsxələr alınmasa (fayl verilmir, keyfiyyət azdır) film bu
-    // nüsxə ilə öz səsində gedir (iş 47662087123: «Şir evdən getdi» — rusca nüsxə ötürüldü, ikinci nüsxə açılmadı, video alınmadı).
-    const sira = nusxeler(c.m.fayllar, kd, o).map(z => ({ z, son: false })), yadDil = z => { const d = z.dil || kd[nusxeAcar(z)]?.dil; return Boolean(d) && d !== "az"; };
-    for (let k = 0; k < sira.length; k++) {
-      const { z, son: sonCehd } = sira[k];
+    let fy = null, mf = null, dur = 0, pn = null, pp = null, y = null;
+    for (const z of nusxeler(c.m.fayllar, kd, o)) {
       const ak = nusxeAcar(z), nu = `${z.sayt}/${z.id}`;
       try { fy = await (deps.fayl || ((m, ff) => SAYT[m.sayt].fayl(m.id, ff)))(z, f); } catch (e) { log(`kino: «${film.ad}» ${nu} — fayl ünvanı alınmadı: ${String(e?.message || e).slice(0, 120)}`); continue; }
       const u = (deps.uzunluq || uzunluq)(fy.url, fy.referer);
@@ -800,12 +791,11 @@ async function hazirlaIc({ now, state, env, f, policy, dir, log, zorla, file, de
       // qalmayıbsa bu nüsxə öz səsində gedir.
       const dh = dilHokmu(y0);
       if (dh.dil) kd[ak] = { ...kd[ak], dil: dh.dil, p: dh.p, t };
-      if (dh.yad && !sonCehd && sira.slice(k + 1).some(e => !e.son && !yadDil(e.z))) { sil(); sira.push({ z, son: true }); log(`kino: «${film.ad}» ${nu} — səs ${dh.yad}; başqa nüsxə axtarılır`); continue; }
-      if (dh.yad) { ses = dh.yad; log(`kino: «${film.ad}» ${nu} — səs ${dh.yad}, azərbaycanca nüsxə yoxdur — öz səsi ilə`); }
+      if (dh.dil !== "az") { sil(); log(`kino: «${film.ad}» ${nu} — səs ${dh.yad || "təsdiqlənmədi"}; başqa nüsxə axtarılır`); continue; }
       fy = { ...fy }; mf = z; dur = u.dur; pn = p0; pp = q0; y = y0;
       break;
     }
-    if (!mf) { at("≥ 480p açıq nüsxə yoxdur"); if (sec0) break; continue; }
+    if (!mf) { at("Azərbaycan dilində uyğun nüsxə təsdiqlənmədi"); if (sec0) break; continue; }
     const sehife = SAYT[mf.sayt].sehife(mf.id), id = idOf(`kino:${mf.sayt}:${mf.id}:${pn.i}`);
     const hep = y ? hisseler(y, pp.dur) : [];
     if (sorulan >= GEMINI_CEHD) { sil(); log(`kino: bu dövrənin Gemini payı (${GEMINI_CEHD}) bitdi`); break; }
@@ -838,6 +828,14 @@ async function hazirlaIc({ now, state, env, f, policy, dir, log, zorla, file, de
       seg = seg.filter(h => h.b < p.dur).map(h => ({ ...h, s: Math.min(h.s, p.dur) })).filter(h => h.s > h.b);
       sc = { ...sc, s: sc.b + p.dur };
     }
+    // Film birdən çox dildə ola bilər. Yekun kəsiyin öz səsini də yoxla.
+    const sonYazi = (deps.yaz || VY.yaz)(yer, { env: { ...env, YAZI_SANIYE: String(Math.ceil(p.dur) + 1) }, log });
+    if (dilHokmu(sonYazi).dil !== "az") {
+      sil();
+      if (sonYazi) isle(c, pn.i);
+      at("son səhnədə Azərbaycan dili təsdiqlənmədi");
+      continue;
+    }
     const kes = shortsKesildi ? "" : sonKesik(seg, p.dur);
     if (kes) { sil(); isle(c, pn.i); at(kes); continue; }
     if (sorulan >= GEMINI_CEHD + 1) { sil(); log("kino: bu dövrənin Gemini payı bitdi"); break; }
@@ -866,7 +864,7 @@ async function hazirlaIc({ now, state, env, f, policy, dir, log, zorla, file, de
       menbeVideo: { file: M.FAYL, url: sehife, sehife, kredit: fk }, ...(mf.qutu ? { loqo_ortuk: mf.qutu } : {}) };
     // Yad dildə səs (sahib, 2026-12-08): azərbaycanca dublyajlı nüsxə öndədir (nüsxə sırası, yuxarıda); yoxdursa filmin öz səsi qalır.
     // Kinoda altyazı və izah yoxdur: ekranda yalnız filmin adı (sahib, 2026-12-08, qlobal qayda) — tərcümə/altyazı yolu çıxarılıb.
-    log(`kino: ${mf.sayt} — ${fk}; ${Math.floor(bas / 60)}:${String(Math.floor(bas % 60)).padStart(2, "0")}-dən ${Math.round(p.dur)} s, ${seg.length} danışıq hissəsi, səs ${ses}, altyazı yoxdur${s.yumor ? ", yumor" : ""}${mf.qutu ? "; künc loqosunun yeri montaja verilir" : ""} → ${s.title}`);
+    log(`kino: ${mf.sayt} — ${fk}; ${Math.floor(bas / 60)}:${String(Math.floor(bas % 60)).padStart(2, "0")}-dən ${Math.round(p.dur)} s, ${seg.length} danışıq hissəsi, səs az, altyazı yoxdur${s.yumor ? ", yumor" : ""}${mf.qutu ? "; künc loqosunun yeri montaja verilir" : ""} → ${s.title}`);
     return x;
   }
   log(`kino: bu dövrədə ${new Set(hovuz.slice(0, CEHD).map(c => c.acar)).size} filmdən video alınmadı (siyahıda ${pool.length})`);
@@ -880,4 +878,4 @@ function yazGeden(state, x, t) {
 
 module.exports = { shortsKesim, KINO_SHORTS_S, KINO_KLIP_MAX_S, gedib, GEMINI_GUN, TEKRAR_MIN, KLIP_GEMINI, geminiSay, FAYL, SEBEKE, MIN_S, MAX_S, USTUN_MIN, USTUN_MAX, FILM_GUN, options, due, normal, siyahi, filmAcar, kataloqdan, qadaganmi, wikidata, filmBil,
   kredit, SAYT, sablonPozur, yaziSehvi, basliqFeil, basliqSetir, qohum, pencereAt, kadrYoxla, KADR_YOXLA, DEYISME, deyismeHokmu, basliqCumleden, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik,
-  sahneSerhed, sahneGenislet, sahneSec, nusxeAcar, nusxeler, dilHokmu, DIL_TR_P, DIL_MIN_SOZ, qutuOf, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };
+  sahneSerhed, sahneGenislet, sahneSec, nusxeAcar, nusxeler, dilHokmu, DIL_AZ_P, DIL_MIN_SOZ, qutuOf, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };
