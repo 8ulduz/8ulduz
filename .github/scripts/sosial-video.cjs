@@ -2745,6 +2745,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
     log("::error::video: montaj paketi natamamdır və ya başqa xəbərə aiddir");
     return { posted: [], failed: [], dayan: true };
   }
+  if (!VTK.icaze(x, path.join(dir, "video.mp4"), env)) return { posted: [], failed: [], blok: "sahibin təsdiqi yoxdur" };
   const tex = VTK.texnologiya(x) || VTK.texnologiya(meta);
   if (tex) { log("video: " + tex); return { posted: [], failed: [], blok: tex }; }
   const son = VTK.xeberSon(x, env), vaxt = () => VTK.vaxtRedd(son, saat());
@@ -2783,7 +2784,8 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
     if (b) { log(`::error::video: ${b} — paylaşılmır`); return { posted: [], failed: [], blok: b }; }
   }
   // Paylaşım kilidi (video-kilid.cjs): paralel iki iş eyni hadisəni seçibsə yalnız biri paylaşır (repo budağında atomik yazı).
-  if (!tc && blokCanli(env)) {
+  const ayrilib = env.VIDEO_TESDIQ && env.GITHUB_RUN_ID && env.VIDEO_TESDIQ_KILID === env.GITHUB_RUN_ID;
+  if (!tc && !ayrilib && blokCanli(env)) {
     const k = await require("./video-kilid.cjs").tut(x, { env, f, now: saat(), log });
     if (!k.ok) { log(`::error::video: ${k.sebeb} — paylaşılmır`); return { posted: [], failed: [], blok: `kilid: ${k.sebeb}` }; }
   }
@@ -3245,6 +3247,7 @@ async function main() {
     return;
   }
   if (cmd === "ig-on") {
+    if (!VTK.avtomatikXeber(xeberOxu(a1))) return;
     // Instagram ön konteyneri (təcili video): montaj bitən kimi FONDA başlayır («Videonu yoxla», «Yad örtük» ilə paralel). Faylı R2-yə yazır,
     // konteyner yaradır, FINISHED-i gözləyir, nömrəni və mətni VIDEO_IG_ON_FAYL-a yazır; dərc etmir. Paylaş addımı konteyneri götürüb yalnız dərc edir
     // (qapılar və kilid dərcdən əvvəl öz yerində). Xəta və ya qapı rədd etsə konteyner dərc olunmur, 24 saatda özü silinir. VIDEO_IG_ON_FAYL yoxdursa heç nə.
@@ -3300,8 +3303,45 @@ async function main() {
     }
     return;
   }
+  if (cmd === "baxis") {
+    const env = process.env, chat = env.SAHIB_TELEGRAM, run = env.GITHUB_RUN_ID;
+    if (!/^\d{3,20}$/.test(chat || "") || !env.TELEGRAM_BOT_TOKEN) throw Error("Şəxsi təsdiq çatı qurulmayıb");
+    const file = path.join(a1,"video.mp4"), x = xeberOxu(a1);
+    const iz = VTK.paketIz(file,run);
+    const url = "https://github.com/8ulduz/8ulduz/actions/runs/" + run + "/artifacts/" + a2;
+    const caption = "🎬 " + S.clean(x.title).slice(0,150) + "\nBu videoya cavab olaraq Təsdiq yazın. Cavab verməsəniz paylaşılmayacaq. Müddət 70 saatdır.";
+    const kod = "\n8U#" + run + "." + iz;
+    const api = "https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/";
+    const send = async (method,body) => {
+      try {
+        const r = await fetch(api+method,{method:"POST",body,signal:AbortSignal.timeout(90000)});
+        return r.ok && (await r.json()).ok;
+      } catch { return false; }
+    };
+    if (fs.statSync(file).size <= 49e6) {
+      const form = new FormData();
+      form.set("chat_id",chat);
+      form.set("video",new Blob([fs.readFileSync(file)],{type:"video/mp4"}),"video.mp4");
+      form.set("caption",caption+kod);
+      if (await send("sendVideo",form)) return;
+    }
+    if (!await send("sendMessage",new URLSearchParams({chat_id:chat,text:caption+"\n"+url+kod})))
+      throw Error("Şəxsi önizləmə çatmadı, yayım bağlı qaldı");
+    return;
+  }
   if (cmd === "paylas") {
     const secim = xeberOxu(a1);
+    if (!VTK.avtomatikXeber(secim)) {
+      output("blok","1");
+      const t = Math.floor(now/1000), sid = (secim.sahibId || secim.sahibBot) && VD.sahibSidOf(secim);
+      if (!secim.id || secim.dayan || VTK.texnologiya(secim)) return;
+      if (sid) (state.sq ||= {})[sid] = {...VD.sahibGiris(state,sid),p:0,t,baxis:process.env.GITHUB_RUN_ID};
+      (state.pn ||= {})[t] = {n:[],videoId:String(secim.id),tur:secim.tur || "digər",s:"təsdiq gözləyir",sc:Number(secim.secildi)||t};
+      writeState(stateFile,state);
+      output("baxis","1");
+      console.log("video: təsdiq gözləyir, avtomatik dərc bağlıdır");
+      return;
+    }
     if (secim.tecili || secim.xeberSon) VS.tez(true);   // təcili element: paylaşımdan əvvəlki Gemini düzəlişi (hal şəkilçisi) tez rejimdə
     const res = await paylas({ dir: a1, state, now });
     if (!res.blok && !res.dayan && !VTK.vaxtRedd(VTK.xeberSon(xeberOxu(a1)))) output("icaze", "1");
@@ -3331,10 +3371,12 @@ async function main() {
     let res = { posted: [], failed: [], tekrarla: nets, xeta: {} };
     // İlk işin nəticəsi (pn[pt]) vəziyyətdə olmalıdır: yoxdursa fərqi hələ birləşməyib — vəziyyətə güvənmək olmur (şəbəkənin yazısı) və
     // təkrarın fərqi bütöv yazı kimi gedib ilk işinkini üstələyərdi. Bu cəhd keçir, şəbəkələr növbəti cəhdə (ikincidən sonra — heç).
-    if (!state.pn?.[pt]) console.log(`::warning::təkrar: ilk işin paylaşım nəticəsi (pn ${pt}) vəziyyətdə hələ yoxdur — bu cəhd keçir`);
+    const ilkTesdiq = a2 === "hamisi" && Boolean(process.env.VIDEO_TESDIQ);
+    if (ilkTesdiq) res = await paylas({dir:a1,state,now});
+    else if (!state.pn?.[pt]) console.log(`::warning::təkrar: ilk işin paylaşım nəticəsi (pn ${pt}) vəziyyətdə hələ yoxdur — bu cəhd keçir`);
     else res = await paylas({ dir: a1, state, now, tekrar: { nets, pt: Number(pt), cehd } });
     if (res.tekrarla?.length && VTK.xeberSon(x) != null) console.log("video: xəbər üçün gecikmiş təkrar planlanmır");
-    else if (res.tekrarla?.length && cehd < 2) await tekrarPlanla({ state, x, nets: res.tekrarla, pt: Number(pt), cehd: cehd + 1, xeta: res.xeta || {}, gozle: res.gozle, now });
+    else if (res.tekrarla?.length && cehd < 2) await tekrarPlanla({ state, x, nets: res.tekrarla, pt: ilkTesdiq ? Math.floor(now/1000) : Number(pt), cehd: ilkTesdiq ? 1 : cehd + 1, xeta: res.xeta || {}, gozle: res.gozle, now });
     else if (res.tekrarla?.length) console.log(`::warning::təkrar: ${res.tekrarla.join(", ")} — 2 cəhddən sonra da alınmadı (${S.clean(x?.title || "").slice(0, 80)}); gündəlik hesabatda «Təkrarla da alınmadı»`);
     const d = { v: 1, run: String(process.env.GITHUB_RUN_ID || ""), t: Math.floor(now / 1000), state: VDR.ferqOps(evvel, state).filter(op => !["fr", "sn", "sv", "xi"].includes(op.p[0])), gemini: null, iz: [] };
     if (cixis && d.state.length) { fs.mkdirSync(path.dirname(path.resolve(cixis)), { recursive: true }); fs.writeFileSync(cixis, JSON.stringify(d)); }

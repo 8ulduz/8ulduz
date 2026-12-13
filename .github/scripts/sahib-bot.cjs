@@ -60,7 +60,7 @@ function ayir(u, env = process.env) {
   if (!sahibdir(msg, env)) return null;
   if (Array.isArray(msg.photo) && msg.photo.length || sekilDoc(msg)) return "sahib";
   if (typeof msg.text !== "string" || !clean(msg.text)) return null;
-  if (msg.text.trim().startsWith("/")) return emr(msg.text) === "novbe" || teciliEmr(msg.text) ? "sahib" : null;
+  if (msg.text.trim().startsWith("/")) return ["novbe","tesdiq"].includes(emr(msg.text)) || teciliEmr(msg.text) ? "sahib" : null;
   return "sahib";
 }
 
@@ -822,7 +822,7 @@ function kanalElement(ctx, l) {
 
 const novbeyeDusdu = (r, it) => r.tecili ? "⚡ Təcili sorğu göndərildi. Növbəti uyğun seçimdə 1 saat ərzində üstünlük veriləcək. Yoxlamalar və limitlər qüvvədədir. " + linkOf(it) : r.var && !r.paylasilib && !r.tekrar ? `ℹ️ Artıq növbədədir${r.n ? ` (${r.n}-ci)` : ""}: ${linkOf(it)}\nPaylaşılanda keçidi göndərəcəyəm.` : r.paylasilib ? `ℹ️ Bu video artıq paylaşılıb: ${linkOf(it)}` : r.tekrar ? `♻️ Yenidən növbəyə əlavə edildi: ${linkOf(it)}\nYenidən yoxlanacaq. Paylaşılanda keçidi göndərəcəyəm.` : r.var ? `ℹ️ Artıq növbədədir${r.n ? ` (${r.n}-ci)` : ""}: ${linkOf(it)}` :
   `✅ Növbəyə düşdü${r.n ? ` (${r.n}-ci)` : ""}: ${it.tur === "kanal" ? it.link : `@${it.a} — ${qisa(it.c || it.src, 120)}`}\n` +
-  `Növbədə üstünlük verildi. Paylaşılanda keçidi göndərəcəyəm.` +
+  `Hazır videonu təsdiq üçün bura göndərəcəyəm. Təsdiqsiz paylaşılmayacaq.` +
   (it.tur === "kanal" && /^ig-/.test(it.id) ? "\nInstagram linki yalnız siyahıdakı hesablarda (Business Discovery) tapılsa gedir." : "");
 
 async function xLinkElement(ctx, l) {
@@ -934,7 +934,8 @@ function novbeMetn(ctx) {
   const aktiv = g.slice(0, 15).map((it, i) => {
     const e = sq[it.id] || {}, now = ctx.now();
     let info = "";
-    if (e.p > 0) info = " — emaldadır, paylaşım təsdiqlənməyib";
+    if (e.baxis) info = " — hazırdır, təsdiq gözləyir";
+    else if (e.p > 0) info = " — emaldadır, paylaşım təsdiqlənməyib";
     else if (e.bizim && e.n && e.t) {
       const deq = Math.ceil((e.t * 1000 - now) / 60000) + (e.n >= SAHIB_CEHD ? 360 : 60);
       info = deq > 0 ? " — təkrar yoxlamaya " + deq + " dəq" : " — yenidən yoxlanacaq";
@@ -977,6 +978,25 @@ async function sekilIsle(ctx, msg, id) {
 }
 const QEYD = "📝 Qeyd edildi, amma bot bunu özü icra edə bilmir. Video istəyirsinizsə linki (X-də: Paylaş → Linki kopyala) və ya Videolent/X ekran şəklini göndərin.", QEYD_YOX = "⚠️ Qeyd yazılmadı (GitHub yazan işi başlatmadı) — bir az sonra yenidən göndərin.";
 // Bir yeniləmə → cavablar (sendMessage). ctx: kontekst().
+// Təsdiq yalnız sahibin şəxsi çatında bu botun konkret önizləməsinə cavabdır.
+async function videoTesdiq(msg, ctx, st) {
+  const q = msg.reply_to_message, id = String(msg.chat.id);
+  const key = String(ctx.env.TELEGRAM_BOT_TOKEN || "").split(":")[0];
+  const m = /\n8U#(\d{5,25})\.([a-f0-9]{64})$/.exec(q?.caption || q?.text || "");
+  if (!m || !key || !sahibdir(msg,ctx.env) || String(msg.from?.id) !== id ||
+      String(q.chat?.id) !== id || q.from?.is_bot !== true || String(q.from.id) !== key ||
+      q.forward_origin || msg.forward_origin || msg.from.is_bot)
+    return "Videonun özünə cavab olaraq Təsdiq yazın.";
+  const [, run_id, tesdiq] = m;
+  if (!q.date || ctx.now() - q.date * 1000 > 70 * 3600000) return "Önizləmənin vaxtı bitib. Linki yenidən göndərin.";
+  if ((st.icaze || []).includes(run_id)) return "Bu video artıq təsdiqlənib.";
+  const w = await ghApi(ctx, "POST", "/actions/workflows/video-yeniden.yml/dispatches", {
+    ref:"main", inputs:{ run_id, sebeke:"hamisi", tesdiq, sonra:"true" }
+  });
+  if (!w.ok) return "Təsdiq qeydə alınmadı. Yenidən cavab yazın.";
+  st.icaze = [...(st.icaze || []),run_id].slice(-250);
+  return "✅ Təsdiq alındı. Video gündəlik bölgüyə və hesab hədlərinə uyğun göndərişə verildi. TikTok qaralama qalır.";
+}
 async function isle(u, ctx) {
   let msg = u?.message;
   const kim = ayir(u, ctx.env);
@@ -988,6 +1008,8 @@ async function isle(u, ctx) {
   if (mid && (st.mid ||= []).includes(mid)) return [];
   if (mid) st.mid = [...st.mid, mid].slice(-300);
   if (!mesajLinkleri(msg).length && ++ctx.say.mesaj > Number(ctx.env.SAHIB_MESAJ_MAX || 40)) return [cavab(id, "⚠️ Bu dövrədə çox mesaj gəldi — bir az sonra yenidən göndərin.")];
+  if (/^(?:\/tesdiq|təsdiq|tesdiq)$/u.test(String(msg.text || "").trim().toLocaleLowerCase("az")))
+    return [cavab(id, await videoTesdiq(msg,ctx,st))];
   if (emr(msg.text) === "novbe") return [cavab(id, novbeMetn(ctx))];
   if (teciliEmr(msg.text || msg.caption)) {
     const sekil = m => m.photo?.length || sekilDoc(m);

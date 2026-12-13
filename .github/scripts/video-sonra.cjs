@@ -37,7 +37,7 @@ async function dispatch({ env = process.env, fetch: f = globalThis.fetch, run, n
   const url = `${env.GITHUB_API_URL || "https://api.github.com"}/repos/${env.GITHUB_REPOSITORY || "8ulduz/8ulduz"}/actions/workflows/${WF}/dispatches`;
   try {
     const r = await f(url, { method: "POST", headers: { accept: "application/vnd.github+json", authorization: `Bearer ${token}`, "content-type": "application/json", "user-agent": "8ulduz-video" },
-      body: JSON.stringify({ ref: "main", inputs: { run_id: String(run), sebeke: net, gecikme_deq: String(gecikme), sonra: "true", ...Object.fromEntries(Object.entries(girisler || {}).filter(([, v]) => v != null && v !== "").map(([k, v]) => [k, String(v)])), ...(pt ? { pt: String(pt) } : {}), ...(cehd ? { cehd: String(cehd) } : {}) } }), signal: AbortSignal.timeout(20000) });
+      body: JSON.stringify({ ref: "main", inputs: { run_id: String(run), ...(env.VIDEO_TESDIQ && String(env.SONRA_RUN) === String(run) ? { tesdiq: env.VIDEO_TESDIQ } : {}), sebeke: net, gecikme_deq: String(gecikme), sonra: "true", ...Object.fromEntries(Object.entries(girisler || {}).filter(([, v]) => v != null && v !== "").map(([k, v]) => [k, String(v)])), ...(pt ? { pt: String(pt) } : {}), ...(cehd ? { cehd: String(cehd) } : {}) } }), signal: AbortSignal.timeout(20000) });
     return r.status === 204 || r.ok ? "" : `GitHub ${r.status}`;
   } catch (e) { return String(e?.message || e).slice(0, 120); }
 }

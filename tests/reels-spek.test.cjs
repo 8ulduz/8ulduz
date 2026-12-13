@@ -57,5 +57,5 @@ test("video-yeniden: FB/IG təkrarı pt və cehd-siz «skipped» olmur — aydı
   assert.match(giris, /::error::\$SEBEKE təkrarı üçün pt və cehd lazımdır/);
   assert.match(giris, /exit 1/);
   assert.match(giris, /permissions: \{\}/);
-  assert.match(vy, /\n  meta:\n    if: github\.ref == 'refs\/heads\/main' && \(inputs\.sebeke == 'facebook' \|\| inputs\.sebeke == 'instagram'\) && \(inputs\.cehd == '1' \|\| inputs\.cehd == '2'\) && inputs\.pt != ''\n/);
+  assert.ok(vy.includes("  meta:\n    if: always() && !cancelled() && github.ref == 'refs/heads/main' && (needs.tesdiq-kilid.result == 'success' || ((inputs.sebeke == 'facebook' || inputs.sebeke == 'instagram') && (inputs.cehd == '1' || inputs.cehd == '2') && inputs.pt != ''))\n"));
 });
