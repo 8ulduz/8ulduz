@@ -148,8 +148,8 @@ function bizimdir(info, m) {
   return (label.length >= 3 && t.includes(label)) || (key.length >= 3 && t.includes(key));
 }
 
-async function oxu(url, f, referer = "") {
-  const r = await f(url, { headers: { "user-agent": UA, ...(referer ? { referer } : {}) }, signal: AbortSignal.timeout(20000) }).catch(() => null);
+async function oxu(url, f, referer = "", timeout=20000) {
+  const r = await f(url, { headers: { "user-agent": UA, ...(referer ? { referer } : {}) }, signal: AbortSignal.timeout(timeout) }).catch(() => null);
   return r?.ok && r.text ? String(await r.text().catch(() => "")).slice(0, 3e6) : "";
 }
 
@@ -397,7 +397,10 @@ async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, 
       if (!r.yox) log(`kanal videosu: qısa paylaşımın faktları eyni hadisənin sayt xəbərindən — ${t.fakt.source}: «${t.fakt.title}» — ${c.link}`);
     }
     if (r.yox) { (state.skip ||= {})[c.id] = sec; say.yox++; if (!/qısadır|video \d|dilində deyil/.test(r.yox)) log(`kanal videosu: ötürülür (${r.yox}) — ${c.link}`); return; }
-    out.push({ ...c, bal: bal(c, now, undefined, o[p]) });
+    // Reportaj yalnız saytda təsdiqlənmiş eyni hadisənin sırasını dəyişə bilər.
+    const xb = xeberTap(articles,c,now);
+    const signal = xb && !policy(xb) ? S.reportajBal(xb,now) : 1;
+    out.push({ ...c, bal: bal(c, now, undefined, o[p])*signal });
   };
   // Xam sətirləri saxla. Təcili süzgəc hovuzu daraldır, adi seçim isə
   // öz yaş, mənbə, təkrar və mövzu yoxlamalarını yenidən aparmalıdır.
@@ -416,13 +419,23 @@ async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, 
   if (p === "telegram") {
     const tezK = new Set([...list.telegram.slice(0, o.telegram.tezSay || 0).map(m => m.kanal), ...Object.keys(state.kh || {}).filter(k => k.startsWith("tg:")).map(k => k.slice(3))]);
     const araOf = m => (tezK.has(m.kanal) && o.telegram.oxuTezS > 0 ? o.telegram.oxuTezS : o.telegram.oxuS);
-    for (const m of novbe(list.telegram, state, "tg").slice(0, o.telegram.oxu || TG_SAY).filter(m => !tez("tg", m.kanal, araOf(m)))) {
-      const html = await read(`https://t.me/s/${m.kanal}`, f);
-      (state.km ||= {})[`tg:${m.kanal}`] = sec;
-      if (!html) { log(`kanal videosu: t.me/s/${m.kanal} oxunmadı`); continue; }
-      const info = tgKanal(html);
-      if (!bizimdir(info, m)) { log(`kanal videosu: t.me/${m.kanal} — başlıq və təsvir ${m.domen} saytını yazmır («${info.ad || "?"}»), götürülmür`); continue; }
-      for (const x of info.postlar) add(tgNamized(x, m));
+    const active=novbe(list.telegram,state,"tg").filter(m=>!tez("tg",m.kanal,araOf(m))).slice(0,o.telegram.oxu||TG_SAY);
+    // Paralel oxu, sonra əvvəlki prioritet ardıcıllığı ilə seçim et.
+    const pages=[];
+    let next=0;
+    async function worker(){
+      while(next<active.length){
+        const i=next++,m=active[i];
+        try{pages[i]=await read("https://t.me/s/"+m.kanal, f, "", 4500);}catch{pages[i]="";}
+        (state.km ||= {})["tg:"+m.kanal]=sec;
+      }
+    }
+    await Promise.all(Array.from({length:Math.min(6,active.length)},worker));
+    for(const [i,m] of active.entries()){
+      if(!pages[i]) {log("kanal videosu: t.me/s/"+m.kanal+" oxunmadı");continue;}
+      const info=tgKanal(pages[i]);
+      if(!bizimdir(info,m)){log("kanal videosu: t.me/"+m.kanal+" — sayt təsdiqlənmədi");continue;}
+      for(const x of info.postlar)add(tgNamized(x,m));
     }
   } else {
     if (!env.FB_PAGE_TOKEN) { log("kanal videosu: Instagram — FB_PAGE_TOKEN yoxdur, ötürülür"); return out; }

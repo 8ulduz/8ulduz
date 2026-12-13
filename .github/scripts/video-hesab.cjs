@@ -477,6 +477,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     pool = sirala(hovuz.pool.filter(c => !state.skip?.[c.id] && !state.hx?.[c.id] && !dayanib(state, c.m.hesab, sec0) && !maraqDayanib(state, c.m.hesab, sec0)), state);
     log(`hesab videosu: namizədlər bu dövrənin yaddaşından — ${pool.length}`);
   } else { pool = await namizedler({ list, state, now, o, env, fetch: f, policy, log, deps }); hovuz = { now, state, file, pool }; }
+  pool = require("./video-tekrar.cjs").teklifSira(pool,c=>({tur:"hesab",title:c.metn,muellif:c.m.hesab,movzu:c.m.movzu}),state,now);
   if (!pool.length) { log("hesab videosu: faylı açıq yeni video yoxdur"); return null; }
   const t = Math.floor(now / 1000), yer = path.join(dir, M.FAYL);
   fs.mkdirSync(dir, { recursive: true });

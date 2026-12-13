@@ -42,6 +42,32 @@ function sahibPayi(yer, say) {
   return yer;
 }
 // Gündəlik pay Bakı vaxtına görədir. Platformanın sürüşən 24 saatlıq həddi ayrıca qalır.
+
+// Meta üzrə gündəlik xəbər yerləri. Eyni video hər şəbəkədə yalnız həmin şəbəkə
+// uğuru təsdiqləyəndən sonra bir dəfə sayılır. Hava digər 9 yeri tutmur.
+const XEBER_HEDEF=10;
+function xeberSay(net,state,now) {
+  const d=gun(now/1000), ids=new Set();
+  let hava=0;
+  for(const [ts,e] of Object.entries(state.pn||{})){
+    if(!e || e.sinaq || !e.n?.includes(net))continue;
+    const at=e.tk?.[net]?.ok ? e.tk[net].t : Number(ts);
+    if(gun(at)!==d)continue;
+    if(e.tur==="hava"){hava=1;continue;}
+    if(e.xeb===1 || (e.xeb==null && e.pay!=="sahib" && (["xeber","qaynar","dunya"].includes(e.tur)||e.tur==="kanal"&&e.az)))
+      ids.add(String(e.videoId || e.i?.[net] || ts));
+  }
+  return {say:ids.size,hava,qalan:Math.max(0,XEBER_HEDEF-1-ids.size),cem:ids.size+hava};
+}
+function xeberYer(b,x) {
+  if(!b.xeber || !x?.id)return "";
+  const h=b.xeber;
+  if(x.tur==="hava")return h.hava?"bu gün hava videosu artıq paylaşılıb":"";
+  if(require("./video-tekrar.cjs").avtomatikXeber(x))
+    return h.qalan ? "" : "gündəlik xəbər yerləri dolub, hava ayrıca sayılır";
+  return b.p.max-b.n <= h.qalan+(1-h.hava) ? "qalan yerlər xəbər və hava üçündür" : "";
+}
+
 function bolgu(net, state, now) {
   const p = plan[net], sec = Math.floor(now / 1000), d = gun(sec), deq = Math.floor((sec + 14400) % 86400 / 60);
   const say = { az: 0, dunya: 0, maraqli: 0, sahib: 0 };
@@ -60,7 +86,7 @@ function bolgu(net, state, now) {
   const bal = k => say[k] >= yer[k] ? -Infinity : (n + 1) * p[k] / 100 - say[k];
   const sira = novler.filter(k => say[k] < yer[k]).sort((a,b) =>
     Number(say[b] < minYer[b]) - Number(say[a] < minYer[a]) || bal(b) - bal(a));
-  return { p, say, n, deq, geri, bal, yer, sira };
+  return { p, say, n, deq, geri, bal, yer, sira, ...(meta?{xeber:xeberSay(net,state,now)}:{}) };
 }
 // Sahibin ilkin payı ehtiyatdır. Qaynar xəbər də bu yerləri tutmur.
 function youtubeYer(b, x, hedd = b.p.max) {
@@ -71,10 +97,11 @@ function youtubeYer(b, x, hedd = b.p.max) {
 }
 function saxla(b, x) {
   if (b.n >= b.p.max) return "Bakı günü üzrə video həddi dolub";
-  const limit = youtubeYer(b, x);
+  const limit = xeberYer(b,x) || youtubeYer(b, x);
   if (limit) return limit;
   const k = nov(x);
   if (k === "sahib") return "";
+  if (b.xeber && require("./video-tekrar.cjs").avtomatikXeber(x) && (x.tur==="hava" || b.deq>=480 || x.tecili || x.qaynar))return "";
   if (b.say[k] >= b.yer[k]) return k + " üzrə gündəlik video payı dolub";
   if (!x.tecili && !x.qaynar && b.deq < 480) return "Bakı vaxtı ilə 08:00-dan əvvəl";
   return "";
@@ -150,4 +177,4 @@ async function telegram({ env, x, video, f, saat, son, log }) {
     log("::warning::telegram: video təsdiqlənmədi " + r.status);
   }
 }
-module.exports = { tekrarYer, youtubeYer, plan, gun, nov, bolgu, saxla, sirala, telegram, tgYer };
+module.exports = { XEBER_HEDEF,xeberSay,xeberYer,tekrarYer, youtubeYer, plan, gun, nov, bolgu, saxla, sirala, telegram, tgYer };

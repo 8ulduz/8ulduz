@@ -80,12 +80,12 @@ function novbeHal(e,now,icaze=[]) {
   if(e.tr===new Date(now+14400000).toISOString().slice(0,10) && e.trSebeb) return "Bu gün Türkiyə payı dolub.";
   if(!e.t || !(e.gec||e.n||e.bizim))return "Seçim növbəsini gözləyir.";
   const deq=Math.ceil((tekrarVaxt(e)-now)/60000);
-  const izah=e.izah || sebebOf(e.gec || e.sebeb);
+  const izah=e.izah || sebebOf(e.sebeb || e.gec);
   const ad=merhele[e.addim];
   const hal=(ad ? ad+" mərhələsində dayandı. ":"") + (izah || (ad?"": "Əvvəlki cəhdin mərhələsi qeydə alınmayıb."));
   if(bagli(e))return hal.trim();
   return hal.trim() + (deq>0 ? " Növbəti təkrar yoxlamaya "+deq+" dəq qalıb. Bakı vaxtı ilə "+
-    new Date(tekrarVaxt(e)+14400000).toISOString().slice(11,16)+"-dan sonra seçimə açılır." : " Növbəti uyğun seçim gözlənilir.");
+    new Date(tekrarVaxt(e)+14400000).toISOString().slice(11,16)+" etibarilə seçimə açılır." : " Növbəti uyğun seçim gözlənilir.");
 }
 function xeta(e,addim,s,texniki=false) {
   e.addim=addim;
