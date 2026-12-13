@@ -105,6 +105,18 @@ test("hesab: filters — closed file, used, short caption (no facts), film/clip,
   assert.equal(H.sebekeSondu("facebook", {}), false);
 });
 
+test("canlı seçim texnologiya hesablarını oxumur və qarışıq hesabdakı qadceti götürmür", async()=>{
+  const asked=[], logs=[], dir=tmp();
+  const x=await H.hazirla({now:NOW,state:SV.readState("/yoxdur",NOW),env:{FB_PAGE_TOKEN:"t",VIDEO_XEBER_CANLI:"1"},
+    policy:xarici,dir,log:s=>logs.push(s),deps:{oxu:async()=>"",igHesab:async()=>"17841",
+    igMedia:async h=>{asked.push(h);return {media:h==="lebedkoss"?[reel("11")]:[]}},
+    indir:async (u,file)=>{fs.writeFileSync(file,"x");return ""},yaz:()=>null,olc:()=>null,
+    metnYaz:async()=>({title:"Model nümayiş olundu",movzu:"qadcet",text:"Mətn."}),kadrYoxla:async()=>({ok:true})}});
+  assert.ok(asked.includes("lebedkoss")&&!asked.includes("misteralexandross")&&!asked.includes("stellan.lab"));
+  assert.equal(x,null);
+  assert.match(logs.join(" "),/texnologiya videosu/);
+});
+
 test("hesab: selection — official file only, author credited on screen, blood check is a closed gate (no check → no video), the next candidate after a rejection", async () => {
   const dir = tmp(), logs = [], st = SV.readState("/yoxdur", NOW);
   const media = [reel("11", { view_count: 900000 }), reel("12", { view_count: 50000 })];

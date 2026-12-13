@@ -1782,6 +1782,7 @@ async function dogrulaSec(args, opts = {}, { secFn = ortukluSec, yoxlaFn = VDG.y
       continue;
     }
     if (ai && !ai.ok && (ai.saxla || ai.gozle)) r = ai.saxla ? { saxla: ai.saxla } : (r0?.saxla ? r0 : { gozle: ai.gozle });
+    if (r?.ok && r.o && VTK.texnologiya(r.o)) r = { saxla: VTK.texnologiya(r.o) };
     if (r?.ok && env.VIDEO_XEBER_CANLI === "1" && x.menbeVideo && x.tur !== "hava") {
       // Yenidən yazılmış mətn əvvəlki ssenaridən qısa ola bilər. Montajdan
       // sonra işin hamısını itirmədən əvəz namizədə keç.
@@ -1839,6 +1840,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     if (x && !usq) { const h = hadiseTekrar(x, args.state, args.now, env, { oxsar: true }); if (h) usq = h; }
     // Sahibin sildiyi video (video-silinib.json; sahib, 2026-12-09) və köhnə hadisə (ilk görünmədən VIDEO_KOHNE_DEQ dəqiqə; sahibin
     // göndərdiyi sayılmır): klipə baxmadan atılır, eyni dövrədə növbəti namizəd.
+    if (x && !usq) usq = VTK.texnologiya(x);
     if (x && !usq) usq = VTK.silinibTekrar(x, VTK.silinibOxu(env), args.now);
     // Qalıcı təhlükəsizlik bloku (video-eman.cjs; sahib, 2026-12-09): təhlükəsizlik səbəbilə rədd olunan element seçilmir (istisna yoxdursa).
     if (x && !usq) usq = VE.blokSebebi(x, { env, state: args.state }) || usq;
@@ -2734,6 +2736,8 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
     log("::error::video: montaj paketi natamamdır və ya başqa xəbərə aiddir");
     return { posted: [], failed: [], dayan: true };
   }
+  const tex = VTK.texnologiya(x) || VTK.texnologiya(meta);
+  if (tex) { log("video: " + tex); return { posted: [], failed: [], blok: tex }; }
   const son = VTK.xeberSon(x, env), vaxt = () => VTK.vaxtRedd(son, saat());
   if (vaxt()) { log("video: " + vaxt()); return { posted: [], failed: [], blok: vaxt() }; }
   const yoxlanan = { ...x };
@@ -3221,7 +3225,7 @@ async function main() {
     try {
       const x = JSON.parse(fs.readFileSync(path.join(a1, "xeber.json"), "utf8")); let meta = {};
       try { meta = JSON.parse(fs.readFileSync(path.join(a1, "video.json"), "utf8")); } catch {}
-      if (VTK.vaxtRedd(VTK.xeberSon(x, env))) return;
+      if (VTK.texnologiya(x) || VTK.texnologiya(meta) || VTK.vaxtRedd(VTK.xeberSon(x, env))) return;
       VS.tez(true);   // ön konteyner yalnız təcili elementlərindir: Gemini (hal şəkilçisi düzəlişi) tez rejimdə
       const gx = await gramDuzelt(x, { env, f: globalThis.fetch, log });
       fs.writeFileSync(`${fayl}.gx`, JSON.stringify(gx));
@@ -3289,7 +3293,7 @@ async function main() {
   // birinci cəhddirsə ikincisi planlanır (ən çox 2 — video-sonra.cjs FB_IG_CEHD).
   if (cmd === "tekrar") {
     const [pt, cehdS, cixis] = process.argv.slice(5), cehd = Number(cehdS) || 1, nets = String(a2 || "").split(/[\s,]+/).filter(Boolean), x = xeberOxu(a1);
-    const gec = VTK.vaxtRedd(VTK.xeberSon(x), now);
+    const gec = VTK.texnologiya(x) || VTK.vaxtRedd(VTK.xeberSon(x), now);
     if (gec) { console.log("video: təkrar — " + gec); output("var", "0"); output("blok", "1"); return; }
     await VDR.birlesdir({ state, now, ilk: true });
     const evvel = JSON.parse(JSON.stringify(state));

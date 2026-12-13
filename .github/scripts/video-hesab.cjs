@@ -463,7 +463,11 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   if (typeof policy !== "function") throw new Error("hesab videosu: xarici mənbə qaydası (xariciPozur) verilməyib");
   const o = options(env), why = zorla ? (o.on ? "" : "hesab videosu söndürülüb (HESAB_VIDEO=0)") : due(state, now, o);
   if (why) { log(`video: ${why}`); return null; }
-  const { list, atilan } = hesablar(file);
+  const { list: accounts, atilan } = hesablar(file);
+  const VTK = require("./video-tekrar.cjs");
+  // Canlı seçimdə mövzuya görə vaxt və sorğu sərf etmə. Son dərc yoxlaması bütün yollarda qalır.
+  const canli = env.VIDEO_XEBER_CANLI === "1";
+  const list = canli ? accounts.filter(m => !VTK.texnologiya(m)) : accounts;
   for (const x of atilan) log(`hesab videosu: siyahıdan atıldı — ${x}`);
   // Eyni dövrədə təkrar çağırış (yad örtük rədd edəndə seçim təkrarlanır — sosial-video.cjs ortukluSec): hesablar bir də oxunmur
   // (Graph API büdcəsi), hovuz yaddaşdan götürülür; rədd olunan və rədd alan hesabın videoları sırada geri çəkilir.
@@ -514,6 +518,8 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     const s = await (deps.metnYaz || metnYaz)({ ...c, yazi, yaziDil: y?.dil || "", kadrlar: jpg, seqmentler, fayl: yer }, { env, fetch: f, policy, log });
     if (s.gec) { fs.rmSync(yer, { force: true }); log(`hesab videosu: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
     if (s.yox) { if (s.maraq) maraqReddi(state, c.m.hesab, now); at(c, s.yox); continue; }
+    const bagli = canli && VTK.texnologiya(s);
+    if (bagli) { at(c, bagli); continue; }
     maraqSifirla(state, c.m.hesab);
     // Kredit: kadrda və mətndə yoxdur (sahib, 2026-11-29: «heç harda saxlama», VIDEO_MENBE=1 qaytarır); video.json və jurnal üçün qalır.
     const kredit = tg ? `t.me/${c.m.kanal} (Telegram)` : `@${c.m.hesab} (Instagram)`, ist = istiqamet(`${s.title} ${s.text}`);

@@ -50,6 +50,12 @@ const go = (dir, tk, o = {}) => {
   return T.run({ videos: T.readVideos(dir), env: { ...KEYS, ...o.env }, now: o.now ?? NOW, fetch: tk.fetch, state: o.state || {}, log: s => logs.push(s), policy: o.policy, reels: o.reels })
     .then(res => ({ res, logs }));
 };
+test("texnologiya videosu əvvəlki montaj paketindən də yüklənmir", async()=>{
+  const dir=tmp(); video(dir,"tex-1",{kind:"hesab",movzu:"qadcet"});
+  const {res}=await go(dir,tiktok());
+  assert.equal(res.posted.length,0);
+  assert.match(JSON.stringify(res.skipped),/texnologiya/);
+});
 const noSecrets = (text, extra = []) => {
   for (const s of [KEYS.TIKTOK_CLIENT_SECRET, KEYS.TIKTOK_CLIENT_KEY, SEED, ...extra]) assert.ok(!text.includes(s), `jurnalda/state-də açar var: ${s.slice(0, 8)}…`);
   assert.ok(!/act\.access-|rft\.rotated-/.test(text), "jurnalda/state-də token var");

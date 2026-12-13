@@ -385,6 +385,7 @@ async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, 
   const read = deps.oxu || oxu, out = [], sec = Math.floor(now / 1000), say = { yox: 0 };
   const al = c1 => {
     let c = c1;
+    if (VTK.texnologiya({ title:c?.metn })) return;
     if (c?.id) { const gs = (state.gs ||= {}); gs[c.id] ||= sec; }   // ilk görünmə (sosial-video.cjs ilkGor) — gecikmənin aşkarlama hissəsi
     let r = suz(c, { now, o: o[p], state, policy });
     if (r.bos) return;
