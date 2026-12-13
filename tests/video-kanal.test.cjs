@@ -235,6 +235,24 @@ test("kanal: the credit names the outlet and the platform, plus the original aut
   assert.equal(K.kredit("Baku.ws", "instagram", "@foto_by_gunew"), "Baku.ws (Instagram), @foto_by_gunew");
 });
 
+test("təcili seçim adi videonu itirmir, mənbə bir dəfə oxunur və təkrar yoxlaması qalır", async () => {
+  const seen = { asked: [], prompts: [] }, got = [], state = SV.readState("/yoxdur", NOW);
+  const args = { now:NOW, state, env:{...ENV, INSTAGRAM_VIDEO:"0", TELEGRAM_OXU_S:"120", TELEGRAM_OXU_TEZ_S:"120"},
+    fetch:net({seen}),policy,dir:tmp(),log:()=>{},file:cfgFile(),deps:{indir:indir(got),kadrlar},oxunmus:new Map() };
+  let n=0;
+  assert.equal(await K.hazirla({...args,zorla:true,suz:()=>{n++;return false}}),null);
+  assert.ok(n>0);
+  const reads=()=>seen.asked.filter(s=>String(s).includes("t.me/s/modern_azz")).length;
+  assert.equal(reads(),1);
+  const x=await K.hazirla(args);
+  assert.equal(x.sourceUrl,"https://t.me/modern_azz/95488");
+  assert.equal(reads(),1);
+  state.v[x.id]=NOW/1000;
+  await K.hazirla({...args,suz:c=>{assert.notEqual(c.id,x.id);return false}});
+  assert.equal(got.length,1);
+  assert.equal(await K.hazirla({...args,oxunmus:new Map()}),null);
+});
+
 test("kanal: Telegram — the channel's recent videos with enough text, ranked by views per hour × the strong directions; the chosen post is written, downloaded and credited", async () => {
   const file = cfgFile(), state = SV.readState("/yoxdur", NOW), got = [], logs = [], seen = { asked: [], prompts: [] };
   const x = await K.hazirla({ now: NOW, state, env: { ...ENV, INSTAGRAM_VIDEO: "0" }, fetch: net({ seen }), policy, dir: tmp(), log: s => logs.push(s), file, deps: { indir: indir(got), kadrlar } });

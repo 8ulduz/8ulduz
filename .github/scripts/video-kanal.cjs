@@ -381,7 +381,7 @@ function faktla(c, articles, o = {}) {
   const ek = S.cut(`${clean(a.title)}. ${clean(a.summary)}`, FAKT_MAX);
   return { ...c, metn: `${c.metn ? `${c.metn}\n\n` : ""}${ek}`.slice(0, METN_MAX), fakt: { id: a.id, source: a.source || "", title: clean(a.title) } };
 }
-async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, deps = {}, articles = [] }) {
+async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, deps = {}, articles = [], oxunmus }) {
   const read = deps.oxu || oxu, out = [], sec = Math.floor(now / 1000), say = { yox: 0 };
   const al = c1 => {
     let c = c1;
@@ -398,6 +398,17 @@ async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, 
     if (r.yox) { (state.skip ||= {})[c.id] = sec; say.yox++; if (!/qısadır|video \d|dilində deyil/.test(r.yox)) log(`kanal videosu: ötürülür (${r.yox}) — ${c.link}`); return; }
     out.push({ ...c, bal: bal(c, now, undefined, o[p]) });
   };
+  // Xam sətirləri saxla. Təcili süzgəc hovuzu daraldır, adi seçim isə
+  // öz yaş, mənbə, təkrar və mövzu yoxlamalarını yenidən aparmalıdır.
+  const rows = oxunmus?.get(p);
+  if (rows) {
+    for (const c of rows) al(c);
+    log("kanal videosu: " + AD[p] + " — eyni oxunuşdan " + out.length + " namizəd");
+    return out.sort((a, b) => b.bal - a.bal || b.at - a.at);
+  }
+  const raw = [];
+  oxunmus?.set(p, raw);
+  const add = c => { raw.push(c); al(c); };
   // İsti iş seçimi 30 saniyədən bir təkrarlayır: kanal TELEGRAM_OXU_S (60), Instagram hesabı INSTAGRAM_OXU_S (150) saniyədən tez oxunmur
   // (Instagram Business Discovery sorğu həddi). Vaxt state.km-dədir.
   const tez = (pre, ad, s) => s > 0 && sec - ((state.km || {})[`${pre}:${ad}`] || 0) < s;
@@ -410,7 +421,7 @@ async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, 
       if (!html) { log(`kanal videosu: t.me/s/${m.kanal} oxunmadı`); continue; }
       const info = tgKanal(html);
       if (!bizimdir(info, m)) { log(`kanal videosu: t.me/${m.kanal} — başlıq və təsvir ${m.domen} saytını yazmır («${info.ad || "?"}»), götürülmür`); continue; }
-      for (const x of info.postlar) al(tgNamized(x, m));
+      for (const x of info.postlar) add(tgNamized(x, m));
     }
   } else {
     if (!env.FB_PAGE_TOKEN) { log("kanal videosu: Instagram — FB_PAGE_TOKEN yoxdur, ötürülür"); return out; }
@@ -429,7 +440,7 @@ async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, 
       if (r.error) { log(`kanal videosu: Instagram @${m.hesab} oxunmadı — ${r.error}`); continue; }
       const reels = r.media.filter(x => x?.media_product_type === "REELS" || x?.media_type === "VIDEO");
       log(`kanal videosu: Instagram @${m.hesab} — ${reels.length} video, ${reels.filter(x => x.media_url).length}-i faylla`);
-      for (const x of reels) al(igNamized(x, m));
+      for (const x of reels) add(igNamized(x, m));
       if (r.yuk >= YUK_HEDD) { log(`kanal videosu: ${metaYuk(state, now)}`); break; }
     }
   }
@@ -567,7 +578,7 @@ function xeberTap(articles, c, now = Date.now()) {
 
 // Seçim + şərh + fayl → xeber.json-un girişi (sosial-video.cjs kanalSec yazır) və ya null. Gemini olmayanda heç nə «yanmır» (növbəti dövrə).
 // yalniz: əl ilə seçilən paylaşımın ünvanı və ya nömrəsi (elIle) — yalnız o, cədvəl blokları olmadan, bütün qapılarla.
-async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = globalThis.fetch, policy, dir, log = console.log, articles = [], zorla = false, file = FAYL, deps = {}, yalniz = "", evez = { n: 0, max: EVEZ_MAX }, suz = null }) {   // suz: namizəd süzgəci (təcili xəbər, video-tecili.cjs kanal)
+async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = globalThis.fetch, policy, dir, log = console.log, articles = [], zorla = false, file = FAYL, deps = {}, yalniz = "", evez = { n: 0, max: EVEZ_MAX }, suz = null, oxunmus }) {   // suz: namizəd süzgəci (təcili xəbər, video-tecili.cjs kanal)
   if (typeof policy !== "function") throw new Error("kanal videosu: saytın qaydası (policyViolation) verilməyib");
   const y = yalniz ? elIle(yalniz) : null;
   if (yalniz && !y) { log("kanal videosu: əl ilə — verilən dəyər paylaşım ünvanı və ya nömrəsi deyil (t.me/<kanal>/<nömrə>, instagram.com/reel/<kod> və ya 16 simvol)"); return null; }
@@ -580,7 +591,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   const plat = el ? [el.platforma] : sirada;
   const t = Math.floor(now / 1000);
   for (const p of plat) {
-    const pool = el ? [el] : VTK.vaxtindaOlanlar(await namizedler(p, { list, state, now, o, env, fetch: f, policy, log, deps, articles }), now, env, log);
+    const pool = el ? [el] : VTK.vaxtindaOlanlar(await namizedler(p, { list, state, now, o, env, fetch: f, policy, log, deps, articles, oxunmus }), now, env, log);
     if (typeof suz === "function" && !el) { const n0 = pool.length; pool.splice(0, pool.length, ...pool.filter(c => suz(c))); if (n0 && !pool.length) continue; }
     if (!pool.length) { log(`kanal videosu: ${AD[p]} — təzə, faylı açıq, mətni yetən video yoxdur`); continue; }
     fs.mkdirSync(dir, { recursive: true });
