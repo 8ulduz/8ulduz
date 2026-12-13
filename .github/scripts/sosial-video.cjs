@@ -2784,7 +2784,8 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
     if (b) { log(`::error::video: ${b} — paylaşılmır`); return { posted: [], failed: [], blok: b }; }
   }
   // Paylaşım kilidi (video-kilid.cjs): paralel iki iş eyni hadisəni seçibsə yalnız biri paylaşır (repo budağında atomik yazı).
-  if (!tc && blokCanli(env)) {
+  const ayrilib = env.VIDEO_TESDIQ && env.GITHUB_RUN_ID && env.VIDEO_TESDIQ_KILID === env.GITHUB_RUN_ID;
+  if (!tc && !ayrilib && blokCanli(env)) {
     const k = await require("./video-kilid.cjs").tut(x, { env, f, now: saat(), log });
     if (!k.ok) { log(`::error::video: ${k.sebeb} — paylaşılmır`); return { posted: [], failed: [], blok: `kilid: ${k.sebeb}` }; }
   }

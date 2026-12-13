@@ -346,12 +346,47 @@ jobs:
         run: |
           echo "::error::$SEBEKE təkrarı üçün pt və cehd lazımdır (verilən: pt='$PT', cehd='$CEHD'). pt — ilk paylaşımın pəncərə jurnalı açarı: ilk işin «Paylaş» jurnalında «$SEBEKE: sonra göndər — … pt <ədəd>, cehd 1» sətrində və ya əvvəlki təkrarın «PT:» sətrində. Əl ilə bir dəfəlik göndərmə üçün cehd=2 verin: alınmasa növbəti cəhd planlanmır."
           exit 1
+  tesdiq-kilid:
+    if: github.ref == 'refs/heads/main' && inputs.sebeke == 'hamisi' && inputs.tesdiq != '' && github.actor == 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts/video-kilid.cjs
+            .github/scripts/video-tekrar.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: video-xeber
+          path: video-out
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Təsdiqlənmiş videonu bir iş üçün ayır
+        env:
+          SONRA_RUN: ${{ inputs.run_id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node <<'NODE'
+          const x = JSON.parse(require("node:fs").readFileSync("video-out/xeber.json","utf8"));
+          const V = require("./.github/scripts/video-tekrar.cjs");
+          if (!process.env.VIDEO_TESDIQ || !V.icaze(x,"video-out/video.mp4")) throw Error("Təsdiq uyğun deyil");
+          require("./.github/scripts/video-kilid.cjs").tut(x).then(r => {
+            if (!r.ok || r.kilidsiz) throw Error(r.sebeb || "Kilid alınmadı");
+          });
+          NODE
   meta:
-    if: github.ref == 'refs/heads/main' && ((inputs.sebeke == 'hamisi' && inputs.tesdiq != '' && github.actor == 'github-actions[bot]') || ((inputs.sebeke == 'facebook' || inputs.sebeke == 'instagram') && (inputs.cehd == '1' || inputs.cehd == '2') && inputs.pt != ''))
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && (needs.tesdiq-kilid.result == 'success' || ((inputs.sebeke == 'facebook' || inputs.sebeke == 'instagram') && (inputs.cehd == '1' || inputs.cehd == '2') && inputs.pt != ''))
+    needs: tesdiq-kilid
     runs-on: ubuntu-latest
     timeout-minutes: 270
     permissions:
-      contents: write   # təsdiqdən sonrakı ilk paylaşım kilidi
+      contents: read
       actions: write   # ilk işin artefaktı, ikinci cəhdin dispatch-i (video-sonra.cjs)
     # Eyni ilk işin təkrarları ardıcıldır (eyni video iki dəfə getməsin).
     concurrency:
@@ -496,6 +531,7 @@ jobs:
         env:
           SEBEKE: ${{ inputs.sebeke }}
           PT: ${{ inputs.pt }}
+          VIDEO_TESDIQ_KILID: ${{ needs.tesdiq-kilid.result == 'success' && github.run_id || '' }}
           KINO_VIDEO: ${{ vars.KINO_VIDEO }}
           KINO_FACEBOOK: ${{ vars.KINO_FACEBOOK }}
           KINO_INSTAGRAM: ${{ vars.KINO_INSTAGRAM }}

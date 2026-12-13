@@ -217,7 +217,7 @@ test("workflow: «Paylaş» plans the retry through video-sonra.cjs (no own retr
   assert.ok(!fs.existsSync(path.join(root, ".github/workflows/paylasim-tekrar.yml")));
   assert.match(wf, /VIDEO_SONRA: \$\{\{ vars\.VIDEO_SONRA \}\}\n          GH_TOKEN: \$\{\{ github\.token \}\}\n        run: node \.github\/scripts\/sosial-video\.cjs paylas video-out/);
   const y = fs.readFileSync(path.join(root, ".github/workflows/video-yeniden.yml"), "utf8"), meta = y.slice(y.indexOf("\n  meta:\n"));
-  assert.ok(meta.includes("  meta:\n    if: github.ref == 'refs/heads/main' && ((inputs.sebeke == 'hamisi' && inputs.tesdiq != '' && github.actor == 'github-actions[bot]') || ((inputs.sebeke == 'facebook' || inputs.sebeke == 'instagram') && (inputs.cehd == '1' || inputs.cehd == '2') && inputs.pt != ''))\n"));
+  assert.ok(meta.includes("  meta:\n    if: always() && !cancelled() && github.ref == 'refs/heads/main' && (needs.tesdiq-kilid.result == 'success' || ((inputs.sebeke == 'facebook' || inputs.sebeke == 'instagram') && (inputs.cehd == '1' || inputs.cehd == '2') && inputs.pt != ''))\n"));
   assert.match(meta, /actions: write/);
   assert.match(meta, /group: video-yeniden-meta-\$\{\{ inputs\.run_id \}\}\n      cancel-in-progress: false/);
   assert.match(meta, /sleep \$\(\(d \* 60\)\)/);
