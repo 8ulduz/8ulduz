@@ -199,6 +199,23 @@ test("eyni mənbə daha köhnə vaxt daşıyırsa müddət uzanmır, köhnə nam
   assert.equal(T.vaxtindaOlanlar(list, NOW, {}, () => {}), list);
 });
 
+test("X-də təlim videosu xəbər deyil, 4 dəqiqə həddi hadisə, naməlum mövzu və təkrar üçün qalır", () => {
+  const T = require("../.github/scripts/video-tekrar.cjs"), VX = require("../.github/scripts/video-xeber.cjs");
+  const at = NOW - 6 * 3600e3, title = "Məişət əşyalarını təmir etməyin praktik üsulu";
+  const x = { tur:"x", kind:"x", movzu:"texnika", title, publishedAt:new Date(at).toISOString() };
+  const rows = [x,{...x,movzu:"xeber"},{...x,movzu:"idman"},{...x,movzu:""},{...x,title:"Bu gün təqdim edilən yeni təmir üsulu"},{...x,title:"Yeni məlumat"}];
+  const pool = rows.map(a=>({at,c:a.title,x:{m:a.movzu}}));
+  assert.deepEqual(T.vaxtindaOlanlar(pool,NOW,canli,()=>{},true),[pool[0]]);
+  assert.deepEqual(T.vaxtindaOlanlar(pool,NOW,canli,()=>{}),[]);
+  for(const a of [x,VX.storyFields(x)]) {
+    assert.equal(T.xeberSon(a,canli),null);
+    assert.equal(T.kohneRedd(a,{now:NOW,env:canli}),"");
+  }
+  for(const a of [...rows.slice(1),{...x,tur:"kanal"},{...x,tecili:true},{...x,qaynar:true},{...x,xeberSon:NOW-1}])
+    assert.ok(T.vaxtRedd(T.xeberSon(a,canli),NOW));
+  assert.deepEqual(T.vaxtindaOlanlar([0,NOW+1,NaN].map(t=>({...pool[0],at:t})),NOW,canli,()=>{},true),[]);
+});
+
 test("video-sahib.json: the five items lost on 02.12 carry «tekrar» (the coordinator's decision), the others do not", () => {
   const items = VD.sahibOxu(), geri = ["2127722725783540045", "2127704271181455542", "2127738985334337857", "2127560812919443522", "2127724137548329003"];
   assert.deepEqual(items.filter(x => x.tekrar && /Videonu yoxla/.test(x.tekrarQeyd)).map(x => x.id).sort(), [...geri].sort());

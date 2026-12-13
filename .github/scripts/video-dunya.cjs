@@ -1304,7 +1304,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
   if (yalniz && !yid) { log(`X videosu: əl ilə seçim — nömrə tanınmadı (${String(yalniz).slice(0, 80)})`); return null; }
   if (yid) { items = items.filter(x => String(x?.id) === yid); if (!items.length) { log(`X videosu: əl ilə seçim — ${yid} siyahıda (data/reels.json, isti hesablar) yoxdur`); return null; } }
   let pool = xNamizedler(items, { state, now, policy, o, D, yalniz: Boolean(yid) });
-  if (!yid) pool = VTK.vaxtindaOlanlar(pool, now, env, log);
+  if (!yid) pool = VTK.vaxtindaOlanlar(pool, now, env, log, true);
   // Gemini-dən əvvəl ucuz yoxlama (evvelSuz; əl ilə seçim və sahibin növbəsi xaric — onların qaydası öz yolundadır).
   if (!yid) pool = evvelSuz(pool, evvelRedd, c => ({ tur: "x", title: c.c, summary: "", source: c.x.n || c.x.a, sourceUrl: `https://x.com/${c.x.a}/status/${c.x.id}`, baxis: Number(c.x.v) || 0 }), log, "X videosu");
   if (!pool.length && yid) { log(`X videosu: əl ilə seçim — ${yid} qapıdan keçmədi (mövzu, qadağan hesab, qan sözü, film/klip və ya saytın qaydası)`); return null; }

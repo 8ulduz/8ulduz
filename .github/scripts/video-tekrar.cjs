@@ -259,14 +259,25 @@ function ilkGorunme(x, { articles = [], videolar = [] } = {}) {
    null — xəbər deyil, 0 — etibarlı mənbə vaxtı yoxdur. */
 const XEBER_MS = 240000;
 // Avtomatik namizədləri fayl endirmədən və mətn hazırlamadan əvvəl süz.
-function vaxtindaOlanlar(pool, now, env, log) {
+// X lentində xəbər və vaxtdan asılı olmayan videolar birlikdədir. Mövzusu
+// naməlum, hadisə bildirən və ya son vaxtı əvvəldən qoyulmuş video xəbər sayılır.
+const DAIMI_X = new Set(["maraqli", "elm", "texnika", "yemek", "kino"]);
+function daimiX(x) {
+  if ((x.tur || x.kind) !== "x" || !DAIMI_X.has(x.movzu) || x.qaynar || x.tecili || x.xeberSon != null) return false;
+  const text = clean([x.title, x.text, x.izah, x.menbeMetn].filter(Boolean).join(" ")).toLocaleLowerCase("az");
+  if (!text || !(x.movzu === "yemek" || /(?:necə|təmir|üsul|bacarıq|hazırlan|mexanizm|nümayiş|zarafat|məişət|əyləncəli|təcrübə|praktik|faydalı|iş prinsipi|riyazi|izah|texnika|məsləhət|sənət|illüziya|ixtira|animasiya|səhnə)/u.test(text))) return false;
+  return !/(?:son dəqiqə|bu gün|dünən|sabah|hazırda|az əvvəl|təcili|xəbər|hadisə|baş ver|qəza|hücum|partlayış|yanğın|zəlzələ|həlak|yaralan|həbs|müharibə|bəyanat|elan etd|açıqla|təqdim et|prezident|nazir|breaking news)/u.test(text);
+}
+function vaxtindaOlanlar(pool, now, env, log, xLent = false) {
   if (env.VIDEO_XEBER_CANLI !== "1") return pool;
-  const list = pool.filter(c => Number.isFinite(c.at) && c.at > 0 && !vaxtRedd(c.at + XEBER_MS, now));
+  const list = pool.filter(c => Number.isFinite(c.at) && c.at > 0 && c.at <= now &&
+    (!vaxtRedd(c.at + XEBER_MS, now) || (xLent && daimiX({ tur: "x", movzu: c.x?.m, title: c.c }))));
+  if (xLent && list.length) log("video: X vaxt yoxlamasından keçdi — " + list.length + " / " + pool.length);
   if (list.length < pool.length) log("video: dərc vaxtı keçmiş və ya bilinməyən " + (pool.length - list.length) + " namizəd hazırlıqdan əvvəl ötürüldü");
   return list;
 }
 function xeberSon(x, env = process.env, context) {
-  if (!x || x.sinaq || x.sahib || x.sahibId || !KOHNE_TUR.has(String(x.tur || x.kind || ""))) return null;
+  if (!x || x.sinaq || x.sahib || x.sahibId || !KOHNE_TUR.has(String(x.tur || x.kind || "")) || daimiX(x)) return null;
   if (env.VIDEO_XEBER_CANLI !== "1" && x.xeberSon == null) return null;
   const ilk = ilkGorunme(x, context)?.t;
   const qaynar = Date.parse(x.qaynar?.ilk || "");
@@ -281,7 +292,7 @@ function vaxtRedd(son, now = Date.now()) {
 }
 function kohneRedd(x, { articles = [], videolar = [], now = Date.now(), env = process.env } = {}) {
   const hedd = Number(env.VIDEO_KOHNE_DEQ ?? 180);
-  if (!x || x.sahib || x.sahibId || !(hedd > 0) || !KOHNE_TUR.has(String(x.tur || ""))) return "";
+  if (!x || x.sahib || x.sahibId || !(hedd > 0) || !KOHNE_TUR.has(String(x.tur || "")) || daimiX(x)) return "";
   const ilk = ilkGorunme(x, { articles, videolar });
   if (!ilk) return "";
   const deq = Math.round((now - ilk.t) / 60e3);
