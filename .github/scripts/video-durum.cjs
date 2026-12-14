@@ -63,14 +63,23 @@ function halOf(job) {
 }
 // isler: [{ run, bas (işin başlama anı, ms), hal }]. Məndən əvvəl başlayan (eyni anda — kiçik nömrə) gözləyən/quraşdırılan iş və ya halı
 // bilinməyən iş varsa mən artığam; seçən varsa gözləyirəm; yoxsa seçirəm.
-function qerar(isler, me, menBas = Infinity) {
+const NOVB_MS = 10000;
+// Köhnə seçən (seçim addımı 10 s-dən uzundur) və köhnə quraşdırma növbəni tutmur: yeni iş onları əvəz edir.
+function kohnedir(x, now = Date.now()) {
+  if (!(Number(x?.bas) > 1e11) && !(Number(x?.secBas) > 1e11)) return false;
+  if (x.hal === "secir" && Number(x.secBas) > 1e11) return now - x.secBas > 15 * 60 * 1000;
+  if (x.hal === "erken" || x.hal === "bilinmir") return now - Number(x.bas) > NOVB_MS;
+  return false;
+}
+function qerar(isler, me, menBas = Infinity, now = Date.now()) {
   const evvel = x => x.bas < menBas || (x.bas === menBas && Number(x.run) < Number(me));
-  const diger = isler.filter(x => String(x.run) !== String(me));
+  const diger = isler.filter(x => String(x.run) !== String(me) && !kohnedir(x, now));
+  const kohne = isler.filter(x => String(x.run) !== String(me) && kohnedir(x, now));
   const erken = diger.find(x => (x.hal === "erken" || x.hal === "bilinmir") && evvel(x));
-  if (erken) return { rol: "artiq", run: erken.run, sebeb: erken.hal === "bilinmir" ? `iş ${erken.run} gedir, halı bilinmir` : `iş ${erken.run} növbədədir (seçimə hazırlaşır)` };
+  if (erken) return { rol: "gozle", run: erken.run, kohne, sebeb: erken.hal === "bilinmir" ? `iş ${erken.run} gedir, halı bilinmir — ən çox 10 s` : `iş ${erken.run} növbədədir (seçimə hazırlaşır) — ən çox 10 s` };
   const secen = diger.find(x => x.hal === "secir");
-  if (secen) return { rol: "gozle", run: secen.run, sebeb: `iş ${secen.run} seçir` };
-  return { rol: "sec", run: null, sebeb: "növbədə başqa iş yoxdur" };
+  if (secen) return { rol: "gozle", run: secen.run, kohne, sebeb: `iş ${secen.run} seçir` };
+  return { rol: "sec", run: kohne[0]?.run || null, kohne, sebeb: kohne.length ? `köhnə iş ${kohne.map(x => x.run).join(",")} 10 s-dən uzundur — bu iş seçir` : "növbədə başqa iş yoxdur" };
 }
 // Növbənin görünüşü (2026-12-02, 16:35–18:30 UTC; GitHub-un Actions insidenti 16:26–19:12, «axtarış köhnə ola bilər»): süzgəcli siyahı
 // (runs?status=in_progress) gedən seçəni göstərmədi — 16:34:59-dan «Xəbər seç»-də olan iş 46924687021 16:35:18-də başlayan 46926820083-ə
@@ -88,8 +97,10 @@ async function isler(env, f) {
     if (String(r.id) === me) gorundu = true;
     if (r.status !== "in_progress") continue;   // növbədə gözləyir (runner yoxdur): başlayanda özü növbəyə baxacaq
     const j = videoIsi((await api(env, f, `/actions/runs/${r.id}/jobs?per_page=30`))?.jobs);
-    if (j?.started_at) out.push({ run: String(r.id), bas: Date.parse(j.started_at), hal: halOf(j) });
-    else if (!j || j.status !== "completed") out.push({ run: String(r.id), bas: Date.parse(r.run_started_at || r.created_at) || 0, hal: "bilinmir" });
+    const sc = (j?.steps || []).find(s => s.name === ADDIM.sec);
+    const secBas = sc?.started_at ? Date.parse(sc.started_at) : 0;
+    if (j?.started_at) out.push({ run: String(r.id), bas: Date.parse(j.started_at), hal: halOf(j), secBas });
+    else if (!j || j.status !== "completed") out.push({ run: String(r.id), bas: Date.parse(r.run_started_at || r.created_at) || 0, hal: "bilinmir", secBas: 0 });
   }
   return { list: out, gorundu };
 }
@@ -130,8 +141,15 @@ async function rolTap({ env = process.env, fetch: f = globalThis.fetch, log = co
 }
 // Gözləyən: seçən işin «Seçimi saxla» addımı bitənə qədər. Ucuz yoxlama — yalnız seçənin addımları (ETag), VIDEO_NOVBE_ADDIM_S (5) s-dən
 // bir; dəyişəndə və VIDEO_NOVBE_TAM_S (300) s-dən bir bütün növbə. → { ok, s, sebeb }.
+async function legv(env, f, run, log) {
+  if (!run) return;
+  try {
+    await api(env, f, `/actions/runs/${run}/cancel`, { method: "POST" });
+    log(`video: növbə — köhnə iş ${run} dayandırıldı (10 s həddi)`);
+  } catch (e) { log(`::warning::video: köhnə iş ${run} dayandırılmadı (${String(e?.message || e).slice(0, 80)})`); }
+}
 async function gozle({ env = process.env, fetch: f = globalThis.fetch, log = console.log, now = Date.now, yat = wait } = {}) {
-  const bas = now(), addim = Math.max(1, num(env.VIDEO_NOVBE_ADDIM_S, 5)) * 1000, tam = num(env.VIDEO_NOVBE_TAM_S, 300) * 1000, maxS = num(env.VIDEO_NOVBE_GOZLE_S, 3300);
+  const bas = now(), addim = Math.max(1, num(env.VIDEO_NOVBE_ADDIM_S, 5)) * 1000, tam = num(env.VIDEO_NOVBE_TAM_S, 300) * 1000, maxS = num(env.VIDEO_NOVBE_GOZLE_S, 10);
   const s = () => Math.round((now() - bas) / 1000);
   let h = null, sonTam = 0, xeta = 0, secen = "";
   for (;;) {
@@ -146,7 +164,10 @@ async function gozle({ env = process.env, fetch: f = globalThis.fetch, log = con
     if (h?.rol === "gozle") secen = String(h.run);
     if (h?.rol === "sec") return { ok: true, s: s(), sebeb: h.sebeb, secen };
     if (h?.rol === "artiq") return { ok: false, s: s(), sebeb: h.sebeb };
-    if (s() > maxS) return { ok: false, s: s(), sebeb: `seçən iş ${h?.run || "?"} ${maxS} s-də seçimini bitirmədi` };
+    if (s() > maxS) {
+      if (secen && h?.kohne?.some(x => String(x.run) === String(secen))) await legv(env, f, secen, log);
+      return { ok: true, s: s(), sebeb: `seçən iş ${secen || h?.run || "?"} ${maxS} s-də seçimini bitirmədi — bu iş seçir`, secen };
+    }
     await yat(addim);
   }
 }
