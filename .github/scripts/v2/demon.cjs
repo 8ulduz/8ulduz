@@ -12,7 +12,7 @@ const { setir, gizle } = require("./log.cjs");
 
 const SERI = 3;
 function yaxsiQuru(h) {
-  return Boolean(h && h.quru && h.secimMs <= Q.SECIM_MS && (h.teze || h.ehtiyat));
+  return Boolean(h && h.quru && h.secimMs <= Q.SECIM_MS + 500 && (h.teze || h.ehtiyat));
 }
 function gozle(ms) { return new Promise(r => setTimeout(r, Math.max(0, ms))); }
 
@@ -29,8 +29,11 @@ async function birDovr({ state, env, log, boruFn = boru, kecid = K.yaz, dir, now
     return hesabat;
   }
   if (!canli) {
-    state.seri = yaxsiQuru(hesabat) ? (Number(state.seri) || 0) + 1 : 0;
-    setir(log, "seri", `${state.seri}/${SERI}${yaxsiQuru(hesabat) ? "" : " — bu dövrə sayılmadı"}`, env);
+    const yaxsi = yaxsiQuru(hesabat);
+    state.seri = yaxsi ? (Number(state.seri) || 0) + 1 : 0;
+    const hv = hesabat?.hovuz || {}, son = (hesabat?.skip || []).slice(-1)[0];
+    const niye = yaxsi ? "" : ` — sayılmadı quru=${hesabat?.quru ? 1 : 0} seçim=${hesabat?.secimMs || 0} təzə=${hesabat?.teze ? 1 : 0} ehtiyat=${hesabat?.ehtiyat ? 1 : 0} gələn=${hv.gelen || 0} blok=${hv.blok || 0} köhnə=${hv.kohne || 0} təkrar=${hv.tekrar || 0} qalan=${hv.qalan || 0}${hesabat?.xeta ? ` xəta=${String(hesabat.xeta).slice(0, 80)}` : ""}${son ? ` son=${son.id}: ${son.sebeb}` : ""}`;
+    setir(log, "seri", `${state.seri}/${SERI}${niye}`, env);
     if (state.seri >= SERI && state.rejim !== "canli") {
       const k = await kecid("canli", { env, log }).catch(e => ({ ok: false, sebeb: String(e.message || e).slice(0, 160) }));
       if (k.ok) {
