@@ -37,4 +37,4 @@ v2 fetch: tg 16/42 kanal, ig 0/15 hesab (maraqli.tv 403), x 74 (isti 13), 4 dəq
 v2 skip: 2132455318319710348 — xarici danışıq üçün altyazı alınmadı
 v2 fetch: tg 16/42 kanal, ig 0/15 hesab (apaazerbaijan 403), x 74 (isti 13), 4 dəq 1, rss 830
 v2 fetch: 88 namizəd (sahib 0, x 73, tg 16, ig 0, rss 829)
-v2 fetch: 88 namizəd (sahib 0, x 73, tg 16, ig 0, rss 829)
+v2 fetch: tg 16/42 kanal, ig 0/15 hesab (axar.az 403), x 73 (isti 13), 4 dəq 1, rss 829
