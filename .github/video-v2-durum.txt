@@ -1,3 +1,4 @@
+v2 skip: 2131755886209032266 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131707096076784049 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
@@ -37,4 +38,3 @@ v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
 v2 mix: az 6/10 (hədd 6/10)
 v2 az: 25 namizəd (köhnə 18, keçdi 2, eyni 4, başqa 1): tg-milli_az/54096 32dəq köhnə xəbər: ilk dərc 1749 dəq əvvəl (hədd 180 dəq) | tg-modern_azz/96497 50dəq keçdi | tg-bakupost/28498 72dəq keçdi | tg-xqazeti/42292 94dəq eyni hadisə 4 dəq ərzində («Mehriban Əliyeva Melaniya Tramp ilə görüşüb») | tg-telegrafmedia/42212 107dəq eyni video 4 dəq əvvəl | tg-kulis_az/17782 170dəq eyni video 6 dəq əvvəl | tg-oxuaze/203515 174dəq eyni video 29 dəq əvvəl | tg-oxuaze/203514 182dəq köhnə xəbər: ilk dərc 191 dəq əvvəl (hədd 180 dəq) | tg-modern_azz/96487 191dəq köhnə xəbər: ilk dərc 210 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203513 196dəq köhnə xəbər: ilk dərc 196 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203511 209dəq köhnə xəbər: ilk dərc 210 dəq əvvəl (hədd 180 dəq) | tg-Axaraz/143585 217dəq köhnə xəbər: ilk dərc 217 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203508 230dəq köhnə xəbər: ilk dərc 1749 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32125 236dəq köhnə xəbər: ilk dərc 236 dəq əvvəl (hədd 180 dəq) | tg-kulis_az/17781 262dəq köhnə xəbər: ilk dərc 262 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203505 277dəq köhnə xəbər: ilk dərc 277 dəq əvvəl (hədd 180 dəq) | tg-olkeaz/17323 283dəq köhnə xəbər: ilk dərc 283 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77192 290dəq köhnə xəbər: ilk dərc 290 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77191 290dəq köhnə xəbər: ilk dərc 290 dəq əvvəl (hədd 180 dəq) | tg-metbuat/35940 290dəq köhnə xəbər: ilk dərc 290 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32124 296dəq köhnə xəbər: il
-v2 sahib: 0 növbədə, təzə 0
