@@ -45,6 +45,9 @@ async function boru(opts = {}) {
   try { paket = await (opts.topla || (o => M.topla(o)))({ root: opts.root, env, fetch: f, now, log, signal: ac.signal, budceMs, bas: basSec }) || paket; }
   catch (e) { if (!ac.signal.aborted) setir(log, "fetch", `alınmadı (${e.message})`, env); }
   clearTimeout(timer);
+  const kohneSahib = await M.sahibKohne(env, f).catch(() => []);
+  state.sahibBitdi = [...new Set([...(state.sahibBitdi || []), ...kohneSahib].map(String))];
+  if (kohneSahib.length) M.novbeBitir(env, f, kohneSahib).catch(() => false);
   const rss = paket.rss || [], list = paket.namized || [];
   hesabat.namized = list.length; hesabat.say = paket.say || {};
   setir(log, "fetch", `${list.length} namizəd (sahib ${paket.say?.sahib || 0}, x ${paket.say?.x || 0}, tg ${paket.say?.tg || 0}, ig ${paket.say?.ig || 0}, rss ${paket.say?.rss || 0})`, env);
@@ -57,7 +60,7 @@ async function boru(opts = {}) {
   for (const x of list) {
     const ilk = H.gor(state, x.id, now);
     let s = "", nov = "";
-    if (x.sahib && (state.posted || []).some(p => p && String(p.id) === String(x.id))) { s = "sahibin videosu artıq paylaşılıb"; nov = "tekrar"; }
+    if (x.sahib && ((state.sahibBitdi || []).includes(String(x.id)) || (state.posted || []).some(p => p && String(p.id) === String(x.id)))) { s = "sahibin videosu artıq paylaşılıb"; nov = "tekrar"; }
     else if (state.emn[x.id] && !VE.istisnaVar(x, env)) { s = `təhlükəsizlik rəddi yapışıqdır (${state.emn[x.id].red || "qapı"})`; nov = "blok"; }
     else if ((s = VTK.silinibTekrar(x, silinib, now))) nov = "blok";
     else if ((s = VE.blokSebebi(x, { env, state: { emn: state.emn } }))) nov = "blok";
@@ -68,7 +71,7 @@ async function boru(opts = {}) {
     if (s) { hovuz[nov] = (hovuz[nov] || 0) + 1; hesabat.skip.push({ id: x.id, sebeb: s }); setir(log, "skip", `${x.id} — ${s}`, env); continue; }
     x._ilk = ilk; x._tecili = Q.tecilidir(x, now, ilk); x._pille = Q.pilleOf(x); hovuz[x._pille] += 1; kecen.push(x);
   }
-  const hovuzSir = Q.secimHovuzu(kecen, now, rss);
+  const hovuzSir = Q.secimHovuzu(kecen, now, rss, state);
   hesabat.ehtiyat = hovuzSir.ehtiyat;
   const sira = Q.siraQur(hovuzSir.list, state, now);
   hovuz.qalan = sira.length;
@@ -233,7 +236,15 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const rez = await (opts.rezerv || H.rezerv)(state, sec, { env, fetch: f, now, run: env.GITHUB_RUN_ID || "yerli" });
   if (!rez.ok) return { ok: false, sebeb: rez.sebeb };
   const tYu = saat();
-  const envUp = qal < 130000 ? { ...env, VIDEO_INSTAGRAM: "0" } : env;
+  const envUp = !sec.sahib && qal < 130000 ? { ...env, VIDEO_INSTAGRAM: "0" } : env;
+  if (sec.sahib) {
+    const evvel = await M.evvelPaylasilib(sec, { env, fetch: f }).catch(() => null);
+    if (evvel) {
+      state.sahibBitdi = [...new Set([...(state.sahibBitdi || []), String(sec.id)])];
+      M.novbeBitir(env, f, [sec.id]).catch(() => false);
+      return { ok: false, sebeb: `artıq paylaşılıb${evvel.link ? ` ${evvel.link}` : ""}` };
+    }
+  }
   let nets = [];
   try { nets = await (opts.paylas || P.paylas)(out, sec, { env: envUp, fetch: f, log }) || []; }
   catch (e) { return { ok: false, sebeb: `paylaşım: ${String(e.message || e).slice(0, 160)}`, geriye: true }; }
@@ -248,6 +259,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   setir(log, "merhele", `${sec.id} — ${merhele()}, yükləmə ${Math.round(yukleme / 1000)} s, cəmi ${Math.round(hesabat.gecikmeMs / 1000)} s`, env);
   setir(log, "gecikme", `${sec.id} — ${title} — ${merhele()}, yükləmə ${Math.round(yukleme / 1000)} s, cəmi ${Math.round(hesabat.gecikmeMs / 1000)} s, ${hesabat.teze ? "təzə" : "təzə deyil"}${hesabat.links.map(l => ` ${l.net}=${l.link || l.id}`).join("")}`, env);
   if (sec.sahib) {
+    state.sahibBitdi = [...new Set([...(state.sahibBitdi || []), String(sec.id)])];
+    M.novbeBitir(env, f, [sec.id]).catch(() => false);
     const metn = `Paylaşıldı: ${title}\n${hesabat.links.map(l => l.link).filter(Boolean).join("\n")}`;
     const ok = await (opts.bildir || bildir)(env, metn, f).catch(() => false);
     setir(log, "sahib", ok ? "paylaşım linki göndərildi" : "paylaşım linki göndərilmədi", env);

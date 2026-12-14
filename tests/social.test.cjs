@@ -670,7 +670,8 @@ test("social: the Instagram caption keeps only whole sentences of the summary, n
   for (const [input, want] of cases) assert.equal(S.sentences(input, 1500), want, input);
   const ig = S.networks({ FB_PAGE_ID: "1", FB_PAGE_TOKEN: "EAAuserTOKEN123456" }).find(n => n.name === "instagram");
   const cap = ig.caption(art("c1", { title: "DİM test imtahanı keçirib", summary: cases[0][0] }));
-  assert.ok(cap.startsWith(`DİM test imtahanı keçirib\n\n${cases[0][1]}\n\nƏtraflı: 8ulduz.az`), cap);
+  assert.ok(cap.startsWith(`DİM test imtahanı keçirib\n\n${cases[0][1]}`), cap);
+  assert.doesNotMatch(cap, /https?:\/\/|Ətraflı:/);
   assert.ok(!/…/.test(ig.caption(art("c2", { title: "Başlıq", summary: cases[4][0] }))), "yarımçıq xülasə yazılmır");
 });
 

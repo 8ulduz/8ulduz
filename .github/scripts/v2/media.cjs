@@ -70,11 +70,26 @@ ${setir}
 }
 const qutular = ortuk => (Array.isArray(ortuk) ? ortuk : []).filter(b => Array.isArray(b) && b.length === 4 && b.every(n => Number(n) >= 0 && Number(n) <= 1) && b[2] > 0.02 && b[3] > 0.02).slice(0, 3);
 const filterYol = p => String(p).replace(/\\/g, "\\\\").replace(/:/g, "\\:").replace(/'/g, "\\'");
+const KADR_ALT = 1320;
+function kadrSigir(w, h) { return w > 0 && h > 0 && w / h >= 0.9; }
+function kadrYer(w, h) {
+  if (!kadrSigir(w, h)) return null;
+  const sy = Math.max(2, 2 * Math.round(1080 * h / w / 2));
+  const y = sy <= KADR_ALT ? KADR_ALT - sy : 0;
+  return { sy, y };
+}
+function kadrFon(w, h) {
+  const yer = kadrYer(w, h);
+  if (!yer) return "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1";
+  return `split[fg][bg];[bg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20:2,eq=brightness=-0.2[bg];[fg]scale=1080:${yer.sy}:flags=lanczos,setsar=1[fg];[bg][fg]overlay=0:${yer.y}[vfit]`;
+}
 // Qutu: [x,y,w,h] 0..1. Yad loqo bulanıqlaşır, kəsilmir.
-function blur(ortuk) {
+function blur(ortuk, w, h) {
   const q = qutular(ortuk);
   if (!q.length) return "";
-  let z = "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1[v0]";
+  const fon = kadrFon(w, h);
+  let z = fon.includes("[vfit]") ? `[0:v]${fon}` : `[0:v]${fon}[v0]`;
+  if (fon.includes("[vfit]")) z = z.replace("[vfit]", "[v0]");
   q.forEach((b, i) => {
     const x = Math.round(b[0] * 1080), y = Math.round(b[1] * 1920), w = Math.max(2, Math.round(b[2] * 1080)), h = Math.max(2, Math.round(b[3] * 1920));
     z += `;[v${i}]split[a${i}][c${i}];[c${i}]crop=${w}:${h}:${x}:${y},boxblur=18[b${i}];[a${i}][b${i}]overlay=${x}:${y}[v${i + 1}]`;
@@ -89,7 +104,7 @@ function gedisVf(dur) {
   const dol = `drawbox=x=${x}:y=${y}:w='max(1\\,${w}*t/${d})':h=${h}:color=0xF5A30A@1:t=fill`;
   return { iz, dol, x, y, w, h, d };
 }
-function renderArgs({ file, out, subs = "", ortuk = [], trim = 0, font = "", duration = 0 }) {
+function renderArgs({ file, out, subs = "", ortuk = [], trim = 0, font = "", duration = 0, width = 0, height = 0 }) {
   const q = qutular(ortuk);
   const extra = [];
   const gedis = duration > 0 ? gedisVf(duration) : null;
@@ -99,10 +114,14 @@ function renderArgs({ file, out, subs = "", ortuk = [], trim = 0, font = "", dur
   const args = ["-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i", file];
   if (trim > 0) args.push("-t", String(Math.min(180, trim)));
   if (q.length) {
-    let z = blur(q);
+    let z = blur(q, width, height);
     const son = `v${q.length}`;
     if (extra.length) z += `;[${son}]${extra.join(",")}[vout]`;
     args.push("-filter_complex", z, "-map", extra.length ? "[vout]" : `[${son}]`);
+  } else if (kadrSigir(width, height)) {
+    const z = `[0:v]${kadrFon(width, height).replace("[vfit]", extra.length ? "[vpre]" : "[v0]")}`;
+    if (extra.length) args.push("-filter_complex", `${z};[vpre]${extra.join(",")}[vout]`, "-map", "[vout]");
+    else args.push("-filter_complex", z, "-map", "[v0]");
   } else {
     const vf = ["scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1", ...extra];
     args.push("-vf", vf.join(","), "-map", "0:v:0");
@@ -134,7 +153,8 @@ function render(o, run = spawnSync) {
   if (o.trim > 0) duration = Math.min(duration || Number(o.trim), Number(o.trim));
   const alt = o.title && duration > 0 ? altBlok(o.title, duration, path.join(path.dirname(o.out || "."), "alt.ass")) : null;
   const altVar = Boolean(alt && fs.existsSync(alt.logo));
-  const args = renderArgs({ ...o, font: altVar ? "" : o.font, duration: 0 });
+  const olcu = o.file && fs.existsSync(o.file) ? probe(o.file, run) : null;
+  const args = renderArgs({ ...o, font: altVar ? "" : o.font, duration: 0, width: o.width || olcu?.width || 0, height: o.height || olcu?.height || 0 });
   if (altVar) {
     const at = args.indexOf("-i") + 2;
     args.splice(at, 0, "-loop", "1", "-i", alt.logo);
@@ -175,7 +195,7 @@ function render(o, run = spawnSync) {
   const r = run("ffmpeg", args, { timeout: 120000 });
   const hazir = r.status === 0 && fs.existsSync(o.out) && fs.statSync(o.out).size > 0;
   if (!hazir && altVar) {
-    const sade = renderArgs({ ...o, font: "", duration: 0 });
+    const sade = renderArgs({ ...o, font: "", duration: 0, width: o.width || olcu?.width || 0, height: o.height || olcu?.height || 0 });
     const r2 = run("ffmpeg", sade, { timeout: 120000 });
     if (r2.status === 0 && fs.existsSync(o.out) && fs.statSync(o.out).size > 0) return { ok: true, args: sade };
   }

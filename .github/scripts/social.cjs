@@ -442,7 +442,7 @@ function networks(env = process.env) {
         return true;
       },
       caption(a, desc = describe(a, "")) {
-        return `${cut(a.title, 300)}${desc ? `\n\n${desc}` : ""}\n\nƏtraflı: 8ulduz.az (sayt keçidi profildədir)\n\n#8ulduz #xəbərlər #Azərbaycan`;
+        return `${cut(a.title, 300)}${desc ? `\n\n${desc}` : ""}\n\n#8ulduz #xəbərlər #Azərbaycan`;
       },
       // Konteyner → (hazır olanda) dərc. Cavab fetch Response kimidir: run eyni yoxlamanı edir.
       async post(a, f, policy) {

@@ -89,6 +89,18 @@ test("gediş izi ağdır, dolan hissə sarıdır", () => {
   assert.equal(args.filter(a => a === "-i").length, 1);
 });
 
+test("16:9 və kvadrat kadr kəsilmir, yazı boş zolaqdadır", () => {
+  const genis = MD.renderArgs({ file: "in.mp4", out: "out.mp4", width: 1920, height: 1080, duration: 4 });
+  const fc = genis[genis.indexOf("-filter_complex") + 1];
+  assert.match(fc, /\[fg\]scale=1080:608:flags=lanczos/);
+  assert.match(fc, /boxblur/);
+  assert.doesNotMatch(fc, /\[fg\][^\[]*crop/);
+  const y = +fc.match(/overlay=0:(\d+)/)[1];
+  assert.ok(y + 608 <= 1320, `kadrın altı ${y + 608}, aşağı blokun üstündə qalır`);
+  const kv = MD.renderArgs({ file: "in.mp4", out: "out.mp4", width: 480, height: 496 });
+  assert.match(kv[kv.indexOf("-filter_complex") + 1], /\[fg\]scale=1080:1116:flags=lanczos/);
+});
+
 test("ünvan yalnız tanınan video hostlarıdır", () => {
   assert.equal(M.urlOlur("https://video.twimg.com/a.mp4"), true);
   assert.equal(M.urlOlur("https://example.com/a.mp4"), false);
@@ -352,7 +364,10 @@ test("sıra: sahib, təcili, az, dünya; kvota elementi silmir", () => {
     { ...xeber({ id: "sahib", sahib: true, nov: "sahib" }), _pille: "sahib", _ilk: NOW - 1000 },
     { ...xeber({ id: "genis", nov: "hesab", m: "hesab" }), _pille: "genis", _ilk: NOW },
   ];
-  assert.deepEqual(Q.siraQur(items, H.bos(), NOW).map(x => x.id), ["sahib", "az", "dunya", "genis"]);
+  assert.deepEqual(Q.siraQur(items, H.bos(), NOW).map(x => x.id), ["az", "dunya", "genis"]);
+  const doluAz = H.bos();
+  for (let i = 0; i < 6; i++) H.qeydPost(doluAz, { id: "az" + i, title: "Bakıda ayrı hadisə " + i + " budur", nov: "tg", az: true }, NOW - 3600e3, ["fb"]);
+  assert.equal(Q.siraQur(items, doluAz, NOW)[0].id, "sahib");
   const dolu = H.bos();
   for (let i = 0; i < 10; i++) H.qeydPost(dolu, { id: "k" + i, title: "ayrı hadisə nömrəsi " + i + " budur", nov: "x" }, NOW - 3600e3, ["fb"]);
   assert.equal(Q.siraQur([{ ...xeber({ id: "yenisi", title: "Gəncədə yeni park açıldı bu gün", text: "Gəncədə yeni park açıldı bu gün" }), _pille: "dunya", _tecili: true, _ilk: NOW }], dolu, NOW).length, 1);

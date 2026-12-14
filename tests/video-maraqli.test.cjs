@@ -160,12 +160,10 @@ test("maraqlı: seçim (MARAQLI_VIDEO=1 ilə) — xəbər videosu ilə növbəl�
 test("maraqlı: paylaşma mətni — mənbə (Vikipediya keçidi), görüntü bankı, rubrikanın etiketləri; xəbər mövzularına düşmür", async () => {
   const x = { ...JSON.parse(fs.readFileSync(path.join(root, "tests/fixtures/video-maraqli.json"), "utf8")), goruntu: [{ p: "Pixabay", id: 1 }], goruntuMenbe: "Pixabay" };
   for (const t of [SV.fbText(x), SV.igText(x)]) {
-    assert.ok(t.startsWith(x.title) && t.includes("Məlumat: Vikipediya — https://en.wikipedia.org/wiki/Cheetah") && t.includes("Görüntü: Pixabay"));
+    assert.ok(t.startsWith(x.title) && !/https?:\/\//.test(t), "yazıda keçid yoxdur");
     assert.ok(t.includes("#maraqlı #bilirdinizmi #8ulduz") || t.includes("#maraqlı"), "rubrikanın etiketi");
     assert.ok(!t.includes("#xəbərlər"));
   }
-  assert.ok(SV.fbText(x).includes("Daha çox: https://8ulduz.az/") && SV.igText(x).includes("sayt keçidi profildədir"));
-  assert.ok(SV.fbText(x).includes("Hər gün yeni maraqlı faktlar — səhifəmizi izləyin: https://www.facebook.com/8ulduz.az") && SV.igText(x).includes("Hər gün yeni maraqlı faktlar — abunə olun: @8ulduz.az"), "abunə çağırışı rubrikanın vədi ilə");
   // video.json (video-xeber.cjs storyFields): YouTube/TikTok yükləyicisi növü və saytın keçidini görür.
   const sf = VX.storyFields(x);
   assert.deepEqual([sf.kind, sf.url, sf.source, sf.own], ["maraqli", "https://8ulduz.az/", "Vikipediya", true]);

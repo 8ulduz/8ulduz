@@ -427,24 +427,20 @@ test("sosial-video: Facebook Reels — uploaded straight to Meta (no public file
   assert.deepEqual(r, { posted: ["facebook"], failed: [] });
   const start = calls.find(c => c.body?.upload_phase === "start"), up = calls.find(c => c.url.startsWith("https://rupload.facebook.com/video-upload/"));
   const fin = calls.find(c => c.body?.upload_phase === "finish"), com = calls.find(c => /\/comments$/.test(c.url));
-  assert.ok(start && up && fin && com && calls.indexOf(start) < calls.indexOf(up) && calls.indexOf(up) < calls.indexOf(fin) && calls.indexOf(fin) < calls.indexOf(com));
+  assert.ok(start && up && fin && calls.indexOf(start) < calls.indexOf(up) && calls.indexOf(up) < calls.indexOf(fin));
   assert.equal(start.body.access_token, "PAGEtoken123456", "istifadəçi açarından alınmış səhifə açarı");
   assert.deepEqual([up.headers.authorization, up.headers.offset, up.headers.file_size], ["OAuth PAGEtoken123456", "0", "4321"]);
   assert.equal(up.body.length, 4321, "fayl birbaşa yüklənir");
   assert.equal(fin.body.video_state, "PUBLISHED");
   assert.ok(fin.body.description.startsWith("Bakıda yeni metro stansiyası açılıb\n\nStansiya Xətai rayonundadır."));
-  assert.ok(fin.body.description.includes(`Ətraflı: ${S.shareUrl(x)}`), "Facebook mətnində saytdakı xəbərin keçidi");
-  assert.ok(fin.body.description.includes("Dünyanın 8 tərəfindən xəbərlər — səhifəmizi izləyin: https://www.facebook.com/8ulduz.az"), "Facebook mətnində abunə çağırışı (sahib, 2026-11-25)");
-  // 2026-11-30: ilk şərhdə keçid + səhifənin birbaşa keçidi ilə abunə çağırışı (hekayədən açılan Reels-dən səhifəyə bir toxunuş).
-  assert.equal(com.body.message, `Ətraflı: ${S.shareUrl(x)}
-
-8ULDUZ-u izləyin, vacib xəbəri qaçırmayın: https://www.facebook.com/8ulduz.az`);
+  assert.doesNotMatch(fin.body.description, /https?:\/\//, "yazıda keçid yoxdur");
+  assert.equal(com, undefined, "keçidli şərh yazılmır");
   assert.ok(state.facebook[x.id] && state.v[x.id] && state.t[S.titleKey(x)] && state.topics.length === 1);
   // Şərh icazəsi yoxdursa (pages_manage_engagement) post yenə uğurludur, jurnalda səbəb yazılır.
   const m2 = meta({ fail: { comment: true } }), logs2 = [];
   const r2 = await SV.paylas({ dir, env: { ...ENV, VIDEO_INSTAGRAM: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: m2.f, log: s => logs2.push(s) });
   assert.deepEqual(r2.posted, ["facebook"]);
-  assert.ok(logs2.some(s => /pages_manage_engagement/.test(s)));
+  assert.equal(m2.calls.some(c => /\/comments$/.test(c.url)), false);
 });
 
 test("sosial-video: Instagram Reels — resumable upload, waits for FINISHED, caption says «Ətraflı: 8ulduz.az» without a dead link", async () => {
@@ -453,8 +449,7 @@ test("sosial-video: Instagram Reels — resumable upload, waits for FINISHED, ca
   assert.deepEqual(r, { posted: ["instagram"], failed: [] });
   const init = calls.find(c => /\/1784\/media$/.test(c.url)), up = calls.find(c => c.url.includes("/ig-api-upload/")), pub = calls.find(c => /media_publish$/.test(c.url));
   assert.equal(init.body.media_type, "REELS"); assert.equal(init.body.upload_type, "resumable"); assert.equal(init.body.thumb_offset, "1500");
-  assert.ok(init.body.caption.includes("Dünyanın 8 tərəfindən xəbərlər — abunə olun: @8ulduz.az"), "Instagram mətnində abunə çağırışı: @ad basılır");
-  assert.ok(init.body.caption.includes("Ətraflı: 8ulduz.az (sayt keçidi profildədir)") && !/https?:\/\//.test(init.body.caption), "Instagram-da keçid basılmır");
+  assert.doesNotMatch(init.body.caption, /https?:\/\/|Ətraflı:/, "Instagram yazısında keçid yoxdur");
   assert.ok(init.body.caption.startsWith(x.title));
   assert.deepEqual([up.headers.authorization, up.headers.offset, up.headers.file_size], ["OAuth PAGEtoken123456", "0", "4321"]);
   assert.ok(calls.indexOf(up) < calls.findIndex(c => /\/555\?fields=status_code/.test(c.url)) && pub.body.creation_id === "555");
@@ -666,15 +661,14 @@ test("sosial-video: weather post text — the weather page link, Open-Meteo CC B
   assert.ok(APP.policyViolation({...x,sourceUrl:"https://azadliq.org/test"}));
   const fb = SV.fbText(x), ig = SV.igText(x);
   // Abunə çağırışı (sahib, 2026-11-25): keçid sətrindən sonra, növün vədi ilə; Instagram-da @ad, Facebook-da «səhifəmizi izləyin».
-  assert.ok(fb.includes("Hava proqnozu hər gün — səhifəmizi izləyin: https://www.facebook.com/8ulduz.az") && ig.includes("Hava proqnozu hər gün — abunə olun: @8ulduz.az"));
+  assert.doesNotMatch(fb + ig, /https?:\/\//, "yazıda keçid yoxdur");
   assert.ok(fb.startsWith(`${x.title}\n\nSabah, 25 noyabr, çərşənbə, hava belə olacaq.`));
-  assert.ok(fb.includes("\n\nƏtraflı: https://8ulduz.az/bolme/hava/\n\n"), "Facebook: keçid mətndədir");
   for (const t of [fb, ig]) {
     assert.ok(t.includes("Hava məlumatı: Open-Meteo.com, model proqnozu (CC BY 4.0). Rəsmi proqnozu Milli Hidrometeorologiya Xidməti verir.\nGörüntü: Pixabay"));
     assert.ok(/#havaproqnozu #hava #Bakı #8ulduz #Azərbaycan( #video)?$/.test(t), t.slice(-80));
     assert.ok(!t.includes("#xəbərlər"));
   }
-  assert.ok(ig.includes("Ətraflı: 8ulduz.az (sayt keçidi profildədir)") && !/https?:\/\//.test(ig), "Instagram-da keçid basılmır");
+  assert.doesNotMatch(ig, /Ətraflı:/);
   const { f, calls } = meta(), state = SV.readState("/yoxdur", NOW), logs = [];
   const r = await SV.paylas({ dir, env: ENV, now: Date.parse(HAVA.now), state, fetch: f, log: s => logs.push(s) });
   assert.deepEqual(r.posted, []);
