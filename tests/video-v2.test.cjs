@@ -304,6 +304,20 @@ test("4 dəqiqədən köhnə video paylaşılmır", async () => {
   });
   assert.equal(posted, 0);
   assert.ok(log.some(s => /4 dəqiqə həddi/.test(s)));
+  const log2 = [];
+  let posted2 = 0;
+  await boru({
+    state: H.bos(), dir, now: NOW, saat: () => NOW + 90000, env: { VIDEO_V2_CANLI: "1", VIDEO_YAZI: "0" }, log: s => log2.push(s),
+    topla: async () => ({ namized: [xeber()], rss: [], say: {} }),
+    siyaset: () => "", eman: { istisnaVar: () => false, blokSebebi: () => "" }, tekrar: { silinibOxu: () => [], silinibTekrar: () => "" },
+    endir: async (_u, dest) => { fs.copyFileSync(mp4, dest); return { ok: true }; },
+    probe: () => ({ duration: 4, audio: false }), kadrlar: () => [mp4],
+    render: ({ out }) => { fs.writeFileSync(out, "v"); return { ok: true }; }, hash: () => "h2",
+    sorgu: async () => ({ red: "", tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", basliq: "Bakıda yol çöküb, maşın çuxurda qalıb", kino: false, film: "", ortuk: [] }),
+    paylas: async () => { posted2++; return [{ net: "facebook" }]; },
+  });
+  assert.equal(posted2, 0);
+  assert.ok(log2.some(s => /yükləməyə vaxt qalmayıb/.test(s)));
 });
 
 test("yeni demon köhnə iş bitənə qədər gözləyir", async () => {
