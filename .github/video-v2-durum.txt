@@ -1,5 +1,3 @@
-v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1682 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132571326271324428 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132570823500112207 — köhnə xəbər: ilk dərc 190 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-fanat_az/32130 — köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 0/6, digər 0/4
@@ -38,3 +36,5 @@ v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1683 dəq əvvəl (hə
 v2 skip: 2132571326271324428 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132570823500112207 — köhnə xəbər: ilk dərc 190 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-fanat_az/32130 — köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd 180 dəq)
+v2 mix: xəbər 0/6, digər 0/4
+v2 az: 0 namizəd
