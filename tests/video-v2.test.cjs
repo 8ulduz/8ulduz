@@ -204,6 +204,88 @@ test("xarici danışıq altyazısız getmir, altyazı ilə gedir", async () => {
   assert.ok(var_.log.some(s => /altyazı/.test(s)));
 });
 
+test("ingilis başlıq və jarqon kalkası keçmir, təbii tərcümə keçir", () => {
+  assert.equal(Q.azBasliq("Just Nico Paz things"), false);
+  assert.equal(Q.azBasliq("Sadəcə Nico Paz şeyləri"), false);
+  assert.equal(Q.azBasliq("Nico Paz-dan növbəti ustalıq nümayişi"), true);
+  assert.equal(Q.azBasliq("Bakıda yol çöküb, maşın çuxurda qalıb"), true);
+  assert.ok(Q.hadisə({ text: "Just Nico Paz things", title: "Just Nico Paz things" }));
+});
+
+test("ingilis başlıq və real olmayan görüntü paylaşılmır", async () => {
+  const ing = await boruOrtaq(tmp(), {
+    hokm: { red: "", tesvir: "Just Nico Paz things", basliq: "Just Nico Paz things", kino: false, film: "", ortuk: [] },
+    yox: { uygun: true, eded: false, tesvir: "Just Nico Paz things", altyazi: [] },
+    env: { VIDEO_V2_CANLI: "1" },
+  });
+  assert.equal((await ing.hesabat).post.includes("facebook"), false);
+  assert.equal(ing.posts.length, 0);
+  assert.ok(ing.log.some(s => /azərbaycanca deyil/.test(s)));
+  const kart = await boruOrtaq(tmp(), {
+    hokm: { red: "", tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", basliq: "Bakıda yol çöküb, maşın çuxurda qalıb", goruntu: "kart", kino: false, film: "", ortuk: [] },
+    env: { VIDEO_V2_CANLI: "1" },
+  });
+  await kart.hesabat;
+  assert.equal(kart.posts.length, 0);
+  assert.ok(kart.log.some(s => /real görüntü deyil/.test(s)));
+  const kalka = await boruOrtaq(tmp(), {
+    hokm: { red: "", tesvir: "Sadəcə Nico Paz şeyləri", basliq: "Sadəcə Nico Paz şeyləri", kino: false, film: "", ortuk: [] },
+    yox: { uygun: true, eded: false, tesvir: "Sadəcə Nico Paz şeyləri", altyazi: [] },
+    env: { VIDEO_V2_CANLI: "1" },
+  });
+  await kalka.hesabat;
+  assert.equal(kalka.posts.length, 0);
+  const tabi = await boruOrtaq(tmp(), {
+    hokm: { red: "", tesvir: "Nico Paz növbəti hərəkətini göstərir.", basliq: "Nico Paz-dan növbəti ustalıq nümayişi", kino: false, film: "", ortuk: [], goruntu: "video" },
+    yox: { uygun: true, eded: false, tesvir: "Nico Paz növbəti hərəkətini göstərir.", altyazi: [] },
+    env: { VIDEO_V2_CANLI: "1" },
+  });
+  await tabi.hesabat;
+  assert.deepEqual(tabi.posts, ["canli"]);
+  assert.ok(tabi.log.some(s => /Nico Paz-dan növbəti ustalıq nümayişi/.test(s)));
+});
+
+test("paylaşmadan əvvəl id, hash və hadisə yazılır", async () => {
+  const dir = tmp();
+  const mp4 = path.join(dir, "src.mp4");
+  fs.writeFileSync(mp4, Buffer.alloc(32));
+  let saxlan = null;
+  const f = async (url, opt = {}) => {
+    const method = opt.method || "GET";
+    if (String(url).includes("/git/ref/heads/video-v2-durum")) return { ok: true, status: 200, json: async () => ({}) };
+    if (method === "PUT") {
+      saxlan = JSON.parse(Buffer.from(JSON.parse(opt.body).content, "base64").toString());
+      return { ok: true, status: 201, json: async () => ({}) };
+    }
+    if (String(url).includes("video-v2-hal") && saxlan) return { ok: true, status: 200, json: async () => ({ content: Buffer.from(JSON.stringify(saxlan)).toString("base64") }) };
+    return { ok: false, status: 404, json: async () => ({}) };
+  };
+  const env = { VIDEO_V2_CANLI: "1", VIDEO_YAZI: "0", GITHUB_ACTIONS: "true", GITHUB_TOKEN: "tokentokentoken", GITHUB_RUN_ID: "11", VIDEO_V2_REPO: "8ulduz/8ulduz" };
+  let posted = 0;
+  const log = [];
+  const ortaq = (state, run) => boru({
+    state, dir, now: NOW, env: { ...env, GITHUB_RUN_ID: run }, log: s => log.push(s), fetch: f,
+    topla: async () => ({ namized: [xeber()], rss: [], say: { sahib: 0, x: 1, tg: 0, ig: 0, rss: 0 } }),
+    siyaset: () => "", eman: { istisnaVar: () => false, blokSebebi: () => "" }, tekrar: { silinibOxu: () => [], silinibTekrar: () => "" },
+    endir: async (_u, dest) => { fs.copyFileSync(mp4, dest); return { ok: true }; },
+    probe: () => ({ duration: 4, audio: false }), kadrlar: () => [mp4],
+    render: ({ out }) => { fs.writeFileSync(out, Buffer.alloc(16)); return { ok: true }; },
+    hash: () => "hash-nico",
+    sorgu: async prompt => String(prompt).startsWith("Sən") ? { red: "", tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", basliq: "Bakıda yol çöküb, maşın çuxurda qalıb", kino: false, film: "", ortuk: [] } : { uygun: true, eded: false, tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", altyazi: [] },
+    paylas: async () => { posted++; return [{ net: "facebook", link: "https://www.facebook.com/reel/1" }]; },
+  });
+  const bir = await ortaq(H.bos(), "11");
+  assert.equal(posted, 1);
+  assert.equal(bir.post.includes("facebook"), true);
+  assert.equal(saxlan.posted.some(p => p.id === "x1" && p.hash === "hash-nico" && p.hadise), true);
+  assert.equal(saxlan.kilid.run, "11");
+  posted = 0;
+  const iki = await ortaq(H.bos(), "22");
+  assert.equal(posted, 0);
+  assert.equal(iki.post.includes("facebook"), false);
+  assert.ok(log.some(s => /eyni media hash|eyni hadisə|başqa demon/.test(s)));
+});
+
 test("canlı rejim paylaşır, önizləmə göndərmir", async () => {
   const dir = tmp();
   const r = await boruOrtaq(dir, { env: { VIDEO_V2_CANLI: "1" } });

@@ -2,7 +2,7 @@
 // V2-nin öz vəziyyəti. Köhnə .sosial-video/state.json-a toxunmur.
 const fs = require("fs"), path = require("path");
 const SAXLA_SAN = 14 * 86400;
-function bos() { return { v: 1, goren: {}, posted: [], hash: [], emn: {}, kino: [], tutulub: null, seri: 0, rejim: "quru" }; }
+function bos() { return { v: 1, goren: {}, posted: [], hash: [], emn: {}, kino: [], tutulub: null, kilid: null, seri: 0, rejim: "quru" }; }
 function oxu(file) {
   try {
     const j = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -38,17 +38,109 @@ function tut(state, x, now, run) {
   return "";
 }
 function burax(state, id) { if (state.tutulub && String(state.tutulub.id) === String(id)) state.tutulub = null; }
+const KILID_MS = 15 * 60 * 1000;
+const HAL_YOL = ".github/video-v2-hal.json";
 function qeydPost(state, x, now, nets) {
   const t = Math.floor(now / 1000);
-  state.posted.push({ id: String(x.id), t, title: String(x.title || "").slice(0, 180), hash: String(x.hash || ""), nov: x.nov || "", nets: nets || [] });
-  if (x.hash) state.hash.push(String(x.hash));
-  if (x.kino) state.kino.push({ id: String(x.id), t, film: String(x.film || x.title || "").slice(0, 120) });
+  const id = String(x.id);
+  const Q = require("./qayda.cjs");
+  const varOlan = (state.posted || []).find(p => p && String(p.id) === id && t - Number(p.t) < Q.TEKRAR_DEQ * 60);
+  if (varOlan) {
+    varOlan.nets = nets || varOlan.nets || [];
+    if (!varOlan.hash && x.hash) varOlan.hash = String(x.hash);
+    if (!varOlan.title && x.title) varOlan.title = String(x.title).slice(0, 180);
+    if (!varOlan.hadise) varOlan.hadise = Q.hadisə(x);
+  } else {
+    state.posted.push({ id, t, title: String(x.title || "").slice(0, 180), hash: String(x.hash || ""), hadise: Q.hadisə(x), nov: x.nov || "", nets: nets || [] });
+  }
+  if (x.hash && !(state.hash || []).includes(String(x.hash))) state.hash.push(String(x.hash));
+  if (x.kino && !varOlan) state.kino.push({ id, t, film: String(x.film || x.title || "").slice(0, 120) });
   burax(state, x.id);
   temize(state, now);
+}
+function qeydOnceden(state, x, now) {
+  qeydPost(state, x, now, []);
+}
+function birlesdir(local, remote) {
+  if (!remote || typeof remote !== "object") return local;
+  const goren = new Set((local.posted || []).map(p => `${p && p.id}|${p && p.t}`));
+  for (const p of remote.posted || []) {
+    if (!p?.id || goren.has(`${p.id}|${p.t}`)) continue;
+    local.posted.push(p);
+    if (p.hash && !(local.hash || []).includes(String(p.hash))) local.hash.push(String(p.hash));
+  }
+  if (remote.kilid) local.kilid = remote.kilid;
+  return local;
+}
+function kilidYoxla(state, run, now) {
+  const k = state?.kilid;
+  if (!k || String(k.run) === String(run || "")) return "";
+  if (now - Number(k.t) < KILID_MS) return `başqa demon işləyir (${k.run})`;
+  return "";
+}
+function kilidTut(state, run, now) {
+  state.kilid = { run: String(run || "yerli"), t: now };
+}
+function slim(state) {
+  return { v: 1, kilid: state.kilid || null, posted: (state.posted || []).slice(-80) };
+}
+function tokenOf(env) { return String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim(); }
+async function uzaqOxu(env, f = globalThis.fetch) {
+  const token = tokenOf(env);
+  if (!token || typeof f !== "function") return null;
+  const repo = env.VIDEO_V2_REPO || "8ulduz/8ulduz";
+  const r = await f(`https://api.github.com/repos/${repo}/contents/${HAL_YOL}?ref=video-v2-durum`, {
+    headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "user-agent": "8ulduz-video-v2" },
+    signal: AbortSignal.timeout(8000),
+  }).catch(() => null);
+  if (!r?.ok) return null;
+  const j = await r.json().catch(() => null);
+  try { return JSON.parse(Buffer.from(String(j?.content || "").replace(/\n/g, ""), "base64").toString("utf8")); } catch { return null; }
+}
+async function uzaqYaz(env, f, state) {
+  const token = tokenOf(env);
+  if (!token) return { ok: false, status: 0, sebeb: "açar yoxdur" };
+  const repo = env.VIDEO_V2_REPO || "8ulduz/8ulduz";
+  const K = require("./kecid.cjs");
+  return K.metnYaz(f, token, repo, HAL_YOL, JSON.stringify(slim(state)), "Video v2 halı", { yalnizBudaq: true });
+}
+async function uzaqAl(state, env, f) {
+  const remote = await uzaqOxu(env, f).catch(() => null);
+  if (remote) birlesdir(state, remote);
+  return state;
+}
+async function hazir(state, env, f, now) {
+  await uzaqAl(state, env, f);
+  const run = env.GITHUB_RUN_ID || "yerli";
+  const k = kilidYoxla(state, run, now);
+  if (k) return { ok: false, sebeb: k };
+  kilidTut(state, run, now);
+  if (env.GITHUB_ACTIONS === "true") {
+    const w = await uzaqYaz(env, f, state);
+    if (!w?.ok) return { ok: false, sebeb: `kilid yazılmadı (${w?.status || "?"})` };
+  }
+  return { ok: true };
+}
+async function rezerv(state, x, { env = process.env, fetch: f = globalThis.fetch, now = Date.now(), run } = {}) {
+  await uzaqAl(state, env, f);
+  const is = run || env.GITHUB_RUN_ID || "yerli";
+  const Q = require("./qayda.cjs");
+  const te = Q.tekrar(x, state, now);
+  if (te) return { ok: false, sebeb: te };
+  const k = kilidYoxla(state, is, now);
+  if (k) return { ok: false, sebeb: k };
+  kilidTut(state, is, now);
+  qeydOnceden(state, x, now);
+  if (env.VIDEO_V2_HAL) { try { yaz(env.VIDEO_V2_HAL, state); } catch { /* yerli fayl ikinci nüsxədir */ } }
+  if (env.GITHUB_ACTIONS === "true") {
+    const w = await uzaqYaz(env, f, state);
+    if (!w?.ok) return { ok: false, sebeb: `vəziyyət yazılmadı (${w?.status || "?"}), paylaşılmır` };
+  }
+  return { ok: true };
 }
 function qeydEmn(state, id, sebeb, red, now) {
   const k = String(id || "");
   if (!k || state.emn[k]) return;
   state.emn[k] = { t: Math.floor(now / 1000), sebeb: String(sebeb || "").slice(0, 200), red: String(red || "") };
 }
-module.exports = { bos, oxu, yaz, gor, temize, tut, burax, qeydPost, qeydEmn };
+module.exports = { bos, oxu, yaz, gor, temize, tut, burax, qeydPost, qeydOnceden, qeydEmn, birlesdir, kilidYoxla, kilidTut, hazir, rezerv, uzaqAl, KILID_MS, HAL_YOL };

@@ -112,6 +112,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   try { hokm = Y.tehlukesizlikOxu(await sorgu(`${Y.PROMPT}${sec.text || sec.title || ""}`, yollar, { env, fetch: f, log, gemini: opts.gemini })); }
   catch (e) { hokm = { ok: false, sebeb: e.message }; }
   if (!hokm?.ok) return { ok: false, sebeb: `yoxlama xidməti cavab vermədi (${hokm?.sebeb || "?"})` };
+  if (hokm.goruntu === "kart") return { ok: false, sebeb: "real görüntü deyil: kart, şəkil, slayd və ya stok" };
+  if ((opts.hereket || MD.hereketYoxdur)(yollar)) return { ok: false, sebeb: "hərəkət yoxdur, şəkil və ya kart" };
   const istisna = VE.istisnaVar(sec, env);
   if (hokm.red && !istisna) {
     H.qeydEmn(state, sec.id, hokm.sebeb || hokm.red, hokm.red, now);
@@ -140,11 +142,12 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   try {
     yox = Y.basliqOxu(await sorgu(`${Y.YOXLA}\nBaşlıq: ${hokm.basliq}\nTəsvir: ${hokm.tesvir}\nMənbə: ${sec.text || ""}\n${xarici ? `Xarici danışıq:\n${A.metn(danisiq)}` : "Danışıq yoxdur."}`, yollar, { env, fetch: f, log, gemini: opts.gemini }));
   } catch { yox = null; }
-  let title = sec.kino ? sec.film : (yox?.uygun && hokm.basliq ? hokm.basliq : (yox?.tesvir || hokm.tesvir || "").trim());
+  const uygunAz = !sec.kino && yox?.uygun && Q.azBasliq(hokm.basliq);
+  let title = sec.kino ? sec.film : (uygunAz ? hokm.basliq : [yox?.tesvir, hokm.tesvir].find(t => Q.azBasliq(t)) || "");
   const cues = yox?.altyazi || [];
-  if (!title) return { ok: false, sebeb: "başlıq yoxdur" };
+  if (!title || (!sec.kino && !Q.azBasliq(title))) return { ok: false, sebeb: "başlıq azərbaycanca deyil" };
   if (xarici && !cues.length) return { ok: false, sebeb: "xarici danışıq üçün altyazı alınmadı" };
-  setir(log, "basliq", `${sec.id} — ${yox?.uygun && !sec.kino ? "uyğun" : "literal"}: ${title}`, env);
+  setir(log, "basliq", `${sec.id} — ${uygunAz ? "uyğun" : "literal"}: ${title}`, env);
   sec.title = title; sec.tesvir = hokm.tesvir || "";
   const tt = Q.tekrar(sec, state, now);
   if (tt) return { ok: false, sebeb: tt };
@@ -167,6 +170,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     setir(log, "quru", `${sec.id} — paylaşılmadı, sahibə mesaj yoxdur. Başlıq: ${title}. Gecikmə ${Math.round(hesabat.gecikmeMs / 1000)} s`, env);
     return { ok: true };
   }
+  const rez = await (opts.rezerv || H.rezerv)(state, sec, { env, fetch: f, now, run: env.GITHUB_RUN_ID || "yerli" });
+  if (!rez.ok) return { ok: false, sebeb: rez.sebeb };
   let nets = [];
   try { nets = await (opts.paylas || P.paylas)(out, sec, { env, fetch: f, log }) || []; }
   catch (e) { return { ok: false, sebeb: `paylaşım: ${String(e.message || e).slice(0, 160)}`, geriye: true }; }

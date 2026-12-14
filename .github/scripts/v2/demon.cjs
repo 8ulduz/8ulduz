@@ -16,7 +16,12 @@ function yaxsiQuru(h) {
 }
 function gozle(ms) { return new Promise(r => setTimeout(r, Math.max(0, ms))); }
 
-async function birDovr({ state, env, log, boruFn = boru, kecid = K.yaz, dir, now } = {}) {
+async function birDovr({ state, env, log, boruFn = boru, kecid = K.yaz, dir, now, fetch: f } = {}) {
+  const indi = now || Date.now();
+  if (env.GITHUB_ACTIONS === "true") {
+    const haz = await H.hazir(state, env, f || globalThis.fetch, indi);
+    if (!haz.ok) { setir(log, "kilid", haz.sebeb, env); return { quru: false, secimMs: 0 }; }
+  } else await H.uzaqAl(state, env, f || globalThis.fetch);
   const canli = state.rejim === "canli";
   const mühit = { ...env, VIDEO_V2_CANLI: canli ? "1" : "0" };
   let hesabat;
@@ -69,7 +74,7 @@ async function novbeti(env = process.env, f = globalThis.fetch) {
 }
 const DURUM = ".github/video-v2-durum.txt";
 let sonDurum = 0, sonLent = 0;
-function gorunen(s) { return /v2 (canli|post|gecikme|geri|seri|fetch):/.test(s); }
+function gorunen(s) { return /v2 (canli|post|gecikme|geri|seri|fetch|kilid):/.test(s); }
 function lentYenile(env = process.env) {
   if (env.GITHUB_ACTIONS !== "true" || Date.now() - sonLent < 30000) return;
   sonLent = Date.now();
@@ -107,7 +112,7 @@ async function durumYaz(env, s, f = globalThis.fetch) {
 }
 function jurnal(env, s) {
   console.log(s);
-  if (env.GITHUB_ACTIONS === "true" && /v2 (post|gecikme|canli|seri|geri|kecid|varis|fetch|sec|secim|durum):/.test(s)) console.log(`::notice::${String(s).replace(/\n/g, " ").slice(0, 400)}`);
+  if (env.GITHUB_ACTIONS === "true" && /v2 (post|gecikme|canli|seri|geri|kecid|varis|fetch|sec|secim|durum|kilid):/.test(s)) console.log(`::notice::${String(s).replace(/\n/g, " ").slice(0, 400)}`);
   return durumYaz(env, s);
 }
 async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s), indi = Date.now, gozle: gozleFn = gozle, dayan = () => false, bir = null, varis = novbeti, fetch: f } = {}) {
@@ -120,7 +125,7 @@ async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s)
     else {
       lentYenile(env);
       const state = H.oxu(fayl);
-      try { await birDovr({ state, env, log, dir }); }
+      try { await birDovr({ state, env, log, dir, fetch: f }); }
       finally { try { H.yaz(fayl, state); } catch (e) { console.error(`v2 hal: ${String(e.message || e).slice(0, 120)}`); } }
     }
     if (dayan()) break;

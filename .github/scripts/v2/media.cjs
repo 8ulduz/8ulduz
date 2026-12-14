@@ -107,4 +107,9 @@ function render(o, run = spawnSync) {
   if (r.status !== 0 || !fs.existsSync(o.out) || !fs.statSync(o.out).size) return { ok: false, sebeb: `montaj alınmadı (${String(r.stderr || r.error || "").slice(0, 160)})` };
   return { ok: true, args };
 }
-module.exports = { probe, hash, endir, kadrlar, fontTap, assYaz, assVaxt, blur, renderArgs, render, MAX_BAYT };
+function hereketYoxdur(yollar) {
+  if (!Array.isArray(yollar) || yollar.length < 2) return false;
+  const h = yollar.map(p => { try { return crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex"); } catch { return ""; } }).filter(Boolean);
+  return new Set(h).size < 2;
+}
+module.exports = { probe, hash, endir, kadrlar, fontTap, assYaz, assVaxt, blur, renderArgs, render, hereketYoxdur, MAX_BAYT };
