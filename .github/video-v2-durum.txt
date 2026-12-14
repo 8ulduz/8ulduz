@@ -1,4 +1,3 @@
-v2 skip: 2130580081361780817 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130572381592686646 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130469092549165466 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130409815646363936 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 skip: tg-modern_azz/96494 — təhlükəsizlik rəddi yapışıqdır (qan: Av
 v2 skip: tg-telegrafmedia/42212 — eyni video 38 dəq əvvəl
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 1 namizəd (başqa 1): ig-18004109217033747 98dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 1 növbədə, təzə 0
