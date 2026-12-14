@@ -27,5 +27,6 @@ v2 fetch: 51 namizəd (sahib 0, x 25, tg 28, ig 0, rss 855)
 v2 fetch: 51 namizəd (sahib 0, x 25, tg 28, ig 0, rss 855)
 v2 fetch: 40 namizəd (sahib 0, x 14, tg 28, ig 0, rss 855)
 v2 sec: demon başladı
-v2 fetch: 39 namizəd (sahib 0, x 14, tg 27, ig 0, rss 851)
-v2 seri: 0/3 — sayılmadı quru=1 seçim=3173 təzə=0 ehtiyat=0 gələn=40 blok=3 köhnə=0 təkrar=0 qalan=6 son=tg-gencexeberaz/38260: təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 fetch: tg 27/42 kanal, ig 0/15 hesab (gencexeber.az 403), x 14 (isti 13), 4 dəq 0, rss 851
+v2 fetch: 40 namizəd (sahib 0, x 14, tg 28, ig 0, rss 850)
+v2 fetch: 40 namizəd (sahib 0, x 14, tg 28, ig 0, rss 849)
