@@ -1,4 +1,3 @@
-v2 post: 2131039426243641348 — Sahibkar kilidləndikdə buzlu şüşəyə çevrilən tualet qapısını sınayıb — facebook, youtube
 v2 mix: az 0/10 (hədd 6/10)
 v2 fetch: 74 namizəd (sahib 50, x 14, tg 11, ig 0, rss 833)
 v2 fetch: sahib növbəsi 50
@@ -38,3 +37,4 @@ v2 fetch: sahib növbəsi 50
 v2 mix: az 0/10 (hədd 6/10)
 v2 fetch: sahib növbəsi 50
 v2 fetch: 100 namizəd (sahib 50, x 39, tg 12, ig 0, rss 876)
+v2 fetch: sahib növbəsi 50
