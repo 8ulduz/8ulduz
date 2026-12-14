@@ -355,6 +355,14 @@ test("köhnə paylaşım VIDEO_V2_CANLI=1 olanda dayanır, boş dəyərdə dayan
   assert.equal(D.OMUR_MS, 20700000);
 });
 
+test("xəbər olmayan video köhnə xəbərin ehtiyatını örtmür", () => {
+  const kohne = xeber({ id: "kohne", publishedAt: new Date(NOW - 5 * 60e3).toISOString(), title: "Gəncədə köhnə park xəbəri burada", text: "Gəncədə köhnə park xəbəri burada" });
+  const maraqli = xeber({ id: "m", m: "maraqli", publishedAt: new Date(NOW - 30e3).toISOString(), title: "Maraqlı mexanizm nümayişi bu gün", text: "Maraqlı mexanizm nümayişi bu gün" });
+  const h = Q.secimHovuzu([maraqli, kohne], NOW, []);
+  assert.equal(h.ehtiyat, true);
+  assert.equal(h.list[0].id, "kohne");
+});
+
 test("4 dəqiqədən təzə video öndədir, yoxdursa ən təzəsi götürülür", async () => {
   const dir = tmp();
   const kohne = xeber({ id: "kohne", publishedAt: new Date(NOW - 5 * 60e3).toISOString(), title: "Gəncədə köhnə park xəbəri burada", text: "Gəncədə köhnə park xəbəri burada" });

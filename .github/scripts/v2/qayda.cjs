@@ -136,10 +136,12 @@ function secimHovuzu(list, now, rss = []) {
     if (eyni.some(y => eyniBasliq(x.title || x.text, y.title || y.text))) continue;
     eyni.push(x);
   }
-  const teze = eyni.filter(x => !xeberdir(x) || tezePenceresinde(yas(x)));
+  const xeber = eyni.filter(xeberdir);
+  const teze = xeber.filter(x => tezePenceresinde(yas(x)));
   if (teze.length) return { list: teze, ehtiyat: false };
-  const xeber = eyni.filter(xeberdir).sort((a, b) => yas(a) - yas(b));
-  return { list: xeber.length ? [xeber[0]] : eyni.slice(0, 1), ehtiyat: xeber.length > 0 };
+  const enTeze = [...xeber].sort((a, b) => yas(a) - yas(b))[0];
+  if (enTeze) return { list: [enTeze], ehtiyat: true };
+  return { list: eyni.slice(0, 1), ehtiyat: eyni.length > 0 };
 }
 function siraQur(list, state, now) {
   const ceza = x => (hecm(state, now, { tecili: x._tecili, sahib: Boolean(x.sahib), kino: Boolean(x.kino) }) ? 1 : 0) + (x.kino && kinoYeri(state, now) ? 1 : 0);
