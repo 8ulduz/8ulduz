@@ -1,5 +1,3 @@
-v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131116742709809457 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131069377919279598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130913419519766753 — sahibin videosu artıq paylaşılıb
@@ -38,3 +36,5 @@ v2 sec: tg-modern_azz/96487 — az
 v2 post: facebook — https://www.facebook.com/reel/1214392814442447
 v2 post: instagram — https://www.instagram.com/reel/Dg8UjpGobyQ/
 v2 post: youtube — NMv9iRP6Cl8
+v2 post: tiktok — açar yoxdur
+v2 post: tg-modern_azz/96487 — İlham Əliyev sammitdə çıxış edir — facebook, instagram, youtube
