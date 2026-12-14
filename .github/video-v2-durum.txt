@@ -2,7 +2,6 @@ v2 kilid: başqa demon işləyir (49278524848)
 v2 kilid: başqa demon işləyir (49278524848)
 v2 kilid: başqa demon işləyir (49278524848)
 v2 kilid: başqa demon işləyir (49278524848)
-v2 kilid: başqa demon işləyir (49278524848)
 v2 sec: demon başladı
 v2 fetch: sahib növbəsi budağı oxunmadı
 v2 mix: az 0/10 (hədd 6/10)
@@ -38,3 +37,4 @@ v2 fetch: sahib növbəsi budağı oxunmadı
 v2 mix: az 0/10 (hədd 6/10)
 v2 fetch: sahib növbəsi budağı oxunmadı
 v2 mix: az 0/10 (hədd 6/10)
+v2 fetch: sahib növbəsi budağı oxunmadı
