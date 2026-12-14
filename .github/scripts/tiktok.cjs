@@ -341,7 +341,7 @@ async function run({ videos = [], v2Icaze = null, env = process.env, now = Date.
       || (env.GUNLUK_PLAN !== "1" && ["dunya", "x", "hesab"].includes(m.kind) && !m.qaynar && !m.sahib && !m.sinaq && !opt.el && env.TIKTOK_DUSTUR !== "0" ? "düstur: TikTok-a yalnız qaynar və Azərbaycan hadisəsi gedir (TIKTOK_DUSTUR=0 söndürür)" : "");
     if (why) { res.skipped.push([id, why]); ctx.log(`tiktok: ötürülür (${why}) — ${name}`); continue; }
     const h = "h:" + sha(buf), t = titleKey(m.title);
-    if (!prev && (posted[h] || (!m.sinaq && posted[t]))) { ctx.log(`tiktok: bu video (və ya bu başlıq) artıq paylaşılıb — ${name}`); continue; }
+    if (!prev && (posted[h] || (!m.sinaq && posted[t] && !(v2Icaze && m.sahib && m.sahibBot && m.title === "Sahibin göndərdiyi video")))) { ctx.log(`tiktok: bu video (və ya bu başlıq) artıq paylaşılıb — ${name}`); continue; }
     const secim = !v2Icaze && env.VIDEO_TESDIQ ? { ...m, sahibBot: 1 } : m;
     list.push({ id, m: secim, buf, at, h, t, name });
   }

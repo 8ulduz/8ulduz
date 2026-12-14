@@ -36,9 +36,11 @@ async function hazirla(x, opts) {
     const file = path.join(opts.dir, "telegram.mp4");
     const q = await (opts.al || require("../sahib-bot.cjs").telegramVideoAl)(x, {env:opts.env,fetch:opts.f,file});
     if (!q.ok) return q;
-    // Şəxsi faylın ünvanı, şifrəli məlumatı və mesajın mətni jurnala yazılmır.
+    // İzah yalnız montaj zamanı kadrların mənasını müəyyənləşdirmək üçündür.
+    const text = String(q.caption || "").replace(/(?:https?:\/\/|www\.|t\.me\/)\S+|\S*@\S+/giu," ")
+      .replace(/\s+/g," ").trim().slice(0,600);
     const { tgenc, ...sec } = x;
-    return {ok:true,x:{...sec, _tgHash:q.hash}};
+    return {ok:true,x:{...sec, text, _tgHash:q.hash}};
   }
   const media = await kanal(x,opts);
   if (!media?.url || !M.urlOlur(media.url)) return {ok:false,sebeb:"kanal videosunun ünvanı alınmadı"};

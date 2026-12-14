@@ -16,7 +16,8 @@ const PROMPT = `Sən 8ulduz.az-ın video redaktorusan. Kadrlara bax və yalnız 
 "hava" yalnız Azərbaycan hava proqnozu və ya real yerli hava xəbəridirsə true.
 "kino" film, serial, teatr və ya televiziya tamaşasından səhnədirsə true.
 "film" filmin və ya tamaşanın adı, yoxdursa "".
-"ortuk" yad loqo və ya yad yazı qutuları, hər biri [x, y, en, hündürlük] kadrın 0-dan 1-ə qədər payı. Yoxdursa [].
+"ortuk" yalnız dəqiq tanınan, sabit yad qrafik loqolar üçündür. Hər element {"tip":"loqo","qutu":[x,y,en,hündürlük]}. Yazını, kanal adını, danışıq altyazısını və şübhəli sahəni örtmə.
+"yazilar" bütün kadrlarda görünən mətn və istənilən dildə altyazıların sahələri, hər biri [x,y,en,hündürlük]. Eyni yerdə dəyişən sətirləri bir sahə kimi göstər. Hər iki siyahıda koordinatlar orijinal kadrın sol üstündən 0–1 payıdır. Yoxdursa [].
 "goruntu" "video" real çəkilmiş hərəkətli görüntüdədir: oyun, qol, ustalıq, küçə, müsahibə. Kart, şəkil, slayd, kolaj, mətn lövhəsi, stok şəkil və ya hərəkətsiz kadr "kart" olsun.
 Mənbə mətni (fakt üçündür, başlıq ona zidd olmasın):
 `;
@@ -39,14 +40,26 @@ function kadrHissesi(yollar, fs = require("fs")) {
   }
   return parts;
 }
+const qutu = b => Array.isArray(b) && b.length === 4 && b.every(v => Number.isFinite(v) && v >= 0) &&
+  b[2] > 0 && b[3] > 0 && b[0] + b[2] <= 1.000001 && b[1] + b[3] <= 1.000001;
+const kesisir = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
 function tehlukesizlikOxu(j) {
   if (!j || typeof j !== "object") return { ok: false, sebeb: "cavab oxunmadı" };
   const red = String(j.red || "");
   if (red && !redmi(red)) return { ok: false, sebeb: "cavabın rədd kodu tanınmır" };
-  const ortuk = Array.isArray(j.ortuk) ? j.ortuk.filter(b => Array.isArray(b) && b.length === 4).slice(0, 3) : [];
+  const yazilar = Array.isArray(j.yazilar) ? j.yazilar.filter(qutu) : [];
+  const loqolar = [];
+  for (const e of Array.isArray(j.ortuk) ? j.ortuk : []) {
+    const b = e?.qutu ?? e;
+    if (!qutu(b)) continue;
+    // Köhnə cavabda qutunun növü məlum deyil. Yazı kimi qoru.
+    if (e.tip === "loqo" && b[2] <= 0.4 && b[3] <= 0.2) loqolar.push(b);
+    else yazilar.push(b);
+  }
+  const ortuk = loqolar.filter(b => !yazilar.some(a => kesisir(a, b))).slice(0, 3);
   const goruntu = /^(kart|sekil|şəkil|slayd|stok|foto)$/i.test(String(j.goruntu || "")) ? "kart" : "video";
   return { ok: true, red, sebeb: String(j.sebeb || "").slice(0, 200), tesvir: String(j.tesvir || "").replace(/\s+/g, " ").trim().slice(0, 220),
-    basliq: String(j.basliq || "").replace(/\s+/g, " ").trim().slice(0, 160), hava: j.hava === true, azXeber: j.azXeber === true, kino: j.kino === true, film: String(j.film || "").replace(/\s+/g, " ").trim().slice(0, 80), ortuk, goruntu };
+    basliq: String(j.basliq || "").replace(/\s+/g, " ").trim().slice(0, 160), hava: j.hava === true, azXeber: j.azXeber === true, kino: j.kino === true, film: String(j.film || "").replace(/\s+/g, " ").trim().slice(0, 80), ortuk, yazilar, goruntu };
 }
 function basliqOxu(j) {
   if (!j || typeof j !== "object" || typeof j.uygun !== "boolean") return null;

@@ -3,7 +3,6 @@
 // Həmişə işləyən dövrə. Seçim 10 saniyədir (boru). Boş dövrədə 12 saniyədən bir yenidən baxır.
 // Üç ardıcıl təzə quru dövrədən sonra canlı açılır. Canlı paylaşım alınmasa köhnə sistemə qayıdır.
 const path = require("path");
-const { execFileSync } = require("child_process");
 const Q = require("./qayda.cjs");
 const H = require("./hal.cjs");
 const { boru } = require("./boru.cjs");
@@ -28,6 +27,10 @@ async function birDovr({ state, env, log, boruFn = boru, kecid = K.yaz, dir, now
   try { hesabat = await boruFn({ state, env: mühit, log, dir, now }); }
   catch (e) { hesabat = { xeta: String(e.message || e).slice(0, 200), canli, geriye: canli }; }
   if (canli && hesabat && (hesabat.geriye || hesabat.xeta)) {
+    if (env.VIDEO_V2_MONTAJ === "1") {
+      setir(log,"geri","dövrə alınmadı, növbəti dövrədə yoxlanacaq. Başqa göndərici açılmır.",env);
+      return hesabat;
+    }
     state.rejim = "quru"; state.seri = 0;
     const k = await kecid("quru", { env, log }).catch(e => ({ ok: false, sebeb: String(e.message || e).slice(0, 160) }));
     setir(log, "geri", `${hesabat.xeta || "paylaşım alınmadı"}. Köhnə sistem: ${k.ok ? "açıldı" : k.sebeb}`, env);
@@ -39,7 +42,7 @@ async function birDovr({ state, env, log, boruFn = boru, kecid = K.yaz, dir, now
     const hv = hesabat?.hovuz || {}, son = (hesabat?.skip || []).slice(-1)[0];
     const niye = yaxsi ? "" : ` — sayılmadı quru=${hesabat?.quru ? 1 : 0} seçim=${hesabat?.secimMs || 0} təzə=${hesabat?.teze ? 1 : 0} ehtiyat=${hesabat?.ehtiyat ? 1 : 0} gələn=${hv.gelen || 0} blok=${hv.blok || 0} köhnə=${hv.kohne || 0} təkrar=${hv.tekrar || 0} qalan=${hv.qalan || 0}${hesabat?.xeta ? ` xəta=${String(hesabat.xeta).slice(0, 80)}` : ""}${son ? ` son=${son.id}: ${son.sebeb}` : ""}`;
     setir(log, "seri", `${state.seri}/${SERI}${niye}`, env);
-    if (state.seri >= SERI && state.rejim !== "canli") {
+    if (env.VIDEO_V2_CANLI !== "0" && env.VIDEO_V2_MONTAJ !== "1" && state.seri >= SERI && state.rejim !== "canli") {
       const k = await kecid("canli", { env, log }).catch(e => ({ ok: false, sebeb: String(e.message || e).slice(0, 160) }));
       if (k.ok) {
         state.rejim = "canli";
@@ -77,20 +80,39 @@ const DURUM_ARA = 3 * 60 * 1000;
 let sonDurum = 0, sonLent = 0, sonSahib = 0, durumMetn = "", durumYuklendi = false;
 function gorunen(s) { return /v2 (canli|post|gecikme|geri|seri|fetch|kilid|merhele|tesdiq|mix|sahib):/.test(s); }
 function vacibDurum(s) { return /v2 (post|gecikme|canli|geri|tesdiq|kilid|az|sahib):/.test(s); }
-function lentYenile(env = process.env) {
-  if (env.GITHUB_ACTIONS !== "true") return;
-  const indi = Date.now();
-  if (indi - sonSahib >= 15000) {
-    sonSahib = indi;
-    try { execFileSync("timeout", ["15", "git", "fetch", "--depth", "1", "origin", "+refs/heads/sahib-novbe:refs/remotes/origin/sahib-novbe"], { timeout: 20000, stdio: "ignore" }); }
-    catch { /* köhnə növbə */ }
+function baslangicRejimi(state, env, oxu = () => require("node:fs").readFileSync(path.join(__dirname, "../../video-v2-rejim"), "utf8")) {
+  if (env.VIDEO_V2_CANLI === "0") state.rejim = "quru";
+  else if (env.GITHUB_ACTIONS === "true") {
+    const main = env.GITHUB_REPOSITORY === "8ulduz/8ulduz" && env.GITHUB_REF === "refs/heads/main";
+    let marker = "";
+    if (main) try { marker = oxu().trim(); } catch { /* rejimi doğrulamaq olmadı */ }
+    state.rejim = marker === "canli" ? "canli" : "quru";
   }
-  if (indi - sonLent < 60000) return;
-  sonLent = indi;
-  try {
-    execFileSync("timeout", ["15", "git", "fetch", "--depth", "1", "origin", "main"], { timeout: 20000, stdio: "ignore" });
-    execFileSync("git", ["checkout", "FETCH_HEAD", "--", "data/reels.json", "data/news.json", ".github/video-sahib.json"], { timeout: 10000, stdio: "ignore" });
-  } catch { /* köhnə lentlə davam */ }
+  if (state.rejim !== "canli") state.seri = 0;
+  return state.rejim;
+}
+const sonQrup = new Map();
+const git = require("node:util").promisify(require("node:child_process").execFile);
+let yenilenir;
+function lentYenile(env = process.env, indi = Date.now(), icra = git) {
+  if (env.GITHUB_ACTIONS !== "true") return;
+  if (yenilenir) return yenilenir;
+  const sahib = indi - sonSahib >= 12000, lent = indi - sonLent >= 60000;
+  if (!sahib && !lent) return;
+  if (sahib) sonSahib = indi;
+  if (lent) sonLent = indi;
+  // Git yeniləməsi seçim vaxtını və göndərişi saxlamır. FETCH_HEAD paylaşılmır.
+  const repo = (...args) => icra("git",args,{timeout:15000,windowsHide:true});
+  yenilenir = (async () => {
+    const fetch = ref => repo("fetch","--no-tags","--no-write-fetch-head","--depth","1","origin",
+      "+refs/heads/"+ref+":refs/remotes/origin/"+ref);
+    if (sahib) await fetch("sahib-novbe").catch(()=>{});
+    if (lent) {
+      await fetch("main");
+      await repo("checkout","refs/remotes/origin/main","--","data/reels.json","data/news.json",".github/video-sahib.json");
+    }
+  })().catch(()=>{}).finally(()=>{yenilenir=null;});
+  return yenilenir;
 }
 async function durumYaz(env, s, f = globalThis.fetch) {
   if (env.GITHUB_ACTIONS !== "true") return;
@@ -100,8 +122,12 @@ async function durumYaz(env, s, f = globalThis.fetch) {
   const gozle = Number.isFinite(ara) && ara >= 0 ? ara : DURUM_ARA;
   const setr = String(s).replace(/\s+/g, " ").slice(0, /v2 az:/.test(s) ? 1500 : 500);
   durumMetn = `${durumMetn}${setr}\n`.split("\n").filter(Boolean).slice(-40).join("\n") + "\n";
-  if (!vacib && sonDurum && Date.now() - sonDurum < gozle) return { ok: true, cached: true };
-  sonDurum = Date.now();
+  const qrup = /^v2 (az|sahib|kilid|post):/.exec(setr)?.[1];
+  const indi = Date.now();
+  if ((!vacib && sonDurum && indi - sonDurum < gozle) ||
+      (qrup && sonQrup.has(qrup) && indi - sonQrup.get(qrup) < gozle)) return { ok:true, cached:true };
+  if (qrup) sonQrup.set(qrup,indi);
+  sonDurum = indi;
   const token = String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim();
   if (!token) {
     if (env.GITHUB_ACTIONS === "true") console.log("::notice::v2 durum: GitHub açarı yoxdur");
@@ -134,6 +160,10 @@ async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s)
   const limit = omurMs(env);
   const basla = indi();
   const state = bir ? null : H.oxu(fayl);
+  if (state) {
+    const rejim = baslangicRejimi(state,env);
+    setir(log,"canli","başlanğıc rejimi " + rejim,env);
+  }
   while (!dayan()) {
     if (limit && indi() - basla >= limit) break;
     const bas = indi();
@@ -190,4 +220,4 @@ async function main() {
   await dovrler({ env: process.env, fayl, dir, dayan: () => dayanBay });
 }
 if (require.main === module) main().catch(e => { console.error(`v2: ${String(e.message || e).slice(0, 300)}`); process.exitCode = 1; });
-module.exports = { birDovr, yaxsiQuru, gozle, dovrler, omurMs, novbeti, durumYaz, kohneBitene, SERI, OMUR_MS };
+module.exports = { baslangicRejimi, lentYenile, birDovr, yaxsiQuru, gozle, dovrler, omurMs, novbeti, durumYaz, kohneBitene, SERI, OMUR_MS };
