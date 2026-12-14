@@ -1,6 +1,8 @@
 "use strict";
 // V2 qaydaları. Rədd yalnız təhlükəsizlik üçündür; qalanı buraxma səbəbidir (növbəti dövrə yenə baxa bilər).
 const TEZE_DEQ = 180, TEKRAR_DEQ = 45, KINO_GUN = 2, KINO_ARA_S = 6 * 3600, KINO_MAX_S = 59, REELS_MAX_S = 90, GUNDE = 10, SECIM_MS = 10000;
+// İlk görünmədən paylaşım: 1–4 dəqiqə. 4 dəqiqədən köhnə xəbər təzə sayılmır. Gündəlik videoların ən azı 60%-i təzə xəbər olmalıdır.
+const TEZE_MIN_SAN = 60, TEZE_MAX_SAN = 4 * 60, TEZE_PAY = 0.6;
 const ISTISNA = "İstisna istəsəniz, bildirin.";
 const REDLER = new Set(["cilpaq", "usaq", "qan", "siyasi", "ai"]);
 const RED_METN = {
@@ -108,13 +110,14 @@ function pilleOf(x) {
   if (xeberdir(x) || ["x", "tg", "ig"].includes(x?.nov)) return "dunya";
   return "genis";
 }
+function tezePenceresinde(yasMs) { const s = Number(yasMs) / 1000; return s >= 0 && s <= TEZE_MAX_SAN; }
 function siraQur(list, state, now) {
   const ceza = x => (hecm(state, now, { tecili: x._tecili, sahib: Boolean(x.sahib), kino: Boolean(x.kino) }) ? 1 : 0) + (x.kino && kinoYeri(state, now) ? 1 : 0);
   const vaxt = x => { const t = Date.parse(x.publishedAt || ""); return Number.isFinite(t) ? t : Number(x._ilk) || 0; };
   return [...list].sort((a, b) => PILLE.indexOf(a._pille || pilleOf(a)) - PILLE.indexOf(b._pille || pilleOf(b)) || ceza(a) - ceza(b) || vaxt(b) - vaxt(a));
 }
 module.exports = {
-  TEZE_DEQ, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, GUNDE, SECIM_MS, ISTISNA, REDLER, PILLE,
-  xeberdir, baku, eyniBasliq, teze, tecilidir, tekrar, gunSay, hecm, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
+  TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, GUNDE, SECIM_MS, ISTISNA, REDLER, PILLE,
+  xeberdir, baku, eyniBasliq, teze, tezePenceresinde, tecilidir, tekrar, gunSay, hecm, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
   azMenbe, pilleOf, siraQur,
 };

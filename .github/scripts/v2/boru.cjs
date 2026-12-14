@@ -169,6 +169,9 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     hesabat.post = nets.map(n => n.net);
     setir(log, "post", `${sec.id} — ${hesabat.post.join(", ")}`, env);
   }
+  const ilk = Date.parse(sec.publishedAt || "") || Number(sec._ilk) || now;
+  hesabat.gecikmeMs = Math.max(0, now - ilk);
+  hesabat.teze = Q.tezePenceresinde(hesabat.gecikmeMs);
   return { ok: true };
 }
 module.exports = { boru, siyasetVarsayilan };
