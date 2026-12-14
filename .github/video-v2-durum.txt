@@ -1,4 +1,3 @@
-v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi: Görüntü Azərbaycan Respublikasının rəhbərliyinə yönəlmiş siyasi kontekstli montajdır.)
 v2 mix: az 4/10 (hədd 6/10)
 v2 az: 10 namizəd (keçdi 7, eyni 2, təhlükəsizlik 1): tg-xqazeti/42225 2dəq keçdi | tg-azertacnews/57093 3dəq keçdi | tg-bakutvxeber/138295 5dəq eyni video 4 dəq əvvəl | tg-oxuaze/203497 31dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | tg-oxuaze/203495 39dəq eyni video 9 dəq əvvəl | 2132475157679612408 119dəq keçdi | tg-reportnewsaz/197880 183dəq keçdi | tg-ikisahil/50829 270dəq keçdi | tg-gencexeberaz/38266 306dəq keçdi | 2130679859773059308 7253dəq keçdi
@@ -38,3 +37,4 @@ v2 post: tiktok — açar yoxdur
 v2 post: tg-fanat_az/32124 — "Neftçi" – "İmişli" matçından qol epizodu — facebook, youtube
 v2 merhele: tg-fanat_az/32124 — aşkar 76 s, endirmə 1 s, tərcümə 24 s, montaj 13 s, yükləmə 27 s, cəmi 144 s
 v2 gecikme: tg-fanat_az/32124 — "Neftçi" – "İmişli" matçından qol epizodu — aşkar 76 s, endirmə 1 s, tərcümə 24 s, montaj 13 s, yükləmə 27 s, cəmi 144 s, təzə facebook=https://www.facebook.com/reel/1725195435650363 youtube=https://youtu.be/0nzBcLYiz5A
+v2 kilid: kilid yazılmadı (409)
