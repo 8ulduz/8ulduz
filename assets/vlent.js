@@ -80,7 +80,8 @@ const CSS = `.vl-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x ma
 .vl-p{left:50%;top:50%;transform:translate(-50%,-50%);font-size:44px;opacity:.9}
 .vl-c.on .vl-p{display:none}
 .vl-c:not(.on) .vl-m{display:none}
-.vl-bar{position:absolute;z-index:2;left:0;bottom:0;height:3px;width:0;background:#e11d48}
+.vl-bar{position:absolute;z-index:2;left:0;bottom:0;height:4px;width:0;background:#F5A30A}
+.vl-bar::after{content:"";position:absolute;right:-7px;top:-5px;width:14px;height:14px;border-radius:50%;background:#F5A30A}
 .vl-t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px;color:var(--fg);font-weight:700;font-size:var(--fs-meta);line-height:var(--lh-meta)}
 .vl-t:hover{text-decoration:underline}
 .vl-hold{flex:none;width:min(58vw,240px)}
@@ -92,7 +93,12 @@ const CSS = `.vl-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x ma
 .vl-c.fs .vl-m{display:none}
 .vl-c.fs .vl-s{left:12px;top:calc(14px + env(safe-area-inset-top));font-size:14px}
 .vl-c.fs.ps .vl-p{display:block;font-size:64px}
-.vl-c.fs .vl-bar{z-index:4;height:4px}
+.vl-c.fs .vl-bar{display:none}
+.vl-seek{display:none}
+.vl-c.fs .vl-seek{display:block;position:absolute;z-index:6;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));height:28px;touch-action:none}
+.vl-seek i{position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:#F5A30A59}
+.vl-seek b{position:absolute;left:0;top:12px;height:4px;width:0;border-radius:2px;background:#F5A30A}
+.vl-seek u{position:absolute;top:6px;left:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#F5A30A}
 .vl-c.fs .vl-t{position:absolute;z-index:3;left:0;right:0;bottom:0;margin:0;padding:48px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#000c);color:#fff;font-size:16px;line-height:1.4;pointer-events:none;text-decoration:none}
 .vl-fx{position:absolute;z-index:5;right:12px;width:44px;height:44px;border:0;border-radius:50%;padding:0;background:#0009;color:#fff;font-size:20px;line-height:44px;cursor:pointer}
 .vl-fx.x{top:calc(12px + env(safe-area-inset-top))}
@@ -161,8 +167,14 @@ export async function mount(sec, S, still = () => false, given = null) {
   const ac = new AbortController(), on = { signal: ac.signal };
 
   const icon = () => { const c = cards[cur]; if (!c) return; c.querySelector(".vl-m").textContent = sound ? "🔊" : "🔇"; const b = c.querySelector(".vl-fx.snd"); if (b) b.textContent = sound ? "🔊" : "🔇"; };
-  const bar =(n, p) => { const b = cards[n]?.querySelector(".vl-bar"); if (b) b.style.width = `${Math.min(100, p * 100)}%`; };
-  const ytCmd = (f, func) => f.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
+  const bar =(n, p) => {
+    const w = `${Math.min(100, Math.max(0, p * 100))}%`;
+    const b = cards[n]?.querySelector(".vl-bar"); if (b) b.style.width = w;
+    const fill = cards[n]?.querySelector(".vl-seek b"), knob = cards[n]?.querySelector(".vl-seek u");
+    if (fill) fill.style.width = w;
+    if (knob) knob.style.left = w;
+  };
+  const ytCmd = (f, func, args = []) => f.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
   // Növbəti YouTube videosu qabaqcadan hazırlanır (sahib 2026-11-25: «video xəbərlərdə bəzi videolar (əsasən azərbaycan) 1-2 saniyəyə
   // açılır … gözqırpımı»). Ölçü (canlı sayt): oynadıcı hazır olsa da video axını yalnız «oynat»dan sonra gəlirdi — basışdan ilk kadra
   // 1,7 s (oynadıcı da yoxdursa 2,4 s). Hazır, amma seçilməmiş oynadıcı səssiz başladılır və ilk kadrda dayandırılır
@@ -293,6 +305,7 @@ export async function mount(sec, S, still = () => false, given = null) {
     }
     if (st === 0) next();
     else if (st === 1) f.classList.add("go");
+    if (i?.duration > 0) f._dur = i.duration;
     if (i?.duration > 0 && i.currentTime >= 0) bar(cur, i.currentTime / i.duration);
   }, on);
   const setSound = on => {
@@ -327,7 +340,19 @@ export async function mount(sec, S, still = () => false, given = null) {
     c.setAttribute("aria-modal", "true");
     c.setAttribute("aria-label", items[n].title);
     c.querySelector(".vl-v").setAttribute("aria-label", LABEL_FS);
-    c.insertAdjacentHTML("beforeend", `<button type="button" class="vl-fx x" aria-label="Bağla">✕</button><button type="button" class="vl-fx snd" aria-label="Səsi aç və ya bağla">${sound ? "🔊" : "🔇"}</button>`);
+    c.insertAdjacentHTML("beforeend", `<div class="vl-seek" role="slider" aria-label="Videoda yer" aria-valuemin="0" aria-valuemax="100"><i></i><b></b><u></u></div><button type="button" class="vl-fx x" aria-label="Bağla">✕</button><button type="button" class="vl-fx snd" aria-label="Səsi aç və ya bağla">${sound ? "🔊" : "🔇"}</button>`);
+    const seek = c.querySelector(".vl-seek");
+    const go = e => {
+      const t = e.changedTouches?.[0] || e.touches?.[0] || e;
+      const box = seek.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (t.clientX - box.left) / (box.width || 1)));
+      const f = players.get(n);
+      if (items[n].kind === "yt") { if (f?._dur) ytCmd(f, "seekTo", [p * f._dur, true]); }
+      else { const el = videoOf(f); if (el?.duration) el.currentTime = p * el.duration; }
+      bar(n, p);
+    };
+    seek.addEventListener("pointerdown", e => { seek.setPointerCapture?.(e.pointerId); go(e); e.stopPropagation(); });
+    seek.addEventListener("pointermove", e => { if (e.buttons) { go(e); e.stopPropagation(); } });
     history.pushState({ vlfs: 1 }, "");
     native = false;
     // Tam ekran sorğusu gec cavab verir: o vaxta qədər kart bağlanıbsa (✕, geri) brauzerin tam ekranından da çıxılır. Əvvəl closeFs o an
@@ -345,6 +370,7 @@ export async function mount(sec, S, still = () => false, given = null) {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     // Yerinə qayıdan kart iki kadr görünmür: geri düyməsi «giriş» sayılmır, kartın qayıtması CLS-ə yazılardı.
     c.style.visibility = "hidden";
+    c.querySelector(".vl-seek")?.remove();
     c.classList.remove("fs", "ps");
     ["role", "aria-modal", "aria-label"].forEach(a => c.removeAttribute(a));
     c.querySelectorAll(".vl-fx").forEach(b => b.remove());

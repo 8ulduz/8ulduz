@@ -820,9 +820,13 @@ function assFootage(p, tl, dlg) {
     return;
   }
   // Künc xətti: zəif iz başdan sona, üstündə dolan (gediş) — şaquli hissə və künc başdan doludur, üfüqi hissə video boyu sağa dolur.
-  const L2 = kuncXett(LF.lineX, b.lineTop, LF.lineY - (p.tamNitq?.shift || 0), LF.right), full = LF.lineX + LF.corner + LF.thick;
+  const y2 = LF.lineY - (p.tamNitq?.shift || 0);
+  const L2 = kuncXett(LF.lineX, b.lineTop, y2, LF.right), full = LF.lineX + LF.corner + LF.thick;
   dlg(2, 0, out + 0.3, "Shape", `{\\an7\\pos(0,0)\\p1\\bord0\\shad0\\1c${lit}\\1a&HA0&${fade}}${L2}`);
   dlg(2, 0, out + 0.3, "Shape", `{\\an7\\pos(0,0)\\p1\\bord0\\shad0\\1c${lit}\\clip(0,0,${full},${H})\\t(0,${ms(out)},\\clip(0,0,${LF.right},${H}))${fade}}${L2}`);
+  // Sarı nöqtə xəttin dolan ucunda gedir (qalınlıq 6, nöqtənin mərkəzi xəttin ortasındadır, başlığa dəymir).
+  const knobY = Math.round((y2 - LF.thick / 2) * 10) / 10;
+  dlg(2, 0, out + 0.3, "Shape", `{\\an5\\move(${full},${knobY},${LF.right},${knobY},0,${ms(out)})\\p1\\bord0\\shad0\\1c${lit}${fade}}${circle(8)}`);
   // Loqo şəkli («8ulduz.az») ffmpeg-də (logoAt) b.logoY-dədir; sonra bölmə nişanı (44 px loqo — nişan 28; qutusu loqodan LOGO_ARA aralı,
   // qutunun kənarı \bord8 — yazıdan 8 px).
   const lw = Math.round(LOGO.w * LF.logoH / LOGO.h);
