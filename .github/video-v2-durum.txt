@@ -37,4 +37,4 @@ v2 fetch: 48 namizəd (sahib 0, x 23, tg 27, ig 0, rss 848)
 v2 fetch: 48 namizəd (sahib 0, x 23, tg 27, ig 0, rss 848)
 v2 fetch: 47 namizəd (sahib 0, x 23, tg 25, ig 0, rss 848)
 v2 fetch: tg 27/42 kanal, ig 0/15 hesab (teleqrafaz 403), x 23 (isti 13), 4 dəq 0, rss 848
-v2 fetch: 48 namizəd (sahib 0, x 23, tg 27, ig 0, rss 848)
+v2 fetch: tg 27/42 kanal, ig 0/15 hesab (apaazerbaijan 403), x 23 (isti 13), 4 dəq 0, rss 848
