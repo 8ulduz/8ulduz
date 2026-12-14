@@ -131,7 +131,7 @@ async function kilidCanli(state, env, f, now, run) {
 }
 async function hazir(state, env, f, now) {
   const run = env.GITHUB_RUN_ID || "yerli";
-  const oz = state.kilid && String(state.kilid.run) === String(run) && now - Number(state.kilid.t) < 5 * 60e3;
+  const oz = state.kilid && String(state.kilid.run) === String(run) && now - Number(state.kilid.t) < 60e3;
   if (oz) return { ok: true };
   await uzaqAl(state, env, f);
   const k = await kilidCanli(state, env, f, now, run);
