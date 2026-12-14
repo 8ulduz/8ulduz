@@ -251,9 +251,9 @@ test("eyni mənbə daha köhnə vaxt daşıyırsa müddət uzanmır, köhnə nam
   const T = require("../.github/scripts/video-tekrar.cjs");
   const x = { id: "news", publishedAt: new Date(NOW).toISOString() };
   const articles = [{ id: "news", publishedAt: new Date(NOW - 240000).toISOString() }];
-  assert.equal(T.xeberSon(x, canli, { articles }), NOW);
+  assert.equal(T.xeberSon(x, canli, { articles }), NOW - 240000 + T.muddetMs(canli, false));
   const list = [0, NOW + 5, NOW - 240000, NOW - 239999].map(at => ({ at }));
-  assert.deepEqual(T.vaxtindaOlanlar(list, NOW, canli, () => {}), [list[3]]);
+  assert.deepEqual(T.vaxtindaOlanlar(list, NOW, canli, () => {}), [list[2], list[3]]);
   assert.equal(T.vaxtindaOlanlar(list, NOW, {}, () => {}), list);
 });
 
@@ -272,6 +272,28 @@ test("X-də təlim videosu xəbər deyil, 4 dəqiqə həddi hadisə, naməlum m�
   for(const a of [...rows.slice(1),{...x,tur:"kanal"},{...x,tecili:true},{...x,qaynar:true},{...x,xeberSon:NOW-1}])
     assert.ok(T.vaxtRedd(T.xeberSon(a,canli),NOW));
   assert.deepEqual(T.vaxtindaOlanlar([0,NOW+1,NaN].map(t=>({...pool[0],at:t})),NOW,canli,()=>{},true),[]);
+});
+
+test("vaxtı bilinməyən namizəd ilk görünmə təzədirsə hazırlığa keçir, saatlarla köhnə hadisə keçmir", () => {
+  const T = require("../.github/scripts/video-tekrar.cjs");
+  const env = { ...canli, AZ_YAS_DEQ: "180", DX_YAS_DEQ: "720", VIDEO_KOHNE_DEQ: "180" };
+  const log = () => {};
+  const fresh = { at: 0, gs: Math.floor((NOW - 2 * 60e3) / 1000), id: "t" };
+  const seenOld = { at: NaN, gs: Math.floor((NOW - 10 * 3600e3) / 1000), id: "k" };
+  const none = { at: 0, id: "b" };
+  const within = { at: NOW - 100 * 60e3, id: "y" };
+  const hours = { at: NOW - 6 * 3600e3, id: "s" };
+  assert.deepEqual(T.vaxtindaOlanlar([fresh, seenOld, none, within, hours], NOW, env, log), [fresh, within]);
+  const xFresh = { at: NOW - 200 * 60e3, c: "partlayış olub", x: { m: "xeber" } };
+  const xOld = { at: NOW - 20 * 3600e3, c: "partlayış olub", x: { m: "xeber" } };
+  assert.deepEqual(T.vaxtindaOlanlar([xFresh, xOld], NOW, env, log, true), [xFresh]);
+  assert.deepEqual(T.vaxtindaOlanlar([xFresh], NOW, { ...canli, DX_YAS_DEQ: "180" }, log, true), []);
+  const stale = { id: "stale", tur: "xeber", title: "Köhnə hadisə", source: "APA", sourceUrl: "https://apa.az/x", publishedAt: new Date(NOW - 6 * 3600e3).toISOString() };
+  assert.match(T.kohneRedd(stale, { now: NOW, env }), /köhnə hadisə/);
+  assert.ok(T.vaxtRedd(T.xeberSon(stale, env), NOW, env));
+  const gsOnly = { id: "gs", tur: "kanal", title: "Təzə", source: "Oxu.az", sourceUrl: "https://oxu.az/x", gs: Math.floor((NOW - 3 * 60e3) / 1000) };
+  assert.equal(T.kohneRedd(gsOnly, { now: NOW, env }), "");
+  assert.equal(T.vaxtRedd(T.xeberSon(gsOnly, env), NOW, env), "");
 });
 
 test("video-sahib.json: the five items lost on 02.12 carry «tekrar» (the coordinator's decision), the others do not", () => {

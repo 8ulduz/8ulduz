@@ -1055,7 +1055,7 @@ X-in gecikməsinin əsas hissəsi X yazıçısının hesab növbəsidir (hər Vi
 ### Növbə və paylaşım təsdiqi (12.12.2026)
 
 - Bot X nömrəsini, Telegram üçün `tg-…`, Instagram üçün `ig-…` açarını seçimdən nəticəyə qədər saxlayır. Paylaşım təsdiqlənəndə digər işdən gec gələn seçim həmin qeydi geri açmır.
-- Avtomatik X, dünya və kanal videolarında dərc vaxtı bilinməyən və ya ilk dərcdən dörd dəqiqəsi bitən namizədlər yükləmədən əvvəl çıxır. Başlıq yoxlanarkən müddət bitərsə yalnız həmin seçim geri alınır.
+- Avtomatik X, dünya və kanal videolarında hazırlıq həddi `AZ_YAS_DEQ` / `DX_YAS_DEQ`-dir (saatın zəmanəti bunu 180/720 dəqiqəyə açır) və `VIDEO_KOHNE_DEQ`-dən (180) daralmır. Dərc vaxtı yoxdursa namizəd ilk göründüyü an təzədirsə qalır; saatlarla əvvəl başqa yerdə çıxmış hadisə yenə düşür. Başlıq yoxlanarkən müddət bitərsə yalnız həmin seçim geri alınır.
 - Facebook və Instagram üzrə son 60 dəqiqənin həddi ayrı hesablanır. Hər hesabda ən çox dörd video gedir. Facebook-un iki siyahısında görünən eyni video bir dəfə sayılır.
 - Facebook emalı təsdiqləməyibsə və ya dərc sorğusunun cavabı itibsə, sistem uğur yazmır və dərhal yeni yükləmə planlamır. Növbənin sonrakı cəhdi yenə hesabdakı paylaşımları yoxlayır.
 - Yoxlama üçün `tests/sahib-paylasim.test.cjs`, `tests/tecili.test.cjs` və `tests/video-turkiye.test.cjs` sınaqlarını işlədin. Canlı işdə seçim, montaj, son yoxlama və hər şəbəkənin təsdiqini ayrı izləyin. İşin uğurla bitməsi təkbaşına paylaşımı təsdiqləmir.
