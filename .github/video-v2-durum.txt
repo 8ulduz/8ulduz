@@ -33,3 +33,4 @@ v2 fetch: tg 28/42 kanal, ig 0/15 hesab (oxuaz 403), x 14 (isti 13), 4 dəq 0, r
 v2 seri: 0/3 — sayılmadı quru=1 seçim=3023 təzə=0 ehtiyat=0 gələn=40 blok=3 köhnə=0 təkrar=0 qalan=6 son=tg-gencexeberaz/38260: təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 seri: 0/3 — sayılmadı quru=1 seçim=3080 təzə=0 ehtiyat=0 gələn=40 blok=3 köhnə=0 təkrar=0 qalan=6 son=tg-gencexeberaz/38260: təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 seri: 0/3 — sayılmadı quru=1 seçim=4934 təzə=0 ehtiyat=0 gələn=59 blok=3 köhnə=0 təkrar=0 qalan=6 son=tg-gencexeberaz/38260: təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 fetch: 70 namizəd (sahib 0, x 44, tg 28, ig 0, rss 853)
