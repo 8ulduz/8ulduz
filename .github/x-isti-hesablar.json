@@ -13,6 +13,7 @@
     { "a": "bosunatiklama", "n": "Boşuna Tıklama", "m": "xeber", "isti": 23 },
     { "a": "ChampionsLeague", "n": "UEFA Çempionlar Liqası", "m": "idman", "isti": 22 },
     { "a": "ConflictTR", "n": "Conflict", "m": "xeber", "isti": 21 },
-    { "a": "LFC", "n": "Liverpool FC", "m": "idman", "isti": 19 }
+    { "a": "LFC", "n": "Liverpool FC", "m": "idman", "isti": 19 },
+    { "a": "Reportaj_biz", "n": "Reportaj.biz", "m": "xeber" }
   ]
 }
