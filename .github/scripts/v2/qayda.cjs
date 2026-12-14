@@ -128,13 +128,26 @@ function pencereKenar(x, now, goren, articles) {
   if (tezePenceresinde(yas)) return "";
   return `təzə pəncərədən kənar: ${Math.round(yas / 1000)} s (hədd ${TEZE_MAX_SAN} s)`;
 }
+function secimHovuzu(list, now, rss = []) {
+  const yas = x => now - ilkVaxt(x, now, x._ilk, rss);
+  const sirali = [...list].sort((a, b) => ilkVaxt(a, now, a._ilk, rss) - ilkVaxt(b, now, b._ilk, rss));
+  const eyni = [];
+  for (const x of sirali) {
+    if (eyni.some(y => eyniBasliq(x.title || x.text, y.title || y.text))) continue;
+    eyni.push(x);
+  }
+  const teze = eyni.filter(x => !xeberdir(x) || tezePenceresinde(yas(x)));
+  if (teze.length) return { list: teze, ehtiyat: false };
+  const xeber = eyni.filter(xeberdir).sort((a, b) => yas(a) - yas(b));
+  return { list: xeber.length ? [xeber[0]] : eyni.slice(0, 1), ehtiyat: xeber.length > 0 };
+}
 function siraQur(list, state, now) {
   const ceza = x => (hecm(state, now, { tecili: x._tecili, sahib: Boolean(x.sahib), kino: Boolean(x.kino) }) ? 1 : 0) + (x.kino && kinoYeri(state, now) ? 1 : 0);
   const vaxt = x => { const t = Date.parse(x.publishedAt || ""); return Number.isFinite(t) ? t : Number(x._ilk) || 0; };
-  return [...list].sort((a, b) => PILLE.indexOf(a._pille || pilleOf(a)) - PILLE.indexOf(b._pille || pilleOf(b)) || ceza(a) - ceza(b) || vaxt(b) - vaxt(a));
+  return [...list].sort((a, b) => PILLE.indexOf(a._pille || pilleOf(a)) - PILLE.indexOf(b._pille || pilleOf(b)) || ceza(a) - ceza(b) || vaxt(a) - vaxt(b));
 }
 module.exports = {
   TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, GUNDE, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
-  xeberdir, baku, eyniBasliq, teze, tezePenceresinde, ilkVaxt, pencereKenar, tecilidir, tekrar, gunSay, hecm, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
+  xeberdir, baku, eyniBasliq, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, gunSay, hecm, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
   azMenbe, pilleOf, siraQur,
 };

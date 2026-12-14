@@ -62,12 +62,13 @@ async function boru(opts = {}) {
     else if ((s = VE.blokSebebi(x, { env, state: { emn: state.emn } }))) nov = "blok";
     else if (!VE.istisnaVar(x, env) && (s = siyaset(x))) { nov = "blok"; if (!/oxunmadı/.test(s)) H.qeydEmn(state, x.id, s, "siyasi", now); }
     else if ((s = Q.teze(x, now, ilk, rss))) nov = "kohne";
-    else if ((s = Q.pencereKenar(x, now, ilk, rss))) nov = "kohne";
     else if ((s = Q.tekrar({ ...x, title: x.title || x.text }, state, now))) nov = "tekrar";
     if (s) { hovuz[nov] = (hovuz[nov] || 0) + 1; hesabat.skip.push({ id: x.id, sebeb: s }); setir(log, "skip", `${x.id} — ${s}`, env); continue; }
     x._ilk = ilk; x._tecili = Q.tecilidir(x, now, ilk); x._pille = Q.pilleOf(x); hovuz[x._pille] += 1; kecen.push(x);
   }
-  const sira = Q.siraQur(kecen, state, now);
+  const hovuzSir = Q.secimHovuzu(kecen, now, rss);
+  hesabat.ehtiyat = hovuzSir.ehtiyat;
+  const sira = Q.siraQur(hovuzSir.list, state, now);
   hovuz.qalan = sira.length;
   hesabat.hovuz = hovuz;
   hesabat.secimMs = Date.now() - basSec;

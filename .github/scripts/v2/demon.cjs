@@ -12,7 +12,7 @@ const { setir } = require("./log.cjs");
 
 const SERI = 3;
 function yaxsiQuru(h) {
-  return Boolean(h && h.quru && h.secimMs <= Q.SECIM_MS && h.teze && h.gecikmeMs <= Q.TEZE_MAX_SAN * 1000);
+  return Boolean(h && h.quru && h.secimMs <= Q.SECIM_MS && (h.teze || h.ehtiyat));
 }
 function gozle(ms) { return new Promise(r => setTimeout(r, Math.max(0, ms))); }
 
@@ -66,7 +66,7 @@ async function novbeti(env = process.env, f = globalThis.fetch) {
 }
 const DURUM = ".github/video-v2-durum.txt";
 let sonDurum = 0, sonLent = 0;
-function gorunen(s) { return /v2 (canli|post|gecikme|geri):/.test(s) || /v2 seri: [1-9]/.test(s); }
+function gorunen(s) { return /v2 (canli|post|gecikme|geri|seri|fetch):/.test(s); }
 function lentYenile(env = process.env) {
   if (env.GITHUB_ACTIONS !== "true" || Date.now() - sonLent < 30000) return;
   sonLent = Date.now();
