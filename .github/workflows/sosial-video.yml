@@ -1112,7 +1112,10 @@ jobs:
           VIDEO_V2_CANLI: ${{ vars.VIDEO_V2_CANLI }}
           VIDEO_SONRA: ${{ vars.VIDEO_SONRA }}
           GH_TOKEN: ${{ github.token }}
-        run: node .github/scripts/sosial-video.cjs paylas video-out
+        run: |
+          rejim=$(git fetch --depth 1 origin video-v2-durum:refs/remotes/origin/video-v2-durum >/dev/null 2>&1 && git show origin/video-v2-durum:.github/video-v2-rejim 2>/dev/null || true)
+          if [ "$rejim" = canli ]; then export VIDEO_V2_CANLI=1; fi
+          node .github/scripts/sosial-video.cjs paylas video-out
       # Paylaşım nəzarətçisi (paylasim-nezaret.yml) paylaşımdan dərhal sonra: hesablara çıxan postları platformanın özündən yoxlayır.
       - name: Nəzarətçini çağır
         if: steps.paylas.outcome == 'success' && github.ref == 'refs/heads/main'

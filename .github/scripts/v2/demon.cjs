@@ -85,20 +85,13 @@ async function durumYaz(env, s, f = globalThis.fetch) {
   if (!token) return;
   const repo = env.VIDEO_V2_REPO || "8ulduz/8ulduz";
   const setr = String(s).replace(/\s+/g, " ").slice(0, 500);
-  const url = `https://api.github.com/repos/${repo}/contents/${DURUM}`;
-  const headers = { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "content-type": "application/json", "user-agent": "8ulduz-video-v2" };
   try {
-    for (let i = 0; i < 3; i++) {
-      const varOlan = await f(`${url}?ref=main`, { headers });
-      const evvel = varOlan.ok ? await varOlan.json().catch(() => ({})) : {};
-      let kohne = "";
-      if (evvel.content) { try { kohne = Buffer.from(String(evvel.content).replace(/\n/g, ""), "base64").toString("utf8"); } catch { kohne = ""; } }
-      const metn = `${kohne}${setr}\n`.split("\n").filter(Boolean).slice(-40).join("\n") + "\n";
-      const body = { message: "Video v2 vəziyyəti", content: Buffer.from(metn).toString("base64"), branch: "main" };
-      if (evvel.sha) body.sha = evvel.sha;
-      const put = await f(url, { method: "PUT", headers, body: JSON.stringify(body) });
-      if (put.status !== 409) return;
-    }
+    const varOlan = await f(`https://api.github.com/repos/${repo}/contents/${DURUM}?ref=video-v2-durum`, { headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "user-agent": "8ulduz-video-v2" } });
+    const evvel = varOlan.ok ? await varOlan.json().catch(() => ({})) : {};
+    let kohne = "";
+    if (evvel.content) { try { kohne = Buffer.from(String(evvel.content).replace(/\n/g, ""), "base64").toString("utf8"); } catch { kohne = ""; } }
+    const metn = `${kohne}${setr}\n`.split("\n").filter(Boolean).slice(-40).join("\n") + "\n";
+    await K.metnYaz(f, token, repo, DURUM, metn, "Video v2 vəziyyəti");
   } catch { /* vəziyyət yazılmasa da dövrə davam edir */ }
 }
 function jurnal(env, s) {

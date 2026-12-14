@@ -20,18 +20,40 @@ async function deyisen(f, token, repo, deyer) {
   return { ok: false, status: patch.status };
 }
 
-async function faylYaz(f, token, repo, metn) {
-  const url = `https://api.github.com/repos/${repo}/contents/${FAYL}`;
+async function faylPut(f, token, repo, yol, metn, branch, mesaj) {
+  const url = `https://api.github.com/repos/${repo}/contents/${yol}`;
+  let son = { ok: false, status: 0 };
   for (let cehd = 0; cehd < 3; cehd++) {
-    const varOlan = await f(`${url}?ref=main`, { headers: basliq(token) });
+    const varOlan = await f(`${url}?ref=${encodeURIComponent(branch)}`, { headers: basliq(token) });
     const evvel = varOlan.ok ? await oxuJSON(varOlan) : {};
-    const body = { message: metn === "canli" ? "Video v2 canlıdır" : "Video v2 quru rejimə qayıtdı", content: Buffer.from(metn + "\n").toString("base64"), branch: "main" };
+    const body = { message: mesaj, content: Buffer.from(metn).toString("base64"), branch };
     if (evvel.sha) body.sha = evvel.sha;
     const put = await f(url, { method: "PUT", headers: basliq(token), body: JSON.stringify(body) });
-    const ok = put.status === 200 || put.status === 201;
-    if (ok || put.status !== 409 || cehd === 2) return { ok, status: put.status };
+    son = { ok: put.status === 200 || put.status === 201, status: put.status };
+    if (son.ok || put.status !== 409) return son;
   }
-  return { ok: false, status: 409 };
+  return son;
+}
+async function budaqHazir(f, token, repo) {
+  const headers = basliq(token);
+  const varRef = await f(`https://api.github.com/repos/${repo}/git/ref/heads/video-v2-durum`, { headers });
+  if (varRef.ok) return true;
+  const main = await f(`https://api.github.com/repos/${repo}/git/ref/heads/main`, { headers });
+  const sha = main.ok ? (await oxuJSON(main))?.object?.sha : "";
+  if (!sha) return false;
+  const post = await f(`https://api.github.com/repos/${repo}/git/refs`, { method: "POST", headers, body: JSON.stringify({ ref: "refs/heads/video-v2-durum", sha }) });
+  return post.status === 201 || post.ok === true;
+}
+async function metnYaz(f, token, repo, yol, metn, mesaj) {
+  const main = await faylPut(f, token, repo, yol, metn, "main", mesaj);
+  if (main.ok) return main;
+  if (!(await budaqHazir(f, token, repo))) return main;
+  const budaq = await faylPut(f, token, repo, yol, metn, "video-v2-durum", mesaj);
+  return budaq.ok ? budaq : main;
+}
+async function faylYaz(f, token, repo, metn) {
+  const mesaj = metn === "canli" ? "Video v2 canlıdır" : "Video v2 quru rejimə qayıtdı";
+  return metnYaz(f, token, repo, FAYL, metn.endsWith("\n") ? metn : metn + "\n", mesaj);
 }
 
 const KOHNE_ISLER = ["sosial-video.yml", "video-yeniden.yml"];
@@ -71,4 +93,4 @@ async function yaz(rejim, { env = process.env, fetch: f = globalThis.fetch, log 
   if (log) log(`v2 kecid: ${ok ? metn : sebeb}`);
   return { ok, sebeb, deyisen: dey.status, fayl: fayl.status };
 }
-module.exports = { yaz, deyisen, faylYaz, kohneIsiLegv };
+module.exports = { yaz, deyisen, faylYaz, metnYaz, kohneIsiLegv };
