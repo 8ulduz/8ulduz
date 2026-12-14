@@ -85,7 +85,7 @@ function blur(ortuk) {
 function gedisVf(dur) {
   const d = Math.max(0.2, Number(dur) || 1);
   const x = 106, y = 1608, w = 774, h = 6;
-  const iz = `drawbox=x=${x}:y=${y}:w=${w}:h=${h}:color=0xF5A30A@0.35:t=fill`;
+  const iz = `drawbox=x=${x}:y=${y}:w=${w}:h=${h}:color=white@0.30:t=fill`;
   const dol = `drawbox=x=${x}:y=${y}:w='max(1\\,${w}*t/${d})':h=${h}:color=0xF5A30A@1:t=fill`;
   return { iz, dol, x, y, w, h, d };
 }
@@ -111,14 +111,50 @@ function renderArgs({ file, out, subs = "", ortuk = [], trim = 0, font = "", dur
   args.push("-map", "0:a:0?", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-metadata", "comment=8ulduz.az", out);
   return args;
 }
+// Köhnə montajın aşağı bloku (loqo, XƏBƏR nişanı, başlıq, gediş xətti). Xəttin dolması video-xeber.cjs-dədir.
+function altBlok(title, duration, dest) {
+  let V;
+  try { V = require("../video-xeber.cjs"); } catch { return null; }
+  let p;
+  try { p = V.prepare({ title, text: title, category: "xeber", bolme: "Xəbər" }, { footage: true }); } catch { return null; }
+  const d = Math.max(0.5, Number(duration) || 1);
+  const tl = { duration: d, head: [0, 0.35], lead: 0.35, chunks: [], outro: [d, d], cumle: 0, voiceCut: null };
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, V.ass(p, tl));
+  const b = V.blok(p);
+  const fonts = path.join(__dirname, "../fonts");
+  return { ass: dest, logoY: b.logoY, logo: path.join(path.resolve(__dirname, "../../.."), V.LOGO.file), logoH: V.LF.logoH, textX: V.LF.textX, fonts: fs.existsSync(fonts) ? fonts : "" };
+}
 function render(o, run = spawnSync) {
   let duration = Number(o.duration) || 0;
   if (!(duration > 0) && o.file && fs.existsSync(o.file)) {
     const info = probe(o.file, run);
     duration = Number(info?.duration) || 0;
   }
-  const args = renderArgs({ ...o, duration: 0 });
-  if (duration > 0) {
+  if (o.trim > 0) duration = Math.min(duration || Number(o.trim), Number(o.trim));
+  const alt = o.title && duration > 0 ? altBlok(o.title, duration, path.join(path.dirname(o.out || "."), "alt.ass")) : null;
+  const altVar = Boolean(alt && fs.existsSync(alt.logo));
+  const args = renderArgs({ ...o, font: altVar ? "" : o.font, duration: 0 });
+  if (altVar) {
+    const at = args.indexOf("-i") + 2;
+    args.splice(at, 0, "-loop", "1", "-i", alt.logo);
+    const fonts = alt.fonts ? `:fontsdir=${filterYol(alt.fonts)}` : "";
+    const ass = `ass=${filterYol(alt.ass)}:shaping=simple${fonts}`;
+    const logo = `[1:v]scale=-1:${alt.logoH}:flags=lanczos,format=rgba[lg]`;
+    const qoy = chain => `${chain},${ass}[t];${logo};[t][lg]overlay=${alt.textX}:${Math.round(alt.logoY)}:format=auto[vout]`;
+    const vi = args.indexOf("-vf");
+    const fi = args.indexOf("-filter_complex");
+    if (vi >= 0) {
+      args.splice(vi, 2, "-filter_complex", `[0:v]${qoy(args[vi + 1])}`);
+      for (let i = 0; i < args.length; i++) if (args[i] === "-map" && args[i + 1] === "0:v:0") args[i + 1] = "[vout]";
+    } else if (fi >= 0) {
+      const m = args[fi + 1].match(/\[(v\d+|vout)\]$/);
+      if (m) {
+        args[fi + 1] = args[fi + 1].replace(new RegExp(`\\[${m[1]}\\]$`), "[vpre]") + `;[vpre]${ass}[t];${logo};[t][lg]overlay=${alt.textX}:${Math.round(alt.logoY)}:format=auto[vout]`;
+        for (let i = 0; i < args.length; i++) if (args[i] === "-map" && args[i + 1] === `[${m[1]}]`) args[i + 1] = "[vout]";
+      }
+    }
+  } else if (duration > 0) {
     const g = gedisVf(duration);
     const at = args.indexOf("-i") + 2;
     args.splice(at, 0, "-f", "lavfi", "-i", `color=c=0xF5A30A:s=16x16:r=30:d=${g.d},format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='if(lte(hypot(X-7.5,Y-7.5),8),255,0)'`);
@@ -130,7 +166,10 @@ function render(o, run = spawnSync) {
       args.splice(vi, 2, "-filter_complex", `[0:v]${chain}[vbar];[vbar]${knob}[vout]`);
       for (let i = 0; i < args.length; i++) if (args[i] === "-map" && args[i + 1] === "0:v:0") args[i + 1] = "[vout]";
     } else if (fi >= 0) {
-      args[fi + 1] = args[fi + 1].replace(/\[vout\]$/, "[vbar]") + `;[vbar]${knob}[vout]`;
+      const m = args[fi + 1].match(/\[(v\d+|vout)\]$/);
+      const son = m ? m[1] : "vout";
+      args[fi + 1] = args[fi + 1].replace(new RegExp(`\\[${son}\\]$`), "[vbar]") + `;[vbar]${g.iz},${g.dol}[vdol];[vdol]${knob}[vout]`;
+      for (let i = 0; i < args.length; i++) if (args[i] === "-map" && (args[i + 1] === `[${son}]` || args[i + 1] === "0:v:0")) args[i + 1] = "[vout]";
     }
   }
   const r = run("ffmpeg", args, { timeout: 120000 });
