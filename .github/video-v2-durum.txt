@@ -37,4 +37,4 @@ v2 post: 2129222818156175598 — Futboldakı ən hörmətsiz penaltilər — fac
 v2 fetch: sahib növbəsi 50
 v2 fetch: tg 13/42 kanal, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 31 (isti 13), 4 dəq 1, rss 854
 v2 post: facebook — https://www.facebook.com/reel/1136049239195993
-v2 post: youtube — hsYU3ANlUoI
+v2 merhele: 2129455807666245807 — aşkar 719181 s, endirmə 0 s, tərcümə 8 s, montaj 5 s, yükləmə 45 s, cəmi 719242 s
