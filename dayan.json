@@ -1,6 +1,6 @@
 {
  "v": 1,
- "yenilendi": 1797281569,
+ "yenilendi": 1797281860,
  "qv": 2,
  "bloklar": [
   {
@@ -261,7 +261,7 @@
   {
    "acar": "tezlik:facebook:1801140907846946",
    "tip": "fasile",
-   "bitir": 1797285169,
+   "bitir": 1797285460,
    "sebeb": "facebook: 60 dəqiqədə 6 video (hədd 5)",
    "postlar": [
     "https://www.facebook.com/reel/1801140907846946/",
@@ -272,6 +272,94 @@
     "https://www.facebook.com/reel/2075952303119547/"
    ],
    "t": 1797281569
+  },
+  {
+   "acar": "iz:youtube:vSvfKv-kW68:gGoaBqJ6vgg",
+   "tip": "iz",
+   "bitir": 1797368040,
+   "iz": {
+    "ad": [
+     "melan",
+     "tramp",
+     "mayam"
+    ],
+    "b": [
+     "melan",
+     "tramp"
+    ],
+    "z": [
+     [
+      "melan",
+      "tramp"
+     ],
+     [
+      "melan",
+      "tramp"
+     ],
+     [
+      "melan",
+      "tramp"
+     ],
+     [
+      "melan",
+      "tramp"
+     ],
+     [
+      "melan",
+      "tramp"
+     ],
+     [
+      "melan",
+      "tramp"
+     ]
+    ]
+   },
+   "sebeb": "youtube: eyni hadisə 85 dəqiqə arayla (ortaq adlar: melan, tramp); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.youtube.com/shorts/vSvfKv-kW68",
+    "https://www.youtube.com/shorts/gGoaBqJ6vgg"
+   ],
+   "t": 1797281860
+  },
+  {
+   "acar": "iz:instagram:18138446062706088:18114629123223871",
+   "tip": "iz",
+   "bitir": 1797368001,
+   "iz": {
+    "ad": [
+     "melan",
+     "tramp",
+     "mayam"
+    ],
+    "b": [
+     "melan",
+     "tramp"
+    ],
+    "z": [
+     [
+      "melan",
+      "tramp"
+     ],
+     [
+      "melan",
+      "tramp"
+     ],
+     [
+      "melan",
+      "tramp"
+     ],
+     [
+      "melan",
+      "tramp"
+     ]
+    ]
+   },
+   "sebeb": "instagram: eyni hadisə 85 dəqiqə arayla (ortaq adlar: melan, tramp); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.instagram.com/reel/Dg8NEtnTFlZ/",
+    "https://www.instagram.com/reel/Dg8WyL2yEjL/"
+   ],
+   "t": 1797281860
   }
  ],
  "gorulen": {
@@ -298,6 +386,9 @@
   "iz:youtube:pcbS2RqcwjE:faSwwB13p9I": 1797281303,
   "iz:facebook:1147194344827842:1870302200767336": 1797281569,
   "tezlik:facebook:1801140907846946": 1797281569,
-  "tezlik:youtube:r2q9dQyVdjs": 1797281569
+  "tezlik:youtube:r2q9dQyVdjs": 1797281569,
+  "iz:youtube:vSvfKv-kW68:gGoaBqJ6vgg": 1797281860,
+  "iz:instagram:18138446062706088:18114629123223871": 1797281860,
+  "tezlik:instagram:17966193851996777": 1797281860
  }
 }
