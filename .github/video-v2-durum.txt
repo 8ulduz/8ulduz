@@ -37,4 +37,4 @@ v2 fetch: 38 namizəd (sahib 0, x 14, tg 25, ig 0, rss 806)
 v2 post: facebook — https://www.facebook.com/reel/986771307620589
 v2 post: instagram — https://www.instagram.com/reel/Dg7WyDfhX8W/
 v2 gecikme: tg-Axaraz/143547 — 157 s, təzə facebook=https://www.facebook.com/reel/986771307620589 instagram=https://www.instagram.com/reel/Dg7WyDfhX8W/ youtube=https://youtu.be/cEj5x5SN_HA
-v2 fetch: 51 namizəd (sahib 0, x 27, tg 25, ig 0, rss 874)
+v2 fetch: tg 25/42 kanal, ig 0/15 hesab (oxuaz 403), x 27 (isti 13), 4 dəq 1, rss 874
