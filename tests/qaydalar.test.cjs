@@ -43,6 +43,7 @@ test("qayda mətnləri eyni rəqəmləri daşıyır", () => {
     assert.match(t, /sahibin növbəsindən əvvəl/);
     assert.match(t, /Yazıda keçid yoxdur/);
     assert.match(t, /saytına baxın/);
+    assert.match(t, /son 3 saatın Azərbaycan xəbəri/);
     assert.match(t, /Təsdiq/);
     assert.match(t, /Rədd/);
     assert.match(t, /Hava təsdiqsiz gedir/);

@@ -51,7 +51,7 @@ function qeydPost(state, x, now, nets) {
     if (!varOlan.title && x.title) varOlan.title = String(x.title).slice(0, 180);
     if (!varOlan.hadise) varOlan.hadise = Q.hadisə(x);
   } else {
-    state.posted.push({ id, t, title: String(x.title || "").slice(0, 180), hash: String(x.hash || ""), hadise: Q.hadisə(x), nov: x.nov || "", az: Q.azHadise(x) === true, nets: nets || [] });
+    state.posted.push({ id, t, title: String(x.title || "").slice(0, 180), hash: String(x.hash || ""), hadise: Q.hadisə(x), nov: x.nov || "", az: Q.azSayilir(x), nets: nets || [] });
   }
   if (x.hash && !(state.hash || []).includes(String(x.hash))) state.hash.push(String(x.hash));
   if (x.kino && !varOlan) state.kino.push({ id, t, film: String(x.film || x.title || "").slice(0, 120) });
@@ -130,8 +130,10 @@ async function kilidCanli(state, env, f, now, run) {
   return k;
 }
 async function hazir(state, env, f, now) {
-  await uzaqAl(state, env, f);
   const run = env.GITHUB_RUN_ID || "yerli";
+  const oz = state.kilid && String(state.kilid.run) === String(run) && now - Number(state.kilid.t) < 5 * 60e3;
+  if (oz) return { ok: true };
+  await uzaqAl(state, env, f);
   const k = await kilidCanli(state, env, f, now, run);
   if (k) return { ok: false, sebeb: k };
   kilidTut(state, run, now);

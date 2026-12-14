@@ -325,8 +325,10 @@ test("4 dəqiqədən köhnə video paylaşılmır", async () => {
   fs.writeFileSync(mp4, Buffer.alloc(8));
   const log = [];
   let posted = 0;
+  const dolu = H.bos();
+  for (let i = 0; i < 6; i++) dolu.posted.push({ id: "az" + i, t: Math.floor(NOW / 1000) - 120, az: true, title: "tam ayrı mövzu nömrə " + i + " xəbəri" });
   await boru({
-    state: H.bos(), dir, now: NOW, saat: () => NOW + 400000, env: { VIDEO_V2_CANLI: "1", VIDEO_YAZI: "0" }, log: s => log.push(s),
+    state: dolu, dir, now: NOW, saat: () => NOW + 400000, env: { VIDEO_V2_CANLI: "1", VIDEO_YAZI: "0" }, log: s => log.push(s),
     topla: async () => ({ namized: [xeber()], rss: [], say: {} }),
     siyaset: () => "", eman: { istisnaVar: () => false, blokSebebi: () => "" }, tekrar: { silinibOxu: () => [], silinibTekrar: () => "" },
     endir: async (_u, dest) => { fs.copyFileSync(mp4, dest); return { ok: true }; },
@@ -470,6 +472,10 @@ test("vəziyyət yalnız video-v2-durum budağına və vaxt həddi ilə yazılı
   assert.equal(r.ok, true);
   assert.ok(calls.some(c => c.method === "PUT" && c.branch === "video-v2-durum"));
   assert.equal(calls.some(c => c.method === "PUT" && c.branch === "main"), false);
+  const once = calls.length;
+  const ikinci = await D.durumYaz({ GITHUB_ACTIONS: "true", GITHUB_TOKEN: "tokentokentoken", VIDEO_V2_REPO: "8ulduz/8ulduz" }, "v2 fetch: tg 2/2 kanal", f);
+  assert.equal(ikinci.cached, true);
+  assert.equal(calls.length, once, "adi fetch sətri 3 dəqiqə dolmadan GitHub-a yazılmır");
 });
 
 test("seçim şəbəkəni gözləmir və eyni ünvana təkrar sorğu vurmur", async () => {
@@ -633,6 +639,37 @@ test("Azərbaycan xəbəri yerlidir; xarici hadisə və hava ayrıdır", () => {
   assert.equal(Q.azPay({ posted: st.posted.slice(0, 6).map(p => ({ ...p, az: true })) }).lazim, false);
 });
 
+test("kvota boşdursa 4 dəqiqəni keçmiş Azərbaycan xəbəri sahibdən əvvəl gedir", async () => {
+  const az = xeber({ id: "tg-quba", nov: "tg", az: true, publishedAt: new Date(NOW - 10 * 60e3).toISOString(), title: "Qubada piyada vurulub, maşın dayanıb", text: "Qubada piyada vurulub, maşın dayanıb" });
+  const sahib = xeber({ id: "sahib-1", sahib: true, nov: "sahib", m: "xeber", publishedAt: new Date(NOW - 30e3).toISOString(), title: "Sahibin göndərdiyi futbol anı burada", text: "Sahibin göndərdiyi futbol anı burada" });
+  const h = Q.secimHovuzu([sahib, az], NOW, [], H.bos());
+  assert.equal(h.list[0].id, "tg-quba");
+  assert.equal(h.kvotaAz > 0, true);
+  const dolu = H.bos();
+  for (let i = 0; i < 6; i++) dolu.posted.push({ id: "p" + i, t: 1, az: true });
+  assert.equal(Q.secimHovuzu([sahib, az], NOW, [], dolu).list[0].id, "sahib-1");
+  const xar = xeber({ id: "tg-praqa", nov: "tg", az: true, publishedAt: new Date(NOW - 8 * 60e3).toISOString(), title: "Praqada Ferrari avtobusu dayanacağına çırpıldı", text: "Praqada Ferrari avtobusu dayanacağına çırpıldı" });
+  assert.equal(Q.secimHovuzu([sahib, xar], NOW, [], H.bos()).list[0].id, "sahib-1");
+  const dir = tmp();
+  const mp4 = path.join(dir, "src.mp4");
+  fs.writeFileSync(mp4, Buffer.alloc(32));
+  const posted = [];
+  const log = [];
+  const r = await boru({
+    state: H.bos(), dir, now: NOW, saat: () => NOW, env: { VIDEO_V2_CANLI: "1", VIDEO_YAZI: "0" }, log: s => log.push(s),
+    topla: async () => ({ namized: [sahib, az], rss: [], say: { sahib: 1, tg: 1 } }),
+    siyaset: () => "", eman: { istisnaVar: () => false, blokSebebi: () => "" }, tekrar: { silinibOxu: () => [], silinibTekrar: () => "" },
+    endir: async (_u, dest) => { fs.copyFileSync(mp4, dest); return { ok: true }; },
+    probe: () => ({ duration: 4, audio: false, width: 1080, height: 1920 }), kadrlar: () => [mp4], hereket: () => false, hash: () => "hash-quba",
+    render: ({ out }) => { fs.writeFileSync(out, Buffer.alloc(64)); return { ok: true }; },
+    sorgu: async () => ({ red: "", goruntu: "video", tesvir: "Qubada piyada vurulub, maşın dayanıb.", basliq: "Qubada piyada vurulub, maşın dayanıb", kino: false, film: "", ortuk: [] }),
+    paylas: async () => { posted.push("facebook"); return [{ net: "facebook", id: "1", link: "https://www.facebook.com/reel/1" }]; },
+  });
+  assert.equal(r.secildi, "tg-quba");
+  assert.deepEqual(posted, ["facebook"]);
+  assert.equal(log.some(s => /4 dəqiqə həddi/.test(s)), false);
+});
+
 test("təzə Azərbaycan xəbəri xarici xəbərdən öndədir", () => {
   const xar = xeber({ id: "praqa", publishedAt: new Date(NOW - 30e3).toISOString(), title: "Praqada Ferrari avtobusu dayanacağına çırpıldı", text: "Praqada Ferrari avtobusu dayanacağına çırpıldı" });
   const az = xeber({ id: "baki", publishedAt: new Date(NOW - 60e3).toISOString(), title: "Bakıda yol çöküb, maşın çuxurda qalıb", text: "Bakıda yol çöküb" });
@@ -716,7 +753,7 @@ test("sahib növbəsi sahib-novbe/video-sahib.json-dandır və köhnə tapşır�
   const tesdiq = [];
   const links = [{ net: "facebook", id: "1", link: "https://www.facebook.com/reel/1" }, { net: "youtube", id: "abc", link: "https://youtu.be/abc" }];
   const h = await boru({
-    state, dir: out, now: NOW, env: { VIDEO_V2_CANLI: "1", VIDEO_YAZI: "1" }, log() {},
+    state, dir: out, root: out, now: NOW, env: { VIDEO_V2_CANLI: "1", VIDEO_YAZI: "1" }, log() {},
     topla: async () => ({ namized: [t.namized[0]], rss: [], say: { sahib: 1, x: 0, tg: 0, ig: 0, rss: 0 } }),
     siyaset: () => "", eman: { istisnaVar: () => false, blokSebebi: () => "" }, tekrar: { silinibOxu: () => [], silinibTekrar: () => "" },
     endir: async (_u, dest) => { fs.copyFileSync(mp4, dest); return { ok: true }; },
