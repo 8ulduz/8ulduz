@@ -1,4 +1,3 @@
-v2 mix: az 0/10 (hədd 6/10)
 v2 sec: demon başladı
 v2 mix: az 0/10 (hədd 6/10)
 v2 sahib: rədd səbəbi göndərildi
@@ -38,3 +37,4 @@ v2 fetch: tg 11/42 kanal, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qoru
 v2 fetch: sahib növbəsi 50
 v2 fetch: tg 11/42 kanal, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 24 (isti 13), 4 dəq 0, rss 875
 v2 fetch: sahib növbəsi 50
+v2 fetch: tg 11/42 kanal, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 24 (isti 13), 4 dəq 0, rss 875
