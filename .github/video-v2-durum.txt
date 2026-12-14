@@ -1,27 +1,5 @@
 v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
 v2 fetch: sahib növbəsi 52
-v2 fetch: tg 42/42 kanal, video 17, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 22 (isti 13), 4 dəq 1, rss 700
-v2 fetch: 54 namizəd (sahib 16, x 22, tg 17, ig 0, rss 700)
-v2 skip: tg-modern_azz/96470 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: tg-oxuaze/203495 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: tg-xqazeti/42212 — eyni video 39 dəq əvvəl
-v2 skip: tg-mediaaznews/217979 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: 2132461055221579853 — təhlükəsizlik rəddi yapışıqdır (qan)
-v2 skip: tg-reportnewsaz/197880 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: tg-gencexeberaz/38266 — eyni video 25 dəq əvvəl
-v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
-v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq)
-v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
-v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 mix: az 2/10 (hədd 6/10)
-v2 az: 8 namizəd: tg-modern_azz/96470 4dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-oxuaze/203495 13dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2132475157679612408 93dəq keçdi | tg-reportnewsaz/197880 157dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-lent_az/84593 231dəq keçdi | tg-ikisahil/50829 244dəq keçdi | tg-gencexeberaz/38266 280dəq eyni video 25 dəq əvvəl | 2130679859773059308 7227dəq keçdi
-v2 secim: 4460 ms — gələn 54, blok 7, köhnə 0, təkrar 4, sahib 12, təcili 0, az 2, dünya 29, geniş 0, 4dəq-az 0, kvota-az 2
-v2 sec: tg-ikisahil/50829 — az
-v2 skip: tg-ikisahil/50829 — eyni media hash
-v2 sec: tg-lent_az/84593 — az
-v2 skip: tg-lent_az/84593 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
-v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
-v2 fetch: sahib növbəsi 52
 v2 fetch: tg 42/42 kanal, video 18, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 22 (isti 13), 4 dəq 2, rss 700
 v2 fetch: 55 namizəd (sahib 16, x 22, tg 18, ig 0, rss 700)
 v2 skip: tg-haqqin_azz/219792 — xarici mənbədən Azərbaycan və ya rəhbərlik
@@ -38,3 +16,25 @@ v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 mix: az 2/10 (hədd 6/10)
 v2 az: 8 namizəd: tg-modern_azz/96470 4dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-oxuaze/203495 13dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2132475157679612408 94dəq keçdi | tg-reportnewsaz/197880 157dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-lent_az/84593 231dəq keçdi | tg-ikisahil/50829 244dəq keçdi | tg-gencexeberaz/38266 280dəq eyni video 25 dəq əvvəl | 2130679859773059308 7227dəq keçdi
+v2 secim: 2055 ms — gələn 55, blok 8, köhnə 0, təkrar 4, sahib 12, təcili 0, az 2, dünya 29, geniş 0, 4dəq-az 0, kvota-az 2
+v2 sec: tg-ikisahil/50829 — az
+v2 skip: tg-ikisahil/50829 — eyni media hash
+v2 sec: tg-lent_az/84593 — az
+v2 skip: tg-lent_az/84593 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
+v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
+v2 fetch: sahib növbəsi 52
+v2 fetch: tg 42/42 kanal, video 18, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 22 (isti 13), 4 dəq 2, rss 700
+v2 fetch: 55 namizəd (sahib 16, x 22, tg 18, ig 0, rss 700)
+v2 skip: tg-haqqin_azz/219792 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 skip: tg-modern_azz/96470 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 skip: tg-oxuaze/203495 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 skip: tg-xqazeti/42212 — eyni video 39 dəq əvvəl
+v2 skip: tg-mediaaznews/217979 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 skip: tg-reportnewsaz/197880 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 skip: tg-gencexeberaz/38266 — eyni video 25 dəq əvvəl
+v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq)
+v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
+v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 mix: az 2/10 (hədd 6/10)
+v2 az: 8 namizəd: tg-modern_azz/96470 4dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-oxuaze/203495 13dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2132475157679612408 94dəq keçdi | tg-reportnewsaz/197880 157dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-lent_az/84593 232dəq keçdi | tg-ikisahil/50829 245dəq keçdi | tg-gencexeberaz/38266 281dəq eyni video 25 dəq əvvəl | 2130679859773059308 7228dəq keçdi
