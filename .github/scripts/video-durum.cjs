@@ -63,8 +63,8 @@ function halOf(job) {
 }
 // isler: [{ run, bas (işin başlama anı, ms), hal }]. Məndən əvvəl başlayan (eyni anda — kiçik nömrə) gözləyən/quraşdırılan iş və ya halı
 // bilinməyən iş varsa mən artığam; seçən varsa gözləyirəm; yoxsa seçirəm.
-const NOVB_MS = 10000, SEC_MS = 60000, ILISIB_MS = 20000;
-// Seçim 60 s-dən uzundursa yeni iş ona gözləmir. Addımın divarı 15 s-dir: 20 s-dən uzun «Xəbər seç» ilişib və ləğv olunur.
+const NOVB_MS = 10000, SEC_MS = 60000, ILISIB_MS = 12000;
+// Seçim 60 s-dən uzundursa yeni iş ona gözləmir. Addımın divarı 12 s-dir: ondan uzun «Xəbər seç» ləğv olunur.
 function kohnedir(x, now = Date.now()) {
   if (!(Number(x?.bas) > 1e11) && !(Number(x?.secBas) > 1e11)) return false;
   const secT = Number(x.secBas) > 1e11 ? x.secBas : (x.hal === "secir" && Number(x.bas) > 1e11 ? x.bas : 0);
@@ -152,7 +152,7 @@ async function legv(env, f, run, log) {
   if (!run) return;
   try {
     await api(env, f, `/actions/runs/${run}/cancel`, { method: "POST" });
-    log(`video: növbə — köhnə iş ${run} dayandırıldı (seçim 20 saniyədən uzundur)`);
+    log(`video: növbə — köhnə iş ${run} dayandırıldı (seçim 12 saniyədən uzundur)`);
   } catch (e) { log(`::warning::video: köhnə iş ${run} dayandırılmadı (${String(e?.message || e).slice(0, 80)})`); }
 }
 async function gozle({ env = process.env, fetch: f = globalThis.fetch, log = console.log, now = Date.now, yat = wait } = {}) {

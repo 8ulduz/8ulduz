@@ -49,7 +49,15 @@ test("sahib queue first: a pending owner's link takes the auto video's slot befo
   assert.equal(x, null, logs.join(" | "));
 });
 
-test("15 s divarı: ehtiyat ən təzə Azərbaycan videolu xəbəri götürür, köhnəni və qadağanı buraxır", async () => {
+test("seçim 10 saniyəni keçə bilməz", async () => {
+  assert.ok(SV.SEC_DIVAR_MS <= 10000, "daxili divar 10 s-dən uzun ola bilməz");
+  const wf = fs.readFileSync(path.join(__dirname, "..", ".github/workflows/sosial-video.yml"), "utf8");
+  const a = wf.indexOf("      - name: Xəbər seç\n"), step = wf.slice(a, wf.indexOf("\n      - ", a + 10));
+  assert.match(step, /timeout-minutes: 1\n/, "addımın GitHub divarı 1 dəqiqədir");
+  assert.match(step, /timeout 12 bash/);
+  const secSetir = step.split("\n").find(l => /sosial-video\.cjs sec /.test(l));
+  assert.ok(secSetir && /\btimeout 10 node\b/.test(secSetir), "seçim prosesi 10 s-dən uzun qala bilməz");
+  assert.doesNotMatch(secSetir, /timeout (1[1-9]|[2-9][0-9]|\d{3,})/);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "eht-"));
   const NOW = Date.parse("2026-12-14T10:00:00Z");
   const items = [
@@ -59,14 +67,14 @@ test("15 s divarı: ehtiyat ən təzə Azərbaycan videolu xəbəri götürür, 
     { id: "yox", title: "Qadağan xəbər", source: "E", sourceUrl: "https://e.az/5", publishedAt: "2026-12-14T09:40:00Z", category: "gundem", video: true, summary: "Bu mətn keçmir." },
   ];
   const logs = [];
-  const got = [];
-  const x = await SV.secEhtiyat({
+  const t0 = Date.now();
+  const x = SV.secEhtiyat({
     articles: items, now: NOW, state: { v: {}, skip: {} }, dir, cats: [],
-    policy: a => a.id === "yox", log: s => logs.push(s), heddMs: 5000,
-    menbe: async a => { got.push(a.id); return { file: "menbe.mp4", kredit: a.source }; },
+    policy: a => a.id === "yox", log: s => logs.push(s),
+    menbe: () => new Promise(() => {}),
   });
+  assert.ok(Date.now() - t0 < 10000, "ehtiyat şəbəkə gözləyə bilməz");
   assert.equal(x.title, "Bakıda qəza");
-  assert.deepEqual(got, ["az"]);
-  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8")).yalnizReal, true);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8")).ehtiyat, true);
   assert.ok(logs.some(s => /ehtiyat hovuz — 2 təzə/.test(s)));
 });

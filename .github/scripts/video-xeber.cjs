@@ -1777,6 +1777,17 @@ async function render(a, out, opt = {}) {
   // Fon klipləri (video-ssenari.cjs goruntu()): çıxış qovluğuna görə yol; olmayan fayl atılır.
   // Ölçü ffprobe ilə oxunur (üfüqi klip ağıllı kəsimlə doldurur, clipFilter); oxunmasa klip ortadan doldurulur.
   const base = opt.base || path.dirname(out);
+  if (a.ehtiyat && !(a.menbeVideo?.file && fs.existsSync(path.resolve(base, a.menbeVideo.file)))) {
+    const MV = require("./video-menbe.cjs");
+    let mv = null;
+    try {
+      mv = await Promise.race([
+        MV.menbeVideo(a, "", { env: process.env, log, dir: base }),
+        new Promise((_, rej) => setTimeout(() => rej(new Error("25 s")), 25000)),
+      ]);
+    } catch (e) { log(`video: ehtiyat endirmə — ${String(e?.message || e).slice(0, 120)}`); }
+    if (mv?.file) { a = { ...a, menbeVideo: mv, yalnizReal: true }; try { fs.writeFileSync(path.join(base, "xeber.json"), JSON.stringify(a, null, 1)); } catch {} }
+  }
   let clips = (Array.isArray(a.klipler) ? a.klipler : []).map(f => path.resolve(base, String(f))).filter(f => fs.existsSync(f))
     .map(file => { try { const m = probe(file); return { file, w: m.width || 0, h: m.height || 0, dur: m.duration || 0 }; } catch { return { file }; } });
   let menbe = clean(a.goruntuMenbe) || "Pexels";
