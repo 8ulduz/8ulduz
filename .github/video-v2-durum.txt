@@ -1,4 +1,3 @@
-v2 sec: tg-reportnewsaz/197880 — az
 v2 skip: tg-reportnewsaz/197880 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
 v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
 v2 fetch: sahib növbəsi 52
@@ -38,3 +37,4 @@ v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi: Görüntü Azərbaycan Respublikasının rəhbərliyinə yönəlmiş siyasi kontekstli montajdır.)
 v2 mix: az 3/10 (hədd 6/10)
 v2 az: 14 namizəd (eyni 2, keçdi 11, təhlükəsizlik 1): tg-azertacnews/57092 6dəq eyni video 4 dəq əvvəl | ig-18032356709697139 6dəq keçdi | ig-18192281701419089 17dəq keçdi | tg-oxuaze/203497 25dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | tg-oxuaze/203495 34dəq eyni video 3 dəq əvvəl | ig-18113703743580111 45dəq keçdi | ig-18320657473303736 63dəq keçdi | 2132475157679612408 114dəq keçdi | ig-18238564633326243 172dəq keçdi | tg-reportnewsaz/197880 178dəq keçdi | tg-lent_az/84593 252dəq keçdi | tg-ikisahil/50829 265dəq keçdi | tg-gencexeberaz/38266 301dəq keçdi | 2130679859773059308 7248dəq keçdi
+v2 sahib: 10 növbədə, təzə 0
