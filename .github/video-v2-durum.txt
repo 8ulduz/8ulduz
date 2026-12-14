@@ -37,4 +37,4 @@ v2 skip: 2132446170920227091 — gecikmə 177 s, yükləməyə vaxt qalmayıb
 v2 fetch: tg 27/42 kanal, ig 12/15 hesab (milli.az.resmi 400), ig ünvansız 7, x 25 (isti 13), 4 dəq 0, rss 866
 v2 fetch: 50 namizəd (sahib 0, x 25, tg 27, ig 0, rss 866)
 v2 fetch: tg 26/42 kanal, ig 0/15 hesab (teleqrafaz 403), x 24 (isti 13), 4 dəq 0, rss 866
-v2 fetch: tg 25/42 kanal, ig 0/15 hesab (milli.az.resmi 403), x 24 (isti 13), 4 dəq 0, rss 866
+v2 fetch: 47 namizəd (sahib 0, x 24, tg 25, ig 0, rss 866)
