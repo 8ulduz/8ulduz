@@ -1,3 +1,13 @@
+v2 skip: 2131707096076784049 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131409092728275005 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131404371380646219 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131201705266249835 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131153234962022808 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131116742709809457 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131069377919279598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
@@ -26,15 +36,5 @@ v2 skip: 2129222818156175598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
 v2 mix: az 5/10 (hədd 6/10)
-v2 az: 23 namizəd (keçdi 21, eyni 1, başqa 1): tg-modern_azz/96497 1dəq keçdi | tg-oxuaze/203518 47dəq keçdi | tg-telegrafmedia/42212 58dəq keçdi | tg-kulis_az/17782 121dəq keçdi | tg-oxuaze/203515 125dəq keçdi | tg-oxuaze/203514 133dəq keçdi | tg-modern_azz/96487 142dəq keçdi | tg-oxuaze/203513 147dəq eyni video 23 dəq əvvəl | tg-oxuaze/203511 160dəq keçdi | tg-Axaraz/143585 168dəq keçdi | tg-oxuaze/203508 181dəq keçdi | tg-fanat_az/32125 187dəq keçdi | tg-kulis_az/17781 213dəq keçdi | tg-oxuaze/203505 228dəq keçdi | tg-olkeaz/17323 234dəq keçdi | tg-baku_es/77192 241dəq keçdi | tg-baku_es/77191 241dəq keçdi | tg-metbuat/35940 241dəq keçdi | tg-fanat_az/32124 247dəq keçdi | tg-Banker_az/32193 251dəq keçdi | tg-milli_az/54092 258dəq keçdi | tg-baku_es/77188 271dəq keçdi | 2131378465404510416 4725dəq sahibin videosu artıq paylaşılıb
+v2 az: 23 namizəd (eyni 2, keçdi 20, başqa 1): tg-modern_azz/96497 4dəq eyni video 3 dəq əvvəl | tg-oxuaze/203518 50dəq keçdi | tg-telegrafmedia/42212 61dəq keçdi | tg-kulis_az/17782 124dəq keçdi | tg-oxuaze/203515 128dəq keçdi | tg-oxuaze/203514 136dəq keçdi | tg-modern_azz/96487 145dəq keçdi | tg-oxuaze/203513 150dəq eyni video 26 dəq əvvəl | tg-oxuaze/203511 163dəq keçdi | tg-Axaraz/143585 171dəq keçdi | tg-oxuaze/203508 184dəq keçdi | tg-fanat_az/32125 190dəq keçdi | tg-kulis_az/17781 216dəq keçdi | tg-oxuaze/203505 231dəq keçdi | tg-olkeaz/17323 237dəq keçdi | tg-baku_es/77192 244dəq keçdi | tg-baku_es/77191 244dəq keçdi | tg-metbuat/35940 245dəq keçdi | tg-fanat_az/32124 250dəq keçdi | tg-Banker_az/32193 254dəq keçdi | tg-milli_az/54092 261dəq keçdi | tg-baku_es/77188 275dəq keçdi | 2131378465404510416 4728dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 11725 ms — gələn 166, blok 2, köhnə 1, təkrar 45, sahib 0, təcili 1, az 20, dünya 97, geniş 0, 4dəq-az 1, kvota-az 0
-v2 sec: tg-modern_azz/96497 — tecili təcili
-v2 post: facebook — https://www.facebook.com/reel/1801140907846946
-v2 post: instagram — https://www.instagram.com/reel/Dg8Rh9VMt62/
-v2 post: youtube — r2q9dQyVdjs
-v2 post: tiktok — açar yoxdur
-v2 post: tg-modern_azz/96497 — Dalgənc xüsusi geyimdə Xəzər dənizinin dibini araşdırır və sualtı görkəmi göstərir. — facebook, instagram, youtube
-v2 merhele: tg-modern_azz/96497 — aşkar 50 s, endirmə 1 s, tərcümə 12 s, montaj 46 s, yükləmə 102 s, cəmi 215 s
-v2 gecikme: tg-modern_azz/96497 — Dalgənc xüsusi geyimdə Xəzər dənizinin dibini araşdırır və sualtı görkəmi göstərir. — aşkar 50 s, endirmə 1 s, tərcümə 12 s, montaj 46 s, yükləmə 102 s, cəmi 215 s, təzə facebook=https://www.facebook.com/reel/1801140907846946 instagram=https://www.instagram.com/reel/Dg8Rh9VMt62/ youtube=https://youtu.be/r2q9dQyVdjs
-v2 kilid: kilid yazılmadı (409)
