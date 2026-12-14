@@ -36,5 +36,5 @@ v2 post: facebook — https://www.facebook.com/reel/2251672672081696
 v2 post: instagram — https://www.instagram.com/reel/Dg7qw_stbdw/
 v2 gecikme: tg-haqqin_azz/219782 — Marin Le Pen Fransanın Rusiyaya yanaşmasının dəyişdirilməsini tələb edir — aşkar 19 s, endirmə 1 s, tərcümə 24 s, montaj 29 s, yükləmə 127 s, cəmi 202 s, təzə facebook=https://www.facebook.com/reel/2251672672081696 instagram=https://www.instagram.com/reel/Dg7qw_stbdw/ youtube=https://youtu.be/mpNKxoH_8Bg
 v2 fetch: sahib növbəsi 50
-v2 mix: az 0/10 (hədd 6/10)
-v2 fetch: sahib növbəsi 50
+v2 fetch: 49 namizəd (sahib 14, x 24, tg 12, ig 0, rss 848)
+v2 fetch: tg 42/42 kanal, video 12, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 24 (isti 13), 4 dəq 1, rss 848
