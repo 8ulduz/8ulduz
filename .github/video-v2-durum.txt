@@ -1,6 +1,3 @@
-v2 skip: tg-reportnewsaz/197880 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: 2132458377963770093 — köhnə xəbər: ilk dərc 1254 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-gencexeberaz/38266 — eyni video 34 dəq əvvəl
 v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
 v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq)
 v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
@@ -38,3 +35,6 @@ v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 mix: az 2/10 (hədd 6/10)
 v2 az: 14 namizəd (keçdi 13, eyni 1): tg-azertacnews/57092 1dəq keçdi | ig-18032356709697139 2dəq keçdi | ig-18192281701419089 12dəq keçdi | tg-oxuaze/203497 21dəq keçdi | tg-oxuaze/203495 29dəq keçdi | ig-18113703743580111 41dəq keçdi | ig-18320657473303736 59dəq keçdi | 2132475157679612408 110dəq keçdi | ig-18238564633326243 168dəq keçdi | tg-reportnewsaz/197880 174dəq keçdi | tg-lent_az/84593 248dəq keçdi | tg-ikisahil/50829 261dəq keçdi | tg-gencexeberaz/38266 297dəq eyni video 42 dəq əvvəl | 2130679859773059308 7244dəq keçdi
 v2 sahib: 10 növbədə, təzə 0
+v2 secim: 10118 ms — gələn 55, blok 2, köhnə 0, təkrar 4, sahib 10, təcili 1, az 5, dünya 33, geniş 0, 4dəq-az 1, kvota-az 0
+v2 sec: tg-azertacnews/57092 — tecili təcili
+v2 post: facebook — https://www.facebook.com/reel/1497579462342536
