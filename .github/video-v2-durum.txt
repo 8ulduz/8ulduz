@@ -1,3 +1,4 @@
 v2 test
-v2 fetch: sahib növbəsi budağı oxunmadı
-v2 seri: 0/3 — bu dövrə sayılmadı
+v2 sec: demon başladı
+v2 fetch: tg 28/42 kanal, ig 0/15 hesab, x 15 (isti 13), 4 dəq 0, rss 855
+v2 fetch: 41 namizəd (sahib 0, x 15, tg 28, ig 0, rss 855)
