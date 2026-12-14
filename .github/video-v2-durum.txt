@@ -36,5 +36,5 @@ v2 fetch: tg 27/42 kanal, ig 0/15 hesab (qafqazinfo_az 403), x 14 (isti 13), 4 d
 v2 fetch: 39 namizəd (sahib 0, x 14, tg 27, ig 0, rss 853)
 v2 fetch: tg 27/42 kanal, ig 0/15 hesab (qafqazinfo_az 403), x 26 (isti 13), 4 dəq 0, rss 853
 v2 post: facebook — https://www.facebook.com/reel/2103498783684930
-v2 post: instagram — emal 300 s-də bitmədi (?)
-v2 post: 2132430902152270233 — facebook, youtube
+v2 post: youtube — 2DmKbZ9yodk
+v2 fetch: 38 namizəd (sahib 0, x 14, tg 26, ig 0, rss 834)
