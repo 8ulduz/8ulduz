@@ -1,5 +1,4 @@
 v2 fetch: 88 namizəd (sahib 0, x 73, tg 16, ig 0, rss 840)
-v2 fetch: 88 namizəd (sahib 0, x 73, tg 16, ig 0, rss 840)
 v2 fetch: 88 namizəd (sahib 0, x 73, tg 16, ig 0, rss 839)
 v2 fetch: 88 namizəd (sahib 0, x 73, tg 16, ig 0, rss 837)
 v2 fetch: tg 16/42 kanal, ig 0/15 hesab (maraqli.tv 403), x 74 (isti 13), 4 dəq 1, rss 837
@@ -26,6 +25,7 @@ v2 fetch: 42 namizəd (sahib 0, x 28, tg 15, ig 0, rss 884)
 v2 fetch: tg 15/42 kanal, ig 0/15 hesab (axar.az 403), x 64 (isti 13), 4 dəq 1, rss 883
 v2 post: facebook — https://www.facebook.com/reel/1498749355695944
 v2 sec: demon başladı
+v2 kilid: başqa demon işləyir (49278524848)
 v2 kilid: başqa demon işləyir (49278524848)
 v2 kilid: başqa demon işləyir (49278524848)
 v2 kilid: başqa demon işləyir (49278524848)
