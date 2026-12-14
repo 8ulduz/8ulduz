@@ -1,6 +1,3 @@
-v2 skip: tg-apa_az/132084 — köhnə xəbər: ilk dərc 1340 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-azertacnews/57092 — eyni video 25 dəq əvvəl
-v2 skip: tg-oxuaze/203497 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).)
 v2 skip: tg-oxuaze/203495 — eyni video 24 dəq əvvəl
 v2 skip: 2131153234962022808 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
@@ -38,3 +35,6 @@ v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 mix: az 5/10 (hədd 6/10)
 v2 az: 17 namizəd (eyni 6, keçdi 10, təhlükəsizlik 1): tg-olkeaz/17323 3dəq eyni video 2 dəq əvvəl | ig-18151224343577601 12dəq keçdi | tg-fanat_az/32124 16dəq eyni video 15 dəq əvvəl | tg-xqazeti/42225 18dəq eyni video 17 dəq əvvəl | tg-azertacnews/57093 20dəq keçdi | tg-bakutvxeber/138295 22dəq eyni video 21 dəq əvvəl | tg-azertacnews/57092 28dəq eyni video 26 dəq əvvəl | ig-18032356709697139 28dəq keçdi | ig-18192281701419089 38dəq keçdi | tg-oxuaze/203497 47dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | tg-oxuaze/203495 55dəq eyni video 25 dəq əvvəl | ig-18113703743580111 67dəq keçdi | ig-18320657473303736 85dəq keçdi | 2132475157679612408 136dəq keçdi | tg-reportnewsaz/197880 200dəq keçdi | tg-ikisahil/50829 287dəq keçdi | tg-gencexeberaz/38266 323dəq keçdi
 v2 sahib: 8 növbədə, təzə 0
+v2 secim: 6228 ms — gələn 62, blok 3, köhnə 2, təkrar 8, sahib 8, təcili 1, az 3, dünya 37, geniş 0, 4dəq-az 0, kvota-az 4
+v2 sec: tg-azertacnews/57093 — tecili təcili
+v2 post: facebook — https://www.facebook.com/reel/1709483827633232
