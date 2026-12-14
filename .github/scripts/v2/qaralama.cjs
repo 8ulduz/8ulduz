@@ -15,7 +15,7 @@ async function anbar(env, f) {
   if (!r.ok) throw Error("TikTok vəziyyəti oxunmadı");
   let { content, sha } = await r.json();
   const old = V.ac(JSON.parse(Buffer.from(content, "base64").toString()), key, "tiktok");
-  if (!sha || !old?.state) throw Error("TikTok vəziyyəti açılmadı");
+  if (typeof sha !== "string" || !sha || !old?.state) throw Error("TikTok vəziyyəti açılmadı");
   const state = old.state;
   let last = JSON.stringify(state);
   async function save() {

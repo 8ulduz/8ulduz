@@ -418,6 +418,7 @@ jobs:
             .github/scripts/social.cjs
             .github/scripts/topics.cjs
             .github/scripts/sosial-video.cjs
+            .github/video-v2-rejim
             .github/scripts/v2/menbe.cjs
             .github/scripts/v2/log.cjs
             .github/scripts/video-baxis.cjs

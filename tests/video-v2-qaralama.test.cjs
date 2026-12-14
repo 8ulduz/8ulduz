@@ -21,6 +21,15 @@ test("ilk beş rezerv, altıncı üçün son mövcud 60 dəqiqə və yenidən ba
   assert.equal((await H.rezerv(next, x, { env: {}, now })).ok, false);
   assert.equal((await H.rezerv(next, x, { env: {}, now: now+3601000 })).ok, true);
 });
+test("göndəriş jurnalı oxunmursa yeni paylaşım başlamır", async () => {
+  const state = H.bos();
+  let put = 0;
+  const f = async (_, o) => { if (o.method === "PUT") put++; return {ok:false,status:503}; };
+  const r = await H.rezerv(state, x, { env: { ...env, GITHUB_ACTIONS:"true" }, fetch:f });
+  assert.equal(r.ok, false);
+  assert.equal(put, 0);
+  assert.deepEqual(state.posted, []);
+});
 test("nəzarətçinin siyahısı Telegram-a çıxmır", async () => {
   let count = 0;
   await script("paylasim-nezaret").telegramYaz(env, {}, async () => { count++; });

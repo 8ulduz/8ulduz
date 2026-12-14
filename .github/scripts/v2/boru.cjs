@@ -303,10 +303,10 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   let nets = [];
   try { nets = await (opts.paylas || P.paylas)(out, sec, { env: envUp, fetch: f, log }) || []; }
   catch (e) { return { ok: false, sebeb: `paylaşım: ${String(e.message || e).slice(0, 160)}`, geriye: true }; }
-  if (!nets.length) return { ok: false, sebeb: "heç bir şəbəkəyə getmədi", geriye: true };
   await H.bitir(state, sec, now, nets.map(n => n.net), env, f);
   if (sec.sahib && env.TIKTOK !== "0" && !nets.some(n => n.net === "tiktok") && fs.existsSync(out))
     N.paket(state, env, dir, out, sec, 0, saat(), true);
+  if (!nets.length) return { ok: false, sebeb: "heç bir şəbəkəyə getmədi", geriye: true };
   hesabat.post = nets.map(n => n.net);
   hesabat.links = nets.map(n => ({ net: n.net, id: String(n.id || ""), link: String(n.link || "") }));
   const yukleme = saat() - tYu;

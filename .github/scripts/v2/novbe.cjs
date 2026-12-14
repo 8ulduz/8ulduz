@@ -33,11 +33,20 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
       if (enc) fs.rmSync(enc, { force: true });
       (state.baxildi ||= {})[g.id] = now + 86400e3;
     };
-    if (now >= g.until || !enc || !fs.existsSync(enc)) { sil(); continue; }
+    if (now >= g.until) { sil(); continue; }
+    if (!enc || !fs.existsSync(enc)) {
+      // Əvvəlki versiyada başqa işin diskinə aid fayl adı qala bilər. Köhnə qərarı qəbul etmə.
+      state.gozle = state.gozle.filter(item => item !== g);
+      continue;
+    }
     if (!g.yalnizTikTok) {
       g.q ||= qerarlar.find(q => yoxla(g, q, env, now));
       if (!yoxla(g, g.q, env, now)) continue;
       if (g.q.qerar !== "tesdiq") { sil(); continue; }
+      if (!g.uzadildi) {
+        g.uzadildi = true;
+        if (g.until - g.t >= 6 * 3600e3) g.until = g.q.t + 6 * 3600e3;
+      }
       if (ustun || H.dolub(state, now)) continue;
     }
     if (netice || fasilə || now < g.sonra) continue;

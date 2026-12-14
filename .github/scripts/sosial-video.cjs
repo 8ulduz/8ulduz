@@ -3280,6 +3280,11 @@ async function main() {
     return { app, articles: list.filter(a => !app.policyViolation(a)) };
   };
   if (cmd === "vaxt") {
+    if (process.env.VIDEO_PAYLAS === "1" && v2Canli()) {
+      output("rol", "artiq"); output("lazim", "yox");
+      console.log("video v2 canlıdır — köhnə seçim işləmir");
+      return;
+    }
     // Növbə (video-durum.cjs; 2026-12-01 — kor pəncərə): seçən iş varsa bu iş gözləyəndir (quraşdırılır, seçimi gözləyir), gözləyən də varsa
     // artıqdır (heç nə etmir). Seçən olacaq iş əvvəlki işlərin paylaşım nəticəsini (fərq artefaktları) birləşdirib vəziyyəti yazır.
     const r = await VDR.rolTap();

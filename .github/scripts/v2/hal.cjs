@@ -112,6 +112,7 @@ async function uzaqOxu(env, f = globalThis.fetch) {
     headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "user-agent": "8ulduz-video-v2" },
     signal: AbortSignal.timeout(8000),
   }).catch(() => null);
+  if (r?.status === 404) return bos();
   if (!r?.ok) return null;
   const j = await r.json().catch(() => null);
   try { return JSON.parse(Buffer.from(String(j?.content || "").replace(/\n/g, ""), "base64").toString("utf8")); } catch { return null; }
@@ -125,6 +126,7 @@ async function uzaqYaz(env, f, state) {
 }
 async function uzaqAl(state, env, f) {
   const remote = await uzaqOxu(env, f).catch(() => null);
+  if (!Array.isArray(remote?.posted) && env.GITHUB_ACTIONS === "true") return null;
   if (remote) birlesdir(state, remote);
   return state;
 }
@@ -138,12 +140,12 @@ async function hazir(state, env, f, now) {
   const run = env.GITHUB_RUN_ID || "yerli";
   const oz = state.kilid && String(state.kilid.run) === String(run) && now - Number(state.kilid.t) < 60e3;
   if (oz) return { ok: true };
-  await uzaqAl(state, env, f);
+  if (!await uzaqAl(state, env, f)) return { ok: false, sebeb: "göndəriş jurnalı oxunmadı" };
   const k = await kilidCanli(state, env, f, now, run);
   if (k) return { ok: false, sebeb: k };
   kilidTut(state, run, now);
   if (env.GITHUB_ACTIONS === "true") {
-    const w = await uzaqYaz(env, f, state);
+    const w = await uzaqYaz(env, f, state).catch(() => null);
     if (!w?.ok) return { ok: false, sebeb: `kilid yazılmadı (${w?.status || "?"})` };
   }
   return { ok: true };
@@ -159,7 +161,7 @@ async function bitir(state, x, now, nets, env, f) {
   if (env.GITHUB_ACTIONS === "true") await uzaqYaz(env, f, state).catch(() => null);
 }
 async function rezerv(state, x, { env = process.env, fetch: f = globalThis.fetch, now = Date.now(), run } = {}) {
-  await uzaqAl(state, env, f);
+  if (!await uzaqAl(state, env, f)) return { ok: false, sebeb: "göndəriş jurnalı oxunmadı" };
   if (dolub(state, now)) return { ok: false, sebeb: "son 60 dəqiqədə 5 video" };
   const is = run || env.GITHUB_RUN_ID || "yerli";
   const Q = require("./qayda.cjs");
@@ -171,7 +173,7 @@ async function rezerv(state, x, { env = process.env, fetch: f = globalThis.fetch
   qeydOnceden(state, x, now);
   if (env.VIDEO_V2_HAL) { try { yaz(env.VIDEO_V2_HAL, state); } catch { /* yerli fayl ikinci nüsxədir */ } }
   if (env.GITHUB_ACTIONS === "true") {
-    const w = await uzaqYaz(env, f, state);
+    const w = await uzaqYaz(env, f, state).catch(() => null);
     if (!w?.ok) return { ok: false, sebeb: `vəziyyət yazılmadı (${w?.status || "?"}), paylaşılmır` };
   }
   return { ok: true };
