@@ -99,9 +99,9 @@ test("Türkiye order: not the first video of the Baku day; at least one Azerbaij
   // turkiyeRedd: sıra rəddi «sira» ilə (gözləmə); pay dolubsa pay səbəbi; əl ilə seçim keçir; söndürmə.
   const x = { id: "a", tur: "dunya", title: "İstanbulda yanğın baş verib" };
   const r = SV.turkiyeRedd(x, {}, now, {});
-  assert.deepEqual([r.tr, r.sira], [true, true]);
-  assert.equal(r.redd, "Türkiyə sırası: Bakı gününün ilk videosu Türkiyə ola bilməz (mətndə «istanbul»)");
-  assert.match(SV.turkiyeRedd(x, { pn: { ...p(s - 900, { tur: "xeber" }), ...p(s - 600, { tr: 1, tur: "x" }), ...p(s - 300, { tur: "xeber" }) } }, now, {}).redd, /^Türkiyə payı: bu gün 1/);
+  assert.deepEqual([r.tr, r.sira, r.redd], [true, true, ""]);
+  assert.match(r.qeyd, /Türkiyə sırası: Bakı gününün ilk videosu Türkiyə ola bilməz/);
+  assert.match(SV.turkiyeRedd(x, { pn: { ...p(s - 900, { tur: "xeber" }), ...p(s - 600, { tr: 1, tur: "x" }), ...p(s - 300, { tur: "xeber" }) } }, now, {}).qeyd, /^Türkiyə payı: bu gün 1/);
   assert.equal(SV.turkiyeRedd(x, {}, now, { VIDEO_XEBER: "abc" }).redd, "");
   assert.equal(SV.turkiyeRedd(x, {}, now, { VIDEO_TURKIYE: "0" }).tr, false);
   assert.equal(SV.turkiyeRedd({ ...x, title: "Bakıda yanğın" }, {}, now, {}).redd, "", "Türkiyə deyilsə sıra yoxdur");
@@ -112,8 +112,7 @@ test("owner's queue: a Türkiye item (Muş) is skipped while the order does not 
   const n = VD.sahibNovbe({}, now, { items, trSira: "Bakı gününün ilk videosu Türkiyə ola bilməz" });
   assert.equal(n.item?.id, PUMA);
   const yalniz = VD.sahibNovbe({}, now, { items: [items.find(x => x.id === MUS)], trSira: "Bakı gününün ilk videosu Türkiyə ola bilməz" });
-  assert.equal(yalniz.item, null);
-  assert.match(yalniz.sebeb, new RegExp(`${MUS}: Türkiyə sırası — Bakı gününün ilk videosu`));
+  assert.equal(yalniz.item?.id, MUS, "tək Türkiyə elementi hovuzu boşaltmır");
   assert.equal(VD.sahibNovbe({}, now, { items: [items.find(x => x.id === MUS)] }).item?.id, MUS, "sıra olanda gedir");
   // sahibSec sıranı özü hesablayır (boş gün — Muş seçilmir).
   const secilen = [];

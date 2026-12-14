@@ -419,7 +419,7 @@ async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, 
   if (p === "telegram") {
     const tezK = new Set([...list.telegram.slice(0, o.telegram.tezSay || 0).map(m => m.kanal), ...Object.keys(state.kh || {}).filter(k => k.startsWith("tg:")).map(k => k.slice(3))]);
     const araOf = m => (tezK.has(m.kanal) && o.telegram.oxuTezS > 0 ? o.telegram.oxuTezS : o.telegram.oxuS);
-    const active=novbe(list.telegram,state,"tg").filter(m=>!tez("tg",m.kanal,araOf(m))).slice(0,o.telegram.oxu||TG_SAY);
+    const active=novbe(list.telegram,state,"tg").filter(m=>!tez("tg",m.kanal,araOf(m))).slice(0, Number(env.VIDEO_LIST_SON) ? 6 : (o.telegram.oxu||TG_SAY));
     // Paralel oxu, sonra əvvəlki prioritet ardıcıllığı ilə seçim et.
     const pages=[];
     let next=0;

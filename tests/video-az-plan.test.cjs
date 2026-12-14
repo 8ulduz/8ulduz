@@ -53,13 +53,14 @@ test("Təmir iki ayrı hesabdan gəlsə də bir dəfə, eyni hesabdan başqa mö
  const y={...x,sourceUrl:"https://x.com/TansuYegen/status/456",title:"Usta su borusunu təmir edir"};
  const z={...x,title:"Rəssamın yaratdığı portret"};
  const diger={...z,sourceUrl:y.sourceUrl};
- assert.ok(V.teklifBlok(y,state,now));assert.ok(V.teklifBlok(z,state,now));
- assert.deepEqual(V.teklifSira([x,y,z,diger],x=>x,state,now),[diger]);
+ assert.equal(V.teklifBlok(y,state,now),"");assert.equal(V.teklifBlok(z,state,now),"");
+ assert.equal(V.teklifSira([x,y,z,diger],x=>x,state,now)[0],diger);
+ assert.equal(V.teklifSira([x,y,z,diger],x=>x,state,now).length,4);
  assert.equal(V.teklifBlok({...y,sahibId:"123"},state,now),"");
  assert.equal(V.teklifBlok({...xeber,title:"Bakıda yol təmir olunur"},state,now),"");
  assert.ok(V.texnologiya({title:"Yeni smartfon təqdim edildi"}));
  const sn={[t-30]:{teklif:V.teklif(x)}};
- assert.ok(V.teklifBlok(y,{sn},now));
+ assert.equal(V.teklifBlok(y,{sn},now),"");
  assert.equal(V.teklifBlok(y,{sn,pn:{[t]:{n:[],sc:t-30}}},now),"");
 });
 test("Mənbələr qüvvədədir, təkrar kanal və bağlı sayt yoxdur",()=>{
