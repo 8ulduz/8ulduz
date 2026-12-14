@@ -1,91 +1,57 @@
 {
  "v": 1,
- "yenilendi": 1797073514,
+ "yenilendi": 1797246600,
  "qv": 2,
  "bloklar": [
   {
-   "acar": "iz:facebook:1470250006171917_122118332349542134:1470250006171917_122118545925542134",
+   "acar": "iz:facebook:1442559037633571:2103498783684930",
    "tip": "iz",
-   "bitir": 1797112714,
+   "bitir": 1797332911,
    "iz": {
     "ad": [
-     "benya",
-     "netan",
-     "kness",
-     "qadi",
-     "ayzen"
+     "nico",
+     "paz",
+     "just"
     ],
     "b": [
-     "netan"
+     "nico",
+     "paz"
     ],
     "z": [
      [
-      "benya",
-      "netan"
+      "nico",
+      "paz"
      ],
      [
-      "netan",
-      "kness",
-      "qadi",
-      "ayzen"
+      "nico",
+      "paz"
      ],
      [
-      "qadi",
-      "ayzen"
+      "just",
+      "nico",
+      "paz"
      ],
      [
-      "benya",
-      "netan"
+      "nico",
+      "paz"
+     ],
+     [
+      "nico",
+      "paz"
+     ],
+     [
+      "just",
+      "nico",
+      "paz"
      ]
     ]
    },
-   "sebeb": "facebook: eyni hadisə 939 dəqiqə arayla (ortaq adlar: netan, qadi, ayzen, benya); yeni inkişaf yoxdur",
+   "sebeb": "facebook: eyni hadisə 3 dəqiqə arayla (ortaq adlar: nico, paz, just); yeni inkişaf yoxdur",
    "postlar": [
-    "https://www.facebook.com/122115190077542134/posts/122118332349542134",
-    "https://www.facebook.com/122115190077542134/posts/122118545925542134"
+    "https://www.facebook.com/reel/1442559037633571/",
+    "https://www.facebook.com/reel/2103498783684930/"
    ],
-   "t": 1797026325
-  },
-  {
-   "acar": "iz:facebook:1174939324976423:2378132242590697",
-   "tip": "iz",
-   "bitir": 1797149873,
-   "iz": {
-    "ad": [
-     "serbi",
-     "bariç",
-     "belqr",
-     "prva"
-    ],
-    "b": [],
-    "z": [
-     [
-      "serbi",
-      "bariç"
-     ]
-    ]
-   },
-   "sebeb": "facebook: eyni hadisə 111 dəqiqə arayla (ortaq adlar: serbi, bariç); yeni inkişaf yoxdur",
-   "postlar": [
-    "https://www.facebook.com/reel/1174939324976423/",
-    "https://www.facebook.com/reel/2378132242590697/"
-   ],
-   "t": 1797063562
-  },
-  {
-   "acar": "tezlik:facebook:1474922990813283",
-   "tip": "fasile",
-   "bitir": 1797077114,
-   "sebeb": "facebook: 60 dəqiqədə 6 video (hədd 5)",
-   "postlar": [
-    "https://www.facebook.com/reel/1474922990813283/",
-    "https://www.facebook.com/reel/1655508939685626/",
-    "https://www.facebook.com/reel/1484081133904941/",
-    "https://www.facebook.com/reel/1731729871643112/",
-    "https://www.facebook.com/reel/1519497343362550/",
-    "https://www.facebook.com/reel/1165554779729915/"
-   ],
-   "t": 1797073514
+   "t": 1797246600
   }
  ],
  "gorulen": {
@@ -93,6 +59,7 @@
   "iz:facebook:1470250006171917_122118332349542134:1470250006171917_122118545925542134": 1797026325,
   "iz:facebook:1174939324976423:2378132242590697": 1797063562,
   "tezlik:facebook:1474922990813283": 1797073514,
-  "tezlik:instagram:18114596432626572": 1797073514
+  "tezlik:instagram:18114596432626572": 1797073514,
+  "iz:facebook:1442559037633571:2103498783684930": 1797246600
  }
 }
