@@ -48,3 +48,25 @@ test("sahib queue first: a pending owner's link takes the auto video's slot befo
   logs = []; x = await run(fresh(), { ...env, SAHIB_NOVBE: "0" }, logs);
   assert.equal(x, null, logs.join(" | "));
 });
+
+test("15 s divarı: ehtiyat ən təzə Azərbaycan videolu xəbəri götürür, köhnəni və qadağanı buraxır", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "eht-"));
+  const NOW = Date.parse("2026-12-14T10:00:00Z");
+  const items = [
+    { id: "kohne", title: "Köhnə hadisə", source: "A", sourceUrl: "https://a.az/1", publishedAt: "2026-12-14T05:00:00Z", category: "gundem", video: true, summary: "Bu xəbər artıq köhnədir." },
+    { id: "dunya", title: "Dünyada yanğın", source: "B", sourceUrl: "https://b.az/2", publishedAt: "2026-12-14T09:50:00Z", category: "dunya", video: true, summary: "Binada yanğın olub." },
+    { id: "az", title: "Bakıda qəza", source: "C", sourceUrl: "https://c.az/3", publishedAt: "2026-12-14T09:20:00Z", category: "cemiyyet", video: true, summary: "Yolda qəza olub." },
+    { id: "yox", title: "Qadağan xəbər", source: "E", sourceUrl: "https://e.az/5", publishedAt: "2026-12-14T09:40:00Z", category: "gundem", video: true, summary: "Bu mətn keçmir." },
+  ];
+  const logs = [];
+  const got = [];
+  const x = await SV.secEhtiyat({
+    articles: items, now: NOW, state: { v: {}, skip: {} }, dir, cats: [],
+    policy: a => a.id === "yox", log: s => logs.push(s), heddMs: 5000,
+    menbe: async a => { got.push(a.id); return { file: "menbe.mp4", kredit: a.source }; },
+  });
+  assert.equal(x.title, "Bakıda qəza");
+  assert.deepEqual(got, ["az"]);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8")).yalnizReal, true);
+  assert.ok(logs.some(s => /ehtiyat hovuz — 2 təzə/.test(s)));
+});

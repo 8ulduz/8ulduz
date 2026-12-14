@@ -489,7 +489,7 @@ jobs:
           restore-keys: sosial-video-
       - name: Xəbər seç
         id: sec
-        timeout-minutes: 12
+        timeout-minutes: 2
         if: steps.vaxt.outputs.rol != 'artiq' && steps.gozle.outputs.ok != 'yox'
         env:
           EVENT: ${{ github.event_name }}
@@ -668,7 +668,14 @@ jobs:
           elif [ "$EVENT" = pull_request ]; then
             node .github/scripts/sosial-video.cjs numune tests/fixtures/video-xeber.json video-out
           else
-            node .github/scripts/sosial-video.cjs sec data/news.json video-out
+            set +e
+            timeout -k 5 15 node .github/scripts/sosial-video.cjs sec data/news.json video-out
+            set -e
+            hazir="$(grep '^hazir=' "$GITHUB_OUTPUT" 2>/dev/null | tail -1 | cut -d= -f2-)"
+            if [ "$hazir" != "1" ]; then
+              echo "video: seçim 15 s divarı — ən təzə videolu xəbər hazırlığa verilir"
+              timeout -k 5 20 node .github/scripts/sosial-video.cjs sec-ehtiyat data/news.json video-out || true
+            fi
           fi
       # Seçimdən dərhal sonra vəziyyət keşə yazılır (video-durum.cjs): gözləyən iş onu oxuyub seçməyə başlayır — bu iş montajla məşğul
       # olanda. Addımın adı növbənin nişanıdır (ADDIM.saxla): dəyişsə video-durum.cjs də dəyişməlidir. Nüsxə — işin sonundakı fərqin bazası.
