@@ -65,7 +65,12 @@ function birlesdir(local, remote) {
   if (!remote || typeof remote !== "object") return local;
   const goren = new Set((local.posted || []).map(p => `${p && p.id}|${p && p.t}`));
   for (const p of remote.posted || []) {
-    if (!p?.id || goren.has(`${p.id}|${p.t}`)) continue;
+    if (!p?.id) continue;
+    if (goren.has(`${p.id}|${p.t}`)) {
+      const old = local.posted.find(q => q.id === p.id && q.t === p.t);
+      if (old && p.bitdi > (old.bitdi || 0)) Object.assign(old, p);
+      continue;
+    }
     local.posted.push(p);
     if (p.hash && !(local.hash || []).includes(String(p.hash))) local.hash.push(String(p.hash));
   }
@@ -143,8 +148,19 @@ async function hazir(state, env, f, now) {
   }
   return { ok: true };
 }
+// Bütün şəbəkələr bir montajdan qidalanır. Yarımçıq rezerv də sayılır.
+function dolub(state, now) {
+  return state.posted.filter(p => p && now - (p.bitdi || p.t * 1000) <= 3600000).length >= 5;
+}
+async function bitir(state, x, now, nets, env, f) {
+  qeydPost(state, x, now, nets);
+  const p = state.posted.find(p => p.id === String(x.id) && now/1000 - p.t < 2700);
+  if (p) p.bitdi = env.GITHUB_ACTIONS === "true" ? Date.now() : now;
+  if (env.GITHUB_ACTIONS === "true") await uzaqYaz(env, f, state).catch(() => null);
+}
 async function rezerv(state, x, { env = process.env, fetch: f = globalThis.fetch, now = Date.now(), run } = {}) {
   await uzaqAl(state, env, f);
+  if (dolub(state, now)) return { ok: false, sebeb: "son 60 dəqiqədə 5 video" };
   const is = run || env.GITHUB_RUN_ID || "yerli";
   const Q = require("./qayda.cjs");
   const te = Q.tekrar(x, state, now);
@@ -177,4 +193,4 @@ function qeydEmn(state, id, sebeb, red, now) {
   if (!k || state.emn[k]) return;
   state.emn[k] = { t: Math.floor(now / 1000), sebeb: String(sebeb || "").slice(0, 200), red: String(red || "") };
 }
-module.exports = { bos, oxu, yaz, gor, temize, tut, burax, qeydPost, qeydOnceden, qeydEmn, azadSiyasi, birlesdir, kilidYoxla, kilidTut, hazir, rezerv, uzaqAl, runBitib, KILID_MS, HAL_YOL };
+module.exports = { dolub, bitir, bos, oxu, yaz, gor, temize, tut, burax, qeydPost, qeydOnceden, qeydEmn, azadSiyasi, birlesdir, kilidYoxla, kilidTut, hazir, rezerv, uzaqAl, runBitib, KILID_MS, HAL_YOL };

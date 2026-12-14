@@ -39,28 +39,7 @@ async function youtube(file, x, { env, fetch: f, log }) {
   log(`v2 post: youtube — ${id || "yükləndi"}`);
   return { net: "youtube", id, link: id ? `https://youtu.be/${id}` : "" };
 }
-async function tiktok(file, x, { env, fetch: f, log }) {
-  if (!env.TIKTOK_CLIENT_KEY || !env.TIKTOK_CLIENT_SECRET || !env.TIKTOK_REFRESH_TOKEN) { log("v2 post: tiktok — açar yoxdur"); return null; }
-  const TT = require("../tiktok.cjs"), buf = fs.readFileSync(file);
-  const ctx = { log, mask() {}, save() {} };
-  const auth = await TT.access(f, env, {}, Date.now(), ctx);
-  if (!auth?.access) { log("v2 post: tiktok — token yoxdur"); return null; }
-  const plan = TT.chunks(buf.length);
-  const init = await f("https://open.tiktokapis.com/v2/post/publish/inbox/video/init/", {
-    method: "POST", headers: { authorization: `Bearer ${auth.access}`, "content-type": "application/json; charset=UTF-8" },
-    body: JSON.stringify({ source_info: { source: "FILE_UPLOAD", video_size: buf.length, chunk_size: plan.chunk_size, total_chunk_count: plan.total_chunk_count } }),
-    signal: AbortSignal.timeout(30000),
-  });
-  const j = await init.json().catch(() => ({}));
-  const up = j?.data?.upload_url, pid = j?.data?.publish_id;
-  if (!up || !pid) { log(`v2 post: tiktok — qaralama açılmadı (${j?.error?.code || init.status})`); return null; }
-  for (const [a, b] of plan.parts) {
-    const r = await f(up, { method: "PUT", headers: { "content-type": "video/mp4", "content-range": `bytes ${a}-${b - 1}/${buf.length}` }, body: buf.subarray(a, b), signal: AbortSignal.timeout(180000) });
-    if (![200, 201, 206].includes(r.status)) { log(`v2 post: tiktok — hissə HTTP ${r.status}`); return null; }
-  }
-  log("v2 post: tiktok — qaralama");
-  return { net: "tiktok", id: String(pid), link: "" };
-}
+const { tiktok } = require("./qaralama.cjs");
 async function paylas(file, x, deps) {
   if (!require("./menbe.cjs").urlOlur(x?.url || "")) {
     deps.log("v2 post: real görüntü deyil — şəkil, kart, slayd, stok və bank paylaşılmır");
@@ -70,7 +49,7 @@ async function paylas(file, x, deps) {
   try { const y = await youtube(file, x, deps); if (y) posted.push(y); }
   catch (e) { deps.log(`v2 post: youtube — ${gizle(e.message || e, deps.env).slice(0, 160)}`); }
   try { const t = await tiktok(file, x, deps); if (t) posted.push(t); }
-  catch (e) { deps.log(`v2 post: tiktok — ${gizle(e.message || e, deps.env).slice(0, 160)}`); }
+  catch { deps.log("v2 post: tiktok — bağlantı və ya vəziyyət xətası"); }
   return posted;
 }
 module.exports = { metaOf, paylas, fbIg, youtube, tiktok };

@@ -2933,7 +2933,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   if (!real.ok) { log(`::error::video: ${real.sebeb}; heç bir şəbəkəyə paylaşılmır`); return { posted: [], failed: [], blok: real.sebeb }; }
   {
     const Qv = require("./v2/qayda.cjs");
-    if (Qv.azHadise(x) === false && !Qv.havadir(x) && x.sahib !== true && !x.sahibBot) {
+    if (env.GITHUB_ACTIONS === "true" && !env.VIDEO_TESDIQ && Qv.azHadise(x) === false && !Qv.havadir(x) && !x.sahib && !x.sahibBot) {
       log("video: Azərbaycan xəbəri və hava deyil — köhnə sistem təsdiqsiz paylaşmır");
       return { posted: [], failed: [], blok: "təsdiq lazımdır" };
     }

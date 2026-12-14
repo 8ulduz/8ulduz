@@ -110,6 +110,7 @@ jobs:
           fetch-depth: 1
           sparse-checkout: |
             .github/scripts/youtube.cjs
+            .github/scripts/v2/qayda.cjs
             .github/scripts/video-blok.cjs
             .github/scripts/az-movzu.cjs
             .github/scripts/gunluk-plan.cjs
@@ -222,6 +223,7 @@ jobs:
             .github/scripts/video-faza.cjs
             .github/scripts/video-ai.cjs
             .github/scripts/youtube.cjs
+            .github/scripts/v2/qayda.cjs
             .github/scripts/video-kanal.cjs
             .github/scripts/dil-qrammatika.cjs
             .github/scripts/qadaga.cjs
@@ -283,7 +285,7 @@ jobs:
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           TIKTOK: ${{ vars.TIKTOK }}
-          TIKTOK_MODE: ${{ vars.TIKTOK_MODE }}
+          TIKTOK_MODE: ${{ inputs.tesdiq && 'inbox' || vars.TIKTOK_MODE }}
           TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY }}
           HESAB_TIKTOK: ${{ vars.HESAB_TIKTOK }}
           TIKTOK_INTERACTIONS: ${{ vars.TIKTOK_INTERACTIONS }}
@@ -431,6 +433,7 @@ jobs:
             .github/scripts/paylasim-nezaret.cjs
             .github/scripts/saglamliq.cjs
             .github/scripts/youtube.cjs
+            .github/scripts/v2/qayda.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-paket.cjs
             .github/scripts/video-dogrula.cjs
