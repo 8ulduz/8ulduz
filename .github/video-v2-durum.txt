@@ -37,4 +37,4 @@ v2 post: instagram — yükləmə (4 cəhd): HTTP 400 {"debug_info":{"retriable"
 v2 post: youtube — y1wRnfVj1CI
 v2 kilid: kilid yazılmadı (409)
 v2 fetch: 38 namizəd (sahib 0, x 23, tg 16, ig 0, rss 845)
-v2 fetch: 77 namizəd (sahib 0, x 62, tg 16, ig 0, rss 841)
+v2 fetch: tg 16/42 kanal, ig 0/15 hesab (metbuat.az 403), x 62 (isti 13), 4 dəq 1, rss 841
