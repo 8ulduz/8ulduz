@@ -1,3 +1,4 @@
+v2 sec: tg-oxuaze/203497 — az
 v2 skip: tg-oxuaze/203497 — Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).
 v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
 v2 fetch: sahib növbəsi 52
@@ -37,4 +38,3 @@ v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi: Görüntü Azərbaycan Respublikasının rəhbərliyinə yönəlmiş siyasi kontekstli montajdır.)
 v2 mix: az 3/10 (hədd 6/10)
 v2 az: 14 namizəd (eyni 3, keçdi 10, təhlükəsizlik 1): tg-azertacnews/57092 5dəq eyni video 3 dəq əvvəl | ig-18032356709697139 5dəq keçdi | ig-18192281701419089 15dəq keçdi | tg-oxuaze/203497 24dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | tg-oxuaze/203495 33dəq eyni video 2 dəq əvvəl | ig-18113703743580111 44dəq keçdi | ig-18320657473303736 62dəq keçdi | 2132475157679612408 113dəq keçdi | ig-18238564633326243 171dəq keçdi | tg-reportnewsaz/197880 177dəq keçdi | tg-lent_az/84593 251dəq keçdi | tg-ikisahil/50829 264dəq keçdi | tg-gencexeberaz/38266 300dəq eyni video 45 dəq əvvəl | 2130679859773059308 7247dəq keçdi
-v2 sahib: 10 növbədə, təzə 0
