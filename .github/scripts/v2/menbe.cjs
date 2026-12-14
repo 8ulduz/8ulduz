@@ -1,6 +1,7 @@
 "use strict";
 // Mənbələr: sahibin növbəsi, X (data/reels.json), Telegram və Instagram kanalları, saytın RSS lenti (dərc vaxtı).
 const fs = require("fs"), path = require("path");
+const { gizle } = require("./log.cjs");
 const HOST_RE = /^(?:video\.twimg\.com|(?:[a-z0-9-]+\.)*(?:telesco\.pe|cdn-telegram\.org|telegram-cdn\.org|cdninstagram\.com|fbcdn\.net))$/i;
 const urlOlur = u => { try { const h = new URL(u); return h.protocol === "https:" && HOST_RE.test(h.hostname); } catch { return false; } };
 function reelsOxu(file) {
@@ -163,7 +164,10 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
         const url = `https://graph.facebook.com/${env.FB_GRAPH_VERSION || "v27.0"}/${encodeURIComponent(ig)}?${new URLSearchParams({ fields, access_token: env.FB_PAGE_TOKEN })}`;
         const r = await f(url, { signal: qisa() }).catch(() => null);
         const j = r?.ok && r.json ? await r.json().catch(() => null) : null;
-        if (!r?.ok) { say.igXeta = `${m.hesab} ${r?.status || "yox"} ${String(j?.error?.code || "")}`.trim(); return; }
+        if (!r?.ok || j?.error) {
+          if (!say.igXeta) say.igXeta = gizle(`${m.hesab} ${r?.status || "?"} ${j?.error?.code || ""} ${j?.error?.message || ""}`, env).replace(/\s+/g, " ").trim().slice(0, 100);
+          return;
+        }
         for (const x of j?.business_discovery?.media?.data || []) {
           const at = Date.parse(x.timestamp || "");
           if (!Number.isFinite(at) || now - at > pencerDeq * 60e3) continue;
