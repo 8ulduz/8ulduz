@@ -1,4 +1,3 @@
-v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131409092728275005 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131404371380646219 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 az: 8 namizəd: 2132475157679612408 68dəq keçdi | tg-reportnewsaz/197880 13
 v2 secim: 2774 ms — gələn 81, blok 5, köhnə 0, təkrar 40, sahib 12, təcili 0, az 3, dünya 21, geniş 0, 4dəq-az 0, kvota-az 3
 v2 sec: tg-gencexeberaz/38266 — az
 v2 post: facebook — https://www.facebook.com/reel/3749951205170811
+v2 post: instagram — https://www.instagram.com/reel/Dg7vTStgESf/
