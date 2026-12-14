@@ -171,7 +171,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const subs = cues.length ? MD.assYaz(cues, path.join(dir, "sub.ass")) : "";
   const out = path.join(dir, "video.mp4");
   const tMo = saat();
-  const rend = (opts.render || MD.render)({ file: is, out, subs, ortuk: hokm.ortuk, trim, font: MD.fontTap() });
+  const rend = (opts.render || MD.render)({ file: is, out, subs, ortuk: hokm.ortuk, trim, font: MD.fontTap(), title });
   const montaj = saat() - tMo;
   if (!rend.ok) return { ok: false, sebeb: rend.sebeb };
   const son = (opts.probe || MD.probe)(out);

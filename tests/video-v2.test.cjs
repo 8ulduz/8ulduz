@@ -81,6 +81,14 @@ test("montaj səsi saxlayır, ikinci səs və diktor yoxdur", () => {
   assert.doesNotMatch(args.join(" "), /apad|anullsrc|sine=/);
 });
 
+test("gediş izi ağdır, dolan hissə sarıdır", () => {
+  const args = MD.renderArgs({ file: "in.mp4", out: "out.mp4", duration: 4 });
+  const vf = args[args.indexOf("-vf") + 1];
+  assert.match(vf, /drawbox=x=106:y=1608:w=774:h=6:color=white@0\.30:t=fill/);
+  assert.match(vf, /drawbox=x=106:y=1608:w='max\(1\\,774\*t\/4\)':h=6:color=0xF5A30A@1:t=fill/);
+  assert.equal(args.filter(a => a === "-i").length, 1);
+});
+
 test("ünvan yalnız tanınan video hostlarıdır", () => {
   assert.equal(M.urlOlur("https://video.twimg.com/a.mp4"), true);
   assert.equal(M.urlOlur("https://example.com/a.mp4"), false);

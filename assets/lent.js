@@ -62,7 +62,7 @@ video{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cont
 .cap a{pointer-events:auto;display:inline-block;margin-top:8px;padding:6px 12px;border:1px solid #fff9;border-radius:99px;color:#fff;text-decoration:none;font-size:13px;background:#0005}
 .p::after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:46px;color:#fffd;pointer-events:none;text-shadow:0 2px 12px #000}
 .seek{position:absolute;z-index:4;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom));height:28px;touch-action:none}
-.seek i{position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:#F5A30A59}
+.seek i{position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
 .seek b{position:absolute;left:0;top:12px;height:4px;width:0;border-radius:2px;background:#F5A30A}
 .seek u{position:absolute;top:6px;left:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#F5A30A}
 button{position:fixed;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#0009;color:#fff;font-size:20px;line-height:44px;padding:0;cursor:pointer}

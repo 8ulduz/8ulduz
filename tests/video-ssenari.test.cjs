@@ -266,7 +266,8 @@ test("video: footage mode — clips fill 9:16 with the top clear; the lower bloc
   // Künc xətti: zəif iz + dolan gediş (şaquli hissə başdan dolu, üfüqi hissə sonluğa qədər sağa dolur).
   const lines = ev.filter(l => l.includes(`m ${V.LF.lineX} ${b.lineTop} l ${V.LF.lineX} ${b.lineY - V.LF.corner} b `));
   assert.equal(lines.length, 2);
-  assert.ok(/\\1a&HA0&/.test(lines[0]) && /\\clip\(0,0,106,1920\)\\t\(0,\d+,\\clip\(0,0,880,1920\)\)/.test(lines[1]), "gediş xətti dolur (mətnin sağ kənarına qədər)");
+  assert.ok(/\\1c&HFFFFFF&\\1a&HB2&/.test(lines[0]) && !/\\1c&H0AA3F5&/.test(lines[0]), "oynanmamış hissə ağın 30%-idir, sarı deyil");
+  assert.ok(/\\1c&H0AA3F5&/.test(lines[1]) && /\\clip\(0,0,106,1920\)\\t\(0,\d+,\\clip\(0,0,880,1920\)\)/.test(lines[1]), "gediş xətti sarı dolur (mətnin sağ kənarına qədər)");
   assert.ok(ev.some(l => /\\an5\\move\(106,[\d.]+,880,[\d.]+,0,\d+\)/.test(l)), "sarı nöqtə xəttin ucunda gedir");
   // Rəqəm və dırnaq narıncı (Baku WS-in vurğusu, bizim rəngimizlə).
   assert.deepEqual(V.vurgu(["Astarada qəza nəticəsində 5 kəndin", "«qaz təchizatı» dayandırılıb"]),

@@ -96,7 +96,7 @@ const CSS = `.vl-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x ma
 .vl-c.fs .vl-bar{display:none}
 .vl-seek{display:none}
 .vl-c.fs .vl-seek{display:block;position:absolute;z-index:6;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));height:28px;touch-action:none}
-.vl-seek i{position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:#F5A30A59}
+.vl-seek i{position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
 .vl-seek b{position:absolute;left:0;top:12px;height:4px;width:0;border-radius:2px;background:#F5A30A}
 .vl-seek u{position:absolute;top:6px;left:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#F5A30A}
 .vl-c.fs .vl-t{position:absolute;z-index:3;left:0;right:0;bottom:0;margin:0;padding:48px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#000c);color:#fff;font-size:16px;line-height:1.4;pointer-events:none;text-decoration:none}
