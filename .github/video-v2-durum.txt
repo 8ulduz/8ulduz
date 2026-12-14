@@ -1,4 +1,3 @@
-v2 fetch: 44 namizəd (sahib 14, x 19, tg 12, ig 0, rss 857)
 v2 fetch: sahib növbəsi 50
 v2 fetch: 43 namizəd (sahib 14, x 19, tg 11, ig 0, rss 857)
 v2 fetch: tg 42/42 kanal, video 12, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 19 (isti 13), 4 dəq 0, rss 857
@@ -38,3 +37,4 @@ v2 gecikme: tg-haqqin_azz/219782 — Marin Le Pen Fransanın Rusiyaya yanaşmas�
 v2 fetch: sahib növbəsi 50
 v2 fetch: 49 namizəd (sahib 14, x 24, tg 12, ig 0, rss 848)
 v2 mix: az 0/10 (hədd 6/10)
+v2 fetch: sahib növbəsi 50
