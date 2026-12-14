@@ -14,7 +14,7 @@ v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 mix: az 2/10 (hədd 6/10)
 v2 az: 8 namizəd: tg-oxuaze/203495 6dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2132475157679612408 86dəq keçdi | tg-reportnewsaz/197880 150dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-lent_az/84593 224dəq keçdi | tg-ikisahil/50829 237dəq keçdi | tg-gencexeberaz/38266 273dəq eyni video 18 dəq əvvəl | tg-gencexeberaz/38261 356dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2130679859773059308 7220dəq keçdi
-v2 secim: 7289 ms — gələn 104, blok 8, köhnə 1, təkrar 4, sahib 12, təcili 0, az 2, dünya 77, geniş 0, 4dəq-az 0, kvota-az 2
+v2 secim: 9321 ms — gələn 104, blok 8, köhnə 1, təkrar 4, sahib 12, təcili 0, az 2, dünya 77, geniş 0, 4dəq-az 0, kvota-az 2
 v2 sec: tg-ikisahil/50829 — az
 v2 skip: tg-ikisahil/50829 — eyni media hash
 v2 sec: tg-lent_az/84593 — az
@@ -37,4 +37,4 @@ v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq)
 v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 mix: az 2/10 (hədd 6/10)
-v2 az: 8 namizəd: tg-oxuaze/203495 6dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2132475157679612408 86dəq keçdi | tg-reportnewsaz/197880 150dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-lent_az/84593 224dəq keçdi | tg-ikisahil/50829 237dəq keçdi | tg-gencexeberaz/38266 273dəq eyni video 18 dəq əvvəl | tg-gencexeberaz/38261 356dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2130679859773059308 7220dəq keçdi
+v2 az: 8 namizəd: tg-oxuaze/203495 6dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2132475157679612408 87dəq keçdi | tg-reportnewsaz/197880 150dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-lent_az/84593 224dəq keçdi | tg-ikisahil/50829 238dəq keçdi | tg-gencexeberaz/38266 273dəq eyni video 18 dəq əvvəl | tg-gencexeberaz/38261 357dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2130679859773059308 7221dəq keçdi
