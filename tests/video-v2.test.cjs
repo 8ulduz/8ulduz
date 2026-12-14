@@ -19,6 +19,26 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "v2-"));
 const NOW = Date.parse("2026-12-14T06:00:00Z"); // Bakı 10:00
 const xeber = (ust = {}) => ({ id: "x1", nov: "x", m: "xeber", title: "Bakıda yol çökdü və maşın batdı", text: "Bakıda yol çökdü və maşın batdı", url: "https://video.twimg.com/a.mp4", link: "https://x.com/a/status/x1", publishedAt: new Date(NOW - 90e3).toISOString(), ...ust });
 
+test("yerli kanalın rəsmi xəbəri xarici mənbə sayılmır, hücum yapışıq qalır", () => {
+  const { yerliKanal } = require("../.github/scripts/v2/boru.cjs");
+  assert.equal(yerliKanal({ nov: "tg", kanal: "reportnewsaz" }), true);
+  assert.equal(yerliKanal({ nov: "x" }), false);
+  const st = H.bos();
+  H.qeydEmn(st, "tg-modern_azz/96470", "xarici mənbədən Azərbaycan və ya rəhbərlik", "siyasi", NOW);
+  H.qeydEmn(st, "tg-oxuaze/203495", "xarici mənbədən Azərbaycan və ya rəhbərlik", "siyasi", NOW);
+  H.qeydEmn(st, "tg-haqqin/1", "Kadrda müxalifət təbliğatı görünür", "siyasi", NOW);
+  H.qeydEmn(st, "tg-qan/1", "kadrlarda qan görünür", "qan", NOW);
+  const ac = H.azadSiyasi(st);
+  assert.equal(ac.length, 2);
+  assert.equal(st.emn["tg-modern_azz/96470"], undefined);
+  assert.ok(st.emn["tg-haqqin/1"]);
+  assert.ok(st.emn["tg-qan/1"]);
+  assert.equal(Q.siyasiHucum("Prezident sammitdədir"), false);
+  const siy = require("../.github/scripts/v2/boru.cjs").siyasetVarsayilan();
+  assert.equal(siy({ nov: "tg", title: "İlham Əliyev G20 sammitində", text: "İlham Əliyev G20 sammitində", sourceUrl: "https://t.me/modern_azz/96470", kanal: "modern_azz" }), "");
+  assert.match(siy({ nov: "x", title: "İlham Əliyev G20 sammitində", text: "İlham Əliyev G20 sammitində", sourceUrl: "https://www.bbc.com/news/1" }), /xarici mənbədən/);
+});
+
 test("kadr yoxlaması 25 saniyəlik tez rejimdə getmir", () => {
   assert.equal(Y.yoxlaMuhit({ GEMINI_TEZ: "1", GEMINI_API_KEY: "x" }).GEMINI_TEZ, "0");
 });

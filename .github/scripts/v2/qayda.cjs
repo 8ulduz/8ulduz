@@ -142,6 +142,11 @@ function siyasiMetn(x, { xarici = () => false, muxalifet = () => "", muxalifetMe
   if (xarici(x)) return "xarici mənbədən Azərbaycan və ya rəhbərlik";
   return "";
 }
+// Qalıcı siyasi rədd yalnız açıq hücum və müxalifət təbliğatıdır. «Prezident sammitdədir» kimi rəsmi xəbər yapışmır.
+function siyasiHucum(s) {
+  const t = String(s || "").toLocaleLowerCase("az");
+  return /hücum|təbliğ|müxalifət|təhqir|qırmızı xətt|dövlətə qarşı|devirmə/.test(t);
+}
 const sahibMesaji = red => RED_METN[red] || "";
 const redmi = red => REDLER.has(red);
 // Sıra: sahib → təcili → təzə Azərbaycan → dünya/X/Telegram/Instagram → qalan. Kvota və kino həddi yalnız sıranı dəyişir.
@@ -266,5 +271,5 @@ function siraQur(list, state, now) {
 module.exports = {
   TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, GUNDE, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
   xeberdir, baku, eyniBasliq, eyniMovzu, azBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, gunSay, hecm, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
-  azMenbe, azHadise, azSayilir, havadir, havaKohne, avtomatik, tesdiqSan, azPay, pilleOf, siraQur,
+  azMenbe, azHadise, azSayilir, siyasiHucum, havadir, havaKohne, avtomatik, tesdiqSan, azPay, pilleOf, siraQur,
 };

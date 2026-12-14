@@ -10,6 +10,7 @@ const A = require("./altyazi.cjs");
 const P = require("./paylas.cjs");
 const { setir } = require("./log.cjs");
 
+function yerliKanal(x) { return x?.nov === "tg" || (x?.nov === "ig" && x?.m !== "hesab"); }
 function siyasetVarsayilan() {
   let app, VK, xeta = "";
   return x => {
@@ -23,7 +24,7 @@ function siyasetVarsayilan() {
     return Q.siyasiMetn(x, {
       muxalifet: ad => VK.muxalifet(ad),
       muxalifetMetn: metn => VK.muxalifetMetn(metn),
-      xarici: row => app.xariciPozur({ title: row.title, summary: row.text, source: row.source, sourceUrl: row.sayt || row.sourceUrl || row.link, sahibBot: row.sahib ? 1 : 0 }),
+      xarici: row => yerliKanal(row) ? false : app.xariciPozur({ title: row.title, summary: row.text, source: row.source, sourceUrl: row.sayt || row.sourceUrl || row.link, sahibBot: row.sahib ? 1 : 0 }),
     });
   };
 }
@@ -38,6 +39,8 @@ async function boru(opts = {}) {
   const t0 = Date.now(), canli = env.VIDEO_V2_CANLI === "1", hesabat = bosHesabat(canli);
   fs.mkdirSync(dir, { recursive: true });
   H.temize(state, now);
+  const acilan = H.azadSiyasi(state);
+  if (acilan.length) setir(log, "az", `yapışıq siyasi açıldı (${acilan.length}): ${acilan.join(" | ")}`, env);
   const budceMs = Math.min(Q.SECIM_MS, Number(opts.budceMs) > 0 ? Number(opts.budceMs) : Q.SECIM_MS);
   const basSec = Date.now();
   const ac = new AbortController();
@@ -68,7 +71,7 @@ async function boru(opts = {}) {
     const ilk = H.gor(state, x.id, now);
     let s = "", nov = "";
     if (x.sahib && ((state.sahibBitdi || []).includes(String(x.id)) || (state.posted || []).some(p => p && String(p.id) === String(x.id)))) { s = "sahibin videosu artıq paylaşılıb"; nov = "tekrar"; }
-    else if (state.emn[x.id] && !VE.istisnaVar(x, env)) { s = `təhlükəsizlik rəddi yapışıqdır (${state.emn[x.id].red || "qapı"})`; nov = "blok"; }
+    else if (state.emn[x.id] && !VE.istisnaVar(x, env)) { const e = state.emn[x.id]; s = `təhlükəsizlik rəddi yapışıqdır (${e.red || "qapı"}: ${e.sebeb || ""})`; nov = "blok"; }
     else if ((s = VTK.silinibTekrar(x, silinib, now))) nov = "blok";
     else if ((s = VE.blokSebebi(x, { env, state: { emn: state.emn } }))) nov = "blok";
     else if (!VE.istisnaVar(x, env) && (s = siyaset(x))) { nov = "blok"; if (!/oxunmadı/.test(s)) H.qeydEmn(state, x.id, s, "siyasi", now); }
@@ -160,15 +163,21 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const yollar = (opts.kadrlar || MD.kadrlar)(is, path.join(dir, "kadr"));
   if (!yollar.length) return { ok: false, sebeb: "kadr çıxmadı" };
   const sorgu = opts.sorgu || Y.sorgu;
-  let hokm;
-  try { hokm = Y.tehlukesizlikOxu(await sorgu(`${Y.PROMPT}${sec.text || sec.title || ""}`, yollar, { env, fetch: f, log, gemini: opts.gemini })); }
-  catch (e) { hokm = { ok: false, sebeb: e.message }; }
+  const yoxlaBir = async () => {
+    try { return Y.tehlukesizlikOxu(await sorgu(`${Y.PROMPT}${sec.text || sec.title || ""}`, yollar, { env, fetch: f, log, gemini: opts.gemini })); }
+    catch (e) { return { ok: false, sebeb: e.message }; }
+  };
+  let hokm = await yoxlaBir();
+  if (!hokm?.ok && /cavab oxunmadı|cavab vermədi|timeout|aborted|abort/i.test(`${hokm?.sebeb || ""}`)) {
+    setir(log, "yoxla", `${sec.id} — xidmət cavab vermədi, bir də`, env);
+    hokm = await yoxlaBir();
+  }
   if (!hokm?.ok) return { ok: false, sebeb: `yoxlama xidməti cavab vermədi (${hokm?.sebeb || "?"})` };
   if (!sec.sahib && hokm.goruntu === "kart") return { ok: false, sebeb: "real görüntü deyil: kart, şəkil, slayd və ya stok" };
   if (!sec.sahib && (opts.hereket || MD.hereketYoxdur)(yollar)) return { ok: false, sebeb: "hərəkət yoxdur, şəkil və ya kart" };
   const istisna = VE.istisnaVar(sec, env);
   if (hokm.red && !istisna) {
-    H.qeydEmn(state, sec.id, hokm.sebeb || hokm.red, hokm.red, now);
+    if (hokm.red !== "siyasi" || Q.siyasiHucum(hokm.sebeb)) H.qeydEmn(state, sec.id, hokm.sebeb || hokm.red, hokm.red, now);
     setir(log, "red", `${sec.id} — ${hokm.red}: ${hokm.sebeb}`, env);
     hesabat.red.push({ id: sec.id, red: hokm.red });
     if (sec.sahib) {
@@ -292,4 +301,4 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   }
   return { ok: true };
 }
-module.exports = { boru, siyasetVarsayilan };
+module.exports = { boru, siyasetVarsayilan, yerliKanal };
