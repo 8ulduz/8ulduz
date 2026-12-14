@@ -1,13 +1,10 @@
-v2 skip: ig-18355117897249094 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 mix: xəbər 0/6, digər 0/4
-v2 az: 7 namizəd (başqa 7): ig-17934043356426463 95dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18140379232679615 100dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18401257177161942 104dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18004109217033747 120dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18103566941390414 129dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17998211586117138 137dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18355117897249094 162dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 1 növbədə, təzə 0
-v2 secim: 2911 ms — gələn 87, blok 2, köhnə 8, təkrar 0, sahib 1, təcili 0, az 0, dünya 69, geniş 0, 4dəq-az 0, kvota-az 0
-v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 9 dəqiqə): facebook: 60 dəqiqədə 6 video (hədd 5)
+v2 secim: 3078 ms — gələn 86, blok 2, köhnə 8, təkrar 0, sahib 1, təcili 0, az 0, dünya 68, geniş 0, 4dəq-az 0, kvota-az 0
+v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 6 dəqiqə): facebook: 60 dəqiqədə 6 video (hədd 5)
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 26, ig 13/15 hesab, video 13 (publika.az_ 400 110 Invalid user id), ig ünvansız 11, x 58 (isti 13), 4 dəq 0, rss 385
-v2 fetch: 87 namizəd (sahib 1, x 58, tg 26, ig 13, rss 385)
-v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1623 dəq əvvəl (hədd 180 dəq)
+v2 fetch: tg 42/42 kanal, video 26, ig 13/15 hesab, video 13 (sorğu həddi, paylaşım qorunur), ig ünvansız 12, x 57 (isti 13), 4 dəq 0, rss 379
+v2 fetch: 86 namizəd (sahib 1, x 57, tg 26, ig 13, rss 379)
+v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1626 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132571326271324428 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: ig-17934043356426463 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18140379232679615 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -18,14 +15,14 @@ v2 skip: ig-17998211586117138 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: tg-modern_azz/96494 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobil təkərinin partlaması nəticəsində usta zədə alıb.)
 v2 skip: ig-18355117897249094 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 0/6, digər 0/4
-v2 az: 7 namizəd (başqa 7): ig-17934043356426463 95dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18140379232679615 100dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18401257177161942 104dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18004109217033747 120dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18103566941390414 129dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17998211586117138 137dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18355117897249094 162dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 7 namizəd (başqa 7): ig-17934043356426463 98dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18140379232679615 103dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18401257177161942 107dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18004109217033747 123dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18103566941390414 132dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17998211586117138 140dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18355117897249094 165dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 1 növbədə, təzə 0
-v2 secim: 1785 ms — gələn 87, blok 2, köhnə 8, təkrar 0, sahib 1, təcili 0, az 0, dünya 69, geniş 0, 4dəq-az 0, kvota-az 0
-v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 9 dəqiqə): facebook: 60 dəqiqədə 6 video (hədd 5)
+v2 secim: 1756 ms — gələn 86, blok 2, köhnə 8, təkrar 0, sahib 1, təcili 0, az 0, dünya 68, geniş 0, 4dəq-az 0, kvota-az 0
+v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 6 dəqiqə): facebook: 60 dəqiqədə 6 video (hədd 5)
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 26, ig 13/15 hesab, video 13 (milli.az.resmi 400 110 Invalid user id), ig ünvansız 11, x 58 (isti 13), 4 dəq 0, rss 385
-v2 fetch: 87 namizəd (sahib 1, x 58, tg 26, ig 13, rss 385)
-v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1623 dəq əvvəl (hədd 180 dəq)
+v2 fetch: tg 42/42 kanal, video 26, ig 13/15 hesab, video 13 (sorğu həddi, paylaşım qorunur), ig ünvansız 12, x 57 (isti 13), 4 dəq 0, rss 379
+v2 fetch: 86 namizəd (sahib 1, x 57, tg 26, ig 13, rss 379)
+v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1626 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132571326271324428 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: ig-17934043356426463 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18140379232679615 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -36,5 +33,8 @@ v2 skip: ig-17998211586117138 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: tg-modern_azz/96494 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobil təkərinin partlaması nəticəsində usta zədə alıb.)
 v2 skip: ig-18355117897249094 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 0/6, digər 0/4
-v2 az: 7 namizəd (başqa 7): ig-17934043356426463 95dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18140379232679615 100dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18401257177161942 105dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18004109217033747 120dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18103566941390414 130dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17998211586117138 138dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18355117897249094 162dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 7 namizəd (başqa 7): ig-17934043356426463 98dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18140379232679615 103dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18401257177161942 108dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18004109217033747 123dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18103566941390414 133dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17998211586117138 141dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18355117897249094 165dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 1 növbədə, təzə 0
+v2 secim: 1724 ms — gələn 86, blok 2, köhnə 8, təkrar 0, sahib 1, təcili 0, az 0, dünya 68, geniş 0, 4dəq-az 0, kvota-az 0
+v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 6 dəqiqə): facebook: 60 dəqiqədə 6 video (hədd 5)
+v2 fetch: sahib növbəsi 42
