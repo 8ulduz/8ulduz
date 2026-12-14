@@ -37,4 +37,4 @@ v2 fetch: 91 namizəd (sahib 50, x 28, tg 14, ig 0, rss 854)
 v2 fetch: 133 namizəd (sahib 50, x 70, tg 14, ig 0, rss 854)
 v2 tesdiq: 2132461013039501549 — Fenerbahçe 3-1 Trabzonspor: Mason Greenwood'un qolunun analizi - beIN Teknik — mesaj 2543
 v2 fetch: 86 namizəd (sahib 50, x 23, tg 14, ig 0, rss 850)
-v2 mix: az 0/10 (hədd 6/10)
+v2 fetch: 90 namizəd (sahib 50, x 27, tg 14, ig 0, rss 848)
