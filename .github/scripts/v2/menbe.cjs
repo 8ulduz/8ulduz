@@ -63,8 +63,7 @@ let igNomreYaddas = "", igSusUntil = 0, igNomreBir = false;
 const igLimit = (status, j) => {
   const c = Number(j?.error?.code);
   if ([4, 17, 32, 613].includes(c)) return true;
-  if (/request limit|rate limit|too many/i.test(String(j?.error?.message || ""))) return true;
-  return status === 403 && !j?.error;
+  return /request limit|rate limit|too many/i.test(String(j?.error?.message || ""));
 };
 function igSifirla() { igKec.clear(); igNomreYaddas = ""; igSusUntil = 0; igNomreBir = false; }
 async function igJson(url, f, signal) {
@@ -235,7 +234,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
           const { r, j, status } = await igJson(url, f, igSig());
           if (igLimit(status, j)) { igSusUntil = now + IG_SUS; if (!say.igXeta) say.igXeta = "sorğu həddi, paylaşım qorunur"; return; }
           if (!r?.ok || j?.error || !j?.business_discovery) {
-            if (!say.igXeta) say.igXeta = gizle(`${m.hesab} ${status || "?"} ${j?.error?.code || ""} ${j?.error?.message || ""}`, env).replace(/\s+/g, " ").trim().slice(0, 100);
+            if (!say.igXeta) say.igXeta = gizle(`${m.hesab} ${status || "?"} ${j?.error?.code || ""} ${j?.error?.message || j?.error?.type || ""}`, env).replace(/\s+/g, " ").trim().slice(0, 140);
             if (scrape < 2 && now >= igSusUntil) { scrape++; media = await igScrape(m.hesab, f, igSig()); }
           } else {
             media = j.business_discovery.media?.data || [];
