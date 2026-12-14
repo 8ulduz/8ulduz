@@ -3389,6 +3389,7 @@ async function main() {
     return;
   }
   if (cmd === "paylas") {
+    if (process.env.VIDEO_V2_CANLI === "1") { console.log("video v2 canlıdır — köhnə sistem paylaşmır"); return; }
     const secim = xeberOxu(a1);
     if (!VTK.avtomatikXeber(secim)) {
       output("blok","1");
@@ -3420,6 +3421,7 @@ async function main() {
   // yazılır (video-durum artefaktı) — növbəti seçən onu birləşdirir; keşə yazılmır (seçənin vəziyyətini üstələməsin). Alınmasa və bu
   // birinci cəhddirsə ikincisi planlanır (ən çox 2 — video-sonra.cjs FB_IG_CEHD).
   if (cmd === "tekrar") {
+    if (process.env.VIDEO_V2_CANLI === "1") { console.log("video v2 canlıdır — köhnə sistem paylaşmır"); return; }
     const [pt, cehdS, cixis] = process.argv.slice(5), cehd = Number(cehdS) || 1, nets = String(a2 || "").split(/[\s,]+/).filter(Boolean), x = xeberOxu(a1);
     const gec = VTK.texnologiya(x) || VTK.vaxtRedd(VTK.xeberSon(x), now);
     if (gec) { console.log("video: təkrar — " + gec); output("var", "0"); output("blok", "1"); return; }

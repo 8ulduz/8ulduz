@@ -1,0 +1,104 @@
+"use strict";
+// V2 qaydaları. Rədd yalnız təhlükəsizlik üçündür; qalanı buraxma səbəbidir (növbəti dövrə yenə baxa bilər).
+const TEZE_DEQ = 180, TEKRAR_DEQ = 45, KINO_GUN = 2, KINO_ARA_S = 6 * 3600, KINO_MAX_S = 59, REELS_MAX_S = 90, GUNDE = 10;
+const ISTISNA = "İstisna istəsəniz, bildirin.";
+const REDLER = new Set(["cilpaq", "usaq", "qan", "siyasi", "ai"]);
+const RED_METN = {
+  cilpaq: `Paylaşılmadı: kadrlarda çılpaqlıq və ya intim səhnə görünür. ${ISTISNA}`,
+  usaq: `Paylaşılmadı: kadrlarda uşağa təhlükə və ya zorakılıq görünür. ${ISTISNA}`,
+  qan: `Paylaşılmadı: kadrlarda qan, meyit və ya ölüm anı görünür. ${ISTISNA}`,
+  siyasi: `Paylaşılmadı: video Azərbaycan və ya onun rəhbərliyi ilə bağlı həssas siyasi mövzudadır. ${ISTISNA}`,
+  ai: `Paylaşılmadı: video süni intellektlə hazırlanıb və ya saxta görüntüdür. ${ISTISNA}`,
+};
+const xeberdir = x => Boolean(x) && !x.kino && (x.sahib ? x.m === "xeber" || x.nov === "xeber" : ["xeber", "kanal", "rss", "x", "qaynar", "tg"].includes(x.nov) && x.m !== "hesab" && x.m !== "maraqli");
+function baku(now) {
+  const d = new Date(now + 4 * 3600e3);
+  return { day: d.toISOString().slice(0, 10), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
+}
+const sozler = s => String(s || "").toLocaleLowerCase("az").replace(/[^\p{L}\p{N}]+/gu, " ").split(" ").filter(w => w.length >= 4);
+function eyniBasliq(a, b) {
+  const A = sozler(a), B = new Set(sozler(b));
+  if (A.length < 3 || B.size < 3) return sozler(a).join(" ") !== "" && sozler(a).join(" ") === sozler(b).join(" ") && sozler(a).length >= 2;
+  const o = A.filter(w => B.has(w)).length;
+  return o / Math.min(A.length, B.size) >= 0.6;
+}
+// Xəbər 180 dəqiqədən köhnədirsə getmir. Dərc vaxtı bilinmirsə ilk göründüyü vaxt sayılır və atılmır.
+function teze(x, now, goren, articles = []) {
+  if (!x || !xeberdir(x)) return "";
+  let pub = Date.parse(x.publishedAt || "");
+  if (!Number.isFinite(pub)) pub = Number(goren);
+  if (!Number.isFinite(pub)) return "";
+  for (const a of articles) {
+    const at = Date.parse(a?.publishedAt || "");
+    if (!Number.isFinite(at) || at >= pub) continue;
+    if (eyniBasliq(x.title || x.text, a.title)) pub = at;
+  }
+  const yas = (now - pub) / 60000;
+  if (yas > TEZE_DEQ) return `köhnə xəbər: ilk dərc ${Math.round(yas)} dəq əvvəl (hədd ${TEZE_DEQ} dəq)`;
+  return "";
+}
+const tecilidir = (x, now, goren) => {
+  if (!xeberdir(x)) return false;
+  const pub = Date.parse(x.publishedAt || "");
+  const t = Number.isFinite(pub) ? pub : Number(goren) || now;
+  return now - t <= 20 * 60e3;
+};
+// Eyni hadisə/başlıq 45 dəq, eyni media hash isə həmişə təkrardır.
+function tekrar(x, state, now) {
+  const sec = Math.floor(now / 1000);
+  if (x?.hash && (state.hash || []).includes(String(x.hash))) return "eyni media hash";
+  for (const p of state.posted || []) {
+    if (!p) continue;
+    if (x?.hash && p.hash && p.hash === x.hash) return "eyni media hash";
+    if (sec - Number(p.t) > TEKRAR_DEQ * 60) continue;
+    if (x?.id && String(p.id) === String(x.id)) return `eyni video ${Math.round((sec - p.t) / 60)} dəq əvvəl`;
+    if (eyniBasliq(x?.title || x?.text, p.title)) return `eyni hadisə ${Math.round((sec - p.t) / 60)} dəq ərzində («${String(p.title).slice(0, 60)}»)`;
+  }
+  return "";
+}
+function gunSay(state, now) {
+  const day = baku(now).day;
+  return (state.posted || []).filter(p => p && p.nov !== "kino" && baku(p.t * 1000).day === day).length;
+}
+// Gündə təxminən 10, günə yayılmış. Təcili xəbər pəncərəni gözləmir, amma 4 dəqiqədən sıx getmir.
+function hecm(state, now, { tecili = false, kino = false, sahib = false } = {}) {
+  if (kino) return "";
+  const b = baku(now), n = gunSay(state, now);
+  if (n >= GUNDE) return `gündəlik hədd (${GUNDE}) dolub`;
+  const bu = (state.posted || []).filter(p => p && p.nov !== "kino" && baku(p.t * 1000).day === b.day);
+  const son = bu.reduce((m, p) => Math.max(m, Number(p.t) || 0), 0);
+  const ara = son ? (now / 1000 - son) / 60 : Infinity;
+  const onde = tecili || sahib;
+  if (b.min < 8 * 60 || b.min >= 23 * 60) return onde && ara >= 4 ? "" : "gecə — yalnız təzə xəbər və sahibin videosu";
+  if (onde && ara >= 4) return "";
+  const gozlenen = (Math.min(15 * 60, Math.max(0, b.min - 8 * 60)) / (15 * 60)) * GUNDE;
+  if (n + 0.5 < gozlenen && ara >= 8) return "";
+  if (ara >= 90) return "";
+  return `pay yayılır: sonuncu ${Math.round(ara)} dəq əvvəl, bu gün ${n}/${GUNDE}`;
+}
+function kinoYeri(state, now) {
+  const day = baku(now).day;
+  const bu = (state.kino || []).filter(k => baku(k.t * 1000).day === day).sort((a, b) => b.t - a.t);
+  if (bu.length >= KINO_GUN) return `kino: bu gün ${bu.length} klip var (hədd ${KINO_GUN})`;
+  if (bu[0] && now / 1000 - bu[0].t < KINO_ARA_S) return `kino: sonuncu ${Math.round((now / 1000 - bu[0].t) / 60)} dəq əvvəl (ara 6 saat)`;
+  return "";
+}
+function kinoBasliq(film) {
+  const s = String(film || "").replace(/\s+/g, " ").trim().replace(/^["'«„]+|["'»“]+$/g, "").trim();
+  return s ? s.slice(0, 80) : "";
+}
+// Siyasi mətn qapısı. Uşaq/qan/çılpaqlıq/süni görüntü kadr sorğusundadır, söz siyahısı ilə yox.
+function siyasiMetn(x, { xarici = () => false, muxalifet = () => "", muxalifetMetn = () => "" } = {}) {
+  const ad = muxalifet([x?.hesab, x?.source, x?.kanal, x?.muellif]);
+  if (ad) return `müxalifət mənbəsi (${ad})`;
+  const mt = muxalifetMetn(`${x?.title || ""} ${x?.text || ""}`);
+  if (mt) return `müxalifət mətni (${mt})`;
+  if (xarici(x)) return "xarici mənbədən Azərbaycan və ya rəhbərlik";
+  return "";
+}
+const sahibMesaji = red => RED_METN[red] || "";
+const redmi = red => REDLER.has(red);
+module.exports = {
+  TEZE_DEQ, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, GUNDE, ISTISNA, REDLER,
+  xeberdir, baku, eyniBasliq, teze, tecilidir, tekrar, gunSay, hecm, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
+};

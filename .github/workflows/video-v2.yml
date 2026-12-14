@@ -1,0 +1,98 @@
+name: Video v2 (kölgə)
+# Sadə video borusu. Köhnə sosial-video.yml işləməyə davam edir.
+# VIDEO_V2_CANLI susmaya görə boşdur (0): bu iş videonu hazırlayır və sahibin Telegram söhbətinə önizləmə göndərir, heç yerə paylaşmır.
+# VIDEO_V2_CANLI=1 olanda bu iş paylaşır, köhnə sistemin «Paylaş» addımı isə dayanır. Onu yalnız sahib açıb.
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: video-v2
+  cancel-in-progress: false
+
+jobs:
+  video:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 1
+      - name: Vəziyyət
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: .video-v2
+          key: video-v2-${{ github.run_id }}
+          restore-keys: video-v2-
+      - name: ffmpeg və şrift
+        run: |
+          for n in 1 2 3; do
+            sudo apt-get update -qq -o Acquire::Retries=3 && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends -o Acquire::Retries=3 ffmpeg fonts-dejavu-core && break
+            [ "$n" = 3 ] && { echo "::error::ffmpeg qurulmadı"; exit 1; }
+            sleep $((n * 10))
+          done
+      - name: Danışıq modeli
+        id: whisper
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/huggingface
+          key: video-v2-whisper-small-v1
+      - name: faster-whisper
+        run: python3 -c "import faster_whisper" 2>/dev/null || pip install -q --user faster-whisper
+      - name: Boru
+        env:
+          VIDEO_V2_CANLI: ${{ vars.VIDEO_V2_CANLI }}
+          VIDEO_V2_HAL: .video-v2/state.json
+          GEMINI_SAY_FAYL: .video-v2/gemini.json
+          GEMINI_TEZ: "1"
+          YAZI_MODEL: small
+          YAZI_SANIYE: "60"
+          YAZI_KES_FAYL: .video-v2/yazi-kes.json
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
+          GH_TOKEN: ${{ github.token }}
+          YOUTUBE_CLIENT_ID: ${{ vars.VIDEO_V2_CANLI == '1' && secrets.YOUTUBE_CLIENT_ID || '' }}
+          YOUTUBE_CLIENT_SECRET: ${{ vars.VIDEO_V2_CANLI == '1' && secrets.YOUTUBE_CLIENT_SECRET || '' }}
+          YOUTUBE_REFRESH_TOKEN: ${{ vars.VIDEO_V2_CANLI == '1' && secrets.YOUTUBE_REFRESH_TOKEN || '' }}
+          TIKTOK_CLIENT_KEY: ${{ vars.VIDEO_V2_CANLI == '1' && secrets.TIKTOK_CLIENT_KEY || '' }}
+          TIKTOK_CLIENT_SECRET: ${{ vars.VIDEO_V2_CANLI == '1' && secrets.TIKTOK_CLIENT_SECRET || '' }}
+          TIKTOK_REFRESH_TOKEN: ${{ vars.VIDEO_V2_CANLI == '1' && secrets.TIKTOK_REFRESH_TOKEN || '' }}
+        run: node .github/scripts/v2/index.cjs
+      - name: Hesabat
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: video-v2-hesabat
+          path: video-v2-out/hesabat.json
+          retention-days: 3
+          if-no-files-found: warn
+      - name: Vəziyyəti saxla
+        if: always()
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: .video-v2
+          key: video-v2-${{ github.run_id }}
+      - name: Danışıq modelini saxla
+        if: success() && steps.whisper.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/huggingface
+          key: video-v2-whisper-small-v1
