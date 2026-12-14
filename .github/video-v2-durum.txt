@@ -37,4 +37,4 @@ v2 post: facebook — https://www.facebook.com/reel/1479655346943609
 v2 post: instagram — emal 60 s-də bitmədi (?)
 v2 post: 2132449012246515716 — Los Americanos rinqdə qızğın mübarizə aparır. — facebook, youtube
 v2 fetch: 42 namizəd (sahib 0, x 23, tg 20, ig 0, rss 872)
-v2 fetch: tg 20/42 kanal, ig 0/15 hesab (baku.ws_official 403), x 23 (isti 13), 4 dəq 0, rss 867
+v2 fetch: 42 namizəd (sahib 0, x 23, tg 20, ig 0, rss 867)
