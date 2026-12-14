@@ -1173,6 +1173,60 @@ function nisansiz(t) {
 }
 
 // xeber.json: video-xeber.cjs-in girişi + paylaşma üçün keçid.
+// 15 saniyəlik divar (sahib, 2026-12-14): Gemini seçimi dəqiqələrlə qalırdı. Sıra yerli lentdən, şəbəkəsizdir.
+// Videolu və Azərbaycan xəbəri öndədir, sonra ən təzə. 180 dəqiqədən köhnə, xidmət və qadağan mətn düşmür.
+function tezeSira(articles, now = Date.now(), { heddDeq = 180, policy = () => false, state = {}, log = () => {} } = {}) {
+  const hedd = heddDeq * 60e3;
+  const list = [];
+  let kohne = 0, qadaga = 0, xidmet = 0, posted = 0;
+  for (const a of articles || []) {
+    if (!a?.id || !a.sourceUrl || !a.title) continue;
+    if (state.v?.[a.id] || state.skip?.[a.id]) { posted++; continue; }
+    const at = Date.parse(a.publishedAt);
+    if (!(at > 0) || now - at > hedd) { kohne++; continue; }
+    if (xidmetNov(a)) { xidmet++; continue; }
+    if (policy(a)) { qadaga++; continue; }
+    list.push(a);
+  }
+  list.sort((a, b) => (b.video === true) - (a.video === true) || (a.category === "dunya") - (b.category === "dunya") || Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+  log(`video: ehtiyat hovuz — ${list.length} təzə, videolu ${list.filter(a => a.video === true).length}; köhnə ${kohne}, qadağa ${qadaga}, xidmət ${xidmet}, artıq paylaşılıb ${posted}`);
+  return list;
+}
+async function secEhtiyat({ articles, now = Date.now(), state = {}, dir, policy = () => false, log = console.log, menbe, cats = [], env = process.env, heddMs = 18000 } = {}) {
+  const son = Date.now() + heddMs;
+  const sira = tezeSira(articles, now, { heddDeq: num(env.VIDEO_KOHNE_DEQ, 180), policy, state, log });
+  fs.mkdirSync(dir, { recursive: true });
+  for (const a of sira.slice(0, 4)) {
+    if (Date.now() > son) { log("video: ehtiyat — 18 s divarı, qalan namizəd növbəti işə"); break; }
+    const qal = Math.max(1500, son - Date.now());
+    let mv = null;
+    try {
+      mv = await Promise.race([
+        menbe(a, "", { env, log, dir }),
+        new Promise((_, rej) => setTimeout(() => rej(new Error(`${Math.round(qal / 1000)} s`)), qal)),
+      ]);
+    } catch (e) {
+      log(`video: ehtiyat — ${a.source || "mənbə"} endirilmədi (${String(e?.message || e).slice(0, 80)}) — ${S.clean(a.title).slice(0, 80)}`);
+      continue;
+    }
+    if (!mv?.file) { log(`video: ehtiyat — videofayl yoxdur — ${S.clean(a.title).slice(0, 80)}`); continue; }
+    const text = S.describe(a, "", policy) || S.clean(a.summary || "") || S.clean(a.title);
+    const tur = a.category === "dunya" ? "dunya" : "xeber";
+    const x = { ...entry(a, text, cats), tur, kind: tur, menbeVideo: mv, yalnizReal: true, ehtiyat: true };
+    const usq = VQ.qadaganMetn(x.title, x.text, x.summary);
+    if (usq) { log(`video: ehtiyat — ${usq}`); continue; }
+    fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(x, null, 1));
+    const t = Math.floor(now / 1000);
+    (state.v ||= {})[x.id] = t;
+    state._last = t;
+    log(`video: ehtiyat seçildi, hazırlığa verildi — ${x.title} (${x.source})`);
+    output("hazir", "1");
+    output("tur", tur);
+    return x;
+  }
+  log("video: ehtiyat — təzə videolu xəbər endirilmədi");
+  return null;
+}
 function entry(a, text, cats = []) {
   return { id: a.id, title: nisansiz(a.title), summary: a.summary || "", text, category: a.category, bolme: cats.find(c => c.slug === a.category)?.label || "",
     source: a.source, sourceUrl: a.sourceUrl, publishedAt: a.publishedAt, alts: (a.alts || []).map(x => ({ source: x?.source, ...(x?.publishedAt ? { publishedAt: x.publishedAt } : {}) })), link: S.shareUrl(a) };
@@ -3207,6 +3261,14 @@ async function main() {
     output("tur", "maraqli");
     return;
   }
+  if (cmd === "sec-ehtiyat") {
+    const raw = JSON.parse(fs.readFileSync(a1, "utf8"));
+    const articles = Array.isArray(raw) ? raw : (raw.articles || raw.items || []);
+    const app = require("./topics.cjs").loadApp(path.resolve("."));
+    await secEhtiyat({ articles, now, state, dir: a2, policy: a => app.policyViolation(a), cats: app.CATS, env: process.env, log: console.log, menbe: MV.menbeVideo });
+    writeState(stateFile, state);
+    return;
+  }
   if (cmd === "sec") {
     // «Vaxtdır?» «yox» dedisə ffmpeg qurulmayıb: seçim heç işləmir. Yoxsa kadr yoxlaması ffmpeg-siz «yoxlanmadı — video gedir» yoluna
     // düşə bilərdi (qan qadağası). Qayda eynidir (vaxtLazim), bu yalnız ehtiyatdır.
@@ -3463,7 +3525,7 @@ async function main() {
   process.exitCode = 2;
 }
 
-module.exports = { sahibYenile, tekrarBildir, saatHeddi, secimiQaytar, dogrulaSec, DOGRULA_CEHD, teciliSec, sahibIsBitdi, sahibBitmisIsare, kinoSec, basliqDuzelt, igKodla, igKodlaArgs, IG_720_BPS, vezSifirla, fbSinif, tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, kadrTekrar, KI_H, zemanet, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
+module.exports = { sahibYenile, tekrarBildir, saatHeddi, secimiQaytar, dogrulaSec, DOGRULA_CEHD, teciliSec, sahibIsBitdi, sahibBitmisIsare, kinoSec, basliqDuzelt, igKodla, igKodlaArgs, IG_720_BPS, vezSifirla, fbSinif, tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, kadrTekrar, KI_H, zemanet, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, tezeSira, secEhtiyat, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
   yasSetri, turkiyeOptions, turkiyeSay, turkiyeSira, turkiyeRedd, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, sonVideo, secimNeticesi, SN_DEQ };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });
