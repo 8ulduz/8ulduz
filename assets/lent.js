@@ -61,7 +61,10 @@ video{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cont
 .cap span{display:block;margin-top:4px;font-weight:700;font-size:16px;text-shadow:0 1px 2px #000}
 .cap a{pointer-events:auto;display:inline-block;margin-top:8px;padding:6px 12px;border:1px solid #fff9;border-radius:99px;color:#fff;text-decoration:none;font-size:13px;background:#0005}
 .p::after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:46px;color:#fffd;pointer-events:none;text-shadow:0 2px 12px #000}
-.bar{position:absolute;z-index:1;left:0;bottom:0;height:3px;background:#e11d48;width:0;pointer-events:none}
+.seek{position:absolute;z-index:4;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom));height:28px;touch-action:none}
+.seek i{position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:#F5A30A59}
+.seek b{position:absolute;left:0;top:12px;height:4px;width:0;border-radius:2px;background:#F5A30A}
+.seek u{position:absolute;top:6px;left:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#F5A30A}
 button{position:fixed;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#0009;color:#fff;font-size:20px;line-height:44px;padding:0;cursor:pointer}
 .x{top:calc(12px + env(safe-area-inset-top))}
 .lg{left:12px;right:auto;top:calc(12px + env(safe-area-inset-top));width:auto;height:auto;padding:7px 12px;border-radius:12px;background:#0007;font-size:18px;font-weight:800;line-height:1.2;letter-spacing:.2px;text-shadow:0 1px 2px #000}
@@ -290,7 +293,7 @@ export async function open(S, k = "") {
 
 // Hesabın adının yanında X-dəki baxış sayı (yuxarıdakı baxis): hər iki görünüşdə, sayı bilinən hər videoda.
 const count = v => { const t = baxis(views(v)); return t ? `<i> · ${t}</i>` : ""; };
-const slide = v => `<section data-k="${esc(v.k || "")}"${v.w > v.h * 1.15 ? ' class="w"' : ""}><video playsinline loop preload="none" data-src="${esc(v.u)}" data-poster="${esc(px(v.i, 720))}"></video><div class="bar"></div><div class="cap"><b>${esc(v.n)}${count(v)}</b>${v.title || v.c ? `<span>${esc(v.title || v.c)}</span>` : ""}<a href="${esc(/^https?:\/\//i.test(v.link) ? v.link : "#")}" target="${v.title ? "_top" : "_blank"}" rel="noopener">${v.title ? "Xəbəri oxu" : "X-də bax ↗"}</a></div>${v.w > v.h * 1.15 ? '<button class="fit" type="button" aria-label="Tam kadr" aria-pressed="false">⤢</button>' : ""}<button class="sh" type="button" aria-label="Paylaş" data-link="${esc(shareLink(v))}" data-title="${esc(v.title || v.c || v.n)}">Paylaş</button></section>`;
+const slide = v => `<section data-k="${esc(v.k || "")}"${v.w > v.h * 1.15 ? ' class="w"' : ""}><video playsinline loop preload="none" data-src="${esc(v.u)}" data-poster="${esc(px(v.i, 720))}"></video><div class="seek" role="slider" aria-label="Videoda yer" aria-valuemin="0" aria-valuemax="100"><i></i><b></b><u></u></div><div class="cap"><b>${esc(v.n)}${count(v)}</b>${v.title || v.c ? `<span>${esc(v.title || v.c)}</span>` : ""}<a href="${esc(/^https?:\/\//i.test(v.link) ? v.link : "#")}" target="${v.title ? "_top" : "_blank"}" rel="noopener">${v.title ? "Xəbəri oxu" : "X-də bax ↗"}</a></div>${v.w > v.h * 1.15 ? '<button class="fit" type="button" aria-label="Tam kadr" aria-pressed="false">⤢</button>' : ""}<button class="sh" type="button" aria-label="Paylaş" data-link="${esc(shareLink(v))}" data-title="${esc(v.title || v.c || v.n)}">Paylaş</button></section>`;
 
 // Slaydlar hissə-hissə qurulur (sahib 2026-11-25: «videolent bir neçə saniyəyə açılır … ən vacib qırmızı cizgi-gözqırpımı sürətidir»).
 // Ölçü (canlı sayt, 980 video): hamısı birdən qurulanda brauzer ~1,5 s (telefonda daha çox) yalnız slaydları düzürdü və ilk video
@@ -352,8 +355,13 @@ function build(f, items, back, more, late) {
   });
   const wire = s => {
     live.io.observe(s);
-    const v = vid(s), bar = s.querySelector(".bar");
-    v.addEventListener("timeupdate", () => { if (v.duration) bar.style.width = `${(v.currentTime / v.duration) * 100}%`; });
+    const v = vid(s), seek = s.querySelector(".seek"), fill = seek.querySelector("b"), knob = seek.querySelector("u");
+    const place = p => { const w = `${Math.min(100, Math.max(0, p * 100))}%`; fill.style.width = w; knob.style.left = w; seek.setAttribute("aria-valuenow", String(Math.round(p * 100))); };
+    const at = e => { const t = e.changedTouches?.[0] || e.touches?.[0] || e; const box = seek.getBoundingClientRect(); return Math.min(1, Math.max(0, (t.clientX - box.left) / (box.width || 1))); };
+    const go = e => { if (!v.duration) return; const p = at(e); v.currentTime = p * v.duration; place(p); };
+    v.addEventListener("timeupdate", () => { if (v.duration) place(v.currentTime / v.duration); });
+    seek.addEventListener("pointerdown", e => { seek.setPointerCapture?.(e.pointerId); go(e); e.stopPropagation(); });
+    seek.addEventListener("pointermove", e => { if (e.buttons) { go(e); e.stopPropagation(); } });
   };
   slides.forEach(wire);
   near(0);

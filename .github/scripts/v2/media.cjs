@@ -81,9 +81,19 @@ function blur(ortuk) {
   });
   return z;
 }
-function renderArgs({ file, out, subs = "", ortuk = [], trim = 0, font = "" }) {
+// Sarı gediş xətti: iz, dolan hissə (t/müddət) və nöqtə. Köhnə montajdakı xəttin rəngi və qalınlığı (F5A30A, 6 px).
+function gedisVf(dur) {
+  const d = Math.max(0.2, Number(dur) || 1);
+  const x = 106, y = 1608, w = 774, h = 6;
+  const iz = `drawbox=x=${x}:y=${y}:w=${w}:h=${h}:color=0xF5A30A@0.35:t=fill`;
+  const dol = `drawbox=x=${x}:y=${y}:w='max(1\\,${w}*t/${d})':h=${h}:color=0xF5A30A@1:t=fill`;
+  return { iz, dol, x, y, w, h, d };
+}
+function renderArgs({ file, out, subs = "", ortuk = [], trim = 0, font = "", duration = 0 }) {
   const q = qutular(ortuk);
   const extra = [];
+  const gedis = duration > 0 ? gedisVf(duration) : null;
+  if (gedis) extra.push(gedis.iz, gedis.dol);
   if (font) extra.push(`drawtext=fontfile=${filterYol(font)}:text='8ulduz.az':fontsize=42:fontcolor=white:borderw=2:bordercolor=black@0.6:x=40:y=48:enable='lt(t,3)'`);
   if (subs) extra.push(`subtitles=${filterYol(subs)}:charenc=UTF-8`);
   const args = ["-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i", file];
@@ -102,7 +112,27 @@ function renderArgs({ file, out, subs = "", ortuk = [], trim = 0, font = "" }) {
   return args;
 }
 function render(o, run = spawnSync) {
-  const args = renderArgs(o);
+  let duration = Number(o.duration) || 0;
+  if (!(duration > 0) && o.file && fs.existsSync(o.file)) {
+    const info = probe(o.file, run);
+    duration = Number(info?.duration) || 0;
+  }
+  const args = renderArgs({ ...o, duration: 0 });
+  if (duration > 0) {
+    const g = gedisVf(duration);
+    const at = args.indexOf("-i") + 2;
+    args.splice(at, 0, "-f", "lavfi", "-i", `color=c=0xF5A30A:s=16x16:r=30:d=${g.d},format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='if(lte(hypot(X-7.5,Y-7.5),8),255,0)'`);
+    const knob = `[1:v]overlay=x='${g.x}+${g.w}*t/${g.d}-8':y=${g.y - 5}:eval=frame:shortest=1`;
+    const vi = args.indexOf("-vf");
+    const fi = args.indexOf("-filter_complex");
+    if (vi >= 0) {
+      const chain = `${args[vi + 1]},${g.iz},${g.dol}`;
+      args.splice(vi, 2, "-filter_complex", `[0:v]${chain}[vbar];[vbar]${knob}[vout]`);
+      for (let i = 0; i < args.length; i++) if (args[i] === "-map" && args[i + 1] === "0:v:0") args[i + 1] = "[vout]";
+    } else if (fi >= 0) {
+      args[fi + 1] = args[fi + 1].replace(/\[vout\]$/, "[vbar]") + `;[vbar]${knob}[vout]`;
+    }
+  }
   const r = run("ffmpeg", args, { timeout: 120000 });
   if (r.status !== 0 || !fs.existsSync(o.out) || !fs.statSync(o.out).size) return { ok: false, sebeb: `montaj alınmadı (${String(r.stderr || r.error || "").slice(0, 160)})` };
   return { ok: true, args };
