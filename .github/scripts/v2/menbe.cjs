@@ -27,16 +27,29 @@ function sahibAday(it) {
     sourceUrl: it.link || `https://x.com/${it.a || "i"}/status/${it.id}`, publishedAt: it.t || "", hesab: it.a || "", source: it.n || "sahib",
     tekrar: it.tekrar || "" };
 }
-async function sahibBudaq(env, f, signal) {
-  if (env.VIDEO_V2_SAHIB_BUDAQ === "0" || typeof f !== "function" || signal?.aborted) return null;
+function sahibGit() {
+  if (process.env.GITHUB_ACTIONS !== "true" && process.env.VIDEO_V2_SAHIB_GIT !== "1") return null;
+  const { execFileSync } = require("child_process");
+  try {
+    const raw = execFileSync("git", ["show", "refs/remotes/origin/sahib-novbe:video-sahib.json"], { encoding: "utf8", timeout: 4000 });
+    const items = JSON.parse(raw).items;
+    return Array.isArray(items) ? items : null;
+  } catch { return null; }
+}
+async function sahibBudaq(env, f) {
+  if (env.VIDEO_V2_SAHIB_BUDAQ === "0") return null;
+  const gitden = sahibGit();
+  if (Array.isArray(gitden)) return gitden;
+  if (typeof f !== "function") return null;
   const repo = env.GITHUB_REPOSITORY || "8ulduz/8ulduz";
   const headers = { accept: "application/vnd.github+json", "user-agent": "8ulduz-video-v2", ...((env.GH_TOKEN || env.GITHUB_TOKEN) ? { authorization: `Bearer ${env.GH_TOKEN || env.GITHUB_TOKEN}` } : {}) };
+  const oz = AbortSignal.timeout(8000);
   let r = null;
   for (const yol of ["video-sahib.json", ".github/video-sahib.json"]) {
-    r = await f(`https://api.github.com/repos/${repo}/contents/${yol}?ref=sahib-novbe`, { headers, signal }).catch(() => null);
+    r = await f(`https://api.github.com/repos/${repo}/contents/${yol}?ref=sahib-novbe`, { headers, signal: oz }).catch(() => null);
     if (r?.ok) break;
   }
-  if (!r?.ok || signal?.aborted) return null;
+  if (!r?.ok) return null;
   const j = await r.json().catch(() => null);
   try { return JSON.parse(Buffer.from(String(j?.content || ""), "base64").toString("utf8")).items || []; } catch { return null; }
 }
@@ -161,7 +174,8 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     const yeni = budaq && !old;
     const t = Date.parse(it?.t || "");
     const tezePost = Number.isFinite(t) && now - t <= pencerDeq * 60e3;
-    if (!(yeni || yeniden || tezePost)) return;
+    // Bot növbəsi (sahib-novbe) gözləyən tapşırıqdır: yaşı 3 saatı keçsə də götürülür.
+    if (!(budaq || yeni || yeniden || tezePost)) return;
     const a = sahibAday(it);
     if (!a || out.some(x => x.id === a.id)) return;
     out.push(a); say.sahib++;
@@ -193,9 +207,10 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     isler.push((async () => {
       const budaq = await sahibBudaq(env, f, qisa());
       if (!Array.isArray(budaq)) {
-        if (env.GITHUB_TOKEN || env.GH_TOKEN) log("v2 fetch: sahib növbəsi budağı oxunmadı");
+        if (env.GITHUB_TOKEN || env.GH_TOKEN || env.GITHUB_ACTIONS === "true") log("v2 fetch: sahib növbəsi budağı oxunmadı");
         return;
       }
+      log(`v2 fetch: sahib növbəsi ${budaq.length}`);
       for (const it of budaq) sahibElave(it, true);
     })());
     let VK = null;

@@ -197,6 +197,8 @@ function secimHovuzu(list, now, rss = []) {
     if (eyni.some(y => eyniBasliq(x.title || x.text, y.title || y.text))) continue;
     eyni.push(x);
   }
+  const sahib = eyni.filter(x => x.sahib).sort((a, b) => ilkVaxt(b, now, b._ilk, rss) - ilkVaxt(a, now, a._ilk, rss));
+  if (sahib.length) return { list: sahib, ehtiyat: false };
   const xeber = eyni.filter(xeberdir);
   const teze = xeber.filter(x => tezePenceresinde(yas(x)));
   const tezeAz = teze.filter(x => azHadise(x) === true);
