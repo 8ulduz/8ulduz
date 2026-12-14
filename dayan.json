@@ -1,6 +1,6 @@
 {
  "v": 1,
- "yenilendi": 1797249789,
+ "yenilendi": 1797264067,
  "qv": 2,
  "bloklar": [
   {
@@ -54,23 +54,22 @@
    "t": 1797246600
   },
   {
-   "acar": "tezlik:facebook:4671949876465963",
+   "acar": "tezlik:facebook:3749951205170811",
    "tip": "fasile",
-   "bitir": 1797253389,
+   "bitir": 1797267667,
    "sebeb": "facebook: 60 dəqiqədə 6 video (hədd 5)",
    "postlar": [
-    "https://www.facebook.com/reel/4671949876465963/",
-    "https://www.facebook.com/reel/1656415129095903/",
-    "https://www.facebook.com/reel/3328680310653881/",
-    "https://www.facebook.com/reel/986771307620589/",
-    "https://www.facebook.com/reel/1353249870226098/",
-    "https://www.facebook.com/reel/2611017326065749/"
+    "https://www.facebook.com/reel/3749951205170811/",
+    "https://www.facebook.com/reel/1497579462342536/",
+    "https://www.facebook.com/reel/1428643989077441/",
+    "https://www.facebook.com/reel/1729624911911346/",
+    "https://www.facebook.com/reel/1687428119490006/",
+    "https://www.facebook.com/reel/1725195435650363/"
    ],
-   "t": 1797248328
+   "t": 1797264067
   }
  ],
  "gorulen": {
-  "video:instagram:18116279378224954:18181072207458562": 1796996102,
   "iz:facebook:1470250006171917_122118332349542134:1470250006171917_122118545925542134": 1797026325,
   "iz:facebook:1174939324976423:2378132242590697": 1797063562,
   "tezlik:facebook:1474922990813283": 1797073514,
@@ -78,6 +77,8 @@
   "iz:facebook:1442559037633571:2103498783684930": 1797246600,
   "tezlik:facebook:4671949876465963": 1797248328,
   "tezlik:youtube:2DmKbZ9yodk": 1797248916,
-  "tezlik:facebook:1656415129095903": 1797249789
+  "tezlik:facebook:1656415129095903": 1797249789,
+  "tezlik:facebook:3749951205170811": 1797264067,
+  "tezlik:youtube:Kr_3MaEbgY0": 1797264067
  }
 }
