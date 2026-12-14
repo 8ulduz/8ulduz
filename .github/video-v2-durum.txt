@@ -37,4 +37,4 @@ v2 skip: 2132444737214808389 — gecikmə 210 s, yükləməyə vaxt qalmayıb
 v2 post: facebook — https://www.facebook.com/reel/1645380177336057
 v2 post: tiktok — açar yoxdur
 v2 kilid: kilid yazılmadı (409)
-v2 fetch: 60 namizəd (sahib 0, x 23, tg 27, ig 12, rss 848)
+v2 fetch: tg 27/42 kanal, ig 12/15 hesab (publika.az_ 400), ig ünvansız 7, x 23 (isti 13), 4 dəq 1, rss 848
