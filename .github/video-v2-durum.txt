@@ -1,4 +1,3 @@
-v2 mix: az 0/10 (hədd 6/10)
 v2 fetch: sahib növbəsi 50
 v2 fetch: 83 namizəd (sahib 14, x 62, tg 7, ig 0, rss 830)
 v2 fetch: sahib növbəsi 50
@@ -38,3 +37,4 @@ v2 sec: tg-haqqin_azz/219777 — dunya
 v2 skip: tg-haqqin_azz/219777 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
 v2 sec: tg-xqazeti/42212 — dunya təcili
 v2 post: facebook — https://www.facebook.com/1470250006171917/videos/1879145780068665
+v2 post: instagram — yükləmə (2 cəhd): HTTP 400 {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}; server faylı almayıb (FILE_DELETED)
