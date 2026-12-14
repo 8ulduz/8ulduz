@@ -635,3 +635,22 @@ test("instagram nömrəsi /me/accounts-dandır və hesab bir dəfə soruşulur",
   assert.equal(igSay(), once, "keş ikinci dövrədə Business Discovery çağırmır");
   assert.ok(log.some(s => /ig 1\/1 hesab, video /.test(s)));
 });
+
+test("ləğv olunmuş demonun kilidi dərhal düşür, işləyəninki qalır", async () => {
+  const indi = Date.now();
+  const env = { GITHUB_ACTIONS: "true", GITHUB_TOKEN: "tokentokentoken", GITHUB_RUN_ID: "100", VIDEO_V2_REPO: "8ulduz/8ulduz" };
+  const hal = { v: 1, kilid: { run: "99", t: indi }, posted: [] };
+  const f = async (url, opt = {}) => {
+    if (String(url).includes("/actions/runs/99")) return { ok: true, status: 200, json: async () => ({ status: opt.status || "completed", conclusion: "cancelled" }) };
+    if (String(url).includes("video-v2-hal")) return { ok: true, status: 200, json: async () => ({ content: Buffer.from(JSON.stringify(hal)).toString("base64") }) };
+    if (String(url).includes("/git/ref/")) return { ok: true, status: 200, json: async () => ({}) };
+    if ((opt.method || "GET") === "PUT") return { ok: true, status: 201, json: async () => ({}) };
+    return { ok: false, status: 404, json: async () => ({}) };
+  };
+  const acildi = await H.hazir(H.bos(), env, f, indi);
+  assert.equal(acildi.ok, true);
+  const f2 = async (url, opt = {}) => f(url, { ...opt, status: "in_progress" });
+  const qaldi = await H.hazir(H.bos(), env, f2, indi);
+  assert.equal(qaldi.ok, false);
+  assert.match(qaldi.sebeb, /99/);
+});
