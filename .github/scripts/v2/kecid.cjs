@@ -20,36 +20,40 @@ async function deyisen(f, token, repo, deyer) {
   return { ok: false, status: patch.status };
 }
 
+function vaxt() { return AbortSignal.timeout(8000); }
 async function faylPut(f, token, repo, yol, metn, branch, mesaj) {
   const url = `https://api.github.com/repos/${repo}/contents/${yol}`;
-  let son = { ok: false, status: 0 };
+  let son = { ok: false, status: 0, sebeb: "" };
   for (let cehd = 0; cehd < 3; cehd++) {
-    const varOlan = await f(`${url}?ref=${encodeURIComponent(branch)}`, { headers: basliq(token) });
+    const varOlan = await f(`${url}?ref=${encodeURIComponent(branch)}`, { headers: basliq(token), signal: vaxt() });
     const evvel = varOlan.ok ? await oxuJSON(varOlan) : {};
     const body = { message: mesaj, content: Buffer.from(metn).toString("base64"), branch };
     if (evvel.sha) body.sha = evvel.sha;
-    const put = await f(url, { method: "PUT", headers: basliq(token), body: JSON.stringify(body) });
-    son = { ok: put.status === 200 || put.status === 201, status: put.status };
+    const put = await f(url, { method: "PUT", headers: basliq(token), body: JSON.stringify(body), signal: vaxt() });
+    const j = await oxuJSON(put);
+    son = { ok: put.status === 200 || put.status === 201, status: put.status, sebeb: String(j.message || "").slice(0, 140) };
     if (son.ok || put.status !== 409) return son;
   }
   return son;
 }
 async function budaqHazir(f, token, repo) {
   const headers = basliq(token);
-  const varRef = await f(`https://api.github.com/repos/${repo}/git/ref/heads/video-v2-durum`, { headers });
+  const varRef = await f(`https://api.github.com/repos/${repo}/git/ref/heads/video-v2-durum`, { headers, signal: vaxt() });
   if (varRef.ok) return true;
-  const main = await f(`https://api.github.com/repos/${repo}/git/ref/heads/main`, { headers });
+  const main = await f(`https://api.github.com/repos/${repo}/git/ref/heads/main`, { headers, signal: vaxt() });
   const sha = main.ok ? (await oxuJSON(main))?.object?.sha : "";
   if (!sha) return false;
-  const post = await f(`https://api.github.com/repos/${repo}/git/refs`, { method: "POST", headers, body: JSON.stringify({ ref: "refs/heads/video-v2-durum", sha }) });
+  const post = await f(`https://api.github.com/repos/${repo}/git/refs`, { method: "POST", headers, body: JSON.stringify({ ref: "refs/heads/video-v2-durum", sha }), signal: vaxt() });
   return post.status === 201 || post.ok === true;
 }
-async function metnYaz(f, token, repo, yol, metn, mesaj) {
-  const main = await faylPut(f, token, repo, yol, metn, "main", mesaj);
-  if (main.ok) return main;
-  if (!(await budaqHazir(f, token, repo))) return main;
+async function metnYaz(f, token, repo, yol, metn, mesaj, opt = {}) {
+  if (!opt.yalnizBudaq) {
+    const main = await faylPut(f, token, repo, yol, metn, "main", mesaj);
+    if (main.ok) return main;
+    if (!(await budaqHazir(f, token, repo))) return main;
+  } else if (!(await budaqHazir(f, token, repo))) return { ok: false, status: 0, sebeb: "budaq açılmadı" };
   const budaq = await faylPut(f, token, repo, yol, metn, "video-v2-durum", mesaj);
-  return budaq.ok ? budaq : main;
+  return budaq.ok ? budaq : { ...budaq, sebeb: budaq.sebeb || "budaq yazılmadı" };
 }
 async function faylYaz(f, token, repo, metn) {
   const mesaj = metn === "canli" ? "Video v2 canlıdır" : "Video v2 quru rejimə qayıtdı";
