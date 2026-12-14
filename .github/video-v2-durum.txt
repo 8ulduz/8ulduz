@@ -1,3 +1,4 @@
+v2 seri: 0/3 — bu dövrə sayılmadı
 v2 fetch: sahib növbəsi budağı oxunmadı
 v2 fetch: sahib növbəsi budağı oxunmadı
 v2 seri: 0/3 — bu dövrə sayılmadı
@@ -36,5 +37,4 @@ v2 post: youtube — 2DmKbZ9yodk
 v2 fetch: tg 26/42 kanal, ig 0/15 hesab (apaazerbaijan 403), x 14 (isti 13), 4 dəq 0, rss 834
 v2 fetch: 67 namizəd (sahib 0, x 44, tg 25, ig 0, rss 834)
 v2 post: facebook — https://www.facebook.com/reel/1656415129095903
-v2 post: instagram — https://www.instagram.com/reel/Dg7V5EwTF8f/
-v2 post: tiktok — açar yoxdur
+v2 post: youtube — kU8z1beAwAo
