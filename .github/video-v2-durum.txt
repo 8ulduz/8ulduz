@@ -37,4 +37,4 @@ v2 mix: az 0/10 (hədd 6/10)
 v2 fetch: sahib növbəsi budağı oxunmadı
 v2 mix: az 0/10 (hədd 6/10)
 v2 fetch: sahib növbəsi budağı oxunmadı
-v2 fetch: tg 14/42 kanal, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 25 (isti 13), 4 dəq 0, rss 869
+v2 fetch: 38 namizəd (sahib 0, x 25, tg 14, ig 0, rss 869)
