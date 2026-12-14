@@ -1,3 +1,6 @@
+v2 skip: 2131707096076784049 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131409092728275005 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131404371380646219 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
@@ -33,8 +36,5 @@ v2 skip: 2129222818156175598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
 v2 mix: az 6/10 (hədd 6/10)
-v2 az: 21 namizəd (keçdi 12, eyni 1, köhnə 6, təhlükəsizlik 1, başqa 1): tg-kulis_az/17782 57dəq keçdi | tg-oxuaze/203515 62dəq keçdi | tg-oxuaze/203514 69dəq keçdi | tg-modern_azz/96487 78dəq keçdi | tg-oxuaze/203513 84dəq keçdi | tg-oxuaze/203511 97dəq eyni video 29 dəq əvvəl | tg-Axaraz/143585 104dəq keçdi | tg-oxuaze/203508 117dəq köhnə xəbər: ilk dərc 1636 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32125 123dəq köhnə xəbər: ilk dərc 291 dəq əvvəl (hədd 180 dəq) | tg-kulis_az/17781 149dəq keçdi | tg-modern_azz/96477 154dəq köhnə xəbər: ilk dərc 273 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203505 165dəq keçdi | tg-olkeaz/17323 170dəq keçdi | tg-baku_es/77192 177dəq keçdi | tg-baku_es/77191 177dəq keçdi | tg-metbuat/35940 178dəq keçdi | tg-fanat_az/32124 184dəq köhnə xəbər: ilk dərc 184 dəq əvvəl (hədd 180 dəq) | tg-Banker_az/32193 187dəq köhnə xəbər: ilk dərc 187 dəq əvvəl (hədd 180 dəq) | tg-milli_az/54092 194dəq köhnə xəbər: ilk dərc 194 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203497 214dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | 2131378465404510416 4661dəq sahibin videosu artıq paylaşılıb
+v2 az: 21 namizəd (keçdi 12, eyni 1, köhnə 7, başqa 1): tg-kulis_az/17782 59dəq keçdi | tg-oxuaze/203515 63dəq keçdi | tg-oxuaze/203514 70dəq keçdi | tg-modern_azz/96487 80dəq keçdi | tg-oxuaze/203513 85dəq keçdi | tg-oxuaze/203511 98dəq eyni video 30 dəq əvvəl | tg-Axaraz/143585 106dəq keçdi | tg-oxuaze/203508 119dəq köhnə xəbər: ilk dərc 1637 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32125 125dəq köhnə xəbər: ilk dərc 292 dəq əvvəl (hədd 180 dəq) | tg-kulis_az/17781 150dəq keçdi | tg-modern_azz/96477 156dəq köhnə xəbər: ilk dərc 274 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203505 166dəq keçdi | tg-olkeaz/17323 171dəq keçdi | tg-baku_es/77192 178dəq keçdi | tg-baku_es/77191 178dəq keçdi | tg-metbuat/35940 179dəq keçdi | tg-fanat_az/32124 185dəq köhnə xəbər: ilk dərc 185 dəq əvvəl (hədd 180 dəq) | tg-Banker_az/32193 189dəq köhnə xəbər: ilk dərc 189 dəq əvvəl (hədd 180 dəq) | tg-milli_az/54092 195dəq köhnə xəbər: ilk dərc 195 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77188 209dəq köhnə xəbər: ilk dərc 3132 dəq əvvəl (hədd 180 dəq) | 2131378465404510416 4662dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 8488 ms — gələn 114, blok 1, köhnə 7, təkrar 44, sahib 0, təcili 0, az 12, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
-v2 sec: 2132551197785780420 — dunya təcili
-v2 tesdiq: 2132551197785780420 — Liqa Kubokunun əvvəlində maraqlı anlar — mesaj 2581
