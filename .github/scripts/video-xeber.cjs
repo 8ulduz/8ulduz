@@ -1777,6 +1777,21 @@ async function render(a, out, opt = {}) {
   // Fon klipləri (video-ssenari.cjs goruntu()): çıxış qovluğuna görə yol; olmayan fayl atılır.
   // Ölçü ffprobe ilə oxunur (üfüqi klip ağıllı kəsimlə doldurur, clipFilter); oxunmasa klip ortadan doldurulur.
   const base = opt.base || path.dirname(out);
+  if (a.ehtiyat && a.menbeVideo?.url && !(a.menbeVideo.file && fs.existsSync(path.resolve(base, a.menbeVideo.file)))) {
+    const file = path.join(base, "menbe.mp4");
+    try {
+      const c = new AbortController(), timer = setTimeout(() => c.abort(), 20000);
+      const r = await fetch(a.menbeVideo.url, { signal: c.signal, redirect: "follow" });
+      clearTimeout(timer);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const b = Buffer.from(await r.arrayBuffer());
+      if (b.length < 50000) throw new Error("fayl qısadır");
+      fs.writeFileSync(file, b);
+      a = { ...a, menbeVideo: { ...a.menbeVideo, file: "menbe.mp4" }, yalnizReal: true };
+      fs.writeFileSync(path.join(base, "xeber.json"), JSON.stringify(a, null, 1));
+      log(`video: ehtiyat faylı — ${(b.length / 1e6).toFixed(1)} MB`);
+    } catch (e) { log(`video: ehtiyat faylı alınmadı — ${String(e?.message || e).slice(0, 120)}`); }
+  }
   if (a.ehtiyat && !(a.menbeVideo?.file && fs.existsSync(path.resolve(base, a.menbeVideo.file)))) {
     const MV = require("./video-menbe.cjs");
     let mv = null;

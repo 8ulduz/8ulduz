@@ -1209,16 +1209,66 @@ async function faylEndir(url, file, ms = 12000) {
     return b.length;
   } finally { clearTimeout(t); }
 }
-async function secEhtiyat({ articles, now = Date.now(), state = {}, dir, policy = () => false, xarici = () => false, log = console.log, env = process.env, reels = null, topla = null, endir = faylEndir, budceMs = 35000 } = {}) {
-  const MB = require("./v2/menbe.cjs");
+function xAday(x, now, hedd) {
+  const t = Date.parse(x?.t || "");
+  if (!x?.id || !/^https:\/\/video\.twimg\.com\//.test(String(x.u || ""))) return null;
+  if (!(t > 0) || now - t > hedd || t - now > 10 * 60e3) return null;
+  return { id: String(x.id), nov: "x", m: x.m || "xeber", url: x.u, title: String(x.c || "").slice(0, 300), text: String(x.c || ""), publishedAt: x.t, source: x.n || x.a || "X", sourceUrl: `https://x.com/${x.a || "i"}/status/${x.id}`, link: `https://x.com/${x.a || "i"}/status/${x.id}` };
+}
+async function tgYig(now, hedd, log, budceMs) {
+  const VK = require("./video-kanal.cjs");
+  const tg = VK.menbeler().telegram || [];
+  const ac = new AbortController(), timer = setTimeout(() => ac.abort(), budceMs);
+  const out = [];
+  await Promise.all(tg.map(async m => {
+    if (ac.signal.aborted) return;
+    try {
+      const r = await fetch(`https://t.me/s/${m.kanal}`, { headers: { "user-agent": UA, referer: "https://t.me/" }, signal: ac.signal });
+      if (!r.ok) return;
+      const info = VK.tgKanal(String(await r.text()).slice(0, 500000));
+      if (!VK.bizimdir(info, m)) return;
+      for (const p of info.postlar || []) {
+        if (!p.video || !p.at || now - p.at > hedd || p.at - now > 10 * 60e3) continue;
+        out.push({ id: `tg-${p.post}`, nov: "tg", az: true, url: p.video, title: String(p.text || "").split("\n")[0].slice(0, 300), text: String(p.text || ""), publishedAt: new Date(p.at).toISOString(), source: m.ad || m.kanal, sourceUrl: p.link, link: p.link, sayt: m.sayt || "" });
+      }
+    } catch (e) { if (!ac.signal.aborted) log(`video: telegram ${m.kanal} — ${String(e?.message || e).slice(0, 60)}`); }
+  }));
+  clearTimeout(timer);
+  return out;
+}
+async function igYig(env, now, hedd, log) {
+  if (!env.FB_PAGE_TOKEN || !env.IG_USER_ID) return [];
+  const VK = require("./video-kanal.cjs");
+  const list = (VK.menbeler().instagram || []).filter(m => m.fayl === true).slice(0, 3);
+  const out = [];
+  await Promise.all(list.map(async m => {
+    try {
+      const fields = `business_discovery.username(${m.hesab}){media.limit(4){id,caption,media_type,media_url,permalink,timestamp}}`;
+      const url = `https://graph.facebook.com/${env.FB_GRAPH_VERSION || "v27.0"}/${encodeURIComponent(env.IG_USER_ID)}?${new URLSearchParams({ fields, access_token: env.FB_PAGE_TOKEN })}`;
+      const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
+      const j = await r.json().catch(() => ({}));
+      for (const x of j?.business_discovery?.media?.data || []) {
+        const at = Date.parse(x.timestamp || ""), u = String(x.media_url || "");
+        if (x.media_type === "IMAGE" || !/cdninstagram\.com|fbcdn\.net/.test(u) || !(at > 0) || now - at > hedd) continue;
+        out.push({ id: `ig-${x.id}`, nov: "ig", az: true, url: u, title: String(x.caption || "").split("\n")[0].slice(0, 300), text: String(x.caption || ""), publishedAt: x.timestamp, source: m.ad || m.hesab, sourceUrl: x.permalink || m.sayt, link: x.permalink, sayt: m.sayt || "" });
+      }
+    } catch (e) { log(`video: instagram ${m.hesab} — ${String(e?.message || e).slice(0, 60)}`); }
+  }));
+  return out;
+}
+async function secEhtiyat({ articles, now = Date.now(), state = {}, dir, policy = () => false, xarici = () => false, log = console.log, env = process.env, reels = null, endir = faylEndir, budceMs = 35000 } = {}) {
   fs.mkdirSync(dir, { recursive: true });
-  const bas = Date.now();
+  const bas = Date.now(), hedd = num(env.VIDEO_KOHNE_DEQ, 180) * 60e3;
   let namized = [];
-  if (Array.isArray(reels)) namized = reels.map(r => MB.xAday(r)).filter(Boolean);
+  if (Array.isArray(reels)) namized = reels.map(r => xAday(r, now, hedd)).filter(Boolean);
   else {
-    const yig = await (topla || MB.topla)({ env, now, log, budceMs: Math.min(12000, budceMs), tgSay: 42, fetch: globalThis.fetch });
-    namized = yig.namized || [];
-    log(`video: birbaşa hovuz — X ${yig.say?.x || 0}, Telegram ${yig.say?.tg || 0}, Instagram ${yig.say?.ig || 0}; RSS vaxtı ${yig.say?.rss || articles?.length || 0} (fayl RSS-dən götürülmür)`);
+    let fayl = [];
+    try { fayl = JSON.parse(fs.readFileSync(path.resolve("data/reels.json"), "utf8")).items || []; } catch {}
+    const x = fayl.map(r => xAday(r, now, hedd)).filter(Boolean);
+    const [tg, ig] = await Promise.all([tgYig(now, hedd, log, Math.min(12000, budceMs)), igYig(env, now, hedd, log)]);
+    namized = [...tg, ...ig, ...x];
+    const rss = (articles || []).filter(a => now - Date.parse(a?.publishedAt || "") < hedd && now >= Date.parse(a?.publishedAt || "")).length;
+    log(`video: birbaşa hovuz — X ${x.length}, Telegram ${tg.length}, Instagram ${ig.length}; RSS vaxtı ${rss} (fayl RSS-dən götürülmür)`);
   }
   const sira = birbasaSira(namized).filter(a => !state.v?.[a.id] && !state.skip?.[a.id]);
   log(`video: birbaşa sıra — ${sira.length} endirilən ünvan`);
