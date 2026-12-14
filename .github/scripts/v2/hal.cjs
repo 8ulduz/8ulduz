@@ -46,14 +46,16 @@ function qeydPost(state, x, now, nets) {
   const Q = require("./qayda.cjs");
   const varOlan = (state.posted || []).findLast(p => p && String(p.id) === id && t - Number(p.t) < Q.TEKRAR_DEQ * 60 &&
     !(x.sahib && x._yeniden && p.proses == null && p.t * 1000 < x._yeniden));
+  const xususiyyet = require("./movzu.cjs").qeyd(x);
   if (varOlan) {
+    Object.assign(varOlan,xususiyyet);
     if (nets?.length) varOlan.pay = x.sahib ? 'sahib' : Q.azSayilir(x) && !x.tesdiqli ? 'az' : 'diger';
     varOlan.nets = [...new Set([...(varOlan.nets || []), ...(nets || [])])];
     if (!varOlan.hash && x.hash) varOlan.hash = String(x.hash);
     if (!varOlan.title && x.title) varOlan.title = String(x.title).slice(0, 180);
     if (!varOlan.hadise) varOlan.hadise = Q.hadisə(x);
   } else {
-    state.posted.push({ id, t, kino: Boolean(x.kino), proses: !nets?.length && Boolean(x._rezerv), pay: x.sahib ? 'sahib' : Q.azSayilir(x) && !x.tesdiqli ? 'az' : 'diger', title: String(x.title || "").slice(0, 180), hash: String(x.hash || ""), hadise: Q.hadisə(x), nov: x.nov || "", az: Q.azSayilir(x), nets: nets || [] });
+    state.posted.push({ id, t, ...xususiyyet, kino: Boolean(x.kino), proses: !nets?.length && Boolean(x._rezerv), pay: x.sahib ? 'sahib' : Q.azSayilir(x) && !x.tesdiqli ? 'az' : 'diger', title: String(x.title || "").slice(0, 180), hash: String(x.hash || ""), hadise: Q.hadisə(x), nov: x.nov || "", az: Q.azSayilir(x), nets: nets || [] });
   }
   if (x.hash && !(state.hash || []).includes(String(x.hash))) state.hash.push(String(x.hash));
   if (x.kino && nets?.length && !state.kino.some(p => p.id === id)) state.kino.push({ id, t, film: String(x.film || x.title || "").slice(0, 120) });

@@ -203,6 +203,8 @@ jobs:
             .github/scripts/saglamliq.cjs
             .github/scripts/youtube.cjs
             .github/scripts/v2/qayda.cjs
+            .github/scripts/v2/movzu.cjs
+            .github/scripts/v2/goruntu-izi.cjs
             .github/scripts/video-paket.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-dogrula.cjs
