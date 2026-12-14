@@ -37,4 +37,4 @@ v2 fetch: 67 namizəd (sahib 0, x 48, tg 20, ig 0, rss 861)
 v2 fetch: tg 20/42 kanal, ig 0/15 hesab (qafqazinfo_az 403), x 67 (isti 13), 4 dəq 2, rss 860
 v2 post: facebook — https://www.facebook.com/reel/1647249973279211
 v2 post: instagram — yükləmə (4 cəhd): HTTP 400 {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}; konteyner: ?
-v2 gecikme: 2132451268572438963 — Başlıqda mənbə mətnində olmayan 946 rəqəmi əvəzinə NYPR yazılıb, lakin audio və mənbə mətnində rəqəmlər mövcuddur. — aşkar 56 s, endirmə 1 s, tərcümə 17 s, montaj 33 s, yükləmə 777 s, cəmi 887 s, təzə deyil facebook=https://www.facebook.com/reel/1647249973279211 youtube=https://youtu.be/y1wRnfVj1CI
+v2 post: 2132451268572438963 — Başlıqda mənbə mətnində olmayan 946 rəqəmi əvəzinə NYPR yazılıb, lakin audio və mənbə mətnində rəqəmlər mövcuddur. — facebook, youtube
