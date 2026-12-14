@@ -1,3 +1,13 @@
+v2 skip: 2131755886209032266 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131707096076784049 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131409092728275005 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131404371380646219 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131201705266249835 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131153234962022808 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131116742709809457 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131069377919279598 — sahibin videosu artıq paylaşılıb
@@ -26,15 +36,5 @@ v2 skip: 2129455807666245807 — sahibin videosu artıq paylaşılıb
 v2 skip: 2129222818156175598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
-v2 mix: az 6/10 (hədd 6/10)
-v2 az: 25 namizəd (köhnə 18, eyni 2, keçdi 4, başqa 1): tg-milli_az/54096 24dəq köhnə xəbər: ilk dərc 1741 dəq əvvəl (hədd 180 dəq) | tg-modern_azz/96497 42dəq eyni video 41 dəq əvvəl | tg-bakupost/28498 64dəq keçdi | tg-xqazeti/42292 86dəq keçdi | tg-telegrafmedia/42212 99dəq keçdi | tg-kulis_az/17782 162dəq keçdi | tg-oxuaze/203515 166dəq eyni video 21 dəq əvvəl | tg-oxuaze/203514 174dəq köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq) | tg-modern_azz/96487 183dəq köhnə xəbər: ilk dərc 202 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203513 188dəq köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203511 202dəq köhnə xəbər: ilk dərc 202 dəq əvvəl (hədd 180 dəq) | tg-Axaraz/143585 209dəq köhnə xəbər: ilk dərc 209 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203508 222dəq köhnə xəbər: ilk dərc 1741 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32125 228dəq köhnə xəbər: ilk dərc 228 dəq əvvəl (hədd 180 dəq) | tg-kulis_az/17781 254dəq köhnə xəbər: ilk dərc 254 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203505 270dəq köhnə xəbər: ilk dərc 270 dəq əvvəl (hədd 180 dəq) | tg-olkeaz/17323 275dəq köhnə xəbər: ilk dərc 275 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77192 282dəq köhnə xəbər: ilk dərc 282 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77191 282dəq köhnə xəbər: ilk dərc 282 dəq əvvəl (hədd 180 dəq) | tg-metbuat/35940 283dəq köhnə xəbər: ilk dərc 283 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32124 288dəq köhnə xəbər: ilk dərc 288 dəq əvvəl (hədd 180 dəq) | tg-Banker_az/32193 292dəq köhnə xəbər: ilk dərc
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 9554 ms — gələn 120, blok 2, köhnə 19, təkrar 45, sahib 0, təcili 0, az 4, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
-v2 sec: tg-haqqin_azz/219866 — dunya təcili
-v2 post: facebook — https://www.facebook.com/reel/1691518409228735
-v2 post: youtube — faSwwB13p9I
-v2 post: tiktok — açar yoxdur
-v2 post: tg-haqqin_azz/219866 — Donald Tramp Ukraynadakı müharibənin dayanması üçün iki tərəfin lazım olduğunu bildirib — facebook, youtube
-v2 merhele: tg-haqqin_azz/219866 — aşkar 113 s, endirmə 1 s, tərcümə 23 s, montaj 13 s, yükləmə 42 s, cəmi 194 s
-v2 gecikme: tg-haqqin_azz/219866 — Donald Tramp Ukraynadakı müharibənin dayanması üçün iki tərəfin lazım olduğunu bildirib — aşkar 113 s, endirmə 1 s, tərcümə 23 s, montaj 13 s, yükləmə 42 s, cəmi 194 s, təzə facebook=https://www.facebook.com/reel/1691518409228735 youtube=https://youtu.be/faSwwB13p9I
-v2 kilid: kilid yazılmadı (409)
+v2 mix: az 5/10 (hədd 6/10)
+v2 az: 25 namizəd (keçdi 21, eyni 3, başqa 1): tg-milli_az/54096 26dəq keçdi | tg-modern_azz/96497 44dəq eyni video 43 dəq əvvəl | tg-bakupost/28498 66dəq keçdi | tg-xqazeti/42292 88dəq keçdi | tg-telegrafmedia/42212 101dəq keçdi | tg-kulis_az/17782 164dəq keçdi | tg-oxuaze/203515 168dəq eyni video 23 dəq əvvəl | tg-oxuaze/203514 176dəq keçdi | tg-modern_azz/96487 185dəq eyni video 19 dəq əvvəl | tg-oxuaze/203513 190dəq keçdi | tg-oxuaze/203511 203dəq keçdi | tg-Axaraz/143585 211dəq keçdi | tg-oxuaze/203508 224dəq keçdi | tg-fanat_az/32125 230dəq keçdi | tg-kulis_az/17781 256dəq keçdi | tg-oxuaze/203505 271dəq keçdi | tg-olkeaz/17323 277dəq keçdi | tg-baku_es/77192 284dəq keçdi | tg-baku_es/77191 284dəq keçdi | tg-metbuat/35940 284dəq keçdi | tg-fanat_az/32124 290dəq keçdi | tg-Banker_az/32193 294dəq keçdi | tg-milli_az/54092 301dəq keçdi | tg-baku_es/77188 314dəq keçdi | 2131378465404510416 4768dəq sahibin videosu artıq paylaşılıb
