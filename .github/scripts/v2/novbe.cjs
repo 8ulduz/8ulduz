@@ -1,4 +1,6 @@
 "use strict";
+const aktiv = new WeakSet();
+const C = require("./catdir.cjs");
 const fs = require("node:fs"), path = require("node:path");
 const H = require("./hal.cjs"), Q = require("./qayda.cjs"), T = require("./tesdiq.cjs");
 const P = require("./paylas.cjs"), V = require("../veziyyet.cjs");
@@ -26,6 +28,7 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
   const qerarlar = list.some(g => !g.yalnizTikTok && !g.q && g.mesaj) ? await (opts.qerarAl || T.qerarAl)(env, f) : [];
   let netice;
   for (const g of [...list].sort((a,b) => Number(a.yalnizTikTok) - Number(b.yalnizTikTok))) {
+    if (aktiv.has(g)) continue;
     const yer = env.GITHUB_ACTIONS === "true" ? ".video-v2" : dir;
     const enc = /^[0-9a-f]{64}$/.test(g.iz) && path.join(yer, g.iz + ".enc");
     const sil = () => {
@@ -47,7 +50,7 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
         g.uzadildi = true;
         if (g.until - g.t >= 6 * 3600e3) g.until = g.q.t + 6 * 3600e3;
       }
-      if (ustun || H.dolub(state, now)) continue;
+      if (ustun || !Q.bolgu(state, now).tesdiqYer || H.dolub(state, now)) continue;
     }
     if (netice || fasilə || now < g.sonra) continue;
     const file = path.join(dir, g.iz + ".mp4");
@@ -59,29 +62,38 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
         VE.blokSebebi(x, { env, state: { emn: state.emn } }) || (!VE.istisnaVar(x, env) && siyaset(x))) { sil(); continue; }
       fs.writeFileSync(file, Buffer.from(data.video, "base64"));
       if (iz(file) !== g.iz) { sil(); continue; }
-      const deps = { env, fetch: f, log, tesdiq: g.q ? g.iz : "", now };
-      if (g.yalnizTikTok) {
-        g.sonra = now + 300000;
-        const t = await (opts.tiktok || P.tiktok)(file, x, deps);
-        if (t) {
-          const p = state.posted.find(p => p.id === g.id);
-          if (p && !p.nets.includes("tiktok")) p.nets.push("tiktok");
-          sil();
-        }
-        break;
+      const deps = { env, fetch: f, log, qebz:H.qebz(state,x,env,f), tesdiq: g.q ? g.iz : "", now };
+      const tekrar = g.yalnizTikTok;
+      if (!tekrar) {
+        x.tesdiqli = true;
+        if (x.kino && Q.kinoYeri(state, now)) continue;
+        if (Q.tekrar(x, state, now)) { sil(); continue; }
+        const rez = await (opts.rezerv || H.rezerv)(state, x, { env, fetch: f, now });
+        if (!rez.ok) continue;
+        g.yalnizTikTok = true;
+        g.until = now + 6 * 3600e3;
       }
-      if (Q.tekrar(x, state, now)) { sil(); continue; }
-      const rez = await (opts.rezerv || H.rezerv)(state, x, { env, fetch: f, now });
-      if (!rez.ok) continue;
-      g.yalnizTikTok = true;
-      g.sonra = now + 180000;
-      const nets = await (opts.paylas || P.paylas)(file, x, deps);
-      const post = nets.map(n => n.net);
-      await H.bitir(state, x, now, post, env, f);
-      if (post.includes("tiktok") || env.TIKTOK === "0") sil();
-      else g.until = now + 6 * 3600e3;
-      netice = { secildi: g.id, post, links: nets };
-      log("v2 post: təsdiq " + g.id + " — " + post.join(", "));
+      g.sonra = now + (tekrar ? 300000 : 180000);
+      async function gonder(fayl) {
+        try {
+          if (tekrar) {
+            const t = await (opts.tiktok || P.tiktok)(fayl, x, deps);
+            if (t) { await deps.qebz("tiktok"); sil(); }
+            return;
+          }
+          const nets = await (opts.paylas || P.paylas)(fayl, x, deps);
+          const post = nets.map(n => n.net);
+          await H.bitir(state, x, now, post, env, f);
+          if (post.includes("tiktok") || env.TIKTOK === "0") sil();
+          log("v2 post: təsdiq " + g.id + " — " + post.join(", "));
+          return { secildi: g.id, post, links: nets };
+        } finally { aktiv.delete(g); }
+      }
+      if (env.VIDEO_V2_MONTAJ === "1") {
+        C.basla(file, gonder, log);
+        aktiv.add(g);
+      } else netice = await gonder(file);
+      break;
     } catch { log("v2 tesdiq: növbə yenidən yoxlanacaq"); }
     finally { fs.rmSync(file, { force: true }); }
   }

@@ -52,6 +52,8 @@ jobs:
         run: python3 -c "import faster_whisper" 2>/dev/null || pip install -q --user faster-whisper
       - name: Dövrə
         env:
+          VIDEO_V2_MONTAJ: "1"
+          KINO_VIDEO: "1"
           VIDEO_V2_HAL: .video-v2/state.json
           VIDEO_V2_DIR: video-v2-out
           VIDEO_V2_OMUR_MS: "20700000"

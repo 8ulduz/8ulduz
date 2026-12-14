@@ -1,0 +1,59 @@
+"use strict";
+// Montajçılar yalnız fayl qaytarır. Telegram, hesablar, rezerv və göndəriş jurnalı əsas prosesdə qalır.
+const fs = require("node:fs"), path = require("node:path");
+const Q = require("./qayda.cjs");
+const isler = new Map();
+const sira = ["sahib", "xeber", "kino", "baxis"];
+const nov = x => x.sahib ? "sahib" : x.kino || x.m === "kino" ? "kino" : Q.azSayilir(x) ? "xeber" : "baxis";
+function hazirla(list, { state, dir, env, now, log, blok, baslat = require("node:child_process").fork }) {
+  const sec = new Map();
+  const pay = Q.bolgu(state, now);
+  for (const x of list) {
+    const k = nov(x);
+    if (sec.has(k) || isler.has(k) || (k === "xeber" && !pay.xeberYer)) continue;
+    if (k === "kino" && (!pay.tesdiqYer || Q.kinoYeri(state, now) || blok)) continue;
+    if (k === "baxis" && (!pay.tesdiqYer || state.gozle?.some(g => !g.q && !g.yalnizTikTok))) continue;
+    if ([...isler.values(), ...sec.values()].some(v => v.id === x.id)) continue;
+    sec.set(k, x);
+  }
+  // İki montaj yeri təcili işlər üçündür. Adi baxış və səhnə bir yeri bölüşür.
+  for (const k of sira) {
+    const x = sec.get(k);
+    if (!x || (["kino","baxis"].includes(k) && (isler.has("kino") || isler.has("baxis")))) continue;
+    const yer = path.join(dir, k);
+    fs.mkdirSync(yer, {recursive:true});
+    const e = Object.fromEntries(Object.entries(env).filter(([n]) => !/TOKEN|SECRET|PASSWORD|^GH_|^FB_|^IG_|^YOUTUBE_|^TIKTOK_/.test(n)));
+    const child = baslat(__filename, [], { env:e, timeout:300000, execArgv:[], stdio:["ignore","ignore","ignore","ipc"] });
+    const job = { id:x.id, yer };
+    isler.set(k,job);
+    child.once("message", msg => { job.msg = msg; });
+    child.once("error", () => { job.msg = { sebeb:"montaj işə düşmədi" }; });
+    child.once("exit", () => { job.msg ||= { sebeb:"montaj yarımçıq qaldı" }; });
+    child.send({ x, dir:yer, filmDir:dir, state:{ posted:state.posted, hash:state.hash, kino:state.kino, emn:state.emn } });
+    log("v2 montaj: " + k + " " + x.id);
+  }
+  for (const k of sira) {
+    const job = isler.get(k);
+    if (!job?.msg) continue;
+    if (k === "kino" && (blok || !pay.tesdiqYer || Q.kinoYeri(state,now))) continue;
+    const { hazir, sebeb, emn, red } = job.msg;
+    isler.delete(k);
+    if (emn) state.emn[job.id] = emn;
+    if (!hazir || hazir.sec.id !== job.id) {
+      (state.baxildi ||= {})[job.id] = now + (k === "sahib" ? 30000 : 300000);
+      log("v2 montaj: " + job.id + " — " + String(sebeb || "alınmadı").slice(0,120));
+      if (red && k === "sahib") require("../sahib-bot.cjs").bildir(env,Q.sahibMesaji(red),globalThis.fetch).catch(()=>{});
+      continue;
+    }
+    return { ...hazir, out:path.join(job.yer,"video.mp4") };
+  }
+  return null;
+}
+if (require.main === module) process.once("message", async ({x,dir,filmDir,state}) => {
+  try {
+    const r = await require("./boru.cjs").emal(x, { env:process.env, log:()=>{}, now:Date.now(), f:globalThis.fetch, state,
+      dir, VE:require("../video-eman.cjs"), opts:{ hazirla:true, filmDir, bildir:async()=>false }, canli:true, hesabat:{red:[]} });
+    process.send({ hazir:r.hazir, sebeb:r.sebeb, emn:state.emn[x.id], red:state.emn[x.id]?.red }, () => process.exit(0));
+  } catch { process.exitCode = 1; process.disconnect(); }
+});
+module.exports = { hazirla, nov };

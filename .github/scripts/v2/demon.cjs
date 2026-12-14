@@ -133,13 +133,13 @@ function jurnal(env, s) {
 async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s), indi = Date.now, gozle: gozleFn = gozle, dayan = () => false, bir = null, varis = novbeti, fetch: f } = {}) {
   const limit = omurMs(env);
   const basla = indi();
+  const state = bir ? null : H.oxu(fayl);
   while (!dayan()) {
     if (limit && indi() - basla >= limit) break;
     const bas = indi();
     if (bir) await bir();
     else {
       lentYenile(env);
-      const state = H.oxu(fayl);
       try { await birDovr({ state, env, log, dir, fetch: f }); }
       finally { try { H.yaz(fayl, state); } catch (e) { console.error(`v2 hal: ${String(e.message || e).slice(0, 120)}`); } }
     }
@@ -147,6 +147,10 @@ async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s)
     if (limit && indi() - basla >= limit) break;
     const qalan = limit ? Math.max(0, limit - (indi() - basla)) : Q.POLL_MS;
     await gozleFn(Math.min(Math.max(0, Q.POLL_MS - (indi() - bas)), qalan));
+  }
+  if (state) {
+    await require("./catdir.cjs").bitir();
+    H.yaz(fayl, state);
   }
   if (limit && !dayan()) {
     const v = await varis(env, f);
