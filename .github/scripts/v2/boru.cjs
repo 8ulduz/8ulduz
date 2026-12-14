@@ -92,10 +92,21 @@ async function boru(opts = {}) {
   return hesabat;
 }
 
+function saatOf(opts, now) {
+  if (typeof opts.saat === "function") return opts.saat;
+  if (opts.now) return () => opts.now;
+  return () => Date.now();
+}
 async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesabat }) {
+  const saat = saatOf(opts, now);
+  const ilk = Date.parse(sec.publishedAt || "") || Number(sec._ilk) || now;
+  const gec = () => Math.max(0, saat() - ilk);
+  if (canli && gec() > Q.TEZE_MAX_SAN * 1000) return { ok: false, sebeb: `gecikmə ${Math.round(gec() / 1000)} s, 4 dəqiqə həddi` };
 
+  const tEnd = saat();
   const is = path.join(dir, "in.mp4");
   const en = await (opts.endir || MD.endir)(sec.url, is, f);
+  const endirme = saat() - tEnd;
   if (!en.ok) return { ok: false, sebeb: en.sebeb };
   const info = (opts.probe || MD.probe)(is);
   if (!info?.duration) return { ok: false, sebeb: "video oxunmadı" };
@@ -105,6 +116,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const blokFayl = VE.blokSebebi(sec, { env, state: { emn: state.emn }, fayl: is });
   if (blokFayl) return { ok: false, sebeb: blokFayl };
 
+  const tTr = saat();
   const yollar = (opts.kadrlar || MD.kadrlar)(is, path.join(dir, "kadr"));
   if (!yollar.length) return { ok: false, sebeb: "kadr çıxmadı" };
   const sorgu = opts.sorgu || Y.sorgu;
@@ -131,6 +143,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     if (!sec.film) return { ok: false, sebeb: "kino klipinin film adı yoxdur" };
   }
   let danisiq = null;
+  if (canli && gec() > Q.TEZE_MAX_SAN * 1000 - 45000) return { ok: false, sebeb: `gecikmə ${Math.round(gec() / 1000)} s, tərcüməyə vaxt qalmayıb` };
   if (info.audio && env.VIDEO_YAZI !== "0") {
     try { danisiq = (opts.yaz || A.yaz)(is, { env, log }); }
     catch (e) { return { ok: false, sebeb: `danışıq yazılmadı (${String(e.message || e).slice(0, 80)})` }; }
@@ -147,6 +160,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const cues = yox?.altyazi || [];
   if (!title || (!sec.kino && !Q.azBasliq(title))) return { ok: false, sebeb: "başlıq azərbaycanca deyil" };
   if (xarici && !cues.length) return { ok: false, sebeb: "xarici danışıq üçün altyazı alınmadı" };
+  const tercume = saat() - tTr;
   setir(log, "basliq", `${sec.id} — ${uygunAz ? "uyğun" : "literal"}: ${title}`, env);
   sec.title = title; sec.tesvir = hokm.tesvir || "";
   const tt = Q.tekrar(sec, state, now);
@@ -156,22 +170,28 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   else if (sec.sahib && info.duration > 180) trim = 90;
   const subs = cues.length ? MD.assYaz(cues, path.join(dir, "sub.ass")) : "";
   const out = path.join(dir, "video.mp4");
+  const tMo = saat();
   const rend = (opts.render || MD.render)({ file: is, out, subs, ortuk: hokm.ortuk, trim, font: MD.fontTap() });
+  const montaj = saat() - tMo;
   if (!rend.ok) return { ok: false, sebeb: rend.sebeb };
   const son = (opts.probe || MD.probe)(out);
   if (info.audio && son && son.audio === false) return { ok: false, sebeb: "montaj səsi itirdi" };
   sec.duration = son?.duration || trim || info.duration;
   setir(log, "render", `${sec.id} — ${Math.round(sec.duration)} s${trim ? `, kəsildi ${trim} s` : ""}${sec.duration > Q.REELS_MAX_S ? ", səhifə videosu" : ""}${subs ? ", altyazı" : ""}`, env);
-  const ilk = Date.parse(sec.publishedAt || "") || Number(sec._ilk) || now;
-  hesabat.gecikmeMs = Math.max(0, now - ilk);
+  hesabat.gecikmeMs = gec();
   hesabat.teze = Q.xeberdir(sec) && Q.tezePenceresinde(hesabat.gecikmeMs);
+  const askar = Math.max(0, tEnd - ilk);
+  const merhele = () => `aşkar ${Math.round(askar / 1000)} s, endirmə ${Math.round(endirme / 1000)} s, tərcümə ${Math.round(tercume / 1000)} s, montaj ${Math.round(montaj / 1000)} s`;
+  if (canli && hesabat.gecikmeMs > Q.TEZE_MAX_SAN * 1000) return { ok: false, sebeb: `gecikmə ${Math.round(hesabat.gecikmeMs / 1000)} s, 4 dəqiqə həddi` };
   if (!canli) {
     hesabat.quru = true; hesabat.post = ["quru"];
+    setir(log, "merhele", `${sec.id} — ${merhele()}, cəmi ${Math.round(hesabat.gecikmeMs / 1000)} s`, env);
     setir(log, "quru", `${sec.id} — paylaşılmadı, sahibə mesaj yoxdur. Başlıq: ${title}. Gecikmə ${Math.round(hesabat.gecikmeMs / 1000)} s`, env);
     return { ok: true };
   }
   const rez = await (opts.rezerv || H.rezerv)(state, sec, { env, fetch: f, now, run: env.GITHUB_RUN_ID || "yerli" });
   if (!rez.ok) return { ok: false, sebeb: rez.sebeb };
+  const tYu = saat();
   let nets = [];
   try { nets = await (opts.paylas || P.paylas)(out, sec, { env, fetch: f, log }) || []; }
   catch (e) { return { ok: false, sebeb: `paylaşım: ${String(e.message || e).slice(0, 160)}`, geriye: true }; }
@@ -179,7 +199,11 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   H.qeydPost(state, sec, now, nets.map(n => n.net));
   hesabat.post = nets.map(n => n.net);
   hesabat.links = nets.map(n => ({ net: n.net, id: String(n.id || ""), link: String(n.link || "") }));
-  setir(log, "post", `${sec.id} — ${hesabat.post.join(", ")}`, env);
+  const yukleme = saat() - tYu;
+  hesabat.gecikmeMs = gec();
+  hesabat.teze = Q.xeberdir(sec) && Q.tezePenceresinde(hesabat.gecikmeMs);
+  setir(log, "post", `${sec.id} — ${title} — ${hesabat.post.join(", ")}`, env);
+  setir(log, "merhele", `${sec.id} — ${merhele()}, yükləmə ${Math.round(yukleme / 1000)} s, cəmi ${Math.round(hesabat.gecikmeMs / 1000)} s`, env);
   setir(log, "gecikme", `${sec.id} — ${Math.round(hesabat.gecikmeMs / 1000)} s, ${hesabat.teze ? "təzə" : "təzə deyil"}${hesabat.links.map(l => ` ${l.net}=${l.link || l.id}`).join("")}`, env);
   return { ok: true };
 }

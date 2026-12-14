@@ -286,6 +286,33 @@ test("paylaşmadan əvvəl id, hash və hadisə yazılır", async () => {
   assert.ok(log.some(s => /eyni media hash|eyni hadisə|başqa demon/.test(s)));
 });
 
+test("4 dəqiqədən köhnə video paylaşılmır", async () => {
+  const dir = tmp();
+  const mp4 = path.join(dir, "src.mp4");
+  fs.writeFileSync(mp4, Buffer.alloc(8));
+  const log = [];
+  let posted = 0;
+  await boru({
+    state: H.bos(), dir, now: NOW, saat: () => NOW + 400000, env: { VIDEO_V2_CANLI: "1", VIDEO_YAZI: "0" }, log: s => log.push(s),
+    topla: async () => ({ namized: [xeber()], rss: [], say: {} }),
+    siyaset: () => "", eman: { istisnaVar: () => false, blokSebebi: () => "" }, tekrar: { silinibOxu: () => [], silinibTekrar: () => "" },
+    endir: async (_u, dest) => { fs.copyFileSync(mp4, dest); return { ok: true }; },
+    probe: () => ({ duration: 4, audio: false }), kadrlar: () => [mp4],
+    render: ({ out }) => { fs.writeFileSync(out, "v"); return { ok: true }; }, hash: () => "h",
+    sorgu: async () => ({ red: "", tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", basliq: "Bakıda yol çöküb, maşın çuxurda qalıb", kino: false, film: "", ortuk: [] }),
+    paylas: async () => { posted++; return [{ net: "facebook" }]; },
+  });
+  assert.equal(posted, 0);
+  assert.ok(log.some(s => /4 dəqiqə həddi/.test(s)));
+});
+
+test("yeni demon köhnə iş bitənə qədər gözləyir", async () => {
+  let n = 0;
+  const f = async () => ({ ok: true, json: async () => ({ workflow_runs: n++ ? [] : [{ id: 9 }] }) });
+  await D.kohneBitene({ GITHUB_ACTIONS: "true", GITHUB_TOKEN: "tokentokentoken", GITHUB_RUN_ID: "1", VIDEO_V2_REPO: "8ulduz/8ulduz" }, f);
+  assert.ok(n >= 2);
+});
+
 test("canlı rejim paylaşır, önizləmə göndərmir", async () => {
   const dir = tmp();
   const r = await boruOrtaq(dir, { env: { VIDEO_V2_CANLI: "1" } });

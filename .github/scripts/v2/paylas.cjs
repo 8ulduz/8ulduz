@@ -15,7 +15,8 @@ function metaOf(x) {
 }
 async function fbIg(file, x, { env, fetch: f, log }) {
   const buf = fs.readFileSync(file), meta = metaOf(x), posted = [];
-  for (const n of require("../sosial-video.cjs").networks(env)) {
+  const envIg = { ...env, VIDEO_IG_WAIT_S: String(env.VIDEO_IG_WAIT_S || 60) };
+  for (const n of require("../sosial-video.cjs").networks(envIg)) {
     try {
       if (await n.prepare(f, log) === false) { log(`v2 post: ${n.name} — hazır deyil`); continue; }
       const r = await n.post(meta, buf, f, log, async () => "");
