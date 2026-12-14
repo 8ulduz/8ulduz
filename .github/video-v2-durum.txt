@@ -1,11 +1,9 @@
-v2 skip: 2132580140375040288 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: xəbər 0/6, digər 0/4
-v2 az: 7 namizəd (başqa 7): tg-telegrafmedia/42233 1dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 21dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18125184535982328 49dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18232009732329320 70dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18380191720214009 128dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106992446054997 136dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 7 namizəd (başqa 7): tg-telegrafmedia/42233 4dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 18dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 24dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18125184535982328 52dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18232009732329320 73dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18380191720214009 131dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106992446054997 139dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1408 ms — gələn 64, blok 3, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 49, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1532 ms — gələn 63, blok 3, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 17, ig 13/15 hesab, video 16 (publika.az_ 400 110 Invalid user id), ig ünvansız 10, x 40 (isti 13), 4 dəq 1, rss 249
-v2 fetch: 64 namizəd (sahib 0, x 40, tg 17, ig 16, rss 249)
+v2 fetch: tg 42/42 kanal, video 17, ig 13/15 hesab, video 16 (sorğu həddi, paylaşım qorunur), ig ünvansız 10, x 38 (isti 13), 4 dəq 1, rss 245
+v2 fetch: 62 namizəd (sahib 0, x 38, tg 17, ig 16, rss 245)
 v2 skip: tg-telegrafmedia/42233 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18106577141392338 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18499147624129158 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -15,15 +13,15 @@ v2 skip: ig-18232009732329320 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: 2132593106730016872 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda insan həyatına son qoyan ağır zorakılıq və hücum səhnəsi əks olunub.)
 v2 skip: ig-18380191720214009 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18106992446054997 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1742 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1745 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132580140375040288 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 0/6, digər 0/4
-v2 az: 7 namizəd (başqa 7): tg-telegrafmedia/42233 1dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 16dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 21dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18125184535982328 50dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18232009732329320 70dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18380191720214009 128dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106992446054997 136dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 7 namizəd (başqa 7): tg-telegrafmedia/42233 4dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 19dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 24dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18125184535982328 53dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18232009732329320 73dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18380191720214009 131dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106992446054997 139dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1587 ms — gələn 64, blok 3, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 49, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1398 ms — gələn 62, blok 3, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 17, ig 13/15 hesab, video 16 (publika.az_ 400 110 Invalid user id), ig ünvansız 10, x 40 (isti 13), 4 dəq 1, rss 249
-v2 fetch: 64 namizəd (sahib 0, x 40, tg 17, ig 16, rss 249)
+v2 fetch: tg 42/42 kanal, video 17, ig 13/15 hesab, video 16 (sorğu həddi, paylaşım qorunur), ig ünvansız 10, x 38 (isti 13), 4 dəq 1, rss 244
+v2 fetch: 62 namizəd (sahib 0, x 38, tg 17, ig 16, rss 244)
 v2 skip: tg-telegrafmedia/42233 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18106577141392338 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18499147624129158 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -33,8 +31,10 @@ v2 skip: ig-18232009732329320 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: 2132593106730016872 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda insan həyatına son qoyan ağır zorakılıq və hücum səhnəsi əks olunub.)
 v2 skip: ig-18380191720214009 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18106992446054997 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1742 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1745 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132580140375040288 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 0/6, digər 0/4
-v2 az: 7 namizəd (başqa 7): tg-telegrafmedia/42233 1dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 16dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 21dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18125184535982328 50dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18232009732329320 71dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18380191720214009 128dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106992446054997 137dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 7 namizəd (başqa 7): tg-telegrafmedia/42233 4dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 19dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 24dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18125184535982328 53dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18232009732329320 74dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18380191720214009 131dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106992446054997 140dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1592 ms — gələn 62, blok 3, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 42
