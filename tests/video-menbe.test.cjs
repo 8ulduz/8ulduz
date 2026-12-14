@@ -430,9 +430,10 @@ test("X: the picked video becomes a «Çox baxılan» entry — the clip leads (
   for (const footage of [true,false]) {
     const plan = { ...p, footage };
     const render = q => V.ass(q, V.timeline(q, null));
-    assert.doesNotMatch(render(plan), /ÇOX BAXILAN/);
-    assert.match(render(plan), /^Dialogue: 3,.*?,Chip,.*son xəbərlər üçün sayta baxın!/m);
-    assert.match(render({ ...plan, label:"İDMAN" }), /İDMAN/);
+    assert.doesNotMatch(render(plan), /ÇOX BAXILAN|XƏBƏR/);
+    assert.match(render(plan), /^Dialogue: 3,.*?,Chip,.*saytına baxın/m);
+    assert.match(render({ ...plan, label:"İDMAN" }), /saytına baxın/);
+    assert.doesNotMatch(render({ ...plan, label:"İDMAN" }), /İDMAN/);
     assert.equal(plan.label, "ÇOX BAXILAN");
   }
   const qisa = V.timeline(p, null), uzun = V.timeline({ ...p, min_s: 30 }, null);

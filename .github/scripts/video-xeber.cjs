@@ -832,7 +832,7 @@ function assFootage(p, tl, dlg) {
   // qutunun kənarı \bord8 — yazıdan 8 px).
   const lw = Math.round(LOGO.w * LF.logoH / LOGO.h);
   dlg(3, 0, out + 0.3, "Brand", `{\\an1\\pos(${x},${b.logoY + LF.logoH})\\fs${LF.logoH}}${BRAND_ASS}`);
-  if (!p.kino && p.label) dlg(3, 0, out + 0.3, "Chip", `{\\an4\\pos(${x + lw + LOGO_ARA + 8},${b.logoY + LF.logoH / 2})\\fs28\\bord8${fade}}${assText(p.label)}`);   // kino: nişan yoxdur (sahib, 2026-12-08)
+  if (p.label) dlg(3, 0, out + 0.3, "Chip", `{\\an4\\pos(${x + lw + LOGO_ARA + 8},${b.logoY + LF.logoH / 2})\\fs28\\bord8${fade}}${assText(p.label)}`);
   // Başlıq: blokun içində, vurğulu; kölgə ilə (açıq görüntüdə də oxunsun).
   // Sətirlər ayrıca (HEAD_LH): libass-ın sətir arası iri ölçüdə boşluq qoyurdu.
   vurgu(p.head.lines).forEach((ln, i) => {
@@ -884,8 +884,8 @@ function assTund(p, tl, dlg) {
 }
 
 function ass(p, tl) {
-  // Kadrda sıralama adının yerində sayt çağırışı görünür. Rubrika metadatası dəyişmir.
-  if (clean(p.label).toLocaleUpperCase("az") === "ÇOX BAXILAN") p = { ...p, label: "son xəbərlər üçün sayta baxın!" };
+  // Nişan hər növdə eynidir (sahib, 2026-12-14): «XƏBƏR» və rubrika adları növbələşmir.
+  p = { ...p, label: "saytına baxın" };
   const D = tl.duration, end = assTime(D), out = tl.outro[0];
   const sc = hex => `&H00${assColor(hex).slice(2, 8)}`;   // üslubda rəng: &HAABBGGRR
   const st = (name, size, color, bold, extra = {}) => {
