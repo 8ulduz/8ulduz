@@ -1,4 +1,3 @@
-v2 skip: tg-olkeaz/17323 — eyni video 35 dəq əvvəl
 v2 skip: tg-bakupost/28473 — köhnə xəbər: ilk dərc 2913 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-bizimmedia/132919 — köhnə xəbər: ilk dərc 1388 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-azertacnews/57093 — eyni video 34 dəq əvvəl
@@ -38,3 +37,4 @@ v2 sec: tg-xqazeti/42237 — tecili təcili
 v2 skip: tg-xqazeti/42237 — gecikmə 199 s, tərcüməyə vaxt qalmayıb
 v2 sec: tg-xqazeti/42238 — tecili təcili
 v2 post: facebook — https://www.facebook.com/reel/2044576906224028
+v2 post: instagram — https://www.instagram.com/reel/Dg77QPPgZ1o/
