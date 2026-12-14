@@ -1,6 +1,3 @@
-v2 skip: 2131153234962022808 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131116742709809457 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131069377919279598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130913419519766753 — sahibin videosu artıq paylaşılıb
@@ -38,3 +35,6 @@ v2 post: facebook — https://www.facebook.com/reel/1113000635128593
 v2 post: youtube — 4-DuFljjJFY
 v2 post: tiktok — açar yoxdur
 v2 post: tg-xqazeti/42297 — Donald Tramp Türkiyəyə veriləcək F-35 qırıcılarının sayı barədə danışıb — facebook, youtube
+v2 merhele: tg-xqazeti/42297 — aşkar 120 s, endirmə 1 s, tərcümə 14 s, montaj 8 s, yükləmə 34 s, cəmi 179 s
+v2 gecikme: tg-xqazeti/42297 — Donald Tramp Türkiyəyə veriləcək F-35 qırıcılarının sayı barədə danışıb — aşkar 120 s, endirmə 1 s, tərcümə 14 s, montaj 8 s, yükləmə 34 s, cəmi 179 s, təzə facebook=https://www.facebook.com/reel/1113000635128593 youtube=https://youtu.be/4-DuFljjJFY
+v2 kilid: kilid yazılmadı (409)
