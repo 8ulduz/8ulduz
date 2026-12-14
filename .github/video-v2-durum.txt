@@ -1,8 +1,3 @@
-v2 skip: 2131153234962022808 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131116742709809457 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131069377919279598 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130913419519766753 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130816181183389941 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130767347090907152 — sahibin videosu artıq paylaşılıb
@@ -38,3 +33,8 @@ v2 skip: tg-oxuaze/203513 — eyni media hash
 v2 sec: tg-modern_azz/96487 — az
 v2 post: facebook — https://www.facebook.com/reel/1214392814442447
 v2 post: instagram — https://www.instagram.com/reel/Dg8UjpGobyQ/
+v2 post: youtube — NMv9iRP6Cl8
+v2 post: tiktok — açar yoxdur
+v2 post: tg-modern_azz/96487 — İlham Əliyev sammitdə çıxış edir — facebook, instagram, youtube
+v2 merhele: tg-modern_azz/96487 — aşkar 10129 s, endirmə 1 s, tərcümə 0 s, montaj 12 s, yükləmə 137 s, cəmi 10281 s
+v2 gecikme: tg-modern_azz/96487 — İlham Əliyev sammitdə çıxış edir — aşkar 10129 s, endirmə 1 s, tərcümə 0 s, montaj 12 s, yükləmə 137 s, cəmi 10281 s, təzə deyil facebook=https://www.facebook.com/reel/1214392814442447 instagram=https://www.instagram.com/reel/Dg8UjpGobyQ/ youtube=https://youtu.be/NMv9iRP6Cl8
