@@ -1,40 +1,40 @@
-v2 secim: 1590 ms — gələn 73, blok 2, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2881 ms — gələn 71, blok 2, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 63, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 17, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 59 (isti 13), 4 dəq 0, rss 364
-v2 fetch: 73 namizəd (sahib 0, x 59, tg 17, ig 0, rss 364)
+v2 fetch: tg 42/42 kanal, video 16, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 59 (isti 13), 4 dəq 0, rss 359
+v2 fetch: 72 namizəd (sahib 0, x 59, tg 16, ig 0, rss 359)
 v2 skip: 2132593106730016872 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda insan həyatına son qoyan ağır zorakılıq və hücum səhnəsi əks olunub.)
-v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1654 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1657 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132571326271324428 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1550 ms — gələn 73, blok 2, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 3232 ms — gələn 72, blok 2, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 17, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 59 (isti 13), 4 dəq 0, rss 364
-v2 fetch: 73 namizəd (sahib 0, x 59, tg 17, ig 0, rss 364)
+v2 fetch: tg 42/42 kanal, video 16, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 59 (isti 13), 4 dəq 0, rss 359
+v2 fetch: 72 namizəd (sahib 0, x 59, tg 16, ig 0, rss 359)
 v2 skip: 2132593106730016872 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda insan həyatına son qoyan ağır zorakılıq və hücum səhnəsi əks olunub.)
-v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1654 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1657 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132571326271324428 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1590 ms — gələn 73, blok 2, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1619 ms — gələn 72, blok 2, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 17, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 59 (isti 13), 4 dəq 0, rss 364
-v2 fetch: 73 namizəd (sahib 0, x 59, tg 17, ig 0, rss 364)
+v2 fetch: tg 42/42 kanal, video 16, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 59 (isti 13), 4 dəq 0, rss 359
+v2 fetch: 72 namizəd (sahib 0, x 59, tg 16, ig 0, rss 359)
 v2 skip: 2132593106730016872 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda insan həyatına son qoyan ağır zorakılıq və hücum səhnəsi əks olunub.)
-v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1655 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1658 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132571326271324428 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1605 ms — gələn 73, blok 2, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 3868 ms — gələn 72, blok 2, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 17, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 59 (isti 13), 4 dəq 0, rss 364
-v2 fetch: 73 namizəd (sahib 0, x 59, tg 17, ig 0, rss 364)
+v2 fetch: tg 42/42 kanal, video 16, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 59 (isti 13), 4 dəq 0, rss 358
+v2 fetch: 72 namizəd (sahib 0, x 59, tg 16, ig 0, rss 358)
 v2 skip: 2132593106730016872 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda insan həyatına son qoyan ağır zorakılıq və hücum səhnəsi əks olunub.)
-v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1655 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1658 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132571326271324428 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 mix: xəbər 0/6, digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
