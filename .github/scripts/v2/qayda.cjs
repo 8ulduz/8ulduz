@@ -233,8 +233,9 @@ function secimHovuzu(list, now, rss = [], state = null) {
   const pay = state ? azPay(state) : { lazim: true };
   if (tezeAz.length && pay.lazim) return { list: tezeAz, ehtiyat: false, tezeAz: tezeAz.length, kvotaAz: 0 };
   const videoYas = x => { const t = Date.parse(x.publishedAt || ""); return Number.isFinite(t) ? now - t : yas(x); };
-  // Sahibin indi göndərdiyi video dəqiqələrlə gedir. 4 dəqiqəlik Azərbaycan xəbəri ondan əvvəldir; saatlarla köhnə xəbər yox.
-  const tezeSahib = sahib.filter(x => { const d = videoYas(x); return d >= -60e3 && d <= SAHIB_TEZE_DEQ * 60e3; });
+  // Gəliş vaxtı (gelib) nə vaxt növbəyə düşdüyüdür. Mənbənin köhnə vaxtı təzə tapşırığı saxlamır.
+  const sahibYas = x => { const g = Date.parse(x.gelib || ""); return Number.isFinite(g) ? now - g : videoYas(x); };
+  const tezeSahib = sahib.filter(x => { const d = sahibYas(x); return d >= -60e3 && d <= SAHIB_TEZE_DEQ * 60e3; });
   if (tezeSahib.length) return { list: tezeSahib, ehtiyat: false, tezeAz: tezeAz.length, kvotaAz: 0 };
   // Son 10-da 6 Azərbaycan xəbəri yoxdursa, 4 dəqiqəlik kadr olmasa belə son 6 saatın Azərbaycan xəbəri köhnə sahib növbəsindən əvvəl gedir.
   if (pay.lazim) {

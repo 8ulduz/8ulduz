@@ -697,7 +697,7 @@ test("6 saatlıq Quba xəbəri boş kvotada sahibdən əvvəl gedir, kanalın xa
 
 test("sahibin təzə göndərişi köhnə Azərbaycan xəbərindən əvvəl, 4 dəqiqəlik xəbər ondan əvvəl", () => {
   const kohne = xeber({ id: "q", publishedAt: new Date(NOW - 10 * 60e3).toISOString(), title: "Qubada piyada vurulub, maşın dayanıb", text: "Qubada piyada vurulub, maşın dayanıb" });
-  const indi = xeber({ id: "s", sahib: true, nov: "sahib", m: "maraqli", publishedAt: new Date(NOW - 2 * 60e3).toISOString(), title: "Sahibin göndərdiyi futbol anı burada", text: "Sahibin göndərdiyi futbol anı burada" });
+  const indi = xeber({ id: "s", sahib: true, nov: "sahib", m: "maraqli", publishedAt: new Date(NOW - 5 * 3600e3).toISOString(), gelib: new Date(NOW - 2 * 60e3).toISOString(), title: "Sahibin göndərdiyi futbol anı burada", text: "Sahibin göndərdiyi futbol anı burada" });
   assert.equal(Q.secimHovuzu([kohne, indi], NOW, [], H.bos()).list[0].id, "s");
   const teze = xeber({ id: "q2", publishedAt: new Date(NOW - 90e3).toISOString(), title: "Qubada piyada vurulub, maşın dayanıb", text: "Qubada piyada vurulub, maşın dayanıb" });
   assert.equal(Q.secimHovuzu([teze, indi], NOW, [], H.bos()).list[0].id, "q2");
