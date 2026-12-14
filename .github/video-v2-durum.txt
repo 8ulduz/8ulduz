@@ -1,4 +1,3 @@
-v2 fetch: tg 42/42 kanal, video 54, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 28 (isti 13), 4 dəq 2, rss 672
 v2 fetch: 68 namizəd (sahib 14, x 28, tg 54, ig 0, rss 672)
 v2 skip: tg-bakutvxeber/138295 — eyni video 4 dəq əvvəl
 v2 skip: tg-xqazeti/42222 — köhnə xəbər: ilk dərc 1324 dəq əvvəl (hədd 180 dəq)
@@ -38,3 +37,4 @@ v2 sec: tg-azertacnews/57093 — tecili təcili
 v2 skip: tg-azertacnews/57093 — gecikmə 219 s, yükləməyə vaxt qalmayıb
 v2 sec: tg-xqazeti/42225 — tecili təcili
 v2 post: facebook — https://www.facebook.com/reel/1687428119490006
+v2 post: youtube — zAPBNT-YNX0
