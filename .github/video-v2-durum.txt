@@ -1,4 +1,3 @@
-v2 fetch: tg 13/42 kanal, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 76 (isti 13), 4 dəq 0, rss 864
 v2 fetch: 138 namizəd (sahib 50, x 76, tg 13, ig 0, rss 864)
 v2 mix: az 0/10 (hədd 6/10)
 v2 fetch: tg 13/42 kanal, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 40 (isti 13), 4 dəq 0, rss 864
@@ -38,3 +37,4 @@ v2 post: 2129222818156175598 — Futboldakı ən hörmətsiz penaltilər — fac
 v2 fetch: sahib növbəsi 50
 v2 fetch: tg 13/42 kanal, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 31 (isti 13), 4 dəq 1, rss 854
 v2 post: facebook — https://www.facebook.com/reel/1136049239195993
+v2 post: youtube — hsYU3ANlUoI
