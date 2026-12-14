@@ -11,7 +11,7 @@
 //   tezlik  — bir şəbəkədə 60 dəqiqədə beşdən çox video         → 60 dəqiqəlik avtomatik fasilə
 //   video   — eyni videonun təkrarı (mənbə sahəsinin 3 kadrının dHash-ı, 25/50/75%) → tam dayanma, yalnız əl ilə açılır (ac=true)
 // Bloklar video-dayan budağındakı dayan.json-a yazılır (video-blok.cjs), sosial-video seçimdə və paylaşmadan əvvəl oxuyur. Post silinmir —
-// silmək sahibin qərarıdır. Xəbərdarlıq: GitHub issue («[nəzarətçi] …»), SAHIB_TELEGRAM verilibsə Telegram.
+// silmək sahibin qərarıdır. Xəbərdarlıq: GitHub issue («[nəzarətçi] …»), hesabat yalnız daxili jurnala və issue-ya gedir.
 // TikTok oxunmur: onun refresh tokeni hər yenilənmədə dəyişir, nəzarətçi yeniləsə yükləyicinin (tiktok.yml) tokeni pozula bilər; TikTok-a
 // Instagram-dakı fayl gedir, Instagram yoxlaması onu da əhatə edir.
 "use strict";
@@ -394,11 +394,8 @@ async function issueAc(env, { basliq, metn }, f = globalThis.fetch) {
   if (!r.ok) throw new Error(`issue açılmadı: GitHub ${r.status}`);
   return (await r.json()).html_url;
 }
-async function telegramYaz(env, { basliq, metn }, f = globalThis.fetch) {
-  if (!env.SAHIB_TELEGRAM || !env.TELEGRAM_BOT_TOKEN) return false;
-  const r = await f(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify({ chat_id: env.SAHIB_TELEGRAM, text: `${basliq}\n\n${metn}`.slice(0, 4000), disable_web_page_preview: true }), signal: AbortSignal.timeout(15000) }).catch(() => null);
-  return Boolean(r?.ok);
+async function telegramYaz() {
+  return false;
 }
 
 // --- «Video getmir» (2026-12-03 auditi, boşluq 1) ------------------------------------------------------------------------------------
@@ -484,7 +481,7 @@ async function isle({ env = process.env, f = globalThis.fetch, now = Date.now(),
     if (quru) log("nəzarətçi: quru rejim — issue və Telegram yazılmadı");
     else {
       link = await issueAc(env, x, f).catch(e => { log(`::warning::nəzarətçi: ${e.message}`); return ""; });
-      if (!(await telegramYaz(env, x, f))) log("nəzarətçi: Telegram xəbərdarlığı getmədi (SAHIB_TELEGRAM verilməyib və ya bot cavab vermədi) — issue var");
+      log("nəzarətçi: Telegram xəbərdarlığı getmədi — sahibin istəyi ilə söndürülüb");
     }
   }
   if (quru) log(`nəzarətçi: quru rejim — dayan.json yazılmadı${deyisdi ? " (yazılacaqdı)" : ""}`);

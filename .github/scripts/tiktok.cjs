@@ -84,7 +84,7 @@ function options(env = process.env) {
     // Şərh/duet/stitch: heç biri öz-özünə açılmır (UX qaydası), yalnız sahibin açdığı və hesabın bağlamadığı.
     allow: new Set(String(env.TIKTOK_INTERACTIONS || "").toLowerCase().split(/[\s,;]+/).filter(x => INTERACTIONS.includes(x))),
     // TikTok: hesaba gündə ~15 API postu (bütün tətbiqlər birlikdə); qaralama (inbox) 24 saatda ən çox 5 (gözləyən).
-    maxDay: env.GUNLUK_PLAN === "1" && mode !== "inbox" ? require("./gunluk-plan.cjs").plan.tiktok.max : Math.min(num(env.TIKTOK_MAX_DAY, mode === "inbox" ? 5 : 10), mode === "inbox" ? 5 : 15),
+    maxDay: env.GUNLUK_PLAN === "1" && (mode !== "inbox" || !env.TIKTOK_MAX_DAY) ? require("./gunluk-plan.cjs").plan.tiktok.max : Math.min(num(env.TIKTOK_MAX_DAY, mode === "inbox" ? 5 : 10), mode === "inbox" ? 5 : 15),
     maxInbox: Math.min(num(env.TIKTOK_MAX_DAY, 5), 5),
     minGapMin: num(env.TIKTOK_MIN_GAP_MIN, 60),
     maxAgeH: num(env.TIKTOK_MAX_AGE_H, 12),
@@ -181,7 +181,7 @@ async function access(f, env, state, now, ctx, force = false) {
     ctx.mask(next.access); ctx.mask(next.refresh);
     // Disk xətası köhnə tokenlə ikinci yeniləmə sorğusu yaratmamalıdır.
     state.auth = seal(next, secret);
-    ctx.save?.();
+    await ctx.save?.();
     return next;
   }
   // Şəbəkə və ya TikTok-un müvəqqəti xətası: zəncir silinmir, növbəti dövrə yenə yoxlayır.
@@ -213,13 +213,13 @@ const VSN = require("./video-sonra.cjs");
 const VED = Object.fromEntries(Object.entries(dil("az").abune).map(([k, v]) => [k, v.ved]));
 const abuneLine = meta => { const D = videonunDili(meta); return fmt(D.tiktok.abune, { ved: (D.abune[meta?.kind] || D.abune.xeber).ved }); };
 // Videonun mətni (post_info.title). TikTok-da keçid basılmır: sayt profilin «bio» hissəsindədir.
-function caption(meta) {
+function caption(meta, inbox = Boolean(meta.kind)) {
   const Tt = videonunDili(meta).tiktok;
   const own = (Array.isArray(meta.hashtags) ? meta.hashtags : []).map(t => "#" + String(t).replace(/^#+/, "").replace(/[^\p{L}\p{N}_]/gu, "")).filter(t => t.length > 1);
   const tags = [...new Set([...own, ...Tt.etiketler])].slice(0, 8).join(" ");
   let yaz = "";
   try { yaz = require("./v2/qayda.cjs").yazi(meta); } catch { yaz = ""; }
-  return `${yaz}\n\n${tags}`.trim().slice(0, TITLE_MAX);
+  return [yaz, inbox && abuneLine(meta), tags].filter(Boolean).join("\n\n").slice(0, TITLE_MAX);
 }
 
 // Yalnız öz videolarımız: boş sətir = olar, mətn = niyə olmaz.
@@ -306,7 +306,7 @@ async function checkStatus(f, token, key, entry, opt, ctx, wait) {
 }
 
 // Bir dövrə: əvvəl gözləyənlərin statusu, sonra ən təzə, hələ getməmiş bir video.
-async function run({ videos = [], env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, reels = new Set(), mask = () => {}, save = () => {} }) {
+async function run({ videos = [], v2Icaze = null, env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, reels = new Set(), mask = () => {}, save = () => {} }) {
   const opt = options(env), sec = Math.floor(now / 1000), res = { posted: [], failed: [], skipped: [] };
   const secrets = new Set([env.TIKTOK_CLIENT_SECRET, env.TIKTOK_CLIENT_KEY, env.TIKTOK_REFRESH_TOKEN].filter(x => x && x.length > 6));
   const hide = s => [...secrets].reduce((m, k) => m.split(k).join("***"), String(s?.message || s));
@@ -322,7 +322,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   for (const v of videos) {
     const m = v.meta, id = clean(m.id).slice(0, 80), name = cut(m.title || id, 120);
     if (!id || !clean(m.title)) { res.skipped.push([id, "id/başlıq yoxdur"]); continue; }
-    if (!VTK.icaze(m, v.file, env)) { res.skipped.push([id, "sahibin təsdiqi yoxdur"]); ctx.log("tiktok: sahibin təsdiqi yoxdur"); continue; }
+    if (!(v2Icaze ? opt.mode === "inbox" && v2Icaze(v) : VTK.icaze(m, v.file, env))) { res.skipped.push([id, "sahibin təsdiqi yoxdur"]); ctx.log("tiktok: sahibin təsdiqi yoxdur"); continue; }
     const gec = VTK.texnologiya(m) || VTK.vaxtRedd(VTK.xeberSon(m, env));
     if (gec) { res.skipped.push([id, gec]); ctx.log("tiktok: " + gec + " — " + name); continue; }
     // Yaş: videonun hazırlandığı vaxt (createdAt) və ya xəbərin öz vaxtı. Hesab, kanal, X və dünya videosunda publishedAt mənbədəki
@@ -342,7 +342,8 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     if (why) { res.skipped.push([id, why]); ctx.log(`tiktok: ötürülür (${why}) — ${name}`); continue; }
     const h = "h:" + sha(buf), t = titleKey(m.title);
     if (!prev && (posted[h] || (!m.sinaq && posted[t]))) { ctx.log(`tiktok: bu video (və ya bu başlıq) artıq paylaşılıb — ${name}`); continue; }
-    list.push({ id, m, buf, at, h, t, name });
+    const secim = !v2Icaze && env.VIDEO_TESDIQ ? { ...m, sahibBot: 1 } : m;
+    list.push({ id, m: secim, buf, at, h, t, name });
   }
   list.sort((x, y) => (y.m.sinaq ? 1 : 0) - (x.m.sinaq ? 1 : 0) || y.at - x.at);
   // Emalda olanlar əvvəl, sonra dərc gözləyən ən təzə qaralamalar; dövrədə ən çox 5 status sorğusu (24 saatın bütün qaralamaları —
@@ -481,7 +482,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
       }
     }
   }
-  if (mode === "inbox" && inboxFull()) return res;
+  if (mode === "inbox" && inboxFull()) { await sonra("qaralama həddi", 60); return res; }
 
   // Hesabın öz siyahısı (video-tekrar.cjs platformaTekrar; 2026-12-02 — paralel işlər eyni hava videosunu Facebook-a 4, Instagram-a 8 dəfə
   // göndərdi): son 24 saatda eyni başlıq, eyni günün hava videosu, eyni hadisə. video.list icazəsi lazımdır (indiki tokendə yoxdur —
@@ -510,7 +511,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   const source_info = { source: "FILE_UPLOAD", video_size: v.buf.length, chunk_size: plan.chunk_size, total_chunk_count: plan.total_chunk_count };
   // Şərh/duet/stitch: sahib açıbsa (TIKTOK_INTERACTIONS) və hesab bağlamayıbsa (creator_info *_disabled) açıqdır, qalan hallarda bağlı.
   const body = m => (m === "inbox" ? { source_info } : {
-    post_info: { title: caption(v.m), privacy_level: privacy,
+    post_info: { title: caption(v.m, false), privacy_level: privacy,
       disable_comment: !!creator.comment_disabled || !opt.allow.has("comment"), disable_duet: !!creator.duet_disabled || !opt.allow.has("duet"),
       disable_stitch: !!creator.stitch_disabled || !opt.allow.has("stitch"), video_cover_timestamp_ms: Math.max(0, Math.floor(num(v.m.coverMs, num(v.m.cover_s, 1) * 1000))),
       // AI etiketi: modul özü deyirsə, yoxsa videoda süni səs (SARA TTS, meta.voice) varsa; modul aigc: false yazıbsa yox.
@@ -532,7 +533,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   posted[v.h] = posted[v.t] = { t: sec };
   state.last = sec;
   entry.run = VSN.isOf(env);
-  ctx.save();
+  await ctx.save();
   let finalPart = false;
   try {
     for (const [a, b] of plan.parts) {
@@ -548,7 +549,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     if (finalPart) {
       ctx.log("::warning::tiktok: son hissənin cavabı bilinmir, publish_id ilə yoxlanacaq");
       entry.s = "upload_unknown";
-      ctx.save();
+      await ctx.save();
       res.failed.push([v.id, "upload_unknown"]);
       return res;
     }
@@ -560,7 +561,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     return res;
   }
   entry.s = "uploaded";
-  ctx.save();
+  await ctx.save();
   const st = await checkStatus(f, auth.access, v.id, entry, opt, ctx, true);
   if (String(st).startsWith("FAILED")) {
     const reason = String(st).slice(7);
@@ -573,7 +574,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
     res.posted.push([mode, v.id, st]);
     VSN.bitdi(state, { run: VSN.isOf(env), net: "tiktok", now });
     // Qaralamada mətn TikTok-a getmir (Upload API-də sahə yoxdur): iş xülasəsində verilir, sahib tətbiqdə yapışdırır.
-    if (mode === "inbox") res.caption = caption(v.m);
+    if (mode === "inbox") res.caption = caption(v.m, true);
   }
   return res;
 }

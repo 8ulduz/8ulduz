@@ -191,6 +191,7 @@ jobs:
             .github/scripts/social.cjs
             .github/scripts/topics.cjs
             .github/scripts/sosial-video.cjs
+            .github/video-v2-rejim
             .github/scripts/video-baxis.cjs
             .github/scripts/video-tecili.cjs
             .github/scripts/video-tecili-lent.cjs
@@ -201,6 +202,7 @@ jobs:
             .github/scripts/paylasim-nezaret.cjs
             .github/scripts/saglamliq.cjs
             .github/scripts/youtube.cjs
+            .github/scripts/v2/qayda.cjs
             .github/scripts/video-paket.cjs
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-dogrula.cjs

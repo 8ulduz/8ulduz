@@ -372,13 +372,9 @@ async function main(root) {
     for (const u of up?.result || []) {
       state.offset = u.update_id + 1;
       if (/^v2[tr]:/.test(u.callback_query?.data || "") && String(u.callback_query.message?.chat?.id || "") === String(process.env.SAHIB_TELEGRAM || "")) {
-        const Tq = require("./v2/tesdiq.cjs");
-        const q = Tq.duymə(u.callback_query.data);
-        if (q) {
-          await Tq.qerarYaz(process.env, q).catch(() => {});
-          await call(token, { method: "answerCallbackQuery", callback_query_id: u.callback_query.id, text: q.qerar === "tesdiq" ? "Təsdiq alındı" : "Rədd olundu" }).catch(() => {});
-          await call(token, { method: "sendMessage", chat_id: String(process.env.SAHIB_TELEGRAM), text: q.qerar === "tesdiq" ? "Təsdiq alındı. Video paylaşılacaq." : "Rədd olundu. Paylaşılmayacaq." }).catch(() => {});
-        }
+        const ok = await require("./v2/duyme.cjs").gonder(u.callback_query, process.env).catch(() => false);
+        await call(token, { method: "answerCallbackQuery", callback_query_id: u.callback_query.id,
+          text: ok ? "Qərar yoxlamaya göndərildi" : "Qərar göndərilmədi. Yenidən cəhd edin.", show_alert: !ok }).catch(() => {});
         save(file, state); lastSave = Date.now();
         continue;
       }

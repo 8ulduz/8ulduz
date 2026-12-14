@@ -46,6 +46,7 @@ jobs:
           sparse-checkout: |
             .github/scripts/video-paket-oxu.cjs
             .github/scripts/izle.cjs
+            .github/scripts/v2/duyme.cjs
             .github/scripts/video-axin.cjs
             .github/scripts/video-novbe-oxu.cjs
             .github/scripts/sahib-bot.cjs

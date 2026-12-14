@@ -1,0 +1,21 @@
+name: Video v2 TikTok bağlantısını yoxla
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  yoxla:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: TikTok icazəsi və son qaralamalar
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK: ${{ vars.TIKTOK }}
+        run: node .github/scripts/v2/qaralama.cjs

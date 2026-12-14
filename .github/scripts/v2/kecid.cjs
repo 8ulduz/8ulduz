@@ -46,7 +46,14 @@ async function budaqHazir(f, token, repo) {
   const post = await f(`https://api.github.com/repos/${repo}/git/refs`, { method: "POST", headers, body: JSON.stringify({ ref: "refs/heads/video-v2-durum", sha }), signal: vaxt() });
   return post.status === 201 || post.ok === true;
 }
-async function metnYaz(f, token, repo, yol, metn, mesaj, opt = {}) {
+// Eyni budağa paralel jurnal və rezerv yazıları bir-birinin commit-ini pozmasın.
+let sira = Promise.resolve();
+function metnYaz(...args) {
+  const novbeti = sira.then(() => metnYazBir(...args));
+  sira = novbeti.catch(() => {});
+  return novbeti;
+}
+async function metnYazBir(f, token, repo, yol, metn, mesaj, opt = {}) {
   if (!opt.yalnizBudaq) {
     const main = await faylPut(f, token, repo, yol, metn, "main", mesaj);
     if (main.ok) return main;

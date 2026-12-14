@@ -2,7 +2,7 @@ name: Paylaşım nəzarətçisi
 # Hesablara çıxan videoları platformanın özündən yoxlayır (koordinator, 2026-12-02; .github/scripts/paylasim-nezaret.cjs): son 24 saatın
 # Instagram, Facebook və YouTube videoları — hava gündə birdən çox, eyni hadisə 3 saatda, eyni başlıq, Türkiyə gündə ikidən çox, saatda beşdən
 # çox, eyni video (kadr izi). Pozuntu olanda video-dayan budağına blok yazır (sosial-video seçimdə və paylaşmadan əvvəl oxuyur), «[nəzarətçi]»
-# başlıqlı issue açır (sahibə e-poçt), SAHIB_TELEGRAM verilibsə Telegram-a yazır. Post silmir. Gemini işlətmir.
+# başlıqlı issue açır (sahibə e-poçt), Telegram-a yazmır. Post silmir. Gemini işlətmir.
 #
 # Nə vaxt işləyir: yeniləmə nəzarətçisi zənciri (watchdog.yml, ~5 dəqiqədən bir) bunu 15 dəqiqədən bir dispatch edir; sosial-video hər
 # paylaşımdan sonra çağırır; cədvəl ehtiyatdır (GitHub bu reponun cədvəlini gündə bir neçə dəfə işə salır).
@@ -104,8 +104,6 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
           # «[sağlamlıq] Video getmir»: Bakı 10–23 arası son video bu qədər dəqiqədən köhnədirsə (boş — 120, 0 — söndür)
           VIDEO_FASILE_DEQ: ${{ vars.VIDEO_FASILE_DEQ }}
         run: node .github/scripts/paylasim-nezaret.cjs yoxla

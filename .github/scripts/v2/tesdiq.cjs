@@ -1,14 +1,9 @@
 "use strict";
 // Qeyri-Azərbaycan video (hava və sahibin növbəsi istisna) sahibin botuna gedir. Təsdiqdən sonra paylaşılır.
-const fs = require("fs"), path = require("path"), crypto = require("crypto");
-const Q = require("./qayda.cjs");
+const fs = require("fs"), crypto = require("crypto");
 const YOL = ".github/video-v2-tesdiq.json";
 function tokenOf(id) { return crypto.createHash("sha1").update(String(id)).digest("hex").slice(0, 12); }
-function duymə(data) {
-  const m = /^v2([tr]):([a-f0-9]{12})$/.exec(String(data || ""));
-  if (!m) return null;
-  return { token: m[2], qerar: m[1] === "t" ? "tesdiq" : "redd" };
-}
+const { duymə } = require("./duyme.cjs");
 function metn(x) {
   const bas = String(x.title || "").slice(0, 180);
   const menbe = String(x.source || x.hesab || x.link || "").slice(0, 120);
@@ -42,22 +37,8 @@ async function gonder(env, file, x, f = globalThis.fetch) {
       body, signal: AbortSignal.timeout(20000),
     });
     const j = await r.json().catch(() => ({}));
-    return j?.ok && j.result?.message_id ? j.result.message_id : 0;
+    return j?.ok && j.result?.video?.file_id && String(j.result?.chat?.id) === chat && j.result?.message_id ? j.result.message_id : 0;
   } catch { return 0; }
-}
-function saxla(dir, id, src) {
-  const token = tokenOf(id);
-  const yer = path.join(dir, "gozle");
-  fs.mkdirSync(yer, { recursive: true });
-  const fayl = path.join(yer, `${token}.mp4`);
-  fs.copyFileSync(src, fayl);
-  return { token, fayl };
-}
-function qeyd(state, x, yer, now) {
-  const token = yer.token;
-  state.gozle = (state.gozle || []).filter(g => g && g.token !== token);
-  state.gozle.push({ token, id: String(x.id), title: String(x.title || "").slice(0, 180), source: String(x.source || ""), fayl: yer.fayl, t: now, until: now + Q.tesdiqSan(x) * 1000, nov: x.nov || "", az: false });
-  state.gozle = state.gozle.slice(-20);
 }
 async function qerarAl(env, f = globalThis.fetch) {
   const token = String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || env.GH_TOKEN || "").trim();
@@ -77,12 +58,12 @@ async function qerarAl(env, f = globalThis.fetch) {
 }
 async function qerarYaz(env, qerar, f = globalThis.fetch) {
   const token = String(env.GH_TOKEN || env.GITHUB_TOKEN || "").trim();
-  if (!token || !qerar?.token) return false;
+  if (!token || !/^[a-f0-9]{12}$/.test(qerar?.token) || !/^[a-f0-9]{64}$/.test(qerar.imza) || !Number.isSafeInteger(qerar.mesaj) || !["tesdiq", "redd"].includes(qerar.qerar)) return false;
   const repo = env.GITHUB_REPOSITORY || "8ulduz/8ulduz";
   const kohne = await qerarAl({ ...env, VIDEO_V2_GH_TOKEN: token, VIDEO_V2_REPO: repo }, f);
-  const list = [...kohne.filter(x => x && x.token !== qerar.token), { token: qerar.token, qerar: qerar.qerar, t: Date.now() }].slice(-40);
+  const list = [...kohne, qerar].slice(-40);
   const K = require("./kecid.cjs");
   const r = await K.metnYaz(f, token, repo, YOL, JSON.stringify(list), "Video v2 təsdiq", { yalnizBudaq: true });
   return Boolean(r?.ok);
 }
-module.exports = { tokenOf, duymə, metn, klaviatura, gonder, saxla, qeyd, qerarAl, qerarYaz, YOL };
+module.exports = { tokenOf, duymə, metn, klaviatura, gonder, qerarAl, qerarYaz, YOL };

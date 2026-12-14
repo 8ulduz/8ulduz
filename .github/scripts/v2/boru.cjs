@@ -8,6 +8,7 @@ const MD = require("./media.cjs");
 const Y = require("./yoxla.cjs");
 const A = require("./altyazi.cjs");
 const P = require("./paylas.cjs");
+const N = require("./novbe.cjs");
 const { setir } = require("./log.cjs");
 
 function yerliKanal(x) { return x?.nov === "tg" || (x?.nov === "ig" && x?.m !== "hesab"); }
@@ -67,7 +68,9 @@ async function boru(opts = {}) {
   const azJurnal = [];
   const azDeq = x => { const t = Date.parse(x.publishedAt || ""); return Number.isFinite(t) ? Math.round((now - t) / 60000) : null; };
   const azYaz = (x, sebeb) => { if (Q.azHadise(x) === true) azJurnal.push(`${x.id} ${azDeq(x) == null ? "?" : azDeq(x) + "dəq"} ${sebeb}`.slice(0, 160)); };
+  for (const [id, until] of Object.entries(state.baxildi || {})) if (until <= now) delete state.baxildi[id];
   for (const x of list) {
+    if (canli && (state.baxildi?.[x.id] > now || state.gozle?.some(g => g.id === String(x.id)))) continue;
     const ilk = H.gor(state, x.id, now);
     let s = "", nov = "";
     if (x.sahib && ((state.sahibBitdi || []).includes(String(x.id)) || (state.posted || []).some(p => p && String(p.id) === String(x.id)))) { s = "sahibin videosu artıq paylaşılıb"; nov = "tekrar"; }
@@ -106,6 +109,23 @@ async function boru(opts = {}) {
   const sahibTeze = sahibSay.filter(x => { const g = Date.parse(x.gelib || x.publishedAt || ""); return Number.isFinite(g) && now - g <= Q.SAHIB_TEZE_DEQ * 60e3 && now - g >= -60e3; });
   setir(log, "sahib", `${sahibSay.length} növbədə, təzə ${sahibTeze.length}${sahibTeze.length ? ": " + sahibTeze.map(x => x.id).join(" ") : ""}`, env);
   setir(log, "secim", `${hesabat.secimMs} ms — gələn ${hovuz.gelen}, blok ${hovuz.blok}, köhnə ${hovuz.kohne}, təkrar ${hovuz.tekrar}, sahib ${hovuz.sahib}, təcili ${hovuz.tecili}, az ${hovuz.az}, dünya ${hovuz.dunya}, geniş ${hovuz.genis}, 4dəq-az ${hesabat.tezeAz}, kvota-az ${hesabat.kvotaAz}`, env);
+  if (canli) {
+    const VB = require("../video-blok.cjs");
+    const blok = env.GITHUB_ACTIONS === "true" ? await VB.oxuTez(env, { f, log, now }) : VB.bos();
+    const fasilə = !blok || VB.umumiBlok(blok, now);
+    const ustun = sira.some(x => x.sahib || (Q.azSayilir(x) && Q.tezePenceresinde(now - Q.ilkVaxt(x, now, x._ilk, rss))));
+    const hazir = await N.isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siyaset, ustun, fasilə });
+    if (hazir) return Object.assign(hesabat, hazir);
+    if (fasilə || H.dolub(state, now)) {
+      const vaxt = saatOf(opts, now)();
+      for (const x of sira) {
+        const yas = vaxt - Q.ilkVaxt(x, now, x._ilk, rss);
+        if (!x.sahib && yas > Q.TEZE_MAX_SAN * 1000) setir(log, "skip", x.id + " — 4 dəqiqə həddi", env);
+      }
+      setir(log, "sec", fasilə || "son 60 dəqiqədə 5 video, növbə saxlanır", env);
+      return hesabat;
+    }
+  }
   if (!sira.length) { setir(log, "sec", "uyğun namizəd qalmadı", env); hesabat.ms = Date.now() - t0; return hesabat; }
   let oldu = false;
   for (const sec of sira.slice(0, CEHD)) {
@@ -119,7 +139,7 @@ async function boru(opts = {}) {
     setir(log, "skip", `${sec.id} — ${r.sebeb}`, env);
     H.burax(state, sec.id);
   }
-  if (canli && !(state.gozle || []).length) {
+  if (canli && !state.gozle?.some(g => !g.yalnizTikTok)) {
     const yad = kecen.find(x => x.id !== hesabat.secildi && !Q.avtomatik(x));
     if (yad) {
       setir(log, "sec", `${yad.id} — təsdiq növbəsi`, env);
@@ -247,9 +267,10 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
       return { ok: true };
     }
     const T = require("./tesdiq.cjs");
-    const yer = T.saxla(dir, sec.id, out);
-    T.qeyd(state, sec, yer, saat());
-    const mesaj = await (opts.tesdiq || T.gonder)(env, yer.fayl, sec, f);
+    if (state.gozle?.some(g => !g.yalnizTikTok)) return { ok: false, sebeb: "təsdiq gözlənilir" };
+    const mesaj = await (opts.tesdiq || T.gonder)(env, out, sec, f);
+    if (mesaj) N.paket(state, env, dir, out, sec, mesaj, saat());
+    else (state.baxildi ||= {})[sec.id] = saat() + 60000;
     setir(log, "tesdiq", `${sec.id} — ${title} — ${mesaj ? `mesaj ${mesaj}` : "sahibə getmədi"}`, env);
     hesabat.post = ["gozle"];
     return { ok: true };
@@ -282,8 +303,10 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   let nets = [];
   try { nets = await (opts.paylas || P.paylas)(out, sec, { env: envUp, fetch: f, log }) || []; }
   catch (e) { return { ok: false, sebeb: `paylaşım: ${String(e.message || e).slice(0, 160)}`, geriye: true }; }
+  await H.bitir(state, sec, now, nets.map(n => n.net), env, f);
+  if (sec.sahib && env.TIKTOK !== "0" && !nets.some(n => n.net === "tiktok") && fs.existsSync(out))
+    N.paket(state, env, dir, out, sec, 0, saat(), true);
   if (!nets.length) return { ok: false, sebeb: "heç bir şəbəkəyə getmədi", geriye: true };
-  H.qeydPost(state, sec, now, nets.map(n => n.net));
   hesabat.post = nets.map(n => n.net);
   hesabat.links = nets.map(n => ({ net: n.net, id: String(n.id || ""), link: String(n.link || "") }));
   const yukleme = saat() - tYu;
