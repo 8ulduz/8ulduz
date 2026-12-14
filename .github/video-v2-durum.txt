@@ -1,3 +1,15 @@
+v2 skip: 2131707096076784049 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131409092728275005 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131404371380646219 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131201705266249835 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131153234962022808 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131116742709809457 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131069377919279598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130913419519766753 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130816181183389941 — sahibin videosu artıq paylaşılıb
@@ -24,17 +36,5 @@ v2 skip: 2129222818156175598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
 v2 mix: az 6/10 (hədd 6/10)
-v2 az: 23 namizəd (keçdi 8, köhnə 14, başqa 1): tg-oxuaze/203518 8dəq keçdi | tg-telegrafmedia/42212 19dəq keçdi | tg-kulis_az/17782 82dəq keçdi | tg-oxuaze/203515 87dəq keçdi | tg-oxuaze/203514 94dəq köhnə xəbər: ilk dərc 19406 dəq əvvəl (hədd 180 dəq) | tg-modern_azz/96487 103dəq keçdi | tg-oxuaze/203513 109dəq keçdi | tg-oxuaze/203511 122dəq keçdi | tg-Axaraz/143585 129dəq köhnə xəbər: ilk dərc 19406 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203508 142dəq köhnə xəbər: ilk dərc 1661 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32125 149dəq köhnə xəbər: ilk dərc 316 dəq əvvəl (hədd 180 dəq) | tg-kulis_az/17781 174dəq keçdi | tg-modern_azz/96477 179dəq köhnə xəbər: ilk dərc 298 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203505 190dəq köhnə xəbər: ilk dərc 190 dəq əvvəl (hədd 180 dəq) | tg-olkeaz/17323 195dəq köhnə xəbər: ilk dərc 195 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77192 202dəq köhnə xəbər: ilk dərc 202 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77191 202dəq köhnə xəbər: ilk dərc 202 dəq əvvəl (hədd 180 dəq) | tg-metbuat/35940 203dəq köhnə xəbər: ilk dərc 19406 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32124 209dəq köhnə xəbər: ilk dərc 209 dəq əvvəl (hədd 180 dəq) | tg-Banker_az/32193 213dəq köhnə xəbər: ilk dərc 213 dəq əvvəl (hədd 180 dəq) | tg-milli_az/54092 219dəq köhnə xəbər: ilk dərc 19406 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77188 233dəq köhnə xəbər: ilk dərc 19406 dəq əvvəl (hədd 180 dəq) | 2131378465404510416 4686dəq sahibin videosu artıq paylaşılıb
+v2 az: 23 namizəd (keçdi 8, köhnə 14, başqa 1): tg-oxuaze/203518 11dəq keçdi | tg-telegrafmedia/42212 22dəq keçdi | tg-kulis_az/17782 85dəq keçdi | tg-oxuaze/203515 89dəq keçdi | tg-oxuaze/203514 97dəq köhnə xəbər: ilk dərc 19409 dəq əvvəl (hədd 180 dəq) | tg-modern_azz/96487 106dəq keçdi | tg-oxuaze/203513 111dəq keçdi | tg-oxuaze/203511 124dəq keçdi | tg-Axaraz/143585 132dəq köhnə xəbər: ilk dərc 19409 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203508 145dəq köhnə xəbər: ilk dərc 1664 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32125 151dəq köhnə xəbər: ilk dərc 319 dəq əvvəl (hədd 180 dəq) | tg-kulis_az/17781 177dəq keçdi | tg-modern_azz/96477 182dəq köhnə xəbər: ilk dərc 301 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203505 192dəq köhnə xəbər: ilk dərc 192 dəq əvvəl (hədd 180 dəq) | tg-olkeaz/17323 198dəq köhnə xəbər: ilk dərc 198 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77192 205dəq köhnə xəbər: ilk dərc 205 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77191 205dəq köhnə xəbər: ilk dərc 205 dəq əvvəl (hədd 180 dəq) | tg-metbuat/35940 205dəq köhnə xəbər: ilk dərc 19409 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32124 211dəq köhnə xəbər: ilk dərc 211 dəq əvvəl (hədd 180 dəq) | tg-Banker_az/32193 215dəq köhnə xəbər: ilk dərc 215 dəq əvvəl (hədd 180 dəq) | tg-milli_az/54092 222dəq köhnə xəbər: ilk dərc 19409 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77188 235dəq köhnə xəbər: ilk dərc 19409 dəq əvvəl (hədd 180 dəq) | 2131378465404510416 4689dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 10530 ms — gələn 143, blok 1, köhnə 15, təkrar 43, sahib 0, təcili 2, az 6, dünya 76, geniş 0, 4dəq-az 0, kvota-az 0
-v2 sec: 2132557376096252113 — dunya təcili
-v2 skip: 2132557376096252113 — real görüntü deyil: kart, şəkil, slayd və ya stok
-v2 sec: tg-modern_azz/96495 — dunya təcili
-v2 post: facebook — https://www.facebook.com/reel/1147194344827842
-v2 post: instagram — https://www.instagram.com/reel/Dg8NEtnTFlZ/
-v2 post: youtube — vSvfKv-kW68
-v2 post: tiktok — açar yoxdur
-v2 post: tg-modern_azz/96495 — Mehriban Əliyeva Melaniya Trampın təşkil etdiyi tədbirdə digər iştirakçılarla birlikdə nahar masasındadır. — facebook, instagram, youtube
-v2 merhele: tg-modern_azz/96495 — aşkar 46 s, endirmə 1 s, tərcümə 15 s, montaj 17 s, yükləmə 101 s, cəmi 182 s
-v2 gecikme: tg-modern_azz/96495 — Mehriban Əliyeva Melaniya Trampın təşkil etdiyi tədbirdə digər iştirakçılarla birlikdə nahar masasındadır. — aşkar 46 s, endirmə 1 s, tərcümə 15 s, montaj 17 s, yükləmə 101 s, cəmi 182 s, təzə facebook=https://www.facebook.com/reel/1147194344827842 instagram=https://www.instagram.com/reel/Dg8NEtnTFlZ/ youtube=https://youtu.be/vSvfKv-kW68
-v2 kilid: kilid yazılmadı (409)
