@@ -1,4 +1,4 @@
-v2 secim: 4880 ms — gələn 50, blok 5, köhnə 0, təkrar 4, sahib 12, təcili 0, az 2, dünya 27, geniş 0, 4dəq-az 0, kvota-az 2
+v2 secim: 2480 ms — gələn 47, blok 5, köhnə 0, təkrar 4, sahib 12, təcili 0, az 2, dünya 24, geniş 0, 4dəq-az 0, kvota-az 2
 v2 sec: tg-ikisahil/50829 — az
 v2 skip: tg-ikisahil/50829 — eyni media hash
 v2 sec: tg-lent_az/84593 — az
@@ -7,7 +7,7 @@ v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
 v2 fetch: sahib növbəsi 52
 v2 fetch: tg 42/42 kanal, video 11, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 20 (isti 13), 4 dəq 0, rss 769
 v2 fetch: 47 namizəd (sahib 16, x 20, tg 11, ig 0, rss 769)
-v2 skip: tg-xqazeti/42212 — eyni video 24 dəq əvvəl
+v2 skip: tg-xqazeti/42212 — eyni video 25 dəq əvvəl
 v2 skip: tg-mediaaznews/217979 — təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 skip: tg-reportnewsaz/197880 — təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 skip: tg-gencexeberaz/38266 — eyni video 11 dəq əvvəl
@@ -18,15 +18,15 @@ v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 mix: az 2/10 (hədd 6/10)
 v2 az: 7 namizəd: 2132475157679612408 79dəq keçdi | tg-reportnewsaz/197880 143dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-lent_az/84593 217dəq keçdi | tg-ikisahil/50829 230dəq keçdi | tg-gencexeberaz/38266 266dəq eyni video 11 dəq əvvəl | tg-gencexeberaz/38261 349dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2130679859773059308 7213dəq keçdi
-v2 secim: 2480 ms — gələn 47, blok 5, köhnə 0, təkrar 4, sahib 12, təcili 0, az 2, dünya 24, geniş 0, 4dəq-az 0, kvota-az 2
+v2 secim: 4448 ms — gələn 47, blok 5, köhnə 0, təkrar 4, sahib 12, təcili 0, az 2, dünya 24, geniş 0, 4dəq-az 0, kvota-az 2
 v2 sec: tg-ikisahil/50829 — az
 v2 skip: tg-ikisahil/50829 — eyni media hash
 v2 sec: tg-lent_az/84593 — az
 v2 skip: tg-lent_az/84593 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
 v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
 v2 fetch: sahib növbəsi 52
-v2 fetch: tg 42/42 kanal, video 11, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 20 (isti 13), 4 dəq 0, rss 769
-v2 fetch: 47 namizəd (sahib 16, x 20, tg 11, ig 0, rss 769)
+v2 fetch: tg 42/42 kanal, video 11, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 20 (isti 13), 4 dəq 0, rss 766
+v2 fetch: 47 namizəd (sahib 16, x 20, tg 11, ig 0, rss 766)
 v2 skip: tg-xqazeti/42212 — eyni video 25 dəq əvvəl
 v2 skip: tg-mediaaznews/217979 — təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 skip: tg-reportnewsaz/197880 — təhlükəsizlik rəddi yapışıqdır (siyasi)
