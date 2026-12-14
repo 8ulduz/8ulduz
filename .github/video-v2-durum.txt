@@ -1,4 +1,3 @@
-v2 skip: 2131755886209032266 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131707096076784049 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
 v2 mix: az 6/10 (hədd 6/10)
 v2 az: 25 namizəd (keçdi 9, köhnə 14, təhlükəsizlik 1, başqa 1): tg-oxuaze/203518 2dəq keçdi | tg-telegrafmedia/42212 13dəq keçdi | tg-kulis_az/17782 76dəq keçdi | 2132536252968907081 79dəq keçdi | tg-oxuaze/203515 80dəq keçdi | tg-oxuaze/203514 88dəq köhnə xəbər: ilk dərc 19400 dəq əvvəl (hədd 180 dəq) | tg-modern_azz/96487 97dəq keçdi | tg-oxuaze/203513 102dəq keçdi | tg-oxuaze/203511 116dəq keçdi | 2132525719565512834 121dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | tg-Axaraz/143585 123dəq köhnə xəbər: ilk dərc 19400 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203508 136dəq köhnə xəbər: ilk dərc 1655 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32125 142dəq köhnə xəbər: ilk dərc 310 dəq əvvəl (hədd 180 dəq) | tg-kulis_az/17781 168dəq keçdi | tg-modern_azz/96477 173dəq köhnə xəbər: ilk dərc 292 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203505 184dəq köhnə xəbər: ilk dərc 184 dəq əvvəl (hədd 180 dəq) | tg-olkeaz/17323 189dəq köhnə xəbər: ilk dərc 189 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77192 196dəq köhnə xəbər: ilk dərc 196 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77191 196dəq köhnə xəbər: ilk dərc 196 dəq əvvəl (hədd 180 dəq) | tg-metbuat/35940 197dəq köhnə xəbər: ilk dərc 19400 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32124 203dəq köhnə xəbər: ilk dərc 203 dəq əvvəl (hədd 180 dəq) | tg-Banker_az/32193 206dəq köhnə xəbər: ilk dərc 206 dəq əvvəl (hədd 180 dəq) | tg-milli_az/54092 213dəq köhnə xəbər: ilk dərc 19400 dəq əvvəl (hədd 180 dəq) | tg-baku_es/
+v2 sahib: 0 növbədə, təzə 0
