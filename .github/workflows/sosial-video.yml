@@ -63,6 +63,7 @@ on:
       - .github/scripts/video-kanal.cjs
       - .github/video-kanal.json
       - .github/scripts/v2/menbe.cjs
+      - .github/scripts/v2/log.cjs
       - .github/video-hesablar.json
       - .github/scripts/video-hesab.cjs
       - .github/scripts/video-kino.cjs
@@ -231,6 +232,7 @@ jobs:
             .github/scripts/video-kanal.cjs
             .github/video-kanal.json
             .github/scripts/v2/menbe.cjs
+            .github/scripts/v2/log.cjs
             .github/video-hesablar.json
             .github/scripts/video-hesab.cjs
             .github/scripts/video-kino.cjs

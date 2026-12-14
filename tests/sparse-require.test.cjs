@@ -22,19 +22,45 @@ test("sparse checkout: every local require of every Node script shipped by any w
       axin++;
       const list = m[1].split("\n").map(s => s.trim()).filter(Boolean);
       const var_ = p => list.some(e => e === p || (e.endsWith("/") && p.startsWith(e)));
-      const novbe = list.filter(p => /^\.github\/scripts\/[\w.-]+\.cjs$/.test(p)), gorulen = new Set(novbe);
+      const novbe = list.filter(p => /^\.github\/scripts\/(?:[\w.-]+\/)*[\w.-]+\.cjs$/.test(p)), gorulen = new Set(novbe);
       while (novbe.length) {
         const f = novbe.shift();
         if (!fs.existsSync(path.join(root, f))) continue;
-        for (const r of read(f).matchAll(/require\(\s*["']\.\/([\w.-]+\.cjs)["']\s*\)/g)) {
-          const p = `.github/scripts/${r[1]}`;
+        for (const r of read(f).matchAll(/require\(\s*["'](\.\.?\/[\w./-]+\.cjs)["']\s*\)/g)) {
+          const p = path.posix.normalize(path.posix.join(path.posix.dirname(f), r[1]));
           yoxlanan++;
           assert.ok(var_(p), `${wf}: ${f} → ${p} sparse-checkout-da yoxdur`);
-          if (!gorulen.has(p)) { gorulen.add(p); novbe.push(p); }
+          if (!gorulen.has(p) && p.startsWith(".github/scripts/")) { gorulen.add(p); novbe.push(p); }
         }
       }
     }
   }
   assert.ok(axin > 20 && yoxlanan > 100, `${axin} siyahı, ${yoxlanan} require yoxlandı`);
   for (const wf of ["youtube.yml", "tiktok.yml"]) assert.ok(read(`.github/workflows/${wf}`).includes(".github/scripts/video-eman.cjs"), wf);
+});
+
+// Canlı iş yalnız sparse-checkout siyahısını görür. Tam repoda require keçir, siyahıdakı v2/log.cjs
+// düşəndə isə seçim «Cannot find module './log.cjs'» ilə dayanır (iş 49272297769).
+test("sosial-video.cjs and the direct-video pool load from the video job sparse-checkout alone", () => {
+  const wf = read(".github/workflows/sosial-video.yml");
+  const blok = [...wf.matchAll(/sparse-checkout: \|\n([\s\S]*?)\n\s*sparse-checkout-cone-mode/g)].map(m => m[1]).find(s => s.includes("sosial-video.cjs"));
+  assert.ok(blok, "video işinin sparse-checkout siyahısı");
+  const list = blok.split("\n").map(s => s.trim()).filter(Boolean);
+  assert.ok(list.includes(".github/scripts/v2/log.cjs"), "v2/log.cjs siyahıdadır");
+  const dir = fs.mkdtempSync(path.join(require("os").tmpdir(), "sparse-sv-"));
+  try {
+    for (const rel of list) {
+      const src = path.join(root, rel);
+      if (!fs.existsSync(src)) continue;
+      const dest = path.join(dir, rel);
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.cpSync(src, dest, { recursive: true });
+    }
+    const sv = require(path.join(dir, ".github/scripts/sosial-video.cjs"));
+    const menbe = require(path.join(dir, ".github/scripts/v2/menbe.cjs"));
+    assert.equal(typeof sv.secEhtiyat, "function");
+    assert.equal(typeof menbe.topla, "function");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
