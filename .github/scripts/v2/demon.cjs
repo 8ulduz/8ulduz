@@ -73,10 +73,12 @@ async function novbeti(env = process.env, f = globalThis.fetch) {
   return { ok: r.status === 204 || r.ok === true, status: r.status };
 }
 const DURUM = ".github/video-v2-durum.txt";
-let sonDurum = 0, sonLent = 0;
+const DURUM_ARA = 3 * 60 * 1000;
+let sonDurum = 0, sonLent = 0, durumMetn = "", durumYuklendi = false;
 function gorunen(s) { return /v2 (canli|post|gecikme|geri|seri|fetch|kilid|merhele|tesdiq|mix|sahib):/.test(s); }
+function vacibDurum(s) { return /v2 (post|gecikme|canli|geri|tesdiq|kilid):/.test(s); }
 function lentYenile(env = process.env) {
-  if (env.GITHUB_ACTIONS !== "true" || Date.now() - sonLent < 30000) return;
+  if (env.GITHUB_ACTIONS !== "true" || Date.now() - sonLent < 60000) return;
   sonLent = Date.now();
   try {
     execFileSync("timeout", ["15", "git", "fetch", "--depth", "1", "origin", "main"], { timeout: 20000, stdio: "ignore" });
@@ -86,9 +88,13 @@ function lentYenile(env = process.env) {
 }
 async function durumYaz(env, s, f = globalThis.fetch) {
   if (env.GITHUB_ACTIONS !== "true") return;
-  const vacib = gorunen(s), iz = /v2 (secim|sec|skip|fetch):/.test(s);
+  const vacib = vacibDurum(s), iz = gorunen(s) || /v2 (secim|sec|skip|fetch):/.test(s);
   if (!vacib && !iz) return;
-  if (!vacib && Date.now() - sonDurum < 45000) return;
+  const ara = Number(env.VIDEO_V2_DURUM_ARA_MS);
+  const gozle = Number.isFinite(ara) && ara >= 0 ? ara : DURUM_ARA;
+  const setr = String(s).replace(/\s+/g, " ").slice(0, 500);
+  durumMetn = `${durumMetn}${setr}\n`.split("\n").filter(Boolean).slice(-40).join("\n") + "\n";
+  if (!vacib && sonDurum && Date.now() - sonDurum < gozle) return { ok: true, cached: true };
   sonDurum = Date.now();
   const token = String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim();
   if (!token) {
@@ -96,14 +102,16 @@ async function durumYaz(env, s, f = globalThis.fetch) {
     return { ok: false, sebeb: "açar yoxdur" };
   }
   const repo = env.VIDEO_V2_REPO || "8ulduz/8ulduz";
-  const setr = String(s).replace(/\s+/g, " ").slice(0, 500);
   try {
-    const varOlan = await f(`https://api.github.com/repos/${repo}/contents/${DURUM}?ref=video-v2-durum`, { headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "user-agent": "8ulduz-video-v2" }, signal: AbortSignal.timeout(8000) });
-    const evvel = varOlan.ok ? await varOlan.json().catch(() => ({})) : {};
-    let kohne = "";
-    if (evvel.content) { try { kohne = Buffer.from(String(evvel.content).replace(/\n/g, ""), "base64").toString("utf8"); } catch { kohne = ""; } }
-    const metn = `${kohne}${setr}\n`.split("\n").filter(Boolean).slice(-40).join("\n") + "\n";
-    const r = await K.metnYaz(f, token, repo, DURUM, metn, "Video v2 vəziyyəti", { yalnizBudaq: true });
+    if (!durumYuklendi) {
+      const varOlan = await f(`https://api.github.com/repos/${repo}/contents/${DURUM}?ref=video-v2-durum`, { headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "user-agent": "8ulduz-video-v2" }, signal: AbortSignal.timeout(8000) });
+      const evvel = varOlan.ok ? await varOlan.json().catch(() => ({})) : {};
+      let kohne = "";
+      if (evvel.content) { try { kohne = Buffer.from(String(evvel.content).replace(/\n/g, ""), "base64").toString("utf8"); } catch { kohne = ""; } }
+      if (kohne) durumMetn = `${kohne}${durumMetn}`.split("\n").filter(Boolean).slice(-40).join("\n") + "\n";
+      durumYuklendi = true;
+    }
+    const r = await K.metnYaz(f, token, repo, DURUM, durumMetn, "Video v2 vəziyyəti", { yalnizBudaq: true });
     if (!r?.ok && env.GITHUB_ACTIONS === "true") console.log(`::notice::v2 durum: yazılmadı HTTP ${r?.status || "?"} ${gizle(r?.sebeb || "", env).slice(0, 140)}`);
     return r || { ok: false };
   } catch (e) {

@@ -177,6 +177,13 @@ function avtomatik(x) {
   if (x?._az === true || x?.az === true) return true;
   return azHadise(x) === true;
 }
+// Azərbaycan xəbəri: yer adı varsa odur, xarici yer varsa deyil. Yer bilinmirsə Azərbaycan kanalının öz videosu sayılır.
+function azSayilir(x) {
+  if (!x || x.sahib) return false;
+  if (azHadise(x) === false || x?._az === false) return false;
+  if (azHadise(x) === true || x?._az === true) return true;
+  return x?.az === true;
+}
 function tesdiqSan(x) {
   if (x?.kino || x?.m === "maraqli" || x?.nov === "maraqli" || x?.tur === "kino" || x?.tur === "maraqli") return TESDIQ_UZUN_SAN;
   return TESDIQ_XEBER_SAN;
@@ -223,11 +230,17 @@ function secimHovuzu(list, now, rss = [], state = null) {
   const sahib = eyni.filter(x => x.sahib).sort((a, b) => ilkVaxt(b, now, b._ilk, rss) - ilkVaxt(a, now, a._ilk, rss));
   const xeber = eyni.filter(xeberdir);
   const teze = xeber.filter(x => tezePenceresinde(yas(x)));
-  const tezeAz = teze.filter(x => azHadise(x) === true || x.az === true);
+  const tezeAz = teze.filter(x => !x.sahib && azSayilir(x));
   const pay = state ? azPay(state) : { lazim: true };
-  if (tezeAz.length && pay.lazim) return { list: tezeAz, ehtiyat: false };
-  if (sahib.length) return { list: sahib, ehtiyat: false };
-  if (tezeAz.length) return { list: tezeAz, ehtiyat: false };
+  if (tezeAz.length && pay.lazim) return { list: tezeAz, ehtiyat: false, tezeAz: tezeAz.length, kvotaAz: 0 };
+  // Son 10-da 6 Azərbaycan xəbəri yoxdursa, 4 dəqiqəlik kadr olmasa belə son 3 saatın Azərbaycan xəbəri sahibdən əvvəl gedir.
+  if (pay.lazim) {
+    const videoYas = x => { const t = Date.parse(x.publishedAt || ""); return Number.isFinite(t) ? now - t : yas(x); };
+    const az = xeber.filter(x => !x.sahib && azSayilir(x)).sort((a, b) => videoYas(a) - videoYas(b));
+    if (az.length) return { list: az.slice(0, 8), ehtiyat: true, tezeAz: tezeAz.length, kvotaAz: az.length };
+  }
+  if (sahib.length) return { list: sahib, ehtiyat: false, tezeAz: tezeAz.length, kvotaAz: 0 };
+  if (tezeAz.length) return { list: tezeAz, ehtiyat: false, tezeAz: tezeAz.length, kvotaAz: 0 };
   if (teze.length) return { list: teze, ehtiyat: false };
   const enTeze = [...xeber].sort((a, b) => yas(a) - yas(b))[0];
   if (enTeze) return { list: [enTeze], ehtiyat: true };
@@ -237,7 +250,7 @@ function siraQur(list, state, now) {
   const pay = azPay(state);
   let hovuz = list;
   if (pay.lazim) {
-    const on = list.filter(x => !x.sahib && (havadir(x) || azHadise(x) === true));
+    const on = list.filter(x => !x.sahib && (havadir(x) || azSayilir(x)));
     if (on.length) hovuz = on;
   } else {
     const on = list.filter(x => x.sahib || havadir(x));
@@ -250,5 +263,5 @@ function siraQur(list, state, now) {
 module.exports = {
   TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, GUNDE, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
   xeberdir, baku, eyniBasliq, eyniMovzu, azBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, gunSay, hecm, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
-  azMenbe, azHadise, havadir, havaKohne, avtomatik, tesdiqSan, azPay, pilleOf, siraQur,
+  azMenbe, azHadise, azSayilir, havadir, havaKohne, avtomatik, tesdiqSan, azPay, pilleOf, siraQur,
 };
