@@ -63,11 +63,34 @@ async function novbeti(env = process.env, f = globalThis.fetch) {
   });
   return { ok: r.status === 204 || r.ok === true, status: r.status };
 }
+const DURUM = ".github/video-v2-durum.txt";
+function gorunen(s) { return /v2 (canli|post|gecikme|geri):/.test(s) || /v2 seri: [1-9]/.test(s); }
+async function durumYaz(env, s, f = globalThis.fetch) {
+  if (env.GITHUB_ACTIONS !== "true" || !gorunen(s)) return;
+  const token = String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim();
+  if (!token) return;
+  const repo = env.VIDEO_V2_REPO || "8ulduz/8ulduz";
+  const setr = String(s).replace(/\s+/g, " ").slice(0, 500);
+  const url = `https://api.github.com/repos/${repo}/contents/${DURUM}`;
+  const headers = { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "content-type": "application/json", "user-agent": "8ulduz-video-v2" };
+  try {
+    for (let i = 0; i < 3; i++) {
+      const varOlan = await f(`${url}?ref=main`, { headers });
+      const evvel = varOlan.ok ? await varOlan.json().catch(() => ({})) : {};
+      let kohne = "";
+      if (evvel.content) { try { kohne = Buffer.from(String(evvel.content).replace(/\n/g, ""), "base64").toString("utf8"); } catch { kohne = ""; } }
+      const metn = `${kohne}${setr}\n`.split("\n").filter(Boolean).slice(-40).join("\n") + "\n";
+      const body = { message: "Video v2 vəziyyəti", content: Buffer.from(metn).toString("base64"), branch: "main" };
+      if (evvel.sha) body.sha = evvel.sha;
+      const put = await f(url, { method: "PUT", headers, body: JSON.stringify(body) });
+      if (put.status !== 409) return;
+    }
+  } catch { /* vəziyyət yazılmasa da dövrə davam edir */ }
+}
 function jurnal(env, s) {
-  const log = env.GITHUB_ACTIONS === "true" && /v2 (post|gecikme|canli|seri|geri|kecid|varis):/.test(s)
-    ? (x => { console.log(x); console.log(`::notice::${String(x).replace(/\n/g, " ").slice(0, 400)}`); })
-    : console.log;
-  log(s);
+  console.log(s);
+  if (env.GITHUB_ACTIONS === "true" && /v2 (post|gecikme|canli|seri|geri|kecid|varis):/.test(s)) console.log(`::notice::${String(s).replace(/\n/g, " ").slice(0, 400)}`);
+  return durumYaz(env, s);
 }
 async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s), indi = Date.now, gozle: gozleFn = gozle, dayan = () => false, bir = null, varis = novbeti, fetch: f } = {}) {
   const limit = omurMs(env);
