@@ -585,7 +585,10 @@ jobs:
           VIDEO_BLOK: '1'
           VIDEO_V2_CANLI: ${{ vars.VIDEO_V2_CANLI }}
           GH_TOKEN: ${{ github.token }}
-        run: node .github/scripts/sosial-video.cjs tekrar video-out "$SEBEKE" "$PT" "$CEHD" video-durum/ferq.json
+        run: |
+          rejim=$(git fetch --depth 1 origin video-v2-durum:refs/remotes/origin/video-v2-durum >/dev/null 2>&1 && git show origin/video-v2-durum:.github/video-v2-rejim 2>/dev/null || true)
+          if [ "$rejim" = canli ]; then export VIDEO_V2_CANLI=1; fi
+          node .github/scripts/sosial-video.cjs tekrar video-out "$SEBEKE" "$PT" "$CEHD" video-durum/ferq.json
       - name: Vəziyyət fərqi (artefakt)
         if: always() && steps.tekrar.outputs.var == '1'
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
