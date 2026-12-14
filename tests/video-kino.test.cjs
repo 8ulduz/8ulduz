@@ -118,8 +118,8 @@ test("kino: paylas does not post a kino video while live posting is closed — e
     fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "k1", tur: "kino", kind: "kino", title: "T" }));
     const log = [];
     const r = await SV.paylas({ dir, env: {}, now: NOW, state: { v: {} }, log: x => log.push(x), blokOxu: async () => { throw new Error("oxunmamalı"); } });
-    assert.deepEqual(r, { posted: [], failed: [] });
-    assert.match(log.join("\n"), /kino videosunun canlı paylaşımı bağlıdır/);
+    assert.deepEqual(r.posted, []);
+    assert.match(log.join("\n"), /real görüntüsü yoxdur/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 

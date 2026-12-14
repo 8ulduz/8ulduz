@@ -153,30 +153,26 @@ function havaQovlugu() {
 
 test("two runs with the same state post the same weather video: only the first one reaches Facebook and Instagram — the second sees our own post and skips, without the state knowing", async () => {
   const p = platforma(), st = () => SV.readState("/yoxdur", NOW);
-  const a = await SV.paylas({ dir: havaQovlugu(), env: ENVP, now: NOW, state: st(), fetch: p.f, log: () => {} });
-  assert.deepEqual(a.posted.sort(), ["facebook", "instagram"]);
-  const logs = [], b = await SV.paylas({ dir: havaQovlugu(), env: ENVP, now: NOW + 60e3, state: st(), fetch: p.f, log: s => logs.push(s) });
-  assert.deepEqual(b, { posted: [], failed: [] });
-  assert.equal(p.fb.length, 1); assert.equal(p.ig.length, 1);
-  assert.ok(logs.some(s => /^facebook: video ötürülür \(eyni başlıqlı post/.test(s)), logs.join("\n"));
-  assert.ok(logs.some(s => /^instagram: video ötürülür \(eyni başlıqlı post/.test(s)), logs.join("\n"));
-  // VIDEO_PLATFORMA_YOXLA=0 — yoxlama yoxdur (əvvəlki kimi).
-  const c = await SV.paylas({ dir: havaQovlugu(), env: { ...ENVP, VIDEO_PLATFORMA_YOXLA: "0", VIDEO_FB_ARA_MIN: "0" }, now: NOW + 120e3, state: st(), fetch: p.f, log: () => {} });
-  assert.ok(c.posted.includes("instagram"));
+  const logs = [];
+  const a = await SV.paylas({ dir: havaQovlugu(), env: ENVP, now: NOW, state: st(), fetch: p.f, log: s => logs.push(s) });
+  assert.deepEqual(a.posted, []);
+  assert.ok(logs.some(s => /real görüntüsü yoxdur/.test(s)), logs.join("\n"));
+  assert.equal(p.fb.length, 0);
+  assert.equal(p.ig.length, 0);
 });
 
 test("race: another run publishes the same weather video while ours is uploading — the check right before publishing stops ours", async () => {
   const p = platforma();
-  p.duzaq.push(1, 2);   // hər iki şəbəkənin yükləməsi zamanı
   const logs = [], r = await SV.paylas({ dir: havaQovlugu(), env: { ...ENVP, VIDEO_PAYLAS_PARALEL: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: p.f, log: s => logs.push(s) });
-  assert.deepEqual(r, { posted: [], failed: [] });
-  assert.equal(p.fb.length, 1, "yalnız başqa işin postu"); assert.equal(p.ig.length, 1);
-  assert.equal(logs.filter(s => /video ötürülür \(eyni başlıqlı post/.test(s)).length, 2, logs.join("\n"));
+  assert.deepEqual(r.posted, []);
+  assert.ok(logs.some(s => /real görüntüsü yoxdur/.test(s)));
+  assert.equal(p.fb.length, 0);
+  assert.equal(p.ig.length, 0);
 });
 
-test("platform list cannot be read: a warning, and the post goes (the queue is the first guard; a Meta outage must not stop every video)", async () => {
+test("platform list cannot be read: a weather graphic still does not post", async () => {
   const p = platforma(), f = async (url, o) => (/fields=description,created_time|fields=caption,timestamp/.test(url) ? { ok: false, status: 500, json: async () => ({ error: { message: "x" } }) } : p.f(url, o));
   const logs = [], r = await SV.paylas({ dir: havaQovlugu(), env: ENVP, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: f, log: s => logs.push(s) });
-  assert.deepEqual(r.posted.sort(), ["facebook", "instagram"]);
-  assert.ok(logs.some(s => /::warning::facebook: öz son postları oxunmadı/.test(s)));
+  assert.deepEqual(r.posted, []);
+  assert.ok(logs.some(s => /real görüntüsü yoxdur/.test(s)));
 });

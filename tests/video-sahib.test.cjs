@@ -379,7 +379,7 @@ test("a held («dayan») owner's item is locked twice: the pick refuses it when 
   else assert.match(fs.readFileSync(path.join(root, ".github", "scripts", "video-xeber.cjs"), "utf8"), /\.\.\.\(a\.dayan \? \{ dayan: String\(a\.dayan\)/);
   // Facebook/Instagram (sosial-video paylas): heç bir sorğu getmir.
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "x1", tur: "x", title: "Rachel", text: "Rachel.", sahib: "2127477400355422401", dayan: "koordinator «aç» deyənə qədər" }));
-  fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ title: "Rachel", dayan: "koordinator «aç» deyənə qədər", duration: 74 }));
+  fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ title: "Rachel", dayan: "koordinator «aç» deyənə qədər", duration: 74, menbeVideo: true, klip: 1, goruntu: "Telegram" }));
   fs.writeFileSync(path.join(dir, "video.mp4"), "x");
   let sorgu = 0;
   const r = await SV.paylas({ dir, env: { FB_PAGE_TOKEN: "tok", FB_PAGE_ID: "1", IG_USER_ID: "2" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: async () => { sorgu++; throw new Error("sorğu getməməlidir"); }, log: s => logs.push(s) });

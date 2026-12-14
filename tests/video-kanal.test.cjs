@@ -420,6 +420,7 @@ test("kanal: its own pace per platform, counted in the daily 30 and the common g
     // Paylaşım: mövzu siyahısına düşür — eyni hadisənin xəbər videosu getmir.
     fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ ...x, link: "https://8ulduz.az/" }));
     fs.writeFileSync(path.join(dir, "video.mp4"), mp4());
+    fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ menbeVideo: true, klip: 1, goruntu: "Telegram" }));
     const s3 = SV.readState("/yoxdur", NOW);
     await SV.paylas({ dir, env: {}, now: NOW, state: s3, log: () => {} });
     assert.ok(s3.tv[x.id] && s3.v[x.id] && s3.topics.length === 1);

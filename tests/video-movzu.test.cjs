@@ -45,7 +45,7 @@ test("maraqlı: off by default (owner 2026-11-26) — never made on schedule, a 
     assert.equal(asked, 0, "paylaşım yolu bağlıdır");
     // Önizləmə (paylas=false): sınaq yolu qalır.
     const st = SV.readState("/yoxdur", NOW), x = await SV.sec({ ...base, env: { VIDEO_PAYLAS: "0", VIDEO_TUR: "maraqli" }, state: st, dir: tmp() });
-    assert.equal(x?.tur, "maraqli");
+    assert.equal(x, null, "evergreen maraqlı, real görüntü deyil");
     assert.equal(asked, 1);
     assert.deepEqual([st.v, st.m, st._last], [{}, {}, 0], "önizləmə siyahını dəyişmir");
   });
@@ -56,7 +56,7 @@ test("maraqlı: off by default (owner 2026-11-26) — never made on schedule, a 
   fs.writeFileSync(path.join(dir, "video.json"), "{}");
   const calls = [], logs = [], state = SV.readState("/yoxdur", NOW);
   const r = await SV.paylas({ dir, env: { FB_PAGE_ID: "1470", FB_PAGE_TOKEN: "TOKEN1234567890" }, now: NOW, state, fetch: async u => { calls.push(u); return { ok: false }; }, log: s => logs.push(s) });
-  assert.deepEqual(r, { posted: [], failed: [] });
+  assert.deepEqual(r.posted, []);
   assert.deepEqual(calls, []);
   assert.ok(logs.some(s => /paylaşılmır/.test(s)));
   // İş axını: TikTok/YouTube və «Paylaş» maraqlı videoda bağlıdır; PR nümunəsi (sınaq yolu) qalır; paylaşma addımı dəyişəni görür.

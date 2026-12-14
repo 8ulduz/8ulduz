@@ -129,6 +129,7 @@ test("paylas: kilid itirilibsə heç bir şəbəkəyə getmir və «blok» qayta
   const now = Date.now();
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "b2", title: "Bakıda yolun çökməsi nəticəsində sürücü avtomobili ilə çuxura düşüb", text: "" }));
   fs.writeFileSync(path.join(dir, "video.mp4"), Buffer.alloc(10));
+  fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ menbeVideo: true, klip: 1, goruntu: "Telegram" }));
   const cvb = (st, b) => ({ status: st, ok: st < 300, json: async () => b, text: async () => JSON.stringify(b) });
   const kilid = { v: 1, items: [{ id: "a1", run: "R1", t: Math.floor(now / 1000) - 30, title: "Bakıda yol çökdü, avtomobil çuxura düşdü" }] };
   let cagri = [];

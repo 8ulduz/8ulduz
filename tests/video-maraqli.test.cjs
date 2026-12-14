@@ -144,21 +144,14 @@ test("maraqlı: seçim (MARAQLI_VIDEO=1 ilə) — xəbər videosu ilə növbəl�
   assert.match(SV.maraqliDue(st, now, mo, true), /hədd 10/);
   assert.match(SV.maraqliDue(st, now, SV.maraqliOptions({ MARAQLI_VIDEO: "0" })), /söndürülüb/);
   // Vaxtıdır: pəncərədə əvvəl maraqlı video.
-  const dir = tmp(), state = SV.readState("/yoxdur", now);
-  const x = await SV.sec({ articles: [], env, now, state, policy, dir, log: () => {}, maraqli: o => VM.hazirla({ ...o, goruntu: fakeGoruntu() }), fetch: fakeFetch() });
-  assert.equal(x.tur, "maraqli");
-  const file = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
-  assert.deepEqual(file.klipler, ["klip-1.mp4", "klip-2.mp4", "klip-3.mp4"]);
-  assert.equal(file.goruntuMenbe, "Pixabay");
-  assert.ok(!("klip" in file));
-  assert.equal(state.v[x.id], sec, "ümumi gündəlik həddə və fasiləyə sayılır");
-  assert.equal(state.m[x.movzu], sec);
-  assert.equal(state._last, sec);
-  // Maraqlı videonun fasiləsi dolmayıb, xəbər yoxdur: pəncərə yenə maraqlı video ilə dolur (gündəlik həddə qədər).
-  const later = now + 31 * 60e3, d2 = tmp();
-  const y = await SV.sec({ articles: [], env, now: later, state, policy, dir: d2, log: () => {}, maraqli: o => VM.hazirla({ ...o, goruntu: fakeGoruntu() }), fetch: fakeFetch() });
-  assert.equal(y?.tur, "maraqli");
-  assert.notEqual(y.movzu, x.movzu, "mövzu təkrarlanmır");
+  const dir = tmp(), state = SV.readState("/yoxdur", now), logs = [];
+  const x = await SV.sec({ articles: [], env, now, state, policy, dir, log: s => logs.push(s), maraqli: o => VM.hazirla({ ...o, goruntu: fakeGoruntu() }), fetch: fakeFetch() });
+  assert.equal(x, null, "stok və bank maraqlı video seçilmir");
+  assert.ok(logs.some(s => /real görüntü deyil|evergreen maraqlı/.test(s)), logs.join("\n"));
+  assert.deepEqual(state.v, {});
+  const later = now + 31 * 60e3;
+  const y = await SV.sec({ articles: [], env, now: later, state, policy, dir: tmp(), log: () => {}, maraqli: o => VM.hazirla({ ...o, goruntu: fakeGoruntu() }), fetch: fakeFetch() });
+  assert.equal(y, null);
   // Yalnız xəbər (VIDEO_TUR=xeber) — maraqlı video yoxdur.
   const z = await SV.sec({ articles: [], env: { ...env, VIDEO_TUR: "xeber" }, now: later + 31 * 60e3, state, policy, dir: tmp(), log: () => {}, maraqli: async () => { throw new Error("çağırılmamalı idi"); }, fetch: fakeFetch() });
   assert.equal(z, null);

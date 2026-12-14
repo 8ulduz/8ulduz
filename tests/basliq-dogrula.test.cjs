@@ -111,9 +111,9 @@ test("paylas: blocks without a verdict / with another item's verdict; passes wit
   const mk = (x, meta = {}) => { const d = dir(); fs.writeFileSync(path.join(d, "xeber.json"), JSON.stringify(x)); fs.writeFileSync(path.join(d, "video.mp4"), Buffer.alloc(100)); fs.writeFileSync(path.join(d, "video.json"), JSON.stringify(meta)); return d; };
   const env = { VIDEO_DOGRULA: "1", VIDEO_PAYLAS: "0" };
   const st = () => ({ ...SV.readState("/yoxdur", Date.now()) });
-  const a = await SV.paylas({ dir: mk(teqib()), env, now: Date.now(), state: st(), fetch: async () => { throw new Error("şəbəkə"); }, log: () => {} });
+  const a = await SV.paylas({ dir: mk(teqib(), { menbeVideo: true, klip: 1 }), env, now: Date.now(), state: st(), fetch: async () => { throw new Error("şəbəkə"); }, log: () => {} });
   assert.match(a.blok || "", /başlıq: .*yoxlanmayıb/);
-  const d = dir(), x = yazilmis(teqib({ qisa: "Təqib zamanı toqquşma" }), d); fs.writeFileSync(path.join(d, "video.mp4"), "v"); fs.writeFileSync(path.join(d, "video.json"), JSON.stringify({ id: "b".repeat(16) }));
+  const d = dir(), x = yazilmis(teqib({ qisa: "Təqib zamanı toqquşma" }), d); fs.writeFileSync(path.join(d, "video.mp4"), "v"); fs.writeFileSync(path.join(d, "video.json"), JSON.stringify({ id: "b".repeat(16), menbeVideo: true, klip: 1 }));
   const b = await SV.paylas({ dir: d, env, now: Date.now(), state: st(), fetch: async () => { throw new Error("şəbəkə"); }, log: () => {} });
   assert.match(b.blok || "", /başqa elementindir/);
   for (const tur of ["hava", "kino"]) {

@@ -61,6 +61,10 @@ async function tiktok(file, x, { env, fetch: f, log }) {
   return { net: "tiktok", id: String(pid), link: "" };
 }
 async function paylas(file, x, deps) {
+  if (!require("./menbe.cjs").urlOlur(x?.url || "")) {
+    deps.log("v2 post: real görüntü deyil — şəkil, kart, slayd, stok və bank paylaşılmır");
+    return [];
+  }
   const posted = [...await fbIg(file, x, deps)];
   try { const y = await youtube(file, x, deps); if (y) posted.push(y); }
   catch (e) { deps.log(`v2 post: youtube — ${gizle(e.message || e, deps.env).slice(0, 160)}`); }
