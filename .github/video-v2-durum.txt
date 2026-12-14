@@ -1,6 +1,3 @@
-v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131201705266249835 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131153234962022808 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131116742709809457 — sahibin videosu artıq paylaşılıb
@@ -38,3 +35,6 @@ v2 sec: tg-haqqin_azz/219866 — dunya təcili
 v2 post: facebook — https://www.facebook.com/reel/1691518409228735
 v2 post: youtube — faSwwB13p9I
 v2 post: tiktok — açar yoxdur
+v2 post: tg-haqqin_azz/219866 — Donald Tramp Ukraynadakı müharibənin dayanması üçün iki tərəfin lazım olduğunu bildirib — facebook, youtube
+v2 merhele: tg-haqqin_azz/219866 — aşkar 113 s, endirmə 1 s, tərcümə 23 s, montaj 13 s, yükləmə 42 s, cəmi 194 s
+v2 gecikme: tg-haqqin_azz/219866 — Donald Tramp Ukraynadakı müharibənin dayanması üçün iki tərəfin lazım olduğunu bildirib — aşkar 113 s, endirmə 1 s, tərcümə 23 s, montaj 13 s, yükləmə 42 s, cəmi 194 s, təzə facebook=https://www.facebook.com/reel/1691518409228735 youtube=https://youtu.be/faSwwB13p9I
