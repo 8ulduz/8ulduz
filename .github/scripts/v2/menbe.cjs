@@ -56,8 +56,42 @@ function gozle(signal) {
     signal.addEventListener("abort", () => res(), { once: true });
   });
 }
+function sozAcar(s) {
+  return String(s || "").toLocaleLowerCase("az").replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(w => w.length > 2).slice(0, 14);
+}
+function eyniHadise(a, b) {
+  const A = sozAcar(a?.title), B = sozAcar(b?.title);
+  if (A.length < 3 || B.length < 3) return false;
+  const x = A.join(" "), y = B.join(" ");
+  if (x === y || x.startsWith(y.slice(0, 48)) || y.startsWith(x.slice(0, 48))) return true;
+  const S = new Set(B);
+  let k = 0;
+  for (const w of A) if (S.has(w)) k++;
+  return k / Math.min(A.length, B.length) >= 0.6;
+}
+// Eyni hadisə bir neçə kanalda: ən erkən mənbə qalır.
+function tekrarSil(list) {
+  const qal = [];
+  for (const a of [...(list || [])].sort((p, q) => Date.parse(p.publishedAt || 0) - Date.parse(q.publishedAt || 0))) {
+    if (qal.some(b => eyniHadise(a, b))) continue;
+    qal.push(a);
+  }
+  return qal;
+}
+// 4 dəqiqəlik video varsa o, yoxsa ən təzə. Sıra ən təzədən.
+function secSira(list, now = Date.now(), deq = 4) {
+  const unik = tekrarSil(list);
+  const qap = deq * 60e3, teze = [], qalan = [];
+  for (const a of unik) {
+    const t = Date.parse(a.publishedAt || "");
+    if (t > 0 && now >= t - 60e3 && now - t <= qap) teze.push(a);
+    else qalan.push(a);
+  }
+  const by = (a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0);
+  return [...teze.sort(by), ...qalan.sort(by)];
+}
 async function topla({ root = path.resolve(__dirname, "../../.."), env = process.env, fetch: f = globalThis.fetch, now = Date.now(), log = () => {},
-  tgSay = 4, igSay = 2, pencerDeq = 180, signal, budceMs = 10000, bas = Date.now() } = {}) {
+  tgSay = 0, igSay = 15, pencerDeq = 180, signal, budceMs = 8000, bas = Date.now(), tgTimeoutMs = 3000 } = {}) {
   const out = [], say = { sahib: 0, x: 0, tg: 0, ig: 0, rss: 0 };
   const repoSahib = sahibFayl(path.join(root, ".github/video-sahib.json"));
   const repoId = new Map(repoSahib.map(it => [String(it?.id || ""), it]));
@@ -85,6 +119,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   if (!signal) { ac = new AbortController(); signal = ac.signal; timer = setTimeout(() => ac.abort(), Math.max(0, budceMs - (Date.now() - bas))); }
   const qaldi = () => budceMs - (Date.now() - bas);
   const isler = [];
+  let tgKanallar = 0;
   if (qaldi() > 200 && !signal.aborted) {
     isler.push((async () => {
       const budaq = await sahibBudaq(env, f, signal);
@@ -94,11 +129,13 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     let VK = null;
     try { VK = require("../video-kanal.cjs"); } catch (e) { log(`v2 fetch: kanal siyahısı oxunmadı (${String(e.message || e).slice(0, 80)})`); }
     const tg = VK ? VK.menbeler().telegram || [] : [];
-    const i0 = tg.length ? Math.floor(now / 300000) % tg.length : 0;
-    for (let i = 0; i < Math.min(tgSay, tg.length); i++) {
-      const m = tg[(i0 + i) % tg.length];
+    tgKanallar = tg.length;
+    const tgList = tgSay > 0 ? tg.slice(0, tgSay) : tg;
+    for (const m of tgList) {
       isler.push((async () => {
-        const r = await f(`https://t.me/s/${m.kanal}`, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)", referer: "https://t.me/" }, signal }).catch(() => null);
+        const bir = AbortSignal.timeout(tgTimeoutMs);
+        const sig = signal ? AbortSignal.any([signal, bir]) : bir;
+        const r = await f(`https://t.me/s/${m.kanal}`, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)", referer: "https://t.me/" }, signal: sig }).catch(() => null);
         if (!r?.ok || signal.aborted || typeof r.text !== "function") return;
         const info = VK.tgKanal(String(await r.text().catch(() => "")).slice(0, 500000));
         if (info && !VK.bizimdir(info, m)) { log(`v2 skip: tg-${m.kanal} — kanal saytın adı deyil`); return; }
@@ -112,8 +149,8 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     const ig = String(env.IG_USER_ID || "");
     if (env.FB_PAGE_TOKEN && ig && VK) {
       const hesablar = (() => { try { return (JSON.parse(fs.readFileSync(path.join(root, ".github/video-hesablar.json"), "utf8")).hesablar || []).filter(h => h && h.aktiv !== false && h.platforma !== "telegram" && h.hesab); } catch { return []; } })();
-      const kanallar = (VK.menbeler().instagram || []).filter(m => m.fayl === true).map(m => ({ ...m, nov: "ig" }));
-      const dovr = [...kanallar, ...hesablar.slice(0, igSay).map(h => ({ hesab: h.hesab, ad: h.ad, nov: "hesab" }))].slice(0, igSay);
+      const kanallar = (VK.menbeler().instagram || []).map(m => ({ ...m, nov: "ig" }));
+      const dovr = [...kanallar, ...hesablar.map(h => ({ hesab: h.hesab, ad: h.ad, nov: "hesab" }))].slice(0, igSay);
       for (const m of dovr) isler.push((async () => {
         const fields = `business_discovery.username(${m.hesab}){media.limit(6){id,caption,media_type,media_url,permalink,timestamp}}`;
         const url = `https://graph.facebook.com/${env.FB_GRAPH_VERSION || "v27.0"}/${encodeURIComponent(ig)}?${new URLSearchParams({ fields, access_token: env.FB_PAGE_TOKEN })}`;
@@ -131,7 +168,9 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   }
   if (isler.length) await Promise.race([Promise.allSettled(isler), gozle(signal)]);
   if (timer) clearTimeout(timer);
-  if (signal?.aborted) log("v2 fetch: seçim vaxtı bitdi, gələn namizədlərlə davam");
+  const dord = out.filter(a => { const t = Date.parse(a.publishedAt || ""); return t > 0 && now >= t && now - t <= 4 * 60e3; }).length;
+  log(`video: hovuz — telegram ${say.tg}/${tgKanallar} kanal, instagram ${say.ig}/${igSay}, x ${say.x}, 4 dəq ${dord}`);
+  if (signal?.aborted) log("video: hovuz — sorğu həddi bitdi, gələn videolarla davam");
   return { namized: out, rss, say };
 }
-module.exports = { urlOlur, reelsOxu, sahibFayl, rssOxu, xAday, sahibAday, sahibBudaq, tgAday, igAday, topla };
+module.exports = { urlOlur, reelsOxu, sahibFayl, rssOxu, xAday, sahibAday, sahibBudaq, tgAday, igAday, topla, tekrarSil, secSira, eyniHadise };

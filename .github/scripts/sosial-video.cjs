@@ -1260,17 +1260,14 @@ async function secEhtiyat({ articles, now = Date.now(), state = {}, dir, policy 
   fs.mkdirSync(dir, { recursive: true });
   const bas = Date.now(), hedd = num(env.VIDEO_KOHNE_DEQ, 180) * 60e3;
   let namized = [];
-  if (Array.isArray(reels)) namized = reels.map(r => xAday(r, now, hedd)).filter(Boolean);
+  if (Array.isArray(reels)) namized = require("./v2/menbe.cjs").secSira(reels.map(r => xAday(r, now, hedd)).filter(Boolean), now, 4);
   else {
-    let fayl = [];
-    try { fayl = JSON.parse(fs.readFileSync(path.resolve("data/reels.json"), "utf8")).items || []; } catch {}
-    const x = fayl.map(r => xAday(r, now, hedd)).filter(Boolean);
-    const [tg, ig] = await Promise.all([tgYig(now, hedd, log, Math.min(12000, budceMs)), igYig(env, now, hedd, log)]);
-    namized = [...tg, ...ig, ...x];
-    const rss = (articles || []).filter(a => now - Date.parse(a?.publishedAt || "") < hedd && now >= Date.parse(a?.publishedAt || "")).length;
-    log(`video: birbaşa hovuz — X ${x.length}, Telegram ${tg.length}, Instagram ${ig.length}; RSS vaxtı ${rss} (fayl RSS-dən götürülmür)`);
+    const M = require("./v2/menbe.cjs");
+    const yig = await M.topla({ env, now, log, tgSay: 0, igSay: 15, tgTimeoutMs: 3000, budceMs: Math.min(8000, budceMs), root: path.resolve(".") });
+    namized = M.secSira(yig.namized || [], now, 4);
+    log(`video: birbaşa sıra — ${namized.length} hadisə (eyni hadisənin erkən mənbəsi qalır); RSS vaxtı ${yig.say?.rss || articles?.length || 0}, fayl RSS-dən götürülmür`);
   }
-  const sira = birbasaSira(namized).filter(a => !state.v?.[a.id] && !state.skip?.[a.id]);
+  const sira = (Array.isArray(reels) ? namized : namized).filter(a => !state.v?.[a.id] && !state.skip?.[a.id]);
   log(`video: birbaşa sıra — ${sira.length} endirilən ünvan`);
   for (const a of sira) {
     if (Date.now() - bas > budceMs) { log("video: birbaşa — vaxt bitdi, növbəti ünvan qalır"); break; }

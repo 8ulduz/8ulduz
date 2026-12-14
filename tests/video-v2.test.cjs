@@ -250,6 +250,20 @@ test("kvota dolu olsa da namizəd seçilir, sonrakı qapı düşüncə növbəti
   assert.ok(h.secimMs < Q.SECIM_MS);
 });
 
+test("eyni hadisənin erkən mənbəsi qalır, 4 dəqiqəlik video köhnədən öndədir", () => {
+  const NOW = Date.parse("2026-12-14T10:30:00Z");
+  const list = [
+    { id: "gec", title: "Bakıda yeni park açıldı bu səhər", publishedAt: "2026-12-14T10:20:00Z", url: "https://cdn4.telesco.pe/file/gec" },
+    { id: "erk", title: "Bakıda yeni park açıldı bu səhər", publishedAt: "2026-12-14T10:05:00Z", url: "https://cdn4.telesco.pe/file/erk" },
+    { id: "indi", title: "Metroda qatar gecikdi sərnişinlər gözləyir", publishedAt: "2026-12-14T10:28:00Z", url: "https://video.twimg.com/indi.mp4" },
+    { id: "kohne", title: "Dünənki matçın hesabı açıqlanıb", publishedAt: "2026-12-14T08:00:00Z", url: "https://video.twimg.com/kohne.mp4" },
+  ];
+  const s = M.secSira(list, NOW, 4);
+  assert.equal(s[0].id, "indi");
+  assert.ok(!s.some(x => x.id === "gec"), "eyni hadisənin gec mənbəsi düşür");
+  assert.ok(s.some(x => x.id === "erk"));
+});
+
 test("seçim şəbəkəni gözləmir və eyni ünvana təkrar sorğu vurmur", async () => {
   const urls = [];
   const f = (url, opts = {}) => new Promise((_, rej) => {
