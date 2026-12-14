@@ -1,3 +1,4 @@
+v2 skip: tg-bizimmedia/132919 — köhnə xəbər: ilk dərc 1388 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-azertacnews/57093 — eyni video 34 dəq əvvəl
 v2 skip: tg-oxuaze/203497 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə hazırlanmış saxta videodur.)
@@ -37,4 +38,3 @@ v2 sec: tg-xqazeti/42238 — tecili təcili
 v2 post: facebook — https://www.facebook.com/reel/2044576906224028
 v2 post: instagram — https://www.instagram.com/reel/Dg77QPPgZ1o/
 v2 post: youtube — Yk7w7I9NsjM
-v2 post: tiktok — açar yoxdur
