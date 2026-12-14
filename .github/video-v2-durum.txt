@@ -1,4 +1,3 @@
-v2 skip: 2131755886209032266 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131707096076784049 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
 v2 mix: az 6/10 (hədd 6/10)
 v2 az: 32 namizəd (keçdi 16, köhnə 13, eyni 2, başqa 1): ig-18355117897249094 4dəq keçdi | tg-telegrafmedia/42212 4dəq keçdi | ig-18105458339435973 11dəq keçdi | ig-18142513357652118 46dəq keçdi | ig-18139250113744031 51dəq keçdi | ig-18362520415175467 67dəq keçdi | tg-kulis_az/17782 68dəq keçdi | ig-18082746467741369 72dəq keçdi | tg-oxuaze/203515 72dəq keçdi | tg-oxuaze/203514 79dəq köhnə xəbər: ilk dərc 19391 dəq əvvəl (hədd 180 dəq) | ig-18102170129690012 87dəq keçdi | tg-modern_azz/96487 89dəq keçdi | tg-oxuaze/203513 94dəq keçdi | ig-18184147042446575 103dəq eyni hadisə 34 dəq ərzində («Prezident İlham Əliyev "Franklin Templeton" şirkətinin baş i») | ig-18125427643951311 103dəq keçdi | tg-oxuaze/203511 107dəq eyni video 39 dəq əvvəl | tg-Axaraz/143585 115dəq köhnə xəbər: ilk dərc 19391 dəq əvvəl (hədd 180 dəq) | ig-18397093486238471 117dəq keçdi | tg-oxuaze/203508 128dəq köhnə xəbər: ilk dərc 1646 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32125 134dəq köhnə xəbər: ilk dərc 301 dəq əvvəl (hədd 180 dəq) | tg-kulis_az/17781 159dəq keçdi | tg-modern_azz/96477 165dəq köhnə xəbər: ilk dərc 283 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203505 175dəq keçdi | tg-olkeaz/17323 180dəq köhnə xəbər: ilk dərc 180 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77192 187dəq köhnə xəbər: ilk dərc 187 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77191 187dəq köhnə xəbər: ilk dərc 187 dəq əvvəl (hədd 180 dəq) | tg-metbuat/35940 188dəq köhnə xəbər: ilk dərc 19391 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32124 194dəq
+v2 sahib: 0 növbədə, təzə 0
