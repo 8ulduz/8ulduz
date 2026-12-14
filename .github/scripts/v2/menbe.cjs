@@ -26,7 +26,7 @@ function sahibAday(it) {
   return { id: String(it.id), nov: "sahib", m: it.m || "xeber", sahib: true, sahibBot: 1, title: String(it.c || it.title || "").slice(0, 300),
     text: String(it.c || it.src || "").slice(0, 600), url, link: it.link || `https://x.com/${it.a || "i"}/status/${it.id}`,
     sourceUrl: it.link || `https://x.com/${it.a || "i"}/status/${it.id}`,     publishedAt: it.t || "", gelib: it.gelib || "", hesab: it.a || "", source: it.n || "sahib",
-    tekrar: it.tekrar || "" };
+    tecili: Boolean(it.tecili), tekrar: it.tekrar || "" };
 }
 function sahibGit() {
   if (process.env.GITHUB_ACTIONS !== "true" && process.env.VIDEO_V2_SAHIB_GIT !== "1") return null;
@@ -284,7 +284,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   }
   if (isler.length) await Promise.race([Promise.allSettled(isler), gozle(signal)]);
   if (timer) clearTimeout(timer);
-  const sirali = secSira(out, now, 4);
+  const sirali = [...out.filter(x => x.sahib), ...secSira(out.filter(x => !x.sahib), now, 4)];
   const dord = sirali.filter(a => { const t = Date.parse(a.publishedAt || ""); return t > 0 && now >= t && now - t <= 4 * 60e3; }).length;
   log(`v2 fetch: tg ${say.tgCavab || 0}/${say.tgKanal} kanal, video ${say.tg}, ig ${say.igCavab || 0}/${say.igHesab} hesab, video ${say.ig}${say.igXeta ? ` (${say.igXeta})` : ""}${say.igUrlYox ? `, ig ünvansız ${say.igUrlYox}` : ""}, x ${say.x} (isti ${say.xHesab}), 4 dəq ${dord}, rss ${say.rss}`);
   if (signal?.aborted) log("v2 fetch: seçim vaxtı bitdi, gələn namizədlərlə davam");

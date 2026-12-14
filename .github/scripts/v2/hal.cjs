@@ -46,15 +46,16 @@ function qeydPost(state, x, now, nets) {
   const Q = require("./qayda.cjs");
   const varOlan = (state.posted || []).find(p => p && String(p.id) === id && t - Number(p.t) < Q.TEKRAR_DEQ * 60);
   if (varOlan) {
-    varOlan.nets = nets || varOlan.nets || [];
+    if (nets?.length) varOlan.pay = x.sahib ? 'sahib' : Q.azSayilir(x) && !x.tesdiqli ? 'az' : 'diger';
+    varOlan.nets = [...new Set([...(varOlan.nets || []), ...(nets || [])])];
     if (!varOlan.hash && x.hash) varOlan.hash = String(x.hash);
     if (!varOlan.title && x.title) varOlan.title = String(x.title).slice(0, 180);
     if (!varOlan.hadise) varOlan.hadise = Q.hadisə(x);
   } else {
-    state.posted.push({ id, t, title: String(x.title || "").slice(0, 180), hash: String(x.hash || ""), hadise: Q.hadisə(x), nov: x.nov || "", az: Q.azSayilir(x), nets: nets || [] });
+    state.posted.push({ id, t, kino: Boolean(x.kino), proses: !nets?.length && Boolean(x._rezerv), pay: x.sahib ? 'sahib' : Q.azSayilir(x) && !x.tesdiqli ? 'az' : 'diger', title: String(x.title || "").slice(0, 180), hash: String(x.hash || ""), hadise: Q.hadisə(x), nov: x.nov || "", az: Q.azSayilir(x), nets: nets || [] });
   }
   if (x.hash && !(state.hash || []).includes(String(x.hash))) state.hash.push(String(x.hash));
-  if (x.kino && !varOlan) state.kino.push({ id, t, film: String(x.film || x.title || "").slice(0, 120) });
+  if (x.kino && nets?.length && !state.kino.some(p => p.id === id)) state.kino.push({ id, t, film: String(x.film || x.title || "").slice(0, 120) });
   burax(state, x.id);
   temize(state, now);
 }
@@ -68,12 +69,17 @@ function birlesdir(local, remote) {
     if (!p?.id) continue;
     if (goren.has(`${p.id}|${p.t}`)) {
       const old = local.posted.find(q => q.id === p.id && q.t === p.t);
-      if (old && p.bitdi > (old.bitdi || 0)) Object.assign(old, p);
+      if (old) {
+        const nets = [...new Set([...(old.nets || []), ...(p.nets || [])])];
+        if (p.bitdi > (old.bitdi || 0)) Object.assign(old, p);
+        old.nets = nets;
+      }
       continue;
     }
     local.posted.push(p);
     if (p.hash && !(local.hash || []).includes(String(p.hash))) local.hash.push(String(p.hash));
   }
+  for (const k of remote.kino || []) if (!local.kino.some(p => p.id === k.id)) local.kino.push(k);
   if (remote.kilid) local.kilid = remote.kilid;
   local.sahibBitdi = [...new Set([...(local.sahibBitdi || []), ...(remote.sahibBitdi || [])].map(String))];
   return local;
@@ -101,7 +107,7 @@ function kilidTut(state, run, now) {
   state.kilid = { run: String(run || "yerli"), t: now };
 }
 function slim(state) {
-  return { v: 1, kilid: state.kilid || null, posted: (state.posted || []).slice(-80), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
+  return { v: 1, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }
 function tokenOf(env) { return String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim(); }
 async function uzaqOxu(env, f = globalThis.fetch) {
@@ -154,10 +160,20 @@ async function hazir(state, env, f, now) {
 function dolub(state, now) {
   return state.posted.filter(p => p && now - (p.bitdi || p.t * 1000) <= 3600000).length >= 5;
 }
+function qebz(state, x, env, f) {
+  return async net => {
+    if (!["instagram","facebook","youtube","tiktok"].includes(net)) return;
+    const p = [...state.posted].reverse().find(p => p.id === String(x.id));
+    if (!p || p.nets.includes(net)) return;
+    p.nets.push(net);
+    p.bitdi = Date.now();
+    if (env.GITHUB_ACTIONS === "true") await uzaqYaz(env,f,state).catch(() => null);
+  };
+}
 async function bitir(state, x, now, nets, env, f) {
   qeydPost(state, x, now, nets);
   const p = state.posted.find(p => p.id === String(x.id) && now/1000 - p.t < 2700);
-  if (p) p.bitdi = env.GITHUB_ACTIONS === "true" ? Date.now() : now;
+  if (p) { p.proses = false; p.bitdi = env.GITHUB_ACTIONS === "true" ? Date.now() : now; }
   if (env.GITHUB_ACTIONS === "true") await uzaqYaz(env, f, state).catch(() => null);
 }
 async function rezerv(state, x, { env = process.env, fetch: f = globalThis.fetch, now = Date.now(), run } = {}) {
@@ -170,7 +186,7 @@ async function rezerv(state, x, { env = process.env, fetch: f = globalThis.fetch
   const k = await kilidCanli(state, env, f, now, is);
   if (k) return { ok: false, sebeb: k };
   kilidTut(state, is, now);
-  qeydOnceden(state, x, now);
+  qeydOnceden(state, { ...x, _rezerv:true }, now);
   if (env.VIDEO_V2_HAL) { try { yaz(env.VIDEO_V2_HAL, state); } catch { /* yerli fayl ikinci nüsxədir */ } }
   if (env.GITHUB_ACTIONS === "true") {
     const w = await uzaqYaz(env, f, state).catch(() => null);
@@ -195,4 +211,4 @@ function qeydEmn(state, id, sebeb, red, now) {
   if (!k || state.emn[k]) return;
   state.emn[k] = { t: Math.floor(now / 1000), sebeb: String(sebeb || "").slice(0, 200), red: String(red || "") };
 }
-module.exports = { dolub, bitir, bos, oxu, yaz, gor, temize, tut, burax, qeydPost, qeydOnceden, qeydEmn, azadSiyasi, birlesdir, kilidYoxla, kilidTut, hazir, rezerv, uzaqAl, runBitib, KILID_MS, HAL_YOL };
+module.exports = { qebz, dolub, bitir, bos, oxu, yaz, gor, temize, tut, burax, qeydPost, qeydOnceden, qeydEmn, azadSiyasi, birlesdir, kilidYoxla, kilidTut, hazir, rezerv, uzaqAl, runBitib, KILID_MS, HAL_YOL };
