@@ -1,26 +1,3 @@
-v2 skip: tg-olkeaz/17323 — eyni video 35 dəq əvvəl
-v2 skip: tg-bakupost/28473 — köhnə xəbər: ilk dərc 2913 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-bizimmedia/132919 — köhnə xəbər: ilk dərc 1388 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-azertacnews/57093 — eyni video 34 dəq əvvəl
-v2 skip: tg-oxuaze/203497 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə hazırlanmış saxta videodur.)
-v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
-v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq: İnsanın palma ağacının başında təhlükəli vəziyyətdə hündürlükdən yıxılma riski olması uşaqlara və insanlara pis nümunədir.)
-v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
-v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi: Görüntü Azərbaycan Respublikasının rəhbərliyinə yönəlmiş siyasi kontekstli montajdır.)
-v2 mix: az 5/10 (hədd 6/10)
-v2 az: 15 namizəd (eyni 4, keçdi 10, təhlükəsizlik 1): tg-kulis_az/17781 16dəq eyni video 12 dəq əvvəl | tg-telegrafmedia/42189 17dəq keçdi | tg-modern_azz/96477 21dəq eyni video 8 dəq əvvəl | tg-oxuaze/203505 31dəq keçdi | tg-olkeaz/17323 37dəq eyni video 35 dəq əvvəl | tg-bizimmedia/132920 45dəq keçdi | tg-fanat_az/32124 50dəq keçdi | tg-xqazeti/42225 52dəq keçdi | tg-azertacnews/57093 53dəq eyni video 34 dəq əvvəl | tg-bakutvxeber/138295 56dəq keçdi | tg-oxuaze/203497 81dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | tg-oxuaze/203495 89dəq keçdi | 2132475157679612408 170dəq keçdi | tg-ikisahil/50829 321dəq keçdi | tg-gencexeberaz/38266 357dəq keçdi
-v2 sahib: 4 növbədə, təzə 0
-v2 secim: 5003 ms — gələn 60, blok 4, köhnə 2, təkrar 6, sahib 4, təcili 1, az 8, dünya 35, geniş 0, 4dəq-az 0, kvota-az 8
-v2 sec: tg-telegrafmedia/42189 — tecili təcili
-v2 skip: tg-telegrafmedia/42189 — eyni hadisə 8 dəq ərzində («Ağsu aşırımında mikroavtobus aşıb»)
-v2 sec: tg-gencexeberaz/38266 — az
-v2 skip: tg-gencexeberaz/38266 — eyni media hash
-v2 sec: tg-ikisahil/50829 — az
-v2 skip: tg-ikisahil/50829 — eyni media hash
-v2 sec: tg-oxuaze/203495 — az
-v2 skip: tg-oxuaze/203495 — eyni media hash
-v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
 v2 fetch: sahib növbəsi 52
 v2 fetch: tg 42/42 kanal, video 114, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 17 (isti 13), 4 dəq 1, rss 558
 v2 fetch: 66 namizəd (sahib 9, x 17, tg 114, ig 0, rss 558)
@@ -38,3 +15,26 @@ v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi: Görüntü Azərbaycan Respublikasının rəhbərliyinə yönəlmiş siyasi kontekstli montajdır.)
 v2 mix: az 5/10 (hədd 6/10)
 v2 az: 16 namizəd (keçdi 11, eyni 4, təhlükəsizlik 1): tg-xqazeti/42237 0dəq keçdi | tg-kulis_az/17781 16dəq eyni video 12 dəq əvvəl | tg-telegrafmedia/42189 17dəq keçdi | tg-modern_azz/96477 21dəq eyni video 8 dəq əvvəl | tg-oxuaze/203505 31dəq keçdi | tg-olkeaz/17323 37dəq eyni video 35 dəq əvvəl | tg-bizimmedia/132920 45dəq keçdi | tg-fanat_az/32124 50dəq keçdi | tg-xqazeti/42225 52dəq keçdi | tg-azertacnews/57093 54dəq eyni video 34 dəq əvvəl | tg-bakutvxeber/138295 56dəq keçdi | tg-oxuaze/203497 81dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | tg-oxuaze/203495 89dəq keçdi | 2132475157679612408 170dəq keçdi | tg-ikisahil/50829 321dəq keçdi | tg-gencexeberaz/38266 357dəq keçdi
+v2 sahib: 4 növbədə, təzə 0
+v2 secim: 5661 ms — gələn 66, blok 4, köhnə 2, təkrar 6, sahib 4, təcili 2, az 8, dünya 40, geniş 0, 4dəq-az 1, kvota-az 0
+v2 sec: tg-xqazeti/42237 — tecili təcili
+v2 skip: tg-xqazeti/42237 — aşağı blok alınmadı (255)
+v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
+v2 fetch: sahib növbəsi 52
+v2 fetch: tg 42/42 kanal, video 115, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 12 (isti 13), 4 dəq 2, rss 545
+v2 fetch: 62 namizəd (sahib 9, x 12, tg 115, ig 0, rss 545)
+v2 skip: tg-kulis_az/17781 — eyni video 15 dəq əvvəl
+v2 skip: tg-modern_azz/96477 — eyni video 11 dəq əvvəl
+v2 skip: tg-olkeaz/17323 — eyni video 38 dəq əvvəl
+v2 skip: tg-bakupost/28473 — köhnə xəbər: ilk dərc 2916 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bizimmedia/132919 — köhnə xəbər: ilk dərc 1391 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-azertacnews/57093 — eyni video 37 dəq əvvəl
+v2 skip: tg-oxuaze/203497 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə hazırlanmış saxta videodur.)
+v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq: İnsanın palma ağacının başında təhlükəli vəziyyətdə hündürlükdən yıxılma riski olması uşaqlara və insanlara pis nümunədir.)
+v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
+v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi: Görüntü Azərbaycan Respublikasının rəhbərliyinə yönəlmiş siyasi kontekstli montajdır.)
+v2 mix: az 5/10 (hədd 6/10)
+v2 az: 17 namizəd (keçdi 12, eyni 4, təhlükəsizlik 1): tg-xqazeti/42238 0dəq keçdi | tg-xqazeti/42237 3dəq keçdi | tg-kulis_az/17781 19dəq eyni video 15 dəq əvvəl | tg-telegrafmedia/42189 20dəq keçdi | tg-modern_azz/96477 24dəq eyni video 11 dəq əvvəl | tg-oxuaze/203505 34dəq keçdi | tg-olkeaz/17323 40dəq eyni video 38 dəq əvvəl | tg-bizimmedia/132920 48dəq keçdi | tg-fanat_az/32124 53dəq keçdi | tg-xqazeti/42225 55dəq keçdi | tg-azertacnews/57093 56dəq eyni video 37 dəq əvvəl | tg-bakutvxeber/138295 58dəq keçdi | tg-oxuaze/203497 84dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | tg-oxuaze/203495 92dəq keçdi | 2132475157679612408 173dəq keçdi | tg-ikisahil/50829 324dəq keçdi | tg-gencexeberaz/38266 359dəq keçdi
+v2 sahib: 4 növbədə, təzə 0
