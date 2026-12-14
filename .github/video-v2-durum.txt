@@ -37,4 +37,4 @@ v2 post: instagram — https://www.instagram.com/reel/Dg7e0UsAi0p/
 v2 post: tiktok — açar yoxdur
 v2 kilid: kilid yazılmadı (409)
 v2 fetch: tg 15/42 kanal, ig 0/15 hesab (patrul.az 403), x 28 (isti 13), 4 dəq 0, rss 887
-v2 fetch: 51 namizəd (sahib 0, x 28, tg 14, ig 11, rss 887)
+v2 fetch: tg 14/42 kanal, ig 11/15 hesab (publika.az_ 400), ig ünvansız 12, x 28 (isti 13), 4 dəq 0, rss 887
