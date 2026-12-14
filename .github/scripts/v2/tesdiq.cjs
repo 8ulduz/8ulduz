@@ -41,8 +41,9 @@ async function gonder(env, file, x, f = globalThis.fetch) {
       headers: { "content-type": `multipart/form-data; boundary=${boundary}` },
       body, signal: AbortSignal.timeout(20000),
     });
-    return Boolean((await r.json().catch(() => ({})))?.ok);
-  } catch { return false; }
+    const j = await r.json().catch(() => ({}));
+    return j?.ok && j.result?.message_id ? j.result.message_id : 0;
+  } catch { return 0; }
 }
 function saxla(dir, id, src) {
   const token = tokenOf(id);

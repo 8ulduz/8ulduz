@@ -150,7 +150,7 @@ function secSira(list, now = Date.now(), deq = 4) {
   return [...teze.sort(by), ...qalan.sort(by)];
 }
 async function topla({ root = path.resolve(__dirname, "../../.."), env = process.env, fetch: f = globalThis.fetch, now = Date.now(), log = () => {},
-  tgSay = 42, igSay = 15, pencerDeq = 180, signal, budceMs = 10000, bas = Date.now(), tgTimeoutMs = 3000 } = {}) {
+  tgSay = 42, igSay = 15, pencerDeq = 180, signal, budceMs = 10000, bas = Date.now(), tgTimeoutMs = 7000 } = {}) {
   const out = [], say = { sahib: 0, x: 0, tg: 0, ig: 0, rss: 0 };
   const repoSahib = sahibFayl(path.join(root, ".github/video-sahib.json"));
   const repoId = new Map(repoSahib.map(it => [String(it?.id || ""), it]));

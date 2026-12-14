@@ -89,6 +89,13 @@ async function boru(opts = {}) {
     setir(log, "skip", `${sec.id} — ${r.sebeb}`, env);
     H.burax(state, sec.id);
   }
+  if (canli && !(state.gozle || []).length) {
+    const yad = kecen.find(x => x.id !== hesabat.secildi && !Q.avtomatik(x));
+    if (yad) {
+      setir(log, "sec", `${yad.id} — təsdiq növbəsi`, env);
+      await emal(yad, { env, log, now, f, state, dir, run, VE, opts, canli, hesabat: { ...hesabat, post: [], links: [], red: [] } }).catch(() => {});
+    }
+  }
   if (!oldu) setir(log, "sec", "bu dövrədə namizədlərin sonrakı qapısı keçmədi", env);
   hesabat.ms = Date.now() - t0;
   if (oldu) setir(log, "vaxt", `${Math.round(hesabat.ms / 1000)} s`, env);
@@ -104,7 +111,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const saat = saatOf(opts, now);
   const ilk = Date.parse(sec.publishedAt || "") || Number(sec._ilk) || now;
   const gec = () => Math.max(0, saat() - ilk);
-  if (canli && gec() > Q.TEZE_MAX_SAN * 1000) return { ok: false, sebeb: `gecikmə ${Math.round(gec() / 1000)} s, 4 dəqiqə həddi` };
+  const hedd = Q.avtomatik(sec) ? Q.TEZE_MAX_SAN * 1000 : Q.tesdiqSan(sec) * 1000;
+  if (canli && gec() > hedd) return { ok: false, sebeb: `gecikmə ${Math.round(gec() / 1000)} s, ${Q.avtomatik(sec) ? "4 dəqiqə" : "təsdiq"} həddi` };
 
   const tEnd = saat();
   const is = path.join(dir, "in.mp4");
@@ -202,8 +210,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     const T = require("./tesdiq.cjs");
     const yer = T.saxla(dir, sec.id, out);
     T.qeyd(state, sec, yer, saat());
-    const ok = await (opts.tesdiq || T.gonder)(env, yer.fayl, sec, f);
-    setir(log, "tesdiq", `${sec.id} — ${title} — ${ok ? "sahibə göndərildi" : "sahibə getmədi"}`, env);
+    const mesaj = await (opts.tesdiq || T.gonder)(env, yer.fayl, sec, f);
+    setir(log, "tesdiq", `${sec.id} — ${title} — ${mesaj ? `mesaj ${mesaj}` : "sahibə getmədi"}`, env);
     hesabat.post = ["gozle"];
     return { ok: true };
   }
