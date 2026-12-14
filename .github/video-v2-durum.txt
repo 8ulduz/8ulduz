@@ -1,4 +1,3 @@
-v2 sahib: rədd səbəbi göndərildi
 v2 skip: 2131353501213282766 — Görüntü süni intellektlə hazırlanmış saxta videodur.
 v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
 v2 fetch: sahib növbəsi 52
@@ -38,3 +37,4 @@ v2 sec: 2131063418245320945 — sahib sahib
 v2 skip: 2131063418245320945 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
 v2 sec: 2131411001488855491 — sahib sahib
 v2 post: facebook — https://www.facebook.com/reel/1742628124078121
+v2 post: instagram — https://www.instagram.com/reel/Dg75IcvIuCb/
