@@ -1,4 +1,3 @@
-v2 fetch: sahib növbəsi 50
 v2 mix: az 0/10 (hədd 6/10)
 v2 kilid: kilid yazılmadı (409)
 v2 fetch: sahib növbəsi 50
@@ -38,3 +37,4 @@ v2 mix: az 0/10 (hədd 6/10)
 v2 kilid: kilid yazılmadı (409)
 v2 fetch: sahib növbəsi 50
 v2 fetch: 48 namizəd (sahib 14, x 23, tg 12, ig 0, rss 862)
+v2 fetch: sahib növbəsi 50
