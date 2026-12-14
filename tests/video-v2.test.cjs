@@ -516,6 +516,7 @@ test("köhnə paylaşım VIDEO_V2_CANLI=1 olanda dayanır, boş dəyərdə dayan
   assert.match(demon, /cron: "\*\/5 \* \* \* \*"/);
   assert.match(demon, /group: video-v2-demon/);
   assert.match(demon, /cancel-in-progress: false/);
+  assert.doesNotMatch(demon, /paths:\n\s+- \.github\/workflows\/video-v2-demon\.yml/);
   assert.match(demon, /timeout-minutes: 360/);
   assert.match(demon, /VIDEO_V2_OMUR_MS: "20700000"/);
   assert.match(demon, /demon\.cjs/);
@@ -646,7 +647,7 @@ test("Azərbaycan xəbəri yerlidir; xarici hadisə və hava ayrıdır", () => {
 
 test("kvota boşdursa 4 dəqiqəni keçmiş Azərbaycan xəbəri sahibdən əvvəl gedir", async () => {
   const az = xeber({ id: "tg-quba", nov: "tg", az: true, publishedAt: new Date(NOW - 10 * 60e3).toISOString(), title: "Qubada piyada vurulub, maşın dayanıb", text: "Qubada piyada vurulub, maşın dayanıb" });
-  const sahib = xeber({ id: "sahib-1", sahib: true, nov: "sahib", m: "xeber", publishedAt: new Date(NOW - 30e3).toISOString(), title: "Sahibin göndərdiyi futbol anı burada", text: "Sahibin göndərdiyi futbol anı burada" });
+  const sahib = xeber({ id: "sahib-1", sahib: true, nov: "sahib", m: "xeber", publishedAt: new Date(NOW - 3 * 3600e3).toISOString(), title: "Sahibin göndərdiyi futbol anı burada", text: "Sahibin göndərdiyi futbol anı burada" });
   const h = Q.secimHovuzu([sahib, az], NOW, [], H.bos());
   assert.equal(h.list[0].id, "tg-quba");
   assert.equal(h.kvotaAz > 0, true);
@@ -679,7 +680,7 @@ test("kvota boşdursa 4 dəqiqəni keçmiş Azərbaycan xəbəri sahibdən əvv�
 test("6 saatlıq Quba xəbəri boş kvotada sahibdən əvvəl gedir, kanalın xarici videosu yox", async () => {
   const quba = xeber({ id: "tg-quba-gec", nov: "tg", az: true, publishedAt: new Date(NOW - 214 * 60e3).toISOString(), title: "Qubada piyada vurulub, maşın dayanıb", text: "Qubada piyada vurulub, maşın dayanıb" });
   const xar = xeber({ id: "tg-rub", nov: "tg", az: true, publishedAt: new Date(NOW - 20 * 60e3).toISOString(), title: "Rubinyan müxalifətçilərdən danışıb bu gün", text: "Rubinyan müxalifətçilərdən danışıb bu gün" });
-  const sahib = xeber({ id: "sahib-gec", sahib: true, nov: "sahib", publishedAt: new Date(NOW - 30e3).toISOString(), title: "Sahibin göndərdiyi futbol anı burada", text: "Sahibin göndərdiyi futbol anı burada" });
+  const sahib = xeber({ id: "sahib-gec", sahib: true, nov: "sahib", publishedAt: new Date(NOW - 3 * 3600e3).toISOString(), title: "Sahibin göndərdiyi futbol anı burada", text: "Sahibin göndərdiyi futbol anı burada" });
   const log = [];
   const h = await boru({
     state: H.bos(), dir: tmp(), now: NOW, saat: () => NOW, env: { VIDEO_V2_CANLI: "0", VIDEO_YAZI: "0" }, log: s => log.push(s),
@@ -692,6 +693,14 @@ test("6 saatlıq Quba xəbəri boş kvotada sahibdən əvvəl gedir, kanalın xa
   });
   assert.equal(h.secildi, "tg-quba-gec");
   assert.ok(log.some(s => /v2 az: 1 namizəd: tg-quba-gec 214dəq keçdi/.test(s)));
+});
+
+test("sahibin təzə göndərişi köhnə Azərbaycan xəbərindən əvvəl, 4 dəqiqəlik xəbər ondan əvvəl", () => {
+  const kohne = xeber({ id: "q", publishedAt: new Date(NOW - 10 * 60e3).toISOString(), title: "Qubada piyada vurulub, maşın dayanıb", text: "Qubada piyada vurulub, maşın dayanıb" });
+  const indi = xeber({ id: "s", sahib: true, nov: "sahib", m: "maraqli", publishedAt: new Date(NOW - 2 * 60e3).toISOString(), title: "Sahibin göndərdiyi futbol anı burada", text: "Sahibin göndərdiyi futbol anı burada" });
+  assert.equal(Q.secimHovuzu([kohne, indi], NOW, [], H.bos()).list[0].id, "s");
+  const teze = xeber({ id: "q2", publishedAt: new Date(NOW - 90e3).toISOString(), title: "Qubada piyada vurulub, maşın dayanıb", text: "Qubada piyada vurulub, maşın dayanıb" });
+  assert.equal(Q.secimHovuzu([teze, indi], NOW, [], H.bos()).list[0].id, "q2");
 });
 
 test("təzə Azərbaycan xəbəri xarici xəbərdən öndədir", () => {

@@ -12,6 +12,7 @@ test("sahibin rəqəm hədləri kodda sabitdir", () => {
   assert.equal(Q.TEZE_MIN_SAN, 60);
   assert.equal(Q.TEZE_MAX_SAN, 4 * 60);
   assert.equal(Q.AZ_KVOTA_DEQ, 6 * 60);
+  assert.equal(Q.SAHIB_TEZE_DEQ, 30);
   assert.equal(Q.TEZE_PAY, 0.6);
   assert.equal(Q.AZ_ONLUQ, 10);
   assert.equal(Q.AZ_SAY, 6);
@@ -45,6 +46,7 @@ test("qayda mətnləri eyni rəqəmləri daşıyır", () => {
     assert.match(t, /Yazıda keçid yoxdur/);
     assert.match(t, /saytına baxın/);
     assert.match(t, /son 6 saatın Azərbaycan xəbəri/);
+    assert.match(t, /son 30 dəqiqədə gələn sahib videosu/);
     assert.match(t, /Təsdiq/);
     assert.match(t, /Rədd/);
     assert.match(t, /Hava təsdiqsiz gedir/);

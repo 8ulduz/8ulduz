@@ -93,6 +93,9 @@ async function boru(opts = {}) {
   const pay = Q.azPay(state);
   setir(log, "mix", `az ${pay.az}/${Math.min(pay.n, Q.AZ_ONLUQ)} (hədd ${Q.AZ_SAY}/${Q.AZ_ONLUQ})`, env);
   setir(log, "az", `${azJurnal.length} namizəd${azJurnal.length ? ": " + azJurnal.join(" | ") : ""}`, env);
+  const sahibSay = kecen.filter(x => x.sahib);
+  const sahibTeze = sahibSay.filter(x => { const t = Date.parse(x.publishedAt || ""); return Number.isFinite(t) && now - t <= Q.SAHIB_TEZE_DEQ * 60e3; });
+  setir(log, "sahib", `${sahibSay.length} növbədə, təzə ${sahibTeze.length}${sahibTeze.length ? ": " + sahibTeze.map(x => x.id).join(" ") : ""}`, env);
   setir(log, "secim", `${hesabat.secimMs} ms — gələn ${hovuz.gelen}, blok ${hovuz.blok}, köhnə ${hovuz.kohne}, təkrar ${hovuz.tekrar}, sahib ${hovuz.sahib}, təcili ${hovuz.tecili}, az ${hovuz.az}, dünya ${hovuz.dunya}, geniş ${hovuz.genis}, 4dəq-az ${hesabat.tezeAz}, kvota-az ${hesabat.kvotaAz}`, env);
   if (!sira.length) { setir(log, "sec", "uyğun namizəd qalmadı", env); hesabat.ms = Date.now() - t0; return hesabat; }
   let oldu = false;

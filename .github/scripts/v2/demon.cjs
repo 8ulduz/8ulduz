@@ -74,16 +74,22 @@ async function novbeti(env = process.env, f = globalThis.fetch) {
 }
 const DURUM = ".github/video-v2-durum.txt";
 const DURUM_ARA = 3 * 60 * 1000;
-let sonDurum = 0, sonLent = 0, durumMetn = "", durumYuklendi = false;
+let sonDurum = 0, sonLent = 0, sonSahib = 0, durumMetn = "", durumYuklendi = false;
 function gorunen(s) { return /v2 (canli|post|gecikme|geri|seri|fetch|kilid|merhele|tesdiq|mix|sahib):/.test(s); }
-function vacibDurum(s) { return /v2 (post|gecikme|canli|geri|tesdiq|kilid|az):/.test(s); }
+function vacibDurum(s) { return /v2 (post|gecikme|canli|geri|tesdiq|kilid|az|sahib):/.test(s); }
 function lentYenile(env = process.env) {
-  if (env.GITHUB_ACTIONS !== "true" || Date.now() - sonLent < 60000) return;
-  sonLent = Date.now();
+  if (env.GITHUB_ACTIONS !== "true") return;
+  const indi = Date.now();
+  if (indi - sonSahib >= 15000) {
+    sonSahib = indi;
+    try { execFileSync("timeout", ["15", "git", "fetch", "--depth", "1", "origin", "+refs/heads/sahib-novbe:refs/remotes/origin/sahib-novbe"], { timeout: 20000, stdio: "ignore" }); }
+    catch { /* köhnə növbə */ }
+  }
+  if (indi - sonLent < 60000) return;
+  sonLent = indi;
   try {
     execFileSync("timeout", ["15", "git", "fetch", "--depth", "1", "origin", "main"], { timeout: 20000, stdio: "ignore" });
     execFileSync("git", ["checkout", "FETCH_HEAD", "--", "data/reels.json", "data/news.json", ".github/video-sahib.json"], { timeout: 10000, stdio: "ignore" });
-    execFileSync("timeout", ["15", "git", "fetch", "--depth", "1", "origin", "+refs/heads/sahib-novbe:refs/remotes/origin/sahib-novbe"], { timeout: 20000, stdio: "ignore" });
   } catch { /* köhnə lentlə davam */ }
 }
 async function durumYaz(env, s, f = globalThis.fetch) {
@@ -166,10 +172,12 @@ async function kohneBitene(env = process.env, f = globalThis.fetch) {
     console.log(`::notice::v2 kilid: köhnə demon bitənə qədər gözlənilir ${basqa[0].id}`);
     await gozle(5000);
   }
+  console.log("::notice::v2 kilid: başqa demon işləyir, bu iş çıxır");
+  return false;
 }
 async function main() {
   void jurnal(process.env, "v2 sec: demon başladı");
-  await kohneBitene(process.env);
+  if (await kohneBitene(process.env) === false) return;
   const fayl = process.env.VIDEO_V2_HAL || (process.env.GITHUB_ACTIONS === "true" ? path.join(process.cwd(), ".video-v2/state.json") : "/var/lib/8ulduz-video/state.json");
   const dir = process.env.VIDEO_V2_DIR || (process.env.GITHUB_ACTIONS === "true" ? path.join(process.cwd(), "video-v2-out") : path.join(process.cwd(), "video-v2-out"));
   let dayanBay = false;

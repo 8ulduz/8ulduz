@@ -1,6 +1,6 @@
 "use strict";
 // V2 qaydaları. Rədd yalnız təhlükəsizlik üçündür; qalanı buraxma səbəbidir (növbəti dövrə yenə baxa bilər).
-const TEZE_DEQ = 180, AZ_KVOTA_DEQ = 360, TEKRAR_DEQ = 45, KINO_GUN = 2, KINO_ARA_S = 6 * 3600, KINO_MAX_S = 59, REELS_MAX_S = 90, GUNDE = 10, SECIM_MS = 10000, POLL_MS = 12000;
+const TEZE_DEQ = 180, AZ_KVOTA_DEQ = 360, SAHIB_TEZE_DEQ = 30, TEKRAR_DEQ = 45, KINO_GUN = 2, KINO_ARA_S = 6 * 3600, KINO_MAX_S = 59, REELS_MAX_S = 90, GUNDE = 10, SECIM_MS = 10000, POLL_MS = 12000;
 // İlk görünmədən paylaşım: 1–4 dəqiqə. 4 dəqiqədən köhnə xəbər təzə sayılmır. Gündəlik videoların ən azı 60%-i təzə xəbər olmalıdır.
 const TEZE_MIN_SAN = 60, TEZE_MAX_SAN = 4 * 60, TEZE_PAY = 0.6;
 // Hər 10 paylaşımın 6-sı Azərbaycan xəbəri. Qeyri-Azərbaycan (hava və sahibin növbəsi istisna) təsdiq gözləyir.
@@ -232,9 +232,12 @@ function secimHovuzu(list, now, rss = [], state = null) {
   const tezeAz = teze.filter(x => !x.sahib && azSayilir(x));
   const pay = state ? azPay(state) : { lazim: true };
   if (tezeAz.length && pay.lazim) return { list: tezeAz, ehtiyat: false, tezeAz: tezeAz.length, kvotaAz: 0 };
-  // Son 10-da 6 Azərbaycan xəbəri yoxdursa, 4 dəqiqəlik kadr olmasa belə son 6 saatın Azərbaycan xəbəri sahibdən əvvəl gedir.
+  const videoYas = x => { const t = Date.parse(x.publishedAt || ""); return Number.isFinite(t) ? now - t : yas(x); };
+  // Sahibin indi göndərdiyi video dəqiqələrlə gedir. 4 dəqiqəlik Azərbaycan xəbəri ondan əvvəldir; saatlarla köhnə xəbər yox.
+  const tezeSahib = sahib.filter(x => { const d = videoYas(x); return d >= -60e3 && d <= SAHIB_TEZE_DEQ * 60e3; });
+  if (tezeSahib.length) return { list: tezeSahib, ehtiyat: false, tezeAz: tezeAz.length, kvotaAz: 0 };
+  // Son 10-da 6 Azərbaycan xəbəri yoxdursa, 4 dəqiqəlik kadr olmasa belə son 6 saatın Azərbaycan xəbəri köhnə sahib növbəsindən əvvəl gedir.
   if (pay.lazim) {
-    const videoYas = x => { const t = Date.parse(x.publishedAt || ""); return Number.isFinite(t) ? now - t : yas(x); };
     const az = xeber.filter(x => !x.sahib && azSayilir(x)).sort((a, b) => videoYas(a) - videoYas(b));
     if (az.length) return { list: az.slice(0, 8), ehtiyat: true, tezeAz: tezeAz.length, kvotaAz: az.length };
   }
@@ -260,7 +263,7 @@ function siraQur(list, state, now) {
   return [...hovuz].sort((a, b) => PILLE.indexOf(a._pille || pilleOf(a)) - PILLE.indexOf(b._pille || pilleOf(b)) || ceza(a) - ceza(b) || vaxt(a) - vaxt(b));
 }
 module.exports = {
-  TEZE_DEQ, AZ_KVOTA_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, GUNDE, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
+  TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, GUNDE, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
   xeberdir, baku, eyniBasliq, eyniMovzu, azBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, gunSay, hecm, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
   azMenbe, azHadise, azSayilir, havadir, havaKohne, avtomatik, tesdiqSan, azPay, pilleOf, siraQur,
 };
