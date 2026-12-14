@@ -583,6 +583,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
           VIDEO_BLOK: '1'
+          VIDEO_V2_CANLI: ${{ vars.VIDEO_V2_CANLI }}
           GH_TOKEN: ${{ github.token }}
         run: node .github/scripts/sosial-video.cjs tekrar video-out "$SEBEKE" "$PT" "$CEHD" video-durum/ferq.json
       - name: Vəziyyət fərqi (artefakt)

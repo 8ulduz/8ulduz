@@ -1,0 +1,39 @@
+"use strict";
+// Sahibin video qaydalarının rəqəmləri kodla eyni qalmalıdır. Testi yumşaltmayın.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs"), path = require("path");
+const Q = require("../.github/scripts/v2/qayda.cjs");
+
+const root = path.join(__dirname, "..");
+const oxu = f => fs.readFileSync(path.join(root, f), "utf8");
+
+test("sahibin rəqəm hədləri kodda sabitdir", () => {
+  assert.equal(Q.TEZE_MIN_SAN, 60);
+  assert.equal(Q.TEZE_MAX_SAN, 4 * 60);
+  assert.equal(Q.TEZE_PAY, 0.6);
+  assert.equal(Q.tezePenceresinde(4 * 60 * 1000), true);
+  assert.equal(Q.tezePenceresinde(4 * 60 * 1000 + 1), false);
+  assert.equal(Q.SECIM_MS, 10 * 1000);
+  assert.equal(Q.TEKRAR_DEQ, 45);
+  assert.equal(Q.KINO_GUN, 2);
+  assert.equal(Q.KINO_ARA_S, 6 * 3600);
+  assert.equal(Q.KINO_MAX_S, 59);
+  assert.match(oxu(".github/scripts/v2/boru.cjs"), /Q\.SECIM_MS/);
+  assert.match(oxu(".github/scripts/v2/boru.cjs"), /tezePenceresinde/);
+});
+
+test("qayda mətnləri eyni rəqəmləri daşıyır", () => {
+  for (const f of ["AGENTS.md", ".cursor/rules/8ulduz-video.mdc"]) {
+    const t = oxu(f);
+    assert.match(t, /1–4 dəqiqə/);
+    assert.match(t, /60%/);
+    assert.match(t, /10 saniyə/);
+    assert.match(t, /45 dəqiqə/);
+    assert.match(t, /gündə 2/);
+    assert.match(t, /6 saat/);
+    assert.match(t, /59 saniyə/);
+    assert.match(t, /İstisna istəsəniz, bildirin\./);
+  }
+  assert.match(oxu(".cursor/rules/8ulduz-video.mdc"), /alwaysApply:\s*true/);
+});

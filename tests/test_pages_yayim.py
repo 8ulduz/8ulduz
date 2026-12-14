@@ -49,7 +49,7 @@ class ArtifactTest(unittest.TestCase):
         for must in ("index.html", "404.html", "CNAME", "sw.js", "feed.xml", "robots.txt", "sitemap.xml", "manifest.webmanifest", ".nojekyll"):
             self.assertTrue((ROOT / must).exists(), must)
             self.assertFalse(any(fnmatch.fnmatch(must, p) for p in removed), must)
-        for gone in ("tests", "docs", "android", "ios", "updater.py", "content_policy.py", "oz_x.json", "AGENTS.md", ".claude"):
+        for gone in ("tests", "docs", "android", "ios", "updater.py", "content_policy.py", "oz_x.json", "AGENTS.md", ".claude", ".cursor"):
             self.assertTrue(any(fnmatch.fnmatch(gone, p) for p in removed), f"«{gone}» sayta getmir")
 
     @unittest.skipUnless(shutil.which("bash") and shutil.which("tar"), "bash və tar lazımdır")
@@ -59,7 +59,7 @@ class ArtifactTest(unittest.TestCase):
             keep = ["index.html", "404.html", "CNAME", ".nojekyll", "sw.js", "feed.xml", ".well-known/assetlinks.json", ".well-known/security.txt",
                     "assets/app.min.js", "data/news.json", "xeber/0123456789abcdef/index.html", "x/0123456789abcdef.html", "bolme/gundem/index.html"]
             drop = ["updater.py", "oz_x.py", "oz_x.json", "README.md", "AGENTS.md", "CLAUDE.md", ".gitignore", "tests/test_x.py", "docs/a.md", "android/a.kt",
-                    "ios/a.swift", ".claude/x.json", ".github/workflows/update.yml", ".git/HEAD"]
+                    "ios/a.swift", ".claude/x.json", ".cursor/rules/8ulduz-video.mdc", ".github/workflows/update.yml", ".git/HEAD"]
             for name in keep + drop:
                 (root / name).parent.mkdir(parents=True, exist_ok=True)
                 (root / name).write_text("x", encoding="utf-8")

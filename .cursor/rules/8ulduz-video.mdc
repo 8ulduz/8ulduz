@@ -1,0 +1,21 @@
+---
+description: Sahibin video qaydaları. Hər agent oxumalıdır.
+alwaysApply: true
+---
+
+# Sahibin video qaydaları
+
+English summary: News (text and video) goes out within 1–4 minutes of first appearing; at least 60% of each day's videos are that fresh. Selection takes at most 10 seconds and must always return a candidate. Publishing is fully automatic: no owner previews or approval. Reject only for nudity/child safety, blood/death, the political red line, or AI/fake footage; those rejections stick unless the owner lists an exception. Keep original audio, subtitle foreign speech in Azerbaijani, and do not invent claims. No duplicates within 45 minutes or of the same file. Film clips: name only, 2 per day, 6 hours apart, at most 59 seconds. Never delete posts, never message third parties, never print secrets. Free Gemini keys only. 8ULDUZ posts on Facebook, Instagram, Telegram, TikTok and YouTube, not on X.
+
+Rəqəmlər `.github/scripts/v2/qayda.cjs`-dədir. `tests/qaydalar.test.cjs` pozulmanı CI-da saxlayır. Testi yumşaltmayın.
+
+1. Xəbər, həm mətn, həm video, haradasa ilk göründüyü andan 1–4 dəqiqə içində bizim kanallarda dərc olunur. Köhnə xəbər lazım deyil. Gün ərzində paylaşılan videoların ən azı 60%-i belə təzə xəbər videosu olmalıdır.
+2. Seçim ən çoxu 10 saniyə çəkir. «Namizəd yoxdur» olmamalıdır: xəbər həmişə var, sistem onu tapmalıdır.
+3. Hər şey avtomatikdir. Sahibə önizləmə və təsdiq sorğusu getmir.
+4. Rədd yalnız çılpaqlıq və ya uşaq təhlükəsizliyi, qan və ya ölüm, siyasi qırmızı xətt, süni və ya saxta görüntü üçündür. Təhlükəsizlik rəddi yapışıqdır; istisna siyahısı onu açır. Sahibin öz videoları keyfiyyətə görə rədd olunmur, təmir olunur. Rədd mesajı sadə azərbaycancadır və «İstisna istəsəniz, bildirin.» ilə bitir.
+5. Öz səsi olan video orijinal səsi saxlayır, diktor yoxdur. Xarici danışıq azərbaycanca altyazı alır. Meta-nın səs yoxlaması ötürülmür.
+6. Başlıq və yazı tam, qrammatik azərbaycancadır və görüntüyə uyğundur. Uydurma iddia və rəqəm yoxdur.
+7. Təkrar yoxdur: eyni hadisə 45 dəqiqə içində, və ya eyni media hash.
+8. Kino: yalnız film adı, gündə 2, araları 6 saat, ən çoxu 59 saniyə.
+9. Paylaşım silinmir. Üçüncü şəxslərə mesaj getmir. Sirr yazılmır. Gemini yalnız pulsuz kvotadır (açar 1–3).
+10. 8ULDUZ Facebook, Instagram, Telegram, TikTok və YouTube-da fəaldır. X-də paylaşım yoxdur.

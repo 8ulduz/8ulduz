@@ -39,3 +39,20 @@ Sahibin qərarı: sürət «gözqırpımı»dır — açılışda, keçidlərdə
 3. Çəkiliş kodunda yerləşdirmə oxuması (`getBoundingClientRect`, `offsetTop`, `innerWidth`, `scrollY` …) əlavə etməyin — ölçünü hadisədən (resize/scroll) və ya `afterFrame`-dən sonra oxuyun (`tests/cpu-guard.test.cjs` sayır, yalnız azala bilər).
 4. `node .github/kicilt/kicilt.cjs`, sonra `node --test tests/*.test.cjs`. Bütün büdcələr `tests/budce.json`-dadır; dəyişməsi yalnız sahibin qərarı ilə, eyni PR-da `docs/qirmizi-xetler.md` «Büdcə cədvəli»nə tarix və səbəblə.
 5. Ölçün və PR-a yazın: `node .github/scripts/serve.cjs . 8080 &`, baza nüsxəsi (main) `node .github/scripts/serve.cjs ../8ulduz 8081 &`, sonra `SPEED_QUICK=1 SPEED_REPS=3 node .github/scripts/speed.cjs http://localhost:8080/ --budget --ab http://localhost:8081/`. Eyni kodun ölçüsü ±40% oynaya bilər: yalnız eyni anda ölçülən baza ilə fərq (`ab` sətri) qəbul olunur; alət brauzeri hər soyuq ölçüdən əvvəl özü 404.html ilə isidir. CI (`speed.yml`) PR-da bunu hədəf budaqla özü edir; ilk boya, CLS, bfcache və sorğu sayı da ölçülür (`tests/budce.json` speed).
+
+## Sahibin video qaydaları (daimi)
+
+English summary: News (text and video) goes out within 1–4 minutes of first appearing; at least 60% of each day's videos are that fresh. Selection takes at most 10 seconds and must always return a candidate. Publishing is fully automatic: no owner previews or approval. Reject only for nudity/child safety, blood/death, the political red line, or AI/fake footage; those rejections stick unless the owner lists an exception. Keep original audio, subtitle foreign speech in Azerbaijani, and do not invent claims. No duplicates within 45 minutes or of the same file. Film clips: name only, 2 per day, 6 hours apart, at most 59 seconds. Never delete posts, never message third parties, never print secrets. Free Gemini keys only. 8ULDUZ posts on Facebook, Instagram, Telegram, TikTok and YouTube, not on X.
+
+Rəqəmlər kodda `.github/scripts/v2/qayda.cjs` sabitləridir. `tests/qaydalar.test.cjs` onları yoxlayır; testi yumşaltmayın.
+
+1. Xəbər, həm mətn, həm video, haradasa ilk göründüyü andan 1–4 dəqiqə içində bizim kanallarda dərc olunur. Köhnə xəbər lazım deyil. Gün ərzində paylaşılan videoların ən azı 60%-i belə təzə xəbər videosu olmalıdır.
+2. Seçim (gətir, təkrar, təzəlik, götür) ən çoxu 10 saniyə çəkir. «Namizəd yoxdur» olmamalıdır: xəbər həmişə var, sistem onu tapmalıdır.
+3. Hər şey avtomatikdir. Sahibə önizləmə və təsdiq sorğusu getmir.
+4. Rədd yalnız bu səbəblərdəndir: çılpaqlıq və ya uşaq təhlükəsizliyi, qan və ya ölüm, siyasi qırmızı xətt, süni intellektlə düzəldilmiş və ya saxta görüntü. Təhlükəsizlik rəddi yapışıqdır; `video-tehlukesizlik.json` istisna siyahısı onu açır. Sahibin öz videoları keyfiyyətə görə rədd olunmur, təmir olunur. Rədd olanda sahibin botu səbəbi sadə azərbaycanca yazır və sonuna «İstisna istəsəniz, bildirin.» əlavə edir.
+5. Öz səsi olan video orijinal səsi saxlayır, üstünə diktor qoyulmur. Xarici danışıq azərbaycanca altyazı alır. Meta-nın səs yoxlaması ötürülmür.
+6. Başlıq və yazı tam, qrammatik azərbaycancadır və videodakı görüntüyə uyğundur. Uydurma iddia və rəqəm yoxdur.
+7. Təkrar yoxdur: eyni hadisə 45 dəqiqə içində, və ya eyni media hash, bir də getmir.
+8. Kino: yalnız film adı, gündə 2, araları 6 saat, müddət 59 saniyədən çox deyil.
+9. Paylaşım silinmir (sahib özü silir). Üçüncü şəxslərə mesaj getmir. Sirr yazılmır. Gemini yalnız pulsuz kvotadır (açar 1–3).
+10. 8ULDUZ Facebook, Instagram, Telegram, TikTok və YouTube-da fəaldır. X-də paylaşım yoxdur.
