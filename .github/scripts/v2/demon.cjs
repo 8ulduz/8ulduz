@@ -71,7 +71,7 @@ function lentYenile(env = process.env) {
   if (env.GITHUB_ACTIONS !== "true" || Date.now() - sonLent < 30000) return;
   sonLent = Date.now();
   try {
-    execFileSync("git", ["fetch", "--depth", "1", "origin", "main"], { timeout: 20000, stdio: "ignore" });
+    execFileSync("timeout", ["15", "git", "fetch", "--depth", "1", "origin", "main"], { timeout: 20000, stdio: "ignore" });
     execFileSync("git", ["checkout", "FETCH_HEAD", "--", "data/reels.json", "data/news.json", ".github/video-sahib.json"], { timeout: 10000, stdio: "ignore" });
   } catch { /* köhnə lentlə davam */ }
 }
@@ -132,6 +132,7 @@ async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s)
   return { ok: false, sebeb: dayan() ? "dayandı" : "ömür yoxdur" };
 }
 async function main() {
+  await durumYaz(process.env, "v2 sec: demon başladı");
   const fayl = process.env.VIDEO_V2_HAL || (process.env.GITHUB_ACTIONS === "true" ? path.join(process.cwd(), ".video-v2/state.json") : "/var/lib/8ulduz-video/state.json");
   const dir = process.env.VIDEO_V2_DIR || (process.env.GITHUB_ACTIONS === "true" ? path.join(process.cwd(), "video-v2-out") : path.join(process.cwd(), "video-v2-out"));
   let dayanBay = false;
