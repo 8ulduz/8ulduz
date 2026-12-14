@@ -37,4 +37,4 @@ v2 skip: tg-lent_az/84593 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
 v2 fetch: tg 24/42 kanal, ig 0/15 hesab (metbuat.az 403), x 25 (isti 13), 4 dəq 2, rss 853
 v2 post: facebook — https://www.facebook.com/reel/2624872044654853
 v2 post: instagram — https://www.instagram.com/reel/Dg7X6yjTI1h/
-v2 post: tiktok — açar yoxdur
+v2 post: tg-haqqin_azz/219765 — Alman siyasətçi İsrailin yeni hökumətinə şans verilməsinə çağırıb — facebook, instagram, youtube
