@@ -27,6 +27,7 @@ const ENV = (x = {}) => ({ GH_TOKEN: "t", ...x });
 test("isti hesablar: a small measured list (≤ 20 accounts, none on the broadcaster ban list), each with a topic the X weights know", () => {
   const h = XI.hesablar();
   assert.ok(h.length >= 10 && h.length <= 20, `${h.length} hesab`);
+  assert.ok(h.some(x => x.a === "Reportaj_biz" && x.n === "Reportaj.biz" && x.m === "xeber"), "Reportaj_biz isti siyahıdadır");
   const D = require("../.github/scripts/video-dil.cjs").dil(), deny = new RegExp(D.x.qadagan, "i");
   for (const x of h) { assert.ok(!deny.test(x.a), `${x.a}: x.qadagan`); assert.ok(D.x.movzular[x.m] > 0, `${x.a}: mövzu ${x.m}`); }
   assert.equal(new Set(h.map(x => x.a.toLowerCase())).size, h.length, "təkrar yoxdur");
@@ -51,14 +52,15 @@ test("isti hesablar: each account at most every 5 minutes, a few per step, 2 s a
   assert.deepEqual(yat, [2000, 2000], "sorğular arası 2 s");
   assert.equal(JSON.parse(fs.readFileSync(file, "utf8")).items.length, 1);
   assert.equal(state.gs[VD.xId("1995000000000000001")], Math.floor(NOW / 1000), "ilk görünmə");
-  // 30 s sonra: növbəti 3 hesab (ilk 3-ü 5 dəqiqə gözləyir); 12 hesab 4 addımda, sonra 5 dəqiqə heç biri.
-  for (let i = 1; i < 4; i++) await XI.yoxla({ state, env: ENV(), fetch: sebeke({}, asked), now: NOW + i * 30e3, file, yat: async () => {}, log: () => {} });
+  // 30 s sonra: növbəti 3 hesab (ilk 3-ü 5 dəqiqə gözləyir); siyahıdakı hesablar bir dəfə, sonra 5 dəqiqə heç biri.
+  const hesab = XI.hesablar().length;
+  for (let i = 1; i < Math.ceil(hesab / 3); i++) await XI.yoxla({ state, env: ENV(), fetch: sebeke({}, asked), now: NOW + i * 30e3, file, yat: async () => {}, log: () => {} });
   const say = asked.filter(u => /fxtwitter/.test(u));
-  assert.equal(say.length, 12);
-  assert.equal(new Set(say).size, 12, "hər hesab bir dəfə");
+  assert.equal(say.length, hesab);
+  assert.equal(new Set(say).size, hesab, "hər hesab bir dəfə");
   await XI.yoxla({ state, env: ENV(), fetch: sebeke({}, asked), now: NOW + 200e3, file, yat: async () => {}, log: () => {} });
-  assert.equal(asked.filter(u => /fxtwitter/.test(u)).length, 12, "5 dəqiqə keçməyib");
-  assert.equal(state.xi.q.length, 12);
+  assert.equal(asked.filter(u => /fxtwitter/.test(u)).length, hesab, "5 dəqiqə keçməyib");
+  assert.equal(state.xi.q.length, hesab);
 });
 
 test("isti hesablar: never ahead of the X writer (its run started < 5 min ago — no request), an hourly cap with a log line per hour, exponential back-off on 429/5xx", async () => {

@@ -107,11 +107,16 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     out.push(a); say.sahib++;
   };
   for (const it of repoSahib) sahibElave(it, false);
-  for (const x of reelsOxu(path.join(root, "data/reels.json"))) {
-    const t = Date.parse(x?.t || "");
-    if (!Number.isFinite(t) || now - t > pencerDeq * 60e3 || t - now > 10 * 60e3) continue;
-    const a = xAday(x);
-    if (a) { out.push(a); say.x++; }
+  const gorulen = new Set();
+  for (const file of ["data/reels.json", "data/x-isti.json"]) {
+    for (const x of reelsOxu(path.join(root, file))) {
+      const t = Date.parse(x?.t || "");
+      if (!Number.isFinite(t) || now - t > pencerDeq * 60e3 || t - now > 10 * 60e3) continue;
+      const a = xAday(x);
+      if (!a || gorulen.has(a.id)) continue;
+      gorulen.add(a.id);
+      out.push(a); say.x++;
+    }
   }
   const rss = rssOxu(path.join(root, "data/news.json"));
   say.rss = rss.filter(a => now - Date.parse(a?.publishedAt || "") < pencerDeq * 60e3 && now >= Date.parse(a?.publishedAt || "")).length;
