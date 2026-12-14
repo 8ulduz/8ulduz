@@ -37,4 +37,4 @@ v2 kilid: kilid yazılmadı (409)
 v2 fetch: sahib növbəsi 50
 v2 fetch: 75 namizəd (sahib 50, x 14, tg 12, ig 0, rss 853)
 v2 post: facebook — https://www.facebook.com/reel/1196788329364505
-v2 merhele: 2129459308609818997 — aşkar 718423 s, endirmə 0 s, tərcümə 10 s, montaj 137 s, yükləmə 55 s, cəmi 718628 s
+v2 sahib: paylaşım linki göndərildi
