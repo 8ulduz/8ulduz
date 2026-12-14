@@ -1,5 +1,5 @@
-name: Video v2 (demon)
-# Həmişə işlək demon root@46.101.59.30 üzərindədir. Bu iş onu qurur.
+name: Video v2 (server)
+# Sonrakı qurma: root@46.101.59.30, SSH_PRIVATE_KEY olanda. İndi demon GitHub Actions-dədir (video-v2-demon.yml).
 # VIDEO_V2_CANLI susmaya görə boşdur. Demonu üç təzə quru dövrədən sonra özü açır.
 # Adi element üçün sahibə Telegram mesajı yoxdur.
 

@@ -22,33 +22,41 @@ async function deyisen(f, token, repo, deyer) {
 
 async function faylYaz(f, token, repo, metn) {
   const url = `https://api.github.com/repos/${repo}/contents/${FAYL}`;
-  const varOlan = await f(`${url}?ref=main`, { headers: basliq(token) });
-  const evvel = varOlan.ok ? await oxuJSON(varOlan) : {};
-  const body = { message: metn === "canli" ? "Video v2 canlıdır" : "Video v2 quru rejimə qayıtdı", content: Buffer.from(metn + "\n").toString("base64"), branch: "main" };
-  if (evvel.sha) body.sha = evvel.sha;
-  const put = await f(url, { method: "PUT", headers: basliq(token), body: JSON.stringify(body) });
-  return { ok: put.status === 200 || put.status === 201, status: put.status };
+  for (let cehd = 0; cehd < 3; cehd++) {
+    const varOlan = await f(`${url}?ref=main`, { headers: basliq(token) });
+    const evvel = varOlan.ok ? await oxuJSON(varOlan) : {};
+    const body = { message: metn === "canli" ? "Video v2 canlıdır" : "Video v2 quru rejimə qayıtdı", content: Buffer.from(metn + "\n").toString("base64"), branch: "main" };
+    if (evvel.sha) body.sha = evvel.sha;
+    const put = await f(url, { method: "PUT", headers: basliq(token), body: JSON.stringify(body) });
+    const ok = put.status === 200 || put.status === 201;
+    if (ok || put.status !== 409 || cehd === 2) return { ok, status: put.status };
+  }
+  return { ok: false, status: 409 };
 }
 
+const KOHNE_ISLER = ["sosial-video.yml", "video-yeniden.yml"];
 async function kohneIsiLegv(f, token, repo) {
-  const siyah = await f(`https://api.github.com/repos/${repo}/actions/workflows/sosial-video.yml/runs?status=in_progress&per_page=10`, { headers: basliq(token) });
-  if (siyah.status === 404) return { ok: true, say: 0 };
-  if (!siyah.ok) return { ok: false, status: siyah.status };
-  const j = await oxuJSON(siyah);
-  const isler = Array.isArray(j.workflow_runs) ? j.workflow_runs : [];
-  for (const w of isler) {
-    const c = await f(`https://api.github.com/repos/${repo}/actions/runs/${w.id}/cancel`, { method: "POST", headers: basliq(token) });
-    if (!(c.status === 202 || c.ok)) return { ok: false, status: c.status };
+  let say = 0;
+  for (const ad of KOHNE_ISLER) {
+    const siyah = await f(`https://api.github.com/repos/${repo}/actions/workflows/${ad}/runs?status=in_progress&per_page=10`, { headers: basliq(token) });
+    if (siyah.status === 404) continue;
+    if (!siyah.ok) return { ok: false, status: siyah.status, say };
+    const j = await oxuJSON(siyah);
+    for (const w of Array.isArray(j.workflow_runs) ? j.workflow_runs : []) {
+      const c = await f(`https://api.github.com/repos/${repo}/actions/runs/${w.id}/cancel`, { method: "POST", headers: basliq(token) });
+      if (!(c.status === 202 || c.ok)) return { ok: false, status: c.status, say };
+      say++;
+    }
   }
-  return { ok: true, say: isler.length };
+  return { ok: true, say };
 }
 
 async function yaz(rejim, { env = process.env, fetch: f = globalThis.fetch, log = () => {} } = {}) {
-  const token = String(env.VIDEO_V2_GH_TOKEN || "").trim();
+  const token = String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim();
   const repo = env.VIDEO_V2_REPO || REPO;
   const metn = rejim === "canli" ? "canli" : "quru";
   const deyer = metn === "canli" ? "1" : "0";
-  if (!token) return { ok: false, sebeb: "GitHub açarı yoxdur (VIDEO_V2_GH_TOKEN)" };
+  if (!token) return { ok: false, sebeb: "GitHub açarı yoxdur" };
   let dey = { ok: false, status: 0 }, fayl = { ok: false, status: 0 }, legv = { ok: false, status: 0 };
   try {
     dey = await deyisen(f, token, repo, deyer);

@@ -32,27 +32,74 @@ async function birDovr({ state, env, log, boruFn = boru, kecid = K.yaz, dir, now
     setir(log, "seri", `${state.seri}/${SERI}${yaxsiQuru(hesabat) ? "" : " — bu dövrə sayılmadı"}`, env);
     if (state.seri >= SERI && state.rejim !== "canli") {
       const k = await kecid("canli", { env, log }).catch(e => ({ ok: false, sebeb: String(e.message || e).slice(0, 160) }));
-      if (k.ok) { state.rejim = "canli"; setir(log, "canli", "növbəti dövrə paylaşır, köhnə sistem dayanıb", env); }
-      else setir(log, "canli", `açılmadı: ${k.sebeb}`, env);
+      if (k.ok) {
+        state.rejim = "canli";
+        setir(log, "canli", "növbəti dövrə paylaşır, köhnə sistem dayanıb", env);
+        if (env.GITHUB_ACTIONS === "true") await gozle(15000);
+      } else setir(log, "canli", `açılmadı: ${k.sebeb}`, env);
     }
     return hesabat;
   }
   return hesabat;
 }
 
-async function main() {
-  const fayl = process.env.VIDEO_V2_HAL || "/var/lib/8ulduz-video/state.json";
-  const dir = process.env.VIDEO_V2_DIR || path.join(process.cwd(), "video-v2-out");
-  let dayan = false;
-  process.on("SIGTERM", () => { dayan = true; });
-  process.on("SIGINT", () => { dayan = true; });
-  while (!dayan) {
-    const bas = Date.now();
-    const state = H.oxu(fayl);
-    try { await birDovr({ state, env: process.env, log: console.log, dir }); }
-    finally { try { H.yaz(fayl, state); } catch (e) { console.error(`v2 hal: ${String(e.message || e).slice(0, 120)}`); } }
-    await gozle(Q.POLL_MS - (Date.now() - bas));
+const OMUR_MS = (5 * 60 + 45) * 60 * 1000;
+function omurMs(env = process.env) {
+  if (String(env.VIDEO_V2_OMUR_MS) === "0") return 0;
+  const n = Number(env.VIDEO_V2_OMUR_MS);
+  if (n > 0) return n;
+  if (env.GITHUB_ACTIONS === "true") return OMUR_MS;
+  return 0;
+}
+async function novbeti(env = process.env, f = globalThis.fetch) {
+  if (env.VIDEO_V2_VARIS === "0") return { ok: false, sebeb: "varis bağlıdır" };
+  const token = String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim();
+  if (!token) return { ok: false, sebeb: "açar yoxdur" };
+  const repo = env.VIDEO_V2_REPO || "8ulduz/8ulduz";
+  const r = await f(`https://api.github.com/repos/${repo}/actions/workflows/video-v2-demon.yml/dispatches`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "content-type": "application/json", "user-agent": "8ulduz-video-v2" },
+    body: JSON.stringify({ ref: "main" }),
+  });
+  return { ok: r.status === 204 || r.ok === true, status: r.status };
+}
+function jurnal(env, s) {
+  const log = env.GITHUB_ACTIONS === "true" && /v2 (post|gecikme|canli|seri|geri|kecid|varis):/.test(s)
+    ? (x => { console.log(x); console.log(`::notice::${String(x).replace(/\n/g, " ").slice(0, 400)}`); })
+    : console.log;
+  log(s);
+}
+async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s), indi = Date.now, gozle: gozleFn = gozle, dayan = () => false, bir = null, varis = novbeti, fetch: f } = {}) {
+  const limit = omurMs(env);
+  const basla = indi();
+  while (!dayan()) {
+    if (limit && indi() - basla >= limit) break;
+    const bas = indi();
+    if (bir) await bir();
+    else {
+      const state = H.oxu(fayl);
+      try { await birDovr({ state, env, log, dir }); }
+      finally { try { H.yaz(fayl, state); } catch (e) { console.error(`v2 hal: ${String(e.message || e).slice(0, 120)}`); } }
+    }
+    if (dayan()) break;
+    if (limit && indi() - basla >= limit) break;
+    const qalan = limit ? Math.max(0, limit - (indi() - basla)) : Q.POLL_MS;
+    await gozleFn(Math.min(Math.max(0, Q.POLL_MS - (indi() - bas)), qalan));
   }
+  if (limit && !dayan()) {
+    const v = await varis(env, f);
+    setir(log, "varis", v.ok ? "növbəti iş çağırıldı" : (v.sebeb || `HTTP ${v.status || "?"}`), env);
+    return v;
+  }
+  return { ok: false, sebeb: dayan() ? "dayandı" : "ömür yoxdur" };
+}
+async function main() {
+  const fayl = process.env.VIDEO_V2_HAL || (process.env.GITHUB_ACTIONS === "true" ? path.join(process.cwd(), ".video-v2/state.json") : "/var/lib/8ulduz-video/state.json");
+  const dir = process.env.VIDEO_V2_DIR || (process.env.GITHUB_ACTIONS === "true" ? path.join(process.cwd(), "video-v2-out") : path.join(process.cwd(), "video-v2-out"));
+  let dayanBay = false;
+  process.on("SIGTERM", () => { dayanBay = true; });
+  process.on("SIGINT", () => { dayanBay = true; });
+  await dovrler({ env: process.env, fayl, dir, dayan: () => dayanBay });
 }
 if (require.main === module) main().catch(e => { console.error(`v2: ${String(e.message || e).slice(0, 300)}`); process.exitCode = 1; });
-module.exports = { birDovr, yaxsiQuru, gozle, SERI };
+module.exports = { birDovr, yaxsiQuru, gozle, dovrler, omurMs, novbeti, SERI, OMUR_MS };

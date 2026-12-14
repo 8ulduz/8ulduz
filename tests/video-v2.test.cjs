@@ -281,6 +281,15 @@ test("köhnə paylaşım VIDEO_V2_CANLI=1 olanda dayanır, boş dəyərdə dayan
   assert.match(read(".github/workflows/video-yeniden.yml"), /VIDEO_V2_CANLI: \$\{\{ vars\.VIDEO_V2_CANLI \}\}/);
   assert.match(read(".github/scripts/sosial-video.cjs"), /VIDEO_V2_CANLI === "1"/);
   assert.match(read(".github/scripts/sosial-video.cjs"), /video-v2-rejim/);
+  const demon = read(".github/workflows/video-v2-demon.yml");
+  assert.match(demon, /cron: "\*\/5 \* \* \* \*"/);
+  assert.match(demon, /group: video-v2-demon/);
+  assert.match(demon, /cancel-in-progress: false/);
+  assert.match(demon, /timeout-minutes: 360/);
+  assert.match(demon, /VIDEO_V2_OMUR_MS: "20700000"/);
+  assert.match(demon, /demon\.cjs/);
+  assert.doesNotMatch(demon, /VIDEO_V2_CANLI:\s*['"]1['"]/);
+  assert.equal(D.OMUR_MS, 20700000);
 });
 
 test("5 dəqiqəlik xəbər təzə pəncərədən kənardır", async () => {
@@ -331,4 +340,41 @@ test("keçid açarsız paylaşımı açmır və sirri yazmır", async () => {
   const ok = await K.yaz("canli", { env, fetch: f, log: s => log.push(s) });
   assert.equal(ok.ok, true);
   assert.ok(!log.join("\n").includes("gizli-acar"));
+});
+
+test("Actions dövrəsi 5 saat 45 dəqiqədən sonra öz varisini çağırır", async () => {
+  assert.equal(D.omurMs({}), 0);
+  assert.equal(D.omurMs({ VIDEO_V2_OMUR_MS: "0" }), 0);
+  assert.equal(D.omurMs({ GITHUB_ACTIONS: "true" }), D.OMUR_MS);
+  let t = 0, n = 0;
+  const log = [];
+  const v = await D.dovrler({
+    env: { VIDEO_V2_OMUR_MS: "1000" },
+    indi: () => t,
+    gozle: async () => { t += 400; },
+    bir: async () => { n++; t += 400; },
+    varis: async () => { log.push("varis"); return { ok: true }; },
+    log: s => log.push(s),
+  });
+  assert.ok(n >= 1);
+  assert.equal(v.ok, true);
+  assert.ok(log.some(s => String(s).includes("növbəti iş")));
+  const dayandi = await D.dovrler({
+    env: { VIDEO_V2_OMUR_MS: "1000" },
+    indi: () => 0,
+    dayan: () => true,
+    bir: async () => {},
+    varis: async () => { throw new Error("çağırılmamalı"); },
+    log() {},
+  });
+  assert.equal(dayandi.sebeb, "dayandı");
+  const cagri = [];
+  const r = await D.novbeti({ GITHUB_TOKEN: "gizli-acar-123456", VIDEO_V2_REPO: "8ulduz/8ulduz" }, async (url, opt) => {
+    cagri.push(String(url) + opt.body);
+    return { status: 204, ok: true };
+  });
+  assert.equal(r.ok, true);
+  assert.match(cagri[0], /video-v2-demon\.yml\/dispatches/);
+  assert.match(cagri[0], /"ref":"main"/);
+  assert.equal((await D.novbeti({ VIDEO_V2_VARIS: "0", GITHUB_TOKEN: "x" }, async () => { throw new Error("yox"); })).ok, false);
 });
