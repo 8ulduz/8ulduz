@@ -91,7 +91,7 @@ function secSira(list, now = Date.now(), deq = 4) {
   return [...teze.sort(by), ...qalan.sort(by)];
 }
 async function topla({ root = path.resolve(__dirname, "../../.."), env = process.env, fetch: f = globalThis.fetch, now = Date.now(), log = () => {},
-  tgSay = 0, igSay = 15, pencerDeq = 180, signal, budceMs = 8000, bas = Date.now(), tgTimeoutMs = 3000 } = {}) {
+  tgSay = 42, igSay = 15, pencerDeq = 180, signal, budceMs = 10000, bas = Date.now(), tgTimeoutMs = 3000 } = {}) {
   const out = [], say = { sahib: 0, x: 0, tg: 0, ig: 0, rss: 0 };
   const repoSahib = sahibFayl(path.join(root, ".github/video-sahib.json"));
   const repoId = new Map(repoSahib.map(it => [String(it?.id || ""), it]));
@@ -123,59 +123,88 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   let ac, timer;
   if (!signal) { ac = new AbortController(); signal = ac.signal; timer = setTimeout(() => ac.abort(), Math.max(0, budceMs - (Date.now() - bas))); }
   const qaldi = () => budceMs - (Date.now() - bas);
+  const qisa = () => { const u = AbortSignal.timeout(tgTimeoutMs); return signal ? AbortSignal.any([signal, u]) : u; };
   const isler = [];
-  let tgKanallar = 0;
+  const tgKanallar = telegramKanallar(root).slice(0, tgSay || 42);
+  const igKanallar = instagramKanallar(root).slice(0, igSay || 15);
+  const xHesablar = xIstiler(root);
+  say.tgKanal = tgKanallar.length; say.igHesab = igKanallar.length; say.xHesab = xHesablar.length;
   if (qaldi() > 200 && !signal.aborted) {
     isler.push((async () => {
-      const budaq = await sahibBudaq(env, f, signal);
+      const budaq = await sahibBudaq(env, f, qisa());
       if (!Array.isArray(budaq)) { if (!signal.aborted) log("v2 fetch: sahib növbəsi budağı oxunmadı"); return; }
       for (const it of budaq) sahibElave(it, true);
     })());
     let VK = null;
     try { VK = require("../video-kanal.cjs"); } catch (e) { log(`v2 fetch: kanal siyahısı oxunmadı (${String(e.message || e).slice(0, 80)})`); }
-    const tg = VK ? VK.menbeler().telegram || [] : [];
-    tgKanallar = tg.length;
-    const tgList = tgSay > 0 ? tg.slice(0, tgSay) : tg;
-    for (const m of tgList) {
-      isler.push((async () => {
-        const bir = AbortSignal.timeout(tgTimeoutMs);
-        const sig = signal ? AbortSignal.any([signal, bir]) : bir;
-        const r = await f(`https://t.me/s/${m.kanal}`, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)", referer: "https://t.me/" }, signal: sig }).catch(() => null);
-        if (!r?.ok || signal.aborted || typeof r.text !== "function") return;
-        const info = VK.tgKanal(String(await r.text().catch(() => "")).slice(0, 500000));
-        if (info && !VK.bizimdir(info, m)) { log(`v2 skip: tg-${m.kanal} — kanal saytın adı deyil`); return; }
-        for (const p of info?.postlar || []) {
-          if (!p.at || now - p.at > pencerDeq * 60e3 || p.at - now > 10 * 60e3) continue;
-          const a = tgAday(p, m);
-          if (a && !out.some(x => x.id === a.id)) { out.push({ ...a, az: true }); say.tg++; }
-        }
-      })());
-    }
-    const ig = String(env.IG_USER_ID || "");
-    if (env.FB_PAGE_TOKEN && ig && VK) {
-      const hesablar = (() => { try { return (JSON.parse(fs.readFileSync(path.join(root, ".github/video-hesablar.json"), "utf8")).hesablar || []).filter(h => h && h.aktiv !== false && h.platforma !== "telegram" && h.hesab); } catch { return []; } })();
-      const kanallar = (VK.menbeler().instagram || []).map(m => ({ ...m, nov: "ig" }));
-      const dovr = [...kanallar, ...hesablar.map(h => ({ hesab: h.hesab, ad: h.ad, nov: "hesab" }))].slice(0, igSay);
-      for (const m of dovr) isler.push((async () => {
+    for (const m of tgKanallar) isler.push((async () => {
+      const r = await f(`https://t.me/s/${m.kanal}`, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)", referer: "https://t.me/" }, signal: qisa() }).catch(() => null);
+      if (!r?.ok || signal.aborted || typeof r.text !== "function") return;
+      const info = VK ? VK.tgKanal(String(await r.text().catch(() => "")).slice(0, 500000)) : null;
+      if (info?.kanal && VK && !VK.bizimdir(info, m)) { log(`v2 skip: tg-${m.kanal} — kanal saytın adı deyil`); return; }
+      for (const p of info?.postlar || []) {
+        if (String(p.kanal || "").toLowerCase() !== String(m.kanal).toLowerCase()) continue;
+        if (!p.at || now - p.at > pencerDeq * 60e3 || p.at - now > 10 * 60e3) continue;
+        const a = tgAday(p, m);
+        if (a && !out.some(x => x.id === a.id)) { out.push({ ...a, az: true }); say.tg++; }
+      }
+    })());
+    isler.push((async () => {
+      let ig = String(env.IG_USER_ID || "");
+      if (!/^\d{5,25}$/.test(ig) && env.FB_PAGE_TOKEN && env.FB_PAGE_ID) {
+        const r = await f(`https://graph.facebook.com/${env.FB_GRAPH_VERSION || "v27.0"}/${encodeURIComponent(env.FB_PAGE_ID)}?${new URLSearchParams({ fields: "instagram_business_account", access_token: env.FB_PAGE_TOKEN })}`, { signal: qisa() }).catch(() => null);
+        const j = r?.ok && r.json ? await r.json().catch(() => null) : null;
+        ig = String(j?.instagram_business_account?.id || "");
+      }
+      if (!ig || !env.FB_PAGE_TOKEN) { log("v2 fetch: instagram hesab nömrəsi yoxdur — bu dövrə ötürülür"); return; }
+      await Promise.all(igKanallar.map(async m => {
         const fields = `business_discovery.username(${m.hesab}){media.limit(6){id,caption,media_type,media_url,permalink,timestamp}}`;
         const url = `https://graph.facebook.com/${env.FB_GRAPH_VERSION || "v27.0"}/${encodeURIComponent(ig)}?${new URLSearchParams({ fields, access_token: env.FB_PAGE_TOKEN })}`;
-        const r = await f(url, { signal }).catch(() => null);
+        const r = await f(url, { signal: qisa() }).catch(() => null);
         const j = r?.ok && r.json ? await r.json().catch(() => null) : null;
         for (const x of j?.business_discovery?.media?.data || []) {
           const at = Date.parse(x.timestamp || "");
-          const pencere = m.nov === "hesab" ? 24 * 60 : pencerDeq;
-          if (!Number.isFinite(at) || now - at > pencere * 60e3) continue;
-          const a = igAday(x, m, m.nov || "ig");
-          if (a && !out.some(z => z.id === a.id)) { out.push(m.nov === "hesab" ? a : { ...a, az: true }); say.ig++; }
+          if (!Number.isFinite(at) || now - at > pencerDeq * 60e3) continue;
+          const a = igAday(x, m, "ig");
+          if (a && !out.some(z => z.id === a.id)) { out.push({ ...a, az: true }); say.ig++; }
         }
-      })());
-    } else if (!ig) log("v2 fetch: instagram hesab nömrəsi yoxdur — bu dövrə ötürülür");
+      }));
+    })());
+    for (const h of xHesablar) isler.push((async () => {
+      const XI = require("../video-x-isti.cjs");
+      const r = await f(XI.FX(h.a), { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)", accept: "application/json" }, signal: qisa() }).catch(() => null);
+      if (!r?.ok || !r.json) return;
+      const j = await r.json().catch(() => null);
+      for (const p of j?.results || []) {
+        const x = XI.setir(h, p, now, env);
+        const a = x ? xAday(x) : null;
+        if (a && !out.some(z => z.id === a.id)) { out.push(a); say.x++; }
+      }
+    })());
   }
   if (isler.length) await Promise.race([Promise.allSettled(isler), gozle(signal)]);
   if (timer) clearTimeout(timer);
-  const dord = out.filter(a => { const t = Date.parse(a.publishedAt || ""); return t > 0 && now >= t && now - t <= 4 * 60e3; }).length;
-  log(`video: hovuz — telegram ${say.tg}/${tgKanallar} kanal, instagram ${say.ig}/${igSay}, x ${say.x}, 4 dəq ${dord}`);
-  if (signal?.aborted) log("video: hovuz — sorğu həddi bitdi, gələn videolarla davam");
-  return { namized: out, rss, say };
+  const sirali = secSira(out, now, 4);
+  const dord = sirali.filter(a => { const t = Date.parse(a.publishedAt || ""); return t > 0 && now >= t && now - t <= 4 * 60e3; }).length;
+  log(`v2 fetch: tg ${say.tg}/${say.tgKanal} kanal, ig ${say.ig}/${say.igHesab} hesab, x ${say.x} (isti ${say.xHesab}), 4 dəq ${dord}, rss ${say.rss}`);
+  if (signal?.aborted) log("v2 fetch: seçim vaxtı bitdi, gələn namizədlərlə davam");
+  return { namized: sirali, rss, say };
 }
-module.exports = { urlOlur, reelsOxu, sahibFayl, rssOxu, xAday, sahibAday, sahibBudaq, tgAday, igAday, topla, tekrarSil, secSira, eyniHadise };
+function kanalSiyahisi(root) {
+  try { return JSON.parse(fs.readFileSync(path.join(root, ".github/video-kanal.json"), "utf8")); } catch { return {}; }
+}
+function telegramKanallar(root) {
+  return (kanalSiyahisi(root).telegram || []).filter(m => m && /^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(String(m.kanal || "")));
+}
+function instagramKanallar(root) {
+  return (kanalSiyahisi(root).instagram || []).filter(m => m && /^[A-Za-z0-9._]{1,30}$/.test(String(m.hesab || "")));
+}
+function xIstiler(root) {
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(root, ".github/x-isti-hesablar.json"), "utf8"));
+    const list = (j.hesablar || []).filter(h => h && /^[A-Za-z0-9_]{1,20}$/.test(String(h.a || "")));
+    if (!list.some(h => String(h.a).toLowerCase() === "reportaj_biz")) list.push({ a: "Reportaj_biz", n: "Reportaj", m: "xeber" });
+    return list;
+  } catch { return [{ a: "Reportaj_biz", n: "Reportaj", m: "xeber" }]; }
+}
+module.exports = { urlOlur, reelsOxu, sahibFayl, rssOxu, xAday, sahibAday, sahibBudaq, tgAday, igAday, topla, tekrarSil, secSira, eyniHadise, telegramKanallar, instagramKanallar, xIstiler };

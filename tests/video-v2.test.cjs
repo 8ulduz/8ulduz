@@ -264,6 +264,25 @@ test("eyni hadisənin erkən mənbəsi qalır, 4 dəqiqəlik video köhnədən �
   assert.ok(s.some(x => x.id === "erk"));
 });
 
+test("42 telegram kanalı, 15 instagram və Reportaj paralel soruşulur", async () => {
+  assert.equal(M.telegramKanallar(root).length, 42);
+  assert.equal(M.instagramKanallar(root).length, 15);
+  assert.ok(M.xIstiler(root).some(h => h.a === "Reportaj_biz"));
+  const urls = [];
+  const f = (url, opts = {}) => new Promise((_, rej) => {
+    urls.push(String(url).split("?")[0]);
+    const t = setTimeout(() => rej(new Error("gec")), 10000);
+    opts.signal?.addEventListener("abort", () => { clearTimeout(t); rej(new Error("abort")); }, { once: true });
+  });
+  const t0 = Date.now();
+  await M.topla({ root, env: { FB_PAGE_TOKEN: "token", FB_PAGE_ID: "1", IG_USER_ID: "123456" }, fetch: f, now: Date.now(), budceMs: 600, log() {} });
+  assert.ok(Date.now() - t0 < 2000, Date.now() - t0);
+  const tg = urls.filter(u => u.startsWith("https://t.me/s/"));
+  assert.equal(new Set(tg).size, 42);
+  assert.ok(urls.some(u => u.includes("/Reportaj_biz")));
+  assert.equal(urls.filter(u => u.includes("graph.facebook.com")).length >= 15, true);
+});
+
 test("seçim şəbəkəni gözləmir və eyni ünvana təkrar sorğu vurmur", async () => {
   const urls = [];
   const f = (url, opts = {}) => new Promise((_, rej) => {
@@ -306,14 +325,17 @@ test("köhnə paylaşım VIDEO_V2_CANLI=1 olanda dayanır, boş dəyərdə dayan
   assert.equal(D.OMUR_MS, 20700000);
 });
 
-test("5 dəqiqəlik xəbər təzə pəncərədən kənardır", async () => {
+test("4 dəqiqədən təzə video öndədir, yoxdursa ən təzəsi götürülür", async () => {
   const dir = tmp();
-  const r = await boruOrtaq(dir, { namized: [xeber({ publishedAt: new Date(NOW - 5 * 60e3).toISOString() })] });
-  const h = await r.hesabat;
-  assert.equal(h.quru, false);
-  assert.equal(r.posts.length, 0);
-  assert.equal(r.onizle.length, 0);
-  assert.ok(h.skip.some(s => /təzə pəncərədən kənar/.test(s.sebeb)));
+  const kohne = xeber({ id: "kohne", publishedAt: new Date(NOW - 5 * 60e3).toISOString(), title: "Gəncədə köhnə park xəbəri burada", text: "Gəncədə köhnə park xəbəri burada" });
+  const teze = xeber({ id: "teze", publishedAt: new Date(NOW - 90e3).toISOString() });
+  const beraber = await boruOrtaq(dir, { namized: [kohne, teze] });
+  assert.equal((await beraber.hesabat).secildi, "teze");
+  const yalniz = await boruOrtaq(tmp(), { namized: [kohne] });
+  const h = await yalniz.hesabat;
+  assert.equal(h.ehtiyat, true);
+  assert.equal(h.secildi, "kohne");
+  assert.equal(h.quru, true);
 });
 
 test("üç təzə quru dövrə canlı açır, paylaşım xətası köhnə sistemə qaytarır", async () => {
