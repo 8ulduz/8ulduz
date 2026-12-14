@@ -1,6 +1,3 @@
-v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131201705266249835 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131153234962022808 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131116742709809457 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131069377919279598 — sahibin videosu artıq paylaşılıb
@@ -38,3 +35,6 @@ v2 post: facebook — https://www.facebook.com/reel/1801140907846946
 v2 post: instagram — https://www.instagram.com/reel/Dg8Rh9VMt62/
 v2 post: youtube — r2q9dQyVdjs
 v2 post: tiktok — açar yoxdur
+v2 post: tg-modern_azz/96497 — Dalgənc xüsusi geyimdə Xəzər dənizinin dibini araşdırır və sualtı görkəmi göstərir. — facebook, instagram, youtube
+v2 merhele: tg-modern_azz/96497 — aşkar 50 s, endirmə 1 s, tərcümə 12 s, montaj 46 s, yükləmə 102 s, cəmi 215 s
+v2 gecikme: tg-modern_azz/96497 — Dalgənc xüsusi geyimdə Xəzər dənizinin dibini araşdırır və sualtı görkəmi göstərir. — aşkar 50 s, endirmə 1 s, tərcümə 12 s, montaj 46 s, yükləmə 102 s, cəmi 215 s, təzə facebook=https://www.facebook.com/reel/1801140907846946 instagram=https://www.instagram.com/reel/Dg8Rh9VMt62/ youtube=https://youtu.be/r2q9dQyVdjs
