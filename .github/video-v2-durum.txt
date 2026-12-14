@@ -1,5 +1,3 @@
-v2 skip: tg-azertacnews/57093 — eyni video 22 dəq əvvəl
-v2 skip: tg-bakutvxeber/138295 — eyni video 43 dəq əvvəl
 v2 skip: tg-apa_az/132084 — köhnə xəbər: ilk dərc 1196 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-oxuaze/203497 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə hazırlanmış saxta videodur.)
@@ -38,3 +36,5 @@ v2 sec: tg-kulis_az/17781 — tecili təcili
 v2 post: facebook — https://www.facebook.com/reel/2237376290146493
 v2 post: instagram — https://www.instagram.com/reel/Dg75siZowZ7/
 v2 post: youtube — eKmstVflfB0
+v2 post: tiktok — açar yoxdur
+v2 post: tg-kulis_az/17781 — Eyyub Yaqubov – "Bakı haqqında nağıl" — facebook, instagram, youtube
