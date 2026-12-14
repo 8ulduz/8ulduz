@@ -1173,8 +1173,8 @@ function nisansiz(t) {
 }
 
 // xeber.json: video-xeber.cjs-in girişi + paylaşma üçün keçid.
-// 15 saniyəlik divar (sahib, 2026-12-14): Gemini seçimi dəqiqələrlə qalırdı. Sıra yerli lentdən, şəbəkəsizdir.
-// Videolu və Azərbaycan xəbəri öndədir, sonra ən təzə. 180 dəqiqədən köhnə, xidmət və qadağan mətn düşmür.
+// Seçim 10 saniyəni keçə bilməz (sahib, 2026-12-14). OS divarı 12 s-dir. Ehtiyat artıq gəlmiş lentdən, şəbəkəsizdir.
+const SEC_DIVAR_MS = 10000;
 function tezeSira(articles, now = Date.now(), { heddDeq = 180, policy = () => false, state = {}, log = () => {} } = {}) {
   const hedd = heddDeq * 60e3;
   const list = [];
@@ -1192,39 +1192,25 @@ function tezeSira(articles, now = Date.now(), { heddDeq = 180, policy = () => fa
   log(`video: ehtiyat hovuz — ${list.length} təzə, videolu ${list.filter(a => a.video === true).length}; köhnə ${kohne}, qadağa ${qadaga}, xidmət ${xidmet}, artıq paylaşılıb ${posted}`);
   return list;
 }
-async function secEhtiyat({ articles, now = Date.now(), state = {}, dir, policy = () => false, log = console.log, menbe, cats = [], env = process.env, heddMs = 18000 } = {}) {
-  const son = Date.now() + heddMs;
+function secEhtiyat({ articles, now = Date.now(), state = {}, dir, policy = () => false, log = console.log, cats = [], env = process.env } = {}) {
   const sira = tezeSira(articles, now, { heddDeq: num(env.VIDEO_KOHNE_DEQ, 180), policy, state, log });
   fs.mkdirSync(dir, { recursive: true });
-  for (const a of sira.slice(0, 4)) {
-    if (Date.now() > son) { log("video: ehtiyat — 18 s divarı, qalan namizəd növbəti işə"); break; }
-    const qal = Math.max(1500, son - Date.now());
-    let mv = null;
-    try {
-      mv = await Promise.race([
-        menbe(a, "", { env, log, dir }),
-        new Promise((_, rej) => setTimeout(() => rej(new Error(`${Math.round(qal / 1000)} s`)), qal)),
-      ]);
-    } catch (e) {
-      log(`video: ehtiyat — ${a.source || "mənbə"} endirilmədi (${String(e?.message || e).slice(0, 80)}) — ${S.clean(a.title).slice(0, 80)}`);
-      continue;
-    }
-    if (!mv?.file) { log(`video: ehtiyat — videofayl yoxdur — ${S.clean(a.title).slice(0, 80)}`); continue; }
+  for (const a of sira) {
     const text = S.describe(a, "", policy) || S.clean(a.summary || "") || S.clean(a.title);
     const tur = a.category === "dunya" ? "dunya" : "xeber";
-    const x = { ...entry(a, text, cats), tur, kind: tur, menbeVideo: mv, yalnizReal: true, ehtiyat: true };
+    const x = { ...entry(a, text, cats), tur, kind: tur, ehtiyat: true };
     const usq = VQ.qadaganMetn(x.title, x.text, x.summary);
     if (usq) { log(`video: ehtiyat — ${usq}`); continue; }
     fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(x, null, 1));
     const t = Math.floor(now / 1000);
     (state.v ||= {})[x.id] = t;
     state._last = t;
-    log(`video: ehtiyat seçildi, hazırlığa verildi — ${x.title} (${x.source})`);
+    log(`video: ehtiyat — artıq gəlmiş lentdən hazırlığa — ${x.title} (${x.source})`);
     output("hazir", "1");
     output("tur", tur);
     return x;
   }
-  log("video: ehtiyat — təzə videolu xəbər endirilmədi");
+  log("video: ehtiyat — təzə xəbər yoxdur");
   return null;
 }
 function entry(a, text, cats = []) {
@@ -3278,12 +3264,13 @@ async function main() {
     // Gözləyən iş (video-durum.cjs) seçimə gec başlayır: isti işin vaxtı işin başlanğıcından (VIDEO_IS_BAS) VIDEO_ISTI_SON_S (4 500) saniyəyə
     // qədərdir — montaj və paylaşım işin vaxt həddinə (90 dəq) sığır.
     const io = istiBudce(istiOptions(process.env), process.env), bas = Date.now(), arxiv = VA.kitabxana(process.env, console.log), MARAQLI = /ötürülür|rədd|Gemini|::warning|::error|seçildi|alınmadı|qəbul olunmadı|QAYNAR|hazırlanır|növbə/;
+    const secDivar = setTimeout(() => { console.log("video: seçim 10 s divarı — proses dayanır"); process.exit(124); }, SEC_DIVAR_MS);
     const canli = VDR.canli();
     // Facebook açarı (video-qoruyucu.cjs fbAcar): ölübsə seçim yoxdur — Gemini sərf olunmur, namizəd «getdi» sayılıb itmir. novbe=pozuldu:
     // «Seçimi saxla» bu işin dəyişməmiş vəziyyətini yazmır. Limit və şəbəkə xətası açarın ölümü deyil — seçim davam edir.
     if (canli) {
       const fb = await VQR.fbAcar(process.env);
-      if (fb.hal === "olu") { console.log(`::error::video: ${fb.sebeb} — seçim dayandırıldı (Gemini sərf olunmur, namizəd itmir); açar yenilənəndə özü davam edir`); output("fb", "olu"); output("novbe", "pozuldu"); return; }
+      if (fb.hal === "olu") { clearTimeout(secDivar); console.log(`::error::video: ${fb.sebeb} — seçim dayandırıldı (Gemini sərf olunmur, namizəd itmir); açar yenilənəndə özü davam edir`); output("fb", "olu"); output("novbe", "pozuldu"); return; }
       if (fb.hal === "limit" || fb.hal === "bilinmir") console.log(`video: ${fb.sebeb} — seçim davam edir`);
     }
     // Gözləyən iş keşdən seçənin yazdığı vəziyyəti oxumalıdır (sv). Başqasıdırsa (keşə yazılmadı, oxunmadı) seçənin seçimini bilmir — eyni
@@ -3297,6 +3284,7 @@ async function main() {
     if (canli && secen && !dusdu && String(state.sv?.run || "") !== secen) {
       console.log(`::warning::video: növbə — keşdə seçən işin (${secen}) vəziyyəti yoxdur (${state.sv?.run || "yoxdur"}); iki dəfə seçməmək üçün bu iş heç nə etmir`);
       output("novbe", "pozuldu");
+      clearTimeout(secDivar);
       return;
     }
     if (canli) state.sv = { run: String(process.env.GITHUB_RUN_ID), t: Math.floor(Date.now() / 1000) };
@@ -3334,7 +3322,7 @@ async function main() {
       // növbədə görünməli, məndən əvvəl başlayıb seçən başqa iş olmamalıdır. Yoxlanmadısa bu yoxlamada seçim yoxdur; ziddiyyət qalırsa iş
       // heç nə seçmədən çıxır və keşə yazmır (novbe=pozuldu). Növbəti iş də yalnız təsdiqdən sonra başladılır (fırtına olmasın).
       tq = canli ? await VDR.tesdiq() : { ok: true };
-      if (!tq.ok && tq.dayan) { for (const l of buf) console.log(l); console.log(`::warning::video: növbə — ${tq.sebeb}; iki seçən olmasın deyə bu iş heç nə seçmir`); output("novbe", "pozuldu"); return; }
+      if (!tq.ok && tq.dayan) { for (const l of buf) console.log(l); console.log(`::warning::video: növbə — ${tq.sebeb}; iki seçən olmasın deyə bu iş heç nə seçmir`); output("novbe", "pozuldu"); clearTimeout(secDivar); return; }
       if (n === 1 && io.on && canli && tq.ok) await VDR.novbeYarat({ log: yaz });
       // xarici: dünya və X videolarının mənbəsi lentin siyahısında deyil — xarici mənbə qaydası (topics.cjs xariciPozur).
       const args = { articles, state, now: t, policy: a => app.policyViolation(a), xarici: a => app.xariciPozur(a), cats: app.CATS, dir: a2, app, arxiv, log: yaz };
@@ -3386,6 +3374,7 @@ async function main() {
     // Pəncərə jurnalı: video seçilmədisə səbəbi (son «video:» sətri) — saatbasaat hesabatda «hədəfə niyə çatmadı».
     if (!x) (state.pn ||= {})[Math.floor(t / 1000)] = { n: [], s: String(son.at(-1) || "namizəd yoxdur").replace(/^video: /, "").slice(0, 160) };
     writeState(stateFile, state);
+    clearTimeout(secDivar);
     return;
   }
   if (cmd === "ig-on") {
@@ -3525,7 +3514,7 @@ async function main() {
   process.exitCode = 2;
 }
 
-module.exports = { sahibYenile, tekrarBildir, saatHeddi, secimiQaytar, dogrulaSec, DOGRULA_CEHD, teciliSec, sahibIsBitdi, sahibBitmisIsare, kinoSec, basliqDuzelt, igKodla, igKodlaArgs, IG_720_BPS, vezSifirla, fbSinif, tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, kadrTekrar, KI_H, zemanet, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, tezeSira, secEhtiyat, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
+module.exports = { sahibYenile, tekrarBildir, saatHeddi, secimiQaytar, dogrulaSec, DOGRULA_CEHD, teciliSec, sahibIsBitdi, sahibBitmisIsare, kinoSec, basliqDuzelt, igKodla, igKodlaArgs, IG_720_BPS, vezSifirla, fbSinif, tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, kadrTekrar, KI_H, zemanet, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, tezeSira, secEhtiyat, SEC_DIVAR_MS, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
   maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
   yasSetri, turkiyeOptions, turkiyeSay, turkiyeSira, turkiyeRedd, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, sonVideo, secimNeticesi, SN_DEQ };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });
