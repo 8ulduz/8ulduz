@@ -1,3 +1,15 @@
+v2 skip: 2131755886209032266 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131707096076784049 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131409092728275005 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131404371380646219 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131201705266249835 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131153234962022808 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131116742709809457 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131069377919279598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130913419519766753 — sahibin videosu artıq paylaşılıb
@@ -25,16 +37,4 @@ v2 skip: 2129222818156175598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
 v2 mix: az 6/10 (hədd 6/10)
-v2 az: 33 namizəd (köhnə 18, keçdi 9, eyni 5, başqa 1): tg-milli_az/54096 36dəq köhnə xəbər: ilk dərc 1753 dəq əvvəl (hədd 180 dəq) | ig-17934043356426463 43dəq keçdi | ig-18140379232679615 49dəq keçdi | ig-18401257177161942 53dəq keçdi | tg-modern_azz/96497 54dəq keçdi | tg-bakupost/28498 76dəq keçdi | ig-18103566941390414 78dəq eyni hadisə 8 dəq ərzində («Mehriban Əliyeva Melaniya Tramp ilə görüşüb») | ig-17998211586117138 86dəq keçdi | tg-xqazeti/42292 98dəq eyni hadisə 8 dəq ərzində («Mehriban Əliyeva Melaniya Tramp ilə görüşüb») | ig-18355117897249094 110dəq keçdi | tg-telegrafmedia/42212 111dəq eyni video 8 dəq əvvəl | ig-18142513357652118 153dəq keçdi | tg-kulis_az/17782 174dəq eyni video 10 dəq əvvəl | ig-18082746467741369 178dəq keçdi | tg-oxuaze/203515 178dəq eyni video 33 dəq əvvəl | tg-oxuaze/203514 186dəq köhnə xəbər: ilk dərc 195 dəq əvvəl (hədd 180 dəq) | tg-modern_azz/96487 195dəq köhnə xəbər: ilk dərc 214 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203513 200dəq köhnə xəbər: ilk dərc 200 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203511 213dəq köhnə xəbər: ilk dərc 214 dəq əvvəl (hədd 180 dəq) | tg-Axaraz/143585 221dəq köhnə xəbər: ilk dərc 221 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203508 234dəq köhnə xəbər: ilk dərc 1753 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32125 240dəq köhnə xəbər: ilk dərc 240 dəq əvvəl (hədd 180 dəq) | tg-kulis_az/17781 266dəq köhnə xəbər: ilk dərc 266 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203505 281dəq köhnə xəbər: ilk dərc 281 dəq əvvəl (hədd 180 də
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 10650 ms — gələn 132, blok 2, köhnə 19, təkrar 50, sahib 0, təcili 0, az 2, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
-v2 sec: tg-haqqin_azz/219869 — dunya təcili
-v2 skip: tg-haqqin_azz/219869 — gecikmə 211 s, yükləməyə vaxt qalmayıb
-v2 sec: tg-xqazeti/42297 — dunya təcili
-v2 post: facebook — https://www.facebook.com/reel/1113000635128593
-v2 post: youtube — 4-DuFljjJFY
-v2 post: tiktok — açar yoxdur
-v2 post: tg-xqazeti/42297 — Donald Tramp Türkiyəyə veriləcək F-35 qırıcılarının sayı barədə danışıb — facebook, youtube
-v2 merhele: tg-xqazeti/42297 — aşkar 120 s, endirmə 1 s, tərcümə 14 s, montaj 8 s, yükləmə 34 s, cəmi 179 s
-v2 gecikme: tg-xqazeti/42297 — Donald Tramp Türkiyəyə veriləcək F-35 qırıcılarının sayı barədə danışıb — aşkar 120 s, endirmə 1 s, tərcümə 14 s, montaj 8 s, yükləmə 34 s, cəmi 179 s, təzə facebook=https://www.facebook.com/reel/1113000635128593 youtube=https://youtu.be/4-DuFljjJFY
-v2 kilid: kilid yazılmadı (409)
+v2 az: 32 namizəd (köhnə 19, keçdi 8, eyni 4, başqa 1): tg-milli_az/54096 38dəq köhnə xəbər: ilk dərc 1755 dəq əvvəl (hədd 180 dəq) | ig-17934043356426463 45dəq keçdi | ig-18140379232679615 50dəq keçdi | ig-18401257177161942 55dəq keçdi | tg-modern_azz/96497 56dəq keçdi | tg-bakupost/28498 78dəq keçdi | ig-18103566941390414 80dəq eyni hadisə 10 dəq ərzində («Mehriban Əliyeva Melaniya Tramp ilə görüşüb») | ig-17998211586117138 88dəq keçdi | tg-xqazeti/42292 100dəq eyni hadisə 10 dəq ərzində («Mehriban Əliyeva Melaniya Tramp ilə görüşüb») | ig-18355117897249094 112dəq keçdi | tg-telegrafmedia/42212 113dəq eyni video 10 dəq əvvəl | ig-18142513357652118 155dəq keçdi | tg-kulis_az/17782 176dəq eyni video 12 dəq əvvəl | tg-oxuaze/203515 180dəq köhnə xəbər: ilk dərc 180 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203514 188dəq köhnə xəbər: ilk dərc 196 dəq əvvəl (hədd 180 dəq) | tg-modern_azz/96487 197dəq köhnə xəbər: ilk dərc 216 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203513 202dəq köhnə xəbər: ilk dərc 202 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203511 215dəq köhnə xəbər: ilk dərc 216 dəq əvvəl (hədd 180 dəq) | tg-Axaraz/143585 223dəq köhnə xəbər: ilk dərc 223 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203508 236dəq köhnə xəbər: ilk dərc 1755 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32125 242dəq köhnə xəbər: ilk dərc 242 dəq əvvəl (hədd 180 dəq) | tg-kulis_az/17781 268dəq köhnə xəbər: ilk dərc 268 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203505 283dəq köhnə xəbər: ilk dərc 283 dəq əvvəl (hədd 180 dəq) | 
