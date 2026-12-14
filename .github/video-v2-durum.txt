@@ -1,4 +1,3 @@
-v2 skip: 2131404371380646219 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131201705266249835 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 secim: 8965 ms — gələn 125, blok 2, köhnə 20, təkrar 51, sahib 0, təc
 v2 sec: tg-haqqin_azz/219871 — dunya təcili
 v2 post: facebook — https://www.facebook.com/reel/2593869404357494
 v2 post: instagram — https://www.instagram.com/reel/Dg8YIgahRdH/
+v2 post: youtube — 9TzL2SYz4Kg
