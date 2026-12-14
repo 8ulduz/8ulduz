@@ -1,3 +1,4 @@
+v2 skip: 2131755886209032266 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131707096076784049 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
@@ -36,5 +37,4 @@ v2 skip: 2129222818156175598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
 v2 mix: az 5/10 (hədd 6/10)
-v2 az: 23 namizəd (keçdi 21, eyni 1, başqa 1): tg-oxuaze/203518 33dəq keçdi | tg-telegrafmedia/42212 44dəq keçdi | tg-kulis_az/17782 107dəq keçdi | tg-oxuaze/203515 111dəq keçdi | tg-oxuaze/203514 119dəq keçdi | tg-modern_azz/96487 128dəq keçdi | tg-oxuaze/203513 133dəq eyni video 9 dəq əvvəl | tg-oxuaze/203511 146dəq keçdi | tg-Axaraz/143585 154dəq keçdi | tg-oxuaze/203508 167dəq keçdi | tg-fanat_az/32125 173dəq keçdi | tg-kulis_az/17781 199dəq keçdi | tg-modern_azz/96477 204dəq keçdi | tg-oxuaze/203505 214dəq keçdi | tg-olkeaz/17323 220dəq keçdi | tg-baku_es/77192 227dəq keçdi | tg-baku_es/77191 227dəq keçdi | tg-metbuat/35940 227dəq keçdi | tg-fanat_az/32124 233dəq keçdi | tg-Banker_az/32193 237dəq keçdi | tg-milli_az/54092 244dəq keçdi | tg-baku_es/77188 257dəq keçdi | 2131378465404510416 4711dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
+v2 az: 23 namizəd (keçdi 21, eyni 1, başqa 1): tg-oxuaze/203518 35dəq keçdi | tg-telegrafmedia/42212 46dəq keçdi | tg-kulis_az/17782 109dəq keçdi | tg-oxuaze/203515 114dəq keçdi | tg-oxuaze/203514 121dəq keçdi | tg-modern_azz/96487 131dəq keçdi | tg-oxuaze/203513 136dəq eyni video 11 dəq əvvəl | tg-oxuaze/203511 149dəq keçdi | tg-Axaraz/143585 157dəq keçdi | tg-oxuaze/203508 169dəq keçdi | tg-fanat_az/32125 176dəq keçdi | tg-kulis_az/17781 201dəq keçdi | tg-modern_azz/96477 207dəq keçdi | tg-oxuaze/203505 217dəq keçdi | tg-olkeaz/17323 222dəq keçdi | tg-baku_es/77192 229dəq keçdi | tg-baku_es/77191 229dəq keçdi | tg-metbuat/35940 230dəq keçdi | tg-fanat_az/32124 236dəq keçdi | tg-Banker_az/32193 240dəq keçdi | tg-milli_az/54092 246dəq keçdi | tg-baku_es/77188 260dəq keçdi | 2131378465404510416 4713dəq sahibin videosu artıq paylaşılıb
