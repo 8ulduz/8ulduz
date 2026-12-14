@@ -1,4 +1,3 @@
-v2 fetch: 70 namizəd (sahib 0, x 56, tg 14, ig 0, rss 325)
 v2 skip: 2132593106730016872 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda insan həyatına son qoyan ağır zorakılıq və hücum səhnəsi əks olunub.)
 v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1673 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132571326271324428 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -38,3 +37,4 @@ v2 skip: 2132571326271324428 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 skip: 2132570823500112207 — köhnə xəbər: ilk dərc 181 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
