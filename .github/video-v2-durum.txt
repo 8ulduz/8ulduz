@@ -1,5 +1,4 @@
 v2 fetch: 83 namizəd (sahib 50, x 22, tg 12, ig 0, rss 864)
-v2 fetch: 83 namizəd (sahib 50, x 22, tg 12, ig 0, rss 864)
 v2 mix: az 0/10 (hədd 6/10)
 v2 mix: az 0/10 (hədd 6/10)
 v2 fetch: tg 12/42 kanal, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 51 (isti 13), 4 dəq 0, rss 864
@@ -38,3 +37,4 @@ v2 post: facebook — https://www.facebook.com/reel/1196788329364505
 v2 sahib: paylaşım linki göndərildi
 v2 fetch: 92 namizəd (sahib 50, x 32, tg 11, ig 0, rss 848)
 v2 sahib: rədd səbəbi göndərildi
+v2 post: facebook — https://www.facebook.com/1470250006171917/videos/1067610476393367
