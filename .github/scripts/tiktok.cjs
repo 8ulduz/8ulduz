@@ -217,10 +217,9 @@ function caption(meta) {
   const Tt = videonunDili(meta).tiktok;
   const own = (Array.isArray(meta.hashtags) ? meta.hashtags : []).map(t => "#" + String(t).replace(/^#+/, "").replace(/[^\p{L}\p{N}_]/gu, "")).filter(t => t.length > 1);
   const tags = [...new Set([...own, ...Tt.etiketler])].slice(0, 8).join(" ");
-  // video-xeber.cjs-in «text» sahəsi ekranda və səsdə gedən izahdır: varsa o, yoxsa xəbərin xülasəsi.
-  const desc = clean(meta.text) || clean(meta.summary);
-  const title = cut(meta.title, 300), sum = desc && desc !== clean(meta.title) ? cut(desc, 1200) : "";
-  return `${title}${sum ? `\n\n${sum}` : ""}\n\n${Tt.etrafli}\n\n${abuneLine(meta)}\n\n${tags}`.slice(0, TITLE_MAX);
+  let yaz = "";
+  try { yaz = require("./v2/qayda.cjs").yazi(meta); } catch { yaz = ""; }
+  return `${yaz}\n\n${tags}`.trim().slice(0, TITLE_MAX);
 }
 
 // Yalnız öz videolarımız: boş sətir = olar, mətn = niyə olmaz.

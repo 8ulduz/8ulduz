@@ -2,11 +2,11 @@
 // V2-nin öz vəziyyəti. Köhnə .sosial-video/state.json-a toxunmur.
 const fs = require("fs"), path = require("path");
 const SAXLA_SAN = 14 * 86400;
-function bos() { return { v: 1, goren: {}, posted: [], hash: [], emn: {}, kino: [], tutulub: null, kilid: null, seri: 0, rejim: "quru" }; }
+function bos() { return { v: 1, goren: {}, posted: [], hash: [], emn: {}, kino: [], tutulub: null, kilid: null, seri: 0, rejim: "quru", sahibBitdi: [] }; }
 function oxu(file) {
   try {
     const j = JSON.parse(fs.readFileSync(file, "utf8"));
-    return { ...bos(), ...j, goren: j.goren || {}, emn: j.emn || {}, posted: Array.isArray(j.posted) ? j.posted : [], hash: Array.isArray(j.hash) ? j.hash : [], kino: Array.isArray(j.kino) ? j.kino : [] };
+    return { ...bos(), ...j, goren: j.goren || {}, emn: j.emn || {}, posted: Array.isArray(j.posted) ? j.posted : [], hash: Array.isArray(j.hash) ? j.hash : [], kino: Array.isArray(j.kino) ? j.kino : [], sahibBitdi: Array.isArray(j.sahibBitdi) ? j.sahibBitdi : [] };
   } catch { return bos(); }
 }
 function yaz(file, state) {
@@ -70,6 +70,7 @@ function birlesdir(local, remote) {
     if (p.hash && !(local.hash || []).includes(String(p.hash))) local.hash.push(String(p.hash));
   }
   if (remote.kilid) local.kilid = remote.kilid;
+  local.sahibBitdi = [...new Set([...(local.sahibBitdi || []), ...(remote.sahibBitdi || [])].map(String))];
   return local;
 }
 function kilidYoxla(state, run, now) {
@@ -95,7 +96,7 @@ function kilidTut(state, run, now) {
   state.kilid = { run: String(run || "yerli"), t: now };
 }
 function slim(state) {
-  return { v: 1, kilid: state.kilid || null, posted: (state.posted || []).slice(-80) };
+  return { v: 1, kilid: state.kilid || null, posted: (state.posted || []).slice(-80), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }
 function tokenOf(env) { return String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim(); }
 async function uzaqOxu(env, f = globalThis.fetch) {

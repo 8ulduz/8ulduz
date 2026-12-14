@@ -1336,43 +1336,19 @@ const maraqliTag = x => [...new Set([...(x.hashtags || []).map(t => `#${t}`), ..
 // 2026-11-30 (sahib: «abunə olmağı tam asanlaşdırmaq lazımdır»; hekayədə paylaşılan Reels-dən səhifə açılmırdı): Facebook mətnində və
 // ilk şərhdə səhifənin birbaşa keçidi — Reels-i hekayədən açan oxucu bir toxunuşla səhifəyə keçir. Keçid səhifənin istifadəçi adı ilədir: facebook.com/8ulduz.az (sahib verdi, 2026-11-30).
 const fbAbune = x => fmt(P().fb_abune, { ved: VX.abune(x.tur).ved, sehife: P().fb_sehife });
-const fbSerh = x => fmt(P().fb_serh, { link: x.link, sehife: P().fb_sehife });
+const fbSerh = () => "";
 const igAbune = x => fmt(P().ig_abune, { ved: VX.abune(x.tur).ved });
 const etrafli = link => fmt(P().etrafli, { link }), dahaCox = link => fmt(P().daha_cox, { link });
-const fbText = x => (x.tur === "maraqli"
-  ? `${S.cut(x.title, 300)}
-
-${S.cut(x.text, 1500)}
-
-${dahaCox(x.link)}
-
-${fbAbune(x)}
-
-${maraqliKredit(x)}
-
-${maraqliTag(x)}`
-  : x.tur === "hava"
-  ? `${S.cut(x.title, 300)}\n\n${S.cut(x.text, 1500)}\n\n${etrafli(x.link)}\n\n${fbAbune(x)}\n\n${havaKredit(x)}\n\n${havaTag(x)}`
-  : `${S.cut(x.title, 300)}\n\n${S.cut(x.text, 900)}\n\n${etrafli(x.link)}\n\n${fbAbune(x)}${credit(x)}\n\n${tag(x)}`);
+function captionMetn(x) {
+  try { return require("./v2/qayda.cjs").yazi(x); } catch { return ""; }
+}
+const etiket = x => x.tur === "hava" ? havaTag(x) : x.tur === "maraqli" ? maraqliTag(x) : tag(x);
+const fbText = x => { const m = captionMetn(x); return m ? `${m}${x.tur === "hava" ? `\n\n${havaKredit(x)}` : ""}\n\n${etiket(x)}` : ""; };
 // Instagram: keçid basılmır (sosial-paylasma.md) — sayt adı və «sayt keçidi profildədir» (2026-12-01: profildəki keçid saytın ana səhifəsinə aparır, /ig/-ə yox).
 // Abunə çağırışı mətnin ilk sətrində (koordinator, 2026-12-01: lentdə mətnin yalnız başı görünür) — videodakı çağırışla eyni A/B qolu
 // (video.json cagiris; video-xeber.cjs cagirisQolu: Instagram günü cüt/tək).
-const igText = x => (x.cagiris ? `${P().ig_cagiris}\n` : "") + igMetn(x);
-const igMetn = x => (x.tur === "maraqli"
-  ? `${S.cut(x.title, 300)}
-
-${S.cut(x.text, 1500)}
-
-${dahaCox(P().profil_kecid)}
-
-${igAbune(x)}
-
-${maraqliKredit(x)}
-
-${maraqliTag(x)} #video`
-  : x.tur === "hava"
-  ? `${S.cut(x.title, 300)}\n\n${S.cut(x.text, 1500)}\n\n${etrafli(P().profil_kecid)}\n\n${igAbune(x)}\n\n${havaKredit(x)}\n\n${havaTag(x)} #video`
-  : `${S.cut(x.title, 300)}\n\n${S.cut(x.text, 1200)}\n\n${etrafli(P().profil_kecid)}\n\n${igAbune(x)}${credit(x)}\n\n${tag(x)} #video`);
+const igText = x => { const m = captionMetn(x); return m ? `${m}${x.tur === "hava" ? `\n\n${havaKredit(x)}` : ""}\n\n${etiket(x)} #video` : ""; };
+const igMetn = igText;
 
 const wait = ms => new Promise(ok => setTimeout(ok, ms));
 // SECIM_MAX: 2026-11-29 ölçüsündə «namizəd yoxdur» pəncərələrinin 9/9-u cəhd həddində dayanmışdı — 6.
@@ -1497,7 +1473,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
       await wait(Math.min(ara, Math.max(0, son - Date.now())));
     }
     if (!hazir && env.VIDEO_XEBER_CANLI === "1") return { xeta: "dərc qəbul edildi, təsdiq gözlənilir (Facebook " + id + ")" };
-    if (env.VIDEO_FB_SERH !== "0") {
+    if (env.VIDEO_FB_SERH !== "0" && fbSerh(x)) {
       const c = await form(f, `${root}${encodeURIComponent(id)}/comments`, { message: fbSerh(x) }, self.token, 20000).then(json).catch(() => ({}));
       if (!c?.id) log(`facebook: keçidli şərh yazılmadı (pages_manage_engagement icazəsi lazımdır) — ${JSON.stringify(c?.error?.message || c).slice(0, 160)}`);
     }
@@ -1523,6 +1499,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
     // Reels həddindən (FB_REELS_MAX_S, 90 s) uzun video (sahibin bütöv klipi; koordinator, 2026-12-01: «kəsmə yoxdur … Facebook-a bu iki
     // klip Reels kimi yox, adi səhifə videosu kimi getsin») — POST graph-video /{page}/videos, bir hissədə. VIDEO_FB_UZUN=0 — ötürülür.
     async sehifeVideo(x, video, f, log) {
+      if (!fbText(x)) return { skip: "yazı videoya uyğun azərbaycanca deyil" };
       if (env.VIDEO_FB_UZUN === "0") return { skip: `video ${Math.round(x.duration)} s — Reels həddindən (${FB_REELS_MAX_S} s) uzundur, səhifə videosu söndürülüb (VIDEO_FB_UZUN=0)` };
       const fd = new FormData();
       for (const [k, v] of Object.entries({ access_token: this.token, title: S.cut(x.title, 100), description: fbText(x), published: "true" })) fd.append(k, v);
@@ -1535,6 +1512,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
       return { ok: true, id: r.id, link: `https://www.facebook.com/${encodeURIComponent(env.FB_PAGE_ID)}/videos/${r.id}`, status: z.st, sehife: true };
     },
     async post(x, video, f, log, tekrar = async () => "") {
+      if (!fbText(x)) return { skip: "yazı videoya uyğun azərbaycanca deyil" };
       if (Number(x.duration) > FB_REELS_MAX_S) return this.sehifeVideo(x, video, f, log);
       const start = await form(f, `${root}${page}/video_reels`, { upload_phase: "start" }, this.token).then(json);
       if (!start?.video_id) return { ok: false, error: `başlanğıc: ${JSON.stringify(start?.error || start).slice(0, 300)}` };
@@ -1567,6 +1545,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
       return r.data.map(m => ({ id: m.id, t: Date.parse(m.timestamp), metn: String(m.caption || ""), tip: m.media_type && m.media_type !== "VIDEO" ? "sekil" : "video" }));
     },
     async post(x, video, f, log, tekrar = async () => "", opt = {}) {
+      if (!igText(x)) return { skip: "yazı videoya uyğun azərbaycanca deyil" };
       const q = `access_token=${encodeURIComponent(this.token)}`, get = u => f(u, { signal: AbortSignal.timeout(15000) }).then(json).catch(() => ({}));
       const lim = (await get(`${root}${encodeURIComponent(this.ig)}/content_publishing_limit?fields=quota_usage,config&${q}`))?.data?.[0];
       // Kvotanın son IG_KVOTA_PAY (10) yeri şəkilli postlara (social.cjs, 2 saatdan bir) qalır: video onları sıxışdırmasın.

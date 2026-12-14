@@ -35,6 +35,29 @@ function azBasliq(s) {
   if (!az && en >= 1) return false;
   return az;
 }
+function linksiz(s) {
+  return String(s || "")
+    .replace(/https?:\/\/\S+/gi, "")
+    .replace(/\bwww\.\S+/gi, "")
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+function eyniMovzu(a, b) {
+  if (eyniBasliq(a, b)) return true;
+  const stem = w => w.slice(0, 5);
+  const A = sozler(a).map(stem), B = new Set(sozler(b).map(stem));
+  return A.some(w => w.length >= 5 && B.has(w));
+}
+// Paylaşım yazısı: yalnız videoya uyğun azərbaycanca. Mənbənin başqa hekayəsi və keçid düşür.
+function yazi(x) {
+  const title = linksiz(x?.title);
+  if (!azBasliq(title)) return "";
+  const govde = [x?.tesvir, x?.summary, x?.text].map(linksiz).find(t => t && t !== title && azBasliq(t) && eyniMovzu(title, t)) || "";
+  const metn = [title, govde].filter(Boolean).join("\n\n");
+  return /https?:\/\/|\bwww\./i.test(metn) ? "" : metn;
+}
 function hadisə(x) {
   return sozler(`${x?.text || ""} ${x?.title || ""}`).slice(0, 14).sort().join(" ");
 }
@@ -189,7 +212,7 @@ function pencereKenar(x, now, goren, articles) {
   if (tezePenceresinde(yas)) return "";
   return `təzə pəncərədən kənar: ${Math.round(yas / 1000)} s (hədd ${TEZE_MAX_SAN} s)`;
 }
-function secimHovuzu(list, now, rss = []) {
+function secimHovuzu(list, now, rss = [], state = null) {
   const yas = x => now - ilkVaxt(x, now, x._ilk, rss);
   const sirali = [...list].sort((a, b) => ilkVaxt(a, now, a._ilk, rss) - ilkVaxt(b, now, b._ilk, rss));
   const eyni = [];
@@ -198,10 +221,12 @@ function secimHovuzu(list, now, rss = []) {
     eyni.push(x);
   }
   const sahib = eyni.filter(x => x.sahib).sort((a, b) => ilkVaxt(b, now, b._ilk, rss) - ilkVaxt(a, now, a._ilk, rss));
-  if (sahib.length) return { list: sahib, ehtiyat: false };
   const xeber = eyni.filter(xeberdir);
   const teze = xeber.filter(x => tezePenceresinde(yas(x)));
-  const tezeAz = teze.filter(x => azHadise(x) === true);
+  const tezeAz = teze.filter(x => azHadise(x) === true || x.az === true);
+  const pay = state ? azPay(state) : { lazim: true };
+  if (tezeAz.length && pay.lazim) return { list: tezeAz, ehtiyat: false };
+  if (sahib.length) return { list: sahib, ehtiyat: false };
   if (tezeAz.length) return { list: tezeAz, ehtiyat: false };
   if (teze.length) return { list: teze, ehtiyat: false };
   const enTeze = [...xeber].sort((a, b) => yas(a) - yas(b))[0];
@@ -212,7 +237,10 @@ function siraQur(list, state, now) {
   const pay = azPay(state);
   let hovuz = list;
   if (pay.lazim) {
-    const on = list.filter(x => x.sahib || havadir(x) || azHadise(x) === true);
+    const on = list.filter(x => !x.sahib && (havadir(x) || azHadise(x) === true));
+    if (on.length) hovuz = on;
+  } else {
+    const on = list.filter(x => x.sahib || havadir(x));
     if (on.length) hovuz = on;
   }
   const ceza = x => (hecm(state, now, { tecili: x._tecili, sahib: Boolean(x.sahib), kino: Boolean(x.kino) }) ? 1 : 0) + (x.kino && kinoYeri(state, now) ? 1 : 0);
@@ -221,6 +249,6 @@ function siraQur(list, state, now) {
 }
 module.exports = {
   TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, GUNDE, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
-  xeberdir, baku, eyniBasliq, azBasliq, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, gunSay, hecm, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
+  xeberdir, baku, eyniBasliq, eyniMovzu, azBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, gunSay, hecm, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
   azMenbe, azHadise, havadir, havaKohne, avtomatik, tesdiqSan, azPay, pilleOf, siraQur,
 };

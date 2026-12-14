@@ -175,6 +175,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     const t = Date.parse(it?.t || "");
     const tezePost = Number.isFinite(t) && now - t <= pencerDeq * 60e3;
     // Bot növbəsi (sahib-novbe) gözləyən tapşırıqdır: yaşı 3 saatı keçsə də götürülür.
+    if (it?.edildi) return;
     if (!(budaq || yeni || yeniden || tezePost)) return;
     const a = sahibAday(it);
     if (!a || out.some(x => x.id === a.id)) return;
@@ -217,6 +218,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     try { VK = require("../video-kanal.cjs"); } catch (e) { log(`v2 fetch: kanal siyahısı oxunmadı (${String(e.message || e).slice(0, 80)})`); }
     for (const m of tgKanallar) isler.push((async () => {
       const r = await f(`https://t.me/s/${m.kanal}`, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)", referer: "https://t.me/" }, signal: qisa() }).catch(() => null);
+      if (r?.ok) say.tgCavab = (say.tgCavab || 0) + 1;
       if (!r?.ok || signal.aborted || typeof r.text !== "function") return;
       const info = VK ? VK.tgKanal(String(await r.text().catch(() => "")).slice(0, 500000)) : null;
       if (info?.kanal && String(info.kanal).toLowerCase() !== String(m.kanal).toLowerCase()) { log(`v2 skip: tg-${m.kanal} — kanal saytın adı deyil`); return; }
@@ -282,7 +284,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   if (timer) clearTimeout(timer);
   const sirali = secSira(out, now, 4);
   const dord = sirali.filter(a => { const t = Date.parse(a.publishedAt || ""); return t > 0 && now >= t && now - t <= 4 * 60e3; }).length;
-  log(`v2 fetch: tg ${say.tg}/${say.tgKanal} kanal, ig ${say.igCavab || 0}/${say.igHesab} hesab, video ${say.ig}${say.igXeta ? ` (${say.igXeta})` : ""}${say.igUrlYox ? `, ig ünvansız ${say.igUrlYox}` : ""}, x ${say.x} (isti ${say.xHesab}), 4 dəq ${dord}, rss ${say.rss}`);
+  log(`v2 fetch: tg ${say.tgCavab || 0}/${say.tgKanal} kanal, video ${say.tg}, ig ${say.igCavab || 0}/${say.igHesab} hesab, video ${say.ig}${say.igXeta ? ` (${say.igXeta})` : ""}${say.igUrlYox ? `, ig ünvansız ${say.igUrlYox}` : ""}, x ${say.x} (isti ${say.xHesab}), 4 dəq ${dord}, rss ${say.rss}`);
   if (signal?.aborted) log("v2 fetch: seçim vaxtı bitdi, gələn namizədlərlə davam");
   return { namized: sirali, rss, say };
 }
@@ -303,4 +305,78 @@ function xIstiler(root) {
     return list;
   } catch { return [{ a: "Reportaj_biz", n: "Reportaj", m: "xeber" }]; }
 }
-module.exports = { urlOlur, reelsOxu, sahibFayl, rssOxu, xAday, sahibAday, sahibBudaq, tgAday, igAday, igHtml, igNomre, igSifirla, topla, tekrarSil, secSira, eyniHadise, telegramKanallar, instagramKanallar, xIstiler };
+let arxivKes = null;
+async function sahibKohne(env, f = globalThis.fetch) {
+  if (arxivKes) return arxivKes;
+  const token = env.GH_TOKEN || env.GITHUB_TOKEN;
+  if (!token || typeof f !== "function") return [];
+  const repo = env.GITHUB_REPOSITORY || "8ulduz/8ulduz";
+  const headers = { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "user-agent": "8ulduz-video-v2" };
+  const siyah = await f(`https://api.github.com/repos/${repo}/actions/artifacts?name=video-novbe&per_page=5`, { headers, signal: AbortSignal.timeout(8000) }).catch(() => null);
+  const j = siyah?.ok ? await siyah.json().catch(() => null) : null;
+  const a = (j?.artifacts || []).find(x => x && !x.expired && x.name === "video-novbe");
+  if (!a?.id) return [];
+  const zip = await f(`https://api.github.com/repos/${repo}/actions/artifacts/${a.id}/zip`, { headers, signal: AbortSignal.timeout(15000) }).catch(() => null);
+  if (!zip?.ok || typeof zip.arrayBuffer !== "function") return [];
+  let ids = [];
+  try {
+    const { zipFayl } = require("../video-paket-oxu.cjs");
+    const buf = Buffer.from(await zip.arrayBuffer());
+    const sq = JSON.parse(zipFayl(buf, "novbe.json")).sq || {};
+    ids = Object.keys(sq).filter(id => Number(sq[id]?.s) && sq[id]?.nets);
+  } catch { ids = []; }
+  arxivKes = ids;
+  return ids;
+}
+function videoBasliqlar(root) {
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(root, "data/video.json"), "utf8"));
+    return (j.items || []).filter(x => /8ulduz/i.test(x.channel || "")).map(x => ({ title: x.title, link: x.url || "" }));
+  } catch { return []; }
+}
+async function evvelPaylasilib(x, { env = process.env, fetch: f = globalThis.fetch, root = path.resolve(__dirname, "../../..") } = {}) {
+  const Q = require("./qayda.cjs");
+  const ad = `${x.title || ""} ${x.text || ""}`;
+  const yerli = videoBasliqlar(root).find(v => Q.eyniMovzu(ad, v.title));
+  if (yerli) return { link: yerli.link, haradan: "video.json" };
+  const token = env.FB_PAGE_TOKEN, page = env.FB_PAGE_ID;
+  if (!token || !page || typeof f !== "function") return null;
+  const ver = env.FB_GRAPH_VERSION || "v21.0";
+  const sor = async u => { const r = await f(u, { signal: AbortSignal.timeout(8000) }).catch(() => null); return r?.ok ? r.json().catch(() => null) : null; };
+  const vid = await sor(`https://graph.facebook.com/${ver}/${encodeURIComponent(page)}/videos?fields=description,permalink_url,length&limit=25&access_token=${encodeURIComponent(token)}`);
+  for (const v of vid?.data || []) {
+    if (Q.eyniMovzu(ad, v.description || "")) return { link: v.permalink_url || `https://www.facebook.com/${page}/videos/${v.id || ""}`, haradan: "facebook" };
+  }
+  const ig = env.IG_USER_ID;
+  if (ig) {
+    const media = await sor(`https://graph.facebook.com/${ver}/${encodeURIComponent(ig)}/media?fields=caption,permalink&limit=25&access_token=${encodeURIComponent(token)}`);
+    for (const m of media?.data || []) {
+      if (Q.eyniMovzu(ad, m.caption || "")) return { link: m.permalink || "", haradan: "instagram" };
+    }
+  }
+  return null;
+}
+async function novbeBitir(env, f, ids) {
+  const token = env.GH_TOKEN || env.GITHUB_TOKEN;
+  const lazım = [...new Set((ids || []).map(String).filter(Boolean))];
+  if (!token || !lazım.length || typeof f !== "function") return false;
+  const repo = env.GITHUB_REPOSITORY || "8ulduz/8ulduz";
+  const url = `https://api.github.com/repos/${repo}/contents/video-sahib.json`;
+  const headers = { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "content-type": "application/json", "user-agent": "8ulduz-video-v2" };
+  for (let c = 0; c < 3; c++) {
+    const varOlan = await f(`${url}?ref=sahib-novbe`, { headers, signal: AbortSignal.timeout(8000) }).catch(() => null);
+    if (!varOlan?.ok) return false;
+    const evvel = await varOlan.json().catch(() => null);
+    let j;
+    try { j = JSON.parse(Buffer.from(String(evvel?.content || "").replace(/\n/g, ""), "base64").toString("utf8")); } catch { return false; }
+    const set = new Set(lazım);
+    let deyis = 0;
+    for (const it of j.items || []) if (set.has(String(it.id)) && !it.edildi) { it.edildi = 1; deyis++; }
+    if (!deyis) return true;
+    const put = await f(url, { method: "PUT", headers, body: JSON.stringify({ message: "Sahibin paylaşılmış növbəsi bağlandı", content: Buffer.from(JSON.stringify(j)).toString("base64"), sha: evvel.sha, branch: "sahib-novbe" }), signal: AbortSignal.timeout(8000) }).catch(() => null);
+    if (put?.status === 200 || put?.status === 201 || put?.ok) return true;
+    if (put?.status !== 409) return false;
+  }
+  return false;
+}
+module.exports = { urlOlur, reelsOxu, sahibFayl, rssOxu, xAday, sahibAday, sahibBudaq, tgAday, igAday, igHtml, igNomre, igSifirla, topla, tekrarSil, secSira, eyniHadise, telegramKanallar, instagramKanallar, xIstiler, sahibKohne, evvelPaylasilib, novbeBitir };

@@ -330,21 +330,16 @@ function hashtagsOf(m) {
   return [...new Set([...own, ...videonunDili(m).youtube.hashtaglar])].join(" ");
 }
 const abuneLine = m => { const D = videonunDili(m); return fmt(D.youtube.abune, { ved: (D.abune[kindOf(m)] || D.abune.xeber).ved, kanal: D.youtube.kanal }); };
-function descriptionOf(m, link = linkOf(m)) {
-  // Xülasə; yoxdursa videodakı izahın (text) əvvəli.
-  const D = videonunDili(m), Yt = D.youtube;
-  const k = kindOf(m), title = clean(m.title), pick = [m.summary, m.text].map(clean).find(x => x && x !== title) || "";
-  const sum = pick ? cut(pick, pick === clean(m.summary) ? 1500 : 600) : "";
+function descriptionOf(m) {
+  const k = kindOf(m);
   const items = (Array.isArray(m.items) ? m.items : []).filter(x => clean(x?.title)).slice(0, 10);
   const list = k === "icmal" && items.length ? items.map((x, i) => `${i + 1}. ${cut(x.title, 140)}`).join("\n") : "";
-  const src = k === "icmal" ? [] : [...new Set([m.source, ...items.map(x => x.source)].map(clean).filter(Boolean))].slice(0, 5);
-  // Keçid ilk sətirdədir (sahib, 2026-11-29): YouTube təsvirin yalnız başını göstərir, qalanı «daha çox» altındadır.
-  const head = fmt(Yt.etrafli, { link });
-  // «Mənbə: …» sətri yalnız VIDEO_MENBE=1 olanda (sahib, 2026-11-29: «heç harda saxlama»); mənbə qaydası süzgəci (policyReason) dəyişmir.
-  const tail = [abuneLine(m), src.length && process.env.VIDEO_MENBE === "1" ? fmt(Yt.menbe, { adlar: src.join(", ") }) : "", Yt.tagline, hashtagsOf(m)].filter(Boolean).join("\n\n");
-  const body = [sum, list].filter(Boolean).join("\n\n");
-  const room = DESC_MAX - Buffer.byteLength(noAngle(`${head}\n\n${tail}`)) - 4;
-  return noAngle([head, body ? cutBytes(body, room) : "", tail].filter(Boolean).join("\n\n"));
+  let yaz = "";
+  try { yaz = require("./v2/qayda.cjs").yazi(m); } catch { yaz = ""; }
+  const tail = [hashtagsOf(m)].filter(Boolean).join("\n\n");
+  const body = [yaz, list].filter(Boolean).join("\n\n");
+  const room = DESC_MAX - Buffer.byteLength(noAngle(tail)) - 4;
+  return noAngle([body ? cutBytes(body, room) : "", tail].filter(Boolean).join("\n\n"));
 }
 // Teqlər: YouTube-un sayma qaydası ilə cəmi ≤ 500 (vergül 1, boşluqlu teq +2 dırnaq).
 function tagsOf(m) {

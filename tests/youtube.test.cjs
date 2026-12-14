@@ -123,11 +123,10 @@ test("youtube: an own vertical video goes up once as a public Short with the sit
   assert.equal(meta.snippet.categoryId, "25");
   assert.equal(meta.snippet.defaultLanguage, "az");
   assert.match(meta.snippet.title, /^Bakıda yeni metro stansiyası açılır/);
-  assert.ok(meta.snippet.description.includes(`Ətraflı: https://www.8ulduz.az/${NEWS}?h=26112211`), meta.snippet.description);
-  // Sahib, 2026-11-29 («heç harda saxlama»): təsvirdə «Mənbə: …» yoxdur; VIDEO_MENBE=1 olanda qayıdır. Mənbə qaydası süzgəci dəyişmir.
+  assert.doesNotMatch(meta.snippet.description, /https?:\/\//, meta.snippet.description);
   assert.doesNotMatch(meta.snippet.description, /Mənbə:|APA/);
   process.env.VIDEO_MENBE = "1";
-  try { assert.match(Y.descriptionOf({ ...meta.snippet, source: "APA", kind: "xeber", text: "Mətn." }, "https://www.8ulduz.az/"), /Mənbə: APA/); }
+  try { assert.doesNotMatch(Y.descriptionOf({ ...meta.snippet, source: "APA", kind: "xeber", text: "Mətn." }), /https?:\/\/|Mənbə:/); }
   finally { delete process.env.VIDEO_MENBE; }
   assert.match(meta.snippet.description, /#metro #Bakı #8ulduz #xəbərlər #Shorts$/);
   assert.ok(meta.snippet.tags.includes("8ulduz") && meta.snippet.tags.includes("gündəm") && meta.snippet.tags.includes("metro"));
@@ -230,7 +229,7 @@ test("youtube: the daily weather video links the same page every day — only it
   const yt = youtube({ items: () => new Response(JSON.stringify({ items: [yesterday] }), { status: 200 }) });
   const { res } = await go(dir, yt);
   assert.equal(res.posted.length, 1, "dünənki hava videosunun keçidi bugünkünü saxlamır");
-  assert.ok(initBody(yt).snippet.description.includes("Ətraflı: https://8ulduz.az/bolme/hava/"));
+  assert.doesNotMatch(initBody(yt).snippet.description, /https?:\/\//);
   assert.ok(initBody(yt).snippet.tags.includes("hava proqnozu"));
   // Eyni günün videosu (eyni başlıq) ikinci dəfə getmir.
   const dir2 = tmp(); video(dir2, "hava-2026-11-24", { ...hava, title: yesterday.snippet.title });
@@ -357,7 +356,8 @@ test("youtube: daily limit and spacing — but the digest and the test video ski
   const r2 = await go8(dir2, yt2, { state: busy() });   // icmal standartda YouTube-a getmir (2026-11-29): go8 hamısını açır
   assert.equal(r2.res.posted.length, 1, "icmal ara gözləmir");
   const d = initBody(yt2).snippet.description;
-  assert.ok(d.startsWith("Ətraflı: https://8ulduz.az/icmal/2026-11-22-seher/\n\nStansiya sabah sərnişin qəbul edəcək.\n\n1. Birinci xəbər\n2. İkinci xəbər\n\n"), d);
+  assert.ok(d.includes("1. Birinci xəbər\n2. İkinci xəbər"), d);
+  assert.doesNotMatch(d, /https?:\/\//);
   assert.ok(!/Mənbə:/.test(d), "icmalda mənbə siyahısı yoxdur");
   assert.ok(initBody(yt2).snippet.tags.includes("günün icmalı"));
   const full = { posted: Object.fromEntries(Array.from({ length: 8 }, (_, i) => [`old${i}`, { t: sec - 600 * (i + 1), v: `v${i}` }])) };
@@ -387,7 +387,7 @@ test("youtube: the test video is uploaded private and is never matched by title"
   const { res } = await go(dir, yt, { state: { last: NOW / 1000 - 60 } });
   assert.deepEqual(res.posted, [["sinaq-1", "vid123"]]);
   assert.equal(initBody(yt).status.privacyStatus, "private");
-  assert.ok(initBody(yt).snippet.description.includes("Ətraflı: https://8ulduz.az/"));
+  assert.doesNotMatch(initBody(yt).snippet.description, /https?:\/\//);
 });
 
 test("youtube: title, description and tags always fit YouTube's limits and carry no < >", () => {
@@ -398,7 +398,7 @@ test("youtube: title, description and tags always fit YouTube's limits and carry
   assert.ok(r.snippet.title.length <= Y.TITLE_MAX && r.snippet.title.length > 50, r.snippet.title);
   assert.ok(!/[<>]/.test(r.snippet.title + r.snippet.description + r.snippet.tags.join(",")));
   assert.ok(Buffer.byteLength(r.snippet.description) <= Y.DESC_MAX, `${Buffer.byteLength(r.snippet.description)} bayt`);
-  assert.ok(r.snippet.description.includes(`Ətraflı: https://www.8ulduz.az/${NEWS}?h=26112209`), "uzun xülasədə də keçid qalır");
+  assert.doesNotMatch(r.snippet.description, /https?:\/\//);
   assert.ok(r.snippet.description.endsWith("#Shorts"));
   assert.ok(tagCost(r.snippet.tags) <= Y.TAGS_MAX, `teqlər ${tagCost(r.snippet.tags)}`);
   assert.ok(r.snippet.tags.every(t => t.length <= 30));
@@ -406,13 +406,10 @@ test("youtube: title, description and tags always fit YouTube's limits and carry
   const ic = Y.resourceOf({ id: "icmal-2026-11-22-axsam", own: true, title: "Axşam icmalı", summary: "şəçğıöü ".repeat(300),
     items: Array.from({ length: 10 }, (_, i) => ({ title: `${i} ` + "ğşçəıöü ".repeat(30) })) }, Y.options({})).snippet.description;
   assert.ok(Buffer.byteLength(ic) <= Y.DESC_MAX && Buffer.byteLength(ic) > 4500, `${Buffer.byteLength(ic)} bayt`);
-  assert.ok(ic.includes("Ətraflı: https://8ulduz.az/icmal/2026-11-22-axsam/") && ic.endsWith("#Shorts"));
+  assert.ok(ic.endsWith("#Shorts") && !/https?:\/\//.test(ic));
   assert.deepEqual(r.snippet.tags.slice(0, 9), ["8ulduz", "8 ulduz", "səkkiz ulduz", "səkkizulduz", "8ulduz.az", "xəbər", "xəbərlər", "son xəbərlər", "Azərbaycan xəbərləri"],
     "«8 ulduz», «səkkiz ulduz», «səkkizulduz» axtarışı da tapsın");
-  assert.ok(r.snippet.description.includes("8ulduz.az — 8 Ulduz (Səkkiz Ulduz) xəbər saytı: "), "təsvirdə bütün yazılışlar");
-  // Abunə çağırışı (sahib, 2026-11-25): keçid sətrindən sonra, növün vədi ilə; kanal keçidi abunə pəncərəsi ilə açılır.
-  assert.ok(r.snippet.description.includes("\n\nDünyanın 8 tərəfindən xəbərlər — abunə olun: https://www.youtube.com/@8ULDUZ?sub_confirmation=1\n\n"), r.snippet.description);
-  assert.ok(Y.descriptionOf({ id: "hava-2026-11-25", kind: "hava", title: "Hava" }).includes("Hava proqnozu hər gün — abunə olun: "));
+  assert.doesNotMatch(r.snippet.description, /https?:\/\/|abunə olun:/);
   assert.deepEqual(Y.VED, Object.fromEntries(Object.entries(require("../.github/scripts/video-xeber.cjs").ABUNE).map(([k, v]) => [k, v.ved])), "vəd videodakı ilə eynidir");
   // Keçid yalnız saytın özünə: video modulunun verdiyi başqa sayt ünvanı işlədilmir.
   assert.equal(Y.linkOf({ id: "abc", kind: "hava", url: "https://evil.example/x" }), "https://8ulduz.az/");
@@ -491,7 +488,8 @@ test("youtube: the video module's artifact (video.mp4 + video.json, next to xebe
   const res = await Y.run({ videos, env: KEYS, now: NOW, fetch: yt.fetch, state: {}, log: s => logs.push(s), policy: a => loadApp(root).policyViolation(a) });
   assert.deepEqual(res.posted, [[id, "vid123"]], logs.join("\n"));
   const d = initBody(yt).snippet.description;
-  assert.ok(d.startsWith("Ətraflı: https://www.8ulduz.az/9fa597ae98cb32a9?h=26112210\n\nParkda 500 ağac əkilib. Giriş pulsuzdur."), d);
+  assert.ok(d.startsWith("Bakıda yeni park açıldı\n\nParkda 500 ağac əkilib. Giriş pulsuzdur."), d);
+  assert.doesNotMatch(d, /https?:\/\//);
 });
 
 // youtube.yml «sinaq-video» işi: ffmpeg ilə hazırlanmış əsl 9:16 video oxunur və saxta YouTube-a tam göndərilir.
@@ -546,11 +544,10 @@ test("youtube: local stories go first when a cycle has several files", async () 
   assert.deepEqual(res.posted.map(p => p[0]), ["l1"], "daha köhnə olsa da yerli hadisə öndədir");
 });
 
-test("youtube: the description's first line is the site link", () => {
-  for (const m of [{ id: NEWS, title: "Bakıda tıxac", summary: "Uzun xülasə.", publishedAt: "2026-11-22T11:20:00Z", source: "APA" },
+test("youtube: the description has no link", () => {
+  for (const m of [{ id: NEWS, title: "Bakıda tıxac var", summary: "Uzun xülasə.", publishedAt: "2026-11-22T11:20:00Z", source: "APA" },
     { id: "hava-2026-11-29", kind: "hava", title: "Hava proqnozu", summary: "Buludlu." }, { id: "x1", kind: "x", title: "Video", url: "https://8ulduz.az/#/videolent" }]) {
-    const first = Y.descriptionOf(m).split("\n")[0];
-    assert.match(first, /^Ətraflı: https:\/\/(www\.)?8ulduz\.az\//, first);
+    assert.doesNotMatch(Y.descriptionOf(m), /https?:\/\//);
   }
 });
 
