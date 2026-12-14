@@ -283,6 +283,36 @@ test("42 telegram kanalı, 15 instagram və Reportaj paralel soruşulur", async 
   assert.equal(urls.filter(u => u.includes("graph.facebook.com")).length >= 15, true);
 });
 
+test("istifadəçi adı eyni olanda Telegram videosu qalır", async () => {
+  const dir = tmp();
+  fs.mkdirSync(path.join(dir, ".github"), { recursive: true });
+  fs.writeFileSync(path.join(dir, ".github/video-kanal.json"), JSON.stringify({ telegram: [{ kanal: "yenicagaz", ad: "Basqa ad" }], instagram: [] }));
+  fs.writeFileSync(path.join(dir, ".github/x-isti-hesablar.json"), JSON.stringify({ hesablar: [] }));
+  const html = `<div class="tgme_channel_info_header_username">@yenicagaz</div><div class="tgme_channel_info_header_title">Yeni Çağ Media</div><div class="tgme_widget_message" data-post="yenicagaz/9"><video src="https://cdn4.telesco.pe/file/abc"></video><time datetime="${new Date().toISOString()}"></time></div>`;
+  const f = async url => String(url).includes("t.me/s/yenicagaz")
+    ? { ok: true, status: 200, text: async () => html }
+    : { ok: false, status: 404, text: async () => "", json: async () => ({}) };
+  const p = await M.topla({ root: dir, env: {}, fetch: f, now: Date.now(), budceMs: 3000, log() {} });
+  assert.ok(p.namized.some(a => a.id === "tg-yenicagaz/9"));
+});
+
+test("vəziyyət yalnız video-v2-durum budağına və vaxt həddi ilə yazılır", async () => {
+  const calls = [];
+  const f = async (url, opt = {}) => {
+    assert.ok(opt.signal, "sorğunun vaxt həddi var");
+    const method = opt.method || "GET";
+    const branch = opt.body ? JSON.parse(opt.body).branch : "";
+    calls.push({ url: String(url), method, branch });
+    if (String(url).includes("/git/ref/heads/video-v2-durum")) return { ok: true, status: 200, json: async () => ({}) };
+    if (method === "PUT") return { ok: true, status: 201, json: async () => ({}) };
+    return { ok: false, status: 404, json: async () => ({ message: "Not Found" }) };
+  };
+  const r = await D.durumYaz({ GITHUB_ACTIONS: "true", GITHUB_TOKEN: "tokentokentoken", VIDEO_V2_REPO: "8ulduz/8ulduz" }, "v2 fetch: tg 1/1 kanal", f);
+  assert.equal(r.ok, true);
+  assert.ok(calls.some(c => c.method === "PUT" && c.branch === "video-v2-durum"));
+  assert.equal(calls.some(c => c.method === "PUT" && c.branch === "main"), false);
+});
+
 test("seçim şəbəkəni gözləmir və eyni ünvana təkrar sorğu vurmur", async () => {
   const urls = [];
   const f = (url, opts = {}) => new Promise((_, rej) => {

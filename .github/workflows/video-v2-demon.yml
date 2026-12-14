@@ -19,7 +19,7 @@ permissions:
 
 concurrency:
   group: video-v2-demon
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   demon:
@@ -58,6 +58,7 @@ jobs:
           VIDEO_V2_DIR: video-v2-out
           VIDEO_V2_OMUR_MS: "20700000"
           VIDEO_V2_REPO: 8ulduz/8ulduz
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_SAY_FAYL: .video-v2/gemini.json
           GEMINI_TEZ: "1"
           YAZI_MODEL: small

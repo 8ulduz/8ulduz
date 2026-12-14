@@ -141,7 +141,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
       const r = await f(`https://t.me/s/${m.kanal}`, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)", referer: "https://t.me/" }, signal: qisa() }).catch(() => null);
       if (!r?.ok || signal.aborted || typeof r.text !== "function") return;
       const info = VK ? VK.tgKanal(String(await r.text().catch(() => "")).slice(0, 500000)) : null;
-      if (info?.kanal && VK && !VK.bizimdir(info, m)) { log(`v2 skip: tg-${m.kanal} — kanal saytın adı deyil`); return; }
+      if (info?.kanal && String(info.kanal).toLowerCase() !== String(m.kanal).toLowerCase()) { log(`v2 skip: tg-${m.kanal} — kanal saytın adı deyil`); return; }
       for (const p of info?.postlar || []) {
         if (String(p.kanal || "").toLowerCase() !== String(m.kanal).toLowerCase()) continue;
         if (!p.at || now - p.at > pencerDeq * 60e3 || p.at - now > 10 * 60e3) continue;

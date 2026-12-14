@@ -8,7 +8,7 @@ const Q = require("./qayda.cjs");
 const H = require("./hal.cjs");
 const { boru } = require("./boru.cjs");
 const K = require("./kecid.cjs");
-const { setir } = require("./log.cjs");
+const { setir, gizle } = require("./log.cjs");
 
 const SERI = 3;
 function yaxsiQuru(h) {
@@ -82,21 +82,29 @@ async function durumYaz(env, s, f = globalThis.fetch) {
   if (!vacib && Date.now() - sonDurum < 45000) return;
   sonDurum = Date.now();
   const token = String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim();
-  if (!token) return;
+  if (!token) {
+    if (env.GITHUB_ACTIONS === "true") console.log("::notice::v2 durum: GitHub açarı yoxdur");
+    return { ok: false, sebeb: "açar yoxdur" };
+  }
   const repo = env.VIDEO_V2_REPO || "8ulduz/8ulduz";
   const setr = String(s).replace(/\s+/g, " ").slice(0, 500);
   try {
-    const varOlan = await f(`https://api.github.com/repos/${repo}/contents/${DURUM}?ref=video-v2-durum`, { headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "user-agent": "8ulduz-video-v2" } });
+    const varOlan = await f(`https://api.github.com/repos/${repo}/contents/${DURUM}?ref=video-v2-durum`, { headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "user-agent": "8ulduz-video-v2" }, signal: AbortSignal.timeout(8000) });
     const evvel = varOlan.ok ? await varOlan.json().catch(() => ({})) : {};
     let kohne = "";
     if (evvel.content) { try { kohne = Buffer.from(String(evvel.content).replace(/\n/g, ""), "base64").toString("utf8"); } catch { kohne = ""; } }
     const metn = `${kohne}${setr}\n`.split("\n").filter(Boolean).slice(-40).join("\n") + "\n";
-    await K.metnYaz(f, token, repo, DURUM, metn, "Video v2 vəziyyəti");
-  } catch { /* vəziyyət yazılmasa da dövrə davam edir */ }
+    const r = await K.metnYaz(f, token, repo, DURUM, metn, "Video v2 vəziyyəti", { yalnizBudaq: true });
+    if (!r?.ok && env.GITHUB_ACTIONS === "true") console.log(`::notice::v2 durum: yazılmadı HTTP ${r?.status || "?"} ${gizle(r?.sebeb || "", env).slice(0, 140)}`);
+    return r || { ok: false };
+  } catch (e) {
+    if (env.GITHUB_ACTIONS === "true") console.log(`::notice::v2 durum: yazılmadı ${gizle(e.message || e, env).slice(0, 140)}`);
+    return { ok: false, sebeb: String(e.message || e).slice(0, 140) };
+  }
 }
 function jurnal(env, s) {
   console.log(s);
-  if (env.GITHUB_ACTIONS === "true" && /v2 (post|gecikme|canli|seri|geri|kecid|varis):/.test(s)) console.log(`::notice::${String(s).replace(/\n/g, " ").slice(0, 400)}`);
+  if (env.GITHUB_ACTIONS === "true" && /v2 (post|gecikme|canli|seri|geri|kecid|varis|fetch|sec|secim|durum):/.test(s)) console.log(`::notice::${String(s).replace(/\n/g, " ").slice(0, 400)}`);
   return durumYaz(env, s);
 }
 async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s), indi = Date.now, gozle: gozleFn = gozle, dayan = () => false, bir = null, varis = novbeti, fetch: f } = {}) {
@@ -125,7 +133,7 @@ async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s)
   return { ok: false, sebeb: dayan() ? "dayandı" : "ömür yoxdur" };
 }
 async function main() {
-  await durumYaz(process.env, "v2 sec: demon başladı");
+  void jurnal(process.env, "v2 sec: demon başladı");
   const fayl = process.env.VIDEO_V2_HAL || (process.env.GITHUB_ACTIONS === "true" ? path.join(process.cwd(), ".video-v2/state.json") : "/var/lib/8ulduz-video/state.json");
   const dir = process.env.VIDEO_V2_DIR || (process.env.GITHUB_ACTIONS === "true" ? path.join(process.cwd(), "video-v2-out") : path.join(process.cwd(), "video-v2-out"));
   let dayanBay = false;
@@ -134,4 +142,4 @@ async function main() {
   await dovrler({ env: process.env, fayl, dir, dayan: () => dayanBay });
 }
 if (require.main === module) main().catch(e => { console.error(`v2: ${String(e.message || e).slice(0, 300)}`); process.exitCode = 1; });
-module.exports = { birDovr, yaxsiQuru, gozle, dovrler, omurMs, novbeti, SERI, OMUR_MS };
+module.exports = { birDovr, yaxsiQuru, gozle, dovrler, omurMs, novbeti, durumYaz, SERI, OMUR_MS };
