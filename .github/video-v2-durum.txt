@@ -1,13 +1,3 @@
-v2 skip: tg-oxuaze/203497 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: 2132496507836174694 — köhnə xəbər: ilk dərc 182 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-oxuaze/203495 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: tg-mediaaznews/217979 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: 2132461055221579853 — təhlükəsizlik rəddi yapışıqdır (qan)
-v2 skip: tg-reportnewsaz/197880 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: 2132458377963770093 — köhnə xəbər: ilk dərc 1253 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-gencexeberaz/38266 — eyni video 33 dəq əvvəl
-v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
-v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq)
 v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 mix: az 2/10 (hədd 6/10)
@@ -38,3 +28,13 @@ v2 mix: az 2/10 (hədd 6/10)
 v2 az: 8 namizəd: tg-oxuaze/203497 13dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-oxuaze/203495 21dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2132475157679612408 102dəq keçdi | tg-reportnewsaz/197880 166dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-lent_az/84593 240dəq keçdi | tg-ikisahil/50829 253dəq keçdi | tg-gencexeberaz/38266 289dəq eyni video 34 dəq əvvəl | 2130679859773059308 7236dəq keçdi
 v2 sec: demon başladı
 v2 az: yapışıq siyasi açıldı (31): tg-mediaaznews/217938: xarici mənbədən Azərbaycan və ya rəhbərlik | tg-mediaaznews/217951: xarici mənbədən Azərbaycan və ya rəhbərlik | tg-gencexeberaz/38260: xarici mənbədən Azərbaycan və ya rəhbərlik | tg-gencexeberaz/38261: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-18129611704708652: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-18142100740644028: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-18020132381969924: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-17922094299499752: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-18137972665773841: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-17940627777409689: xarici mənbədən Azərbaycan və ya rəhbərlik | tg-oxu24/9834: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-17982506565169725: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-17918059722481853: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-18405599170202635: xarici mənbədən Azərbaycan və ya rəhbərlik | tg-mediaaznews/217965: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-17913914283569913: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-18119123666147505: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-17873579613661367: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-18104579291672112: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-18238564633326243: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-17959279662039748: xarici mənbədən Azərbaycan və ya rəhbərlik | tg-reportnewsaz/197880: xarici mənbədən Azərbaycan və ya rəh
+v2 fetch: sahib növbəsi 52
+v2 fetch: tg 42/42 kanal, video 23, ig 13/15 hesab, video 9 (milli.az.resmi 400 110 Invalid user id), ig ünvansız 11, x 14 (isti 13), 4 dəq 1, rss 692
+v2 fetch: 54 namizəd (sahib 16, x 14, tg 23, ig 9, rss 692)
+v2 skip: tg-gencexeberaz/38266 — eyni video 35 dəq əvvəl
+v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq: İnsanın palma ağacının başında təhlükəli vəziyyətdə hündürlükdən yıxılma riski olması uşaqlara və insanlara pis nümunədir.)
+v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
+v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi: Görüntü Azərbaycan Respublikasının rəhbərliyinə yönəlmiş siyasi kontekstli montajdır.)
+v2 mix: az 2/10 (hədd 6/10)
+v2 az: 12 namizəd (keçdi 11, eyni 1): ig-18192281701419089 6dəq keçdi | tg-oxuaze/203497 15dəq keçdi | tg-oxuaze/203495 23dəq keçdi | ig-18113703743580111 34dəq keçdi | ig-18320657473303736 53dəq keçdi | 2132475157679612408 103dəq keçdi | ig-18238564633326243 161dəq keçdi | tg-reportnewsaz/197880 167dəq keçdi | tg-lent_az/84593 241dəq keçdi | tg-ikisahil/50829 254dəq keçdi | tg-gencexeberaz/38266 290dəq eyni video 35 dəq əvvəl | 2130679859773059308 7237dəq keçdi
