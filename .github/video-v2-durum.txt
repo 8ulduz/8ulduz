@@ -1,7 +1,3 @@
-v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
-v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi: Görüntü Azərbaycan Respublikasının rəhbərliyinə yönəlmiş siyasi kontekstli montajdır.)
-v2 mix: az 6/10 (hədd 6/10)
-v2 az: 11 namizəd (keçdi 3, eyni 4, təhlükəsizlik 1, köhnə 3): tg-bizimmedia/132920 4dəq keçdi | tg-fanat_az/32124 9dəq eyni video 8 dəq əvvəl | tg-xqazeti/42225 11dəq eyni video 10 dəq əvvəl | tg-azertacnews/57093 13dəq keçdi | tg-bakutvxeber/138295 15dəq eyni video 14 dəq əvvəl | tg-oxuaze/203497 40dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | tg-oxuaze/203495 48dəq eyni video 18 dəq əvvəl | 2132475157679612408 129dəq keçdi | tg-reportnewsaz/197880 193dəq köhnə xəbər: ilk dərc 193 dəq əvvəl (hədd 180 dəq) | tg-ikisahil/50829 280dəq köhnə xəbər: ilk dərc 280 dəq əvvəl (hədd 180 dəq) | tg-gencexeberaz/38266 316dəq köhnə xəbər: ilk dərc 316 dəq əvvəl (hədd 180 dəq)
 v2 sahib: 9 növbədə, təzə 0
 v2 secim: 5719 ms — gələn 65, blok 3, köhnə 5, təkrar 6, sahib 9, təcili 2, az 0, dünya 40, geniş 0, 4dəq-az 0, kvota-az 0
 v2 sec: 2129477512694473003 — sahib sahib
@@ -38,3 +34,7 @@ v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi: Görüntü Azərbaycan Respublikasının rəhbərliyinə yönəlmiş siyasi kontekstli montajdır.)
 v2 mix: az 5/10 (hədd 6/10)
 v2 az: 17 namizəd (keçdi 11, eyni 5, təhlükəsizlik 1): tg-olkeaz/17323 1dəq keçdi | ig-18151224343577601 11dəq keçdi | tg-fanat_az/32124 15dəq eyni video 14 dəq əvvəl | tg-xqazeti/42225 17dəq eyni video 15 dəq əvvəl | tg-azertacnews/57093 18dəq keçdi | tg-bakutvxeber/138295 20dəq eyni video 20 dəq əvvəl | tg-azertacnews/57092 26dəq eyni video 25 dəq əvvəl | ig-18032356709697139 27dəq keçdi | ig-18192281701419089 37dəq keçdi | tg-oxuaze/203497 46dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | tg-oxuaze/203495 54dəq eyni video 24 dəq əvvəl | ig-18113703743580111 65dəq keçdi | ig-18320657473303736 84dəq keçdi | 2132475157679612408 135dəq keçdi | tg-reportnewsaz/197880 198dəq keçdi | tg-ikisahil/50829 285dəq keçdi | tg-gencexeberaz/38266 321dəq keçdi
+v2 sahib: 8 növbədə, təzə 0
+v2 secim: 6068 ms — gələn 63, blok 3, köhnə 2, təkrar 8, sahib 8, təcili 2, az 3, dünya 37, geniş 0, 4dəq-az 1, kvota-az 0
+v2 sec: tg-olkeaz/17323 — tecili təcili
+v2 post: facebook — https://www.facebook.com/reel/1723531642491676
