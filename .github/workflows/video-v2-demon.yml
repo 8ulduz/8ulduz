@@ -18,7 +18,7 @@ permissions:
 
 concurrency:
   group: video-v2-demon
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   demon:
