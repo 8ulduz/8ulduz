@@ -1,17 +1,3 @@
-v2 skip: ig-18004109217033747 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 mix: xəbər 0/6, digər 0/4
-v2 az: 7 namizəd (başqa 7): tg-telegrafmedia/42221 1dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18380191720214009 56dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106992446054997 64dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17934043356426463 141dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18140379232679615 147dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18401257177161942 151dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18004109217033747 166dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1930 ms — gələn 78, blok 2, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 63, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 15, ig 13/15 hesab, video 10 (publika.az_ 400 110 Invalid user id), ig ünvansız 13, x 56 (isti 13), 4 dəq 1, rss 333
-v2 fetch: 78 namizəd (sahib 0, x 56, tg 15, ig 10, rss 333)
-v2 skip: tg-telegrafmedia/42221 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132593106730016872 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda insan həyatına son qoyan ağır zorakılıq və hücum səhnəsi əks olunub.)
-v2 skip: ig-18380191720214009 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18106992446054997 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1670 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132571326271324428 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: ig-17934043356426463 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18140379232679615 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18401257177161942 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +24,17 @@ v2 az: 7 namizəd (başqa 7): tg-telegrafmedia/42221 1dəq 4 dəqiqə həddi və
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1747 ms — gələn 78, blok 2, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 63, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
+v2 fetch: tg 42/42 kanal, video 15, ig 13/15 hesab, video 10 (milli.az.resmi 400 110 Invalid user id), ig ünvansız 13, x 56 (isti 13), 4 dəq 1, rss 333
+v2 fetch: 78 namizəd (sahib 0, x 56, tg 15, ig 10, rss 333)
+v2 skip: tg-telegrafmedia/42221 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132593106730016872 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda insan həyatına son qoyan ağır zorakılıq və hücum səhnəsi əks olunub.)
+v2 skip: ig-18380191720214009 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18106992446054997 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1670 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132571326271324428 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: ig-17934043356426463 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18140379232679615 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18401257177161942 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18004109217033747 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: xəbər 0/6, digər 0/4
+v2 az: 7 namizəd (başqa 7): tg-telegrafmedia/42221 2dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18380191720214009 56dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106992446054997 65dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17934043356426463 142dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18140379232679615 147dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18401257177161942 152dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18004109217033747 167dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
