@@ -1,7 +1,3 @@
-v2 skip: 2131153234962022808 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131116742709809457 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131069377919279598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130913419519766753 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130816181183389941 — sahibin videosu artıq paylaşılıb
@@ -38,3 +34,7 @@ v2 post: facebook — https://www.facebook.com/reel/1806893710391974
 v2 post: instagram — https://www.instagram.com/reel/Dg8O_dLI24N/
 v2 post: youtube — 5i3xU_1KjXs
 v2 post: tiktok — açar yoxdur
+v2 post: tg-oxuaze/203513 — Prezident İlham Əliyev Mayamidə G20 Sammitində çıxış edib — facebook, instagram, youtube
+v2 merhele: tg-oxuaze/203513 — aşkar 7477 s, endirmə 2 s, tərcümə 27 s, montaj 25 s, yükləmə 140 s, cəmi 7673 s
+v2 gecikme: tg-oxuaze/203513 — Prezident İlham Əliyev Mayamidə G20 Sammitində çıxış edib — aşkar 7477 s, endirmə 2 s, tərcümə 27 s, montaj 25 s, yükləmə 140 s, cəmi 7673 s, təzə deyil facebook=https://www.facebook.com/reel/1806893710391974 instagram=https://www.instagram.com/reel/Dg8O_dLI24N/ youtube=https://youtu.be/5i3xU_1KjXs
+v2 kilid: kilid yazılmadı (409)
