@@ -1,30 +1,3 @@
-v2 skip: ig-18320657473303736 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: tg-xqazeti/42212 — eyni video 38 dəq əvvəl
-v2 skip: tg-mediaaznews/217979 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: ig-17959279662039748 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: ig-18238564633326243 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: tg-reportnewsaz/197880 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: ig-17937420111422254 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: tg-gencexeberaz/38266 — eyni video 24 dəq əvvəl
-v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
-v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq)
-v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
-v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 mix: az 2/10 (hədd 6/10)
-v2 az: 13 namizəd: tg-modern_azz/96470 3dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-oxuaze/203495 12dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | ig-18320657473303736 42dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2132475157679612408 93dəq keçdi | ig-17959279662039748 114dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | ig-18238564633326243 150dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-reportnewsaz/197880 156dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | ig-18114285079919653 174dəq keçdi | ig-17937420111422254 175dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-lent_az/84593 231dəq keçdi | tg-ikisahil/50829 244dəq keçdi | tg-gencexeberaz/38266 280dəq eyni video 24 dəq əvvəl | 2130679859773059308 7227dəq keçdi
-v2 secim: 5692 ms — gələn 88, blok 11, köhnə 0, təkrar 4, sahib 12, təcili 0, az 2, dünya 59, geniş 0, 4dəq-az 0, kvota-az 2
-v2 sec: tg-ikisahil/50829 — az
-v2 skip: tg-ikisahil/50829 — eyni media hash
-v2 sec: tg-lent_az/84593 — az
-v2 skip: tg-lent_az/84593 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
-v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
-v2 fetch: sahib növbəsi 52
-v2 fetch: tg 42/42 kanal, video 17, ig 13/15 hesab, video 9 (sorğu həddi, paylaşım qorunur), ig ünvansız 8, x 48 (isti 13), 4 dəq 3, rss 704
-v2 fetch: 88 namizəd (sahib 16, x 48, tg 17, ig 9, rss 704)
-v2 skip: tg-modern_azz/96470 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: tg-oxuaze/203495 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: ig-18051356084831274 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: ig-18320657473303736 — təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 skip: tg-xqazeti/42212 — eyni video 38 dəq əvvəl
 v2 skip: tg-mediaaznews/217979 — təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 skip: ig-17959279662039748 — təhlükəsizlik rəddi yapışıqdır (siyasi)
@@ -38,3 +11,30 @@ v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 mix: az 2/10 (hədd 6/10)
 v2 az: 13 namizəd: tg-modern_azz/96470 4dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-oxuaze/203495 12dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | ig-18320657473303736 42dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2132475157679612408 93dəq keçdi | ig-17959279662039748 115dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | ig-18238564633326243 151dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-reportnewsaz/197880 157dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | ig-18114285079919653 174dəq keçdi | ig-17937420111422254 175dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-lent_az/84593 231dəq keçdi | tg-ikisahil/50829 244dəq keçdi | tg-gencexeberaz/38266 280dəq eyni video 25 dəq əvvəl | 2130679859773059308 7227dəq keçdi
+v2 secim: 6369 ms — gələn 88, blok 11, köhnə 0, təkrar 4, sahib 12, təcili 0, az 2, dünya 59, geniş 0, 4dəq-az 0, kvota-az 2
+v2 sec: tg-ikisahil/50829 — az
+v2 skip: tg-ikisahil/50829 — eyni media hash
+v2 sec: tg-lent_az/84593 — az
+v2 skip: tg-lent_az/84593 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
+v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
+v2 fetch: sahib növbəsi 52
+v2 fetch: tg 42/42 kanal, video 17, ig 13/15 hesab, video 9 (sorğu həddi, paylaşım qorunur), ig ünvansız 8, x 22 (isti 13), 4 dəq 2, rss 702
+v2 fetch: 62 namizəd (sahib 16, x 22, tg 17, ig 9, rss 702)
+v2 skip: tg-modern_azz/96470 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 skip: tg-oxuaze/203495 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 skip: ig-18051356084831274 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 skip: ig-18320657473303736 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 skip: tg-xqazeti/42212 — eyni video 39 dəq əvvəl
+v2 skip: tg-mediaaznews/217979 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 skip: ig-17959279662039748 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 skip: 2132461055221579853 — təhlükəsizlik rəddi yapışıqdır (qan)
+v2 skip: ig-18238564633326243 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 skip: tg-reportnewsaz/197880 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 skip: ig-17937420111422254 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 skip: tg-gencexeberaz/38266 — eyni video 25 dəq əvvəl
+v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq)
+v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
+v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 mix: az 2/10 (hədd 6/10)
+v2 az: 13 namizəd: tg-modern_azz/96470 4dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-oxuaze/203495 13dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | ig-18320657473303736 42dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2132475157679612408 93dəq keçdi | ig-17959279662039748 115dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | ig-18238564633326243 151dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-reportnewsaz/197880 157dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | ig-18114285079919653 174dəq keçdi | ig-17937420111422254 175dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-lent_az/84593 231dəq keçdi | tg-ikisahil/50829 244dəq keçdi | tg-gencexeberaz/38266 280dəq eyni video 25 dəq əvvəl | 2130679859773059308 7227dəq keçdi
