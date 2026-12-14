@@ -92,7 +92,13 @@ async function boru(opts = {}) {
   hesabat.secimMs = Date.now() - basSec;
   const pay = Q.azPay(state);
   setir(log, "mix", `az ${pay.az}/${Math.min(pay.n, Q.AZ_ONLUQ)} (hədd ${Q.AZ_SAY}/${Q.AZ_ONLUQ})`, env);
-  setir(log, "az", `${azJurnal.length} namizəd${azJurnal.length ? ": " + azJurnal.join(" | ") : ""}`, env);
+  const azSay = {};
+  for (const s of azJurnal) {
+    const seb = / keçdi$/.test(s) ? "keçdi" : (/təhlükəsizlik/.test(s) ? "təhlükəsizlik" : /eyni/.test(s) ? "eyni" : /köhnə/.test(s) ? "köhnə" : "başqa");
+    azSay[seb] = (azSay[seb] || 0) + 1;
+  }
+  const azHesab = Object.entries(azSay).map(([k, n]) => `${k} ${n}`).join(", ");
+  setir(log, "az", `${azJurnal.length} namizəd${azHesab ? ` (${azHesab})` : ""}${azJurnal.length ? ": " + azJurnal.join(" | ") : ""}`, env);
   const sahibSay = kecen.filter(x => x.sahib);
   const sahibTeze = sahibSay.filter(x => { const g = Date.parse(x.gelib || x.publishedAt || ""); return Number.isFinite(g) && now - g <= Q.SAHIB_TEZE_DEQ * 60e3 && now - g >= -60e3; });
   setir(log, "sahib", `${sahibSay.length} növbədə, təzə ${sahibTeze.length}${sahibTeze.length ? ": " + sahibTeze.map(x => x.id).join(" ") : ""}`, env);

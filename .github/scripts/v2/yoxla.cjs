@@ -57,10 +57,14 @@ async function sorgu(prompt, yollar, { env = process.env, fetch: f = globalThis.
   const raw = await fn(parts, env, f, log);
   return jsonOxu(raw);
 }
+// Demon GEMINI_TEZ=1 qoyur (25 s). Kadr sorğusu şəkillidir və bu həddə cavab gəlmir («cavab oxunmadı»), video paylaşılmır.
+function yoxlaMuhit(env) {
+  return { ...env, GEMINI_TEZ: "0" };
+}
 async function defaultGemini(parts, env, f, log) {
   const key = env.GEMINI_API_KEY;
   if (!key) return null;
   const VS = require("../video-ssenari.cjs");
-  return VS.gemini(parts, key, f, log, env, { kes: true });
+  return VS.gemini(parts, key, f, log, yoxlaMuhit(env), { kes: true });
 }
-module.exports = { PROMPT, YOXLA, jsonOxu, kadrHissesi, tehlukesizlikOxu, basliqOxu, sorgu, defaultGemini };
+module.exports = { PROMPT, YOXLA, jsonOxu, kadrHissesi, tehlukesizlikOxu, basliqOxu, sorgu, defaultGemini, yoxlaMuhit };
