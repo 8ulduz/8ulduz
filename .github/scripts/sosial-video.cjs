@@ -680,6 +680,10 @@ async function maraqliSec({ now, state, env, fetch: f, policy, dir, log, post, h
 // Plan + görüntü → <qovluq>/xeber.json (tur: "hava"). Məlumat və rəqəm yoxlaması video-hava.cjs-dədir; keçməsə video yoxdur.
 async function havaHazirla({ raw, app, now, state, env = process.env, fetch: f = globalThis.fetch, policy = () => false, dir, log = console.log, post = true, footage = true, arxiv = [] }) {
   const list = VH.cities(app), today = bakuClock(now).day, day = bakuClock(now + 86400e3).day;
+  if (env.HAVA_BU_GUN === "1") {
+    const real = bakuClock(Date.now()).day, sabah = bakuClock(Date.now() + 86400e3).day;
+    if (day !== real && day !== sabah) throw new Error(`hava: proqnoz günü ${day} bu gün (${real}) və ya sabah deyil — video hazırlanmır`);
+  }
   const { rows, why } = VH.parse(raw, list, day);
   if (why.length) log(`hava videosu: ötürülən şəhər — ${why.join("; ")}`);
   const p = VH.plan(rows, day, { label: c => app.wxCode(c)[0], now });
@@ -716,7 +720,7 @@ async function havaHazirla({ raw, app, now, state, env = process.env, fetch: f =
 async function havaSec({ app, now, state, env, fetch: f, policy, dir, log, post, arxiv }) {
   try {
     const raw = await VH.fetchData(VH.cities(app), { fetch: f, env, wait: num(env.HAVA_WAIT_MS, 5000) });
-    return await havaHazirla({ raw, app, now, state, env, fetch: f, policy, dir, log, post, arxiv });
+    return await havaHazirla({ raw, app, now, state, env: { ...env, HAVA_BU_GUN: "1" }, fetch: f, policy, dir, log, post, arxiv });
   } catch (e) {
     log(`::warning::hava videosu alınmadı — ${String(e?.message || e).slice(0, 300)}; növbəti pəncərədə yenidən`);
     return null;
@@ -2283,7 +2287,7 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
     }
     const kx = await kanalSec({ now, state, env, fetch: f, policy, articles, tur: "kanal", dir, log, post, hazirla: kanal, evez });
     if (kx) return kx;
-    log(`video: hovuz — ${Date.now() - t0} ms, bu keçiddə hazırlanan namizəd çıxmadı; növbəti iş yenidən sınayır`);
+    log(`video: hovuz — ${Date.now() - t0} ms, lent axtarıldı, qapılardan keçən namizəd hazırlığa verilmədi`);
     return null;
   };
   if (esas) {
@@ -3189,7 +3193,9 @@ async function main() {
   if (cmd === "numune-hava") {
     // PR yoxlaması: Open-Meteo-nun saxlanmış cavabından (tests/fixtures/video-hava.json) hava videosu — şəbəkə və paylaşma yoxdur.
     const fx = JSON.parse(fs.readFileSync(a1, "utf8")), app = require("./topics.cjs").loadApp(path.resolve("."));
-    await havaHazirla({ raw: fx.response, app, now: Date.parse(fx.now), state, env: {}, policy: a => app.policyViolation(a), dir: a2, post: false, footage: false });
+    try {
+      await havaHazirla({ raw: fx.response, app, now: Date.parse(fx.now), state, env: { HAVA_BU_GUN: "1" }, policy: a => app.policyViolation(a), dir: a2, post: false, footage: false });
+    } catch (e) { console.log("video: " + String(e?.message || e)); return; }
     return;
   }
   if (cmd === "numune-maraqli") {
@@ -3232,7 +3238,7 @@ async function main() {
       return;
     }
     if (canli) state.sv = { run: String(process.env.GITHUB_RUN_ID), t: Math.floor(Date.now() / 1000) };
-    let x = null, n = 0, t = now, tezelendi = now, reelsT = 0;
+    let x = null, n = 0, t = now, tezelendi = now, reelsT = 0, tq = { ok: true };
     let bilinenId = new Set();
     isti = false;
     process.env.VIDEO_LIST_SON = String(Date.now() + 10000);
@@ -3265,7 +3271,7 @@ async function main() {
       // Seçənin təsdiqi (video-durum.cjs tesdiq; 2026-12-02 — 8 paralel seçən eyni hava videosunu paylaşdı): hər yoxlamadan əvvəl bu iş
       // növbədə görünməli, məndən əvvəl başlayıb seçən başqa iş olmamalıdır. Yoxlanmadısa bu yoxlamada seçim yoxdur; ziddiyyət qalırsa iş
       // heç nə seçmədən çıxır və keşə yazmır (novbe=pozuldu). Növbəti iş də yalnız təsdiqdən sonra başladılır (fırtına olmasın).
-      const tq = canli ? await VDR.tesdiq() : { ok: true };
+      tq = canli ? await VDR.tesdiq() : { ok: true };
       if (!tq.ok && tq.dayan) { for (const l of buf) console.log(l); console.log(`::warning::video: növbə — ${tq.sebeb}; iki seçən olmasın deyə bu iş heç nə seçmir`); output("novbe", "pozuldu"); return; }
       if (n === 1 && io.on && canli && tq.ok) await VDR.novbeYarat({ log: yaz });
       // xarici: dünya və X videolarının mənbəsi lentin siyahısında deyil — xarici mənbə qaydası (topics.cjs xariciPozur).
@@ -3296,7 +3302,7 @@ async function main() {
       else console.log(`video: isti iş — yoxlama ${n}: ${String(son.at(-1) || "namizəd yoxdur").replace(/^video: /, "").slice(0, 160)}`);
       break;
     }
-    console.log(`video: seçim bir keçid, ${Math.round((Date.now() - bas) / 1000)} s${x ? " — namizəd tapıldı" : " — bu keçiddə hazır namizəd çıxmadı, növbəti iş yenidən sınayır"}`);
+    console.log(`video: seçim bir keçid, ${Math.round((Date.now() - bas) / 1000)} s — ${x ? "namizəd tapıldı, hazırlığa verildi" : (tq.ok ? "lent axtarıldı, qapılardan keçən namizəd çıxmadı" : "seçim açılmadı: növbə")}`);
     if (x && yasSetri(x, t)) console.log(yasSetri(x, t));
     if (x) {
       try {

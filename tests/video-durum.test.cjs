@@ -40,8 +40,8 @@ test("növbə: one run picks at a time — the next one waits fully installed, a
   assert.equal(D.qerar([{ run: "600", bas: 2000, hal: "erken" }], "500", 1000).rol, "sec", "məndən sonra başlayan iş məni saxlamır");
   assert.equal(D.qerar([{ run: "499", bas: 1000, hal: "erken" }], "500", 1000).rol, "gozle", "eyni anda — kiçik nömrə öndədir, ən çox 10 s");
   const indi = Date.parse("2026-12-14T09:00:00Z");
-  assert.equal(D.qerar([{ run: "400", bas: indi - 60000, secBas: indi - 20000, hal: "secir" }], "500", indi, indi).rol, "gozle", "qısa seçim hələ gözlənilir");
-  assert.equal(D.qerar([{ run: "400", bas: indi - 20 * 60e3, secBas: indi - 16 * 60e3, hal: "secir" }], "500", indi, indi).rol, "sec", "15 dəqiqədən uzun seçim köhnədir");
+  assert.equal(D.qerar([{ run: "400", bas: indi - 60000, secBas: indi - 20000, hal: "secir" }], "500", indi, indi).rol, "gozle", "60 s-dən qısa seçim hələ gözlənilir");
+  assert.equal(D.qerar([{ run: "400", bas: indi - 3 * 60e3, secBas: indi - 70e3, hal: "secir" }], "500", indi, indi).rol, "sec", "60 s-dən uzun seçim köhnədir, yeni iş əvəz edir");
   assert.equal(D.qerar([{ run: "501", bas: 1000, hal: "erken" }], "500", 1000).rol, "sec");
   // Addımlardan hal: seçim addımı başlayıbsa seçir, «Seçimi saxla» bitibsə və ya iş bitibsə keçib.
   assert.equal(D.halOf(job(0, "erken")), "erken");
@@ -53,7 +53,7 @@ test("növbə: one run picks at a time — the next one waits fully installed, a
 
 test("növbə: the role comes from the workflow's own steps; no API answer — the run does nothing (never two pickers); PR, preview and VIDEO_NOVBE=0 are outside the queue", async () => {
   D._sifirla();
-  const t = Date.parse("2026-12-01T09:00:00Z");
+  const t = Date.now();
   let r = await D.rolTap({ env: ENV(), fetch: api({ 400: [t, "secir"], 500: [t + 60e3, "erken"] }), log: () => {} });
   assert.equal(r.rol, "gozle"); assert.equal(r.run, "400");
   D._sifirla();
@@ -71,7 +71,7 @@ test("növbə: the role comes from the workflow's own steps; no API answer — t
 test("növbə: the waiting run polls only the picker's steps (ETag — an unchanged answer costs no quota) and starts the moment the pick is saved", async () => {
   D._sifirla();
   const t = Date.parse("2026-12-01T09:00:00Z"), isler = { 400: [t, "secir"], 500: [t + 60e3, "erken"] }, asked = [];
-  let saat = t + 120e3, dovr = 0;
+  let saat = t + 10e3, dovr = 0;
   const f0 = api(isler, asked);
   const f = async (url, o = {}) => {
     const r = await f0(url, o);
