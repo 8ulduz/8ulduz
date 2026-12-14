@@ -1,7 +1,3 @@
-v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq)
-v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
-v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 mix: az 2/10 (hədd 6/10)
 v2 az: 8 namizəd: tg-oxuaze/203497 13dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-oxuaze/203495 21dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2132475157679612408 102dəq keçdi | tg-reportnewsaz/197880 166dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-lent_az/84593 240dəq keçdi | tg-ikisahil/50829 253dəq keçdi | tg-gencexeberaz/38266 289dəq eyni video 34 dəq əvvəl | 2130679859773059308 7236dəq keçdi
 v2 sec: demon başladı
 v2 az: yapışıq siyasi açıldı (31): tg-mediaaznews/217938: xarici mənbədən Azərbaycan və ya rəhbərlik | tg-mediaaznews/217951: xarici mənbədən Azərbaycan və ya rəhbərlik | tg-gencexeberaz/38260: xarici mənbədən Azərbaycan və ya rəhbərlik | tg-gencexeberaz/38261: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-18129611704708652: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-18142100740644028: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-18020132381969924: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-17922094299499752: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-18137972665773841: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-17940627777409689: xarici mənbədən Azərbaycan və ya rəhbərlik | tg-oxu24/9834: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-17982506565169725: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-17918059722481853: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-18405599170202635: xarici mənbədən Azərbaycan və ya rəhbərlik | tg-mediaaznews/217965: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-17913914283569913: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-18119123666147505: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-17873579613661367: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-18104579291672112: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-18238564633326243: xarici mənbədən Azərbaycan və ya rəhbərlik | ig-17959279662039748: xarici mənbədən Azərbaycan və ya rəhbərlik | tg-reportnewsaz/197880: xarici mənbədən Azərbaycan və ya rəh
@@ -38,3 +34,7 @@ v2 secim: 10118 ms — gələn 55, blok 2, köhnə 0, təkrar 4, sahib 10, təci
 v2 sec: tg-azertacnews/57092 — tecili təcili
 v2 post: facebook — https://www.facebook.com/reel/1497579462342536
 v2 post: youtube — csQ80Hdy_eY
+v2 post: tiktok — açar yoxdur
+v2 post: tg-azertacnews/57092 — Prezident İlham Əliyev G20 tədbirində Özbəkistan Prezidenti Şavkat Mirziyoyev və Ermənistanın Baş naziri Nikol Paşinyanla görüşüb — facebook, youtube
+v2 merhele: tg-azertacnews/57092 — aşkar 98 s, endirmə 1 s, tərcümə 8 s, montaj 5 s, yükləmə 22 s, cəmi 136 s
+v2 gecikme: tg-azertacnews/57092 — Prezident İlham Əliyev G20 tədbirində Özbəkistan Prezidenti Şavkat Mirziyoyev və Ermənistanın Baş naziri Nikol Paşinyanla görüşüb — aşkar 98 s, endirmə 1 s, tərcümə 8 s, montaj 5 s, yükləmə 22 s, cəmi 136 s, təzə facebook=https://www.facebook.com/reel/1497579462342536 youtube=https://youtu.be/csQ80Hdy_eY
