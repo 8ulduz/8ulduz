@@ -79,8 +79,9 @@ test("seçim 10 saniyəni keçə bilməz", async () => {
     articles: items, now: NOW, state: { v: {}, skip: {} }, dir, policy: () => false, xarici: () => false,
     log: s => logs.push(s), budceMs: 5000,
     reels: [
-      { id: "1", a: "bpthaber", n: "BP", m: "xeber", u: "https://video.twimg.com/bir.mp4", t: "2026-12-14T09:50:00Z", c: "Birinci video enmədi." },
-      { id: "2", a: "bpthaber", n: "BP", m: "xeber", u: "https://video.twimg.com/iki.mp4", t: "2026-12-14T09:40:00Z", c: "İkinci video endi." },
+      { id: "1", a: "bpthaber", n: "BP", m: "xeber", u: "https://video.twimg.com/bir.mp4", t: "2026-12-14T09:50:00Z", c: "Birinci video enmədi, çünki fayl serverdə tapılmadı. Seçim növbəti birbaşa ünvana keçir və bu yazı iki tam cümlədən ibarətdir." },
+      { id: "q", a: "bpthaber", n: "BP", m: "xeber", u: "https://video.twimg.com/qisa.mp4", t: "2026-12-14T09:45:00Z", c: "Qısa başlıq." },
+      { id: "2", a: "bpthaber", n: "BP", m: "xeber", u: "https://video.twimg.com/iki.mp4", t: "2026-12-14T09:40:00Z", c: "İkinci video endi və yolda maşınlar dayandı. Sürücülər gözləyir, çünki küçədə su yığılıb və nəqliyyat bu saat xeyli ləngiyir." },
     ],
     endir: async (url, file) => {
       called.push(url);
@@ -91,7 +92,8 @@ test("seçim 10 saniyəni keçə bilməz", async () => {
   });
   assert.ok(Date.now() - t0 < 10000, "birbaşa seçim 10 s-dən uzun ola bilməz");
   assert.deepEqual(called, ["https://video.twimg.com/bir.mp4", "https://video.twimg.com/iki.mp4"]);
-  assert.equal(x.title, "İkinci video endi.");
+  assert.equal(x.title, "İkinci video endi və yolda maşınlar dayandı. Sürücülər gözləyir, çünki küçədə su yığılıb və nəqliyyat bu saat xeyli ləngiyir.");
+  assert.ok(logs.some(s => /şərh azdır/.test(s)), "qısa şərh endirilmir");
   assert.equal(x.menbeVideo.file, "menbe.mp4");
   assert.ok(!logs.some(s => /Bakıda qəza/.test(s)), "RSS səhifəsi video mənbəyi deyil");
 });

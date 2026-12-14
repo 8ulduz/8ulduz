@@ -1276,6 +1276,8 @@ async function secEhtiyat({ articles, now = Date.now(), state = {}, dir, policy 
     const metn = `${a.title || ""} ${a.text || ""}`;
     const pozur = a.nov === "x" ? xarici(a) : policy(a.sayt ? { ...a, sourceUrl: a.sayt } : a);
     if (usaqZerer(metn) || pozur || VQ.qadaganMetn(a.title, a.text)) { log(`video: birbaşa ötürülür — ${S.clean(a.title).slice(0, 80)}`); continue; }
+    const serh = VS.serhAzdir(S.clean(a.text || a.title), VS.SERH_ORIJINAL);
+    if (serh) { log(`video: birbaşa ötürülür — ${serh} — ${S.clean(a.title).slice(0, 70)}`); continue; }
     const file = path.join(dir, "menbe.mp4");
     try {
       const bayt = await endir(a.url, file, Math.min(12000, budceMs - (Date.now() - bas)));
