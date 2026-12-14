@@ -18,6 +18,24 @@ function baku(now) {
   return { day: d.toISOString().slice(0, 10), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
 }
 const sozler = s => String(s || "").toLocaleLowerCase("az").replace(/[^\p{L}\p{N}]+/gu, " ").split(" ").filter(w => w.length >= 4);
+const EN_SOZ = new Set("just things thing the and with from this that your what when where have been were was are you for about into after before watch official video clip goal goals highlight highlights amazing incredible".split(" "));
+function kalkadir(s) {
+  const t = String(s || "").toLocaleLowerCase("az");
+  if (/(^|[^a-z])just([^a-z]|$)/.test(t) && /(^|[^a-z])things?([^a-z]|$)/.test(t)) return true;
+  return /(sadəcə|sadece|yalnız|yalniz)/.test(t) && /(şeyləri|şeylər|seyleri|seyler)/.test(t);
+}
+function azBasliq(s) {
+  const raw = String(s || "").replace(/\s+/g, " ").trim();
+  if (raw.length < 8 || kalkadir(raw)) return false;
+  const az = /[əğıöüşç]/i.test(raw);
+  const w = raw.toLocaleLowerCase("az").replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(x => x.length >= 2);
+  const en = w.filter(x => EN_SOZ.has(x)).length;
+  if (!az && en >= 1) return false;
+  return az;
+}
+function hadisə(x) {
+  return sozler(`${x?.text || ""} ${x?.title || ""}`).slice(0, 14).sort().join(" ");
+}
 function eyniBasliq(a, b) {
   const A = sozler(a), B = new Set(sozler(b));
   if (A.length < 3 || B.size < 3) return sozler(a).join(" ") !== "" && sozler(a).join(" ") === sozler(b).join(" ") && sozler(a).length >= 2;
@@ -54,6 +72,7 @@ function tekrar(x, state, now) {
     if (x?.hash && p.hash && p.hash === x.hash) return "eyni media hash";
     if (sec - Number(p.t) > TEKRAR_DEQ * 60) continue;
     if (x?.id && String(p.id) === String(x.id)) return `eyni video ${Math.round((sec - p.t) / 60)} dəq əvvəl`;
+    if (p.hadise && hadisə(x) && p.hadise === hadisə(x)) return `eyni hadisə ${Math.round((sec - p.t) / 60)} dəq ərzində`;
     if (eyniBasliq(x?.title || x?.text, p.title)) return `eyni hadisə ${Math.round((sec - p.t) / 60)} dəq ərzində («${String(p.title).slice(0, 60)}»)`;
   }
   return "";
@@ -150,6 +169,6 @@ function siraQur(list, state, now) {
 }
 module.exports = {
   TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, GUNDE, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
-  xeberdir, baku, eyniBasliq, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, gunSay, hecm, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
+  xeberdir, baku, eyniBasliq, azBasliq, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, gunSay, hecm, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
   azMenbe, pilleOf, siraQur,
 };

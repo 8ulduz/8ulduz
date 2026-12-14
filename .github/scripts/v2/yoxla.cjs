@@ -11,10 +11,11 @@ const PROMPT = `Sən 8ulduz.az-ın video redaktorusan. Kadrlara bax və yalnız 
 Şübhəli olanda "red" boş olsun. Keyfiyyət, loqo, darıxdırıcılıq və köhnəlik red deyil.
 "sebeb" bir qısa azərbaycanca cümlə.
 "tesvir" kadrlarda görünənin bir qrammatik cümləsi, azərbaycanca. Kadrda və mənbə mətnində olmayan rəqəm yazma.
-"basliq" həmin görünən hadisəyə uyğun tam qrammatik azərbaycanca başlıq. Uydurma rəqəm və şişirtmə yoxdur.
+"basliq" videoda kimin olduğunu və nə baş verdiyini deyən təbii azərbaycanca başlıq. Jarqonu sözbəsöz çevirmə: "Just X things" başlığını "Sadəcə X şeyləri" etmə. "Just Nico Paz things" üçün "Nico Paz-dan növbəti ustalıq nümayişi" kimi yaz. Yalnız mənbə mətnində və kadrda olan fakt; uydurma rəqəm və şişirtmə yoxdur. Oyun və ustalıq hərəkəti real videodur.
 "kino" true yalnız film və ya serial kadrıdırsa.
 "film" filmin adı, yoxdursa "".
 "ortuk" yad loqo və ya yad yazı qutuları, hər biri [x, y, en, hündürlük] kadrın 0-dan 1-ə qədər payı. Yoxdursa [].
+"goruntu" "video" real çəkilmiş hərəkətli görüntüdədir: oyun, qol, ustalıq, küçə, müsahibə. Kart, şəkil, slayd, kolaj, mətn lövhəsi, stok şəkil və ya hərəkətsiz kadr "kart" olsun.
 Mənbə mətni (fakt üçündür, başlıq ona zidd olmasın):
 `;
 const YOXLA = `Bu başlıq həmin kadrlara uyğundurmu? Başlıqda kadrda və mənbə mətnində olmayan rəqəm varmı?
@@ -41,8 +42,9 @@ function tehlukesizlikOxu(j) {
   const red = String(j.red || "");
   if (red && !redmi(red)) return { ok: false, sebeb: "cavabın rədd kodu tanınmır" };
   const ortuk = Array.isArray(j.ortuk) ? j.ortuk.filter(b => Array.isArray(b) && b.length === 4).slice(0, 3) : [];
+  const goruntu = /^(kart|sekil|şəkil|slayd|stok|foto)$/i.test(String(j.goruntu || "")) ? "kart" : "video";
   return { ok: true, red, sebeb: String(j.sebeb || "").slice(0, 200), tesvir: String(j.tesvir || "").replace(/\s+/g, " ").trim().slice(0, 220),
-    basliq: String(j.basliq || "").replace(/\s+/g, " ").trim().slice(0, 160), kino: j.kino === true, film: String(j.film || "").replace(/\s+/g, " ").trim().slice(0, 80), ortuk };
+    basliq: String(j.basliq || "").replace(/\s+/g, " ").trim().slice(0, 160), kino: j.kino === true, film: String(j.film || "").replace(/\s+/g, " ").trim().slice(0, 80), ortuk, goruntu };
 }
 function basliqOxu(j) {
   if (!j || typeof j !== "object" || typeof j.uygun !== "boolean") return null;
