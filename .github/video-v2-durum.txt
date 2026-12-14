@@ -1,4 +1,3 @@
-v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131116742709809457 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 sec: tg-mediaaznews/217981 — dunya
 v2 skip: tg-mediaaznews/217981 — eyni media hash
 v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
 v2 fetch: sahib növbəsi 51
+v2 sec: demon başladı
