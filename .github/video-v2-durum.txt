@@ -1,4 +1,3 @@
-v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131201705266249835 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131153234962022808 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 post: facebook — https://www.facebook.com/reel/1192283756591692
 v2 post: instagram — https://www.instagram.com/reel/Dg8Ol0CRxuh/
 v2 post: youtube — eeybT6dmWzk
 v2 post: tiktok — açar yoxdur
+v2 post: tg-haqqin_azz/219854 — Donald Trump ticarət sazişi ilə bağlı açıqlama verir — facebook, instagram, youtube
