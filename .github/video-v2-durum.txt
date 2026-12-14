@@ -1,3 +1,15 @@
+v2 skip: 2131707096076784049 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131409092728275005 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131404371380646219 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131201705266249835 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131153234962022808 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131116742709809457 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131069377919279598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130913419519766753 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130816181183389941 — sahibin videosu artıq paylaşılıb
@@ -24,17 +36,5 @@ v2 skip: 2129222818156175598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
 v2 mix: az 5/10 (hədd 6/10)
-v2 az: 22 namizəd (keçdi 20, təhlükəsizlik 1, başqa 1): tg-kulis_az/17782 29dəq keçdi | tg-oxuaze/203515 33dəq keçdi | tg-oxuaze/203514 40dəq keçdi | tg-modern_azz/96487 50dəq keçdi | tg-oxuaze/203513 55dəq keçdi | tg-telegrafmedia/42190 64dəq keçdi | tg-oxuaze/203511 68dəq keçdi | tg-Axaraz/143585 76dəq keçdi | tg-oxuaze/203508 89dəq keçdi | tg-fanat_az/32125 95dəq keçdi | tg-kulis_az/17781 120dəq keçdi | tg-telegrafmedia/42189 122dəq keçdi | tg-modern_azz/96477 126dəq keçdi | tg-oxuaze/203505 136dəq keçdi | tg-olkeaz/17323 141dəq keçdi | tg-baku_es/77192 148dəq keçdi | tg-baku_es/77191 148dəq keçdi | tg-fanat_az/32124 155dəq keçdi | tg-bakutvxeber/138295 160dəq keçdi | tg-modern_azz/96472 166dəq keçdi | tg-oxuaze/203497 186dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | 2131378465404510416 4632dəq sahibin videosu artıq paylaşılıb
+v2 az: 21 namizəd (keçdi 18, eyni 1, təhlükəsizlik 1, başqa 1): tg-kulis_az/17782 33dəq keçdi | tg-oxuaze/203515 38dəq keçdi | tg-oxuaze/203514 45dəq keçdi | tg-modern_azz/96487 54dəq keçdi | tg-oxuaze/203513 60dəq keçdi | tg-telegrafmedia/42190 69dəq keçdi | tg-oxuaze/203511 73dəq eyni video 5 dəq əvvəl | tg-Axaraz/143585 80dəq keçdi | tg-oxuaze/203508 93dəq keçdi | tg-fanat_az/32125 100dəq keçdi | tg-kulis_az/17781 125dəq keçdi | tg-modern_azz/96477 130dəq keçdi | tg-oxuaze/203505 141dəq keçdi | tg-olkeaz/17323 146dəq keçdi | tg-baku_es/77192 153dəq keçdi | tg-baku_es/77191 153dəq keçdi | tg-fanat_az/32124 160dəq keçdi | tg-bakutvxeber/138295 165dəq keçdi | tg-modern_azz/96472 170dəq keçdi | tg-oxuaze/203497 190dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | 2131378465404510416 4637dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 7464 ms — gələn 125, blok 1, köhnə 3, təkrar 43, sahib 0, təcili 0, az 20, dünya 58, geniş 0, 4dəq-az 0, kvota-az 20
-v2 sec: tg-Axaraz/143585 — az
-v2 skip: tg-Axaraz/143585 — aşağı blok alınmadı (255)
-v2 sec: tg-oxuaze/203511 — az
-v2 post: facebook — https://www.facebook.com/reel/1798592455601024
-v2 post: instagram — https://www.instagram.com/reel/Dg8HKg2teH3/
-v2 post: youtube — fJlBnV_LT9I
-v2 post: tiktok — açar yoxdur
-v2 post: tg-oxuaze/203511 — İlham Əliyev sammitdə çıxış edərək Trampın vizyonunun münaqişəyə təsirini qeyd edib — facebook, instagram, youtube
-v2 merhele: tg-oxuaze/203511 — aşkar 4236 s, endirmə 1 s, tərcümə 16 s, montaj 6 s, yükləmə 86 s, cəmi 4347 s
-v2 gecikme: tg-oxuaze/203511 — İlham Əliyev sammitdə çıxış edərək Trampın vizyonunun münaqişəyə təsirini qeyd edib — aşkar 4236 s, endirmə 1 s, tərcümə 16 s, montaj 6 s, yükləmə 86 s, cəmi 4347 s, təzə deyil facebook=https://www.facebook.com/reel/1798592455601024 instagram=https://www.instagram.com/reel/Dg8HKg2teH3/ youtube=https://youtu.be/fJlBnV_LT9I
-v2 kilid: kilid yazılmadı (409)
