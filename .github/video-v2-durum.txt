@@ -1,5 +1,5 @@
-v2 fetch: 100 namizəd (sahib 16, x 73, tg 11, ig 0, rss 784)
-v2 skip: tg-xqazeti/42212 — eyni video 17 dəq əvvəl
+v2 fetch: 100 namizəd (sahib 16, x 73, tg 11, ig 0, rss 779)
+v2 skip: tg-xqazeti/42212 — eyni video 18 dəq əvvəl
 v2 skip: tg-haqqin_azz/219782 — eyni video 44 dəq əvvəl
 v2 skip: tg-mediaaznews/217979 — təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 skip: 2132461055221579853 — təhlükəsizlik rəddi yapışıqdır (qan)
@@ -14,15 +14,15 @@ v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 mix: az 2/10 (hədd 6/10)
 v2 az: 7 namizəd: 2132475157679612408 72dəq keçdi | tg-reportnewsaz/197880 136dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-lent_az/84593 210dəq keçdi | tg-ikisahil/50829 223dəq keçdi | tg-gencexeberaz/38266 259dəq eyni video 4 dəq əvvəl | tg-gencexeberaz/38261 342dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2130679859773059308 7206dəq keçdi
-v2 secim: 5306 ms — gələn 100, blok 7, köhnə 1, təkrar 5, sahib 12, təcili 0, az 2, dünya 73, geniş 0, 4dəq-az 0, kvota-az 2
+v2 secim: 5511 ms — gələn 100, blok 7, köhnə 1, təkrar 5, sahib 12, təcili 0, az 2, dünya 73, geniş 0, 4dəq-az 0, kvota-az 2
 v2 sec: tg-ikisahil/50829 — az
 v2 skip: tg-ikisahil/50829 — eyni media hash
 v2 sec: tg-lent_az/84593 — az
 v2 skip: tg-lent_az/84593 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
 v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
 v2 fetch: sahib növbəsi 52
-v2 fetch: tg 42/42 kanal, video 11, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 73 (isti 13), 4 dəq 1, rss 779
-v2 fetch: 100 namizəd (sahib 16, x 73, tg 11, ig 0, rss 779)
+v2 fetch: tg 42/42 kanal, video 11, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 75 (isti 13), 4 dəq 3, rss 779
+v2 fetch: 102 namizəd (sahib 16, x 75, tg 11, ig 0, rss 779)
 v2 skip: tg-xqazeti/42212 — eyni video 18 dəq əvvəl
 v2 skip: tg-haqqin_azz/219782 — eyni video 44 dəq əvvəl
 v2 skip: tg-mediaaznews/217979 — təhlükəsizlik rəddi yapışıqdır (siyasi)
