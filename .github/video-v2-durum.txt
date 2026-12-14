@@ -1,3 +1,10 @@
+v2 skip: 2131785039897583967 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131755886209032266 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131707096076784049 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131409092728275005 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131404371380646219 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131116742709809457 — sahibin videosu artıq paylaşılıb
@@ -30,11 +37,4 @@ v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 mix: az 1/10 (hədd 6/10)
-v2 secim: 5500 ms — gələn 98, blok 5, köhnə 0, təkrar 40, sahib 11, təcili 0, az 0, dünya 42, geniş 0, 4dəq-az 0, kvota-az 2
-v2 sec: tg-haqqin_azz/219777 — dunya
-v2 skip: tg-haqqin_azz/219777 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
-v2 sec: tg-mediaaznews/217981 — dunya
-v2 skip: tg-mediaaznews/217981 — eyni media hash
-v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
-v2 fetch: sahib növbəsi 51
-v2 sec: demon başladı
+v2 az: 8 namizəd: 2132475157679612408 68dəq keçdi | tg-reportnewsaz/197880 132dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-lent_az/84593 206dəq keçdi | tg-ikisahil/50829 219dəq keçdi | tg-gencexeberaz/38266 255dəq keçdi | tg-gencexeberaz/38261 338dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2131378465404510416 4426dəq sahibin videosu artıq paylaşılıb | 2130679859773059308 7202dəq keçdi
