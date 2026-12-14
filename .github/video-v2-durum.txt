@@ -1,5 +1,3 @@
-v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
-v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq)
 v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 mix: az 2/10 (hədd 6/10)
@@ -38,3 +36,5 @@ v2 sahib: 10 növbədə, təzə 0
 v2 secim: 10118 ms — gələn 55, blok 2, köhnə 0, təkrar 4, sahib 10, təcili 1, az 5, dünya 33, geniş 0, 4dəq-az 1, kvota-az 0
 v2 sec: tg-azertacnews/57092 — tecili təcili
 v2 post: facebook — https://www.facebook.com/reel/1497579462342536
+v2 post: youtube — csQ80Hdy_eY
+v2 post: tiktok — açar yoxdur
