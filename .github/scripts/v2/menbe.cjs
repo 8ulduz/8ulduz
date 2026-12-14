@@ -30,10 +30,12 @@ function sahibAday(it) {
 async function sahibBudaq(env, f, signal) {
   if (env.VIDEO_V2_SAHIB_BUDAQ === "0" || typeof f !== "function" || signal?.aborted) return null;
   const repo = env.GITHUB_REPOSITORY || "8ulduz/8ulduz";
-  const r = await f(`https://api.github.com/repos/${repo}/contents/.github/video-sahib.json?ref=sahib-novbe`, {
-    headers: { accept: "application/vnd.github+json", "user-agent": "8ulduz-video-v2", ...((env.GH_TOKEN || env.GITHUB_TOKEN) ? { authorization: `Bearer ${env.GH_TOKEN || env.GITHUB_TOKEN}` } : {}) },
-    signal,
-  }).catch(() => null);
+  const headers = { accept: "application/vnd.github+json", "user-agent": "8ulduz-video-v2", ...((env.GH_TOKEN || env.GITHUB_TOKEN) ? { authorization: `Bearer ${env.GH_TOKEN || env.GITHUB_TOKEN}` } : {}) };
+  let r = null;
+  for (const yol of ["video-sahib.json", ".github/video-sahib.json"]) {
+    r = await f(`https://api.github.com/repos/${repo}/contents/${yol}?ref=sahib-novbe`, { headers, signal }).catch(() => null);
+    if (r?.ok) break;
+  }
   if (!r?.ok || signal?.aborted) return null;
   const j = await r.json().catch(() => null);
   try { return JSON.parse(Buffer.from(String(j?.content || ""), "base64").toString("utf8")).items || []; } catch { return null; }
