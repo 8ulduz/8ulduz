@@ -1,18 +1,3 @@
-v2 az: 6 namizəd (başqa 6): ig-17934043356426463 120dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18140379232679615 125dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18401257177161942 129dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18004109217033747 145dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18103566941390414 154dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17998211586117138 162dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3071 ms — gələn 86, blok 3, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 69, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 21, ig 13/15 hesab, video 11 (milli.az.resmi 400 110 Invalid user id), ig ünvansız 12, x 63 (isti 13), 4 dəq 1, rss 369
-v2 fetch: 86 namizəd (sahib 0, x 63, tg 21, ig 11, rss 369)
-v2 skip: 2132593106730016872 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda insan həyatına son qoyan ağır zorakılıq və hücum səhnəsi əks olunub.)
-v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1648 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132571326271324428 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: ig-17934043356426463 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18140379232679615 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18401257177161942 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18004109217033747 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18103566941390414 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17998211586117138 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-metbuat/35943 — köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-modern_azz/96494 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobil təkərinin partlaması nəticəsində usta zədə alıb.)
 v2 mix: xəbər 0/6, digər 0/4
@@ -38,3 +23,18 @@ v2 az: 6 namizəd (başqa 6): ig-17934043356426463 120dəq 4 dəqiqə həddi və
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1755 ms — gələn 86, blok 3, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 69, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
+v2 fetch: tg 42/42 kanal, video 20, ig 13/15 hesab, video 12 (publika.az_ 400 110 Invalid user id), ig ünvansız 12, x 63 (isti 13), 4 dəq 1, rss 368
+v2 fetch: 88 namizəd (sahib 0, x 63, tg 20, ig 12, rss 368)
+v2 skip: 2132593106730016872 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda insan həyatına son qoyan ağır zorakılıq və hücum səhnəsi əks olunub.)
+v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1648 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132571326271324428 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: ig-17934043356426463 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18140379232679615 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18401257177161942 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18004109217033747 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18103566941390414 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17998211586117138 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-metbuat/35943 — köhnə xəbər: ilk dərc 184 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-modern_azz/96494 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobil təkərinin partlaması nəticəsində usta zədə alıb.)
+v2 mix: xəbər 0/6, digər 0/4
+v2 az: 6 namizəd (başqa 6): ig-17934043356426463 120dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18140379232679615 125dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18401257177161942 130dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18004109217033747 145dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18103566941390414 155dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17998211586117138 163dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
