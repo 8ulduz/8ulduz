@@ -20,6 +20,56 @@ function xAday(x) {
     url: x.u, link: `https://x.com/${x.a || "i"}/status/${x.id}`, sourceUrl: `https://x.com/${x.a || "i"}/status/${x.id}`,
     publishedAt: x.t || "", hesab: x.a || "", source: x.n || x.a || "X" };
 }
+const REPORTAJ = "Reportaj_biz";
+function reportajStatus(x) {
+  return x?.nov === "x" && x.hesab === REPORTAJ && /^[1-9]\d{5,24}$/.test(x.id) &&
+    x.sourceUrl === `https://x.com/${REPORTAJ}/status/${x.id}` && x.link === x.sourceUrl &&
+    /^https:\/\/video\.twimg\.com\/[^\s]+\.mp4(?:\?[^\s]*)?$/.test(x.url);
+}
+function yerliSayt(ad, link) {
+  try {
+    const policy = require("../video-kanal.cjs").qayda();
+    const hosts = policy.azSources[ad], url = new URL(link);
+    if (!Array.isArray(hosts) || url.protocol !== "https:" || url.username || url.password || url.port ||
+        (url.pathname === "/" && !url.search)) return false;
+    const uygun = host => url.hostname === host || url.hostname.endsWith("." + host);
+    return hosts.some(uygun) && !policy.blockedHosts.some(uygun);
+  } catch { return false; }
+}
+function reportajTesdiqli(x) {
+  return reportajStatus(x) && x._reportajTesdiq === true && yerliSayt(x._reportajMenbe, x.sayt);
+}
+const xeberSetri = s => String(s || "").normalize("NFC").toLocaleLowerCase("az")
+  .replace(/https?:\/\/\S+/gu," ").replace(/[^\p{L}\p{N}]+/gu," ").trim()
+  .replace(/^(?:təcili|son dəqiqə|video) +/u,"").replace(/(?: +(?:video|foto|yenilənib))+$/u,"");
+let lentQaydasi;
+// Reportaj təkbaşına yerli mənbə deyil. Etibarlı lentdə eyni, fərqləndirici
+// başlıq və uyğun vaxt olmalıdır. Videonun ilkin dərc vaxtı irəli çəkilmir.
+function reportajAday(x, rss, now) {
+  const t = Date.parse(x.publishedAt);
+  if (!reportajStatus(x) || !Q.tezePenceresinde(now - t)) return null;
+  const soz = xeberSetri(x.text);
+  if (soz.length < 22 || new Set(soz.split(" ")).size < 4) return null;
+  const uygun = rss.filter(a => a?.lang === "az" && a.category !== "dunya" &&
+    xeberSetri(a.title) === soz && yerliSayt(a.source, a.sourceUrl));
+  if (!uygun.length) return null;
+  try {
+    const VK = require("../video-kanal.cjs");
+    lentQaydasi ||= require("../topics.cjs").loadApp(path.resolve(__dirname,"../../..")).policyViolation;
+    if (VK.muxalifetMetn(x.text)) return null;
+    let ilk = t, menbe;
+    for (const a of uygun) {
+      const at = Date.parse(a.publishedAt);
+      if (!(at > 0 && at <= now) || lentQaydasi(a) || VK.muxalifet(a.source) ||
+          VK.muxalifetMetn(`${a.title} ${a.summary || ""}`)) continue;
+      if (!menbe || at < ilk) menbe = a;
+      ilk = Math.min(ilk, at);
+    }
+    if (!menbe || !Q.tezePenceresinde(now - ilk)) return null;
+    return { ...x, title:menbe.title, sayt:menbe.sourceUrl, publishedAt:new Date(ilk).toISOString(),
+      _reportajTesdiq:true, _reportajMenbe:menbe.source };
+  } catch { return null; }
+}
 function sahibAday(it, now = Date.now()) {
   if (!it?.id) return null;
   const id = String(it.id), url = String(it.v2u || it.u || it.url || "");
@@ -179,6 +229,65 @@ function secSira(list, now = Date.now(), deq = 4) {
   const by = (a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0);
   return [...teze.sort(by), ...qalan.sort(by)];
 }
+
+// Dövrə 12 saniyə çəkir, eyni profili hər dəfə yenidən soruşmuruq.
+// Reportaj 30 saniyədə, digər hesablar ən tez beş dəqiqədə bir.
+// Cavabın özü saxlanır, lentlə tutuşdurma hər dövrədə yenidən aparılır.
+const xKes = new WeakMap();
+function xSorular(hesablar, {env, now, f, qisa, say, elave}) {
+  const XI = require("../video-x-isti.cjs"), o = XI.options(env);
+  if (!o.on || !hesablar.length) return [];
+  if (!xKes.has(f)) xKes.set(f, {hesab:new Map(), vaxt:[], sus:0});
+  const k = xKes.get(f);
+  k.vaxt = k.vaxt.filter(t => now - t < 3600000);
+  const max = Math.max(0, Math.min(300, Math.floor(o.saat)));
+  const isler = [], sor = [];
+  for (const h of hesablar) {
+    const ad = h.a.toLowerCase();
+    if (!k.hesab.has(ad)) k.hesab.set(ad,{novbeti:0, cehd:0, posts:[]});
+    const kes = k.hesab.get(ad);
+    for (const p of kes.posts) elave(p);
+    if (now >= kes.novbeti && !kes.gedir) sor.push({h,kes});
+  }
+  if (now < k.sus) return [];
+  sor.sort((a,b)=>Number(b.h.a===REPORTAJ)-Number(a.h.a===REPORTAJ) || a.kes.novbeti-b.kes.novbeti);
+  for (const {h,kes} of sor.slice(0,Math.min(o.addim,Math.max(0,max-k.vaxt.length)))) {
+    if (kes.gedir) continue;
+    kes.gedir = true;
+    k.vaxt.push(now);
+    say.xSorgu = (say.xSorgu || 0) + 1;
+    const ara = h.a === REPORTAJ ? 30000 : Math.max(300,o.araS)*1000;
+    kes.novbeti = now + ara;
+    isler.push((async()=>{
+      const signal = qisa();
+      try {
+        const r = await f(XI.FX(h.a), {headers:{"user-agent":"Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)",accept:"application/json"},signal});
+        if (r?.status===429 || r?.status>=500) {
+          const s = r.headers?.get?.("retry-after");
+          const retry = Number(s)>0 ? Number(s)*1000 : Math.max(0,(Date.parse(s)||0)-now);
+          const sus = Math.max(retry, Math.min(3600000,120000*2**Math.min(5,kes.cehd++)));
+          kes.novbeti = now + Math.max(ara,sus);
+          if (r.status===429) k.sus = Math.max(k.sus,now+sus);
+          return;
+        }
+        if (!r?.ok || !r.json || signal.aborted) return;
+        const j = await r.json();
+        if (!Array.isArray(j?.results) || signal.aborted) return;
+        kes.cehd = 0;
+        kes.posts = [];
+        for (const p of j.results) {
+          const x = XI.setir(h,p,now,env);
+          if (!x) continue;
+          if (h.a === REPORTAJ && p.url && ![`https://x.com/${REPORTAJ}/status/${x.id}`,`https://twitter.com/${REPORTAJ}/status/${x.id}`].includes(p.url)) continue;
+          kes.posts.push(x);
+          elave(x);
+        }
+      } catch { /* uğursuz sorğu əvvəlki etibarlı media siyahısını silmir */ }
+      finally { kes.gedir = false; }
+    })());
+  }
+  return isler;
+}
 // Yalnız yeni sahib əmri gələn dövrədə ləng kanallara az vaxt verilir.
 let sonSahib = "";
 async function topla({ root = path.resolve(__dirname, "../../.."), env = process.env, fetch: f = globalThis.fetch, now = Date.now(), log = () => {},
@@ -209,18 +318,24 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     out.push(a); say.sahib++;
   };
   for (const it of repoSahib) sahibElave(it, false);
-  const gorulen = new Set();
-  for (const file of ["data/reels.json", "data/x-isti.json"]) {
-    for (const x of reelsOxu(path.join(root, file))) {
-      const t = Date.parse(x?.t || "");
-      if (!Number.isFinite(t) || now - t > pencerDeq * 60e3 || t - now > 10 * 60e3) continue;
-      const a = xAday(x);
-      if (!a || gorulen.has(a.id) || out.some(x => x.id === a.id)) continue;
-      gorulen.add(a.id);
-      out.push(a); say.x++;
-    }
-  }
   const rss = rssOxu(path.join(root, "data/news.json"));
+  const gorulen = new Set();
+  const xElave = x => {
+    const t = Date.parse(x?.t || "");
+    if (!Number.isFinite(t) || now - t > pencerDeq * 60e3 || t - now > 10 * 60e3) return;
+    let a = xAday(x);
+    if (!a || gorulen.has(a.id) || out.some(v=>v.id===a.id)) return;
+    if (String(a.hesab).toLowerCase() === REPORTAJ.toLowerCase()) {
+      if ((x.link && x.link !== a.link) || (x.sourceUrl && x.sourceUrl !== a.sourceUrl)) return;
+      a = reportajAday(a,rss,now);
+      if (!a) return;
+    }
+    gorulen.add(a.id);
+    out.push(a); say.x++;
+  };
+  for (const file of ["data/reels.json", "data/x-isti.json"]) {
+    for (const x of reelsOxu(path.join(root, file))) xElave(x);
+  }
   say.rss = rss.filter(a => now - Date.parse(a?.publishedAt || "") < pencerDeq * 60e3 && now >= Date.parse(a?.publishedAt || "")).length;
   const ac = new AbortController();
   signal = signal ? AbortSignal.any([signal, ac.signal]) : ac.signal;
@@ -302,17 +417,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
         }
       }));
     })());
-    for (const h of xHesablar) isler.push((async () => {
-      const XI = require("../video-x-isti.cjs");
-      const r = await f(XI.FX(h.a), { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)", accept: "application/json" }, signal: qisa() }).catch(() => null);
-      if (!r?.ok || !r.json) return;
-      const j = await r.json().catch(() => null);
-      for (const p of j?.results || []) {
-        const x = XI.setir(h, p, now, env);
-        const a = x ? xAday(x) : null;
-        if (a && !out.some(z => z.id === a.id)) { out.push(a); say.x++; }
-      }
-    })());
+    isler.push(...xSorular(xHesablar,{env,now,f,qisa,say,elave:xElave}));
   }
   if (isler.length) await Promise.race([Promise.allSettled(isler), gozle(signal)]);
   clearTimeout(timer);
@@ -336,7 +441,7 @@ function xIstiler(root) {
   try {
     const j = JSON.parse(fs.readFileSync(path.join(root, ".github/x-isti-hesablar.json"), "utf8"));
     const list = (j.hesablar || []).filter(h => h && /^[A-Za-z0-9_]{1,20}$/.test(String(h.a || "")));
-    if (!list.some(h => String(h.a).toLowerCase() === "reportaj_biz")) list.push({ a: "Reportaj_biz", n: "Reportaj", m: "xeber" });
+    if (!list.some(h => String(h.a).toLowerCase() === "reportaj_biz")) list.push({ a: REPORTAJ, n: "Reportaj", m: "xeber" });
     return list;
   } catch { return [{ a: "Reportaj_biz", n: "Reportaj", m: "xeber" }]; }
 }
@@ -422,4 +527,4 @@ async function novbeBitir(env, f, ids) {
   }
   return false;
 }
-module.exports = { siradakilar, urlOlur, reelsOxu, sahibFayl, rssOxu, xAday, sahibAday, sahibBudaq, tgAday, igAday, igHtml, igNomre, igSifirla, topla, tekrarSil, secSira, eyniHadise, telegramKanallar, instagramKanallar, xIstiler, sahibKohne, evvelPaylasilib, novbeBitir };
+module.exports = { reportajTesdiqli, siradakilar, urlOlur, reelsOxu, sahibFayl, rssOxu, xAday, sahibAday, sahibBudaq, tgAday, igAday, igHtml, igNomre, igSifirla, topla, tekrarSil, secSira, eyniHadise, telegramKanallar, instagramKanallar, xIstiler, sahibKohne, evvelPaylasilib, novbeBitir };

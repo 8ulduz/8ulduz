@@ -68,7 +68,8 @@ if (require.main === module) process.once("message", async ({x,dir,filmDir,state
   try {
     const r = await require("./boru.cjs").emal(x, { env:process.env, log:()=>{}, now:Date.now(), f:globalThis.fetch, state,
       dir, VE:require("../video-eman.cjs"), opts:{ hazirla:true, filmDir, bildir:async()=>false }, canli:true, hesabat:{red:[]} });
-    process.send({ hazir:r.hazir, sebeb:r.sebeb, emn:state.emn[x.id], red:state.emn[x.id]?.red }, () => process.exit(0));
+    const eyni = /^eyni (media|video|danışıq|hadisə)/.test(r.sebeb || "");
+    process.send({ hazir:r.hazir, qati:eyni, sebeb:eyni ? "Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım." : r.sebeb, emn:state.emn[x.id], red:state.emn[x.id]?.red }, () => process.exit(0));
   } catch { process.exitCode = 1; process.disconnect(); }
 });
 module.exports = { hazirla, nov };

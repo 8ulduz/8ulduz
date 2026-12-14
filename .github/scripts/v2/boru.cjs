@@ -2,6 +2,7 @@
 // Bir boru: gətir → təkrar/təzəlik → təhlükəsizlik → montaj → başlıq → (kölgə | paylaş) → vəziyyət.
 const fs = require("fs"), path = require("path");
 const Q = require("./qayda.cjs");
+const MV = require("./movzu.cjs");
 const H = require("./hal.cjs");
 const M = require("./menbe.cjs");
 const MD = require("./media.cjs");
@@ -11,7 +12,7 @@ const P = require("./paylas.cjs");
 const N = require("./novbe.cjs");
 const { setir } = require("./log.cjs");
 
-function yerliKanal(x) { return x?.nov === "tg" || (x?.nov === "ig" && x?.m !== "hesab"); }
+function yerliKanal(x) { return M.reportajTesdiqli(x) || x?.nov === "tg" || (x?.nov === "ig" && x?.m !== "hesab"); }
 function siyasetVarsayilan() {
   let app, VK, xeta = "";
   return x => {
@@ -109,6 +110,7 @@ async function boru(opts = {}) {
     else if (!x.sahib && Q.azSayilir(x) && (!Number.isFinite(Date.parse(x.publishedAt)) || !Q.tezePenceresinde(saatOf(opts,now)() - x._derc))) {
       s = "4 dəqiqə həddi və ya dərc vaxtı məlum deyil"; nov = "kohne";
     } else if (!x.sahib && (s = Q.teze(x, now, ilk, rss))) nov = "kohne";
+    if (!s && canli && env.VIDEO_V2_MONTAJ === "1" && Q.azSayilir(x) && saatOf(opts,now)() - x._derc > Q.TEZE_MAX_SAN * 1000 - 70000) { s = "yükləməyə vaxt qalmayıb"; nov="kohne"; }
     if (!s && (s = Q.tekrar({ ...x, title: x.title || x.text }, state, now))) nov = "tekrar";
     if (s) { hovuz[nov] = (hovuz[nov] || 0) + 1; hesabat.skip.push({ id: x.id, sebeb: s }); setir(log, "skip", `${x.id} — ${s}`, env); azYaz(x, s); continue; }
     x._ilk = ilk; x._tecili = Q.tecilidir(x, now, ilk); x._pille = Q.pilleOf(x); hovuz[x._pille] += 1; kecen.push(x); azYaz(x, "keçdi");
@@ -117,7 +119,7 @@ async function boru(opts = {}) {
   hesabat.ehtiyat = hovuzSir.ehtiyat;
   hesabat.tezeAz = hovuzSir.tezeAz || 0;
   hesabat.kvotaAz = hovuzSir.kvotaAz || 0;
-  const sira = Q.siraQur(hovuzSir.list, state, now);
+  const sira = MV.sira(Q.siraQur(hovuzSir.list,state,now),state,now,Q.azSayilir);
   hovuz.qalan = sira.length;
   hesabat.hovuz = hovuz;
   hesabat.secimMs = Date.now() - basSec;
@@ -158,7 +160,8 @@ async function boru(opts = {}) {
   if (canli && env.VIDEO_V2_MONTAJ === "1") {
     const VB = require("../video-blok.cjs");
     const kinoBlok = ["facebook","instagram","youtube","tiktok"].some(net => VB.kinoBlok(blok,net,now));
-    const hazir = require("./montaj.cjs").hazirla([...sira, ...kecen], { state, dir, env, now, log, f, blok:kinoBlok });
+    const namizedler = MV.sira([...new Set([...sira,...kecen])],state,now,Q.azSayilir);
+    const hazir = require("./montaj.cjs").hazirla(namizedler, { state, dir, env, now, log, f, blok:kinoBlok });
     if (!hazir) return hesabat;
     const x = hazir.sec;
     hesabat.secildi = x.id;
@@ -167,6 +170,7 @@ async function boru(opts = {}) {
       (x.kino && !x.sahib && (kinoBlok || Q.kinoYeri(state,now) || !Q.bolgu(state,now).tesdiqYer)) ||
       VB.blokSebebi(x,blok,now);
     if (red || !fs.existsSync(hazir.out) || require("./qaralama.cjs").iz(hazir.out) !== hazir.iz) {
+      (state.baxildi ||= {})[x.id] = now + (red ? 300000 : 30000);
       setir(log,"skip",x.id + " — " + (red || "montaj dəyişib"),env);
       return hesabat;
     }
@@ -220,6 +224,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const info = (opts.probe || MD.probe)(is);
   if (!info?.duration) return { ok: false, sebeb: "video oxunmadı" };
   sec.duration = info.duration; sec.audio = info.audio; sec.hash = (opts.hash || MD.hash)(is);
+  if (!opts.probe || opts.goruntuIzi) sec.goruntuIzi = (opts.goruntuIzi || require("./goruntu-izi.cjs").iz)(is);
   const hs = Q.tekrar(sec, state, now);
   if (hs) return { ok: false, sebeb: hs };
   const blokFayl = VE.blokSebebi(sec, { env, state: { emn: state.emn }, fayl: is });
@@ -280,6 +285,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
       if (!d || ["facebook","instagram","youtube","tiktok"].some(net => VB.kinoBlok(d,net,now))) return {ok:false,sebeb:"kino üzrə aktiv blok"};
     }
   }
+  if (danisiq) sec.nitqIzi = MV.nitqIzi(danisiq.metn || A.hisseler(danisiq).map(h=>h.m).join(" "));
   const xarici = A.lazim(danisiq);
   setir(log, "ses", info.audio ? `orijinal səs, dil ${danisiq?.dil || "nitq yox"}` : "səs axını yoxdur", env);
   let yox = null;
@@ -327,7 +333,10 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
     const T = require("./tesdiq.cjs");
     if (state.gozle?.some(g => !g.yalnizTikTok && !g.q)) return { ok: false, sebeb: "təsdiq gözlənilir" };
     const mesaj = await (opts.tesdiq || T.gonder)(env, out, sec, f);
-    if (mesaj) N.paket(state, env, dir, out, sec, mesaj, saat());
+    if (mesaj) {
+      N.paket(state, env, dir, out, sec, mesaj, saat());
+      MV.teklifler(state,sec,saat());
+    }
     else (state.baxildi ||= {})[sec.id] = saat() + 60000;
     setir(log, "tesdiq", `${sec.id} — ${title} — ${mesaj ? `mesaj ${mesaj}` : "sahibə getmədi"}`, env);
     hesabat.post = ["gozle"];
