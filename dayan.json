@@ -1,6 +1,6 @@
 {
  "v": 1,
- "yenilendi": 1797266726,
+ "yenilendi": 1797267328,
  "qv": 2,
  "bloklar": [
   {
@@ -56,7 +56,7 @@
   {
    "acar": "tezlik:facebook:3749951205170811",
    "tip": "fasile",
-   "bitir": 1797270326,
+   "bitir": 1797270928,
    "sebeb": "facebook: 60 dəqiqədə 6 video (hədd 5)",
    "postlar": [
     "https://www.facebook.com/reel/3749951205170811/",
@@ -82,6 +82,9 @@
   "tezlik:youtube:Kr_3MaEbgY0": 1797264067,
   "tezlik:facebook:1497579462342536": 1797264957,
   "tezlik:youtube:csQ80Hdy_eY": 1797265249,
-  "tezlik:instagram:18063003935563388": 1797266726
+  "tezlik:instagram:18063003935563388": 1797266726,
+  "tezlik:facebook:1729624911911346": 1797267328,
+  "tezlik:facebook:1687428119490006": 1797267328,
+  "tezlik:youtube:0nzBcLYiz5A": 1797267328
  }
 }
