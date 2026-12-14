@@ -2,6 +2,7 @@ name: Video v2 demon
 # GitHub Actions üzərində həmişə bir demon. 12 saniyədən bir baxır, 5 saat 45 dəqiqə işləyir,
 # çıxmazdan əvvəl öz varisini çağırır. Hər 5 dəqiqəlik cron yalnız heç biri işləməyəndə başlayır:
 # eyni concurrency qrupu gözləyən əvvəlki işi ləğv edir, işləyəni isə kəsmir.
+# Lent hər dövrədən əvvəl main-dən təzələnir.
 
 on:
   schedule:

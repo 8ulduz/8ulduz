@@ -3,6 +3,7 @@
 // Həmişə işləyən dövrə. Seçim 10 saniyədir (boru). Boş dövrədə 12 saniyədən bir yenidən baxır.
 // Üç ardıcıl təzə quru dövrədən sonra canlı açılır. Canlı paylaşım alınmasa köhnə sistemə qayıdır.
 const path = require("path");
+const { execFileSync } = require("child_process");
 const Q = require("./qayda.cjs");
 const H = require("./hal.cjs");
 const { boru } = require("./boru.cjs");
@@ -64,9 +65,22 @@ async function novbeti(env = process.env, f = globalThis.fetch) {
   return { ok: r.status === 204 || r.ok === true, status: r.status };
 }
 const DURUM = ".github/video-v2-durum.txt";
+let sonDurum = 0, sonLent = 0;
 function gorunen(s) { return /v2 (canli|post|gecikme|geri):/.test(s) || /v2 seri: [1-9]/.test(s); }
+function lentYenile(env = process.env) {
+  if (env.GITHUB_ACTIONS !== "true" || Date.now() - sonLent < 30000) return;
+  sonLent = Date.now();
+  try {
+    execFileSync("git", ["fetch", "--depth", "1", "origin", "main"], { timeout: 20000, stdio: "ignore" });
+    execFileSync("git", ["checkout", "FETCH_HEAD", "--", "data/reels.json", "data/news.json", ".github/video-sahib.json"], { timeout: 10000, stdio: "ignore" });
+  } catch { /* köhnə lentlə davam */ }
+}
 async function durumYaz(env, s, f = globalThis.fetch) {
-  if (env.GITHUB_ACTIONS !== "true" || !gorunen(s)) return;
+  if (env.GITHUB_ACTIONS !== "true") return;
+  const vacib = gorunen(s), iz = /v2 (secim|sec|skip|fetch):/.test(s);
+  if (!vacib && !iz) return;
+  if (!vacib && Date.now() - sonDurum < 45000) return;
+  sonDurum = Date.now();
   const token = String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim();
   if (!token) return;
   const repo = env.VIDEO_V2_REPO || "8ulduz/8ulduz";
@@ -100,6 +114,7 @@ async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s)
     const bas = indi();
     if (bir) await bir();
     else {
+      lentYenile(env);
       const state = H.oxu(fayl);
       try { await birDovr({ state, env, log, dir }); }
       finally { try { H.yaz(fayl, state); } catch (e) { console.error(`v2 hal: ${String(e.message || e).slice(0, 120)}`); } }
