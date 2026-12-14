@@ -74,7 +74,7 @@ async function novbeti(env = process.env, f = globalThis.fetch) {
 }
 const DURUM = ".github/video-v2-durum.txt";
 let sonDurum = 0, sonLent = 0;
-function gorunen(s) { return /v2 (canli|post|gecikme|geri|seri|fetch|kilid|merhele):/.test(s); }
+function gorunen(s) { return /v2 (canli|post|gecikme|geri|seri|fetch|kilid|merhele|tesdiq|mix):/.test(s); }
 function lentYenile(env = process.env) {
   if (env.GITHUB_ACTIONS !== "true" || Date.now() - sonLent < 30000) return;
   sonLent = Date.now();
@@ -112,7 +112,7 @@ async function durumYaz(env, s, f = globalThis.fetch) {
 }
 function jurnal(env, s) {
   console.log(s);
-  if (env.GITHUB_ACTIONS === "true" && /v2 (post|gecikme|canli|seri|geri|kecid|varis|fetch|sec|secim|durum|kilid|merhele):/.test(s)) console.log(`::notice::${String(s).replace(/\n/g, " ").slice(0, 400)}`);
+  if (env.GITHUB_ACTIONS === "true" && /v2 (post|gecikme|canli|seri|geri|kecid|varis|fetch|sec|secim|durum|kilid|merhele|tesdiq|mix):/.test(s)) console.log(`::notice::${String(s).replace(/\n/g, " ").slice(0, 400)}`);
   return durumYaz(env, s);
 }
 async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s), indi = Date.now, gozle: gozleFn = gozle, dayan = () => false, bir = null, varis = novbeti, fetch: f } = {}) {

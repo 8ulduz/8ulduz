@@ -51,7 +51,7 @@ function qeydPost(state, x, now, nets) {
     if (!varOlan.title && x.title) varOlan.title = String(x.title).slice(0, 180);
     if (!varOlan.hadise) varOlan.hadise = Q.hadisə(x);
   } else {
-    state.posted.push({ id, t, title: String(x.title || "").slice(0, 180), hash: String(x.hash || ""), hadise: Q.hadisə(x), nov: x.nov || "", nets: nets || [] });
+    state.posted.push({ id, t, title: String(x.title || "").slice(0, 180), hash: String(x.hash || ""), hadise: Q.hadisə(x), nov: x.nov || "", az: Q.azHadise(x) === true, nets: nets || [] });
   }
   if (x.hash && !(state.hash || []).includes(String(x.hash))) state.hash.push(String(x.hash));
   if (x.kino && !varOlan) state.kino.push({ id, t, film: String(x.film || x.title || "").slice(0, 120) });

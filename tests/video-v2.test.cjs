@@ -583,3 +583,55 @@ test("Actions dövrəsi 5 saat 45 dəqiqədən sonra öz varisini çağırır", 
   assert.match(cagri[0], /"ref":"main"/);
   assert.equal((await D.novbeti({ VIDEO_V2_VARIS: "0", GITHUB_TOKEN: "x" }, async () => { throw new Error("yox"); })).ok, false);
 });
+
+test("Azərbaycan xəbəri yerlidir; xarici hadisə və hava ayrıdır", () => {
+  assert.equal(Q.azHadise({ title: "Bakıda yol çöküb", text: "Yasamalda maşın çuxurda qalıb" }), true);
+  assert.equal(Q.azHadise({ title: "Qubada piyadaya yol verən avtomobil arxadan vurulub", text: "" }), true);
+  assert.equal(Q.azHadise({ title: "Praqada Ferrari avtobusu dayanacağına çırpıldı", text: "Çexiya" }), false);
+  assert.equal(Q.azHadise({ title: "Paşinyan Mayamidə velosiped sürür", text: "ABŞ" }), false);
+  assert.equal(Q.azHadise({ title: "Alman siyasətçi İsrailin hökumətinə çağırıb", text: "" }), false);
+  assert.equal(Q.avtomatik({ title: "Praqada qəza", text: "", sahib: true }), true);
+  assert.equal(Q.avtomatik({ title: "İstanbulda yağış", text: "", m: "hava" }), true);
+  assert.equal(Q.avtomatik({ title: "Praqada Ferrari avtobusu dayanacağına çırpıldı", text: "" }), false);
+  assert.equal(Q.havaKohne({ m: "hava", publishedAt: "2026-12-13T10:00:00Z" }, Date.parse("2026-12-14T08:00:00Z")), "hava köhnə gündür");
+  assert.equal(Q.havaKohne({ m: "hava", publishedAt: "2026-12-14T06:00:00Z" }, Date.parse("2026-12-14T08:00:00Z")), "");
+  assert.equal(Q.tesdiqSan({ nov: "xeber" }), 30 * 60);
+  assert.equal(Q.tesdiqSan({ m: "maraqli" }), 6 * 3600);
+  const st = H.bos();
+  for (let i = 0; i < 10; i++) st.posted.push({ id: String(i), t: 1, az: i < 5 });
+  assert.equal(Q.azPay(st).lazim, true);
+  st.posted.forEach(p => { p.az = true; });
+  assert.equal(Q.azPay(st).lazim, false);
+  assert.equal(Q.azPay({ posted: st.posted.slice(0, 6).map(p => ({ ...p, az: true })) }).lazim, false);
+});
+
+test("təzə Azərbaycan xəbəri xarici xəbərdən öndədir", () => {
+  const xar = xeber({ id: "praqa", publishedAt: new Date(NOW - 30e3).toISOString(), title: "Praqada Ferrari avtobusu dayanacağına çırpıldı", text: "Praqada Ferrari avtobusu dayanacağına çırpıldı" });
+  const az = xeber({ id: "baki", publishedAt: new Date(NOW - 60e3).toISOString(), title: "Bakıda yol çöküb, maşın çuxurda qalıb", text: "Bakıda yol çöküb" });
+  const h = Q.secimHovuzu([xar, az], NOW, []);
+  assert.equal(h.list.length, 1);
+  assert.equal(h.list[0].id, "baki");
+});
+
+test("instagram nömrəsi /me/accounts-dandır və hesab bir dəfə soruşulur", async () => {
+  M.igSifirla();
+  const urls = [];
+  const f = async url => {
+    urls.push(String(url).split("?")[0]);
+    if (String(url).includes("/me/accounts")) return { ok: true, status: 200, json: async () => ({ data: [{ instagram_business_account: { id: "17841400000000000" } }] }) };
+    return { ok: true, status: 200, json: async () => ({ business_discovery: { media: { data: [{ id: "m1", media_type: "VIDEO", media_url: "https://cdninstagram.com/a.mp4", permalink: "https://www.instagram.com/p/a/", caption: "Bakıda yol", timestamp: new Date().toISOString() }] } } }) };
+  };
+  const dir = tmp();
+  fs.mkdirSync(path.join(dir, ".github"), { recursive: true });
+  fs.writeFileSync(path.join(dir, ".github/video-kanal.json"), JSON.stringify({ telegram: [], instagram: [{ hesab: "baku.ws_official" }] }));
+  fs.writeFileSync(path.join(dir, ".github/x-isti-hesablar.json"), JSON.stringify({ hesablar: [] }));
+  const log = [];
+  await M.topla({ root: dir, env: { FB_PAGE_TOKEN: "token" }, fetch: f, now: Date.now(), budceMs: 3000, tgSay: 0, log: s => log.push(s) });
+  assert.ok(urls.some(u => u.endsWith("/me/accounts")));
+  assert.ok(urls.some(u => u.includes("17841400000000000")));
+  const igSay = () => urls.filter(u => u.includes("178414")).length;
+  const once = igSay();
+  await M.topla({ root: dir, env: { FB_PAGE_TOKEN: "token" }, fetch: f, now: Date.now(), budceMs: 3000, tgSay: 0, log() {} });
+  assert.equal(igSay(), once, "keş ikinci dövrədə Business Discovery çağırmır");
+  assert.ok(log.some(s => /ig 1\/1 hesab, video /.test(s)));
+});

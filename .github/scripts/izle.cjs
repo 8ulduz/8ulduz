@@ -371,6 +371,17 @@ async function main(root) {
     if (!up?.ok) await new Promise(r => setTimeout(r, 5000)); // şəbəkə və ya başqa getUpdates: dövr boş fırlanmasın
     for (const u of up?.result || []) {
       state.offset = u.update_id + 1;
+      if (/^v2[tr]:/.test(u.callback_query?.data || "") && String(u.callback_query.message?.chat?.id || "") === String(process.env.SAHIB_TELEGRAM || "")) {
+        const Tq = require("./v2/tesdiq.cjs");
+        const q = Tq.duymə(u.callback_query.data);
+        if (q) {
+          await Tq.qerarYaz(process.env, q).catch(() => {});
+          await call(token, { method: "answerCallbackQuery", callback_query_id: u.callback_query.id, text: q.qerar === "tesdiq" ? "Təsdiq alındı" : "Rədd olundu" }).catch(() => {});
+          await call(token, { method: "sendMessage", chat_id: String(process.env.SAHIB_TELEGRAM), text: q.qerar === "tesdiq" ? "Təsdiq alındı. Video paylaşılacaq." : "Rədd olundu. Paylaşılmayacaq." }).catch(() => {});
+        }
+        save(file, state); lastSave = Date.now();
+        continue;
+      }
       if (SB.ayir(u, process.env)) {
         const out = await SB.isle(u, sb).catch(e => { console.log(`izlə: sahib-bot — ${String(e?.message || e).slice(0, 200)}`); return u.message?.chat?.id ? [{ method: "sendMessage", chat_id: String(u.message.chat.id), text: "⚠️ Mesaj işlənmədi (botda xəta) — bir az sonra yenidən göndərin." }] : []; });
         for (const m of out) await call(token, m).catch(() => {});

@@ -3,6 +3,8 @@
 const TEZE_DEQ = 180, TEKRAR_DEQ = 45, KINO_GUN = 2, KINO_ARA_S = 6 * 3600, KINO_MAX_S = 59, REELS_MAX_S = 90, GUNDE = 10, SECIM_MS = 10000, POLL_MS = 12000;
 // İlk görünmədən paylaşım: 1–4 dəqiqə. 4 dəqiqədən köhnə xəbər təzə sayılmır. Gündəlik videoların ən azı 60%-i təzə xəbər olmalıdır.
 const TEZE_MIN_SAN = 60, TEZE_MAX_SAN = 4 * 60, TEZE_PAY = 0.6;
+// Hər 10 paylaşımın 6-sı Azərbaycan xəbəri. Qeyri-Azərbaycan (hava və sahibin növbəsi istisna) təsdiq gözləyir.
+const AZ_ONLUQ = 10, AZ_SAY = 6, TESDIQ_XEBER_SAN = 30 * 60, TESDIQ_UZUN_SAN = 6 * 3600;
 const ISTISNA = "İstisna istəsəniz, bildirin.";
 const REDLER = new Set(["cilpaq", "usaq", "qan", "siyasi", "ai"]);
 const RED_METN = {
@@ -120,12 +122,52 @@ function siyasiMetn(x, { xarici = () => false, muxalifet = () => "", muxalifetMe
 const sahibMesaji = red => RED_METN[red] || "";
 const redmi = red => REDLER.has(red);
 // Sıra: sahib → təcili → təzə Azərbaycan → dünya/X/Telegram/Instagram → qalan. Kvota və kino həddi yalnız sıranı dəyişir.
-const PILLE = ["sahib", "tecili", "az", "dunya", "genis"];
+const PILLE = ["sahib", "tecili", "az", "hava", "dunya", "genis"];
 const azMenbe = x => Boolean(x?.az) || x?.nov === "tg" || x?.nov === "rss" || (x?.nov === "ig" && x?.m !== "hesab");
+const herf = s => String(s || "").toLocaleLowerCase("az").replace(/ə/g, "e").replace(/ı/g, "i").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ğ/g, "g").replace(/ş/g, "s").replace(/ç/g, "c");
+const AZ_YER = "baki gence sumqayit naxcivan sirvan mingecevir lenkeran quba seki samaxi agdam xankendi susa yevlax berde zaqatala qax sabirabad salyan masalli astara imisli kurdemir goycay agsu ismayilli qusar xacmaz siyezen qobustan xezer qebele oguz balaken tovuz qazax agstafa goranboy terter agcabedi beyleqan fizuli cebrail zengilan qubadli lacin kelbecer neftcala bilasuvar saatli hacigabul azerbaycan azerbaycanli".split(" ");
+const XARICI_YER = "praqa prague miami mayami israil israel alman germaniya pasinyan pashinyan turkiye istanbul ankara moskva moscow paris london tehran tbilisi erevan yerevan kiyev kyiv berlin madrid pekin tokyo tokiyo afina roma varshava".split(" ");
+const sozVar = (t, w) => new RegExp(`(^|[^a-z])${w}`).test(t);
+// true: hadisə Azərbaycandadır və ya azərbaycanlını birbaşa tutur. false: xarici hadisə (Azərbaycan kanalı paylaşsa da). null: bəlli deyil.
+function azHadise(x) {
+  const t = herf(`${x?.title || ""} ${x?.text || ""}`);
+  const az = AZ_YER.some(w => sozVar(t, w));
+  const xar = XARICI_YER.some(w => sozVar(t, w));
+  if (az && !xar) return true;
+  if (xar && !az) return false;
+  if (/azerbaycan/.test(t)) return true;
+  return null;
+}
+const havadir = x => x?.m === "hava" || x?.nov === "hava" || x?.tur === "hava";
+function havaKohne(x, now) {
+  if (!havadir(x)) return "";
+  const t = Date.parse(x?.publishedAt || "");
+  if (!Number.isFinite(t)) return "";
+  if (baku(t).day < baku(now).day) return "hava köhnə gündür";
+  return "";
+}
+// Azərbaycan xəbəri, hava və sahibin öz növbəsi təsdiqsiz gedir. Qalanı sahibin Təsdiqini gözləyir.
+function avtomatik(x) {
+  if (x?.sahib) return true;
+  if (havadir(x)) return true;
+  if (x?._az === false) return false;
+  if (x?._az === true || x?.az === true) return true;
+  return azHadise(x) === true;
+}
+function tesdiqSan(x) {
+  if (x?.kino || x?.m === "maraqli" || x?.nov === "maraqli" || x?.tur === "kino" || x?.tur === "maraqli") return TESDIQ_UZUN_SAN;
+  return TESDIQ_XEBER_SAN;
+}
+function azPay(state) {
+  const son = (state?.posted || []).slice(-AZ_ONLUQ);
+  const az = son.filter(p => p && p.az === true).length;
+  return { n: son.length, az, lazim: az < AZ_SAY };
+}
 function pilleOf(x) {
   if (x?.sahib) return "sahib";
-  if (x?._tecili) return "tecili";
-  if (azMenbe(x) && xeberdir(x)) return "az";
+  if (x?._tecili && azHadise(x) === true) return "tecili";
+  if (havadir(x)) return "hava";
+  if (azHadise(x) === true && xeberdir(x)) return "az";
   if (xeberdir(x) || ["x", "tg", "ig"].includes(x?.nov)) return "dunya";
   return "genis";
 }
@@ -157,18 +199,26 @@ function secimHovuzu(list, now, rss = []) {
   }
   const xeber = eyni.filter(xeberdir);
   const teze = xeber.filter(x => tezePenceresinde(yas(x)));
+  const tezeAz = teze.filter(x => azHadise(x) === true);
+  if (tezeAz.length) return { list: tezeAz, ehtiyat: false };
   if (teze.length) return { list: teze, ehtiyat: false };
   const enTeze = [...xeber].sort((a, b) => yas(a) - yas(b))[0];
   if (enTeze) return { list: [enTeze], ehtiyat: true };
   return { list: eyni.slice(0, 1), ehtiyat: eyni.length > 0 };
 }
 function siraQur(list, state, now) {
+  const pay = azPay(state);
+  let hovuz = list;
+  if (pay.lazim) {
+    const on = list.filter(x => x.sahib || havadir(x) || azHadise(x) === true);
+    if (on.length) hovuz = on;
+  }
   const ceza = x => (hecm(state, now, { tecili: x._tecili, sahib: Boolean(x.sahib), kino: Boolean(x.kino) }) ? 1 : 0) + (x.kino && kinoYeri(state, now) ? 1 : 0);
   const vaxt = x => { const t = Date.parse(x.publishedAt || ""); return Number.isFinite(t) ? t : Number(x._ilk) || 0; };
-  return [...list].sort((a, b) => PILLE.indexOf(a._pille || pilleOf(a)) - PILLE.indexOf(b._pille || pilleOf(b)) || ceza(a) - ceza(b) || vaxt(a) - vaxt(b));
+  return [...hovuz].sort((a, b) => PILLE.indexOf(a._pille || pilleOf(a)) - PILLE.indexOf(b._pille || pilleOf(b)) || ceza(a) - ceza(b) || vaxt(a) - vaxt(b));
 }
 module.exports = {
-  TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, GUNDE, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
+  TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, GUNDE, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
   xeberdir, baku, eyniBasliq, azBasliq, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, gunSay, hecm, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
-  azMenbe, pilleOf, siraQur,
+  azMenbe, azHadise, havadir, havaKohne, avtomatik, tesdiqSan, azPay, pilleOf, siraQur,
 };
