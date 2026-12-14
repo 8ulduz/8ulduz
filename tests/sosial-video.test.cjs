@@ -561,7 +561,7 @@ test("sosial-video.yml: separate, read-only workflow; secrets only in the postin
   assert.ok(oa > 0 && ob > oa && /github\.event_name != 'pull_request' && github\.ref == 'refs\/heads\/main'/.test(on) && /secrets\.FB_PAGE_TOKEN/.test(on), "ön konteyner yalnız canlı main işində");
   assert.equal((wf.slice(0, sa) + wf.slice(sb, oa) + wf.slice(ob, wf.indexOf("- name: Paylaş"))).match(/secrets\.FB_PAGE_TOKEN/g), null, "başqa addımda açar yoxdur");
   const post = wf.slice(wf.indexOf("- name: Paylaş"), wf.indexOf("- name: Siyahını saxla"));
-  assert.match(post, /github\.event_name != 'pull_request'/);
+  assert.match(post, /github\.ref == 'refs\/heads\/main' \|\| github\.event_name == 'pull_request'/);
   assert.match(post, /FB_PAGE_TOKEN: \$\{\{ secrets\.FB_PAGE_TOKEN \}\}/);
   assert.match(wf, /numune tests\/fixtures\/video-xeber\.json video-out/);
   assert.match(wf, /fonts-roboto-unhinted/);

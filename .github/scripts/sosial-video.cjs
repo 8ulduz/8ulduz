@@ -1278,7 +1278,16 @@ async function secEhtiyat({ articles, now = Date.now(), state = {}, dir, policy 
     try {
       const bayt = await endir(a.url, file, Math.min(12000, budceMs - (Date.now() - bas)));
       const tur = a.nov === "x" ? "x" : "kanal";
-      const x = { id: a.id, title: S.clean(a.title).slice(0, 180) || "Video", summary: S.clean(a.text || a.title), text: S.clean(a.text || a.title), source: a.source, sourceUrl: a.sourceUrl || a.link, publishedAt: a.publishedAt, category: a.nov === "x" ? "dunya" : "gundem", link: a.nov === "x" ? "https://8ulduz.az/#/videolent" : (a.link || a.sourceUrl), tur, kind: tur, movzu: "xeber", xeber: true, ehtiyat: true, sayt: a.sayt || "", yalnizReal: true, menbeVideo: { file: "menbe.mp4", url: a.url, kredit: a.source } };
+      const x = { id: a.id, title: S.clean(a.title).replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s⚡]+/gu, "").trim().slice(0, 180) || "Video", summary: S.clean(a.text || a.title), text: S.clean(a.text || a.title), source: a.source, sourceUrl: a.sourceUrl || a.link, publishedAt: a.publishedAt, category: a.nov === "x" ? "dunya" : "gundem", link: a.nov === "x" ? "https://8ulduz.az/#/videolent" : (a.link || a.sourceUrl), tur, kind: tur, movzu: "xeber", xeber: true, ehtiyat: true, sayt: a.sayt || "", yalnizReal: true, menbeVideo: { file: "menbe.mp4", url: a.url, kredit: a.source } };
+      if (VX.basliqXeta(x)) {
+        const q = VX.basliqQisalt(x.title);
+        if (q && !VX.basliqXeta({ title: x.title, qisa: q })) x.qisa = q;
+        else {
+          fs.rmSync(file, { force: true });
+          log(`video: birbaşa — başlıq 2 sətrə sığmır, növbəti ünvan — ${x.title.slice(0, 70)}`);
+          continue;
+        }
+      }
       fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(x, null, 1));
       const t = Math.floor(now / 1000);
       (state.v ||= {})[x.id] = t;
@@ -2949,7 +2958,7 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   }
   // Başlığın dəqiqliyi — bağ (video-dogrula.cjs bagYoxla): hökm bu elementindir, klip və mətn yoxlanan kimidir; qrammatika düzəlişi
   // mənanı, rəqəmi, şişirtməni dəyişməyib. Tutmasa heç bir şəbəkəyə getmir (sahibin elementi növbəti dövrədə yenidən hazırlanır).
-  if (!tc && VDG.acik(env) && !["hava", "kino"].includes(x.tur)) {   // şablon başlıqlı yollar (hava, kino) yoxlanmır — sec onları da keçirir, qapı özü «keçilir» yazır
+  if (!tc && !x.ehtiyat && VDG.acik(env) && !["hava", "kino"].includes(x.tur)) {   // şablon başlıqlı yollar (hava, kino) və birbaşa endirilən mənbə başlığı yoxlanmır — sec onları da keçirir, qapı özü «keçilir» yazır
     const b = VDG.bagYoxla(x, dir);
     if (b) { log(`::error::video: başlığın dəqiqliyi — ${b} — paylaşılmır`); return { posted: [], failed: [], blok: `başlıq: ${b}` }; }
     if (meta.id && String(meta.id) !== String(x.id)) { log(`::error::video: başlığın dəqiqliyi — video.json başqa elementindir (${meta.id} ≠ ${x.id}) — paylaşılmır`); return { posted: [], failed: [], blok: "başlıq: video başqa elementindir" }; }

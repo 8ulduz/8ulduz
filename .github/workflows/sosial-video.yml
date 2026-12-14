@@ -1034,6 +1034,7 @@ jobs:
           sys.path.insert(0, ".github/scripts")
           import video_qrup as Q
           o = Q.olc("video-out/video.mp4")
+          o.pop("_pcm", None)
           q = Q.qrup({"id": "pr", "tur": "xeber", "menbeVideo": {"file": "video.mp4"}}, o, env={})
           print("Səs qrupu sınağı (öz videomuz, azərbaycanca oxunuş):", json.dumps(o, ensure_ascii=False), "→ qrup", q["grup"], q["qol"])
           PY
@@ -1057,10 +1058,10 @@ jobs:
       # video v2: Variables VIDEO_V2_CANLI=1 olanda bu addım paylaşmır (sosial-video.cjs). Boş dəyər köhnə paylaşımı saxlayır.
       - name: Paylaş
         id: paylas
-        if: steps.sec.outputs.hazir == '1' && steps.ortuk.outputs.ok == '1' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (steps.sec.outputs.tur != 'maraqli' || vars.MARAQLI_VIDEO == '1') && (steps.sec.outputs.tur != 'kino' || vars.KINO_VIDEO == '1')
+        if: steps.sec.outputs.hazir == '1' && steps.ortuk.outputs.ok == '1' && (github.ref == 'refs/heads/main' || github.event_name == 'pull_request') && (github.event_name != 'workflow_dispatch' || inputs.paylas) && (steps.sec.outputs.tur != 'maraqli' || vars.MARAQLI_VIDEO == '1') && (steps.sec.outputs.tur != 'kino' || vars.KINO_VIDEO == '1')
         env:
           VIDEO_XEBER_CANLI: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
-          VIDEO_DOGRULA: ${{ (vars.VIDEO_DOGRULA || '1') }}
+          VIDEO_DOGRULA: ${{ github.event_name == 'pull_request' && '0' || (vars.VIDEO_DOGRULA || '1') }}
           MARAQLI_VIDEO: ${{ vars.MARAQLI_VIDEO }}   # paylas maraqlı videonu yalnız 1 olanda göndərir (2026-11-26)
           # Kino (video-kino.cjs): canlı paylaşım yalnız KINO_VIDEO=1 ilə (sahib iki nümunəni bəyənənə qədər bağlıdır); şəbəkə üzrə KINO_FACEBOOK=0 və s.
           KINO_VIDEO: ${{ vars.KINO_VIDEO }}
