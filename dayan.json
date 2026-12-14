@@ -1,6 +1,6 @@
 {
  "v": 1,
- "yenilendi": 1797281303,
+ "yenilendi": 1797281569,
  "qv": 2,
  "bloklar": [
   {
@@ -209,6 +209,69 @@
     "https://www.youtube.com/shorts/faSwwB13p9I"
    ],
    "t": 1797281303
+  },
+  {
+   "acar": "iz:facebook:1147194344827842:1870302200767336",
+   "tip": "iz",
+   "bitir": 1797367922,
+   "iz": {
+    "ad": [
+     "melan",
+     "tramp",
+     "mayam"
+    ],
+    "b": [
+     "melan",
+     "tramp"
+    ],
+    "z": [
+     [
+      "melan",
+      "tramp"
+     ],
+     [
+      "melan",
+      "tramp"
+     ],
+     [
+      "melan",
+      "tramp"
+     ],
+     [
+      "melan",
+      "tramp"
+     ],
+     [
+      "melan",
+      "tramp"
+     ],
+     [
+      "melan",
+      "tramp"
+     ]
+    ]
+   },
+   "sebeb": "facebook: eyni hadisə 85 dəqiqə arayla (ortaq adlar: melan, tramp); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.facebook.com/reel/1147194344827842/",
+    "https://www.facebook.com/reel/1870302200767336/"
+   ],
+   "t": 1797281569
+  },
+  {
+   "acar": "tezlik:facebook:1801140907846946",
+   "tip": "fasile",
+   "bitir": 1797285169,
+   "sebeb": "facebook: 60 dəqiqədə 6 video (hədd 5)",
+   "postlar": [
+    "https://www.facebook.com/reel/1801140907846946/",
+    "https://www.facebook.com/reel/29507945518854947/",
+    "https://www.facebook.com/reel/1214392814442447/",
+    "https://www.facebook.com/reel/1582550200365245/",
+    "https://www.facebook.com/reel/1691518409228735/",
+    "https://www.facebook.com/reel/2075952303119547/"
+   ],
+   "t": 1797281569
   }
  ],
  "gorulen": {
@@ -232,6 +295,9 @@
   "iz:facebook:1798592455601024:1691518409228735": 1797281303,
   "iz:facebook:1582550200365245:1691518409228735": 1797281303,
   "iz:youtube:fJlBnV_LT9I:faSwwB13p9I": 1797281303,
-  "iz:youtube:pcbS2RqcwjE:faSwwB13p9I": 1797281303
+  "iz:youtube:pcbS2RqcwjE:faSwwB13p9I": 1797281303,
+  "iz:facebook:1147194344827842:1870302200767336": 1797281569,
+  "tezlik:facebook:1801140907846946": 1797281569,
+  "tezlik:youtube:r2q9dQyVdjs": 1797281569
  }
 }
