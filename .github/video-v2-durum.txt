@@ -1,6 +1,5 @@
 v2 kilid: başqa demon işləyir (49277063386)
 v2 kilid: başqa demon işləyir (49277063386)
-v2 kilid: başqa demon işləyir (49277063386)
 v2 fetch: tg 25/42 kanal, ig 12/15 hesab (publika.az_ 400), ig ünvansız 8, x 60 (isti 13), 4 dəq 4, rss 867
 v2 skip: 2132444737214808389 — gecikmə 210 s, yükləməyə vaxt qalmayıb
 v2 post: facebook — https://www.facebook.com/reel/1645380177336057
@@ -38,3 +37,4 @@ v2 fetch: tg 24/42 kanal, ig 0/15 hesab (publika.az_ 403), x 59 (isti 13), 4 də
 v2 fetch: tg 24/42 kanal, ig 0/15 hesab (oxuaz 403), x 59 (isti 13), 4 dəq 0, rss 840
 v2 fetch: 47 namizəd (sahib 0, x 24, tg 24, ig 0, rss 840)
 v2 fetch: tg 24/42 kanal, ig 0/15 hesab (baku.ws_official 403), x 24 (isti 13), 4 dəq 0, rss 839
+v2 fetch: 47 namizəd (sahib 0, x 24, tg 24, ig 0, rss 839)
