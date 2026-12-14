@@ -37,4 +37,4 @@ v2 tesdiq: 2132466005792162072 — ASFAT TCG Koçhisar gəmisinin dəniz seyri v
 v2 tesdiq: 2132466005792162072 — ASFAT TCG Koçhisar gəmisinin dəniz seyri və görüntülerini paylaşıb — mesaj 2549
 v2 mix: az 0/10 (hədd 6/10)
 v2 sec: demon başladı
-v2 mix: az 0/10 (hədd 6/10)
+v2 fetch: 96 namizəd (sahib 50, x 22, tg 13, ig 13, rss 860)
