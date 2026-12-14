@@ -5,7 +5,7 @@ const Q = require("./qayda.cjs");
 const isler = new Map();
 const sira = ["sahib", "xeber", "kino", "baxis"];
 const nov = x => x.sahib ? "sahib" : x.kino || x.m === "kino" ? "kino" : Q.azSayilir(x) ? "xeber" : "baxis";
-function hazirla(list, { state, dir, env, now, log, blok, f = globalThis.fetch, baslat = require("node:child_process").fork }) {
+function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = globalThis.fetch, baslat = require("node:child_process").fork }) {
   const sec = new Map();
   const pay = Q.bolgu(state, now);
   for (const x of list) {
@@ -25,6 +25,7 @@ function hazirla(list, { state, dir, env, now, log, blok, f = globalThis.fetch, 
     const e = Object.fromEntries(Object.entries(env).filter(([n]) => !/TOKEN|SECRET|PASSWORD|^GH_|^FB_|^IG_|^YOUTUBE_|^TIKTOK_/.test(n)));
     const job = { id:x.id, yer };
     isler.set(k,job);
+    if (x._kataloq) require("./sahne.cjs").goturuldu(x);
     const basla = item => {
       const child = baslat(__filename, [], { env:e, timeout:300000, execArgv:[], stdio:["ignore","ignore","ignore","ipc"] });
       child.once("message", msg => { job.msg = msg; });
@@ -42,7 +43,7 @@ function hazirla(list, { state, dir, env, now, log, blok, f = globalThis.fetch, 
   }
   for (const k of sira) {
     const job = isler.get(k);
-    if (!job?.msg) continue;
+    if (!job?.msg || (saxla && (job.msg.hazir || k !== "sahib"))) continue;
     if (k === "kino" && (blok || !pay.tesdiqYer || Q.kinoYeri(state,now))) continue;
     const { hazir, sebeb, emn, red } = job.msg;
     isler.delete(k);
@@ -55,7 +56,7 @@ function hazirla(list, { state, dir, env, now, log, blok, f = globalThis.fetch, 
         require("../sahib-bot.cjs").bildir(env,metn,f).catch(()=>{});
       }
       log("v2 montaj: " + job.id + " — " + String(sebeb || "alınmadı").slice(0,120));
-      if (red && k === "sahib") require("../sahib-bot.cjs").bildir(env,Q.sahibMesaji(red),globalThis.fetch).catch(()=>{});
+      if (red && k === "sahib") require("../sahib-bot.cjs").bildir(env,Q.sahibMesaji(red),f).catch(()=>{});
       continue;
     }
     if (state.cehd) delete state.cehd[job.id];

@@ -9,9 +9,7 @@ function namized(state, now, dir, env, log) {
   const { min } = Q.baku(now);
   if (min < 9*60 || min >= 23*60) return null;
   if (hazir && fs.existsSync(fayl(dir))) {
-    const x = hazir;
-    hazir = null;
-    return x;
+    return hazir;
   }
   if (is || now < state.kinoSonra) return null;
   state.kinoSonra = now + 30*60e3;
@@ -23,6 +21,7 @@ function namized(state, now, dir, env, log) {
   is.on("exit", code => { is = null; log("v2 kino: " + (hazir ? "səhnə hazırdır" : "növbəti cəhd gözlənilir " + code)); });
   return null;
 }
+function goturuldu(x) { if (hazir && x._kataloq === hazir._kataloq) hazir = null; }
 function gotur(x, dir, dest) {
   const src = fayl(dir);
   if (!x._kataloq || !fs.existsSync(src) || require("./qaralama.cjs").iz(src) !== x._kataloq) return { ok:false, sebeb:"səhnə dəyişib" };
@@ -46,4 +45,4 @@ async function hazirla(dir) {
   }
 }
 if (require.main === module) hazirla(process.argv[2]).catch(() => { process.exitCode=1; });
-module.exports = { namized, gotur };
+module.exports = { namized, gotur, goturuldu };

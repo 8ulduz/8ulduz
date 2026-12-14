@@ -31,6 +31,25 @@ function siyasetVarsayilan() {
 }
 function bosHesabat(canli) { return { canli, namized: 0, say: {}, secildi: "", post: [], links: [], quru: false, geriye: false, skip: [], red: [], ms: 0, secimMs: 0, hovuz: {}, gecikmeMs: 0, teze: false }; }
 function bildir(env, text, f) { return require("../sahib-bot.cjs").bildir(env, text, f); }
+async function sahibNetice(x, r, nets, {state,env,f,opts,log}) {
+  if (r.tam) {
+    state.sahibBitdi = [...new Set([...(state.sahibBitdi || []),String(x.id)])];
+    await M.novbeBitir(env,f,[x.id]).catch(()=>false);
+  }
+  const adlar = {instagram:"Instagram",facebook:"Facebook",youtube:"YouTube",telegram:"Telegram",tiktok:"TikTok (qaralama)"};
+  const siyahi = list => list.map(n => adlar[n] || n).join(", ");
+  const derc = r.post.filter(n=>n!=="tiktok");
+  const metn = [
+    (derc.length ? "Paylaşıldı: " : "Video: ") + (x.title || x.id),
+    derc.length ? siyahi(derc) : "",
+    r.post.includes("tiktok") ? "TikTok qaralamanı qəbul etdi." : "",
+    r.tekrar.length ? (r.gozleyir ? "Yenidən yoxlanacaq: " : "Çatmadı: ") + siyahi(r.tekrar) : "",
+    r.qeyriMueyyen.length ? "Qəbul təsdiqlənmədi: " + siyahi(r.qeyriMueyyen) : "",
+    ...nets.map(n=>n.link).filter(l=>/^https:\/\//.test(l || ""))
+  ].filter(Boolean).join("\n");
+  const ok = await (opts.bildir || bildir)(env,metn,f).catch(()=>false);
+  setir(log,"sahib",x.id + (r.tam ? " tam" : " natamam") + (ok ? ", nəticə çatdı" : ", nəticə çatmadı"),env);
+}
 const CEHD = 4;
 let novbeBaglandi = false;
 
@@ -50,7 +69,7 @@ async function boru(opts = {}) {
   try { paket = await (opts.topla || (o => M.topla(o)))({ root: opts.root, env, fetch: f, now, log, signal: ac.signal, budceMs, bas: basSec }) || paket; }
   catch (e) { if (!ac.signal.aborted) setir(log, "fetch", `alınmadı (${e.message})`, env); }
   clearTimeout(timer);
-  const kohneSahib = await M.sahibKohne(env, f).catch(() => []);
+  const kohneSahib = env.VIDEO_SAHIB_BASLA ? [] : await M.sahibKohne(env, f).catch(() => []);
   state.sahibBitdi = [...new Set([...(state.sahibBitdi || []), ...kohneSahib].map(String))];
   if (kohneSahib.length && !novbeBaglandi) {
     novbeBaglandi = true;
@@ -70,6 +89,10 @@ async function boru(opts = {}) {
   const azYaz = (x, sebeb) => { if (Q.azHadise(x) === true) azJurnal.push(`${x.id} ${azDeq(x) == null ? "?" : azDeq(x) + "dəq"} ${sebeb}`.slice(0, 160)); };
   for (const [id, until] of Object.entries(state.baxildi || {})) if (until <= now) delete state.baxildi[id];
   for (const x of list) {
+    if (!canli && env.GITHUB_ACTIONS === "true" && x.sahib) continue;
+    if (canli && x.sahib && state.gozle?.some(g => g.id === String(x.id) && !g.yalnizTikTok)) {
+      N.sahibUstun(state, x, env, dir);
+    }
     if (canli && (state.baxildi?.[x.id] > now || state.gozle?.some(g => g.id === String(x.id)))) continue;
     const ilk = H.gor(state, x.id, now);
     x._derc = Q.ilkVaxt(x, now, ilk, rss);
@@ -78,7 +101,7 @@ async function boru(opts = {}) {
     if (x.sahib && Q.yeniden(x,state,env)) x._yeniden = Date.parse(env.VIDEO_SAHIB_BASLA);
     if (x.sahib && !x._yeniden && ((state.sahibBitdi || []).includes(String(x.id)) || (state.posted || []).some(p => p && String(p.id) === String(x.id)))) { s = state.posted.some(p=>p.id===x.id && p.nets?.length) ? "sahibin videosu artıq paylaşılıb" : "əvvəlki göndəriş bağlanıb və ya cavab gözlənilir"; nov = "tekrar"; }
     else if (!x.sahib && (s = VTK.texnologiya?.(x))) nov = "blok";
-    else if (state.emn[x.id] && !VE.istisnaVar(x, env)) { const e = state.emn[x.id]; s = `təhlükəsizlik rəddi yapışıqdır (${e.red || "qapı"}: ${e.sebeb || ""})`; nov = "blok"; }
+    else if (state.emn[x.id] && !(x.sahib && x.sahibBot && state.emn[x.id].red === "ai") && !VE.istisnaVar(x, env)) { const e = state.emn[x.id]; s = `təhlükəsizlik rəddi yapışıqdır (${e.red || "qapı"}: ${e.sebeb || ""})`; nov = "blok"; }
     else if ((s = VTK.silinibTekrar(x, silinib, now))) nov = "blok";
     else if ((s = VE.blokSebebi(x, { env, state: { emn: state.emn } }))) nov = "blok";
     else if (!VE.istisnaVar(x, env) && (s = siyaset(x))) { nov = "blok"; if (!/oxunmadı/.test(s)) H.qeydEmn(state, x.id, s, "siyasi", now); }
@@ -118,9 +141,12 @@ async function boru(opts = {}) {
     const fasilə = !blok || VB.umumiBlok(blok, now);
     const paylar = Q.bolgu(state, now);
     const ustun = sira.some(x => x.sahib) || (sira.some(Q.azSayilir) && paylar.az < 1.5 * (paylar.tesdiq + 1));
-    const hazir = await N.isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siyaset, ustun, fasilə });
+    const hazir = await N.isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siyaset, ustun, fasilə,
+      sahibNetice: (x,r,nets) => sahibNetice(x,r,nets,{state,env,f,opts,log}) });
     if (hazir) return Object.assign(hesabat, hazir);
     if (fasilə || H.dolub(state, now)) {
+      if (!fasilə && env.VIDEO_V2_MONTAJ === "1") require("./montaj.cjs").hazirla(
+        sira.filter(x=>x.sahib), { state,dir,env,now,log,f,saxla:true });
       setir(log, "sec", fasilə || "son 60 dəqiqədə 5 video, növbə saxlanır", env);
       return hesabat;
     }
@@ -183,7 +209,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const saat = saatOf(opts, now);
   const ilk = sec._derc || Date.parse(sec.publishedAt || "") || Number(sec._ilk) || now;
   const gec = () => Math.max(0, saat() - ilk);
-  // Kvota boşdursa 4 dəqiqəni qaçırmış Azərbaycan xəbəri yenə paylaşılır (son 6 saat). Təzə kadr öz 4 dəqiqəsində qalır.
+  // Yer boş olsa da 4 dəqiqəni keçmiş xəbəri buraxma.
   if (canli && Q.azSayilir(sec) && !Q.tezePenceresinde(gec())) return { ok: false, sebeb: "4 dəqiqə həddi" };
 
   const tEnd = saat();
@@ -215,7 +241,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (!hokm?.ok) return { ok: false, sebeb: `yoxlama xidməti cavab vermədi (${hokm?.sebeb || "?"})` };
   if (!sec.sahib && hokm.goruntu === "kart") return { ok: false, sebeb: "real görüntü deyil: kart, şəkil, slayd və ya stok" };
   if (!sec.sahib && (opts.hereket || MD.hereketYoxdur)(yollar)) return { ok: false, sebeb: "hərəkət yoxdur, şəkil və ya kart" };
-  const istisna = VE.istisnaVar(sec, env);
+  const istisna = VE.istisnaVar(sec, env) || (sec.sahib && sec.sahibBot && hokm.red === "ai");
   if (hokm.red && !istisna) {
     if (hokm.red !== "siyasi" || Q.siyasiHucum(hokm.sebeb)) H.qeydEmn(state, sec.id, hokm.sebeb || hokm.red, hokm.red, now);
     setir(log, "red", `${sec.id} — ${hokm.red}: ${hokm.sebeb}`, env);
@@ -263,6 +289,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const uygunAz = !sec.kino && yox?.uygun && Q.azBasliq(hokm.basliq);
   let title = sec.kino ? sec.film : (uygunAz ? hokm.basliq : [yox?.tesvir, hokm.tesvir].find(t => Q.azBasliq(t)) || "");
   const cues = yox?.altyazi || [];
+  if (sec.tur === "tgfile") sec.text = "";
   if (sec.sahib && (!title || !Q.azBasliq(title))) title = Q.azBasliq(sec.text) ? String(sec.text).slice(0, 180) : "Sahibin göndərdiyi video";
   if (!title || (!sec.kino && !Q.azBasliq(title))) return { ok: false, sebeb: "başlıq azərbaycanca deyil" };
   if (xarici && !cues.length && !sec.sahib) return { ok: false, sebeb: "xarici danışıq üçün altyazı alınmadı" };
@@ -278,7 +305,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const subs = cues.length ? MD.assYaz(cues, path.join(dir, "sub.ass")) : "";
   const out = path.join(dir, "video.mp4");
   const tMo = saat();
-  const rend = (opts.render || MD.render)({ file: is, out, subs, ortuk: hokm.ortuk, trim, font: MD.fontTap(), title });
+  const rend = (opts.render || MD.render)({ file: is, out, subs, ortuk: hokm.ortuk, yazilar: hokm.yazilar, trim, duration: trim || info.duration, maxBytes: 45e6, font: MD.fontTap(), title });
   const montaj = saat() - tMo;
   if (!rend.ok) return { ok: false, sebeb: rend.sebeb };
   const son = (opts.probe || MD.probe)(out);
@@ -338,8 +365,10 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
     try { nets = await (opts.paylas || P.paylas)(fayl, sec, { env, fetch: f, log, qebz:H.qebz(state,sec,env,f) }) || []; }
     catch (e) { return { ok: false, sebeb: `paylaşım: ${String(e.message || e).slice(0, 160)}`, geriye: true }; }
     await H.bitir(state, sec, now, nets.map(n => n.net), env, f);
-    if (sec.sahib && env.TIKTOK !== "0" && !nets.some(n => n.net === "tiktok") && fs.existsSync(fayl))
-      N.paket(state, env, dir, fayl, sec, 0, saat(), true);
+    if (sec.sahib) {
+      const r = N.sahibPaket(state,env,dir,fayl,sec,saat(),nets);
+      await sahibNetice(sec,r,nets,{state,env,f,opts,log});
+    }
     if (!nets.length) return { ok: false, sebeb: "heç bir şəbəkəyə getmədi", geriye: true };
     hesabat.post = nets.map(n => n.net);
     hesabat.links = nets.map(n => ({ net: n.net, id: String(n.id || ""), link: String(n.link || "") }));
@@ -349,13 +378,6 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
     setir(log, "post", `${sec.id} — ${title} — ${hesabat.post.join(", ")}`, env);
     setir(log, "merhele", `${sec.id} — ${merhele()}, yükləmə ${Math.round(yukleme / 1000)} s, cəmi ${Math.round(hesabat.gecikmeMs / 1000)} s`, env);
     setir(log, "gecikme", `${sec.id} — ${title} — ${merhele()}, yükləmə ${Math.round(yukleme / 1000)} s, cəmi ${Math.round(hesabat.gecikmeMs / 1000)} s, ${hesabat.teze ? "təzə" : "təzə deyil"}${hesabat.links.map(l => ` ${l.net}=${l.link || l.id}`).join("")}`, env);
-    if (sec.sahib) {
-      state.sahibBitdi = [...new Set([...(state.sahibBitdi || []), String(sec.id)])];
-      M.novbeBitir(env, f, [sec.id]).catch(() => false);
-      const metn = `Paylaşıldı: ${title}\n${hesabat.links.map(l => l.link).filter(Boolean).join("\n")}`;
-      const ok = await (opts.bildir || bildir)(env, metn, f).catch(() => false);
-      setir(log, "sahib", ok ? "paylaşım linki göndərildi" : "paylaşım linki göndərilmədi", env);
-    }
     return { ok: true };
   }
   if (env.VIDEO_V2_MONTAJ !== "1") return gonder(out);

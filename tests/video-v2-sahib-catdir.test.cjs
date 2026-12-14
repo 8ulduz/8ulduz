@@ -1,0 +1,235 @@
+"use strict";
+const test = require("node:test"), assert = require("node:assert/strict");
+const fs = require("node:fs"), path = require("node:path"), os = require("node:os");
+const script = name => require("../.github/scripts/" + name + ".cjs");
+const P = script("v2/paylas"), N = script("v2/novbe"), H = script("v2/hal");
+const C = script("v2/catdir"), V = script("sosial-video"), Y = script("youtube");
+const K = script("v2/kanal"), TK = script("v2/qaralama");
+const now = Date.now();
+const env = { TELEGRAM_BOT_TOKEN:"test", TELEGRAM_CHAT:"@sekkizulduz_az",
+  YOUTUBE_CLIENT_ID:"test", YOUTUBE_CLIENT_SECRET:"test", YOUTUBE_REFRESH_TOKEN:"test" };
+const x = { id:"sahib-1", sahib:true, title:"Sahibin göndərdiyi video", url:"https://video.twimg.com/video.mp4", hash:"bir", duration:8 };
+function is(t) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(),"v2-sahib-"));
+  t.after(() => fs.rmSync(dir,{recursive:true,force:true}));
+  const file = path.join(dir,"test.mp4");
+  fs.writeFileSync(file,"video");
+  const state = H.bos(), netice = [];
+  const ctx = { dir, state, now, env, opts:{}, log:()=>{}, f:async () => { throw Error("oflayn"); },
+    VE:{blokSebebi:() => "",istisnaVar:() => false}, VTK:{silinibTekrar:() => ""}, siyaset:() => "",
+    sahibNetice:async (_,r) => netice.push(r) };
+  return { file, dir, state, netice, ctx };
+}
+const hesablar = ["facebook","instagram","youtube","tiktok","telegram"];
+const qebz = net => ({net,id:net+"-1"});
+function qalan(t, ad, mesaj=[]) {
+  const d = is(t), nets = hesablar.filter(n => !ad.includes(n) && !mesaj.includes(n)).map(qebz);
+  H.qeydPost(d.state,x,now,nets.map(n => n.net));
+  nets.tekrar = ad;
+  const r = N.sahibPaket(d.state,env,d.dir,d.file,x,now,nets);
+  assert.equal(r.gozleyir,true);
+  assert.deepEqual(r.qeyriMueyyen,mesaj);
+  return d;
+}
+
+test("ilk göndərişdən sonra yalnız dərc sorğusuna çatmayan hesablar və qaralama yoxlanır", async t => {
+  const {ctx,state,file,dir,netice} = is(t);
+  let fb=0, ig=0, tg=0, yt=0, tt=0;
+  t.mock.method(V,"networks",() => [
+    {name:"facebook",prepare:async()=>true,post:async (x,b,f,l,son) => { fb++; await son(); return {ok:true,id:"1"}; }},
+    {name:"instagram",prepare:async()=>++ig > 1,post:async (x,b,f,l,son) => { await son(); return {ok:true,id:"2"}; }}
+  ]);
+  t.mock.method(Y,"token",async () => ({access:"test"}));
+  t.mock.method(Y,"startUpload",async () => ++yt > 1 ? {session:"test"} : {});
+  t.mock.method(Y,"sendFile",async () => ({ok:true,video:{id:"3"}}));
+  t.mock.method(TK,"tiktok",async () => ++tt > 1 ? qebz("tiktok") : null);
+  t.mock.method(K,"gonder",async () => { tg++; return qebz("telegram"); });
+  H.qeydPost(state,x,now,[]);
+  const nets = await P.paylas(file,x,{env,fetch:ctx.f,log:ctx.log,qebz:H.qebz(state,x,env,ctx.f)});
+  assert.deepEqual(nets.map(n => n.net),["facebook","telegram"]);
+  assert.deepEqual(nets.tekrar,["instagram","youtube","tiktok"]);
+  assert.deepEqual(nets.qeyriMueyyen,[]);
+  const r = N.sahibPaket(state,env,dir,file,x,now,nets);
+  assert.equal(r.tam,false);
+  assert.equal(r.gozleyir,true);
+  assert.equal(state.gozle[0].yalnizTikTok,true);
+  await N.isle({...ctx,now:now+59000});
+  await N.isle({...ctx,now:now+60000,fasilə:true});
+  assert.equal(ig,1);
+  await N.isle({...ctx,env:{...env,VIDEO_V2_MONTAJ:"1"},now:now+61000});
+  await C.bitir();
+  assert.deepEqual({fb,ig,tg,yt,tt},{fb:1,ig:2,tg:1,yt:2,tt:2});
+  assert.equal(netice.length,1);
+  assert.equal(netice[0].tam,true);
+  assert.deepEqual(new Set(netice[0].post),new Set(hesablar));
+  assert.deepEqual(state.gozle,[]);
+  assert.equal(state.posted.length,1);
+});
+
+test("dərc cavabı itəndə Meta, YouTube və Telegram ikinci dəfə getmir", async t => {
+  const {ctx,state,file,dir} = is(t);
+  t.mock.method(V,"networks",() => ["facebook","instagram"].map(name => ({name,prepare:async()=>true,
+    post:async (x,b,f,l,son) => { await son(); throw Error("timeout"); }})));
+  t.mock.method(Y,"token",async () => ({access:"test"}));
+  t.mock.method(Y,"startUpload",async () => ({session:"test"}));
+  t.mock.method(Y,"sendFile",async () => ({ok:false,reason:"upload"}));
+  t.mock.method(TK,"tiktok",async () => qebz("tiktok"));
+  t.mock.method(K,"gonder",async () => { throw Error("timeout"); });
+  const nets = await P.paylas(file,x,{env,fetch:ctx.f,log:ctx.log});
+  assert.deepEqual(nets.tekrar,[]);
+  assert.deepEqual(nets.qeyriMueyyen,["facebook","instagram","youtube","telegram"]);
+  H.qeydPost(state,x,now,["tiktok"]);
+  const r = N.sahibPaket(state,env,dir,file,x,now,nets);
+  assert.equal(r.tam,false);
+  assert.equal(r.gozleyir,false);
+  assert.deepEqual(r.qeyriMueyyen,nets.qeyriMueyyen);
+  assert.equal(state.gozle,undefined);
+});
+
+test("açıq rədd yalnız sahibin Telegram kanalına ikinci cəhd verir", async t => {
+  const {ctx,file} = is(t);
+  let say=0;
+  t.mock.method(K,"gonder",async () => { say++; return null; });
+  const d = {env,fetch:ctx.f,log:ctx.log,yalniz:["telegram"]};
+  assert.deepEqual((await P.paylas(file,x,d)).tekrar,["telegram"]);
+  assert.deepEqual(await P.paylas(file,{...x,sahib:false},d),[]);
+  assert.equal(say,1);
+});
+
+test("Meta konteynerinin emalı vaxt həddini keçsə dərc başlamır", async t => {
+  const {ctx,file} = is(t);
+  const y = {...x,sahib:false,xeberSon:now+120000};
+  let sorqu = 0, derc = 0;
+  t.mock.method(V,"networks",() => [{name:"instagram",prepare:async()=>true,
+    post:async (m,b,f,l,son) => { sorqu++; y.xeberSon = Date.now()-1; if (!await son()) derc++; return null; }}]);
+  await P.paylas(file,y,{env,fetch:ctx.f,log:ctx.log,yalniz:["instagram"]});
+  assert.deepEqual({sorqu,derc},{sorqu:1,derc:0});
+});
+
+test("qismən çatdırılma və yeni qəbz eyni videonu eyni hesaba qaytarmır", async t => {
+  const {ctx,state,netice} = qalan(t,["instagram","youtube"],["facebook"]);
+  await H.qebz(state,x,env,ctx.f)("instagram");
+  const isler = [];
+  ctx.opts.paylas = async (_,x,d) => { isler.push(d.yalniz); return [qebz("youtube")]; };
+  await N.isle({...ctx,now:now+61000});
+  assert.deepEqual(isler,[["youtube"]]);
+  assert.equal(netice[0].tam,false);
+  assert.deepEqual(netice[0].qeyriMueyyen,["facebook"]);
+  assert.equal(netice[0].gozleyir,false);
+});
+
+test("köhnə keş və yarımçıq cəhd ictimai hesabı yenidən açmır", async t => {
+  const {ctx,state,netice} = qalan(t,["telegram"]);
+  let say = 0;
+  ctx.opts.paylas = async () => { say++; return []; };
+  const g = state.gozle[0];
+  assert.deepEqual((await H.sahibCehd(state,g,x,{env,f:ctx.f,now})).yalniz,["telegram"]);
+  await N.isle({...ctx,now:now+61000});
+  assert.equal(say,0);
+  assert.deepEqual(netice[0].qeyriMueyyen,["telegram"]);
+});
+
+test("jurnala 409 və ya timeout qayıtsa ictimai cəhd açılmır", async t => {
+  const {state} = qalan(t,["instagram"]);
+  const g = state.gozle[0], uzaq = structuredClone(state);
+  const d = { ...env,GITHUB_ACTIONS:"true",GITHUB_TOKEN:"sınaq" };
+  let xeta=409;
+  const f = async (_,o) => {
+    if (o.method !== "PUT") return {ok:true,status:200,json:async()=>({sha:"s",content:Buffer.from(JSON.stringify(uzaq)).toString("base64")})};
+    if (xeta === 409) return {status:409};
+    uzaq.posted[0].sahibCehd = 1;
+    throw Error("timeout");
+  };
+  for (xeta of [409,"timeout"]) {
+    assert.equal(await H.sahibCehd(state,g,x,{env:d,f,now}),null);
+    assert.equal(state.posted[0].sahibCehd,undefined);
+  }
+  assert.equal((await H.sahibCehd(state,g,x,{env:d,f,now})).dayan,true);
+  assert.equal(state.posted[0].sahibCehd,1);
+});
+
+test("şifrəli fayl itərsə və ya vaxt bitsə natamam cavab qalır", async t => {
+  for (const vaxt of [true,false]) {
+    const {ctx,state,dir,netice} = qalan(t,["youtube"]);
+    const g = state.gozle[0];
+    if (!vaxt) fs.unlinkSync(path.join(dir,g.iz+".enc"));
+    await N.isle({...ctx,now:vaxt?g.until:now+62000});
+    assert.equal(netice[0].tam,false);
+    assert.deepEqual(netice[0].tekrar,["youtube"]);
+    assert.deepEqual(state.gozle,[]);
+  }
+});
+
+test("canlı növbə qərarları ən çox 30 saniyədə bir oxuyur", async t => {
+  const {ctx,state} = is(t);
+  let say=0;
+  ctx.opts.qerarAl=async()=>{ say++; return []; };
+  for (const ofset of [0,5000,22000,29999,30000]) {
+    state.gozle = [{id:"yox",mesaj:1,t:now,until:now+60000}];
+    await N.isle({...ctx,now:now+ofset,env:{...env,GITHUB_ACTIONS:"true"}});
+  }
+  assert.equal(say,2);
+});
+
+test("YouTube-da qəbul edilməyən və ya gizli qalan video açıq paylaşım sayılmır", async t => {
+  const {ctx,file} = is(t);
+  t.mock.method(Y,"token",async () => ({access:"test"}));
+  t.mock.method(Y,"startUpload",async () => ({session:"test"}));
+  const hallar = [{uploadStatus:"rejected"},{uploadStatus:"failed"},{privacyStatus:"private"}];
+  t.mock.method(Y,"sendFile",async () => ({ok:true,video:{id:"1",status:hallar.pop()}}));
+  while (hallar.length) {
+    const nets = await P.paylas(file,x,{env,fetch:ctx.f,log:ctx.log,yalniz:["youtube"]});
+    assert.equal(nets.length,0);
+    assert.deepEqual(nets.tekrar,[]);
+    assert.deepEqual(nets.qeyriMueyyen,["youtube"]);
+  }
+});
+
+test("köhnə TikTok paketi yeni ictimai paylaşım yaratmır və arxiv açılmır", async t => {
+  const {ctx,state,dir,file} = is(t);
+  let ictimai=0, qaralama=0;
+  ctx.opts.paylas = async () => { ictimai++; return []; };
+  ctx.opts.tiktok = async () => { qaralama++; return qebz("tiktok"); };
+  N.paket(state,env,dir,file,x,0,now,true);
+  await N.isle(ctx);
+  assert.deepEqual({ictimai,qaralama},{ictimai:0,qaralama:1});
+  const vaxt = {...env,VIDEO_SAHIB_BASLA:new Date(now-60000).toISOString()};
+  const evvel = {...x,gelib:new Date(now-100000).toISOString()};
+  H.qeydPost(state,evvel,now,["instagram"]);
+  const nets = [qebz("instagram")];
+  nets.tekrar = ["facebook","telegram"];
+  assert.equal(N.sahibPaket(state,vaxt,dir,file,evvel,now,nets).gozleyir,false);
+  N.paket(state,env,dir,file,evvel,0,now,true);
+  await N.isle({...ctx,env:vaxt});
+  assert.deepEqual({ictimai,qaralama},{ictimai:0,qaralama:1});
+  assert.equal(N.sahibPaket(state,vaxt,dir,file,{...evvel,tekrar:new Date(now).toISOString()},now,nets).gozleyir,true);
+});
+
+test("keşin dəyişdirilməsi təkrar siyahısına hesab əlavə etmir", async t => {
+  const {ctx,state} = qalan(t,["tiktok"],["youtube"]);
+  let say = 0;
+  ctx.opts.paylas = async () => { say++; return []; };
+  state.gozle[0].tekrar.push("youtube");
+  await N.isle({...ctx,now:now+61000});
+  assert.equal(say,0);
+});
+
+test("ikinci cəhddə də yalnız dəqiq çatmayan hesab qalır", async t => {
+  const {ctx,state,netice} = qalan(t,["youtube","telegram","tiktok"]);
+  const isler = [];
+  ctx.opts.paylas = async (_,x,d) => {
+    isler.push(d.yalniz);
+    const nets = [qebz(isler.length === 1 ? "telegram" : "tiktok")];
+    nets.tekrar = isler.length === 1 ? ["tiktok"] : [];
+    return nets;
+  };
+  await N.isle({...ctx,now:now+61000});
+  await N.isle({...ctx,now:now+62000});
+  assert.equal(netice.length,0);
+  assert.equal(isler.length,1);
+  await N.isle({...ctx,now:now+182000});
+  assert.deepEqual(isler,[["youtube","tiktok","telegram"],["tiktok"]]);
+  assert.equal(netice[0].tam,false);
+  assert.deepEqual(netice[0].qeyriMueyyen,["youtube"]);
+  assert.equal(state.posted.length,1);
+});

@@ -192,12 +192,120 @@ test("ekrandakı hər iki köhnə link yalnız yenidən veriləndə qəbul edili
 test("şəxsi fayl montajda yalnız şifrəsi açılan və izi yoxlanmış baytlardan oxunur",async t=>{
   const M=require("../.github/scripts/v2/menbe.cjs"), S=require("../.github/scripts/v2/sahib.cjs");
   const b=setup(t);
-  await b.send({video:privateFile});
+  await b.send({video:privateFile,caption:caption+" @ad https://example.org/link"});
   const it=M.sahibAday(b.nv.oxu().data.items[0],now);
   const f=async u=>u.includes("getFile")?Response.json({ok:true,result:{...privateFile,file_path:"videos/demo.mp4"}}):new Response(Buffer.from("12345678"));
   const r=await S.hazirla(it,{env,f,dir:path.dirname(b.file)});
   assert.ok(r.ok);assert.ok(!r.x.tgenc);
+  assert.equal(r.x.text,"Şəxsi videonun izahı");
   assert.equal(S.gotur(r.x,path.dirname(b.file),b.file).ok,true);
   assert.equal(S.fayldir({...r.x,hash:"wrong"}),false);
   assert.equal(S.fayldir({...r.x,hash:crypto.createHash("sha256").update(fs.readFileSync(b.file)).digest("hex")}),true);
+});
+
+test("keçid zamanı köhnə iş yeni X sorğusunu görmür, yeni iş və növbə onu oxuyur",()=>{
+  const M=require("../.github/scripts/v2/menbe.cjs");
+  const u="https://video.twimg.com/submitted.mp4";
+  let branch={items:[item("1987123","Old",{u,gelib:"2026-12-12T01:00:00Z",edildi:1})]};
+  const git=([op],input)=>{
+    if(op==="ls-remote") return "abcdef";
+    if(op==="show") return JSON.stringify(branch);
+    if(op==="hash-object") branch=JSON.parse(input);
+    return "ok";
+  };
+  const nv=SB.budaqNovbe(git,SB.BUDAQ,Date.parse(start));
+  const it=item("11111111","Source",{u});
+  assert.equal(SB.novbeYaz(nv,it,now),"yazıldı");
+  const [old,x]=branch.items;
+  assert.equal(old.u,u);
+  assert.equal(old.edildi,1);
+  assert.equal(x.u || x.url,undefined);
+  assert.equal(x.v2u,u);
+  assert.equal(M.sahibAday(x,now).url,u);
+  assert.equal(nv.oxu().data.items[1].u,u);
+  const tekrar=SB.budaqNovbe(git,SB.BUDAQ,NaN);
+  assert.equal(SB.novbeTekrar(tekrar,it.id,now),"yazıldı");
+  assert.equal(branch.items[1].v2u,u);
+  assert.equal(branch.items[1].u,undefined);
+  assert.equal(SB.elementTemiz({...it,v2u:"wrong"}).v2u,undefined);
+});
+
+test("repo siyahısı canlı növbə deyil, sahibin yeni əmri köhnə qeydi aktivləşdirir və dayandırılmışı saxlayır",async t=>{
+  const b=setup(t);
+  const dir=path.join(b.ctx.root,".github");
+  fs.mkdirSync(dir);
+  const x={id:"123456789",a:"Source",u:"https://video.twimg.com/old.mp4",t:"2026-12-10T13:00:00Z",oncelik:5};
+  fs.writeFileSync(path.join(dir,"video-sahib.json"),JSON.stringify({items:[x,{...x,id:"123456790",dayan:1}]}));
+  const [empty]=await b.send({text:"/novbe"});
+  assert.match(empty.text,/Növbədə 0 video/);
+  const [reply]=await b.send({text:"https://x.com/Source/status/123456789"});
+  assert.match(reply.text,/Tapşırığı qəbul etdim/);
+  const [added]=b.nv.oxu().data.items;
+  assert.equal(added.gelib,date);
+  assert.equal(added.u,x.u);
+  assert.equal(added.oncelik,undefined);
+  const [held]=await b.send({text:"https://x.com/Source/status/123456790"});
+  assert.match(held.text,/dayandırılmış/);
+  assert.equal(b.sent.length,1);
+});
+
+test("hesab jurnalı cavab verməyəndə V2 köhnə işi başlatmır, alınmayan linkə cavab verir",async t=>{
+  const b=setup(t);
+  const calls=[];
+  b.ctx.fetch=async url=>{calls.push(url);throw Error("test");};
+  b.ctx.oxu=async()=>assert.fail("köhnə işin jurnalı çağırılmamalıdır");
+  const [r]=await b.send({text:"https://t.me/beklenmeyen_kanal/123"});
+  assert.match(r.text,/növbəyə yazılmadı.*siyahıda yoxdur/);
+  const [file]=await b.send({video:privateFile});
+  assert.match(file.text,/Tapşırığı qəbul etdim/);
+  assert.equal(b.sent.length,1);
+  assert.deepEqual(await SB.tesdiq(b.ctx),[]);
+  assert.ok(calls.every(url=>url.includes("video-v2-hal.json")));
+});
+
+test("Telegram qəbzi də çatdırılmanı təsdiqləyir, digər hesabların cavabları ayrıca qalır",async t=>{
+  const x=item("123456789","Source");
+  const b=setup(t,{items:[x]},{posted:[{id:x.id,nov:"sahib",nets:["telegram"]}]});
+  const [reply]=await b.send({text:"/novbe"});
+  assert.match(reply.text,/Növbədə 0 video/);
+  assert.match(reply.text,/Telegram \(@sekkizulduz_az\)/);
+  assert.doesNotMatch(reply.text,/Facebook|YouTube|Instagram/);
+  const [again]=await b.send({text:"https://x.com/Source/status/123456789"});
+  assert.match(again.text,/Telegram/);
+  assert.equal(b.sent.length,0);
+});
+
+test("köhnə paket boş olanda və ya sorğu alınmayanda ayrıca yadda saxlanır",async()=>{
+  const M=require("../.github/scripts/v2/menbe.cjs");
+  for(const empty of [true,false]) {
+    let calls=0;
+    const f=async()=>{
+      calls++;
+      if(!empty) throw Error("test");
+      return Response.json({artifacts:[]});
+    };
+    const result=await Promise.all([M.sahibKohne(env,f),M.sahibKohne(env,f)]);
+    assert.deepEqual(result,[[],[]]);
+    assert.deepEqual(await M.sahibKohne(env,f),[]);
+    assert.equal(calls,1);
+  }
+});
+
+test("yeni sahib əmri ləng kanalları gözləmir, digər seçimlər növbəti dövrədə yenə işləyir",async t=>{
+  const M=require("../.github/scripts/v2/menbe.cjs"),b=setup(t);
+  const x=item("333323333","Source",{v2u:"https://video.twimg.com/owner.mp4"});
+  const content=Buffer.from(JSON.stringify({items:[x]})).toString("base64");
+  let aborted=0,slow=true;
+  const f=async(url,{signal})=>{
+    if(url.includes("contents/video-sahib.json")) return Response.json({content});
+    if(!slow) return Response.json({results:[]});
+    return new Promise(resolve=>signal.addEventListener("abort",()=>{aborted++; resolve(null);},{once:true}));
+  };
+  const run=()=>M.topla({root:b.ctx.root,env,fetch:f,now,budceMs:5000});
+  const before=Date.now(),first=await run();
+  assert.ok(Date.now()-before<3500);
+  assert.equal(aborted,1);
+  assert.equal(first.namized[0].url,x.v2u);
+  slow=false;
+  assert.equal((await run()).namized[0].id,x.id);
 });

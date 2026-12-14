@@ -10,10 +10,10 @@ const x = { id:"bir", sahib:true, hash:"hash-bir", title:"Yol kənarında dayanm
 const diger = { id:"iki", hash:"hash-iki", title:"Gəncədə körpü istifadəyə verildi" };
 const cavab = (status, j = {}) => ({ ok:status >= 200 && status < 300, status, json:async () => j });
 function jurnal(yaz) {
-  let hal, say = 0;
+  let hal = H.bos(), say = 0;
   const f = async (url, opt = {}) => {
     if (url.includes("/git/ref/heads/")) return cavab(200);
-    if (opt.method !== "PUT") return hal ? cavab(200, { sha:String(say), content:Buffer.from(JSON.stringify(hal)).toString("base64") }) : cavab(404);
+    if (opt.method !== "PUT") return cavab(200, { sha:String(say), content:Buffer.from(JSON.stringify(hal)).toString("base64") });
     const namized = JSON.parse(Buffer.from(JSON.parse(opt.body).content, "base64"));
     const status = await yaz(namized, ++say);
     if (status === 200) hal = namized;

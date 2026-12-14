@@ -22,7 +22,7 @@ function xAday(x) {
 }
 function sahibAday(it, now = Date.now()) {
   if (!it?.id) return null;
-  const id = String(it.id), url = String(it.u || it.url || "");
+  const id = String(it.id), url = String(it.v2u || it.u || it.url || "");
   const tgfile = it.tur === "tgfile" && /^tgfile-[a-f0-9]{32}$/.test(id) && !!it.tgenc;
   const kanal = it.tur === "kanal" && /^(tg|ig)-/.test(id) && !!it.link;
   if (!tgfile && !kanal && !urlOlur(url)) return null;
@@ -51,18 +51,19 @@ function sahibGit() {
     return Array.isArray(items) ? items : null;
   } catch { return null; }
 }
-async function sahibBudaq(env, f) {
+async function sahibBudaq(env, f, signal) {
   if (env.VIDEO_V2_SAHIB_BUDAQ === "0") return null;
   const gitden = sahibGit();
   if (Array.isArray(gitden)) return gitden;
   if (typeof f !== "function") return null;
   const repo = env.GITHUB_REPOSITORY || "8ulduz/8ulduz";
   const headers = { accept: "application/vnd.github+json", "user-agent": "8ulduz-video-v2", ...((env.GH_TOKEN || env.GITHUB_TOKEN) ? { authorization: `Bearer ${env.GH_TOKEN || env.GITHUB_TOKEN}` } : {}) };
-  const oz = AbortSignal.timeout(8000);
+  const vaxt = AbortSignal.timeout(8000);
+  const oz = signal ? AbortSignal.any([signal, vaxt]) : vaxt;
   let r = null;
   for (const yol of ["video-sahib.json", ".github/video-sahib.json"]) {
     r = await f(`https://api.github.com/repos/${repo}/contents/${yol}?ref=sahib-novbe`, { headers, signal: oz }).catch(() => null);
-    if (r?.ok) break;
+    if (r?.ok || oz.aborted) break;
   }
   if (!r?.ok) return null;
   const j = await r.json().catch(() => null);
@@ -178,6 +179,8 @@ function secSira(list, now = Date.now(), deq = 4) {
   const by = (a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0);
   return [...teze.sort(by), ...qalan.sort(by)];
 }
+// Yalnız yeni sahib əmri gələn dövrədə ləng kanallara az vaxt verilir.
+let sonSahib = "";
 async function topla({ root = path.resolve(__dirname, "../../.."), env = process.env, fetch: f = globalThis.fetch, now = Date.now(), log = () => {},
   tgSay = 42, igSay = 15, pencerDeq = 180, signal, budceMs = 10000, bas = Date.now(), tgTimeoutMs = 7000 } = {}) {
   const out = [], say = { sahib: 0, x: 0, tg: 0, ig: 0, rss: 0 };
@@ -186,16 +189,17 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   const sahibElave = (it, budaq) => {
     const old = repoId.get(String(it?.id || ""));
     const yeniden = it?.tekrar && String(it.tekrar) !== String(old?.tekrar || "");
-    const yeni = budaq && !old;
     const t = Date.parse(it?.t || "");
     const tezePost = Number.isFinite(t) && now - t <= pencerDeq * 60e3;
     // Bot növbəsi (sahib-novbe) gözləyən tapşırıqdır: yaşı 3 saatı keçsə də götürülür.
     const cutoff = Date.parse(env.VIDEO_SAHIB_BASLA || "");
     const gonderis = Math.max(Date.parse(it?.gelib) || 0, Number(it?.oncelik) || 0, Date.parse(it?.tekrar) || 0);
-    if (it?.edildi || (cutoff && gonderis && gonderis < cutoff)) return;
-    if (!(budaq || yeni || yeniden || tezePost)) return;
+    if (it?.edildi || it?.dayan || old?.dayan || (cutoff && (budaq || gonderis) && gonderis < cutoff)) return;
+    if (!budaq && !(yeniden || tezePost)) return;
+    if (!budaq && cutoff && !gonderis && !(t >= cutoff)) return;
     const a = sahibAday(it, now);
     if (!a) { log("v2 sahib: tapşırıqda video ünvanı yoxdur"); return; }
+    if (budaq && gonderis && gonderis > (Date.parse(a.gelib)||0)) a.gelib = new Date(gonderis).toISOString();
     const idx = out.findIndex(x => x.id === a.id);
     if (idx >= 0) {
       if (!out[idx].sahib) say.sahib++;
@@ -218,8 +222,10 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   }
   const rss = rssOxu(path.join(root, "data/news.json"));
   say.rss = rss.filter(a => now - Date.parse(a?.publishedAt || "") < pencerDeq * 60e3 && now >= Date.parse(a?.publishedAt || "")).length;
-  let ac, timer;
-  if (!signal) { ac = new AbortController(); signal = ac.signal; timer = setTimeout(() => ac.abort(), Math.max(0, budceMs - (Date.now() - bas))); }
+  const ac = new AbortController();
+  signal = signal ? AbortSignal.any([signal, ac.signal]) : ac.signal;
+  const timer = setTimeout(() => ac.abort(), Math.max(0, budceMs - (Date.now() - bas)));
+  let sahibTimer;
   const qaldi = () => budceMs - (Date.now() - bas);
   const qisa = () => { const u = AbortSignal.timeout(tgTimeoutMs); return signal ? AbortSignal.any([signal, u]) : u; };
   const isler = [];
@@ -230,12 +236,16 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   if (qaldi() > 200 && !signal.aborted) {
     isler.push((async () => {
       const budaq = await sahibBudaq(env, f, qisa());
+      if (signal.aborted) return;
       if (!Array.isArray(budaq)) {
         if (env.GITHUB_TOKEN || env.GH_TOKEN || env.GITHUB_ACTIONS === "true") log("v2 fetch: sahib növbəsi budağı oxunmadı");
         return;
       }
       log(`v2 fetch: sahib növbəsi ${budaq.length}`);
       for (const it of budaq) sahibElave(it, true);
+      const acar = out.filter(x=>x.sahib).map(x=>[x.id,x.gelib,x.tekrar,x.tecili].join("/")).join("|");
+      if (acar && acar !== sonSahib) sahibTimer = setTimeout(() => ac.abort(), 1000);
+      sonSahib = acar;
     })());
     let VK = null;
     try { VK = require("../video-kanal.cjs"); } catch (e) { log(`v2 fetch: kanal siyahısı oxunmadı (${String(e.message || e).slice(0, 80)})`); }
@@ -305,7 +315,8 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     })());
   }
   if (isler.length) await Promise.race([Promise.allSettled(isler), gozle(signal)]);
-  if (timer) clearTimeout(timer);
+  clearTimeout(timer);
+  clearTimeout(sahibTimer);
   const sirali = [...out.filter(x => x.sahib), ...secSira(out.filter(x => !x.sahib), now, 4)];
   const dord = sirali.filter(a => { const t = Date.parse(a.publishedAt || ""); return t > 0 && now >= t && now - t <= 4 * 60e3; }).length;
   log(`v2 fetch: tg ${say.tgCavab || 0}/${say.tgKanal} kanal, video ${say.tg}, ig ${say.igCavab || 0}/${say.igHesab} hesab, video ${say.ig}${say.igXeta ? ` (${say.igXeta})` : ""}${say.igUrlYox ? `, ig ünvansız ${say.igUrlYox}` : ""}, x ${say.x} (isti ${say.xHesab}), 4 dəq ${dord}, rss ${say.rss}`);
@@ -329,28 +340,36 @@ function xIstiler(root) {
     return list;
   } catch { return [{ a: "Reportaj_biz", n: "Reportaj", m: "xeber" }]; }
 }
-let arxivKes = null;
+const arxivKes = new WeakMap();
 async function sahibKohne(env, f = globalThis.fetch) {
-  if (arxivKes) return arxivKes;
   const token = env.GH_TOKEN || env.GITHUB_TOKEN;
   if (!token || typeof f !== "function") return [];
   const repo = env.GITHUB_REPOSITORY || "8ulduz/8ulduz";
+  // Köhnə işin paketi artıq yaranmır. Boş nəticə və şəbəkə xətası hər seçimdə vaxt aparmasın.
+  const kes = arxivKes.get(f);
+  if (kes?.repo === repo && kes.son > Date.now()) return kes.is;
+  const yeni = { repo, son:Date.now() + 60000, is:arxivOxu(repo, token, f).catch(() => null) };
+  arxivKes.set(f,yeni);
+  yeni.is = yeni.is.then(ids => {
+    if (ids) yeni.son = ids.length ? Infinity : Date.now() + 5 * 60000;
+    return ids || [];
+  });
+  return yeni.is;
+}
+async function arxivOxu(repo, token, f) {
   const headers = { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "user-agent": "8ulduz-video-v2" };
-  const siyah = await f(`https://api.github.com/repos/${repo}/actions/artifacts?name=video-novbe&per_page=5`, { headers, signal: AbortSignal.timeout(8000) }).catch(() => null);
+  const signal = AbortSignal.timeout(3000);
+  const siyah = await f(`https://api.github.com/repos/${repo}/actions/artifacts?name=video-novbe&per_page=5`, { headers, signal });
   const j = siyah?.ok ? await siyah.json().catch(() => null) : null;
-  const a = (j?.artifacts || []).find(x => x && !x.expired && x.name === "video-novbe");
+  if (!Array.isArray(j?.artifacts)) return null;
+  const a = j.artifacts.find(x => x && !x.expired && x.name === "video-novbe");
   if (!a?.id) return [];
-  const zip = await f(`https://api.github.com/repos/${repo}/actions/artifacts/${a.id}/zip`, { headers, signal: AbortSignal.timeout(15000) }).catch(() => null);
-  if (!zip?.ok || typeof zip.arrayBuffer !== "function") return [];
-  let ids = [];
-  try {
-    const { zipFayl } = require("../video-paket-oxu.cjs");
-    const buf = Buffer.from(await zip.arrayBuffer());
-    const sq = JSON.parse(zipFayl(buf, "novbe.json")).sq || {};
-    ids = Object.keys(sq).filter(id => Number(sq[id]?.s) && sq[id]?.nets);
-  } catch { ids = []; }
-  arxivKes = ids;
-  return ids;
+  const zip = await f(`https://api.github.com/repos/${repo}/actions/artifacts/${a.id}/zip`, { headers, signal });
+  if (!zip?.ok || typeof zip.arrayBuffer !== "function") return null;
+  const { zipFayl } = require("../video-paket-oxu.cjs");
+  const buf = Buffer.from(await zip.arrayBuffer());
+  const sq = JSON.parse(zipFayl(buf, "novbe.json")).sq || {};
+  return Object.keys(sq).filter(id => Number(sq[id]?.s) && sq[id]?.nets);
 }
 function videoBasliqlar(root) {
   try {

@@ -59,6 +59,7 @@ function yazi(x) {
   return /https?:\/\/|\bwww\./i.test(metn) ? "" : metn;
 }
 function hadisə(x) {
+  if (x?.sahib && !x.text && x.title === "Sahibin göndərdiyi video") return "";
   return sozler(`${x?.text || ""} ${x?.title || ""}`).slice(0, 14).sort().join(" ");
 }
 // Mövzunun oxşarlığı dərcin sübutu deyil. Tam, fərqləndirici başlığı ayrıca sətirlə tutuşdur.

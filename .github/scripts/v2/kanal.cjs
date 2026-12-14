@@ -1,0 +1,33 @@
+"use strict";
+// Birbaşa tapşırığı yalnız öz ictimai kanalımıza göndəririk. Şəxsi təsdiq çatının
+// nömrəsi, faylın ilkin izahı və botun xidmət yazıları burada istifadə edilmir.
+const fs = require("node:fs");
+const Q = require("./qayda.cjs");
+const KANAL = "@sekkizulduz_az";
+async function gonder(file, x, { env, fetch: f = globalThis.fetch }) {
+  const chat = String(env.TELEGRAM_CHAT || KANAL).trim();
+  if (!x?.sahib || x.sinaq || x.dayan || !env.TELEGRAM_BOT_TOKEN || !x.id ||
+      chat === String(env.SAHIB_TELEGRAM || "").trim() ||
+      !(chat.toLowerCase() === KANAL || /^-100\d{6,}$/.test(chat))) return null;
+  const n = fs.statSync(file).size;
+  if (!n || n > 49e6) return null;
+  const caption = Q.yazi({ title:x.title, tesvir:x.tesvir });
+  if (!caption) return null;
+  const form = new FormData();
+  form.append("chat_id", chat);
+  form.append("caption",caption.slice(0,900));
+  form.append("supports_streaming","true");
+  form.append("video",new Blob([fs.readFileSync(file)], { type:"video/mp4" }),"video.mp4");
+  const res = await f(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendVideo`,{
+    method:"POST",body:form,redirect:"error",signal:AbortSignal.timeout(90000)
+  });
+  const j = await res.json();
+  if (j?.ok === false && res.status >= 400 && res.status < 500) return null;
+  const r = j?.result;
+  const ad = String(r?.chat?.username || "").toLowerCase();
+  const eyni = chat.startsWith("@") ? "@" + ad === chat.toLowerCase() : String(r?.chat?.id) === chat;
+  if (!res.ok || !j?.ok || !eyni || r?.chat?.type !== "channel" || !r.video?.file_id ||
+      !Number.isSafeInteger(r.message_id) || r.message_id <= 0) throw Error("Kanalın cavabı dəqiq deyil");
+  return { net:"telegram", id:String(r.message_id), link:/^\w+$/.test(ad) ? `https://t.me/${ad}/${r.message_id}` : "" };
+}
+module.exports = { gonder, KANAL };
