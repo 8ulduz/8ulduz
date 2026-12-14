@@ -1,19 +1,3 @@
-v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131409092728275005 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131404371380646219 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131201705266249835 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131153234962022808 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131116742709809457 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131069377919279598 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
-v2 skip: 2130913419519766753 — sahibin videosu artıq paylaşılıb
-v2 skip: 2130816181183389941 — sahibin videosu artıq paylaşılıb
-v2 skip: 2130767347090907152 — sahibin videosu artıq paylaşılıb
-v2 skip: 2130671309671854470 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130580081361780817 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130572381592686646 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130469092549165466 — sahibin videosu artıq paylaşılıb
@@ -38,3 +22,19 @@ v2 mix: az 5/10 (hədd 6/10)
 v2 az: 31 namizəd (keçdi 26, eyni 4, başqa 1): tg-milli_az/54096 65dəq keçdi | ig-17934043356426463 72dəq keçdi | ig-18140379232679615 77dəq keçdi | ig-18401257177161942 81dəq keçdi | tg-modern_azz/96497 82dəq keçdi | tg-bakupost/28498 105dəq keçdi | ig-18103566941390414 106dəq eyni hadisə 36 dəq ərzində («Mehriban Əliyeva Melaniya Tramp ilə görüşüb») | ig-17998211586117138 114dəq keçdi | tg-xqazeti/42292 127dəq eyni hadisə 36 dəq ərzində («Mehriban Əliyeva Melaniya Tramp ilə görüşüb») | ig-18355117897249094 139dəq keçdi | tg-telegrafmedia/42212 139dəq eyni video 36 dəq əvvəl | tg-kulis_az/17782 203dəq eyni video 39 dəq əvvəl | tg-oxuaze/203515 207dəq keçdi | tg-oxuaze/203514 214dəq keçdi | tg-modern_azz/96487 224dəq keçdi | tg-oxuaze/203513 229dəq keçdi | tg-oxuaze/203511 242dəq keçdi | tg-Axaraz/143585 250dəq keçdi | tg-oxuaze/203508 263dəq keçdi | tg-fanat_az/32125 269dəq keçdi | tg-baku_es/77194 286dəq keçdi | tg-kulis_az/17781 294dəq keçdi | tg-olkeaz/17323 315dəq keçdi | tg-baku_es/77192 322dəq keçdi | tg-baku_es/77191 322dəq keçdi | tg-metbuat/35940 323dəq keçdi | tg-fanat_az/32124 329dəq keçdi | tg-Banker_az/32193 333dəq keçdi | tg-milli_az/54092 339dəq keçdi | tg-baku_es/77188 353dəq keçdi | 2131378465404510416 4806dəq sahibin videosu artıq paylaşılıb
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
+v2 fetch: sahib növbəsi 42
+v2 fetch: tg 42/42 kanal, video 34, ig 1/15 hesab, video 3 (publika.az_ 400 110 Invalid user id), x 24 (isti 13), 4 dəq 1, rss 408
+v2 fetch: seçim vaxtı bitdi, gələn namizədlərlə davam
+v2 fetch: 54 namizəd (sahib 1, x 24, tg 34, ig 3, rss 408)
+v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1602 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-haqqin_azz/219871 — eyni video 25 dəq əvvəl
+v2 skip: tg-haqqin_azz/219870 — eyni video 28 dəq əvvəl
+v2 skip: tg-xqazeti/42297 — eyni video 30 dəq əvvəl
+v2 skip: tg-haqqin_azz/219866 — eyni video 42 dəq əvvəl
+v2 skip: tg-haqqin_azz/219865 — eyni video 44 dəq əvvəl
+v2 skip: ig-18004109217033747 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-modern_azz/96495 — eyni hadisə 38 dəq ərzində («Mehriban Əliyeva Melaniya Tramp ilə görüşüb»)
+v2 skip: tg-modern_azz/96494 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobil təkərinin partlaması nəticəsində usta zədə alıb.)
+v2 skip: tg-telegrafmedia/42212 — eyni video 38 dəq əvvəl
+v2 mix: xəbər 0/6, digər 0/4
+v2 az: 1 namizəd (başqa 1): ig-18004109217033747 98dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
