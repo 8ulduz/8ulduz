@@ -1,3 +1,4 @@
+v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131201705266249835 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131153234962022808 — sahibin videosu artıq paylaşılıb
@@ -37,4 +38,3 @@ v2 sec: tg-xqazeti/42291 — dunya təcili
 v2 post: facebook — https://www.facebook.com/reel/1170010822635363
 v2 post: instagram — https://www.instagram.com/reel/Dg8MDaQh62I/
 v2 post: youtube — qzF9KSrklR4
-v2 post: tiktok — açar yoxdur
