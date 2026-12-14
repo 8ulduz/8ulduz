@@ -37,4 +37,4 @@ v2 sec: demon başladı
 v2 mix: az 0/10 (hədd 6/10)
 v2 fetch: 87 namizəd (sahib 50, x 24, tg 14, ig 0, rss 860)
 v2 mix: az 0/10 (hədd 6/10)
-v2 mix: az 0/10 (hədd 6/10)
+v2 fetch: 94 namizəd (sahib 50, x 31, tg 14, ig 0, rss 860)
