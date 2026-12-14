@@ -1,3 +1,4 @@
+v2 skip: tg-oxuaze/203497 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə hazırlanmış saxta videodur.)
 v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
 v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq: İnsanın palma ağacının başında təhlükəli vəziyyətdə hündürlükdən yıxılma riski olması uşaqlara və insanlara pis nümunədir.)
@@ -37,4 +38,3 @@ v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi: Görüntü Azərbaycan Respublikasının rəhbərliyinə yönəlmiş siyasi kontekstli montajdır.)
 v2 mix: az 5/10 (hədd 6/10)
 v2 az: 16 namizəd (eyni 5, keçdi 10, təhlükəsizlik 1): tg-xqazeti/42238 3dəq eyni video 2 dəq əvvəl | tg-xqazeti/42237 6dəq keçdi | tg-kulis_az/17781 21dəq eyni video 17 dəq əvvəl | tg-telegrafmedia/42189 23dəq keçdi | tg-modern_azz/96477 26dəq eyni video 14 dəq əvvəl | tg-oxuaze/203505 37dəq keçdi | tg-olkeaz/17323 42dəq eyni video 41 dəq əvvəl | tg-bizimmedia/132920 50dəq keçdi | tg-fanat_az/32124 56dəq keçdi | tg-xqazeti/42225 57dəq keçdi | tg-azertacnews/57093 59dəq eyni video 39 dəq əvvəl | tg-bakutvxeber/138295 61dəq keçdi | tg-oxuaze/203497 86dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | tg-oxuaze/203495 95dəq keçdi | 2132475157679612408 175dəq keçdi | tg-ikisahil/50829 326dəq keçdi
-v2 sahib: 4 növbədə, təzə 0
