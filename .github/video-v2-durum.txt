@@ -37,4 +37,4 @@ v2 fetch: tg 13/42 kanal, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qoru
 v2 post: facebook — https://www.facebook.com/reel/1136049239195993
 v2 sahib: paylaşım linki göndərildi
 v2 kilid: kilid yazılmadı (409)
-v2 fetch: sahib növbəsi 50
+v2 fetch: tg 12/42 kanal, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 14 (isti 13), 4 dəq 0, rss 853
