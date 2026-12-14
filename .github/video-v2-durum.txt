@@ -1,6 +1,3 @@
-v2 skip: 2130913419519766753 — sahibin videosu artıq paylaşılıb
-v2 skip: 2130816181183389941 — sahibin videosu artıq paylaşılıb
-v2 skip: 2130767347090907152 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130671309671854470 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130580081361780817 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130572381592686646 — sahibin videosu artıq paylaşılıb
@@ -38,3 +35,6 @@ v2 post: instagram — https://www.instagram.com/reel/Dg8WyL2yEjL/
 v2 post: youtube — gGoaBqJ6vgg
 v2 post: tiktok — açar yoxdur
 v2 post: tg-telegrafmedia/42212 — Mehriban Əliyeva Melaniya Tramp ilə görüşüb — facebook, instagram, youtube
+v2 merhele: tg-telegrafmedia/42212 — aşkar 6204 s, endirmə 1 s, tərcümə 20 s, montaj 82 s, yükləmə 87 s, cəmi 6397 s
+v2 gecikme: tg-telegrafmedia/42212 — Mehriban Əliyeva Melaniya Tramp ilə görüşüb — aşkar 6204 s, endirmə 1 s, tərcümə 20 s, montaj 82 s, yükləmə 87 s, cəmi 6397 s, təzə deyil facebook=https://www.facebook.com/reel/1870302200767336 instagram=https://www.instagram.com/reel/Dg8WyL2yEjL/ youtube=https://youtu.be/gGoaBqJ6vgg
+v2 kilid: kilid yazılmadı (409)
