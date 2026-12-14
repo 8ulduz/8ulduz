@@ -61,6 +61,9 @@ async function boru(opts = {}) {
   const siyaset = opts.siyaset || siyasetVarsayilan();
   const hovuz = { gelen: list.length, blok: 0, kohne: 0, tekrar: 0, sahib: 0, tecili: 0, az: 0, hava: 0, dunya: 0, genis: 0, qalan: 0 };
   const kecen = [];
+  const azJurnal = [];
+  const azDeq = x => { const t = Date.parse(x.publishedAt || ""); return Number.isFinite(t) ? Math.round((now - t) / 60000) : null; };
+  const azYaz = (x, sebeb) => { if (Q.azHadise(x) === true) azJurnal.push(`${x.id} ${azDeq(x) == null ? "?" : azDeq(x) + "dəq"} ${sebeb}`.slice(0, 160)); };
   for (const x of list) {
     const ilk = H.gor(state, x.id, now);
     let s = "", nov = "";
@@ -70,10 +73,14 @@ async function boru(opts = {}) {
     else if ((s = VE.blokSebebi(x, { env, state: { emn: state.emn } }))) nov = "blok";
     else if (!VE.istisnaVar(x, env) && (s = siyaset(x))) { nov = "blok"; if (!/oxunmadı/.test(s)) H.qeydEmn(state, x.id, s, "siyasi", now); }
     else if ((s = Q.havaKohne(x, now))) nov = "kohne";
-    else if (!x.sahib && (s = Q.teze(x, now, ilk, rss))) nov = "kohne";
-    else if ((s = Q.tekrar({ ...x, title: x.title || x.text }, state, now))) nov = "tekrar";
-    if (s) { hovuz[nov] = (hovuz[nov] || 0) + 1; hesabat.skip.push({ id: x.id, sebeb: s }); setir(log, "skip", `${x.id} — ${s}`, env); continue; }
-    x._ilk = ilk; x._tecili = Q.tecilidir(x, now, ilk); x._pille = Q.pilleOf(x); hovuz[x._pille] += 1; kecen.push(x);
+    else if (!x.sahib && (s = Q.teze(x, now, ilk, rss))) {
+      const deq = azDeq(x);
+      if (Q.azPay(state).lazim && Q.azHadise(x) === true && deq != null && deq <= Q.AZ_KVOTA_DEQ) s = "";
+      else nov = "kohne";
+    }
+    if (!s && (s = Q.tekrar({ ...x, title: x.title || x.text }, state, now))) nov = "tekrar";
+    if (s) { hovuz[nov] = (hovuz[nov] || 0) + 1; hesabat.skip.push({ id: x.id, sebeb: s }); setir(log, "skip", `${x.id} — ${s}`, env); azYaz(x, s); continue; }
+    x._ilk = ilk; x._tecili = Q.tecilidir(x, now, ilk); x._pille = Q.pilleOf(x); hovuz[x._pille] += 1; kecen.push(x); azYaz(x, "keçdi");
   }
   const hovuzSir = Q.secimHovuzu(kecen, now, rss, state);
   hesabat.ehtiyat = hovuzSir.ehtiyat;
@@ -85,6 +92,7 @@ async function boru(opts = {}) {
   hesabat.secimMs = Date.now() - basSec;
   const pay = Q.azPay(state);
   setir(log, "mix", `az ${pay.az}/${Math.min(pay.n, Q.AZ_ONLUQ)} (hədd ${Q.AZ_SAY}/${Q.AZ_ONLUQ})`, env);
+  setir(log, "az", `${azJurnal.length} namizəd${azJurnal.length ? ": " + azJurnal.join(" | ") : ""}`, env);
   setir(log, "secim", `${hesabat.secimMs} ms — gələn ${hovuz.gelen}, blok ${hovuz.blok}, köhnə ${hovuz.kohne}, təkrar ${hovuz.tekrar}, sahib ${hovuz.sahib}, təcili ${hovuz.tecili}, az ${hovuz.az}, dünya ${hovuz.dunya}, geniş ${hovuz.genis}, 4dəq-az ${hesabat.tezeAz}, kvota-az ${hesabat.kvotaAz}`, env);
   if (!sira.length) { setir(log, "sec", "uyğun namizəd qalmadı", env); hesabat.ms = Date.now() - t0; return hesabat; }
   let oldu = false;
@@ -121,10 +129,10 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const saat = saatOf(opts, now);
   const ilk = Date.parse(sec.publishedAt || "") || Number(sec._ilk) || now;
   const gec = () => Math.max(0, saat() - ilk);
-  // Kvota boşdursa 4 dəqiqəni qaçırmış Azərbaycan xəbəri yenə paylaşılır (son 3 saat). Təzə kadr öz 4 dəqiqəsində qalır.
+  // Kvota boşdursa 4 dəqiqəni qaçırmış Azərbaycan xəbəri yenə paylaşılır (son 6 saat). Təzə kadr öz 4 dəqiqəsində qalır.
   const kvotaDoldur = Q.azPay(state).lazim && Q.azSayilir(sec) && Q.xeberdir(sec) && !Q.tezePenceresinde(gec());
-  const hedd = kvotaDoldur ? Q.TEZE_DEQ * 60 * 1000 : (Q.avtomatik(sec) ? Q.TEZE_MAX_SAN * 1000 : Q.tesdiqSan(sec) * 1000);
-  if (canli && !sec.sahib && gec() > hedd) return { ok: false, sebeb: `gecikmə ${Math.round(gec() / 1000)} s, ${kvotaDoldur ? "3 saat" : Q.avtomatik(sec) ? "4 dəqiqə" : "təsdiq"} həddi` };
+  const hedd = kvotaDoldur ? Q.AZ_KVOTA_DEQ * 60 * 1000 : (Q.avtomatik(sec) ? Q.TEZE_MAX_SAN * 1000 : Q.tesdiqSan(sec) * 1000);
+  if (canli && !sec.sahib && gec() > hedd) return { ok: false, sebeb: `gecikmə ${Math.round(gec() / 1000)} s, ${kvotaDoldur ? "6 saat" : Q.avtomatik(sec) ? "4 dəqiqə" : "təsdiq"} həddi` };
 
   const tEnd = saat();
   const is = path.join(dir, "in.mp4");
@@ -233,7 +241,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const askar = Math.max(0, tEnd - ilk);
   const merhele = () => `aşkar ${Math.round(askar / 1000)} s, endirmə ${Math.round(endirme / 1000)} s, tərcümə ${Math.round(tercume / 1000)} s, montaj ${Math.round(montaj / 1000)} s`;
   if (canli && !sec.sahib && !kvotaDoldur && hesabat.gecikmeMs > Q.TEZE_MAX_SAN * 1000) return { ok: false, sebeb: `gecikmə ${Math.round(hesabat.gecikmeMs / 1000)} s, 4 dəqiqə həddi` };
-  const qal = (kvotaDoldur ? Q.TEZE_DEQ * 60 * 1000 : Q.TEZE_MAX_SAN * 1000) - hesabat.gecikmeMs;
+  const qal = (kvotaDoldur ? Q.AZ_KVOTA_DEQ * 60 * 1000 : Q.TEZE_MAX_SAN * 1000) - hesabat.gecikmeMs;
   if (canli && !sec.sahib && !kvotaDoldur && qal < 70000) return { ok: false, sebeb: `gecikmə ${Math.round(hesabat.gecikmeMs / 1000)} s, yükləməyə vaxt qalmayıb` };
   if (!canli) {
     hesabat.quru = true; hesabat.post = ["quru"];

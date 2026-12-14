@@ -2,6 +2,7 @@
 // Mənbələr: sahibin növbəsi, X (data/reels.json), Telegram və Instagram kanalları, saytın RSS lenti (dərc vaxtı).
 const fs = require("fs"), path = require("path");
 const { gizle } = require("./log.cjs");
+const Q = require("./qayda.cjs");
 const HOST_RE = /^(?:video\.twimg\.com|(?:[a-z0-9-]+\.)*(?:telesco\.pe|cdn-telegram\.org|telegram-cdn\.org|cdninstagram\.com|fbcdn\.net))$/i;
 const urlOlur = u => { try { const h = new URL(u); return h.protocol === "https:" && HOST_RE.test(h.hostname); } catch { return false; } };
 function reelsOxu(file) {
@@ -224,7 +225,8 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
       if (info?.kanal && String(info.kanal).toLowerCase() !== String(m.kanal).toLowerCase()) { log(`v2 skip: tg-${m.kanal} — kanal saytın adı deyil`); return; }
       for (const p of info?.postlar || []) {
         if (String(p.kanal || "").toLowerCase() !== String(m.kanal).toLowerCase()) continue;
-        if (!p.at || now - p.at > pencerDeq * 60e3 || p.at - now > 10 * 60e3) continue;
+        const azVideo = Q.azHadise({ title: String(p.text || "").split("\n")[0], text: String(p.text || "").slice(0, 500) }) === true;
+        if (!p.at || now - p.at > (azVideo ? Q.AZ_KVOTA_DEQ : pencerDeq) * 60e3 || p.at - now > 10 * 60e3) continue;
         const a = tgAday(p, m);
         if (a && !out.some(x => x.id === a.id)) { out.push({ ...a, az: true }); say.tg++; }
       }

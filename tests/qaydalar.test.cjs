@@ -11,6 +11,7 @@ const oxu = f => fs.readFileSync(path.join(root, f), "utf8");
 test("sahibin rəqəm hədləri kodda sabitdir", () => {
   assert.equal(Q.TEZE_MIN_SAN, 60);
   assert.equal(Q.TEZE_MAX_SAN, 4 * 60);
+  assert.equal(Q.AZ_KVOTA_DEQ, 6 * 60);
   assert.equal(Q.TEZE_PAY, 0.6);
   assert.equal(Q.AZ_ONLUQ, 10);
   assert.equal(Q.AZ_SAY, 6);
@@ -43,7 +44,7 @@ test("qayda mətnləri eyni rəqəmləri daşıyır", () => {
     assert.match(t, /sahibin növbəsindən əvvəl/);
     assert.match(t, /Yazıda keçid yoxdur/);
     assert.match(t, /saytına baxın/);
-    assert.match(t, /son 3 saatın Azərbaycan xəbəri/);
+    assert.match(t, /son 6 saatın Azərbaycan xəbəri/);
     assert.match(t, /Təsdiq/);
     assert.match(t, /Rədd/);
     assert.match(t, /Hava təsdiqsiz gedir/);
