@@ -19,6 +19,10 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "v2-"));
 const NOW = Date.parse("2026-12-14T06:00:00Z"); // Bakı 10:00
 const xeber = (ust = {}) => ({ id: "x1", nov: "x", m: "xeber", title: "Bakıda yol çökdü və maşın batdı", text: "Bakıda yol çökdü və maşın batdı", url: "https://video.twimg.com/a.mp4", link: "https://x.com/a/status/x1", publishedAt: new Date(NOW - 90e3).toISOString(), ...ust });
 
+test("kadr yoxlaması 25 saniyəlik tez rejimdə getmir", () => {
+  assert.equal(Y.yoxlaMuhit({ GEMINI_TEZ: "1", GEMINI_API_KEY: "x" }).GEMINI_TEZ, "0");
+});
+
 test("təzəlik: 180 dəqiqədən köhnə xəbər getmir, vaxtı bilinməyən ilk görünəndə qalır", () => {
   assert.match(Q.teze(xeber({ publishedAt: new Date(NOW - 181 * 60e3).toISOString() }), NOW, NOW), /köhnə xəbər/);
   assert.equal(Q.teze(xeber({ publishedAt: "" }), NOW, NOW), "");
@@ -692,7 +696,7 @@ test("6 saatlıq Quba xəbəri boş kvotada sahibdən əvvəl gedir, kanalın xa
     sorgu: async () => ({ red: "", goruntu: "video", tesvir: "Qubada piyada vurulub, maşın dayanıb.", basliq: "Qubada piyada vurulub, maşın dayanıb", kino: false, film: "", ortuk: [] }),
   });
   assert.equal(h.secildi, "tg-quba-gec");
-  assert.ok(log.some(s => /v2 az: 1 namizəd: tg-quba-gec 214dəq keçdi/.test(s)));
+  assert.ok(log.some(s => /v2 az: 1 namizəd \(keçdi 1\): tg-quba-gec 214dəq keçdi/.test(s)));
 });
 
 test("sahibin təzə göndərişi köhnə Azərbaycan xəbərindən əvvəl, 4 dəqiqəlik xəbər ondan əvvəl", () => {
