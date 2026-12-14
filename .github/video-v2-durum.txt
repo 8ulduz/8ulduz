@@ -1,13 +1,3 @@
-v2 skip: 2131755886209032266 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131707096076784049 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131409092728275005 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131404371380646219 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131201705266249835 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131153234962022808 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131116742709809457 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131069377919279598 — sahibin videosu artıq paylaşılıb
@@ -38,3 +28,13 @@ v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
 v2 mix: az 5/10 (hədd 6/10)
 v2 az: 25 namizəd (keçdi 21, eyni 3, başqa 1): tg-milli_az/54096 28dəq keçdi | tg-modern_azz/96497 46dəq keçdi | tg-bakupost/28498 68dəq keçdi | tg-xqazeti/42292 90dəq keçdi | tg-telegrafmedia/42212 103dəq keçdi | tg-kulis_az/17782 166dəq eyni video 2 dəq əvvəl | tg-oxuaze/203515 170dəq eyni video 25 dəq əvvəl | tg-oxuaze/203514 178dəq keçdi | tg-modern_azz/96487 187dəq eyni video 21 dəq əvvəl | tg-oxuaze/203513 192dəq keçdi | tg-oxuaze/203511 206dəq keçdi | tg-Axaraz/143585 213dəq keçdi | tg-oxuaze/203508 226dəq keçdi | tg-fanat_az/32125 232dəq keçdi | tg-kulis_az/17781 258dəq keçdi | tg-oxuaze/203505 273dəq keçdi | tg-olkeaz/17323 279dəq keçdi | tg-baku_es/77192 286dəq keçdi | tg-baku_es/77191 286dəq keçdi | tg-metbuat/35940 287dəq keçdi | tg-fanat_az/32124 292dəq keçdi | tg-Banker_az/32193 296dəq keçdi | tg-milli_az/54092 303dəq keçdi | tg-baku_es/77188 317dəq keçdi | 2131378465404510416 4770dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 14446 ms — gələn 161, blok 2, köhnə 1, təkrar 47, sahib 0, təcili 0, az 21, dünya 90, geniş 0, 4dəq-az 0, kvota-az 21
+v2 sec: tg-oxuaze/203511 — az
+v2 skip: tg-oxuaze/203511 — eyni media hash
+v2 sec: tg-oxuaze/203513 — az
+v2 skip: tg-oxuaze/203513 — eyni media hash
+v2 sec: tg-oxuaze/203514 — az
+v2 skip: tg-oxuaze/203514 — montaj alınmadı (234: [Parsed_boxblur_11 @ 0x7d02d402e400] Invalid chroma_param radius value 18, must be >= 0 and <= 14 [Parsed_boxblur_11 @ 0x7d02d402e400] Failed to evaluate filter)
+v2 sec: tg-telegrafmedia/42212 — az
+v2 post: facebook — https://www.facebook.com/reel/1870302200767336
