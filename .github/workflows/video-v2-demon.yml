@@ -68,6 +68,7 @@ jobs:
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          VIDEO_SAHIB_BASLA: "2026-12-14T18:18:21Z"
           SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}

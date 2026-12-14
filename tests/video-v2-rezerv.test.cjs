@@ -1,0 +1,87 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
+const H = require("../.github/scripts/v2/hal.cjs");
+const Q = require("../.github/scripts/v2/qayda.cjs");
+
+const env = { GITHUB_ACTIONS:"true", GITHUB_TOKEN:"test", GITHUB_RUN_ID:"22" };
+const x = { id:"bir", sahib:true, hash:"hash-bir", title:"Yol kənarında dayanmış motosiklet" };
+const diger = { id:"iki", hash:"hash-iki", title:"Gəncədə körpü istifadəyə verildi" };
+const cavab = (status, j = {}) => ({ ok:status >= 200 && status < 300, status, json:async () => j });
+function jurnal(yaz) {
+  let hal, say = 0;
+  const f = async (url, opt = {}) => {
+    if (url.includes("/git/ref/heads/")) return cavab(200);
+    if (opt.method !== "PUT") return hal ? cavab(200, { sha:String(say), content:Buffer.from(JSON.stringify(hal)).toString("base64") }) : cavab(404);
+    const namized = JSON.parse(Buffer.from(JSON.parse(opt.body).content, "base64"));
+    const status = await yaz(namized, ++say);
+    if (status === 200) hal = namized;
+    return cavab(status);
+  };
+  return { f, oxu:() => hal, say:() => say };
+}
+
+for (const xeta of [409, "timeout"]) test("uğursuz rezerv iz buraxmır, növbəti cəhd işləyir — " + xeta, async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(),"v2-rezerv-"));
+  t.after(() => fs.rmSync(dir, {recursive:true, force:true}));
+  const file = path.join(dir,"state.json"), state = H.bos(), now = Date.now();
+  H.yaz(file, state);
+  let kes = true;
+  const j = jurnal(() => {
+    if (!kes) return 200;
+    if (xeta === "timeout") throw new Error("timeout");
+    return xeta;
+  });
+  const opts = { env:{ ...env, VIDEO_V2_HAL:file }, now, fetch:j.f };
+  assert.equal((await H.rezerv(state,x,opts)).ok, false);
+  assert.equal(j.say(), xeta === 409 ? 3 : 1);
+  assert.deepEqual(state, H.bos());
+  assert.deepEqual(H.oxu(file), H.bos());
+  assert.equal(Q.tekrar(x,state,now), "");
+  kes = false;
+  assert.equal((await H.rezerv(state,x,opts)).ok, true);
+  assert.deepEqual(H.oxu(file).hash, [x.hash]);
+  assert.equal(j.oxu().posted[0].id, x.id);
+  assert.equal((await H.rezerv(state,x,opts)).ok, false);
+});
+
+for (const status of [200,503]) test("rezerv zamanı digər videonun qəbzləri və son vəziyyəti itmir — " + status, async () => {
+  let ac, daxil;
+  const gozle = new Promise(resolve => { ac = resolve; });
+  const basladi = new Promise(resolve => { daxil = resolve; });
+  const j = jurnal(async (namized, say) => {
+    if (say > 1) return 200;
+    daxil(namized);
+    await gozle;
+    return status;
+  });
+  const state = H.bos(), now = Date.now();
+  H.qeydOnceden(state,diger,now);
+  const rez = H.rezerv(state,x,{env,fetch:j.f,now});
+  const namized = await basladi;
+  assert.equal(namized.posted.length,2);
+  assert.deepEqual(state.posted.map(p => p.id),[diger.id]);
+  assert.deepEqual(state.hash,[diger.hash]);
+  const qebz = H.qebz(state,diger,env,j.f);
+  const yazilar = [qebz("instagram"),qebz("tiktok"),H.bitir(state,diger,now,["youtube"],env,j.f)];
+  ac();
+  assert.equal((await rez).ok,status === 200);
+  await Promise.all(yazilar);
+  for (const hal of [state,j.oxu()]) {
+    assert.equal(hal.posted.some(p=>p.id===x.id),status === 200);
+    const evvel = hal.posted.find(p=>p.id===diger.id);
+    assert.deepEqual(evvel.nets.sort(),["instagram","tiktok","youtube"]);
+    assert.equal(evvel.proses,false);
+  }
+});
+
+test("eyni anda iki rezervdən yalnız biri sonuncu yeri götürür", async () => {
+  const j = jurnal(() => 200), state = H.bos(), now = Date.now();
+  for (let i=0;i<4;i++) H.qeydOnceden(state,{id:"evvel-"+i},now);
+  const netice = await Promise.all([x,diger].map(video=>H.rezerv(state,video,{env,fetch:j.f,now})));
+  assert.equal(netice.filter(r=>r.ok).length,1);
+  assert.equal(j.say(),1);
+  assert.equal(j.oxu().posted.length,5);
+  assert.equal(state.posted.length,5);
+});
