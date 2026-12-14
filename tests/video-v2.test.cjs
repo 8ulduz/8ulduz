@@ -539,8 +539,8 @@ test("köhnə paylaşım VIDEO_V2_CANLI=1 olanda dayanır, boş dəyərdə dayan
   const demon = read(".github/workflows/video-v2-demon.yml");
   assert.match(demon, /cron: "\*\/5 \* \* \* \*"/);
   assert.match(demon, /group: video-v2-demon/);
-  assert.match(demon, /cancel-in-progress: false/);
-  assert.doesNotMatch(demon, /paths:\n\s+- \.github\/workflows\/video-v2-demon\.yml/);
+  assert.match(demon, /cancel-in-progress: true/);
+  assert.match(demon, /paths:\n\s+- \.github\/workflows\/video-v2-demon\.yml/);
   assert.match(demon, /timeout-minutes: 360/);
   assert.match(demon, /VIDEO_V2_OMUR_MS: "20700000"/);
   assert.match(demon, /demon\.cjs/);
