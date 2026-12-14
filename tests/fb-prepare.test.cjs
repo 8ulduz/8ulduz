@@ -63,6 +63,7 @@ for (const [ad, cavab, re] of XETALAR) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fbp-"));
     fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "f".repeat(16), title: "Bakıda yeni park açıldı", text: "Park 5 hektardır.", link: "https://8ulduz.az/", tur: "xeber" }));
     fs.writeFileSync(path.join(dir, "video.mp4"), "v");
+    fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ menbeVideo: true, klip: 1, goruntu: "Telegram" }));
     const calls = [], logs = [];
     const fetch = async (url, init = {}) => {
       if (String(url).includes("?fields=access_token")) return cavab();

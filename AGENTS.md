@@ -11,6 +11,10 @@ Sahibin 2026-11-05 göstərişi: sürət hər cihazda və tətbiqdə birinci pri
 
 `tests/test_red_lines.py` və ya `bir-deqiqe` işi düşürsə, testi yumşaltmayın, dəyişikliyi düzəldin. Qaydanı yalnız sayt sahibi dəyişə bilər, onun açıq göstərişi olmadan dəyişməyin.
 
+## Video: yalnız real görüntü (sahib, 2026-12-14)
+
+Videolar yalnız real görüntüdür. Xəbər, maraqlı, hava, kino və idman daxil olmaqla heç bir növ foto, kart, slayd, stok və ya bank klipindən paylaşılmır — köhnə sistemdə və v2-də. Paylaşım yalnız mənbənin öz video faylı montaja girəndə gedir. Köhnə evergreen maraqlı mövzu (məsələn `maraqli-gepard-2026-11-24`) seçilmir. Seçim birbaşa endirilən Telegram, X və Instagram videosuna üstünlük verir. Paylaşım silinmir.
+
 ## app.js və app.min.js
 
 Oxucuya `assets/app.min.js` gedir: `assets/app.js`-in kiçildilmiş nüsxəsi (sahibin qərarı, 2026-11-08). Kodu yalnız `assets/app.js`-də dəyişin, sonra nüsxəni qurun:

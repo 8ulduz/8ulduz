@@ -59,6 +59,7 @@ test("Masallı (paylas): the second job's Facebook step reads the page's own Ree
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "masalli-"));
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ ...IKINCI, link: "https://8ulduz.az/" }));
   fs.writeFileSync(path.join(dir, "video.mp4"), "v");
+  fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ menbeVideo: true, klip: 1, goruntu: "Telegram" }));
   const calls = [], logs = [];
   const fetch = async (url, init = {}) => {
     const u = String(url);

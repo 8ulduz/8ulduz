@@ -82,7 +82,7 @@ function qovluq() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sahib-p-"));
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: VD.xId("9"), tur: "x", sahibId: "9", title: "Praqada qatarla gələn yemək", text: "Praqada bir restoranda yemək və içkilər masaya kiçik qatarla çatdırılır. Qonaqlar sifarişi ekrandan verir.", link: "https://8ulduz.az/#/videolent" }));
   fs.writeFileSync(path.join(dir, "video.mp4"), Buffer.alloc(1000, 7));
-  fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ cover_s: 1.5, duration: 63.4, tam: true, klipSon: 60.1 }));
+  fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ cover_s: 1.5, duration: 63.4, tam: true, klipSon: 60.1, menbeVideo: true, klip: 1, goruntu: "Telegram" }));
   return dir;
 }
 

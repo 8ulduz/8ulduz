@@ -663,6 +663,8 @@ async function maraqliSec({ now, state, env, fetch: f, policy, dir, log, post, h
     x = await hazirla({ now, env, fetch: f, policy, dir, log, istifade: new Set(Object.keys(state.m || {})), klip: new Set(Object.keys(state.klip || {})) });
   } catch (e) { log(`::warning::maraqlı video alınmadı — ${String(e?.message || e).slice(0, 300)}`); return null; }
   if (!x) return null;
+  const kohne = maraqliKohne(x, now);
+  if (kohne) { log(`video: ${kohne}`); return null; }
   const { klip, ...rest } = x;
   const out = { ...rest, klipler: klip.map(k => k.file), goruntu: klip.map(goruntuSetir), goruntuMenbe: VS.kredit(klip) };
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify(out, null, 1));
@@ -1382,18 +1384,22 @@ const realKadr = (env = process.env, only = "") => !only && env.VIDEO_REAL !== "
 // Son bağlı qapı — real kadr (koordinator, 2026-11-30; iş 46302890178): hazır videonun özü yoxlanır, hansı yoldan gəlməsindən asılı
 // olmayaraq (xəbər, kanal, X, dünya, hesab, qaynar; əl ilə seçilən də). Videoda hadisənin real klipi olmalıdır: video.json-da montajın
 // faktiki nəticəsi — mənbənin videosu oxunub montaja girib (menbeVideo), şəkil slaydı və ya xəbər kartı deyil. Kanal videosunun Telegram
-// faylı 204×360 idi (montajın həddi 240 px): montaj klipi atdı, video xəbər kartı ilə hazırlandı və Instagram-a getdi. Yalnız xidmət
-// videosu (gündəlik hava — tur: "hava"), söndürülmüş «Maraqlı» rubrikası və PR nümunəsi real kadrsız ola bilər; VIDEO_REAL=0 köhnə
-// pillələri qaytarır. Keçməsə video heç bir şəbəkəyə getmir, namizəd ötürülənlərə yazılır (Saxlanan namizəd).
-function realQapi(x, meta, env = process.env) {
-  if (env.VIDEO_REAL === "0") return { ok: true, sebeb: "VIDEO_REAL=0 — köhnə pillələr açıqdır" };
-  if (x?.numune) return { ok: true, sebeb: "PR nümunəsi" };
-  if (x?.tur === "hava") return { ok: true, sebeb: "xidmət videosu (hava)" };
-  if (x?.xidmet) return { ok: true, sebeb: "xidmət videosu" };
-  if (x?.tur === "maraqli" || x?.kind === "maraqli") return { ok: true, sebeb: "«Maraqlı» rubrikası (hadisə videosu deyil)" };
+// faylı 204×360 idi (montajın həddi 240 px): montaj klipi atdı, video xəbər kartı ilə hazırlandı və Instagram-a getdi.
+// Keçməsə video heç bir şəbəkəyə getmir, namizəd ötürülənlərə yazılır (Saxlanan namizəd).
+// Sahib, 2026-12-14: «Videolar yalnız real görüntü». Xəbər, maraqlı, hava, kino, idman — foto, kart, slayd, stok və bank paylaşılmır.
+// VIDEO_REAL=0, PR nümunəsi, hava qrafiki və evergreen maraqlı mövzu da istisna deyil.
+function realQapi(x, meta) {
   if (meta?.menbeVideo === true && Number(meta.klip) >= 1 && !meta.sekil) return { ok: true, sebeb: `real klip — ${meta.goruntu || x?.source || "mənbə"}${meta.klipDur ? `, ${meta.klipDur} s` : ""}` };
-  const rejim = !meta ? "video.json oxunmadı" : meta.sekil ? `xəbərin ${meta.sekil} şəkli` : Number(meta.klip) >= 1 ? `${meta.klip} klip, mənbənin videosu deyil (${meta.goruntu || "?"})` : "xəbər kartı (görüntüsüz)";
-  return { ok: false, sebeb: `videoda hadisənin real kadrı yoxdur — ${rejim}` };
+  const rejim = !meta ? "video.json oxunmadı" : meta.sekil ? `xəbərin ${meta.sekil} şəkli` : Number(meta.klip) >= 1 ? `${meta.klip} klip, mənbənin videosu deyil (${meta.goruntu || "?"})` : (x?.tur === "hava" ? "hava qrafiki (real görüntü deyil)" : x?.tur === "maraqli" || x?.kind === "maraqli" ? "maraqlı kart və ya bank (real görüntü deyil)" : x?.tur === "kino" ? "kino kartı (real görüntü deyil)" : "xəbər kartı (görüntüsüz)");
+  return { ok: false, sebeb: `videoda hadisənin real görüntüsü yoxdur — ${rejim}` };
+}
+function maraqliKohne(x, now = Date.now()) {
+  const id = String(x?.id || "");
+  if (/^maraqli-gepard-/.test(id) || x?.movzu === "gepard") return `evergreen maraqlı seçilmir (${id || "gepard"})`;
+  const day = id.match(/(\d{4}-\d{2}-\d{2})$/)?.[1];
+  if (id.startsWith("maraqli-") && day && day !== new Date(now + 4 * 3600e3).toISOString().slice(0, 10)) return `köhnə maraqlı mövzu seçilmir (${id})`;
+  if (x && (x.tur === "maraqli" || x.kind === "maraqli") && !(x.menbeVideo?.url || x.menbeVideo?.file)) return `maraqlı video real görüntü deyil (${id || "?"})`;
+  return "";
 }
 // Xidmət xəbəri (sahib, 2026-11-29: real kadrı olmayan hava, tıxac, valyuta videoları «Qalsın»): hava proqnozu/xəbərdarlığı, tıxac, valyuta
 // məzənnəsi əvvəlki kimi şəkil və ya kartla da gedir (profil lent.xidmet). Hadisənin özü (fırtına evləri dağıdıb) xidmət deyil.
@@ -2942,6 +2948,8 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
     log("::error::video: montaj paketi natamamdır və ya başqa xəbərə aiddir");
     return { posted: [], failed: [], dayan: true };
   }
+  const real = realQapi(x, meta);
+  if (!real.ok) { log(`::error::video: ${real.sebeb}; heç bir şəbəkəyə paylaşılmır`); return { posted: [], failed: [], blok: real.sebeb }; }
   if (!VTK.icaze(x, path.join(dir, "video.mp4"), env)) return { posted: [], failed: [], blok: "sahibin təsdiqi yoxdur" };
   const tex = VTK.texnologiya(x) || VTK.texnologiya(meta);
   if (tex) { log("video: " + tex); return { posted: [], failed: [], blok: tex }; }
@@ -3613,6 +3621,6 @@ async function main() {
 }
 
 module.exports = { sahibYenile, tekrarBildir, saatHeddi, secimiQaytar, dogrulaSec, DOGRULA_CEHD, teciliSec, sahibIsBitdi, sahibBitmisIsare, kinoSec, basliqDuzelt, igKodla, igKodlaArgs, IG_720_BPS, vezSifirla, fbSinif, tekrarYaz, tekrarPlanla, platformaTekrar, kvotaTemp, evvelReddOf, hadiseIzi, hadiseTekrar, HADISE_H, HADISE_YENI_H, ortukluSec, sahibSec, sahibXeta, sahibMaxS, fbSerh, saxlananNamized, dustur, dusturOptions, saatBolgu, kadrTekrar, KI_H, zemanet, xidmetNov, xidmetReddi, options, kohne, geriAktiv, GERI_KOD, fbNovbe, fbGuclu, readState, due, vaxtLazim, pick, entry, tezeSira, birbasaSira, secEhtiyat, SEC_DIVAR_MS, networks, sec, paylas, fbText, igText, havaOptions, havaDue, havaHazirla, bakuClock,
-  maraqliOptions, maraqliDue, maraqliSec, maraqliSay, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
+  maraqliOptions, maraqliDue, maraqliSec, maraqliSay, maraqliKohne, cekisi, realKadr, realQapi, xidmetXeberi, REAL_YOX, qaynarOptions, qaynarAni, qaynarlar, qaynarDue, qaynarTetik, canliLent, dunyaSec, xSec, kanalSec, hadiseler, yasBasi, videoIpucu, oyunXeberi, nisansiz, ortukluSec,
   yasSetri, turkiyeOptions, turkiyeSay, turkiyeSira, turkiyeRedd, istiOptions, istiBudce, gozle, lentTezele, reelsTezele, ilkGor, teziKecid, sonVideo, secimNeticesi, SN_DEQ };
 if (require.main === module) main().catch(e => { console.error(`video: ${String(e?.message || e)}`); process.exitCode = 1; });

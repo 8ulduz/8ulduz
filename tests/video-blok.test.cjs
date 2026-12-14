@@ -13,6 +13,7 @@ test("sosial-video: a blocked video is not posted to any network and the step wr
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "blok-"));
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "b".repeat(16), title: "Hava proqnozu, 2 dekabr: Bakıda buludlu, 5…9°", text: "Külək.", link: "https://8ulduz.az/", tur: "hava" }));
   fs.writeFileSync(path.join(dir, "video.mp4"), "v");
+  fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ menbeVideo: true, klip: 1, goruntu: "Telegram" }));
   const d = VB.normal({ bloklar: [{ tip: "hava", gun: VB.bakuGun(NOW), bitir: VB.bakuGunSonu(NOW), sebeb: "4 hava" }] });
   const sorgu = [], f = async u => { sorgu.push(u); throw new Error("şəbəkəyə getməməli idi"); }, logs = [];
   const env = { FB_PAGE_TOKEN: "t", FB_PAGE_ID: "1", VIDEO_BLOK: "1", VIDEO_PAYLAS: "1", GITHUB_EVENT_NAME: "workflow_dispatch" };

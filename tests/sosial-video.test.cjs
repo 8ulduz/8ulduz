@@ -248,6 +248,7 @@ test("sosial-video: frequency safety — a platform limit answer (2207051, spam,
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "geri-"));
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "g".repeat(16), title: "Sınaq", text: "Mətn.", link: "https://8ulduz.az/", tur: "kanal" }));
   fs.writeFileSync(path.join(dir, "video.mp4"), "v");
+  fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ menbeVideo: true, klip: 1, goruntu: "Telegram" }));
   const state = SV.readState("/yoxdur", NOW), logs = [];
   const fetch = async u => (String(u).includes("?fields=access_token") ? { ok: true, status: 200, json: async () => ({ id: "1" }) }   // prepare: səhifə açarı
     : { ok: false, status: 400, json: async () => ({ error: { message: "spam", code: 368 } }), text: async () => "" });
@@ -415,7 +416,7 @@ function readyDir() {
   const x = { ...art("e1", { title: "Bakıda yeni metro stansiyası açılıb" }), text: "Stansiya Xətai rayonundadır. Sərnişinlər üçün açıqdır." };
   fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ ...x, link: S.shareUrl(x) }));
   fs.writeFileSync(path.join(dir, "video.mp4"), Buffer.alloc(4321, 7));
-  fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ cover_s: 1.5 }));
+  fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ cover_s: 1.5, menbeVideo: true, klip: 1, goruntu: "Telegram" }));
   return { dir, x };
 }
 const ENV = { FB_PAGE_ID: "1470", FB_PAGE_TOKEN: "EAAuserTOKEN123456", VIDEO_POLL_MS: "1", VIDEO_FB_WAIT_S: "1", VIDEO_IG_WAIT_S: "1" };
@@ -674,20 +675,12 @@ test("sosial-video: weather post text — the weather page link, Open-Meteo CC B
     assert.ok(!t.includes("#xəbərlər"));
   }
   assert.ok(ig.includes("Ətraflı: 8ulduz.az (sayt keçidi profildədir)") && !/https?:\/\//.test(ig), "Instagram-da keçid basılmır");
-  const { f, calls } = meta(), state = SV.readState("/yoxdur", NOW);
-  const r = await SV.paylas({ dir, env: ENV, now: Date.parse(HAVA.now), state, fetch: f, log: () => {} });
-  assert.deepEqual(r, { posted: ["facebook", "instagram"], failed: [] });
-  assert.equal(calls.find(c => c.body?.upload_phase === "finish").body.description, fb);
-  assert.ok(state.facebook["hava-2026-11-25"] && state.instagram["hava-2026-11-25"]);
-  assert.deepEqual([state.v, state.t, state.topics], [{}, {}, []], "xəbər videosunun siyahısına (fasilə, hədd, mövzu) düşmür");
-  assert.equal(state.hava["2026-11-24"], Date.parse(HAVA.now) / 1000);
-  // Seçim 23:47-də, paylaşma 00:00-dan sonra (2026-11-29 auditi): seçim günü yazılır, növbəti günün hava videosu ötürülmür.
-  const hx = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
-  assert.equal(hx.gun, "2026-11-24", "seçim günü xeber.json-da");
-  fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ ...hx, gun: "2026-11-24" }));
-  const late = SV.readState("/yoxdur", NOW), m2 = meta();
-  await SV.paylas({ dir, env: ENV, now: Date.parse("2026-11-24T20:05:00Z"), state: late, fetch: m2.f, log: () => {} });
-  assert.deepEqual(Object.keys(late.hava), ["2026-11-24"], "Bakı 00:05 — yenə seçim günü");
+  const { f, calls } = meta(), state = SV.readState("/yoxdur", NOW), logs = [];
+  const r = await SV.paylas({ dir, env: ENV, now: Date.parse(HAVA.now), state, fetch: f, log: s => logs.push(s) });
+  assert.deepEqual(r.posted, []);
+  assert.ok(logs.some(s => /real görüntüsü yoxdur/.test(s)), logs.join("\n"));
+  assert.equal(calls.find(c => c.body?.upload_phase === "finish"), undefined, "hava qrafiki paylaşılmır");
+  assert.ok(!state.facebook?.["hava-2026-11-25"] && !state.instagram?.["hava-2026-11-25"] && !state.hava?.["2026-11-24"]);
 });
 
 test("sosial-video.yml: the weather video — PR renders both samples; same check, artifact and TikTok/YouTube jobs; previews never write the list", () => {
