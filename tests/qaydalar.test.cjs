@@ -12,6 +12,10 @@ test("sahibin rəqəm hədləri kodda sabitdir", () => {
   assert.equal(Q.TEZE_MIN_SAN, 60);
   assert.equal(Q.TEZE_MAX_SAN, 4 * 60);
   assert.equal(Q.TEZE_PAY, 0.6);
+  assert.equal(Q.AZ_ONLUQ, 10);
+  assert.equal(Q.AZ_SAY, 6);
+  assert.equal(Q.TESDIQ_XEBER_SAN, 30 * 60);
+  assert.equal(Q.TESDIQ_UZUN_SAN, 6 * 3600);
   assert.equal(Q.tezePenceresinde(4 * 60 * 1000), true);
   assert.equal(Q.tezePenceresinde(4 * 60 * 1000 + 1), false);
   assert.equal(Q.SECIM_MS, 10 * 1000);
@@ -35,6 +39,10 @@ test("qayda mətnləri eyni rəqəmləri daşıyır", () => {
     assert.match(t, /6 saat/);
     assert.match(t, /59 saniyə/);
     assert.match(t, /İstisna istəsəniz, bildirin\./);
+    assert.match(t, /Hər 10 videonun 6-sı/);
+    assert.match(t, /Təsdiq/);
+    assert.match(t, /Rədd/);
+    assert.match(t, /Hava təsdiqsiz gedir/);
   }
   assert.match(oxu(".cursor/rules/8ulduz-video.mdc"), /alwaysApply:\s*true/);
 });

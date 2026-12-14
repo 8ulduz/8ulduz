@@ -52,7 +52,7 @@ async function boru(opts = {}) {
   const VTK = opts.tekrar || require("../video-tekrar.cjs");
   const silinib = VTK.silinibOxu(env);
   const siyaset = opts.siyaset || siyasetVarsayilan();
-  const hovuz = { gelen: list.length, blok: 0, kohne: 0, tekrar: 0, sahib: 0, tecili: 0, az: 0, dunya: 0, genis: 0, qalan: 0 };
+  const hovuz = { gelen: list.length, blok: 0, kohne: 0, tekrar: 0, sahib: 0, tecili: 0, az: 0, hava: 0, dunya: 0, genis: 0, qalan: 0 };
   const kecen = [];
   for (const x of list) {
     const ilk = H.gor(state, x.id, now);
@@ -61,6 +61,7 @@ async function boru(opts = {}) {
     else if ((s = VTK.silinibTekrar(x, silinib, now))) nov = "blok";
     else if ((s = VE.blokSebebi(x, { env, state: { emn: state.emn } }))) nov = "blok";
     else if (!VE.istisnaVar(x, env) && (s = siyaset(x))) { nov = "blok"; if (!/oxunmadı/.test(s)) H.qeydEmn(state, x.id, s, "siyasi", now); }
+    else if ((s = Q.havaKohne(x, now))) nov = "kohne";
     else if ((s = Q.teze(x, now, ilk, rss))) nov = "kohne";
     else if ((s = Q.tekrar({ ...x, title: x.title || x.text }, state, now))) nov = "tekrar";
     if (s) { hovuz[nov] = (hovuz[nov] || 0) + 1; hesabat.skip.push({ id: x.id, sebeb: s }); setir(log, "skip", `${x.id} — ${s}`, env); continue; }
@@ -72,6 +73,8 @@ async function boru(opts = {}) {
   hovuz.qalan = sira.length;
   hesabat.hovuz = hovuz;
   hesabat.secimMs = Date.now() - basSec;
+  const pay = Q.azPay(state);
+  setir(log, "mix", `az ${pay.az}/${Math.min(pay.n, Q.AZ_ONLUQ)} (hədd ${Q.AZ_SAY}/${Q.AZ_ONLUQ})`, env);
   setir(log, "secim", `${hesabat.secimMs} ms — gələn ${hovuz.gelen}, blok ${hovuz.blok}, köhnə ${hovuz.kohne}, təkrar ${hovuz.tekrar}, sahib ${hovuz.sahib}, təcili ${hovuz.tecili}, az ${hovuz.az}, dünya ${hovuz.dunya}, geniş ${hovuz.genis}`, env);
   if (!sira.length) { setir(log, "sec", "uyğun namizəd qalmadı", env); hesabat.ms = Date.now() - t0; return hesabat; }
   let oldu = false;
@@ -163,6 +166,18 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const tercume = saat() - tTr;
   setir(log, "basliq", `${sec.id} — ${uygunAz ? "uyğun" : "literal"}: ${title}`, env);
   sec.title = title; sec.tesvir = hokm.tesvir || "";
+  if (!Q.avtomatik(sec) && Q.azHadise(sec) == null && typeof sorgu === "function") {
+    try {
+      const cav = await Promise.race([
+        sorgu(`Bu hadisə Azərbaycanda baş verir, ya da birbaşa Azərbaycanı və ya azərbaycanlıları əhatə edir? Xarici hadisəni yerli sayt paylaşırsa cavab yox. Yalnız JSON {"az":true} və ya {"az":false}.\n${title}\n${sec.text || ""}`, yollar, { env, fetch: f, log, gemini: opts.gemini }),
+        new Promise(r => setTimeout(() => r(null), 4000)),
+      ]);
+      const j = typeof cav === "string" ? JSON.parse(cav) : cav;
+      if (j && j.az === true) sec._az = true;
+      if (j && j.az === false) sec._az = false;
+    } catch { /* açar söz qalır */ }
+  }
+  if (sec._az === true) sec.az = true;
   const tt = Q.tekrar(sec, state, now);
   if (tt) return { ok: false, sebeb: tt };
   let trim = 0;
@@ -178,6 +193,20 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (info.audio && son && son.audio === false) return { ok: false, sebeb: "montaj səsi itirdi" };
   sec.duration = son?.duration || trim || info.duration;
   setir(log, "render", `${sec.id} — ${Math.round(sec.duration)} s${trim ? `, kəsildi ${trim} s` : ""}${sec.duration > Q.REELS_MAX_S ? ", səhifə videosu" : ""}${subs ? ", altyazı" : ""}`, env);
+  if (!Q.avtomatik(sec)) {
+    if (!canli) {
+      hesabat.quru = true; hesabat.post = ["quru"];
+      setir(log, "quru", `${sec.id} — təsdiq lazımdır, quru rejimdə sahibə getmir. Başlıq: ${title}`, env);
+      return { ok: true };
+    }
+    const T = require("./tesdiq.cjs");
+    const yer = T.saxla(dir, sec.id, out);
+    T.qeyd(state, sec, yer, saat());
+    const ok = await (opts.tesdiq || T.gonder)(env, yer.fayl, sec, f);
+    setir(log, "tesdiq", `${sec.id} — ${title} — ${ok ? "sahibə göndərildi" : "sahibə getmədi"}`, env);
+    hesabat.post = ["gozle"];
+    return { ok: true };
+  }
   hesabat.gecikmeMs = gec();
   hesabat.teze = Q.xeberdir(sec) && Q.tezePenceresinde(hesabat.gecikmeMs);
   const askar = Math.max(0, tEnd - ilk);

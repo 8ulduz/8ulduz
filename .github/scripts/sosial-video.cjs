@@ -2952,6 +2952,13 @@ async function paylas({ dir, env = process.env, now = Date.now(), state, fetch: 
   }
   const real = realQapi(x, meta);
   if (!real.ok) { log(`::error::video: ${real.sebeb}; heç bir şəbəkəyə paylaşılmır`); return { posted: [], failed: [], blok: real.sebeb }; }
+  {
+    const Qv = require("./v2/qayda.cjs");
+    if (Qv.azHadise(x) === false && !Qv.havadir(x) && x.sahib !== true && !x.sahibBot) {
+      log("video: Azərbaycan xəbəri və hava deyil — köhnə sistem təsdiqsiz paylaşmır");
+      return { posted: [], failed: [], blok: "təsdiq lazımdır" };
+    }
+  }
   if (!VTK.icaze(x, path.join(dir, "video.mp4"), env)) return { posted: [], failed: [], blok: "sahibin təsdiqi yoxdur" };
   const tex = VTK.texnologiya(x) || VTK.texnologiya(meta);
   if (tex) { log("video: " + tex); return { posted: [], failed: [], blok: tex }; }
