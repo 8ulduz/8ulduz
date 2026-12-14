@@ -132,7 +132,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   if (qaldi() > 200 && !signal.aborted) {
     isler.push((async () => {
       const budaq = await sahibBudaq(env, f, qisa());
-      if (!Array.isArray(budaq)) { if (!signal.aborted) log("v2 fetch: sahib növbəsi budağı oxunmadı"); return; }
+      if (!Array.isArray(budaq)) return;
       for (const it of budaq) sahibElave(it, true);
     })());
     let VK = null;
@@ -155,6 +155,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
         const r = await f(`https://graph.facebook.com/${env.FB_GRAPH_VERSION || "v27.0"}/${encodeURIComponent(env.FB_PAGE_ID)}?${new URLSearchParams({ fields: "instagram_business_account", access_token: env.FB_PAGE_TOKEN })}`, { signal: qisa() }).catch(() => null);
         const j = r?.ok && r.json ? await r.json().catch(() => null) : null;
         ig = String(j?.instagram_business_account?.id || "");
+        if (!ig) say.igXeta = `səhifə ${r?.status || "yox"}`;
       }
       if (!ig || !env.FB_PAGE_TOKEN) { log("v2 fetch: instagram hesab nömrəsi yoxdur — bu dövrə ötürülür"); return; }
       await Promise.all(igKanallar.map(async m => {
@@ -162,11 +163,13 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
         const url = `https://graph.facebook.com/${env.FB_GRAPH_VERSION || "v27.0"}/${encodeURIComponent(ig)}?${new URLSearchParams({ fields, access_token: env.FB_PAGE_TOKEN })}`;
         const r = await f(url, { signal: qisa() }).catch(() => null);
         const j = r?.ok && r.json ? await r.json().catch(() => null) : null;
+        if (!r?.ok) { say.igXeta = `${m.hesab} ${r?.status || "yox"} ${String(j?.error?.code || "")}`.trim(); return; }
         for (const x of j?.business_discovery?.media?.data || []) {
           const at = Date.parse(x.timestamp || "");
           if (!Number.isFinite(at) || now - at > pencerDeq * 60e3) continue;
           const a = igAday(x, m, "ig");
           if (a && !out.some(z => z.id === a.id)) { out.push({ ...a, az: true }); say.ig++; }
+          else if (!a && x?.media_type !== "IMAGE") say.igUrlYox = (say.igUrlYox || 0) + 1;
         }
       }));
     })());
@@ -186,7 +189,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   if (timer) clearTimeout(timer);
   const sirali = secSira(out, now, 4);
   const dord = sirali.filter(a => { const t = Date.parse(a.publishedAt || ""); return t > 0 && now >= t && now - t <= 4 * 60e3; }).length;
-  log(`v2 fetch: tg ${say.tg}/${say.tgKanal} kanal, ig ${say.ig}/${say.igHesab} hesab, x ${say.x} (isti ${say.xHesab}), 4 dəq ${dord}, rss ${say.rss}`);
+  log(`v2 fetch: tg ${say.tg}/${say.tgKanal} kanal, ig ${say.ig}/${say.igHesab} hesab${say.igXeta ? ` (${say.igXeta})` : ""}${say.igUrlYox ? `, ig ünvansız ${say.igUrlYox}` : ""}, x ${say.x} (isti ${say.xHesab}), 4 dəq ${dord}, rss ${say.rss}`);
   if (signal?.aborted) log("v2 fetch: seçim vaxtı bitdi, gələn namizədlərlə davam");
   return { namized: sirali, rss, say };
 }
