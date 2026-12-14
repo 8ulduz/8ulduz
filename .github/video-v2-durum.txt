@@ -1,3 +1,14 @@
+v2 skip: 2131755886209032266 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131707096076784049 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131409092728275005 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131404371380646219 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131201705266249835 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131153234962022808 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131116742709809457 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131069377919279598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
@@ -25,16 +36,5 @@ v2 skip: 2129455807666245807 — sahibin videosu artıq paylaşılıb
 v2 skip: 2129222818156175598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
-v2 mix: az 6/10 (hədd 6/10)
-v2 az: 34 namizəd (keçdi 18, köhnə 15, başqa 1): ig-17998211586117138 8dəq keçdi | tg-oxuaze/203518 22dəq keçdi | ig-18355117897249094 33dəq keçdi | tg-telegrafmedia/42212 33dəq keçdi | ig-18105458339435973 40dəq keçdi | ig-18139250113744031 80dəq keçdi | ig-18362520415175467 96dəq keçdi | tg-kulis_az/17782 96dəq keçdi | ig-18082746467741369 100dəq keçdi | tg-oxuaze/203515 100dəq keçdi | tg-oxuaze/203514 108dəq köhnə xəbər: ilk dərc 19420 dəq əvvəl (hədd 180 dəq) | ig-18102170129690012 116dəq keçdi | tg-modern_azz/96487 117dəq keçdi | tg-oxuaze/203513 122dəq keçdi | ig-18184147042446575 132dəq keçdi | ig-18125427643951311 132dəq keçdi | tg-oxuaze/203511 136dəq keçdi | tg-Axaraz/143585 143dəq köhnə xəbər: ilk dərc 19420 dəq əvvəl (hədd 180 dəq) | ig-18397093486238471 145dəq keçdi | tg-oxuaze/203508 156dəq köhnə xəbər: ilk dərc 1675 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32125 162dəq köhnə xəbər: ilk dərc 330 dəq əvvəl (hədd 180 dəq) | ig-17903540142613164 169dəq keçdi | tg-kulis_az/17781 188dəq köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd 180 dəq) | tg-modern_azz/96477 193dəq köhnə xəbər: ilk dərc 312 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203505 203dəq köhnə xəbər: ilk dərc 203 dəq əvvəl (hədd 180 dəq) | tg-olkeaz/17323 209dəq köhnə xəbər: ilk dərc 209 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77192 216dəq köhnə xəbər: ilk dərc 216 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77191 216dəq köhnə xəbər: ilk dərc 216 dəq əvvəl (hədd 180 dəq) | tg-metbuat/35940 217dəq köhnə xəbər: ilk dərc 19420
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 7244 ms — gələn 138, blok 2, köhnə 16, təkrar 44, sahib 0, təcili 0, az 7, dünya 69, geniş 0, 4dəq-az 0, kvota-az 0
-v2 sec: tg-haqqin_azz/219854 — dunya təcili
-v2 post: facebook — https://www.facebook.com/reel/1192283756591692
-v2 post: instagram — https://www.instagram.com/reel/Dg8Ol0CRxuh/
-v2 post: youtube — eeybT6dmWzk
-v2 post: tiktok — açar yoxdur
-v2 post: tg-haqqin_azz/219854 — Donald Trump ticarət sazişi ilə bağlı açıqlama verir — facebook, instagram, youtube
-v2 merhele: tg-haqqin_azz/219854 — aşkar 32 s, endirmə 1 s, tərcümə 17 s, montaj 14 s, yükləmə 68 s, cəmi 135 s
-v2 gecikme: tg-haqqin_azz/219854 — Donald Trump ticarət sazişi ilə bağlı açıqlama verir — aşkar 32 s, endirmə 1 s, tərcümə 17 s, montaj 14 s, yükləmə 68 s, cəmi 135 s, təzə facebook=https://www.facebook.com/reel/1192283756591692 instagram=https://www.instagram.com/reel/Dg8Ol0CRxuh/ youtube=https://youtu.be/eeybT6dmWzk
-v2 kilid: kilid yazılmadı (409)
+v2 mix: az 5/10 (hədd 6/10)
+v2 az: 36 namizəd (keçdi 35, başqa 1): ig-17912660277598355 2dəq keçdi | ig-18103566941390414 2dəq keçdi | ig-17998211586117138 10dəq keçdi | tg-oxuaze/203518 24dəq keçdi | ig-18355117897249094 35dəq keçdi | tg-telegrafmedia/42212 35dəq keçdi | ig-18105458339435973 42dəq keçdi | ig-18139250113744031 82dəq keçdi | ig-18362520415175467 98dəq keçdi | tg-kulis_az/17782 98dəq keçdi | ig-18082746467741369 102dəq keçdi | tg-oxuaze/203515 102dəq keçdi | tg-oxuaze/203514 110dəq keçdi | ig-18102170129690012 118dəq keçdi | tg-modern_azz/96487 119dəq keçdi | tg-oxuaze/203513 124dəq keçdi | ig-18184147042446575 134dəq keçdi | ig-18125427643951311 134dəq keçdi | tg-oxuaze/203511 138dəq keçdi | tg-Axaraz/143585 145dəq keçdi | ig-18397093486238471 147dəq keçdi | tg-oxuaze/203508 158dəq keçdi | tg-fanat_az/32125 164dəq keçdi | ig-17903540142613164 171dəq keçdi | tg-kulis_az/17781 190dəq keçdi | tg-modern_azz/96477 195dəq keçdi | tg-oxuaze/203505 206dəq keçdi | tg-olkeaz/17323 211dəq keçdi | tg-baku_es/77192 218dəq keçdi | tg-baku_es/77191 218dəq keçdi | tg-metbuat/35940 219dəq keçdi | tg-fanat_az/32124 224dəq keçdi | tg-Banker_az/32193 228dəq keçdi | tg-milli_az/54092 235dəq keçdi | tg-baku_es/77188 249dəq keçdi | 2131378465404510416 4702dəq sahibin videosu artıq paylaşılıb
