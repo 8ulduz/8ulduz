@@ -1,5 +1,4 @@
 v2 fetch: 42 namizəd (sahib 0, x 28, tg 15, ig 0, rss 884)
-v2 fetch: 42 namizəd (sahib 0, x 28, tg 15, ig 0, rss 884)
 v2 fetch: tg 15/42 kanal, ig 0/15 hesab (axar.az 403), x 64 (isti 13), 4 dəq 1, rss 883
 v2 post: facebook — https://www.facebook.com/reel/1498749355695944
 v2 sec: demon başladı
@@ -38,3 +37,4 @@ v2 fetch: tg 14/42 kanal, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qoru
 v2 skip: 2132459484643508468 — montaj alınmadı ()
 v2 fetch: sahib növbəsi budağı oxunmadı
 v2 fetch: 38 namizəd (sahib 0, x 25, tg 14, ig 0, rss 874)
+v2 fetch: sahib növbəsi budağı oxunmadı
