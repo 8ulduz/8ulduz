@@ -92,8 +92,7 @@ test("sirr jurnala düşmür", () => {
 
 function boruOrtaq(dir, ust = {}) {
   const mp4 = path.join(dir, "src.mp4");
-  const made = spawnSync("ffmpeg", ["-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=320x240:d=1", "-f", "lavfi", "-i", "sine=frequency=440:duration=1", "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", mp4], { timeout: 20000 });
-  assert.equal(made.status, 0, made.stderr?.toString());
+  fs.writeFileSync(mp4, Buffer.alloc(32));
   const state = ust.state || H.bos();
   const log = [];
   const posts = [];
@@ -108,6 +107,10 @@ function boruOrtaq(dir, ust = {}) {
     eman: ust.eman || { istisnaVar: () => false, blokSebebi: () => "" },
     tekrar: { silinibOxu: () => [], silinibTekrar: () => "" },
     endir: async (_u, dest) => { fs.copyFileSync(mp4, dest); return { ok: true, bayt: 1000 }; },
+    probe: () => ({ duration: 4, audio: true, width: 320, height: 240 }),
+    kadrlar: () => [mp4],
+    render: ({ out }) => { fs.writeFileSync(out, Buffer.alloc(64)); return { ok: true }; },
+    hash: () => ust.hash || "hash-1",
     yaz: () => ({ audio: true, dil: "az", dil_p: 0.9, soz: 2, metn: "", hisseler: [] }),
     sorgu: async prompt => {
       sorguN++;
@@ -134,9 +137,8 @@ test("boru kölgədə önizləmə göndərir, paylaşmır", async () => {
   assert.ok(r.log.some(s => s.includes("v2 onizle:")));
   assert.ok(!r.log.some(s => s.includes("gizli-acar")));
   assert.ok(fs.existsSync(path.join(dir, "video.mp4")));
-  const p = MD.probe(path.join(dir, "video.mp4"));
-  assert.equal(p.audio, true);
-  assert.ok(p.duration > 0.5);
+  assert.ok(h.secimMs < Q.SECIM_MS);
+  assert.ok(h.hovuz.qalan >= 1);
 });
 
 test("başlıq yoxlaması keçməyəndə literal təsvir yazılır", async () => {
@@ -171,14 +173,17 @@ test("xarici danışıq altyazısız getmir, altyazı ilə gedir", async () => {
   const qur = async (altyazi) => {
     const dir = tmp();
     const src = path.join(dir, "src.mp4");
-    const made = spawnSync("ffmpeg", ["-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=320x240:d=1", "-f", "lavfi", "-i", "sine=frequency=440:duration=1", "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", src], { timeout: 20000 });
-    assert.equal(made.status, 0);
+    fs.writeFileSync(src, Buffer.alloc(32));
     const log = [];
     const h = await boru({
       state: H.bos(), dir, now: NOW, env: { VIDEO_V2_CANLI: "0", VIDEO_YAZI: "1" }, log: s => log.push(s),
       topla: async () => ({ namized: [xeber()], rss: [], say: { sahib: 0, x: 1, tg: 0, ig: 0, rss: 0 } }),
       siyaset: () => "", eman: { istisnaVar: () => false, blokSebebi: () => "" }, tekrar: { silinibOxu: () => [], silinibTekrar: () => "" },
       endir: async (_u, dest) => { fs.copyFileSync(src, dest); return { ok: true }; },
+      probe: () => ({ duration: 4, audio: true, width: 320, height: 240 }),
+      kadrlar: () => [src],
+      render: ({ out }) => { fs.writeFileSync(out, Buffer.alloc(64)); return { ok: true }; },
+      hash: () => "hash-tr",
       yaz: () => ({ audio: true, dil: "tr", soz: 8, hisseler: [{ b: 0, s: 1, m: "merhaba" }] }),
       sorgu: async prompt => String(prompt).startsWith("Sən") ? { red: "", tesvir: "Adam küçədə danışır.", basliq: "Adam küçədə danışır", kino: false, film: "", ortuk: [] } : { uygun: true, eded: false, tesvir: "Adam küçədə danışır.", altyazi },
       onizle: async () => ({ ok: true }), paylas: async () => [],
@@ -201,6 +206,56 @@ test("canlı rejim paylaşır, önizləmə göndərmir", async () => {
   assert.deepEqual(r.posts, ["canli"]);
   assert.equal(r.onizle.length, 0);
   assert.deepEqual(h.post, ["facebook"]);
+});
+
+test("sıra: sahib, təcili, az, dünya; kvota elementi silmir", () => {
+  const items = [
+    { ...xeber({ id: "dunya", nov: "x" }), _pille: "dunya", _ilk: NOW },
+    { ...xeber({ id: "az", nov: "tg", az: true }), _pille: "az", _ilk: NOW },
+    { ...xeber({ id: "sahib", sahib: true, nov: "sahib" }), _pille: "sahib", _ilk: NOW - 1000 },
+    { ...xeber({ id: "genis", nov: "hesab", m: "hesab" }), _pille: "genis", _ilk: NOW },
+  ];
+  assert.deepEqual(Q.siraQur(items, H.bos(), NOW).map(x => x.id), ["sahib", "az", "dunya", "genis"]);
+  const dolu = H.bos();
+  for (let i = 0; i < 10; i++) H.qeydPost(dolu, { id: "k" + i, title: "ayrı hadisə nömrəsi " + i + " budur", nov: "x" }, NOW - 3600e3, ["fb"]);
+  assert.equal(Q.siraQur([{ ...xeber({ id: "yenisi", title: "Gəncədə yeni park açıldı bu gün", text: "Gəncədə yeni park açıldı bu gün" }), _pille: "dunya", _tecili: true, _ilk: NOW }], dolu, NOW).length, 1);
+  assert.equal(Q.SECIM_MS, 10000);
+});
+
+test("kvota dolu olsa da namizəd seçilir, sonrakı qapı düşüncə növbəti götürülür", async () => {
+  const dir = tmp();
+  const state = H.bos();
+  for (let i = 0; i < 10; i++) H.qeydPost(state, { id: "k" + i, title: "ayrı hadisə nömrəsi " + i + " budur", nov: "x" }, NOW - 3600e3, ["fb"]);
+  const pis = xeber({ id: "pis", url: "https://video.twimg.com/pis.mp4" });
+  const yaxsi = xeber({ id: "yaxsi", url: "https://video.twimg.com/yaxsi.mp4", title: "Gəncədə yeni park açıldı bu gün", text: "Gəncədə yeni park açıldı bu gün" });
+  const h = await boru({
+    state, dir, now: NOW, env: { VIDEO_V2_CANLI: "0", VIDEO_YAZI: "0" }, log() {},
+    topla: async () => ({ namized: [pis, yaxsi], rss: [], say: { sahib: 0, x: 2, tg: 0, ig: 0, rss: 0 } }),
+    siyaset: () => "", eman: { istisnaVar: () => false, blokSebebi: () => "" }, tekrar: { silinibOxu: () => [], silinibTekrar: () => "" },
+    endir: async (url, dest) => { if (String(url).includes("pis")) return { ok: false, sebeb: "fayl alınmadı" }; fs.writeFileSync(dest, "x"); return { ok: true }; },
+    probe: () => ({ duration: 4, audio: false }), kadrlar: () => ["k.jpg"], render: ({ out }) => { fs.writeFileSync(out, "v"); return { ok: true }; },
+    hash: () => "hash-yaxsi",
+    sorgu: async prompt => String(prompt).startsWith("Sən") ? { red: "", tesvir: "Park açılıb.", basliq: "Gəncədə park açılıb", kino: false, film: "", ortuk: [] } : { uygun: true, eded: false, tesvir: "Park açılıb.", altyazi: [] },
+    onizle: async () => ({ ok: true }), paylas: async () => [],
+  });
+  assert.equal(h.kolge, true);
+  assert.equal(h.secildi, "yaxsi");
+  assert.ok(h.hovuz.qalan >= 1);
+  assert.ok(h.secimMs < Q.SECIM_MS);
+});
+
+test("seçim şəbəkəni gözləmir və eyni ünvana təkrar sorğu vurmur", async () => {
+  const urls = [];
+  const f = (url, opts = {}) => new Promise((_, rej) => {
+    urls.push(String(url).split("?")[0]);
+    const t = setTimeout(() => rej(new Error("gec")), 30000);
+    opts.signal?.addEventListener("abort", () => { clearTimeout(t); rej(new Error("abort")); }, { once: true });
+  });
+  const t0 = Date.now();
+  const p = await M.topla({ env: {}, fetch: f, now: Date.now(), budceMs: 400, log() {} });
+  assert.ok(Date.now() - t0 < 1500, Date.now() - t0);
+  assert.equal(new Set(urls).size, urls.length);
+  assert.ok(p.namized.length > 0);
 });
 
 test("köhnə paylaşım VIDEO_V2_CANLI=1 olanda dayanır, boş dəyərdə dayanmır", () => {

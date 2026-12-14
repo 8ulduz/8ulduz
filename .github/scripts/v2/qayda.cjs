@@ -1,6 +1,6 @@
 "use strict";
 // V2 qaydaları. Rədd yalnız təhlükəsizlik üçündür; qalanı buraxma səbəbidir (növbəti dövrə yenə baxa bilər).
-const TEZE_DEQ = 180, TEKRAR_DEQ = 45, KINO_GUN = 2, KINO_ARA_S = 6 * 3600, KINO_MAX_S = 59, REELS_MAX_S = 90, GUNDE = 10;
+const TEZE_DEQ = 180, TEKRAR_DEQ = 45, KINO_GUN = 2, KINO_ARA_S = 6 * 3600, KINO_MAX_S = 59, REELS_MAX_S = 90, GUNDE = 10, SECIM_MS = 10000;
 const ISTISNA = "İstisna istəsəniz, bildirin.";
 const REDLER = new Set(["cilpaq", "usaq", "qan", "siyasi", "ai"]);
 const RED_METN = {
@@ -98,7 +98,23 @@ function siyasiMetn(x, { xarici = () => false, muxalifet = () => "", muxalifetMe
 }
 const sahibMesaji = red => RED_METN[red] || "";
 const redmi = red => REDLER.has(red);
+// Sıra: sahib → təcili → təzə Azərbaycan → dünya/X/Telegram/Instagram → qalan. Kvota və kino həddi yalnız sıranı dəyişir.
+const PILLE = ["sahib", "tecili", "az", "dunya", "genis"];
+const azMenbe = x => Boolean(x?.az) || x?.nov === "tg" || x?.nov === "rss" || (x?.nov === "ig" && x?.m !== "hesab");
+function pilleOf(x) {
+  if (x?.sahib) return "sahib";
+  if (x?._tecili) return "tecili";
+  if (azMenbe(x) && xeberdir(x)) return "az";
+  if (xeberdir(x) || ["x", "tg", "ig"].includes(x?.nov)) return "dunya";
+  return "genis";
+}
+function siraQur(list, state, now) {
+  const ceza = x => (hecm(state, now, { tecili: x._tecili, sahib: Boolean(x.sahib), kino: Boolean(x.kino) }) ? 1 : 0) + (x.kino && kinoYeri(state, now) ? 1 : 0);
+  const vaxt = x => { const t = Date.parse(x.publishedAt || ""); return Number.isFinite(t) ? t : Number(x._ilk) || 0; };
+  return [...list].sort((a, b) => PILLE.indexOf(a._pille || pilleOf(a)) - PILLE.indexOf(b._pille || pilleOf(b)) || ceza(a) - ceza(b) || vaxt(b) - vaxt(a));
+}
 module.exports = {
-  TEZE_DEQ, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, GUNDE, ISTISNA, REDLER,
+  TEZE_DEQ, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, GUNDE, SECIM_MS, ISTISNA, REDLER, PILLE,
   xeberdir, baku, eyniBasliq, teze, tecilidir, tekrar, gunSay, hecm, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
+  azMenbe, pilleOf, siraQur,
 };
