@@ -274,9 +274,25 @@ function ilkGorunme(x, { articles = [], videolar = [] } = {}) {
   return Number.isFinite(ilk.t) ? ilk : null;
 }
 
-/* İlk mənbədən 120 s hədəf, 240 s son hədd. Yenidən montaj və təkrar cəhd vaxtı uzatmır.
-   null — xəbər deyil, 0 — etibarlı mənbə vaxtı yoxdur. */
+/* İlk mənbədən 120 s hədəf. 4 dəqiqəlik sərt kəsim (2026-12-12) seçimi boşaldırdı: saatın zəmanəti
+   axtarışı 180/720 dəqiqəyə açır, namizəd isə 4 dəqiqədən köhnə və ya vaxtı bilinməyən kimi atılırdı.
+   Hazırlıq həddi AZ_YAS_DEQ / DX_YAS_DEQ-dir, heç vaxt VIDEO_KOHNE_DEQ-dən (180) dar deyil.
+   Vaxtı olmayan namizəd ilk görünmə (gs) təzədirsə qalır. Saatlarla əvvəl çıxmış hadisə kohneRedd ilə düşür.
+   XEBER_MS təcili lentin və 120 s ölçüsünün həddi olaraq qalır. */
 const XEBER_MS = 240000;
+const numE = (v, d) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
+function muddetMs(env = process.env, xLent = false) {
+  const teze = numE(xLent ? env.DX_YAS_DEQ : env.AZ_YAS_DEQ, xLent ? 180 : 30);
+  const kohne = env.VIDEO_KOHNE_DEQ == null || env.VIDEO_KOHNE_DEQ === "" ? 180 : numE(env.VIDEO_KOHNE_DEQ, 180);
+  if (!(kohne > 0)) return teze > 0 ? teze * 60e3 : 0;
+  return Math.max(teze > 0 ? teze : 0, kohne) * 60e3;
+}
+function gorulmeMs(c, now = Infinity) {
+  const g = Number(c?.gs);
+  if (!Number.isFinite(g) || g <= 0) return 0;
+  const ms = g < 1e12 ? g * 1000 : g;
+  return ms > 0 && ms <= now ? ms : 0;
+}
 // Avtomatik namizədləri fayl endirmədən və mətn hazırlamadan əvvəl süz.
 // X lentində xəbər və vaxtdan asılı olmayan videolar birlikdədir. Mövzusu
 // naməlum, hadisə bildirən və ya son vaxtı əvvəldən qoyulmuş video xəbər sayılır.
@@ -341,8 +357,14 @@ function daimiX(x) {
 }
 function vaxtindaOlanlar(pool, now, env, log, xLent = false) {
   if (env.VIDEO_XEBER_CANLI !== "1") return pool;
-  const list = pool.filter(c => Number.isFinite(c.at) && c.at > 0 && c.at <= now &&
-    (!vaxtRedd(c.at + XEBER_MS, now) || (xLent && daimiX({ tur: "x", movzu: c.x?.m, title: c.c }))));
+  const pencere = muddetMs(env, xLent);
+  const list = pool.filter(c => {
+    const at = Number(c.at), var_ = Number.isFinite(at) && at > 0 && at <= now;
+    if (xLent && var_ && daimiX({ tur: "x", movzu: c.x?.m, title: c.c || c.title })) return true;
+    const vaxt = var_ ? at : gorulmeMs(c, now);
+    if (!(vaxt > 0) || vaxt > now) return false;
+    return !(pencere > 0 && now - vaxt > pencere);
+  });
   if (xLent && list.length) log("video: X vaxt yoxlamasından keçdi — " + list.length + " / " + pool.length);
   if (list.length < pool.length) log("video: dərc vaxtı keçmiş və ya bilinməyən " + (pool.length - list.length) + " namizəd hazırlıqdan əvvəl ötürüldü");
   return list;
@@ -352,14 +374,19 @@ function xeberSon(x, env = process.env, context) {
   if (env.VIDEO_XEBER_CANLI !== "1" && x.xeberSon == null) return null;
   const ilk = ilkGorunme(x, context)?.t;
   const qaynar = Date.parse(x.qaynar?.ilk || "");
-  const vaxt = Math.min(ilk ?? Infinity, Number.isFinite(qaynar) ? qaynar : Infinity);
-  const son = Math.min(vaxt + XEBER_MS, x.xeberSon ?? Infinity);
+  const gs = gorulmeMs(x);
+  let vaxt = Math.min(Number.isFinite(ilk) ? ilk : Infinity, Number.isFinite(qaynar) ? qaynar : Infinity);
+  if (!Number.isFinite(vaxt) && gs) vaxt = gs;
+  const pencere = muddetMs(env, ["dunya", "x"].includes(String(x.tur || x.kind || "")));
+  if (!(pencere > 0)) return x.xeberSon ?? null;
+  const son = Math.min((Number.isFinite(vaxt) ? vaxt : NaN) + pencere, x.xeberSon ?? Infinity);
   return Number.isFinite(son) ? son : 0;
 }
-function vaxtRedd(son, now = Date.now()) {
+function vaxtRedd(son, now = Date.now(), env = process.env) {
   if (son == null) return "";
-  if (!son || son > now + XEBER_MS) return "xəbərin ilk dərc vaxtı etibarsızdır";
-  return now >= son ? "ilk mənbədən 4 dəqiqə keçib — gecikmiş paylaşım dayandırıldı" : "";
+  const ufuk = Math.max(muddetMs(env, false), muddetMs(env, true), numE(env.ZEMANET_DX_DEQ, 720) * 60e3) + 600e3;
+  if (!son || son > now + ufuk) return "xəbərin ilk dərc vaxtı etibarsızdır";
+  return now >= son ? "dərc vaxtı keçib — gecikmiş paylaşım dayandırıldı" : "";
 }
 function kohneRedd(x, { articles = [], videolar = [], now = Date.now(), env = process.env } = {}) {
   const hedd = Number(env.VIDEO_KOHNE_DEQ ?? 180);
@@ -407,4 +434,4 @@ function icaze(x, file, env = process.env) {
     return true;
   } catch { return false; }
 }
-module.exports = { teklif, teklifSay, teklifBlok, teklifSira, avtomatikXeber, paketIz, icaze,  texnologiya, vaxtindaOlanlar, xeberSon, vaxtRedd, XEBER_MS, basliqOxsar, silinibOxu, silinibTekrar, eyniXeber, ilkGorunme, kohneRedd, SILINIB_GUN, unvan, HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, ICMAL, platformaTekrar, BASLIQ_J, BASLIQ_MIN_SOZ, clean, adi };
+module.exports = { teklif, teklifSay, teklifBlok, teklifSira, avtomatikXeber, paketIz, icaze,  texnologiya, vaxtindaOlanlar, xeberSon, vaxtRedd, XEBER_MS, muddetMs, basliqOxsar, silinibOxu, silinibTekrar, eyniXeber, ilkGorunme, kohneRedd, SILINIB_GUN, unvan, HADISE_H, HADISE_YENI_H, ZEIF_AD, INKISAF, kok, adZenciri, hadiseAdlari, hadiseIzi, eyniIz, hadiseTekrar, SABIT, postHisseleri, GOVDE, ICMAL, platformaTekrar, BASLIQ_J, BASLIQ_MIN_SOZ, clean, adi };

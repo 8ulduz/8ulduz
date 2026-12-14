@@ -1854,8 +1854,9 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
     // Qalıcı təhlükəsizlik bloku (video-eman.cjs; sahib, 2026-12-09): təhlükəsizlik səbəbilə rədd olunan element seçilmir (istisna yoxdursa).
     if (x && !usq) usq = VE.blokSebebi(x, { env, state: args.state }) || usq;
     if (x && !usq && env.VIDEO_XEBER_CANLI === "1") {
-      const son = VTK.xeberSon(x, env, { articles: args.articles, videolar: saytVideolari() });
-      usq = VTK.vaxtRedd(son);
+      const e = zemanet(args.state, args.now, env)?.env || env;
+      const son = VTK.xeberSon(x, e, { articles: args.articles, videolar: saytVideolari() });
+      usq = VTK.vaxtRedd(son, args.now, e);
       if (son != null && !usq) x.xeberSon = son;
     }
     if (x && !usq) usq = VTK.kohneRedd(x, { articles: args.articles, videolar: saytVideolari(), now: args.now, env });

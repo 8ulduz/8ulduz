@@ -490,7 +490,7 @@ function xNamizedler(items, { state = {}, now = Date.now(), policy, o = xOptions
     const suret = o.hovuzSaat > 0 ? (bal / Math.max(30, yasD)) * 60 * Math.sqrt(nisbi) * S.tezlik(yasD, o.hovuzSaat * 60)
       : gundem ? (bal / Math.max(30, yasD)) * 60 * S.tezlik(yasD, o.gundemSaat * 60)
       : o.dxDeq ? (bal / Math.max(30, (now - at) / 60e3)) * 60 * S.tezlik((now - at) / 60e3, o.dxDeq) : bal / Math.max(1, (now - at) / 3600e3);
-    out.push({ x, id, c: fx ? "" : c, at, ist: ist?.ad || "", bal: o.sira === "baxis" ? bal : suret, ...(fx ? { fx: true } : {}), ...(gundem ? { gundem: true } : {}), nisbi: Math.round(nisbi * 10) / 10 });
+    out.push({ x, id, c: fx ? "" : c, at, gs: state?.gs?.[id], ist: ist?.ad || "", bal: o.sira === "baxis" ? bal : suret, ...(fx ? { fx: true } : {}), ...(gundem ? { gundem: true } : {}), nisbi: Math.round(nisbi * 10) / 10 });
   }
   out.sort((a, b) => b.bal - a.bal || b.at - a.at);
   // Ən son X videosunun mövzusu (state.xm) başqa mövzu olduqca sona keçir: eyni mövzu dalbadal getmir.

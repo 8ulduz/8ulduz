@@ -400,7 +400,7 @@ async function namizedler(p, { list, state, now, o, env, fetch: f, policy, log, 
     // Reportaj yalnız saytda təsdiqlənmiş eyni hadisənin sırasını dəyişə bilər.
     const xb = xeberTap(articles,c,now);
     const signal = xb && !policy(xb) ? S.reportajBal(xb,now) : 1;
-    out.push({ ...c, bal: bal(c, now, undefined, o[p])*signal });
+    out.push({ ...c, gs: state?.gs?.[c.id], bal: bal(c, now, undefined, o[p])*signal });
   };
   // Xam sətirləri saxla. Təcili süzgəc hovuzu daraldır, adi seçim isə
   // öz yaş, mənbə, təkrar və mövzu yoxlamalarını yenidən aparmalıdır.
