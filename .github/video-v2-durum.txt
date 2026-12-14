@@ -1,3 +1,6 @@
+v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130913419519766753 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130816181183389941 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130767347090907152 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130671309671854470 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130580081361780817 — sahibin videosu artıq paylaşılıb
@@ -35,6 +38,3 @@ v2 post: facebook — https://www.facebook.com/reel/2075952303119547
 v2 post: instagram — https://www.instagram.com/reel/Dg8WYvCJf8e/
 v2 post: youtube — Yq9SVxdhLQw
 v2 post: tiktok — açar yoxdur
-v2 post: tg-kulis_az/17782 — Axırıncı aşırım — facebook, instagram, youtube
-v2 merhele: tg-kulis_az/17782 — aşkar 9853 s, endirmə 1 s, tərcümə 17 s, montaj 31 s, yükləmə 66 s, cəmi 9971 s
-v2 gecikme: tg-kulis_az/17782 — Axırıncı aşırım — aşkar 9853 s, endirmə 1 s, tərcümə 17 s, montaj 31 s, yükləmə 66 s, cəmi 9971 s, təzə deyil facebook=https://www.facebook.com/reel/2075952303119547 instagram=https://www.instagram.com/reel/Dg8WYvCJf8e/ youtube=https://youtu.be/Yq9SVxdhLQw
