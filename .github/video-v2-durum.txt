@@ -1,40 +1,40 @@
-v2 fetch: tg 42/42 kanal, video 7, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 77 (isti 13), 4 dəq 1, rss 830
-v2 kilid: kilid yazılmadı (409)
 v2 fetch: sahib növbəsi 50
-v2 fetch: 72 namizəd (sahib 14, x 51, tg 7, ig 0, rss 826)
-v2 fetch: sahib növbəsi 50
-v2 mix: az 0/10 (hədd 6/10)
-v2 fetch: sahib növbəsi 50
-v2 mix: az 0/10 (hədd 6/10)
-v2 fetch: sahib növbəsi 50
-v2 fetch: tg 42/42 kanal, video 7, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 18 (isti 13), 4 dəq 0, rss 823
-v2 fetch: sahib növbəsi 50
-v2 mix: az 0/10 (hədd 6/10)
-v2 fetch: sahib növbəsi 50
-v2 sec: demon başladı
-v2 fetch: sahib növbəsi 50
-v2 fetch: tg 42/42 kanal, video 6, ig 13/15 hesab, video 11 (milli.az.resmi 400 110 Invalid user id), ig ünvansız 8, x 18 (isti 13), 4 dəq 2, rss 814
-v2 fetch: 49 namizəd (sahib 14, x 18, tg 6, ig 11, rss 814)
-v2 skip: ig-18320657473303736 — xarici mənbədən Azərbaycan və ya rəhbərlik
-v2 skip: tg-haqqin_azz/219782 — eyni video 26 dəq əvvəl
+v2 fetch: tg 42/42 kanal, video 6, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 48 (isti 13), 4 dəq 0, rss 782
+v2 fetch: 68 namizəd (sahib 14, x 48, tg 6, ig 0, rss 782)
+v2 skip: tg-xqazeti/42212 — eyni video 8 dəq əvvəl
+v2 skip: tg-haqqin_azz/219782 — eyni video 34 dəq əvvəl
 v2 skip: tg-mediaaznews/217979 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: ig-17877912501640653 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: ig-17959279662039748 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: ig-18238564633326243 — təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 skip: tg-reportnewsaz/197880 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: ig-17937420111422254 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: ig-18104579291672112 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 skip: 2132458377963770093 — köhnə xəbər: ilk dərc 1214 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132454182061773196 — təhlükəsizlik rəddi yapışıqdır (qan)
 v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
 v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq)
 v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 mix: az 0/10 (hədd 6/10)
-v2 secim: 3121 ms — gələn 49, blok 10, köhnə 0, təkrar 3, sahib 10, təcili 0, az 0, dünya 26, geniş 0, 4dəq-az 0, kvota-az 3
+v2 mix: az 1/10 (hədd 6/10)
+v2 secim: 2524 ms — gələn 68, blok 5, köhnə 1, təkrar 4, sahib 10, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 2
 v2 sec: tg-haqqin_azz/219777 — dunya
 v2 skip: tg-haqqin_azz/219777 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
-v2 sec: tg-xqazeti/42212 — dunya təcili
-v2 post: facebook — https://www.facebook.com/1470250006171917/videos/1879145780068665
-v2 post: instagram — yükləmə (2 cəhd): HTTP 400 {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}; server faylı almayıb (FILE_DELETED)
-v2 post: youtube — xxQ3vAhyJko
-v2 post: tiktok — açar yoxdur
-v2 post: tg-xqazeti/42212 — Ruben Rubinyan: Müxalifətçilər hərbi xidmət keçməmələrinin səbəbini açıqlamalıdırlar — facebook, youtube
+v2 sec: tg-mediaaznews/217981 — dunya
+v2 skip: tg-mediaaznews/217981 — eyni media hash
+v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
+v2 fetch: sahib növbəsi 50
+v2 fetch: tg 42/42 kanal, video 6, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 25 (isti 13), 4 dəq 0, rss 782
+v2 fetch: 45 namizəd (sahib 14, x 25, tg 6, ig 0, rss 782)
+v2 skip: tg-xqazeti/42212 — eyni video 8 dəq əvvəl
+v2 skip: tg-haqqin_azz/219782 — eyni video 34 dəq əvvəl
+v2 skip: tg-mediaaznews/217979 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 skip: tg-reportnewsaz/197880 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 skip: 2132458377963770093 — köhnə xəbər: ilk dərc 1214 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq)
+v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
+v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
+v2 mix: az 1/10 (hədd 6/10)
+v2 secim: 2644 ms — gələn 45, blok 4, köhnə 1, təkrar 4, sahib 10, təcili 0, az 0, dünya 26, geniş 0, 4dəq-az 0, kvota-az 2
+v2 sec: tg-haqqin_azz/219777 — dunya
+v2 skip: tg-haqqin_azz/219777 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
+v2 sec: tg-mediaaznews/217981 — dunya
+v2 skip: tg-mediaaznews/217981 — eyni media hash
+v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
+v2 fetch: sahib növbəsi 50
