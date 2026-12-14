@@ -2,7 +2,7 @@
 // V2-nin öz vəziyyəti. Köhnə .sosial-video/state.json-a toxunmur.
 const fs = require("fs"), path = require("path");
 const SAXLA_SAN = 14 * 86400;
-function bos() { return { v: 1, goren: {}, posted: [], hash: [], emn: {}, kino: [], tutulub: null }; }
+function bos() { return { v: 1, goren: {}, posted: [], hash: [], emn: {}, kino: [], tutulub: null, seri: 0, rejim: "quru" }; }
 function oxu(file) {
   try {
     const j = JSON.parse(fs.readFileSync(file, "utf8"));

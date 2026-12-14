@@ -1,0 +1,23 @@
+[Unit]
+Description=8ULDUZ video v2 (həmişə işlək)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/8ulduz-video
+Environment=VIDEO_V2_HAL=/var/lib/8ulduz-video/state.json
+Environment=VIDEO_V2_DIR=/var/lib/8ulduz-video/out
+Environment=GEMINI_TEZ=1
+Environment=YAZI_MODEL=small
+Environment=YAZI_SANIYE=60
+Environment=PATH=/opt/8ulduz-video/.venv/bin:/usr/local/bin:/usr/bin
+EnvironmentFile=-/etc/8ulduz-video.env
+ExecStart=/usr/bin/node /opt/8ulduz-video/.github/scripts/v2/demon.cjs
+Restart=always
+RestartSec=5
+Nice=10
+MemoryHigh=800M
+MemoryMax=1200M
+
+[Install]
+WantedBy=multi-user.target

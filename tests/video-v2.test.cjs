@@ -9,13 +9,15 @@ const M = require("../.github/scripts/v2/menbe.cjs");
 const MD = require("../.github/scripts/v2/media.cjs");
 const Y = require("../.github/scripts/v2/yoxla.cjs");
 const { boru } = require("../.github/scripts/v2/boru.cjs");
+const D = require("../.github/scripts/v2/demon.cjs");
+const K = require("../.github/scripts/v2/kecid.cjs");
 const { gizle } = require("../.github/scripts/v2/log.cjs");
 
 const root = path.join(__dirname, "..");
 const read = f => fs.readFileSync(path.join(root, f), "utf8");
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "v2-"));
 const NOW = Date.parse("2026-12-14T06:00:00Z"); // Bakı 10:00
-const xeber = (ust = {}) => ({ id: "x1", nov: "x", m: "xeber", title: "Bakıda yol çökdü və maşın batdı", text: "Bakıda yol çökdü və maşın batdı", url: "https://video.twimg.com/a.mp4", link: "https://x.com/a/status/x1", publishedAt: new Date(NOW - 5 * 60e3).toISOString(), ...ust });
+const xeber = (ust = {}) => ({ id: "x1", nov: "x", m: "xeber", title: "Bakıda yol çökdü və maşın batdı", text: "Bakıda yol çökdü və maşın batdı", url: "https://video.twimg.com/a.mp4", link: "https://x.com/a/status/x1", publishedAt: new Date(NOW - 90e3).toISOString(), ...ust });
 
 test("təzəlik: 180 dəqiqədən köhnə xəbər getmir, vaxtı bilinməyən ilk görünəndə qalır", () => {
   assert.match(Q.teze(xeber({ publishedAt: new Date(NOW - 181 * 60e3).toISOString() }), NOW, NOW), /köhnə xəbər/);
@@ -27,7 +29,7 @@ test("təzəlik: 180 dəqiqədən köhnə xəbər getmir, vaxtı bilinməyən il
 
 test("təkrar: 45 dəqiqədə eyni başlıq və həmişə eyni hash", () => {
   const state = H.bos();
-  H.qeydPost(state, { id: "a", title: "Bakıda yol çökdü və maşın batdı", hash: "abc", nov: "x" }, NOW - 20 * 60e3, ["kolge"]);
+  H.qeydPost(state, { id: "a", title: "Bakıda yol çökdü və maşın batdı", hash: "abc", nov: "x" }, NOW - 20 * 60e3, ["facebook"]);
   assert.match(Q.tekrar(xeber({ id: "b" }), state, NOW), /eyni hadisə/);
   assert.match(Q.tekrar(xeber({ id: "c", title: "tam başqa mövzu burada yazıldı", text: "tam başqa mövzu burada yazıldı", hash: "abc" }), state, NOW + 2 * 86400e3), /eyni media hash/);
   assert.equal(Q.tekrar(xeber({ id: "d", title: "Gəncədə yeni park açıldı bu gün", text: "Gəncədə yeni park açıldı bu gün" }), state, NOW + 50 * 60e3), "");
@@ -50,11 +52,11 @@ test("kino: gündə 2, 6 saat ara, başlıq yalnız film adıdır, 59 saniyə", 
   const state = H.bos();
   assert.equal(Q.kinoYeri(state, NOW), "");
   assert.equal(Q.KINO_MAX_S, 59);
-  H.qeydPost(state, { id: "k1", title: "Arşın mal alan", nov: "kino", kino: true, film: "Arşın mal alan" }, NOW - 2 * 3600e3, ["kolge"]);
+  H.qeydPost(state, { id: "k1", title: "Arşın mal alan", nov: "kino", kino: true, film: "Arşın mal alan" }, NOW - 2 * 3600e3, ["facebook"]);
   assert.match(Q.kinoYeri(state, NOW), /6 saat/);
   state.kino[0].t = Math.floor(NOW / 1000) - 7 * 3600;
   assert.equal(Q.kinoYeri(state, NOW), "");
-  H.qeydPost(state, { id: "k2", title: "O olmasın, bu olsun", nov: "kino", kino: true }, NOW - 8 * 3600e3, ["kolge"]);
+  H.qeydPost(state, { id: "k2", title: "O olmasın, bu olsun", nov: "kino", kino: true }, NOW - 8 * 3600e3, ["facebook"]);
   assert.match(Q.kinoYeri(state, NOW), /hədd 2/);
   assert.equal(Q.kinoBasliq("  «Sevil» "), "Sevil");
 });
@@ -124,17 +126,20 @@ function boruOrtaq(dir, ust = {}) {
   return { state, log, posts, onizle, bildir, sorguN, hesabat: hesabatP, mp4 };
 }
 
-test("boru kölgədə önizləmə göndərir, paylaşmır", async () => {
+test("boru quru rejimdə paylaşmır və sahibə mesaj göndərmir", async () => {
   const dir = tmp();
   const r = await boruOrtaq(dir);
   const h = await r.hesabat;
-  assert.equal(h.kolge, true);
-  assert.deepEqual(h.post, ["kolge"]);
+  assert.equal(h.quru, true);
+  assert.equal(h.teze, true);
+  assert.deepEqual(h.post, ["quru"]);
   assert.equal(r.posts.length, 0);
-  assert.equal(r.onizle.length, 1);
-  assert.equal(r.state.posted.length, 1);
+  assert.equal(r.onizle.length, 0);
+  assert.equal(r.bildir.length, 0);
+  assert.equal(r.state.posted.length, 0);
   assert.ok(r.log.some(s => s.startsWith("v2 fetch:")));
-  assert.ok(r.log.some(s => s.includes("v2 onizle:")));
+  assert.ok(r.log.some(s => s.includes("v2 quru:")));
+  assert.ok(!r.log.some(s => /onizle|önizləmə|telegram/i.test(s)));
   assert.ok(!r.log.some(s => s.includes("gizli-acar")));
   assert.ok(fs.existsSync(path.join(dir, "video.mp4")));
   assert.ok(h.secimMs < Q.SECIM_MS);
@@ -145,9 +150,9 @@ test("başlıq yoxlaması keçməyəndə literal təsvir yazılır", async () =>
   const dir = tmp();
   const r = await boruOrtaq(dir, { yox: { uygun: false, eded: true, tesvir: "Yol çöküb və maşın çuxurda dayanıb.", altyazi: [] } });
   const h = await r.hesabat;
-  assert.equal(h.kolge, true);
-  assert.equal(r.onizle[0], "Yol çöküb və maşın çuxurda dayanıb.");
-  assert.ok(r.log.some(s => s.includes("literal")));
+  assert.equal(h.quru, true);
+  assert.equal(r.onizle.length, 0);
+  assert.ok(r.log.some(s => s.includes("literal: Yol çöküb və maşın çuxurda dayanıb.")));
 });
 
 test("təhlükəsizlik rəddi yapışıqdır və sahibə səbəb gedir", async () => {
@@ -155,7 +160,7 @@ test("təhlükəsizlik rəddi yapışıqdır və sahibə səbəb gedir", async (
   const state = H.bos();
   const bir = await boruOrtaq(dir, { state, namized: [{ ...xeber(), sahib: true, nov: "sahib" }], hokm: { red: "qan", sebeb: "qan görünür", tesvir: "", basliq: "", kino: false, film: "", ortuk: [] } });
   const h = await bir.hesabat;
-  assert.equal(h.kolge, false);
+  assert.equal(h.quru, false);
   assert.equal(h.red[0].red, "qan");
   assert.match(bir.bildir[0], /İstisna istəsəniz, bildirin\./);
   const sorgu = [];
@@ -191,10 +196,11 @@ test("xarici danışıq altyazısız getmir, altyazı ilə gedir", async () => {
     return { h, log };
   };
   const sus = await qur([]);
-  assert.equal(sus.h.kolge, false);
+  assert.equal(sus.h.quru, false);
   assert.ok(sus.log.some(s => /altyazı alınmadı/.test(s)));
   const var_ = await qur([{ b: 0, s: 1, m: "Salam." }]);
-  assert.equal(var_.h.kolge, true);
+  assert.equal(var_.h.quru, true);
+  assert.equal(var_.h.post.includes("quru"), true);
   assert.ok(var_.log.some(s => /altyazı/.test(s)));
 });
 
@@ -238,7 +244,7 @@ test("kvota dolu olsa da namizəd seçilir, sonrakı qapı düşüncə növbəti
     sorgu: async prompt => String(prompt).startsWith("Sən") ? { red: "", tesvir: "Park açılıb.", basliq: "Gəncədə park açılıb", kino: false, film: "", ortuk: [] } : { uygun: true, eded: false, tesvir: "Park açılıb.", altyazi: [] },
     onizle: async () => ({ ok: true }), paylas: async () => [],
   });
-  assert.equal(h.kolge, true);
+  assert.equal(h.quru, true);
   assert.equal(h.secildi, "yaxsi");
   assert.ok(h.hovuz.qalan >= 1);
   assert.ok(h.secimMs < Q.SECIM_MS);
@@ -274,4 +280,55 @@ test("köhnə paylaşım VIDEO_V2_CANLI=1 olanda dayanır, boş dəyərdə dayan
   assert.match(v2, /group: video-v2/);
   assert.match(read(".github/workflows/video-yeniden.yml"), /VIDEO_V2_CANLI: \$\{\{ vars\.VIDEO_V2_CANLI \}\}/);
   assert.match(read(".github/scripts/sosial-video.cjs"), /VIDEO_V2_CANLI === "1"/);
+  assert.match(read(".github/scripts/sosial-video.cjs"), /video-v2-rejim/);
+});
+
+test("5 dəqiqəlik xəbər təzə pəncərədən kənardır", async () => {
+  const dir = tmp();
+  const r = await boruOrtaq(dir, { namized: [xeber({ publishedAt: new Date(NOW - 5 * 60e3).toISOString() })] });
+  const h = await r.hesabat;
+  assert.equal(h.quru, false);
+  assert.equal(r.posts.length, 0);
+  assert.equal(r.onizle.length, 0);
+  assert.ok(h.skip.some(s => /təzə pəncərədən kənar/.test(s.sebeb)));
+});
+
+test("üç təzə quru dövrə canlı açır, paylaşım xətası köhnə sistemə qaytarır", async () => {
+  const state = H.bos();
+  const kecid = [];
+  const quruH = { quru: true, secimMs: 1000, teze: true, gecikmeMs: 90 * 1000, post: ["quru"] };
+  const kecidFn = async rejim => { kecid.push(rejim); return { ok: true }; };
+  for (let i = 0; i < 2; i++) await D.birDovr({ state, env: {}, log() {}, boruFn: async () => quruH, kecid: kecidFn });
+  assert.equal(state.rejim, "quru");
+  assert.equal(state.seri, 2);
+  await D.birDovr({ state, env: {}, log() {}, boruFn: async () => quruH, kecid: kecidFn });
+  assert.equal(state.rejim, "canli");
+  assert.deepEqual(kecid, ["canli"]);
+  await D.birDovr({ state, env: {}, log() {}, boruFn: async () => ({ geriye: true, canli: true }), kecid: kecidFn });
+  assert.equal(state.rejim, "quru");
+  assert.equal(state.seri, 0);
+  assert.equal(kecid.at(-1), "quru");
+  const pozuk = H.bos();
+  await D.birDovr({ state: pozuk, env: {}, log() {}, boruFn: async () => ({ quru: true, secimMs: 1000, teze: false, gecikmeMs: 5 * 60e3 }), kecid: kecidFn });
+  assert.equal(pozuk.seri, 0);
+});
+
+test("keçid açarsız paylaşımı açmır və sirri yazmır", async () => {
+  const log = [];
+  const yox = await K.yaz("canli", { env: { VIDEO_V2_GH_TOKEN: "" }, log: s => log.push(s) });
+  assert.equal(yox.ok, false);
+  assert.match(yox.sebeb, /açarı yoxdur/);
+  const env = { VIDEO_V2_GH_TOKEN: "gizli-acar-123456" };
+  const f = async (url, opt = {}) => {
+    if (String(url).includes("/actions/variables/VIDEO_V2_CANLI") && opt.method === "PATCH") return { ok: false, status: 403, json: async () => ({}) };
+    if (String(url).endsWith("/actions/variables") && opt.method === "POST") return { ok: false, status: 403, json: async () => ({}) };
+    if (String(url).includes("/contents/") && !opt.method) return { ok: false, status: 404, json: async () => ({}) };
+    if (String(url).includes("/contents/") && opt.method === "PUT") return { ok: true, status: 201, json: async () => ({}) };
+    if (String(url).includes("/runs?")) return { ok: true, status: 200, json: async () => ({ workflow_runs: [{ id: 7 }] }) };
+    if (String(url).includes("/cancel")) return { ok: true, status: 202, json: async () => ({}) };
+    return { ok: false, status: 500, json: async () => ({}) };
+  };
+  const ok = await K.yaz("canli", { env, fetch: f, log: s => log.push(s) });
+  assert.equal(ok.ok, true);
+  assert.ok(!log.join("\n").includes("gizli-acar"));
 });
