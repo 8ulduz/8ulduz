@@ -37,4 +37,4 @@ v2 mix: az 0/10 (hədd 6/10)
 v2 fetch: 74 namizəd (sahib 50, x 14, tg 11, ig 0, rss 833)
 v2 fetch: sahib növbəsi 50
 v2 fetch: 74 namizəd (sahib 50, x 14, tg 11, ig 0, rss 831)
-v2 fetch: 74 namizəd (sahib 50, x 14, tg 11, ig 0, rss 829)
+v2 fetch: tg 11/42 kanal, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 14 (isti 13), 4 dəq 0, rss 829
