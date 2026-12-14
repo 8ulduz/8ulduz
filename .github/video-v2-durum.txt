@@ -1,7 +1,3 @@
-v2 secim: 5719 ms — gələn 65, blok 3, köhnə 5, təkrar 6, sahib 9, təcili 2, az 0, dünya 40, geniş 0, 4dəq-az 0, kvota-az 0
-v2 sec: 2129477512694473003 — sahib sahib
-v2 skip: 2129477512694473003 — aşağı blok alınmadı (255)
-v2 sec: 2129876562246042016 — sahib sahib
 v2 skip: 2129876562246042016 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
 v2 sec: 2131063418245320945 — sahib sahib
 v2 skip: 2131063418245320945 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
@@ -38,3 +34,7 @@ v2 secim: 6068 ms — gələn 63, blok 3, köhnə 2, təkrar 8, sahib 8, təcili
 v2 sec: tg-olkeaz/17323 — tecili təcili
 v2 post: facebook — https://www.facebook.com/reel/1723531642491676
 v2 post: youtube — 51u1GZUM8j8
+v2 post: tiktok — açar yoxdur
+v2 post: tg-olkeaz/17323 — İlham Əliyev G20 sammitinin birgə fotosunda birinci sırada yer alıb — facebook, youtube
+v2 merhele: tg-olkeaz/17323 — aşkar 90 s, endirmə 1 s, tərcümə 22 s, montaj 14 s, yükləmə 32 s, cəmi 162 s
+v2 gecikme: tg-olkeaz/17323 — İlham Əliyev G20 sammitinin birgə fotosunda birinci sırada yer alıb — aşkar 90 s, endirmə 1 s, tərcümə 22 s, montaj 14 s, yükləmə 32 s, cəmi 162 s, təzə facebook=https://www.facebook.com/reel/1723531642491676 youtube=https://youtu.be/51u1GZUM8j8
