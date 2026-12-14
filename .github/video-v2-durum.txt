@@ -37,4 +37,4 @@ v2 mix: az 0/10 (hədd 6/10)
 v2 post: facebook — https://www.facebook.com/reel/2476506463120851
 v2 sahib: paylaşım linki göndərildi
 v2 fetch: 104 namizəd (sahib 50, x 43, tg 12, ig 0, rss 858)
-v2 post: facebook — https://www.facebook.com/reel/1472967308256895
+v2 post: youtube — OZyNRMVcRkg
