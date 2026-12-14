@@ -473,7 +473,7 @@ jobs:
       - name: Növbəni gözlə
         id: gozle
         if: steps.vaxt.outputs.rol == 'gozle'
-        timeout-minutes: 60
+        timeout-minutes: 2
         env:
           EVENT: ${{ github.event_name }}
           GH_TOKEN: ${{ github.token }}
@@ -489,6 +489,7 @@ jobs:
           restore-keys: sosial-video-
       - name: Xəbər seç
         id: sec
+        timeout-minutes: 12
         if: steps.vaxt.outputs.rol != 'artiq' && steps.gozle.outputs.ok != 'yox'
         env:
           EVENT: ${{ github.event_name }}

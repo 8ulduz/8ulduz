@@ -35,10 +35,13 @@ function api(isler, asked = []) {
 test("növbə: one run picks at a time — the next one waits fully installed, a third one does nothing; order is the job's start", () => {
   assert.deepEqual(D.qerar([], "500", 1000).rol, "sec");
   assert.equal(D.qerar([{ run: "400", bas: 500, hal: "secir" }], "500", 1000).rol, "gozle");
-  assert.equal(D.qerar([{ run: "400", bas: 500, hal: "secir" }, { run: "450", bas: 700, hal: "erken" }], "500", 1000).rol, "artiq", "gözləyən artıq var");
+  assert.equal(D.qerar([{ run: "400", bas: 500, hal: "secir" }, { run: "450", bas: 700, hal: "erken" }], "500", 1000).rol, "gozle", "öndəki quraşdırma ən çox 10 s gözlənilir");
   assert.equal(D.qerar([{ run: "400", bas: 500, hal: "kecdi" }], "500", 1000).rol, "sec", "seçimini saxlayıb montajdadır — növbəni tutmur");
   assert.equal(D.qerar([{ run: "600", bas: 2000, hal: "erken" }], "500", 1000).rol, "sec", "məndən sonra başlayan iş məni saxlamır");
-  assert.equal(D.qerar([{ run: "499", bas: 1000, hal: "erken" }], "500", 1000).rol, "artiq", "eyni anda — kiçik nömrə öndədir");
+  assert.equal(D.qerar([{ run: "499", bas: 1000, hal: "erken" }], "500", 1000).rol, "gozle", "eyni anda — kiçik nömrə öndədir, ən çox 10 s");
+  const indi = Date.parse("2026-12-14T09:00:00Z");
+  assert.equal(D.qerar([{ run: "400", bas: indi - 60000, secBas: indi - 20000, hal: "secir" }], "500", indi, indi).rol, "gozle", "qısa seçim hələ gözlənilir");
+  assert.equal(D.qerar([{ run: "400", bas: indi - 20 * 60e3, secBas: indi - 16 * 60e3, hal: "secir" }], "500", indi, indi).rol, "sec", "15 dəqiqədən uzun seçim köhnədir");
   assert.equal(D.qerar([{ run: "501", bas: 1000, hal: "erken" }], "500", 1000).rol, "sec");
   // Addımlardan hal: seçim addımı başlayıbsa seçir, «Seçimi saxla» bitibsə və ya iş bitibsə keçib.
   assert.equal(D.halOf(job(0, "erken")), "erken");
@@ -55,7 +58,7 @@ test("növbə: the role comes from the workflow's own steps; no API answer — t
   assert.equal(r.rol, "gozle"); assert.equal(r.run, "400");
   D._sifirla();
   r = await D.rolTap({ env: ENV(), fetch: api({ 400: [t, "secir"], 450: [t + 30e3, "erken"], 500: [t + 60e3, "erken"] }), log: () => {} });
-  assert.equal(r.rol, "artiq");
+  assert.equal(r.rol, "gozle");
   const logs = [];
   r = await D.rolTap({ env: ENV(), fetch: async () => cavab({}, { status: 500 }), log: s => logs.push(s), gozleMs: 0 });
   assert.equal(r.rol, "artiq");
@@ -77,7 +80,7 @@ test("növbə: the waiting run polls only the picker's steps (ETag — an unchan
     r.headers = { get: k => (k === "etag" ? `"e${dovr}"` : null) };
     return r;
   };
-  const res = await D.gozle({ env: ENV({ VIDEO_NOVBE_ADDIM_S: "5" }), fetch: f, log: () => {}, now: () => saat,
+  const res = await D.gozle({ env: ENV({ VIDEO_NOVBE_ADDIM_S: "5", VIDEO_NOVBE_GOZLE_S: "60" }), fetch: f, log: () => {}, now: () => saat,
     yat: async ms => { saat += ms; if (++dovr === 4) isler[400][1] = "kecdi"; } });
   assert.equal(res.ok, true);
   assert.equal(res.s, 20, "4 addım × 5 s");
@@ -87,12 +90,14 @@ test("növbə: the waiting run polls only the picker's steps (ETag — an unchan
   assert.ok(picker >= 4, "aradakı yoxlamalar yalnız seçənin addımlarıdır");
   // Başqa gözləyən öndədirsə (yarış) — bu iş heç nə etmir; seçən vaxtında bitirməsə də.
   D._sifirla();
-  const r2 = await D.gozle({ env: ENV(), fetch: api({ 400: [t, "secir"], 450: [t + 30e3, "erken"], 500: [t + 60e3, "erken"] }), log: () => {}, now: () => saat, yat: async () => {} });
-  assert.equal(r2.ok, false);
+  let s2 = saat;
+  const r2 = await D.gozle({ env: ENV({ VIDEO_NOVBE_GOZLE_S: "10" }), fetch: api({ 400: [t, "secir"], 450: [t + 30e3, "erken"], 500: [t + 60e3, "erken"] }), log: () => {}, now: () => s2, yat: async ms => { s2 += ms; } });
+  assert.equal(r2.ok, true);
+  assert.match(r2.sebeb, /10 s-də seçimini bitirmədi — bu iş seçir/);
   D._sifirla();
   let s3 = 0;
   const r3 = await D.gozle({ env: ENV({ VIDEO_NOVBE_GOZLE_S: "30" }), fetch: api({ 400: [t, "secir"], 500: [t + 60e3, "erken"] }), log: () => {}, now: () => s3, yat: async ms => { s3 += ms; } });
-  assert.equal(r3.ok, false); assert.match(r3.sebeb, /30 s-də seçimini bitirmədi/);
+  assert.equal(r3.ok, true); assert.match(r3.sebeb, /30 s-də seçimini bitirmədi — bu iş seçir/);
 });
 
 test("növbə: kəsilmiş siyahı yenidən oxunur, cavabı itən dispatch təkrarlanmır", async () => {
