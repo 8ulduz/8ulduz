@@ -37,4 +37,4 @@ v2 fetch: tg 14/42 kanal, ig 11/15 hesab (publika.az_ 400), ig ünvansız 12, x 
 v2 fetch: 42 namizəd (sahib 0, x 28, tg 15, ig 0, rss 887)
 v2 fetch: tg 15/42 kanal, ig 0/15 hesab (milli.az.resmi 403), x 28 (isti 13), 4 dəq 0, rss 887
 v2 fetch: 42 namizəd (sahib 0, x 28, tg 15, ig 0, rss 887)
-v2 fetch: tg 15/42 kanal, ig 0/15 hesab (oxuaz 403), x 28 (isti 13), 4 dəq 0, rss 885
+v2 fetch: 42 namizəd (sahib 0, x 28, tg 15, ig 0, rss 885)
