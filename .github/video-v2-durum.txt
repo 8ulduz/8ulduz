@@ -1,4 +1,3 @@
-v2 skip: ig-18106992446054997 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1745 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132580140375040288 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 0/6, digər 0/4
@@ -38,3 +37,4 @@ v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1745 dəq əvvəl (hə
 v2 skip: 2132580140375040288 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 6 namizəd (başqa 6): ig-18106577141392338 19dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 24dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18125184535982328 53dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18232009732329320 74dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18380191720214009 131dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106992446054997 140dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
