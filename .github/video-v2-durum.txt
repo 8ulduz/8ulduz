@@ -37,4 +37,4 @@ v2 merhele: 2129566527934370005 — aşkar 693082 s, endirmə 1 s, tərcümə 15
 v2 fetch: sahib növbəsi 50
 v2 fetch: tg 11/42 kanal, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 73 (isti 13), 4 dəq 2, rss 840
 v2 post: 2131039426243641348 — Sahibkar kilidləndikdə buzlu şüşəyə çevrilən tualet qapısını sınayıb — facebook, youtube
-v2 fetch: tg 11/42 kanal, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 14 (isti 13), 4 dəq 0, rss 833
+v2 fetch: 74 namizəd (sahib 50, x 14, tg 11, ig 0, rss 833)
