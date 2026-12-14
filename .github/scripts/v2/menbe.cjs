@@ -25,7 +25,7 @@ function sahibAday(it) {
   if (!it?.id || !urlOlur(url)) return null;
   return { id: String(it.id), nov: "sahib", m: it.m || "xeber", sahib: true, sahibBot: 1, title: String(it.c || it.title || "").slice(0, 300),
     text: String(it.c || it.src || "").slice(0, 600), url, link: it.link || `https://x.com/${it.a || "i"}/status/${it.id}`,
-    sourceUrl: it.link || `https://x.com/${it.a || "i"}/status/${it.id}`, publishedAt: it.t || "", hesab: it.a || "", source: it.n || "sahib",
+    sourceUrl: it.link || `https://x.com/${it.a || "i"}/status/${it.id}`,     publishedAt: it.t || "", gelib: it.gelib || "", hesab: it.a || "", source: it.n || "sahib",
     tekrar: it.tekrar || "" };
 }
 function sahibGit() {
