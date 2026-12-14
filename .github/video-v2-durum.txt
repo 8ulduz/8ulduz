@@ -37,4 +37,4 @@ v2 fetch: sahib növbəsi 50
 v2 fetch: 54 namizəd (sahib 14, x 24, tg 7, ig 9, rss 790)
 v2 fetch: sahib növbəsi 50
 v2 fetch: tg 42/42 kanal, video 7, ig 13/15 hesab, video 9 (milli.az.resmi 400 110 Invalid user id), ig ünvansız 8, x 20 (isti 13), 4 dəq 0, rss 790
-v2 fetch: tg 42/42 kanal, video 7, ig 13/15 hesab, video 9 (publika.az_ 400 110 Invalid user id), ig ünvansız 8, x 20 (isti 13), 4 dəq 0, rss 790
+v2 mix: az 0/10 (hədd 6/10)
