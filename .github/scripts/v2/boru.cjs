@@ -183,6 +183,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const askar = Math.max(0, tEnd - ilk);
   const merhele = () => `aşkar ${Math.round(askar / 1000)} s, endirmə ${Math.round(endirme / 1000)} s, tərcümə ${Math.round(tercume / 1000)} s, montaj ${Math.round(montaj / 1000)} s`;
   if (canli && hesabat.gecikmeMs > Q.TEZE_MAX_SAN * 1000) return { ok: false, sebeb: `gecikmə ${Math.round(hesabat.gecikmeMs / 1000)} s, 4 dəqiqə həddi` };
+  const qal = Q.TEZE_MAX_SAN * 1000 - hesabat.gecikmeMs;
+  if (canli && qal < 70000) return { ok: false, sebeb: `gecikmə ${Math.round(hesabat.gecikmeMs / 1000)} s, yükləməyə vaxt qalmayıb` };
   if (!canli) {
     hesabat.quru = true; hesabat.post = ["quru"];
     setir(log, "merhele", `${sec.id} — ${merhele()}, cəmi ${Math.round(hesabat.gecikmeMs / 1000)} s`, env);
@@ -192,8 +194,9 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const rez = await (opts.rezerv || H.rezerv)(state, sec, { env, fetch: f, now, run: env.GITHUB_RUN_ID || "yerli" });
   if (!rez.ok) return { ok: false, sebeb: rez.sebeb };
   const tYu = saat();
+  const envUp = qal < 130000 ? { ...env, VIDEO_INSTAGRAM: "0" } : env;
   let nets = [];
-  try { nets = await (opts.paylas || P.paylas)(out, sec, { env, fetch: f, log }) || []; }
+  try { nets = await (opts.paylas || P.paylas)(out, sec, { env: envUp, fetch: f, log }) || []; }
   catch (e) { return { ok: false, sebeb: `paylaşım: ${String(e.message || e).slice(0, 160)}`, geriye: true }; }
   if (!nets.length) return { ok: false, sebeb: "heç bir şəbəkəyə getmədi", geriye: true };
   H.qeydPost(state, sec, now, nets.map(n => n.net));
@@ -204,7 +207,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   hesabat.teze = Q.xeberdir(sec) && Q.tezePenceresinde(hesabat.gecikmeMs);
   setir(log, "post", `${sec.id} — ${title} — ${hesabat.post.join(", ")}`, env);
   setir(log, "merhele", `${sec.id} — ${merhele()}, yükləmə ${Math.round(yukleme / 1000)} s, cəmi ${Math.round(hesabat.gecikmeMs / 1000)} s`, env);
-  setir(log, "gecikme", `${sec.id} — ${Math.round(hesabat.gecikmeMs / 1000)} s, ${hesabat.teze ? "təzə" : "təzə deyil"}${hesabat.links.map(l => ` ${l.net}=${l.link || l.id}`).join("")}`, env);
+  setir(log, "gecikme", `${sec.id} — ${title} — ${merhele()}, yükləmə ${Math.round(yukleme / 1000)} s, cəmi ${Math.round(hesabat.gecikmeMs / 1000)} s, ${hesabat.teze ? "təzə" : "təzə deyil"}${hesabat.links.map(l => ` ${l.net}=${l.link || l.id}`).join("")}`, env);
   return { ok: true };
 }
 module.exports = { boru, siyasetVarsayilan };
