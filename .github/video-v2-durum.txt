@@ -1,5 +1,3 @@
-v2 skip: 2131404371380646219 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131201705266249835 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131153234962022808 — sahibin videosu artıq paylaşılıb
@@ -38,3 +36,5 @@ v2 secim: 7121 ms — gələn 122, blok 1, köhnə 3, təkrar 44, sahib 0, təci
 v2 sec: tg-oxuaze/203508 — az
 v2 post: facebook — https://www.facebook.com/1470250006171917/videos/2368308037317587
 v2 post: instagram — https://www.instagram.com/reel/Dg8Hw4RowhD/
+v2 post: youtube — 71W_73ff2GQ
+v2 post: tiktok — açar yoxdur
