@@ -101,6 +101,19 @@ test("16:9 və kvadrat kadr kəsilmir, yazı boş zolaqdadır", () => {
   assert.match(kv[kv.indexOf("-filter_complex") + 1], /\[fg\]scale=1080:1116:flags=lanczos/);
 });
 
+test("aşağı blok hər növdə saytına baxın nişanıdır və üfüqi kadrın altında qalır", () => {
+  const V = require("../.github/scripts/video-xeber.cjs");
+  const p = V.prepare({ title: "Şəhərdə yağışdan sonra avtobus dayanacağına çırpıldı", text: "Şəhərdə yağışdan sonra avtobus dayanacağına çırpıldı", category: "xeber", bolme: "Xəbər" }, { footage: true });
+  const ass = V.ass({ ...p, label: "XƏBƏR" }, { duration: 4, head: [0, 0.35], lead: 0.35, chunks: [], outro: [4, 4] });
+  assert.match(ass, /saytına baxın/);
+  assert.doesNotMatch(ass, /XƏBƏR|BİLİRDİNİZMİ/);
+  const args = MD.renderArgs({ file: "in.mp4", out: "out.mp4", width: 1920, height: 1080, band: 1330 });
+  const fc = args[args.indexOf("-filter_complex") + 1];
+  const y = +fc.match(/overlay=0:(\d+)/)[1];
+  const sy = +fc.match(/\[fg\]scale=1080:(\d+)/)[1];
+  assert.ok(y + sy <= 1330, `şəkil ${y + sy}, blok 1330`);
+});
+
 test("ünvan yalnız tanınan video hostlarıdır", () => {
   assert.equal(M.urlOlur("https://video.twimg.com/a.mp4"), true);
   assert.equal(M.urlOlur("https://example.com/a.mp4"), false);
