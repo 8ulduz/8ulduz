@@ -1,40 +1,40 @@
-v2 fetch: sahib növbəsi 50
-v2 fetch: tg 42/42 kanal, video 6, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 48 (isti 13), 4 dəq 0, rss 782
-v2 fetch: 68 namizəd (sahib 14, x 48, tg 6, ig 0, rss 782)
-v2 skip: tg-xqazeti/42212 — eyni video 8 dəq əvvəl
-v2 skip: tg-haqqin_azz/219782 — eyni video 34 dəq əvvəl
-v2 skip: tg-mediaaznews/217979 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: tg-reportnewsaz/197880 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: 2132458377963770093 — köhnə xəbər: ilk dərc 1214 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132454182061773196 — təhlükəsizlik rəddi yapışıqdır (qan)
+v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131116742709809457 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131069377919279598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130913419519766753 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130816181183389941 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130767347090907152 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130671309671854470 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130580081361780817 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130572381592686646 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130469092549165466 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130409815646363936 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130391968681169176 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130273156334035073 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130210785561600008 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130179204163805600 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130089980009631778 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130006930521526761 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129984296559460591 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129947790524428684 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129610709592142131 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129582672150405420 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129566527934370005 — sahibin videosu artıq paylaşılıb
 v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq)
 v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129455807666245807 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129222818156175598 — sahibin videosu artıq paylaşılıb
+v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
+v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 mix: az 1/10 (hədd 6/10)
-v2 secim: 2524 ms — gələn 68, blok 5, köhnə 1, təkrar 4, sahib 10, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 2
+v2 secim: 5500 ms — gələn 98, blok 5, köhnə 0, təkrar 40, sahib 11, təcili 0, az 0, dünya 42, geniş 0, 4dəq-az 0, kvota-az 2
 v2 sec: tg-haqqin_azz/219777 — dunya
 v2 skip: tg-haqqin_azz/219777 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
 v2 sec: tg-mediaaznews/217981 — dunya
 v2 skip: tg-mediaaznews/217981 — eyni media hash
 v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
-v2 fetch: sahib növbəsi 50
-v2 fetch: tg 42/42 kanal, video 6, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 25 (isti 13), 4 dəq 0, rss 782
-v2 fetch: 45 namizəd (sahib 14, x 25, tg 6, ig 0, rss 782)
-v2 skip: tg-xqazeti/42212 — eyni video 8 dəq əvvəl
-v2 skip: tg-haqqin_azz/219782 — eyni video 34 dəq əvvəl
-v2 skip: tg-mediaaznews/217979 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: tg-reportnewsaz/197880 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 skip: 2132458377963770093 — köhnə xəbər: ilk dərc 1214 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
-v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq)
-v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
-v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
-v2 mix: az 1/10 (hədd 6/10)
-v2 secim: 2644 ms — gələn 45, blok 4, köhnə 1, təkrar 4, sahib 10, təcili 0, az 0, dünya 26, geniş 0, 4dəq-az 0, kvota-az 2
-v2 sec: tg-haqqin_azz/219777 — dunya
-v2 skip: tg-haqqin_azz/219777 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
-v2 sec: tg-mediaaznews/217981 — dunya
-v2 skip: tg-mediaaznews/217981 — eyni media hash
-v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
-v2 fetch: sahib növbəsi 50
+v2 fetch: sahib növbəsi 51
