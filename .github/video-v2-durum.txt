@@ -1,3 +1,4 @@
+v2 skip: 2131755886209032266 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131707096076784049 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
@@ -37,4 +38,3 @@ v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
 v2 mix: az 6/10 (hədd 6/10)
 v2 az: 22 namizəd (keçdi 13, eyni 1, təhlükəsizlik 2, köhnə 5, başqa 1): tg-kulis_az/17782 51dəq keçdi | 2132536252968907081 54dəq keçdi | tg-oxuaze/203515 55dəq keçdi | tg-oxuaze/203514 63dəq keçdi | tg-modern_azz/96487 72dəq keçdi | tg-oxuaze/203513 77dəq keçdi | tg-oxuaze/203511 90dəq eyni video 22 dəq əvvəl | 2132525719565512834 96dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | tg-Axaraz/143585 98dəq keçdi | tg-oxuaze/203508 111dəq köhnə xəbər: ilk dərc 1630 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32125 117dəq köhnə xəbər: ilk dərc 284 dəq əvvəl (hədd 180 dəq) | tg-kulis_az/17781 143dəq keçdi | tg-modern_azz/96477 148dəq köhnə xəbər: ilk dərc 267 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203505 158dəq keçdi | tg-olkeaz/17323 164dəq keçdi | tg-baku_es/77192 171dəq keçdi | tg-baku_es/77191 171dəq keçdi | tg-fanat_az/32124 177dəq keçdi | tg-Banker_az/32193 181dəq köhnə xəbər: ilk dərc 181 dəq əvvəl (hədd 180 dəq) | tg-milli_az/54092 188dəq köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203497 208dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | 2131378465404510416 4655dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
