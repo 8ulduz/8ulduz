@@ -37,4 +37,4 @@ v2 mix: az 0/10 (hədd 6/10)
 v2 sec: demon başladı
 v2 mix: az 0/10 (hədd 6/10)
 v2 sahib: rədd səbəbi göndərildi
-v2 post: youtube — 5-4l7ccgtdE
+v2 sahib: paylaşım linki göndərildi
