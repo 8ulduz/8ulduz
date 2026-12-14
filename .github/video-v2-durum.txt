@@ -30,4 +30,4 @@ v2 sec: demon başladı
 v2 fetch: tg 27/42 kanal, ig 0/15 hesab (gencexeber.az 403), x 14 (isti 13), 4 dəq 0, rss 851
 v2 fetch: 40 namizəd (sahib 0, x 14, tg 28, ig 0, rss 850)
 v2 fetch: tg 28/42 kanal, ig 0/15 hesab (oxuaz 403), x 14 (isti 13), 4 dəq 0, rss 849
-v2 fetch: tg 28/42 kanal, ig 0/15 hesab (milli.az.resmi 403), x 14 (isti 13), 4 dəq 0, rss 846
+v2 fetch: 40 namizəd (sahib 0, x 14, tg 28, ig 0, rss 846)
