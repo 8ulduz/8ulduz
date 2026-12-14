@@ -1,3 +1,4 @@
+v2 skip: 2131755886209032266 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131707096076784049 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
@@ -37,4 +38,3 @@ v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
 v2 mix: az 6/10 (hədd 6/10)
 v2 az: 34 namizəd (keçdi 18, köhnə 15, başqa 1): ig-17998211586117138 8dəq keçdi | tg-oxuaze/203518 22dəq keçdi | ig-18355117897249094 33dəq keçdi | tg-telegrafmedia/42212 33dəq keçdi | ig-18105458339435973 40dəq keçdi | ig-18139250113744031 80dəq keçdi | ig-18362520415175467 96dəq keçdi | tg-kulis_az/17782 96dəq keçdi | ig-18082746467741369 100dəq keçdi | tg-oxuaze/203515 100dəq keçdi | tg-oxuaze/203514 108dəq köhnə xəbər: ilk dərc 19420 dəq əvvəl (hədd 180 dəq) | ig-18102170129690012 116dəq keçdi | tg-modern_azz/96487 117dəq keçdi | tg-oxuaze/203513 122dəq keçdi | ig-18184147042446575 132dəq keçdi | ig-18125427643951311 132dəq keçdi | tg-oxuaze/203511 136dəq keçdi | tg-Axaraz/143585 143dəq köhnə xəbər: ilk dərc 19420 dəq əvvəl (hədd 180 dəq) | ig-18397093486238471 145dəq keçdi | tg-oxuaze/203508 156dəq köhnə xəbər: ilk dərc 1675 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32125 162dəq köhnə xəbər: ilk dərc 330 dəq əvvəl (hədd 180 dəq) | ig-17903540142613164 169dəq keçdi | tg-kulis_az/17781 188dəq köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd 180 dəq) | tg-modern_azz/96477 193dəq köhnə xəbər: ilk dərc 312 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203505 203dəq köhnə xəbər: ilk dərc 203 dəq əvvəl (hədd 180 dəq) | tg-olkeaz/17323 209dəq köhnə xəbər: ilk dərc 209 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77192 216dəq köhnə xəbər: ilk dərc 216 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77191 216dəq köhnə xəbər: ilk dərc 216 dəq əvvəl (hədd 180 dəq) | tg-metbuat/35940 217dəq köhnə xəbər: ilk dərc 19420
-v2 sahib: 0 növbədə, təzə 0
