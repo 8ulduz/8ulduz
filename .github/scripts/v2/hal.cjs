@@ -78,6 +78,19 @@ function kilidYoxla(state, run, now) {
   if (now - Number(k.t) < KILID_MS) return `başqa demon işləyir (${k.run})`;
   return "";
 }
+const RUN_CANLI = new Set(["in_progress", "queued", "pending", "waiting", "requested", "action_required"]);
+async function runBitib(env, f, runId) {
+  const token = tokenOf(env);
+  if (!token || !runId || runId === "yerli" || typeof f !== "function") return false;
+  const repo = env.VIDEO_V2_REPO || "8ulduz/8ulduz";
+  const r = await f(`https://api.github.com/repos/${repo}/actions/runs/${encodeURIComponent(runId)}`, {
+    headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "user-agent": "8ulduz-video-v2" },
+    signal: AbortSignal.timeout(8000),
+  }).catch(() => null);
+  if (!r?.ok || !r.json) return false;
+  const j = await r.json().catch(() => null);
+  return Boolean(j?.status) && !RUN_CANLI.has(j.status);
+}
 function kilidTut(state, run, now) {
   state.kilid = { run: String(run || "yerli"), t: now };
 }
@@ -109,10 +122,16 @@ async function uzaqAl(state, env, f) {
   if (remote) birlesdir(state, remote);
   return state;
 }
+async function kilidCanli(state, env, f, now, run) {
+  const k = kilidYoxla(state, run, now);
+  if (!k) return "";
+  if (await runBitib(env, f, state.kilid?.run)) { state.kilid = null; return ""; }
+  return k;
+}
 async function hazir(state, env, f, now) {
   await uzaqAl(state, env, f);
   const run = env.GITHUB_RUN_ID || "yerli";
-  const k = kilidYoxla(state, run, now);
+  const k = await kilidCanli(state, env, f, now, run);
   if (k) return { ok: false, sebeb: k };
   kilidTut(state, run, now);
   if (env.GITHUB_ACTIONS === "true") {
@@ -127,7 +146,7 @@ async function rezerv(state, x, { env = process.env, fetch: f = globalThis.fetch
   const Q = require("./qayda.cjs");
   const te = Q.tekrar(x, state, now);
   if (te) return { ok: false, sebeb: te };
-  const k = kilidYoxla(state, is, now);
+  const k = await kilidCanli(state, env, f, now, is);
   if (k) return { ok: false, sebeb: k };
   kilidTut(state, is, now);
   qeydOnceden(state, x, now);
@@ -143,4 +162,4 @@ function qeydEmn(state, id, sebeb, red, now) {
   if (!k || state.emn[k]) return;
   state.emn[k] = { t: Math.floor(now / 1000), sebeb: String(sebeb || "").slice(0, 200), red: String(red || "") };
 }
-module.exports = { bos, oxu, yaz, gor, temize, tut, burax, qeydPost, qeydOnceden, qeydEmn, birlesdir, kilidYoxla, kilidTut, hazir, rezerv, uzaqAl, KILID_MS, HAL_YOL };
+module.exports = { bos, oxu, yaz, gor, temize, tut, burax, qeydPost, qeydOnceden, qeydEmn, birlesdir, kilidYoxla, kilidTut, hazir, rezerv, uzaqAl, runBitib, KILID_MS, HAL_YOL };
