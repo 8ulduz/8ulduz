@@ -74,13 +74,14 @@ async function novbeti(env = process.env, f = globalThis.fetch) {
 }
 const DURUM = ".github/video-v2-durum.txt";
 let sonDurum = 0, sonLent = 0;
-function gorunen(s) { return /v2 (canli|post|gecikme|geri|seri|fetch|kilid|merhele|tesdiq|mix):/.test(s); }
+function gorunen(s) { return /v2 (canli|post|gecikme|geri|seri|fetch|kilid|merhele|tesdiq|mix|sahib):/.test(s); }
 function lentYenile(env = process.env) {
   if (env.GITHUB_ACTIONS !== "true" || Date.now() - sonLent < 30000) return;
   sonLent = Date.now();
   try {
     execFileSync("timeout", ["15", "git", "fetch", "--depth", "1", "origin", "main"], { timeout: 20000, stdio: "ignore" });
     execFileSync("git", ["checkout", "FETCH_HEAD", "--", "data/reels.json", "data/news.json", ".github/video-sahib.json"], { timeout: 10000, stdio: "ignore" });
+    execFileSync("timeout", ["15", "git", "fetch", "--depth", "1", "origin", "+refs/heads/sahib-novbe:refs/remotes/origin/sahib-novbe"], { timeout: 20000, stdio: "ignore" });
   } catch { /* köhnə lentlə davam */ }
 }
 async function durumYaz(env, s, f = globalThis.fetch) {

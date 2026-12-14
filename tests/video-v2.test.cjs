@@ -654,3 +654,63 @@ test("ləğv olunmuş demonun kilidi dərhal düşür, işləyəninki qalır", a
   assert.equal(qaldi.ok, false);
   assert.match(qaldi.sebeb, /99/);
 });
+
+test("sahib növbəsi sahib-novbe/video-sahib.json-dandır və köhnə tapşırıq təsdiqsiz paylaşılır", async () => {
+  const dir = tmp();
+  fs.mkdirSync(path.join(dir, ".github"), { recursive: true });
+  fs.mkdirSync(path.join(dir, "data"), { recursive: true });
+  fs.writeFileSync(path.join(dir, ".github/video-sahib.json"), JSON.stringify({ items: [] }));
+  fs.writeFileSync(path.join(dir, ".github/video-kanal.json"), JSON.stringify({ telegram: [], instagram: [] }));
+  fs.writeFileSync(path.join(dir, "data/reels.json"), JSON.stringify({ items: [] }));
+  fs.writeFileSync(path.join(dir, "data/news.json"), JSON.stringify({ articles: [] }));
+  const item = { id: "2132350890480968054", a: "bpthaber", n: "BP", m: "xeber", u: "https://video.twimg.com/ext_tw_video/a.mp4", link: "https://x.com/bpthaber/status/2132350890480968054", t: "2026-12-13T05:44:04Z", c: "G20 summit clip" };
+  const body = Buffer.from(JSON.stringify({ qeyd: "", items: [item], tekrar: [] })).toString("base64").replace(/(.{60})/g, "$1\n");
+  const log = [];
+  const urls = [];
+  const f = async url => {
+    urls.push(String(url));
+    if (String(url).includes("/contents/video-sahib.json?ref=sahib-novbe")) return { ok: true, status: 200, json: async () => ({ content: body }) };
+    return { ok: false, status: 404, json: async () => ({}) };
+  };
+  const t = await M.topla({ root: dir, env: { GITHUB_TOKEN: "tok" }, fetch: f, now: NOW, budceMs: 4000, tgSay: 0, igSay: 0, log: s => log.push(s) });
+  assert.equal(t.say.sahib, 1);
+  assert.equal(t.namized[0].sahib, true);
+  assert.ok(log.some(s => s.includes("sahib növbəsi 1")));
+  assert.ok(urls.some(u => u.includes("/contents/video-sahib.json?ref=sahib-novbe")));
+  const tezeXar = xeber({ id: "praqa", publishedAt: new Date(NOW - 20e3).toISOString(), title: "Praqada Ferrari avtobusu dayanacağına çırpıldı", text: "Praqada Ferrari avtobusu dayanacağına çırpıldı" });
+  const hov = Q.secimHovuzu([tezeXar, t.namized[0]], NOW, []);
+  assert.equal(hov.list[0].id, item.id);
+  const out = tmp();
+  const mp4 = path.join(out, "src.mp4");
+  fs.writeFileSync(mp4, Buffer.alloc(32));
+  const state = H.bos();
+  const bildir = [];
+  const tesdiq = [];
+  const links = [{ net: "facebook", id: "1", link: "https://www.facebook.com/reel/1" }, { net: "youtube", id: "abc", link: "https://youtu.be/abc" }];
+  const h = await boru({
+    state, dir: out, now: NOW, env: { VIDEO_V2_CANLI: "1", VIDEO_YAZI: "1" }, log() {},
+    topla: async () => ({ namized: [t.namized[0]], rss: [], say: { sahib: 1, x: 0, tg: 0, ig: 0, rss: 0 } }),
+    siyaset: () => "", eman: { istisnaVar: () => false, blokSebebi: () => "" }, tekrar: { silinibOxu: () => [], silinibTekrar: () => "" },
+    endir: async (_u, dest) => { fs.copyFileSync(mp4, dest); return { ok: true }; },
+    probe: () => ({ duration: 4, audio: true, width: 320, height: 240 }),
+    kadrlar: () => [mp4], hash: () => "hash-sahib",
+    render: ({ out }) => { fs.writeFileSync(out, Buffer.alloc(64)); return { ok: true }; },
+    yaz: () => ({ audio: true, dil: "tr", soz: 4, hisseler: [{ b: 0, s: 1, m: "merhaba" }] }),
+    sorgu: async prompt => String(prompt).startsWith("Sən") ? { red: "", goruntu: "kart", tesvir: "card", basliq: "Just a card", kino: false, film: "", ortuk: [] } : { uygun: false, tesvir: "card", altyazi: [] },
+    tesdiq: async () => { tesdiq.push(1); return 0; },
+    paylas: async () => links,
+    bildir: async (_e, m) => { bildir.push(m); return true; },
+  });
+  assert.equal(tesdiq.length, 0);
+  assert.deepEqual(h.post, ["facebook", "youtube"]);
+  assert.match(bildir[0], /Paylaşıldı: Sahibin göndərdiyi video/);
+  assert.match(bildir[0], /https:\/\/www\.facebook\.com\/reel\/1/);
+  assert.match(bildir[0], /https:\/\/youtu\.be\/abc/);
+  const iki = await boru({
+    state, dir: out, now: NOW + 2 * 86400e3, env: { VIDEO_V2_CANLI: "1" }, log() {},
+    topla: async () => ({ namized: [t.namized[0]], rss: [], say: { sahib: 1, x: 0, tg: 0, ig: 0, rss: 0 } }),
+    siyaset: () => "", eman: { istisnaVar: () => false, blokSebebi: () => "" }, tekrar: { silinibOxu: () => [], silinibTekrar: () => "" },
+    endir: async () => { throw new Error("endirilməməlidir"); },
+  });
+  assert.ok(iki.skip.some(s => /artıq paylaşılıb/.test(s.sebeb)));
+});
