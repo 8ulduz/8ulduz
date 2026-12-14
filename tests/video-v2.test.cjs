@@ -476,6 +476,9 @@ test("vəziyyət yalnız video-v2-durum budağına və vaxt həddi ilə yazılı
   const ikinci = await D.durumYaz({ GITHUB_ACTIONS: "true", GITHUB_TOKEN: "tokentokentoken", VIDEO_V2_REPO: "8ulduz/8ulduz" }, "v2 fetch: tg 2/2 kanal", f);
   assert.equal(ikinci.cached, true);
   assert.equal(calls.length, once, "adi fetch sətri 3 dəqiqə dolmadan GitHub-a yazılmır");
+  const az = await D.durumYaz({ GITHUB_ACTIONS: "true", GITHUB_TOKEN: "tokentokentoken", VIDEO_V2_REPO: "8ulduz/8ulduz" }, "v2 az: 1 namizəd: tg-quba 214dəq keçdi", f);
+  assert.equal(az.ok, true);
+  assert.ok(calls.length > once, "Azərbaycan namizədinin səbəbi dərhal vəziyyət faylına yazılır");
 });
 
 test("seçim şəbəkəni gözləmir və eyni ünvana təkrar sorğu vurmur", async () => {
@@ -621,6 +624,8 @@ test("Actions dövrəsi 5 saat 45 dəqiqədən sonra öz varisini çağırır", 
 test("Azərbaycan xəbəri yerlidir; xarici hadisə və hava ayrıdır", () => {
   assert.equal(Q.azHadise({ title: "Bakıda yol çöküb", text: "Yasamalda maşın çuxurda qalıb" }), true);
   assert.equal(Q.azHadise({ title: "Qubada piyadaya yol verən avtomobil arxadan vurulub", text: "" }), true);
+  assert.equal(Q.azHadise({ title: "Şəmkirin Zəyəm qəsəbəsində ev yanıb", text: "" }), true);
+  assert.equal(Q.azSayilir({ title: "Rubinyan müxalifətçilərdən danışıb", text: "", az: true, nov: "tg" }), false);
   assert.equal(Q.azHadise({ title: "Praqada Ferrari avtobusu dayanacağına çırpıldı", text: "Çexiya" }), false);
   assert.equal(Q.azHadise({ title: "Paşinyan Mayamidə velosiped sürür", text: "ABŞ" }), false);
   assert.equal(Q.azHadise({ title: "Alman siyasətçi İsrailin hökumətinə çağırıb", text: "" }), false);
@@ -668,6 +673,25 @@ test("kvota boşdursa 4 dəqiqəni keçmiş Azərbaycan xəbəri sahibdən əvv�
   assert.equal(r.secildi, "tg-quba");
   assert.deepEqual(posted, ["facebook"]);
   assert.equal(log.some(s => /4 dəqiqə həddi/.test(s)), false);
+  assert.ok(log.some(s => /v2 az:/.test(s) && /keçdi/.test(s)));
+});
+
+test("6 saatlıq Quba xəbəri boş kvotada sahibdən əvvəl gedir, kanalın xarici videosu yox", async () => {
+  const quba = xeber({ id: "tg-quba-gec", nov: "tg", az: true, publishedAt: new Date(NOW - 214 * 60e3).toISOString(), title: "Qubada piyada vurulub, maşın dayanıb", text: "Qubada piyada vurulub, maşın dayanıb" });
+  const xar = xeber({ id: "tg-rub", nov: "tg", az: true, publishedAt: new Date(NOW - 20 * 60e3).toISOString(), title: "Rubinyan müxalifətçilərdən danışıb bu gün", text: "Rubinyan müxalifətçilərdən danışıb bu gün" });
+  const sahib = xeber({ id: "sahib-gec", sahib: true, nov: "sahib", publishedAt: new Date(NOW - 30e3).toISOString(), title: "Sahibin göndərdiyi futbol anı burada", text: "Sahibin göndərdiyi futbol anı burada" });
+  const log = [];
+  const h = await boru({
+    state: H.bos(), dir: tmp(), now: NOW, saat: () => NOW, env: { VIDEO_V2_CANLI: "0", VIDEO_YAZI: "0" }, log: s => log.push(s),
+    topla: async () => ({ namized: [sahib, xar, quba], rss: [], say: { sahib: 1, tg: 2 } }),
+    siyaset: () => "", eman: { istisnaVar: () => false, blokSebebi: () => "" }, tekrar: { silinibOxu: () => [], silinibTekrar: () => "" },
+    endir: async (_u, dest) => { fs.writeFileSync(dest, "x"); return { ok: true }; },
+    probe: () => ({ duration: 4, audio: false }), kadrlar: () => ["k"], hereket: () => false, hash: () => "h-quba-gec",
+    render: ({ out }) => { fs.writeFileSync(out, "v"); return { ok: true }; },
+    sorgu: async () => ({ red: "", goruntu: "video", tesvir: "Qubada piyada vurulub, maşın dayanıb.", basliq: "Qubada piyada vurulub, maşın dayanıb", kino: false, film: "", ortuk: [] }),
+  });
+  assert.equal(h.secildi, "tg-quba-gec");
+  assert.ok(log.some(s => /v2 az: 1 namizəd: tg-quba-gec 214dəq keçdi/.test(s)));
 });
 
 test("təzə Azərbaycan xəbəri xarici xəbərdən öndədir", () => {

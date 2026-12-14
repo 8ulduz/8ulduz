@@ -76,7 +76,7 @@ const DURUM = ".github/video-v2-durum.txt";
 const DURUM_ARA = 3 * 60 * 1000;
 let sonDurum = 0, sonLent = 0, durumMetn = "", durumYuklendi = false;
 function gorunen(s) { return /v2 (canli|post|gecikme|geri|seri|fetch|kilid|merhele|tesdiq|mix|sahib):/.test(s); }
-function vacibDurum(s) { return /v2 (post|gecikme|canli|geri|tesdiq|kilid):/.test(s); }
+function vacibDurum(s) { return /v2 (post|gecikme|canli|geri|tesdiq|kilid|az):/.test(s); }
 function lentYenile(env = process.env) {
   if (env.GITHUB_ACTIONS !== "true" || Date.now() - sonLent < 60000) return;
   sonLent = Date.now();
@@ -92,7 +92,7 @@ async function durumYaz(env, s, f = globalThis.fetch) {
   if (!vacib && !iz) return;
   const ara = Number(env.VIDEO_V2_DURUM_ARA_MS);
   const gozle = Number.isFinite(ara) && ara >= 0 ? ara : DURUM_ARA;
-  const setr = String(s).replace(/\s+/g, " ").slice(0, 500);
+  const setr = String(s).replace(/\s+/g, " ").slice(0, /v2 az:/.test(s) ? 1500 : 500);
   durumMetn = `${durumMetn}${setr}\n`.split("\n").filter(Boolean).slice(-40).join("\n") + "\n";
   if (!vacib && sonDurum && Date.now() - sonDurum < gozle) return { ok: true, cached: true };
   sonDurum = Date.now();
