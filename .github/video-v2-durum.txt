@@ -1,3 +1,4 @@
+v2 fetch: 95 namizəd (sahib 50, x 21, tg 13, ig 13, rss 864)
 v2 mix: az 0/10 (hədd 6/10)
 v2 mix: az 0/10 (hədd 6/10)
 v2 fetch: tg 13/42 kanal, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 76 (isti 13), 4 dəq 0, rss 864
@@ -36,5 +37,4 @@ v2 mix: az 0/10 (hədd 6/10)
 v2 post: facebook — https://www.facebook.com/reel/2476506463120851
 v2 sahib: paylaşım linki göndərildi
 v2 fetch: 104 namizəd (sahib 50, x 43, tg 12, ig 0, rss 858)
-v2 post: facebook — https://www.facebook.com/reel/1472967308256895
-v2 gecikme: 2129222818156175598 — Futboldakı ən hörmətsiz penaltilər — aşkar 774508 s, endirmə 0 s, tərcümə 16 s, montaj 137 s, yükləmə 57 s, cəmi 774720 s, təzə deyil facebook=https://www.facebook.com/reel/1472967308256895 youtube=https://youtu.be/OZyNRMVcRkg
+v2 post: 2129222818156175598 — Futboldakı ən hörmətsiz penaltilər — facebook, youtube
