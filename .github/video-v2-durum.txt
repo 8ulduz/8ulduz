@@ -1,33 +1,3 @@
-v2 secim: 7446 ms — gələn 52, blok 3, köhnə 2, təkrar 5, sahib 10, təcili 2, az 3, dünya 27, geniş 0, 4dəq-az 1, kvota-az 0
-v2 sec: tg-fanat_az/32124 — tecili təcili
-v2 post: facebook — https://www.facebook.com/reel/1725195435650363
-v2 post: youtube — 0nzBcLYiz5A
-v2 post: tiktok — açar yoxdur
-v2 post: tg-fanat_az/32124 — "Neftçi" – "İmişli" matçından qol epizodu — facebook, youtube
-v2 merhele: tg-fanat_az/32124 — aşkar 76 s, endirmə 1 s, tərcümə 24 s, montaj 13 s, yükləmə 27 s, cəmi 144 s
-v2 gecikme: tg-fanat_az/32124 — "Neftçi" – "İmişli" matçından qol epizodu — aşkar 76 s, endirmə 1 s, tərcümə 24 s, montaj 13 s, yükləmə 27 s, cəmi 144 s, təzə facebook=https://www.facebook.com/reel/1725195435650363 youtube=https://youtu.be/0nzBcLYiz5A
-v2 kilid: kilid yazılmadı (409)
-v2 fetch: sahib növbəsi 52
-v2 fetch: tg 42/42 kanal, video 59, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 13 (isti 13), 4 dəq 2, rss 648
-v2 fetch: 56 namizəd (sahib 14, x 13, tg 59, ig 0, rss 648)
-v2 skip: tg-bizimmedia/132919 — köhnə xəbər: ilk dərc 1299 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-fanat_az/32124 — eyni video 1 dəq əvvəl
-v2 skip: tg-xqazeti/42225 — eyni video 3 dəq əvvəl
-v2 skip: tg-bakutvxeber/138295 — eyni video 7 dəq əvvəl
-v2 skip: tg-xqazeti/42222 — köhnə xəbər: ilk dərc 1328 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143568 — köhnə xəbər: ilk dərc 5829 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-oxuaze/203497 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).)
-v2 skip: 2132496507836174694 — köhnə xəbər: ilk dərc 202 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-oxuaze/203495 — eyni video 11 dəq əvvəl
-v2 skip: tg-reportnewsaz/197880 — köhnə xəbər: ilk dərc 186 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-ikisahil/50829 — köhnə xəbər: ilk dərc 273 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-gencexeberaz/38266 — köhnə xəbər: ilk dərc 309 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
-v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq: İnsanın palma ağacının başında təhlükəli vəziyyətdə hündürlükdən yıxılma riski olması uşaqlara və insanlara pis nümunədir.)
-v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
-v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi: Görüntü Azərbaycan Respublikasının rəhbərliyinə yönəlmiş siyasi kontekstli montajdır.)
-v2 mix: az 6/10 (hədd 6/10)
-v2 az: 11 namizəd (eyni 4, keçdi 3, təhlükəsizlik 1, köhnə 3): tg-fanat_az/32124 3dəq eyni video 1 dəq əvvəl | tg-xqazeti/42225 4dəq eyni video 3 dəq əvvəl | tg-azertacnews/57093 6dəq keçdi | tg-bakutvxeber/138295 8dəq eyni video 7 dəq əvvəl | tg-oxuaze/203497 33dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | tg-oxuaze/203495 42dəq eyni video 11 dəq əvvəl | 2132475157679612408 122dəq keçdi | tg-reportnewsaz/197880 186dəq köhnə xəbər: ilk dərc 186 dəq əvvəl (hədd 180 dəq) | tg-ikisahil/50829 273dəq köhnə xəbər: ilk dərc 273 dəq əvvəl (hədd 180 dəq) | tg-gencexeberaz/38266 309dəq köhnə xəbər: ilk dərc 309 dəq əvvəl (hədd 180 dəq) | 2130679859773059308 7256dəq keçdi
 v2 sahib: 10 növbədə, təzə 0
 v2 secim: 5170 ms — gələn 56, blok 3, köhnə 7, təkrar 6, sahib 10, təcili 1, az 0, dünya 29, geniş 0, 4dəq-az 0, kvota-az 0
 v2 sec: 2129477512694473003 — sahib sahib
@@ -38,3 +8,33 @@ v2 sec: 2130679859773059308 — sahib sahib
 v2 skip: 2130679859773059308 — artıq paylaşılıb https://www.youtube.com/shorts/mpNKxoH_8Bg
 v2 sec: 2131063418245320945 — sahib sahib
 v2 skip: 2131063418245320945 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
+v2 sec: bu dövrədə namizədlərin sonrakı qapısı keçmədi
+v2 fetch: sahib növbəsi 52
+v2 fetch: tg 42/42 kanal, video 70, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 22 (isti 13), 4 dəq 3, rss 658
+v2 fetch: 65 namizəd (sahib 13, x 22, tg 70, ig 0, rss 658)
+v2 skip: tg-bizimmedia/132919 — köhnə xəbər: ilk dərc 1306 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32124 — eyni video 8 dəq əvvəl
+v2 skip: tg-xqazeti/42225 — eyni video 10 dəq əvvəl
+v2 skip: tg-bakutvxeber/138295 — eyni video 14 dəq əvvəl
+v2 skip: tg-xqazeti/42222 — köhnə xəbər: ilk dərc 1335 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203497 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).)
+v2 skip: tg-oxuaze/203495 — eyni video 18 dəq əvvəl
+v2 skip: tg-reportnewsaz/197880 — köhnə xəbər: ilk dərc 193 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-ikisahil/50829 — köhnə xəbər: ilk dərc 280 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-gencexeberaz/38266 — köhnə xəbər: ilk dərc 316 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq: İnsanın palma ağacının başında təhlükəli vəziyyətdə hündürlükdən yıxılma riski olması uşaqlara və insanlara pis nümunədir.)
+v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
+v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi: Görüntü Azərbaycan Respublikasının rəhbərliyinə yönəlmiş siyasi kontekstli montajdır.)
+v2 mix: az 6/10 (hədd 6/10)
+v2 az: 11 namizəd (keçdi 3, eyni 4, təhlükəsizlik 1, köhnə 3): tg-bizimmedia/132920 4dəq keçdi | tg-fanat_az/32124 9dəq eyni video 8 dəq əvvəl | tg-xqazeti/42225 11dəq eyni video 10 dəq əvvəl | tg-azertacnews/57093 13dəq keçdi | tg-bakutvxeber/138295 15dəq eyni video 14 dəq əvvəl | tg-oxuaze/203497 40dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | tg-oxuaze/203495 48dəq eyni video 18 dəq əvvəl | 2132475157679612408 129dəq keçdi | tg-reportnewsaz/197880 193dəq köhnə xəbər: ilk dərc 193 dəq əvvəl (hədd 180 dəq) | tg-ikisahil/50829 280dəq köhnə xəbər: ilk dərc 280 dəq əvvəl (hədd 180 dəq) | tg-gencexeberaz/38266 316dəq köhnə xəbər: ilk dərc 316 dəq əvvəl (hədd 180 dəq)
+v2 sahib: 9 növbədə, təzə 0
+v2 secim: 5719 ms — gələn 65, blok 3, köhnə 5, təkrar 6, sahib 9, təcili 2, az 0, dünya 40, geniş 0, 4dəq-az 0, kvota-az 0
+v2 sec: 2129477512694473003 — sahib sahib
+v2 skip: 2129477512694473003 — aşağı blok alınmadı (255)
+v2 sec: 2129876562246042016 — sahib sahib
+v2 skip: 2129876562246042016 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
+v2 sec: 2131063418245320945 — sahib sahib
+v2 skip: 2131063418245320945 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
+v2 sec: 2131153234962022808 — sahib sahib
+v2 post: facebook — https://www.facebook.com/reel/3090163104651568
