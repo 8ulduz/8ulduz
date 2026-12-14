@@ -1,0 +1,105 @@
+#!/usr/bin/env node
+"use strict";
+// Həmişə işləyən dövrə. Seçim 10 saniyədir (boru). Boş dövrədə 12 saniyədən bir yenidən baxır.
+// Üç ardıcıl təzə quru dövrədən sonra canlı açılır. Canlı paylaşım alınmasa köhnə sistemə qayıdır.
+const path = require("path");
+const Q = require("./qayda.cjs");
+const H = require("./hal.cjs");
+const { boru } = require("./boru.cjs");
+const K = require("./kecid.cjs");
+const { setir } = require("./log.cjs");
+
+const SERI = 3;
+function yaxsiQuru(h) {
+  return Boolean(h && h.quru && h.secimMs <= Q.SECIM_MS && h.teze && h.gecikmeMs <= Q.TEZE_MAX_SAN * 1000);
+}
+function gozle(ms) { return new Promise(r => setTimeout(r, Math.max(0, ms))); }
+
+async function birDovr({ state, env, log, boruFn = boru, kecid = K.yaz, dir, now } = {}) {
+  const canli = state.rejim === "canli";
+  const mühit = { ...env, VIDEO_V2_CANLI: canli ? "1" : "0" };
+  let hesabat;
+  try { hesabat = await boruFn({ state, env: mühit, log, dir, now }); }
+  catch (e) { hesabat = { xeta: String(e.message || e).slice(0, 200), canli, geriye: canli }; }
+  if (canli && hesabat && (hesabat.geriye || hesabat.xeta)) {
+    state.rejim = "quru"; state.seri = 0;
+    const k = await kecid("quru", { env, log }).catch(e => ({ ok: false, sebeb: String(e.message || e).slice(0, 160) }));
+    setir(log, "geri", `${hesabat.xeta || "paylaşım alınmadı"}. Köhnə sistem: ${k.ok ? "açıldı" : k.sebeb}`, env);
+    return hesabat;
+  }
+  if (!canli) {
+    state.seri = yaxsiQuru(hesabat) ? (Number(state.seri) || 0) + 1 : 0;
+    setir(log, "seri", `${state.seri}/${SERI}${yaxsiQuru(hesabat) ? "" : " — bu dövrə sayılmadı"}`, env);
+    if (state.seri >= SERI && state.rejim !== "canli") {
+      const k = await kecid("canli", { env, log }).catch(e => ({ ok: false, sebeb: String(e.message || e).slice(0, 160) }));
+      if (k.ok) {
+        state.rejim = "canli";
+        setir(log, "canli", "növbəti dövrə paylaşır, köhnə sistem dayanıb", env);
+        if (env.GITHUB_ACTIONS === "true") await gozle(15000);
+      } else setir(log, "canli", `açılmadı: ${k.sebeb}`, env);
+    }
+    return hesabat;
+  }
+  return hesabat;
+}
+
+const OMUR_MS = (5 * 60 + 45) * 60 * 1000;
+function omurMs(env = process.env) {
+  if (String(env.VIDEO_V2_OMUR_MS) === "0") return 0;
+  const n = Number(env.VIDEO_V2_OMUR_MS);
+  if (n > 0) return n;
+  if (env.GITHUB_ACTIONS === "true") return OMUR_MS;
+  return 0;
+}
+async function novbeti(env = process.env, f = globalThis.fetch) {
+  if (env.VIDEO_V2_VARIS === "0") return { ok: false, sebeb: "varis bağlıdır" };
+  const token = String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim();
+  if (!token) return { ok: false, sebeb: "açar yoxdur" };
+  const repo = env.VIDEO_V2_REPO || "8ulduz/8ulduz";
+  const r = await f(`https://api.github.com/repos/${repo}/actions/workflows/video-v2-demon.yml/dispatches`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "content-type": "application/json", "user-agent": "8ulduz-video-v2" },
+    body: JSON.stringify({ ref: "main" }),
+  });
+  return { ok: r.status === 204 || r.ok === true, status: r.status };
+}
+function jurnal(env, s) {
+  const log = env.GITHUB_ACTIONS === "true" && /v2 (post|gecikme|canli|seri|geri|kecid|varis):/.test(s)
+    ? (x => { console.log(x); console.log(`::notice::${String(x).replace(/\n/g, " ").slice(0, 400)}`); })
+    : console.log;
+  log(s);
+}
+async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s), indi = Date.now, gozle: gozleFn = gozle, dayan = () => false, bir = null, varis = novbeti, fetch: f } = {}) {
+  const limit = omurMs(env);
+  const basla = indi();
+  while (!dayan()) {
+    if (limit && indi() - basla >= limit) break;
+    const bas = indi();
+    if (bir) await bir();
+    else {
+      const state = H.oxu(fayl);
+      try { await birDovr({ state, env, log, dir }); }
+      finally { try { H.yaz(fayl, state); } catch (e) { console.error(`v2 hal: ${String(e.message || e).slice(0, 120)}`); } }
+    }
+    if (dayan()) break;
+    if (limit && indi() - basla >= limit) break;
+    const qalan = limit ? Math.max(0, limit - (indi() - basla)) : Q.POLL_MS;
+    await gozleFn(Math.min(Math.max(0, Q.POLL_MS - (indi() - bas)), qalan));
+  }
+  if (limit && !dayan()) {
+    const v = await varis(env, f);
+    setir(log, "varis", v.ok ? "növbəti iş çağırıldı" : (v.sebeb || `HTTP ${v.status || "?"}`), env);
+    return v;
+  }
+  return { ok: false, sebeb: dayan() ? "dayandı" : "ömür yoxdur" };
+}
+async function main() {
+  const fayl = process.env.VIDEO_V2_HAL || (process.env.GITHUB_ACTIONS === "true" ? path.join(process.cwd(), ".video-v2/state.json") : "/var/lib/8ulduz-video/state.json");
+  const dir = process.env.VIDEO_V2_DIR || (process.env.GITHUB_ACTIONS === "true" ? path.join(process.cwd(), "video-v2-out") : path.join(process.cwd(), "video-v2-out"));
+  let dayanBay = false;
+  process.on("SIGTERM", () => { dayanBay = true; });
+  process.on("SIGINT", () => { dayanBay = true; });
+  await dovrler({ env: process.env, fayl, dir, dayan: () => dayanBay });
+}
+if (require.main === module) main().catch(e => { console.error(`v2: ${String(e.message || e).slice(0, 300)}`); process.exitCode = 1; });
+module.exports = { birDovr, yaxsiQuru, gozle, dovrler, omurMs, novbeti, SERI, OMUR_MS };

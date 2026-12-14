@@ -15,6 +15,7 @@ test("sahibin rəqəm hədləri kodda sabitdir", () => {
   assert.equal(Q.tezePenceresinde(4 * 60 * 1000), true);
   assert.equal(Q.tezePenceresinde(4 * 60 * 1000 + 1), false);
   assert.equal(Q.SECIM_MS, 10 * 1000);
+  assert.equal(Q.POLL_MS >= 10 * 1000 && Q.POLL_MS <= 15 * 1000, true);
   assert.equal(Q.TEKRAR_DEQ, 45);
   assert.equal(Q.KINO_GUN, 2);
   assert.equal(Q.KINO_ARA_S, 6 * 3600);

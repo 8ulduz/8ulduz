@@ -1,6 +1,6 @@
 "use strict";
 // V2 qaydaları. Rədd yalnız təhlükəsizlik üçündür; qalanı buraxma səbəbidir (növbəti dövrə yenə baxa bilər).
-const TEZE_DEQ = 180, TEKRAR_DEQ = 45, KINO_GUN = 2, KINO_ARA_S = 6 * 3600, KINO_MAX_S = 59, REELS_MAX_S = 90, GUNDE = 10, SECIM_MS = 10000;
+const TEZE_DEQ = 180, TEKRAR_DEQ = 45, KINO_GUN = 2, KINO_ARA_S = 6 * 3600, KINO_MAX_S = 59, REELS_MAX_S = 90, GUNDE = 10, SECIM_MS = 10000, POLL_MS = 12000;
 // İlk görünmədən paylaşım: 1–4 dəqiqə. 4 dəqiqədən köhnə xəbər təzə sayılmır. Gündəlik videoların ən azı 60%-i təzə xəbər olmalıdır.
 const TEZE_MIN_SAN = 60, TEZE_MAX_SAN = 4 * 60, TEZE_PAY = 0.6;
 const ISTISNA = "İstisna istəsəniz, bildirin.";
@@ -111,13 +111,30 @@ function pilleOf(x) {
   return "genis";
 }
 function tezePenceresinde(yasMs) { const s = Number(yasMs) / 1000; return s >= 0 && s <= TEZE_MAX_SAN; }
+function ilkVaxt(x, now, goren, articles = []) {
+  let pub = Date.parse(x?.publishedAt || "");
+  if (!Number.isFinite(pub)) pub = Number(goren);
+  if (!Number.isFinite(pub)) return now;
+  for (const a of articles) {
+    const at = Date.parse(a?.publishedAt || "");
+    if (!Number.isFinite(at) || at >= pub) continue;
+    if (eyniBasliq(x?.title || x?.text, a.title)) pub = at;
+  }
+  return pub;
+}
+function pencereKenar(x, now, goren, articles) {
+  if (!xeberdir(x)) return "";
+  const yas = now - ilkVaxt(x, now, goren, articles);
+  if (tezePenceresinde(yas)) return "";
+  return `təzə pəncərədən kənar: ${Math.round(yas / 1000)} s (hədd ${TEZE_MAX_SAN} s)`;
+}
 function siraQur(list, state, now) {
   const ceza = x => (hecm(state, now, { tecili: x._tecili, sahib: Boolean(x.sahib), kino: Boolean(x.kino) }) ? 1 : 0) + (x.kino && kinoYeri(state, now) ? 1 : 0);
   const vaxt = x => { const t = Date.parse(x.publishedAt || ""); return Number.isFinite(t) ? t : Number(x._ilk) || 0; };
   return [...list].sort((a, b) => PILLE.indexOf(a._pille || pilleOf(a)) - PILLE.indexOf(b._pille || pilleOf(b)) || ceza(a) - ceza(b) || vaxt(b) - vaxt(a));
 }
 module.exports = {
-  TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, GUNDE, SECIM_MS, ISTISNA, REDLER, PILLE,
-  xeberdir, baku, eyniBasliq, teze, tezePenceresinde, tecilidir, tekrar, gunSay, hecm, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
+  TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, GUNDE, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
+  xeberdir, baku, eyniBasliq, teze, tezePenceresinde, ilkVaxt, pencereKenar, tecilidir, tekrar, gunSay, hecm, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
   azMenbe, pilleOf, siraQur,
 };
