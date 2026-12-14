@@ -1,4 +1,3 @@
-v2 post: instagram — https://www.instagram.com/reel/Dg7e0UsAi0p/
 v2 post: tiktok — açar yoxdur
 v2 kilid: kilid yazılmadı (409)
 v2 fetch: tg 15/42 kanal, ig 0/15 hesab (patrul.az 403), x 28 (isti 13), 4 dəq 0, rss 887
@@ -38,3 +37,4 @@ v2 kilid: başqa demon işləyir (49278524848)
 v2 sec: demon başladı
 v2 fetch: sahib növbəsi budağı oxunmadı
 v2 mix: az 0/10 (hədd 6/10)
+v2 fetch: sahib növbəsi budağı oxunmadı
