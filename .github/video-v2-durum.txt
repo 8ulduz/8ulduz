@@ -1,4 +1,3 @@
-v2 skip: tg-fanat_az/32124 — eyni video 45 dəq əvvəl
 v2 skip: tg-azertacnews/57093 — eyni video 30 dəq əvvəl
 v2 skip: 2132499133323948313 — köhnə xəbər: ilk dərc 234 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-oxuaze/203497 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).)
@@ -38,3 +37,4 @@ v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi: Görüntü Azərbaycan Respublikasının rəhbərliyinə yönəlmiş siyasi kontekstli montajdır.)
 v2 mix: az 5/10 (hədd 6/10)
 v2 az: 15 namizəd (eyni 4, keçdi 10, təhlükəsizlik 1): tg-kulis_az/17781 12dəq eyni video 8 dəq əvvəl | tg-telegrafmedia/42189 13dəq keçdi | tg-modern_azz/96477 17dəq eyni video 4 dəq əvvəl | tg-oxuaze/203505 27dəq keçdi | tg-olkeaz/17323 33dəq eyni video 31 dəq əvvəl | tg-bizimmedia/132920 41dəq keçdi | tg-fanat_az/32124 46dəq keçdi | tg-xqazeti/42225 48dəq keçdi | tg-azertacnews/57093 50dəq eyni video 30 dəq əvvəl | tg-bakutvxeber/138295 52dəq keçdi | tg-oxuaze/203497 77dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | tg-oxuaze/203495 85dəq keçdi | 2132475157679612408 166dəq keçdi | tg-ikisahil/50829 317dəq keçdi | tg-gencexeberaz/38266 353dəq keçdi
+v2 sahib: 4 növbədə, təzə 0
