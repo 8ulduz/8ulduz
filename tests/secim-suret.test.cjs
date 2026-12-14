@@ -67,14 +67,31 @@ test("seçim 10 saniyəni keçə bilməz", async () => {
     { id: "yox", title: "Qadağan xəbər", source: "E", sourceUrl: "https://e.az/5", publishedAt: "2026-12-14T09:40:00Z", category: "gundem", video: true, summary: "Bu mətn keçmir." },
   ];
   const logs = [];
+  const sira = SV.birbasaSira([
+    { id: "rss", nov: "rss", url: "", title: "RSS", publishedAt: "2026-12-14T09:59:00Z" },
+    { id: "x1", nov: "x", m: "xeber", url: "https://video.twimg.com/a.mp4", title: "X", publishedAt: "2026-12-14T09:00:00Z" },
+    { id: "tg1", nov: "tg", az: true, url: "https://cdn4.telesco.pe/file/a", title: "TG", publishedAt: "2026-12-14T08:00:00Z" },
+  ]);
+  assert.deepEqual(sira.map(a => a.id), ["tg1", "x1"]);
+  const called = [];
   const t0 = Date.now();
-  const x = SV.secEhtiyat({
-    articles: items, now: NOW, state: { v: {}, skip: {} }, dir, cats: [],
-    policy: a => a.id === "yox", log: s => logs.push(s),
-    menbe: () => new Promise(() => {}),
+  const x = await SV.secEhtiyat({
+    articles: items, now: NOW, state: { v: {}, skip: {} }, dir, policy: () => false, xarici: () => false,
+    log: s => logs.push(s), budceMs: 5000,
+    reels: [
+      { id: "1", a: "bpthaber", n: "BP", m: "xeber", u: "https://video.twimg.com/bir.mp4", t: "2026-12-14T09:50:00Z", c: "Birinci video enmədi." },
+      { id: "2", a: "bpthaber", n: "BP", m: "xeber", u: "https://video.twimg.com/iki.mp4", t: "2026-12-14T09:40:00Z", c: "İkinci video endi." },
+    ],
+    endir: async (url, file) => {
+      called.push(url);
+      if (url.endsWith("bir.mp4")) throw new Error("HTTP 404");
+      fs.writeFileSync(file, Buffer.alloc(90000));
+      return 90000;
+    },
   });
-  assert.ok(Date.now() - t0 < 10000, "ehtiyat şəbəkə gözləyə bilməz");
-  assert.equal(x.title, "Bakıda qəza");
-  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8")).ehtiyat, true);
-  assert.ok(logs.some(s => /ehtiyat hovuz — 2 təzə/.test(s)));
+  assert.ok(Date.now() - t0 < 10000, "birbaşa seçim 10 s-dən uzun ola bilməz");
+  assert.deepEqual(called, ["https://video.twimg.com/bir.mp4", "https://video.twimg.com/iki.mp4"]);
+  assert.equal(x.title, "İkinci video endi.");
+  assert.equal(x.menbeVideo.file, "menbe.mp4");
+  assert.ok(!logs.some(s => /Bakıda qəza/.test(s)), "RSS səhifəsi video mənbəyi deyil");
 });

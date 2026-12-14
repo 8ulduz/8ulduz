@@ -669,15 +669,13 @@ jobs:
             node .github/scripts/sosial-video.cjs numune tests/fixtures/video-xeber.json video-out
           else
             timeout 12 bash -c '
-              set +e
               timeout 10 node .github/scripts/sosial-video.cjs sec data/news.json video-out
-              set -e
-              hazir="$(grep "^hazir=" "$GITHUB_OUTPUT" 2>/dev/null | tail -1 | cut -d= -f2-)"
-              if [ "$hazir" != "1" ]; then
-                echo "video: seçim 10 s — artıq gəlmiş lentdən ən təzə xəbər hazırlığa verilir"
-                node .github/scripts/sosial-video.cjs sec-ehtiyat data/news.json video-out
-              fi
             ' || true
+            hazir="$(grep '^hazir=' "$GITHUB_OUTPUT" 2>/dev/null | tail -1 | cut -d= -f2-)"
+            if [ "$hazir" != "1" ]; then
+              echo "video: birbaşa ünvanlar — X, Telegram CDN, Instagram CDN; RSS yalnız vaxtdır"
+              node .github/scripts/sosial-video.cjs sec-ehtiyat data/news.json video-out || true
+            fi
           fi
       # Seçimdən dərhal sonra vəziyyət keşə yazılır (video-durum.cjs): gözləyən iş onu oxuyub seçməyə başlayır — bu iş montajla məşğul
       # olanda. Addımın adı növbənin nişanıdır (ADDIM.saxla): dəyişsə video-durum.cjs də dəyişməlidir. Nüsxə — işin sonundakı fərqin bazası.
