@@ -1,4 +1,3 @@
-v2 fetch: 103 namizəd (sahib 14, x 80, tg 9, ig 0, rss 809)
 v2 fetch: sahib növbəsi 50
 v2 fetch: 103 namizəd (sahib 14, x 80, tg 9, ig 0, rss 808)
 v2 fetch: sahib növbəsi 50
@@ -38,3 +37,4 @@ v2 fetch: sahib növbəsi 50
 v2 mix: az 0/10 (hədd 6/10)
 v2 fetch: sahib növbəsi 50
 v2 fetch: 54 namizəd (sahib 14, x 24, tg 7, ig 9, rss 790)
+v2 fetch: sahib növbəsi 50
