@@ -37,4 +37,4 @@ v2 fetch: 47 namizəd (sahib 0, x 24, tg 24, ig 0, rss 832)
 v2 fetch: 58 namizəd (sahib 0, x 24, tg 24, ig 11, rss 832)
 v2 fetch: tg 24/42 kanal, ig 0/15 hesab (baku.es 403), x 41 (isti 13), 4 dəq 0, rss 828
 v2 fetch: tg 24/42 kanal, ig 0/15 hesab (qafqazinfo_az 403), x 41 (isti 13), 4 dəq 0, rss 828
-v2 fetch: 64 namizəd (sahib 0, x 41, tg 24, ig 0, rss 827)
+v2 fetch: tg 24/42 kanal, ig 0/15 hesab (patrul.az 403), x 41 (isti 13), 4 dəq 0, rss 827
