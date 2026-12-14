@@ -1,3 +1,4 @@
+v2 skip: 2131755886209032266 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131707096076784049 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
@@ -37,4 +38,3 @@ v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
 v2 mix: az 5/10 (hədd 6/10)
 v2 az: 25 namizəd (keçdi 21, eyni 3, başqa 1): tg-milli_az/54096 59dəq keçdi | tg-modern_azz/96497 77dəq keçdi | tg-bakupost/28498 99dəq keçdi | tg-xqazeti/42292 121dəq eyni hadisə 31 dəq ərzində («Mehriban Əliyeva Melaniya Tramp ilə görüşüb») | tg-telegrafmedia/42212 134dəq eyni video 31 dəq əvvəl | tg-kulis_az/17782 197dəq eyni video 33 dəq əvvəl | tg-oxuaze/203515 201dəq keçdi | tg-oxuaze/203514 209dəq keçdi | tg-modern_azz/96487 218dəq keçdi | tg-oxuaze/203513 223dəq keçdi | tg-oxuaze/203511 236dəq keçdi | tg-Axaraz/143585 244dəq keçdi | tg-oxuaze/203508 257dəq keçdi | tg-fanat_az/32125 263dəq keçdi | tg-kulis_az/17781 289dəq keçdi | tg-oxuaze/203505 304dəq keçdi | tg-olkeaz/17323 310dəq keçdi | tg-baku_es/77192 317dəq keçdi | tg-baku_es/77191 317dəq keçdi | tg-metbuat/35940 317dəq keçdi | tg-fanat_az/32124 323dəq keçdi | tg-Banker_az/32193 327dəq keçdi | tg-milli_az/54092 334dəq keçdi | tg-baku_es/77188 347dəq keçdi | 2131378465404510416 4801dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
