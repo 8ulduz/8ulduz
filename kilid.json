@@ -2,34 +2,14 @@
  "v": 1,
  "items": [
   {
-   "id": "be732592f724495d",
-   "run": "49139572109",
-   "t": 1797182315,
-   "title": "Müstəqil ev tikərkən buraxılan əsas səhvlər nələrdir?",
+   "id": "1040df89f1427b13",
+   "run": "49211909812",
+   "t": 1797222202,
+   "title": "Əl işi çaynikin keyfiyyəti suyun süzülmə tərzi vasitəsilə yoxlanılır.",
    "ad": [],
    "b": [],
    "i": [],
    "z": [],
-   "y": []
-  },
-  {
-   "id": "67b51c05b33e246c",
-   "run": "49143433341",
-   "t": 1797184508,
-   "title": "Alabama Universitetindəki bina partladılaraq sökülüb",
-   "ad": [
-    "alaba",
-    "tutvi",
-    "hall"
-   ],
-   "b": [],
-   "i": [],
-   "z": [
-    [
-     "tutvi",
-     "hall"
-    ]
-   ],
    "y": []
   }
  ]
