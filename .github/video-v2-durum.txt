@@ -37,4 +37,4 @@ v2 mix: az 0/10 (hədd 6/10)
 v2 fetch: sahib növbəsi 50
 v2 mix: az 0/10 (hədd 6/10)
 v2 fetch: sahib növbəsi 50
-v2 mix: az 0/10 (hədd 6/10)
+v2 fetch: 37 namizəd (sahib 14, x 12, tg 12, ig 0, rss 862)
