@@ -1,12 +1,3 @@
-v2 fetch: tg 42/42 kanal, video 14, ig 13/15 hesab, video 11 (publika.az_ 400 110 Invalid user id), ig ünvansız 11, x 38 (isti 13), 4 dəq 0, rss 263
-v2 fetch: 57 namizəd (sahib 0, x 38, tg 14, ig 11, rss 263)
-v2 skip: ig-18125184535982328 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18232009732329320 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132593106730016872 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda insan həyatına son qoyan ağır zorakılıq və hücum səhnəsi əks olunub.)
-v2 skip: ig-18380191720214009 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18106992446054997 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1716 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 0/6, digər 0/4
 v2 az: 4 namizəd (başqa 4): ig-18125184535982328 24dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18232009732329320 45dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18380191720214009 102dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106992446054997 111dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1476 ms — gələn 57, blok 1, köhnə 5, təkrar 0, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 4dəq-az 0, kvota-az 0
@@ -38,3 +29,12 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1421 ms — gələn 57, blok 1, köhnə 5, təkrar 0, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
 v2 fetch: tg 42/42 kanal, video 14, ig 13/15 hesab, video 11 (publika.az_ 400 110 Invalid user id), ig ünvansız 11, x 38 (isti 13), 4 dəq 0, rss 260
+v2 fetch: 57 namizəd (sahib 0, x 38, tg 14, ig 11, rss 260)
+v2 skip: ig-18125184535982328 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18232009732329320 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132593106730016872 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda insan həyatına son qoyan ağır zorakılıq və hücum səhnəsi əks olunub.)
+v2 skip: ig-18380191720214009 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18106992446054997 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1717 dəq əvvəl (hədd 180 dəq)
+v2 mix: xəbər 0/6, digər 0/4
+v2 az: 4 namizəd (başqa 4): ig-18125184535982328 25dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18232009732329320 46dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18380191720214009 103dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106992446054997 112dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
