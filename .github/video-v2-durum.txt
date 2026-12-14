@@ -1,6 +1,3 @@
-v2 secim: 5170 ms — gələn 56, blok 3, köhnə 7, təkrar 6, sahib 10, təcili 1, az 0, dünya 29, geniş 0, 4dəq-az 0, kvota-az 0
-v2 sec: 2129477512694473003 — sahib sahib
-v2 skip: 2129477512694473003 — aşağı blok alınmadı (255)
 v2 sec: 2129876562246042016 — sahib sahib
 v2 skip: 2129876562246042016 — yoxlama xidməti cavab vermədi (cavab oxunmadı)
 v2 sec: 2130679859773059308 — sahib sahib
@@ -38,3 +35,6 @@ v2 skip: 2131063418245320945 — yoxlama xidməti cavab vermədi (cavab oxunmad�
 v2 sec: 2131153234962022808 — sahib sahib
 v2 post: facebook — https://www.facebook.com/reel/3090163104651568
 v2 post: instagram — https://www.instagram.com/reel/Dg72kF3vGjS/
+v2 post: youtube — SKrqxvcoJUI
+v2 post: tiktok — açar yoxdur
+v2 post: 2131153234962022808 — İqtisadiyyatın işləmə prinsipi — facebook, instagram, youtube
