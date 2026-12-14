@@ -58,6 +58,7 @@ jobs:
       - name: Növbəyə yaz
         if: inputs.tur == 'novbe'
         env:
+          VIDEO_SAHIB_BASLA: "2026-12-14T18:18:21Z"
           SAHIB_ELEMENT: ${{ inputs.element }}
         run: node .github/scripts/sahib-bot.cjs novbe
       # tur: tekrar — rədd olunub bağlanmış elementi sahib yenidən göndərib: budaq faylına təkrar qeydi (element: {"id": …}); qapılar yumşalmır.

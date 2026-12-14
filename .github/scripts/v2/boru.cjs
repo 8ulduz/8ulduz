@@ -75,7 +75,9 @@ async function boru(opts = {}) {
     x._derc = Q.ilkVaxt(x, now, ilk, rss);
     if (!x.sahib && /(?:tamaşasından|filmindən|teletamaşa|kinofilmdən)/iu.test(x.text || x.title)) x.m = "kino";
     let s = "", nov = "";
-    if (x.sahib && ((state.sahibBitdi || []).includes(String(x.id)) || (state.posted || []).some(p => p && String(p.id) === String(x.id)))) { s = "sahibin videosu artıq paylaşılıb"; nov = "tekrar"; }
+    if (x.sahib && Q.yeniden(x,state,env)) x._yeniden = Date.parse(env.VIDEO_SAHIB_BASLA);
+    if (x.sahib && !x._yeniden && ((state.sahibBitdi || []).includes(String(x.id)) || (state.posted || []).some(p => p && String(p.id) === String(x.id)))) { s = state.posted.some(p=>p.id===x.id && p.nets?.length) ? "sahibin videosu artıq paylaşılıb" : "əvvəlki göndəriş bağlanıb və ya cavab gözlənilir"; nov = "tekrar"; }
+    else if (!x.sahib && (s = VTK.texnologiya?.(x))) nov = "blok";
     else if (state.emn[x.id] && !VE.istisnaVar(x, env)) { const e = state.emn[x.id]; s = `təhlükəsizlik rəddi yapışıqdır (${e.red || "qapı"}: ${e.sebeb || ""})`; nov = "blok"; }
     else if ((s = VTK.silinibTekrar(x, silinib, now))) nov = "blok";
     else if ((s = VE.blokSebebi(x, { env, state: { emn: state.emn } }))) nov = "blok";
@@ -130,7 +132,7 @@ async function boru(opts = {}) {
   if (canli && env.VIDEO_V2_MONTAJ === "1") {
     const VB = require("../video-blok.cjs");
     const kinoBlok = ["facebook","instagram","youtube","tiktok"].some(net => VB.kinoBlok(blok,net,now));
-    const hazir = require("./montaj.cjs").hazirla([...sira, ...kecen], { state, dir, env, now, log, blok:kinoBlok });
+    const hazir = require("./montaj.cjs").hazirla([...sira, ...kecen], { state, dir, env, now, log, f, blok:kinoBlok });
     if (!hazir) return hesabat;
     const x = hazir.sec;
     hesabat.secildi = x.id;
@@ -186,7 +188,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
 
   const tEnd = saat();
   const is = path.join(dir, "in.mp4");
-  const en = sec._kataloq ? require("./sahne.cjs").gotur(sec, opts.filmDir || dir, is) : await (opts.endir || MD.endir)(sec.url, is, f);
+  const en = sec.tur === "tgfile" ? require("./sahib.cjs").gotur(sec,dir,is) : sec._kataloq ? require("./sahne.cjs").gotur(sec, opts.filmDir || dir, is) : await (opts.endir || MD.endir)(sec.url, is, f);
   const endirme = saat() - tEnd;
   if (!en.ok) return { ok: false, sebeb: en.sebeb };
   const info = (opts.probe || MD.probe)(is);
@@ -266,6 +268,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (xarici && !cues.length && !sec.sahib) return { ok: false, sebeb: "xarici danışıq üçün altyazı alınmadı" };
   const tercume = saat() - tTr;
   setir(log, "basliq", `${sec.id} — ${uygunAz ? "uyğun" : "literal"}: ${title}`, env);
+  if (!sec.sahib && require("../video-tekrar.cjs").texnologiya({ ...sec,title })) return {ok:false,sebeb:"texnologiya seçimi bağlıdır"};
   sec.title = title; sec.tesvir = hokm.tesvir || "";
   const tt = Q.tekrar(sec, state, now);
   if (tt) return { ok: false, sebeb: tt };
@@ -317,18 +320,19 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
     return { ok: true };
   }
   if (Q.azSayilir(sec) && !Q.bolgu(state, now).xeberYer) return { ok:false, sebeb:"xəbər payı dolub" };
+  if (sec.sahib) {
+    const evvel = await M.evvelPaylasilib(sec, { env, fetch: f, root: opts.root }).catch(() => null);
+    if (evvel) {
+      // Başlıq uyğunluğu yeni göndəriş və ya hesab qəbzi deyil.
+      (state.baxildi ||= {})[sec.id] = now + 24*3600e3;
+      await (opts.bildir || bildir)(env, "Bu başlıqda video artıq var. Təkrarlamadım. " + evvel.link, f).catch(() => false);
+      return { ok:false,sebeb:"əvvəlki paylaşımın başlığı tam eynidir" };
+    }
+  }
   const rez = await (opts.rezerv || H.rezerv)(state, sec, { env, fetch: f, now, run: env.GITHUB_RUN_ID || "yerli" });
   if (!rez.ok) return { ok: false, sebeb: rez.sebeb };
   const tYu = saat();
   if (Q.azSayilir(sec)) sec.xeberSon = ilk + Q.TEZE_MAX_SAN * 1000;
-  if (sec.sahib) {
-    const evvel = await M.evvelPaylasilib(sec, { env, fetch: f, root: opts.root }).catch(() => null);
-    if (evvel) {
-      state.sahibBitdi = [...new Set([...(state.sahibBitdi || []), String(sec.id)])];
-      M.novbeBitir(env, f, [sec.id]).catch(() => false);
-      return { ok: false, sebeb: `artıq paylaşılıb${evvel.link ? ` ${evvel.link}` : ""}` };
-    }
-  }
   async function gonder(fayl) {
     let nets = [];
     try { nets = await (opts.paylas || P.paylas)(fayl, sec, { env, fetch: f, log, qebz:H.qebz(state,sec,env,f) }) || []; }

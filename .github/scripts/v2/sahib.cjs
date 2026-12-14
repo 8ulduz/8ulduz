@@ -1,0 +1,59 @@
+"use strict";
+// Botun göndərdiyi keçidi yalnız təsdiqli kanal və dəqiq post üzrə açırıq.
+const fs = require("node:fs"), path = require("node:path");
+const M = require("./menbe.cjs");
+async function kanal(x, { env, f, VK = require("../video-kanal.cjs") }) {
+  const y = VK.elIle(x.link), list = VK.menbeler();
+  if (!y?.platforma) return null;
+  const end = AbortSignal.timeout(25000);
+  const read = (url, init = {}) => f(url, { ...init, signal: init.signal ? AbortSignal.any([end,init.signal]) : end });
+  if (y.platforma === "telegram") {
+    const m = list.telegram.find(a => a.kanal.toLowerCase() === y.kanal.toLowerCase());
+    if (!m || x.id !== "tg-" + m.kanal.toLowerCase() + "-" + y.post) return null;
+    const html = await VK.oxu("https://t.me/s/" + m.kanal + "?before=" + (Number(y.post)+1),read);
+    if (!html) return null;
+    const info = VK.tgKanal(html);
+    if (!VK.bizimdir(info,m)) return null;
+    const p = info.postlar.find(z => z.post.toLowerCase() === m.kanal.toLowerCase()+"/"+y.post);
+    if (!p || p.fwd) return null;
+    return M.tgAday(p,m);
+  }
+  if (x.id !== "ig-" + y.kod || !env.FB_PAGE_TOKEN) return null;
+  const ig = await VK.igHesab(env,read);
+  if (!ig) return null;
+  for (const m of list.instagram) {
+    if (x.hesab && x.hesab.toLowerCase() !== m.hesab.toLowerCase()) continue;
+    if (end.aborted) break;
+    const r = await VK.igMedia(m.hesab,{ig,env,fetch:read});
+    if (r.limit) break;
+    const media = r.media?.find(v => VK.elIle(v.permalink)?.kod === y.kod);
+    if (media) return M.igAday(media,m,"ig");
+  }
+  return null;
+}
+async function hazirla(x, opts) {
+  if (x.tur === "tgfile") {
+    const file = path.join(opts.dir, "telegram.mp4");
+    const q = await (opts.al || require("../sahib-bot.cjs").telegramVideoAl)(x, {env:opts.env,fetch:opts.f,file});
+    if (!q.ok) return q;
+    // Şəxsi faylın ünvanı, şifrəli məlumatı və mesajın mətni jurnala yazılmır.
+    const { tgenc, ...sec } = x;
+    return {ok:true,x:{...sec, _tgHash:q.hash}};
+  }
+  const media = await kanal(x,opts);
+  if (!media?.url || !M.urlOlur(media.url)) return {ok:false,sebeb:"kanal videosunun ünvanı alınmadı"};
+  return {ok:true,x:{...x, url:media.url, title:media.title, text:media.text, sayt:media.sayt,
+    source:media.source, publishedAt:media.publishedAt, kanal:media.kanal}};
+}
+function gotur(x,dir,dest) {
+  const file = path.join(dir,"telegram.mp4");
+  if (!x.sahib || !fs.existsSync(file) || require("./media.cjs").hash(file) !== x._tgHash)
+    return {ok:false,sebeb:"Telegram faylı uyğun gəlmir"};
+  fs.renameSync(file,dest);
+  return {ok:true};
+}
+function fayldir(x) {
+  return x?.sahib && x.tur === "tgfile" && /^tgfile-[a-f0-9]{32}$/.test(x.id) &&
+    /^[a-f0-9]{64}$/.test(x._tgHash) && x.hash === x._tgHash;
+}
+module.exports = { kanal, hazirla, gotur, fayldir };

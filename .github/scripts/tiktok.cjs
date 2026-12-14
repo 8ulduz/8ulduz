@@ -323,7 +323,7 @@ async function run({ videos = [], v2Icaze = null, env = process.env, now = Date.
     const m = v.meta, id = clean(m.id).slice(0, 80), name = cut(m.title || id, 120);
     if (!id || !clean(m.title)) { res.skipped.push([id, "id/başlıq yoxdur"]); continue; }
     if (!(v2Icaze ? opt.mode === "inbox" && v2Icaze(v) : VTK.icaze(m, v.file, env))) { res.skipped.push([id, "sahibin təsdiqi yoxdur"]); ctx.log("tiktok: sahibin təsdiqi yoxdur"); continue; }
-    const gec = VTK.texnologiya(m) || VTK.vaxtRedd(VTK.xeberSon(m, env));
+    const gec = (!(v2Icaze && m.sahib && m.sahibBot) && VTK.texnologiya(m)) || VTK.vaxtRedd(VTK.xeberSon(m, env));
     if (gec) { res.skipped.push([id, gec]); ctx.log("tiktok: " + gec + " — " + name); continue; }
     // Yaş: videonun hazırlandığı vaxt (createdAt) və ya xəbərin öz vaxtı. Hesab, kanal, X və dünya videosunda publishedAt mənbədəki
     // paylaşımın vaxtıdır — video bu dövrədə hazırlanıb, yaşa düşmür (youtube.cjs ilə eyni; 2026-12-01, iş 46590117336).

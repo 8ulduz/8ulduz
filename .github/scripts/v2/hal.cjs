@@ -130,6 +130,14 @@ async function uzaqYaz(env, f, state) {
   const K = require("./kecid.cjs");
   return K.metnYaz(f, token, repo, HAL_YOL, JSON.stringify(slim(state)), "Video v2 halı", { yalnizBudaq: true });
 }
+// Təkcə PUT deyil, jurnalı oxumaqdan yerli təsdiqə qədər bütün əməliyyat ardıcıldır.
+// Paralel qəbz öz yerli qeydini dərhal edir, yazı növbəsi çatanda ən yeni halı göndərir.
+const yazilar = new WeakMap();
+function ardicil(state, emel) {
+  const is = (yazilar.get(state) || Promise.resolve()).then(emel);
+  yazilar.set(state, is.catch(() => {}));
+  return is;
+}
 async function uzaqAl(state, env, f) {
   const remote = await uzaqOxu(env, f).catch(() => null);
   if (!Array.isArray(remote?.posted) && env.GITHUB_ACTIONS === "true") return null;
@@ -142,7 +150,10 @@ async function kilidCanli(state, env, f, now, run) {
   if (await runBitib(env, f, state.kilid?.run)) { state.kilid = null; return ""; }
   return k;
 }
-async function hazir(state, env, f, now) {
+function hazir(state, env, f, now) {
+  return ardicil(state, () => kilidHazir(state, env, f, now));
+}
+async function kilidHazir(state, env, f, now) {
   const run = env.GITHUB_RUN_ID || "yerli";
   const oz = state.kilid && String(state.kilid.run) === String(run) && now - Number(state.kilid.t) < 60e3;
   if (oz) return { ok: true };
@@ -167,31 +178,39 @@ function qebz(state, x, env, f) {
     if (!p || p.nets.includes(net)) return;
     p.nets.push(net);
     p.bitdi = Date.now();
-    if (env.GITHUB_ACTIONS === "true") await uzaqYaz(env,f,state).catch(() => null);
+    if (env.GITHUB_ACTIONS === "true") await ardicil(state, () => uzaqYaz(env, f, state)).catch(() => null);
   };
 }
 async function bitir(state, x, now, nets, env, f) {
   qeydPost(state, x, now, nets);
   const p = state.posted.find(p => p.id === String(x.id) && now/1000 - p.t < 2700);
   if (p) { p.proses = false; p.bitdi = env.GITHUB_ACTIONS === "true" ? Date.now() : now; }
-  if (env.GITHUB_ACTIONS === "true") await uzaqYaz(env, f, state).catch(() => null);
+  if (env.GITHUB_ACTIONS === "true") await ardicil(state, () => uzaqYaz(env, f, state)).catch(() => null);
 }
-async function rezerv(state, x, { env = process.env, fetch: f = globalThis.fetch, now = Date.now(), run } = {}) {
-  if (!await uzaqAl(state, env, f)) return { ok: false, sebeb: "göndəriş jurnalı oxunmadı" };
-  if (dolub(state, now)) return { ok: false, sebeb: "son 60 dəqiqədə 5 video" };
+function rezerv(state, x, opts) {
+  return ardicil(state, () => rezervYaz(state, x, opts));
+}
+async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fetch, now = Date.now(), run } = {}) {
+  const namized = structuredClone(state);
+  if (!await uzaqAl(namized, env, f)) return { ok: false, sebeb: "göndəriş jurnalı oxunmadı" };
+  if (dolub(namized, now)) return { ok: false, sebeb: "son 60 dəqiqədə 5 video" };
   const is = run || env.GITHUB_RUN_ID || "yerli";
   const Q = require("./qayda.cjs");
-  const te = Q.tekrar(x, state, now);
+  const te = Q.tekrar(x, namized, now);
   if (te) return { ok: false, sebeb: te };
-  const k = await kilidCanli(state, env, f, now, is);
+  const k = await kilidCanli(namized, env, f, now, is);
   if (k) return { ok: false, sebeb: k };
-  kilidTut(state, is, now);
-  qeydOnceden(state, { ...x, _rezerv:true }, now);
-  if (env.VIDEO_V2_HAL) { try { yaz(env.VIDEO_V2_HAL, state); } catch { /* yerli fayl ikinci nüsxədir */ } }
+  kilidTut(namized, is, now);
+  qeydOnceden(namized, { ...x, _rezerv:true }, now);
   if (env.GITHUB_ACTIONS === "true") {
-    const w = await uzaqYaz(env, f, state).catch(() => null);
+    const w = await uzaqYaz(env, f, namized).catch(() => null);
     if (!w?.ok) return { ok: false, sebeb: `vəziyyət yazılmadı (${w?.status || "?"}), paylaşılmır` };
   }
+  // Gözləyərkən başqa videoya gəlmiş qəbzlər və növbədəki dəyişikliklər qalır.
+  birlesdir(state, namized);
+  burax(state, x.id);
+  temize(state, now);
+  if (env.VIDEO_V2_HAL) { try { yaz(env.VIDEO_V2_HAL, state); } catch { /* yerli fayl ikinci nüsxədir */ } }
   return { ok: true };
 }
 function azadSiyasi(state) {

@@ -44,7 +44,7 @@ async function youtube(file, x, { env, fetch: f, log }) {
 }
 const tiktok = (file,x,deps) => C.hesab("tiktok",x,() => require("./qaralama.cjs").tiktok(file,x,deps));
 async function paylas(file, x, deps) {
-  if (!(x?._kataloq && x.kino && x.dil === "az" && x.film) && !require("./menbe.cjs").urlOlur(x?.url || "")) {
+  if (!require("./sahib.cjs").fayldir(x) && !(x?._kataloq && x.kino && x.dil === "az" && x.film) && !require("./menbe.cjs").urlOlur(x?.url || "")) {
     deps.log("v2 post: real görüntü deyil — şəkil, kart, slayd, stok və bank paylaşılmır");
     return [];
   }

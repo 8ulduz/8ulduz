@@ -61,6 +61,13 @@ function yazi(x) {
 function hadisə(x) {
   return sozler(`${x?.text || ""} ${x?.title || ""}`).slice(0, 14).sort().join(" ");
 }
+// Mövzunun oxşarlığı dərcin sübutu deyil. Tam, fərqləndirici başlığı ayrıca sətirlə tutuşdur.
+function deqiqBasliq(a,b) {
+  const norm = t => linksiz(t).normalize("NFC").toLocaleLowerCase("az").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+  const ad = norm(a);
+  if (ad.length < 22 || new Set(ad.split(" ")).size < 4 || ad === "sahibin göndərdiyi video") return false;
+  return String(b || "").split(/\r?\n/).some(line => norm(line) === ad);
+}
 function eyniBasliq(a, b) {
   const A = sozler(a), B = new Set(sozler(b));
   if (A.length < 3 || B.size < 3) return sozler(a).join(" ") !== "" && sozler(a).join(" ") === sozler(b).join(" ") && sozler(a).length >= 2;
@@ -88,17 +95,31 @@ const tecilidir = (x, now, goren) => {
   const t = Number.isFinite(pub) ? pub : Number(goren) || now;
   return now - t <= 20 * 60e3;
 };
+// Köhnə sistemdə başlıq təkrarı göndərişdən əvvəl boş rezervlə bağlanırdı.
+// Yalnız sahibin keçiddən SONRA verdiyi yeni tapşırıq həmin qeydi əvəz edə bilər.
+function kohneRezerv(p,x,basla) {
+  return p?.id === x.id && p.nov === "sahib" && p.t > 0 && p.t*1000 < basla &&
+    p.proses == null && Array.isArray(p.nets) && p.nets.length === 0;
+}
+function yeniden(x,state,env) {
+  const basla = Date.parse(env.VIDEO_SAHIB_BASLA);
+  if (!x.sahib || !(Date.parse(x.gelib) >= basla) || !state.sahibBitdi?.includes(x.id)) return false;
+  const rows = state.posted.filter(p => p.id === x.id);
+  return rows.length > 0 && rows.every(p => kohneRezerv(p,x,basla));
+}
 // Eyni hadisə/başlıq 45 dəq, eyni media hash isə həmişə təkrardır.
 function tekrar(x, state, now) {
   const sec = Math.floor(now / 1000);
-  if (x?.hash && (state.hash || []).includes(String(x.hash))) return "eyni media hash";
+  const kec = p => x?.sahib && x._yeniden && kohneRezerv(p,x,x._yeniden);
+  if (x?.hash && (state.hash || []).includes(String(x.hash)) &&
+      !state.posted?.some(p => kec(p) && p.hash === x.hash)) return "eyni media hash";
   for (const p of state.posted || []) {
-    if (!p) continue;
+    if (!p || kec(p)) continue;
     if (x?.hash && p.hash && p.hash === x.hash) return "eyni media hash";
     if (sec - Number(p.t) > TEKRAR_DEQ * 60) continue;
     if (x?.id && String(p.id) === String(x.id)) return `eyni video ${Math.round((sec - p.t) / 60)} dəq əvvəl`;
     if (p.hadise && hadisə(x) && p.hadise === hadisə(x)) return `eyni hadisə ${Math.round((sec - p.t) / 60)} dəq ərzində`;
-    if (eyniBasliq(x?.title || x?.text, p.title)) return `eyni hadisə ${Math.round((sec - p.t) / 60)} dəq ərzində («${String(p.title).slice(0, 60)}»)`;
+    if ((x?.sahib ? deqiqBasliq : eyniBasliq)(x?.title || x?.text, p.title)) return `eyni hadisə ${Math.round((sec - p.t) / 60)} dəq ərzində («${String(p.title).slice(0, 60)}»)`;
   }
   return "";
 }
@@ -246,6 +267,6 @@ function siraQur(list, state, now) {
 }
 module.exports = {
   TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, GUNDE, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
-  xeberdir, baku, eyniBasliq, eyniMovzu, azBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, gunSay, hecm, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
+  yeniden, xeberdir, baku, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, gunSay, hecm, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
   bolgu, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, havaKohne, avtomatik, tesdiqSan, azPay, pilleOf, siraQur,
 };

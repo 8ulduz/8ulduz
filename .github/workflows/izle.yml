@@ -91,6 +91,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           IZLE_RUN_MS: "3000000"
           # Sahibin Telegram əmrləri (sahib-bot.cjs): chat nömrəsi Variables-dadır (repoda yox). Boşdursa sahib rejimi bağlıdır.
+          VIDEO_SAHIB_BASLA: "2026-12-14T18:18:21Z"
           SAHIB_TELEGRAM: ${{ vars.SAHIB_TELEGRAM }}
           # Əlavə X mənbəyi yalnız hesabda rəsmi API açarı qurulanda işləyir.
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}

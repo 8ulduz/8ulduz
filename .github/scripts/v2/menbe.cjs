@@ -20,20 +20,34 @@ function xAday(x) {
     url: x.u, link: `https://x.com/${x.a || "i"}/status/${x.id}`, sourceUrl: `https://x.com/${x.a || "i"}/status/${x.id}`,
     publishedAt: x.t || "", hesab: x.a || "", source: x.n || x.a || "X" };
 }
-function sahibAday(it) {
-  const url = String(it?.u || it?.url || "");
-  if (!it?.id || !urlOlur(url)) return null;
-  return { id: String(it.id), nov: "sahib", m: it.m || "xeber", sahib: true, sahibBot: 1, title: String(it.c || it.title || "").slice(0, 300),
-    text: String(it.c || it.src || "").slice(0, 600), url, link: it.link || `https://x.com/${it.a || "i"}/status/${it.id}`,
-    sourceUrl: it.link || `https://x.com/${it.a || "i"}/status/${it.id}`,     publishedAt: it.t || "", gelib: it.gelib || "", hesab: it.a || "", source: it.n || "sahib",
-    tecili: Boolean(it.tecili), tekrar: it.tekrar || "" };
+function sahibAday(it, now = Date.now()) {
+  if (!it?.id) return null;
+  const id = String(it.id), url = String(it.u || it.url || "");
+  const tgfile = it.tur === "tgfile" && /^tgfile-[a-f0-9]{32}$/.test(id) && !!it.tgenc;
+  const kanal = it.tur === "kanal" && /^(tg|ig)-/.test(id) && !!it.link;
+  if (!tgfile && !kanal && !urlOlur(url)) return null;
+  const link = tgfile ? "" : it.link || `https://x.com/${it.a || "i"}/status/${id}`;
+  return { id, nov: "sahib", m: it.m || "xeber", sahib: true, sahibBot: 1,
+    title: String(it.c || it.title || "").slice(0, 300), text: String(it.c || it.src || "").slice(0, 600),
+    url: tgfile || kanal ? "" : url, link, sourceUrl: link, publishedAt: it.t || "", gelib: it.gelib || "",
+    hesab: it.a || "", source: tgfile ? "Telegram" : it.n || "sahib",
+    tecili: Boolean(it.tecili || (it.oncelik <= now && now - it.oncelik < 3600000)),
+    tekrar: it.tekrar || "", ...(tgfile ? { tur:"tgfile", tgenc:it.tgenc } : kanal ? { tur:"kanal" } : {}) };
+}
+function siradakilar(j) {
+  if (!Array.isArray(j?.items)) return null;
+  const tekrar = new Map();
+  for (const x of Array.isArray(j.tekrar) ? j.tekrar : []) {
+    if (Date.parse(x.tekrar) > (Date.parse(tekrar.get(x.id)) || 0)) tekrar.set(x.id, x.tekrar);
+  }
+  return j.items.map(x => tekrar.has(x.id) ? { ...x, tekrar:tekrar.get(x.id) } : x);
 }
 function sahibGit() {
   if (process.env.GITHUB_ACTIONS !== "true" && process.env.VIDEO_V2_SAHIB_GIT !== "1") return null;
   const { execFileSync } = require("child_process");
   try {
     const raw = execFileSync("git", ["show", "refs/remotes/origin/sahib-novbe:video-sahib.json"], { encoding: "utf8", timeout: 4000 });
-    const items = JSON.parse(raw).items;
+    const items = siradakilar(JSON.parse(raw));
     return Array.isArray(items) ? items : null;
   } catch { return null; }
 }
@@ -52,7 +66,7 @@ async function sahibBudaq(env, f) {
   }
   if (!r?.ok) return null;
   const j = await r.json().catch(() => null);
-  try { return JSON.parse(Buffer.from(String(j?.content || ""), "base64").toString("utf8")).items || []; } catch { return null; }
+  try { return siradakilar(JSON.parse(Buffer.from(String(j?.content || ""), "base64").toString("utf8"))); } catch { return null; }
 }
 function tgAday(p, m) {
   if (!p?.video || !urlOlur(p.video)) return null;
@@ -176,10 +190,18 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     const t = Date.parse(it?.t || "");
     const tezePost = Number.isFinite(t) && now - t <= pencerDeq * 60e3;
     // Bot növbəsi (sahib-novbe) gözləyən tapşırıqdır: yaşı 3 saatı keçsə də götürülür.
-    if (it?.edildi) return;
+    const cutoff = Date.parse(env.VIDEO_SAHIB_BASLA || "");
+    const gonderis = Math.max(Date.parse(it?.gelib) || 0, Number(it?.oncelik) || 0, Date.parse(it?.tekrar) || 0);
+    if (it?.edildi || (cutoff && gonderis && gonderis < cutoff)) return;
     if (!(budaq || yeni || yeniden || tezePost)) return;
-    const a = sahibAday(it);
-    if (!a || out.some(x => x.id === a.id)) return;
+    const a = sahibAday(it, now);
+    if (!a) { log("v2 sahib: tapşırıqda video ünvanı yoxdur"); return; }
+    const idx = out.findIndex(x => x.id === a.id);
+    if (idx >= 0) {
+      if (!out[idx].sahib) say.sahib++;
+      out[idx] = a;
+      return;
+    }
     out.push(a); say.sahib++;
   };
   for (const it of repoSahib) sahibElave(it, false);
@@ -189,7 +211,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
       const t = Date.parse(x?.t || "");
       if (!Number.isFinite(t) || now - t > pencerDeq * 60e3 || t - now > 10 * 60e3) continue;
       const a = xAday(x);
-      if (!a || gorulen.has(a.id)) continue;
+      if (!a || gorulen.has(a.id) || out.some(x => x.id === a.id)) continue;
       gorulen.add(a.id);
       out.push(a); say.x++;
     }
@@ -338,8 +360,8 @@ function videoBasliqlar(root) {
 }
 async function evvelPaylasilib(x, { env = process.env, fetch: f = globalThis.fetch, root = path.resolve(__dirname, "../../..") } = {}) {
   const Q = require("./qayda.cjs");
-  const ad = `${x.title || ""} ${x.text || ""}`;
-  const yerli = videoBasliqlar(root).find(v => Q.eyniMovzu(ad, v.title));
+  const ad = x.title || x.text;
+  const yerli = videoBasliqlar(root).find(v => v.link && Q.deqiqBasliq(ad, v.title));
   if (yerli) return { link: yerli.link, haradan: "video.json" };
   const token = env.FB_PAGE_TOKEN, page = env.FB_PAGE_ID;
   if (!token || !page || typeof f !== "function") return null;
@@ -347,13 +369,13 @@ async function evvelPaylasilib(x, { env = process.env, fetch: f = globalThis.fet
   const sor = async u => { const r = await f(u, { signal: AbortSignal.timeout(8000) }).catch(() => null); return r?.ok ? r.json().catch(() => null) : null; };
   const vid = await sor(`https://graph.facebook.com/${ver}/${encodeURIComponent(page)}/videos?fields=description,permalink_url,length&limit=25&access_token=${encodeURIComponent(token)}`);
   for (const v of vid?.data || []) {
-    if (Q.eyniMovzu(ad, v.description || "")) return { link: v.permalink_url || `https://www.facebook.com/${page}/videos/${v.id || ""}`, haradan: "facebook" };
+    if (Q.deqiqBasliq(ad, v.description || "")) return { link: v.permalink_url || `https://www.facebook.com/${page}/videos/${v.id || ""}`, haradan: "facebook" };
   }
   const ig = env.IG_USER_ID;
   if (ig) {
     const media = await sor(`https://graph.facebook.com/${ver}/${encodeURIComponent(ig)}/media?fields=caption,permalink&limit=25&access_token=${encodeURIComponent(token)}`);
     for (const m of media?.data || []) {
-      if (Q.eyniMovzu(ad, m.caption || "")) return { link: m.permalink || "", haradan: "instagram" };
+      if (Q.deqiqBasliq(ad, m.caption || "")) return { link: m.permalink || "", haradan: "instagram" };
     }
   }
   return null;
@@ -381,4 +403,4 @@ async function novbeBitir(env, f, ids) {
   }
   return false;
 }
-module.exports = { urlOlur, reelsOxu, sahibFayl, rssOxu, xAday, sahibAday, sahibBudaq, tgAday, igAday, igHtml, igNomre, igSifirla, topla, tekrarSil, secSira, eyniHadise, telegramKanallar, instagramKanallar, xIstiler, sahibKohne, evvelPaylasilib, novbeBitir };
+module.exports = { siradakilar, urlOlur, reelsOxu, sahibFayl, rssOxu, xAday, sahibAday, sahibBudaq, tgAday, igAday, igHtml, igNomre, igSifirla, topla, tekrarSil, secSira, eyniHadise, telegramKanallar, instagramKanallar, xIstiler, sahibKohne, evvelPaylasilib, novbeBitir };

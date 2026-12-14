@@ -5,7 +5,7 @@ const Q = require("./qayda.cjs");
 const isler = new Map();
 const sira = ["sahib", "xeber", "kino", "baxis"];
 const nov = x => x.sahib ? "sahib" : x.kino || x.m === "kino" ? "kino" : Q.azSayilir(x) ? "xeber" : "baxis";
-function hazirla(list, { state, dir, env, now, log, blok, baslat = require("node:child_process").fork }) {
+function hazirla(list, { state, dir, env, now, log, blok, f = globalThis.fetch, baslat = require("node:child_process").fork }) {
   const sec = new Map();
   const pay = Q.bolgu(state, now);
   for (const x of list) {
@@ -23,13 +23,21 @@ function hazirla(list, { state, dir, env, now, log, blok, baslat = require("node
     const yer = path.join(dir, k);
     fs.mkdirSync(yer, {recursive:true});
     const e = Object.fromEntries(Object.entries(env).filter(([n]) => !/TOKEN|SECRET|PASSWORD|^GH_|^FB_|^IG_|^YOUTUBE_|^TIKTOK_/.test(n)));
-    const child = baslat(__filename, [], { env:e, timeout:300000, execArgv:[], stdio:["ignore","ignore","ignore","ipc"] });
     const job = { id:x.id, yer };
     isler.set(k,job);
-    child.once("message", msg => { job.msg = msg; });
-    child.once("error", () => { job.msg = { sebeb:"montaj işə düşmədi" }; });
-    child.once("exit", () => { job.msg ||= { sebeb:"montaj yarımçıq qaldı" }; });
-    child.send({ x, dir:yer, filmDir:dir, state:{ posted:state.posted, hash:state.hash, kino:state.kino, emn:state.emn } });
+    const basla = item => {
+      const child = baslat(__filename, [], { env:e, timeout:300000, execArgv:[], stdio:["ignore","ignore","ignore","ipc"] });
+      child.once("message", msg => { job.msg = msg; });
+      child.once("error", () => { job.msg = { sebeb:"montaj işə düşmədi" }; });
+      child.once("exit", () => { job.msg ||= { sebeb:"montaj yarımçıq qaldı" }; });
+      child.send({ x:item, dir:yer, filmDir:dir, state:{ posted:state.posted, hash:state.hash, kino:state.kino, emn:state.emn } });
+    };
+    if (x.sahib && ["tgfile","kanal"].includes(x.tur)) {
+      require("./sahib.cjs").hazirla(x,{env,dir:yer,f}).then(r=>{
+        if (r.ok) basla(r.x);
+        else job.msg = {sebeb:r.sebeb, qati:r.qati};
+      }).catch(()=>{job.msg = {sebeb:"video mənbəyi cavab vermədi"};});
+    } else basla(x);
     log("v2 montaj: " + k + " " + x.id);
   }
   for (const k of sira) {
@@ -40,11 +48,17 @@ function hazirla(list, { state, dir, env, now, log, blok, baslat = require("node
     isler.delete(k);
     if (emn) state.emn[job.id] = emn;
     if (!hazir || hazir.sec.id !== job.id) {
-      (state.baxildi ||= {})[job.id] = now + (k === "sahib" ? 30000 : 300000);
+      const say = (state.cehd ||= {})[job.id] = (state.cehd[job.id] || 0) + 1;
+      (state.baxildi ||= {})[job.id] = now + (job.msg.qati ? 86400e3 : k === "sahib" ? Math.min(30000 * say,300000) : 300000);
+      if (k === "sahib" && !red && (job.msg.qati && say === 1 || !job.msg.qati && say === 3)) {
+        const metn = job.msg.qati ? "Video alınmadı. " + sebeb : "Videonu hələ hazırlamaq mümkün olmadı. Yenidən yoxlayacağam.";
+        require("../sahib-bot.cjs").bildir(env,metn,f).catch(()=>{});
+      }
       log("v2 montaj: " + job.id + " — " + String(sebeb || "alınmadı").slice(0,120));
       if (red && k === "sahib") require("../sahib-bot.cjs").bildir(env,Q.sahibMesaji(red),globalThis.fetch).catch(()=>{});
       continue;
     }
+    if (state.cehd) delete state.cehd[job.id];
     return { ...hazir, out:path.join(job.yer,"video.mp4") };
   }
   return null;
