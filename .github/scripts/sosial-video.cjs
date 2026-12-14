@@ -199,9 +199,11 @@ function turkiyeRedd(x, state, now, env = process.env) {
   const guclu = Boolean(x.qaynar) || Boolean(x.sahib) || Number(x.menbeSay) >= o.gucluMenbe || Number(x.baxis) >= o.gucluBaxis;   // sahibin seçimi — gündə VIDEO_TURKIYE_GUNDE-yə qədər
   const n = turkiyeSay(state, now), hedd = guclu ? o.gunde : Math.min(o.adi, o.gunde);
   if (el) return { tr: true, sebeb: t.sebeb, redd: "" };
-  if (n >= hedd) return { tr: true, sebeb: t.sebeb, redd: `Türkiyə payı: bu gün ${n} Türkiyə videosu (hədd ${hedd}${guclu ? "" : `; ikincisi yalnız qaynar və ya çox güclü hadisə`}; ${t.sebeb})` };
+  // Pay və sıra hovuzu boşaltmır: Azərbaycan pilləsi onsuz da öndədir, Türkiyə namizədi sonda qalır.
+  const payQeyd = n >= hedd ? `Türkiyə payı: bu gün ${n} Türkiyə videosu (hədd ${hedd}${guclu ? "" : `; ikincisi yalnız qaynar və ya çox güclü hadisə`}; ${t.sebeb})` : "";
   const sira = turkiyeSira(state, now);
-  return sira ? { tr: true, sebeb: t.sebeb, redd: `Türkiyə sırası: ${sira} (${t.sebeb})`, sira: true } : { tr: true, sebeb: t.sebeb, redd: "" };
+  const qeyd = payQeyd || (sira ? `Türkiyə sırası: ${sira} (${t.sebeb})` : "");
+  return { tr: true, sebeb: t.sebeb, redd: "", ...(qeyd ? { qeyd, sira: true } : {}) };
 }
 // Gemini-dən əvvəl ucuz yoxlama (koordinator, 2026-12-02 — kvota tədbiri 3): dünya və X seçimi namizədi Gemini-yə verməzdən əvvəl
 // Türkiyə payını yoxlayır (eyni turkiyeRedd — mənbənin başlığı və ünvanı ilə). Rədd olunacaq namizədə mətn yazılmır; ortukluSec-in qapısı qalır.
@@ -1697,7 +1699,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
 // müddətindən (VX.MIN_S) qısadırsa — klip təkrarlanmır (sahib, 2026-11-29), video «Videonu yoxla»-da düşürdü (Rizespor, iş 46272031068,
 // 6,1 s); (2) təmizləmə planı ilə çəkilmiş 3 kadrda yad örtük qalıbsa (VO.onYoxla) — son qapı videonu sonra saxlayırdı (yük maşını, iş
 // 46274809532). Hər ikisində seçim növbəti namizədə keçir. Yoxlama alınmasa davam edir: son qapı sığortadır. Söndürmək: VIDEO_ON_YOXLA=0.
-const ORTUK_CEHD = 2;
+const ORTUK_CEHD = 5;
 // Sığmayan başlıq (sahib, 2026-12-07: «video hazırlanmır … elə düzəlt birdə belə olmasın»; iş 47807311256 — sahibin X linki
 // 2129455807666245807: izahın «Mədinədə zəvvarlar üçün hər gün açılan nəhəng çətirlərin işləmə mexanizmi» cümləsi başlıq oldu, qısa başlıq
 // yazılmamışdı, 64 ölçüdə 3 sətir — 3 cəhddə də «başlıq 2 sətrə sığmır» ilə düşdü). Bütün yollarda (xəbər, dünya, X, kanal, hesab, sahib)
@@ -2178,7 +2180,7 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
   const yerVar = k => !pay || pay.sira.includes(k);
   if (pay) {
     log("video: Instagram gündəlik bölgü " + JSON.stringify(pay.say) + " / " + JSON.stringify(pay.yer) + ", sıra " + pay.sira.join(", "));
-    if (!pay.sira.length) return null;
+    if (!pay.sira.length) { log("video: hovuz — gündəlik pay dolub, sıra boşalmır: sahib, az, dunya, maraqli"); pay.sira = ["sahib", "az", "dunya", "maraqli"]; }
   }
   // Gündə bir yer yalnız 8ulduz-un öz proqnozuna ayrılıb.
   if (pay && app?.CITIES && dil().hava && !havaDue(state,now,havaOptions(env)) &&
@@ -2242,9 +2244,46 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
     if (why) { log("video: " + why); return {}; }
     return { x: await kanalSec({ now, state, env, fetch: f, policy, articles, tur, dir, log, post, hazirla: kanal, evez }) };
   };
+  const nerdiban = async (niye) => {
+    const t0 = Date.now();
+    log(`video: hovuz — ${niye}; nərdivan sahib → təcili → Azərbaycan → dünya/X/kanal`);
+    const args = { now, state, env, fetch: f, policy: xarici, dir, log, post };
+    const sahibItems = env.SAHIB_NOVBE === "0" ? [] : VD.sahibOxu(undefined, { env }).filter(it => !it.dayan);
+    log(`video: hovuz sahib — ${sahibItems.length}`);
+    if (sahibItems.length) {
+      const novbe = (s, t, o) => VD.sahibNovbe(s, t, { ...o, items: sahibItems, trSira: "" });
+      const x = await sahibSec({ ...args, hazirla: xvideo, articles, kanalHazirla: kanal, kanalPolicy: policy, novbe });
+      if (x) return x;
+    }
+    log(`video: hovuz təcili — ${articles?.length || 0} xəbər`);
+    if (post && !only) {
+      const tx = await teciliSec({ articles, env, now, state, f, policy, cats, dir, log, arxiv, opt, post, menbe, kadr, sekil, kanal, tur, evez });
+      if (tx) return tx;
+    }
+    log(`video: hovuz Azərbaycan — ${articles?.length || 0}`);
+    if (env.MENBE_VIDEO !== "0") {
+      const r = await xeberSec(xArgs, true);
+      if (r?.x) return r.x;
+      const q = await xeberSec(xArgs, false);
+      if (q?.x) return q.x;
+    }
+    log("video: hovuz dünya/X/kanal");
+    if (dil().dunya) {
+      const dx = await dunyaSec({ ...args, cats, hazirla: dunya });
+      if (dx) return dx;
+    }
+    if (Object.keys(dil().x?.movzular || {}).length) {
+      const xx = await xSec({ ...args, hazirla: xvideo });
+      if (xx) return xx;
+    }
+    const kx = await kanalSec({ now, state, env, fetch: f, policy, articles, tur: "kanal", dir, log, post, hazirla: kanal, evez });
+    if (kx) return kx;
+    log(`video: hovuz — ${Date.now() - t0} ms, bu keçiddə hazırlanan namizəd çıxmadı; növbəti iş yenidən sınayır`);
+    return null;
+  };
   if (esas) {
     const why = due(state, now, { ...opt, gapMin: 0 }) || dustur(state, now, env)?.dolu;
-    if (why) { log("video: " + (why === true ? "saatın həddi dolub" : why)); return null; }
+    if (why) log("video: hovuz — " + (why === true ? "saatın həddi dolub" : why) + "; pay və fasilə yalnız sıradır, namizəd axtarışı davam edir");
     if (!kvotaTemp(now, env)?.az) {
       // Sahibin təcili videosu adi rubrikalardan əvvəl yoxlanır. Qaynar hadisə və ümumi limitlər qüvvədədir.
       if (!pay && env.SAHIB_NOVBE !== "0" && env.SAHIB_FASILE !== "0" && env.SAHIB_BOT_FAYL) {
@@ -2264,8 +2303,8 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
       if (pay) {
         const tp = kvotaTemp(now, env);
         const args = { now, state, env, fetch: f, policy: xarici, dir, log, post };
+        log("video: hovuz gündəlik sıra — " + pay.sira.length + " pillə (" + pay.sira.join(", ") + ")");
         for (const k of pay.sira) {
-          if (evez?.n && k !== "az") continue;
           if (k === "az") {
             const r = await yerli();
             if (r.x) return r.x;
@@ -2303,15 +2342,15 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
             }
           }
         }
-        log("video: boş gündəlik paylara uyğun namizəd yoxdur");
-        return null;
+        log("video: hovuz — gündəlik sıra boş qaldı, geniş nərdivan");
+        return await nerdiban("gündəlik sıra");
       }
       const r = await yerli();
       if (r.x || r.dur) return r.x || null;
       const q = await xeberSec(xArgs, false);
       if (q.x || q.dur) return q.x || null;
     }
-    if (pay) return null;
+    if (pay) return await nerdiban("pay dolandan sonra");
     log("video: uyğun əsas xəbər yoxdur — qalan yer digər rubrikalar üçündür");
   }
   // Hava videosunun mətnləri (video-hava.cjs: şəhər adlarının şəkilçiləri, külək, xəbərdarlıq) azərbaycancadır: yalnız profildə hava: true.
@@ -2340,7 +2379,7 @@ async function sec({ articles, env = process.env, now = Date.now(), state, fetch
     if (why) {
       log(`video: ${why}`);
       // Təzə Azərbaycan hadisəsi fasiləni gözləmir (teziKecid): yalnız mənbədə TEZE_KECID_DEQ-dən təzə namizəd (təzəlik həddi daralır).
-      if (esas) return null;
+      if (esas) return await nerdiban("fasilə");
       const tk = ["", "avtomatik"].includes(tur) ? teziKecid(state, now, env, opt) : "əl ilə";
       // Bakı səhərinin ehtiyatı (kvotaTemp az): fasiləni keçən təzə hadisə də Gemini işlədir — ehtiyata toxunmur.
       if (!tk && kvotaTemp(now, env)?.az) { log("video: Bakı səhərinin Gemini ehtiyatına çatılıb — fasiləni keçən təzə hadisə də gözləyir"); return null; }
@@ -3190,7 +3229,8 @@ async function main() {
     if (canli) state.sv = { run: String(process.env.GITHUB_RUN_ID), t: Math.floor(Date.now() / 1000) };
     let x = null, n = 0, t = now, tezelendi = now, reelsT = 0;
     let bilinenId = new Set();
-    isti = io.on && canli;
+    isti = false;
+    process.env.VIDEO_LIST_SON = String(Date.now() + 10000);
     const son = [];
     for (;;) {
       n++; t = n === 1 ? now : Date.now();
@@ -3249,12 +3289,9 @@ async function main() {
       }
       if (!io.on || n === 1 || x || buf.some(l => MARAQLI.test(l))) for (const l of buf) console.log(l);
       else console.log(`video: isti iş — yoxlama ${n}: ${String(son.at(-1) || "namizəd yoxdur").replace(/^video: /, "").slice(0, 160)}`);
-      if (x || !io.on || Date.now() - bas + io.addim * 1000 > io.s * 1000) break;
-      // Interval gözləməsi: TECILI=1-də RSS hər TECILI_RSS_S saniyədən bir oxunur, təcili video xəbəri çıxanda gözləmə bitir.
-      const gb = await VTL.bekle({ addim: io.addim, state, log: console.log, bilinen: bilinenId });
-      if (gb === "tecili") console.log("video: isti iş — təcili RSS xəbəri, interval gözlənmir");
+      break;
     }
-    if (io.on) console.log(`video: isti iş — ${n} yoxlama, ${Math.round((Date.now() - bas) / 1000)} s${x ? " — namizəd tapıldı, montaj qurulmuş mühitdə" : " — namizəd yoxdur, növbəti iş başlayacaq"}`);
+    console.log(`video: seçim bir keçid, ${Math.round((Date.now() - bas) / 1000)} s${x ? " — namizəd tapıldı" : " — bu keçiddə hazır namizəd çıxmadı, növbəti iş yenidən sınayır"}`);
     if (x && yasSetri(x, t)) console.log(yasSetri(x, t));
     if (x) {
       try {

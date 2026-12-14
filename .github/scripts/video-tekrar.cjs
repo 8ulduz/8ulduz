@@ -343,10 +343,13 @@ function teklifBal(q,tarix) {
 }
 function teklifSira(list,sec,state,now) {
   const tarix=teklifSay(state,now);
-  return list.map(c=>({c,b:teklifBal(teklif(sec(c)),tarix)})).filter(o=>Number.isFinite(o.b)).sort((a,b)=>a.b-b.b).map(o=>o.c);
+  const ranked=list.map(c=>({c,b:teklifBal(teklif(sec(c)),tarix)}));
+  const onde=ranked.filter(o=>Number.isFinite(o.b)).sort((a,b)=>a.b-b.b).map(o=>o.c);
+  const sonda=ranked.filter(o=>!Number.isFinite(o.b)).map(o=>o.c);
+  return [...onde,...sonda];
 }
-function teklifBlok(x,state,now) {
-  return Number.isFinite(teklifBal(teklif(x),teklifSay(state,now))) ? "" : "önizləmə üçün başqa mövzu və hesab seçilir";
+function teklifBlok() {
+  return "";
 }
 
 function daimiX(x) {
@@ -365,6 +368,7 @@ function vaxtindaOlanlar(pool, now, env, log, xLent = false) {
     if (!(vaxt > 0) || vaxt > now) return false;
     return !(pencere > 0 && now - vaxt > pencere);
   });
+  log("video: hovuz vaxt — " + list.length + "/" + pool.length + (xLent ? " (X)" : ""));
   if (xLent && list.length) log("video: X vaxt yoxlamasından keçdi — " + list.length + " / " + pool.length);
   if (list.length < pool.length) log("video: dərc vaxtı keçmiş və ya bilinməyən " + (pool.length - list.length) + " namizəd hazırlıqdan əvvəl ötürüldü");
   return list;

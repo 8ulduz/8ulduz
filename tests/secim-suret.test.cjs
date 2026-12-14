@@ -6,11 +6,13 @@ const assert = require("node:assert/strict");
 const fs = require("fs"), path = require("path");
 const SV = require("../.github/scripts/sosial-video.cjs");
 
-test("seçim sürəti: warm selection loop default is 10 minutes; owner queue is tried during the gap and when the hour is full", () => {
+test("seçim sürəti: bir keçid, siyahı 10 s; sahibin növbəsi fasilədə və saat dolanda da sınanır", () => {
   assert.equal(SV.istiOptions({ VIDEO_ISTI: "1" }).s, 600);
-  assert.equal(SV.istiOptions({ VIDEO_ISTI: "1", VIDEO_ISTI_S: "1200" }).s, 1200, "dəyişən ilə dəyişir");
   const src = fs.readFileSync(path.join(__dirname, "..", ".github/scripts/sosial-video.cjs"), "utf8");
-  assert.ok(/!dustur\(state, now, env\)\?\.dolu/.test(src), "saatın yerləri sahibin növbəsi üçün də qalır");
+  assert.match(src, /VIDEO_LIST_SON = String\(Date\.now\(\) \+ 10000\)/);
+  assert.match(src, /seçim bir keçid/);
+  assert.equal(SV.istiOptions({ VIDEO_ISTI: "1", VIDEO_ISTI_S: "1200" }).s, 1200, "dəyişən ilə dəyişir");
+  assert.match(src, /nərdivan sahib → təcili → Azərbaycan/);
 });
 
 const os = require("os");
