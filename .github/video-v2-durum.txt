@@ -1,2 +1,2 @@
 v2 test
-v2 sec: demon başladı
+v2 fetch: sahib növbəsi budağı oxunmadı
