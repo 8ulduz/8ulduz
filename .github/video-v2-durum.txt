@@ -1,9 +1,3 @@
-v2 skip: 2131755886209032266 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131707096076784049 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131409092728275005 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131404371380646219 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131201705266249835 — sahibin videosu artıq paylaşılıb
@@ -38,3 +32,9 @@ v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
 v2 mix: az 5/10 (hədd 6/10)
 v2 az: 22 namizəd (keçdi 20, təhlükəsizlik 1, başqa 1): tg-kulis_az/17782 29dəq keçdi | tg-oxuaze/203515 33dəq keçdi | tg-oxuaze/203514 40dəq keçdi | tg-modern_azz/96487 50dəq keçdi | tg-oxuaze/203513 55dəq keçdi | tg-telegrafmedia/42190 64dəq keçdi | tg-oxuaze/203511 68dəq keçdi | tg-Axaraz/143585 76dəq keçdi | tg-oxuaze/203508 89dəq keçdi | tg-fanat_az/32125 95dəq keçdi | tg-kulis_az/17781 120dəq keçdi | tg-telegrafmedia/42189 122dəq keçdi | tg-modern_azz/96477 126dəq keçdi | tg-oxuaze/203505 136dəq keçdi | tg-olkeaz/17323 141dəq keçdi | tg-baku_es/77192 148dəq keçdi | tg-baku_es/77191 148dəq keçdi | tg-fanat_az/32124 155dəq keçdi | tg-bakutvxeber/138295 160dəq keçdi | tg-modern_azz/96472 166dəq keçdi | tg-oxuaze/203497 186dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | 2131378465404510416 4632dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 7464 ms — gələn 125, blok 1, köhnə 3, təkrar 43, sahib 0, təcili 0, az 20, dünya 58, geniş 0, 4dəq-az 0, kvota-az 20
+v2 sec: tg-Axaraz/143585 — az
+v2 skip: tg-Axaraz/143585 — aşağı blok alınmadı (255)
+v2 sec: tg-oxuaze/203511 — az
+v2 post: facebook — https://www.facebook.com/reel/1798592455601024
