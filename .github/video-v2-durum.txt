@@ -1,4 +1,3 @@
-v2 fetch: 47 namizəd (sahib 0, x 24, tg 24, ig 0, rss 837)
 v2 fetch: tg 24/42 kanal, ig 0/15 hesab (baku.ws_official 403), x 25 (isti 13), 4 dəq 0, rss 834
 v2 fetch: tg 24/42 kanal, ig 0/15 hesab (qafqazinfo_az 403), x 25 (isti 13), 4 dəq 0, rss 834
 v2 fetch: 48 namizəd (sahib 0, x 25, tg 24, ig 0, rss 834)
@@ -38,3 +37,4 @@ v2 fetch: 88 namizəd (sahib 0, x 73, tg 16, ig 0, rss 837)
 v2 fetch: tg 16/42 kanal, ig 0/15 hesab (maraqli.tv 403), x 74 (isti 13), 4 dəq 1, rss 837
 v2 skip: 2132455318319710348 — xarici danışıq üçün altyazı alınmadı
 v2 fetch: tg 16/42 kanal, ig 0/15 hesab (apaazerbaijan 403), x 74 (isti 13), 4 dəq 1, rss 830
+v2 fetch: 88 namizəd (sahib 0, x 73, tg 16, ig 0, rss 829)
