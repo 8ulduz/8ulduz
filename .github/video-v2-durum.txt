@@ -1,25 +1,3 @@
-v2 skip: tg-bakupost/28473 — köhnə xəbər: ilk dərc 2891 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-fanat_az/32124 — eyni video 27 dəq əvvəl
-v2 skip: tg-xqazeti/42225 — eyni video 29 dəq əvvəl
-v2 skip: tg-azertacnews/57093 — eyni video 12 dəq əvvəl
-v2 skip: tg-bakutvxeber/138295 — eyni video 33 dəq əvvəl
-v2 skip: tg-apa_az/132084 — köhnə xəbər: ilk dərc 19226 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-apa_az/132082 — köhnə xəbər: ilk dərc 19226 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-azertacnews/57092 — köhnə xəbər: ilk dərc 19226 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132499133323948313 — köhnə xəbər: ilk dərc 233 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-oxuaze/203497 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).)
-v2 skip: 2132496507836174694 — köhnə xəbər: ilk dərc 228 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-oxuaze/203495 — eyni video 37 dəq əvvəl
-v2 skip: 2132478046166978680 — köhnə xəbər: ilk dərc 218 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-reportnewsaz/197880 — köhnə xəbər: ilk dərc 212 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-ikisahil/50829 — köhnə xəbər: ilk dərc 299 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-gencexeberaz/38266 — köhnə xəbər: ilk dərc 335 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə hazırlanmış saxta videodur.)
-v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
-v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq: İnsanın palma ağacının başında təhlükəli vəziyyətdə hündürlükdən yıxılma riski olması uşaqlara və insanlara pis nümunədir.)
-v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
-v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi: Görüntü Azərbaycan Respublikasının rəhbərliyinə yönəlmiş siyasi kontekstli montajdır.)
-v2 mix: az 6/10 (hədd 6/10)
 v2 az: 17 namizəd (keçdi 6, eyni 6, köhnə 4, təhlükəsizlik 1): tg-oxuaze/203505 9dəq keçdi | tg-olkeaz/17323 15dəq eyni video 13 dəq əvvəl | ig-18151224343577601 24dəq keçdi | tg-fanat_az/32124 28dəq eyni video 27 dəq əvvəl | tg-xqazeti/42225 30dəq eyni video 29 dəq əvvəl | tg-azertacnews/57093 32dəq eyni video 12 dəq əvvəl | tg-bakutvxeber/138295 34dəq eyni video 33 dəq əvvəl | tg-azertacnews/57092 39dəq köhnə xəbər: ilk dərc 19226 dəq əvvəl (hədd 180 dəq) | ig-18032356709697139 40dəq keçdi | ig-18192281701419089 50dəq keçdi | tg-oxuaze/203497 59dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | tg-oxuaze/203495 67dəq eyni video 37 dəq əvvəl | ig-18113703743580111 79dəq keçdi | 2132475157679612408 148dəq keçdi | tg-reportnewsaz/197880 212dəq köhnə xəbər: ilk dərc 212 dəq əvvəl (hədd 180 dəq) | tg-ikisahil/50829 299dəq köhnə xəbər: ilk dərc 299 dəq əvvəl (hədd 180 dəq) | tg-gencexeberaz/38266 335dəq köhnə xəbər: ilk dərc 335 dəq əvvəl (hədd 180 dəq)
 v2 sahib: 5 növbədə, təzə 0
 v2 secim: 14870 ms — gələn 134, blok 4, köhnə 10, təkrar 8, sahib 5, təcili 1, az 0, dünya 106, geniş 0, 4dəq-az 0, kvota-az 0
@@ -38,3 +16,25 @@ v2 post: 2131411001488855491 — Volvo ızgarasının sırrı — facebook, inst
 v2 merhele: 2131411001488855491 — aşkar 262729 s, endirmə 0 s, tərcümə 29 s, montaj 71 s, yükləmə 277 s, cəmi 263109 s
 v2 gecikme: 2131411001488855491 — Volvo ızgarasının sırrı — aşkar 262729 s, endirmə 0 s, tərcümə 29 s, montaj 71 s, yükləmə 277 s, cəmi 263109 s, təzə deyil facebook=https://www.facebook.com/reel/1742628124078121 instagram=https://www.instagram.com/reel/Dg75IcvIuCb/ youtube=https://youtu.be/VzOVRe8or7s
 v2 sahib: paylaşım linki göndərildi
+v2 fetch: sahib növbəsi 52
+v2 fetch: tg 42/42 kanal, video 109, ig 13/15 hesab, video 36 (publika.az_ 400 110 Invalid user id), ig ünvansız 26, x 82 (isti 13), 4 dəq 6, rss 581
+v2 fetch: 138 namizəd (sahib 10, x 82, tg 109, ig 36, rss 581)
+v2 skip: tg-olkeaz/17323 — eyni video 22 dəq əvvəl
+v2 skip: tg-bakupost/28473 — köhnə xəbər: ilk dərc 2900 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32124 — eyni video 36 dəq əvvəl
+v2 skip: tg-xqazeti/42225 — eyni video 37 dəq əvvəl
+v2 skip: tg-azertacnews/57093 — eyni video 21 dəq əvvəl
+v2 skip: tg-bakutvxeber/138295 — eyni video 42 dəq əvvəl
+v2 skip: tg-apa_az/132084 — köhnə xəbər: ilk dərc 1195 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132499133323948313 — köhnə xəbər: ilk dərc 242 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203497 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).)
+v2 skip: 2132496507836174694 — köhnə xəbər: ilk dərc 237 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132478046166978680 — köhnə xəbər: ilk dərc 227 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə hazırlanmış saxta videodur.)
+v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq: İnsanın palma ağacının başında təhlükəli vəziyyətdə hündürlükdən yıxılma riski olması uşaqlara və insanlara pis nümunədir.)
+v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
+v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi: Görüntü Azərbaycan Respublikasının rəhbərliyinə yönəlmiş siyasi kontekstli montajdır.)
+v2 mix: az 5/10 (hədd 6/10)
+v2 az: 20 namizəd (keçdi 14, eyni 5, təhlükəsizlik 1): tg-kulis_az/17781 2dəq keçdi | tg-telegrafmedia/42189 4dəq keçdi | tg-modern_azz/96477 8dəq keçdi | tg-oxuaze/203505 18dəq keçdi | tg-olkeaz/17323 24dəq eyni video 22 dəq əvvəl | ig-18151224343577601 33dəq keçdi | tg-fanat_az/32124 37dəq eyni video 36 dəq əvvəl | tg-xqazeti/42225 39dəq eyni video 37 dəq əvvəl | tg-azertacnews/57093 40dəq eyni video 21 dəq əvvəl | tg-bakutvxeber/138295 42dəq eyni video 42 dəq əvvəl | tg-azertacnews/57092 48dəq keçdi | ig-18032356709697139 49dəq keçdi | ig-18192281701419089 59dəq keçdi | tg-oxuaze/203497 68dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | tg-oxuaze/203495 76dəq keçdi | ig-18113703743580111 88dəq keçdi | 2132475157679612408 157dəq keçdi | tg-reportnewsaz/197880 220dəq keçdi | tg-ikisahil/50829 308dəq keçdi | tg-gencexeberaz/38266 343dəq keçdi
