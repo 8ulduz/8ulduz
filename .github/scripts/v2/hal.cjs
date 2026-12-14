@@ -160,9 +160,21 @@ async function rezerv(state, x, { env = process.env, fetch: f = globalThis.fetch
   }
   return { ok: true };
 }
+function azadSiyasi(state) {
+  const Q = require("./qayda.cjs");
+  const acilan = [];
+  for (const [id, e] of Object.entries(state.emn || {})) {
+    if (!e || !/^(tg|ig)-/.test(id)) continue;
+    const siyasi = e.red === "siyasi" || /xarici mənbədən/i.test(e.sebeb || "");
+    if (!siyasi || Q.siyasiHucum(e.sebeb)) continue;
+    acilan.push(`${id}: ${String(e.sebeb || e.red || "").slice(0, 120)}`);
+    delete state.emn[id];
+  }
+  return acilan;
+}
 function qeydEmn(state, id, sebeb, red, now) {
   const k = String(id || "");
   if (!k || state.emn[k]) return;
   state.emn[k] = { t: Math.floor(now / 1000), sebeb: String(sebeb || "").slice(0, 200), red: String(red || "") };
 }
-module.exports = { bos, oxu, yaz, gor, temize, tut, burax, qeydPost, qeydOnceden, qeydEmn, birlesdir, kilidYoxla, kilidTut, hazir, rezerv, uzaqAl, runBitib, KILID_MS, HAL_YOL };
+module.exports = { bos, oxu, yaz, gor, temize, tut, burax, qeydPost, qeydOnceden, qeydEmn, azadSiyasi, birlesdir, kilidYoxla, kilidTut, hazir, rezerv, uzaqAl, runBitib, KILID_MS, HAL_YOL };
