@@ -16,8 +16,8 @@ v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq)
 v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 mix: az 2/10 (hədd 6/10)
-v2 az: 7 namizəd: 2132475157679612408 80dəq keçdi | tg-reportnewsaz/197880 144dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-lent_az/84593 218dəq keçdi | tg-ikisahil/50829 231dəq keçdi | tg-gencexeberaz/38266 267dəq eyni video 12 dəq əvvəl | tg-gencexeberaz/38261 350dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2130679859773059308 7214dəq keçdi
-v2 secim: 4247 ms — gələn 53, blok 6, köhnə 0, təkrar 4, sahib 12, təcili 0, az 2, dünya 29, geniş 0, 4dəq-az 0, kvota-az 2
+v2 az: 7 namizəd: 2132475157679612408 81dəq keçdi | tg-reportnewsaz/197880 144dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-lent_az/84593 218dəq keçdi | tg-ikisahil/50829 231dəq keçdi | tg-gencexeberaz/38266 267dəq eyni video 12 dəq əvvəl | tg-gencexeberaz/38261 350dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2130679859773059308 7214dəq keçdi
+v2 secim: 2798 ms — gələn 53, blok 6, köhnə 0, təkrar 4, sahib 12, təcili 0, az 2, dünya 29, geniş 0, 4dəq-az 0, kvota-az 2
 v2 sec: tg-ikisahil/50829 — az
 v2 skip: tg-ikisahil/50829 — eyni media hash
 v2 sec: tg-lent_az/84593 — az
@@ -37,4 +37,4 @@ v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq)
 v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 mix: az 2/10 (hədd 6/10)
-v2 az: 7 namizəd: 2132475157679612408 81dəq keçdi | tg-reportnewsaz/197880 144dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-lent_az/84593 218dəq keçdi | tg-ikisahil/50829 231dəq keçdi | tg-gencexeberaz/38266 267dəq eyni video 12 dəq əvvəl | tg-gencexeberaz/38261 350dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2130679859773059308 7214dəq keçdi
+v2 az: 7 namizəd: 2132475157679612408 81dəq keçdi | tg-reportnewsaz/197880 144dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | tg-lent_az/84593 218dəq keçdi | tg-ikisahil/50829 232dəq keçdi | tg-gencexeberaz/38266 267dəq eyni video 12 dəq əvvəl | tg-gencexeberaz/38261 351dəq təhlükəsizlik rəddi yapışıqdır (siyasi) | 2130679859773059308 7215dəq keçdi
