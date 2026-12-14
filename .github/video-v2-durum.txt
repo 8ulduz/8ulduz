@@ -1,8 +1,3 @@
-v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131201705266249835 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131153234962022808 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131116742709809457 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131069377919279598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
 v2 skip: 2130913419519766753 — sahibin videosu artıq paylaşılıb
@@ -38,3 +33,8 @@ v2 skip: tg-haqqin_azz/219864 — gecikmə 222 s, tərcüməyə vaxt qalmayıb
 v2 sec: tg-haqqin_azz/219865 — dunya təcili
 v2 post: facebook — https://www.facebook.com/reel/1582550200365245
 v2 post: instagram — https://www.instagram.com/reel/Dg8V6iot_sW/
+v2 post: youtube — pcbS2RqcwjE
+v2 post: tiktok — açar yoxdur
+v2 post: tg-haqqin_azz/219865 — Donald Tramp Vyetnam ilə ticarət sazişi imzaladı — facebook, instagram, youtube
+v2 merhele: tg-haqqin_azz/219865 — aşkar 69 s, endirmə 1 s, tərcümə 9 s, montaj 17 s, yükləmə 66 s, cəmi 165 s
+v2 gecikme: tg-haqqin_azz/219865 — Donald Tramp Vyetnam ilə ticarət sazişi imzaladı — aşkar 69 s, endirmə 1 s, tərcümə 9 s, montaj 17 s, yükləmə 66 s, cəmi 165 s, təzə facebook=https://www.facebook.com/reel/1582550200365245 instagram=https://www.instagram.com/reel/Dg8V6iot_sW/ youtube=https://youtu.be/pcbS2RqcwjE
