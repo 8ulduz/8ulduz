@@ -1,4 +1,3 @@
-v2 fetch: 48 namizəd (sahib 0, x 23, tg 27, ig 0, rss 842)
 v2 fetch: tg 27/42 kanal, ig 0/15 hesab (baku.ws_official 403), x 23 (isti 13), 4 dəq 0, rss 842
 v2 fetch: 50 namizəd (sahib 0, x 25, tg 27, ig 0, rss 866)
 v2 fetch: 50 namizəd (sahib 0, x 25, tg 27, ig 0, rss 866)
@@ -38,3 +37,4 @@ v2 fetch: tg 24/42 kanal, ig 0/15 hesab (milli.az.resmi 403), x 35 (isti 13), 4 
 v2 fetch: tg 24/42 kanal, ig 0/15 hesab (apaazerbaijan 403), x 66 (isti 13), 4 dəq 1, rss 821
 v2 post: facebook — https://www.facebook.com/reel/1479655346943609
 v2 post: instagram — emal 60 s-də bitmədi (?)
+v2 post: tiktok — açar yoxdur
