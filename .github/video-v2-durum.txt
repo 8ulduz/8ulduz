@@ -37,4 +37,4 @@ v2 fetch: tg 13/42 kanal, ig 13/15 hesab, video 13 (sorğu həddi, paylaşım qo
 v2 mix: az 0/10 (hədd 6/10)
 v2 fetch: 119 namizəd (sahib 50, x 45, tg 13, ig 13, rss 860)
 v2 fetch: tg 13/42 kanal, ig 13/15 hesab, video 13 (sorğu həddi, paylaşım qorunur), ig ünvansız 11, x 22 (isti 13), 4 dəq 0, rss 860
-v2 fetch: tg 13/42 kanal, ig 13/15 hesab, video 13 (sorğu həddi, paylaşım qorunur), ig ünvansız 11, x 21 (isti 13), 4 dəq 0, rss 864
+v2 fetch: 95 namizəd (sahib 50, x 21, tg 13, ig 13, rss 864)
