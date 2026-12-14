@@ -35,4 +35,4 @@ v2 seri: 0/3 — sayılmadı quru=1 seçim=3080 təzə=0 ehtiyat=0 gələn=40 bl
 v2 seri: 0/3 — sayılmadı quru=1 seçim=4934 təzə=0 ehtiyat=0 gələn=59 blok=3 köhnə=0 təkrar=0 qalan=6 son=tg-gencexeberaz/38260: təhlükəsizlik rəddi yapışıqdır (siyasi)
 v2 fetch: tg 28/42 kanal, ig 0/15 hesab (apaazerbaijan 403), x 44 (isti 13), 4 dəq 2, rss 853
 v2 seri: 1/3
-v2 fetch: tg 28/42 kanal, ig 0/15 hesab (gencexeber.az 403), x 45 (isti 13), 4 dəq 3, rss 853
+v2 seri: 2/3
