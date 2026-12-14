@@ -8,11 +8,8 @@ on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/video-v2-demon.yml
-# Bir dəfəlik keçid: köhnə demon dövrəni bitirib yeni koda keçir. Növbəti commit push-u və kəsilməni bağlayır.
+# Push və sahibin Telegram tapşırığı bu işi başlamır. Növbəni demon özü oxuyur.
+# cancel-in-progress false: yeni iş köhnəni kəsmir.
 
 permissions:
   contents: write
@@ -20,7 +17,7 @@ permissions:
 
 concurrency:
   group: video-v2-demon
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   demon:
