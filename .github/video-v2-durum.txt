@@ -37,4 +37,4 @@ v2 fetch: sahib növbəsi 50
 v2 fetch: tg 11/42 kanal, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 73 (isti 13), 4 dəq 2, rss 840
 v2 post: 2131039426243641348 — Sahibkar kilidləndikdə buzlu şüşəyə çevrilən tualet qapısını sınayıb — facebook, youtube
 v2 mix: az 0/10 (hədd 6/10)
-v2 fetch: sahib növbəsi 50
+v2 mix: az 0/10 (hədd 6/10)
