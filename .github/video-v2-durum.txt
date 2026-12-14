@@ -37,4 +37,4 @@ v2 canli: növbəti dövrə paylaşır, köhnə sistem dayanıb
 v2 fetch: 49 namizəd (sahib 0, x 25, tg 26, ig 0, rss 853)
 v2 sec: demon başladı
 v2 fetch: tg 27/42 kanal, ig 0/15 hesab (oxuaz 403), x 14 (isti 13), 4 dəq 0, rss 853
-v2 fetch: tg 27/42 kanal, ig 0/15 hesab (axar.az 403), x 14 (isti 13), 4 dəq 0, rss 853
+v2 fetch: 39 namizəd (sahib 0, x 14, tg 27, ig 0, rss 853)
