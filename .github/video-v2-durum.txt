@@ -37,4 +37,4 @@ v2 sahib: paylaşım linki göndərildi
 v2 fetch: 92 namizəd (sahib 50, x 32, tg 11, ig 0, rss 848)
 v2 sahib: rədd səbəbi göndərildi
 v2 post: facebook — https://www.facebook.com/1470250006171917/videos/1067610476393367
-v2 merhele: 2129566527934370005 — aşkar 693082 s, endirmə 1 s, tərcümə 15 s, montaj 158 s, yükləmə 77 s, cəmi 693335 s
+v2 post: tiktok — açar yoxdur
