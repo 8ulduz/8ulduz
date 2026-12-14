@@ -37,4 +37,4 @@ v2 fetch: sahib növbəsi 50
 v2 fetch: 100 namizəd (sahib 50, x 39, tg 12, ig 0, rss 876)
 v2 fetch: sahib növbəsi 50
 v2 fetch: tg 12/42 kanal, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 44 (isti 13), 4 dəq 1, rss 876
-v2 fetch: sahib növbəsi 50
+v2 fetch: tg 12/42 kanal, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 39 (isti 13), 4 dəq 1, rss 876
