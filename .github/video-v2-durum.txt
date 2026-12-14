@@ -1,9 +1,3 @@
-v2 skip: 2131755886209032266 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131707096076784049 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131409092728275005 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131404371380646219 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131201705266249835 — sahibin videosu artıq paylaşılıb
@@ -38,3 +32,9 @@ v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
 v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
 v2 mix: az 6/10 (hədd 6/10)
 v2 az: 25 namizəd (köhnə 18, eyni 2, keçdi 4, başqa 1): tg-milli_az/54096 22dəq köhnə xəbər: ilk dərc 1739 dəq əvvəl (hədd 180 dəq) | tg-modern_azz/96497 40dəq eyni video 39 dəq əvvəl | tg-bakupost/28498 62dəq keçdi | tg-xqazeti/42292 84dəq keçdi | tg-telegrafmedia/42212 97dəq keçdi | tg-kulis_az/17782 160dəq keçdi | tg-oxuaze/203515 164dəq eyni video 19 dəq əvvəl | tg-oxuaze/203514 172dəq köhnə xəbər: ilk dərc 181 dəq əvvəl (hədd 180 dəq) | tg-modern_azz/96487 181dəq köhnə xəbər: ilk dərc 200 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203513 186dəq köhnə xəbər: ilk dərc 186 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203511 200dəq köhnə xəbər: ilk dərc 200 dəq əvvəl (hədd 180 dəq) | tg-Axaraz/143585 207dəq köhnə xəbər: ilk dərc 207 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203508 220dəq köhnə xəbər: ilk dərc 1739 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32125 226dəq köhnə xəbər: ilk dərc 226 dəq əvvəl (hədd 180 dəq) | tg-kulis_az/17781 252dəq köhnə xəbər: ilk dərc 252 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203505 267dəq köhnə xəbər: ilk dərc 267 dəq əvvəl (hədd 180 dəq) | tg-olkeaz/17323 273dəq köhnə xəbər: ilk dərc 273 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77192 280dəq köhnə xəbər: ilk dərc 280 dəq əvvəl (hədd 180 dəq) | tg-baku_es/77191 280dəq köhnə xəbər: ilk dərc 280 dəq əvvəl (hədd 180 dəq) | tg-metbuat/35940 281dəq köhnə xəbər: ilk dərc 281 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32124 286dəq köhnə xəbər: ilk dərc 286 dəq əvvəl (hədd 180 dəq) | tg-Banker_az/32193 290dəq köhnə xəbər: ilk dərc
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 11553 ms — gələn 120, blok 2, köhnə 19, təkrar 44, sahib 0, təcili 0, az 4, dünya 51, geniş 0, 4dəq-az 0, kvota-az 0
+v2 sec: tg-haqqin_azz/219864 — dunya təcili
+v2 skip: tg-haqqin_azz/219864 — gecikmə 222 s, tərcüməyə vaxt qalmayıb
+v2 sec: tg-haqqin_azz/219865 — dunya təcili
+v2 post: facebook — https://www.facebook.com/reel/1582550200365245
