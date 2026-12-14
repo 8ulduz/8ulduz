@@ -1,40 +1,40 @@
-v2 skip: tg-xqazeti/42237 — gecikmə 199 s, tərcüməyə vaxt qalmayıb
-v2 sec: tg-xqazeti/42238 — tecili təcili
-v2 post: facebook — https://www.facebook.com/reel/2044576906224028
-v2 post: instagram — https://www.instagram.com/reel/Dg77QPPgZ1o/
-v2 post: youtube — Yk7w7I9NsjM
-v2 post: tiktok — açar yoxdur
-v2 post: tg-xqazeti/42238 — G20 sammitində liderlərin ailə fotosu — facebook, instagram, youtube
-v2 merhele: tg-xqazeti/42238 — aşkar 28 s, endirmə 0 s, tərcümə 17 s, montaj 21 s, yükləmə 86 s, cəmi 154 s
-v2 gecikme: tg-xqazeti/42238 — G20 sammitində liderlərin ailə fotosu — aşkar 28 s, endirmə 0 s, tərcümə 17 s, montaj 21 s, yükləmə 86 s, cəmi 154 s, təzə facebook=https://www.facebook.com/reel/2044576906224028 instagram=https://www.instagram.com/reel/Dg77QPPgZ1o/ youtube=https://youtu.be/Yk7w7I9NsjM
-v2 kilid: kilid yazılmadı (409)
-v2 fetch: sahib növbəsi 52
-v2 fetch: tg 42/42 kanal, video 115, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 19 (isti 13), 4 dəq 2, rss 532
-v2 fetch: 69 namizəd (sahib 9, x 19, tg 115, ig 0, rss 532)
-v2 skip: tg-xqazeti/42238 — eyni video 2 dəq əvvəl
-v2 skip: tg-kulis_az/17781 — eyni video 17 dəq əvvəl
-v2 skip: tg-modern_azz/96477 — eyni video 14 dəq əvvəl
-v2 skip: tg-olkeaz/17323 — eyni video 41 dəq əvvəl
-v2 skip: tg-Axaraz/143570 — eyni hadisə 2 dəq ərzində («G20 sammitində liderlərin ailə fotosu»)
-v2 skip: tg-bakupost/28473 — köhnə xəbər: ilk dərc 2918 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-bizimmedia/132919 — köhnə xəbər: ilk dərc 1393 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-azertacnews/57093 — eyni video 39 dəq əvvəl
-v2 skip: tg-oxuaze/203497 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə hazırlanmış saxta videodur.)
+v2 skip: 2131707096076784049 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131667079627526528 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131411001488855491 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131409092728275005 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131404371380646219 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131378465404510416 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131273272658362823 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131201705266249835 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131153234962022808 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131129401328701833 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131116742709809457 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131069377919279598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131039426243641348 — sahibin videosu artıq paylaşılıb
-v2 skip: 2129558977931272252 — təhlükəsizlik rəddi yapışıqdır (usaq: İnsanın palma ağacının başında təhlükəli vəziyyətdə hündürlükdən yıxılma riski olması uşaqlara və insanlara pis nümunədir.)
+v2 skip: 2130913419519766753 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130816181183389941 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130767347090907152 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130671309671854470 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130580081361780817 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130572381592686646 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130469092549165466 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130409815646363936 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130391968681169176 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130273156334035073 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130210785561600008 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130179204163805600 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130089980009631778 — sahibin videosu artıq paylaşılıb
+v2 skip: 2130006930521526761 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129984296559460591 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129947790524428684 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129610709592142131 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129582672150405420 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129566527934370005 — sahibin videosu artıq paylaşılıb
 v2 skip: 2129459308609818997 — sahibin videosu artıq paylaşılıb
-v2 skip: 2128377421598425255 — təhlükəsizlik rəddi yapışıqdır (siyasi: Görüntü Azərbaycan Respublikasının rəhbərliyinə yönəlmiş siyasi kontekstli montajdır.)
-v2 mix: az 5/10 (hədd 6/10)
-v2 az: 16 namizəd (eyni 5, keçdi 10, təhlükəsizlik 1): tg-xqazeti/42238 3dəq eyni video 2 dəq əvvəl | tg-xqazeti/42237 6dəq keçdi | tg-kulis_az/17781 21dəq eyni video 17 dəq əvvəl | tg-telegrafmedia/42189 23dəq keçdi | tg-modern_azz/96477 26dəq eyni video 14 dəq əvvəl | tg-oxuaze/203505 37dəq keçdi | tg-olkeaz/17323 42dəq eyni video 41 dəq əvvəl | tg-bizimmedia/132920 50dəq keçdi | tg-fanat_az/32124 56dəq keçdi | tg-xqazeti/42225 57dəq keçdi | tg-azertacnews/57093 59dəq eyni video 39 dəq əvvəl | tg-bakutvxeber/138295 61dəq keçdi | tg-oxuaze/203497 86dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | tg-oxuaze/203495 95dəq keçdi | 2132475157679612408 175dəq keçdi | tg-ikisahil/50829 326dəq keçdi
-v2 sahib: 4 növbədə, təzə 0
-v2 secim: 9560 ms — gələn 69, blok 4, köhnə 2, təkrar 8, sahib 4, təcili 1, az 8, dünya 42, geniş 0, 4dəq-az 0, kvota-az 8
-v2 sec: tg-xqazeti/42237 — tecili təcili
-v2 post: facebook — https://www.facebook.com/reel/1478071514540704
-v2 post: instagram — https://www.instagram.com/reel/Dg77leTg0Bj/
-v2 post: youtube — pb78jTVcVsk
-v2 post: tiktok — açar yoxdur
-v2 post: tg-xqazeti/42237 — Prezident İlham Əliyev Mayamidə xarici jurnalistin suallarını cavablandırıb — facebook, instagram, youtube
-v2 merhele: tg-xqazeti/42237 — aşkar 347 s, endirmə 1 s, tərcümə 5 s, montaj 38 s, yükləmə 141 s, cəmi 535 s
-v2 gecikme: tg-xqazeti/42237 — Prezident İlham Əliyev Mayamidə xarici jurnalistin suallarını cavablandırıb — aşkar 347 s, endirmə 1 s, tərcümə 5 s, montaj 38 s, yükləmə 141 s, cəmi 535 s, təzə deyil facebook=https://www.facebook.com/reel/1478071514540704 instagram=https://www.instagram.com/reel/Dg77leTg0Bj/ youtube=https://youtu.be/pb78jTVcVsk
-v2 kilid: kilid yazılmadı (409)
+v2 skip: 2129455807666245807 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129222818156175598 — sahibin videosu artıq paylaşılıb
+v2 skip: 2128497642644885828 — sahibin videosu artıq paylaşılıb
+v2 skip: 2128386777404858812 — sahibin videosu artıq paylaşılıb
+v2 mix: az 6/10 (hədd 6/10)
+v2 az: 21 namizəd (keçdi 16, köhnə 3, təhlükəsizlik 1, başqa 1): tg-kulis_az/17782 26dəq keçdi | tg-oxuaze/203514 38dəq keçdi | tg-modern_azz/96487 47dəq keçdi | tg-oxuaze/203513 52dəq keçdi | tg-telegrafmedia/42190 62dəq keçdi | tg-oxuaze/203511 65dəq keçdi | tg-Axaraz/143585 73dəq keçdi | tg-oxuaze/203508 86dəq köhnə xəbər: ilk dərc 1605 dəq əvvəl (hədd 180 dəq) | tg-fanat_az/32125 92dəq köhnə xəbər: ilk dərc 260 dəq əvvəl (hədd 180 dəq) | tg-kulis_az/17781 118dəq keçdi | tg-telegrafmedia/42189 119dəq keçdi | tg-modern_azz/96477 123dəq köhnə xəbər: ilk dərc 242 dəq əvvəl (hədd 180 dəq) | tg-oxuaze/203505 133dəq keçdi | tg-olkeaz/17323 139dəq keçdi | tg-baku_es/77192 146dəq keçdi | tg-baku_es/77191 146dəq keçdi | tg-fanat_az/32124 152dəq keçdi | tg-bakutvxeber/138295 158dəq keçdi | tg-modern_azz/96472 163dəq keçdi | tg-oxuaze/203497 183dəq təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellektlə yaradılmış saxta kadrlardır (Miami 2026 yazısı və qeyri-real simulyasiya).) | 2131378465404510416 4630dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
