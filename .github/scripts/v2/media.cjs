@@ -173,7 +173,16 @@ function render(o, run = spawnSync) {
     }
   }
   const r = run("ffmpeg", args, { timeout: 120000 });
-  if (r.status !== 0 || !fs.existsSync(o.out) || !fs.statSync(o.out).size) return { ok: false, sebeb: `montaj alınmadı (${String(r.stderr || r.error || "").slice(0, 160)})` };
+  const hazir = r.status === 0 && fs.existsSync(o.out) && fs.statSync(o.out).size > 0;
+  if (!hazir && altVar) {
+    const sade = renderArgs({ ...o, font: "", duration: 0 });
+    const r2 = run("ffmpeg", sade, { timeout: 120000 });
+    if (r2.status === 0 && fs.existsSync(o.out) && fs.statSync(o.out).size > 0) return { ok: true, args: sade };
+  }
+  if (!hazir) {
+    const xeta = String(r.stderr || r.error || r.signal || "").replace(/\s+/g, " ").trim().slice(0, 160);
+    return { ok: false, sebeb: `montaj alınmadı (${r.status ?? r.signal ?? "?"}${xeta ? `: ${xeta}` : ""})` };
+  }
   return { ok: true, args };
 }
 function hereketYoxdur(yollar) {
