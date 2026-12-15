@@ -1,9 +1,3 @@
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2564 ms — gələn 40, blok 2, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 14, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 25 (isti 13), 4 dəq 0, rss 194
-v2 fetch: 39 namizəd (sahib 0, x 25, tg 14, ig 0, rss 194)
 v2 skip: tg-telegrafmedia/42225 — köhnə xəbər: ilk dərc 306 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132611689598042429 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 0/6, digər 0/4
@@ -38,3 +32,9 @@ v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1122 ms — gələn 39, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
+v2 fetch: tg 42/42 kanal, video 14, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 25 (isti 13), 4 dəq 0, rss 194
+v2 fetch: 39 namizəd (sahib 0, x 25, tg 14, ig 0, rss 194)
+v2 skip: tg-telegrafmedia/42225 — köhnə xəbər: ilk dərc 307 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132611689598042429 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: xəbər 0/6, digər 0/4
+v2 az: 0 namizəd
