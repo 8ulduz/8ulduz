@@ -1,5 +1,3 @@
-v2 fetch: tg 42/42 kanal, video 34, ig 15/15 hesab, video 37, sorğu 1, ig ünvansız 9, x 46 (isti 13), 4 dəq 0, rss 500
-v2 fetch: 71 namizəd (sahib 5, x 46, tg 34, ig 37, rss 500)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132898350156448122 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2132895727307141147 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -38,3 +36,5 @@ v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132898350156448122 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2132895727307141147 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132888046945108259 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 34 AZ 2/6 digər 4/4, instagram son 60 dəq 1/4 AZ 0/6 digər 4/4, youtube son 60 dəq 1/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 3) AZ 0/6 digər 5/4
+v2 az: 0 namizəd
