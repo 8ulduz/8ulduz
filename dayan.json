@@ -1,58 +1,8 @@
 {
  "v": 1,
- "yenilendi": 1797313826,
+ "yenilendi": 1797333593,
  "qv": 2,
  "bloklar": [
-  {
-   "acar": "iz:facebook:1442559037633571:2103498783684930",
-   "tip": "iz",
-   "bitir": 1797332911,
-   "iz": {
-    "ad": [
-     "nico",
-     "paz",
-     "just"
-    ],
-    "b": [
-     "nico",
-     "paz"
-    ],
-    "z": [
-     [
-      "nico",
-      "paz"
-     ],
-     [
-      "nico",
-      "paz"
-     ],
-     [
-      "just",
-      "nico",
-      "paz"
-     ],
-     [
-      "nico",
-      "paz"
-     ],
-     [
-      "nico",
-      "paz"
-     ],
-     [
-      "just",
-      "nico",
-      "paz"
-     ]
-    ]
-   },
-   "sebeb": "facebook: eyni hadisə 3 dəqiqə arayla (ortaq adlar: nico, paz, just); yeni inkişaf yoxdur",
-   "postlar": [
-    "https://www.facebook.com/reel/1442559037633571/",
-    "https://www.facebook.com/reel/2103498783684930/"
-   ],
-   "t": 1797246600
-  },
   {
    "acar": "iz:facebook:1470250006171917_122119198971542134:1470250006171917_122119368069542134",
    "tip": "iz",
@@ -957,9 +907,6 @@
   }
  ],
  "gorulen": {
-  "iz:facebook:1174939324976423:2378132242590697": 1797063562,
-  "tezlik:facebook:1474922990813283": 1797073514,
-  "tezlik:instagram:18114596432626572": 1797073514,
   "iz:facebook:1442559037633571:2103498783684930": 1797246600,
   "tezlik:facebook:4671949876465963": 1797248328,
   "tezlik:youtube:2DmKbZ9yodk": 1797248916,
@@ -1004,6 +951,7 @@
   "iz:facebook:1113000635128593:2703054023478667": 1797309218,
   "iz:facebook:1551465403708538:2703054023478667": 1797309218,
   "iz:facebook:2593869404357494:2703054023478667": 1797309218,
-  "basliq:facebook:2703054023478667:2166084910690858": 1797313826
+  "basliq:facebook:2703054023478667:2166084910690858": 1797313826,
+  "reels:facebook:1656415129095903": 1797333593
  }
 }
