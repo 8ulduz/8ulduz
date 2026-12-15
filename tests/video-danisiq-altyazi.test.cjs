@@ -162,24 +162,24 @@ test("Başqa örtük olmadan da montaj danışıq üçün tam kadrı seçir", ()
   const base = VX.blok(prep);
   prep.tamNitq = VX.tamNitqPlan(clip,ortuk,prep);
   const m = VX.tamEnXerite(VX.ortukKlip(clip, ortuk, prep));
-  assert.equal(prep.tamNitq.panel,true);
-  assert.ok(m.sx<=1080 && m.sy-m.oy<=base.fadeTop);
-  assert.ok(Math.abs(m.sx/m.sy-clip.w/clip.h)<.002);
+  assert.equal(prep.tamNitq.panel,false);
+  assert.deepEqual(m,{sx:1080,sy:1920,ox:0,oy:0});
   const ass = VX.ass(prep,VX.timeline(prep,null));
   assert.match(ass, /^Dialogue: .*?,Head,/m);
   assert.match(ass, /^Dialogue: 2,.*?,Shape,/m);
   assert.equal(VX.blok(prep).logoY, base.logoY);
-  assert.ok(nitq.y1*m.sy-m.oy < base.fadeTop);
-  assert.ok(args[args.indexOf("-filter_complex")+1].includes(":"+VX.blok(prep).logoY+":format=rgb"));
-  assert.equal(VX.tamNitqPlan(clip,{danisiq:[{...nitq,y0:0,y1:1}]},prep).panel,true);
+  const graph = args[args.indexOf("-filter_complex")+1];
+  assert.ok(graph.includes(":"+VX.blok(prep).logoY+":format=rgb"));
+  assert.equal(VX.tamNitqPlan(clip,{danisiq:[{...nitq,y0:0,y1:1}]},prep).panel,false);
   assert.equal(VX.tamNitqPlan({w:1080,h:1920},{}),null);
-  assert.ok(args[args.indexOf("-filter_complex") + 1].includes("pad=1080:1920:" + (-m.ox) + ":" + (-m.oy)));
+  assert.match(graph,/scale=1080:1920:flags=bicubic,setsar=1,split=2\[nitq0bg\]/);
+  assert.doesNotMatch(graph, /,pad=/);
 });
-test("Şaquli kadrda nitq üstədirsə görüntü qalır, toqquşursa yalnız görüntü bloka qədər sığdırılır", () => {
+test("Telefon videosu ekranı doldurur, yalnız blokla toqquşan danışıq yuxarı köçür", () => {
   const p = VX.prepare(require("./fixtures/video-xeber.json"), {cats:[],footage:true});
   p.label="ÇOX BAXILAN";
   const clip={w:1080,h:1920,file:"v.mp4"}, base=VX.blok(p), tl=VX.timeline(p,null);
-  for(const [y0,y1] of [[.49,.54],[.62,.7],[.72,.85]]) {
+  for(const [y0,y1] of [[.49,.54],[.62,.7],[.72,.85],[.95,.99]]) {
     const ortuk={file:clip.file,danisiq:[{...nitq,y0,y1}],sil:[]};
     p.tamNitq=VX.tamNitqPlan(clip,ortuk,p);
     const b=VX.blok(p), ass=VX.ass(p,tl);
@@ -194,11 +194,52 @@ test("Şaquli kadrda nitq üstədirsə görüntü qalır, toqquşursa yalnız g�
     assert.equal(base.headTop-b.headTop,base.logoY-b.logoY);
     assert.equal(b.logoY,base.logoY);
     assert.equal(b.lineY,base.lineY);
-    const m=VX.tamEnXerite(VX.ortukKlip(clip,ortuk,p));
-    assert.ok(y1*m.sy-m.oy<=b.fadeTop);
-    if(y1===.54) assert.equal(m.sy,1920);
-    else assert.ok(m.sy<=base.fadeTop);
+    const c=VX.ortukKlip({...clip,d:1},ortuk,p);
+    assert.deepEqual(VX.tamEnXerite(c),{sx:1080,sy:1920,ox:0,oy:0});
+    const filter=VX.clipFilter(c,3);
+    assert.doesNotMatch(filter, /,pad=/);
+    const moves = y1*1920>b.fadeTop && y0*1920<VX.LF.fadeEnd;
+    assert.equal(filter.includes("[nitq3yazi]"),moves);
+    if(moves) {
+      const dest=Number(filter.match(/overlay=\d+:(\d+)\[c3\]/)[1]);
+      assert.ok(dest + (y1-y0)*1920 < b.fadeTop);
+    }
   }
+});
+test("Telefon kadrında 9:16, 9:19, 9:20 və sərhəd ölçüsü boş zolaqsızdır, kənardakı danışıq kəsilmir", () => {
+  for(const [w,h] of [[480,852],[720,1280],[1080,2280],[1080,2400],[720,1200]]) {
+    const clip={w,h,d:1}, ortuk={danisiq:[{...nitq,y0:.92,y1:.99}],sil:[]};
+    const c=VX.ortukKlip(clip,ortuk,{...p,tamNitq:VX.tamNitqPlan(clip,ortuk,p)});
+    for(const plan of [c,VX.cerceve(clip,[])]) {
+      const m=VX.tamEnXerite(plan), filter=VX.clipFilter(plan,0);
+      assert.ok(m.sx>=1080 && m.sy>=1920 && !m.kh);
+      if(m.sx>1080 || m.sy>1920) assert.match(filter,/,crop=1080:1920:/);
+      assert.doesNotMatch(filter,/,pad=|boxblur=/);
+      if(plan===c) assert.ok(.99*m.sy-m.oy <= 1920);
+    }
+  }
+  for(const [w,h] of [[720,1088],[720,900]]) {
+    const clip={w,h,d:1}, ortuk={danisiq:[nitq],sil:[]};
+    const plan=VX.tamNitqPlan(clip,ortuk,p);
+    assert.equal(plan.panel,true);
+    const c=VX.ortukKlip(clip,ortuk,{...p,tamNitq:plan});
+    assert.match(VX.clipFilter(c,0),/,pad=1080:1920/);
+  }
+});
+test("FFmpeg loqo təmizlənəndən sonra danışığı tərcümənin üstünə köçürür, künclərdə mənbə görünür", {skip:spawnSync("ffmpeg",["-version"]).status!==0},()=>{
+  const prep={...p,tercumeVaxt:[[0,1]]}, clip={w:270,h:480,d:1};
+  const ortuk={sil:[loqo],danisiq:[{...nitq,y0:.65,y1:.69}]};
+  prep.tamNitq=VX.tamNitqPlan(clip,ortuk,prep);
+  const c=VX.ortukKlip(clip,ortuk,prep), filter=VX.clipFilter(c,0);
+  assert.match(filter,/\[y0_1\]setsar=1,split=2\[nitq0bg\]/);
+  assert.ok(c.nitq.top < 1920*.65 && .69*1920 < VX.blok(prep).fadeTop);
+  const src="color=c=blue:s=270x480:r=30:d=1,drawbox=x=100:y=316:w=70:h=10:c=white:t=fill";
+  const rgb=execFileSync("ffmpeg",["-v","error","-f","lavfi","-i",src,"-filter_complex",filter,"-map","[c0]","-frames:v","1","-pix_fmt","rgb24","-f","rawvideo","pipe:1"],{stdio:["ignore","pipe","pipe"],maxBuffer:10<<20});
+  assert.equal(rgb.length,1080*1920*3);
+  const pixel=(x,y,k)=>rgb[(1080*y+x)*3+k];
+  for(const x of [0,1079]) for(const y of [0,1919]) assert.ok(pixel(x,y,2)>230);
+  assert.ok(pixel(540,321*4,0)<25);
+  assert.ok(Array.from({length:c.nitq.top},(_,y)=>pixel(540,y,0)).filter(v=>v>235).length>=36);
 });
 test("9:16 danışıq videosunda şəklin ölçüsü 1080×1920-dir, kəsim və bulanıq kənar yoxdur", () => {
   const c = VX.ortukKlip({ w:720, h:1280, d:1 }, { danisiq:[nitq], sil:[] }, p);
@@ -223,7 +264,7 @@ test("FFmpeg 480×852 kadrın aşağısındakı incə ağ və qara xətləri sax
   const c = VX.ortukKlip({ w: 480, h: 852, d: 1 }, { danisiq: [nitq], sil: [{ ...nitq, tip: "statik" }] }, p);
   const m = VX.tamEnXerite(c);
   const src = "color=c=black:s=480x852:r=30:d=1,drawbox=x=30:y=760:w=420:h=36:c=white:t=fill,drawbox=x=238:y=760:w=4:h=36:c=black:t=fill";
-  const rgb = execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", src, "-filter_complex", VX.clipFilter(c, 0), "-map", "[c0]", "-frames:v", "1", "-pix_fmt", "rgb24", "-f", "rawvideo", "pipe:1"], { maxBuffer: 10 << 20 });
+  const rgb = execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", src, "-filter_complex", VX.clipFilter(c, 0), "-map", "[c0]", "-frames:v", "1", "-pix_fmt", "rgb24", "-f", "rawvideo", "pipe:1"], { stdio: ["ignore","pipe","pipe"], maxBuffer: 10 << 20 });
   const y = Math.floor(778 * m.sy / 852 - m.oy);
   const red = x => rgb[3 * (1080 * y + Math.floor(x * m.sx / 480 - m.ox))];
   assert.ok(m.sx === 1080 && y > 1650 && y < 1920 && red(234) > 235 && red(240) < 20 && red(246) > 235);

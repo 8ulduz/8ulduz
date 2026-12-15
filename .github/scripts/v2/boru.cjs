@@ -63,7 +63,7 @@ let novbeBaglandi = false;
 // Burada təsdiq saxlanmır. Hər dəfə son kadrlar yenidən yoxlanır.
 function sahibMontaji(o, sec, cues, render, dir) {
   const acar = require("node:crypto").createHash("sha256").update(JSON.stringify([
-    sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.yazilar,cues
+    "telefon-1",sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.yazilar,o.danisiq,cues
   ])).digest("hex");
   const qeyd = path.join(dir,"montaj-izi.json"), iz = require("./qaralama.cjs").iz;
   try {
@@ -321,9 +321,9 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   // Mənbəyə əl ilə baxış yalnız imzaya uyğun orijinal faylın sahələrini
   // müəyyən edir. Modelin təhlükəsizlik hökmü və son yoxlama qüvvədədir.
   if (emr?.saheler && Array.isArray(emr.saheler.ortuk) && Array.isArray(emr.saheler.yazilar)) {
-    const {ortuk,yazilar,ortukXeta} = Y.tehlukesizlikOxu({ortuk:emr.saheler.ortuk,yazilar:emr.saheler.yazilar});
+    const {ortuk,yazilar,danisiq,ortukXeta} = Y.tehlukesizlikOxu({ortuk:emr.saheler.ortuk,yazilar:emr.saheler.yazilar});
     if (ortukXeta) return {ok:false,sebeb:ortukXeta};
-    hokm = {...hokm,ortuk,yazilar,ortukXeta};
+    hokm = {...hokm,ortuk,yazilar,danisiq,ortukXeta};
   }
   if (hokm.ortukXeta) return {ok:false,sebeb:hokm.ortukXeta};
   setir(log, "yoxla", `${sec.id} — ${hokm.red && istisna ? `istisna, ${hokm.red} tətbiq olunmur` : "keçdi"}`, env);
@@ -407,7 +407,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const tMo = saat();
   opts.merhele?.("ffmpeg");
   const render = opts.render || MD.render;
-  const montajOpts = { file:is, out, subs, ortuk:hokm.ortuk, yazilar:hokm.yazilar, trim, duration:trim || info.duration, maxBytes:45e6, font:MD.fontTap(), title };
+  const montajOpts = { file:is, out, subs, ortuk:hokm.ortuk, yazilar:hokm.yazilar, danisiq:hokm.danisiq, trim, duration:trim || info.duration, maxBytes:45e6, font:MD.fontTap(), title };
   const rend = canli && opts.hazirla && sec.sahib && sec.hash ?
     sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);
   if (!rend.ok) return { ok: false, sebeb: rend.sebeb };
