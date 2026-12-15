@@ -1,40 +1,40 @@
-v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 33, ig 15/15 hesab, video 36, sorğu 0, ig ünvansız 8, x 42 (isti 13), 4 dəq 1, rss 471
-v2 fetch: 75 namizəd (sahib 5, x 42, tg 33, ig 36, rss 471)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 308 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132898350156448122 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-fanat_az/32140 — köhnə xəbər: ilk dərc 279 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132895727307141147 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 34 AZ 0/6 digər 0/4, instagram son 60 dəq 1/4 AZ 0/6 digər 0/4, youtube son 60 dəq 1/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 2) AZ 0/6 digər 0/4
+v2 skip: tg-fanat_az/32140 — köhnə xəbər: ilk dərc 285 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 32 AZ 0/6 digər 0/4, instagram son 60 dəq 1/4 AZ 0/6 digər 0/4, youtube son 60 dəq 1/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 2) AZ 0/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2105 ms — gələn 75, blok 2, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — qaralama hələ təsdiqlənməyib
+v2 secim: 404 ms — gələn 58, blok 1, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: xeber cəhd 1
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 33, ig 15/15 hesab, video 36, sorğu 1, ig ünvansız 8, x 42 (isti 13), 4 dəq 1, rss 471
-v2 fetch: 75 namizəd (sahib 5, x 42, tg 33, ig 36, rss 471)
+v2 fetch: tg 42/42 kanal, video 31, ig 15/15 hesab, video 34, sorğu 0, ig ünvansız 9, x 25 (isti 13), 4 dəq 2, rss 463
+v2 fetch: 58 namizəd (sahib 5, x 25, tg 31, ig 34, rss 463)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 309 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 314 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132898350156448122 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-fanat_az/32140 — köhnə xəbər: ilk dərc 279 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132895727307141147 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 33 AZ 0/6 digər 0/4, instagram son 60 dəq 1/4 AZ 0/6 digər 0/4, youtube son 60 dəq 1/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 2) AZ 0/6 digər 0/4
+v2 skip: tg-fanat_az/32140 — köhnə xəbər: ilk dərc 285 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 32 AZ 0/6 digər 0/4, instagram son 60 dəq 1/4 AZ 0/6 digər 0/4, youtube son 60 dəq 1/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 2) AZ 0/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 sec: demon başladı
-v2 canli: başlanğıc rejimi canli
+v2 secim: 2132 ms — gələn 58, blok 1, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 48
-v2 fetch: TG axtarışı ilk, cavab 42/42, müddət 700 ms, yeni video var
-v2 fetch: tg 0/42 kanal, video 0, ig 15/15 hesab, video 34, sorğu 15, ig ünvansız 9, x 25 (isti 13), 4 dəq 2, rss 467
-v2 fetch: seçim vaxtı bitdi, gələn namizədlərlə davam
-v2 fetch: 49 namizəd (sahib 5, x 25, tg 0, ig 34, rss 467)
+v2 fetch: tg 42/42 kanal, video 31, ig 15/15 hesab, video 34, sorğu 1, ig ünvansız 9, x 25 (isti 13), 4 dəq 2, rss 462
+v2 fetch: 58 namizəd (sahib 5, x 25, tg 31, ig 34, rss 462)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: ig-18085948298376664 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
+v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 314 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132898350156448122 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 33 AZ 0/6 digər 0/4, instagram son 60 dəq 1/4 AZ 0/6 digər 0/4, youtube son 60 dəq 1/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 2) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (başqa 1): ig-18085948298376664 3dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
+v2 skip: tg-fanat_az/32140 — köhnə xəbər: ilk dərc 285 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 32 AZ 0/6 digər 0/4, instagram son 60 dəq 1/4 AZ 0/6 digər 0/4, youtube son 60 dəq 1/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 2) AZ 0/6 digər 0/4
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1609 ms — gələn 49, blok 1, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 41, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1046 ms — gələn 58, blok 1, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: xeber basliq tercume cəhd 1
+v2 fetch: TG axtarışı 30002 ms, cavab 42/42, müddət 484 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 48
-v2 post: tiktok — qaralama hələ təsdiqlənməyib
+v2 fetch: tg 42/42 kanal, video 30, ig 15/15 hesab, video 33, sorğu 0, ig ünvansız 9, x 25 (isti 13), 4 dəq 1, rss 461
+v2 fetch: 58 namizəd (sahib 5, x 25, tg 30, ig 33, rss 461)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 315 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132898350156448122 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-fanat_az/32140 — köhnə xəbər: ilk dərc 285 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 32 AZ 0/6 digər 0/4, instagram son 60 dəq 1/4 AZ 0/6 digər 0/4, youtube son 60 dəq 1/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 2) AZ 0/6 digər 0/4
+v2 az: 0 namizəd
