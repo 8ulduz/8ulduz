@@ -1,40 +1,40 @@
-v2 post: tiktok — qaralama hələ təsdiqlənməyib
-v2 post: youtube — c-Qjuz1w7uY
+v2 fetch: 50 namizəd (sahib 1, x 33, tg 18, ig 0, rss 450)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: tg-bakupost/28502 — eyni hadisə 3 dəq ərzində
+v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 492 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 672 dəq əvvəl (hədd 180 dəq)
+v2 mix: xəbər 6/6, digər 0/4
+v2 az: 1 namizəd (eyni 1): tg-bakupost/28502 2dəq eyni hadisə 3 dəq ərzində
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 3427 ms — gələn 50, blok 1, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
 v2 fetch: tg 42/42 kanal, video 18, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 33 (isti 13), 4 dəq 1, rss 450
 v2 fetch: 50 namizəd (sahib 1, x 33, tg 18, ig 0, rss 450)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-bakupost/28501 — eyni video 0 dəq əvvəl
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 489 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 669 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakupost/28502 — eyni hadisə 3 dəq ərzində
+v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 492 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 672 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 0/4
-v2 az: 1 namizəd (eyni 1): tg-bakupost/28501 2dəq eyni video 0 dəq əvvəl
+v2 az: 1 namizəd (eyni 1): tg-bakupost/28502 2dəq eyni hadisə 3 dəq ərzində
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2605 ms — gələn 50, blok 1, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1302 ms — gələn 50, blok 1, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
 v2 fetch: tg 42/42 kanal, video 18, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 33 (isti 13), 4 dəq 1, rss 450
 v2 fetch: 50 namizəd (sahib 1, x 33, tg 18, ig 0, rss 450)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-bakupost/28501 — eyni video 0 dəq əvvəl
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 489 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 669 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakupost/28502 — eyni hadisə 3 dəq ərzində
+v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 492 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 672 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 0/4
-v2 az: 1 namizəd (eyni 1): tg-bakupost/28501 2dəq eyni video 0 dəq əvvəl
+v2 az: 1 namizəd (eyni 1): tg-bakupost/28502 2dəq eyni hadisə 3 dəq ərzində
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1874 ms — gələn 50, blok 1, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2574 ms — gələn 50, blok 1, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
 v2 fetch: tg 42/42 kanal, video 18, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 33 (isti 13), 4 dəq 1, rss 450
 v2 fetch: 50 namizəd (sahib 1, x 33, tg 18, ig 0, rss 450)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-bakupost/28501 — eyni video 1 dəq əvvəl
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 489 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 670 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakupost/28502 — eyni hadisə 4 dəq ərzində
+v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 492 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 673 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 0/4
-v2 az: 1 namizəd (eyni 1): tg-bakupost/28501 2dəq eyni video 1 dəq əvvəl
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1340 ms — gələn 50, blok 1, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/Dg9Xt-Oh01X/
-v2 post: facebook — https://www.facebook.com/reel/30129789096637394
-v2 post: tg-bakupost/28501 — "Memar Əcəmi" metrosunun girişində "Burger King"in açılması tənqid olundu — instagram, facebook, youtube
-v2 merhele: tg-bakupost/28501 — aşkar 38 s, endirmə 1 s, tərcümə 19 s, montaj 16 s, yükləmə 43 s, cəmi 132 s
-v2 gecikme: tg-bakupost/28501 — "Memar Əcəmi" metrosunun girişində "Burger King"in açılması tənqid olundu — aşkar 38 s, endirmə 1 s, tərcümə 19 s, montaj 16 s, yükləmə 43 s, cəmi 132 s, təzə instagram=https://www.instagram.com/reel/Dg9Xt-Oh01X/ facebook=https://www.facebook.com/reel/30129789096637394 youtube=https://youtu.be/c-Qjuz1w7uY
+v2 az: 1 namizəd (eyni 1): tg-bakupost/28502 3dəq eyni hadisə 4 dəq ərzində
